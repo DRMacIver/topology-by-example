@@ -2753,6 +2753,14 @@ characterizes collectionwise Hausdorffness and property D.
 `Spaces.ColumnSequenceNormalMoore` proves metrizability for normal
 σ-discrete collectionwise Hausdorff Moore spaces.
 
+## Moore spaces from finite matrices
+
+`Spaces.MooreGraphExamples` collects the spaces, their separation and
+metrizability criteria, and applications to reflection. The examples
+include ordinal walks, a bipartite graph on two copies of the first
+uncountable ordinal and neighbourhood matrices on branches of a tree.
+`OpenProblems.Resolved.MooreGraphSolution` gives the catalogue statements.
+
 ## Misra’s separation examples
 
 `Spaces/MisraE0.lean` constructs the two-sheet Hausdorff semiregular P-space that is not Urysohn. `Spaces/MisraSubspace.lean` defines its closed deleted-sheet subspace, which is totally separated but not semiregular. `Spaces/MisraCardinality.lean` proves both carriers have cardinality aleph one. `Spaces/MisraCountableParacompactness.lean` proves their countable-paracompactness obstructions, and `Spaces/MisraProperties.lean` supplies scatteredness, metacompactness, isolated-point obstructions and the subspace’s failure of extremal disconnectedness.

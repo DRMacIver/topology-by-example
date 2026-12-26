@@ -1072,6 +1072,31 @@
   url: https://topology.nipissingu.ca/tp/reprints/v24/tp24119.pdf
   notes: The complete primary article was checked. Section 1 supplies the diamond
     construction; Section 2 adds a separate alpha-one compactification refinement.
+- id: laberge-landver-1994-reflection
+  kind: reference
+  authors: [Tim LaBerge, Avner Landver]
+  title: Reflection and weakly collectionwise Hausdorff spaces
+  year: 1994
+  journal: Proceedings of the American Mathematical Society
+  volume: '122'
+  number: '1'
+  pages: '291–302'
+  doi: 10.1090/S0002-9939-1994-1231038-X
+  url: https://arxiv.org/abs/math/9210203v1
+  notes: Page and theorem locators refer to the 1992 arXiv version.
+- id: hayut-lambie-hanson-2017-square
+  kind: reference
+  authors: [Yair Hayut, Chris Lambie-Hanson]
+  title: Simultaneous stationary reflection and square sequences
+  year: 2017
+  journal: Journal of Mathematical Logic
+  volume: '17'
+  number: '2'
+  pages: '1750010'
+  doi: 10.1142/S0219061317500106
+  url: https://arxiv.org/abs/1603.05556v2
+  notes: Definition 1.1 and Theorem 1.3 of the arXiv version state Jensen's square and its validity in the constructible universe.
+
 - id: jensen-1972-fine-structure
   kind: reference
   authors:

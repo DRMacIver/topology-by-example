@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0098
+resolution: consistent
+side: consistent_not
+points: 90
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MooreGraphSolution.op0098
+forcing_declaration: TopologyByExample.Forcing.squareOmegaOneConsistentWithZFC
+notes: >-
+  Under the closure-free square principle at ω₂, take the graph of the
+  coherence bounds on ordinal walks. Its closed discrete vertex families of
+  size at most ℵ₁ have disjoint open expansions. No vertex family of size ℵ₂
+  does. This establishes the negative consistency direction for the catalogue
+  assertion. The consistency of the positive principle asked for in the source
+  remains open.
