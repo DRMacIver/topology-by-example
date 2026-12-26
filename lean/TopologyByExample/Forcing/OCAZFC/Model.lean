@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OCAZFC.Reflect
-public import TopologyByExample.Forcing.Examples.OCAFull
+public import TopologyByExample.Forcing.Examples.OCADefs
 import TopologyByExample.Forcing.Constructible.DiamondStat
 import TopologyByExample.Forcing.Examples.OCAModel
 

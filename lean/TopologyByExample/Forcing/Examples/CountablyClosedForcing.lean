@@ -220,46 +220,6 @@ private theorem b2TreePoset_compat_iff {T : ZFSet.{u}} (hTM : T ∈ M)
     · exact ⟨s, hs, (b2TreePoset_le_iff hTM hT).mpr ⟨hs, hs, fun _ x => x⟩,
         (b2TreePoset_le_iff hTM hT).mpr ⟨hs, ht, h⟩⟩
 
-private theorem b2_extend_tree_antichain {T A : ZFSet.{u}} (hTM : T ∈ M)
-    (hT : IsBinarySouslinTreeIn M T) (hAM : A ∈ M) (hASub : A ⊆ T)
-    (hAAnti : ∀ s ∈ A, ∀ t ∈ A, s ≠ t → ¬ (s ⊆ t)) :
-    ∃ A' ∈ M, A ⊆ A' ∧ A' ⊆ T ∧
-      (∀ s ∈ A', ∀ t ∈ A', s ≠ t → ¬ (s ⊆ t)) ∧
-      (∀ x ∈ T, ∃ y ∈ A', x ⊆ y ∨ y ⊆ x) := by
-  have hTrans := TransitiveModel.trans (M := M)
-  have hNe := TransitiveModel.nonempty (M := M)
-  let tp := b2TreePoset M hTM hT
-  let U := ZFSet.sep (fun s => ∀ a ∈ A, ¬ (a ⊆ s) ∧ ¬ (s ⊆ a)) T
-  have hUM : U ∈ M := by
-    have hP : Definable1 M (fun s => ∀ a ∈ A, ¬ (a ⊆ s) ∧ ¬ (s ⊆ a)) :=
-      (Delta0Pred.ball_const hTrans hAM
-        ((Delta0Pred.subset hTrans hNe 0 1).not.and
-          (Delta0Pred.subset hTrans hNe 1 0).not)).toDefinable
-    exact TransitiveModel.sep_mem_of_definable hP hTM
-  obtain ⟨B, hBAnt, hBSubU, hBMax⟩ := exists_max_antichain_in_subset tp hUM ZFSet.sep_subset
-  obtain ⟨hBM, hBAnti⟩ := (mem_antichainsIn tp).mp hBAnt
-  refine ⟨A ∪ B, TransitiveModel.union_mem hAM hBM,
-    fun x hx => ZFSet.mem_union.mpr (Or.inl hx),
-    fun x hx => by
-      rcases ZFSet.mem_union.mp hx with h | h
-      · exact hASub h
-      · exact ZFSet.sep_subset (hBSubU h),
-    fun s hs t ht hne hst => ?_, fun x hxT => ?_⟩
-  · rcases ZFSet.mem_union.mp hs with hsA | hsB <;> rcases ZFSet.mem_union.mp ht with htA | htB
-    · exact hAAnti s hsA t htA hne hst
-    · exact ((ZFSet.mem_sep.mp (hBSubU htB)).2 s hsA).1 hst
-    · exact ((ZFSet.mem_sep.mp (hBSubU hsB)).2 t htA).2 hst
-    · exact hBAnti.2 s hsB t htB hne ((b2TreePoset_compat_iff hTM hT
-        (ZFSet.sep_subset (hBSubU hsB)) (ZFSet.sep_subset (hBSubU htB))).mpr (Or.inl hst))
-  · by_cases hExA : ∃ a ∈ A, x ⊆ a ∨ a ⊆ x
-    · obtain ⟨a, haA, hComp⟩ := hExA
-      exact ⟨a, ZFSet.mem_union.mpr (Or.inl haA), hComp⟩
-    · push Not at hExA
-      have hxU : x ∈ U := ZFSet.mem_sep.mpr ⟨hxT, fun a haA => ⟨(hExA a haA).2, (hExA a haA).1⟩⟩
-      obtain ⟨b, hbB, hComp⟩ := hBMax x hxU
-      exact ⟨b, ZFSet.mem_union.mpr (Or.inr hbB),
-        (b2TreePoset_compat_iff hTM hT hxT (ZFSet.sep_subset (hBSubU hbB))).mp hComp⟩
-
 private theorem b2_souslin_level_and_below {T α : ZFSet.{u}} (hTM : T ∈ M)
     (hT : IsBinarySouslinTreeIn M T) (hα1 : α ∈ aleph1In M) :
     let L := ZFSet.sep (fun t => dom t = α) T

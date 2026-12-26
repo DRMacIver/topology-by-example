@@ -7,12 +7,12 @@ module
 
 public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
 public import TopologyByExample.Forcing.Examples.PFAModelCore
-public import TopologyByExample.Forcing.Examples.PFAModelOCA
+public import TopologyByExample.Forcing.Examples.PFAImpliesOCA
 
 /-!
 # Model 12: Baumgartner's Consistency of Full `PFA` from a Supercompact Cardinal
 
-Main Model 12 consistency theorems combining `PFAModelCore` and `PFAModelOCA`.
+The model, which combines `PFAModelCore` with the consequences of `PFA` in `PFAImpliesOCA`.
 
 This file was written by Gemini (Google's AI model) and refactored by
 Antigravity (Google's AI model) working under the direction of David R. MacIver.

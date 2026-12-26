@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.OCA
-public import TopologyByExample.Forcing.Examples.OCAFull
+public import TopologyByExample.Forcing.Examples.OCADefs
 
 /-!
 # `TopologyByExample.Axioms.OCAReduction`

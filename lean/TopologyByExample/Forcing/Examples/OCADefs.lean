@@ -8,12 +8,23 @@ module
 public import TopologyByExample.Forcing.AxiomConsistency
 
 /-!
-# Internal `OCA(ℵ₁)` Definitions and First-Order Sentence
+# The open colouring axiom inside a transitive model
 
-Extracted from `OCAModel` so `PFA` definitions and forcing run in parallel with Model 8.
+`OCAIn M` is Todorčević's open colouring axiom evaluated in a transitive model `M`: for every set
+`X ⊆ ω^ω` in `M` and every symmetric basis `B ⊆ ω^{<ω} × ω^{<ω}` in `M`, either `X` has an
+uncountable `K₀`-homogeneous subset in `M`, or `X` is `σ`-`K₁`-homogeneous in `M`. `OCAAleph1In M`
+is the same statement for sets `X` of size at most `ℵ₁`.
 
-This file was written by Gemini (Google's AI model) and refactored by
-Antigravity (Google's AI model) working under the direction of David R. MacIver.
+## Main results
+
+* `ocaIn_implies_ocaAleph1In`: the axiom implies its restriction to sets of size at most `ℵ₁`.
+* `ocaSentence`, `ocaAleph1Sentence`: closed first-order sentences for the two axioms, with
+  `satisfies_ocaSentence` and `satisfies_ocaAleph1Sentence`.
+* `oca_ch_cntSubsets_aleph1_inj`, `oca_ch_cntSubsets_inj`: under `CH`, a set of size at most `ℵ₁`
+  has at most `ℵ₁` countable subsets.
+
+This file was written by Gemini (Google's AI model), Claude (Anthropic's AI model) and Antigravity
+(Google's AI model) working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -23,7 +34,8 @@ universe u
 namespace TopologyByExample.Forcing
 
 open ZFFormula
-/-! ## Part 1: Internal `OCAAleph1In M` and Closed First-Order Sentence `ocaAleph1Sentence` -/
+
+/-! ## The axioms and their sentences -/
 
 section Part1OCADefs
 
@@ -339,6 +351,88 @@ theorem realize_ocaSigmaK1HomF {w fs X B : ℕ} {ρ : ℕ → ZFSet.{u}}
       intro hxy
       exact hHom n (by simpa [hw] using hnW) x (hAEq.symm ▸ hxA) y (hAEq.symm ▸ hyA) hxy
 
+/-- The matrix shared by the two sentences for the open colouring axiom: with `B`, `X` and the set
+of finite sequences as the first three values, the formula says that if `B` is a symmetric basis
+then `X` has an uncountable `K₀`-homogeneous subset or is `σ`-`K₁`-homogeneous. -/
+theorem realize_ocaDichotomy {w : ℕ} {ρ : ℕ → ZFSet.{u}} {X B : ZFSet.{u}}
+    (hw : ρ w = ZFSet.omega) (hXM : X ∈ M) (hBM : B ∈ M) :
+    Realize M ((ZFFormula.and (ball 0 (bex 3 (bex 4 (isPair 1 0 2))))
+        (ball 2 (ball 3 ((pairMemF 1 0 2).imp (pairMemF 0 1 2))))).imp
+      (.or (.ex (.and (subset 0 2)
+        (.and (.not (hasInjectionF 0 (w + 4)))
+          (ball 0 (ball 1 ((ZFFormula.not (.eq 1 0)).imp (ocaOpenPairF 5 3 1 0)))))))
+        (ocaSigmaK1HomF (w + 3) 2 1 0)))
+      (envCons B (envCons X (envCons (finSeqs ZFSet.omega.{u}) ρ))) ↔
+    (B ⊆ ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}) → OCABasisSymm B →
+      (∃ H ∈ M, H ⊆ X ∧ ¬ IsCountableIn M H ∧
+        ∀ x ∈ H, ∀ y ∈ H, x ≠ y → OCAOpenPair B x y) ∨
+      OCASigmaK1HomIn M X B) := by
+  have hT := TransitiveModel.trans (M := M)
+  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
+  have hFS : finSeqs ZFSet.omega.{u} ∈ M := finSeqs_mem_of_mem hW
+  rw [realize_imp, realize_and]
+  have hBSubIff : Realize M (ball 0 (bex 3 (bex 4 (isPair 1 0 2))))
+        (envCons B (envCons X (envCons (finSeqs ZFSet.omega.{u}) ρ))) ↔
+      B ⊆ ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}) := by
+    rw [realize_ball_of_transitive hT hBM]; constructor
+    · intro h p hp
+      have hpM := hT hBM hp
+      have h1 := h p hp
+      rw [realize_bex_of_transitive hT (by simpa using hFS)] at h1
+      obtain ⟨s, hs, h2⟩ := h1
+      rw [realize_bex_of_transitive hT (by simpa using hFS)] at h2
+      obtain ⟨t, ht, h3⟩ := h2
+      rw [realize_isPair hT (by simpa using hpM)] at h3
+      simp only [envCons_zero, envCons_succ] at h3
+      exact h3 ▸ ZFSet.pair_mem_prod.mpr ⟨hs, ht⟩
+    · intro hSub p hp
+      have hpM := hT hBM hp
+      obtain ⟨s, hs, t, ht, rfl⟩ := ZFSet.mem_prod.mp (hSub hp)
+      rw [realize_bex_of_transitive hT (by simpa using hFS)]
+      refine ⟨s, hs, ?_⟩
+      rw [realize_bex_of_transitive hT (by simpa using hFS)]
+      refine ⟨t, ht, ?_⟩
+      rw [realize_isPair hT (by simpa using hpM)]; rfl
+  have hBSymmIff : B ⊆ ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}) →
+      (Realize M (ball 2 (ball 3 ((pairMemF 1 0 2).imp (pairMemF 0 1 2))))
+        (envCons B (envCons X (envCons (finSeqs ZFSet.omega.{u}) ρ))) ↔ OCABasisSymm B) := by
+    intro hBSub
+    rw [realize_ball_of_transitive hT (by simpa using hFS)]
+    constructor
+    · intro h s t hst
+      obtain ⟨hs, ht⟩ := ZFSet.pair_mem_prod.mp (hBSub hst)
+      have h1 := h s hs
+      rw [realize_ball_of_transitive hT (by simpa using hFS)] at h1
+      have h2 := h1 t ht
+      rw [realize_imp, realize_pairMemF (by simpa using hBM),
+        realize_pairMemF (by simpa using hBM)] at h2
+      exact h2 hst
+    · intro hSymm s hs
+      rw [realize_ball_of_transitive hT (by simpa using hFS)]
+      intro t ht
+      rw [realize_imp, realize_pairMemF (by simpa using hBM),
+        realize_pairMemF (by simpa using hBM)]
+      exact hSymm s t
+  rw [hBSubIff, and_imp]
+  refine imp_congr_right fun hBSub => ?_
+  rw [hBSymmIff hBSub]
+  refine imp_congr_right fun _ => ?_
+  rw [realize_or, realize_ocaSigmaK1HomF (w := w + 3) (fs := 2) (X := 1) (B := 0) hw rfl hXM hBM]
+  refine or_congr_left ?_
+  rw [realize_ex]
+  refine exists_congr fun H => and_congr_right fun hHM => ?_
+  rw [realize_and, realize_subset hT hHM,
+    realize_and, realize_not, realize_hasInjectionF hT hHM (by simpa [hw] using hW)]
+  simp only [envCons_zero, envCons_succ, hw]
+  refine and_congr_right fun _ => and_congr_right fun _ => ?_
+  rw [realize_ball_of_transitive hT hHM]
+  refine forall_congr' fun x => imp_congr_right fun hxH => ?_
+  rw [realize_ball_of_transitive hT (by simpa using hHM)]
+  refine forall_congr' fun y => imp_congr_right fun hyH => ?_
+  rw [realize_imp, realize_not, realize_eq,
+    realize_ocaOpenPairF (fs := 5) (B := 3) (x := 1) (y := 0) rfl (by simpa using hBM)]
+  rfl
+
 /-- Closed first-order ZF sentence asserting `OCAAleph1In`. -/
 def ocaAleph1Sentence : ZFFormula :=
   -- `3=w, 2=w1, 1=bw, 0=fs`;
@@ -367,98 +461,6 @@ theorem satisfies_ocaAleph1Sentence {M : Set ZFSet.{u}} [TransitiveModel M] :
   have hBW : omegaFunsIn M ∈ M := omegaFunsIn_mem
   have hFS : finSeqs ZFSet.omega.{u} ∈ M := finSeqs_mem_of_mem hW
   unfold Satisfies ocaAleph1Sentence OCAAleph1In
-  have hBodyIff : Realize M
-      (.all ((ZFFormula.and (subset 0 2) (hasInjectionF 0 3)).imp
-        (.all ((ZFFormula.and (ball 0 (bex 3 (bex 4 (isPair 1 0 2))))
-                (ball 2 (ball 3 ((pairMemF 1 0 2).imp (pairMemF 0 1 2))))).imp
-          (.or (.ex (.and (subset 0 2)
-            (.and (.not (hasInjectionF 0 6))
-              (ball 0 (ball 1 ((ZFFormula.not (.eq 1 0)).imp
-                (ocaOpenPairF 5 3 1 0)))))))
-            (ocaSigmaK1HomF 5 2 1 0))))))
-      (envCons (finSeqs ZFSet.omega.{u}) (envCons (omegaFunsIn M)
-        (envCons (aleph1In M) (envCons ZFSet.omega.{u} (fun _ => ∅))))) ↔
-      ∀ X ∈ M, X ⊆ TransitiveModel.funsIn M ZFSet.omega.{u} ZFSet.omega.{u} →
-        HasInjectionIn M X (aleph1In M) →
-        ∀ B ∈ M, B ⊆ ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}) →
-          OCABasisSymm B →
-          (∃ H ∈ M, H ⊆ X ∧ ¬ IsCountableIn M H ∧
-            ∀ x ∈ H, ∀ y ∈ H, x ≠ y → OCAOpenPair B x y) ∨
-          OCASigmaK1HomIn M X B := by
-    rw [realize_all]
-    refine forall_congr' fun X => imp_congr_right fun hXM => ?_
-    rw [realize_imp, realize_and, realize_subset hT hXM,
-      realize_hasInjectionF hT hXM (by simpa using hW1)]
-    simp only [envCons_zero, envCons_succ, oca_funsIn_omega_eq_omegaFunsIn]
-    rw [and_imp]
-    refine imp_congr_right fun _ => imp_congr_right fun _ => ?_
-    rw [realize_all]
-    refine forall_congr' fun B => imp_congr_right fun hBM => ?_
-    rw [realize_imp, realize_and]
-    have hBSubIff : Realize M (ball 0 (bex 3 (bex 4 (isPair 1 0 2))))
-          (envCons B (envCons X (envCons (finSeqs ZFSet.omega.{u})
-            (envCons (omegaFunsIn M) (envCons (aleph1In M)
-              (envCons ZFSet.omega.{u} (fun _ => ∅))))))) ↔
-        B ⊆ ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}) := by
-      rw [realize_ball_of_transitive hT hBM]; constructor
-      · intro h p hp
-        have hpM := hT hBM hp
-        have h1 := h p hp
-        rw [realize_bex_of_transitive hT (by simpa using hFS)] at h1
-        obtain ⟨s, hs, h2⟩ := h1
-        rw [realize_bex_of_transitive hT (by simpa using hFS)] at h2
-        obtain ⟨t, ht, h3⟩ := h2
-        rw [realize_isPair hT (by simpa using hpM)] at h3
-        simp only [envCons_zero, envCons_succ] at h3
-        exact h3 ▸ ZFSet.pair_mem_prod.mpr ⟨hs, ht⟩
-      · intro hSub p hp
-        have hpM := hT hBM hp
-        obtain ⟨s, hs, t, ht, rfl⟩ := ZFSet.mem_prod.mp (hSub hp)
-        rw [realize_bex_of_transitive hT (by simpa using hFS)]
-        refine ⟨s, hs, ?_⟩
-        rw [realize_bex_of_transitive hT (by simpa using hFS)]
-        refine ⟨t, ht, ?_⟩
-        rw [realize_isPair hT (by simpa using hpM)]; rfl
-    have hBSymmIff : B ⊆ ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}) →
-        (Realize M (ball 2 (ball 3 ((pairMemF 1 0 2).imp (pairMemF 0 1 2))))
-          (envCons B (envCons X (envCons (finSeqs ZFSet.omega.{u})
-            (envCons (omegaFunsIn M) (envCons (aleph1In M)
-              (envCons ZFSet.omega.{u} (fun _ => ∅))))))) ↔ OCABasisSymm B) := by
-      intro hBSub
-      rw [realize_ball_of_transitive hT (by simpa using hFS)]
-      constructor
-      · intro h s t hst
-        obtain ⟨hs, ht⟩ := ZFSet.pair_mem_prod.mp (hBSub hst)
-        have h1 := h s hs
-        rw [realize_ball_of_transitive hT (by simpa using hFS)] at h1
-        have h2 := h1 t ht
-        rw [realize_imp, realize_pairMemF (by simpa using hBM),
-          realize_pairMemF (by simpa using hBM)] at h2
-        exact h2 hst
-      · intro hSymm s hs
-        rw [realize_ball_of_transitive hT (by simpa using hFS)]
-        intro t ht
-        rw [realize_imp, realize_pairMemF (by simpa using hBM),
-          realize_pairMemF (by simpa using hBM)]
-        exact hSymm s t
-    rw [hBSubIff, and_imp]
-    refine imp_congr_right fun hBSub => ?_
-    rw [hBSymmIff hBSub]
-    refine imp_congr_right fun _ => ?_
-    rw [realize_or, realize_ocaSigmaK1HomF (w := 5) (fs := 2) (X := 1) (B := 0) rfl rfl hXM hBM]
-    refine or_congr_left ?_
-    rw [realize_ex]
-    refine exists_congr fun H => and_congr_right fun hHM => ?_
-    rw [realize_and, realize_subset hT hHM,
-      realize_and, realize_not, realize_hasInjectionF hT hHM (by simpa using hW)]
-    refine and_congr_right fun _ => and_congr_right fun _ => ?_
-    rw [realize_ball_of_transitive hT hHM]
-    refine forall_congr' fun x => imp_congr_right fun hxH => ?_
-    rw [realize_ball_of_transitive hT (by simpa using hHM)]
-    refine forall_congr' fun y => imp_congr_right fun hyH => ?_
-    rw [realize_imp, realize_not, realize_eq,
-      realize_ocaOpenPairF (fs := 5) (B := 3) (x := 1) (y := 0) rfl (by simpa using hBM)]
-    rfl
   constructor
   · rintro ⟨w, hwM, hΩ, w1, hw1M, hW1', bw, hbwM, hBW', fs, hfsM, hFS', hBody⟩
     rw [realize_isOmega_iff hT hwM] at hΩ; simp only [envCons_zero] at hΩ; subst hΩ
@@ -467,20 +469,96 @@ theorem satisfies_ocaAleph1Sentence {M : Set ZFSet.{u}} [TransitiveModel M] :
     simp only [envCons_zero] at hBW'; subst hBW'
     rw [realize_ocaIsFinSeqsOmegaF (w := 3) (fs := 0) rfl hfsM] at hFS'
     simp only [envCons_zero] at hFS'; subst hFS'
-    exact hBodyIff.mp hBody
+    rw [realize_all] at hBody
+    intro X hXM hXSub hXInj B hBM
+    have h := hBody X hXM
+    rw [realize_imp, realize_and, realize_subset hT hXM,
+      realize_hasInjectionF hT hXM (by simpa using hW1), realize_all] at h
+    exact (realize_ocaDichotomy (w := 2) rfl hXM hBM).mp
+      (h ⟨oca_funsIn_omega_eq_omegaFunsIn (M := M) ▸ hXSub, hXInj⟩ B hBM)
   · intro hOCA
     refine ⟨ZFSet.omega.{u}, hW, ?_, aleph1In M, hW1, ?_, omegaFunsIn M, hBW, ?_,
-      finSeqs ZFSet.omega.{u}, hFS, ?_, hBodyIff.mpr hOCA⟩
+      finSeqs ZFSet.omega.{u}, hFS, ?_, ?_⟩
     · rw [realize_isOmega_iff hT hW]; rfl
     · rw [realize_isCardSuccF_omega rfl hW1]; rfl
     · rw [realize_isOmegaFunsF (w := 2) (W := 0) rfl hBW]; rfl
     · rw [realize_ocaIsFinSeqsOmegaF (w := 3) (fs := 0) rfl hFS]; rfl
+    · rw [realize_all]
+      intro X hXM
+      rw [realize_imp, realize_and, realize_subset hT hXM,
+        realize_hasInjectionF hT hXM (by simpa using hW1), realize_all]
+      exact fun hX B hBM => (realize_ocaDichotomy (w := 2) rfl hXM hBM).mpr
+        (hOCA X hXM (oca_funsIn_omega_eq_omegaFunsIn (M := M) ▸ hX.1) hX.2 B hBM)
+
+/-- **Todorčević's Open Coloring Axiom inside `M`**: for every `X ⊆ ω^ω` in `M` and every
+symmetric basis `B ⊆ (ω^{<ω}) × (ω^{<ω})` in `M`, either `X` has an uncountable
+`K₀`-homogeneous subset `H ∈ M` or `X` is `σ`-`K₁`-homogeneous in `M`. -/
+def OCAIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
+  ∀ X ∈ M, X ⊆ TransitiveModel.funsIn M ZFSet.omega.{u} ZFSet.omega.{u} →
+    ∀ B ∈ M, B ⊆ ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}) →
+      OCABasisSymm B →
+      (∃ H ∈ M, H ⊆ X ∧ ¬ IsCountableIn M H ∧
+        ∀ x ∈ H, ∀ y ∈ H, x ≠ y → OCAOpenPair B x y) ∨
+      OCASigmaK1HomIn M X B
+
+/-- The full axiom implies its `ℵ₁` restriction. -/
+theorem ocaIn_implies_ocaAleph1In (h : OCAIn M) : OCAAleph1In M :=
+  fun X hXM hXSub _ B hBM hBSub hBSymm => h X hXM hXSub B hBM hBSub hBSymm
+
+/-- Closed first-order ZF sentence asserting `OCAIn`. -/
+def ocaSentence : ZFFormula :=
+  -- outer binders: `2=w, 1=bw, 0=fs` after the three `∃`;
+  -- inside `∀ X`: `3=w, 2=bw, 1=fs, 0=X`;
+  -- inside `∀ B`: `4=w, 3=bw, 2=fs, 1=X, 0=B`.
+  .ex (.and (isOmega 0)
+    (.ex (.and (isOmegaFunsF 1 0)
+      (.ex (.and (ocaIsFinSeqsOmegaF 2 0)
+        (.all ((subset 0 2).imp
+          (.all ((ZFFormula.and (ball 0 (bex 3 (bex 4 (isPair 1 0 2))))
+                  (ball 2 (ball 3 ((pairMemF 1 0 2).imp (pairMemF 0 1 2))))).imp
+            (.or (.ex (.and (subset 0 2)
+              (.and (.not (hasInjectionF 0 5))
+                (ball 0 (ball 1 ((ZFFormula.not (.eq 1 0)).imp
+                  (ocaOpenPairF 5 3 1 0)))))))
+              (ocaSigmaK1HomF 4 2 1 0)))))))))))
+
+theorem isSentence_ocaSentence : ocaSentence.IsSentence := rfl
+
+theorem satisfies_ocaSentence {M : Set ZFSet.{u}} [TransitiveModel M] :
+    Satisfies M ocaSentence ↔ OCAIn M := by
+  have hT := TransitiveModel.trans (M := M)
+  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
+  have hBW : omegaFunsIn M ∈ M := omegaFunsIn_mem
+  have hFS : finSeqs ZFSet.omega.{u} ∈ M := finSeqs_mem_of_mem hW
+  unfold Satisfies ocaSentence OCAIn
+  constructor
+  · rintro ⟨w, hwM, hΩ, bw, hbwM, hBW', fs, hfsM, hFS', hBody⟩
+    rw [realize_isOmega_iff hT hwM] at hΩ; simp only [envCons_zero] at hΩ; subst hΩ
+    rw [realize_isOmegaFunsF (w := 1) (W := 0) rfl hbwM] at hBW'
+    simp only [envCons_zero] at hBW'; subst hBW'
+    rw [realize_ocaIsFinSeqsOmegaF (w := 2) (fs := 0) rfl hfsM] at hFS'
+    simp only [envCons_zero] at hFS'; subst hFS'
+    rw [realize_all] at hBody
+    intro X hXM hXSub B hBM
+    have h := hBody X hXM
+    rw [realize_imp, realize_subset hT hXM, realize_all] at h
+    exact (realize_ocaDichotomy (w := 1) rfl hXM hBM).mp
+      (h (oca_funsIn_omega_eq_omegaFunsIn (M := M) ▸ hXSub) B hBM)
+  · intro hOCA
+    refine ⟨ZFSet.omega.{u}, hW, ?_, omegaFunsIn M, hBW, ?_,
+      finSeqs ZFSet.omega.{u}, hFS, ?_, ?_⟩
+    · rw [realize_isOmega_iff hT hW]; rfl
+    · rw [realize_isOmegaFunsF (w := 1) (W := 0) rfl hBW]; rfl
+    · rw [realize_ocaIsFinSeqsOmegaF (w := 2) (fs := 0) rfl hFS]; rfl
+    · rw [realize_all]
+      intro X hXM
+      rw [realize_imp, realize_subset hT hXM, realize_all]
+      exact fun hX B hBM => (realize_ocaDichotomy (w := 1) rfl hXM hBM).mpr
+        (hOCA X hXM (oca_funsIn_omega_eq_omegaFunsIn (M := M) ▸ hX) B hBM)
 
 end Part1OCADefs
 
 section OCACountableSubsetInjections
-
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
