@@ -29924,8 +29924,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Charatonik, Means on arc-like continua, p. 198",
-      "axioms_or_forcing_note": "ZFC (known to fail for sin(1/x)-curve, pseudo-arc, and Knaster continua)",
-      "status_notes": "Open in ZFC as of 2026. Bacon's 1970 problem asking whether the arc is the unique chainable continuum admitting a mean. Literature check 2026-12-09: reported resolved (yes, in ZFC) by M. Sobolewski, Means on chainable continua, Proc. Amer. Math. Soc. 136 (2008), no. 10, 3701-3707, DOI 10.1090/S0002-9939-08-09414-8, Theorem 2. Independently: A. Illanes and H. Villanueva, 'The arc is the only chainable continuum admitting a mean' (not read); full text audited; not yet formalised here.",
+      "axioms_or_forcing_note": "Affirmative in ZFC.",
+      "status_notes": "Formalised after M. Sobolewski, Means on chainable continua, Proc. Amer. Math. Soc. 136 (2008), 3701–3707, Theorem 2 (DOI 10.1090/S0002-9939-08-09414-8). The proof uses finite graph parity and small-fibre maps onto the interval.",
       "rank": 940,
       "id": "TBE-OP-0940"
     },
