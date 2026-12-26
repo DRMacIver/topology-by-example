@@ -5,6 +5,8 @@ hypotheses: [sequentially-compact, strongly-kc]
 conclusion: sequential
 status: lean
 lean: TopologyByExample.sequentialSpace_of_seqCompactSpace_stronglyKC
+references:
+  - {source: dow-2017-c-closed, locator: 'Section 2', note: 'statement, for regular Hausdorff spaces'}
 ---
 ## Statement
 

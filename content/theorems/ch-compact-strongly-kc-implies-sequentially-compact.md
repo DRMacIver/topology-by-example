@@ -6,6 +6,8 @@ conclusion: sequentially-compact
 axioms: [ch]
 status: lean
 lean: TopologyByExample.StronglyKCSpace.seqCompact_of_ch
+references:
+  - {source: dow-2017-c-closed, locator: 'abstract', note: 'reports the theorem of Ismail and Nyikos that compact Hausdorff strongly KC spaces are sequential if $2^{\mathfrak t}>2^\omega$'}
 ---
 ## Statement
 
