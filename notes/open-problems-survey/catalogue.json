@@ -26995,7 +26995,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Glasner & Megrelishvili, Representations of Dynamical Systems on Banach Spaces, Question 10.5 (universal case), p. 457",
       "axioms_or_forcing_note": "ZFC question; equivalent to Rosenthal representability of all Polish groups by Uspenskij's universality theorem.",
-      "status_notes": "Remains open; linked to whether tame functions separate points and closed sets on Homeo([0,1]^N).",
+      "status_notes": "This is equivalent to TBE-OP-0637. The homeomorphism group of the Hilbert cube contains an isomorphic topological copy of every separable metrizable group. The representation question for the universal group remains open.",
       "rank": 836,
       "id": "TBE-OP-0836"
     },
@@ -55275,7 +55275,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 5, p. 8",
       "axioms_or_forcing_note": "ZFC. Holds when E is a Hilbert space (Corollary 4.15) or when each value is compact or finite-dimensional (Proposition 2.15).",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "The decreasing tail constraints in ℝ × ℓ¹(ω₁) give a counterexample on ω₁. Constant approximate selections exist at every accuracy. An exact continuous selection would be eventually constant, which is incompatible with the constraints.",
       "rank": 1836,
       "id": "TBE-OP-1836"
     },
@@ -55303,7 +55303,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Questions 1 & 2, p. 5",
       "axioms_or_forcing_note": "ZFC. Equivalent to Question 1 via shifting by g.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "A counterexample on the collectionwise normal strip ω₁ × [0,1] has singleton values wherever it omits zero. It comes from prescribing boundary values in TBE-OP-2250.",
       "rank": 1837,
       "id": "TBE-OP-1837"
     },
@@ -65203,7 +65203,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 52 (Koszmider), Question 18, p. 576",
       "axioms_or_forcing_note": "Exists under CH (Koszmider); ZFC existence is open.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "The Koszmider–Laustsen compactification in TBE-OP-0752 is scattered and nonmetrizable. A bounded linear embedding has a continuous linear inverse on its range, which gives the stated factorization in ZFC.",
       "rank": 2188,
       "id": "TBE-OP-2188"
     },
@@ -66940,7 +66940,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 10, p. 16",
       "axioms_or_forcing_note": "ZFC. Holds for paracompact X and for C_c'(E)-valued maps.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "On ω₁ × [0,1] a lower semicontinuous family of closed linear subspaces admits the zero selection. Its constant selection along the bottom edge cannot extend. Every global selection vanishes somewhere on that edge.",
       "rank": 2250,
       "id": "TBE-OP-2250"
     },
@@ -79783,7 +79783,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 3, p. 6",
       "axioms_or_forcing_note": "ZFC. Stronger version of Question 2.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "In the counterexample obtained by prescribing the boundary values of TBE-OP-2250, the same constant selects at every point where zero is unavailable. There is no global continuous selection.",
       "rank": 2705,
       "id": "TBE-OP-2705"
     },
@@ -111753,7 +111753,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 4, p. 6",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "The Lean predicate IsPfNormal asks for locally finite open refinements of point-finite open covers. The deleted ordinal square satisfies this condition by countable compactness and fails normality. A real interval selection would imply normality. In §2.3 of the source, PF-normality requires every point-finite open cover to be normal. TBE-OP-11740 retains the question with this stronger covering hypothesis.",
+      "status_notes": "The Lean predicate IsPfNormal asks for locally finite open refinements of point-finite open covers. The deleted ordinal square satisfies this condition by countable compactness and fails normality. A real interval selection would imply normality. In §2.3 of the source, PF-normality requires every point-finite open cover to be normal. The ordinal strip counterexample for TBE-OP-11740 also satisfies this stronger covering hypothesis.",
       "rank": 3844,
       "id": "TBE-OP-3850"
     },
@@ -335552,7 +335552,7 @@
       "bounty": 30
     },
     {
-      "lean_name": "TopologyByExample.OpenProblems.PointFinitePartitions.GutevPointFinitePartitionsBanachLscGlobalMapOffZeroSelection",
+      "lean_name": "TopologyByExample.OpenProblems.QagtPartQ2.GutevPointFinitePartitionsBanachLscGlobalMapOffZeroSelection",
       "lean_module": "TopologyByExample.OpenProblems.PointFinitePartitions",
       "lean_file": "lean/TopologyByExample/OpenProblems/PointFinitePartitions.lean",
       "lean_line": 41,
@@ -335575,7 +335575,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "§2.3, p. 4, and Question 4, p. 6",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "The partition hypothesis yields normality of the space and locally finite open refinements. The counterexample for TBE-OP-3850 fails this stronger hypothesis.",
+      "status_notes": "The countably compact normal strip ω₁ × [0,1] has partitions of unity subordinate to all point-finite open covers. The same closed convex field as in TBE-OP-2705 gives a counterexample even under this stronger covering hypothesis.",
       "rank": 11693,
       "id": "TBE-OP-11740",
       "follow_up_to": "TBE-OP-3850",
