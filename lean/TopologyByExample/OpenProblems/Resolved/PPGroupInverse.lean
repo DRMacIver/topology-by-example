@@ -17,7 +17,7 @@ then H = ⋂ Vₙ is stable under taking inverses.
 
 For h ∈ H and W a small identity neighborhood, take a cluster point z
 of the sets Vₙ ∩ hⁿW. Choose m and v,t ∈ W with hᵐv = zt. Only now
-choose n > m with hⁿu = ztw t⁻¹ for some u,w ∈ W. Then
+choose n > m with hⁿu = ztwt⁻¹ for some u,w ∈ W. Then
 h⁻¹vw = hⁿ⁻ᵐ⁻¹ut. The left side is close to h⁻¹, while the right side
 belongs to HWW. The order of choices allows conjugation by a fixed
 element, without commutativity or continuity of inversion.
