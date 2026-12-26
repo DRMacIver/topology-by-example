@@ -11,6 +11,7 @@ public import TopologyByExample.OpenProblems.Resolved.CohenCompacta.SouslinTree
 import TopologyByExample.OpenProblems.Resolved.CohenCompacta.Profiles
 import TopologyByExample.OpenProblems.Resolved.IntervalBranches.Profiles
 import TopologyByExample.Operators.Sum
+import TopologyByExample.Operators.WedgeBlowUpCovering
 import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
@@ -79,7 +80,7 @@ private theorem wedge_with_branch {X Y : Type} [TopologicalSpace X] [Topological
   exact ⟨Z, inferInstance, WedgeAt.compactSpace_iff.mpr ⟨inferInstance, inferInstance⟩,
     inferInstance, (mk_le_of_surjective hsur).trans (cardinalityAtMostContinuum_sum_iff.mpr
       ⟨hc, hy⟩), countablyTightSpace_of_continuous_surjective_compact_t2 hq hsur,
-    fun _ ↦ hn (WedgeAt.seqCompactSpace_left (x := x) (y := y)),
+    fun h ↦ hn (WedgeAt.seqCompactSpace_iff.mp h).1,
     WedgeAt.hasNontrivialConvergentSequence_of_right,
     (WedgeAt.completelyNormalSpace_iff isClosed_singleton isClosed_singleton).mpr
       ⟨inferInstance, inferInstance⟩,

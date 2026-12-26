@@ -9,6 +9,7 @@ public import TopologyByExample.OpenProblems.CompactProfiles
 public import TopologyByExample.OpenProblems.Resolved.CohenCompacta.Model
 import TopologyByExample.OpenProblems.Resolved.IntervalBranches.Profiles
 import TopologyByExample.Operators.OnePoint
+import TopologyByExample.Operators.WedgeBlowUpCovering
 import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 import TopologyByExample.Spaces.LongRay
 import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
@@ -80,7 +81,7 @@ public theorem op5860_of_cohen (h : CohenHypothesis) :
       (ccc_of_continuous_surjective WedgeAt.continuous_retractRight hr e)),
     fun _ ↦ closed_long_ray_not_countablyTight
       (countablyTightSpace_of_continuous_surjective_compact_t2 WedgeAt.continuous_retractRight hr),
-    fun _ ↦ hn (WedgeAt.seqCompactSpace_left (x := x) (y := (∞ : Y))),
+    fun h ↦ hn (WedgeAt.seqCompactSpace_iff.mp h).1,
     WedgeAt.hasNontrivialConvergentSequence_of_right,
     (WedgeAt.completelyNormalSpace_iff isClosed_singleton isClosed_singleton).mpr
       ⟨inferInstance, hp⟩,
