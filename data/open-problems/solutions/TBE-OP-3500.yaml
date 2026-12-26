@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3500
+resolution: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Cube.op3500
+notes: >-
+  No in ZFC for the universal question of A. V. Arhangel'skii,
+  Open Problems in Topology (1990), Ch. 31, Problem 36, p. 612.
+  On a sufficiently large cube, a finite-arity Erdős–Rado argument
+  gives many coordinates with uniform behavior for extensions of
+  Boolean cylinder functions. In each of n rows, a vertex either
+  misses an endpoint or changes bit at an adjacent pair of fine grid
+  positions. Equality conditions on such pairs cost little at the
+  grid argument, by continuity at a function retaining only endpoint
+  conditions. Combining independent grids for all n contradicts the
+  existence of finitely many controlling point evaluations at zero.
+  This leaves the smallest possible counterexample cardinal undecided.
