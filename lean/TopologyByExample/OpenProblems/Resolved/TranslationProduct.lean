@@ -8,6 +8,7 @@ module
 public import TopologyByExample.OpenProblems.FrontierMined.MonographQuestions
 import TopologyByExample.OpenProblems.Solutions.PeriodicBooleanGroup
 import TopologyByExample.Spaces.VanMill.Main
+import TopologyByExample.Theorems.TinyBundle062
 import Mathlib.GroupTheory.Perm.ViaEmbedding
 
 /-!
@@ -25,7 +26,8 @@ The connected factor is due to J. van Mill, *A topological group having no homeo
 than translations*, Trans. Amer. Math. Soc. 280 (1983), 491–498.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the
-direction of Deklan Webster.
+direction of Deklan Webster. The application to TBE-OP-11651 was written by Codex
+(OpenAI's GPT-6 model) working under the direction of Evgenii Pavlov.
 -/
 
 open Set Topology TopologicalSpace Function
@@ -189,6 +191,21 @@ public theorem op11656 : FrontierMined.HomeomorphismObstructionRowMUA11656 := by
     ((Prod.snd_surjective (α := V) (β := Z)).denseRange.separableSpace continuous_snd)
   refine ⟨V × Z, inferInstance, inferInstance, torsion, not_strongly,
     ⟨fun D _ hDc hD _ _ ↦ (hns ⟨D, hDc, hD⟩).elim⟩, ?_⟩
+  obtain ⟨g₁, h₁⟩ := (inferInstance : AdmitsTopologicalGroupStructure V).out
+  obtain ⟨g₂, h₂⟩ := hgrp.out
+  exact ⟨⟨inferInstance, inferInstance⟩⟩
+
+/-- **TBE-OP-11651.** The same product as in TBE-OP-11656 has discontinuous compact-open
+group operations. Otherwise continuity would descend to the totally separated factor. -/
+public theorem op11651 : FrontierMined.HomeomorphismObstructionRowMUA11651 := by
+  obtain ⟨Z, t, htwo, htor, _, ht, hconn, _, _, hbad, _, _, _, hgrp⟩ :=
+    Solutions.PeriodicBooleanGroup.op6293
+  have hsep := totallySeparated hconn
+  have : Nontrivial Z := by
+    by_contra! h
+    exact hconn inferInstance
+  refine ⟨V × Z, inferInstance, inferInstance, torsion, fun _ ↦
+    hbad (HomeoGroups.prod_compactOpenHomeoGroup_right (X := V)), not_strongly, ?_⟩
   obtain ⟨g₁, h₁⟩ := (inferInstance : AdmitsTopologicalGroupStructure V).out
   obtain ⟨g₂, h₂⟩ := hgrp.out
   exact ⟨⟨inferInstance, inferInstance⟩⟩
