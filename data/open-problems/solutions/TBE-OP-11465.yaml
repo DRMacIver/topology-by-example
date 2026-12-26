@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11465
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11465
+points: 10
+notes: >-
+  Take a power of a cofinite space, with coordinates indexing tests by disjoint closed
+  subsets of the unit interval. For any two distinct points in a basic open box,
+  construct an arc between them by prescribing closed fibres in each coordinate. The
+  tests ensure that the interval topology is recovered on the image. The cube is
+  prespectral. Finite changes of a constant function show that it is not
+  Fréchet–Urysohn.
