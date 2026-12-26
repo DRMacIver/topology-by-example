@@ -35,7 +35,8 @@ namespace TopologyByExample.FiniteChains
 open Forcing TransitiveModel CompactPoints FarRelationRows
 
 /-- Finitely many neighbourhoods give a pair of far sets. -/
-private theorem PointFamily.exists_pair {V : Set ZFSet.{u}} [TransitiveModel V]
+private theorem _root_.TopologyByExample.Forcing.CompactPoints.PointFamily.exists_pair
+    {V : Set ZFSet.{u}} [TransitiveModel V]
     {I R k X C : ZFSet.{u}} (S : PointFamily V I R k) (hX : ZFSet.IsFunc I (reals V) X)
     (hC : ZFSet.IsFunc I (reals V) C) (hR : ∀ j ∈ I, Far R (co (apply X j)) (apply C j))
     {s : Set ZFSet.{u}} (hs : s.Finite) (hne : s.Nonempty) (hs1 : ∀ x ∈ s, x ∈ I) :
@@ -72,7 +73,8 @@ private theorem PointFamily.exists_pair {V : Set ZFSet.{u}} [TransitiveModel V]
     · exact (S.isUltra hi).up ((h' i hi).1 ⟨x, hx, h⟩) hu fun _ h ↦ ZFSet.mem_union.mpr (.inr h)
 
 /-- **The forcing with finite chains adds a free sequence.** -/
-theorem PointFamily.hasFreeSequenceOver {M : CTM.{u}} {I R k : ZFSet.{u}}
+theorem _root_.TopologyByExample.Forcing.CompactPoints.PointFamily.hasFreeSequenceOver
+    {M : CTM.{u}} {I R k : ZFSet.{u}}
     (S : PointFamily M.carrier I R k) {N : CTM.{u}} (hMN : M.carrier ⊆ N.carrier)
     (h1 : aleph1In N.carrier = aleph1In M.carrier) {E : ChainSys N.carrier} {X C : ZFSet.{u}}
     (hPt : E.Pt = I) (hX : ZFSet.IsFunc I (reals M.carrier) X)
@@ -150,12 +152,12 @@ free sequence for `R`. -/
 theorem TreeGround.exists_poset {M : CTM.{u}} {I R k z W : ZFSet.{u}}
     (S : TreeGround M.carrier I R k z W)
     (hz : ∀ j ∈ I, ∃ A ∈ reals M.carrier, ∃ a ∈ reals M.carrier, Far R A a ∧ In k j A ∧ a ∈ z)
-    {G : Set ZFSet.{u}} (hG : IsGeneric (clPoset S.fam S.mem S.ultra) G) :
+    {G : Set ZFSet.{u}} (hG : IsGeneric (descend S.fam S.mem S.ultra) G) :
     ∃ P : ForcingPoset (M.extend _ hG).carrier, IsProperIn (M.extend _ hG).carrier P ∧
       ∀ K (hK : IsGeneric P K), IsBinarySouslinTreeIn ((M.extend _ hG).extend _ hK).carrier W ∧
         HasFreeSequenceOver M.carrier ((M.extend _ hG).extend _ hK).carrier R := by
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have hQ := clPoset_isCountablyClosed S.fam S.mem S.ultra S.noFree
+  have hQ := descend_isCountablyClosed S.fam S.mem S.ultra S.noFree
   have hW' := countablyClosed_preserves_souslin_tree M _ hQ hG S.tree_mem S.tree
   have h1 := countablyClosed_aleph1In_eq M _ hQ hG
   obtain ⟨D, hS, hPt, X, -, C, -, hX, hC, hR, hinn, hok⟩ :=

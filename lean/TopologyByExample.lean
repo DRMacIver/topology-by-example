@@ -1088,6 +1088,7 @@ public import TopologyByExample.Forcing.CompactLSpaces.Transfer
 public import TopologyByExample.Forcing.CompactLSpaces.Tuples
 public import TopologyByExample.Forcing.CompactPoints.Adherence
 public import TopologyByExample.Forcing.CompactPoints.Books
+public import TopologyByExample.Forcing.CompactPoints.ClosedPoset
 public import TopologyByExample.Forcing.CompactPoints.ClosedTower
 public import TopologyByExample.Forcing.CompactPoints.Code
 public import TopologyByExample.Forcing.CompactPoints.Collapse
@@ -2841,8 +2842,6 @@ public import TopologyByExample.Forcing.ProperTreeAxiom.Names
 public import TopologyByExample.Forcing.ProperTreeAxiom.OpenColouring
 public import TopologyByExample.Forcing.ProperTreeAxiom.OpenColouringAxiom
 public import TopologyByExample.Forcing.ProperTreeAxiom.PointChain
-public import TopologyByExample.Forcing.ProperTreeAxiom.PointFamily
-public import TopologyByExample.Forcing.ProperTreeAxiom.PointPoset
 public import TopologyByExample.Forcing.ProperTreeAxiom.PointSequence
 public import TopologyByExample.Forcing.ProperTreeAxiom.PointsFull
 public import TopologyByExample.Forcing.ProperTreeAxiom.Pseudointersection

@@ -44,8 +44,8 @@ open Forcing TransitiveModel CompactPoints TreePoset FarRelationRows
 /-- The point `i` meets the requirement `Y`: for each pair of `i` and a node in `Y` there is a
 longer node such that a condition in `H` is in the closure of a countable set of points of `Y`. -/
 @[expose] def Meets (V : Set ZFSet.{u}) [TransitiveModel V] (I R k z W H Y i : ZFSet.{u}) : Prop :=
-  ∀ t ∈ W, ZFSet.pair i t ∈ Y → ∃ t' ∈ W, t ⊆ t' ∧ ∃ c ∈ conds V I R k z, ∃ q ∈ H,
-    ClLe V R k q c ∧ ∀ y ∈ c, ∃ s ∈ W, s ⊆ t' ∧ ZFSet.pair y s ∈ Y
+  ∀ t ∈ W, ZFSet.pair i t ∈ Y → ∃ t' ∈ W, t ⊆ t' ∧ ∃ c ∈ closers V I R k z, ∃ q ∈ H,
+    CloserLe V R k q c ∧ ∀ y ∈ c, ∃ s ∈ W, s ⊆ t' ∧ ZFSet.pair y s ∈ Y
 
 /-- The point `j` contains a set which is far from `X`. -/
 @[expose] def OffPt (V : Set ZFSet.{u}) [TransitiveModel V] (R k X j : ZFSet.{u}) : Prop :=
@@ -54,7 +54,7 @@ longer node such that a condition in `H` is in the closure of a countable set of
 namespace TreeGround
 
 variable {M : CTM.{u}} {I R k z W Y H : ZFSet.{u}} (S : TreeGround M.carrier I R k z W)
-  {G : Set ZFSet.{u}} (hG : IsGeneric (clPoset S.fam S.mem S.ultra) G)
+  {G : Set ZFSet.{u}} (hG : IsGeneric (descend S.fam S.mem S.ultra) G)
 
 include S
 
@@ -71,7 +71,7 @@ theorem definable_adh_of_subset {N : Set ZFSet.{u}} [TransitiveModel N] (hMN : M
 
 omit S in
 theorem definable_clLe_of_subset {N : Set ZFSet.{u}} [TransitiveModel N] (hMN : M.carrier ⊆ N)
-    (hR : R ∈ M.carrier) (hk : k ∈ M.carrier) : Definable2 N (ClLe M.carrier R k) :=
+    (hR : R ∈ M.carrier) (hk : k ∈ M.carrier) : Definable2 N (CloserLe M.carrier R k) :=
   .ball' (.var 0) ((definable_adh_of_subset hMN hR hk).app (.var 2) (.var 0))
 
 theorem definable_meets {N : Set ZFSet.{u}} [TransitiveModel N] (hMN : M.carrier ⊆ N)
@@ -85,18 +85,19 @@ theorem definable_meets {N : Set ZFSet.{u}} [TransitiveModel N] (hMN : M.carrier
 include hG in
 /-- **Requirements given by sets of pairs.** -/
 theorem exists_meets (hY : Y ∈ (M.extend _ hG).carrier) (hH : ∀ q, q ∈ H ↔ q ∈ G) :
-    ∃ q ∈ G, ∀ b ∈ conds M.carrier I R k z, ClLe M.carrier R k b q →
-      ∃ a ∈ conds M.carrier I R k z, ClLe M.carrier R k a b ∧
+    ∃ q ∈ G, ∀ b ∈ closers M.carrier I R k z, CloserLe M.carrier R k b q →
+      ∃ a ∈ closers M.carrier I R k z, CloserLe M.carrier R k a b ∧
         ∀ i ∈ I, Adh M.carrier R k a (In k i) → Meets M.carrier I R k z W H Y i := by
   let N := (M.extend _ hG).carrier
   have hsub : M.carrier ⊆ N := subset_genericExtension _ hG.one_mem
   have hX := S.conds_in
   have hW := S.tree_mem
   have hL := S.fam.definable_condLe
-  have hle {p q : ZFSet.{u}} (hp : p ∈ conds M.carrier I R k z) (hq : q ∈ conds M.carrier I R k z)
-      (h : ClLe M.carrier R k p q) : (clPoset S.fam S.mem S.ultra).Le p q :=
-    (clPoset_le _ _ _).mpr ⟨hp, hq, h⟩
-  have hGc {q : ZFSet.{u}} (hq : q ∈ G) : q ∈ conds M.carrier I R k z := hG.subset hq
+  have hle {p q : ZFSet.{u}} (hp : p ∈ closers M.carrier I R k z)
+      (hq : q ∈ closers M.carrier I R k z) (h : CloserLe M.carrier R k p q) :
+      (descend S.fam S.mem S.ultra).Le p q :=
+    (descend_le _ _ _).mpr ⟨hp, hq, h⟩
+  have hGc {q : ZFSet.{u}} (hq : q ∈ G) : q ∈ closers M.carrier I R k z := hG.subset hq
   have hIN := hsub S.fam.idx_mem
   have hWN := hsub hW
   -- the closure of `Y` under longer nodes
@@ -135,10 +136,11 @@ theorem exists_meets (hY : Y ∈ (M.extend _ hG).carrier) (hH : ∀ q, q ∈ H �
   have hA : Definable2 M.carrier A := .ball' (.const hW) (.bex' (.const hW)
     (.and (.subset' (.var 1) (.var 0)) (.or (hgood.app (.var 2) (.var 0))
       (hmiss.app (.var 2) (.var 3) (.var 0)))))
-  let D := ZFSet.sep (fun q ↦ ∀ q₁ ∈ conds M.carrier I R k z, ClLe M.carrier R k q₁ q →
-    ∀ b ∈ conds M.carrier I R k z, ClLe M.carrier R k b q →
-      ∃ q' ∈ conds M.carrier I R k z, ClLe M.carrier R k q' q₁ ∧
-        ∃ a ∈ conds M.carrier I R k z, ClLe M.carrier R k a b ∧ A q' a) (conds M.carrier I R k z)
+  let D := ZFSet.sep (fun q ↦ ∀ q₁ ∈ closers M.carrier I R k z, CloserLe M.carrier R k q₁ q →
+    ∀ b ∈ closers M.carrier I R k z, CloserLe M.carrier R k b q →
+      ∃ q' ∈ closers M.carrier I R k z, CloserLe M.carrier R k q' q₁ ∧
+        ∃ a ∈ closers M.carrier I R k z, CloserLe M.carrier R k a b ∧ A q' a)
+    (closers M.carrier I R k z)
   have hD : D ∈ M.carrier := by
     refine sep_mem_of_definable ?_ hX
     exact .ball' (.const hX) (.imp (hL.app (.var 0) (.var 1)) (.ball' (.const hX)
@@ -150,14 +152,15 @@ theorem exists_meets (hY : Y ∈ (M.extend _ hG).carrier) (hH : ∀ q, q ∈ H �
   obtain ⟨hq, hqs⟩ := ZFSet.mem_sep.mp hqD
   refine ⟨q, hqG, fun b hb hbq ↦ ?_⟩
   have hbM := TransitiveModel.trans hX hb
-  let D' := ZFSet.sep (fun q' ↦ ∃ a ∈ conds M.carrier I R k z, ClLe M.carrier R k a b ∧ A q' a)
-    (conds M.carrier I R k z)
+  let D' := ZFSet.sep (fun q' ↦
+    ∃ a ∈ closers M.carrier I R k z, CloserLe M.carrier R k a b ∧ A q' a)
+    (closers M.carrier I R k z)
   have hD'd : Definable1 M.carrier fun q' ↦
-      ∃ a ∈ conds M.carrier I R k z, ClLe M.carrier R k a b ∧ A q' a :=
+      ∃ a ∈ closers M.carrier I R k z, CloserLe M.carrier R k a b ∧ A q' a :=
     .bex' (.const hX) (.and (hL.app (.var 0) (.const hbM)) (hA.app (.var 1) (.var 0)))
   obtain ⟨q', hq'G, hq'D, -⟩ := hG.meets_denseBelow hqG (sep_mem_of_definable hD'd hX)
     fun p _ hpq ↦ by
-      obtain ⟨hp, -, hpq⟩ := (clPoset_le _ _ _).mp hpq
+      obtain ⟨hp, -, hpq⟩ := (descend_le _ _ _).mp hpq
       obtain ⟨q', hq', hqp, h⟩ := hqs p hp hpq b hb hbq
       exact ⟨q', ZFSet.mem_sep.mpr ⟨hq', h⟩, hle hq' hp hqp⟩
   obtain ⟨hq', a, ha, hab, haA⟩ := ZFSet.mem_sep.mp hq'D
@@ -169,7 +172,7 @@ theorem exists_meets (hY : Y ∈ (M.extend _ hG).carrier) (hH : ∀ q, q ∈ H �
     exact ⟨s, hs, hts, c, hc, q', (hH q').mpr hq'G, hqc, fun y hy ↦
       hΦY hq'G (S.sub hc hy) hs (hcΦ y hy)⟩
   · obtain ⟨r, hr, hrp, hrq⟩ := hG.directed hp hq'G
-    exact (h r (hGc hr) ((clPoset_le _ _ _).mp hrq).2.2 s hs (fun _ h ↦ h) i hi hia
+    exact (h r (hGc hr) ((descend_le _ _ _).mp hrq).2.2 s hs (fun _ h ↦ h) i hi hia
       ⟨t, ht, hts, hEm _ _ _ hrp hpE⟩).elim
 
 include hG in
@@ -182,9 +185,9 @@ theorem exists_common_point (hH : ∀ q, q ∈ H ↔ q ∈ G) (hHN : H ∈ (M.ex
     ∃ i ∈ I, (∀ b ∈ c, Adh M.carrier R k b (In k i)) ∧
       ∀ Y ∈ e, Meets M.carrier I R k z W H Y i := by
   let N := (M.extend _ hG).carrier
-  let X := conds M.carrier I R k z
+  let X := closers M.carrier I R k z
   have hsub : M.carrier ⊆ N := subset_genericExtension _ hG.one_mem
-  have hQ := clPoset_isCountablyClosed S.fam S.mem S.ultra S.noFree
+  have hQ := descend_isCountablyClosed S.fam S.mem S.ultra S.noFree
   have hω : ZFSet.omega ∈ N := omega_mem
   have hXN : X ∈ N := hsub S.conds_in
   have hIN : I ∈ N := hsub S.fam.idx_mem
@@ -196,7 +199,7 @@ theorem exists_common_point (hH : ∀ q, q ∈ H ↔ q ∈ G) (hHN : H ∈ (M.ex
   have hp₀H := (hH p₀).mpr hp₀
   -- a condition below countably many members of the filter
   have hlow {d : ZFSet.{u}} (hd : d ∈ N) (hdH : d ⊆ H) (hdc : IsCountableIn N d) :
-      ∃ q ∈ G, ∀ b ∈ d, ClLe M.carrier R k q b := by
+      ∃ q ∈ G, ∀ b ∈ d, CloserLe M.carrier R k q b := by
     by_cases hne : ∃ b, b ∈ d
     swap
     · exact ⟨p₀, hp₀, fun b hb ↦ (hne ⟨b, hb⟩).elim⟩
@@ -209,10 +212,10 @@ theorem exists_common_point (hH : ∀ q, q ∈ H ↔ q ∈ G) (hHN : H ∈ (M.ex
           (hH _).mp (hdH (apply_mem_codomain hff hn))
     refine ⟨q, hq, fun b hb ↦ ?_⟩
     obtain ⟨n, hn, hnb⟩ := hfs b hb
-    exact apply_eq_of_mem (isFunction_of_isFunc hff) hnb ▸ ((clPoset_le _ _ _).mp (h n hn)).2.2
+    exact apply_eq_of_mem (isFunction_of_isFunc hff) hnb ▸ ((descend_le _ _ _).mp (h n hn)).2.2
   -- the conditions given by the sets of pairs
-  let P (Y q : ZFSet.{u}) := q ∈ H ∧ ∀ b ∈ X, ClLe M.carrier R k b q →
-    ∃ a ∈ X, ClLe M.carrier R k a b ∧
+  let P (Y q : ZFSet.{u}) := q ∈ H ∧ ∀ b ∈ X, CloserLe M.carrier R k b q →
+    ∃ a ∈ X, CloserLe M.carrier R k a b ∧
       ∀ i ∈ I, Adh M.carrier R k a (In k i) → Meets M.carrier I R k z W H Y i
   have hP : Definable2 N P := .and (.mem' (.var 1) (.const hHN)) (.ball' (.const hXN)
     (.imp (hL.app (.var 0) (.var 2)) (.bex' (.const hXN) (.and (hL.app (.var 0) (.var 1))
@@ -230,7 +233,7 @@ theorem exists_common_point (hH : ∀ q, q ∈ H ↔ q ∈ G) (hHN : H ∈ (M.ex
       exact apply_eq_of_mem (isFunction_of_isFunc hgf) hY ▸ (hgs Y hYe).1)
     (isCountableIn_union hc (ran_mem hg) hcc hgc)
   have hqX : q ∈ X := hG.subset hq
-  have hqc (b) (hb : b ∈ c) : ClLe M.carrier R k q b := hql b (ZFSet.mem_union.mpr (.inl hb))
+  have hqc (b) (hb : b ∈ c) : CloserLe M.carrier R k q b := hql b (ZFSet.mem_union.mpr (.inl hb))
   have hpt {a : ZFSet.{u}} (ha : a ∈ X) : ∃ i ∈ I, i ∈ a := by
     by_contra! hno
     obtain rfl : a = ∅ := (ZFSet.eq_empty _).mpr fun i hi ↦ hno i (S.sub ha hi) hi
@@ -242,13 +245,13 @@ theorem exists_common_point (hH : ∀ q, q ∈ H ↔ q ∈ G) (hHN : H ∈ (M.ex
   obtain ⟨Y₀, hY₀⟩ := hne
   obtain ⟨y, hy, hyf, hys⟩ := hasSurjectionIn_of_hasInjectionIn he hω hY₀ hec
   -- a decreasing sequence of conditions which treats the sets of pairs
-  let X' := ZFSet.sep (fun a ↦ ClLe M.carrier R k a q) X
+  let X' := ZFSet.sep (fun a ↦ CloserLe M.carrier R k a q) X
   have hqN : q ∈ N := TransitiveModel.trans hXN hqX
-  have hX'd : Definable1 N fun a ↦ ClLe M.carrier R k a q := hL.app (.var 0) (.const hqN)
+  have hX'd : Definable1 N fun a ↦ CloserLe M.carrier R k a q := hL.app (.var 0) (.const hqN)
   have hX' : X' ∈ N := sep_mem_of_definable hX'd hXN
   obtain ⟨a, ha, haf, ha0, has⟩ := exists_sequence_of_definable (M := N) hX'
     (ZFSet.mem_sep.mpr ⟨hqX, S.fam.condLe_refl (S.sub hqX)⟩)
-    (R := fun n x x' ↦ ClLe M.carrier R k x' x ∧ ∀ i ∈ I, Adh M.carrier R k x' (In k i) →
+    (R := fun n x x' ↦ CloserLe M.carrier R k x' x ∧ ∀ i ∈ I, Adh M.carrier R k x' (In k i) →
       Meets M.carrier I R k z W H (apply y n) i)
     (.and (hL.app (.var 2) (.var 1)) (.ball' (.const hIN) (.imp (had.app (.var 3) (.var 0))
       (hmt.app (defTerm_apply hy (.var 1)) (.var 0))))) fun n hn x hx ↦ by
@@ -315,7 +318,7 @@ theorem exists_nbhds (hz : ∀ j ∈ I, ∃ A ∈ reals M.carrier, ∃ a ∈ rea
       have hjM := TransitiveModel.trans hI hj
       let D := ZFSet.sep (fun q ↦ ∃ p ∈ ZFSet.prod (reals M.carrier) (reals M.carrier),
         OffPt M.carrier R k (fst p) j ∧ Far R (co (fst p)) (snd p) ∧
-          ∀ i ∈ I, Adh M.carrier R k q (In k i) → In k i (snd p)) (conds M.carrier I R k z)
+          ∀ i ∈ I, Adh M.carrier R k q (In k i) → In k i (snd p)) (closers M.carrier I R k z)
       have hDd : Definable1 M.carrier fun q ↦ ∃ p ∈ ZFSet.prod (reals M.carrier) (reals M.carrier),
           OffPt M.carrier R k (fst p) j ∧ Far R (co (fst p)) (snd p) ∧
             ∀ i ∈ I, Adh M.carrier R k q (In k i) → In k i (snd p) := by
@@ -332,7 +335,7 @@ theorem exists_nbhds (hz : ∀ j ∈ I, ∃ A ∈ reals M.carrier, ∃ a ∈ rea
           (singleton_mem hEM) (fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hE)
           (isCountableIn_singleton hEM) fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ ⟨a, ha, haz, h6⟩
         refine ⟨q, ZFSet.mem_sep.mpr ⟨hq, ZFSet.pair X C, ZFSet.pair_mem_prod.mpr ⟨hX, hC⟩, ?_⟩,
-          (clPoset_le _ _ _).mpr ⟨hq, hp, hqp⟩⟩
+          (descend_le _ _ _).mpr ⟨hq, hp, hqp⟩⟩
         rw [fst_pair, snd_pair]
         exact ⟨⟨A, hA, S.fam.symm hA hX h1, hjA⟩, h3, fun i hi h ↦
           ((S.fam.isUltra hi).ultra hC).resolve_right

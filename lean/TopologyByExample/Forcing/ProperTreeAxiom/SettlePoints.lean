@@ -51,18 +51,18 @@ variable {a b c d q q' q₀ q₁ s t t₀ : ZFSet.{u}} {Φ : ZFSet.{u} → ZFSet
 /-- The condition `q` is in the closure of a countable set of points related to `q` and `t`. -/
 @[expose] def IsGood (V : Set ZFSet.{u}) [TransitiveModel V] (I R k z : ZFSet.{u})
     (Φ : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop) (q t : ZFSet.{u}) : Prop :=
-  ∃ c ∈ conds V I R k z, ClLe V R k q c ∧ ∀ y ∈ c, Φ q y t
+  ∃ c ∈ closers V I R k z, CloserLe V R k q c ∧ ∀ y ∈ c, Φ q y t
 
 /-- No condition below `q` consists of points related to one stronger pair. -/
 @[expose] def IsPoor (V : Set ZFSet.{u}) [TransitiveModel V] (I R k z W : ZFSet.{u})
     (Φ : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop) (q t : ZFSet.{u}) : Prop :=
-  ∀ q' ∈ conds V I R k z, ClLe V R k q' q → ∀ t' ∈ W, t ⊆ t' →
-    ∀ c ∈ conds V I R k z, ClLe V R k c q → ¬ ∀ y ∈ c, Φ q' y t'
+  ∀ q' ∈ closers V I R k z, CloserLe V R k q' q → ∀ t' ∈ W, t ⊆ t' →
+    ∀ c ∈ closers V I R k z, CloserLe V R k c q → ¬ ∀ y ∈ c, Φ q' y t'
 
 /-- No point in the closure of `a` is related to a stronger pair. -/
 @[expose] def Misses (V : Set ZFSet.{u}) [TransitiveModel V] (I R k z W : ZFSet.{u})
     (Φ : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop) (q a t : ZFSet.{u}) : Prop :=
-  ∀ q' ∈ conds V I R k z, ClLe V R k q' q → ∀ t' ∈ W, t ⊆ t' →
+  ∀ q' ∈ closers V I R k z, CloserLe V R k q' q → ∀ t' ∈ W, t ⊆ t' →
     ∀ y ∈ I, Adh V R k a (In k y) → ¬ Φ q' y t'
 
 namespace TreeGround
@@ -89,19 +89,19 @@ theorem definable_misses : Definable3 V (Misses V I R k z W Φ) := by
       (.imp (S.fam.definable_adh.app (.var 4) (.var 0))
         (.not (N.definable.app (.var 2) (.var 0) (.var 1))))))))
 
-theorem isGood_left (hq : q ∈ conds V I R k z) (hq' : q' ∈ conds V I R k z)
-    (h : ClLe V R k q' q) (ht : t ∈ W) (hg : IsGood V I R k z Φ q t) :
+theorem isGood_left (hq : q ∈ closers V I R k z) (hq' : q' ∈ closers V I R k z)
+    (h : CloserLe V R k q' q) (ht : t ∈ W) (hg : IsGood V I R k z Φ q t) :
     IsGood V I R k z Φ q' t :=
   let ⟨c, hc, hqc, hy⟩ := hg
   ⟨c, hc, S.le_trans hq h hqc, fun y hyc ↦ N.left q hq q' hq' h y (S.sub hc hyc) t ht (hy y hyc)⟩
 
-theorem isGood_right (hq : q ∈ conds V I R k z) (hs : s ∈ W) (ht : t ∈ W) (hst : s ⊆ t)
+theorem isGood_right (hq : q ∈ closers V I R k z) (hs : s ∈ W) (ht : t ∈ W) (hst : s ⊆ t)
     (hg : IsGood V I R k z Φ q s) : IsGood V I R k z Φ q t :=
   let ⟨c, hc, hqc, hy⟩ := hg
   ⟨c, hc, hqc, fun y hyc ↦ N.right q hq y (S.sub hc hyc) s hs t ht hst (hy y hyc)⟩
 
 omit N in
-theorem isPoor_left (h : ClLe V R k q' q) (hq' : q' ∈ conds V I R k z)
+theorem isPoor_left (h : CloserLe V R k q' q) (hq' : q' ∈ closers V I R k z)
     (hp : IsPoor V I R k z W Φ q t) : IsPoor V I R k z W Φ q' t :=
   fun r hr hrq s hs hts c hc hcq ↦
     hp r hr (S.le_trans hq' hrq h) s hs hts c hc (S.le_trans hq' hcq h)
@@ -113,8 +113,8 @@ theorem isPoor_right (hst : s ⊆ t) (hp : IsPoor V I R k z W Φ q s) : IsPoor V
 /-! ### Good and poor pairs -/
 
 /-- The conditions which are good or poor with some node are dense. -/
-theorem exists_good_or_poor (hq₀ : q₀ ∈ conds V I R k z) (ht₀ : t₀ ∈ W) :
-    ∃ q ∈ conds V I R k z, ClLe V R k q q₀ ∧ ∃ t ∈ W, t₀ ⊆ t ∧
+theorem exists_good_or_poor (hq₀ : q₀ ∈ closers V I R k z) (ht₀ : t₀ ∈ W) :
+    ∃ q ∈ closers V I R k z, CloserLe V R k q q₀ ∧ ∃ t ∈ W, t₀ ⊆ t ∧
       (IsGood V I R k z Φ q t ∨ IsPoor V I R k z W Φ q t) := by
   by_contra! hno
   have hω := omega_mem (M := V)
@@ -123,11 +123,11 @@ theorem exists_good_or_poor (hq₀ : q₀ ∈ conds V I R k z) (ht₀ : t₀ ∈
   have hL := S.fam.definable_condLe
   have hO := S.closedOrder
   have ht₀V := TransitiveModel.trans S.tree_mem ht₀
-  let H (r x s : ZFSet.{u}) := ∃ c ∈ conds V I R k z, ClLe V R k c r ∧ ∀ y ∈ c, Φ x y s
+  let H (r x s : ZFSet.{u}) := ∃ c ∈ closers V I R k z, CloserLe V R k c r ∧ ∀ y ∈ c, Φ x y s
   have hH : Definable3 V H := .bex' (.const hX) (.and (hL.app (.var 0) (.var 1))
     (.ball' (.var 0) (N.definable.app (.var 3) (.var 0) (.var 4))))
-  have hstep (r : ZFSet.{u}) (hr : r ∈ conds V I R k z) (hrq : ClLe V R k r q₀) :
-      ∃ x ∈ conds V I R k z, ClLe V R k x r ∧ ∀ t ∈ W, t₀ ⊆ t → ∃ s ∈ W, t ⊆ s ∧ H r x s := by
+  have hstep (r : ZFSet.{u}) (hr : r ∈ closers V I R k z) (hrq : CloserLe V R k r q₀) :
+      ∃ x ∈ closers V I R k z, CloserLe V R k x r ∧ ∀ t ∈ W, t₀ ⊆ t → ∃ s ∈ W, t ⊆ s ∧ H r x s := by
     refine hO.exists_fusion S.tree_mem S.tree (H := H r)
       (hH.app (.const (TransitiveModel.trans hX hr)) (.var 0) (.var 1))
       (fun x hx y hy hyx t ht ⟨c, hc, hcr, h⟩ ↦ ⟨c, hc, hcr, fun v hv ↦
@@ -144,7 +144,7 @@ theorem exists_good_or_poor (hq₀ : q₀ ∈ conds V I R k z) (ht₀ : t₀ ∈
     (.ball' (.const S.tree_mem) (.imp (.subset' (.const ht₀V) (.var 0))
       (.bex' (.const S.tree_mem) (.and (.subset' (.var 1) (.var 0))
         (hH.app (.var 3) (.var 4) (.var 0)))))) hq₀ fun n _ r hr hrq ↦ hstep r hr hrq
-  have hfm (n : ℕ) : apply f (zfNat n) ∈ conds V I R k z :=
+  have hfm (n : ℕ) : apply f (zfNat n) ∈ closers V I R k z :=
     apply_mem_codomain hff (zfNat_mem_omega n)
   have hsucc {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) : insert n n ∈ ZFSet.omega :=
     ZFSet.omega_succ hn
@@ -157,7 +157,7 @@ theorem exists_good_or_poor (hq₀ : q₀ ∈ conds V I R k z) (ht₀ : t₀ ∈
     ht₀ fun n hn ↦ hfs n hn
   have htV := TransitiveModel.trans S.tree_mem ht
   obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable hω hX
-    (P := fun n c ↦ ClLe V R k c (apply f n) ∧ ∀ y ∈ c, Φ (apply f (insert n n)) y t)
+    (P := fun n c ↦ CloserLe V R k c (apply f n) ∧ ∀ y ∈ c, Φ (apply f (insert n n)) y t)
     (.and (hL.app (.var 1) (defTerm_apply hf (.var 0))) (.ball' (.var 1)
       (N.definable.app (defTerm_apply hf (.succ (.var 1))) (.var 0) (.const htV)))) htH
   have hgm {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) := apply_mem_codomain hgf hn
@@ -173,24 +173,24 @@ theorem exists_good_or_poor (hq₀ : q₀ ∈ conds V I R k z) (ht₀ : t₀ ∈
       have hE : ZFSet.sep (U m) I ∈ V := sep_mem_of_definable (hU.app (.const hmV) (.var 0)) hI
       have hd : Definable2 V fun n y ↦ m ⊆ n ∧ y ∈ apply g n :=
         .and (.subset' (.const hmV) (.var 0)) (.mem' (.var 1) (defTerm_apply hg (.var 0)))
-      refine ⟨ZFSet.sep (U m) I, (mem_conds hI).mpr ⟨hE, ZFSet.sep_subset,
+      refine ⟨ZFSet.sep (U m) I, (mem_closers hI).mpr ⟨hE, ZFSet.sep_subset,
         CccPrecaliber.isCountableIn_biUnion hω hI (hasInjectionIn_refl hω) hd fun n hn ↦ ?_,
         (S.adh (hgm hm)).mono fun y hy ↦ ZFSet.mem_sep.mpr
           ⟨S.sub (hgm hm) hy, m, hm, fun _ h ↦ h, hy⟩⟩, fun y hy ↦ by
             rw [ZFSet.mem_sep, and_iff_right hy]⟩
-      have h := (mem_conds hI).mp (hgm hn)
+      have h := (mem_closers hI).mp (hgm hn)
       have hd' : Definable1 V fun y ↦ m ⊆ n ∧ y ∈ apply g n :=
         hd.app (.const (TransitiveModel.trans hω hn)) (.var 0)
       exact isCountableIn_of_subset (sep_mem_of_definable hd' hI) h.1
           (fun _ h ↦ (ZFSet.mem_sep.mp h).2.2) h.2.2.1
-  have hem (n : ℕ) : apply e (zfNat n) ∈ conds V I R k z :=
+  have hem (n : ℕ) : apply e (zfNat n) ∈ closers V I R k z :=
     apply_mem_codomain hef (zfNat_mem_omega n)
   have heU {n : ℕ} {y : ZFSet.{u}} (hy : y ∈ apply e (zfNat n)) :
       ∃ m ≥ n, y ∈ apply g (zfNat m) := by
     obtain ⟨m, hm, hnm, h⟩ := (hes _ (zfNat_mem_omega n) y (S.sub (hem n) hy)).mp hy
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
     exact ⟨m, zfNat_subset_iff.mp hnm, h⟩
-  have hel (n : ℕ) : ClLe V R k (apply e (zfNat n)) (apply f (zfNat n)) := fun y hy ↦ by
+  have hel (n : ℕ) : CloserLe V R k (apply e (zfNat n)) (apply f (zfNat n)) := fun y hy ↦ by
     obtain ⟨m, hm, h⟩ := heU hy
     exact S.le_trans (hfm m) (hgs _ (zfNat_mem_omega m)).1 (hfl n m hm) y h
   obtain ⟨q, hq, hqe⟩ := hO.lower_omega he hef fun m n hmn ↦
@@ -198,7 +198,7 @@ theorem exists_good_or_poor (hq₀ : q₀ ∈ conds V I R k z) (ht₀ : t₀ ∈
       obtain ⟨i, hi, h⟩ := heU hy
       exact (hes _ (zfNat_mem_omega m) y (S.sub (hem n) hy)).mpr
         ⟨_, zfNat_mem_omega i, zfNat_subset_iff.mpr (hmn.trans hi), h⟩
-  have hqf (n : ℕ) : ClLe V R k q (apply f (zfNat n)) := S.le_trans (hem n) (hqe n) (hel n)
+  have hqf (n : ℕ) : CloserLe V R k q (apply f (zfNat n)) := S.le_trans (hem n) (hqe n) (hel n)
   have hq0 := hqf 0
   rw [show zfNat.{u} 0 = ∅ from rfl, hf0] at hq0
   refine (hno q hq hq0 t ht htt).1 ⟨_, hem 0, hqe 0, fun y hy ↦ ?_⟩
@@ -210,10 +210,10 @@ theorem exists_good_or_poor (hq₀ : q₀ ∈ conds V I R k z) (ht₀ : t₀ ∈
 
 /-- If `z` is outside the closures of the sets of related points for all nodes, then the pair misses
 a stronger condition. -/
-private theorem exists_miss_of_static (hq : q ∈ conds V I R k z) (hb : b ∈ conds V I R k z)
-    (ht₀ : t₀ ∈ W) (h : ∀ t ∈ W, t₀ ⊆ t → ¬ ∃ c ∈ conds V I R k z, ClLe V R k c b ∧
-      ∀ y ∈ c, ∃ q' ∈ conds V I R k z, ClLe V R k q' q ∧ Φ q' y t) :
-    ∃ a ∈ conds V I R k z, ClLe V R k a b ∧ Misses V I R k z W Φ q a t₀ := by
+private theorem exists_miss_of_static (hq : q ∈ closers V I R k z) (hb : b ∈ closers V I R k z)
+    (ht₀ : t₀ ∈ W) (h : ∀ t ∈ W, t₀ ⊆ t → ¬ ∃ c ∈ closers V I R k z, CloserLe V R k c b ∧
+      ∀ y ∈ c, ∃ q' ∈ closers V I R k z, CloserLe V R k q' q ∧ Φ q' y t) :
+    ∃ a ∈ closers V I R k z, CloserLe V R k a b ∧ Misses V I R k z W Φ q a t₀ := by
   have hI := S.fam.idx_mem
   have hX := S.conds_in
   have hW := S.tree_mem
@@ -223,7 +223,7 @@ private theorem exists_miss_of_static (hq : q ∈ conds V I R k z) (hb : b ∈ c
   have hqV := TransitiveModel.trans hX hq
   have hbV := TransitiveModel.trans hX hb
   let Y (t y : ZFSet.{u}) := Adh V R k b (In k y) ∧
-    ∃ q' ∈ conds V I R k z, ClLe V R k q' q ∧ Φ q' y t
+    ∃ q' ∈ closers V I R k z, CloserLe V R k q' q ∧ Φ q' y t
   have hY : Definable2 V Y := .and (S.fam.definable_adh.app (.const hbV) (.var 1))
     (.bex' (.const hX) (.and (hL.app (.var 0) (.const hqV))
       (N.definable.app (.var 0) (.var 2) (.var 1))))
@@ -270,26 +270,26 @@ private theorem exists_miss_of_static (hq : q ∈ conds V I R k z) (hb : b ∈ c
 /-- **Missing a condition.** Below a poor pair, each condition has a stronger one which is missed by
 some stronger pair. -/
 theorem exists_miss (ht₀ : t₀ ∈ W) (hp : IsPoor V I R k z W Φ q t₀)
-    (hq₁ : q₁ ∈ conds V I R k z) (hqq : ClLe V R k q₁ q) (hb : b ∈ conds V I R k z)
-    (hbq : ClLe V R k b q) :
-    ∃ q' ∈ conds V I R k z, ClLe V R k q' q₁ ∧ ∃ a ∈ conds V I R k z, ClLe V R k a b ∧
+    (hq₁ : q₁ ∈ closers V I R k z) (hqq : CloserLe V R k q₁ q) (hb : b ∈ closers V I R k z)
+    (hbq : CloserLe V R k b q) :
+    ∃ q' ∈ closers V I R k z, CloserLe V R k q' q₁ ∧ ∃ a ∈ closers V I R k z, CloserLe V R k a b ∧
       ∃ t ∈ W, t₀ ⊆ t ∧ Misses V I R k z W Φ q' a t := by
   by_contra! hno
   have hX := S.conds_in
   have hL := S.fam.definable_condLe
   have hq₁V := TransitiveModel.trans hX hq₁
   have hbV := TransitiveModel.trans hX hb
-  let A := ZFSet.sep (fun x ↦ ClLe V R k x q₁) (conds V I R k z)
-  let B := ZFSet.sep (fun x ↦ ClLe V R k x b) (conds V I R k z)
-  have hAd : Definable1 V fun x ↦ ClLe V R k x q₁ := hL.app (.var 0) (.const hq₁V)
-  have hBd : Definable1 V fun x ↦ ClLe V R k x b := hL.app (.var 0) (.const hbV)
+  let A := ZFSet.sep (fun x ↦ CloserLe V R k x q₁) (closers V I R k z)
+  let B := ZFSet.sep (fun x ↦ CloserLe V R k x b) (closers V I R k z)
+  have hAd : Definable1 V fun x ↦ CloserLe V R k x q₁ := hL.app (.var 0) (.const hq₁V)
+  have hBd : Definable1 V fun x ↦ CloserLe V R k x b := hL.app (.var 0) (.const hbV)
   have hA : A ∈ V := sep_mem_of_definable hAd hX
   have hB : B ∈ V := sep_mem_of_definable hBd hX
-  have hAs : A ⊆ conds V I R k z := ZFSet.sep_subset
-  have hBs : B ⊆ conds V I R k z := ZFSet.sep_subset
+  have hAs : A ⊆ closers V I R k z := ZFSet.sep_subset
+  have hBs : B ⊆ closers V I R k z := ZFSet.sep_subset
   obtain ⟨C, hC, D, hD, hqC, hbD, t, ht, htt, h⟩ := exists_countable_closure S.tree_mem S.tree hA
     hB S.fam.idx_mem hL N.definable
-    (fun c hc ↦ ⟨S.sub (hBs hc), ((mem_conds S.fam.idx_mem).mp (hBs hc)).2.2.1⟩)
+    (fun c hc ↦ ⟨S.sub (hBs hc), ((mem_closers S.fam.idx_mem).mp (hBs hc)).2.2.1⟩)
     (fun q hq y hy s hs t ht ↦ N.right q (hAs hq) y hy s hs t ht)
     (ZFSet.mem_sep.mpr ⟨hq₁, S.fam.condLe_refl (S.sub hq₁)⟩)
     (ZFSet.mem_sep.mpr ⟨hb, S.fam.condLe_refl (S.sub hb)⟩) ht₀ fun q' hq' b' hb' x hx htx ↦ by
@@ -312,11 +312,11 @@ theorem exists_miss (ht₀ : t₀ ∈ W) (hp : IsPoor V I R k z W Φ q t₀)
 /-- **Settling at densely many nodes.** Each condition has a stronger one `q` such that for all `q₁`
 and `b` below `q` there are `q'` below `q₁` and `a` below `b` for which the nodes `t` such that `q'`
 is good or misses `a` are dense. -/
-theorem exists_settled (hq₀ : q₀ ∈ conds V I R k z) :
-    ∃ q ∈ conds V I R k z, ClLe V R k q q₀ ∧
-      ∀ q₁ ∈ conds V I R k z, ClLe V R k q₁ q → ∀ b ∈ conds V I R k z, ClLe V R k b q →
-        ∃ q' ∈ conds V I R k z, ClLe V R k q' q₁ ∧ ∃ a ∈ conds V I R k z, ClLe V R k a b ∧
-          ∀ t ∈ W, ∃ s ∈ W, t ⊆ s ∧
+theorem exists_settled (hq₀ : q₀ ∈ closers V I R k z) :
+    ∃ q ∈ closers V I R k z, CloserLe V R k q q₀ ∧
+      ∀ q₁ ∈ closers V I R k z, CloserLe V R k q₁ q → ∀ b ∈ closers V I R k z, CloserLe V R k b q →
+        ∃ q' ∈ closers V I R k z, CloserLe V R k q' q₁ ∧
+          ∃ a ∈ closers V I R k z, CloserLe V R k a b ∧ ∀ t ∈ W, ∃ s ∈ W, t ⊆ s ∧
             (IsGood V I R k z Φ q' s ∨ Misses V I R k z W Φ q' a s) := by
   have hO := S.closedOrder
   have hW := S.tree_mem

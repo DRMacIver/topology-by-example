@@ -135,9 +135,9 @@ theorem ProperTreeAxiomIn.seqCompactPointsFullIn (h : ProperTreeAxiomIn W N.carr
   have hω := omega_mem (M := N.carrier)
   have hp := powersetIn_mem hω
   obtain ⟨φ, hφ⟩ := exists_formula_free.{u}
-  let P := clPoset S.fam S.mem S.ultra
+  let P := descend S.fam S.mem S.ultra
   have hP : IsProperIn N.carrier P := isProperIn_of_isCountablyClosed _
-    (clPoset_isCountablyClosed S.fam S.mem S.ultra S.noFree)
+    (descend_isCountablyClosed S.fam S.mem S.ultra S.noFree)
   have hsub {G} (hG : IsGeneric P G) : N.carrier ⊆ (N.extend P hG).carrier :=
     subset_genericExtension P hG.one_mem
   have hW := pair_mem h.1 (pair_mem (pair_mem h1 hp) (pair_mem hω hR))
