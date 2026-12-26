@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2296
+resolution: equivalent
+equivalent_to: TBE-OP-1422
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.dobrowolskiMogilskiFilterSpaceHomeoCountablePower_iff
+notes: >-
+  Subtracting the value at the distinguished point identifies the
+  pointwise function space with a real factor times the filter-null space.
+  The latter absorbs that factor for every free filter. This gives an
+  equivalence of the two power questions, both of which would follow
+  from an affirmative answer to TBE-OP-3107.
