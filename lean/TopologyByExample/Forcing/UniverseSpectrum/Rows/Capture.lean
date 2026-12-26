@@ -224,11 +224,24 @@ theorem uniform_capture_plain :
   exact ⟨_, strict_of_ch_change hCH (fun hc => Bool.false_ne_true (hv.ch.mpr hc)) hist.subset,
     hv, ⟨hist⟩⟩
 
+/-- A finite construction over diamond gives a uniform recipe for any
+non-CH profile. The change in CH witnesses strictness. -/
+theorem uniform_of_smallDiamond {v : UniverseProfile} (hc : v.ch = false)
+    (build : ∀ {M : CTM.{u}}, DiamondIn M.carrier →
+      HasInjectionIn M.carrier (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier) →
+      ∃ N : CTM.{u}, v.Holds N.carrier ∧ Nonempty (CTM.History M N)) :
+    UniformlyPresented.{u} v := by
+  refine builds_smallDiamondBase.trans (CTM.Builds.of_history (fun M _ => byRequests _ M) ?_)
+  rintro M ⟨hCH, hD, hp⟩
+  obtain ⟨N, hv, ⟨hist⟩⟩ := build hD hp
+  exact ⟨_, strict_of_ch_change hCH (fun h => Bool.false_ne_true (hc.symm.trans (hv.ch.mpr h)))
+    hist.subset, hv, ⟨hist⟩⟩
+
 /-- Uniform recipe for `2 Q T` over any common ground. -/
 theorem uniform_capture_qset :
     UniformlyPresented.{u} (withQSet false true true false true false false false) := by
-  refine builds_smallDiamondBase.trans (CTM.Builds.of_history (fun M _ => byRequests _ M) ?_)
-  rintro M ⟨hCH, hD, hpow⟩
+  refine uniform_of_smallDiamond rfl ?_
+  intro M hD hpow
   obtain ⟨s, rfl⟩ := exists_source M hD
   have hp := s.small hpow
   obtain ⟨S, hb, ⟨D⟩⟩ := s.data
@@ -259,8 +272,7 @@ theorem uniform_capture_qset :
       closedPartition := hcell.closedPartition }
   let hist : CTM.History s.ground W :=
     .cons (.ofGeneric s.ground _ s.generic) (.cons (.ofGeneric s.middle _ hG) (.nil _))
-  exact ⟨_, strict_of_ch_change hCH (fun hc => Bool.false_ne_true (hv.ch.mpr hc)) hist.subset,
-    hv, ⟨hist⟩⟩
+  exact ⟨_, hv, ⟨hist⟩⟩
 
 /-- Uniform recipe for `6 Q T` over any common ground. -/
 theorem uniform_capture_random_qset :

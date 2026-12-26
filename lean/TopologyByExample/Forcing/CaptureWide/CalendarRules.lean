@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.History
 public import TopologyByExample.Forcing.CaptureWide.LocalNoTree
 public import TopologyByExample.Forcing.CaptureWide.LocalCovering
 public import TopologyByExample.Forcing.CaptureWide.CalendarFans
@@ -79,13 +80,14 @@ theorem outcomes :
 
 /-- Choose the two generics after running the ground recursion. -/
 theorem model (hz : Z ∈ M.carrier) :
-    ∃ N : CTM.{u}, FanRuns M.carrier N.carrier R ∧ MeagreCoveringEqAleph1In N.carrier ∧
-      ¬ ExistsBinarySouslinTreeIn N.carrier := by
+    ∃ N : CTM.{u}, Nonempty (CTM.History M N) ∧ FanRuns M.carrier N.carrier R ∧
+      MeagreCoveringEqAleph1In N.carrier ∧ ¬ ExistsBinarySouslinTreeIn N.carrier := by
   let P := prep (aleph2In_mem (M := M.carrier)) true
   obtain ⟨G, hg, -⟩ := exists_generic M P P.one_mem_P
   obtain ⟨f, s⟩ := r.toLocalRules.sequence hb hx hf hl hz hg
   obtain ⟨H, hh, -⟩ := exists_generic (M.extend _ hg) s.iter.poset s.iter.poset.one_mem_P
-  exact ⟨_, r.outcomes hb hx hf hl h hCH s hh⟩
+  exact ⟨_, ⟨.cons (.ofGeneric M P hg) (.cons (.ofGeneric _ s.iter.poset hh) (.nil _))⟩,
+    r.outcomes hb hx hf hl h hCH s hh⟩
 
 end CalendarRules
 

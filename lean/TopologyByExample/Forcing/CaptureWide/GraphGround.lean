@@ -8,8 +8,7 @@ module
 public import TopologyByExample.Forcing.CaptureWide.RequestDomain
 public import TopologyByExample.Forcing.CaptureFibres.Initial
 public import TopologyByExample.Forcing.CaptureFrame.Parameters
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.CreatureQSet.Params
+public import TopologyByExample.Forcing.CreatureQSet.Params
 
 /-!
 # Choosing the ground parameters for the common calendar
@@ -32,19 +31,19 @@ open TransitiveModel CaptureStart CaptureTraces CaptureFrame CaptureFormula
 
 namespace CaptureWide
 
-/-- The constructible model supplies all the original parameters and
-the calendar for the common request domain. -/
-theorem graph_ground :
-    ∃ M : CTM.{u}, ∃ X S d, Setup M.carrier X ∧ FreshSections M.carrier X ∧
+/-- Diamond supplies an initial setup with fresh sections. The small
+power at the first uncountable ordinal gives a common calendar. -/
+theorem graph_ground {M : CTM.{u}} (hd : DiamondIn M.carrier)
+    (hp : HasInjectionIn M.carrier (powersetIn M.carrier (aleph1In M.carrier))
+      (aleph2In M.carrier)) :
+    ∃ X S d, Setup M.carrier X ∧ FreshSections M.carrier X ∧
       Base M.carrier X S ∧ Nonempty (Data M.carrier S X (seeds M.carrier X S)) ∧
       Nonempty (CreatureQSet.Params M.carrier) ∧
       GroundCalendar M.carrier (domain M.carrier) true d := by
-  obtain ⟨M, -, hp, -, hd⟩ := exists_ctm_constructible.{u}
   obtain ⟨X, h, hf⟩ := exists_setup_fresh hd
   obtain ⟨S, hb, hD⟩ := h.parameters
-  obtain ⟨d, hc⟩ := domain.calendar h.ch
-    (hp _ aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In)
-  exact ⟨M, X, S, d, h, hf, hb, hD, CreatureQSet.exists_params h.ch, hc⟩
+  obtain ⟨d, hc⟩ := domain.calendar h.ch hp
+  exact ⟨X, S, d, h, hf, hb, hD, CreatureQSet.exists_params h.ch, hc⟩
 
 end CaptureWide
 
