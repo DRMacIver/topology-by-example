@@ -47186,7 +47186,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 6.9 (Hilbert case), p. 431",
       "axioms_or_forcing_note": "ZFC open; holds for all metrizable abelian groups by Aharoni-Maurey-Mityagin (Fact 6.8).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Disproved. The affine group associated to a countable power of a uniformly bounded action on real Hilbert space embeds left-uniformly into a Hilbert space. Unit translations in successive shear directions stay away from the identity while converging strongly to it in every continuous unitary representation.",
       "rank": 1549,
       "id": "TBE-OP-1549"
     },
