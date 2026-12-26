@@ -24,8 +24,8 @@ it is [Lindelöf](../../../theorems/second-countable-implies-lindelof.md).
 It is a countable union of small opens and is therefore small.
 
 Suppose $K=B\setminus W$ is nonempty. Every relative neighbourhood
-in $K$ of each $p\in K$ contains a valid parameter whose support misses
-any one prescribed $U\in\mathcal U$. Indeed, if some open neighbourhood
+in $K$ of each $p\in K$ contains a valid parameter whose support lies
+outside any one prescribed $U\in\mathcal U$. Indeed, if some open neighbourhood
 $V$ of $p$ in $B$ failed this test on $V\cap K$, adding $U$ to a
 countable family witnessing smallness of $W$ would witness smallness
 of $V$. This would put $p$ in $W$.
@@ -33,7 +33,8 @@ of $V$. This would put $p$ in $W$.
 *Using simultaneous local constancy.* Apply the hypothesis on compact
 $K$ to the countably many continuous maps $(x,d)\mapsto f_{n,i}(x)$
 and $(x,d)\mapsto d_i$, where the $f_{n,i}$ are the
-[leaf maps](../results/closed-graph.md). At the resulting point $p$ all
+[leaf maps](../results/leaves.md), which are
+[continuous](../results/closed-graph.md). At the resulting point $p$ all
 coordinates taking marked values are locally constant. Take a sequence
 of valid parameters in $K$ converging to $p$, using first countability
 and the neighbourhood property just proved. The

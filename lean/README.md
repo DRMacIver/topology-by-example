@@ -3178,8 +3178,9 @@ parts and compact countable open neighbourhoods.
 ### Infinite-chain extensions
 
 * `Spaces.InfiniteChainExtension` studies a compact hyperconnected space
-  with an increasing chain above one point. `InfiniteChainProjection` and
-  `InfiniteChainPaths` detect compactness and path connectedness on the
+  with an increasing chain above one point. `InfiniteChainProjection` shows
+  that the projection is open with continuous sections.
+  `InfiniteChainCompact` and `InfiniteChainPaths` detect compactness and path connectedness on the
   original space. `InfiniteChainCoSober` characterises co-sobriety and
   `InfiniteChainExamples` gives three [examples](../content/families/infinite-chain-extensions/index.md).
 
