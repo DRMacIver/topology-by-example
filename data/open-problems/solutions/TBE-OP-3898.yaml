@@ -17,4 +17,6 @@ notes: >-
   Propositions 2.2–2.6, https://arxiv.org/abs/math/0503275).
   This treats Tkachuk, Volume 2, Problem 4.7.6 for compact X.
   Compare Casarrubias-Segura, Topology Proceedings 24, Question 4.7.
+  That question asks for collectionwise normality, which also follows
+  for compact X, since regular Lindelöf spaces are collectionwise normal.
 points: 60
