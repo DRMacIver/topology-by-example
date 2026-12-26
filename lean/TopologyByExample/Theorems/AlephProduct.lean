@@ -11,9 +11,9 @@ import Mathlib.Tactic.TypeStar
 /-!
 # Products of aleph-spaces
 
-On regular spaces the rectangles of two k-networks form a k-network.
-Intersect a compact set with small closed neighbourhoods and apply the factor
-networks to the two compact projections of each piece.
+If every compact subspace of the product is regular, the rectangles
+of two k-networks form a k-network. Cover a compact set by small compact
+pieces and apply the factor networks to the projections of each piece.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -27,9 +27,23 @@ namespace TopologyByExample
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- In regular spaces any family containing the rectangles of two k-networks
-is itself a k-network. -/
-theorem IsKNetwork.of_rectangles [RegularSpace X] [RegularSpace Y]
+/-- A neighbourhood in a regular compact subspace contains a compact neighbourhood
+relative to that subspace. -/
+theorem exists_compact_piece_of_regular {K : Set X} (hk : IsCompact K) [RegularSpace K] {x : X}
+    (hx : x ∈ K) {S : Set X} (hs : x ∈ interior S) :
+    ∃ T ∈ 𝓝[K] x, IsCompact T ∧ T ⊆ S := by
+  have := isCompact_iff_compactSpace.mp hk
+  let y : K := ⟨x, hx⟩
+  obtain ⟨L, hn, hc, hL⟩ := exists_mem_nhds_isClosed_subset
+    (show Subtype.val ⁻¹' S ∈ 𝓝 y from
+      continuous_subtypeVal.continuousAt.preimage_mem_nhds
+        (mem_interior_iff_mem_nhds.mp hs))
+  exact ⟨Subtype.val '' L, map_nhds_subtypeVal y ▸ Filter.image_mem_map hn,
+    hc.isCompact.image continuous_subtypeVal, image_subset_iff.mpr hL⟩
+
+/-- The k-network product theorem needs regularity only on compact subspaces. -/
+theorem IsKNetwork.of_rectangles_of_compact_regular
+    (hr : ∀ K : Set (X × Y), IsCompact K → RegularSpace K)
     {B : Set (Set X)} {C : Set (Set Y)} {D : Set (Set (X × Y))}
     (hB : IsKNetwork B) (hC : IsKNetwork C)
     (hD : ∀ b ∈ B, ∀ c ∈ C, b ×ˢ c ∈ D) : IsKNetwork D := by
@@ -45,15 +59,15 @@ theorem IsKNetwork.of_rectangles [RegularSpace X] [RegularSpace Y]
     exact ⟨union_subset_union hs ht, union_subset hu hv⟩
   rintro ⟨x, y⟩ hxy
   obtain ⟨V, W, hv, hw, hx, hy, hs⟩ := isOpen_prod_iff.mp ho x y (hU hxy)
-  obtain ⟨L, hl, hc, hsub⟩ := exists_mem_nhds_isClosed_subset
-    ((hv.prod hw).mem_nhds (show (x, y) ∈ V ×ˢ W from ⟨hx, hy⟩))
-  have ht := hK.inter_right hc
+  have := hr K hK
+  obtain ⟨L, hl, ht, hsub⟩ := exists_compact_piece_of_regular hK hxy
+    (mem_interior_iff_mem_nhds.mpr
+      ((hv.prod hw).mem_nhds (show (x, y) ∈ V ×ˢ W from ⟨hx, hy⟩)))
   obtain ⟨F, hf, hfin, hfK, hfV⟩ := hB _ (ht.image continuous_fst) V hv
-    (image_subset_iff.mpr fun _ h ↦ (hsub h.2).1)
+    (image_subset_iff.mpr fun _ h ↦ (hsub h).1)
   obtain ⟨G, hg, hgin, hgK, hgW⟩ := hC _ (ht.image continuous_snd) W hw
-    (image_subset_iff.mpr fun _ h ↦ (hsub h.2).2)
-  refine ⟨K ∩ L, Filter.inter_mem self_mem_nhdsWithin (mem_nhdsWithin_of_mem_nhds hl),
-    image2 Set.prod F G, ?_, hfin.image2 _ hgin, ?_, ?_⟩
+    (image_subset_iff.mpr fun _ h ↦ (hsub h).2)
+  refine ⟨L, hl, image2 Set.prod F G, ?_, hfin.image2 _ hgin, ?_, ?_⟩
   · rintro _ ⟨b, hb, c, hc', rfl⟩
     exact hD b (hf hb) c (hg hc')
   · intro z hz
@@ -64,6 +78,14 @@ theorem IsKNetwork.of_rectangles [RegularSpace X] [RegularSpace Y]
     rintro _ ⟨b, hb, c, hc', rfl⟩
     exact (prod_mono ((subset_sUnion_of_mem hb).trans hfV)
       ((subset_sUnion_of_mem hc').trans hgW)).trans hs
+
+/-- In regular spaces any family containing the rectangles of two k-networks
+is itself a k-network. -/
+theorem IsKNetwork.of_rectangles [RegularSpace X] [RegularSpace Y]
+    {B : Set (Set X)} {C : Set (Set Y)} {D : Set (Set (X × Y))}
+    (hB : IsKNetwork B) (hC : IsKNetwork C)
+    (hD : ∀ b ∈ B, ∀ c ∈ C, b ×ˢ c ∈ D) : IsKNetwork D :=
+  of_rectangles_of_compact_regular (fun _ _ ↦ inferInstance) hB hC hD
 
 /-- The rectangles can be grouped according to the two locally finite layers. -/
 theorem Networks.Aleph.prod

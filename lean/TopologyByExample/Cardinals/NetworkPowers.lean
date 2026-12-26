@@ -6,13 +6,15 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.KNetworkWeight
+public import TopologyByExample.Theorems.KOneHausdorff
+import TopologyByExample.Theorems.AlephProduct
 
 /-!
 # The k-network weight of a power
 
 Use finite intersections of inverse images of finite unions of network
-members. Regularity allows each compactum to be tested on its intersections
-with finitely many closed neighbourhoods.
+members. Regularity of each compact subspace allows it to be tested
+on finitely many small compact neighbourhoods within it.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -32,7 +34,8 @@ variable {X : Type u} [TopologicalSpace X] {I : Type}
 private def cylinder {N : Set (Set X)} (s : Finset (I × finiteUnions N)) : Set (I → X) :=
   {f | ∀ p ∈ s, f p.1 ∈ p.2.val}
 
-private theorem network_cylinders [RegularSpace X] {N : Set (Set X)}
+private theorem network_cylinders {N : Set (Set X)}
+    (hr : ∀ K : Set (I → X), IsCompact K → RegularSpace K)
     (hn : IsKNetwork N) : IsKNetwork (range (cylinder (I := I) (N := N))) := by
   classical
   intro K hk U ho hu
@@ -48,17 +51,17 @@ private theorem network_cylinders [RegularSpace X] {N : Set (Set X)}
     exact ⟨union_subset_union hs ht, union_subset hU hV⟩
   intro f hf
   obtain ⟨s, V, hv, hsub⟩ := isOpen_pi_iff.mp ho f (hu hf)
-  obtain ⟨L, hl, hc, hs⟩ := exists_mem_nhds_isClosed_subset
-    ((isOpen_set_pi s.finite_toSet (fun i hi ↦ (hv i hi).1)).mem_nhds
-      (show f ∈ (s : Set I).pi V from fun i hi ↦ (hv i hi).2))
-  have ht := hk.inter_right hc
+  have := hr K hk
+  obtain ⟨L, hl, ht, hs⟩ := exists_compact_piece_of_regular hk hf
+    (mem_interior_iff_mem_nhds.mpr
+      ((isOpen_set_pi s.finite_toSet (fun i hi ↦ (hv i hi).1)).mem_nhds
+        (show f ∈ (s : Set I).pi V from fun i hi ↦ (hv i hi).2)))
   choose F hF hfin hK hV using fun i : s ↦
     hn _ (ht.image (continuous_apply i.val)) (V i.val) (hv _ i.property).1
-      (image_subset_iff.mpr fun _ h ↦ hs h.2 _ i.property)
+      (image_subset_iff.mpr fun _ h ↦ hs h _ i.property)
   let g (i : s) : I × finiteUnions N := (i.val, ⟨⋃₀ F i, F i, hF i, hfin i, rfl⟩)
   let t := (finite_range g).toFinset
-  refine ⟨K ∩ L, inter_mem self_mem_nhdsWithin (mem_nhdsWithin_of_mem_nhds hl),
-    {cylinder t}, singleton_subset_iff.mpr (mem_range_self _), finite_singleton _, ?_⟩
+  refine ⟨L, hl, {cylinder t}, singleton_subset_iff.mpr (mem_range_self _), finite_singleton _, ?_⟩
   rw [sUnion_singleton]
   constructor
   · intro x hx p hp
@@ -69,15 +72,29 @@ private theorem network_cylinders [RegularSpace X] {N : Set (Set X)}
   exact hx (g ⟨i, hi⟩) ((finite_range g).mem_toFinset.mpr (mem_range_self _))
 
 /-- The number of coordinates and the k-network weight of the factor suffice. -/
-theorem kNetworkWeight_power_le (I : Type) (X : Type u) [TopologicalSpace X] [RegularSpace X]
+theorem kNetworkWeight_power_le_of_compact_regular (I : Type) (X : Type u) [TopologicalSpace X]
+    (hr : ∀ K : Set (I → X), IsCompact K → RegularSpace K)
     {κ : Cardinal.{u}} (hi : lift.{u} #I ≤ κ) (hx : kNetworkWeight X ≤ κ) :
     kNetworkWeight (I → X) ≤ κ := by
   have hκ := (aleph0_le_kNetworkWeight X).trans hx
   obtain ⟨N, hn, hm⟩ := (kNetworkWeight_le_iff hκ).mp hx
-  refine (kNetworkWeight_le_iff hκ).mpr ⟨_, network_cylinders hn, mk_range_le.trans
+  refine (kNetworkWeight_le_iff hκ).mpr ⟨_, network_cylinders hr hn, mk_range_le.trans
     (mk_finset_le_of_le hκ ?_)⟩
   rw [mk_prod, lift_id']
   exact (mul_le_mul' hi (mk_finiteUnions_le hκ hm)).trans_eq (mul_eq_self hκ)
+
+/-- A k-network bound for powers of a regular space. -/
+theorem kNetworkWeight_power_le (I : Type) (X : Type u) [TopologicalSpace X] [RegularSpace X]
+    {κ : Cardinal.{u}} (hi : lift.{u} #I ≤ κ) (hx : kNetworkWeight X ≤ κ) :
+    kNetworkWeight (I → X) ≤ κ :=
+  kNetworkWeight_power_le_of_compact_regular I X (fun _ _ ↦ inferInstance) hi hx
+
+/-- A k-network bound for powers of a k₁-Hausdorff space. -/
+theorem kNetworkWeight_power_le_of_k1 (I : Type) (X : Type u) [TopologicalSpace X]
+    [CompactTests.KOneHausdorff X] {κ : Cardinal.{u}} (hi : lift.{u} #I ≤ κ)
+    (hx : kNetworkWeight X ≤ κ) : kNetworkWeight (I → X) ≤ κ := by
+  have : CompactTests.KOneHausdorff (I → X) := CompactTests.KOneHausdorff.pi
+  exact kNetworkWeight_power_le_of_compact_regular I X CompactTests.KOneHausdorff.regular hi hx
 
 /-- The diagonal embeds the space into any nonzero power. -/
 theorem kNetworkWeight_le_power (X : Type u) [TopologicalSpace X] (I : Type) [Nonempty I] :
@@ -91,6 +108,12 @@ theorem kNetworkWeight_le_power (X : Type u) [TopologicalSpace X] (I : Type) [No
 theorem kNetworkWeight_countablePower (X : Type u) [TopologicalSpace X] [RegularSpace X] :
     kNetworkWeight (ℕ → X) = kNetworkWeight X := by
   refine le_antisymm (kNetworkWeight_power_le _ _ ?_ le_rfl) (kNetworkWeight_le_power X ℕ)
+  simpa using aleph0_le_kNetworkWeight X
+
+/-- Countable powers preserve the k-network weight for k₁-Hausdorff spaces. -/
+theorem kNetworkWeight_countablePower_of_k1 (X : Type u) [TopologicalSpace X]
+    [CompactTests.KOneHausdorff X] : kNetworkWeight (ℕ → X) = kNetworkWeight X := by
+  refine le_antisymm (kNetworkWeight_power_le_of_k1 _ _ ?_ le_rfl) (kNetworkWeight_le_power X ℕ)
   simpa using aleph0_le_kNetworkWeight X
 
 end TopologyByExample.Cardinals

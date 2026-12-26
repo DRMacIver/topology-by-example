@@ -80,6 +80,13 @@ TOPICS = [
         locally-countable locally-finite countable-tightness countable-spread hereditarily-connected
         almost-discrete finite hereditarily-separable
     """),
+    ("local-countability", "Countability on neighbourhoods", """
+        locally-countable locally-second-countable locally-countable-k-network
+        locally-countable-network locally-separable locally-ccc locally-lindelof
+        locally-sigma-compact weakly-locally-compact locally-pseudometrizable
+        first-countable second-countable countable-k-network countable-network
+        separable countable-chain-condition sigma-compact lindelof weakly-lindelof
+    """),
     ("networks", "Bases and networks", """
         second-countable countable-k-network countable-network sigma-locally-finite-base
         sigma-locally-finite-k-network sigma-locally-finite-network aleph-zero-space aleph-space cosmic

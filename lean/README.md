@@ -145,6 +145,11 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   both extensions and the one-point compactification. `IndiscreteDenseSets`
   treats indiscrete fibres. `DenseSetExamples` and `SubmaximalStars` give
   examples among almost disjoint families and finite stars.
+  `Theorems/NodecSequences` gives sequential compactness from countable
+  compactness and nodec. `NodecBetaNat` excludes copies of βℕ.
+  `NodecUniqueLimits`, `THalfSobriety` and `GenericNodec` treat separation,
+  coherence and sobriety. `IsolatedComplement`, `Operators/IsolatedLeafDensity`
+  and `Operators/CofiniteLayerDensity` give further extension criteria.
   `Theorems/VolterraSpaces`, `LocalVolterra` and `VolterraInducing` study
   intersections of dense Gδ sets, almost P-spaces and the two Volterra
   properties. The `Operators/Volterra*` modules treat sums, products, powers,
@@ -154,6 +159,16 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Cardinals/LocallyFinitePiBases` bounds π-weight by weak Lindelöf degree
   and, under T₁⁄₂, by extent. The `Operators/LocallyFinitePi*` modules
   treat the corresponding π-bases under the standard constructions.
+  `Theorems/KOneHausdorff` treats compact subspaces of sums and arbitrary
+  products. `Theorems/CountableNetworkProducts` and
+  `Cardinals/NetworkConstructions` handle network weight in products,
+  powers and sums. The k-network versions need regularity only within
+  compact subsets. `Theorems/LocalCountability*` treats neighbourhoods
+  with countable bases, networks, k-networks, countable dense sets,
+  the countable chain condition, the Lindelöf property or σ-compactness.
+  `Cardinals/LocalDegrees`, `LocalKNetworks` and `Theorems/LocalToGlobal`
+  bound the corresponding global invariants by the Lindelöf degree
+  or the weak Lindelöf degree.
   `Theorems/StrongFrechetUrysohn` and `FrechetAlpha` characterise the strong
   and strict Fréchet–Urysohn properties by sequence selection. `FrechetCompact`,
   `FrechetProductConverse` and `Operators/FrechetSelectionProducts` relate them

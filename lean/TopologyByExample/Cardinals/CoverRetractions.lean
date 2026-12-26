@@ -55,6 +55,30 @@ theorem omegaLindelofDegree_le_prod_right [Nonempty X] :
     omegaLindelofDegree Y ≤ omegaLindelofDegree (X × Y) :=
   omegaLindelofDegree_le_of_continuous_surjective continuous_snd Prod.snd_surjective
 
+/-- The compact covering number of either projection is bounded by that of the domain. -/
+theorem compactCoveringNumber_le_prod_left [Nonempty Y] :
+    compactCoveringNumber X ≤ compactCoveringNumber (X × Y) :=
+  compactCoveringNumber_le_of_continuous_surjective continuous_fst Prod.fst_surjective
+
+/-- The second projection and the compact covering number. -/
+theorem compactCoveringNumber_le_prod_right [Nonempty X] :
+    compactCoveringNumber Y ≤ compactCoveringNumber (X × Y) :=
+  compactCoveringNumber_le_of_continuous_surjective continuous_snd Prod.snd_surjective
+
+/-- The section with fixed second coordinate lifts compact sets. -/
+theorem compactCofinality_le_prod_left [Nonempty Y] :
+    compactCofinality X ≤ compactCofinality (X × Y) := by
+  obtain ⟨y⟩ := ‹Nonempty Y›
+  exact compactCofinality_le_of_section continuous_fst
+    (continuous_id.prodMk (continuous_const (y := y))) fun _ ↦ rfl
+
+/-- The section with fixed first coordinate lifts compact sets. -/
+theorem compactCofinality_le_prod_right [Nonempty X] :
+    compactCofinality Y ≤ compactCofinality (X × Y) := by
+  obtain ⟨x⟩ := ‹Nonempty X›
+  exact compactCofinality_le_of_section continuous_snd
+    ((continuous_const (y := x)).prodMk continuous_id) fun _ ↦ rfl
+
 variable (I : Type) [Nonempty I]
 
 /-- Any coordinate projection gives a bound for the compact covering number. -/

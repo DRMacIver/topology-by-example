@@ -8,6 +8,13 @@ gamma-space
 h-closed
 has-compact-set-of-countable-character
 hurewicz
+locally-ccc
+locally-countable-k-network
+locally-countable-network
+locally-lindelof
+locally-second-countable
+locally-separable
+locally-sigma-compact
 nodec
 omega-hurewicz
 pointwise-countable-type

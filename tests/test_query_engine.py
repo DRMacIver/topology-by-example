@@ -713,6 +713,41 @@ def test_closure_degree_queries(real_kb_engine: QueryEngine) -> None:
 
 
 @pytest.mark.integration
+def test_network_and_local_queries(real_kb_engine: QueryEngine) -> None:
+    for query in (
+        "forall(x, y, nw(x + y) = max(nw(x), nw(y)))",
+        "forall(x, y, nw(x * y) <= max(nw(x), nw(y)))",
+        "forall(x, nw(countable-power(x)) = nw(x))",
+        "forall(x, k : card, nw(x^k) <= max(k, nw(x)))",
+        "forall(x, y, ~empty-space-property(y) -> knw(x) <= knw(x * y))",
+        "forall(x, y, ~empty-space-property(x) -> cofK(y) <= cofK(x * y))",
+        "forall(x, y, k1-hausdorff(x) & k1-hausdorff(y) -> knw(x * y) <= max(knw(x), knw(y)))",
+        "forall(x, k1-hausdorff(x) -> knw(countable-power(x)) = knw(x))",
+        "forall(x, k : card, k1-hausdorff(x) -> knw(x^k) <= max(k, knw(x)))",
+        "forall(x, locally-separable(x) -> d(x) = wL(x))",
+        "forall(x, locally-ccc(x) -> c(x) = wL(x))",
+        "forall(x, locally-second-countable(x) -> w(x) = l(x))",
+        "forall(x, locally-countable-network(x) -> nw(x) = l(x))",
+        "forall(x, locally-sigma-compact(x) -> covK(x) = l(x))",
+        "forall(x, regular(x) & locally-countable-k-network(x) -> knw(x) = l(x))",
+        "forall(x, k1-hausdorff(x) & locally-countable-k-network(x) -> knw(x) = l(x))",
+        "forall(x, y, embeds(x, y) & k1-hausdorff(y) -> k1-hausdorff(x))",
+        "forall(x, y, embeds(x, y) & locally-countable-k-network(y) -> locally-countable-k-network(x))",
+        "forall(x, y, embeds(closed, x, y) & locally-lindelof(y) -> locally-lindelof(x))",
+        "forall(x, y, embeds(open, x, y) & locally-ccc(y) -> locally-ccc(x))",
+        "forall(x, y, surjects(open, x, y) & locally-separable(x) -> locally-separable(y))",
+        "forall(x, y, locally-lindelof(x) & locally-sigma-compact(y) -> locally-lindelof(x * y))",
+        "forall(x, y, locally-ccc(x) & locally-separable(y) -> locally-ccc(y * x))",
+        "forall(x, y, locally-second-countable(x + y) -> locally-second-countable(x))",
+        "forall(x, locally-ccc(x) & locally-pseudometrizable(x) -> locally-second-countable(x))",
+        "forall(x, cech-complete(x) & menger(x) -> sigma-compact(x))",
+        "~lindelof(paired-moore * paired-moore)",
+    ):
+        result = real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)
+        assert result["status"] == "yes", (query, result["status"])
+
+
+@pytest.mark.integration
 def test_closure_and_selection_transfers(real_kb_engine: QueryEngine) -> None:
     for query in (
         "forall(x, y, embeds(x, y) & t-half(y) -> t-half(x))",

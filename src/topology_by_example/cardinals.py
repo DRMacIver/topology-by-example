@@ -216,6 +216,8 @@ ORDERS = (
     ("almostLindelofDegree", "lindelofDegree"),
     ("lindelofDegree", "almostLindelofDegree", "regular"),
     ("lindelofDegree", "weakLindelofDegree", "paracompact"),
+    ("density", "weakLindelofDegree", "locally-separable"),
+    ("cellularity", "weakLindelofDegree", "locally-ccc"),
     ("weight", "weakLindelofDegree", "sigma-locally-finite-base"),
     ("piWeight", "weakLindelofDegree", "sigma-locally-finite-pi-base"),
     ("networkWeight", "lindelofDegree", "sigma-locally-finite-network"),
@@ -236,6 +238,15 @@ RULES = (
     Rule("spread", "extent", "spread_le_extent_of_resolvable", ("t-d", "nodec", "resolvable")),
     Rule("piWeight", "extent", "piWeight_le_extent_of_sigmaLocallyFinitePiBase",
          ("t-half", "sigma-locally-finite-pi-base")),
+    Rule("weight", "lindelofDegree", "weight_le_of_locallySecondCountable", "locally-second-countable"),
+    Rule("networkWeight", "lindelofDegree", "networkWeight_le_of_locallyCountableNetwork",
+         "locally-countable-network"),
+    Rule("compactCoveringNumber", "lindelofDegree", "compactCoveringNumber_le_of_locallySigmaCompact",
+         "locally-sigma-compact"),
+    Rule("kNetworkWeight", "lindelofDegree", "kNetworkWeight_le_of_locallyCountableKNetwork",
+         ("regular", "locally-countable-k-network")),
+    Rule("kNetworkWeight", "lindelofDegree", "kNetworkWeight_le_of_k1_locallyCountableKNetwork",
+         ("k1-hausdorff", "locally-countable-k-network")),
     Rule("size", "card", "mk_le_card"),
     Rule("card", "cellularity", "card_le_cellularity_of_discrete", "discrete"),
     Rule("card", "extent", "card_le_extent_of_discrete", "discrete"),
@@ -316,6 +327,7 @@ _SUM_MODULES = {
     **dict.fromkeys(("card", "weight", "density", "cellularity", "lindelofDegree", "character"), "Operators"),
     **dict.fromkeys(_COMPACT_NUMBERS, "CompactNumberMaps"),
     "kNetworkWeight": "KNetworkMaps",
+    "networkWeight": "NetworkConstructions",
 }
 _NONEMPTY_PAIR = (("arg0", "empty-space-property", False), ("arg1", "empty-space-property", False))
 _NONEMPTY_INSTANCES = tuple(
@@ -368,10 +380,64 @@ def _quasi_h_closed_laws():
             )
 
 
+def _network_laws():
+    """Use the same patterns for networks and for k-networks on regular compact subspaces."""
+    for func, guard, instance, suffix in (
+        ("networkWeight", "", "", ""),
+        ("kNetworkWeight", "regular", "RegularSpace", ""),
+        ("kNetworkWeight", "k1-hausdorff", "TopologyByExample.CompactTests.KOneHausdorff", "_of_k1"),
+    ):
+        tag = "-k1" if suffix else ""
+        guards = tuple((f"arg{i}", guard, True) for i in range(2)) if guard else ()
+        instances = tuple(
+            f"haveI : {instance} ({{arg{i}}}) := by first | infer_instance | assumption | grind"
+            for i in range(len(guards))
+        )
+        for exact in (False, True):
+            product = f"{NS}{func}_prod{'' if exact else '_le'}{suffix}"
+            yield ConstructionCardinalLaw(
+                id=f"{func}-prod-{'eq' if exact else 'le'}{tag}", operator="product",
+                left=_res_fn(func), op="=" if exact else "<=",
+                right=_max_term(_arg_fn(0, func), _arg_fn(1, func)),
+                guards=guards + (_NONEMPTY_PAIR if exact else ()),
+                desc=(f"{func} of a product" + (f" of {guard} spaces" if guard else "")
+                      + (" with nonempty factors" if exact else "")),
+                lean_lines=(
+                    *instances, *(_NONEMPTY_INSTANCES if exact else ()),
+                    f"have _cb := {product} ({{arg0}}) ({{arg1}})",
+                ),
+                lean_module=NS + _SUM_MODULES[func],
+            )
+        module = NS + ("NetworkPowers" if func == "kNetworkWeight" else "NetworkConstructions")
+        yield ConstructionCardinalLaw(
+            id=f"{func}-countable-power{tag}", operator="countable-power",
+            left=_res_fn(func), op="=", right=_arg_fn(0, func),
+            guards=guards[:1],
+            desc=f"{func}(ℕ → A) = {func}(A)" + (f" for {guard} A" if guard else ""),
+            lean_lines=(*instances[:1], f"have _cb := {NS}{func}_countablePower{suffix} ({{arg0}})"),
+            lean_module=module,
+        )
+        yield ConstructionCardinalLaw(
+            id=f"{func}-power-le{tag}", operator="power",
+            left=_res_fn(func), op="<=", right=_max_term(_EXP_TERM, _arg_fn(0, func)),
+            guards=guards[:1],
+            desc=f"{func}(A^κ) ≤ max(κ, {func}(A))" + (f" for {guard} A" if guard else ""),
+            lean_lines=(
+                *instances[:1],
+                f"have _cb := {NS}{func}_power_le{suffix} "
+                "(Quotient.out (({exp}) : Cardinal.{0})) ({arg0}) "
+                f"(κ := max ({{exp}}) ({NS}{func} ({{arg0}}))) "
+                "(by rw [Cardinal.mk_out, Cardinal.lift_id]; exact le_max_left _ _) (le_max_right _ _)",
+            ),
+            lean_module=module,
+        )
+
+
 def _coordinate_laws():
     modules = {**dict.fromkeys((*_COVER_DEGREES, *_COMPACT_NUMBERS), "CoverRetractions"),
-               **dict.fromkeys(_CLOSURE_DEGREES, "WeakCoverMaps"), "kNetworkWeight": "NetworkPowers"}
-    for func in (*_COVER_DEGREES, *_CLOSURE_DEGREES):
+               **dict.fromkeys(_CLOSURE_DEGREES, "WeakCoverMaps"),
+               "kNetworkWeight": "NetworkPowers", "networkWeight": "NetworkConstructions"}
+    for func in modules:
         for i, side in enumerate(("left", "right")):
             yield ConstructionCardinalLaw(
                 id=f"{func}-le-prod-{side}", operator="product",
@@ -380,7 +446,7 @@ def _coordinate_laws():
                 desc=f"{func}({'AB'[i]}) ≤ {func}(A × B) when {'BA'[i]} is nonempty",
                 lean_lines=(_NONEMPTY_INSTANCES[1-i],
                             f"have _cb := {NS}{func}_le_prod_{side} ({{arg0}}) ({{arg1}})"),
-                lean_module=NS + modules[func],
+                lean_module=NS + ("KNetworkMaps" if func == "kNetworkWeight" else modules[func]),
             )
     for func in modules:
         module = NS + modules[func]
@@ -457,23 +523,7 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
         )
         for func in _COMPACT_NUMBERS
     ),
-    *(
-        ConstructionCardinalLaw(
-            id="kNetworkWeight-prod-" + ("eq" if exact else "le"),
-            operator="product", left=_res_fn("kNetworkWeight"), op="=" if exact else "<=",
-            right=_max_term(_arg_fn(0, "kNetworkWeight"), _arg_fn(1, "kNetworkWeight")),
-            guards=(("arg0", "regular", True), ("arg1", "regular", True)) + (_NONEMPTY_PAIR if exact else ()),
-            desc="k-network weight of a regular product" + (" with nonempty factors" if exact else ""),
-            lean_lines=(
-                "haveI : RegularSpace ({arg0}) := by first | infer_instance | assumption | grind",
-                "haveI : RegularSpace ({arg1}) := by first | infer_instance | assumption | grind",
-                *(_NONEMPTY_INSTANCES if exact else ()),
-                f"have _cb := {NS}kNetworkWeight_prod{'' if exact else '_le'} ({{arg0}}) ({{arg1}})",
-            ),
-            lean_module=NS + "KNetworkMaps",
-        )
-        for exact in (False, True)
-    ),
+    *_network_laws(),
     # Product `A × B`: unconditional upper bounds + guarded exact/extent bounds
     ConstructionCardinalLaw(
         id="density-prod-le",
@@ -579,31 +629,6 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
         lean_module="TopologyByExample.Cardinals.LeafBundle001",
     ),
     # Countable power `ℕ → A`
-    ConstructionCardinalLaw(
-        id="kNetworkWeight-countable-power", operator="countable-power",
-        left=_res_fn("kNetworkWeight"), op="=", right=_arg_fn(0, "kNetworkWeight"),
-        guards=(("arg0", "regular", True),),
-        desc="knw(ℕ → A) = knw(A) for regular A",
-        lean_lines=(
-            "haveI : RegularSpace ({arg0}) := by first | infer_instance | assumption | grind",
-            f"have _cb := {NS}kNetworkWeight_countablePower ({{arg0}})",
-        ),
-        lean_module=NS + "NetworkPowers",
-    ),
-    ConstructionCardinalLaw(
-        id="kNetworkWeight-power-le", operator="power",
-        left=_res_fn("kNetworkWeight"), op="<=", right=_max_term(_EXP_TERM, _arg_fn(0, "kNetworkWeight")),
-        guards=(("arg0", "regular", True),),
-        desc="knw(A^κ) ≤ max(κ, knw(A)) for regular A",
-        lean_lines=(
-            "haveI : RegularSpace ({arg0}) := by first | infer_instance | assumption | grind",
-            "have _cb := TopologyByExample.Cardinals.kNetworkWeight_power_le "
-            "(Quotient.out (({exp}) : Cardinal.{0})) ({arg0}) "
-            "(κ := max ({exp}) (TopologyByExample.Cardinals.kNetworkWeight ({arg0}))) "
-            "(by rw [Cardinal.mk_out, Cardinal.lift_id]; exact le_max_left _ _) (le_max_right _ _)",
-        ),
-        lean_module=NS + "NetworkPowers",
-    ),
     ConstructionCardinalLaw(
         id="weight-countable-power-le",
         operator="countable-power",

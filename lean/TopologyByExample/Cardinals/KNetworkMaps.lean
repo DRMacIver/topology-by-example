@@ -6,13 +6,15 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.KNetworkWeight
+public import TopologyByExample.Theorems.KOneHausdorff
 import TopologyByExample.Theorems.AlephProduct
 
 /-!
 # Transporting k-networks
 
 Continuous maps with compact lifts send k-networks to k-networks. Disjoint
-sums and nonempty regular products take the maximum of the two weights.
+sums take the maximum of the two weights. So do nonempty products if
+each compact subspace of the product is regular.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -76,8 +78,9 @@ theorem kNetworkWeight_sum :
     ((add_le_add (mk_image_le.trans hM) (mk_image_le.trans hN)).trans_eq
       (Cardinal.add_eq_max hx))⟩
 
-/-- The rectangles from k-networks give the product upper bound for regular spaces. -/
-theorem kNetworkWeight_prod_le [RegularSpace X] [RegularSpace Y] :
+/-- It suffices to have regularity within compact subsets of the product. -/
+theorem kNetworkWeight_prod_le_of_compact_regular
+    (hr : ∀ K : Set (X × Y), IsCompact K → RegularSpace K) :
     kNetworkWeight (X × Y) ≤ max (kNetworkWeight X) (kNetworkWeight Y) := by
   have hx := aleph0_le_kNetworkWeight X
   have hy := aleph0_le_kNetworkWeight Y
@@ -85,18 +88,47 @@ theorem kNetworkWeight_prod_le [RegularSpace X] [RegularSpace Y] :
   obtain ⟨N, hn, hN⟩ := exists_kNetwork_mk_le_kNetworkWeight Y
   let R (p : M × N) := p.1.val ×ˢ p.2.val
   refine (kNetworkWeight_le_iff (hx.trans (le_max_left _ _))).mpr ⟨range R,
-    IsKNetwork.of_rectangles hm hn
+    IsKNetwork.of_rectangles_of_compact_regular hr hm hn
       (fun a ha b hb ↦ ⟨(⟨a, ha⟩, ⟨b, hb⟩), rfl⟩), mk_range_le.trans ?_⟩
   rw [mk_prod, lift_id, lift_id]
   exact (mul_le_mul' hM hN).trans_eq (Cardinal.mul_eq_max hx hy)
 
+/-- The rectangles from k-networks give the product upper bound for regular spaces. -/
+theorem kNetworkWeight_prod_le [RegularSpace X] [RegularSpace Y] :
+    kNetworkWeight (X × Y) ≤ max (kNetworkWeight X) (kNetworkWeight Y) :=
+  kNetworkWeight_prod_le_of_compact_regular X Y fun _ _ ↦ inferInstance
+
+/-- The same upper bound holds for k₁-Hausdorff spaces. -/
+theorem kNetworkWeight_prod_le_of_k1 [CompactTests.KOneHausdorff X]
+    [CompactTests.KOneHausdorff Y] :
+    kNetworkWeight (X × Y) ≤ max (kNetworkWeight X) (kNetworkWeight Y) := by
+  have := CompactTests.KOneHausdorff.prod (X := X) (Y := Y)
+  exact kNetworkWeight_prod_le_of_compact_regular X Y CompactTests.KOneHausdorff.regular
+
+/-- The first coordinate section gives the lower bound for the first factor. -/
+theorem kNetworkWeight_le_prod_left [Nonempty Y] :
+    kNetworkWeight X ≤ kNetworkWeight (X × Y) :=
+  kNetworkWeight_le_of_isEmbedding (isEmbedding_prodMkLeft (Classical.arbitrary Y))
+
+/-- The second coordinate section gives the lower bound for the second factor. -/
+theorem kNetworkWeight_le_prod_right [Nonempty X] :
+    kNetworkWeight Y ≤ kNetworkWeight (X × Y) :=
+  kNetworkWeight_le_of_isEmbedding (isEmbedding_prodMkRight (Classical.arbitrary X))
+
 /-- Both factors embed if the product is nonempty. -/
+theorem max_le_kNetworkWeight_prod [Nonempty X] [Nonempty Y] :
+    max (kNetworkWeight X) (kNetworkWeight Y) ≤ kNetworkWeight (X × Y) :=
+  max_le (kNetworkWeight_le_prod_left X Y) (kNetworkWeight_le_prod_right X Y)
+
+/-- A product of two nonempty regular spaces takes the larger k-network weight. -/
 theorem kNetworkWeight_prod [RegularSpace X] [RegularSpace Y] [Nonempty X] [Nonempty Y] :
     kNetworkWeight (X × Y) = max (kNetworkWeight X) (kNetworkWeight Y) := by
-  obtain ⟨x⟩ := ‹Nonempty X›
-  obtain ⟨y⟩ := ‹Nonempty Y›
-  exact le_antisymm (kNetworkWeight_prod_le X Y) (max_le
-    (kNetworkWeight_le_of_isEmbedding (isEmbedding_prodMkLeft y))
-    (kNetworkWeight_le_of_isEmbedding (isEmbedding_prodMkRight x)))
+  exact le_antisymm (kNetworkWeight_prod_le X Y) (max_le_kNetworkWeight_prod X Y)
+
+/-- Nonempty k₁-Hausdorff spaces have the same product formula. -/
+theorem kNetworkWeight_prod_of_k1 [CompactTests.KOneHausdorff X]
+    [CompactTests.KOneHausdorff Y] [Nonempty X] [Nonempty Y] :
+    kNetworkWeight (X × Y) = max (kNetworkWeight X) (kNetworkWeight Y) :=
+  le_antisymm (kNetworkWeight_prod_le_of_k1 X Y) (max_le_kNetworkWeight_prod X Y)
 
 end TopologyByExample.Cardinals
