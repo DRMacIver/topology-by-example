@@ -21,10 +21,18 @@ import Mathlib.SetTheory.Cardinal.Free
 
 Take the product of the Carvalho–Rodrigues Dowker space with a convergent
 sequence and its limit. The product contains the Dowker space as a closed
-subspace, and normality of the product would force countable paracompactness
-of the Dowker space. The free topological group on the product contains the
-product as a closed subspace, so inherits both failures. Its cardinality
-is still ℵ₂, which can be below the continuum.
+subspace, and by Dowker's argument normality of the product would force
+countable paracompactness of the Dowker space. Markov's free topological group
+on the product contains the product as a closed subspace, so inherits both
+failures. Its cardinality is still ℵ₂.
+
+The theorems assume the statement certified by `Forcing.twoGapsConsistentWithZFC`.
+Only its consequence ℵ₂ < 𝔠 is used.
+
+## References
+
+* R. R. Carvalho and V. de O. Rodrigues, *A Dowker P-space of cardinality ℵ₂ in ZFC*,
+  arXiv:2612.09821v1 (2026), preprint, Theorem D.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/

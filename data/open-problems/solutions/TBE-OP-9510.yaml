@@ -23,8 +23,27 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.twoGapsConsistentWithZFC
     points: 5
     notes: >-
-      Take the free topological group on the product of the Carvalho–Rodrigues Dowker space
-      with a convergent sequence and its limit. The group has cardinality ℵ₂, below the
-      continuum in a model with 𝔠 = ℵ₇. The space of generators is closed in this group.
-      Normality of the product would imply countable paracompactness of the Dowker space, so
-      the group is nonnormal. This complements the earlier exclusion.
+      Yes, it is consistent with ZFC that such a space exists. With the first award, which
+      excludes such spaces under CH, the statement is independent of ZFC.
+
+      Start with the space X of TBE-OP-8688, due to Rodrigo Rey Carvalho and Vinicius de
+      Oliveira Rodrigues (A Dowker P-space of cardinality ℵ₂ in ZFC, arXiv:2612.09821,
+      Theorem D). It is normal and T₁ and has ℵ₂ points. It has closed sets Fₙ, decreasing
+      to the empty set, such that any open sets Uₙ containing Fₙ have a common point.
+
+      Let Y be the product of X with a convergent sequence and its limit ∞. By an argument
+      of Dowker, Y is not normal. The union A of the sets Fₙ × {n} is closed, because the Fₙ
+      decrease to the empty set. It is disjoint from the closed set B = X × {∞}.
+
+      Suppose Y were normal. Then there would be an open set U containing A whose closure
+      misses B. Let Uₙ be the set of x with (x, n) in U. It is open and contains Fₙ, so some
+      x lies in every Uₙ. The points (x, n) lie in U and converge to (x, ∞), so (x, ∞) is in
+      the closure of U. This is a contradiction.
+
+      Let G be Markov's free topological group on Y. This is the free group on the points of
+      Y, with the finest group topology that makes the inclusion of Y continuous. Since Y is
+      completely regular and Hausdorff, it is a closed subspace of G. Closed subspaces of
+      normal spaces are normal, so G is not normal.
+
+      The group has ℵ₂ elements, which is below the continuum in the model used here, where
+      𝔠 = ℵ₇. The model is obtained by adding ℵ₇ Cohen reals to a model of CH.

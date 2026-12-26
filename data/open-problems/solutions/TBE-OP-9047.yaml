@@ -23,10 +23,26 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.twoGapsConsistentWithZFC
     points: 5
     notes: >-
-      Take the free topological group on the product of the Carvalho–Rodrigues Dowker space
-      with a convergent sequence and its limit. The group has cardinality ℵ₂, below the
-      continuum in a model with 𝔠 = ℵ₇. The space of generators is closed in this group. The
-      Dowker space itself embeds as a closed subspace of the product, so the group fails
-      countable metacompactness. This also rules out metacompactness, countable
-      paracompactness and hereditary paracompactness. This complements the earlier
-      exclusion.
+      Yes, it is consistent with ZFC that such a space exists. With the first award, which
+      excludes such spaces under CH, the statement is independent of ZFC.
+
+      A space is countably paracompact if every countable open cover has a locally finite
+      open refinement. It is countably metacompact if every countable open cover has an open
+      refinement in which each point lies in only finitely many sets. Countable
+      paracompactness implies countable metacompactness, so the group G of TBE-OP-8698 is an
+      example.
+
+      To describe G, start with the space X of Rodrigo Rey Carvalho and Vinicius de Oliveira
+      Rodrigues (A Dowker P-space of cardinality ℵ₂ in ZFC, arXiv:2612.09821, Theorem D). It
+      is normal and T₁, has ℵ₂ points and is not countably metacompact. Let Y be the product
+      of X with a convergent sequence and its limit. Then G is Markov's free topological
+      group on Y, the free group on the points of Y with the finest group topology that
+      makes the inclusion of Y continuous.
+
+      Since Y is completely regular and Hausdorff, it is a closed subspace of G. The points
+      of Y over the limit form a closed copy of X. Countable metacompactness passes to
+      closed subspaces, so G is not countably metacompact, and hence not countably
+      paracompact.
+
+      The group has ℵ₂ elements, which is below the continuum in the model used here, where
+      𝔠 = ℵ₇. The model is obtained by adding ℵ₇ Cohen reals to a model of CH.
