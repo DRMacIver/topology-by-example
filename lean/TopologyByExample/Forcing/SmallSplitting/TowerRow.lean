@@ -8,14 +8,8 @@ module
 public import TopologyByExample.Forcing.InternalForms.Splitting
 public import TopologyByExample.Forcing.LargeMASplitting.Splitting
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.Layer018
-import TopologyByExample.Forcing.LargeMASplitting.Model
-import TopologyByExample.Forcing.Precaliber.MartinAxiom
 import TopologyByExample.Forcing.SmallSplitting.Model
-import TopologyByExample.Forcing.SmallSplitting.CohenSplitting
-import TopologyByExample.Forcing.SmallSplitting.CohenTree
-import TopologyByExample.Forcing.SmallSplitting.DiagonalConsequences
-import all TopologyByExample.Forcing.Examples.LargeMAModel
+import TopologyByExample.Forcing.SmallSplitting.PairRow
 
 /-!
 # A large tower number, a Souslin tree and a small splitting number
@@ -40,7 +34,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel CohenReal CccPrecaliber
+open TransitiveModel
 
 /-- Some countable transitive model of ZFC with a Souslin tree satisfies `𝔱 > ℵ₁`, `cov(ℳ) > ℵ₁`,
 `𝔰 ≤ ℵ₂` and `ℵ_ω ≤ 𝔠`. -/
@@ -48,41 +42,8 @@ theorem exists_ctm_largeTowerNumber_splitting : ∃ N : CTM.{u},
     ¬ TowerNumberEqAleph1In N.carrier ∧ ¬ MeagreCoveringEqAleph1In N.carrier ∧
       ExistsBinarySouslinTreeIn N.carrier ∧ SplittingNumberLeAleph2In N.carrier ∧
         ContinuumGeAlephOmegaIn N.carrier := by
-  obtain ⟨M₀, _, hGCH, _, _⟩ := exists_ctm_constructible.{u}
-  obtain ⟨book, hB, hF, hH⟩ := lma_exists_bookkeeping_of_gch (M := M₀.carrier) hGCH
-  let P := lmaIterPoset M₀.carrier book hB hF (lmaLambda M₀.carrier) (ZFSet.mem_insert _ _)
-  obtain ⟨G, hG, _⟩ := exists_generic M₀ P P.one_mem_P
-  have hMA : MartinAxiomAleph1In (M₀.extend P hG).carrier :=
-    lmaIter_satisfies_MA_aleph1 M₀ hB hF hH hG
-  have hω : alephOmegaIn (M₀.extend P hG).carrier = alephOmegaIn M₀.carrier :=
-    ccc_alephOmegaIn_eq M₀ P (lmaIter_hasCCC M₀ hB hF _ _) hG
-  have hc : ContinuumGeAlephOmegaIn (M₀.extend P hG).carrier :=
-    hasInjectionIn_trans alephOmegaIn_mem (subset_genericExtension P hG.one_mem lmaLambda_mem)
-      (powersetIn_mem omega_mem)
-      (hasInjectionIn_of_subset alephOmegaIn_mem fun x hx ↦
-        isOrdinal_lmaLambda.isTransitive _ alephOmegaIn_mem_lmaLambda (hω ▸ hx))
-      (lmaIter_adds_lambda_reals M₀ hB hF hH hG)
-  have hS : ManySplitIn (M₀.extend P hG).carrier :=
-    LargeMASplitting.manySplitIn M₀ hB hF hH hG
-  have hD := diagonalIn_of_not_existsCccComplexIn
-    (martinAxiomAleph1In_iff_not_existsCccComplexIn.mp hMA)
-  generalize M₀.extend P hG = M at hMA hc hS hD
-  -- add one Cohen real
-  obtain ⟨H, hH, _⟩ := exists_generic M (realPoset M.carrier) (realPoset M.carrier).one_mem_P
-  have hD' := hD.extend M hH
-  have hsub : M.carrier ⊆ (M.extend _ hH).carrier := fun _ hx ↦
-    subset_genericExtension _ hH.one_mem hx
-  refine ⟨M.extend _ hH, hD'.not_towerNumberEqAleph1In, hD'.not_meagreCoveringEqAleph1In,
-    CohenTree.existsBinarySouslinTreeIn_extend M hH, (hS.extend M hH).splittingNumberLeAleph2In, ?_⟩
-  obtain ⟨f, hf, hfi⟩ := hc
-  have hp := powersetIn_mem (M := M.carrier) omega_mem
-  have hp' := powersetIn_mem (M := (M.extend _ hH).carrier) omega_mem
-  change HasInjectionIn _ (alephOmegaIn _) _
-  rw [ccc_alephOmegaIn_eq M _ realPoset_hasCCC hH]
-  refine hasInjectionIn_trans (hsub alephOmegaIn_mem) (hsub hp) hp' ⟨f, hsub hf, hfi⟩
-    (hasInjectionIn_of_subset (hsub hp) fun x hx ↦ ?_)
-  obtain ⟨h1, h2⟩ := (mem_powersetIn omega_mem).mp hx
-  exact (mem_powersetIn omega_mem).mpr ⟨hsub h1, h2⟩
+  obtain ⟨N, ⟨S, _, hS, _, hSS, _⟩, h1, h2, h3, h4⟩ := exists_ctm_souslinPair_splitting.{u}
+  exact ⟨N, h1, h2, ⟨S, hS, hSS⟩, h3, h4⟩
 
 /-- **The profile of a large tower number and a Souslin tree is consistent with a small splitting
 number.** -/

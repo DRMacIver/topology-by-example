@@ -13,18 +13,15 @@ import all TopologyByExample.Forcing.HechlerIteration.Ground
 /-!
 # Cohen stages in iterations with an arbitrary bookkeeping function
 
-The library shows that the finite support iteration of length `ℵ_{ω+1}` adds `ℵ_{ω+1}` reals and
-gives `𝔰 ≤ ℵ₂` if every name is used at arbitrarily late stages. Only one name is needed for this,
-a name `F` for the Cohen poset. So the results hold for all iterations which use this name at
-arbitrarily late stages, whatever happens at the other stages.
+A finite support iteration of length `ℵ_{ω+1}` adds `ℵ_{ω+1}` reals and gives `𝔰 ≤ ℵ₂` if a name `F`
+for the Cohen poset is used at arbitrarily late stages, whatever happens at the other stages.
 
 * `IsCohenName`: `F` is a name for the finite binary sequences, coded by countable ordinals.
 * `exists_isCohenName`: there is such a name.
 * `IsCohenName.manySplitIn`: all but `ℵ₁` of `ℵ₂` Cohen reals split a given infinite set.
 * `IsCohenName.lambda_reals`: there are at least `ℵ_{ω+1}` reals.
-
-The proofs are those of `LargeMASplitting.exists_cohen`, `LargeMASplitting.manySplitIn` and
-`lmaIter_adds_lambda_reals`, which assume that every name is used at arbitrarily late stages.
+* `LargeMASplitting.manySplitIn` and `LargeMASplitting.splittingNumberLeAleph2In`: the case in which
+  every name is used at arbitrarily late stages.
 
 The proof of `IsCohenName.lambda_reals` is adapted from
 `TopologyByExample.Forcing.Examples.LargeMAModel`, which was written by Gemini (Google's AI model)
@@ -481,5 +478,32 @@ theorem lambda_reals (hH : ∀ α₀ ∈ lmaLambda M.carrier,
     ⟨fS, hSubMG hfSM, hfSInj⟩ hSInjPow
 
 end IsCohenName
+
+namespace LargeMASplitting
+
+section Iteration
+
+variable (hH : ∀ F ∈ lmaNicePreorders M.carrier, ∀ α₀ ∈ lmaLambda M.carrier,
+    ∃ α ∈ lmaLambda M.carrier, α₀ ∈ α ∧ apply book α = F)
+  {G : Set ZFSet.{u}} (hG : IsGeneric (lmaIterPoset M.carrier book hB hF (lmaLambda M.carrier)
+    (ZFSet.mem_insert _ _)) G)
+
+include hH
+
+/-- **All but `ℵ₁` of the `ℵ₂` Cohen reals split a given infinite set in the large-continuum
+iteration.** -/
+theorem manySplitIn : ManySplitIn (M.extend (lmaIterPoset M.carrier book hB hF
+    (lmaLambda M.carrier) (ZFSet.mem_insert _ _)) hG).carrier := by
+  obtain ⟨dec, F, hC⟩ := exists_isCohenName M hB hF
+  exact hC.manySplitIn (hH F hC.mem) hG
+
+/-- **The large-continuum iteration has a splitting family of size `ℵ₂`.** -/
+theorem splittingNumberLeAleph2In : SplittingNumberLeAleph2In (M.extend (lmaIterPoset M.carrier
+    book hB hF (lmaLambda M.carrier) (ZFSet.mem_insert _ _)) hG).carrier :=
+  (manySplitIn M hB hF hH hG).splittingNumberLeAleph2In
+
+end Iteration
+
+end LargeMASplitting
 
 end TopologyByExample.Forcing
