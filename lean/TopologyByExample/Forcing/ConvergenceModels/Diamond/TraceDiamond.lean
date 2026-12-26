@@ -125,7 +125,7 @@ theorem chosen_mem {J : Set ZFSet.{u}} (hγi : γ ∈ insert κ κ) (hJ : IsGene
   have := transitiveModel_genericExtension hJ
   have hMW := subset_genericExtension (P S hγi) hJ.one_mem
   have hCM : val J σC ∈ genericExtension M.carrier (P S hγi).P J :=
-    ⟨σC, H.nameC.1, isName_up (fun _ h ↦ mem_mono hγi hαγ h) H.nameC.2, rfl⟩
+    ⟨σC, H.nameC.1, isName_of_subset (fun _ h ↦ mem_mono hγi hαγ h) H.nameC.2, rfl⟩
   let g := genericSet (P S hγi) J
   have hg : g ∈ genericExtension M.carrier (P S hγi).P J :=
     genericSet_mem_genericExtension _ hJ.toIsFilter
@@ -319,7 +319,7 @@ theorem exists_demand (hK : IsGeneric (P S hx) K) {q a : ZFSet.{u}} (hqK : q ∈
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hδ := trans (aleph1In_mem (M := M.carrier)) H.isLimit.1
   have hσCn : IsName (top S).P σC :=
-    isName_up (fun _ h ↦ mem_mono hκ (sub_top S H.coord_mem) h) H.nameC.2
+    isName_of_subset (fun _ h ↦ mem_mono hκ (sub_top S H.coord_mem) h) H.nameC.2
   have hαx : α ⊆ x := hαγ.trans ((csIter_isOrdinal S hx).isTransitive _ hγx)
   obtain ⟨u₁, hu₁, h1⟩ := exists_forces hK (pair_mem hδ (pair_mem (trans hw hn)
     (trans H.fins_mem hs))) H.nameC.1 hσCn fun A hA hAK ↦ by
@@ -360,7 +360,7 @@ theorem false (hTr : ∀ γ (hγ : γ ∈ κ), x ⊆ γ → ∀ K (hK : IsGeneri
   have hδ := trans (aleph1In_mem (M := M.carrier)) H.isLimit.1
   have hαx : α ⊆ x := fun z hz ↦ (csIter_isOrdinal S hx).isTransitive _ H.cut.1 (H.cut.2.2.2.1 hz)
   have hσCn : IsName (top S).P σC :=
-    isName_up (fun _ h ↦ mem_mono hκ (sub_top S H.coord_mem) h) H.nameC.2
+    isName_of_subset (fun _ h ↦ mem_mono hκ (sub_top S H.coord_mem) h) H.nameC.2
   let Z := ZFSet.prod ZFSet.omega.{u} ZFSet.omega
   have hZ : Z ∈ M.carrier := prod_mem hw hw
   let E := ZFSet.pairSep (fun z y ↦ ∃ l ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, z = ZFSet.pair l m ∧

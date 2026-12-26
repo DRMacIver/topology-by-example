@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionPromise.NewPoint
 public import TopologyByExample.Forcing.ProperIteration.Stages
+import TopologyByExample.Forcing.Internal.NameSubset
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Iteration.Succ
@@ -22,7 +23,8 @@ Consider a countable support iteration of length `ω₂` which uses the forcing 
 cofinally many stages. Let `(T, F)` be a condition of the forcing with promises of the last model
 which belongs to an intermediate model. Conditions of the iteration have countable support, so by
 genericity `(T, F)` is in the generic filter of some later stage. The generic point of that stage
-lies in no member of `F`. No bookkeeping is needed.
+lies in no member of `F`. No bookkeeping is needed. The names for the conditions at these stages can
+be any set of names which contains a name for each condition.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -100,14 +102,13 @@ theorem condN_mono {M : Set ZFSet.{u}} [TransitiveModel M] {P P' τ : ZFSet.{u}}
 
 variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {E : ZFSet.{u}}
 
-/-- The iteration uses the forcing with promises at the stages in `E`, which are cofinal. -/
+/-- The iteration uses the forcing with promises at the stages in `E`, which are cofinal. The names
+for the conditions are arbitrary. -/
 structure PromiseStages (S : CSIterSpec M (aleph2In M.carrier)) (E : ZFSet.{u}) : Prop where
   /-- The set of stages belongs to the ground model. -/
   mem : E ∈ M.carrier
   /-- It is cofinal. -/
   cofinal : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In M.carrier, β ∈ E ∧ α ⊆ β
-  /-- All names for conditions may be used at these stages. -/
-  pool : ∀ β ∈ E, ∀ P le, S.stageB β P le = condN M.carrier P
   /-- The iterand is the forcing with promises. -/
   eval : ∀ β ∈ E, ∀ (hβ : β ∈ aleph2In M.carrier) K
     (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)) K),
@@ -119,7 +120,6 @@ theorem promiseStages_promiseSpec (hκ : aleph2In M.carrier ∈ M.carrier)
     PromiseStages (promiseSpec M hκ ho) (aleph2In M.carrier) where
   mem := hκ
   cofinal := fun α hα ↦ ⟨α, hα, hα, fun _ h ↦ h⟩
-  pool := fun _ _ _ _ ↦ rfl
   eval := fun β _ hβ K hK ↦ supplies_promise M hκ ho β hβ _ rfl _
     (csIterStageQ_QP _ hβ) (csIterStageQ_Qle _ hβ) (csIterStageQ_Qone _ hβ) K hK
 
@@ -213,8 +213,11 @@ theorem PromiseStages.exists_point (hE : PromiseStages S E) (hS : CSIterAllPrope
       Realize V φ ρ ↔ ρ 0 ∈ conds V := (hφ V ρ hρ).trans ⟨fun h ↦ h.mem_left, fun h ↦ .refl h⟩
   obtain ⟨p₀, hp₀, hf⟩ := (truth_lemma hG φ (ρ := fun _ ↦ τ) (fun _ ↦ hτM) fun _ ↦ hτP).mp
     ((hφ' (M.extend _ hG).carrier (fun _ ↦ val G τ) fun _ ↦ ⟨τ, hτM, hτP, rfl⟩).mpr (hval ▸ hc))
-  obtain ⟨p, hp, ⟨β, hβ, hβE, hαβ, hpτ⟩, -⟩ := hG.meets_definable_denseBelow hp₀
-    (Q := fun p ↦ ∃ β ∈ aleph2In M.carrier, β ∈ E ∧ α ⊆ β ∧ ZFSet.pair β τ ∈ p) (by zfdef)
+  have hfe : Definable2 M.carrier fun p τ' ↦ ForcesEq P p τ' τ :=
+    ((definable3_forcesEq P).reindex (fun | 0 => 1 | 1 => 2 | _ => 0)).spec hτM
+  obtain ⟨p, hp, ⟨β, hβ, hβE, hαβ, τ', -, hpτ, hpe⟩, -⟩ := hG.meets_definable_denseBelow hp₀
+    (Q := fun p ↦ ∃ β ∈ aleph2In M.carrier, β ∈ E ∧ α ⊆ β ∧ ∃ τ' ∈ M.carrier, ZFSet.pair β τ' ∈ p ∧
+      ForcesEq P p τ' τ) (by zfdef [hfe])
     fun r hr hrp ↦ by
       obtain ⟨α₁, hα₁, hrα⟩ := csIter_exists_stage_containing S
         (singleton_mem (trans P.P_mem hr)) (fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hr)
@@ -233,15 +236,32 @@ theorem PromiseStages.exists_point (hE : PromiseStages S E) (hS : CSIterAllPrope
         (fun _ h ↦ hδβ (hαδ' h)) (hrα (ZFSet.mem_singleton.mpr rfl))
       have hF := forces_condition hS hφ' hαβ hα hβ (hE.eval β hβE hβ) hτ hrβ (hf.mono hrp)
       have hs : insert β β ∈ aleph2In M.carrier := isLimitOrdinal_aleph2In.2.2 _ hβ
+      let Pβ := csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)
+      have hττ : IsName Pβ.P τ := isName_condN Pβ.P_mem Pβ.one_mem_P
+        (condN_mono hPα (csIterP_mem S hβM) (csIterP_mono S hαM hβM hαβ) hτ)
+      -- The names of the stage contain a name which is equal to `τ` below `r`.
+      obtain ⟨τ', hτ', he⟩ := (csIterStageQ M S hβ).B_full r hrβ τ hτM hττ hF
+      have hτ'M := trans (csIterStageQ M S hβ).B_mem hτ'
+      have hτ'n := (csIterStageQ M S hβ).B_names τ' hτ'
+      have hev {K : Set ZFSet.{u}} (hK : IsGeneric Pβ K) (hrK : r ∈ K) : val K τ' = val K τ :=
+        (truth_eq hK hτ'M hτM hτ'n hττ).mpr ⟨r, hrK, he⟩
+      have hF' : ForcesMem Pβ r τ' (csIterStageQ M S hβ).qP :=
+        (forcesMem_iff_forall_generic M Pβ hrβ hτ'M (csIterStageQ M S hβ).Q_P_mem hτ'n
+          (csIterStageQ M S hβ).Q_P_name).mpr fun K hK hrK ↦ hev hK hrK ▸
+            (truth_mem hK hτM (csIterStageQ M S hβ).Q_P_mem hττ
+              (csIterStageQ M S hβ).Q_P_name).mpr ⟨r, hrK, hF⟩
       obtain ⟨hq, hqr, -⟩ := csIter_succ_insert S hβ (ZFSet.mem_insert_of_mem _ hs)
-        (mem_twoStepP.mpr ⟨hrβ, by
-          rw [csIterStageQ_B, hE.pool β hβE]
-          exact condN_mono hPα (csIterP_mem S hβM) (csIterP_mono S hαM hβM hαβ) hτ, hF⟩)
+        (mem_twoStepP.mpr ⟨hrβ, hτ', hF'⟩)
       have hqP := csIterP_mono S (trans h2 hs) h2 (ho.isTransitive _ hs) hq
       have hl := csIter_le_restrict_self S (ZFSet.mem_insert_of_mem _ hβ) (ZFSet.mem_insert _ _)
         (ho.isTransitive _ hβ) hqP
       rw [hqr] at hl
-      exact ⟨_, hqP, hl, β, hβ, hβE, hαβ, ZFSet.mem_insert _ _⟩
+      have hβP := csIterP_mono S hβM h2 (ho.isTransitive _ hβ)
+      refine ⟨_, hqP, hl, β, hβ, hβE, hαβ, τ', hτ'M,
+        ZFSet.mem_insert _ _, (forcesEq_iff_forall_generic M P hqP hτ'M hτM (isName_of_subset hβP
+          hτ'n) hτP).mpr fun K hK hqK ↦ ?_⟩
+      rw [val_upTo (S := S) hτ'n, val_upTo (S := S) hττ]
+      exact hev (generic_upTo hK hβ) ⟨hrβ, hK.upward hqK hl.mem_right hl⟩
   have hs : insert β β ∈ aleph2In M.carrier := isLimitOrdinal_aleph2In.2.2 _ hβ
   have hi := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hs
   let s : CSIterSucc.Stage := ⟨M, _, S, β, hβ, hi, _, generic_upTo hG hs⟩
@@ -254,15 +274,19 @@ theorem PromiseStages.exists_point (hE : PromiseStages S E) (hS : CSIterAllPrope
   have hrJ : restrict p (insert β β) ∈ s.J :=
     ⟨csIterP_restrict_mem S (ho.mem hs) (trans h2 hs) h2 (hG.subset hp),
       hG.upward hp hl.mem_right hl⟩
-  have hpr : ZFSet.pair β τ ∈ restrict p (insert β β) :=
+  have hpr : ZFSet.pair β τ' ∈ restrict p (insert β β) :=
     pair_mem_restrict.mpr ⟨hpτ, ZFSet.mem_insert _ _⟩
   have hfn := ((mem_csIterP S hi).mp hrJ.1).2.1
-  have hm := hmem _ hrJ (mem_dom.mpr ⟨τ, hpr⟩)
-  have hτβ := isName_condN (csIterP_mem S (trans h2 hβ))
-    (csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)).one_mem_P
-      (condN_mono hPα (csIterP_mem S (trans h2 hβ)) (csIterP_mono S hαM (trans h2 hβ) hαβ) hτ)
-  rw [show apply (restrict p (insert β β)) s.α = τ from apply_eq_of_mem hfn hpr,
-    ← val_upTo (S := S) hτβ, hval] at hm
+  have hm := hmem _ hrJ (mem_dom.mpr ⟨τ', hpr⟩)
+  have hB := (((mem_csIterP S hi).mp hrJ.1).2.2.2.2 β (ZFSet.mem_insert _ _)
+    (mem_dom.mpr ⟨τ', hpr⟩)).1
+  rw [apply_eq_of_mem hfn hpr] at hB
+  have hτ'n := (csIterStageQ M S hβ).B_names τ' hB
+  have hτ'M := trans (csIterStageQ M S hβ).B_mem hB
+  have hτ'v : val G τ' = val G τ := (truth_eq hG hτ'M hτM (isName_of_subset (csIterP_mono S
+    (trans h2 hβ) h2 (ho.isTransitive _ hβ)) hτ'n) hτP).mpr ⟨p, hp, hpe⟩
+  rw [show apply (restrict p (insert β β)) s.α = τ' from apply_eq_of_mem hfn hpr,
+    ← val_upTo (S := S) hτ'n, hτ'v, hval] at hm
   obtain ⟨y, hy, hyp, hn⟩ := exists_new_point _ hH
   exact ⟨y, upTo_subset hG hs (he ▸ hy), hyp, hn T F hm⟩
 

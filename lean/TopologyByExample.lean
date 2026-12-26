@@ -587,7 +587,7 @@ public import TopologyByExample.Forcing.Bridge.MillerPrinciplesCoding
 public import TopologyByExample.Forcing.Bridge.MillerPrinciplesSentence
 public import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 public import TopologyByExample.Forcing.Bridge.BorelInSyntax
-public public import TopologyByExample.Forcing.CanjarIteration.Book
+public import TopologyByExample.Forcing.CanjarIteration.Book
 public import TopologyByExample.Forcing.CanjarIteration.Bounding
 public import TopologyByExample.Forcing.CanjarIteration.Cardinals
 public import TopologyByExample.Forcing.CanjarIteration.Definable
@@ -1622,7 +1622,6 @@ public import TopologyByExample.Forcing.FreePoints.Points
 public import TopologyByExample.Forcing.FreePoints.Poset
 public import TopologyByExample.Forcing.FreePoints.PowerRows
 public import TopologyByExample.Forcing.FreePoints.PromiseRows
-public import TopologyByExample.Forcing.FreePoints.PromiseStages
 public import TopologyByExample.Forcing.FreePoints.Proper
 public import TopologyByExample.Forcing.FreePoints.Reflect
 public import TopologyByExample.Forcing.FreePoints.SmallNames
@@ -1824,6 +1823,7 @@ public import TopologyByExample.Forcing.Internal.DependentChoice
 public import TopologyByExample.Forcing.Internal.ElementarySeparation
 public import TopologyByExample.Forcing.Internal.FiniteBound
 public import TopologyByExample.Forcing.Internal.HTheta
+public import TopologyByExample.Forcing.Internal.NameSubset
 public import TopologyByExample.Forcing.Internal.Naturals
 public import TopologyByExample.Forcing.Internal.PairSelector
 public import TopologyByExample.Forcing.Internal.Reachability

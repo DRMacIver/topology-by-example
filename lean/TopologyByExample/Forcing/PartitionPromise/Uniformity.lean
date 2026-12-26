@@ -64,19 +64,21 @@ and a third iterand at the odd stages, all promises are met. -/
 theorem promiseStages_limitMix (B C : CSIterSpec M (aleph2In M.carrier)) :
     PromiseStages (alternate (limitMix (promiseSpec M hκ ho) B) C)
       (limits (aleph2In M.carrier)) := by
-  refine .of_eq (limits_mem hκ) (fun α hα ↦ ?_) hκ ho fun β hβ ↦ ?_
+  refine .of_eq (supplies_promise M hκ ho) (limits_mem hκ) (fun α hα ↦ ?_) fun β hβ ↦ ?_
   · obtain ⟨β, hβ, hαβ, hl⟩ := exists_limit_stage hα
     exact ⟨β, hβ, ZFSet.mem_sep.mpr ⟨hβ, hl⟩, hαβ⟩
   · obtain ⟨hβ', hl⟩ := ZFSet.mem_sep.mp hβ
     have he := mem_evens_of_isLimitOrdinal hβ' hl
     simp only [alternate, limitMix, mix, ite_eq_left hβ, ite_eq_left he, and_self]
 
-/-- When the forcing with promises is used at the even stages which are not limits, all promises are
-met. -/
-theorem promiseStages_nonlimit (A C : CSIterSpec M (aleph2In M.carrier)) :
-    PromiseStages (alternate (limitMix A (promiseSpec M hκ ho)) C)
+/-- When the iterands at the even stages which are not limits are the forcing with promises, all
+promises are met. -/
+theorem promiseStages_nonlimit_of_supplies {B : CSIterSpec M (aleph2In M.carrier)}
+    (hB : Supplies B fun N Q ↦ Q = promisePoset N.carrier)
+    (A C : CSIterSpec M (aleph2In M.carrier)) : PromiseStages (alternate (limitMix A B) C)
       (evens (aleph2In M.carrier) \ limits (aleph2In M.carrier)) := by
-  refine .of_eq (sdiff_mem (evens_mem hκ) (limits_mem hκ)) (fun α hα ↦ ?_) hκ ho fun β hβ ↦ ?_
+  refine .of_eq hB (sdiff_mem (evens_mem aleph2In_mem) (limits_mem aleph2In_mem)) (fun α hα ↦ ?_)
+    fun β hβ ↦ ?_
   · obtain ⟨γ, hγ, hαγ, hl⟩ := exists_limit_stage hα
     have hsucc := (isLimitOrdinal_aleph2In (M := M.carrier)).2.2
     have h1 := hsucc γ hγ
@@ -87,6 +89,13 @@ theorem promiseStages_nonlimit (A C : CSIterSpec M (aleph2In M.carrier)) :
       fun x hx ↦ ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert_of_mem _ (hαγ hx))⟩
   · obtain ⟨he, hl⟩ := ZFSet.mem_sdiff.mp hβ
     simp only [alternate, limitMix, mix, ite_eq_right hl, ite_eq_left he, and_self]
+
+/-- When the forcing with promises is used at the even stages which are not limits, all promises are
+met. -/
+theorem promiseStages_nonlimit (A C : CSIterSpec M (aleph2In M.carrier)) :
+    PromiseStages (alternate (limitMix A (promiseSpec M hκ ho)) C)
+      (evens (aleph2In M.carrier) \ limits (aleph2In M.carrier)) :=
+  promiseStages_nonlimit_of_supplies (supplies_promise M hκ ho) A C
 
 /-- A model with a Souslin tree in which `𝔡 = ℵ₁ < non(ℳ)`, `𝔠 = ℵ₂ < 2^ℵ₁`, and Cantor space has no
 partition into `ℵ₁` closed sets. -/

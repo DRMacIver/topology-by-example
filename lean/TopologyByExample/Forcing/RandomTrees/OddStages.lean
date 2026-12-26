@@ -44,7 +44,7 @@ stages. -/
 theorem promiseStages_alternate_odd {M : CTM.{u}} (hκ : aleph2In M.carrier ∈ M.carrier)
     (ho : ZFSet.IsOrdinal (aleph2In M.carrier)) (A : CSIterSpec M (aleph2In M.carrier)) :
     PromiseStages (alternate A (promiseSpec M hκ ho)) (odds (aleph2In M.carrier)) := by
-  refine .of_eq (odds_mem hκ) (fun α hα ↦ ?_) hκ ho fun β hβ ↦ ?_
+  refine .of_eq (supplies_promise M hκ ho) (odds_mem hκ) (fun α hα ↦ ?_) fun β hβ ↦ ?_
   · obtain ⟨β, hβ, hαβ, he⟩ := (exists_even_odd hα).2
     exact ⟨β, hβ, mem_odds.mpr ⟨hβ, he⟩, hαβ⟩
   · simp only [alternate, mix, ite_eq_right (mem_odds.mp hβ).2, and_self]

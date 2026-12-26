@@ -61,7 +61,7 @@ theorem exists_coordName (hξ : ξ ∈ κ) (hξα : ξ ∈ α) :
   refine ⟨ZFSet.pairSep (fun σ r ↦ ZFSet.pair ξ σ ∈ r) (csIterStageQ M S hξ).B (P S hα).P,
     pairSep_mem (by zfdef) hBm hPm, isName_iff.mpr fun w hw ↦ ?_, fun H hH T ↦ ?_⟩
   · obtain ⟨σ, hσ, r, hr, rfl, -⟩ := ZFSet.mem_pairSep.mp hw
-    exact ⟨σ, r, rfl, hr, DiamondModels.isName_up
+    exact ⟨σ, r, rfl, hr, isName_of_subset
       (fun _ h ↦ Unpredictable.mem_mono hα hξs h) ((csIterStageQ M S hξ).B_names σ hσ)⟩
   · rw [mem_val]
     constructor

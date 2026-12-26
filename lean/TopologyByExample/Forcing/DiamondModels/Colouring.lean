@@ -124,7 +124,7 @@ theorem exists_colouring_name (hS : SubsetsOf S B) (hB : B ∈ M.carrier) (hSh :
   have hname {p : ZFSet.{u}} (hp : p ∈ (P S hb).P) (hd : d ∈ dom p) :
       apply p d ∈ M.carrier ∧ IsName (P S hb).P (apply p d) :=
     ⟨(coord_name hb hdb hp hd hdi).1,
-      isName_up (fun _ h ↦ mem_mono hb hdt h) (coord_name hb hdb hp hd hdi).2⟩
+      isName_of_subset (fun _ h ↦ mem_mono hb hdt h) (coord_name hb hdb hp hd hdi).2⟩
   have hsub {p : ZFSet.{u}} (hp : p ∈ A) (hd : d ∈ dom p) : val A (apply p d) ⊆ B :=
     val_apply_subset hS hA (hA.subset hp) hdb hd (restrict_mem_generic hdi hdt hA hp).2
   refine (h A hA _).trans ⟨?_, ?_⟩

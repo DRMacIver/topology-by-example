@@ -51,7 +51,7 @@ theorem val_apply_upTo {hc : c ∈ insert κ κ} (G : Set ZFSet.{u}) {p : ZFSet.
     (hp : p ∈ (P S hb).P) (hdb : d ∈ b) (hd : d ∈ dom p) (hdc : d ⊆ c) :
     val (upTo S hc G) (apply p d) = val G (apply p d) := by
   have hdi := ZFSet.mem_insert_of_mem κ (csIter_subset_kappa S hb hdb)
-  exact val_upTo G (isName_up (fun _ h ↦ mem_mono hc hdc h) (coord_name hb hdb hp hd hdi).2)
+  exact val_upTo G (isName_of_subset (fun _ h ↦ mem_mono hc hdc h) (coord_name hb hdb hp hd hdi).2)
 
 /-- **A condition belongs to a generic filter if its values belong to the coordinates.** -/
 theorem mem_of_coord : ∀ c (hc : c ∈ insert κ κ), ∀ K, IsGeneric (P S hc) K → ∀ p ∈ (P S hc).P,
@@ -236,7 +236,7 @@ theorem same_mem {p : ZFSet.{u}} (hpP : p ∈ (P S hb).P) (hpN : p ∈ N) : p �
     have hdt := hbo.isTransitive d hdb
     have h1 := val_apply_subset hS hA hp hdb hd h
     have h2 := val_apply_subset hS hA' hp hdb hd ((hres hd).mp h)
-    have hn := isName_up (fun _ h ↦ mem_mono hb hdt h) (coord_name hb hdb hp hd hdi).2
+    have hn := isName_of_subset (fun _ h ↦ mem_mono hb hdt h) (coord_name hb hdb hp hd hdi).2
     have hτN : apply p d ∈ N := by
       have hpr := pair_apply_mem hpc.1 hd
       obtain ⟨τ, hτ, h⟩ := hm.pick (hm.section_mem hUN hpN (hdN hd))

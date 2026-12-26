@@ -66,7 +66,7 @@ theorem exists_splitting_colouring (hproper : CSIterAllProper M S) (hlim : ∀ �
   have hPM := (top S).P_mem
   have hΦM : Φ ∈ M.carrier := hΦ ▸ b3FinSubsetsIn_mem hWM
   have hσCn' : IsName (top S).P σC :=
-    isName_up (fun _ h ↦ Unpredictable.mem_mono hκ (sub_top S hα) h) hσCn
+    isName_of_subset (fun _ h ↦ Unpredictable.mem_mono hκ (sub_top S hα) h) hσCn
   obtain ⟨ν, hν, hνn, hνv⟩ := exists_local_colouring hR hlim hO hB hSh hWM hb.mem
     (e := e) ⟨fun z hz ↦ by
       obtain ⟨a, ha, b, hb', rfl⟩ := ZFSet.mem_prod.mp (hb.func.1 hz)

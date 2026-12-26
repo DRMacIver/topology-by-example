@@ -223,7 +223,7 @@ theorem unpredictabilityPrinciple (hAll : AllPic S) (hCH : CHIn M.carrier) (hI :
   have hgα := hgxs.trans hxα
   have hup {c : ZFSet.{u}} (hc : c ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
       (hcα : c ⊆ α) {τ : ZFSet.{u}} (hτ : IsName (P S hc).P τ) : IsName (P S hαi).P τ :=
-    MeasuredModel.isName_of_subset (fun p hp ↦ mem_mono hαi hcα hp) hτ
+    isName_of_subset (fun p hp ↦ mem_mono hαi hcα hp) hτ
   have hres {c : ZFSet.{u}} (hc : c ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
       {τ : ZFSet.{u}} (hτ : IsName (P S hc).P τ) (A : Set ZFSet.{u}) :
       val (upTo S hc A) τ = val A τ := val_upTo A hτ
