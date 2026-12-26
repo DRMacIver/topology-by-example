@@ -5891,6 +5891,9 @@ public import TopologyByExample.Theorems.CompactlyAnalyticMeasure
 public import TopologyByExample.Theorems.CompactlyGeneratedLocallyCompactProduct
 public import TopologyByExample.Theorems.CopiesWithLimit
 public import TopologyByExample.Theorems.CountableDeletionGames
+public import TopologyByExample.Theorems.DeletionDimension
+public import TopologyByExample.Theorems.DeletionSelection
+public import TopologyByExample.Spaces.MooreRothberger
 public import TopologyByExample.Theorems.CountableErrors
 public import TopologyByExample.Theorems.HausdorffKMenger.Selections
 public import TopologyByExample.Theorems.FilterExtension

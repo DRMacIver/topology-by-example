@@ -4227,6 +4227,9 @@ construction or its results.
 - `Theorems/CompactlyGeneratedLocallyCompactProduct`: products of locally compact and compactly generated spaces.
 - `Theorems/CopiesWithLimit`: copies of a compact space with a limit point.
 - `Theorems/CountableDeletionGames`: selection principles and countable deletions.
+- `Theorems/DeletionSelection` and `Theorems/DeletionDimension`: Rothberger selections
+  and countability of regular subspaces after countable deletions.
+- `Spaces/MooreRothberger`: the Rothberger property of Moore's L-space.
 - `Theorems/CountableErrors`: games on spaces determined by a compact space up to countable sets.
 - `Theorems/FilterExtension`: extending a discrete space by points with prescribed filters.
 - `Theorems/FilterSubspaces`: Menger filters as subspaces of Cantor space.
