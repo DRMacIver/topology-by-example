@@ -148,6 +148,14 @@ terms.
 for locally compact Scott dcpos of this size and more generally for
 Scott dcpos with neighbourhood bases of upward closures of such compact sets.
 
+### Marked Scott sums
+
+* `Spaces.MarkedScottSums` brings together a support tower and a Smyth
+  power space in the [sum with marked branches](../content/families/marked-scott-sums/index.md).
+  `MarkedScottLindelof` builds countable subcovers from codes, while
+  `MarkedScottDiagonal` gives a compact-set cover with no countable
+  subfamily covering all pairs for an uncountable set of marks.
+
 ### Compact tests and homeomorphism actions
 
 * `Operators.SumKThree` proves that the compact Hausdorff subspace test
@@ -782,6 +790,8 @@ the space modules `CountableFenceFan`, `MADRationalCylinder`, `CocountableHedgeh
 `Operators/ClosedExtensionK.lean` transfers the k-Lindelöf property across a closed
 extension. `Theorems/LocalCompactStars.lean` gives strong paracompactness from local
 relative compactness and para-Lindelöfness.
+`Theorems/AttachedLinesCovers.lean` shows that attaching a line at each point
+preserves and reflects meta-Lindelöfness.
 `Theorems/KThreeSequential.lean` and `Theorems/KThreeTight.lean` test closures on
 compact Hausdorff subsets. `Theorems/KThreeSobriety.lean` proves that Noetherian
 subspaces of k₃-spaces are finite and derives sobriety for hereditarily
@@ -791,6 +801,10 @@ at one corner to separate local arc connectedness from arc connectedness.
 `Spaces/CocompactOrdinal.lean` separates the compact map and compact subspace
 tests in a space with unique sequential limits.
 `Theorems/CutPointDensity.lean` bounds the size of a cut-point space using a dense set.
+`Theorems/SymmetrizableSize.lean` bounds the cardinality of symmetrizable spaces of weight at most ℵ₁.
+`Spaces/TailFan.lean` describes a fan of weight greater than the continuum with a Gδ diagonal.
+`Theorems/TailFanSelection.lean` uses the criterion of `Theorems/CountableExceptions.lean` to
+make this fan ω-Rothberger under CH.
 `Theorems/PCompactTests.lean` and `Theorems/PSpaceCovers.lean` analyse compact maps,
 cover selection and Markov strategies for P-spaces.
 `Theorems/ScottMinima.lean` partitions subparacompact Scott spaces and C-spaces into
@@ -1194,6 +1208,8 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
   (so not compact), not sequential, not first countable; perfectly normal; its compact sets are
   finite.
 - `TopologyByExample/Spaces/Rationals.lean`: the rationals `ℚ` are not weakly locally compact.
+- `TopologyByExample/Spaces/RationalTree.lean` defines a countable homogeneous contractible
+  space with no connected neighbourhood basis.
 - `TopologyByExample/Spaces/StoneCechNaturals.lean`: the Stone–Čech compactification of `ℕ`,
   `Ultrafilter ℕ`: separable, not sequentially compact (the principal ultrafilters have no
   convergent subsequence); a discrete subspace of cardinality `𝔠`, so not completely normal.
@@ -1226,6 +1242,9 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
 - `TopologyByExample/Spaces/OmegaOnePower.lean`: its countable power `ℕ → OmegaOne`: ω-bounded,
   countably and sequentially compact, first countable, Hausdorff, not compact, not weakly
   locally compact, not Lindelöf, not separable; normal but not completely normal.
+- `TopologyByExample/Spaces/CofiniteCube.lean` uses the paths in
+  `Theorems/CofinitePathTests.lean` to give a locally arc connected compact space of
+  uncountable tightness.
 - `TopologyByExample/Spaces/BabelCube.lean`: the Babel cube, the product of one copy of every
   nonempty finite space, and the connected Babel cube, the product of the connected ones.
   Companion files: `BabelCubeSelfSimilar.lean` (normal forms; `B ≃ₜ B^ℕ`, absorption of countable
@@ -1379,6 +1398,8 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
 - `TopologyByExample/Spaces/UpperFaces.lean` studies the upper topology on nonempty finite subsets of the natural numbers.
 - `TopologyByExample/Theorems/ExtremalCover.lean` gives a local path criterion for scattered extremally disconnected spaces.
 - `TopologyByExample/Theorems/FiniteSupportLocal.lean` studies neighbourhoods of vertices in the finite support extension.
+- `TopologyByExample/Theorems/SupportHomotopy.lean` proves weak contractibility of finite support
+  extensions of zero-dimensional T₁ spaces and gives an obstruction to semilocal contractibility.
 - `TopologyByExample/Spaces/CofiniteTree.lean` defines the tree of cofinite blocks. Its topology, compact sets, sequences and covering properties are treated in `CofiniteTreeBasis`, `CofiniteTreeCompact`, `CofiniteTreeSequences` and `CofiniteTreeCovers`. The module `ConeTree` studies the coarser topology based on full cones.
 - `TopologyByExample/Spaces/DyadicTree.lean` defines the dyadic trees of integer lines. The modules `DyadicDispersion`, `DyadicRefinement`, `DyadicCover` and `DyadicRegular` treat their dispersion point, paracompactness and semiregularity. The modules `DyadicCompact`, `DyadicSequences`, `DyadicCofinite` and `DyadicDiagonal` study compact sets and sequences for the ultrafilter and cofinite cases.
 - `TopologyByExample/Theorems/CompactComponents.lean` proves compactness of components in countable normal metacompact spaces.
@@ -2626,6 +2647,14 @@ space), `CorkscrewSequences`, `ThomasCorkscrewSequences`, `SeparableCorkscrewSeq
 functions agree at two points), `CantorPairs`, `FamilyLimits`, `FilterTree`, `SigmaLevels`,
 `HyperconnectedEuclideanUnion` and `UltrafilterFiniteSubsets`.
 
+## Refining the topology on βℕ by levels
+
+`Spaces.LevelRefinement` defines a refinement by an ideal of small sets.
+`LevelRefinementCovers` describes the finite part of an open cover and
+`LevelRefinementGames` gives a Markov strategy. `Spaces.LevelRefinements`
+collects [four examples](../content/families/level-refinements/index.md),
+including two in which every compact set is finite.
+
 ## The Stone–Čech remainder
 
 `Spaces/StoneCechRemainder.lean` defines the free-ultrafilter subspace of βℕ, proves its clopen classification and finite-difference inclusion criterion, compactness and separation properties, failure of ccc and extremal disconnectedness, absence of isolated points and nontrivial convergent sequences, exact cardinality, and a closed embedding of βℕ yielding failure of complete normality.
@@ -3151,6 +3180,15 @@ limits and the full property profile. `Spaces/VaughanLocalCountability.lean`
 enriches the existing Vaughan construction with countability of bounded-rank
 parts and compact countable open neighbourhoods.
 
+
+### Infinite-chain extensions
+
+* `Spaces.InfiniteChainExtension` studies a compact hyperconnected space
+  with an increasing chain above one point. `InfiniteChainProjection` shows
+  that the projection is open with continuous sections.
+  `InfiniteChainCompact` and `InfiniteChainPaths` detect compactness and path connectedness on the
+  original space. `InfiniteChainCoSober` characterises co-sobriety and
+  `InfiniteChainExamples` gives three [examples](../content/families/infinite-chain-extensions/index.md).
 
 ### Subspaces of van Douwen’s space
 

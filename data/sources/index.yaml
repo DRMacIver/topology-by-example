@@ -317,6 +317,22 @@
     every normal first countable countably compact separable space is compact,
     as reported there).
 
+- id: njamcul-pavlovic-2023-ideal-expansion
+  kind: reference
+  authors: [Anika Njamcul, Aleksandar Pavlović]
+  title: On topology expansion using ideals
+  year: 2025
+  journal: Topology and its Applications
+  volume: '374'
+  pages: '109255'
+  doi: 10.1016/j.topol.2025.109255
+  url: https://arxiv.org/abs/2312.03197
+  notes: >-
+    Preprint arXiv:2312.03197v1 (2023). Its Section 2, page 2 describes the
+    standard closure operator and base of open differences for the topology
+    given by an ideal. The introduction traces this topology to
+    Vaidyanathaswamy (1944) and names the 1990 survey by Janković and Hamlett.
+
 - id: nyikos-soukup-velickovic-1995
   kind: reference
   authors:
@@ -2834,6 +2850,18 @@
   year: 2021
   url: https://arxiv.org/abs/2110.03538
   notes: Three open problems in convergence theory
+- id: xu-yang-2020-upper-vietoris
+  kind: reference
+  authors: [Xiaoquan Xu, Zhongqiang Yang]
+  title: Coincidence of the upper Vietoris topology and the Scott topology
+  year: 2020
+  publisher: arXiv
+  url: https://arxiv.org/abs/2003.06542
+  notes: >-
+    Preprint arXiv:2003.06542v1. Theorem 4.1 treats second countability
+    of the Smyth power space. Corollary 5.14 identifies the Scott and
+    upper Vietoris topologies for metrizable spaces.
+
 - id: xu-zhao-2020-well-filtered-sober-problems
   kind: reference
   authors:

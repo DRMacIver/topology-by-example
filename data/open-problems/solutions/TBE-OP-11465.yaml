@@ -1,0 +1,42 @@
+problem_id: TBE-OP-11465
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11465
+points: 10
+notes: >-
+  Yes, such a space exists in ZFC. It is a power of a set with the cofinite topology, with
+  the coordinates chosen so that they can trace out arcs.
+
+  An arc is a subspace homeomorphic to [0,1]. A space is locally arc connected if every
+  point has arbitrarily small open neighbourhoods in which any two distinct points are
+  joined by an arc. It is Fréchet–Urysohn if every point in the closure of a set is the
+  limit of a sequence from that set.
+
+  Let C be a set of size 𝔠 with the cofinite topology. A test is a triple (L,R,M) of
+  disjoint closed subsets of [0,1] with 0 in L and 1 in R. The space is the power of C with
+  one coordinate for each pair of a real number and a test, so each test is used by 𝔠
+  coordinates.
+
+  Every subset of C is compact, so the basic open boxes of the power are compact by
+  Tychonoff's theorem. They form a basis of compact open sets.
+
+  Let p and q be distinct points of a basic open box. A map from [0,1] to C is continuous if
+  the preimage of each point is closed. So in the coordinate j with test (L,R,M) we can send
+  L to p(j), R to q(j), M to a new value, and all other points to distinct new values. Only
+  finitely many values are forbidden in a coordinate, so the path stays in the box. In one
+  coordinate where p and q differ, the test is replaced by one that separates a
+  neighbourhood of 0 from a neighbourhood of 1. Every test is still used elsewhere.
+
+  This path is an arc. Given an open set U in [0,1] and a point x of U, suitable tests have
+  the points outside U in their closed sets. Excluding the corresponding values in one or
+  two coordinates gives an open set containing the image of x whose preimage lies in U.
+
+  The space is not Fréchet–Urysohn. Take distinct values u and v. The constant function v is
+  in the closure of the set of functions that equal u in all but finitely many coordinates.
+  Countably many such functions differ from u in only countably many coordinates altogether,
+  so they all equal u in some coordinate. Hence v is not in the closure of any countable
+  subset, and no sequence from the set converges to it.

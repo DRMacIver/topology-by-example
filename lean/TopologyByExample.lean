@@ -1636,6 +1636,7 @@ public import TopologyByExample.Spaces.PseudocompactNonCountablyMetacompact
 public import TopologyByExample.Spaces.PuncturedContinuumCubeValues
 public import TopologyByExample.Spaces.QPlusNatChain
 public import TopologyByExample.Spaces.RationalRealScattered
+public import TopologyByExample.Spaces.RationalTree
 public import TopologyByExample.Spaces.RationalUpperSets
 public import TopologyByExample.Spaces.Rectangles
 public import TopologyByExample.Spaces.RigidPoset
@@ -2102,6 +2103,7 @@ public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
 public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.FiniteSupportScott
 public import TopologyByExample.Spaces.FiniteSupportSequences
+public import TopologyByExample.Theorems.SupportHomotopy
 public import TopologyByExample.Spaces.FiniteT0Wave2
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Baire
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.CompactOpen
@@ -3243,6 +3245,7 @@ public import TopologyByExample.Spaces.NovakNotNormal
 public import TopologyByExample.Spaces.NovakTightness
 public import TopologyByExample.Spaces.CantorPairs
 public import TopologyByExample.Spaces.CofiniteRowsOmegaOne
+public import TopologyByExample.Spaces.CofiniteCube
 public import TopologyByExample.Spaces.CorkscrewSequences
 public import TopologyByExample.Spaces.FamilyLimits
 public import TopologyByExample.Spaces.FilterTree
@@ -3534,6 +3537,7 @@ public import TopologyByExample.Spaces.SequenceLinePreimageInBetaD
 public import TopologyByExample.Spaces.SequentialBernstein
 public import TopologyByExample.Spaces.SequentialBridgeTreeLabels
 public import TopologyByExample.Spaces.SequentialFan
+public import TopologyByExample.Theorems.TailFanSelection
 public import TopologyByExample.Spaces.SharedContraction
 public import TopologyByExample.Spaces.SharedFort
 public import TopologyByExample.Spaces.SharedInterval
@@ -3908,6 +3912,7 @@ public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CantorCubeSequences
 public import TopologyByExample.Theorems.CardinalBoundTransfers
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
+public import TopologyByExample.Theorems.SymmetrizableSize
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CdhPairs
 public import TopologyByExample.Theorems.CdhPairsComponents
@@ -4354,6 +4359,7 @@ public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPointCharacterisations
 public import TopologyByExample.Theorems.CutPointExamples
+public import TopologyByExample.Theorems.AttachedLinesCovers
 public import TopologyByExample.Theorems.CutPointOrbits
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.CutGroupRecognition
