@@ -2596,8 +2596,8 @@ form for models of ZFC, expressed by a closed sentence, and the models are in `F
 
 `JointProfiles` proves several of these principles in one model with a given assignment to the
 thirteen exact properties. `InternalForms` and `GoodnessModels/Bounded` contain the tools for the
-closed sentences. Unfinished models are in `Wip/`; see
-[what is missing](../notes/forcing/universe-unfinished.md).
+closed sentences. A note lists the [unfinished models](../notes/forcing/universe-unfinished.md)
+and where their files are.
 
 ## Fusion in countable support iterations
 

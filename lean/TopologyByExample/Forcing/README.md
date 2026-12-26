@@ -129,10 +129,10 @@ those for the properties of a universe by subject. The table
 these properties, and `uv run python -m topology_by_example.universes table` prints the models.
 
 Four directories are the finished part of a construction whose last theorem is still missing, and nothing else in
-the library uses them so far. `GoodnessModels/`, `MeasuredTrees/` and `RandomAutomorphisms/` are continued in the
-directories of the same names under `Wip/`. `JointFar/` has the posets for an iteration which would give
-`HasJointIterands`, the hypothesis under which `FarRelationRows/JointRows` proves its rows. What is missing in each case
-is in [universe-unfinished.md](../../../notes/forcing/universe-unfinished.md).
+the library uses them so far: `GoodnessModels/`, `MeasuredTrees/`, `RandomAutomorphisms/` and `JointFar/`. The last
+has the posets for an iteration which would give `HasJointIterands`, the hypothesis under which
+`FarRelationRows/JointRows` proves its rows. What is missing in each case is in
+[universe-unfinished.md](../../../notes/forcing/universe-unfinished.md).
 
 ## Notes
 
