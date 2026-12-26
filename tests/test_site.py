@@ -318,6 +318,37 @@ def test_implication_diagram(built):
     assert "See it in Lean" not in svg  # the Lean links are in the list (when the build has them)
 
 
+def test_study_diagram_contracts_equivalent_properties(built, monkeypatch):
+    """Every property keeps a link, and all proofs remain in the list, even inside one box."""
+    site = built.site
+
+    def arrow(a, b):
+        entry = ImpossibleCombination(((a, True), (b, False)), (f"{a}-implies-{b}",))
+        return site_build.ImpossibleView(entry, True, [])
+
+    ab, ba, bc = arrow("alpha", "beta"), arrow("beta", "alpha"), arrow("beta", "gamma")
+    ac = arrow("alpha", "gamma")
+    monkeypatch.setattr(site.studies["toy"], "impossible", [ab, ba, bc, ac])
+    h = site_build.study_hierarchy(site, "toy", "../")
+    assert [x.view for x in h.equivalences] == [ab, ba]
+    assert [x.view for x in h.drawn] == [bc]
+    assert [x.view for x in h.redundant] == [ac]
+    assert not h.isolated
+    assert h.layout.boxes["alpha"].lines == ["Alpha", "⇔ Beta"]
+    assert h.svg.count('class="dag-line"') == 1
+    for p in ("alpha", "beta", "gamma"):
+        assert h.svg.count(f'href="../properties/{p}.html"') == 1
+
+    # No single pair is mutually present. The cycle gives one class anyway.
+    ca = arrow("gamma", "alpha")
+    monkeypatch.setattr(site.studies["toy"], "impossible", [ab, bc, ca])
+    h = site_build.study_hierarchy(site, "toy", "../")
+    assert not h.drawn and not h.redundant and not h.isolated
+    assert [x.view for x in h.equivalences] == [ab, bc, ca]
+    assert h.layout.boxes["alpha"].lines == ["Alpha", "⇔ Beta", "⇔ Gamma"]
+    assert h.svg.count('class="dag-node" href=') == 3
+
+
 def test_redundant_implication_listed_beneath(tmp_path, monkeypatch):
     """An implication that follows from those drawn (here: a second proof of the same one) is not
     drawn again: it is named beneath the diagram as also proved directly, and keeps its anchor."""
