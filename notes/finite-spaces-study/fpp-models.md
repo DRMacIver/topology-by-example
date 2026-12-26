@@ -61,7 +61,7 @@ record to add.) Quantitative versions remain: the least number of points of a fi
 FPP of a given space. We have not searched the literature for them. Section 6 records what we
 computed. Section 4 gives explicit models with the FPP of S¹ × RP² and of the torus. Section 6
 gives the least size of a model with the FPP of S² (10 points) and of S¹ (11 points); the 11-point
-model's FPP and fundamental group are proved in Lean, and its minimality is computed. Barmak's
+model’s FPP and circle type are proved in Lean, and its minimality is computed. Barmak's
 general construction gives no small models. It uses iterated barycentric subdivisions and long chains of mapping
 cylinders, sized by a Lebesgue-number argument.
 
@@ -210,17 +210,19 @@ each maximal point lies above a run of three consecutive points: 8 above 4, 5, 6
 10 above 4, 6, 7. Only one of the four runs, 6, 7, 5, has no maximal point above it.
 
 * **[Lean]** It has the FPP and is not simply connected. Its fundamental group is presented by a
-  free group of rank one, so it is infinite and abelian. See `Wip/FiniteT0FullFPPModelsCircle.lean`
-  and `Wip/FiniteT0FullFPPModelsCirclePi1.lean`; the summary theorem is
+  free group of rank one, so it is infinite and abelian. See `Slices/FiniteT0/BundlePart11.lean`
+  and `Slices/FiniteT0/Pi1CertificatesPart01.lean`; the summary theorem is
   `exists_card_eleven_fixedPointProperty_not_simplyConnected`. The FPP is a search-tree
   certificate of `tools/finite_t0_certificates.py` with nine tokens. The fundamental group is a
   Tietze certificate of `tools/finite_t0_pi1_certificates.py`. Both are checked by
   `decide +kernel`, and the axioms are `propext`, `Classical.choice` and `Quot.sound`.
-* **[standard + computed]** It is weakly equivalent to S¹. Its order complex is a connected
-  complex of dimension two (chains have at most three points) with fundamental group ℤ. A
-  connected 2-complex with free fundamental group is homotopy equivalent to a wedge of circles and
-  2-spheres. This is a standard fact, which we have not re-proved; the 2-spheres are counted by
-  H₂, which the evaluator finds to be zero. The homology computation is not formalised.
+* **[Lean]** Its order complex is homotopy equivalent to S¹, so the space is weakly equivalent
+  to S¹ by the McCord comparison. Delete point 1, whose strict upper set has contractible
+  realization, and dismantle the remainder to the four-point circle. See
+  [the reduction and coordinates](../deferred-proofs/eleven-points.md) and
+  `Spaces/ElevenCircle/Homotopy.lean`. The theorems `fixed_circle`, `low` and `higher` in
+  `FinitePoset.ElevenCircle` give the comparison and singular homology with coefficients
+  in any commutative ring. In particular H₂ vanishes.
 * **[computed]** Four independent tests agree that the poset has no fixed-point-free
   order-preserving map: the two SAT encodings, the evaluator's backtracking search, and the
   propagation search. Lean confirms this independently.
@@ -256,4 +258,5 @@ The decoration search is randomized and time-bounded, so a rerun may find differ
 valid) decorations; `verify` checks whatever was found.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of David R.
-MacIver, who reviews it and is responsible for it.
+MacIver, who reviews it and is responsible for it. The verification of the eleven-point
+model was updated by Codex (OpenAI’s AI model) under the direction of David R. MacIver.
