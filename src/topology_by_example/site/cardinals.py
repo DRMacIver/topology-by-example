@@ -14,8 +14,8 @@ _NOVAK = ("TBE-OP-11197", "Formalisation problem. Can two choices in Novák’s 
 
 
 _TIGHT_NOVAK = [
-    ("TBE-OP-11198", "Does every choice of accumulation points give character at most 2^𝔠?"),
-    ("TBE-OP-11199", "Does every such choice give countable pseudocharacter?"),
+    ("TBE-OP-11198", "Every choice of accumulation points gives character greater than 2^𝔠."),
+    ("TBE-OP-11199", "Does every choice of accumulation points give countable pseudocharacter?"),
 ]
 
 

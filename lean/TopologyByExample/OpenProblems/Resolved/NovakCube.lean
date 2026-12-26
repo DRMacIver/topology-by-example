@@ -20,6 +20,9 @@ force the bits above a variable threshold to be one. Indeed, on each fixed
 coordinate the constraint eventually disappears. Minimality makes the lifted
 row dense in the same closed set for every choice of thresholds.
 
+The surjection and the spare-coordinate argument are adapted from
+`TopologyByExample.Spaces.NovakTightness`.
+
 This file was written by Codex (OpenAI's GPT-6 model) working under the direction
 of Evgenii Pavlov.
 -/

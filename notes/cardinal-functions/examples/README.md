@@ -13,7 +13,7 @@ no extra assertion to a space page.
 | TBE-OP-11195 | [Tree layer](tree.md) | Formalise the joint model giving two π-weights. |
 | TBE-OP-11196 | [Ordinal fan](ordinal-fan.md) | Formalise the joint model giving two cofinalities. |
 | TBE-OP-11197 | [Novák powers](novak-powers.md) | Formalise simultaneous variation in the square and the countable power. |
-| TBE-OP-11198 and TBE-OP-11199 | [Countable modification](novak.md) | Bound character and decide countable pseudocharacter across admissible selections. |
+| TBE-OP-11198 and TBE-OP-11199 | [Countable modification](novak.md) | Character always exceeds 2^𝔠 (11198, settled); find its exact value. Decide countable pseudocharacter across admissible selections (11199, half settled). |
 
 See also the [countable spaces](countable.md) for calculations including
 the cofinality of the density zero ideal. The finite and infinite
