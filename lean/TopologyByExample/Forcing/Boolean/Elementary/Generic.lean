@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Bridge
 public import TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.FormulaMeta.ElemTactic
 
 /-!
 # Genericity relative to an elementary submodel
@@ -16,8 +17,8 @@ uncountable `Pane`), proves the ccc maximal-antichain criterion, `check_mem_mode
 `genericSubmodel_elem` (for arbitrary `ElemModel` via `IsNGenericIn`),
 `genericSubmodel_inter_ground : K[G] ∩ V = K`, and generic lifting of `ElemBridge`.
 
-This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver.
+This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -98,14 +99,9 @@ private theorem decide_pair_dense_mem {V : Set ZFSet.{u}} [TransitiveModel V]
     (hPN : P.P ∈ K) (hLN : P.le ∈ K) (hpK : p ∈ K) (hqK : q ∈ K) :
     let E := ZFSet.sep (fun r ↦ (P.Le r p ∧ P.Le r q) ∨ ¬ P.Compat r p ∨ ¬ P.Compat r q) P.P
     E ∈ K ∧ P.IsDense E := by
-  have hD0 : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
-      (ZFSet.pair (ρ 0) (ρ 3) ∈ ρ 2 ∧ ZFSet.pair (ρ 0) (ρ 4) ∈ ρ 2) ∨
-      (¬ ∃ u ∈ ρ 1, ZFSet.pair u (ρ 0) ∈ ρ 2 ∧ ZFSet.pair u (ρ 3) ∈ ρ 2) ∨
-      (¬ ∃ u ∈ ρ 1, ZFSet.pair u (ρ 0) ∈ ρ 2 ∧ ZFSet.pair u (ρ 4) ∈ ρ 2) := by
-    pure_delta0
-  refine ⟨hK.sep hD0 [P.P, P.le, p, q] (by simp [hPN, hLN, hpK, hqK]) hPN (fun _ _ ↦ by
-    simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ]
-    rfl), fun r hr ↦ ?_⟩
+  refine ⟨?_, fun r hr ↦ ?_⟩
+  · unfold ForcingPoset.Compat ForcingPoset.Le
+    elem_sep_mem
   by_cases h1 : P.Compat r p
   · obtain ⟨u, huP, hur, hup⟩ := h1
     by_cases h2 : P.Compat u q
@@ -114,6 +110,23 @@ private theorem decide_pair_dense_mem {V : Set ZFSet.{u}} [TransitiveModel V]
     · exact ⟨u, ZFSet.mem_sep.mpr ⟨huP, .inr (.inr h2)⟩, hur⟩
   · exact ⟨r, ZFSet.mem_sep.mpr ⟨hr, .inr (.inl h1)⟩, P.le_refl r hr⟩
 
+/-- An upward closed family in the submodel which meets its dense sets and consists of
+pairwise compatible conditions is already generic. Applying density to the set deciding
+two conditions produces a lower bound in the family itself. -/
+theorem IsElemGeneric.of_compatible {V : Set ZFSet.{u}} [TransitiveModel V]
+    {P : ForcingPoset V} {θ K : ZFSet.{u}} {G : Set ZFSet.{u}} (hK : ElemModel V θ K)
+    (hP : P.P ∈ K) (hl : P.le ∈ K) (hsub : ∀ p ∈ G, p ∈ P.P ∧ p ∈ K) (hone : P.one ∈ G)
+    (hup : ∀ {p q}, p ∈ G → q ∈ P.P → q ∈ K → P.Le p q → q ∈ G)
+    (hcompat : ∀ {p q}, p ∈ G → q ∈ G → P.Compat p q)
+    (hhit : ∀ D ∈ K, P.IsDense D → ∃ p ∈ G, p ∈ D) : IsElemGeneric P K G := by
+  refine ⟨hsub, hone, hup, fun {p q} hp hq ↦ ?_, hhit⟩
+  obtain ⟨hk, hd⟩ := decide_pair_dense_mem hK hP hl (hsub p hp).2 (hsub q hq).2
+  obtain ⟨a, ha, haD⟩ := hhit _ hk hd
+  rcases (ZFSet.mem_sep.mp haD).2 with ⟨hap, haq⟩ | hno | hno
+  · exact ⟨a, ha, hap, haq⟩
+  · exact (hno (hcompat ha hp)).elim
+  · exact (hno (hcompat ha hq)).elim
+
 /-- Common directedness helper when `G` meets `E ∩ K` for every dense `E ∈ K`. -/
 private theorem isElemGeneric_of_meets_inter {V : Set ZFSet.{u}} [TransitiveModel V]
     {P : ForcingPoset V} {θ K : ZFSet.{u}} (hK : ElemModel V θ K)
@@ -121,15 +134,11 @@ private theorem isElemGeneric_of_meets_inter {V : Set ZFSet.{u}} [TransitiveMode
     {G : Set ZFSet.{u}} (hG : IsGeneric P G)
     (hhit : ∀ D ∈ K, D ⊆ P.P → P.IsDense D → ∃ a ∈ G, a ∈ D ∧ a ∈ K) :
     IsElemGeneric P K { p | p ∈ G ∧ p ∈ K } := by
-  refine ⟨fun p hp ↦ ⟨hG.subset hp.1, hp.2⟩, ⟨hG.one_mem, h1K⟩,
-    fun hp hqP hqK hle ↦ ⟨hG.upward hp.1 hqP hle, hqK⟩, ?_, ?_⟩
-  · rintro p q ⟨hpG, hpK⟩ ⟨hqG, hqK⟩
-    obtain ⟨hEK, hED⟩ := decide_pair_dense_mem hK hPN hLN hpK hqK
-    obtain ⟨a, haG, haE, haK⟩ := hhit _ hEK ZFSet.sep_subset hED
-    rcases (ZFSet.mem_sep.mp haE).2 with ⟨hap, haq⟩ | hno | hno
-    · exact ⟨a, ⟨haG, haK⟩, hap, haq⟩
-    · exact let ⟨u, huG, hua, hup⟩ := hG.directed haG hpG; (hno ⟨u, hG.subset huG, hua, hup⟩).elim
-    · exact let ⟨u, huG, hua, huq⟩ := hG.directed haG hqG; (hno ⟨u, hG.subset huG, hua, huq⟩).elim
+  refine IsElemGeneric.of_compatible hK hPN hLN (fun _ hp ↦ ⟨hG.subset hp.1, hp.2⟩)
+    ⟨hG.one_mem, h1K⟩ (fun hp hqP hqK hle ↦ ⟨hG.upward hp.1 hqP hle, hqK⟩) ?_ ?_
+  · intro p q hp hq
+    obtain ⟨a, ha, hap, haq⟩ := hG.directed hp.1 hq.1
+    exact ⟨a, hG.subset ha, hap, haq⟩
   · intro D hDK hDD
     have hIK : ZFSet.sep (· ∈ D) P.P ∈ K :=
       hK.sep (PureDelta0.mem 0 1) [D] (by simp [hDK]) hPN (fun _ _ ↦ Iff.rfl)
