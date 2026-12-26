@@ -1037,7 +1037,7 @@ def _cardinal_row(site: Site, sid: str, a: str, k: str, v: Any, raw: Any, root: 
                    f'{" for this example" if witness else ""}.')
     out.append("</td>\n")
     if raw:
-        rv = raw.values[k]
+        rv = raw.values.get(k, "—")
         if rv is None:
             out.append(f"<td>{elbl}</td>")
         else:
@@ -1145,7 +1145,7 @@ def _cardinals_view(site: Site, sid: str, root: str, member: bool, a: str) -> di
     t1 = (sid, "t1") in ct.used
     ids = []
     for k, value in ct.profiles[sid].values.items():
-        key = ("cardinal", a, root, k, value, raw is not None, raw.values[k] if raw else None, (sid, k) in ct.ch,
+        key = ("cardinal", a, root, k, value, raw is not None, raw.values.get(k, "—") if raw else None, (sid, k) in ct.ch,
                (sid, k) in ct.witness, bool(value.domain) and t1)
         n = get(key)
         if n is None:

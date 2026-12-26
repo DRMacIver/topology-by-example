@@ -653,6 +653,92 @@ def real_kb_engine(real_content, _bg_kb_reference_check) -> QueryEngine:
 
 
 @pytest.mark.integration
+def test_cover_degree_queries(real_kb_engine: QueryEngine) -> None:
+    for query in (
+        "forall(x, covK(x) <= cofK(x))",
+        "forall(x, compact-covering-number(x) <= compactCofinality(x))",
+        "forall(x, omegaL(x) <= kL(x))",
+        "forall(x, k-lindelof-degree(x) <= k-network-weight(x))",
+        "forall(x, locally-compact(x) -> knw(x) = w(x))",
+        "forall(x, hemicompact(x) -> cofK(x) = aleph_0)",
+        "forall(x, knw(x) <= aleph_0 -> k-lindelof(x))",
+        "forall(x, y, covK(x + y) = max(covK(x), covK(y)))",
+        "forall(x, y, cofK(x * y) <= max(cofK(x), cofK(y)))",
+        "forall(x, y, regular(x) & regular(y) -> knw(x * y) <= max(knw(x), knw(y)))",
+        "forall(x, kL(x * x) = kL(x))",
+        "forall(x, regular(x) -> knw(countable-power(x)) = knw(x))",
+        "forall(x, k : card, regular(x) -> knw(x^k) <= max(k, knw(x)))",
+        "forall(x, y, ~empty-space-property(x) -> kL(y) <= kL(x * y))",
+        "forall(x, y, ~empty-space-property(x) & ~empty-space-property(y) -> omegaL(x + y) = omegaL(x * y))",
+        "forall(x, y, kL(x * y) <= max(kL(x), cofK(y)))",
+        "forall(x, y, omegaL(x * y) <= max(covK(x), omegaL(y)))",
+        "forall(x, y, embeds(x, y) -> knw(x) <= knw(y))",
+        "forall(x, y, embeds(closed, x, y) -> kL(x) <= kL(y))",
+        "forall(x, y, surjects(x, y) -> omegaL(y) <= omegaL(x))",
+    ):
+        result = real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)
+        assert result["status"] == "yes", (query, result["status"])
+    # A square-specific law must not identify the degrees of unrelated factors.
+    mixed = "kL(one-point-space * discrete-reals) = kL(one-point-space)"
+    assert real_kb_engine.run(mixed, sweep_axioms=False, timeout_ms=5000)["status"] == "no"
+
+
+@pytest.mark.integration
+def test_closure_degree_queries(real_kb_engine: QueryEngine) -> None:
+    for query in (
+        "forall(x, wL(x) <= aL(x))",
+        "forall(x, aL(x) <= l(x))",
+        "forall(x, regular(x) -> almost-lindelof-degree(x) = l(x))",
+        "forall(x, paracompact(x) -> weak-lindelof-degree(x) = l(x))",
+        "forall(x, sigma-locally-finite-base(x) -> wL(x) = w(x))",
+        "forall(x, sigma-locally-finite-k-network(x) -> knw(x) = l(x))",
+        "forall(x, almost-lindelof(x) -> aL(x) = aleph_0)",
+        "forall(x, y, wL(x + y) = max(wL(x), wL(y)))",
+        "forall(x, y, aL(x * y) <= max(aL(x), covK(y)))",
+        "forall(x, y, quasi-h-closed(x) -> wL(x * y) <= wL(y))",
+        "forall(x, y, quasi-h-closed(y) -> aL(x * y) <= aL(x))",
+        "forall(x, y, embeds(dense, x, y) -> wL(y) <= wL(x))",
+        "forall(x, y, surjects(x, y) -> aL(y) <= aL(x))",
+        "forall(x, dense-isolated-points(x) -> piw(x) = c(x))",
+        "forall(x, t-d(x) & nodec(x) & resolvable(x) -> s(x) = e(x))",
+        "forall(x, t-d(x) & nodec(x) -> s(x) <= max(c(x), e(x)))",
+        "forall(x, k : card, t-d(x) & nodec(x) & c(x) <= k & e(x) <= k -> s(x) <= k)",
+        "forall(x, w(x) <= max(card(x), character(x)))",
+        "forall(x, piw(x) <= max(d(x), piCharacter(x)))",
+    ):
+        result = real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)
+        assert result["status"] == "yes", (query, result["status"])
+
+
+@pytest.mark.integration
+def test_closure_and_selection_transfers(real_kb_engine: QueryEngine) -> None:
+    for query in (
+        "forall(x, y, embeds(x, y) & t-half(y) -> t-half(x))",
+        "forall(x, y, embeds(x, y) & nodec(y) -> nodec(x))",
+        "forall(x, y, embeds(x, y) & submaximal(y) -> submaximal(x))",
+        "forall(x, y, embeds(open, x, y) & resolvable(y) -> resolvable(x))",
+        "forall(x, y, surjects(open, x, y) & dense-isolated-points(x) -> dense-isolated-points(y))",
+        "forall(x, y, surjects(x, y) & quasi-h-closed(x) -> quasi-h-closed(y))",
+        "forall(x, y, surjects(x, y) & feebly-compact(x) -> feebly-compact(y))",
+        "forall(x, y, embeds(dense, x, y) & quasi-regular(y) -> quasi-regular(x))",
+        "forall(x, h-closed(h-closed-envelope(x)))",
+        "forall(x, feebly-compact(x) & quasi-regular(x) -> baire(x))",
+        "forall(x, omega-choose-groupable(x) & omega-menger(x) -> omega-hurewicz(x))",
+        "forall(x, gamma-space(x) -> delta-space(x))",
+        "forall(x, y, surjects(x, y) & gamma-space(x) -> gamma-space(y))",
+        "forall(x, y, embeds(closed, x, y) & gamma-space(y) -> gamma-space(x))",
+        "forall(x, y, embeds(closed, x, y) & delta-space(y) -> delta-space(x))",
+        "forall(x, y, embeds(closed, x, y) & hurewicz(y) -> hurewicz(x))",
+        "forall(x, y, embeds(closed, x, y) & omega-hurewicz(y) -> omega-hurewicz(x))",
+        "forall(x, delta-space(x) & regular(x) -> omega-rothberger(x))",
+        "forall(x, strategically-rothberger(x) -> gamma-space(x))",
+        "forall(x, ultraconnected(x) & menger(x) -> omega-menger(x))",
+    ):
+        result = real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)
+        assert result["status"] == "yes", (query, result["status"])
+
+
+@pytest.mark.integration
 def test_timeout_raises_timeout_error(real_kb_engine: QueryEngine) -> None:
     engine = real_kb_engine
     with pytest.raises(TimeoutError, match="query timed out after 1ms"):

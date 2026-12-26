@@ -32,7 +32,9 @@ class Function:
     domain: str = ""
 
 
-FUNCTIONS = {
+# These are precisely the coordinates of Unfloored.Profile. Its finite
+# classification uses actual minima, independently of the infinite floor.
+UNFLOORED = {
     "size": Function("Cardinality", "|X|", "countable", "The number of points of the space."),
     "weight": Function("Weight", "w", "second-countable", "The least size of a basis of open sets."),
     "density": Function("Density", "d", "separable", "The least size of a dense subset."),
@@ -62,6 +64,35 @@ FUNCTIONS = {
                                   "The supremum of the densities of all subspaces."),
     "hereditaryLindelof": Function("Hereditary Lindelöf degree", "hL", "hereditarily-lindelof",
                                    "The supremum of the Lindelöf degrees of all subspaces."),
+}
+FUNCTIONS = {
+    **UNFLOORED,
+    "weakLindelofDegree": Function(
+        "Weak Lindelöf degree", "wL", "weakly-lindelof",
+        "The least bound on the size of a subfamily with dense union one can select from each open cover."),
+    "almostLindelofDegree": Function(
+        "Almost Lindelöf degree", "aL", "almost-lindelof",
+        "The least bound on the size of a subfamily one can select from each open cover "
+        "so that the closures of its members cover the space."),
+    "compactCoveringNumber": Function(
+        "Compact covering number", "covK", "sigma-compact",
+        "The least size of a cover of the space by compact subsets."),
+    "compactCofinality": Function(
+        "Compact cofinality", "cofK", "hemicompact",
+        "The least size of a family of compact subsets such that every compact subset "
+        "is contained in a member of the family."),
+    "omegaLindelofDegree": Function(
+        "ω-Lindelöf degree", "ωL", "omega-lindelof",
+        "The least bound on the size of a subfamily one can select from every open "
+        "ω-cover so that each finite set is still contained in a single member."),
+    "kLindelofDegree": Function(
+        "k-Lindelöf degree", "kL", "k-lindelof",
+        "The least bound on the size of a subfamily one can select from every open "
+        "k-cover so that each compact set is still contained in a single member."),
+    "kNetworkWeight": Function(
+        "k-network weight", "knw", "countable-k-network",
+        "The least size of a family of subsets such that, whenever a compact set K lies "
+        "in an open set U, some finite union of members contains K and lies in U."),
 }
 NS = "TopologyByExample.Cardinals."
 SMALL = ("zero", "one", "2", "3", "4", "5", "6", "7", "8", "9", "10", "12", "13", "15", "26", "28", "31", "84", "93",
@@ -169,6 +200,25 @@ ORDERS = (
     ("hereditaryLindelof", "networkWeight"), ("tightness", "networkWeight"),
     ("tightness", "hereditaryDensity"),
     ("pseudocharacter", "hereditaryLindelof", "t2"),
+    ("compactCoveringNumber", "card"), ("compactCoveringNumber", "compactCofinality"),
+    ("lindelofDegree", "compactCoveringNumber"),
+    ("compactCofinality", "lindelofDegree", "weakly-locally-compact"),
+    ("compactCofinality", "card", "anticompact"),
+    ("card", "compactCoveringNumber", "anticompact"),
+    ("lindelofDegree", "omegaLindelofDegree"), ("omegaLindelofDegree", "kLindelofDegree"),
+    ("omegaLindelofDegree", "networkWeight"), ("omegaLindelofDegree", "compactCoveringNumber"),
+    ("kLindelofDegree", "compactCofinality"), ("kLindelofDegree", "kNetworkWeight"),
+    ("kLindelofDegree", "omegaLindelofDegree", "anticompact"),
+    ("networkWeight", "kNetworkWeight"), ("kNetworkWeight", "weight"),
+    ("kNetworkWeight", "networkWeight", "anticompact"),
+    ("weight", "kNetworkWeight", "locally-compact"),
+    ("weakLindelofDegree", "cellularity"), ("weakLindelofDegree", "almostLindelofDegree"),
+    ("almostLindelofDegree", "lindelofDegree"),
+    ("lindelofDegree", "almostLindelofDegree", "regular"),
+    ("lindelofDegree", "weakLindelofDegree", "paracompact"),
+    ("weight", "weakLindelofDegree", "sigma-locally-finite-base"),
+    ("networkWeight", "lindelofDegree", "sigma-locally-finite-network"),
+    ("kNetworkWeight", "lindelofDegree", "sigma-locally-finite-k-network"),
 )
 RULES = (
     *(Rule(a, b, a + "_le_" + b, *guard) for a, b, *guard in ORDERS),
@@ -180,6 +230,9 @@ RULES = (
     Rule("hereditaryDensity", "spread", "Standard.hereditaryDensity_le_spread_of_scattered", "scattered"),
     Rule("weight", "networkWeight", "Standard.weight_le_networkWeight_of_compact", ("compact", "t2")),
     Rule("character", "pseudocharacter", "Standard.character_le_pseudocharacter_of_compact", ("compact", "t2")),
+    Rule("piWeight", "cellularity", "piWeight_le_cellularity_of_denseIsolated", "dense-isolated-points"),
+    Rule("piCharacter", "tightness", "piCharacter_le_tightness_of_denseIsolated", "dense-isolated-points"),
+    Rule("spread", "extent", "spread_le_extent_of_resolvable", ("t-d", "nodec", "resolvable")),
     Rule("size", "card", "mk_le_card"),
     Rule("card", "cellularity", "card_le_cellularity_of_discrete", "discrete"),
     Rule("card", "extent", "card_le_extent_of_discrete", "discrete"),
@@ -194,11 +247,30 @@ RULES = (
          "t2", (("character", "aleph0"), ("lindelofDegree", "aleph0"))),
     Rule("density", "c", "density_le_continuum_of_ccc_lindelof_character_le_continuum",
          "t2", (("cellularity", "aleph0"), ("lindelofDegree", "aleph0"), ("character", "c"))),
-    *(Rule("piWeight", k, "piWeight_le_of_density_piCharacter", "", (("density", k), ("piCharacter", k)))
-      for k in SYMBOLS if k not in (*SMALL, "piWeight")),
-    *(Rule("weight", k, "weight_le_of_card_character", "", (("card", k), ("character", k)))
-      for k in SYMBOLS if k not in (*SMALL, "weight")),
 )
+
+# These estimates hold for any common upper bound. The finite profile solver
+# instantiates them on named symbols. The query graph can use the maximum
+# itself, so the same theorem works for arbitrary expressions and variables.
+_COMMON_BOUNDS = (
+    ("piWeight", "density", "piCharacter", "piWeight_le_of_density_piCharacter", ()),
+    ("weight", "card", "character", "weight_le_of_card_character", ()),
+    ("spread", "cellularity", "extent", "spread_le_of_cellularity_extent", ("t-d", "nodec")),
+)
+
+
+def _common_bounds(*, maxima: bool) -> tuple[Rule, ...]:
+    return tuple(
+        Rule(result, k, theorem, guards, ((a, k), (b, k)))
+        for result, a, b, theorem, guards in _COMMON_BOUNDS
+        for k in ((f"max({a},{b})",) if maxima else SYMBOLS)
+        if k not in (*SMALL, result)
+    )
+
+
+MAX_RULES = _common_bounds(maxima=True)
+QUERY_RULES = RULES + MAX_RULES
+RULES += _common_bounds(maxima=False)
 INPUTS = frozenset(BRIDGES) | {g for r in RULES for g in r.guards}
 
 
@@ -216,6 +288,7 @@ class ConstructionCardinalLaw:
     lean_module: str
     guards: tuple[tuple[str, str, bool], ...] = ()  # (role: "arg0"|"arg1", prop_id, positive)
     exp_gt_zero: bool = False
+    same_args: bool = False
 
 
 def _res_fn(func: str) -> dict:
@@ -232,6 +305,104 @@ def _max_term(left: dict, right: dict) -> dict:
 
 _EXP_TERM = {"kind": "exp"}
 
+_COMPACT_NUMBERS = ("compactCoveringNumber", "compactCofinality")
+_COVER_DEGREES = ("omegaLindelofDegree", "kLindelofDegree")
+_CLOSURE_DEGREES = ("weakLindelofDegree", "almostLindelofDegree")
+_SUM_MODULES = {
+    **dict.fromkeys(_CLOSURE_DEGREES, "WeakCoverMaps"),
+    **dict.fromkeys(("card", "weight", "density", "cellularity", "lindelofDegree", "character"), "Operators"),
+    **dict.fromkeys(_COMPACT_NUMBERS, "CompactNumberMaps"),
+    "kNetworkWeight": "KNetworkMaps",
+}
+_NONEMPTY_PAIR = (("arg0", "empty-space-property", False), ("arg1", "empty-space-property", False))
+_NONEMPTY_INSTANCES = tuple(
+    f"haveI : Nonempty ({{arg{i}}}) := not_isEmpty_iff.mp (by first | assumption | tauto | grind)"
+    for i in range(2)
+)
+
+
+def _mixed_product_laws():
+    """Either factor can furnish the cover by compact sets."""
+    for func, bound in (
+        ("lindelofDegree", "compactCoveringNumber"),
+        *((f, "compactCoveringNumber") for f in _CLOSURE_DEGREES),
+        ("omegaLindelofDegree", "compactCoveringNumber"),
+        ("kLindelofDegree", "compactCofinality"),
+    ):
+        lemma = f"{NS}{func}_prod_le_{bound}"
+        for first, second in ((0, 1), (1, 0)):
+            proof = f"{lemma} ({{arg{first}}}) ({{arg{second}}})"
+            if first == 1:
+                proof = (f"({NS}{func}_homeomorph (Homeomorph.prodComm ({{arg0}}) ({{arg1}}))).le.trans "
+                         f"({proof})")
+            yield ConstructionCardinalLaw(
+                id=f"{func}-prod-{bound}-{second}", operator="product",
+                left=_res_fn(func), op="<=",
+                right=_max_term(_arg_fn(first, func), _arg_fn(second, bound)),
+                desc=f"{func}(A × B) ≤ max({func}({'AB'[first]}), {bound}({'AB'[second]}))",
+                lean_lines=(f"have _cb := {proof}",),
+                lean_module=NS + ("WeakCoverProducts" if func in _CLOSURE_DEGREES else "MixedCoverProducts"),
+            )
+
+
+def _quasi_h_closed_laws():
+    for func in _CLOSURE_DEGREES:
+        for i, j in ((0, 1), (1, 0)):
+            proof = f"{NS}{func}_prod_le_of_quasiHClosed ({{arg{i}}}) hq"
+            if i == 1:
+                proof = (f"({NS}{func}_homeomorph (Homeomorph.prodComm ({{arg0}}) ({{arg1}}))).le.trans "
+                         f"({proof})")
+            yield ConstructionCardinalLaw(
+                id=f"{func}-prod-quasi-h-closed-{j}", operator="product",
+                left=_res_fn(func), op="<=", right=_arg_fn(i, func),
+                guards=((f"arg{j}", "quasi-h-closed", True),),
+                desc=f"{func}(A × B) ≤ {func}({'AB'[i]}) when {'AB'[j]} is quasi-H-closed",
+                lean_lines=(
+                    f"have hq : TopologyByExample.QuasiHClosedSpace ({{arg{j}}}) := by first | assumption | grind",
+                    f"have _cb := {proof}",
+                ),
+                lean_module=NS + "WeakCoverProducts",
+            )
+
+
+def _coordinate_laws():
+    modules = {**dict.fromkeys((*_COVER_DEGREES, *_COMPACT_NUMBERS), "CoverRetractions"),
+               **dict.fromkeys(_CLOSURE_DEGREES, "WeakCoverMaps"), "kNetworkWeight": "NetworkPowers"}
+    for func in (*_COVER_DEGREES, *_CLOSURE_DEGREES):
+        for i, side in enumerate(("left", "right")):
+            yield ConstructionCardinalLaw(
+                id=f"{func}-le-prod-{side}", operator="product",
+                left=_arg_fn(i, func), op="<=", right=_res_fn(func),
+                guards=((f"arg{1-i}", "empty-space-property", False),),
+                desc=f"{func}({'AB'[i]}) ≤ {func}(A × B) when {'BA'[i]} is nonempty",
+                lean_lines=(_NONEMPTY_INSTANCES[1-i],
+                            f"have _cb := {NS}{func}_le_prod_{side} ({{arg0}}) ({{arg1}})"),
+                lean_module=NS + modules[func],
+            )
+    for func in modules:
+        module = NS + modules[func]
+        yield ConstructionCardinalLaw(
+            id=f"{func}-countable-power-ge", operator="countable-power",
+            left=_arg_fn(0, func), op="<=", right=_res_fn(func),
+            desc=f"{func}(A) ≤ {func}(ℕ → A)",
+            lean_lines=(f"have _cb := {NS}{func}_le_power ({{arg0}}) ℕ",),
+            lean_module=module,
+        )
+        yield ConstructionCardinalLaw(
+            id=f"{func}-power-ge-of-pos", operator="power", exp_gt_zero=True,
+            left=_arg_fn(0, func), op="<=", right=_res_fn(func),
+            desc=f"{func}(A) ≤ {func}(A^κ) for positive κ",
+            lean_lines=(
+                f"have _cb : ({{exp}}) ≠ 0 → {NS}{func} ({{arg0}}) ≤ "
+                f"{NS}{func} (Quotient.out (({{exp}}) : Cardinal.{{0}}) → ({{arg0}})) := by\n"
+                "  intro hne0\n"
+                "  haveI : Nonempty (Quotient.out (({exp}) : Cardinal.{0})) := "
+                "Cardinal.mk_ne_zero_iff.mp (by rwa [Cardinal.mk_out])\n"
+                f"  exact {NS}{func}_le_power _ _",
+            ),
+            lean_module=module,
+        )
+
 
 CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
     # Disjoint union `A ⊕ B`: exact `max` identities
@@ -244,9 +415,61 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
             right=_max_term(_arg_fn(0, func), _arg_fn(1, func)),
             desc=f"{func}(A ⊕ B) = max({func}(A), {func}(B))",
             lean_lines=(f"have _cb := TopologyByExample.Cardinals.{func}_sum ({{arg0}}) ({{arg1}})",),
-            lean_module="TopologyByExample.Cardinals.Operators",
+            lean_module=NS + module,
         )
-        for func in ("card", "weight", "density", "cellularity", "lindelofDegree", "character")
+        for func, module in _SUM_MODULES.items()
+    ),
+    # Compare two constructions only when the query contains both on the same arguments.
+    *(
+        ConstructionCardinalLaw(
+            id=f"{func}-sum-eq-prod", operator="sum", left=_res_fn(func), op="=",
+            right={"kind": "parallel_func", "operator": "product", "func": func},
+            guards=_NONEMPTY_PAIR,
+            desc=f"{func}(A ⊕ B) = {func}(A × B) for nonempty factors",
+            lean_lines=(*_NONEMPTY_INSTANCES,
+                        f"have _cb := {NS}{func}_sum_eq_prod ({{arg0}}) ({{arg1}})"),
+            lean_module=NS + "CoverDegreeProducts",
+        )
+        for func in _COVER_DEGREES
+    ),
+    *(
+        ConstructionCardinalLaw(
+            id=f"{func}-square", operator="product", left=_res_fn(func), op="=",
+            right=_arg_fn(0, func), same_args=True, desc=f"{func}(A × A) = {func}(A)",
+            lean_lines=(f"have _cb := {NS}{func}_square ({{arg0}})",),
+            lean_module=NS + "CoverDegreeProducts",
+        )
+        for func in _COVER_DEGREES
+    ),
+    *_mixed_product_laws(),
+    *_quasi_h_closed_laws(),
+    *_coordinate_laws(),
+    *(
+        ConstructionCardinalLaw(
+            id=f"{func}-prod-le", operator="product", left=_res_fn(func), op="<=",
+            right=_max_term(_arg_fn(0, func), _arg_fn(1, func)),
+            desc=f"{func}(A × B) ≤ max({func}(A), {func}(B))",
+            lean_lines=(f"have _cb := {NS}{func}_prod_le ({{arg0}}) ({{arg1}})",),
+            lean_module=NS + "CompactNumberMaps",
+        )
+        for func in _COMPACT_NUMBERS
+    ),
+    *(
+        ConstructionCardinalLaw(
+            id="kNetworkWeight-prod-" + ("eq" if exact else "le"),
+            operator="product", left=_res_fn("kNetworkWeight"), op="=" if exact else "<=",
+            right=_max_term(_arg_fn(0, "kNetworkWeight"), _arg_fn(1, "kNetworkWeight")),
+            guards=(("arg0", "regular", True), ("arg1", "regular", True)) + (_NONEMPTY_PAIR if exact else ()),
+            desc="k-network weight of a regular product" + (" with nonempty factors" if exact else ""),
+            lean_lines=(
+                "haveI : RegularSpace ({arg0}) := by first | infer_instance | assumption | grind",
+                "haveI : RegularSpace ({arg1}) := by first | infer_instance | assumption | grind",
+                *(_NONEMPTY_INSTANCES if exact else ()),
+                f"have _cb := {NS}kNetworkWeight_prod{'' if exact else '_le'} ({{arg0}}) ({{arg1}})",
+            ),
+            lean_module=NS + "KNetworkMaps",
+        )
+        for exact in (False, True)
     ),
     # Product `A × B`: unconditional upper bounds + guarded exact/extent bounds
     ConstructionCardinalLaw(
@@ -313,16 +536,15 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
             left=_res_fn(func),
             op="=",
             right=_max_term(_arg_fn(0, func), _arg_fn(1, func)),
-            guards=(("arg0", "empty-space-property", False), ("arg1", "empty-space-property", False)),
+            guards=_NONEMPTY_PAIR,
             desc=f"{func}(A × B) = max({func}(A), {func}(B)) for nonempty factors",
             lean_lines=(
-                "haveI : Nonempty ({arg0}) := not_isEmpty_iff.mp (by first | assumption | tauto | grind)",
-                "haveI : Nonempty ({arg1}) := not_isEmpty_iff.mp (by first | assumption | tauto | grind)",
+                *_NONEMPTY_INSTANCES,
                 f"have _cb := TopologyByExample.Cardinals.{func}_prod ({{arg0}}) ({{arg1}})",
             ),
-            lean_module="TopologyByExample.Cardinals.Operators",
+            lean_module=NS + _SUM_MODULES[func],
         )
-        for func in ("card", "weight", "character")
+        for func in ("card", "weight", "character", *_COMPACT_NUMBERS)
     ),
     ConstructionCardinalLaw(
         id="extent-prod-compact-right",
@@ -354,6 +576,31 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
         lean_module="TopologyByExample.Cardinals.LeafBundle001",
     ),
     # Countable power `ℕ → A`
+    ConstructionCardinalLaw(
+        id="kNetworkWeight-countable-power", operator="countable-power",
+        left=_res_fn("kNetworkWeight"), op="=", right=_arg_fn(0, "kNetworkWeight"),
+        guards=(("arg0", "regular", True),),
+        desc="knw(ℕ → A) = knw(A) for regular A",
+        lean_lines=(
+            "haveI : RegularSpace ({arg0}) := by first | infer_instance | assumption | grind",
+            f"have _cb := {NS}kNetworkWeight_countablePower ({{arg0}})",
+        ),
+        lean_module=NS + "NetworkPowers",
+    ),
+    ConstructionCardinalLaw(
+        id="kNetworkWeight-power-le", operator="power",
+        left=_res_fn("kNetworkWeight"), op="<=", right=_max_term(_EXP_TERM, _arg_fn(0, "kNetworkWeight")),
+        guards=(("arg0", "regular", True),),
+        desc="knw(A^κ) ≤ max(κ, knw(A)) for regular A",
+        lean_lines=(
+            "haveI : RegularSpace ({arg0}) := by first | infer_instance | assumption | grind",
+            "have _cb := TopologyByExample.Cardinals.kNetworkWeight_power_le "
+            "(Quotient.out (({exp}) : Cardinal.{0})) ({arg0}) "
+            "(κ := max ({exp}) (TopologyByExample.Cardinals.kNetworkWeight ({arg0}))) "
+            "(by rw [Cardinal.mk_out, Cardinal.lift_id]; exact le_max_left _ _) (le_max_right _ _)",
+        ),
+        lean_module=NS + "NetworkPowers",
+    ),
     ConstructionCardinalLaw(
         id="weight-countable-power-le",
         operator="countable-power",
@@ -513,7 +760,21 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
                           "TopologyByExample.Cardinals.pseudocharacter_le_of_isEmbedding hf",
                           lean_module="TopologyByExample.Cardinals.MapMonotonicity",
                           embed_quals=_eq_quals(), guards=(("target", "t1", True),)),
+    RelationalCardinalLaw("embed-kNetworkWeight", "embeds", "kNetworkWeight", "source_le_target",
+                          "k-network weight is monotone under embedding",
+                          NS + "kNetworkWeight_le_of_isEmbedding hf",
+                          lean_module=NS + "KNetworkWeight", embed_quals=_eq_quals()),
     # Closed embeddings
+    *(
+        RelationalCardinalLaw(
+            f"closed-embed-{func}", "embeds", func, "source_le_target",
+            f"{func} is monotone under closed embedding",
+            f"{NS}{func}_le_of_isClosedEmbedding hf",
+            lean_module=NS + ("CompactNumberMaps" if func in _COMPACT_NUMBERS else "CoverDegreeMaps"),
+            embed_quals=_eq_quals(closed=True),
+        )
+        for func in (*_COMPACT_NUMBERS, *_COVER_DEGREES)
+    ),
     RelationalCardinalLaw("closed-embed-extent", "embeds", "extent", "source_le_target",
                           "extent is monotone under closed embedding",
                           "TopologyByExample.Cardinals.extent_le_of_isClosedEmbedding hf",
@@ -541,6 +802,10 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
                           lean_module="TopologyByExample.Cardinals.StandardLoopCube",
                           embed_quals=_eq_quals(open_=True)),
     # Dense embeddings
+    RelationalCardinalLaw("dense-embed-weakLindelofDegree", "embeds", "weakLindelofDegree",
+                          "target_le_source", "a dense subspace bounds the weak Lindelöf degree",
+                          "TopologyByExample.Cardinals.weakLindelofDegree_le_of_denseRange hf.continuous hdense",
+                          lean_module=NS + "WeakCoverMaps", embed_quals=_eq_quals(dense=True)),
     RelationalCardinalLaw("dense-embed-density", "embeds", "density", "target_le_source",
                           "dense subspace has density ≥ ambient density",
                           "TopologyByExample.Cardinals.density_le_of_denseRange hf.continuous hdense",
@@ -591,6 +856,9 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
         )
         for func, module in (
             ("lindelofDegree", "Operators"),
+            ("omegaLindelofDegree", "CoverDegreeMaps"),
+            *((f, "WeakCoverMaps") for f in _CLOSURE_DEGREES),
+            ("compactCoveringNumber", "CompactNumberMaps"),
             ("hereditaryDensity", "MapMonotonicity"),
             ("hereditaryLindelof", "MapMonotonicity"),
         )
@@ -1974,7 +2242,7 @@ class FiniteProfile:
                 return "?"
             return "<" if a < b else ">" if a > b else "="
 
-        return "".join(compare(self.values[a], self.values[b]) for a in FUNCTIONS for b in FUNCTIONS)
+        return "".join(compare(self.values[a], self.values[b]) for a in UNFLOORED for b in UNFLOORED)
 
 
 def finite_profiles(c) -> dict[str, FiniteProfile]:

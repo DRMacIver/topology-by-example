@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from topology_by_example.cardinals import BRIDGES, NS, RELATIONAL_CARDINAL_LAWS, deduce, read_computations
+from topology_by_example.cardinals import BRIDGES, FUNCTIONS, NS, RELATIONAL_CARDINAL_LAWS, deduce, read_computations
 from topology_by_example.content import Content
 
 LEAN = Path(__file__).resolve().parents[1] / "lean"
@@ -12,7 +12,7 @@ LEAN = Path(__file__).resolve().parents[1] / "lean"
 
 def test_finite_sizes_are_not_floored():
     p = deduce(frozenset({"~subsingleton", "~at-least-three-points", "second-countable", "~t1"}))
-    assert len(p.values) == 15
+    assert p.values.keys() == FUNCTIONS.keys()
     assert p.values["size"].exact == "2"
     assert set(p.values["size"].proof.facts) == {"~subsingleton", "~at-least-three-points"}
     assert p.values["weight"].exact == "aleph0"
@@ -25,6 +25,59 @@ def test_finite_sizes_are_not_floored():
 def test_only_infinite_when_just_countable_and_not_finite():
     assert deduce(frozenset({"countable"})).values["size"].exact is None
     assert deduce(frozenset({"countable", "~finite"})).values["size"].exact == "aleph0"
+
+
+def test_isolated_points_and_nodec_bounds():
+    inputs = {"dense-isolated-points", "countable-chain-condition", "countable-tightness"}
+    p = deduce(frozenset(inputs))
+    assert p.order.binary("countable-pi-weight")
+    assert p.order.binary("countable-pi-character")
+    inputs = {"t-d", "nodec", "countable-extent", "countable-chain-condition"}
+    assert deduce(frozenset(inputs)).order.binary("countable-spread")
+    for missing in inputs:
+        assert deduce(frozenset(inputs - {missing})).order.binary("countable-spread") is None
+    inputs = {"t-d", "nodec", "countable-extent", "resolvable"}
+    assert deduce(frozenset(inputs)).order.binary("countable-spread")
+
+
+def test_weak_and_almost_degrees_remain_distinct():
+    p = deduce(frozenset({"countable-chain-condition"}))
+    assert p.order.binary("weakly-lindelof")
+    assert p.order.binary("almost-lindelof") is None
+    assert p.order.binary("lindelof") is None
+    assert deduce(frozenset({"regular", "almost-lindelof"})).order.binary("lindelof")
+    assert deduce(frozenset({"paracompact", "weakly-lindelof"})).order.binary("lindelof")
+    assert deduce(frozenset({"weakly-lindelof", "sigma-locally-finite-base"})).order.binary("second-countable")
+    assert deduce(frozenset({"lindelof", "sigma-locally-finite-k-network"})).order.binary("countable-k-network")
+    assert not deduce(frozenset({"regular", "~lindelof"})).order.binary("almost-lindelof")
+
+
+def test_cover_and_network_bounds_keep_their_hypotheses():
+    p = deduce(frozenset({"sigma-compact"}))
+    assert p.order.binary("omega-lindelof") is True
+    assert p.order.binary("hemicompact") is None
+    assert p.order.binary("k-lindelof") is None
+    p = deduce(frozenset({"weakly-locally-compact", "lindelof"}))
+    assert p.order.binary("hemicompact") is True
+    assert p.order.binary("k-lindelof") is True
+    assert set(p.values["compactCofinality"].proof.facts) == {"lindelof", "weakly-locally-compact"}
+    p = deduce(frozenset({"countable-k-network"}))
+    assert p.order.binary("countable-network") is True
+    assert p.order.binary("k-lindelof") is True
+    assert p.order.binary("second-countable") is None
+    assert deduce(frozenset({"countable-k-network", "locally-compact"})).order.binary("second-countable")
+
+
+def test_compact_cover_negative_bridge_and_unbounded_cardinals():
+    p = deduce(frozenset({"~countable", "anticompact"}))
+    assert p.order.binary("sigma-compact") is False
+    assert p.order.binary("hemicompact") is False
+    assert p.order.compare("compactCofinality", "compactCoveringNumber") == "="
+    assert p.order.compare("omegaLindelofDegree", "kLindelofDegree") == "="
+    assert p.order.compare("networkWeight", "kNetworkWeight") == "="
+    assert p.order.binary("omega-lindelof") is None
+    with pytest.raises(ValueError, match="inconsistent cardinal bounds"):
+        deduce(frozenset({"~sigma-compact", "hemicompact"}))
 
 
 def test_two_sided_bounds_are_not_collapsed_by_ch():

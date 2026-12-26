@@ -1100,6 +1100,12 @@ impl DpllEnv {
             CardTermSpec::ArgFunc { arg, func } => arg_ids
                 .get(*arg)
                 .map(|&aid| self.cards.intern(CardKey::Func(aid, func.clone()))),
+            CardTermSpec::ParallelFunc { operator, func } => {
+                let other = self.spaces.iter().position(|s| {
+                    s.op.as_ref().is_some_and(|(op, args)| op == operator && args == arg_ids)
+                })?;
+                Some(self.cards.intern(CardKey::Func(other, func.clone())))
+            }
             CardTermSpec::Exp => exp_node,
             CardTermSpec::Const { id } => Some(self.cards.intern(CardKey::Const(id.clone()))),
             CardTermSpec::Max { left, right } => {
@@ -1126,7 +1132,10 @@ impl DpllEnv {
         let mut exp_lean_cache: Option<Option<String>> = None;
 
         for (law_idx, law) in kb.kb.construction_cardinal_laws.iter().enumerate() {
-            if law.operator != op_id || self.applied_construction_laws.contains(&(sid, law_idx)) {
+            if law.operator != op_id
+                || (law.same_args && !matches!(arg_ids, [a, b] if a == b))
+                || self.applied_construction_laws.contains(&(sid, law_idx))
+            {
                 continue;
             }
             let mut guards: Vec<(usize, String, bool)> = Vec::new();
@@ -1766,6 +1775,7 @@ impl DpllEnv {
             if let Some((ref op_id, ref arg_ids)) = self.spaces[sid].op {
                 for (law_idx, law) in kb.kb.construction_cardinal_laws.iter().enumerate() {
                     if law.operator != *op_id
+                        || (law.same_args && !matches!(arg_ids.as_slice(), [a, b] if a == b))
                         || self.applied_construction_laws.contains(&(sid, law_idx))
                     {
                         continue;

@@ -57,6 +57,8 @@ pub enum ArithLaw {
     Cantor,
     /// `[s, a, k]` with `s = |A^k|` and `a = |A|`: `s = a^k`.
     MkPower,
+    /// `[card A, |A|]`: the floored size is definitionally `max ℵ₀ |A|`.
+    CardFloor,
     /// `[a, b, p, q]` with `p = 2^a` and `q = 2^b`: `a ≤ b → p ≤ q`.
     PowerMono,
     /// `[a]`: `a < ℵ₁ → a ≤ ℵ₀`.
@@ -218,8 +220,9 @@ pub struct CardConflict {
     pub summary: String,
 }
 
-/// Standard cardinal function names indexed 0..16 for O(1) per-space lookup.
-pub const CARD_FUNCS: [&str; 16] = [
+/// Canonical space functions in index order. Only the first (size) can be finite.
+/// The graph stores one dense row per space, including the internal floored card.
+pub const CARD_FUNCS: &[&str] = &[
     "size",
     "card",
     "weight",
@@ -236,30 +239,25 @@ pub const CARD_FUNCS: [&str; 16] = [
     "extent",
     "hereditaryDensity",
     "hereditaryLindelof",
+    "compactCoveringNumber",
+    "compactCofinality",
+    "omegaLindelofDegree",
+    "kLindelofDegree",
+    "kNetworkWeight",
+    "weakLindelofDegree",
+    "almostLindelofDegree",
 ];
 
-/// Map a cardinal function name to its 0..16 index, if standard.
+/// The index is resolved once when compiling symbols or interning a new key.
 #[inline]
 pub fn card_func_id(sym: &str) -> Option<u8> {
-    match sym {
-        "size" => Some(0),
-        "card" => Some(1),
-        "weight" => Some(2),
-        "density" => Some(3),
-        "cellularity" => Some(4),
-        "lindelofDegree" => Some(5),
-        "character" => Some(6),
-        "piWeight" => Some(7),
-        "networkWeight" => Some(8),
-        "piCharacter" => Some(9),
-        "pseudocharacter" => Some(10),
-        "tightness" => Some(11),
-        "spread" => Some(12),
-        "extent" => Some(13),
-        "hereditaryDensity" => Some(14),
-        "hereditaryLindelof" => Some(15),
-        _ => None,
-    }
+    CARD_FUNCS.iter().position(|&name| name == sym).map(|i| i as u8)
+}
+
+/// A common upper bound in a rule is the maximum of two space functions.
+pub(crate) fn max_func_ids(sym: &str) -> Option<(u8, u8)> {
+    let (a, b) = sym.strip_prefix("max(")?.strip_suffix(')')?.split_once(',')?;
+    Some((card_func_id(a)?, card_func_id(b)?))
 }
 
 /// Pre-compiled symbol reference for cardinal bridges and rules.
@@ -267,6 +265,8 @@ pub fn card_func_id(sym: &str) -> Option<u8> {
 pub enum CardSym {
     /// Standard space function (index into `CARD_FUNCS`).
     Func(u8),
+    /// Maximum of two standard space functions.
+    Max(u8, u8),
     /// Pre-interned constant node ID in `KbIndex::zfc_cardinal_graph`.
     Const(usize),
     /// Non-standard symbol (rare synthetic KB fallback).
@@ -290,7 +290,7 @@ pub struct CardinalGraph {
     after: Vec<Vec<usize>>,
     unequals: Vec<(usize, usize, CardReason)>,
     /// Fast O(1) lookup of standard `CardKey::Func(sid, CARD_FUNCS[fi])` node IDs (`usize::MAX` if absent).
-    space_funcs: Vec<[usize; 16]>,
+    space_funcs: Vec<[usize; CARD_FUNCS.len()]>,
     /// Node IDs of `CardKey::Max` / `CardKey::Min` nodes so `close_powers_and_unequals` skips scanning all nodes.
     max_min_nodes: Vec<usize>,
     /// Pre-interned standard constant node IDs (populated by `seed_constants`).
@@ -392,6 +392,11 @@ impl CardinalGraph {
                 }
                 self.intern(CardKey::Func(sid, CARD_FUNCS[*fi as usize].to_string()))
             }
+            CardSym::Max(a, b) => {
+                let l = self.resolve_sym(sid, &CardSym::Func(*a));
+                let r = self.resolve_sym(sid, &CardSym::Func(*b));
+                self.intern(CardKey::Max(l, r))
+            }
             CardSym::Other(s) => self.intern_space_symbol(sid, s),
         }
     }
@@ -405,6 +410,11 @@ impl CardinalGraph {
                 .get(sid)
                 .map(|row| row[*fi as usize])
                 .filter(|&id| id != usize::MAX),
+            CardSym::Max(a, b) => {
+                let l = self.lookup_sym(sid, &CardSym::Func(*a))?;
+                let r = self.lookup_sym(sid, &CardSym::Func(*b))?;
+                self.index.get(&CardKey::Max(l, r)).copied()
+            }
             CardSym::Other(s) => self.lookup_const(s),
         }
     }
@@ -430,7 +440,7 @@ impl CardinalGraph {
         if let CardKey::Func(sid, ref fname) = key {
             if let Some(fi) = card_func_id(fname) {
                 if sid >= self.space_funcs.len() {
-                    self.space_funcs.resize(sid + 1, [usize::MAX; 16]);
+                    self.space_funcs.resize(sid + 1, [usize::MAX; CARD_FUNCS.len()]);
                 }
                 self.space_funcs[sid][fi as usize] = id;
             }
@@ -1519,24 +1529,19 @@ impl CardinalGraph {
                 guards: Vec::new(),
             },
         );
-        let floored = [
-            "card",
-            "weight",
-            "density",
-            "cellularity",
-            "lindelofDegree",
-            "character",
-            "piWeight",
-            "networkWeight",
-            "piCharacter",
-            "pseudocharacter",
-            "tightness",
-            "spread",
-            "extent",
-            "hereditaryDensity",
-            "hereditaryLindelof",
-        ];
-        for f in floored {
+        // The other direction is already supplied by the two lower bounds.
+        let floor = self.intern(CardKey::Max(aleph0, size));
+        let _ = self.add_edge(
+            card,
+            floor,
+            false,
+            CardReason::Arithmetic {
+                desc: "card(X) = max(ℵ₀, |X|)".to_string(),
+                law: ArithLaw::CardFloor,
+                args: self.terms(&[card, size]),
+            },
+        );
+        for &f in &CARD_FUNCS[1..] {
             let fn_node = self.intern(CardKey::Func(sid, f.to_string()));
             let _ = self.add_edge(
                 aleph0,
@@ -1599,25 +1604,9 @@ impl CardinalGraph {
         if let Ok(n) = sym.parse::<u64>() {
             return self.intern(CardKey::Nat(n));
         }
-        if matches!(
-            sym,
-            "size"
-                | "card"
-                | "weight"
-                | "density"
-                | "cellularity"
-                | "lindelofDegree"
-                | "character"
-                | "piWeight"
-                | "networkWeight"
-                | "piCharacter"
-                | "pseudocharacter"
-                | "tightness"
-                | "spread"
-                | "extent"
-                | "hereditaryDensity"
-                | "hereditaryLindelof"
-        ) {
+        if let Some((a, b)) = max_func_ids(sym) {
+            self.resolve_sym(sid, &CardSym::Max(a, b))
+        } else if card_func_id(sym).is_some() {
             self.intern(CardKey::Func(sid, sym.to_string()))
         } else {
             self.intern(CardKey::Const(sym.to_string()))

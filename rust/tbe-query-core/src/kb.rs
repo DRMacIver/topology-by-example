@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
 /// Schema version for compiled KB snapshots.
-pub const KB_VERSION: u32 = 1;
+pub const KB_VERSION: u32 = 2;
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct PropForms {
@@ -354,6 +354,9 @@ pub struct CardinalRuleDef {
 pub enum CardTermSpec {
     ResultFunc { func: String },
     ArgFunc { arg: usize, func: String },
+    /// Another registered construction on the same ordered tuple of spaces.
+    /// Only use an existing term, to keep the set of expressions finite.
+    ParallelFunc { operator: String, func: String },
     Exp,
     Const { id: String },
     Max {
@@ -376,6 +379,9 @@ pub struct ConstructionCardinalLaw {
     pub guards: Vec<(String, String, bool)>,
     #[serde(default)]
     pub exp_gt_zero: bool,
+    /// The two arguments of this binary construction must be identical.
+    #[serde(default)]
+    pub same_args: bool,
     pub desc: String,
     #[serde(default)]
     pub lean_lines: Vec<String>,
@@ -1774,6 +1780,8 @@ impl KbIndex {
         let compile_sym = |sym: &str| -> crate::cardinal::CardSym {
             if let Some(fi) = crate::cardinal::card_func_id(sym) {
                 crate::cardinal::CardSym::Func(fi)
+            } else if let Some((a, b)) = crate::cardinal::max_func_ids(sym) {
+                crate::cardinal::CardSym::Max(a, b)
             } else if let Some(cid) = zfc_cardinal_graph.lookup_const(sym) {
                 crate::cardinal::CardSym::Const(cid)
             } else {
@@ -2083,6 +2091,17 @@ impl KbIndex {
             "e" | "extent" => Some("extent"),
             "hd" | "hereditary-density" | "hereditarydensity" => Some("hereditaryDensity"),
             "hl" | "hereditary-lindelof" | "hereditarylindelof" => Some("hereditaryLindelof"),
+            "covk" | "cov-k" | "compact-covering-number" | "compactcoveringnumber" => {
+                Some("compactCoveringNumber")
+            }
+            "cofk" | "cof-k" | "compact-cofinality" | "compactcofinality" => Some("compactCofinality"),
+            "ωl" | "omegal" | "omega-l" | "omega-lindelof-degree" | "omegalindelofdegree" => {
+                Some("omegaLindelofDegree")
+            }
+            "kl" | "k-lindelof-degree" | "klindelofdegree" => Some("kLindelofDegree"),
+            "knw" | "k-network-weight" | "knetworkweight" => Some("kNetworkWeight"),
+            "wl" | "weak-lindelof-degree" | "weaklindelofdegree" => Some("weakLindelofDegree"),
+            "al" | "almost-lindelof-degree" | "almostlindelofdegree" => Some("almostLindelofDegree"),
             _ => None,
         }
     }

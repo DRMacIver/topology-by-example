@@ -167,16 +167,16 @@ These three values {{ cf.proof(t.namespace ~ "Unfloored.example_triple_iff", "fi
 <p>Each value counts the actual number required, even when it is zero.
 For a family the calculation refers to the finite example shown.
 A dash means that ψ is undefined outside T₁.</p>
-{{ controls("finite-grid", t.functions) }}
+{{ controls("finite-grid", t.unfloored_functions) }}
 <div class="table-scroll" role="region" aria-labelledby="finite-comparison" tabindex="0">
 <table id="finite-grid" class="detail cardinal-grid">
 <caption>Cardinal functions without the minimum of ℵ₀</caption>
-<thead><tr><th scope="col">Space</th>{% for k in t.functions %}<th scope="col">{{ cf.function_link(k, true) }}</th>{% endfor %}</tr></thead>
+<thead><tr><th scope="col">Space</th>{% for k in t.unfloored_functions %}<th scope="col">{{ cf.function_link(k, true) }}</th>{% endfor %}</tr></thead>
 <tbody>
 {% for sid in site.space_order if sid in t.unfloored %}
 {% set raw = t.unfloored[sid] %}
 <tr data-order="{{ raw.comparisons() }}"><th scope="row">{{ cf.space_name(sid) }}</th>
-{% for k in t.functions %}<td>{% if raw.values[k] is none %}<span title="Requires T₁">—</span>{% else %}<a href="{{ root }}{{ site.href('space', sid, 'cardinal-' ~ k) }}">{{ raw.values[k] }}</a>{% endif %}</td>{% endfor %}</tr>
+{% for k in t.unfloored_functions %}<td>{% if raw.values[k] is none %}<span title="Requires T₁">—</span>{% else %}<a href="{{ root }}{{ site.href('space', sid, 'cardinal-' ~ k) }}">{{ raw.values[k] }}</a>{% endif %}</td>{% endfor %}</tr>
 {% endfor %}
 </tbody></table>
 </div>

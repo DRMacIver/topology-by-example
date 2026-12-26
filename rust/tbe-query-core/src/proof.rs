@@ -1601,6 +1601,17 @@ fn collect_nat_imports(expr: &NatExpr, kb: &KbIndex, imports: &mut BTreeSet<Stri
     }
 }
 
+// The module that proves the infinite lower bound also exports the function.
+// Use the same metadata for bare query terms and for intermediate proof terms.
+fn collect_func_imports(func: &str, kb: &KbIndex, imports: &mut BTreeSet<String>) {
+    if func != "size" {
+        imports.insert("TopologyByExample.Cardinals.Basic".to_string());
+        if let Some(rule) = kb.kb.cardinal_rules.iter().find(|r| r.left == "aleph0" && r.right == func) {
+            imports.extend(rule.lean_modules.iter().cloned());
+        }
+    }
+}
+
 fn collect_card_imports(expr: &CardExpr, kb: &KbIndex, imports: &mut BTreeSet<String>) {
     match expr {
         CardExpr::Const { id } => {
@@ -1614,9 +1625,7 @@ fn collect_card_imports(expr: &CardExpr, kb: &KbIndex, imports: &mut BTreeSet<St
         CardExpr::Nat { .. } | CardExpr::Var { .. } => {}
         CardExpr::Func { func, space } => {
             collect_space_imports(space, kb, imports);
-            if func != "size" {
-                imports.insert("TopologyByExample.Cardinals.Basic".to_string());
-            }
+            collect_func_imports(func, kb, imports);
         }
         CardExpr::Succ { inner } => collect_card_imports(inner, kb, imports),
         CardExpr::Pow { base, exp }
@@ -1948,6 +1957,7 @@ fn card_term_lean(
         CardTerm::Func(sid, func) => {
             let space = space_exprs.get(*sid)?;
             collect_space_imports(space, kb, imports);
+            collect_func_imports(func, kb, imports);
             let sp = render_space_lean(space, kb);
             if func == "size" {
                 format!("Cardinal.mk ({sp})")
@@ -1978,6 +1988,11 @@ fn arithmetic_lean_lines(law: ArithLaw, t: &[String], k: usize) -> Vec<String> {
             vec![],
             format!("{0} < (2 : Cardinal.{{0}}) ^ {0}", t[0]),
             "Cardinal.cantor _",
+        ),
+        ArithLaw::CardFloor => (
+            vec![],
+            format!("{} = max Cardinal.aleph0 {}", t[0], t[1]),
+            "rfl",
         ),
         ArithLaw::MkPower => (
             vec![],
@@ -2083,7 +2098,10 @@ fn symbol_lean(
     kb: &KbIndex,
     imports: &mut BTreeSet<String>,
 ) -> Option<String> {
-    let term = if CARD_FUNCS.contains(&sym) {
+    let term = if let Some((a, b)) = crate::cardinal::max_func_ids(sym) {
+        let func = |i: u8| Box::new(CardTerm::Func(0, CARD_FUNCS[i as usize].to_string()));
+        CardTerm::Max(func(a), func(b))
+    } else if CARD_FUNCS.contains(&sym) {
         CardTerm::Func(0, sym.to_string())
     } else {
         CardTerm::Const(sym.to_string())
@@ -2289,6 +2307,9 @@ fn cardinal_general_rule_lean_lines(
     }
     let Some(rule) = rule else {
         // The bounds every space gets when it is interned.
+        if let Some(func) = lean.strip_prefix("TopologyByExample.Cardinals.aleph0_le_") {
+            collect_func_imports(func, kb, imports);
+        }
         imports.insert("TopologyByExample.Cardinals.Basic".to_string());
         imports.insert("TopologyByExample.Cardinals.Inequalities".to_string());
         let k = *step_counter;

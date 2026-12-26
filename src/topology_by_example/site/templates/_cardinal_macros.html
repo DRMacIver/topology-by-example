@@ -24,7 +24,7 @@
 {% set ct = site.cardinals %}
       <tr id="{{ at }}cardinal-{{ k }}"><th scope="row">{{ function_link(k) }} <span class="item-note">{{ ct.symbols[k] }}</span></th>
       <td>{{ result(rid, k, v) }}{% if (rid, k) in ct.ch %}<br>Under {{ site.axiom_literal_html("ch", root) }} the value is ℵ₁{% if (rid, k) in ct.witness %} for this example{% endif %}.{% endif %}</td>
-      {% if raw %}<td>{% if raw.values[k] is none %}{{ v.label(k) }}{% else %}{{ raw.values[k] }}{% endif %}</td>{% endif %}
+      {% if raw %}<td>{% if raw.values.get(k, "—") is none %}{{ v.label(k) }}{% else %}{{ raw.values.get(k, "—") }}{% endif %}</td>{% endif %}
       <td>
         {% if v.domain and (rid, "t1") in ct.used %}<a href="#{{ at }}p-t1">Fails T₁</a>{% endif %}
         {% set trail = v.proof %}

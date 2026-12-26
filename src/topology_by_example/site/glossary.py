@@ -139,6 +139,8 @@ _COUNTABILITY_CARDINALS = frozenset({
     "weight", "density", "cellularity", "lindelofDegree", "character",
     "piWeight", "networkWeight", "piCharacter", "pseudocharacter",
     "tightness", "hereditaryDensity", "hereditaryLindelof",
+    "kNetworkWeight", "kLindelofDegree", "omegaLindelofDegree",
+    "compactCofinality", "compactCoveringNumber", "weakLindelofDegree", "almostLindelofDegree",
 })
 
 _MD_LINK_RE = re.compile(r"\[((?:[^\[\]]|\[[^\[\]]*\])*)\]\([^)]+\)")

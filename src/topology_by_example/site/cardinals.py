@@ -34,11 +34,16 @@ class CardinalTables:
                                     "novak-cofinite-extension-square", "countable-power-novak-cofinite-extension")},
     }
     functions = cf.FUNCTIONS
+    unfloored_functions = cf.UNFLOORED
     symbols = cf.SYMBOLS
     orders = cf.ORDERS
     namespace = cf.NS
     keys = (*cf.FUNCTIONS, *(k for k in cf.CONSTANTS if k not in cf.SMALL))
-    conditional = tuple(rule for rule in cf.RULES if rule.theorem.startswith("Standard."))
+    conditional = tuple(
+        rule for rule in cf.RULES
+        if rule.guards and not rule.needs and (rule.left, rule.right, *rule.guards) not in cf.ORDERS
+        and rule.left in cf.FUNCTIONS and rule.right in cf.FUNCTIONS
+    )
 
     def __init__(self, content, published):
         self.ledger = Ledger(content.root.parent)
