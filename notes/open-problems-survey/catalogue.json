@@ -32237,7 +32237,7 @@
       "source_id": "qagt-v28n2-p167-arhangel-skii",
       "locator": "Problem 1, p. 1",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open for every uncountable cardinal tau; for tau = omega the Cantor set serves as B(omega). Also listed in hart-van-mill-simon-2014-recent-progress-iii (Ch. 1 (Arhangel'skii-van Mill), Problem 4.1, p. 16).",
+      "status_notes": "Open for every uncountable cardinal tau; for tau = omega the Cantor set serves as B(omega). The question is equivalent to TBE-OP-0400, which remains open. Also listed in hart-van-mill-simon-2014-recent-progress-iii (Ch. 1 (Arhangel'skii-van Mill), Problem 4.1, p. 16).",
       "rank": 1022,
       "id": "TBE-OP-1022",
       "difficulty": "D3",

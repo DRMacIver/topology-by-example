@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Evgenii Pavlov. All rights reserved.
+Copyright (c) 2026 Evgenii Pavlov, Deklan Webster. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Evgenii Pavlov
+Authors: Evgenii Pavlov, Deklan Webster (adapted portions)
 -/
 module
 
@@ -18,6 +18,10 @@ Deklan Webster's AbsorbingHomogeneousFactor, the individual products need not
 be homogeneous. Apply Kunen's assertion just once, to P. The component quotient
 argument of TBE-OP-0790 gives a zero-dimensional cofactor Z. Now P × Z is
 homogeneous and still absorbs all the original factors.
+
+The coding of the factors and the coordinate shift are adapted from
+AbsorbingHomogeneousFactor, which was written by Codex (OpenAI's AI model) working
+under the direction of Deklan Webster.
 
 This file was written by Codex (OpenAI's GPT-6 model) working under the direction
 of Evgenii Pavlov.
