@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.AlphaModels.LevelLimit
 public import TopologyByExample.Forcing.SouslinFree.Countable.Successor
 import all TopologyByExample.Forcing.LaverHitting.Successor
-import all TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Successor stages for a sequence of relations

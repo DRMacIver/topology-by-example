@@ -9,8 +9,6 @@ public import TopologyByExample.Forcing.Unpredictable.Extend
 public import TopologyByExample.Forcing.SouslinFree.Countable.Family
 public import TopologyByExample.Forcing.SouslinFree.Countable.Successor
 import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.Layer006
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Partial functions which are not guessed by a countable model

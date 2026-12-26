@@ -7,9 +7,7 @@ module
 
 public import TopologyByExample.Forcing.AlphaModels.LevelName
 public import TopologyByExample.Forcing.SouslinFree.Countable.Limit
-import all TopologyByExample.Forcing.LaverHitting.LimitFusion
 import all TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.Iteration.Splice
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 
 /-!

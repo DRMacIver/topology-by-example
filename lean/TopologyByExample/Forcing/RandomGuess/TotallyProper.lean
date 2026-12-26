@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.NoNewReals.Induct
 public import TopologyByExample.Forcing.RandomGuess.Basic
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Slalom
 
 /-!

@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.MoreIterationModels
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.ProperModels.TreeIterand
 import TopologyByExample.Forcing.DiamondModels.SouslinStep
 import TopologyByExample.Forcing.JointProfiles.NoPartition
 import TopologyByExample.Forcing.JointProfiles.SmallInvariants

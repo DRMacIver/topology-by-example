@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.ProperPreservation.FixedLimit
 public import TopologyByExample.Forcing.ProperPreservation.Tests
 public import TopologyByExample.Forcing.SouslinFree.Countable.Successor
 import all TopologyByExample.Forcing.LaverHitting.Successor
-import all TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Successor stages for one set of natural numbers

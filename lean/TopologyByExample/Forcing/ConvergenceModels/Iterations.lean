@@ -9,10 +9,7 @@ public import TopologyByExample.Forcing.ConvergenceModels.Small
 public import TopologyByExample.Forcing.SouslinFree.Countable.Preserved
 public import TopologyByExample.Forcing.ConvergenceModels.StageReflect
 public import TopologyByExample.Forcing.ProperModels.Assembly
-import TopologyByExample.Forcing.ProperModels.TreeIterand
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Splitting columns after countable support iterations

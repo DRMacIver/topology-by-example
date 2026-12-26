@@ -8,14 +8,9 @@ module
 public import TopologyByExample.Forcing.ProperPreservation.FixedSuccessor
 public import TopologyByExample.Forcing.JointProfiles.TowerRows
 import all TopologyByExample.Forcing.LaverHitting.Successor
-import all TopologyByExample.Forcing.Iteration.CountableSupport
 import all TopologyByExample.Forcing.SouslinFree.Countable.Family
-import all TopologyByExample.Forcing.SouslinFree.Countable.Preserved
-import all TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Iterations keep towers

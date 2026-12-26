@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SouslinFree.Countable.Table
-import all TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Meeting rows in countable support iterations

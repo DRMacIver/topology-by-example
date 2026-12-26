@@ -13,6 +13,7 @@ import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.DiamondModels.Category
 import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.DiamondModels.SacksSwap
 
 /-!

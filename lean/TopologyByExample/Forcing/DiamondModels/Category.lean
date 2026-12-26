@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SouslinFree.Countable.Preserved
-import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Unpredictable.Extend
 
 /-!

@@ -9,7 +9,6 @@ import all TopologyByExample.Forcing.LaverHitting.Successor
 public import TopologyByExample.Forcing.SouslinFree.Countable.Limit
 public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorContext
 public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorLift
-import all TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Row preservation at successor stages

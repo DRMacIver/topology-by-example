@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.SouslinFree.Countable.Step
 public import TopologyByExample.Forcing.PPoint.LimitPairs
-import all TopologyByExample.Forcing.LaverHitting.LimitFusion
 import all TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!

@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.ProperPreservation.FixedSuccessor
 public import TopologyByExample.Forcing.ProperPreservation.Decided
 import all TopologyByExample.Forcing.SouslinFree.Countable.Family
-import all TopologyByExample.Forcing.SouslinFree.Countable.Preserved
-import all TopologyByExample.Forcing.PartitionForcing.Iterate
 
 /-!
 # Families of closed sets in countable support iterations

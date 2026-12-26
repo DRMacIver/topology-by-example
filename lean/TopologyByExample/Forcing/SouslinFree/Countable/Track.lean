@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.SouslinFree.Countable.LimitFusion
 public import TopologyByExample.Forcing.PPoint.LimitCompare
-import TopologyByExample.Forcing.Iteration.Splice
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 
 /-!
