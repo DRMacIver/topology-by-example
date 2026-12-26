@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.Banach.Reflexivity.DFJPDiagonal
 public import TopologyByExample.Theorems.Banach.Reflexivity.Basic
-import TopologyByExample.Theorems.Banach.Reflexivity.LpContinuity
+import TopologyByExample.Theorems.Banach.Sequence.Dominated
 import TopologyByExample.Theorems.Banach.Reflexivity.LpWeakCompact
 import TopologyByExample.Theorems.Banach.Reflexivity.WeakApprox
 import Mathlib.Analysis.SpecificLimits.Basic

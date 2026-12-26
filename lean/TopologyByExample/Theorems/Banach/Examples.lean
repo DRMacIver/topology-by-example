@@ -63,7 +63,7 @@ theorem unitInterval_continuousMap_homeomorph_l2 :
 
 /-- Every power of a separable real Banach space is basically homogeneous,
 including the case of finite-dimensional factors. -/
-theorem basicallyHomogeneous_banach_power (E : Type*) [NormedAddCommGroup E]
+theorem basicallyHomogeneous_separable_banach_power (E : Type*) [NormedAddCommGroup E]
     [NormedSpace ℝ E] [SeparableSpace E] [CompleteSpace E] (κ : Type*) :
     BasicallyHomogeneous (κ → E) := by
   cases finite_or_infinite κ with

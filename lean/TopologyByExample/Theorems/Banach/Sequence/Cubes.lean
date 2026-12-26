@@ -34,7 +34,7 @@ variable {ι : Type u} {κ : Type v} {V : Type*} [NormedAddCommGroup V] [NormedS
   (hp : p ≠ ∞) (hq : q ≠ ∞) (hr : r ≠ ∞)
 
 /-- Change both the index and the exponent of an ℓᵖ sum. -/
-def lpReindex (e : ι ≃ κ) : ℓ^p(ι, V) ≃ₜ ℓ^q(κ, V) := by
+def lpReindexHomeomorph (e : ι ≃ κ) : ℓ^p(ι, V) ≃ₜ ℓ^q(κ, V) := by
   letI : TopologicalSpace ι := ⊥
   letI : TopologicalSpace κ := ⊥
   haveI := discreteTopology_bot ι
@@ -44,7 +44,7 @@ def lpReindex (e : ι ≃ κ) : ℓ^p(ι, V) ≃ₜ ℓ^q(κ, V) := by
 
 /-- Changing the order of summation, even for unequal finite exponents. -/
 def lpComm : ℓ^p(ι, ℓ^q(κ, V)) ≃ₜ ℓ^q(κ, ℓ^p(ι, V)) :=
-  ((iteratedLp hp hq hp).trans (lpReindex hp hq (Equiv.prodComm _ _))).trans
+  ((iteratedLp hp hq hp).trans (lpReindexHomeomorph hp hq (Equiv.prodComm _ _))).trans
     (iteratedLp hq hp hq).symm
 
 variable [Infinite ι]
@@ -70,13 +70,14 @@ def c0Cube [TopologicalSpace ι] [DiscreteTopology ι] [Finite κ] [Nonempty κ]
 /-- Every nonempty finite power of an ℓᵖ sum over an infinite set is
 homeomorphic to the sum itself. -/
 def lpCube [Finite κ] [Nonempty κ] : (κ → ℓ^p(ι, V)) ≃ₜ ℓ^p(ι, V) :=
-  (lpPower hp hp).trans (lpReindex hp hp (Classical.choice nonempty_prod_equiv_of_countable))
+  (lpPower hp hp).trans
+    (lpReindexHomeomorph hp hp (Classical.choice nonempty_prod_equiv_of_countable))
 
 /-- A product of two infinite-index sums, even with different finite
 exponents, is homeomorphic to a single sum over the same index. -/
 def lpMixedSquare : (ℓ^p(ι, V) × ℓ^q(ι, V)) ≃ₜ ℓ^r(ι, V) :=
   (lpProd hp hq hr).trans
-    (lpReindex hr hr (Cardinal.eq.mp (add_eq_self (aleph0_le_mk ι))).some)
+    (lpReindexHomeomorph hr hr (Cardinal.eq.mp (add_eq_self (aleph0_le_mk ι))).some)
 
 /-- In particular, every infinite-index ℓᵖ sum is homeomorphic to its square. -/
 def lpSquare : (ℓ^p(ι, V) × ℓ^p(ι, V)) ≃ₜ ℓ^p(ι, V) := lpMixedSquare hp hp hp
@@ -84,11 +85,11 @@ def lpSquare : (ℓ^p(ι, V) × ℓ^p(ι, V)) ≃ₜ ℓ^p(ι, V) := lpMixedSqua
 /-- Collapse an iterated sum over the same infinite index set. -/
 def lpSelf : ℓ^p(ι, ℓ^q(ι, V)) ≃ₜ ℓ^r(ι, V) :=
   (iteratedLp hp hq hr).trans
-    (lpReindex hr hr (Cardinal.eq.mp (mul_eq_self (aleph0_le_mk ι))).some)
+    (lpReindexHomeomorph hr hr (Cardinal.eq.mp (mul_eq_self (aleph0_le_mk ι))).some)
 
 /-- Collapse a normed sum of a nonzero countable number of copies. -/
 def lpCountable [Countable κ] [Nonempty κ] : ℓ^p(κ, ℓ^q(ι, V)) ≃ₜ ℓ^r(ι, V) :=
   (iteratedLp hp hq hr).trans
-    (lpReindex hr hr (Classical.choice nonempty_prod_equiv_of_countable))
+    (lpReindexHomeomorph hr hr (Classical.choice nonempty_prod_equiv_of_countable))
 
 end TopologyByExample.Banach

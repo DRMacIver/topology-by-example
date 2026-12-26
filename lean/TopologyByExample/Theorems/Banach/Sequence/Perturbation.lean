@@ -6,15 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.Banach.Sequence.Convergence
-public import Mathlib.Analysis.Normed.Group.FunctionSeries
+public import TopologyByExample.Theorems.Banach.Sequence.Dominated
 
 /-!
 # Small coordinate changes on ℓᵖ sums
 
 Coordinatewise homeomorphisms act on the whole ℓᵖ sum whenever their
 displacements have a common ℓᵖ majorant. They need not preserve zero.
-Continuity follows by uniform convergence of the series computing the
-norm of the displacement.
+Continuity follows by uniform approximation with finite coordinate sums.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -29,20 +28,6 @@ namespace TopologyByExample.Banach
 variable {ι : Type*} {E : ι → Type*} [∀ i, NormedAddCommGroup (E i)]
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {δ : ι → ℝ}
 
-/-- A fixed ℓᵖ majorant upgrades coordinatewise continuity to norm continuity. -/
-theorem continuous_lp_of_dominated (hp : p ≠ ∞) {X : Type*} [TopologicalSpace X]
-    {f : X → lp E p} (hc : ∀ i, Continuous (fun x ↦ f x i))
-    (hδ : Memℓp δ p) (h : ∀ i x, ‖f x i‖ ≤ δ i) : Continuous f := by
-  have hp' := toReal_pos_of_ne_top hp
-  refine (continuous_lp_iff hp).mpr ⟨hc, ?_⟩
-  simp only [lp.norm_eq_tsum_rpow hp']
-  refine Continuous.rpow_const (continuous_tsum (fun i ↦ ?_) (hδ.summable hp') ?_)
-    (fun _ ↦ Or.inr (by positivity))
-  · exact (hc i).norm.rpow_const fun _ ↦ Or.inr hp'.le
-  intro i x
-  rw [Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _)]
-  exact Real.rpow_le_rpow (norm_nonneg _) ((h i x).trans (Real.le_norm_self _)) hp'.le
-
 variable (e : ∀ i, E i ≃ₜ E i) (hδ : Memℓp δ p)
   (h : ∀ i x, dist (e i x) x ≤ δ i)
 
@@ -54,7 +39,7 @@ def lpDisplacement (x : lp E p) : lp E p :=
 
 /-- A family of homeomorphisms with ℓᵖ-bounded displacements acts continuously. -/
 theorem continuous_lpDisplacement (hp : p ≠ ∞) : Continuous (lpDisplacement e hδ h) := by
-  refine continuous_lp_of_dominated hp (fun i ↦ ?_) hδ (fun i x ↦ ?_)
+  refine continuous_lp_of_dominated hp (fun i ↦ ?_) hδ (fun x i ↦ ?_)
   · have hi : Continuous (fun x : lp E p ↦ x i) :=
       (lp.lipschitzWith_one_eval p i).continuous
     exact ((e i).continuous.comp hi).sub hi

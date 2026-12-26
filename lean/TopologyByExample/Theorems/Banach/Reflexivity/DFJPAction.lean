@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Theorems.Banach.Reflexivity.DFJPMap
 public import TopologyByExample.Theorems.Banach.Rosenthal.StrongAction
 public import TopologyByExample.Theorems.Banach.Reflexivity.DFJP
-import TopologyByExample.Theorems.Banach.Reflexivity.LpContinuity
+import TopologyByExample.Theorems.Banach.Sequence.Dominated
 
 /-!
 # Equivariant interpolation
