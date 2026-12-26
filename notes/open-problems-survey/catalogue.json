@@ -83514,8 +83514,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 42 (Galindo-Hernandez-Wu), Question 22, p. 420",
-      "axioms_or_forcing_note": "ZFC open; tests the localization property of almost periodic interpolation on connected compact abelian groups.",
-      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by C. C. Graham, K. E. Hare, L. T. Ramsey, Union problems for I0 sets, Acta Sci. Math. (Szeged) 75 (2009) 175-195; caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "axioms_or_forcing_note": "Affirmative in ZFC.",
+      "status_notes": "Formalised in ZFC for the circle and every nonempty open set. Graham and Hare, Colloq. Math. 127 (2012), §2.3, p. 5, restate the connected case and cite Graham, Hare and Ramsey, Union problems for I0 sets (2009), with corrigendum (2010). The proof here is independent of those papers.",
       "rank": 2838,
       "id": "TBE-OP-2838"
     },
