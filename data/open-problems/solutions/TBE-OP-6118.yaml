@@ -1,0 +1,15 @@
+problem_id: TBE-OP-6118
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CoherentScottProfiles.not_6118
+points: 120
+notes: >-
+  A coherent core-compact Scott dcpo is locally compact. An increasing
+  sequence through compactly contained opens supplies the compact
+  neighbourhoods.
+  This rules out the requested non-Baire example in ZFC. The compact
+  counterpart TBE-OP-6124 was already reduced to this question.

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-6167
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CoherentScottProfiles.not_6167
+points: 120
+notes: >-
+  Coherence and local compactness imply sobriety for Scott dcpos. Inside
+  each irreducible closed set the countably specified points for a maximal
+  family of avoidable upper sets form a dense directed subset.
+  This rules out the requested Baire example in ZFC. The compact
+  counterpart TBE-OP-6169 was already reduced to this question.

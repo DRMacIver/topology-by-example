@@ -1,0 +1,17 @@
+problem_id: TBE-OP-6121
+resolution: equivalent
+equivalent_to: TBE-OP-6120
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FirstScottEquivalence.op6121_iff_op6120
+points: 120
+notes: >-
+  Any first-countable locally compact nonsober Scott dcpo has a closed
+  irreducible subspace without a generic point. This subspace cannot be
+  Baire. The sum with the discrete naturals gives the noncompact profile
+  in TBE-OP-6120. Conversely, adjoining an isolated greatest point gives
+  the Baire profile. The existence question remains open and is equivalent
+  to a negative answer to Zhengmao He's Problem 4.6 (arXiv:2612.04077).

@@ -76,8 +76,22 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   counts, using the cardinal sequences of `PartitionLarge`. See the
   [full classification](../notes/partitions/README.md) for the replay.
 
-### Scott spaces of trees
+### Scott spaces
 
+* `Theorems.CoherentLocalScottGrid` makes simultaneous choices from finite
+  sets of representatives. `CoherentLocalScottBounds` obtains these sets in
+  Scott spaces and proves that coherence gives infima of bounded decreasing
+  sequences. Under this order hypothesis, `CoherentLocalScottBaire` constructs
+  increasing sequences through open sets, and `CoherentLocalScottCompact`
+  turns core compactness into local compactness. `CoherentLocalScottFamilies`
+  and `CoherentLocalScottSobriety` construct a dense directed subset of each
+  irreducible closed set. `OpenProblems.Resolved.CoherentScottProfiles` applies
+  the results to TBE-OP-6118, 6119, 6166 and 6167.
+* `Theorems.IrreducibleBaire` tests sobriety of a first-countable $d$-space
+  on its irreducible closed subspaces. `Theorems.ScottClosedSubspace` shows
+  that closed subspaces inherit the Scott topology of a dcpo.
+  `OpenProblems.Resolved.FirstScottEquivalence` uses both results to show
+  that TBE-OP-6121 and TBE-OP-6120 are equivalent.
 * `Spaces.SupportScottTree` defines labels and nested supports.
   `Spaces.SupportScottCodes` proves compactness for finite observations, and
   `Spaces.SupportScottTopology` proves coherence and failure of well-filteredness.
