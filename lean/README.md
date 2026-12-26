@@ -148,6 +148,14 @@ terms.
 for locally compact Scott dcpos of this size and more generally for
 Scott dcpos with neighbourhood bases of upward closures of such compact sets.
 
+### Marked Scott sums
+
+* `Spaces.MarkedScottSums` brings together a support tower and a Smyth
+  power space in the [sum with marked branches](../content/families/marked-scott-sums/index.md).
+  `MarkedScottLindelof` builds countable subcovers from codes, while
+  `MarkedScottDiagonal` gives a compact-set cover with no countable
+  subfamily covering all pairs for an uncountable set of marks.
+
 ### Compact tests and homeomorphism actions
 
 * `Operators.SumKThree` proves that the compact Hausdorff subspace test
