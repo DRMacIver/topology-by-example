@@ -35,7 +35,8 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}}
   {X D f : ZFSet.{u}} {G H : Set ZFSet.{u}}
 
 /-- The iteration at the empty cut is trivial. -/
-theorem zero_trivial {C : Plan V} (I : C.Iter f ∅) : ∀ p ∈ I.poset.P, p = I.poset.one := by
+theorem zero_trivial {wide : Bool} {C : Plan V wide} (I : C.Iter f ∅) :
+    ∀ p ∈ I.poset.P, p = I.poset.one := by
   intro p hp
   have h := I.mem_iff.mp hp
   change p = ∅
