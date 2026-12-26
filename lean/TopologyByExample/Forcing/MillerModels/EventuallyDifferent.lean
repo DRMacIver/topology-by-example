@@ -14,8 +14,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import Mathlib.Data.Nat.Bitwise
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
-import all TopologyByExample.Forcing.Examples.CichonCohen
-import all TopologyByExample.Forcing.Examples.CichonInternal
+import TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.RandomGuess.Weight
 
 /-!

@@ -8,12 +8,12 @@ module
 public import TopologyByExample.Forcing.UniformisingRows.CodedMartin
 public import TopologyByExample.Forcing.UniformisingRows.ProductClass
 public import TopologyByExample.Forcing.UniformisingRows.ProductStages
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerSouslin.Stages
-import all TopologyByExample.Forcing.QSetIteration.Apply
-import all TopologyByExample.Forcing.QSetIteration.Model
-import all TopologyByExample.Forcing.UniformisingRows.CodedMartin
-import all TopologyByExample.Forcing.UniformisingRows.CodedPosets
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerSouslin.Stages
+import TopologyByExample.Forcing.QSetIteration.Apply
+import TopologyByExample.Forcing.QSetIteration.Model
+import TopologyByExample.Forcing.UniformisingRows.CodedPosets
+import TopologyByExample.Forcing.Boolean.ChainCondition
 
 /-!
 # A forcing axiom for coded posets with a ccc product
@@ -112,7 +112,7 @@ theorem exists_productNice (hVN : V ⊆ N) {d : EscapeData.{u}} (hd : d.In N)
         ((PureDelta0.isPair 1 0 4).and (PureDelta0.pair_mem 2 1 8)))))).toDefinable2 (M := N)
           [aleph1In V, Q.P, T.P, π] (by simp [hVN hWV, Q.P_mem, T.P_mem, hπ])).of_iff
             fun _ _ ↦ Iff.rfl
-    refine hasCCC_of_reflects hccc hR (fun x hx ↦ ?_) ?_
+    refine HasCCC.of_relation hccc hR (fun x hx ↦ ?_) ?_
     · obtain ⟨ξ, hξ, a, ha, rfl⟩ := ZFSet.mem_prod.mp hx
       exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨hπP hξ, ha⟩, ξ, hξ, _, hπP hξ, a, ha, rfl, rfl, hπp hξ⟩
     · rintro x - x' - y - y' - ⟨ξ, hξ, q, hq, a, ha, rfl, rfl, h⟩
@@ -143,7 +143,8 @@ theorem exists_productNice (hVN : V ⊆ N) {d : EscapeData.{u}} (hd : d.In N)
       exact ZFSet.pair_mem_prod.mpr ⟨ha, hred.subset hb⟩, hπf.2⟩
     obtain ⟨e, he, hef, hei⟩ :=
       exists_comp (hVN hWV) (hVN Q₀.P_mem) hπ hπ₀ (hVN hWV) (hVN hi) hii.1
-    obtain ⟨⟨r, hr, hrc⟩, -⟩ := exists_code (f := ZFSet.prod Q₀.P {∅}) Q₀ hWV hω ZFSet.omega_zero
+    obtain ⟨⟨r, hr, hrc⟩, -⟩ := exists_code_of_injection (f := ZFSet.prod Q₀.P {∅}) Q₀ hWV
+      hω ZFSet.omega_zero
       hωW (prod_mem Q₀.P_mem (singleton_mem (empty_mem V))) ⟨fun z hz ↦ by
         obtain ⟨p, hp, n, hn, rfl⟩ := ZFSet.mem_prod.mp hz
         exact ZFSet.pair_mem_prod.mpr ⟨hp, ZFSet.mem_singleton.mp hn ▸ ZFSet.omega_zero⟩,

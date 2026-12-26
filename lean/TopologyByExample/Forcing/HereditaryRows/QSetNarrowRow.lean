@@ -10,7 +10,12 @@ public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.JointProfiles.Profiles
 import TopologyByExample.Forcing.HereditaryRows.CopyLabels
 import TopologyByExample.Forcing.HereditaryRows.RuleFilters
-import all TopologyByExample.Forcing.RandomTreeIteration.QSet
+import TopologyByExample.Forcing.RandomTreeIteration.QSet
+import TopologyByExample.Forcing.RandomTreeIteration.Reals
+import TopologyByExample.Forcing.SouslinExtension.Models
+import TopologyByExample.Forcing.SouslinFree.Ground
+import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.Universe.Partition
 
 /-!
 # A `Q`-set, a small bounding number and large covering numbers with free or bounded sets

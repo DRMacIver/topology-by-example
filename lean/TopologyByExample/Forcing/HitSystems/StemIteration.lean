@@ -14,7 +14,7 @@ import TopologyByExample.Forcing.QSetIteration.NoNew
 import TopologyByExample.Forcing.QSetIteration.Preserve
 import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Systems which are hit by single points in finite support iterations

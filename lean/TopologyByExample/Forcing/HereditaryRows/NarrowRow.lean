@@ -17,10 +17,9 @@ import TopologyByExample.Forcing.TightnessKept.Stems
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.RandomTreeIteration.Model
-import all TopologyByExample.Forcing.SouslinFree.Model
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.RandomTreeIteration.Model
+import TopologyByExample.Forcing.SouslinFree.Model
 
 /-!
 # Small bounding number, large covering number, and free or bounded sets

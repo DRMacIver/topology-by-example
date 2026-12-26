@@ -10,7 +10,7 @@ import TopologyByExample.Forcing.MeasuredModel.Family
 import TopologyByExample.Forcing.MeasuredQSet.Narrow
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 public import TopologyByExample.Forcing.RandomGuess.TablesInModel
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Properties of the limit of a run

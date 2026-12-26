@@ -14,7 +14,7 @@ import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
 import TopologyByExample.Forcing.PartitionPromise.Iterand
 import TopologyByExample.Forcing.PartitionPromise.Uniformity
 import TopologyByExample.Forcing.OstaszewskiFull.Wide
-import all TopologyByExample.Forcing.OstaszewskiFull.MoreRows
+import TopologyByExample.Forcing.OstaszewskiFull.MoreRows
 
 /-!
 # Models of `𝔡 = ℵ₁ < non(ℳ)` with a countably compact dense system

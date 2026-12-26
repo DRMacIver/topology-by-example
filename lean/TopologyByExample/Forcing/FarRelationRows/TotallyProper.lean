@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.SouslinExtension.Basic
 public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 public import TopologyByExample.Forcing.ProperIteration.Pic
 public import TopologyByExample.Forcing.SequentialModels.Transport
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Examples.CountablyClosedForcing

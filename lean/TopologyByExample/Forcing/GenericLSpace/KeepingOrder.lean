@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
 public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.GenericLSpace.KeepsTight
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # The class of orders which keep a set of approximation systems

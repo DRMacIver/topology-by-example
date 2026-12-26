@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.NarrowColumns.Projection
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.LargeMAModel
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.LargeMAModel
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # Compatibility traces in finite support iterations

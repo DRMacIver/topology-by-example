@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.RandomTreeIteration.Runs
 public import TopologyByExample.Forcing.RandomTreeIteration.Labels
 public import TopologyByExample.Forcing.TightnessKept.Steps
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.CohenGround
-import all TopologyByExample.Forcing.QSetIteration.Model
-import all TopologyByExample.Forcing.RandomTreeIteration.Model
-import all TopologyByExample.Forcing.RandomTreeIteration.Runs
+import TopologyByExample.Forcing.QSetIteration.Model
+import TopologyByExample.Forcing.RandomTreeIteration.Model
 
 /-!
 # An uncountable `Q`-set with small `𝔟` and `𝔰` and large covering and uniformity numbers
@@ -38,7 +38,7 @@ namespace TopologyByExample.Forcing
 open TransitiveModel UniverseProfile
 
 /-- The runs of an escaping sequence catch the families of intervals, with labels. -/
-private theorem EscapeData.Escapes.catchesLabelled_runs {N : Set ZFSet.{u}} [TransitiveModel N]
+theorem EscapeData.Escapes.catchesLabelled_runs {N : Set ZFSet.{u}} [TransitiveModel N]
     {d : EscapeData.{u}} (hd : d.In N) (h : d.Escapes N) {k b : ZFSet.{u}}
     (hk : k ∈ ZFSet.omega) (hb : b ∈ zfNat.{u} 2) :
     CatchesLabelled d.W d.Z d.F (runs d.W d.l b) (starts N k) N := by
@@ -58,7 +58,7 @@ private theorem EscapeData.Escapes.catchesLabelled_runs {N : Set ZFSet.{u}} [Tra
   · exact ZFSet.pair_mem_prod.mpr ⟨hn, hm⟩
   · exact ⟨m, hm, rfl⟩
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
-  obtain ⟨t, ht, hst, hmt, htc⟩ := exists_const_extension hs hb m
+  obtain ⟨t, ht, hst, hmt, htc⟩ := extend_const_mem_rndBinSeqs hs hb m
   obtain ⟨ξ, x, y', h1, h2, htx, h3⟩ := hdense O hO ha t ht hst
   refine ⟨ξ, y', h1, mem_runs.mpr ⟨(ZFSet.pair_mem_prod.mp (hYs h1)).1, hn, hm, x, h2,
     fun i hi hni ↦ htx (htc i (hmt hi) fun his ↦ ?_)⟩, h3⟩

@@ -14,9 +14,10 @@ import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.PartitionTight.Wide
 import TopologyByExample.Forcing.Universe.Borel
-import all TopologyByExample.Forcing.BoundedQSet.Separate
-import all TopologyByExample.Forcing.JointProfiles.QSets
-import all TopologyByExample.Forcing.PartitionQSet.Realised
+import TopologyByExample.Forcing.BoundedQSet.Separate
+import TopologyByExample.Forcing.JointProfiles.QSets
+import TopologyByExample.Forcing.PartitionQSet.Realised
+import TopologyByExample.Forcing.BoundedQSet.Uniformity
 
 /-!
 # Uncountable `Q`-sets and `𝔡 = ℵ₁ < non(ℳ)` without Souslin trees

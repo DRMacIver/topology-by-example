@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.TreePoset.Iterand
 import TopologyByExample.Forcing.TreePoset.Generic
 import TopologyByExample.Forcing.TreePoset.Properness
 import TopologyByExample.Forcing.Boolean.Inclusion
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # The tree poset as an iterand
@@ -47,12 +48,12 @@ variable {M : CTM.{u}} {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier) (ho : ZFSet.IsO
 theorem supplies_treePoset :
     Supplies (iterSpec M hκ ho) fun N Q ↦ Q = orderPoset N.carrier (aleph1In M.carrier) := by
   intro β _ P ho Q h₁ h₂ h₃ K hK
-  refine ForcingPoset.eq_of_data ?_ ?_ ?_
+  refine ForcingPoset.ext_fields ?_ ?_ ?_
   · exact (Q.eval_P hK).trans (h₁ ▸ val_stageQP M P ho hK)
   · exact (Q.eval_le hK).trans (h₂ ▸ val_stageQle M P ho hK)
   · exact (Q.eval_one hK).trans (h₃ ▸ val_stageOne (ho ▸ hK.one_mem))
 
-private theorem orderPoset_eq {V : Set ZFSet.{u}} [TransitiveModel V] {w : ZFSet.{u}}
+theorem orderPoset_eq {V : Set ZFSet.{u}} [TransitiveModel V] {w : ZFSet.{u}}
     (hw : w ≠ aleph1In V) : (orderPoset V w).P = {ZFSet.pair ∅ ∅} := by
   ext x
   rw [ZFSet.mem_singleton]

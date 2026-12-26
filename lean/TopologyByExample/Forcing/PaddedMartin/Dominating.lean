@@ -10,7 +10,7 @@ import TopologyByExample.Forcing.LongMixedTower.WideQSet
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer029
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.CompactnessFails.Levels
+import TopologyByExample.Forcing.CompactnessFails.Levels
 
 /-!
 # A small dominating family from cofinally many Hechler stages
@@ -33,7 +33,7 @@ open TransitiveModel
 variable {M : CTM.{u}} {I : Frame M.carrier} {book : ZFSet.{u}} {hb : book ∈ M.carrier}
   {hbf : ZFSet.IsFunc I.L I.names book} {G : Set ZFSet.{u}}
 
-private theorem dominates_level (hlim : IsLimitOrdinal I.L)
+theorem dominates_level (hlim : IsLimitOrdinal I.L)
     (hG : IsGeneric (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)) G)
     {β} {hβ : β ∈ I.L} (h : I.IsHechlerStage hb hbf hβ) :
     ∃ g ∈ omegaFunsIn (M.extend _ hG).carrier, ∀ f ∈ I.level G β,

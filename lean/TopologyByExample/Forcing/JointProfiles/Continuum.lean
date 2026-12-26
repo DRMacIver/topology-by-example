@@ -21,7 +21,7 @@ import TopologyByExample.Forcing.JointProfiles.FiniteSupport
 import TopologyByExample.Forcing.JointProfiles.NoPartition
 import TopologyByExample.Forcing.JointProfiles.RandomCohen
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 
 /-!
 # The profiles together with the value of the continuum

@@ -13,7 +13,10 @@ public import TopologyByExample.Forcing.FilterLaver.Book
 public import TopologyByExample.Forcing.FilterLaver.Internal
 import TopologyByExample.Forcing.FilterLaver.Filled
 import TopologyByExample.Forcing.FilterLaver.Step
-import all TopologyByExample.Forcing.TowerQSet.Model
+import TopologyByExample.Forcing.TowerQSet.Model
+import TopologyByExample.Forcing.HechlerQSet.Slim
+import TopologyByExample.Forcing.HechlerSouslin.Model
+import TopologyByExample.Forcing.TowerQSet.Splitting
 
 /-!
 # Filled sequential families with a small tower number and a `Q`-set

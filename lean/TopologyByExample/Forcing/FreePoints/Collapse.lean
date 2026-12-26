@@ -14,7 +14,7 @@ import TopologyByExample.Forcing.Layer018
 import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.MillerModels.CollapseReflection
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
 # Point families after a collapse

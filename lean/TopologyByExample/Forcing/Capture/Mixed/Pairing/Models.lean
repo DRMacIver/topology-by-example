@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Basic.Cofinality
 public import TopologyByExample.Forcing.TreePoset.Iso
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.Boolean.Elementary.SkolemHull
 
 /-!

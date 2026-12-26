@@ -11,8 +11,9 @@ public import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.CoherentTree.Skeleton
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.CoherentTree.Skeleton
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.CoherentTree.Branches
 
 /-!
 # Posets with a ccc square add no uncountable chains to Souslin trees

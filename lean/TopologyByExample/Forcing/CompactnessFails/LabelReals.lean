@@ -9,8 +9,8 @@ public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.CompactnessFails.LabelBook
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.LongMixedTower.WideQSet
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.RandomTreeIteration.Reals
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.RandomTreeIteration.Reals
 
 /-!
 # Large invariants of category in the iteration with labels

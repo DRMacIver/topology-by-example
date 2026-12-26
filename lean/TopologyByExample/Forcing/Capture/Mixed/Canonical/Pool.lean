@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Name
 
 /-!
@@ -90,12 +89,12 @@ theorem full {P : ForcingPoset M.carrier} (ha : Name P a) (ht : Name P t)
   constructor
   · intro hz
     obtain ⟨b, q, hq, hv, rfl⟩ := mem_val.mp hz
-    obtain ⟨hb', -, hf'⟩ := Filling.pair_mem_pairSep.mp hq
+    obtain ⟨hb', -, hf'⟩ := pair_mem_pairSep.mp hq
     exact (truth_mem hg (trans hb hb') hx (name_base ha.isName hb') hn).mpr ⟨_, hv, hf'⟩
   intro hz
   obtain ⟨b, hb', rfl⟩ := base_covers hm hz
   obtain ⟨q, hq, hv⟩ := (truth_mem hg (trans hb hb') hx (name_base ha.isName hb') hn).mp hz
-  exact mem_val.mpr ⟨b, q, Filling.pair_mem_pairSep.mpr ⟨hb', hg.subset hq, hv⟩, hq, rfl⟩
+  exact mem_val.mpr ⟨b, q, pair_mem_pairSep.mpr ⟨hb', hg.subset hq, hv⟩, hq, rfl⟩
 
 /-- A uniform membership test for a reservoir. -/
 theorem pool_test : Uniform.{u} fun V _ ρ ↦

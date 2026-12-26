@@ -11,7 +11,7 @@ import TopologyByExample.Forcing.UniverseSpectrum.Rows.Tagged
 import TopologyByExample.Forcing.BoundedQSet.Uniformity
 import TopologyByExample.Forcing.PartitionQSet.Codes
 import TopologyByExample.Forcing.PartitionQSet.Partition
-import all TopologyByExample.Forcing.PartitionQSet.Realised
+import TopologyByExample.Forcing.PartitionQSet.Realised
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.PartitionTight.Wide
 import TopologyByExample.Forcing.BoundedQSet.Realised

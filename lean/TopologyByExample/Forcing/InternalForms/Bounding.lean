@@ -9,8 +9,8 @@ public import TopologyByExample.Forcing.Layer009
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Theorems.SparseTwin009
 import TopologyByExample.Axioms.Independence.CardinalCharacteristics
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # The equation `𝔟 = 𝔠` in a transitive model
@@ -61,7 +61,7 @@ private def Statement : Body.{0} := fun M w _ P W _ _ ↦
 
 private theorem statement_def : Expressible Statement :=
   .all (((subset 0 3).and (ball 3 (bex 1 (le_def 8 0 1).not))).toPureFormula.imp
-    (hasInjection_def 4 0))
+    (PureFormula.hasInjectionIn 4 0))
 
 /-- A closed sentence expressing `𝔟 = 𝔠` in every transitive model. -/
 theorem BoundingNumberEqContinuumIn.exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧

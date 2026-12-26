@@ -11,7 +11,8 @@ public import TopologyByExample.Forcing.MillerModels.UltraPredictor
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 import TopologyByExample.Forcing.MillerModels.CodeUltra
 import TopologyByExample.Forcing.MillerModels.MillerUltraPredictor
-import all TopologyByExample.Forcing.MillerModels.QSetGrouping
+import TopologyByExample.Forcing.MillerModels.QSetGrouping
+import TopologyByExample.Forcing.PartitionQSet.Trees
 
 /-!
 # Miller's principles with an uncountable `Q`-set and small nonmeagre sets
@@ -39,11 +40,11 @@ open CreatureQSet hiding Avoiding
 
 variable {M : CTM.{u}} {b k : ZFSet.{u}}
 
-private theorem supplies_miller_predictor : Supplies (millerIterSpec M) fun N Q ↦
+theorem supplies_miller_predictor : Supplies (millerIterSpec M) fun N Q ↦
     AddsGrouping N Q ∧ AddsUltraPredictor N Q :=
   supplies_miller.mono fun N _ h ↦ h ▸ ⟨addsGrouping_miller N, addsUltraPredictor_miller N⟩
 
-private theorem supplies_miller_pPoints : Supplies (millerIterSpec M) fun N Q ↦
+theorem supplies_miller_pPoints : Supplies (millerIterSpec M) fun N Q ↦
     PreservesPPoints N Q ∧ HasUltraLaverProperty N Q :=
   supplies_miller.mono fun _ _ h ↦ h ▸ ⟨fun _ hu _ hH ↦ PPointLimit.generates_of_decisions hu
     (fun _ _ h _ ht ↦ MillerPPoint.decisions hu h ht) hH,
@@ -54,7 +55,7 @@ private theorem _root_.TopologyByExample.Forcing.RowHitting.TotallyProper.pPoint
     PreservesPPoints N Q ∧ HasUltraLaverProperty N Q :=
   ⟨h.preservesPPoints, (hasLaverProperty_of_totallyProper h).hasUltraLaverProperty⟩
 
-private theorem supplies_tree_pPoints (hk : k ∈ M.carrier) (hb : b ∈ M.carrier) :
+theorem supplies_tree_pPoints (hk : k ∈ M.carrier) (hb : b ∈ M.carrier) :
     Supplies (treeSpec M hk hb) fun N Q ↦ PreservesPPoints N Q ∧ HasUltraLaverProperty N Q :=
   (treeData M hk).supplies_spec hb fun N hN c g hc hg ↦ by
     refine RowHitting.TotallyProper.pPoints ?_
@@ -68,7 +69,7 @@ private theorem supplies_tree_pPoints (hk : k ∈ M.carrier) (hb : b ∈ M.carri
       exact totallyProper_of_subsingleton fun p hp q hq ↦
         (ZFSet.mem_singleton.mp hp).trans (ZFSet.mem_singleton.mp hq).symm
 
-private theorem atStages_coding {D : RandomGuess.CodingGround M} (hb : b ∈ M.carrier)
+theorem atStages_coding {D : RandomGuess.CodingGround M} (hb : b ∈ M.carrier)
     {T : CSIterSpec M (aleph2In M.carrier)} (hT : Supplies T fun N Q ↦
       PreservesPPoints N Q ∧ HasUltraLaverProperty N Q) : AtStages (D.spec hb T) fun N Q ↦
         PreservesPPoints N Q ∧ HasUltraLaverProperty N Q := by

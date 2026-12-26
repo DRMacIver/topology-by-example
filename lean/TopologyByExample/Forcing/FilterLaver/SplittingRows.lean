@@ -8,7 +8,9 @@ module
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.FilterLaver.SplittingModel
-import all TopologyByExample.Forcing.JointProfiles.Continuum
+import TopologyByExample.Forcing.JointProfiles.Continuum
+import TopologyByExample.Forcing.JointProfiles.Values
+import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # Filled sequential families with a `Q`-set and `𝔰 = ℵ₁ < 𝔟`

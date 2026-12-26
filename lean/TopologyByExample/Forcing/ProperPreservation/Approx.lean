@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.PartitionForcing.Approx
 import TopologyByExample.Forcing.PPoint.LimitDense
 import TopologyByExample.Forcing.PPoint.LimitPairs
 import TopologyByExample.Forcing.Iteration.Splice
-import all TopologyByExample.Forcing.PartitionForcing.Approx
 
 /-!
 # Named approximations to a function at a stage of an iteration

@@ -26,6 +26,7 @@ universe u
 namespace TopologyByExample.Forcing.CapturePatterns
 
 open TransitiveModel
+open LaverHitting (definable2_positive)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {P : ForcingPoset V}
 variable {M : CTM.{u}} {G : Set ZFSet.{u}}
@@ -93,7 +94,7 @@ theorem countable_code {P : ForcingPoset M.carrier} (hc : HasCCC M.carrier P)
   let F (p n y : ZFSet.{u}) := ForcesMem P p (check P.one (ZFSet.pair n y)) τ
   have hF : Definable3 M.carrier F := by
     unfold F
-    zfdef [forces_check_def P hτ]
+    zfdef [definable2_positive P hτ]
   have hr {n y} (h₁ : n ∈ ZFSet.omega) (h₂ : y ∈ A) :
       ZFSet.pair n y ∈ val G τ ↔ ∃ p ∈ G, F p n y := by
     have h := truth_mem hG (check_mem P.one_mem (pair_mem (trans omega_mem h₁) (trans hA h₂)))
@@ -128,7 +129,7 @@ theorem countable_code {P : ForcingPoset M.carrier} (hc : HasCCC M.carrier P)
     · rintro x hx x' _ r _ ⟨p, hp, n, hn, y, hy, rfl, rfl, h⟩
         ⟨p', _, n', _, z, hz, rfl, hr, h'⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hr
-      have hl := (Filling.pair_mem_pairSep.mp hx).2.2.1
+      have hl := (pair_mem_pairSep.mp hx).2.2.1
       exact congrArg (ZFSet.pair p) (hgood p (hs hp) hl n hn y hy z hz h h')
   · constructor
     · intro hy'
@@ -139,9 +140,9 @@ theorem countable_code {P : ForcingPoset M.carrier} (hc : HasCCC M.carrier P)
       obtain ⟨r, hrC, hrG, hl, z, hz, hrz⟩ := hall n hn
         ⟨q, hq, hq₀, y, hy, ForcesMem.mono h hqp⟩
       have he := (isFunction_of_isFunc hf).2 n z y ((hr hn hz).mpr ⟨r, hrG, hrz⟩) hny
-      exact ⟨r, hrG, Filling.pair_mem_pairSep.mpr ⟨hrC, hy, hl, n, hn, he ▸ hrz⟩⟩
+      exact ⟨r, hrG, pair_mem_pairSep.mpr ⟨hrC, hy, hl, n, hn, he ▸ hrz⟩⟩
     · rintro ⟨p, hp, h⟩
-      obtain ⟨-, -, -, n, hn, h⟩ := Filling.pair_mem_pairSep.mp h
+      obtain ⟨-, -, -, n, hn, h⟩ := pair_mem_pairSep.mp h
       exact mem_ran.mpr ⟨n, (hr hn hy).mpr ⟨p, hp, h⟩⟩
 
 end TopologyByExample.Forcing.CapturePatterns

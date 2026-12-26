@@ -16,7 +16,6 @@ public import TopologyByExample.Forcing.ProperModels.NarrowPoset
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 public import TopologyByExample.Forcing.FarRelationRows.Joint
 import TopologyByExample.Forcing.BoundedQSet.Iterate
-import all TopologyByExample.Forcing.ProperModels.LimitStages
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Bridge.BorelIn
 import TopologyByExample.Forcing.Examples.CichonCohen

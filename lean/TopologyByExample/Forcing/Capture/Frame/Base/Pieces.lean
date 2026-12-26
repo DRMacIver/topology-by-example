@@ -55,7 +55,7 @@ theorem Alphabet.pieces (h : Alphabet M Y H) :
     fun _ _ _ _ he ↦ ZFSet.ext (Set.ext_iff.mp he)
   have hs : (fun t : ZFSet.{u} ↦ {x | x ∈ t}) '' slice (Trace.pieces M Y H) n ⊆ 𝒫 slice H n := by
     rintro _ ⟨y, hy, rfl⟩
-    exact Set.mem_powerset fun x hx ↦ (Filling.pair_mem_pairSep.mp hy).2.2 x hx
+    exact Set.mem_powerset fun x hx ↦ (pair_mem_pairSep.mp hy).2.2 x hx
   rw [← hi.encard_image]
   refine (Set.encard_le_encard hs).trans ?_
   have hn := h.finite n
@@ -119,7 +119,7 @@ theorem pieces (h : Algebra S B) (ht : Table S B H G) (ha : Alphabet M Y H) :
     trace_def h [ht.test]
   · intro z hz i hi t ht' hr
     obtain rfl := (records_iff h.toDomain ht').mp hr
-    exact Filling.pair_mem_pairSep.mpr ⟨hi, ht.part_mem ha hz hi, fun x hx ↦
+    exact pair_mem_pairSep.mpr ⟨hi, ht.part_mem ha hz hi, fun x hx ↦
       ht.allowed z hz i hi x (ZFSet.mem_sep.mp hx).1 (ZFSet.mem_sep.mp hx).2⟩
   · intro z hz i hi
     have hs := (ht.small ha hz hi).mem h.toDomain

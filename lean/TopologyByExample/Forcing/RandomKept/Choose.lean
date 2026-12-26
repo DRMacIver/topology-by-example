@@ -6,15 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomKept.Reading
-import all TopologyByExample.Forcing.RandomKept.Reading
 public import TopologyByExample.Forcing.RandomKept.Front
 public import TopologyByExample.Forcing.PartitionTight.Closure
-import all TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.PartitionForcing.Different.Poset
 import TopologyByExample.Forcing.MeasuredQSet.Codes
 import TopologyByExample.Forcing.RandomGuess.Submodel
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Sequences of trees in an elementary submodel
@@ -124,7 +122,7 @@ theorem nodes (ht : t ∈ finSeqs ZFSet.omega) : t ∈ N :=
 
 /-- The statement that the tree `X` satisfies the conclusion of `exists_fronted`, as a bounded
 formula. -/
-private def FrontB (P l F X : ZFSet.{u}) : Prop := ∀ R ∈ P, ZFSet.pair R X ∈ l → ∃ t ∈ X,
+def FrontB (P l F X : ZFSet.{u}) : Prop := ∀ R ∈ P, ZFSet.pair R X ∈ l → ∃ t ∈ X,
   ∃ d ∈ F, ∃ Y ∈ P, ((∀ u ∈ Y, u ∈ X ∧ ((∀ a ∈ u, a ∈ t) ∨ ∀ a ∈ t, a ∈ u)) ∧
     ∀ u ∈ X, ((∀ a ∈ u, a ∈ t) ∨ ∀ a ∈ t, a ∈ u) → u ∈ Y) ∧ ZFSet.pair Y d ∈ l ∧
       ∃ R' ∈ P, ZFSet.pair R' R ∈ l ∧ ZFSet.pair R' Y ∈ l

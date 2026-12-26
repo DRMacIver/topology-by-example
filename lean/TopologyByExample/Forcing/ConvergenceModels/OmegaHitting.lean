@@ -68,18 +68,18 @@ theorem omegaHittingIn_iff_catchesRows :
       · obtain ⟨n, hn, m, hm, hnm⟩ := hc
         obtain ⟨i, hi, hmi, hni⟩ := hs n hn _ (omega_union hj hm)
         refine ⟨i, hi, mem_tailRows.mpr ⟨hj, hi, mem_of_subset_of_mem hj hi
-          (fun _ h ↦ ZFSet.mem_union.mpr (.inl h)) hmi⟩, Filling.pair_mem_pairSep.mpr
+          (fun _ h ↦ ZFSet.mem_union.mpr (.inl h)) hmi⟩, pair_mem_pairSep.mpr
           ⟨hk, hi, fun n' hn' m' hm' h' ↦ ?_⟩⟩
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (hpi.2 _ (ZFSet.pair_mem_prod.mpr ⟨hn, hm⟩) _
           (ZFSet.pair_mem_prod.mpr ⟨hn', hm'⟩) k hk hnm h')
         exact ⟨mem_of_subset_of_mem hm hi (fun _ h ↦ ZFSet.mem_union.mpr (.inr h)) hmi, hni⟩
       · exact ⟨_, ZFSet.omega_succ hj, mem_tailRows.mpr ⟨hj, ZFSet.omega_succ hj,
-          ZFSet.mem_insert _ _⟩, Filling.pair_mem_pairSep.mpr ⟨hk, ZFSet.omega_succ hj,
+          ZFSet.mem_insert _ _⟩, pair_mem_pairSep.mpr ⟨hk, ZFSet.omega_succ hj,
           fun n hn m hm h' ↦ (hc ⟨n, hn, m, hm, h'⟩).elim⟩⟩
     refine ⟨B, hB, fun n hn m hm ↦ ?_⟩
     obtain ⟨k, hk, -⟩ := hpi.1.2 _ (ZFSet.pair_mem_prod.mpr ⟨hn, hm⟩)
     obtain ⟨i, hi, hki, hiB⟩ := hit k (ZFSet.pair_mem_prod.mp (hpi.1.1 hk)).2
-    obtain ⟨hmi, hni⟩ := (Filling.pair_mem_pairSep.mp hki).2.2 n hn m hm hk
+    obtain ⟨hmi, hni⟩ := (pair_mem_pairSep.mp hki).2.2 n hn m hm hk
     exact ⟨i, hi, hmi, hni, hiB⟩
 
 end Rows

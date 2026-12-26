@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.PartitionForcing.Different.Poset
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.TreePoset.Params
-import all TopologyByExample.Forcing.PartitionForcing.Different.Poset
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # One step of the iteration for wide trees

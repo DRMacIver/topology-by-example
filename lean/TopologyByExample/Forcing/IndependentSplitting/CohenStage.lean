@@ -10,7 +10,7 @@ import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.QSetIteration.NoNew
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!

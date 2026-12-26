@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.EscapeTruth
 public import Mathlib.Data.Set.Finite.Powerset
-import all TopologyByExample.Forcing.CoherentTree.Branches
-import all TopologyByExample.Forcing.Layer012
-import all TopologyByExample.Forcing.SouslinPair.Coherent
+import TopologyByExample.Forcing.CoherentTree.Branches
+import TopologyByExample.Forcing.Layer012
+import TopologyByExample.Forcing.SouslinPair.Coherent
 
 /-!
 # Finitely many prefixes suffice for compatibility
@@ -27,7 +27,6 @@ Deklan Webster.
 namespace TopologyByExample.Forcing.Incidence
 
 open TransitiveModel PureDelta0
-
 
 open CoherentTree SouslinPair
 

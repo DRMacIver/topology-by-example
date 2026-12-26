@@ -11,8 +11,8 @@ import TopologyByExample.Forcing.HechlerIteration.Ground
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.OstaszewskiModels.Width
 import TopologyByExample.Forcing.SouslinFree.Catch
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.HechlerIteration.Poset
 
 /-!
 # Relations which keep a dense system of neighbourhoods

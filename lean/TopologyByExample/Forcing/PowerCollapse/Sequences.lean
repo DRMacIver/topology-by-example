@@ -44,7 +44,7 @@ theorem pair_apply {a b f x : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (hx : x ∈ a
   pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hx)
 
 /-- The graph of a function has at most as many elements as its domain. -/
-private theorem graph_le {N : Set ZFSet.{u}} [TransitiveModel N] {a b f : ZFSet.{u}} (ha : a ∈ N)
+theorem graph_le {N : Set ZFSet.{u}} [TransitiveModel N] {a b f : ZFSet.{u}} (ha : a ∈ N)
     (hf : f ∈ N) (hfb : ZFSet.IsFunc a b f) : HasInjectionIn N f a := by
   have hP : Definable2 N (fun x p ↦ ∃ y ∈ ran f, p = ZFSet.pair x y) :=
     (DefinablePred.bex_const trans (ran_mem hf) (PureDelta0.isPair 1 0 2).toDefinablePred).of_iff
@@ -104,7 +104,7 @@ theorem small_of_countable {N : Set ZFSet.{u}} [TransitiveModel N] {a : ZFSet.{u
   hasInjectionIn_trans ha omega_mem aleph1In_mem hc
     (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In)
 
-private theorem omega_small {N : Set ZFSet.{u}} [TransitiveModel N] :
+theorem hasInjectionIn_omega_aleph1In {N : Set ZFSet.{u}} [TransitiveModel N] :
     HasInjectionIn N ZFSet.omega.{u} (aleph1In N) :=
   hasInjectionIn_of_subset omega_mem omega_subset_aleph1In
 
@@ -198,7 +198,7 @@ theorem powersetIn_eq (ha : a ∈ M) (hs : HasInjectionIn N a (aleph1In N)) :
   exact hasInjectionIn_trans hx (h.subset ha) aleph1In_mem (hasInjectionIn_of_subset hx hxa) hs
 
 /-- The two models have the same functions from a countable set to a given set. -/
-private theorem funsIn_eq (ha : a ∈ M) (hs : HasInjectionIn N a (aleph1In N)) (hZ : Z ∈ M) :
+theorem funsIn_eq (ha : a ∈ M) (hs : HasInjectionIn N a (aleph1In N)) (hZ : Z ∈ M) :
     funsIn N a Z = funsIn M a Z := by
   ext x
   rw [mem_funsIn (h.subset ha) (h.subset hZ), mem_funsIn ha hZ]
@@ -206,7 +206,7 @@ private theorem funsIn_eq (ha : a ∈ M) (hs : HasInjectionIn N a (aleph1In N)) 
 
 /-- The two models have the same subsets of `ω`. -/
 theorem powersetIn_omega_eq : powersetIn N ZFSet.omega = powersetIn M ZFSet.omega :=
-  h.powersetIn_eq omega_mem omega_small
+  h.powersetIn_eq omega_mem hasInjectionIn_omega_aleph1In
 
 /-- The two models have the same subsets of `ω₁`. -/
 theorem powersetIn_aleph1In_eq :
@@ -219,17 +219,17 @@ theorem powersetIn_aleph1In_eq :
 theorem omegaFunsIn_eq : omegaFunsIn N = omegaFunsIn M := by
   ext x
   rw [mem_omegaFunsIn, mem_omegaFunsIn]
-  exact ⟨fun ⟨hx, hf⟩ ↦ ⟨h.func_mem omega_mem omega_small omega_mem hx hf, hf⟩,
+  exact ⟨fun ⟨hx, hf⟩ ↦ ⟨h.func_mem omega_mem hasInjectionIn_omega_aleph1In omega_mem hx hf, hf⟩,
     fun ⟨hx, hf⟩ ↦ ⟨h.subset hx, hf⟩⟩
 
 /-- The two models have the same points of Cantor space. -/
 theorem cantorRealsIn_eq : cantorRealsIn N = cantorRealsIn M :=
-  h.funsIn_eq omega_mem omega_small (trans omega_mem (zfNat_mem_omega 2))
+  h.funsIn_eq omega_mem hasInjectionIn_omega_aleph1In (trans omega_mem (zfNat_mem_omega 2))
 
 private theorem powersetIn_binSeqs_eq : powersetIn N rndBinSeqs = powersetIn M rndBinSeqs :=
   h.powersetIn_eq rndBinSeqs_mem (small_of_countable rndBinSeqs_mem isCountableIn_rndBinSeqs)
 
-private theorem small_up (hs : HasInjectionIn M a (aleph1In M)) :
+theorem small_up (hs : HasInjectionIn M a (aleph1In M)) :
     HasInjectionIn N a (aleph1In N) :=
   h.aleph1In_eq ▸ h.up hs
 

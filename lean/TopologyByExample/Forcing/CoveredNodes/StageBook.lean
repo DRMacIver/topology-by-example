@@ -8,7 +8,8 @@ module
 public import TopologyByExample.Forcing.HereditaryRows.ListedBook
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Crosswalk.AssertDecl
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.TreeIteration.FusionAssembly
 
 /-!
 # Listed iterations whose stages have a given property
@@ -29,14 +30,9 @@ universe u
 namespace TopologyByExample.Forcing.Book
 
 open TransitiveModel
+open TreeIterFusion (restrict_twice)
 
 variable {M : CTM.{u}}
-
-private theorem restrict_restrict' {p β γ : ZFSet.{u}} (hs : β ⊆ γ) :
-    restrict (restrict p γ) β = restrict p β := by
-  ext z
-  simp only [mem_restrict]
-  exact ⟨fun ⟨⟨h, _⟩, h'⟩ ↦ ⟨h, h'⟩, fun ⟨h, β, hβ, ξ, he⟩ ↦ ⟨⟨h, β, hs hβ, ξ, he⟩, β, hβ, ξ, he⟩⟩
 
 /-- The order of a stage depends only on the values of the bookkeeping function below the stage. -/
 theorem fsIterLe_congr {B B' : Book M} {α : ZFSet.{u}} (hα : B.Index α)
@@ -101,7 +97,7 @@ theorem exists_update (B : Book M) {α F : ZFSet.{u}} (hα : α ∈ aleph2In M.c
   · exact apply_eq_of_mem hfi ((hf _ _).mpr (.inr ⟨⟨hα, ZFSet.mem_irrefl α⟩, rfl⟩))
 
 /-- The order of a successor stage in terms of the stage before. -/
-private theorem pair_mem_succ_iff (B : Book M) {α p q : ZFSet.{u}}
+theorem pair_mem_succ_iff (B : Book M) {α p q : ZFSet.{u}}
     (hα : α ∈ aleph2In M.carrier) :
     ZFSet.pair p q ∈ fsIterLe M.carrier B.f (insert α α) ↔
       p ∈ fsDomain M.carrier (insert α α) ∧ q ∈ fsDomain M.carrier (insert α α) ∧ dom q ⊆ dom p ∧
@@ -121,7 +117,7 @@ private theorem pair_mem_succ_iff (B : Book M) {α p q : ZFSet.{u}}
   have hr {β} (hβ : β ∈ α) (hβq : β ∈ dom q) :
       restrict (restrict p α) β = restrict p β ∧ apply (restrict p α) β = apply p β ∧
         apply (restrict q α) β = apply q β :=
-    ⟨restrict_restrict' (B.subset_of_mem hi' hβ), apply_restrict hpf (hd hβq) hβ,
+    ⟨restrict_twice (B.subset_of_mem hi' hβ), apply_restrict hpf (hd hβq) hβ,
       apply_restrict hqf hβq hβ⟩
   constructor
   · intro h
@@ -141,7 +137,7 @@ private theorem pair_mem_succ_iff (B : Book M) {α p q : ZFSet.{u}}
       have h := h β (by rw [dom_restrict, ZFSet.mem_inter]; exact ⟨hβ, hβα⟩)
       rwa [h1, h2, h3] at h
 
-private theorem exists_good (M : CTM.{u}) : ∃ R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop,
+theorem exists_good (M : CTM.{u}) : ∃ R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop,
     Definable3 M.carrier R ∧ ∀ α ∈ aleph2In M.carrier, ∀ l, ∀ F ∈ fsNicePreorders M.carrier,
       R α l F ↔ FSStageGood M.carrier α l F := by
   let f : ℕ → ℕ | 0 => 4 | 1 => 5 | 2 => 6 | 3 => 3 | 4 => 2 | 5 => 1 | _ => 0
@@ -152,7 +148,7 @@ private theorem exists_good (M : CTM.{u}) : ∃ R : ZFSet.{u} → ZFSet.{u} → 
     (trans aleph2In_mem hα) (isOrdinal_aleph2In.isTransitive _ hα) hF).symm⟩
 
 /-- A definable property of the next stage is a definable property of the stage and the name. -/
-private theorem exists_definable_next {Inv : ZFSet.{u} → ZFSet.{u} → Prop}
+theorem exists_definable_next {Inv : ZFSet.{u} → ZFSet.{u} → Prop}
     (hInv : Definable2 M.carrier Inv) : ∃ I : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop,
       Definable3 M.carrier I ∧ ∀ (B : Book M), ∀ α ∈ aleph2In M.carrier,
         (I α (fsIterLe M.carrier B.f α) (apply B.f α) ↔

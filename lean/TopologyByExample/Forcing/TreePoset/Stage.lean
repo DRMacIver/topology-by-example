@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.TreePoset.Definable
 public import TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Miller.Stage
-import all TopologyByExample.Forcing.QSetIteration.Truth
+import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!
 # The tree poset as an iterand
@@ -141,7 +141,7 @@ private theorem definable3_value {F : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}}
     (DefinablePred.eq_value_of_mem (fun ha hb ↦ hm _ ha _ hb) h).of_iff fun _ _ ↦ Iff.rfl
   exact (h'.reindex (fun | 0 => 1 | 1 => 2 | _ => 0)).of_iff fun _ _ ↦ Iff.rfl
 
-private theorem defTerm_powN {s t : (ℕ → ZFSet.{u}) → ZFSet.{u}} (hs : DefTerm M s)
+theorem defTerm_powN {s t : (ℕ → ZFSet.{u}) → ZFSet.{u}} (hs : DefTerm M s)
     (ht : DefTerm M t) : DefTerm M (fun ρ ↦ powN M (s ρ) (t ρ)) := by
   refine .app2 (F := powN M) (definable3_value (fun a ha b hb ↦ powN_mem ha hb) ?_)
     (fun a ha b hb ↦ powN_mem ha hb) hs ht
@@ -152,7 +152,7 @@ private theorem defTerm_powN {s t : (ℕ → ZFSet.{u}) → ZFSet.{u}} (hs : Def
   exact ⟨fun h ↦ ⟨hρ 0, fun z hz ↦ ZFSet.mem_prod.mpr (h z hz)⟩,
     fun h z hz ↦ ZFSet.mem_prod.mp (h.2 hz)⟩
 
-private theorem defTerm_pairN {s t : (ℕ → ZFSet.{u}) → ZFSet.{u}} (hs : DefTerm M s)
+theorem defTerm_pairN {s t : (ℕ → ZFSet.{u}) → ZFSet.{u}} (hs : DefTerm M s)
     (ht : DefTerm M t) : DefTerm M (fun ρ ↦ pairN (s ρ) (t ρ)) := by
   refine .app2 (F := pairN) (definable3_value (fun a ha b hb ↦ pairN_mem ha hb) ?_)
     (fun a ha b hb ↦ pairN_mem ha hb) hs ht

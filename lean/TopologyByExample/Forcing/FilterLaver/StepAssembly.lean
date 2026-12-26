@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.FilterLaver.StepSpec
 public import TopologyByExample.Forcing.CreatureTower.Assembly
-import all TopologyByExample.Forcing.CreatureTower.Assembly
 public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.CreatureTower.Book
 public import TopologyByExample.Forcing.CreatureTower.Bounds
@@ -17,8 +16,9 @@ import TopologyByExample.Forcing.CreatureTower.Laver
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperPreservation.Decided
 import TopologyByExample.Forcing.ProperPreservation.Model
-import all TopologyByExample.Forcing.BoundedQSet.Tasks
-import all TopologyByExample.Forcing.CreatureQSet.Params
+import TopologyByExample.Forcing.BoundedQSet.Tasks
+import TopologyByExample.Forcing.CreatureQSet.Params
+import TopologyByExample.Forcing.CreatureQSet.Primitive
 
 /-!
 # The last model of an iteration with different steps of the tower

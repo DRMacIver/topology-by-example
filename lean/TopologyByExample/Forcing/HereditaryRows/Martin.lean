@@ -14,8 +14,8 @@ import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionPromise.Fusion
-import all TopologyByExample.Forcing.CoherentTree.Antichains
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.CoherentTree.Antichains
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.CoherentTree.Specialise
 
 /-!

@@ -11,8 +11,13 @@ public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
 import TopologyByExample.Forcing.HitSystems.Creature
 import TopologyByExample.Forcing.OstaszewskiFull.Steps
 import TopologyByExample.Forcing.OstaszewskiFull.SilverRows
-import all TopologyByExample.Forcing.CreatureModel.Instance
-import all TopologyByExample.Forcing.JointProfiles.CreatureQSets
+import TopologyByExample.Forcing.CreatureModel.MillerSouslin
+import TopologyByExample.Forcing.CreatureModel.Model
+import TopologyByExample.Forcing.CreatureTower.Facts
+import TopologyByExample.Forcing.FSRandom.Bounding
+import TopologyByExample.Forcing.ProperModels.TreeReals
+import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.Universe.Partition
 
 /-!
 # Uncountable `Q`-sets with large dominating number and countably compact dense systems

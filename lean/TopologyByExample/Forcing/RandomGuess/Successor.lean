@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.LastValue
 public import TopologyByExample.Forcing.RandomGuess.Limit
-import all TopologyByExample.Forcing.PartitionTight.Tail
-import all TopologyByExample.Forcing.LaverHitting.Successor
+import TopologyByExample.Forcing.PartitionTight.Tail
+import TopologyByExample.Forcing.LaverHitting.Successor
 import TopologyByExample.Forcing.PPoint.LimitOrder
 
 /-!

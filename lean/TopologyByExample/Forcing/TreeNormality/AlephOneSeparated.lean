@@ -9,7 +9,7 @@ public import Mathlib.Topology.Sequences
 public import TopologyByExample.Forcing.TreeNormality.Unpredictable
 import Mathlib.Topology.DiscreteSubset
 import Mathlib.Topology.UrysohnsLemma
-import all TopologyByExample.Forcing.CoherentNormality.Separation
+import TopologyByExample.Forcing.CoherentNormality.Separation
 
 /-!
 # Closed discrete sets of size `ℵ₁` under the unpredictability principle

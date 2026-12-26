@@ -42,6 +42,7 @@ universe u
 namespace TopologyByExample.SymmetricSystems
 
 open Forcing TransitiveModel IndependentSplitting
+open TopologyByExample.Forcing (isOrdinal_omega)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {A B C D E W X a b c x y α : ZFSet.{u}}
 

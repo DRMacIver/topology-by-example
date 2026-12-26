@@ -5,18 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.OstaszewskiFull.Basic
 public import TopologyByExample.Forcing.PnRows.SetNames
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.OstaszewskiFull.Basic
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.SouslinPair.Coherent
-import all TopologyByExample.Forcing.HechlerIteration.Book
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.HechlerSouslin.Book
-import all TopologyByExample.Forcing.HechlerQSet.Book
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerIteration.Book
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.HechlerSouslin.Book
+import TopologyByExample.Forcing.HechlerQSet.Book
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # σ-centred orders on `ω₁` in the stages of an iteration
@@ -133,7 +133,7 @@ theorem isCentredOrder_prod {N : Set ZFSet.{u}} [TransitiveModel N] {O : ZFSet.{
           fun n _ F hF ↦ ⟨∅, h0, fun x hx ↦ ZFSet.pair_mem_prod.mpr ⟨h0, (hF x hx).1⟩⟩⟩
 
 /-- The first-order form of `Colours`. The set `Φ` contains the finite subsets of `O`. -/
-private def ColoursForm (O R E w Φ : ZFSet.{u}) : Prop :=
+@[expose] def ColoursForm (O R E w Φ : ZFSet.{u}) : Prop :=
   (∀ z ∈ E, ∃ a ∈ O, ∃ b ∈ O, z = ZFSet.pair a b) ∧ (∀ x ∈ O, ∃ n ∈ w, ZFSet.pair x n ∈ E) ∧
     ∀ n ∈ w, ∀ a ∈ Φ, (∀ x ∈ a, ZFSet.pair x n ∈ E) → ∃ z ∈ O, ∀ x ∈ a, ZFSet.pair z x ∈ R
 
@@ -163,13 +163,13 @@ private theorem coloursForm_iff {R E : ZFSet.{u}} :
     exact ⟨z, hz, fun x hx ↦ h x (haf.mem_toFinset.mpr hx)⟩
 
 /-- The first-order form of `IsCentredOrder`. -/
-private def OrderForm (T : Set ZFSet.{u}) (O R w Φ : ZFSet.{u}) : Prop :=
+@[expose] def OrderForm (T : Set ZFSet.{u}) (O R w Φ : ZFSet.{u}) : Prop :=
   ((∀ z ∈ R, ∃ a ∈ O, ∃ b ∈ O, z = ZFSet.pair a b) ∧ (∀ x ∈ O, ZFSet.pair x x ∈ R) ∧
     (∃ z ∈ O, (∀ y ∈ z, y ∉ z) ∧ ∀ x ∈ O, ZFSet.pair x z ∈ R) ∧
       ∀ x ∈ O, ∀ y ∈ O, ∀ z ∈ O, ZFSet.pair x y ∈ R → ZFSet.pair y z ∈ R → ZFSet.pair x z ∈ R) ∧
     ∃ E ∈ T, ColoursForm O R E w Φ
 
-private theorem orderForm_def (o r w f : ℕ) : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦
+theorem orderForm_def (o r w f : ℕ) : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦
     OrderForm T (ρ o) (ρ r) (ρ w) (ρ f) :=
   ((PureDelta0.ball r (.bex (o + 1) (.bex (o + 2) (.isPair 1 0 2)))).and
     ((PureDelta0.ball o (.pair_mem 0 0 (r + 1))).and
@@ -179,7 +179,7 @@ private theorem orderForm_def (o r w f : ℕ) : PureFormula fun T (ρ : ℕ → 
             ((PureDelta0.pair_mem 1 0 (r + 3)).imp (.pair_mem 2 0 (r + 3)))))))))).toPureFormula.and
     (PureFormula.ex (coloursForm_def (o + 1) (r + 1) 0 (w + 1) (f + 1)).toPureFormula)
 
-private theorem orderForm_iff {T : Set ZFSet.{u}} {R : ZFSet.{u}} :
+theorem orderForm_iff {T : Set ZFSet.{u}} {R : ZFSet.{u}} :
     OrderForm T (aleph1In M.carrier) R ZFSet.omega (finSets M.carrier) ↔
       IsCentredOrder T (aleph1In M.carrier) R := by
   have h0 : ∅ ∈ aleph1In M.carrier := omega_subset_aleph1In ZFSet.omega_zero
@@ -198,10 +198,10 @@ private theorem orderForm_iff {T : Set ZFSet.{u}} {R : ZFSet.{u}} :
         coloursForm_iff.mpr hc⟩
 
 /-- The parameter for the formulas. -/
-private noncomputable def params (M : CTM.{u}) (c : ZFSet.{u}) : ZFSet.{u} :=
+@[expose] noncomputable def params (M : CTM.{u}) (c : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.pair c (ZFSet.pair ZFSet.omega (finSets M.carrier))
 
-private theorem params_mem {c : ZFSet.{u}} (hc : c ∈ M.carrier) : params M c ∈ M.carrier :=
+theorem params_mem {c : ZFSet.{u}} (hc : c ∈ M.carrier) : params M c ∈ M.carrier :=
   pair_mem hc (pair_mem omega_mem finSets_mem)
 
 /-- **A name for the colouring.** If the relation used at a stage is σ-centred in all extensions,

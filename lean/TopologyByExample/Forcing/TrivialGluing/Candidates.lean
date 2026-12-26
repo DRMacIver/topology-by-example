@@ -103,7 +103,7 @@ theorem pair_en_def {N : Set ZFSet.{u}} [TransitiveModel N] {α : Type} [Coded �
     (((Delta0Pred.pair_mem_const trans nonempty hE (k + 1) 0).toDefinable).of_iff
       fun _ _ ↦ Iff.rfl)
 
-private theorem copy_def (hx : Ex ∈ W.carrier) (he : Ee ∈ W.carrier) (k : ℕ)
+theorem copy_def (hx : Ex ∈ W.carrier) (he : Ee ∈ W.carrier) (k : ℕ)
     (hi : Term W.carrier i) (hl : Term W.carrier l) (hn : Term W.carrier n) :
     DefinablePred W.carrier (fun ρ ↦ Copy Q Ex Ee (ρ k) (i ρ) (l ρ) (n ρ)) := by
   have h1 : DefinablePred W.carrier (fun ρ : ℕ → ZFSet.{u} ↦ Q.Le (ρ 0) (ρ (k + 1)) →
@@ -116,7 +116,7 @@ private theorem copy_def (hx : Ex ∈ W.carrier) (he : Ee ∈ W.carrier) (k : �
     (.or (.and (pair_en_def he k (.prodMk hi.snd hn)) (pair_en_def hx k hl))
       (.ball_const trans Q.P_mem h1))
 
-private theorem copies_def (hx : Ex ∈ W.carrier) (he : Ee ∈ W.carrier) (k : ℕ)
+theorem copies_def (hx : Ex ∈ W.carrier) (he : Ee ∈ W.carrier) (k : ℕ)
     (hi : Term W.carrier i) (hl : Term W.carrier l) (hn : Term W.carrier n) :
     DefinablePred W.carrier (fun ρ ↦ Copies Q Ex Ee (ρ k) (i ρ) (l ρ) (n ρ)) := by
   have h1 : DefinablePred W.carrier (fun ρ : ℕ → ZFSet.{u} ↦ Q.Le (ρ 0) (ρ 1) ∧

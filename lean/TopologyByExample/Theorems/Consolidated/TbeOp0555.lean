@@ -39,6 +39,7 @@ open Set Function
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp0555.FilterModel
 
 open Forcing
+open TopologyByExample.Forcing (isOrdinal_omega)
 
 /-- The set ω in the universe used for the forcing certificate. -/
 abbrev natDomain : ZFSet.{0} := ZFSet.omega
@@ -155,7 +156,6 @@ def poset (M : Set ZFSet.{0}) [TransitiveModel M] : ForcingPoset M where
 theorem le_iff {p q : ZFSet.{0}} : (poset M).Le p q ↔
     p ∈ conditions M ∧ q ∈ conditions M ∧ decode p ⊆* decode q := order_iff
 
-
 /-- A candidate above the index that meets the preceding finitely many tests. -/
 def hits (M : Set ZFSet.{0}) [TransitiveModel M] (s k m : ZFSet.{0}) : Prop :=
   k ∈ m ∧ ∀ j ∈ k, ∃ V ∈ conditions M, ZFSet.pair j V ∈ s ∧ m ∈ V
@@ -263,7 +263,6 @@ open Set Function
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp0555
 
 open Forcing
-
 
 /-- A coded ternary relation. -/
 def Trip (R a x y : ZFSet.{0}) : Prop :=
@@ -442,7 +441,6 @@ open Set Function
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp0555
 
 open Forcing
-
 
 open ZFFormula
 
@@ -814,7 +812,6 @@ open Set Function
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp0555
 
 open Forcing
-
 
 namespace Code
 

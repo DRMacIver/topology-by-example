@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.ProperIteration.Stages
 public import TopologyByExample.Forcing.TreeNormality.UnpredictableModel
 public import TopologyByExample.Forcing.Unpredictable.Crossing
-import all TopologyByExample.Forcing.TreeNormality.UnpredictableModel
 import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.MeasuredModel.EarlyNames
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -52,7 +51,7 @@ variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {T : ZFSet.{u}}
   {G : Set ZFSet.{u}}
 
 /-- The part of a coding which matters for the answers at countable ordinals. -/
-private theorem failsBelow_congr {W E Q Q' A r h : ZFSet.{u}}
+theorem failsBelow_congr {W E Q Q' A r h : ZFSet.{u}}
     (hQ : ∀ e ∈ W, ∀ m ∈ ZFSet.omega, ∀ a ∈ W, ∀ i ∈ W, Rel₄ Q e m a i ↔ Rel₄ Q' e m a i)
     (hr : ZFSet.IsFunc W W r) (h' : FailsBelow W ZFSet.omega E Q' A r h) :
     FailsBelow W ZFSet.omega E Q A r h := by
@@ -96,8 +95,8 @@ private theorem false_of_predicts {W E Q A A' r r' h h' e : ZFSet.{u}} (he : e �
   obtain ⟨m, hm, hnm, hkm⟩ : ∃ m ∈ ZFSet.omega.{u}, n ∈ m ∧ k ∈ m := by
     obtain ⟨i, rfl⟩ := mem_omega_iff.mp hn
     obtain ⟨j, rfl⟩ := mem_omega_iff.mp hk
-    exact ⟨zfNat (i + j + 1), zfNat_mem_omega _, (zfNat_mem_zfNat_iff _ _).mpr (by omega),
-      (zfNat_mem_zfNat_iff _ _).mpr (by omega)⟩
+    exact ⟨zfNat (i + j + 1), zfNat_mem_omega _, zfNat_mem_iff.mpr (by omega),
+      zfNat_mem_iff.mpr (by omega)⟩
   exact h2 m hm hkm ((hAn m).mp (h1 m hm hnm))
 
 /-- A name for the set of the `e` such that the condition which `T` assigns to the stage `v e`

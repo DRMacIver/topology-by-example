@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.PartitionPromise.Iterand
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.LaverHitting.Names
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.QSetIteration.Truth
+import TopologyByExample.Forcing.QSetIteration.Truth
 import TopologyByExample.Forcing.SymmetricSystems.Operations
 
 /-!

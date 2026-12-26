@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Proper
-import all TopologyByExample.Forcing.CreatureQSet.Params
+import TopologyByExample.Forcing.CreatureQSet.Params
 import TopologyByExample.Forcing.CreatureQSet.Homogeneous
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
@@ -195,7 +195,7 @@ private theorem exists_pass_table (hv : D.Valid V) (hMV : M ⊆ V) {hT : T ∈ V
 
 /-- There is a sequence of levels such that the nodes of each level decide the values with index
 less than the preceding level. -/
-private theorem exists_breakpoints (hpV : p ∈ V) (hp : D.IsTree p) (hEV : E ∈ V) (hX : X ∈ V)
+theorem exists_breakpoints (hpV : p ∈ V) (hp : D.IsTree p) (hEV : E ∈ V) (hX : X ∈ V)
     (hEX : ∀ s n x, ZFSet.pair s (ZFSet.pair n x) ∈ E → x ∈ X) (k₀ : ℕ)
     (h : ∀ l : ℕ, ∃ L > l, ∀ v ∈ p, lh v = L → ∀ i < l,
       ∃ x, ZFSet.pair (cone p v) (ZFSet.pair (zfNat i) x) ∈ E) :

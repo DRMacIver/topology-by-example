@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.PartitionForcing.Different.Nodes
 public import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Examples.PFADefs
 import Mathlib.Computability.Primrec.List
 
 /-!

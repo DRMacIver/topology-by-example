@@ -9,9 +9,8 @@ public import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 public import TopologyByExample.Forcing.QSetIteration.Hit
 public import TopologyByExample.Forcing.HechlerIteration.Book
 import TopologyByExample.Forcing.Examples.MartinAxiom
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerIteration.Book
-import all TopologyByExample.Forcing.QSetIteration.Bookkeeping
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 
 /-!
 # Bookkeeping with a default property

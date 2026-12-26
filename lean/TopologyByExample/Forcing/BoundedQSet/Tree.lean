@@ -12,7 +12,8 @@ import TopologyByExample.Forcing.BoundedQSet.Decide
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.TreePoset.Iso
-import all TopologyByExample.Forcing.QSetIteration.Model
+import TopologyByExample.Forcing.QSetIteration.Model
+import TopologyByExample.Forcing.SouslinExtension.Sequences
 
 /-!
 # A Souslin tree as an iterand

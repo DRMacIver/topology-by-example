@@ -15,9 +15,9 @@ import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.PartitionTight.Wide
 import TopologyByExample.Forcing.FreePoints.Iterand
-import all TopologyByExample.Forcing.BoundedQSet.SouslinFree
-import all TopologyByExample.Forcing.JointProfiles.QSets
-import all TopologyByExample.Forcing.PartitionQSet.Realised
+import TopologyByExample.Forcing.BoundedQSet.SouslinFree
+import TopologyByExample.Forcing.JointProfiles.QSets
+import TopologyByExample.Forcing.PartitionQSet.Realised
 
 /-!
 # Uncountable `Q`-sets and free sets of points with small dominating number

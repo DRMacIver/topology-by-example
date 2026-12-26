@@ -69,7 +69,7 @@ private theorem step_total (H : IsoPair V θ K₁ K₂ h) (I : IsoPair V θ K₁
   · exact ⟨_, hs, _, _, rfl, _, _, rfl, hle, fun _ h ↦ h, hd, a, F, rfl, fun h ↦ (hzF h).elim⟩
 
 /-- Trees of the submodel with the same image under the identity or the isomorphism are equal. -/
-private theorem tree_inj (H : IsoPair V θ K₁ K₂ h) (hI : ∀ x ∈ K₁, apply i x = x)
+theorem tree_inj (H : IsoPair V θ K₁ K₂ h) (hI : ∀ x ∈ K₁, apply i x = x)
     (hT : T ∈ trees V) (hTK : T ∈ K₁) (hS : S ∈ trees V) (hSK : S ∈ K₁) {j j' : ZFSet.{u}}
     (hj : j = i ∨ j = h) (hj' : j' = i ∨ j' = h) (he : apply j T = apply j' S) : T = S := by
   rcases hj with rfl | rfl <;> rcases hj' with rfl | rfl
@@ -82,7 +82,7 @@ private theorem tree_inj (H : IsoPair V θ K₁ K₂ h) (hI : ∀ x ∈ K₁, ap
 
 /-- Infinitely many sets, each disjoint from the images of the earlier branches, cannot all meet
 a given finite set. -/
-private theorem exists_avoid {B v : ℕ → ZFSet.{u}} (hB : ∀ {m n}, m ≤ n → B m ⊆ B n)
+theorem exists_avoid {B v : ℕ → ZFSet.{u}} (hB : ∀ {m n}, m ≤ n → B m ⊆ B n)
     {Y W E : ZFSet.{u}} {n₀ : ℕ} (hv : ∀ N, ∃ n > N, v n = Y)
     (hN : ∀ n, n₀ ≤ n → v n = Y → ∃ s, ZFSet.pair δ s ∈ W ∧
       ∀ c ∈ s, (∃ d ∈ B (n + 1), Lift j d c) ∧ ∀ d ∈ B n, ¬ Lift j d c)

@@ -11,7 +11,7 @@ import TopologyByExample.Forcing.Iteration.NamedPoset
 import TopologyByExample.Forcing.Iteration.ValuationGraph
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Truth
-import all TopologyByExample.Forcing.ProperTreeAxiom.NamedPoset
+import TopologyByExample.Forcing.ProperTreeAxiom.NamedPoset
 import TopologyByExample.Forcing.Boolean.Equality
 
 /-!

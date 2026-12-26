@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.RandomGuess.Rates
 import TopologyByExample.Forcing.MeasuredModel.Largest
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.RandomGuess.Merge
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Trivial posets have the one-step property

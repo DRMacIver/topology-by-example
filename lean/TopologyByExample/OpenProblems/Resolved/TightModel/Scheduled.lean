@@ -6,8 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Specification
-import all TopologyByExample.Forcing.ProperModels.LimitStages
-import all TopologyByExample.Forcing.Iteration.PowerBounds
+import TopologyByExample.Forcing.ProperModels.LimitStages
+import TopologyByExample.Forcing.Iteration.PowerBounds
 
 /-!
 # The actual prefixes are answered and have size at most ℵ₂
@@ -39,7 +39,6 @@ namespace Portfolio
 
 variable {hΩ : Ω ∈ M.carrier} (d₀ : Portfolio φ hΩ) (t : Target M Ω)
   {i : StageChoice.Field} {g : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u}}
-
 
 /-- The scheduled pool is the one chosen by the table or the Mathias pool. -/
 theorem either_pool (hp : ZFSet.pair (request α C L) (ZFSet.pair F U) ∈ d₀.graph)

@@ -13,6 +13,7 @@ import TopologyByExample.Forcing.TowerAutomorphisms.Dense
 import TopologyByExample.Forcing.TowerAutomorphisms.Extend
 import TopologyByExample.Forcing.TowerAutomorphisms.Good
 import TopologyByExample.Forcing.TowerAutomorphisms.Names
+import TopologyByExample.Forcing.MixedIteration.Rule
 
 /-!
 # Cluster points of sequences of conditions of the iteration of tower forcings
@@ -50,12 +51,6 @@ variable {D : Code.{u}} {N : CTM.{u}} {B : Book N} {K : Set ZFSet.{u}} {β η A 
 /-- The condition `q` forces the members of `e` into the set given by the table `T`. -/
 @[expose] def Covers (P : ForcingPoset N.carrier) (T e q : ZFSet.{u}) : Prop :=
   ∀ i ∈ e, ∀ s ∈ P.P, P.Le s q → ∃ s' ∈ P.P, P.Le s' s ∧ ZFSet.pair s' i ∈ T
-
-private theorem succ_inj {x y : ZFSet.{u}} (h : insert x x = insert y y) : x = y := by
-  by_contra hne
-  have h1 := (ZFSet.mem_insert_iff.mp (h ▸ ZFSet.mem_insert x x)).resolve_left hne
-  have h2 := (ZFSet.mem_insert_iff.mp (h.symm ▸ ZFSet.mem_insert y y)).resolve_left (Ne.symm hne)
-  exact ZFSet.mem_asymm h1 h2
 
 section
 
@@ -119,7 +114,7 @@ private theorem exists_common_below {p q r E L L' Lr : ZFSet.{u}} {n : ℕ}
     · rcases ZFSet.mem_insert_iff.mp (hμ ▸ hζ) with rfl | hζ
       · exact follows_of_sub (inj_tow ok ht hβ hgβ hK hμβ) (hnz.sub_tow hzK hμz)
       · exact (ext_of_le ok ht hβ hgβ hα hβα hr hnr hzr hμr hμβ hK hzK).2 ζ ν hx hζ
-    · obtain rfl := succ_inj (hμ.symm.trans hμ')
+    · obtain rfl := Book.succ_inj (hμ.symm.trans hμ')
       exact hnz.sub_tow hzK hμz
   have hg' : ∀ γ ∈ insert η η, ∀ β ∈ γ, B.Good β := fun γ hγ β hβ ↦
     hgα β ((B.index_ordinal hα).isTransitive _ hγ hβ)
@@ -150,7 +145,7 @@ private theorem exists_common_below {p q r E L L' Lr : ZFSet.{u}} {n : ℕ}
       have hzK : z ∈ B.res K' β := ⟨hK'.upward hrK' hzα hle₁z, hzd⟩
       have hxl : ZFSet.pair ζ ν ∈ low L β := pair_mem_low.mpr ⟨hx, hζ⟩
       obtain ⟨ζ', ν', hx', hν⟩ := hlim ζ ν hx hζ
-      obtain rfl := succ_inj ((hEβ ζ' ν' hx').symm.trans hμ)
+      obtain rfl := Book.succ_inj ((hEβ ζ' ν' hx').symm.trans hμ)
       have hn0 := normal_restrict hα ok hnp hp hβ
       have hp0K := hK'.upward hrK' (Book.domain_mono hα hβ hβα hp0) hle₁p
       have hμ0 := mem_dom_restrict.mpr ⟨hμp, hμβ⟩
@@ -211,7 +206,7 @@ theorem exists_covers (hF : D.Full N.carrier)
     have h1 := hEβ ζ ν h
     rcases hβ0 with h0 | ⟨μ, -, hμ, hμd⟩
     · exact (ZFSet.notMem_empty ζ (h0 ▸ h1 ▸ ZFSet.mem_insert _ _)).elim
-    · exact succ_inj (hμ.symm.trans h1) ▸ hμd p hpA
+    · exact Book.succ_inj (hμ.symm.trans h1) ▸ hμd p hpA
   have hdq : dom p ⊆ dom q := fun x hx ↦ (hdq' x).mpr hx
   have hq0 := Book.restrict_mem_domain hα hβ hβα hq
   have hqK : restrict q β ∈ K := hK.upward hpK hq0 <| hqr β hβ hβα fun ζ ν h γ hγ hζ ↦ by

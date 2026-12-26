@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.FilterLaver.CoidealProper
 public import TopologyByExample.Forcing.ProperPreservation.OneStep
 public import TopologyByExample.Forcing.CreatureTower.Laver
-import all TopologyByExample.Forcing.PartitionForcing.OneStepSlalom
+import TopologyByExample.Forcing.PartitionForcing.OneStepSlalom
 import TopologyByExample.Forcing.Internal.DependentChoice
 import Mathlib.Data.Set.Finite.Lattice
 

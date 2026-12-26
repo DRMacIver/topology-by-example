@@ -11,9 +11,8 @@ public import TopologyByExample.Forcing.PartitionForcing.Cardinals
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
 import Mathlib.Data.Set.Finite.Lattice
-import all TopologyByExample.Forcing.PartitionForcing.Iterate
-import all TopologyByExample.Forcing.PartitionForcing.SouslinLimit
-import all TopologyByExample.Forcing.Examples.DominatingNumberBase
+import TopologyByExample.Forcing.PartitionForcing.Iterate
+import TopologyByExample.Forcing.Examples.DominatingNumberBase
 
 /-!
 # Preservation of bounding extensions and of Souslin trees

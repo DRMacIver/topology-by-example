@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.Layer010
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Countable traces on the poset of finite families of incomparable blocks

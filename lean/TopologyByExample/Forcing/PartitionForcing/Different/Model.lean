@@ -20,8 +20,9 @@ import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.Boolean.Inclusion
-import all TopologyByExample.Forcing.ProperModels.Bounded
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.ProperModels.Bounded
+import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # A model with `𝔡 = ℵ₁ < non(ℳ)` in which Cantor space has no partition into `ℵ₁` closed sets
@@ -37,7 +38,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -56,7 +57,7 @@ theorem eval_eq_stagePoset {β : ZFSet.{u}} (hβ : β ∈ M.carrier) (P : Forcin
     (h₂ : Q.qLe = (spec M hb).stageQle β P.P P.le)
     (h₃ : Q.qOne = (spec M hb).stageQone β P.P P.le) {K : Set ZFSet.{u}} (hK : IsGeneric P K) :
     Q.eval hK = stagePoset M P hK hb hβ := by
-  refine ForcingPoset.eq_of_data ?_ ?_ ?_
+  refine ForcingPoset.ext_fields ?_ ?_ ?_
   · exact (Q.eval_P hK).trans (h₁ ▸ val_stageQP M P ho hK hb hβ)
   · exact (Q.eval_le hK).trans (h₂ ▸ val_stageQle M P ho hK hb hβ)
   · exact (Q.eval_one hK).trans (h₃ ▸ val_check (ho ▸ hK.one_mem) _)

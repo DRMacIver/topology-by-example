@@ -92,12 +92,12 @@ theorem cell_test (h : Base V X S) (hs : Sections V X) (hm : m ∈ ZFSet.omega)
     rw [cell_iff hj ha]
     constructor
     · rintro ⟨t, -, l, -, ht', hw⟩
-      obtain ⟨ht₁, hl, ht₂⟩ := Filling.pair_mem_pairSep.mp ht'
+      obtain ⟨ht₁, hl, ht₂⟩ := pair_mem_pairSep.mp ht'
       exact ⟨y, hy, hh, hga, t, ht₁, l, hl, ht₂, hw⟩
     rintro ⟨y', -, -, hga', t, ht₁, l, hl, ht₂, hw⟩
     obtain rfl := hg.inj _ hj _ _ _ hga hga'
     exact ⟨t, h.tuples_sub hm ht₁, l, hr.sub hl,
-      Filling.pair_mem_pairSep.mpr ⟨ht₁, hl, ht₂⟩, hw⟩
+      pair_mem_pairSep.mpr ⟨ht₁, hl, ht₂⟩, hw⟩
   have hf : Capture.Trace.Unary S (tests V X S) fun w ↦ w ≠ w := by trace_def ha'
   refine hf.test.of_iff fun w _ ↦ ?_
   rw [cell_iff hj ha]

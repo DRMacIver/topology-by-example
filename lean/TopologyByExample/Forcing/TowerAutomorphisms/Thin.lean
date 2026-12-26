@@ -10,7 +10,6 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.TowerAutomorphisms.Chain
 import TopologyByExample.Forcing.TowerAutomorphisms.Pairs
-import all TopologyByExample.Forcing.TowerAutomorphisms.Pairs
 
 /-!
 # Uniform sets of conditions of the iteration of tower forcings
@@ -35,7 +34,7 @@ open TransitiveModel CccPrecaliber
 variable {D : Code.{u}} {N : CTM.{u}} {B : Book N} {β η A : ZFSet.{u}}
 
 /-- A finite set of members of a set of the model is listed by a function of the model. -/
-private theorem exists_list {M : Set ZFSet.{u}} [TransitiveModel M] {U : ZFSet.{u}} (hU : U ∈ M)
+theorem exists_list_of_finite {M : Set ZFSet.{u}} [TransitiveModel M] {U : ZFSet.{u}} (hU : U ∈ M)
     {S : Set ZFSet.{u}} (hS : S.Finite) (hSU : ∀ x ∈ S, x ∈ U) :
     ∃ J : ℕ, ∃ g ∈ M, ZFSet.IsFunc (zfNat J) U g ∧
       ∀ x, (∃ l ∈ zfNat.{u} J, ZFSet.pair l x ∈ g) ↔ x ∈ S := by
@@ -123,7 +122,8 @@ private theorem exists_list_piece (ok : D.Ok N.carrier) (hη : η ∈ aleph2In N
     obtain ⟨g, hg, h'⟩ := (hiff hqA).mp hqR
     exact h g hg h'
   · obtain ⟨hηq, k, L, hL⟩ := hAn q hq
-    obtain ⟨J, g, hg, hgf, h⟩ := exists_list hXU (S := {x | x ∈ low (D.pr η (apply q η)) β})
+    obtain ⟨J, g, hg, hgf, h⟩ := exists_list_of_finite hXU
+      (S := {x | x ∈ low (D.pr η (apply q η)) β})
       ((ok.finite L hL.mem).subset fun x hx ↦ low_subset (hL.prom η hηq ▸ low_subset hx))
       fun x hx ↦ (ZFSet.mem_sep.mp (low_subset hx)).1
     exact ⟨_, zfNat_mem_omega J, (hiff hq).mpr ⟨g, hg, hgf, fun x _ ↦ h x⟩⟩

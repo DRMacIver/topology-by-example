@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.Examples.MartinAxiom
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.MartinAxiom
 
 /-!
 # Iterating the posets of a definable class
@@ -111,7 +110,7 @@ theorem isGeneric_stage {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) {G : 
 
 variable {M}
 
-private theorem exists_max {a b : ZFSet.{u}} (ha : a ∈ aleph2In M.carrier)
+theorem exists_max {a b : ZFSet.{u}} (ha : a ∈ aleph2In M.carrier)
     (hb : b ∈ aleph2In M.carrier) : ∃ c ∈ aleph2In M.carrier, a ⊆ c ∧ b ⊆ c := by
   rcases (isOrdinal_aleph2In.mem ha).mem_trichotomous (isOrdinal_aleph2In.mem hb) with h | rfl | h
   · exact ⟨b, hb, fun _ hx ↦ (isOrdinal_aleph2In.mem hb).isTransitive _ h hx, fun _ h ↦ h⟩
@@ -119,7 +118,7 @@ private theorem exists_max {a b : ZFSet.{u}} (ha : a ∈ aleph2In M.carrier)
   · exact ⟨a, ha, fun _ h ↦ h, fun _ hx ↦ (isOrdinal_aleph2In.mem ha).isTransitive _ h hx⟩
 
 /-- A name bounded by a stage has the same value for a filter and its part in that stage. -/
-private theorem evalRel_eq {F α β : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier)
+theorem evalRel_eq {F α β : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier)
     (hβ : β ∈ aleph2In M.carrier) (hβα : β ⊆ α)
     (hF : ∀ z ∈ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier),
       ∀ t ∈ apply F z, t ∈ fsDomain M.carrier β)
@@ -136,7 +135,7 @@ private theorem evalRel_eq {F α β : ZFSet.{u}} (hα : α ∈ aleph2In M.carrie
 
 /-- A relation on `ω₁` in the final model has a nice name, and any name for it has the values of
 the nice one wherever it denotes a relation on `ω₁`. -/
-private theorem exists_nice {τ : ZFSet.{u}} (hτ : τ ∈ M.carrier)
+theorem exists_nice {τ : ZFSet.{u}} (hτ : τ ∈ M.carrier)
     (hτn : IsName (final M hb hbf).P τ) :
     ∃ F ∈ fsNicePreorders M.carrier, ∀ G, IsGeneric (final M hb hbf) G →
       val G τ ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) →
@@ -258,7 +257,7 @@ theorem exists_name {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} (hΦ :
     exact hfull α hα K hK
 
 /-- Pull a poset of size at most `ℵ₁` and a family of dense sets back to `ω₁`. -/
-private theorem exists_transfer {N : Set ZFSet.{u}} [TransitiveModel N] (Q : ForcingPoset N)
+theorem exists_transfer {N : Set ZFSet.{u}} [TransitiveModel N] (Q : ForcingPoset N)
     (hQ : HasInjectionIn N Q.P (aleph1In N)) {𝒟 : ZFSet.{u}} (h𝒟 : 𝒟 ∈ N) (h0 : Q.P ∈ 𝒟)
     (h𝒟i : HasInjectionIn N 𝒟 (aleph1In N)) (h𝒟d : ∀ D ∈ 𝒟, Q.IsDense D) :
     ∃ π ∈ N, ∃ l ∈ N, ∃ E ∈ N, ZFSet.IsFunc (aleph1In N) Q.P π ∧ apply π ∅ = Q.one ∧
@@ -380,7 +379,7 @@ theorem exists_filter {A : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
     exact fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hsK hFE
       (genericSet_mem_genericExtension _ hK.toIsFilter)
   obtain ⟨H, hH, hHs, hH0, hHu, hHd, hHm⟩ :=
-    b3_fsIter_stage_generic_filter M hb hbf hα (hbα.symm ▸ hgood) hG
+    fsIter_stage_generic_filter M hb hbf hα (hbα.symm ▸ hgood) hG
   rw [hbα, hval] at hHu hHd hHm
   obtain ⟨H', hH', h3, h4, h5, h6, h7⟩ := b3_fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlπ hED hH hHs
     hH0 hHd fun γ hγ ↦ by

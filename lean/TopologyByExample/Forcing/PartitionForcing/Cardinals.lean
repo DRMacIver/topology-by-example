@@ -11,8 +11,8 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.Internal.Selector
 import Mathlib.Data.Set.Finite.Lattice
-import all TopologyByExample.Forcing.Examples.DominatingNumberBase
-import all TopologyByExample.Forcing.Miller.Uniformity
+import TopologyByExample.Forcing.Examples.DominatingNumberBase
+import TopologyByExample.Forcing.Miller.Uniformity
 
 /-!
 # Cardinals from the slalom property

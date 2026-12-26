@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.FilledTowers.Meaning
 public import TopologyByExample.Forcing.FilledTowers.Order
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Truth
-import all TopologyByExample.Forcing.FilledTowers.Exists
+import TopologyByExample.Forcing.FilledTowers.Exists
 import TopologyByExample.Forcing.FilledTowers.GuessBook
 
 /-!

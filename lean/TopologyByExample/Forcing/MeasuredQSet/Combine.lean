@@ -10,8 +10,8 @@ public import TopologyByExample.Forcing.MeasuredQSet.Start
 import TopologyByExample.Forcing.RandomGuess.Merge
 import TopologyByExample.Forcing.RandomGuess.System
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.CreatureQSet.Primitive
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.CreatureQSet.Primitive
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # The trees for the first stage

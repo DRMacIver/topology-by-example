@@ -15,8 +15,8 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.OpenColouringRow.ColourTrees
 import TopologyByExample.Forcing.OpenColouringRow.OpenColouringStep
-import all TopologyByExample.Forcing.Examples.OCAModel
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.OCAModel
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 
 /-!
 # The open colouring axiom and Souslin's hypothesis without `MA(ℵ₁)`

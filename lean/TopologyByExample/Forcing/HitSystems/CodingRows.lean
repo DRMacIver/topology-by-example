@@ -9,7 +9,12 @@ public import TopologyByExample.Forcing.HitSystems.Steps
 public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
 import TopologyByExample.Forcing.HitSystems.Coding
 import TopologyByExample.Forcing.OstaszewskiFull.SilverRows
-import all TopologyByExample.Forcing.JointProfiles.CreatureQSets
+import TopologyByExample.Forcing.CreatureModel.MillerSouslin
+import TopologyByExample.Forcing.FSRandom.Bounding
+import TopologyByExample.Forcing.ProperModels.TreeReals
+import TopologyByExample.Forcing.RandomGuess.Final
+import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.Universe.Partition
 
 /-!
 # Uncountable `Q`-sets with small uniformity of category and countably compact dense systems

@@ -11,7 +11,8 @@ import TopologyByExample.Forcing.CoherentTree.ProductChain
 import TopologyByExample.Forcing.LongMixedTower.WideParam
 import TopologyByExample.Forcing.LongMixedTower.WidePad
 import TopologyByExample.Forcing.Sacks.Luzin
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # Testing the proposed orders in a long iteration
@@ -61,7 +62,7 @@ theorem accept_formula : PureFormula.{u}
   have ha := PureDelta0.ball.{u} 0 (PureDelta0.ball 1 ((PureDelta0.eq 1 0).not.imp
     (pureDelta0_meets 5 4 1 0).not))
   have hc := ((PureDelta0.subset.{u} 0 3).toPureFormula.imp (ha.toPureFormula.imp
-    (pureDelta0_isInjection 5 1 0).not.toPureFormula.all)).all
+    (PureDelta0.isInjection 5 1 0).not.toPureFormula.all)).all
   exact hr.toPureFormula.and (ht.toPureFormula.and (hl.toPureFormula.and hc))
 
 private theorem formula : PureFormula.{u}
@@ -95,7 +96,7 @@ def Book (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
       (aleph1In M.carrier) I.W (I.eval (apply book α) (genericSet (I.before hb hbf hα) K))
         (I.eval (apply raw α) (genericSet (I.before hb hbf hα) K))
 
-private theorem stage {α : ZFSet.{u}} (hα : α ∈ I.L)
+theorem stage {α : ZFSet.{u}} (hα : α ∈ I.L)
     (hc : HasCCC M.carrier (I.before hb hbf hα))
     (h : ∀ K, ∀ hK : IsGeneric (I.before hb hbf hα) K, Uses (M.extend _ hK).carrier
       (aleph1In M.carrier) I.W (I.eval (apply book α) (genericSet (I.before hb hbf hα) K))

@@ -9,9 +9,7 @@ public import TopologyByExample.Forcing.CompactnessFails.WideBook
 public import TopologyByExample.Forcing.HechlerQSet.Poset
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.CompactnessFails.WideRecursion
-import all TopologyByExample.Forcing.CompactnessFails.WideBook
-import all TopologyByExample.Forcing.HechlerIteration.Book
-import all TopologyByExample.Forcing.HechlerQSet.Poset
+import TopologyByExample.Forcing.HechlerIteration.Book
 
 /-!
 # Iterations whose iterands depend on listed names

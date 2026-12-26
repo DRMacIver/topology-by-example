@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Constructible.Axioms
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # Fleissner's Diamond for Stationary Systems in Constructible Models (`V = L`)
@@ -109,7 +110,7 @@ def DiamondStatIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
 
 /-! ### Basic PureDelta0 Helpers and Club Intersections -/
 
-private theorem pureDelta0_isClubInAt (k c : ℕ) :
+theorem pureDelta0_isClubInAt (k c : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} => IsClubInAt (ρ k) (ρ c)) :=
   ((PureDelta0.subset c k).and
     ((PureDelta0.ball k (PureDelta0.bex (c + 1) (PureDelta0.mem 1 0))).and
@@ -118,14 +119,6 @@ private theorem pureDelta0_isClubInAt (k c : ℕ) :
          ((PureDelta0.mem 1 0).and (PureDelta0.mem 0 2)))).imp
         (PureDelta0.mem 0 (c + 1))))))).of_iff fun _ => by
     simp only [IsClubInAt, envCons_zero, envCons_succ]
-
-private theorem pureDelta0_isInjection_ds (a b f : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} => IsInjection (ρ a) (ρ b) (ρ f)) :=
-  ((PureDelta0.isFunc a b f).and
-    (PureDelta0.ball a (PureDelta0.ball (a + 1) (PureDelta0.ball (b + 2)
-      (((PureDelta0.pair_mem 2 0 (f + 3)).and (PureDelta0.pair_mem 1 0 (f + 3))).imp
-        (PureDelta0.eq 2 1)))))).of_iff fun _ => by
-    simp only [IsInjection, envCons_zero, envCons_succ, and_imp]
 
 /-- `IsFunc α α h` implies `IsFunc α κ h` whenever `α ⊆ κ`. -/
 private theorem isFunc_codomain_mono {α κ h : ZFSet.{u}} (hsub : α ⊆ κ)
@@ -299,7 +292,7 @@ theorem isClubInAt_inter {κ C₁ C₂ : ZFSet.{u}} (hκM : κ ∈ M) (hReg : Is
 
 /-! ## Section 2: Closed First-Order Sentence `diamondStatSentence` -/
 
-private theorem pureFormula_isRegularUncountable :
+theorem pureFormula_isRegularUncountable :
     PureFormula (fun T (ρ : ℕ → ZFSet.{u}) =>
       ZFSet.IsOrdinal (ρ 0) ∧
       (∀ β ∈ ρ 0, ∀ f ∈ T, ¬ IsInjection (ρ 0) β f) ∧
@@ -308,7 +301,7 @@ private theorem pureFormula_isRegularUncountable :
         ∃ β ∈ ρ 0, ∀ ξ ∈ δ, ∀ y ∈ ρ 0, ZFSet.pair ξ y ∈ f → y ∈ β)) := by
   have hCard : PureFormula (fun T (ρ : ℕ → ZFSet.{u}) =>
       ∀ β ∈ ρ 0, ∀ f ∈ T, ¬ IsInjection (ρ 0) β f) :=
-    PureFormula.ball 0 (PureFormula.all (pureDelta0_isInjection_ds 2 1 0).not.toPureFormula)
+    PureFormula.ball 0 (PureFormula.all (PureDelta0.isInjection 2 1 0).not.toPureFormula)
   have hUnc : PureDelta0 (fun ρ : ℕ → ZFSet.{u} => ∃ w ∈ ρ 0, w = ZFSet.omega.{u}) :=
     PureDelta0.bex 0 (PureDelta0.isOmega 0)
   have hReg : PureFormula (fun T (ρ : ℕ → ZFSet.{u}) =>
@@ -319,7 +312,7 @@ private theorem pureFormula_isRegularUncountable :
         ((PureDelta0.pair_mem 1 0 3).imp (PureDelta0.mem 0 2))))).toPureFormula))
   exact (PureDelta0.isOrdinal 0).toPureFormula.and (hCard.and (hUnc.toPureFormula.and hReg))
 
-private theorem pureFormula_isStationaryInAt (k s : ℕ) :
+theorem pureFormula_isStationaryInAt (k s : ℕ) :
     PureFormula (fun T (ρ : ℕ → ZFSet.{u}) => IsStationaryInAt T (ρ k) (ρ s)) :=
   ((PureDelta0.subset s k).toPureFormula.and
     (PureFormula.all ((pureDelta0_isClubInAt (k + 1) 0).toPureFormula.imp

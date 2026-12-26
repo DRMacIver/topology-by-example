@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Miller.Uniform
 public import TopologyByExample.Forcing.QSetIteration.Class
 import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Miller.Uniform
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 
 /-!
 # Bookkeeping for a class of relations given by a formula
@@ -33,7 +32,7 @@ namespace TopologyByExample.Forcing
 open TransitiveModel
 
 /-- All but the first `k` variables of a definable predicate may be replaced by constants. -/
-private theorem DefinablePred.spec_tail {M : Set ZFSet.{u}} {Q : (ℕ → ZFSet.{u}) → Prop}
+theorem DefinablePred.spec_tail {M : Set ZFSet.{u}} {Q : (ℕ → ZFSet.{u}) → Prop}
     (hQ : DefinablePred M Q) (k : ℕ) {ν : ℕ → ZFSet.{u}} (hν : ∀ i, ν i ∈ M) :
     DefinablePred M (fun ρ ↦ Q (fun i ↦ if i < k then ρ i else ν (i - k))) := by
   obtain ⟨ψ, σ, hσ, hψ⟩ := hQ
@@ -61,12 +60,12 @@ private theorem DefinablePred.spec_tail {M : Set ZFSet.{u}} {Q : (ℕ → ZFSet.
 variable {d : EscapeData.{u}} {Fn I : ZFSet.{u}} {s : Prop}
 
 /-- The parameters of the stage test. -/
-private noncomputable def testParams (M : Set ZFSet.{u}) [TransitiveModel M] (d : EscapeData.{u})
+@[expose] noncomputable def testParams (M : Set ZFSet.{u}) [TransitiveModel M] (d : EscapeData.{u})
     (Fn I : ZFSet.{u}) : List ZFSet.{u} :=
   ZFSet.prod (aleph1In M) (aleph1In M) :: niceParams d Fn I
 
 /-- One formula says that the relation given by a name belongs to the class. -/
-private theorem exists_test_formula (s : Prop) :
+theorem exists_test_formula (s : Prop) :
     ∃ T : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop, PureFormula T ∧
       ∀ (M : Set ZFSet.{u}) [TransitiveModel M] (d : EscapeData.{u}) (Fn I : ZFSet.{u})
         (N : Set ZFSet.{u}) [TransitiveModel N] (F g : ZFSet.{u}), F ∈ fsNicePreorders M →
@@ -121,7 +120,7 @@ private theorem exists_test_formula (s : Prop) :
     · exact (hmem a ha).mp h
 
 /-- The names used in the stage test. -/
-private noncomputable def testNames (M : Set ZFSet.{u}) [TransitiveModel M] (d : EscapeData.{u})
+@[expose] noncomputable def testNames (M : Set ZFSet.{u}) [TransitiveModel M] (d : EscapeData.{u})
     (Fn I F P : ZFSet.{u}) : ℕ → ZFSet.{u} :=
   envCons (check ∅ F) (envCons (gDot P ∅) (envOfList ((testParams M d Fn I).map (check ∅))))
 
@@ -169,7 +168,7 @@ private theorem val_testNames {M : CTM.{u}} {F : ZFSet.{u}} (P : ForcingPoset M.
       | succ i => exact ih i
 
 /-- The stage test is definable. -/
-private theorem definable3_test {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem definable3_test {M : Set ZFSet.{u}} [TransitiveModel M]
     (hl : ∀ x ∈ testParams M d Fn I, x ∈ M) (φ : ZFFormula) :
     Definable3 M (fun α leα F ↦ α ∈ aleph2In M ∧
       UniformForces M (fsDomain M α) leα φ ∅ (testNames M d Fn I F (fsDomain M α))) := by
@@ -275,7 +274,7 @@ private theorem definable3_test {M : Set ZFSet.{u}} [TransitiveModel M]
 namespace Book
 
 /-- The stage test for a bookkeeping function which has already been built. -/
-private theorem test_iff {M : CTM.{u}} (B : Book M)
+theorem test_iff {M : CTM.{u}} (B : Book M)
     (hl : ∀ x ∈ testParams M.carrier d Fn I, x ∈ M.carrier) {φ : ZFFormula}
     {T : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
     (hφ : ∀ N, IsTransitiveClass N → ∀ ρ, (∀ i, ρ i ∈ N) → (Realize N φ ρ ↔ T N ρ))

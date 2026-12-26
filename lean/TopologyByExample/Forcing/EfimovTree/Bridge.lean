@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.SplittingCompacta.Bridge
 public import TopologyByExample.Forcing.EfimovTree.Principle
 public import TopologyByExample.Forcing.EfimovTree.Internal
-import all TopologyByExample.Forcing.SplittingCompacta.Bridge
-import all TopologyByExample.Forcing.FanGuessing.Bridge
+import TopologyByExample.Forcing.FanGuessing.Bridge
 import TopologyByExample.Forcing.Layer011
 import TopologyByExample.Forcing.Layer013
 import TopologyByExample.Forcing.Layer014
@@ -40,12 +40,12 @@ local notation "ov" => SplittingCompacta.val
 /-! ### Codes -/
 
 /-- The code of the restriction of a branch. -/
-private def node (x : Branch) (a : OmegaOne) : ZFSet.{0} := enc ov {ξ | ξ < a ∧ x ξ = true}
+@[expose] def node (x : Branch) (a : OmegaOne) : ZFSet.{0} := enc ov {ξ | ξ < a ∧ x ξ = true}
 
-private theorem mem_node {x : Branch} {a ξ : OmegaOne} : ov ξ ∈ node x a ↔ ξ < a ∧ x ξ = true :=
+theorem mem_node {x : Branch} {a ξ : OmegaOne} : ov ξ ∈ node x a ↔ ξ < a ∧ x ξ = true :=
   code_mem_enc val_injective
 
-private theorem node_subset (x : Branch) (a : OmegaOne) : node x a ⊆ ov a := fun z hz ↦ by
+theorem node_subset (x : Branch) (a : OmegaOne) : node x a ⊆ ov a := fun z hz ↦ by
   obtain ⟨ξ, hξ, rfl⟩ := mem_enc.mp hz
   exact val_mem_val.mpr hξ.1
 
@@ -57,7 +57,7 @@ private theorem node_congr {x y : Branch} {a : OmegaOne} (h : AgreeBelow x y a) 
   rw [node, he, node]
 
 /-- A subset of `a` with the right members is the code of the restriction. -/
-private theorem eq_node {x : Branch} {a : OmegaOne} {s : ZFSet.{0}} (hs : s ⊆ ov a)
+theorem eq_node {x : Branch} {a : OmegaOne} {s : ZFSet.{0}} (hs : s ⊆ ov a)
     (h : ∀ ξ < a, ov ξ ∈ s ↔ x ξ = true) : s = node x a := by
   ext z
   refine ⟨fun hz ↦ ?_, fun hz ↦ ?_⟩
@@ -67,17 +67,17 @@ private theorem eq_node {x : Branch} {a : OmegaOne} {s : ZFSet.{0}} (hs : s ⊆ 
     exact (h ξ hξ).mpr hx
 
 /-- The code of a sequence of branches. -/
-private def rows (z : OmegaOne → Branch) : ZFSet.{0} := enc pr {p | z p.1 p.2 = true}
+@[expose] def rows (z : OmegaOne → Branch) : ZFSet.{0} := enc pr {p | z p.1 p.2 = true}
 
-private theorem mem_rows {z : OmegaOne → Branch} {i ξ : OmegaOne} :
+theorem mem_rows {z : OmegaOne → Branch} {i ξ : OmegaOne} :
     ZFSet.pair (ov i) (ov ξ) ∈ rows z ↔ z i ξ = true := pair_mem_enc
 
-private theorem sameAt_iff {z w : OmegaOne → Branch} {i j ξ : OmegaOne} :
+theorem sameAt_iff {z w : OmegaOne → Branch} {i j ξ : OmegaOne} :
     SameAt (rows z) (rows w) (ov i) (ov j) (ov ξ) ↔ z i ξ = w j ξ := by
   rw [SameAt, mem_rows, mem_rows]
   exact Bool.eq_iff_iff.symm
 
-private theorem agree_iff {z w : OmegaOne → Branch} {i j a : OmegaOne} :
+theorem agree_iff {z w : OmegaOne → Branch} {i j a : OmegaOne} :
     (∀ ξ ∈ ov a, SameAt (rows z) (rows w) (ov i) (ov j) ξ) ↔ AgreeBelow (z i) (w j) a := by
   refine ⟨fun h ξ hξ ↦ sameAt_iff.mp (h _ (val_mem_val.mpr hξ)), fun h ξ hξ ↦ ?_⟩
   obtain ⟨ξ, hlt, rfl⟩ := SplittingCompacta.mem_val.mp hξ
@@ -100,11 +100,11 @@ private theorem exists_index (h : IsSystem U ZFSet.omega (aleph1In U) I R C) (a 
   exact ⟨f, fun b hb ↦ hf b hb⟩
 
 /-- The system `S` is the one given by the sets. -/
-private structure Codes (I R C : ZFSet.{0}) (S : System) : Prop where
+structure Codes (I R C : ZFSet.{0}) (S : System) : Prop where
   index : ∀ a, ∀ b < a, ∀ n, Tr I (ov a) (ov b) (zfNat n) ↔ S.index a b = n
   real : ∀ a x n, Tr R (ov a) (node x a) (zfNat n) ↔ S.real a x n = true
 
-private theorem exists_codes (h : IsSystem U ZFSet.omega (aleph1In U) I R C) :
+theorem exists_codes (h : IsSystem U ZFSet.omega (aleph1In U) I R C) :
     ∃ S, Codes I R C S := by
   classical
   choose f hf using exists_index h
@@ -116,7 +116,7 @@ private theorem exists_codes (h : IsSystem U ZFSet.omega (aleph1In U) I R C) :
   · exact decide_eq_true_iff.symm
 
 /-- The set `C` consists of the sides of the system. -/
-private theorem Codes.side {S : System} (hS : Codes I R C S)
+theorem Codes.side {S : System} (hS : Codes I R C S)
     (h : IsSystem U ZFSet.omega (aleph1In U) I R C) (x : Branch) {a d : OmegaOne} (hd : d < a) :
     Tr C (ov a) (node x a) (ov d) ↔ S.real a x (S.level x a d) = true := by
   induction a using WellFoundedLT.induction with
@@ -157,7 +157,7 @@ private theorem Codes.side {S : System} (hS : Codes I R C S)
         ((hS.index a c hc m).mpr hcm) ((leaves c hc).mpr hcl)
     rw [hside, hS.real, hlevel]
 
-private theorem Codes.keepsAt {S : System} (hS : Codes I R C S)
+theorem Codes.keepsAt {S : System} (hS : Codes I R C S)
     (h : IsSystem U ZFSet.omega (aleph1In U) I R C) {z w : OmegaOne → Branch} {i j a : OmegaOne} :
     KeepsAt U C (rows z) (rows w) (ov i) (ov j) (ov a) ↔ w j ∈ nb S (z i) a := by
   have hs (s : ZFSet.{0}) : RowCut (rows z) (ov i) (ov a) s ↔ s = node (z i) a := by

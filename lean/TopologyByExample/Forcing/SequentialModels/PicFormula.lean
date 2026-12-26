@@ -222,7 +222,7 @@ theorem pure_picF (P le : ℕ) : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦ 
     refine .imp (.and (pure_elemF 3 1) (PureFormula.hasInjectionIn 1 5)) ?_
     refine .imp ?_ (.imp ?_ (.imp ?_ (.imp ?_ ?_)))
     · unfold IsoF
-      refine .and (pureDelta0_isInjection 2 1 0).toPureFormula (.and ?_ ?_)
+      refine .and (PureDelta0.isInjection 2 1 0).toPureFormula (.and ?_ ?_)
       · pure_terms
       · exact pure_ball 2 (pure_ball 3 (pure_ball 3 (pure_ball 4 (.imp
           (PureDelta0.pair_mem 3 1 4).toPureFormula (.imp (PureDelta0.pair_mem 2 0 4).toPureFormula

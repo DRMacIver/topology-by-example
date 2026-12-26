@@ -30,6 +30,7 @@ universe u
 namespace TopologyByExample.OpenProblems.Resolved.FanReflection
 
 open Forcing Forcing.TransitiveModel Forcing.CohenSymmetry
+open TopologyByExample.Forcing (isOrdinal_omega)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {κ lam U W : ZFSet.{u}}
 

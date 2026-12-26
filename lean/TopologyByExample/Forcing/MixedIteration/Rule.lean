@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.QSetIteration.Stage
 import TopologyByExample.Forcing.Iteration.Listing
 import TopologyByExample.Forcing.RandomGuess.Tables
-import all TopologyByExample.Forcing.HechlerIteration.Book
 
 /-!
 # Iterations which follow rules
@@ -281,7 +280,7 @@ private theorem pair_apply {a b f x : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (hx :
     ZFSet.pair x (apply f x) ∈ f :=
   pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hx)
 
-private theorem succ_inj {x y : ZFSet.{u}} (h : insert x x = insert y y) : x = y :=
+theorem succ_inj {x y : ZFSet.{u}} (h : insert x x = insert y y) : x = y :=
   (ZFSet.mem_insert_iff.mp (h ▸ ZFSet.mem_insert x x)).elim id fun h1 ↦
     (ZFSet.mem_insert_iff.mp (h.symm ▸ ZFSet.mem_insert y y)).elim Eq.symm fun h2 ↦
       (ZFSet.mem_asymm h1 h2).elim

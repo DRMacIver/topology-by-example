@@ -10,7 +10,8 @@ public import TopologyByExample.Forcing.PartitionForcing.Names
 public import TopologyByExample.Forcing.Miller.ChainCondition
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Boolean.Inclusion
-import all TopologyByExample.Forcing.Examples.LaverModel
+import TopologyByExample.Forcing.Examples.LaverModel
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # Iterands given by names for their orders
@@ -566,7 +567,7 @@ theorem eval_eq (hβ : β ∈ M.carrier) (P : ForcingPoset M.carrier)
     rw [mem_val]
     exact ⟨fun ⟨_, _, h, _⟩ ↦ (ZFSet.notMem_empty _ h).elim,
       fun h ↦ (ZFSet.notMem_empty _ h).elim⟩
-  exact ForcingPoset.eq_of_data hp hl h1
+  exact ForcingPoset.ext_fields hp hl h1
 
 /-- The names of the conditions are small. -/
 theorem names_small (P : ForcingPoset M.carrier) :

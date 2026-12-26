@@ -9,9 +9,9 @@ public import TopologyByExample.Forcing.TowerQSet.Poset
 public import TopologyByExample.Forcing.TowerQSet.Ultrafilter
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.HechlerQSet.Poset
-import all TopologyByExample.Forcing.HechlerQSet.Step
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.HechlerQSet.Poset
+import TopologyByExample.Forcing.HechlerQSet.Step
 
 /-!
 # Laver-Prikry forcing keeps a tower

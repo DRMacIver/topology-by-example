@@ -27,8 +27,6 @@ namespace TopologyByExample.Forcing.CaptureFormula
 
 open TransitiveModel TreePoset
 
-
-
 open PartitionForcing CreatureQSet Capture.Trace
 open Filter (atTop)
 
@@ -50,7 +48,7 @@ theorem pairing (M : Set ZFSet.{u}) [TransitiveModel M] : ∃ J ∈ M, Pairing J
     x = ZFSet.pair j d ∧ l = pairNat j d
   have hd : Definable2 M P := by unfold P; zfdef [definable3_pairNat]
   refine ⟨_, pairSep_mem hd (prod_mem hω hω) hω, fun j hj d hd l ↦ ?_⟩
-  rw [Filling.pair_mem_pairSep, and_iff_right (ZFSet.pair_mem_prod.mpr ⟨hj, hd⟩)]
+  rw [pair_mem_pairSep, and_iff_right (ZFSet.pair_mem_prod.mpr ⟨hj, hd⟩)]
   constructor
   · rintro ⟨-, j', -, d', -, he, h⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he

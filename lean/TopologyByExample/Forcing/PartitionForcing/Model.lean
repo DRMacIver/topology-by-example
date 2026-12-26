@@ -22,7 +22,6 @@ import TopologyByExample.Forcing.SouslinExtension.QSet
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.Universe.Splitting
-import all TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # A model in which Cantor space has no partition into `ℵ₁` closed sets

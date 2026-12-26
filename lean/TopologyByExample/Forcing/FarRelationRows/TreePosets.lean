@@ -11,7 +11,6 @@ public import TopologyByExample.Forcing.FarRelationRows.RowsOfCopies
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Examples.PFADefs
-import all TopologyByExample.Forcing.Examples.PFADefs
 import TopologyByExample.Forcing.Miller.Definable
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperModels.TraceReflect

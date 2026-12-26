@@ -15,7 +15,7 @@ import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.TreePoset.Nodes
 import TopologyByExample.Forcing.CoherentNormality.Decide
 import TopologyByExample.Forcing.CoherentNormality.Reading
-import all TopologyByExample.Forcing.CoherentNormality.SeparationModel
+import TopologyByExample.Forcing.CoherentNormality.SeparationModel
 
 /-!
 # The unpredictability principle after forcing with a Souslin tree
@@ -94,7 +94,7 @@ private theorem closedUnder_def (W h e : ℕ) :
   (bex W (mem 0 (e + 1))).and (ball e (ball (W + 1)
     ((pair_mem 1 0 (h + 2)).imp (mem 0 (e + 2)))))
 
-private theorem failsBelow_def (W w E Q A r h : ℕ) :
+theorem failsBelow_def (W w E Q A r h : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
       FailsBelow (ρ W) (ρ w) (ρ E) (ρ Q) (ρ A) (ρ r) (ρ h)) :=
   bex W ((mem 0 (E + 1)).and ((closedUnder_def (W + 1) (h + 1) 0).and

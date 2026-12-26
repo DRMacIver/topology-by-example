@@ -65,7 +65,7 @@ theorem sigmaLinkedIn_of_isSigmaCentredIn {V : Set ZFSet.{u}} [TransitiveModel V
   let L := ZFSet.pairSep (fun p n ↦ ∃ C ∈ F, p ∈ C ∧ ZFSet.pair C n ∈ f) Q.P ZFSet.omega
   have hm {p n : ZFSet.{u}} : ZFSet.pair p n ∈ L ↔
       p ∈ Q.P ∧ n ∈ ZFSet.omega ∧ ∃ C ∈ F, p ∈ C ∧ ZFSet.pair C n ∈ f :=
-    Filling.pair_mem_pairSep
+    pair_mem_pairSep
   refine ⟨L, pairSep_mem (by zfdef) hP omega_mem, fun p hp ↦ ?_, fun n _ p hp q hq hpn hqn ↦ ?_⟩
   · obtain ⟨C, hC, hpC⟩ := hFQ p hp
     obtain ⟨n, hn, -⟩ := hff.2 C hC

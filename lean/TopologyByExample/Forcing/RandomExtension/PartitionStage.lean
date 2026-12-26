@@ -8,12 +8,12 @@ module
 public import TopologyByExample.Forcing.RandomExtension.PartitionReading
 import TopologyByExample.Forcing.PPoint.Recursion
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import all TopologyByExample.Forcing.RandomExtension.PartitionReading
-import all TopologyByExample.Forcing.Universe.Borel
-import all TopologyByExample.Forcing.Universe.Partition
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.Examples.CichonCohen
-import all TopologyByExample.Forcing.Examples.CohenAndRandomTheory
+import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.Universe.Partition
+import TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
+import TopologyByExample.Forcing.Internal.HTheta
 
 /-!
 # A sequence of disjoint closed sets chosen by recursion
@@ -27,7 +27,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 

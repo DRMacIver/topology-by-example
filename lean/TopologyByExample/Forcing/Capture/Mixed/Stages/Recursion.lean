@@ -85,7 +85,7 @@ theorem table_mem (hi : i ∈ V) : table Φ he ht i ∈ V :=
 
 /-- The entry at each earlier cut. -/
 theorem table_apply (hj : j ∈ i) : apply (table Φ he ht i) j = atCut Φ he ht j :=
-  apply_eq_of_mem (csIter_isFunction_wfRecGraph _ _) (mem_wfRecGraph.mpr ⟨_, hj, rfl⟩)
+  apply_eq_of_mem (isFunction_wfRecGraph _ _) (mem_wfRecGraph.mpr ⟨_, hj, rfl⟩)
 
 /-- Each step with a unique answer in the model has that answer as its name. -/
 theorem apply_step (hi : i ∈ V)

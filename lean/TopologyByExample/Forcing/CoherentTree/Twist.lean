@@ -8,8 +8,7 @@ module
 public import TopologyByExample.Forcing.Boolean.Lift
 public import TopologyByExample.Forcing.CoherentTree.ProductChain
 public import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.SouslinPair.Coherent
 
@@ -25,7 +24,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -34,7 +33,7 @@ namespace TopologyByExample.Forcing.CoherentTree
 open TransitiveModel
 
 /-- The relation `R` on `W` has no uncountable antichain in `N`. -/
-@[expose] def RelThin (N : Set ZFSet.{u}) (W R : ZFSet.{u}) : Prop :=
+def RelThin (N : Set ZFSet.{u}) (W R : ZFSet.{u}) : Prop :=
   ∀ A ∈ N, A ⊆ W → (∀ ξ ∈ A, ∀ η ∈ A, ξ ≠ η → ∀ ζ ∈ W,
     ¬ (ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ η ∈ R)) → IsCountableIn N A
 

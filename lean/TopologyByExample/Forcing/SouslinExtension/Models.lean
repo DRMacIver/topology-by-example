@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.LargePower.Models
 public import TopologyByExample.Forcing.RandomExtension.Model
 public import TopologyByExample.Forcing.SouslinExtension.Profile
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.RandomExtension.Borel
@@ -155,7 +154,7 @@ theorem exists_forces_sigmaCentred (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
       (∀ W ∈ M.carrier, IsBinarySouslinTreeIn M.carrier W → IsBinarySouslinTreeIn N W) ∧
         ContinuumEqAleph2In N ∧ PowerAleph1EqContinuumIn N ∧ MartinAxiomSigmaCentredIn N ∧
         ¬ CHIn N ∧ ¬ TowerNumberEqAleph1In N ∧ ¬ BoundingNumberEqAleph1In N := by
-  obtain ⟨b, hb, hbf, hSC, hHit⟩ := b3_exists_sigmaCentred_book (M := M.carrier) hGCH
+  obtain ⟨b, hb, hbf, hSC, hHit⟩ := exists_sigmaCentred_book_of_gch (M := M.carrier) hGCH
   let hκ : aleph2In M.carrier ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
     ZFSet.mem_insert _ _
   let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) hκ

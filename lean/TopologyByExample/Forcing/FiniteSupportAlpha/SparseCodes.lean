@@ -10,8 +10,9 @@ public import TopologyByExample.Forcing.InternalForms.NullCodes
 public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.PartitionTight.Labels
 import TopologyByExample.Forcing.RandomGuess.System
-import all TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import all TopologyByExample.Forcing.InternalForms.NullCodes
+import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Order.Interval.Set.Nat
 
 /-!
 # Sparse families and codes for null sets
@@ -34,6 +35,7 @@ namespace TopologyByExample
 open MeasureTheory Set Filter Topology
 open scoped ENNReal
 open TopologyByExample.Forcing (zfNat_zero_ne_zfNat_one)
+open TopologyByExample.Forcing (isOrdinal_omega)
 
 namespace NullCodes
 

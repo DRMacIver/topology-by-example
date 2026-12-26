@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Names
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BoundedQSet.Ground
 import TopologyByExample.Forcing.PartitionQSet.Codes
@@ -41,7 +42,7 @@ open PartitionForcing hiding stagePoset
 open PartitionForcing.Different
 
 /-- There is a bookkeeping function which gives the set `{∅}` at each stage. -/
-private theorem exists_constant (M : CTM.{u}) :
+theorem exists_constant (M : CTM.{u}) :
     ∃ b ∈ M.carrier, ∀ β ∈ aleph2In M.carrier, ∅ ∈ entry b β := by
   have h0 : ({∅} : ZFSet.{u}) ∈ M.carrier := singleton_mem (empty_mem M.carrier)
   refine ⟨ZFSet.prod (aleph2In M.carrier) {{∅}}, prod_mem aleph2In_mem (singleton_mem h0),

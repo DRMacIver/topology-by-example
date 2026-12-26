@@ -12,8 +12,8 @@ import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.ProperModels.Cohen
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.Sacks.Tree
-import all TopologyByExample.Forcing.QSetIteration.Bookkeeping
-import all TopologyByExample.Forcing.RandomTreeIteration.Reals
+import TopologyByExample.Forcing.QSetIteration.Bookkeeping
+import TopologyByExample.Forcing.RandomTreeIteration.Reals
 
 /-!
 # The poset which makes the old reals meagre as an iterand
@@ -144,7 +144,7 @@ theorem exists_isCopy_narrow : ∃ e ∈ V, IsCopy V ZFSet.omega FS L
     definable_terms) hP (prod_mem hF hp)
   have hm {x s Y : ZFSet.{u}} : ZFSet.pair x (ZFSet.pair s Y) ∈ e ↔
       x ∈ Q.P ∧ s ∈ FS.{u} ∧ Y ∈ powersetIn V ZFSet.omega ∧ x = s ∪ Y := by
-    refine Filling.pair_mem_pairSep.trans (and_congr_right fun _ ↦ ⟨?_, ?_⟩)
+    refine pair_mem_pairSep.trans (and_congr_right fun _ ↦ ⟨?_, ?_⟩)
     · rintro ⟨-, s', hs, Y', hY, h, hx⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
       exact ⟨hs, hY, hx⟩

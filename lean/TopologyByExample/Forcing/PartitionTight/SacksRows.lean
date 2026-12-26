@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.Sacks
 public import TopologyByExample.Forcing.SouslinFree.Countable.Requirements
-import all TopologyByExample.Forcing.PartitionTight.Sacks
+import TopologyByExample.Forcing.Internal.ElementarySeparation
 
 /-!
 # Sacks forcing is row preserving

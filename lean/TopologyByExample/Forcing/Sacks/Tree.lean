@@ -62,9 +62,6 @@ theorem empty_ne_zfNat_one : (∅ : ZFSet.{u}) ≠ zfNat.{u} 1 := fun h => by
 theorem empty_mem_zfNat_two : (∅ : ZFSet.{u}) ∈ zfNat.{u} 2 :=
   mem_zfNat_two_iff.mpr (Or.inl rfl)
 
-theorem one_mem_zfNat_two : zfNat.{u} 1 ∈ zfNat.{u} 2 :=
-  mem_zfNat_two_iff.mpr (Or.inr rfl)
-
 /-- Appending a bit `b ∈ 2` to a finite binary sequence stays in `rndBinSeqs`. -/
 theorem snoc_mem_rndBinSeqs {t b : ZFSet.{u}} (ht : t ∈ rndBinSeqs.{u}) (hb : b ∈ zfNat.{u} 2) :
     snoc t b ∈ rndBinSeqs.{u} := by
@@ -307,7 +304,7 @@ theorem rndBinSeqs_isSacksTree : IsSacksTree M rndBinSeqs.{u} :=
   ⟨rndBinSeqs_mem, fun _ h => h, empty_mem_rndBinSeqs,
    fun _ ht _ hu hut => prefix_mem_rndBinSeqs ht hu hut,
    fun t ht => ⟨t, ht, fun _ h => h, snoc_mem_rndBinSeqs ht empty_mem_zfNat_two,
-     snoc_mem_rndBinSeqs ht one_mem_zfNat_two⟩⟩
+     snoc_mem_rndBinSeqs ht zfNat_one_mem_two⟩⟩
 
 /-- Sacks forcing as a `ForcingPoset M`, with top element `rndBinSeqs`. -/
 def sacksPoset (M : Set ZFSet.{u}) [TransitiveModel M] : ForcingPoset M where
@@ -374,7 +371,7 @@ theorem IsSacksMinSplit.comparable {T t u v : ZFSet.{u}} (hT : IsSacksTree M T) 
   have hwT : w ∈ T := hT.prefix_mem hu.1 hwF hwu
   have hSplitW : SacksSplit T w := by
     have h0F := rndBinSeqs_subset_finSeqs (snoc_mem_rndBinSeqs hwB empty_mem_zfNat_two)
-    have h1F := rndBinSeqs_subset_finSeqs (snoc_mem_rndBinSeqs hwB one_mem_zfNat_two)
+    have h1F := rndBinSeqs_subset_finSeqs (snoc_mem_rndBinSeqs hwB zfNat_one_mem_two)
     rcases hBr with ⟨h0u, h1v⟩ | ⟨h1u, h0v⟩
     · exact ⟨hT.prefix_mem hu.1 h0F h0u, hT.prefix_mem hv h1F h1v⟩
     · exact ⟨hT.prefix_mem hv h0F h0v, hT.prefix_mem hu.1 h1F h1u⟩
@@ -473,7 +470,7 @@ theorem SacksSplit.subtree_extends {T t v : ZFSet.{u}} (hT : IsSacksTree M T) (h
           exact hne ((apply_eq_of_mem hF (mem_snoc.mpr (Or.inl rfl))).symm.trans
             (apply_eq_of_mem hF hAt))
       rcases mem_zfNat_two_iff.mp hb2 with h0 | h1
-      · exact hContra (zfNat 1) one_mem_zfNat_two
+      · exact hContra (zfNat 1) zfNat_one_mem_two
           (fun hEq => empty_ne_zfNat_one (h0.symm.trans hEq.symm)) hsp.2
       · exact hContra ∅ empty_mem_zfNat_two
           (fun hEq => empty_ne_zfNat_one (hEq.trans h1)) hsp.1
@@ -503,7 +500,7 @@ def bitToZF : Bool → ZFSet.{u}
 theorem bitToZF_mem (b : Bool) : bitToZF.{u} b ∈ zfNat.{u} 2 := by
   cases b
   · exact empty_mem_zfNat_two
-  · exact one_mem_zfNat_two
+  · exact zfNat_one_mem_two
 
 theorem bitToZF_injective : Function.Injective (bitToZF.{u}) := by
   intro b₁ b₂ h

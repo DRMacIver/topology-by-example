@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Capture.Frame.Base.Predictions
 public import TopologyByExample.Forcing.Bridge.BorelIn
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.CohenSymmetry.Sequence
-import all TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # Keeping a candidate counterexample to Borel's conjecture

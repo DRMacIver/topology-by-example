@@ -37,6 +37,7 @@ universe u
 namespace TopologyByExample.FiniteChains
 
 open Forcing TransitiveModel TreePoset FarRelationRows
+open TopologyByExample.Forcing (isOrdinal_omega)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {X W I x x₀ t t₀ : ZFSet.{u}}
 variable {L H : ZFSet.{u} → ZFSet.{u} → Prop}

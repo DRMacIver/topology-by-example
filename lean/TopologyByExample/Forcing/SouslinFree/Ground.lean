@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.SouslinFree.Catch
 import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.Internal.Selector
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # Catching sequences under the continuum hypothesis

@@ -5,13 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.RandomSplitting.Table
 public import TopologyByExample.Forcing.HechlerQSet.Separate
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import all TopologyByExample.Forcing.HechlerQSet.Separate
-import all TopologyByExample.Forcing.IndependentSplitting.Centring
+import TopologyByExample.Forcing.IndependentSplitting.Centring
+import TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.HechlerIteration.Ground
 
 /-!
 # The tables of the iteration
@@ -33,6 +33,7 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel CccPrecaliber
+open TopologyByExample.Forcing (pair_apply)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {x i B s P C o ξ η β n p q : ZFSet.{u}}
 
@@ -104,10 +105,10 @@ theorem exists_isOrderTable {Le Su Lb Co : ZFSet.{u} → ZFSet.{u} → Prop} (hP
     exact hse h1 ▸ h2 m hm
   have hL {ξ η : ZFSet.{u}} (hξ : ξ ∈ aleph1In V) (hη : η ∈ aleph1In V) :
       ZFSet.pair ξ η ∈ codeRel (aleph1In V) s Le ↔ Le (apply s ξ) (apply s η) :=
-    Filling.pair_mem_pairSep.trans (by simp only [hξ, hη, true_and])
+    pair_mem_pairSep.trans (by simp only [hξ, hη, true_and])
   have hD {ξ β : ZFSet.{u}} (hξ : ξ ∈ aleph1In V) :
       ZFSet.pair ξ β ∈ codeSupp (aleph1In V) s Su ↔ β ∈ aleph1In V ∧ Su (apply s ξ) β :=
-    Filling.pair_mem_pairSep.trans (by simp only [hξ, true_and])
+    pair_mem_pairSep.trans (by simp only [hξ, true_and])
   refine ⟨c, z, {
     L_mem := ?_
     D_mem := ?_
@@ -491,21 +492,21 @@ theorem exists_codingTable (hB : B ∈ V) (hs : s ∈ V)
   obtain ⟨rfl, -⟩ := ZFSet.pair_inj.mp (h3.symm.trans h4)
   obtain rfl : m = n := (apply_eq_of_mem (isFunction_of_isFunc hj.1) ham).symm.trans
     (apply_eq_of_mem (isFunction_of_isFunc hj.1) han)
-  refine ⟨ζ, hζ, hm, Filling.pair_mem_pairSep.mpr ⟨hζ, hξ, ?_⟩,
-    Filling.pair_mem_pairSep.mpr ⟨hζ, hη, ?_⟩, fun β hβ ↦ ?_⟩
+  refine ⟨ζ, hζ, hm, pair_mem_pairSep.mpr ⟨hζ, hξ, ?_⟩,
+    pair_mem_pairSep.mpr ⟨hζ, hη, ?_⟩, fun β hβ ↦ ?_⟩
   · rw [h3, hξE]
     exact (codingLe_iff ha hE ha hU).mpr ⟨fun _ h ↦ h, fun y hy ↦ (hUm y).mpr (.inl hy),
       fun _ h h' ↦ (h' h).elim⟩
   · rw [h3, hηE]
     exact (codingLe_iff ha hE' ha hU).mpr ⟨fun _ h ↦ h, fun y hy ↦ (hUm y).mpr (.inr hy),
       fun _ h h' ↦ (h' h).elim⟩
-  · obtain ⟨-, hβO, h5⟩ := Filling.pair_mem_pairSep.mp hβ
+  · obtain ⟨-, hβO, h5⟩ := pair_mem_pairSep.mp hβ
     rw [h3] at h5
     refine ((hUm β).mp ((codingSupp_iff ha hU).mp h5)).imp (fun h ↦ ?_) fun h ↦ ?_
-    · refine Filling.pair_mem_pairSep.mpr ⟨hξ, hβO, ?_⟩
+    · refine pair_mem_pairSep.mpr ⟨hξ, hβO, ?_⟩
       rw [hξE]
       exact (codingSupp_iff ha hE).mpr h
-    · refine Filling.pair_mem_pairSep.mpr ⟨hη, hβO, ?_⟩
+    · refine pair_mem_pairSep.mpr ⟨hη, hβO, ?_⟩
       rw [hηE]
       exact (codingSupp_iff ha hE').mpr h
 

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CoherentTree.Poset
 public import TopologyByExample.Forcing.CoherentNormality.Internal
-import all TopologyByExample.Forcing.CoherentTree.Poset
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Layer026
 import TopologyByExample.Forcing.PartitionForcing.Definability

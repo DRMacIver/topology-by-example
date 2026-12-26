@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.TightnessModels.FreeStages
 public import TopologyByExample.Forcing.TightnessModels.SeparateLines
 public import TopologyByExample.Forcing.TightnessModels.UniformisingTowerIn
 import TopologyByExample.Forcing.TightnessModels.UniformiseAgreeing
-import all TopologyByExample.Forcing.TightnessModels.FreeStages
 
 /-!
 # Coding forcings for towers which agree with a given tower at the stages without a task

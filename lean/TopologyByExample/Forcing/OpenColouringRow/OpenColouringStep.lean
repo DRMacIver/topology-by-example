@@ -9,9 +9,8 @@ public import TopologyByExample.Forcing.OpenColouringRow.CliquePoset
 public import TopologyByExample.Forcing.OpenColouringRow.ColourBook
 import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.OCAModel
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.Examples.OCAModel
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # An allowed relation for an open colouring

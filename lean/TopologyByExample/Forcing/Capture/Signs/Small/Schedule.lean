@@ -92,7 +92,7 @@ theorem schedule_test (F : Frame V S X B) (hs : Stored V S B) (hδ : δ ∈ V) (
     zfdef
   have hg := hs.pairs F.alg (pairSep_mem hd hω hω) Filling.pairSep_subset
   refine Read.of_iff F.alg.toDomain (binary_row F.alg hg) fun ρ _ ↦ ?_
-  rw [row, Filling.pair_mem_pairSep, scheduled, fixed, he]
+  rw [row, pair_mem_pairSep, scheduled, fixed, he]
 
 include h in
 /-- Select the extra prescriptions required for all finite patterns. -/

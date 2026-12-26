@@ -150,14 +150,14 @@ theorem uniform_nodes : Uniform.{u} fun V _ ρ ↦ ρ 0 = nodes V := by
 theorem uniform_countable : Uniform.{u} fun V _ ρ ↦ IsCountableIn V (ρ 0) :=
   (Uniform.subst (P := fun V _ ρ ↦ HasInjectionIn V (ρ 1) (ρ 0)) (fun _ ↦ omega_mem)
     (.bounded (PureDelta0.isOmega 0))
-    ((Uniform.bounded (SparseAgreementIn.injection_def 2 1 0)).ex.of_iff fun _ _ _ _ ↦
+    ((Uniform.bounded (PureDelta0.isInjection 2 1 0)).ex.of_iff fun _ _ _ _ ↦
     Iff.rfl)).of_iff
       fun _ _ _ _ ↦ Iff.rfl
 
 /-- Finiteness is uniformly definable. -/
 theorem uniform_finite : Uniform.{u} fun V _ ρ ↦ IsFiniteIn V (ρ 0) := by
   have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ n ∈ ρ 1, IsBijection n (ρ 3) (ρ 2)) :=
-    .bex 1 (((SparseAgreementIn.injection_def 0 4 3).and ((PureDelta0.isFunc 0 4 3).and
+    .bex 1 (((PureDelta0.isInjection 0 4 3).and ((PureDelta0.isFunc 0 4 3).and
       (PureDelta0.ball 4 (PureDelta0.bex 1 (PureDelta0.pair_mem 0 1 5))))).of_iff fun _ ↦ Iff.rfl)
   have hw : Uniform.{u} fun _ _ ρ ↦ ρ 0 = ZFSet.omega := .bounded (PureDelta0.isOmega 0)
   refine ((hw.and (Uniform.bounded (h.reindex

@@ -28,7 +28,7 @@ public abbrev R := nat.pow
 private abbrev W := nat.maps nat
 private abbrev S := nat.maps R
 
-private theorem infinite_iff {b : Set ℕ} :
+public theorem infinite_iff {b : Set ℕ} :
     IsInfiniteSubOmega (R.enc b) ↔ b.Infinite := by
   have hs := mem_powersetIn_univ.mp (R.mem b)
   rw [IsInfiniteSubOmega, and_iff_right hs, nat.all_iff]
@@ -72,7 +72,7 @@ private theorem reaping_iff {B : Set (Set ℕ)} :
   rw [R.small_iff, R.all_subset_iff, R.all_iff]
   simp only [R.ex_subset_iff, infinite_iff, subset_iff, disjoint_iff]
 
-private theorem almost_iff {b a : Set ℕ} :
+public theorem almost_iff {b a : Set ℕ} :
     AlmostSubset (R.enc b) (R.enc a) ↔ ∃ k : ℕ, ∀ n ∈ b, k ≤ n → n ∈ a := by
   rw [AlmostSubset, nat.ex_iff]
   constructor

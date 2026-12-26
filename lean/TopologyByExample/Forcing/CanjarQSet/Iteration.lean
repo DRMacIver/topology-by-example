@@ -10,9 +10,10 @@ public import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.CanjarQSet.Coding
 import TopologyByExample.Forcing.RandomTreeIteration.Book
-import all TopologyByExample.Forcing.CanjarIteration.Book
-import all TopologyByExample.Forcing.RandomTreeIteration.Labels
-import all TopologyByExample.Forcing.RandomTreeIteration.Model
+import TopologyByExample.Forcing.CanjarIteration.Book
+import TopologyByExample.Forcing.RandomTreeIteration.Labels
+import TopologyByExample.Forcing.RandomTreeIteration.Model
+import TopologyByExample.Forcing.SouslinFree.Ground
 
 /-!
 # An iteration that keeps a family unbounded with labels
@@ -37,7 +38,7 @@ open TransitiveModel CanjarIteration
 variable {M : CTM.{u}} {B : Book M} {β A Z F : ZFSet.{u}} {G : Set ZFSet.{u}}
 
 /-- A successor stage whose preorder keeps the family unbounded with labels. -/
-private theorem unbounded_succ (hZ : Z ∈ M.carrier) (hF : F ∈ M.carrier) (hA : A ∈ M.carrier)
+theorem unbounded_succ (hZ : Z ∈ M.carrier) (hF : F ∈ M.carrier) (hA : A ∈ M.carrier)
     (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good β)
     (hG : IsGeneric (B.poset (B.index_succ hβ)) G)
     (hK : IsGeneric (B.poset (B.index_lt hβ)) (B.res G β))

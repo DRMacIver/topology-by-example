@@ -79,12 +79,12 @@ def CatchesRows (V : Set ZFSet.{u}) (w J e F : ZFSet.{u}) : Prop :=
 def NonemptyRows (w J e : ZFSet.{u}) : Prop :=
   e ⊆ ZFSet.prod J w ∧ ∀ m ∈ J, ∃ i ∈ w, ZFSet.pair m i ∈ e
 
-private theorem def_sequence (w J e D : ℕ) :
+theorem def_sequence (w J e D : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ Sequence (ρ w) (ρ J) (ρ e) (ρ D)) :=
   .ball w (.ball (J + 1) (.bex (w + 2)
     ((PureDelta0.pair_mem 1 0 (e + 3)).and (PureDelta0.pair_mem 2 0 (D + 3)))))
 
-private theorem def_meetsAll (w D B : ℕ) :
+theorem def_meetsAll (w D B : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ MeetsAll (ρ w) (ρ D) (ρ B)) :=
   .ball w (.bex (w + 1) ((PureDelta0.pair_mem 1 0 (D + 2)).and (PureDelta0.mem 0 (B + 2))))
 
@@ -298,7 +298,7 @@ private noncomputable def names (P : ForcingPoset M.carrier) (J a b c d : ZFSet.
 
 variable {J ε a b c σ N : ZFSet.{u}}
 
-private theorem localize (hG : IsGeneric P G) (hj : J ∈ M.carrier)
+theorem localize (hG : IsGeneric P G) (hj : J ∈ M.carrier)
     (he : ε ∈ M.carrier) (hne : IsName P.P ε)
     (ha : a ∈ M.carrier) (hna : IsName P.P a) (hb : b ∈ M.carrier) (hnb : IsName P.P b)
     (hc : c ∈ M.carrier) (hnc : IsName P.P c)
@@ -351,14 +351,14 @@ end Truth
 
 variable {M : CTM.{u}} {κ α β J F e : ZFSet.{u}} {S : CSIterSpec M κ}
 
-private theorem prefix_val {P σ : ZFSet.{u}} {G : Set ZFSet.{u}} (hs : IsName P σ) :
+theorem prefix_val {P σ : ZFSet.{u}} {G : Set ZFSet.{u}} (hs : IsName P σ) :
     val {p | p ∈ P ∧ p ∈ G} σ = val G σ := by
   refine (val_eq_of_inter_eq ?_ hs).symm
   ext p
   exact and_comm
 
 /-- The row of a sequence in a submodel belongs to the submodel. -/
-private theorem row_mem {V : Set ZFSet.{u}} [TransitiveModel V] {θ N D n : ZFSet.{u}}
+theorem row_mem {V : Set ZFSet.{u}} [TransitiveModel V] {θ N D n : ZFSet.{u}}
     (hθ : θ ∈ V) (hr : IsRegularCardinalIn V θ) (hw : ZFSet.omega ∈ θ)
     (hn : IsCountableElemSubmodel V N (heredCardLtIn V θ)) (hD : D ∈ N) (hnω : n ∈ ZFSet.omega) :
     ZFSet.sep (fun i ↦ ZFSet.pair n i ∈ D) ZFSet.omega ∈ N := by

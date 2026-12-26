@@ -83,7 +83,7 @@ theorem exists_isNumbering {N : Set ZFSet.{u}} [TransitiveModel N] {O e : ZFSet.
   have hm {b c n : ZFSet.{u}} (hb : b ∈ O) (hc : c ∈ b) (hn : n ∈ ZFSet.omega.{u}) :
       Tr (ZFSet.pairSep R O (ZFSet.prod O ZFSet.omega)) b c n ↔
         ZFSet.pair (ZFSet.pair b c) n ∈ e := by
-    refine Filling.pair_mem_pairSep.trans ⟨fun ⟨_, _, c', _, n', _, h, h'⟩ ↦ ?_, fun h ↦
+    refine pair_mem_pairSep.trans ⟨fun ⟨_, _, c', _, n', _, h, h'⟩ ↦ ?_, fun h ↦
       ⟨hb, ZFSet.pair_mem_prod.mpr ⟨ht b hb c hc, hn⟩, c, ht b hb c hc, n, hn, rfl, h⟩⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
     exact h'

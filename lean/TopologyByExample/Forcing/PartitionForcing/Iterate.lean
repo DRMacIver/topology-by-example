@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.SuccBasic
 public import TopologyByExample.Forcing.PartitionForcing.SlalomLimit
 public import TopologyByExample.Forcing.PartitionForcing.OneStepSlalom
 import TopologyByExample.Forcing.Iteration.Succ
@@ -30,7 +31,7 @@ open TransitiveModel PPointLimit
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
 
-private theorem split_full (s : CSIterSucc.Stage.{u}) {K : Set ZFSet.{u}}
+theorem split_full (s : CSIterSucc.Stage.{u}) {K : Set ZFSet.{u}}
     (hK : IsGeneric s.pre K) (he : s.K = K)
     {Q : ForcingPoset (s.M.extend s.pre hK).carrier} (hQ : s.Q.eval hK = Q) :
     ∃ H, ∃ hH : IsGeneric Q H,
@@ -93,7 +94,7 @@ theorem stage_zero {h : ∅ ∈ insert κ κ} {p : ZFSet.{u}} (hp : p ∈ (P S h
   obtain ⟨δ, v, rfl⟩ := hs.2.1.1 z hz
   exact (ZFSet.notMem_empty δ (hs.2.2.1 (mem_dom.mpr ⟨v, hz⟩))).elim
 
-private theorem slalom_zero {h : ∅ ∈ insert κ κ} {G : Set ZFSet.{u}}
+theorem slalom_zero {h : ∅ ∈ insert κ κ} {G : Set ZFSet.{u}}
     (hG : IsGeneric (P S h) G) : Slalom M.carrier (M.extend _ hG).carrier := by
   refine slalom_of_hit hG fun c γ _ _ h1 X p D hD hp ↦ ?_
   have hDm := hD.mem

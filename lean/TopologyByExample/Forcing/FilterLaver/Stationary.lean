@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.TrivialAutomorphisms.RealNames
 import TopologyByExample.Forcing.Internal.Selector
-import all TopologyByExample.Forcing.HechlerIteration.Book
+import TopologyByExample.Forcing.HechlerIteration.Book
 
 /-!
 # Bookkeeping on stationary sets, and closed stages for relations between reals

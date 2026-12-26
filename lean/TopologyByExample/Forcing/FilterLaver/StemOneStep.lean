@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.Rates
 public import TopologyByExample.Forcing.FilterLaver.StemConstruct
-import all TopologyByExample.Forcing.FilterLaver.StemListing
+import TopologyByExample.Forcing.FilterLaver.StemListing
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.RandomGuess.Names

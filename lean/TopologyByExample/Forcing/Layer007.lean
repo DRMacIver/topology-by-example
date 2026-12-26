@@ -355,19 +355,6 @@ def codeFormula : ZFFormula → ZFSet.{u}
   | .and φ ψ => ZFSet.pair (zfNat 3) (ZFSet.pair (codeFormula φ) (codeFormula ψ))
   | .ex φ => ZFSet.pair (zfNat 4) (codeFormula φ)
 
-theorem zfNat_mem_zfNat_iff (m n : ℕ) : zfNat.{u} m ∈ zfNat.{u} n ↔ m < n := by
-  induction n with
-  | zero => simp only [zfNat, ZFSet.notMem_empty, not_lt_zero]
-  | succ n ih =>
-    simp only [zfNat, ZFSet.mem_insert_iff, ih, Nat.lt_succ_iff, le_iff_eq_or_lt]
-    constructor
-    · rintro (h | h)
-      · exact Or.inl (zfNat_injective h)
-      · exact Or.inr h
-    · rintro (rfl | h)
-      · exact Or.inl rfl
-      · exact Or.inr h
-
 theorem zfNat_ne_of_ne {m n : ℕ} (h : m ≠ n) : zfNat.{u} m ≠ zfNat.{u} n :=
   fun heq => h (zfNat_injective heq)
 
@@ -910,11 +897,11 @@ theorem exists_formationSeq_in {T : Set ZFSet.{u}} (hT : IsTransitiveClass T)
   · intro p hp
     obtain ⟨m, hm, rfl⟩ := (hmem_mkG k p).mp hp
     refine ZFSet.pair_mem_prod.mpr ⟨?_, mem_ran.mpr ⟨zfNat m, (hmem_mkG k _).mpr ⟨m, hm, rfl⟩⟩⟩
-    exact (zfNat_mem_zfNat_iff m (k + 1)).mpr (by omega)
+    exact (zfNat_mem_iff (m := m) (n := k + 1)).mpr (by omega)
   · intro x hx
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive.mem_trans hx
       (zfNat_mem_omega (k + 1)))
-    have hm : m ≤ k := Nat.lt_succ_iff.mp ((zfNat_mem_zfNat_iff m (k + 1)).mp hx)
+    have hm : m ≤ k := Nat.lt_succ_iff.mp (zfNat_mem_iff.mp hx)
     refine ⟨f m, (hmem_mkG k _).mpr ⟨m, hm, rfl⟩, fun y hy => ?_⟩
     obtain ⟨m', _, hp⟩ := (hmem_mkG k _).mp hy
     obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp hp
@@ -925,11 +912,11 @@ theorem exists_formationSeq_in {T : Set ZFSet.{u}} (hT : IsTransitiveClass T)
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
     rcases hfStep m' hm' with ⟨i, j, h⟩ | ⟨m₁, hm₁, h⟩ | ⟨m₁, hm₁, m₂, hm₂, h⟩
     · exact Or.inl ⟨zfNat i, zfNat_mem_omega i, zfNat j, zfNat_mem_omega j, h⟩
-    · refine Or.inr (Or.inl ⟨zfNat m₁, (zfNat_mem_zfNat_iff m₁ m').mpr hm₁, f m₁,
+    · refine Or.inr (Or.inl ⟨zfNat m₁, zfNat_mem_iff.mpr hm₁, f m₁,
         mem_ran.mpr ⟨zfNat m₁, (hmem_mkG k _).mpr ⟨m₁, by omega, rfl⟩⟩,
         (hmem_mkG k _).mpr ⟨m₁, by omega, rfl⟩, h⟩)
-    · refine Or.inr (Or.inr ⟨zfNat m₁, (zfNat_mem_zfNat_iff m₁ m').mpr hm₁,
-        zfNat m₂, (zfNat_mem_zfNat_iff m₂ m').mpr hm₂,
+    · refine Or.inr (Or.inr ⟨zfNat m₁, zfNat_mem_iff.mpr hm₁,
+        zfNat m₂, zfNat_mem_iff.mpr hm₂,
         f m₁, mem_ran.mpr ⟨zfNat m₁, (hmem_mkG k _).mpr ⟨m₁, by omega, rfl⟩⟩,
         f m₂, mem_ran.mpr ⟨zfNat m₂, (hmem_mkG k _).mpr ⟨m₂, by omega, rfl⟩⟩,
         (hmem_mkG k _).mpr ⟨m₁, by omega, rfl⟩,
@@ -944,7 +931,7 @@ theorem mem_codedFormulas_of_isFormationSeq {g x : ZFSet.{u}}
     intro m
     refine Nat.strong_induction_on m fun m ih hm y hmy => ?_
     have hmDom : zfNat.{u} m ∈ insert (zfNat.{u} n) (zfNat.{u} n) :=
-      (zfNat_mem_zfNat_iff m (n + 1)).mpr (by omega)
+      (zfNat_mem_iff (m := m) (n := n + 1)).mpr (by omega)
     have hyRan : y ∈ ran g := mem_ran.mpr ⟨zfNat m, hmy⟩
     rcases hStep (zfNat m) hmDom y hyRan hmy with
       ⟨i, hiw, j, hjw, h | h⟩ | ⟨m₁, hm₁, y₁, _, hm₁y₁, h | h⟩ |
@@ -957,20 +944,20 @@ theorem mem_codedFormulas_of_isFormationSeq {g x : ZFSet.{u}}
       exact h ▸ codeFormula_mem_codedFormulas (.eq i' j')
     · obtain ⟨m₁', rfl⟩ := mem_omega_iff.mp
         (isOrdinal_omega.isTransitive.mem_trans hm₁ (zfNat_mem_omega m))
-      have hm₁lt : m₁' < m := (zfNat_mem_zfNat_iff m₁' m).mp hm₁
+      have hm₁lt : m₁' < m := zfNat_mem_iff.mp hm₁
       obtain ⟨φ₁, hφ₁⟩ := mem_codedFormulas.mp (ih m₁' hm₁lt (by omega) y₁ hm₁y₁)
       exact h ▸ hφ₁ ▸ codeFormula_mem_codedFormulas (.not φ₁)
     · obtain ⟨m₁', rfl⟩ := mem_omega_iff.mp
         (isOrdinal_omega.isTransitive.mem_trans hm₁ (zfNat_mem_omega m))
-      have hm₁lt : m₁' < m := (zfNat_mem_zfNat_iff m₁' m).mp hm₁
+      have hm₁lt : m₁' < m := zfNat_mem_iff.mp hm₁
       obtain ⟨φ₁, hφ₁⟩ := mem_codedFormulas.mp (ih m₁' hm₁lt (by omega) y₁ hm₁y₁)
       exact h ▸ hφ₁ ▸ codeFormula_mem_codedFormulas (.ex φ₁)
     · obtain ⟨m₁', rfl⟩ := mem_omega_iff.mp
         (isOrdinal_omega.isTransitive.mem_trans hm₁ (zfNat_mem_omega m))
       obtain ⟨m₂', rfl⟩ := mem_omega_iff.mp
         (isOrdinal_omega.isTransitive.mem_trans hm₂ (zfNat_mem_omega m))
-      have hm₁lt : m₁' < m := (zfNat_mem_zfNat_iff m₁' m).mp hm₁
-      have hm₂lt : m₂' < m := (zfNat_mem_zfNat_iff m₂' m).mp hm₂
+      have hm₁lt : m₁' < m := zfNat_mem_iff.mp hm₁
+      have hm₂lt : m₂' < m := zfNat_mem_iff.mp hm₂
       obtain ⟨φ₁, hφ₁⟩ := mem_codedFormulas.mp (ih m₁' hm₁lt (by omega) y₁ hm₁y₁)
       obtain ⟨φ₂, hφ₂⟩ := mem_codedFormulas.mp (ih m₂' hm₂lt (by omega) y₂ hm₂y₂)
       exact h ▸ hφ₁ ▸ hφ₂ ▸ codeFormula_mem_codedFormulas (.and φ₁ φ₂)
@@ -1042,7 +1029,7 @@ theorem isFormDepth_iff {D : ZFSet.{u}} :
       · rintro (hz | hz)
         · obtain ⟨k, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive.mem_trans hz
             (zfNat_mem_omega m))
-          exact (zfNat_mem_zfNat_iff k n).mpr (lt_of_lt_of_le ((zfNat_mem_zfNat_iff k m).mp hz) h)
+          exact zfNat_mem_iff.mpr (lt_of_lt_of_le (zfNat_mem_iff.mp hz) h)
         · exact hz
       · exact Or.inr
     · rw [max_eq_left h]; ext z; rw [ZFSet.mem_union]; constructor
@@ -1050,7 +1037,7 @@ theorem isFormDepth_iff {D : ZFSet.{u}} :
         · exact hz
         · obtain ⟨k, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive.mem_trans hz
             (zfNat_mem_omega n))
-          exact (zfNat_mem_zfNat_iff k m).mpr (lt_of_lt_of_le ((zfNat_mem_zfNat_iff k n).mp hz) h)
+          exact zfNat_mem_iff.mpr (lt_of_lt_of_le (zfNat_mem_iff.mp hz) h)
       · exact Or.inl
   constructor
   · rintro ⟨hDF, hAt, hUn, hBin⟩
@@ -1130,7 +1117,7 @@ theorem isFormOrder_iff {O : ZFSet.{u}} :
   have hPairTag : ∀ φ : ZFFormula, ∃ a, codeFormula.{u} φ = ZFSet.pair (zfNat (formTag φ)) a := by
     intro φ; cases φ <;> exact ⟨_, rfl⟩
   have hTagLt5 : ∀ φ : ZFFormula, zfNat.{u} (formTag φ) ∈ zfNat.{u} 5 := fun φ =>
-    (zfNat_mem_zfNat_iff _ 5).mpr (by cases φ <;> simp [formTag])
+    (zfNat_mem_iff (n := 5)).mpr (by cases φ <;> simp [formTag])
   have hClause : ∀ (R : ZFSet.{u}) (φ ψ : ZFFormula),
       (∀ φ' ψ', formDepthNat φ' < formDepthNat φ →
         (ZFSet.pair (codeFormula.{u} φ') (codeFormula.{u} ψ') ∈ R ↔ formLt φ' ψ')) →
@@ -1168,10 +1155,10 @@ theorem isFormOrder_iff {O : ZFSet.{u}} :
         rw [ha₁] at h1; rw [ha₂] at h2
         have ht1 := (ZFSet.pair_inj.mp h1).1; have ht2 := (ZFSet.pair_inj.mp h2).1
         rw [← ht1, ← ht2] at hlt
-        exact (zfNat_mem_zfNat_iff _ _).mp hlt
+        exact zfNat_mem_iff.mp hlt
       · intro hlt
         exact ⟨zfNat (formTag φ), hTagLt5 φ, a₁, ha₁, zfNat (formTag ψ), hTagLt5 ψ, a₂, ha₂,
-          (zfNat_mem_zfNat_iff _ _).mpr hlt⟩
+          zfNat_mem_iff.mpr hlt⟩
     rw [hTagIff]
     cases φ <;> cases ψ
     all_goals
@@ -1199,8 +1186,8 @@ theorem isFormOrder_iff {O : ZFSet.{u}} :
         · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (ZFSet.pair_inj.mp h1).2
           obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (ZFSet.pair_inj.mp h2).2
           rcases hord with hlt | ⟨heq, hlt⟩
-          · exact Or.inl ((zfNat_mem_zfNat_iff _ _).mp hlt)
-          · exact Or.inr ⟨zfNat_injective heq, (zfNat_mem_zfNat_iff _ _).mp hlt⟩
+          · exact Or.inl (zfNat_mem_iff.mp hlt)
+          · exact Or.inr ⟨zfNat_injective heq, zfNat_mem_iff.mp hlt⟩
         · exact (zfNat_ne_of_ne (by decide) (ZFSet.pair_inj.mp h1).1).elim
         · exact (zfNat_ne_of_ne (by decide) (ZFSet.pair_inj.mp h1).1).elim
         · exact (zfNat_ne_of_ne (by decide) (ZFSet.pair_inj.mp h1).1).elim
@@ -1209,8 +1196,8 @@ theorem isFormOrder_iff {O : ZFSet.{u}} :
         refine Or.inl ⟨_, zfNat_mem_omega _, _, zfNat_mem_omega _, _, zfNat_mem_omega _,
           _, zfNat_mem_omega _, Or.inl ⟨rfl, rfl⟩, ?_⟩
         rcases hord with hlt | ⟨rfl, hlt⟩
-        · exact Or.inl ((zfNat_mem_zfNat_iff _ _).mpr hlt)
-        · exact Or.inr ⟨rfl, (zfNat_mem_zfNat_iff _ _).mpr hlt⟩
+        · exact Or.inl (zfNat_mem_iff.mpr hlt)
+        · exact Or.inr ⟨rfl, zfNat_mem_iff.mpr hlt⟩
     · -- eq / eq
       simp only [formTag, lt_self_iff_false, false_or, formSubLt]
       constructor
@@ -1220,8 +1207,8 @@ theorem isFormOrder_iff {O : ZFSet.{u}} :
         · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (ZFSet.pair_inj.mp h1).2
           obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (ZFSet.pair_inj.mp h2).2
           rcases hord with hlt | ⟨heq, hlt⟩
-          · exact Or.inl ((zfNat_mem_zfNat_iff _ _).mp hlt)
-          · exact Or.inr ⟨zfNat_injective heq, (zfNat_mem_zfNat_iff _ _).mp hlt⟩
+          · exact Or.inl (zfNat_mem_iff.mp hlt)
+          · exact Or.inr ⟨zfNat_injective heq, zfNat_mem_iff.mp hlt⟩
         · exact (zfNat_ne_of_ne (by decide) (ZFSet.pair_inj.mp h1).1).elim
         · exact (zfNat_ne_of_ne (by decide) (ZFSet.pair_inj.mp h1).1).elim
         · exact (zfNat_ne_of_ne (by decide) (ZFSet.pair_inj.mp h1).1).elim
@@ -1229,8 +1216,8 @@ theorem isFormOrder_iff {O : ZFSet.{u}} :
         refine Or.inl ⟨_, zfNat_mem_omega _, _, zfNat_mem_omega _, _, zfNat_mem_omega _,
           _, zfNat_mem_omega _, Or.inr ⟨rfl, rfl⟩, ?_⟩
         rcases hord with hlt | ⟨rfl, hlt⟩
-        · exact Or.inl ((zfNat_mem_zfNat_iff _ _).mpr hlt)
-        · exact Or.inr ⟨rfl, (zfNat_mem_zfNat_iff _ _).mpr hlt⟩
+        · exact Or.inl (zfNat_mem_iff.mpr hlt)
+        · exact Or.inr ⟨rfl, zfNat_mem_iff.mpr hlt⟩
     · -- not / not
       simp only [formTag, lt_self_iff_false, false_or, formSubLt]
       constructor
@@ -1296,7 +1283,7 @@ theorem isFormOrder_iff {O : ZFSet.{u}} :
       have h := hRel _ (codeFormula_mem_codedFormulas φ) _ (codeFormula_mem_codedFormulas ψ)
         _ (zfNat_mem_omega _) _ (zfNat_mem_omega _)
         (pair_mem_formDepth.mpr rfl) (pair_mem_formDepth.mpr rfl)
-      rw [h, zfNat_mem_zfNat_iff, zfNat_injective.eq_iff]
+      rw [h, zfNat_mem_iff, zfNat_injective.eq_iff]
       exact hClause O φ ψ fun φ' ψ' hlt => ih _ (hφd ▸ hlt) φ' ψ' rfl
     ext p
     constructor
@@ -1318,7 +1305,7 @@ theorem isFormOrder_iff {O : ZFSet.{u}} :
       obtain ⟨ψ, rfl⟩ := mem_codedFormulas.mp hy
       have h1' := pair_mem_formDepth.mp h1; have h2' := pair_mem_formDepth.mp h2
       subst h1'; subst h2'
-      rw [pair_mem_formOrder, zfNat_mem_zfNat_iff, zfNat_injective.eq_iff]
+      rw [pair_mem_formOrder, zfNat_mem_iff, zfNat_injective.eq_iff]
       exact (hClause formOrder φ ψ fun _ _ _ => pair_mem_formOrder).symm
 
 /-! ### Finite Sequences and Internal Tarski Satisfaction -/
@@ -1379,17 +1366,17 @@ theorem consFinSeq_isConsFinSeq {A x s : ZFSet.{u}} (hx : x ∈ A)
     (hmem _).mpr (Or.inl rfl), fun k hk v _ hkv => (hmem _).mpr (Or.inr ⟨k, v, hkv, rfl⟩)⟩
   · rcases (hmem p).mp hp with rfl | ⟨k, v, hkv, rfl⟩
     · exact ZFSet.pair_mem_prod.mpr
-        ⟨(zfNat_mem_zfNat_iff 0 (m + 1)).mpr (Nat.zero_lt_succ m), hx⟩
+        ⟨zfNat_mem_iff.mpr (Nat.zero_lt_succ m), hx⟩
     · obtain ⟨k', hk', v', hv', hp'⟩ := ZFSet.mem_prod.mp (hsF.1 hkv)
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp'
       obtain ⟨r, rfl⟩ := mem_omega_iff.mp
         (isOrdinal_omega.isTransitive.mem_trans hk' (zfNat_mem_omega m))
-      have hr : r < m := (zfNat_mem_zfNat_iff r m).mp hk'
+      have hr : r < m := zfNat_mem_iff.mp hk'
       exact ZFSet.pair_mem_prod.mpr
-        ⟨(zfNat_mem_zfNat_iff (r + 1) (m + 1)).mpr (Nat.succ_lt_succ hr), hv'⟩
+        ⟨zfNat_mem_iff.mpr (Nat.succ_lt_succ hr), hv'⟩
   · obtain ⟨r, rfl⟩ := mem_omega_iff.mp
       (isOrdinal_omega.isTransitive.mem_trans hj (zfNat_mem_omega (m + 1)))
-    have hr : r < m + 1 := (zfNat_mem_zfNat_iff r (m + 1)).mp hj
+    have hr : r < m + 1 := zfNat_mem_iff.mp hj
     cases r with
     | zero =>
       refine ⟨x, (hmem _).mpr (Or.inl rfl), fun y hy => ?_⟩
@@ -1399,7 +1386,7 @@ theorem consFinSeq_isConsFinSeq {A x s : ZFSet.{u}} (hx : x ∈ A)
         have h0 : (∅ : ZFSet.{u}) = insert k k := (ZFSet.pair_inj.mp hp).1
         exact ZFSet.notMem_empty k (h0 ▸ ZFSet.mem_insert k k)
     | succ r =>
-      have hrm : zfNat.{u} r ∈ zfNat.{u} m := (zfNat_mem_zfNat_iff r m).mpr (by omega)
+      have hrm : zfNat.{u} r ∈ zfNat.{u} m := (zfNat_mem_iff (m := r) (n := m)).mpr (by omega)
       obtain ⟨v, hrv, huniq⟩ := hsF.2 (zfNat r) hrm
       refine ⟨v, (hmem _).mpr (Or.inr ⟨zfNat r, v, hrv, rfl⟩), fun y hy => ?_⟩
       rcases (hmem _).mp hy with hp | ⟨k, v', hkv', hp⟩
@@ -1434,7 +1421,7 @@ theorem isConsFinSeq_unique {A x s s' : ZFSet.{u}}
       exact hv ▸ hc0
     | succ r =>
       have hrm : zfNat.{u} r ∈ zfNat.{u} m :=
-        (zfNat_mem_zfNat_iff r m).mpr (Nat.lt_of_succ_lt_succ ((zfNat_mem_zfNat_iff _ _).mp hj))
+        zfNat_mem_iff.mpr (Nat.lt_of_succ_lt_succ (zfNat_mem_iff.mp hj))
       obtain ⟨w, hrw, _⟩ := hsF.2 (zfNat r) hrm
       have hwA : w ∈ A := (ZFSet.pair_mem_prod.mp (hsF.1 hrw)).2
       have hvw : v = w := (isFunction_of_isFunc hs'F).2 _ _ _ hp (hsucc _ hrm _ hwA hrw)
@@ -1449,7 +1436,7 @@ theorem isConsFinSeq_unique {A x s s' : ZFSet.{u}}
       exact hv ▸ h0
     | succ r =>
       have hrm : zfNat.{u} r ∈ zfNat.{u} m :=
-        (zfNat_mem_zfNat_iff r m).mpr (Nat.lt_of_succ_lt_succ ((zfNat_mem_zfNat_iff _ _).mp hj))
+        zfNat_mem_iff.mpr (Nat.lt_of_succ_lt_succ (zfNat_mem_iff.mp hj))
       obtain ⟨w, hrw, _⟩ := hsF.2 (zfNat r) hrm
       have hwA : w ∈ A := (ZFSet.pair_mem_prod.mp (hsF.1 hrw)).2
       have hvw : v = w := (isFunction_of_isFunc hcF).2 _ _ _ hp (hcsucc _ hrm _ hwA hrw)
@@ -1479,24 +1466,24 @@ theorem envOfFinSeq_consFinSeq {A x s : ZFSet.{u}} (hx : x ∈ A)
     unfold envOfFinSeq
     rw [envCons_zero, hdomC]
     have h0m : zfNat.{u} 0 ∈ zfNat.{u} (m + 1) :=
-      (zfNat_mem_zfNat_iff 0 (m + 1)).mpr (Nat.zero_lt_succ m)
+      zfNat_mem_iff.mpr (Nat.zero_lt_succ m)
     split_ifs
     exact apply_eq_of_mem (isFunction_of_isFunc hcF) hc0
   | succ i =>
     unfold envOfFinSeq
     rw [envCons_succ, hdomC, hdomS]
     by_cases hi : i < m
-    · have hi1 : zfNat.{u} i ∈ zfNat.{u} m := (zfNat_mem_zfNat_iff i m).mpr hi
+    · have hi1 : zfNat.{u} i ∈ zfNat.{u} m := zfNat_mem_iff.mpr hi
       have hi2 : zfNat.{u} (i + 1) ∈ zfNat.{u} (m + 1) :=
-        (zfNat_mem_zfNat_iff (i + 1) (m + 1)).mpr (Nat.succ_lt_succ hi)
+        zfNat_mem_iff.mpr (Nat.succ_lt_succ hi)
       split_ifs
       have hpair : ZFSet.pair (zfNat i) (apply s (zfNat i)) ∈ s :=
         pair_apply_mem (isFunction_of_isFunc hsF) (hdomS.symm ▸ hi1)
       have hvA : apply s (zfNat i) ∈ A := (ZFSet.pair_mem_prod.mp (hsF.1 hpair)).2
       exact apply_eq_of_mem (isFunction_of_isFunc hcF) (hcsucc _ hi1 _ hvA hpair)
-    · have hi1 : zfNat.{u} i ∉ zfNat.{u} m := fun h => hi ((zfNat_mem_zfNat_iff i m).mp h)
+    · have hi1 : zfNat.{u} i ∉ zfNat.{u} m := fun h => hi (zfNat_mem_iff.mp h)
       have hi2 : zfNat.{u} (i + 1) ∉ zfNat.{u} (m + 1) := fun h =>
-        hi (Nat.lt_of_succ_lt_succ ((zfNat_mem_zfNat_iff (i + 1) (m + 1)).mp h))
+        hi (Nat.lt_of_succ_lt_succ (zfNat_mem_iff.mp h))
       split_ifs
       rfl
 
@@ -1909,12 +1896,12 @@ theorem lexFinSeqLt_trichotomous {A R s₁ s₂ : ZFSet.{u}} (hR : IsStrictWellO
       have hex : ∃ r : ℕ, r < m ∧ apply s₁ (zfNat.{u} r) ≠ apply s₂ (zfNat.{u} r) := by
         obtain ⟨r, rfl⟩ := mem_omega_iff.mp
           (isOrdinal_omega.isTransitive.mem_trans hjm (zfNat_mem_omega m))
-        exact ⟨r, (zfNat_mem_zfNat_iff r m).mp hjm, hne⟩
+        exact ⟨r, zfNat_mem_iff.mp hjm, hne⟩
       let r := Nat.find hex
       have hr : r < m ∧ apply s₁ (zfNat.{u} r) ≠ apply s₂ (zfNat.{u} r) := Nat.find_spec hex
       have hrmin : ∀ j < r, apply s₁ (zfNat.{u} j) = apply s₂ (zfNat.{u} j) := fun j hj => by
         by_contra hne; exact Nat.find_min hex hj ⟨lt_trans hj hr.1, hne⟩
-      have hrm : zfNat.{u} r ∈ zfNat.{u} m := (zfNat_mem_zfNat_iff r m).mpr hr.1
+      have hrm : zfNat.{u} r ∈ zfNat.{u} m := zfNat_mem_iff.mpr hr.1
       have hv1A : apply s₁ (zfNat.{u} r) ∈ A := apply_mem_codomain hF1 hrm
       have hv2A : apply s₂ (zfNat.{u} r) ∈ A := apply_mem_codomain hF2 hrm
       have hp1 : ZFSet.pair (zfNat.{u} r) (apply s₁ (zfNat.{u} r)) ∈ s₁ :=
@@ -1927,9 +1914,9 @@ theorem lexFinSeqLt_trichotomous {A R s₁ s₂ : ZFSet.{u}} (hR : IsStrictWellO
         obtain ⟨j', rfl⟩ := mem_omega_iff.mp
           (isOrdinal_omega.isTransitive.mem_trans hj (zfNat_mem_omega r))
         have hjm : zfNat.{u} j' ∈ zfNat.{u} m :=
-          (zfNat_mem_zfNat_iff j' m).mpr (lt_trans ((zfNat_mem_zfNat_iff j' r).mp hj) hr.1)
+          zfNat_mem_iff.mpr (lt_trans (zfNat_mem_iff.mp hj) hr.1)
         have hv : v = apply s₁ (zfNat j') := (apply_eq_of_mem (isFunction_of_isFunc hF1) h1).symm
-        rw [hv, hrmin j' ((zfNat_mem_zfNat_iff j' r).mp hj)]
+        rw [hv, hrmin j' (zfNat_mem_iff.mp hj)]
         exact pair_apply_mem (isFunction_of_isFunc hF2) ((dom_eq_of_isFunc hF2).symm ▸ hjm)
       · exact (hr.2 heq).elim
       · refine Or.inr (Or.inr ⟨zfNat m, zfNat_mem_omega m, zfNat m, zfNat_mem_omega m, hF2, hF1,
@@ -1937,9 +1924,9 @@ theorem lexFinSeqLt_trichotomous {A R s₁ s₂ : ZFSet.{u}} (hR : IsStrictWellO
         obtain ⟨j', rfl⟩ := mem_omega_iff.mp
           (isOrdinal_omega.isTransitive.mem_trans hj (zfNat_mem_omega r))
         have hjm : zfNat.{u} j' ∈ zfNat.{u} m :=
-          (zfNat_mem_zfNat_iff j' m).mpr (lt_trans ((zfNat_mem_zfNat_iff j' r).mp hj) hr.1)
+          zfNat_mem_iff.mpr (lt_trans (zfNat_mem_iff.mp hj) hr.1)
         have hv : v = apply s₂ (zfNat j') := (apply_eq_of_mem (isFunction_of_isFunc hF2) h2).symm
-        rw [hv, ← hrmin j' ((zfNat_mem_zfNat_iff j' r).mp hj)]
+        rw [hv, ← hrmin j' (zfNat_mem_iff.mp hj)]
         exact pair_apply_mem (isFunction_of_isFunc hF1) ((dom_eq_of_isFunc hF1).symm ▸ hjm)
   · exact Or.inr (Or.inr ⟨n₂, hn₂, n₁, hn₁, hF2, hF1, Or.inl hgt⟩)
 
@@ -1973,8 +1960,8 @@ theorem wellFounded_lexFinSeqLt {A R : ZFSet.{u}} (hR : IsStrictWellOrder A R) :
         obtain ⟨r, rfl⟩ := mem_omega_iff.mp
           (isOrdinal_omega.isTransitive.mem_trans hj (zfNat_mem_omega n))
         have hr1 : zfNat.{u} (r + 1) ∈ zfNat.{u} (n + 1) :=
-          (zfNat_mem_zfNat_iff (r + 1) (n + 1)).mpr
-            (Nat.succ_lt_succ ((zfNat_mem_zfNat_iff r n).mp hj))
+          zfNat_mem_iff.mpr
+            (Nat.succ_lt_succ (zfNat_mem_iff.mp hj))
         obtain ⟨v, hrv, huniq⟩ := hsF.2 _ hr1
         have hvA : v ∈ A := (ZFSet.pair_mem_prod.mp (hsF.1 hrv)).2
         refine ⟨v, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hj, hvA⟩, zfNat r, hj, v, hvA,
@@ -2022,14 +2009,14 @@ theorem wellFounded_lexFinSeqLt {A R : ZFSet.{u}} (hR : IsStrictWellOrder A R) :
             (dom_eq_of_isFunc hF2).symm.trans (dom_eq_of_isFunc hsF)
           subst hn2
           obtain ⟨m, rfl⟩ := mem_omega_iff.mp hn₁
-          exact ih m ((zfNat_mem_zfNat_iff m (n + 1)).mp hlt) t hF1
+          exact ih m (zfNat_mem_iff.mp hlt) t hF1
         · have hn1 : n₁ = zfNat.{u} (n + 1) :=
             (dom_eq_of_isFunc hF2).symm.trans (dom_eq_of_isFunc hsF)
           subst hn1
           obtain ⟨r, rfl⟩ := mem_omega_iff.mp
             (isOrdinal_omega.isTransitive.mem_trans hk (zfNat_mem_omega (n + 1)))
           have h0in : zfNat.{u} 0 ∈ zfNat.{u} (n + 1) :=
-            (zfNat_mem_zfNat_iff 0 (n + 1)).mpr (Nat.zero_lt_succ n)
+            zfNat_mem_iff.mpr (Nat.zero_lt_succ n)
           have ht0A : apply t.val (zfNat.{u} 0) ∈ A := apply_mem_codomain hF1 h0in
           cases r with
           | zero =>
@@ -2044,15 +2031,15 @@ theorem wellFounded_lexFinSeqLt {A R : ZFSet.{u}} (hR : IsStrictWellOrder A R) :
               t hF1 rfl rfl
           | succ r =>
             have h0lt : zfNat.{u} 0 ∈ zfNat.{u} (r + 1) :=
-              (zfNat_mem_zfNat_iff 0 (r + 1)).mpr (Nat.zero_lt_succ r)
+              zfNat_mem_iff.mpr (Nat.zero_lt_succ r)
             have ht0s : apply t.val (zfNat.{u} 0) = apply s.val (zfNat.{u} 0) := by
               have hpairT : ZFSet.pair (zfNat.{u} 0) (apply t.val (zfNat.{u} 0)) ∈ t.val :=
                 pair_apply_mem (isFunction_of_isFunc hF1) ((dom_eq_of_isFunc hF1).symm ▸ h0in)
               exact (apply_eq_of_mem (isFunction_of_isFunc hsF) (heq _ h0lt _ ht0A hpairT)).symm
             have hSubLt : LexFinSeqLt ZFSet.omega A R (shiftDown t.val) (shiftDown s.val) := by
               have hrn : zfNat.{u} r ∈ zfNat.{u} n :=
-                (zfNat_mem_zfNat_iff r n).mpr
-                  (Nat.lt_of_succ_lt_succ ((zfNat_mem_zfNat_iff (r + 1) (n + 1)).mp hk))
+                zfNat_mem_iff.mpr
+                  (Nat.lt_of_succ_lt_succ (zfNat_mem_iff.mp hk))
               refine ⟨zfNat n, zfNat_mem_omega n, zfNat n, zfNat_mem_omega n,
                 hShiftF t.val hF1, hShiftF s.val hsF,
                 Or.inr ⟨rfl, zfNat r, hrn, fun j hj v hv hjt => ?_, v₁, hv₁A, v₂, hv₂A, ?_, ?_,
@@ -2062,8 +2049,8 @@ theorem wellFounded_lexFinSeqLt {A R : ZFSet.{u}} (hR : IsStrictWellOrder A R) :
                 obtain ⟨q, rfl⟩ := mem_omega_iff.mp
                   (isOrdinal_omega.isTransitive.mem_trans hj (zfNat_mem_omega r))
                 have hqlt : zfNat.{u} (q + 1) ∈ zfNat.{u} (r + 1) :=
-                  (zfNat_mem_zfNat_iff (q + 1) (r + 1)).mpr
-                    (Nat.succ_lt_succ ((zfNat_mem_zfNat_iff q r).mp hj))
+                  zfNat_mem_iff.mpr
+                    (Nat.succ_lt_succ (zfNat_mem_iff.mp hj))
                 exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hj', hv'⟩, zfNat q, hj',
                   v, hv', heq _ hqlt v hv' h1', rfl⟩
               · exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hrn, hv₁A⟩, zfNat r, hrn,
@@ -2085,7 +2072,7 @@ theorem wellFounded_lexFinSeqLt {A R : ZFSet.{u}} (hR : IsStrictWellOrder A R) :
             exact ihp _ hLex t hF1 rfl rfl
       intro s hsF
       have h0in : zfNat.{u} 0 ∈ zfNat.{u} (n + 1) :=
-        (zfNat_mem_zfNat_iff 0 (n + 1)).mpr (Nat.zero_lt_succ n)
+        zfNat_mem_iff.mpr (Nat.zero_lt_succ n)
       exact hStep (⟨apply s.val (zfNat 0), apply_mem_codomain hsF h0in⟩,
         ⟨shiftDown s.val, hShiftF s.val hsF⟩) s hsF rfl rfl
   refine ⟨fun s => ?_⟩

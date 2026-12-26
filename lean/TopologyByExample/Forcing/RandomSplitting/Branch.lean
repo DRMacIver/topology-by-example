@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.RandomSplitting.New
 public import TopologyByExample.Forcing.IndependentSplitting.CohenStep
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
@@ -162,7 +162,7 @@ theorem newBranch_strongIn (hG : IsGeneric (B.poset B.index_top) G)
   -- the restriction of the function to this set
   let T := T₀ ∩ C
   have hf'm {δ ρ : ZFSet.{u}} : ZFSet.pair δ ρ ∈ ZFSet.pairSep (fun δ ρ ↦ ZFSet.pair δ ρ ∈ f) T D ↔
-      δ ∈ T ∧ ρ ∈ D ∧ ZFSet.pair δ ρ ∈ f := Filling.pair_mem_pairSep
+      δ ∈ T ∧ ρ ∈ D ∧ ZFSet.pair δ ρ ∈ f := pair_mem_pairSep
   obtain ⟨Y, hY, hTY⟩ := exists_ground_table_prod hG hα' hD
     (pairSep_mem (P := fun δ ρ ↦ ZFSet.pair δ ρ ∈ f) (by tvdef) hT hDN)
   have hYm := (hTY (fsDomain M.carrier α)).mono
@@ -175,7 +175,7 @@ theorem newBranch_strongIn (hG : IsGeneric (B.poset B.index_top) G)
   have hEm₀ {p δ : ZFSet.{u}} : ZFSet.pair p δ ∈ ZFSet.pairSep (fun p δ ↦ ∃ ρ ∈ D,
       ZFSet.pair p (ZFSet.pair δ ρ) ∈ Y) (fsDomain M.carrier α) (aleph1In M.carrier) ↔
         p ∈ fsDomain M.carrier α ∧ δ ∈ aleph1In M.carrier ∧ ∃ ρ ∈ D,
-          ZFSet.pair p (ZFSet.pair δ ρ) ∈ Y := Filling.pair_mem_pairSep
+          ZFSet.pair p (ZFSet.pair δ ρ) ∈ Y := pair_mem_pairSep
   obtain ⟨ζ, hζ, F, hF, T', hT', hT'T, hT's, hT'r⟩ := exists_ready hG hi he hd hc hα' hiM hif h0 hii
     hT hTs (pairSep_mem (P := fun p δ ↦ ∃ ρ ∈ D, ZFSet.pair p (ZFSet.pair δ ρ) ∈ Y) (by tvdef) hDm
       hO) (fun δ hδ ↦ by
@@ -197,7 +197,7 @@ theorem newBranch_strongIn (hG : IsGeneric (B.poset B.index_top) G)
   have hEk {p δ : ZFSet.{u}} : ZFSet.pair p δ ∈ ZFSet.pairSep (fun p δ ↦ β ∈ δ ∧ ∃ ρ ∈ D,
       ZFSet.pair k ρ ∈ U ∧ ZFSet.pair p (ZFSet.pair δ ρ) ∈ Y) (fsDomain M.carrier α)
         (aleph1In M.carrier) ↔ p ∈ fsDomain M.carrier α ∧ δ ∈ aleph1In M.carrier ∧ β ∈ δ ∧ ∃ ρ ∈ D,
-          ZFSet.pair k ρ ∈ U ∧ ZFSet.pair p (ZFSet.pair δ ρ) ∈ Y := Filling.pair_mem_pairSep
+          ZFSet.pair k ρ ∈ U ∧ ZFSet.pair p (ZFSet.pair δ ρ) ∈ Y := pair_mem_pairSep
   refine works_of_ready hG hi he hd hc hα hl hC hdata hiM hif hii hv
     (pairSep_mem (P := fun p δ ↦ β ∈ δ ∧ ∃ ρ ∈ D, ZFSet.pair k ρ ∈ U ∧
       ZFSet.pair p (ZFSet.pair δ ρ) ∈ Y) (by tvdef) hDm hO) (fun p hp q hq δ hqp h2 ↦ ?_)

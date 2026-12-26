@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Preserve
-import all TopologyByExample.Forcing.CoherentTree.Branches
+import TopologyByExample.Forcing.CoherentTree.Branches
 
 /-!
 # Changing back from a translated cone

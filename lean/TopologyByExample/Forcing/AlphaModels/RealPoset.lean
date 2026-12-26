@@ -12,7 +12,6 @@ import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.IndependentSplitting.Centring
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionTight.Closure
-import all TopologyByExample.Forcing.HechlerIteration.Poset
 
 /-!
 # Posets of sets of natural numbers
@@ -63,7 +62,9 @@ namespace RealPoset
 
 variable (Q : RealPoset.{u})
 
-private noncomputable def asg (w P p q : ZFSet.{u}) : ℕ → ZFSet.{u}
+/-- The assignment which gives the first three variables the values `w`, `P`, `p` and all later ones
+the value `q`. -/
+@[expose] noncomputable def asg (w P p q : ZFSet.{u}) : ℕ → ZFSet.{u}
   | 0 => w
   | 1 => p
   | 2 => q
@@ -85,7 +86,7 @@ private theorem pure_asg {F : (ℕ → ZFSet.{u}) → Prop} (hF : PureDelta0 F) 
     | _ + 4 => rfl
   rw [this]
 
-private theorem exists_formulas : ∃ C L : (ℕ → ZFSet.{u}) → Prop, PureDelta0 C ∧ PureDelta0 L ∧
+theorem exists_formulas : ∃ C L : (ℕ → ZFSet.{u}) → Prop, PureDelta0 C ∧ PureDelta0 L ∧
     (∀ G U, C (asg ZFSet.omega primSet (natSet G) (natSet U)) ↔ Q.Cond G) ∧
     ∀ G U, L (asg ZFSet.omega primSet (natSet G) (natSet U)) ↔ Q.Le G U := by
   obtain ⟨C, hC, h⟩ := PAr.sentence Q.par_cond

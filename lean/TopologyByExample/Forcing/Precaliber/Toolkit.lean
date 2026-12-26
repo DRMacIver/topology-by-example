@@ -31,6 +31,7 @@ universe u
 namespace TopologyByExample.CccPrecaliber
 
 open Forcing Forcing.TransitiveModel Forcing.FilterMiller
+open TopologyByExample.Forcing (isOrdinal_omega)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 

@@ -10,7 +10,7 @@ import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import all TopologyByExample.Forcing.TowerAutomorphisms.Pairs
+import TopologyByExample.Forcing.TowerAutomorphisms.Pairs
 import TopologyByExample.Forcing.FilledTowers.Dense
 
 /-!
@@ -90,7 +90,7 @@ theorem exists_stem_code (ok : D.Ok N.carrier) (B : Book N) (hη : η ∈ aleph2
     exact ⟨fun h ↦ ⟨_, ha1, ha2, h⟩, fun ⟨a, _, h2, h3⟩ ↦ apply_eq_of_mem hf h2 ▸ h3⟩
 
 /-- Uncountably many of the conditions have the same last stem. -/
-private theorem exists_stem_piece (ok : D.Ok N.carrier) (hη : η ∈ aleph2In N.carrier)
+theorem exists_stem_piece (ok : D.Ok N.carrier) (hη : η ∈ aleph2In N.carrier)
     (hηT : η ∈ D.T)
     (hA : A ∈ N.carrier) (hAd : A ⊆ fsDomain N.carrier (insert η η))
     (hAu : ¬ IsCountableIn N.carrier A) (hAn : ∀ q ∈ A, η ∈ dom q ∧ ∃ k L, NormalAt D k L q)

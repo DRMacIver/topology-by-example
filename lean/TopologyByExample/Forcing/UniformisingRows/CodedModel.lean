@@ -14,8 +14,7 @@ import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.UniformisingRows.CodedStep
 import TopologyByExample.Forcing.UniformisingRows.NamedBook
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.QSetIteration.Model
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # A model of the forcing axiom for reducts with `non(ℳ) = ℵ₁`

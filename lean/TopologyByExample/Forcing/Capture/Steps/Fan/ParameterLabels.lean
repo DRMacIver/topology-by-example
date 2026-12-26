@@ -29,7 +29,6 @@ namespace TopologyByExample.Forcing.CaptureFan
 
 open TransitiveModel
 
-
 open CaptureIteration CaptureEvents Capture.Trace CaptureSmall CaptureSmall.Germ Filter
 
 open CaptureRank CaptureFrame CaptureTraces CaptureVertices
@@ -93,7 +92,7 @@ theorem internal (hs : s ∈ finSeqs ZFSet.omega) :
   have hv := trans (finSeqs_mem_of_mem (omega_mem (M := M.carrier))) hs
   have hd : Definable2 M.carrier fun t z ↦ p.Computes (apply A t) s z := by zfdef [r.formula]
   refine ⟨_, pairSep_mem hd r.base.mem_S r.base.mem_S, fun t ht z hz ↦ ?_⟩
-  exact Filling.pair_mem_pairSep.trans
+  exact pair_mem_pairSep.trans
     ((and_iff_right ht).trans ((and_iff_right hz).trans (r.computes hs ht)))
 
 end Parameters

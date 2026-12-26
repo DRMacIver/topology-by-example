@@ -10,11 +10,11 @@ public import TopologyByExample.Forcing.PnRows.Kinds
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.PnRows.RowSouslin
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerQSet.Separate
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
 # A `Q`-set from an iteration with four kinds of iterands
@@ -103,7 +103,7 @@ theorem existsQSetIn (h : IsKindBook B A B₀ m) {x i : ZFSet.{u}} (hB : Codes M
       (by simpa using ⟨hA, hxN⟩)).of_iff fun _ _ ↦ Iff.rfl) (hsub h1M) (hsub h1M)
   have hSm {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In M.carrier) :
       ZFSet.pair ∅ ξ ∈ S ↔ apply x ξ ∈ A' := by
-    refine Filling.pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨h0, hξ, rfl, _, h, pair_apply hB.func hξ⟩⟩
+    refine pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨h0, hξ, rfl, _, h, pair_apply hB.func hξ⟩⟩
     rintro ⟨-, -, -, y, hy, hp⟩
     rwa [apply_eq_of_mem hxF hp]
   by_cases hS0 : S = ∅
@@ -129,7 +129,7 @@ theorem existsQSetIn (h : IsKindBook B A B₀ m) {x i : ZFSet.{u}} (hB : Codes M
   have hk := hkind _ hK
   rw [show B.listed (B.index_lt hα) F₀ _ = S from he] at hk
   obtain ⟨e, heK, hc⟩ := hk.avoid (not_isSouslinOrder_of_one fun y hy ↦
-    empty_ne_zfNat_one (Filling.pair_mem_pairSep.mp hy).2.2.1.symm) hSne hS0
+    empty_ne_zfNat_one (pair_mem_pairSep.mp hy).2.2.1.symm) hSne hS0
   have hsK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   have hSK : S ∈ (M.extend _ hK).carrier := he ▸
     fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hsK hF₀
@@ -138,14 +138,14 @@ theorem existsQSetIn (h : IsKindBook B A B₀ m) {x i : ZFSet.{u}} (hB : Codes M
     fsIter_extend_subset B.mem B.func (ZFSet.mem_insert _ _) (ZFSet.mem_insert_of_mem _ hα)
       (fun _ h ↦ isOrdinal_aleph2In.isTransitive _ hα h) hK hG rfl
   obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ :=
-    b3_fsIter_stage_generic_filter M B.mem B.func hα (h.good α hα) hG
+    fsIter_stage_generic_filter M B.mem B.func hα (h.good α hα) hG
   have hBK := hsK hB.B_mem
   refine hB.exists_family hsub (values_mem (hKN (small_mem hBK hSK)) (hKN heK) hH) fun ξ hξ ↦ ?_
   rw [← hSm hξ]
   refine ⟨not_often_values hc hBK hSK (hsK h1M) heK hHO hdir hgen, fun hno ↦ ?_⟩
   by_contra hξS
   refine hno (often_values hc hBK hSK (hsK h1M) heK (hsK (trans h1M hξ)) hgen (hB.often hξ)
-    fun η hη ↦ hB.almost_disjoint hξ (Filling.pair_mem_pairSep.mp hη).2.1 fun he ↦ hξS (he ▸ hη))
+    fun η hη ↦ hB.almost_disjoint hξ (pair_mem_pairSep.mp hη).2.1 fun he ↦ hξS (he ▸ hη))
 
 end IsKindBook
 

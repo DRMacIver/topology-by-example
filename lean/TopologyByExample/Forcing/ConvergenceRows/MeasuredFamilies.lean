@@ -14,7 +14,7 @@ import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.Examples.PFAImpliesOCA
-import all TopologyByExample.Forcing.TreeIteration.SouslinPreserve
+import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
 
 /-!
 # Families of closed sets in a measured extension

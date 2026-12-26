@@ -16,8 +16,8 @@ import TopologyByExample.Forcing.PartitionForcing.Slalom
 import TopologyByExample.Forcing.SubOstaszewski.Preserve
 import TopologyByExample.Forcing.TreePoset.Params
 import TopologyByExample.Forcing.TreePoset.Promise
-import all TopologyByExample.Forcing.Iteration.CountableSupport
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Limits of finite support iterations which keep approximation systems tight

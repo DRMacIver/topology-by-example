@@ -10,11 +10,10 @@ public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.Internal.HTheta
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.PowerCollapse.Collapse
+import TopologyByExample.Forcing.PowerCollapse.Collapse
 import TopologyByExample.Forcing.QSetIteration.Truth
 import TopologyByExample.Forcing.Universe.QSet
-import all TopologyByExample.Forcing.Universe.Realised
-import all TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
+import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # The collapse of `2^ℵ₁` preserves the triviality of automorphisms
@@ -51,9 +50,9 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {A q δ c : ZFSet.{u}}
 
 /-- Increasing sequences of conditions of length less than `ω₂` have upper bounds. -/
 private theorem exists_bound_of_mem (hA : A ∈ M) (hδ : δ ∈ aleph2In M) (hc : c ∈ M)
-    (hcf : ZFSet.IsFunc δ (conds M A) c) (hq : q ∈ conds M A)
+    (hcf : ZFSet.IsFunc δ (collapseConds M A) c) (hq : q ∈ collapseConds M A)
     (hqc : ∀ η ∈ δ, q ⊆ apply c η) (hm : ∀ η ∈ δ, ∀ ζ ∈ η, apply c ζ ⊆ apply c η) :
-    ∃ p ∈ conds M A, q ⊆ p ∧ ∀ η ∈ δ, apply c η ⊆ p := by
+    ∃ p ∈ collapseConds M A, q ⊆ p ∧ ∀ η ∈ δ, apply c η ⊆ p := by
   have ho : ZFSet.IsOrdinal δ := isOrdinal_aleph2In.mem hδ
   have hδM : δ ∈ M := trans aleph2In_mem hδ
   by_cases h0 : ∃ η, η ∈ δ
@@ -67,8 +66,8 @@ private theorem exists_bound_of_mem (hA : A ∈ M) (hδ : δ ∈ aleph2In M) (hc
     obtain ⟨η, hη⟩ := mem_ran.mp hu
     exact ⟨η, (ZFSet.pair_mem_prod.mp (hcf.1 hη)).1,
       (apply_eq_of_mem (isFunction_of_isFunc hcf) hη).symm ▸ hx⟩
-  have hC {η : ZFSet.{u}} (hη : η ∈ δ) := (mem_conds hA).mp (apply_mem_codomain hcf hη)
-  refine ⟨ZFSet.sUnion (ran c), (mem_conds hA).mpr ⟨sUnion_mem (ran_mem hc), fun x hx ↦ ?_,
+  have hC {η : ZFSet.{u}} (hη : η ∈ δ) := (mem_collapseConds hA).mp (apply_mem_codomain hcf hη)
+  refine ⟨ZFSet.sUnion (ran c), (mem_collapseConds hA).mpr ⟨sUnion_mem (ran_mem hc), fun x hx ↦ ?_,
     ⟨fun x hx ↦ ?_, fun a b₁ b₂ hb₁ hb₂ ↦ ?_⟩, ?_⟩, fun x hx ↦ hsub hη₀ (hqc _ hη₀ hx),
     fun η hη ↦ hsub hη⟩
   · obtain ⟨η, hη, hx⟩ := hinv hx
@@ -89,23 +88,23 @@ private theorem exists_bound_of_mem (hA : A ∈ M) (hδ : δ ∈ aleph2In M) (hc
 conditions, with a member that has any given one of them. -/
 private theorem exists_chain (hA : A ∈ M) {R : ZFSet.{u} → ZFSet.{u} → Prop}
     (hR : Definable2 M R)
-    (hd : ∀ ξ ∈ aleph2In M, ∀ p ∈ conds M A, q ⊆ p → ∃ r ∈ conds M A, p ⊆ r ∧ R ξ r)
-    (hq : q ∈ conds M A) :
-    ∃ D ∈ M, D ⊆ conds M A ∧ (∀ p ∈ D, q ⊆ p) ∧ (∀ p ∈ D, ∀ r ∈ D, p ⊆ r ∨ r ⊆ p) ∧
+    (hd : ∀ ξ ∈ aleph2In M, ∀ p ∈ collapseConds M A, q ⊆ p → ∃ r ∈ collapseConds M A, p ⊆ r ∧ R ξ r)
+    (hq : q ∈ collapseConds M A) :
+    ∃ D ∈ M, D ⊆ collapseConds M A ∧ (∀ p ∈ D, q ⊆ p) ∧ (∀ p ∈ D, ∀ r ∈ D, p ⊆ r ∨ r ⊆ p) ∧
       ∀ ξ ∈ aleph2In M, ∃ p ∈ D, R ξ p := by
-  have hP := conds_mem hA
+  have hP := collapseConds_mem hA
   have h2 : aleph2In M ∈ M := aleph2In_mem
   have ho := isOrdinal_aleph2In (M := M)
   let Step (ξ c p : ZFSet.{u}) := q ⊆ p ∧
-    (∀ η ∈ ξ, ∀ r ∈ conds M A, ZFSet.pair η r ∈ c → r ⊆ p) ∧ R ξ p
+    (∀ η ∈ ξ, ∀ r ∈ collapseConds M A, ZFSet.pair η r ∈ c → r ⊆ p) ∧ R ξ p
   have hStep : Definable3 M Step := by
     have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ρ 3 ⊆ ρ 2 ∧
         ∀ η ∈ ρ 0, ∀ r ∈ ρ 4, ZFSet.pair η r ∈ ρ 1 → r ⊆ ρ 2) :=
       (PureDelta0.subset 3 2).and (PureDelta0.ball 0 (PureDelta0.ball 5
         ((PureDelta0.pair_mem 1 0 3).imp (PureDelta0.subset 0 4))))
-    exact ((h.toDefinable3 (M := M) [q, conds M A] (by simp [hP, trans hP hq])).and
+    exact ((h.toDefinable3 (M := M) [q, collapseConds M A] (by simp [hP, trans hP hq])).and
       (hR.reindex (fun | 0 => 0 | _ => 2))).of_iff fun _ _ ↦ and_assoc
-  have hprev {δ c : ZFSet.{u}} (hcf : ZFSet.IsFunc δ (conds M A) c)
+  have hprev {δ c : ZFSet.{u}} (hcf : ZFSet.IsFunc δ (collapseConds M A) c)
       (hs : ∀ η ∈ δ, Step η (restrict c η) (apply c η)) (hδ : ZFSet.IsOrdinal δ) :
       (∀ η ∈ δ, q ⊆ apply c η) ∧ ∀ η ∈ δ, ∀ ζ ∈ η, apply c ζ ⊆ apply c η := by
     refine ⟨fun η hη ↦ (hs η hη).1, fun η hη ζ hζ ↦ ?_⟩
@@ -187,7 +186,7 @@ theorem automorphismsInducedIn_collapse (hc : ContinuumEqAleph2In M.carrier)
   have hW : W ∈ M.carrier := powersetIn_mem hO
   have hV : V ∈ M.carrier := powersetIn_mem (prod_mem hO hO)
   have h2 : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
-  have hP := conds_mem hA
+  have hP := collapseConds_mem hA
   have hN := collapseAleph2_noNewAleph1Sequences M hA hG
   intro F hF hFf hFl
   rw [hN.powersetIn_omega_eq] at hFf hFl ⊢
@@ -204,14 +203,14 @@ theorem automorphismsInducedIn_collapse (hc : ContinuumEqAleph2In M.carrier)
     (consts := [W, ZFSet.omega, V]) bad_def.toPureFormula (Z := {∅})
     (singleton_mem (empty_mem _)) (by simp [hσ, hσn]) (by simp [hW, hO, hV])
   obtain ⟨p₀, hp₀, hp₀X⟩ := (hXt G hG ∅ (ZFSet.mem_singleton.mpr rfl)).mp hbad
-  have hp₀P : p₀ ∈ conds M.carrier A := hG.subset hp₀
+  have hp₀P : p₀ ∈ collapseConds M.carrier A := hG.subset hp₀
   have hbadK {K : Set ZFSet.{u}} (hK : IsGeneric P K) (h0 : p₀ ∈ K) : Bad W V (val K σ) :=
     ((hXf _ _).mp hp₀X).2.2 K hK h0
   have hval {K : Set ZFSet.{u}} (hK : IsGeneric P K) {p z : ZFSet.{u}} (hp : p ∈ K)
       (hz : ZFSet.pair p z ∈ E) : z ∈ val K σ := ((hEf _ _).mp hz).2.2 K hK hp
   have hforce {K : Set ZFSet.{u}} (hK : IsGeneric P K) {z : ZFSet.{u}} (hz : z ∈ ZFSet.prod W W)
       (h : z ∈ val K σ) : ∃ p ∈ K, ZFSet.pair p z ∈ E := (hEt K hK z hz).mp h
-  have hmono {p r z : ZFSet.{u}} (hr : r ∈ conds M.carrier A) (hpr : p ⊆ r)
+  have hmono {p r z : ZFSet.{u}} (hr : r ∈ collapseConds M.carrier A) (hpr : p ⊆ r)
       (h : ZFSet.pair p z ∈ E) : ZFSet.pair r z ∈ E := by
     obtain ⟨hp, hz, h⟩ := (hEf _ _).mp h
     exact (hEf _ _).mpr ⟨hr, hz, fun K hK hrK ↦
@@ -261,7 +260,7 @@ theorem automorphismsInducedIn_collapse (hc : ContinuumEqAleph2In M.carrier)
     obtain ⟨r₁, hr₁, hpr, h1r⟩ := hdir hpK hp₁
     obtain ⟨r₂, hr₂, h2r, h3r⟩ := hdir hp₂ hp₃
     obtain ⟨r, hr, h1, h2⟩ := hdir hr₁ hr₂
-    have hrP : r ∈ conds M.carrier A := hK.subset hr
+    have hrP : r ∈ collapseConds M.carrier A := hK.subset hr
     refine ⟨r, hrP, fun x hx ↦ h1 (hpr hx), fun t' _ ht' ↦ ?_, fun u' _ hu' hfin ↦ ?_⟩
     · obtain rfl := (isFunction_of_isFunc hef).2 _ _ _ htξ ht'
       exact ⟨⟨y, hyW, hmono hrP (fun x hx ↦ h1 (h1r hx)) h₁⟩, x, hx, x', hx',

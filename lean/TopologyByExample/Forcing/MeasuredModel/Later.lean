@@ -17,7 +17,7 @@ import TopologyByExample.Forcing.RandomGuess.Mix
 import TopologyByExample.Forcing.RandomGuess.Translate
 import TopologyByExample.Forcing.NoNewReals.NameChain
 import TopologyByExample.Forcing.RandomGuess.TotallyProper
-import all TopologyByExample.Forcing.LaverHitting.Successor
+import TopologyByExample.Forcing.LaverHitting.Successor
 
 /-!
 # Generic sets which keep a point off the narrow slaloms

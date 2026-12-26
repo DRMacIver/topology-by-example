@@ -92,7 +92,7 @@ theorem primrec_testList : Primrec testList := Primrec.option_getD.comp .decode 
 def HitCode (κ n c : ℕ) : Prop := ∃ (j : Index) (w : Str), encode (encode j, w) = c ∧
   j.1.length ≤ κ ∧ (∀ x ∈ testList n, x.1 < κ) ∧ Hit (Listed (testList n)) j w
 
-private theorem ar_hitCode {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) :
+theorem ar_hitCode {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) :
     Ar 𝒩 fun p : ℕ × ℕ × ℕ ↦ HitCode p.1 p.2.1 p.2.2 := by
   have h1 := primrec_testList
   unfold HitCode Hit Long Vals fib Listed
@@ -286,7 +286,7 @@ def rowOf (M : Set ZFSet.{u}) [TransitiveModel M] (D₀ : ZFSet.{u}) (e : ℕ) :
       ∃ x ∈ grid, x = ZFSet.pair (zfNat e) m ∧ ZFSet.pair p (ZFSet.pair x a) ∈ D₀)
     (ZFSet.prod (laverP M) (ZFSet.prod ZFSet.omega tests))
 
-private theorem mem_rowOf {W₀ D₀ a : ZFSet.{u}} (h : Table (laverPoset M) grid tests W₀ D₀) {e : ℕ}
+theorem mem_rowOf {W₀ D₀ a : ZFSet.{u}} (h : Table (laverPoset M) grid tests W₀ D₀) {e : ℕ}
     {m : ZFSet.{u}} : ZFSet.pair p (ZFSet.pair m a) ∈ rowOf M D₀ e ↔
       ZFSet.pair p (ZFSet.pair (ZFSet.pair (zfNat e) m) a) ∈ D₀ := by
   rw [rowOf, ZFSet.mem_sep]

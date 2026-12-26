@@ -79,7 +79,7 @@ private theorem pureDelta0_centred : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
   PureDelta0.ball 8 (PureDelta0.ball 7 ((PureDelta0.ball 0 (PureDelta0.pair_mem 0 2 4)).imp
     (PureDelta0.bex 5 (PureDelta0.ball 1 (PureDelta0.pair_mem 1 0 4)))))
 
-private theorem pureFormula_settles : PureFormula (fun (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) ↦
+theorem pureFormula_settles : PureFormula (fun (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) ↦
     ∀ E ∈ T, E ⊆ ρ 10 → (∀ ζ ∈ ρ 3, ∀ η ∈ ρ 3, ZFSet.pair ζ η ∈ ρ 0 →
       ∀ i ∈ ρ 7, ZFSet.pair η i ∈ E → ZFSet.pair ζ i ∈ E) →
       ∀ ζ ∈ ρ 3, ∃ ζ' ∈ ρ 3, ZFSet.pair ζ' ζ ∈ ρ 0 ∧ ∀ i ∈ ρ 7,
@@ -91,7 +91,7 @@ private theorem pureFormula_settles : PureFormula (fun (T : Set ZFSet.{u}) (ρ :
       (PureDelta0.ball 7 ((PureDelta0.pair_mem 0 2 5).imp
         (PureDelta0.pair_mem 0 1 4).not))))))))).toPureFormula
 
-private theorem pureFormula_preorder : PureFormula (fun (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) ↦
+theorem pureFormula_preorder : PureFormula (fun (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) ↦
     (∀ ξ ∈ ρ 3, ZFSet.pair ξ ξ ∈ ρ 0) ∧ (∀ ξ ∈ ρ 3, ZFSet.pair ξ (ρ 9) ∈ ρ 0) ∧
     (∀ ξ ∈ ρ 3, ∀ η ∈ ρ 3, ∀ ζ ∈ ρ 3, ZFSet.pair ξ η ∈ ρ 0 → ZFSet.pair η ζ ∈ ρ 0 →
       ZFSet.pair ξ ζ ∈ ρ 0) ∧
@@ -106,7 +106,7 @@ private theorem pureFormula_preorder : PureFormula (fun (T : Set ZFSet.{u}) (ρ 
           (PureDelta0.pair_mem 0 1 4))).not)))).imp
             (PureDelta0.bex 4 (PureDelta0.ball 1 (PureDelta0.mem 1 0).not))).toPureFormula)))
 
-private theorem pureFormula_prop (s : Prop) :
+theorem pureFormula_prop (s : Prop) :
     PureFormula (fun (_ : Set ZFSet.{u}) (_ : ℕ → ZFSet.{u}) ↦ s) := by
   by_cases h : s
   · exact (PureDelta0.eq 0 0).toPureFormula.of_iff fun _ _ ρ _ ↦ ⟨fun _ ↦ h, fun _ ↦ rfl⟩
@@ -114,7 +114,7 @@ private theorem pureFormula_prop (s : Prop) :
       ⟨fun h' ↦ (h' rfl).elim, fun h' ↦ (h h').elim⟩
 
 /-- The class with its parameters written out. -/
-private def NiceRaw (s : Prop) (N : Set ZFSet.{u}) (R c e W Z F Fn I w z WI : ZFSet.{u}) : Prop :=
+@[expose] def NiceRaw (s : Prop) (N : Set ZFSet.{u}) (R c e W Z F Fn I w z WI : ZFSet.{u}) : Prop :=
   ((∀ ξ ∈ W, ZFSet.pair ξ ξ ∈ R) ∧ (∀ ξ ∈ W, ZFSet.pair ξ z ∈ R) ∧
     (∀ ξ ∈ W, ∀ η ∈ W, ∀ ζ ∈ W, ZFSet.pair ξ η ∈ R → ZFSet.pair η ζ ∈ R → ZFSet.pair ξ ζ ∈ R) ∧
     ∀ A ∈ N, (∀ p ∈ A, p ∈ W ∧ ∀ q ∈ A, p ≠ q →
@@ -129,14 +129,14 @@ private def NiceRaw (s : Prop) (N : Set ZFSet.{u}) (R c e W Z F Fn I w z WI : ZF
       ∀ i ∈ I, ZFSet.pair η i ∈ E → ZFSet.pair ζ i ∈ E) → ∀ ζ ∈ W, ∃ ζ' ∈ W, ZFSet.pair ζ' ζ ∈ R ∧
       ∀ i ∈ I, ZFSet.pair ζ' i ∈ E ∨ ∀ η ∈ W, ZFSet.pair η ζ' ∈ R → ZFSet.pair η i ∉ E))
 
-private theorem pureFormula_niceRaw (s : Prop) :
+theorem pureFormula_niceRaw (s : Prop) :
     PureFormula (fun (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) ↦ NiceRaw s T (ρ 0) (ρ 1) (ρ 2) (ρ 3)
       (ρ 4) (ρ 5) (ρ 6) (ρ 7) (ρ 8) (ρ 9) (ρ 10)) :=
   pureFormula_preorder.and
     ((pureDelta0_linked.toPureFormula.and pureDelta0_centred.toPureFormula).or
       ((pureFormula_prop s).and pureFormula_settles))
 
-private theorem niceBy_iff {d : EscapeData.{u}} {Fn I : ZFSet.{u}} {s : Prop} {N : Set ZFSet.{u}}
+theorem niceBy_iff {d : EscapeData.{u}} {Fn I : ZFSet.{u}} {s : Prop} {N : Set ZFSet.{u}}
     {R c e : ZFSet.{u}} : NiceBy d Fn I s N R c e ↔
       NiceRaw s N R c e d.W d.Z d.F Fn I ZFSet.omega ∅ (ZFSet.prod d.W I) :=
   and_congr ⟨fun h ↦ ⟨h.refl, h.top, h.trans, h.bounded⟩, fun h ↦ ⟨h.1, h.2.1, h.2.2.1, h.2.2.2⟩⟩

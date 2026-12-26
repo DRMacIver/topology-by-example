@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Insert
 import TopologyByExample.Forcing.Examples.PFADefs
-import all TopologyByExample.Forcing.Examples.NSVGammaNModel
+import TopologyByExample.Forcing.Examples.NSVGammaNModel
 
 /-!
 # Club many heights of elementary submodels

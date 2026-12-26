@@ -11,7 +11,6 @@ public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 public import TopologyByExample.Forcing.UniformisingRows.CodedClass
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Layer025
-import all TopologyByExample.Forcing.QSetIteration.Apply
 
 /-!
 # Reductions of posets of an inner model
@@ -54,7 +53,7 @@ theorem nsvFinSubsetsIn_eq {A : ZFSet.{u}} (hA : A ∈ V) :
   ZFSet.ext fun _ ↦ (mem_nsvFinSubsetsIn hA).trans (mem_b3FinSubsetsIn hA).symm
 
 /-- A finite set of conditions with one colour has a lower bound in a reduct. -/
-private theorem IsReduct.exists_le {Q₀ : ForcingPoset V} {Q : ForcingPoset N} (h : IsReduct Q₀ Q)
+theorem IsReduct.exists_le {Q₀ : ForcingPoset V} {Q : ForcingPoset N} (h : IsReduct Q₀ Q)
     {f n : ZFSet.{u}} (hc : ∀ F ∈ nsvFinSubsetsIn V Q₀.P, (∀ p ∈ F, ZFSet.pair p n ∈ f) →
       ∃ r ∈ Q₀.P, ∀ p ∈ F, Q₀.Le r p) {S : Set ZFSet.{u}} (hS : S.Finite)
     (hSQ : ∀ p ∈ S, p ∈ Q.P ∧ ZFSet.pair p n ∈ f) : ∃ r ∈ Q.P, ∀ p ∈ S, Q.Le r p := by
@@ -97,7 +96,7 @@ theorem IsReduct.hasCCC (hVN : V ⊆ N) {Q₀ : ForcingPoset V} {Q : ForcingPose
     exact hanti.2 p hp q hq hne ⟨r, hr, hrS p (.inl rfl), hrS q (.inr rfl)⟩
 
 /-- The code of compatibility of a poset of `V` under an injection into `ω₁`. -/
-private theorem exists_code {W ω f i : ZFSet.{u}} (Q₀ : ForcingPoset V) (hW : W ∈ V)
+theorem exists_code_of_injection {W ω f i : ZFSet.{u}} (Q₀ : ForcingPoset V) (hW : W ∈ V)
     (hω : ω ∈ V) (h0 : ∅ ∈ ω) (hωW : ω ⊆ W) (hf : f ∈ V) (hff : ZFSet.IsFunc Q₀.P ω f) (hi : i ∈ V)
     (hii : IsInjection Q₀.P W i) :
     (∃ r ∈ powersetIn V (ZFSet.prod W W), ∀ p ∈ Q₀.P, ∀ q ∈ Q₀.P, Q₀.Compat p q ↔
@@ -196,7 +195,7 @@ theorem exists_codedNice (hVN : V ⊆ N) {d : EscapeData.{u}} (hd : d.In N)
     obtain ⟨e, he, hef, hei⟩ :=
       exists_comp (hVN hWV) (hVN Q₀.P_mem) hπ hπ₀ (hVN hWV) (hVN hi) hii.1
     obtain ⟨⟨r, hr, hrc⟩, g, hg, hgt, hgf⟩ :=
-      exists_code Q₀ hWV hω ZFSet.omega_zero hωW hf hff hi hii
+      exists_code_of_injection Q₀ hWV hω ZFSet.omega_zero hωW hf hff hi hii
     have hπP {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In V) : apply π ξ ∈ Q.P := apply_mem_codomain hπf hξ
     refine ⟨e, he, hef.1, hbd, .inl ⟨hef, ⟨r, hr, fun ξ hξ η hη ↦ ?_⟩, g, hg, hgt,
       fun n hn A hA hAn ↦ ?_⟩⟩

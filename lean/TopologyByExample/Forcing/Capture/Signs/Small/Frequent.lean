@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Big
-import all TopologyByExample.Forcing.Capture.Signs.Small.Big
 
 /-!
 # Recurrence at a fixed order

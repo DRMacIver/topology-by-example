@@ -7,11 +7,10 @@ module
 
 public import TopologyByExample.Forcing.FSRandom.BoundingStep
 public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-import all TopologyByExample.Forcing.Examples.DominatingNumberBase
-import all TopologyByExample.Forcing.FSRandom.TreeSpec
-import all TopologyByExample.Forcing.FSRandom.Spec
-import all TopologyByExample.Forcing.FSRandom.Exhaust
-import all TopologyByExample.Forcing.FSRandom.BoundingStep
+import TopologyByExample.Forcing.Examples.DominatingNumberBase
+import TopologyByExample.Forcing.FSRandom.TreeSpec
+import TopologyByExample.Forcing.FSRandom.Spec
+import TopologyByExample.Forcing.FSRandom.Exhaust
 
 /-!
 # Skolem Closure Helpers for Bounding Number `𝔟 = ℵ₁` in FS-Iterated Random Forcing

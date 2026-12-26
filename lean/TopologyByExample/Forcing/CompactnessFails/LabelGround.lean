@@ -13,9 +13,9 @@ import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.CompactnessFails.ShortHechler
-import all TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Grounds for iterations with labels
@@ -90,7 +90,7 @@ theorem exists_pair_tower : ∃ K M : CTM.{u}, K.carrier ⊆ M.carrier ∧ CHIn 
         ∀ (N : Set ZFSet.{u}) [TransitiveModel N], M.carrier ⊆ N →
           aleph1In N = aleph1In M.carrier → IsBinarySouslinTreeIn N W → SouslinPairIn N := by
   obtain ⟨M, hGCH, W, hW, hWT, hN⟩ := exists_ctm_gch_souslinPair.{u}
-  obtain ⟨b, hb, hbf, hSC, hHit⟩ := b3_exists_sigmaCentred_book (M := M.carrier) hGCH
+  obtain ⟨b, hb, hbf, hSC, hHit⟩ := exists_sigmaCentred_book_of_gch (M := M.carrier) hGCH
   let hκ : aleph2In M.carrier ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
     ZFSet.mem_insert _ _
   let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) hκ

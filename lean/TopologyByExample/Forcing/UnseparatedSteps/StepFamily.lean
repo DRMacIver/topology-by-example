@@ -83,7 +83,7 @@ theorem nonemptyRows_pairRows : NonemptyRows (pairRows p) := by
   · obtain ⟨m, hm, i, hi, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hm, hi⟩
   · obtain ⟨i, hi, h⟩ := hp.exists_code hm empty_mem_zfNat_two
-    exact ⟨i, hi, Filling.pair_mem_pairSep.mpr ⟨hm, hi, _, empty_mem_zfNat_two, h⟩⟩
+    exact ⟨i, hi, pair_mem_pairSep.mpr ⟨hm, hi, _, empty_mem_zfNat_two, h⟩⟩
 
 end Coding
 
@@ -133,10 +133,10 @@ theorem exists_stepFamily (hN : InseparableStepsIn N) (hA : A ∈ N)
   have hS : S ∈ N := pairSep_mem (by zfdef) hO hO
   have hT' : T ∈ N := pairSep_mem (by zfdef) hO hO
   have hSi {δ β : ZFSet.{u}} : ZFSet.pair δ β ∈ S ↔ δ ∈ C ∧ ZFSet.pair δ β ∈ g :=
-    Filling.pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨(hin h.2).1, (hin h.2).2, h⟩⟩
+    pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨(hin h.2).1, (hin h.2).2, h⟩⟩
   have hTi {β γ : ZFSet.{u}} : ZFSet.pair β γ ∈ T ↔
       (∃ δ ∈ C, ZFSet.pair δ β ∈ g) ∧ ZFSet.pair β γ ∈ g :=
-    Filling.pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨(hin h.2).1, (hin h.2).2, h⟩⟩
+    pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨(hin h.2).1, (hin h.2).2, h⟩⟩
   let F := ZFSet.sep (fun B ↦ ∃ δ ∈ C, ∃ β ∈ aleph1In N, ∃ γ ∈ aleph1In N, ZFSet.pair δ β ∈ g ∧
     ZFSet.pair β γ ∈ g ∧ ∀ i ∈ ZFSet.omega, i ∈ B ↔ CodesSteps p A δ β γ i)
       (powersetIn N ZFSet.omega)
@@ -196,7 +196,7 @@ theorem exists_stepFamily (hN : InseparableStepsIn N) (hA : A ∈ N)
     push Not at h
     obtain ⟨m, hm, -, hmY, hmW⟩ := h ∅ ZFSet.omega_zero
     obtain ⟨i, hi, hmi, hni⟩ := hseq n hn m hm
-    obtain ⟨-, -, c, hc, hci⟩ := Filling.pair_mem_pairSep.mp hmi
+    obtain ⟨-, -, c, hc, hci⟩ := pair_mem_pairSep.mp hmi
     refine ⟨i, hi, hni, hBi.mpr ⟨hi, m, hm, .inl ⟨?_, ((hsteps δ (hCo hδ) β hβ hδβ).2 m hm).mp
       hmY⟩⟩⟩
     rcases mem_zfNat_two_iff.mp hc with rfl | rfl
@@ -255,7 +255,7 @@ theorem not_separatesSteps {o S T F W : ZFSet.{u}} (hpN : p ∈ N) (hp : IsCodin
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       exacts [⟨hm, .inl ⟨rfl, h'⟩⟩, ⟨hm, .inr ⟨rfl, h'⟩⟩]
     · rintro ⟨hm, ⟨rfl, h⟩ | ⟨rfl, h⟩⟩
-      · exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hm, one_mem_zfNat_two⟩, m, hm,
+      · exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hm, zfNat_one_mem_two⟩, m, hm,
           .inl ⟨rfl, h⟩⟩
       · exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hm, empty_mem_zfNat_two⟩, m, hm,
           .inr ⟨rfl, h⟩⟩
@@ -301,12 +301,12 @@ theorem not_separatesSteps {o S T F W : ZFSet.{u}} (hpN : p ∈ N) (hp : IsCodin
     fun i hi ↦ ZFSet.mem_sep.trans (and_iff_right hi)⟩
   obtain ⟨i, hiD, hiB⟩ := hit D hD𝒟 ⟨ZFSet.sep_subset, fun m hm ↦ by
     by_cases h : In s m
-    · obtain ⟨i, hi, hmi⟩ := hp.exists_code hm one_mem_zfNat_two
+    · obtain ⟨i, hi, hmi⟩ := hp.exists_code hm zfNat_one_mem_two
       exact ⟨i, ZFSet.mem_sep.mpr ⟨hi, m, hm, .inr ⟨hmi, h⟩⟩,
-        Filling.pair_mem_pairSep.mpr ⟨hm, hi, _, one_mem_zfNat_two, hmi⟩⟩
+        pair_mem_pairSep.mpr ⟨hm, hi, _, zfNat_one_mem_two, hmi⟩⟩
     · obtain ⟨i, hi, hmi⟩ := hp.exists_code hm empty_mem_zfNat_two
       exact ⟨i, ZFSet.mem_sep.mpr ⟨hi, m, hm, .inl ⟨hmi, h⟩⟩,
-        Filling.pair_mem_pairSep.mpr ⟨hm, hi, _, empty_mem_zfNat_two, hmi⟩⟩⟩
+        pair_mem_pairSep.mpr ⟨hm, hi, _, empty_mem_zfNat_two, hmi⟩⟩⟩
   obtain ⟨hi, m, hm, hmi⟩ := ZFSet.mem_sep.mp hiD
   obtain ⟨m', -, hmi'⟩ := (hBi i hi).mp hiB
   rcases hmi with ⟨hmi, h⟩ | ⟨hmi, h⟩ <;> rcases hmi' with ⟨hmi', h'⟩ | ⟨hmi', h'⟩ <;>

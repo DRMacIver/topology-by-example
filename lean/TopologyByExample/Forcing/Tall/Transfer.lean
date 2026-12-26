@@ -31,7 +31,7 @@ open TransitiveModel
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {W : ZFSet.{u}}
 
 /-- A surjection taking zero to the top of the order. -/
-private theorem onto (Q : ForcingPoset N) (hW : W ∈ N) (h0 : ∅ ∈ W)
+theorem onto (Q : ForcingPoset N) (hW : W ∈ N) (h0 : ∅ ∈ W)
     (hi : HasInjectionIn N Q.P W) :
     ∃ π ∈ N, ZFSet.IsFunc W Q.P π ∧ apply π ∅ = Q.one ∧
       ∀ p ∈ Q.P, ∃ x ∈ W, apply π x = p := by
@@ -143,7 +143,7 @@ theorem RowsFor.meetAt {A : ZFSet.{u} → Prop} {C : ForcingPoset N → Prop}
   have hR : R ∈ N := pairSep_mem (by zfdef) hW hW
   have hr (x) (hx : x ∈ W) (y) (hy : y ∈ W) :
       ZFSet.pair x y ∈ R ↔ Q.Le (apply π x) (apply π y) := by
-    refine Filling.pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨hx, hy, _, apply_mem_codomain hπf hx, _,
+    refine pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨hx, hy, _, apply_mem_codomain hπf hx, _,
       apply_mem_codomain hπf hy, hpp hx, hpp hy, h⟩⟩
     rintro ⟨-, -, p, -, q, -, h1, h2, h3⟩
     rwa [apply_eq_of_mem hpf h1, apply_eq_of_mem hpf h2]
@@ -163,9 +163,9 @@ theorem RowsFor.meetAt {A : ZFSet.{u} → Prop} {C : ForcingPoset N → Prop}
         obtain ⟨q, hq, he, hle⟩ := hd a ha _ hp
         obtain ⟨y, hy, hqy⟩ := hπs q hq
         subst q
-        exact ⟨y, hy, Filling.pair_mem_pairSep.mpr ⟨hi, hy, _, hq, hpp hy, fun b hb hbi ↦
+        exact ⟨y, hy, pair_mem_pairSep.mpr ⟨hi, hy, _, hq, hpp hy, fun b hb hbi ↦
           hfi.2 a ha b hb i hi hai hbi ▸ he⟩, (hr y hy x hx).mpr hle⟩
-      exact ⟨x, hx, Filling.pair_mem_pairSep.mpr ⟨hi, hx, _, hp, hpp hx,
+      exact ⟨x, hx, pair_mem_pairSep.mpr ⟨hi, hx, _, hp, hpp hx,
         fun a ha hai ↦ (hiA ⟨a, ha, hai⟩).elim⟩, (hr x hx x hx).mpr (Q.le_refl _ hp)⟩
   let B := ZFSet.sep (fun p ↦ ∃ x ∈ H, ZFSet.pair x p ∈ π) Q.P
   have hB : B ∈ N := sep_mem_of_definable (by zfdef) hP
@@ -179,7 +179,7 @@ theorem RowsFor.meetAt {A : ZFSet.{u} → Prop} {C : ForcingPoset N → Prop}
     exact ⟨_, hit hz, (hr z (hHW hz) x (hHW hx)).mp h1, (hr z (hHW hz) y (hHW hy)).mp h2⟩
   · obtain ⟨i, hi, -⟩ := hfi.1.2 a ha
     obtain ⟨x, hx, he⟩ := hmeet i (ZFSet.pair_mem_prod.mp (hfi.1.1 hi)).2
-    obtain ⟨-, -, p, hp, hxp, h⟩ := Filling.pair_mem_pairSep.mp he
+    obtain ⟨-, -, p, hp, hxp, h⟩ := pair_mem_pairSep.mp he
     exact ⟨p, ZFSet.mem_sep.mpr ⟨hp, x, hx, hxp⟩, h a ha hi⟩
 
 /-- Meet dense requirements for all small ccc posets. -/

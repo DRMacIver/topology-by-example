@@ -24,7 +24,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public noncomputable section
+@[expose] public noncomputable section
 
 universe u
 
@@ -37,7 +37,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {F I J x y z w a S : ZFSet.{u}}
 /-! ### Good ideals -/
 
 /-- A directed ideal on `ω₁` with an infinite member inside each uncountable set. -/
-@[expose] def IsGoodIdeal (V : Set ZFSet.{u}) [TransitiveModel V] (I : ZFSet.{u}) : Prop :=
+def IsGoodIdeal (V : Set ZFSet.{u}) [TransitiveModel V] (I : ZFSet.{u}) : Prop :=
   IsDirectedIdeal V (aleph1In V) I ∧
     ∀ S ∈ V, S ⊆ aleph1In V → IsCofinalAleph1In V S → ∃ x ∈ I, x ⊆ S ∧ {a | a ∈ x}.Infinite
 
@@ -51,13 +51,13 @@ theorem mem_goods : I ∈ goods V ↔ IsGoodIdeal V I := by
   exact (mem_ctbl aleph1In_mem).mpr ⟨trans h.1.mem hx, h.1.subset x hx, h.1.countable x hx⟩
 
 /-- The bounded form of being a good ideal. -/
-private def GoodForm (W C E PC PW I : ZFSet.{u}) : Prop :=
+def GoodForm (W C E PC PW I : ZFSet.{u}) : Prop :=
   (∀ e ∈ E, e ∈ I) ∧ (∀ x ∈ I, ∀ y ∈ C, y ⊆ x → y ∈ I) ∧
     (∀ x ∈ I, ∀ y ∈ I, ∃ z ∈ I, x ⊆ z ∧ y ⊆ z) ∧
     (∀ c ∈ PC, c ⊆ I → ∃ y ∈ I, ∀ x ∈ c, ∃ e ∈ E, ∀ a ∈ x, a ∈ y ∨ a ∈ e) ∧
     ∀ S ∈ PW, (∀ γ ∈ W, ∃ ξ ∈ S, γ ∈ ξ) → ∃ x ∈ I, x ⊆ S ∧ x ∉ E
 
-private theorem pureDelta0_goodForm : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+theorem pureDelta0_goodForm : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     GoodForm (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) (ρ 0)) :=
   ((PureDelta0.ball 3 (PureDelta0.mem 0 1)).and
     ((PureDelta0.ball 0 (.ball 3 ((PureDelta0.subset 0 1).imp (.mem 0 2)))).and
@@ -67,7 +67,7 @@ private theorem pureDelta0_goodForm : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     (PureDelta0.ball 5 ((PureDelta0.ball 2 (.bex 1 (.mem 1 0))).imp
       (.bex 1 ((PureDelta0.subset 0 1).and (PureDelta0.mem 0 5).not)))))))).of_iff fun _ ↦ Iff.rfl
 
-private theorem goodForm_iff (hI : I ∈ powersetIn V (ctbl V (aleph1In V))) :
+theorem goodForm_iff (hI : I ∈ powersetIn V (ctbl V (aleph1In V))) :
     GoodForm (aleph1In V) (ctbl V (aleph1In V)) (b3FinSubsetsIn V (aleph1In V))
       (ctbl V (ctbl V (aleph1In V))) (powersetIn V (aleph1In V)) I ↔ IsGoodIdeal V I := by
   have hW := aleph1In_mem (M := V)
@@ -119,7 +119,7 @@ theorem goods_mem : goods V ∈ V := by
 
 variable (V) in
 /-- The section of `z` at `I` is contained in a member of `I`. -/
-@[expose] def Fits (z I : ZFSet.{u}) : Prop :=
+def Fits (z I : ZFSet.{u}) : Prop :=
   ∃ s ∈ I, ∀ a ∈ aleph1In V, ZFSet.pair I a ∈ z → a ∈ s
 
 theorem Fits.mono (h : Fits V z I) (hy : y ⊆ z) : Fits V y I := by

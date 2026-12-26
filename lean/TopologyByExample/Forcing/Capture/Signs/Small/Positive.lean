@@ -45,12 +45,12 @@ theorem closed_bound {R : ZFSet.{u} → ZFSet.{u} → Prop} (hr : Definable2 V R
   obtain ⟨δ, hδ, hδ₀, h⟩ := exists_height ha hΞ h₀ (by
     intro a ha
     obtain ⟨ξ, hξ, he⟩ := he a ha
-    exact ⟨ξ, hξ, Filling.pair_mem_pairSep.mpr ⟨ha, hξ, he⟩⟩)
+    exact ⟨ξ, hξ, pair_mem_pairSep.mpr ⟨ha, hξ, he⟩⟩)
   refine ⟨δ, hδ, hδ₀, fun a hh ↦ ?_⟩
   have hak := mem_pool.mpr (show Small (aleph1In V) a from
     ⟨hh.1, fun _ hx ↦ isOrdinal_aleph1In.isTransitive _ hδ (hh.2 hx)⟩)
   obtain ⟨ξ, hξ, he⟩ := h a hak hh.1 hh.2
-  exact ⟨ξ, hξ, (Filling.pair_mem_pairSep.mp he).2.2⟩
+  exact ⟨ξ, hξ, (pair_mem_pairSep.mp he).2.2⟩
 
 theorem late_index (hδ : δ ∈ aleph1In V) (hξ : ξ ∈ δ) (hα : α ∈ aleph1In V) (he : α ∉ δ) :
     ξ ⊆ α := by

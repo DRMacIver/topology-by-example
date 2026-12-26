@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Effects
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Demanding the effects after the tree
@@ -28,7 +28,6 @@ open TransitiveModel TreePoset StageChoice ProperIteration
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {H K N α β θ x y z A B f : ZFSet.{u}}
   {t s r w : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
-
 
 variable {T L g : ZFSet.{u}} {φ ψ : ZFFormula}
 

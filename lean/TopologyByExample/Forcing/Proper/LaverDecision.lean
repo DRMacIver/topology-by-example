@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Internal.Selector
 public import TopologyByExample.Forcing.Proper.Laver
-import all TopologyByExample.Forcing.Proper.Laver
 import Mathlib.Data.Set.Finite.Range
 
 /-!
@@ -189,7 +188,7 @@ theorem definable1_laverHasColor (hT : IsLaverTree M T) (hD : D ∈ M) :
   exact ⟨fun ⟨S, _, h⟩ ↦ ⟨S, h⟩, fun ⟨S, h, h'⟩ ↦
     ⟨S, (laverPoset_le_iff.mp h).1.1, h, h'⟩⟩
 
-private theorem definable1_laver_child (hT : IsLaverTree M T) (ht : t ∈ T) :
+theorem definable1_laver_child (hT : IsLaverTree M T) (ht : t ∈ T) :
     Definable1 M (fun u ↦ ∃ k ∈ ZFSet.omega, u = snoc t k) := by
   have hw : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have ht' := TransitiveModel.trans hT.1 ht
@@ -282,7 +281,7 @@ private theorem definable1_no_color (hT : IsLaverTree M T) {D : ι → ZFSet.{u}
     exact ((definable1_laverHasColor hT (hD i)).not.and ih).of_iff fun _ _ ↦
       by simp only [Set.forall_mem_insert]
 
-private theorem no_color_succ (hT : IsLaverTree M T) (hs : IsLaverStem T s)
+theorem no_color_succ (hT : IsLaverTree M T) (hs : IsLaverStem T s)
     {D : ι → ZFSet.{u}} (hD : ∀ i, D i ∈ M) (t) (ht : t ∈ T) (hst : s ⊆ t)
     (hb : ∀ i, ¬ LaverHasColor M T (D i) t) (N) (hN : N ∈ ZFSet.omega) :
     ∃ k ∈ ZFSet.omega, N ∈ k ∧ snoc t k ∈ T ∧

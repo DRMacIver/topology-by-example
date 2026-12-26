@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Mathias.Pieces
 public import TopologyByExample.Forcing.Miller.Stage
 public import TopologyByExample.Forcing.Miller.ChainCondition
 public import TopologyByExample.Forcing.TreeIteration.Basic
-import all TopologyByExample.Forcing.Examples.LaverModel
+import TopologyByExample.Forcing.Examples.LaverModel
 
 /-!
 # The countable support iteration of Mathias forcing

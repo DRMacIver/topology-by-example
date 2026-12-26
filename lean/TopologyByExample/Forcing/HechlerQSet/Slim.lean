@@ -11,11 +11,10 @@ import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
-import all TopologyByExample.Forcing.TreeIteration.SouslinPreserve
-import all TopologyByExample.Forcing.QSetIteration.Model
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Layer028
 
 /-!
 # Destroying Souslin trees by posets with countable traces

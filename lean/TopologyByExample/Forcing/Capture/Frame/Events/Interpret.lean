@@ -119,7 +119,7 @@ theorem read_name (P : ForcingPoset V) (ht : T ∈ V) (ha : A ∈ V) (hn : IsNam
   have he := truth_mem hg (check_mem P.one_mem (trans ht h)) ha (isName_check P.one_mem_P t) hn
   rw [val_check hg.one_mem] at he
   rw [he]
-  exact exists_congr fun p ↦ and_congr_right fun hp ↦ Filling.pair_mem_pairSep.trans
+  exact exists_congr fun p ↦ and_congr_right fun hp ↦ pair_mem_pairSep.trans
     ((and_iff_right (hg.subset hp)).trans (and_iff_right h))
 
 /-- Every subset of the ground domain in an extension is read by an open code. -/

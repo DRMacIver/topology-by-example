@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.TreePoset.Model
 public import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import all TopologyByExample.Forcing.TreeIteration.SouslinPreserve
+import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
 import TopologyByExample.Forcing.RandomSouslin.Tree
 
 /-!

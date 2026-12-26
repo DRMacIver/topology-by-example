@@ -12,8 +12,9 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.OpenColouringRow.SquareChains
-import all TopologyByExample.Forcing.CoherentTree.Poset
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.CoherentTree.Poset
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.CohenSymmetry.Finite
 
 /-!
 # Souslin trees and colour pairs

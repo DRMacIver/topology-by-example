@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.AlphaModels.FairModel
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.HechlerIteration.Preserve
-import all TopologyByExample.Forcing.AlphaModels.Catching
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.HechlerIteration.Preserve
+import TopologyByExample.Forcing.AlphaModels.Catching
 
 /-!
 # Names for finite measures which test a fair sequence
@@ -36,9 +36,9 @@ open TransitiveModel PartitionTight Hechler RandomGuess Encodable CreatureQSet
 /-! ### Fair sequences and sets which are hit -/
 
 /-- The number codes a measure on the numbers from `m` on. -/
-private def Far (m : ℕ) (j : ZFSet.{u}) : Prop := ∃ f : Code, IsCode m f ∧ j = zfNat (encode f)
+@[expose] def Far (m : ℕ) (j : ZFSet.{u}) : Prop := ∃ f : Code, IsCode m f ∧ j = zfNat (encode f)
 
-private theorem exists_test {M : Set ZFSet.{u}} [TransitiveModel M] {X O : ZFSet.{u}} (hX : X ∈ M)
+theorem exists_test {M : Set ZFSet.{u}} [TransitiveModel M] {X O : ZFSet.{u}} (hX : X ∈ M)
     (hO : O ∈ M) (b : ℕ) : ∃ H ∈ M, ∀ η ∈ O, ∀ n : ℕ, ZFSet.pair η (zfNat n) ∈ H ↔
       ∃ f : Code, n = encode f ∧ Lin zeroCode zeroCode f (b + 1) (row X η) := by
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
@@ -77,7 +77,7 @@ private theorem exists_test {M : Set ZFSet.{u}} [TransitiveModel M] {X O : ZFSet
 
 /-- A sequence is fair if and only if it catches the sets of measures on all final segments, for
 each error. -/
-private theorem fair_iff {N : Set ZFSet.{u}} [TransitiveModel N] {X O : ZFSet.{u}}
+theorem fair_iff {N : Set ZFSet.{u}} [TransitiveModel N] {X O : ZFSet.{u}}
     {H : ℕ → ZFSet.{u}} (hH : ∀ b, ∀ η ∈ O, ∀ n : ℕ, ZFSet.pair η (zfNat n) ∈ H b ↔
       ∃ f : Code, n = encode f ∧ Lin zeroCode zeroCode f (b + 1) (row X η)) :
     Fair N X O ↔ ∀ b, Catches N Far (H b) O := by
@@ -99,7 +99,7 @@ private theorem fair_iff {N : Set ZFSet.{u}} [TransitiveModel N] {X O : ZFSet.{u
     exact ⟨f, zfNat_mem_natSet.mp hjT, hl⟩
 
 /-- A condition which forces the named set to meet all rows of a relation. -/
-private theorem exists_forces_rows {M : Set ZFSet.{u}} [TransitiveModel M] {P : ForcingPoset M}
+theorem exists_forces_rows {M : Set ZFSet.{u}} [TransitiveModel M] {P : ForcingPoset M}
     {Γ : ZFSet.{u}} (h : Hechler.IsCode P Γ) {G : Set ZFSet.{u}} (hG : IsGeneric P G)
     {E : ZFSet.{u}} (hEM : E ∈ M) (ho : ∀ m ∈ ZFSet.omega.{u}, ∃ j ∈ ZFSet.omega.{u},
       ZFSet.pair m j ∈ E ∧ ∃ q ∈ G, ZFSet.pair j q ∈ Γ) :
@@ -126,7 +126,7 @@ private theorem exists_forces_rows {M : Set ZFSet.{u}} [TransitiveModel M] {P : 
   exact hno ⟨j, hj, hmj, q, hjq, hs⟩
 
 /-- The pairs of a number and a code of a measure on the corresponding final segment. -/
-private theorem exists_rows (M : Set ZFSet.{u}) [TransitiveModel M] :
+theorem exists_rows (M : Set ZFSet.{u}) [TransitiveModel M] :
     ∃ E ∈ M, ∀ m : ℕ, ∀ j, ZFSet.pair (zfNat m) j ∈ E ↔ Far m j := by
   have h𝒩 : ArithClosed (reals M) := arithClosed_reals
   have hw : ZFSet.omega.{u} ∈ M := omega_mem

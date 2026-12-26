@@ -12,8 +12,8 @@ import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperModels.Cohen
-import all TopologyByExample.Forcing.AlphaModels.RealPoset
-import all TopologyByExample.Forcing.AlphaModels.SummableReals
+import TopologyByExample.Forcing.AlphaModels.RealPoset
+import TopologyByExample.Forcing.RandomGuess.Uniformity
 
 /-!
 # The poset of strings as an iterand with countable support

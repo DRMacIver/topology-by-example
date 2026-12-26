@@ -7,8 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Axiom
 public import TopologyByExample.Forcing.RandomSouslin.Models
-import all TopologyByExample.Forcing.RandomSouslin.Models
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import TopologyByExample.Forcing.CanjarIteration.Cardinals
 import TopologyByExample.Forcing.RandomSouslin.StrongLimit
 import TopologyByExample.Forcing.RandomExtension.Splitting

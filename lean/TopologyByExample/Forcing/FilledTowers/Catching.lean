@@ -8,10 +8,10 @@ module
 public import TopologyByExample.Forcing.RandomTreeIteration.Labels
 public import TopologyByExample.Forcing.FilledTowers.Coding
 public import TopologyByExample.Forcing.FilledTowers.Order
-import all TopologyByExample.Forcing.RandomTreeIteration.Labels
 import TopologyByExample.Forcing.QSetIteration.Limit
 import TopologyByExample.Forcing.QSetIteration.NoNew
 import TopologyByExample.Forcing.FilledTowers.CatchStep
+import TopologyByExample.Forcing.QSetIteration.Preserve
 
 /-!
 # Iterations with tower forcings keep catching families of sets
@@ -31,7 +31,7 @@ universe u
 
 namespace TopologyByExample.Forcing.MixedTower
 
-open TransitiveModel CanjarIteration Tower
+open TransitiveModel Tower
 
 /-- The relation used at every stage outside `D.T` has a clustered colouring, or a linked colouring
 with labels, or settles relations with values in `I`. -/

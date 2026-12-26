@@ -33,7 +33,7 @@ namespace TopologyByExample.Forcing.PartitionForcing.Different
 
 open TransitiveModel
 
-private theorem exists_point {N : Set ZFSet.{u}} [TransitiveModel N] : ∃ y, y ∈ N ∧ IsPoint y := by
+theorem exists_point {N : Set ZFSet.{u}} [TransitiveModel N] : ∃ y, y ∈ N ∧ IsPoint y := by
   have hw := omega_mem (M := N)
   refine ⟨ZFSet.prod ZFSet.omega (zfNat 1), prod_mem hw (trans hw (zfNat_mem_omega 1)),
     fun z hz ↦ ?_, fun n hn ↦ ⟨∅, ZFSet.pair_mem_prod.mpr ⟨hn, ZFSet.mem_insert _ _⟩,

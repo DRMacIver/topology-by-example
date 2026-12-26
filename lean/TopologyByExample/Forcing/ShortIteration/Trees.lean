@@ -194,7 +194,7 @@ theorem IsTreeSequence.nowhereDense (h : IsTreeSequence κ K τ) (hδ : δ ∈ �
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hb
   obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_lt (zfNat_mem_iff.mp hnb)
   obtain ⟨t, ht, htd, hst, hz⟩ := exists_zeros hs (dom_eq_of_isFunc hsf) j
-  have ht' := snoc_mem_rndBinSeqs ht one_mem_zfNat_two
+  have ht' := snoc_mem_rndBinSeqs ht zfNat_one_mem_two
   refine ⟨_, ht', fun p hp ↦ mem_snoc.mpr (.inr (hst hp)), fun hT ↦ ?_⟩
   refine (((h.2 δ hδ _).mp hT).2.2 _ hm β hβ _ hb hG _ ht' (fun _ h ↦ h) ?_).2
     ⟨zfNat (n + j), zfNat_mem_iff.mpr (Nat.lt_succ_self _), rfl, fun h ↦ ?_,

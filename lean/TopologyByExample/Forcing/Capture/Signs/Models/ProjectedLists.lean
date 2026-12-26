@@ -46,18 +46,18 @@ theorem Projection.listGraph (P : L.Projection I J ho h hj) (hs : S ∈ M.carrie
     exact Filling.pairSep_subset
   · intro p q u hqp h
     rw [eq] at h ⊢
-    obtain ⟨_, hu, t, ht, n, hn, z, hz, e, he⟩ := Filling.pair_mem_pairSep.mp h
-    exact Filling.pair_mem_pairSep.mpr ⟨hqp.mem_left, hu, t, ht, n, hn, z, hz, e,
+    obtain ⟨_, hu, t, ht, n, hn, z, hz, e, he⟩ := pair_mem_pairSep.mp h
+    exact pair_mem_pairSep.mpr ⟨hqp.mem_left, hu, t, ht, n, hn, z, hz, e,
       (at_pair t ht n hn).code.down hqp he⟩
   intro x u hu
   rw [eq]
   constructor
   · rintro ⟨p, hp, hh⟩
-    obtain ⟨_, _, t, ht, n, hn, z, hz, e, he⟩ := Filling.pair_mem_pairSep.mp hh
+    obtain ⟨_, _, t, ht, n, hn, z, hz, e, he⟩ := pair_mem_pairSep.mp hh
     exact ⟨t, ht, n, hn, z, hz, e, ((at_pair t ht n hn).iff x z).mp ⟨_, hp, he⟩⟩
   rintro ⟨t, ht, n, hn, z, hz, e, he⟩
   obtain ⟨p, hp, hh⟩ := ((at_pair t ht n hn).iff x z).mpr he
-  exact ⟨p, hp, Filling.pair_mem_pairSep.mpr ⟨x.property.subset hp, hu,
+  exact ⟨p, hp, pair_mem_pairSep.mpr ⟨x.property.subset hp, hu,
     t, ht, n, hn, z, hz, e, hh⟩⟩
 
 end TopologyByExample.Forcing.CaptureIteration.Plan.LabelPlan

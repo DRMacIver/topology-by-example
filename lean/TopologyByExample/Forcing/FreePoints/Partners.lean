@@ -15,7 +15,6 @@ import TopologyByExample.Forcing.JointProfiles.SouslinFree
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
 import TopologyByExample.Forcing.PartitionTight.TotallyProper
 import TopologyByExample.Forcing.ProperPreservation.TotallyProper
-import all TopologyByExample.Forcing.FreePoints.LimitStages
 
 /-!
 # Freeing iterands in iterations with bookkeeping

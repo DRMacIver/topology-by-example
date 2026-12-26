@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.LindelofCones.Syntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # A first-order sentence for the uniformity number of category
@@ -32,7 +32,6 @@ open TransitiveModel
 namespace MeagreUniformitySyntax
 
 open PureDelta0
-open SparseAgreementIn (hasInjection_def)
 
 private def UniformAt (M : Set ZFSet.{u}) (w κ b B : ZFSet.{u}) : Prop :=
   ∃ X ∈ M, HasInjectionIn M X κ ∧ (∀ x ∈ X, ZFSet.IsFunc w b x) ∧
@@ -47,9 +46,9 @@ private theorem uniform_def (w κ b B : ℕ) :
   have trees := ball 0 ((subset.{u} 0 (B + 3)).and
     (ball (B + 3) (bex (B + 4) ((subset 1 0).and (mem 0 2).not))))
   have missed := bex 1 (ball 1 (ball (B + 4) ((subset.{u} 0 2).imp (mem 0 1))).not)
-  have test := PureFormula.all ((hasInjection_def 0 (w + 2)).imp
+  have test := PureFormula.all ((PureFormula.hasInjectionIn 0 (w + 2)).imp
     (trees.imp missed).toPureFormula)
-  exact PureFormula.ex ((hasInjection_def 0 (κ + 1)).and (reals.toPureFormula.and test))
+  exact PureFormula.ex ((PureFormula.hasInjectionIn 0 (κ + 1)).and (reals.toPureFormula.and test))
 
 private def Expanded (M : Set ZFSet.{u}) : Prop :=
   ∃ w ∈ M, w = ZFSet.omega ∧ ∃ κ ∈ M, PureFormula.AlephAt M w κ ∧

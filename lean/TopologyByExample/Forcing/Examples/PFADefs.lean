@@ -697,7 +697,7 @@ theorem clubProperWitness_mem_heredCardLtIn (poset : ForcingPoset M)
   exact mem_heredCardLtIn_of_subset hθM hθReg hWθ hgM hgSubH
     ⟨κ, hκθ, hasInjectionIn_trans hgM hFSμM (hTrans hθM hκθ) hgInjFS hFSInj⟩
 
-private theorem elemSubmodel_finSeq_mem {θ N s : ZFSet.{u}}
+theorem elemSubmodel_finSeq_mem {θ N s : ZFSet.{u}}
     (hθM : θ ∈ M) (hθReg : IsRegularCardinalIn M θ) (hWθ : ZFSet.omega.{u} ∈ θ)
     (hEl : IsElemSubmodel (heredCardLtIn M θ) N) (hNe : ∃ a, a ∈ N)
     (hs : s ∈ finSeqs N) : s ∈ N := by
@@ -747,7 +747,7 @@ private theorem elemSubmodel_finSeq_mem {θ N s : ZFSet.{u}}
     rw [htEq]
     exact elemSubmodel_insert_mem hθM hθReg hWθ hEl hprN ht'N
 
-private theorem elemSubmodel_powersetIn_mem {θ N A : ZFSet.{u}}
+theorem elemSubmodel_powersetIn_mem {θ N A : ZFSet.{u}}
     (hθM : θ ∈ M) (hθReg : IsRegularCardinalIn M θ)
     (hEl : IsElemSubmodel (heredCardLtIn M θ) N)
     (hAM : A ∈ M) (hAN : A ∈ N) (hPowH : TransitiveModel.powersetIn M A ∈ heredCardLtIn M θ) :
@@ -775,7 +775,7 @@ private theorem elemSubmodel_powersetIn_mem {θ N A : ZFSet.{u}}
       fun y hyH hySub => (TransitiveModel.mem_powersetIn hAM).mpr
         ⟨((mem_heredCardLtIn hθM hθReg.1).mp hyH).1, hySub⟩⟩
 
-private theorem elemSubmodel_finSeqs_mem {θ N μ : ZFSet.{u}}
+theorem elemSubmodel_finSeqs_mem {θ N μ : ZFSet.{u}}
     (hθM : θ ∈ M) (hθReg : IsRegularCardinalIn M θ) (hWθ : ZFSet.omega.{u} ∈ θ)
     (hEl : IsElemSubmodel (heredCardLtIn M θ) N) (hμN : μ ∈ N) (hWN : ZFSet.omega.{u} ∈ N) :
     finSeqs μ ∈ N := by
@@ -2093,7 +2093,6 @@ theorem niceNamePool_full (M : CTM.{u}) (P : ForcingPoset M.carrier)
         hw3.trans hw₃r, η, hη, hπ, hw₁Eq.mono (hw3.trans hw₃1), hw₂Mem.mono hw2⟩
     exact mem_val.mpr ⟨π, w, hπw, hwG, rfl⟩
 
-
 /-- Canonical pool of nice `P`-names for subsets of a ground-model set `A ∈ M`. -/
 def subCheckPool {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M) (A : ZFSet.{u}) : ZFSet.{u} :=
@@ -2185,7 +2184,6 @@ theorem exists_subCheckPool_eq (M : CTM.{u}) (poset : ForcingPoset M.carrier)
       ⟨ZFSet.pair_mem_prod.mpr ⟨hChkDom, hG.subset hpG⟩,
        check poset.one x, hChkDom, p, hG.subset hpG, rfl, hpF⟩, hpG,
       val_check hG.one_mem x⟩
-
 
 end NiceNameAndSubCheckPools
 

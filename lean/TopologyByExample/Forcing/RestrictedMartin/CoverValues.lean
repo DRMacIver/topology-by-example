@@ -12,7 +12,7 @@ public import TopologyByExample.Forcing.Examples.DominatingNumberBase
 public import TopologyByExample.Forcing.LargeMASplitting.Splitting
 public import TopologyByExample.Forcing.Universe.Properties
 public import TopologyByExample.Forcing.RestrictedMartin.Covers
-import all TopologyByExample.Forcing.SouslinExtension.Cardinals
+import TopologyByExample.Forcing.SouslinExtension.Cardinals
 
 /-!
 # Cardinal characteristics in a larger model with the same countable sequences

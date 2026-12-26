@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.TowerQSet.Narrow
 import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.PPoint.Recursion
-import all TopologyByExample.Forcing.PPoint.CH
+import TopologyByExample.Forcing.PPoint.CH
 
 /-!
 # Ultrafilters whose images avoid a tower
@@ -216,7 +216,7 @@ private theorem next_chain (hA : A ∈ N) (hN : Narrow N A (aleph1In N)) (he : e
         ((dom_eq_of_isFunc hT).symm ▸ htα hb'), hb⟩)
 
 /-- The sets that almost contain a member of a decreasing sequence. -/
-private theorem exists_generated (hT : T ∈ N)
+theorem exists_generated (hT : T ∈ N)
     (hF : ZFSet.IsFunc (aleph1In N) (powersetIn N ZFSet.omega) T)
     (hi : ∀ α ∈ aleph1In N, IsInfiniteSubOmega (apply T α))
     (hmono : ∀ α ∈ aleph1In N, ∀ β ∈ α, AlmostSubset (apply T α) (apply T β)) :

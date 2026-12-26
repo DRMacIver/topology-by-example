@@ -49,20 +49,20 @@ def distinguished (hD : D ∈ V) : ForcingPoset V where
   one_mem := (pairOrder hD true).one_mem
   one_mem_P := marked_one hD
   le_subset := Filling.pairSep_subset
-  le_refl := fun x hx ↦ Filling.pair_mem_pairSep.mpr
+  le_refl := fun x hx ↦ pair_mem_pairSep.mpr
     ⟨hx, hx, (pairOrder hD true).le_refl x (marked_sub hD true hx)⟩
   le_trans := by
     intro x y z h h'
-    obtain ⟨hx, -, h⟩ := Filling.pair_mem_pairSep.mp h
-    obtain ⟨-, hz, h'⟩ := Filling.pair_mem_pairSep.mp h'
-    exact Filling.pair_mem_pairSep.mpr ⟨hx, hz, h.trans h'⟩
-  le_one x hx := Filling.pair_mem_pairSep.mpr
+    obtain ⟨hx, -, h⟩ := pair_mem_pairSep.mp h
+    obtain ⟨-, hz, h'⟩ := pair_mem_pairSep.mp h'
+    exact pair_mem_pairSep.mpr ⟨hx, hz, h.trans h'⟩
+  le_one x hx := pair_mem_pairSep.mpr
     ⟨hx, marked_one hD, (pairOrder hD true).le_one _ (marked_sub hD true hx)⟩
 
 /-- The induced order. -/
 theorem distinguished_le : (distinguished hD).Le x y ↔
     x ∈ marked hD true ∧ y ∈ marked hD true ∧ (pairOrder hD true).Le x y :=
-  Filling.pair_mem_pairSep
+  pair_mem_pairSep
 
 /-- Compare pairs in the induced order. -/
 theorem marked_le (hb : Marked hD b t true) (ha : Marked hD a s true) :

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
-import all TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.Examples.RandomModel
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.Constructible.Condensation
 
@@ -22,7 +22,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -98,7 +98,7 @@ private theorem DefTerm.succ {t : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTe
     fun _ hx _ hy ↦ insert_mem hx hy
 
 /-- The members of `T` of length `n`. -/
-private def lvl (T n : ZFSet.{u}) : ZFSet.{u} := ZFSet.sep (fun s ↦ dom s = n) T
+def lvl (T n : ZFSet.{u}) : ZFSet.{u} := ZFSet.sep (fun s ↦ dom s = n) T
 
 private theorem DefTerm.lvl {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M t)
     (hs : DefTerm M s) : DefTerm M fun ρ ↦ lvl (t ρ) (s ρ) := by
@@ -118,7 +118,7 @@ private theorem DefTerm.lvl {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefT
 end Terms
 
 /-- The set `X` has exactly `a` elements. -/
-private def HasCard (X : ZFSet.{u}) (a : ℕ) : Prop :=
+def HasCard (X : ZFSet.{u}) (a : ℕ) : Prop :=
   ∃ f : Fin a → ZFSet.{u}, Function.Injective f ∧ ∀ x, x ∈ X ↔ ∃ i, f i = x
 
 private theorem HasCard.of_equiv {ι : Type*} [Fintype ι] {X : ZFSet.{u}} (f : ι → ZFSet.{u})
@@ -127,7 +127,7 @@ private theorem HasCard.of_equiv {ι : Type*} [Fintype ι] {X : ZFSet.{u}} (f : 
   ⟨f ∘ e, hf.comp e.injective, fun x ↦ (h x).trans
     ⟨fun ⟨i, hi⟩ ↦ ⟨e.symm i, by simpa using hi⟩, fun ⟨i, hi⟩ ↦ ⟨e i, hi⟩⟩⟩
 
-private theorem HasCard.prod {X Y : ZFSet.{u}} {a b : ℕ} (hX : HasCard X a) (hY : HasCard Y b) :
+theorem HasCard.prod {X Y : ZFSet.{u}} {a b : ℕ} (hX : HasCard X a) (hY : HasCard Y b) :
     HasCard (ZFSet.prod X Y) (a * b) := by
   obtain ⟨f, hf, hfX⟩ := hX
   obtain ⟨g, hg, hgY⟩ := hY
@@ -145,7 +145,7 @@ private theorem HasCard.prod {X Y : ZFSet.{u}} {a b : ℕ} (hX : HasCard X a) (h
       exact ⟨_, (hfX _).mpr ⟨_, rfl⟩, _, (hgY _).mpr ⟨_, rfl⟩, rfl⟩
   simpa using this
 
-private theorem hasCard_zfNat (n : ℕ) : HasCard (zfNat.{u} n) n :=
+theorem hasCard_zfNat (n : ℕ) : HasCard (zfNat.{u} n) n :=
   ⟨fun i ↦ zfNat i, fun i j h ↦ Fin.ext (zfNat_injective h), fun x ↦ by
     constructor
     · intro hx
@@ -154,7 +154,7 @@ private theorem hasCard_zfNat (n : ℕ) : HasCard (zfNat.{u} n) n :=
     · rintro ⟨i, rfl⟩
       exact zfNat_mem_iff.mpr i.isLt⟩
 
-private theorem hasCard_lvl {T : ZFSet.{u}} (hT : T ⊆ rndBinSeqs) (n : ℕ) :
+theorem hasCard_lvl {T : ZFSet.{u}} (hT : T ⊆ rndBinSeqs) (n : ℕ) :
     HasCard (lvl T (zfNat n)) (rndLevelSet T n).card := by
   have := HasCard.of_equiv (X := lvl T (zfNat n))
     (fun v : { v : Fin n → Bool // v ∈ rndLevelSet T n } ↦ rndOfFinBool v.val)
@@ -170,14 +170,14 @@ private theorem hasCard_lvl {T : ZFSet.{u}} (hT : T ⊆ rndBinSeqs) (n : ℕ) :
       exact ⟨mem_rndLevelSet.mp v.property, dom_eq_of_isFunc (rndOfFinBool_isFunc _)⟩
   simpa using this
 
-private theorem HasCard.hasInjectionIn_iff {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem HasCard.hasInjectionIn_iff {M : Set ZFSet.{u}} [TransitiveModel M]
     {X Y : ZFSet.{u}} {a b : ℕ} (hX : HasCard X a) (hY : HasCard Y b) (hXM : X ∈ M) (hYM : Y ∈ M) :
     HasInjectionIn M X Y ↔ a ≤ b := by
   obtain ⟨f, hf, hfX⟩ := hX
   obtain ⟨g, hg, hgY⟩ := hY
   exact rnd_hasInjectionIn_of_fin_card hXM hYM f hf hfX g hg hgY
 
-private theorem rndLevelSet_rndBinSeqs (n : ℕ) :
+theorem rndLevelSet_rndBinSeqs (n : ℕ) :
     (rndLevelSet rndBinSeqs.{u} n).card = 2 ^ n := by
   have : rndLevelSet rndBinSeqs.{u} n = Finset.univ := by
     ext v
@@ -243,7 +243,7 @@ def randomSet (p : ZFSet.{u}) : Set (ZFSet.{u} → Bool) :=
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {κ : ZFSet.{u}}
 
 /-- The measure of a tree is a definable function of the tree, up to comparison of multiples. -/
-private theorem definable_mul_rndMeas_le (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) (B : ℕ) :
+theorem definable_mul_rndMeas_le (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) (B : ℕ) :
     DefinablePred M (fun ρ ↦ ρ 0 ∈ (randomPoset M κ hκ hω).P ∧ ρ 1 ∈ (randomPoset M κ hκ hω).P ∧
       ∃ a b : ℕ, ρ 2 = zfNat a ∧ ρ 3 = zfNat b ∧ ∃ e S e' T, ρ 0 = ZFSet.pair e S ∧
         ρ 1 = ZFSet.pair e' T ∧ (a : ℝ) * rndMeas S ≤ B * b * rndMeas T) := by

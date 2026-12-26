@@ -48,8 +48,8 @@ theorem IsRow.unique {x y i : ZFSet.{u}} (hx : IsPoint x) (hy : IsPoint y) (h : 
     obtain ⟨k, hk, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hx.1 hz)
     obtain ⟨c, hc, -⟩ := hy.2 k hk
     have hc2 := (ZFSet.pair_mem_prod.mp (hy.1 hc)).2
-    rcases mem_two.mp hb with rfl | rfl
-    · rcases mem_two.mp hc2 with rfl | rfl
+    rcases mem_zfNat_two_iff.mp hb with rfl | rfl
+    · rcases mem_zfNat_two_iff.mp hc2 with rfl | rfl
       · exact hc
       · have := (h k hk).mpr ((h' k hk).mp hc)
         exact (one_ne_empty ((isFunction_of_isFunc hx).2 _ _ _ this hz)).elim
@@ -76,11 +76,11 @@ theorem exists_row_point {i : ZFSet.{u}} (hA : A ∈ V) (hiV : i ∈ V) :
   · obtain ⟨k, hk, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hk, hb⟩
   · by_cases h : ZFSet.pair i k ∈ A
-    · exact ⟨_, hP.mpr ⟨hk, one_mem_two, .inl ⟨h, rfl⟩⟩, fun b hb ↦
+    · exact ⟨_, hP.mpr ⟨hk, zfNat_one_mem_two, .inl ⟨h, rfl⟩⟩, fun b hb ↦
         ((hP.mp hb).2.2.resolve_right fun h' ↦ h'.1 h).2⟩
-    · exact ⟨_, hP.mpr ⟨hk, empty_mem_two, .inr ⟨h, rfl⟩⟩, fun b hb ↦
+    · exact ⟨_, hP.mpr ⟨hk, empty_mem_zfNat_two, .inr ⟨h, rfl⟩⟩, fun b hb ↦
         ((hP.mp hb).2.2.resolve_left fun h' ↦ h h'.1).2⟩
-  · refine ⟨fun h ↦ ?_, fun h ↦ hP.mpr ⟨hk, one_mem_two, .inl ⟨h, rfl⟩⟩⟩
+  · refine ⟨fun h ↦ ?_, fun h ↦ hP.mpr ⟨hk, zfNat_one_mem_two, .inl ⟨h, rfl⟩⟩⟩
     rcases (hP.mp h).2.2 with h | h
     · exact h.1
     · exact (one_ne_empty h.2).elim

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.AlphaModels.LevelLimit
 public import TopologyByExample.Forcing.SouslinFree.Countable.Successor
-import all TopologyByExample.Forcing.LaverHitting.Successor
+import TopologyByExample.Forcing.LaverHitting.Successor
 
 /-!
 # Successor stages for a sequence of relations
@@ -95,7 +95,7 @@ private theorem raw_formula : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     Raw (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) (ρ 6) (ρ 7)) := by
   open PureDelta0 in
     exact pureDelta0_isNGeneric.and (((mem 4 0).imp (pair_mem 3 4 1)).and
-      (ball 6 (ball 3 ((ball 2 (ball 9 (bex 10 ((IndexedRows.pureDelta0_triple 4 1 0 12).and
+      (ball 6 (ball 3 ((ball 2 (ball 9 (bex 10 ((pair_pair_mem 4 1 0 12).and
         (bex 5 ((pair_mem 0 3 7).and (pair_mem 0 1 4))))))).imp
         (ball 2 ((pair_mem 0 6 4).imp
           (bex 3 ((bex 9 (pair_mem 1 0 3)).and

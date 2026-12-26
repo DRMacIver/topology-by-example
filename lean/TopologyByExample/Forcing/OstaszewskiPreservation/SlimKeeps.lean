@@ -9,8 +9,6 @@ public import TopologyByExample.Forcing.HechlerQSet.Slim
 public import TopologyByExample.Forcing.OstaszewskiPreservation.Stages
 import TopologyByExample.Forcing.OstaszewskiPreservation.Antichain
 import TopologyByExample.Forcing.OstaszewskiPreservation.KeepBook
-import all TopologyByExample.Forcing.HechlerQSet.Slim
-import all TopologyByExample.Forcing.OstaszewskiPreservation.KeepBook
 
 /-!
 # Slim orders which keep a dense system

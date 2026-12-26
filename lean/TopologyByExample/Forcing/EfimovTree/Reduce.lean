@@ -205,7 +205,7 @@ theorem exists_reduct (hM : IsNodeModel hG I d c) (hφ : IsFamily (St hG B.index
     have h₆ : s ⊆ aleph1In M.carrier := fun z hz ↦ mem_aleph1_trans (h₅ hz) h₃
     exact ⟨h₁, h₃, h₄, h₅, h₆, (mem_powersetIn hOT).mpr ⟨h₂, h₆⟩⟩
   -- the codes of the family
-  have hm₀ {x t : ZFSet.{u}} := Filling.pair_mem_pairSep (a := x) (b := t) (A := aleph1In M.carrier)
+  have hm₀ {x t : ZFSet.{u}} := pair_mem_pairSep (a := x) (b := t) (A := aleph1In M.carrier)
     (B := aleph1In M.carrier) (R := fun x t ↦ x ∈ A ∧
       ∃ s ∈ powersetIn (St hG B.index_top) (aleph1In M.carrier), ∃ a ∈ aleph1In M.carrier,
         ∃ D ∈ aleph1In M.carrier, Member φ x s a D ∧ CodeOf e s a D t)

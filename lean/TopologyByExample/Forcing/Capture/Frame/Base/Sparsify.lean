@@ -56,7 +56,7 @@ theorem Budget.reserve (hr : Budget M r) (hc : ∀ n, r n ^ 4 ≤ c n)
       (Set.encard_le_encard (slice_mono hsub n)).trans (hL.bound n)⟩
   refine ⟨T, ht, ?_, ?_⟩
   · filter_upwards [Filter.eventually_ge_atTop k] with n hn
-    exact fun _ hx ↦ Filling.pair_mem_pairSep.mpr ⟨zfNat_mem_omega n,
+    exact fun _ hx ↦ pair_mem_pairSep.mpr ⟨zfNat_mem_omega n,
       (ZFSet.pair_mem_prod.mp (hL.sub hx)).2, zfNat_subset_iff.mpr hn, hx⟩
   intro W hW
   refine ⟨union_mem hT hW.mem, fun _ h ↦ (ZFSet.mem_union.mp h).elim (fun h ↦ ht.sub h)
@@ -65,7 +65,7 @@ theorem Budget.reserve (hr : Budget M r) (hc : ∀ n, r n ^ 4 ≤ c n)
   · have h : slice (T ∪ W) n ⊆ slice W n := by
       intro x hx
       refine (ZFSet.mem_union.mp hx).resolve_left fun he ↦ ?_
-      exact hn.not_ge (zfNat_subset_iff.mp (Filling.pair_mem_pairSep.mp he).2.2.1)
+      exact hn.not_ge (zfNat_subset_iff.mp (pair_mem_pairSep.mp he).2.2.1)
     exact (Set.encard_le_encard h).trans ((hW.bound n).trans
       (Nat.cast_le.mpr ((Nat.le_self_pow (by decide : 4 ≠ 0) _).trans (hc n))))
   have h : slice (T ∪ W) n ⊆ slice T n ∪ slice W n := fun _ hx ↦ ZFSet.mem_union.mp hx

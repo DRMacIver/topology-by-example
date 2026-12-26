@@ -17,7 +17,8 @@ import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperPreservation.Model
 import TopologyByExample.Forcing.OstaszewskiFull.TreeRows
 import TopologyByExample.Forcing.HitSystems.Laver
-import all TopologyByExample.Forcing.OstaszewskiFull.MoreRows
+import TopologyByExample.Forcing.OstaszewskiFull.MoreRows
+import TopologyByExample.Forcing.Laver.Splitting
 
 /-!
 # Models with `𝔟 > ℵ₁` and a countably compact dense system

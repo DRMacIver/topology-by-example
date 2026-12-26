@@ -10,7 +10,7 @@ import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import all TopologyByExample.Forcing.TowerAutomorphisms.Good
+import TopologyByExample.Forcing.TowerAutomorphisms.Good
 import TopologyByExample.Forcing.FilledTowers.Dense
 import TopologyByExample.Forcing.FilledTowers.Pairs
 

@@ -8,9 +8,9 @@ module
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Poset
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.MixedIteration.Basic
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.HechlerQSet.Poset
-import all TopologyByExample.Forcing.HechlerQSet.Step
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.HechlerQSet.Poset
+import TopologyByExample.Forcing.HechlerQSet.Step
 
 /-!
 # Growth sets with new possible values

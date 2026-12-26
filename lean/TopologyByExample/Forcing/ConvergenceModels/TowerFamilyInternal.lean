@@ -8,9 +8,9 @@ module
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamily
 public import TopologyByExample.Forcing.Layer009
 public import TopologyByExample.Forcing.Bridge.Basic
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # Large tower families in a transitive model
@@ -191,7 +191,8 @@ private theorem statement_def : Expressible Statement := by
     (almost_def 10 0 1))))).toPureFormula
   have h₆ := (ball.{0} 0 (ball 1 ((eq 1 0).not.imp
     (bex 1 (bex 1 (disjointAt_def 11 1 0)))))).toPureFormula
-  exact .ex (.ex ((h₁.and (h₂.and (h₃.and (h₄.and (h₅.and h₆))))).and (hasInjection_def 0 5).not))
+  exact .ex (.ex ((h₁.and (h₂.and (h₃.and (h₄.and (h₅.and h₆))))).and (PureFormula.hasInjectionIn 0
+    5).not))
 
 /-- A closed sentence expressing the existence of a large tower family in every transitive
 model. -/

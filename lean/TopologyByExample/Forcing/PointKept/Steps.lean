@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.PointKept.Meaning
 import TopologyByExample.Forcing.CreatureQSet.Proper
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.CreatureQSet.Primitive
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.CreatureQSet.Primitive
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Sequences of good steps

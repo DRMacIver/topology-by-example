@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.SymmetricSystems.Isomorphism
 public import TopologyByExample.Forcing.SymmetricSystems.InfPoset
-import all TopologyByExample.Forcing.PartitionForcing.Hereditary
+import TopologyByExample.Forcing.PartitionForcing.Hereditary
 
 /-!
 # The size of the forcing with symmetric systems

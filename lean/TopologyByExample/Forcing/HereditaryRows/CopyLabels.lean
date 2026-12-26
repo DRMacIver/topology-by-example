@@ -9,8 +9,8 @@ public import TopologyByExample.Forcing.RandomTreeIteration.Labels
 public import TopologyByExample.Forcing.HereditaryRows.FreeCopy
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.HereditaryRows.LimitBelow
-import all TopologyByExample.Forcing.RandomTreeIteration.Labels
-import all TopologyByExample.Forcing.HereditaryRows.FreeCopy
+import TopologyByExample.Forcing.MixedIteration.Basic
+import TopologyByExample.Forcing.QSetIteration.Preserve
 
 /-!
 # Finite free sets keep catching with labels
@@ -195,10 +195,10 @@ theorem FreePoset.IsCopy.keepsLabels {S e : ZFSet.{u}}
   have hr' : r' ∈ N := pairSep_mem (by zfdef) hA (prod_mem hI hF)
   have hrr : ∀ ξ ∈ A, ∀ i ∈ I, ∀ O ∈ F, ZFSet.pair ξ (ZFSet.pair i O) ∈ r' ↔
       ZFSet.pair ξ i ∈ r ∧ Avoids O (apply l ξ) := by
-    refine fun ξ hξ i hi O hO ↦ ⟨fun h ↦ ?_, fun ⟨h2, h3⟩ ↦ Filling.pair_mem_pairSep.mpr ⟨hξ,
+    refine fun ξ hξ i hi O hO ↦ ⟨fun h ↦ ?_, fun ⟨h2, h3⟩ ↦ pair_mem_pairSep.mpr ⟨hξ,
       ZFSet.pair_mem_prod.mpr ⟨hi, hO⟩, i, hi, O, hO, rfl, h2, _, hlZ hξ, pair_apply_mem
         (isFunction_of_isFunc hlf) ((dom_eq_of_isFunc hlf).symm ▸ hξ), h3⟩⟩
-    obtain ⟨-, -, i', -, O', -, he, h2, y, -, h3, h4⟩ := Filling.pair_mem_pairSep.mp h
+    obtain ⟨-, -, i', -, O', -, he, h2, y, -, h3, h4⟩ := pair_mem_pairSep.mp h
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact ⟨h2, apply_eq_of_mem (isFunction_of_isFunc hlf) h3 ▸ h4⟩
   obtain ⟨ξ₀, hξ₀, _, ⟨d, hd, rfl⟩, s, hs', P, hP, hle, hq⟩ := hS.exists_limit_below hA hAW hu ha hb
@@ -219,7 +219,7 @@ theorem FreePoset.IsCopy.keepsLabels {S e : ZFSet.{u}}
     hTd _ _ _ hqg (hls hξ₀), d, hd, fun O hO ha i hi q' hq' hq'q ↦ ?_⟩⟩
   obtain ⟨s', hs₁, P', hP', hqe'⟩ := h.total q' hq'
   obtain ⟨ξ, hξ, -, hri, s₂, hs₂, P₂, hP₂, h2, h3⟩ := hq (ZFSet.pair i O)
-    (Filling.pair_mem_pairSep.mpr ⟨hi, hO, ha⟩) s' hs₁ P' hP'
+    (pair_mem_pairSep.mpr ⟨hi, hO, ha⟩) s' hs₁ P' hP'
       ((h.le_iff q' hq' q hqW s' hs₁ s hs' P' hP' P hP hqe' hqe).mp hq'q) _ omega_mem_aleph1In
   obtain ⟨ρ, hρ, hρe⟩ := h.surj s₂ hs₂ P₂ hP₂
   obtain ⟨h4, h5⟩ := (hrr ξ hξ i (hE d hd hi) O hO).mp hri

@@ -15,7 +15,7 @@ import TopologyByExample.Forcing.PartitionForcing.Slalom
 import TopologyByExample.Forcing.PartitionTight.Quotient
 import TopologyByExample.Forcing.PPoint.LimitMaster
 import TopologyByExample.Forcing.SubOstaszewski.Preserve
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Dense systems of neighbourhoods at limits of countable support iterations

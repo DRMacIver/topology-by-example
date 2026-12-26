@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.KurepaPairs
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # Jensen's guessing of sets together with clubs: the theorem
@@ -231,7 +232,7 @@ theorem exists_pairs (hAx : Satisfies (univ : Set ZFSet.{0}) axL.{0}) :
       simp only [ρ]
       split_ifs
       exacts [hpH 1, hpH 2, hg]
-    have h := (pure_iff hN hH hi hm hT (pureDelta0_isInjection 0 1 2) hρ).mp (by
+    have h := (pure_iff hN hH hi hm hT (PureDelta0.isInjection 0 1 2) hρ).mp (by
       change IsInjection (π (aleph1In univ)) (π ZFSet.omega) (π g)
       rw [hπ1, hπω, hgf]
       exact hfi δ)

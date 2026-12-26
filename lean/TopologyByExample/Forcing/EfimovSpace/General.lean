@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.EfimovSpace.Internal
 public import TopologyByExample.Forcing.EfimovSpace.Separate
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.EfimovSpace.Model
-import all TopologyByExample.Forcing.EfimovSpace.Model
 
 /-!
 # Systems of nodes with refinements in finite support iterations
@@ -107,7 +106,7 @@ theorem Covers.exists_often_sep (hG : IsGeneric (B.poset B.index_top) G) (hc : C
   have hm {n b : ZFSet.{u}} (hn : n ∈ ZFSet.omega.{u}) :
       ZFSet.pair n b ∈ ZFSet.pairSep R ZFSet.omega (aleph1In M.carrier) ↔
         b ∈ aleph1In M.carrier ∧ R n b :=
-    Filling.pair_mem_pairSep.trans (and_iff_right hn)
+    pair_mem_pairSep.trans (and_iff_right hn)
   obtain ⟨b, hb, h⟩ := (hc s hs hsO).exists_often (hT.symm ▸ S.indexing) hω (fun _ h ↦ h)
     (Set.infinite_of_injective_forall_mem zfNat_injective zfNat_mem_omega) hV
     (fun n hn ↦ by

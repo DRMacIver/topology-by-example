@@ -18,8 +18,7 @@ import TopologyByExample.Forcing.FiniteSupportAlpha.NullCoveringModels
 import TopologyByExample.Forcing.OstaszewskiFull.RandomDiamond
 import TopologyByExample.Forcing.RandomExtension.Bounding
 import TopologyByExample.Forcing.RandomExtension.Splitting
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.RandomExtension.Model
+import TopologyByExample.Forcing.RandomExtension.Model
 
 /-!
 # Random reals over models of the principle for directed ideals

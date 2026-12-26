@@ -12,9 +12,9 @@ import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.ProperModels.LimitStages
 import TopologyByExample.Forcing.Sacks.Tree
-import all TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.HechlerQSet.Separate
-import all TopologyByExample.Forcing.QSetIteration.Ground
+import TopologyByExample.Forcing.Examples.CichonInternal
+import TopologyByExample.Forcing.HechlerQSet.Separate
+import TopologyByExample.Forcing.QSetIteration.Ground
 import TopologyByExample.Forcing.FilledTowers.Book
 
 /-!
@@ -38,7 +38,7 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel Forcing.Book CccPrecaliber
-open TopologyByExample.Forcing.MixedTower (insert_inj)
+open TopologyByExample.Forcing (isOrdinal_omega)
 
 section Real
 
@@ -216,7 +216,7 @@ theorem existsQSetIn {x i fam s : ZFSet.{u}} (hs : IsCodingList V s)
     (PureDelta0.pair_mem 2 0 4))).toDefinable2 (M := N) [A, x]
       (by simpa using ⟨hA, hxN⟩)).of_iff fun _ _ ↦ Iff.rfl) (hVN h1V) (hVN h1V)
   have hRm {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In V) : ZFSet.pair ∅ ξ ∈ R ↔ apply x ξ ∈ A := by
-    refine Filling.pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨h0, hξ, rfl, _, h, hxp hξ⟩⟩
+    refine pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨h0, hξ, rfl, _, h, hxp hξ⟩⟩
     rintro ⟨-, -, -, y, hy, hp⟩
     rwa [apply_eq_of_mem hxF hp]
   have hRs : R ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) := by
@@ -236,7 +236,7 @@ theorem existsQSetIn {x i fam s : ZFSet.{u}} (hs : IsCodingList V s)
       twist (aleph1In V) (codingRel V fam s) (codingSup V s) R := by
     rcases hB _ hα _ (res_gen hG (B.index_lt hα)) with ⟨hl, -⟩ | ⟨a', -, h1, F₁, hF₁, h2⟩
     · exact (not_isLim_succ hl).elim
-    obtain rfl := insert_inj h1
+    obtain rfl := TopologyByExample.Forcing.Book.succ_inj h1
     obtain rfl := (isFunction_of_isFunc S.raw_func).2 _ _ _ hF₁ haF
     refine h2.trans ?_
     rw [S.aleph1]

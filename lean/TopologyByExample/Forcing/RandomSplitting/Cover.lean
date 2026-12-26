@@ -11,9 +11,9 @@ public import TopologyByExample.Forcing.PartitionForcing.Rows
 import Mathlib.MeasureTheory.Integral.Indicator
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.RandomSouslin.Unbounded
-import all TopologyByExample.Forcing.RandomSouslin.Cross
-import all TopologyByExample.Forcing.RandomSouslin.Destroy
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
+import TopologyByExample.Forcing.RandomSouslin.Cross
+import TopologyByExample.Forcing.RandomSouslin.Destroy
 
 /-!
 # Covers by closed sets in random extensions

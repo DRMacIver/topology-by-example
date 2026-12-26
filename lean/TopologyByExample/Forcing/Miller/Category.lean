@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Bridge.MillerPrinciples
 public import TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer028
 

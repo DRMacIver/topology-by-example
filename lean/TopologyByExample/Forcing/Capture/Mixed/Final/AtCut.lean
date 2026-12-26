@@ -150,7 +150,7 @@ theorem isAtCut_iff (Φ : Recipe.{u}) {E T i c : ZFSet.{u}}
     exact happi.symm.trans (hval i hid)
   · rintro rfl
     let t := insert i (tc i); have htV := TransitiveModel.insert_mem hi (tc_mem hi)
-    have hfn := csIter_isFunction_wfRecGraph (step Φ he ht) t
+    have hfn := isFunction_wfRecGraph (step Φ he ht) t
     have hdom : ∀ x, x ∈ dom (wfRecGraph (step Φ he ht) t) ↔ x ∈ t := fun x ↦ by
       rw [mem_dom]
       exact ⟨fun ⟨_, hv⟩ ↦ let ⟨_, hx', hp⟩ := mem_wfRecGraph.mp hv; (ZFSet.pair_inj.mp hp).1 ▸ hx',

@@ -10,8 +10,7 @@ public import TopologyByExample.Forcing.ProperModels.LimitStages
 import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 public import TopologyByExample.Forcing.AutomorphismModels.Reaching.SilverCohen
 import TopologyByExample.Forcing.MillerModels.IterationGrouping
-import all TopologyByExample.Forcing.ProperIteration.Alternate
-import all TopologyByExample.Forcing.ProperModels.LimitStages
+import TopologyByExample.Forcing.ProperIteration.Alternate
 
 /-!
 # Silver forcing with three other iterands

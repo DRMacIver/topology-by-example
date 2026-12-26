@@ -9,8 +9,9 @@ public import TopologyByExample.Forcing.HittingRows.AvoidIteration
 import TopologyByExample.Forcing.SouslinFree.Countable.TreeStep
 import TopologyByExample.Forcing.CreatureTower.Assembly
 import TopologyByExample.Forcing.HittingRows.Iteration
-import all TopologyByExample.Forcing.BoundedQSet.Tasks
-import all TopologyByExample.Forcing.HechlerQSet.Separate
+import TopologyByExample.Forcing.BoundedQSet.Tasks
+import TopologyByExample.Forcing.HechlerQSet.Separate
+import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
 # Uncountable `Q`-sets from avoiding posets without preservation of hitting sets

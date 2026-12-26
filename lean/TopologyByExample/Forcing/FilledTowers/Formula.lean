@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.TowerAutomorphisms.Formula
 public import TopologyByExample.Forcing.FilledTowers.Normal
-import all TopologyByExample.Forcing.TowerAutomorphisms.Formula
 
 /-!
 # The order of a tower forcing at some stages as a formula

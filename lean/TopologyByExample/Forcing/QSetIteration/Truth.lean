@@ -53,7 +53,7 @@ private theorem envOfList_forall {Q : ZFSet.{u} → Prop} (h0 : Q ∅) :
 
 variable (M : CTM.{u}) (P : ForcingPoset M.carrier)
 
-private theorem definable_forces_cons (φ : ZFFormula) {ν : ℕ → ZFSet.{u}}
+theorem definable_forces_cons (φ : ZFFormula) {ν : ℕ → ZFSet.{u}}
     (hν : ∀ i, ν i ∈ M.carrier) :
     Definable2 M.carrier (fun p c ↦ Forces P φ p (envCons c ν)) := by
   obtain ⟨ψ, σ, hσ, hψ⟩ := definable_forces P φ

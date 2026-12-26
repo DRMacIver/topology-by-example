@@ -13,7 +13,6 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Hereditary
 import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import all TopologyByExample.Forcing.PowerCollapse.Collapse
 
 /-!
 # Reflecting sets of size `ℵ₂` below the collapse
@@ -45,10 +44,10 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {A q δ c : ZFSet.{u}}
 
 /-- Increasing sequences of conditions whose length has size at most `ℵ₁` have upper bounds. -/
 private theorem exists_bound_small (hA : A ∈ M) (hδ : δ ∈ M) (ho : ZFSet.IsOrdinal δ)
-    (h1 : HasInjectionIn M δ (aleph1In M)) (hc : c ∈ M) (hcf : ZFSet.IsFunc δ (conds M A) c)
-    (hq : q ∈ conds M A) (hqc : ∀ η ∈ δ, q ⊆ apply c η)
+    (h1 : HasInjectionIn M δ (aleph1In M)) (hc : c ∈ M) (hcf : ZFSet.IsFunc δ (collapseConds M A) c)
+    (hq : q ∈ collapseConds M A) (hqc : ∀ η ∈ δ, q ⊆ apply c η)
     (hm : ∀ η ∈ δ, ∀ ζ ∈ η, apply c ζ ⊆ apply c η) :
-    ∃ p ∈ conds M A, q ⊆ p ∧ ∀ η ∈ δ, apply c η ⊆ p := by
+    ∃ p ∈ collapseConds M A, q ⊆ p ∧ ∀ η ∈ δ, apply c η ⊆ p := by
   by_cases h0 : ∃ η, η ∈ δ
   swap
   · exact ⟨q, hq, fun _ h ↦ h, fun η hη ↦ (h0 ⟨η, hη⟩).elim⟩
@@ -60,8 +59,8 @@ private theorem exists_bound_small (hA : A ∈ M) (hδ : δ ∈ M) (ho : ZFSet.I
     obtain ⟨η, hη⟩ := mem_ran.mp hu
     exact ⟨η, (ZFSet.pair_mem_prod.mp (hcf.1 hη)).1,
       (apply_eq_of_mem (isFunction_of_isFunc hcf) hη).symm ▸ hx⟩
-  have hC {η : ZFSet.{u}} (hη : η ∈ δ) := (mem_conds hA).mp (apply_mem_codomain hcf hη)
-  refine ⟨ZFSet.sUnion (ran c), (mem_conds hA).mpr ⟨sUnion_mem (ran_mem hc), fun x hx ↦ ?_,
+  have hC {η : ZFSet.{u}} (hη : η ∈ δ) := (mem_collapseConds hA).mp (apply_mem_codomain hcf hη)
+  refine ⟨ZFSet.sUnion (ran c), (mem_collapseConds hA).mpr ⟨sUnion_mem (ran_mem hc), fun x hx ↦ ?_,
     ⟨fun x hx ↦ ?_, fun a b₁ b₂ hb₁ hb₂ ↦ ?_⟩, ?_⟩, fun x hx ↦ hsub hη₀ (hqc _ hη₀ hx),
     fun η hη ↦ hsub hη⟩
   · obtain ⟨η, hη, hx⟩ := hinv hx
@@ -80,22 +79,23 @@ private theorem exists_bound_small (hA : A ∈ M) (hδ : δ ∈ M) (ho : ZFSet.I
 
 /-- Below any condition there is an increasing sequence of conditions of length `ω₂` whose terms
 satisfy `ℵ₂` given properties, if each of them holds densely often below the condition. -/
-private theorem exists_long_sequence (hA : A ∈ M) {R : ZFSet.{u} → ZFSet.{u} → Prop}
-    (hR : Definable2 M R) (hq : q ∈ conds M A)
-    (hd : ∀ ξ ∈ aleph2In M, ∀ p ∈ conds M A, q ⊆ p → ∃ r ∈ conds M A, p ⊆ r ∧ R ξ r) :
-    ∃ c ∈ M, ZFSet.IsFunc (aleph2In M) (conds M A) c ∧ (∀ ξ ∈ aleph2In M, q ⊆ apply c ξ) ∧
+theorem exists_long_sequence (hA : A ∈ M) {R : ZFSet.{u} → ZFSet.{u} → Prop}
+    (hR : Definable2 M R) (hq : q ∈ collapseConds M A)
+    (hd : ∀ ξ ∈ aleph2In M, ∀ p ∈ collapseConds M A, q ⊆ p →
+      ∃ r ∈ collapseConds M A, p ⊆ r ∧ R ξ r) :
+    ∃ c ∈ M, ZFSet.IsFunc (aleph2In M) (collapseConds M A) c ∧ (∀ ξ ∈ aleph2In M, q ⊆ apply c ξ) ∧
       (∀ ξ ∈ aleph2In M, ∀ ζ ∈ ξ, apply c ζ ⊆ apply c ξ) ∧
       ∀ ξ ∈ aleph2In M, R ξ (apply c ξ) := by
   have h2 : aleph2In M ∈ M := aleph2In_mem
-  have hP := conds_mem hA
+  have hP := collapseConds_mem hA
   have hqM := trans hP hq
   have ho := isOrdinal_aleph2In (M := M)
   let Step (ξ c p : ZFSet.{u}) := q ⊆ p ∧
-    (∀ η ∈ ξ, ∀ r ∈ conds M A, ZFSet.pair η r ∈ c → r ⊆ p) ∧ R ξ p
+    (∀ η ∈ ξ, ∀ r ∈ collapseConds M A, ZFSet.pair η r ∈ c → r ⊆ p) ∧ R ξ p
   have hStep : Definable3 M Step := by
     unfold Step
     zfdef [hR]
-  have hprev {δ c : ZFSet.{u}} (hcf : ZFSet.IsFunc δ (conds M A) c)
+  have hprev {δ c : ZFSet.{u}} (hcf : ZFSet.IsFunc δ (collapseConds M A) c)
       (hs : ∀ η ∈ δ, Step η (restrict c η) (apply c η)) (hδ : ZFSet.IsOrdinal δ) :
       (∀ η ∈ δ, q ⊆ apply c η) ∧ ∀ η ∈ δ, ∀ ζ ∈ η, apply c ζ ⊆ apply c η := by
     refine ⟨fun η hη ↦ (hs η hη).1, fun η hη ζ hζ ↦ ?_⟩
@@ -133,8 +133,8 @@ theorem collapseAleph2_reflection {I Z H : ZFSet.{u}} (hI : I ∈ M.carrier) (hZ
       ∃ K ∈ M.carrier, K ⊆ B ∧ HasInjectionIn M.carrier K (aleph1In M.carrier) ∧ Ψ K) :
     ∃ K ∈ M.carrier, K ⊆ H ∧ HasInjectionIn M.carrier K (aleph1In M.carrier) ∧ Ψ K := by
   let P := collapseAleph2Poset M.carrier A hA
-  let C := conds M.carrier A
-  have hC : C ∈ M.carrier := conds_mem hA
+  let C := collapseConds M.carrier A
+  have hC : C ∈ M.carrier := collapseConds_mem hA
   have h1 : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have h2 : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
   have ho2 := isOrdinal_aleph2In (M := M.carrier)

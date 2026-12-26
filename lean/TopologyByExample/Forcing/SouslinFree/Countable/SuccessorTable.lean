@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorQuotient
 public import TopologyByExample.Forcing.LaverHitting.SuccessorOrder
-import all TopologyByExample.Forcing.LaverHitting.SuccessorTable
+import TopologyByExample.Forcing.LaverHitting.SuccessorTable
 
 /-!
 # Passing a successor table to the two-step order

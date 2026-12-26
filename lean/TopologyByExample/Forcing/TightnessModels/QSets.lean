@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.BoundedQSet.Ground
 import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 import TopologyByExample.Forcing.BoundedQSet.Uniformity
 import TopologyByExample.Forcing.TightnessModels.Iterate
-import all TopologyByExample.Forcing.JointProfiles.QSets
+import TopologyByExample.Forcing.JointProfiles.QSets
 
 /-!
 # Uniformising towers with an uncountable `Q`-set and `𝔡 = ℵ₁`

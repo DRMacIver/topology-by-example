@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
 public import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
 import TopologyByExample.Forcing.Internal.ElementarySeparation
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Forcing with wide trees
@@ -97,12 +97,12 @@ theorem cone_mem_model (hm : Model V θ N) (hT : IsWide V T) (hTN : T ∈ N) (ht
     (by simpa using node_mem hm hT hTN ht) fun _ _ ↦ Iff.rfl
 
 /-- The function `f` lists different immediate successors of `t` in `U`, with indices in `k`. -/
-private def Lists (U k w t f : ZFSet.{u}) : Prop :=
+def Lists (U k w t f : ZFSet.{u}) : Prop :=
   (∀ i ∈ k, ∃ v ∈ U, ZFSet.pair i v ∈ f ∧ t ⊆ v ∧
     ∃ d ∈ w, ∃ d' ∈ w, d' = insert d d ∧ dom t = d ∧ dom v = d') ∧
   ∀ i ∈ k, ∀ j ∈ k, ∀ v ∈ U, ZFSet.pair i v ∈ f → ZFSet.pair j v ∈ f → i = j
 
-private theorem lists_iff (hT : IsWide V T) (ht : t ∈ T) :
+theorem lists_iff (hT : IsWide V T) (ht : t ∈ T) :
     (∃ f ∈ finSeqs Seqs.{u}, Lists T (zfNat k) ZFSet.omega t f) ↔ Splits k T t := by
   have hωV (n : ℕ) : zfNat.{u} n ∈ V := trans omega_mem (zfNat_mem_omega n)
   have hs := succs_mem hT.mem (trans hT.mem ht)
@@ -138,7 +138,7 @@ private theorem lists_iff (hT : IsWide V T) (ht : t ∈ T) :
       obtain ⟨hvT, htv, hdv⟩ := ZFSet.mem_sep.mp (ZFSet.pair_mem_prod.mp (hf.1 hv)).2
       exact ⟨v, hvT, hv, htv, _, hd, _, ZFSet.omega_succ hd, rfl, rfl, hdv⟩
 
-private theorem pureDelta0_lists (U k w t f : ℕ) :
+theorem pureDelta0_lists (U k w t f : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ Lists (ρ U) (ρ k) (ρ w) (ρ t) (ρ f)) :=
   ((PureDelta0.ball k (PureDelta0.bex (U + 1) ((PureDelta0.pair_mem 1 0 (f + 2)).and
     ((PureDelta0.subset (t + 2) 0).and (PureDelta0.bex (w + 2) (PureDelta0.bex (w + 3)
@@ -149,7 +149,7 @@ private theorem pureDelta0_lists (U k w t f : ℕ) :
         (PureDelta0.eq 2 1))))))).of_iff fun _ ↦ Iff.rfl
 
 /-- The part of `U` above `t` belongs to `D`. -/
-private def ConeIn (U D t : ZFSet.{u}) : Prop :=
+def ConeIn (U D t : ZFSet.{u}) : Prop :=
   ∃ c ∈ D, (∀ x ∈ c, x ∈ U ∧ (x ⊆ t ∨ t ⊆ x)) ∧ ∀ x ∈ U, (x ⊆ t ∨ t ⊆ x) → x ∈ c
 
 private theorem coneIn_iff : ConeIn U D t ↔ cone U t ∈ D := by
@@ -168,7 +168,7 @@ private theorem pureDelta0_coneIn (U D t : ℕ) :
         (PureDelta0.subset (t + 2) 0)).imp (PureDelta0.mem 0 1))))).of_iff fun _ ↦ Iff.rfl
 
 /-- Being a reduction, as a bounded relation. -/
-private def Red (U D T m k F w : ZFSet.{u}) : Prop :=
+def Red (U D T m k F w : ZFSet.{u}) : Prop :=
   U ⊆ T ∧ (∀ t ∈ T, (∀ i ∈ dom t, i ∈ m) → t ∈ U) ∧
     (∀ t ∈ U, (∀ i ∈ m, i ∈ dom t) → ∃ f ∈ F, Lists U k w t f) ∧
     ∃ h ∈ w, ∀ t ∈ U, (∀ i ∈ h, i ∈ dom t) → ConeIn U D t
@@ -182,7 +182,7 @@ private theorem pureDelta0_red : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
           ((PureDelta0.ball 1 (PureDelta0.mem_dom 0 1)).imp (pureDelta0_coneIn 2 3 0)))))
     )).of_iff fun _ ↦ Iff.rfl
 
-private theorem red_iff (hT : IsWide V T) (hU : IsWide V U) :
+theorem red_iff (hT : IsWide V T) (hU : IsWide V U) :
     Red U D T (zfNat m) (zfNat k) (finSeqs Seqs.{u}) ZFSet.omega ↔ ∃ h, Reduced V D T m k U h := by
   have hlow {U t} (hU : IsWide V U) (ht : t ∈ U) (n : ℕ) : (∀ i ∈ zfNat.{u} n, i ∈ dom t) ↔
     n ≤ lh t := le_lh (n := n) (hU.seq ht)

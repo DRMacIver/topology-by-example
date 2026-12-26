@@ -20,7 +20,7 @@ universe u
 
 namespace TopologyByExample.Forcing.TreeIterFusion
 
-private theorem restrict_twice {p ξ β : ZFSet.{u}} (h : ξ ⊆ β) :
+theorem restrict_twice {p ξ β : ZFSet.{u}} (h : ξ ⊆ β) :
     restrict (restrict p β) ξ = restrict p ξ := by
   ext z
   rw [mem_restrict, mem_restrict, mem_restrict]

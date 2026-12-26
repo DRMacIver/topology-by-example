@@ -9,7 +9,6 @@ module
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Reals
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Table
 public import TopologyByExample.Forcing.ProperModels.LimitStages
-import all TopologyByExample.Forcing.ProperModels.LimitStages
 public import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.Iteration.Succ
 import TopologyByExample.Forcing.LargePower.Ground

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Source
 import TopologyByExample.Forcing.Internal.CountableSubsets
 import TopologyByExample.Forcing.Internal.ProjectionSize
-import all TopologyByExample.Forcing.QSetIteration.Truth
+import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!
 # Supports deciding the horizontal orders

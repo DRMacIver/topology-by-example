@@ -21,7 +21,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -96,7 +96,7 @@ theorem dom_turn (hs : s ∈ finSeqs A) : dom (turn A r s) = dom s := by
   rw [dom_eq_of_isFunc hs, dom_eq_of_isFunc (turn_isFunc h hm hs)]
 
 omit h in
-private theorem ext_seq (hs : s ∈ finSeqs A) (ht : t ∈ finSeqs A)
+theorem ext_seq (hs : s ∈ finSeqs A) (ht : t ∈ finSeqs A)
     (h : ∀ n j, ZFSet.pair n j ∈ s ↔ ZFSet.pair n j ∈ t) : s = t := by
   obtain ⟨m, -, hs⟩ := mem_finSeqs.mp hs
   obtain ⟨m', -, ht⟩ := mem_finSeqs.mp ht

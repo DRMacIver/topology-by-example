@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.SouslinFree.Countable.Requirements
 public import TopologyByExample.Forcing.Layer017
 public import TopologyByExample.Forcing.Proper.LaverDecision
 import TopologyByExample.Forcing.Internal.ElementarySeparation
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Totally proper iterands and Cohen forcing are row preserving

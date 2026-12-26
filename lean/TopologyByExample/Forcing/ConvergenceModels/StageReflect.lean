@@ -216,10 +216,10 @@ theorem bounded_support (hc : CountablyBounded (finalModel hG).carrier α)
 
 variable (S) in
 /-- The number `z` is put into the set by a condition with support in `β`. -/
-private def BitBy (G : Set ZFSet.{u}) (σ z β : ZFSet.{u}) :=
+def BitBy (G : Set ZFSet.{u}) (σ z β : ZFSet.{u}) :=
   ∃ p ∈ G, ZFSet.pair (check (full S).one z) p ∈ σ ∧ dom p ⊆ β
 
-private theorem bitBy_def (hs : σ ∈ M.carrier) :
+theorem bitBy_def (hs : σ ∈ M.carrier) :
     Definable2 (finalModel hG).carrier (BitBy S G σ) := by
   have hK : genericSet (full S) G ∈ (finalModel hG).carrier :=
     genericSet_mem_genericExtension _ hG.toIsFilter
@@ -237,7 +237,7 @@ private theorem bitBy_def (hs : σ ∈ M.carrier) :
     exact ⟨_, check_mem ho (hρ 0), rfl, p, (mem_genericSet hG.subset).mpr hp, he, fun _ h ↦ hi h⟩
 
 include hG in
-private theorem cut_down (hβ : β ∈ aleph2In M.carrier) (hz : Z ∈ M.carrier)
+theorem cut_down (hβ : β ∈ aleph2In M.carrier) (hz : Z ∈ M.carrier)
     (hs : σ ∈ codes (full S) Z)
     (hh : ∀ z ∈ val G σ, BitBy S G σ z β) : Appears S G Z (val G σ) β := by
   let T := dom (check (full S).one Z)

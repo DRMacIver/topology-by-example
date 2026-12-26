@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.SplittingCompacta.IterationSupport
 public import TopologyByExample.Forcing.SplittingCompacta.Over
-import all TopologyByExample.Forcing.SplittingCompacta.Random
-import all TopologyByExample.Forcing.RandomEscape.Decide
+import TopologyByExample.Forcing.SplittingCompacta.Random
+import TopologyByExample.Forcing.RandomEscape.Decide
 import TopologyByExample.Forcing.QSetIteration.Truth
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Layer018
@@ -51,7 +51,7 @@ private theorem reads_def (o g F x y : ℕ) :
   (PureDelta0.mem x o).and ((PureDelta0.mem y o).and
     (PureDelta0.bex g (rnd_pureDelta0_pairPairMem (x + 1) (y + 1) 0 (F + 1))))
 
-private theorem diffAt_reading_def (o g X L Y j γ δ n : ℕ) :
+theorem diffAt_reading_def (o g X L Y j γ δ n : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ DiffAt (reading (ρ o) (ρ g) (ρ X))
       (reading (ρ o) (ρ g) (ρ L)) (reading (ρ o) (ρ g) (ρ Y)) (ρ j) (ρ γ) (ρ δ) (ρ n)) := by
   have h := PureDelta0.bex δ ((reads_def.{u} (o + 1) (g + 1) (L + 1) 0 (n + 1)).and

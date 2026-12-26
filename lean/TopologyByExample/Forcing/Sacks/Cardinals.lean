@@ -239,7 +239,7 @@ private theorem exists_sacksAllRealsName (M : CTM.{u}) :
   let r2 := wfRecGraph (csIterStep M S) (aleph2In M.carrier)
   have hr2M : r2 ∈ M.carrier := wfRecGraph_mem
     (fun _ hx _ hr => csIterStep_mem S hx hr) (definable3_csIterStep S) h2M
-  have hr2Fn : IsFunction r2 := csIter_isFunction_wfRecGraph (csIterStep M S) (aleph2In M.carrier)
+  have hr2Fn : IsFunction r2 := isFunction_wfRecGraph (csIterStep M S) (aleph2In M.carrier)
   let Cond (c p : ZFSet.{u}) : Prop :=
     ∃ α ∈ aleph2In M.carrier, ∃ n ∈ ZFSet.omega.{u},
       c = opairName ∅ (check ∅ α) (check ∅ n) ∧
@@ -363,7 +363,7 @@ private theorem exists_sacksAllRealsName (M : CTM.{u}) :
 
 /-- Helper: every single-step Sacks generic filter `H` over `N` defines a new subset of `ω`
 (`sacksRealSet H ∉ N`) belonging to `N[H]`. -/
-private theorem sacks_generic_new_subset (N : CTM.{u}) {H : Set ZFSet.{u}}
+theorem sacks_generic_new_subset (N : CTM.{u}) {H : Set ZFSet.{u}}
     (hH : IsGeneric (sacksPoset N.carrier) H) :
     let X := ZFSet.sep (fun n => ∃ T ∈ H, ∀ t ∈ T, n ∈ dom t → ZFSet.pair n (zfNat.{u} 1) ∈ t)
       ZFSet.omega.{u}
@@ -464,7 +464,7 @@ private theorem sacks_generic_new_subset (N : CTM.{u}) {H : Set ZFSet.{u}}
         Or.inl ⟨hmX, hStep ∅ empty_mem_zfNat_two hsp.2.2.1.1⟩⟩
     · refine ⟨sacksSubtree T (snoc u (zfNat.{u} 1)), mem_sacksP.mpr (hT.subtree hsp.2.2.1.2),
         sacksSubtree_le hT hsp.2.2.1.2, m, hmW,
-        Or.inr ⟨hmX, hStep (zfNat.{u} 1) one_mem_zfNat_two hsp.2.2.1.2⟩⟩
+        Or.inr ⟨hmX, hStep (zfNat.{u} 1) zfNat_one_mem_two hsp.2.2.1.2⟩⟩
   obtain ⟨T, hTH, ⟨n, hnW, hCase⟩, -⟩ :=
     hH.meets_definable_denseBelow hH.one_mem hDef (fun T hTP _ => hDense T hTP)
   rcases hCase with ⟨hnX, hForce0⟩ | ⟨hnNotX, hForce1⟩

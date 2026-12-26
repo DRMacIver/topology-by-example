@@ -21,7 +21,7 @@ import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.RestrictedMartin.CoverValues
 import TopologyByExample.Forcing.RestrictedMartin.PowerExtension
-import all TopologyByExample.Forcing.Examples.LargeMAModel
+import TopologyByExample.Forcing.Examples.LargeMAModel
 
 /-!
 # Large characteristics, `2^ℵ₁ > 𝔠`, a Souslin tree and a small splitting number

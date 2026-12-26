@@ -78,7 +78,7 @@ theorem invariant_sacks : Invariant (sacksIterSpec M) ∅ := fun γ hγ _ K K' h
   exact key _ _ h
 
 /-- The coordinates of the generic filter are generic filters of perfect trees. -/
-private theorem exists_generic_coord (hG : IsGeneric (sacksIterPoset M) G) {γ : ZFSet.{u}}
+theorem exists_generic_coord (hG : IsGeneric (sacksIterPoset M) G) {γ : ZFSet.{u}}
     (hγ : γ ∈ aleph2In M.carrier) : ∃ V : CTM.{u}, M.carrier ⊆ V.carrier ∧
       IsGeneric (sacksPoset V.carrier) (coord G γ) := by
   have hs : insert γ γ ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
@@ -182,7 +182,7 @@ theorem canSplit_sacks (hπ : π ∈ M.carrier) (hπa : ∀ a b c : ℕ,
       have hmn := zfNat_mem_iff.mp hmn
       have hv (j : ℕ) : ∃ v ∈ zfNat 2, v ≠ x j := by
         rcases mem_zfNat_two_iff.mp (hx2 j) with h | h <;> rw [h]
-        exacts [⟨_, one_mem_zfNat_two, empty_ne_zfNat_one.symm⟩,
+        exacts [⟨_, zfNat_one_mem_two, empty_ne_zfNat_one.symm⟩,
           ⟨_, empty_mem_zfNat_two, empty_ne_zfNat_one⟩]
       choose v hv2 hvx using hv
       let h (j : ℕ) : ZFSet.{u} := if j = Nat.pair n l then v j else x j
@@ -268,7 +268,7 @@ theorem canSplit_sacks (hπ : π ∈ M.carrier) (hπa : ∀ a b c : ℕ,
   have hln := zfNat_mem_iff.mp hln
   rcases lt_trichotomy k l with hkl | rfl | hkl
   · have h5 := (h4.resolve_left (by omega)).2
-    rcases hturn hkl.le one_mem_zfNat_two h5 with ⟨h6, h7⟩ | ⟨h6, h7⟩
+    rcases hturn hkl.le zfNat_one_mem_two h5 with ⟨h6, h7⟩ | ⟨h6, h7⟩
     · exact (h7 (hcu _ _ _ h6 (h1 hkl))).elim
     · exact (h6 (h7 ▸ h1 hkl)).elim
   · rfl

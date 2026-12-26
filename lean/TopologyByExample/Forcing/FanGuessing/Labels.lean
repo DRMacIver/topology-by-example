@@ -13,7 +13,6 @@ import TopologyByExample.Forcing.DiamondModels.Category
 import TopologyByExample.Forcing.DiamondModels.Swap
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperIteration.Iterands
-import all TopologyByExample.Forcing.DiamondModels.MillerSplit
 
 /-!
 # Countable ordinals read from a function

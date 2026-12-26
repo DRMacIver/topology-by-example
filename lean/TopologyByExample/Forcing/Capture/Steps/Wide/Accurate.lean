@@ -126,7 +126,7 @@ theorem ClosedOver.after (h : ClosedOver M N) (hc : HasCCC M.carrier P)
       CaptureVertices.app_mem (V := W.carrier)]) ha ha
   have hr {i j} (hu : i ∈ α) (hv : j ∈ α) :
       ZFSet.pair i j ∈ E ↔ Q.Compat (apply f i) (apply f j) :=
-    Filling.pair_mem_pairSep.trans ((and_iff_right hu).trans (and_iff_right hv))
+    pair_mem_pairSep.trans ((and_iff_right hu).trans (and_iff_right hv))
   have ht : Sparse W.carrier α E := by
     have hh := thin_reindex Q.P_mem hf hi (R := Q.Incompat)
       (fun _ ha hs h ↦ hQ _ ha ⟨hs, h⟩)

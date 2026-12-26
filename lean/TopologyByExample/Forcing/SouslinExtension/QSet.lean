@@ -34,11 +34,11 @@ namespace TopologyByExample.Forcing
 open TransitiveModel
 
 /-- The node `t` decides that the function named by `E` takes the value `x` at `ξ`. -/
-private def Decides (Z E t ξ x : ZFSet.{u}) : Prop :=
+@[expose] def Decides (Z E t ξ x : ZFSet.{u}) : Prop :=
   ∃ z ∈ Z, z = ZFSet.pair ξ x ∧ ZFSet.pair t z ∈ E
 
 /-- The node `t` decides the value at `ξ`, or decides that there is none in `C`. -/
-private def Settles (S C Z E ξ t : ZFSet.{u}) : Prop :=
+@[expose] def SettlesValue (S C Z E ξ t : ZFSet.{u}) : Prop :=
   (∃ x ∈ C, Decides Z E t ξ x) ∨ ∀ y ∈ S, t ⊆ y → ∀ x ∈ C, ¬ Decides Z E y ξ x
 
 /-- The node `t` shows that the bits of the branch along `g` do not agree with the rows of `c`. -/
@@ -52,7 +52,7 @@ section Ground
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {S C Z E g c : ZFSet.{u}}
 
 private theorem definable2_settles (hS : S ∈ M) (hC : C ∈ M) (hZ : Z ∈ M) (hE : E ∈ M) :
-    Definable2 M (Settles S C Z E) := by
+    Definable2 M (SettlesValue S C Z E) := by
   have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
       (∃ x ∈ ρ 3, ∃ z ∈ ρ 5, z = ZFSet.pair (ρ 0) x ∧ ZFSet.pair (ρ 1) z ∈ ρ 4) ∨
       ∀ y ∈ ρ 2, ρ 1 ⊆ y → ∀ x ∈ ρ 3, ¬ ∃ z ∈ ρ 5, z = ZFSet.pair (ρ 0) x ∧
@@ -95,10 +95,10 @@ private theorem Decides.mono' {p q ξ x : ZFSet.{u}} (hp : p ∈ S) (hq : q ∈ 
 
 include hmono in
 /-- A function assigning to `ξ` a level beyond `ξ` at which the value at `ξ` is settled. -/
-private theorem exists_settling_level (hS : S ∈ M) (hT : IsBinarySouslinTreeIn M S) (hC : C ∈ M)
+theorem exists_settling_level (hS : S ∈ M) (hT : IsBinarySouslinTreeIn M S) (hC : C ∈ M)
     (hZ : Z ∈ M) (hE : E ∈ M) :
     ∃ g ∈ M, ZFSet.IsFunc (aleph1In M) (aleph1In M) g ∧
-      ∀ ξ δ, ZFSet.pair ξ δ ∈ g → ξ ∈ δ ∧ ∀ t ∈ S, δ ⊆ dom t → Settles S C Z E ξ t := by
+      ∀ ξ δ, ZFSet.pair ξ δ ∈ g → ξ ∈ δ ∧ ∀ t ∈ S, δ ⊆ dom t → SettlesValue S C Z E ξ t := by
   have h1 : aleph1In M ∈ M := aleph1In_mem
   have ho := isOrdinal_aleph1In (M := M)
   have hD := definable2_settles hS hC hZ hE
@@ -106,7 +106,7 @@ private theorem exists_settling_level (hS : S ∈ M) (hT : IsBinarySouslinTreeIn
   · exact ((PureDelta0.mem 0 1).toDefinablePred.and (DefinablePred.ball_const trans hS
       ((PureDelta0.ball 2 (PureDelta0.mem_dom 0 1)).toDefinablePred.imp
         (hD.reindex (fun | 0 => 1 | _ => 0))))).of_iff fun _ _ ↦ Iff.rfl
-  · obtain ⟨γ, hγ, h⟩ := hT.exists_level hS (P := Settles S C Z E ξ)
+  · obtain ⟨γ, hγ, h⟩ := hT.exists_level hS (P := SettlesValue S C Z E ξ)
       (hD.spec (trans h1 hξ) |>.of_iff fun _ _ ↦ by simp only [envCons_zero, envCons_succ])
       (by
         rintro y hy z hz hyz (⟨x, hx, h⟩ | h)
@@ -129,7 +129,7 @@ include hmono in
 /-- The nodes refuting a given code are dense. -/
 private theorem exists_refutes (hT : IsBinarySouslinTreeIn M S)
     (hgf : ZFSet.IsFunc (aleph1In M) (aleph1In M) g)
-    (hg : ∀ ξ δ, ZFSet.pair ξ δ ∈ g → ξ ∈ δ ∧ ∀ t ∈ S, δ ⊆ dom t → Settles S C Z E ξ t)
+    (hg : ∀ ξ δ, ZFSet.pair ξ δ ∈ g → ξ ∈ δ ∧ ∀ t ∈ S, δ ⊆ dom t → SettlesValue S C Z E ξ t)
     {q : ZFSet.{u}} (hq : q ∈ S) :
     ∃ t ∈ S, q ⊆ t ∧ Refutes S C Z E g c t (aleph1In M) := by
   have hξ := hT.isOrdinal_dom hq

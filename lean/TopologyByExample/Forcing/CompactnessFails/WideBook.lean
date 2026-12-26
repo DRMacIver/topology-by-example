@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.CompactnessFails.WideChain
 public import TopologyByExample.Forcing.HechlerIteration.Book
 import TopologyByExample.Forcing.CompactnessFails.WideRecursion
 import TopologyByExample.Forcing.Internal.Selector
-import all TopologyByExample.Forcing.HechlerIteration.Book
 
 /-!
 # Iterations of definable forcing with large iterands
@@ -216,7 +215,6 @@ theorem glue_antichain
     have hBApp := pair_apply_mem (isFunction_of_isFunc hFqFn) ((dom_eq_of_isFunc hFqFn).symm ▸ hz)
     exact hMax.2.2 r hrP ⟨q, hqW, hrq, apply pick q, mem_ran.mpr ⟨q, hPickApp⟩, hPickApp,
       apply (apply pick q) z, mem_ran.mpr ⟨z, hBApp⟩, hBApp, t, ht, htP, hrt⟩
-
 
 /-- The assignment `R, W, p, α, α, …`. -/
 def env (R O p a : ZFSet.{u}) : ℕ → ZFSet.{u} := envCons R (envCons O (envCons p fun _ ↦ a))

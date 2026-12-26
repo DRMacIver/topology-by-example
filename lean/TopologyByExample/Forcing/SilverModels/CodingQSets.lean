@@ -18,9 +18,9 @@ import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.SilverModels.DecisiveStep
-import all TopologyByExample.Forcing.CreatureModel.Model
-import all TopologyByExample.Forcing.JointProfiles.CreatureQSets
-import all TopologyByExample.Forcing.RandomGuess.Model
+import TopologyByExample.Forcing.CreatureModel.Model
+import TopologyByExample.Forcing.RandomGuess.Model
+import TopologyByExample.Forcing.RandomGuess.Final
 
 /-!
 # Uncountable `Q`-sets from coding posets, and Silver forcing

@@ -9,12 +9,11 @@ public import TopologyByExample.Forcing.Precaliber.Toolkit
 public import TopologyByExample.Forcing.RandomSouslin.Points
 public import TopologyByExample.Forcing.RandomSouslin.Random
 public import TopologyByExample.Forcing.RandomBorel.CoinReading
+public import TopologyByExample.Forcing.RandomSouslin.QSet
 import TopologyByExample.Forcing.FiniteNorm.Decide
 import TopologyByExample.Forcing.Layer018
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.RandomSouslin.QSet
-import all TopologyByExample.Forcing.RandomSouslin.Random
-import all TopologyByExample.Forcing.RandomSouslin.RandomMeasure
+import TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
 
 /-!
 # Names for sequences of numbers in the random extension
@@ -28,7 +27,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 

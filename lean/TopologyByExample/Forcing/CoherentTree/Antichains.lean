@@ -263,7 +263,7 @@ theorem exists_uncountable_class {I : ZFSet.{u}} (hA : A ∈ K) (hI : I ∈ K)
   obtain ⟨-, i, hi, h₁, h₂⟩ := ZFSet.mem_sep.mp hs
   exact he h₁ h₂ ▸ hn i hi
 
-private theorem exists_countable_cover {ι : Type*} (L : List ι) {s : ι → ZFSet.{u}}
+theorem exists_countable_cover {ι : Type*} (L : List ι) {s : ι → ZFSet.{u}}
     (h : ∀ a ∈ L, s a ∈ K ∧ IsCountableIn K (s a)) :
     ∃ U ∈ K, IsCountableIn K U ∧ ∀ a ∈ L, s a ⊆ U := by
   induction L with
@@ -277,7 +277,7 @@ private theorem exists_countable_cover {ι : Type*} (L : List ι) {s : ι → ZF
     exact ZFSet.mem_union.mpr (.inr (hL a ha hx))
 
 /-- Number the elements outside the root of the members of an uncountable subfamily. -/
-private theorem exists_numbering {r : ZFSet.{u}} (hY : Y ∈ K) (hB : B ∈ K) (hr : r ∈ K)
+theorem exists_numbering {r : ZFSet.{u}} (hY : Y ∈ K) (hB : B ∈ K) (hr : r ∈ K)
     (hu : ¬ IsCountableIn K B) (hfin : ∀ p ∈ B, IsFiniteIn K p) (hsub : ∀ p ∈ B, p ⊆ Y) :
     ∃ k : ℕ, ∃ g : ℕ → ZFSet.{u}, ∃ C ∈ K, C ⊆ B ∧ ¬ IsCountableIn K C ∧ (∀ j, g j ∈ K) ∧
       (∀ j q y z, ZFSet.pair q y ∈ g j → ZFSet.pair q z ∈ g j → y = z) ∧

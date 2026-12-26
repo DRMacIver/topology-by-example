@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarIteration.Stems
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # The bookkeeping of the iteration
@@ -29,7 +29,7 @@ open TransitiveModel
 
 /-- The statement that a relation is a stage is uniform in the model. The variables are the
 relation, the length, the set of natural numbers, the set of sequences and the family. -/
-private theorem pure_stage : PureFormula.{u} (fun T ρ ↦
+theorem pure_stage : PureFormula.{u} (fun T ρ ↦
     Stage T (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 0)) := by
   have h₁ : PureFormula.{u} (fun T ρ ↦
       (∀ ξ ∈ ρ 1, ZFSet.pair ξ ξ ∈ ρ 0) ∧
@@ -139,7 +139,7 @@ theorem Stage.isSigmaCentredIn {N : Set ZFSet.{u}} [TransitiveModel N] {O R Q B 
         exact ZFSet.notMem_empty _ hi
       | succ n ih =>
         intro A hA hAX g hg hgb
-        obtain ⟨η, hη, h1, h2, h3⟩ := b3_isBijection_sdiff_singleton hA hg hgb
+        obtain ⟨η, hη, h1, h2, h3⟩ := isBijection_sdiff_singleton hA hg hgb
         have hηP := hXP (hAX hη)
         have hηk := (hXk η hηP).mp (hAX hη)
         have hcase {x : ZFSet.{u}} (hx : x ∈ A) : x = η ∨ x ∈ A \ {η} := by

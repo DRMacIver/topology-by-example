@@ -33,15 +33,6 @@ open TransitiveModel
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-private theorem pair_mem_pairSep {R : ZFSet.{u} → ZFSet.{u} → Prop} {A B a b : ZFSet.{u}} :
-    ZFSet.pair a b ∈ ZFSet.pairSep R A B ↔ a ∈ A ∧ b ∈ B ∧ R a b := by
-  rw [ZFSet.mem_pairSep]
-  constructor
-  · rintro ⟨x, hx, y, hy, he, h⟩
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact ⟨hx, hy, h⟩
-  · exact fun ⟨hx, hy, h⟩ ↦ ⟨a, hx, b, hy, rfl, h⟩
-
 /-- A finite sequence has finite range. -/
 theorem finite_ran_of_mem_finSeqs {A s : ZFSet.{u}} (hs : s ∈ finSeqs A) :
     {x | x ∈ ran s}.Finite := by
@@ -51,7 +42,7 @@ theorem finite_ran_of_mem_finSeqs {A s : ZFSet.{u}} (hs : s ∈ finSeqs A) :
   obtain ⟨i, hi⟩ := mem_ran.mp hx
   have hin := (ZFSet.pair_mem_prod.mp (hf.1 hi)).1
   obtain ⟨j, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive.mem_trans hin hn)
-  exact ⟨j, (zfNat_mem_zfNat_iff j k).mp hin, apply_eq_of_mem (isFunction_of_isFunc hf) hi⟩
+  exact ⟨j, zfNat_mem_iff.mp hin, apply_eq_of_mem (isFunction_of_isFunc hf) hi⟩
 
 /-- Every finite set is the range of a finite sequence. -/
 theorem exists_finSeq_ran {A : ZFSet.{u}} (F : Finset ZFSet.{u}) (hF : ∀ x ∈ F, x ∈ A) :
@@ -93,7 +84,7 @@ theorem exists_finSeq_isFunc {A : ZFSet.{u}} (m : ℕ) (a : ℕ → ZFSet.{u}) (
     refine ⟨_, h1, fun i hi ↦ ?_⟩
     rcases i with _ | i
     · exact h0
-    · exact h2 _ ((zfNat_mem_zfNat_iff _ _).mpr (by omega)) _ (ha _ hi) (h i (by omega))
+    · exact h2 _ (zfNat_mem_iff.mpr (by omega)) _ (ha _ hi) (h i (by omega))
 
 /-- Some member of `J` lies above each countable ordinal of the model. -/
 @[expose] def IsCofinalAleph1In (M : Set ZFSet.{u}) [TransitiveModel M] (J : ZFSet.{u}) : Prop :=

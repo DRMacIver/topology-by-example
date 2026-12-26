@@ -7,10 +7,10 @@ module
 
 public import TopologyByExample.Forcing.HechlerQSet.Step
 public import TopologyByExample.Forcing.HechlerSouslin.Preserve
-import all TopologyByExample.Forcing.HechlerIteration.Preserve
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerIteration.Preserve
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Eventually splitting sequences in the mixed iteration
@@ -61,7 +61,7 @@ theorem step_of_test_sets {A β : ZFSet.{u}} (hA : A ∈ M.carrier) (hβ : β �
     EventuallySplits (M.extend _ hG).carrier A (aleph1In M.carrier) := by
   subst hR
   intro x hx ho
-  obtain ⟨Γ, hΓ, hΓx, -⟩ := exists_code M hb hbf hα hG hx
+  obtain ⟨Γ, hΓ, hΓx, -⟩ := exists_code_of_subset_omega M hb hbf hα hG hx
   let P := fsIterPoset M.carrier book hb hbf (insert β β) hα
   let K := FSCond.res M.carrier G β
   let N := (M.extend _ hK).carrier

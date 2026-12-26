@@ -70,7 +70,7 @@ theorem induction (hj : j ⊆ δ) (ha : a.Realizes A)
   subst z
   rcases L.rule_cases hr with ⟨ht, hpt⟩ | hstep | hcomp
   · exact d.terminal i I ho h x t ((L.eventually_constant ho h hj ha x ht).mpr
-      ⟨_, hp, Filling.pair_mem_pairSep.mpr ⟨x.property.subset hp, ht, hpt⟩⟩)
+      ⟨_, hp, pair_mem_pairSep.mpr ⟨x.property.subset hp, ht, hpt⟩⟩)
   · exact d.direct i I ho h x t p hp hstep
   unfold Compose IsLayer at hcomp
   obtain ⟨k, hk, hik, H, hH, hv, _, -, rfl, h₁, _, -, rfl, h₂⟩ := hcomp
@@ -80,7 +80,7 @@ theorem induction (hj : j ⊆ δ) (ha : a.Realizes A)
     (L.happens_mono hs x ⟨p, hp, h₁⟩) ?_
   have hcode := L.layer_code hb N J ha.code.mem
   have hρ := (L.eventually_overlap ho hik (fun _ e ↦ hj (J.ord.isTransitive _ hk e))
-    hB hcode x).mpr ⟨p, hp, Filling.pair_mem_pairSep.mpr
+    hB hcode x).mpr ⟨p, hp, pair_mem_pairSep.mpr
       ⟨x.property.subset hp, ZFSet.mem_singleton.mpr rfl, h₂⟩⟩
   refine hρ.mono fun y hy ↦ ⟨L.happens_mono hs y hy, ?_⟩
   obtain ⟨-, q, hq, hf⟩ := (L.happens_layer N y).mp hy

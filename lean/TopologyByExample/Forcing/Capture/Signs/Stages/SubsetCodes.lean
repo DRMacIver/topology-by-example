@@ -93,7 +93,7 @@ theorem ForcingModel.memberCode_mem {P : ForcingPoset V} (h : ForcingModel P θ 
   simp only [realize_ex, realize_and]
   constructor
   · intro hm
-    have hf := (Filling.pair_mem_pairSep.mp hm).2.2
+    have hf := (pair_mem_pairSep.mp hm).2.2
     exact ⟨p, hpH, s, hsH, _, hcH, (hχ _ (fun _ _ ha hb ↦ h.down ha hb) _
       (env hcH hsH hpH)).mpr ⟨rfl, mem_gDot.mpr ⟨s, hsS, rfl⟩⟩, key.mpr hf⟩
   rintro ⟨a, ha, b, hb, d, hd, he, hf⟩
@@ -104,7 +104,7 @@ theorem ForcingModel.memberCode_mem {P : ForcingPoset V} (h : ForcingModel P θ 
   change d = check P.one t at h₁
   obtain rfl : s = t := h₂
   subst h₁
-  exact Filling.pair_mem_pairSep.mpr ⟨hp, hsS, key.mp hf⟩
+  exact pair_mem_pairSep.mpr ⟨hp, hsS, key.mp hf⟩
 
 /-- Every subset of `S` in the generic submodel has an open code in the original submodel. -/
 theorem ForcingModel.exists_code {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
@@ -120,7 +120,7 @@ theorem ForcingModel.exists_code {M : CTM.{u}} {P : ForcingPoset M.carrier} {G :
       (isName_check P.one_mem_P t) hn
     rw [val_check hg.one_mem] at this
     refine this.trans (exists_congr fun p ↦ and_congr_right fun hp ↦ ?_)
-    rw [At, memberCode, Filling.pair_mem_pairSep]
+    rw [At, memberCode, pair_mem_pairSep]
     exact ((and_iff_right (hg.subset hp)).trans (and_iff_right hts)).symm
   rw [eval, ZFSet.mem_sep]
   exact ⟨fun ⟨hts, h⟩ ↦ (hv hts).mpr h, fun h ↦ ⟨hsub h, (hv (hsub h)).mp h⟩⟩

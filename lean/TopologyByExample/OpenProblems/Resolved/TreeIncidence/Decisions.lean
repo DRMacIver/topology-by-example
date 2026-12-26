@@ -8,7 +8,6 @@ module
 
 public import TopologyByExample.Forcing.CoherentTree.Branches
 import TopologyByExample.Forcing.SouslinExtension.QSet
-import all TopologyByExample.Forcing.SouslinExtension.QSet
 import TopologyByExample.Forcing.Examples.PFAImpliesOCA
 
 /-!

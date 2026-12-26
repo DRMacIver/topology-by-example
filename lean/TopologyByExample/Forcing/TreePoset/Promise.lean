@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TreePoset.Nodes
-import all TopologyByExample.Forcing.TreeIteration.SouslinPreserve
+import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 
 /-!
@@ -75,8 +75,8 @@ theorem exists_infinite_level (hT : T ∈ trees V) (hx : x ∈ T) (hβ : β ∈ 
     exacts [hTV, trans hTV hx, trans aleph1In_mem hβ, empty_mem V, zfNat_mem 1])
   simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hl
   obtain ⟨hTK, hxK, hβK, h0K, h1K⟩ := hl
-  have h0 : (∅ : ZFSet.{u}) ∈ zfNat.{u} 2 := (zfNat_mem_zfNat_iff 0 2).mpr (by lia)
-  have h1 : zfNat.{u} 1 ∈ zfNat.{u} 2 := (zfNat_mem_zfNat_iff 1 2).mpr (by lia)
+  have h0 : (∅ : ZFSet.{u}) ∈ zfNat.{u} 2 := (zfNat_mem_iff (m := 0) (n := 2)).mpr (by lia)
+  have h1 : zfNat.{u} 1 ∈ zfNat.{u} 2 := (zfNat_mem_iff (m := 1) (n := 2)).mpr (by lia)
   have hne : (∅ : ZFSet.{u}) ≠ zfNat.{u} 1 := zfNat_ne_of_ne (m := 0) (n := 1) (by lia)
   let step (b z : ZFSet.{u}) := insert (ZFSet.pair (dom z) b) z
   have hstep {b z} (hb : b ∈ zfNat.{u} 2) (hbK : b ∈ K) (hz : z ∈ T) (hzK : z ∈ K) :

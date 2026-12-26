@@ -53,7 +53,7 @@ theorem raw (hG : IsGeneric P G) (hh : H ∈ M.carrier) (hx : X ∈ M.carrier)
   obtain ⟨E, he, hh⟩ := read hG (prod_mem hh ht)
     (pairSep_mem hd (hs hh) (hs ht)) Filling.pairSep_subset
   refine ⟨E, he, fun a ha t ht ↦ ?_⟩
-  rw [← he.eval_iff, hh, Filling.pair_mem_pairSep]
+  rw [← he.eval_iff, hh, pair_mem_pairSep]
   exact ⟨fun h ↦ h.2.2, fun h ↦ ⟨ha, ht, h⟩⟩
 
 namespace Reads

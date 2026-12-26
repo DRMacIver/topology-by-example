@@ -3409,7 +3409,7 @@ private theorem b2_hasInjectionIn_cntSubsets_aleph2_of_ch (hCH : CHIn M) :
       (TransitiveModel.prod_mem h2M h1M) h2M hUProd hProd2)
 
 /-- Under `CH`, `|funsIn M ω ω₂| ≤ ℵ₂` inside `M` (Hausdorff's formula under `CH` alone). -/
-private theorem b2_hasInjectionIn_funsIn_omega_aleph2_of_ch (hCH : CHIn M) :
+theorem b2_hasInjectionIn_funsIn_omega_aleph2_of_ch (hCH : CHIn M) :
     HasInjectionIn M (TransitiveModel.funsIn M ZFSet.omega (aleph2In M)) (aleph2In M) := by
   have hTrans := TransitiveModel.trans (M := M)
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem

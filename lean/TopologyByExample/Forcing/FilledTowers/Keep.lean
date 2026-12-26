@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.FilledTowers.Order
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.MixedIteration.Basic

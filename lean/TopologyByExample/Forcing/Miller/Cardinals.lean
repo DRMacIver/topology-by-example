@@ -130,7 +130,7 @@ private theorem exists_table {D : ZFSet.{u}} (hD : D ∈ M) (hs : D ⊆ omegaFun
   exact ⟨hb.1, hb.2 _ (apply_mem_codomain hf' h)
     (pair_apply_mem (isFunction_of_isFunc hf') ((dom_eq_of_isFunc hf').symm ▸ h))⟩
 
-private theorem prefix_bound {d : ZFSet.{u}} (hd : d ∈ omegaFunsIn M) {N : ZFSet.{u}}
+theorem prefix_bound {d : ZFSet.{u}} (hd : d ∈ omegaFunsIn M) {N : ZFSet.{u}}
     (hN : N ∈ ZFSet.omega) : ∃ k ∈ ZFSet.omega, ∀ n ∈ N, apply d n ⊆ k := by
   obtain ⟨i, rfl⟩ := mem_omega_iff.mp hN
   clear hN

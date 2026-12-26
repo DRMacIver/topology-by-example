@@ -17,7 +17,7 @@ import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 import TopologyByExample.Forcing.Universe.Partition
-import all TopologyByExample.Forcing.CreatureQSet.Params
+import TopologyByExample.Forcing.CreatureQSet.Params
 
 /-!
 # An uncountable `Q`-set and Borel's conjecture with small `cov(ℳ)` and large `𝔰` and `𝔟`

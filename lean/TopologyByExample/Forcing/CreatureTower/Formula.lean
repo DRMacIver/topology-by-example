@@ -128,7 +128,7 @@ theorem pure_stageOn : PureFormula (StageOn.{u}) := by
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {E g ξ n A T H : ZFSet.{u}} {ρ : ℕ → ZFSet.{u}}
 
-private theorem valueOn_iff (hg : g ∈ N) (h2 : ρ 2 = finSeqs ZFSet.omega) (h4 : ρ 4 = checkGraph)
+theorem valueOn_iff (hg : g ∈ N) (h2 : ρ 2 = finSeqs ZFSet.omega) (h4 : ρ 4 = checkGraph)
     (h7 : ρ 7 = ZFSet.omega) (h10 : ρ 10 = g) : ValueOn N ρ ξ n ↔ Value g ξ n := by
   unfold ValueOn Value
   rw [h2, h4, h7, h10]
@@ -219,7 +219,7 @@ theorem definable_coordSet (hg : g ∈ N) : Definable2 N fun ξ T ↦ T = coordS
     exact ⟨ZFSet.sep_subset, fun n hn ↦ (ZFSet.mem_sep.mp hn).2, fun n hn h ↦
       ZFSet.mem_sep.mpr ⟨hn, h⟩⟩
 
-private theorem posOn_iff (hg : g ∈ N) (h2 : ρ 2 = finSeqs ZFSet.omega) (h3 : ρ 3 = E)
+theorem posOn_iff (hg : g ∈ N) (h2 : ρ 2 = finSeqs ZFSet.omega) (h3 : ρ 3 = E)
     (h4 : ρ 4 = checkGraph) (h7 : ρ 7 = ZFSet.omega) (h10 : ρ 10 = g) (hA : A ∈ N) :
     PosOn N ρ A ↔ A ∈ positive N (tower N E g) := by
   unfold PosOn
@@ -247,7 +247,7 @@ private theorem succ_iff {n : ℕ} {m : ZFSet.{u}} (hm : m ∈ ZFSet.omega) :
     obtain ⟨y, hy, rfl⟩ := mem_zfNat_nat_iff.mp hy
     exact zfNat_subset_iff.mpr (by omega)
 
-private theorem selOn_iff (hH : H ∈ N) : SelOn N ZFSet.omega H ↔ Coideal N H := by
+theorem selOn_iff (hH : H ∈ N) : SelOn N ZFSet.omega H ↔ Coideal N H := by
   constructor
   · rintro ⟨h1, h2, h3, h4, h5⟩
     refine ⟨hH, h1, h2, h3, fun A hA B hB ↦ ?_, fun f hf hff hd ↦ ?_⟩
@@ -313,7 +313,7 @@ theorem stepPoset_cases {Φ : ForcingPoset N → Prop}
   · exact stepPoset_pos h ▸ h1 _ h
   · exact stepPoset_neg h ▸ h2
 
-private theorem stageOn_iff (hρ : ∀ i, ρ i ∈ N) (hg : g ∈ N)
+theorem stageOn_iff (hρ : ∀ i, ρ i ∈ N) (hg : g ∈ N)
     (h2 : ρ 2 = finSeqs ZFSet.omega) (h3 : ρ 3 = E) (h4 : ρ 4 = checkGraph)
     (h7 : ρ 7 = ZFSet.omega) (h10 : ρ 10 = g) :
     StageOn N ρ ↔ (stepPoset N (tower N E g)).Le (ρ 0) (ρ 1) := by

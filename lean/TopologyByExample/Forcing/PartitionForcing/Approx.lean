@@ -109,7 +109,7 @@ theorem exists_app_of_generic (hb : k ⊆ β) (hD : Table (P S hβ) p X D) (hZ :
 
 /-- In the extension at stage `k` there is a function whose values are decided, step by step, by
 conditions of the quotient. -/
-private theorem exists_run (hb : k ⊆ β) (hD : Table (P S hβ) p X D) (hs : (P S hβ).Le s p)
+theorem exists_run (hb : k ⊆ β) (hD : Table (P S hβ) p X D) (hs : (P S hβ).Le s p)
     (hG : IsGeneric (P S hk) G) (hg : restrict s k ∈ G) :
     ∃ f ∈ (M.extend _ hG).carrier, ZFSet.IsFunc ZFSet.omega X f ∧ ∀ m : ℕ, ∃ q,
       (P S hβ).Le q s ∧ restrict q k ∈ G ∧ ∀ n < m, ∃ x, ZFSet.pair (zfNat n) x ∈ f ∧

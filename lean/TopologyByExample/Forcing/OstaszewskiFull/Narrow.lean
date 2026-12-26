@@ -14,8 +14,9 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import TopologyByExample.Forcing.TreePoset.Promise
-import all TopologyByExample.Forcing.ProperPreservation.NarrowTests
+import TopologyByExample.Forcing.ProperPreservation.NarrowTests
 import TopologyByExample.Forcing.Internal.FiniteBound
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # The forcing with narrow sets keeps full systems of neighbourhoods
@@ -79,7 +80,7 @@ private theorem exists_serves (hL : L ∈ V) (he : e ∈ V)
   have hB : B ∈ V := pairSep_mem (by unfold IsNarrow; zfdef) hF hA
   have hBm {v F : ZFSet.{u}} : ZFSet.pair v F ∈ B ↔ v ∈ FS.{u} ∧ F ∈ A ∧ ∃ a ∈ Q.P,
       ZFSet.pair a F ∈ D ∧ ∃ Z ∈ powersetIn V ZFSet.omega, IsNarrow ZFSet.omega FS L Z ∧
-        ZFSet.pair a (ZFSet.pair v Z) ∈ e := Filling.pair_mem_pairSep
+        ZFSet.pair a (ZFSet.pair v Z) ∈ e := pair_mem_pairSep
   obtain ⟨θ, K, hK, hk⟩ := exists_model_list (V := V) [B, A, T, codes V, FS]
     (by simp [hB, hA, hT, hF, codes_mem])
   simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hk
@@ -131,7 +132,7 @@ private theorem exists_serves (hL : L ∈ V) (he : e ∈ V)
     ZFSet.omega ZFSet.omega
   have hS : S ∈ V := pairSep_mem (by zfdef) hω hω
   have hSm {n i : ZFSet.{u}} (hn : n ∈ ZFSet.omega.{u}) : ZFSet.pair n i ∈ S ↔ i ∈ apply f n := by
-    refine Filling.pair_mem_pairSep.trans ⟨?_, fun hi ↦ ⟨hn, (hfn hn).2 hi, _,
+    refine pair_mem_pairSep.trans ⟨?_, fun hi ↦ ⟨hn, (hfn hn).2 hi, _,
       apply_mem_codomain hff hn, pair_apply_mem hfun ((dom_eq_of_isFunc hff).symm ▸ hn), hi⟩⟩
     rintro ⟨-, -, Y, -, hY, hi⟩
     exact apply_eq_of_mem hfun hY ▸ hi
@@ -203,7 +204,7 @@ theorem isFullIn_of_isCopy {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set Z
   have hB : B ∈ M.carrier := pairSep_mem (by unfold IsNarrow; zfdef) hF hA
   have hBm {v F : ZFSet.{u}} : ZFSet.pair v F ∈ B ↔ v ∈ FS.{u} ∧ F ∈ A ∧ ∃ a ∈ P.P,
       ZFSet.pair a F ∈ D ∧ ∃ Z ∈ powersetIn M.carrier ZFSet.omega, IsNarrow ZFSet.omega FS L Z ∧
-        ZFSet.pair a (ZFSet.pair v Z) ∈ e := Filling.pair_mem_pairSep
+        ZFSet.pair a (ZFSet.pair v Z) ∈ e := pair_mem_pairSep
   obtain ⟨θ, K, hK, hk⟩ := exists_model_list (V := M.carrier) [B, A, T, codes M.carrier, FS, L,
     powersetIn M.carrier ZFSet.omega, finSets M.carrier]
     (by simp [hB, hA, hT, hF, codes_mem, hL, hPω, hfV])

@@ -26,8 +26,7 @@ universe u
 namespace TopologyByExample.Forcing.OneSidedCoding
 
 open TransitiveModel PartitionForcing
-open BoundedQSet (Codes Ev ev_iff Has Free Has.mono definable_has definable_free empty_mem_two
-  one_mem_two not_free)
+open BoundedQSet (Codes Ev ev_iff Has Free Has.mono definable_has definable_free not_free)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {B A e Y : ZFSet.{u}}
 

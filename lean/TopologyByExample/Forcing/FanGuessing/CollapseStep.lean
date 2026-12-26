@@ -15,8 +15,8 @@ import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.Layer027
 import TopologyByExample.Forcing.MillerModels.CollapseReflection
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.FanGuessing.Internal
-import all TopologyByExample.Forcing.FanGuessing.Iteration
+import TopologyByExample.Forcing.FanGuessing.Internal
+import TopologyByExample.Forcing.FanGuessing.Iteration
 
 /-!
 # The fan guessing principle after a collapse

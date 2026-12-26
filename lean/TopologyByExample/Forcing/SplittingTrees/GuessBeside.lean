@@ -65,7 +65,7 @@ theorem exists_guess_beside_reaching (hD : DiamondStatIn N) :
   let F (i : ℕ) (f : ZFSet.{u}) : ZFSet.{u} := ZFSet.pairSep (fun β n ↦ ∃ y ∈ κ,
     ZFSet.pair β y ∈ f ∧ ZFSet.pair (ZFSet.pair (zfNat i) y) n ∈ e) κ κ
   have hF {i : ℕ} {f β n : ZFSet.{u}} : ZFSet.pair β n ∈ F i f ↔ β ∈ κ ∧ n ∈ κ ∧ ∃ y ∈ κ,
-      ZFSet.pair β y ∈ f ∧ ZFSet.pair (ZFSet.pair (zfNat i) y) n ∈ e := Filling.pair_mem_pairSep
+      ZFSet.pair β y ∈ f ∧ ZFSet.pair (ZFSet.pair (zfNat i) y) n ∈ e := pair_mem_pairSep
   have hFN (i : ℕ) {f : ZFSet.{u}} (hf : f ∈ N) : F i f ∈ N := by
     have := hz i
     exact pairSep_mem (by zfdef) h2 h2
@@ -140,7 +140,7 @@ theorem exists_guess_beside_reaching (hD : DiamondStatIn N) :
   let g := ZFSet.pairSep (fun α G ↦ ∀ z ∈ ZFSet.prod κ κ, z ∈ G ↔ R α z) κ W
   have hg : g ∈ N := pairSep_mem (by zfdef [hR]) h2 hW
   have hgm {α G : ZFSet.{u}} (hα : α ∈ κ) : ZFSet.pair α G ∈ g ↔ G = Γ α := by
-    refine Filling.pair_mem_pairSep.trans ⟨fun ⟨_, hG, h⟩ ↦ ZFSet.ext fun z ↦ ?_, ?_⟩
+    refine pair_mem_pairSep.trans ⟨fun ⟨_, hG, h⟩ ↦ ZFSet.ext fun z ↦ ?_, ?_⟩
     · rw [ZFSet.mem_sep]
       exact ⟨fun hz ↦ ⟨((mem_powersetIn hκκ).mp hG).2 hz,
         (h z (((mem_powersetIn hκκ).mp hG).2 hz)).mp hz⟩, fun ⟨h1, h2⟩ ↦ (h z h1).mpr h2⟩

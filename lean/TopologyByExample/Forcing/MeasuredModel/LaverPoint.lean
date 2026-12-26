@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredModel.Family
-import all TopologyByExample.Forcing.CreatureQSet.Numbers
+import TopologyByExample.Forcing.CreatureQSet.Numbers
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 

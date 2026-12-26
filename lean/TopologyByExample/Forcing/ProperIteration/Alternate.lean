@@ -147,7 +147,7 @@ is one, has the value `∅`, and `∅` otherwise. -/
 noncomputable def parityStep (x r : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun e ↦ ∀ y ∈ x, (∀ w ∈ x, w = y ∨ w ∈ y) → ZFSet.pair y e ∈ r) {∅}
 
-private theorem singleton_empty_mem {V : Set ZFSet.{u}} [TransitiveModel V] :
+theorem singleton_empty_mem {V : Set ZFSet.{u}} [TransitiveModel V] :
     ({∅} : ZFSet.{u}) ∈ V := singleton_mem (empty_mem V)
 
 private theorem pureDelta0_step : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦

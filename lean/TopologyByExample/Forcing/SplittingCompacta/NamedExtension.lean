@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SplittingCompacta.Extension
-import all TopologyByExample.Forcing.SplittingCompacta.Extension
 
 /-!
 # Sets read off from names
@@ -35,7 +34,7 @@ namespace Supports
 
 variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V] {P κ s g : ZFSet.{u}}
 
-private theorem eq_reading {S S' E : ZFSet.{u}}
+theorem eq_reading {S S' E : ZFSet.{u}}
     (hE : E ⊆ ZFSet.prod (aleph1In M) (aleph1In M)) (h : SupportedBy M P κ s g S E)
     (hS : S ⊆ S') :
     ∃ F ∈ powersetIn M (ZFSet.prod (ZFSet.prod (aleph1In M) (aleph1In M)) P),

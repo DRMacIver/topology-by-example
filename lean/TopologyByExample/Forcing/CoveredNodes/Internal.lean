@@ -7,8 +7,9 @@ module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Internal
 public import TopologyByExample.Forcing.CoveredNodes.Principle
-import all TopologyByExample.Forcing.CompactLSpaces.Internal
-import all TopologyByExample.Forcing.SplittingCompacta.Bridge
+import TopologyByExample.Forcing.SplittingCompacta.Bridge
+import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 
 /-!
 # Nodes with finite covers in transitive models

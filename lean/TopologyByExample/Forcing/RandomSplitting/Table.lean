@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.IndependentSplitting.Centring
 public import TopologyByExample.Forcing.QSetIteration.Preserve
 public import TopologyByExample.Forcing.RandomSplitting.Strong
@@ -82,11 +81,11 @@ noncomputable def base (O D v ξ : ZFSet.{u}) : ZFSet.{u} := if Ok O D v ξ then
 
 theorem pair_mem_twist : ZFSet.pair ξ η ∈ twist O L D v ↔ ξ ∈ O ∧ η ∈ O ∧
     (¬ Ok O D v η ∨ ZFSet.pair ∅ η ∈ L ∨ (Ok O D v ξ ∧ ZFSet.pair ξ η ∈ L)) :=
-  Filling.pair_mem_pairSep
+  pair_mem_pairSep
 
 theorem pair_mem_pull : ZFSet.pair ξ n ∈ pull O D v t Y ↔ ξ ∈ O ∧ n ∈ Y ∧
     ZFSet.pair (base O D v ξ) n ∈ t := by
-  refine Filling.pair_mem_pairSep.trans (and_congr_right fun _ ↦ and_congr_right fun _ ↦ ?_)
+  refine pair_mem_pairSep.trans (and_congr_right fun _ ↦ and_congr_right fun _ ↦ ?_)
   unfold base
   by_cases h : Ok O D v ξ <;> simp [h]
 
@@ -264,10 +263,10 @@ theorem jointlyLinked : JointlyLinked (aleph1In V) (twist (aleph1In V) L D v)
     exact ⟨n, (ZFSet.pair_mem_prod.mp (hf.1 hn)).2, hn⟩
   joint ζ hζ η hη hle n _ hn u hu' hu := by
     obtain ⟨Q, hQ, h1, h2⟩ := h.twist_joint hD hζ hη hle hn hu
-    refine ⟨Q, hQ, Filling.pair_mem_pairSep.mpr ⟨hQ, hu', h1⟩, fun A hA hAs ↦ h2 A hA
+    refine ⟨Q, hQ, pair_mem_pairSep.mpr ⟨hQ, hu', h1⟩, fun A hA hAs ↦ h2 A hA
       fun ξ hξ ↦ ?_⟩
     obtain ⟨h3, h4, u', -, h5, h6⟩ := hAs ξ hξ
-    exact ⟨h3, h4, u', h5, (Filling.pair_mem_pairSep.mp h6).2.2⟩
+    exact ⟨h3, h4, u', h5, (pair_mem_pairSep.mp h6).2.2⟩
 
 /-- If the conditions of each colour are directed, then the twist is centred. -/
 theorem isCentring (hdir : IsDirectedTable V L D c) (hN : V ⊆ N) (hv : v ∈ N) :
@@ -288,18 +287,18 @@ theorem isCentring (hdir : IsDirectedTable V L D c) (hN : V ⊆ N) (hv : v ∈ N
       fun n _ ξ hξ η hη h1 h2 ↦ ?_⟩
   · obtain ⟨n, hn, -⟩ := hf.2 ξ hξ
     have hnw := (ZFSet.pair_mem_prod.mp (hf.1 hn)).2
-    exact ⟨n, ZFSet.mem_sep.mpr ⟨hnw, ξ, hξ, hn⟩, Filling.pair_mem_pairSep.mpr ⟨hnw, hξ, hn⟩⟩
+    exact ⟨n, ZFSet.mem_sep.mpr ⟨hnw, ξ, hξ, hn⟩, pair_mem_pairSep.mpr ⟨hnw, hξ, hn⟩⟩
   · obtain ⟨hnw, ξ, hξ, h1⟩ := ZFSet.mem_sep.mp hn
-    exact ⟨ξ, hξ, Filling.pair_mem_pairSep.mpr ⟨hnw, hξ, h1⟩⟩
-  · obtain ⟨hnw, -, h1⟩ := Filling.pair_mem_pairSep.mp h1
-    obtain ⟨-, -, h2⟩ := Filling.pair_mem_pairSep.mp h2
+    exact ⟨ξ, hξ, pair_mem_pairSep.mpr ⟨hnw, hξ, h1⟩⟩
+  · obtain ⟨hnw, -, h1⟩ := pair_mem_pairSep.mp h1
+    obtain ⟨-, -, h2⟩ := pair_mem_pairSep.mp h2
     obtain ⟨ζ, hζ, h3, h4, h5, h6⟩ := hdir _ (base_mem hξ) _ (base_mem hη) n
       ((hm _ _).mp h1).2.2 ((hm _ _).mp h2).2.2
     have hok (β : ZFSet.{u}) (hβ : ZFSet.pair ζ β ∈ D) : ZFSet.pair ∅ β ∈ v := by
       have hβO := (ZFSet.pair_mem_prod.mp (hD hβ)).2
       rcases h6 β hβ with h7 | h7
       exacts [ok_base h.zero β hβO h7, ok_base h.zero β hβO h7]
-    refine ⟨ζ, hζ, Filling.pair_mem_pairSep.mpr ⟨hnw, hζ, (hm _ _).mpr ⟨hζ, hnw, ?_⟩⟩,
+    refine ⟨ζ, hζ, pair_mem_pairSep.mpr ⟨hnw, hζ, (hm _ _).mpr ⟨hζ, hnw, ?_⟩⟩,
       h.twist_of_ok hζ hξ hok h4, h.twist_of_ok hζ hη hok h5⟩
     rwa [show base (aleph1In V) D v ζ = ζ from ite_eq_left fun β _ hβ ↦ hok β hβ]
 

@@ -79,7 +79,7 @@ theorem at_rho (hp : ZFSet.pair u w ∈ I.augmented.P) (ht : t ∈ T) :
     At (C.rho f i j T E) (ZFSet.pair u w) t ↔ ∃ a ∈ J.poset.P, ∃ b ∈ (C.sys.tail J.mem).P,
       CaptureEvents.Forces J.augmented E (ZFSet.pair a b) t ∧
       I.poset.Le u (restrict a i) ∧ b ⊆ w ∧ restrict (guide a C.indices) (j \ i) ⊆ w := by
-  rw [At, rho, Filling.pair_mem_pairSep,
+  rw [At, rho, pair_mem_pairSep,
 and_iff_right (show ZFSet.pair u w ∈ C.augmentedP i from hp), and_iff_right ht]
   constructor
   · rintro ⟨u', -, w', -, he, a, ha, b, hb, hf, hle, h⟩
@@ -93,7 +93,7 @@ and_iff_right (show ZFSet.pair u w ∈ C.augmentedP i from hp), and_iff_right ht
 theorem rho_code (hT : T ∈ V) (hE : E ∈ V) : Code I.augmented T (C.rho f i j T E) := by
   refine ⟨C.rho_mem I.book I.mem J.mem hT hE, Filling.pairSep_subset, ?_⟩
   intro p q t h ha
-  have ht := (Filling.pair_mem_pairSep.mp ha).2.1
+  have ht := (pair_mem_pairSep.mp ha).2.1
   obtain ⟨u, -, w, -, rfl⟩ := ZFSet.mem_prod.mp h.mem_right
   obtain ⟨u', -, w', -, rfl⟩ := ZFSet.mem_prod.mp h.mem_left
   obtain ⟨a, ha, b, hb, hf, hl, hs, hg⟩ := (I.at_rho J h.mem_right ht).mp ha

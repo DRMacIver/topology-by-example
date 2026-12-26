@@ -83,7 +83,7 @@ theorem exists_tail {M : Set ZFSet.{u}} [TransitiveModel M] {τ c : ZFSet.{u}}
   · have hd : dom τ ⊆ k := by
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hk
       rw [hn] at h ⊢
-      exact zfNat_subset_iff.mpr (not_lt.mp fun h' ↦ h ((zfNat_mem_zfNat_iff _ _).mpr h'))
+      exact zfNat_subset_iff.mpr (not_lt.mp fun h' ↦ h (zfNat_mem_iff.mpr h'))
     exact ⟨c, hmem.mpr (.inr ⟨hk, hd, rfl⟩), fun b' h' ↦ (hmem.mp h').elim
       (fun h ↦ (hirr h hd).elim) fun h ↦ h.2.2⟩
 
@@ -293,13 +293,13 @@ theorem Partitions.exists_recoding (h : Partitions N R T) :
       refine ⟨hav, fun m hm i _ hmi ↦ ?_⟩
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp (ZFSet.pair_mem_prod.mp (hef.1 hmi)).1
       exact apply_eq_of_mem (isFunction_of_isFunc hef) hmi ▸
-        hk m ((zfNat_mem_zfNat_iff m (n + 1)).mp hm)
+        hk m (zfNat_mem_iff.mp hm)
   have hUs {n : ℕ} {a b : ZFSet.{u}} (hab : ZFSet.pair (ZFSet.pair (zfNat n) a) b ∈ U) :
       Ext a b ∧ ∀ m ≤ n, Off R (apply e (zfNat m)) b := by
     have hz := (ZFSet.pair_mem_prod.mp (hUf.1 hab)).1
     have h := hUs _ hz _ (zfNat_mem_omega n) a (ZFSet.pair_mem_prod.mp hz).2 rfl
     rw [apply_eq_of_mem (isFunction_of_isFunc hUf) hab] at h
-    exact ⟨h.1, fun m hm ↦ h.2 _ ((zfNat_mem_zfNat_iff m (n + 1)).mpr (by omega)) _ (hen m)
+    exact ⟨h.1, fun m hm ↦ h.2 _ ((zfNat_mem_iff (m := m) (n := n + 1)).mpr (by omega)) _ (hen m)
       (hep m)⟩
   -- the branch given by a point
   have hdig {y : ZFSet.{u}} (hy : IsPoint y) (n : ℕ) :
@@ -309,7 +309,7 @@ theorem Partitions.exists_recoding (h : Partitions N R T) :
     have hf := (isFunction_of_isFunc hy).2
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2)
       (ZFSet.pair_mem_prod.mp (hy.1 hb)).2)
-    have hm := (zfNat_mem_zfNat_iff m 2).mp (ZFSet.pair_mem_prod.mp (hy.1 hb)).2
+    have hm := zfNat_mem_iff.mp (ZFSet.pair_mem_prod.mp (hy.1 hb)).2
     obtain rfl | rfl : m = 0 ∨ m = 1 := by omega
     · exact .inl ⟨hb, fun h ↦ empty_ne_zfNat_one (hf _ _ _ hb h)⟩
     · exact .inr ⟨hb, fun h ↦ empty_ne_zfNat_one (hf _ _ _ h hb)⟩
@@ -346,7 +346,7 @@ theorem Partitions.exists_recoding (h : Partitions N R T) :
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       have hff' := ((mem_funsIn omega_mem hT).mp hf').2
       have := reads_eq hZf hUf hff hff' hyf hr (m := n) (fun k hk ↦ by
-        obtain ⟨b, hb⟩ := mem_dom.mp (hd.symm ▸ (zfNat_mem_zfNat_iff k n).mpr hk)
+        obtain ⟨b, hb⟩ := mem_dom.mp (hd.symm ▸ zfNat_mem_iff.mpr hk)
         rcases hdig hyp k with ⟨h1, -⟩ | ⟨h1, -⟩
         · exact .inl ⟨h1, (isFunction_of_isFunc hyp).2 _ _ _ (hty hb) h1 ▸ hb⟩
         · exact .inr ⟨h1, (isFunction_of_isFunc hyp).2 _ _ _ (hty hb) h1 ▸ hb⟩) n le_rfl
@@ -441,7 +441,7 @@ theorem Avoiding.not_closedPartitionIn_of_measureRep {M : CTM.{u}} (ha : Avoidin
           rw [← hii, ← (ZFSet.pair_inj.mp he).2]
           exact h⟩
     by_cases hiγ : i ∈ γ
-    · obtain ⟨y, hy, hyp, hτy, ht⟩ := exists_tail (M := M.carrier) hτ one_mem_zfNat_two
+    · obtain ⟨y, hy, hyp, hτy, ht⟩ := exists_tail (M := M.carrier) hτ zfNat_one_mem_two
       exact ⟨y, hy, hyp, hτy, hmem hy hyp ⟨fun _ ↦ ht, fun h ↦ (h hiγ).elim⟩⟩
     · obtain ⟨y, hy, hyp, hτy, ht⟩ := exists_tail (M := M.carrier) hτ empty_mem_zfNat_two
       exact ⟨y, hy, hyp, hτy, hmem hy hyp ⟨fun h ↦ (hiγ h).elim, fun _ ↦ ht⟩⟩

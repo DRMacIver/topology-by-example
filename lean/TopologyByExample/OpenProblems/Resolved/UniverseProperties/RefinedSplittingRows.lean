@@ -13,8 +13,8 @@ public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.TreeSpl
 import TopologyByExample.Forcing.JointProfiles.FiniteSupport
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.EfimovSpace.Model
-import all TopologyByExample.Forcing.IndependentSplitting.Rows
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.IndependentSplitting.SmallTower
 
 /-!
 # A hereditarily separable compact space without convergent sequences in three rows

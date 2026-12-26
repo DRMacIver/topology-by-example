@@ -6,8 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.ReportOutput
-import all TopologyByExample.Forcing.SouslinPair.Coherent
-import all TopologyByExample.Forcing.CoherentTree.Branches
+import TopologyByExample.Forcing.SouslinPair.Coherent
+import TopologyByExample.Forcing.CoherentTree.Branches
 
 /-!
 # Reading the rows on a branch

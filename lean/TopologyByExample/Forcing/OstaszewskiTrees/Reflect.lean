@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.HechlerIteration.Ground
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer010
 import TopologyByExample.Forcing.TreePoset.Promise
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Reflection of dense systems of neighbourhoods

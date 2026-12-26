@@ -7,20 +7,20 @@ module
 
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.JointProfiles.RandomCohen
-import all TopologyByExample.Forcing.JointProfiles.RandomCohen
-import all TopologyByExample.Forcing.JointProfiles.Values
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.JointProfiles.Values
+import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.SmallSplitting.Model
-import all TopologyByExample.Forcing.SouslinExtension.Models
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.ModelProfiles
-import all TopologyByExample.Forcing.RandomExtension.Model
-import all TopologyByExample.Forcing.RandomSouslin.Models
-import all TopologyByExample.Forcing.RandomSouslin.Bounding.Models
+import TopologyByExample.Forcing.SouslinExtension.Models
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.ModelProfiles
+import TopologyByExample.Forcing.RandomExtension.Model
+import TopologyByExample.Forcing.RandomSouslin.Models
+import TopologyByExample.Forcing.RandomSouslin.Bounding.Models
 public import TopologyByExample.Forcing.ColumnModels.RandomSuccessor
-import all TopologyByExample.Forcing.ColumnModels.RandomSuccessor
 public import TopologyByExample.Forcing.FiniteSupportAlpha.NullUniformity
 import TopologyByExample.Forcing.FiniteSupportAlpha.NullCoveringModels
+import TopologyByExample.Forcing.CanjarIteration.Cardinals
+import TopologyByExample.Forcing.RandomExtension.Splitting
 
 /-!
 # Random readings with `𝔠 = ℵ₃`
@@ -77,7 +77,7 @@ theorem SuccessorBase.of_ccc {M : CTM.{u}} (hM : GCHIn M.carrier) (P : ForcingPo
 noncomputable abbrev randomAleph3 (M : CTM.{u}) : ForcingPoset M.carrier :=
   randomPoset M.carrier (aleph3In M.carrier) aleph3In_mem (omega_subset_alephNatIn 3)
 
-private theorem aleph2In_subset_aleph3In (M : Set ZFSet.{u}) [TransitiveModel M] :
+theorem aleph2In_subset_aleph3In (M : Set ZFSet.{u}) [TransitiveModel M] :
     aleph2In M ⊆ aleph3In M :=
   (isOrdinal_cardSuccIn aleph2In_mem).isTransitive _
     (mem_cardSuccIn_of_isOrdinal aleph2In_mem isOrdinal_aleph2In)
@@ -198,7 +198,7 @@ theorem realised_random_bounding_readings :
     ∃ N : CTM.{u}, (withTree false true true true false true false false).Holds N.carrier ∧
       SuccessorProfile N.carrier := by
   obtain ⟨M, hGCH, W, hW, hWT, -⟩ := exists_ctm_gch_souslinPair.{u}
-  obtain ⟨b, hb, hbf, hSC, hHit⟩ := b3_exists_sigmaCentred_book (M := M.carrier) hGCH
+  obtain ⟨b, hb, hbf, hSC, hHit⟩ := exists_sigmaCentred_book_of_gch (M := M.carrier) hGCH
   let hκ : aleph2In M.carrier ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
     ZFSet.mem_insert _ _
   let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) hκ

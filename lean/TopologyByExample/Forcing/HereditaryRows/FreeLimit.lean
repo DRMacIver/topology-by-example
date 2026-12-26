@@ -5,13 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.HereditaryRows.Limits
 public import TopologyByExample.Forcing.HereditaryRows.FreePoset
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.RandomSouslin.Unrelated
-import TopologyByExample.Forcing.HereditaryRows.Limits
 
 /-!
 # Limits of finite free sets
@@ -46,7 +46,7 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {S A a b r E I : ZFSet.{u}}
 /-- After thinning out, the given conditions `(a ξ, b ξ)` have a root `ρ`, and there are finite
 sequences of bounded sets, of the same length, which contain all members of `b ξ` and the sets of
 predecessors of all elements of `a ξ` outside the root. -/
-private theorem exists_uniform (hS : Thin N S) (hA : A ∈ N) (hAW : A ⊆ aleph1In N)
+theorem exists_uniform (hS : Thin N S) (hA : A ∈ N) (hAW : A ⊆ aleph1In N)
     (hAu : IsCofinalAleph1In N A) (ha : a ∈ N) (hb : b ∈ N)
     (haf : ZFSet.IsFunc A (freeParts N S) a) (hbf : ZFSet.IsFunc A (promises N S) b) :
     ∃ B ∈ N, B ⊆ A ∧ IsCofinalAleph1In N B ∧ ∃ ρ ∈ N, (∀ ξ ∈ B, ρ ⊆ apply a ξ) ∧
@@ -166,7 +166,7 @@ private theorem exists_uniform (hS : Thin N S) (hA : A ∈ N) (hAW : A ⊆ aleph
         _, hGs hξ, hGp hξ, z, hzB, hi, hαz⟩⟩
 
 /-- The rows of a definable limit: the ordinals which are eventually in the given sets. -/
-private theorem limit_mem {V U X Q l : ZFSet.{u}} (hV : IsUltrafilterIn N V)
+theorem limit_mem {V U X Q l : ZFSet.{u}} (hV : IsUltrafilterIn N V)
     (hU : IsUniformUltrafilterIn N U) (hX : X ∈ N) (hQ : Q ∈ N) (hl : l ∈ ZFSet.omega) :
     ZFSet.sep (fun α ↦ EventuallyIn V U fun j ζ ↦ ∃ ξ ∈ aleph1In N,
       ZFSet.pair (ZFSet.pair j ζ) ξ ∈ X ∧ ZFSet.pair (ZFSet.pair ξ l) α ∈ Q) (aleph1In N) ∈ N := by

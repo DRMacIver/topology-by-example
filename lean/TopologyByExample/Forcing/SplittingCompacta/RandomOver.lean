@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SplittingCompacta.Random
-import all TopologyByExample.Forcing.SplittingCompacta.Random
 
 /-!
 # Adding `ℵ₂` random reals

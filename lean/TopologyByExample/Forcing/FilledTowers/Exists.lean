@@ -34,7 +34,7 @@ open TransitiveModel IndependentSplitting Tower
 variable {D : Code.{u}} {N : CTM.{u}}
 
 /-- The normal conditions form a set of the ground model. -/
-private theorem exists_normal_set (ok : D.Ok N.carrier) (B : Book N) :
+theorem exists_normal_set (ok : D.Ok N.carrier) (B : Book N) :
     ∃ Q ∈ N.carrier, ∀ p ∈ fsDomain N.carrier (aleph2In N.carrier), p ∈ Q ↔ Normal D p := by
   obtain ⟨P, hP, h⟩ := definable_normal ok B.index_top 0
   refine ⟨ZFSet.sep P (fsDomain N.carrier (aleph2In N.carrier)),
@@ -42,7 +42,7 @@ private theorem exists_normal_set (ok : D.Ok N.carrier) (B : Book N) :
   rw [ZFSet.mem_sep, and_iff_right hp, h p hp]
   exact ⟨fun ⟨n, _, L, h⟩ ↦ ⟨n, L, h⟩, fun ⟨n, L, h⟩ ↦ ⟨n, n.zero_le, L, h⟩⟩
 
-private theorem holds {B : Book N} (ok : D.Ok N.carrier) {α Q G : ZFSet.{u}} (hα : B.Index α)
+theorem holds {B : Book N} (ok : D.Ok N.carrier) {α Q G : ZFSet.{u}} (hα : B.Index α)
     {K : Set ZFSet.{u}} (hK : IsGeneric (B.poset hα) K)
     (hQ : ∀ p ∈ fsDomain N.carrier (aleph2In N.carrier), p ∈ Q ↔ Normal D p)
     (hG : ∀ x, x ∈ G ↔ x ∈ K) : Holds (N.extend _ hK).carrier D K G Q := by

@@ -19,7 +19,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -32,7 +32,7 @@ variable {M : CTM.{u}}
 
 /-- The second bookkeeping function gives all small sets at arbitrarily late stages at which the
 first one gives the empty set. -/
-@[expose] def ServesFreeStages (M : CTM.{u}) (b b' : ZFSet.{u}) : Prop :=
+def ServesFreeStages (M : CTM.{u}) (b b' : ZFSet.{u}) : Prop :=
   IsFunction b' ∧ ∀ x ∈ PartitionForcing.Small M.carrier, ∀ α ∈ aleph2In M.carrier,
     ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ ZFSet.pair β ∅ ∈ b ∧ ZFSet.pair β x ∈ b'
 

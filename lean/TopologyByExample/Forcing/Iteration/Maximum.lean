@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.LaverHitting.Names
-import all TopologyByExample.Forcing.QSetIteration.Truth
+import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!
 # A name for an existential witness below a condition

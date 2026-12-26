@@ -9,9 +9,10 @@ public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
 public import TopologyByExample.Forcing.JointProfiles.OneBoundModels
 public import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.CreatureModel.Iteration
-import all TopologyByExample.Forcing.CreatureQSet.Params
-import all TopologyByExample.Forcing.MeasuredModel.Final
-import all TopologyByExample.Forcing.MeasuredModel.Rows
+import TopologyByExample.Forcing.CreatureQSet.Params
+import TopologyByExample.Forcing.MeasuredModel.Final
+import TopologyByExample.Forcing.MeasuredModel.Rows
+import TopologyByExample.Forcing.PartitionQSet.Trees
 
 /-!
 # Localisation below one bound in the model with measured creatures

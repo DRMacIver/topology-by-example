@@ -8,11 +8,10 @@ module
 public import TopologyByExample.Forcing.SplittingCompacta.RandomModels
 public import TopologyByExample.Axioms.Independence.SplittingCompacta
 public import TopologyByExample.Forcing.Universe.Realised
-import all TopologyByExample.Forcing.Universe.Realised
-import all TopologyByExample.Forcing.Universe.RealisedRandom
-import all TopologyByExample.Forcing.Universe.RealisedRandomMartin
-import all TopologyByExample.Forcing.RandomSouslin.Bounding.Realised
-import all TopologyByExample.Forcing.RandomExtension.Model
+import TopologyByExample.Forcing.Universe.RealisedRandom
+import TopologyByExample.Forcing.Universe.RealisedRandomMartin
+import TopologyByExample.Forcing.RandomSouslin.Bounding.Realised
+import TopologyByExample.Forcing.RandomExtension.Model
 import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
 import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
 import TopologyByExample.Forcing.LargePower.Models
@@ -41,7 +40,7 @@ open TransitiveModel TopologyByExample.Forcing.SplittingCompacta
 variable {s b d c n B P : Bool}
 
 /-- A model with a Souslin tree and `2^ℵ₁ > 𝔠` has the profile of its cell. -/
-private theorem holds_of_power {M : CTM.{u}} (h : (withTree true s b d c n B P).Cell M.carrier)
+theorem holds_withTree_of_power {M : CTM.{u}} (h : (withTree true s b d c n B P).Cell M.carrier)
     (hT : ExistsBinarySouslinTreeIn M.carrier) : (withTree true s b d c n B P).Holds M.carrier :=
   have hQ : ¬ ExistsQSetIn M.carrier := fun hQ ↦
     h.largePower.mp rfl hQ.powerAleph1EqContinuumIn
@@ -66,7 +65,7 @@ theorem realised_random_bounding_power_splitting :
   have h1 := hR.splitting
   have h2 := hR.covering
   have h3 := hR.uniformity
-  refine ⟨N, holds_of_power ?_ hR.souslin, hL⟩
+  refine ⟨N, holds_withTree_of_power ?_ hR.souslin, hL⟩
   constructor <;> simp [withTree, *]
 
 /-- `𝔰 = 𝔟 = cov(ℳ) = ℵ₁` and `𝔡, non(ℳ) > ℵ₁`, with `2^ℵ₁ > 𝔠`. -/
@@ -80,7 +79,7 @@ theorem realised_random_cohen_power_splitting :
   have h1 := hR.splitting
   have h2 := hR.covering
   have h3 := hR.uniformity
-  refine ⟨N, holds_of_power ?_ hR.souslin, hL⟩
+  refine ⟨N, holds_withTree_of_power ?_ hR.souslin, hL⟩
   constructor <;> simp [withTree, *]
 
 /-- `𝔰 = 𝔟 = non(ℳ) = ℵ₁` and `𝔡, cov(ℳ) > ℵ₁`, with `2^ℵ₁ > 𝔠`. -/
@@ -103,7 +102,7 @@ theorem realised_cohen_power_splitting :
     (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In) hG
   have hB := not_borelIn_of_boundingNumberEqAleph1In hb
   have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  refine ⟨_, holds_of_power ?_ ⟨T, subset_genericExtension P hG.one_mem hT,
+  refine ⟨_, holds_withTree_of_power ?_ ⟨T, subset_genericExtension P hG.one_mem hT,
     cohenPoset_preserves_binarySouslinTree M aleph2In_mem hG hT hTS⟩,
     cohenPoset_aleph2_supportedSplittingIn M hCH hG⟩
   constructor <;> simp [withTree, P, *]
@@ -117,7 +116,7 @@ theorem realised_random_power_splitting :
   have hc := continuum_le_of_ch hCH
   obtain ⟨G, hG, -⟩ := exists_generic M (randomAleph2 M) (randomAleph2 M).one_mem_P
   have hR := randomAleph2_profile M hG hc hS
-  exact ⟨_, holds_of_power (random_cell M hCH hG hR true
+  exact ⟨_, holds_withTree_of_power (random_cell M hCH hG hR true
     (by simp [randomAleph2_power_iff M hG hc, hp])) hR.souslin,
     randomPoset_aleph2_supportedSplittingIn M hG (randomAleph2_continuum M hG hc)⟩
 

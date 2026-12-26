@@ -12,17 +12,16 @@ public import TopologyByExample.OpenProblems.Resolved.SubOstaszewski.Catalogue
 public import TopologyByExample.Forcing.OstaszewskiModels.Guess
 public import TopologyByExample.Forcing.OstaszewskiModels.Sentence
 import TopologyByExample.Forcing.Examples.CichonCohen
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.QSetIteration.Apply
 import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.RandomTreeIteration.Runs
-import all TopologyByExample.Forcing.RandomTreeIteration.Model
+import TopologyByExample.Forcing.RandomTreeIteration.Model
 import TopologyByExample.Forcing.SouslinFree.Ground
-import all TopologyByExample.Forcing.SouslinFree.Model
+import TopologyByExample.Forcing.SouslinFree.Model
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
-import all TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.OstaszewskiModels.Ground
 import TopologyByExample.Forcing.OstaszewskiModels.Limit

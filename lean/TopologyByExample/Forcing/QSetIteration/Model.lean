@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.QSetIteration.Start
 import TopologyByExample.Forcing.SouslinExtension.Models
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # An uncountable `Q`-set with `cov(ℳ) > ℵ₁` and `non(ℳ) = ℵ₁`
@@ -65,7 +65,7 @@ private theorem exists_linked_of_countable {N : Set ZFSet.{u}} [TransitiveModel 
     exact ⟨p, hpq.mem_left, Q.le_refl p hpq.mem_left, hpq⟩
 
 /-- A Souslin tree settles all questions in a countable set. -/
-private theorem souslinTree_settling {N : Set ZFSet.{u}} [TransitiveModel N] {S I : ZFSet.{u}}
+theorem souslinTree_settling {N : Set ZFSet.{u}} [TransitiveModel N] {S I : ZFSet.{u}}
     (hS : S ∈ N) (hT : IsBinarySouslinTreeIn N S) (hI : I ∈ N) (hc : IsCountableIn N I) :
     SettlingPoset I (b3SouslinTreePoset S hS hT) := by
   intro E hE hmono p hp
@@ -80,7 +80,7 @@ private theorem souslinTree_settling {N : Set ZFSet.{u}} [TransitiveModel N] {S 
     h r (hle.mp hr).1 (hle.mp hr).2.2⟩
 
 /-- A filter on a Souslin tree does not meet all levels. -/
-private theorem souslinTree_no_filter {N : Set ZFSet.{u}} [TransitiveModel N] {T H : ZFSet.{u}}
+theorem souslinTree_no_filter {N : Set ZFSet.{u}} [TransitiveModel N] {T H : ZFSet.{u}}
     (hT : T ∈ N) (hST : IsBinarySouslinTreeIn N T) (hH : H ∈ N) (hHT : H ⊆ T)
     (hdir : ∀ s ∈ H, ∀ t ∈ H, ∃ r ∈ H, s ⊆ r ∧ t ⊆ r)
     (hmeet : ∀ α ∈ aleph1In N, ∃ s ∈ H, α ∈ dom s) : False := by
@@ -201,7 +201,7 @@ theorem cardinals (hr : B.Ready d I s) (hGCH : GCHIn M.carrier)
 end Book.Ready
 
 /-- A poset on `ω₁` with centred colour classes is `σ`-centred. -/
-private theorem isSigmaCentredIn_of_colours {N M : Set ZFSet.{u}} [TransitiveModel N]
+theorem isSigmaCentredIn_of_colours {N M : Set ZFSet.{u}} [TransitiveModel N]
     [TransitiveModel M] (Q : ForcingPoset N) (hQ : Q.P ∈ M) {c : ZFSet.{u}} (hc : c ∈ N)
     (hcf : ZFSet.IsFunc Q.P ZFSet.omega c)
     (h : CentredColours Q.P (b3FinSubsetsIn M Q.P) Q.le c) : IsSigmaCentredIn N Q := by

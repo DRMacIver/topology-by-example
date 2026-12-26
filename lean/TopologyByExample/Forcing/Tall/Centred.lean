@@ -12,6 +12,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.Layer029
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # Testing a countable colouring for centredness
@@ -55,7 +56,7 @@ theorem centred_formula :
     ((PureDelta0.pair_mem 2 1 4).imp ((PureDelta0.pair_mem 1 0 4).imp
       (PureDelta0.pair_mem 2 0 4)))))
   -- In the body indexed by n, the environment is n, k, g, F, f, _, R, W, w.
-  have hc := PureDelta0.ball.{u} 6 ((pureDelta0_isInjection 2 0 1).imp
+  have hc := PureDelta0.ball.{u} 6 ((PureDelta0.isInjection 2 0 1).imp
     (PureDelta0.ball 7 ((PureDelta0.ball 3 (PureDelta0.pair_mem 0 1 5)).imp
       (PureDelta0.bex 7 (PureDelta0.ball 4 (PureDelta0.pair_mem 1 0 8))))))
   have hf := (PureDelta0.isFunc.{u} 3 4 0).toPureFormula.and

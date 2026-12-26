@@ -9,7 +9,7 @@ module
 public import TopologyByExample.Forcing.Iteration.CountableSupport
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.LaverHitting.Names
-import all TopologyByExample.Forcing.QSetIteration.Truth
+import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!
 # Maximum principle for arbitrary existential forcing statements

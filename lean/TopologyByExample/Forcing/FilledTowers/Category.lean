@@ -13,7 +13,7 @@ import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.MeasuredQSet.Arith
-import all TopologyByExample.Forcing.TowerAutomorphisms.Category
+import TopologyByExample.Forcing.TowerAutomorphisms.Category
 import TopologyByExample.Forcing.TowerAutomorphisms.PermTower
 import TopologyByExample.Forcing.FilledTowers.Automorphism
 import TopologyByExample.Forcing.FilledTowers.Martin
@@ -139,7 +139,7 @@ theorem not_meagreUniformity (hT : D.T = limitStages N.carrier) (ok : D.Ok N.car
         fun hs ↦ (h3 s (hℱs hT' hs)).mpr ((h4 s (hℱs hT' hs)).mp hs)⟩
     · obtain ⟨-, k, hk, hTk⟩ := ZFSet.mem_sep.mp hT
       obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
-      obtain ⟨l, rfl⟩ := exists_list hs
+      obtain ⟨l, rfl⟩ := exists_seq_eq hs
       obtain ⟨i, hi, j, hj, y, h1, h2⟩ := exists_match_lt hG ok ht hζT hβ (max k l.length)
       let c (m : ℕ) : Bool := (l[m]?).getD false
       let ρ : List Bool := List.ofFn fun m : Fin (i + 1) ↦ if m.val = i then !c j else c m

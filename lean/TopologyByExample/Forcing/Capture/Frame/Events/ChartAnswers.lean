@@ -58,10 +58,10 @@ theorem Code.happens_answersAt (he : Code P S E) (ht : t ∈ U) :
       ∃ z ∈ S, Happens E G (ZFSet.pair (apply b t) z) := by
   constructor
   · rintro ⟨p, hp, ha⟩
-    obtain ⟨-, -, z, hz, ha⟩ := Filling.pair_mem_pairSep.mp ha
+    obtain ⟨-, -, z, hz, ha⟩ := pair_mem_pairSep.mp ha
     exact ⟨z, hz, p, hp, ha⟩
   rintro ⟨z, hz, p, hp, ha⟩
-  exact ⟨p, hp, Filling.pair_mem_pairSep.mpr ⟨(he.parts ha).1, ht, z, hz, ha⟩⟩
+  exact ⟨p, hp, pair_mem_pairSep.mpr ⟨(he.parts ha).1, ht, z, hz, ha⟩⟩
 
 /-- If the relation is a configuration test, the existence of an answer is Borel. -/
 theorem Named.borel_answersAt (he : Named P S (tests M.carrier X S) E)

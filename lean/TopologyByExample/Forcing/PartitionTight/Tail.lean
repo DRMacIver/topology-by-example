@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.PartitionTight.Force
 public import TopologyByExample.Forcing.LaverHitting.SuccessorOrder
 public import TopologyByExample.Forcing.Iteration.SuccFilter
-import all TopologyByExample.Forcing.LaverHitting.SuccessorTable
+import TopologyByExample.Forcing.LaverHitting.SuccessorTable
 import TopologyByExample.Forcing.LaverHitting.SuccessorSwap
 import TopologyByExample.Forcing.PPoint.LimitOrder
 
@@ -131,7 +131,7 @@ theorem exists_tail (E : Ctx S hs C Ω θ N) (hγN : γ ∈ N) (hsN : (steps S h
 
 /-- A condition of the last iterand is the last value of a condition whose restriction is in the
 generic set and extends a given one. -/
-private theorem realize (hK : IsGeneric (stage S hγ) K) (hx : x ∈ K)
+theorem realize (hK : IsGeneric (stage S hγ) K) (hx : x ∈ K)
     (hy : y ∈ ((csIterStageQ M S hγ).eval hK).P) : ∃ b ∈ K, (stage S hγ).Le b x ∧ ∃ σ,
       ZFSet.pair b σ ∈ (steps S hγ).P ∧ val K σ = y := by
   let Q := csIterStageQ M S hγ
@@ -172,7 +172,7 @@ private theorem lift (hK : IsGeneric (stage S hγ) K) (hr : r ∈ (P S hs).P) (h
 
 /-- Extensions of a condition with `γ` in the domain have `γ` in the domain, and their last values
 are smaller. -/
-private theorem last_le (hK : IsGeneric (stage S hγ) K) (h : (P S hs).Le r' r) (hd : γ ∈ dom r)
+theorem last_le (hK : IsGeneric (stage S hγ) K) (h : (P S hs).Le r' r) (hd : γ ∈ dom r)
     (hrK : restrict r' γ ∈ K) : γ ∈ dom r' ∧
       ((csIterStageQ M S hγ).eval hK).Le (val K (apply r' γ)) (val K (apply r γ)) :=
   eval_le h (ZFSet.mem_insert _ _) hd hK hrK

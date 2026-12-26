@@ -5,15 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 public import TopologyByExample.Forcing.RandomExtension.Model
 public import TopologyByExample.Forcing.Universe.Borel
-import all TopologyByExample.Forcing.Universe.Borel
-import all TopologyByExample.Forcing.RandomExtension.Model
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.FSRandom.Cichon
+import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.RandomExtension.Bounding
 
 /-!
 # Borel's conjecture after adding random reals
@@ -281,7 +280,7 @@ private theorem exists_guess (M : CTM.{u}) {book α s c : ZFSet.{u}} (hb : book 
 
 /-- After the finite-support iteration of the stem forcings, every family of `ℵ₁` functions is
 predicted along every function. -/
-private theorem book7b_exists_predicts (M : CTM.{u}) {book e : ZFSet.{u}} (hb : book ∈ M.carrier)
+theorem book7b_exists_predicts (M : CTM.{u}) {book e : ZFSet.{u}} (hb : book ∈ M.carrier)
     (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
     (he : e ∈ M.carrier) (hes : IsSurjection (aleph1In M.carrier)
       (ZFSet.prod (ZFSet.prod (b3FinSubsetsIn M.carrier ZFSet.omega) (finSeqs ZFSet.omega))
@@ -414,7 +413,7 @@ end Iteration
 
 /-- A model of `ℵ₁ < 𝔰`, `ℵ₁ < 𝔟` and `𝔠 = ℵ₂ < 2^ℵ₁` with a Souslin tree, in which every family
 of `ℵ₁` functions is predicted along every function. -/
-private theorem exists_ctm_model7b_predicts :
+theorem exists_ctm_model7b_predicts :
     ∃ M : CTM.{u}, ExistsBinarySouslinTreeIn M.carrier ∧
       ¬ SplittingNumberEqAleph1In M.carrier ∧ ¬ BoundingNumberEqAleph1In M.carrier ∧
       ContinuumEqAleph2In M.carrier ∧ ¬ PowerAleph1EqContinuumIn M.carrier ∧
@@ -476,7 +475,7 @@ private theorem exists_ctm_model7b_predicts :
   have hPowWLe2 : HasInjectionIn M₂.carrier
       (TransitiveModel.powersetIn M₂.carrier ZFSet.omega) (aleph2In M₂.carrier) :=
     h2Eq.symm ▸ b3_ch_ccc_powerset_omega_bound M₁ P₂ hCCC₂ aleph2In_mem
-      (omega_subset_alephNatIn 2) (b3_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH₁)
+      (omega_subset_alephNatIn 2) (b2_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH₁)
       hasInjectionIn_fsDomain_aleph2 hG₂
   have hC2 : ContinuumEqAleph2In M₂.carrier :=
     ⟨hasInjectionIn_cardSuccIn_of_not_hasInjectionIn

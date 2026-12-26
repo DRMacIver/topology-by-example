@@ -13,8 +13,8 @@ import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Proper.CountableWitnesses
 import TopologyByExample.Forcing.Sacks.Tree
-import all TopologyByExample.Forcing.PPoint.LimitMaster
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.PPoint.LimitMaster
+import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Sets which are not meagre in countable support iterations

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.NoNewReals.Chain
 public import TopologyByExample.Forcing.PPoint.LimitMaster
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Examples.PFADefs
 import TopologyByExample.Forcing.Proper.CountableWitnesses
 public import TopologyByExample.Forcing.TreePoset.Promise
 import TopologyByExample.Forcing.Cichon.Renumber.Countable

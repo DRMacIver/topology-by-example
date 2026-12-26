@@ -36,7 +36,7 @@ namespace TopologyByExample.Forcing.OneSidedCoding
 
 open TransitiveModel PartitionForcing PPointLimit
 open BoundedQSet (Ev ev_iff Has Free IsCode IsTower Has.mono Free.mono definable_has definable_free
-  empty_mem_two one_mem_two one_ne_empty mem_two not_free Open Corner uniform_nat mem_subsets)
+  one_ne_empty not_free Open Corner uniform_nat mem_subsets)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
   {B A e Y p q r s w D E F H K θ N R n : ZFSet.{u}}

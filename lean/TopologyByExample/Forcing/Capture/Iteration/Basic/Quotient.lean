@@ -27,6 +27,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureIteration
 
 open TransitiveModel
+open LaverHitting (definable2_positive)
 
 open CapturePatterns
 
@@ -83,16 +84,16 @@ def quotient (hG : IsGeneric J.poset G) : ForcingPoset (M.extend _ hG).carrier w
     intro z hz
     obtain ⟨p, hp, q, hq, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hp, hq⟩
-  le_refl := fun _ hp ↦ Filling.pair_mem_pairSep.mpr ⟨hp, hp,
+  le_refl := fun _ hp ↦ pair_mem_pairSep.mpr ⟨hp, hp,
     I.poset.le_refl _ (ZFSet.mem_sep.mp hp).1⟩
   le_trans := by
     intro p q r hpq hqr
-    obtain ⟨hp, -, hl⟩ := Filling.pair_mem_pairSep.mp hpq
-    obtain ⟨-, hr, hl'⟩ := Filling.pair_mem_pairSep.mp hqr
-    exact Filling.pair_mem_pairSep.mpr ⟨hp, hr, I.poset.le_trans hl hl'⟩
+    obtain ⟨hp, -, hl⟩ := pair_mem_pairSep.mp hpq
+    obtain ⟨-, hr, hl'⟩ := pair_mem_pairSep.mp hqr
+    exact pair_mem_pairSep.mpr ⟨hp, hr, I.poset.le_trans hl hl'⟩
   le_one := by
     intro p hp
-    refine Filling.pair_mem_pairSep.mpr ⟨hp, (I.mem_remaining J hG).mpr ⟨C.empty_valid i, ?_⟩,
+    refine pair_mem_pairSep.mpr ⟨hp, (I.mem_remaining J hG).mpr ⟨C.empty_valid i, ?_⟩,
       I.poset.le_one _ (ZFSet.mem_sep.mp hp).1⟩
     rw [(C.empty_valid j).cut_eq fun _ h ↦ h]
     exact hG.one_mem
@@ -104,7 +105,7 @@ theorem mem_quotient (hG : IsGeneric J.poset G) :
 /-- The quotient order is induced by the full order. -/
 theorem quotient_le (hG : IsGeneric J.poset G) : (I.quotient J hG).Le p q ↔
     p ∈ (I.quotient J hG).P ∧ q ∈ (I.quotient J hG).P ∧ I.poset.Le p q :=
-  Filling.pair_mem_pairSep
+  pair_mem_pairSep
 
 /-- An original generic is a filter in the quotient over its projection. -/
 theorem quotient_filter (h : j ⊆ i) (hH : IsGeneric I.poset H) :
@@ -134,7 +135,7 @@ theorem quotient_generic (h : j ⊆ i) (hH : IsGeneric I.poset H) :
   have hj := J.mem
   have hR : Definable1 M.carrier R := by
     unfold R
-    zfdef [definable_le I.poset, forces_check_def J.poset hτ]
+    zfdef [definable_le I.poset, definable2_positive J.poset hτ]
   have hf (q : ZFSet.{u}) (hq : q ∈ I.poset.P) :
       q ∈ val (C.project j H) τ ↔ ∃ u ∈ C.project j H,
         ForcesMem J.poset u (check J.poset.one q) τ := by

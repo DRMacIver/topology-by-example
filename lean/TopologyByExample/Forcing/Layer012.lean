@@ -993,13 +993,13 @@ theorem hasInjectionIn_binSeqsIn_aleph1 (hCH : CHIn M) :
 
 /-! ### Jensen's Construction of a Normal Binary Souslin Tree from `♢` -/
 
-private theorem restrictBin_subset (t β : ZFSet.{u}) : restrictBin t β ⊆ t := ZFSet.sep_subset
+theorem restrictBin_subset (t β : ZFSet.{u}) : restrictBin t β ⊆ t := ZFSet.sep_subset
 
-private theorem mem_restrictBin {t β p : ZFSet.{u}} :
+theorem mem_restrictBin {t β p : ZFSet.{u}} :
     p ∈ restrictBin t β ↔ p ∈ t ∧ ∃ γ ∈ β, ∃ b ∈ zfNat.{u} 2, p = ZFSet.pair γ b :=
   ZFSet.mem_sep
 
-private theorem restrictBin_isFunc {α β t : ZFSet.{u}}
+theorem restrictBin_isFunc {α β t : ZFSet.{u}}
     (hβα : β ⊆ α) (ht : ZFSet.IsFunc α (zfNat.{u} 2) t) :
     ZFSet.IsFunc β (zfNat.{u} 2) (restrictBin t β) := by
   refine ⟨fun z hz => ?_, fun γ hγ => ?_⟩
@@ -1010,7 +1010,7 @@ private theorem restrictBin_isFunc {α β t : ZFSet.{u}}
     refine ⟨b, mem_restrictBin.mpr ⟨hγb, γ, hγ, b, hb2, rfl⟩,
       fun b' hb' => huniq b' (mem_restrictBin.mp hb').1⟩
 
-private theorem restrictBin_mem {t β : ZFSet.{u}} (htM : t ∈ M) (hβM : β ∈ M) :
+theorem restrictBin_mem {t β : ZFSet.{u}} (htM : t ∈ M) (hβM : β ∈ M) :
     restrictBin t β ∈ M := by
   have hTrans := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)
@@ -1020,7 +1020,7 @@ private theorem restrictBin_mem {t β : ZFSet.{u}} (htM : t ∈ M) (hβM : β �
       (Delta0Pred.isPair hTrans hNe 1 0 2))).toDefinable
   exact TransitiveModel.sep_mem_of_definable hP htM
 
-private theorem restrictBin_eq_self {α t : ZFSet.{u}} (ht : ZFSet.IsFunc α (zfNat.{u} 2) t) :
+theorem restrictBin_eq_self {α t : ZFSet.{u}} (ht : ZFSet.IsFunc α (zfNat.{u} 2) t) :
     restrictBin t α = t := by
   ext p; rw [mem_restrictBin]
   exact ⟨And.left, fun hp =>
@@ -1040,7 +1040,7 @@ private theorem restrictBin_of_subset {α β t s : ZFSet.{u}}
     obtain ⟨γ, hγ, b, hb, rfl⟩ := ZFSet.mem_prod.mp (ht.1 hpt)
     exact ⟨hts hpt, γ, hγ, b, hb, rfl⟩
 
-private theorem insert_bin_isFunc {α t b : ZFSet.{u}} (hαOrd : ZFSet.IsOrdinal α)
+theorem insert_bin_isFunc {α t b : ZFSet.{u}} (hαOrd : ZFSet.IsOrdinal α)
     (ht : ZFSet.IsFunc α (zfNat.{u} 2) t) (hb : b ∈ zfNat.{u} 2) :
     ZFSet.IsFunc (insert α α) (zfNat.{u} 2) (insert (ZFSet.pair α b) t) := by
   refine ⟨fun z hz => ?_, fun γ hγ => ?_⟩
@@ -1083,7 +1083,7 @@ private theorem delta0Pred_isRestrictBin :
     exact ⟨fun p hp => mem_restrictBin.mp hp, fun p h1 h2 => mem_restrictBin.mpr ⟨h1, h2⟩⟩
 
 /-- `A` is a maximal antichain inside a set of binary sequences `Tsub`. -/
-private def IsMaxAntichainIn (Tsub A : ZFSet.{u}) : Prop :=
+def IsMaxAntichainIn (Tsub A : ZFSet.{u}) : Prop :=
   A ⊆ Tsub ∧
   (∀ x ∈ A, ∀ y ∈ A, x ≠ y → ¬ (x ⊆ y)) ∧
   (∀ x ∈ Tsub, ∃ a ∈ A, a ⊆ x ∨ x ⊆ a)
@@ -1894,7 +1894,7 @@ private theorem exists_goodBranch_at_limit {lam Tsub A c t : ZFSet.{u}}
 
 /-- Extend any antichain `A ⊆ T` (`T ⊆ binSeqsIn M`) in `M` to a maximal antichain `A' ∈ M` of
 `T` using `c : binSeqsIn M ↪ ω₁^M`. -/
-private theorem exists_maxAntichain_extending {T c A : ZFSet.{u}}
+theorem exists_maxAntichain_extending {T c A : ZFSet.{u}}
     (hTM : T ∈ M) (hTB : T ⊆ binSeqsIn M)
     (hcM : c ∈ M) (hcInj : IsInjection (binSeqsIn M) (aleph1In M) c)
     (hAM : A ∈ M) (hAT : A ⊆ T) (hAanti : ∀ x ∈ A, ∀ y ∈ A, x ≠ y → ¬ (x ⊆ y)) :
@@ -2490,7 +2490,7 @@ private theorem sealing_club_unbounded {T c A' α₀ : ZFSet.{u}}
       ⟨wfRec nextStep (zfNat.{u} (k + 1)), hInRan (k + 1), hdu⟩, hcmp⟩
 
 /-- Club of limit ordinals `lam ∈ ω₁^M` closed under `c` and under a maximal antichain `A'`. -/
-private theorem exists_sealing_club {T c A' : ZFSet.{u}}
+theorem exists_sealing_club {T c A' : ZFSet.{u}}
     (hTM : T ∈ M) (hTB : T ⊆ binSeqsIn M)
     (hTcnt : ∀ α ∈ aleph1In M, IsCountableIn M (ZFSet.sep (fun t => dom t ∈ α) T))
     (hcM : c ∈ M) (hcInj : IsInjection (binSeqsIn M) (aleph1In M) c)

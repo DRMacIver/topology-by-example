@@ -66,7 +66,7 @@ theorem mem_iff : p ∈ C.poset.P ↔ p ∈ borel V X n ∧ Positive V X n p ∧
   refine (ForcingPoset.mem_below (P := positiveOrder C.ground C.arity_mem C.full)
     C.positive).trans ?_
   change ZFSet.pair p C.base ∈ ZFSet.pairSep _ _ _ ↔ _
-  rw [Filling.pair_mem_pairSep, and_iff_right C.positive, mem_positives, and_assoc]
+  rw [pair_mem_pairSep, and_iff_right C.positive, mem_positives, and_assoc]
 
 theorem le_iff (hp : p ∈ C.poset.P) (hq : q ∈ C.poset.P) :
     C.poset.Le p q ↔ p ⊆ q := by
@@ -75,7 +75,7 @@ theorem le_iff (hp : p ∈ C.poset.P) (hq : q ∈ C.poset.P) :
   refine (ForcingPoset.below_le (P := positiveOrder C.ground C.arity_mem C.full)
     C.positive).trans ((and_iff_left hq').trans ?_)
   change ZFSet.pair p q ∈ ZFSet.pairSep _ _ _ ↔ _
-  refine Filling.pair_mem_pairSep.trans ?_
+  refine pair_mem_pairSep.trans ?_
   exact (and_iff_right hp'.mem_left).trans (and_iff_right hq'.mem_left)
 
 theorem compat_iff (hp : p ∈ C.poset.P) (hq : q ∈ C.poset.P) :

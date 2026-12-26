@@ -62,7 +62,7 @@ theorem isSigmaCentred : IsSigmaCentredIn V F.poset := by
   have hg : g ∈ V := pairSep_mem (by zfdef [F.definable_stem]) hf (powersetIn_mem hp)
   have hpair (s X : ZFSet.{u}) : ZFSet.pair s X ∈ g ↔ s ∈ finSeqs ZFSet.omega ∧ X = C s := by
     dsimp only [g]
-    rw [Filling.pair_mem_pairSep, mem_powersetIn hp]
+    rw [pair_mem_pairSep, mem_powersetIn hp]
     constructor
     · rintro ⟨hs, ⟨-, hX⟩, hx⟩
       exact ⟨hs, ZFSet.ext fun T ↦ ⟨fun h ↦ ZFSet.mem_sep.mpr ⟨hX h, (hx T (hX h)).mp h⟩,

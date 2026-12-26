@@ -20,9 +20,9 @@ import TopologyByExample.Forcing.OstaszewskiModels.SouslinOrder
 import TopologyByExample.Forcing.OstaszewskiPreservation.Escape
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 import TopologyByExample.Forcing.SouslinFree.Catch
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerIteration.Poset
 
 /-!
 # Finite antichains of a Souslin tree
@@ -90,15 +90,15 @@ private noncomputable def antichainPoset (hS : S ∈ N) : ForcingPoset N where
   one_mem := empty_mem N
   one_mem_P := empty_mem_conds
   le_subset := Filling.pairSep_subset
-  le_refl _ h := Filling.pair_mem_pairSep.mpr ⟨h, h, fun _ h ↦ h⟩
+  le_refl _ h := pair_mem_pairSep.mpr ⟨h, h, fun _ h ↦ h⟩
   le_trans _ _ _ h h' := by
-    obtain ⟨h₁, -, h₂⟩ := Filling.pair_mem_pairSep.mp h
-    obtain ⟨-, h₃, h₄⟩ := Filling.pair_mem_pairSep.mp h'
-    exact Filling.pair_mem_pairSep.mpr ⟨h₁, h₃, h₄.trans h₂⟩
-  le_one _ h := Filling.pair_mem_pairSep.mpr ⟨h, empty_mem_conds, ZFSet.empty_subset _⟩
+    obtain ⟨h₁, -, h₂⟩ := pair_mem_pairSep.mp h
+    obtain ⟨-, h₃, h₄⟩ := pair_mem_pairSep.mp h'
+    exact pair_mem_pairSep.mpr ⟨h₁, h₃, h₄.trans h₂⟩
+  le_one _ h := pair_mem_pairSep.mpr ⟨h, empty_mem_conds, ZFSet.empty_subset _⟩
 
 private theorem le_iff (hS : S ∈ N) {a b : ZFSet.{u}} : (antichainPoset hS).Le a b ↔
-    a ∈ conds N S ∧ b ∈ conds N S ∧ b ⊆ a := Filling.pair_mem_pairSep
+    a ∈ conds N S ∧ b ∈ conds N S ∧ b ⊆ a := pair_mem_pairSep
 
 /-- Two conditions without related elements are compatible. -/
 private theorem compat (hS : S ∈ N) {a b : ZFSet.{u}} (ha : a ∈ conds N S) (hb : b ∈ conds N S)
@@ -244,7 +244,7 @@ private theorem keeps (hS : S ∈ N) (hT : IsTree N (aleph1In N) S) (hSi : ∀ x
     (aleph1In N) (aleph1In N)
   have hA : A ∈ N := pairSep_mem (by unfold Definable2; definable_terms) hW hW
   have hAm {c x : ZFSet.{u}} (hc : c ∈ aleph1In N) : ZFSet.pair c x ∈ A ↔ x ∈ apply ρ c := by
-    refine Filling.pair_mem_pairSep.trans ⟨?_, fun hx ↦
+    refine pair_mem_pairSep.trans ⟨?_, fun hx ↦
       ⟨hc, (mem_conds.mp (hρc hc)).1 hx, _, hρc hc, hρp hc, hx⟩⟩
     rintro ⟨-, -, a, -, h, hx⟩
     rwa [apply_eq_of_mem hρi h]

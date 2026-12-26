@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.QSetIteration.Class
 import TopologyByExample.Forcing.Constructible.Condensation
-import all TopologyByExample.Forcing.QSetIteration.Class
 
 /-!
 # Relations on `ω₁` whose compatibility is coded in an inner model
@@ -27,7 +26,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -36,7 +35,7 @@ namespace TopologyByExample.Forcing
 open TransitiveModel
 
 /-- The elements `ξ` and `η` of `W` have a common lower bound for the relation `R`. -/
-@[expose] def Joined (W R ξ η : ZFSet.{u}) : Prop :=
+def Joined (W R ξ η : ZFSet.{u}) : Prop :=
   ∃ ρ ∈ W, ZFSet.pair ρ ξ ∈ R ∧ ZFSet.pair ρ η ∈ R
 
 /-- The function `e` codes compatibility in the relation `R` on `W` by a member of `H`, and
@@ -52,7 +51,7 @@ structure CodedBy (H Fn W R e : ZFSet.{u}) : Prop where
 
 /-- The class of relations `R` with witness `e`. The parameter `s` says whether relations which
 settle all questions in `I` are allowed. -/
-@[expose] def CodedNice (H Fn I : ZFSet.{u}) (s : Prop) (N : Set ZFSet.{u}) (W R e : ZFSet.{u}) :
+def CodedNice (H Fn I : ZFSet.{u}) (s : Prop) (N : Set ZFSet.{u}) (W R e : ZFSet.{u}) :
     Prop :=
   BoundedPreorder N W R ∧ (CodedBy H Fn W R e ∨ (s ∧ Settles N W I R))
 

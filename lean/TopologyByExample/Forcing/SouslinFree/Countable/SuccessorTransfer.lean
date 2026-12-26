@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorQuotient
 public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorMix
-import all TopologyByExample.Forcing.LaverHitting.SuccessorTransfer
+import TopologyByExample.Forcing.LaverHitting.SuccessorTransfer
 
 /-!
 # Pulling a hit back to the two-step order

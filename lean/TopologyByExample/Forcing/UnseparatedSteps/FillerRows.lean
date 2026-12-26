@@ -25,12 +25,12 @@ import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.HitSystems.SmallTree
-import all TopologyByExample.Forcing.CreatureModel.Model
-import all TopologyByExample.Forcing.CreatureQSet.Params
-import all TopologyByExample.Forcing.FiniteNorm.AlternateModel
-import all TopologyByExample.Forcing.JointProfiles.CreatureQSets
-import all TopologyByExample.Forcing.JointProfiles.QSets
-import all TopologyByExample.Forcing.PartitionQSet.Realised
+import TopologyByExample.Forcing.CreatureModel.Model
+import TopologyByExample.Forcing.CreatureQSet.Params
+import TopologyByExample.Forcing.FiniteNorm.AlternateModel
+import TopologyByExample.Forcing.JointProfiles.CreatureQSets
+import TopologyByExample.Forcing.JointProfiles.QSets
+import TopologyByExample.Forcing.PartitionQSet.Realised
 
 /-!
 # Free sequences with an uncountable `Q`-set and `cov(ℳ) = 𝔟 = ℵ₁`
@@ -73,7 +73,7 @@ theorem isFiller_smallTree : IsFiller (smallTreeSpec M) :=
   ⟨(isBackdrop_smallTree M).pic, supplies_smallTree_totallyProper M, smallTree_small M⟩
 
 /-- The ground model, the guesses and the bookkeeping. -/
-private theorem exists_ground : ∃ (M : CTM.{u}) (b : ZFSet.{u}), GCHIn M.carrier ∧
+theorem exists_ground : ∃ (M : CTM.{u}) (b : ZFSet.{u}), GCHIn M.carrier ∧
     Nonempty (FarRelationRows.Book M) ∧ b ∈ M.carrier ∧ IsClearBook M b := by
   obtain ⟨M, hL, hD, -⟩ := exists_ctm_diamondStat.{u}
   have hGCH := gchIn_of_satisfies_axL hL

@@ -58,7 +58,7 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {X : ZFSet.{u}}
 theorem row_mem (hX : X ∈ N) {η : ZFSet.{u}} (hη : η ∈ N) : row X η ∈ reals N :=
   mem_reals (P := fun n ↦ ZFSet.pair η n ∈ X) (by zfdef) fun _ ↦ Iff.rfl
 
-private theorem row_spec {η : ZFSet.{u}} {S : Set ℕ} :
+theorem row_spec {η : ZFSet.{u}} {S : Set ℕ} :
     (∀ j ∈ ZFSet.omega.{u}, j ∈ natSet S ↔ ZFSet.pair η j ∈ X) ↔ S = row X η := by
   constructor
   · intro h
@@ -68,13 +68,13 @@ private theorem row_spec {η : ZFSet.{u}} {S : Set ℕ} :
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hj
     exact zfNat_mem_natSet
 
-private theorem mem_pow {p : ZFSet.{u}} (hp : p ∈ powersetIn N ZFSet.omega.{u}) :
+theorem mem_pow {p : ZFSet.{u}} (hp : p ∈ powersetIn N ZFSet.omega.{u}) :
     ∃ G ∈ reals N, p = natSet G := by
   obtain ⟨hp, hpw⟩ := (mem_powersetIn omega_mem).mp hp
   obtain ⟨G, rfl⟩ := exists_natSet hpw
   exact ⟨G, hp, rfl⟩
 
-private theorem natSet_mem_pow {G : Set ℕ} (hG : G ∈ reals N) :
+theorem natSet_mem_pow {G : Set ℕ} (hG : G ∈ reals N) :
     natSet.{u} G ∈ powersetIn N ZFSet.omega :=
   (mem_powersetIn omega_mem).mpr ⟨hG, natSet_subset G⟩
 
@@ -150,7 +150,7 @@ private def Wit (N : Set ZFSet.{u}) [TransitiveModel N] (X : ZFSet.{u}) (A : Set
     (Reach (Av φ) q.1.1 p.1 ∧ IsCode q.1.2 p.2 ∧ encode p ∈ A) ∧
       Lin q.2.1 zeroCode p.2 q.2.2 (row X η)
 
-private theorem par_small' : PAr.{u} fun G _ (_ : ℕ) ↦ Small G :=
+theorem par_small' : PAr.{u} fun G _ (_ : ℕ) ↦ Small G :=
   PAr.all (P := fun G _ (_ : ℕ) u ↦ weight (Av G u) ≠ ∞)
     ((par_small (F := fun G _ u ↦ Av G u) (par_av_left .fst .snd)).comp .snd)
 

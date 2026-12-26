@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.DiamondModels.Moving
-import all TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
+import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
 import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!

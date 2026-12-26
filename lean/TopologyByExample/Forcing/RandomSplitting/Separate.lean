@@ -86,7 +86,7 @@ theorem le_iff {b D : ZFSet.{u}} (ha : a ∈ b3FinSubsetsIn V ZFSet.omega)
   have hF := isFunction_of_isFunc hs.func
   have h3 := ZFSet.pair_mem_prod.mp (hs.func.1 h1)
   have h4 := ZFSet.pair_mem_prod.mp (hs.func.1 h2)
-  refine Filling.pair_mem_pairSep.trans ?_
+  refine pair_mem_pairSep.trans ?_
   rw [apply_eq_of_mem hF h1, apply_eq_of_mem hF h2, and_iff_right h3.1, and_iff_right h4.1]
   exact codingLe_iff ha hE hb hD
 
@@ -97,7 +97,7 @@ theorem ok_iff (ha : a ∈ b3FinSubsetsIn V ZFSet.omega) (hE : E ∈ b3FinSubset
   have hF := isFunction_of_isFunc hs.func
   have h2 := (ZFSet.pair_mem_prod.mp (hs.func.1 h1)).1
   have hm {β : ZFSet.{u}} : ZFSet.pair ξ β ∈ codingSup V s ↔ β ∈ aleph1In V ∧ β ∈ E := by
-    refine Filling.pair_mem_pairSep.trans ?_
+    refine pair_mem_pairSep.trans ?_
     rw [apply_eq_of_mem hF h1, and_iff_right h2, codingSupp_iff ha hE]
   exact ⟨fun h β hβ ↦ h β (fin_subset hO hE hβ) (hm.mpr ⟨fin_subset hO hE hβ, hβ⟩),
     fun h β _ hβ ↦ h β (hm.mp hβ).2⟩

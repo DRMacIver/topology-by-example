@@ -149,7 +149,7 @@ end Steps
 /-! ### The iteration -/
 
 /-- The systems of the points form a family given by sets of the ground model. -/
-private theorem exists_family {M : CTM.{u}} (h : IsGround M.carrier ι r U) (hO : O ∈ M.carrier)
+theorem exists_family {M : CTM.{u}} (h : IsGround M.carrier ι r U) (hO : O ∈ M.carrier)
     (hJ : J ∈ M.carrier) (hm : ∀ T ∈ pointSystems M.carrier U, T.Merges O J) :
     ∃ F g z₁, Family M (pointSystems M.carrier U) (pointSys M.carrier U ∅) F O J g z₁ := by
   have hω := omega_mem (M := M.carrier)

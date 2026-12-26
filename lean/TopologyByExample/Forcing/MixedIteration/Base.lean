@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.MixedIteration.Basic
 public import TopologyByExample.Forcing.Layer026
-import all TopologyByExample.Forcing.Examples.DominatingNumberBase
+import TopologyByExample.Forcing.Examples.DominatingNumberBase
 
 /-!
 # A filling family under the continuum hypothesis

@@ -29,13 +29,13 @@ namespace TopologyByExample
   ∃ N : (Ordinal.omega.{0} 1).ToType → ℕ → Set (Ordinal.omega.{0} 1).ToType,
     NeighbourhoodSystem.IsDenseSystem N
 
-private theorem countable_Iio (a : (Ordinal.omega.{0} 1).ToType) : (Iio a).Countable := by
+theorem countable_Iio (a : (Ordinal.omega.{0} 1).ToType) : (Iio a).Countable := by
   refine MapsTo.countable_of_injOn (f := fun b ↦ (Ordinal.ToType.mk.symm b : Ordinal.{0}))
     (fun b hb ↦ ?_) (fun b _ c _ h ↦ Ordinal.ToType.mk.symm.injective (Subtype.ext h))
     (Cardinal.countable_Iio_of_lt_omega_one (Ordinal.ToType.mk.symm a).property)
   exact Ordinal.ToType.mk.symm.lt_iff_lt.mpr hb
 
-private theorem uncountable : Uncountable (Ordinal.omega.{0} 1).ToType := by
+theorem uncountable : Uncountable (Ordinal.omega.{0} 1).ToType := by
   rw [← Cardinal.aleph0_lt_mk_iff, Cardinal.mk_toType, Ordinal.card_omega]
   exact Cardinal.aleph0_lt_aleph_one
 
@@ -50,33 +50,35 @@ namespace Forcing.SubOstaszewski
 
 open NeighbourhoodSystem TransitiveModel
 
-private abbrev U : Set ZFSet.{0} := Set.univ
+/-- The universe as a transitive model. -/
+abbrev U : Set ZFSet.{0} := Set.univ
 
-private abbrev W : Type := (Ordinal.omega.{0} 1).ToType
+/-- The countable ordinals as a type. -/
+abbrev W : Type := (Ordinal.omega.{0} 1).ToType
 
 /-- The ordinal of a point. -/
-private noncomputable def val (a : W) : Ordinal.{0} := (Ordinal.ToType.mk.symm a : Ordinal.{0})
+@[expose] noncomputable def val (a : W) : Ordinal.{0} := (Ordinal.ToType.mk.symm a : Ordinal.{0})
 
 private theorem coe_val (a : W) : (val a).toZFSet = toZFSetOrderIso _ a := rfl
 
-private theorem val_lt {a b : W} : val a < val b ↔ a < b := by
+theorem val_lt {a b : W} : val a < val b ↔ a < b := by
   rw [← Ordinal.toZFSet_mem_toZFSet_iff, coe_val, coe_val, toZFSetOrderIso_mem_iff]
 
-private theorem val_mem (a : W) : (val a).toZFSet ∈ aleph1In U := by
+theorem val_mem (a : W) : (val a).toZFSet ∈ aleph1In U := by
   rw [aleph1In_univ]
   exact (toZFSetOrderIso _ a).property
 
-private theorem exists_val {z : ZFSet.{0}} (hz : z ∈ aleph1In U) : ∃ a, (val a).toZFSet = z := by
+theorem exists_val {z : ZFSet.{0}} (hz : z ∈ aleph1In U) : ∃ a, (val a).toZFSet = z := by
   rw [aleph1In_univ] at hz
   exact exists_toZFSetOrderIso_eq hz
 
-private theorem val_injective : Function.Injective val := fun a b h ↦ by
+theorem val_injective : Function.Injective val := fun a b h ↦ by
   rcases lt_trichotomy a b with h' | h' | h'
   · exact ((val_lt.mpr h').ne h).elim
   · exact h'
   · exact ((val_lt.mpr h').ne h.symm).elim
 
-private theorem countable_iff {Y : ZFSet.{0}} (hY : Y ⊆ aleph1In U) :
+theorem countable_iff {Y : ZFSet.{0}} (hY : Y ⊆ aleph1In U) :
     IsCountableIn U Y ↔ {a : W | (val a).toZFSet ∈ Y}.Countable := by
   rw [isCountableIn_univ_iff]
   rw [card_le_aleph0_iff_countable]
@@ -102,7 +104,7 @@ private theorem exists_val_ord {x : Ordinal.{0}} (hx : x < Ordinal.omega.{0} 1) 
 private theorem val_lt_omega (a : W) : val a < Ordinal.omega.{0} 1 :=
   (Ordinal.ToType.mk.symm a).property
 
-private theorem system_of_code {T : ZFSet.{0}} (h : IsSystem (sys T)) :
+theorem system_of_code {T : ZFSet.{0}} (h : IsSystem (sys T)) :
     IsSystem fun (a : W) n ↦ val ⁻¹' sys T (val a) n := by
   intro a
   have ha := h (val a)
@@ -126,12 +128,12 @@ private theorem system_of_code {T : ZFSet.{0}} (h : IsSystem (sys T)) :
     exact ⟨(b, p.2), hbp.symm ▸ hp, show val x ∈ sys T (val b) p.2 from hb.symm ▸ h⟩
 
 /-- The code of a system. -/
-private noncomputable def code (N : W → ℕ → Set W) : ZFSet.{0} :=
+@[expose] noncomputable def code (N : W → ℕ → Set W) : ZFSet.{0} :=
   ZFSet.sep (fun p ↦ ∃ a, p = ZFSet.pair (val a).toZFSet
     (ZFSet.sep (fun q ↦ ∃ n b, b ∈ N a n ∧ q = ZFSet.pair (zfNat n) (val b).toZFSet)
       (ZFSet.prod ZFSet.omega (aleph1In U)))) (ZFSet.prod (aleph1In U) (rows U))
 
-private theorem isFunc_code (N : W → ℕ → Set W) : ZFSet.IsFunc (aleph1In U) (rows U) (code N) := by
+theorem isFunc_code (N : W → ℕ → Set W) : ZFSet.IsFunc (aleph1In U) (rows U) (code N) := by
   refine ⟨ZFSet.sep_subset, fun z hz ↦ ?_⟩
   obtain ⟨a, rfl⟩ := exists_val hz
   refine ⟨_, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hz, (mem_powersetIn (mem_univ _)).mpr
@@ -140,7 +142,7 @@ private theorem isFunc_code (N : W → ℕ → Set W) : ZFSet.IsFunc (aleph1In U
   obtain ⟨h₁, rfl⟩ := ZFSet.pair_inj.mp hb
   rw [val_injective (Ordinal.toZFSet_injective h₁)]
 
-private theorem nb_code {N : W → ℕ → Set W} {a b : W} {n : ℕ} :
+theorem nb_code {N : W → ℕ → Set W} {a b : W} {n : ℕ} :
     Nb (code N) (val a).toZFSet (zfNat n) (val b).toZFSet ↔ b ∈ N a n := by
   constructor
   · rintro ⟨r, -, har, hb⟩
@@ -176,7 +178,7 @@ private theorem sys_code {N : W → ℕ → Set W} (hN : IsSystem N) (a : W) (n 
   · rintro ⟨b, hb, rfl⟩
     exact Or.inr (nb_code.mpr hb)
 
-private theorem system_code {N : W → ℕ → Set W} (hN : IsSystem N) : IsSystem (sys (code N)) := by
+theorem system_code {N : W → ℕ → Set W} (hN : IsSystem N) : IsSystem (sys (code N)) := by
   classical
   refine isSystem_sys (d := Ordinal.omega.{0} 1) (fun a n b h ↦ aleph1In_univ ▸ (code_mem h).1)
     fun a ha ↦ ?_

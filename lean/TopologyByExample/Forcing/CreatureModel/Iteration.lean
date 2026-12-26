@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.CreatureModel.Interface
 public import TopologyByExample.Forcing.CreatureModel.Covering
 public import TopologyByExample.Forcing.CreatureModel.LocalTests
 import TopologyByExample.Forcing.ProperPreservation.Decided
-import all TopologyByExample.Forcing.BoundedQSet.Tasks
+import TopologyByExample.Forcing.BoundedQSet.Tasks
 
 /-!
 # The iteration of splitting posets with another iterand

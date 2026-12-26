@@ -11,8 +11,7 @@ import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.CanjarQSet.Coding
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import all TopologyByExample.Forcing.CanjarIteration.Ultrafilter
-import all TopologyByExample.Forcing.CanjarQSet.Stage
+import TopologyByExample.Forcing.CanjarIteration.Ultrafilter
 
 /-!
 # Locally compatible stages given by ultrafilters

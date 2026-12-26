@@ -220,9 +220,9 @@ theorem discrete_lift {κ a C π B : ZFSet.{u}}
       ⟨fun z hz ↦ by
           obtain ⟨a, -, b, -, he, -⟩ := ZFSet.mem_pairSep.mp hz
           exact ⟨a, b, he⟩,
-       fun _ _ _ h₁ h₂ ↦ (Filling.pair_mem_pairSep.mp h₁).2.2.trans
-         (Filling.pair_mem_pairSep.mp h₂).2.2.symm⟩
-      (Filling.pair_mem_pairSep.mpr ⟨ht, hmapT_Q t ht hC, rfl⟩)
+       fun _ _ _ h₁ h₂ ↦ (pair_mem_pairSep.mp h₁).2.2.trans
+         (pair_mem_pairSep.mp h₂).2.2.symm⟩
+      (pair_mem_pairSep.mpr ⟨ht, hmapT_Q t ht hC, rfl⟩)
   refine ⟨f, hfm, fun t ht hC ↦ (happ ht hC).symm ▸ hmapT_Q t ht hC,
     fun t ht hCt u hu hCu hcompat ↦ ?_⟩
   rw [happ ht hCt, happ hu hCu] at hcompat
@@ -311,13 +311,13 @@ theorem exists_ground_hor_pool (hCH : CHIn M.carrier) {κ j : ZFSet.{u}}
       ⟨inv_o, pairSep_mem hod (oddSet_mem hjm) hjm,
         ⟨Filling.pairSep_subset, fun y hy ↦ by
           obtain ⟨α, hα, rfl⟩ := mem_oddSet.mp hy
-          exact ⟨α, Filling.pair_mem_pairSep.mpr ⟨hy, hα, rfl⟩, fun β hβ ↦
+          exact ⟨α, pair_mem_pairSep.mpr ⟨hy, hα, rfl⟩, fun β hβ ↦
             oddIdx_inj (isOrdinal_aleph2In.mem (isOrdinal_aleph2In.mem_trans
-              (Filling.pair_mem_pairSep.mp hβ).2.1 hj))
+              (pair_mem_pairSep.mp hβ).2.1 hj))
               (isOrdinal_aleph2In.mem (isOrdinal_aleph2In.mem_trans hα hj))
-              (Filling.pair_mem_pairSep.mp hβ).2.2.symm⟩⟩,
+              (pair_mem_pairSep.mp hβ).2.2.symm⟩⟩,
         fun _ _ _ _ _ _ h₁ h₂ ↦
-          (Filling.pair_mem_pairSep.mp h₁).2.2.trans (Filling.pair_mem_pairSep.mp h₂).2.2.symm⟩
+          (pair_mem_pairSep.mp h₁).2.2.trans (pair_mem_pairSep.mp h₂).2.2.symm⟩
       hj_sz
   let U_d := TreePoset.ctbl M.carrier (ZFSet.prod (oddSet j) (aleph1In M.carrier))
   have hUd_m : U_d ∈ M.carrier := TreePoset.ctbl_mem h_disc_dom
@@ -358,14 +358,14 @@ theorem exists_ground_hor_pool (hCH : CHIn M.carrier) {κ j : ZFSet.{u}}
     refine isCountableIn_of_hasInjectionIn hrv.mem (dom_mem hrv.mem) ⟨g, hgm, ?_⟩ hrv.countable
     refine ⟨⟨Filling.pairSep_subset, fun z hz ↦ ?_⟩, fun z₁ hz₁ z₂ hz₂ α _ h₁ h₂ ↦ ?_⟩
     · obtain ⟨α, e, rfl⟩ := hrv.fn.1 z hz
-      exact ⟨α, Filling.pair_mem_pairSep.mpr
+      exact ⟨α, pair_mem_pairSep.mpr
         ⟨hz, mem_dom.mpr ⟨e, hz⟩, e, snd_pair α e ▸ snd_mem (TransitiveModel.trans hrv.mem hz),
           rfl⟩,
         fun α' hα' ↦ by
-          obtain ⟨e', -, he'⟩ := (Filling.pair_mem_pairSep.mp hα').2.2
+          obtain ⟨e', -, he'⟩ := (pair_mem_pairSep.mp hα').2.2
           exact (ZFSet.pair_inj.mp he').1.symm⟩
-    · obtain ⟨e₁, -, rfl⟩ := (Filling.pair_mem_pairSep.mp h₁).2.2
-      obtain ⟨e₂, -, rfl⟩ := (Filling.pair_mem_pairSep.mp h₂).2.2
+    · obtain ⟨e₁, -, rfl⟩ := (pair_mem_pairSep.mp h₁).2.2
+      obtain ⟨e₂, -, rfl⟩ := (pair_mem_pairSep.mp h₂).2.2
       exact congrArg (ZFSet.pair α) (hrv.fn.2 α e₁ e₂ hz₁ hz₂)
   have hr_M : r ∈ M.carrier := symPrep_noNew hκ G hG _ h_real_dom r hrv.mem hr_sub hr_cnt
   have hq_sub : q ⊆ ZFSet.prod (oddSet j) (aleph1In M.carrier) := fun z hz ↦ by

@@ -15,8 +15,6 @@ import TopologyByExample.Forcing.ProperIteration.Continuum
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Splitting
-import all TopologyByExample.Forcing.Examples.CichonCohen
-import all TopologyByExample.Forcing.ProperModels.LimitStages
 
 /-!
 # No partition into `ℵ₁` closed sets with a large uniformity

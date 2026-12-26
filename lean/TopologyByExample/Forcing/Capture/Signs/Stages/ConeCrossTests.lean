@@ -60,13 +60,13 @@ theorem CaptureEvents.Code.patch (he : Code P S E) (hs : S ∈ M.carrier) (hp : 
     rw [hc.eval_iff, he.eval_iff]
     constructor
     · rintro ⟨q, hq, h⟩
-      rcases (Filling.pair_mem_pairSep.mp h).2.2 with h | h
+      rcases (pair_mem_pairSep.mp h).2.2 with h | h
       · exact ⟨q, hq, h.2⟩
       obtain ⟨r, hr, hrq, hrp⟩ := x.property.directed hq hx
       exact (h.1 r (x.property.subset hr) hrq hrp).elim
     intro h
     obtain ⟨q, hq, hqp, h⟩ := he.meet x.property.toIsFilter hx h
-    exact ⟨q, hq, Filling.pair_mem_pairSep.mpr ⟨x.property.subset hq, (he.parts h).2,
+    exact ⟨q, hq, pair_mem_pairSep.mpr ⟨x.property.subset hq, (he.parts h).2,
       .inl ⟨hqp, h⟩⟩⟩
   have hn : ¬ ∀ q ∈ x.val, P.Compat q p := fun h ↦ hx (x.property.mem_of_compat hp h)
   push Not at hn
@@ -75,9 +75,9 @@ theorem CaptureEvents.Code.patch (he : Code P S E) (hs : S ∈ M.carrier) (hp : 
   rw [hc.eval_iff]
   constructor
   · rintro ⟨r, hr, h⟩
-    exact ((Filling.pair_mem_pairSep.mp h).2.2.resolve_left fun h ↦
+    exact ((pair_mem_pairSep.mp h).2.2.resolve_left fun h ↦
       hx (x.property.upward hr hp h.1)).2
-  exact fun h ↦ ⟨q, hq, Filling.pair_mem_pairSep.mpr ⟨x.property.subset hq, hsub h,
+  exact fun h ↦ ⟨q, hq, pair_mem_pairSep.mpr ⟨x.property.subset hq, hsub h,
     .inr ⟨fun r hr hrq hrp ↦ hn ⟨r, hr, hrq, hrp⟩, h⟩⟩⟩
 
 /-- Every Borel array of an extension with entries in a ground pool is the value of a

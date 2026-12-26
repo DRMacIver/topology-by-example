@@ -40,7 +40,7 @@ theorem forcing_table (Q : ForcingPoset V) (ha : A ∈ V) :
   let R x q := ∃ a ∈ A, ∃ b ∈ A, x = ZFSet.pair a b ∧ ForcesMem Q q a b
   have h : Definable2 V R := by unfold R; zfdef [definable3_forcesMem Q]
   refine ⟨_, pairSep_mem h (prod_mem ha ha) Q.P_mem, fun a ha' b hb q hq ↦ ?_⟩
-  rw [Filling.pair_mem_pairSep, and_iff_right (ZFSet.pair_mem_prod.mpr ⟨ha', hb⟩),
+  rw [pair_mem_pairSep, and_iff_right (ZFSet.pair_mem_prod.mpr ⟨ha', hb⟩),
     and_iff_right hq]
   refine ⟨?_, fun hf ↦ ⟨_, ha', _, hb, rfl, hf⟩⟩
   rintro ⟨_, -, _, -, he, hh⟩
@@ -69,7 +69,7 @@ theorem Supports.table (s : Supports P Q θ K) (hg : IsGeneric Q G) :
   let R a b := ∃ q ∈ residual P Q (part P G), ZFSet.pair (ZFSet.pair a b) q ∈ T
   have hr : Definable2 U.carrier R := by unfold R; zfdef
   refine ⟨_, pairSep_mem hr (hw h) (hw h), fun a ha b hb ↦ ?_⟩
-  rw [Filling.pair_mem_pairSep, and_iff_right ha, and_iff_right hb, s.test hg ha hb]
+  rw [pair_mem_pairSep, and_iff_right ha, and_iff_right hb, s.test hg ha hb]
   exact exists_congr fun q ↦ and_congr_right fun hq ↦ ht' _ ha _ hb _ (ZFSet.mem_sep.mp hq).1
 
 /-- A definable family of subsets indexed by a countable set is countable. -/

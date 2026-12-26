@@ -123,7 +123,7 @@ theorem relation_mem (h : BorelPair V X m n R) (hx : X ∈ V)
 theorem relation (h : BorelPair V X m n R) :
     BorelPair V X m n fun x y ↦
       ZFSet.pair x y ∈ ZFSet.pairSep R (tuples V X m) (tuples V X n) :=
-  h.of_iff fun _ hx _ hy ↦ by rw [Filling.pair_mem_pairSep, and_iff_right hx, and_iff_right hy]
+  h.of_iff fun _ hx _ hy ↦ by rw [pair_mem_pairSep, and_iff_right hx, and_iff_right hy]
 
 /-- A Borel restriction on the first factor gives a jointly Borel test. -/
 theorem left (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (ha : A ∈ borel V X m) :

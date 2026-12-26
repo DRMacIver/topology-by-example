@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Unpredictable.Follow
 public import TopologyByExample.Forcing.ProperIteration.Frame
-import all TopologyByExample.Forcing.Iteration.CountableSupport
-import all TopologyByExample.Forcing.ProperIteration.Coordinate
+import TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.ProperIteration.Coordinate
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Unpredictable.Choose
 import TopologyByExample.Forcing.Unpredictable.Translate
@@ -215,7 +215,8 @@ theorem exists_coord_twin (hI : Invariant S x) (hx : x ∈ insert κ κ) (F : Fl
       (upTo_generic hγi subset_succ hU) hpP ⟨hpG.1, hpU⟩
     exact ((((hEs _ (hCm.mp (hc hr hd)).1 _ (hCm.mp (hc hr' hd')).1).1 p).mp hpE).2 U' hU'
       hpU').congr (hCm.mp (hc hr' hd')).2 hUU
-  obtain ⟨τ, hτ, hτF, hall⟩ := mix M (stage S hγ) Q hKM hτ₀M (Q.B_names _ hτ₀) hgM hgn hqP
+  obtain ⟨τ, hτ, hτF, hall⟩ := exists_mixed_good M (stage S hγ) Q hKM hτ₀M
+    (Q.B_names _ hτ₀) hgM hgn hqP
     fun G hG hqG ↦ by
       let N := (M.extend _ hG).carrier
       have : TransitiveModel N := (M.extend _ hG).model

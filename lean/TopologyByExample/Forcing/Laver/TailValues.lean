@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Layer015
-import all TopologyByExample.Forcing.Layer015
 
 /-!
 # Finite lists of possible bounded values of a name

@@ -38,7 +38,7 @@ private theorem raw_guard :
       R (envOfList [Q.P, Q.le, N, X, q, ZFSet.omega, E, J]) ↔ Guard J Q N E X q := by
   have hu := PureDelta0.ball.{u} 1 (PureDelta0.ball 9
     (PureDelta0.bex 8 (PureDelta0.bex 4 ((PureDelta0.pair_mem 0 3 6).and
-      ((PureDelta0.bex 5 ((PureDelta0.pair_mem 1 0 7).and (pureDelta0_triple 0 3 2 12))).and
+      ((PureDelta0.bex 5 ((PureDelta0.pair_mem 1 0 7).and (pair_pair_mem 0 3 2 12))).and
         (PureDelta0.pair_mem 0 1 4))))))
   have hj := PureDelta0.bex.{u} 3 (PureDelta0.bex 4 (PureDelta0.bex 10
     ((PureDelta0.pair_mem 3 2 7).and ((PureDelta0.pair_mem 3 1 7).and

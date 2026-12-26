@@ -133,7 +133,7 @@ theorem fkPoset_almostBounding : AlmostBounding V (fkPoset V) := by
   have hqo : FCond (limit P w o (rd ℕ A)) o := hf.limit_cond fun n ↦ by
     obtain ⟨m, hm, hnm⟩ := hAi.2 _ (zfNat_mem_omega n)
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp (hAi.1 hm)
-    exact ⟨m, hm, ((zfNat_mem_zfNat_iff _ _).mp hnm).le⟩
+    exact ⟨m, hm, (zfNat_mem_iff.mp hnm).le⟩
   refine ⟨_, cd_le hq hp hqo hpo (h0 ▸ hf.limit_le _ 0), fun m hm y hy ↦ ?_⟩
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
   obtain ⟨r, v, -, hr, -, hrv, -, rfl, hrq⟩ := le_cd_iff.mp hy
@@ -144,7 +144,7 @@ theorem fkPoset_almostBounding : AlmostBounding V (fkPoset V) := by
     ((hf.cond (j + 1)).part hlow fun _ ↦ lt_of_mem_low).above hsp
   have hBr : RealP V (B (j + 1) s) := (opClosed_realP.part _ _ _ (hKP _).1).above s
   refine ⟨_, cd_le (hr.above u) hr (hrv.above hu) hrv (above_fle u r), zfNat (j + 1), hi,
-    (zfNat_mem_zfNat_iff _ _).mpr hmi, x,
+    zfNat_mem_iff.mpr hmi, x,
     hT.down _ _ _ _ hxD (cd_le (hr.above u) hBr (hrv.above hu) hB hle), ?_⟩
   have := hgR _ (zfNat_mem_omega (j + 1)) s
   rw [show de ℕ (zfNat.{u} (j + 1)) = j + 1 from de_en (j + 1)] at this

@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.QSetIteration.Stage
-import all TopologyByExample.Forcing.HechlerIteration.Book
-import all TopologyByExample.Forcing.HechlerQSet.Book
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerQSet.Book
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Iterations whose iterands are defined from the generic filter
@@ -21,7 +21,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -30,7 +30,7 @@ namespace TopologyByExample.IndependentSplitting
 open Forcing Forcing.TransitiveModel Forcing.ZFFormula
 
 /-- The assignment `R, G, O, p, p, …`. -/
-@[expose] def stageEnv (R G O p : ZFSet.{u}) : ℕ → ZFSet.{u} :=
+def stageEnv (R G O p : ZFSet.{u}) : ℕ → ZFSet.{u} :=
   envCons R (envCons G (envCons O fun _ ↦ p))
 
 /-- The set `R` is the value of the name `F` of a relation on `O` in the filter `G`. -/
@@ -63,7 +63,7 @@ theorem valueRaw_iff {M : Set ZFSet.{u}} [TransitiveModel M] {R F G : ZFSet.{u}}
   · rintro rfl
     exact ⟨fun z hz ↦ (hs z).mp hz, fun z _ h1 h2 ↦ (hs z).mpr ⟨h1, h2⟩⟩
 
-private theorem exists_formula_filter {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
+theorem exists_formula_filter {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
     (hΦ : PureFormula Φ) : ∃ φ : ZFFormula, ∀ (M : Set ZFSet.{u}) [TransitiveModel M]
       (T : Set ZFSet.{u}), IsTransitiveClass T → ∀ F ∈ T, F ∈ fsNicePreorders M → ∀ G ∈ T,
         aleph1In M ∈ T → ∀ p ∈ T, fsEvalRel M F G ∈ T →

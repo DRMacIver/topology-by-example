@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.LadderRows.Collapse
 import TopologyByExample.Forcing.LadderRows.Ground
 import TopologyByExample.Forcing.CreatureTower.Assembly
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
-import all TopologyByExample.Forcing.ProperIteration.Alternate
+import TopologyByExample.Forcing.ProperIteration.Alternate
 
 /-!
 # Ladder uniformisation together with two iterands
@@ -28,7 +28,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 

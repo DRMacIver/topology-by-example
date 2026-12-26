@@ -67,7 +67,7 @@ theorem net_compl (f : Code) (a : Set ℕ) : net f aᶜ = -net f a := by
 theorem IsCode.mono {n : ℕ} (h : IsCode n f) (hm : m ≤ n) : IsCode m f :=
   ⟨h.1, h.2.1, fun i hi ↦ hm.trans (h.2.2 i hi)⟩
 
-private theorem mass (f : Code) (a : Set ℕ) {R : Finset ℕ} (hR : ∀ i ∈ f.1, i ∈ R) :
+theorem mass (f : Code) (a : Set ℕ) {R : Finset ℕ} (hR : ∀ i ∈ f.1, i ∈ R) :
     net f a = ∑ j ∈ R, (f.1.count j / f.2 : ℝ) * side a j := by
   rw [net, Finset.sum_list_map_count, Finset.sum_div]
   refine Finset.sum_subset_zero_on_sdiff (fun i hi ↦ hR i (List.mem_toFinset.mp hi)) ?_ ?_
@@ -79,7 +79,7 @@ private theorem mass (f : Code) (a : Set ℕ) {R : Finset ℕ} (hR : ∀ i ∈ f
     simp only [nsmul_eq_mul]
     ring
 
-private theorem mass_le (h : IsCode m f) (R : Finset ℕ) :
+theorem mass_le (h : IsCode m f) (R : Finset ℕ) :
     ∑ j ∈ R, (f.1.count j / f.2 : ℝ) ≤ 1 := by
   rw [← Finset.sum_div, div_le_one (by exact_mod_cast h.1)]
   have h1 : ∑ j ∈ R, f.1.count j ≤ f.1.length := by
@@ -102,7 +102,7 @@ theorem abs_net_le (h : IsCode m f) (a : Set ℕ) : |net f a| ≤ 1 / 2 := by
   linarith [mass_le h f.1.toFinset]
 
 /-- Each finitely supported measure of mass at most one is close to a measure with a code. -/
-private theorem exists_code {r : ℕ → ℝ} {J : Finset ℕ} (h0 : ∀ j ∈ J, 0 ≤ r j)
+theorem exists_code_near {r : ℕ → ℝ} {J : Finset ℕ} (h0 : ∀ j ∈ J, 0 ≤ r j)
     (h1 : ∑ j ∈ J, r j ≤ 1) (hm : ∀ j ∈ J, m ≤ j) {ε : ℝ} (hε : 0 < ε) :
     ∃ f : Code, IsCode m f ∧ ∀ a, |net f a - ∑ j ∈ J, r j * side a j| ≤ ε := by
   obtain ⟨q, hq⟩ := exists_nat_gt (max 1 (#J / ε))
@@ -185,7 +185,7 @@ private theorem sum_weight_le {d : Set Str} {x : ℝ} (hx : 0 ≤ x) (hd : weigh
 
 /-- A sequence of nonnegative functions with sums at most one has a pointwise limit along a
 subsequence. -/
-private theorem exists_subseq {μ : ℕ → ℕ → ℝ} (h0 : ∀ n j, 0 ≤ μ n j)
+theorem exists_subseq {μ : ℕ → ℕ → ℝ} (h0 : ∀ n j, 0 ≤ μ n j)
     (h1 : ∀ n (R : Finset ℕ), ∑ j ∈ R, μ n j ≤ 1) :
     ∃ (G : ℕ → ℝ) (φ : ℕ → ℕ), StrictMono φ ∧ (∀ j, Tendsto (fun n ↦ μ (φ n) j) atTop (𝓝 (G j))) ∧
       (∀ j, 0 ≤ G j) ∧ ∀ R : Finset ℕ, ∑ j ∈ R, G j ≤ 1 := by
@@ -199,7 +199,7 @@ private theorem exists_subseq {μ : ℕ → ℕ → ℝ} (h0 : ∀ n j, 0 ≤ μ
     le_of_tendsto' (tendsto_finsetSum R fun j _ ↦ hl' j) fun n ↦ h1 _ R⟩
 
 /-- A nonnegative function with bounded sums has small tails. -/
-private theorem exists_small_tail {G : ℕ → ℝ} (h1 : ∀ R : Finset ℕ, ∑ j ∈ R, G j ≤ 1)
+theorem exists_small_tail {G : ℕ → ℝ} (h1 : ∀ R : Finset ℕ, ∑ j ∈ R, G j ≤ 1)
     {δ : ℝ} (hδ : 0 < δ) : ∃ J, ∀ V, ∑ j ∈ Ico J V, G j ≤ δ := by
   have hb : BddAbove (Set.range fun n ↦ ∑ j ∈ range n, G j) := ⟨1, by
     rintro _ ⟨n, rfl⟩
@@ -248,7 +248,7 @@ theorem exists_limit {P : Set Str} (hP : weight P = ∞) {g : Str → Code}
   have hGm (j : ℕ) (hj : j < m) : G j = 0 :=
     tendsto_nhds_unique (hl j) (by simp [hμm _ j hj])
   obtain ⟨J, hJ⟩ := exists_small_tail hG1 hδ0
-  obtain ⟨f, hf, hfa⟩ := exists_code (m := m) (J := (range J).filter (m ≤ ·))
+  obtain ⟨f, hf, hfa⟩ := exists_code_near (m := m) (J := (range J).filter (m ≤ ·))
     (fun j _ ↦ hG0 j) (hG1 _) (fun j hj ↦ (mem_filter.mp hj).2) hδ0
   refine ⟨f, hf, fun W ↦ ?_⟩
   set V := max W J
@@ -260,7 +260,7 @@ theorem exists_limit {P : Set Str} (hP : weight P = ∞) {g : Str → Code}
   set n := φ N
   have hnW : W ≤ n := hNW.trans (hφ.id_le N)
   let R : Finset ℕ := range V ∪ (C n).biUnion fun s ↦ (g s).1.toFinset
-  obtain ⟨E, hE, hEa⟩ := exists_code (m := W) (J := R.filter (V ≤ ·)) (r := μ n)
+  obtain ⟨E, hE, hEa⟩ := exists_code_near (m := W) (J := R.filter (V ≤ ·)) (r := μ n)
     (fun j _ ↦ hμ0 n j) (hμ1 n _)
     (fun j hj ↦ (le_max_left W J).trans (mem_filter.mp hj).2) hδ0
   refine ⟨C n, E, hE, fun s hs ↦ ⟨(hC n s hs).1, hnW.trans (hC n s hs).2⟩, fun a d hd ↦ ?_⟩

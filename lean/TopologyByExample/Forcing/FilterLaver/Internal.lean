@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Layer007
 public import TopologyByExample.Forcing.Layer009
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Theorems.SequentialFamilies.Principle
@@ -24,7 +25,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -34,7 +35,7 @@ open TransitiveModel
 
 /-- The set of the numbers with the property `P` meets every set `v a`, where `a ∈ o`, in an
 infinite set. -/
-@[expose] def PositiveOn (o v : ZFSet.{u}) (P : ZFSet.{u} → Prop) : Prop :=
+def PositiveOn (o v : ZFSet.{u}) (P : ZFSet.{u} → Prop) : Prop :=
   ∀ a ∈ o, ∀ k ∈ ZFSet.omega, ∃ n ∈ ZFSet.omega, k ∈ n ∧ P n ∧ ZFSet.pair a n ∈ v
 
 /-- In the model `M` the family `v` of sets of natural numbers, indexed by `o`, is sequential. -/
@@ -55,23 +56,27 @@ structure IsSequentialIn (M : Set ZFSet.{u}) (o v : ZFSet.{u}) : Prop where
         k ∈ n ∧ n ∈ C ∧ ZFSet.pair i n ∈ E) → PositiveOn o v (· ∈ C)
 
 /-- In the model `M` the family `v`, indexed by `o`, has an infinite pseudo-intersection. -/
-@[expose] def IsFilledIn (M : Set ZFSet.{u}) (o v : ZFSet.{u}) : Prop :=
+def IsFilledIn (M : Set ZFSet.{u}) (o v : ZFSet.{u}) : Prop :=
   ∃ B ∈ M, (∀ k ∈ ZFSet.omega, ∃ n ∈ ZFSet.omega, k ∈ n ∧ n ∈ B) ∧
     ∀ a ∈ o, ∃ k ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, k ∈ n → n ∈ B → ZFSet.pair a n ∈ v
 
 /-- In the model `M` every sequential family of `ℵ₁` sets of natural numbers has an infinite
 pseudo-intersection. -/
-@[expose] def SequentialFamiliesFilledIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
+def SequentialFamiliesFilledIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
   ∀ v ∈ M, IsSequentialIn M (aleph1In M) v → IsFilledIn M (aleph1In M) v
 
 section Syntax
 
 open PureDelta0
 
-private def PosAt (w o v : ZFSet.{u}) (P : ZFSet.{u} → Prop) : Prop :=
+/-- For each `a ∈ o`, arbitrarily large numbers with the property `P` belong to the row `a` of `v`.
+-/
+def PosAt (w o v : ZFSet.{u}) (P : ZFSet.{u} → Prop) : Prop :=
   ∀ a ∈ o, ∀ k ∈ w, ∃ n ∈ w, k ∈ n ∧ P n ∧ ZFSet.pair a n ∈ v
 
-private def SeqAt (T : Set ZFSet.{u}) (w o v : ZFSet.{u}) : Prop :=
+/-- The rows of `v` are infinite, and the sets which meet all rows in infinite sets satisfy the
+partition, pseudo-intersection and selection conditions, with quantifiers over `T`. -/
+def SeqAt (T : Set ZFSet.{u}) (w o v : ZFSet.{u}) : Prop :=
   (PosAt w o v fun n ↦ n = n) ∧
   (∀ A ∈ T, ∀ Y ∈ T, PosAt w o v (· ∈ A) →
     PosAt w o v (fun n ↦ n ∈ A ∧ n ∈ Y) ∨ PosAt w o v fun n ↦ n ∈ A ∧ n ∉ Y) ∧
@@ -105,13 +110,13 @@ private theorem posAt_sdiff (w o v A Y : ℕ) :
   ball o (ball (w + 1) (bex (w + 2) ((mem 1 0).and
     (((mem 0 (A + 3)).and (mem 0 (Y + 3)).not).and (pair_mem 2 0 (v + 3))))))
 
-private theorem posAt_pair (w o v i A : ℕ) :
+theorem posAt_pair (w o v i A : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
       PosAt (ρ w) (ρ o) (ρ v) fun n ↦ ZFSet.pair (ρ i) n ∈ ρ A) :=
   ball o (ball (w + 1) (bex (w + 2) ((mem 1 0).and
     ((pair_mem (i + 3) 0 (A + 3)).and (pair_mem 2 0 (v + 3))))))
 
-private theorem seqAt_def (w o v : ℕ) :
+theorem seqAt_def (w o v : ℕ) :
     PureFormula (fun (T : Set ZFSet.{u}) ρ ↦ SeqAt T (ρ w) (ρ o) (ρ v)) :=
   (posAt_true w o v).toPureFormula.and
     ((PureFormula.all (.all ((posAt_mem (w + 2) (o + 2) (v + 2) 1).imp
@@ -148,7 +153,7 @@ private theorem statement_def : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ �
     Statement T (ρ 0) (ρ 1) (ρ 2) (ρ 3)) :=
   .all ((seqAt_def 4 2 0).imp (fillAt_def 4 2 0))
 
-private theorem seqAt_iff {T : Set ZFSet.{u}} {o v : ZFSet.{u}} :
+theorem seqAt_iff {T : Set ZFSet.{u}} {o v : ZFSet.{u}} :
     SeqAt T ZFSet.omega o v ↔ IsSequentialIn T o v := by
   have h : (PosAt ZFSet.omega o v fun n ↦ n = n) ↔ PositiveOn o v fun _ ↦ True := by
     simp only [PosAt, PositiveOn]

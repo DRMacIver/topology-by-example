@@ -8,7 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Iteration
 public import TopologyByExample.Forcing.HechlerQSet.Book
 import TopologyByExample.Forcing.SouslinFree.Ground
-import all TopologyByExample.Forcing.HechlerQSet.Poset
+import TopologyByExample.Forcing.HechlerQSet.Poset
 
 /-!
 # The first-order property of a growth stage

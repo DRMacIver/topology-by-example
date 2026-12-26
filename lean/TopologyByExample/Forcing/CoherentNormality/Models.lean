@@ -7,8 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.CoherentNormality.Internal
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.CoherentTree.Models
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
 import TopologyByExample.Forcing.SouslinExtension.QSet
@@ -16,6 +15,7 @@ import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.CoherentNormality.Colouring
 import TopologyByExample.Forcing.CoherentNormality.SeparationModel
+import TopologyByExample.Forcing.RandomExtension.Borel
 
 /-!
 # A model of the colouring principle and the separation principle

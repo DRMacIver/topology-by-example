@@ -60,7 +60,7 @@ theorem Words.table (h : Words V c.X (zfNat l) Y H F) (hy : Y ∈ V) (hH : Count
   let D := ZFSet.pairSep R Q.P (ZFSet.prod ZFSet.omega Y)
   have hiff {q j y} : ZFSet.pair q (ZFSet.pair j y) ∈ D ↔
       q ∈ Q.P ∧ j ∈ ZFSet.omega ∧ y ∈ Y ∧ E q j y := by
-    rw [Filling.pair_mem_pairSep, ZFSet.pair_mem_prod]
+    rw [pair_mem_pairSep, ZFSet.pair_mem_prod]
     refine ⟨?_, fun ⟨hq, hj, hy, h⟩ ↦ ⟨hq, ⟨hj, hy⟩, j, hj, y, hy, rfl, h⟩⟩
     rintro ⟨hq, ⟨hj, hy⟩, j', -, y', -, e, h⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e

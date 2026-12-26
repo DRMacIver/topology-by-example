@@ -10,8 +10,7 @@ public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.CompactnessFails.WideCond
 import TopologyByExample.Forcing.Sacks.Tree
 import TopologyByExample.Forcing.FSRandom.Cichon
-import all TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Stages which add an eventually different relation
@@ -165,7 +164,7 @@ private theorem property_iff {T : Set ZFSet.{u}} [TransitiveModel T] {R O Q B : 
   · exact fun h ↦ ⟨_, omega_mem, Q, hQ, B, hB, _, pair_mem hQ hB, rfl, rfl, h⟩
 
 /-- The sets of one colour show that a preorder is σ-centred. -/
-private theorem isSigmaCentredIn_of_colours {N : Set ZFSet.{u}} [TransitiveModel N]
+private theorem isSigmaCentredIn_of_hasColours {N : Set ZFSet.{u}} [TransitiveModel N]
     {P : ForcingPoset N} (hr : ∀ ξ ∈ P.P, ZFSet.pair ξ ξ ∈ P.le)
     (h : HasColours N P.P ZFSet.omega P.le) : IsSigmaCentredIn N P := by
   obtain ⟨c, hc, htot, hcol⟩ := h
@@ -204,7 +203,7 @@ private theorem isSigmaCentredIn_of_colours {N : Set ZFSet.{u}} [TransitiveModel
         exact ZFSet.notMem_empty _ hi
       | succ n ih =>
         intro A hA hAX g hg hgb
-        obtain ⟨η, hη, h1, h2, h3⟩ := b3_isBijection_sdiff_singleton hA hg hgb
+        obtain ⟨η, hη, h1, h2, h3⟩ := isBijection_sdiff_singleton hA hg hgb
         have hηP := hXP (hAX hη)
         have hηk := (hXk η hηP).mp (hAX hη)
         have hcase {x : ZFSet.{u}} (hx : x ∈ A) : x = η ∨ x ∈ A \ {η} := by
@@ -268,9 +267,9 @@ private theorem different_stage {B Q book : ZFSet.{u}} (hb : book ∈ M.carrier)
     · exact ⟨fun ξ hξ ↦ h ξ hξ ξ hξ, fun ξ hξ ↦ h ξ hξ _ I.zero, fun ξ η ζ h1 h2 ↦
         h ξ (I.mem_eval.mp h1).1 ζ (I.mem_eval.mp h2).2.1⟩
   · rcases hc K hK with ⟨-, h⟩ | ⟨-, h⟩
-    · exact isSigmaCentredIn_of_colours h.refl h.colour
+    · exact isSigmaCentredIn_of_hasColours h.refl h.colour
     · have hW : I.W ∈ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem I.W_mem
-      refine isSigmaCentredIn_of_colours (fun ξ hξ ↦ h ξ hξ ξ hξ)
+      refine isSigmaCentredIn_of_hasColours (fun ξ hξ ↦ h ξ hξ ξ hξ)
         ⟨ZFSet.prod I.W ZFSet.omega, prod_mem hW omega_mem, fun ξ hξ ↦ ⟨∅, ZFSet.omega_zero,
           ZFSet.pair_mem_prod.mpr ⟨hξ, ZFSet.omega_zero⟩⟩, fun k hk ξ hξ η hη _ _ ↦
             ⟨ξ, hξ, ZFSet.pair_mem_prod.mpr ⟨hξ, hk⟩, h ξ hξ ξ hξ, h ξ hξ η hη⟩⟩

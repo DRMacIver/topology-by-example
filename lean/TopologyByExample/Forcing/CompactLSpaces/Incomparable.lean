@@ -77,13 +77,6 @@ private theorem countable_biUnion {Z : ZFSet.{u}} (hZ : Z ∈ V) {P : ZFSet.{u} 
     (isCountableIn_of_isFiniteIn ha haf) hP fun x hx ↦ h x ((haA x).mp hx), fun z hz ⟨x, hx, hxz⟩ ↦
       ZFSet.mem_sep.mpr ⟨hz, x, (haA x).mpr hx, hxz⟩⟩
 
-private theorem pair_mem_pairSep {φ : ZFSet.{u} → ZFSet.{u} → Prop} {A B : ZFSet.{u}} :
-    ZFSet.pair a b ∈ ZFSet.pairSep φ A B ↔ a ∈ A ∧ b ∈ B ∧ φ a b := by
-  refine ZFSet.mem_pairSep.trans ⟨?_, fun ⟨ha, hb, h⟩ ↦ ⟨a, ha, b, hb, rfl, h⟩⟩
-  rintro ⟨_, ha, _, hb, he, h⟩
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  exact ⟨ha, hb, h⟩
-
 namespace IsThinTree
 
 /-- No element of `a` is comparable with `s`. -/

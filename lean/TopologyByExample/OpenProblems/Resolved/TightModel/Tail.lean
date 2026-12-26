@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Across
 import all TopologyByExample.OpenProblems.Resolved.TreeIncidence.Split
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 
 /-!
 # A partition principle for sequence tails

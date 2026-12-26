@@ -16,7 +16,7 @@ import TopologyByExample.Forcing.ProperTreeAxiom.FreeFilter
 import TopologyByExample.Forcing.ProperTreeAxiom.NamedKeeping
 import TopologyByExample.Forcing.ProperTreeAxiom.PointSequence
 import TopologyByExample.Forcing.ProperTreeAxiom.Pseudointersection
-import all TopologyByExample.Forcing.ProperTreeAxiom.FreeSequences
+import TopologyByExample.Forcing.ProperTreeAxiom.FreeSequences
 
 /-!
 # Families of ultrafilters under the proper forcing axiom for a Souslin tree

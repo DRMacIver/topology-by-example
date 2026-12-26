@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.SymmetricSystems.Operations
 public import TopologyByExample.Forcing.SymmetricSystems.Decide
 public import TopologyByExample.Forcing.SymmetricSystems.FarLevels
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.ConvergenceModels.LastStep
 import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.SouslinExtension.Cardinals

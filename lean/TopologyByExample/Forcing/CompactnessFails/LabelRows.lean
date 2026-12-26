@@ -18,11 +18,10 @@ import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.CompactnessFails.LabelModel
 import TopologyByExample.Forcing.LongMixedTower.HechlerRow
 import TopologyByExample.Forcing.LongMixedTower.WideMartin
-import all TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.Universe.Realised
-import all TopologyByExample.Forcing.LongMixedTower.WideMartin
+import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # A large tower family with small bounding number and large invariants of category

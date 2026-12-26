@@ -95,8 +95,8 @@ theorem supplies (L : Layout M) (hα : α ∈ M.carrier) :
     exact ⟨_, ha, (h i hi _).mpr hc⟩
   refine ⟨_, pairSep_mem hd L.mem hy, fun i hi ↦ ?_⟩
   obtain ⟨a, ha, hr⟩ := hv _ hi
-  exact ⟨⟨a, Filling.pair_mem_pairSep.mpr ⟨hi, ha, hr⟩⟩,
-    fun b hb ↦ (h i hi b).mp (Filling.pair_mem_pairSep.mp hb).2.2⟩
+  exact ⟨⟨a, pair_mem_pairSep.mpr ⟨hi, ha, hr⟩⟩,
+    fun b hb ↦ (h i hi b).mp (pair_mem_pairSep.mp hb).2.2⟩
 
 /-- A model containing the table has a name for the desired bound at each of its cuts. -/
 theorem Supplies.view {L : Layout M} (h : Supplies L α F) {hi : i ∈ L.δ}

@@ -29,23 +29,13 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-
-/-- The graph of a recursion is a function. -/
-theorem csIter_isFunction_wfRecGraph (G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u})
-    (a : ZFSet.{u}) : IsFunction (wfRecGraph G a) := by
-  refine ⟨fun z hz => let ⟨x, _, hEq⟩ := mem_wfRecGraph.mp hz; ⟨x, wfRec G x, hEq⟩,
-    fun x y₁ y₂ h1 h2 => ?_⟩
-  obtain ⟨x₁, _, hE1⟩ := mem_wfRecGraph.mp h1; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hE1
-  obtain ⟨x₂, _, hE2⟩ := mem_wfRecGraph.mp h2; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hE2
-  rfl
-
 variable {M : CTM.{u}} (spec : CSIterSpec M (aleph2In M.carrier))
   (hcc : HasAleph2CC M.carrier (csIterPoset M spec (ZFSet.mem_insert _ _)))
 include hcc
 
 /-- Under `GCH`, if stage `P_γ` of the iteration has size `≤ ℵ₂`, then `laverNiceB M P_γ le_γ`
 has size `≤ ℵ₂`. -/
-private theorem hasInjectionIn_niceB_aleph2 (hGCH : GCHIn M.carrier)
+theorem hasInjectionIn_niceB_aleph2 (hGCH : GCHIn M.carrier)
     {γ : ZFSet.{u}} (hγ2 : γ ∈ aleph2In M.carrier)
     (hPγ2 : HasInjectionIn M.carrier (csIterP M spec γ) (aleph2In M.carrier)) :
     HasInjectionIn M.carrier
@@ -237,7 +227,7 @@ theorem csIter_size_le_aleph2 (hGCH : GCHIn M.carrier)
             exact ⟨ZFSet.pair _ _, mem_ran.mpr ⟨γ, hγpr⟩, hγpr,
               _, csIterP_mem spec (hTrans hαM hγα),
               _, csIterLe_mem spec (hTrans hαM hγα), rfl, hB⟩⟩
-    have hrαFn : IsFunction rα := csIter_isFunction_wfRecGraph (csIterStep M spec) α
+    have hrαFn : IsFunction rα := isFunction_wfRecGraph (csIterStep M spec) α
     have hBMapFunc : ZFSet.IsFunc α (powersetIn M.carrier Uα) BMap := by
       refine ⟨ZFSet.sep_subset, fun γ hγα => ?_⟩
       have hγPair : ZFSet.pair γ (ZFSet.pair (csIterP M spec γ)

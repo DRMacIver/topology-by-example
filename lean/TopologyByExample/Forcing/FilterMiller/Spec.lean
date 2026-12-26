@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.FilterMiller.Poset
 public import TopologyByExample.Forcing.Miller.Stage
 public import TopologyByExample.Forcing.Miller.ChainCondition
-import all TopologyByExample.Forcing.Examples.LaverModel
+import TopologyByExample.Forcing.Examples.LaverModel
 
 /-!
 # The iteration of the forcing with big families

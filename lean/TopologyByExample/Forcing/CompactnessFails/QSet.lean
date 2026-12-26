@@ -7,8 +7,9 @@ module
 
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.CompactnessFails.Ground
-import all TopologyByExample.Forcing.QSetIteration.Model
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.QSetIteration.Model
+import TopologyByExample.Forcing.Universe.Partition
+import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
 # Large tower families with an uncountable `Q`-set and `non(ℳ) = ℵ₁`

@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import all TopologyByExample.Forcing.RandomExtension.Bounding
-import all TopologyByExample.Forcing.SouslinExtension.Cardinals
+import TopologyByExample.Forcing.RandomExtension.Bounding
 
 /-!
 # Borel's conjecture after forcing with a Souslin tree

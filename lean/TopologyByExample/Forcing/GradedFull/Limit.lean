@@ -9,8 +9,8 @@ public import TopologyByExample.Forcing.GradedFull.Projection
 public import TopologyByExample.Forcing.PPoint.LimitGeneric
 public import TopologyByExample.Forcing.RandomGuess.Stages
 import TopologyByExample.Forcing.RandomGuess.Thread
-import all TopologyByExample.Forcing.Iteration.CountableSupport
-import all TopologyByExample.Forcing.LaverHitting.Successor
+import TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.LaverHitting.Successor
 
 /-!
 # Guarded conditions at limits of countable support iterations

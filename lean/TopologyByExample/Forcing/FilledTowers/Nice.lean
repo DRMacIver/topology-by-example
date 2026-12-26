@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.QSetIteration.Apply
 public import TopologyByExample.Forcing.FilledTowers.Book
 public import TopologyByExample.Forcing.FilledTowers.Coding
 public import TopologyByExample.Forcing.FilledTowers.Order
-import all TopologyByExample.Forcing.QSetIteration.Bookkeeping
+import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.FilledTowers.Exists
 

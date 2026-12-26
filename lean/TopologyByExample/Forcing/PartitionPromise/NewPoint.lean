@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.PartitionPromise.Iterand
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.PartitionForcing.NewPoint
-import all TopologyByExample.Forcing.PartitionForcing.NewPoint
 
 /-!
 # The generic point of the forcing with promises

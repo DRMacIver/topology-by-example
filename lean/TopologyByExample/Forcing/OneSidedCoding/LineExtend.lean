@@ -34,8 +34,8 @@ namespace TopologyByExample.Forcing.OneSidedLines
 
 open TransitiveModel PartitionTight PartitionQSet Encodable PPointLimit PartitionForcing
   ProperIteration
-open BoundedQSet (Has Free IsCode IsTower Open Corner Ev ev_iff not_free definable_free
-  empty_mem_two one_mem_two Free.mono Has.mono)
+open BoundedQSet (Has Free IsCode IsTower Open Corner Ev ev_iff not_free definable_free Free.mono
+  Has.mono)
 open OneSidedCoding (Setting Cnd codeLe codePoset codePoset_le codeP_subset fr_iff mem_codeP
   pair_mem_codeLe)
 
@@ -54,7 +54,7 @@ theorem exists_full (hr : r ∈ Cnd V B A e Y) (F : List ℕ) :
   obtain ⟨m, hm⟩ := setOf_subset F
   obtain ⟨q, hq, hqr, -, h⟩ := S.exists_fill hr (empty_mem V) (empty_mem V) m
   refine ⟨q, hq, hqr, fun k hk hf ↦ ?_⟩
-  exact hf ∅ empty_mem_two ((h _ (hm (zfNat_mem_natSet.mpr hk)) (ZFSet.notMem_empty _)
+  exact hf ∅ empty_mem_zfNat_two ((h _ (hm (zfNat_mem_natSet.mpr hk)) (ZFSet.notMem_empty _)
     (hf.mono hqr)).2 (ZFSet.notMem_empty _))
 
 /-- Extending a condition without values on `F`, so that an open property holds for all extensions

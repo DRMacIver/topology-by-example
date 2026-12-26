@@ -1312,7 +1312,7 @@ theorem formLayer_sUnion_eq (n : ℕ) :
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
     obtain ⟨j, rfl⟩ := mem_omega_iff.mp
       (isOrdinal_omega.isTransitive.mem_trans hk' (zfNat_mem_omega (n + 1)))
-    have hjn : j ≤ n := Nat.lt_succ_iff.mp ((zfNat_mem_zfNat_iff j (n + 1)).mp hk')
+    have hjn : j ≤ n := Nat.lt_succ_iff.mp (zfNat_mem_iff.mp hk')
     exact formLayer_mono hjn hz
   · intro hz
     exact ⟨formLayer.{u} n, mem_ran.mpr

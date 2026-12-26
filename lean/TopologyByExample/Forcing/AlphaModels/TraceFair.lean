@@ -10,8 +10,6 @@ public import TopologyByExample.Forcing.HechlerSouslin.Traces
 public import TopologyByExample.Forcing.AlphaModels.StemFair
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
-import all TopologyByExample.Forcing.HechlerSouslin.Traces
-import all TopologyByExample.Forcing.AlphaModels.FairNames
 
 /-!
 # Two kinds of orders which keep fair sequences

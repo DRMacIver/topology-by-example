@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Bridge.MillerPrinciples
 public import TopologyByExample.Forcing.Examples.DominatingNumberBase
-import all TopologyByExample.Forcing.Examples.DominatingNumberBase
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer028
 
@@ -63,7 +62,7 @@ private theorem next_points {B : ZFSet.{u}} (hB : B ∈ M)
   exact he b hb n ha _ (apply_mem_codomain hfn ha)
     (pair_apply_mem (isFunction_of_isFunc hfn) ((dom_eq_of_isFunc hfn).symm ▸ ha))
 
-private theorem alternating {g : ZFSet.{u}} (hg : g ∈ omegaFunsIn M) :
+theorem alternating {g : ZFSet.{u}} (hg : g ∈ omegaFunsIn M) :
     ∃ S ∈ powersetIn M ZFSet.omega, ∀ i j : ℕ, rndIterNat g i ≤ j →
       j < rndIterNat g (i + 1) → (zfNat.{u} j ∈ S ↔ i % 2 = 0) := by
   obtain ⟨hm, hf⟩ := mem_omegaFunsIn.mp hg

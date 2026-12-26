@@ -165,7 +165,7 @@ theorem IsGenExt.uniformAt_of_supports (hX : IsGenExt N N' P R H) (hs : HasSuppo
     have hαN := trans hO hα
     have hm {γ ρ : ZFSet.{u}} : ZFSet.pair γ ρ ∈ ZFSet.pairSep (fun γ ρ ↦ α ∈ γ ∧
         ZFSet.pair γ ρ ∈ g) T B ↔ γ ∈ T ∧ ρ ∈ B ∧ α ∈ γ ∧ ZFSet.pair γ ρ ∈ g :=
-      Filling.pair_mem_pairSep
+      pair_mem_pairSep
     obtain ⟨δ, -, ρ, hρ, h1, F, hF, hw⟩ := hc B hB hBi K hK hKc U hU
       (ZFSet.pairSep (fun γ ρ ↦ α ∈ γ ∧ ZFSet.pair γ ρ ∈ g) T B)
       (pairSep_mem (by tvdef) hTN hBN) (fun γ _ ρ _ ρ' _ h1 h2 ↦

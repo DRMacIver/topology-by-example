@@ -33,7 +33,7 @@ def inclusion (A : ZFSet.{u}) := ZFSet.pairSep (fun x y ↦ x ⊆ y) A A
 
 /-- Membership in the inclusion relation. -/
 theorem mem_inclusion : ZFSet.pair p q ∈ inclusion X ↔ p ∈ X ∧ q ∈ X ∧ p ⊆ q :=
-  Filling.pair_mem_pairSep
+  pair_mem_pairSep
 
 /-- Inclusion is an internal relation. -/
 theorem inclusion_mem (hx : X ∈ V) : inclusion X ∈ V :=
@@ -129,6 +129,5 @@ theorem exists_cone (hr : R ∈ (order L).P) :
     ∃ α ∈ Ω, ∃ k ∈ ZFSet.omega, (order L).Le (cone Ω π α k) R := by
   obtain ⟨-, -, α, ha, ⟨k, hk, h⟩, -⟩ := (mem_order L).mp hr
   exact ⟨_, ha, _, hk, (le_order L).mpr ⟨mem_cones L ha hk, hr, cone_sub L hr h⟩⟩
-
 
 end TopologyByExample.Forcing.CaptureBranch

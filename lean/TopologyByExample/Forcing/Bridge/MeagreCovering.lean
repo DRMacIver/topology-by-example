@@ -36,10 +36,10 @@ private abbrev Z := ZFSet.{0}
 
 local instance : PolishSpace C := {}
 
-private theorem small_trees_iff {A : Set C} {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) :
-    (∃ F : Z, F.card ≤ κ ∧ (∀ T ∈ F, IsNowhereDenseTree T) ∧
+public theorem small_trees_iff {A : Set (ℕ → Bool)} {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) :
+    (∃ F : ZFSet.{0}, F.card ≤ κ ∧ (∀ T ∈ F, IsNowhereDenseTree T) ∧
       ∀ x ∈ A, ∃ T ∈ F, InTreeBody (cantor.enc x) T) ↔
-    ∃ G : Set (Set C), #G ≤ κ ∧ (∀ B ∈ G, IsMeagre B) ∧ A ⊆ ⋃₀ G := by
+    ∃ G : Set (Set (ℕ → Bool)), #G ≤ κ ∧ (∀ B ∈ G, IsMeagre B) ∧ A ⊆ ⋃₀ G := by
   constructor
   · rintro ⟨F, hf, ht, hcov⟩
     refine ⟨body '' (F : Set Z), (card_image_zfSet_le body F).trans hf, ?_, ?_⟩
@@ -71,7 +71,7 @@ private theorem small_trees_iff {A : Set C} {κ : Cardinal.{0}} (hκ : ℵ₀ �
   exact ⟨_, ZFSet.mem_range.mpr ⟨⟨U, mem_iUnion.mpr ⟨⟨B, hB⟩, hU⟩⟩, rfl⟩,
     subset_body_tree U hu⟩
 
-private theorem noIsolated : ¬HasIsolatedPoint C :=
+public theorem noIsolated : ¬HasIsolatedPoint (ℕ → Bool) :=
   PolishSpaces.piNat_not_hasIsolatedPoint
 
 /-- The internal covering assertion has its usual meaning on Baire space. -/

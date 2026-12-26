@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.PartitionForcing.Spec
 public import TopologyByExample.Forcing.PartitionForcing.NewPoint
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Width
-import all TopologyByExample.Forcing.PartitionForcing.Iterate
+import TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive

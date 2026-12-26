@@ -11,12 +11,12 @@ import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.Sacks.Tree
-import all TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerIteration.Ground
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.HechlerIteration.Reals
+import TopologyByExample.Forcing.Examples.CichonInternal
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerIteration.Ground
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.HechlerIteration.Reals
 
 /-!
 # The reals added by the poset of the empty relation
@@ -38,6 +38,7 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel Forcing.Book Forcing.Hechler
+open TopologyByExample.Forcing (fsIter_stage_generic_filter isOrdinal_omega)
 
 section Stems
 
@@ -83,7 +84,7 @@ private theorem exists_forbidden {f : ZFSet.{u}} (hf : f ∈ funsIn N FS.{u} ZFS
       ZFSet.pair v k ∈ ZFSet.pairSep
         (fun v k ↦ ∃ m ∈ ZFSet.omega.{u}, ZFSet.pair v m ∈ f ∧ k ∈ m) FS ZFSet.omega ↔
           k ∈ apply f v := by
-    refine Filling.pair_mem_pairSep.trans ⟨fun ⟨_, _, m, _, h, hkm⟩ ↦ ?_, fun h ↦ ⟨hv, hk, _,
+    refine pair_mem_pairSep.trans ⟨fun ⟨_, _, m, _, h, hkm⟩ ↦ ?_, fun h ↦ ⟨hv, hk, _,
       apply_mem_codomain hff hv,
       pair_apply_mem (isFunction_of_isFunc hff) ((dom_eq_of_isFunc hff).symm ▸ hv), h⟩⟩
     rwa [apply_eq_of_mem (isFunction_of_isFunc hff) h]
@@ -198,7 +199,7 @@ private theorem exists_reals_copy (hfam : fam ∈ M.carrier) {β E : ZFSet.{u}}
       EventuallyLe f h) ∧
     ∃ c ∈ cantorRealsIn (M.extend _ hG).carrier, ∀ T ∈ (M.extend _ hK).carrier,
       IsNowhereDenseTree T → ¬ InTreeBody c T := by
-  obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ := b3_fsIter_stage_generic_filter M hb hbf hβ hgood hG
+  obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ := fsIter_stage_generic_filter M hb hbf hβ hgood hG
   obtain ⟨e, he, hc⟩ := hcopy _ hK
   rw [eval_bad] at hc
   have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem

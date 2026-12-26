@@ -64,7 +64,7 @@ open TransitiveModel ProperIteration ProperPreservation PartitionForcing RowHitt
 
 /-- Alternate the iterands `A M` with the poset destroying Souslin trees. The invariants of the
 last models over models of CH give a model with the corresponding profile. -/
-private theorem exists_noTree {s b d c n B P : Bool}
+theorem exists_noTree {s b d c n B P : Bool}
     (A : ∀ M : CTM.{u}, CSIterSpec M (aleph2In M.carrier))
     (hA : ∀ M, Supplies (A M) fun N Q ↦ IsPicIn N.carrier Q) (hAr : ∀ M, Supplies (A M) AddsReal)
     (h : ∀ M : CTM.{u}, CHIn M.carrier → AllPic (souslinFree (A M)) → ∀ (G : Set ZFSet.{u})

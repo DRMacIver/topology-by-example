@@ -77,7 +77,7 @@ theorem common_branch (hf : f ∈ V) (ht : ∀ i ∈ ZFSet.omega.{u}, IsSacksTre
         (restrict_mem_finSeqs ((ht _ hi).subset_finSeqs hsi) hl hm) ZFSet.sep_subset
     by_cases h0 : R (snoc s ∅)
     · exact ⟨_, empty_mem_zfNat_two, (h _).mpr h0⟩
-    refine ⟨_, one_mem_zfNat_two, (h _).mpr ?_⟩
+    refine ⟨_, zfNat_one_mem_two, (h _).mpr ?_⟩
     unfold R at h0
     push Not at h0
     obtain ⟨i, hi, h0⟩ := h0

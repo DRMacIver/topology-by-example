@@ -11,8 +11,8 @@ import TopologyByExample.Forcing.PartitionTight.Reorder
 import TopologyByExample.Forcing.PartitionTight.TotallyProper
 import TopologyByExample.Forcing.PPoint.LimitPairs
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.PartitionTight.Forced
-import all TopologyByExample.Forcing.PartitionTight.Fusion
+import TopologyByExample.Forcing.PartitionTight.Forced
+import TopologyByExample.Forcing.PartitionTight.Fusion
 import TopologyByExample.Forcing.Examples.OCADefs
 
 /-!

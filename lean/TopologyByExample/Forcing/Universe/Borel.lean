@@ -13,7 +13,7 @@ import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer011
 import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.Proper.Laver
-import all TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.Examples.RandomModel
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Order.Interval.Finset.Nat
@@ -55,18 +55,18 @@ open TransitiveModel
 /-! ### Functions on the natural numbers -/
 
 /-- The graph of a function on the natural numbers. -/
-private noncomputable def code (a : ℕ → ℕ) : ZFSet.{u} :=
+@[expose] noncomputable def code (a : ℕ → ℕ) : ZFSet.{u} :=
   funGraph ZFSet.omega (fun n ↦ zfNat (a (Function.invFun zfNat n.val)))
 
-private theorem isFunc_code (a : ℕ → ℕ) : ZFSet.IsFunc ZFSet.omega ZFSet.omega (code.{u} a) :=
+theorem isFunc_code (a : ℕ → ℕ) : ZFSet.IsFunc ZFSet.omega ZFSet.omega (code.{u} a) :=
   isFunc_funGraph (fun _ ↦ zfNat_mem_omega _)
 
-private theorem apply_code (a : ℕ → ℕ) (n : ℕ) : apply (code.{u} a) (zfNat n) = zfNat (a n) := by
+theorem apply_code (a : ℕ → ℕ) (n : ℕ) : apply (code.{u} a) (zfNat n) = zfNat (a n) := by
   unfold code
   rw [apply_funGraph _ (zfNat_mem_omega n)]
   exact congrArg (fun i ↦ zfNat (a i)) (Function.leftInverse_invFun zfNat_injective n)
 
-private theorem pair_code {a : ℕ → ℕ} {i n : ℕ} :
+theorem pair_code {a : ℕ → ℕ} {i n : ℕ} :
     ZFSet.pair (zfNat.{u} i) (zfNat n) ∈ code a ↔ a i = n := by
   have hf := isFunc_code.{u} a
   rw [← zfNat_injective.{u}.eq_iff, ← apply_code]
@@ -74,7 +74,7 @@ private theorem pair_code {a : ℕ → ℕ} {i n : ℕ} :
   rw [← he]
   exact pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ zfNat_mem_omega i)
 
-private theorem code_injective : Function.Injective code.{u} := fun a b h ↦ by
+theorem code_injective : Function.Injective code.{u} := fun a b h ↦ by
   funext n
   apply zfNat_injective.{u}
   rw [← apply_code, ← apply_code, h]
@@ -90,17 +90,17 @@ private theorem exists_code {f : ZFSet.{u}} (hf : ZFSet.IsFunc ZFSet.omega ZFSet
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-private theorem code_mem_iff {a : ℕ → ℕ} : code a ∈ omegaFunsIn M ↔ code a ∈ M :=
+theorem code_mem_iff {a : ℕ → ℕ} : code a ∈ omegaFunsIn M ↔ code a ∈ M :=
   mem_omegaFunsIn.trans (and_iff_left (isFunc_code a))
 
-private theorem exists_code_in {f : ZFSet.{u}} (hf : f ∈ omegaFunsIn M) :
+theorem exists_code_in {f : ZFSet.{u}} (hf : f ∈ omegaFunsIn M) :
     ∃ a : ℕ → ℕ, f = code a ∧ code.{u} a ∈ M := by
   obtain ⟨h, h'⟩ := mem_omegaFunsIn.mp hf
   obtain ⟨a, rfl⟩ := exists_code h'
   exact ⟨a, rfl, h⟩
 
 /-- A definable total relation on the natural numbers contains a function of the model. -/
-private theorem choose_fun {P : ZFSet.{u} → ZFSet.{u} → Prop} (hP : Definable2 M P)
+theorem choose_fun {P : ZFSet.{u} → ZFSet.{u} → Prop} (hP : Definable2 M P)
     (h : ∀ i : ℕ, ∃ n : ℕ, P (zfNat i) (zfNat n)) :
     ∃ a : ℕ → ℕ, code.{u} a ∈ M ∧ ∀ i, P (zfNat i) (zfNat (a i)) := by
   obtain ⟨F, hF, hf, hs⟩ := exists_selector_of_definable (omega_mem (M := M)) omega_mem hP
@@ -109,7 +109,7 @@ private theorem choose_fun {P : ZFSet.{u} → ZFSet.{u} → Prop} (hP : Definabl
   exact ⟨a, hF, fun i ↦ apply_code a i ▸ hs _ (zfNat_mem_omega i)⟩
 
 /-- An injection of a set into `ω`, as a function with values in `ℕ`. -/
-private theorem exists_index {A e : ZFSet.{u}} (he : IsInjection A ZFSet.omega e) :
+theorem exists_index {A e : ZFSet.{u}} (he : IsInjection A ZFSet.omega e) :
     ∃ r : ZFSet.{u} → ℕ, (∀ x ∈ A, ∀ n : ℕ, ZFSet.pair x (zfNat n) ∈ e ↔ r x = n) ∧
       ∀ x ∈ A, ∀ y ∈ A, r x = r y → x = y := by
   have h (x) (hx : x ∈ A) : ∃ n : ℕ, ZFSet.pair x (zfNat n) ∈ e := by
@@ -209,15 +209,15 @@ private theorem exists_bound_of_countable {D : ZFSet.{u}} (hD : D ∈ M) (hc : I
 /-! ### Predictions at a slower function -/
 
 /-- The nested families of `BorelIn`: the value at one coordinate determines the earlier ones. -/
-private def Nested (X : ZFSet.{u}) : Prop :=
+@[expose] def Nested (X : ZFSet.{u}) : Prop :=
   ∀ x ∈ X, ∀ y ∈ X, ∀ i ∈ ZFSet.omega, ∀ j ∈ ZFSet.omega, i ⊆ j →
     apply x j = apply y j → apply x i = apply y i
 
 /-- Every member of `X` agrees infinitely often with `g` along `f`. -/
-private def Predicts (X : ZFSet.{u}) (f g : ℕ → ℕ) : Prop :=
+@[expose] def Predicts (X : ZFSet.{u}) (f g : ℕ → ℕ) : Prop :=
   ∀ a : ℕ → ℕ, code a ∈ X → ∀ N, ∃ n, N ≤ n ∧ a (f n) = g n
 
-private theorem predict_at_slower {X : ZFSet.{u}} (hX : X ∈ M) (hs : X ⊆ omegaFunsIn M)
+theorem predict_at_slower {X : ZFSet.{u}} (hX : X ∈ M) (hs : X ⊆ omegaFunsIn M)
     (hn : Nested X) {f f' g : ℕ → ℕ} (hf : code.{u} f ∈ M) (hf' : code.{u} f' ∈ M)
     (hg : code.{u} g ∈ M) :
     ∃ g' : ℕ → ℕ, code.{u} g' ∈ M ∧ ∀ a, code.{u} a ∈ X → ∀ n, f n ≤ f' n →
@@ -266,18 +266,18 @@ section Stall
 variable {E : (ℕ → ℕ) → ℕ → ℕ}
 
 /-- The initial segments of `a` of length at most `k` have numbers at most `i`. -/
-private def Adm (E : (ℕ → ℕ) → ℕ → ℕ) (a : ℕ → ℕ) (i k : ℕ) : Prop := ∀ l ≤ k, E a l ≤ i
+@[expose] def Adm (E : (ℕ → ℕ) → ℕ → ℕ) (a : ℕ → ℕ) (i k : ℕ) : Prop := ∀ l ≤ k, E a l ≤ i
 
 /-- The slowly growing code of `a` is `x`. -/
-private def IsStall (E : (ℕ → ℕ) → ℕ → ℕ) (a x : ℕ → ℕ) : Prop :=
+@[expose] def IsStall (E : (ℕ → ℕ) → ℕ → ℕ) (a x : ℕ → ℕ) : Prop :=
   ∀ i, (∃ k, Adm E a i k ∧ (∀ l, Adm E a i l → l ≤ k) ∧ x i = E a k) ∨
     ((∀ k, ¬ Adm E a i k) ∧ x i = 0)
 
 /-- The numbers of initial segments determine the segments. -/
-private def Numbers (E : (ℕ → ℕ) → ℕ → ℕ) : Prop :=
+@[expose] def Numbers (E : (ℕ → ℕ) → ℕ → ℕ) : Prop :=
   ∀ a b k l, E a k = E b l ↔ k = l ∧ ∀ j < k, a j = b j
 
-private theorem Numbers.adm_le (hE : Numbers E) {a : ℕ → ℕ} {i k : ℕ} (h : Adm E a i k) :
+theorem Numbers.adm_le (hE : Numbers E) {a : ℕ → ℕ} {i k : ℕ} (h : Adm E a i k) :
     k ≤ i := by
   have := Finset.card_le_card_of_injOn (s := Finset.range (k + 1)) (t := Finset.range (i + 1))
     (E a) (fun l hl ↦ by
@@ -302,7 +302,7 @@ private theorem IsStall.le {a x : ℕ → ℕ} (hx : IsStall E a x) (i : ℕ) : 
   · exact he ▸ hk k le_rfl
   · exact he ▸ i.zero_le
 
-private theorem Numbers.eq_of_le (hE : Numbers E) {a b : ℕ → ℕ} {k l : ℕ}
+theorem Numbers.eq_of_le (hE : Numbers E) {a b : ℕ → ℕ} {k l : ℕ}
     (h : ∀ j < k, a j = b j) (hl : l ≤ k) :
     E a l = E b l :=
   (hE _ _ _ _).mpr ⟨rfl, fun j hj ↦ h j (hj.trans_le hl)⟩
@@ -403,9 +403,9 @@ end Stall
 /-! ### The codes belong to the model -/
 
 /-- The initial segment of `a` of length `k`. -/
-private noncomputable def seg (a : ℕ → ℕ) (k : ℕ) : ZFSet.{u} := restrict (code a) (zfNat k)
+@[expose] noncomputable def seg (a : ℕ → ℕ) (k : ℕ) : ZFSet.{u} := restrict (code a) (zfNat k)
 
-private theorem pair_mem_seg {a : ℕ → ℕ} {k j n : ℕ} :
+theorem pair_mem_seg {a : ℕ → ℕ} {k j n : ℕ} :
     ZFSet.pair (zfNat.{u} j) (zfNat n) ∈ seg a k ↔ a j = n ∧ j < k := by
   rw [seg, pair_mem_restrict, pair_code, zfNat_mem_iff]
 
@@ -421,7 +421,7 @@ private theorem isFunc_seg (a : ℕ → ℕ) (k : ℕ) :
   · obtain ⟨b, hb, hu⟩ := hf.2 j (isOrdinal_omega.isTransitive _ (zfNat_mem_omega k) hj)
     exact ⟨b, mem_restrict.mpr ⟨hb, j, hj, b, rfl⟩, fun c hc ↦ hu c (seg_subset_code hc)⟩
 
-private theorem seg_mem (a : ℕ → ℕ) (k : ℕ) : seg.{u} a k ∈ finSeqs ZFSet.omega :=
+theorem seg_mem (a : ℕ → ℕ) (k : ℕ) : seg.{u} a k ∈ finSeqs ZFSet.omega :=
   mem_finSeqs.mpr ⟨_, zfNat_mem_omega k, isFunc_seg a k⟩
 
 private theorem subset_seg {a : ℕ → ℕ} {k l : ℕ} (h : seg.{u} a k ⊆ seg a l) : k ≤ l := by
@@ -645,7 +645,7 @@ private theorem not_borelIn_of_predicts {X : ZFSet.{u}} (hX : X ∈ M) (hs : X �
   exact ⟨n, hn', h.imp (hgs a hx n ((hs' n).2 _ rfl)) (hhs a hx n ((hs' n).2 _ rfl))⟩
 
 /-- An uncountable family of functions gives an uncountable nested family of codes. -/
-private theorem exists_nested_family {F : ZFSet.{u}} (hF : F ∈ M) (hs : F ⊆ omegaFunsIn M)
+theorem exists_nested_family {F : ZFSet.{u}} (hF : F ∈ M) (hs : F ⊆ omegaFunsIn M)
     (hc : HasInjectionIn M F (aleph1In M)) (hu : ¬ IsCountableIn M F) :
     ∃ E : (ℕ → ℕ) → ℕ → ℕ, Numbers E ∧ ∃ C ∈ M, ZFSet.IsFunc F (omegaFunsIn M) C ∧
       (∀ a x : ℕ → ℕ, ZFSet.pair (code a) (code x) ∈ C → IsStall E a x) ∧
@@ -682,13 +682,13 @@ private theorem exists_nested_family {F : ZFSet.{u}} (hF : F ∈ M) (hs : F ⊆ 
 /-! ### Small bounding number -/
 
 /-- Eventual domination of functions on the natural numbers. -/
-private def Dominated (a b : ℕ → ℕ) : Prop := ∃ N, ∀ n, N ≤ n → a n ≤ b n
+@[expose] def Dominated (a b : ℕ → ℕ) : Prop := ∃ N, ∀ n, N ≤ n → a n ≤ b n
 
 private theorem Dominated.trans {a b c : ℕ → ℕ} : Dominated a b → Dominated b c → Dominated a c :=
   fun ⟨m, hm⟩ ⟨n, hn⟩ ↦ ⟨max m n, fun k hk ↦
     (hm k ((le_max_left _ _).trans hk)).trans (hn k ((le_max_right _ _).trans hk))⟩
 
-private theorem eventuallyLe_code {a b : ℕ → ℕ} :
+theorem eventuallyLe_code {a b : ℕ → ℕ} :
     EventuallyLe (code.{u} a) (code b) ↔ Dominated a b := by
   simp only [EventuallyLe, forall_mem_omega, exists_mem_omega, apply_code, zfNat_subset_iff,
     Dominated]
@@ -1024,7 +1024,7 @@ private theorem exists_predicts_of_covering (hcov : ¬ MeagreCoveringEqAleph1In 
 
 /-- If every family of `ℵ₁` functions is predicted along every function, then Borel's conjecture
 fails, since there are uncountable families of `ℵ₁` codes. -/
-private theorem not_borelIn_of_exists_predicts
+theorem not_borelIn_of_exists_predicts
     (hp : ∀ X ∈ M, X ⊆ omegaFunsIn M → HasInjectionIn M X (aleph1In M) →
       ∀ f : ℕ → ℕ, code.{u} f ∈ M → ∃ g : ℕ → ℕ, code.{u} g ∈ M ∧ Predicts X f g) :
     ¬ BorelIn M := by

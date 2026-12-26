@@ -7,15 +7,13 @@ module
 
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.ColumnModels.RandomContinuumRows
-import all TopologyByExample.Forcing.ColumnModels.RandomContinuumRows
-import all TopologyByExample.Forcing.JointProfiles.RandomCohen
-import all TopologyByExample.Forcing.Universe.Realised
-import all TopologyByExample.Forcing.SouslinExtension.Models
-import all TopologyByExample.Forcing.RandomExtension.Model
-import all TopologyByExample.Forcing.RandomSouslin.Models
-import all TopologyByExample.Forcing.RandomSouslin.Bounding.Models
+import TopologyByExample.Forcing.JointProfiles.RandomCohen
+import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.SouslinExtension.Models
+import TopologyByExample.Forcing.RandomExtension.Model
+import TopologyByExample.Forcing.RandomSouslin.Models
+import TopologyByExample.Forcing.RandomSouslin.Bounding.Models
 public import TopologyByExample.Forcing.PartitionForcing.Different.Model
-import all TopologyByExample.Forcing.PartitionForcing.Different.Model
 public import TopologyByExample.Forcing.RandomSouslin.Random
 import TopologyByExample.Forcing.PartitionForcing.Hereditary
 import TopologyByExample.Forcing.Iteration.PowerBounds
@@ -23,6 +21,7 @@ import TopologyByExample.Forcing.Examples.LaverModel
 import TopologyByExample.Forcing.ProperIteration.Continuum
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ConvergenceRows.PartitionCoding
+import TopologyByExample.Forcing.RandomExtension.Splitting
 
 /-!
 # Random readings without a partition into `ℵ₁` closed sets

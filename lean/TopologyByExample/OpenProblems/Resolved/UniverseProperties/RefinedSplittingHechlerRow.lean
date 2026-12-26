@@ -16,11 +16,11 @@ import TopologyByExample.Forcing.HechlerQSet.Preserve
 import TopologyByExample.Forcing.IndependentSplitting.Reals
 import TopologyByExample.Forcing.JointProfiles.FiniteSupport
 import TopologyByExample.Forcing.MixedIteration.Basic
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerIteration.Ground
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.IndependentSplitting.Rows
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerIteration.Ground
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.IndependentSplitting.Rows
 
 /-!
 # A hereditarily separable compact space without convergent sequences where `𝔰 = ℵ₁ < 𝔟`

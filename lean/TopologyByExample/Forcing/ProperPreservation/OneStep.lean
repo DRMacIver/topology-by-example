@@ -11,7 +11,7 @@ import TopologyByExample.Forcing.PPoint.LimitDense
 import TopologyByExample.Forcing.PPoint.LimitPairs
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.SetTheory.Cardinal.NatCard
-import all TopologyByExample.Forcing.PartitionForcing.OneStepSlalom
+import TopologyByExample.Forcing.PartitionForcing.OneStepSlalom
 
 /-!
 # Single posets with the Laver property

@@ -37,6 +37,7 @@ namespace TopologyByExample.TrivialGluing
 
 open OpenProblems.Solutions.OcaTrivial Forcing Forcing.TransitiveModel Forcing.FilterMiller
 open TopologyByExample.TrivialAutomorphisms (finite_iff st_mem_pow st_rd)
+open TopologyByExample.Forcing (zfNat_mem_iff)
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {F : ZFSet.{u}}
 
@@ -62,12 +63,12 @@ private theorem eventually_iff {P : ZFSet.{u} → Prop} :
   · rintro ⟨k, hk, h⟩
     obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
     exact (finite_Iic k).subset fun n hn ↦ not_lt.mp fun h1 ↦
-      hn (h _ (zfNat_mem_omega n) ((zfNat_mem_zfNat_iff k n).mpr h1))
+      hn (h _ (zfNat_mem_omega n) (zfNat_mem_iff.mpr h1))
   · intro h
     obtain ⟨b, hb⟩ := h.bddAbove
     refine ⟨_, zfNat_mem_omega b, fun n hn hbn ↦ ?_⟩
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-    exact by_contra fun h1 ↦ ((zfNat_mem_zfNat_iff b n).mp hbn).not_ge (hb h1)
+    exact by_contra fun h1 ↦ (zfNat_mem_iff.mp hbn).not_ge (hb h1)
 
 private theorem zfNat_mem_iff {x : ZFSet.{u}} {n : ℕ} : zfNat n ∈ x ↔ n ∈ rd ℕ x := Iff.rfl
 
@@ -77,14 +78,14 @@ variable (hF : ZFSet.IsFunc (powersetIn N ZFSet.omega) (powersetIn N ZFSet.omega
 
 include hF
 
-private theorem pair_mem {c : Set ℕ} (hc : Real N c) : ZFSet.pair (st c) (apply F (st c)) ∈ F :=
+theorem pair_mem {c : Set ℕ} (hc : Real N c) : ZFSet.pair (st c) (apply F (st c)) ∈ F :=
   pair_apply_mem (isFunction_of_isFunc hF) ((dom_eq_of_isFunc hF).symm ▸ st_mem_pow hc)
 
-private theorem rd_eq_mapOf {x y : ZFSet.{u}} (hx : x ⊆ ZFSet.omega) (h : ZFSet.pair x y ∈ F) :
+theorem rd_eq_mapOf {x y : ZFSet.{u}} (hx : x ⊆ ZFSet.omega) (h : ZFSet.pair x y ∈ F) :
     rd ℕ y = mapOf F (rd ℕ x) := by
   rw [mapOf, st_rd hx, apply_eq_of_mem (isFunction_of_isFunc hF) h]
 
-private theorem apply_mem {c : Set ℕ} (hc : Real N c) :
+theorem apply_mem {c : Set ℕ} (hc : Real N c) :
     apply F (st c) ∈ powersetIn N ZFSet.omega :=
   apply_mem_codomain hF (st_mem_pow hc)
 

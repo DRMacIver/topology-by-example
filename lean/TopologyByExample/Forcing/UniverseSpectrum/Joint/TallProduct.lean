@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallBase
 public import TopologyByExample.Forcing.Examples.NSVGammaNModel
 import TopologyByExample.Forcing.Layer025
-import all TopologyByExample.Forcing.Layer017
+import TopologyByExample.Forcing.Layer017
 
 /-!
 # Splitting a condition of the NSV product

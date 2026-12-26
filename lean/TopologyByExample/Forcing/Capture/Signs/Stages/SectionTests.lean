@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Signs.Small.Arithmetic
 public import TopologyByExample.Forcing.Capture.Signs.Small.AlphabetLimits
 public import TopologyByExample.Forcing.Capture.Signs.Small.JointTables
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ModelArithmetic
+import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Sections of the tests of an elementary submodel
@@ -108,7 +109,7 @@ private theorem section_proj (h : Test S (sections N S B) P) :
   obtain ⟨E, hE, hEB, c, hc, hh⟩ := test_section h
   have : ∃ E' ∈ N, E' ∈ B ∧ ∀ w ∈ S, w ∈ E' ↔ ∃ c ∈ S, ∃ z ∈ S, w = ZFSet.pair c z ∧
       ∃ y ∈ S, ZFSet.pair c (ZFSet.pair y z) ∈ E := by
-    elem_witness [pure_right]
+    elem_witness [pair_pair_mem]
     exact test_witness hk hB (by trace_def a)
   obtain ⟨E', hE', hB', he⟩ := this
   refine section_test a hE' hB' hc fun z hz ↦ ?_
@@ -317,7 +318,7 @@ theorem core_mem (hk : ElemModel V θ N) (F : Frame V S X B) (hB : B ∈ N) : co
     obtain ⟨n, hn⟩ := (hf.image e).bddAbove
     obtain ⟨t, ht, h⟩ := core_list F hf (e := fun y ↦ ZFSet.pair (zfNat (e y)) y) fun y hy ↦
       hd.pair (hd.nat (zfNat_mem_omega _)) (hd.trans hx hy)
-    refine ⟨_, zfNat_mem_omega (n + 1), t, ht, fun y hy ↦ ⟨_, (zfNat_mem_zfNat_iff _ _).mpr
+    refine ⟨_, zfNat_mem_omega (n + 1), t, ht, fun y hy ↦ ⟨_, zfNat_mem_iff.mpr
       (Nat.lt_succ_of_le (hn ⟨y, hy, rfl⟩)), (h _).mpr ⟨y, hy, rfl⟩, fun y' hy' h' ↦ ?_⟩⟩
     obtain ⟨z, hz, hp⟩ := (h _).mp h'
     obtain ⟨h₁, rfl⟩ := ZFSet.pair_inj.mp hp
@@ -449,7 +450,7 @@ theorem section_measurable (a : Algebra S B) {U : ZFSet.{u}} (hU : U ∈ N)
     simpa only [unpack_pair] using! h
   have : ∃ E' ∈ N, E' ∈ B ∧ ∀ w ∈ S, w ∈ E' ↔ ∃ c ∈ S, ∃ t ∈ S, w = ZFSet.pair c t ∧
       ∃ p ∈ U, ∀ z ∈ p, ZFSet.pair c (ZFSet.pair t z) ∈ E := by
-    elem_witness [pure_right]
+    elem_witness [pair_pair_mem]
     refine test_witness hk hB ?_
     change Unary S B fun w ↦ ∃ c ∈ S, ∃ t ∈ S, w = ZFSet.pair c t ∧
       Large U fun z ↦ ZFSet.pair c (ZFSet.pair t z) ∈ E

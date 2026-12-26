@@ -90,7 +90,8 @@ theorem points_profile (B : FarRelationRows.Book M) {A : CSIterSpec M (aleph2In 
     (cofinally_points hA hGCH hs hr passesToCopies_addsReal)
   have hn : MeagreUniformityEqAleph1In (finalModel hG).carrier :=
     csIter_meagreUniformityEqAleph1In hCH isLimitOrdinal_aleph2In.2.2
-      (fun γ hγ K hK ↦ rowPreserving_of_indexed (hrows γ hγ K hK)) (ZFSet.mem_insert _ _) hG
+      (fun γ hγ K hK ↦ RowHitting.RowPreserving.of_indexed (hrows γ hγ K hK))
+      (ZFSet.mem_insert _ _) hG
   have hQ : ¬ ExistsQSetIn (finalModel hG).carrier :=
     not_existsQSetIn_of_rowPreserving hAll hCH hrows hG
   have hp : PowerAleph1EqContinuumIn (finalModel hG).carrier :=
@@ -106,7 +107,7 @@ theorem points_profile (B : FarRelationRows.Book M) {A : CSIterSpec M (aleph2In 
     hc, splittingFarHasFreeSequenceIn_withFree B hA'' hGCH hG,
     seqCompactPointsFullIn_points hA hGCH hG,
     FarQSetRows.unseparatedStepsIn_finalModel hAll hCH hpM hp' (fun γ hγ K hK ↦
-      rowPreserving_of_indexed (hrows γ hγ K hK) _) hG⟩
+      RowHitting.RowPreserving.of_indexed (hrows γ hγ K hK) _) hG⟩
 
 private theorem exists_ground (A : ∀ M : CTM.{u}, CSIterSpec M (aleph2In M.carrier)) :
     ∃ (M : CTM.{u}) (B : FarRelationRows.Book M) (G : Set ZFSet.{u}),
@@ -122,7 +123,7 @@ private theorem exists_ground (A : ∀ M : CTM.{u}, CSIterSpec M (aleph2In M.car
 theorem copiesHave_of_countable {N : CTM.{u}} {Q : ForcingPoset N.carrier}
     (h : IsCountableIn N.carrier Q.P) :
     CopiesHave (fun N Q ↦ IndexedRows.RowPreserving N.carrier Q) N Q := fun _ _ C ↦
-  rowPreserving_of_hasReductions (FarRelationRows.IsCopy.hasReductions_of_countable C h)
+  IndexedRows.rowPreserving_of_hasReductions (FarRelationRows.IsCopy.hasReductions_of_countable C h)
 
 /-- **Cohen reals.** There is a model without Souslin trees and uncountable `Q`-sets in which
 `𝔰 = 𝔟 = non(ℳ) = ℵ₁`, `cov(ℳ) > ℵ₁`, `𝔠 = 2^ℵ₁ = ℵ₂`, every splitting relation of being far has a

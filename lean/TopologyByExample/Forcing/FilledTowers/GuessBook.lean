@@ -8,11 +8,10 @@ module
 public import TopologyByExample.Forcing.IndependentSplitting.GenericBook
 public import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.IndependentSplitting.GenericBook
-import all TopologyByExample.Forcing.HechlerIteration.Book
-import all TopologyByExample.Forcing.HechlerQSet.Book
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerIteration.Book
+import TopologyByExample.Forcing.HechlerQSet.Book
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # An iteration with guessed names and a default property

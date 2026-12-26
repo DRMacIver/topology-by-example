@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.MixedIteration.Stages
 public import TopologyByExample.Forcing.FilledTowers.Order
-import all TopologyByExample.Forcing.MixedIteration.Stages
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
@@ -199,13 +198,13 @@ theorem fillsRel_tower (ok : D.Ok N.carrier) (ht : IsTower D B) (hηT : η ∈ D
   have hm : 0 < m := by
     rcases Nat.eq_zero_or_pos m with rfl | h
     exacts [(ZFSet.notMem_empty _ hκn).elim, h]
-  have hv' (v : ℕ) (h : v < m) := hv _ ((zfNat_mem_zfNat_iff v m).mpr h)
+  have hv' (v : ℕ) (h : v < m) := hv _ (zfNat_mem_iff.mpr h)
   choose! c hc q hq hcq hval hrq using hv'
   obtain ⟨t, htd, ht⟩ := h m hm c q (fun v h v' h' hne he ↦
     hne (zfNat_injective (hf.2 _ _ _ (hval v h) (he ▸ hval v' h')))) hcq r hrd hrq
   refine ⟨_, hn, hκn, t, htd, fun v hvm ↦ ?_⟩
   obtain ⟨v, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ hn hvm)
-  replace hvm := (zfNat_mem_zfNat_iff v m).mp hvm
+  replace hvm := zfNat_mem_iff.mp hvm
   obtain ⟨p, hp, hpW, htp⟩ := ht v hvm
   exact ⟨c v, hc v hvm, p, hp, hpW, hval v hvm, htp⟩
 

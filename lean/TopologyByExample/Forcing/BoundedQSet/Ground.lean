@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.BoundedQSet.Extend
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import all TopologyByExample.Forcing.Examples.DominatingNumberBase
+import TopologyByExample.Forcing.Examples.DominatingNumberBase
 import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Universe.Properties
@@ -35,7 +35,7 @@ open TransitiveModel PartitionForcing
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
 /-- The rows with index in a set of finitely many predecessors have a common almost subset. -/
-private theorem exists_below {α r f : ZFSet.{u}} (hα : ZFSet.IsOrdinal α)
+theorem exists_below {α r f : ZFSet.{u}} (hα : ZFSet.IsOrdinal α)
     (hinj : ∀ β ∈ α, ∀ γ ∈ α, ∀ k, ZFSet.pair β k ∈ f → ZFSet.pair γ k ∈ f → β = γ)
     (hd : ∀ β ∈ α, ∀ γ ∈ β, ∀ᶠ k : ℕ in Filter.atTop, zfNat k ∈ apply r β → zfNat k ∈ apply r γ)
     (n : ℕ) : ∃ D, (D = ZFSet.omega ∨ ∃ β ∈ α, D = apply r β) ∧
@@ -70,7 +70,7 @@ private theorem exists_below {α r f : ZFSet.{u}} (hα : ZFSet.IsOrdinal α)
 
 /-- The step of the recursion: `y` is infinite, has large gaps with respect to the function with
 number `α`, and is almost contained in the previous terms but not conversely. -/
-private def Step (P q α r y : ZFSet.{u}) : Prop :=
+def Step (P q α r y : ZFSet.{u}) : Prop :=
   (∀ m ∈ ZFSet.omega.{u}, ∃ k ∈ y, m ⊆ k) ∧
   (∀ x ∈ y, ∀ z ∈ y, x ∈ z → ∀ w ∈ ZFSet.omega.{u},
     ZFSet.pair α (ZFSet.pair x w) ∈ q → w ∈ z) ∧
@@ -79,7 +79,7 @@ private def Step (P q α r y : ZFSet.{u}) : Prop :=
     ∀ m ∈ ZFSet.omega.{u}, ∃ k ∈ a, m ⊆ k ∧ k ∉ y
 
 /-- The step is possible at countable stages. -/
-private theorem exists_step {q α r : ZFSet.{u}} (hq : q ∈ V)
+theorem exists_step {q α r : ZFSet.{u}} (hq : q ∈ V)
     (hqf : ∀ x ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u}, ∀ w ∈ ZFSet.omega.{u},
       ZFSet.pair α (ZFSet.pair x w) ∈ q → w = v)
     (hαo : ZFSet.IsOrdinal α) (hα : α ∈ V) (hαc : IsCountableIn V α) (hr : r ∈ V)

@@ -51,9 +51,9 @@ theorem represents_id (P : ForcingPoset M.carrier) (hs : S ∈ M.carrier) :
   · intro a
     obtain ⟨A, ha⟩ := a.exists_realizes hs
     have hm := (ElementName.mem_graphs hs).mpr ⟨a, ha⟩
-    exact ⟨_, _, Filling.pair_mem_pairSep.mpr ⟨hm, hm, rfl⟩, ha, ha⟩
+    exact ⟨_, _, pair_mem_pairSep.mpr ⟨hm, hm, rfl⟩, ha, ha⟩
   intro A B h
-  obtain ⟨ha, -, e⟩ := Filling.pair_mem_pairSep.mp h
+  obtain ⟨ha, -, e⟩ := pair_mem_pairSep.mp h
   subst B
   obtain ⟨a, ha⟩ := (ElementName.mem_graphs hs).mp ha
   exact ⟨a, ha, ha⟩
@@ -78,11 +78,11 @@ theorem Represents.comp {K : GermMap f T U} {L : GermMap g S T}
   · intro a
     obtain ⟨A, C, hf, ha, hc⟩ := hf.complete a
     obtain ⟨D, B, he, hd, hb⟩ := he.complete (L.label a)
-    refine ⟨A, B, Filling.pair_mem_pairSep.mpr ⟨mem_dom.mpr ⟨_, hf⟩, mem_ran.mpr ⟨_, he⟩, C,
+    refine ⟨A, B, pair_mem_pairSep.mpr ⟨mem_dom.mpr ⟨_, hf⟩, mem_ran.mpr ⟨_, he⟩, C,
       mem_ran.mpr ⟨_, hf⟩, D, mem_dom.mpr ⟨_, he⟩, hf, he, ?_⟩, ha, hb⟩
     exact (hc.same_iff hd ht).mpr fun _ ↦ rfl
   intro A B hab
-  obtain ⟨-, -, C, -, D, -, hac, hdb, hcd⟩ := Filling.pair_mem_pairSep.mp hab
+  obtain ⟨-, -, C, -, D, -, hac, hdb, hcd⟩ := pair_mem_pairSep.mp hab
   obtain ⟨a, ha, hc⟩ := hf.sound _ _ hac
   obtain ⟨d, hd, hb⟩ := he.sound _ _ hdb
   exact ⟨a, ha, hb.congr (K.label_congr fun y ↦ ((hc.same_iff hd ht).mp hcd y).symm)⟩

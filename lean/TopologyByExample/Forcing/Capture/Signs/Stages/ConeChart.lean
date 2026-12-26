@@ -13,6 +13,7 @@ public import TopologyByExample.Forcing.Capture.Signs.Letters.JointMove
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.Scores
 public import TopologyByExample.Forcing.Capture.Signs.Stages.SectionTests
 import TopologyByExample.Forcing.Examples.CohenGaps
+import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Evaluating an exam of the model along a guide
@@ -149,7 +150,7 @@ theorem section_table (he : e ∈ sections N S B) : ∃ g ∈ N, g ∈ B ∧ ∃
   have hex : ∃ g ∈ N, g ∈ B ∧ ∀ w ∈ S, w ∈ g ↔ ∃ c ∈ S, ∃ t ∈ S, ∃ z ∈ S, ∃ n ∈ S, ∃ y ∈ S,
       ∃ p ∈ S, ∃ q ∈ S, p = ZFSet.pair (ZFSet.pair c t) z ∧ q = ZFSet.pair (ZFSet.pair t z) n ∧
         w = ZFSet.pair (ZFSet.pair p n) y ∧ ZFSet.pair c (ZFSet.pair q y) ∈ E := by
-    elem_witness [pure_right]
+    elem_witness [pair_pair_mem]
     exact test_witness hk hB (by trace_def a)
   obtain ⟨g, hg, hgB, he⟩ := hex
   refine ⟨g, hg, hgB, c, hc, fun t ht z hz n hn y hy ↦ ?_⟩

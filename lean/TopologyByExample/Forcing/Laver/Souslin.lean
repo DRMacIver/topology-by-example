@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.TreeIteration.Laver
 public import TopologyByExample.Forcing.TreeIteration.Souslin
 import TopologyByExample.Forcing.Proper.Laver
-import all TopologyByExample.Forcing.Proper.Laver
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!

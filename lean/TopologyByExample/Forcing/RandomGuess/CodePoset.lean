@@ -85,14 +85,12 @@ theorem IsCond.subset_full {𝒱 : Set (Set ℕ)} {ι : Type*} {x : ι → ℕ �
 
 /-! ### Arithmetical parts of the definition -/
 
-private abbrev dec (G : Set ℕ) : Set Seq := {s | encode s ∈ G}
+/-- The finite sequences whose codes belong to `G`. -/
+abbrev dec (G : Set ℕ) : Set Seq := {s | encode s ∈ G}
 
-private theorem dec_code (T : Set Seq) : dec {n | ∃ s ∈ T, encode s = n} = T := by
+theorem dec_code (T : Set Seq) : dec {n | ∃ s ∈ T, encode s = n} = T := by
   ext s
   exact ⟨fun ⟨_, h, he⟩ ↦ encode_injective he ▸ h, fun h ↦ ⟨s, h, rfl⟩⟩
-
-private theorem primrec_len : Primrec len :=
-  Primrec.nat_mul.comp (Primrec.succ.comp .id) (Primrec.succ.comp .id)
 
 private theorem par_big : PAr.{u} fun G _ (s : Seq) ↦ Big (dec G) s := by
   simp only [Big, dec, Set.mem_ofPred_eq]

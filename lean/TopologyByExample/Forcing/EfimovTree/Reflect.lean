@@ -121,7 +121,7 @@ theorem exists_realises (hX : IsGenExt N N' P R H) (hE : E ∈ N) (hF : F ∈ N'
   obtain ⟨Y, hY, hT⟩ := hX.exists_table_of_injection (prod_mem hO hO) hasInjectionIn_square hF
   obtain ⟨p₀, hp₀, h₀⟩ := exists_base hX hE hY hT hFE
   have hp₀N := trans hP (hX.subset p₀ hp₀)
-  have hm {p z : ZFSet.{u}} := Filling.pair_mem_pairSep (a := p) (b := z) (A := P)
+  have hm {p z : ZFSet.{u}} := pair_mem_pairSep (a := p) (b := z) (A := P)
     (B := ZFSet.prod (aleph1In N) (aleph1In N)) (R := fun p z ↦ ZFSet.pair p p₀ ∈ R ∧
       ZFSet.pair p z ∈ Y)
   refine ⟨_, pairSep_mem (P := fun p z ↦ ZFSet.pair p p₀ ∈ R ∧ ZFSet.pair p z ∈ Y) (by tvdef) hP
@@ -180,7 +180,7 @@ theorem reflect_centred (hX : IsGenExt N N' P R H) (hNT : N' ⊆ T)
     obtain ⟨n, hn, h₄⟩ := hcP p (hX.subset p hp)
     exact ⟨n, hn, p, (hGm p).mpr hp, h₄, t, (ZFSet.pair_mem_prod.mp (hFs h₁)).2, h₂, h₃⟩
   have hnN := trans (omega_mem (M := N)) hn
-  have hm {u t : ZFSet.{u}} := Filling.pair_mem_pairSep (a := u) (b := t) (A := aleph1In N)
+  have hm {u t : ZFSet.{u}} := pair_mem_pairSep (a := u) (b := t) (A := aleph1In N)
     (B := aleph1In N) (R := fun u t ↦ ∃ p ∈ P, ZFSet.pair n p ∈ c ∧
       ZFSet.pair p (ZFSet.pair u t) ∈ Y)
   refine ⟨_, pairSep_mem (P := fun u t ↦ ∃ p ∈ P, ZFSet.pair n p ∈ c ∧
@@ -270,7 +270,7 @@ theorem reflect_supports (hX : IsGenExt N N' P R H) (hs : HasSupports N P R σ)
     unfold Φ
     tvdef
   obtain ⟨C, hC, hCc, hCm⟩ := exists_club_supports hs hP hΦ
-  have hm {u t : ZFSet.{u}} := Filling.pair_mem_pairSep (a := u) (b := t) (A := aleph1In N)
+  have hm {u t : ZFSet.{u}} := pair_mem_pairSep (a := u) (b := t) (A := aleph1In N)
     (B := aleph1In N) (R := fun u t ↦ u ∈ C ∧ δ₀ ∈ u ∧ ∃ p ∈ P, Φ p u t)
   refine ⟨_, pairSep_mem (P := fun u t ↦ u ∈ C ∧ δ₀ ∈ u ∧ ∃ p ∈ P, Φ p u t) (by tvdef [hΦ]) hO hO,
     fun z hz ↦ ?_, fun w s u t h₁ h₂ hwu hsu ↦ ?_, _, inter_mem

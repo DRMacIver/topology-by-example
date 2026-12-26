@@ -17,7 +17,7 @@ import TopologyByExample.Forcing.PartitionTight.Quotient
 import TopologyByExample.Forcing.PPoint.LimitMaster
 import TopologyByExample.Forcing.SubOstaszewski.Preserve
 import TopologyByExample.Forcing.TreePoset.Promise
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Limits of iterations which keep approximation systems tight

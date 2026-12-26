@@ -13,8 +13,8 @@ import TopologyByExample.Forcing.HitSystems.Generic
 import TopologyByExample.Forcing.CreatureModel.Instance
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
 import TopologyByExample.Forcing.RandomGuess.MergeTests
-import all TopologyByExample.Forcing.CreatureModel.Model
-import all TopologyByExample.Forcing.RandomGuess.Model
+import TopologyByExample.Forcing.CreatureModel.Model
+import TopologyByExample.Forcing.RandomGuess.Model
 
 /-!
 # The small poset which destroys Souslin trees, as an iterand

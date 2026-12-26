@@ -6,8 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.EvadeModel
-import all TopologyByExample.Forcing.CohenEscape.Syntax
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.CohenEscape.Syntax
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 
 /-!
 # A closed sentence for the evasion principle

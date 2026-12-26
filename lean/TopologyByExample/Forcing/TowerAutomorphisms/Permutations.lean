@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.PartitionTight.Uniform
 public import TopologyByExample.Forcing.TowerAutomorphisms.Coding
 public import TopologyByExample.Forcing.TowerAutomorphisms.Order
 public import TopologyByExample.Forcing.TowerAutomorphisms.PermTower
-import all TopologyByExample.Forcing.TowerAutomorphisms.Exists
+import TopologyByExample.Forcing.TowerAutomorphisms.Exists
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.MeasuredQSet.Arith
 import TopologyByExample.Forcing.QSetIteration.Hit
@@ -18,6 +18,7 @@ import TopologyByExample.Forcing.TowerAutomorphisms.Follow
 import TopologyByExample.Forcing.TowerAutomorphisms.Names
 import TopologyByExample.Forcing.TowerAutomorphisms.Step
 import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.MixedIteration.Book
 
 /-!
 # The tower of permutations in the last model
@@ -45,6 +46,7 @@ universe u
 namespace TopologyByExample.Forcing.Tower
 
 open TransitiveModel IndependentSplitting PartitionTight Encodable
+open FilteredBook (exists_max)
 
 variable {D : Code.{u}} {N : CTM.{u}} {B : Book N} {G K : Set ZFSet.{u}} {α β ζ ζ' : ZFSet.{u}}
 
@@ -147,7 +149,7 @@ theorem exists_stage_of_small {X J : ZFSet.{u}} (hX : X ∈ (N.extend _ hG).carr
   obtain ⟨γ, hγ, h⟩ := Book.exists_stage_forall hG [X] fun Y hY ↦ by
     obtain rfl := List.mem_singleton.mp hY
     exact ⟨hX, J, hJ, hJ1, hXJ⟩
-  obtain ⟨β, hβ, h1, h2⟩ := Book.exists_max (M := N) hζ hγ
+  obtain ⟨β, hβ, h1, h2⟩ := exists_max (M := N) hζ hγ
   exact ⟨β, hβ, h1, st_mono hG (B.index_succ hβ) (B.index_lt hγ)
     (fun _ h ↦ ZFSet.mem_insert_of_mem _ (h2 h)) (h (res_gen hG _) X (List.mem_singleton.mpr rfl))⟩
 
@@ -159,7 +161,7 @@ theorem exists_stage_reals {x : Set ℕ} (hx : x ∈ reals (N.extend _ hG).carri
     (hasInjectionIn_of_subset omega_mem (omega_subset_alephNatIn 1)) (natSet_subset x) hζ
 
 /-- The codes of the stems with an arithmetical property form a set. -/
-private theorem exists_codes {W : Set ZFSet.{u}} [TransitiveModel W] (hS : D.S ∈ W) {O : ZFSet.{u}}
+theorem exists_codes {W : Set ZFSet.{u}} [TransitiveModel W] (hS : D.S ∈ W) {O : ZFSet.{u}}
     (hO : O ∈ W) (hζ : ζ ∈ W) {R : List (ℕ × ℕ) → Prop} (hR : Ar (reals W) R) :
     ∃ Δ ∈ W, ∀ b, b ∈ Δ ↔ b ∈ O ∧ ∃ l, R l ∧ ∀ i j, D.st ζ b i j ↔ (i, j) ∈ l := by
   have hA := arithClosed_reals (V := W)

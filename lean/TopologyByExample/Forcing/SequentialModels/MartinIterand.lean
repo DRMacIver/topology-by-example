@@ -11,9 +11,9 @@ import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.SouslinPair.Coherent
-import all TopologyByExample.Forcing.QSetIteration.Model
-import all TopologyByExample.Forcing.CoherentTree.Martin
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.QSetIteration.Model
+import TopologyByExample.Forcing.CoherentTree.Martin
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Posets with a ccc product as iterands

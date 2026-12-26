@@ -10,9 +10,9 @@ public import TopologyByExample.Forcing.SequentialModels.FarReflect
 import TopologyByExample.Forcing.SequentialModels.SizeBound
 import TopologyByExample.Forcing.SymmetricSystems.Size
 import TopologyByExample.Forcing.CoherentTree.Models
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.JointProfiles.FiniteSupport
 
 /-!

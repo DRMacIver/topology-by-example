@@ -32,7 +32,7 @@ open scoped ENNReal
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
 /-- An arithmetical relation between natural numbers is a set of the model. -/
-private theorem exists_rel {R : ℕ → ℕ → Prop} (hR : Ar (reals V) fun p : ℕ × ℕ ↦ R p.1 p.2) :
+theorem exists_rel {R : ℕ → ℕ → Prop} (hR : Ar (reals V) fun p : ℕ × ℕ ↦ R p.1 p.2) :
     ∃ O ∈ V, ∀ x y, ZFSet.pair x y ∈ O ↔ ∃ a b : ℕ, x = zfNat a ∧ y = zfNat b ∧ R a b := by
   have hω := omega_mem (M := V)
   have hA := arithClosed_reals (V := V)
@@ -56,7 +56,7 @@ private theorem exists_rel {R : ℕ → ℕ → Prop} (hR : Ar (reals V) fun p :
       by simpa using h⟩
 
 /-- The pairs in the section with index `m`. -/
-private def InSection (m i n : ℕ) : Prop := i ≤ n ∧ 2 * m + 4 ≤ n ∧ n < 2 * m + 6
+@[expose] def InSection (m i n : ℕ) : Prop := i ≤ n ∧ 2 * m + 4 ≤ n ∧ n < 2 * m + 6
 
 /-- The sections form a set of the model. -/
 private theorem exists_index_sets : ∃ J ∈ V, ∀ m i n : ℕ,
@@ -83,11 +83,11 @@ private theorem exists_index_sets : ∃ J ∈ V, ∀ m i n : ℕ,
         by simpa [InSection] using h3⟩⟩
 
 /-- The members of a list with a code. -/
-private theorem listSet_encode (l : List Str) : listSet (encode l) = {s | s ∈ l} :=
+theorem listSet_encode (l : List Str) : listSet (encode l) = {s | s ∈ l} :=
   Set.ext fun _ ↦ ⟨fun ⟨_, h, hs⟩ ↦ encode_injective h ▸ hs, fun h ↦ ⟨l, rfl, h⟩⟩
 
 /-- The weight of a concatenation of lists. -/
-private theorem weight_flatMap_le {α : Type*} (f : α → List Str) {c : ℝ≥0∞} (l : List α)
+theorem weight_flatMap_le {α : Type*} (f : α → List Str) {c : ℝ≥0∞} (l : List α)
     (h : ∀ x ∈ l, weight {s | s ∈ f x} ≤ c) : weight {s | s ∈ l.flatMap f} ≤ l.length * c := by
   induction l with
   | nil => simp [weight]
@@ -101,10 +101,10 @@ private theorem weight_flatMap_le {α : Type*} (f : α → List Str) {c : ℝ≥
     rw [List.length_cons, Nat.cast_add, Nat.cast_one, add_mul, one_mul, add_comm]
 
 /-- The pairs in a section, as a list. -/
-private def pairs (m : ℕ) : List (ℕ × ℕ) :=
+@[expose] def pairs (m : ℕ) : List (ℕ × ℕ) :=
   (List.range (2 * m + 5)).map (·, 2 * m + 4) ++ (List.range (2 * m + 6)).map (·, 2 * m + 5)
 
-private theorem mem_pairs {m i n : ℕ} : (i, n) ∈ pairs m ↔ InSection m i n := by
+theorem mem_pairs {m i n : ℕ} : (i, n) ∈ pairs m ↔ InSection m i n := by
   simp only [pairs, InSection, List.mem_append, List.mem_map, List.mem_range, Prod.mk.injEq]
   constructor
   · rintro (⟨a, ha, rfl, rfl⟩ | ⟨a, ha, rfl, rfl⟩) <;> omega
@@ -113,7 +113,7 @@ private theorem mem_pairs {m i n : ℕ} : (i, n) ∈ pairs m ↔ InSection m i n
     · exact .inl ⟨i, by omega, rfl, rfl⟩
     · exact .inr ⟨i, by omega, rfl, rfl⟩
 
-private theorem length_le (m : ℕ) : 4 * m + 11 ≤ 2 ^ (m + 4) := by
+theorem length_le (m : ℕ) : 4 * m + 11 ≤ 2 ^ (m + 4) := by
   induction m with
   | zero => norm_num
   | succ m ih =>

@@ -73,6 +73,15 @@ theorem PureDelta0.ball_dom (r : ℕ) {P : (ℕ → ZFSet.{u}) → Prop} (hP : P
     PureDelta0 (fun ρ => ∀ x ∈ dom (ρ r), P (envCons x ρ)) :=
   (PureDelta0.bex_dom r hP.not).not.of_iff fun _ => by simp
 
+/-- Being the domain of a relation is a bounded formula. -/
+theorem pureDelta0_dom_eq (i j : ℕ) :
+    PureDelta0 (fun ρ : ℕ → ZFSet.{u} => dom (ρ i) = ρ j) :=
+  ((PureDelta0.ball_dom i (PureDelta0.mem 0 (j + 1))).and
+    (PureDelta0.ball j (PureDelta0.mem_dom 0 (i + 1)))).of_iff fun ρ => by
+      simp only [envCons_zero, envCons_succ]
+      exact ⟨fun ⟨h1, h2⟩ => ZFSet.ext fun a => ⟨h1 a, h2 a⟩,
+        fun h => ⟨fun a ha => h ▸ ha, fun a ha => h.symm ▸ ha⟩⟩
+
 /-! ### Section 1: Aleph Preservation under CCC and Model 3 (`Add(ω, ℵ_ω)`) -/
 
 /-- CCC forcing preserves every finite aleph `ℵ_n`. -/

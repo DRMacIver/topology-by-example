@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.GradedFull.SmallPoset
 public import TopologyByExample.Forcing.TreePoset.Main
-import all TopologyByExample.Forcing.TreePoset.Main
 
 /-!
 # Meeting a dense set of small conditions while keeping branches free

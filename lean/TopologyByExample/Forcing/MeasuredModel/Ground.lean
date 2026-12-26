@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
 public import TopologyByExample.Forcing.MeasuredModel.Stage
 public import TopologyByExample.Forcing.MeasuredQSet.Tests
 public import TopologyByExample.Forcing.PartitionTight.Closure
-import all TopologyByExample.Forcing.CreatureQSet.Numbers
+import TopologyByExample.Forcing.CreatureQSet.Numbers
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.PointKept.Cover
 import TopologyByExample.Forcing.PPoint.LimitCofinal

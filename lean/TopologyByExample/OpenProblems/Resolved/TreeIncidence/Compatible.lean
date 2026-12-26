@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Late
-import all TopologyByExample.Forcing.CoherentTree.Branches
+import TopologyByExample.Forcing.CoherentTree.Branches
 
 /-!
 # Compatibility of two finite colour conditions

@@ -13,9 +13,9 @@ import TopologyByExample.Forcing.MeasuredModel.Family
 import TopologyByExample.Forcing.PointKept.Keeps
 import TopologyByExample.Forcing.PointKept.OneStep
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.CreatureQSet.Params
-import all TopologyByExample.Forcing.Examples.PFADefs
-import all TopologyByExample.Forcing.MeasuredQSet.Keeps
+import TopologyByExample.Forcing.CreatureQSet.Params
+import TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.MeasuredQSet.Keeps
 
 /-!
 # The posets for codes keep tests with values and points

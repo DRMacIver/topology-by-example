@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
-import all TopologyByExample.Forcing.RandomSouslin.RandomMeasure
 
 /-!
 # Measure preserving maps of coin tosses

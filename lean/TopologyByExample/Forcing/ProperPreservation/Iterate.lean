@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.ProperPreservation.Limit
 public import TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.Iteration.Succ
-import all TopologyByExample.Forcing.PartitionForcing.Iterate
 
 /-!
 # The Laver property is preserved by countable support iterations
@@ -56,7 +55,7 @@ theorem exists_split_restrict {γ : ZFSet.{u}} (hγ : γ ∈ κ) (hs : insert γ
   obtain ⟨H, hH, h, -⟩ := split_full s hK rfl rfl
   exact ⟨hK, H, hH, h⟩
 
-private theorem extend_congr {R : ForcingPoset M.carrier} {G G' : Set ZFSet.{u}}
+theorem extend_congr {R : ForcingPoset M.carrier} {G G' : Set ZFSet.{u}}
     (hG : IsGeneric R G) (hG' : IsGeneric R G') (h : G = G') :
     (M.extend _ hG).carrier = (M.extend _ hG').carrier := by
   subst h; rfl
@@ -68,7 +67,7 @@ private theorem laver_refl {β : ZFSet.{u}} (hβ hβ' : β ∈ insert κ κ) (h 
   rw [he]
   exact .refl
 
-private theorem restrict_restrict_filter {d k : ZFSet.{u}} {hd : d ∈ insert κ κ}
+theorem restrict_restrict_filter {d k : ZFSet.{u}} {hd : d ∈ insert κ κ}
     {hk : k ∈ insert κ κ} (hdk : d ⊆ k) (G : Set ZFSet.{u}) :
     {p | p ∈ (P S hd).P ∧ p ∈ G} =
       {p | p ∈ (P S hd).P ∧ p ∈ {p | p ∈ (P S hk).P ∧ p ∈ G}} :=

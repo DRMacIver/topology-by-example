@@ -14,8 +14,9 @@ import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.PartitionTight.Wide
 import TopologyByExample.Forcing.Universe.Borel
-import all TopologyByExample.Forcing.JointProfiles.QSets
-import all TopologyByExample.Forcing.PartitionQSet.Realised
+import TopologyByExample.Forcing.JointProfiles.QSets
+import TopologyByExample.Forcing.PartitionQSet.Realised
+import TopologyByExample.Forcing.BoundedQSet.Uniformity
 
 /-!
 # Uncountable `Q`-sets, `𝔡 = ℵ₁ < non(ℳ)` and countably compact dense systems

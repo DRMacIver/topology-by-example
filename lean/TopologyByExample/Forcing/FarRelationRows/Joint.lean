@@ -15,7 +15,6 @@ import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 import TopologyByExample.Forcing.ProperIteration.Stages
 import TopologyByExample.Forcing.FarRelationRows.Collapse
-import all TopologyByExample.Forcing.ProperModels.LimitStages
 import TopologyByExample.Forcing.FarRelationRows.Alternation
 
 /-!

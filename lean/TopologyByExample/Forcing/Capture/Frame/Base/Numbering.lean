@@ -121,8 +121,8 @@ theorem Numbering.pull (hn : Numbering V Y H b G) (hy : Y ∈ V)
   have hd : Definable2 V R := by unfold R row; zfdef [hn.defn]
   let D := ZFSet.pairSep R ZFSet.omega Y
   refine ⟨D, ⟨pairSep_mem hd hω hy, Filling.pairSep_subset, fun n ↦ ?_⟩, fun j hj x hx a ha h h' ↦
-    Filling.pair_mem_pairSep.mpr ⟨hj, hx, a, ha, h, h'⟩⟩
-  have he (x) (hx : x ∈ slice D n) := (Filling.pair_mem_pairSep.mp hx).2.2
+    pair_mem_pairSep.mpr ⟨hj, hx, a, ha, h, h'⟩⟩
+  have he (x) (hx : x ∈ slice D n) := (pair_mem_pairSep.mp hx).2.2
   unfold R at he
   choose! a _ ha using he
   refine (Set.encard_le_encard_of_injOn (t := slice L n) (f := a)

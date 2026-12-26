@@ -80,7 +80,7 @@ theorem exists_exhaustion (he : e ∈ aleph1In V) : ∃ F ∈ V, IsExhaustion V 
   have hF {m x : ZFSet.{u}} : ZFSet.pair m x ∈ ZFSet.pairSep
       (fun m x ↦ ∃ k ∈ m, ZFSet.pair x k ∈ i) ZFSet.omega (insert e e) ↔
         m ∈ ZFSet.omega ∧ x ∈ insert e e ∧ ∃ k ∈ m, ZFSet.pair x k ∈ i := by
-    rw [Filling.pair_mem_pairSep]
+    rw [pair_mem_pairSep]
   refine ⟨_, pairSep_mem (P := fun m x ↦ ∃ k ∈ m, ZFSet.pair x k ∈ i)
     (by zfdef) hω hEV, ⟨fun m _ m' hm' hs x hx ↦ ?_, fun c hcV hc ↦ ?_, fun m _ x hx ↦ ?_,
       fun m hm ↦ ?_⟩⟩

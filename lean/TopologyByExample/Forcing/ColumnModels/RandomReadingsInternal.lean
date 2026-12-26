@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.JointProfiles.Keep
 public import TopologyByExample.Forcing.ColumnModels.RandomReadings
 public import TopologyByExample.Forcing.LindelofCones.Syntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Layer011
 

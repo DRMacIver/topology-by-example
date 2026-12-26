@@ -64,11 +64,11 @@ theorem represents {P : ForcingPoset M.carrier} (hg : IsGeneric P G)
     intro hy
     obtain ⟨q, hq, hh⟩ := (truth_mem hg (trans ha h) ht (hn a h) htt).mp hy
     exact ⟨_, h, (hf a h _).mpr rfl, _, (mem_genericSet hg.subset).mpr hq,
-      Filling.pair_mem_pairSep.mpr ⟨h, hg.subset hq, hh⟩⟩
+      pair_mem_pairSep.mpr ⟨h, hg.subset hq, hh⟩⟩
   · rintro ⟨a, h, hv, q, hq, hh⟩
     rw [← (hf a h _).mp hv]
     exact (truth_mem hg (trans ha h) ht (hn a h) htt).mpr
-      ⟨_, (mem_genericSet hg.subset).mp hq, (Filling.pair_mem_pairSep.mp hh).2.2⟩
+      ⟨_, (mem_genericSet hg.subset).mp hq, (pair_mem_pairSep.mp hh).2.2⟩
 
 /-- Read an arbitrary set in a ccc lift using a relation belonging
 to the ground elementary model. -/

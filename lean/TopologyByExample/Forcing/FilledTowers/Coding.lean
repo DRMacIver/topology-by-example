@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.TowerAutomorphisms.Coding
 public import TopologyByExample.Forcing.FilledTowers.Normal
-import all TopologyByExample.Forcing.TowerAutomorphisms.Coding
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.Examples.OCADefs

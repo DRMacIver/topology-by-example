@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.SouslinExtension.Cardinals
 import TopologyByExample.Forcing.Internal.HTheta
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Width
-import all TopologyByExample.Forcing.SouslinExtension.Cardinals
 
 /-!
 # Small `ω`-hitting families after forcing with a Souslin tree

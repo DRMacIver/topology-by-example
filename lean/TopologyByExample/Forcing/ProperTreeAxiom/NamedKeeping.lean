@@ -10,9 +10,9 @@ import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.Iteration.NamedPoset
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.PFAModelCore
-import all TopologyByExample.Forcing.Iteration.MixName
-import all TopologyByExample.Forcing.QSetIteration.Truth
+import TopologyByExample.Forcing.Examples.PFAModelCore
+import TopologyByExample.Forcing.Iteration.MixName
+import TopologyByExample.Forcing.QSetIteration.Truth
 import TopologyByExample.Forcing.Boolean.Equality
 
 /-!

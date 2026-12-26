@@ -15,7 +15,7 @@ import TopologyByExample.Forcing.RandomGuess.CodeBranch
 import TopologyByExample.Forcing.RandomGuess.CodeQSet
 import TopologyByExample.Forcing.RandomGuess.Uniformity
 import TopologyByExample.Forcing.Universe.Splitting
-import all TopologyByExample.Forcing.BoundedQSet.Tasks
+import TopologyByExample.Forcing.BoundedQSet.Tasks
 
 /-!
 # The last model of the iteration of coding posets

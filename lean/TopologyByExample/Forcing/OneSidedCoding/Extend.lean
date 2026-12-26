@@ -29,8 +29,7 @@ namespace TopologyByExample.Forcing.OneSidedCoding
 
 open TransitiveModel PartitionForcing
 open BoundedQSet (Ev ev_iff Has Free IsCode IsTower tree has_tree tree_mem Has.mono Free.mono
-  subset_of_has definable_has definable_free empty_mem_two one_mem_two one_ne_empty mem_two
-  not_free)
+  subset_of_has definable_has definable_free one_ne_empty not_free)
 
 /-- The data for the coding: a tower, an almost disjoint family and a set to be coded. -/
 structure Setting (V : Set ZFSet.{u}) [TransitiveModel V] (B A e Y : ZFSet.{u}) : Prop
@@ -100,9 +99,9 @@ theorem modify {h : ZFSet.{u} → ZFSet.{u} → Prop} (hp : p ∈ Cnd V B A e Y)
   · filter_upwards [h3, h2] with k h₁ h₂ hkB b hb hhb
     exact h₁ hkB b hb (h₂ b hb hhb)
   · filter_upwards [S.no_ones hp hj hy, h2] with k h₁ h₂ hkA hh
-    exact h₁ hkA (h₂ _ one_mem_two hh)
+    exact h₁ hkA (h₂ _ zfNat_one_mem_two hh)
   · exact ((S.not_zeros hp hj hy).and_eventually h2).mono fun k ⟨⟨h₁, h₂⟩, h₃⟩ ↦
-      ⟨h₁, fun hh ↦ h₂ (h₃ _ empty_mem_two hh)⟩
+      ⟨h₁, fun hh ↦ h₂ (h₃ _ empty_mem_zfNat_two hh)⟩
 
 /-- A condition can be filled, except on `F`, with the values of a set below a given number. -/
 theorem exists_fill (hp : p ∈ Cnd V B A e Y) (hF : F ∈ V) (hw : w ∈ V) (m : ℕ) :
@@ -123,10 +122,10 @@ theorem exists_fill (hp : p ∈ Cnd V B A e Y) (hF : F ∈ V) (hw : w ∈ V) (m 
     · rcases h₀ with h₀ | ⟨-, -, hf, ⟨-, h₀⟩ | ⟨h₀, -⟩⟩
       · rcases h₁ with h₁ | ⟨-, -, hf, -⟩
         · exact S.single hp hk h₀ h₁
-        · exact hf _ empty_mem_two h₀
+        · exact hf _ empty_mem_zfNat_two h₀
       · exact one_ne_empty h₀.symm
       · rcases h₁ with h₁ | ⟨-, -, -, ⟨h₁, -⟩ | ⟨-, h₁⟩⟩
-        · exact hf _ one_mem_two h₁
+        · exact hf _ zfNat_one_mem_two h₁
         · exact h₀ h₁
         · exact one_ne_empty h₁
     · filter_upwards [Filter.eventually_ge_atTop m] with k hk b _ hb
@@ -139,8 +138,8 @@ theorem exists_fill (hp : p ∈ Cnd V B A e Y) (hF : F ∈ V) (hw : w ∈ V) (m 
     · exact hkF.elim hn fun h ↦ h hm
   · obtain ⟨k, -, rfl⟩ := mem_zfNat_nat_iff.mp hk
     have hkω := zfNat_mem_omega.{u} k
-    exact ⟨fun h ↦ (has_tree S.code hkω one_mem_two).mpr (.inr ⟨hk, hkF, hf, .inl ⟨h, rfl⟩⟩),
-      fun h ↦ (has_tree S.code hkω empty_mem_two).mpr (.inr ⟨hk, hkF, hf, .inr ⟨h, rfl⟩⟩)⟩
+    exact ⟨fun h ↦ (has_tree S.code hkω zfNat_one_mem_two).mpr (.inr ⟨hk, hkF, hf, .inl ⟨h, rfl⟩⟩),
+      fun h ↦ (has_tree S.code hkω empty_mem_zfNat_two).mpr (.inr ⟨hk, hkF, hf, .inr ⟨h, rfl⟩⟩)⟩
 
 /-- A condition can be extended to be defined almost everywhere on a given member of the almost
 disjoint family. New values are needed only on this member and outside a given finite set. -/
@@ -173,10 +172,10 @@ theorem exists_decide (hp : p ∈ Cnd V B A e Y) (hF : F ∈ V) (hl : l ∈ alep
     · rcases h₀ with h₀ | ⟨-, -, hf, ⟨-, h₀⟩ | ⟨h₀, -⟩⟩
       · rcases h₁ with h₁ | ⟨-, -, hf, -⟩
         · exact S.single hp hk h₀ h₁
-        · exact hf _ empty_mem_two h₀
+        · exact hf _ empty_mem_zfNat_two h₀
       · exact one_ne_empty h₀.symm
       · rcases h₁ with h₁ | ⟨-, -, -, ⟨h₁, -⟩ | ⟨-, h₁⟩⟩
-        · exact hf _ one_mem_two h₁
+        · exact hf _ zfNat_one_mem_two h₁
         · exact h₁ h₀
         · exact one_ne_empty h₁
     · filter_upwards [S.index_mono hj hij h3, ev_iff.mp (S.tower.2.2.1 j hj l hlj)]
@@ -210,7 +209,7 @@ theorem exists_decide (hp : p ∈ Cnd V B A e Y) (hF : F ∈ V) (hl : l ∈ alep
   · filter_upwards [Filter.eventually_ge_atTop m] with k hk hkA
     have hkF : zfNat k ∉ F := fun h ↦ not_lt.mpr hk (zfNat_mem_iff.mp (hFm h))
     have hkω := zfNat_mem_omega.{u} k
-    rw [not_free, has_tree S.code hkω empty_mem_two, has_tree S.code hkω one_mem_two]
+    rw [not_free, has_tree S.code hkω empty_mem_zfNat_two, has_tree S.code hkω zfNat_one_mem_two]
     by_cases hf : Free e p (zfNat k)
     · by_cases hy : l ∈ Y
       · exact .inl (.inr ⟨hkA, hkF, hf, .inr ⟨hy, rfl⟩⟩)
@@ -246,14 +245,14 @@ theorem exists_corner (hp : p ∈ Cnd V B A e Y) (hF : F ∈ V) {v : ZFSet.{u}} 
   · by_cases hkF : k ∈ F
     · obtain ⟨hsf, hkv⟩ := hsF k hkF
       by_cases hv : k ∈ v
-      · rcases mem_two.mp hb with rfl | rfl
+      · rcases mem_zfNat_two_iff.mp hb with rfl | rfl
         · exact (S.single hq hk hh ((hval k hkF).1 hv)).elim
         · exact hkv.mp hv
-      · rcases mem_two.mp hb with rfl | rfl
+      · rcases mem_zfNat_two_iff.mp hb with rfl | rfl
         · exact (not_free.mp hsf).resolve_right fun h ↦ hv (hkv.mpr h)
         · exact (S.single hq hk ((hval k hkF).2 hv) hh).elim
     · have hpf : ¬Free e p k := fun h ↦ hfr k hk hkF h b hb hh
-      rcases not_free.mp hpf with h | h <;> rcases mem_two.mp hb with rfl | rfl
+      rcases not_free.mp hpf with h | h <;> rcases mem_zfNat_two_iff.mp hb with rfl | rfl
       · exact h.mono hsp
       · exact (S.single hq hk (h.mono hqp) hh).elim
       · exact (S.single hq hk hh (h.mono hqp)).elim
@@ -309,11 +308,11 @@ theorem exists_decided {σ : Type*} [Preorder σ] {Γ : σ → ZFSet.{u} → Pro
         by_cases hkF : k ∈ F
         · by_cases hkv : k ∈ v'
           · have h1 := ((hval k hkF).1 hkv).mono hr₁₀
-            rcases mem_two.mp hb with rfl | rfl
+            rcases mem_zfNat_two_iff.mp hb with rfl | rfl
             · exact (S.single hr₁ hk hh h1).elim
             · exact (hvt k hkF).mp hkv
           · have h0 := ((hval k hkF).2 hkv).mono hr₁₀
-            rcases mem_two.mp hb with rfl | rfl
+            rcases mem_zfNat_two_iff.mp hb with rfl | rfl
             · exact (not_free.mp (htf k hkF)).resolve_right fun h ↦ hkv ((hvt k hkF).mpr h)
             · exact (S.single hr₁ hk h0 hh).elim
         · exact ((hhas k hk b hb).mpr ⟨hh, hkF⟩).mono htr

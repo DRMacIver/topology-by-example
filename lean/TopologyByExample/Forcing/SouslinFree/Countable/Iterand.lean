@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SouslinFree.Countable.Iteration
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Iterands preserving sets which meet rows
@@ -176,7 +176,7 @@ theorem Full.meets (h : Full J Q E) (hj : J ∈ M.carrier) (hE : E ∈ M.carrier
     have hf : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ i ∈ ρ 4, ∃ c ∈ ρ 1,
         ZFSet.pair (ρ 0) c ∈ ρ 2 ∧ ZFSet.pair c (ZFSet.pair (ρ 5) i) ∈ ρ 3) :=
       PureDelta0.bex 4 (PureDelta0.bex 2 ((PureDelta0.pair_mem 2 0 4).and
-        (pureDelta0_triple 0 7 1 5)))
+        (pair_pair_mem 0 7 1 5)))
     refine sep_mem_of_definable ((hf.toDefinable1 [Q.P, Q.le, E, ZFSet.omega, m] ?_).of_iff
       fun _ _ ↦ Iff.rfl) Q.P_mem
     have hmM := M.model.trans hj hm

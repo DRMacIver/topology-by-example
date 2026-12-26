@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.PnRows.Kinds
 public import TopologyByExample.Forcing.CanjarQSet.Iteration
 import TopologyByExample.Forcing.LindelofCones.Syntax
-import all TopologyByExample.Forcing.QSetIteration.Class
-import all TopologyByExample.Forcing.PnRows.RowBook
+import TopologyByExample.Forcing.QSetIteration.Class
+import TopologyByExample.Forcing.PnRows.RowBook
 
 /-!
 # An iteration for a Q-set and the Canjar family

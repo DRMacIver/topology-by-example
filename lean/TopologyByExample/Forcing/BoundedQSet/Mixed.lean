@@ -231,11 +231,11 @@ local macro "pure_steps" : tactic => `(tactic| repeat' first
     | with_reducible exact (PureDelta0.eq _ _).toPureFormula
     | with_reducible exact (PureDelta0.mem _ _).toPureFormula)
 
-private theorem pure_codeOn : PureFormula (fun _ ↦ CodeOn.{u}) := by
+theorem pure_codeOn : PureFormula (fun _ ↦ CodeOn.{u}) := by
   unfold CodeOn
   pure_steps
 
-private theorem pure_towerOn : PureFormula (TowerOn.{u}) := by
+theorem pure_towerOn : PureFormula (TowerOn.{u}) := by
   unfold TowerOn
   pure_steps
 

@@ -13,7 +13,7 @@ import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.PartitionPromise.Rows
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.BoundedQSet.Extend
+import TopologyByExample.Forcing.BoundedQSet.Extend
 
 /-!
 # Coding along a separated tower keeps escapes

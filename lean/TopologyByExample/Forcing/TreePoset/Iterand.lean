@@ -8,7 +8,8 @@ module
 public import TopologyByExample.Forcing.TreePoset.Stage
 public import TopologyByExample.Forcing.Miller.Stage
 import TopologyByExample.Forcing.Boolean.Inclusion
-import all TopologyByExample.Forcing.Examples.LaverModel
+import TopologyByExample.Forcing.Examples.LaverModel
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # The iterand of the tree poset
@@ -148,7 +149,7 @@ theorem orderPoset_le_iff {V : Set ZFSet.{u}} [TransitiveModel V] {w x y : ZFSet
 /-- For the correct value of `ω₁`, `orderPoset` is the tree poset. -/
 theorem orderPoset_aleph1 {V : Set ZFSet.{u}} [TransitiveModel V] :
     orderPoset V (aleph1In V) = treePoset V := by
-  refine ForcingPoset.eq_of_data (ZFSet.ext fun x ↦ ?_) (ZFSet.ext fun z ↦ ?_) rfl
+  refine ForcingPoset.ext_fields (ZFSet.ext fun x ↦ ?_) (ZFSet.ext fun z ↦ ?_) rfl
   · rw [orderPoset_P, ZFSet.mem_sep]
     exact ⟨fun h ↦ h.1, fun h ↦ ⟨h, .inl ⟨rfl, (treePoset V).le_refl _ h⟩⟩⟩
   · rw [orderPoset_le, ZFSet.mem_sep]
@@ -443,7 +444,7 @@ theorem eval_eq_treePoset {M : CTM.{u}} {P : ForcingPoset M.carrier} (ho : P.one
     (h1 : aleph1In (M.extend P hG).carrier = aleph1In M.carrier) :
     Q.eval hG = treePoset (M.extend P hG).carrier := by
   rw [← orderPoset_aleph1, h1]
-  refine ForcingPoset.eq_of_data ?_ ?_ ?_
+  refine ForcingPoset.ext_fields ?_ ?_ ?_
   · rw [Q.eval_P hG, hQP, val_stageQP M P ho hG]
   · rw [Q.eval_le hG, hQle, val_stageQle M P ho hG]
   · rw [Q.eval_one hG, hQo, val_stageOne (ho ▸ hG.one_mem)]

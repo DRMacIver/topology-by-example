@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.LaverHitting.Decision
-import all TopologyByExample.Forcing.Proper.LaverDecision
+import TopologyByExample.Forcing.Proper.LaverDecision
 
 /-!
 # Fusion through predense families of Laver trees

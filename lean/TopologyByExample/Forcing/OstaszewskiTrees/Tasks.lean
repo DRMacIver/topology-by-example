@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # A list of neighbourhoods meeting all late neighbourhoods

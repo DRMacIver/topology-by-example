@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Bridge.BorelIn
-import all TopologyByExample.Forcing.Bridge.BorelInSyntax
+import TopologyByExample.Forcing.Bridge.BorelInSyntax
 import TopologyByExample.Forcing.FormulaMeta.Expresses
 
 /-!

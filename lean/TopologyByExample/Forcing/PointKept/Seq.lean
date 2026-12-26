@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PointKept.Readable
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Sequences of conditions in a submodel

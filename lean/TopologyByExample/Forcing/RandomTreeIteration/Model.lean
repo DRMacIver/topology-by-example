@@ -5,9 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.RandomTreeIteration.Step
+public import TopologyByExample.Forcing.TightnessKept.Steps
+public import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.Examples.CichonCohen
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.MixedIteration.Souslin
 import TopologyByExample.Forcing.QSetIteration.Apply
@@ -15,7 +18,7 @@ import TopologyByExample.Forcing.RandomTreeIteration.Book
 import TopologyByExample.Forcing.RandomTreeIteration.Reals
 import TopologyByExample.Forcing.RandomTreeIteration.Runs
 import TopologyByExample.Forcing.SouslinFree.Ground
-import all TopologyByExample.Forcing.SouslinFree.Model
+import TopologyByExample.Forcing.SouslinFree.Model
 import TopologyByExample.Forcing.TightnessKept.Stems
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.Universe.Borel
@@ -48,7 +51,7 @@ namespace TopologyByExample.Forcing
 open TransitiveModel UniverseProfile Hechler Narrow
 
 /-- A larger set of possible values for the spines. -/
-private theorem Spined.mono_values {N : Set ZFSet.{u}} {W I I' r E : ZFSet.{u}}
+theorem Spined.mono_values {N : Set ZFSet.{u}} {W I I' r E : ZFSet.{u}}
     (h : Spined N W I r E) (hI : I ⊆ I') : Spined N W I' r E := fun e he ↦ by
   obtain ⟨σ, hσ, hσf, h⟩ := h e he
   refine ⟨σ, hσ, ⟨fun z hz ↦ ?_, hσf.2⟩, h⟩
@@ -56,7 +59,7 @@ private theorem Spined.mono_values {N : Set ZFSet.{u}} {W I I' r E : ZFSet.{u}}
   exact ZFSet.pair_mem_prod.mpr ⟨hk, hI hi⟩
 
 /-- A real belongs to a model which contains the set of its initial segments. -/
-private theorem isFunc_of_segments_mem {N K : Set ZFSet.{u}} [TransitiveModel N]
+theorem isFunc_of_segments_mem {N K : Set ZFSet.{u}} [TransitiveModel N]
     [TransitiveModel K] {W x : ZFSet.{u}} (hW : W ∈ N) (hx : ZFSet.IsFunc W (cantorRealsIn K) x)
     (h : segments W x ∈ N) : ZFSet.IsFunc W (cantorRealsIn N) x := by
   refine ⟨fun z hz ↦ ?_, hx.2⟩
@@ -83,13 +86,13 @@ private theorem isFunc_of_segments_mem {N K : Set ZFSet.{u}} [TransitiveModel N]
   exact ZFSet.pair_mem_prod.mpr ⟨hξ, mem_cantorRealsIn.mpr ⟨he ▸ sUnion_mem hS, hyf⟩⟩
 
 /-- A countable set which contains the finite binary sequences and the pairs of numbers. -/
-private noncomputable def questions : ZFSet.{u} :=
+@[expose] noncomputable def questions : ZFSet.{u} :=
   rndBinSeqs ∪ ZFSet.prod ZFSet.omega ZFSet.omega
 
-private theorem questions_mem {N : Set ZFSet.{u}} [TransitiveModel N] : questions.{u} ∈ N :=
+theorem questions_mem {N : Set ZFSet.{u}} [TransitiveModel N] : questions.{u} ∈ N :=
   union_mem rndBinSeqs_mem (prod_mem omega_mem omega_mem)
 
-private theorem isCountableIn_questions {N : Set ZFSet.{u}} [TransitiveModel N] :
+theorem isCountableIn_questions {N : Set ZFSet.{u}} [TransitiveModel N] :
     IsCountableIn N questions.{u} :=
   isCountableIn_union rndBinSeqs_mem (prod_mem omega_mem omega_mem) isCountableIn_rndBinSeqs
     (hasInjectionIn_card_prod_self omega_mem (isCardinalIn_alephNatIn 0) fun _ h ↦ h)
@@ -97,7 +100,7 @@ private theorem isCountableIn_questions {N : Set ZFSet.{u}} [TransitiveModel N] 
 /-- There is an iteration whose stages are nice or use the poset of sequences that avoid narrow
 sets, such that all nice relations of the last model occur and `non(ℳ)` and `cov(ℳ)` are larger
 than `ℵ₁` in the last model. The stages of the second kind are locally compatible. -/
-private theorem exists_nice_or_narrow (M : CTM.{u}) (hGCH : GCHIn M.carrier) {d : EscapeData.{u}}
+theorem exists_nice_or_narrow (M : CTM.{u}) (hGCH : GCHIn M.carrier) {d : EscapeData.{u}}
     (hd : d.In M.carrier) (hdW : d.W = aleph1In M.carrier) {I : ZFSet.{u}} (hI : I ∈ M.carrier)
     (s : Prop) :
     ∃ B : Book M, B.Returns d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) I s ∧

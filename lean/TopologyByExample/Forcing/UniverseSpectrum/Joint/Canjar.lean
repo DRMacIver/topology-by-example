@@ -15,8 +15,11 @@ public import TopologyByExample.Forcing.CoveredNodes.CentredBook
 public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 public import TopologyByExample.Forcing.Universe.Realised
-import all TopologyByExample.Forcing.CanjarIteration.Cardinals
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.CanjarIteration.Cardinals
+import TopologyByExample.Forcing.FSRandom.Bounding
+import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.Universe.Partition
+import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
 # Reusing the Cohen preparation before adding nodes

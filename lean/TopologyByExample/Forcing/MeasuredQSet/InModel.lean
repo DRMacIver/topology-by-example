@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.MeasuredQSet.Arith
 public import TopologyByExample.Forcing.MeasuredQSet.Numbers
 public import TopologyByExample.Forcing.PartitionForcing.Width
-import all TopologyByExample.Forcing.CreatureQSet.Numbers
+import TopologyByExample.Forcing.CreatureQSet.Numbers
 import TopologyByExample.Forcing.PartitionTight.Row
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import Mathlib.Computability.Primrec.List

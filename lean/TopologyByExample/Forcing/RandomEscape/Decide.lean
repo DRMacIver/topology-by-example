@@ -34,7 +34,7 @@ structure Bits {M : CTM.{u}} (b : Book M) (I : ZFSet.{u}) : Prop where
 
 variable {M : CTM.{u}} {b : Book M} {I α i p q : ZFSet.{u}}
 
-private theorem le_of_subset (b : Book M) (ha : Stage M α)
+theorem le_of_subset (b : Book M) (ha : Stage M α)
     (hp : p ∈ fsDomain M.carrier α) (hq : q ∈ fsDomain M.carrier α) (h : q ⊆ p) :
     ZFSet.pair p q ∈ fsIterLe M.carrier b.book α := by
   have href := (fsIterLe_preorder_and_restrict (book := b.book) α ha).1 p hp

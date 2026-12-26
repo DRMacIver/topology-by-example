@@ -12,10 +12,10 @@ public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamond
 public import TopologyByExample.Forcing.InternalForms.Alephs
 public import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Forcing.Internal.Naturals
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import all TopologyByExample.Forcing.FillingAxiom.Consistent
-import all TopologyByExample.Forcing.LindelofCones.Sentences
-import all TopologyByExample.Forcing.OstaszewskiModels.Sentence
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.FillingAxiom.Consistent
+import TopologyByExample.Forcing.LindelofCones.Sentences
+import TopologyByExample.Forcing.OstaszewskiModels.Sentence
 
 /-!
 # The splitting diamond in a transitive model
@@ -28,7 +28,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -40,21 +40,21 @@ open TransitiveModel Runs
 
 /-- One of the finite sets which `C` assigns to `δ` and `n` is contained in `A` and in `δ`. Here `Φ`
 is the set of all finite sets of countable ordinals. -/
-@[expose] def ChosenAt (Φ C A δ n : ZFSet.{u}) : Prop :=
+def ChosenAt (Φ C A δ n : ZFSet.{u}) : Prop :=
   ∃ s ∈ Φ, Tr C δ n s ∧ s ⊆ A ∧ s ⊆ δ
 
 /-- If the set of the numbers chosen by `A` at `δ` is infinite, then all pieces of the partition
 which `G` gives to `δ` meet it in an infinite set. -/
-@[expose] def SplitsAt (w Φ C G A δ : ZFSet.{u}) : Prop :=
+def SplitsAt (w Φ C G A δ : ZFSet.{u}) : Prop :=
   (∀ m ∈ w, ∃ n ∈ w, m ∈ n ∧ ChosenAt Φ C A δ n) →
     ∀ l ∈ w, ∀ m ∈ w, ∃ n ∈ w, m ∈ n ∧ Tr G δ n l ∧ ChosenAt Φ C A δ n
 
 /-- The set `G` gives to each member of `W` a function on the natural numbers. -/
-@[expose] def IsColoring (w W G : ZFSet.{u}) : Prop :=
+def IsColoring (w W G : ZFSet.{u}) : Prop :=
   ∀ δ ∈ W, ∀ n ∈ w, ∃ l ∈ w, Tr G δ n l ∧ ∀ l' ∈ w, Tr G δ n l' → l' = l
 
 /-- The splitting diamond in the transitive model `M`. -/
-@[expose] def SplittingDiamondIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
+def SplittingDiamondIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
   ∀ C ∈ M, ∃ G ∈ M, IsColoring ZFSet.omega (aleph1In M) G ∧
     ∀ A ∈ M, A ⊆ aleph1In M → ∀ E ∈ M, IsClubIn M E →
       ∃ δ ∈ E, SplitsAt ZFSet.omega (b3FinSubsetsIn M (aleph1In M)) C G A δ
@@ -63,12 +63,12 @@ which `G` gives to `δ` meet it in an infinite set. -/
 
 section Syntax
 
-private theorem chosen_def (Φ C A δ n : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+theorem chosen_def (Φ C A δ n : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     ChosenAt (ρ Φ) (ρ C) (ρ A) (ρ δ) (ρ n)) :=
   PureDelta0.bex Φ ((delta0_tr (C + 1) (δ + 1) (n + 1) 0).and
     ((PureDelta0.subset 0 (A + 1)).and (PureDelta0.subset 0 (δ + 1))))
 
-private theorem splits_def (w Φ C G A δ : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+theorem splits_def (w Φ C G A δ : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     SplitsAt (ρ w) (ρ Φ) (ρ C) (ρ G) (ρ A) (ρ δ)) :=
   (PureDelta0.ball w (PureDelta0.bex (w + 1) ((PureDelta0.mem 1 0).and
     (chosen_def (Φ + 2) (C + 2) (A + 2) (δ + 2) 0)))).imp

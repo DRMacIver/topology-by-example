@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.CodePoset
-import all TopologyByExample.Forcing.RandomGuess.CodePoset
 
 /-!
 # The branch which codes a set of ordinals
@@ -83,7 +82,7 @@ private theorem ar_of_code (hT : codeT.{u} T ∈ W) : Ar (reals W) fun s ↦ s �
     Primrec.encode).of_iff fun s ↦ ?_
   exact ⟨fun ⟨_, h, he⟩ ↦ encode_injective he ▸ h, fun h ↦ ⟨s, h, rfl⟩⟩
 
-private theorem restrict_mem (hT : codeT.{u} T ∈ W) (s : Seq) : codeT (restrict T s) ∈ W := by
+theorem restrict_mem (hT : codeT.{u} T ∈ W) (s : Seq) : codeT (restrict T s) ∈ W := by
   have hA := arithClosed_reals (V := W)
   have h := ar_of_code hT
   refine code_mem ?_
@@ -151,7 +150,7 @@ variable {N : CTM.{u}} (h : IsGround V ι r U) (hVN : V ⊆ N.carrier) (hY : Y �
 
 include h in
 omit [TransitiveModel W] in
-private theorem ar_point (hVN : V ⊆ W) (hl : l ∈ aleph1In V) :
+theorem ar_point (hVN : V ⊆ W) (hl : l ∈ aleph1In V) :
     Ar (reals W) fun i ↦ ptX (U l) i = true :=
   ar_mem (S := {i | ptX (U l) i = true}) (hVN (h.ones_mem hl))
 

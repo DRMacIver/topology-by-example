@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.CreatureQSet.ClassLimit
 public import TopologyByExample.Forcing.ProperPreservation.Iterate
 import TopologyByExample.Forcing.ProperPreservation.Model
-import all TopologyByExample.Forcing.ProperPreservation.Iterate
 
 /-!
 # Localization for a class of widths in iterations

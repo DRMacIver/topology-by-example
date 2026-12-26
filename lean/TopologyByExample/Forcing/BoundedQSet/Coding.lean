@@ -87,24 +87,6 @@ def IsCoding (I B A e : ZFSet.{u}) (y : ZFSet.{u} → Prop) (T : ZFSet.{u}) : Pr
   ∀ i ∈ I, Ev fun k ↦ ZFSet.pair i k ∈ A →
     (y i → ¬Has e T k ∅) ∧ (¬y i → ¬Has e T k (zfNat 1))
 
-/-- The elements of `2`. -/
-theorem mem_two {b : ZFSet.{u}} : b ∈ zfNat.{u} 2 ↔ b = ∅ ∨ b = zfNat 1 := by
-  rw [mem_zfNat_nat_iff]
-  constructor
-  · rintro ⟨m, hm, rfl⟩
-    obtain rfl | rfl : m = 0 ∨ m = 1 := by omega
-    · exact .inl rfl
-    · exact .inr rfl
-  · rintro (rfl | rfl)
-    · exact ⟨0, by omega, rfl⟩
-    · exact ⟨1, by omega, rfl⟩
-
-/-- Zero is an element of `2`. -/
-theorem empty_mem_two : (∅ : ZFSet.{u}) ∈ zfNat.{u} 2 := mem_two.mpr (.inl rfl)
-
-/-- One is an element of `2`. -/
-theorem one_mem_two : zfNat.{u} 1 ∈ zfNat.{u} 2 := mem_two.mpr (.inr rfl)
-
 /-- One is not zero. -/
 theorem one_ne_empty : zfNat.{u} 1 ≠ ∅ := fun h ↦ absurd (zfNat_injective (a₁ := 1) (a₂ := 0) h)
   (by omega)
@@ -169,12 +151,14 @@ theorem isCoding_tree (he : IsCode e) (h1 : ∀ k ∈ ZFSet.omega, ¬(h k ∅ �
   refine ⟨ZFSet.sep_subset, fun s hs hn ↦ ?_, fun k hk ⟨h₀, h₁⟩ ↦ ?_, ?_, fun i hi ↦ ?_⟩
   · by_contra h'
     exact hn (ZFSet.mem_sep.mpr ⟨hs, fun ⟨k, hk, b, hb, hse, _⟩ ↦ h' ⟨k, hk, b, hb, hse⟩⟩)
-  · exact h1 k hk ⟨(has_tree he hk empty_mem_two).mp h₀, (has_tree he hk one_mem_two).mp h₁⟩
+  · exact h1 k hk ⟨(has_tree he hk empty_mem_zfNat_two).mp h₀, (has_tree he hk
+    zfNat_one_mem_two).mp h₁⟩
   · obtain ⟨i, hi, h⟩ := h2
     refine ⟨i, hi, ev_iff.mpr (h.mono fun k hk hkB b hb hh ↦ hk hkB b hb ?_)⟩
     exact (has_tree he (zfNat_mem_omega k) hb).mp hh
   · refine ev_iff.mpr ((h3 i hi).mono fun k hk hkA ↦ ?_)
-    rw [has_tree he (zfNat_mem_omega k) empty_mem_two, has_tree he (zfNat_mem_omega k) one_mem_two]
+    rw [has_tree he (zfNat_mem_omega k) empty_mem_zfNat_two, has_tree he (zfNat_mem_omega k)
+      zfNat_one_mem_two]
     exact hk hkA
 
 /-- The values of the function represented by a tree are definable. -/

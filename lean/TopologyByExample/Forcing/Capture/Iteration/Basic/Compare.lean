@@ -82,7 +82,7 @@ def rel (C : Plan V wide) (f i : ZFSet.{u}) :=
 
 /-- Membership in the comparison relation. -/
 theorem mem_rel : ZFSet.pair p q ∈ C.rel f i ↔ C.Valid i p ∧ C.Valid i q ∧ Extends f p q := by
-  rw [rel, Filling.pair_mem_pairSep, mem_pool, mem_pool]
+  rw [rel, pair_mem_pairSep, mem_pool, mem_pool]
 
 /-- The relation belongs to the model. -/
 theorem rel_mem (C : Plan V wide) (hf : f ∈ V) (hi : i ∈ V) : C.rel f i ∈ V :=

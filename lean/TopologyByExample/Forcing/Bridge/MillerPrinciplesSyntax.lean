@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Bridge.MillerPrinciples
 public import TopologyByExample.Forcing.LindelofCones.Syntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.Layer007
 
 /-!
@@ -25,7 +25,8 @@ namespace TopologyByExample.Forcing.MillerSyntax
 
 open PureDelta0 SparseAgreementIn TransitiveModel
 
-private abbrev Body :=
+/-- A condition on a transitive set and six sets. -/
+public abbrev Body :=
   Set ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop
 
 private def Expanded (E : Body.{u}) (T : Set ZFSet.{u}) : Prop :=
@@ -35,7 +36,8 @@ private def Expanded (E : Body.{u}) (T : Set ZFSet.{u}) : Prop :=
     ∃ S ∈ T, (∀ a ∈ T, a ∈ S ↔ ZFSet.IsFunc w P a) ∧
     ∃ Q ∈ T, (∀ B ∈ T, B ∈ Q ↔ B ⊆ W) ∧ E T w κ P W S Q
 
-private def Expressible (E : Body.{u}) : Prop :=
+/-- The condition `E` is given by a pure formula. -/
+@[expose] public def Expressible (E : Body.{u}) : Prop :=
   PureFormula fun T ρ ↦ E T (ρ 5) (ρ 4) (ρ 3) (ρ 2) (ρ 1) (ρ 0)
 
 private theorem expanded_def {E : Body.{u}} (hE : Expressible E) :
@@ -56,7 +58,9 @@ private theorem identify {T : Set ZFSet.{u}} [TransitiveModel T]
   exact ⟨fun hx ↦ ⟨trans ha hx, (h _ (trans ha hx)).mp hx⟩,
     fun ⟨hx, hp⟩ ↦ (h _ hx).mpr hp⟩
 
-private def Interpreted (E : Body.{u}) (T : Set ZFSet.{u}) [TransitiveModel T] : Prop :=
+/-- The condition `E` for `ω`, `ω₁`, the sets of naturals, the functions on `ω`, the sequences of
+sets of naturals and the families of functions of the model `T`. -/
+@[expose] public def Interpreted (E : Body.{u}) (T : Set ZFSet.{u}) [TransitiveModel T] : Prop :=
   E T ZFSet.omega (aleph1In T) (powersetIn T ZFSet.omega) (omegaFunsIn T)
     (funsIn T ZFSet.omega (powersetIn T ZFSet.omega)) (powersetIn T (omegaFunsIn T))
 
@@ -81,7 +85,7 @@ private theorem expanded_iff (E : Body.{u}) (T : Set ZFSet.{u}) [TransitiveModel
       _, funsIn_mem hw hp, fun _ hx ↦ by rw [mem_funsIn hw hp, and_iff_right hx],
       _, powersetIn_mem hf, fun _ hx ↦ by rw [mem_powersetIn hf, and_iff_right hx], h⟩
 
-private theorem closed {E : Body.{0}} (hE : Expressible E)
+public theorem closed {E : Body.{0}} (hE : Expressible E)
     (P : ∀ T : Set ZFSet.{0}, ∀ [TransitiveModel T], Prop)
     (hp : ∀ (T : Set ZFSet.{0}) [TransitiveModel T], Interpreted E T ↔ P T) :
     ∃ φ : ZFFormula, φ.IsSentence ∧
@@ -92,10 +96,11 @@ private theorem closed {E : Body.{0}} (hE : Expressible E)
     (hφ M trans) (fun _ ↦ ∅) (fun _ ↦ empty_mem M)).trans
     ((expanded_iff E M).trans (hp M))
 
-private def InfiniteAt (w b : ZFSet.{u}) : Prop :=
+/-- `b` is an unbounded subset of `w`. -/
+@[expose] public def InfiniteAt (w b : ZFSet.{u}) : Prop :=
   b ⊆ w ∧ ∀ k ∈ w, ∃ n ∈ b, k ∈ n
 
-private theorem infinite_def (w b : ℕ) :
+public theorem infinite_def (w b : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ InfiniteAt (ρ w) (ρ b)) :=
   (subset b w).and (ball w (bex (b + 1) (mem 1 0)))
 
@@ -114,14 +119,15 @@ private def Reaping : Body.{u} := fun T w κ P _ _ _ ↦
     ∀ x ∈ P, ∃ b ∈ B, b ⊆ x ∨ b ∩ x = ∅
 
 private theorem reaping_def : Expressible Reaping.{u} :=
-  PureFormula.ex ((hasInjection_def 0 5).and
+  PureFormula.ex ((PureFormula.hasInjectionIn 0 5).and
     ((ball 0 (infinite_def 7 0)).and (ball 4 (bex 1 ((subset 0 1).or
       (disjoint_def 0 1))))).toPureFormula)
 
-private def AlmostAt (w b a : ZFSet.{u}) : Prop :=
+/-- All members of `b` above some number belong to `a`. -/
+@[expose] public def AlmostAt (w b a : ZFSet.{u}) : Prop :=
   ∃ k ∈ w, ∀ n ∈ b, k ∈ n → n ∈ a
 
-private theorem almost_def (w b a : ℕ) :
+public theorem almost_def (w b a : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ AlmostAt (ρ w) (ρ b) (ρ a)) :=
   bex w (ball (b + 1) ((mem 1 0).imp (mem 0 (a + 2))))
 
@@ -141,7 +147,7 @@ private def Grouping : Body.{u} := fun T w κ P W _ _ ↦
     ∃ b ∈ T, InfiniteAt w b ∧ ∀ d ∈ D, ∃ a ∈ d, AlmostAt w b a
 
 private theorem grouping_def : Expressible Grouping.{u} :=
-  PureFormula.all ((hasInjection_def 0 5).imp
+  PureFormula.all ((PureFormula.hasInjectionIn 0 5).imp
     ((ball 0 ((subset 0 5).and (ball 4 (bex 1 (intervals_def 9 1 0))))).toPureFormula.imp
       (PureFormula.ex ((infinite_def 7 0).and (ball 1 (bex 0
         (almost_def 9 2 0)))).toPureFormula)))
@@ -178,11 +184,11 @@ private def Approximation : Body.{u} := fun T w κ P W S Q ↦
 private theorem approximation_def : Expressible Approximation.{u} :=
   PureFormula.all ((isFunc 2 1 0).toPureFormula.imp
     ((PureFormula.ball 2 (PureFormula.ball 2
-      ((pair_mem 1 0 2).toPureFormula.imp (hasInjection_def 0 7)))).imp
+      ((pair_mem 1 0 2).toPureFormula.imp (PureFormula.hasInjectionIn 0 7)))).imp
       (bex 3 (ball 5 (bex 4 (ball 4 ((pair_mem 1 0 4).imp
         (ball 0 (bex 11 (hit_def 12 10 5 4 3 1 0)))))))).toPureFormula))
 
-private theorem value_iff {x y f i : ZFSet.{u}} (hf : ZFSet.IsFunc x y f) (hi : i ∈ x)
+public theorem value_iff {x y f i : ZFSet.{u}} (hf : ZFSet.IsFunc x y f) (hi : i ∈ x)
     (P : ZFSet.{u} → Prop) :
     (∀ v ∈ y, ZFSet.pair i v ∈ f → P v) ↔ P (apply f i) := by
   refine ⟨fun h ↦ h _ (apply_mem_codomain hf hi) ?_, fun h v _ hv ↦ ?_⟩

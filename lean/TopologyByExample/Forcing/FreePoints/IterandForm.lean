@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.PointFamilies.Internal
 public import TopologyByExample.Forcing.SequentialModels.ForcedFormula
 public import TopologyByExample.Forcing.SequentialModels.LeastOrder
 public import TopologyByExample.Forcing.FarRelationRows.CopyForm
-import all TopologyByExample.Forcing.PointFamilies.Internal
 import TopologyByExample.Forcing.CoherentTree.Truth
 
 /-!

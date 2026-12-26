@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.DiamondModels.Swap
 public import TopologyByExample.Forcing.Sacks.Tree
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.DiamondModels.Swap
 
 /-!
 # Permuting finite binary sequences level by level
@@ -85,7 +84,7 @@ theorem sacks_symmetric {V : Set ZFSet.{u}} [TransitiveModel V] (h : IsLevelwise
         rcases mem_zfNat_two_iff.mp (h.sub hb').2.2 with rfl | rfl
         exacts [hvs.1, hvs.2]
       refine ⟨_, (mem_img_turns h).mpr ⟨turn_mem h hvF, (turn_turn h hvF).symm ▸ hv⟩, ?_,
-        hs empty_mem_zfNat_two, hs one_mem_zfNat_two⟩
+        hs empty_mem_zfNat_two, hs zfNat_one_mem_two⟩
       have h6 := turn_mono h (turn_mem h h4) hvF htv
       rwa [turn_turn h h4] at h6
 
@@ -121,7 +120,7 @@ theorem exchange_levelwise : IsLevelwise (zfNat 2) (exchange c) where
   total n hn i hi := by
     by_cases hc : ZFSet.pair n (zfNat 1) ∈ c
     · rcases mem_zfNat_two_iff.mp hi with rfl | rfl
-      · exact ⟨_, tr_exchange.mpr ⟨hn, hi, one_mem_zfNat_two, .inl ⟨hc, empty_ne_zfNat_one⟩⟩⟩
+      · exact ⟨_, tr_exchange.mpr ⟨hn, hi, zfNat_one_mem_two, .inl ⟨hc, empty_ne_zfNat_one⟩⟩⟩
       · exact ⟨_, tr_exchange.mpr
           ⟨hn, hi, empty_mem_zfNat_two, .inl ⟨hc, empty_ne_zfNat_one.symm⟩⟩⟩
     · exact ⟨i, tr_exchange.mpr ⟨hn, hi, hi, .inr ⟨hc, rfl⟩⟩⟩

@@ -15,7 +15,7 @@ import TopologyByExample.Forcing.OstaszewskiModels.Ground
 import TopologyByExample.Forcing.OstaszewskiModels.Width
 import TopologyByExample.Forcing.PPoint.Recursion
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # Finite sets escaping from compact sets

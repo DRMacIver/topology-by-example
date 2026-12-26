@@ -10,10 +10,10 @@ public import TopologyByExample.Forcing.CompactnessFails.RandomGeneric
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.NoNewReals.Base
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.Examples.RandomCichonBase
-import all TopologyByExample.Forcing.RandomExtension.PartitionReading
-import all TopologyByExample.Forcing.RandomExtension.PartitionGeneric
+import TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.Examples.RandomCichonBase
+import TopologyByExample.Forcing.RandomExtension.PartitionReading
+import TopologyByExample.Forcing.RandomExtension.PartitionGeneric
 
 /-!
 # Levels of a random extension
@@ -342,7 +342,7 @@ theorem IsLevels.random {M : Set ZFSet.{u}} [TransitiveModel M] {N : CTM.{u}}
     refine ⟨_, codeSet_mem (hs aleph1In_mem) hP (hs hE) (hs hS₁) hQ (hs hS₂) hg (hMK hπ) (hMK hA),
       fun β hβ x hx ↦ ?_⟩
     have := hmodel β hβ
-    rw [NoNewReals.pair_mem_pairSep]
+    rw [pair_mem_pairSep]
     constructor
     · rintro ⟨-, -, e, he, heβ, H, hH, hHβ, y, hy, hf, c, hc, hr, hcx⟩
       have hef := ((mem_funsIn omega_mem hκ).mp he).2

@@ -1274,82 +1274,6 @@ section M6bSigmaCentredIter
 -- generalized from `GCHIn` to `2^{ℵ₁} ≤ ℵ₂` via `exists_fsBookkeeping_of_pow1To2`).
 -- On integration, these can be exposed directly from `SigmaCentredAndCompletion.lean`.
 
-/-- Raw `PureDelta0` form of `FSStageGood` with env `0=α, 1=leα, 2=F, 3=ω₁, 4=P₂, 5=CntFuns, 6=∅`.
--/
-private theorem b3_pureDelta0_fsStageGood :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      ((∀ ξ ∈ ρ 3,
-          ∀ q ∈ ρ 4, dom q ⊆ ρ 0 → ZFSet.pair q (ρ 6) ∈ ρ 1 →
-            ∃ r ∈ ρ 4, dom r ⊆ ρ 0 ∧ ZFSet.pair r q ∈ ρ 1 ∧
-              ∃ S ∈ ran (ρ 2), ZFSet.pair (ZFSet.pair ξ ξ) S ∈ ρ 2 ∧
-                ∃ t ∈ S, t ∈ ρ 4 ∧ dom t ⊆ ρ 0 ∧ ZFSet.pair r t ∈ ρ 1) ∧
-       (∀ ξ ∈ ρ 3,
-          ∀ q ∈ ρ 4, dom q ⊆ ρ 0 → ZFSet.pair q (ρ 6) ∈ ρ 1 →
-            ∃ r ∈ ρ 4, dom r ⊆ ρ 0 ∧ ZFSet.pair r q ∈ ρ 1 ∧
-              ∃ S ∈ ran (ρ 2), ZFSet.pair (ZFSet.pair ξ (ρ 6)) S ∈ ρ 2 ∧
-                ∃ t ∈ S, t ∈ ρ 4 ∧ dom t ⊆ ρ 0 ∧ ZFSet.pair r t ∈ ρ 1) ∧
-       (∀ p ∈ ρ 4, dom p ⊆ ρ 0 → ∀ ξ ∈ ρ 3, ∀ η ∈ ρ 3, ∀ ζ ∈ ρ 3,
-          (∀ q ∈ ρ 4, dom q ⊆ ρ 0 → ZFSet.pair q p ∈ ρ 1 →
-            ∃ r ∈ ρ 4, dom r ⊆ ρ 0 ∧ ZFSet.pair r q ∈ ρ 1 ∧
-              ∃ S ∈ ran (ρ 2), ZFSet.pair (ZFSet.pair ξ η) S ∈ ρ 2 ∧
-                ∃ t ∈ S, t ∈ ρ 4 ∧ dom t ⊆ ρ 0 ∧ ZFSet.pair r t ∈ ρ 1) →
-          (∀ q ∈ ρ 4, dom q ⊆ ρ 0 → ZFSet.pair q p ∈ ρ 1 →
-            ∃ r ∈ ρ 4, dom r ⊆ ρ 0 ∧ ZFSet.pair r q ∈ ρ 1 ∧
-              ∃ S ∈ ran (ρ 2), ZFSet.pair (ZFSet.pair η ζ) S ∈ ρ 2 ∧
-                ∃ t ∈ S, t ∈ ρ 4 ∧ dom t ⊆ ρ 0 ∧ ZFSet.pair r t ∈ ρ 1) →
-          (∀ q ∈ ρ 4, dom q ⊆ ρ 0 → ZFSet.pair q p ∈ ρ 1 →
-            ∃ r ∈ ρ 4, dom r ⊆ ρ 0 ∧ ZFSet.pair r q ∈ ρ 1 ∧
-              ∃ S ∈ ran (ρ 2), ZFSet.pair (ZFSet.pair ξ ζ) S ∈ ρ 2 ∧
-                ∃ t ∈ S, t ∈ ρ 4 ∧ dom t ⊆ ρ 0 ∧ ZFSet.pair r t ∈ ρ 1))) ∧
-      (∀ g ∈ ρ 5, ∀ p ∈ ρ 4, dom p ⊆ ρ 0 →
-        ¬ ((∀ γ ∈ ρ 3, ∀ q ∈ ρ 4, dom q ⊆ ρ 0 → ZFSet.pair q p ∈ ρ 1 →
-              ∃ r ∈ ρ 4, dom r ⊆ ρ 0 ∧ ZFSet.pair r q ∈ ρ 1 ∧
-                ∃ ξ ∈ ρ 3, γ ∈ ξ ∧
-                  ∀ q' ∈ ρ 4, dom q' ⊆ ρ 0 → ZFSet.pair q' r ∈ ρ 1 →
-                    ∃ r' ∈ ρ 4, dom r' ⊆ ρ 0 ∧ ZFSet.pair r' q' ∈ ρ 1 ∧
-                      ∃ S ∈ ran g, ZFSet.pair ξ S ∈ g ∧
-                        ∃ t ∈ S, t ∈ ρ 4 ∧ dom t ⊆ ρ 0 ∧ ZFSet.pair r' t ∈ ρ 1) ∧
-           (∀ ξ ∈ ρ 3, ∀ η ∈ ρ 3, ξ ≠ η →
-              ∀ q ∈ ρ 4, dom q ⊆ ρ 0 → ZFSet.pair q p ∈ ρ 1 →
-                (∀ q' ∈ ρ 4, dom q' ⊆ ρ 0 → ZFSet.pair q' q ∈ ρ 1 →
-                  ∃ r' ∈ ρ 4, dom r' ⊆ ρ 0 ∧ ZFSet.pair r' q' ∈ ρ 1 ∧
-                    ∃ S ∈ ran g, ZFSet.pair ξ S ∈ g ∧
-                      ∃ t ∈ S, t ∈ ρ 4 ∧ dom t ⊆ ρ 0 ∧ ZFSet.pair r' t ∈ ρ 1) →
-                (∀ q' ∈ ρ 4, dom q' ⊆ ρ 0 → ZFSet.pair q' q ∈ ρ 1 →
-                  ∃ r' ∈ ρ 4, dom r' ⊆ ρ 0 ∧ ZFSet.pair r' q' ∈ ρ 1 ∧
-                    ∃ S ∈ ran g, ZFSet.pair η S ∈ g ∧
-                      ∃ t ∈ S, t ∈ ρ 4 ∧ dom t ⊆ ρ 0 ∧ ZFSet.pair r' t ∈ ρ 1) →
-                ∀ r ∈ ρ 4, dom r ⊆ ρ 0 → ZFSet.pair r q ∈ ρ 1 → ∀ ζ ∈ ρ 3,
-                  ¬ ((∀ q' ∈ ρ 4, dom q' ⊆ ρ 0 → ZFSet.pair q' r ∈ ρ 1 →
-                        ∃ r' ∈ ρ 4, dom r' ⊆ ρ 0 ∧ ZFSet.pair r' q' ∈ ρ 1 ∧
-                          ∃ S ∈ ran (ρ 2), ZFSet.pair (ZFSet.pair ζ ξ) S ∈ ρ 2 ∧
-                            ∃ t ∈ S, t ∈ ρ 4 ∧ dom t ⊆ ρ 0 ∧ ZFSet.pair r' t ∈ ρ 1) ∧
-                     (∀ q' ∈ ρ 4, dom q' ⊆ ρ 0 → ZFSet.pair q' r ∈ ρ 1 →
-                        ∃ r' ∈ ρ 4, dom r' ⊆ ρ 0 ∧ ZFSet.pair r' q' ∈ ρ 1 ∧
-                          ∃ S ∈ ran (ρ 2), ZFSet.pair (ZFSet.pair ζ η) S ∈ ρ 2 ∧
-                            ∃ t ∈ S, t ∈ ρ 4 ∧ dom t ⊆ ρ 0 ∧ ZFSet.pair r' t ∈ ρ 1)))))) := by
-  have hDomSub (a b : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} => dom (ρ a) ⊆ ρ b) :=
-    PureDelta0.ball_dom a (PureDelta0.mem 0 (b + 1))
-  let shPre : ℕ → ℕ | 0 => 0 | 1 => 1 | 2 => 2 | 3 => 3 | 4 => 4 | _ => 6
-  let shInA1 : ℕ → ℕ | 0 => 6 | 1 => 7 | 2 => 5 | 3 => 1 | 4 => 0 | _ => 10
-  let shInA2 : ℕ → ℕ | 0 => 5 | 1 => 6 | 2 => 4 | 3 => 0 | 4 => 2 | _ => 9
-  let shInA3 : ℕ → ℕ | 0 => 5 | 1 => 6 | 2 => 4 | 3 => 0 | 4 => 1 | _ => 9
-  let shM1 : ℕ → ℕ | 0 => 7 | 1 => 8 | 2 => 9 | 3 => 1 | 4 => 0 | 5 => 4 | _ => 11
-  let shM2 : ℕ → ℕ | 0 => 7 | 1 => 8 | 2 => 9 | 3 => 1 | 4 => 0 | 5 => 3 | _ => 11
-  have hCCC : PureDelta0 _ :=
-    PureDelta0.ball 5 (PureDelta0.ball 5 ((hDomSub 0 2).imp
-      (((PureDelta0.ball 5 (PureDelta0.ball 7 ((hDomSub 0 4).imp ((PureDelta0.pair_mem 0 2 5).imp
-          (PureDelta0.bex 8 ((hDomSub 0 5).and ((PureDelta0.pair_mem 0 1 6).and
-            (PureDelta0.bex 8 ((PureDelta0.mem 3 0).and
-              (pureDelta0_fsInA.reindex shInA1)))))))))).and
-        (PureDelta0.ball 5 (PureDelta0.ball 6 (((PureDelta0.eq 1 0).not).imp
-          (PureDelta0.ball 8 ((hDomSub 0 5).imp ((PureDelta0.pair_mem 0 3 6).imp
-            ((pureDelta0_fsInA.reindex shInA2).imp ((pureDelta0_fsInA.reindex shInA3).imp
-              (PureDelta0.ball 9 ((hDomSub 0 6).imp ((PureDelta0.pair_mem 0 1 7).imp
-                (PureDelta0.ball 9 (((pureDelta0_fsNameMem.reindex shM1).and
-                  (pureDelta0_fsNameMem.reindex shM2)).not)))))))))))))).not)))
-  exact (b3_pureDelta0_fsIsPreorder.reindex shPre).and hCCC
-
 /-- Under `2^{ℵ₁} ≤ ℵ₂` in `M`, there exists a filtered bookkeeping function
 `book : ω₂^M → fsNicePreorders M` such that every active stage (`FSStageGood`) satisfies
 `b3FSIsSigmaCentred`, and every `F` forced to be a `σ`-centred preorder above `α₀` is accepted
@@ -1608,7 +1532,7 @@ private theorem m6b_cohen1_exists_disagree {M : Set ZFSet.{u}} [TransitiveModel 
 
 /-- `b3MAaleph1SigmaCentred M` implies `¬ CHIn M` (via the countable `σ`-centred poset `Add(ω, 1)`).
 -/
-private theorem m6b_ma_aleph1_sigmaCentred_implies_not_chIn
+theorem m6b_ma_aleph1_sigmaCentred_implies_not_chIn
     {M : Set ZFSet.{u}} [TransitiveModel M] (hMA : b3MAaleph1SigmaCentred M) :
     ¬ CHIn M := by
   intro hCH

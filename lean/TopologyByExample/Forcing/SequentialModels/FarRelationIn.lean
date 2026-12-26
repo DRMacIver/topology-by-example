@@ -5,12 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Bridge.MillerPrinciplesCoding
 public import TopologyByExample.Forcing.Layer009
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.LindelofCones.Sentences
 public import TopologyByExample.Forcing.SequentialModels.FarRelation
+public import TopologyByExample.Forcing.InternalForms.Codes
 import TopologyByExample.Forcing.InternalForms.Alephs
-import TopologyByExample.Forcing.InternalForms.Codes
 
 /-!
 # Free sequences of pairs of sets of natural numbers in a transitive model
@@ -72,7 +73,7 @@ section Syntax
 
 open PureDelta0
 
-private theorem isFarOn_def (w p R : ℕ) :
+theorem isFarOn_def (w p R : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ IsFarOn (ρ w) (ρ p) (ρ R)) :=
   (ball p (ball (p + 1) ((pair_mem 1 0 (R + 2)).imp (pair_mem 0 1 (R + 2))))).and
   ((ball p (ball (p + 1) ((pair_mem 1 0 (R + 2)).imp (ball 1 (mem 0 1).not)))).and
@@ -90,7 +91,7 @@ private theorem isSplittingFarOn_def (w p R : ℕ) :
     ((pair_mem 1 0 (R + 3)).and ((ball (w + 3) (bex 3 ((mem 1 0).and (mem 0 3)))).and
       (ball (w + 3) (bex 3 ((mem 1 0).and (mem 0 2)))))))))
 
-private theorem isFreeSequenceOn_def (o p w R A B : ℕ) :
+theorem isFreeSequenceOn_def (o p w R A B : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
       IsFreeSequenceOn T (ρ o) (ρ p) (ρ w) (ρ R) (ρ A) (ρ B)) :=
   (isFunc o p A).toPureFormula.and ((isFunc o p B).toPureFormula.and
@@ -130,9 +131,10 @@ private noncomputable abbrev W := ord aleph1In_univ
 private noncomputable abbrev P := nat.pow
 
 /-- The relation given by a set of pairs. -/
-private def far (R : ZFSet.{0}) (A B : Set ℕ) : Prop := ZFSet.pair (P.enc A) (P.enc B) ∈ R
+@[expose] def far (R : ZFSet.{0}) (A B : Set ℕ) : Prop :=
+  ZFSet.pair (nat.pow.enc A) (nat.pow.enc B) ∈ R
 
-private theorem sub_iff {A B : Set ℕ} : P.enc A ⊆ P.enc B ↔ A ⊆ B := nat.subsetCode_subset_iff
+theorem sub_iff {A B : Set ℕ} : nat.pow.enc A ⊆ nat.pow.enc B ↔ A ⊆ B := nat.subsetCode_subset_iff
 
 private theorem union_iff {A B C : Set ℕ} : P.enc C = P.enc A ∪ P.enc B ↔ C = A ∪ B := by
   have h : P.enc A ∪ P.enc B = P.enc (A ∪ B) := by
@@ -141,12 +143,12 @@ private theorem union_iff {A B C : Set ℕ} : P.enc C = P.enc A ∪ P.enc B ↔ 
       nat.mem_subsetCode, Set.mem_union, or_and_right, exists_or]
   rw [h, P.inj.eq_iff]
 
-private theorem compl_iff {C D : Set ℕ} :
-    (∀ n ∈ ZFSet.omega, n ∈ P.enc D ↔ n ∉ P.enc C) ↔ D = Cᶜ :=
+theorem compl_iff {C D : Set ℕ} :
+    (∀ n ∈ ZFSet.omega, n ∈ nat.pow.enc D ↔ n ∉ nat.pow.enc C) ↔ D = Cᶜ :=
   nat.all_iff.trans (Iff.trans (forall_congr' fun _ ↦ iff_congr nat.enc_mem
     (not_congr nat.enc_mem)) (Set.ext_iff (a := D) (b := Cᶜ)).symm)
 
-private theorem isFar_iff {R : ZFSet.{0}} :
+theorem isFar_iff {R : ZFSet.{0}} :
     IsFarOn ZFSet.omega (powersetIn univ ZFSet.omega) R ↔ IsFar (far R) := by
   have h : IsFar (far R) ↔ (∀ A B, far R A B → far R B A) ∧
       (∀ A B, far R A B → ∀ n ∈ A, n ∉ B) ∧
@@ -165,8 +167,8 @@ private theorem isFar_iff {R : ZFSet.{0}} :
   simp only [P.all_iff, P.ex_iff, sub_iff, union_iff, compl_iff, hd]
   rfl
 
-private theorem unbounded_iff {b : Set ℕ} :
-    (∀ k ∈ ZFSet.omega, ∃ n ∈ P.enc b, k ∈ n) ↔ b.Infinite :=
+theorem unbounded_enc_iff {b : Set ℕ} :
+    (∀ k ∈ ZFSet.omega, ∃ n ∈ nat.pow.enc b, k ∈ n) ↔ b.Infinite :=
   Iff.trans (nat.all_iff.trans (forall_congr' fun _ ↦ nat.ex_subset_iff.trans
     (exists_congr fun _ ↦ and_comm.trans (and_congr_left' nat_mem_nat)))) forall_exists_lt_iff
 
@@ -178,13 +180,15 @@ private theorem unbounded_inter_iff {b A : Set ℕ} :
 
 private theorem isSplittingFar_iff {R : ZFSet.{0}} :
     IsSplittingFarOn ZFSet.omega (powersetIn univ ZFSet.omega) R ↔ IsSplittingFar (far R) :=
-  P.all_iff.trans (forall_congr' fun _ ↦ imp_congr unbounded_iff (P.ex_iff.trans
+  P.all_iff.trans (forall_congr' fun _ ↦ imp_congr unbounded_enc_iff (P.ex_iff.trans
     (exists_congr fun _ ↦ P.ex_iff.trans (exists_congr fun _ ↦ and_congr_right' (and_congr
       unbounded_inter_iff unbounded_inter_iff)))))
 
-private theorem isFreeSequence_iff {R : ZFSet.{0}} {A B : CountableOrdinal → Set ℕ} :
+theorem isFreeSequence_iff {R : ZFSet.{0}} {A B : CountableOrdinal → Set ℕ} :
     IsFreeSequenceOn univ (aleph1In univ) (powersetIn univ ZFSet.omega) ZFSet.omega R
-      (W.graph P A) (W.graph P B) ↔ IsFreeSequenceOfPairs (far R) A B := by
+      ((UniverseCode.ord aleph1In_univ).graph nat.pow A)
+      ((UniverseCode.ord aleph1In_univ).graph nat.pow B) ↔
+        IsFreeSequenceOfPairs (far R) A B := by
   rw [IsFreeSequenceOn, and_iff_right (W.isFunc_graph P A), and_iff_right (W.isFunc_graph P B)]
   have hv {f : CountableOrdinal → Set ℕ} {ξ : CountableOrdinal} {n : ℕ} :
       (∃ b ∈ powersetIn univ ZFSet.omega, ZFSet.pair (W.enc ξ) b ∈ W.graph P f ∧

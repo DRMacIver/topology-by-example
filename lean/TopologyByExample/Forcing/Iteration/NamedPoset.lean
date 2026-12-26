@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.Examples.PFADefs
 public import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Iteration.MixName
-import all TopologyByExample.Forcing.QSetIteration.Truth
+import TopologyByExample.Forcing.Iteration.MixName
+import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!
 # Names for posets with a property

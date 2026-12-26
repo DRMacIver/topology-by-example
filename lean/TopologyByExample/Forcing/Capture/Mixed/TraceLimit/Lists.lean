@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.TraceStep.Successor
 public import TopologyByExample.Forcing.Capture.Mixed.TracePlay.Solution
-import all TopologyByExample.Forcing.NoNewReals.NameChain
+import TopologyByExample.Forcing.NoNewReals.NameChain
 
 /-!
 # Simultaneous evaluation of lifted models

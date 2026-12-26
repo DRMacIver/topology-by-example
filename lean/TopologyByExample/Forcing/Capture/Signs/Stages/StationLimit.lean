@@ -15,6 +15,7 @@ public import TopologyByExample.Forcing.ProperModels.Stem
 public import TopologyByExample.Forcing.Capture.Signs.Stages.SectionTests
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.Scores
 import TopologyByExample.Forcing.Examples.CohenGaps
+import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Limits of values at the signs of names
@@ -293,7 +294,7 @@ theorem exists_table (hg : g ∈ sections N S B) :
   have : ∃ e ∈ N, e ∈ B ∧ ∀ w ∈ S, w ∈ e ↔ ∃ c ∈ S, ∃ t ∈ S, ∃ i ∈ S, ∃ y ∈ S, ∃ r ∈ S,
       ∃ s ∈ S, r = ZFSet.pair c t ∧ s = ZFSet.pair r i ∧ w = ZFSet.pair s y ∧
         ZFSet.pair c (ZFSet.pair s y) ∈ E := by
-    elem_witness [pure_right]
+    elem_witness [pair_pair_mem]
     exact test_witness hk hB (by trace_def a)
   obtain ⟨e, he, heB, h'⟩ := this
   refine ⟨e, he, heB, c, hc, fun t ht i hi y hy ↦ ?_⟩

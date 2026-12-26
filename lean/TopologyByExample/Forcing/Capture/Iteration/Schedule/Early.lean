@@ -44,7 +44,7 @@ theorem sections (hT : T ∈ V) (hw : w ∈ V) (hA : A ∈ V) (hs : ∀ x ∈ A,
     exact ZFSet.pair_mem_prod.mpr ⟨hi, ht⟩
   have hi := apply_mem_codomain hf.1 hx
   refine ⟨_, hi, ZFSet.ext fun t ↦ ?_⟩
-  rw [ZFSet.mem_sep, Filling.pair_mem_pairSep]
+  rw [ZFSet.mem_sep, pair_mem_pairSep]
   refine ⟨fun ht ↦ ⟨hs _ hx ht, hi, hs _ hx ht, x, hx, rfl, ht⟩, ?_⟩
   rintro ⟨-, -, -, y, hy, he, ht⟩
   rw [hf.apply_inj hx hy he]

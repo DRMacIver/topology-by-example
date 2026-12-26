@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.CoherentTree.Martin
 public import TopologyByExample.Forcing.SouslinExtension.Profile
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.RandomExtension.Borel

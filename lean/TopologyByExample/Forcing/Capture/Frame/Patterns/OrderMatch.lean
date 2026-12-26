@@ -56,13 +56,13 @@ theorem symm : OrderMatch Q P (fun q p ↦ R p q) where
 theorem function : ZFSet.IsFunc P.P Q.P (ZFSet.pairSep R P.P Q.P) := by
   refine ⟨Filling.pairSep_subset, fun p hp ↦ ?_⟩
   obtain ⟨q, hq, hu⟩ := I.forward p hp
-  exact ⟨q, Filling.pair_mem_pairSep.mpr ⟨hp, hq⟩, fun t ht ↦ hu t
-    (Filling.pair_mem_pairSep.mp ht).2⟩
+  exact ⟨q, pair_mem_pairSep.mpr ⟨hp, hq⟩, fun t ht ↦ hu t
+    (pair_mem_pairSep.mp ht).2⟩
 
 /-- Evaluation at a matched pair. -/
 theorem eval (hp : p ∈ P.P) (hq : q ∈ Q.P) (h : R p q) :
     apply (ZFSet.pairSep R P.P Q.P) p = q :=
-  apply_eq_of_mem (isFunction_of_isFunc I.function) (Filling.pair_mem_pairSep.mpr ⟨hp, hq, h⟩)
+  apply_eq_of_mem (isFunction_of_isFunc I.function) (pair_mem_pairSep.mpr ⟨hp, hq, h⟩)
 
 /-- The value of the function is matched with its argument. -/
 theorem matched (hp : p ∈ P.P) : R p (apply (ZFSet.pairSep R P.P Q.P) p) := by

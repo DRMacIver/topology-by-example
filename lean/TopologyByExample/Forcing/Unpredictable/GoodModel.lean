@@ -17,8 +17,7 @@ import TopologyByExample.Forcing.Proper.CountableGeneric
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.PFADefs
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Countable submodels of the ground model at stationary many heights
@@ -93,7 +92,7 @@ theorem meets_maxAntichain (hG : IsGeneric P G) {A : ZFSet.{u}} (hA : A ∈ V)
 end Meets
 
 /-- Finitely many members of an ordinal without largest element have an upper bound in it. -/
-private theorem exists_bound {e : ZFSet.{u}} (ho : e.IsOrdinal) (hl : ∀ b ∈ e, ∃ c ∈ e, b ∈ c)
+theorem exists_bound {e : ZFSet.{u}} (ho : e.IsOrdinal) (hl : ∀ b ∈ e, ∃ c ∈ e, b ∈ c)
     (hne : ∃ b, b ∈ e) {s : Set ZFSet.{u}} (hs : s.Finite) (h : ∀ x ∈ s, x ∈ e) :
     ∃ b ∈ e, ∀ x ∈ s, x ∈ b := by
   induction s, hs using Set.Finite.induction_on with

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.Transfer
-import all TopologyByExample.Forcing.Examples.PFAModelCore
+import TopologyByExample.Forcing.Examples.PFAModelCore
 import TopologyByExample.Forcing.Boolean.Equality
 
 /-!

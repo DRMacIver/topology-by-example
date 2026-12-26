@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Miller.Proper
-import all TopologyByExample.Forcing.Examples.LaverModel
+import TopologyByExample.Forcing.Examples.LaverModel
 
 /-!
 # The chain condition for Miller iteration

@@ -38,6 +38,10 @@ abbrev Seq := List Str
 /-- The length of the strings at level `j`. -/
 def len (j : ℕ) : ℕ := (j + 1) * (j + 1)
 
+/-- The length of the strings at a level is primitive recursive. -/
+theorem primrec_len : Primrec len :=
+  Primrec.nat_mul.comp (Primrec.succ.comp .id) (Primrec.succ.comp .id)
+
 variable {𝒱 𝒩 : Set (Set ℕ)} {ι : Type*} {x : ι → ℕ → Bool} {Y : Set ι} {T T' : Set Seq}
   {s t : Seq} {v w : Str} {l : ι}
 

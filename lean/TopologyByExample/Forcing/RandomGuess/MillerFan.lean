@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Miller.Stem
 public import TopologyByExample.Forcing.Miller.Poset
 public import TopologyByExample.Forcing.RandomGuess.Switch
-import all TopologyByExample.Forcing.PartitionTight.Closure
+import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.FilterMiller.Coding
 import TopologyByExample.Forcing.Miller.Definable
 

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.PointKept.Run
 import TopologyByExample.Forcing.MeasuredModel.Family
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Existence of runs

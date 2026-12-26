@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.Capture.Signs.Letters.ExamLimit
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ModelArithmetic
 public import TopologyByExample.Forcing.Capture.Signs.Models.ExpandedCodes
 import TopologyByExample.Forcing.Examples.CohenGaps
+import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Readings of names inside an elementary submodel
@@ -112,7 +113,7 @@ theorem exists_matches (hk : ForcingModel C.poset θ N) (hI : I ∈ N) (hS : S �
   have hk := hk.toElemModel
   unfold Matches at *
   generalize C.poset.P = P at *
-  elem_witness [rnd_pureDelta0_pairPairMem, pure_right]
+  elem_witness [rnd_pureDelta0_pairPairMem, pair_pair_mem]
   obtain ⟨e, he, hh⟩ := hh
   exact ⟨e, hk.down (hk.member hL) he, he, hh⟩
 

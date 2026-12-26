@@ -18,7 +18,6 @@ import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.AutomorphismModels.Silver.RandomLists
 import TopologyByExample.Forcing.TrivialMiller.Reading
 import TopologyByExample.Forcing.TrivialMiller.RandomStep
-import all TopologyByExample.Forcing.TrivialMiller.RandomStep
 
 /-!
 # Random forcing keeps points off narrow lists of strings

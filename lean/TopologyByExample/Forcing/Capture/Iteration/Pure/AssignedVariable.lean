@@ -41,11 +41,11 @@ theorem CaptureEvents.Code.common_column {V : Set ZFSet.{u}} [TransitiveModel V]
     ⟨t, ht, he.down h h₁, hf.down h h₂⟩
   refine ⟨_, hc, fun G hg ↦ ⟨?_, ?_⟩⟩
   · rintro ⟨p, hp, ha⟩
-    obtain ⟨-, -, t, -, h₁, h₂⟩ := Filling.pair_mem_pairSep.mp ha
+    obtain ⟨-, -, t, -, h₁, h₂⟩ := pair_mem_pairSep.mp ha
     exact ⟨t, ⟨p, hp, h₁⟩, p, hp, h₂⟩
   rintro ⟨t, ⟨p, hp, ha⟩, hb⟩
   obtain ⟨q, hq, hqp, hh⟩ := hf.meet hg hp hb
-  exact ⟨_, hq, Filling.pair_mem_pairSep.mpr
+  exact ⟨_, hq, pair_mem_pairSep.mpr
     ⟨hg.subset hq, ZFSet.omega_zero, t, (he.parts ha).2, he.down hqp ha, hh⟩⟩
 
 namespace CaptureIteration.Plan.GuideLink

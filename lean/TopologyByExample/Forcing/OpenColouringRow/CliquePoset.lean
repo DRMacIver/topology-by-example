@@ -11,8 +11,7 @@ import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.Examples.OCAModel
-import all TopologyByExample.Forcing.OpenColouringRow.NamedSlices
+import TopologyByExample.Forcing.Examples.OCAModel
 
 /-!
 # The clique poset of an open colouring and posets with countable traces

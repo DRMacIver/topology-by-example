@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Layer012
-import all TopologyByExample.Forcing.Layer012
-import all TopologyByExample.Forcing.Constructible.Axioms
+import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.Internal.DependentChoice
@@ -89,7 +88,7 @@ theorem Bin.mem_of_subset (hx : Bin α x) (hy : Bin β y) (h : x ⊆ y) (hξ : �
 /-- Domains of a binary sequence are unique. -/
 theorem Bin.dom_eq (hx : Bin α x) : dom x = α := dom_eq_of_isFunc hx
 
-private theorem mem_cut (hx : Bin α x) :
+theorem mem_cut (hx : Bin α x) :
     ZFSet.pair ξ b ∈ restrictBin x β ↔ ZFSet.pair ξ b ∈ x ∧ ξ ∈ β := by
   rw [mem_restrictBin]
   constructor
@@ -151,7 +150,7 @@ private theorem near_def (i j : ℕ) : DefinablePred M (fun ρ ↦ Near (ρ i) (
   (PPointLimit.def_sdiff (V := M) (R := fun ρ ↦ IsFiniteIn M (ρ 0))
     definable1_isFiniteIn i j).of_iff fun _ hρ ↦ near_iff (hρ i) (hρ j)
 
-private theorem bin_def (i j : ℕ) : DefinablePred M (fun ρ ↦ Bin (ρ i) (ρ j)) :=
+theorem bin_def (i j : ℕ) : DefinablePred M (fun ρ ↦ Bin (ρ i) (ρ j)) :=
   ((delta0Pred_isFunc (zfNat_two_mem (M := M))).toDefinable.reindex
     (fun | 0 => i | _ => j)).of_iff fun _ _ ↦ Iff.rfl
 
@@ -177,24 +176,25 @@ theorem countable_of_relation {P Q : ZFSet.{u}} (hP : P ∈ M) (hQ : Q ∈ M)
 
 /-! ### Splicing -/
 
-private def splice (β v y : ZFSet.{u}) : ZFSet.{u} := v ∪ (y \ restrictBin y β)
+/-- The sequence `y` with its values below `β` replaced by `v`. -/
+@[expose] def splice (β v y : ZFSet.{u}) : ZFSet.{u} := v ∪ (y \ restrictBin y β)
 
-private theorem mem_splice (hy : Bin γ y) : ZFSet.pair ξ b ∈ splice β v y ↔
+theorem mem_splice (hy : Bin γ y) : ZFSet.pair ξ b ∈ splice β v y ↔
     ZFSet.pair ξ b ∈ v ∨ (ZFSet.pair ξ b ∈ y ∧ ξ ∉ β) := by
   rw [splice, ZFSet.mem_union, ZFSet.mem_sdiff, mem_cut hy]
   tauto
 
-private theorem splice_mem (hv : v ∈ M) (hy : y ∈ M) (hβ : β ∈ M) : splice β v y ∈ M :=
+theorem splice_mem (hv : v ∈ M) (hy : y ∈ M) (hβ : β ∈ M) : splice β v y ∈ M :=
   union_mem hv (sdiff_mem hy (restrictBin_mem hy hβ))
 
-private theorem splice_subset : splice β v y ⊆ v ∪ y := by
+theorem splice_subset : splice β v y ⊆ v ∪ y := by
   intro z hz
   rw [splice, ZFSet.mem_union, ZFSet.mem_sdiff] at hz
   exact ZFSet.mem_union.mpr (hz.imp_right And.left)
 
 private theorem subset_splice : v ⊆ splice β v y := fun _ hz ↦ ZFSet.mem_union.mpr (Or.inl hz)
 
-private theorem splice_bin (hv : Bin β v) (hy : Bin γ y) (h : β ⊆ γ) :
+theorem splice_bin (hv : Bin β v) (hy : Bin γ y) (h : β ⊆ γ) :
     Bin γ (splice β v y) := by
   refine .mk (fun z hz ↦ ?_) (fun ξ hξ ↦ ?_) fun ξ b c hb hc ↦ ?_
   · rcases ZFSet.mem_union.mp (splice_subset hz) with hz | hz

@@ -19,7 +19,7 @@ import TopologyByExample.Forcing.ProperModels.Assembly
 import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.BorelGuesses.TreeStep
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # Borel guesses are missed after the last step

@@ -33,7 +33,7 @@ open TransitiveModel UniverseProfile
 
 /-- The natural numbers inject into the pairs of a pair of natural numbers and a member of a
 nonempty set. -/
-private theorem omega_injects_labelled {N : Set ZFSet.{u}} [TransitiveModel N] {F : ZFSet.{u}}
+theorem omega_injects_labelled {N : Set ZFSet.{u}} [TransitiveModel N] {F : ZFSet.{u}}
     (hF : F ∈ N) (h0 : ∅ ∈ F) : HasInjectionIn N ZFSet.omega
       (ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) F) := by
   have hω : ZFSet.omega.{u} ∈ N := omega_mem

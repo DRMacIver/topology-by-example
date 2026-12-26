@@ -28,7 +28,6 @@ namespace TopologyByExample.Forcing.Capture
 
 open TransitiveModel
 
-
 open Trace CreatureQSet CreatureQSet.Params PartitionForcing
 open Filter (atTop)
 
@@ -72,12 +71,12 @@ theorem exists_closed (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
   obtain ⟨δ, hδ, -, h⟩ := exists_height hA hΞ h0 (by
     intro a ha
     obtain ⟨ξ, hξ, hh⟩ := safe_bound hmv F hs hl hv hy he hi hH (trans hA ha)
-    exact ⟨ξ, hv.aleph1.symm ▸ hξ, Filling.pair_mem_pairSep.mpr ⟨ha, hξ, hh⟩⟩)
+    exact ⟨ξ, hv.aleph1.symm ▸ hξ, pair_mem_pairSep.mpr ⟨ha, hξ, hh⟩⟩)
   rw [hv.aleph1] at hδ
   refine ⟨δ, hδ, fun a ha ↦ ?_⟩
   obtain ⟨ξ, hξ, hh⟩ := h a ((fin_iff h1).mpr ⟨ha.1, fun _ hx ↦
     isOrdinal_aleph1In.isTransitive _ hδ (ha.2 hx)⟩) ha.1 ha.2
-  exact ⟨ξ, hξ, (Filling.pair_mem_pairSep.mp hh).2.2⟩
+  exact ⟨ξ, hξ, (pair_mem_pairSep.mp hh).2.2⟩
 
 /-- The choices for a finite prescription restricted to the countable ordinal
 are eventually compatible with all members of the prescription separately. -/

@@ -10,9 +10,8 @@ public import TopologyByExample.Forcing.Constructible.Axioms
 public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.CountablyClosedPart1
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.Layer017
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Layer017
 
 /-!
 # A model of 𝔱 = 𝔠 = 2^ℵ₂ = ℵ₃

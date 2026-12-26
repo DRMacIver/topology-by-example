@@ -27,29 +27,32 @@ namespace TopologyByExample.Forcing.SparseAgreementIn
 
 open Set Filter Function Cardinal SelectionPrinciples
 
-private abbrev U := (Set.univ : Set ZFSet.{0})
+/-- The universe as a transitive model. -/
+public abbrev U := (Set.univ : Set ZFSet.{0})
 
-private abbrev I := (Ordinal.omega 1 : Ordinal.{0}).ToType
+/-- The countable ordinals as a type. -/
+public abbrev I := (Ordinal.omega 1 : Ordinal.{0}).ToType
 
-private def code (a : ℕ → ℕ) : ZFSet.{0} :=
+/-- The set-theoretic function with the values of `a : ℕ → ℕ`. -/
+@[expose] public def code (a : ℕ → ℕ) : ZFSet.{0} :=
   funGraph ZFSet.omega (fun n ↦ zfNat (a (invFun zfNat n.val)))
 
-private theorem code_mem (a : ℕ → ℕ) : code a ∈ omegaFunsIn U :=
+public theorem code_mem (a : ℕ → ℕ) : code a ∈ omegaFunsIn U :=
   mem_omegaFunsIn.mpr ⟨mem_univ _, isFunc_funGraph (fun _ ↦ zfNat_mem_omega _)⟩
 
-private theorem apply_code (a : ℕ → ℕ) (n : ℕ) :
+public theorem apply_code (a : ℕ → ℕ) (n : ℕ) :
     apply (code a) (zfNat n) = zfNat (a n) := by
   unfold code
   rw [apply_funGraph _ (zfNat_mem_omega n)]
   exact congrArg (fun i ↦ zfNat (a i)) (leftInverse_invFun zfNat_injective n)
 
-private theorem code_injective : Injective code := by
+public theorem code_injective : Injective code := by
   intro a b h
   funext n
   apply zfNat_injective.{0}
   rw [← apply_code, ← apply_code, h]
 
-private theorem exists_code {f : ZFSet.{0}} (hf : f ∈ omegaFunsIn U) :
+public theorem exists_code {f : ZFSet.{0}} (hf : f ∈ omegaFunsIn U) :
     ∃ a : ℕ → ℕ, code a = f := by
   have hf' := (mem_omegaFunsIn.mp hf).2
   choose a ha using fun n ↦ mem_omega_iff.mp (apply_mem_codomain hf' (zfNat_mem_omega n))
@@ -61,7 +64,7 @@ private theorem exists_code {f : ZFSet.{0}} (hf : f ∈ omegaFunsIn U) :
   obtain ⟨k, hk⟩ := mem_omega_iff.mp n.property
   rw [hk, apply_code, ha]
 
-private theorem bounded_iff {a : ℕ → ℕ} :
+public theorem bounded_iff {a : ℕ → ℕ} :
     (∀ i ∈ ZFSet.omega, apply (code a) i ⊆ i) ↔ ∀ i, a i ≤ i := by
   constructor
   · intro h i
@@ -91,16 +94,16 @@ private theorem avoid_iff {a f g : ℕ → ℕ} :
   rw [eventually_nat_iff, not_frequently]
   simp only [apply_code, ne_eq, zfNat_injective.eq_iff]
 
-private theorem countable_iff {C : ZFSet.{0}} :
+public theorem countable_iff {C : ZFSet.{0}} :
     HasInjectionIn U C ZFSet.omega ↔ Countable C := by
   rw [hasInjectionIn_univ_iff, card_omega, ← Cardinal.mk_le_aleph0_iff, ZFSet.cardinalMk_coe_sort]
   simp
 
-private theorem card_range_le {α : Type} (f : α → ZFSet.{0}) :
+public theorem card_range_le {α : Type} (f : α → ZFSet.{0}) :
     ZFSet.card (ZFSet.range f) ≤ #α := by
   simpa using ZFSet.lift_card_range_le (f := f)
 
-private theorem same_iff {a b : ℕ → ℕ} {k : ℕ} :
+public theorem same_iff {a b : ℕ → ℕ} {k : ℕ} :
     apply (code a) (zfNat k) = apply (code b) (zfNat k) ↔ a k = b k := by
   rw [apply_code, apply_code, zfNat_injective.eq_iff]
 
@@ -161,7 +164,7 @@ private theorem to_ambient (h : SparseAgreementIn U) : SparseAgreement := by
   by_contra hn
   exact avoid_iff.mp (ha _ ((he _).mpr ⟨α, rfl⟩) hn) hα
 
-private theorem enumerate {X : ZFSet.{0}} (hi : HasInjectionIn U X (aleph1In U))
+public theorem enumerate {X : ZFSet.{0}} (hi : HasInjectionIn U X (aleph1In U))
     (hn : ¬ Countable X) : Nonempty (I ≃ X) := by
   have hlt : ℵ₀ < ZFSet.card X := by
     apply lt_of_not_ge

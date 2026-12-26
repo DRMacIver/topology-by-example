@@ -11,8 +11,8 @@ public import TopologyByExample.Forcing.AutomorphismModels.LocalRows
 public import TopologyByExample.Forcing.TrivialInPowerRows.Reflect
 import TopologyByExample.Forcing.SouslinFree.Countable.Family
 import TopologyByExample.Forcing.Unpredictable.Relation
-import all TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
-import all TopologyByExample.Forcing.AutomorphismModels.LocallyInduced
+import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
+import TopologyByExample.Forcing.AutomorphismModels.LocallyInduced
 
 /-!
 # First-order formulas for lifted automorphisms

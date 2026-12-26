@@ -67,7 +67,7 @@ open TransitiveModel
 theorem mem_runs {W x b ξ n m : ZFSet.{u}} : ZFSet.pair ξ (ZFSet.pair n m) ∈ runs W x b ↔
     ξ ∈ W ∧ n ∈ ZFSet.omega ∧ m ∈ ZFSet.omega ∧
       ∃ y, ZFSet.pair ξ y ∈ x ∧ ∀ i ∈ m, n ⊆ i → ZFSet.pair i b ∈ y := by
-  rw [runs, Filling.pair_mem_pairSep, ZFSet.pair_mem_prod]
+  rw [runs, pair_mem_pairSep, ZFSet.pair_mem_prod]
   constructor
   · rintro ⟨h1, -, n', hn, m', hm, he, y, -, h⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
@@ -127,33 +127,6 @@ theorem hasRuns_of_catches {N₀ : Set ZFSet.{u}} [TransitiveModel N₀] {x : ZF
   obtain ⟨ξ, hξ, hr⟩ := hc _ (h1 m hm)
   exact ⟨ξ, hξ, (mem_runs.mp hr).2.2.2⟩
 
-/-- A finite sequence has an extension of any length by a constant value. -/
-private theorem exists_const_extension {s b : ZFSet.{u}} (hs : s ∈ rndBinSeqs.{u})
-    (hb : b ∈ zfNat.{u} 2) (m : ℕ) : ∃ t ∈ rndBinSeqs.{u}, s ⊆ t ∧ zfNat.{u} m ⊆ dom t ∧
-      ∀ i ∈ dom t, i ∉ dom s → ZFSet.pair i b ∈ t := by
-  induction m with
-  | zero => exact ⟨s, hs, fun _ h ↦ h, fun _ h ↦ (ZFSet.notMem_empty _ h).elim,
-      fun _ h h' ↦ (h' h).elim⟩
-  | succ m ih =>
-    obtain ⟨t, ht, hst, hmt, hc⟩ := ih
-    have htF := rndBinSeqs_subset_finSeqs ht
-    have hbω : b ∈ ZFSet.omega.{u} := isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2) hb
-    refine ⟨snoc t b, snoc_mem_rndBinSeqs ht hb, fun _ h ↦ subset_snoc _ _ (hst h),
-      fun i hi ↦ ?_, fun i hi his ↦ ?_⟩
-    · rw [dom_snoc htF hbω]
-      obtain ⟨l, hl⟩ := mem_omega_iff.mp (finSeqs_dom_mem_omega htF)
-      obtain ⟨j, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _
-        (zfNat_mem_omega (m + 1)) hi)
-      rw [hl] at hmt ⊢
-      change zfNat j ∈ zfNat (l + 1)
-      rw [zfNat_mem_iff] at hi ⊢
-      have := zfNat_subset_iff.mp hmt
-      omega
-    · rw [dom_snoc htF hbω] at hi
-      rcases ZFSet.mem_insert_iff.mp hi with rfl | hi
-      · exact mem_snoc.mpr (.inl rfl)
-      · exact subset_snoc _ _ (hc i hi his)
-
 /-- If the initial segments of a sequence catch the cones, then the relations of its runs catch the
 families of intervals. -/
 theorem Catches.runs {x : ZFSet.{u}} (h : Catches (aleph1In N) (segments (aleph1In N) x) cones N)
@@ -175,7 +148,7 @@ theorem Catches.runs {x : ZFSet.{u}} (h : Catches (aleph1In N) (segments (aleph1
   · exact ZFSet.pair_mem_prod.mpr ⟨hn, hm⟩
   · exact ⟨m, hm, rfl⟩
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
-  obtain ⟨t, ht, hst, hmt, htc⟩ := exists_const_extension hs hb m
+  obtain ⟨t, ht, hst, hmt, htc⟩ := extend_const_mem_rndBinSeqs hs hb m
   obtain ⟨ξ, hξ, hr⟩ := hc t (hse t ht hst)
   obtain ⟨hξW, -, y, hy, hty⟩ := mem_segments.mp hr
   refine ⟨ξ, hξ, mem_runs.mpr ⟨hξW, hn, hm, y, hy, fun i hi hni ↦
@@ -244,7 +217,7 @@ private theorem HasRuns.exists_good (h : HasRuns N x) (hx : x ∈ N)
     (hc n (ZFSet.mem_insert _ _) fun _ h ↦ h)
 
 /-- An injective definable correspondence gives an injection. -/
-private theorem injects_of_rel {R : ZFSet.{u} → ZFSet.{u} → Prop} {C X : ZFSet.{u}} (hC : C ∈ N)
+theorem hasInjectionIn_of_rel {R : ZFSet.{u} → ZFSet.{u} → Prop} {C X : ZFSet.{u}} (hC : C ∈ N)
     (hX : X ∈ N) (hR : Definable2 N R) (h : ∀ A ∈ C, ∃ x ∈ X, R A x)
     (hinj : ∀ A ∈ C, ∀ B ∈ C, ∀ x, R A x → R B x → A = B) : HasInjectionIn N C X := by
   obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable hC hX hR h
@@ -284,7 +257,7 @@ theorem HasRuns.boundingNumberEqAleph1In (h : HasRuns N x) (hx : x ∈ N)
     (DefinablePred.bex_const trans hW (hR.reindex (fun | 0 => 1 | _ => 0))).of_iff
       fun _ _ ↦ Iff.rfl
   have hF := sep_mem_of_definable hRW (omegaFunsIn_mem (M := N))
-  refine ⟨_, hF, injects_of_rel hF hW hR (fun f hf ↦ (ZFSet.mem_sep.mp hf).2)
+  refine ⟨_, hF, hasInjectionIn_of_rel hF hW hR (fun f hf ↦ (ZFSet.mem_sep.mp hf).2)
     fun f hf g hg ξ hfξ hgξ ↦ ?_, ZFSet.sep_subset, fun g hg ↦ ?_⟩
   · obtain ⟨-, hff⟩ := mem_omegaFunsIn.mp (ZFSet.mem_sep.mp hf).1
     obtain ⟨-, hgf⟩ := mem_omegaFunsIn.mp (ZFSet.mem_sep.mp hg).1
@@ -373,7 +346,7 @@ theorem HasRuns.splittingNumberEqAleph1In (h : HasRuns N x) (hx : x ∈ N)
       fun _ _ ↦ Iff.rfl
   have hS := sep_mem_of_definable hRW (powersetIn_mem hω)
   have hSω {S : ZFSet.{u}} (h : S ∈ powersetIn N ZFSet.omega) := (mem_powersetIn hω).mp h
-  refine ⟨_, hS, fun S hS ↦ ?_, injects_of_rel hS hW hR (fun f hf ↦ (ZFSet.mem_sep.mp hf).2)
+  refine ⟨_, hS, fun S hS ↦ ?_, hasInjectionIn_of_rel hS hW hR (fun f hf ↦ (ZFSet.mem_sep.mp hf).2)
     fun S hS T hT ξ hSξ hTξ ↦ ?_, fun B hB hBi ↦ ?_⟩
   · obtain ⟨hS, ξ, -, hi, -⟩ := ZFSet.mem_sep.mp hS
     exact ⟨(hSω hS).2, hi⟩

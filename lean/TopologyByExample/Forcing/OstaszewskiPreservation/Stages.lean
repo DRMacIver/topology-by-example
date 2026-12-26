@@ -10,9 +10,10 @@ public import TopologyByExample.Forcing.OstaszewskiPreservation.Keep
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.HechlerIteration.Ground
 import TopologyByExample.Forcing.Internal.Selector
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.SubOstaszewski.Iteration
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.SubOstaszewski.Iteration
+import TopologyByExample.Forcing.HechlerIteration.Cond
 
 /-!
 # Iterations whose stages keep a dense system
@@ -171,7 +172,7 @@ theorem isDenseIn_of_keeps (hT : T ∈ M.carrier) (h : IsDenseIn M.carrier T)
       have := (B.poset hα).one_mem_P
       exact ⟨_, this, ForcingPoset.le_one _ _ this, ForcingPoset.le_one _ _ this⟩
     by_cases hlim : ∀ β ∈ α, insert β β ∈ α
-    · exact isDenseIn_limit M B.mem B.func hT hα h0 hlim (fun β hβ ↦ ih β hβ) hG
+    · exact isDenseIn_limitStage M B.mem B.func hT hα h0 hlim (fun β hβ ↦ ih β hβ) hG
     push Not at hlim
     obtain ⟨β, hβα, hn⟩ := hlim
     obtain rfl : α = insert β β :=

@@ -109,7 +109,7 @@ theorem _root_.TopologyByExample.IndependentSplitting.IsBook.exists_often_sep
   have hm {n b : ZFSet.{u}} (hn : n ∈ ZFSet.omega.{u}) :
       ZFSet.pair n b ∈ ZFSet.pairSep R ZFSet.omega (aleph1In M.carrier) ↔
         b ∈ aleph1In M.carrier ∧ R n b :=
-    Filling.pair_mem_pairSep.trans (and_iff_right hn)
+    pair_mem_pairSep.trans (and_iff_right hn)
   obtain ⟨b, hb, h⟩ := hc.exists_often (hT.symm ▸ S.indexing) hω (fun _ h ↦ h)
     (Set.infinite_of_injective_forall_mem zfNat_injective zfNat_mem_omega) hV
     (fun n hn ↦ by

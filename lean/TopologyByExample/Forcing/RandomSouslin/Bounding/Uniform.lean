@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Order
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer010
-import all TopologyByExample.Forcing.RandomSouslin.Bounding.Order
 
 /-!
 # Uniform families of points with thresholds

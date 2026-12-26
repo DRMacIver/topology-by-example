@@ -8,8 +8,7 @@ module
 public import TopologyByExample.Forcing.HechlerIteration.Ground
 public import TopologyByExample.Forcing.LargeMASplitting.Splitting
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.LargeMAModel
-import all TopologyByExample.Forcing.HechlerIteration.Ground
+import TopologyByExample.Forcing.Examples.LargeMAModel
 
 /-!
 # Families of size `ℵ₂` almost all of whose members split

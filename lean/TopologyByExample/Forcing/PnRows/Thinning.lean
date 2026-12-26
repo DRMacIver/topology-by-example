@@ -11,7 +11,8 @@ import TopologyByExample.Forcing.Internal.FiniteBound
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.IndependentSplitting.Covering
 import TopologyByExample.Forcing.Internal.Club
-import all TopologyByExample.Forcing.CoveredNodes.Delta
+import TopologyByExample.Forcing.CoveredNodes.Delta
+import TopologyByExample.Forcing.SouslinPair.Coherent
 
 /-!
 # Thinning families of finite sets with a specialising function

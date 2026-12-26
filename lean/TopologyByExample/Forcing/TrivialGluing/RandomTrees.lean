@@ -5,14 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.TrivialGluing.Embedding
 public import TopologyByExample.Forcing.TrivialGluing.Linked
 public import TopologyByExample.Forcing.Examples.RandomModel
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.TrivialGluing.RandomReal
-import TopologyByExample.Forcing.TrivialGluing.Embedding
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.RandomSouslin.RandomMeasure
+import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
 
 /-!
 # The poset of binary trees of positive measure
@@ -45,7 +44,7 @@ section Poset
 variable (N : Set ZFSet.{u}) [TransitiveModel N]
 
 /-- The pruned binary trees of positive measure in the model. -/
-noncomputable def randomTreesP : ZFSet.{u} :=
+@[expose] noncomputable def randomTreesP : ZFSet.{u} :=
   ZFSet.sep (fun T ↦ ZFSet.pair (idFunc ZFSet.omega) T ∈ rndPosetP N ZFSet.omega)
     (powersetIn N rndBinSeqs)
 
@@ -54,13 +53,13 @@ theorem randomTreesP_mem : randomTreesP N ∈ N := by
   have h2 : idFunc ZFSet.omega.{u} ∈ N := idFunc_mem omega_mem
   exact sep_mem_of_definable (by zfdef) (powersetIn_mem rndBinSeqs_mem)
 
-private theorem idFunc_injection :
+theorem idFunc_injection :
     IsInjection ZFSet.omega ZFSet.omega (idFunc ZFSet.omega.{u}) :=
   rnd_idFunc_isInjection fun _ h ↦ h
 
 variable {N}
 
-private theorem mem_randomTreesP {T : ZFSet.{u}} :
+theorem mem_randomTreesP {T : ZFSet.{u}} :
     T ∈ randomTreesP N ↔ T ∈ N ∧ rndIsPrunedTree T ∧ 0 < rndMeas T := by
   rw [randomTreesP, ZFSet.mem_sep, mem_powersetIn rndBinSeqs_mem, mem_rndPosetP omega_mem]
   constructor
@@ -77,7 +76,7 @@ private theorem mem_randomTreesP {T : ZFSet.{u}} :
 theorem randomTreesP_subset {T : ZFSet.{u}} (h : T ∈ randomTreesP N) : T ⊆ rndBinSeqs :=
   (mem_randomTreesP.mp h).2.1.1.1
 
-private theorem full_mem : rndBinSeqs.{u} ∈ randomTreesP N :=
+theorem rndBinSeqs_mem_randomTreesP : rndBinSeqs.{u} ∈ randomTreesP N :=
   mem_randomTreesP.mpr ⟨rndBinSeqs_mem, rndBinSeqs_isPrunedTree, by
     rw [rndMeas_rndBinSeqs]
     norm_num⟩
@@ -86,14 +85,14 @@ variable (N)
 
 /-- **Random forcing for one real**: the pruned binary trees of positive measure, ordered by
 inclusion. -/
-noncomputable def randomTrees : ForcingPoset N where
+@[expose] noncomputable def randomTrees : ForcingPoset N where
   P := randomTreesP N
   le := ZFSet.pairSep (fun S T ↦ S ⊆ T) (randomTreesP N) (randomTreesP N)
   one := rndBinSeqs
   P_mem := randomTreesP_mem N
   le_mem := pairSep_mem (by zfdef) (randomTreesP_mem N) (randomTreesP_mem N)
   one_mem := rndBinSeqs_mem
-  one_mem_P := full_mem
+  one_mem_P := rndBinSeqs_mem_randomTreesP
   le_subset := fun z hz ↦ by
     obtain ⟨S, hS, T, hT, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hS, hT⟩
@@ -104,7 +103,8 @@ noncomputable def randomTrees : ForcingPoset N where
     obtain ⟨T', -, R, hR, he, h2⟩ := ZFSet.mem_pairSep.mp h'
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact ZFSet.mem_pairSep.mpr ⟨_, hS, _, hR, rfl, fun _ h ↦ h2 (h1 h)⟩
-  le_one := fun T hT ↦ ZFSet.mem_pairSep.mpr ⟨T, hT, _, full_mem, rfl, randomTreesP_subset hT⟩
+  le_one := fun T hT ↦
+    ZFSet.mem_pairSep.mpr ⟨T, hT, _, rndBinSeqs_mem_randomTreesP, rfl, randomTreesP_subset hT⟩
 
 /-- The order is inclusion. -/
 theorem randomTrees_le {S T : ZFSet.{u}} :
@@ -121,7 +121,7 @@ end Poset
 /-! ### Separability -/
 
 /-- The trees with the identical enumeration of indices are dense in random forcing. -/
-private theorem denseEmbedding (N : Set ZFSet.{u}) [TransitiveModel N] :
+theorem denseEmbedding (N : Set ZFSet.{u}) [TransitiveModel N] :
     DenseEmbedding (randomTrees N) (randomPoset N ZFSet.omega omega_mem fun _ h ↦ h)
       (ZFSet.pairSep (fun T c ↦ c = ZFSet.pair (idFunc ZFSet.omega) T) (randomTreesP N)
         (rndPosetP N ZFSet.omega)) := by

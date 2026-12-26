@@ -63,9 +63,9 @@ theorem rowsOfTwo_pairRows {p : ZFSet.{u}} (hp : FarQSetRows.IsCoding p) :
   have h1 : zfNat.{u} 1 ∈ zfNat 2 := zfNat_mem_iff.mpr (by omega)
   obtain ⟨i, hi, hpi⟩ := hp.exists_code hm h0
   obtain ⟨j, hj, hpj⟩ := hp.exists_code hm h1
-  refine ⟨i, hi, j, hj, Filling.pair_mem_pairSep.mpr ⟨hm, hi, _, h0, hpi⟩,
-    Filling.pair_mem_pairSep.mpr ⟨hm, hj, _, h1, hpj⟩, fun l hl h ↦ ?_⟩
-  obtain ⟨-, -, c, hc, hpl⟩ := Filling.pair_mem_pairSep.mp h
+  refine ⟨i, hi, j, hj, pair_mem_pairSep.mpr ⟨hm, hi, _, h0, hpi⟩,
+    pair_mem_pairSep.mpr ⟨hm, hj, _, h1, hpj⟩, fun l hl h ↦ ?_⟩
+  obtain ⟨-, -, c, hc, hpl⟩ := pair_mem_pairSep.mp h
   have hf := isFunction_of_isFunc hp.1
   rcases mem_zfNat_two_iff.mp hc with rfl | rfl
   exacts [.inl (hf.2 _ _ _ hpl hpi), .inr (hf.2 _ _ _ hpl hpj)]
@@ -227,7 +227,7 @@ theorem widePoset_rowPreservingFor (he : RowsOfTwo e) : RowPreservingFor V (wide
   have hR : R ∈ V := pairSep_mem (by unfold G; zfdef) hω hP
   have hRi {n a} : ZFSet.pair n a ∈ R ↔ n ∈ ZFSet.omega ∧ a ∈ wideP V ∧ ∀ X ∈ N,
       ZFSet.pair n X ∈ ν → G X → ∃ c ∈ wideP V, a ⊆ c ∧ ∃ i ∈ H, ZFSet.pair c i ∈ X :=
-    Filling.pair_mem_pairSep
+    pair_mem_pairSep
   obtain ⟨q, hqp, A, -, hAR, hAN, hA⟩ := exists_model_fusion hm hpN (widePoset_mem.mp hp) hR
     fun n T hTN hT _ m k hk hth ↦ by
       by_cases hex : ∃ X ∈ N, ZFSet.pair (zfNat n) X ∈ ν ∧ G X

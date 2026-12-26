@@ -37,7 +37,7 @@ open TransitiveModel CccPrecaliber
 variable {D : Code.{u}} {N : CTM.{u}} {B : Book N} {A η : ZFSet.{u}}
 
 /-- Uncountably many of the conditions have the same last stem. -/
-private theorem exists_stem_piece (ok : D.Ok N.carrier) (hη : η ∈ aleph2In N.carrier)
+theorem exists_stem_piece (ok : D.Ok N.carrier) (hη : η ∈ aleph2In N.carrier)
     (hA : A ∈ N.carrier) (hAd : A ⊆ fsDomain N.carrier (insert η η))
     (hAu : ¬ IsCountableIn N.carrier A) (hAn : ∀ q ∈ A, η ∈ dom q ∧ ∃ k L, NormalAt D k L q)
     (B : Book N) :
@@ -91,7 +91,7 @@ private theorem exists_stem_piece (ok : D.Ok N.carrier) (hη : η ∈ aleph2In N
       exact ⟨fun h ↦ ⟨_, ha1, ha2, h⟩, fun ⟨a, _, h2, h3⟩ ↦ apply_eq_of_mem hf h2 ▸ h3⟩
 
 /-- Uncountably many conditions have supports which form a `Δ`-system. -/
-private theorem exists_delta {α : ZFSet.{u}} (hα : B.Index α) (hA : A ∈ N.carrier)
+theorem exists_delta {α : ZFSet.{u}} (hα : B.Index α) (hA : A ∈ N.carrier)
     (hAd : A ⊆ fsDomain N.carrier α) (hAu : ¬ IsCountableIn N.carrier A) :
     ∃ A' ∈ N.carrier, A' ⊆ A ∧ ¬ IsCountableIn N.carrier A' ∧ ∃ ρ : ZFSet.{u},
       ∀ q ∈ A', ∀ q' ∈ A', q ≠ q' → dom q ∩ dom q' = ρ := by
@@ -107,7 +107,7 @@ private theorem exists_delta {α : ZFSet.{u}} (hα : B.Index α) (hA : A ∈ N.c
   exact h q hq q' hq' hne
 
 /-- Two of uncountably many conditions have compatible restrictions. -/
-private theorem exists_compat {α β : ZFSet.{u}} (hα : B.Index α) (hβ : B.Index β) (hβα : β ⊆ α)
+theorem exists_compat {α β : ZFSet.{u}} (hα : B.Index α) (hβ : B.Index β) (hβα : β ⊆ α)
     (hA : A ∈ N.carrier) (hAd : A ⊆ fsDomain N.carrier α) (hAu : ¬ IsCountableIn N.carrier A) :
     ∃ q ∈ A, ∃ q' ∈ A, q ≠ q' ∧ (B.poset hβ).Compat (restrict q β) (restrict q' β) := by
   have hβM := B.index_mem hβ

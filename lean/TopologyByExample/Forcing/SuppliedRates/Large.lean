@@ -68,7 +68,7 @@ private theorem powNames_mono {o B' : ZFSet.{u}} (ho : o ∈ M.carrier) (hB : B 
     obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hs hz)
     exact ZFSet.pair_mem_prod.mpr ⟨ih ha, h hb⟩
 
-private theorem mem_val_prod (hG : IsGeneric P G) {x : ZFSet.{u}} :
+theorem mem_val_prod (hG : IsGeneric P G) {x : ZFSet.{u}} :
     x ∈ val G (ZFSet.prod E {P.one}) ↔ ∃ σ ∈ E, x = val G σ := by
   rw [mem_val]
   constructor
@@ -77,14 +77,14 @@ private theorem mem_val_prod (hG : IsGeneric P G) {x : ZFSet.{u}} :
   · rintro ⟨σ, hσ, rfl⟩
     exact ⟨σ, P.one, ZFSet.pair_mem_prod.mpr ⟨hσ, ZFSet.mem_singleton.mpr rfl⟩, hG.one_mem, rfl⟩
 
-private theorem isName_prod (hE : ∀ σ ∈ E, IsName P.P σ) : IsName P.P (ZFSet.prod E {P.one}) :=
+theorem isName_prod (hE : ∀ σ ∈ E, IsName P.P σ) : IsName P.P (ZFSet.prod E {P.one}) :=
   isName_iff.mpr fun z hz ↦ by
     obtain ⟨σ, hσ, o, ho, rfl⟩ := ZFSet.mem_prod.mp hz
     obtain rfl := ZFSet.mem_singleton.mp ho
     exact ⟨σ, _, rfl, P.one_mem_P, hE σ hσ⟩
 
 /-- **A name of the power set of a set with a given set of names.** -/
-private theorem val_power (hG : IsGeneric P G) (hE : E ∈ M.carrier) (hEn : ∀ σ ∈ E, IsName P.P σ) :
+theorem val_power (hG : IsGeneric P G) (hE : E ∈ M.carrier) (hEn : ∀ σ ∈ E, IsName P.P σ) :
     val G (ZFSet.prod (powersetIn M.carrier (ZFSet.prod E P.P)) {P.one}) =
       powersetIn (M.extend P hG).carrier (val G (ZFSet.prod E {P.one})) := by
   have h1 := P.one_mem
@@ -186,11 +186,11 @@ theorem exists_large_power {κ x : ZFSet.{u}} (S : CSIterSpec M κ) (hA : A ∈ 
 /-! ### The iterands of the alternation -/
 
 /-- A set of the ground model which contains all elements of conditions of the iterands. -/
-private noncomputable def base (F : SplittingPoset M) : ZFSet.{u} :=
+@[expose] noncomputable def base (F : SplittingPoset M) : ZFSet.{u} :=
   (finSeqs ZFSet.omega ∪ F.E.X) ∪ ZFSet.prod (aleph1In M.carrier) (zfNat 2)
 
 /-- The conditions of all iterands are subsets of one set. -/
-private theorem subset_base {F : SplittingPoset M} {N : CTM.{u}} {hN : M.carrier ⊆ N.carrier}
+theorem subset_base {F : SplittingPoset M} {N : CTM.{u}} {hN : M.carrier ⊆ N.carrier}
     {Q : ForcingPoset N.carrier} (h1 : aleph1In N.carrier = aleph1In M.carrier)
     (h : IsIterand F N hN Q) {p : ZFSet.{u}} (hp : p ∈ Q.P) : p ⊆ base F := by
   intro z hz

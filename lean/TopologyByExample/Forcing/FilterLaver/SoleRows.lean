@@ -22,10 +22,10 @@ import TopologyByExample.Forcing.SuppliedRates.Splitting
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.FilterLaver.SoleOneStep
 import TopologyByExample.Forcing.FreePoints.LargeStages
-import all TopologyByExample.Forcing.JointProfiles.CreatureQSets
-import all TopologyByExample.Forcing.LaverAlternation.Iteration
-import all TopologyByExample.Forcing.MeasuredModel.Final
-import all TopologyByExample.Forcing.MeasuredModel.Rows
+import TopologyByExample.Forcing.JointProfiles.CreatureQSets
+import TopologyByExample.Forcing.MeasuredModel.Final
+import TopologyByExample.Forcing.CreatureModel.Model
+import TopologyByExample.Forcing.ProperModels.TreeReals
 
 /-!
 # Filled sequential families with a `Q`-set, Borel's conjecture and small splitting number

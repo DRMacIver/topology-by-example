@@ -116,10 +116,10 @@ theorem opposite_mem (hS : S ∈ N) (hE : E ∈ N) : opposite Q S E ∈ N := by
   constructor
   · intro hx
     obtain ⟨p, hp, t, ht, rfl⟩ := ZFSet.mem_prod.mp (Filling.pairSep_subset hx)
-    have hh := Filling.pair_mem_pairSep.mp hx
+    have hh := pair_mem_pairSep.mp hx
     exact ⟨ZFSet.pair_mem_prod.mpr ⟨hp, ht⟩, p, hp, t, ht, rfl, hh.2.2⟩
   rintro ⟨-, p, hp, t, ht, rfl, hh⟩
-  exact Filling.pair_mem_pairSep.mpr ⟨hp, ht, hh⟩
+  exact pair_mem_pairSep.mpr ⟨hp, ht, hh⟩
 
 end Relay
 

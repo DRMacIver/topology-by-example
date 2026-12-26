@@ -57,9 +57,9 @@ theorem read_labels (hD : Table Q p X D) (hw : Width V w γ) (hl : L ∈ V)
   let S := ZFSet.pairSep R ZFSet.omega X
   have hr : Definable2 V R := by unfold R; zfdef [def_app, app_mem]
   refine ⟨S, ⟨pairSep_mem hr omega_mem hD.set, Filling.pairSep_subset, fun n ↦ ?_⟩,
-    fun _ hj _ hd _ he ↦ Filling.pair_mem_pairSep.mpr
+    fun _ hj _ hd _ he ↦ pair_mem_pairSep.mpr
       ⟨hj, (hD.sub _ _ _ he).2.2, _, hd, he⟩⟩
-  have h (x) (hx : x ∈ slice S n) : R (zfNat n) x := (Filling.pair_mem_pairSep.mp hx).2.2
+  have h (x) (hx : x ∈ slice S n) : R (zfNat n) x := (pair_mem_pairSep.mp hx).2.2
   unfold R at h
   choose! f hf h' using h
   have hs := size_le_of_injection (hL _ (zfNat_mem_omega n))

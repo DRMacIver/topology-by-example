@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.Proper.CountableGeneric
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Elementary submodels with a generic condition in the generic set

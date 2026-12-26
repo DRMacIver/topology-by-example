@@ -20,9 +20,9 @@ import TopologyByExample.Forcing.RandomSouslin.StrongLimit
 import TopologyByExample.Forcing.SplittingCompacta.Random
 import TopologyByExample.Forcing.MillerModels.DifferentApproximation
 import TopologyByExample.Forcing.MillerModels.RandomDifferent
-import all TopologyByExample.Forcing.RandomExtension.Borel
-import all TopologyByExample.Forcing.RandomExtension.Model
-import all TopologyByExample.Forcing.RandomSouslin.Models
+import TopologyByExample.Forcing.RandomExtension.Borel
+import TopologyByExample.Forcing.RandomExtension.Model
+import TopologyByExample.Forcing.RandomSouslin.Models
 
 /-!
 # Universe profiles of random models without the principles of Miller and Laver type
@@ -185,7 +185,7 @@ theorem realised_random_keeping_not_principles :
 /-- Over a model of `2^ℵ₁ ≤ ℵ₂` there is a cardinal `κ > ℵ₂` with `κ ^ ω = κ` and `𝔠 ≤ κ` such that
 adding `κ` random reals gives a model of `ℵ₂ < 𝔠 < 2^ℵ₁` without Miller grouping and small
 hitting. -/
-private theorem exists_random_large (V : CTM.{u}) (hp : HasInjectionIn V.carrier
+theorem exists_random_large (V : CTM.{u}) (hp : HasInjectionIn V.carrier
     (powersetIn V.carrier (aleph1In V.carrier)) (aleph2In V.carrier)) :
     ∃ (κ : ZFSet.{u}) (hκ : κ ∈ V.carrier) (hω : ZFSet.omega ⊆ κ),
       IsCardinalIn V.carrier κ ∧ aleph2In V.carrier ∈ κ ∧
@@ -207,7 +207,8 @@ private theorem exists_random_large (V : CTM.{u}) (hp : HasInjectionIn V.carrier
       exact ⟨fun x hx ↦ hsub (hcθ.1.isTransitive _ hθθ hx), fun hi ↦ hcθ.2 θ hθθ
         (hasInjectionIn_trans hθ' hκ (trans hθ' hθθ) (hasInjectionIn_of_subset hθ' hsub) hi)⟩
     subst h
-    exact hshort.not_hasInjectionIn_funsIn aleph1In_mem hκ ht (hasInjectionIn_aleph1_aleph2 hp)
+    exact hshort.not_hasInjectionIn_funsIn aleph1In_mem hκ ht
+      (hasInjectionIn_funsIn_aleph1_aleph2_of_pow1To2 hp)
   refine ⟨κ, hκ, hω, hcard, h2κ, hF, hc, fun G hG ↦
     ⟨fun h ↦ ?_, not_power_of_short_union V hκ hcard hω hF hc ht htf htd htc hts hG,
       (randomPoset_cardinal_supportedSplittingIn V hκ hcard h2 hω hF hc hG).not_millerGroupingIn,

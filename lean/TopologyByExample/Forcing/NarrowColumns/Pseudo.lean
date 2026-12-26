@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.Step
 public import TopologyByExample.Forcing.Universe.QSet
-import all TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.PartitionForcing.Definability

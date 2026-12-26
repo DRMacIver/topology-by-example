@@ -9,10 +9,9 @@ public import TopologyByExample.Forcing.RandomSouslin.Bounding.Poset
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.Layer028
-import all TopologyByExample.Forcing.RandomSouslin.Bounding.Poset
-import all TopologyByExample.Forcing.RandomSouslin.Unbounded
-import all TopologyByExample.Forcing.RandomSouslin.Unrelated
-import all TopologyByExample.Forcing.RandomSouslin.Cross
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
+import TopologyByExample.Forcing.RandomSouslin.Unrelated
+import TopologyByExample.Forcing.RandomSouslin.Cross
 
 /-!
 # Thinning families of finite sets of points
@@ -166,7 +165,7 @@ theorem IsForcedRelation.exists_thin (h₀ : IsForcedRelation M P p₀ E) {A F J
       ZFSet.pair (zfNat i) (ZFSet.pair a (ZFSet.pair (zfNat c) (zfNat d))) ∈ apply F ξ := by
     obtain ⟨hξJ, hdom⟩ := ZFSet.mem_sep.mp hξ
     obtain ⟨x, hx⟩ := mem_dom.mp (show zfNat i ∈ dom (apply F ξ) from
-      hdom ▸ (zfNat_mem_zfNat_iff i n).mpr hi)
+      hdom ▸ zfNat_mem_iff.mpr hi)
     obtain ⟨a, ha, t, ht, rfl⟩ := ZFSet.mem_prod.mp
       (mem_of_mem_ran_finSeqs (hfs ξ hξJ) (mem_ran.mpr ⟨_, hx⟩))
     obtain ⟨c, hc, d, hd, rfl⟩ := ZFSet.mem_prod.mp ht
@@ -278,7 +277,7 @@ theorem IsForcedRelation.exists_thin (h₀ : IsForcedRelation M P p₀ E) {A F J
       obtain ⟨k, hk⟩ := mem_ran.mp hx
       have hkn : k ∈ zfNat n := (ZFSet.mem_sep.mp hξ₁).2 ▸ mem_dom.mpr ⟨x, hk⟩
       obtain ⟨i, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive.mem_trans hkn hn)
-      have hi := (zfNat_mem_zfNat_iff i n).mp hkn
+      have hi := zfNat_mem_iff.mp hkn
       exact ⟨i, hi, hcd (2 * i) ▸ (hfsf ξ (hJ₁J hξ₁)).2 _ _ _ hk (hKall ξ hξ i hi).1⟩
     · rintro ⟨i, hi, rfl⟩
       exact mem_ran.mpr ⟨_, hcd (2 * i) ▸ (hKall ξ hξ i hi).1⟩

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Constructible.Condensation
 public import TopologyByExample.Forcing.Layer012
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # Gödel's `GCH`, `♢*`, and `♢` in Constructible Models of `ZFC + V = L`
@@ -538,7 +539,7 @@ theorem hasInjectionIn_codedFormulas_omega (hAx : SatisfiesAxLProp M) :
         obtain ⟨_, _, hp⟩ := mem_wfRecGraph.mp hmg; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
         obtain ⟨χ, rfl⟩ := mem_codedFormulas.mp hc₁C
         have hψ : ψ = .not χ := codeFormula_injective htag; subst hψ
-        obtain ⟨χ', _, hp'⟩ := (ih m' ((zfNat_mem_zfNat_iff m' d).mp hmd) _).mp hc₁k₁
+        obtain ⟨χ', _, hp'⟩ := (ih m' (zfNat_mem_iff.mp hmd) _).mp hc₁k₁
         obtain ⟨h1, rfl⟩ := ZFSet.pair_inj.mp hp'
         rw [codeFormula_injective h1]
         exact (hPairφIff _ (zfNat_mem_omega 2) _ (encForm_mem hφF χ') _ hkW).mp hfk
@@ -547,7 +548,7 @@ theorem hasInjectionIn_codedFormulas_omega (hAx : SatisfiesAxLProp M) :
         obtain ⟨_, _, hp⟩ := mem_wfRecGraph.mp hmg; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
         obtain ⟨χ, rfl⟩ := mem_codedFormulas.mp hc₁C
         have hψ : ψ = .ex χ := codeFormula_injective htag; subst hψ
-        obtain ⟨χ', _, hp'⟩ := (ih m' ((zfNat_mem_zfNat_iff m' d).mp hmd) _).mp hc₁k₁
+        obtain ⟨χ', _, hp'⟩ := (ih m' (zfNat_mem_iff.mp hmd) _).mp hc₁k₁
         obtain ⟨h1, rfl⟩ := ZFSet.pair_inj.mp hp'
         rw [codeFormula_injective h1]
         exact (hPairφIff _ (zfNat_mem_omega 4) _ (encForm_mem hφF χ') _ hkW).mp hfk
@@ -559,9 +560,9 @@ theorem hasInjectionIn_codedFormulas_omega (hAx : SatisfiesAxLProp M) :
         obtain ⟨_, _, hp2⟩ := mem_wfRecGraph.mp hm₂g₂; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp2
         obtain ⟨χ₁, rfl⟩ := mem_codedFormulas.mp hc₁C; obtain ⟨χ₂, rfl⟩ := mem_codedFormulas.mp hc₂C
         have hψ : ψ = .and χ₁ χ₂ := codeFormula_injective htag; subst hψ
-        obtain ⟨η₁, _, hq1⟩ := (ih m₁' ((zfNat_mem_zfNat_iff m₁' d).mp hm₁d) _).mp hc₁k₁
+        obtain ⟨η₁, _, hq1⟩ := (ih m₁' (zfNat_mem_iff.mp hm₁d) _).mp hc₁k₁
         obtain ⟨e1, rfl⟩ := ZFSet.pair_inj.mp hq1
-        obtain ⟨η₂, _, hq2⟩ := (ih m₂' ((zfNat_mem_zfNat_iff m₂' d).mp hm₂d) _).mp hc₂k₂
+        obtain ⟨η₂, _, hq2⟩ := (ih m₂' (zfNat_mem_iff.mp hm₂d) _).mp hc₂k₂
         obtain ⟨e2, rfl⟩ := ZFSet.pair_inj.mp hq2
         rw [codeFormula_injective e1, codeFormula_injective e2]
         have huEq := (hPairφIff _ (encForm_mem hφF η₁) _ (encForm_mem hφF η₂) _ huW).mp hu1
@@ -588,7 +589,7 @@ theorem hasInjectionIn_codedFormulas_omega (hAx : SatisfiesAxLProp M) :
       | not χ =>
         right; right; left
         have hmlt : formDepthNat χ < d := by simp only [formDepthNat] at hdeq; omega
-        have hmMem : zfNat.{u} (formDepthNat χ) ∈ zfNat.{u} d := (zfNat_mem_zfNat_iff _ _).mpr hmlt
+        have hmMem : zfNat.{u} (formDepthNat χ) ∈ zfNat.{u} d := zfNat_mem_iff.mpr hmlt
         exact ⟨zfNat (formDepthNat χ), hmMem, wfRec G (zfNat (formDepthNat χ)),
           mem_ran.mpr ⟨_, mem_wfRecGraph.mpr ⟨_, hmMem, rfl⟩⟩,
           mem_wfRecGraph.mpr ⟨_, hmMem, rfl⟩, codeFormula χ, codeFormula_mem_codedFormulas χ,
@@ -599,7 +600,7 @@ theorem hasInjectionIn_codedFormulas_omega (hAx : SatisfiesAxLProp M) :
       | ex χ =>
         right; right; right; left
         have hmlt : formDepthNat χ < d := by simp only [formDepthNat] at hdeq; omega
-        have hmMem : zfNat.{u} (formDepthNat χ) ∈ zfNat.{u} d := (zfNat_mem_zfNat_iff _ _).mpr hmlt
+        have hmMem : zfNat.{u} (formDepthNat χ) ∈ zfNat.{u} d := zfNat_mem_iff.mpr hmlt
         exact ⟨zfNat (formDepthNat χ), hmMem, wfRec G (zfNat (formDepthNat χ)),
           mem_ran.mpr ⟨_, mem_wfRecGraph.mpr ⟨_, hmMem, rfl⟩⟩,
           mem_wfRecGraph.mpr ⟨_, hmMem, rfl⟩, codeFormula χ, codeFormula_mem_codedFormulas χ,
@@ -611,8 +612,8 @@ theorem hasInjectionIn_codedFormulas_omega (hAx : SatisfiesAxLProp M) :
         right; right; right; right
         have hm1lt : formDepthNat χ₁ < d := by simp only [formDepthNat] at hdeq; omega
         have hm2lt : formDepthNat χ₂ < d := by simp only [formDepthNat] at hdeq; omega
-        have hm1Mem := (zfNat_mem_zfNat_iff (formDepthNat χ₁) d).mpr hm1lt
-        have hm2Mem := (zfNat_mem_zfNat_iff (formDepthNat χ₂) d).mpr hm2lt
+        have hm1Mem := zfNat_mem_iff.mpr hm1lt
+        have hm2Mem := zfNat_mem_iff.mpr hm2lt
         have huW := apply_mem_codomain hφF
           (ZFSet.pair_mem_prod.mpr ⟨encForm_mem hφF χ₁, encForm_mem hφF χ₂⟩)
         exact ⟨_, hm1Mem, _, hm2Mem, _, mem_ran.mpr ⟨_, mem_wfRecGraph.mpr ⟨_, hm1Mem, rfl⟩⟩,
@@ -1333,7 +1334,7 @@ theorem skolemHull_realize_iff {A R X : ZFSet.{u}} (hWO : IsStrictWellOrder A R)
         refine ⟨fun p hp => (ZFSet.mem_sep.mp hp).1, fun k hk => ?_⟩
         obtain ⟨i, rfl⟩ := mem_omega_iff.mp
           (isOrdinal_omega.isTransitive.mem_trans hk (zfNat_mem_omega m))
-        have hi : i < m := (zfNat_mem_zfNat_iff i m).mp hk
+        have hi : i < m := zfNat_mem_iff.mp hk
         refine ⟨ρ i, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hk, hρ i⟩, ⟨i, hi⟩, rfl⟩,
           fun v hv => ?_⟩
         obtain ⟨_, j, hp⟩ := ZFSet.mem_sep.mp hv
@@ -1345,7 +1346,7 @@ theorem skolemHull_realize_iff {A R X : ZFSet.{u}} (hWO : IsStrictWellOrder A R)
           exact ZFSet.pair_mem_prod.mpr ⟨hk, skolemHull_subset_ambient hv⟩, hsH.2⟩
       have hsFin : s ∈ finSeqs A := mem_finSeqs.mpr ⟨zfNat m, zfNat_mem_omega m, hsA⟩
       have hEnvEq : ∀ i < m, envOfFinSeq s i = ρ i := fun i hi => by
-        have him : zfNat.{u} i ∈ zfNat.{u} m := (zfNat_mem_zfNat_iff i m).mpr hi
+        have him : zfNat.{u} i ∈ zfNat.{u} m := zfNat_mem_iff.mpr hi
         have hmem : ZFSet.pair (zfNat.{u} i) (ρ i) ∈ s :=
           ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨him, hρ i⟩, ⟨i, hi⟩, rfl⟩
         unfold envOfFinSeq
@@ -1895,7 +1896,7 @@ theorem hasInjectionIn_skolemHull (hAx : SatisfiesAxLProp M) {A R X μ : ZFSet.{
     · obtain ⟨m', rfl⟩ := mem_omega_iff.mp
         (isOrdinal_omega.isTransitive.mem_trans hn' (zfNat_mem_omega m))
       obtain ⟨_, _, hgp⟩ := mem_wfRecGraph.mp hn'g'; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hgp
-      exact Nat.find_min hne ((zfNat_mem_zfNat_iff m' m).mp hn')
+      exact Nat.find_min hne (zfNat_mem_iff.mp hn')
         (ZFSet.pair_mem_prod.mp ((hStage m').1.1 hxu')).1
     · obtain ⟨_, _, _, hp, n', hn'W, g', _, hn'g', u', _, hxu', hφv', hMin'⟩ :=
         ZFSet.mem_sep.mp hv'
@@ -1906,7 +1907,7 @@ theorem hasInjectionIn_skolemHull (hAx : SatisfiesAxLProp M) {A R X μ : ZFSet.{
         rcases lt_trichotomy m' m with hlt | heq | hgt
         · exact (Nat.find_min hne hlt (ZFSet.pair_mem_prod.mp ((hStage m').1.1 hxu')).1).elim
         · exact heq
-        · exact (hMin' (zfNat m) ((zfNat_mem_zfNat_iff m m').mpr hgt) (wfRec G (zfNat m))
+        · exact (hMin' (zfNat m) (zfNat_mem_iff.mpr hgt) (wfRec G (zfNat m))
             (mem_ran.mpr ⟨zfNat m, mem_wfRecGraph.mpr ⟨zfNat m, zfNat_mem_omega m, rfl⟩⟩)
             (mem_wfRecGraph.mpr ⟨zfNat m, zfNat_mem_omega m, rfl⟩) u huμ hxu).elim
       subst hm'm; rw [huU u' hxu'] at hφv'
@@ -2851,15 +2852,6 @@ theorem gchIn_of_satisfies_axL (hAx : Satisfies M axL.{u}) : GCHIn M := by
 
 /-! ### Section 3: Jensen's `♢*` in `L` (`DiamondStarIn`) -/
 
-/-- `PureDelta0` predicate for `IsInjection (ρ a) (ρ b) (ρ f)`. -/
-private theorem pureDelta0_isInjection (a b f : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} => IsInjection (ρ a) (ρ b) (ρ f)) :=
-  ((PureDelta0.isFunc a b f).and
-    (PureDelta0.ball a (PureDelta0.ball (a + 1) (PureDelta0.ball (b + 2)
-      ((PureDelta0.pair_mem 2 0 (f + 3)).imp
-        ((PureDelta0.pair_mem 1 0 (f + 3)).imp (PureDelta0.eq 2 1))))))).of_iff fun ρ => by
-    simp only [IsInjection, envCons_zero, envCons_succ]
-
 /-- For a limit ordinal `lam > ω`, `skolemHull (lStage lam) (lOrder lam) X` is closed under
 unordered pairs `{a, b}` (and hence Kuratowski ordered pairs `ZFSet.pair a b`). -/
 theorem skolemHull_upair_mem {lam : Ordinal.{u}} (hLim : Order.IsSuccLimit lam)
@@ -3054,7 +3046,7 @@ private theorem pureDelta0_hasStageInj :
         ρ 1 ∈ Y ∧ ∃ f ∈ Y, IsInjection (ρ 1) (ρ 3) f) :=
   PureDelta0.bex_ran 2 ((PureDelta0.pair_mem 1 0 3).and
     (PureDelta0.bex_pair 0 ((PureDelta0.mem 4 1).and
-      (PureDelta0.bex 1 (pureDelta0_isInjection 5 7 0)))))
+      (PureDelta0.bex 1 (PureDelta0.isInjection 5 7 0)))))
 
 /-- `PureDelta0` predicate defining the `♢*`-guessing function `A : ω₁ → 𝒫(𝒫(ω₁))`
 (`0=p, 1=ω₁, 2=L₁, 3=w`). -/
@@ -3836,7 +3828,7 @@ private theorem diamondStar_club_guess (hProp : SatisfiesAxLProp M)
     by_contra hnot
     have hγLt : γ.rank < β := lt_of_not_ge hnot
     have hfγLβ : fγ ∈ lStage β := lStage_mono (le_of_lt hγLt) hfγL
-    obtain ⟨φInj, _, hφInj⟩ := pureDelta0_isInjection 1 2 0
+    obtain ⟨φInj, _, hφInj⟩ := PureDelta0.isInjection 1 2 0
     have hTransβ : IsTransitiveClass { z : ZFSet.{u} | z ∈ lStage β } :=
       fun _ _ ha hb => isTransitive_lStage β _ ha hb
     have hTransLam : IsTransitiveClass { z : ZFSet.{u} | z ∈ lStage lam } :=
@@ -4506,7 +4498,7 @@ theorem isClubIn_closedUnder_omega_prod {φ : ZFSet.{u}} (hφM : φ ∈ M)
 
 /-- Helper: every nonempty countable `S ∈ M` with `S ⊆ B` receives a surjection from `ω`
 inside `M`. -/
-private theorem exists_surjection_omega_of_isCountableIn {S B : ZFSet.{u}}
+theorem exists_surjection_omega_of_isCountableIn {S B : ZFSet.{u}}
     (hSM : S ∈ M) (hBM : B ∈ M) (hSB : S ⊆ B) (hCnt : IsCountableIn M S) (hne : ∃ s₀, s₀ ∈ S) :
     ∃ g ∈ TransitiveModel.funsIn M ZFSet.omega.{u} B,
       ∀ s ∈ S, ∃ n ∈ ZFSet.omega.{u}, ZFSet.pair n s ∈ g := by

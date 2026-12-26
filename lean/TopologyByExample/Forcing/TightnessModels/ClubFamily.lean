@@ -80,7 +80,7 @@ theorem clubFamily_mem (hI : I ∈ N) (hC : C ∈ N) (hh : h ∈ N) (hB : B ∈ 
   exact sep_mem_of_definable (by unfold Value Coded; zfdef) (prod_mem hI (prod_mem hω hω))
 
 /-- The members of `C` are determined by the index. -/
-private theorem Source.unique (hC : ∀ x ∈ C, ZFSet.IsOrdinal x) (h : Source C l γ δ)
+theorem Source.unique (hC : ∀ x ∈ C, ZFSet.IsOrdinal x) (h : Source C l γ δ)
     (h' : Source C l γ' δ') : γ = γ' ∧ δ = δ' := by
   obtain ⟨hγ, hδ, hγδ, hs, hl⟩ := h
   obtain ⟨hγ', hδ', hγδ', hs', hl'⟩ := h'

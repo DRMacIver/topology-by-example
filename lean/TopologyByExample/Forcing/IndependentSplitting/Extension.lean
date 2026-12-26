@@ -130,7 +130,7 @@ theorem exists_table_of_injection (hX : IsGenExt N N' P R H) {I C : ZFSet.{u}} (
     ZFSet.pair i ξ ∈ b) (aleph1In N)) (sep_mem_of_definable (by tvdef) (hN hO))
   have hm {q i : ZFSet.{u}} : ZFSet.pair q i ∈ ZFSet.pairSep (fun q i ↦ ∃ ξ ∈ aleph1In N,
       ZFSet.pair i ξ ∈ b ∧ ZFSet.pair q ξ ∈ Z) P I ↔ q ∈ P ∧ i ∈ I ∧ ∃ ξ ∈ aleph1In N,
-        ZFSet.pair i ξ ∈ b ∧ ZFSet.pair q ξ ∈ Z := Filling.pair_mem_pairSep
+        ZFSet.pair i ξ ∈ b ∧ ZFSet.pair q ξ ∈ Z := pair_mem_pairSep
   refine ⟨_, pairSep_mem (P := fun q i ↦ ∃ ξ ∈ aleph1In N, ZFSet.pair i ξ ∈ b ∧
     ZFSet.pair q ξ ∈ Z) (by tvdef) hP hI, fun p hp q hq i h1 h2 ↦ ?_, fun i hi ↦ ?_⟩
   · obtain ⟨-, hi, ξ, hξ, h3, h4⟩ := hm.mp h2

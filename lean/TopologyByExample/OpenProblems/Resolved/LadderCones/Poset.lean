@@ -28,6 +28,8 @@ open Set
 
 namespace TopologyByExample.LadderCones
 
+open TopologyByExample.Forcing (zfNat_mem_iff)
+
 /-! ### The countable ordinals -/
 
 /-- The countable ordinals as a type. -/
@@ -371,7 +373,7 @@ theorem forcingAt_oc : ∃ P L o H, ForcingAt univ ZFSet.omega P L o Oc H := by
   · simp only [forall_cd, mem_cle hc]
     exact fun r ↦ htop r.val r.property
   · simp only [NameOK, Coh, Lad, forall_cd, forall_om, exists_oc, exists_om, hlev, htip,
-      H, mem_cH hc, mem_cle hc, oc_inj, nat_inj, Forcing.zfNat_mem_zfNat_iff]
+      H, mem_cH hc, mem_cle hc, oc_inj, nat_inj, zfNat_mem_iff]
     intro r
     refine ⟨fun b a β k n h ↦ ?_, ⟨fun a β k β' h h' ↦ ?_, fun a h l ↦ ?_⟩, fun s hs ↦
       ⟨fun b a β k n h ↦ pre_mono r.property hs h, fun a h β k n h' ↦
@@ -388,7 +390,7 @@ theorem forcingAt_oc : ∃ P L o H, ForcingAt univ ZFSet.omega P L o Oc H := by
       fun r s δ h hs ↦ hS r s hs δ h
     refine ⟨cF c F, trivial, ?_⟩
     simp only [NameSel, Correct, forall_cd, exists_cd, forall_om, exists_om, hlev, htip,
-      H, mem_cH hc, mem_cF hc, mem_cle hc, oc_inj, Forcing.zfNat_mem_zfNat_iff]
+      H, mem_cH hc, mem_cF hc, mem_cle hc, oc_inj, zfNat_mem_iff]
     exact ⟨fun r β k b h ↦ hF r β k b h, hF'⟩
   · intro g _ _
     simp only [Catches, forall_cd, exists_cd, forall_om, hlev, htip, mem_cle hc, oc_mem]

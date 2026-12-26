@@ -19,7 +19,7 @@ import TopologyByExample.Forcing.RandomGuess.MergeTests
 import TopologyByExample.Forcing.RandomGuess.SystemCodes
 import TopologyByExample.Forcing.RandomGuess.TotallyProperParam
 import TopologyByExample.Forcing.RandomGuess.Uniformity
-import all TopologyByExample.Forcing.BoundedQSet.Tasks
+import TopologyByExample.Forcing.BoundedQSet.Tasks
 
 /-!
 # The iteration of coding posets with another iterand

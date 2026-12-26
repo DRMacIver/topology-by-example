@@ -82,7 +82,7 @@ theorem pair_mem_permPair :
       z ∈ ZFSet.prod κ (aleph1In V) ∧ w ∈ ZFSet.prod κ (aleph1In V) ∧
       ∃ x ∈ κ, ∃ γ ∈ aleph1In V,
         ZFSet.pair x (fst w) ∈ π ∧ z = ZFSet.pair x γ ∧ w = ZFSet.pair (fst w) γ :=
-  Filling.pair_mem_pairSep
+  pair_mem_pairSep
 
 /-- `permPair` is a `Bij` from `κ × ω₁` to `κ × ω₁`. -/
 theorem permPair_bij (hκ : κ ∈ V) (h : Bij V κ κ π) :
@@ -124,13 +124,13 @@ theorem inv_permPair (hκ : κ ∈ V) {h : Bij V κ κ π} :
     have hyκ := (ZFSet.pair_mem_prod.mp (h.inj.1.1 hxy)).2
     refine pair_mem_permPair.mpr ⟨hw, hz', fst w, hyκ, γ, hγ, ?_, hw', ?_⟩
     · rw [fst_pair]
-      exact Filling.pair_mem_pairSep.mpr ⟨by rwa [h.ran_eq], by rwa [h.dom_eq], hxy⟩
+      exact pair_mem_pairSep.mpr ⟨by rwa [h.ran_eq], by rwa [h.dom_eq], hxy⟩
     · rw [fst_pair]
   · intro hz
     obtain ⟨w, hw, z', hz', rfl, y, hy, γ, hγ, hpyx, hw', hz'_eq⟩ := ZFSet.mem_pairSep.mp hz
     obtain ⟨-, -, hxy⟩ := ZFSet.mem_pairSep.mp hpyx
     have hfst_w : fst w = y := by rw [hw', fst_pair]
-    refine Filling.pair_mem_pairSep.mpr ⟨by rwa [hp.ran_eq], by rwa [hp.dom_eq], ?_⟩
+    refine pair_mem_pairSep.mpr ⟨by rwa [hp.ran_eq], by rwa [hp.dom_eq], ?_⟩
     exact pair_mem_permPair.mpr ⟨hz', hw, fst z',
       (ZFSet.pair_mem_prod.mp (hz'_eq ▸ hz')).1, γ, hγ,
       by rw [hfst_w]; exact h.mem_inv.mp hpyx, hz'_eq, by rw [hfst_w, hw']⟩

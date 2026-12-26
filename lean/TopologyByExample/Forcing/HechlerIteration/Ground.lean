@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.HechlerIteration.Step
 public import TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Sacks.Tree
-import all TopologyByExample.Forcing.Examples.CichonCohen
 
 /-!
 # An eventually splitting sequence
@@ -52,22 +51,23 @@ theorem Cuts.congr {A η : ZFSet.{u}} {P Q : ZFSet.{u} → Prop} (h : Cuts A η 
     (hPQ : ∀ j ∈ ZFSet.omega.{u}, P j ↔ Q j) : Cuts A η Q :=
   ⟨h.1.mono fun j hj h ↦ ⟨h.1, (hPQ j hj).mp h.2⟩, h.2.mono fun j hj h ↦ ⟨h.1, (hPQ j hj).mp h.2⟩⟩
 
-private theorem delta0_often (w : ℕ) {P : (ℕ → ZFSet.{u}) → Prop} (hP : PureDelta0 P) :
+theorem delta0_often (w : ℕ) {P : (ℕ → ZFSet.{u}) → Prop} (hP : PureDelta0 P) :
     PureDelta0 (fun ρ ↦ ∀ m ∈ ρ w, ∃ j ∈ ρ w, m ∈ j ∧ P (envCons j (envCons m ρ))) :=
   PureDelta0.ball w (PureDelta0.bex (w + 1) ((PureDelta0.mem 1 0).and hP))
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
-private noncomputable def sec (W B i : ZFSet.{u}) : ZFSet.{u} :=
+/-- The row `i` of the relation `W` in `B`. -/
+@[expose] noncomputable def sec (W B i : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun j ↦ ZFSet.pair i j ∈ W) B
 
-private theorem sec_mem {W B i : ZFSet.{u}} (hW : W ∈ N) (hB : B ∈ N) (hi : i ∈ N) :
+theorem sec_mem {W B i : ZFSet.{u}} (hW : W ∈ N) (hB : B ∈ N) (hi : i ∈ N) :
     sec W B i ∈ N :=
   sep_mem_of_definable (((PureDelta0.pair_mem 2 0 1).toDefinable1 (M := N) [W, i] (by
     simp [hW, hi])).of_iff fun _ _ ↦ Iff.rfl) hB
 
 /-- The sections of a set form a set of the model, which is no larger than the index set. -/
-private theorem exists_family {W I B : ZFSet.{u}} (hW : W ∈ N) (hI : I ∈ N) (hB : B ∈ N) :
+theorem exists_family {W I B : ZFSet.{u}} (hW : W ∈ N) (hI : I ∈ N) (hB : B ∈ N) :
     ∃ F ∈ N, HasInjectionIn N F I ∧ (∀ i ∈ I, sec W B i ∈ F) ∧ ∀ T ∈ F, ∃ i ∈ I, T = sec W B i := by
   have hQ := powersetIn_mem hB
   have hC {i : ZFSet.{u}} (hi : i ∈ I) : sec W B i ∈ powersetIn N B :=
@@ -194,7 +194,7 @@ private theorem exists_splits {D I : ZFSet.{u}} (hD : D ∈ N) (hI : I ∈ N) (h
       simp [hxf.1, empty_mem N])).of_iff fun _ _ ↦ Iff.rfl) hw
   · obtain ⟨j, hj, hmj, hjD, hjx⟩ := key hi ho hm empty_mem_zfNat_two
     exact ⟨j, hj, hmj, ZFSet.mem_sep.mpr ⟨hj, hjx⟩, hjD⟩
-  · obtain ⟨j, hj, hmj, hjD, hjx⟩ := key hi ho hm one_mem_zfNat_two
+  · obtain ⟨j, hj, hmj, hjD, hjx⟩ := key hi ho hm zfNat_one_mem_two
     refine ⟨j, hj, hmj, fun h ↦ empty_ne_zfNat_one ?_, hjD⟩
     exact (isFunction_of_isFunc hxf.2).2 _ _ _ (ZFSet.mem_sep.mp h).2 hjx
 

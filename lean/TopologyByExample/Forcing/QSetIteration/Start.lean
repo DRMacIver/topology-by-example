@@ -8,7 +8,9 @@ module
 public import TopologyByExample.Forcing.QSetIteration.Apply
 public import TopologyByExample.Forcing.QSetIteration.Ground
 public import TopologyByExample.Forcing.Universe.Properties
-import all TopologyByExample.Forcing.Universe.QSet
+import TopologyByExample.Forcing.Universe.QSet
+import Mathlib.Data.Set.Finite.Lattice
+import TopologyByExample.Forcing.Layer024
 
 /-!
 # The first step of the iterations with a `Q`-set

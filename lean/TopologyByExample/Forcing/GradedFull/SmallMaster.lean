@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.GradedFull.SmallFuse
 import TopologyByExample.Forcing.TreePoset.Properness
-import all TopologyByExample.Forcing.TreePoset.Properness
 
 /-!
 # Total properness and the isomorphism condition for small conditions

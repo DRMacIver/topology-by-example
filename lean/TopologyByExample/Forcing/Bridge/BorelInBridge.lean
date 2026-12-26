@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Bridge.BorelIn
 public import TopologyByExample.Theorems.BorelSequences
-import all TopologyByExample.Forcing.Bridge.AgreementInBridge
+import TopologyByExample.Forcing.Bridge.AgreementInBridge
 
 /-!
 # The nested-sequence criterion in the ambient universe

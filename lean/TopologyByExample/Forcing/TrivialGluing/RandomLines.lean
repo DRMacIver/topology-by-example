@@ -12,10 +12,9 @@ import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.PPoint.LimitPairs
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.RandomSouslin.Compare
-import all TopologyByExample.Forcing.TrivialGluing.RandomTrees
-import all TopologyByExample.Forcing.TrivialGluing.RandomMeasure
+import TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.RandomSouslin.Compare
+import TopologyByExample.Forcing.TrivialGluing.RandomTrees
 
 /-!
 # Random forcing preserves that positive trees meet a line

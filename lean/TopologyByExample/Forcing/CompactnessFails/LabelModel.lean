@@ -14,9 +14,10 @@ import TopologyByExample.Forcing.CompactnessFails.LabelReals
 import TopologyByExample.Forcing.LongMixedTower.WideQSet
 import TopologyByExample.Forcing.LongMixedTower.WideStages
 import TopologyByExample.Forcing.CompactnessFails.WideRuns
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.QSetIteration.SeparatingPoset
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
+import TopologyByExample.Forcing.Universe.QSet
 
 /-!
 # The final model of the iteration with labels

@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.Extension
 public import TopologyByExample.Forcing.PartitionTight.Tail
-import all TopologyByExample.Forcing.LaverHitting.Successor
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.LaverHitting.Successor
+import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.PartitionTight.ForceMix
 import TopologyByExample.Forcing.NoNewReals.NameChain
 import TopologyByExample.Forcing.PPoint.LimitOrder

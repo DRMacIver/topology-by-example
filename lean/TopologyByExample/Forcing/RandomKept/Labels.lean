@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.RandomKept.Listing
 public import TopologyByExample.Forcing.RandomKept.Real
 public import TopologyByExample.Forcing.RandomKept.Runs
-import all TopologyByExample.Forcing.RandomKept.Choose
+import TopologyByExample.Forcing.RandomKept.Choose
 import TopologyByExample.Forcing.MeasuredQSet.Arith
 import TopologyByExample.Forcing.PartitionForcing.Definability
 

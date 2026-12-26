@@ -8,7 +8,8 @@ module
 public import TopologyByExample.Forcing.HechlerSouslin.Antichain
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import all TopologyByExample.Forcing.CoherentTree.Poset
+import TopologyByExample.Forcing.CoherentTree.Poset
+import TopologyByExample.Forcing.Layer028
 
 /-!
 # Martin's axiom for posets with countable traces, and Souslin trees
@@ -43,7 +44,7 @@ with `T` is ccc. -/
         ∀ D ∈ 𝒟, ∃ p ∈ H, p ∈ D
 
 /-- The family of the sets of conditions which colour a given element. -/
-private theorem exists_family {N : Set ZFSet.{u}} [TransitiveModel N] {X D : ZFSet.{u}}
+theorem exists_family {N : Set ZFSet.{u}} [TransitiveModel N] {X D : ZFSet.{u}}
     (hX : X ∈ N) (hD : D ∈ N) (hXi : HasInjectionIn N X (aleph1In N)) :
     ∃ F ∈ N, HasInjectionIn N F (aleph1In N) ∧ (∀ x ∈ X, coloured N X D x ∈ F) ∧
       ∀ A ∈ F, ∃ x ∈ X, A = coloured N X D x := by

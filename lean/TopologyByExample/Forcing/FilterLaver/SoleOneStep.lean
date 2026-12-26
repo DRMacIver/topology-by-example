@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.FilterLaver.CoidealRun
 public import TopologyByExample.Forcing.FilterLaver.SoleFormula
 public import TopologyByExample.Forcing.FilterLaver.StemOneStep
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.RandomGuess.TotallyProperParam
+import TopologyByExample.Forcing.RandomGuess.TotallyProperParam
 
 /-!
 # The one-step property of the forcings which fill families

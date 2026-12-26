@@ -80,7 +80,7 @@ theorem eq_sacksMinSplit_empty_iff {N : Set ZFSet.{u}} {T u : ZFSet.{u}}
               exact hne ((apply_eq_of_mem hF (mem_snoc.mpr (Or.inl rfl))).symm.trans
                 (apply_eq_of_mem hF hAt))
         rcases mem_zfNat_two_iff.mp hb2 with h0 | h1
-        · exact hContra (zfNat 1) one_mem_zfNat_two
+        · exact hContra (zfNat 1) zfNat_one_mem_two
             (fun hEq => empty_ne_zfNat_one (h0.symm.trans hEq.symm)) hspV.2
         · exact hContra ∅ empty_mem_zfNat_two
             (fun hEq => empty_ne_zfNat_one (hEq.trans h1)) hspV.1

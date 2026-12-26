@@ -11,7 +11,6 @@ public import TopologyByExample.Forcing.RandomTrees.Trace
 import TopologyByExample.Forcing.JointProfiles.Profiles
 import TopologyByExample.Forcing.OCAZFC.Stages
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import all TopologyByExample.Forcing.ProperModels.LimitStages
 
 /-!
 # The principle for directed ideals after an iteration

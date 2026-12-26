@@ -8,9 +8,9 @@ module
 public import TopologyByExample.Axioms.Independence.ClosedPartition.Interval
 public import TopologyByExample.Axioms.Independence.ClosedPartition.Model
 public import TopologyByExample.Axioms.Independence.CH
-import all TopologyByExample.Forcing.Bridge.CantorTreeCoding
-import all TopologyByExample.Forcing.Bridge.MeagreCoveringSyntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.CantorTreeCoding
+import TopologyByExample.Forcing.Bridge.MeagreCoveringSyntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import all TopologyByExample.Axioms.Independence.CardinalCharacteristics
 
 /-!
@@ -43,7 +43,8 @@ private def Body : Set ZFSet.{0} → ZFSet.{0} → ZFSet.{0} → ZFSet.{0} → Z
     ∀ x ∈ C, ∃ T ∈ F, Branch B x T
 
 private theorem body_def : Expressible Body :=
-  PureFormula.ex ((isNat 2 0).toPureFormula.and (PureFormula.ex ((hasInjection_def 0 5).and
+  PureFormula.ex ((isNat 2 0).toPureFormula.and (PureFormula.ex ((PureFormula.hasInjectionIn 0
+    5).and
     ((ball 0 (isTree_def 3 0)).and
       ((ball 0 (ball 1 ((PureDelta0.eq 1 0).not.imp (bex 8 (ball 2
         ((mem 0 2).imp (bex 1 (PureDelta0.mem_dom 0 1).not))))))).and

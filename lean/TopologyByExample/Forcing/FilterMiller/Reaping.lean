@@ -31,11 +31,11 @@ open TransitiveModel PPointLimit PPointLimit.Setup PartitionForcing
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {D E U : ZFSet.{u}}
 
 /-- A table holds densely below a pair at a number. -/
-private def Dense (V : Set ZFSet.{u}) (D : ZFSet.{u}) (i : ℕ) (p : Pre) : Prop :=
+@[expose] def Dense (V : Set ZFSet.{u}) (D : ZFSet.{u}) (i : ℕ) (p : Pre) : Prop :=
   ∀ r u, RealP V r → Cond r u → Below' r p →
     ∃ d t, RealP V d ∧ Cond d t ∧ Below' d r ∧ ZFSet.pair (cd d) (zfNat i) ∈ D
 
-private theorem forced_dense (hD : D ∈ V) : Forced V (Dense V D) where
+theorem forced_dense (hD : D ∈ V) : Forced V (Dense V D) where
   defn := by
     have h0 : DefinablePred V (fun ρ ↦ ZFSet.pair (cd (dp (ρ 1))) (zfNat (de ℕ (ρ 4))) ∈ D) := by
       have h1 : DefTerm V (fun ρ ↦ cd (dp (ρ 2))) := .cd (.dp (.var 2))
@@ -61,7 +61,7 @@ private theorem forced_dense (hD : D ∈ V) : Forced V (Dense V D) where
     obtain ⟨d', t', h1, h2, h3, h4⟩ := h d t hd hdt (.refl d)
     exact ⟨d', t', h1, h2, h3.trans hdr, h4⟩
 
-private theorem Dense.of_table (hD : Table (fmPoset V) D) {p : Pre} {o : Finset ℕ} {i : ℕ}
+theorem Dense.of_table (hD : Table (fmPoset V) D) {p : Pre} {o : Finset ℕ} {i : ℕ}
     (hp : RealP V p) (hpo : Cond p o) (h : ZFSet.pair (cd p) (zfNat i) ∈ D) : Dense V D i p :=
   fun r u hr hu hle ↦ ⟨r, u, hr, hu, .refl r, hD.mono (cd_le hr hp hu hpo hle) h⟩
 

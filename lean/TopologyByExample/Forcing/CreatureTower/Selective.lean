@@ -225,7 +225,7 @@ theorem directed_tower
 
 omit hS in
 /-- A smallest member gives a countable base. -/
-private theorem base_of_min {N : Set ZFSet.{u}} [TransitiveModel N] {T A : ZFSet.{u}}
+theorem base_of_min {N : Set ZFSet.{u}} [TransitiveModel N] {T A : ZFSet.{u}}
     (hTN : T ∈ N) (hA : A ∈ T) (h : ∀ B ∈ T, AlmostSubset A B) : HasCountableBase N T := by
   have hAN := trans hTN hA
   have hf : ZFSet.IsFunc ZFSet.omega T (ZFSet.prod ZFSet.omega {A}) := by

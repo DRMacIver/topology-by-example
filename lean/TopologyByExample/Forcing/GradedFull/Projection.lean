@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.GradedFull.Rows
 public import TopologyByExample.Forcing.RandomGuess.Fusion
 import TopologyByExample.Forcing.Iteration.Splice
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Projecting a table to an earlier stage

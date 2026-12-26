@@ -9,7 +9,8 @@ public import TopologyByExample.Forcing.Boolean.Inclusion
 public import TopologyByExample.Forcing.UniformisingRows.ProductMartin
 import TopologyByExample.Forcing.InternalForms.Alephs
 import TopologyByExample.Forcing.Internal.Selector
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Boolean.ChainCondition
 
 /-!
 # Posets which contain copies of themselves
@@ -108,7 +109,7 @@ theorem Copies.hasCCC_prod (he : e ∈ V) (h : Copies Q e) (hS : IsPart Q e S) (
               exact ⟨hVN hS.mem, hVN (b3ProdPoset U Q).P_mem, hVN U.P_mem, hVN Q.P_mem, hVN he,
                 trans omega_mem (zfNat_mem_omega 0), trans omega_mem (zfNat_mem_omega 1)⟩)).of_iff
                   fun _ _ ↦ Iff.rfl
-  refine hasCCC_of_reflects hc hR (fun x hx ↦ ?_) ?_
+  refine HasCCC.of_relation hc hR (fun x hx ↦ ?_) ?_
   · obtain ⟨q, hq, a, ha, rfl⟩ := ZFSet.mem_prod.mp hx
     obtain ⟨t, ht, p, hp, rfl⟩ := ZFSet.mem_prod.mp ha
     obtain ⟨r, hr, h1, h2⟩ := h.two q (hS.subset hq) p hp

@@ -114,7 +114,7 @@ private theorem exists_fits (hd : IsBlocks N d) (hr₀ : r₀ ∈ N) (hW : W ∈
   have hrm (c : ZFSet.{u}) (hc : c ∈ b) (m : ZFSet.{u}) (hm : m ∈ ZFSet.omega.{u}) :
       ZFSet.pair c m ∈ r' ↔
         (c ∉ W ∧ ZFSet.pair c m ∈ r₀) ∨ (c ∈ W ∧ ZFSet.pair (place d c m) {∅} ∈ q) := by
-    refine Filling.pair_mem_pairSep.trans ((and_iff_right (hbO hc)).trans
+    refine pair_mem_pairSep.trans ((and_iff_right (hbO hc)).trans
       ((and_iff_right hm).trans ((and_iff_right hc).trans (or_congr_right
         (and_congr_right fun _ ↦ ?_)))))
     exact ⟨fun ⟨ξ, _, h, h'⟩ ↦ (hd.pair_iff (hbO hc) (hwm hm)).mp h ▸ h', fun h ↦

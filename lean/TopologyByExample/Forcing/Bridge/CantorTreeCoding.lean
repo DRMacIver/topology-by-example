@@ -49,11 +49,11 @@ def alphabet : UniverseCode Bool (zfNat 2) where
 /-- The graph of a binary sequence in the full universe. -/
 def cantor : UniverseCode (ℕ → Bool) (cantorRealsIn univ) := nat.maps alphabet
 
-private theorem isFunc_cantor (x : ℕ → Bool) :
+theorem isFunc_cantor (x : ℕ → Bool) :
     ZFSet.IsFunc ZFSet.omega (zfNat 2) (cantor.enc x) :=
   nat.isFunc_graph alphabet x
 
-private theorem pair_mem_iff {x : ℕ → Bool} {i : ℕ} {b : ZFSet.{0}} :
+theorem pair_mem_iff {x : ℕ → Bool} {i : ℕ} {b : ZFSet.{0}} :
     ZFSet.pair (zfNat i) b ∈ cantor.enc x ↔ alphabet.enc (x i) = b := by
   have hf := isFunc_cantor x
   have ha : apply (cantor.enc x) (zfNat i) = alphabet.enc (x i) := nat.apply_graph alphabet x i
@@ -62,7 +62,8 @@ private theorem pair_mem_iff {x : ℕ → Bool} {i : ℕ} {b : ZFSet.{0}} :
   rw [← he]
   exact pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ zfNat_mem_omega i)
 
-private def basic (s : ZFSet.{0}) : Set (ℕ → Bool) := {x | s ⊆ cantor.enc x}
+/-- The points of the Cantor space whose code extends `s`. -/
+def basic (s : ZFSet.{0}) : Set (ℕ → Bool) := {x | s ⊆ cantor.enc x}
 
 private theorem exists_branch {s : ZFSet.{0}} (hs : s ∈ rndBinSeqs) : (basic s).Nonempty := by
   obtain ⟨n, hn, hf⟩ := mem_finSeqs.mp hs
@@ -75,9 +76,10 @@ private theorem exists_branch {s : ZFSet.{0}} (hs : s ∈ rndBinSeqs) : (basic s
   rw [pair_mem_iff, show x i = _ from dite_eq_left ha]
   exact (alphabet.enc_decode _).trans (apply_eq_of_mem (isFunction_of_isFunc hf) hp)
 
-private def initial (x : ℕ → Bool) (n : ℕ) := restrict (cantor.enc x) (zfNat n)
+/-- The code of the first `n` values of `x`. -/
+def initial (x : ℕ → Bool) (n : ℕ) := restrict (cantor.enc x) (zfNat n)
 
-private theorem initial_mem (x : ℕ → Bool) (n : ℕ) : initial x n ∈ rndBinSeqs :=
+theorem initial_mem (x : ℕ → Bool) (n : ℕ) : initial x n ∈ rndBinSeqs :=
   restrict_mem_rndBinSeqs_of_cantor (isFunc_cantor x) n
 
 private theorem initial_mono (x : ℕ → Bool) {m n : ℕ} (h : m ≤ n) :
@@ -108,13 +110,13 @@ private theorem eq_initial {s : ZFSet.{0}} {x : ℕ → Bool} (hs : s ∈ rndBin
   exact ⟨n, (eq_restrict_of_subset_cantor (isFunc_cantor x) hs hx).trans
     (congrArg (restrict (cantor.enc x)) (dom_eq_of_isFunc hf))⟩
 
-private theorem isOpen_basic {s : ZFSet.{0}} (hs : s ∈ rndBinSeqs) : IsOpen (basic s) := by
+theorem isOpen_basic {s : ZFSet.{0}} (hs : s ∈ rndBinSeqs) : IsOpen (basic s) := by
   obtain ⟨x, hx⟩ := exists_branch hs
   obtain ⟨n, rfl⟩ := eq_initial hs hx
   rw [basic_initial]
   exact isOpen_cylinder (fun _ ↦ Bool) x n
 
-private theorem exists_initial {x : ℕ → Bool} {U : Set (ℕ → Bool)} (hu : IsOpen U)
+theorem exists_initial {x : ℕ → Bool} {U : Set (ℕ → Bool)} (hu : IsOpen U)
     (hx : x ∈ U) : ∃ n, basic (initial x n) ⊆ U := by
   obtain ⟨_, ⟨y, n, rfl⟩, hxy, hy⟩ :=
     (isTopologicalBasis_cylinders fun _ ↦ Bool).exists_subset_of_mem_open hx hu

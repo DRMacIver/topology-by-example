@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Mathias.Souslin
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 import TopologyByExample.Forcing.Examples.PFAModelCore
 import TopologyByExample.Forcing.ProperIteration.Iterands
-import all TopologyByExample.Forcing.PartitionForcing.Iterate
+import TopologyByExample.Forcing.PartitionForcing.Iterate
 
 /-!
 # Mathias forcing preserves Souslin trees

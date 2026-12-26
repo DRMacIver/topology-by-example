@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Steps.Wide.LocalCovering
 public import TopologyByExample.Forcing.Capture.Models.Present
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # Parameters available in the earlier prefix extension

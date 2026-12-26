@@ -54,11 +54,11 @@ theorem represents {I : C.Iter f i} {J : C.Iter f j} {ho : o ⊆ i} {h : i ⊆ j
   · intro a
     obtain ⟨A, ha⟩ := a.exists_realizes (L.alphabet J)
     have hb := P.realizes a A ha
-    exact ⟨A, _, Filling.pair_mem_pairSep.mpr
+    exact ⟨A, _, pair_mem_pairSep.mpr
       ⟨L.graph_mem ha.code, L.graph_mem hb.code, (L.valid_iff J ha.code.mem).mpr ⟨a, ha⟩, rfl⟩,
       ha, hb⟩
   intro A B hab
-  obtain ⟨ha, -, hv, e⟩ := Filling.pair_mem_pairSep.mp hab
+  obtain ⟨ha, -, hv, e⟩ := pair_mem_pairSep.mp hab
   obtain ⟨a, ha⟩ := (L.valid_iff J ((mem_powersetIn L.domain_mem).mp ha).1).mp hv
   unfold IsLayer at e
   exact ⟨a, ha, e.symm ▸ P.realizes a A ha⟩

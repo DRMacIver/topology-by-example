@@ -7,10 +7,9 @@ module
 
 public import TopologyByExample.Forcing.FSRandom.Exhaust
 public import TopologyByExample.Forcing.Examples.BucketDGCH
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.FSRandom.TreeSpec
-import all TopologyByExample.Forcing.FSRandom.Spec
-import all TopologyByExample.Forcing.FSRandom.Exhaust
+import TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.FSRandom.TreeSpec
+import TopologyByExample.Forcing.FSRandom.Spec
 
 /-!
 # Bounding Number Step Lemmas for FS-Iterated Random Forcing
@@ -587,7 +586,7 @@ theorem fsRndEscapes_limit_cof {book f α U : ZFSet.{u}}
 /-- Helper: extending `w₂ ∈ fsDomain M β` by `(β, ζ)` produces `q ∈ fsDomain M (insert β β)`
 lying below any `x ∈ fsDomain M (insert β β)` whose restriction `restrict x β ≥_β w₂` and
 whose `β`-coordinate (if present) is forced `≥ ζ` by `w₂`. -/
-private theorem fsIter_succ_extend_le {book β w₂ ζ : ZFSet.{u}}
+theorem fsIter_succ_extend_le {book β w₂ ζ : ZFSet.{u}}
     (hβ2 : β ∈ aleph2In M) (hw₂P : w₂ ∈ fsDomain M β) (hζ1 : ζ ∈ aleph1In M) :
     let q := insert (ZFSet.pair β ζ) w₂
     q ∈ fsDomain M (insert β β) ∧

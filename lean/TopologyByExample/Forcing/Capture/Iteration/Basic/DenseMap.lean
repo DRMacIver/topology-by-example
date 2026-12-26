@@ -136,7 +136,7 @@ theorem extension {M : CTM.{u}} {P Q : ForcingPoset M.carrier} (D : DenseMap P Q
   have hF : F ∈ M.carrier := pairSep_mem D.graph P.P_mem Q.P_mem
   have hiff (p t) (hp : p ∈ P.P) : ZFSet.pair p t ∈ F ↔ t = π p := by
     unfold F
-    rw [Filling.pair_mem_pairSep]
+    rw [pair_mem_pairSep]
     exact ⟨fun h ↦ h.2.2.2, fun h ↦ ⟨hp, h.symm ▸ D.mem p hp, hp, h⟩⟩
   have hGH (p) : p ∈ G ↔ p ∈ P.P ∧ π p ∈ H := by
     change _ ↔ p ∈ D.inverse (D.image G)

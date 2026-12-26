@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.SequentialModels.Homogeneous
 public import TopologyByExample.Forcing.SequentialModels.TreeStep
-import all TopologyByExample.Forcing.SequentialModels.FarRelationIn
+import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.SequentialModels.FreeCriterion

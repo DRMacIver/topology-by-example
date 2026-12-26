@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.CreatureTower.Formula
 public import TopologyByExample.Forcing.CreatureTower.Step
 public import TopologyByExample.Forcing.ProperPreservation.Iterate
-import all TopologyByExample.Forcing.PartitionForcing.Iterate
+import TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.Iteration.Succ
 import TopologyByExample.Forcing.PartitionForcing.Definability
 

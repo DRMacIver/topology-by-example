@@ -29,16 +29,6 @@ open TransitiveModel CSIter
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}}
 
-/-- Membership of a pair in a separated product. -/
-theorem pair_mem_pairSep {R : ZFSet.{u} → ZFSet.{u} → Prop} {A B a b : ZFSet.{u}} :
-    ZFSet.pair a b ∈ ZFSet.pairSep R A B ↔ a ∈ A ∧ b ∈ B ∧ R a b := by
-  rw [ZFSet.mem_pairSep]
-  constructor
-  · rintro ⟨x, hx, y, hy, he, h⟩
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact ⟨hx, hy, h⟩
-  · exact fun ⟨ha, hb, h⟩ ↦ ⟨a, ha, b, hb, rfl, h⟩
-
 /-- The poset of the last stage of the iteration. -/
 abbrev full (S : CSIterSpec M κ) : ForcingPoset M.carrier :=
   csIterPoset M S (ZFSet.mem_insert κ κ)

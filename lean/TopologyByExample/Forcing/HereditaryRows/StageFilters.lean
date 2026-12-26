@@ -9,11 +9,13 @@ public import TopologyByExample.Forcing.HereditaryRows.CompanionBook
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.HereditaryRows.FreeReduction
 import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.MixedIteration.Book
-import all TopologyByExample.Forcing.QSetIteration.Apply
-import all TopologyByExample.Forcing.SouslinFree.Model
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.QSetIteration.Apply
+import TopologyByExample.Forcing.SouslinFree.Model
+import TopologyByExample.Forcing.ProperIteration.Alternate
+import TopologyByExample.Forcing.MixedIteration.Souslin
 
 /-!
 # Generic filters of the stages
@@ -37,6 +39,8 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel FreePoset
+open FilteredBook (exists_max)
+open ProperIteration (singleton_empty_mem)
 
 section Sets
 
@@ -48,7 +52,7 @@ private theorem indices_mem {𝒟 i P π : ZFSet.{u}} (hW : W ∈ N) (h𝒟 : �
       ∃ p ∈ P, p ∈ D ∧ ZFSet.pair ξ p ∈ π) (ZFSet.prod W W) ∈ N :=
   sep_mem_of_definable (by zfdef) (prod_mem hW hW)
 
-private theorem members_mem {H A P e : ZFSet.{u}} (hW : W ∈ N) (hH : H ∈ N) (hA : A ∈ N)
+theorem members_mem {H A P e : ZFSet.{u}} (hW : W ∈ N) (hH : H ∈ N) (hA : A ∈ N)
     (hP : P ∈ N) (he : e ∈ N) : ZFSet.sep (fun x ↦ ∃ ξ ∈ H, ∃ s ∈ A, ∃ F ∈ P,
       ZFSet.pair ξ (ZFSet.pair s F) ∈ e ∧ x ∈ s) W ∈ N :=
   sep_mem_of_definable (by zfdef) hW

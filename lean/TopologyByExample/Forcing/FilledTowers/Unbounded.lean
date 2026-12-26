@@ -10,10 +10,9 @@ public import TopologyByExample.Forcing.RandomTreeIteration.Labels
 public import TopologyByExample.Forcing.FilledTowers.Coding
 public import TopologyByExample.Forcing.FilledTowers.Order
 import TopologyByExample.Forcing.FilledTowers.CatchStep
-import all TopologyByExample.Forcing.CanjarIteration.Book
-import all TopologyByExample.Forcing.CanjarQSet.Iteration
-import all TopologyByExample.Forcing.RandomTreeIteration.Labels
-import all TopologyByExample.Forcing.RandomTreeIteration.Model
+import TopologyByExample.Forcing.CanjarIteration.Book
+import TopologyByExample.Forcing.CanjarQSet.Iteration
+import TopologyByExample.Forcing.RandomTreeIteration.Model
 
 /-!
 # Mixed iterations keep a family unbounded with labels

@@ -22,7 +22,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public noncomputable section
+@[expose] public noncomputable section
 
 universe u
 
@@ -49,23 +49,23 @@ structure Ctx (S : CSIterSpec M κ) (o θ₀ θ K X n : ZFSet.{u}) : Prop where
     (binPairs M.carrier)))) ∈ X
 
 /-- The condition is generic for the members of the tower with index in `[b, a)`. -/
-@[expose] def Gens (S : CSIterSpec M κ) (n b a q : ZFSet.{u}) : Prop :=
+def Gens (S : CSIterSpec M κ) (n b a q : ZFSet.{u}) : Prop :=
   ∀ ξ N, ZFSet.pair ξ N ∈ n → b ⊆ ξ → ξ ∈ a → GenAt S b N q
 
 /-- The condition of the stage `b` is a lower bound of `g`, generic for the tower in `[b, a)`. -/
-@[expose] def Suit (S : CSIterSpec M κ) (n b a g q : ZFSet.{u}) : Prop :=
+def Suit (S : CSIterSpec M κ) (n b a g q : ZFSet.{u}) : Prop :=
   q ∈ (full S).P ∧ dom q ⊆ b ∧ LB S q g ∧ Gens S n b a q
 
 /-- Suitable lower bounds of `g` extend to lower bounds of `g'`. -/
-@[expose] def Unif (S : CSIterSpec M κ) (n b a g g' : ZFSet.{u}) : Prop :=
+def Unif (S : CSIterSpec M κ) (n b a g g' : ZFSet.{u}) : Prop :=
   ∀ q ∈ (full S).P, Suit S n b a g q →
     ∃ r ∈ (full S).P, dom r ⊆ a ∧ restrict r b = q ∧ LB S r g'
 
 /-- The filter `g` belongs to the member of the tower with index `b`. -/
-@[expose] def InTower (n b g : ZFSet.{u}) : Prop := ∀ N, ZFSet.pair b N ∈ n → g ∈ N
+def InTower (n b g : ZFSet.{u}) : Prop := ∀ N, ZFSet.pair b N ∈ n → g ∈ N
 
 /-- Filters for the stage `b` have uniform extensions to the stage `a`. -/
-@[expose] def Step (S : CSIterSpec M κ) (K n b a : ZFSet.{u}) : Prop :=
+def Step (S : CSIterSpec M κ) (K n b a : ZFSet.{u}) : Prop :=
   ∀ g, Filt S K b g → InTower n b g → ∀ p ∈ K, p ∈ (full S).P → dom p ⊆ a → restrict p b ∈ g →
     (∃ q, Suit S n b a g q) → ∃ g' ∈ M.carrier, Filt S K a g' ∧ p ∈ g' ∧ Unif S n b a g g'
 

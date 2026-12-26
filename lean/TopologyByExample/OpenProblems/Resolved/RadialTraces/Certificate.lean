@@ -9,8 +9,8 @@ public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Sentence
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Topology
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.Bridge.MillerPrinciplesCoding
-import all TopologyByExample.Forcing.Bridge.SmallHittingBridge
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
+import TopologyByExample.Forcing.Bridge.SmallHittingBridge
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
 
 /-!
 # Consistency of the two-family trace principle
@@ -69,12 +69,12 @@ private theorem traces_iff (B A : ZFSet.{0}) : Traces O B A ↔
   unfold Traces
   refine index.all_iff.trans (forall_congr' fun i ↦ index.all_iff.trans
     (forall_congr' fun j ↦ imp_congr (index_lt i j) ?_))
-  exact (not_congr (unbounded_iff _)).trans not_infinite
+  exact (not_congr (unbounded_omega_iff _)).trans not_infinite
 
 private theorem hits_iff (B : ZFSet.{0}) (i : OmegaOne) (C : Set ℕ) :
     Hits B (index.enc i) (· ∈ nat.subsetCode C) ↔ (C ∩ family B i).Infinite := by
   unfold Hits Often
-  rw [unbounded_iff, inter_comm]
+  rw [unbounded_omega_iff, inter_comm]
   have he : {j | ZFSet.pair (index.enc i) (nat.enc j) ∈ B ∧ nat.enc j ∈ nat.subsetCode C} =
       family B i ∩ C := by
     ext j
@@ -83,14 +83,14 @@ private theorem hits_iff (B : ZFSet.{0}) (i : OmegaOne) (C : Set ℕ) :
 
 private theorem often_iff (C : Set ℕ) : Often (· ∈ nat.subsetCode C) ↔ C.Infinite := by
   unfold Often
-  rw [unbounded_iff, show {j | nat.enc j ∈ nat.subsetCode C} = C from
+  rw [unbounded_omega_iff, show {j | nat.enc j ∈ nat.subsetCode C} = C from
     Set.ext fun _ ↦ nat.enc_mem]
 
 /-- Faithfulness of the two-family principle in the ambient universe. -/
 theorem faithful : PrincipleIn (univ : Set ZFSet.{0}) ↔ TopologyByExample.Dow.TracePrinciple := by
   have inf (B : ZFSet.{0}) : (∀ i ∈ O, Often fun j ↦ ZFSet.pair i j ∈ B) ↔
       ∀ i, (family B i).Infinite :=
-    index.all_iff.trans (forall_congr' fun _ ↦ unbounded_iff _)
+    index.all_iff.trans (forall_congr' fun _ ↦ unbounded_omega_iff _)
   constructor
   · intro h B A hb ha
     obtain ⟨B, rfl⟩ := onto B

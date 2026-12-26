@@ -159,6 +159,9 @@ theorem isBijection_idFunc (a : ZFSet.{u}) : IsBijection a a (idFunc a) := by
   · exact (pair_mem_idFunc.mp h₁).2.trans (pair_mem_idFunc.mp h₂).2.symm
   · exact pair_mem_idFunc.mpr ⟨hy, rfl⟩
 
+theorem apply_idFunc {a x : ZFSet.{u}} (hx : x ∈ a) : apply (idFunc a) x = x :=
+  apply_eq_of_mem (isFunction_of_isFunc (isBijection_idFunc a).1.1) (pair_mem_idFunc.mpr ⟨hx, rfl⟩)
+
 /-- Inclusion function of a subset `a ⊆ b` into `b`. -/
 theorem hasInjectionIn_of_subset {a b : ZFSet.{u}} (ha : a ∈ M) (hsub : a ⊆ b) :
     HasInjectionIn M a b := by
@@ -551,22 +554,6 @@ theorem zfNat_injective : Function.Injective (zfNat.{u}) := by
   have := congrArg ZFSet.rank h
   rw [rank_zfNat, rank_zfNat] at this
   exact Nat.cast_injective this
-
-/-- `ZFSet.omega` is a von Neumann ordinal. -/
-theorem isOrdinal_omega : ZFSet.IsOrdinal ZFSet.omega.{u} := by
-  rw [ZFSet.isOrdinal_iff_forall_mem_isOrdinal]
-  refine ⟨fun y hy => ?_, fun y hy => ?_⟩
-  · obtain ⟨n, rfl⟩ := mem_omega_iff.mp hy
-    clear hy
-    induction n with
-    | zero => exact ZFSet.empty_subset _
-    | succ n ih =>
-      intro z hz
-      rcases ZFSet.mem_insert_iff.mp hz with rfl | hzn
-      · exact zfNat_mem_omega n
-      · exact ih hzn
-  · obtain ⟨n, rfl⟩ := mem_omega_iff.mp hy
-    exact isOrdinal_zfNat n
 
 /-- `ZFSet.omega` is a limit ordinal. -/
 theorem isLimitOrdinal_omega : IsLimitOrdinal ZFSet.omega.{u} :=

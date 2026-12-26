@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SplittingCompacta.IterationMarks
-import all TopologyByExample.Forcing.RandomEscape.Support
-import all TopologyByExample.Forcing.RandomEscape.Decide
+import TopologyByExample.Forcing.RandomEscape.Support
+import TopologyByExample.Forcing.RandomEscape.Decide
 import TopologyByExample.Forcing.RandomEscape.Fixed
-import all TopologyByExample.Forcing.Examples.CohenAndRandomTheory
+import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
 

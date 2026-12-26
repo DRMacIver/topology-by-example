@@ -17,7 +17,6 @@ import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.Proper.LaverDecision
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
@@ -95,7 +94,7 @@ private theorem exists_label : ∃ a ∈ M, (∀ n ∈ ZFSet.omega.{u}, ∃ l �
       (ZFSet.pair_inj.mp ((isFunction_of_isFunc hπf).2 _ _ _ (hf i) (hij ▸ hf j))).1
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
     obtain ⟨_, ⟨k, rfl⟩, hk⟩ := (Set.infinite_range_of_injective hfi).exists_gt m
-    exact ⟨_, zfNat_mem_omega _, (zfNat_mem_zfNat_iff _ _).mpr hk,
+    exact ⟨_, zfNat_mem_omega _, zfNat_mem_iff.mpr hk,
       ham.mpr ⟨zfNat_mem_omega _, hl, _,
       zfNat_mem_omega k, hf k⟩⟩
 

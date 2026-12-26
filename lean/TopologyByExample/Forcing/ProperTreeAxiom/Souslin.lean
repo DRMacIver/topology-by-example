@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.ProperTreeAxiom.Axiom
 public import TopologyByExample.Forcing.AxiomConsistency
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import all TopologyByExample.Forcing.Examples.PFAModelCore
+import TopologyByExample.Forcing.Examples.PFAModelCore
 
 /-!
 # The forcing axiom for proper posets which keep a Souslin tree

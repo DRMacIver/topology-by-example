@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CanjarIteration.Stage
 public import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # Finite sets with a finite sequence

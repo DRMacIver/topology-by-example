@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Tall.Book
 public import TopologyByExample.Forcing.HechlerSouslin.Admissible
 import TopologyByExample.Forcing.LongMixedTower.WideParam
-import all TopologyByExample.Forcing.Tall.Book
 
 /-!
 # Bookkeeping for an iteration preserving a fixed Souslin tree

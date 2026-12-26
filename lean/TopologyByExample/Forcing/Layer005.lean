@@ -557,10 +557,10 @@ theorem tc_mem {M : Set ZFSet.{u}} [TransitiveModel M] {x : ZFSet.{u}} (hx : x �
     definable3_tcStep hx
 
 /-- The rank step operation: `⋃_{t ∈ ran r} insert t t`. -/
-private def rankStep (_x r : ZFSet.{u}) : ZFSet.{u} :=
+def rankStep (_x r : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sUnion (ran r) ∪ ran r
 
-private theorem wfRec_rankStep_eq (x : ZFSet.{u}) :
+theorem wfRec_rankStep_eq (x : ZFSet.{u}) :
     wfRec rankStep x = x.rank.toZFSet := by
   induction x using ZFSet.inductionOn with
   | h x ih =>

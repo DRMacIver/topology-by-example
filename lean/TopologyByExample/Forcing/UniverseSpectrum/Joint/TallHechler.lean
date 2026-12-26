@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallBase
 public import TopologyByExample.Forcing.PaddedMartin.Dominating
-import all TopologyByExample.Forcing.PaddedMartin.Dominating
 import TopologyByExample.Forcing.FiniteNorm.Unbounded
 import TopologyByExample.Forcing.LongMixedTower.WideQSet
 

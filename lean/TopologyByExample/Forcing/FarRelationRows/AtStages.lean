@@ -163,7 +163,8 @@ theorem freeSequences_profile (hGCH : GCHIn M.carrier)
     (cofinally_withTree hA hGCH hs hr passesToCopies_addsReal)
   have hn : MeagreUniformityEqAleph1In (finalModel hG).carrier :=
     csIter_meagreUniformityEqAleph1In hCH isLimitOrdinal_aleph2In.2.2
-      (fun γ hγ K hK ↦ rowPreserving_of_indexed (hrows γ hγ K hK)) (ZFSet.mem_insert _ _) hG
+      (fun γ hγ K hK ↦ RowHitting.RowPreserving.of_indexed (hrows γ hγ K hK))
+      (ZFSet.mem_insert _ _) hG
   have hQ : ¬ ExistsQSetIn (finalModel hG).carrier :=
     not_existsQSetIn_withFree B hCH hA' (supplies_copy_withTree B
       (Φ := fun N Q ↦ IndexedRows.RowPreserving N.carrier Q) htp hrow) hG
@@ -179,6 +180,6 @@ theorem freeSequences_profile (hGCH : GCHIn M.carrier)
       (iff_of_false Bool.false_ne_true (not_not_intro hp))) (noSouslinTree_withTree hA hGCH hG) hQ,
     hc, splittingFarHasFreeSequenceIn_withFree B hA' hGCH hG,
     FarQSetRows.unseparatedStepsIn_finalModel hAll hCH hpM hp' (fun γ hγ K hK ↦
-      rowPreserving_of_indexed (hrows γ hγ K hK) _) hG⟩
+      RowHitting.RowPreserving.of_indexed (hrows γ hγ K hK) _) hG⟩
 
 end TopologyByExample.Forcing.FarRelationRows

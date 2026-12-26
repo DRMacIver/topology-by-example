@@ -8,10 +8,10 @@ module
 public import TopologyByExample.Forcing.PartitionTight.Ground
 public import TopologyByExample.Forcing.PartitionTight.OneStep
 public import TopologyByExample.Forcing.LaverHitting.SuccessorOrder
-import all TopologyByExample.Forcing.SouslinFree.Countable.Family
-import all TopologyByExample.Forcing.PartitionForcing.Iterate
+import TopologyByExample.Forcing.SouslinFree.Countable.Family
+import TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import all TopologyByExample.Forcing.PartitionTight.Cover
+import TopologyByExample.Forcing.PartitionTight.Cover
 import TopologyByExample.Forcing.PartitionTight.Limit
 import TopologyByExample.Forcing.PartitionTight.Successor
 import TopologyByExample.Forcing.PartitionTight.Switch

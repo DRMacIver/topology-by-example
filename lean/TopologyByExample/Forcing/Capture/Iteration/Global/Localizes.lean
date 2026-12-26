@@ -105,23 +105,23 @@ theorem patch_from (hy : Y ∈ V) (hc : ∀ n, 1 ≤ c n) (hf : ZFSet.IsFunc ZFS
       by_cases h : n = k
       · subst n
         have hs : slice T k ⊆ {apply F (zfNat k)} := fun y hy ↦
-          ((Filling.pair_mem_pairSep.mp hy).2.2.resolve_right fun h ↦ h.1 rfl).2
+          ((pair_mem_pairSep.mp hy).2.2.resolve_right fun h ↦ h.1 rfl).2
         refine (Set.encard_le_encard hs).trans ?_
         rw [Set.encard_singleton]
         exact_mod_cast hc k
       refine (Set.encard_le_encard ?_).trans (hl.bound n)
-      exact fun y hy ↦ ((Filling.pair_mem_pairSep.mp hy).2.2.resolve_left
+      exact fun y hy ↦ ((pair_mem_pairSep.mp hy).2.2.resolve_left
         fun h' ↦ h (zfNat_injective h'.1)).2
     have hT' : ∀ n ≥ k, apply F (zfNat n) ∈ slice T n := by
       intro n hn
-      refine Filling.pair_mem_pairSep.mpr
+      refine pair_mem_pairSep.mpr
         ⟨zfNat_mem_omega n, apply_mem_codomain hf (zfNat_mem_omega n), ?_⟩
       rcases hn.eq_or_lt with rfl | h
       · exact .inl ⟨rfl, rfl⟩
       exact .inr ⟨fun he ↦ h.ne (zfNat_injective he.symm), hk n h⟩
     obtain ⟨S, hs, hfs, ht⟩ := ih hT hT'
     refine ⟨_, hs, hfs, fun n hn y h ↦ ht _ (Nat.le_of_succ_le hn) ?_⟩
-    exact Filling.pair_mem_pairSep.mpr ⟨zfNat_mem_omega n,
+    exact pair_mem_pairSep.mpr ⟨zfNat_mem_omega n,
       (ZFSet.pair_mem_prod.mp (hl.sub h)).2, .inr
         ⟨fun e ↦ (Nat.ne_of_lt hn) (zfNat_injective e.symm), h⟩⟩
 

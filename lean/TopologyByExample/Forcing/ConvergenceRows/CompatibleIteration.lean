@@ -9,9 +9,10 @@ public import TopologyByExample.Forcing.QSetIteration.Model
 public import TopologyByExample.Forcing.ConvergenceRows.CompatibleStage
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.RandomTreeIteration.Book
-import all TopologyByExample.Forcing.CanjarIteration.Book
-import all TopologyByExample.Forcing.RandomTreeIteration.Labels
-import all TopologyByExample.Forcing.RandomTreeIteration.Model
+import TopologyByExample.Forcing.CanjarIteration.Book
+import TopologyByExample.Forcing.RandomTreeIteration.Labels
+import TopologyByExample.Forcing.RandomTreeIteration.Model
+import TopologyByExample.Forcing.SouslinFree.Ground
 
 /-!
 # An iteration of locally compatible posets that keeps a family unbounded with labels

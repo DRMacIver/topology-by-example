@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.RandomGuess.Ground
 public import TopologyByExample.Forcing.RandomGuess.Submodel
 import Mathlib.Probability.ProductMeasure
 import Mathlib.Probability.Distributions.Uniform
-import all TopologyByExample.Forcing.RandomGuess.Weight
+import TopologyByExample.Forcing.RandomGuess.Weight
 
 /-!
 # Fatou's lemma for the systems of tests

@@ -198,7 +198,7 @@ theorem ctx_of_model (hm : Model M.carrier θ N) (hT : T ∈ M.carrier) (hB : B 
     exact ⟨_, hu, pair_mem_rel.mpr ⟨⟨hm', hc⟩, hu, fun _ h ↦ h,
       fun x hx ↦ (ZFSet.notMem_empty x hx).elim⟩⟩
 
-private theorem def_bad : PureFormula fun (_ : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) ↦
+theorem def_bad : PureFormula fun (_ : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) ↦
     ρ 0 ⊆ ρ 5 ∧ (∀ c ∈ ρ 4, ∃ F ∈ ρ 0, ∀ x ∈ F, ¬ ∃ a ∈ ρ 2, ∃ n ∈ ρ 3,
       ZFSet.pair a n ∈ c ∧ Nb (ρ 1) a n x) ∧
     ¬ ∃ β ∈ ρ 2, ∀ a ∈ ρ 2, β ∈ a → ∀ n ∈ ρ 3, ∃ F ∈ ρ 0, Near (ρ 1) a n F :=

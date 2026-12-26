@@ -5,14 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Layer007
+public import TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
+public import TopologyByExample.Forcing.InternalForms.NullCodes
 public import TopologyByExample.Forcing.Layer009
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.Bridge.MillerPrinciplesCoding
 public import TopologyByExample.Axioms.CichonDiagram
-import TopologyByExample.Forcing.InternalForms.NullCodes
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # The equation `cov(𝒩) = 𝔠` in a transitive model
@@ -29,7 +30,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public noncomputable section
+@[expose] public noncomputable section
 
 universe u
 
@@ -41,19 +42,19 @@ open MillerBridge (R U)
 /-- The set `F` is a sparse family in the model `M`, a code for a null set: it consists of pairs of
 a natural number and a set of natural numbers and, for each `m`, some set which contains all pairs
 `(n, y)` with `n ∈ m`, `y ⊆ m` and `(n, y ∩ n) ∈ F` injects into the power set of `m`. -/
-@[expose] def IsSparseFamilyIn (M : Set ZFSet.{u}) [TransitiveModel M] (F : ZFSet.{u}) : Prop :=
+def IsSparseFamilyIn (M : Set ZFSet.{u}) [TransitiveModel M] (F : ZFSet.{u}) : Prop :=
   F ⊆ ZFSet.prod ZFSet.omega (powersetIn M ZFSet.omega) ∧ ∀ m ∈ ZFSet.omega, ∃ E ∈ M,
     (∀ n ∈ m, ∀ y ∈ powersetIn M m, ZFSet.pair n (y ∩ n) ∈ F → ZFSet.pair n y ∈ E) ∧
       HasInjectionIn M E (powersetIn M m)
 
 /-- The set `x` of natural numbers belongs to the null set coded by `F`: the pair `(n, x ∩ n)`
 belongs to `F` for infinitely many `n`. -/
-@[expose] def IsHitBy (F x : ZFSet.{u}) : Prop :=
+def IsHitBy (F x : ZFSet.{u}) : Prop :=
   ∀ k ∈ ZFSet.omega, ∃ n ∈ ZFSet.omega, k ∈ n ∧ ZFSet.pair n (x ∩ n) ∈ F
 
 /-- The equation `cov(𝒩) = 𝔠` in the model `M`: the power set of `ω` injects into each set of codes
 for null sets such that these null sets cover all subsets of `ω`. -/
-@[expose] def NullCoveringEqContinuumIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
+def NullCoveringEqContinuumIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
   ∀ D ∈ M, (∀ F ∈ D, IsSparseFamilyIn M F) →
     (∀ x ∈ powersetIn M ZFSet.omega, ∃ F ∈ D, IsHitBy F x) →
     HasInjectionIn M (powersetIn M ZFSet.omega) D
@@ -62,15 +63,16 @@ section Syntax
 
 open PureDelta0 MillerSyntax SparseAgreementIn
 
-private def HitAt (P F n y : ZFSet.{u}) : Prop :=
+/-- The set `y ∩ n` is listed in `F` at `n`. -/
+def HitAt (P F n y : ZFSet.{u}) : Prop :=
   ∃ s ∈ P, ZFSet.pair n s ∈ F ∧ (∀ i ∈ s, i ∈ y ∧ i ∈ n) ∧ ∀ i ∈ n, i ∈ y → i ∈ s
 
-private theorem hitAt_def (P F n y : ℕ) :
+theorem hitAt_def (P F n y : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ HitAt (ρ P) (ρ F) (ρ n) (ρ y)) :=
   bex P ((pair_mem (n + 1) 0 (F + 1)).and ((ball 0 ((mem 0 (y + 2)).and (mem 0 (n + 2)))).and
     (ball (n + 1) ((mem 0 (y + 2)).imp (mem 0 1)))))
 
-private theorem hitAt_iff {w P F n y : ZFSet.{u}} (hF : F ⊆ ZFSet.prod w P) :
+theorem hitAt_iff {w P F n y : ZFSet.{u}} (hF : F ⊆ ZFSet.prod w P) :
     HitAt P F n y ↔ ZFSet.pair n (y ∩ n) ∈ F := by
   constructor
   · rintro ⟨s, -, hs, h₁, h₂⟩
@@ -82,18 +84,20 @@ private theorem hitAt_iff {w P F n y : ZFSet.{u}} (hF : F ⊆ ZFSet.prod w P) :
   · exact fun h ↦ ⟨_, (ZFSet.pair_mem_prod.mp (hF h)).2, h, fun i ↦ ZFSet.mem_inter.mp,
       fun i h₁ h₂ ↦ ZFSet.mem_inter.mpr ⟨h₂, h₁⟩⟩
 
-private def SparseAt (T : Set ZFSet.{u}) (w P F : ZFSet.{u}) : Prop :=
+/-- The set `F` lists sets of finite initial traces such that for each `m` at most `2 ^ m` traces
+are hit below `m`. -/
+def SparseAt (T : Set ZFSet.{u}) (w P F : ZFSet.{u}) : Prop :=
   (∀ z ∈ F, ∃ n ∈ w, ∃ s ∈ P, z = ZFSet.pair n s) ∧ ∀ m ∈ w, ∃ Q ∈ T, (∀ y ∈ T, y ∈ Q ↔ y ⊆ m) ∧
     ∃ E ∈ T, (∀ n ∈ m, ∀ y ∈ Q, HitAt P F n y → ZFSet.pair n y ∈ E) ∧ HasInjectionIn T E Q
 
-private theorem sparseAt_def (w P F : ℕ) :
+theorem sparseAt_def (w P F : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ SparseAt T (ρ w) (ρ P) (ρ F)) :=
   (ball F (bex (w + 1) (bex (P + 2) (isPair 1 0 2)))).toPureFormula.and
     (.ball w (.ex ((PureFormula.all ((mem 0 1).iff (subset 0 2)).toPureFormula).and
       (.ex ((ball 2 (ball 2 ((hitAt_def (P + 5) (F + 5) 1 0).imp
-        (pair_mem 1 0 2)))).toPureFormula.and (hasInjection_def 0 1))))))
+        (pair_mem 1 0 2)))).toPureFormula.and (PureFormula.hasInjectionIn 0 1))))))
 
-private theorem sparseAt_iff {M : Set ZFSet.{u}} [TransitiveModel M] {F : ZFSet.{u}} :
+theorem sparseAt_iff {M : Set ZFSet.{u}} [TransitiveModel M] {F : ZFSet.{u}} :
     SparseAt M ZFSet.omega (powersetIn M ZFSet.omega) F ↔ IsSparseFamilyIn M F := by
   have h : (∀ z ∈ F, ∃ n ∈ ZFSet.omega, ∃ s ∈ powersetIn M ZFSet.omega, z = ZFSet.pair n s) ↔
       F ⊆ ZFSet.prod ZFSet.omega (powersetIn M ZFSet.omega) :=
@@ -120,7 +124,7 @@ private def Statement : Body.{0} := fun M w _ P _ _ _ ↦
 private theorem statement_def : Expressible Statement :=
   .all ((PureFormula.ball 0 (sparseAt_def 7 5 0)).imp (.imp
     (ball 4 (bex 1 (ball 8 (bex 9 ((mem 1 0).and (hitAt_def 8 2 0 3)))))).toPureFormula
-    (hasInjection_def 4 0)))
+    (PureFormula.hasInjectionIn 4 0)))
 
 /-- A closed sentence expressing `cov(𝒩) = 𝔠` in every transitive model. -/
 theorem NullCoveringEqContinuumIn.exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
@@ -174,8 +178,8 @@ private theorem pair_mem_iff {F : Set (ℕ × Set ℕ)} {n : ℕ} {y : Set ℕ} 
   rw [inter_eq]
   exact C.enc_mem (a := (n, y ∩ Iio n))
 
-private theorem hit_iff {F : Set (ℕ × Set ℕ)} {x : Set ℕ} :
-    IsHitBy (C.subsetCode F) (R.enc x) ↔ Hit F x :=
+theorem isHitBy_iff {F : Set (ℕ × Set ℕ)} {x : Set ℕ} :
+    IsHitBy ((nat.prod R).subsetCode F) (R.enc x) ↔ Hit F x :=
   nat.all_iff.trans (forall_congr' fun _ ↦ nat.ex_iff.trans (exists_congr fun _ ↦
     and_congr zfNat_mem_iff pair_mem_iff))
 
@@ -191,8 +195,8 @@ private theorem card_powersetIn (m : ℕ) : ZFSet.card (powersetIn U (nat.enc m)
   rw [show nat.enc m = zfNat m from rfl, zfNat_eq_toZFSet, Ordinal.card_toZFSet, Ordinal.card_nat,
     Cardinal.power_natCast]
 
-private theorem sparse_iff {F : Set (ℕ × Set ℕ)} :
-    IsSparseFamilyIn U (C.subsetCode F) ↔ Sparse F := by
+theorem isSparseFamilyIn_iff {F : Set (ℕ × Set ℕ)} :
+    IsSparseFamilyIn U ((nat.prod R).subsetCode F) ↔ Sparse F := by
   refine (and_iff_right (mem_powersetIn_univ.mp (C.pow.mem F))).trans
     (nat.all_iff.trans (forall_congr' fun m ↦ ?_))
   have hc : (hits F m).encard ≤ 2 ^ m ↔ #(hits F m) ≤ 2 ^ m := by
@@ -229,12 +233,12 @@ theorem nullCoveringEqContinuumIn_univ_iff :
       (congrArg ZFSet.card (powersetIn_univ _)).trans card_powerset_omega]
   have hs {D : Set (Set (ℕ × Set ℕ))} : (∀ F ∈ C.pow.subsetCode D, IsSparseFamilyIn U F) ↔
       ∀ F ∈ D, Sparse F :=
-    C.pow.all_subset_iff.trans (forall₂_congr fun _ _ ↦ sparse_iff)
+    C.pow.all_subset_iff.trans (forall₂_congr fun _ _ ↦ isSparseFamilyIn_iff)
   have hh {D : Set (Set (ℕ × Set ℕ))} :
       (∀ x ∈ powersetIn U ZFSet.omega, ∃ F ∈ C.pow.subsetCode D, IsHitBy F x) ↔
         ∀ x, ∃ F ∈ D, Hit F x :=
     R.all_iff.trans (forall_congr' fun _ ↦ C.pow.ex_subset_iff.trans
-      (exists_congr fun _ ↦ and_congr_right fun _ ↦ hit_iff))
+      (exists_congr fun _ ↦ and_congr_right fun _ ↦ isHitBy_iff))
   constructor
   · exact fun h D h₁ h₂ ↦ hi.mp (h _ (mem_univ _) (hs.mpr h₁) (hh.mpr h₂))
   · intro h D _ h₁ h₂

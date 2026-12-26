@@ -11,7 +11,8 @@ public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.PnRows.KindBook
 public import TopologyByExample.Forcing.PnRows.Martin
 public import TopologyByExample.Forcing.PnRows.Values
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.RandomExtension.Borel
+import TopologyByExample.Forcing.Universe.Partition
 
 /-!
 # Three applications of the node forcing

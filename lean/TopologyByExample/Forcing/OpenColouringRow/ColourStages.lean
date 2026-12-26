@@ -12,13 +12,13 @@ import TopologyByExample.Forcing.CoherentTree.ProductChain
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Hit
-import all TopologyByExample.Forcing.CoherentTree.Iteration
-import all TopologyByExample.Forcing.CoherentTree.Poset
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.HechlerSouslin.Stages
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.CoherentTree.Iteration
+import TopologyByExample.Forcing.CoherentTree.Poset
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.HechlerSouslin.Stages
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Iterations which keep two colouring posets ccc

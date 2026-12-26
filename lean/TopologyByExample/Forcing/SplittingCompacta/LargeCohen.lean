@@ -9,9 +9,7 @@ public import TopologyByExample.Forcing.SplittingCompacta.Cohen
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart1
 public import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
 import TopologyByExample.Forcing.Layer023
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart1
-import all TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import all TopologyByExample.Forcing.Examples.ModelProfiles
+import TopologyByExample.Forcing.Examples.ModelProfiles
 
 /-!
 # A Cohen model with a large continuum and splitting reals with supports
@@ -38,7 +36,7 @@ section Counting
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {κ A : ZFSet.{u}}
 
 /-- Under GCH the successor of `κ` is closed under powers with exponent at most `κ`. -/
-private theorem hasInjectionIn_funsIn_cardSuccIn (hGCH : GCHIn M) (hκ : κ ∈ M)
+theorem hasInjectionIn_funsIn_cardSuccIn (hGCH : GCHIn M) (hκ : κ ∈ M)
     (hc : IsCardinalIn M κ) (hω : ZFSet.omega ⊆ κ) (hA : A ∈ M) (hAκ : HasInjectionIn M A κ) :
     HasInjectionIn M (funsIn M A (cardSuccIn M κ)) (cardSuccIn M κ) := by
   have hs := cardSuccIn_mem hκ

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomTrees.Poset
 public import TopologyByExample.Forcing.TreePoset.Definable
-import all TopologyByExample.Forcing.RandomTrees.Product
+import TopologyByExample.Forcing.RandomTrees.Product
 
 /-!
 # A uniform definition of the poset for all good ideals

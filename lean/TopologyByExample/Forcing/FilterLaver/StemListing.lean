@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomKept.Listing
-import all TopologyByExample.Forcing.RandomKept.Listing
 public import TopologyByExample.Forcing.FilterLaver.StemChoose
 import TopologyByExample.Forcing.RandomGuess.TablesInModel
 import TopologyByExample.Forcing.ProperModels.TraceReflect
@@ -211,7 +210,7 @@ def rowOf (ℙ : ForcingPoset M) (D₀ : ZFSet.{u}) (e : ℕ) : ZFSet.{u} :=
       ∃ x ∈ grid, x = ZFSet.pair (zfNat e) m ∧ ZFSet.pair p (ZFSet.pair x a) ∈ D₀)
     (ZFSet.prod (ℙ.P) (ZFSet.prod ZFSet.omega tests))
 
-private theorem mem_rowOf {W₀ D₀ a : ZFSet.{u}} (h : Table ℙ grid tests W₀ D₀) {e : ℕ}
+theorem mem_rowOf {W₀ D₀ a : ZFSet.{u}} (h : Table ℙ grid tests W₀ D₀) {e : ℕ}
     {m : ZFSet.{u}} : ZFSet.pair p (ZFSet.pair m a) ∈ rowOf ℙ D₀ e ↔
       ZFSet.pair p (ZFSet.pair (ZFSet.pair (zfNat e) m) a) ∈ D₀ := by
   rw [rowOf, ZFSet.mem_sep]

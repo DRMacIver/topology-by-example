@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.CompactnessFails.WideHechler
 public import TopologyByExample.Forcing.CompactnessFails.WideLevels
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.CompactnessFails.WideHechler
 
 /-!
 # Iterations of length `ω₂` with a large continuum

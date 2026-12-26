@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.OCAZFC.Bound
 import TopologyByExample.Forcing.Miller.ReflectBound
 import TopologyByExample.Forcing.Layer030
-import all TopologyByExample.Forcing.Examples.OCAModel
+import TopologyByExample.Forcing.Examples.OCAModel
 
 /-!
 # Reflection of the failure of homogeneity to a closed stage

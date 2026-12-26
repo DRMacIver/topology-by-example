@@ -8,10 +8,9 @@ module
 public import TopologyByExample.Forcing.Examples.CichonCohen
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import all TopologyByExample.Forcing.Examples.CichonCohen
-import all TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.ModelProfiles
-import all TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.Examples.CichonInternal
+import TopologyByExample.Forcing.Examples.ModelProfiles
+import TopologyByExample.Forcing.Examples.RandomModel
 
 /-!
 # Random-Real Souslin Preservation, Random Reals, and Measure-Algebra Toolkit
@@ -774,7 +773,7 @@ def rndReal (M : CTM.{u}) {κ : ZFSet.{u}} (hκM : κ ∈ M.carrier) (hωκ : ZF
     (ZFSet.prod ZFSet.omega.{u} (zfNat.{u} 2))
 
 /-- Dense set in `randomPoset M κ` deciding the bit at coordinate `x ∈ κ`. -/
-private theorem rnd_decide_bit_dense {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem rnd_decide_bit_dense {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ x : ZFSet.{u}} (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ) (hxκ : x ∈ κ) :
     let poset := randomPoset M κ hκM hωκ
     let ESet := TransitiveModel.funsIn M ZFSet.omega.{u} κ
@@ -1300,14 +1299,14 @@ private theorem rndMeas_union_add_inter {A B : ZFSet.{u}} (hA : rndIsTree A) (hB
     linarith [rndMeas_le_density A N, rndMeas_le_density B N,
       rndDensity_union_add_inter A B N, hδDef]
 
-private theorem rndMeas_le_one (T : ZFSet.{u}) : rndMeas T ≤ 1 :=
+theorem rndMeas_le_one (T : ZFSet.{u}) : rndMeas T ≤ 1 :=
   le_trans (rndMeas_le_density T 0) (rndDensity_le_one T 0)
 
-private theorem rndMeas_inter_ge {A B : ZFSet.{u}} (hA : rndIsTree A) (hB : rndIsTree B) :
+theorem rndMeas_inter_ge {A B : ZFSet.{u}} (hA : rndIsTree A) (hB : rndIsTree B) :
     rndMeas A + rndMeas B - 1 ≤ rndMeas (A ∩ B) := by
   linarith [rndMeas_union_add_inter hA hB, rndMeas_le_one (A ∪ B)]
 
-private theorem rndMeas_union_le_add {A B : ZFSet.{u}} (hA : rndIsTree A) (hB : rndIsTree B) :
+theorem rndMeas_union_le_add {A B : ZFSet.{u}} (hA : rndIsTree A) (hB : rndIsTree B) :
     rndMeas (A ∪ B) ≤ rndMeas A + rndMeas B := by
   linarith [rndMeas_union_add_inter hA hB, rndMeas_nonneg (A ∩ B)]
 
@@ -1341,7 +1340,7 @@ theorem rndFinUnion_isTree : ∀ {j : ℕ} {f : Fin j → ZFSet.{u}},
   | 0, _, _ => ⟨fun _ h => (ZFSet.notMem_empty _ h).elim, fun _ h => (ZFSet.notMem_empty _ h).elim⟩
   | _ + 1, _, hf => rndIsTree_union (hf 0) (rndFinUnion_isTree fun i => hf i.succ)
 
-private theorem rndMeas_rndFinUnion_le : ∀ {j : ℕ} {f : Fin j → ZFSet.{u}},
+theorem rndMeas_rndFinUnion_le : ∀ {j : ℕ} {f : Fin j → ZFSet.{u}},
     (∀ i, rndIsTree (f i)) → rndMeas (rndFinUnion f) ≤ ∑ i : Fin j, rndMeas (f i)
   | 0, _, _ => by
     dsimp only [rndFinUnion]; rw [Fin.sum_univ_zero]
@@ -1357,7 +1356,7 @@ private theorem rndMeas_rndFinUnion_le : ∀ {j : ℕ} {f : Fin j → ZFSet.{u}}
     have h2 := rndMeas_rndFinUnion_le (f := fun i : Fin n => f i.succ) fun i => hf i.succ
     linarith
 
-private theorem rndMeas_rndFinUnion_eq_sum : ∀ {j : ℕ} {f : Fin j → ZFSet.{u}},
+theorem rndMeas_rndFinUnion_eq_sum : ∀ {j : ℕ} {f : Fin j → ZFSet.{u}},
     (∀ i, rndIsTree (f i)) → (∀ a b, a ≠ b → rndMeas (f a ∩ f b) = 0) →
     rndMeas (rndFinUnion f) = ∑ i : Fin j, rndMeas (f i)
   | 0, _, _, _ => by
@@ -1415,7 +1414,7 @@ theorem rndFinInter_isTree {S₀ : ZFSet.{u}} {G : ℕ → ZFSet.{u}}
 
 /-- Compactness of finite levels: if a countable intersection `Q = { s ∈ S₀ | ∀ m, s ∈ G m }`
 has every finite initial intersection of measure `≥ c`, then `rndMeas Q ≥ c`. -/
-private theorem rndMeas_iInter_ge {S₀ Q : ZFSet.{u}} {G : ℕ → ZFSet.{u}} {c : ℝ}
+theorem rndMeas_iInter_ge {S₀ Q : ZFSet.{u}} {G : ℕ → ZFSet.{u}} {c : ℝ}
     (hQChar : ∀ s, s ∈ Q ↔ s ∈ S₀ ∧ ∀ m : ℕ, s ∈ G m)
     (hFinGe : ∀ N : ℕ, c ≤ rndMeas (rndFinInter S₀ G N)) :
     c ≤ rndMeas Q := by
@@ -1666,7 +1665,7 @@ private theorem rnd_pullback_inter_cyl_density {κ e_I e R : ZFSet.{u}} {m L : �
   have h2L : (2 : ℝ) ^ L ≠ 0 := by positivity
   field_simp
 
-private theorem rndMeas_pullback_inter_cyl {κ e_I e R : ZFSet.{u}} {m : ℕ}
+theorem rndMeas_pullback_inter_cyl {κ e_I e R : ZFSet.{u}} {m : ℕ}
     (he_I : IsInjection ZFSet.omega.{u} κ e_I) (he : IsInjection ZFSet.omega.{u} κ e)
     (hRanSub : ran e_I ⊆ ran e) (hR : rndIsPrunedTree R)
     (idx : Fin m → ℕ) (hIdxInj : Function.Injective idx)
@@ -1726,7 +1725,7 @@ positive-measure pruned tree `R₀ ∈ M` has a positive-measure pruned subtree 
 `(e_I, R) ∈ S`), then for every `δ > 0` there is a finite pairwise-incompatible family
 `R : Fin j → ZFSet` of pruned trees in `M` with `(e_I, R i) ∈ S` and
 `1 - δ < rndMeas (rndFinUnion R)`. -/
-private theorem rnd_exhaustion_on_eI {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem rnd_exhaustion_on_eI {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ e_I S : ZFSet.{u}} (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
     (he_IF : e_I ∈ TransitiveModel.funsIn M ZFSet.omega.{u} κ)
     (he_IInj : IsInjection ZFSet.omega.{u} κ e_I) (_hCovI : ZFSet.omega.{u} ⊆ ran e_I)

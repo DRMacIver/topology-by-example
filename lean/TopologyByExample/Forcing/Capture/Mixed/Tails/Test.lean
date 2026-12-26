@@ -86,7 +86,7 @@ theorem membership :
   let R a b := ∃ q ∈ residual P Q (part P w.G), ZFSet.pair (ZFSet.pair a b) q ∈ F
   have hd : Definable2 w.world.carrier R := by unfold R; zfdef
   refine ⟨_, pairSep_mem hd (w.ground hb) (w.ground hb), fun K hk a ha b hb ↦ ?_⟩
-  rw [Filling.pair_mem_pairSep, and_iff_right (sub hk ha), and_iff_right (sub hk hb),
+  rw [pair_mem_pairSep, and_iff_right (sub hk ha), and_iff_right (sub hk hb),
     (w.supports hk).test w.hg ha hb]
   exact exists_congr fun q ↦ and_congr_right fun hq ↦
     he _ (sub hk ha) _ (sub hk hb) _ (ZFSet.mem_sep.mp hq).1

@@ -16,7 +16,7 @@ import TopologyByExample.Forcing.RandomGuess.Tables
 import TopologyByExample.Forcing.SplittingCompacta.Cohen
 import TopologyByExample.Forcing.CohenSymmetry.Names
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import all TopologyByExample.Forcing.TreeIteration.SouslinPreserve
+import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
 
 /-!
 # Testing columns after the last step

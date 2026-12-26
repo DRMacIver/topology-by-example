@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallHit
 public import TopologyByExample.Forcing.Tall.Narrow
 public import TopologyByExample.Forcing.UniformisingRows.SigmaCentredTower
-import all TopologyByExample.Forcing.Examples.NSVGammaNModel
+import TopologyByExample.Forcing.Examples.NSVGammaNModel
 
 /-!
 # A two-step recipe for the NSV ground

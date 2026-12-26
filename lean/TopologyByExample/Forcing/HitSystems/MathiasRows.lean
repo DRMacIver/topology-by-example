@@ -18,9 +18,9 @@ import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 import TopologyByExample.Forcing.TightnessModels.MathiasSouslin
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.HitSystems.Mathias
-import all TopologyByExample.Forcing.JointProfiles.IteratedStrongPPoint
-import all TopologyByExample.Forcing.MillerModels.GroupingModels
-import all TopologyByExample.Forcing.ProperModels.LimitStages
+import TopologyByExample.Forcing.JointProfiles.IteratedStrongPPoint
+import TopologyByExample.Forcing.MillerModels.GroupingModels
+import TopologyByExample.Forcing.ProperModels.LimitStages
 
 /-!
 # Models with `𝔰, 𝔟 > ℵ₁` and a countably compact dense system
@@ -114,7 +114,7 @@ variable {A B : CSIterSpec M (aleph2In M.carrier)}
   {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
 
 /-- What the first iterand supplies occurs cofinally in the combined iteration. -/
-private theorem cofinally_mix_limit (h : Supplies A Φ) : Cofinally (limitMix A B) Φ := fun α hα ↦ by
+theorem cofinally_mix_limit (h : Supplies A Φ) : Cofinally (limitMix A B) Φ := fun α hα ↦ by
   obtain ⟨β, hβ, hαβ, hl⟩ := exists_limit_stage hα
   refine ⟨β, hβ, hαβ, fun hβ _ hK ↦ ?_⟩
   have hs : β ∈ limits (aleph2In M.carrier) := ZFSet.mem_sep.mpr ⟨hβ, hl⟩
@@ -124,7 +124,7 @@ private theorem cofinally_mix_limit (h : Supplies A Φ) : Cofinally (limitMix A 
   · exact (csIterStageQ_Qone _ hβ).trans (by simp only [limitMix, mix, ite_eq_left hs]; rfl)
 
 /-- What the second iterand supplies occurs cofinally in the combined iteration. -/
-private theorem cofinally_mix_succ (h : Supplies B Φ) : Cofinally (limitMix A B) Φ := fun α hα ↦ by
+theorem cofinally_mix_succ (h : Supplies B Φ) : Cofinally (limitMix A B) Φ := fun α hα ↦ by
   have hβ := (isLimitOrdinal_aleph2In (M := M.carrier)).2.2 α hα
   refine ⟨_, hβ, fun _ ↦ ZFSet.mem_insert_of_mem _, fun hβ _ hK ↦ ?_⟩
   have hs : insert α α ∉ limits (aleph2In M.carrier) := fun h ↦

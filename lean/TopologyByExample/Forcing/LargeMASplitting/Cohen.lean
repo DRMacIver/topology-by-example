@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.LargeMASplitting.Preserve
 public import TopologyByExample.Forcing.Layer018
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.LargeMAModel
+import TopologyByExample.Forcing.Examples.LargeMAModel
 
 /-!
 # The Cohen stages of the large-continuum iteration

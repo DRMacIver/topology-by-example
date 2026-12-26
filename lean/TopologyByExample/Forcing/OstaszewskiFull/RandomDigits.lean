@@ -6,15 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SplittingCompacta.RandomPart
-import all TopologyByExample.Forcing.SplittingCompacta.RandomPart
-import all TopologyByExample.Forcing.SplittingCompacta.Random
-import all TopologyByExample.Forcing.Examples.CichonCohen
-import all TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.Examples.RandomCichonBase
-import all TopologyByExample.Forcing.RandomExtension.Splitting
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.SplittingCompacta.Random
+import TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.Examples.CichonInternal
+import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
+import TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.Examples.RandomCichonBase
+import TopologyByExample.Forcing.RandomExtension.Splitting
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer018
@@ -32,7 +31,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public noncomputable section
+@[expose] public noncomputable section
 
 universe u
 

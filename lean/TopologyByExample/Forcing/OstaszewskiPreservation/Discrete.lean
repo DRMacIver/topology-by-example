@@ -13,7 +13,7 @@ import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.MixedIteration.Posets
 import TopologyByExample.Forcing.OstaszewskiModels.Ground
 import TopologyByExample.Forcing.SouslinFree.Catch
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # Martin's axiom and dense systems of neighbourhoods
@@ -75,15 +75,15 @@ private noncomputable def discPoset (hT : T ∈ N) : ForcingPoset N where
   one_mem := empty_mem N
   one_mem_P := empty_mem_discs
   le_subset := Filling.pairSep_subset
-  le_refl _ h := Filling.pair_mem_pairSep.mpr ⟨h, h, fun _ h ↦ h⟩
+  le_refl _ h := pair_mem_pairSep.mpr ⟨h, h, fun _ h ↦ h⟩
   le_trans _ _ _ h h' := by
-    obtain ⟨h₁, -, h₂⟩ := Filling.pair_mem_pairSep.mp h
-    obtain ⟨-, h₃, h₄⟩ := Filling.pair_mem_pairSep.mp h'
-    exact Filling.pair_mem_pairSep.mpr ⟨h₁, h₃, h₄.trans h₂⟩
-  le_one _ h := Filling.pair_mem_pairSep.mpr ⟨h, empty_mem_discs, ZFSet.empty_subset _⟩
+    obtain ⟨h₁, -, h₂⟩ := pair_mem_pairSep.mp h
+    obtain ⟨-, h₃, h₄⟩ := pair_mem_pairSep.mp h'
+    exact pair_mem_pairSep.mpr ⟨h₁, h₃, h₄.trans h₂⟩
+  le_one _ h := pair_mem_pairSep.mpr ⟨h, empty_mem_discs, ZFSet.empty_subset _⟩
 
 private theorem le_iff (hT : T ∈ N) {a b : ZFSet.{u}} : (discPoset hT).Le a b ↔
-    a ∈ discs N T ∧ b ∈ discs N T ∧ b ⊆ a := Filling.pair_mem_pairSep
+    a ∈ discs N T ∧ b ∈ discs N T ∧ b ⊆ a := pair_mem_pairSep
 
 private theorem compat (hT : T ∈ N) {F F' : ZFSet.{u}} (hF : F ∈ discs N T) (hF' : F' ∈ discs N T)
     (h : ∀ x ∈ aleph1In N, ∀ n ∈ ZFSet.omega.{u}, ∀ y ∈ aleph1In N, ∀ m ∈ ZFSet.omega.{u},
@@ -136,7 +136,7 @@ private theorem hasCCC (hT : T ∈ N) (h : IsDenseSystemIn N T) : HasCCC N (disc
   have hD : D ∈ N := pairSep_mem (by unfold Definable2; definable_terms) hW hW
   have hDm {c x : ZFSet.{u}} (hc : c ∈ aleph1In N) :
       ZFSet.pair c x ∈ D ↔ ∃ n, ZFSet.pair x n ∈ apply i c := by
-    refine Filling.pair_mem_pairSep.trans ⟨?_, fun ⟨n, hn⟩ ↦ ?_⟩
+    refine pair_mem_pairSep.trans ⟨?_, fun ⟨n, hn⟩ ↦ ?_⟩
     · rintro ⟨-, -, F, -, hF, n, -, hx⟩
       exact ⟨n, by rwa [apply_eq_of_mem hin hF]⟩
     · obtain ⟨h₁, h₂⟩ := ZFSet.pair_mem_prod.mp ((mem_discs.mp (hic hc)).1 hn)
@@ -184,7 +184,7 @@ private theorem hasCCC (hT : T ∈ N) (h : IsDenseSystemIn N T) : HasCCC N (disc
   have hV : V ∈ N := pairSep_mem (by unfold Definable2 Nb; definable_terms) hW hW
   have hVm {β x : ZFSet.{u}} (hβ : β ∈ aleph1In N) : ZFSet.pair β x ∈ V ↔ ∃ y ∈ aleph1In N,
       y ∉ r ∧ ∃ m ∈ ZFSet.omega.{u}, ZFSet.pair y m ∈ apply i (apply j β) ∧ Nb T y m x := by
-    refine Filling.pair_mem_pairSep.trans ⟨?_, fun ⟨y, hy, hyr, m, hm, hym, hx⟩ ↦ ?_⟩
+    refine pair_mem_pairSep.trans ⟨?_, fun ⟨y, hy, hyr, m, hm, hym, hx⟩ ↦ ?_⟩
     · rintro ⟨-, -, c, hc, hβc, F, -, hF, hx⟩
       rwa [apply_eq_of_mem hjn hβc, apply_eq_of_mem hin hF]
     · have hc := hJW (hjJ hβ)

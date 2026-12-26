@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.RandomSouslin.Bounding.Destroy
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Iteration
 public import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import all TopologyByExample.Forcing.HechlerIteration.Book
+import TopologyByExample.Forcing.HechlerIteration.Book
 
 /-!
 # Martin's axiom for the posets which keep an unbounded family
@@ -367,7 +367,6 @@ theorem exists_keepingMartinAxiom_of_pow (M : CTM.{u}) (hpow : HasInjectionIn M.
   obtain ⟨P, hccc, hP, h⟩ := forcing_keepingMartinAxiom M hpow hB hinc h0
   obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
   exact ⟨P, G, hG, hccc, hP, h G hG⟩
-
 
 /-- Let `B` be an increasing unbounded family of length `ω₁` in a model `M` of GCH. Some generic
 extension of `M` by a finite support iteration of length `ω₂` satisfies Martin's axiom for the ccc

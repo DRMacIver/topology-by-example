@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.PointKept.Cover
 public import TopologyByExample.Forcing.RandomGuess.Submodel
 public import TopologyByExample.Forcing.Laver.AgreementSlalom
-import all TopologyByExample.Forcing.CreatureQSet.Numbers
+import TopologyByExample.Forcing.CreatureQSet.Numbers
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 
 /-!

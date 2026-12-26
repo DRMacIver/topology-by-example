@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 public import TopologyByExample.Forcing.OneSidedCoding.LastModel
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.BranchingTower.Souslin
-import all TopologyByExample.Forcing.BoundedQSet.Mixed
+import TopologyByExample.Forcing.BoundedQSet.Mixed
 
 /-!
 # One-sided tasks together with other iterands

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.QSetIteration.Hit
 public import TopologyByExample.Forcing.QSetIteration.NoNew
 public import TopologyByExample.Forcing.HechlerSplitting.Transfer
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Examples.MartinAxiom
 import TopologyByExample.Forcing.Examples.SuslinNSVModel

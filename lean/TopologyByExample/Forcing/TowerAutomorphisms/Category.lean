@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.IndependentSplitting.Quotient
+public import TopologyByExample.Forcing.PartitionTight.Labels
 public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.TowerAutomorphisms.Coding
 public import TopologyByExample.Forcing.TowerAutomorphisms.Order
@@ -37,19 +39,19 @@ open TransitiveModel IndependentSplitting PartitionTight Encodable
 /-! ### Binary strings in the model -/
 
 /-- The finite binary sequence given by a list. -/
-private noncomputable def seq (l : List Bool) : ZFSet.{u} :=
+@[expose] noncomputable def seq (l : List Bool) : ZFSet.{u} :=
   ZFSet.sep (fun z ↦ ∃ i b, l[i]? = some b ∧ z = ZFSet.pair (zfNat i) (zfNat b.toNat))
     (ZFSet.prod ZFSet.omega ZFSet.omega)
 
-private theorem mem_seq {l : List Bool} {z : ZFSet.{u}} :
+theorem mem_seq {l : List Bool} {z : ZFSet.{u}} :
     z ∈ seq l ↔ ∃ i b, l[i]? = some b ∧ z = ZFSet.pair (zfNat i) (zfNat b.toNat) :=
   ZFSet.mem_sep.trans (and_iff_right_of_imp fun ⟨i, _, _, h⟩ ↦
     h ▸ ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega i, zfNat_mem_omega _⟩)
 
-private theorem toNat_inj {b c : Bool} (h : zfNat.{u} b.toNat = zfNat c.toNat) : b = c :=
+theorem toNat_inj {b c : Bool} (h : zfNat.{u} b.toNat = zfNat c.toNat) : b = c :=
   by simpa using congrArg (· == 1) (zfNat_injective h)
 
-private theorem pair_mem_seq {l : List Bool} {i : ℕ} {b : Bool} :
+theorem pair_mem_seq {l : List Bool} {i : ℕ} {b : Bool} :
     ZFSet.pair (zfNat.{u} i) (zfNat b.toNat) ∈ seq l ↔ l[i]? = some b := by
   refine mem_seq.trans ⟨fun ⟨i', b', h, he⟩ ↦ ?_, fun h ↦ ⟨i, b, h, rfl⟩⟩
   obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp he
@@ -64,7 +66,7 @@ private theorem exists_bool {y : ZFSet.{u}} (h : y ∈ zfNat.{u} 2) :
   obtain rfl | rfl : n = 0 ∨ n = 1 := by omega
   exacts [⟨false, rfl⟩, ⟨true, rfl⟩]
 
-private theorem seq_mem (l : List Bool) : seq l ∈ rndBinSeqs.{u} := by
+theorem seq_mem (l : List Bool) : seq l ∈ rndBinSeqs.{u} := by
   refine mem_finSeqs.mpr ⟨zfNat l.length, zfNat_mem_omega _, fun z hz ↦ ?_, fun x hx ↦ ?_⟩
   · obtain ⟨i, b, h, rfl⟩ := mem_seq.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_iff.mpr (List.getElem?_eq_some_iff.mp h).1,
@@ -76,7 +78,7 @@ private theorem seq_mem (l : List Bool) : seq l ∈ rndBinSeqs.{u} := by
     rw [← zfNat_injective h1, List.getElem?_eq_getElem hi] at h
     rw [Option.some.inj h]
 
-private theorem exists_list {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs.{u}) : ∃ l, seq l = s := by
+theorem exists_seq_eq {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs.{u}) : ∃ l, seq l = s := by
   obtain ⟨n, hn, hf⟩ := mem_finSeqs.mp hs
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
   have (i : Fin n) : ∃ b : Bool, ZFSet.pair (zfNat i) (zfNat b.toNat) ∈ s := by
@@ -94,7 +96,7 @@ private theorem exists_list {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs.{u}) : ∃ l,
     rw [(isFunction_of_isFunc hf).2 _ _ _ hz (hc ⟨i, hi⟩), pair_mem_seq]
     simp [hi]
 
-private theorem seq_subset {l l' : List Bool} : seq.{u} l ⊆ seq l' ↔ l <+: l' := by
+theorem seq_subset {l l' : List Bool} : seq.{u} l ⊆ seq l' ↔ l <+: l' := by
   rw [List.prefix_iff_getElem?]
   refine ⟨fun h i hi ↦ pair_mem_seq.mp (h (pair_mem_seq.mpr (List.getElem?_eq_getElem hi))),
     fun h z hz ↦ ?_⟩
@@ -103,12 +105,12 @@ private theorem seq_subset {l l' : List Bool} : seq.{u} l ⊆ seq l' ↔ l <+: l
   exact pair_mem_seq.mpr (h i hi)
 
 /-- The point `x` of Cantor space is the characteristic function of `S`. -/
-private def Char (x : ZFSet.{u}) (S : Set ℕ) : Prop :=
+@[expose] def Char (x : ZFSet.{u}) (S : Set ℕ) : Prop :=
   ∀ (i : ℕ) (b : Bool), ZFSet.pair (zfNat i) (zfNat b.toNat) ∈ x ↔ (b = true ↔ i ∈ S)
 
 variable {W : Set ZFSet.{u}} [TransitiveModel W]
 
-private theorem exists_set {x : ZFSet.{u}} (hx : x ∈ cantorRealsIn W) :
+theorem exists_set {x : ZFSet.{u}} (hx : x ∈ cantorRealsIn W) :
     ∃ S ∈ reals W, Char x S := by
   obtain ⟨hxW, hf⟩ := mem_cantorRealsIn.mp hx
   have h1 : zfNat.{u} 1 ∈ W := trans omega_mem (zfNat_mem_omega 1)
@@ -158,14 +160,14 @@ private theorem exists_point {S : Set ℕ} (hS : S ∈ reals W) : ∃ x ∈ cant
     cases b <;> simpa using this
 
 /-- The branches of a tree, in terms of lists. -/
-private theorem inTreeBody_iff {x T : ZFSet.{u}} {S : Set ℕ} (hx : Char x S) :
+theorem inTreeBody_iff {x T : ZFSet.{u}} {S : Set ℕ} (hx : Char x S) :
     InTreeBody x T ↔ ∀ l : List Bool, (∀ m b, l[m]? = some b → (b = true ↔ m ∈ S)) → seq l ∈ T := by
   have hl (l : List Bool) : seq l ⊆ x ↔ ∀ m b, l[m]? = some b → (b = true ↔ m ∈ S) := by
     refine ⟨fun h m b hb ↦ (hx m b).mp (h (pair_mem_seq.mpr hb)), fun h z hz ↦ ?_⟩
     obtain ⟨i, b, hb, rfl⟩ := mem_seq.mp hz
     exact (hx i b).mpr (h i b hb)
   refine ⟨fun h l h' ↦ h _ (seq_mem l) ((hl l).mpr h'), fun h s hs hsx ↦ ?_⟩
-  obtain ⟨l, rfl⟩ := exists_list hs
+  obtain ⟨l, rfl⟩ := exists_seq_eq hs
   exact h l ((hl l).mp hsx)
 
 /-- A set of strings in the model is arithmetical. -/
@@ -194,7 +196,7 @@ private theorem ar_seq {T : ZFSet.{u}} (hT : T ∈ W) :
   refine ((ar_mem h1).comp hA (f := fun l : List Bool ↦ encode l) Primrec.encode).of_iff fun l ↦ ?_
   constructor
   · rintro ⟨s, hs, hsT, hs'⟩
-    obtain ⟨l', rfl⟩ := exists_list hs
+    obtain ⟨l', rfl⟩ := exists_seq_eq hs
     suffices l = l' from this ▸ hsT
     refine List.ext_getElem? fun i ↦ Option.ext fun b ↦ ?_
     rw [← pair_mem_seq.{u}, ← pair_mem_seq.{u},
@@ -210,7 +212,7 @@ variable {D : Code.{u}} {N : CTM.{u}} {B : Book N} {G : Set ZFSet.{u}}
   (hG : IsGeneric (B.poset B.index_top) G)
 
 /-- A family of `ℵ₁` subsets of a countable set belongs to an earlier stage. -/
-private theorem exists_stage_family {A 𝒜 : ZFSet.{u}} (hA : A ∈ N.carrier)
+theorem exists_stage_family {A 𝒜 : ZFSet.{u}} (hA : A ∈ N.carrier)
     (hc : IsCountableIn N.carrier A) (h𝒜 : 𝒜 ∈ (N.extend _ hG).carrier) (hs : ∀ X ∈ 𝒜, X ⊆ A)
     (hi : HasInjectionIn (N.extend _ hG).carrier 𝒜 (aleph1In (N.extend _ hG).carrier)) :
     ∃ β, ∃ hβ : β ∈ aleph2In N.carrier, ∀ X ∈ 𝒜, X ∈ St hG (B.index_succ hβ) := by
@@ -234,7 +236,7 @@ theorem not_meagreCovering_tower (ok : D.Ok N.carrier) (ht : IsTower D B) :
   obtain ⟨T, hT, hxT⟩ := hc x hx
   obtain ⟨ρ, hρ, hρS⟩ := hST _ (ar_seq (h T hT)) fun σ ↦ by
     obtain ⟨t, ht, hσt, htT⟩ := (hn T hT).2 _ (seq_mem σ)
-    obtain ⟨ρ, rfl⟩ := exists_list ht
+    obtain ⟨ρ, rfl⟩ := exists_seq_eq ht
     exact ⟨ρ, seq_subset.mp hσt, htT⟩
   exact hρ ((inTreeBody_iff hxS).mp hxT ρ hρS)
 
@@ -310,7 +312,7 @@ theorem not_meagreUniformity_tower (ok : D.Ok N.carrier) (hD : D.Full N.carrier)
         fun hs ↦ (h3 s (hℱs hT' hs)).mpr ((h4 s (hℱs hT' hs)).mp hs)⟩
     · obtain ⟨-, k, hk, hTk⟩ := ZFSet.mem_sep.mp hT
       obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
-      obtain ⟨l, rfl⟩ := exists_list hs
+      obtain ⟨l, rfl⟩ := exists_seq_eq hs
       obtain ⟨i, hi, j, hj, y, h1, h2⟩ := exists_match_lt hG ok ht hβ (max k l.length)
       let c (m : ℕ) : Bool := (l[m]?).getD false
       let ρ : List Bool := List.ofFn fun m : Fin (i + 1) ↦ if m.val = i then !c j else c m

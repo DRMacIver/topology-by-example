@@ -9,14 +9,14 @@ public import TopologyByExample.Forcing.CanjarIteration.Book
 public import TopologyByExample.Forcing.QSetIteration.Apply
 public import TopologyByExample.Forcing.FilledTowers.Book
 public import TopologyByExample.Forcing.FilledTowers.Order
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.QSetIteration.Bookkeeping
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.MixedIteration.Book
-import all TopologyByExample.Forcing.FilledTowers.Book
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.FilledTowers.FreeBook
+import TopologyByExample.Forcing.MixedIteration.Rule
 
 /-!
 # Tower forcings, nice relations and a default property
@@ -77,7 +77,7 @@ theorem exists_nice_or_book (hGCH : GCHIn M.carrier) (s : Prop)
   have hmem {α F : ZFSet.{u}} : ZFSet.pair α F ∈ ZFSet.pairSep
       (fun α F ↦ ∃ γ ∈ α, α = insert γ γ ∧ ZFSet.pair γ F ∈ raw) (aleph2In M.carrier)
         (fsNicePreorders M.carrier) ↔ α ∈ aleph2In M.carrier ∧ F ∈ fsNicePreorders M.carrier ∧
-          ∃ γ ∈ α, α = insert γ γ ∧ ZFSet.pair γ F ∈ raw := Filling.pair_mem_pairSep
+          ∃ γ ∈ α, α = insert γ γ ∧ ZFSet.pair γ F ∈ raw := pair_mem_pairSep
   obtain ⟨B, ht, hB⟩ := exists_free_book ok hΨ hp (pairSep_mem hW h2 hNM) (fun α F h hα ↦ by
       obtain ⟨-, -, γ, -, rfl, -⟩ := hmem.mp h
       exact insert_notMem_limitStages γ (hDT ▸ hα)) (A := fun α l F ↦
@@ -100,7 +100,7 @@ theorem exists_nice_or_book (hGCH : GCHIn M.carrier) (s : Prop)
     refine ⟨_, hα, ZFSet.mem_insert_of_mem _ hγδ, hDT ▸ insert_notMem_limitStages δ,
       fun F' ↦ ⟨fun h ↦ ?_, ?_⟩⟩
     · obtain ⟨-, -, δ', -, he, h⟩ := hmem.mp h
-      obtain rfl := insert_inj he
+      obtain rfl := Book.succ_inj he
       exact hrf.2 _ _ _ h hp
     · rintro rfl
       exact hmem.mpr ⟨hα, hF, δ, ZFSet.mem_insert _ _, rfl, hp⟩

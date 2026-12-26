@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FiniteNorm.Bounding
 public import TopologyByExample.Forcing.CreatureQSet.Localize
-import all TopologyByExample.Forcing.CreatureQSet.Params
+import TopologyByExample.Forcing.CreatureQSet.Params
 import TopologyByExample.Forcing.FiniteNorm.Count
 import Mathlib.Data.List.GetD
 

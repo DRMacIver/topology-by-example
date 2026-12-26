@@ -10,7 +10,7 @@ public import Mathlib.Data.Set.Card
 import Mathlib.Data.Set.Finite.List
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
-import all TopologyByExample.Forcing.PartitionForcing.Fusion
+import TopologyByExample.Forcing.PartitionForcing.Fusion
 
 /-!
 # Fusion for perfect trees with promises

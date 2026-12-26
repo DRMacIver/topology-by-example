@@ -45,7 +45,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -77,7 +77,7 @@ noncomputable def niceCohen (M : CTM.{u}) : CSIterSpec M (aleph2In M.carrier) :=
   niceSpec (cohenBounded M) aleph2In_mem isOrdinal_aleph2In
 
 /-- The iterands of Cohen forcing preserve all rows. -/
-private theorem supplies_niceCohen_rowPreserving :
+theorem supplies_niceCohen_rowPreserving :
     Supplies (niceCohen M) fun N Q ↦ RowPreserving N.carrier Q :=
   supplies_niceSpec _ _ _ fun _ hN ↦ rowPreserving_cohenBounded hN
 
@@ -89,7 +89,7 @@ theorem isTame_cohen (M : CTM.{u}) : IsTame (niceCohen M) where
     checkN_base_small.1 checkN_base_small.2
 
 /-- The iterands of Silver forcing preserve all rows. -/
-private theorem supplies_niceSilver_rowPreserving :
+theorem supplies_niceSilver_rowPreserving :
     Supplies (niceSilver M) fun N Q ↦ RowPreserving N.carrier Q :=
   supplies_niceSilver_finitelyDecisive.mono fun _ _ h ↦ rowPreserving_of_finitelyDecisive h
 

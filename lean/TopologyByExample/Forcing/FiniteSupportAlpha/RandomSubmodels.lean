@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.SplittingCompacta.Random
+import TopologyByExample.Forcing.SplittingCompacta.Random
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Random reals over submodels containing a small family

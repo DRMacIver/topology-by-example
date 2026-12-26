@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Data.Set.Finite.Lattice
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Delta
-import all TopologyByExample.Forcing.CoherentTree.Antichains
+import TopologyByExample.Forcing.CoherentTree.Antichains
 
 /-!
 # A double Δ-system with numbered tokens
@@ -21,7 +21,6 @@ Deklan Webster.
 namespace TopologyByExample.Forcing.Incidence
 
 open TransitiveModel PureDelta0
-
 
 open CoherentTree
 

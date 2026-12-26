@@ -8,9 +8,9 @@ module
 public import TopologyByExample.Forcing.ConvergenceModels.Principle
 public import TopologyByExample.Forcing.Layer009
 public import TopologyByExample.Forcing.Bridge.Basic
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # The splitting columns condition in a transitive model
@@ -246,16 +246,17 @@ private def Statement : Body.{0} := fun M w _ P _ _ _ ↦
           (∀ m ∈ w, ∃ n ∈ T, m ∈ n ∧ n ∈ A) ∧ ∀ m ∈ w, ∃ n ∈ T, m ∈ n ∧ n ∈ B
 
 private theorem statement_def : Expressible Statement := by
-  have h₁ := PureFormula.all ((subset.{0} 0 4).toPureFormula.imp ((hasInjection_def 4 0).not.imp
+  have h₁ := PureFormula.all ((subset.{0} 0 4).toPureFormula.imp ((PureFormula.hasInjectionIn 4
+    0).not.imp
     (.ex ((PureFormula.all ((mem 0 1).iff (subset 0 2)).toPureFormula).and
-      (hasInjection_def 0 5)))))
+      (PureFormula.hasInjectionIn 0 5)))))
   have h₂ := PureFormula.all ((infinite_def.{0} 8 0).toPureFormula.imp
     (bex 1 ((subset 0 1).and (infinite_def 9 0))).toPureFormula)
   have h₃ := PureFormula.ball 2 (PureFormula.all ((subset.{0} 0 10).toPureFormula.imp
     ((ball 2 ((subset 1 0).imp (mem 0 5))).toPureFormula.imp
       (bex 3 (meetsBoth_def 11 0 2 1)).toPureFormula)))
   exact h₁.and (.all (.all ((freeFilter_def 7 1).imp ((subset 0 5).toPureFormula.imp (h₂.imp
-    (.ex ((subset 0 6).toPureFormula.and ((hasInjection_def 6 0).not.and h₃))))))))
+    (.ex ((subset 0 6).toPureFormula.and ((PureFormula.hasInjectionIn 6 0).not.and h₃))))))))
 
 /-- A closed sentence expressing the splitting columns condition in every transitive model. -/
 theorem SplittingColumnsIn.exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧

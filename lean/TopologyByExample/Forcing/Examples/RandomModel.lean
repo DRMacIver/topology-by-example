@@ -65,7 +65,7 @@ def rndOfFinBool : {n : ℕ} → (Fin n → Bool) → ZFSet.{u}
     insert (ZFSet.pair (zfNat.{u} n) (if v ⟨n, Nat.lt_succ_self n⟩ then zfNat.{u} 1 else ∅))
       (rndOfFinBool (fun i : Fin n => v ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩))
 
-private theorem rndOfFinBool_mem_M : ∀ {n : ℕ} (v : Fin n → Bool), rndOfFinBool.{u} v ∈ M
+theorem rndOfFinBool_mem_M : ∀ {n : ℕ} (v : Fin n → Bool), rndOfFinBool.{u} v ∈ M
   | 0, _ => TransitiveModel.empty_mem M
   | n + 1, v => by
     have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
@@ -77,7 +77,7 @@ private theorem rndOfFinBool_mem_M : ∀ {n : ℕ} (v : Fin n → Bool), rndOfFi
       (TransitiveModel.pair_mem (TransitiveModel.trans hW (zfNat_mem_omega n)) hbM)
       (rndOfFinBool_mem_M _)
 
-private theorem pair_mem_rndOfFinBool_iff :
+theorem pair_mem_rndOfFinBool_iff :
     ∀ {n : ℕ} (v : Fin n → Bool) (x b : ZFSet.{u}),
       ZFSet.pair x b ∈ rndOfFinBool.{u} v ↔
         ∃ i : Fin n, x = zfNat.{u} i.val ∧ b = if v i then zfNat.{u} 1 else ∅
@@ -98,7 +98,7 @@ private theorem pair_mem_rndOfFinBool_iff :
         have hiEq : (⟨n, Nat.lt_succ_self n⟩ : Fin (n + 1)) = i := Fin.ext heq.symm
         exact ⟨by rw [heq], by rw [hiEq]⟩
 
-private theorem rndOfFinBool_isFunc :
+theorem rndOfFinBool_isFunc :
     ∀ {n : ℕ} (v : Fin n → Bool), ZFSet.IsFunc (zfNat.{u} n) (zfNat.{u} 2) (rndOfFinBool.{u} v)
   | 0, _ => ⟨fun _ h => (ZFSet.notMem_empty _ h).elim, fun _ h => (ZFSet.notMem_empty _ h).elim⟩
   | n + 1, v => by
@@ -121,11 +121,11 @@ private theorem rndOfFinBool_isFunc :
       have hfi : fi = fj := Fin.ext (zfNat_injective hjeq)
       rw [hfi]
 
-private theorem rndOfFinBool_mem_rndLevel {n : ℕ} (v : Fin n → Bool) :
+theorem rndOfFinBool_mem_rndLevel {n : ℕ} (v : Fin n → Bool) :
     rndOfFinBool.{u} v ∈ rndLevel (zfNat.{u} n) :=
   (mem_rndLevel (zfNat_mem_omega n)).mpr (rndOfFinBool_isFunc v)
 
-private theorem rndOfFinBool_injective {n : ℕ} :
+theorem rndOfFinBool_injective {n : ℕ} :
     Function.Injective (rndOfFinBool.{u} (n := n)) := by
   intro v₁ v₂ hEq
   funext i
@@ -145,7 +145,7 @@ private theorem rndOfFinBool_injective {n : ℕ} :
       (hb.symm ▸ zfNat_mem_iff.mpr (by omega : 0 < 1))).elim
   · rfl
 
-private theorem exists_rndOfFinBool {n : ℕ} {s : ZFSet.{u}}
+theorem exists_rndOfFinBool {n : ℕ} {s : ZFSet.{u}}
     (hs : ZFSet.IsFunc (zfNat.{u} n) (zfNat.{u} 2) s) :
     ∃ v : Fin n → Bool, s = rndOfFinBool.{u} v := by
   let v : Fin n → Bool := fun i =>
@@ -181,7 +181,7 @@ private theorem exists_rndOfFinBool {n : ℕ} {s : ZFSet.{u}}
       · exact hib
       · exact (h1 hib).elim
 
-private theorem rndOfFinBool_restrict {m n : ℕ} (hmn : m ≤ n) (v : Fin n → Bool) :
+theorem rndOfFinBool_restrict {m n : ℕ} (hmn : m ≤ n) (v : Fin n → Bool) :
     restrict (rndOfFinBool.{u} v) (zfNat.{u} m) =
       rndOfFinBool.{u} (fun i : Fin m => v ⟨i.val, lt_of_lt_of_le i.isLt hmn⟩) := by
   ext pr
@@ -200,16 +200,16 @@ private theorem rndOfFinBool_restrict {m n : ℕ} (hmn : m ≤ n) (v : Fin n →
        zfNat i.val, zfNat_mem_iff.mpr i.isLt, _, rfl⟩
 
 /-- The finite set of binary vectors of length `n` belonging to `T`. -/
-private def rndLevelSet (T : ZFSet.{u}) (n : ℕ) : Finset (Fin n → Bool) :=
+def rndLevelSet (T : ZFSet.{u}) (n : ℕ) : Finset (Fin n → Bool) :=
   open Classical in Finset.univ.filter (fun v => rndOfFinBool.{u} v ∈ T)
 
-private theorem mem_rndLevelSet {T : ZFSet.{u}} {n : ℕ} {v : Fin n → Bool} :
+theorem mem_rndLevelSet {T : ZFSet.{u}} {n : ℕ} {v : Fin n → Bool} :
     v ∈ rndLevelSet T n ↔ rndOfFinBool.{u} v ∈ T := by
   unfold rndLevelSet; simp only [Finset.mem_filter, Finset.mem_univ, true_and]
 
 /-- General finite-cardinality bridge: if `X ∈ M` and `Y ∈ M` are bijectively enumerated by
 `f : Fin a → ZFSet` and `g : Fin b → ZFSet`, then `HasInjectionIn M X Y ↔ a ≤ b`. -/
-private theorem rnd_hasInjectionIn_of_fin_card {X Y : ZFSet.{u}} {a b : ℕ}
+theorem rnd_hasInjectionIn_of_fin_card {X Y : ZFSet.{u}} {a b : ℕ}
     (hXM : X ∈ M) (hYM : Y ∈ M)
     (f : Fin a → ZFSet.{u}) (hfInj : Function.Injective f) (hfRan : ∀ x, x ∈ X ↔ ∃ i, f i = x)
     (g : Fin b → ZFSet.{u}) (hgInj : Function.Injective g) (hgRan : ∀ y, y ∈ Y ↔ ∃ j, g j = y) :
@@ -278,7 +278,7 @@ private theorem rnd_hasInjectionIn_of_fin_card {X Y : ZFSet.{u}} {a b : ℕ}
 
 /-- Cardinality bridge for a binary tree level `T ∩ L_n`: `L_n ↪ (k + 1) × (T ∩ L_n)` inside `M`
 iff `2^n ≤ (k + 1) * (rndLevelSet T n).card`. -/
-private theorem rnd_level_inj_iff {T : ZFSet.{u}} (hTM : T ∈ M) (k n : ℕ) :
+theorem rnd_level_inj_iff {T : ZFSet.{u}} (hTM : T ∈ M) (k n : ℕ) :
     HasInjectionIn M (rndLevel (zfNat.{u} n))
       (ZFSet.prod (zfNat.{u} (k + 1)) (T ∩ rndLevel (zfNat.{u} n))) ↔
     2 ^ n ≤ (k + 1) * (rndLevelSet T n).card := by
@@ -329,17 +329,17 @@ def rndIsPrunedTree (T : ZFSet.{u}) : Prop :=
   ∀ s ∈ T, ∃ b ∈ zfNat.{u} 2, insert (ZFSet.pair (dom s) b) s ∈ T
 
 /-- Rational level-`n` density `|T ∩ 2^n| / 2^n : ℝ` of a subset `T ⊆ 2^{<ω}`. -/
-private def rndDensity (T : ZFSet.{u}) (n : ℕ) : ℝ :=
+def rndDensity (T : ZFSet.{u}) (n : ℕ) : ℝ :=
   ((rndLevelSet T n).card : ℝ) / ((2 : ℝ) ^ n)
 
 /-- Real-valued Haar measure `μ(T) = ⨅ n, |T ∩ 2^n| / 2^n` of a binary tree `T`. -/
-private def rndMeas (T : ZFSet.{u}) : ℝ :=
+def rndMeas (T : ZFSet.{u}) : ℝ :=
   ⨅ n : ℕ, rndDensity T n
 
-private theorem rndDensity_nonneg (T : ZFSet.{u}) (n : ℕ) : 0 ≤ rndDensity T n :=
+theorem rndDensity_nonneg (T : ZFSet.{u}) (n : ℕ) : 0 ≤ rndDensity T n :=
   div_nonneg (Nat.cast_nonneg _) (by positivity)
 
-private theorem rndDensity_le_one (T : ZFSet.{u}) (n : ℕ) : rndDensity T n ≤ 1 := by
+theorem rndDensity_le_one (T : ZFSet.{u}) (n : ℕ) : rndDensity T n ≤ 1 := by
   unfold rndDensity
   rw [div_le_one (by positivity)]
   have h : (rndLevelSet T n).card ≤ Fintype.card (Fin n → Bool) := Finset.card_le_univ _
@@ -385,7 +385,7 @@ private theorem rndDensity_antitone_succ {T : ZFSet.{u}} (hT : rndIsTree T) (n :
         Finset.card_singleton, Nat.reduceAdd]
     _ = 2 * (rndLevelSet T n).card := Nat.mul_comm _ _
 
-private theorem rndDensity_antitone {T : ZFSet.{u}} (hT : rndIsTree T) {m n : ℕ} (hmn : m ≤ n) :
+theorem rndDensity_antitone {T : ZFSet.{u}} (hT : rndIsTree T) {m n : ℕ} (hmn : m ≤ n) :
     rndDensity T n ≤ rndDensity T m := by
   induction n with
   | zero => rw [Nat.le_zero.mp hmn]
@@ -394,27 +394,27 @@ private theorem rndDensity_antitone {T : ZFSet.{u}} (hT : rndIsTree T) {m n : �
     · exact le_rfl
     · exact le_trans (rndDensity_antitone_succ hT k) (ih (Nat.lt_succ_iff.mp hlt))
 
-private theorem rndMeas_nonneg (T : ZFSet.{u}) : 0 ≤ rndMeas T :=
+theorem rndMeas_nonneg (T : ZFSet.{u}) : 0 ≤ rndMeas T :=
   Real.iInf_nonneg (rndDensity_nonneg T)
 
-private theorem rndMeas_le_density (T : ZFSet.{u}) (n : ℕ) : rndMeas T ≤ rndDensity T n :=
+theorem rndMeas_le_density (T : ZFSet.{u}) (n : ℕ) : rndMeas T ≤ rndDensity T n :=
   ciInf_le ⟨0, fun _ ⟨m, hm⟩ => hm ▸ rndDensity_nonneg T m⟩ n
 
-private theorem le_rndMeas_iff {T : ZFSet.{u}} {r : ℝ} :
+theorem le_rndMeas_iff {T : ZFSet.{u}} {r : ℝ} :
     r ≤ rndMeas T ↔ ∀ n : ℕ, r ≤ rndDensity T n :=
   le_ciInf_iff ⟨0, fun _ ⟨m, hm⟩ => hm ▸ rndDensity_nonneg T m⟩
 
-private theorem exists_rndDensity_lt {T : ZFSet.{u}} {r : ℝ} (hr : rndMeas T < r) :
+theorem exists_rndDensity_lt {T : ZFSet.{u}} {r : ℝ} (hr : rndMeas T < r) :
     ∃ n : ℕ, rndDensity T n < r := by
   by_contra hAll; push Not at hAll
   exact not_lt_of_ge (le_rndMeas_iff.mpr hAll) hr
 
-private theorem rndMeas_mono {A B : ZFSet.{u}} (hSub : A ⊆ B) : rndMeas A ≤ rndMeas B :=
+theorem rndMeas_mono {A B : ZFSet.{u}} (hSub : A ⊆ B) : rndMeas A ≤ rndMeas B :=
   le_rndMeas_iff.mpr fun n => le_trans (rndMeas_le_density A n) (by
     unfold rndDensity rndLevelSet
     gcongr)
 
-private theorem rndMeas_pos_iff (T : ZFSet.{u}) :
+theorem rndMeas_pos_iff (T : ZFSet.{u}) :
     0 < rndMeas T ↔ ∃ k : ℕ, ∀ n : ℕ, 2 ^ n ≤ (k + 1) * (rndLevelSet T n).card := by
   constructor
   · intro hPos
@@ -527,7 +527,7 @@ private theorem rndPrune_pruned {A : ZFSet.{u}} (hA : rndIsTree A) :
       exact zfNat_mem_iff.mpr (by have := zfNat_mem_iff.mp hz; omega))) hSubT
 
 /-- Pruning preserves exact Haar measure: `rndMeas (rndPrune A) = rndMeas A`. -/
-private theorem rndMeas_rndPrune {A : ZFSet.{u}} (hA : rndIsTree A) :
+theorem rndMeas_rndPrune {A : ZFSet.{u}} (hA : rndIsTree A) :
     rndMeas (rndPrune A) = rndMeas A := by
   refine le_antisymm (rndMeas_mono ZFSet.sep_subset) (le_rndMeas_iff.mpr fun n => ?_)
   -- Every `v ∈ (A ∩ 2^n) \ (rndPrune A ∩ 2^n)` fails at some finite height `N_v`.
@@ -603,7 +603,7 @@ private theorem rndMeas_rndPrune {A : ZFSet.{u}} (hA : rndIsTree A) :
           Finset.card_univ, Fintype.card_pi, Fintype.card_bool, Finset.prod_const, Fintype.card_fin]
   exact le_trans (rndMeas_le_density A M_max) hDensLe
 
-private theorem rndPrune_isPrunedTree_of_pos {A : ZFSet.{u}} (hA : rndIsTree A)
+theorem rndPrune_isPrunedTree_of_pos {A : ZFSet.{u}} (hA : rndIsTree A)
     (hPos : 0 < rndMeas A) : rndIsPrunedTree (rndPrune A) := by
   refine ⟨rndPrune_isTree hA, ?_, rndPrune_pruned hA⟩
   have hPos' : 0 < rndMeas (rndPrune A) := (rndMeas_rndPrune hA).symm ▸ hPos
@@ -652,7 +652,7 @@ theorem rndPullbackTree_mem {e₁ e₂ T₁ : ZFSet.{u}}
     fun hEq => hEq ▸ ⟨fun _ h => h, fun _ h => h⟩⟩
 
 /-- Helper: extending a node `s` in a pruned binary tree `T` by `d` steps to height `dom s + d`. -/
-private theorem rnd_pruned_extend {T : ZFSet.{u}} (hT : rndIsPrunedTree T) :
+theorem rnd_pruned_extend {T : ZFSet.{u}} (hT : rndIsPrunedTree T) :
     ∀ (d : ℕ) {n : ℕ} {s : ZFSet.{u}}, s ∈ T → dom s = zfNat.{u} n →
       ∃ s' ∈ T, dom s' = zfNat.{u} (n + d) ∧ s ⊆ s' := by
   intro d; induction d with
@@ -677,7 +677,7 @@ private theorem rnd_pruned_extend {T : ZFSet.{u}} (hT : rndIsPrunedTree T) :
       · exact ⟨b, Or.inl rfl⟩
       · obtain ⟨y, hxy, _⟩ := hs₁F.2 x hx; exact ⟨y, Or.inr hxy⟩
 
-private theorem rndPullbackTree_isPrunedTree {κ e₁ e₂ T₁ : ZFSet.{u}}
+theorem rndPullbackTree_isPrunedTree {κ e₁ e₂ T₁ : ZFSet.{u}}
     (he₁ : IsInjection ZFSet.omega.{u} κ e₁) (he₂ : IsInjection ZFSet.omega.{u} κ e₂)
     (hT₁ : rndIsPrunedTree T₁) :
     rndIsPrunedTree (rndPullbackTree e₁ e₂ T₁) := by
@@ -820,7 +820,7 @@ private theorem rndPullbackTree_isPrunedTree {κ e₁ e₂ T₁ : ZFSet.{u}}
       exact hs₀s' (hAgreeS₀ (zfNat jv) hj i hi0 x hx hjx hix c hc hjc)
 
 /-- Upper bound of pullback measure: `rndMeas (rndPullbackTree e₁ e₂ T₁) ≤ rndMeas T₁`. -/
-private theorem rndMeas_rndPullbackTree_le {κ e₁ e₂ T₁ : ZFSet.{u}}
+theorem rndMeas_rndPullbackTree_le {κ e₁ e₂ T₁ : ZFSet.{u}}
     (he₁ : IsInjection ZFSet.omega.{u} κ e₁) (he₂ : IsInjection ZFSet.omega.{u} κ e₂)
     (hRanSub : ran e₁ ⊆ ran e₂) (hT₁ : T₁ ⊆ rndBinSeqs) :
     rndMeas (rndPullbackTree e₁ e₂ T₁) ≤ rndMeas T₁ := by
@@ -1091,7 +1091,7 @@ private theorem rndMeas_rndPullbackTree_ge {κ e₁ e₂ T₁ : ZFSet.{u}}
 
 /-- **Pullback measure preservation**: if `ran e₁ ⊆ ran e₂` and `T₁` is a pruned binary tree,
 then `rndMeas (rndPullbackTree e₁ e₂ T₁) = rndMeas T₁`. -/
-private theorem rndMeas_rndPullbackTree {κ e₁ e₂ T₁ : ZFSet.{u}}
+theorem rndMeas_rndPullbackTree {κ e₁ e₂ T₁ : ZFSet.{u}}
     (he₁ : IsInjection ZFSet.omega.{u} κ e₁) (he₂ : IsInjection ZFSet.omega.{u} κ e₂)
     (hRanSub : ran e₁ ⊆ ran e₂) (hT₁ : rndIsPrunedTree T₁) :
     rndMeas (rndPullbackTree e₁ e₂ T₁) = rndMeas T₁ :=
@@ -1099,7 +1099,7 @@ private theorem rndMeas_rndPullbackTree {κ e₁ e₂ T₁ : ZFSet.{u}}
     (rndMeas_rndPullbackTree_ge he₁ he₂ hT₁)
 
 /-- Pullback along the same support is the identity on pruned binary trees. -/
-private theorem rndPullbackTree_self {κ e T : ZFSet.{u}}
+theorem rndPullbackTree_self {κ e T : ZFSet.{u}}
     (he : IsInjection ZFSet.omega.{u} κ e) (hT : rndIsPrunedTree T) :
     rndPullbackTree e e T = T := by
   ext t
@@ -1168,7 +1168,7 @@ private theorem rndPullbackTree_self {κ e T : ZFSet.{u}}
       exact hts (hjeqi ▸ hjb)
 
 /-- Monotonicity of `rndPullbackTree` in the tree argument. -/
-private theorem rndPullbackTree_mono {e₁ e₂ T₁ T₂ : ZFSet.{u}} (hSub : T₁ ⊆ T₂) :
+theorem rndPullbackTree_mono {e₁ e₂ T₁ T₂ : ZFSet.{u}} (hSub : T₁ ⊆ T₂) :
     rndPullbackTree e₁ e₂ T₁ ⊆ rndPullbackTree e₁ e₂ T₂ := by
   intro t ht
   obtain ⟨htBin, hSpec⟩ := ZFSet.mem_sep.mp ht
@@ -1177,7 +1177,7 @@ private theorem rndPullbackTree_mono {e₁ e₂ T₁ T₂ : ZFSet.{u}} (hSub : T
   exact ⟨s, hSub hsT₁, hDom, hAg⟩
 
 /-- Transitivity of pullback inclusion across three supports `ran e₁ ⊆ ran e₂ ⊆ ran e₃`. -/
-private theorem rndPullbackTree_trans {κ e₁ e₂ e₃ T₁ T₂ : ZFSet.{u}}
+theorem rndPullbackTree_trans {κ e₁ e₂ e₃ T₁ T₂ : ZFSet.{u}}
     (he₁ : IsInjection ZFSet.omega.{u} κ e₁) (he₂ : IsInjection ZFSet.omega.{u} κ e₂)
     (hRan12 : ran e₁ ⊆ ran e₂) (hSub : T₂ ⊆ rndPullbackTree e₁ e₂ T₁) :
     rndPullbackTree e₂ e₃ T₂ ⊆ rndPullbackTree e₁ e₃ T₁ := by
@@ -1225,7 +1225,7 @@ private theorem rndPullbackTree_trans {κ e₁ e₂ e₃ T₁ T₂ : ZFSet.{u}}
 
 /-- Every countably infinite subset `U ∈ M` of `κ` containing `ω` has a bijective enumeration
 `e : ω ↪ κ` in `M` with `ran e = U`. -/
-private theorem rnd_exists_enum_of_isCountableIn {κ U : ZFSet.{u}}
+theorem rnd_exists_enum_of_isCountableIn {κ U : ZFSet.{u}}
     (hκM : κ ∈ M) (hUM : U ∈ M) (hωU : ZFSet.omega.{u} ⊆ U) (hUκ : U ⊆ κ)
     (hUCnt : IsCountableIn M U) :
     ∃ e ∈ TransitiveModel.funsIn M ZFSet.omega.{u} κ,
@@ -1409,7 +1409,7 @@ private theorem rnd_exists_enum_of_isCountableIn {κ U : ZFSet.{u}}
   exact ⟨e, (TransitiveModel.mem_funsIn hW hκM).mpr ⟨heM, heInj.1⟩, heInj, hRanE⟩
 
 /-- `PureDelta0` predicate for `dom (ρ s) = ρ n`. -/
-private theorem rnd_pureDelta0_domEq (s n : ℕ) :
+theorem rnd_pureDelta0_domEq (s n : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} => dom (ρ s) = ρ n) :=
   ((PureDelta0.ball n (PureDelta0.mem_dom 0 (s + 1))).and
     (PureDelta0.ball_dom s (PureDelta0.mem 0 (n + 1)))).of_iff fun ρ => by
@@ -1418,7 +1418,7 @@ private theorem rnd_pureDelta0_domEq (s n : ℕ) :
       fun hEq => hEq ▸ ⟨fun _ h => h, fun _ h => h⟩⟩
 
 /-- `PureDelta0` characterization of `rndIsPrunedTree T` for `T ⊆ rndBinSeqs`. -/
-private theorem rnd_pureDelta0_isPrunedTree :
+theorem rnd_pureDelta0_isPrunedTree :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       ∅ ∈ ρ 0 ∧
       (∀ s ∈ ρ 0, ∀ m ∈ ρ 1, (∀ i ∈ m, i ∈ dom s) → ∃ r ∈ ρ 0, dom r = m ∧ r ⊆ s) ∧
@@ -1446,7 +1446,7 @@ private theorem rnd_pureDelta0_isPrunedTree :
   exact h1.and (h2.and h3)
 
 /-- Equivalence between `rndIsPrunedTree T` (for `T ⊆ rndBinSeqs`) and the `PureDelta0` version. -/
-private theorem rnd_isPrunedTree_iff_delta0 {T : ZFSet.{u}} (hTSub : T ⊆ rndBinSeqs) :
+theorem rnd_isPrunedTree_iff_delta0 {T : ZFSet.{u}} (hTSub : T ⊆ rndBinSeqs) :
     rndIsPrunedTree T ↔
       (∅ ∈ T ∧
       (∀ s ∈ T, ∀ m ∈ ZFSet.omega.{u}, (∀ i ∈ m, i ∈ dom s) → ∃ r ∈ T, dom r = m ∧ r ⊆ s) ∧
@@ -1525,7 +1525,7 @@ private theorem rnd_isPrunedTree_iff_delta0 {T : ZFSet.{u}} (hTSub : T ⊆ rndBi
 
 /-- `PureDelta0` predicate for the level-`k` lower-measure bound on a tree `ρ 1` (`k` at `ρ 0`,
 `T` at `ρ 1`, `ω` at `ρ 2`, `rndBinSeqs` at `ρ 3`, `W` at `ρ 4`, `FSet` at `ρ 5`). -/
-private theorem rnd_pureDelta0_hasK :
+theorem rnd_pureDelta0_hasK :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       ∀ n ∈ ρ 2, ∃ f ∈ ρ 5,
         (∀ pr ∈ f, ∃ s ∈ ρ 3, ∃ y ∈ ρ 4, pr = ZFSet.pair s y ∧ dom s = n ∧
@@ -1563,7 +1563,7 @@ private theorem rnd_pureDelta0_hasK :
 
 /-- `PureDelta0` characterization of positive tree measure (`0 < rndMeas T`) via finite-level
 injections bounded inside `FSet = 𝒫^M(rndBinSeqs × (ω × rndBinSeqs))`. -/
-private theorem rnd_pureDelta0_posMeas :
+theorem rnd_pureDelta0_posMeas :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       ∃ k ∈ ρ 1, ∀ n ∈ ρ 1, ∃ f ∈ ρ 4,
         (∀ pr ∈ f, ∃ s ∈ ρ 2, ∃ y ∈ ρ 3, pr = ZFSet.pair s y ∧ dom s = n ∧
@@ -1576,7 +1576,7 @@ private theorem rnd_pureDelta0_posMeas :
   PureDelta0.bex 1 rnd_pureDelta0_hasK
 
 /-- Equivalence between `0 < rndMeas T` and the bounded `PureDelta0` positive-measure predicate. -/
-private theorem rnd_posMeas_iff_delta0 {T : ZFSet.{u}} (hTM : T ∈ M) (hTSub : T ⊆ rndBinSeqs) :
+theorem rnd_posMeas_iff_delta0 {T : ZFSet.{u}} (hTM : T ∈ M) (hTSub : T ⊆ rndBinSeqs) :
     0 < rndMeas T ↔
       ∃ k ∈ ZFSet.omega.{u}, ∀ n ∈ ZFSet.omega.{u},
         ∃ f ∈ TransitiveModel.powersetIn M
@@ -1736,7 +1736,7 @@ theorem rndPosetP_mem {κ : ZFSet.{u}} (hκM : κ ∈ M) : rndPosetP M κ ∈ M 
     exact ⟨k, fun n =>
       (rnd_level_inj_iff (M := M) hTM k n).mp (hkAll (zfNat n) (zfNat_mem_omega n))⟩
 
-private theorem mem_rndPosetP {κ p : ZFSet.{u}} (hκM : κ ∈ M) :
+theorem mem_rndPosetP {κ p : ZFSet.{u}} (hκM : κ ∈ M) :
     p ∈ rndPosetP M κ ↔
       ∃ e ∈ TransitiveModel.funsIn M ZFSet.omega.{u} κ,
         ∃ T ∈ TransitiveModel.powersetIn M rndBinSeqs.{u},
@@ -1827,7 +1827,7 @@ theorem rndPosetLe_mem {κ : ZFSet.{u}} (hκM : κ ∈ M) : rndPosetLe M κ ∈ 
     simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ]
     rfl) (TransitiveModel.prod_mem hPM hPM)
 
-private theorem mem_rndPosetLe {κ e₂ T₂ e₁ T₁ : ZFSet.{u}} (hκM : κ ∈ M) :
+theorem mem_rndPosetLe {κ e₂ T₂ e₁ T₁ : ZFSet.{u}} (hκM : κ ∈ M) :
     ZFSet.pair (ZFSet.pair e₂ T₂) (ZFSet.pair e₁ T₁) ∈ rndPosetLe M κ ↔
       ZFSet.pair e₂ T₂ ∈ rndPosetP M κ ∧ ZFSet.pair e₁ T₁ ∈ rndPosetP M κ ∧
       ran e₁ ⊆ ran e₂ ∧ T₂ ⊆ rndPullbackTree e₁ e₂ T₁ := by
@@ -1859,7 +1859,7 @@ private theorem mem_rndPosetLe {κ e₂ T₂ e₁ T₁ : ZFSet.{u}} (hκM : κ �
     obtain ⟨j, hjx⟩ := mem_ran.mp (hRan (mem_ran.mpr ⟨i, hix⟩))
     exact ⟨j, (ZFSet.pair_mem_prod.mp (he₂Inj.1.1 hjx)).1, hjx⟩
 
-private theorem rndBinSeqs_isPrunedTree : rndIsPrunedTree (rndBinSeqs.{u}) := by
+theorem rndBinSeqs_isPrunedTree : rndIsPrunedTree (rndBinSeqs.{u}) := by
   refine ⟨⟨fun _ h => h, fun s hs m hm hSub => ?_⟩,
     mem_finSeqs.mpr ⟨∅, ZFSet.omega_zero,
       ⟨fun _ h => (ZFSet.notMem_empty _ h).elim, fun _ h => (ZFSet.notMem_empty _ h).elim⟩⟩,
@@ -1892,7 +1892,7 @@ private theorem rndBinSeqs_isPrunedTree : rndIsPrunedTree (rndBinSeqs.{u}) := by
         · exact (ZFSet.mem_irrefl _ ((ZFSet.pair_inj.mp hp).1 ▸ hxn)).elim
         · exact hyu y' hOld
 
-private theorem rndMeas_rndBinSeqs : rndMeas (rndBinSeqs.{u}) = 1 := by
+theorem rndMeas_rndBinSeqs : rndMeas (rndBinSeqs.{u}) = 1 := by
   have hAll : ∀ n : ℕ, rndDensity (rndBinSeqs.{u}) n = 1 := fun n => by
     unfold rndDensity rndLevelSet
     open Classical in
@@ -1905,7 +1905,7 @@ private theorem rndMeas_rndBinSeqs : rndMeas (rndBinSeqs.{u}) = 1 := by
   exact le_antisymm (hAll 0 ▸ rndMeas_le_density rndBinSeqs 0)
     (le_rndMeas_iff.mpr fun n => by rw [hAll n])
 
-private theorem rnd_idFunc_isInjection {κ : ZFSet.{u}} (hωκ : ZFSet.omega.{u} ⊆ κ) :
+theorem rnd_idFunc_isInjection {κ : ZFSet.{u}} (hωκ : ZFSet.omega.{u} ⊆ κ) :
     IsInjection ZFSet.omega.{u} κ (idFunc ZFSet.omega.{u}) := by
   have hBij := isBijection_idFunc ZFSet.omega.{u}
   refine ⟨⟨fun pr hpr => ?_, hBij.1.1.2⟩,
@@ -1995,7 +1995,7 @@ def randomPoset (M : Set ZFSet.{u}) [TransitiveModel M]
       exact (pair_mem_rndOfFinBool_iff u _ _).mpr ⟨⟨iv, hiv⟩, rfl, rfl⟩
 
 /-- Membership characterization for `(randomPoset M κ hκM hωκ).P`. -/
-private theorem mem_randomPoset_P {κ : ZFSet.{u}} (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
+theorem mem_randomPoset_P {κ : ZFSet.{u}} (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
     {p : ZFSet.{u}} :
     p ∈ (randomPoset M κ hκM hωκ).P ↔
       ∃ e ∈ TransitiveModel.funsIn M ZFSet.omega.{u} κ,
@@ -2005,7 +2005,7 @@ private theorem mem_randomPoset_P {κ : ZFSet.{u}} (hκM : κ ∈ M) (hωκ : ZF
   mem_rndPosetP (M := M) hκM
 
 /-- Order characterization for `(randomPoset M κ hκM hωκ).Le`. -/
-private theorem randomPoset_le_iff {κ : ZFSet.{u}} (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
+theorem randomPoset_le_iff {κ : ZFSet.{u}} (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
     {e₂ T₂ e₁ T₁ : ZFSet.{u}} :
     (randomPoset M κ hκM hωκ).Le (ZFSet.pair e₂ T₂) (ZFSet.pair e₁ T₁) ↔
       ZFSet.pair e₂ T₂ ∈ (randomPoset M κ hκM hωκ).P ∧
@@ -2015,7 +2015,7 @@ private theorem randomPoset_le_iff {κ : ZFSet.{u}} (hκM : κ ∈ M) (hωκ : Z
 
 /-- Compatibility characterization in `randomPoset`: two conditions pulled back to any common
 support `e` are compatible iff their pullback intersection has strictly positive measure. -/
-private theorem randomPoset_compat_iff {κ : ZFSet.{u}} (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
+theorem randomPoset_compat_iff {κ : ZFSet.{u}} (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
     {e₁ T₁ e₂ T₂ e : ZFSet.{u}}
     (hp₁ : ZFSet.pair e₁ T₁ ∈ (randomPoset M κ hκM hωκ).P)
     (hp₂ : ZFSet.pair e₂ T₂ ∈ (randomPoset M κ hκM hωκ).P)
@@ -2209,7 +2209,7 @@ private theorem rnd_finset_bonferroni {α ι : Type*} [DecidableEq α] [Decidabl
 
 /-- No `k + 2` pairwise incompatible conditions in `randomPoset` can all have
 measure `≥ 1/(k+1)`. -/
-private theorem rnd_no_k_plus_2_antichain {κ : ZFSet.{u}} (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
+theorem rnd_no_k_plus_2_antichain {κ : ZFSet.{u}} (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
     (k : ℕ) (p : Fin (k + 2) → ZFSet.{u})
     (hpP : ∀ i, p i ∈ (randomPoset M κ hκM hωκ).P)
     (hpMeas : ∀ i, ∃ e T, p i = ZFSet.pair e T ∧ (1 : ℝ) / ((k : ℝ) + 1) ≤ rndMeas T)
@@ -2368,7 +2368,7 @@ private theorem rnd_no_k_plus_2_antichain {κ : ZFSet.{u}} (hκM : κ ∈ M) (h�
   linarith
 
 /-- Level-`k` lower-measure predicate for a condition `p = (e, T)` in `randomPoset M κ`. -/
-private def rndHasK (M : Set ZFSet.{u}) [TransitiveModel M] (κ p k : ZFSet.{u}) : Prop :=
+def rndHasK (M : Set ZFSet.{u}) [TransitiveModel M] (κ p k : ZFSet.{u}) : Prop :=
   let ESet := TransitiveModel.funsIn M ZFSet.omega.{u} κ
   let TSet := TransitiveModel.powersetIn M rndBinSeqs.{u}
   let WSet := ZFSet.prod ZFSet.omega.{u} rndBinSeqs.{u}
@@ -2385,7 +2385,7 @@ private def rndHasK (M : Set ZFSet.{u}) [TransitiveModel M] (κ p k : ZFSet.{u})
 
 /-- Decompose a set `A ∈ M` of conditions into the countable family of level-`k` slices
 `{ p ∈ A | rndHasK M κ p k }` inside `M`. -/
-private theorem rnd_ccc_slice_family {κ A : ZFSet.{u}} (hκM : κ ∈ M) (hAM : A ∈ M) :
+theorem rnd_ccc_slice_family {κ A : ZFSet.{u}} (hκM : κ ∈ M) (hAM : A ∈ M) :
     let Fam := ZFSet.sep (fun S => ∃ k ∈ ZFSet.omega.{u},
       (∀ p ∈ S, rndHasK M κ p k) ∧ (∀ p ∈ A, rndHasK M κ p k → p ∈ S))
       (TransitiveModel.powersetIn M A)
@@ -3520,7 +3520,7 @@ private theorem rnd_exhaustion_compl_density {S₀ U LFun : ZFSet.{u}} {M₀ : �
 /-- **Tree exhaustion measure approximation inside `M`**: if `U : ω → 𝒫^M(rndBinSeqs)` is an
 increasing sequence of subtrees of a pruned tree `S₀ ∈ M` meeting every positive-measure pruned
 subtree `R ⊆ S₀` in `M`, then `sup_j rndMeas (U j) = rndMeas S₀`. -/
-private theorem rnd_tree_exhaustion_approx {S₀ U : ZFSet.{u}}
+theorem rnd_tree_exhaustion_approx {S₀ U : ZFSet.{u}}
     (hS₀M : S₀ ∈ M) (hS₀Pr : rndIsPrunedTree S₀)
     (hUFuns : U ∈ TransitiveModel.funsIn M ZFSet.omega.{u}
       (TransitiveModel.powersetIn M rndBinSeqs.{u}))
@@ -3823,7 +3823,7 @@ private theorem rnd_build_pullMap {κ P_all e : ZFSet.{u}}
 of an antichain map `F : (ω × ω) → antichainsIn M (randomPoset M κ)` into a single countable
 enumeration `e : ω ↪ κ` in `M`, together with an injection `g : P_all ↪ ω` and the pullback map
 `pullMap : P_all → 𝒫^M(rndBinSeqs)`. -/
-private theorem rnd_merge_F_supports {κ F e₀ T₀ : ZFSet.{u}}
+theorem rnd_merge_F_supports {κ F e₀ T₀ : ZFSet.{u}}
     (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
     (hp₀ : ZFSet.pair e₀ T₀ ∈ (randomPoset M κ hκM hωκ).P)
     (hFFuns : F ∈ TransitiveModel.funsIn M (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})
@@ -4475,7 +4475,7 @@ private theorem rnd_build_bounding_tree {S₀ UMap : ZFSet.{u}} {K : ℕ}
 
 /-- Build the finite-union tree map `UMap : (ω × ω) → 𝒫^M(rndBinSeqs)` in `M` for
 `rnd_omega_omega_bounding_dense`. -/
-private theorem rnd_build_UMap {κ F S₀ g pullMap : ZFSet.{u}}
+theorem rnd_build_UMap {κ F S₀ g pullMap : ZFSet.{u}}
     (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
     (hFFuns : F ∈ TransitiveModel.funsIn M (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})
       (antichainsIn M (randomPoset M κ hκM hωκ)))
@@ -4615,7 +4615,7 @@ private theorem rnd_build_UMap {κ F S₀ g pullMap : ZFSet.{u}}
 
 /-- Approximation step for `rnd_omega_omega_bounding_dense`: at each coordinate `n : ℕ`, the
 increasing chain `j ↦ UMap(n, j)` exhausts `S₀` in measure. -/
-private theorem rnd_um_approx {κ F e₀ T₀ e g pullMap UMap : ZFSet.{u}}
+theorem rnd_um_approx {κ F e₀ T₀ e g pullMap UMap : ZFSet.{u}}
     (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
     (hp₀ : ZFSet.pair e₀ T₀ ∈ (randomPoset M κ hκM hωκ).P)
     (hCov₀ : ZFSet.omega.{u} ⊆ ran e₀)
@@ -5427,7 +5427,7 @@ private theorem rnd_exists_disagree_tree_pos {S : ZFSet.{u}} {m : ℕ} (hmPos : 
 /-- Density lemma for separating two generic random reals `α ≠ β`: below any condition `p₀ ∈ P`,
 there is an extension `(e, Q) ≤ p₀` that forces opposite bits at `π(α, n)` and `π(β, n)` for some
 `n ∈ ω`. -/
-private theorem rnd_diff_dense {κ π α β p₀ : ZFSet.{u}}
+theorem rnd_diff_dense {κ π α β p₀ : ZFSet.{u}}
     (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
     (hπM : π ∈ M) (hπInj : IsInjection (ZFSet.prod κ ZFSet.omega.{u}) κ π)
     (hακ : α ∈ κ) (hβκ : β ∈ κ) (hNe : α ≠ β)
@@ -5559,7 +5559,7 @@ private theorem rnd_diff_dense {κ π α β p₀ : ZFSet.{u}}
 
 /-- Two compatible conditions in `randomPoset M κ` cannot force opposite bits at the same
 coordinate `x ∈ κ`. -/
-private theorem rnd_forces_bit_consistent {κ e₁ T₁ e₂ T₂ i j x : ZFSet.{u}}
+theorem rnd_forces_bit_consistent {κ e₁ T₁ e₂ T₂ i j x : ZFSet.{u}}
     (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
     (hCompat : (randomPoset M κ hκM hωκ).Compat (ZFSet.pair e₁ T₁) (ZFSet.pair e₂ T₂))
     (hi : i ∈ ZFSet.omega.{u}) (hj : j ∈ ZFSet.omega.{u})

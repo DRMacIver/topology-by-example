@@ -63,7 +63,7 @@ theorem marked_sub (hD : D ∈ V) (wide : Bool := false) :
 
 /-- Characterisation of marked pairs. -/
 theorem mem_marked : ZFSet.pair a s ∈ marked hD wide ↔ Marked hD a s wide := by
-  rw [marked, Filling.pair_mem_pairSep]
+  rw [marked, pair_mem_pairSep]
   constructor
   · rintro ⟨ha, hs, h⟩
     exact ⟨ha, hs, fun t ht ↦ (h t ht).1, fun t ht ↦
@@ -135,7 +135,6 @@ theorem Marked.restore (h : Marked hD a s) (h' : Marked hD b t)
   intro v hv i hi
   rw [dom_overlay]
   exact ZFSet.mem_union.mpr (.inl (h'.covers _ hv hi))
-
 
 /-- The union of a countable family of agreeing assignments is an assignment. -/
 theorem sUnion_assignment (hD : D ∈ V) (hm : X ∈ V) (hc : IsCountableIn V X)

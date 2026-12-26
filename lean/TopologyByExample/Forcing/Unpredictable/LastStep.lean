@@ -7,8 +7,7 @@ module
 
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.Unpredictable.Joint
-import all TopologyByExample.Forcing.Unpredictable.Principle
-import all TopologyByExample.Forcing.Unpredictable.Joint
+import TopologyByExample.Forcing.Unpredictable.Principle
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
 import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.PowerCollapse.Collapse

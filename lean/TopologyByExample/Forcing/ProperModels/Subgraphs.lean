@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ProperPreservation.ClosedFamily
 public import TopologyByExample.Forcing.ProperModels.BigFamilyRows
-import all TopologyByExample.Forcing.Examples.DominatingNumberBase
+import TopologyByExample.Forcing.Examples.DominatingNumberBase
 import TopologyByExample.Forcing.FilterMiller.Poset
 import TopologyByExample.Forcing.Mathias.Real
 

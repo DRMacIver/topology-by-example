@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.QSetIteration.Hit
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Examples.MartinAxiom
-import all TopologyByExample.Forcing.Examples.MartinAxiom
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 
 /-!
@@ -86,7 +85,7 @@ section Pullback
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {W P : ZFSet.{u}} {π : ZFSet.{u}}
 
 /-- Composition of functions in a model. -/
-private theorem exists_comp (hW : W ∈ N) (hP : P ∈ N) (hπ : π ∈ N) (hπf : ZFSet.IsFunc W P π)
+theorem exists_comp (hW : W ∈ N) (hP : P ∈ N) (hπ : π ∈ N) (hπf : ZFSet.IsFunc W P π)
     {Y c : ZFSet.{u}} (hY : Y ∈ N) (hc : c ∈ N) (hcf : ZFSet.IsFunc P Y c) :
     ∃ c' ∈ N, ZFSet.IsFunc W Y c' ∧
       ∀ ξ ∈ W, ∀ y, ZFSet.pair ξ y ∈ c' ↔ ZFSet.pair (apply π ξ) y ∈ c := by
@@ -144,7 +143,7 @@ private theorem centredColours_of_directed {R c Fn : ZFSet.{u}} (h0 : ∅ ∈ W)
   · exact ⟨ζ, hζ, h⟩
 
 /-- A poset which is the image of `ω₁` gives a relation on `ω₁` which belongs to the class. -/
-private theorem exists_pullback {d : EscapeData.{u}} {Fn I : ZFSet.{u}} {s : Prop} (hd : d.In N)
+theorem exists_pullback {d : EscapeData.{u}} {Fn I : ZFSet.{u}} {s : Prop} (hd : d.In N)
     (hW : d.W = aleph1In N) (hFn : ∀ A ∈ Fn, A ⊆ d.W ∧ Set.Finite {x | x ∈ A}) (hI : I ∈ N)
     (Q : ForcingPoset N) (hccc : HasCCC N Q)
     (hQ : (∃ c ∈ N, ∃ e ∈ N, LinkedPoset d Q c e) ∨ (s ∧ SettlingPoset I Q))
@@ -267,7 +266,7 @@ private theorem exists_pullback {d : EscapeData.{u}} {Fn I : ZFSet.{u}} {s : Pro
 end Pullback
 
 /-- The image of a filter for the pulled-back relation generates a filter on the poset. -/
-private theorem exists_push {N : Set ZFSet.{u}} [TransitiveModel N] {Q : ForcingPoset N}
+theorem exists_push {N : Set ZFSet.{u}} [TransitiveModel N] {Q : ForcingPoset N}
     {W R π H' : ZFSet.{u}} (hπ : π ∈ N) (hπf : ZFSet.IsFunc W Q.P π) (hπ0 : apply π ∅ = Q.one)
     (hR : ∀ ξ ∈ W, ∀ η ∈ W, ZFSet.pair ξ η ∈ R ↔ Q.Le (apply π ξ) (apply π η))
     (hH' : H' ∈ N) (hHW : H' ⊆ W) (h0 : ∅ ∈ H')

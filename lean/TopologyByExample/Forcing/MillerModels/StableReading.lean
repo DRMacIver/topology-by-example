@@ -9,8 +9,6 @@ public import TopologyByExample.Forcing.FilterMiller.Real
 public import TopologyByExample.Forcing.FilterMiller.PPoint
 import TopologyByExample.Forcing.FilterMiller.Reaping
 import TopologyByExample.Forcing.PPoint.LimitGenerate
-import all TopologyByExample.Forcing.FilterMiller.Reaping
-import all TopologyByExample.Forcing.PPoint.LimitGenerate
 
 /-!
 # Stable reading of names for the forcing with big families

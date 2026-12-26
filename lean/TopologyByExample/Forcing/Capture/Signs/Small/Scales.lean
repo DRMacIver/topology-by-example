@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Numbers
-import all TopologyByExample.Forcing.CreatureQSet.Numbers
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

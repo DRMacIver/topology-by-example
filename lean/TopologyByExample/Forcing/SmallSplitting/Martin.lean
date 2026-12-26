@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.PowerCollapse.Sequences
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer027
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.LargeMAModel
+import TopologyByExample.Forcing.Examples.LargeMAModel
 
 /-!
 # Martin's axiom at `ℵ₁` in extensions with no new `ω₁`-sequences
@@ -149,7 +149,7 @@ theorem NoNewAleph1Sequences.martinAxiomAleph1In {M N : Set ZFSet.{u}} [Transiti
     rw [h.powersetIn_eq h11 hs] at hX'
     exact ((mem_powersetIn h11).mp hX').1
   obtain ⟨le, π, E, hle, hsub, hr, ht, hT, hc, hπ, hπf, hπ0, hiff, hE, hEs, hEd, hcov⟩ :=
-    lmaIter_transfer_poset P hccc hP (insert_mem P.P_mem h𝒟) (ZFSet.mem_insert _ _)
+    fsIter_transfer_poset P hccc hP (insert_mem P.P_mem h𝒟) (ZFSet.mem_insert _ _)
       (smallIn_insert P.P_mem h𝒟 h𝒟1) fun D hD ↦ by
         rcases ZFSet.mem_insert_iff.mp hD with rfl | hD
         · exact fun p hp ↦ ⟨p, hp, P.le_refl p hp⟩

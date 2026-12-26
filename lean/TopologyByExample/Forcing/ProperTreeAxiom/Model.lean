@@ -12,7 +12,7 @@ public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 import TopologyByExample.Forcing.Proper.Basic
 import TopologyByExample.Forcing.RandomExtension.Borel
-import all TopologyByExample.Forcing.Examples.SuslinNSVModel
+import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 
 /-!

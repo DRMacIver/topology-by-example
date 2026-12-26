@@ -68,7 +68,7 @@ theorem result_self (ho : o ⊆ j) (hj : j ⊆ δ) (ha : a.Realizes A) :
     subst z
     rcases L.rule_cases hr with ⟨ht, he⟩ | ⟨he, -⟩ | ⟨k, hk, h, -⟩
     · exact (ha.iff x t).mp ((J.rho_self x.property (L.alphabet J) ht ha.code).mp
-        ⟨q, hq, Filling.pair_mem_pairSep.mpr ⟨x.property.subset hq, ht, he⟩⟩)
+        ⟨q, hq, pair_mem_pairSep.mpr ⟨x.property.subset hq, ht, he⟩⟩)
     · have hn := ZFSet.mem_insert j j
       rw [← he] at hn
       exact (ZFSet.mem_irrefl _ hn).elim

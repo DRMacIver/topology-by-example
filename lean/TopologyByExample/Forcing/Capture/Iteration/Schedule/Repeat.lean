@@ -68,14 +68,14 @@ theorem repetitions (hA : A ∈ V) (hsize : HasInjectionIn V A (aleph2In V)) :
       obtain ⟨j, _, a, _, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
       exact ⟨j, a, rfl⟩
     intro j a c ha hc
-    obtain ⟨-, ha, k, hk, h₁⟩ := Filling.pair_mem_pairSep.mp ha
-    obtain ⟨-, hc, l, hl, h₂⟩ := Filling.pair_mem_pairSep.mp hc
+    obtain ⟨-, ha, k, hk, h₁⟩ := pair_mem_pairSep.mp ha
+    obtain ⟨-, hc, l, hl, h₂⟩ := pair_mem_pairSep.mp hc
     exact (ZFSet.pair_inj.mp (hin.apply_inj (ZFSet.pair_mem_prod.mpr ⟨ha, hk⟩)
       (ZFSet.pair_mem_prod.mpr ⟨hc, hl⟩) (h₁.trans h₂.symm))).1
   refine ⟨b, pairSep_mem hd h₂ hA, fun a ha i hi ↦ ?_⟩
   obtain ⟨k, hk, hij⟩ := late_index hA he hin ha hi
   have hj := apply_mem_codomain hin.1 (ZFSet.pair_mem_prod.mpr ⟨ha, hk⟩)
-  exact ⟨_, hj, hij, apply_eq_of_mem hb (Filling.pair_mem_pairSep.mpr
+  exact ⟨_, hj, hij, apply_eq_of_mem hb (pair_mem_pairSep.mpr
     ⟨hj, ha, k, hk, rfl⟩)⟩
 
 end Plan

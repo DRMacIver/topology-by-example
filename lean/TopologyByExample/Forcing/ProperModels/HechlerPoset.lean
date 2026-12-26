@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.ProperModels.Stem
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperModels.Cohen
-import all TopologyByExample.Forcing.HechlerIteration.Reals
+import TopologyByExample.Forcing.HechlerIteration.Reals
 
 /-!
 # Hechler forcing as an iterand
@@ -114,12 +114,12 @@ theorem HechlerCond.exists_reads (h : HechlerCond x ZFSet.omega FS J) :
     ZFSet.IsFunc FS ZFSet.omega (readFun J x) ∧ ∃ s ∈ FS.{u}, Reads J x s (readFun J x) := by
   obtain ⟨s, hs, hst, hc, hm⟩ := h
   refine ⟨⟨fun z hz ↦ ?_, fun u hu ↦ ?_⟩, s, hs, hst, hc, fun u _ m _ hum ↦
-    (Filling.pair_mem_pairSep.mp hum).2.2⟩
+    (pair_mem_pairSep.mp hum).2.2⟩
   · obtain ⟨u, hu, m, hm, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hu, hm⟩
   · obtain ⟨m, hmw, h⟩ := hm u hu
-    refine ⟨m, Filling.pair_mem_pairSep.mpr ⟨hu, hmw, h⟩, fun n hn ↦ ?_⟩
-    obtain ⟨-, hnw, h'⟩ := Filling.pair_mem_pairSep.mp hn
+    refine ⟨m, pair_mem_pairSep.mpr ⟨hu, hmw, h⟩, fun n hn ↦ ?_⟩
+    obtain ⟨-, hnw, h'⟩ := pair_mem_pairSep.mp hn
     ext l
     constructor <;> intro hl
     · obtain ⟨c, hc, hj⟩ := exists_code hJ hu (isOrdinal_omega.isTransitive _ hnw hl)
@@ -293,7 +293,7 @@ theorem exists_isCopy_hechler : ∃ e ∈ V, Hechler.IsCopy V
     definable_terms) hP (prod_mem hF hf)
   have hm {x s φ : ZFSet.{u}} : ZFSet.pair x (ZFSet.pair s φ) ∈ e ↔
       x ∈ Q.P ∧ s ∈ FS.{u} ∧ φ ∈ funsIn V FS.{u} ZFSet.omega.{u} ∧ Reads J x s φ := by
-    refine Filling.pair_mem_pairSep.trans (and_congr_right fun _ ↦ ⟨?_, ?_⟩)
+    refine pair_mem_pairSep.trans (and_congr_right fun _ ↦ ⟨?_, ?_⟩)
     · rintro ⟨-, s', hs, φ', hφ, h, hx⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
       exact ⟨hs, hφ, hx⟩

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PPoint.LimitReflect
 public import TopologyByExample.Forcing.Proper.Basic
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PPoint.LimitMaster
 import TopologyByExample.Forcing.QSetIteration.Truth

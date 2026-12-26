@@ -81,7 +81,7 @@ def guide (p : ZFSet.{u}) (A : ZFSet.{u} := ZFSet.omega) :=
 /-- Membership in the guide. -/
 theorem pair_mem_guide : ZFSet.pair i n ∈ guide p A ↔
     n ∈ A ∧ ∃ ξ, ZFSet.pair i (ZFSet.pair n ξ) ∈ p := by
-  rw [guide, Filling.pair_mem_pairSep]
+  rw [guide, pair_mem_pairSep]
   exact ⟨And.right, fun h ↦ ⟨mem_dom.mpr ⟨_, h.2.choose_spec⟩, h⟩⟩
 
 private theorem tag_internal (hp : p ∈ V) (h : ZFSet.pair i (ZFSet.pair n ξ) ∈ p) : ξ ∈ V :=

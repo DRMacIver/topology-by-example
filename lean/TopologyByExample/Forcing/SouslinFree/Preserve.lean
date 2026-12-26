@@ -13,7 +13,7 @@ import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.Examples.MartinAxiom
 import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Finite support iterations keep catching sequences
@@ -231,7 +231,7 @@ theorem catches_succ (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good β)
       rel_of_le hβ hgood hK ((B.poset hi).le_trans hvu hup) hpd hvK⟩).elim
 
 /-- Extensions by the restrictions of a generic filter increase with the stage. -/
-private theorem extend_res_mono {α γ : ZFSet.{u}} (hα : B.Index α) (hγ : B.Index γ)
+theorem extend_res_mono {α γ : ZFSet.{u}} (hα : B.Index α) (hγ : B.Index γ)
     (hβ : B.Index β) (hγα : γ ⊆ α) (hs : β ⊆ γ) (hG : IsGeneric (B.poset hα) G)
     (hK : IsGeneric (B.poset hγ) (B.res G γ)) (hK' : IsGeneric (B.poset hβ) (B.res G β)) :
     (M.extend _ hK').carrier ⊆ (M.extend _ hK).carrier :=

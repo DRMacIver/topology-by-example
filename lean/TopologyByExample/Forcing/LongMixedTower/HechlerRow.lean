@@ -16,8 +16,8 @@ import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.LongMixedTower.CohenSplitting
 import TopologyByExample.Forcing.LongMixedTower.WideSplitting
-import all TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
+import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # Large tower families with `𝔰 = ℵ₁ < 𝔟, cov(ℳ)`

@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.IndependentSplitting.Centring
 public import TopologyByExample.Forcing.CoherentTree.Martin
 public import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.IndependentSplitting.Centring
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.RandomExtension.Borel
-import all TopologyByExample.Forcing.Examples.MartinAxiomConsequences
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 
 /-!
 # Martin's axiom for a ccc poset and cardinal characteristics
@@ -44,7 +44,7 @@ open TransitiveModel
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- The conditions of the Mathias poset of a tower are centred by their first coordinates. -/
-private theorem mathiasTowerPoset_isCentring {T : ZFSet.{u}} (hTM : T ∈ M)
+theorem mathiasTowerPoset_isCentring {T : ZFSet.{u}} (hTM : T ∈ M)
     (hT : ZFSet.IsFunc (aleph1In M) (powersetIn M ZFSet.omega) T) :
     IndependentSplitting.IsCentring M (mathiasTowerPoset M hTM hT).P (mathiasTowerPoset M hTM hT).le
       (finSubsetsIn M ZFSet.omega) (ZFSet.pairSep (fun s p ↦ ∃ F ∈ finSubsetsIn M (aleph1In M),

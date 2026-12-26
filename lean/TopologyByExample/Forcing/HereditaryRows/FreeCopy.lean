@@ -10,7 +10,7 @@ import TopologyByExample.Forcing.Examples.OCADefs
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.RandomSouslin.Unrelated
 import TopologyByExample.Forcing.HereditaryRows.FreeLimit
-import all TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.HechlerIteration.Poset
 
 /-!
 # Copies on `ω₁` of the poset of finite free sets
@@ -144,7 +144,7 @@ end Order
 variable {R e : ZFSet.{u}}
 
 /-- The conditions with indices in an unbounded set are given by two functions. -/
-private theorem exists_coordinates (h : IsCopy (freeParts N S) (promises N S) R (aleph1In N) e)
+theorem exists_coordinates (h : IsCopy (freeParts N S) (promises N S) R (aleph1In N) e)
     (hS : Thin N S) (he : e ∈ N) {A Z : ZFSet.{u}} (hA : A ∈ N) (hZ : Z ∈ N)
     (hZf : ZFSet.IsFunc A (aleph1In N) Z) :
     ∃ a ∈ N, ∃ b ∈ N, ZFSet.IsFunc A (freeParts N S) a ∧ ZFSet.IsFunc A (promises N S) b ∧

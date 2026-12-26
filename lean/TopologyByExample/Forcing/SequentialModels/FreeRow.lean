@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.HereditaryRows.Principle
 public import TopologyByExample.Forcing.JointProfiles.FiniteSupport
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 public import TopologyByExample.Forcing.TreeNormality.Extension
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.CoherentNormality.Colouring
 import TopologyByExample.Forcing.CoherentTree.Models
 import TopologyByExample.Forcing.HereditaryRows.Martin

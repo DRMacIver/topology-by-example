@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.Fusion
 public import TopologyByExample.Forcing.Sacks.Fusion
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Examples.PFADefs
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 import Mathlib.Data.Set.Finite.Range
@@ -35,12 +35,12 @@ open ProperIteration (prod_mem_submodel)
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N n t d p q z : ZFSet.{u}}
 
 /-- The set of all `(n, (q, p))` with `q ≤ₙ p` for Sacks trees. -/
-private noncomputable def sacksOrd (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
+@[expose] noncomputable def sacksOrd (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
   ZFSet.sep (fun z ↦ ∃ n, ∃ y, z = ZFSet.pair n y ∧ ∃ q, ∃ p, y = ZFSet.pair q p ∧
     SacksKeepOn ZFSet.omega (finSeqs ZFSet.omega) n q p)
     (ZFSet.prod ZFSet.omega (sacksPoset V).le)
 
-private theorem mem_sacksOrd : ZFSet.pair n (ZFSet.pair q p) ∈ sacksOrd V ↔
+theorem mem_sacksOrd : ZFSet.pair n (ZFSet.pair q p) ∈ sacksOrd V ↔
     n ∈ ZFSet.omega ∧ SacksLeAt V n q p := by
   rw [sacksOrd, ZFSet.mem_sep, ZFSet.pair_mem_prod, and_assoc]
   refine and_congr_right fun _ ↦ and_congr_right fun _ ↦ ⟨?_, fun h ↦ ⟨n, _, rfl, q, p, rfl, h⟩⟩
@@ -54,7 +54,7 @@ private theorem mem_subtree {x : ZFSet.{u}} : x ∈ sacksSubtree q t ↔ x ∈ q
 
 /-- The set of all `(t, (d, q))` such that `d` is the subtree of the nodes of `q` which are
 comparable with the node `t` of `q`. -/
-private noncomputable def sacksPiece (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
+@[expose] noncomputable def sacksPiece (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
   ZFSet.sep (fun z ↦ ∃ t ∈ rndBinSeqs.{u}, ∃ y ∈ ZFSet.prod (sacksPoset V).P (sacksPoset V).P,
     z = ZFSet.pair t y ∧ ∃ d ∈ (sacksPoset V).P, ∃ q ∈ (sacksPoset V).P, y = ZFSet.pair d q ∧
       t ∈ q ∧ (∀ x ∈ d, x ∈ q ∧ ((∀ a ∈ x, a ∈ t) ∨ ∀ a ∈ t, a ∈ x)) ∧
@@ -83,7 +83,7 @@ private theorem subtree_mem_sacksPiece (hq : IsSacksTree V q) (ht : t ∈ q) :
   · exact ZFSet.mem_sep.mpr ⟨hx, h.imp (fun h _ ↦ h _) fun h _ ↦ h _⟩
 
 /-- **Sacks forcing** has fusion with finitely many pieces. -/
-private theorem fusing_sacks :
+theorem fusing_sacks :
     Fusing V (sacksPoset V) (sacksOrd V) (sacksPiece V) rndBinSeqs where
   mem := by
     refine sep_mem_of_definable ?_ (prod_mem omega_mem (sacksPoset V).le_mem)

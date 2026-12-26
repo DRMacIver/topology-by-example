@@ -11,8 +11,8 @@ public import TopologyByExample.Forcing.CoveredNodes.Limit
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.OstaszewskiFull.Basic
 import TopologyByExample.Forcing.LindelofCones.Syntax
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
-import all TopologyByExample.Forcing.PnRows.CentredOrder
+import TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.PnRows.CentredOrder
 
 /-!
 # Listed iterations with all σ-centred orders
@@ -52,14 +52,14 @@ structure IsTask (O : ZFSet.{u}) (Θ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) →
   other : ¬ IsCentredOrder N O S → Θ N (Avoid.env R S O c)
 
 /-- The first-order form of `IsCccOrder`. -/
-private def CccForm (T : Set ZFSet.{u}) (O R w : ZFSet.{u}) : Prop :=
+@[expose] def CccForm (T : Set ZFSet.{u}) (O R w : ZFSet.{u}) : Prop :=
   ((∀ z ∈ R, ∃ a ∈ O, ∃ b ∈ O, z = ZFSet.pair a b) ∧ (∀ x ∈ O, ZFSet.pair x x ∈ R) ∧
     (∃ z ∈ O, (∀ y ∈ z, y ∉ z) ∧ ∀ x ∈ O, ZFSet.pair x z ∈ R) ∧
       ∀ x ∈ O, ∀ y ∈ O, ∀ z ∈ O, ZFSet.pair x y ∈ R → ZFSet.pair y z ∈ R → ZFSet.pair x z ∈ R) ∧
     ∀ A ∈ T, A ⊆ O → (∀ x ∈ A, ∀ y ∈ A, x ≠ y → ¬ ∃ z ∈ O, ZFSet.pair z x ∈ R ∧
       ZFSet.pair z y ∈ R) → HasInjectionIn T A w
 
-private theorem cccForm_def (o r w : ℕ) : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦
+theorem cccForm_def (o r w : ℕ) : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦
     CccForm T (ρ o) (ρ r) (ρ w) :=
   ((PureDelta0.ball r (.bex (o + 1) (.bex (o + 2) (.isPair 1 0 2)))).and
     ((PureDelta0.ball o (.pair_mem 0 0 (r + 1))).and
@@ -72,7 +72,7 @@ private theorem cccForm_def (o r w : ℕ) : PureFormula fun T (ρ : ℕ → ZFSe
         ((PureDelta0.pair_mem 0 2 (r + 4)).and (.pair_mem 0 1 (r + 4)))).not))).toPureFormula.imp
           (.hasInjectionIn 0 (w + 1)))))
 
-private theorem cccForm_iff {T : Set ZFSet.{u}} [TransitiveModel T] {R : ZFSet.{u}} :
+theorem cccForm_iff {T : Set ZFSet.{u}} [TransitiveModel T] {R : ZFSet.{u}} :
     CccForm T (aleph1In M.carrier) R ZFSet.omega ↔
       R ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) ∧
         Book.IsCccOrder T (aleph1In M.carrier) R := by

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Oracle
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Activated
-import all TopologyByExample.Forcing.ProperModels.LimitStages
+import TopologyByExample.Forcing.ProperModels.LimitStages
 
 /-!
 # Numberings of the bounded-support conditions
@@ -37,7 +37,6 @@ variable {α β γ δ Ω μ a b d e t u x y z l g D S R : ZFSet.{u}}
   {I : CSIterSpec M (aleph2In M.carrier)} {W : Set ZFSet.{u}} [TransitiveModel W]
 
 namespace Guessing
-
 
 open StageChoice
 

@@ -9,10 +9,9 @@ public import TopologyByExample.Forcing.PartitionTight.Cover
 import TopologyByExample.Forcing.PartitionTight.System
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import all TopologyByExample.Forcing.PartitionTight.Ground
-import all TopologyByExample.Forcing.PartitionTight.Stage
-import all TopologyByExample.Forcing.PartitionTight.System
-import all TopologyByExample.Forcing.BoundedQSet.Ground
+import TopologyByExample.Forcing.PartitionTight.Ground
+import TopologyByExample.Forcing.PartitionTight.Stage
+import TopologyByExample.Forcing.BoundedQSet.Ground
 import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
@@ -331,7 +330,7 @@ private theorem exists_stages (hL : IsExhaustion V L D h) :
     fun α hα ↦ hrow₀ hα, fun α hα ↦ ⟨hγ α hα, hαγ α hα, hγL α hα⟩, fun α hα i s ↦ ?_⟩
   · obtain ⟨b, hb, s, hs, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hb, hs⟩
-  · refine pair_mem_pairSep.trans ⟨?_, fun h ↦ ?_⟩
+  · refine pair_mem_pairSep_prod.trans ⟨?_, fun h ↦ ?_⟩
     · rintro ⟨-, β, hβ, i', -, he, u, -, hu, n, hn, hnu, h0, h3, h4⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn

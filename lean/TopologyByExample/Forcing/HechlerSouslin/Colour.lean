@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.HechlerSouslin.Traces
 import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import all TopologyByExample.Forcing.CoherentTree.Poset
 
 /-!
 # The specialising poset has countable traces
@@ -195,10 +194,10 @@ private theorem exists_types (hX : X ∈ K) (hD : D ∈ K) (hXi : HasInjectionIn
     rwa [apply_eq_of_mem hin h, apply_eq_of_mem hin h']
 
 /-- No member of `k` is comparable with `b` and has its colour. -/
-private def Free (O k b : ZFSet.{u}) : Prop :=
+@[expose] def Free (O k b : ZFSet.{u}) : Prop :=
   ∀ a ∈ k, ZFSet.pair a b ∉ O ∧ ZFSet.pair b a ∉ O
 
-private theorem compat_iff {hX : X ∈ K} {hD : D ∈ K} {p q : ZFSet.{u}}
+theorem compat_iff {hX : X ∈ K} {hD : D ∈ K} {p q : ZFSet.{u}}
     (hp : p ∈ colourConditions K X D) (hq : q ∈ colourConditions K X D) :
     (colourPoset K X D hX hD).Compat p q ↔ ∀ b ∈ q, Free (colourOrder X D) p b := by
   constructor
@@ -219,7 +218,7 @@ private theorem compat_iff {hX : X ∈ K} {hD : D ∈ K} {p q : ZFSet.{u}}
     exact ⟨p ∪ q, hu, colourPoset_le_iff.mpr ⟨hu, hp, fun _ h ↦ ZFSet.mem_union.mpr (.inl h)⟩,
       colourPoset_le_iff.mpr ⟨hu, hq, fun _ h ↦ ZFSet.mem_union.mpr (.inr h)⟩⟩
 
-private theorem mem_colourOrder_pair {x y n m : ZFSet.{u}} (hx : x ∈ X) (hy : y ∈ X)
+theorem mem_colourOrder_pair {x y n m : ZFSet.{u}} (hx : x ∈ X) (hy : y ∈ X)
     (hn : n ∈ ZFSet.omega) : ZFSet.pair (ZFSet.pair x n) (ZFSet.pair y m) ∈ colourOrder X D ↔
       n = m ∧ ZFSet.pair x y ∈ D := by
   refine mem_colourOrder.trans ⟨fun ⟨a, _, b, _, k, _, h, h', h''⟩ ↦ ?_, fun ⟨h, h'⟩ ↦
@@ -288,7 +287,7 @@ theorem hasCountableTraces_colourPoset {hX : X ∈ K} {hD : D ∈ K}
         fun k _ ↦ he ▸ Iff.rfl⟩
     | succ n ih =>
       intro p hp hpX f hf hfb
-      obtain ⟨a, ha, h1, h2, h3⟩ := b3_isBijection_sdiff_singleton hp hf hfb
+      obtain ⟨a, ha, h1, h2, h3⟩ := isBijection_sdiff_singleton hp hf hfb
       obtain ⟨t, ht, hRt⟩ := ih _ h1 (fun z hz ↦ hpX (ZFSet.mem_sdiff.mp hz).1) _ h2 h3
       obtain ⟨x, hx, m, hmω, rfl⟩ := ZFSet.mem_prod.mp (hpX ha)
       obtain ⟨y, hy, hxy⟩ := hYt x hx

@@ -7,7 +7,9 @@ module
 
 public import TopologyByExample.Forcing.FilterLaver.Poset
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.HechlerQSet.Separate
+import TopologyByExample.Forcing.HechlerQSet.Separate
+import TopologyByExample.Forcing.MixedIteration.Basic
+import TopologyByExample.Forcing.Universe.QSet
 
 /-!
 # Filter-Laver forcing fills its family

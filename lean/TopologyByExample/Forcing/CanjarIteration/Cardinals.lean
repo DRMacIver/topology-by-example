@@ -9,8 +9,7 @@ public import TopologyByExample.Forcing.CanjarIteration.Ground
 public import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.Sacks.Tree
-import all TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Cardinal characteristics after the iteration
@@ -37,14 +36,14 @@ section Filter
 variable {O Q B R H : ZFSet.{u}} {N K : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel K]
 
 /-- A filter of the extension that meets the dense sets of the model. -/
-private structure Generic (N K : Set ZFSet.{u}) (O R H : ZFSet.{u}) : Prop where
+structure Generic (N K : Set ZFSet.{u}) (O R H : ZFSet.{u}) : Prop where
   mem : H ∈ K
   sub : H ⊆ O
   dir : ∀ ξ ∈ H, ∀ η ∈ H, ∃ ζ ∈ H, ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ η ∈ R
   gen : ∀ D ∈ N, (∀ ξ ∈ O, ∃ η ∈ D, η ∈ O ∧ ZFSet.pair η ξ ∈ R) → ∃ ξ ∈ H, ξ ∈ D
 
 /-- The generic set of a stage is not split by a set of the model. -/
-private theorem exists_unsplit (h : Stage N O ZFSet.omega Q B R) (hO : O ∈ N) (hR : R ∈ N)
+theorem exists_unsplit (h : Stage N O ZFSet.omega Q B R) (hO : O ∈ N) (hR : R ∈ N)
     (hNK : N ⊆ K) (hH : Generic N K O R H) :
     ∃ x ∈ powersetIn K ZFSet.omega, IsInfiniteSubOmega x ∧ ∀ A ∈ N, A ⊆ ZFSet.omega →
       IsInfiniteSubOmega (x ∩ A) → IsInfiniteSubOmega (x \ A) → False := by
@@ -237,7 +236,7 @@ theorem not_splitting_and_not_meagreCovering {B : ZFSet.{u}}
       ∃ x ∈ cantorRealsIn (M.extend _ hG).carrier, ∀ T ∈ (M.extend _ hK).carrier,
         IsNowhereDenseTree T → ¬ InTreeBody x T := by
     obtain ⟨hgood, -⟩ := stageGood M hb hbf hβ (hbook β hβ)
-    obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ := b3_fsIter_stage_generic_filter M hb hbf hβ hgood hG
+    obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ := fsIter_stage_generic_filter M hb hbf hβ hgood hG
     have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
     have hR := fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hsub (apply_mem_codomain hbf hβ)
       (genericSet_mem_genericExtension _ hK.toIsFilter)

@@ -11,7 +11,6 @@ public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyConstructio
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.CoherentTree.Models
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.RandomExtension.Partition
 import TopologyByExample.Forcing.SouslinExtension.Models
@@ -19,9 +18,8 @@ import TopologyByExample.Forcing.SouslinExtension.Sequences
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import all TopologyByExample.Forcing.MillerModels.Models
-import all TopologyByExample.Forcing.RandomExtension.Model
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.RandomExtension.Model
+import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # Models with a large tower family
@@ -98,7 +96,7 @@ theorem KeepsCardinals.largeTowerFamilyIn {M N : CTM.{u}} (h : KeepsCardinals M 
   exact not_hasSurjectionIn_powersetIn hκ (hasSurjectionIn_of_hasInjectionIn hPκ hκ
     ((mem_powersetIn hκ).mpr ⟨hκ, fun _ h ↦ h⟩) (hasInjectionIn_trans hPκ hB hκ hi hi'))
 
-private theorem towerNumberEqContinuumIn_of_martin {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem towerNumberEqContinuumIn_of_martin {M : Set ZFSet.{u}} [TransitiveModel M]
     (h : MartinAxiomSigmaCentredIn M) : TowerNumberEqContinuumIn M :=
   pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn
     (martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn h)
@@ -200,7 +198,7 @@ theorem realised_random_martin_towerFamily :
 
 /-- Adding `ℵ₂` Cohen reals to a model of `2^ℵ₁ = 𝔠 = ℵ₂` keeps these equations. The proof follows
 `randomAleph2_power_iff`. -/
-private theorem cohenAleph2_cardinals (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier)
+theorem cohenAleph2_cardinals (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier)
     (hp : PowerAleph1EqContinuumIn M.carrier) {G : Set ZFSet.{u}}
     (hG : IsGeneric (cohenAleph2 M) G) : ContinuumEqAleph2In (M.extend _ hG).carrier ∧
       PowerAleph1EqContinuumIn (M.extend _ hG).carrier := by
@@ -226,7 +224,7 @@ private theorem cohenAleph2_cardinals (M : CTM.{u}) (hc : ContinuumEqAleph2In M.
   obtain ⟨e, he, hei⟩ := hasInjectionIn_trans hF (funsIn_mem h1 h2) h2
     (hasInjectionIn_funsIn_of_codomain h1 hA h2
       (antichains_card_le _ hccc (cohenAleph2_card_le M) hc.2))
-    (hasInjectionIn_aleph1_aleph2 (hc.power_iff.mpr hp))
+    (hasInjectionIn_funsIn_aleph1_aleph2_of_pow1To2 (hc.power_iff.mpr hp))
   have hle' : HasInjectionIn N (powersetIn N (aleph1In N)) (aleph2In N) := by
     rw [h1e, h2e]
     exact hasInjectionIn_trans (powersetIn_mem (hs h1)) (hs hF) (hs h2)

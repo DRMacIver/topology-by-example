@@ -365,15 +365,7 @@ private def BoundedStep (M : CTM.{u}) {β : ZFSet.{u}}
     (R : ZFSet.{u} → ZFSet.{u} → Prop) (n u h q h' : ZFSet.{u}) : Prop :=
   Step M hβ R n u h q h' ∧ dom h = n ∧ dom h' = insert n n
 
-private theorem pureDelta0_dom_eq (a b : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} => dom (ρ a) = ρ b) :=
-  ((PureDelta0.ball_dom a (PureDelta0.mem 0 (b + 1))).and
-    (PureDelta0.ball b (PureDelta0.mem_dom 0 (a + 1)))).of_iff fun ρ => by
-    simp only [envCons_zero, envCons_succ]
-    exact ⟨fun ⟨h1, h2⟩ => ZFSet.ext fun x => ⟨h1 x, h2 x⟩,
-      fun h => ⟨fun x hx => h ▸ hx, fun x hx => h.symm ▸ hx⟩⟩
-
-private theorem pureDelta0_dom_eq_succ (a b : ℕ) :
+theorem pureDelta0_dom_eq_succ (a b : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} => dom (ρ a) = insert (ρ b) (ρ b)) :=
   ((PureDelta0.ball_dom a ((PureDelta0.eq 0 (b + 1)).or (PureDelta0.mem 0 (b + 1)))).and
     ((PureDelta0.mem_dom b a).and (PureDelta0.ball b (PureDelta0.mem_dom 0 (a + 1))))).of_iff
@@ -397,7 +389,7 @@ private theorem boundedStep_def (M : CTM.{u}) {β : ZFSet.{u}}
     ((pureDelta0_dom_eq 2 0).toDefinablePred.and (pureDelta0_dom_eq_succ 4 0).toDefinablePred)
 
 /-- Cardinality bound on `Marked h (zfNat n) u` when `dom h = zfNat n`. -/
-private theorem card_marked_le {N : Set ZFSet.{u}} [TransitiveModel N] {β u h : ZFSet.{u}}
+theorem card_marked_le {N : Set ZFSet.{u}} [TransitiveModel N] {β u h : ZFSet.{u}}
     (hs : dom u ⊆ β) (hh : h ∈ finSeqs (rows N β)) {n : ℕ} (hdh : dom h = zfNat.{u} n) :
     (finite_marked hs hh n).toFinset.card ≤ n * n := by
   obtain ⟨m, hm, hf⟩ := mem_finSeqs.mp hh
@@ -426,7 +418,7 @@ private theorem card_marked_le {N : Set ZFSet.{u}} [TransitiveModel N] {β u h :
     _ ≤ Fintype.card (Fin n × Fin n) := Fintype.card_le_of_injective e hi
     _ = n * n := by simp
 
-private theorem dom_consFinSeq_zfNat {A f h : ZFSet.{u}} {i : ℕ}
+theorem dom_consFinSeq_zfNat {A f h : ZFSet.{u}} {i : ℕ}
     (hh : h ∈ finSeqs A) (hdh : dom h = zfNat.{u} i) :
     dom (consFinSeq f h) = insert (zfNat.{u} i) (zfNat.{u} i) := by
   obtain ⟨m, _, hx⟩ := mem_finSeqs.mp hh

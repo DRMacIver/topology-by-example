@@ -12,10 +12,10 @@ import TopologyByExample.Forcing.CreatureTower.Described
 import TopologyByExample.Forcing.FSRandom.TreeSpec
 import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.TrivialGluing.RandomTrees
+import TopologyByExample.Forcing.Examples.RandomModel
 import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.RandomExtension.PartitionReading
+import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Random forcing as an iterand
@@ -45,8 +45,8 @@ namespace TopologyByExample.TrivialGluing
 
 open Forcing Forcing.TransitiveModel Forcing.FilterMiller Forcing.ProperIteration
 open Forcing.TrivialInPowerRows Forcing.BoundedQSet
-open TopologyByExample.Forcing.Hechler (code)
 open TopologyByExample.Forcing.RandomPartition (restrict_mem)
+open TopologyByExample.Forcing (pair_pair_mem)
 
 /-! ### The formula -/
 
@@ -63,7 +63,7 @@ private def OrderOn (_ : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
 private theorem pure_orderOn : PureFormula (OrderOn.{u}) := by
   unfold OrderOn TreeOn
   repeat' first
-    | with_reducible exact (code _ _ _ _).toPureFormula
+    | with_reducible exact (pair_pair_mem _ _ _ _).toPureFormula
     | with_reducible refine CanjarIteration.pure_bex _ ?_
     | with_reducible refine CanjarIteration.pure_ball _ ?_
     | with_reducible refine PureFormula.and ?_ ?_
@@ -237,6 +237,9 @@ noncomputable def randomDescribed : Described M where
       treeOn_iff M N rfl rfl rfl rfl rfl rfl (T := assign _ _ _ _ _ 1) hτ]
     exact Iff.rfl
 
+theorem randomDescribed_X : (randomDescribed M).X = rndBinSeqs := by
+  rfl
+
 end Parameters
 
 /-! ### The iteration -/
@@ -244,7 +247,7 @@ end Parameters
 variable (M : CTM.{u})
 
 /-- **The iteration of random forcing for one real.** -/
-noncomputable def randomSpec : CSIterSpec M (aleph2In M.carrier) :=
+@[expose] noncomputable def randomSpec : CSIterSpec M (aleph2In M.carrier) :=
   letI := M.model
   (randomDescribed M.carrier).spec (b := ∅) (empty_mem _)
 

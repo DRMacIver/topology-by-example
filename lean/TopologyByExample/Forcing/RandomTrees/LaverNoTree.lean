@@ -16,7 +16,7 @@ import TopologyByExample.Forcing.ProperIteration.Continuum
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.RandomTrees.Supplies
-import all TopologyByExample.Forcing.ProperModels.LimitStages
+import TopologyByExample.Forcing.ProperModels.LimitStages
 
 /-!
 # Laver forcing with the principle for directed ideals

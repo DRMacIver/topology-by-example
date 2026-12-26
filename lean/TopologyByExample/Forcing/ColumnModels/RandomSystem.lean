@@ -7,10 +7,9 @@ module
 
 public import TopologyByExample.Forcing.ColumnModels.RandomLarge
 public import TopologyByExample.Forcing.ColumnModels.RandomReadingsInternal
-import all TopologyByExample.Forcing.ColumnModels.RandomLarge
-import all TopologyByExample.Forcing.ColumnModels.RandomValues
-import all TopologyByExample.Forcing.SplittingCompacta.RandomPart
-import all TopologyByExample.Forcing.Universe.Partition
+import TopologyByExample.Forcing.ColumnModels.RandomValues
+import TopologyByExample.Forcing.SplittingCompacta.RandomPart
+import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -241,15 +240,6 @@ private theorem ae_good (M : CTM.{u}) (κ : ZFSet.{u}) : ∀ᵐ x ∂coinMeasure
   exact ⟨fun W hW ↦ h1 W hW hW, h2⟩
 
 /-! ### The system -/
-
-private theorem pair_mem_pairSep {P : ZFSet.{u} → ZFSet.{u} → Prop} {a b x y : ZFSet.{u}} :
-    ZFSet.pair a b ∈ ZFSet.pairSep P x y ↔ a ∈ x ∧ b ∈ y ∧ P a b := by
-  rw [ZFSet.mem_pairSep]
-  constructor
-  · rintro ⟨a', ha, b', hb, h, h'⟩
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
-    exact ⟨ha, hb, h'⟩
-  · exact fun ⟨ha, hb, h⟩ ↦ ⟨a, ha, b, hb, rfl, h⟩
 
 section System
 

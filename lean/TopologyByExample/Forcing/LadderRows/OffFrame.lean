@@ -11,8 +11,7 @@ import TopologyByExample.Forcing.TreePoset.Iso
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Examples.PFADefs
-import all TopologyByExample.Forcing.Examples.PFADefs
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Frames with height in a stationary set

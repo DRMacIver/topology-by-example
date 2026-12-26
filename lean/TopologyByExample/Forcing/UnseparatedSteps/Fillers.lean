@@ -17,7 +17,7 @@ import TopologyByExample.Forcing.JointProfiles.SouslinFree
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
 import TopologyByExample.Forcing.PartitionTight.TotallyProper
-import all TopologyByExample.Forcing.PartitionQSet.Codes
+import TopologyByExample.Forcing.PartitionQSet.Codes
 
 /-!
 # Free sequences beside the posets which add `Q`-sets
@@ -71,7 +71,7 @@ theorem exists_isClearBook (hGCH : GCHIn M.carrier) : ∃ b ∈ M.carrier, IsCle
   let b' := ZFSet.pairSep R (aleph2In M.carrier) (PartitionForcing.Small M.carrier)
   have hb' : b' ∈ M.carrier := pairSep_mem (by unfold R; zfdef) h2 PartitionForcing.small_mem
   have hm {β z : ZFSet.{u}} : ZFSet.pair β z ∈ b' ↔ β ∈ aleph2In M.carrier ∧
-      z ∈ PartitionForcing.Small M.carrier ∧ R β z := Filling.pair_mem_pairSep
+      z ∈ PartitionForcing.Small M.carrier ∧ R β z := pair_mem_pairSep
   refine ⟨b', hb', ⟨⟨fun z hz ↦ ?_, fun β hβ ↦ ?_⟩, fun x hx α hα ↦ ?_⟩, fun β hβ h ↦
     hm.mpr ⟨hβ, small_empty, .inl ⟨h, rfl⟩⟩⟩
   · obtain ⟨β, hβ, x, hx, rfl, -⟩ := ZFSet.mem_pairSep.mp hz

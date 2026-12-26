@@ -13,7 +13,7 @@ import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.Layer018
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.FarRelationRows.SmallCopy
-import all TopologyByExample.Forcing.FreePoints.LimitStages
+import TopologyByExample.Forcing.FreePoints.LimitStages
 
 /-!
 # Existence of freeing iterands

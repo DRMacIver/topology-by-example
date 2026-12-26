@@ -12,7 +12,8 @@ public import TopologyByExample.Forcing.PnRows.QSet
 import TopologyByExample.Forcing.HechlerQSet.Preserve
 import TopologyByExample.Forcing.TowerQSet.Splitting
 import TopologyByExample.Forcing.PnRows.KindBook
-import all TopologyByExample.Forcing.HechlerSouslin.Model
+import TopologyByExample.Forcing.HechlerSouslin.Model
+import TopologyByExample.Forcing.HechlerIteration.Reals
 
 /-!
 # The cardinal invariants after an iteration with four kinds of iterands

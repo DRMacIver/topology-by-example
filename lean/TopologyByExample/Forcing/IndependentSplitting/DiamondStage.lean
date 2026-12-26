@@ -11,8 +11,8 @@ import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!

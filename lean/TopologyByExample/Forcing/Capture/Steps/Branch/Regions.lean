@@ -57,7 +57,7 @@ def above (Ω π α B : ZFSet.{u}) :=
 
 /-- Membership in a generated region. -/
 theorem mem_above : ZFSet.pair β l ∈ above Ω π α B ↔
-    β ∈ Ω ∧ l ∈ ZFSet.omega ∧ α ⊆ β ∧ down π β α l ∈ B := Filling.pair_mem_pairSep
+    β ∈ Ω ∧ l ∈ ZFSet.omega ∧ α ⊆ β ∧ down π β α l ∈ B := pair_mem_pairSep
 
 /-- The generated region is internal. -/
 theorem above_mem (ho : Ω ∈ V) (hp : π ∈ V) (ha : α ∈ V) (hb : B ∈ V) :

@@ -12,8 +12,8 @@ import TopologyByExample.Forcing.PPoint.LimitPairs
 import TopologyByExample.Forcing.Iteration.Splice
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-import all TopologyByExample.Forcing.Iteration.CountableSupport
-import all TopologyByExample.Forcing.PartitionForcing.Approx
+import TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.PartitionForcing.Approx
 
 /-!
 # Localization for a class of widths at limits of iterations

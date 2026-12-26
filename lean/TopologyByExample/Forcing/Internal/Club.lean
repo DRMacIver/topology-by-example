@@ -118,7 +118,7 @@ theorem IsStationaryIn.above (hS : IsStationaryIn M S)
   obtain ⟨h3, h4⟩ := ZFSet.mem_inter.mp hx
   exact ZFSet.mem_sep.mpr ⟨h3, (ZFSet.mem_sep.mp h4).2⟩
 
-private theorem definable_club : Definable1 M (IsClubIn M) := by
+theorem definable_club : Definable1 M (IsClubIn M) := by
   have h0 := empty_mem M
   unfold IsClubIn
   tvdef

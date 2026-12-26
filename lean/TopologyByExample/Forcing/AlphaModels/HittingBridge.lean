@@ -8,10 +8,10 @@ module
 public import TopologyByExample.Forcing.LaverHitting.Tests
 public import TopologyByExample.Forcing.AlphaModels.HittingIn
 public import TopologyByExample.Forcing.AlphaModels.HittingSubfamilies
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import all TopologyByExample.Forcing.Bridge.SmallHittingBridge
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Bridge.SmallHittingBridge
 
 /-!
 # A sentence for small hitting subfamilies
@@ -36,7 +36,7 @@ private theorem hittingIn_iff {G : Set (Set ℕ)} :
     HittingIn V (P.subsetCode G) ↔ Hitting G := by
   have tr (A B : Set ℕ) : (∀ m ∈ ZFSet.omega, ∃ i ∈ ZFSet.omega,
       m ∈ i ∧ i ∈ P.enc A ∧ i ∈ P.enc B) ↔ (A ∩ B).Infinite := by
-    rw [unbounded_iff]
+    rw [unbounded_omega_iff]
     have he : {i | nat.enc i ∈ P.enc A ∧ nat.enc i ∈ P.enc B} = A ∩ B := by
       ext i
       exact and_congr nat.enc_mem nat.enc_mem
@@ -90,7 +90,7 @@ private def Subfamilies : Body.{0} := fun M w κ _ _ _ _ ↦
 private theorem subfamilies_def : Expressible Subfamilies :=
   PureFormula.all ((ball 0 (infinite_def 7 0)).toPureFormula.imp
     ((hitting_def 6 0).imp (PureFormula.ex ((subset 0 1).toPureFormula.and
-      ((hasInjection_def 0 6).and (hits_def 7 0))))))
+      ((PureFormula.hasInjectionIn 0 6).and (hits_def 7 0))))))
 
 end HittingSyntax
 

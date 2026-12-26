@@ -71,10 +71,10 @@ private theorem array (ht : t ∈ T) (hst : s ⊆ t) :
       ZFSet.pair k (ZFSet.pair j x) ∈ J ↔ R k j x := by
     constructor
     · intro h
-      obtain ⟨-, -, j', -, x', -, he, h'⟩ := Filling.pair_mem_pairSep.mp h
+      obtain ⟨-, -, j', -, x', -, he, h'⟩ := pair_mem_pairSep.mp h
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       exact h'
-    · exact fun h ↦ Filling.pair_mem_pairSep.mpr
+    · exact fun h ↦ pair_mem_pairSep.mpr
         ⟨hk, ZFSet.pair_mem_prod.mpr ⟨hj, hx⟩, j, hj, x, hx, rfl, h⟩
   refine ⟨J, hj, ?_, fun k hk htk j hj x hx ↦ (pair _ hk _ hj _ hx).trans ?_⟩
   · intro k hk j hj

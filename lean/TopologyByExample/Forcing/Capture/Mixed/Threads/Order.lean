@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.Capture.Iteration.Cuts.Extension
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.DenseMap
 
@@ -87,16 +86,16 @@ def saturated (P : ForcingPoset V) : ForcingPoset V where
   one_mem := P.one_mem
   one_mem_P := P.one_mem_P
   le_subset := Filling.pairSep_subset
-  le_refl := fun _ hp ↦ Filling.pair_mem_pairSep.mpr ⟨hp, hp, below (.refl hp)⟩
-  le_trans := fun _ _ _ hl hk ↦ Filling.pair_mem_pairSep.mpr ⟨(Filling.pair_mem_pairSep.mp hl).1,
-    (Filling.pair_mem_pairSep.mp hk).2.1,
-    ((Filling.pair_mem_pairSep.mp hl).2.2.trans (Filling.pair_mem_pairSep.mp hk).2.2)⟩
-  le_one := fun _ hp ↦ Filling.pair_mem_pairSep.mpr ⟨hp, P.one_mem_P, below (P.le_one _ hp)⟩
+  le_refl := fun _ hp ↦ pair_mem_pairSep.mpr ⟨hp, hp, below (.refl hp)⟩
+  le_trans := fun _ _ _ hl hk ↦ pair_mem_pairSep.mpr ⟨(pair_mem_pairSep.mp hl).1,
+    (pair_mem_pairSep.mp hk).2.1,
+    ((pair_mem_pairSep.mp hl).2.2.trans (pair_mem_pairSep.mp hk).2.2)⟩
+  le_one := fun _ hp ↦ pair_mem_pairSep.mpr ⟨hp, P.one_mem_P, below (P.le_one _ hp)⟩
 
 /-- Read the saturated order. -/
 theorem sat_le : (saturated P).Le p q ↔ Below P p q :=
-  ⟨fun h ↦ (Filling.pair_mem_pairSep.mp h).2.2,
-    fun h ↦ Filling.pair_mem_pairSep.mpr ⟨h.1, h.2.1, h⟩⟩
+  ⟨fun h ↦ (pair_mem_pairSep.mp h).2.2,
+    fun h ↦ pair_mem_pairSep.mpr ⟨h.1, h.2.1, h⟩⟩
 
 /-- Compatibility is unchanged. -/
 theorem sat_compat : (saturated P).Compat p q ↔ P.Compat p q := by

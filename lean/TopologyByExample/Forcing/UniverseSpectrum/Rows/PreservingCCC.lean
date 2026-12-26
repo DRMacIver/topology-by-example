@@ -8,13 +8,13 @@ module
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Preserving
 import TopologyByExample.Forcing.CanjarIteration.Cardinals
 import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.FSRandom.Model
 import TopologyByExample.Forcing.HechlerIteration.Reals
-import all TopologyByExample.Forcing.RandomExtension.Borel
+import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.SouslinExtension.Models
-import all TopologyByExample.Forcing.Universe.AllLargePower
+import TopologyByExample.Forcing.Universe.AllLargePower
 import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
@@ -56,7 +56,7 @@ theorem Preserving.of_ccc {x : Pattern} (hcover : x.covering)
       aleph1In_mem hn, ?_⟩, hT, hx⟩
   rw [ccc_aleph2In_eq M P hccc hG]
   exact b3_ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
-    (b3_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hP hG
+    (b2_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hP hG
 
 /-- Adding `ℵ₂` Cohen reals. -/
 theorem preserving_cohen : (splitBD true true false).Preserving.{u} := by

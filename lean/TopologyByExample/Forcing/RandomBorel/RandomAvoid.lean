@@ -11,8 +11,8 @@ import TopologyByExample.Forcing.FiniteNorm.Decide
 import TopologyByExample.Forcing.Precaliber.Diagonal
 import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.Layer026
-import all TopologyByExample.Forcing.RandomBorel.HitThin
-import all TopologyByExample.Forcing.RandomBorel.RandomOpen
+import TopologyByExample.Forcing.RandomBorel.HitThin
+import TopologyByExample.Forcing.RandomBorel.RandomOpen
 
 /-!
 # Coordinates at which guesses are unlikely

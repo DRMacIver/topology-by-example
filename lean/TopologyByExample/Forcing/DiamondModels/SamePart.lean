@@ -25,7 +25,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -80,7 +80,7 @@ section Decide
 variable {Q : ForcingPoset M.carrier} {X U t τ : ZFSet.{u}}
 
 /-- The filter meets in `N` each dense set which belongs to `N`. -/
-@[expose] def MeetsIn (Q : ForcingPoset M.carrier) (N : ZFSet.{u}) (A : Set ZFSet.{u}) : Prop :=
+def MeetsIn (Q : ForcingPoset M.carrier) (N : ZFSet.{u}) (A : Set ZFSet.{u}) : Prop :=
   ∀ D ∈ N, D ⊆ Q.P → Q.IsDense D → ∃ p ∈ A, p ∈ N ∧ p ∈ D
 
 theorem meetsIn_of_isNGenericIn (hm : Model M.carrier θ N) (hA : IsGeneric Q A) {q : ZFSet.{u}}
@@ -180,7 +180,7 @@ section Same
 variable {B X U : ZFSet.{u}}
 
 /-- The iterands consist of subsets of `B`. -/
-@[expose] def SubsetsOf (S : CSIterSpec M κ) (B : ZFSet.{u}) : Prop :=
+def SubsetsOf (S : CSIterSpec M κ) (B : ZFSet.{u}) : Prop :=
   ∀ γ (hγ : γ ∈ κ) K (hK : IsGeneric (stage S hγ) K),
     ∀ T ∈ ((csIterStageQ M S hγ).eval hK).P, T ⊆ B
 

@@ -85,7 +85,7 @@ theorem ord_mem (A : ArithModel V θ N) (hl : Q.le ∈ N) (hL : L ∈ N) (n : �
 /-- Nodes above `w₀` whose labels are parts of the labels of another node. -/
 def below (w₀ : Node) : ZFSet.{u} := nodeRel fun v u ↦ w₀ <+: v ∧ Under w₀.length v u
 
-private theorem ar_below {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) (w₀ : Node) :
+theorem ar_below {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) (w₀ : Node) :
     Ar 𝒩 fun p : Node × Node ↦ w₀ <+: p.1 ∧ Under w₀.length p.1 p.2 := by
   refine .and h𝒩 (by arith h𝒩) (Ar.of_iff (R := fun p : Node × Node ↦ p.1.length = p.2.length ∧
     ∀ j x y, w₀.length ≤ j → p.1[j]? = some x → p.2[j]? = some y → Part x y) ?_ fun _ ↦ Iff.rfl)

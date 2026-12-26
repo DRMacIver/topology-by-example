@@ -13,9 +13,11 @@ import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.UnseparatedSteps.Fillers
 import TopologyByExample.Forcing.HitSystems.SmallTree
 import TopologyByExample.Forcing.FreePoints.MeasuredRow
-import all TopologyByExample.Forcing.JointProfiles.CreatureQSets
-import all TopologyByExample.Forcing.LaverAlternation.Iteration
-import all TopologyByExample.Forcing.UnseparatedSteps.FillerRows
+import TopologyByExample.Forcing.JointProfiles.CreatureQSets
+import TopologyByExample.Forcing.LaverAlternation.Iteration
+import TopologyByExample.Forcing.UnseparatedSteps.FillerRows
+import TopologyByExample.Forcing.MeasuredModel.Final
+import TopologyByExample.Forcing.ProperModels.TreeReals
 
 /-!
 # Free sequences with an uncountable `Q`-set, Borel's conjecture and `𝔰 = ℵ₁ < 𝔟`

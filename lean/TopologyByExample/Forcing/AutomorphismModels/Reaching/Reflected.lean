@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.AutomorphismModels.ReflectionFormulas
 public import TopologyByExample.Forcing.TrivialInPowerRows.Reflect
 import TopologyByExample.Forcing.SouslinFree.Countable.Family
 import TopologyByExample.Forcing.Unpredictable.Relation
-import all TopologyByExample.Forcing.AutomorphismModels.LocallyInduced
+import TopologyByExample.Forcing.AutomorphismModels.LocallyInduced
 
 /-!
 # Stages to which an automorphism reflects with its local traces
@@ -43,6 +43,7 @@ open OpenProblems.Solutions.OcaTrivial Forcing Forcing.TransitiveModel Forcing.F
 open Forcing.Unpredictable Forcing.TrivialInPowerRows Forcing.PPointLimit Forcing.MillerReflect
 open TrivialAutomorphisms (ReflectsTo below pair_mem_below)
 open TopologyByExample.TrivialAutomorphisms (st_rd)
+open TopologyByExample.Forcing (zfNat_mem_iff)
 
 /-- The name `f` for a lifted automorphism reflects to the stage `ξ`: the restriction of its value
 belongs to the model of this stage, and in all extensions by generic filters which agree with `G`
@@ -175,7 +176,7 @@ private theorem unc_iff {h : ℕ → Set (ℕ × ℕ)} {X : Set (ℕ × ℕ)} :
     obtain ⟨b, hb⟩ := (hf.image (Coded.enc (α := ℕ × ℕ))).bddAbove
     obtain ⟨n, hn, hbn, h2⟩ := h1 _ (en_mem_omega k) _ (zfNat_mem_omega b)
     obtain ⟨q, hq, rfl⟩ := mem_st.mp hn
-    exact ((zfNat_mem_zfNat_iff _ _).mp hbn).not_ge
+    exact (zfNat_mem_iff.mp hbn).not_ge
       (hb ⟨q, ⟨hq, fun h3 ↦ h2 ((hin k q).mpr h3)⟩, rfl⟩)
   · intro h1 k hk m hm
     obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
@@ -183,7 +184,7 @@ private theorem unc_iff {h : ℕ → Set (ℕ × ℕ)} {X : Set (ℕ × ℕ)} :
     have hi : Function.Injective (Coded.enc (α := ℕ × ℕ)) :=
       Function.LeftInverse.injective Coded.dec_enc
     obtain ⟨_, ⟨q, hq, rfl⟩, hmq⟩ := ((h1 k).image hi.injOn).exists_gt m
-    exact ⟨_, en_mem_st.mpr hq.1, (zfNat_mem_zfNat_iff _ _).mpr hmq, fun h2 ↦
+    exact ⟨_, en_mem_st.mpr hq.1, zfNat_mem_iff.mpr hmq, fun h2 ↦
       hq.2 ((hin k q).mp h2)⟩
 
 end Meaning

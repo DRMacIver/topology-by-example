@@ -117,10 +117,10 @@ theorem fins_mem_space_of_powersets {V : Set ZFSet.{u}} [TransitiveModel V]
                  (isOrdinal_omega.isTransitive _ (zfNat_mem_omega k) hm')
                exact ⟨⟨i, zfNat_mem_iff.mp hm'⟩, trivial,
                  apply_eq_of_mem (isFunction_of_isFunc hfF) hm⟩⟩
-        exact ⟨ran f, Filling.pair_mem_pairSep.mpr ⟨hf, hran, rfl⟩,
-          fun _ hs ↦ (Filling.pair_mem_pairSep.mp hs).2.2⟩⟩,
+        exact ⟨ran f, pair_mem_pairSep.mpr ⟨hf, hran, rfl⟩,
+          fun _ hs ↦ (pair_mem_pairSep.mp hs).2.2⟩⟩,
      fun s hs ↦ let ⟨f, hff, hrf⟩ := hex_seq s hs
-       ⟨f, hff, Filling.pair_mem_pairSep.mpr ⟨hff, hs, hrf.symm⟩⟩⟩
+       ⟨f, hff, pair_mem_pairSep.mpr ⟨hff, hs, hrf.symm⟩⟩⟩
   obtain ⟨-, μ, hμθ, hμInj⟩ := (mem_heredCardLtIn hθ.mem hθ.regular.1).mp hfsH
   exact ⟨hnodesH, hθ.of_subset fins_mem
     (fun s hs ↦ hθ.subset (trans fins_mem hs) hnodesH (mem_fins.mp hs).1)

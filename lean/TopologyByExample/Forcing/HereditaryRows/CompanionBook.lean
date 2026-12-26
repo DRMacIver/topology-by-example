@@ -12,8 +12,7 @@ public import TopologyByExample.Forcing.QSetIteration.Class
 import TopologyByExample.Forcing.HereditaryRows.FreeFormula
 import TopologyByExample.Forcing.RandomTreeIteration.Reals
 import TopologyByExample.Forcing.SouslinFree.Ground
-import all TopologyByExample.Forcing.QSetIteration.Class
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # An iteration of three kinds of posets

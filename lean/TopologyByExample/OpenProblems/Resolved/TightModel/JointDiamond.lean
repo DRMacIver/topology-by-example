@@ -9,7 +9,7 @@ module
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Joint
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Diamond
 import TopologyByExample.Forcing.SouslinPair.Coherent
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.MixedIteration.Book

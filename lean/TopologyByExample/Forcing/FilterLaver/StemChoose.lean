@@ -6,13 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilterLaver.StemReal
-import all TopologyByExample.Forcing.RandomKept.Reading
+import TopologyByExample.Forcing.RandomKept.Reading
 public import TopologyByExample.Forcing.PartitionTight.Closure
-import all TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.MeasuredQSet.Codes
 import TopologyByExample.Forcing.RandomGuess.Submodel
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Sequences of conditions in an elementary submodel
@@ -155,7 +154,7 @@ theorem exists_rich (hC : C ∈ N) (hv : St C v) : ∃ E ∈ N, IsRich ℙ St C 
   exact ⟨E', hE', (key ((mem_powersetIn (prod_mem hωM hωM)).mp h2).2).mp h3⟩
 
 /-- The statement `Fronted`, as a bounded formula. -/
-private def FrontB (P l st F X : ZFSet.{u}) : Prop := ∀ R ∈ P, ZFSet.pair R X ∈ l →
+def FrontB (P l st F X : ZFSet.{u}) : Prop := ∀ R ∈ P, ZFSet.pair R X ∈ l →
   ∃ t ∈ finSeqs ZFSet.omega, ∃ Y ∈ P, (ZFSet.pair Y X ∈ l ∧ ZFSet.pair Y t ∈ st ∧
     ∀ Z ∈ P, ZFSet.pair Z X ∈ l → ZFSet.pair Z t ∈ st → ZFSet.pair Z Y ∈ l) ∧
       ∃ d ∈ F, ZFSet.pair Y d ∈ l ∧ ∃ R' ∈ P, ZFSet.pair R' R ∈ l ∧ ZFSet.pair R' Y ∈ l

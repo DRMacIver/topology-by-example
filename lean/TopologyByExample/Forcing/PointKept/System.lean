@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.RandomGuess.System
 public import TopologyByExample.Forcing.RandomGuess.Rates
 public import TopologyByExample.Forcing.MeasuredQSet.Narrow
-import all TopologyByExample.Forcing.CreatureQSet.Numbers
+import TopologyByExample.Forcing.CreatureQSet.Numbers
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 import Mathlib.Data.List.Permutation
 import Mathlib.Data.Set.Finite.List

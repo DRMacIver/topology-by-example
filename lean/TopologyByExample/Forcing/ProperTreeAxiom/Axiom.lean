@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.Reflect
-import all TopologyByExample.Forcing.Examples.PFAModelCore
+import TopologyByExample.Forcing.Examples.PFAModelCore
 
 /-!
 # The forcing axiom for proper posets which keep a property

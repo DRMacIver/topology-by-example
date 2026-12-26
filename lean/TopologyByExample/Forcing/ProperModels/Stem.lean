@@ -99,7 +99,7 @@ theorem hasCCC_of_stems {Q : ForcingPoset V}
     ZFSet.pair s n ∈ J) Q.P ZFSet.omega
   have hcm {x n : ZFSet.{u}} : ZFSet.pair x n ∈ c ↔ x ∈ Q.P ∧ n ∈ ZFSet.omega.{u} ∧
       ∃ s ∈ finSeqs ZFSet.omega.{u}, HasStem s x ∧ ZFSet.pair s n ∈ J :=
-    Filling.pair_mem_pairSep
+    pair_mem_pairSep
   have hc : c ∈ V := pairSep_mem (by
     unfold Definable2 HasStem
     definable_terms) hP omega_mem

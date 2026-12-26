@@ -45,7 +45,7 @@ theorem hasTests_of_isCopy (h : HasTests V Q e r) (C : NamedOrder.IsCopy R Q π)
     Q.P ZFSet.omega
   have hD' : D' ∈ V := pairSep_mem (by zfdef) Q.P_mem omega_mem
   have hm {q i : ZFSet.{u}} : ZFSet.pair q i ∈ D' ↔ q ∈ Q.P ∧ i ∈ ZFSet.omega ∧
-      ∃ a ∈ R.P, ZFSet.pair a q ∈ π ∧ ZFSet.pair a i ∈ D := Filling.pair_mem_pairSep
+      ∃ a ∈ R.P, ZFSet.pair a q ∈ π ∧ ZFSet.pair a i ∈ D := pair_mem_pairSep
   obtain ⟨I, hI, hIc, U, hU, h⟩ := h D' hD' fun q hq m hmω ↦ by
     obtain ⟨a₀, ha₀, rfl⟩ := C.onto q hq
     obtain ⟨i, hi, hmi, a, ha, haa, haD⟩ := ht a₀ ha₀ m hmω

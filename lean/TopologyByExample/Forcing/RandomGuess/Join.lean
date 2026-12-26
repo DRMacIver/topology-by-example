@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.Quotient
-import all TopologyByExample.Forcing.PartitionTight.Tail
+import TopologyByExample.Forcing.PartitionTight.Tail
 import TopologyByExample.Forcing.PPoint.LimitOrder
 import TopologyByExample.Forcing.NoNewReals.NameChain
 

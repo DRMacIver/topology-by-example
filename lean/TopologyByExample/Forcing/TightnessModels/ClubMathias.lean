@@ -19,11 +19,10 @@ import TopologyByExample.Forcing.SilverModels.FreeStages
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.TightnessModels.ClubMeasured
 import TopologyByExample.Forcing.TightnessModels.MathiasSouslin
-import all TopologyByExample.Forcing.BoundedQSet.Separate
-import all TopologyByExample.Forcing.CreatureModel.Model
-import all TopologyByExample.Forcing.CreatureQSet.Params
-import all TopologyByExample.Forcing.JointProfiles.CreatureQSets
-import all TopologyByExample.Forcing.TightnessModels.FamilyTasks
+import TopologyByExample.Forcing.BoundedQSet.Separate
+import TopologyByExample.Forcing.CreatureModel.Model
+import TopologyByExample.Forcing.CreatureQSet.Params
+import TopologyByExample.Forcing.TightnessModels.FamilyTasks
 
 /-!
 # Uniformising towers with an uncountable `Q`-set, Borel's conjecture and large `𝔰`

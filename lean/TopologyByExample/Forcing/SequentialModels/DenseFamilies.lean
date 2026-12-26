@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.Layer009
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-import all TopologyByExample.Forcing.Examples.CountablyClosedPart1
 
 /-!
 # Dense families of infinite sets of natural numbers

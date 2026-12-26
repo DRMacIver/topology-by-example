@@ -119,7 +119,7 @@ private theorem graphσ_mem : graphσ.{u} ∈ V := by
   exact pairSep_mem (by zfdef) full_mem full_mem
 
 private theorem mem_graphσ : ZFSet.pair s t ∈ graphσ ↔ s ∈ full ∧ t = σ s := by
-  rw [graphσ, RandomGuess.pair_mem_pairSep, pair_mem_turns second_isLevelwise]
+  rw [graphσ, pair_mem_pairSep, pair_mem_turns second_isLevelwise]
   constructor
   · exact fun h ↦ ⟨h.1, h.2.2.2⟩
   · rintro ⟨hs, rfl⟩

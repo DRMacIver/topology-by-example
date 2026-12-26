@@ -8,8 +8,7 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.Tasks
 public import TopologyByExample.Forcing.OneSidedCoding.QSet
 public import TopologyByExample.Forcing.OneSidedCoding.Tasks
-import all TopologyByExample.Forcing.BoundedQSet.Tasks
-import all TopologyByExample.Forcing.PartitionForcing.Different.Avoid
+import TopologyByExample.Forcing.PartitionForcing.Different.Avoid
 
 /-!
 # The last model of an iteration with one-sided codes

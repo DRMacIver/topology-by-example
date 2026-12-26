@@ -11,7 +11,7 @@ import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.SplittingTrees.Split
-import all TopologyByExample.Forcing.SplittingTrees.ModelFusion
+import TopologyByExample.Forcing.SplittingTrees.ModelFusion
 
 /-!
 # Forcing with splitting trees preserves that positive trees meet a line

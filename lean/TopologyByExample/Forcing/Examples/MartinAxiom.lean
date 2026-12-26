@@ -221,7 +221,7 @@ theorem fsNicePreorder_support_bound {F : ZFSet.{u}} (hFN : F ∈ fsNicePreorder
 
 /-- Given an injection `poset.P ↪ ω₁^M`, adjust it by swapping `e₀(poset.one)` and `∅` to get
 an injection `e : poset.P ↪ ω₁^M` in `M` with `pair poset.one ∅ ∈ e`. -/
-private theorem fsIter_swap_inj (poset : ForcingPoset M)
+theorem fsIter_swap_inj (poset : ForcingPoset M)
     (hQInj : HasInjectionIn M poset.P (aleph1In M)) :
     ∃ e ∈ M, IsInjection poset.P (aleph1In M) e ∧ ZFSet.pair poset.one ∅ ∈ e := by
   have hω1M : aleph1In M ∈ M := aleph1In_mem
@@ -322,7 +322,7 @@ private theorem fsIter_swap_inj (poset : ForcingPoset M)
 /-- Transfer any ccc forcing poset `poset` of size `≤ ℵ₁^M` and nonempty family `𝒟` of
 `≤ ℵ₁^M`-many dense sets to an equivalent ccc preorder `le ⊆ ω₁^M × ω₁^M` with top `∅`, together
 with a retraction `π : ω₁^M → poset.P` (`π(∅) = poset.one`) and dense relation `E ⊆ ω₁^M × ω₁^M`. -/
-private theorem fsIter_transfer_poset (poset : ForcingPoset M) (hQCCC : HasCCC M poset)
+theorem fsIter_transfer_poset (poset : ForcingPoset M) (hQCCC : HasCCC M poset)
     (hQInj : HasInjectionIn M poset.P (aleph1In M)) {𝒟 D₀ : ZFSet.{u}} (h𝒟M : 𝒟 ∈ M)
     (hD₀ : D₀ ∈ 𝒟) (h𝒟Inj : HasInjectionIn M 𝒟 (aleph1In M))
     (h𝒟Dense : ∀ D ∈ 𝒟, poset.IsDense D) :
@@ -526,7 +526,7 @@ private theorem fsIter_transfer_poset (poset : ForcingPoset M) (hQCCC : HasCCC M
     exact hpD'
 
 /-- Pure `Δ₀` witness for `FSNameMem` on `P₂` (env: `0=p, 1=ξ, 2=η, 3=P₂, 4=le₂, 5=F`). -/
-private theorem pureDelta0_fsNameMem_P2 :
+theorem pureDelta0_fsNameMem_P2 :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       ∀ q ∈ ρ 3, ZFSet.pair q (ρ 0) ∈ ρ 4 →
         ∃ r ∈ ρ 3, ZFSet.pair r q ∈ ρ 4 ∧
@@ -545,7 +545,7 @@ private theorem pureDelta0_fsNameMem_P2 :
         (PureDelta0.bex 0 ((PureDelta0.mem 0 7).and (PureDelta0.pair_mem 2 0 8))))))))
 
 /-- Pure `Δ₀` witness for `FSInA` on `P₂` (env: `0=p, 1=ξ, 2=g, 3=P₂, 4=le₂`). -/
-private theorem pureDelta0_fsInA_P2 :
+theorem pureDelta0_fsInA_P2 :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       ∀ q ∈ ρ 3, ZFSet.pair q (ρ 0) ∈ ρ 4 →
         ∃ r ∈ ρ 3, ZFSet.pair r q ∈ ρ 4 ∧
@@ -1107,7 +1107,7 @@ private theorem fsIter_condition_ccc (M : CTM.{u}) {book F : ZFSet.{u}}
 /-- Given `F ∈ fsNicePreorders M` whose evaluation at `G` on `P₂` is a ccc preorder on `ω₁^M` with
 top `∅` in `M[G]`, there exists a condition `p₁ ∈ G` that forces `F` to be a ccc preorder on `ω₁^M`
 with top `∅` in every `M`-generic extension `M[H]` containing `p₁`. -/
-private theorem fsIter_condition_ccc_preorder (M : CTM.{u}) {book F : ZFSet.{u}}
+theorem fsIter_condition_ccc_preorder (M : CTM.{u}) {book F : ZFSet.{u}}
     (hBookM : book ∈ M.carrier)
     (hBookFunc : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
     (hFN : F ∈ fsNicePreorders M.carrier) {G : Set ZFSet.{u}}
@@ -1163,7 +1163,7 @@ private theorem fsIter_condition_ccc_preorder (M : CTM.{u}) {book F : ZFSet.{u}}
 
 /-- Helper: builds the conditioned nice preorder `F'(z) := F_le(z) ∪ Anot` with its evaluation
 dichotomy (`p₁ ∈ K → F' = F_le` and `p₁ ∉ K → F' = ω₁ × ω₁`) at every stage `α ≥ α₃`. -/
-private theorem fsIter_conditioned_build (M : CTM.{u}) {book F_le α₃ p₁ : ZFSet.{u}}
+theorem fsIter_conditioned_build (M : CTM.{u}) {book F_le α₃ p₁ : ZFSet.{u}}
     (hBookM : book ∈ M.carrier)
     (hBookFunc : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
     (hFN : F_le ∈ fsNicePreorders M.carrier)
@@ -1907,7 +1907,7 @@ theorem fsIter_stage_ud_mem (M : CTM.{u}) {book α g : ZFSet.{u}}
 /-- At any good stage `α ∈ ω₂^M`, the stage-`α` generic filter
 `H_α := { apply p α | p ∈ G ∧ α ∈ dom p } ∈ M[G]` is a filter on `fsStagePoset G_α` meeting every
 dense subset `D ∈ M[G_α]`. -/
-private theorem fsIter_stage_generic_filter (M : CTM.{u}) {book α : ZFSet.{u}}
+theorem fsIter_stage_generic_filter (M : CTM.{u}) {book α : ZFSet.{u}}
     (hBookM : book ∈ M.carrier)
     (hBookFunc : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
     (hα2 : α ∈ aleph2In M.carrier)

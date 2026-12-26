@@ -7,11 +7,10 @@ module
 
 public import TopologyByExample.Forcing.ShortMathias.Mathias
 public import TopologyByExample.Forcing.CompactnessFails.WideHechler
-import all TopologyByExample.Forcing.CompactnessFails.WideHechler
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.HechlerIteration.Reals
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.HechlerIteration.Reals
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # Interleaving Hechler and ultrafilter Mathias forcing

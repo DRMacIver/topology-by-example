@@ -113,15 +113,15 @@ private theorem cover_pair_antichain_supports {hP : PowerBase M} (sd : SourceDat
   let Hfn := ZFSet.pairSep (fun x u ↦ u = apply F (apply g x)) S SR
   have hHfnU := pairSep_mem hSdef hSU hSRU
   have hHfunc : S.IsFunc SR Hfn := ⟨Filling.pairSep_subset, fun x hx ↦
-    ⟨_, Filling.pair_mem_pairSep.mpr ⟨hx, (hSRiff _).mpr
+    ⟨_, pair_mem_pairSep.mpr ⟨hx, (hSRiff _).mpr
       ⟨apply_mem hFU (apply_mem hgU (TransitiveModel.trans hSU hx)), x, hx, rfl⟩, rfl⟩,
-      fun _ hu ↦ (Filling.pair_mem_pairSep.mp hu).2.2⟩⟩
+      fun _ hu ↦ (pair_mem_pairSep.mp hu).2.2⟩⟩
   obtain ⟨C, hCM, hCsub, hsuppC, hCsz⟩ := ground_cover_three_step sd hg hX₁ ha hH_a hJ_a
     (sdiff_mem aleph2In_mem (TransitiveModel.trans aleph2In_mem ha))
     (sUnion_mem (ran_mem hHfnU))
     (fun _ hα ↦ by
       obtain ⟨_, huR, hαu⟩ := ZFSet.mem_sUnion.mp hα; obtain ⟨x, hx⟩ := mem_ran.mp huR
-      obtain ⟨hxS, -, rfl⟩ := Filling.pair_mem_pairSep.mp hx
+      obtain ⟨hxS, -, rfl⟩ := pair_mem_pairSep.mp hx
       obtain ⟨t, hxt, -⟩ := hgf.2 x hxS
       exact (hF_sz t (ZFSet.pair_mem_prod.mp (hgf.1 hxt)).2).1
         (apply_eq_of_mem (isFunction_of_isFunc hgf) hxt ▸ hαu))
@@ -129,7 +129,7 @@ private theorem cover_pair_antichain_supports {hP : PowerBase M} (sd : SourceDat
       hSU hSsz hHfnU (isFunction_of_isFunc hHfunc) (dom_eq_of_isFunc hHfunc) fun x hx ↦ by
         obtain ⟨t, hxt, -⟩ := hgf.2 x hx; have htP := (ZFSet.pair_mem_prod.mp (hgf.1 hxt)).2
         obtain ⟨u, hu, -⟩ := hHfunc.2 x hx
-        rw [apply_eq_of_mem (isFunction_of_isFunc hHfunc) hu, (Filling.pair_mem_pairSep.mp hu).2.2,
+        rw [apply_eq_of_mem (isFunction_of_isFunc hHfunc) hu, (pair_mem_pairSep.mp hu).2.2,
           apply_eq_of_mem (isFunction_of_isFunc hgf) hxt]
         obtain ⟨ι, hιN, hιf⟩ := (hF_sz t htP).2
         exact hasInjectionIn_trans (apply_mem hFU (TransitiveModel.trans P_a.P_mem htP))
@@ -145,7 +145,7 @@ private theorem cover_pair_antichain_supports {hP : PowerBase M} (sd : SourceDat
       have hxS := (ZFSet.pair_mem_prod.mp hpr).1
       have hgt := apply_eq_of_mem (isFunction_of_isFunc hgf) hxg
       exact hsuppC (ZFSet.mem_sUnion.mpr ⟨apply F t, mem_ran.mpr ⟨x,
-        Filling.pair_mem_pairSep.mpr ⟨hxS, (hSRiff _).mpr
+        pair_mem_pairSep.mpr ⟨hxS, (hSRiff _).mpr
           ⟨apply_mem hFU (TransitiveModel.trans P_a.P_mem ht), x, hxS, by rw [hgt]⟩,
           by rw [hgt]⟩⟩, hα⟩)⟩
 

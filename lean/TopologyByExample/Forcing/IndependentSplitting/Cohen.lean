@@ -117,7 +117,7 @@ theorem of_copy (hX : IsGenExt N N' P R H) {Q L c : ZFSet.{u}} (hQ : Q ∈ N) (h
   · obtain ⟨Y, hY, hT⟩ := hX.exists_table hC
     have hm {q i : ZFSet.{u}} : ZFSet.pair q i ∈ ZFSet.pairSep (fun q i ↦ ∃ ξ ∈ P,
         ZFSet.pair ξ q ∈ c ∧ ZFSet.pair ξ i ∈ Y) Q (aleph1In N) ↔ q ∈ Q ∧ i ∈ aleph1In N ∧ ∃ ξ ∈ P,
-          ZFSet.pair ξ q ∈ c ∧ ZFSet.pair ξ i ∈ Y := Filling.pair_mem_pairSep
+          ZFSet.pair ξ q ∈ c ∧ ZFSet.pair ξ i ∈ Y := pair_mem_pairSep
     refine ⟨_, pairSep_mem (P := fun q i ↦ ∃ ξ ∈ P, ZFSet.pair ξ q ∈ c ∧ ZFSet.pair ξ i ∈ Y)
       (by tvdef) hQ aleph1In_mem, fun p hp q hq i h1 h2 ↦ ?_, fun i hi ↦ (hT.mem_iff i hi).trans
         ⟨fun ⟨ξ, hξ, h⟩ ↦ ?_, fun ⟨q, ⟨hq, ξ, hξ, h1⟩, h2⟩ ↦ ?_⟩⟩
@@ -174,7 +174,7 @@ theorem cohenLe_mem : cohenLe N ∈ N :=
     fun _ _ ↦ Iff.rfl) cohen_mem cohen_mem
 
 theorem pair_mem_cohenLe {p q : ZFSet.{u}} :
-    ZFSet.pair p q ∈ cohenLe N ↔ p ∈ cohen N ∧ q ∈ cohen N ∧ q ⊆ p := Filling.pair_mem_pairSep
+    ZFSet.pair p q ∈ cohenLe N ↔ p ∈ cohen N ∧ q ∈ cohen N ∧ q ⊆ p := pair_mem_pairSep
 
 theorem mem_cohen {p : ZFSet.{u}} : p ∈ cohen N ↔ {z | z ∈ p}.Finite ∧
     p ⊆ ZFSet.prod (aleph1In N) two ∧ ∀ ξ, ZFSet.pair ξ ∅ ∈ p → ZFSet.pair ξ {∅} ∉ p := by
@@ -199,7 +199,7 @@ theorem mem_cone_cohen {p : ZFSet.{u}} (hr : r ∈ cohen N) :
 
 theorem mem_cohenSupp {p ξ : ZFSet.{u}} : ZFSet.pair p ξ ∈ cohenSupp N r ↔ p ∈ cohen N ∧
     ξ ∈ aleph1In N ∧ ∃ i ∈ two, ZFSet.pair ξ i ∈ p ∧ ZFSet.pair ξ i ∉ r :=
-  Filling.pair_mem_pairSep
+  pair_mem_pairSep
 
 /-- Two conditions which agree on the ordinals where both are defined have a union. -/
 theorem union_mem_cohen {p q : ZFSet.{u}} (hp : p ∈ cohen N) (hq : q ∈ cohen N)

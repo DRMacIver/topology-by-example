@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.UnseparatedSteps.Fillers
 public import TopologyByExample.Axioms.Independence.Witnesses
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 public import TopologyByExample.Forcing.Universe.Realised
@@ -21,14 +22,14 @@ import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.UnseparatedSteps.Iterate
-import TopologyByExample.Forcing.UnseparatedSteps.Fillers
 import TopologyByExample.Forcing.HitSystems.SmallTree
 import TopologyByExample.Forcing.UnseparatedSteps.CodePairs
-import all TopologyByExample.Forcing.JointProfiles.QSets
-import all TopologyByExample.Forcing.RandomGuess.Model
-import all TopologyByExample.Forcing.AutomorphismModels.Silver.StepMathiasRow
-import all TopologyByExample.Forcing.UnseparatedSteps.FillerRows
-import all TopologyByExample.Forcing.UnseparatedSteps.CodingRow
+import TopologyByExample.Forcing.JointProfiles.QSets
+import TopologyByExample.Forcing.RandomGuess.Model
+import TopologyByExample.Forcing.AutomorphismModels.Silver.StepMathiasRow
+import TopologyByExample.Forcing.UnseparatedSteps.FillerRows
+import TopologyByExample.Forcing.UnseparatedSteps.CodingRow
+import TopologyByExample.Forcing.RandomGuess.Final
 
 /-!
 # Free sequences with an uncountable `Q`-set and `non(ℳ) < 𝔡`
@@ -67,7 +68,7 @@ open RowHitting (RowPreservingFor)
 variable {M : CTM.{u}}
 
 /-- Fillers keep all rows. -/
-private theorem IsFiller.rows {J : CSIterSpec M (aleph2In M.carrier)} (hJ : IsFiller J)
+theorem IsFiller.rows {J : CSIterSpec M (aleph2In M.carrier)} (hJ : IsFiller J)
     (p : ZFSet.{u}) : Supplies J fun N Q ↦ RowPreservingFor N.carrier Q (pairRows p) :=
   hJ.total.mono fun _ _ h ↦ RowHitting.TotallyProper.rowPreserving h _
 

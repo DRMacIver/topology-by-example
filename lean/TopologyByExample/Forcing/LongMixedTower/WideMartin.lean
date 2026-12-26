@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.HechlerSouslin.Admissible
 public import TopologyByExample.Forcing.HechlerSouslin.Trees
 public import TopologyByExample.Forcing.LongMixedTower.WideStages
 import TopologyByExample.Forcing.HechlerQSet.Separate
@@ -17,11 +18,10 @@ import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
 import TopologyByExample.Forcing.CompactnessFails.ShortHechler
 import TopologyByExample.Forcing.LongMixedTower.WideQSet
 import TopologyByExample.Forcing.LongMixedTower.WideSplitting
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.QSetIteration.Model
-import all TopologyByExample.Forcing.TreeIteration.SouslinPreserve
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.QSetIteration.Model
 
 /-!
 # The mixed iteration over a model with a large continuum
@@ -152,7 +152,7 @@ private theorem first_mem {W o : ZFSet.{u}} (hW : W ∈ N) (ho : o ∈ N) :
   exact pairSep_mem (by zfdef) ho ho
 
 /-- The copies of a ccc poset with countable traces are admissible for the tree with one element. -/
-private theorem admissible_point {Q : ForcingPoset N} (hQ : HasCCC N Q)
+theorem admissible_point {Q : ForcingPoset N} (hQ : HasCCC N Q)
     (hQt : HasCountableTraces N Q) {π l : ZFSet.{u}} (hπ : π ∈ N)
     (hπf : ZFSet.IsFunc (aleph1In N) Q.P π)
     (hπ0 : apply π ∅ = Q.one) (hπs : ∀ p ∈ Q.P, ∃ ξ ∈ aleph1In N, apply π ξ = p)
@@ -164,7 +164,7 @@ private theorem admissible_point {Q : ForcingPoset N} (hQ : HasCCC N Q)
   have hm {ξ η : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) (hη : η ∈ aleph1In N) :
       ZFSet.pair ξ η ∈ ZFSet.pairSep (fun ξ η ↦ ZFSet.pair ξ (ZFSet.pair η ∅) ∈ W) (aleph1In N)
         (aleph1In N) ↔ ZFSet.pair ξ (ZFSet.pair η ∅) ∈ W :=
-    Filling.pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨hξ, hη, h⟩⟩
+    pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨hξ, hη, h⟩⟩
   have h0 : (∅ : ZFSet.{u}) ∈ ({∅} : ZFSet.{u}) := ZFSet.mem_singleton.mpr rfl
   obtain ⟨ξ, hξ, ξ', hξ', hne, η, hη, η', hη', h1, h2, h3⟩ := h.linked _
     (first_mem hW aleph1In_mem) fun γ hγ ↦ by
@@ -176,7 +176,7 @@ private theorem admissible_point {Q : ForcingPoset N} (hQ : HasCCC N Q)
 
 /-- Martin's axiom at `ℵ₁` for the ccc posets with countable traces implies that there are no
 Souslin trees. -/
-private theorem not_existsBinarySouslinTreeIn_of_martin
+theorem not_existsBinarySouslinTreeIn_of_martin
     (hMA : MartinAxiomTraces N (pointPoset N)) : ¬ ExistsBinarySouslinTreeIn N := by
   rintro ⟨T, hT, hST⟩
   have h1 := aleph1In_mem (M := N)

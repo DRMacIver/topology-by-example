@@ -75,12 +75,12 @@ theorem positiveOrder_compat {hx : X ∈ V} {hm : m ∈ V} {hp : Positive V X m 
   constructor
   · rintro ⟨C, hc, hca, hcb⟩
     exact positive_mono (mem_positives.mp hc).2 fun _ he ↦ ZFSet.mem_inter.mpr
-      ⟨(Filling.pair_mem_pairSep.mp hca).2.2 he, (Filling.pair_mem_pairSep.mp hcb).2.2 he⟩
+      ⟨(pair_mem_pairSep.mp hca).2.2 he, (pair_mem_pairSep.mp hcb).2.2 he⟩
   intro h
   have hc := mem_positives.mpr ⟨borel_inter hx hm (mem_positives.mp ha).1
     (mem_positives.mp hb).1, h⟩
-  exact ⟨_, hc, Filling.pair_mem_pairSep.mpr ⟨hc, ha, fun _ he ↦ (ZFSet.mem_inter.mp he).1⟩,
-    Filling.pair_mem_pairSep.mpr ⟨hc, hb, fun _ he ↦ (ZFSet.mem_inter.mp he).2⟩⟩
+  exact ⟨_, hc, pair_mem_pairSep.mpr ⟨hc, ha, fun _ he ↦ (ZFSet.mem_inter.mp he).1⟩,
+    pair_mem_pairSep.mpr ⟨hc, hb, fun _ he ↦ (ZFSet.mem_inter.mp he).2⟩⟩
 
 /-- The trace chain condition gives the forcing chain condition. -/
 theorem positiveOrder_ccc (hx : X ∈ V) (hm : m ∈ ZFSet.omega)

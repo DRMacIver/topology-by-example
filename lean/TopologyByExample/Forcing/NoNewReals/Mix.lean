@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.NoNewReals.Base
 public import TopologyByExample.Forcing.PPoint.LimitReflect
-import all TopologyByExample.Forcing.Iteration.MixFunction
+import TopologyByExample.Forcing.Iteration.MixFunction
 
 /-!
 # Mixing conditions with control in both directions

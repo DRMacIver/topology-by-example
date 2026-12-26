@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.CoherentTree.Antichains
 public import TopologyByExample.Forcing.CoherentTree.Branches
 public import TopologyByExample.Forcing.CoherentTree.ProductChain
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.CoherentTree.Specialise
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
@@ -43,7 +43,7 @@ section Colour
 variable {K : Set ZFSet.{u}} [TransitiveModel K] {X D x y n p q : ZFSet.{u}}
 
 /-- Comparability of elements of one colour. -/
-def colourOrder (X D : ZFSet.{u}) : ZFSet.{u} :=
+@[expose] def colourOrder (X D : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun z ↦ ∃ a ∈ ZFSet.prod X ZFSet.omega, ∃ b ∈ ZFSet.prod X ZFSet.omega,
     z = ZFSet.pair a b ∧ ∃ x ∈ X, ∃ y ∈ X, ∃ n ∈ ZFSet.omega, a = ZFSet.pair x n ∧
       b = ZFSet.pair y n ∧ ZFSet.pair x y ∈ D)
@@ -142,7 +142,8 @@ theorem thinOrder_colourOrder (T : ThinOrder K X D) (hX : X ∈ K) (hD : D ∈ K
     rwa [(ZFSet.pair_inj.mp he).1, (ZFSet.pair_inj.mp he').1]
 
 /-- Finite sets of coloured elements without comparable elements of one colour. -/
-def colourConditions (K : Set ZFSet.{u}) [TransitiveModel K] (X D : ZFSet.{u}) : ZFSet.{u} :=
+@[expose] def colourConditions (K : Set ZFSet.{u}) [TransitiveModel K] (X D : ZFSet.{u}) :
+    ZFSet.{u} :=
   ZFSet.sep (fun p ↦ ∀ a ∈ p, ∀ b ∈ p, ZFSet.pair a b ∉ colourOrder X D)
     (b3FinSubsetsIn K (ZFSet.prod X ZFSet.omega))
 
@@ -160,12 +161,12 @@ theorem colourConditions_mem (hX : X ∈ K) (hD : D ∈ K) : colourConditions K 
     (Delta0Pred.pair_mem_const trans nonempty (colourOrder_mem hX hD) 1 0).toDefinable.not)).of_iff
       fun _ _ ↦ Iff.rfl) (b3FinSubsetsIn_mem (prod_mem hX omega_mem))
 
-private theorem empty_mem_colourConditions (hX : X ∈ K) :
+theorem empty_mem_colourConditions (hX : X ∈ K) :
     (∅ : ZFSet.{u}) ∈ colourConditions K X D :=
   (mem_colourConditions hX).mpr ⟨empty_mem K, ZFSet.empty_subset _, isFiniteIn_empty,
     fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
 
-private theorem pair_mem_reverse {P : ZFSet.{u}} :
+theorem pair_mem_reverse {P : ZFSet.{u}} :
     ZFSet.pair p q ∈ ZFSet.pairSep (fun p q ↦ q ⊆ p) P P ↔ p ∈ P ∧ q ∈ P ∧ q ⊆ p := by
   rw [ZFSet.mem_pairSep]
   exact ⟨fun ⟨a, ha, b, hb, he, h⟩ ↦ by
@@ -173,7 +174,7 @@ private theorem pair_mem_reverse {P : ZFSet.{u}} :
     exact ⟨ha, hb, h⟩, fun ⟨ha, hb, h⟩ ↦ ⟨_, ha, _, hb, rfl, h⟩⟩
 
 /-- **The specialising poset** of an order `D` on `X`. -/
-def colourPoset (K : Set ZFSet.{u}) [TransitiveModel K] (X D : ZFSet.{u}) (hX : X ∈ K)
+@[expose] def colourPoset (K : Set ZFSet.{u}) [TransitiveModel K] (X D : ZFSet.{u}) (hX : X ∈ K)
     (hD : D ∈ K) : ForcingPoset K where
   P := colourConditions K X D
   le := ZFSet.pairSep (fun p q ↦ q ⊆ p) (colourConditions K X D) (colourConditions K X D)
@@ -241,7 +242,7 @@ theorem ThinOrder.thinIn {N : Set ZFSet.{u}} [TransitiveModel N] (hKN : K ⊆ N)
     colourPoset_le_iff.mpr ⟨hu, hAP hq, fun _ h ↦ ZFSet.mem_union.mpr (.inr h)⟩⟩
 
 /-- Conditions giving a colour to `x`. -/
-def coloured (K : Set ZFSet.{u}) [TransitiveModel K] (X D x : ZFSet.{u}) : ZFSet.{u} :=
+@[expose] def coloured (K : Set ZFSet.{u}) [TransitiveModel K] (X D x : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun p ↦ ∃ n ∈ ZFSet.omega, ZFSet.pair x n ∈ p) (colourConditions K X D)
 
 /-- The set of conditions giving a colour to an element belongs to the model. -/

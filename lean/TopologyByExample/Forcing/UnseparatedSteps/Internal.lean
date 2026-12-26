@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.UnseparatedSteps.Basic
 public import TopologyByExample.Forcing.TightnessKept.Internal
-import all TopologyByExample.Forcing.TightnessKept.Internal
 import TopologyByExample.Forcing.InternalForms.Alephs
 import TopologyByExample.Forcing.InternalForms.Codes
 
@@ -103,6 +102,11 @@ end Syntax
 section Universe
 
 open Set Cardinal UniverseCode CompactHausdorff OrdinalCombinatorics
+
+private noncomputable abbrev W : UniverseCode OmegaOne (aleph1In (univ : Set ZFSet.{0})) :=
+  UniverseCode.ord aleph1In_univ
+
+private noncomputable abbrev V := (univ : Set ZFSet.{0})
 
 /-- In the universe of all sets the internal statement says that increasing `ω₁`-towers have two
 classes of steps which no set separates. -/

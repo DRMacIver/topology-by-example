@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Different.Real
 public import TopologyByExample.Forcing.PartitionForcing.Width
-import all TopologyByExample.Forcing.RandomTreeIteration.Runs
+import TopologyByExample.Forcing.RandomTreeIteration.Runs
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Data.Set.Finite.Lattice
 
@@ -116,7 +116,7 @@ theorem exists_contains (hJ : IsInjection (ZFSet.prod ZFSet.omega ZFSet.omega) Z
     split
     · exact apply_mem_codomain hsf (zfNat_mem_iff.mpr ‹_›)
     · split
-      exacts [one_mem_zfNat_two, empty_mem_zfNat_two]
+      exacts [zfNat_one_mem_two, empty_mem_zfNat_two]
   have ht {c : ℕ} {a} : ZFSet.pair (zfNat c) a ∈ t ↔ c < L ∧ a = v c := by
     constructor
     · intro h
@@ -170,7 +170,7 @@ theorem exists_meagre_of_bounded
   have hℱ : ℱ ∈ K := sep_mem_of_definable (by zfdef [hR]) (powersetIn_mem hBK)
   have hsub {T : ZFSet.{u}} (hT : T ∈ ℱ) : T ⊆ rndBinSeqs :=
     ((mem_powersetIn hBK).mp (ZFSet.mem_sep.mp hT).1).2
-  refine ⟨ℱ, hℱ, injects_of_rel hℱ hwK hR
+  refine ⟨ℱ, hℱ, hasInjectionIn_of_rel hℱ hwK hR
     (fun T hT ↦ (ZFSet.mem_sep.mp hT).2) fun T hT T' hT' k h1 h2 ↦ ZFSet.ext fun v ↦
       ⟨fun hv ↦ (h2 v (hsub hT hv)).mpr ((h1 v (hsub hT hv)).mp hv), fun hv ↦
         (h1 v (hsub hT' hv)).mpr ((h2 v (hsub hT' hv)).mp hv)⟩, fun T' hT' ↦

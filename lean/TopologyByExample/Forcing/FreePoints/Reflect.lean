@@ -95,14 +95,6 @@ private theorem row_unique {v i A A' : ZFSet.{u}} (hA : A ⊆ ZFSet.omega) (hA' 
   ZFSet.ext fun p ↦ ⟨fun hp ↦ (h' p (hA hp)).mpr ((h p (hA hp)).mp hp),
     fun hp ↦ (h p (hA' hp)).mpr ((h' p (hA' hp)).mp hp)⟩
 
-private theorem pair_mem_pairSep {R : ZFSet.{u} → ZFSet.{u} → Prop} {A B a b : ZFSet.{u}} :
-    ZFSet.pair a b ∈ ZFSet.pairSep R A B ↔ a ∈ A ∧ b ∈ B ∧ R a b := by
-  rw [ZFSet.mem_pairSep]
-  refine ⟨?_, fun ⟨ha, hb, h⟩ ↦ ⟨a, ha, b, hb, rfl, h⟩⟩
-  rintro ⟨x, hx, y, hy, he, h⟩
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  exact ⟨hx, hy, h⟩
-
 private theorem isFunc_pairSep {R : ZFSet.{u} → ZFSet.{u} → Prop} {A B : ZFSet.{u}}
     (h : ∀ a ∈ A, ∃ b ∈ B, R a b) (hu : ∀ a ∈ A, ∀ b ∈ B, ∀ b' ∈ B, R a b → R a b' → b = b') :
     ZFSet.IsFunc A B (ZFSet.pairSep R A B) := by

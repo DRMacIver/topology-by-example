@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.MeasuredQSet.Trivial
 import TopologyByExample.Forcing.PointKept.Keeps
 import TopologyByExample.Forcing.PointKept.OneStep
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # The splitting posets with measured creatures keep the tests with values
@@ -37,7 +37,7 @@ open RandomGuess hiding Table Le
 variable {M : CTM.{u}} {U : ZFSet.{u} → Set ℕ} {D : Params M.carrier} {ι r δ : ZFSet.{u}}
 
 /-- The bound for the number of fixed points in the systems of measured creatures. -/
-private theorem fix_eq (hD : IsMeasured M U D) : D.sys.fix = patt := by
+theorem fix_eq (hD : IsMeasured M U D) : D.sys.fix = patt := by
   have key {N N' : ℕ → ℕ} {r r' : ℕ → ℕ → ℕ → Prop} {s : System Num.P N Num.C r}
       {s' : System Num.P N' Num.C r'} (hN : N = N') (hr : r = r') (h : s ≍ s') :
       s.fix = s'.fix := by

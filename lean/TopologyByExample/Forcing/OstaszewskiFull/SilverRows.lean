@@ -16,7 +16,7 @@ import TopologyByExample.Forcing.MillerModels.CollapseModels
 import TopologyByExample.Forcing.PartitionPromise.Rows
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.OstaszewskiFull.Miller
-import all TopologyByExample.Forcing.OstaszewskiFull.MoreRows
+import TopologyByExample.Forcing.OstaszewskiFull.MoreRows
 
 /-!
 # Models of Miller and Silver forcing with a countably compact dense system

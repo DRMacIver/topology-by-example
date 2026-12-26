@@ -12,7 +12,14 @@ import TopologyByExample.Forcing.JointProfiles.Profiles
 import TopologyByExample.Forcing.SouslinFree.Ground
 import TopologyByExample.Forcing.HereditaryRows.RuleFilters
 import TopologyByExample.Forcing.HereditaryRows.UnboundedBook
-import all TopologyByExample.Forcing.CanjarQSet.Model
+import TopologyByExample.Forcing.CanjarQSet.Model
+import TopologyByExample.Forcing.CanjarIteration.Cardinals
+import TopologyByExample.Forcing.CanjarQSet.Ground
+import TopologyByExample.Forcing.QSetIteration.Model
+import TopologyByExample.Forcing.SouslinExtension.Models
+import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.Universe.Partition
+import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
 # A `Q`-set, a small bounding number and a large splitting number with free or bounded sets

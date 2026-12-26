@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.PartitionForcing.Different.Code
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TreePoset.Params
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.ProperModels.TraceReflect
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # One step of the iteration for codes of wide trees

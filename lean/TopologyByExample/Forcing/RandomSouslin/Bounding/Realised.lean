@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.RandomSouslin.Bounding.Models
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.RandomSouslin.Bounding.Models
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 
@@ -29,7 +29,7 @@ namespace TopologyByExample.Forcing.UniverseProfile
 
 open TransitiveModel
 
-private theorem random_keeping_cell {N : CTM.{u}} (h : RandomKeepingProfile N)
+theorem random_keeping_cell {N : CTM.{u}} (h : RandomKeepingProfile N)
     (p : Bool) (hp : p ↔ ¬ PowerAleph1EqContinuumIn N.carrier) :
     (withoutTree p true false true false true false false).Cell N.carrier := by
   obtain ⟨hs, hb, hd, hn, hc, -, -⟩ := h

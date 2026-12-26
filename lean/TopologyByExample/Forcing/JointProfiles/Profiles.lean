@@ -16,7 +16,7 @@ import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.Universe.Rows
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # The last step of the constructions of universes

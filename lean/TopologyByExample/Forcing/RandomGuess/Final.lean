@@ -26,7 +26,7 @@ namespace TopologyByExample.Forcing.UniverseProfile
 
 open TransitiveModel RandomGuess
 
-private theorem exists_codingGround (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
+theorem exists_codingGround (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
     Nonempty (CodingGround M) :=
   nonempty_codingGround (gchIn_implies_chIn hGCH) fun h ↦
     let ⟨p, hp, H⟩ := exists_oneStep_codePoset h

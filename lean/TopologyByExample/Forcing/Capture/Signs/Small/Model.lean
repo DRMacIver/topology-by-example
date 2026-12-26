@@ -15,7 +15,6 @@ import TopologyByExample.Forcing.RandomExtension.Bounding
 import TopologyByExample.Forcing.Examples.RandomCichonBase
 import TopologyByExample.Forcing.Examples.DominatingNumberBase
 import TopologyByExample.Forcing.Universe.Partition
-import all TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.UniverseSpectrum.Spectrum.Questions
 import TopologyByExample.Forcing.Boolean.Measure
 

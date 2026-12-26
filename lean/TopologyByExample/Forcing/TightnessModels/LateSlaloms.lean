@@ -15,8 +15,8 @@ import TopologyByExample.Forcing.MeasuredQSet.Splitting
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-import all TopologyByExample.Forcing.TightnessModels.ClubFamily
-import all TopologyByExample.Forcing.CreatureQSet.Numbers
+import TopologyByExample.Forcing.TightnessModels.ClubFamily
+import TopologyByExample.Forcing.CreatureQSet.Numbers
 
 /-!
 # Coded families which avoid the slaloms of the measured ground model

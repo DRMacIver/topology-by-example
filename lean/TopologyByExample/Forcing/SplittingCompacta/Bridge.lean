@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.SplittingCompacta.Internal
 public import TopologyByExample.Theorems.SplittingCompacta.Supports
 import TopologyByExample.Forcing.Layer011
-import TopologyByExample.Forcing.Layer013
+public import TopologyByExample.Forcing.Layer013
 import TopologyByExample.Forcing.Layer014
 
 /-!
@@ -22,7 +22,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public noncomputable section
+@[expose] public noncomputable section
 
 namespace TopologyByExample.Forcing.SplittingCompacta
 
@@ -37,16 +37,17 @@ section Codes
 
 variable {α β : Type} {g : α → ZFSet.{0}} {h : β → ZFSet.{0}}
 
-private def enc (g : α → ZFSet.{0}) (A : Set α) : ZFSet.{0} := ZFSet.range fun a : A ↦ g a
+/-- The set of the codes `g a` of the members `a` of `A`. -/
+def enc (g : α → ZFSet.{0}) (A : Set α) : ZFSet.{0} := ZFSet.range fun a : A ↦ g a
 
-private theorem mem_enc {A : Set α} {x : ZFSet.{0}} : x ∈ enc g A ↔ ∃ a ∈ A, g a = x :=
+theorem mem_enc {A : Set α} {x : ZFSet.{0}} : x ∈ enc g A ↔ ∃ a ∈ A, g a = x :=
   ZFSet.mem_range.trans ⟨fun ⟨a, h⟩ ↦ ⟨a, a.property, h⟩, fun ⟨a, ha, h⟩ ↦ ⟨⟨a, ha⟩, h⟩⟩
 
-private theorem code_mem_enc (hg : Function.Injective g) {A : Set α} {a : α} :
+theorem code_mem_enc (hg : Function.Injective g) {A : Set α} {a : α} :
     g a ∈ enc g A ↔ a ∈ A :=
   mem_enc.trans ⟨fun ⟨_, hb, h⟩ ↦ hg h ▸ hb, fun h ↦ ⟨a, h, rfl⟩⟩
 
-private theorem enc_read {B : ZFSet.{0}} (hB : ∀ x ∈ B, ∃ a, g a = x) :
+theorem enc_read {B : ZFSet.{0}} (hB : ∀ x ∈ B, ∃ a, g a = x) :
     enc g {a | g a ∈ B} = B := by
   ext x
   refine mem_enc.trans ⟨?_, fun hx ↦ ?_⟩
@@ -55,28 +56,29 @@ private theorem enc_read {B : ZFSet.{0}} (hB : ∀ x ∈ B, ∃ a, g a = x) :
   · obtain ⟨a, rfl⟩ := hB x hx
     exact ⟨a, hx, rfl⟩
 
-private theorem enc_injective (hg : Function.Injective g) : Function.Injective (enc g) := by
+theorem enc_injective (hg : Function.Injective g) : Function.Injective (enc g) := by
   intro A B hAB
   ext a
   rw [← code_mem_enc hg, hAB, code_mem_enc hg]
 
-private theorem countable_enc (hg : Function.Injective g) {A : Set α} :
+theorem countable_enc (hg : Function.Injective g) {A : Set α} :
     IsCountableIn U (enc g A) ↔ A.Countable := by
   rw [isCountableIn_univ_iff, card_le_aleph0_iff_countable]
   have he : (enc g A : Set ZFSet.{0}) = g '' A := Set.ext fun x ↦ mem_enc
   rw [he]
   exact ⟨fun h ↦ countable_of_injective_of_countable_image hg.injOn h, fun h ↦ h.image _⟩
 
-private def graphCode (g : α → ZFSet.{0}) (h : β → ZFSet.{0}) (f : α → β) : ZFSet.{0} :=
+/-- The graph of `f` in terms of the codes `g` and `h`. -/
+def graphCode (g : α → ZFSet.{0}) (h : β → ZFSet.{0}) (f : α → β) : ZFSet.{0} :=
   ZFSet.range fun a ↦ ZFSet.pair (g a) (h (f a))
 
-private theorem mem_graphCode (hg : Function.Injective g) (hh : Function.Injective h) {f : α → β}
+theorem mem_graphCode (hg : Function.Injective g) (hh : Function.Injective h) {f : α → β}
     {a : α} {b : β} : ZFSet.pair (g a) (h b) ∈ graphCode g h f ↔ f a = b := by
   refine ZFSet.mem_range.trans ⟨fun ⟨c, hc⟩ ↦ ?_, fun hf ↦ ⟨a, by rw [hf]⟩⟩
   obtain ⟨h₁, h₂⟩ := ZFSet.pair_inj.mp hc
   exact hg h₁ ▸ hh h₂
 
-private theorem isFunc_graphCode {A B : ZFSet.{0}} (hg : Function.Injective g)
+theorem isFunc_graphCode {A B : ZFSet.{0}} (hg : Function.Injective g)
     (hA : ∀ x, x ∈ A ↔ ∃ a, g a = x) (hB : ∀ x, x ∈ B ↔ ∃ b, h b = x) (f : α → β) :
     ZFSet.IsFunc A B (graphCode g h f) := by
   refine ⟨fun z hz ↦ ?_, fun x hx ↦ ?_⟩
@@ -88,7 +90,7 @@ private theorem isFunc_graphCode {A B : ZFSet.{0}} (hg : Function.Injective g)
     obtain ⟨h₁, h₂⟩ := ZFSet.pair_inj.mp hc
     rw [← h₂, hg h₁]
 
-private theorem read_func {A B F : ZFSet.{0}} (hh : Function.Injective h)
+theorem read_func {A B F : ZFSet.{0}} (hh : Function.Injective h)
     (hA : ∀ x, x ∈ A ↔ ∃ a, g a = x) (hB : ∀ x, x ∈ B ↔ ∃ b, h b = x) (hF : ZFSet.IsFunc A B F) :
     ∃ f : α → β, ∀ a b, ZFSet.pair (g a) (h b) ∈ F ↔ f a = b := by
   have key (a : α) : ∃ b, ZFSet.pair (g a) (h b) ∈ F := by
@@ -127,7 +129,7 @@ end Codes
 /-- The ordinal of the universe with the number `a`. -/
 def val (a : OmegaOne) : ZFSet.{0} := (toZFSetOrderIso _ a).val
 
-private theorem mem_aleph1 (x : ZFSet.{0}) : x ∈ aleph1In U ↔ ∃ a : OmegaOne, val a = x := by
+theorem mem_aleph1 (x : ZFSet.{0}) : x ∈ aleph1In U ↔ ∃ a : OmegaOne, val a = x := by
   have he : aleph1In U = (Ordinal.omega (((0 : ℕ) : Ordinal.{0}) + 1)).toZFSet := by
     rw [aleph1In_univ, Nat.cast_zero, zero_add]
   rw [he]
@@ -137,25 +139,26 @@ private theorem mem_aleph1 (x : ZFSet.{0}) : x ∈ aleph1In U ↔ ∃ a : OmegaO
 
 theorem val_mem (a : OmegaOne) : val a ∈ aleph1In U := (mem_aleph1 _).mpr ⟨a, rfl⟩
 
-private theorem val_mem_val {a b : OmegaOne} : val a ∈ val b ↔ a < b := toZFSetOrderIso_mem_iff
+theorem val_mem_val {a b : OmegaOne} : val a ∈ val b ↔ a < b := toZFSetOrderIso_mem_iff
 
-private theorem val_injective : Function.Injective val := fun _ _ h ↦ toZFSetOrderIso_injective h
+theorem val_injective : Function.Injective val := fun _ _ h ↦ toZFSetOrderIso_injective h
 
-private theorem mem_val {x : ZFSet.{0}} {a : OmegaOne} : x ∈ val a ↔ ∃ b < a, val b = x := by
+theorem mem_val {x : ZFSet.{0}} {a : OmegaOne} : x ∈ val a ↔ ∃ b < a, val b = x := by
   refine ⟨fun hx ↦ ?_, fun ⟨b, hb, h⟩ ↦ h ▸ val_mem_val.mpr hb⟩
   obtain ⟨b, rfl⟩ := (mem_aleph1 x).mp
     (isOrdinal_aleph1In.isTransitive _ ((mem_aleph1 _).mpr ⟨a, rfl⟩) hx)
   exact ⟨b, val_mem_val.mp hx, rfl⟩
 
-private theorem val_num (n : ℕ) : val (num n) = zfNat n := by
+theorem val_num (n : ℕ) : val (num n) = zfNat n := by
   rw [val, coe_toZFSetOrderIso, num, zfNat_eq_toZFSet, OrderIso.symm_apply_apply]
 
-private def pr (p : OmegaOne × OmegaOne) : ZFSet.{0} := ZFSet.pair (val p.1) (val p.2)
+/-- The code of a pair of countable ordinals. -/
+def pr (p : OmegaOne × OmegaOne) : ZFSet.{0} := ZFSet.pair (val p.1) (val p.2)
 
 private theorem pr_injective : Function.Injective pr := fun _ _ h ↦
   Prod.ext (val_injective (ZFSet.pair_inj.mp h).1) (val_injective (ZFSet.pair_inj.mp h).2)
 
-private theorem pair_mem_enc {E : Set (OmegaOne × OmegaOne)} {u v : OmegaOne} :
+theorem pair_mem_enc {E : Set (OmegaOne × OmegaOne)} {u v : OmegaOne} :
     ZFSet.pair (val u) (val v) ∈ enc pr E ↔ (u, v) ∈ E :=
   code_mem_enc (g := pr) pr_injective (a := (u, v))
 

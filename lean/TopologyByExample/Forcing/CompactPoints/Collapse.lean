@@ -16,7 +16,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Sacks.Luzin
 import TopologyByExample.Forcing.SequentialModels.FreeTransfer
 import TopologyByExample.Forcing.PowerCollapse.Structure
-import all TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
 # Sequentially compact families of ultrafilters, after a collapse

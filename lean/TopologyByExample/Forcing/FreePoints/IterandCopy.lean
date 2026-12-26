@@ -11,7 +11,7 @@ import TopologyByExample.Forcing.Constructible.Condensation
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.PartitionForcing.Hereditary
+import TopologyByExample.Forcing.PartitionForcing.Hereditary
 
 /-!
 # Copies of a poset on a large set of pairs

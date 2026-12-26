@@ -12,10 +12,9 @@ public import TopologyByExample.Forcing.MillerModels.EventuallyDifferent
 import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.Layer018
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import all TopologyByExample.Forcing.Examples.RandomCichonBase
-import all TopologyByExample.Forcing.SplittingCompacta.Random
-import all TopologyByExample.Forcing.SplittingCompacta.RandomPart
+import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
+import TopologyByExample.Forcing.Examples.RandomCichonBase
+import TopologyByExample.Forcing.SplittingCompacta.Random
 
 /-!
 # Eventually different functions from random reals

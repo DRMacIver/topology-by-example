@@ -139,7 +139,7 @@ private theorem exists_reach_mem (hm : Model V θ N) (hQN : Has N Q) (hJN : J �
   have hgr := grid_in hm hQN
   have hne : ∃ a, a ∈ N := ⟨_, hω⟩
   refine ⟨ZFSet.sep (fun z ↦ ∃ j ∈ ZFSet.omega, ∃ k ∈ ZFSet.omega, z = ZFSet.pair j k ∧
-    Reach J j k) grid, sep_mem_model hm hgr (by unfold Reach; bdef hne), fun j ↦ ?_,
+    Reach J j k) grid, sep_mem_model hm hgr (by unfold Decisive.Reach; bdef hne), fun j ↦ ?_,
       fun j _ k _ h ↦ ?_⟩
   · obtain ⟨k, hk⟩ := exists_reach hJ j
     exact ⟨k, ZFSet.mem_sep.mpr ⟨nat_grid j k, _, zfNat_mem_omega j, _, zfNat_mem_omega k, rfl,

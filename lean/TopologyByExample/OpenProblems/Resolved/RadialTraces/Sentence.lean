@@ -6,8 +6,8 @@ Authors: David R. MacIver, Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Model
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import all TopologyByExample.Forcing.HechlerIteration.Ground
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.HechlerIteration.Ground
 
 /-!
 # A sentence for the two-family trace principle

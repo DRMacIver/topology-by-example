@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Universe.Partition
 public import TopologyByExample.Forcing.Examples.RandomModel
 public import TopologyByExample.Forcing.Universe.Borel
-import all TopologyByExample.Forcing.Universe.Borel
-import all TopologyByExample.Forcing.Universe.Partition
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Internal.Naturals
 
@@ -31,7 +29,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -56,27 +54,27 @@ def Reads (H y x : ZFSet.{u}) : Prop :=
   ∀ s ∈ rndBinSeqs, s ⊆ y → ∀ t ∈ rndBinSeqs, ZFSet.pair s t ∈ H → t ⊆ x
 
 /-- Every function from `ω` to `ω` in `N` is everywhere below one in `M`. -/
-private def Bounds (M N : Set ZFSet.{u}) : Prop :=
+def Bounds (M N : Set ZFSet.{u}) : Prop :=
   ∀ a : ℕ → ℕ, BorelIn.code.{u} a ∈ N → ∃ b : ℕ → ℕ, BorelIn.code.{u} b ∈ M ∧ ∀ n, a n ≤ b n
 
-private theorem exists_dom {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs) :
+theorem exists_dom {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs) :
     ∃ n : ℕ, dom s = zfNat n ∧ ZFSet.IsFunc (zfNat n) (zfNat 2) s := by
   obtain ⟨m, hm, hf⟩ := mem_finSeqs.mp hs
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hm
   exact ⟨n, dom_eq_of_isFunc hf, hf⟩
 
-private theorem dom_str {M : Set ZFSet.{u}} [TransitiveModel M] {x : ZFSet.{u}}
+theorem dom_str {M : Set ZFSet.{u}} [TransitiveModel M] {x : ZFSet.{u}}
     (hx : x ∈ cantorRealsIn M) (n : ℕ) : dom (str x n) = zfNat n :=
   dom_eq_of_isFunc ((mem_rndLevel (zfNat_mem_omega n)).mp
     (restrict_mem_rndLevel_of_cantor (mem_cantorRealsIn.mp hx).2 n))
 
-private theorem eq_str_dom {M : Set ZFSet.{u}} [TransitiveModel M] {x s : ZFSet.{u}} {n : ℕ}
+theorem eq_str_dom {M : Set ZFSet.{u}} [TransitiveModel M] {x s : ZFSet.{u}} {n : ℕ}
     (hx : x ∈ cantorRealsIn M) (hs : s ∈ rndBinSeqs) (h : s ⊆ x) (hd : dom s = zfNat n) :
     s = str x n := by
   rw [eq_restrict_of_subset_cantor (mem_cantorRealsIn.mp hx).2 hs h, hd, str]
 
 /-- A string is the restriction of each longer string. -/
-private theorem eq_restrict {s t : ZFSet.{u}} (hs : s ∈ rndBinSeqs) (ht : t ∈ rndBinSeqs)
+theorem eq_restrict {s t : ZFSet.{u}} (hs : s ∈ rndBinSeqs) (ht : t ∈ rndBinSeqs)
     (h : s ⊆ t) : s = restrict t (dom s) := by
   obtain ⟨n, hn, hf⟩ := exists_dom hs
   obtain ⟨m, hm, hg⟩ := exists_dom ht
@@ -90,7 +88,7 @@ private theorem eq_restrict {s t : ZFSet.{u}} (hs : s ∈ rndBinSeqs) (ht : t �
 theorem restrict_mem {t m : ZFSet.{u}} (ht : t ∈ rndBinSeqs) (hm : m ∈ ZFSet.omega)
     (h : m ⊆ dom t) : restrict t m ∈ rndBinSeqs := rndBinSeqs_isPrunedTree.1.2 t ht m hm h
 
-private theorem down_iff {T : ZFSet.{u}} : Down T ↔ rndIsTree T := by
+theorem down_iff {T : ZFSet.{u}} : Down T ↔ rndIsTree T := by
   refine ⟨fun h ↦ ⟨h.1, fun s hs m hm hd ↦ h.2 s hs _ (restrict_mem (h.1 hs) hm hd)
     fun p hp ↦ (mem_restrict.mp hp).1⟩, fun h ↦ ⟨h.1, fun t ht s hs hst ↦ ?_⟩⟩
   obtain ⟨n, hn, -⟩ := exists_dom hs
@@ -107,7 +105,7 @@ private theorem dom_restrict {t : ZFSet.{u}} {m n : ℕ} (hd : dom t = zfNat n) 
   · obtain ⟨b, hb⟩ := mem_dom.mp (hd ▸ zfNat_subset_iff.mpr h hi)
     exact mem_dom.mpr ⟨b, pair_mem_restrict.mpr ⟨hb, hi⟩⟩
 
-private theorem not_inTreeBody {M : Set ZFSet.{u}} [TransitiveModel M] {x T : ZFSet.{u}}
+theorem not_inTreeBody {M : Set ZFSet.{u}} [TransitiveModel M] {x T : ZFSet.{u}}
     (hx : x ∈ cantorRealsIn M) : ¬ InTreeBody x T ↔ ∃ n : ℕ, str x n ∉ T := by
   rw [inTreeBody_iff_restrict (mem_cantorRealsIn.mp hx).2, not_forall]
   exact Iff.rfl
@@ -127,7 +125,7 @@ section Models
 
 variable {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
 
-private theorem bounds_of_eventually
+theorem bounds_of_eventually
     (h : ∀ g ∈ omegaFunsIn N, ∃ f ∈ omegaFunsIn M, EventuallyLe g f) : Bounds M N := by
   intro a ha
   obtain ⟨f, hf, k, hk, hle⟩ := h _ (code_mem_iff.mpr ha)
@@ -159,7 +157,7 @@ private theorem bounds_of_eventually
 
 /-- If a real avoids countably many old closed sets, some old closed set contains it and is
 disjoint from all of them. -/
-private theorem exists_closed (hs : M ⊆ N) (hb : Bounds M N) {𝒜 x : ZFSet.{u}} (h𝒜 : 𝒜 ∈ M)
+theorem exists_closed (hs : M ⊆ N) (hb : Bounds M N) {𝒜 x : ZFSet.{u}} (h𝒜 : 𝒜 ∈ M)
     (hc : IsCountableIn M 𝒜) (hd : ∀ A ∈ 𝒜, Down A) (hx : x ∈ cantorRealsIn N)
     (hxA : ∀ A ∈ 𝒜, ¬ InTreeBody x A) :
     ∃ K ∈ M, Down K ∧ InTreeBody x K ∧ ∀ A ∈ 𝒜, Apart K A := by
@@ -213,7 +211,7 @@ private theorem exists_closed (hs : M ⊆ N) (hb : Bounds M N) {𝒜 x : ZFSet.{
 
 /-- If the values of `x` are decided by the membership of `y` in countably many old closed sets,
 some old relation between strings reads `x` from `y`. -/
-private theorem exists_reading (hs : M ⊆ N) (hb : Bounds M N) {x y Z : ZFSet.{u}}
+theorem exists_reading (hs : M ⊆ N) (hb : Bounds M N) {x y Z : ZFSet.{u}}
     (hx : x ∈ cantorRealsIn N) (hy : y ∈ cantorRealsIn N) (hZ : Z ∈ M)
     (h1 : ∀ n : ℕ, ∀ b ∈ zfNat.{u} 2, ZFSet.pair (zfNat n) b ∈ x → ∃ k : ℕ, ∀ l : ℕ,
       ZFSet.pair (ZFSet.pair (zfNat n) b) (ZFSet.pair (zfNat k) (str y l)) ∈ Z)

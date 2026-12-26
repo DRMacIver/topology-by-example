@@ -7,10 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.Examples.RandomCichonBase
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.Examples.RandomCichonBase
+import TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Examples.RandomModel
 import TopologyByExample.Forcing.Internal.HTheta
 
 /-!
@@ -213,7 +211,7 @@ def fsRndEffSub (M : Set ZFSet.{u}) [TransitiveModel M]
 def fsRndMeas (T : ZFSet.{u}) : ℝ :=
   ⨅ n : ℕ, ((cantorLevelSet T n).card : ℝ) / (2 : ℝ) ^ n
 
-private theorem fsRndMeas_eq_rndMeas (T : ZFSet.{u}) : fsRndMeas T = rndMeas T := by
+theorem fsRndMeas_eq_rndMeas (T : ZFSet.{u}) : fsRndMeas T = rndMeas T := by
   unfold fsRndMeas rndMeas rndDensity
   congr 1; funext n
   have hEq : cantorLevelSet T n = rndLevelSet T n := by

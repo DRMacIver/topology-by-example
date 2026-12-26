@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Copies of Hechler forcing with fixed codes
@@ -108,7 +108,7 @@ private def Raw' (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
         (v = u ∧ a = k) ∨ (v ≠ u ∧ a = ∅)) → ZFSet.pair n (ZFSet.pair t φ) ∈ e
 
 private theorem pureFormula_raw' : PureFormula Raw'.{u} := by
-  have c (ξ s φ e : ℕ) := (code.{u} ξ s φ e).toPureFormula
+  have c (ξ s φ e : ℕ) := (pair_pair_mem.{u} ξ s φ e).toPureFormula
   have f (w φ p : ℕ) := (PureDelta0.isFunc.{u} p w φ).toPureFormula
   -- after the quantifiers the parameters are `e, c, F, w, R, O`
   have h1 := PureFormula.ball 5 (PureFormula.bex 3 (PureFormula.ex ((f 6 0 5).and (c 2 1 0 3))))
@@ -393,7 +393,7 @@ theorem exists_coded_copy (hCH : CHIn N) (hJ : J ∈ N) :
   have hR : R ∈ N := by
     have hraw := PureDelta0.bex.{u} 1 (PureDelta0.bex 2 ((PureDelta0.isPair 1 0 2).and
       (PureDelta0.bex 4 (PureDelta0.bex 5 (PureDelta0.bex 7 (PureDelta0.bex 8
-        ((code 5 3 1 10).and ((code 4 2 0 10).and (delta0_le 11 8 2 3 1 0)))))))))
+        ((pair_pair_mem 5 3 1 10).and ((pair_pair_mem 4 2 0 10).and (delta0_le 11 8 2 3 1 0)))))))))
     refine sep_mem_of_definable ((hraw.toDefinable1 (M := N) [aleph1In N, FS, F, e, ZFSet.omega]
       fun z hz ↦ ?_).of_iff fun p hp ↦ ?_) (prod_mem h1 h1)
     · simp only [List.mem_cons, List.not_mem_nil, or_false] at hz

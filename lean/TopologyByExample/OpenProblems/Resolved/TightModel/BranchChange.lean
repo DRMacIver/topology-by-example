@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Campaign
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Splice
-import all TopologyByExample.Forcing.CoherentTree.Branches
-import all TopologyByExample.Forcing.SouslinPair.Coherent
+import TopologyByExample.Forcing.CoherentTree.Branches
+import TopologyByExample.Forcing.SouslinPair.Coherent
 
 /-!
 # Reading shifted branches by positive labels

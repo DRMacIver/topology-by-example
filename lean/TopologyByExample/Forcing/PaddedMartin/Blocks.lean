@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.LongMixedTower.WideNames
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.PPoint.CH
+import TopologyByExample.Forcing.PPoint.CH
 
 /-!
 # A schedule of ω₂ blocks of size ℵ₃

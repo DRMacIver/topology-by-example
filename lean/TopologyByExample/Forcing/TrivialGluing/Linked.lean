@@ -40,6 +40,7 @@ namespace TopologyByExample.TrivialGluing
 open Forcing Forcing.TransitiveModel Forcing.FilterMiller Forcing.RowHitting
 open Forcing.TrivialInPowerRows
 open LaverHitting (choices)
+open TopologyByExample.Forcing (isOrdinal_omega)
 
 /-- The poset is a union of countably many linked sets, by a relation in the model between
 conditions and natural numbers. -/

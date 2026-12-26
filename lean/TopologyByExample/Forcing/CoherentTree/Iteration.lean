@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Book
-import all TopologyByExample.Forcing.CoherentTree.Twist
-import all TopologyByExample.Forcing.CoherentTree.Book
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.CoherentTree.Twist
+import TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.Boolean.Product.Generic
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.SouslinPair.Coherent
@@ -118,11 +117,11 @@ previous stages. -/
 variable {T : ForcingPoset M.carrier}
 
 /-- `q` is the restriction of `p` to `β`. -/
-private def Res (M : Set ZFSet.{u}) [TransitiveModel M] (β p q : ZFSet.{u}) : Prop :=
+@[expose] def Res (M : Set ZFSet.{u}) [TransitiveModel M] (β p q : ZFSet.{u}) : Prop :=
   (∀ w ∈ q, w ∈ p ∧ ∃ γ ∈ β, ∃ η ∈ aleph1In M, w = ZFSet.pair γ η) ∧
     ∀ w ∈ p, (∃ γ ∈ β, ∃ η ∈ aleph1In M, w = ZFSet.pair γ η) → w ∈ q
 
-private theorem res_iff {M : Set ZFSet.{u}} [TransitiveModel M] {α β p q : ZFSet.{u}} (hα : α ∈ M)
+theorem res_iff {M : Set ZFSet.{u}} [TransitiveModel M] {α β p q : ZFSet.{u}} (hα : α ∈ M)
     (hp : p ∈ fsDomain M α) : Res M β p q ↔ q = restrict p β := by
   have hsub := ((mem_fsDomain hα).mp hp).2.1
   constructor
@@ -171,13 +170,13 @@ private theorem compat_of_value (hβ : β ∈ aleph2In M.carrier)
 
 /-- The condition of the member of `A` with the index `ξ` has the value `η` at `β`, and its two
 coordinates belong to the filters `K` and `b`. A missing value is replaced by `∅`. -/
-private def Val (M : Set ZFSet.{u}) [TransitiveModel M] (β A e K b ξ η : ZFSet.{u}) : Prop :=
+@[expose] def Val (M : Set ZFSet.{u}) [TransitiveModel M] (β A e K b ξ η : ZFSet.{u}) : Prop :=
   ∃ x ∈ A, ZFSet.pair ξ x ∈ e ∧ ∃ p ∈ fsDomain M (insert β β), ∃ t ∈ b,
     x = ZFSet.pair p t ∧ (∃ q ∈ K, Res M β p q) ∧
       ∃ d ∈ ({β} : ZFSet.{u}), ZFSet.pair d η ∈ p ∨
         (η = ∅ ∧ ∀ ζ ∈ aleph1In M, ZFSet.pair d ζ ∉ p)
 
-private theorem definable2_val {M L : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel L]
+theorem definable2_val {M L : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel L]
     (h0L : M ⊆ L) {β A e K b : ZFSet.{u}} (hβM : β ∈ M) (hA : A ∈ M) (he : e ∈ M) (hKL : K ∈ L)
     (hbL : b ∈ L) : Definable2 L (Val M β A e K b) := by
   have h1 := aleph1In_mem (M := M)

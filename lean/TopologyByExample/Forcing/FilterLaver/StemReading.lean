@@ -12,7 +12,6 @@ import TopologyByExample.Forcing.MeasuredQSet.Arith
 import TopologyByExample.Forcing.FilterMiller.Coding
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.RandomGuess.Weight
-import all TopologyByExample.Forcing.RandomKept.Reading
 
 /-!
 # Pure extensions with convergent relative measures

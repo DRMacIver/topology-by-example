@@ -12,7 +12,7 @@ public import TopologyByExample.Forcing.SequentialModels.NamedOrder
 public import TopologyByExample.Forcing.FreePoints.SmallNames
 import TopologyByExample.Forcing.Miller.Stage
 import TopologyByExample.Forcing.FreePoints.FamilyNames
-import all TopologyByExample.Forcing.PartitionPromise.Iterand
+import TopologyByExample.Forcing.PartitionPromise.Iterand
 
 /-!
 # The forcing with promises with small names for its conditions

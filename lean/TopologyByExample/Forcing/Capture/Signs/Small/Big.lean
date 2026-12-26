@@ -76,7 +76,7 @@ theorem Ticket.Valid.has_of_many {u : Ticket q j} (h : u.Valid d)
   obtain ⟨D, hd⟩ := h.restrict hj hs (hc.trans (Nat.mul_le_mul_left _ hk))
   exact ⟨_, hd, he⟩
 
-private theorem dichotomy {α : Type*} (C : Finset α) (P Q : α → Prop)
+theorem dichotomy {α : Type*} (C : Finset α) (P Q : α → Prop)
     (h : ∀ i ∈ C, P i ∨ Q i) : Code.Many C 2 P ∨ Code.Many C 2 Q := by
   classical
   by_cases he : C.card ≤ (C.filter P).card * 2

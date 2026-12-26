@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.DiamondModels.SouslinColumns
 public import TopologyByExample.Forcing.JointProfiles.Profiles
-import all TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
+import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
 import TopologyByExample.Forcing.ConvergenceModels.LastStep
 import TopologyByExample.Forcing.Examples.NSVGammaNModel
 import TopologyByExample.Forcing.Internal.Club
@@ -138,19 +138,19 @@ theorem splitsAt_of_column {f : ℕ → ℕ} (hf : Function.Injective f)
       refine Set.Finite.of_finite_image ((Set.finite_Iic m).subset ?_) hf.injOn
       rintro _ ⟨i, hi, rfl⟩
       by_contra hlt
-      exact hno _ (zfNat_mem_omega _) ((zfNat_mem_zfNat_iff _ _).mpr (not_le.mp hlt))
+      exact hno _ (zfNat_mem_omega _) (zfNat_mem_iff.mpr (not_le.mp hlt))
         ((hch _).mpr ⟨i, rfl, hi⟩)
     obtain ⟨B, hB⟩ := hfin.bddAbove
     obtain ⟨n, hn, hBn, hc⟩ := hinf _ (zfNat_mem_omega B)
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-    exact (hB hc).not_gt ((zfNat_mem_zfNat_iff _ _).mp hBn)
+    exact (hB hc).not_gt (zfNat_mem_iff.mp hBn)
   obtain ⟨B, hB⟩ := ((Set.finite_Iic m).image f).bddAbove
   obtain ⟨n, hn, hBn, hT, hc⟩ := h key l hl _ (zfNat_mem_omega B)
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
   obtain ⟨i, rfl, hi⟩ := (hch n).mp hc
-  refine ⟨_, zfNat_mem_omega i, (zfNat_mem_zfNat_iff _ _).mpr ?_, hH i l hl hT, hi⟩
+  refine ⟨_, zfNat_mem_omega i, zfNat_mem_iff.mpr ?_, hH i l hl hT, hi⟩
   by_contra hlt
-  exact (hB ⟨i, not_lt.mp hlt, rfl⟩).not_gt ((zfNat_mem_zfNat_iff _ _).mp hBn)
+  exact (hB ⟨i, not_lt.mp hlt, rfl⟩).not_gt (zfNat_mem_iff.mp hBn)
 
 /-- The restriction of a node to a smaller ordinal is a node. -/
 theorem exists_restriction {M : Set ZFSet.{u}} [TransitiveModel M]

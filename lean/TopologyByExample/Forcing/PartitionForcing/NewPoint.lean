@@ -27,9 +27,9 @@ namespace TopologyByExample.Forcing.PartitionForcing
 open TransitiveModel
 
 /-- All nodes of the tree `T` are comparable with its node `t`. -/
-private def Stem (T t : ZFSet.{u}) : Prop := t ∈ T ∧ ∀ v ∈ T, v ⊆ t ∨ t ⊆ v
+def Stem (T t : ZFSet.{u}) : Prop := t ∈ T ∧ ∀ v ∈ T, v ⊆ t ∨ t ⊆ v
 
-private theorem stem_subtree {T t : ZFSet.{u}} (ht : t ∈ T) :
+theorem stem_subtree {T t : ZFSet.{u}} (ht : t ∈ T) :
     Stem (sacksSubtree T t) t :=
   ⟨ZFSet.mem_sep.mpr ⟨ht, .inl fun _ h ↦ h⟩, fun _ hv ↦ (ZFSet.mem_sep.mp hv).2⟩
 

@@ -10,10 +10,10 @@ import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.QSetIteration.Limit
 import TopologyByExample.Forcing.QSetIteration.Preserve
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.HechlerIteration.Preserve
-import all TopologyByExample.Forcing.TowerQSet.Narrow
+import TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.HechlerIteration.Preserve
+import TopologyByExample.Forcing.TowerQSet.Narrow
 
 /-!
 # Narrow families from an intermediate stage
@@ -50,7 +50,7 @@ private theorem projected_mem {N : Set ZFSet.{u}} [TransitiveModel N]
       (PureDelta0.bex 5 (delta0_isRestrict 0 1 2)))).toDefinable2 (M := N) [P, F, g]
         (by simp [hP, hF, hg])).of_iff fun _ _ ↦ Iff.rfl
   refine ⟨_, pairSep_mem hd hK omega_mem, fun β hβ j hj ↦
-    Filling.pair_mem_pairSep.trans ?_⟩
+    pair_mem_pairSep.trans ?_⟩
   constructor
   · rintro ⟨-, -, q, hq, hqF, r, hr, he⟩
     obtain rfl := isRestrict_iff.mp he

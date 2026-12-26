@@ -8,11 +8,12 @@ module
 public import TopologyByExample.Forcing.HechlerSouslin.Preserve
 public import TopologyByExample.Forcing.HechlerQSet.Step
 import TopologyByExample.Forcing.PPoint.Chain
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerIteration.Ground
-import all TopologyByExample.Forcing.HechlerIteration.Preserve
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerIteration.Ground
+import TopologyByExample.Forcing.HechlerIteration.Preserve
+import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Towers in finite support iterations
@@ -60,7 +61,7 @@ section Uniform
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
 /-- One index serves for countably many sets. -/
-private theorem exists_uniform_index {A I W : ZFSet.{u}}
+theorem exists_uniform_index {A I W : ZFSet.{u}}
     (hA : A ∈ N) (hI : I ∈ N) (hc : IsCountableIn N I) (hW : W ∈ N)
     (h : ∀ i ∈ I, Often (fun j ↦ ZFSet.pair i j ∈ W) → ∃ ξ ∈ aleph1In N, ∀ η ∈ aleph1In N,
       ξ ∈ η → Hits A η fun j ↦ ZFSet.pair i j ∈ W) :
@@ -134,7 +135,7 @@ private theorem limit {A α : ZFSet.{u}} (hA : A ∈ M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (fsIterPoset M.carrier book hb hbf α hα) G) :
     Narrow (M.extend _ hG).carrier A (aleph1In M.carrier) := by
   intro x hx ho
-  obtain ⟨Γ, hΓ, hΓx, S, hS, hSc, hΓS⟩ := exists_code M hb hbf hα hG hx
+  obtain ⟨Γ, hΓ, hΓx, S, hS, hSc, hΓS⟩ := exists_code_of_subset_omega M hb hbf hα hG hx
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
     ccc_aleph1In_eq M _ (fsIter_hasCCC M hb hbf α hα) hG
@@ -263,7 +264,7 @@ theorem narrow_step {A β : ZFSet.{u}} (hA : A ∈ M.carrier) (hβ : β ∈ alep
       (apply book β) (genericSet (FSBook.before M hb hbf hβ) (FSCond.res M.carrier G β)))) :
     Narrow (M.extend _ hG).carrier A (aleph1In M.carrier) := by
   intro x hx ho
-  obtain ⟨Γ, hΓ, hΓx, -⟩ := exists_code M hb hbf hα hG hx
+  obtain ⟨Γ, hΓ, hΓx, -⟩ := exists_code_of_subset_omega M hb hbf hα hG hx
   let P := fsIterPoset M.carrier book hb hbf (insert β β) hα
   let K := FSCond.res M.carrier G β
   let N := (M.extend _ hK).carrier

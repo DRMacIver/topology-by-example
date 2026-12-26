@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.LongMixedTower.WidePad
 public import TopologyByExample.Forcing.HechlerIteration.Step
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.HechlerSouslin.Traces
+import TopologyByExample.Forcing.HechlerSouslin.Traces
 
 /-!
 # Test sets for posets with countable traces

@@ -15,7 +15,7 @@ import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Centred families at limit stages of finite support iterations

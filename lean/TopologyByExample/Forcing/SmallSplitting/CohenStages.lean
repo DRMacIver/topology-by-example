@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.SmallSplitting.ManySplit
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.LargeMAModel
-import all TopologyByExample.Forcing.HechlerIteration.Ground
+import TopologyByExample.Forcing.Examples.LargeMAModel
+import TopologyByExample.Forcing.HechlerIteration.Ground
 
 /-!
 # Cohen stages in iterations with an arbitrary bookkeeping function

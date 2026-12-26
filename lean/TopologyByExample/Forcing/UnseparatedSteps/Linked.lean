@@ -74,7 +74,7 @@ theorem HasLinkedColouring.rowPreservingFor (h : HasLinkedColouring V Q) {p : ZF
   have hnω := (ZFSet.pair_mem_prod.mp (hcf.1 hn)).2
   have hUi {i : ZFSet.{u}} : i ∈ sec U n ↔ i ∈ ZFSet.omega ∧ ∀ z ∈ Q.P, ZFSet.pair z n ∈ c →
       ∃ a ∈ Q.P, Q.Le a z ∧ ZFSet.pair a i ∈ D := by
-    refine ZFSet.mem_sep.trans (and_congr_right fun hi ↦ Filling.pair_mem_pairSep.trans ?_)
+    refine ZFSet.mem_sep.trans (and_congr_right fun hi ↦ pair_mem_pairSep.trans ?_)
     exact ⟨fun h z hz hzn ↦ by
       obtain ⟨a, ha, haz, h⟩ := h.2.2 z hz hzn
       exact ⟨a, ha, haz, h⟩, fun h ↦ ⟨hnω, hi, fun z hz hzn ↦ by
@@ -83,18 +83,18 @@ theorem HasLinkedColouring.rowPreservingFor (h : HasLinkedColouring V Q) {p : ZF
   obtain ⟨i, hi, hiH⟩ := hit n hnω ⟨ZFSet.sep_subset, fun m hm ↦ by
     -- conditions of one colour do not exclude both codes
     obtain ⟨i₀, hi₀, hm₀⟩ := hp.exists_code hm empty_mem_zfNat_two
-    obtain ⟨i₁, hi₁, hm₁⟩ := hp.exists_code hm one_mem_zfNat_two
+    obtain ⟨i₁, hi₁, hm₁⟩ := hp.exists_code hm zfNat_one_mem_two
     by_contra! hno
     have hex {i d : ZFSet.{u}} (hi : i ∈ ZFSet.omega) (hd : d ∈ zfNat.{u} 2)
         (h : ZFSet.pair (ZFSet.pair m d) i ∈ p) : ∃ z ∈ Q.P, ZFSet.pair z n ∈ c ∧
           ∀ a ∈ Q.P, Q.Le a z → ZFSet.pair a i ∉ D := by
       by_contra! h'
-      exact hno i (hUi.mpr ⟨hi, h'⟩) (Filling.pair_mem_pairSep.mpr ⟨hm, hi, d, hd, h⟩)
+      exact hno i (hUi.mpr ⟨hi, h'⟩) (pair_mem_pairSep.mpr ⟨hm, hi, d, hd, h⟩)
     obtain ⟨z₀, hz₀, hc₀, h₀⟩ := hex hi₀ empty_mem_zfNat_two hm₀
-    obtain ⟨z₁, hz₁, hc₁, h₁⟩ := hex hi₁ one_mem_zfNat_two hm₁
+    obtain ⟨z₁, hz₁, hc₁, h₁⟩ := hex hi₁ zfNat_one_mem_two hm₁
     obtain ⟨r, hr, hr₀, hr₁⟩ := hlink z₀ hz₀ z₁ hz₁ n hc₀ hc₁
     obtain ⟨i, hi, hmi, a, ha, har, haD⟩ := hDt r hr m hm
-    obtain ⟨-, -, d, hd, hdi⟩ := Filling.pair_mem_pairSep.mp hmi
+    obtain ⟨-, -, d, hd, hdi⟩ := pair_mem_pairSep.mp hmi
     rcases mem_zfNat_two_iff.mp hd with rfl | rfl
     · obtain rfl := (isFunction_of_isFunc hp.1).2 _ _ _ hdi hm₀
       exact h₀ a ha (har.trans hr₀) haD
@@ -115,7 +115,7 @@ theorem HasLinkedColouring.of_isCopy (h : HasLinkedColouring V Q) {π : ZFSet.{u
   have hd : d ∈ V := pairSep_mem (by zfdef) R.P_mem omega_mem
   have hdi {a n : ZFSet.{u}} (ha : a ∈ R.P) : ZFSet.pair a n ∈ d ↔
       ZFSet.pair (apply π a) n ∈ c := by
-    refine Filling.pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨ha, (ZFSet.pair_mem_prod.mp (hcf.1 h)).2,
+    refine pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨ha, (ZFSet.pair_mem_prod.mp (hcf.1 h)).2,
       _, C.map_mem ha, (C.pair_iff ha).mpr rfl, h⟩⟩
     rintro ⟨-, -, q, -, hq, h⟩
     exact (C.pair_iff ha).mp hq ▸ h
@@ -141,7 +141,7 @@ theorem hasLinkedColouring_of_stems
     ZFSet.pair s n ∈ J) Q.P ZFSet.omega
   have hcm {x n : ZFSet.{u}} : ZFSet.pair x n ∈ c ↔ x ∈ Q.P ∧ n ∈ ZFSet.omega.{u} ∧
       ∃ s ∈ finSeqs ZFSet.omega.{u}, HasStem s x ∧ ZFSet.pair s n ∈ J :=
-    Filling.pair_mem_pairSep
+    pair_mem_pairSep
   have hc : c ∈ V := pairSep_mem (by unfold HasStem; zfdef) hP omega_mem
   refine ⟨c, hc, ⟨fun z hz ↦ ?_, fun x hx ↦ ?_⟩, fun x _ y _ n hx hy ↦ ?_⟩
   · obtain ⟨x, hx, n, hn, rfl, -⟩ := ZFSet.mem_pairSep.mp hz

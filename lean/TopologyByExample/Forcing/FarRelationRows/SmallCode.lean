@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.SequentialModels.CodedOrder
 public import TopologyByExample.Forcing.PartitionForcing.Hereditary
-import all TopologyByExample.Forcing.PartitionForcing.Hereditary
 import TopologyByExample.Forcing.Layer018
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.Constructible.Condensation

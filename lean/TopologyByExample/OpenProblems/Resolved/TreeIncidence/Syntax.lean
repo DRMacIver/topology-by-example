@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Split
 public import TopologyByExample.Forcing.CoherentTree.Truth
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 import TopologyByExample.Forcing.Proper.Basic
 
 /-!
@@ -27,7 +27,6 @@ Deklan Webster.
 namespace TopologyByExample.Forcing.Incidence
 
 open TransitiveModel PureDelta0
-
 
 /-- Sets of the universe used for the certificate. -/
 abbrev Z := ZFSet.{0}

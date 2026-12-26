@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomKept.Labels
 public import TopologyByExample.Forcing.FilterLaver.StemListing
-import all TopologyByExample.Forcing.FilterLaver.StemChoose
+import TopologyByExample.Forcing.FilterLaver.StemChoose
 import TopologyByExample.Forcing.MeasuredQSet.Arith
 import TopologyByExample.Forcing.PartitionForcing.Definability
 

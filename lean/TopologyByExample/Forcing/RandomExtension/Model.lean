@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
 public import TopologyByExample.Forcing.LargePower.Ground
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import TopologyByExample.Forcing.RandomExtension.Bounding
 import TopologyByExample.Forcing.RandomExtension.Splitting
 
@@ -42,11 +41,11 @@ section Arithmetic
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- If `𝔠 ≤ ℵ₂`, there are at most `ℵ₂` countable sequences in `ℵ₂`. -/
-private theorem hasInjectionIn_omega_aleph2
+theorem hasInjectionIn_omega_aleph2
     (hc : HasInjectionIn M (powersetIn M ZFSet.omega) (aleph2In M)) :
     HasInjectionIn M (funsIn M ZFSet.omega (aleph2In M)) (aleph2In M) := by
   by_cases hCH : CHIn M
-  · exact b3_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH
+  · exact b2_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH
   have hW : ZFSet.omega.{u} ∈ M := omega_mem
   have hP := powersetIn_mem hW
   have hWW := prod_mem hW hW
@@ -58,21 +57,6 @@ private theorem hasInjectionIn_omega_aleph2
       (hasInjectionIn_funsIn_powersetIn hW hW)
       (hasInjectionIn_trans (powersetIn_mem hWW) hP aleph2In_mem
         (hasInjectionIn_powersetIn_of_hasInjectionIn hWW hW hasInjectionIn_omega_prod_omega) hc))
-
-/-- If `2^ℵ₁ ≤ ℵ₂`, there are at most `ℵ₂` sequences of length `ℵ₁` in `ℵ₂`. -/
-private theorem hasInjectionIn_aleph1_aleph2
-    (hc : HasInjectionIn M (powersetIn M (aleph1In M)) (aleph2In M)) :
-    HasInjectionIn M (funsIn M (aleph1In M) (aleph2In M)) (aleph2In M) := by
-  have h1 : aleph1In M ∈ M := aleph1In_mem
-  have hP := powersetIn_mem h1
-  have h11 := prod_mem h1 h1
-  exact hasInjectionIn_trans (funsIn_mem h1 aleph2In_mem) (funsIn_mem h1 hP) aleph2In_mem
-    (hasInjectionIn_funsIn_of_codomain h1 aleph2In_mem hP (hasInjectionIn_cardSuccIn_powersetIn h1))
-    (hasInjectionIn_trans (funsIn_mem h1 hP) (powersetIn_mem h11) aleph2In_mem
-      (hasInjectionIn_funsIn_powersetIn h1 h1)
-      (hasInjectionIn_trans (powersetIn_mem h11) hP aleph2In_mem
-        (hasInjectionIn_powersetIn_of_hasInjectionIn h11 h1
-          (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In omega_subset_aleph1In)) hc))
 
 /-- The poset adding `ℵ₂` random reals has size at most `ℵ₂` when `𝔠 ≤ ℵ₂`. -/
 private theorem randomPoset_card_le
@@ -99,7 +83,7 @@ private theorem randomPoset_card_le
       (hasInjectionIn_card_prod_self h2 isCardinalIn_aleph2In (omega_subset_alephNatIn 2)))
 
 /-- A ccc poset of size `ℵ₂` has at most `ℵ₂` antichains when `𝔠 ≤ ℵ₂`. -/
-private theorem antichains_card_le (P : ForcingPoset M) (hccc : HasCCC M P)
+theorem antichains_card_le (P : ForcingPoset M) (hccc : HasCCC M P)
     (hP : HasInjectionIn M P.P (aleph2In M))
     (hc : HasInjectionIn M (powersetIn M ZFSet.omega) (aleph2In M)) :
     HasInjectionIn M (antichainsIn M P) (aleph2In M) := by
@@ -164,7 +148,7 @@ theorem randomAleph2_power_iff
     obtain ⟨e, he, hei⟩ := hasInjectionIn_trans hF (funsIn_mem h1 h2) h2
       (hasInjectionIn_funsIn_of_codomain h1 hA h2
         (antichains_card_le _ hccc (randomPoset_card_le hc) hc))
-      (hasInjectionIn_aleph1_aleph2 hp)
+      (hasInjectionIn_funsIn_aleph1_aleph2_of_pow1To2 hp)
     have hle : HasInjectionIn N (powersetIn N (aleph1In N)) (aleph2In N) := by
       rw [h1e, h2e]
       exact hasInjectionIn_trans (powersetIn_mem (hs h1)) (hs hF) (hs h2)
@@ -226,7 +210,7 @@ theorem exists_random_extension (M : CTM.{u})
     randomPoset_boundingNumberEqAleph1In_iff M _ _ hG,
     randomPoset_dominatingNumberEqAleph1In_iff M _ _ hG, randomAleph2_power_iff M hG hc⟩
 
-private theorem power_iff_of_continuum {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem power_iff_of_continuum {M : Set ZFSet.{u}} [TransitiveModel M]
     (hc : ContinuumEqAleph2In M) : HasInjectionIn M (powersetIn M (aleph1In M)) (aleph2In M) ↔
       PowerAleph1EqContinuumIn M :=
   ⟨fun h ↦ hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem

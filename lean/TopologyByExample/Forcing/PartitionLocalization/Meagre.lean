@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.PartitionLocalization.Model
 public import TopologyByExample.Forcing.CreatureQSet.GenericMeagre
 public import TopologyByExample.Forcing.ProperModels.Reals
-import all TopologyByExample.Forcing.CreatureQSet.Numbers
+import TopologyByExample.Forcing.CreatureQSet.Numbers
 
 /-!
 # Pruning fat trees, and the generic sequence of labels

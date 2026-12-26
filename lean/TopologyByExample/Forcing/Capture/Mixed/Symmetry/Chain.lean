@@ -319,12 +319,12 @@ theorem simple_hor_cond (d : ChainData M)
     refine ⟨⟨Filling.pairSep_subset, fun z hz ↦ ?_⟩, fun z₁ hz₁ z₂ hz₂ α _ h₁ h₂ ↦ ?_⟩
     · obtain ⟨α, e, rfl⟩ := hfn.1 z hz
       have hem : e ∈ M.carrier := snd_pair α e ▸ snd_mem (TransitiveModel.trans hrv.mem hz)
-      exact ⟨α, Filling.pair_mem_pairSep.mpr ⟨hz, mem_dom.mpr ⟨e, hz⟩, e, hem, rfl⟩,
+      exact ⟨α, pair_mem_pairSep.mpr ⟨hz, mem_dom.mpr ⟨e, hz⟩, e, hem, rfl⟩,
         fun α' hα' ↦ by
-          obtain ⟨e', -, he'⟩ := (Filling.pair_mem_pairSep.mp hα').2.2
+          obtain ⟨e', -, he'⟩ := (pair_mem_pairSep.mp hα').2.2
           exact (ZFSet.pair_inj.mp he').1.symm⟩
-    · obtain ⟨e₁, -, rfl⟩ := (Filling.pair_mem_pairSep.mp h₁).2.2
-      obtain ⟨e₂, -, rfl⟩ := (Filling.pair_mem_pairSep.mp h₂).2.2
+    · obtain ⟨e₁, -, rfl⟩ := (pair_mem_pairSep.mp h₁).2.2
+      obtain ⟨e₂, -, rfl⟩ := (pair_mem_pairSep.mp h₂).2.2
       exact congrArg (ZFSet.pair α) (hfn.2 α e₁ e₂ hz₁ hz₂)
   have h_q_sub : q ⊆ ZFSet.prod (aleph2In M.carrier) (aleph1In M.carrier) := fun z hz ↦ by
     have hqa := (d.S.mem_patterns.mp hqp).1

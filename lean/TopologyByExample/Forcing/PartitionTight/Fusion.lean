@@ -336,7 +336,7 @@ private theorem finite_under (s : Node) : {t | Under 0 t s}.Finite := by
     simp
 
 /-- If a tree has long nodes under nodes on the line above `s`, then it meets the line. -/
-private theorem exists_meets {T : Set Node} {s : Node}
+theorem exists_meets {T : Set Node} {s : Node}
     (h : ∀ l, ∃ v, s <+: v ∧ On C ℓ s.length v ∧ l ≤ v.length ∧ ∃ t ∈ T, Under 0 t v) :
     ∃ t, Meets C ℓ T t := by
   choose v h1 h2 h3 t h4 h5 using h
@@ -369,12 +369,12 @@ private theorem exists_meets {T : Set Node} {s : Node}
 
 /-- The conditions `c` such that the pieces of `c` which are below members of `D` are predense
 below `c`. -/
-private def pieceSet (Q : ForcingPoset V) (K I D : ZFSet.{u}) : ZFSet.{u} :=
+@[expose] def pieceSet (Q : ForcingPoset V) (K I D : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun c ↦ ∀ r ∈ Q.P, ZFSet.pair r c ∈ Q.le → ∃ t ∈ I, ∃ a ∈ Q.P,
     ZFSet.pair t (ZFSet.pair a c) ∈ K ∧ (∃ d ∈ D, ZFSet.pair a d ∈ Q.le) ∧
       ∃ r' ∈ Q.P, ZFSet.pair r' r ∈ Q.le ∧ ZFSet.pair r' a ∈ Q.le) Q.P
 
-private theorem exists_pieceSet (h : Fusing V Q L K I) (hDV : D ∈ V)
+theorem exists_pieceSet (h : Fusing V Q L K I) (hDV : D ∈ V)
     (hD : ∀ r ∈ Q.P, ∃ d ∈ D, Q.Le d r) (n : ℕ) {r : ZFSet.{u}} (hr : r ∈ Q.P) :
     ∃ c ∈ pieceSet Q K I D, ZFSet.pair (zfNat n) (ZFSet.pair c r) ∈ L := by
   have hP := Q.P_mem

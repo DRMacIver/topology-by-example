@@ -8,12 +8,15 @@ module
 public import TopologyByExample.Forcing.CreatureQSet.Avoiding
 public import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.MixedIteration.Basic
-import all TopologyByExample.Forcing.Universe.AllLargePower
-import all TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.Universe.AllLargePower
+import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Proper.Laver
 import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
 import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.PartitionForcing.Hereditary
+import Mathlib.Data.Set.Finite.Lattice
+import Mathlib.Order.Interval.Finset.Nat
 
 /-!
 # Avoiding slaloms from a small meagre cover and a large bounding number
@@ -74,9 +77,6 @@ theorem Pairing.eventually_le (d : Pairing V) (k : ℕ) :
   by_contra! h
   exact Nat.not_lt_of_ge (hm ⟨(n, i), h, rfl⟩) hn
 
-private theorem injection_def : Definable3 V IsInjection :=
-  (Delta0Pred.isInjection trans nonempty 0 1 2).toDefinable
-
 /-- Give distinct row numbers to the members of `X` whose index is at most `l`. -/
 private theorem exists_rows {X : ZFSet.{u}} (h : HasInjectionIn V X (aleph1In V)) :
     ∃ R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop, Definable3 V R ∧
@@ -86,7 +86,7 @@ private theorem exists_rows {X : ZFSet.{u}} (h : HasInjectionIn V X (aleph1In V)
   have h1 := aleph1In_mem (M := V)
   have hP := prod_mem h1 omega_mem
   have hQ := powersetIn_mem hP
-  have hi := injection_def (V := V)
+  have hi := definable_isInjection (V := V)
   obtain ⟨e, he, heI⟩ := h
   obtain ⟨D, hD, hDf, hDs⟩ := exists_selector_of_definable
     (P := fun l d ↦ IsInjection (insert l l) ZFSet.omega d) h1 hQ (by zfdef [hi]) fun l hl ↦ by
@@ -134,7 +134,7 @@ private theorem exists_slots (hw : Width V s σ) (hS : Slim V ZFSet.omega s S) :
   have hB := powersetIn_mem hω
   have hσ := hw.mem
   have hSV := hS.mem
-  have hi := injection_def (V := V)
+  have hi := definable_isInjection (V := V)
   let P (n r : ZFSet.{u}) := ∃ y ∈ powersetIn V ZFSet.omega, ∃ w ∈ ZFSet.omega.{u},
     (∀ c ∈ ZFSet.omega.{u}, c ∈ y ↔ ZFSet.pair n c ∈ S) ∧
       ZFSet.pair n w ∈ σ ∧ IsInjection y w r
@@ -307,7 +307,7 @@ private theorem exists_columns (hX : X ∈ V) (hsub : X ⊆ omegaFunsIn V)
   have hx : x ∈ V := pairSep_mem (by zfdef) h1 (prod_mem hω hω)
   have he {l n c} (h : ZFSet.pair l (ZFSet.pair n c) ∈ x) :
       ZFSet.pair (apply D (ZFSet.pair l n)) c ∈ C := by
-    obtain ⟨-, -, n', -, c', -, h', T, -, hT, hC⟩ := Filling.pair_mem_pairSep.mp h
+    obtain ⟨-, -, n', -, c', -, h', T, -, hT, hC⟩ := pair_mem_pairSep.mp h
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h'
     rw [apply_eq_of_mem (isFunction_of_isFunc hDf) hT]
     exact hC
@@ -321,7 +321,7 @@ private theorem exists_columns (hX : X ∈ V) (hsub : X ⊆ omegaFunsIn V)
     obtain ⟨c, rfl⟩ := mem_omega_iff.mp hcω
     refine ⟨c, fun b ↦ ⟨fun h ↦ (isFunction_of_isFunc hCI.1).2 _ _ _ (he h) hc, ?_⟩⟩
     rintro rfl
-    exact Filling.pair_mem_pairSep.mpr ⟨hl, ZFSet.pair_mem_prod.mpr ⟨hn, hcω⟩, _, hn, _, hcω,
+    exact pair_mem_pairSep.mpr ⟨hl, ZFSet.pair_mem_prod.mpr ⟨hn, hcω⟩, _, hn, _, hcω,
       rfl, _, hT, pair_apply_mem (isFunction_of_isFunc hDf) ((dom_eq_of_isFunc hDf).symm ▸ hz), hc⟩
   · intro l hl n c hc
     have hz := ZFSet.pair_mem_prod.mpr ⟨hl, zfNat_mem_omega n⟩

@@ -9,8 +9,8 @@ public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.SplittingCompacta.RandomPart
 public import TopologyByExample.Forcing.FiniteSupportAlpha.RandomSubmodels
 public import TopologyByExample.Forcing.FiniteSupportAlpha.SparseCodes
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
 

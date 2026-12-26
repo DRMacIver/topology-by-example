@@ -8,12 +8,11 @@ module
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
 public import TopologyByExample.Forcing.RandomExtension.Model
 public import TopologyByExample.Forcing.SplittingCompacta.RandomPart
-import all TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
-import all TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import all TopologyByExample.Forcing.Examples.PFAModelOCA
-import all TopologyByExample.Forcing.OstaszewskiModels.Runs
-import all TopologyByExample.Forcing.SplittingCompacta.Random
-import all TopologyByExample.Forcing.OstaszewskiFull.RandomDigits
+import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
+import TopologyByExample.Forcing.Examples.PFAModelOCA
+import TopologyByExample.Forcing.OstaszewskiModels.Runs
+import TopologyByExample.Forcing.SplittingCompacta.Random
+import TopologyByExample.Forcing.OstaszewskiFull.RandomDigits
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.Examples.NSVGammaNModel
 import TopologyByExample.Forcing.Internal.Club

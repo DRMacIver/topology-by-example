@@ -14,7 +14,7 @@ import TopologyByExample.Forcing.RandomSouslin.Unbounded
 import TopologyByExample.Forcing.TreePoset.Params
 import TopologyByExample.Forcing.FreePoints.Ideal
 import TopologyByExample.Forcing.CompactPoints.Small
-import all TopologyByExample.Forcing.FreePoints.Poset
+import TopologyByExample.Forcing.FreePoints.Poset
 import TopologyByExample.Forcing.SymmetricSystems.Operations
 
 /-!

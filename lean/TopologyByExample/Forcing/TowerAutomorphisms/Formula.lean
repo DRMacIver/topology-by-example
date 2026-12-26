@@ -76,11 +76,11 @@ abbrev RelF (β a b : ZFSet.{u}) : Prop :=
 
 end Formulas
 
-private theorem pure_isPair (i j k : ℕ) :
+theorem pure_isPair (i j k : ℕ) :
     PureFormula (fun (_ : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) ↦ ρ i = ZFSet.pair (ρ j) (ρ k)) :=
   (PureDelta0.isPair j k i).toPureFormula
 
-private theorem pure_eq (i j : ℕ) :
+theorem pure_eq (i j : ℕ) :
     PureFormula (fun (_ : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) ↦ ρ i = ρ j) :=
   (PureDelta0.eq i j).toPureFormula
 

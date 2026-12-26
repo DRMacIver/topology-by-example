@@ -15,8 +15,7 @@ import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 import TopologyByExample.Forcing.CompactnessFails.QSet
 import TopologyByExample.Forcing.CompactnessFails.Rows
-import all TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
 
 /-!
 # Large tower families with Souslin's hypothesis and `non(ℳ) = ℵ₁ < cov(ℳ)`
@@ -39,6 +38,7 @@ universe u
 namespace TopologyByExample.Forcing.CompactnessFails
 
 open TransitiveModel UniverseProfile TowerFamily
+open FilteredBook (exists_max)
 
 /-- A relation which settles all questions in a set settles those in each subset. -/
 private theorem settles_of_subset {N : Set ZFSet.{u}} {W I J R : ZFSet.{u}} (h : Settles N W I R)
@@ -167,7 +167,7 @@ theorem exists_ctm_noSouslin_noQSet_towerFamily :
         [γ, F₀, B.f] (by simp [trans h2 hγ, trans fsNicePreorders_mem hF₀, B.mem])).of_iff
           fun _ _ ↦ Iff.rfl) h2
     obtain ⟨δ, e, hl⟩ := exists_lateSequence hSM ZFSet.sep_subset fun β hβ ↦ by
-      obtain ⟨β', hβ', hββ', hγβ'⟩ := Book.exists_max hβ hγ
+      obtain ⟨β', hβ', hββ', hγβ'⟩ := exists_max hβ hγ
       obtain ⟨α, hα, hβα, hαF⟩ := hRet F₀ hF₀ β' hβ' fun α hα _ K hK ↦
         hF₀N (B.index_lt hα) K hK
       have hαo := isOrdinal_aleph2In.mem hα

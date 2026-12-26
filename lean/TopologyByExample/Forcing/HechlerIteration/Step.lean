@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.Internal.Selector
-import all TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Hechler forcing adds no unsplit set
@@ -22,7 +22,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -33,11 +33,11 @@ open TransitiveModel
 namespace Hechler
 
 /-- Arbitrarily large natural numbers have the property `P`. -/
-@[expose] def Often (P : ZFSet.{u} → Prop) : Prop :=
+def Often (P : ZFSet.{u} → Prop) : Prop :=
   ∀ m ∈ ZFSet.omega.{u}, ∃ j ∈ ZFSet.omega.{u}, m ∈ j ∧ P j
 
 /-- The set `a` meets each infinite section of `W` over `I` in an infinite set. -/
-@[expose] def Meets (W I a : ZFSet.{u}) : Prop :=
+def Meets (W I a : ZFSet.{u}) : Prop :=
   ∀ i ∈ I, Often (fun j ↦ ZFSet.pair i j ∈ W) → Often fun j ↦ j ∈ a ∧ ZFSet.pair i j ∈ W
 
 /-- The union of two natural numbers is a natural number. -/
@@ -127,14 +127,15 @@ def Open (N : Set ZFSet.{u}) [TransitiveModel N] (O e Neg t j : ZFSet.{u}) : Pro
   j ∈ ZFSet.omega.{u} ∧ ∀ ξ ∈ O, ∀ φ ∈ funsIn N FS.{u} ZFSet.omega.{u},
     ZFSet.pair ξ (ZFSet.pair t φ) ∈ e → ZFSet.pair j ξ ∉ Neg
 
-private def Gap (N : Set ZFSet.{u}) [TransitiveModel N] (O e Neg t k j : ZFSet.{u}) : Prop :=
+/-- The set `j` becomes open when `k` is added to the sequence `t`. -/
+def Gap (N : Set ZFSet.{u}) [TransitiveModel N] (O e Neg t k j : ZFSet.{u}) : Prop :=
   Open N O e Neg (snoc t k) j ∧ ¬ Open N O e Neg t j
 
 private theorem delta0_open (w O F e n t j : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     ρ j ∈ ρ w ∧ ∀ ξ ∈ ρ O, ∀ φ ∈ ρ F, ZFSet.pair ξ (ZFSet.pair (ρ t) φ) ∈ ρ e →
       ZFSet.pair (ρ j) ξ ∉ ρ n) :=
   (PureDelta0.mem j w).and (PureDelta0.ball O (PureDelta0.ball (F + 1)
-    ((code 1 (t + 2) 0 (e + 2)).imp (PureDelta0.pair_mem (j + 2) 1 (n + 2)).not)))
+    ((pair_pair_mem 1 (t + 2) 0 (e + 2)).imp (PureDelta0.pair_mem (j + 2) 1 (n + 2)).not)))
 
 section Definable
 
@@ -188,10 +189,10 @@ private theorem exists_gap_set : ∃ W ∈ N, ∀ t ∈ FS.{u}, ∀ j, ZFSet.pai
         snoc_mem_finSeqs ht hk, rfl, h⟩
 
 /-- From some point on, the immediate successors of `u` have no new open values. -/
-private def Good (N : Set ZFSet.{u}) [TransitiveModel N] (O e Neg u b : ZFSet.{u}) : Prop :=
+def Good (N : Set ZFSet.{u}) [TransitiveModel N] (O e Neg u b : ZFSet.{u}) : Prop :=
   ∀ k ∈ ZFSet.omega.{u}, b ⊆ k → ∀ j, ¬ Gap N O e Neg u k j
 
-private theorem exists_bound {φ : ZFSet.{u}} (hφ : φ ∈ funsIn N FS.{u} ZFSet.omega.{u}) :
+theorem exists_bound {φ : ZFSet.{u}} (hφ : φ ∈ funsIn N FS.{u} ZFSet.omega.{u}) :
     ∃ ψ ∈ funsIn N FS.{u} ZFSet.omega.{u}, ∀ u ∈ FS.{u}, apply φ u ⊆ apply ψ u ∧
       ((∃ b ∈ ZFSet.omega.{u}, Good N O e Neg u b) → Good N O e Neg u (apply ψ u)) := by
   have hW : ZFSet.omega.{u} ∈ N := omega_mem

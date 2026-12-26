@@ -85,7 +85,7 @@ private theorem exists_good_union {S : ZFSet.{u}} (h : IsCoveredNodes N (aleph1I
     (PureDelta0.mem 2 0))).toDefinable2 (M := N) [𝒜, f] (by simp [h𝒜, hf])).of_iff
       fun _ _ ↦ Iff.rfl) hO hO
   have hYm {ξ x : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) : ZFSet.pair ξ x ∈ Y ↔ x ∈ apply f ξ := by
-    refine Filling.pair_mem_pairSep.trans ⟨?_, fun hx ↦ ⟨hξ, ?_, _, hfm hξ, hpa hξ, hx⟩⟩
+    refine pair_mem_pairSep.trans ⟨?_, fun hx ↦ ⟨hξ, ?_, _, hfm hξ, hpa hξ, hx⟩⟩
     · rintro ⟨-, -, F, -, hF, hx⟩
       rwa [apply_eq_of_mem hfn hF]
     · exact ((mem_finSubsetsIn_iff hO).mp (hs (hfm hξ))).1 hx
@@ -114,7 +114,7 @@ private theorem not_homogeneous {S X : ZFSet.{u}}
   have hZ : Z ∈ N := pairSep_mem (((PureDelta0.eq.{u} 1 0).toDefinable2 (M := N) []
     (by simp)).of_iff fun _ _ ↦ Iff.rfl) hO hO
   have hZm {ξ x : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) : ZFSet.pair ξ x ∈ Z ↔ x = ξ :=
-    Filling.pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨hξ, h ▸ hξ, h⟩⟩
+    pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨hξ, h ▸ hξ, h⟩⟩
   obtain ⟨ξ, hξ, b, hbN, hbf, hbξ, hcov, hzero⟩ := h.covered X hX ∅ (empty_mem N) Z hZ
     (fun _ h ↦ hXs h) (unbounded_of_uncountable_aleph1 hX hXs hXu) fun ξ hξ ↦ by
       have hc : ({ξ} : ZFSet.{u}) ∈ b3FinSubsetsIn N (aleph1In N) :=

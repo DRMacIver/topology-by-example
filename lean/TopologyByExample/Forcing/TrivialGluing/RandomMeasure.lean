@@ -8,11 +8,10 @@ module
 public import TopologyByExample.Forcing.TrivialGluing.RandomTrees
 public import TopologyByExample.Forcing.RandomSouslin.MeasureRep
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.RandomSouslin.RandomMeasure
-import all TopologyByExample.Forcing.RandomSouslin.Compare
-import all TopologyByExample.Forcing.RandomSouslin.Random
-import all TopologyByExample.Forcing.TrivialGluing.RandomTrees
+import TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
+import TopologyByExample.Forcing.RandomSouslin.Compare
+import TopologyByExample.Forcing.RandomSouslin.Random
 
 /-!
 # The measure on the poset of binary trees of positive measure
@@ -183,7 +182,7 @@ noncomputable def treesMeasureRep : MeasureRep.{u, u + 1} N (randomTrees N) wher
     · exact ⟨_, pair_mem hid (hρ 0), _, pair_mem hid (hρ 1), rfl, rfl, code_mem hS, code_mem hT, h⟩
 
 /-- The measure of the set which represents a condition. -/
-private theorem treesMeasureRep_measure (hT : T ∈ randomTreesP N) :
+theorem treesMeasureRep_measure (hT : T ∈ randomTreesP N) :
     (treesMeasureRep N).μ.real ((treesMeasureRep N).c T) = rndMeas T :=
   measure_code (mem_randomTreesP.mp hT).2.1.1
 

@@ -10,7 +10,8 @@ public import TopologyByExample.Forcing.ConvergenceModels.LastStep
 public import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 import TopologyByExample.Forcing.PartitionTight.SacksRows
-import all TopologyByExample.Forcing.JointProfiles.IterationPower
+import TopologyByExample.Forcing.JointProfiles.IterationPower
+import TopologyByExample.Forcing.BoundedLocalization.Models
 
 /-!
 # The splitting columns condition in the Miller and Sacks models

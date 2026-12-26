@@ -103,7 +103,6 @@ theorem local_cover (hc : HasCCC M.carrier P) (hg : IsGeneric P G) (he : E ∈ M
   exact ⟨_, hp, _, hb, hbs, hbc, fun t ht he ha ⟨u, hu, hup, hw⟩ ↦
     h u hu hup ⟨_, ht, he, ha, hw⟩⟩
 
-
 /-- If no condition is thick then the entire set of possibilities is thin. -/
 theorem thin_of_not_thick (hc : HasCCC M.carrier P) (he : Code P I E)
     (hx : X ∈ M.carrier) (hm : m ∈ M.carrier)
@@ -150,8 +149,8 @@ theorem possible_eventually (hc : HasCCC M.carrier P)
     rintro ⟨p, hp, hh⟩
     obtain ⟨q, hq, hcov⟩ := local_cover hc hg (he _ hα).mem hx hm (h α hα hle)
     obtain ⟨r, hr, hrp, hrq⟩ := hg.directed hp hq
-    exact (Filling.pair_mem_pairSep.mp hh).2.2 r (hg.subset hr) hrp (hcov.mono hrq)
+    exact (pair_mem_pairSep.mp hh).2.2 r (hg.subset hr) hrp (hcov.mono hrq)
   exact ⟨_, hβ, fun _ hα hle ↦ thin_of_not_thick hc (he _ hα) hx hv fun _ hp hh ↦
-    hb _ hα hle _ hp (Filling.pair_mem_pairSep.mpr ⟨hp, hα, hh⟩)⟩
+    hb _ hα hle _ hp (pair_mem_pairSep.mpr ⟨hp, hα, hh⟩)⟩
 
 end TopologyByExample.Forcing.CaptureRank

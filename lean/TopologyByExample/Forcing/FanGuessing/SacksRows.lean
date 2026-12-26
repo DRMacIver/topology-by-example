@@ -23,8 +23,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TreeNormality.Iterations
 import TopologyByExample.Forcing.FanGuessing.CollapseStep
 import TopologyByExample.Forcing.FanGuessing.IterationStep
-import all TopologyByExample.Forcing.DiamondModels.SacksSplit
-import all TopologyByExample.Forcing.JointProfiles.IterationPower
+import TopologyByExample.Forcing.JointProfiles.IterationPower
 
 /-!
 # The fan guessing principle with the profile of the Sacks model

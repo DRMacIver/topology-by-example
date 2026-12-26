@@ -9,7 +9,8 @@ public import TopologyByExample.Forcing.TreeIteration.Basic
 public import TopologyByExample.Forcing.Boolean.Inclusion
 public import TopologyByExample.Forcing.Laver.LocalColors
 public import TopologyByExample.Forcing.Examples.LaverModel
-import all TopologyByExample.Forcing.Proper.Laver
+public import TopologyByExample.Forcing.Boolean.Equality
+import TopologyByExample.Forcing.Proper.Laver
 
 /-!
 # The Laver fusion orders as a uniform iteration
@@ -45,7 +46,7 @@ theorem exists_laverTreeTest :
     poset := laverPoset
     eval := fun M {_} hξ {_} hG ↦
       let ⟨hP, hl, ho⟩ := laverIterStageQ_eval M hξ hG
-      ForcingPoset.eq_of_data hP hl ho
+      ForcingPoset.ext_fields hP hl ho
     leAt := fun N [_] ↦ LaverLeAt N
     le h := laverPoset_le_iff.mpr ⟨h.1, h.2.1, h.2.2.1⟩
     refl h := LaverLeAt.refl (mem_laverP.mp h)

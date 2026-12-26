@@ -117,7 +117,7 @@ theorem Reduct.exists_isRefinement {hlam : lam ∈ aleph2In M.carrier}
       exact ⟨t, hT ▸ (ZFSet.pair_mem_prod.mp (hR.subset (hFF h₆))).2, fun _ ↦
         ⟨s, h₄, a, h₂, D, h₃, hm, h₅, h₆⟩⟩
     · exact ⟨∅, zero_mem_aleph1, fun h ↦ (hx h).elim⟩
-  have hHm {x q : ZFSet.{u}} := Filling.pair_mem_pairSep (a := x) (b := q) (A := aleph1In M.carrier)
+  have hHm {x q : ZFSet.{u}} := pair_mem_pairSep (a := x) (b := q) (A := aleph1In M.carrier)
     (B := aleph1In M.carrier) (R := fun x q ↦ ∃ s ∈ P, ∃ a ∈ aleph1In M.carrier,
       ∃ D ∈ aleph1In M.carrier, Member φ x s a D ∧ Dropping P (aleph1In M.carrier) e F' δ x s q)
   have hH : ZFSet.pairSep (fun x q ↦ ∃ s ∈ P, ∃ a ∈ aleph1In M.carrier,

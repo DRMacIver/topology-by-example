@@ -11,7 +11,7 @@ import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.Layer029
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Examples.ModelProfiles
-import all TopologyByExample.Forcing.SplittingCompacta.LargeCohen
+import TopologyByExample.Forcing.SplittingCompacta.LargeCohen
 
 /-!
 # An iteration of length ω₃ on orders of size ℵ₂

@@ -40,16 +40,16 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N]
   {Z Y A f φ H I C' d c g i j a a' b q v x δ γ n s s' D D' p : ZFSet.{u}}
 
 /-- The branch with number `x` of `Z`. -/
-private noncomputable def row (N : Set ZFSet.{u}) [TransitiveModel N] (Z x : ZFSet.{u}) :
+@[expose] noncomputable def row (N : Set ZFSet.{u}) [TransitiveModel N] (Z x : ZFSet.{u}) :
     ZFSet.{u} :=
   ZFSet.sep (fun ξ ↦ ZFSet.pair x ξ ∈ Z) (aleph1In N)
 
-private theorem mem_row : a ∈ row N Z x ↔ a ∈ aleph1In N ∧ ZFSet.pair x a ∈ Z := ZFSet.mem_sep
+theorem mem_row : a ∈ row N Z x ↔ a ∈ aleph1In N ∧ ZFSet.pair x a ∈ Z := ZFSet.mem_sep
 
-private theorem row_mem (hZ : Z ∈ N) (hx : x ∈ N) : row N Z x ∈ N :=
+theorem row_mem (hZ : Z ∈ N) (hx : x ∈ N) : row N Z x ∈ N :=
   sep_mem_of_definable (by tvdef) aleph1In_mem
 
-private theorem rowCut_iff (ha : a ∈ aleph1In N) : RowCut Z x a s ↔ s = row N Z x ∩ a := by
+theorem rowCut_iff (ha : a ∈ aleph1In N) : RowCut Z x a s ↔ s = row N Z x ∩ a := by
   constructor
   · rintro ⟨h₁, h₂⟩
     ext z
@@ -143,7 +143,7 @@ private theorem exists_family (hA : A ∈ N) (hZ : Z ∈ N) (hf : f ∈ N) (hg :
   have hm (x s a D : ZFSet.{u}) : Member (ZFSet.pairSep (IsMember N Z f g) A B) x s a D ↔ x ∈ A ∧
       a ∈ aleph1In N ∧ D ∈ aleph1In N ∧ ZFSet.pair x a ∈ f ∧ ZFSet.pair x D ∈ g ∧
         s = row N Z x ∩ a := by
-    refine Filling.pair_mem_pairSep.trans ⟨?_, ?_⟩
+    refine pair_mem_pairSep.trans ⟨?_, ?_⟩
     · rintro ⟨hx, -, s', -, a', ha, D', hD, he, h₁, h₂, h₃⟩
       obtain ⟨rfl, he'⟩ := ZFSet.pair_inj.mp he
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he'
@@ -157,7 +157,7 @@ private theorem exists_family (hA : A ∈ N) (hZ : Z ∈ N) (hf : f ∈ N) (hg :
   have hform (x p : ZFSet.{u}) (h : ZFSet.pair x p ∈ ZFSet.pairSep (IsMember N Z f g) A B) :
       ∃ s a D, p = ZFSet.pair s (ZFSet.pair a D) ∧ x ∈ A ∧ a ∈ aleph1In N ∧ D ∈ aleph1In N ∧
         ZFSet.pair x a ∈ f ∧ ZFSet.pair x D ∈ g ∧ s = row N Z x ∩ a := by
-    obtain ⟨-, -, s, -, a, -, D, -, rfl, -⟩ := Filling.pair_mem_pairSep.mp h
+    obtain ⟨-, -, s, -, a, -, D, -, rfl, -⟩ := pair_mem_pairSep.mp h
     exact ⟨s, a, D, rfl, (hm x s a D).mp h⟩
   refine ⟨_, ⟨hφ, fun x p q hp hq ↦ ?_, fun x p hp ↦ ?_, ZFSet.mem_insert_iff.mpr hδ, hγ⟩, ?_, hm⟩
   · obtain ⟨s, a, D, rfl, hx, ha, hD, h₁, h₂, rfl⟩ := hform x p hp
@@ -213,13 +213,13 @@ section Last
 variable {B : Book M} {G : Set ZFSet.{u}} {I d c L Z Y A f g δ γ n i : ZFSet.{u}}
 
 /-- The stages of the nodes. -/
-private noncomputable def stages (hG : IsGeneric (B.poset B.index_top) G) : ZFSet.{u} :=
+@[expose] noncomputable def stages (hG : IsGeneric (B.poset B.index_top) G) : ZFSet.{u} :=
   ZFSet.pairSep (fun s ρ ↦ HasLevel hG ρ s)
     (powersetIn (St hG B.index_top) (aleph1In (St hG B.index_top))) (aleph2In M.carrier)
 
 variable (hG : IsGeneric (B.poset B.index_top) G)
 
-private theorem stages_mem : stages hG ∈ St hG B.index_top :=
+theorem stages_mem : stages hG ∈ St hG B.index_top :=
   pairSep_mem (P := fun s ρ ↦ HasLevel hG ρ s) (by
       have h := definable_hasLevel hG
       tvdef [h])
@@ -228,15 +228,15 @@ private theorem stages_mem : stages hG ∈ St hG B.index_top :=
 private theorem mem_stages {s ρ : ZFSet.{u}} : ZFSet.pair s ρ ∈ stages hG ↔
     s ∈ powersetIn (St hG B.index_top) (aleph1In (St hG B.index_top)) ∧
       ρ ∈ aleph2In M.carrier ∧ HasLevel hG ρ s :=
-  Filling.pair_mem_pairSep
+  pair_mem_pairSep
 
-private theorem stages_unique {s ρ σ : ZFSet.{u}} (h : ZFSet.pair s ρ ∈ stages hG)
+theorem stages_unique {s ρ σ : ZFSet.{u}} (h : ZFSet.pair s ρ ∈ stages hG)
     (h' : ZFSet.pair s σ ∈ stages hG) : ρ = σ :=
   let ⟨_, h₁, h₂⟩ := (mem_stages hG).mp h
   let ⟨_, h₃, h₄⟩ := (mem_stages hG).mp h'
   h₂.unique hG (B.index_lt h₁) (B.index_lt h₃) h₄
 
-private theorem exists_refines (hM : IsNodeModel hG I d c) (hδ : δ = aleph1In (St hG B.index_top) ∨
+theorem exists_refines (hM : IsNodeModel hG I d c) (hδ : δ = aleph1In (St hG B.index_top) ∨
       δ ∈ aleph1In (St hG B.index_top))
     (hγ : γ ∈ aleph1In (St hG B.index_top)) (hn : n ∈ ZFSet.omega.{u})
     (hA : A ∈ St hG B.index_top) (hZ : Z ∈ St hG B.index_top) (hf : f ∈ St hG B.index_top)
@@ -316,7 +316,7 @@ private theorem exists_refines (hM : IsNodeModel hG I d c) (hδ : δ = aleph1In 
       exact splitsAt_of_splits hN h1 hM.num hIN hgs hdN hcN hZ (hAN (hsub hx)) hb hs
 
 /-- The first places at which the branches of `Y` leave a branch of `Z`. -/
-private theorem exists_places {N : Set ZFSet.{u}} [TransitiveModel N] {j : ZFSet.{u}} (hZ : Z ∈ N)
+theorem exists_places {N : Set ZFSet.{u}} [TransitiveModel N] {j : ZFSet.{u}} (hZ : Z ∈ N)
     (hY : Y ∈ N) (hj : j ∈ N) (h : ∀ n ∈ ZFSet.omega.{u}, ∃ ξ ∈ aleph1In N, ¬ SameAt Z Y j n ξ) :
     ∃ D ∈ N, ∀ n ∈ ZFSet.omega.{u}, ∃ d ∈ aleph1In N, ZFSet.pair n d ∈ D ∧
       (∀ d', ZFSet.pair n d' ∈ D → d' = d) ∧ ¬ SameAt Z Y j n d ∧ ∀ ξ ∈ d, SameAt Z Y j n ξ := by
@@ -331,8 +331,8 @@ private theorem exists_places {N : Set ZFSet.{u}} [TransitiveModel N] {j : ZFSet
   have h₁ : ∀ ξ ∈ d, SameAt Z Y j n ξ := fun ξ hξ ↦ by
     by_contra h
     exact hmin ξ ⟨mem_aleph1_trans hξ hd, h⟩ hξ
-  refine ⟨d, hd, Filling.pair_mem_pairSep.mpr ⟨hn, hd, hd', h₁⟩, fun d' h ↦ ?_, hd', h₁⟩
-  obtain ⟨-, h₂, h₃, h₄⟩ := Filling.pair_mem_pairSep.mp h
+  refine ⟨d, hd, pair_mem_pairSep.mpr ⟨hn, hd, hd', h₁⟩, fun d' h ↦ ?_, hd', h₁⟩
+  obtain ⟨-, h₂, h₃, h₄⟩ := pair_mem_pairSep.mp h
   rcases lt_trichotomy_aleph1 h₂ hd with h | h | h
   exacts [(h₃ (h₁ _ h)).elim, h, (hd' (h₄ _ h)).elim]
 

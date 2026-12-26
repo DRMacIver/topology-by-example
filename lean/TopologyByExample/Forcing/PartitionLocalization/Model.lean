@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.PartitionLocalization.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.PartitionForcing.Different.Bounding
 public import TopologyByExample.Forcing.ProperIteration.Pic
-import all TopologyByExample.Forcing.PartitionTight.Fusion
+import TopologyByExample.Forcing.PartitionTight.Fusion
 import TopologyByExample.Forcing.PartitionForcing.Slalom
 import TopologyByExample.Forcing.FilterMiller.Param
 import TopologyByExample.Forcing.ProperIteration.Iterands

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.PPoint.LimitReflect
 public import TopologyByExample.Forcing.Examples.PFADefs
-import all TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Properness for submodels with a parameter

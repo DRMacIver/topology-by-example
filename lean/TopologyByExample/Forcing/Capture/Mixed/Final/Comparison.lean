@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Commute
 public import TopologyByExample.Forcing.Capture.Mixed.TraceStep.Earlier
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Sacks.Luzin
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # Facts for the comparison of two extensions
@@ -147,7 +148,7 @@ theorem bridge_fixes_aleph2In (b : PaneBridge V V θ K) (hK : aleph2In V ∈ K) 
     ⟨fun ⟨f, hf, h⟩ ↦ ⟨f, b.source.sub hf, h⟩,
       fun ⟨f, hf, h⟩ ↦ ⟨f, b.source.subset hf (b.source.prod hx h1) h.1.1, h⟩⟩
   have hI : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦ HasInjectionIn T (ρ 0) (ρ 1) :=
-    (pureDelta0_isInjection 1 2 0).toPureFormula.ex
+    (PureDelta0.isInjection 1 2 0).toPureFormula.ex
   obtain ⟨φ, hφ⟩ := (PureDelta0.isOrdinal 0).toPureFormula.and
     (hI.not.and (PureFormula.ball 0 (hI.reindex fun | 0 => 0 | 1 => 2 | n => n)))
   have h {x : ZFSet.{u}} (hx : x ∈ HThetaSpace V θ) :

@@ -39,7 +39,7 @@ structure Grows (k : ℕ) (x x' : Stage) : Prop where
   values : x.2.2 <+: x'.2.2
   length : k ≤ x'.2.2.length
 
-private theorem ar_grows {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) : Ar 𝒩 fun p : ℕ × ℕ × ℕ ↦
+theorem ar_grows {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) : Ar 𝒩 fun p : ℕ × ℕ × ℕ ↦
     ∃ x x' : Stage, encode x = p.2.1 ∧ encode x' = p.2.2 ∧ Grows p.1 x x' := by
   have : Ar 𝒩 fun p : ℕ × ℕ × ℕ ↦ ∃ x x' : Stage, encode x = p.2.1 ∧ encode x' = p.2.2 ∧
       (∃ n, x'.2.1 = x.2.1 ++ [n + 1] ∧ x.2.2.length ≤ n) ∧ x.2.2 <+: x'.2.2 ∧

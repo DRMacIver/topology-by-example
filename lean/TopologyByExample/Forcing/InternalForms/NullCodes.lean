@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Operators.DyadicStepFunctions
 public import TopologyByExample.Axioms.CichonDiagram
-import TopologyByExample.Operators.DyadicStepFunctions
 import TopologyByExample.Theorems.UniverseProperties.TwoColumnNull
 import Mathlib.Analysis.Real.OfDigits
 import Mathlib.Data.Set.Card.Arithmetic
@@ -51,11 +51,13 @@ and `y` a set of numbers below `m` such that `(n, y ∩ n)` belongs to `F`. -/
 
 open DyadicSteps hiding extend
 
-private def supp (x : ℕ → Bool) : Set ℕ := {n | x n = true}
+/-- The places at which `x` has the value `true`. -/
+@[expose] def supp (x : ℕ → Bool) : Set ℕ := {n | x n = true}
 
-private def level (F : Set (ℕ × Set ℕ)) (n : ℕ) : Set (ℕ → Bool) := {x | (n, supp x ∩ Iio n) ∈ F}
+/-- The sequences whose first `n` values are listed in `F`. -/
+@[expose] def level (F : Set (ℕ × Set ℕ)) (n : ℕ) : Set (ℕ → Bool) := {x | (n, supp x ∩ Iio n) ∈ F}
 
-private theorem coins_initial (n : ℕ) (S : Set (Fin n → Bool)) :
+theorem coins_initial (n : ℕ) (S : Set (Fin n → Bool)) :
     coins (initial n ⁻¹' S) = S.encard * (2 ^ n : ℝ≥0∞)⁻¹ := by
   classical
   have h (a : Fin n → Bool) : coins (initial n ⁻¹' {a}) = (2 ^ n : ℝ≥0∞)⁻¹ := by
@@ -74,7 +76,7 @@ private theorem supp_inter {n : ℕ} {x y : ℕ → Bool} (h : ∀ i < n, x i = 
   simp only [supp, mem_inter_iff, mem_ofPred_eq, mem_Iio]
   exact and_congr_left fun hi ↦ by rw [h i hi]
 
-private theorem level_eq (F : Set (ℕ × Set ℕ)) {n m : ℕ} (h : n ≤ m) :
+theorem level_eq (F : Set (ℕ × Set ℕ)) {n m : ℕ} (h : n ≤ m) :
     level F n = initial m ⁻¹' {a | DyadicSteps.extend a ∈ level F n} := by
   ext x
   have : supp (DyadicSteps.extend (initial m x)) ∩ Iio n = supp x ∩ Iio n :=
@@ -129,7 +131,7 @@ private theorem encard_hits (F : Set (ℕ × Set ℕ)) (m : ℕ) :
     mul_assoc, ENNReal.inv_mul_cancel (by simp) (by simp), mul_one]
   rfl
 
-private theorem sparse_iff (F : Set (ℕ × Set ℕ)) : Sparse F ↔ ∑' n, coins (level F n) ≤ 1 := by
+theorem sparse_iff (F : Set (ℕ × Set ℕ)) : Sparse F ↔ ∑' n, coins (level F n) ≤ 1 := by
   have h (m : ℕ) : (hits F m).encard ≤ 2 ^ m ↔ ∑ n ∈ Finset.range m, coins (level F n) ≤ 1 := by
     have h1 := encard_hits F m
     rw [← ENat.toENNReal_le, h1]
@@ -140,7 +142,7 @@ private theorem sparse_iff (F : Set (ℕ × Set ℕ)) : Sparse F ↔ ∑' n, coi
   exact ⟨fun h ↦ ENNReal.tsum_le_of_sum_range_le h, fun h m ↦ (sum_le_tsum _).trans h⟩
 
 /-- Almost no point of the Cantor space is hit by a sparse family. -/
-private theorem coins_hit {F : Set (ℕ × Set ℕ)} (hF : Sparse F) :
+theorem coins_hit {F : Set (ℕ × Set ℕ)} (hF : Sparse F) :
     coins {x | Hit F (supp x)} = 0 := by
   refine measure_mono_null (fun x hx ↦ ?_)
     (measure_limsup_atTop_eq_zero ((((sparse_iff F).mp hF).trans_lt ENNReal.one_lt_top).ne))
@@ -148,7 +150,7 @@ private theorem coins_hit {F : Set (ℕ × Set ℕ)} (hF : Sparse F) :
   exact fun k ↦ let ⟨n, hn, h⟩ := hx k; ⟨n, hn.le, h⟩
 
 /-- All points of a null set of the Cantor space are hit by one sparse family. -/
-private theorem exists_sparse {H : Set (ℕ → Bool)} (hH : coins H = 0) :
+theorem exists_sparse {H : Set (ℕ → Bool)} (hH : coins H = 0) :
     ∃ F, Sparse F ∧ ∀ x ∈ H, Hit F (supp x) := by
   have hU (j : ℕ) : ∃ U ⊇ H, IsOpen U ∧ coins U < (2 ^ (j + 1) : ℝ≥0∞)⁻¹ :=
     H.exists_isOpen_lt_of_lt _ (by rw [hH]; simp)
@@ -214,12 +216,13 @@ private theorem exists_sparse {H : Set (ℕ → Bool)} (hH : coins H = 0) :
 
 /-! ### Binary expansions -/
 
-private def bit (b : Bool) : Fin 2 := if b then 1 else 0
+/-- The bit with the value of `b`. -/
+@[expose] def bit (b : Bool) : Fin 2 := if b then 1 else 0
 
 private theorem bit_injective : Function.Injective bit := by decide
 
 /-- The real number with the given binary digits. -/
-private noncomputable def binary (x : ℕ → Bool) : ℝ := Real.ofDigits fun n ↦ bit (x n)
+@[expose] noncomputable def binary (x : ℕ → Bool) : ℝ := Real.ofDigits fun n ↦ bit (x n)
 
 private theorem continuous_binary : Continuous binary :=
   Real.continuous_ofDigits.comp
@@ -307,7 +310,7 @@ private theorem coins_binary_Ioc (a b : ℝ) :
   exact ge_of_tendsto' ht h
 
 /-- The binary expansions of the members of a null set of reals form a null set. -/
-private theorem coins_binary {N : Set ℝ} (hN : volume N = 0) : coins (binary ⁻¹' N) = 0 := by
+theorem coins_binary {N : Set ℝ} (hN : volume N = 0) : coins (binary ⁻¹' N) = 0 := by
   have h : (OuterMeasure.map binary coins.toOuterMeasure) ≤ StieltjesFunction.id.outer := by
     refine OuterMeasure.le_ofFunction.mpr fun s ↦ ?_
     rw [StieltjesFunction.length_eq]

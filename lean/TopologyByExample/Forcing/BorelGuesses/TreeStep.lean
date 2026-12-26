@@ -17,7 +17,7 @@ import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.TreePoset.Nodes
 import TopologyByExample.Forcing.CoherentNormality.Decide
 import TopologyByExample.Forcing.CoherentNormality.Reading
-import all TopologyByExample.Forcing.CoherentNormality.SeparationModel
+import TopologyByExample.Forcing.CoherentNormality.SeparationModel
 
 /-!
 # Borel guesses are missed after forcing with a Souslin tree

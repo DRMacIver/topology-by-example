@@ -8,9 +8,10 @@ module
 public import TopologyByExample.Forcing.HechlerQSet.Separate
 public import TopologyByExample.Forcing.LongMixedTower.WideMixed
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerQSet.Separate
-import all TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.MixedIteration.Basic
+import TopologyByExample.Forcing.Universe.QSet
 
 /-!
 # Filters and `Q`-sets from the mixed iteration

@@ -43,15 +43,6 @@ open Hechler (mem_iff_apply)
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {m : MeasureRep.{u, v} M.carrier P}
   {p₀ E S : ZFSet.{u}}
 
-private theorem pair_mem_pairSep {R : ZFSet.{u} → ZFSet.{u} → Prop} {A B a b : ZFSet.{u}} :
-    ZFSet.pair a b ∈ ZFSet.pairSep R A B ↔ a ∈ A ∧ b ∈ B ∧ R a b := by
-  rw [ZFSet.mem_pairSep]
-  constructor
-  · rintro ⟨a', ha, b', hb, he, h⟩
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact ⟨ha, hb, h⟩
-  · exact fun ⟨ha, hb, h⟩ ↦ ⟨a, ha, b, hb, rfl, h⟩
-
 /-- Each member of `S` below `δ` is one of the first `n` values of `c`, or related to one of them
 with probability bounded below. -/
 private def Caught (m : MeasureRep.{u, v} M.carrier P) (p₀ E S δ n c : ZFSet.{u}) : Prop :=

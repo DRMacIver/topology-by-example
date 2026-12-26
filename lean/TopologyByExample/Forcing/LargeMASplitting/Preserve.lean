@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Examples.LargeMAModel
 public import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.LargeMAModel
 
 /-!
 # Cohen reals of the large-continuum iteration stay splitting

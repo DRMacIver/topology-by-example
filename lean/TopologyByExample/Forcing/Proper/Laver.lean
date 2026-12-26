@@ -1176,7 +1176,7 @@ private theorem pureDelta0_firstK (fsIdx wIdx tIdx uIdx nIdx kIdx : ℕ) :
 
 /-- `PureDelta0` predicate for `ρ xIdx ∈ KeepNodes (ρ tIdx) (ρ sIdx) (ρ nIdx)`
 given `ρ tIdx ⊆ finSeqs ω`, `ρ fsIdx = finSeqs ω`, `ρ wIdx = ω`. -/
-private theorem pureDelta0_mem_keepNodes (fsIdx wIdx tIdx sIdx nIdx xIdx : ℕ) :
+theorem pureDelta0_mem_keepNodes (fsIdx wIdx tIdx sIdx nIdx xIdx : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       ρ xIdx ∈ ρ tIdx ∧ ρ sIdx ⊆ ρ xIdx ∧
       (∃ d ∈ ρ wIdx, (d ∈ ρ nIdx ∨ d = ρ nIdx) ∧
@@ -1742,7 +1742,7 @@ end LaverFusion
 
 section LaverCountableCompat
 
-private theorem mem_of_union_mem_omega {a b c : ZFSet.{u}}
+theorem mem_of_union_mem_omega {a b c : ZFSet.{u}}
     (ha : a ∈ ZFSet.omega.{u}) (hb : b ∈ ZFSet.omega.{u}) (hc : c ∈ ZFSet.omega.{u})
     (h : a ∪ b ∈ c) : a ∈ c ∧ b ∈ c := by
   have hO := isOrdinal_omega.mem hc

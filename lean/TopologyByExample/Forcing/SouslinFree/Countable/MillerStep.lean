@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.SouslinFree.Countable.Requirements
 public import TopologyByExample.Forcing.Miller.Fusion
 public import TopologyByExample.Forcing.Miller.Select
-import all TopologyByExample.Forcing.LaverHitting.Fusion
+import TopologyByExample.Forcing.LaverHitting.Fusion
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 
 /-!

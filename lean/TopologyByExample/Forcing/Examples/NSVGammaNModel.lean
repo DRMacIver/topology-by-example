@@ -248,7 +248,7 @@ private theorem closedOrd_seq_exists {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- Given `h : ω₁^M → ω₁^M` in `M` with `∀ β ∈ ω₁^M, β ∈ h(β)` and `β₀ ∈ ω₁^M`, there exists
 `δ ∈ ω₁^M` with `β₀ ∈ δ` such that every `α ∈ δ` lies below some `b ∈ δ` with `apply h b ∈ δ`. -/
-private theorem exists_closed_ordinal_above {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem exists_closed_ordinal_above {M : Set ZFSet.{u}} [TransitiveModel M]
     {h β₀ : ZFSet.{u}} (hM : h ∈ M) (hFunc : ZFSet.IsFunc (aleph1In M) (aleph1In M) h)
     (hInc : ∀ β ∈ aleph1In M, β ∈ apply h β) (hβ₀ : β₀ ∈ aleph1In M) :
     ∃ δ ∈ aleph1In M, β₀ ∈ δ ∧ ∀ α ∈ δ, ∃ b ∈ δ, α ∈ b ∧ apply h b ∈ δ := by
@@ -1983,7 +1983,7 @@ private theorem nsvProd_xSeq_exists {M₀ : Set ZFSet.{u}} [TransitiveModel M₀
 
 /-- Helper: for any `(F₀, F₁) ∈ nsvPosetP M₁ A C₀`, the set of conditions in `ℚ` placing
 `(F₀, F₁)` on some coordinate `(C₀, n)` is dense in `ℚ` and belongs to `M₁`. -/
-private theorem nsvProd_dense_sep {M₀ M₁ : Set ZFSet.{u}}
+theorem nsvProd_dense_sep {M₀ M₁ : Set ZFSet.{u}}
     [TransitiveModel M₀] [TransitiveModel M₁]
     (hSub : M₀ ⊆ M₁) (h1Eq : aleph1In M₁ = aleph1In M₀)
     {B c A : ZFSet.{u}} (hBM : B ∈ M₀) (hcM : c ∈ M₁)
@@ -3667,7 +3667,7 @@ private theorem realize_nsvAntiF {M : Set ZFSet.{u}} [TransitiveModel M]
     simp only [envCons_zero, envCons_succ]
 
 /-- Helper: `cohenPoset M (zfNat 1)` is countable in `M`. -/
-private theorem cohenPoset_one_isCountableIn {M : Set ZFSet.{u}} [TransitiveModel M] :
+theorem cohenPoset_one_isCountableIn {M : Set ZFSet.{u}} [TransitiveModel M] :
     IsCountableIn M (cohenPoset M (zfNat 1)
       (TransitiveModel.trans TransitiveModel.omega_mem (zfNat_mem_omega 1))).P := by
   have h1NatM : zfNat.{u} 1 ∈ M :=

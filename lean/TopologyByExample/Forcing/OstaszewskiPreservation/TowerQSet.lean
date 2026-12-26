@@ -16,12 +16,11 @@ import TopologyByExample.Forcing.OstaszewskiFull.Ground
 import TopologyByExample.Forcing.TowerQSet.Splitting
 import TopologyByExample.Forcing.TowerQSet.Step
 import TopologyByExample.Forcing.OstaszewskiPreservation.SlimKeeps
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerIteration.Ground
-import all TopologyByExample.Forcing.HechlerSouslin.Model
-import all TopologyByExample.Forcing.TowerQSet.Model
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerIteration.Ground
+import TopologyByExample.Forcing.TowerQSet.Model
 
 /-!
 # A dense system with a `Q`-set and `𝔱 = ℵ₁ < 𝔰, 𝔟`, without Souslin trees

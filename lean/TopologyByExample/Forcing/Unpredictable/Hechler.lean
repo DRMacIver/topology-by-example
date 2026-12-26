@@ -22,7 +22,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -51,7 +51,7 @@ private theorem pair_mem_args (hu : u ∈ FS) (hl : l ∈ ZFSet.omega) :
     ZFSet.pair (ZFSet.pair u l) b ∈ turnedPairs ↔
       b = ZFSet.pair (turn ZFSet.omega exchange u) l := by
   have h := exchange_isLevelwise.{u}
-  rw [turnedPairs, RandomGuess.pair_mem_pairSep]
+  rw [turnedPairs, pair_mem_pairSep]
   constructor
   · rintro ⟨-, -, u', -, v, -, l', -, he, rfl, huv⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
@@ -69,10 +69,10 @@ private theorem args_isInvolution : IsInvolution seqPairs turnedPairs.{u} where
     obtain ⟨u, hu, l, hl, rfl⟩ := ZFSet.mem_prod.mp hz
     exact ⟨_, (pair_mem_args hu hl).mpr rfl⟩
   unique {a b b'} h h' := by
-    obtain ⟨u, hu, l, hl, rfl⟩ := ZFSet.mem_prod.mp (RandomGuess.pair_mem_pairSep.mp h).1
+    obtain ⟨u, hu, l, hl, rfl⟩ := ZFSet.mem_prod.mp (pair_mem_pairSep.mp h).1
     exact ((pair_mem_args hu hl).mp h).trans ((pair_mem_args hu hl).mp h').symm
   symm {a b} h := by
-    obtain ⟨u, hu, l, hl, rfl⟩ := ZFSet.mem_prod.mp (RandomGuess.pair_mem_pairSep.mp h).1
+    obtain ⟨u, hu, l, hl, rfl⟩ := ZFSet.mem_prod.mp (pair_mem_pairSep.mp h).1
     obtain rfl := (pair_mem_args hu hl).mp h
     have h1 := exchange_isLevelwise.{u}
     exact (pair_mem_args (turn_mem h1 hu) hl).mpr (by rw [turn_turn h1 hu])
@@ -175,7 +175,7 @@ private theorem exists_first (hV : M.carrier ⊆ V) (hxV : x ∈ V)
     exact ⟨x, hxV, ⟨hx, hx, BoundedPoset.refl _ x hx.1 hx.2⟩, _, h.1.1 hk,
       mem_firsts.mpr ⟨k, (ZFSet.pair_mem_prod.mp (hf.1 hk)).2, rfl⟩⟩
 
-private theorem isLocalSwap_hechler :
+theorem isLocalSwap_hechler :
     IsLocalSwap (hechlerBounded M (pairCode_mem M) (isInjection_pairCode M))
       (onBase (onCodes seqPairs (pairCode M) turnedPairs)) firsts zeroPair where
   invol := onBase_isInvolution (hinv (isInjection_pairCode M))

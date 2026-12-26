@@ -18,9 +18,10 @@ import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.SmallSplitting.CohenTwist
 import TopologyByExample.Forcing.SmallSplitting.MartinCardinals
 import TopologyByExample.Forcing.SmallSplitting.Model
-import all TopologyByExample.Forcing.Examples.LargeMAModel
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Examples.LargeMAModel
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Universe.QSet
 
 /-!
 # A small splitting number together with free or bounded sets

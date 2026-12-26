@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Sacks.Cardinals
 public import TopologyByExample.Forcing.PPoint.Recursion
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # Luzin Set Preservation (`ExistsLuzinSetIn`, `non(ℳ) = ℵ₁`) in Iterated Sacks Forcing
@@ -54,7 +55,7 @@ theorem binSeqOfFin_mem_rndLevel (n : ℕ) (f : Fin n → Bool) :
   let b : ZFSet.{u} := if f ⟨k, hk⟩ then zfNat.{u} 1 else ∅
   have hb : b ∈ zfNat.{u} 2 := by
     dsimp only [b]; split
-    · exact one_mem_zfNat_two
+    · exact zfNat_one_mem_two
     · exact empty_mem_zfNat_two
   refine ⟨b, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hx, hb⟩, ⟨k, hk⟩, rfl⟩, fun y hy => ?_⟩
   obtain ⟨_, i, hEq⟩ := ZFSet.mem_sep.mp hy
@@ -82,7 +83,7 @@ theorem pair_mem_binSeqOfFin_iff (n : ℕ) (f : Fin n → Bool) (i : Fin n) (c :
   · rintro rfl
     refine ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_iff.mpr i.isLt, ?_⟩, i, rfl⟩
     split
-    · exact one_mem_zfNat_two
+    · exact zfNat_one_mem_two
     · exact empty_mem_zfNat_two
 
 theorem binSeqOfFin_injective (n : ℕ) : Function.Injective (binSeqOfFin.{u} n) := by
@@ -159,18 +160,10 @@ theorem sacksIter_preserves_uncountable (M : CTM.{u}) {G : Set ZFSet.{u}}
   exact not_isCountableIn_aleph1In (M := MG)
     (hasInjectionIn_trans aleph1In_mem (hSub hXM) omega_mem h1ToX hCnt)
 
-/-- `PureDelta0` predicate for `IsInjection (ρ a) (ρ b) (ρ f)`. -/
-theorem pureDelta0_isInjection (a b f : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} => IsInjection (ρ a) (ρ b) (ρ f)) :=
-  (PureDelta0.isFunc a b f).and
-    (PureDelta0.ball a (PureDelta0.ball (a + 1) (PureDelta0.ball (b + 2)
-      ((PureDelta0.pair_mem 2 0 (f + 3)).imp
-        ((PureDelta0.pair_mem 1 0 (f + 3)).imp (PureDelta0.eq 2 1))))))
-
 /-- `PureDelta0` predicate for `IsBijection (ρ a) (ρ b) (ρ f)`. -/
 theorem pureDelta0_isBijection (a b f : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} => IsBijection (ρ a) (ρ b) (ρ f)) :=
-  ((pureDelta0_isInjection a b f).and
+  ((PureDelta0.isInjection a b f).and
     (PureDelta0.ball b (PureDelta0.bex (a + 1) (PureDelta0.pair_mem 0 1 (f + 2))))).of_iff fun _ =>
     ⟨fun ⟨hInj, hSurj⟩ => ⟨hInj, hInj.1, hSurj⟩, fun ⟨hInj, _, hSurj⟩ => ⟨hInj, hSurj⟩⟩
 
@@ -408,7 +401,7 @@ private theorem exists_avoiding_level {T' : ZFSet.{u}}
   · have hInV := (pair_mem_binSeqOfFin_iff d vFn ⟨i.val, by omega⟩ _).mpr rfl
     have hInU := hAgree (zfNat.{u} i.val) (zfNat_mem_iff.mpr (by omega))
       (fun hm => hi0 (zfNat_mem_iff.mp hm)) _
-      (by split <;> [exact one_mem_zfNat_two; exact empty_mem_zfNat_two]) hInV
+      (by split <;> [exact zfNat_one_mem_two; exact empty_mem_zfNat_two]) hInV
     have hBit := (pair_mem_binSeqOfFin_iff d fu ⟨i.val, by omega⟩ _).mp hInU
     have hvEq : vFn ⟨i.val, by omega⟩ = b ⟨i.val - m, by omega⟩ := by
       simp [vFn, hi0, show i.val - m < k by omega]

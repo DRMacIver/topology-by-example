@@ -26,7 +26,7 @@ namespace TopologyByExample.Forcing.UniverseProfile
 
 open TransitiveModel CreatureTower CreatureQSet
 
-private theorem exists_splittingAlong (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
+theorem exists_splittingAlong (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
     ∃ D : Params M.carrier, Nonempty (SplittingAlong D) := by
   obtain ⟨D⟩ := exists_params (gchIn_implies_chIn hGCH)
   exact ⟨D, (treeFacts D).nonempty_splittingAlong⟩

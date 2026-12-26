@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Layer007
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Theorems.TrivialAutomorphisms.Towers
 import TopologyByExample.Forcing.InternalForms.Alephs
@@ -109,7 +110,7 @@ section Syntax
 
 open PureDelta0
 
-private theorem liftsAut_def : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+theorem liftsAut_def : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     LiftsAut (ρ 3) (ρ 4) (ρ 0)) :=
   (ball 3 (ball 4 (ball 5 (ball 6 (ball 7 (ball 8 ((pair_mem 5 2 6).imp ((pair_mem 4 1 6).imp
     ((pair_mem 3 0 6).imp
@@ -127,7 +128,7 @@ private theorem liftsAut_def : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
   (ball 3 (bex 4 (bex 5 ((pair_mem 1 0 3).and
     (bex 7 (ball 8 ((mem 1 0).imp ((mem 0 2).iff (mem 0 4)))))))))))
 
-private theorem inducesMap_def : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+theorem inducesMap_def : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     InducesMap (ρ 4) (ρ 5) (ρ 1) (ρ 0)) :=
   (ball 5 (bex 6 (ball 7 ((mem 1 0).imp (pair_mem 2 0 3).not)))).and
   (ball 4 (ball 5 ((pair_mem 1 0 3).imp (bex 7 (ball 8 ((mem 1 0).imp

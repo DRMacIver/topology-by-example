@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.ProperTreeAxiom.Kept
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Examples.OCADefs
-import all TopologyByExample.Forcing.Examples.PFAModelCore
+import TopologyByExample.Forcing.Examples.PFAModelCore
 
 /-!
 # A guide which uses only posets of a given class

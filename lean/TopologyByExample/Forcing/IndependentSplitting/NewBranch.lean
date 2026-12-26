@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.IndependentSplitting.CohenStage
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!

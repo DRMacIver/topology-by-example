@@ -16,8 +16,7 @@ import TopologyByExample.Forcing.PartitionForcing.Slalom
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.TreePoset.Params
 import TopologyByExample.Forcing.TreePoset.Promise
-import all TopologyByExample.Forcing.CoherentTree.Poset
-import all TopologyByExample.Forcing.HechlerSouslin.Trees
+import TopologyByExample.Forcing.HechlerSouslin.Trees
 
 /-!
 # The specialising poset of a Souslin tree keeps the systems of sequences of nodes

@@ -8,12 +8,12 @@ module
 public import TopologyByExample.Forcing.CoherentTree.Iteration
 public import TopologyByExample.Forcing.CoherentTree.Poset
 public import TopologyByExample.Forcing.SmallSplitting.IterationData
-import all TopologyByExample.Forcing.CoherentTree.Twist
-import all TopologyByExample.Forcing.CoherentTree.Book
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
-import all TopologyByExample.Forcing.Examples.MartinAxiom
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.CoherentTree.Twist
+import TopologyByExample.Forcing.CoherentTree.Book
+import TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Examples.MartinAxiom
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.SouslinPair.Coherent
 
 /-!
@@ -41,7 +41,7 @@ section Transfer
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
 /-- A family of at most ℵ₁ dense sets is coded by a relation on ω₁. -/
-private theorem exists_dense_code (Q : ForcingPoset N) {π 𝒟 : ZFSet.{u}} (hπ : π ∈ N)
+theorem exists_dense_code (Q : ForcingPoset N) {π 𝒟 : ZFSet.{u}} (hπ : π ∈ N)
     (hπf : ZFSet.IsFunc (aleph1In N) Q.P π)
     (hs : ∀ p ∈ Q.P, ∃ ξ ∈ aleph1In N, apply π ξ = p) (h𝒟 : 𝒟 ∈ N)
     (hi : HasInjectionIn N 𝒟 (aleph1In N)) (hd : ∀ D ∈ 𝒟, Q.IsDense D) :
@@ -188,7 +188,7 @@ private theorem fsEvalRel_restrict {α F : ZFSet.{u}} (hα : α ∈ aleph2In M.c
 variable {T : ForcingPoset M.carrier} {θ Λ : ZFSet.{u}} {f g : ZFSet.{u} → ZFSet.{u}}
 
 /-- The full relation is a preorder without uncountable antichains. -/
-private theorem goodRel_prod {N : Set ZFSet.{u}} [TransitiveModel N] {W : ZFSet.{u}}
+theorem goodRel_prod {N : Set ZFSet.{u}} [TransitiveModel N] {W : ZFSet.{u}}
     (h0 : ∅ ∈ W) : IsCccPreorder N W (ZFSet.prod W W) := by
   refine ⟨fun ξ hξ ↦ ZFSet.pair_mem_prod.mpr ⟨hξ, hξ⟩, fun ξ hξ ↦ ZFSet.pair_mem_prod.mpr ⟨hξ, h0⟩,
     fun ξ η ζ h h' ↦ ZFSet.pair_mem_prod.mpr
@@ -368,7 +368,7 @@ theorem martinAxiomFor_extension (hC : IsCode T θ Λ f g) (hT : HasCCC M.carrie
       fsDomain_mono (hin hb) (hin hα) (fun _ h ↦ h3α (hdα (hbd h))) (hsb z hz t ht)]
     exact fsEvalRel_mem_ext hMα hFE (genericSet_mem_genericExtension _ hGα.toIsFilter)
   obtain ⟨H', hH', hHs, hH0, -, hHd, hHD⟩ :=
-    b3_fsIter_stage_generic_filter M hB hf hα (hbα.symm ▸ hgood) hG
+    fsIter_stage_generic_filter M hB hf hα (hbα.symm ▸ hgood) hG
   rw [hR] at hHd hHD
   refine b3_fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlei hEc hH' hHs hH0 hHd fun γ hγ ↦ ?_
   have hEγ : ZFSet.sep (fun ξ ↦ ∃ s ∈ ({γ} : ZFSet.{u}), ZFSet.pair s ξ ∈ E) (aleph1In M.carrier) ∈

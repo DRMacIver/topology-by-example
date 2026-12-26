@@ -49,7 +49,7 @@ theorem priority_mem (hY : Y ∈ V) (hX : X ∈ V) (ha : a ∈ V) (he : e ∈ V)
 
 /-- Characterisation by the first available choice. -/
 theorem mem_priority : ZFSet.pair i j ∈ priority X a e Y ↔
-    i ∈ X ∧ j ∈ Y ∧ First a e i j := Filling.pair_mem_pairSep
+    i ∈ X ∧ j ∈ Y ∧ First a e i j := pair_mem_pairSep
 
 /-- Every coordinate has a first value. -/
 theorem first_exists {hD : D ∈ V} (ha : a ∈ (prep hD wide).P) (he : IsInjection a ZFSet.omega e)
@@ -70,7 +70,7 @@ theorem first_exists {hD : D ∈ V} (ha : a ∈ (prep hD wide).P) (he : IsInject
       .inr ⟨s, hs, _, zfNat_mem_omega _, hns, hj, ?_⟩⟩
     intro t ht m hm he' hi'
     obtain ⟨l, rfl⟩ := mem_omega_iff.mp (ZFSet.pair_mem_prod.mp (he.1.1 he')).2
-    exact Nat.find_min hn ((zfNat_mem_zfNat_iff _ _).mp hm) ⟨t, ht, he', hi'⟩
+    exact Nat.find_min hn (zfNat_mem_iff.mp hm) ⟨t, ht, he', hi'⟩
   · exact ⟨_, omega_subset_letters (zfNat_mem_omega 0), .inl ⟨rfl, fun s hs hi ↦ h ⟨s, hs, hi⟩⟩⟩
 
 /-- Injective numbering makes the first value unique. -/
@@ -84,10 +84,10 @@ theorem first_unique {hD : D ∈ V} (ha : a ∈ (prep hD wide).P) (he : IsInject
   · obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
     rcases lt_trichotomy m n with h | rfl | h
-    · exact (ht' s hs _ ((zfNat_mem_zfNat_iff _ _).mpr h) hsm (mem_dom.mpr ⟨_, hj⟩)).elim
+    · exact (ht' s hs _ (zfNat_mem_iff.mpr h) hsm (mem_dom.mpr ⟨_, hj⟩)).elim
     · obtain rfl := he.2 s hs t ht _ (zfNat_mem_omega _) hsm htn
       exact ((mem_assignments hD).mp ((mem_prep.mp ha).2.1 hs)).2.2.1.2 i j k hj hk
-    · exact (hs' t ht _ ((zfNat_mem_zfNat_iff _ _).mpr h) htn (mem_dom.mpr ⟨_, hk⟩)).elim
+    · exact (hs' t ht _ (zfNat_mem_iff.mpr h) htn (mem_dom.mpr ⟨_, hk⟩)).elim
 
 /-- The graph gives a total function on the prescribed domain. -/
 theorem priority_func {hD : D ∈ V} (ha : a ∈ (prep hD wide).P) (he : IsInjection a ZFSet.omega e) :
@@ -136,8 +136,8 @@ theorem priority_coherent {hD : D ∈ V} (ha : a ∈ (prep hD wide).P)
   · exact (hh s hs (mem_dom.mpr ⟨_, hk⟩)).elim
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
   have h : m ≤ n := le_of_not_gt fun h ↦
-    hh s hs _ ((zfNat_mem_zfNat_iff _ _).mpr h) hsn (mem_dom.mpr ⟨_, hk⟩)
-  exact ⟨t, ht, _, (zfNat_mem_zfNat_iff _ _).mpr (Nat.lt_succ_of_le h),
+    hh s hs _ (zfNat_mem_iff.mpr h) hsn (mem_dom.mpr ⟨_, hk⟩)
+  exact ⟨t, ht, _, zfNat_mem_iff.mpr (Nat.lt_succ_of_le h),
     htm, ⟨j, k, hj', hk, hne⟩⟩
 
 /-- A condition can be extended by an assignment on any countable set of coordinates. -/

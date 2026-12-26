@@ -10,10 +10,9 @@ import TopologyByExample.Forcing.CoherentTree.Twist
 import TopologyByExample.Forcing.Layer024
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Tall.Transfer
-import all TopologyByExample.Forcing.Layer017
-import all TopologyByExample.Forcing.SplittingCompacta.Cohen
-import all TopologyByExample.Forcing.UniformisingRows.CodedMartin
+import TopologyByExample.Forcing.Layer017
+import TopologyByExample.Forcing.SplittingCompacta.Cohen
+import TopologyByExample.Forcing.UniformisingRows.CodedMartin
 import TopologyByExample.Forcing.UniformisingRows.ProductMartin
 
 /-!
@@ -59,7 +58,7 @@ private theorem countable_filter {A : ZFSet.{u} → Prop}
   have hR : R ∈ K := pairSep_mem (by zfdef) hW hW
   have hr (x) (hx : x ∈ W) (y) (hy : y ∈ W) :
       ZFSet.pair x y ∈ R ↔ Q.Le (apply π x) (apply π y) := by
-    refine Filling.pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨hx, hy, _, apply_mem_codomain hπf hx, _,
+    refine pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨hx, hy, _, apply_mem_codomain hπf hx, _,
       apply_mem_codomain hπf hy, hpp hx, hpp hy, h⟩⟩
     rintro ⟨-, -, p, -, q, -, h1, h2, h3⟩
     rwa [apply_eq_of_mem hpf h1, apply_eq_of_mem hpf h2]

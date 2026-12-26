@@ -8,7 +8,11 @@ module
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.TightnessKept.Stems
-import all TopologyByExample.Forcing.JointProfiles.Continuum
+import TopologyByExample.Forcing.JointProfiles.Continuum
+import TopologyByExample.Forcing.JointProfiles.Values
+import TopologyByExample.Forcing.SouslinExtension.Models
+import TopologyByExample.Forcing.TowerQSet.Model
+import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # Inseparable steps with a `Q`-set and `𝔱 = ℵ₁ < 𝔰, 𝔟`

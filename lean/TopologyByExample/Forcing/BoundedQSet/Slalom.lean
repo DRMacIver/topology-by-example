@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.BoundedQSet.Decide
 public import TopologyByExample.Forcing.PartitionForcing.OneStepSlalom
-import all TopologyByExample.Forcing.PartitionForcing.OneStepSlalom
 import Mathlib.Data.Set.Card
 import Mathlib.Data.Set.Finite.Powerset
 

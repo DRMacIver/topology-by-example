@@ -145,12 +145,12 @@ theorem LabelledUnbounded.of_catches {N₀ : Set ZFSet.{u}} [TransitiveModel N�
     obtain ⟨ξ, hξ, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hξ, hy⟩) fun β hβ ↦ by
       obtain ⟨ξ, hξ, ⟨y, hy, h⟩, hβξ⟩ := hu β hβ
-      exact ⟨ξ, y, Filling.pair_mem_pairSep.mpr ⟨hξ, hy, h⟩, hβξ⟩
+      exact ⟨ξ, y, pair_mem_pairSep.mpr ⟨hξ, hy, h⟩, hβξ⟩
   obtain ⟨n, hn, hkn, h2, -⟩ := (ZFSet.mem_sep.mp he).2
-  obtain ⟨-, -, ht, -⟩ := Filling.pair_mem_pairSep.mp hηy
+  obtain ⟨-, -, ht, -⟩ := pair_mem_pairSep.mp hηy
   obtain ⟨v, hv, U, hU, hUy, hUD⟩ := ht n hn
   obtain ⟨ξ, y', h3, h4, h5⟩ := hc U hU hUy _ (h2 v hv)
-  exact (Filling.pair_mem_pairSep.mp h3).2.2.2 n hn hkn v hv ⟨U, hU, h5, hUD⟩ h4
+  exact (pair_mem_pairSep.mp h3).2.2.2 n hn hkn v hv ⟨U, hU, h5, hUD⟩ h4
 
 /-- Keeping the empty label suffices for ordinary unboundedness. -/
 theorem LabelledUnbounded.unbounded {N : Set ZFSet.{u}} [TransitiveModel N]

@@ -75,12 +75,12 @@ theorem flatten (hY : Y ∈ V) (hW : W ∈ V) (hL : Slim V W r L) {ρ : ZFSet.{u
     refine (Set.encard_le_encard ?_).trans (collect_bound (R := fun t x ↦ x ∈ t)
       (m := r n) hk (fun _ h ↦ h.2))
     intro x hx
-    obtain ⟨-, -, t, ht, he, hx, a, -, ha, hi⟩ := Filling.pair_mem_pairSep.mp hx
+    obtain ⟨-, -, t, ht, he, hx, a, -, ha, hi⟩ := pair_mem_pairSep.mp hx
     obtain rfl := hr.eq ha
     exact ⟨t, ⟨he, (key ht n).mp hi⟩, hx⟩
   · intro n t ht hsz x hx hxy
     have htW := (ZFSet.pair_mem_prod.mp (hL.sub ht)).2
-    exact Filling.pair_mem_pairSep.mpr ⟨zfNat_mem_omega n, hxy, t, htW, ht, hx, _,
+    exact pair_mem_pairSep.mpr ⟨zfNat_mem_omega n, hxy, t, htW, ht, hx, _,
       zfNat_mem_omega _, hr.val n, (key htW n).mpr hsz⟩
 
 /-- Small sets of entries are eventually caught by a single slalom at every parameter. -/

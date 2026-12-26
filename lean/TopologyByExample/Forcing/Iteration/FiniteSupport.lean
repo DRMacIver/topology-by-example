@@ -587,7 +587,7 @@ theorem pureDelta0_fsInA :
 
 /-- Raw `PureDelta0` form of `FSStageGood`:
 env `0=α, 1=leα, 2=F, 3=ω₁, 4=P₂, 5=CntFuns, 6=∅`. -/
-private theorem pureDelta0_fsStageGood :
+theorem pureDelta0_fsStageGood :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       ((∀ ξ ∈ ρ 3, ∀ q ∈ ρ 4, dom q ⊆ ρ 0 → ZFSet.pair q (ρ 6) ∈ ρ 1 →
           ∃ r ∈ ρ 4, dom r ⊆ ρ 0 ∧ ZFSet.pair r q ∈ ρ 1 ∧
@@ -670,7 +670,7 @@ private theorem pureDelta0_fsStageGood :
 
 /-- Equivalence between the raw `PureDelta0` predicate and `FSStageGood` for `α ⊆ ω₂^M` and
 `F ∈ fsNicePreorders M`. -/
-private theorem fsStageGood_iff_raw {α leα F : ZFSet.{u}} (hαM : α ∈ M) (hαSub : α ⊆ aleph2In M)
+theorem fsStageGood_iff_raw {α leα F : ZFSet.{u}} (hαM : α ∈ M) (hαSub : α ⊆ aleph2In M)
     (hFN : F ∈ fsNicePreorders M) :
     FSStageGood M α leα F ↔
       ((∀ ξ ∈ aleph1In M, ∀ q ∈ fsDomain M (aleph2In M), dom q ⊆ α → ZFSet.pair q ∅ ∈ leα →
@@ -816,7 +816,7 @@ def fsIterLe (M : Set ZFSet.{u}) [TransitiveModel M] (book α : ZFSet.{u}) : ZFS
 
 /-- Raw `PureDelta0` predicate for `fsIterStep` over `P₂ × P₂` with env
 `0=pr, 1=α, 2=r, 3=ω₁, 4=P₂, 5=CntFuns, 6=book, 7=∅`. -/
-private theorem pureDelta0_fsIterStep :
+theorem pureDelta0_fsIterStep :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       ∃ p q, ρ 0 = ZFSet.pair p q ∧ dom p ⊆ ρ 1 ∧ dom q ⊆ ρ 1 ∧
         (∀ β ∈ dom q, β ∈ dom p) ∧
@@ -917,7 +917,7 @@ theorem restrict_eq_self_of_mem_fsDomain {α p : ZFSet.{u}} (hαM : α ∈ M) (h
     obtain ⟨γ, hγ, ξ, _, rfl⟩ := ZFSet.mem_prod.mp (hpSub hz)
     exact mem_restrict.mpr ⟨hz, γ, hγ, ξ, rfl⟩
 
-private theorem isFunction_wfRecGraph (G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}) (x : ZFSet.{u}) :
+theorem isFunction_wfRecGraph (G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}) (x : ZFSet.{u}) :
     IsFunction (wfRecGraph G x) :=
   ⟨fun _ hp => let ⟨y, _, hy⟩ := mem_wfRecGraph.mp hp; ⟨y, wfRec G y, hy⟩,
    fun _ _ _ h1 h2 => by
@@ -2635,7 +2635,7 @@ private theorem fsIter_hasCCC_zero {book : ZFSet.{u}} (hBookM : book ∈ M)
 `β ∈ dom p₂`, and `u ∈ P_β` below `restrict p₁ β` and `restrict p₂ β`, `insert (pair β ζ) u`
 extends both `p₁` and `p₂` whenever either `¬ FSStageGood` at `β` (for any `ζ ∈ ω₁^M`) or
 `FSStageGood` holds and `u` forces `ζ ≤ p₁(β)` and `ζ ≤ p₂(β)`. -/
-private theorem fsIter_succ_amalgamate {book β p₁ p₂ u ζ : ZFSet.{u}}
+theorem fsIter_succ_amalgamate {book β p₁ p₂ u ζ : ZFSet.{u}}
     (hβ2 : β ∈ aleph2In M)
     (hp₁ : p₁ ∈ fsDomain M (insert β β)) (hp₂ : p₂ ∈ fsDomain M (insert β β))
     (hβp₁ : β ∈ dom p₁) (hβp₂ : β ∈ dom p₂) (hu : u ∈ fsDomain M β) (hζ : ζ ∈ aleph1In M)
@@ -3356,7 +3356,7 @@ private theorem fsIter_hasCCC_succ (M : CTM.{u}) {book β : ZFSet.{u}}
 
 omit [TransitiveModel M] in
 /-- Every finite subset `d` of a limit ordinal `α` is bounded below `α`. -/
-private theorem exists_bound_finite_subset_limit {α d : ZFSet.{u}}
+theorem exists_bound_finite_subset_limit {α d : ZFSet.{u}}
     (hαOrd : ZFSet.IsOrdinal α) (hαNe : α ≠ ∅) (hαLim : ∀ β ∈ α, insert β β ∈ α)
     (hdSub : d ⊆ α) (hdFin : IsFiniteIn M d) : ∃ β ∈ α, d ⊆ β := by
   obtain ⟨n, f, _, hfBij⟩ := hdFin
@@ -3371,7 +3371,7 @@ private theorem exists_bound_finite_subset_limit {α d : ZFSet.{u}}
     | succ k ih =>
       intro hkn
       obtain ⟨β₁, hβ₁α, hβ₁⟩ := ih (Nat.le_of_succ_le hkn)
-      have hkMem : zfNat.{u} k ∈ zfNat.{u} n := (zfNat_mem_zfNat_iff k n).mpr hkn
+      have hkMem : zfNat.{u} k ∈ zfNat.{u} n := zfNat_mem_iff.mpr hkn
       have hkf := pair_apply_mem (isFunction_of_isFunc hfBij.1.1)
         ((dom_eq_of_isFunc hfBij.1.1).symm ▸ hkMem)
       have hγα : apply f (zfNat.{u} k) ∈ α := hdSub (ZFSet.pair_mem_prod.mp (hfBij.1.1.1 hkf)).2

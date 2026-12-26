@@ -10,8 +10,7 @@ public import TopologyByExample.Forcing.PartitionPromise.Iterand
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
 public import TopologyByExample.Forcing.ConvergenceModels.Diamond.TraceGood
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.DiamondModels.Colouring
-import all TopologyByExample.Forcing.DiamondModels.SamePart
+import TopologyByExample.Forcing.DiamondModels.SamePart
 
 /-!
 # A colouring read from some coordinates

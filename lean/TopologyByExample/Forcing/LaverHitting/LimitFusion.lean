@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.LaverHitting.Read
 public import TopologyByExample.Forcing.PPoint.LimitPairs
 public import TopologyByExample.Forcing.PPoint.LimitSetup
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # The first labels of a fusion at a limit stage

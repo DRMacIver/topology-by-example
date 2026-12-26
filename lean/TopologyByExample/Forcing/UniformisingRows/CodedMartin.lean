@@ -11,12 +11,10 @@ public import TopologyByExample.Forcing.UniformisingRows.CodedPosets
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 import TopologyByExample.Forcing.Layer025
-import all TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.MartinAxiomConsequences
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.QSetIteration.Model
-import all TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import all TopologyByExample.Forcing.Universe.QSet
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.QSetIteration.Model
+import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
+import Mathlib.Data.Set.Finite.Lattice
 
 /-!
 # Consequences of a forcing axiom for reducts of posets of an inner model
@@ -93,7 +91,7 @@ theorem CodedMartin.exists_filter_reduct (h : CodedMartin V N I s) {Q₀ : Forci
       (hr.hasCCC h.subset hc) (.inl ⟨Q₀, hr, hi, hc⟩) hJ hJi hR hdense
 
 /-- A countable poset is `σ`-centred. -/
-private theorem isSigmaCentredIn_of_countable (Q : ForcingPoset V) (hQ : IsCountableIn V Q.P) :
+theorem isSigmaCentredIn_of_countable (Q : ForcingPoset V) (hQ : IsCountableIn V Q.P) :
     nsvIsSigmaCentredIn V Q := by
   obtain ⟨f, hf, hff, hfi⟩ := hQ
   refine ⟨f, hf, hff, fun n hn F hF hFn ↦ ?_⟩

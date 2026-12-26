@@ -10,13 +10,13 @@ public import TopologyByExample.Forcing.HechlerSouslin.Book
 import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.SouslinPair.Coherent
-import all TopologyByExample.Forcing.Constructible.Axioms
-import all TopologyByExample.Forcing.CoherentTree.Iteration
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerIteration.Book
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Constructible.Axioms
+import TopologyByExample.Forcing.CoherentTree.Iteration
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerIteration.Book
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Iterations of Hechler forcing and admissible orders
@@ -44,19 +44,19 @@ section Truncate
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {book α : ZFSet.{u}}
 
 /-- The book which agrees with the given one below `α` and has invalid entries from `α` on. -/
-private noncomputable def trunc (M : Set ZFSet.{u}) [TransitiveModel M] (book α : ZFSet.{u}) :
+@[expose] noncomputable def trunc (M : Set ZFSet.{u}) [TransitiveModel M] (book α : ZFSet.{u}) :
     ZFSet.{u} :=
   ZFSet.pairSep (fun β F ↦ (β ∈ α ∧ ZFSet.pair β F ∈ book) ∨ (β ∉ α ∧ F = b3FBad M))
     (aleph2In M) (fsNicePreorders M)
 
-private theorem trunc_mem (hb : book ∈ M) (hα : α ∈ M) : trunc M book α ∈ M := by
+theorem trunc_mem (hb : book ∈ M) (hα : α ∈ M) : trunc M book α ∈ M := by
   have hB : b3FBad M ∈ M := trans fsNicePreorders_mem b3FBad_mem_fsNicePreorders
   exact pairSep_mem (((((PureDelta0.mem 0 2).and (PureDelta0.pair_mem 0 1 3)).or
     ((PureDelta0.mem 0 2).not.and (PureDelta0.eq 1 4))).toDefinable2 (M := M)
       [α, book, b3FBad M] (by simp [hα, hb, hB])).of_iff fun _ _ ↦ Iff.rfl)
         aleph2In_mem fsNicePreorders_mem
 
-private theorem trunc_func (hbf : ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) book) :
+theorem trunc_func (hbf : ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) book) :
     ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) (trunc M book α) := by
   refine ⟨pairSep_subset, fun β hβ ↦ ?_⟩
   by_cases h : β ∈ α
@@ -70,20 +70,20 @@ private theorem trunc_func (hbf : ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) 
     rcases (pair_mem_pairSep.mp hF').2.2 with h' | h'
     exacts [(h h'.1).elim, h'.2]
 
-private theorem apply_trunc (hbf : ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) book)
+theorem apply_trunc (hbf : ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) book)
     {β : ZFSet.{u}} (hβ : β ∈ aleph2In M) (h : β ∈ α) :
     apply (trunc M book α) β = apply book β :=
   apply_eq_of_mem (isFunction_of_isFunc (trunc_func hbf)) (pair_mem_pairSep.mpr
     ⟨hβ, apply_mem_codomain hbf hβ, .inl ⟨h, pair_apply_mem (isFunction_of_isFunc hbf)
       ((dom_eq_of_isFunc hbf).symm ▸ hβ)⟩⟩)
 
-private theorem apply_trunc_of_notMem
+theorem apply_trunc_of_notMem
     (hbf : ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) book) {β : ZFSet.{u}}
     (hβ : β ∈ aleph2In M) (h : β ∉ α) : apply (trunc M book α) β = b3FBad M :=
   apply_eq_of_mem (isFunction_of_isFunc (trunc_func hbf)) (pair_mem_pairSep.mpr
     ⟨hβ, b3FBad_mem_fsNicePreorders, .inr ⟨h, rfl⟩⟩)
 
-private theorem poset_trunc (hb : book ∈ M) (hαM : α ∈ M)
+theorem poset_trunc (hb : book ∈ M) (hαM : α ∈ M)
     (hbf : ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) book) (γ : ZFSet.{u})
     (hγ : γ ∈ insert (aleph2In M) (aleph2In M)) (hγα : γ ⊆ α) :
     fsIterPoset M (trunc M book α) (trunc_mem hb hαM) (trunc_func hbf) γ hγ =
@@ -131,7 +131,7 @@ variable {M : CTM.{u}} {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   {S : ZFSet.{u}} {hS : S ∈ M.carrier} {hT : IsBinarySouslinTreeIn M.carrier S}
 
 /-- The product of the poset named by `F` with `T` is ccc in all extensions by `P`. -/
-private def ProdAt (T P : ForcingPoset M.carrier) (F : ZFSet.{u}) : Prop :=
+@[expose] def ProdAt (T P : ForcingPoset M.carrier) (F : ZFSet.{u}) : Prop :=
   ∀ (K : Set ZFSet.{u}) (hK : IsGeneric P K) (Q : ForcingPoset (M.extend P hK).carrier),
     Q.P = aleph1In M.carrier → Q.le = fsEvalRel M.carrier F (genericSet P K) →
       HasCCC (M.extend P hK).carrier

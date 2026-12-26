@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.RandomGuess.Rates
 public import TopologyByExample.Forcing.RandomKept.Capture
 import TopologyByExample.Forcing.RandomGuess.Submodel
 import TopologyByExample.Forcing.MeasuredQSet.Arith
-import all TopologyByExample.Forcing.CreatureQSet.Numbers
+import TopologyByExample.Forcing.CreatureQSet.Numbers
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Data.Set.Finite.List
 

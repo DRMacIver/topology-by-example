@@ -224,7 +224,7 @@ theorem exists_isSides (hIN : I ∈ N) (hs : s ∈ N) (hr : r ∈ N) :
   have hCm {b d : ZFSet.{u}} (hb : b ∈ aleph1In N) (hd : d ∈ aleph1In N) :
       ZFSet.pair b d ∈ C ↔ d ∈ apply T b := by
     have h₁ := pair_apply_mem hTF ((dom_eq_of_isFunc hTf).symm ▸ hb)
-    refine Filling.pair_mem_pairSep.trans ⟨fun ⟨_, _, y, _, h, hdy⟩ ↦ ?_, fun h ↦
+    refine pair_mem_pairSep.trans ⟨fun ⟨_, _, y, _, h, hdy⟩ ↦ ?_, fun h ↦
       ⟨hb, hd, _, apply_mem_codomain hTf hb, h₁, h⟩⟩
     exact apply_eq_of_mem hTF h ▸ hdy
   refine ⟨C, pairSep_mem ?_ hO hO, pairSep_subset, fun b hb d hd ↦ ?_⟩
@@ -234,7 +234,7 @@ theorem exists_isSides (hIN : I ∈ N) (hs : s ∈ N) (hr : r ∈ N) :
   rw [hCm hb (hbO hd), step b hb d (hbO hd), and_iff_right hd]
   have hq (c : ZFSet.{u}) (hc : c ∈ b) : Q (restrict T b) d c ↔ Sep C s d c := by
     refine or_congr_right (and_congr_right fun _ ↦ not_congr (iff_congr ?_ Iff.rfl))
-    refine Iff.trans ?_ Filling.pair_mem_pairSep.symm
+    refine Iff.trans ?_ pair_mem_pairSep.symm
     rw [and_iff_right (hbO hc), and_iff_right (hbO hd)]
     refine exists_congr fun y ↦ and_congr_right fun _ ↦ and_congr_left fun _ ↦ ?_
     exact mem_restrict.trans (and_iff_left ⟨c, hc, y, rfl⟩)

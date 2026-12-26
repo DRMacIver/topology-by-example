@@ -30,6 +30,7 @@ open Set
 namespace TopologyByExample.TrivialAutomorphisms
 
 open Forcing Forcing.FilterMiller Forcing.TransitiveModel CccPrecaliber
+open TopologyByExample.Forcing (isOrdinal_omega)
 
 /-- The finite sequence `s` gives the values prescribed by `a`. -/
 private def Match (a : ℕ × Finset ℕ) (s : ZFSet.{u}) : Prop :=

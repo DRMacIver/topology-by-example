@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.CanjarNodes.Book
 public import TopologyByExample.Forcing.CanjarNodes.Traces
 import TopologyByExample.Forcing.PnRows.RowSouslin
 import TopologyByExample.Forcing.PnRows.QSet
-import all TopologyByExample.Forcing.CanjarQSet.Model
+import TopologyByExample.Forcing.CanjarQSet.Model
 
 /-!
 # The cardinal invariants of the mixed Canjar iteration

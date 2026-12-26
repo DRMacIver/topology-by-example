@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.CanjarQSet.Promise
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.CanjarIteration.Ultrafilter
+import TopologyByExample.Forcing.CanjarIteration.Ultrafilter
 
 /-!
 # An ultrafilter that keeps a family unbounded with labels

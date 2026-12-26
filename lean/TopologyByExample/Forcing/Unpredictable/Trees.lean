@@ -26,7 +26,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -37,7 +37,7 @@ open TransitiveModel ProperIteration CoherentNormality UniverseProfile DiamondMo
 /-! ### Posets of subsets -/
 
 /-- The set `q` is the image of `p` under the relation `c`. -/
-@[expose] def IsImage (V : Set ZFSet.{u}) (p q c : ZFSet.{u}) : Prop :=
+def IsImage (V : Set ZFSet.{u}) (p q c : ZFSet.{u}) : Prop :=
   (∀ t ∈ q, ∃ s ∈ p, ZFSet.pair s t ∈ c) ∧ ∀ t ∈ V, ∀ s ∈ p, ZFSet.pair s t ∈ c → t ∈ q
 
 theorem isImage_def : PureFormula fun V (ρ : ℕ → ZFSet.{u}) ↦ IsImage V (ρ 0) (ρ 1) (ρ 2) :=
@@ -172,10 +172,10 @@ private theorem hasInvolution_trees {N : CTM.{u}} {Q : ForcingPoset N.carrier}
       zfNat_mem_omega 1, .inl ⟨rfl, rfl, rfl⟩⟩⟩
   exact h01 (hfst h3 (turn_mem hl hF) h4).symm
 
-private theorem zeroSeq_mem : zeroSeq.{u} ∈ finSeqs ZFSet.omega :=
+theorem zeroSeq_mem : zeroSeq.{u} ∈ finSeqs ZFSet.omega :=
   snoc_mem_finSeqs empty_mem_finSeqs_omega ZFSet.omega_zero
 
-private theorem zeroSeq_mem_bin : zeroSeq.{u} ∈ rndBinSeqs :=
+theorem zeroSeq_mem_bin : zeroSeq.{u} ∈ rndBinSeqs :=
   snoc_mem_rndBinSeqs empty_mem_rndBinSeqs (mem_zfNat_two_iff.mpr (.inl rfl))
 
 /-! ### Miller forcing -/
@@ -256,7 +256,7 @@ theorem hasInvolution_laver (N : CTM.{u}) : letI := N.model
 
 /-! ### Sacks forcing -/
 
-private theorem turn_bin (hs : s ∈ rndBinSeqs.{u}) :
+theorem turn_bin (hs : s ∈ rndBinSeqs.{u}) :
     turn ZFSet.omega exchange s ∈ rndBinSeqs := by
   have h := exchange_isLevelwise.{u}
   have hsF := rndBinSeqs_subset_finSeqs hs
@@ -274,7 +274,7 @@ private theorem turn_bin (hs : s ∈ rndBinSeqs.{u}) :
   have := (tr_exchange.mp hij).2.2.2
   grind
 
-private theorem sacks_symmetric :
+theorem sacks_symmetric :
     Symmetric (sacksPoset V) (finSeqs ZFSet.omega) exchanges := by
   have h := exchange_isLevelwise.{u}
   refine ⟨fun T hT ↦ (mem_sacksP.mp hT).subset_finSeqs, fun S T ↦ sacksPoset_le_iff.trans

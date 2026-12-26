@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.LaverHitting.Fusion
 import TopologyByExample.Forcing.Internal.ElementarySeparation
-import all TopologyByExample.Forcing.Proper.Laver
+import TopologyByExample.Forcing.Proper.Laver
 
 /-!
 # Reflection of pure witnesses to countable elementary submodels

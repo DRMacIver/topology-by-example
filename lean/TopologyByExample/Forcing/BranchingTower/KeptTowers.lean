@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.JointProfiles.TowerSteps
 public import TopologyByExample.Forcing.ProperPreservation.Splitting
-import all TopologyByExample.Forcing.Layer010
+import TopologyByExample.Forcing.Layer010
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -75,7 +75,7 @@ theorem keepsTowers_of_rowPreservingFor {N : CTM.{u}} {Q : ForcingPoset N.carrie
   have hD : D ∈ N.carrier := pairSep_mem (by zfdef) hQ hω
   have hmD {p j : ZFSet.{u}} : ZFSet.pair p j ∈ D ↔ p ∈ Q.P ∧ j ∈ ZFSet.omega ∧
       (ZFSet.pair p j ∈ E ∨ ∀ r ∈ Q.P, ZFSet.pair r p ∈ Q.le → ZFSet.pair r q₀ ∉ Q.le) :=
-    Filling.pair_mem_pairSep
+    pair_mem_pairSep
   have hDt (r) (hr : r ∈ Q.P) (m) (hm : m ∈ ZFSet.omega) :
       ∃ j ∈ ZFSet.omega, m ∈ j ∧ ∃ a ∈ Q.P, Q.Le a r ∧ ZFSet.pair a j ∈ D := by
     by_cases hc : ∃ s ∈ Q.P, ZFSet.pair s r ∈ Q.le ∧ ZFSet.pair s q₀ ∈ Q.le

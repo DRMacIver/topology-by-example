@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.CreatureQSet.GenericMeagre
 public import TopologyByExample.Forcing.CreatureQSet.Thin
 public import TopologyByExample.Forcing.CreatureTower.QSet
-import all TopologyByExample.Forcing.CreatureQSet.Numbers
+import TopologyByExample.Forcing.CreatureQSet.Numbers
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -129,7 +129,7 @@ variable {G : Set ZFSet.{u}} (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V) (hv :
 
 include hv hG
 
-private theorem cond_of_mem (hp : p ∈ G) : p ∈ V ∧ D.IsCond T Y p :=
+theorem cond_of_mem (hp : p ∈ G) : p ∈ V ∧ D.IsCond T Y p :=
   (mem_conds_of_valid hMV hv).mp (hG.subset hp)
 
 /-- Conditions with a definable property which are dense belong to the filter. -/
@@ -228,7 +228,7 @@ end Generic
 /-! ### The extension -/
 
 /-- The sequence of labels belongs to the extension. -/
-private theorem exists_labels (N : CTM.{u}) (hMN : M ⊆ N.carrier) (hT : T ∈ N.carrier)
+theorem exists_labels (N : CTM.{u}) (hMN : M ⊆ N.carrier) (hT : T ∈ N.carrier)
     (hY : Y ∈ N.carrier) {G : Set ZFSet.{u}} (hG : IsGeneric (D.poset hMN hT hY) G) :
     ∃ g ∈ (N.extend _ hG).carrier, ∀ n i, ZFSet.pair n i ∈ g ↔
       n ∈ ZFSet.omega.{u} ∧ i ∈ ZFSet.omega.{u} ∧ IsLabel G n i := by

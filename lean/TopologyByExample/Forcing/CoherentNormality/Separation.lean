@@ -32,7 +32,7 @@ namespace TopologyByExample.CoherentNormality
 
 open OrdinalCombinatorics
 
-private theorem countable_Iic (a : OmegaOne) : (Iic a).Countable := by
+theorem countable_Iic (a : OmegaOne) : (Iic a).Countable := by
   rw [← insert_Iio]
   refine Countable.insert _ (MapsTo.countable_of_injOn
     (f := fun b ↦ (Ordinal.ToType.mk.symm b : Ordinal.{0})) (fun b hb ↦ ?_)
@@ -42,7 +42,7 @@ private theorem countable_Iic (a : OmegaOne) : (Iic a).Countable := by
   · simpa using (Ordinal.ToType.mk.symm a).property
 
 /-- Each point is below an ordinal closed under a given function. -/
-private theorem exists_closed (h : OmegaOne → OmegaOne) (g : OmegaOne) :
+theorem exists_closed (h : OmegaOne → OmegaOne) (g : OmegaOne) :
     ∃ d, g < d ∧ ∀ b < d, h b < d := by
   have hb (x : OmegaOne) : ∃ y, x < y ∧ ∀ b ≤ x, h b < y := by
     obtain ⟨y, hy⟩ := exists_bound_of_countable (((countable_Iic x).image h).insert x)

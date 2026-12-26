@@ -43,11 +43,11 @@ theorem EventuallyLe.trans_of {f g h : ZFSet.{u}} (h1 : EventuallyLe f g)
       (ha' n hn (fun _ h ↦ hle (zfNat_subset_iff.mpr (le_max_left a b) h)) hx)⟩
 
 /-- Eventual domination, stated through the graphs of the two functions. -/
-private def GraphLe (f g : ZFSet.{u}) : Prop :=
+@[expose] def GraphLe (f g : ZFSet.{u}) : Prop :=
   ∃ N ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, N ⊆ n → ∀ a ∈ ZFSet.omega, ∀ b ∈ ZFSet.omega,
     ZFSet.pair n a ∈ f → ZFSet.pair n b ∈ g → a ⊆ b
 
-private theorem graphLe_iff {f g : ZFSet.{u}} (hf : ZFSet.IsFunc ZFSet.omega ZFSet.omega f)
+theorem graphLe_iff {f g : ZFSet.{u}} (hf : ZFSet.IsFunc ZFSet.omega ZFSet.omega f)
     (hg : ZFSet.IsFunc ZFSet.omega ZFSet.omega g) : GraphLe f g ↔ EventuallyLe f g := by
   refine exists_congr fun N ↦ and_congr_right fun _ ↦ forall_congr' fun n ↦
     imp_congr_right fun hn ↦ imp_congr_right fun _ ↦ ?_
@@ -59,7 +59,7 @@ private theorem graphLe_iff {f g : ZFSet.{u}} (hf : ZFSet.IsFunc ZFSet.omega ZFS
     rwa [apply_eq_of_mem (isFunction_of_isFunc hf) ha,
       apply_eq_of_mem (isFunction_of_isFunc hg) hb] at h
 
-private theorem definable2_graphLe {M : Set ZFSet.{u}} [TransitiveModel M] :
+theorem definable2_graphLe {M : Set ZFSet.{u}} [TransitiveModel M] :
     Definable2 M GraphLe := by
   have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ N ∈ ρ 2, ∀ n ∈ ρ 2, N ⊆ n →
       ∀ a ∈ ρ 2, ∀ b ∈ ρ 2, ZFSet.pair n a ∈ ρ 0 → ZFSet.pair n b ∈ ρ 1 → a ⊆ b) :=

@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.Capture.Mixed.Threads.Meet
 public import TopologyByExample.Forcing.Capture.Mixed.Threads.Decode
 
@@ -68,19 +67,19 @@ def limit : ForcingPoset V where
   one_mem := P.P_mem
   one_mem_P := mem_threads.mpr s.top
   le_subset := Filling.pairSep_subset
-  le_refl := fun _ hx ↦ Filling.pair_mem_pairSep.mpr ⟨hx, hx, fun _ hr ↦ hr⟩
+  le_refl := fun _ hx ↦ pair_mem_pairSep.mpr ⟨hx, hx, fun _ hr ↦ hr⟩
   le_trans := by
     intro p q r hv hw
-    obtain ⟨hp, -, hs⟩ := Filling.pair_mem_pairSep.mp hv
-    obtain ⟨-, hr, ht⟩ := Filling.pair_mem_pairSep.mp hw
-    exact Filling.pair_mem_pairSep.mpr ⟨hp, hr, fun _ hx ↦ ht (hs hx)⟩
-  le_one := fun _ hx ↦ Filling.pair_mem_pairSep.mpr
+    obtain ⟨hp, -, hs⟩ := pair_mem_pairSep.mp hv
+    obtain ⟨-, hr, ht⟩ := pair_mem_pairSep.mp hw
+    exact pair_mem_pairSep.mpr ⟨hp, hr, fun _ hx ↦ ht (hs hx)⟩
+  le_one := fun _ hx ↦ pair_mem_pairSep.mpr
     ⟨hx, mem_threads.mpr s.top, (mem_threads.mp hx).sub⟩
 
 /-- Order comparison in the inverse limit. -/
 theorem le : s.limit.Le X Y ↔ Thread P D X ∧ Thread P D Y ∧ X ⊆ Y := by
   change ZFSet.pair _ _ ∈ ZFSet.pairSep _ _ _ ↔ _
-  rw [Filling.pair_mem_pairSep, mem_threads, mem_threads]
+  rw [pair_mem_pairSep, mem_threads, mem_threads]
 
 /-- Two threads are compatible exactly when they have a common subthread. -/
 theorem compat (hx : Thread P D X) (hy : Thread P D Y) :

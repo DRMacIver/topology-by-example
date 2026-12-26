@@ -11,7 +11,8 @@ import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Internal.HTheta
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Universe.QSet
-import all TopologyByExample.Forcing.Universe.QSet
+import Mathlib.Order.Filter.AtTopBot.Basic
+import Mathlib.Order.Filter.Finite
 
 /-!
 # The poset making a set of reals relatively `F_σ`
@@ -79,10 +80,10 @@ variable {Y : ZFSet.{u}}
 theorem sepB_mem (hY : Y ∈ N) : sepB N Y ∈ N := b3FinSubsetsIn_mem (prod_mem omega_mem hY)
 
 /-- The set of conditions. -/
-private noncomputable def sepP (N : Set ZFSet.{u}) [TransitiveModel N] (Y : ZFSet.{u}) :
+@[expose] noncomputable def sepP (N : Set ZFSet.{u}) [TransitiveModel N] (Y : ZFSet.{u}) :
     ZFSet.{u} := ZFSet.pairSep NoConflict (sepA N) (sepB N Y)
 
-private theorem mem_sepP {a E : ZFSet.{u}} :
+theorem mem_sepP {a E : ZFSet.{u}} :
     ZFSet.pair a E ∈ sepP N Y ↔ a ∈ sepA N ∧ E ∈ sepB N Y ∧ NoConflict a E := by
   rw [sepP, ZFSet.mem_pairSep]
   constructor
@@ -91,12 +92,12 @@ private theorem mem_sepP {a E : ZFSet.{u}} :
     exact ⟨ha, hb, h⟩
   · exact fun ⟨ha, hb, h⟩ ↦ ⟨a, ha, E, hb, rfl, h⟩
 
-private theorem exists_of_mem_sepP {p : ZFSet.{u}} (hp : p ∈ sepP N Y) :
+theorem exists_of_mem_sepP {p : ZFSet.{u}} (hp : p ∈ sepP N Y) :
     ∃ a ∈ sepA N, ∃ E ∈ sepB N Y, p = ZFSet.pair a E ∧ NoConflict a E := by
   obtain ⟨a, ha, E, hE, rfl, h⟩ := ZFSet.mem_pairSep.mp hp
   exact ⟨a, ha, E, hE, rfl, h⟩
 
-private theorem sepP_mem (hY : Y ∈ N) : sepP N Y ∈ N := by
+theorem sepP_mem (hY : Y ∈ N) : sepP N Y ∈ N := by
   have hR : Definable2 N (fun a E ↦ ∀ n ∈ ZFSet.omega, ∀ s ∈ rndBinSeqs.{u}, ZFSet.pair n s ∈ a →
       ∀ x ∈ Y, ZFSet.pair n x ∈ E → ¬ s ⊆ x) :=
     ((PureDelta0.ball 2 (PureDelta0.ball 4 ((PureDelta0.pair_mem 1 0 2).imp (PureDelta0.ball 6
@@ -114,10 +115,10 @@ private theorem sepP_mem (hY : Y ∈ N) : sepP N Y ∈ N := by
     h n hn s hs hns x (ZFSet.pair_mem_prod.mp (hE hx)).2 hx⟩
 
 /-- The order: both coordinates grow. -/
-private def SepLe (A B p q : ZFSet.{u}) : Prop :=
+@[expose] def SepLe (A B p q : ZFSet.{u}) : Prop :=
   ∃ a ∈ A, ∃ E ∈ B, ∃ b ∈ A, ∃ D ∈ B, p = ZFSet.pair a E ∧ q = ZFSet.pair b D ∧ b ⊆ a ∧ D ⊆ E
 
-private theorem sepLe_iff {a E b D : ZFSet.{u}} :
+theorem sepLe_iff {a E b D : ZFSet.{u}} :
     ZFSet.pair (ZFSet.pair a E) (ZFSet.pair b D) ∈
       ZFSet.pairSep (SepLe (sepA N) (sepB N Y)) (sepP N Y) (sepP N Y) ↔
       ZFSet.pair a E ∈ sepP N Y ∧ ZFSet.pair b D ∈ sepP N Y ∧ b ⊆ a ∧ D ⊆ E := by
@@ -137,12 +138,12 @@ private theorem sepLe_iff {a E b D : ZFSet.{u}} :
 theorem empty_mem_finSubsetsIn {A : ZFSet.{u}} (hA : A ∈ N) : ∅ ∈ b3FinSubsetsIn N A :=
   (mem_finSubsetsIn_iff hA).mpr ⟨ZFSet.empty_subset _, by simp⟩
 
-private theorem one_mem_sepP (hY : Y ∈ N) : ZFSet.pair ∅ ∅ ∈ sepP N Y :=
+theorem one_mem_sepP (hY : Y ∈ N) : ZFSet.pair ∅ ∅ ∈ sepP N Y :=
   mem_sepP.mpr ⟨empty_mem_finSubsetsIn (prod_mem omega_mem rndBinSeqs_mem),
     empty_mem_finSubsetsIn (prod_mem omega_mem hY), fun _ _ _ _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
 
 /-- The poset making `Y` relatively `F_σ`. -/
-private noncomputable def sepPoset (N : Set ZFSet.{u}) [TransitiveModel N] (Y : ZFSet.{u})
+@[expose] noncomputable def sepPoset (N : Set ZFSet.{u}) [TransitiveModel N] (Y : ZFSet.{u})
     (hY : Y ∈ N) : ForcingPoset N where
   P := sepP N Y
   le := ZFSet.pairSep (SepLe (sepA N) (sepB N Y)) (sepP N Y) (sepP N Y)
@@ -178,12 +179,12 @@ private noncomputable def sepPoset (N : Set ZFSet.{u}) [TransitiveModel N] (Y : 
     exact sepLe_iff.mpr ⟨hp, one_mem_sepP hY, ZFSet.empty_subset _, ZFSet.empty_subset _⟩
 
 /-- The code of the pairs `(n, s)` forbidden by `E`. -/
-private noncomputable def sepLabel (h E : ZFSet.{u}) : ZFSet.{u} :=
+@[expose] noncomputable def sepLabel (h E : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun m ↦ ∃ n ∈ ZFSet.omega, ∃ s ∈ rndBinSeqs.{u}, ZFSet.pair (ZFSet.pair n s) m ∈ h ∧
     ∃ x, ZFSet.pair n x ∈ E ∧ s ⊆ x) ZFSet.omega
 
 /-- The poset has a linked colouring. -/
-private theorem exists_linked {d : EscapeData.{u}} (hY : Y ∈ N) (hd : d.In N)
+theorem exists_sepLinked {d : EscapeData.{u}} (hY : Y ∈ N) (hd : d.In N)
     {h : ZFSet.{u}} (hh : h ∈ N)
     (hhi : IsInjection (ZFSet.prod ZFSet.omega rndBinSeqs.{u}) ZFSet.omega h)
     (hF : d.F = b3FinSubsetsIn N ZFSet.omega) (hZ : ∀ E ∈ sepB N Y, sepLabel h E ∈ d.Z) :
@@ -352,13 +353,13 @@ theorem finite_section {a n : ZFSet.{u}} (ha : Set.Finite {x | x ∈ a}) :
   ha.preimage (f := ZFSet.pair n) fun _ _ _ _ h ↦ (ZFSet.pair_inj.mp h).2
 
 /-- The dense sets, indexed by pairs `(n, x)`. -/
-private def SepDense (X Y A B P z : ZFSet.{u}) : Prop :=
+@[expose] def SepDense (X Y A B P z : ZFSet.{u}) : Prop :=
   ∃ n ∈ ZFSet.omega, ∃ x ∈ X, ∃ a ∈ A, ∃ E ∈ B, ∃ j ∈ ZFSet.prod ZFSet.omega X, ∃ p ∈ P,
     j = ZFSet.pair n x ∧ p = ZFSet.pair a E ∧ z = ZFSet.pair j p ∧
       ((x ∈ Y ∧ ∃ m ∈ ZFSet.omega, ZFSet.pair m x ∈ E) ∨
         (x ∉ Y ∧ ∃ s ∈ rndBinSeqs.{u}, s ⊆ x ∧ ZFSet.pair n s ∈ a))
 
-private theorem definable1_sepDense {X : ZFSet.{u}} (hX : X ∈ N) (hY : Y ∈ N) :
+theorem definable1_sepDense {X : ZFSet.{u}} (hX : X ∈ N) (hY : Y ∈ N) :
     Definable1 N (SepDense X Y (sepA N) (sepB N Y) (sepP N Y)) :=
   ((PureDelta0.bex 1 (PureDelta0.bex 3 (PureDelta0.bex 6 (PureDelta0.bex 8 (PureDelta0.bex 10
     (PureDelta0.bex 12 ((PureDelta0.isPair 5 4 1).and ((PureDelta0.isPair 3 2 0).and
@@ -385,7 +386,7 @@ private theorem sepDense_iff {X n x a E : ZFSet.{u}} (hn : n ∈ ZFSet.omega) (h
     exact ⟨n, hn, x, hx, a, ha, E, hE, _, ZFSet.pair_mem_prod.mpr ⟨hn, hx⟩, _, hp, rfl, rfl, rfl, h⟩
 
 /-- The sets of conditions given by `SepDense` are dense. -/
-private theorem exists_sepDense {X : ZFSet.{u}} (hY : Y ∈ N) (hYX : Y ⊆ X)
+theorem exists_sepDense {X : ZFSet.{u}} (hY : Y ∈ N) (hYX : Y ⊆ X)
     (hXC : X ⊆ cantorRealsIn N) {n x p : ZFSet.{u}} (hn : n ∈ ZFSet.omega) (hx : x ∈ X)
     (hp : p ∈ sepP N Y) : ∃ q, (sepPoset N Y hY).Le q p ∧
       SepDense X Y (sepA N) (sepB N Y) (sepP N Y) (ZFSet.pair (ZFSet.pair n x) q) := by
@@ -431,7 +432,7 @@ private theorem exists_sepDense {X : ZFSet.{u}} (hY : Y ∈ N) (hYX : Y ⊆ X)
 
 /-- A filter meeting the dense sets gives countably many closed sets whose union has intersection
 `Y` with `X`. -/
-private theorem exists_closed_sets {X H : ZFSet.{u}} (hYN : Y ∈ N) (hH : H ∈ N)
+theorem exists_closed_sets {X H : ZFSet.{u}} (hYN : Y ∈ N) (hH : H ∈ N)
     (hHP : H ⊆ sepP N Y)
     (hdir : ∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, (sepPoset N Y hYN).Le r p ∧ (sepPoset N Y hYN).Le r q)
     (hmeet : ∀ n ∈ ZFSet.omega, ∀ x ∈ X, ∃ q ∈ H,
@@ -505,7 +506,7 @@ theorem Book.Ready.isQSetIn {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}} {I :
     isCountableIn_prod hW₀ hS₀ isCountableIn_omega isCountableIn_rndBinSeqs
   have hdN := hr.data.mono hMN
   have hWX₀ := prod_mem hW₀ hX
-  obtain ⟨c, hc, e, he, hL⟩ := exists_linked hY hdN (hMN₀ hh) hhi (by
+  obtain ⟨c, hc, e, he, hL⟩ := exists_sepLinked hY hdN (hMN₀ hh) hhi (by
       rw [hF]
       ext a
       rw [mem_finSubsetsIn_iff hW₀, mem_finSubsetsIn_iff hW]) fun E hE ↦ by

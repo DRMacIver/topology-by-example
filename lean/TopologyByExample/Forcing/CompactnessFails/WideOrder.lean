@@ -94,7 +94,6 @@ theorem empty_mem_conds {α : ZFSet.{u}} (hαM : α ∈ M) : (∅ : ZFSet.{u}) �
   have hdom0 : dom (∅ : ZFSet.{u}) = ∅ := by ext z; simp [mem_dom]
   rw [hdom0]; exact isFiniteIn_empty
 
-
 /-- The nice names for binary relations on `W`. -/
 def names : ZFSet.{u} :=
   funsIn M (ZFSet.prod I.W I.W) (cntSubsetsIn M (I.conds I.L))
@@ -211,7 +210,6 @@ theorem good_iff_raw {α leα F : ZFSet.{u}} (hαM : α ∈ M) (hαSub : α ⊆ 
           forall_congr' fun ζ => imp_congr_right fun hζ =>
           imp_congr (hMemIff p ξ η hξ hη)
             (imp_congr (hMemIff p η ζ hη hζ) (hMemIff p ξ ζ hξ hζ)))))
-
 
 /-- Step function for defining `fsIterLe book α` by `wfRec` on `α ∈ insert L L`. -/
 def step (book α r : ZFSet.{u}) : ZFSet.{u} :=
@@ -398,7 +396,7 @@ theorem le_graph_mem {book : ZFSet.{u}} (hBookM : book ∈ M)
       have hβM : β ∈ M := TransitiveModel.trans hω2M hβ2
       have hβSub : β ⊆ I.L := fun γ hγ => hω2Ord.isTransitive _ hβ2 hγ
       have hleEq : leβ = apply (wfRecGraph (I.step book) α) β :=
-        (apply_eq_of_mem (csIter_isFunction_wfRecGraph _ _) hβle).symm
+        (apply_eq_of_mem (isFunction_wfRecGraph _ _) hβle).symm
       have hFEq : Fβ = apply book β := (apply_eq_of_mem (isFunction_of_isFunc hBookFunc) hβF).symm
       have hFN : Fβ ∈ I.names := (ZFSet.pair_mem_prod.mp (hBookFunc.1 hβF)).2
       have hp'Eq : p' = restrict p β := by
@@ -439,7 +437,7 @@ theorem le_graph_mem {book : ZFSet.{u}} (hBookM : book ∈ M)
       have hβGraph : ZFSet.pair β (wfRec (I.step book) β) ∈
           wfRecGraph (I.step book) α := mem_wfRecGraph.mpr ⟨β, hβα, rfl⟩
       have hleEq : apply (wfRecGraph (I.step book) α) β = wfRec (I.step book) β :=
-        apply_eq_of_mem (csIter_isFunction_wfRecGraph _ _) hβGraph
+        apply_eq_of_mem (isFunction_wfRecGraph _ _) hβGraph
       have hβBook := pair_apply_mem (isFunction_of_isFunc hBookFunc)
         ((dom_eq_of_isFunc hBookFunc).symm ▸ hβ2)
       have hFN : apply book β ∈ I.names := (ZFSet.pair_mem_prod.mp (hBookFunc.1 hβBook)).2
@@ -508,7 +506,7 @@ theorem mem_le_iff {book α p q : ZFSet.{u}}
     refine ⟨hpα, hqα, hdomSub, fun β hβq hGood => ?_⟩
     have hβα : β ∈ α := ((I.mem_conds_iff hαM I.L_mem hαSub).mp hqα).2 hβq
     have hApp : apply (wfRecGraph (I.step book) α) β = wfRec (I.step book) β :=
-      apply_eq_of_mem (csIter_isFunction_wfRecGraph _ _) (mem_wfRecGraph.mpr ⟨β, hβα, rfl⟩)
+      apply_eq_of_mem (isFunction_wfRecGraph _ _) (mem_wfRecGraph.mpr ⟨β, hβα, rfl⟩)
     rw [← hApp]; exact hCond β hβq (hApp ▸ hGood)
   · rintro ⟨hpα, hqα, hdomSub, hCond⟩
     refine ⟨⟨I.conds_mono hαM I.L_mem hαSub hpα,
@@ -516,15 +514,8 @@ theorem mem_le_iff {book α p q : ZFSet.{u}}
       p, q, rfl, hpα, hqα, hdomSub, fun β hβq hGood => ?_⟩
     have hβα : β ∈ α := ((I.mem_conds_iff hαM I.L_mem hαSub).mp hqα).2 hβq
     have hApp : apply (wfRecGraph (I.step book) α) β = wfRec (I.step book) β :=
-      apply_eq_of_mem (csIter_isFunction_wfRecGraph _ _) (mem_wfRecGraph.mpr ⟨β, hβα, rfl⟩)
+      apply_eq_of_mem (isFunction_wfRecGraph _ _) (mem_wfRecGraph.mpr ⟨β, hβα, rfl⟩)
     rw [hApp]; exact hCond β hβq (hApp ▸ hGood)
-
-/-- Downward monotonicity of `FSNameMem` with respect to a transitive relation `leα`. -/
-theorem fsNameMem_of_le {Pα leα F p q ξ η : ZFSet.{u}}
-    (hTrans : ∀ a b c, ZFSet.pair a b ∈ leα → ZFSet.pair b c ∈ leα → ZFSet.pair a c ∈ leα)
-    (hqp : ZFSet.pair q p ∈ leα) (hMem : FSNameMem Pα leα F p ξ η) :
-    FSNameMem Pα leα F q ξ η :=
-  fun u hu huq => hMem u hu (hTrans u q p huq hqp)
 
 /-- Reflexivity and transitivity of `I.le book α` and restriction monotonicity, proved
 simultaneously by transfinite induction on `α ∈ insert L L`. -/
@@ -980,12 +971,6 @@ theorem iter_generic_restrict {book α β : ZFSet.{u}} (hBookM : book ∈ M)
       ⟨hG.toIsFilter.upward hpG (I.conds_mono hβM hαM hβSubα hrβ) hprβ, hrβ⟩, hRestrD⟩
 
 end
-
-section CTM
-
-variable {M : CTM.{u}} (I : Frame M.carrier)
-
-end CTM
 
 end Frame
 

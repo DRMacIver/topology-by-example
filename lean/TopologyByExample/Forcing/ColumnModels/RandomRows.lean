@@ -7,14 +7,13 @@ module
 
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.JointProfiles.RandomCohen
-import all TopologyByExample.Forcing.JointProfiles.RandomCohen
 public import TopologyByExample.Forcing.MillerModels.RandomModels
-import all TopologyByExample.Forcing.MillerModels.RandomModels
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 public import TopologyByExample.Forcing.FiniteSupportAlpha.NullUniformity
 import TopologyByExample.Forcing.FiniteSupportAlpha.NullCoveringModels
 public import TopologyByExample.Forcing.ColumnModels.RandomReadingsInternal
 public import TopologyByExample.Forcing.ColumnModels.RandomSystem
+import TopologyByExample.Forcing.RandomExtension.Partition
 
 /-!
 # The random model with random readings

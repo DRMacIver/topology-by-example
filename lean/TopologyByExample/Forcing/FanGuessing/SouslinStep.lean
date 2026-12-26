@@ -16,8 +16,8 @@ import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import all TopologyByExample.Forcing.FanGuessing.Internal
-import all TopologyByExample.Forcing.FanGuessing.Iteration
+import TopologyByExample.Forcing.FanGuessing.Internal
+import TopologyByExample.Forcing.FanGuessing.Iteration
 
 /-!
 # The fan guessing principle after forcing with a Souslin tree

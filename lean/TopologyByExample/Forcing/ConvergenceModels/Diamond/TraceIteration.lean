@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.PartitionForcing.LabelFusion
 import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.RandomGuess.TablesInModel
 import TopologyByExample.Forcing.TreePoset.Promise
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Good conditions in countable support iterations

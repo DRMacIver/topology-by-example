@@ -26,6 +26,7 @@ universe u
 namespace TopologyByExample.OpenProblems.Resolved.FanReflection
 
 open Forcing Forcing.TransitiveModel Forcing.CohenSymmetry
+open TopologyByExample.Forcing (isOrdinal_omega)
 
 /-- The finite subsets of a set in the model. -/
 def finSets (M : Set ZFSet.{u}) [TransitiveModel M] (lam : ZFSet.{u}) : ZFSet.{u} :=

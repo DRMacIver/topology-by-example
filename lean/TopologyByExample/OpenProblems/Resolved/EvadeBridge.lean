@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.EvadeSyntax
 public import TopologyByExample.Forcing.Bridge.Basic
-import all TopologyByExample.Forcing.CohenEscape.Bridge
+import TopologyByExample.Forcing.CohenEscape.Bridge
 
 /-!
 # No relation on `ℵ₁` points represents all families of `ℵ₁` functions
@@ -124,7 +124,7 @@ theorem noRepresentation (h : EvadeIn (Set.univ : Set ZFSet.{0})) : NoRepresenta
     rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id, mk_I]
     exact (mul_le_mul' le_rfl hT).trans (Cardinal.mul_eq_self hω).le
   obtain ⟨g, hg, he⟩ := h (rules ρ c d) (mem_univ _)
-  have hgf := ((mem_funsIn (M := U) aleph1In_mem omegaFunsIn_mem).mp hg).2
+  have hgf := ((mem_funsIn (M := Set.univ) aleph1In_mem omegaFunsIn_mem).mp hg).2
   choose v hv using fun (a : I) (n : ℕ) ↦ mem_omega_iff.mp
     (apply_mem_codomain (mem_omegaFunsIn.mp (apply_mem_codomain hgf (level_mem a))).2
       (zfNat_mem_omega n))

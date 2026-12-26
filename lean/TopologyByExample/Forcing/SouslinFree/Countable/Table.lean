@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.MartinAxiom
+public import TopologyByExample.Forcing.Iteration.Listing
 public import TopologyByExample.Forcing.LaverHitting.Read
 public import TopologyByExample.Forcing.PPoint.LimitGeneric
 
@@ -31,16 +32,6 @@ namespace TopologyByExample.Forcing.IndexedRows
 open TransitiveModel ZFFormula PPointLimit
 open LaverHitting (reflect_relation positive pair_positive positive_mem positive_submodel
   truth_positive choices choices_mem Joint Reads definable_joint)
-
-/-- Membership of a triple of variables in a variable is bounded. -/
-theorem pureDelta0_triple (a b c d : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
-      ZFSet.pair (ρ a) (ZFSet.pair (ρ b) (ρ c)) ∈ ρ d) :=
-  (PureDelta0.bex_pair_mem d ((PureDelta0.eq 1 (a + 2)).and
-    (PureDelta0.isPair (b + 2) (c + 2) 0))).of_iff fun ρ ↦
-      ⟨fun ⟨x, y, h, hx, hy⟩ ↦ by
-        simp only [envCons_zero, envCons_succ] at hx hy
-        rwa [hx, hy] at h, fun h ↦ ⟨_, _, h, rfl, rfl⟩⟩
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
   {J θ N E D X p a b m i : ZFSet.{u}}
@@ -71,7 +62,7 @@ theorem definable_rowTable (Q : ForcingPoset V) (hj : J ∈ V) (he : E ∈ V) :
           ZFSet.pair a i ∈ ρ 0) :=
     PureDelta0.ball 1 (PureDelta0.ball 6 (PureDelta0.bex 6 (PureDelta0.bex 4
       ((PureDelta0.pair_mem 0 3 6).and ((PureDelta0.bex 5
-        ((PureDelta0.pair_mem 1 0 7).and (pureDelta0_triple 0 3 2 8))).and
+        ((PureDelta0.pair_mem 1 0 7).and (pair_pair_mem 0 3 2 8))).and
           (PureDelta0.pair_mem 0 1 4))))))
   refine (h.toDefinable1 [Q.P, Q.le, E, ZFSet.omega, J] ?_).of_iff fun _ _ ↦ Iff.rfl
   have hw : ZFSet.omega.{u} ∈ V := omega_mem
@@ -117,7 +108,7 @@ private theorem complete_formula : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
         ZFSet.pair r i ∉ ρ 6) :=
   (PureDelta0.pair_mem 1 0 6).or (PureDelta0.bex 7 (PureDelta0.ball 6 (PureDelta0.ball 4
     ((PureDelta0.pair_mem 0 4 6).imp ((PureDelta0.bex 5 ((PureDelta0.pair_mem 1 0 7).and
-      (pureDelta0_triple 0 3 2 8))).imp (PureDelta0.pair_mem 0 1 9).not)))))
+      (pair_pair_mem 0 3 2 8))).imp (PureDelta0.pair_mem 0 1 9).not)))))
 
 theorem complete_submodel (h : Model V θ N) (hj : J ∈ N) (hP : Q.P ∈ N) (hl : Q.le ∈ N) (he : E ∈ N)
     (hd : D ∈ N) : complete J Q E D ∈ N := by
@@ -174,7 +165,7 @@ theorem table_read (hm : Model M.carrier θ N) (hP : P.P ∈ N) (ho : P.one = �
         (∃ c ∈ ρ 1, ZFSet.pair (ρ 0) c ∈ ρ 2 ∧ ZFSet.pair c (ZFSet.pair (ρ 5) i) ∈ ρ 3) ∧
           ZFSet.pair (ρ 0) i ∈ ρ 6) :=
       PureDelta0.bex 4 ((PureDelta0.bex 2 ((PureDelta0.pair_mem 2 0 4).and
-        (pureDelta0_triple 0 7 1 5))).and (PureDelta0.pair_mem 1 0 7))
+        (pair_pair_mem 0 7 1 5))).and (PureDelta0.pair_mem 1 0 7))
     refine sep_mem_of_definable ((hf.toDefinable1 [P.P, P.le, E, ZFSet.omega, m, D] ?_).of_iff
       fun _ _ ↦ Iff.rfl) P.P_mem
     have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem

@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.CanjarIteration.Stage
 public import TopologyByExample.Forcing.CanjarQSet.Ultrafilter
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.CanjarIteration.Book
+import TopologyByExample.Forcing.CanjarIteration.Book
 
 /-!
 # A stage that keeps a family unbounded with labels
@@ -56,7 +56,7 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {O B Z F S U : ZFSet.{u}}
 
 /-- The set `e` enumerates the pairs of a finite set and a member of `U` in type `ω₁`, and `R` is
 the order of the poset. -/
-private structure Order (N : Set ZFSet.{u}) [TransitiveModel N] (S U e R : ZFSet.{u}) : Prop where
+structure Order (N : Set ZFSet.{u}) [TransitiveModel N] (S U e R : ZFSet.{u}) : Prop where
   enum : e ∈ N
   rel : R ∈ N
   sub : R ⊆ ZFSet.prod (aleph1In N) (aleph1In N)
@@ -65,7 +65,7 @@ private structure Order (N : Set ZFSet.{u}) [TransitiveModel N] (S U e R : ZFSet
   iff : ∀ η ξ t A' s A, ZFSet.pair η (ZFSet.pair t A') ∈ e → ZFSet.pair ξ (ZFSet.pair s A) ∈ e →
     (ZFSet.pair η ξ ∈ R ↔ s ⊆ t ∧ (∀ k ∈ t, k ∈ s ∨ k ∈ A) ∧ A' ⊆ A)
 
-private theorem Preserving.exists_order (hU : Preserving N O B Z F S U) (hch : CHIn N)
+theorem Preserving.exists_order (hU : Preserving N O B Z F S U) (hch : CHIn N)
     (hS : S ∈ N) (hSc : IsCountableIn N S) (hS0 : ∅ ∈ S) : ∃ e R, Order N S U e R := by
   have hωN : ZFSet.omega.{u} ∈ N := omega_mem
   have hUN := hU.mem
@@ -112,26 +112,26 @@ section Order
 
 variable {e R η ξ s A A' : ZFSet.{u}}
 
-private theorem Order.get (h : Order N S U e R) (ξ : ZFSet.{u}) (hξ : ξ ∈ aleph1In N) :
+theorem Order.get (h : Order N S U e R) (ξ : ZFSet.{u}) (hξ : ξ ∈ aleph1In N) :
     ∃ s ∈ S, ∃ A ∈ U, ZFSet.pair ξ (ZFSet.pair s A) ∈ e := by
   obtain ⟨p, hp, -⟩ := h.surj.1.2 ξ hξ
   obtain ⟨s, hs, A, hA, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp (h.surj.1.1 hp)).2
   exact ⟨s, hs, A, hA, hp⟩
 
-private theorem Order.put (h : Order N S U e R) (hs : s ∈ S) (hA : A ∈ U) :
+theorem Order.put (h : Order N S U e R) (hs : s ∈ S) (hA : A ∈ U) :
     ∃ ξ ∈ aleph1In N, ZFSet.pair ξ (ZFSet.pair s A) ∈ e :=
   h.surj.2 _ (ZFSet.pair_mem_prod.mpr ⟨hs, hA⟩)
 
-private theorem Order.same (h : Order N S U e R) (hη : ZFSet.pair η (ZFSet.pair s A') ∈ e)
+theorem Order.same (h : Order N S U e R) (hη : ZFSet.pair η (ZFSet.pair s A') ∈ e)
     (hξ : ZFSet.pair ξ (ZFSet.pair s A) ∈ e) (hA : A' ⊆ A) : ZFSet.pair η ξ ∈ R :=
   (h.iff _ _ _ _ _ _ hη hξ).mpr ⟨fun _ h ↦ h, fun _ h ↦ .inl h, hA⟩
 
-private theorem Order.refl (h : Order N S U e R) (ξ : ZFSet.{u}) (hξ : ξ ∈ aleph1In N) :
+theorem Order.refl (h : Order N S U e R) (ξ : ZFSet.{u}) (hξ : ξ ∈ aleph1In N) :
     ZFSet.pair ξ ξ ∈ R := by
   obtain ⟨s, hs, A, hA, hξ⟩ := h.get ξ hξ
   exact h.same hξ hξ fun _ h ↦ h
 
-private theorem Order.trans (h : Order N S U e R) : ∀ ξ ∈ aleph1In N, ∀ η ∈ aleph1In N,
+theorem Order.trans (h : Order N S U e R) : ∀ ξ ∈ aleph1In N, ∀ η ∈ aleph1In N,
     ∀ ζ ∈ aleph1In N, ZFSet.pair ξ η ∈ R → ZFSet.pair η ζ ∈ R → ZFSet.pair ξ ζ ∈ R := by
   intro ξ hξ η hη ζ hζ h1 h2
   obtain ⟨s, hs, A, hA, hs'⟩ := h.get ξ hξ
@@ -145,14 +145,14 @@ private theorem Order.trans (h : Order N S U e R) : ∀ ξ ∈ aleph1In N, ∀ �
 end Order
 
 omit [TransitiveModel N] in
-private theorem finite_union (hSf : ∀ t, t ∈ S ↔ t ⊆ ZFSet.omega ∧ Set.Finite {x | x ∈ t})
+theorem finite_union (hSf : ∀ t, t ∈ S ↔ t ⊆ ZFSet.omega ∧ Set.Finite {x | x ∈ t})
     {s t : ZFSet.{u}} (hs : s ∈ S) (ht : t ∈ S) : s ∪ t ∈ S := by
   obtain ⟨hs, hs'⟩ := (hSf s).mp hs
   obtain ⟨ht, ht'⟩ := (hSf t).mp ht
   exact (hSf _).mpr ⟨fun x hx ↦ (ZFSet.mem_union.mp hx).elim (hs ·) (ht ·),
     (hs'.union ht').subset fun x hx ↦ ZFSet.mem_union.mp hx⟩
 
-private theorem Preserving.keep_order (hU : Preserving N (aleph1In N) B Z F S U)
+theorem Preserving.keep_order (hU : Preserving N (aleph1In N) B Z F S U)
     {e R : ZFSet.{u}} (h : Order N S U e R) (hinc : Increasing (aleph1In N) B) (hB : B ∈ N)
     (hZ : Z ∈ N) (hF : F ∈ N) (hS : S ∈ N) (hSc : IsCountableIn N S)
     (hSf : ∀ t, t ∈ S ↔ t ⊆ ZFSet.omega ∧ Set.Finite {x | x ∈ t}) :

@@ -14,7 +14,7 @@ import TopologyByExample.Forcing.PPoint.LimitMaster
 import TopologyByExample.Forcing.Unpredictable.Relation
 import TopologyByExample.Forcing.Unpredictable.Translate
 import TopologyByExample.Forcing.Unpredictable.Trace
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Conditions which make the twin follow a generic filter on a submodel

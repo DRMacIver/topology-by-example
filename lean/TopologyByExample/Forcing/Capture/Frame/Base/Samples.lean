@@ -99,7 +99,7 @@ theorem box (hb : Bound M b) :
   let H := ZFSet.pairSep (fun j x ↦ ∃ a ∈ ZFSet.omega, row β j a ∧ x ∈ a)
     ZFSet.omega ZFSet.omega
   have he (n : ℕ) (x) : row H (zfNat n) x ↔ x ∈ zfNat (b n) := by
-    rw [row, Filling.pair_mem_pairSep]
+    rw [row, pair_mem_pairSep]
     exact ⟨fun ⟨_, _, _, _, ha, hx⟩ ↦ hβ.eq ha ▸ hx, fun hx ↦ ⟨zfNat_mem_omega n,
       isOrdinal_omega.isTransitive _ (zfNat_mem_omega _) hx, _, zfNat_mem_omega _, hβ.val n, hx⟩⟩
   refine ⟨H, ⟨hω, pairSep_mem (by unfold row; zfdef) hω hω, Filling.pairSep_subset, b, hb, ?_⟩,

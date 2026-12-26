@@ -193,8 +193,8 @@ theorem isNormalFine_generated (hG : IsGeneric P G) (hκ : κ ∈ M.carrier) (h�
     have h2N := hs h2
     have h0N : zfNat.{u} 0 ∈ N := trans omega_mem (zfNat_mem_omega 0)
     have h1N : zfNat.{u} 1 ∈ N := trans omega_mem (zfNat_mem_omega 1)
-    have h02 : zfNat.{u} 0 ∈ zfNat 2 := (zfNat_mem_zfNat_iff _ _).mpr (by omega)
-    have h12 : zfNat.{u} 1 ∈ zfNat 2 := (zfNat_mem_zfNat_iff _ _).mpr (by omega)
+    have h02 : zfNat.{u} 0 ∈ zfNat 2 := zfNat_mem_iff.mpr (by omega)
+    have h12 : zfNat.{u} 1 ∈ zfNat 2 := zfNat_mem_iff.mpr (by omega)
     have hZ : Z ∈ N := sep_mem_of_definable (by tvdef) (prod_mem hSN h2N)
     obtain ⟨y, hy, B, hB, h⟩ := key hZ h2 (hκo.isTransitive.mem_trans (zfNat_mem_omega 2) hω)
       (hasInjectionIn_refl h2) hU.top_mem fun x hx ↦ by

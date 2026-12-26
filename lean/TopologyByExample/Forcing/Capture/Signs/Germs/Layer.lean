@@ -65,7 +65,7 @@ theorem def_layer :
 theorem at_layer (I : C.Iter f i) :
     At (L.layer B i j A) p t ↔ p ∈ I.augmented.P ∧ t ∈ apply Y i ∧
       ∃ q ∈ I.augmented.P, I.augmented.Le p q ∧ fact i j A q t ∈ B := by
-  rw [At, layer, Filling.pair_mem_pairSep]
+  rw [At, layer, pair_mem_pairSep]
   simp only [I.augLe_iff]
   rfl
 

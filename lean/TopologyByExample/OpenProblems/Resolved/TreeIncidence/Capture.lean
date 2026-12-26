@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Patterns
-import all TopologyByExample.Forcing.SouslinPair.Coherent
+import TopologyByExample.Forcing.SouslinPair.Coherent
 
 /-!
 # Capturing the diagonal sequence below a single level

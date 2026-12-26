@@ -35,12 +35,12 @@ namespace TopologyByExample.Forcing
 open TransitiveModel
 
 /-- `x` is read, using `g`, from a sequence of sets of conditions with domains inside `α`. -/
-private def ReadBelow (S C g α x : ZFSet.{u}) : Prop :=
+@[expose] def ReadBelow (S C g α x : ZFSet.{u}) : Prop :=
   ∃ F ∈ S, (∀ n ∈ ZFSet.omega, ∀ A ∈ C, ZFSet.pair n A ∈ F → ∀ p ∈ A, ∀ γ ∈ dom p, γ ∈ α) ∧
     ∀ n ∈ ZFSet.omega, (n ∈ x → ∃ A ∈ C, ZFSet.pair n A ∈ F ∧ ∃ p ∈ A, p ∈ g) ∧
       ((∃ A ∈ C, ZFSet.pair n A ∈ F ∧ ∃ p ∈ A, p ∈ g) → n ∈ x)
 
-private theorem pureDelta0_readBelow (x α w S C g : ℕ) :
+theorem pureDelta0_readBelow (x α w S C g : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ F ∈ ρ S, (∀ n ∈ ρ w, ∀ A ∈ ρ C,
         ZFSet.pair n A ∈ F → ∀ p ∈ A, ∀ γ ∈ dom p, γ ∈ ρ α) ∧
       ∀ n ∈ ρ w, (n ∈ ρ x → ∃ A ∈ ρ C, ZFSet.pair n A ∈ F ∧ ∃ p ∈ A, p ∈ ρ g) ∧

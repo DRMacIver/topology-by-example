@@ -12,9 +12,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionTight.Strings
 import TopologyByExample.Forcing.Proper.CountableWitnesses
 import TopologyByExample.Forcing.ProperPreservation.Decided
-import all TopologyByExample.Forcing.PartitionTight.Strings
-import all TopologyByExample.Forcing.RandomGuess.Uniformity
-import all TopologyByExample.Forcing.OmegaOneRandom.SmallFamily
+import TopologyByExample.Forcing.RandomGuess.Uniformity
 import TopologyByExample.Forcing.Internal.Naturals
 
 /-!

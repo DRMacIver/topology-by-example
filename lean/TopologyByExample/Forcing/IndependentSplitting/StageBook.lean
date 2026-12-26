@@ -8,9 +8,9 @@ module
 public import TopologyByExample.Forcing.IndependentSplitting.StageFormula
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerIteration.Book
-import all TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerIteration.Book
+import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.FilledTowers.Book
 
 /-!
@@ -30,7 +30,6 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel Forcing.Hechler CccPrecaliber
-open TopologyByExample.Forcing.MixedTower (insert_inj)
 
 variable {M : CTM.{u}} {S : Setup M} {N : Set ZFSet.{u}} [TransitiveModel N]
   {R g a b α β O I W : ZFSet.{u}}
@@ -71,16 +70,17 @@ theorem of_succ_lim (h : IsStage S N g (insert a a) R) (hl : IsLim a) :
     IsLimitCopy M N S.e S.d S.c g a R := by
   rcases h with ⟨h, -⟩ | ⟨b, -, h1, -, h⟩ | ⟨b, -, c, -, h1, h2, -⟩
   · exact (not_isLim_succ h).elim
-  · exact insert_inj h1 ▸ h
-  · exact (not_isLim_succ (h2 ▸ insert_inj h1 ▸ hl)).elim
+  · exact TopologyByExample.Forcing.Book.succ_inj h1 ▸ h
+  · exact (not_isLim_succ (h2 ▸ TopologyByExample.Forcing.Book.succ_inj h1 ▸ hl)).elim
 
 theorem of_succ_succ (h : IsStage S N g (insert (insert a a) (insert a a)) R) :
     ∃ F₀ ∈ N, ZFSet.pair a F₀ ∈ S.raw ∧ ∃ k ∈ N, Avoid.IsCopy
       (Avoid.small N S.fam (fsEvalRel M.carrier F₀ g)) R (aleph1In M.carrier) k := by
   rcases h with ⟨h, -⟩ | ⟨b, -, h1, h2, -⟩ | ⟨b, -, c, -, h1, h2, h⟩
   · exact (not_isLim_succ h).elim
-  · exact (not_isLim_succ (insert_inj h1 ▸ h2)).elim
-  · obtain rfl := insert_inj ((insert_inj h1).trans h2)
+  · exact (not_isLim_succ (TopologyByExample.Forcing.Book.succ_inj h1 ▸ h2)).elim
+  · obtain rfl := TopologyByExample.Forcing.Book.succ_inj ((TopologyByExample.Forcing.Book.succ_inj
+    h1).trans h2)
     exact h
 
 end IsStage
@@ -189,7 +189,7 @@ theorem exists_stage (S : Setup M) (B : Book M) (hα : α ∈ aleph2In M.carrier
       ZFSet.pair ξ p ∈ S.c ∧ ZFSet.pair η q ∈ S.c ∧ q ⊆ p) (aleph1In M.carrier)
         (aleph1In M.carrier),
         hsub (pairSep_mem ?_ h1M h1M), Filling.pairSep_subset, .inl ⟨hl, fun ξ hξ η hη ↦
-          Filling.pair_mem_pairSep.trans (by simp only [hξ, hη, true_and])⟩⟩
+          pair_mem_pairSep.trans (by simp only [hξ, hη, true_and])⟩⟩
     generalize cohen M.carrier = Q, S.c = c at *
     tvdef
   rcases isLim_or_succ (ho.mem hb) with hl | ⟨a, ha, rfl⟩

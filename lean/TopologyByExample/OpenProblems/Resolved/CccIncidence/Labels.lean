@@ -5,10 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Pic
 public import TopologyByExample.Forcing.ProperIteration.ChainCondition
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Common labels after lifting an isomorphism

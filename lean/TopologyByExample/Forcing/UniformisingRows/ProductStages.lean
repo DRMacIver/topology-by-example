@@ -7,11 +7,10 @@ module
 
 public import TopologyByExample.Forcing.HechlerSouslin.Stages
 import TopologyByExample.Forcing.SouslinPair.Coherent
-import all TopologyByExample.Forcing.CoherentTree.Iteration
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerIteration.Book
-import all TopologyByExample.Forcing.HechlerSouslin.Stages
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.CoherentTree.Iteration
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerIteration.Book
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Products of the stages of an iteration with a fixed ccc poset
@@ -34,46 +33,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel CoherentTree HechlerSouslin
-
-section Reflect
-
-variable {N : Set ZFSet.{u}} [TransitiveModel N]
-
-/-- If a relation from `P` to `Q` reflects compatibility and `Q` is ccc, then `P` is ccc. -/
-theorem hasCCC_of_reflects {P Q : ForcingPoset N} (hQ : HasCCC N Q)
-    {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 N R)
-    (ht : ∀ p ∈ P.P, ∃ q ∈ Q.P, R p q)
-    (hc : ∀ p ∈ P.P, ∀ p' ∈ P.P, ∀ q ∈ Q.P, ∀ q' ∈ Q.P, R p q → R p' q' → Q.Compat q q' →
-      P.Compat p p') : HasCCC N P := by
-  intro A hA hanti
-  obtain ⟨F, hF, hFf, hFR⟩ := exists_selector_of_definable P.P_mem Q.P_mem hR ht
-  have hFF := isFunction_of_isFunc hFf
-  have hv {p : ZFSet.{u}} (hp : p ∈ P.P) : apply F p ∈ Q.P := apply_mem_codomain hFf hp
-  have hB : ZFSet.sep (fun q ↦ ∃ p ∈ A, ZFSet.pair p q ∈ F) Q.P ∈ N :=
-    sep_mem_of_definable (((PureDelta0.bex 1 (PureDelta0.pair_mem 0 1 3)).toDefinable1 (M := N)
-      [A, F] (by simp [hA, hF])).of_iff fun _ _ ↦ Iff.rfl) Q.P_mem
-  have hm {p q : ZFSet.{u}} (h : ZFSet.pair p q ∈ F) : apply F p = q := apply_eq_of_mem hFF h
-  refine SouslinPair.countable_of_relation hA hB (hQ _ hB ⟨ZFSet.sep_subset,
-    fun x hx y hy hne hxy ↦ hne ?_⟩) (R := fun p q ↦ ZFSet.pair p q ∈ F)
-      (((PureDelta0.pair_mem 0 1 2).toDefinable2 (M := N) [F] (by simp [hF])).of_iff
-        fun _ _ ↦ Iff.rfl) (fun p hp ↦ ?_) fun p hp p' hp' q hq h h' ↦ ?_
-  · obtain ⟨-, p, hp, hpx⟩ := ZFSet.mem_sep.mp hx
-    obtain ⟨-, p', hp', hpy⟩ := ZFSet.mem_sep.mp hy
-    obtain rfl := hm hpx
-    obtain rfl := hm hpy
-    have h := hc p (hanti.1 hp) p' (hanti.1 hp') _ (hv (hanti.1 hp)) _ (hv (hanti.1 hp'))
-      (hFR p (hanti.1 hp)) (hFR p' (hanti.1 hp')) hxy
-    by_contra hne
-    exact hanti.2 p hp p' hp' (fun he ↦ hne (he ▸ rfl)) h
-  · have hpF := pair_apply_mem hFF (dom_eq_of_isFunc hFf ▸ hanti.1 hp)
-    exact ⟨_, ZFSet.mem_sep.mpr ⟨hv (hanti.1 hp), p, hp, hpF⟩, hpF⟩
-  · by_contra hne
-    have hqQ := (ZFSet.mem_sep.mp hq).1
-    refine hanti.2 p hp p' hp' hne (hc p (hanti.1 hp) p' (hanti.1 hp') q hqQ q hqQ
-      (hm h ▸ hFR p (hanti.1 hp)) (hm h' ▸ hFR p' (hanti.1 hp')) ⟨q, hqQ, ?_, ?_⟩) <;>
-      exact Q.le_refl q hqQ
-
-end Reflect
 
 variable {M : CTM.{u}} {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)

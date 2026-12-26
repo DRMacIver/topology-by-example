@@ -7,10 +7,11 @@ module
 
 public import TopologyByExample.Forcing.ProperPreservation.FixedSuccessor
 public import TopologyByExample.Forcing.JointProfiles.TowerRows
-import all TopologyByExample.Forcing.LaverHitting.Successor
-import all TopologyByExample.Forcing.SouslinFree.Countable.Family
+import TopologyByExample.Forcing.LaverHitting.Successor
+import TopologyByExample.Forcing.SouslinFree.Countable.Family
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.MixedIteration.Basic
+import TopologyByExample.Forcing.Internal.ElementarySeparation
 
 /-!
 # Iterations keep towers
@@ -342,7 +343,7 @@ variable {P : ForcingPoset M.carrier} {p ν s r : ZFSet.{u}}
 
 private theorem pair_mem_nameBelow : ZFSet.pair s r ∈ nameBelow P p ν ↔
     P.Le r p ∧ ∃ t, ZFSet.pair s t ∈ ν ∧ P.Le r t := by
-  refine Filling.pair_mem_pairSep.trans ⟨fun ⟨_, _, h, t, _, h', h''⟩ ↦ ⟨h, t, h', h''⟩,
+  refine pair_mem_pairSep.trans ⟨fun ⟨_, _, h, t, _, h', h''⟩ ↦ ⟨h, t, h', h''⟩,
     fun ⟨h, t, h', h''⟩ ↦ ⟨mem_dom.mpr ⟨t, h'⟩, h.mem_left, h, t, h''.mem_right, h', h''⟩⟩
 
 private theorem nameBelow_mem (hp : p ∈ M.carrier) (hν : ν ∈ M.carrier) :

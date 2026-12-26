@@ -9,8 +9,7 @@ public import TopologyByExample.Forcing.BoundedQSet.Formula
 public import TopologyByExample.Forcing.HechlerQSet.Poset
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.MixedIteration.Basic
-import all TopologyByExample.Forcing.HechlerQSet.Poset
-import all TopologyByExample.Forcing.QSetIteration.Bookkeeping
+import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 
 /-!
 # The avoiding posets with conditions which are sets of the ground model

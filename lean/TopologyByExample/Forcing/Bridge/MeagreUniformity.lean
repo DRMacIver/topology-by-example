@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Axioms.CichonDiagram
 public import TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Bridge.MeagreCovering
+import TopologyByExample.Forcing.Bridge.MeagreCovering
 import TopologyByExample.Theorems.PolishSpacesOperators
 
 /-!
@@ -30,10 +30,12 @@ namespace TopologyByExample.Forcing
 
 open CantorTree CardinalCharacteristics TransitiveModel
 
+private abbrev C := ℕ → Bool
+
 local instance : PolishSpace C := {}
 
 private theorem isMeagre_iff_trees {A : Set C} :
-    IsMeagre A ↔ ∃ F : Z, IsCountableIn univ F ∧ (∀ T ∈ F, IsNowhereDenseTree T) ∧
+    IsMeagre A ↔ ∃ F : ZFSet.{0}, IsCountableIn univ F ∧ (∀ T ∈ F, IsNowhereDenseTree T) ∧
       ∀ x ∈ A, ∃ T ∈ F, InTreeBody (cantor.enc x) T := by
   simp_rw [isCountableIn_univ_iff]
   rw [small_trees_iff le_rfl]
@@ -45,7 +47,7 @@ private theorem isMeagre_iff_trees {A : Set C} :
   exact (isMeagre_biUnion hc hm).mono hcov
 
 private theorem escape_iff (A : Set C) :
-    (∀ F ∈ (univ : Set Z), IsCountableIn univ F → (∀ T ∈ F, IsNowhereDenseTree T) →
+    (∀ F ∈ (univ : Set ZFSet.{0}), IsCountableIn univ F → (∀ T ∈ F, IsNowhereDenseTree T) →
       ∃ x ∈ cantor.subsetCode A, ∀ T ∈ F, ¬InTreeBody x T) ↔ ¬IsMeagre A := by
   rw [isMeagre_iff_trees]
   simp only [mem_univ, forall_const, cantor.ex_subset_iff]

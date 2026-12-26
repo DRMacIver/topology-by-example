@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.JointProfiles.FiniteSupport
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.SequentialModels.FreeModel

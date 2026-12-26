@@ -7,9 +7,8 @@ module
 
 public import TopologyByExample.Forcing.SouslinPair.Coherent
 public import TopologyByExample.Forcing.SouslinExtension.Basic
-import all TopologyByExample.Forcing.Layer012
-import all TopologyByExample.Forcing.SouslinPair.Coherent
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Layer012
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.Iteration.ValuationGraph
@@ -146,7 +145,7 @@ theorem coherent_of_merging (hS : S ∈ K) (hT : IsBinarySouslinTreeIn K S)
   · exact ((hzm p).mp h).elim hpB fun h ↦ (ZFSet.mem_sdiff.mp hp).2 h.1
   exact hpB (ZFSet.mem_sep.mpr ⟨hp, n, hnw, _, hzZ, hnp, hzn, h⟩)
 
-private theorem bin_of_mem {s : ZFSet.{u}} (hT : IsBinarySouslinTreeIn K S)
+theorem bin_of_mem {s : ZFSet.{u}} (hT : IsBinarySouslinTreeIn K S)
     (hs : s ∈ S) : Bin (dom s) s := by
   obtain ⟨α, -, h⟩ := hT.1 s hs
   exact (dom_eq_of_isFunc h).symm ▸ h
@@ -194,7 +193,7 @@ theorem isBranch_of_isGeneric (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) :
       exact ⟨s, hs, hle.mpr ⟨hs, hq, h⟩, fun _ h ↦ hd ▸ ZFSet.mem_union.mpr (.inl h)⟩
   exact ⟨s, hs, h⟩
 
-private theorem mem_branch_iff (hb : IsBranch K S b) {B s : ZFSet.{u}}
+theorem mem_branch_iff (hb : IsBranch K S b) {B s : ZFSet.{u}}
     (hB : ∀ z, z ∈ B ↔ ∃ t ∈ b, z ∈ t) (hs : s ∈ S) : s ∈ b ↔ s ⊆ B := by
   refine ⟨fun h z hz ↦ (hB z).mpr ⟨s, h, hz⟩, fun h ↦ ?_⟩
   obtain ⟨t, ht, hd⟩ := hb.cofinal _ (hT.isOrdinal_dom hs)

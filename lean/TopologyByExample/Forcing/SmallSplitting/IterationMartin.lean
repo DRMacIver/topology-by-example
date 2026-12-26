@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.CoherentTree.Poset
 public import TopologyByExample.Forcing.SmallSplitting.IterationProduct
-import all TopologyByExample.Forcing.CoherentTree.Martin
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.CoherentTree.Martin
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Martin's axiom for the posets whose product with a fixed poset is ccc
@@ -33,6 +33,7 @@ universe u
 namespace TopologyByExample.Forcing.CoherentTree.IterationData
 
 open TransitiveModel
+open CoherentTree (goodRel_prod)
 
 variable {M : CTM.{u}} {I : IterationData M}
 
@@ -91,10 +92,6 @@ private theorem fsEvalRel_restrict {α F : ZFSet.{u}} (hα : α ∈ I.len)
 
 variable {T : ForcingPoset M.carrier} {θ Λ : ZFSet.{u}} {f g : ZFSet.{u} → ZFSet.{u}}
 
-/-- The full relation is a preorder without uncountable antichains. -/
-private theorem isCccPreorder_prod {N : Set ZFSet.{u}} [TransitiveModel N] {W : ZFSet.{u}}
-    (h0 : ∅ ∈ W) : IsCccPreorder N W (ZFSet.prod W W) := goodRel_prod h0
-
 /-- A condition forcing that `F` and its twist are preorders without uncountable antichains gives
 a name which is good together with its twist at all late stages, and is evaluated as `F` by the
 filters containing the condition. -/
@@ -134,7 +131,7 @@ private theorem exists_conditioned (hI : I.Lawful) (hC : IsCode T θ Λ f g) (hT
         relThin_descend hI hα hK hK' hi h8⟩
     · rw [(hd α hα hs₃ K hK).2 hpK]
       have hMK : M.carrier ⊆ (M.extend P hK).carrier := subset_genericExtension P hK.one_mem
-      have hg := isCccPreorder_prod (N := (M.extend P hK).carrier) h0
+      have hg := goodRel_prod (N := (M.extend P hK).carrier) h0
       obtain ⟨h3, h4, h5⟩ := hC.twistRel_preorder hg.1 hg.2.1 hg.2.2.1
       exact ⟨hg, h3, h4, h5, hC.relThin_twistRel_prod hMK (thinIn_of_prod_hasCCC
         (hI.hasCCC α hαi) (prod_hasCCC_comm (I.prod_hasCCC hI hT hst α hαi)) hK)⟩

@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Probability.Distributions.Uniform
+public import Mathlib.Probability.ProductMeasure
 public import TopologyByExample.Forcing.PartitionTight.Pieces
 public import TopologyByExample.Forcing.PartitionTight.Row
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import Mathlib.Data.Set.Finite.List
-import Mathlib.Probability.ProductMeasure
-import Mathlib.Probability.Distributions.Uniform
 
 /-!
 # Sets of strings of finite weight
@@ -172,17 +172,19 @@ theorem small_iff : weight T ≠ ∞ ↔ ∃ N, Le (tail T N) 0 := by
 
 /-! ### Points without initial segments in a light set -/
 
-private def coin : Measure Bool := Measure.uniformOfFinset Finset.univ
+/-- The fair measure on two points. -/
+def coin : Measure Bool := Measure.uniformOfFinset Finset.univ
 
-private instance : IsProbabilityMeasure coin := ⟨by
+instance : IsProbabilityMeasure coin := ⟨by
   rw [coin, Measure.uniformOfFinset_apply]
   simp [ENNReal.div_self]⟩
 
-private def coins : Measure (ℕ → Bool) := Measure.infinitePi fun _ ↦ coin
+/-- The product of countably many fair measures on two points. -/
+def coins : Measure (ℕ → Bool) := Measure.infinitePi fun _ ↦ coin
 
-private instance : IsProbabilityMeasure coins := by unfold coins; infer_instance
+instance : IsProbabilityMeasure coins := by unfold coins; infer_instance
 
-private theorem coins_le (s : Str) : coins {x | seg x s.length = s} ≤ 2⁻¹ ^ s.length := by
+theorem coins_le (s : Str) : coins {x | seg x s.length = s} ≤ 2⁻¹ ^ s.length := by
   have he : {x : ℕ → Bool | seg x s.length = s} ⊆
       Set.pi (Finset.range s.length : Finset ℕ) fun i ↦ {s.getD i false} := by
     intro x hx i hi

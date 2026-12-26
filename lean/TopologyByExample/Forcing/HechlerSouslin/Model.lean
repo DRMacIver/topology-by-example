@@ -5,12 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.HechlerSouslin.Trees
+public import TopologyByExample.Forcing.HechlerSouslin.Book
+public import TopologyByExample.Forcing.HechlerIteration.Ground
 public import TopologyByExample.Forcing.SouslinExtension.Profile
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.HechlerSouslin.Preserve
 import TopologyByExample.Forcing.HechlerSouslin.Stages
-import TopologyByExample.Forcing.HechlerSouslin.Trees
 import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.MixedIteration.Book
@@ -19,10 +21,9 @@ import TopologyByExample.Forcing.Sacks.Tree
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
 import TopologyByExample.Forcing.SouslinExtension.QSet
 import TopologyByExample.Forcing.SouslinPair.Coherent
-import all TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerIteration.Ground
-import all TopologyByExample.Forcing.HechlerIteration.Reals
+import TopologyByExample.Forcing.Examples.CichonInternal
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerIteration.Reals
 
 /-!
 # Souslin's hypothesis with a small splitting number and a large bounding number
@@ -46,7 +47,7 @@ open TransitiveModel CoherentTree Hechler
 
 /-- If copies of Hechler forcing are used cofinally often, then neither the bounding number nor the
 covering number of the meagre ideal is `ℵ₁`. -/
-private theorem not_bounding_and_not_meagreCovering (M : CTM.{u}) {book A : ZFSet.{u}}
+theorem not_bounding_and_not_meagreCovering (M : CTM.{u}) {book A : ZFSet.{u}}
     (hb : book ∈ M.carrier)
     (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
     (hA : A ∈ M.carrier) (hs : EventuallySplits M.carrier A (aleph1In M.carrier))
@@ -110,7 +111,7 @@ private theorem not_bounding_and_not_meagreCovering (M : CTM.{u}) {book A : ZFSe
 /-- There is a model of `𝔠 = 2^ℵ₁ = ℵ₂` with a coherent Souslin tree `S`, in which `𝔰 = ℵ₁`,
 neither `𝔟` nor `cov(ℳ)` is `ℵ₁`, and Martin's axiom at `ℵ₁` holds for the posets with countable
 traces and a ccc product with `S`. -/
-private theorem exists_ctm_martinAxiomTraces :
+theorem exists_ctm_martinAxiomTraces :
     ∃ (N : CTM.{u}) (S : ZFSet.{u}) (hS : S ∈ N.carrier) (hT : IsBinarySouslinTreeIn N.carrier S),
       Coherent S ∧ MartinAxiomTraces N.carrier (b3SouslinTreePoset S hS hT) ∧
       ContinuumEqAleph2In N.carrier ∧ PowerAleph1EqContinuumIn N.carrier ∧

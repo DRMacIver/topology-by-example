@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomEscape.Requirements
 public import TopologyByExample.Forcing.FSRandom.Real
-import all TopologyByExample.Forcing.RandomEscape.Gaps
+import TopologyByExample.Forcing.RandomEscape.Gaps
 import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!

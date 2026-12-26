@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.MillerModels.Models
+public import TopologyByExample.Forcing.AlphaModels.SummableReals
 public import TopologyByExample.Forcing.AlphaModels.HittingIn
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
@@ -12,7 +14,6 @@ import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.LargePower.Ground
-import TopologyByExample.Forcing.MillerModels.Models
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.SouslinExtension.Sequences
 import TopologyByExample.Forcing.Universe.Borel
@@ -20,9 +21,8 @@ import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.AlphaModels.FairGround
 import TopologyByExample.Forcing.AlphaModels.FairMixed
-import TopologyByExample.Forcing.AlphaModels.SummableReals
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Models with a small splitting number and without small hitting subfamilies
@@ -47,7 +47,7 @@ open TransitiveModel SummableLaver UniverseProfile
 
 /-- Forcing with a Souslin tree adds no reals, and `ℵ₁` reals of the extension are covered by `ℵ₁`
 reals of the ground model. -/
-private theorem escapesIn_of_treeStep {W N : CTM.{u}} (h : TreeStep W N)
+theorem escapesIn_of_treeStep {W N : CTM.{u}} (h : TreeStep W N)
     (hW : EscapesIn W.carrier) : EscapesIn N.carrier := by
   cases h with
   | refl => exact hW
@@ -100,7 +100,7 @@ private theorem exists_string_extension (M : CTM.{u}) (hCH : CHIn M.carrier) :
   have hnCH : ¬ CHIn N := fun h ↦ hB (chIn_implies_boundingNumberEqAleph1In h)
   have hle : HasInjectionIn N (powersetIn N ZFSet.omega) (aleph2In N) := e2.symm ▸
     b3_ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
-      (b3_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hasInjectionIn_fsDomain_aleph2 hG
+      (b2_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hasInjectionIn_fsDomain_aleph2 hG
   exact ⟨P, G, hG, hccc, hasInjectionIn_fsDomain_aleph2,
     ⟨hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hnCH,
       hle⟩, hsplit.splittingNumberEqAleph1In (hsub hX), hB, hC, hE,

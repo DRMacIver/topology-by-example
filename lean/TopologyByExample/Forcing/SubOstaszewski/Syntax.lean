@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.SubOstaszewski.Internal
 public import TopologyByExample.Forcing.LindelofCones.Syntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # A sentence for dense systems of neighbourhoods
@@ -24,21 +24,24 @@ namespace TopologyByExample.Forcing.SubOstaszewski
 
 open PureDelta0 SparseAgreementIn TransitiveModel NeighbourhoodSystem
 
-private def FinAt (T : Set ZFSet.{u}) (w κ F : ZFSet.{u}) : Prop :=
+/-- `F` is the set of all finite sets of pairs in `κ × w`. -/
+@[expose] public def FinAt (T : Set ZFSet.{u}) (w κ F : ZFSet.{u}) : Prop :=
   ∀ s ∈ T, s ∈ F ↔ Below s κ w ∧ ∃ n ∈ w, HasInjectionIn T s n
 
-private theorem fin_def (w κ F : ℕ) :
+public theorem fin_def (w κ F : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ FinAt T (ρ w) (ρ κ) (ρ F)) :=
   PureFormula.all ((mem 0 (F + 1)).toPureFormula.iff
     ((delta0_below 0 (κ + 1) (w + 1)).toPureFormula.and
-      (PureFormula.bex (w + 1) (hasInjection_def 1 0))))
+      (PureFormula.bex (w + 1) (PureFormula.hasInjectionIn 1 0))))
 
-private def CodeAt (w κ S : ZFSet.{u}) : Prop :=
+/-- `S` is the code of a function on `κ` whose values are relations between `w` and `κ`, and the
+neighbourhoods of each point contain the point. -/
+@[expose] public def CodeAt (w κ S : ZFSet.{u}) : Prop :=
   (∀ p ∈ S, ∃ a ∈ κ, ∃ r ∈ ran S, p = ZFSet.pair a r ∧ Below r w κ) ∧
   (∀ a ∈ κ, ∃ r ∈ ran S, ZFSet.pair a r ∈ S ∧ ∀ r' ∈ ran S, ZFSet.pair a r' ∈ S → r' = r) ∧
   ∀ a ∈ κ, ∀ n ∈ w, Nb S a n a
 
-private theorem code_def (w κ S : ℕ) :
+public theorem code_def (w κ S : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ CodeAt (ρ w) (ρ κ) (ρ S)) :=
   (ball S (bex (κ + 1) (bex_ran (S + 2) ((isPair 1 0 2).and
     (delta0_below 0 (w + 3) (κ + 3)))))).and
@@ -46,22 +49,24 @@ private theorem code_def (w κ S : ℕ) :
     (ball_ran (S + 2) ((pair_mem 2 0 (S + 3)).imp (eq 0 1)))))).and
   (ball κ (ball (w + 1) (delta0_nb (S + 2) 1 0 1))))
 
-private def StagesAt (w κ E F S : ZFSet.{u}) : Prop :=
+/-- Each value of `S` satisfies the condition for its stage. -/
+@[expose] public def StagesAt (w κ E F S : ZFSet.{u}) : Prop :=
   ∀ d ∈ κ, ∀ y ∈ ran S, ZFSet.pair d y ∈ S → StageIn w κ E F d S y
 
-private theorem stages_def (w κ E F S : ℕ) :
+public theorem stages_def (w κ E F S : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ StagesAt (ρ w) (ρ κ) (ρ E) (ρ F) (ρ S)) :=
   ball κ (ball_ran (S + 1) ((pair_mem 1 0 (S + 2)).imp
     ((delta0_stageIn.reindex fun | 0 => 1 | 1 => S + 2 | 2 => 0 | 3 => w + 2 | 4 => κ + 2
                                  | 5 => E + 2 | _ => F + 2).of_iff fun _ ↦ Iff.rfl)))
 
-private def DenseAt (T : Set ZFSet.{u}) (w κ S : ZFSet.{u}) : Prop :=
+/-- Every uncountable subset of `κ` meets all neighbourhoods of all points above some `c ∈ κ`. -/
+@[expose] public def DenseAt (T : Set ZFSet.{u}) (w κ S : ZFSet.{u}) : Prop :=
   ∀ Y ∈ T, Y ⊆ κ → ¬ HasInjectionIn T Y w → ∃ c ∈ κ, ∀ a ∈ κ, c ∈ a → ∀ n ∈ w, ∃ b ∈ Y, Nb S a n b
 
-private theorem dense_def (w κ S : ℕ) :
+public theorem dense_def (w κ S : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ DenseAt T (ρ w) (ρ κ) (ρ S)) :=
   PureFormula.all ((subset 0 (κ + 1)).toPureFormula.imp
-    ((hasInjection_def 0 (w + 1)).not.imp
+    ((PureFormula.hasInjectionIn 0 (w + 1)).not.imp
       (bex (κ + 1) (ball (κ + 2) ((mem 1 0).imp (ball (w + 3) (bex 3
         (delta0_nb (S + 5) 2 1 0)))))).toPureFormula))
 
@@ -79,7 +84,7 @@ private theorem expanded_def : PureFormula (fun T : Set ZFSet.{u} ↦ fun _ ↦ 
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-private theorem fin_iff {F : ZFSet.{u}} (hF : F ∈ M) :
+public theorem fin_iff {F : ZFSet.{u}} (hF : F ∈ M) :
     FinAt M ZFSet.omega (aleph1In M) F ↔
       F = nsvFinSubsetsIn M (ZFSet.prod (aleph1In M) ZFSet.omega) := by
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
@@ -110,7 +115,7 @@ private theorem fin_iff {F : ZFSet.{u}} (hF : F ∈ M) :
   · rintro rfl s hs
     rw [mem_nsvFinSubsetsIn hA, and_iff_right hs, hb, hf hs]
 
-private theorem code_iff {S : ZFSet.{u}} (hS : S ∈ M) :
+public theorem code_iff {S : ZFSet.{u}} (hS : S ∈ M) :
     CodeAt ZFSet.omega (aleph1In M) S ↔ ZFSet.IsFunc (aleph1In M) (rows M) S ∧
       ∀ a ∈ aleph1In M, ∀ n ∈ ZFSet.omega.{u}, Nb S a n a := by
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
@@ -133,7 +138,7 @@ private theorem code_iff {S : ZFSet.{u}} (hS : S ∈ M) :
     · obtain ⟨r, hr, hu⟩ := h.2 a ha
       exact ⟨r, mem_ran.mpr ⟨_, hr⟩, hr, fun r' _ h' ↦ hu r' h'⟩
 
-private theorem stages_iff {S : ZFSet.{u}} (hS : ZFSet.IsFunc (aleph1In M) (rows M) S)
+public theorem stages_iff {S : ZFSet.{u}} (hS : ZFSet.IsFunc (aleph1In M) (rows M) S)
     (hself : ∀ a ∈ aleph1In M, ∀ n ∈ ZFSet.omega.{u}, Nb S a n a) :
     StagesAt ZFSet.omega (aleph1In M) ∅
       (nsvFinSubsetsIn M (ZFSet.prod (aleph1In M) ZFSet.omega)) S ↔ IsSystem (sys S) := by

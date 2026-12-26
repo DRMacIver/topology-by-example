@@ -12,8 +12,8 @@ public import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Forcing.Layer007
 import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Theorems.OrdinalCardinalities
-import all TopologyByExample.Forcing.Bridge.AgreementInBridge
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.AgreementInBridge
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # Bounded localisation in transitive models
@@ -47,29 +47,32 @@ section Syntax
 
 open PureDelta0 SparseAgreementIn TransitiveModel
 
-private def NarrowAt (M : Set ZFSet.{u}) (o T w : ZFSet.{u}) : Prop :=
+/-- The section of `T` at each `n` has size at most the value of `w` at `n`. -/
+@[expose] public def NarrowAt (M : Set ZFSet.{u}) (o T w : ZFSet.{u}) : Prop :=
   ∀ n ∈ o, ∀ a ∈ M, a ⊆ o → (∀ k ∈ a, ZFSet.pair n k ∈ T) →
     ∀ v ∈ o, ZFSet.pair n v ∈ w → HasInjectionIn M a v
 
-private theorem narrow_def (o T w : ℕ) :
+public theorem narrow_def (o T w : ℕ) :
     PureFormula (fun M : Set ZFSet.{u} ↦ fun ρ ↦ NarrowAt M (ρ o) (ρ T) (ρ w)) :=
   PureFormula.ball o (PureFormula.all ((subset 0 (o + 2)).toPureFormula.imp
     ((ball 0 (pair_mem 2 0 (T + 3))).toPureFormula.imp
       (PureFormula.ball (o + 2) ((pair_mem 2 0 (w + 3)).toPureFormula.imp
-        (hasInjection_def 1 0))))))
+        (PureFormula.hasInjectionIn 1 0))))))
 
-private def BelowAt (o g r : ZFSet.{u}) : Prop :=
+/-- The function `g` on `o` stays below the function `r`. -/
+@[expose] public def BelowAt (o g r : ZFSet.{u}) : Prop :=
   ∀ n ∈ o, ∀ v ∈ o, ZFSet.pair n v ∈ g → ∀ s ∈ o, ZFSet.pair n s ∈ r → v ⊆ s
 
-private theorem below_def (o g r : ℕ) :
+public theorem below_def (o g r : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ BelowAt (ρ o) (ρ g) (ρ r)) :=
   ball o (ball (o + 1) ((pair_mem 1 0 (g + 2)).imp (ball (o + 2)
     ((pair_mem 2 0 (r + 3)).imp (subset 1 0)))))
 
-private def CatchAt (o F g : ZFSet.{u}) : Prop :=
+/-- Some member of the family `F` contains the graph of `g`. -/
+@[expose] public def CatchAt (o F g : ZFSet.{u}) : Prop :=
   ∃ T ∈ F, ∀ n ∈ o, ∀ v ∈ o, ZFSet.pair n v ∈ g → ZFSet.pair n v ∈ T
 
-private theorem catch_def (o F g : ℕ) :
+public theorem catch_def (o F g : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ CatchAt (ρ o) (ρ F) (ρ g)) :=
   bex F (ball (o + 1) (ball (o + 2) ((pair_mem 1 0 (g + 3)).imp (pair_mem 1 0 2))))
 
@@ -80,7 +83,7 @@ private def BodyAt' (M : Set ZFSet.{u}) (o a W : ZFSet.{u}) : Prop :=
 private theorem body_def' (o a W : ℕ) :
     PureFormula (fun M : Set ZFSet.{u} ↦ fun ρ ↦ BodyAt' M (ρ o) (ρ a) (ρ W)) :=
   PureFormula.bex W (PureFormula.ball (W + 1) (PureFormula.ex
-    ((hasInjection_def 0 (a + 3)).and
+    ((PureFormula.hasInjectionIn 0 (a + 3)).and
       ((PureFormula.ball 0 (narrow_def (o + 4) 0 3)).and
         (ball (W + 3) ((below_def (o + 4) 0 2).imp (catch_def (o + 4) 1 0))).toPureFormula))))
 
@@ -147,7 +150,7 @@ open Set Cardinal SparseAgreementIn PartitionForcing
 
 /-- A finite set of natural numbers has at most `n` elements if and only if the corresponding set of
 von Neumann naturals injects into `n`. -/
-private theorem size_le_iff {s : Finset ℕ} {n : ℕ} :
+public theorem size_le_iff {s : Finset ℕ} {n : ℕ} :
     s.card ≤ n ↔ HasInjectionIn (univ : Set ZFSet.{0})
       (ZFSet.sep (fun k ↦ ∃ m ∈ s, k = zfNat m) ZFSet.omega) (zfNat n) := by
   rw [hasInjectionIn_iff_size (mem_univ _) (mem_univ _) (size_zfNat _ ▸ ENat.natCast_ne_top _),

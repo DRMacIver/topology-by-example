@@ -269,7 +269,7 @@ theorem souslin_limit (hprop : CSIterAllProper M S) (hT : T ∈ M.carrier)
   obtain rfl := apply_eq_of_mem (isFunction_of_isFunc hL.func) hx
   exact ⟨u, hus, hE.down _ _ _ hrx hur⟩
 
-private theorem souslin_zero (hprop : CSIterAllProper M S) (hT : T ∈ M.carrier)
+theorem souslin_zero (hprop : CSIterAllProper M S) (hT : T ∈ M.carrier)
     (hTS : IsBinarySouslinTreeIn M.carrier T) {h : ∅ ∈ insert κ κ}
     (hG : IsGeneric (P S h) G) : IsBinarySouslinTreeIn (M.extend _ hG).carrier T := by
   refine souslin_of_bounded M hG hT hTS (proper_preserves_aleph1 M _ (csIter_isProper_of_shelahIH S

@@ -33,7 +33,6 @@ namespace TopologyByExample.Forcing.CaptureSmall
 
 open TransitiveModel MeasureTheory Filter
 
-
 open PartitionForcing CreatureQSet
 
 /-- Bound an extended cardinal by bounding all finite subfamilies. -/
@@ -95,7 +94,7 @@ private theorem heavy_slalom (hA : IsEvent m A) (hm : ∀ z, MeasurableSet (A z)
   have hs : S ∈ M.carrier := pairSep_mem (by unfold R; zfdef [hc]) hω hω
   have he {n : ℕ} {a : ZFSet.{u}} : ZFSet.pair (zfNat n) a ∈ S ↔
       a ∈ ZFSet.omega ∧ 1 < (2 : ℝ) ^ n * m.μ.real (A (ZFSet.pair (zfNat n) a)) := by
-    rw [Filling.pair_mem_pairSep, and_iff_right (zfNat_mem_omega n)]
+    rw [pair_mem_pairSep, and_iff_right (zfNat_mem_omega n)]
     refine and_congr_right fun _ ↦ ?_
     constructor
     · rintro ⟨k, -, hk, h⟩

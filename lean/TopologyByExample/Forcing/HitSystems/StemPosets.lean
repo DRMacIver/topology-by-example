@@ -13,8 +13,8 @@ import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Miller.Definable
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.HechlerIteration.Reals
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.HechlerIteration.Reals
 
 /-!
 # Posets with stems keep systems which are hit by single points

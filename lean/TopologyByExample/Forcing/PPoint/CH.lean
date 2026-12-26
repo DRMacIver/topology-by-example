@@ -29,7 +29,7 @@ namespace PPointConstruction
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {e α T X : ZFSet.{u}}
 
-private theorem decide_subset (hT : T ∈ M) (ht : IsInfiniteSubOmega T) (hx : X ∈ M) :
+theorem decide_subset (hT : T ∈ M) (ht : IsInfiniteSubOmega T) (hx : X ∈ M) :
     ∃ Y ∈ M, IsInfiniteSubOmega Y ∧ Y ⊆ T ∧ (Y ⊆ X ∨ ∀ k ∈ Y, k ∉ X) := by
   by_cases h : IsInfiniteSubOmega (T ∩ X)
   · exact ⟨_, TransitiveModel.inter_mem hT hx, h, fun _ h ↦ (ZFSet.mem_inter.mp h).1,
@@ -97,7 +97,7 @@ private theorem good_exists (he : e ∈ M)
   have hm : k ∈ A ∩ D := ZFSet.mem_inter.mpr ⟨hya (hsub k (hds hk) hnk), hk⟩
   exact ZFSet.notMem_empty k (hdis ▸ hm)
 
-private theorem restrict_function {A B f α : ZFSet.{u}} (hf : ZFSet.IsFunc A B f)
+theorem restrict_function {A B f α : ZFSet.{u}} (hf : ZFSet.IsFunc A B f)
     (hs : α ⊆ A) : ZFSet.IsFunc α B (restrict f α) := by
   refine ⟨fun p hp ↦ ?_, fun x hx ↦ ?_⟩
   · obtain ⟨hz, x, hx, y, rfl⟩ := mem_restrict.mp hp

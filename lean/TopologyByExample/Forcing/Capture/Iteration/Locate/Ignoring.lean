@@ -60,7 +60,7 @@ theorem plain_def (P Q : ForcingPoset M.carrier) (ht : T ∈ M.carrier) :
 /-- Only the first coordinate matters. -/
 theorem at_plain (he : Code P T E) (hw : w ∈ Q.P) :
     At (plain P Q T E) (ZFSet.pair p w) t ↔ At E p t := by
-  rw [At, plain, Filling.pair_mem_pairSep]
+  rw [At, plain, pair_mem_pairSep]
   constructor
   · rintro ⟨-, -, q, -, v, -, e, h⟩
     exact (ZFSet.pair_inj.mp e).1.symm ▸ h

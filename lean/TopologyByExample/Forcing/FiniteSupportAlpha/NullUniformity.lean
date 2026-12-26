@@ -13,8 +13,9 @@ public import TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import Mathlib.Probability.Kernel.Representation
 import TopologyByExample.Forcing.FiniteSupportAlpha.SparseCodes
-import all TopologyByExample.Forcing.InternalForms.NullCodes
-import all TopologyByExample.Forcing.InternalForms.NullCovering
+import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # The equation `non(𝒩) = ℵ₁` in a transitive model
@@ -105,7 +106,7 @@ private def UniformityStatement : Body.{0} := fun M w κ P _ _ _ ↦
     ∃ x ∈ X, ∃ k ∈ w, ∀ n ∈ w, k ∈ n → ¬HitAt P F n x
 
 private theorem uniformityStatement_def : Expressible UniformityStatement :=
-  .ex (((subset 0 4).toPureFormula.and (hasInjection_def 0 5)).and
+  .ex (((subset 0 4).toPureFormula.and (PureFormula.hasInjectionIn 0 5)).and
     (.all ((sparseAt_def 7 5 0).imp (bex 1 (bex 8 (ball 9
       ((mem 1 0).imp (hitAt_def 8 3 0 2).not)))).toPureFormula)))
 
@@ -135,17 +136,17 @@ theorem nullUniformityEqAleph1In_univ_iff :
       HasInjectionIn U (R.subsetCode X) (aleph1In U) ↔ #X ≤ ℵ₁ := by
     rw [hasInjectionIn_univ_iff, R.card_subsetCode, card_aleph1In_univ]
   have hh {X : Set (Set ℕ)} {F : Set (ℕ × Set ℕ)} :
-      (∃ x ∈ R.subsetCode X, ¬IsHitBy (C.subsetCode F) x) ↔ ∃ x ∈ X, ¬Hit F x :=
-    R.ex_subset_iff.trans (exists_congr fun _ ↦ and_congr_right fun _ ↦ not_congr hit_iff)
+      (∃ x ∈ R.subsetCode X, ¬IsHitBy ((nat.prod R).subsetCode F) x) ↔ ∃ x ∈ X, ¬Hit F x :=
+    R.ex_subset_iff.trans (exists_congr fun _ ↦ and_congr_right fun _ ↦ not_congr isHitBy_iff)
   constructor
   · rintro ⟨X, -, hX, h1, h⟩
     obtain ⟨X, rfl⟩ := (R.pow.mem_iff X).mp (mem_powersetIn_univ.mpr hX)
-    exact ⟨X, hi.mp h1, fun F hF ↦ hh.mp (h _ (mem_univ _) (sparse_iff.mpr hF))⟩
+    exact ⟨X, hi.mp h1, fun F hF ↦ hh.mp (h _ (mem_univ _) (isSparseFamilyIn_iff.mpr hF))⟩
   · rintro ⟨X, h1, h⟩
     refine ⟨R.subsetCode X, mem_univ _, mem_powersetIn_univ.mp (R.pow.mem X), hi.mpr h1,
       fun F _ hF ↦ ?_⟩
-    obtain ⟨F, rfl⟩ := (C.pow.mem_iff F).mp (mem_powersetIn_univ.mpr hF.1)
-    exact hh.mpr (h F (sparse_iff.mp hF))
+    obtain ⟨F, rfl⟩ := ((nat.prod R).pow.mem_iff F).mp (mem_powersetIn_univ.mpr hF.1)
+    exact hh.mpr (h F (isSparseFamilyIn_iff.mp hF))
 
 end Universe
 

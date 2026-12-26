@@ -11,8 +11,7 @@ public import TopologyByExample.Forcing.RandomGuess.PureArith
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionTight.Closure
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.HechlerIteration.Preserve
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # Sequences which hit all large sets of natural numbers
@@ -101,7 +100,7 @@ variable (M : CTM.{u}) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
 
 /-- A condition that decides which members of `B` are excluded. -/
-private theorem exists_avoid {P : ForcingPoset M.carrier} {Γ : ZFSet.{u}} (h : IsCode P Γ)
+theorem exists_avoid {P : ForcingPoset M.carrier} {Γ : ZFSet.{u}} (h : IsCode P Γ)
     {G : Set ZFSet.{u}} (hG : IsGeneric P G) {B p : ZFSet.{u}} (hB : B ∈ M.carrier) (hp : p ∈ G)
     (hav : ∀ j ∈ ZFSet.omega.{u}, j ∈ B → ∀ q ∈ G, ZFSet.pair j q ∉ Γ) :
     ∃ r ∈ G, P.Le r p ∧ ∀ j ∈ ZFSet.omega.{u}, j ∈ B → ∀ q, ZFSet.pair j q ∈ Γ →
@@ -182,7 +181,7 @@ theorem catches_limit {E : ℕ → ZFSet.{u} → Prop} {H α : ZFSet.{u}} (hH : 
     {G : Set ZFSet.{u}} (hG : IsGeneric (fsIterPoset M.carrier book hb hbf α hα) G) :
     Catches (M.extend _ hG).carrier E H (aleph1In M.carrier) := by
   intro x hx ho
-  obtain ⟨Γ, hΓ, hΓx, S, hS, hSc, hΓS⟩ := exists_code M hb hbf hα hG hx
+  obtain ⟨Γ, hΓ, hΓx, S, hS, hSc, hΓS⟩ := exists_code_of_subset_omega M hb hbf hα hG hx
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
     ccc_aleph1In_eq M _ (fsIter_hasCCC M hb hbf α hα) hG

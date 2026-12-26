@@ -10,7 +10,7 @@ import TopologyByExample.Forcing.Iteration.Splice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.RandomGuess.TablesInModel
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # One step towards a good condition of a limit stage

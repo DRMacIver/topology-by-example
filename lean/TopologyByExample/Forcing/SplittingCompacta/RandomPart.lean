@@ -7,9 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
 public import TopologyByExample.Forcing.Layer016
-import all TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.Examples.RandomCichonBase
+import TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.Examples.RandomCichonBase
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Layer018
 
@@ -38,7 +37,7 @@ open TransitiveModel
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {κ W p q : ZFSet.{u}}
 
 /-- The conditions over `W` are the conditions over `κ` with support in `W`. -/
-private theorem mem_sub_iff (hκ : κ ∈ M) (hωκ : ZFSet.omega ⊆ κ) (hW : W ∈ M)
+theorem mem_sub_iff (hκ : κ ∈ M) (hωκ : ZFSet.omega ⊆ κ) (hW : W ∈ M)
     (hωW : ZFSet.omega ⊆ W) (hWκ : W ⊆ κ) : p ∈ (randomPoset M W hW hωW).P ↔
       p ∈ (randomPoset M κ hκ hωκ).P ∧ ∃ e T, p = ZFSet.pair e T ∧ ran e ⊆ W := by
   have hω : ZFSet.omega.{u} ∈ M := omega_mem
@@ -62,7 +61,7 @@ private theorem mem_sub_iff (hκ : κ ∈ M) (hωκ : ZFSet.omega ⊆ κ) (hW : 
     exact ⟨e, (mem_funsIn hω hW).mpr ⟨((mem_funsIn hω hκ).mp he).1, hf⟩, T, hT, rfl,
       ⟨hf, fun a ha b hb y hy h₁ h₂ ↦ hi.2 a ha b hb y (hWκ hy) h₁ h₂⟩, h⟩
 
-private theorem le_sub_iff (hκ : κ ∈ M) (hωκ : ZFSet.omega ⊆ κ) (hW : W ∈ M)
+theorem le_sub_iff (hκ : κ ∈ M) (hωκ : ZFSet.omega ⊆ κ) (hW : W ∈ M)
     (hωW : ZFSet.omega ⊆ W) (hWκ : W ⊆ κ) (hp : p ∈ (randomPoset M W hW hωW).P)
     (hq : q ∈ (randomPoset M W hW hωW).P) :
     (randomPoset M W hW hωW).Le p q ↔ (randomPoset M κ hκ hωκ).Le p q := by
@@ -73,7 +72,7 @@ private theorem le_sub_iff (hκ : κ ∈ M) (hωκ : ZFSet.omega ⊆ κ) (hW : W
   rw [randomPoset_le_iff, randomPoset_le_iff]
   exact ⟨fun h ↦ ⟨hp', hq', h.2.2⟩, fun h ↦ ⟨hp, hq, h.2.2⟩⟩
 
-private theorem countable_ran (hκ : κ ∈ M) {e : ZFSet.{u}} (he : e ∈ funsIn M ZFSet.omega κ) :
+theorem countable_ran (hκ : κ ∈ M) {e : ZFSet.{u}} (he : e ∈ funsIn M ZFSet.omega κ) :
     IsCountableIn M (ran e) := by
   obtain ⟨he, hf⟩ := (mem_funsIn omega_mem hκ).mp he
   refine isCountableIn_of_hasSurjectionIn (ran_mem he) omega_mem ⟨e, he, ⟨fun z hz ↦ ?_, hf.2⟩,
@@ -113,7 +112,7 @@ theorem randomPoset_compat_sub (hκ : κ ∈ M) (hωκ : ZFSet.omega ⊆ κ) (hW
         hei.2 a ha b hb y (hr hei (mem_ran.mpr ⟨a, h₁⟩)) h₁ h₂⟩ hs₁ hs₂]
 
 /-- An antichain over `W` has a countable common support. -/
-private theorem exists_antichain_support (hW : W ∈ M) (hωW : ZFSet.omega ⊆ W) {A : ZFSet.{u}}
+theorem exists_antichain_support (hW : W ∈ M) (hωW : ZFSet.omega ⊆ W) {A : ZFSet.{u}}
     (hA : A ∈ antichainsIn M (randomPoset M W hW hωW)) :
     ∃ e ∈ funsIn M ZFSet.omega W, IsInjection ZFSet.omega W e ∧ ZFSet.omega ⊆ ran e ∧
       ∀ e' T, ZFSet.pair e' T ∈ A → ran e' ⊆ ran e := by
@@ -150,7 +149,7 @@ private theorem exists_antichain_support (hW : W ∈ M) (hωW : ZFSet.omega ⊆ 
     (ZFSet.mem_singleton.mpr rfl)]
 
 /-- Every condition has a reduction to the coordinates in `W`. -/
-private theorem exists_reduction (hκ : κ ∈ M) (hωκ : ZFSet.omega ⊆ κ) (hW : W ∈ M)
+theorem exists_reduction (hκ : κ ∈ M) (hωκ : ZFSet.omega ⊆ κ) (hW : W ∈ M)
     (hωW : ZFSet.omega ⊆ W) (hWκ : W ⊆ κ) (hp : p ∈ (randomPoset M κ hκ hωκ).P) :
     ∃ q ∈ (randomPoset M W hW hωW).P, ∀ q' ∈ (randomPoset M W hW hωW).P,
       (randomPoset M W hW hωW).Le q' q → (randomPoset M κ hκ hωκ).Compat q' p := by
@@ -222,11 +221,8 @@ private theorem exists_reduction (hκ : κ ∈ M) (hωκ : ZFSet.omega ⊆ κ) (
   obtain ⟨t, ht, htp, hty⟩ := hpy
   exact (ZFSet.mem_sep.mp (hAD haA)).2 ⟨t, ht, P.le_trans hty hya, htp⟩
 
-private theorem apply_id {A x : ZFSet.{u}} (hx : x ∈ A) : apply (idFunc A) x = x :=
-  apply_eq_of_mem (isFunction_of_isFunc (isBijection_idFunc A).2.1) (pair_mem_idFunc.mpr ⟨hx, rfl⟩)
-
 /-- The random reals with coordinates in `W` form a complete suborder. -/
-def randomInclusion (hκ : κ ∈ M) (hωκ : ZFSet.omega ⊆ κ) (hW : W ∈ M)
+@[expose] def randomInclusion (hκ : κ ∈ M) (hωκ : ZFSet.omega ⊆ κ) (hW : W ∈ M)
     (hωW : ZFSet.omega ⊆ W) (hWκ : W ⊆ κ) :
     CompleteEmbedding (randomPoset M W hW hωW) (randomPoset M κ hκ hωκ) where
   fn := idFunc (randomPoset M W hW hωW).P
@@ -235,17 +231,17 @@ def randomInclusion (hκ : κ ∈ M) (hωκ : ZFSet.omega ⊆ κ) (hW : W ∈ M)
     refine ⟨fun z hz ↦ ?_, (isBijection_idFunc _).2.1.2⟩
     obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp ((isBijection_idFunc _).2.1.1 hz)
     exact ZFSet.pair_mem_prod.mpr ⟨hx, ((mem_sub_iff hκ hωκ hW hωW hWκ).mp hy).1⟩
-  map_one := apply_id (randomPoset M W hW hωW).one_mem_P
+  map_one := apply_idFunc (randomPoset M W hW hωW).one_mem_P
   mono := fun p hp q hq h ↦ by
-    rw [apply_id hp, apply_id hq]
+    rw [apply_idFunc hp, apply_idFunc hq]
     exact (le_sub_iff hκ hωκ hW hωW hWκ hp hq).mp h
   incompat := fun p hp q hq h h' ↦ h (by
-    rw [apply_id hp, apply_id hq] at h'
+    rw [apply_idFunc hp, apply_idFunc hq] at h'
     exact (randomPoset_compat_sub hκ hωκ hW hωW hWκ hp hq).mpr h')
   reduction := fun p hp ↦ by
     obtain ⟨q, hq, h⟩ := exists_reduction hκ hωκ hW hωW hWκ hp
     refine ⟨q, hq, fun q' hq' hle ↦ ?_⟩
-    rw [apply_id hq']
+    rw [apply_idFunc hq']
     exact h q' hq' hle
 
 /-- The part of the filter with coordinates in `W`. -/
@@ -256,10 +252,11 @@ theorem mem_preimage_randomInclusion (hκ : κ ∈ M) (hωκ : ZFSet.omega ⊆ �
       p ∈ G ∧ ∃ e T, p = ZFSet.pair e T ∧ ran e ⊆ W := by
   constructor
   · rintro ⟨hp, h⟩
-    rw [show apply (randomInclusion hκ hωκ hW hωW hWκ).fn p = p from apply_id hp] at h
+    rw [show apply (randomInclusion hκ hωκ hW hωW hWκ).fn p = p from apply_idFunc hp] at h
     exact ⟨h, ((mem_sub_iff hκ hωκ hW hωW hWκ).mp hp).2⟩
   · rintro ⟨h, hp⟩
     have hp := (mem_sub_iff hκ hωκ hW hωW hWκ).mpr ⟨hG h, hp⟩
-    exact ⟨hp, by rwa [show apply (randomInclusion hκ hωκ hW hωW hWκ).fn p = p from apply_id hp]⟩
+    exact ⟨hp, by
+      rwa [show apply (randomInclusion hκ hωκ hW hωW hWκ).fn p = p from apply_idFunc hp]⟩
 
 end TopologyByExample.Forcing.SplittingCompacta

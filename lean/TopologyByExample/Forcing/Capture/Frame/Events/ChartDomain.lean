@@ -52,10 +52,10 @@ theorem Code.image (he : Code P U E) (hs : S ∈ M.carrier) (hu : U ∈ M.carrie
     exact ⟨u, hu, he.down h ha, e⟩
   constructor
   · rintro ⟨p, hp, ha⟩
-    obtain ⟨-, -, u, hu, ha, e⟩ := Filling.pair_mem_pairSep.mp ha
+    obtain ⟨-, -, u, hu, ha, e⟩ := pair_mem_pairSep.mp ha
     exact ⟨u, hu, ⟨p, hp, ha⟩, e⟩
   rintro ⟨u, hu, ⟨p, hp, ha⟩, e⟩
-  exact ⟨p, hp, Filling.pair_mem_pairSep.mpr ⟨x.property.subset hp, ht, u, hu, ha, e⟩⟩
+  exact ⟨p, hp, pair_mem_pairSep.mpr ⟨x.property.subset hp, ht, u, hu, ha, e⟩⟩
 
 /-- Image of a Borel tuple event by an old chart. -/
 theorem Borel.image (he : Borel P X m E) (h : Base M.carrier X S)

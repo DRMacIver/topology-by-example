@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.ProperTreeAxiom.SmallForcing
 public import TopologyByExample.Forcing.CoherentTree.Branches
 import TopologyByExample.Forcing.SouslinPair.Coherent
-import all TopologyByExample.Forcing.Examples.PFAModelCore
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart1
+import TopologyByExample.Forcing.Examples.PFAModelCore
+import TopologyByExample.Forcing.Examples.SigmaCentredPart1
 
 /-!
 # A supercompact cardinal and a coherent Souslin tree

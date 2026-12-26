@@ -9,10 +9,9 @@ public import TopologyByExample.Forcing.JointProfiles.Keep
 public import TopologyByExample.Forcing.JointProfiles.StrongPPointInternal
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer015
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import all TopologyByExample.Forcing.SouslinFree.Countable.Family
-import all TopologyByExample.Forcing.JointProfiles.StrongPPointInternal
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.SouslinFree.Countable.Family
 
 /-!
 # Forcings which add no reals and strong P-points

@@ -14,6 +14,7 @@ import TopologyByExample.Forcing.Miller.ReflectClosure
 import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.QSetIteration.Limit
 import TopologyByExample.Forcing.SouslinExtension.Basic
+import TopologyByExample.Forcing.MixedIteration.Book
 
 /-!
 # Closed stages of a finite support iteration
@@ -33,6 +34,7 @@ universe u
 namespace TopologyByExample.Forcing.Book
 
 open TransitiveModel MillerReflect
+open FilteredBook (exists_max)
 
 variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
 

@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.RandomSouslin.Unbounded
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Types
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.RandomEscape.Thin
-import all TopologyByExample.Forcing.CanjarIteration.Bounding
 
 /-!
 # Posets which keep an unbounded family

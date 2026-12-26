@@ -62,10 +62,6 @@ theorem ar_strings (h𝒩 : ArithClosed 𝒩) {G : Set ℕ} (hG : G ∈ 𝒩) :
   (ar_row h𝒩 hG).comp h𝒩 (f := fun p : ℕ × Str ↦ (p.1, encode p.2))
     (Primrec.pair .fst (Primrec.encode.comp .snd))
 
-/-- The levels of nodes are primitive recursive. -/
-theorem primrec_len : Primrec len :=
-  Primrec.nat_mul.comp (Primrec.succ.comp .id) (Primrec.succ.comp .id)
-
 /-- Codes of light sets which contain the exceptions of the conditions. -/
 private theorem par_light : PAr.{u} fun F U (n : ℕ) ↦ weight (strings U) ≠ ∞ ∧
     ∃ k, Within (treeOf (row F n)) (strings U) k := by

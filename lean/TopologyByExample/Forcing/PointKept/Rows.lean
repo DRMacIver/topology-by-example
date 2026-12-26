@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.PointKept.Avoid
 import TopologyByExample.Forcing.MeasuredModel.Family
 import TopologyByExample.Forcing.MeasuredModel.Largest
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # The one-step property below a sequence of conditions

@@ -22,11 +22,11 @@ import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.UnseparatedSteps.Iterate
 import TopologyByExample.Forcing.HitSystems.SmallTree
 import TopologyByExample.Forcing.OneSidedCoding.WideRows
-import all TopologyByExample.Forcing.JointProfiles.QSets
-import all TopologyByExample.Forcing.PartitionQSet.Realised
-import all TopologyByExample.Forcing.UnseparatedSteps.FreeCodingRow
-import all TopologyByExample.Forcing.UnseparatedSteps.FillerRows
-import all TopologyByExample.Forcing.AutomorphismModels.Splitting.OneSidedCodingRow
+import TopologyByExample.Forcing.PartitionQSet.Realised
+import TopologyByExample.Forcing.UnseparatedSteps.FreeCodingRow
+import TopologyByExample.Forcing.UnseparatedSteps.FillerRows
+import TopologyByExample.Forcing.AutomorphismModels.Splitting.OneSidedCodingRow
+import TopologyByExample.Forcing.BoundedQSet.Uniformity
 
 /-!
 # Free sequences with an uncountable `Q`-set and a partition of Cantor space

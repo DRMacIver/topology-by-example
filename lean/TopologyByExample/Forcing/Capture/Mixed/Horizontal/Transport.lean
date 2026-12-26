@@ -67,7 +67,7 @@ theorem inv_mem (h : Bij V D E f) : inv f ∈ V :=
 /-- Membership in the inverse graph. -/
 theorem mem_inv (h : Bij V D E f) :
     ZFSet.pair y x ∈ inv f ↔ ZFSet.pair x y ∈ f := by
-  rw [inv, Filling.pair_mem_pairSep, h.ran_eq, h.dom_eq]
+  rw [inv, pair_mem_pairSep, h.ran_eq, h.dom_eq]
   refine ⟨fun k ↦ k.2.2, fun hxy ↦ ?_⟩
   have hp := ZFSet.pair_mem_prod.mp (h.inj.1.1 hxy)
   exact ⟨hp.2, hp.1, hxy⟩
@@ -165,7 +165,7 @@ theorem definable_relabel (h : Bij V D E f) :
     constructor
     · intro hz
       obtain ⟨y, hy, v, -, -, rfl, x, -, hxy, hxv⟩ := h₁ z (TransitiveModel.trans (hρ 1) hz) hz
-      exact Filling.pair_mem_pairSep.mpr
+      exact pair_mem_pairSep.mpr
         ⟨hy, mem_ran.mpr ⟨x, hxv⟩, x, mem_dom.mpr ⟨v, hxv⟩, hxy, hxv⟩
     · intro hz
       obtain ⟨y, hy, v, -, rfl, x, -, hxy, hxv⟩ := ZFSet.mem_pairSep.mp hz
@@ -180,13 +180,13 @@ theorem definable_relabel (h : Bij V D E f) :
       have hxm : x ∈ V := fst_pair x v ▸ fst_mem (TransitiveModel.trans (hρ 0) hxv)
       exact ⟨y, hy, v, hvm, ⟨ZFSet.pair x v, hxv, x, hxm, (fst_pair x v).symm, rfl⟩, rfl,
         x, hxm, hxy, hxv⟩
-    · exact Filling.pair_mem_pairSep.mpr
+    · exact pair_mem_pairSep.mpr
         ⟨hy, mem_ran.mpr ⟨x, hxv⟩, x, mem_dom.mpr ⟨v, hxv⟩, hxy, hxv⟩
 
 /-- Pair membership in `relabel`. -/
 theorem pair_mem_relabel (_h : Bij V D E f) :
     ZFSet.pair y v ∈ relabel f s ↔ ∃ x, ZFSet.pair x y ∈ f ∧ ZFSet.pair x v ∈ s := by
-  rw [relabel, Filling.pair_mem_pairSep]
+  rw [relabel, pair_mem_pairSep]
   constructor
   · rintro ⟨-, -, x, -, hxy, hxv⟩
     exact ⟨x, hxy, hxv⟩
@@ -369,7 +369,7 @@ theorem map_orderMatch (h : Bij V D E f) (H : System V D B wide)
           exact h.mem_inv.mp hp
         · intro hz
           obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp (h.inj.1.1 hz)
-          exact Filling.pair_mem_pairSep.mpr
+          exact pair_mem_pairSep.mpr
             ⟨h.symm.ran_eq.symm ▸ hx, h.symm.dom_eq.symm ▸ hy, h.mem_inv.mpr hz⟩
       rwa [hsym] at hh
     have hcoh : ∀ u ∈ B, Coherent (relabel (inv f) t) u := by

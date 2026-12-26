@@ -116,7 +116,7 @@ private theorem union_values (hd : D ∈ M) (hi : I ∈ M) (hc : IsCountableIn M
   exact (hr W hw).1 hp
 
 /-- Choose a single countable bound for countably many upward closed requirements. -/
-private theorem common_bound (hd : D ∈ M) (hi : I ∈ M) (hc : IsCountableIn M I)
+theorem common_bound (hd : D ∈ M) (hi : I ∈ M) (hc : IsCountableIn M I)
     {R : ZFSet.{u} → ZFSet.{u} → Prop} (hr : Definable2 M R)
     (hm : ∀ i W Y, W ⊆ Y → R i W → R i Y)
     (hex : ∀ i ∈ I, ∃ W ∈ cntSubsetsIn M D, R i W) :

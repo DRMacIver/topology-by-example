@@ -12,9 +12,8 @@ public import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Forcing.Layer007
 import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Theorems.OrdinalCardinalities
-import all TopologyByExample.Forcing.BoundedLocalization.Internal
-import all TopologyByExample.Forcing.Bridge.AgreementInBridge
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.AgreementInBridge
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # Localisation below one bound in transitive models
@@ -140,7 +139,7 @@ private def DoubleAt (M : Set ZFSet.{u}) (k v s : ZFSet.{u}) : Prop :=
 private theorem double_def (k v s : ℕ) :
     PureFormula (fun M : Set ZFSet.{u} ↦ fun ρ ↦ DoubleAt M (ρ k) (ρ v) (ρ s)) :=
   PureFormula.ex ((prod_def (k + 1) (v + 1) 0).toPureFormula.and (PureFormula.ex ((pow_def 1 0).and
-    (PureFormula.ex ((pow_def 1 0).and (hasInjection_def 0 (s + 3)))))))
+    (PureFormula.ex ((pow_def 1 0).and (PureFormula.hasInjectionIn 0 (s + 3)))))))
 
 private theorem doubleAt_iff {M : Set ZFSet.{u}} [TransitiveModel M] {k v s : ZFSet.{u}}
     (hk : k ∈ M) (hv : v ∈ M) : DoubleAt M k v s ↔
@@ -186,7 +185,7 @@ private def BodyAt (M : Set ZFSet.{u}) (o a W : ZFSet.{u}) : Prop :=
 private theorem body_def (o a W : ℕ) :
     PureFormula (fun M : Set ZFSet.{u} ↦ fun ρ ↦ BodyAt M (ρ o) (ρ a) (ρ W)) :=
   PureFormula.bex W (PureFormula.bex (W + 1) ((outgrows_def (o + 2) 1 0).and (PureFormula.ex
-    ((hasInjection_def 0 (a + 3)).and
+    ((PureFormula.hasInjectionIn 0 (a + 3)).and
       ((PureFormula.ball 0 (narrow_def (o + 4) 0 3)).and
         (ball (W + 3) ((below_def (o + 4) 0 2).imp (catch_def (o + 4) 1 0))).toPureFormula)))))
 

@@ -55,7 +55,7 @@ theorem Pattern.simultaneous (hs : C.Pattern i s) (hw : wide = true) (I : C.Iter
   obtain ⟨g, hg, hgg, hh⟩ := exists_selector_of_definable (h.sub hN) (h.sub ht) hd fun n hn ↦ by
     obtain ⟨y, hy, hys, hR⟩ := he n hn
     exact ⟨_, hy, (mem_genericSet hH.subset).mpr ⟨hy, hys⟩,
-      Filling.pair_mem_pairSep.mpr ⟨hn, hy, hR⟩⟩
+      pair_mem_pairSep.mpr ⟨hn, hy, hR⟩⟩
   have hgv := h.func hN (h.up hcnt) ht hg hgg
   have hr' {p} (hp : p ∈ ran g) : p ∈ C.tails i :=
     (ZFSet.pair_mem_prod.mp (hgg.1 (mem_ran.mp hp).choose_spec)).2
@@ -74,7 +74,7 @@ theorem Pattern.simultaneous (hs : C.Pattern i s) (hw : wide = true) (I : C.Iter
   refine ⟨_, hy, hys, fun _ h ↦ hy' (ZFSet.mem_union.mpr (.inl h)), fun n hn ↦ ?_⟩
   have hgs := ((mem_genericSet hH.subset).mp (hh n hn).1).2
   refine hm n hn _ y (sub_of_cover hs.fn hgs hys ?_)
-    (Filling.pair_mem_pairSep.mp (hh n hn).2).2.2
+    (pair_mem_pairSep.mp (hh n hn).2).2.2
   exact fun _ h ↦ hy' (ZFSet.mem_union.mpr (.inr (mem_support.mpr
     ⟨_, mem_ran.mpr ⟨n, pair_apply_mem (isFunction_of_isFunc hgg)
       ((dom_eq_of_isFunc hgg).symm ▸ hn)⟩, h⟩)))

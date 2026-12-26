@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ConvergenceModels.CohenReflect
-import all TopologyByExample.Forcing.SplittingCompacta.Cohen
+import TopologyByExample.Forcing.SplittingCompacta.Cohen
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
 import TopologyByExample.Forcing.CohenSymmetry.Finite

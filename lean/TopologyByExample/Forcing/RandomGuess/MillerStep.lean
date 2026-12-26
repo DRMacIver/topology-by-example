@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.RandomGuess.Switch
 public import TopologyByExample.Forcing.RandomGuess.Basic
 import TopologyByExample.Forcing.RandomGuess.MillerFan
 import TopologyByExample.Forcing.RandomGuess.MillerGame
@@ -288,7 +289,7 @@ private theorem exists_demand {V : Set ZFSet.{u}} [TransitiveModel V] (hm : Mode
 
 /-- A table with an interpretation of its first `c` rows can be changed in the other rows such that
 the whole table is interpreted. -/
-private theorem exists_start_table {Q : ForcingPoset M.carrier} (hm : Model M.carrier θ N)
+theorem exists_start_table {Q : ForcingPoset M.carrier} (hm : Model M.carrier θ N)
     (hQN : Has N Q) (hT : T.Mem N) (hDN : D ∈ N) (hD : NameTable T Q D) (hgN : g ∈ N)
     (h : Interprets T Q D c r g) : ∃ D' ∈ N, Table Q grid T.A (wide T.A T.W) D' ∧
       SameRows (zfNat c) D D' ∧ Values T.A (wide T.A T.W) g ∧

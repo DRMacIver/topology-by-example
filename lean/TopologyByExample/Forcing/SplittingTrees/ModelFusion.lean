@@ -145,7 +145,7 @@ private theorem exists_finite {E : ZFSet.{u}} (hE : E ∈ V) {F : Set ZFSet.{u}}
 
 /-- The step of the fusion with the number `n`: the tree gets smaller, but keeps its nodes up to the
 level `n` and the bounds for them, and the requirement `n` is met by the finite set `F`. -/
-private def Next (P D n c c' F : ZFSet.{u}) : Prop :=
+@[expose] def Next (P D n c c' F : ZFSet.{u}) : Prop :=
   c ⊆ c' ∧ (∀ t ∈ ZFSet.omega.{u}, ∀ k ∈ ZFSet.omega.{u}, ZFSet.pair t k ∈ len → k ⊆ n →
     t ∈ c' → t ∈ c) ∧
   (∀ t ∈ ZFSet.omega.{u}, ∀ k ∈ ZFSet.omega.{u}, ZFSet.pair t k ∈ len → k ⊆ n →
@@ -165,7 +165,7 @@ private theorem definable_next {P D : ZFSet.{u}} (hP : P ∈ V) (hD : D ∈ V) :
   zfdef [hS]
 
 /-- The step in terms of trees. -/
-private theorem next_iff {P D c c' F : ZFSet.{u}} {n : ℕ} (hc : c ⊆ ZFSet.omega) :
+theorem next_iff {P D c c' F : ZFSet.{u}} {n : ℕ} (hc : c ⊆ ZFSet.omega) :
     Next P D (zfNat n) c c' F ↔ tree c' ⊆ tree c ∧
       (∀ t ∈ tree c, t.length ≤ n → t ∈ tree c') ∧
       (∀ s : List Bool, s.length ≤ n → ∀ K, (∀ k ≥ K, Serves (tree c) s k) →

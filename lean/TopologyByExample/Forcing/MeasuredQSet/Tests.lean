@@ -9,9 +9,9 @@ public import TopologyByExample.Forcing.MeasuredQSet.Narrow
 public import TopologyByExample.Forcing.RandomKept.Values
 public import TopologyByExample.Forcing.RandomGuess.Merge
 public import TopologyByExample.Forcing.RandomGuess.System
-import all TopologyByExample.Forcing.RandomGuess.MergeTests
-import all TopologyByExample.Forcing.RandomGuess.PureArith
-import all TopologyByExample.Forcing.CreatureQSet.Numbers
+import TopologyByExample.Forcing.RandomGuess.MergeTests
+import TopologyByExample.Forcing.RandomGuess.PureArith
+import TopologyByExample.Forcing.CreatureQSet.Numbers
 import TopologyByExample.Forcing.MeasuredQSet.Arith
 
 /-!

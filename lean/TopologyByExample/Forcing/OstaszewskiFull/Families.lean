@@ -11,8 +11,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import TopologyByExample.Forcing.TreePoset.Promise
 import TopologyByExample.Forcing.OstaszewskiFull.Row
-import all TopologyByExample.Forcing.OstaszewskiFull.Row
-import all TopologyByExample.Forcing.SubOstaszewski.Internal
+import TopologyByExample.Forcing.SubOstaszewski.Internal
 
 /-!
 # Systems which treat countably many families at each stage

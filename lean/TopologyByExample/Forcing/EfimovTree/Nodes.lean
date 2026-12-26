@@ -45,7 +45,7 @@ noncomputable def realSet (M : CTM.{u}) (d c g s : ZFSet.{u}) : ZFSet.{u} :=
 
 theorem pair_mem_realSet (hb : b ∈ aleph1In M.carrier) (hn : n ∈ ZFSet.omega.{u}) :
     ZFSet.pair b n ∈ realSet M d c g s ↔ DataAt M d c g (s ∩ b) (∅ ∩ b) b n :=
-  Filling.pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨hb, hn, h⟩⟩
+  pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨hb, hn, h⟩⟩
 
 theorem inter_inter_of_subset (h : a ⊆ b) : (s ∩ b) ∩ a = s ∩ a := by
   ext z

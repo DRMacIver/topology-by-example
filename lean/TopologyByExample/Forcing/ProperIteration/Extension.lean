@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Iteration.CountableSupport
-import all TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.PPoint.LimitPairs
 
 /-!
@@ -199,7 +198,7 @@ private theorem limit_step_exists {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterS
       hp₁M hp₁Name (hr₁R.symm ▸ hFM₀)).mp hFD
 
 /-- The limit step of the extension theorem. -/
-private theorem limit_step {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
+theorem limit_step {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     {θ N W α : ZFSet.{u}} (hθM : θ ∈ M.carrier) (hθReg : IsRegularCardinalIn M.carrier θ)
     (h1θ : aleph1In M.carrier ∈ θ)
     (hEl : IsCountableElemSubmodel M.carrier N (heredCardLtIn M.carrier θ))

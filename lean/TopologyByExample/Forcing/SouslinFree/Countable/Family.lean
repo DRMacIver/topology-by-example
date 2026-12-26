@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SouslinFree.Countable.Preserved
-import all TopologyByExample.Forcing.SouslinFree.Countable.Preserved
 
 /-!
 # Families preserved by countable support iterations with row preserving iterands
@@ -61,7 +60,7 @@ variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
 
 variable {e a b c : ZFSet.{u}}
 
-private theorem localize (hG : IsGeneric P G) (he : e ∈ M.carrier)
+theorem localize (hG : IsGeneric P G) (he : e ∈ M.carrier)
     (ha : a ∈ M.carrier) (hna : IsName P.P a) (hb : b ∈ M.carrier) (hnb : IsName P.P b)
     (hc : c ∈ M.carrier) (hnc : IsName P.P c)
     {R : Set ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}

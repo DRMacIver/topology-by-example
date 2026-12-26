@@ -9,7 +9,8 @@ public import TopologyByExample.Forcing.CompactLSpaces.Incomparable
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.TreePoset.Generic
-import all TopologyByExample.Forcing.QSetIteration.Model
+import TopologyByExample.Forcing.QSetIteration.Model
+import Mathlib.Data.Set.Finite.Lattice
 
 /-!
 # Souslin trees as thin trees

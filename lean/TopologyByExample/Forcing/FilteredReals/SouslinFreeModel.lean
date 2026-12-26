@@ -9,11 +9,11 @@ public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.FilteredReals.Internal
 import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.SouslinFree.Model
-import all TopologyByExample.Forcing.SouslinFree.Model
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.FilteredReals.MildIterations
+import TopologyByExample.Forcing.SouslinFree.Ground
 
 /-!
 # Souslin's hypothesis with a filtration of the reals

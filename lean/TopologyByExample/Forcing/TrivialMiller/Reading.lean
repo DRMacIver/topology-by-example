@@ -10,8 +10,8 @@ public import TopologyByExample.Forcing.RandomGuess.Merge
 public import TopologyByExample.Forcing.TrivialMiller.Generic
 import TopologyByExample.Forcing.CreatureQSet.Fusion
 import TopologyByExample.Forcing.PPoint.LimitReflect
-import all TopologyByExample.Forcing.PartitionTight.Strings
-import all TopologyByExample.Forcing.TrivialGluing.RandomTrees
+import TopologyByExample.Forcing.PartitionTight.Strings
+import TopologyByExample.Forcing.TrivialGluing.RandomTrees
 
 /-!
 # Reading of names for random forcing

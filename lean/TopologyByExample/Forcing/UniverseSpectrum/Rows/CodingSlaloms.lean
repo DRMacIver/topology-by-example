@@ -11,7 +11,7 @@ import TopologyByExample.Forcing.CreatureModel.MillerSouslin
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import all TopologyByExample.Forcing.RandomGuess.Final
+import TopologyByExample.Forcing.RandomGuess.Final
 import TopologyByExample.Forcing.RandomGuess.MergeTests
 
 /-!

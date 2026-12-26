@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.Layer012
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.SouslinPair.Coherent
+import TopologyByExample.Forcing.Layer012
+import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.SouslinPair.Doubling
 import TopologyByExample.Forcing.Internal.HTheta
 import TopologyByExample.Forcing.Internal.Selector

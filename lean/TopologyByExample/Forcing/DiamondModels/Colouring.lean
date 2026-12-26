@@ -22,7 +22,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -31,7 +31,7 @@ namespace TopologyByExample.Forcing.DiamondModels
 open TransitiveModel PPointLimit LaverHitting.Successor Unpredictable Runs
 
 /-- Some set in `H` shows at `n` no value apart from `l`. -/
-@[expose] def Reads (Sh : ZFSet.{u}) (H : Set ZFSet.{u}) (n l : ZFSet.{u}) : Prop :=
+def Reads (Sh : ZFSet.{u}) (H : Set ZFSet.{u}) (n l : ZFSet.{u}) : Prop :=
   ∃ T ∈ H, ∀ t ∈ T, ∀ k ∈ ZFSet.omega, Tr Sh t n k → k = l
 
 section Name
@@ -88,7 +88,7 @@ theorem mem_values {Q p d T : ZFSet.{u}} (hp : p ∈ Q) (h : ZFSet.pair d T ∈ 
     by simp [ZFSet.pair]⟩, by simp⟩
 
 /-- The condition `q` never puts a set which shows another value than `l` into the name `τ`. -/
-private def Avoids (Q : ForcingPoset M.carrier) (B Sh q n l τ : ZFSet.{u}) : Prop :=
+def Avoids (Q : ForcingPoset M.carrier) (B Sh q n l τ : ZFSet.{u}) : Prop :=
   ∀ t ∈ B, ∀ k ∈ ZFSet.omega, ZFSet.pair t (ZFSet.pair n k) ∈ Sh → k ≠ l →
     ∀ r ∈ Q.P, ZFSet.pair r q ∈ Q.le → ¬ PutsIn Q r t τ
 

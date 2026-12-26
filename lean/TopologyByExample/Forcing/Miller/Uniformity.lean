@@ -16,11 +16,9 @@ public import TopologyByExample.Forcing.TreeIteration.Miller
 public import TopologyByExample.Forcing.TreeIteration.ScheduleFusion
 import Mathlib.Data.Set.Finite.Powerset
 import Mathlib.Data.Set.Finite.Range
-import all TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.DominatingNumberBase
-import all TopologyByExample.Forcing.Miller.CardinalsReaping
-import all TopologyByExample.Forcing.Sacks.Localize
-import all TopologyByExample.Forcing.Sacks.Luzin
+import TopologyByExample.Forcing.Examples.DominatingNumberBase
+import TopologyByExample.Forcing.Sacks.Localize
+import TopologyByExample.Forcing.Sacks.Luzin
 
 /-!
 # The uniformity of category in the Miller model
@@ -323,24 +321,24 @@ section Splice
 
 variable {a b s : ZFSet.{u}} {k v v' : ZFSet.{u}}
 
-private theorem seq_dom (hs : s ∈ rndBinSeqs.{u}) : ∃ n : ℕ, dom s = zfNat n := by
+theorem seq_dom (hs : s ∈ rndBinSeqs.{u}) : ∃ n : ℕ, dom s = zfNat n := by
   obtain ⟨_, hn, hf⟩ := mem_finSeqs.mp hs
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
   exact ⟨n, dom_eq_of_isFunc hf⟩
 
-private theorem seq_isFunc (hs : s ∈ rndBinSeqs.{u}) : ZFSet.IsFunc (dom s) (zfNat 2) s := by
+theorem seq_isFunc (hs : s ∈ rndBinSeqs.{u}) : ZFSet.IsFunc (dom s) (zfNat 2) s := by
   obtain ⟨_, _, hf⟩ := mem_finSeqs.mp hs
   rwa [dom_eq_of_isFunc hf]
 
-private theorem seq_unique (hs : s ∈ rndBinSeqs.{u}) (h : ZFSet.pair k v ∈ s)
+theorem seq_unique (hs : s ∈ rndBinSeqs.{u}) (h : ZFSet.pair k v ∈ s)
     (h' : ZFSet.pair k v' ∈ s) : v = v' :=
   (isFunction_of_isFunc (seq_isFunc hs)).2 _ _ _ h h'
 
-private theorem seq_pair (hs : s ∈ rndBinSeqs.{u}) {p : ZFSet.{u}} (hp : p ∈ s) :
+theorem seq_pair (hs : s ∈ rndBinSeqs.{u}) {p : ZFSet.{u}} (hp : p ∈ s) :
     ∃ k ∈ dom s, ∃ v ∈ zfNat 2, p = ZFSet.pair k v := ZFSet.mem_prod.mp ((seq_isFunc hs).1 hp)
 
 /-- The initial segment of a function with values in 2. -/
-private theorem cut {f d : ZFSet.{u}} (hf : ZFSet.IsFunc d (zfNat 2) f) {n : ℕ}
+theorem cut {f d : ZFSet.{u}} (hf : ZFSet.IsFunc d (zfNat 2) f) {n : ℕ}
     (hn : zfNat n ⊆ d) : ∃ q ∈ rndBinSeqs.{u}, q ⊆ f ∧ dom q = zfNat n := by
   have hF : ZFSet.IsFunc (zfNat n) (zfNat 2) (restrict f (zfNat n)) := by
     refine ⟨fun p hp ↦ ?_, fun k hk ↦ ?_⟩
@@ -507,7 +505,7 @@ private theorem exists_code_bound {κ K : ZFSet.{u}} (hκ : ZFSet.IsFunc K ZFSet
     · exact (h c hc).elim
     exact hb y hy c hc
 
-private theorem finite_level (n : ℕ) :
+theorem finite_level (n : ℕ) :
     {s | s ∈ rndBinSeqs.{u} ∧ dom s ⊆ zfNat n}.Finite :=
   (finite_subsets (finite_prod (finite_nat n) (finite_nat 2))).subset fun s hs p hp ↦ by
     obtain ⟨k, hk, v, hv, rfl⟩ := seq_pair hs.1 hp
@@ -537,7 +535,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- A rapidly growing function in the model. Each value exceeds the codes of all binary
 sequences whose length is the previous value. -/
-private theorem exists_tower : ∃ V ∈ omegaFunsIn M, ∃ v : ℕ → ℕ,
+theorem exists_tower : ∃ V ∈ omegaFunsIn M, ∃ v : ℕ → ℕ,
     (∀ n, apply V (zfNat n) = zfNat (v n)) ∧ (∀ n, millerWidth n ^ (n * n) ≤ v n) ∧
       StrictMono v ∧ (∀ n, n ≤ v n) ∧ ∀ n, n + v n ≤ v (n + 1) := by
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
@@ -602,10 +600,10 @@ end Codes
 section Chains
 
 /-- The length of a finite sequence. -/
-private noncomputable def len (s : ZFSet.{u}) : ℕ :=
+@[expose] noncomputable def len (s : ZFSet.{u}) : ℕ :=
   open Classical in if h : ∃ n : ℕ, dom s = zfNat n then h.choose else 0
 
-private theorem dom_len {A s : ZFSet.{u}} (hs : s ∈ finSeqs A) : dom s = zfNat (len s) := by
+theorem dom_len {A s : ZFSet.{u}} (hs : s ∈ finSeqs A) : dom s = zfNat (len s) := by
   obtain ⟨_, hn, hf⟩ := mem_finSeqs.mp hs
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
   have h : ∃ n : ℕ, dom s = zfNat n := ⟨n, dom_eq_of_isFunc hf⟩
@@ -614,21 +612,21 @@ private theorem dom_len {A s : ZFSet.{u}} (hs : s ∈ finSeqs A) : dom s = zfNat
   exact h.choose_spec
 
 /-- All indices and all lengths of members of the sequence `z` are at most `m`. -/
-private def Low (w B m z : ZFSet.{u}) : Prop :=
+@[expose] def Low (w B m z : ZFSet.{u}) : Prop :=
   ∀ i ∈ w, ∀ s ∈ B, ZFSet.pair i s ∈ z → i ⊆ m ∧ ∀ k ∈ dom s, k ∈ m
 
 /-- The members of the sequence `z` are successive proper end extensions. -/
-private def Chain (w B z : ZFSet.{u}) : Prop :=
+@[expose] def Chain (w B z : ZFSet.{u}) : Prop :=
   ∀ i ∈ w, ∀ i' ∈ w, i' = insert i i → ∀ s ∈ B, ∀ s' ∈ B, ZFSet.pair i s ∈ z →
     ZFSet.pair i' s' ∈ z → s ⊆ s' ∧ ∃ k ∈ w, dom s = k ∧ k ∈ dom s'
 
 /-- The sequence `z` is long: `V (c + 1)` is one of its indices, for some `c` above `n`. -/
-private def Rich (w B V n z : ZFSet.{u}) : Prop :=
+@[expose] def Rich (w B V n z : ZFSet.{u}) : Prop :=
   ∃ c ∈ w, n ⊆ c ∧ ∃ c' ∈ w, c' = insert c c ∧ ∃ t ∈ w, ZFSet.pair c' t ∈ V ∧
     ∃ s ∈ B, ZFSet.pair t s ∈ z
 
 /-- Above `n`, the set `x` contains the difference of two successive members of `z`. -/
-private def Hit (w B n x z : ZFSet.{u}) : Prop :=
+@[expose] def Hit (w B n x z : ZFSet.{u}) : Prop :=
   ∃ i ∈ w, ∃ i' ∈ w, i' = insert i i ∧ ∃ s ∈ B, ∃ s' ∈ B, ZFSet.pair i s ∈ z ∧
     ZFSet.pair i' s' ∈ z ∧ (∀ k ∈ n, k ∈ dom s) ∧ ∀ p ∈ s', p ∈ s ∨ p ∈ x
 
@@ -716,7 +714,7 @@ private def Avoid (F j t s s' : ZFSet.{u}) : Prop :=
 
 /-- A chain in the model such that every real containing infinitely many of the differences
 of successive members avoids all the given trees. -/
-private theorem exists_chain {F : ZFSet.{u}} (hF : F ∈ M) (hc : IsCountableIn M F)
+theorem exists_chain {F : ZFSet.{u}} (hF : F ∈ M) (hc : IsCountableIn M F)
     (hn : ∀ T ∈ F, IsNowhereDenseTree T) :
     ∃ S ∈ M, ZFSet.IsFunc ZFSet.omega rndBinSeqs S ∧
       (∀ i : ℕ, apply S (zfNat i) ⊆ apply S (zfNat (i + 1)) ∧
@@ -856,7 +854,7 @@ section Guess
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-private theorem nat_apply {f : ZFSet.{u}} (hf : f ∈ omegaFunsIn M) (n : ℕ) :
+theorem nat_apply {f : ZFSet.{u}} (hf : f ∈ omegaFunsIn M) (n : ℕ) :
     ∃ m : ℕ, apply f (zfNat n) = zfNat m ∧ ZFSet.pair (zfNat n) (zfNat m) ∈ f := by
   have hF := (mem_omegaFunsIn.mp hf).2
   obtain ⟨m, hm⟩ := mem_omega_iff.mp (apply_mem_codomain hF (zfNat_mem_omega n))
@@ -864,7 +862,7 @@ private theorem nat_apply {f : ZFSet.{u}} (hf : f ∈ omegaFunsIn M) (n : ℕ) :
     ((dom_eq_of_isFunc hF).symm ▸ zfNat_mem_omega n)⟩
 
 /-- The function giving the next member of an infinite set of natural numbers. -/
-private theorem exists_next {b : ZFSet.{u}} (hb : b ∈ M) (hinf : IsInfiniteSubOmega b) :
+theorem exists_next {b : ZFSet.{u}} (hb : b ∈ M) (hinf : IsInfiniteSubOmega b) :
     ∃ e ∈ omegaFunsIn M, ∀ n m : ℕ, apply e (zfNat n) = zfNat m →
       zfNat m ∈ b ∧ n < m ∧ ∀ k : ℕ, zfNat k ∈ b → n < k → m ≤ k := by
   classical
@@ -894,7 +892,7 @@ private theorem exists_next {b : ZFSet.{u}} (hb : b ∈ M) (hinf : IsInfiniteSub
     h₃ _ hk (zfNat_mem_iff.mpr hnk) (zfNat_mem_iff.mpr hkm)⟩
 
 /-- A function in the model bounds the codes of the low sequences. -/
-private theorem exists_bound {e κ : ZFSet.{u}} (he : e ∈ omegaFunsIn M) (hκ : κ ∈ M)
+theorem exists_bound {e κ : ZFSet.{u}} (he : e ∈ omegaFunsIn M) (hκ : κ ∈ M)
     (hκF : ZFSet.IsFunc (finSeqs rndBinSeqs) ZFSet.omega κ) :
     ∃ f ∈ omegaFunsIn M, ∀ n ∈ ZFSet.omega, ∀ z ∈ finSeqs rndBinSeqs,
       Low ZFSet.omega rndBinSeqs (apply e n) z → apply κ z ∈ apply f n := by
@@ -931,7 +929,7 @@ private theorem exists_bound {e κ : ZFSet.{u}} (he : e ∈ omegaFunsIn M) (hκ 
 
 /-- For each `n` the model has a binary sequence of length `e n` which hits every rich low chain
 whose code is in the small set `A n`. -/
-private theorem exists_guess {e κ V A : ZFSet.{u}} {v : ℕ → ℕ} (he : e ∈ omegaFunsIn M)
+theorem exists_guess {e κ V A : ZFSet.{u}} {v : ℕ → ℕ} (he : e ∈ omegaFunsIn M)
     (hκ : κ ∈ M) (hκI : IsInjection (finSeqs rndBinSeqs) ZFSet.omega κ)
     (hV : V ∈ omegaFunsIn M) (hv : ∀ n, apply V (zfNat n) = zfNat (v n)) (hmono : StrictMono v)
     (hadd : ∀ n, n + v n ≤ v (n + 1)) (hA : A ∈ M)
@@ -1039,7 +1037,7 @@ private theorem exists_guess {e κ V A : ZFSet.{u}} {v : ℕ → ℕ} (he : e �
         (hem ▸ hl) hc hr
 
 /-- Glue the guesses on the disjoint intervals between successive members of `b`. -/
-private theorem exists_real {b e x : ZFSet.{u}} (hb : b ∈ M) (hbw : b ⊆ ZFSet.omega)
+theorem exists_real {b e x : ZFSet.{u}} (hb : b ∈ M) (hbw : b ⊆ ZFSet.omega)
     (he : e ∈ omegaFunsIn M) (hnext : ∀ n m : ℕ, apply e (zfNat n) = zfNat m →
       zfNat m ∈ b ∧ n < m ∧ ∀ k : ℕ, zfNat k ∈ b → n < k → m ≤ k)
     (hx : x ∈ M) (hxF : ZFSet.IsFunc ZFSet.omega rndBinSeqs x)
@@ -1106,7 +1104,7 @@ private theorem exists_real {b e x : ZFSet.{u}} (hb : b ∈ M) (hbw : b ⊆ ZFSe
   exact pair_apply_mem (isFunction_of_isFunc hrF) ((dom_eq_of_isFunc hrF).symm ▸ hjw)
 
 /-- The initial part of a chain consisting of its low members, coded by a natural number. -/
-private theorem exists_codes {e κ S : ZFSet.{u}} (he : e ∈ omegaFunsIn M) (hκ : κ ∈ M)
+theorem exists_codes {e κ S : ZFSet.{u}} (he : e ∈ omegaFunsIn M) (hκ : κ ∈ M)
     (hκF : ZFSet.IsFunc (finSeqs rndBinSeqs) ZFSet.omega κ) (hS : S ∈ M)
     (hSF : ZFSet.IsFunc ZFSet.omega rndBinSeqs S)
     (hlen : StrictMono fun i : ℕ ↦ len (apply S (zfNat i))) :
@@ -1188,7 +1186,7 @@ private theorem exists_codes {e κ S : ZFSet.{u}} (he : e ∈ omegaFunsIn M) (h�
   exact zfNat_subset_iff.mpr hi hk
 
 /-- The length of the member of a chain with index `V (c + 1)`, as a function of `c`. -/
-private theorem exists_lengths {V S : ZFSet.{u}} {v : ℕ → ℕ} (hV : V ∈ omegaFunsIn M)
+theorem exists_lengths {V S : ZFSet.{u}} {v : ℕ → ℕ} (hV : V ∈ omegaFunsIn M)
     (hv : ∀ n, apply V (zfNat n) = zfNat (v n)) (hS : S ∈ M)
     (hSF : ZFSet.IsFunc ZFSet.omega rndBinSeqs S) :
     ∃ f ∈ omegaFunsIn M, ∀ c : ℕ,

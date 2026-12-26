@@ -22,13 +22,11 @@ import TopologyByExample.Forcing.ProperPreservation.Decided
 import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.RandomExtension.Bounding
 import TopologyByExample.Forcing.RandomExtension.Splitting
-import all TopologyByExample.Forcing.ColumnModels.RandomValues
-import all TopologyByExample.Forcing.PartitionTight.Strings
-import all TopologyByExample.Forcing.RandomExtension.PartitionGeneric
-import all TopologyByExample.Forcing.RandomExtension.PartitionReading
-import all TopologyByExample.Forcing.RandomSouslin.Random
-import all TopologyByExample.Forcing.Universe.Borel
-import all TopologyByExample.Forcing.OmegaOneRandom.SmallFamily
+import TopologyByExample.Forcing.RandomExtension.PartitionGeneric
+import TopologyByExample.Forcing.RandomExtension.PartitionReading
+import TopologyByExample.Forcing.RandomSouslin.Random
+import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.OmegaOneRandom.SmallFamily
 import TopologyByExample.Forcing.Internal.Naturals
 
 /-!

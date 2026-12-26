@@ -18,8 +18,8 @@ import TopologyByExample.Forcing.MillerModels.Models
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import all TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
+import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # Large tower families with `non(ℳ) = cov(ℳ) = 𝔟 = ℵ₁ < 𝔡`

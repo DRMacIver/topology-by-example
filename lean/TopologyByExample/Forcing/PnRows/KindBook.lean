@@ -36,7 +36,7 @@ open TopologyByExample.Forcing.CompactLSpaces
 variable {M : CTM.{u}}
 
 /-- Each condition has an extension which decides whether a named relation is a Souslin order. -/
-private theorem exists_decides_souslin (B : Book M) {α : ZFSet.{u}}
+theorem exists_decides_souslin (B : Book M) {α : ZFSet.{u}}
     (hα : α ∈ aleph2In M.carrier) {F₀ p : ZFSet.{u}} (hF₀ : F₀ ∈ fsNicePreorders M.carrier)
     (hp : p ∈ (B.poset (B.index_lt hα)).P) :
     ∃ p', (B.poset (B.index_lt hα)).Le p' p ∧
@@ -175,7 +175,7 @@ theorem exists_constant_name {m : ZFSet.{u}} (hm : m ∈ M.carrier)
     (cntSubsetsIn M.carrier (fsDomain M.carrier (aleph2In M.carrier)))
   have hFm {z v : ZFSet.{u}} : ZFSet.pair z v ∈ F ↔ z ∈ ZFSet.prod (aleph1In M.carrier)
       (aleph1In M.carrier) ∧ v ∈ cntSubsetsIn M.carrier (fsDomain M.carrier (aleph2In M.carrier)) ∧
-        (z ∈ m ∧ v = {∅} ∨ z ∉ m ∧ v = ∅) := Filling.pair_mem_pairSep
+        (z ∈ m ∧ v = {∅} ∨ z ∉ m ∧ v = ∅) := pair_mem_pairSep
   have hF : F ∈ fsNicePreorders M.carrier := by
     refine (mem_funsIn hO hC).mpr ⟨pairSep_mem ((((PureDelta0.mem 0 2).and
       (PureDelta0.eq 1 3)).or ((PureDelta0.mem 0 2).not.and (PureDelta0.isEmpty 1))).toDefinable2

@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.PointKept.System
 public import TopologyByExample.Forcing.TrivialMiller.Fubini
 import TopologyByExample.Forcing.RandomGuess.RealChoice
-import all TopologyByExample.Forcing.TrivialMiller.Fubini
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import Mathlib.Data.Set.Finite.List

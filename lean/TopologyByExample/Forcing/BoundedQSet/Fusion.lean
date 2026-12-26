@@ -230,7 +230,7 @@ private theorem exists_bound (hm : Model V θ N)
 
 /-- Above every index there is a row of the tower with gaps longer than the bounds given by a
 definable relation. -/
-private theorem exists_row {P : ZFSet.{u} → ZFSet.{u} → Prop} (hP : Definable2 V P)
+theorem exists_row {P : ZFSet.{u} → ZFSet.{u} → Prop} (hP : Definable2 V P)
     (h : ∀ x : ℕ, ∃ M : ℕ, P (zfNat x) (zfNat M)) (hδ : δ ∈ aleph1In V) :
     ∃ j ∈ aleph1In V, (δ = j ∨ δ ∈ j) ∧
       (∀ᶠ k : ℕ in Filter.atTop, ZFSet.pair j (zfNat k) ∈ B → ZFSet.pair δ (zfNat k) ∈ B) ∧
@@ -264,7 +264,7 @@ private theorem exists_row {P : ZFSet.{u} → ZFSet.{u} → Prop} (hP : Definabl
       ((dom_eq_of_isFunc hgf).symm ▸ hxω)))
 
 /-- The rows of the tower are infinite. -/
-private theorem exists_point {j : ZFSet.{u}} (hj : j ∈ aleph1In V) (n : ℕ) :
+theorem exists_point {j : ZFSet.{u}} (hj : j ∈ aleph1In V) (n : ℕ) :
     ∃ k, n ≤ k ∧ ZFSet.pair j (zfNat k) ∈ B := by
   obtain ⟨a, ha⟩ := Filter.eventually_atTop.mp (ev_iff.mp (S.tower.2.1 j hj))
   obtain ⟨k, hk, hak, hkA⟩ := S.tower.2.2.2.1 j hj _ (zfNat_mem_omega (max a n))
@@ -525,7 +525,7 @@ private theorem limit_mem {j t q : ZFSet.{u}} (hj : j ∈ aleph1In V) (hδ : δ 
     filter_upwards [hrow, ev_iff.mp (S.tower.2.1 l hl), Filter.eventually_ge_atTop (b 0)]
       with k h₁ h₂ hk hkA
     have hf := hqfree k hk (h₁ (h₂ hkA))
-    exact ⟨fun _ ↦ hf _ empty_mem_two, fun _ ↦ hf _ one_mem_two⟩
+    exact ⟨fun _ ↦ hf _ empty_mem_zfNat_two, fun _ ↦ hf _ zfNat_one_mem_two⟩
 
 /-- **Fusion.** Countably many requirements which can be met inside the submodel can be met by a
 single condition `q`: for each `n` there are a set `F` of at most `n` numbers and a condition `r`

@@ -49,7 +49,7 @@ theorem terminal (ho : o ⊆ i) (h : i ⊆ j) (hj : j ⊆ δ) (ha : a.Realizes A
   have ht : t ∈ apply Y j := hy ▸ a.mem y
   obtain ⟨p, hp, hpt⟩ := (L.eventually_constant ho h hj ha x ht).mp he
   exact L.add h hj ha x hp (L.shrink I J ho h hj ht)
-    (.inl ⟨ht, (Filling.pair_mem_pairSep.mp hpt).2.2⟩)
+    (.inl ⟨ht, (pair_mem_pairSep.mp hpt).2.2⟩)
 
 /-- Every one-step label occurs in the generated graph. -/
 theorem direct {J : C.Iter f (insert i i)} {a : Variable Y J}
@@ -78,6 +78,6 @@ theorem compose {N : C.Iter f k} {b : Variable Y N} (ho : o ⊆ i)
   refine L.add (fun _ e ↦ J.ord.isTransitive _ hk (h e)) hj ha x hq (h₁.parts hpt).2
     (.inr (.inr ?_))
   exact ⟨k, hk, h, H, hb.code.mem, (L.valid_iff N hb.code.mem).mpr ⟨_, hb⟩,
-    _, h₁.mem, rfl, h₁.down hqp hpt, _, h₂.mem, rfl, (Filling.pair_mem_pairSep.mp hq').2.2⟩
+    _, h₁.mem, rfl, h₁.down hqp hpt, _, h₂.mem, rfl, (pair_mem_pairSep.mp hq').2.2⟩
 
 end TopologyByExample.Forcing.CaptureIteration.Plan.LabelPlan

@@ -96,10 +96,10 @@ theorem unpredictabilityPrinciple_souslinFree {A : CSIterSpec M (aleph2In M.carr
 /-! ### Cohen forcing -/
 
 /-- The possible first entries of a finite binary sequence. -/
-private noncomputable def bit (b : ZFSet.{u}) : ZFSet.{u} := ZFSet.pair ∅ b
+@[expose] noncomputable def bit (b : ZFSet.{u}) : ZFSet.{u} := ZFSet.pair ∅ b
 
 /-- Change the first value of a finite binary sequence. -/
-private noncomputable def flip (s : ZFSet.{u}) : ZFSet.{u} :=
+@[expose] noncomputable def flip (s : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun z ↦ (z = bit ∅ ∧ bit (zfNat 1) ∈ s) ∨ (z = bit (zfNat 1) ∧ bit ∅ ∈ s) ∨
     (z ≠ bit ∅ ∧ z ≠ bit (zfNat 1) ∧ z ∈ s)) (insert (bit ∅) (insert (bit (zfNat 1)) s))
 
@@ -157,10 +157,10 @@ private theorem flip_mem {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs.{u}) : flip s �
       exacts [(hne _ _ h).elim, (hne _ _ h).elim, hu _ h]
 
 /-- The graph of the map which changes the first value. -/
-private noncomputable def flipGraph : ZFSet.{u} :=
+@[expose] noncomputable def flipGraph : ZFSet.{u} :=
   ZFSet.pairSep (fun s t ↦ t = flip s) rndBinSeqs rndBinSeqs
 
-private theorem flipGraph_mem : flipGraph.{u} ∈ M.carrier := by
+theorem flipGraph_mem : flipGraph.{u} ∈ M.carrier := by
   have := M.model
   have h0 : (∅ : ZFSet.{u}) ∈ M.carrier := empty_mem _
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
@@ -206,7 +206,7 @@ private theorem mem_flipGraph {s t : ZFSet.{u}} (hs : s ∈ rndBinSeqs.{u})
   · exact fun h ↦ ⟨s, hs, t, ht, rfl, h⟩
 
 /-- Changing the first value is an involution of Cohen forcing. -/
-private theorem hasInvolution_cohen {N : CTM.{u}} (hN : M.carrier ⊆ N.carrier) :
+theorem hasInvolution_cohen {N : CTM.{u}} (hN : M.carrier ⊆ N.carrier) :
     HasInvolution (fun _ p q c ↦ ZFSet.pair p q ∈ c) flipGraph {bit ∅} N
       ((cohenBounded M).poset hN) := by
   have h0 : ({bit ∅} : ZFSet.{u}) ∈ rndBinSeqs.{u} := by

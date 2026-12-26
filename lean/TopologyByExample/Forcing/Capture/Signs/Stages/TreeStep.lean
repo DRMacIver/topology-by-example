@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.Capture.Signs.Stages.StationLimit
 public import TopologyByExample.Forcing.Capture.Signs.Stages.NameSteps
 public import TopologyByExample.Forcing.Capture.Signs.Stages.TreeLabels
 import TopologyByExample.Forcing.Examples.CohenGaps
+import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # A tree step of the iteration
@@ -267,7 +268,7 @@ theorem exists_node_tables {θ N A F : ZFSet.{u}} (h : Base V.carrier X S)
     have shape (w α f e : ℕ) : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
         ρ w = ZFSet.pair (ρ α) (ZFSet.pair (ρ f) (ρ e)) :=
       ((Shape.node (.var α) (.node (.var f) (.var e))).eq.reindex fun | 0 => w | i + 1 => i)
-    elem_witness [rnd_pureDelta0_pairPairMem, pure_right, shape]
+    elem_witness [rnd_pureDelta0_pairPairMem, pair_pair_mem, shape]
     obtain ⟨α, hα, f, hf, e, he, h⟩ := hex
     have := hk'.toHThetaSize
     exact ⟨_, this.pair (hk'.down (hk'.member hΩ) hα) (this.pair (hk'.down (hk'.member hB) hf)

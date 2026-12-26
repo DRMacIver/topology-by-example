@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionTight.Strings
 public import TopologyByExample.Forcing.RandomGuess.Ground
 public import TopologyByExample.Forcing.RandomGuess.Nonmeagre
-import all TopologyByExample.Forcing.PartitionTight.Strings
 import Mathlib.Data.Set.Finite.List
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Internal.Naturals
@@ -269,7 +269,7 @@ theorem guesses (h : IsGround V ι r U) (hVW : V ⊆ W) (hs : Supplied W (system
 /-! ### The invariants -/
 
 /-- The set of finite binary sequences given by a set of strings. -/
-private theorem exists_treeSet {T : Set Str} (hT : Ar (reals V) fun s ↦ s ∈ T) :
+theorem exists_treeSet {T : Set Str} (hT : Ar (reals V) fun s ↦ s ∈ T) :
     ∃ e ∈ V, e ⊆ rndBinSeqs ∧ ∀ s : Str, toSet s ∈ e ↔ s ∈ T := by
   obtain ⟨K, hK, hKs⟩ := exists_coding (W := V)
   have hS : natSet.{u} {n | ∃ s : Str, encode s = n ∧ s ∈ T} ∈ V := image_mem hT
@@ -315,7 +315,7 @@ theorem meagreCoveringEqAleph1In (h : IsGround V ι r U) (hVW : V ⊆ W)
       exact hzT _
 
 /-- A point whose set of ones belongs to the model is given by a member of the Cantor space. -/
-private theorem exists_point {x : ℕ → Bool} (hx : Ar (reals V) fun i ↦ x i = true) :
+theorem exists_point {x : ℕ → Bool} (hx : Ar (reals V) fun i ↦ x i = true) :
     ∃ X ∈ cantorRealsIn V, ∀ s : Str, toSet s ⊆ X ↔ s = seg x s.length := by
   have hω := omega_mem (M := V)
   have h2 : zfNat.{u} 2 ∈ V := trans hω (zfNat_mem_omega 2)

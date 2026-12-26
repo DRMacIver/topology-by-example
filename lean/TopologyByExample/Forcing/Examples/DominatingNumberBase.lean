@@ -39,7 +39,7 @@ def DominatingNumberEqAleph1In (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
   ∃ 𝒟 ∈ M, HasInjectionIn M 𝒟 (aleph1In M) ∧ IsDominatingIn M 𝒟
 
 /-- Helper: `omegaFunsIn M` injects into `𝒫^M(ω)` inside any `[TransitiveModel M]`. -/
-private theorem rnd_hasInjectionIn_omegaFunsIn_powerset :
+theorem rnd_hasInjectionIn_omegaFunsIn_powerset :
     HasInjectionIn M (omegaFunsIn M) (TransitiveModel.powersetIn M ZFSet.omega) := by
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have hWW := TransitiveModel.prod_mem hW hW
@@ -62,7 +62,7 @@ theorem chIn_implies_dominatingNumberEqAleph1In (hCH : CHIn M) :
 
 /-- Helper: for any `g ∈ omegaFunsIn M`, its pointwise successor `n ↦ g(n) + 1` lies in
 `omegaFunsIn M`. -/
-private theorem rnd_exists_succ_fun {g : ZFSet.{u}} (hg : g ∈ omegaFunsIn M) :
+theorem rnd_exists_succ_fun {g : ZFSet.{u}} (hg : g ∈ omegaFunsIn M) :
     ∃ g' ∈ omegaFunsIn M, ∀ n ∈ ZFSet.omega.{u},
       apply g' n = insert (apply g n) (apply g n) := by
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
@@ -135,7 +135,7 @@ private def rndIterPrefix (f k s : ZFSet.{u}) : Prop :=
       a ∈ c ∧ b ∈ c ∧ ∀ d ∈ c, d ⊆ a ∨ d ⊆ b
 
 /-- Helper: meta-level iterate `iterNat f n : ℕ` corresponding to `rndIterPrefix`. -/
-private def rndIterNat (f : ZFSet.{u}) : ℕ → ℕ
+def rndIterNat (f : ZFSet.{u}) : ℕ → ℕ
   | 0 => 0
   | n + 1 =>
     open Classical in
@@ -143,7 +143,7 @@ private def rndIterNat (f : ZFSet.{u}) : ℕ → ℕ
     let b := if h : ∃ m : ℕ, apply f (zfNat.{u} a) = zfNat.{u} m then Classical.choose h else 0
     max a b + 1
 
-private theorem rndIterNat_step {f : ZFSet.{u}} (hfF : ZFSet.IsFunc ZFSet.omega ZFSet.omega f)
+theorem rndIterNat_step {f : ZFSet.{u}} (hfF : ZFSet.IsFunc ZFSet.omega ZFSet.omega f)
     (n : ℕ) :
     ∃ b : ℕ, apply f (zfNat.{u} (rndIterNat f n)) = zfNat.{u} b ∧
       rndIterNat f (n + 1) = max (rndIterNat f n) b + 1 := by
@@ -159,7 +159,7 @@ private theorem rndIterNat_step {f : ZFSet.{u}} (hfF : ZFSet.IsFunc ZFSet.omega 
        then Classical.choose h else 0) + 1 = max (rndIterNat f n) b + 1
   simp only [hex, ↓reduceDIte, hch]
 
-private theorem rndIterNat_strictMono {f : ZFSet.{u}}
+theorem rndIterNat_strictMono {f : ZFSet.{u}}
     (hfF : ZFSet.IsFunc ZFSet.omega ZFSet.omega f) :
     ∀ {m n : ℕ}, m < n → rndIterNat f m < rndIterNat f n := by
   intro m n hmn
@@ -172,7 +172,7 @@ private theorem rndIterNat_strictMono {f : ZFSet.{u}}
     · exact lt_trans (ih h) hlt
     · exact hlt
 
-private theorem rndIterNat_ge_self {f : ZFSet.{u}}
+theorem rndIterNat_ge_self {f : ZFSet.{u}}
     (hfF : ZFSet.IsFunc ZFSet.omega ZFSet.omega f) (n : ℕ) :
     n ≤ rndIterNat f n := by
   induction n with
@@ -296,7 +296,7 @@ private theorem rndIterPrefix_exists_unique {f : ZFSet.{u}}
 
 /-- Helper: given a family `𝒟 ⊆ omegaFunsIn M` of size `≤ ℵ₁^M`, build the corresponding family
 `𝒮 ∈ M` of interval-parity subsets of `ω` of size `≤ ℵ₁^M`. -/
-private theorem rnd_build_split_family {𝒟 : ZFSet.{u}} (h𝒟M : 𝒟 ∈ M)
+theorem rnd_build_split_family {𝒟 : ZFSet.{u}} (h𝒟M : 𝒟 ∈ M)
     (h𝒟Inj : HasInjectionIn M 𝒟 (aleph1In M)) (h𝒟Sub : 𝒟 ⊆ omegaFunsIn M) :
     ∃ 𝒮 ∈ M, HasInjectionIn M 𝒮 (aleph1In M) ∧
       (∀ S ∈ 𝒮, IsInfiniteSubOmega S) ∧

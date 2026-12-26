@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Mixed.Alignment.Law
 public import TopologyByExample.Forcing.Capture.Mixed.Transition.Step
 public import TopologyByExample.Forcing.Capture.Mixed.Twins.Alignment
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # The name for the marking order is fixed

@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 
 /-!
 # The tree splitting principle in a transitive model
@@ -108,11 +108,11 @@ private theorem cut_def (s b t : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ Cut (ρ s) (ρ b) (ρ t)) :=
   (subset t b).and (ball b ((mem 0 (t + 1)).iff (mem 0 (s + 1))))
 
-private theorem rowCut_def (Z i a s : ℕ) :
+theorem rowCut_def (Z i a s : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ RowCut (ρ Z) (ρ i) (ρ a) (ρ s)) :=
   (subset s a).and (ball a ((mem 0 (s + 1)).iff (pair_mem (i + 1) 0 (Z + 1))))
 
-private theorem sameAt_def (Z W i j ξ : ℕ) :
+theorem sameAt_def (Z W i j ξ : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ SameAt (ρ Z) (ρ W) (ρ i) (ρ j) (ρ ξ)) :=
   (pair_mem i ξ Z).iff (pair_mem j ξ W)
 
@@ -121,14 +121,14 @@ private theorem leaves_def (C s d b : ℕ) : PureFormula (fun T : Set ZFSet.{u} 
   (eq b d).toPureFormula.or ((mem d b).toPureFormula.and (.ex ((cut_def (s + 1) (b + 1) 0).and
     ((delta0_tr (C + 1) (b + 1) 0 (d + 1)).iff (mem (b + 1) (s + 1))).not).toPureFormula))
 
-private theorem isLevel_def (I C a s d n : ℕ) : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
+theorem isLevel_def (I C a s d n : ℕ) : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
     IsLevel T (ρ I) (ρ C) (ρ a) (ρ s) (ρ d) (ρ n)) :=
   .bex a ((delta0_tr (I + 1) (a + 1) 0 (n + 1)).toPureFormula.and
     ((leaves_def (C + 1) (s + 1) (d + 1) 0).and (.ball (n + 1) (.ball (a + 2)
       ((delta0_tr (I + 3) (a + 3) 0 1).toPureFormula.imp
         (leaves_def (C + 3) (s + 3) (d + 3) 0).not)))))
 
-private theorem isSystem_def (w o I R C : ℕ) : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
+theorem isSystem_def (w o I R C : ℕ) : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
     IsSystem T (ρ w) (ρ o) (ρ I) (ρ R) (ρ C)) := by
   have h₁ := ball.{u} o (ball 0 (bex (w + 2) ((delta0_tr (I + 3) 2 1 0).and
     (ball (w + 3) ((delta0_tr (I + 4) 3 2 0).imp (eq 0 1))))))
@@ -140,7 +140,7 @@ private theorem isSystem_def (w o I R C : ℕ) : PureFormula (fun T : Set ZFSet.
   exact (h₁.toPureFormula.and (h₂.toPureFormula.and h₃)).of_iff fun _ _ _ _ ↦
     ⟨fun ⟨h₁, h₂, h₃⟩ ↦ ⟨h₁, h₂, h₃⟩, fun h ↦ ⟨h.index, h.injective, h.side⟩⟩
 
-private theorem keepsAt_def (C Z W i j a : ℕ) : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
+theorem keepsAt_def (C Z W i j a : ℕ) : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
     KeepsAt T (ρ C) (ρ Z) (ρ W) (ρ i) (ρ j) (ρ a)) :=
   ((ball a (sameAt_def (Z + 1) (W + 1) (i + 1) (j + 1) 0)).and
     (sameAt_def Z W i j a)).toPureFormula.or
@@ -152,7 +152,7 @@ private theorem keepsAt_def (C Z W i j a : ℕ) : PureFormula (fun T : Set ZFSet
 private theorem hasFiniteRows_def (w o F : ℕ) : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
     HasFiniteRows T (ρ w) (ρ o) (ρ F)) :=
   .ball o (.ex ((ball (o + 2) ((mem 0 1).iff (pair_mem 2 0 (F + 3)))).toPureFormula.and
-    (.bex (w + 2) (hasInjection_def 1 0))))
+    (.bex (w + 2) (PureFormula.hasInjectionIn 1 0))))
 
 private theorem inHood_def (o C F Z W i j : ℕ) : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
     InHood T (ρ o) (ρ C) (ρ F) (ρ Z) (ρ W) (ρ i) (ρ j)) :=

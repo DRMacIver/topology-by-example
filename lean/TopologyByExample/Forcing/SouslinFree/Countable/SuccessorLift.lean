@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorTransfer
 public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorTable
 public import TopologyByExample.Forcing.SouslinFree.Countable.GuardStage
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Lifting the hitting and master properties through a successor stage

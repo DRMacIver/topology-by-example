@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.DiamondModels.Swap
 public import TopologyByExample.Forcing.JointProfiles.Iterations
 public import TopologyByExample.Forcing.DiamondModels.Iteration
 import TopologyByExample.Forcing.ConvergenceModels.IterationModels
@@ -13,7 +14,6 @@ import TopologyByExample.Forcing.Miller.Stem
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.DiamondModels.Category
-import TopologyByExample.Forcing.DiamondModels.Swap
 
 /-!
 # The splitting diamond in the Miller model
@@ -29,7 +29,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -108,13 +108,13 @@ section Reflect
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {c p : ZFSet.{u}}
 
 /-- At the level `n` the numbers `i` and `j` are exchanged if their sum is `c(n)`. -/
-private noncomputable def reflection (c p : ZFSet.{u}) : ZFSet.{u} :=
+noncomputable def reflection (c p : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun z ↦ ∃ n ∈ ZFSet.omega, ∃ i ∈ ZFSet.omega, ∃ j ∈ ZFSet.omega,
     z = ZFSet.pair n (ZFSet.pair i j) ∧ ∃ k ∈ ZFSet.omega, ZFSet.pair n k ∈ c ∧
       (ZFSet.pair (ZFSet.pair i j) k ∈ p ∨ k ∈ i ∧ j = i))
     (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega ZFSet.omega))
 
-private theorem reflection_mem (hc : c ∈ V) (hp : p ∈ V) : reflection c p ∈ V := by
+theorem reflection_mem (hc : c ∈ V) (hp : p ∈ V) : reflection c p ∈ V := by
   have hw : ZFSet.omega.{u} ∈ V := omega_mem
   exact sep_mem_of_definable (by zfdef) (prod_mem hw (prod_mem hw hw))
 
@@ -123,7 +123,7 @@ variable (hp : ∀ a b k : ℕ, ZFSet.pair (ZFSet.pair (zfNat a) (zfNat b)) (zfN
 
 include hp hc
 
-private theorem tr_reflection {n : ZFSet.{u}} {k : ℕ} (hk : ZFSet.pair n (zfNat k) ∈ c) (i j : ℕ) :
+theorem tr_reflection {n : ZFSet.{u}} {k : ℕ} (hk : ZFSet.pair n (zfNat k) ∈ c) (i j : ℕ) :
     Tr (reflection c p) n (zfNat i) (zfNat j) ↔ i + j = k ∨ k < i ∧ j = i := by
   have hn := (ZFSet.pair_mem_prod.mp (hc.1 hk)).1
   rw [Tr, reflection, ZFSet.mem_sep, and_iff_right (ZFSet.pair_mem_prod.mpr ⟨hn,
@@ -139,7 +139,7 @@ private theorem tr_reflection {n : ZFSet.{u}} {k : ℕ} (hk : ZFSet.pair n (zfNa
     exact ⟨n, hn, _, zfNat_mem_omega i, _, zfNat_mem_omega j, rfl, _, zfNat_mem_omega k, hk,
       h.imp (fun h ↦ (hp i j k).mpr h.symm) fun h ↦ ⟨zfNat_mem_iff.mpr h.1, congrArg _ h.2⟩⟩
 
-private theorem reflection_levelwise : IsLevelwise ZFSet.omega (reflection c p) := by
+theorem reflection_levelwise : IsLevelwise ZFSet.omega (reflection c p) := by
   have hsub {n i j : ZFSet.{u}} (h : Tr (reflection c p) n i j) :
       n ∈ ZFSet.omega ∧ i ∈ ZFSet.omega ∧ j ∈ ZFSet.omega := by
     obtain ⟨h1, h2⟩ := ZFSet.pair_mem_prod.mp (ZFSet.mem_sep.mp h).1
@@ -170,7 +170,7 @@ private theorem reflection_levelwise : IsLevelwise ZFSet.omega (reflection c p) 
     have h1 := (tr_reflection hp hc hk _ _).mp h
     exact (tr_reflection hp hc hk _ _).mpr (by omega)
 
-private theorem reflection_fix {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) :
+theorem reflection_fix {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) :
     ∃ k ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega, k ∈ i → Tr (reflection c p) n i i := by
   obtain ⟨k, hk, -⟩ := hc.2 n hn
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp (ZFSet.pair_mem_prod.mp (hc.1 hk)).2
@@ -181,7 +181,7 @@ private theorem reflection_fix {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) :
 end Reflect
 
 /-- A finite sequence has an extension with a given value at a given later number. -/
-private theorem exists_extension {s n k : ZFSet.{u}} (hs : s ∈ finSeqs ZFSet.omega)
+theorem exists_extension {s n k : ZFSet.{u}} (hs : s ∈ finSeqs ZFSet.omega)
     (hn : n ∈ ZFSet.omega) (hk : k ∈ ZFSet.omega) (hsn : n ∉ dom s) :
     ∃ t ∈ finSeqs ZFSet.omega, s ⊆ t ∧ ZFSet.pair n k ∈ t := by
   let t := ZFSet.pairSep (fun j v ↦ ZFSet.pair j v ∈ s ∨ j ∉ dom s ∧ v = k) (insert n n)
@@ -220,7 +220,7 @@ private theorem exists_extension {s n k : ZFSet.{u}} (hs : s ∈ finSeqs ZFSet.o
 
 variable {M : CTM.{u}} {G : Set ZFSet.{u}}
 
-private theorem eval_miller {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
+theorem eval_miller {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (stage (millerIterSpec M) hγ) K) :
     (csIterStageQ M (millerIterSpec M) hγ).eval hK = millerPoset (M.extend _ hK).carrier :=
   supplies_miller.stage γ hγ K hK

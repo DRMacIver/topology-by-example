@@ -20,16 +20,18 @@ import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
-import all TopologyByExample.Forcing.CreatureModel.Final
-import all TopologyByExample.Forcing.CreatureModel.Model
-import all TopologyByExample.Forcing.CreatureQSet.Params
-import all TopologyByExample.Forcing.CreatureTower.Final
-import all TopologyByExample.Forcing.CreatureTower.Model
-import all TopologyByExample.Forcing.FiniteNorm.AlternateModel
-import all TopologyByExample.Forcing.MeasuredModel.Final
-import all TopologyByExample.Forcing.MeasuredModel.Rows
-import all TopologyByExample.Forcing.RandomGuess.Final
-import all TopologyByExample.Forcing.RandomGuess.Model
+import TopologyByExample.Forcing.CreatureModel.Final
+import TopologyByExample.Forcing.CreatureModel.Model
+import TopologyByExample.Forcing.CreatureQSet.Params
+import TopologyByExample.Forcing.CreatureTower.Final
+import TopologyByExample.Forcing.CreatureTower.Model
+import TopologyByExample.Forcing.FiniteNorm.AlternateModel
+import TopologyByExample.Forcing.MeasuredModel.Final
+import TopologyByExample.Forcing.RandomGuess.Final
+import TopologyByExample.Forcing.RandomGuess.Model
+import TopologyByExample.Forcing.CreatureModel.MillerSouslin
+import TopologyByExample.Forcing.FSRandom.Bounding
+import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
 # Uncountable `Q`-sets with small covering number and their profiles
@@ -117,12 +119,12 @@ variable {F : SplittingPoset M} (hb : b ∈ M.carrier) (hk : k ∈ M.carrier)
   {R : CSIterSpec M (aleph2In M.carrier)}
 
 /-- The iterands of `R` are used at arbitrarily late stages. -/
-private theorem cofinally_withSplitting {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
+theorem cofinally_withSplitting {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
     (h : Supplies R Φ) (hB : IsBookkeeping M b) : Cofinally (F.withSplitting hb R) Φ :=
   UsesAtEmpty.cofinally (fun _ ↦ sameStage_withSplitting hb hB) hB h
 
 /-- There are no Souslin trees after adding Souslin trees at the stages with a tree. -/
-private theorem no_souslinTree_withTrees {G : Set ZFSet.{u}}
+theorem no_souslinTree_withTrees {G : Set ZFSet.{u}}
     (hT : F.IsLocalizing (withTrees hb hk R))
     (hkf : IsInjection (digits M.carrier) (aleph1In M.carrier) k) (hCH : CHIn M.carrier)
     (hB : IsBookkeeping M b)
@@ -140,7 +142,7 @@ private theorem preservesSouslin_withSplitting (hS : Supplies R PreservesSouslin
   F.withSplitting_stage hb (F.E.supplies_spec hb fun N hN _ _ hd hg ↦ F.souslin N hN hd hg) hS hγ hK
 
 /-- A Souslin tree of the ground model remains if the iterands of `R` preserve Souslin trees. -/
-private theorem existsSouslinTree_withSplitting {G : Set ZFSet.{u}} (hM : IsGround M.carrier false)
+theorem existsSouslinTree_withSplitting {G : Set ZFSet.{u}} (hM : IsGround M.carrier false)
     (hT : F.IsLocalizing R) (hS : Supplies R PreservesSouslin)
     (hG : IsGeneric (csIterPoset M (F.withSplitting hb R) (ZFSet.mem_insert _ _)) G) :
     ExistsBinarySouslinTreeIn (M.extend _ hG).carrier :=
@@ -255,7 +257,7 @@ end RandomGuess.CodingGround
 
 /-! ### The models -/
 
-private theorem supplies_miller_preservesSouslin : Supplies (millerIterSpec M) PreservesSouslin :=
+theorem supplies_miller_preservesSouslin : Supplies (millerIterSpec M) PreservesSouslin :=
   supplies_miller.mono fun N _ h ↦ h ▸ preservesSouslin_miller N
 
 variable (sh : Bool)

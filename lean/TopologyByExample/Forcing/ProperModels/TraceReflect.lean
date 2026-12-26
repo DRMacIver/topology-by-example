@@ -13,7 +13,6 @@ import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.Internal.InfiniteSets
 import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Properties of the traces of countable elementary submodels
@@ -45,14 +44,6 @@ private theorem mem_of_pair {a b : ZFSet.{u}} (h : ZFSet.pair a b ∈ V) : a ∈
   have h1 : ({a, b} : ZFSet.{u}) ∈ V := TransitiveModel.trans h (ZFSet.mem_pair.mpr (.inr rfl))
   exact ⟨TransitiveModel.trans h1 (ZFSet.mem_pair.mpr (.inl rfl)),
     TransitiveModel.trans h1 (ZFSet.mem_pair.mpr (.inr rfl))⟩
-
-private theorem pair_mem_pairSep {R : ZFSet.{u} → ZFSet.{u} → Prop} {A B a b : ZFSet.{u}} :
-    ZFSet.pair a b ∈ ZFSet.pairSep R A B ↔ a ∈ A ∧ b ∈ B ∧ R a b := by
-  rw [ZFSet.mem_pairSep]
-  refine ⟨?_, fun ⟨ha, hb, h⟩ ↦ ⟨a, ha, b, hb, rfl, h⟩⟩
-  rintro ⟨x, hx, y, hy, he, h⟩
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  exact ⟨hx, hy, h⟩
 
 /-- The countable subsets of `A` closed under a suitable relation are traces of submodels. -/
 private theorem exists_closure (hA : A ∈ V) (hc : c ∈ V) :
@@ -250,7 +241,7 @@ private theorem pure_rows : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦
   unfold Rows
   open CanjarIteration in pure_terms
 
-private theorem powerset_mem {P B : ZFSet.{u}} (hm : Model V θ N) (hP : P ∈ V)
+theorem powerset_mem {P B : ZFSet.{u}} (hm : Model V θ N) (hP : P ∈ V)
     (hpow : powersetIn V P ∈ heredCardLtIn V θ) (hB : B ∈ N) (hi : HasInjectionIn V B P) :
     powersetIn V B ∈ N := by
   have hBV := hm.trans hB

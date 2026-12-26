@@ -12,7 +12,6 @@ import TopologyByExample.Forcing.BoundedLocalization.Models
 import TopologyByExample.Forcing.CoherentTree.Models
 import TopologyByExample.Forcing.Examples.LaverModel
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.Laver.Splitting
@@ -23,7 +22,8 @@ import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.MillerModels.Grouping
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.RandomExtension.Borel
 
 /-!
 # Miller's principles and small hitting families with full profiles

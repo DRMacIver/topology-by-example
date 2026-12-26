@@ -2555,7 +2555,7 @@ theorem twoStep_powerset_P_mem_heredCardLtIn (M : CTM.{u}) (P : ForcingPoset M.c
 /-- Helper: given a dense subset `D ∈ N` of `twoStepPoset M P Q`, the swapped `P`-name
 `D_dot = { (b, a) | (a, b) ∈ D }` lies in `N` and evaluates in every `M[G]` to a dense subset of
 `Q.eval hG`. -/
-private theorem twoStep_swapDense_name (M : CTM.{u}) (P : ForcingPoset M.carrier)
+theorem twoStep_swapDense_name (M : CTM.{u}) (P : ForcingPoset M.carrier)
     (Q : ForcedPosetData M P) {θ N D : ZFSet.{u}} (hθM : θ ∈ M.carrier)
     (hθReg : IsRegularCardinalIn M.carrier θ) (hWθ : ZFSet.omega.{u} ∈ θ)
     (hEl : IsCountableElemSubmodel M.carrier N (heredCardLtIn M.carrier θ))
@@ -2727,7 +2727,7 @@ private theorem twoStep_swapDense_name (M : CTM.{u}) (P : ForcingPoset M.carrier
 
 /-- Helper: given `η ∈ N` (a `P`-name) with `val G η ∈ val G D_dot` and `(N, P)`-generic `q ∈ G`,
 find `u ∈ G ∩ N` and `(a, b) ∈ D ∩ N` with `u ≤ a` and `val G b = val G η`. -/
-private theorem twoStep_witness_pair_in_submodel (M : CTM.{u}) (P : ForcingPoset M.carrier)
+theorem twoStep_witness_pair_in_submodel (M : CTM.{u}) (P : ForcingPoset M.carrier)
     (Q : ForcedPosetData M P) {θ N D D_dot q η : ZFSet.{u}}
     (hθM : θ ∈ M.carrier) (hθReg : IsRegularCardinalIn M.carrier θ) (hWθ : ZFSet.omega.{u} ∈ θ)
     (hPowPH : TransitiveModel.powersetIn M.carrier P.P ∈ heredCardLtIn M.carrier θ)
@@ -2962,7 +2962,7 @@ theorem twoStep_isNGeneric_of_forced (M : CTM.{u}) (P : ForcingPoset M.carrier)
       (((hw6.trans hw₆5).trans hw₅4).trans hw₄u).trans hua, hw₃b.mono hw3⟩⟩
 
 /-- Helper: canonical `P`-name `QP_N ∈ N` evaluating to `(Q.eval hG).P` in every `M[G]`. -/
-private theorem twoStep_canonical_QP_name (M : CTM.{u}) (P : ForcingPoset M.carrier)
+theorem twoStep_canonical_QP_name (M : CTM.{u}) (P : ForcingPoset M.carrier)
     (Q : ForcedPosetData M P) {θ N : ZFSet.{u}} (hθM : θ ∈ M.carrier)
     (hθReg : IsRegularCardinalIn M.carrier θ) (hWθ : ZFSet.omega.{u} ∈ θ)
     (hEl : IsCountableElemSubmodel M.carrier N (heredCardLtIn M.carrier θ))
@@ -3081,7 +3081,7 @@ private theorem twoStep_canonical_QP_name (M : CTM.{u}) (P : ForcingPoset M.carr
       ((truth_eq hG hbM hσM (Q.B_names b hbB) hσN).mpr ⟨a, haG, haEq⟩).trans hσVal⟩
 
 /-- Helper: definability of the map `((a₁, b₁), (a₂, b₂)) ↦ (opairName uTop b₁ b₂, a₁)`. -/
-private theorem definable2_twoStep_qleMap {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem definable2_twoStep_qleMap {M : Set ZFSet.{u}} [TransitiveModel M]
     {uTop : ZFSet.{u}} (huTopM : uTop ∈ M) :
     Definable2 M (fun u z =>
       ∃ a₁ b₁ a₂ b₂, u = ZFSet.pair (ZFSet.pair a₁ b₁) (ZFSet.pair a₂ b₂) ∧
@@ -3125,7 +3125,7 @@ private theorem definable2_twoStep_qleMap {M : Set ZFSet.{u}} [TransitiveModel M
       opairName uTop b₁ b₂, opairName_mem huTopM hb₁M hb₂M, rfl, hzEq⟩
 
 /-- Helper: canonical `P`-name `Qle_N ∈ N` evaluating to `(Q.eval hG).le` in every `M[G]`. -/
-private theorem twoStep_canonical_Qle_name (M : CTM.{u}) (P : ForcingPoset M.carrier)
+theorem twoStep_canonical_Qle_name (M : CTM.{u}) (P : ForcingPoset M.carrier)
     (Q : ForcedPosetData M P) {θ N uTop QP_N : ZFSet.{u}} (hθM : θ ∈ M.carrier)
     (hθReg : IsRegularCardinalIn M.carrier θ) (hWθ : ZFSet.omega.{u} ∈ θ)
     (hEl : IsCountableElemSubmodel M.carrier N (heredCardLtIn M.carrier θ))
@@ -3312,7 +3312,7 @@ private theorem twoStep_canonical_Qle_name (M : CTM.{u}) (P : ForcingPoset M.car
       by rw [val_opairName huTopG, hy₁Eq, hy₂Eq]⟩
 
 /-- Helper: `𝒫^{M[G]}((Q.eval hG).P) ∈ H(θ)^{M[G]}` whenever `𝒫^M(twoStepP M P Q) ∈ H(θ)^M`. -/
-private theorem twoStep_powerset_Q_mem_heredCardLtIn (M : CTM.{u}) (P : ForcingPoset M.carrier)
+theorem twoStep_powerset_Q_mem_heredCardLtIn (M : CTM.{u}) (P : ForcingPoset M.carrier)
     (Q : ForcedPosetData M P) {θ QP_N : ZFSet.{u}} (hθM : θ ∈ M.carrier)
     (hθReg : IsRegularCardinalIn M.carrier θ) (hWθ : ZFSet.omega.{u} ∈ θ)
     (hPowH : TransitiveModel.powersetIn M.carrier (twoStepP M P Q) ∈ heredCardLtIn M.carrier θ)
@@ -5882,7 +5882,7 @@ theorem csIter_reflect_stage {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M
   exact ⟨hPβN, hLeβN, hPowβH⟩
 
 /-- Helper: `insert γ γ ∈ insert κ κ` and `insert γ γ ∈ N` for `γ ∈ N ∩ κ`. -/
-private theorem csIter_reflect_succ_ord {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
+theorem csIter_reflect_succ_ord {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     {θ N γ : ZFSet.{u}} (hθM : θ ∈ M.carrier) (hθReg : IsRegularCardinalIn M.carrier θ)
     (hWθ : ZFSet.omega.{u} ∈ θ)
     (hEl : IsCountableElemSubmodel M.carrier N (heredCardLtIn M.carrier θ))
@@ -6706,7 +6706,7 @@ theorem csIter_isProper_of_shelahIH {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIte
   exact ⟨r, hrP, hrLe, hrGen⟩
 
 /-- For any `U ∈ H(θ)^M`, the set `C = { check ∅ x | x ∈ U }` lies in `H(θ)^M`. -/
-private theorem exists_checkImage_mem_heredCardLtIn {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem exists_checkImage_mem_heredCardLtIn {M : Set ZFSet.{u}} [TransitiveModel M]
     {θ U : ZFSet.{u}} (hθM : θ ∈ M) (hθReg : IsRegularCardinalIn M θ)
     (hWθ : ZFSet.omega.{u} ∈ θ) (hUH : U ∈ heredCardLtIn M θ) :
     ∃ C ∈ heredCardLtIn M θ, ∀ c, c ∈ C ↔ ∃ x ∈ U, c = check ∅ x := by
@@ -7571,7 +7571,7 @@ theorem csIter_dense_extension_name_in_submodel {M : CTM.{u}} {κ : ZFSet.{u}}
 
 /-- Restricting an `(N, P_γ)`-generic condition `r₀ ∈ P_γ` to `β ∈ N` (`β ⊆ γ`) yields an
 `(N, P_β)`-generic condition `restrict r₀ β ∈ P_β`. -/
-private theorem csIter_restrict_isNGeneric {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
+theorem csIter_restrict_isNGeneric {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     {θ N γ β r₀ : ZFSet.{u}} (hθM : θ ∈ M.carrier) (hθReg : IsRegularCardinalIn M.carrier θ)
     (hEl : IsCountableElemSubmodel M.carrier N (heredCardLtIn M.carrier θ))
     (hγ : γ ∈ insert κ κ) (hβ : β ∈ insert κ κ) (hβγ : β ⊆ γ)
@@ -7638,7 +7638,7 @@ private theorem csIter_restrict_isNGeneric {M : CTM.{u}} {κ : ZFSet.{u}} (spec 
     hcatR ▸ csIter_le_restrict spec hβ hγ hvc, csIter_le_restrict spec hβ hγ hva⟩
 
 /-- If `f, x ∈ N` (`N ≺ H(θ)`), `IsFunction f`, and `x ∈ dom f`, then `apply f x ∈ N`. -/
-private theorem elemSubmodel_apply_mem {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem elemSubmodel_apply_mem {M : Set ZFSet.{u}} [TransitiveModel M]
     {θ N f x : ZFSet.{u}} (hθM : θ ∈ M) (hθReg : IsRegularCardinalIn M θ)
     (hEl : IsElemSubmodel (heredCardLtIn M θ) N) (hfN : f ∈ N) (hxN : x ∈ N)
     (hfFn : IsFunction f) (hxd : x ∈ dom f) : apply f x ∈ N := by
@@ -7697,7 +7697,7 @@ private theorem csIter_reflect_tau_top {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CS
 `p_dot ∈ P_{γ+1}` and `restrict p_dot γ ∈ G_γ`, builds a `P_γ`-name `τ₀ ∈ Q_γ.B` forced by `r₀`
 to lie in `Q_γ.P ∩ N[G_γ]` and to equal `apply (val (G_γ ∩ P_β) p_dot) γ` whenever `γ` lies in
 its domain! -/
-private theorem csIter_succ_coord_name {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
+theorem csIter_succ_coord_name {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     {θ N γ β r₀ p_dot : ZFSet.{u}} (hθM : θ ∈ M.carrier) (hθReg : IsRegularCardinalIn M.carrier θ)
     (hWθ : ZFSet.omega.{u} ∈ θ) (hγ : γ ∈ κ) (hγ1In : insert γ γ ∈ insert κ κ)
     (hPowγ1H : TransitiveModel.powersetIn M.carrier (csIterP M spec (insert γ γ)) ∈
@@ -7900,7 +7900,7 @@ private theorem csIter_succ_coord_name {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CS
 
 /-- Transfer `(N, twoStepPoset M P_γ Q_γ)`-genericity of `(r₀, τ)` to `(N, P_{γ+1})`-genericity
 of `insert (γ, τ) r₀`. -/
-private theorem csIter_succ_isNGeneric_of_twoStep {M : CTM.{u}} {κ : ZFSet.{u}}
+theorem csIter_succ_isNGeneric_of_twoStep {M : CTM.{u}} {κ : ZFSet.{u}}
     (spec : CSIterSpec M κ) {θ N γ r₀ τ : ZFSet.{u}}
     (hθM : θ ∈ M.carrier) (hθReg : IsRegularCardinalIn M.carrier θ)
     (hWθ : ZFSet.omega.{u} ∈ θ) (hγ : γ ∈ κ) (hγ1In : insert γ γ ∈ insert κ κ)
@@ -8233,7 +8233,7 @@ def CSIterForcesDenseLe (M : CTM.{u}) {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     val G' p_next ∈ D ∧ (csIterPoset M spec hα).Le (val G' p_next) (val Gβ p_dot)
 
 /-- Uniform internal characterization of `CSIterForcesMemP` (quantifying only over `M`). -/
-private theorem csIterForcesMemP_iff_uniform {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
+theorem csIterForcesMemP_iff_uniform {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     {β α q p_dot : ZFSet.{u}} (hβ : β ∈ insert κ κ) (hα : α ∈ insert κ κ)
     (hqP : q ∈ (csIterPoset M spec hβ).P) (hpM : p_dot ∈ M.carrier)
     (hpName : IsName (csIterPoset M spec hβ).P p_dot) :
@@ -8304,7 +8304,7 @@ private theorem csIterForcesMemP_iff_uniform {M : CTM.{u}} {κ : ZFSet.{u}} (spe
     exact ⟨hsP, hG.upward huG hus.mem_right hus⟩
 
 /-- Uniform internal characterization of `CSIterCoordLe` (quantifying only over `M`). -/
-private theorem csIterCoordLe_iff_uniform {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
+theorem csIterCoordLe_iff_uniform {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     {β α r p_dot : ZFSet.{u}} (hβ : β ∈ insert κ κ) (hα : α ∈ insert κ κ) (_hβα : β ⊆ α)
     (hrP : r ∈ (csIterPoset M spec hα).P) (hpM : p_dot ∈ M.carrier)
     (hpName : IsName (csIterPoset M spec hβ).P p_dot)
@@ -8449,7 +8449,7 @@ private theorem csIterCoordLe_iff_uniform {M : CTM.{u}} {κ : ZFSet.{u}} (spec :
       Qγ.Q_le_name).mpr ⟨u, huK, huFM⟩
 
 /-- Uniform internal characterization of `CSIterForcesDenseLe` (quantifying only over `M`). -/
-private theorem csIterForcesDenseLe_iff_uniform {M : CTM.{u}} {κ : ZFSet.{u}}
+theorem csIterForcesDenseLe_iff_uniform {M : CTM.{u}} {κ : ZFSet.{u}}
     (spec : CSIterSpec M κ) {β β' α D r' p_dot p_next : ZFSet.{u}}
     (hβ : β ∈ insert κ κ) (hβ' : β' ∈ insert κ κ) (hα : α ∈ insert κ κ) (hββ' : β ⊆ β')
     (hDM : D ∈ M.carrier) (hr'P : r' ∈ (csIterPoset M spec hβ').P)
@@ -8568,7 +8568,7 @@ private theorem csIterForcesDenseLe_iff_uniform {M : CTM.{u}} {κ : ZFSet.{u}}
 
 /-- For a limit ordinal `α` and `β ∈ N ∩ α`, builds a weakly increasing `ω`-sequence `β_seq ∈ M`
 in `N ∩ α` starting at `β` that is cofinal in `N ∩ α`. -/
-private theorem csIter_limit_cofinal_seq {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem csIter_limit_cofinal_seq {M : Set ZFSet.{u}} [TransitiveModel M]
     {θ N α β : ZFSet.{u}} (hθM : θ ∈ M) (hθReg : IsRegularCardinalIn M θ)
     (hWθ : ZFSet.omega.{u} ∈ θ) (hEl : IsCountableElemSubmodel M N (heredCardLtIn M θ))
     (hαM : α ∈ M) (hαOrd : ZFSet.IsOrdinal α) (hαLim : ∀ γ ∈ α, insert γ γ ∈ α)
@@ -8772,7 +8772,7 @@ private theorem csIter_limit_cofinal_seq {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- Internal step relation for the `ω`-recursion inside `M` in the limit case of Shelah's
 Fundamental Properness Preservation Theorem. -/
-private def CSIterLimitStep (M : CTM.{u}) {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
+def CSIterLimitStep (M : CTM.{u}) {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     (α N β_seq D_seq k st st' : ZFSet.{u}) : Prop :=
   ∃ r p r' p', st = ZFSet.pair r p ∧ st' = ZFSet.pair r' p' ∧
   ∃ β₀ ∈ α, ZFSet.pair k β₀ ∈ β_seq ∧
@@ -8820,7 +8820,7 @@ private theorem definable_ufeq_check {M : Set ZFSet.{u}} [TransitiveModel M] :
     simp only [Function.comp_apply, envCons_zero, envCons_succ]
     exact ⟨fun ⟨c, _, hc, hF⟩ => hc ▸ hF, fun hF => ⟨check ∅ (ρ 4), check_mem h0M (hρ 4), rfl, hF⟩⟩
 
-private theorem definable_le_restrict {M : Set ZFSet.{u}} [TransitiveModel M] :
+theorem definable_le_restrict {M : Set ZFSet.{u}} [TransitiveModel M] :
     DefinablePred M (fun ρ => ZFSet.pair (ρ 0) (restrict (ρ 1) (ρ 2)) ∈ ρ 3) :=
   (DefinablePred.ex ((pureDelta0_isRestrict 0 2 3).toDefinablePred.and
     (PureDelta0.pair_mem 1 0 4).toDefinablePred)).of_iff fun ρ hρ => by
@@ -8974,7 +8974,7 @@ private theorem definable_csIterStep_c4 {M : CTM.{u}} {κ : ZFSet.{u}} (spec : C
               (fun | 0 => 4 | 1 => 5 | 2 => 6 | 3 => 2 | 4 => 11 | _ => 0)))))))))).of_iff
     fun _ _ => by simp only [Function.comp_apply, envCons_zero, envCons_succ]
 
-private theorem definable3_csIterLimitStep {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
+theorem definable3_csIterLimitStep {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     {α N β_seq D_seq : ZFSet.{u}} (hαM : α ∈ M.carrier) (hNM : N ∈ M.carrier)
     (hβsM : β_seq ∈ M.carrier) (hDsM : D_seq ∈ M.carrier) :
     Definable3 M.carrier (CSIterLimitStep M spec α N β_seq D_seq) := by
@@ -9386,7 +9386,7 @@ private theorem csIter_limit_step_exists {M : CTM.{u}} {κ : ZFSet.{u}} (spec : 
 /-- Helper for `csIter_shelah_limit_step`: unpacks a `CSIterLimitStep` at stage `m` back into
 semantic properties (`IsNGenericIn`, `CSIterForcesMemP`, coordinatewise dominance, and
 `CSIterForcesDenseLe`). -/
-private theorem csIter_limit_unpack_step {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
+theorem csIter_limit_unpack_step {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     {α N β_seq D_seq r₀ p₀ r₁ p₁ : ZFSet.{u}} {m : ℕ}
     (hα : α ∈ insert κ κ) (hNM : N ∈ M.carrier)
     (hβFunc : ZFSet.IsFunc ZFSet.omega.{u} (N ∩ α) β_seq)
@@ -9519,7 +9519,7 @@ private theorem csIter_limit_unpack_step {M : CTM.{u}} {κ : ZFSet.{u}} (spec : 
 
 /-- Helper for `csIter_shelah_limit_step`: forms the countable union `r = ⋃_m rSeq m ∈ P_α`
 from the internal `ω`-sequence `seq : ω → P_α × N`. -/
-private theorem csIter_limit_union_of_seq {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
+theorem csIter_limit_union_of_seq {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     {α N β_seq seq : ZFSet.{u}} (hα : α ∈ insert κ κ) (hNM : N ∈ M.carrier)
     (hSeqM : seq ∈ M.carrier) (hβFunc : ZFSet.IsFunc ZFSet.omega.{u} (N ∩ α) β_seq)
     (hβInc : ∀ m : ℕ, apply β_seq (zfNat.{u} m) ∈ apply β_seq (zfNat.{u} (m + 1)))
@@ -9785,7 +9785,7 @@ private theorem csIter_limit_restrict_in_K {M : CTM.{u}} {κ : ZFSet.{u}} (spec 
 
 /-- Helper for `csIter_shelah_limit_step`: proves `CSIterCoordLe M spec (hβIn m) hα r (pSeq m)`
 for every `m : ℕ` along the countable limit union `r`. -/
-private theorem csIter_limit_coord_le {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
+theorem csIter_limit_coord_le {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ)
     {θ N α β_seq D_seq r : ZFSet.{u}} (hθM : θ ∈ M.carrier)
     (hθReg : IsRegularCardinalIn M.carrier θ) (hWθ : ZFSet.omega.{u} ∈ θ) (hα : α ∈ insert κ κ)
     (hPowαH : TransitiveModel.powersetIn M.carrier (csIterP M spec α) ∈ heredCardLtIn M.carrier θ)
@@ -12964,7 +12964,7 @@ theorem exists_isomorphic_submodels_of_ch {M : Set ZFSet.{u}} [TransitiveModel M
 
 /-- Helper: an `∈`-isomorphism `h : N₁ ≅ N₂` between elementary submodels of `H(θ)^M` preserves
 function application `apply f x` and domain/restriction on elements of `N₁`. -/
-private theorem isMemIso_apply_and_restrict {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem isMemIso_apply_and_restrict {M : Set ZFSet.{u}} [TransitiveModel M]
     {θ N₁ N₂ h : ZFSet.{u}} (hθM : θ ∈ M) (hθReg : IsRegularCardinalIn M θ)
     (hEl₁ : IsCountableElemSubmodel M N₁ (heredCardLtIn M θ))
     (hEl₂ : IsCountableElemSubmodel M N₂ (heredCardLtIn M θ))
@@ -13010,7 +13010,7 @@ private theorem isMemIso_apply_and_restrict {M : Set ZFSet.{u}} [TransitiveModel
     fun ⟨hzp, a, ha, b, hE⟩ => hH2.2 z hzp ⟨a, b, hE, ha⟩⟩
 
 /-- Helper: if `x ∈ N ≺ H(θ)` (`x ∈ M`) has countable domain in `M`, then `dom x ⊆ N`. -/
-private theorem elemSubmodel_dom_subset {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem elemSubmodel_dom_subset {M : Set ZFSet.{u}} [TransitiveModel M]
     {θ N x : ZFSet.{u}} (hθM : θ ∈ M) (hθReg : IsRegularCardinalIn M θ)
     (hWθ : ZFSet.omega.{u} ∈ θ) (hEl : IsCountableElemSubmodel M N (heredCardLtIn M θ))
     (hxN : x ∈ N) (hxM : x ∈ M) (hDomCnt : IsCountableIn M (dom x)) :
@@ -13035,7 +13035,7 @@ private theorem elemSubmodel_dom_subset {M : Set ZFSet.{u}} [TransitiveModel M]
   exact fun _ hδ => elemSubmodel_countable_subset hθM hθReg hWθ hEl.2.2 hDomN hDomCnt hδ
 
 /-- Helper: if `x, δ ∈ N ≺ H(θ)`, then `restrict x δ ∈ N`. -/
-private theorem elemSubmodel_restrict_mem {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem elemSubmodel_restrict_mem {M : Set ZFSet.{u}} [TransitiveModel M]
     {θ N x δ : ZFSet.{u}} (hθM : θ ∈ M) (hθReg : IsRegularCardinalIn M θ)
     (hEl : IsCountableElemSubmodel M N (heredCardLtIn M θ))
     (hxN : x ∈ N) (hδN : δ ∈ N) (hxM : x ∈ M) (hδM : δ ∈ M) :
@@ -13064,7 +13064,7 @@ private theorem elemSubmodel_restrict_mem {M : Set ZFSet.{u}} [TransitiveModel M
 
 /-- Helper for `csIter_pic_iso_step`: for `a ∈ N₁ ∩ P_γ` (`γ ∈ N₁ ∩ i`), `apply h a ∈ P_γ` has
 the same domain as `a` and commutes with coordinate application and restriction. -/
-private theorem csIter_pic_dom_and_app {M : CTM.{u}} (spec : CSIterSpec M (aleph2In M.carrier))
+theorem csIter_pic_dom_and_app {M : CTM.{u}} (spec : CSIterSpec M (aleph2In M.carrier))
     {θ N₁ N₂ h i j γ a : ZFSet.{u}} (hθM : θ ∈ M.carrier)
     (hθReg : IsRegularCardinalIn M.carrier θ) (hWθ : ZFSet.omega.{u} ∈ θ)
     (hPow2H : TransitiveModel.powersetIn M.carrier (csIterP M spec (aleph2In M.carrier)) ∈
@@ -13160,7 +13160,7 @@ along `γ ∈ N₁ ∩ i` (where `N₁ ∩ i = N₂ ∩ j` and `h : N₁ ≅ N�
 1. `a ∈ K ↔ apply h a ∈ K` for every `a ∈ N₁ ∩ P_γ`,
 2. `r|_γ` is `(N₂, P_γ)`-generic, and
 3. `val K (apply h τ) = val K τ` for every `P_γ`-name `τ ∈ N₁` with `val K τ ∈ (Q_γ.eval hK).P`. -/
-private theorem csIter_pic_iso_step {M : CTM.{u}} (spec : CSIterSpec M (aleph2In M.carrier))
+theorem csIter_pic_iso_step {M : CTM.{u}} (spec : CSIterSpec M (aleph2In M.carrier))
     (hIsoFixed : CSIterStageIsoFixed M spec)
     {θ N₁ N₂ h i j r : ZFSet.{u}} (hθM : θ ∈ M.carrier)
     (hθReg : IsRegularCardinalIn M.carrier θ) (hWθ : ZFSet.omega.{u} ∈ θ)

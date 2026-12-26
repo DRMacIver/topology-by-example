@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.CreatureTower.Described
 public import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Fat trees as iterands
@@ -31,7 +32,6 @@ namespace TopologyByExample.Forcing.PartitionLocalization
 
 open TransitiveModel PartitionForcing PartitionForcing.Different BoundedQSet ProperIteration
 open CreatureQSet CreatureQSet.Params PartitionTight
-open Hechler (code)
 
 /-- The formula for the conditions. -/
 def FatOn (ρ : ℕ → ZFSet.{u}) (T : ZFSet.{u}) : Prop :=
@@ -48,7 +48,7 @@ def OrderOn (_ : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
 theorem pure_orderOn : PureFormula (OrderOn.{u}) := by
   unfold OrderOn FatOn
   repeat' first
-    | with_reducible exact (code _ _ _ _).toPureFormula
+    | with_reducible exact (pair_pair_mem _ _ _ _).toPureFormula
     | with_reducible refine CanjarIteration.pure_bex _ ?_
     | with_reducible refine CanjarIteration.pure_ball _ ?_
     | with_reducible refine PureFormula.and ?_ ?_

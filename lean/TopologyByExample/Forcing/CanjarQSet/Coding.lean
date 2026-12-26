@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.CanjarQSet.Stage
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import all TopologyByExample.Forcing.CanjarIteration.Ultrafilter
+import TopologyByExample.Forcing.CanjarIteration.Ultrafilter
 
 /-!
 # Codes for finite sequences of labels

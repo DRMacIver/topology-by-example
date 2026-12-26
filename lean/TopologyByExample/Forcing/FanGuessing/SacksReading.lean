@@ -42,7 +42,7 @@ open TransitiveModel Runs DiamondModels
 
 theorem bitSet_mem (b : Bool) : bitSet.{u} b ∈ zfNat 2 := by
   cases b
-  exacts [empty_mem_zfNat_two, one_mem_zfNat_two]
+  exacts [empty_mem_zfNat_two, zfNat_one_mem_two]
 
 theorem bitSet_inj {b b' : Bool} : bitSet.{u} b = bitSet b' ↔ b = b' := by
   have h := empty_ne_zfNat_one.{u}

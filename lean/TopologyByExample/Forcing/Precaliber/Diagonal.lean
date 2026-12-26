@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Precaliber.Uniform
 import TopologyByExample.Forcing.Sacks.Luzin
 import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # Diagonal choice for `ℵ₁` families in a transitive model
@@ -45,7 +46,7 @@ theorem exists_coordinates : ∃ (ev : ZFSet.{u} → ZFSet.{u} → ℕ) (r : ZFS
   have hinj : Definable2 M (fun β f ↦ IsInjection β ZFSet.omega f) := by
     have h : DefinablePred M (fun ρ ↦ ∃ w ∈ M, w = ZFSet.omega ∧ IsInjection (ρ 0) w (ρ 1)) :=
       .ex' (.and (DefinablePred.eq_const omega_mem 0)
-        (pureDelta0_isInjection 1 0 2).toDefinablePred)
+        (TopologyByExample.Forcing.PureDelta0.isInjection 1 0 2).toDefinablePred)
     exact h.of_iff fun ρ _ ↦ ⟨fun ⟨_, _, h, h'⟩ ↦ h ▸ h', fun h ↦ ⟨_, omega_mem, rfl, h⟩⟩
   obtain ⟨e, he, hef, hei⟩ := exists_selector_of_definable h1 hPM hinj fun β hβ ↦ by
     obtain ⟨f, hf, hfi⟩ := isCountableIn_of_mem_aleph1In hβ

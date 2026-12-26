@@ -14,8 +14,9 @@ import TopologyByExample.Forcing.CreatureTower.Laver
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperPreservation.Decided
 import TopologyByExample.Forcing.ProperPreservation.Model
-import all TopologyByExample.Forcing.BoundedQSet.Tasks
-import all TopologyByExample.Forcing.CreatureQSet.Params
+import TopologyByExample.Forcing.BoundedQSet.Tasks
+import TopologyByExample.Forcing.CreatureQSet.Params
+import TopologyByExample.Forcing.CreatureQSet.Primitive
 
 /-!
 # A tower and posets which split graphs along its sets

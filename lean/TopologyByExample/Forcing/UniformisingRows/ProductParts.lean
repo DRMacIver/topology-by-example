@@ -15,7 +15,7 @@ import TopologyByExample.Forcing.InternalForms.Alephs
 import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Copies and parts of the product of the posets of a tower

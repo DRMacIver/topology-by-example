@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.AlphaModels.LevelStep
 public import TopologyByExample.Forcing.ProperPreservation.Decided
-import all TopologyByExample.Forcing.SouslinFree.Countable.Family
+import TopologyByExample.Forcing.SouslinFree.Countable.Family
 
 /-!
 # Families of hitting sets for a sequence of relations
@@ -56,7 +56,7 @@ private theorem def_hyp (w L D : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} �
     ∀ n ∈ ρ w, ∃ b ∈ ρ w, ∀ m ∈ ρ w, ∃ i ∈ ρ w,
       ZFSet.pair b (ZFSet.pair m i) ∈ ρ L ∧ ZFSet.pair n i ∈ ρ D) :=
   .ball w (.bex (w + 1) (.ball (w + 2) (.bex (w + 3)
-    ((IndexedRows.pureDelta0_triple 2 1 0 (L + 4)).and (PureDelta0.pair_mem 3 0 (D + 4))))))
+    ((pair_pair_mem 2 1 0 (L + 4)).and (PureDelta0.pair_mem 3 0 (D + 4))))))
 
 /-- **Families of hitting sets.** A countable support iteration of proper posets which keep the
 members of `F` hitting sets for all relations of the sequence `L` together keeps the property that

@@ -300,6 +300,15 @@ theorem IsFunction.isFunc_dom_ran {f : ZFSet.{u}} (hf : IsFunction f) :
   · obtain ⟨b, hb⟩ := mem_dom.mp ha
     exact ⟨b, hb, fun b' hb' => hf.2 a b' b hb' hb⟩
 
+/-- A pair is in a set of pairs given by a relation exactly if its components are in the two sets
+and are related. -/
+theorem pair_mem_pairSep {R : ZFSet.{u} → ZFSet.{u} → Prop} {A B a b : ZFSet.{u}} :
+    ZFSet.pair a b ∈ ZFSet.pairSep R A B ↔ a ∈ A ∧ b ∈ B ∧ R a b := by
+  refine ZFSet.mem_pairSep.trans ⟨?_, fun ⟨ha, hb, h⟩ ↦ ⟨a, ha, b, hb, rfl, h⟩⟩
+  rintro ⟨x, hx, y, hy, he, h⟩
+  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
+  exact ⟨hx, hy, h⟩
+
 theorem isFunction_of_isFunc {x y f : ZFSet.{u}} (hf : ZFSet.IsFunc x y f) : IsFunction f := by
   refine ⟨fun p hp => ?_, fun a b₁ b₂ h₁ h₂ => ?_⟩
   · obtain ⟨a, _, b, _, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hp)
@@ -937,7 +946,7 @@ private theorem isOrdinal_natToZF (n : ℕ) : ZFSet.IsOrdinal (natToZF.{u} n) :=
   | zero => exact ZFSet.isOrdinal_empty
   | succ n ih => exact ZFSet.isOrdinal_succ ih
 
-private theorem isOrdinal_omega : ZFSet.IsOrdinal (ZFSet.omega.{u}) := by
+theorem isOrdinal_omega : ZFSet.IsOrdinal (ZFSet.omega.{u}) := by
   rw [ZFSet.isOrdinal_iff_forall_mem_isOrdinal]
   refine ⟨fun y hy => ?_, fun y hy => ?_⟩
   · obtain ⟨n, rfl⟩ := mem_omega_iff_exists_natToZF.mp hy

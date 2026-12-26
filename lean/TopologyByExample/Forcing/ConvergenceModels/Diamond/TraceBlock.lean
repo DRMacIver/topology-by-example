@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.JointProfiles.Profiles
 import TopologyByExample.Forcing.DiamondModels.Iteration
-import all TopologyByExample.Forcing.ConvergenceModels.StageReflect
+import TopologyByExample.Forcing.ConvergenceModels.StageReflect
 import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.Layer025
 

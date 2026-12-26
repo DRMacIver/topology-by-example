@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.SouslinFree.Countable.Family
 public import TopologyByExample.Forcing.JointProfiles.MathiasTowers
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Internal.ElementarySeparation
-import all TopologyByExample.Forcing.Layer010
+import TopologyByExample.Forcing.Layer010
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.MixedIteration.Basic

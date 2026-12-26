@@ -11,7 +11,7 @@ import TopologyByExample.Forcing.PPoint.LimitDense
 import TopologyByExample.Forcing.PPoint.LimitPairs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # The Laver property at limits of countable support iterations

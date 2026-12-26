@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.FilterLaver.StepPoset
 public import TopologyByExample.Forcing.CreatureTower.Formula
-import all TopologyByExample.Forcing.CreatureTower.Formula
-import all TopologyByExample.Forcing.FilterLaver.Internal
+import TopologyByExample.Forcing.FilterLaver.Internal
+import TopologyByExample.Forcing.CanjarIteration.Definable
 
 /-!
 # One formula for the steps which fill families and prolong a tower
@@ -148,7 +148,7 @@ private theorem bodyOn_iff (h2 : ρ 2 = finSeqs ZFSet.omega) (h5 : ρ 5 = o)
         ((hev ht).mp he))).2.2
     · exact ((mem_sec_mixed h1 hH ht).mp (h.part t ht)).2 fun h ↦ he ((hev ht).mpr h)
 
-private theorem codeOn_iff (h2 : ρ 2 = finSeqs ZFSet.omega) (h6 : ρ 6 = J)
+theorem codeOn_iff (h2 : ρ 2 = finSeqs ZFSet.omega) (h6 : ρ 6 = J)
     (h11 : ρ 11 = code ∅ ZFSet.omega) (h12 : ρ 12 = full) (hs : s ∈ N) (hF : F ∈ N) :
     CodeOn N ρ s F x ↔ IsCode J s F x := by
   unfold CodeOn IsCode
@@ -168,7 +168,7 @@ private theorem codeOn_iff (h2 : ρ 2 = finSeqs ZFSet.omega) (h6 : ρ 6 = J)
     exact ⟨ZFSet.sep_subset, fun t _ h ↦ (ZFSet.mem_sep.mp h).2, fun t ht h ↦
       ZFSet.mem_sep.mpr ⟨ht, h⟩⟩
 
-private theorem strongerOn_iff (h2 : ρ 2 = finSeqs ZFSet.omega) (h7 : ρ 7 = ZFSet.omega)
+theorem strongerOn_iff (h2 : ρ 2 = finSeqs ZFSet.omega) (h7 : ρ 7 = ZFSet.omega)
     {G : ZFSet.{u}} (hG : G ⊆ full) : StrongerOn ρ t G s F ↔ Reach s F t ∧ Thin t G F := by
   unfold StrongerOn Reach Thin
   rw [h2, h7]

@@ -44,7 +44,7 @@ def pull (Q : ForcingPoset V) (T f E : ZFSet.{u}) :=
 /-- Membership in the pullback. -/
 theorem at_pull {Q : ForcingPoset V} (ht : t ∈ T) (hp : p ∈ Q.P) :
     At (pull Q T f E) p t ↔ At E p (apply f t) :=
-  Filling.pair_mem_pairSep.trans ((and_iff_right hp).trans (and_iff_right ht))
+  pair_mem_pairSep.trans ((and_iff_right hp).trans (and_iff_right ht))
 
 /-- The pullback is internal. -/
 theorem pull_mem (Q : ForcingPoset V) (ht : T ∈ V) (hf : f ∈ V) :

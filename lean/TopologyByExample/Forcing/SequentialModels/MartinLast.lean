@@ -13,10 +13,10 @@ import TopologyByExample.Forcing.ConvergenceModels.StageReflect
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Different.Avoid
-import all TopologyByExample.Forcing.BoundedQSet.Separate
-import all TopologyByExample.Forcing.BoundedQSet.Tasks
-import all TopologyByExample.Forcing.CoherentTree.Martin
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.BoundedQSet.Separate
+import TopologyByExample.Forcing.BoundedQSet.Tasks
+import TopologyByExample.Forcing.CoherentTree.Martin
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 
 /-!
 # Martin's axiom for a Souslin tree after a countable support iteration

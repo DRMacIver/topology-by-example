@@ -12,7 +12,7 @@ public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
 public import TopologyByExample.Forcing.FillingAxiom.Axiom
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.FillingBook
 public import TopologyByExample.Forcing.LindelofCones.Syntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # Consistency of Martin's axiom for filling posets
@@ -115,15 +115,15 @@ end Syntax
 section Bridge
 
 /-- The set of ordinals below a countable ordinal. -/
-private def pt (a : OmegaOne) : ZFSet.{0} := (OmegaOne.toOrd a).toZFSet
+def pt (a : OmegaOne) : ZFSet.{0} := (OmegaOne.toOrd a).toZFSet
 
-private theorem pt_mem_pt {a b : OmegaOne} : pt a ∈ pt b ↔ a < b := by
+theorem pt_mem_pt {a b : OmegaOne} : pt a ∈ pt b ↔ a < b := by
   rw [pt, pt, Ordinal.toZFSet_mem_toZFSet_iff, OmegaOne.toOrd_lt_toOrd]
 
-private theorem pt_injective : Function.Injective pt := fun _ _ h ↦
+theorem pt_injective : Function.Injective pt := fun _ _ h ↦
   OmegaOne.toOrd_injective (Ordinal.toZFSet_injective h)
 
-private theorem mem_aleph1 {z : ZFSet.{0}} :
+theorem mem_aleph1 {z : ZFSet.{0}} :
     z ∈ aleph1In (Set.univ : Set ZFSet.{0}) ↔ ∃ a, pt a = z := by
   rw [aleph1In_univ, Ordinal.mem_toZFSet_iff]
   constructor
@@ -132,7 +132,7 @@ private theorem mem_aleph1 {z : ZFSet.{0}} :
   · rintro ⟨a, rfl⟩
     exact ⟨_, OmegaOne.toOrd_lt_omega_one a, rfl⟩
 
-private theorem forall_aleph1 {p : ZFSet.{0} → Prop} :
+theorem forall_aleph1 {p : ZFSet.{0} → Prop} :
     (∀ z ∈ aleph1In (Set.univ : Set ZFSet.{0}), p z) ↔ ∀ a, p (pt a) := by
   simp only [mem_aleph1, forall_exists_index, forall_apply_eq_imp_iff]
 
@@ -184,7 +184,7 @@ private theorem exists_code (f : OmegaOne → ℕ → ℕ) :
     exact ⟨ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨mem_aleph1.mpr ⟨_, rfl⟩,
       zfNat_mem_omega n⟩, zfNat_mem_omega _⟩, ξ, n, rfl⟩
 
-private theorem pt_bot : pt ⊥ = ∅ := by
+theorem pt_bot : pt ⊥ = ∅ := by
   refine (ZFSet.eq_empty _).mpr fun z hz ↦ ?_
   obtain ⟨a, rfl⟩ := mem_aleph1.mp ((isOrdinal_aleph1In
     (M := (Set.univ : Set ZFSet.{0}))).isTransitive _ (mem_aleph1.mpr ⟨⊥, rfl⟩) hz)

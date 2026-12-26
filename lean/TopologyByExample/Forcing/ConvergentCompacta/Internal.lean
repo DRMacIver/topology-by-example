@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.IndependentSplitting.Internal
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import all TopologyByExample.Forcing.IndependentSplitting.Internal
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
@@ -37,6 +36,7 @@ namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel
 open TopologyByExample.Forcing (rnd_pureDelta0_pairPairMem)
+open TopologyByExample.Forcing (isOrdinal_omega)
 
 /-- The term with number `j` of the sequence of subsets of `O` coded by `w`. -/
 def row (O w : ZFSet.{u}) (j : ℕ) : Set ZFSet.{u} := {x | x ∈ O ∧ ZFSet.pair (zfNat j) x ∈ w}

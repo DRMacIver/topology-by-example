@@ -8,10 +8,11 @@ module
 public import TopologyByExample.Forcing.CompactnessFails.Bit
 public import TopologyByExample.Forcing.CompactnessFails.Late
 import TopologyByExample.Forcing.Examples.MartinAxiom
-import all TopologyByExample.Forcing.FSRandom.BoundingStep
-import all TopologyByExample.Forcing.QSetIteration.Hit
+import TopologyByExample.Forcing.FSRandom.BoundingStep
+import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.QSetIteration.Limit
 import TopologyByExample.Forcing.QSetIteration.Truth
+import TopologyByExample.Forcing.Internal.NameSubset
 
 /-!
 # Bits from late stages catch rows
@@ -66,7 +67,7 @@ theorem exists_chosen (h : LateSequence M.carrier S δ e)
       ZFSet.pair ξ α ∈ ρ 3 → ZFSet.pair α (ρ 0) ∉ p) :=
     PureDelta0.ball 2 (PureDelta0.ball 2 (PureDelta0.ball 6
       ((PureDelta0.pair_mem 2 0 6).imp (PureDelta0.pair_mem 0 3 1).not)))
-  have hσn' : IsName (B.poset hi).P σ := isName_mono (Book.domain_mono hi hiβ hβδ) hσn
+  have hσn' : IsName (B.poset hi).P σ := isName_of_subset (Book.domain_mono hi hiβ hβδ) hσn
   obtain ⟨E, -, hE, hEt⟩ := exists_forcing_relation M (B.poset hi) (names := [σ])
     (consts := [e, δ]) hT.toPureFormula (singleton_mem hvM)
     (by simpa using ⟨hσ, hσn'⟩) (by simpa using ⟨h.mem, hδM⟩)

@@ -17,9 +17,9 @@ import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.ProperPreservation.Decided
 import TopologyByExample.Forcing.TreePoset.Promise
 import TopologyByExample.Forcing.OmegaOneRandom.FanName
-import all TopologyByExample.Forcing.PartitionForcing.Iterate
-import all TopologyByExample.Forcing.PartitionTight.Iterate
-import all TopologyByExample.Forcing.SouslinFree.Countable.Family
+import TopologyByExample.Forcing.PartitionForcing.Iterate
+import TopologyByExample.Forcing.PartitionTight.Iterate
+import TopologyByExample.Forcing.SouslinFree.Countable.Family
 
 /-!
 # Iterations add no fans

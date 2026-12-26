@@ -8,9 +8,6 @@ module
 public import TopologyByExample.Forcing.Examples.DominatingNumberBase
 public import TopologyByExample.Forcing.Examples.ModelProfiles
 public import TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.Examples.DominatingNumberBase
-import all TopologyByExample.Forcing.Examples.ModelProfiles
-import all TopologyByExample.Forcing.Examples.RandomModel
 
 /-!
 # Internal Cichoń Diagram and Luzin/Sierpiński Foundations
@@ -133,11 +130,11 @@ theorem zfNat_subset_of_le {a b : ℕ} (h : a ≤ b) : zfNat.{u} a ⊆ zfNat.{u}
   exact zfNat_mem_iff.mpr (Nat.lt_of_lt_of_le (zfNat_mem_iff.mp hx) h)
 
 /-- Helper: `∅ ∈ zfNat 2`. -/
-private theorem zero_mem_two : (∅ : ZFSet.{u}) ∈ zfNat.{u} 2 :=
+theorem zero_mem_two : (∅ : ZFSet.{u}) ∈ zfNat.{u} 2 :=
   (zfNat_mem_iff (m := 0) (n := 2)).mpr (by omega)
 
 /-- Helper: every `b ∈ zfNat 2` is either `∅` or `zfNat 1`. -/
-private theorem eq_zero_or_one_of_mem_two {b : ZFSet.{u}} (hb : b ∈ zfNat.{u} 2) :
+theorem eq_zero_or_one_of_mem_two {b : ZFSet.{u}} (hb : b ∈ zfNat.{u} 2) :
     b = ∅ ∨ b = zfNat.{u} 1 := by
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2) hb)
   have hk := zfNat_mem_iff.mp hb
@@ -690,7 +687,7 @@ private theorem zeroTailTree_mem {m : ZFSet.{u}} (hmW : m ∈ ZFSet.omega.{u}) :
       List.getD_cons_succ]) rndBinSeqs_mem
 
 /-- Extend `s ∈ rndBinSeqs` by constant bit `b ∈ 2` up to length `L : ℕ`. -/
-private theorem extend_const_mem_rndBinSeqs {s b : ZFSet.{u}} (hs : s ∈ rndBinSeqs.{u})
+theorem extend_const_mem_rndBinSeqs {s b : ZFSet.{u}} (hs : s ∈ rndBinSeqs.{u})
     (hb : b ∈ zfNat.{u} 2) (L : ℕ) :
     ∃ t ∈ rndBinSeqs.{u}, s ⊆ t ∧ zfNat.{u} L ⊆ dom t ∧
       ∀ j ∈ dom t, j ∉ dom s → ZFSet.pair j b ∈ t := by
@@ -1513,7 +1510,7 @@ theorem existsLuzinSetIn_implies_meagreUniformityEqAleph1In
     TransitiveModel.omega_mem (hasInjectionIn_of_subset hXM hXSubUni) hUniCnt)
 
 /-- Single-Cohen-real forcing poset `(2^{<ω}, ⊇, ∅)` inside `M`. -/
-private def cohenOnePoset (M : Set ZFSet.{u}) [TransitiveModel M] : ForcingPoset M where
+def cohenOnePoset (M : Set ZFSet.{u}) [TransitiveModel M] : ForcingPoset M where
   P := rndBinSeqs.{u}
   le := ZFSet.sep (fun pr => ∃ t ∈ rndBinSeqs.{u}, ∃ s ∈ rndBinSeqs.{u},
       pr = ZFSet.pair t s ∧ s ⊆ t) (ZFSet.prod rndBinSeqs.{u} rndBinSeqs.{u})
@@ -1548,7 +1545,7 @@ private def cohenOnePoset (M : Set ZFSet.{u}) [TransitiveModel M] : ForcingPoset
     exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs, h0B⟩,
       s, hs, ∅, h0B, rfl, fun _ h => (ZFSet.notMem_empty _ h).elim⟩
 
-private theorem cohenOnePoset_le_iff {t s : ZFSet.{u}} :
+theorem cohenOnePoset_le_iff {t s : ZFSet.{u}} :
     (cohenOnePoset M).Le t s ↔ t ∈ rndBinSeqs.{u} ∧ s ∈ rndBinSeqs.{u} ∧ s ⊆ t := by
   unfold ForcingPoset.Le cohenOnePoset
   dsimp only

@@ -11,10 +11,9 @@ public import TopologyByExample.Forcing.ProperModels.Reals
 public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 public import TopologyByExample.Forcing.UnseparatedSteps.StepFamily
 public import TopologyByExample.Forcing.FarRelationRows.AtStages
-import all TopologyByExample.Forcing.Mathias.Basic
+import TopologyByExample.Forcing.Mathias.Basic
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.Examples.PFADefs
-import all TopologyByExample.Forcing.Examples.PFADefs
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperModels.TraceReflect
@@ -118,12 +117,12 @@ theorem inSubmodels_mathias (C : IsCopy R (mathiasPoset V) π) : InSubmodels R (
 /-- The rows of a coding are given by two injections with disjoint ranges. -/
 theorem exists_digits (hp : IsCoding p) : ∃ c₀ c₁, Digits c₀ c₁ ∧ pairRows p = c₀ ∪ c₁ := by
   have h0 := empty_mem_zfNat_two.{u}
-  have h1 := one_mem_zfNat_two.{u}
+  have h1 := zfNat_one_mem_two.{u}
   let c (d : ZFSet.{u}) := ZFSet.pairSep (fun m i ↦ ZFSet.pair (ZFSet.pair m d) i ∈ p)
     ZFSet.omega ZFSet.omega
   have hm {d m i : ZFSet.{u}} (hd : d ∈ zfNat.{u} 2) :
       ZFSet.pair m i ∈ c d ↔ ZFSet.pair (ZFSet.pair m d) i ∈ p := by
-    refine Filling.pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ?_⟩
+    refine pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ?_⟩
     obtain ⟨hmd, hi⟩ := ZFSet.pair_mem_prod.mp (hp.1.1 h)
     exact ⟨(ZFSet.pair_mem_prod.mp hmd).1, hi, h⟩
   have hinj {d : ZFSet.{u}} (hd : d ∈ zfNat.{u} 2) :

@@ -11,10 +11,11 @@ import TopologyByExample.Forcing.CoherentTree.ProductChain
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.InternalForms.Alephs
 import TopologyByExample.Forcing.UniformisingRows.SigmaCentredTower
-import all TopologyByExample.Forcing.Examples.NSVGammaNModel
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerSouslin.Stages
-import all TopologyByExample.Forcing.UniformisingRows.CodedTower
+import TopologyByExample.Forcing.Examples.NSVGammaNModel
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerSouslin.Stages
+import TopologyByExample.Forcing.UniformisingRows.CodedTower
+import TopologyByExample.Forcing.Boolean.ChainCondition
 
 /-!
 # A tower with Martin's axiom from a ccc product
@@ -280,7 +281,7 @@ theorem hasCCC_souslinTree_prod
         ((PureDelta0.isPair 3 2 4).and ((PureDelta0.isPair 1 0 2).and
           (PureDelta0.isPair 0 3 5))))))).toDefinable2 (M := N) [S, R.P, U.P, hP.poset.P]
             (by simp [hS, R.P_mem, hUP, hVN hP.poset.P_mem])).of_iff fun _ _ ↦ Iff.rfl
-    refine hasCCC_of_reflects (b3_prod_hasCCC_of_sigmaCentred (hP.poset.lift hVN) Y
+    refine HasCCC.of_relation (b3_prod_hasCCC_of_sigmaCentred (hP.poset.lift hVN) Y
       hsc.isSigmaCentredIn (b3SouslinTreePoset_hasCCC S hS hST)) hr (fun x hx ↦ ?_) ?_
     · obtain ⟨t, ht, b, hb, rfl⟩ := ZFSet.mem_prod.mp hx
       obtain ⟨x', hx', p, hp, rfl⟩ := ZFSet.mem_prod.mp hb

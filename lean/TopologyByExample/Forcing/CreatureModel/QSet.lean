@@ -64,7 +64,7 @@ theorem IsFamily.existsQSetIn_of_codesAlong (hx : IsFamily V P x)
   have hA : A ∈ V := pairSep_mem (by zfdef) h1 hω
   have hAi {l k : ZFSet.{u}} : ZFSet.pair l k ∈ A ↔ l ∈ aleph1In V ∧ k ∈ ZFSet.omega ∧
       ∃ j ∈ ZFSet.omega.{u}, ∃ a ∈ ZFSet.omega.{u}, ZFSet.pair l (ZFSet.pair j a) ∈ x ∧
-        ZFSet.pair (ZFSet.pair j a) k ∈ c := Filling.pair_mem_pairSep
+        ZFSet.pair (ZFSet.pair j a) k ∈ c := pair_mem_pairSep
   -- The number of the pair which the function with index `l` has at `j`.
   have hv (l : ZFSet.{u}) (hl : l ∈ aleph1In V) (j : ℕ) : ∃ a k : ℕ,
       (∀ b, ZFSet.pair l (ZFSet.pair (zfNat j) b) ∈ x ↔ b = zfNat a) ∧

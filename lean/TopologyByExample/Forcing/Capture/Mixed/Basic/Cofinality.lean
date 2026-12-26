@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Mixed.Basic.Context
 public import TopologyByExample.Forcing.Capture.Frame.Events.Indexed
 public import TopologyByExample.Forcing.Sacks.Luzin
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # Countable cofinality along the horizontal forcing
@@ -87,7 +88,7 @@ theorem short_in (hk : Model V θ K) (hi : i ∈ K) (hh : Short V i) :
     (∀ z ∈ A, z ∈ i) ∧ IsInjection A ZFSet.omega g ∧ i = ZFSet.sUnion A
   obtain ⟨_, hy, A, g, rfl, hs', hinj, hu⟩ := find_in hk
     (PureDelta0.bex_pair 0 ((PureDelta0.ball 1 (PureDelta0.mem 0 4)).and
-      ((pureDelta0_isInjection 1 4 0).and (PureDelta0.isSUnion 1 3))))
+      ((PureDelta0.isInjection 1 4 0).and (PureDelta0.isSUnion 1 3))))
     (ρ := fun | 0 => i | _ => ZFSet.omega) (by rintro (_ | _) <;> assumption)
     (S := S) (fun _ _ ↦ Iff.rfl)
     ⟨_, pair_mem_heredCardLtIn hk.mem hk.regular hk.omega hX hf', _, _, rfl,

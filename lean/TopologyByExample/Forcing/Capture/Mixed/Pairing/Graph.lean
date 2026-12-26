@@ -70,7 +70,7 @@ theorem graph_mem (hg : IsGeneric P G) (hk : K ∈ M.carrier) (hn : N ∈ M.carr
 theorem mem_graph (hg : IsGeneric P G) :
     ZFSet.pair x y ∈ graph P K N h G ↔
       ∃ τ ∈ names P K, ∃ σ ∈ names P N, ZFSet.pair τ σ ∈ h ∧ x = val G τ ∧ y = val G σ := by
-  rw [graph, Filling.pair_mem_pairSep]
+  rw [graph, pair_mem_pairSep]
   refine ⟨fun h ↦ h.2.2, fun h ↦ ⟨?_, ?_, h⟩⟩
   · obtain ⟨_, ht, _, _, _, he, _⟩ := h
     exact (mem_genericSubmodel_iff _ hg.one_mem).mpr

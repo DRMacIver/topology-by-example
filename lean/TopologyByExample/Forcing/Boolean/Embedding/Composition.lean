@@ -43,29 +43,25 @@ theorem ext {i j : CompleteEmbedding P Q}
   cases j
   congr
 
-theorem idFunc_apply {a p : ZFSet.{u}} (hp : p ∈ a) : apply (idFunc a) p = p :=
-  apply_eq_of_mem (isFunction_of_isFunc (isBijection_idFunc a).1.1)
-    (pair_mem_idFunc.mpr ⟨hp, rfl⟩)
-
 /-- Identity embedding, coded in the ground model. -/
 def id (P : ForcingPoset M) : CompleteEmbedding P P where
   fn := idFunc P.P
   fn_mem := idFunc_mem P.P_mem
   isFunc := (isBijection_idFunc P.P).1.1
-  map_one := idFunc_apply P.one_mem_P
+  map_one := apply_idFunc P.one_mem_P
   mono := by
     intro p hp q hq h
-    rwa [idFunc_apply hp, idFunc_apply hq]
+    rwa [apply_idFunc hp, apply_idFunc hq]
   incompat := by
     intro p hp q hq h
-    rwa [idFunc_apply hp, idFunc_apply hq]
+    rwa [apply_idFunc hp, apply_idFunc hq]
   reduction := by
     intro p hp
     refine ⟨p, hp, fun q hq h ↦ ?_⟩
-    rw [idFunc_apply hq]
+    rw [apply_idFunc hq]
     exact .of_le h
 
-theorem id_apply {p : ZFSet.{u}} (hp : p ∈ P.P) : apply (id P).fn p = p := idFunc_apply hp
+theorem id_apply {p : ZFSet.{u}} (hp : p ∈ P.P) : apply (id P).fn p = p := apply_idFunc hp
 
 variable (j : CompleteEmbedding Q R) (i : CompleteEmbedding P Q)
 

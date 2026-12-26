@@ -8,7 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Local
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Finite
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Splice
-import all TopologyByExample.Forcing.CoherentTree.Branches
+import TopologyByExample.Forcing.CoherentTree.Branches
 
 /-!
 # Increasing bounds along branches

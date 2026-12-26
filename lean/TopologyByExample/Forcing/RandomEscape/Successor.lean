@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FSRandom.BoundingStep
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.FSRandom.TreeSpec
-import all TopologyByExample.Forcing.FSRandom.Spec
-import all TopologyByExample.Forcing.FSRandom.BoundingStep
+import TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.FSRandom.TreeSpec
+import TopologyByExample.Forcing.FSRandom.Spec
 
 /-!
 # Carrying a condition through one random stage

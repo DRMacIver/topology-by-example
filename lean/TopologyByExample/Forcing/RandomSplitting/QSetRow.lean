@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.RandomSplitting.Reals
 import TopologyByExample.Forcing.Constructible.Axioms
@@ -19,9 +18,8 @@ import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerIteration.Poset
 
 /-!
 # The independent splitting principle with `non(ℳ) = ℵ₁` and an uncountable `Q`-set
@@ -139,7 +137,7 @@ theorem exists_isCodingSetup (M₀ M : CTM.{u}) (hs : M₀.carrier ⊆ M.carrier
       intro ξ hξ η hη
       rw [hO] at hξ hη
       rw [hQ]
-      refine Filling.pair_mem_pairSep.trans ⟨fun ⟨_, _, h⟩ ↦ ?_, ?_⟩
+      refine pair_mem_pairSep.trans ⟨fun ⟨_, _, h⟩ ↦ ?_, ?_⟩
       · obtain ⟨p, hp, -⟩ := hcf.2 ξ hξ
         obtain ⟨q, hq, -⟩ := hcf.2 η hη
         rw [apply_eq_of_mem hcF hp, apply_eq_of_mem hcF hq] at h

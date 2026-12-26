@@ -12,9 +12,9 @@ import TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.AlphaModels.StringSplitting
-import all TopologyByExample.Forcing.JointProfiles.SouslinFree
-import all TopologyByExample.Forcing.PowerCollapse.Sequences
-import all TopologyByExample.Forcing.AlphaModels.SummableModels
+import TopologyByExample.Forcing.JointProfiles.SouslinFree
+import TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.AlphaModels.SummableModels
 
 /-!
 # Models without Souslin trees and without small hitting subfamilies

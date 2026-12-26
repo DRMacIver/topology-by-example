@@ -15,7 +15,7 @@ import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import all TopologyByExample.Forcing.ProperModels.TreeIterand
+import TopologyByExample.Forcing.ProperModels.TreeIterand
 
 /-!
 # A partition into `ℵ₁` closed sets with Souslin's hypothesis

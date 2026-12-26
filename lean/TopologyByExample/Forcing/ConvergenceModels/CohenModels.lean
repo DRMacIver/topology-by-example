@@ -13,10 +13,10 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart1
-import all TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import all TopologyByExample.Forcing.Examples.ModelProfiles
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Examples.ModelProfiles
+import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.Universe.Partition
 
 /-!
 # Cohen models with the splitting columns condition

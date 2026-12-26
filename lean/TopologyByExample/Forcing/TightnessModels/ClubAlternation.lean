@@ -16,9 +16,9 @@ import TopologyByExample.Forcing.SilverModels.FreeStages
 import TopologyByExample.Forcing.SuppliedRates.Base
 import TopologyByExample.Forcing.SuppliedRates.Splitting
 import TopologyByExample.Forcing.SuppliedRates.TotallyProper
-import all TopologyByExample.Forcing.MeasuredModel.Rows
-import all TopologyByExample.Forcing.SuppliedRates.Large
-import all TopologyByExample.Forcing.TightnessModels.FamilyTasks
+import TopologyByExample.Forcing.MeasuredModel.Rows
+import TopologyByExample.Forcing.SuppliedRates.Large
+import TopologyByExample.Forcing.MeasuredModel.Param
 
 /-!
 # Laver forcing, splitting posets and posets for codes

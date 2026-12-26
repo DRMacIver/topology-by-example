@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.Tail
 public import TopologyByExample.Forcing.RandomGuess.Extension
-import all TopologyByExample.Forcing.PartitionTight.Tail
 import TopologyByExample.Forcing.LaverHitting.SuccessorSwap
 import TopologyByExample.Forcing.PPoint.LimitOrder
 

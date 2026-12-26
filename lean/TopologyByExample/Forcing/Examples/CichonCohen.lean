@@ -6,10 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.DominatingNumberBase
-import all TopologyByExample.Forcing.Examples.ModelProfiles
-import all TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.Examples.DominatingNumberBase
+import TopologyByExample.Forcing.Examples.ModelProfiles
+import TopologyByExample.Forcing.Examples.RandomModel
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # Internal Rothberger Decomposition, CH Constructions, and Cohen Model 2 Certifications
@@ -57,14 +58,14 @@ private theorem pureDelta0_isAddTwo (x y : ℕ) :
   PureDelta0.bex y ((PureDelta0.isSucc (x + 1) 0).and (PureDelta0.isSucc 0 (y + 1)))
 
 /-- Helper: `s` disagrees with `y` at coordinate `a` (both `0/1`-valued). -/
-private def bitsDifferAt (s y a : ZFSet.{u}) : Prop :=
+def bitsDifferAt (s y a : ZFSet.{u}) : Prop :=
   (ZFSet.pair a (zfNat.{u} 1) ∈ s ∧ ZFSet.pair a ∅ ∈ y) ∨
   (ZFSet.pair a ∅ ∈ s ∧ ZFSet.pair a (zfNat.{u} 1) ∈ y)
 
 /-- Bitwise-XOR Rothberger tree `xorRothTree π y k`: finite binary sequences `s ∈ 2^{<ω}` such
 that for every `m ≥ k`, whenever the entire `(m + 2)`-element block `{π(m, j) | j < m + 2}` lies
 in `dom s`, `s` differs from `y` at some coordinate in that block. -/
-private def xorRothTree (π y k : ZFSet.{u}) : ZFSet.{u} :=
+def xorRothTree (π y k : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun s =>
     ∀ m ∈ ZFSet.omega.{u}, k ⊆ m →
       (∀ j ∈ insert (insert m m) (insert m m),
@@ -75,7 +76,7 @@ private def xorRothTree (π y k : ZFSet.{u}) : ZFSet.{u} :=
 
 /-- `PureDelta0` core predicate for `s ∈ xorRothTree π y k` (assuming `s ∈ rndBinSeqs`).
 Env indices: `0=s, 1=ω, 2=k, 3=π, 4=1, 5=∅, 6=y`. -/
-private theorem pureDelta0_xorRothCore :
+theorem pureDelta0_xorRothCore :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       ∀ m ∈ ρ 1, ρ 2 ⊆ m →
         ∀ m2 ∈ ρ 1, (∃ z ∈ m2, z = insert m m ∧ m2 = insert z z) →
@@ -90,7 +91,7 @@ private theorem pureDelta0_xorRothCore :
           (((PureDelta0.pair_mem 0 8 4).and (PureDelta0.pair_mem 0 9 10)).or
            ((PureDelta0.pair_mem 0 9 4).and (PureDelta0.pair_mem 0 8 10))))))))))
 
-private theorem xorRothCore_iff {s k π y : ZFSet.{u}} :
+theorem xorRothCore_iff {s k π y : ZFSet.{u}} :
     (∀ m ∈ ZFSet.omega.{u}, k ⊆ m →
       ∀ m2 ∈ ZFSet.omega.{u}, (∃ z ∈ m2, z = insert m m ∧ m2 = insert z z) →
         (∀ j ∈ m2, ∃ a ∈ dom s, ZFSet.pair (ZFSet.pair m j) a ∈ π) →
@@ -252,7 +253,7 @@ private theorem extend_agree_with_y {s y : ZFSet.{u}} (hs : s ∈ rndBinSeqs.{u}
     fun a ha haNot b hb hab => ZFSet.mem_union.mpr (Or.inr (ZFSet.mem_sep.mpr
       ⟨hab, a, dom_eq_of_isFunc htF ▸ ha, hdomS ▸ haNot, b, hb, rfl⟩))⟩
 
-private theorem xorRothTree_isNowhereDense {π y k : ZFSet.{u}}
+theorem xorRothTree_isNowhereDense {π y k : ZFSet.{u}}
     (hπInj : IsInjection (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}) ZFSet.omega.{u} π)
     (hyF : ZFSet.IsFunc ZFSet.omega.{u} (zfNat.{u} 2) y)
     (hkW : k ∈ ZFSet.omega.{u}) :
@@ -548,7 +549,7 @@ private theorem xorRothTree_density {π y : ZFSet.{u}}
 
 /-- Symmetry of `InTreeBody` for `xorRothTree`:
 `x ∈ [xorRothTree π y k] ↔ y ∈ [xorRothTree π x k]`. -/
-private theorem xorRothTree_inTreeBody_symm {π x y k : ZFSet.{u}}
+theorem xorRothTree_inTreeBody_symm {π x y k : ZFSet.{u}}
     (hxF : ZFSet.IsFunc ZFSet.omega.{u} (zfNat.{u} 2) x)
     (hyF : ZFSet.IsFunc ZFSet.omega.{u} (zfNat.{u} 2) y) :
     InTreeBody x (xorRothTree π y k) → InTreeBody y (xorRothTree π x k) := by
@@ -584,7 +585,7 @@ private theorem xorRothTree_inTreeBody_symm {π x y k : ZFSet.{u}}
     exact Or.inl ⟨h1s, h0x⟩
 
 /-- Helper: construct the null code `c_x(k) = xorRothTree π x k` inside `M`. -/
-private theorem exists_xorRothCode {π x : ZFSet.{u}} (hπM : π ∈ M)
+theorem exists_xorRothCode {π x : ZFSet.{u}} (hπM : π ∈ M)
     (hπInj : IsInjection (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}) ZFSet.omega.{u} π)
     (hxM : x ∈ M) (hxF : ZFSet.IsFunc ZFSet.omega.{u} (zfNat.{u} 2) x) :
     ∃ cx ∈ M, ZFSet.IsFunc ZFSet.omega.{u} (TransitiveModel.powersetIn M rndBinSeqs.{u}) cx ∧
@@ -846,7 +847,7 @@ theorem existsSierpinskiSetIn_implies_meagreCoveringEqAleph1In
 
 /-- Baire category theorem in `2^ω` inside `M`: every countable family of nowhere-dense trees in
 `M` is avoided by some Cantor real `x ∈ cantorRealsIn M`. -/
-private theorem baire_avoid_countable_nwd {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M)
+theorem baire_avoid_countable_nwd {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M)
     (hℱCnt : IsCountableIn M ℱ) (hℱNwd : ∀ T ∈ ℱ, IsNowhereDenseTree T) :
     ∃ x ∈ cantorRealsIn M, ∀ T ∈ ℱ, ¬ InTreeBody x T := by
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
@@ -943,15 +944,15 @@ private theorem baire_avoid_countable_nwd {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M)
     exact ⟨z0, hz0In, fun T hT => (hEmp T hT).elim⟩
 
 /-- The closed singleton tree `{s ∈ 2^{<ω} | s ⊆ y}` of a Cantor real `y`. -/
-private def singletonTree (y : ZFSet.{u}) : ZFSet.{u} :=
+def singletonTree (y : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun s => s ⊆ y) rndBinSeqs.{u}
 
-private theorem singletonTree_mem {y : ZFSet.{u}} (hyM : y ∈ M) : singletonTree y ∈ M := by
+theorem singletonTree_mem {y : ZFSet.{u}} (hyM : y ∈ M) : singletonTree y ∈ M := by
   have hD1 := (PureDelta0.subset 0 1).toDefinable1 (M := M) [y] (by simp [hyM])
   exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
     simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero]) rndBinSeqs_mem
 
-private theorem singletonTree_isNowhereDense {y : ZFSet.{u}}
+theorem singletonTree_isNowhereDense {y : ZFSet.{u}}
     (hyF : ZFSet.IsFunc ZFSet.omega.{u} (zfNat.{u} 2) y) :
     IsNowhereDenseTree (singletonTree y) := by
   classical
@@ -1820,7 +1821,7 @@ private theorem nullCodesIn_mem : nullCodesIn M ∈ M := by
   exact hSepM
 
 /-- Cardinality of `funsIn M ω (𝒫^M(ω))`: it injects into `𝒫^M(ω × ω)` in `M`. -/
-private theorem hasInjectionIn_funsIn_omega_powerset_omega :
+theorem hasInjectionIn_funsIn_omega_powerset_omega :
     HasInjectionIn M
       (TransitiveModel.funsIn M ZFSet.omega.{u} (TransitiveModel.powersetIn M ZFSet.omega.{u}))
       (TransitiveModel.powersetIn M (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) := by
@@ -2329,14 +2330,14 @@ section CohenCichon
 
 /-- The `ξ`-th Cohen real in the generic extension `M[G]` of `Add(ω, κ)`, as a function
 `ω → 2`. -/
-private def cohenReal (M : CTM.{u}) {κ : ZFSet.{u}} (hκM : κ ∈ M.carrier)
+def cohenReal (M : CTM.{u}) {κ : ZFSet.{u}} (hκM : κ ∈ M.carrier)
     (G : Set ZFSet.{u}) (ξ : ZFSet.{u}) : ZFSet.{u} :=
   let F := ZFSet.sUnion (genericSet (cohenPoset M.carrier κ hκM) G)
   ZFSet.sep (fun pr => ∃ m ∈ ZFSet.omega.{u}, ∃ b ∈ zfNat.{u} 2,
     pr = ZFSet.pair m b ∧ ZFSet.pair (ZFSet.pair ξ m) b ∈ F)
     (ZFSet.prod ZFSet.omega.{u} (zfNat.{u} 2))
 
-private theorem mem_cohenReal (M : CTM.{u}) {κ ξ : ZFSet.{u}}
+theorem mem_cohenReal (M : CTM.{u}) {κ ξ : ZFSet.{u}}
     (hκM : κ ∈ M.carrier) {G : Set ZFSet.{u}} {pr : ZFSet.{u}} :
     pr ∈ cohenReal M hκM G ξ ↔
       pr ∈ ZFSet.prod ZFSet.omega.{u} (zfNat.{u} 2) ∧
@@ -2346,7 +2347,7 @@ private theorem mem_cohenReal (M : CTM.{u}) {κ ξ : ZFSet.{u}}
   unfold cohenReal
   exact ZFSet.mem_sep
 
-private theorem cohenReal_mem_cantorRealsIn (M : CTM.{u}) {κ ξ : ZFSet.{u}}
+theorem cohenReal_mem_cantorRealsIn (M : CTM.{u}) {κ ξ : ZFSet.{u}}
     (hκM : κ ∈ M.carrier) (hξκ : ξ ∈ κ)
     {G : Set ZFSet.{u}} (hG : IsGeneric (cohenPoset M.carrier κ hκM) G) :
     let MG := (M.extend (cohenPoset M.carrier κ hκM) hG).carrier
@@ -2453,7 +2454,7 @@ private theorem cohenReal_mem_cantorRealsIn (M : CTM.{u}) {κ ξ : ZFSet.{u}}
       ZFSet.mem_sUnion.mpr ⟨p, (mem_genericSet hG.subset).mpr hpG, hmp⟩⟩⟩
 
 /-- Union of a family `S ↪ λ` of countable sets injects into `λ` for any infinite ordinal `λ`. -/
-private theorem hasInjectionIn_sUnion_countable_of_inj {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem hasInjectionIn_sUnion_countable_of_inj {M : Set ZFSet.{u}} [TransitiveModel M]
     {S lam : ZFSet.{u}} (hSM : S ∈ M) (hLamM : lam ∈ M) (hLamOrd : lam.IsOrdinal)
     (hWSub : ZFSet.omega.{u} ⊆ lam) (hSInj : HasInjectionIn M S lam)
     (hMemCnt : ∀ A ∈ S, IsCountableIn M A) :
@@ -2478,7 +2479,7 @@ private theorem hasInjectionIn_sUnion_countable_of_inj {M : Set ZFSet.{u}} [Tran
 /-- General coordinate-support cardinality bound for a nice-name antichain family
 `Φ : Dom → antichainsIn M (Add(ω, κ))`: if `Dom ↪ λ` for an infinite ordinal `λ ∈ M`, then the
 coordinate support `I ⊆ κ` of `Φ` lies in `M` and injects into `λ`. -/
-private theorem cohenPoset_support_card_le {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem cohenPoset_support_card_le {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ Dom lam Φ : ZFSet.{u}} (hκM : κ ∈ M) (hDomM : Dom ∈ M) (hLamM : lam ∈ M)
     (hLamOrd : lam.IsOrdinal) (hWSub : ZFSet.omega.{u} ⊆ lam)
     (hDomInj : HasInjectionIn M Dom lam)

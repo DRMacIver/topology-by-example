@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.SequentialModels.FreeFormula
 public import TopologyByExample.Forcing.SequentialModels.CodedOrder
 public import TopologyByExample.Forcing.SequentialModels.MartinIterand
 import TopologyByExample.Forcing.Boolean.Inclusion
-import all TopologyByExample.Forcing.SequentialModels.MartinIterand
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # The two steps which add a free sequence
@@ -225,7 +225,7 @@ theorem stepF_iff (h0 : ∅ ∈ X) (hX : X ∈ N.carrier) (hr : r ∈ N.carrier)
 
 theorem orderPoset_trivial (hX : X ∈ N.carrier) (hr : r ∈ N.carrier) (h : IsOrderOn X r)
     (hr' : r = trivialOrder) : orderPoset hX hr h = onePoset N.carrier := by
-  refine ForcingPoset.eq_of_data (ZFSet.ext fun x ↦ ?_) hr' rfl
+  refine ForcingPoset.ext_fields (ZFSet.ext fun x ↦ ?_) hr' rfl
   subst hr'
   rw [mem_orderPoset, and_iff_right_of_imp fun h' ↦ (ZFSet.pair_mem_prod.mp (h.1 h')).1]
   refine ZFSet.mem_singleton.trans (ZFSet.pair_inj.trans ?_)

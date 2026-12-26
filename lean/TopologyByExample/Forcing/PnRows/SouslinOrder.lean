@@ -9,12 +9,13 @@ public import TopologyByExample.Forcing.CoveredNodes.TwoSteps
 public import TopologyByExample.Forcing.PnRows.SetNames
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
 public import TopologyByExample.Forcing.HechlerSouslin.Traces
-import all TopologyByExample.Forcing.CoveredNodes.Delta
+import TopologyByExample.Forcing.CoveredNodes.Delta
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.Internal.Selector
-import all TopologyByExample.Forcing.CoherentTree.Poset
-import all TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.CoherentTree.Poset
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.CohenSymmetry.Finite
 
 /-!
 # Souslin orders on the first uncountable ordinal and orders which destroy them

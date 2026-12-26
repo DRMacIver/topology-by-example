@@ -8,9 +8,8 @@ module
 public import TopologyByExample.Forcing.FSRandom.Real
 public import TopologyByExample.Forcing.Examples.ModelProfiles
 public import TopologyByExample.Forcing.Examples.CichonCohen
-import all TopologyByExample.Forcing.Examples.CichonCohen
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.FSRandom.TreeSpec
+import TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.FSRandom.TreeSpec
 import TopologyByExample.Forcing.Iteration.CaptureFamilies
 
 /-!
@@ -277,7 +276,7 @@ private def fsSuccStep (α : ZFSet.{u}) : ℕ → ZFSet.{u}
 
 /-- Helper: construct inside `M` the `ω`-sequence `seqα : ω → ω₂^M` starting at `α ∈ ω₂^M` and
 iterating ordinal successor `γ ↦ insert γ γ`. -/
-private theorem exists_fsRandom_succSeq {α : ZFSet.{u}} (hα2 : α ∈ aleph2In M) :
+theorem exists_fsRandom_succSeq {α : ZFSet.{u}} (hα2 : α ∈ aleph2In M) :
     ∃ seqα ∈ M, ZFSet.IsFunc ZFSet.omega.{u} (aleph2In M) seqα ∧
       apply seqα (zfNat.{u} 0) = α ∧
       (∀ n : ℕ, apply seqα (zfNat.{u} (n + 1)) =
@@ -555,7 +554,7 @@ private theorem fsRandomCohenReal_mem_cantorRealsIn (M : CTM.{u})
 
 /-- Helper: inserting a fresh coordinate `(γ, ξ)` (`γ ∉ dom p`) into `p ∈ fsDomain M ω₂^M`
 produces a stronger condition `insert (γ, ξ) p ≤_{ω₂} p` whenever every stage is a preorder. -/
-private theorem fsIter_insert_fresh_le (M : CTM.{u}) {book p γ ξ : ZFSet.{u}}
+theorem fsIter_insert_fresh_le (M : CTM.{u}) {book p γ ξ : ZFSet.{u}}
     (hBookM : book ∈ M.carrier)
     (hBookFunc : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
     (hAllGood : ∀ δ ∈ aleph2In M.carrier,
@@ -1012,7 +1011,7 @@ private theorem fsRandom_cohen_extend_tail (M : CTM.{u})
 
 /-- Helper: any finite-support condition `p ∈ fsDomain M ω₂^M` avoids `seqα k` for all
 sufficiently large `k : ℕ`. -/
-private theorem fsRandom_exists_bound_dom_seq {seqα p : ZFSet.{u}}
+theorem fsRandom_exists_bound_dom_seq {seqα p : ZFSet.{u}}
     (hSeqLt : ∀ m n : ℕ, m < n → apply seqα (zfNat.{u} m) ∈ apply seqα (zfNat.{u} n))
     (hpP : p ∈ fsDomain M (aleph2In M)) :
     ∃ N : ℕ, ∀ k : ℕ, N ≤ k → apply seqα (zfNat.{u} k) ∉ dom p := by

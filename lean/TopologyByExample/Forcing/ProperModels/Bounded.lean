@@ -10,8 +10,9 @@ public import TopologyByExample.Forcing.Miller.Uniform
 public import TopologyByExample.Forcing.TreePoset.Stage
 import TopologyByExample.Forcing.Miller.Stage
 import TopologyByExample.Forcing.Boolean.Inclusion
-import all TopologyByExample.Forcing.QSetIteration.Bookkeeping
-import all TopologyByExample.Forcing.Examples.LaverModel
+import TopologyByExample.Forcing.QSetIteration.Bookkeeping
+import TopologyByExample.Forcing.Examples.LaverModel
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # Iterands with hereditarily countable conditions
@@ -469,7 +470,7 @@ def spec {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ) : C
 theorem supplies_spec {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ) :
     Supplies (D.spec hκ ho) fun N Q ↦ ∃ h : M.carrier ⊆ N.carrier, Q = D.poset h := by
   intro β _ P ho Q h₁ h₂ h₃ K hK
-  refine ⟨subset_genericExtension P hK.one_mem, ForcingPoset.eq_of_data ?_ ?_ ?_⟩
+  refine ⟨subset_genericExtension P hK.one_mem, ForcingPoset.ext_fields ?_ ?_ ?_⟩
   · exact (Q.eval_P hK).trans (h₁ ▸ D.val_stageQP P ho hK _)
   · exact (Q.eval_le hK).trans (h₂ ▸ D.val_stageQle P ho hK _)
   · exact (Q.eval_one hK).trans (h₃ ▸ val_empty K)

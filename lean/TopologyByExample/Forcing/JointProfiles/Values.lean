@@ -13,7 +13,7 @@ import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.Universe.Splitting
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # Profiles from the values of the invariants

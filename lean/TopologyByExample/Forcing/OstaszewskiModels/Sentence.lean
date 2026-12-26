@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FillingAxiom.Consistent
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.OstaszewskiModels.Ground
 public import TopologyByExample.Forcing.OstaszewskiModels.Guess
 public import TopologyByExample.Forcing.LindelofCones.Syntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import all TopologyByExample.Forcing.FillingAxiom.Consistent
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # A sentence for the guessing principle
@@ -22,7 +22,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -37,12 +37,12 @@ namespace Runs
 /-! ### A sentence -/
 
 /-- A bounded characterization of the set of finite subsets of an ordinal. -/
-private def FinsAt (W Φ : ZFSet.{u}) : Prop :=
+def FinsAt (W Φ : ZFSet.{u}) : Prop :=
   (∃ y ∈ Φ, y = ∅) ∧ (∀ y ∈ Φ, y ⊆ W) ∧
   (∀ y ∈ Φ, ∀ x ∈ W, ∃ z ∈ Φ, x ∈ z ∧ y ⊆ z ∧ ∀ u ∈ z, u = x ∨ u ∈ y) ∧
   ∀ y ∈ Φ, y = ∅ ∨ ∃ x ∈ y, ∃ z ∈ Φ, z ⊆ y ∧ z ⊆ x ∧ ∀ u ∈ y, u = x ∨ u ∈ z
 
-private theorem fins_def (W Φ : ℕ) :
+theorem fins_def (W Φ : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ FinsAt (ρ W) (ρ Φ)) :=
   (PureDelta0.bex Φ (PureDelta0.isEmpty 0)).and
     ((PureDelta0.ball Φ (PureDelta0.subset 0 (W + 1))).and
@@ -71,7 +71,7 @@ private theorem exists_greatest {W : ZFSet.{u}} (hW : ZFSet.IsOrdinal W) {S : Se
       rcases h y hy with h'' | rfl
       exacts [hao.isTransitive.mem_trans h'' h', h']
 
-private theorem finsAt_iff {W Φ : ZFSet.{u}} (hW : ZFSet.IsOrdinal W) :
+theorem finsAt_iff {W Φ : ZFSet.{u}} (hW : ZFSet.IsOrdinal W) :
     FinsAt W Φ ↔ IsFins W Φ := by
   constructor
   · rintro ⟨⟨_, h0, rfl⟩, hs, hi, hm⟩
@@ -199,16 +199,16 @@ section Bridge
 open Filling
 
 /-- The set given by a finite set of countable ordinals. -/
-private noncomputable def fs (s : Finset OmegaOne) : ZFSet.{0} :=
+noncomputable def fs (s : Finset OmegaOne) : ZFSet.{0} :=
   ZFSet.sep (fun z ↦ ∃ a ∈ s, pt a = z) (aleph1In (Set.univ : Set ZFSet.{0}))
 
 private theorem pt_mem (a : OmegaOne) : pt a ∈ aleph1In (Set.univ : Set ZFSet.{0}) :=
   mem_aleph1.mpr ⟨a, rfl⟩
 
-private theorem mem_fs {s : Finset OmegaOne} {z : ZFSet.{0}} : z ∈ fs s ↔ ∃ a ∈ s, pt a = z :=
+theorem mem_fs {s : Finset OmegaOne} {z : ZFSet.{0}} : z ∈ fs s ↔ ∃ a ∈ s, pt a = z :=
   ZFSet.mem_sep.trans ⟨And.right, fun ⟨a, ha, h⟩ ↦ ⟨h ▸ pt_mem a, a, ha, h⟩⟩
 
-private theorem pt_mem_fs {s : Finset OmegaOne} {a : OmegaOne} : pt a ∈ fs s ↔ a ∈ s :=
+theorem pt_mem_fs {s : Finset OmegaOne} {a : OmegaOne} : pt a ∈ fs s ↔ a ∈ s :=
   mem_fs.trans ⟨fun ⟨_, hb, h⟩ ↦ pt_injective h ▸ hb, fun h ↦ ⟨a, h, rfl⟩⟩
 
 private theorem fs_subset {s t : Finset OmegaOne} : fs s ⊆ fs t ↔ s ⊆ t := by
@@ -216,13 +216,13 @@ private theorem fs_subset {s t : Finset OmegaOne} : fs s ⊆ fs t ↔ s ⊆ t :=
   obtain ⟨a, ha, rfl⟩ := mem_fs.mp hz
   exact pt_mem_fs.mpr (h ha)
 
-private theorem fs_injective : Function.Injective fs := fun _ _ h ↦
+theorem fs_injective : Function.Injective fs := fun _ _ h ↦
   (fs_subset.mp fun _ hz ↦ h ▸ hz).antisymm (fs_subset.mp fun _ hz ↦ h ▸ hz)
 
 variable {Φ S a F : ZFSet.{0}} {H : OmegaOne → ℕ → Finset OmegaOne} {b : ℕ → ℕ}
   {f : Finset OmegaOne → Finset OmegaOne}
 
-private theorem mem_fins (hΦ : IsFins (aleph1In Set.univ) Φ) {y : ZFSet.{0}} :
+theorem mem_fins (hΦ : IsFins (aleph1In Set.univ) Φ) {y : ZFSet.{0}} :
     y ∈ Φ ↔ ∃ s, fs s = y := by
   classical
   constructor
@@ -240,7 +240,7 @@ private theorem mem_fins (hΦ : IsFins (aleph1In Set.univ) Φ) {y : ZFSet.{0}} :
   · rintro ⟨s, rfl⟩
     exact (hΦ _).mpr ⟨ZFSet.sep_subset, (s.finite_toSet.image pt).subset fun z hz ↦ mem_fs.mp hz⟩
 
-private theorem fs_mem (hΦ : IsFins (aleph1In Set.univ) Φ) (s : Finset OmegaOne) : fs s ∈ Φ :=
+theorem fs_mem (hΦ : IsFins (aleph1In Set.univ) Φ) (s : Finset OmegaOne) : fs s ∈ Φ :=
   (mem_fins hΦ).mpr ⟨s, rfl⟩
 
 private theorem escapes_iff (hΦ : IsFins (aleph1In Set.univ) Φ)
@@ -264,7 +264,7 @@ private theorem escapes_iff (hΦ : IsFins (aleph1In Set.univ) Φ)
       obtain ⟨s, rfl⟩ := (mem_fins hΦ).mp hy
       obtain ⟨t, rfl⟩ := (mem_fins hΦ).mp hz
       obtain ⟨u, rfl⟩ := (mem_fins hΦ).mp hv
-      refine ⟨n, ((zfNat_mem_zfNat_iff _ _).mp hmn).le, (ha _ _).mp hnl, ?_⟩
+      refine ⟨n, (zfNat_mem_iff.mp hmn).le, (ha _ _).mp hnl, ?_⟩
       rw [(hS _ _ _).mp hny, (hS _ (n + 1) _).mp hnz, (hF _ _).mp hyv]
       exact fs_subset.mp hvz
   · rintro ⟨hω, h⟩
@@ -282,7 +282,7 @@ private theorem escapes_iff (hΦ : IsFins (aleph1In Set.univ) Φ)
     · obtain ⟨l, rfl⟩ := mem_omega_iff.mp hl
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
       obtain ⟨n, hn, hnl, hsub⟩ := h.catches l (m + 1)
-      exact ⟨_, zfNat_mem_omega n, (zfNat_mem_zfNat_iff _ _).mpr hn, (ha _ _).mpr hnl, _,
+      exact ⟨_, zfNat_mem_omega n, zfNat_mem_iff.mpr hn, (ha _ _).mpr hnl, _,
         fs_mem hΦ _, _, fs_mem hΦ _, (hS _ _ _).mpr rfl, ⟨_, zfNat_mem_omega (n + 1), rfl,
           (hS _ (n + 1) _).mpr rfl⟩, _, fs_mem hΦ _, (hF _ _).mpr rfl, fs_subset.mpr hsub⟩
 

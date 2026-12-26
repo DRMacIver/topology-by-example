@@ -59,8 +59,8 @@ theorem row_code {P : ForcingPoset V} (ht : T ∈ V) (hj : Code P (ZFSet.prod I 
 /-- A witness to a row is a witness at the corresponding pair. -/
 theorem at_row {P : ForcingPoset V} (hj : Code P (ZFSet.prod I T) J) :
     At (row P T J α) p t ↔ At J p (ZFSet.pair α t) :=
-  ⟨fun ha ↦ (Filling.pair_mem_pairSep.mp ha).2.2, fun ha ↦
-    Filling.pair_mem_pairSep.mpr ⟨(hj.parts ha).1,
+  ⟨fun ha ↦ (pair_mem_pairSep.mp ha).2.2, fun ha ↦
+    pair_mem_pairSep.mpr ⟨(hj.parts ha).1,
       (ZFSet.pair_mem_prod.mp (hj.parts ha).2).2, ha⟩⟩
 
 /-- Interpretation of a row. -/
@@ -79,7 +79,7 @@ theorem read_rows (hH : IsGeneric P H) (hi : I ∈ M.carrier) (ht : T ∈ M.carr
     (pairSep_mem hd (hmw hi) (hmw ht)) Filling.pairSep_subset
   refine ⟨_, hj, fun α hα ↦ ZFSet.ext fun t ↦ ?_⟩
   rw [(row_code ht hj (trans hi hα)).eval_iff, happens_row hj, ← hj.eval_iff, he,
-    Filling.pair_mem_pairSep]
+    pair_mem_pairSep]
   exact ⟨fun hh ↦ hh.2.2, fun hh ↦ ⟨hα, hs _ hα hh, hh⟩⟩
 
 /-- A disjoint sequence in an extension can be read on the ground-model index set. -/

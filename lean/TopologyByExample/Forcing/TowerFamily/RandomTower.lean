@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
-import all TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.CanjarIteration.Cardinals
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs

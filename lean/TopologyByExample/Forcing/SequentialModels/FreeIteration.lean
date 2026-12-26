@@ -12,8 +12,9 @@ import TopologyByExample.Forcing.SequentialModels.PrepareOrder
 import TopologyByExample.Forcing.CreatureTower.Book
 import TopologyByExample.Forcing.SequentialModels.SizeBound
 import TopologyByExample.Forcing.SymmetricSystems.Size
-import all TopologyByExample.Forcing.PartitionForcing.Iterate
+import TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.Boolean.Extension
+import TopologyByExample.Forcing.MixedIteration.Rule
 
 /-!
 # The iteration which adds free sequences
@@ -50,15 +51,6 @@ successor. -/
 theorem succ_mem_aleph2 {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) :
     insert β β ∈ aleph2In M.carrier := isLimitOrdinal_aleph2In.2.2 _ hβ
 
-theorem succ_inj {γ δ : ZFSet.{u}} (h : insert γ γ = insert δ δ) : γ = δ := by
-  have h1 : γ ∈ insert δ δ := h ▸ ZFSet.mem_insert γ γ
-  have h2 : δ ∈ insert γ γ := h ▸ ZFSet.mem_insert δ δ
-  rcases ZFSet.mem_insert_iff.mp h1 with h1 | h1
-  · exact h1
-  rcases ZFSet.mem_insert_iff.mp h2 with h2 | h2
-  · exact h2.symm
-  · exact (ZFSet.mem_asymm h1 h2).elim
-
 /-- Over a model of GCH there is such a bookkeeping function. -/
 theorem exists_nearBook (hGCH : GCHIn M.carrier) :
     ∃ b ∈ M.carrier, IsBookkeeping M b ∧ EmptyNearLimits M b := by
@@ -90,7 +82,7 @@ theorem exists_nearBook (hGCH : GCHIn M.carrier) :
       refine ⟨x, hm.mpr ⟨hβ, (ZFSet.pair_mem_prod.mp (hcf.1 hx)).2, .inl ⟨γ, hγ, rfl, hx⟩⟩,
         fun y hy ↦ ?_⟩
       rcases (hm.mp hy).2.2 with ⟨δ, -, he, hy⟩ | ⟨h', -⟩
-      · exact hu y (succ_inj (succ_inj he) ▸ hy)
+      · exact hu y (Book.succ_inj (Book.succ_inj he) ▸ hy)
       · exact (h' h).elim
     · refine ⟨∅, hm.mpr ⟨hβ, hs0, .inr ⟨h, rfl⟩⟩, fun y hy ↦ ?_⟩
       rcases (hm.mp hy).2.2 with ⟨δ, hδ, he, -⟩ | ⟨-, h'⟩
@@ -103,7 +95,7 @@ theorem exists_nearBook (hGCH : GCHIn M.carrier) :
   · rintro ⟨δ, -, h⟩
     exact hn _ h
   · rintro ⟨δ, -, h⟩
-    exact hn _ (succ_inj h)
+    exact hn _ (Book.succ_inj h)
 
 /-! ### The chosen orders in the iteration -/
 

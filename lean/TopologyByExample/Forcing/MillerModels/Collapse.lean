@@ -18,7 +18,7 @@ import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.MillerModels.CollapseReflection
-import all TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
 # Miller's principles and small hitting families after a collapse
@@ -74,7 +74,7 @@ theorem millerGroupingIn_down (hN : MillerGroupingIn N) : MillerGroupingIn M := 
 private theorem sequences_eq : funsIn N ZFSet.omega (powersetIn N ZFSet.omega) =
     funsIn M ZFSet.omega (powersetIn M ZFSet.omega) := by
   rw [h.powersetIn_omega_eq]
-  exact h.funsIn_eq omega_mem omega_small (powersetIn_mem omega_mem)
+  exact h.funsIn_eq omega_mem hasInjectionIn_omega_aleph1In (powersetIn_mem omega_mem)
 
 /-- Miller approximation passes to the smaller model. -/
 theorem millerApproximationIn_down (hN : MillerApproximationIn N) : MillerApproximationIn M := by

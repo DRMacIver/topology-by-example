@@ -14,9 +14,9 @@ import TopologyByExample.Forcing.MixedIteration.Souslin
 import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.SouslinFree.Ground
 import TopologyByExample.Forcing.OstaszewskiModels.SouslinOrder
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.MixedIteration.Book
-import all TopologyByExample.Forcing.RandomTreeIteration.Model
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.RandomTreeIteration.Model
 
 /-!
 # An iteration which adds antichains to all tree orders
@@ -147,7 +147,7 @@ private theorem exists_antichain (hEM : E ∈ M.carrier)
   have hKG : (M.extend _ hK).carrier ⊆ (M.extend _ hG).carrier :=
     Book.extend_mono B.index_top (B.index_lt hβ) (isOrdinal_aleph2In.isTransitive _ hβ) hG hK
   have h1 := ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hβ)) hK
-  obtain ⟨H, hH, hHW, -, -, hdir, hgen⟩ := b3_fsIter_stage_generic_filter M B.mem B.func hβ hgood hG
+  obtain ⟨H, hH, hHW, -, -, hdir, hgen⟩ := fsIter_stage_generic_filter M B.mem B.func hβ hgood hG
   have hW : aleph1In M.carrier ∈ (M.extend _ hK).carrier := hs aleph1In_mem
   have htab := by
     have hc' := hc

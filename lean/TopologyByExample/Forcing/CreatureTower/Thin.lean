@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CreatureTower.Coideal
 public import TopologyByExample.Forcing.Laver.AgreementThin
-import all TopologyByExample.Forcing.Laver.AgreementThinPartition
+import TopologyByExample.Forcing.Laver.AgreementThinPartition
 
 /-!
 # Thinning coordinates inside a selective coideal

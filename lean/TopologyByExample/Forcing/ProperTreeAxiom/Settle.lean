@@ -36,6 +36,7 @@ universe u
 namespace TopologyByExample.FiniteChains
 
 open Forcing TransitiveModel IndependentSplitting SymmetricSystems
+open TopologyByExample.Forcing (isOrdinal_omega)
 
 /-! ### Lower bounds for families of size `ℵ₁` -/
 

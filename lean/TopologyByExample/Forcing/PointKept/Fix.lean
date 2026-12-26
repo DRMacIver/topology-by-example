@@ -12,8 +12,8 @@ public import TopologyByExample.Forcing.PointKept.Names
 public import TopologyByExample.Forcing.MeasuredQSet.Params
 public import TopologyByExample.Forcing.CreatureQSet.Slaloms
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.CreatureQSet.Primitive
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.CreatureQSet.Primitive
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Big sets of labels and their fixed points

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CreatureQSet.Numbers
 public import TopologyByExample.Forcing.MeasuredQSet.Creature
-import all TopologyByExample.Forcing.CreatureQSet.Numbers
 import TopologyByExample.Forcing.MeasuredQSet.Family
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset

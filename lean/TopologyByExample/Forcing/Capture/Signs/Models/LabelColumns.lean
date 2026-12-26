@@ -81,7 +81,7 @@ theorem realizes_column (h : ArrayCode J.augmented X S (apply Y j) A)
   by_cases hz : z ∈ apply Y j
   · rw [he y, ← (h.array y).at_iff ht hn]
     refine Iff.trans ?_ h.code.eval_iff.symm
-    exact exists_congr fun p ↦ and_congr_right fun hp ↦ Filling.pair_mem_pairSep.trans
+    exact exists_congr fun p ↦ and_congr_right fun hp ↦ pair_mem_pairSep.trans
       ((and_iff_right (y.property.subset hp)).trans (and_iff_right hz))
   exact iff_of_false (fun ⟨_, _, h⟩ ↦ hz (hc.parts h).2) (fun h ↦ hz (h ▸ a.mem y))
 

@@ -966,7 +966,7 @@ theorem omega_max {N₀ N₁ : ZFSet.{u}} (hN₀ : N₀ ∈ ZFSet.omega) (hN₁ 
   · exact ⟨N₀, hN₀, fun x hx hN₀x =>
       ⟨hN₀x, (isOrdinal_omega.mem hx).isTransitive.mem_trans hgt hN₀x⟩⟩
 
-private theorem almostSubset_trans {a b c : ZFSet.{u}} (ha : a ⊆ ZFSet.omega)
+theorem almostSubset_trans {a b c : ZFSet.{u}} (ha : a ⊆ ZFSet.omega)
     (hab : AlmostSubset a b) (hbc : AlmostSubset b c) : AlmostSubset a c := by
   obtain ⟨N₀, hN₀, h0⟩ := hab
   obtain ⟨N₁, hN₁, h1⟩ := hbc
@@ -1339,7 +1339,7 @@ private theorem exists_nat_above_of_omega_prod_inj {p i : ZFSet.{u}}
 
 /-- For any limit ordinal `α ∈ ω₁^M` and countable family `ℱ ∈ M` of subsets of `α`, there is a
 ladder `L ∈ M` into `α` hitting every cofinal `X ∈ ℱ` cofinally. -/
-private theorem exists_hitting_ladder {α F : ZFSet.{u}}
+theorem exists_hitting_ladder {α F : ZFSet.{u}}
     (hα1 : α ∈ aleph1In M) (hαLim : IsLimitOrdinal α)
     (hFM : F ∈ M) (hFCnt : IsCountableIn M F) (hFSub : ∀ X ∈ F, X ⊆ α) :
     ∃ L ∈ M, IsLadder α L ∧
@@ -1543,7 +1543,7 @@ private theorem exists_hitting_ladder {α F : ZFSet.{u}}
       exact (hProps m).2.2.2 i hi (zfNat.{u} j) (zfNat_mem_omega j) hpm
 
 /-- `IsLadder (ρ 0) (ρ 1)` is `Δ₀`-definable in `M`. -/
-private theorem delta0Pred_isLadder :
+theorem delta0Pred_isLadder :
     Delta0Pred M (fun ρ => IsLadder (ρ 0) (ρ 1)) := by
   have hTrans := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)

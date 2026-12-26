@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OneSidedCoding.Step
-import all TopologyByExample.Forcing.BoundedQSet.Fusion
+import TopologyByExample.Forcing.BoundedQSet.Fusion
 import TopologyByExample.Forcing.PPoint.LimitPairs
 import TopologyByExample.Forcing.Internal.Selector
 import Mathlib.Order.Filter.Finite
@@ -33,7 +33,7 @@ namespace TopologyByExample.Forcing.OneSidedCoding
 
 open TransitiveModel PartitionForcing PPointLimit
 open BoundedQSet (Ev ev_iff Has Free IsCode IsTower Has.mono Free.mono definable_has definable_free
-  empty_mem_two one_mem_two one_ne_empty mem_two not_free)
+  one_ne_empty not_free)
 
 /-- Below the condition `p` the requirement `n` can be met by means of a relation in the
 submodel `N`, following conditions by zeros. -/
@@ -348,7 +348,7 @@ private theorem limit_mem {j : ZFSet.{u}} (hj : j ∈ aleph1In V) (hδ : δ ∈ 
     intro h
     obtain ⟨i, h₁, h₂⟩ := hint k hk
     by_cases hf : Free e (a (i + 1)) (zfNat k)
-    · exact hqfree (i + 1) k h₂ hf _ one_mem_two h
+    · exact hqfree (i + 1) k h₂ hf _ zfNat_one_mem_two h
     · exact hboth _ (zfNat_mem_omega k)
         ⟨((not_free.mp hf).resolve_right (hone i k h₁ hkB)).mono (hqa _), h⟩
   refine S.mem_iff.mpr ⟨hqV, fun s hs ↦ ((hq s).mp hs).1, fun s hs hn ↦ ?_, hboth,
@@ -377,15 +377,16 @@ private theorem limit_mem {j : ZFSet.{u}} (hj : j ∈ aleph1In V) (hδ : δ ∈ 
       · obtain ⟨n, hn⟩ := hpts l hlj hlδ
         obtain ⟨k, h₁, h₂, h₃, h₄⟩ := hn (max n m) (le_max_left _ _)
         have := hb.le_apply (x := max n m)
-        exact ⟨k, by omega, h₃, hqfree _ k h₂ h₄ _ empty_mem_two⟩
+        exact ⟨k, by omega, h₃, hqfree _ k h₂ h₄ _ empty_mem_zfNat_two⟩
   · replace hlj : j = l ∨ j ∈ l := hlj.imp_left Eq.symm
     have key : ∀ᶠ k : ℕ in Filter.atTop, ZFSet.pair l (zfNat k) ∈ A → Free e q (zfNat k) := by
       filter_upwards [S.row_mono hl hlj, ev_iff.mp (S.tower.2.1 l hl),
         Filter.eventually_gt_atTop (b 0)] with k h₁ h₂ hk hkA
       exact hjfree k hk (h₁ (h₂ hkA))
-    refine ⟨fun _ ↦ ev_iff.mpr (key.mono fun k h hkA ↦ h hkA _ one_mem_two), fun _ ↦ fr_iff.mpr
+    refine ⟨fun _ ↦ ev_iff.mpr (key.mono fun k h hkA ↦ h hkA _ zfNat_one_mem_two), fun _ ↦
+    fr_iff.mpr
       (((fr_iff (P := fun k ↦ ZFSet.pair l k ∈ A)).mp (S.tower.2.2.2.1 l hl)).and_eventually key
-        |>.mono fun k ⟨h, h'⟩ ↦ ⟨h, h' h _ empty_mem_two⟩)⟩
+        |>.mono fun k ⟨h, h'⟩ ↦ ⟨h, h' h _ empty_mem_zfNat_two⟩)⟩
 
 /-- **Fusion.** Countably many requirements which can be met by means of relations in the submodel
 can be met by a single condition `q`: for each `n` there are a number `m` and a condition `r` of the

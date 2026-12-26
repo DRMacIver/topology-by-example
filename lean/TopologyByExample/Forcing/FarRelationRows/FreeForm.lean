@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.SequentialModels.ForcedFormula
 public import TopologyByExample.Forcing.SequentialModels.LeastOrder
 public import TopologyByExample.Forcing.SequentialModels.GuessedRelations
 public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
-import all TopologyByExample.Forcing.SequentialModels.FarRelationIn
+import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 import TopologyByExample.Forcing.CoherentTree.Truth
 
 /-!

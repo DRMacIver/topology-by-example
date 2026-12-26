@@ -21,9 +21,12 @@ import TopologyByExample.Forcing.PartitionTight.Wide
 import TopologyByExample.Forcing.ProperPreservation.NarrowTests
 import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 import TopologyByExample.Forcing.OstaszewskiFull.Linked
-import all TopologyByExample.Forcing.OstaszewskiFull.MoreRows
-import all TopologyByExample.Forcing.OstaszewskiFull.SilverRows
-import all TopologyByExample.Forcing.OstaszewskiFull.WideRows
+import TopologyByExample.Forcing.OstaszewskiFull.MoreRows
+import TopologyByExample.Forcing.OstaszewskiFull.SilverRows
+import TopologyByExample.Forcing.OstaszewskiFull.WideRows
+import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.Universe.Partition
+import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
 # Further models with a countably compact dense system
@@ -59,7 +62,7 @@ theorem SubOstaszewski.meetsDense_of_meetsTraces {V : Set ZFSet.{u}} [Transitive
     (powersetIn V Q.P)
   have hF : F ∈ V := pairSep_mem (by zfdef) hω (powersetIn_mem hPV)
   have hFi {n X : ZFSet.{u}} : ZFSet.pair n X ∈ F ↔ n ∈ ZFSet.omega ∧ X = c n := by
-    refine Filling.pair_mem_pairSep.trans (and_congr_right fun _ ↦ ⟨fun ⟨hX, h⟩ ↦ ?_, ?_⟩)
+    refine pair_mem_pairSep.trans (and_congr_right fun _ ↦ ⟨fun ⟨hX, h⟩ ↦ ?_, ?_⟩)
     · refine ZFSet.ext fun a ↦ ⟨fun ha ↦ ?_, fun ha ↦ ?_⟩
       · have := ((mem_powersetIn hPV).mp hX).2 ha
         exact ZFSet.mem_sep.mpr ⟨this, (h a this).1 ha⟩

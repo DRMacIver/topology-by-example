@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FSRandom.BoundingStep
-import all TopologyByExample.Forcing.FSRandom.BoundingStep
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Stages of a finite-support iteration

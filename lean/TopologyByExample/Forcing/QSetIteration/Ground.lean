@@ -15,7 +15,6 @@ import TopologyByExample.Forcing.Layer023
 import TopologyByExample.Forcing.Layer026
 import TopologyByExample.Forcing.QSetIteration.Truth
 import Mathlib.Data.Set.Finite.Lattice
-import all TopologyByExample.Forcing.Examples.CichonCohen
 
 /-!
 # The ground model of the iteration
@@ -106,7 +105,7 @@ private theorem mem_addOne {p : ZFSet.{u}} : p ∈ (addOne M).P ↔
     exact fun x hx ↦ mem_dom.mp hx
 
 /-- A finite partial function from `ω` to `2` extends to a finite binary sequence. -/
-private theorem exists_binSeq_extending {a : ZFSet.{u}} (ha : a ⊆ ZFSet.prod ZFSet.omega (zfNat 2))
+theorem exists_binSeq_extending {a : ZFSet.{u}} (ha : a ⊆ ZFSet.prod ZFSet.omega (zfNat 2))
     (hf : IsFunction a) (hfin : Set.Finite {x | x ∈ a}) : ∃ s ∈ rndBinSeqs.{u}, a ⊆ s := by
   have hf' : Set.Finite {m : ℕ | ∃ b, ZFSet.pair (zfNat.{u} m) b ∈ a} :=
     (finite_fst hfin).preimage (f := zfNat) zfNat_injective.injOn
@@ -141,7 +140,7 @@ private theorem exists_binSeq_extending {a : ZFSet.{u}} (ha : a ⊆ ZFSet.prod Z
 variable {G : Set ZFSet.{u}}
 
 /-- The sequence of Cohen reals. -/
-private noncomputable def cohenSeq (hG : IsGeneric (addOne M) G) : ZFSet.{u} :=
+@[expose] noncomputable def cohenSeq (hG : IsGeneric (addOne M) G) : ZFSet.{u} :=
   ZFSet.pairSep (fun ξ x ↦ ∀ m ∈ ZFSet.omega, ∀ b ∈ zfNat.{u} 2, ZFSet.pair m b ∈ x ↔
     ZFSet.pair (ZFSet.pair ξ m) b ∈ ZFSet.sUnion (genericSet (addOne M) G)) (aleph1In M.carrier)
       (cantorRealsIn (M.extend _ hG).carrier)
@@ -169,7 +168,7 @@ private theorem mem_cohenSeq (hG : IsGeneric (addOne M) G) {ξ x : ZFSet.{u}} :
     · exact fun h ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨hm, hb⟩, m, hm, b, hb, rfl, h⟩
 
 /-- The data given by the Cohen reals, with the ground-model subsets of `ω` as parameters. -/
-noncomputable def cohenData (hG : IsGeneric (addOne M) G) : EscapeData.{u} where
+@[expose] noncomputable def cohenData (hG : IsGeneric (addOne M) G) : EscapeData.{u} where
   W := aleph1In M.carrier
   l := cohenSeq hG
   L := cantorRealsIn (M.extend _ hG).carrier

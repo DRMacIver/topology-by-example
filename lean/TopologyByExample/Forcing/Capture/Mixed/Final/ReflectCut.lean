@@ -111,7 +111,7 @@ theorem isPackTable_iff (Φ : CaptureCanonical.Recipe.{u}) {V : Set ZFSet.{u}} [
         ((apply_eq_of_mem htf hb).symm ▸ hta j hj)
       change ZFSet.pair j (atCut Φ hE hT j) ∈ t; rwa [← hbeq]
   · rintro rfl
-    exact ⟨table Φ hE hT i, table_mem Φ hE hT hi, csIter_isFunction_wfRecGraph _ _,
+    exact ⟨table Φ hE hT i, table_mem Φ hE hT hi, isFunction_wfRecGraph _ _,
       ZFSet.ext fun j ↦ mem_dom.trans ⟨fun ⟨_, hb⟩ ↦
           let ⟨_, hk, he⟩ := mem_wfRecGraph.mp hb; (ZFSet.pair_inj.mp he).1 ▸ hk,
         fun hj ↦ ⟨_, mem_wfRecGraph.mpr ⟨j, hj, rfl⟩⟩⟩,
@@ -449,11 +449,11 @@ theorem exists_pane_and_bounds {hP : PowerBase M} (sd : SourceData hP) {G : Set 
     have hgf : ZFSet.omega.{u}.IsFunc a g := ⟨Filling.pairSep_subset, fun n hn ↦ by
       by_cases hex : ∃ x ∈ X, ZFSet.pair x n ∈ f
       · obtain ⟨x, hxX, hxn⟩ := hex
-        exact ⟨x, Filling.pair_mem_pairSep.mpr ⟨hn, hXa hxX, .inl ⟨hxn, hxX⟩⟩, fun y hy ↦
-          (Filling.pair_mem_pairSep.mp hy).2.2.elim
+        exact ⟨x, pair_mem_pairSep.mpr ⟨hn, hXa hxX, .inl ⟨hxn, hxX⟩⟩, fun y hy ↦
+          (pair_mem_pairSep.mp hy).2.2.elim
             (fun h ↦ hfinj y h.2 x hxX n hn h.1 hxn) (fun h ↦ (h.1 ⟨x, hxX, hxn⟩).elim)⟩
-      · exact ⟨∅, Filling.pair_mem_pairSep.mpr ⟨hn, h0a, .inr ⟨hex, rfl⟩⟩, fun y hy ↦
-          (Filling.pair_mem_pairSep.mp hy).2.2.elim (fun h ↦ (hex ⟨y, h.2, h.1⟩).elim) And.right⟩⟩
+      · exact ⟨∅, pair_mem_pairSep.mpr ⟨hn, h0a, .inr ⟨hex, rfl⟩⟩, fun y hy ↦
+          (pair_mem_pairSep.mp hy).2.2.elim (fun h ↦ (hex ⟨y, h.2, h.1⟩).elim) And.right⟩⟩
     have hg_fn : IsFunction g :=
       ⟨fun _ hp ↦ let ⟨n, _, y, _, he⟩ := ZFSet.mem_prod.mp (hgf.1 hp); ⟨n, y, he⟩,
        fun n y₁ y₂ h1 h2 ↦ let ⟨_, _, hu⟩ := hgf.2 n (ZFSet.pair_mem_prod.mp (hgf.1 h1)).1
@@ -462,7 +462,7 @@ theorem exists_pane_and_bounds {hP : PowerBase M} (sd : SourceData hP) {G : Set 
       obtain ⟨x, hxX, hβx⟩ := ZFSet.mem_sUnion.mp (haeq ▸ hβ)
       obtain ⟨n, hxn, -⟩ := hff.2 x hxX
       have hn := (ZFSet.pair_mem_prod.mp (hff.1 hxn)).2
-      exact ⟨n, hn, (apply_eq_of_mem hg_fn (Filling.pair_mem_pairSep.mpr
+      exact ⟨n, hn, (apply_eq_of_mem hg_fn (pair_mem_pairSep.mpr
         ⟨hn, hXa hxX, Or.inl ⟨hxn, hxX⟩⟩)).symm ▸ hβx⟩⟩
   refine ⟨B₀, θ, K₀, a, hB₀M, hB₀Card, hPane, hX₀K, hfK, hκK, hKsz, ha_eq, haκ, hlim_a,
     hnot_short_a, ha_cl, hiterM, fun hθN₁ ↦ ?_, hbounds⟩

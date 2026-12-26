@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.HechlerSouslin.Traces
 public import TopologyByExample.Forcing.HechlerIteration.Preserve
-import all TopologyByExample.Forcing.HechlerIteration.Preserve
 
 /-!
 # Preservation of an eventually splitting sequence in a mixed iteration

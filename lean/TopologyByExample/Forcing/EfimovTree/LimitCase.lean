@@ -280,9 +280,9 @@ theorem Reduct.exists_isRefinement_limit (hM : IsNodeModel hG I d c)
       fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
     have h0H : (∅ : ZFSet.{u}) ∈ H := by
       obtain ⟨p, hp⟩ := hX.nonempty
-      exact hX.upward p hp ∅ h0 (Filling.pair_mem_pairSep.mpr ⟨hX.subset p hp, h0,
+      exact hX.upward p hp ∅ h0 (pair_mem_pairSep.mpr ⟨hX.subset p hp, h0,
         ZFSet.empty_subset _⟩)
-    have hKm {p q : ZFSet.{u}} := Filling.pair_mem_pairSep (a := p) (b := q)
+    have hKm {p q : ZFSet.{u}} := pair_mem_pairSep (a := p) (b := q)
       (A := ({∅} : ZFSet.{u})) (B := b) (R := fun _ q ↦ R q)
     refine splits_of_table hG hM hρ2 hX hbit hbO (fun z hz ↦ (ZFSet.mem_inter.mp hz).2) hlρ
       (K := ZFSet.pairSep (fun _ q ↦ R q) {∅} b) (pairSep_mem (by

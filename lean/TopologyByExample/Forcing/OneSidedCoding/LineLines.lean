@@ -32,8 +32,8 @@ namespace TopologyByExample.Forcing.OneSidedLines
 
 open TransitiveModel PartitionTight PartitionQSet Encodable PPointLimit PartitionForcing
   ProperIteration
-open BoundedQSet (Has Free IsCode IsTower Open Corner Ev ev_iff not_free definable_free
-  empty_mem_two one_mem_two Free.mono Has.mono)
+open BoundedQSet (Has Free IsCode IsTower Open Corner Ev ev_iff not_free definable_free Free.mono
+  Has.mono)
 open OneSidedCoding (Setting Cnd codeLe codePoset codePoset_le codeP_subset fr_iff mem_codeP
   pair_mem_codeLe)
 

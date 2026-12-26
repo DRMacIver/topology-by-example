@@ -13,8 +13,8 @@ import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer015
 import TopologyByExample.Forcing.Precaliber.Complex
 import TopologyByExample.Forcing.SmallSplitting.TreeAntichain
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.SmallSplitting.CohenTree
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.SmallSplitting.CohenTree
 
 /-!
 # Adding a Cohen real adds two Souslin trees whose product is ccc

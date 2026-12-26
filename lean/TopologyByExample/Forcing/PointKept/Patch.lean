@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PointKept.Readable
 public import TopologyByExample.Forcing.PointKept.Cuts
-import all TopologyByExample.Forcing.CreatureQSet.Numbers
+import TopologyByExample.Forcing.CreatureQSet.Numbers
 
 /-!
 # Families of trees with a uniform treatment of degenerate cases

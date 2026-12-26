@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Decisive
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Switch
-import all TopologyByExample.Forcing.SouslinPair.Coherent
-import all TopologyByExample.Forcing.CoherentTree.Branches
+import TopologyByExample.Forcing.SouslinPair.Coherent
+import TopologyByExample.Forcing.CoherentTree.Branches
 
 /-!
 # Initial segment substitution for level coordinates

@@ -1061,14 +1061,14 @@ noncomputable def opairNameAmbient (M : Set ZFSet.{u}) [TransitiveModel M]
   let s0 : ZFSet.{u} := {∅}
   TransitiveModel.powersetIn M (ZFSet.prod (TransitiveModel.powersetIn M (ZFSet.prod B s0)) s0)
 
-private theorem opairNameAmbient_mem {M : Set ZFSet.{u}} [TransitiveModel M] {B : ZFSet.{u}}
+theorem opairNameAmbient_mem {M : Set ZFSet.{u}} [TransitiveModel M] {B : ZFSet.{u}}
     (hBM : B ∈ M) : opairNameAmbient M B ∈ M := by
   have h0M : (∅ : ZFSet.{u}) ∈ M := TransitiveModel.empty_mem M
   have hs0M : ({∅} : ZFSet.{u}) ∈ M := TransitiveModel.singleton_mem h0M
   exact TransitiveModel.powersetIn_mem (TransitiveModel.prod_mem
     (TransitiveModel.powersetIn_mem (TransitiveModel.prod_mem hBM hs0M)) hs0M)
 
-private theorem opairName_mem_ambient {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem opairName_mem_ambient {M : Set ZFSet.{u}} [TransitiveModel M]
     {B τ₁ τ₂ : ZFSet.{u}} (hBM : B ∈ M) (h1 : τ₁ ∈ B) (h2 : τ₂ ∈ B) :
     opairName (∅ : ZFSet.{u}) τ₁ τ₂ ∈ opairNameAmbient M B := by
   have hTrans := TransitiveModel.trans (M := M)
@@ -1829,7 +1829,7 @@ theorem laverIterSpec_allProper (M : CTM.{u}) : CSIterAllProper M (laverIterSpec
 
 /-- Helper: in any `N ≺ H(θ)^M` (`ω ∈ θ`), `check ∅ (finSeqs ω) ∈ N` and every `s ∈ finSeqs ω`
 satisfies `check ∅ s ∈ N`. -/
-private theorem elemSubmodel_check_finSeqs {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem elemSubmodel_check_finSeqs {M : Set ZFSet.{u}} [TransitiveModel M]
     {θ N : ZFSet.{u}} (hθM : θ ∈ M) (hθReg : IsRegularCardinalIn M θ) (hWθ : ZFSet.omega.{u} ∈ θ)
     (hEl : IsCountableElemSubmodel M N (heredCardLtIn M θ)) (hNNe : ∃ x, x ∈ N) :
     check (∅ : ZFSet.{u}) (finSeqs ZFSet.omega.{u}) ∈ N ∧

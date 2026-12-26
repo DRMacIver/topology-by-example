@@ -14,9 +14,10 @@ import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.PartitionTight.Wide
 import TopologyByExample.Forcing.Universe.Borel
-import all TopologyByExample.Forcing.BoundedQSet.SouslinFree
-import all TopologyByExample.Forcing.PartitionQSet.Realised
+import TopologyByExample.Forcing.BoundedQSet.SouslinFree
+import TopologyByExample.Forcing.PartitionQSet.Realised
 import TopologyByExample.Forcing.BoundedQSet.Realised
+import TopologyByExample.Forcing.FSRandom.Bounding
 
 /-!
 # Uncountable `Q`-sets with small dominating number and their profiles
@@ -45,7 +46,7 @@ open PartitionTight (Index)
   Supplies T fun N Q ↦ ∀ H (hH : IsGeneric Q H), Slalom N.carrier (N.extend Q hH).carrier
 
 /-- The values of the invariants if `𝔡 = ℵ₁` determine the profile with an uncountable `Q`-set. -/
-private theorem holds_of_dominating (N : CTM.{u}) {n P sh : Bool}
+theorem holds_of_dominating (N : CTM.{u}) {n P sh : Bool}
     (hc : ContinuumEqAleph2In N.carrier) (hQ : ExistsQSetIn N.carrier)
     (hd : DominatingNumberEqAleph1In N.carrier)
     (hn : n ↔ ¬ MeagreUniformityEqAleph1In N.carrier) (hP : P ↔ ClosedPartitionIn N.carrier)

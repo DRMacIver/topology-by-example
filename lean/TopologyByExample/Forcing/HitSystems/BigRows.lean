@@ -13,7 +13,7 @@ import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.FilterMiller.Model
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
 import TopologyByExample.Forcing.HitSystems.Rows
-import all TopologyByExample.Forcing.HitSystems.MathiasRows
+import TopologyByExample.Forcing.HitSystems.MathiasRows
 import TopologyByExample.Forcing.ProperModels.BigFamilyRows
 import TopologyByExample.Forcing.ProperModels.Subgraphs
 import TopologyByExample.Forcing.JointProfiles.NoPartition
@@ -23,11 +23,12 @@ import TopologyByExample.Forcing.Miller.CardinalsReaping
 import TopologyByExample.Forcing.Miller.Category
 import TopologyByExample.Forcing.OstaszewskiFull.Steps
 import TopologyByExample.Forcing.OstaszewskiFull.TreeRows
-import all TopologyByExample.Forcing.OstaszewskiFull.MoreRows
+import TopologyByExample.Forcing.OstaszewskiFull.MoreRows
 import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.HitSystems.BigFull
+import TopologyByExample.Forcing.OstaszewskiFull.Linked
 
 /-!
 # Large splitting number, small bounding number and compact dense systems

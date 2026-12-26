@@ -7,8 +7,9 @@ module
 
 public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.Miller.Definable
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Hechler forcing on finite sequences
@@ -104,7 +105,9 @@ structure IsCopy (N : Set ZFSet.{u}) [TransitiveModel N] (R O e : ZFSet.{u}) : P
     ∀ ψ ∈ funsIn N FS.{u} ZFSet.omega.{u}, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e →
     ZFSet.pair η (ZFSet.pair t ψ) ∈ e → (ZFSet.pair ξ η ∈ R ↔ HLe s φ t ψ)
 
-private def Raw (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
+/-- The relation `ρ 0` on `ρ 1` is a copy of Hechler forcing with sequences in `ρ 2`, written with
+quantifiers over the transitive set `T`. -/
+@[expose] def Raw (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
   ∃ w ∈ T, w = ZFSet.omega ∧ ∃ e ∈ T,
     (∀ ξ ∈ ρ 1, ∃ s ∈ ρ 2, ∃ φ ∈ T, ZFSet.IsFunc (ρ 2) w φ ∧ ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) ∧
     (∀ s ∈ ρ 2, ∀ φ ∈ T, ZFSet.IsFunc (ρ 2) w φ → ∃ ξ ∈ ρ 1, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) ∧
@@ -117,17 +120,7 @@ private def Raw (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
         ∀ u ∈ ρ 2, ∀ k ∈ w, t ⊆ u → (∃ v ∈ ρ 2, v = snoc u k ∧ v ⊆ s) →
           ∀ a ∈ w, ZFSet.pair u a ∈ ψ → a ⊆ k)
 
-theorem code (ξ s φ e : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
-    ZFSet.pair (ρ ξ) (ZFSet.pair (ρ s) (ρ φ)) ∈ ρ e) :=
-  (PureDelta0.bex e (PureDelta0.bex_pair 0 ((PureDelta0.eq 1 (ξ + 3)).and
-    (PureDelta0.isPair (s + 3) (φ + 3) 0)))).of_iff fun ρ ↦ by
-      simp only [envCons_zero, envCons_succ]
-      constructor
-      · rintro ⟨_, h, _, _, rfl, rfl, rfl⟩
-        exact h
-      · exact fun h ↦ ⟨_, h, _, _, rfl, rfl, rfl⟩
-
-private theorem delta0_le (w p t s φ ψ : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ρ t ⊆ ρ s ∧
+theorem delta0_le (w p t s φ ψ : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ρ t ⊆ ρ s ∧
     (∀ u ∈ ρ p, ∀ a ∈ ρ w, ZFSet.pair u a ∈ ρ ψ → ∀ b ∈ ρ w, ZFSet.pair u b ∈ ρ φ → a ⊆ b) ∧
     ∀ u ∈ ρ p, ∀ k ∈ ρ w, ρ t ⊆ u → (∃ v ∈ ρ p, v = snoc u k ∧ v ⊆ ρ s) →
       ∀ a ∈ ρ w, ZFSet.pair u a ∈ ρ ψ → a ⊆ k) :=
@@ -140,8 +133,8 @@ private theorem delta0_le (w p t s φ ψ : ℕ) : PureDelta0 (fun ρ : ℕ → Z
         (PureDelta0.ball (w + 2) ((PureDelta0.pair_mem 2 0 (ψ + 3)).imp
           (PureDelta0.subset 0 1))))))))
 
-private theorem pureFormula_raw : PureFormula Raw.{u} := by
-  have c (ξ s φ e : ℕ) := (code.{u} ξ s φ e).toPureFormula
+theorem pureFormula_raw : PureFormula Raw.{u} := by
+  have c (ξ s φ e : ℕ) := (pair_pair_mem.{u} ξ s φ e).toPureFormula
   have f (w φ p : ℕ) := (PureDelta0.isFunc.{u} p w φ).toPureFormula
   have h1 := PureFormula.ball 3 (PureFormula.bex 5 (PureFormula.ex ((f 4 0 7).and (c 2 1 0 3))))
   have h2 := PureFormula.ball 4 (PureFormula.all ((f 3 0 6).imp (PureFormula.bex 5 (c 0 2 1 3))))
@@ -165,7 +158,7 @@ theorem mem_iff_apply {A B f x y : ZFSet.{u}} (hf : ZFSet.IsFunc A B f) (hx : x 
   ⟨fun h ↦ (apply_eq_of_mem (isFunction_of_isFunc hf) h).symm, fun h ↦ h ▸
     pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hx)⟩
 
-private theorem raw_le_iff (hφ : ZFSet.IsFunc FS ZFSet.omega φ)
+theorem raw_le_iff (hφ : ZFSet.IsFunc FS ZFSet.omega φ)
     (hψ : ZFSet.IsFunc FS ZFSet.omega ψ) : (t ⊆ s ∧
       (∀ u ∈ FS.{u}, ∀ a ∈ ZFSet.omega.{u}, ZFSet.pair u a ∈ ψ → ∀ b ∈ ZFSet.omega.{u},
         ZFSet.pair u b ∈ φ → a ⊆ b) ∧
@@ -186,7 +179,7 @@ private theorem raw_le_iff (hφ : ZFSet.IsFunc FS ZFSet.omega φ)
       exact h h1
 
 /-- A surjection may be given any prescribed value at one point. -/
-private theorem exists_pointed {A B a b : ZFSet.{u}} (hA : A ∈ N) (hB : B ∈ N) (ha : a ∈ A)
+theorem exists_pointed {A B a b : ZFSet.{u}} (hA : A ∈ N) (hB : B ∈ N) (ha : a ∈ A)
     (hb : b ∈ B) (h : HasSurjectionIn N A B) : ∃ e ∈ N, ZFSet.IsFunc A B e ∧
       (∀ y ∈ B, ∃ x ∈ A, ZFSet.pair x y ∈ e) ∧ ZFSet.pair a b ∈ e := by
   obtain ⟨g, hg, hgf, hgs⟩ := h
@@ -245,7 +238,7 @@ private theorem exists_pointed {A B a b : ZFSet.{u}} (hA : A ∈ N) (hB : B ∈ 
       · exact ⟨a, ha, (hm _ _).mpr ⟨ha, hy, Or.inl ⟨rfl, hfn.2 _ _ _ (hxc ▸ hxy) hcb⟩⟩⟩
       · exact ⟨x, hx, (hm _ _).mpr ⟨hx, hy, Or.inr (Or.inr ⟨hxa, hxc, hxy⟩)⟩⟩
 
-private theorem raw_iff {R O : ZFSet.{u}} : Raw N (FSBook.env R O FS.{u}) ↔
+theorem raw_iff {R O : ZFSet.{u}} : Raw N (FSBook.env R O FS.{u}) ↔
     ∃ e ∈ N, IsCopy N R O e := by
   have hF {φ : ZFSet.{u}} := mem_funsIn (M := N) (f := φ) FS_mem omega_mem
   have h1 : FSBook.env R O FS.{u} 1 = O := rfl
@@ -314,7 +307,7 @@ theorem exists_isCopy (hCH : CHIn N) : ∃ R ∈ N, R ⊆ ZFSet.prod (aleph1In N
   have hR : R ∈ N := by
     have hraw := PureDelta0.bex.{u} 1 (PureDelta0.bex 2 ((PureDelta0.isPair 1 0 2).and
       (PureDelta0.bex 4 (PureDelta0.bex 5 (PureDelta0.bex 7 (PureDelta0.bex 8
-        ((code 5 3 1 10).and ((code 4 2 0 10).and (delta0_le 11 8 2 3 1 0)))))))))
+        ((pair_pair_mem 5 3 1 10).and ((pair_pair_mem 4 2 0 10).and (delta0_le 11 8 2 3 1 0)))))))))
     refine sep_mem_of_definable ((hraw.toDefinable1 (M := N) [aleph1In N, FS, F, e, ZFSet.omega]
       fun z hz ↦ ?_).of_iff fun p hp ↦ ?_) (prod_mem h1 h1)
     · simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
@@ -447,7 +440,7 @@ theorem isSigmaCentredIn {P : ForcingPoset N} (hP : P.P = O) (hR : P.le = R) (he
   let C (s : ZFSet.{u}) := ZFSet.sep (fun ξ ↦ ∃ φ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) P.P
   have hC {s : ZFSet.{u}} (hs : s ∈ FS.{u}) : C s ∈ powersetIn N P.P := by
     refine (mem_powersetIn P.P_mem).mpr ⟨?_, ZFSet.sep_subset⟩
-    have hraw := PureDelta0.bex.{u} 1 (code 1 3 0 4)
+    have hraw := PureDelta0.bex.{u} 1 (pair_pair_mem 1 3 0 4)
     refine sep_mem_of_definable ((hraw.toDefinable1 (M := N) [F, s, e]
       fun z hz ↦ ?_).of_iff fun p hp ↦ ?_) P.P_mem
     · simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
@@ -459,7 +452,7 @@ theorem isSigmaCentredIn {P : ForcingPoset N} (hP : P.P = O) (hR : P.le = R) (he
       (ZFSet.prod FS (powersetIn N P.P))
   have hg : g ∈ N := by
     have hraw := PureDelta0.bex.{u} 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-      (PureDelta0.ball 5 ((PureDelta0.mem 0 1).iff (PureDelta0.bex 7 (code 1 3 0 9))))))
+      (PureDelta0.ball 5 ((PureDelta0.mem 0 1).iff (PureDelta0.bex 7 (pair_pair_mem 1 3 0 9))))))
     refine sep_mem_of_definable ((hraw.toDefinable1 (M := N) [FS, powersetIn N P.P, P.P, F, e]
       fun z hz ↦ ?_).of_iff fun p hp ↦ ?_) (prod_mem hFS hQ)
     · simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
@@ -502,7 +495,7 @@ theorem isSigmaCentredIn {P : ForcingPoset N} (hP : P.P = O) (hR : P.le = R) (he
         exact (ZFSet.notMem_empty _ hi).elim
       | succ k ih =>
         intro B hB hBC g hg hgB
-        obtain ⟨η, hη, h1, h2, h3⟩ := b3_isBijection_sdiff_singleton hB hg hgB
+        obtain ⟨η, hη, h1, h2, h3⟩ := isBijection_sdiff_singleton hB hg hgB
         obtain ⟨ξ, hξ, hle⟩ := ih _ h1 (fun x hx ↦ hBC (ZFSet.mem_sdiff.mp hx).1) _ h2 h3
         obtain ⟨hξP, φ, hφ, hcξ⟩ := ZFSet.mem_sep.mp hξ
         obtain ⟨hηP, ψ, hψ, hcη⟩ := ZFSet.mem_sep.mp (hBC hη)

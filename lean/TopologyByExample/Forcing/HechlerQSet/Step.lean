@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.HechlerQSet.Poset
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.MixedIteration.Basic
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.HechlerQSet.Poset
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Avoiding an ideal adds no unsplit set
@@ -53,20 +53,20 @@ theorem not_often_of_not_caught {D φ u : ZFSet.{u}} (hD : D ∈ N) (hDw : D ⊆
       fun k hk ↦ (ZFSet.mem_sep.mp hk).2).mono fun k hk ↦ (ZFSet.mem_sep.mp hk).1)
 
 /-- No condition with first coordinate `t` puts `j` in the relation `Neg`. -/
-private def Open (F O e Neg t j : ZFSet.{u}) : Prop :=
+@[expose] def Open (F O e Neg t j : ZFSet.{u}) : Prop :=
   j ∈ ZFSet.omega.{u} ∧ ∀ ξ ∈ O, ∀ φ ∈ F,
     ZFSet.pair ξ (ZFSet.pair t φ) ∈ e → ZFSet.pair j ξ ∉ Neg
 
 /-- The number `j` belongs to the section of `V` at `t ⌢ k` and not to the section at `t`. -/
-private def Gap (V t k j : ZFSet.{u}) : Prop :=
+@[expose] def Gap (V t k j : ZFSet.{u}) : Prop :=
   ZFSet.pair (snoc t k) j ∈ V ∧ ZFSet.pair t j ∉ V
 
-private theorem delta0_gap (p V t k j : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+theorem delta0_gap (p V t k j : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     ∃ s ∈ ρ p, s = snoc (ρ t) (ρ k) ∧ ZFSet.pair s (ρ j) ∈ ρ V ∧ ZFSet.pair (ρ t) (ρ j) ∉ ρ V) :=
   PureDelta0.bex p ((PureDelta0.isSnoc (t + 1) (k + 1) 0).and
     ((PureDelta0.pair_mem 0 (j + 1) (V + 1)).and (PureDelta0.pair_mem (t + 1) (j + 1) (V + 1)).not))
 
-private theorem gap_iff {V t k j : ZFSet.{u}} (ht : t ∈ FS.{u}) (hk : k ∈ ZFSet.omega.{u}) :
+theorem gap_iff {V t k j : ZFSet.{u}} (ht : t ∈ FS.{u}) (hk : k ∈ ZFSet.omega.{u}) :
     (∃ s ∈ FS.{u}, s = snoc t k ∧ ZFSet.pair s j ∈ V ∧ ZFSet.pair t j ∉ V) ↔ Gap V t k j :=
   ⟨fun ⟨_, _, he, h⟩ ↦ by subst he; exact h, fun h ↦ ⟨_, snoc_mem_finSeqs ht hk, rfl, h⟩⟩
 
@@ -74,13 +74,13 @@ private theorem gap_iff {V t k j : ZFSet.{u}} (ht : t ∈ FS.{u}) (hk : k ∈ ZF
 private def Cand (B S K t D : ZFSet.{u}) : Prop :=
   Often (· ∈ D) ∧ (∀ k ∈ D, ZFSet.pair t k ∈ K) ∧ ¬ Caught B S D
 
-private theorem exists_open_set (hF : F ∈ N) (hO : O ∈ N) (he : e ∈ N) {Neg : ZFSet.{u}}
+theorem exists_open_set (hF : F ∈ N) (hO : O ∈ N) (he : e ∈ N) {Neg : ZFSet.{u}}
     (hn : Neg ∈ N) : ∃ V ∈ N, V ⊆ ZFSet.prod FS ZFSet.omega ∧
       ∀ t ∈ FS.{u}, ∀ j, ZFSet.pair t j ∈ V ↔ Open F O e Neg t j := by
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
   have h : Definable2 N (Open F O e Neg) :=
     (((PureDelta0.mem 1 2).and (PureDelta0.ball 4 (PureDelta0.ball 4
-      ((code 1 2 0 7).imp (PureDelta0.pair_mem 3 1 8).not)))).toDefinable2 (M := N)
+      ((pair_pair_mem 1 2 0 7).imp (PureDelta0.pair_mem 3 1 8).not)))).toDefinable2 (M := N)
         [ZFSet.omega, F, O, e, Neg] (by simp [hw, hF, hO, he, hn])).of_iff fun _ _ ↦ Iff.rfl
   exact ⟨_, pairSep_mem h FS_mem hw, pairSep_subset, fun t ht j ↦ pair_mem_pairSep.trans
     ⟨fun h ↦ h.2.2, fun h ↦ ⟨ht, h.1, h⟩⟩⟩

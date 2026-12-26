@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Poset
-import all TopologyByExample.Forcing.CoherentTree.Antichains
-import all TopologyByExample.Forcing.CoherentTree.Poset
+import TopologyByExample.Forcing.CoherentTree.Antichains
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

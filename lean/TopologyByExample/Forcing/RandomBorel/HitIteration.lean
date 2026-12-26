@@ -11,7 +11,7 @@ import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 import TopologyByExample.Forcing.RandomBorel.HitLaver
-import all TopologyByExample.Forcing.ProperPreservation.Iterate
+import TopologyByExample.Forcing.ProperPreservation.Iterate
 
 /-!
 # Sparse hit relations in the Laver model

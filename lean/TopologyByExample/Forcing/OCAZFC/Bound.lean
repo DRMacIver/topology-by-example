@@ -8,7 +8,8 @@ module
 public import TopologyByExample.Forcing.OCAZFC.Iteration
 public import TopologyByExample.Forcing.OCAZFC.TreeCode
 import TopologyByExample.Forcing.CoherentTree.Truth
-import all TopologyByExample.Forcing.Examples.OCAModel
+import TopologyByExample.Forcing.Examples.OCAModel
+import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # A bound in the ground model for the failure of tree codes
@@ -80,30 +81,22 @@ private def BoundedRaw (EX B TT κ w fs R b : ZFSet.{u}) : Prop :=
   ∀ r ∈ R, K1Raw w fs TT B r → ∃ i ∈ κ, (∃ y ∈ κ, ZFSet.pair r y ∈ b ∧ i ∈ y) ∧
     ¬ CovRaw w fs EX TT r i
 
-private theorem pd_pair3 (a b c f : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
-    ZFSet.pair (ρ a) (ZFSet.pair (ρ b) (ρ c)) ∈ ρ f) :=
-  (PureDelta0.bex_pair_mem f ((PureDelta0.eq 1 (a + 2)).and
-    (PureDelta0.isPair (b + 2) (c + 2) 0))).of_iff fun ρ ↦
-      ⟨fun ⟨u, v, huv, hu, hv⟩ ↦ by
-        simp only [envCons_zero, envCons_succ] at hu hv; rw [hu, hv] at huv; exact huv,
-       fun h ↦ ⟨ρ a, ZFSet.pair (ρ b) (ρ c), h, rfl, rfl⟩⟩
-
 private theorem pd_boundedRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     BoundedRaw (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) (ρ 6) (ρ 7)) :=
   -- `0=EX, 1=B, 2=TT, 3=κ, 4=w, 5=fs, 6=R, 7=b`
-  ((PureDelta0.ball 3 (PureDelta0.ball 5 (PureDelta0.bex 6 ((pd_pair3 2 1 0 3).and
-      (PureDelta0.ball 7 ((pd_pair3 3 2 0 4).imp (PureDelta0.eq 0 1))))))).and
+  ((PureDelta0.ball 3 (PureDelta0.ball 5 (PureDelta0.bex 6 ((pair_pair_mem 2 1 0 3).and
+      (PureDelta0.ball 7 ((pair_pair_mem 3 2 0 4).imp (PureDelta0.eq 0 1))))))).and
     ((PureDelta0.ball 5 (PureDelta0.ball 6
       ((PureDelta0.pair_mem 1 0 3).imp (PureDelta0.pair_mem 0 1 3)))).and
     (PureDelta0.ball 6 ((PureDelta0.ball 5 (PureDelta0.ball 7 (PureDelta0.ball 8
-      ((pd_pair3 3 2 1 6).imp ((pd_pair3 3 2 0 6).imp
+      ((pair_pair_mem 3 2 1 6).imp ((pair_pair_mem 3 2 0 6).imp
         ((PureDelta0.subset 1 0).not.imp ((PureDelta0.subset 0 1).not.imp
           (PureDelta0.bex 9 (PureDelta0.bex 10 ((PureDelta0.pair_mem 1 0 7).and
             ((PureDelta0.subset 1 3).and (PureDelta0.subset 0 2))))).not))))))).imp
       (PureDelta0.bex 4 ((PureDelta0.bex 5
         ((PureDelta0.pair_mem 2 0 10).and (PureDelta0.mem 1 0))).and
         (PureDelta0.bex 6 (PureDelta0.ball 8
-          ((PureDelta0.ball 0 (PureDelta0.pair_mem 3 0 5)).imp (pd_pair3 3 1 0 6)))).not)))))
+          ((PureDelta0.ball 0 (PureDelta0.pair_mem 3 0 5)).imp (pair_pair_mem 3 1 0 6)))).not)))))
   ).of_iff fun _ ↦ Iff.rfl
 
 private theorem k1Raw_iff {TT B r T : ZFSet.{u}} (h : ∀ k, ZFSet.pair r k ∈ TT ↔ k ∈ T) :

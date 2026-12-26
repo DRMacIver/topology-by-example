@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.IndependentSplitting.Cohen
 public import TopologyByExample.Forcing.IndependentSplitting.LaverPrikry
 import TopologyByExample.Forcing.MixedIteration.Basic
-import all TopologyByExample.Forcing.HechlerQSet.Poset
+import TopologyByExample.Forcing.HechlerQSet.Poset
 
 /-!
 # Two kinds of ideals which keep the covering property
@@ -98,7 +98,7 @@ theorem HasLimits.hasPositiveLimits (hl : HasLimits N e h U) (hU : IsUltraBase N
   -- for the other indices the whole set `ω₁` is used
   have hm {j η : ZFSet.{u}} : ZFSet.pair j η ∈ ZFSet.pairSep (fun j η ↦ j ∈ X → ZFSet.pair j η ∈ V)
       ZFSet.omega (aleph1In N) ↔ j ∈ ZFSet.omega.{u} ∧ η ∈ aleph1In N ∧
-        (j ∈ X → ZFSet.pair j η ∈ V) := Filling.pair_mem_pairSep
+        (j ∈ X → ZFSet.pair j η ∈ V) := pair_mem_pairSep
   have hseq : IsTraceSeq N e h ZFSet.omega (ZFSet.pairSep (fun j η ↦ j ∈ X → ZFSet.pair j η ∈ V)
       ZFSet.omega (aleph1In N)) := by
     refine ⟨fun j hj ↦ ?_, fun j hj ↦ ?_⟩

@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.Capture.Mixed.Threads.Order
 
 /-!
@@ -148,18 +147,18 @@ def poset : ForcingPoset V where
   one_mem := P.one_mem
   one_mem_P := mem_adjoin.mpr (.inl P.one_mem_P)
   le_subset := Filling.pairSep_subset
-  le_refl := fun _ hp ↦ Filling.pair_mem_pairSep.mpr
+  le_refl := fun _ hp ↦ pair_mem_pairSep.mpr
     ⟨hp, hp, (h.compare_iff hp hp).mpr (.refl (h.read_mem hp))⟩
   le_trans := by
     intro p q r hv hw
-    obtain ⟨hp, hq, hv⟩ := Filling.pair_mem_pairSep.mp hv
-    obtain ⟨-, hr, hw⟩ := Filling.pair_mem_pairSep.mp hw
-    exact Filling.pair_mem_pairSep.mpr ⟨hp, hr, (h.compare_iff hp hr).mpr
+    obtain ⟨hp, hq, hv⟩ := pair_mem_pairSep.mp hv
+    obtain ⟨-, hr, hw⟩ := pair_mem_pairSep.mp hw
+    exact pair_mem_pairSep.mpr ⟨hp, hr, (h.compare_iff hp hr).mpr
       (((h.compare_iff hp hq).mp hv).trans ((h.compare_iff hq hr).mp hw))⟩
   le_one := by
     intro p hp
     have ho : P.one ∈ adjoin P.P Q.P i := mem_adjoin.mpr (.inl P.one_mem_P)
-    refine Filling.pair_mem_pairSep.mpr ⟨hp, ho, (h.compare_iff hp ho).mpr ?_⟩
+    refine pair_mem_pairSep.mpr ⟨hp, ho, (h.compare_iff hp ho).mpr ?_⟩
     rw [h.read_old P.one_mem_P, h.top]
     exact Q.le_one _ (h.read_mem hp)
 

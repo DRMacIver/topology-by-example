@@ -16,8 +16,11 @@ import TopologyByExample.Forcing.SmallSplitting.CohenSplitting
 import TopologyByExample.Forcing.SmallSplitting.DiagonalConsequences
 import TopologyByExample.Forcing.SmallSplitting.Model
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import all TopologyByExample.Forcing.Examples.LargeMAModel
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Examples.LargeMAModel
+import TopologyByExample.Forcing.FSRandom.Bounding
+import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.Universe.Partition
+import TopologyByExample.Forcing.Universe.QSet
 
 /-!
 # Large cardinal characteristics, no uncountable `Q`-set and a small splitting number

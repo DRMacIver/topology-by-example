@@ -13,7 +13,6 @@ import TopologyByExample.Forcing.ConvergenceModels.MoreIterationModels
 import TopologyByExample.Forcing.JointProfiles.NoTreeStrongPPoint
 import TopologyByExample.Forcing.OstaszewskiTrees.CompactSyntax
 import TopologyByExample.Forcing.OstaszewskiFull.Steps
-import all TopologyByExample.Forcing.OstaszewskiTrees.Model
 
 /-!
 # The Cohen model without Souslin trees has a countably compact dense system

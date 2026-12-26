@@ -84,7 +84,7 @@ def opposite (P : ForcingPoset V) (T E : ZFSet.{u}) :=
 
 /-- Membership in the complement code. -/
 theorem at_opposite : At (opposite P T E) p t ↔ p ∈ P.P ∧ t ∈ T ∧ Refutes P E p t :=
-  Filling.pair_mem_pairSep
+  pair_mem_pairSep
 
 /-- Complements have the correct interpretation. -/
 theorem happens_opposite (ht : T ∈ V) (he : Code P T E) (hg : IsGeneric P G) (hx : t ∈ T) :

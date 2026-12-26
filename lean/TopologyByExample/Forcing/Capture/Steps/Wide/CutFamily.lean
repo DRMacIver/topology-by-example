@@ -84,7 +84,7 @@ theorem cut_family (h : FixedCounts V W) (hd : δ ∈ V) (ho : δ.IsOrdinal)
   obtain ⟨F, hf, hff, hfD⟩ := exists_selector_of_definable (h.sub hd) (h.sub ht) hD
     fun j hj ↦ by
       obtain ⟨t, ht, ht', hr⟩ := he j hj
-      exact ⟨_, ht, ht', Filling.pair_mem_pairSep.mpr ⟨hj, ht, hr⟩⟩
+      exact ⟨_, ht, ht', pair_mem_pairSep.mpr ⟨hj, ht, hr⟩⟩
   obtain ⟨X, hx, hz, hcl⟩ := cut_closure (h.sub hd) h0 hl (h.sub ht)
     (fun _ ht ↦ h.up (hc _ ht)) hf hff
   obtain ⟨hx, hxδ, hxc⟩ := (mem_ctbl (h.sub hd)).mp hx
@@ -94,7 +94,7 @@ theorem cut_family (h : FixedCounts V W) (hd : δ ∈ V) (ho : δ.IsOrdinal)
   have hf' := h.old _ (prod_mem hxv ht) _ hm hh.1 (graph_countable hx hxc hm hh)
   have eq {j} (hj : j ∈ X) : apply (restrict F X) j = apply F j :=
     apply_restrict (isFunction_of_isFunc hff) ((dom_eq_of_isFunc hff).symm ▸ hxδ hj) hj
-  have hgood {j} (hj : j ∈ X) := (Filling.pair_mem_pairSep.mp (hfD j (hxδ hj)).2).2.2
+  have hgood {j} (hj : j ∈ X) := (pair_mem_pairSep.mp (hfD j (hxδ hj)).2).2.2
   refine ⟨_, _, hxv, hxδ, h.down hxv hxc, hf', hh, fun j hj ↦ ?_, fun p hp hps ↦ ?_⟩
   · rw [eq hj]
     exact hgood hj

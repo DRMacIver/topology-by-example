@@ -8,14 +8,13 @@ module
 public import TopologyByExample.Forcing.FilterLaver.StepSelective
 public import TopologyByExample.Forcing.CreatureTower.Bounds
 public import TopologyByExample.Forcing.CreatureTower.Borel
-import all TopologyByExample.Forcing.CreatureTower.Formula
-import all TopologyByExample.Forcing.CreatureTower.Selective
-import all TopologyByExample.Forcing.CreatureTower.Bounds
-import all TopologyByExample.Forcing.CreatureTower.Borel
+import TopologyByExample.Forcing.CreatureTower.Formula
+import TopologyByExample.Forcing.CreatureTower.Selective
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.CreatureTower.Laver
 import TopologyByExample.Forcing.QSetIteration.Truth
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 
 /-!
 # Models obtained by prolonging a tower in different ways

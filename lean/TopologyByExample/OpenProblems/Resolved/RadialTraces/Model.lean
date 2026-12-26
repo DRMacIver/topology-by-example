@@ -8,7 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Book
 import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.Constructible.Axioms
-import all TopologyByExample.Forcing.HechlerIteration.Reals
+import TopologyByExample.Forcing.HechlerIteration.Reals
 
 /-!
 # The trace principle in the generic extension

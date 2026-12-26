@@ -157,11 +157,4 @@ theorem _root_.TopologyByExample.Forcing.NamedOrder.IsCopy.indexedRowPreserving
 
 end
 
-/-- Row preservation for all index sets implies row preservation. -/
-theorem rowPreserving_of_indexed (h : IndexedRows.RowPreserving V Q) :
-    RowHitting.RowPreserving V Q := by
-  intro e θ N H T hθ hr h1 hs hn hP hle he hme hH hit hT hTP
-  exact h ZFSet.omega e hθ hr h1 hs hn hP hle (elemSubmodel_omega_mem hθ hr
-    (hr.1.1.isTransitive.mem_trans omega_mem_aleph1In h1) hn.2.2 ⟨_, hP⟩) he hme hH hit hT hTP
-
 end TopologyByExample.Forcing.FarRelationRows

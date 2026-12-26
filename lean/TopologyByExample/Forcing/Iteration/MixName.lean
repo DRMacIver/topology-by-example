@@ -24,7 +24,7 @@ namespace CSIterMix
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier}
 
-private theorem meets {D : ZFSet.{u}} (hD : D ∈ M.carrier) (ha : P.IsAntichain D)
+theorem meets {D : ZFSet.{u}} (hD : D ∈ M.carrier) (ha : P.IsAntichain D)
     (hd : IsPredenseBelow P D P.one) {G : Set ZFSet.{u}} (hG : IsGeneric P G) :
     ∃ a ∈ D, a ∈ G := by
   let E := ZFSet.sep (fun w => ∃ a ∈ D, P.Le w a) P.P

@@ -11,8 +11,8 @@ import TopologyByExample.Forcing.CreatureQSet.Fusion
 import TopologyByExample.Forcing.CreatureQSet.Thin
 import TopologyByExample.Forcing.RandomGuess.Stages
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.CreatureQSet.Primitive
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.CreatureQSet.Primitive
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Enumerations of the sequences of a submodel

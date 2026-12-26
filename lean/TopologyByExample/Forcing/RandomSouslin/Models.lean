@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.RandomExtension.Bounding
 public import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.RandomExtension.Splitting
 import TopologyByExample.Forcing.RandomSouslin.StrongLimit
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import TopologyByExample.Forcing.Examples.ModelProfiles
 
 /-!
@@ -94,7 +94,7 @@ theorem exists_ctm_random_over_martin :
 
 /-- Adding `κ` random reals, for a cardinal `κ` of cofinality `ω₁` with `κ^ω ≤ κ` and `2^ω ≤ κ`,
 gives a model of `2^ℵ₁ > 𝔠`. -/
-private theorem not_power_of_short_union (M : CTM.{u}) {κ t : ZFSet.{u}} (hκ : κ ∈ M.carrier)
+theorem not_power_of_short_union (M : CTM.{u}) {κ t : ZFSet.{u}} (hκ : κ ∈ M.carrier)
     (hcard : IsCardinalIn M.carrier κ) (hω : ZFSet.omega ⊆ κ)
     (hF : HasInjectionIn M.carrier (funsIn M.carrier ZFSet.omega κ) κ)
     (hc : HasInjectionIn M.carrier (powersetIn M.carrier ZFSet.omega) κ) (ht : t ∈ M.carrier)

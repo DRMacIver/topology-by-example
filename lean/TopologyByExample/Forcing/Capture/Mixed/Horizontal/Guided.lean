@@ -230,14 +230,14 @@ theorem quotient_reflects_lift {j i : ZFSet.{u}} (hj : j ∈ d.δ) (hi : i ∈ d
           obtain ⟨hαv', α', hα', v', he_p⟩ := mem_restrict.mp hαv
           obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he_p
           refine ⟨he.pair_mem_relabel.mpr ⟨α, hαy, hαv'⟩, y, ?_, v, rfl⟩
-          exact mem_evenSet.mpr ⟨α, hα', (Filling.pair_mem_pairSep.mp hαy).2.2.symm⟩
+          exact mem_evenSet.mpr ⟨α, hα', (pair_mem_pairSep.mp hαy).2.2.symm⟩
         · rintro ⟨hz, y, hy, v, rfl⟩
           obtain ⟨α, hαy, hαv⟩ := he.pair_mem_relabel.mp hz
           obtain ⟨α', hα', he_ev⟩ := mem_evenSet.mp hy
           have hακ : α ∈ d.κ := (ZFSet.pair_mem_prod.mp (he.inj.1.1 hαy)).1
           have hα'κ : α' ∈ d.κ := d.sub_κ hi (ZFSet.mem_sdiff.mp hα').1
           have hαeq : α = α' := evenIdx_inj (d.κ_limit.1.mem hακ) (d.κ_limit.1.mem hα'κ)
-            ((Filling.pair_mem_pairSep.mp hαy).2.2.symm.trans he_ev.symm)
+            ((pair_mem_pairSep.mp hαy).2.2.symm.trans he_ev.symm)
           exact ⟨α, y, v, hαy, pair_mem_restrict.mpr ⟨hαv, hαeq ▸ hα'⟩, rfl⟩
       rw [heq]; exact hres
     have hqd : restrict q (oddSet (i \ j)) ∈ (d.S.poset hdiff_od).P :=
@@ -260,7 +260,7 @@ theorem quotient_reflects_lift {j i : ZFSet.{u}} (hj : j ∈ d.δ) (hi : i ∈ d
       have hα := (ZFSet.mem_sdiff.mp (pair_mem_restrict.mp h₁).2).1
       have hακ := d.sub_κ hi hα
       have hpair : ZFSet.pair α (evenIdx α) ∈ evenBijGraph d.κ :=
-        Filling.pair_mem_pairSep.mpr ⟨hακ, mem_evenSet.mpr ⟨α, hακ, rfl⟩, rfl⟩
+        pair_mem_pairSep.mpr ⟨hακ, mem_evenSet.mpr ⟨α, hακ, rfl⟩, rfl⟩
       have hm₁ : ZFSet.pair (evenIdx α) v₁ ∈ w :=
         (System.le_iff.mp (show (d.S.poset hU).Le w _ from hw₁)).2.2
           (ZFSet.mem_union.mpr (.inl (he.pair_mem_relabel.mpr ⟨α, hpair, h₁⟩)))
@@ -502,11 +502,11 @@ theorem E_table_mem : d.E_table ∈ M.carrier := by
     constructor
     · intro hz
       obtain ⟨i, hi, r, hr, rfl, hi', rfl⟩ := ZFSet.mem_pairSep.mp hz
-      exact Filling.pair_mem_pairSep.mpr ⟨hi, (hRiff _).mpr
+      exact pair_mem_pairSep.mpr ⟨hi, (hRiff _).mpr
         ⟨record_mem (d.horPoset hi), i, hi, hi, rfl⟩, hi, rfl⟩
     · intro hz
       obtain ⟨i, hi, r, -, rfl, hi', rfl⟩ := ZFSet.mem_pairSep.mp hz
-      exact Filling.pair_mem_pairSep.mpr
+      exact pair_mem_pairSep.mpr
         ⟨hi, ZFSet.mem_range.mpr ⟨⟨i, hi⟩, rfl⟩, hi, rfl⟩
   rw [heq]
   exact pairSep_mem he_def d.δ_mem hR
@@ -582,11 +582,11 @@ theorem T_table_mem : d.T_table ∈ M.carrier := by
     constructor
     · intro hz
       obtain ⟨i, hi, r, hr, rfl, hi', rfl⟩ := ZFSet.mem_pairSep.mp hz
-      exact Filling.pair_mem_pairSep.mpr ⟨hi, (hRiff _).mpr
+      exact pair_mem_pairSep.mpr ⟨hi, (hRiff _).mpr
         ⟨record_mem (d.patPoset hi), i, hi, hi, rfl⟩, hi, rfl⟩
     · intro hz
       obtain ⟨i, hi, r, -, rfl, hi', rfl⟩ := ZFSet.mem_pairSep.mp hz
-      exact Filling.pair_mem_pairSep.mpr
+      exact pair_mem_pairSep.mpr
         ⟨hi, ZFSet.mem_range.mpr ⟨⟨i, hi⟩, rfl⟩, hi, rfl⟩
   rw [heq]
   exact pairSep_mem he_def d.δ_mem hR

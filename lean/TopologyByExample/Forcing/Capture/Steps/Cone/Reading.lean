@@ -86,7 +86,7 @@ theorem Reading.relation (h : C.Reading m E R) :
       ZFSet.pair x z ∈ ZFSet.pairSep R (tuples M.carrier X m) (tuples M.carrier X n) := by
   refine ⟨h.joint.relation, fun x hx G hg ↦
     (h.reads x hx G hg).trans (C.eventually_congr hg fun z hz ↦ ?_)⟩
-  rw [Filling.pair_mem_pairSep, and_iff_right hx, and_iff_right hz]
+  rw [pair_mem_pairSep, and_iff_right hx, and_iff_right hz]
 
 /-- The internal relation can always be taken from a fixed ground power set. -/
 theorem Reading.exists_code (h : C.Reading m E R) (hm : m ∈ ZFSet.omega)

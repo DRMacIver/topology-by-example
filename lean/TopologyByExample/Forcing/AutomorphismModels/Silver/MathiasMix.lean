@@ -26,8 +26,8 @@ import TopologyByExample.Forcing.TightnessModels.MathiasSouslin
 import TopologyByExample.Forcing.TrivialGluing.Separable
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasEscape
-import all TopologyByExample.Forcing.AutomorphismModels.Silver.TowerModels
-import all TopologyByExample.Forcing.AutomorphismModels.Silver.HechlerMix
+import TopologyByExample.Forcing.AutomorphismModels.Silver.TowerModels
+import TopologyByExample.Forcing.OstaszewskiFull.Linked
 
 /-!
 # An uncountable `Q`-set with a further iterand

@@ -11,8 +11,7 @@ import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.LindelofCones.Syntax
-import all TopologyByExample.Forcing.LindelofCones.Sentences
-import all TopologyByExample.Forcing.SplittingCompacta.Bridge
+import TopologyByExample.Forcing.SplittingCompacta.Bridge
 import TopologyByExample.Forcing.InternalForms.Alephs
 
 /-!

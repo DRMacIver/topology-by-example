@@ -54,12 +54,12 @@ theorem def_movesAt (h : Approx L T R H) (hy : Y ∈ V) (hv : V ⊆ W) (hs : s �
       ZFSet.pair (ZFSet.pair n α) (ZFSet.pair t w) ∈ F := by zfdef
   refine hr.of_iff fun ρ _ ↦ ⟨?_, ?_⟩
   · rintro ⟨w, hw, hws, he⟩
-    obtain ⟨-, -, n, hn, α, hα, ha, t, ht, u, -, hb, hh⟩ := Filling.pair_mem_pairSep.mp he
+    obtain ⟨-, -, n, hn, α, hα, ha, t, ht, u, -, hb, hh⟩ := pair_mem_pairSep.mp he
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp ha
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hb
     exact ⟨hn, hα, ht, _, hw, hws, hh⟩
   rintro ⟨hn, hα, ht, w, hw, hws, hh⟩
-  exact ⟨w, hw, hws, Filling.pair_mem_pairSep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hn, hα⟩,
+  exact ⟨w, hw, hws, pair_mem_pairSep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hn, hα⟩,
     ZFSet.pair_mem_prod.mpr ⟨ht, hw⟩, _, hn, _, hα, rfl, _, ht, _, hw, rfl, hh⟩⟩
 
 end TopologyByExample.Forcing.CaptureProjection

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.RandomExtension.Model
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.RandomExtension.Model
 import TopologyByExample.Forcing.RandomExtension.Partition
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Borel
@@ -31,7 +31,7 @@ namespace TopologyByExample.Forcing.UniverseProfile
 open TransitiveModel
 
 /-- The values of the cardinals after adding random reals to a model of CH. -/
-private theorem random_cell (M : CTM.{u}) (hCH : CHIn M.carrier) {G : Set ZFSet.{u}}
+theorem random_cell (M : CTM.{u}) (hCH : CHIn M.carrier) {G : Set ZFSet.{u}}
     (hG : IsGeneric (randomAleph2 M) G) (hR : RandomProfile (M.extend _ hG)) (p : Bool)
     (hp : p ↔ ¬ PowerAleph1EqContinuumIn (M.extend (randomAleph2 M) hG).carrier) :
     (withTree p true false false false true false true).Cell

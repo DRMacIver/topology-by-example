@@ -21,6 +21,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureMixed
 
 open TransitiveModel PPointLimit TreePoset CaptureFormula CaptureIteration
+open LaverHitting (definable2_positive)
 
 open CaptureCanonical CaptureCuts CaptureThreads CaptureStages CaptureMarks
 
@@ -105,14 +106,14 @@ theorem JointMasters.keeps (h : JointMasters P Q) : Keeps P Q := by
   obtain ⟨τ, hτ, hn, rfl⟩ := hA
   let E := ZFSet.pairSep (fun p t ↦ ForcesMem P p (check P.one t) τ) P.P Q.P
   have he : E ∈ M.carrier :=
-    pairSep_mem (CapturePatterns.forces_check_def P hτ) P.P_mem Q.P_mem
+    pairSep_mem (definable2_positive P hτ) P.P_mem Q.P_mem
   have hv (t) (ht : t ∈ Q.P) : t ∈ val G τ ↔ ∃ a ∈ G, ZFSet.pair a t ∈ E := by
     have hh := truth_mem hg (check_mem P.one_mem (trans Q.P_mem ht)) hτ
       (isName_check P.one_mem_P t) hn
     rw [val_check hg.one_mem] at hh
     refine hh.trans (exists_congr fun a ↦ and_congr_right fun hag ↦ ?_)
-    exact ⟨fun ha ↦ Filling.pair_mem_pairSep.mpr ⟨hg.subset hag, ht, ha⟩,
-      fun he ↦ (Filling.pair_mem_pairSep.mp he).2.2⟩
+    exact ⟨fun ha ↦ pair_mem_pairSep.mpr ⟨hg.subset hag, ht, ha⟩,
+      fun he ↦ (pair_mem_pairSep.mp he).2.2⟩
   obtain ⟨p, hp, K, hk, hc, hh⟩ := h.cover hg he
   have hw : M.carrier ⊆ (M.extend P hg).carrier := subset_genericExtension _ hg.one_mem
   refine isCountableIn_of_subset (show val G τ ∈ (M.extend P hg).carrier from
@@ -120,7 +121,7 @@ theorem JointMasters.keeps (h : JointMasters P Q) : Keeps P Q := by
   intro t ht
   obtain ⟨a, hag, hat⟩ := (hv _ (ha.1 ht)).mp ht
   obtain ⟨b, hb, y, hy, hby, hty⟩ := hh.hit hg hp he hk hag (ha.1 ht) hat
-  have hym := (hv _ (Filling.pair_mem_pairSep.mp hby).2.1).mpr ⟨_, hb, hby⟩
+  have hym := (hv _ (pair_mem_pairSep.mp hby).2.1).mpr ⟨_, hb, hby⟩
   have hty' : t = y := Classical.byContradiction fun hne ↦ ha.2 t ht y hym hne hty
   exact hty'.symm ▸ hy
 

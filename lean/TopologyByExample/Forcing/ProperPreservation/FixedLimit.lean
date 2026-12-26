@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ProperPreservation.FixedName
 public import TopologyByExample.Forcing.SouslinFree.Countable.Limit
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 
 /-!

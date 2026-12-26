@@ -8,9 +8,10 @@ module
 public import TopologyByExample.Forcing.PartitionTight.Fusion
 public import TopologyByExample.Forcing.PartitionTight.WideOrder
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-import all TopologyByExample.Forcing.PartitionForcing.Different.Code
-import all TopologyByExample.Forcing.PartitionForcing.Different.Poset
+import TopologyByExample.Forcing.PartitionForcing.Different.Code
+import TopologyByExample.Forcing.PartitionForcing.Different.Poset
 import TopologyByExample.Forcing.ProperModels.TraceReflect
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Wide trees preserve lines

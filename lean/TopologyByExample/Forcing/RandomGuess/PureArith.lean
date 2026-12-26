@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.RandomGuess.Stage
 import TopologyByExample.Forcing.CreatureTower.Described
 import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Arithmetical relations given by one bounded formula
@@ -31,7 +32,6 @@ namespace TopologyByExample.Forcing.RandomGuess
 
 open TransitiveModel PartitionTight Encodable CreatureQSet
 open scoped ENNReal
-open Hechler (code)
 
 variable {α β : Type} [Primcodable α] [Primcodable β]
 
@@ -48,7 +48,7 @@ theorem exists_delta0_graph {f : ℕ → ℕ} (hf : Nat.Primrec f) (i j p w : �
       ρ w = ZFSet.omega → ∀ n m : ℕ, ρ i = zfNat n → ρ j = zfNat m → (P ρ ↔ m = f n) := by
   obtain ⟨c, hc⟩ := exists_program.{u} hf
   refine ⟨_, PureDelta0.bex w ((PureDelta0.isNat c 0).and
-    (code 0 (i + 1) (j + 1) (p + 1))), ?_⟩
+    (pair_pair_mem 0 (i + 1) (j + 1) (p + 1))), ?_⟩
   intro ρ hp hw n m hi hj
   rw [← hc n m, ← hp, ← hi, ← hj, hw]
   constructor

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Preserving
 import TopologyByExample.Forcing.RandomExtension.Splitting
 import TopologyByExample.Forcing.RandomSouslin.Bounding.Models
-import all TopologyByExample.Forcing.RandomSouslin.Models
+import TopologyByExample.Forcing.RandomSouslin.Models
 import TopologyByExample.Forcing.RandomSouslin.StrongLimit
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition

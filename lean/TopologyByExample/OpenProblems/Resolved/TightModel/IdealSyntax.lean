@@ -6,10 +6,10 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.DiamondSyntax
-import all TopologyByExample.Forcing.Constructible.DiamondStat
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import all TopologyByExample.Forcing.CohenSymmetry.Syntax
+import TopologyByExample.Forcing.Constructible.DiamondStat
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.CohenSymmetry.Syntax
 
 /-!
 # A sentence for the stationary-domain P-ideal dichotomy
@@ -27,7 +27,6 @@ Deklan Webster.
 universe u
 
 namespace TopologyByExample.Forcing.StationaryIdeal
-
 
 open PureDelta0 SparseAgreementIn
 
@@ -85,7 +84,7 @@ private theorem directed_def (w j : ℕ) :
 private theorem ideal_def (w s j : ℕ) :
     PureFormula (fun T (ρ : ℕ → ZFSet.{u}) ↦ IdealAt T (ρ w) (ρ s) (ρ j)) := by
   have h₁ := PureFormula.ball j ((subset 0 (s+1)).toPureFormula.and
-    (hasInjection_def.{u} 0 (w+1)))
+    (PureFormula.hasInjectionIn.{u} 0 (w+1)))
   have h₂ := PureFormula.all ((subset 0 (s+1)).toPureFormula.imp
     ((CohenSymmetry.finite_def.{u} (w+1) 0).imp (mem 0 (j+1)).toPureFormula))
   have h₃ := PureFormula.ball j (PureFormula.all
@@ -97,7 +96,7 @@ private theorem outcome_def (w k s j : ℕ) :
     PureFormula (fun T (ρ : ℕ → ZFSet.{u}) ↦ Outcome T (ρ w) (ρ k) (ρ s) (ρ j)) := by
   have h := pureFormula_isStationaryInAt.{u} (k+1) 0
   have hp := PureFormula.all ((subset 0 1).toPureFormula.imp
-    ((hasInjection_def.{u} 0 (w+2)).imp (mem 0 (j+2)).toPureFormula))
+    ((PureFormula.hasInjectionIn.{u} 0 (w+2)).imp (mem 0 (j+2)).toPureFormula))
   have hn := PureFormula.all ((subset 0 1).toPureFormula.imp
     ((mem 0 (j+2)).toPureFormula.imp (CohenSymmetry.finite_def.{u} (w+2) 0)))
   exact (PureFormula.ex ((subset 0 (s+1)).toPureFormula.and (h.and hp))).or

@@ -9,11 +9,10 @@ public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
 public import TopologyByExample.Forcing.AlphaModels.CreatureBranch
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.CreatureModel.Iteration
-import all TopologyByExample.Forcing.CreatureQSet.Params
-import all TopologyByExample.Forcing.JointProfiles.CreatureQSets
-import all TopologyByExample.Forcing.LaverAlternation.Iteration
-import all TopologyByExample.Forcing.MeasuredModel.Final
-import all TopologyByExample.Forcing.MeasuredModel.Rows
+import TopologyByExample.Forcing.CreatureQSet.Params
+import TopologyByExample.Forcing.LaverAlternation.Iteration
+import TopologyByExample.Forcing.MeasuredModel.Final
+import TopologyByExample.Forcing.MeasuredModel.Rows
 
 /-!
 # Borel's conjecture with an uncountable `Q`-set and without small hitting subfamilies

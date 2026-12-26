@@ -35,7 +35,7 @@ namespace TopologyByExample.Forcing.OneSidedCoding
 
 open TransitiveModel PartitionForcing
 open BoundedQSet (Ev ev_iff Has Free IsCode IsTower tree has_tree tree_mem Has.mono Free.mono
-  subset_of_has definable_has definable_free empty_mem_two one_mem_two one_ne_empty mem_two)
+  subset_of_has definable_has definable_free one_ne_empty)
 
 /-- The predicate holds for infinitely many natural numbers. -/
 def Fr (P : ZFSet.{u} → Prop) : Prop :=
@@ -82,15 +82,16 @@ theorem isCoding_tree (he : IsCode e) (h1 : ∀ k ∈ ZFSet.omega, ¬(h k ∅ �
     ⟨fun hy ↦ ?_, fun hy ↦ ?_⟩⟩
   · by_contra h'
     exact hn (ZFSet.mem_sep.mpr ⟨hs, fun ⟨k, hk, b, hb, hse, _⟩ ↦ h' ⟨k, hk, b, hb, hse⟩⟩)
-  · exact h1 k hk ⟨(has_tree he hk empty_mem_two).mp h₀, (has_tree he hk one_mem_two).mp h₁⟩
+  · exact h1 k hk ⟨(has_tree he hk empty_mem_zfNat_two).mp h₀, (has_tree he hk
+    zfNat_one_mem_two).mp h₁⟩
   · obtain ⟨i, hi, h⟩ := h2
     exact ⟨i, hi, ev_iff.mpr (h.mono fun k hk hkB b hb hh ↦
       hk hkB b hb ((has_tree he (zfNat_mem_omega k) hb).mp hh))⟩
   · refine ev_iff.mpr ((h3 i hi hy).mono fun k hk hkA ↦ ?_)
-    rw [has_tree he (zfNat_mem_omega k) one_mem_two]
+    rw [has_tree he (zfNat_mem_omega k) zfNat_one_mem_two]
     exact hk hkA
   · refine fr_iff.mpr ((h4 i hi hy).mono fun k hk ↦ ?_)
-    rw [has_tree he (zfNat_mem_omega k) empty_mem_two]
+    rw [has_tree he (zfNat_mem_omega k) empty_mem_zfNat_two]
     exact hk
 
 /-- Coding conditions are definable. -/

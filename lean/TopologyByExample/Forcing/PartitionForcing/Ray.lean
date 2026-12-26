@@ -220,7 +220,7 @@ theorem exists_ray (hE : Pool V I R E D) (hI : I ∈ V) (hR : R ∈ V) (he : e �
       push Not at h
       obtain ⟨n, hn, -⟩ := node_isFunc huB
       obtain ⟨j, hj⟩ := mem_dom.mp (finSeqs_subset_dom_of_subset (h (n+1))
-        (hlen (n+1) ((zfNat_mem_zfNat_iff _ _).mpr n.lt_succ_self)))
+        (hlen (n+1) (zfNat_mem_iff.mpr n.lt_succ_self)))
       exact ZFSet.mem_irrefl _ (hn ▸ mem_dom.mpr ⟨j, hj⟩)
     classical
     let k := Nat.find hex

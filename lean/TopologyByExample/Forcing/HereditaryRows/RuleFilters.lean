@@ -8,13 +8,13 @@ module
 public import TopologyByExample.Forcing.HereditaryRows.StageRule
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.HereditaryRows.FreeReduction
-import all TopologyByExample.Forcing.HereditaryRows.StageFilters
+import TopologyByExample.Forcing.HereditaryRows.StageFilters
 import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.MixedIteration.Book
-import all TopologyByExample.Forcing.QSetIteration.Apply
-import all TopologyByExample.Forcing.SouslinFree.Model
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.QSetIteration.Apply
+import TopologyByExample.Forcing.SouslinFree.Model
 
 /-!
 # Free or bounded sets after an iteration given by a rule
@@ -35,6 +35,7 @@ universe u
 namespace TopologyByExample.Forcing.StageRule
 
 open TransitiveModel FreePoset
+open FilteredBook (exists_max)
 
 variable {M : CTM.{u}} {B : Book M} {r : StageRule.{u}} {G : Set ZFSet.{u}}
 
@@ -60,7 +61,7 @@ private theorem Governs.exists_late (hB : r.Governs B) (hG : IsGeneric (B.poset 
     · exact ⟨hS, _, prod_mem hW hW, hWW, hSs⟩
     · obtain rfl := List.mem_singleton.mp hY
       exact ⟨hX, _, prod_mem hW hW, hWW, hXs⟩
-  obtain ⟨δ, hδ, hβδ, hγδ⟩ := Book.exists_max hβ hγ
+  obtain ⟨δ, hδ, hβδ, hγδ⟩ := exists_max hβ hγ
   obtain ⟨α, hα, hδα, hc⟩ := hB.late F hF δ hδ
   have hδα' := (ho.mem hα).isTransitive _ hδα
   have hK {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier) :

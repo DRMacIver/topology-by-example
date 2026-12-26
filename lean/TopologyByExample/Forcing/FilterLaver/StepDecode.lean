@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureTower.Decode
-import all TopologyByExample.Forcing.CreatureTower.Decode
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-import all TopologyByExample.Forcing.PartitionForcing.Iterate
+import TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.CreatureTower.Laver
 import TopologyByExample.Forcing.CreatureTower.Souslin
 import TopologyByExample.Forcing.Iteration.Succ

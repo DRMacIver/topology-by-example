@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.MillerModels.StageGrouping
 public import TopologyByExample.Forcing.MillerModels.GroupingIterands
 public import TopologyByExample.Forcing.Bridge.MillerPrinciples
 public import TopologyByExample.Forcing.ProperModels.LimitStages
-import all TopologyByExample.Forcing.ProperModels.LimitStages
 
 /-!
 # The grouping principle after a countable support iteration

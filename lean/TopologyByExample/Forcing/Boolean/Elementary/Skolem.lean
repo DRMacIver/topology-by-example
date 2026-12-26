@@ -266,7 +266,7 @@ private theorem paneChain_props {V : Set ZFSet.{u}} [TransitiveModel V]
       · by_cases hs : ZFSet.sUnion α ∈ α
         · rw [paneStep_succ _ _ _ _ _ _ hs]
           have hprev : apply (wfRecGraph stepF α) (ZFSet.sUnion α) = seq (ZFSet.sUnion α) :=
-            apply_eq_of_mem (csIter_isFunction_wfRecGraph _ _) (mem_wfRecGraph.mpr ⟨_, hs, rfl⟩)
+            apply_eq_of_mem (isFunction_wfRecGraph _ _) (mem_wfRecGraph.mpr ⟨_, hs, rfl⟩)
           have hpa := isOrdinal_aleph1In.mem_trans hs hα
           rw [hprev]
           have hγ : ZFSet.sUnion (seq (ZFSet.sUnion α) ∩ κ) ∈ κ :=
@@ -293,7 +293,7 @@ private theorem paneChain_props {V : Set ZFSet.{u}} [TransitiveModel V]
               (paneStep_def hHM hRM hZ₀M hκ) (trans ha₁ hα)
           have hαsz : HasInjectionIn V α a₁ :=
             hasInjectionIn_of_subset (trans ha₁ hα) (isOrdinal_aleph1In.isTransitive _ hα)
-          have hFα := csIter_isFunction_wfRecGraph stepF α
+          have hFα := isFunction_wfRecGraph stepF α
           have hDα : dom (wfRecGraph stepF α) = α := by
             ext β; rw [mem_dom]; exact ⟨fun ⟨_, h⟩ ↦
               let ⟨_, hβ, e⟩ := mem_wfRecGraph.mp h; (ZFSet.pair_inj.mp e).1 ▸ hβ,
@@ -318,7 +318,7 @@ private theorem paneChain_props {V : Set ZFSet.{u}} [TransitiveModel V]
         · rw [paneStep_succ _ _ _ _ _ _ hs]
           have hpa := isOrdinal_aleph1In.mem_trans hs hα
           have hprev : apply (wfRecGraph stepF α) (ZFSet.sUnion α) = seq (ZFSet.sUnion α) :=
-            apply_eq_of_mem (csIter_isFunction_wfRecGraph _ _) (mem_wfRecGraph.mpr ⟨_, hs, rfl⟩)
+            apply_eq_of_mem (isFunction_wfRecGraph _ _) (mem_wfRecGraph.mpr ⟨_, hs, rfl⟩)
           rw [hprev]
           have hsub : insert (ZFSet.sUnion (seq (ZFSet.sUnion α) ∩ κ)) (seq (ZFSet.sUnion α)) ⊆ H :=
             fun x hx ↦ (ZFSet.mem_insert_iff.mp hx).elim
@@ -348,7 +348,7 @@ private theorem paneChain_props {V : Set ZFSet.{u}} [TransitiveModel V]
         · rw [paneStep_succ _ _ _ _ _ _ hs]
           have hpa := isOrdinal_aleph1In.mem_trans hs hα
           have hprev : apply (wfRecGraph stepF α) (ZFSet.sUnion α) = seq (ZFSet.sUnion α) :=
-            apply_eq_of_mem (csIter_isFunction_wfRecGraph _ _) (mem_wfRecGraph.mpr ⟨_, hs, rfl⟩)
+            apply_eq_of_mem (isFunction_wfRecGraph _ _) (mem_wfRecGraph.mpr ⟨_, hs, rfl⟩)
           rw [hprev]
           have hβle : β = ZFSet.sUnion α ∨ β ∈ ZFSet.sUnion α :=
             ((isOrdinal_aleph1In.mem (isOrdinal_aleph1In.mem_trans hβα hα)).subset_iff_eq_or_mem
@@ -386,7 +386,7 @@ private theorem paneChain_all {V : Set ZFSet.{u}} [TransitiveModel V]
   let K := ZFSet.sUnion (ran Gr)
   obtain ⟨hGrM, hseqM, hseq_subH, hseq_base, hseq_mono⟩ :=
     paneChain_props hθM hθReg hRM hWO hZ₀M hZ₀H hZ₀sz hκH
-  have hGrFn := csIter_isFunction_wfRecGraph stepF a₁
+  have hGrFn := isFunction_wfRecGraph stepF a₁
   have hGrDom : dom Gr = a₁ := by
     ext α; rw [mem_dom]; exact ⟨fun ⟨_, h⟩ ↦
       let ⟨_, hα', e⟩ := mem_wfRecGraph.mp h; (ZFSet.pair_inj.mp e).1 ▸ hα',
@@ -480,7 +480,7 @@ private theorem paneChain_all {V : Set ZFSet.{u}} [TransitiveModel V]
       have hweq : seq α' = paneStep H R Z₀ κ α' (wfRecGraph stepF α') := wfRec_eq stepF α'
       rw [hweq, paneStep_succ _ _ _ _ _ _ hs,
         sUnion_insert_self (isOrdinal_aleph1In.mem hα),
-        apply_eq_of_mem (csIter_isFunction_wfRecGraph _ _)
+        apply_eq_of_mem (isFunction_wfRecGraph _ _)
           (mem_wfRecGraph.mpr ⟨α, ZFSet.mem_insert α α, rfl⟩)]
       exact skolemHull_subset_base (fun x hx ↦ (ZFSet.mem_insert_iff.mp hx).elim
         (fun h ↦ h ▸ hHtr _ hκH hγ) (fun h ↦ (hseq_subH α hα).1 h)) (ZFSet.mem_insert _ _)

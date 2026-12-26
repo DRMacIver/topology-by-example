@@ -11,9 +11,9 @@ public import TopologyByExample.Forcing.PnRows.SouslinCode
 public import TopologyByExample.Forcing.CoveredNodes.CentredBook
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.MixedIteration.Book
 
 /-!
 # An iteration with Martin's axiom for σ-centred posets and without Souslin trees
@@ -29,7 +29,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -114,7 +114,7 @@ theorem not_existsBinarySouslinTreeIn_of_destroys (B : Book M) {c : ZFSet.{u}}
   let Q : ForcingPoset N'.carrier := preorderPoset (hsK h1) h0 hRK hRs hcc.refl hcc.top hcc.trans
   have hQc : HasCCC N'.carrier Q := fun A hA h ↦ hcc.ccc A hA h.1 h.2
   obtain ⟨H, hH, hHs, hH0, hHu, hHd, hHm⟩ :=
-    b3_fsIter_stage_generic_filter M B.mem B.func hα (hgood α hα) hG
+    fsIter_stage_generic_filter M B.mem B.func hα (hgood α hα) hG
   have hHg : IsGeneric Q {x | x ∈ H} :=
     { subset := fun x hx ↦ hHs hx
       one_mem := hH0

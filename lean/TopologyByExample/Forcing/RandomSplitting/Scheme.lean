@@ -280,11 +280,11 @@ theorem exists_spike {s N : ZFSet.{u}} (hs : s ∈ rndBinSeqs.{u}) (hN : N ∈ Z
       exact zfNat_subset_iff.mpr (Nat.succ_le_of_lt (zfNat_mem_iff.mp h2))
   obtain ⟨N, rfl⟩ := mem_omega_iff.mp hN
   obtain ⟨v, hv, hsv, hk, h⟩ := key N
-  have ht := snoc_mem_rndBinSeqs hv one_mem_zfNat_two
+  have ht := snoc_mem_rndBinSeqs hv zfNat_one_mem_two
   have hst : s ⊆ snoc v (zfNat 1) := fun _ h ↦ subset_snoc _ _ (hsv h)
   refine ⟨_, ht, hst, ZFSet.mem_pairSep.mpr ⟨s, hs, _, ht, rfl, v, hv, hsv, rfl, h⟩, ?_⟩
   obtain ⟨m, hm, -⟩ := node_isFunc hv
-  rw [dom_snoc' hv one_mem_zfNat_two, hm]
+  rw [dom_snoc' hv zfNat_one_mem_two, hm]
   rw [hm] at hk
   exact zfNat_mem_iff.mpr (Nat.lt_succ_of_le (zfNat_subset_iff.mp hk))
 
@@ -367,7 +367,7 @@ private theorem exists_branching {R T : ZFSet.{u}} (hp : Partitions K R T) :
     fun t ht ↦ (hXQ t ht).2.2.1, fun t ht b hb ↦ (hs t ht b hb).1,
     fun t ht b hb ↦ (hs t ht b hb).2.1,
     fun t ht ↦ (hs t ht _ empty_mem_zfNat_two).2.2.1 rfl,
-    fun t ht ↦ (hs t ht _ one_mem_zfNat_two).2.2.2 rfl⟩, h, hh, Br, hBr,
+    fun t ht ↦ (hs t ht _ zfNat_one_mem_two).2.2.2 rfl⟩, h, hh, Br, hBr,
     fun t ht ↦ (hXQ t ht).1, fun t ht x q ↦ ?_⟩
   have hhi := isFunction_of_isFunc hhf
   have hm : ZFSet.pair t (apply h t) ∈ h := pair_apply_mem hhi ((dom_eq_of_isFunc hhf).symm ▸ ht)
@@ -423,13 +423,13 @@ private theorem thin {i s : ZFSet.{u}} (hi : i ∈ aleph1In K) (hs : s ∈ rndBi
     refine ⟨dom r, hl ▸ zfNat_mem_omega l, fun t ht hst hd ↦ ⟨r, hr, ?_, hnr⟩⟩
     obtain ⟨v, hv, hsv, rfl, h⟩ := mem_spikes hst
     obtain ⟨m, hm, -⟩ := node_isFunc hv
-    rw [dom_snoc' hv one_mem_zfNat_two, hl, hm] at hd
+    rw [dom_snoc' hv zfNat_one_mem_two, hl, hm] at hd
     have hrv : dom r ⊆ dom (Q v) := fun x hx ↦ H.dom_subset hv (by
       rw [hm]
       exact zfNat_subset_iff.mpr (Nat.le_of_lt_succ (zfNat_mem_iff.mp hd)) (hl ▸ hx))
     have h1 : r ⊆ Q v := node_subset (isFunction_of_isFunc (H.point s hs).2) hr hrx
       (hX hv hsv h ▸ H.sub v hv) hrv
-    exact fun _ h ↦ H.mono v hv _ one_mem_zfNat_two (h1 h)
+    exact fun _ h ↦ H.mono v hv _ zfNat_one_mem_two (h1 h)
 
 /-- The point given by the nodes along a point. -/
 private theorem exists_limit {h S : ZFSet.{u}} (hh : h ∈ K) (hS : S ∈ K)

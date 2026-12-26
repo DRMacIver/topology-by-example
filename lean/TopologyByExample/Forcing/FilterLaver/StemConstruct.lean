@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomKept.Construct
-import all TopologyByExample.Forcing.RandomKept.Construct
 public import TopologyByExample.Forcing.FilterLaver.StemLabels
 import TopologyByExample.Forcing.MeasuredQSet.Arith
 import TopologyByExample.Forcing.FilterMiller.Coding

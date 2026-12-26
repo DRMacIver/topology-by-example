@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.PartitionForcing.Different.Nice
 import TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.PPoint.LimitMaster
-import all TopologyByExample.Forcing.SuppliedRates.Large
+import TopologyByExample.Forcing.SuppliedRates.Large
 
 /-!
 # A large regular cardinal for all iterands with small names

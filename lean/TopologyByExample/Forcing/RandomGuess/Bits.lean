@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.PartitionTight.Pieces
 public import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
 import TopologyByExample.Forcing.ColumnModels.RandomDensity
-import all TopologyByExample.Forcing.RandomSouslin.RandomMeasure
 
 /-!
 # Independent fair bits

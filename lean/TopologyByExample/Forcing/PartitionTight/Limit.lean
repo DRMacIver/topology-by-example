@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionTight.Plan
-import all TopologyByExample.Forcing.LaverHitting.LimitFusion
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.LaverHitting.LimitFusion
+import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.PPoint.LimitCompare
 import TopologyByExample.Forcing.PPoint.LimitFollow
 import TopologyByExample.Forcing.ProperModels.TraceReflect

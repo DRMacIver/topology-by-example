@@ -32,25 +32,25 @@ open TransitiveModel OCAZFC MillerReflect PartitionForcing Book IndependentSplit
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {o v A : ZFSet.{u}}
 
-private theorem trace_mem {J : ZFSet.{u}} (hA : A ∈ N) (hJ : J ∈ N) :
+theorem trace_mem {J : ZFSet.{u}} (hA : A ∈ N) (hJ : J ∈ N) :
     ZFSet.sep (· ∈ A) J ∈ N := sep_mem_of_definable (by zfdef) hJ
 
-private theorem mem_trace_pair {i n : ZFSet.{u}} (hi : i ∈ ZFSet.omega.{u})
+theorem mem_trace_pair {i n : ZFSet.{u}} (hi : i ∈ ZFSet.omega.{u})
     (hn : n ∈ ZFSet.omega.{u}) :
     ZFSet.pair i n ∈ ZFSet.sep (· ∈ A) (ZFSet.prod ZFSet.omega ZFSet.omega) ↔
       ZFSet.pair i n ∈ A :=
   ZFSet.mem_sep.trans (and_iff_right (ZFSet.pair_mem_prod.mpr ⟨hi, hn⟩))
 
-private theorem mem_trace {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega.{u}) :
+theorem mem_trace {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega.{u}) :
     n ∈ ZFSet.sep (· ∈ A) ZFSet.omega ↔ n ∈ A := ZFSet.mem_sep.trans (and_iff_right hn)
 
-private theorem positiveOn_congr {P Q : ZFSet.{u} → Prop}
+theorem positiveOn_congr {P Q : ZFSet.{u} → Prop}
     (h : ∀ n ∈ ZFSet.omega.{u}, P n ↔ Q n) : PositiveOn o v P ↔ PositiveOn o v Q :=
   forall₄_congr fun _ _ _ _ ↦ exists_congr fun n ↦ and_congr_right fun hn ↦
     and_congr_right fun _ ↦ and_congr_left fun _ ↦ h n hn
 
 /-- The conclusion for a decreasing sequence of positive sets. -/
-private def Dec (o v A B : ZFSet.{u}) : Prop :=
+@[expose] def Dec (o v A B : ZFSet.{u}) : Prop :=
   (∀ i ∈ ZFSet.omega.{u}, ∀ j ∈ i, ∀ n ∈ ZFSet.omega.{u},
     ZFSet.pair i n ∈ A → ZFSet.pair j n ∈ A) →
   (∀ i ∈ ZFSet.omega.{u}, PositiveOn o v fun n ↦ ZFSet.pair i n ∈ A) →
@@ -59,7 +59,7 @@ private def Dec (o v A B : ZFSet.{u}) : Prop :=
       k ∈ n → n ∈ B → ZFSet.pair i n ∈ A
 
 /-- The conclusion for a positive set. -/
-private def Seq (N : Set ZFSet.{u}) (o v B E : ZFSet.{u}) : Prop :=
+@[expose] def Seq (N : Set ZFSet.{u}) (o v B E : ZFSet.{u}) : Prop :=
   PositiveOn o v (· ∈ B) →
   (∀ i ∈ ZFSet.omega.{u}, (∀ n ∈ ZFSet.omega.{u}, ZFSet.pair i n ∈ E → n ∈ B) ∧
     ∀ k ∈ ZFSet.omega.{u}, ∃ n ∈ ZFSet.omega.{u}, k ∈ n ∧ ZFSet.pair i n ∈ E) ∧
@@ -67,18 +67,18 @@ private def Seq (N : Set ZFSet.{u}) (o v B E : ZFSet.{u}) : Prop :=
     (∀ i ∈ ZFSet.omega.{u}, ∀ k ∈ ZFSet.omega.{u}, ∃ n ∈ ZFSet.omega.{u},
       k ∈ n ∧ n ∈ C ∧ ZFSet.pair i n ∈ E) → PositiveOn o v (· ∈ C)
 
-private theorem dec_def (ho : o ∈ N) (hv : v ∈ N) : Definable2 N (Dec o v) := by
+theorem dec_def (ho : o ∈ N) (hv : v ∈ N) : Definable2 N (Dec o v) := by
   unfold Dec PositiveOn
   zfdef
 
-private theorem seq_def (ho : o ∈ N) (hv : v ∈ N) : Definable2 N (Seq N o v) := by
+theorem seq_def (ho : o ∈ N) (hv : v ∈ N) : Definable2 N (Seq N o v) := by
   unfold Seq PositiveOn
   zfdef
 
 omit [TransitiveModel N] in
 /-- A family which is sequential in a larger model is sequential in each smaller model that is
 closed under the two operations. -/
-private theorem IsSequentialIn.of_closed {K : Set ZFSet.{u}} [TransitiveModel K] (hKN : K ⊆ N)
+theorem IsSequentialIn.of_closed {K : Set ZFSet.{u}} [TransitiveModel K] (hKN : K ⊆ N)
     (h : IsSequentialIn N o v)
     (h1 : ∀ A ∈ K, A ⊆ ZFSet.prod ZFSet.omega ZFSet.omega →
       ∃ B ∈ K, B ⊆ ZFSet.omega ∧ Dec o v A B)

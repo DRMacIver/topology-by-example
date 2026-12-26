@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FSRandom.Real
-import all TopologyByExample.Forcing.FSRandom.Cichon
+import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Internal.Selector
 import Mathlib.Data.Set.Finite.Lattice
@@ -30,7 +30,8 @@ namespace TopologyByExample.Forcing.RandomEscape
 
 open TransitiveModel CohenSymmetry
 
-private def hit (κ l j bit z o p a n k : ZFSet.{u}) : Prop :=
+/-- The bit `o` at the place `z` of the real with the index `j (a, n, k)` belongs to `p`. -/
+@[expose] def hit (κ l j bit z o p a n k : ZFSet.{u}) : Prop :=
   ∃ β ∈ κ, ZFSet.pair (ZFSet.pair a (ZFSet.pair n k)) β ∈ j ∧
     ∃ ξ ∈ l, ZFSet.pair (ZFSet.pair β (ZFSet.pair z o)) ξ ∈ bit ∧
       ZFSet.pair β ξ ∈ p
@@ -47,7 +48,7 @@ private theorem triple_pair_mem (a n k b j : ℕ) :
     exact h
   exact fun h ↦ ⟨_, _, h, rfl, _, _, rfl, rfl, rfl⟩
 
-private theorem hit_delta (κ l j bit z o p a n k : ℕ) :
+theorem hit_delta (κ l j bit z o p a n k : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
       hit (ρ κ) (ρ l) (ρ j) (ρ bit) (ρ z) (ρ o) (ρ p) (ρ a) (ρ n) (ρ k)) :=
   PureDelta0.bex κ ((triple_pair_mem (a + 1) (n + 1) (k + 1) 0 (j + 1)).and

@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.TreePoset.Model
-import all TopologyByExample.Forcing.LaverHitting.Successor
+import TopologyByExample.Forcing.LaverHitting.Successor
 
 /-!
 # Sets of hereditarily small size in extensions of elementary submodels

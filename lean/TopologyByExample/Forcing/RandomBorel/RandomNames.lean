@@ -9,12 +9,13 @@ public import TopologyByExample.Forcing.RandomBorel.RandomHits
 import TopologyByExample.Forcing.Boolean.Joint.Names
 import TopologyByExample.Forcing.FiniteNorm.Decide
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import all TopologyByExample.Forcing.Constructible.Axioms
-import all TopologyByExample.Forcing.RandomSouslin.QSet
-import all TopologyByExample.Forcing.RandomSouslin.Random
-import all TopologyByExample.Forcing.RandomBorel.RandomTable
-import all TopologyByExample.Forcing.RandomBorel.RandomOpen
-import all TopologyByExample.Forcing.RandomBorel.RandomTypes
+import TopologyByExample.Forcing.Constructible.Axioms
+import TopologyByExample.Forcing.RandomSouslin.QSet
+import TopologyByExample.Forcing.RandomSouslin.Random
+import TopologyByExample.Forcing.RandomBorel.RandomTable
+import TopologyByExample.Forcing.RandomBorel.RandomOpen
+import TopologyByExample.Forcing.RandomBorel.RandomTypes
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # Tables for families of functions in the random extension
@@ -201,7 +202,7 @@ theorem exists_names (hE : E ∈ M.carrier) (hEt : IsTable (randomPoset M.carrie
     have h : DefinablePred M.carrier (fun ρ ↦ ∃ a ∈ M.carrier, ∃ b ∈ M.carrier,
         a = ZFSet.omega ∧ b = κ ∧ IsInjection a b (ρ 0)) :=
       .ex' (.ex' (.and (DefinablePred.eq_const omega_mem 1) (.and (DefinablePred.eq_const hκ 0)
-        (pureDelta0_isInjection 1 0 2).toDefinablePred)))
+        (PureDelta0.isInjection 1 0 2).toDefinablePred)))
     exact h.of_iff fun ρ _ ↦ ⟨fun ⟨_, _, _, _, h, h', hi⟩ ↦ h ▸ h' ▸ hi,
       fun h ↦ ⟨_, omega_mem, _, hκ, rfl, rfl, h⟩⟩
   have hQ : ZFSet.prod ZFSet.omega.{u} ZFSet.omega ∈ M.carrier := prod_mem omega_mem omega_mem

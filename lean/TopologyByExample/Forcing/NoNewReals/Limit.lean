@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.NoNewReals.Step
-import all TopologyByExample.Forcing.NoNewReals.Step
 public import TopologyByExample.Forcing.NoNewReals.Glue
 
 /-!

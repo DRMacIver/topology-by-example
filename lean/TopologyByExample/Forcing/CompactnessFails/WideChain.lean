@@ -14,8 +14,6 @@ import TopologyByExample.Forcing.HechlerSplitting.TwinExtend
 import TopologyByExample.Forcing.ProperTreeAxiom.Souslin
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.HechlerIteration.Preserve
-import all TopologyByExample.Forcing.HechlerIteration.Preserve
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Chain conditions for finite support iterations of large posets

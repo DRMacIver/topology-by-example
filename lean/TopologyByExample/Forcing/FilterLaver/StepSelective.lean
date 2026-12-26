@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.FilterLaver.StepDecode
 public import TopologyByExample.Forcing.CreatureTower.Selective
-import all TopologyByExample.Forcing.CreatureTower.Selective
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer029

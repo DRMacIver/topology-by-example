@@ -78,10 +78,10 @@ theorem represents_names (K : GermMap f S T) (hs : S ∈ M.carrier) (ht : T ∈ 
     obtain ⟨A, ha⟩ := a.exists_realizes hs
     obtain ⟨B, hb⟩ := (K.label a).exists_realizes ht
     have hm := (mem_graphs hs).mpr ⟨a, ha⟩
-    exact ⟨A, B, Filling.pair_mem_pairSep.mpr ⟨hm, (mem_graphs ht).mpr ⟨_, hb⟩,
+    exact ⟨A, B, pair_mem_pairSep.mpr ⟨hm, (mem_graphs ht).mpr ⟨_, hb⟩,
       (agrees_iff ht hr ha.code.mem (hn _ hm) hb).mpr (he a A ha)⟩, ha, hb⟩
   intro A B hh
-  obtain ⟨ha, hb, heq⟩ := Filling.pair_mem_pairSep.mp hh
+  obtain ⟨ha, hb, heq⟩ := pair_mem_pairSep.mp hh
   obtain ⟨a, ha'⟩ := (mem_graphs hs).mp ha
   obtain ⟨b, hb'⟩ := (mem_graphs ht).mp hb
   have h := (agrees_iff ht hr ha'.code.mem (hn _ ha) hb').mp heq

@@ -11,9 +11,8 @@ public import TopologyByExample.Forcing.SplittingCompacta.RandomOver
 public import TopologyByExample.Forcing.SplittingCompacta.SouslinTree
 public import TopologyByExample.Forcing.SouslinExtension.Models
 public import TopologyByExample.Forcing.Universe.Realised
-import all TopologyByExample.Forcing.Universe.Realised
-import all TopologyByExample.Forcing.Universe.RealisedRandom
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Universe.RealisedRandom
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Iteration.PowerBounds
@@ -37,7 +36,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 

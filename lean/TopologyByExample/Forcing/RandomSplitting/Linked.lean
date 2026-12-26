@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomSplitting.Strong
 import TopologyByExample.Forcing.Layer020
-import all TopologyByExample.Forcing.Internal.Club
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
@@ -135,7 +135,7 @@ theorem StrongIn.exists_decisive (hN : M ⊆ N) (hs : StrongIn M N e h) (hP : P 
   have hU' : U' ∈ M := pairSep_mem (by tvdef) (prod_mem hW hK) (prod_mem hZ hB)
   have hUm {O k z ρ : ZFSet.{u}} : ZFSet.pair (ZFSet.pair O k) (ZFSet.pair z ρ) ∈ U' ↔
       (O ∈ W ∧ k ∈ K) ∧ (z ∈ Z ∧ ρ ∈ B) ∧ ZFSet.pair O z ∈ V ∧ ZFSet.pair k ρ ∈ U := by
-    refine Filling.pair_mem_pairSep.trans ?_
+    refine pair_mem_pairSep.trans ?_
     rw [ZFSet.pair_mem_prod, ZFSet.pair_mem_prod]
     refine and_congr_right fun h2 ↦ and_congr_right fun h3 ↦ ⟨?_, fun h ↦
       ⟨O, h2.1, k, h2.2, z, h3.1, ρ, h3.2, rfl, rfl, h⟩⟩

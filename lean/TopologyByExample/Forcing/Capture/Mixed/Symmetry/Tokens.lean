@@ -290,7 +290,7 @@ theorem mem_tokSetOf : t ∈ tokSetOf V κ H ↔ ∃ ξ ∈ κ, t = tokVal V H �
 /-- Membership in `tokGraph`. -/
 theorem pair_mem_tokGraph :
     ZFSet.pair ξ t ∈ tokGraph V κ H ↔ ξ ∈ κ ∧ t = tokVal V H ξ := by
-  rw [tokGraph, Filling.pair_mem_pairSep, mem_tokSetOf]
+  rw [tokGraph, pair_mem_pairSep, mem_tokSetOf]
   exact ⟨fun ⟨h1, _, h3⟩ ↦ ⟨h1, h3⟩, fun ⟨h1, h3⟩ ↦ ⟨h1, ⟨ξ, h1, h3⟩, h3⟩⟩
 
 /-- `tokSetOf` is invariant under `actTok`. -/
@@ -519,13 +519,13 @@ theorem exists_perm_moving_to_odd {a C : ZFSet.{u}}
       obtain ⟨α, hα, huα⟩ := he₁i.1.2 x hx2
       have hαt := (ZFSet.pair_mem_prod.mp (he₁i.1.1 hα)).2
       have ho_κ := oddIdx_mem_limit hκ_lim (ZFSet.mem_sdiff.mp hαt).1
-      refine ⟨oddIdx α, Filling.pair_mem_pairSep.mpr ⟨hc, ho_κ, x, hx1, α, hαt, hx, hα, rfl⟩,
+      refine ⟨oddIdx α, pair_mem_pairSep.mpr ⟨hc, ho_κ, x, hx1, α, hαt, hx, hα, rfl⟩,
         fun y' hy' ↦ ?_⟩
-      obtain ⟨-, -, x', _, α', _, hcx', hx'α', rfl⟩ := Filling.pair_mem_pairSep.mp hy'
+      obtain ⟨-, -, x', _, α', _, hcx', hx'α', rfl⟩ := pair_mem_pairSep.mp hy'
       rw [hux x' hcx'] at hx'α'
       rw [huα α' hx'α']
-    · obtain ⟨-, -, x₁, hx₁, α₁, hα₁, hc₁x, hx₁α, rfl⟩ := Filling.pair_mem_pairSep.mp h₁
-      obtain ⟨-, -, x₂, hx₂, α₂, hα₂, hc₂x, hx₂α, he⟩ := Filling.pair_mem_pairSep.mp h₂
+    · obtain ⟨-, -, x₁, hx₁, α₁, hα₁, hc₁x, hx₁α, rfl⟩ := pair_mem_pairSep.mp h₁
+      obtain ⟨-, -, x₂, hx₂, α₂, hα₂, hc₂x, hx₂α, he⟩ := pair_mem_pairSep.mp h₂
       have hαeq := oddIdx_inj (hκ_ord.mem (ZFSet.mem_sdiff.mp hα₁).1)
         (hκ_ord.mem (ZFSet.mem_sdiff.mp hα₂).1) he
       have hxeq := he₁i.2 x₁ (hκ_ord.mem_trans hx₁ aleph1In_mem_aleph2In)
@@ -535,7 +535,7 @@ theorem exists_perm_moving_to_odd {a C : ZFSet.{u}}
   have hRm : R ∈ V := ran_mem hι_mem
   have hCR_disj : ∀ z, z ∈ C → z ∉ R := fun z hz hzr ↦ by
     obtain ⟨c, hc⟩ := mem_ran.mp hzr
-    obtain ⟨-, -, _, _, α, hα, -, -, he⟩ := Filling.pair_mem_pairSep.mp hc
+    obtain ⟨-, -, _, _, α, hα, -, -, he⟩ := pair_mem_pairSep.mp hc
     exact (hodd_sub_tail α hα).2.2 (he ▸ hz)
   let π := ZFSet.pairSep
     (fun x y ↦ ZFSet.pair x y ∈ ι ∨ ZFSet.pair y x ∈ ι ∨ (x ∉ C ∧ x ∉ R ∧ x = y)) κ κ
@@ -544,9 +544,9 @@ theorem exists_perm_moving_to_odd {a C : ZFSet.{u}}
   · refine ⟨⟨Filling.pairSep_subset, fun x hx ↦ ?_⟩, fun x₁ hx₁ x₂ hx₂ y hy h₁ h₂ ↦ ?_⟩
     · by_cases hxC : x ∈ C
       · obtain ⟨y, hy, huy⟩ := hι_inj.1.2 x hxC
-        refine ⟨y, Filling.pair_mem_pairSep.mpr ⟨hx, (ZFSet.pair_mem_prod.mp (hι_inj.1.1 hy)).2,
+        refine ⟨y, pair_mem_pairSep.mpr ⟨hx, (ZFSet.pair_mem_prod.mp (hι_inj.1.1 hy)).2,
           .inl hy⟩, fun y' hy' ↦ ?_⟩
-        rcases (Filling.pair_mem_pairSep.mp hy').2.2 with h' | h' | ⟨hnc, -, -⟩
+        rcases (pair_mem_pairSep.mp hy').2.2 with h' | h' | ⟨hnc, -, -⟩
         · exact huy y' h'
         · exact (hCR_disj x hxC (mem_ran.mpr ⟨y', h'⟩)).elim
         · exact (hnc hxC).elim
@@ -554,19 +554,19 @@ theorem exists_perm_moving_to_odd {a C : ZFSet.{u}}
         · obtain ⟨c, hc⟩ := mem_ran.mp hxR
           have hcC := (ZFSet.pair_mem_prod.mp (hι_inj.1.1 hc)).1
           have hcκ := (ZFSet.mem_sdiff.mp (hCsub hcC)).1
-          refine ⟨c, Filling.pair_mem_pairSep.mpr ⟨hx, hcκ, .inr (.inl hc)⟩, fun y' hy' ↦ ?_⟩
-          rcases (Filling.pair_mem_pairSep.mp hy').2.2 with h' | h' | ⟨-, hnr, -⟩
+          refine ⟨c, pair_mem_pairSep.mpr ⟨hx, hcκ, .inr (.inl hc)⟩, fun y' hy' ↦ ?_⟩
+          rcases (pair_mem_pairSep.mp hy').2.2 with h' | h' | ⟨-, hnr, -⟩
           · exact (hxC (ZFSet.pair_mem_prod.mp (hι_inj.1.1 h')).1).elim
           · exact hι_inj.2 y' (ZFSet.pair_mem_prod.mp (hι_inj.1.1 h')).1 c hcC x hx h' hc
           · exact (hnr hxR).elim
-        · refine ⟨x, Filling.pair_mem_pairSep.mpr ⟨hx, hx, .inr (.inr ⟨hxC, hxR, rfl⟩)⟩,
+        · refine ⟨x, pair_mem_pairSep.mpr ⟨hx, hx, .inr (.inr ⟨hxC, hxR, rfl⟩)⟩,
             fun y' hy' ↦ ?_⟩
-          rcases (Filling.pair_mem_pairSep.mp hy').2.2 with h' | h' | ⟨-, -, he⟩
+          rcases (pair_mem_pairSep.mp hy').2.2 with h' | h' | ⟨-, -, he⟩
           · exact (hxC (ZFSet.pair_mem_prod.mp (hι_inj.1.1 h')).1).elim
           · exact (hxR (mem_ran.mpr ⟨y', h'⟩)).elim
           · exact he.symm
-    · have h1 := (Filling.pair_mem_pairSep.mp h₁).2.2
-      have h2 := (Filling.pair_mem_pairSep.mp h₂).2.2
+    · have h1 := (pair_mem_pairSep.mp h₁).2.2
+      have h2 := (pair_mem_pairSep.mp h₂).2.2
       rcases h1 with ha1 | hb1 | ⟨hc1, hr1, rfl⟩ <;> rcases h2 with ha2 | hb2 | ⟨hc2, hr2, he⟩
       · exact hι_inj.2 x₁ (ZFSet.pair_mem_prod.mp (hι_inj.1.1 ha1)).1
           x₂ (ZFSet.pair_mem_prod.mp (hι_inj.1.1 ha2)).1 y hy ha1 ha2
@@ -586,27 +586,27 @@ theorem exists_perm_moving_to_odd {a C : ZFSet.{u}}
     by_cases hyC : y ∈ C
     · obtain ⟨x, hx, -⟩ := hι_inj.1.2 y hyC
       have hxκ := (ZFSet.pair_mem_prod.mp (hι_inj.1.1 hx)).2
-      exact ⟨x, hxκ, Filling.pair_mem_pairSep.mpr ⟨hxκ, hy, .inr (.inl hx)⟩⟩
+      exact ⟨x, hxκ, pair_mem_pairSep.mpr ⟨hxκ, hy, .inr (.inl hx)⟩⟩
     · by_cases hyR : y ∈ R
       · obtain ⟨c, hc⟩ := mem_ran.mp hyR
         have hcC := (ZFSet.pair_mem_prod.mp (hι_inj.1.1 hc)).1
         have hcκ := (ZFSet.mem_sdiff.mp (hCsub hcC)).1
-        exact ⟨c, hcκ, Filling.pair_mem_pairSep.mpr ⟨hcκ, hy, .inl hc⟩⟩
-      · exact ⟨y, hy, Filling.pair_mem_pairSep.mpr ⟨hy, hy, .inr (.inr ⟨hyC, hyR, rfl⟩)⟩⟩
+        exact ⟨c, hcκ, pair_mem_pairSep.mpr ⟨hcκ, hy, .inl hc⟩⟩
+      · exact ⟨y, hy, pair_mem_pairSep.mpr ⟨hy, hy, .inr (.inr ⟨hyC, hyR, rfl⟩)⟩⟩
   · intro α hα
     have hακ := hκ_ord.mem_trans hα ha
     have hnotC : α ∉ C := fun hc ↦ (ZFSet.mem_sdiff.mp (hCsub hc)).2 hα
     have hnotR : α ∉ R := fun hr ↦ by
       obtain ⟨c, hc⟩ := mem_ran.mp hr
-      obtain ⟨-, -, _, _, γ, hγ, -, -, he⟩ := Filling.pair_mem_pairSep.mp hc
+      obtain ⟨-, -, _, _, γ, hγ, -, -, he⟩ := pair_mem_pairSep.mp hc
       exact (hodd_sub_tail γ hγ).2.1 (he ▸ hα)
-    exact Filling.pair_mem_pairSep.mpr ⟨hακ, hακ, .inr (.inr ⟨hnotC, hnotR, rfl⟩)⟩
+    exact pair_mem_pairSep.mpr ⟨hακ, hακ, .inr (.inr ⟨hnotC, hnotR, rfl⟩)⟩
   · intro c hc
     obtain ⟨y, hy, -⟩ := hι_inj.1.2 c hc
-    obtain ⟨-, -, _, _, α, hα, -, -, rfl⟩ := Filling.pair_mem_pairSep.mp hy
+    obtain ⟨-, -, _, _, α, hα, -, -, rfl⟩ := pair_mem_pairSep.mp hy
     have hcκ := (ZFSet.mem_sdiff.mp (hCsub hc)).1
     have hoκ := oddIdx_mem_limit hκ_lim (ZFSet.mem_sdiff.mp hα).1
     exact ⟨oddIdx α, (hodd_sub_tail α hα).1,
-      Filling.pair_mem_pairSep.mpr ⟨hcκ, hoκ, .inl hy⟩⟩
+      pair_mem_pairSep.mpr ⟨hcκ, hoκ, .inl hy⟩⟩
 
 end TopologyByExample.Forcing.CaptureSymmetry

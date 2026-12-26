@@ -107,8 +107,8 @@ theorem of_pred {R : ZFSet.{u} → ZFSet.{u} → Prop} (ht : T ∈ V) (hd : Defi
     (ho : ∀ p ∈ P.P, ∀ q ∈ P.P, P.Le q p → ∀ t ∈ T, R p t → R q t) :
     Code P T (ZFSet.pairSep R P.P T) := by
   refine ⟨pairSep_mem hd P.P_mem ht, Filling.pairSep_subset, fun p q t h he ↦ ?_⟩
-  obtain ⟨hp, ht, hr⟩ := Filling.pair_mem_pairSep.mp he
-  exact Filling.pair_mem_pairSep.mpr ⟨h.mem_left, ht, ho _ hp _ h.mem_left h _ ht hr⟩
+  obtain ⟨hp, ht, hr⟩ := pair_mem_pairSep.mp he
+  exact pair_mem_pairSep.mpr ⟨h.mem_left, ht, ho _ hp _ h.mem_left h _ ht hr⟩
 
 /-- The union of an internal family of open codes is open. -/
 theorem union (hd : D ∈ V) (hc : ∀ E ∈ D, Code P T E) : Code P T (ZFSet.sUnion D) := by

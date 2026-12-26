@@ -40,16 +40,12 @@ open TransitiveModel IndexedRows
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
-/-- The successor of a countable ordinal is a countable ordinal. -/
-private theorem succ_mem {β : ZFSet.{u}} (hβ : β ∈ aleph1In V) : insert β β ∈ aleph1In V :=
-  (isLimitOrdinal_aleph1In (M := V)).2.2 β hβ
-
 private theorem succ_mem_of {x y z : ZFSet.{u}} (hz : z ∈ aleph1In V) (hxy : x ∈ y)
     (hyz : y ∈ z) : insert x x ∈ z := by
   have ho := isOrdinal_aleph1In (M := V)
   have hyo := (ho.mem hz).mem hyz
   have hx := ho.isTransitive.mem_trans hxy (ho.isTransitive.mem_trans hyz hz)
-  rcases (ho.mem (succ_mem hx)).mem_trichotomous hyo with h | h | h
+  rcases (ho.mem (succ_mem_aleph1 hx)).mem_trichotomous hyo with h | h | h
   · exact (ho.mem hz).isTransitive.mem_trans h hyz
   · exact h.symm ▸ hyz
   · rcases ZFSet.mem_insert_iff.mp h with h | h
@@ -100,7 +96,7 @@ theorem exists_avoiding (hCH : CHIn V) {r : ZFSet.{u}} (hr : r ∈ V) :
       obtain ⟨ζ, hζ, hβζ, hζC⟩ := hu β hβ
       refine ⟨ζ, hζ, hb' hζ hβζ, fun C' hC' hC'ξ _ ↦ ?_⟩
       rwa [← hιi.2 C hC C' hC' ξ hξ hCξ hC'ξ]
-    · exact ⟨_, succ_mem hβ, hb' (succ_mem hβ) (ZFSet.mem_insert _ _),
+    · exact ⟨_, succ_mem_aleph1 hβ, hb' (succ_mem_aleph1 hβ) (ZFSet.mem_insert _ _),
         fun C hC hCξ hu ↦ (h ⟨C, hC, hCξ, hu⟩).elim⟩
   obtain ⟨hwV, hwf⟩ := (mem_funsIn h1 h1).mp hw
   have hwi := isFunction_of_isFunc hwf
@@ -112,7 +108,7 @@ theorem exists_avoiding (hCH : CHIn V) {r : ZFSet.{u}} (hr : r ∈ V) :
     have hh := ZFSet.pair_mem_prod.mp (hwf.1 ha)
     obtain rfl := hwi.2 _ _ _ hb (hpair hξ)
     exact (hws ξ hξ).1 η hηξ a hh.2 (mem_restrict.mpr ⟨ha, η, hηξ, a, rfl⟩) _
-      (succ_mem hh.2) rfl
+      (succ_mem_aleph1 hh.2) rfl
   have hle : ∀ ξ : ZFSet.{u}, ∀ a, ZFSet.pair ξ a ∈ w → ξ ⊆ a := by
     intro ξ
     induction ξ using ZFSet.inductionOn with | _ ξ ih
@@ -133,7 +129,7 @@ theorem exists_avoiding (hCH : CHIn V) {r : ZFSet.{u}} (hr : r ∈ V) :
   refine ⟨A, hA, ZFSet.sep_subset, fun β hβ ↦ ?_, w, hwV, hwf, fun ξ a ha haA ↦ ?_,
     fun C hC hCω hu ↦ ?_⟩
   · have hz := apply_mem_codomain hwf hβ
-    refine ⟨_, ZFSet.mem_sep.mpr ⟨succ_mem hz, β, hβ, _, hz, hpair hβ, rfl⟩, ?_⟩
+    refine ⟨_, ZFSet.mem_sep.mpr ⟨succ_mem_aleph1 hz, β, hβ, _, hz, hpair hβ, rfl⟩, ?_⟩
     have hsub := hle β _ (hpair hβ)
     rcases (ho.mem hβ).mem_trichotomous (ho.mem hz) with h | h | h
     · exact ZFSet.mem_insert_of_mem _ h

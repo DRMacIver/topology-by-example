@@ -16,9 +16,7 @@ import TopologyByExample.Forcing.RandomSouslin.Unbounded
 import TopologyByExample.Forcing.RandomTreeIteration.Narrow
 import TopologyByExample.Forcing.SouslinFree.Catch
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.Constructible.Axioms
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.OstaszewskiModels.TreePoset
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # Tame posets
@@ -208,10 +206,10 @@ theorem exists_tables (hS : S ∈ N) (hEN : E ∈ N) (hΦN : Φ ∈ N) (he : e �
       ZFSet.pair ζ (ZFSet.pair a U) ∈ e ∧ x ∈ U) (aleph1In N) (aleph1In N), pairSep_mem (by
         unfold Definable2 TreeCond Width Fits Comp
         definable_terms) hW hW, fun ζ hζ a ha U hU hc hζe x hx ↦ ⟨?_, ?_⟩⟩
-  · refine Filling.pair_mem_pairSep.trans ⟨?_, fun hxa ↦ ⟨hζ, hx, a, ha, U, hU, hc, hζe, hxa⟩⟩
+  · refine pair_mem_pairSep.trans ⟨?_, fun hxa ↦ ⟨hζ, hx, a, ha, U, hU, hc, hζe, hxa⟩⟩
     rintro ⟨-, -, b, hb, V, hV, hc', h', hxb⟩
     exact (h.unique hζ ha hb hU hV hc hc' hζe h').1 ▸ hxb
-  · refine Filling.pair_mem_pairSep.trans ⟨?_, fun hxa ↦ ⟨hζ, hx, a, ha, U, hU, hc, hζe, hxa⟩⟩
+  · refine pair_mem_pairSep.trans ⟨?_, fun hxa ↦ ⟨hζ, hx, a, ha, U, hU, hc, hζe, hxa⟩⟩
     rintro ⟨-, -, b, hb, V, hV, hc', h', hxb⟩
     exact (h.unique hζ ha hb hU hV hc hc' hζe h').2 ▸ hxb
 
@@ -357,7 +355,7 @@ theorem tame (hCH : CHIn N) (hS : S ∈ N) (hT : IsTree N (aleph1In N) S) (hEN :
   have hA : A ∈ N := pairSep_mem (by unfold Definable2; definable_terms) hW hW
   have hAm {ζ x : ZFSet.{u}} (hζ : ζ ∈ aleph1In N) (hx : x ∈ aleph1In N) :
       ZFSet.pair ζ x ∈ A ↔ ZFSet.pair ζ x ∈ T₁ ∨ ZFSet.pair ζ x ∈ f :=
-    Filling.pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨hζ, hx, h⟩⟩
+    pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨hζ, hx, h⟩⟩
   refine tame_of_countable P hP hR (h.hasCCC hS hT hEN hE hΦN hΦ he P hP hR) hA (fun ζ hζ ↦ ?_)
     fun Q hQ hQW hQc hp y hy ↦ ?_
   · obtain ⟨a, ha, U, hU, hc, hζe⟩ := h.total ζ hζ

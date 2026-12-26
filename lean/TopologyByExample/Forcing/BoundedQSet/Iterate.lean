@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionForcing.Iterate
-import all TopologyByExample.Forcing.PartitionForcing.Iterate
 
 /-!
 # Slaloms in iterations of proper forcings

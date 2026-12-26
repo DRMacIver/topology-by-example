@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Layer007
 public import TopologyByExample.Forcing.Layer009
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Theorems.PointFamilies.Principle
@@ -23,7 +24,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -32,7 +33,7 @@ namespace TopologyByExample.Forcing
 open TransitiveModel
 
 /-- Some row of `s` consists of numbers with the property `P`. -/
-@[expose] def NearIn (s : ZFSet.{u}) (P : ZFSet.{u} → Prop) : Prop :=
+def NearIn (s : ZFSet.{u}) (P : ZFSet.{u} → Prop) : Prop :=
   ∃ m ∈ ZFSet.omega, ∀ j ∈ ZFSet.omega, ZFSet.pair m j ∈ s → P j
 
 /-- In the model `M` the sets `T` and `F` form a point family. -/
@@ -52,11 +53,11 @@ structure IsPointFamilyIn (M : Set ZFSet.{u}) (T F : ZFSet.{u}) : Prop where
     ZFSet.pair i A ∈ a → ¬ NearIn t (· ∈ A)
 
 /-- Each point of `D` has a neighbourhood which contains no other point of `D`. -/
-@[expose] def IsFreeIn (D : ZFSet.{u}) : Prop :=
+def IsFreeIn (D : ZFSet.{u}) : Prop :=
   ∀ t ∈ D, ∃ n ∈ ZFSet.omega, ∀ s ∈ D, NearIn s (fun j ↦ ZFSet.pair n j ∈ t) → s = t
 
 /-- In the model `M` every point family has an uncountable free set of points. -/
-@[expose] def PointFamiliesFreeIn (M : Set ZFSet.{u}) : Prop :=
+def PointFamiliesFreeIn (M : Set ZFSet.{u}) : Prop :=
   ∀ T ∈ M, ∀ F ∈ M, IsPointFamilyIn M T F →
     ∃ D ∈ M, D ⊆ T ∧ ¬ IsCountableIn M D ∧ IsFreeIn D
 
@@ -64,18 +65,24 @@ section Syntax
 
 open PureDelta0
 
-private def NearAt (w s : ZFSet.{u}) (P : ZFSet.{u} → Prop) : Prop :=
+/-- All members of some row of `s` have the property `P`. -/
+def NearAt (w s : ZFSet.{u}) (P : ZFSet.{u} → Prop) : Prop :=
   ∃ m ∈ w, ∀ j ∈ w, ZFSet.pair m j ∈ s → P j
 
-private def PairsAt (w t : ZFSet.{u}) : Prop := ∀ z ∈ t, ∃ i ∈ w, ∃ j ∈ w, z = ZFSet.pair i j
+/-- `t` consists of pairs of members of `w`. -/
+def PairsAt (w t : ZFSet.{u}) : Prop := ∀ z ∈ t, ∃ i ∈ w, ∃ j ∈ w, z = ZFSet.pair i j
 
-private def BasicAt (w T F : ZFSet.{u}) : Prop :=
+/-- The set `T` consists of relations with nonempty decreasing rows, and each `t ∈ T` has a row and
+a member of `F` such that each `s ∈ T` is near the member or near the complement of the row. -/
+def BasicAt (w T F : ZFSet.{u}) : Prop :=
   (∀ t ∈ T, PairsAt w t) ∧ (∀ A ∈ F, A ⊆ w) ∧ (∃ t ∈ T, t = t) ∧
   (∀ t ∈ T, ∀ n ∈ w, ∀ m ∈ n, ∀ j ∈ w, ZFSet.pair n j ∈ t → ZFSet.pair m j ∈ t) ∧
   (∀ t ∈ T, ∀ n ∈ w, ∃ j ∈ w, ZFSet.pair n j ∈ t) ∧
   ∀ t ∈ T, ∃ n ∈ w, ∃ A ∈ F, ∀ s ∈ T, NearAt w s (· ∈ A) ∨ NearAt w s fun j ↦ ZFSet.pair n j ∉ t
 
-private def FamilyAt (M : Set ZFSet.{u}) (w T F : ZFSet.{u}) : Prop :=
+/-- The pair `T`, `F` satisfies the basic conditions, sequences in `T` have cluster points in `T`,
+and sequences in `F` miss a member of `T`. -/
+def FamilyAt (M : Set ZFSet.{u}) (w T F : ZFSet.{u}) : Prop :=
   BasicAt w T F ∧
   (∀ s ∈ M, ZFSet.IsFunc w T s → ∃ t ∈ T, ∀ n ∈ w, ∀ i ∈ w, ∃ k ∈ w, i ∈ k ∧ ∃ x ∈ T,
     ZFSet.pair k x ∈ s ∧ NearAt w x fun j ↦ ZFSet.pair n j ∈ t) ∧
@@ -105,7 +112,7 @@ private theorem basicAt_def (w T F : ℕ) :
   (ball T (bex (w + 1) (bex (F + 2) (ball (T + 3)
     ((nearAt_mem (w + 4) 0 1).or (nearAt_not (w + 4) 0 2 3))))))))))
 
-private theorem familyAt_def (w T F : ℕ) :
+theorem familyAt_def (w T F : ℕ) :
     PureFormula (fun (M : Set ZFSet.{u}) ρ ↦ FamilyAt M (ρ w) (ρ T) (ρ F)) :=
   (basicAt_def w T F).toPureFormula.and
   ((PureFormula.all ((isFunc (w + 1) (T + 1) 0).imp
@@ -115,14 +122,15 @@ private theorem familyAt_def (w T F : ℕ) :
     (bex (T + 1) (ball (w + 2) (ball (F + 3) ((pair_mem 1 0 3).imp
       (nearAt_mem (w + 4) 2 0).not))))).toPureFormula))
 
-private def FreeAt (w D : ZFSet.{u}) : Prop :=
+/-- Each `t ∈ D` has a row which is near no other member of `D`. -/
+def FreeAt (w D : ZFSet.{u}) : Prop :=
   ∀ t ∈ D, ∃ n ∈ w, ∀ s ∈ D, NearAt w s (fun j ↦ ZFSet.pair n j ∈ t) → s = t
 
-private theorem freeAt_def (w D : ℕ) :
+theorem freeAt_def (w D : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ FreeAt (ρ w) (ρ D)) :=
   ball D (bex (w + 1) (ball (D + 2) ((nearAt_row (w + 3) 0 1 2).imp (eq 0 2))))
 
-private theorem familyAt_iff {M : Set ZFSet.{u}} {T F : ZFSet.{u}} :
+theorem familyAt_iff {M : Set ZFSet.{u}} {T F : ZFSet.{u}} :
     FamilyAt M ZFSet.omega T F ↔ IsPointFamilyIn M T F := by
   have h1 : (∀ t ∈ T, PairsAt ZFSet.omega t) ↔
       ∀ t ∈ T, t ⊆ ZFSet.prod ZFSet.omega ZFSet.omega :=

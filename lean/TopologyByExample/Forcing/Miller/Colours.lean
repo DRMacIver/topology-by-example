@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Miller.Graft
 public import TopologyByExample.Forcing.Miller.Width
-import all TopologyByExample.Forcing.Proper.Laver
+import TopologyByExample.Forcing.Proper.Laver
 import Mathlib.Data.Set.Finite.Range
 
 /-!

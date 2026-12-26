@@ -11,7 +11,8 @@ public import TopologyByExample.Forcing.TightnessKept.Stems
 import TopologyByExample.Forcing.HechlerQSet.Preserve
 import TopologyByExample.Forcing.HechlerQSet.Slim
 import TopologyByExample.Forcing.SouslinExtension.Models
-import all TopologyByExample.Forcing.HechlerSouslin.Model
+import TopologyByExample.Forcing.HechlerSouslin.Model
+import TopologyByExample.Forcing.HechlerIteration.Reals
 
 /-!
 # A `Q`-set with a small splitting number and a large bounding number

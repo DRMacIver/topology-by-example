@@ -7,8 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HechlerIteration.Ground
 public import TopologyByExample.Forcing.HechlerIteration.Cond
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.HechlerIteration.Ground
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # Preservation of an eventually splitting sequence
@@ -33,12 +32,12 @@ open TransitiveModel
 
 namespace Hechler
 
-private theorem delta0_isRestrict (r q δ : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+theorem delta0_isRestrict (r q δ : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     ρ r ⊆ ρ q ∧ ∀ z ∈ ρ q, z ∈ ρ r ↔ ∃ a b, z = ZFSet.pair a b ∧ a ∈ ρ δ) :=
   (PureDelta0.subset r q).and (PureDelta0.ball q ((PureDelta0.mem 0 (r + 1)).iff
     (PureDelta0.bex_pair 0 (PureDelta0.mem 1 (δ + 3)))))
 
-private theorem isRestrict_iff {r q δ : ZFSet.{u}} :
+theorem isRestrict_iff {r q δ : ZFSet.{u}} :
     (r ⊆ q ∧ ∀ z ∈ q, z ∈ r ↔ ∃ a b, z = ZFSet.pair a b ∧ a ∈ δ) ↔ r = restrict q δ := by
   have h (z : ZFSet.{u}) : z ∈ restrict q δ ↔ z ∈ q ∧ ∃ a b, z = ZFSet.pair a b ∧ a ∈ δ := by
     rw [mem_restrict]
@@ -58,12 +57,12 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- A set of pairs of a natural number and a condition, used as a name for a set of natural
 numbers. -/
-private structure IsCode (P : ForcingPoset M) (Γ : ZFSet.{u}) : Prop where
+structure IsCode (P : ForcingPoset M) (Γ : ZFSet.{u}) : Prop where
   mem : Γ ∈ M
   sub : ∀ j q, ZFSet.pair j q ∈ Γ → j ∈ ZFSet.omega.{u} ∧ q ∈ P.P
 
 /-- A condition that decides which members of `B` above `m` are excluded. -/
-private theorem IsCode.exists_avoid {P : ForcingPoset M} {Γ : ZFSet.{u}} (h : IsCode P Γ)
+theorem IsCode.exists_avoid {P : ForcingPoset M} {Γ : ZFSet.{u}} (h : IsCode P Γ)
     {G : Set ZFSet.{u}} (hG : IsGeneric P G) {B m p : ZFSet.{u}} (hB : B ∈ M)
     (hm : m ∈ ZFSet.omega.{u}) (hp : p ∈ G)
     (hav : ∀ j ∈ ZFSet.omega.{u}, m ∈ j → j ∈ B → ∀ q ∈ G, ZFSet.pair j q ∉ Γ) :
@@ -84,7 +83,7 @@ private theorem IsCode.exists_avoid {P : ForcingPoset M} {Γ : ZFSet.{u}} (h : I
   exact hav' s hs hsr (ZFSet.mem_sep.mpr ⟨hs, j, hj, hmj, hjB, q, (h.sub j q hjq).2, hjq, hsq⟩)
 
 /-- A condition that forces the named set to be infinite. -/
-private theorem IsCode.exists_forces_often {P : ForcingPoset M} {Γ : ZFSet.{u}} (h : IsCode P Γ)
+theorem IsCode.exists_forces_often {P : ForcingPoset M} {Γ : ZFSet.{u}} (h : IsCode P Γ)
     {G : Set ZFSet.{u}} (hG : IsGeneric P G)
     (ho : Often fun j ↦ ∃ q ∈ G, ZFSet.pair j q ∈ Γ) :
     ∃ p ∈ G, ∀ m ∈ ZFSet.omega.{u}, ∀ r ∈ P.P, P.Le r p → ∃ j ∈ ZFSet.omega.{u}, m ∈ j ∧
@@ -116,7 +115,7 @@ variable (M : CTM.{u}) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
 
 /-- Every set of natural numbers has a code with countably many conditions for each number. -/
-private theorem exists_code {α x : ZFSet.{u}}
+theorem exists_code_of_subset_omega {α x : ZFSet.{u}}
     (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) {G : Set ZFSet.{u}}
     (hG : IsGeneric (fsIterPoset M.carrier book hb hbf α hα) G) (hx : x ∈ (M.extend _ hG).carrier) :
     ∃ Γ, IsCode (fsIterPoset M.carrier book hb hbf α hα) Γ ∧
@@ -182,7 +181,7 @@ private theorem exists_code {α x : ZFSet.{u}}
         ⟨ZFSet.pair_mem_prod.mpr ⟨hqQ, hγ2⟩, q, hqQ, γ, hγ2, rfl, hγ⟩⟩⟩
 
 /-- A section of the sequence and its complement are sets of the ground model. -/
-private theorem cuts_of_sides {A η : ZFSet.{u}} (hA : A ∈ M.carrier) (hη : η ∈ M.carrier)
+theorem cuts_of_sides {A η : ZFSet.{u}} (hA : A ∈ M.carrier) (hη : η ∈ M.carrier)
     {P : ZFSet.{u} → Prop} (h : ∀ B ∈ M.carrier,
       (∀ j ∈ ZFSet.omega.{u}, j ∈ B ↔ ZFSet.pair η j ∈ A) ∨
       (∀ j ∈ ZFSet.omega.{u}, j ∈ B ↔ ZFSet.pair η j ∉ A) → Often fun j ↦ j ∈ B ∧ P j) :
@@ -197,7 +196,7 @@ private theorem cuts_of_sides {A η : ZFSet.{u}} (hA : A ∈ M.carrier) (hη : �
   exact ⟨(h _ hs (Or.inl h1)).mono fun j hj h ↦ ⟨(h1 j hj).mp h.1, h.2⟩,
     (h _ (sdiff_mem hw hs) (Or.inr h2)).mono fun j hj h ↦ ⟨(h2 j hj).mp h.1, h.2⟩⟩
 
-private theorem Cuts.side {A η B : ZFSet.{u}} {P : ZFSet.{u} → Prop} (h : Cuts A η P)
+theorem Cuts.side {A η B : ZFSet.{u}} {P : ZFSet.{u} → Prop} (h : Cuts A η P)
     (hB : (∀ j ∈ ZFSet.omega.{u}, j ∈ B ↔ ZFSet.pair η j ∈ A) ∨
       (∀ j ∈ ZFSet.omega.{u}, j ∈ B ↔ ZFSet.pair η j ∉ A)) : Often fun j ↦ j ∈ B ∧ P j := by
   rcases hB with hB | hB
@@ -205,7 +204,7 @@ private theorem Cuts.side {A η B : ZFSet.{u}} {P : ZFSet.{u} → Prop} (h : Cut
   · exact h.2.mono fun j hj h ↦ ⟨(hB j hj).mpr h.1, h.2⟩
 
 /-- Of a finite set of ordinals, the members in `S` have a largest element. -/
-private theorem exists_last {d S : ZFSet.{u}} (hd : IsFiniteIn M.carrier d)
+theorem exists_last {d S : ZFSet.{u}} (hd : IsFiniteIn M.carrier d)
     (ho : ∀ γ ∈ d, ZFSet.IsOrdinal γ) :
     (∀ γ ∈ d, γ ∉ S) ∨ ∃ γ ∈ d, γ ∈ S ∧ ∀ δ ∈ d, δ ∈ S → δ ∈ insert γ γ := by
   obtain ⟨n, e, -, he⟩ := hd
@@ -259,7 +258,7 @@ private theorem exists_last {d S : ZFSet.{u}} (hd : IsFiniteIn M.carrier d)
     obtain ⟨i, hi, rfl⟩ := hs hδ
     exact h i hi hδS
 
-private theorem exists_upper_index {ξ₀ ξ₁ : ZFSet.{u}} (h₀ : ξ₀ ∈ aleph1In M.carrier)
+theorem exists_upper_index {ξ₀ ξ₁ : ZFSet.{u}} (h₀ : ξ₀ ∈ aleph1In M.carrier)
     (h₁ : ξ₁ ∈ aleph1In M.carrier) : ∃ ξ ∈ aleph1In M.carrier,
       (∀ {η}, η ∈ aleph1In M.carrier → ξ ∈ η → ξ₀ ∈ η) ∧
       ∀ {η}, η ∈ aleph1In M.carrier → ξ ∈ η → ξ₁ ∈ η := by
@@ -275,13 +274,13 @@ private theorem exists_upper_index {ξ₀ ξ₁ : ZFSet.{u}} (h₀ : ξ₀ ∈ a
   · exact ⟨ξ₀, h₀, fun _ h ↦ h, fun hη ↦ hlt h₁ hη h⟩
 
 /-- The set defined by the restrictions of a code to a stage. -/
-private def Row (Γ δ : ZFSet.{u}) (G : Set ZFSet.{u})
+@[expose] def Row (Γ δ : ZFSet.{u}) (G : Set ZFSet.{u})
     (j : ZFSet.{u}) : Prop :=
   ∃ q, ZFSet.pair j q ∈ Γ ∧ restrict q δ ∈ G
 
 /-- If `B` meets each approximation in an infinite set then it meets the named set in an infinite
 set. -/
-private theorem limit_hit {α Γ B S : ZFSet.{u}}
+theorem limit_hit {α Γ B S : ZFSet.{u}}
     (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) {G : Set ZFSet.{u}}
     (hG : IsGeneric (fsIterPoset M.carrier book hb hbf α hα) G)
     (hΓ : IsCode (fsIterPoset M.carrier book hb hbf α hα) Γ)
@@ -335,7 +334,7 @@ private theorem limit_hit {α Γ B S : ZFSet.{u}}
 
 /-- The property holds at a stage if it holds in the ground model and at the successor of each
 earlier stage. -/
-private theorem limit {A α : ZFSet.{u}} (hA : A ∈ M.carrier)
+theorem limit {A α : ZFSet.{u}} (hA : A ∈ M.carrier)
     (h0 : EventuallySplits M.carrier A (aleph1In M.carrier))
     (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
     (h : ∀ γ ∈ α, ∀ (hγ : insert γ γ ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
@@ -344,7 +343,7 @@ private theorem limit {A α : ZFSet.{u}} (hA : A ∈ M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (fsIterPoset M.carrier book hb hbf α hα) G) :
     EventuallySplits (M.extend _ hG).carrier A (aleph1In M.carrier) := by
   intro x hx ho
-  obtain ⟨Γ, hΓ, hΓx, S, hS, hSc, hΓS⟩ := exists_code M hb hbf hα hG hx
+  obtain ⟨Γ, hΓ, hΓx, S, hS, hSc, hΓS⟩ := exists_code_of_subset_omega M hb hbf hα hG hx
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
     ccc_aleph1In_eq M _ (fsIter_hasCCC M hb hbf α hα) hG
@@ -447,7 +446,7 @@ private theorem limit {A α : ZFSet.{u}} (hA : A ∈ M.carrier)
       (FSCond.restrict_mem_res hG (hle hγα) (FSCond.succ_stage hα hγα) hqG).1⟩
 
 /-- One step of the iteration keeps the property. -/
-private theorem step {A β : ZFSet.{u}} (hA : A ∈ M.carrier) (hβ : β ∈ aleph2In M.carrier)
+theorem step {A β : ZFSet.{u}} (hA : A ∈ M.carrier) (hβ : β ∈ aleph2In M.carrier)
     (hα : insert β β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
     (hgood : FSStageGood M.carrier β (fsIterLe M.carrier book β) (apply book β))
     {G : Set ZFSet.{u}} (hG : IsGeneric (fsIterPoset M.carrier book hb hbf _ hα) G)
@@ -458,7 +457,7 @@ private theorem step {A β : ZFSet.{u}} (hA : A ∈ M.carrier) (hβ : β ∈ ale
     (h : EventuallySplits (M.extend _ hK).carrier A (aleph1In M.carrier)) :
     EventuallySplits (M.extend _ hG).carrier A (aleph1In M.carrier) := by
   intro x hx ho
-  obtain ⟨Γ, hΓ, hΓx, -⟩ := exists_code M hb hbf hα hG hx
+  obtain ⟨Γ, hΓ, hΓx, -⟩ := exists_code_of_subset_omega M hb hbf hα hG hx
   let P := fsIterPoset M.carrier book hb hbf (insert β β) hα
   let K := FSCond.res M.carrier G β
   let N := (M.extend _ hK).carrier

@@ -12,7 +12,6 @@ import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Internal.Selector
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Filter.Finite
-import all TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
 
 /-!
 # Partial functions which increase along a tower and avoid small slaloms
@@ -98,13 +97,6 @@ private def StepY (F T φ π α r f h : ZFSet.{u}) : Prop :=
   ∀ l, (l ∈ α ∨ l = α) → ∀ S ∈ T, ZFSet.pair l S ∈ φ →
     Ev fun k ↦ ∀ a ∈ ZFSet.omega.{u}, ZFSet.pair k a ∈ h → ZFSet.pair k a ∉ S
 
-private theorem pair_mem_pairSep' {R : ZFSet.{u} → ZFSet.{u} → Prop} {X Y a b : ZFSet.{u}} :
-    ZFSet.pair a b ∈ ZFSet.pairSep R X Y ↔ a ∈ X ∧ b ∈ Y ∧ R a b := by
-  refine ZFSet.mem_pairSep.trans ⟨?_, fun ⟨h, h', h''⟩ ↦ ⟨a, h, b, h', rfl, h''⟩⟩
-  rintro ⟨x, hx, y, hy, he, h⟩
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  exact ⟨hx, hy, h⟩
-
 /-- The data for the recursion. -/
 private structure Data (V : Set ZFSet.{u}) [TransitiveModel V] (P s : ℕ → ℕ)
     (π T φ B : ZFSet.{u}) : Prop where
@@ -141,7 +133,7 @@ private theorem exists_second (D : Data V P s π T φ B) (hα : α ∈ aleph1In 
   have hr' : r' ∈ V := pairSep_mem (by zfdef) hα1V hF
   have hri {β h} : ZFSet.pair β h ∈ r' ↔ β ∈ insert α α ∧ h ∈ omegaFunsIn V ∧
       ((β ∈ α ∧ ∃ g ∈ omegaFunsIn V, ZFSet.pair β (ZFSet.pair g h) ∈ r) ∨ (β = α ∧ h = f)) :=
-    pair_mem_pairSep'
+    pair_mem_pairSep
   have hrf' : ZFSet.IsFunc (insert α α) (omegaFunsIn V) r' := by
     refine ⟨fun z hz ↦ ?_, fun β hβ ↦ ?_⟩
     · obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
@@ -359,7 +351,7 @@ private theorem exists_levels (hCH : CHIn V) : ∃ B ∈ V,
   have hi' {i} (hi : i ∈ aleph1In V) (k : ℕ) : ZFSet.pair i (zfNat k) ∈
       ZFSet.pairSep (fun i k ↦ ZFSet.pair (insert i i) k ∈ B) (aleph1In V) ZFSet.omega ↔
         ZFSet.pair (insert i i) (zfNat k) ∈ B :=
-    pair_mem_pairSep'.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨hi, zfNat_mem_omega k, h⟩⟩
+    pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨hi, zfNat_mem_omega k, h⟩⟩
   refine ⟨_, pairSep_mem (P := fun i k ↦ ZFSet.pair (insert i i) k ∈ B) (by zfdef) h1 hω,
     fun i hi j hj ↦ ?_, fun i hi n ↦ ?_, fun i hi j hj n ↦ ?_⟩
   · refine (ev_iff.mp (hB1 _ (hs hi) _ (hss hi hj))).mono fun k h ↦ ?_
@@ -442,13 +434,13 @@ theorem exists_isLevelTower (hCH : CHIn V) (hπ : Width V P π) (hT : T ∈ V)
   have hfV : f ∈ V := pairSep_mem (by zfdef) h1 hωω
   have hyV : y ∈ V := pairSep_mem (by zfdef) h1 hωω
   have hfi {l z} : ZFSet.pair l z ∈ f ↔ l ∈ aleph1In V ∧ z ∈ f' l := by
-    refine pair_mem_pairSep'.trans ⟨?_, fun ⟨hl, hz⟩ ↦ ⟨hl,
+    refine pair_mem_pairSep.trans ⟨?_, fun ⟨hl, hz⟩ ↦ ⟨hl,
       (mem_omegaFunsIn.mp (hf' l hl)).2.1 hz, _, hf' l hl, _, hy' l hl, hta hl, hz⟩⟩
     rintro ⟨hl, -, g, -, h, -, hp, hz⟩
     obtain ⟨rfl, -⟩ := ZFSet.pair_inj.mp (htn.2 _ _ _ hp (hta hl))
     exact ⟨hl, hz⟩
   have hyi {l z} : ZFSet.pair l z ∈ y ↔ l ∈ aleph1In V ∧ z ∈ y' l := by
-    refine pair_mem_pairSep'.trans ⟨?_, fun ⟨hl, hz⟩ ↦ ⟨hl,
+    refine pair_mem_pairSep.trans ⟨?_, fun ⟨hl, hz⟩ ↦ ⟨hl,
       (mem_omegaFunsIn.mp (hy' l hl)).2.1 hz, _, hf' l hl, _, hy' l hl, hta hl, hz⟩⟩
     rintro ⟨hl, -, g, -, h, -, hp, hz⟩
     obtain ⟨-, rfl⟩ := ZFSet.pair_inj.mp (htn.2 _ _ _ hp (hta hl))

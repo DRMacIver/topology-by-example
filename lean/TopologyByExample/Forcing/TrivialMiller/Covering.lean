@@ -12,8 +12,8 @@ import Mathlib.Data.Set.Finite.List
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.RandomGuess.Nonmeagre
 import TopologyByExample.Forcing.RandomGuess.Submodel
-import all TopologyByExample.Forcing.PartitionTight.Strings
-import all TopologyByExample.Forcing.RandomGuess.Uniformity
+import TopologyByExample.Forcing.PartitionTight.Strings
+import TopologyByExample.Forcing.RandomGuess.Uniformity
 
 /-!
 # Points of the ground model which are random over submodels give a small covering number
@@ -119,7 +119,7 @@ variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {ι r : Z
   {U : ZFSet.{u} → Set ℕ}
 
 /-- Each set of strings of finite weight in `W` is passed by a point in `V`. -/
-private theorem exists_passes (h : IsGround V ι r U) (hs : Supplied W (pointSystems V U))
+theorem exists_passes (h : IsGround V ι r U) (hs : Supplied W (pointSystems V U))
     {T : Set Str} (hT : Ar (reals W) fun s ↦ s ∈ T) (hw : weight T ≠ ∞) :
     ∃ y : ℕ → Bool, (Ar (reals V) fun i ↦ y i = true) ∧ Passes y T := by
   have h𝒱 := arithClosed_reals (V := V)
@@ -131,8 +131,8 @@ private theorem exists_passes (h : IsGround V ι r U) (hs : Supplied W (pointSys
   have hma : ArithModel W θ N := ⟨hm, h2⟩
   refine ⟨ptY (U δ), ?_, passes_of_good hma hTN hG ?_ hw⟩
   · have h1 := ar_mem (h.real δ hδ).1
-    have : Ar (reals V) fun n : ℕ ↦ n ∈ row (U δ) 0 := by
-      simp only [row, Set.mem_ofPred_eq]
+    have : Ar (reals V) fun n : ℕ ↦ n ∈ RandomGuess.row (U δ) 0 := by
+      simp only [RandomGuess.row, Set.mem_ofPred_eq]
       arith h𝒱 [h1, Primrec₂.natPair]
     exact this.of_iff fun n ↦ by simp [ptY, pt]
   · have h3 : {n | ∃ s : Str, encode s = n ∧ s ∈ T} ∈ reals N := h1

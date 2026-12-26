@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.RandomGuess.TotallyProper
 import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.PartitionTight.OneStep
 import TopologyByExample.Forcing.RandomGuess.TablesInModel
-import all TopologyByExample.Forcing.RandomGuess.TotallyProper
 
 /-!
 # The one-step property of totally proper posets with a given parameter
@@ -34,7 +33,7 @@ open TransitiveModel PPointLimit PartitionForcing PartitionTight RowHitting NoNe
 variable {T : TestSystem.{u}} {M : CTM.{u}} {Q : ForcingPoset M.carrier} {θ N z₀ l A B : ZFSet.{u}}
 
 /-- The submodel contains the power sets of its members of hereditarily small size. -/
-private theorem powerset_mem (hm : Model M.carrier θ N) (hl : l ∈ M.carrier)
+theorem powerset_mem (hm : Model M.carrier θ N) (hl : l ∈ M.carrier)
     (hr : IsRegularCardinalIn M.carrier l) (hH : heredCardLtIn M.carrier l ∈ N) (hA : A ∈ N)
     (hAl : A ∈ heredCardLtIn M.carrier l) : powersetIn M.carrier A ∈ N := by
   have he : powersetIn M.carrier A = ZFSet.sep (· ⊆ A) (heredCardLtIn M.carrier l) := by
@@ -47,7 +46,7 @@ private theorem powerset_mem (hm : Model M.carrier θ N) (hl : l ∈ M.carrier)
     fun _ _ ↦ Iff.rfl
 
 /-- Being a function is a bounded property. -/
-private theorem isFunc_iff {X Y F : ZFSet.{u}} : ZFSet.IsFunc X Y F ↔
+theorem isFunc_iff {X Y F : ZFSet.{u}} : ZFSet.IsFunc X Y F ↔
     (∀ z ∈ F, z ∈ ZFSet.prod X Y) ∧ ∀ x ∈ X, ∃ y ∈ Y, ZFSet.pair x y ∈ F ∧
       ∀ w ∈ Y, ZFSet.pair x w ∈ F → w = y := by
   constructor
@@ -163,7 +162,7 @@ private theorem step (h : TotallyProper M.carrier Q) (hT : T.IsIn M.carrier)
   · exact hfree e he i le_rfl m him
 
 /-- The poset with another largest condition. -/
-private def withOne (Q : ForcingPoset M.carrier) (o : ZFSet.{u}) (ho : o ∈ Q.P)
+@[expose] def posetWithOne (Q : ForcingPoset M.carrier) (o : ZFSet.{u}) (ho : o ∈ Q.P)
     (h : ∀ p ∈ Q.P, ZFSet.pair p o ∈ Q.le) : ForcingPoset M.carrier :=
   { Q with one := o, one_mem := trans Q.P_mem ho, one_mem_P := ho, le_one := h }
 
@@ -183,7 +182,7 @@ theorem oneStep_of_powersets {z : ZFSet.{u}} (h : TotallyProper M.carrier Q)
       fun _ _ ↦ Iff.rfl) ⟨Q.one, ZFSet.mem_sep.mpr ⟨Q.one_mem_P, Q.le_one⟩⟩
     exact ⟨o, h2, h1⟩
   obtain ⟨hoP, ho⟩ := ZFSet.mem_sep.mp ho
-  let Q' := withOne Q o hoP ho
+  let Q' := posetWithOne Q o hoP ho
   obtain ⟨q, hq, hqg, hk⟩ := step (Q := Q') h hT hm hpow hPN hLN hoN hAN hBN hTN hg hDN
     ⟨hD.sub, hD.down, hD.unique, hD.small, hD.dense⟩ hrN
     ⟨hi.func, hi.below, hi.double, hi.decides⟩ hf

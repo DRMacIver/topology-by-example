@@ -44,7 +44,7 @@ def slice (I : C.Iter f i) (y T E : ZFSet.{u}) :=
 /-- The slice has exactly the expected witnesses. -/
 theorem at_slice (I : C.Iter f i) :
     At (I.slice y T E) p t ↔ p ∈ I.poset.P ∧ t ∈ T ∧ At E (ZFSet.pair p y) t :=
-  Filling.pair_mem_pairSep
+  pair_mem_pairSep
 
 /-- Slicing preserves openness. -/
 theorem slice_code (I : C.Iter f i) (hy : y ∈ (C.sys.tail I.mem).P) (hT : T ∈ V)

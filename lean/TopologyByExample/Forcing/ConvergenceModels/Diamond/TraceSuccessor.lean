@@ -11,8 +11,8 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.NoNewReals.NameChain
 import TopologyByExample.Forcing.RandomGuess.LastValue
-import all TopologyByExample.Forcing.HechlerIteration.Ground
-import all TopologyByExample.Forcing.PartitionTight.Tail
+import TopologyByExample.Forcing.HechlerIteration.Ground
+import TopologyByExample.Forcing.PartitionTight.Tail
 
 /-!
 # Good conditions at successor stages

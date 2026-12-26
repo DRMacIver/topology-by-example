@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.InternalForms.Codes
 public import TopologyByExample.Forcing.Layer009
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.TightnessKept.InseparableSteps
 import TopologyByExample.Forcing.InternalForms.Alephs
-import TopologyByExample.Forcing.InternalForms.Codes
 
 /-!
 # Inseparable steps of towers in a transitive model
@@ -67,13 +67,15 @@ section Syntax
 
 open PureDelta0
 
-private def TowerAt (w o A : ZFSet.{u}) : Prop :=
+/-- The rows of `A` form an increasing tower of infinite sets: for `α ∈ β`, the row `α` is almost
+contained in the row `β`, and the difference is infinite. -/
+@[expose] def TowerAt (w o A : ZFSet.{u}) : Prop :=
   (∀ α ∈ o, ∀ k ∈ w, ∃ n ∈ w, k ∈ n ∧ ZFSet.pair α n ∈ A) ∧
     ∀ β ∈ o, ∀ α ∈ β,
       (∃ k ∈ w, ∀ n ∈ w, k ∈ n → ZFSet.pair α n ∈ A → ZFSet.pair β n ∈ A) ∧
       ∀ k ∈ w, ∃ n ∈ w, k ∈ n ∧ ZFSet.pair β n ∈ A ∧ ZFSet.pair α n ∉ A
 
-private theorem towerAt_def (w o A : ℕ) :
+theorem towerAt_def (w o A : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ TowerAt (ρ w) (ρ o) (ρ A)) :=
   (ball o (ball (w + 1) (bex (w + 2) ((mem 1 0).and (pair_mem 2 0 (A + 3)))))).and
     (ball o (ball 0 ((bex (w + 2) (ball (w + 3) ((mem 1 0).imp ((pair_mem 2 0 (A + 4)).imp
@@ -128,8 +130,9 @@ private noncomputable abbrev W : UniverseCode OmegaOne (aleph1In (univ : Set ZFS
 
 private noncomputable abbrev V := (univ : Set ZFSet.{0})
 
-private theorem tower_iff {A : ZFSet.{0}} :
-    IsIncreasingTowerOn (aleph1In V) A ↔ IsIncreasingOmega1Tower (W.rel nat A) :=
+theorem tower_iff {A : ZFSet.{0}} :
+    IsIncreasingTowerOn (aleph1In (univ : Set ZFSet.{0})) A ↔
+      IsIncreasingOmega1Tower ((UniverseCode.ord aleph1In_univ).rel nat A) :=
   and_congr (W.all_iff.trans (forall_congr' fun _ ↦ nat_often_iff))
     (((W.all_iff.trans (forall_congr' fun _ ↦ all_mem_ord.trans (forall₂_congr fun _ _ ↦
       and_congr nat_almost_imp_iff nat_often_iff)))).trans forall_comm)

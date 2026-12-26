@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.SplittingCompacta.Over
 public import TopologyByExample.Forcing.SouslinExtension.Basic
-import all TopologyByExample.Forcing.SplittingCompacta.Extension
+import TopologyByExample.Forcing.SplittingCompacta.Extension
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
 import TopologyByExample.Forcing.SouslinExtension.Sequences
 import TopologyByExample.Forcing.RandomSouslin.Tree

@@ -63,11 +63,11 @@ theorem prep_eq_of_noNew {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveMo
           (hasInjectionIn_refl omega_mem)
         refine ⟨⟨Filling.pairSep_subset, fun z hz ↦ ?_⟩, fun z₁ hz₁ z₂ hz₂ n _ h₁ h₂ ↦ ?_⟩
         · obtain ⟨n, hn, x, hx, rfl⟩ := ZFSet.mem_prod.mp (hfs.1.1 hz)
-          refine ⟨n, Filling.pair_mem_pairSep.mpr ⟨hz, hn, x, hx, rfl⟩, fun m hm ↦ ?_⟩
-          obtain ⟨x', -, he⟩ := (Filling.pair_mem_pairSep.mp hm).2.2
+          refine ⟨n, pair_mem_pairSep.mpr ⟨hz, hn, x, hx, rfl⟩, fun m hm ↦ ?_⟩
+          obtain ⟨x', -, he⟩ := (pair_mem_pairSep.mp hm).2.2
           exact (ZFSet.pair_inj.mp he).1.symm
-        · obtain ⟨x₁, -, rfl⟩ := (Filling.pair_mem_pairSep.mp h₁).2.2
-          obtain ⟨x₂, -, rfl⟩ := (Filling.pair_mem_pairSep.mp h₂).2.2
+        · obtain ⟨x₁, -, rfl⟩ := (pair_mem_pairSep.mp h₁).2.2
+          obtain ⟨x₂, -, rfl⟩ := (pair_mem_pairSep.mp h₂).2.2
           have hn := (ZFSet.pair_mem_prod.mp (hfs.1.1 hz₁)).1
           have he := (hfs.1.2 n hn).choose_spec.2
           exact congrArg (ZFSet.pair n) ((he x₁ hz₁).trans (he x₂ hz₂).symm)
@@ -89,12 +89,12 @@ theorem prep_eq_of_noNew {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveMo
         refine ⟨⟨Filling.pairSep_subset, fun z hz ↦ ?_⟩, fun z₁ hz₁ z₂ hz₂ x _ h₁ h₂ ↦ ?_⟩
         · obtain ⟨x, y, rfl⟩ := hsf.1 z hz
           have hy := (ZFSet.pair_mem_prod.mp (hss hz)).2
-          refine ⟨x, Filling.pair_mem_pairSep.mpr ⟨hz, mem_dom.mpr ⟨y, hz⟩, y, hy, rfl⟩,
+          refine ⟨x, pair_mem_pairSep.mpr ⟨hz, mem_dom.mpr ⟨y, hz⟩, y, hy, rfl⟩,
             fun x' hx' ↦ ?_⟩
-          obtain ⟨y', -, he⟩ := (Filling.pair_mem_pairSep.mp hx').2.2
+          obtain ⟨y', -, he⟩ := (pair_mem_pairSep.mp hx').2.2
           exact (ZFSet.pair_inj.mp he).1.symm
-        · obtain ⟨y₁, -, rfl⟩ := (Filling.pair_mem_pairSep.mp h₁).2.2
-          obtain ⟨y₂, -, rfl⟩ := (Filling.pair_mem_pairSep.mp h₂).2.2
+        · obtain ⟨y₁, -, rfl⟩ := (pair_mem_pairSep.mp h₁).2.2
+          obtain ⟨y₂, -, rfl⟩ := (pair_mem_pairSep.mp h₂).2.2
           exact congrArg (ZFSet.pair x) (hsf.2 x y₁ y₂ hz₁ hz₂)
       exact ⟨hno _ (prod_mem hDV omega_mem) s hsm hss hs_cnt, hss, hsf, hscV⟩
     · rintro ⟨hsm, hss, hsf, hsc⟩

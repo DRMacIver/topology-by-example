@@ -17,13 +17,6 @@ public import TopologyByExample.Forcing.ProperModels.Cohen
 public import TopologyByExample.Forcing.ProperModels.HechlerPoset
 public import TopologyByExample.Forcing.ProperModels.NarrowPoset
 import TopologyByExample.Forcing.PartitionForcing.Hereditary
-import all TopologyByExample.Forcing.FilterMiller.Spec
-import all TopologyByExample.Forcing.Mathias.Spec
-import all TopologyByExample.Forcing.Miller.Spec
-import all TopologyByExample.Forcing.Sacks.Spec
-import all TopologyByExample.Forcing.ProperModels.Cohen
-import all TopologyByExample.Forcing.ProperModels.HechlerPoset
-import all TopologyByExample.Forcing.ProperModels.NarrowPoset
 
 /-!
 # Iterands with small names for their conditions

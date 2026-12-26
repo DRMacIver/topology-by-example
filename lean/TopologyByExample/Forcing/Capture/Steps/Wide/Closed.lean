@@ -27,6 +27,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureWide
 
 open TransitiveModel
+open LaverHitting (definable2_positive)
 
 open CapturePatterns
 
@@ -101,7 +102,7 @@ theorem thin_closed {R : ZFSet.{u} → ZFSet.{u} → Prop}
       (isName_check P.one_mem_P y) hn
     rw [val_check hG.one_mem] at h
     exact h
-  have hF : Definable2 M.carrier F := forces_check_def P hτ
+  have hF : Definable2 M.carrier F := definable2_positive P hτ
   have hD : Definable1 M.carrier (fun p ↦ ∀ y ∈ Y, ∀ z ∈ Y,
       F p y → F p z → y ≠ z → R y z) := by
     zfdef [hF, hi]

@@ -30,8 +30,8 @@ namespace TopologyByExample.Forcing.OneSidedLines
 
 open TransitiveModel PartitionTight PartitionQSet Encodable PPointLimit PartitionForcing
   ProperIteration
-open BoundedQSet (Has Free IsCode IsTower Open Corner Ev ev_iff not_free definable_free
-  empty_mem_two one_mem_two Free.mono Has.mono)
+open BoundedQSet (Has Free IsCode IsTower Open Corner Ev ev_iff not_free definable_free Free.mono
+  Has.mono)
 open OneSidedCoding (Setting Cnd codeLe codePoset codePoset_le codeP_subset fr_iff mem_codeP
   pair_mem_codeLe)
 
@@ -86,10 +86,11 @@ theorem limit_mem (S : Setting V B A e Y) {δ : ZFSet.{u}} (hδ : δ ∈ aleph1I
     have key : ∀ᶠ k : ℕ in Filter.atTop, ZFSet.pair l (zfNat k) ∈ A → Free e q (zfNat k) := by
       filter_upwards [hrow, ev_iff.mp (S.tower.2.1 l hl), hqfree] with k h₁ h₂ h₃ hkA
       exact h₃ (h₁ (h₂ hkA))
-    refine ⟨fun _ ↦ ev_iff.mpr (key.mono fun k h hkA ↦ h hkA _ one_mem_two), fun _ ↦ fr_iff.mpr
+    refine ⟨fun _ ↦ ev_iff.mpr (key.mono fun k h hkA ↦ h hkA _ zfNat_one_mem_two), fun _ ↦
+    fr_iff.mpr
       (((fr_iff (P := fun k ↦ ZFSet.pair l k ∈ A) |>.mp
         (S.tower.2.2.2.1 l hl)).and_eventually key).mono fun k ⟨hkA, h⟩ ↦
-        ⟨hkA, h hkA _ empty_mem_two⟩)⟩
+        ⟨hkA, h hkA _ empty_mem_zfNat_two⟩)⟩
 
 /-- A sequence of stages with its limit. -/
 structure Run (V : Set ZFSet.{u}) [TransitiveModel V] (C Ω B A e Y N : ZFSet.{u}) (ℓ : Line.{u})

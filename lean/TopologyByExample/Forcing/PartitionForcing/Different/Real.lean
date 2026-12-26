@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.PartitionForcing.Different.Poset
 public import TopologyByExample.Forcing.ProperModels.Reals
 import TopologyByExample.Forcing.Sacks.Tree
-import all TopologyByExample.Forcing.RandomTreeIteration.Runs
+import TopologyByExample.Forcing.RandomTreeIteration.Runs
 
 /-!
 # Wide trees make the old reals meagre
@@ -247,7 +247,7 @@ private theorem exists_contains
     split
     · exact apply_mem_codomain hsf (zfNat_mem_iff.mpr ‹_›)
     · split
-      exacts [one_mem_zfNat_two, empty_mem_zfNat_two]
+      exacts [zfNat_one_mem_two, empty_mem_zfNat_two]
   have ht {c : ℕ} {b} : ZFSet.pair (zfNat c) b ∈ t ↔ c < L ∧ b = v c := by
     constructor
     · intro h
@@ -313,7 +313,7 @@ theorem widePoset_makesMeagre (N : CTM.{u}) : MakesMeagre N (widePoset N.carrier
   have hℱ : ℱ ∈ K := sep_mem_of_definable (by zfdef [hR]) (powersetIn_mem hBK)
   have hsub {T : ZFSet.{u}} (hT : T ∈ ℱ) : T ⊆ rndBinSeqs :=
     ((mem_powersetIn hBK).mp (ZFSet.mem_sep.mp hT).1).2
-  refine ⟨ℱ, hℱ, injects_of_rel hℱ hwK hR
+  refine ⟨ℱ, hℱ, hasInjectionIn_of_rel hℱ hwK hR
     (fun T hT ↦ (ZFSet.mem_sep.mp hT).2) fun T hT T' hT' k h1 h2 ↦ ZFSet.ext fun v ↦
       ⟨fun hv ↦ (h2 v (hsub hT hv)).mpr ((h1 v (hsub hT hv)).mp hv), fun hv ↦
         (h1 v (hsub hT' hv)).mpr ((h2 v (hsub hT' hv)).mp hv)⟩, fun T hT ↦

@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.CompactnessFails.WideChain
 public import TopologyByExample.Forcing.Layer029
 import TopologyByExample.Forcing.CompactnessFails.WideLevels
 import TopologyByExample.Forcing.Examples.ModelProfiles
-import all TopologyByExample.Forcing.SplittingCompacta.LargeCohen
+import TopologyByExample.Forcing.SplittingCompacta.LargeCohen
 
 /-!
 # Proper stages of an iteration of length ω₃

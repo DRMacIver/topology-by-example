@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.FilterMiller.Souslin
 public import TopologyByExample.Forcing.FilterMiller.Spec
 public import TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
-import all TopologyByExample.Forcing.PartitionForcing.SouslinLimit
 
 /-!
 # The iteration of the forcing with big families

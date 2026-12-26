@@ -12,7 +12,7 @@ import Mathlib.Order.Interval.Finset.Nat
 import TopologyByExample.Forcing.Layer026
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PPoint.Chain
-import all TopologyByExample.Forcing.SouslinFree.Countable.Family
+import TopologyByExample.Forcing.SouslinFree.Countable.Family
 import TopologyByExample.Forcing.Examples.HigherSouslinGCH
 
 /-!

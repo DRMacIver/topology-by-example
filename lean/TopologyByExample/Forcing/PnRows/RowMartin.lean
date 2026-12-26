@@ -11,9 +11,9 @@ import TopologyByExample.Forcing.MixedIteration.Base
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.MixedIteration.Book
 
 /-!
 # Martin's axiom for σ-centred posets in the last model
@@ -39,7 +39,7 @@ variable {M : CTM.{u}}
 
 /-- A σ-centred poset which is described by a map from `ω₁` onto it gives a relation on `ω₁` with a
 colouring. -/
-private theorem exists_colours {N : Set ZFSet.{u}} [TransitiveModel N] {Q : ForcingPoset N}
+theorem exists_colours {N : Set ZFSet.{u}} [TransitiveModel N] {Q : ForcingPoset N}
     (hQ : IsSigmaCentredIn N Q) {π l : ZFSet.{u}} (hπ : π ∈ N)
     (hπf : ZFSet.IsFunc (aleph1In N) Q.P π) (hπs : ∀ p ∈ Q.P, ∃ ξ ∈ aleph1In N, apply π ξ = p)
     (hlπ : ∀ ξ ∈ aleph1In N, ∀ η ∈ aleph1In N,
@@ -166,7 +166,7 @@ theorem martinAxiom_of_centred_book (hGCH : GCHIn M.carrier) (B : Book M)
       exact (hlπ ξ hξ ζ hζ).mpr
         (Q.le_trans ((hlπ ξ hξ η hη).mp h) ((hlπ η hη ζ hζ).mp h'))
     obtain ⟨H, hH, hHs, hH0, hHu, hHd, hHm⟩ :=
-      b3_fsIter_stage_generic_filter M B.mem B.func hα (hgood α hα) hG
+      fsIter_stage_generic_filter M B.mem B.func hα (hgood α hα) hG
     rw [show fsEvalRel M.carrier (apply B.f α) _ = val G σ from hrel] at hHu hHd hHm
     obtain ⟨H', hH', h3, h4, h5, h6, h7⟩ := b3_fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlπ hED hH hHs
       hH0 hHd fun γ hγ ↦ by

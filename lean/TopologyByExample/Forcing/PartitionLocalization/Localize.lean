@@ -7,8 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionLocalization.Homogeneous
 public import TopologyByExample.Forcing.CreatureQSet.Localize
-import all TopologyByExample.Forcing.CreatureQSet.Localize
-import all TopologyByExample.Forcing.CreatureQSet.Params
+import TopologyByExample.Forcing.CreatureQSet.Params
 import TopologyByExample.Forcing.PartitionForcing.Slalom
 
 /-!

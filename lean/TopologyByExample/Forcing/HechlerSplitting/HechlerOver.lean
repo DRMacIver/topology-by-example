@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.SplittingCompacta.Over
 public import TopologyByExample.Forcing.HechlerSplitting.Hereditary
-import all TopologyByExample.Forcing.SplittingCompacta.Random
-import all TopologyByExample.Forcing.SplittingCompacta.Iteration
+import TopologyByExample.Forcing.SplittingCompacta.Random
+import TopologyByExample.Forcing.SplittingCompacta.Iteration
 import TopologyByExample.Forcing.QSetIteration.Truth
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Layer018

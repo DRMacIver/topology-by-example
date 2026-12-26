@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperIteration.Stages
-import all TopologyByExample.Forcing.Iteration.Continuum
+import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Iteration.SmallFamilies
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers

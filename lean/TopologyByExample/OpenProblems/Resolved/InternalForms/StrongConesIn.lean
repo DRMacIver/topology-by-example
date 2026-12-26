@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.LindelofCones.Sentences
 public import TopologyByExample.OpenProblems.Resolved.LindelofCones.Basic
 import TopologyByExample.OpenProblems.Resolved.InternalForms.StrongCones
 import TopologyByExample.Forcing.InternalForms.Alephs
-import all TopologyByExample.Forcing.LindelofCones.Sentences
 import all TopologyByExample.OpenProblems.Resolved.LindelofCones.ConesUniv
 
 /-!

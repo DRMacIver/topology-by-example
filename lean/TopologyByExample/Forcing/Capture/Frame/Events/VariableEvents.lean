@@ -50,7 +50,7 @@ theorem VariableFamily.events (hv : VariableFamily S v) (hs : S ∈ M.carrier)
   have hc := Code.of_pred (P := P) hs hr fun _ _ _ _ h _ hu ↦
     (hA _ (hd.projections hu).1).code.down h
   refine ⟨_, hc, fun x u hu ↦ Iff.trans ?_ ((hA _ (hd.projections hu).1).iff x _)⟩
-  exact exists_congr fun p ↦ and_congr_right fun hp ↦ Filling.pair_mem_pairSep.trans
+  exact exists_congr fun p ↦ and_congr_right fun hp ↦ pair_mem_pairSep.trans
     ((and_iff_right (x.property.subset hp)).trans (and_iff_right hu))
 
 /-- At an ordered pair the code reads the graph. -/

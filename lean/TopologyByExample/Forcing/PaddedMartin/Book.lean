@@ -11,7 +11,7 @@ import TopologyByExample.Forcing.LongMixedTower.WideParam
 import TopologyByExample.Forcing.Layer024
 import TopologyByExample.Forcing.CoherentTree.ProductChain
 import TopologyByExample.Forcing.Sacks.Luzin
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Iterating small ccc orders and Hechler forcing

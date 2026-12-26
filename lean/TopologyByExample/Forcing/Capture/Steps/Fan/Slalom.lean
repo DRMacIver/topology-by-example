@@ -67,7 +67,7 @@ theorem slim (hr : ∀ n, 1 ≤ r n) : Slim V X (fun n ↦ r n ^ 2) P.slalom := 
   obtain ⟨y, _, _, hy⟩ := P.data.exists_answer P.data.stem.1 (fun _ h ↦ h) (zfNat_mem_omega n)
   have hsub : slice P.slalom n ⊆ insert y (⋃ i ∈ Finset.range (r n - 1), L i) := by
     intro x hx
-    obtain ⟨_, _, h | ⟨t, ht, hst, he⟩⟩ := Filling.pair_mem_pairSep.mp hx
+    obtain ⟨_, _, h | ⟨t, ht, hst, he⟩⟩ := pair_mem_pairSep.mp hx
     · exact .inl (h.unique P.data.table hy)
     obtain ⟨i, hi, ht'⟩ := P.admit_code he.1
     exact .inr (Set.mem_biUnion (x := i) hi ⟨t, ht, hst, ht', he⟩)
@@ -88,11 +88,11 @@ theorem capture :
   refine ⟨S, hle, hs, fun t ht hst j hj ↦ ?_⟩
   refine hs.induct hle.mem_left
     (P := fun u ↦ ∀ x ∈ X, F.Answer D T u j x → ZFSet.pair j x ∈ P.slalom) ?_ ?_ ht hst
-  · exact fun _ hx ha ↦ Filling.pair_mem_pairSep.mpr ⟨hj, hx, .inl ha⟩
+  · exact fun _ hx ha ↦ pair_mem_pairSep.mpr ⟨hj, hx, .inl ha⟩
   intro u hu hsu ih k hk huk x hx hchild
   rcases h u hu hsu k hk huk j hj x hx hchild with ha | he
   · exact ih x hx ha
-  exact Filling.pair_mem_pairSep.mpr ⟨hj, hx,
+  exact pair_mem_pairSep.mpr ⟨hj, hx,
     .inr ⟨u, (F.le_iff.mp hle).2.2 hu, hsu, he⟩⟩
 
 /-- One pure extension makes the table hit the final slalom in every coordinate. -/

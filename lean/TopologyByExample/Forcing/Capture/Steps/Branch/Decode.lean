@@ -68,7 +68,7 @@ theorem decode_mem (ho : Ω ∈ V) (hx : X ∈ V) : decode V Ω X ∈ V := by
 /-- Membership in the decoded table. -/
 theorem mem_decode (ho : Ω ∈ V) (hx : X ∈ V) :
     ZFSet.pair a b ∈ decode V Ω X ↔ a ∈ ZFSet.prod Ω Ω ∧ b = projection X a := by
-  rw [decode, Filling.pair_mem_pairSep]
+  rw [decode, pair_mem_pairSep]
   refine and_congr_right fun hi ↦ ?_
   constructor
   · rintro ⟨hb, hh⟩
@@ -117,6 +117,5 @@ theorem effective_tall (ho : Ω = aleph1In V) : Tall V Ω (effective V Ω X) := 
   split
   · assumption
   exact flat_tall ho
-
 
 end TopologyByExample.Forcing.CaptureBranch

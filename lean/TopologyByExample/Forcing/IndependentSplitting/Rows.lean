@@ -12,8 +12,8 @@ import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.IndependentSplitting.Reals
 import TopologyByExample.Forcing.IndependentSplitting.SmallTower
 import TopologyByExample.Forcing.IndependentSplitting.Splitting
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.HechlerIteration.Poset
 
 /-!
 # The independent splitting principle in three rows
@@ -145,13 +145,13 @@ theorem IsBook.alwaysCopy (hB : IsBook S B) {a F₀ : ZFSet.{u}} (ha : a ∈ ale
   exact h2
 
 /-- The relation named by the empty name. -/
-private noncomputable def bad (M : CTM.{u}) : ZFSet.{u} :=
+@[expose] noncomputable def bad (M : CTM.{u}) : ZFSet.{u} :=
   ZFSet.prod (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) {∅}
 
-private theorem bad_mem : bad M ∈ fsNicePreorders M.carrier := b3FBad_mem_fsNicePreorders
+theorem bad_mem : bad M ∈ fsNicePreorders M.carrier := b3FBad_mem_fsNicePreorders
 
 /-- What the iteration gives if the empty name is used cofinally often. -/
-private structure Result (M : CTM.{u}) (B : Book M) (G : Set ZFSet.{u})
+structure Result (M : CTM.{u}) (B : Book M) (G : Set ZFSet.{u})
     (hG : IsGeneric (B.poset B.index_top) G) : Prop where
   principle : IndependentSplittingIn (M.extend _ hG).carrier
   continuum : ContinuumEqAleph2In (M.extend _ hG).carrier
@@ -159,7 +159,7 @@ private structure Result (M : CTM.{u}) (B : Book M) (G : Set ZFSet.{u})
   trees : ∀ T ∈ M.carrier, IsBinarySouslinTreeIn M.carrier T →
     IsBinarySouslinTreeIn (M.extend _ hG).carrier T
 
-private theorem result (hB : IsBook S B) (hdia : DiamondIn M.carrier)
+theorem result (hB : IsBook S B) (hdia : DiamondIn M.carrier)
     (hcof : ∀ α₀ ∈ aleph2In M.carrier, ∃ a ∈ aleph2In M.carrier, α₀ ∈ a ∧
       ZFSet.pair a (bad M) ∈ S.raw) (hG : IsGeneric (B.poset B.index_top) G) :
     Result M B G hG := by
@@ -224,7 +224,7 @@ theorem IndependentSplittingIn.of_noNewAleph1Sequences {V W : Set ZFSet.{u}} [Tr
 
 /-- If a last step changes the value of `2^ℵ₁ = 𝔠`, then it is the collapse, and the principle
 persists. -/
-private theorem of_lastStep {W N : CTM.{u}} (h : LastStep W N)
+theorem of_lastStep {W N : CTM.{u}} (h : LastStep W N)
     (hW : ¬ PowerAleph1EqContinuumIn W.carrier) (hN : PowerAleph1EqContinuumIn N.carrier)
     (hI : IndependentSplittingIn W.carrier) : IndependentSplittingIn N.carrier := by
   cases h with

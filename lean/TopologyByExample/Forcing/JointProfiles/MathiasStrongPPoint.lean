@@ -8,7 +8,9 @@ module
 public import TopologyByExample.Forcing.TreeNormality.Extension
 public import TopologyByExample.Forcing.JointProfiles.IteratedStrongPPoint
 import TopologyByExample.Forcing.JointProfiles.StrongPPointKept
-import all TopologyByExample.Forcing.MillerModels.GroupingModels
+import TopologyByExample.Forcing.MillerModels.GroupingModels
+import TopologyByExample.Forcing.BoundedLocalization.Models
+import TopologyByExample.Forcing.MillerModels.CollapseModels
 
 /-!
 # The Mathias models without strong P-points

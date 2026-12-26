@@ -70,7 +70,7 @@ structure Prepared (S : CSIterSpec M (aleph2In M.carrier)) {G : Set ZFSet.{u}}
       Separable (At hξ hG) ((csIterStageQ M S hξ).eval (part_generic hξ hG))
 
 /-- A reaching set contains arbitrarily large limit stages. -/
-private theorem exists_limit {U α : ZFSet.{u}} (hU : Reaching M.carrier U)
+theorem exists_limit {U α : ZFSet.{u}} (hU : Reaching M.carrier U)
     (hα : α ∈ aleph2In M.carrier) :
     ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ β ∈ U ∧ IsLimitOrdinal β := by
   have hP : TrivialAutomorphisms.ClosureTest M.carrier (fun i y ↦ i ∈ y) :=

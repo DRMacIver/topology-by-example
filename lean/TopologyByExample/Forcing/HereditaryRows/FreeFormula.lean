@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HereditaryRows.FreeCopy
 public import TopologyByExample.Forcing.CanjarIteration.Definable
-import all TopologyByExample.Forcing.LindelofCones.Sentences
+import TopologyByExample.Forcing.LindelofCones.Sentences
 import TopologyByExample.Forcing.InternalForms.Alephs
 
 /-!

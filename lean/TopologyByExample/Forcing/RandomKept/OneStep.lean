@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.Rates
 public import TopologyByExample.Forcing.RandomKept.Construct
-import all TopologyByExample.Forcing.RandomKept.Listing
+import TopologyByExample.Forcing.RandomKept.Listing
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.RandomGuess.Names
@@ -40,7 +40,7 @@ open CreatureQSet
 variable {M : CTM.{u}} {θ N O J z d : ZFSet.{u}} {a : ℕ → Bool} {S : ℕ → Set ℕ}
 
 /-- The weakest condition of Laver forcing belongs to the submodel. -/
-private theorem one_mem (hm : Model M.carrier θ N) (hQN : Has N (laverPoset M.carrier)) :
+theorem one_mem (hm : Model M.carrier θ N) (hQN : Has N (laverPoset M.carrier)) :
     (laverPoset M.carrier).one ∈ N := by
   have hP := hQN.carrier
   have hle := hQN.order

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.DiamondModels.Iteration
-import all TopologyByExample.Forcing.ConvergenceModels.StageReflect
+import TopologyByExample.Forcing.ConvergenceModels.StageReflect
 import TopologyByExample.Forcing.Examples.OCADefs
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Truth

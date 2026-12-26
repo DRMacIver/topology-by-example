@@ -103,7 +103,7 @@ theorem delta0_fits (S o w F e d a K m : ℕ) : PureDelta0 (fun ρ : ℕ → ZFS
 theorem mem_fitRows {S o w F A p e ξ K m : ZFSet.{u}} :
     ZFSet.pair ξ (ZFSet.pair K m) ∈ fitRows S o w F A p e ↔ ξ ∈ o ∧ K ∈ w ∧ m ∈ w ∧
       ∃ d ∈ o, ∃ a ∈ A, Tr p ξ d a ∧ Fits S o w F e d a K m := by
-  rw [fitRows, Filling.pair_mem_pairSep, ZFSet.pair_mem_prod]
+  rw [fitRows, pair_mem_pairSep, ZFSet.pair_mem_prod]
   constructor
   · rintro ⟨h1, -, d, hd, a, ha, hp, K', hK, m', hm, he, h⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he

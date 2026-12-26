@@ -36,20 +36,7 @@ namespace TopologyByExample.Forcing.FarRelationRows
 
 open TransitiveModel ProperIteration StageReflect NamedOrder SymmetricSystems
 open RowHitting (TotallyProper HasReductions)
-
-/-- A poset with reductions is row preserving, and every condition serves. -/
-theorem rowPreserving_of_hasReductions {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
-    (h : HasReductions V Q) : IndexedRows.RowPreserving V Q := by
-  intro J e θ N H T hθ hr h1 _ hn hP hl _ _ _ _ hit _ hTP
-  have hw := hr.1.1.isTransitive.mem_trans omega_mem_aleph1In h1
-  refine ⟨T, .refl hTP, ⟨hTP, fun D hD hs hden r hr' ↦ ?_⟩, fun D hD hD' r hr' ↦ ?_⟩
-  · obtain ⟨t, ht, htP, hc⟩ := h hθ hr h1 hn hP hl r hr'.mem_left
-    obtain ⟨X, hX, hXN, hXt⟩ := elemSubmodel_dense_witness hθ hr hn.2.2 Q hP hl hD hden htP ht
-    exact ⟨X, ZFSet.mem_inter.mpr ⟨hX, hXN⟩, hc X hXN hXt⟩
-  · obtain ⟨t, ht, htP, hc⟩ := h hθ hr h1 hn hP hl r hr'.mem_left
-    obtain ⟨X, hX, i, -, hi, hXD, hXt⟩ :=
-      IndexedRows.choice_below hθ hr hw hn hP hl hit hD hD' ht htP
-    exact ⟨X, ZFSet.mem_sep.mpr ⟨hXt.mem_left, i, hi, hXD⟩, hc X hX hXt⟩
+open IndexedRows (rowPreserving_of_hasReductions)
 
 variable {M : CTM.{u}}
 

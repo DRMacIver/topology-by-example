@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.CichonCohen
-import all TopologyByExample.Forcing.Examples.CichonCohen
-import all TopologyByExample.Forcing.Examples.CichonInternal
+import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PPoint.Chain
 
@@ -62,7 +61,7 @@ theorem hasInjectionIn_omega_of_infinite {A : ZFSet.{u}} (hA : A ∈ M)
     ⟨f, hf, hinj⟩
 
 /-- Injectively indexed blocks eventually leave every initial segment. -/
-private theorem exists_late_block {p : ℕ → ℕ → ℕ}
+theorem exists_late_block {p : ℕ → ℕ → ℕ}
     (hp : ∀ m j m' j', p m j = p m' j' → m = m' ∧ j = j') (k N : ℕ) :
     ∃ m ≥ k, ∀ j, N < p m j := by
   by_contra! h
@@ -151,21 +150,21 @@ private theorem exists_nullCode_eventually_const {A b : ZFSet.{u}} (hA : A ∈ M
       | exact h01 (e1.trans e2.symm)
 
 /-- The places where a binary sequence takes the value one. -/
-private def ones (x : ZFSet.{u}) : ZFSet.{u} :=
+@[expose] def ones (x : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun n ↦ ZFSet.pair n (zfNat 1) ∈ x) ZFSet.omega
 
-private theorem mem_ones {x n : ZFSet.{u}} :
+theorem mem_ones {x n : ZFSet.{u}} :
     n ∈ ones x ↔ n ∈ ZFSet.omega ∧ ZFSet.pair n (zfNat 1) ∈ x :=
   ZFSet.mem_sep
 
-private theorem ones_mem {x : ZFSet.{u}} (hx : x ∈ M) : ones x ∈ M := by
+theorem ones_mem {x : ZFSet.{u}} (hx : x ∈ M) : ones x ∈ M := by
   have hD := (PureDelta0.pair_mem 0 1 2).toDefinable1 (M := M) [zfNat.{u} 1, x]
     (by simp [hx, trans omega_mem (zfNat_mem_omega 1)])
   exact sep_mem_of_definable (hD.of_iff fun _ _ ↦ by
     simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ])
     omega_mem
 
-private theorem definable2_eq_ones :
+theorem definable2_eq_ones :
     Definable2 M (fun B x ↦ ∀ n ∈ ZFSet.omega, n ∈ B ↔ ZFSet.pair n (zfNat.{u} 1) ∈ x) := by
   have hraw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
       ∀ n ∈ ρ 2, n ∈ ρ 0 ↔ ZFSet.pair n (ρ 3) ∈ ρ 1) :=

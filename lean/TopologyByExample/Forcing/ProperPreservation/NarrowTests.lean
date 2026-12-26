@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.ProperModels.NarrowPoset
 import TopologyByExample.Forcing.HechlerIteration.Step
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
-import all TopologyByExample.Forcing.Examples.CichonInternal
+import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.Internal.FiniteBound
 
 /-!
@@ -91,11 +91,11 @@ theorem exists_clusterPoint {T : ZFSet.{u}} (hT : T ∈ V) : ∃ Y ∈ V, Y ⊆ 
         by_contra! hyes
         exact hno c hc (ZFSet.mem_sep.mpr ⟨snoc_mem_rndBinSeqs hs hc, hyes⟩)
       obtain ⟨m, hm, h2⟩ := hno empty_mem_zfNat_two
-      obtain ⟨m', hm', h3⟩ := hno one_mem_zfNat_two
+      obtain ⟨m', hm', h3⟩ := hno zfNat_one_mem_two
       obtain ⟨n, hn, hmn, h⟩ := h _ (omega_union hm hm')
       by_cases hd : ZFSet.pair n (dom s) ∈ T
       · exact h3 n hn (mem_of_subset_of_mem hm' hn (fun _ h ↦ ZFSet.mem_union.mpr (.inr h)) hmn)
-          (hsnoc hs one_mem_zfNat_two h (iff_of_true rfl hd))
+          (hsnoc hs zfNat_one_mem_two h (iff_of_true rfl hd))
       · exact h2 n hn (mem_of_subset_of_mem hm hn (fun _ h ↦ ZFSet.mem_union.mpr (.inl h)) hmn)
           (hsnoc hs empty_mem_zfNat_two h (iff_of_false empty_ne_zfNat_one.symm hd))
   obtain ⟨x, hx, hxS⟩ := exists_branch_of_rndIsPrunedTree hS hPr
@@ -113,7 +113,7 @@ theorem exists_clusterPoint {T : ZFSet.{u}} (hT : T ∈ V) : ∃ Y ∈ V, Y ⊆ 
 
 /-- If the initial segments of `Y` agree with those of sets of width `w`, then `Y` has width
 `w`. -/
-private theorem thin_of_agree {L Y : ZFSet.{u}} {w : ℕ} (hYω : Y ⊆ ZFSet.omega)
+theorem thin_of_agree {L Y : ZFSet.{u}} {w : ℕ} (hYω : Y ⊆ ZFSet.omega)
     (h : ∀ k ∈ ZFSet.omega.{u}, ∃ Z, Z ⊆ ZFSet.omega ∧ Thin L (zfNat.{u} w) Z ∧
       ∀ i ∈ k, i ∈ Y → i ∈ Z) : Thin L (zfNat.{u} w) Y := by
   rw [thin_iff hYω]
@@ -155,7 +155,7 @@ private theorem exists_value (ht : SetTable Q (intervalRows p) D) {s : ZFSet.{u}
         ∃ i ∈ ZFSet.omega.{u}, Codes p l k c i ∧ Puts V L Q.P Q.le e D s Y i := by
   by_contra! hno
   obtain ⟨Y, hY, hY', m, hm, h1⟩ := hno _ empty_mem_zfNat_two
-  obtain ⟨Z, hZ, hZ', n, hn, h2⟩ := hno _ one_mem_zfNat_two
+  obtain ⟨Z, hZ, hZ', n, hn, h2⟩ := hno _ zfNat_one_mem_two
   have hU := union_mem hY hZ
   have hU' := hY'.union hZ'
   obtain ⟨ξ, hξ, hξs⟩ := h.surj s hs _ hU hU'
@@ -210,7 +210,7 @@ private theorem exists_interval (hL : L ∈ V) (he : e ∈ V) (hD : D ∈ V) (hp
     ZFSet.omega ZFSet.omega
   have hT : T ∈ V := pairSep_mem (by zfdef) hω hω
   have hTm {n i : ZFSet.{u}} (hn : n ∈ ZFSet.omega.{u}) : ZFSet.pair n i ∈ T ↔ i ∈ apply f n := by
-    refine Filling.pair_mem_pairSep.trans ⟨?_, fun hi ↦ ⟨hn, (hfn hn).2 hi, _,
+    refine pair_mem_pairSep.trans ⟨?_, fun hi ↦ ⟨hn, (hfn hn).2 hi, _,
       apply_mem_codomain hff hn, pair_apply_mem hfun ((dom_eq_of_isFunc hff).symm ▸ hn), hi⟩⟩
     rintro ⟨-, -, Y, -, hY, hi⟩
     exact apply_eq_of_mem hfun hY ▸ hi
@@ -272,11 +272,11 @@ theorem hasTests_narrow (hL : L ∈ V) (he : e ∈ V) (hpV : p ∈ V) (hp : IsTr
     ZFSet.pair_mem_prod.mpr ⟨hs, ZFSet.pair_mem_prod.mpr ⟨hw, hc⟩⟩
   obtain ⟨i, hi, hiH⟩ := hit _ hq ⟨ZFSet.sep_subset, fun m hm ↦ by
     obtain ⟨n, hn, i, hi, hci, hall⟩ := exists_interval h hL he hD hpV hp hs hc hgood hw hm
-    exact ⟨i, ZFSet.mem_sep.mpr ⟨hi, Filling.pair_mem_pairSep.mpr ⟨hq, hi, s, hs, w, hw, c, hc,
+    exact ⟨i, ZFSet.mem_sep.mpr ⟨hi, pair_mem_pairSep.mpr ⟨hq, hi, s, hs, w, hw, c, hc,
       rfl, hall⟩⟩, mem_intervalRows.mpr ⟨hm, hi, _, ZFSet.omega_succ hm, n, hn, c, hc,
         ZFSet.mem_insert _ _, hci⟩⟩⟩
   obtain ⟨hiω, hi⟩ := ZFSet.mem_sep.mp hi
-  obtain ⟨-, -, s', -, w', -, c', -, he', hall⟩ := Filling.pair_mem_pairSep.mp hi
+  obtain ⟨-, -, s', -, w', -, c', -, he', hall⟩ := pair_mem_pairSep.mp hi
   obtain ⟨h3, h4⟩ := ZFSet.pair_inj.mp he'
   obtain ⟨h4, -⟩ := ZFSet.pair_inj.mp h4
   subst h3 h4

@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.IndependentSplitting.LimitStep
 public import TopologyByExample.Forcing.IndependentSplitting.NewData
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # The level of a node and its data

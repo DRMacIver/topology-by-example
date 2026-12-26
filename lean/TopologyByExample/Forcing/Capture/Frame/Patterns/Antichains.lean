@@ -27,6 +27,7 @@ universe u
 namespace TopologyByExample.Forcing.CapturePatterns
 
 open TransitiveModel
+open LaverHitting (definable2_positive)
 
 open TreePoset (ctbl ctbl_mem mem_ctbl)
 
@@ -50,15 +51,6 @@ theorem eventually_below (hG : IsGeneric P G) {R : ZFSet.{u} → Prop}
     obtain ⟨a, ha, hl, h⟩ := h
     exact ⟨a, ha, hl, .inl h⟩)
   exact ⟨p, hp, h.resolve_left (not_not.mpr (hg p hp))⟩
-
-/-- Definability of the relation between a condition and a ground element
-it forces into a name. -/
-theorem forces_check_def (P : ForcingPoset V) (hτ : τ ∈ V) :
-    Definable2 V (fun a y ↦ ForcesMem P a (check P.one y) τ) := by
-  have h : Definable2 V (fun a y ↦ ∃ c ∈ V, c = check P.one y ∧ ForcesMem P a c τ) := by
-    zfdef [definable2_check P.one_mem, definable3_forcesMem P]
-  exact h.of_iff fun ρ hρ ↦ ⟨fun ⟨_, _, he, hf⟩ ↦ by rw [he] at hf; exact hf,
-    fun hf ↦ ⟨_, check_mem P.one_mem (hρ 1), rfl, hf⟩⟩
 
 private theorem seal_generic {hD : D ∈ V} (hG : IsGeneric (prep hD) G)
     (hZ : Z ∈ V) (hi : ∀ z ∈ Z, ¬ I z z) (hI : Definable2 V I) (hc : Thin V Z I)
@@ -107,7 +99,7 @@ theorem pattern_pairs_countable {hD : D ∈ M.carrier} (hG : IsGeneric (prep hD)
     exact hanti s t z w
       ((hread (pair_mem (trans hT hs) (trans hZ hz))).mpr ⟨a, ha, hf⟩)
       ((hread (pair_mem (trans hT ht) (trans hZ hw))).mpr ⟨a, ha, hg⟩)
-  obtain ⟨B, hB, h⟩ := seal_generic hG hZ hi hI hc (forces_check_def P hτ) hs
+  obtain ⟨B, hB, h⟩ := seal_generic hG hZ hi hI hc (definable2_positive P hτ) hs
     (fun _ _ hl _ hf ↦ ForcesMem.mono hf hl)
   obtain ⟨hm, -, ⟨e, he, hi⟩⟩ := (mem_ctbl (prod_mem hT hZ)).mp hB
   have hV : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension P hG.one_mem

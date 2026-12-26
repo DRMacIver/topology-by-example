@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.OmegaOneRandom.Fans
 public import TopologyByExample.Forcing.SouslinFree.Countable.Family
-import all TopologyByExample.Forcing.SouslinFree.Countable.Family
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.PartitionTight.Sets
 import TopologyByExample.Forcing.PartitionTight.Switch

@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.IndependentSplitting.Quotient
 public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Limit stages, and no new branches
@@ -117,7 +117,7 @@ theorem exists_reflect (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hζ : 
     obtain ⟨hpG, hpd⟩ := (mem_gs hG hα').mp hp
     refine ZFSet.mem_sep.mpr ⟨hγO, p, (mem_quot hG hξ' hα' hsub).mpr ⟨hpd,
       (restrict_mem_res hα' hξ' hsub (res_gen hG hα') ⟨hpG, hpd⟩).1.1⟩, h2, fun η hη hsup ↦ ?_⟩
-    obtain ⟨-, -, β, hβ, h4, h5⟩ := Filling.pair_mem_pairSep.mp hsup
+    obtain ⟨-, -, β, hβ, h4, h5⟩ := pair_mem_pairSep.mp hsup
     have hβα := dom_subset hα' hpd h5
     have h6 := dom_apply hα' hpd h5
     exact hβ (hb β ⟨hβα, η, h3 β hβα η hη h4 ⟨_, h6.1, h6.2⟩, h4⟩)

@@ -9,8 +9,10 @@ public import TopologyByExample.Forcing.IndependentSplitting.Cohen
 public import TopologyByExample.Forcing.HechlerQSet.Separate
 public import TopologyByExample.Forcing.TowerQSet.Poset
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerQSet.Separate
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.HechlerIteration.Ground
+import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Centred relations on `ω₁`
@@ -31,6 +33,7 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel Forcing.Hechler CccPrecaliber
+open TopologyByExample.Forcing (pair_apply)
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {F O R I W e : ZFSet.{u}}
 
@@ -106,10 +109,10 @@ theorem exists_map (h : IsCentring N O R I W) (hO : O ∈ N) : ∃ c ∈ N,
   refine ⟨ZFSet.pairSep (fun n p ↦ ∃ a ∈ I, ZFSet.pair a n ∈ f ∧ ZFSet.pair a p ∈ W) ZFSet.omega O,
     pairSep_mem (by tvdef) omega_mem hO, fun p hp ↦ ?_, fun n hn p hp q hq h1 h2 ↦ ?_⟩
   · obtain ⟨a, ha, h1⟩ := h.total p hp
-    exact ⟨_, apply_mem_codomain hff ha, Filling.pair_mem_pairSep.mpr
+    exact ⟨_, apply_mem_codomain hff ha, pair_mem_pairSep.mpr
       ⟨apply_mem_codomain hff ha, hp, a, ha, pair_apply hff ha, h1⟩⟩
-  · obtain ⟨-, -, a, ha, h3, h4⟩ := Filling.pair_mem_pairSep.mp h1
-    obtain ⟨-, -, b, hb, h5, h6⟩ := Filling.pair_mem_pairSep.mp h2
+  · obtain ⟨-, -, a, ha, h3, h4⟩ := pair_mem_pairSep.mp h1
+    obtain ⟨-, -, b, hb, h5, h6⟩ := pair_mem_pairSep.mp h2
     obtain rfl := hfi a ha b hb n hn h3 h5
     obtain ⟨r, hr, -, h7⟩ := h.directed a ha p hp q hq h4 h6
     exact ⟨r, hr, h7⟩
@@ -126,27 +129,27 @@ theorem isCentring_of_copy (h : Avoid.IsCopy F R O e) (hF : F ∈ N) (h0 : ∅ �
   countable := isCountableIn_finSeqs_omega
   total ξ hξ := by
     obtain ⟨s, hs, φ, hφ, h1⟩ := h.total ξ hξ
-    exact ⟨s, hs, Filling.pair_mem_pairSep.mpr ⟨hs, hξ, φ, hφ, h1⟩⟩
+    exact ⟨s, hs, pair_mem_pairSep.mpr ⟨hs, hξ, φ, hφ, h1⟩⟩
   nonempty s hs := by
     obtain ⟨ξ, hξ, h1⟩ := h.surj s hs ∅ h0
-    exact ⟨ξ, hξ, Filling.pair_mem_pairSep.mpr ⟨hs, hξ, _, h0, h1⟩⟩
+    exact ⟨ξ, hξ, pair_mem_pairSep.mpr ⟨hs, hξ, _, h0, h1⟩⟩
   directed s hs ξ hξ η hη h1 h2 := by
-    obtain ⟨-, -, φ, hφ, h1⟩ := Filling.pair_mem_pairSep.mp h1
-    obtain ⟨-, -, ψ, hψ, h2⟩ := Filling.pair_mem_pairSep.mp h2
+    obtain ⟨-, -, φ, hφ, h1⟩ := pair_mem_pairSep.mp h1
+    obtain ⟨-, -, ψ, hψ, h2⟩ := pair_mem_pairSep.mp h2
     have hχ := hu φ hφ ψ hψ
     obtain ⟨ζ, hζ, h3⟩ := h.surj s hs _ hχ
-    exact ⟨ζ, hζ, Filling.pair_mem_pairSep.mpr ⟨hs, hζ, _, hχ, h3⟩,
+    exact ⟨ζ, hζ, pair_mem_pairSep.mpr ⟨hs, hζ, _, hχ, h3⟩,
       (h.le_iff ζ hζ ξ hξ s hs s hs _ hχ φ hφ h3 h1).mpr
         (.of_subset fun _ h ↦ ZFSet.mem_union.mpr (.inl h)),
       (h.le_iff ζ hζ η hη s hs s hs _ hχ ψ hψ h3 h2).mpr
         (.of_subset fun _ h ↦ ZFSet.mem_union.mpr (.inr h))⟩
 
 /-- The finite partial functions which are separated by a finite set of numbers. -/
-private def Sep (N : Set ZFSet.{u}) [TransitiveModel N] (B A p : ZFSet.{u}) : Prop :=
+@[expose] def Sep (N : Set ZFSet.{u}) [TransitiveModel N] (B A p : ZFSet.{u}) : Prop :=
   ∀ ξ ∈ aleph1In N, (ZFSet.pair ξ {∅} ∈ p → ∃ k ∈ A, ZFSet.pair ξ k ∈ B) ∧
     (ZFSet.pair ξ ∅ ∈ p → ∀ k ∈ A, ZFSet.pair ξ k ∉ B)
 
-private theorem exists_sep {x i B p : ZFSet.{u}} (h : Avoid.Codes N x i B) (hp : p ∈ cohen N) :
+theorem exists_sep {x i B p : ZFSet.{u}} (h : Avoid.Codes N x i B) (hp : p ∈ cohen N) :
     ∃ A ∈ b3FinSubsetsIn N ZFSet.omega, Sep N B A p := by
   obtain ⟨hf, hs, hd⟩ := mem_cohen.mp hp
   have hT : {ξ : ZFSet.{u} | ZFSet.pair ξ {∅} ∈ p}.Finite :=
@@ -215,14 +218,14 @@ theorem isCentring_cohen {x i B c : ZFSet.{u}} (h : Avoid.Codes N x i B) (hc : c
     tvdef [hD]
   · obtain ⟨p, hp, h2⟩ := ht ξ hξ
     obtain ⟨A, hA, h3⟩ := exists_sep h hp
-    exact ⟨A, hA, Filling.pair_mem_pairSep.mpr ⟨hA, hξ, p, hp, h2, h3⟩⟩
+    exact ⟨A, hA, pair_mem_pairSep.mpr ⟨hA, hξ, p, hp, h2, h3⟩⟩
   · have hz : (∅ : ZFSet.{u}) ∈ cohen N := mem_cohen.mpr ⟨by simp, ZFSet.empty_subset _,
       fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
     obtain ⟨ξ, hξ, h2⟩ := hs ∅ hz
-    exact ⟨ξ, hξ, Filling.pair_mem_pairSep.mpr ⟨hA, hξ, _, hz, h2, fun η _ ↦
+    exact ⟨ξ, hξ, pair_mem_pairSep.mpr ⟨hA, hξ, _, hz, h2, fun η _ ↦
       ⟨fun h ↦ (ZFSet.notMem_empty _ h).elim, fun h ↦ (ZFSet.notMem_empty _ h).elim⟩⟩⟩
-  · obtain ⟨-, -, p, hp, h2, h4⟩ := Filling.pair_mem_pairSep.mp h2
-    obtain ⟨-, -, q, hq, h3, h5⟩ := Filling.pair_mem_pairSep.mp h3
+  · obtain ⟨-, -, p, hp, h2, h4⟩ := pair_mem_pairSep.mp h2
+    obtain ⟨-, -, q, hq, h3, h5⟩ := pair_mem_pairSep.mp h3
     have hpq : p ∪ q ∈ cohen N := by
       refine union_mem_cohen hp hq fun ζ j hj l hl h6 h7 ↦ ?_
       have hζ := (ZFSet.pair_mem_prod.mp ((mem_cohen.mp hp).2.1 h6)).1
@@ -234,7 +237,7 @@ theorem isCentring_cohen {x i B c : ZFSet.{u}} (h : Avoid.Codes N x i B) (hc : c
         exact ((h5 ζ hζ).2 h7 k hk h8).elim
       · rfl
     obtain ⟨ζ, hζ, h6⟩ := hs _ hpq
-    refine ⟨ζ, hζ, Filling.pair_mem_pairSep.mpr ⟨hA, hζ, _, hpq, h6, fun θ hθ ↦
+    refine ⟨ζ, hζ, pair_mem_pairSep.mpr ⟨hA, hζ, _, hpq, h6, fun θ hθ ↦
       ⟨fun h ↦ (ZFSet.mem_union.mp h).elim (h4 θ hθ).1 (h5 θ hθ).1,
         fun h ↦ (ZFSet.mem_union.mp h).elim (h4 θ hθ).2 (h5 θ hθ).2⟩⟩,
       (hR ζ hζ ξ hξ).mpr ⟨_, hpq, p, hp, h6, h2, fun _ h ↦ ZFSet.mem_union.mpr (.inl h)⟩,

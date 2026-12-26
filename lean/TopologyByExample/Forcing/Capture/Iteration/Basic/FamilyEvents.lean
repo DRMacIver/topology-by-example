@@ -134,8 +134,8 @@ theorem event_code (α : Requirement.{u}) (hi' : i ∈ M.carrier) :
     obtain ⟨p, -, t, ht, rfl, he⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨((Q.says_iff h hi hi').mp he).1, ht⟩
   intro p q t hqp he
-  obtain ⟨-, ht, hh⟩ := Filling.pair_mem_pairSep.mp he
-  refine Filling.pair_mem_pairSep.mpr ⟨Q.sub _ hi hqp.mem_left, ht,
+  obtain ⟨-, ht, hh⟩ := pair_mem_pairSep.mp he
+  refine pair_mem_pairSep.mpr ⟨Q.sub _ hi hqp.mem_left, ht,
     (Q.says_semantics h hi hi').mpr ⟨hqp.mem_left, fun G hg hq ↦ ?_⟩⟩
   exact ((Q.says_semantics h hi hi').mp hh).2 G hg (hg.upward hq hqp.mem_right hqp)
 
@@ -145,14 +145,14 @@ theorem event_iff (hi' : i ∈ M.carrier) {G} (hg : IsGeneric (Q.poset i hi) G) 
       α.test (M.extend _ hg).carrier (eval S (apply A i) G) (eval S (apply B i) G) x y := by
   constructor
   · rintro ⟨p, hp, hv⟩
-    exact ((Q.says_semantics h hi hi').mp (Filling.pair_mem_pairSep.mp hv).2.2).2 _ hg hp
+    exact ((Q.says_semantics h hi hi').mp (pair_mem_pairSep.mp hv).2.2).2 _ hg hp
   let P := Q.poset i hi
   have ht := α.truth (relation P h.domain (apply_mem h.left hi'))
     (relation P h.domain (apply_mem h.right hi')) (constant P h.first) (constant P h.second) hg
   rw [interpret hg, interpret hg, val_check hg.one_mem, val_check hg.one_mem] at ht
   intro hv
   obtain ⟨p, hp, hv⟩ := ht.mp hv
-  exact ⟨_, hp, Filling.pair_mem_pairSep.mpr ⟨Q.sub _ hi (hg.subset hp),
+  exact ⟨_, hp, pair_mem_pairSep.mpr ⟨Q.sub _ hi (hg.subset hp),
     ZFSet.mem_singleton.mpr rfl, (Q.says_iff h hi hi').mpr ⟨hg.subset hp, hv⟩⟩⟩
 
 end Semantics

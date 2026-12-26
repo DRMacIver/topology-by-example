@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.TowerAutomorphisms.Order
 public import TopologyByExample.Forcing.FilledTowers.Normal
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.TowerAutomorphisms.Order
 
 /-!
 # The order of an iteration with tower forcings at some stages

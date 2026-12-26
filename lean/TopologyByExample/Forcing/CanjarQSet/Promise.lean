@@ -11,7 +11,7 @@ import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.Proper.Laver
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.CanjarIteration.Step
+import TopologyByExample.Forcing.CanjarIteration.Step
 
 /-!
 # Promises with labels
@@ -467,10 +467,10 @@ theorem In.exists_promise (hd : d.In N) {V : ZFSet.{u}} (hV : IsPPointIn N V) {K
   obtain ⟨w, hw, hwy⟩ := hd.p.tuple k (fun i ↦ (x i).2.1) fun i hi ↦ (hP i hi).2.1
   let σ := ZFSet.pairSep (fun a b ↦ ∃ i < k, a = zfNat i ∧ b = c i) (zfNat k) ZFSet.omega
   have hσm {i : ℕ} {b : ZFSet.{u}} (h : ZFSet.pair (zfNat i) b ∈ σ) : b = c i := by
-    obtain ⟨-, -, i', -, h1, h2⟩ := Filling.pair_mem_pairSep.mp h
+    obtain ⟨-, -, i', -, h1, h2⟩ := pair_mem_pairSep.mp h
     rw [h2, zfNat_injective h1]
   have hσi {i : ℕ} (hi : i < k) : ZFSet.pair (zfNat i) (c i) ∈ σ :=
-    Filling.pair_mem_pairSep.mpr ⟨zfNat_mem_iff.mpr hi, (hP i hi).2.2.2.1, i, hi, rfl, rfl⟩
+    pair_mem_pairSep.mpr ⟨zfNat_mem_iff.mpr hi, (hP i hi).2.2.2.1, i, hi, rfl, rfl⟩
   have hget {i : ZFSet.{u}} (hi : i ∈ zfNat.{u} k) : ∃ i' < k, i = zfNat i' := by
     obtain ⟨i, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ hk hi)
     exact ⟨i, zfNat_mem_iff.mp hi, rfl⟩

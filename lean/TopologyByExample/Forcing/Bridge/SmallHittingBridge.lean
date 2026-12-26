@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
+public import TopologyByExample.Forcing.Bridge.MillerPrinciplesCoding
 public import TopologyByExample.Forcing.LaverHitting.Tests
 public import TopologyByExample.Theorems.HittingPrinciples
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # A sentence for small ω-hitting subfamilies
@@ -27,8 +28,7 @@ namespace TopologyByExample.Forcing
 
 open UniverseCode TransitiveModel Set Alpha
 
-private abbrev U := (univ : Set ZFSet.{0})
-private abbrev R := nat.pow
+open MillerBridge (U R)
 
 private def rows (D : ZFSet.{0}) (n : ℕ) : Set ℕ :=
   {i | ZFSet.pair (nat.enc n) (nat.enc i) ∈ D}
@@ -46,7 +46,7 @@ private theorem rows_surjective : Function.Surjective rows := by
   obtain ⟨hk, hi⟩ := ZFSet.pair_inj.mp he
   exact nat.inj hk ▸ nat.inj hi ▸ hj
 
-private theorem unbounded_iff (P : ZFSet.{0} → Prop) :
+public theorem unbounded_omega_iff (P : ZFSet.{0} → Prop) :
     (∀ m ∈ ZFSet.omega, ∃ i ∈ ZFSet.omega, m ∈ i ∧ P i) ↔
       {i | P (nat.enc i)}.Infinite := by
   rw [nat.all_iff]
@@ -60,13 +60,13 @@ private theorem unbounded_iff (P : ZFSet.{0} → Prop) :
   obtain ⟨i, hi, hk⟩ := h.exists_gt k
   exact ⟨_, nat.mem i, zfNat_mem_iff.mpr hk, hi⟩
 
-private theorem hitting_iff {H : Set (Set ℕ)} :
+public theorem hitting_iff {H : Set (Set ℕ)} :
     OmegaHittingIn U (R.subsetCode H) ↔ OmegaHitting H := by
   have tr (D : ZFSet.{0}) (B : Set ℕ) (n : ℕ) :
       (∀ m ∈ ZFSet.omega, ∃ i ∈ ZFSet.omega,
         m ∈ i ∧ ZFSet.pair (nat.enc n) i ∈ D ∧ i ∈ R.enc B) ↔
       (rows D n ∩ B).Infinite := by
-    rw [unbounded_iff]
+    rw [unbounded_omega_iff]
     have he : {i | ZFSet.pair (nat.enc n) (nat.enc i) ∈ D ∧ nat.enc i ∈ R.enc B} =
         rows D n ∩ B := by
       ext i
@@ -76,11 +76,11 @@ private theorem hitting_iff {H : Set (Set ℕ)} :
   rw [rows_surjective.forall]
   simp only [U, mem_univ, forall_true_left]
   refine forall_congr' fun D ↦ imp_congr (nat.all_iff.trans
-    (forall_congr' fun _ ↦ unbounded_iff _)) ?_
+    (forall_congr' fun _ ↦ unbounded_omega_iff _)) ?_
   exact R.ex_subset_iff.trans (exists_congr fun B ↦ and_congr_right fun _ ↦
     nat.all_iff.trans (forall_congr' (tr D B)))
 
-private theorem subfamily_iff {H G : Set (Set ℕ)} :
+public theorem subfamily_iff {H G : Set (Set ℕ)} :
     R.subsetCode G ⊆ R.subsetCode H ↔ G ⊆ H := by
   constructor
   · exact fun h _ hg ↦ R.enc_mem.mp (h (R.enc_mem.mpr hg))
@@ -120,7 +120,7 @@ private def Small : Body.{0} := fun M w κ _ _ _ _ ↦
 private theorem small_def : Expressible Small :=
   PureFormula.all ((ball 0 (infinite_def 7 0)).toPureFormula.imp
     ((hitting_def 6 0).imp (PureFormula.ex ((subset 0 1).toPureFormula.and
-      ((hasInjection_def 0 6).and (hitting_def 7 0))))))
+      ((PureFormula.hasInjectionIn 0 6).and (hitting_def 7 0))))))
 
 end HittingSyntax
 

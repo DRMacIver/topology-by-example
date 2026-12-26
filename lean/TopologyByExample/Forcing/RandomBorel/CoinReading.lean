@@ -10,7 +10,6 @@ public import Mathlib.Logic.Equiv.Fintype
 public import TopologyByExample.Forcing.FilterMiller.Calculus
 public import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
 import Mathlib.Probability.ProductMeasure
-import all TopologyByExample.Forcing.RandomSouslin.RandomMeasure
 
 /-!
 # Finite readings of functions of coin tosses

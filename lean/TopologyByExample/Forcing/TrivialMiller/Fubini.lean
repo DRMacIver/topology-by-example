@@ -61,11 +61,12 @@ private theorem summable_bound :
 /-! ### Light sets of strings -/
 
 /-- The approximation at `s` has a member which is an initial segment of `z`. -/
-private def HitS (E : ℕ → ℕ → Set Str) (V : ℕ → ℕ → ℕ) (m n : ℕ) (s z : Str) : Prop :=
+@[expose] def HitS (E : ℕ → ℕ → Set Str) (V : ℕ → ℕ → ℕ) (m n : ℕ) (s z : Str) : Prop :=
   ∃ a : ℕ, Val E V m n s a ∧ ∃ t : Str, t ∈ listSet a ∧ t <+: z
 
 /-- The strings of length `J` which are caught by the approximation at many nodes of the tree. -/
-private def Big (R : Set Str) (E : ℕ → ℕ → Set Str) (V : ℕ → ℕ → ℕ) (m n J : ℕ) (z : Str) : Prop :=
+@[expose] def Big (R : Set Str) (E : ℕ → ℕ → Set Str) (V : ℕ → ℕ → ℕ) (m n J : ℕ)
+    (z : Str) : Prop :=
   z.length = J ∧ count (· ∈ R) n < 2 ^ (m / 2) * count (fun s ↦ s ∈ R ∧ HitS E V m n s z) n
 
 /-- The number of strings of a given length with an initial segment in a light set. -/
@@ -197,7 +198,7 @@ variable (h𝒩 : ArithClosed 𝒩) (hρA : Ar 𝒩 fun p : ℕ × Str ↦ p.2 �
   (hVA : Ar 𝒩 fun p : (ℕ × ℕ) × ℕ ↦ V p.1.1 p.1.2 = p.2)
 
 include h𝒩 hEA hVA in
-private theorem ar_val : Ar 𝒩 fun p : ℕ × ℕ × Str × ℕ ↦ Val E V p.1 p.2.1 p.2.2.1 p.2.2.2 := by
+theorem ar_val : Ar 𝒩 fun p : ℕ × ℕ × Str × ℕ ↦ Val E V p.1 p.2.1 p.2.2.1 p.2.2.2 := by
   obtain ⟨P, hP, hP'⟩ : ∃ P : (ℕ × ℕ) × Str → Prop, Ar 𝒩 P ∧ ∀ m l s, s ∈ E m l ↔ P ((m, l), s) :=
     ⟨_, hEA, fun _ _ _ ↦ Iff.rfl⟩
   obtain ⟨Q, hQ, hQ'⟩ : ∃ Q : (ℕ × ℕ) × ℕ → Prop, Ar 𝒩 Q ∧ ∀ m l a, V m l = a ↔ Q ((m, l), a) :=
@@ -206,7 +207,7 @@ private theorem ar_val : Ar 𝒩 fun p : ℕ × ℕ × Str × ℕ ↦ Val E V p.
   arith h𝒩 [hP, hQ]
 
 include h𝒩 hρA hEA hVA in
-private theorem ar_stable :
+theorem ar_stable :
     Ar 𝒩 fun p : (ℕ × ℕ) × ℕ ↦ Stable (ρ p.1.1) E V p.1.2 p.2 := by
   obtain ⟨P, hP, hP'⟩ : ∃ P : ℕ × ℕ × Str × ℕ → Prop, Ar 𝒩 P ∧
     ∀ m n s a, Val E V m n s a ↔ P (m, n, s, a) := ⟨_, ar_val h𝒩 hEA hVA, fun _ _ _ _ ↦ Iff.rfl⟩
@@ -295,7 +296,7 @@ end Arith
 /-! ### The theorem -/
 
 /-- The error at a single place. -/
-private theorem error_le {R : Set Str} (hR : Closed R) (hE : ∀ m l, Closed (E m l))
+theorem error_le {R : Set Str} (hR : Closed R) (hE : ∀ m l, Closed (E m l))
     (hx : ∀ᵐ x ∂bits, ∃ l, x ∈ body (E m l)) (hs : Stable R E V m n)
     (hJ : ∀ l < n, ∀ t : Str, t ∈ listSet (V m l) → t.length ≤ J)
     (hy : ¬ Big R E V m n J (seg y J)) :

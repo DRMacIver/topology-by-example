@@ -13,7 +13,7 @@ import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.SouslinFree.Countable.Family
 import TopologyByExample.Forcing.TreePoset.Params
 import TopologyByExample.Forcing.HitSystems.Generic
-import all TopologyByExample.Forcing.GradedFull.Keep
+import TopologyByExample.Forcing.GradedFull.Keep
 
 /-!
 # Iterations with posets which destroy Souslin trees

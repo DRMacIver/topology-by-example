@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Stages
-import all TopologyByExample.Forcing.ProperModels.LimitStages
+import TopologyByExample.Forcing.ProperModels.LimitStages
 
 /-!
 # The two prescribed stages at each reflection point

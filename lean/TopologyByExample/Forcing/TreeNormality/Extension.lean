@@ -18,8 +18,7 @@ import TopologyByExample.Forcing.SouslinExtension.Cardinals
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.SouslinExtension.QSet
 import TopologyByExample.Forcing.Universe.Partition
-import all TopologyByExample.Forcing.SplittingCompacta.TreeModels
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # Extensions by a Souslin tree and their profiles

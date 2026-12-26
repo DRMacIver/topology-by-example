@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.IndependentSplitting.Ultrafilter
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import all TopologyByExample.Forcing.Layer010
+import TopologyByExample.Forcing.Layer010
 
 /-!
 # Infinite sets of natural numbers modulo finite sets

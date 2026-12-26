@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.PartitionForcing.Iterate
 public import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.PPoint.LimitDense
-import all TopologyByExample.Forcing.TreeIteration.SouslinPreserve
+import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
 
 /-!
 # Souslin trees and finitely decisive posets

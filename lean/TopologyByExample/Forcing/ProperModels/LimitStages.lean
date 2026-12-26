@@ -11,7 +11,7 @@ import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.ProperIteration.Alternate
+import TopologyByExample.Forcing.ProperIteration.Alternate
 
 /-!
 # Alternating three iterands
@@ -23,7 +23,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 

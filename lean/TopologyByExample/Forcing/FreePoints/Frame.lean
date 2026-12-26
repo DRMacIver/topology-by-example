@@ -13,9 +13,8 @@ import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 import TopologyByExample.Forcing.HitSystems.SmallTree
 import TopologyByExample.Forcing.FreePoints.Iterand
-import all TopologyByExample.Forcing.ProperModels.LimitStages
-import all TopologyByExample.Forcing.ProperIteration.Alternate
-import all TopologyByExample.Forcing.LadderRows.TwoIterands
+import TopologyByExample.Forcing.ProperModels.LimitStages
+import TopologyByExample.Forcing.ProperIteration.Alternate
 
 /-!
 # Profiles in which point families have uncountable free sets

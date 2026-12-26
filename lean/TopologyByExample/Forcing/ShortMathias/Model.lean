@@ -17,8 +17,8 @@ import TopologyByExample.Forcing.UltrafilterTower.PPointTower
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import all TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
+import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # The short iteration of Hechler and Mathias forcing

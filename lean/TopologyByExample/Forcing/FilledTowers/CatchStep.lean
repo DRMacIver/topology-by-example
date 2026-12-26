@@ -13,7 +13,7 @@ import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import all TopologyByExample.Forcing.TowerAutomorphisms.CatchStep
+import TopologyByExample.Forcing.TowerAutomorphisms.CatchStep
 import TopologyByExample.Forcing.FilledTowers.Covers
 import TopologyByExample.Forcing.FilledTowers.Dense
 import TopologyByExample.Forcing.FilledTowers.Good

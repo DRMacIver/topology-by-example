@@ -67,11 +67,11 @@ private theorem table_below {f : ZFSet.{u}} (hG : IsGeneric F.poset G) (hx : X �
   obtain ⟨p, hp, D, hd, hc, h⟩ := ProperPreservation.exists_boundedTable hG hx hC hf hfun
     fun n x hnx ↦ by
       obtain ⟨hn, hx⟩ := ZFSet.pair_mem_prod.mp (hfun.1 hnx)
-      exact ⟨_, hG.one_mem, Filling.pair_mem_pairSep.mpr
+      exact ⟨_, hG.one_mem, pair_mem_pairSep.mpr
         ⟨hn, ZFSet.pair_mem_prod.mpr ⟨Q.one_mem_P, hx⟩, x, hx, rfl, hfB hnx⟩⟩
   refine ⟨p, hp, D, hd, fun S n x hnx ↦ ?_, h⟩
   obtain ⟨v, -, hv, -⟩ := hc S n x hnx
-  obtain ⟨-, -, y, -, he, hy⟩ := Filling.pair_mem_pairSep.mp hv
+  obtain ⟨-, -, y, -, he, hy⟩ := pair_mem_pairSep.mp hv
   exact (ZFSet.pair_inj.mp he).2.symm ▸ hy
 
 /-- All generic extensions localize at the specified widths and bounds. -/

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Examples.OCAModel
 public import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.OCAModel
 
 /-!
 # Tree codes for `σ`-`K₁`-homogeneous sets of reals

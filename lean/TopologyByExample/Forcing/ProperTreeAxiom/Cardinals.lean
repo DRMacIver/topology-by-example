@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.Souslin
 import TopologyByExample.Forcing.Examples.CountablyClosedForcing
-import all TopologyByExample.Forcing.Examples.PFAModelCore
+import TopologyByExample.Forcing.Examples.PFAModelCore
 
 /-!
 # Cardinals in the model of the forcing axiom for posets keeping a property

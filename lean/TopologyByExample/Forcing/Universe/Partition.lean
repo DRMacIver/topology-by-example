@@ -45,22 +45,22 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 /-! ### Initial segments -/
 
 /-- The initial segment of `x` of length `n`. -/
-private noncomputable def str (x : ZFSet.{u}) (n : ℕ) : ZFSet.{u} := restrict x (zfNat n)
+@[expose] noncomputable def str (x : ZFSet.{u}) (n : ℕ) : ZFSet.{u} := restrict x (zfNat n)
 
 section Strings
 
 variable {x y s t : ZFSet.{u}}
 
-private theorem str_mem (hx : x ∈ cantorRealsIn M) (n : ℕ) : str x n ∈ rndBinSeqs :=
+theorem str_mem (hx : x ∈ cantorRealsIn M) (n : ℕ) : str x n ∈ rndBinSeqs :=
   restrict_mem_rndBinSeqs_of_cantor (mem_cantorRealsIn.mp hx).2 n
 
-private theorem str_subset {n : ℕ} : str x n ⊆ x := fun _ h ↦ (mem_restrict.mp h).1
+theorem str_subset {n : ℕ} : str x n ⊆ x := fun _ h ↦ (mem_restrict.mp h).1
 
-private theorem str_mono {m n : ℕ} (h : m ≤ n) : str x m ⊆ str x n := fun p hp ↦ by
+theorem str_mono {m n : ℕ} (h : m ≤ n) : str x m ⊆ str x n := fun p hp ↦ by
   obtain ⟨hp, a, ha, b, rfl⟩ := mem_restrict.mp hp
   exact mem_restrict.mpr ⟨hp, a, zfNat_subset_iff.mpr h ha, b, rfl⟩
 
-private theorem eq_str (hx : x ∈ cantorRealsIn M) (hs : s ∈ rndBinSeqs) (h : s ⊆ x) :
+theorem eq_str (hx : x ∈ cantorRealsIn M) (hs : s ∈ rndBinSeqs) (h : s ⊆ x) :
     ∃ n, s = str x n := by
   obtain ⟨m, hm, hf⟩ := mem_finSeqs.mp hs
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hm

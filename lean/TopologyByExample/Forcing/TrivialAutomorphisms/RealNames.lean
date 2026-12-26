@@ -10,8 +10,8 @@ public import TopologyByExample.Forcing.IndependentSplitting.Quotient
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer030
 import TopologyByExample.Forcing.Miller.ReflectBound
-import all TopologyByExample.Forcing.Examples.OCAModel
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Examples.OCAModel
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Numbering the reals of an iteration by names

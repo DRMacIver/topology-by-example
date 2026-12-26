@@ -10,8 +10,7 @@ public import TopologyByExample.Forcing.TowerQSet.Ultrafilter
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.PPoint.Recursion
-import all TopologyByExample.Forcing.PPoint.CH
-import all TopologyByExample.Forcing.TowerQSet.Ultrafilter
+import TopologyByExample.Forcing.PPoint.CH
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
@@ -35,6 +34,7 @@ namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel CccPrecaliber
 open TopologyByExample.Forcing (mem_aleph1In_trans)
+open TopologyByExample.Forcing (isOrdinal_omega)
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {E T K U e α : ZFSet.{u}}
 

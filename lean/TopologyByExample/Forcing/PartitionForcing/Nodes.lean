@@ -94,7 +94,7 @@ theorem point_subset (hx : IsPoint x) (h : ∀ t ∈ rndBinSeqs.{u}, t ⊆ x →
   obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hx.1 hp)
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp ha
   obtain ⟨t, ht, htx, hd⟩ := exists_node hx (n + 1)
-  obtain ⟨c, hc⟩ := mem_dom.mp (hd.symm ▸ (zfNat_mem_zfNat_iff _ _).mpr n.lt_succ_self)
+  obtain ⟨c, hc⟩ := mem_dom.mp (hd.symm ▸ zfNat_mem_iff.mpr n.lt_succ_self)
   exact h t ht htx ((isFunction_of_isFunc hx).2 _ _ _ (htx hc) hp ▸ hc)
 
 /-- Two points are equal if all initial segments of the first belong to the second. -/
@@ -121,7 +121,7 @@ theorem point_of_chain {t : ℕ → ZFSet.{u}} (ht : ∀ j, t j ∈ rndBinSeqs.{
     exact ZFSet.pair_mem_prod.mpr
       ⟨isOrdinal_omega.isTransitive _ (zfNat_mem_omega n) ha, hb⟩
   · obtain ⟨n, rfl⟩ := mem_omega_iff.mp ha
-    obtain ⟨b, hb⟩ := mem_dom.mp (hd (n + 1) ((zfNat_mem_zfNat_iff _ _).mpr n.lt_succ_self))
+    obtain ⟨b, hb⟩ := mem_dom.mp (hd (n + 1) (zfNat_mem_iff.mpr n.lt_succ_self))
     refine ⟨b, (hy _).mpr ⟨_, hb⟩, fun c hc ↦ ?_⟩
     obtain ⟨j, hj⟩ := (hy _).mp hc
     exact (finSeqs_isFunction (node_fin (ht (max j (n + 1))))).2 _ _ _
@@ -134,7 +134,7 @@ theorem split_of_incomparable (hT : ∀ v ∈ T, ∀ w ∈ rndBinSeqs.{u}, w ⊆
     ∃ u ∈ T, t ⊆ u ∧ SacksSplit T u := by
   obtain ⟨u, hu, huv, huw, h⟩ := exists_branch_of_incomparable (hs hv) (hs hw) h₁ h₂
   have hu0 := snoc_mem_rndBinSeqs hu empty_mem_zfNat_two
-  have hu1 := snoc_mem_rndBinSeqs hu one_mem_zfNat_two
+  have hu1 := snoc_mem_rndBinSeqs hu zfNat_one_mem_two
   have hsplit : SacksSplit T u := by
     rcases h with ⟨h, h'⟩ | ⟨h, h'⟩
     · exact ⟨hT _ hv _ hu0 h, hT _ hw _ hu1 h'⟩

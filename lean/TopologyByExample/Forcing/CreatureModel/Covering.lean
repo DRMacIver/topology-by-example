@@ -17,8 +17,8 @@ import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Order.Interval.Finset.Nat
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.ProperPreservation.Decided
-import all TopologyByExample.Forcing.Miller.Uniformity
-import all TopologyByExample.Forcing.ProperPreservation.Category
+import TopologyByExample.Forcing.Miller.Uniformity
+import TopologyByExample.Forcing.ProperPreservation.Category
 
 /-!
 # Families avoiding slaloms and coverings of Cantor space
@@ -163,7 +163,7 @@ theorem _root_.TopologyByExample.Forcing.CreatureQSet.Avoiding.meagreCoveringEqA
     let S := ZFSet.pairSep (Hit c y) ZFSet.omega ZFSet.omega
     have hS : S ∈ V := pairSep_mem (by unfold Hit; zfdef) hω hω
     have hSi {j a} : ZFSet.pair j a ∈ S ↔ j ∈ ZFSet.omega ∧ a ∈ ZFSet.omega ∧ Hit c y j a :=
-      Filling.pair_mem_pairSep
+      pair_mem_pairSep
     have hlt {j a a' : ZFSet.{u}} (hj : j ∈ ZFSet.omega) (ha' : a' ∈ ZFSet.omega)
         (h : Hit c y j a) (h' : Hit c y j a') : a' ∉ a := fun haa ↦ by
       obtain ⟨k, hk, -⟩ := hc.1.2 _ (ZFSet.pair_mem_prod.mpr ⟨hj, ha'⟩)

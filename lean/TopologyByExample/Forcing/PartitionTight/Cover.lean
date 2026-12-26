@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.PartitionTight.Strings
 import TopologyByExample.Forcing.PartitionTight.Switch
 import TopologyByExample.Forcing.TreePoset.Promise
 import TopologyByExample.Forcing.Internal.Selector
-import all TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.Examples.CichonCohen
 
 /-!
 # From lines to a partition
@@ -27,7 +27,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -43,7 +43,7 @@ def nodesOf (x : ℕ → Bool) : Set Node :=
     ∀ (i : ℕ) (b : Bool), t[i]? = some b → (b = true ↔ i ∈ {i | x i = true})}
 
 /-- Initial segments in terms of the set of ones. -/
-private theorem eq_seg_of_bits {t : Str}
+theorem eq_seg_of_bits {t : Str}
     (h : ∀ (i : ℕ) (b : Bool), t[i]? = some b → (b = true ↔ i ∈ {i | x i = true})) :
     t = seg x t.length := by
   refine List.ext_getElem? fun i ↦ ?_
@@ -72,7 +72,7 @@ theorem ar_nodesOf (hx : {i | x i = true} ∈ reals W) : Ar (reals W) (· ∈ no
   exact iff_def.symm
 
 /-- The strings of a label are bounded by the label. -/
-private theorem le_of_mem_strs {s l : ℕ} (h : s ∈ strs l) : s ≤ l := by
+theorem le_of_mem_strs {s l : ℕ} (h : s ∈ strs l) : s ≤ l := by
   have hle (L : List ℕ) : ∀ s ∈ L, s ≤ encode L := by
     induction L with
     | nil => simp

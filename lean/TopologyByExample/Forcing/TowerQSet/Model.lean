@@ -5,14 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.TowerQSet.Book
+public import TopologyByExample.Forcing.TowerQSet.Step
 public import TopologyByExample.Forcing.HechlerQSet.Separate
 public import TopologyByExample.Forcing.SouslinExtension.Profile
 public import TopologyByExample.Forcing.TightnessKept.Stems
 import TopologyByExample.Forcing.HechlerQSet.Slim
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.TowerQSet.Splitting
-import TopologyByExample.Forcing.TowerQSet.Step
-import all TopologyByExample.Forcing.HechlerSouslin.Model
+import TopologyByExample.Forcing.HechlerSouslin.Model
 
 /-!
 # A `Q`-set with a small tower number and a large splitting number
@@ -39,7 +40,7 @@ namespace TopologyByExample.Forcing.Tower
 open TransitiveModel Hechler
 
 /-- Each iterand other than those with countable traces is robust when the sequence is narrow. -/
-private theorem robust_stage (M : CTM.{u}) (hCH : CHIn M.carrier) {book A B α : ZFSet.{u}}
+theorem robust_stage (M : CTM.{u}) (hCH : CHIn M.carrier) {book A B α : ZFSet.{u}}
     (hb : book ∈ M.carrier)
     (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
     (hA : A ∈ M.carrier) (hAi : Increasing A (aleph1In M.carrier)) (hB : B ∈ M.carrier)

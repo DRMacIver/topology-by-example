@@ -8,8 +8,7 @@ module
 public import TopologyByExample.Forcing.CompactnessFails.DifferentStage
 public import TopologyByExample.Forcing.CompactnessFails.Levels
 import TopologyByExample.Forcing.Internal.Selector
-import all TopologyByExample.Forcing.PartitionTight.Strings
-import all TopologyByExample.Forcing.CompactnessFails.Levels
+import TopologyByExample.Forcing.PartitionTight.Strings
 
 /-!
 # Covering the Cantor space by nowhere dense trees

@@ -8,10 +8,10 @@ module
 public import TopologyByExample.Forcing.AlphaModels.AvoidFair
 public import TopologyByExample.Forcing.AlphaModels.TraceFair
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.HechlerIteration.Preserve
-import all TopologyByExample.Forcing.AlphaModels.Catching
-import all TopologyByExample.Forcing.AlphaModels.FairNames
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.HechlerIteration.Preserve
+import TopologyByExample.Forcing.AlphaModels.Catching
+import TopologyByExample.Forcing.AlphaModels.FairNames
 
 /-!
 # Fair sequences in finite support iterations with several kinds of iterands
@@ -45,7 +45,7 @@ theorem fair_step_of_keepsFair {X β : ZFSet.{u}} (hX : X ∈ M.carrier) (hβ : 
       (genericSet (FSBook.before M hb hbf hβ) (FSCond.res M.carrier G β)))) :
     Fair (M.extend _ hG).carrier X (aleph1In M.carrier) := by
   intro b T hT ho
-  obtain ⟨Γ, hΓ, hΓx, -⟩ := exists_code M hb hbf hα hG hT
+  obtain ⟨Γ, hΓ, hΓx, -⟩ := exists_code_of_subset_omega M hb hbf hα hG hT
   let P := fsIterPoset M.carrier book hb hbf (insert β β) hα
   let K := FSCond.res M.carrier G β
   let N := (M.extend _ hK).carrier

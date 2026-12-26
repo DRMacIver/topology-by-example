@@ -9,9 +9,8 @@ public import TopologyByExample.Forcing.TowerAutomorphisms.Limit
 public import TopologyByExample.Forcing.FilledTowers.Pairs
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import all TopologyByExample.Forcing.TowerAutomorphisms.Pairs
-import all TopologyByExample.Forcing.TowerAutomorphisms.Thin
-import all TopologyByExample.Forcing.FilledTowers.Pairs
+import TopologyByExample.Forcing.TowerAutomorphisms.Pairs
+import TopologyByExample.Forcing.TowerAutomorphisms.Thin
 
 /-!
 # Uniform sets of conditions of an iteration with tower forcings
@@ -81,7 +80,8 @@ private theorem exists_list_piece (ok : D.Ok N.carrier) (hη : η ∈ aleph2In N
     obtain ⟨g, hg, h'⟩ := (hiff hqA).mp hqR
     exact h g hg h'
   · obtain ⟨hηq, k, L, hL⟩ := hAn q hq
-    obtain ⟨J, g, hg, hgf, h⟩ := exists_list hXU (S := {x | x ∈ low (D.pr η (apply q η)) β})
+    obtain ⟨J, g, hg, hgf, h⟩ := exists_list_of_finite hXU
+      (S := {x | x ∈ low (D.pr η (apply q η)) β})
       ((ok.finite L hL.mem).subset fun x hx ↦ low_subset (hL.prom η hηq hηT ▸ low_subset hx))
       fun x hx ↦ (ZFSet.mem_sep.mp (low_subset hx)).1
     exact ⟨_, zfNat_mem_omega J, (hiff hq).mpr ⟨g, hg, hgf, fun x _ ↦ h x⟩⟩

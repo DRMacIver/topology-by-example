@@ -147,7 +147,7 @@ theorem fkPoset_addsUnsplit (N : CTM.{u}) : AddsUnsplit N (fkPoset N.carrier) :=
   refine ⟨st (realSet H), realSet_mem hH, ⟨st_subset _, fun m hm ↦ ?_⟩, fun A hA ↦ ?_⟩
   · obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
     obtain ⟨a, ha, hma⟩ := realSet_infinite hH m
-    exact ⟨en a, en_mem_st.mpr ha, (zfNat_mem_zfNat_iff _ _).mpr hma⟩
+    exact ⟨en a, en_mem_st.mpr ha, zfNat_mem_iff.mpr hma⟩
   · have hAr : FilterMiller.Real N.carrier (rd ℕ A) := by
       refine STerm.real (N := N.carrier) (T := rd ℕ A) ?_
       have h1 : DefTerm N.carrier (fun ρ ↦ en (de ℕ (ρ 0))) := .en (.ofDef (.var 0))
@@ -160,6 +160,6 @@ theorem fkPoset_addsUnsplit (N : CTM.{u}) : AddsUnsplit N (fkPoset N.carrier) :=
     · obtain ⟨a, ha, rfl⟩ := mem_st.mp hx
       obtain ⟨s, hs, has⟩ := realSet_sub hH hp ha
       exact h s hs a has fun hao ↦
-        absurd (hm a hao) (not_lt.mpr ((zfNat_mem_zfNat_iff _ _).mp hmx).le)
+        absurd (hm a hao) (not_lt.mpr (zfNat_mem_iff.mp hmx).le)
 
 end TopologyByExample.Forcing.FiniteNorm

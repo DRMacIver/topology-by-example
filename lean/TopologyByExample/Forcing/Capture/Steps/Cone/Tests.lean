@@ -89,7 +89,7 @@ theorem request_scheme (h : Base V X S) (hs : Sections V X) (hf : FreshSections 
     (Read.pred (h.algebra hs) (h.tuple_borel hs hm ha) (.var 0))
     (binary_row (h.algebra hs) (h.joint_test hs hm C.arity hr))
   have he {x z} (hx : x ∈ A) (hz : z ∈ C.base) : row e x z ↔ R x z := by
-    rw [row, Filling.pair_mem_pairSep,
+    rw [row, pair_mem_pairSep,
       and_iff_right (borel_sub C.ground (trans omega_mem hm) ha hx),
       and_iff_right (C.base_subset hz)]
   refine ⟨_, ha, hpos, Γ, ⟨ht, ?_⟩, fun _ hx _ hz h ↦ (he hx hz).mp (h hx)⟩

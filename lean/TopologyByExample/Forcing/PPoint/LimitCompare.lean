@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PPoint.LimitFollow
 public import TopologyByExample.Forcing.PPoint.LimitFusion
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.Iteration.Splice
 
 /-!

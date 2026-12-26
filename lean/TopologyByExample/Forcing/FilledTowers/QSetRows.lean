@@ -7,12 +7,15 @@ module
 
 public import TopologyByExample.Forcing.JointProfiles.Values
 public import TopologyByExample.Forcing.TowerAutomorphisms.Principle
-import all TopologyByExample.Forcing.RandomTreeIteration.QSet
+import TopologyByExample.Forcing.RandomTreeIteration.QSet
 import TopologyByExample.Forcing.FilledTowers.Automorphism
 import TopologyByExample.Forcing.FilledTowers.Catching
 import TopologyByExample.Forcing.FilledTowers.Category
 import TopologyByExample.Forcing.FilledTowers.Keep
 import TopologyByExample.Forcing.FilledTowers.Nice
+import TopologyByExample.Forcing.SouslinExtension.Models
+import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.Universe.Partition
 
 /-!
 # An uncountable `Q`-set and a nontrivial automorphism

@@ -57,7 +57,7 @@ theorem TestSystem.Good.avoid_all {N : ZFSet.{u}} (h : T.Good N) {c : ℕ} {g : 
     · exact hl e he i (le_trans (le_max_left _ _) hi)
     · exact hm i (le_trans (le_max_right _ _) hi)
 
-private theorem pair_nat {i m : ℕ} :
+theorem pair_nat {i m : ℕ} :
     ZFSet.pair (zfNat.{u} i) (zfNat m) ∈ ZFSet.prod ZFSet.omega ZFSet.omega :=
   ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega i, zfNat_mem_omega m⟩
 
@@ -79,7 +79,7 @@ theorem hasMasters_of_totallyProper (h : TotallyProper M.carrier Q) : HasMasters
 
 /-- A function in the extended submodel belongs to the submodel if its domain is countable and the
 set of all such functions belongs to the submodel. -/
-private theorem func_mem {θ q A X f : ZFSet.{u}} (h : TotallyProper M.carrier Q)
+theorem func_mem {θ q A X f : ZFSet.{u}} (h : TotallyProper M.carrier Q)
     (hm : Model M.carrier θ N) (hp : powersetIn M.carrier Q.P ∈ heredCardLtIn M.carrier θ)
     (hP : Q.P ∈ N) (hL : Q.le ∈ N) (ho : Q.one ∈ N) (hX : X ∈ M.carrier)
     (hA : powersetIn M.carrier (ZFSet.prod X A) ∈ N) (hAM : A ∈ M.carrier)
@@ -128,16 +128,16 @@ theorem good_of_totallyProper {θ q : ZFSet.{u}} (h : TotallyProper M.carrier Q)
       ⟨_, hm.check_mem ho hxN, isName_check Q.one_mem_P _, val_check hG.one_mem x⟩
 
 /-- The pairs of natural numbers. -/
-private abbrev ww : ZFSet.{u} := ZFSet.prod ZFSet.omega ZFSet.omega
+abbrev ww : ZFSet.{u} := ZFSet.prod ZFSet.omega ZFSet.omega
 
 /-- The sequence `F` has its `i`-th term below that of `r`, and all its terms decide all values. -/
-private def Completes (P le A D r F : ZFSet.{u}) : Prop :=
+@[expose] def Completes (P le A D r F : ZFSet.{u}) : Prop :=
   ZFSet.IsFunc ZFSet.omega P F ∧ ∀ i ∈ ZFSet.omega, ∀ s ∈ P, ZFSet.pair i s ∈ F →
     (∀ t ∈ P, ZFSet.pair i t ∈ r → ZFSet.pair s t ∈ le) ∧
     ∀ x ∈ ww, ∃ a ∈ A, ZFSet.pair s (ZFSet.pair x a) ∈ D
 
 /-- Below each condition there is one which decides all values of a table. -/
-private theorem exists_complete (h : TotallyProper M.carrier Q) (hT : T.A ∈ M.carrier)
+theorem exists_complete (h : TotallyProper M.carrier Q) (hT : T.A ∈ M.carrier)
     (hDM : D ∈ M.carrier) (hD : NameTable T Q D) {p : ZFSet.{u}} (hp : p ∈ Q.P) :
     ∃ s, Q.Le s p ∧ ∀ x ∈ ww, ∃ a ∈ T.A, ZFSet.pair s (ZFSet.pair x a) ∈ D := by
   obtain ⟨θ, N, hm, hN⟩ := exists_model (V := M.carrier)
@@ -155,7 +155,7 @@ private theorem exists_complete (h : TotallyProper M.carrier Q) (hT : T.A ∈ M.
   obtain ⟨d, hd, -, hsd⟩ := hd
     (ZFSet.sep (fun t ↦ ∃ a ∈ T.A, ZFSet.pair t (ZFSet.pair x a) ∈ D) Q.P)
     (hm.sep hP (R := fun ρ ↦ ∃ a ∈ ρ 1, ZFSet.pair (ρ 0) (ZFSet.pair (ρ 2) a) ∈ ρ 3)
-      (.bex 1 (IndexedRows.pureDelta0_triple 1 3 0 4))
+      (.bex 1 (pair_pair_mem 1 3 0 4))
       [T.A, x, D] (by simp [hA, hxN, hDN]) fun _ _ ↦ Iff.rfl) ZFSet.sep_subset fun q hq ↦ by
       obtain ⟨e, he, m, hm', rfl⟩ := ZFSet.mem_prod.mp hx
       obtain ⟨e, rfl⟩ := mem_omega_iff.mp he

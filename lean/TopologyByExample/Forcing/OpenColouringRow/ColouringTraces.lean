@@ -8,8 +8,7 @@ module
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerSouslin.Colour
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Countable traces for colouring posets
@@ -95,7 +94,7 @@ theorem hasCountableTraces_of_types {hX : X ∈ K} {hD : D ∈ K}
         fun k _ ↦ he ▸ Iff.rfl⟩
     | succ n ih =>
       intro p hp hpX f hf hfb
-      obtain ⟨a, ha, h1, h2, h3⟩ := b3_isBijection_sdiff_singleton hp hf hfb
+      obtain ⟨a, ha, h1, h2, h3⟩ := isBijection_sdiff_singleton hp hf hfb
       obtain ⟨t, ht, hRt⟩ := ih _ h1 (fun z hz ↦ hpX (ZFSet.mem_sdiff.mp hz).1) _ h2 h3
       obtain ⟨x, hx, m, hmω, rfl⟩ := ZFSet.mem_prod.mp (hpX ha)
       obtain ⟨y, hy, hxy⟩ := hYt x hx

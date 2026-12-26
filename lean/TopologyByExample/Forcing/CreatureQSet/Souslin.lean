@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.PartitionForcing.Slalom
 import TopologyByExample.Forcing.ProperIteration.Iterands
-import all TopologyByExample.Forcing.CreatureQSet.Decide
+import TopologyByExample.Forcing.CreatureQSet.Decide
 
 /-!
 # Souslin trees and the poset of trees

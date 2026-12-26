@@ -13,11 +13,10 @@ import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.Sacks.Tree
 import TopologyByExample.Forcing.SouslinFree.Ground
-import all TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerIteration.Reals
-import all TopologyByExample.Forcing.RandomTreeIteration.Runs
-import all TopologyByExample.Forcing.SouslinFree.Preserve
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerIteration.Reals
+import TopologyByExample.Forcing.RandomTreeIteration.Runs
+import TopologyByExample.Forcing.SouslinFree.Preserve
 
 /-!
 # The reals added by sequences that avoid narrow sets
@@ -48,7 +47,7 @@ open TransitiveModel Hechler CanjarIteration
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {L s t Y : ZFSet.{u}}
 
 /-- No narrow set of the model contains `E`. -/
-private def Rich (N : Set ZFSet.{u}) (L : ZFSet.{u}) (E : ZFSet.{u} → Prop) : Prop :=
+@[expose] def Rich (N : Set ZFSet.{u}) (L : ZFSet.{u}) (E : ZFSet.{u} → Prop) : Prop :=
   ∀ Y ∈ N, IsNarrow ZFSet.omega FS L Y → ∃ k ∈ ZFSet.omega.{u}, k ∉ Y ∧ E k
 
 omit [TransitiveModel N] in
@@ -116,7 +115,7 @@ private theorem exists_extension {E r : ZFSet.{u}} (hE : Rich N L (· ∈ E))
       exact ⟨_, snoc_mem_finSeqs hs' hk, hp.snoc hs' htF hk hb hkb, (NLe.step hkY).trans hle⟩
 
 /-- The sequences of the conditions in a generic filter. -/
-private structure IsStems (N : Set ZFSet.{u}) (L S : ZFSet.{u}) : Prop where
+structure IsStems (N : Set ZFSet.{u}) (L S : ZFSet.{u}) : Prop where
   sub : S ⊆ FS.{u}
   directed : ∀ s ∈ S, ∀ t ∈ S, ∃ r ∈ S, s ⊆ r ∧ t ⊆ r
   meets : ∀ D ∈ N, (∀ s ∈ FS.{u}, ∀ Y ∈ N, IsNarrow ZFSet.omega FS L Y → ∃ t ∈ D, t ∈ FS.{u} ∧
@@ -124,7 +123,7 @@ private structure IsStems (N : Set ZFSet.{u}) (L S : ZFSet.{u}) : Prop where
   bound : ∀ Y ∈ N, IsNarrow ZFSet.omega FS L Y → ∃ r ∈ S, ∀ s ∈ S, ∀ j ∈ Y, ∀ i ∈ ZFSet.omega.{u},
     ZFSet.pair i j ∈ s → ZFSet.pair i j ∈ r
 
-private theorem exists_stems {R O e H : ZFSet.{u}} (h : IsCopy N ZFSet.omega FS L R O e)
+theorem exists_stems {R O e H : ZFSet.{u}} (h : IsCopy N ZFSet.omega FS L R O e)
     (hL : L ∈ N) (hO : O ∈ N) (he : e ∈ N) {K : Set ZFSet.{u}} [TransitiveModel K] (hNK : N ⊆ K)
     (hH : H ∈ K) (hHO : H ⊆ O)
     (hdir : ∀ ξ ∈ H, ∀ η ∈ H, ∃ ζ ∈ H, ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ η ∈ R)
@@ -207,7 +206,7 @@ private theorem IsStems.isFunc {S : ZFSet.{u}} (h : IsStems N L S) (hT : Rich N 
 
 /-- Membership in `E` of the terms of the generic sequence gives a real which avoids the nowhere
 dense trees of the ground model. -/
-private theorem IsStems.exists_cohen {S E : ZFSet.{u}} (h : IsStems N L S) (hEN : E ∈ N)
+theorem IsStems.exists_cohen {S E : ZFSet.{u}} (h : IsStems N L S) (hEN : E ∈ N)
     (hE : Rich N L (· ∈ E)) (hE' : Rich N L (· ∉ E)) {K : Set ZFSet.{u}} [TransitiveModel K]
     (hNK : N ⊆ K) (hS : S ∈ K) :
     ∃ c ∈ cantorRealsIn K, ∀ T ∈ N, IsNowhereDenseTree T → ¬ InTreeBody c T := by
@@ -225,7 +224,7 @@ private theorem IsStems.exists_cohen {S E : ZFSet.{u}} (h : IsStems N L S) (hEN 
     definable_terms) omega_mem h2K
   have hcm {i b : ZFSet.{u}} : ZFSet.pair i b ∈ c ↔ i ∈ ZFSet.omega.{u} ∧ b ∈ zfNat.{u} 2 ∧
       ∃ k ∈ ZFSet.omega.{u}, ZFSet.pair i k ∈ ZFSet.sUnion S ∧ (b = ∅ ↔ k ∈ E) :=
-    Filling.pair_mem_pairSep
+    pair_mem_pairSep
   have hcf : ZFSet.IsFunc ZFSet.omega (zfNat 2) c := by
     refine ⟨fun z hz ↦ ?_, fun i hi ↦ ?_⟩
     · obtain ⟨i, hi, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
@@ -235,7 +234,7 @@ private theorem IsStems.exists_cohen {S E : ZFSet.{u}} (h : IsStems N L S) (hEN 
     obtain ⟨b, hb, hbk⟩ : ∃ b ∈ zfNat.{u} 2, (b = ∅ ↔ k ∈ E) := by
       by_cases hkE : k ∈ E
       · exact ⟨∅, empty_mem_zfNat_two, iff_of_true rfl hkE⟩
-      · exact ⟨zfNat 1, one_mem_zfNat_two, iff_of_false empty_ne_zfNat_one.symm hkE⟩
+      · exact ⟨zfNat 1, zfNat_one_mem_two, iff_of_false empty_ne_zfNat_one.symm hkE⟩
     refine ⟨b, hcm.mpr ⟨hi, hb, k, hkw, hk, hbk⟩, fun d hd ↦ ?_⟩
     obtain ⟨-, hd, l, -, hl, hdl⟩ := hcm.mp hd
     obtain rfl := hu l hl
@@ -291,14 +290,14 @@ private theorem isNarrow_segments {x : ZFSet.{u}} (hx : ZFSet.IsFunc ZFSet.omega
       ZFSet.pair t i ∈ J ∧ t ⊆ x) ZFSet.omega) (hin : ZFSet.pair i n ∈ levels J) :
       ZFSet.pair (restrict x n) i ∈ J := by
     obtain ⟨hiω, t, ht, hti, htx⟩ := ZFSet.mem_sep.mp hi
-    obtain ⟨-, -, t', ht', hti', h1, h2⟩ := Filling.pair_mem_pairSep.mp hin
+    obtain ⟨-, -, t', ht', hti', h1, h2⟩ := pair_mem_pairSep.mp hin
     obtain rfl := hJ.2 t ht t' ht' i hiω hti hti'
     have hd : dom t = n := ZFSet.ext fun m ↦ ⟨h2 m, h1 m⟩
     rwa [← hd, ← eq_restrict_of_subset_cantor hx ht htx]
   exact fun i j hi hj ↦ (isFunction_of_isFunc hJ.1).2 _ _ _ (aux hi.1 hi.2) (aux hj.1 hj.2)
 
 /-- Countably many nowhere dense trees cover the reals of the ground model. -/
-private theorem IsStems.exists_trees {S : ZFSet.{u}} (hJN : J ∈ N) (h : IsStems N (levels J) S)
+theorem IsStems.exists_trees {S : ZFSet.{u}} (hJN : J ∈ N) (h : IsStems N (levels J) S)
     {K : Set ZFSet.{u}} [TransitiveModel K] (hNK : N ⊆ K) (hS : S ∈ K) :
     ∃ ℱ ∈ K, IsCountableIn K ℱ ∧ (∀ T ∈ ℱ, IsNowhereDenseTree T) ∧
       ∀ x ∈ cantorRealsIn N, ∃ T ∈ ℱ, InTreeBody x T := by
@@ -322,7 +321,7 @@ private theorem IsStems.exists_trees {S : ZFSet.{u}} (hJN : J ∈ N) (h : IsStem
       (hQ.reindex (fun | 0 => 1 | _ => 0))).of_iff fun _ _ ↦ Iff.rfl)
   have hsub {T : ZFSet.{u}} (hT : T ∈ ℱ) : T ⊆ rndBinSeqs :=
     ((mem_powersetIn hBK).mp (ZFSet.mem_sep.mp hT).1).2
-  refine ⟨ℱ, hℱ, injects_of_rel hℱ hwK hQ (fun T hT ↦ (ZFSet.mem_sep.mp hT).2)
+  refine ⟨ℱ, hℱ, hasInjectionIn_of_rel hℱ hwK hQ (fun T hT ↦ (ZFSet.mem_sep.mp hT).2)
     fun T hT T' hT' k h1 h2 ↦ ZFSet.ext fun v ↦ ⟨fun hv ↦ ?_, fun hv ↦ ?_⟩, fun T hT ↦
       ⟨hsub hT, fun s hs ↦ ?_⟩, fun x hx ↦ ?_⟩
   · exact (h2 v (hsub hT hv)).mpr ((h1 v (hsub hT hv)).mp hv)
@@ -363,7 +362,7 @@ private theorem IsStems.exists_trees {S : ZFSet.{u}} (hJN : J ∈ N) (h : IsStem
     exact ZFSet.mem_irrefl _ (hki (mem_dom.mpr ⟨c, this⟩))
 
 /-- The codes of the sequences which start with a given digit. -/
-private theorem exists_digit (hJN : J ∈ N) : ∃ E ∈ N, Rich N (levels J) (· ∈ E) ∧
+theorem exists_digit (hJN : J ∈ N) : ∃ E ∈ N, Rich N (levels J) (· ∈ E) ∧
     Rich N (levels J) (· ∉ E) := by
   have hBN : rndBinSeqs.{u} ∈ N := rndBinSeqs_mem
   have hd (b : ZFSet.{u}) : ZFSet.pair ∅ b ∈ snoc ∅ b := mem_snoc.mpr (.inl (by
@@ -377,7 +376,7 @@ private theorem exists_digit (hJN : J ∈ N) : ∃ E ∈ N, Rich N (levels J) (�
       empty_mem_zfNat_two)).mono fun k hk ⟨t, ht, hst, htk⟩ ↦ ?_
     exact ZFSet.mem_sep.mpr ⟨hk, t, ht, htk, hst (hd ∅)⟩
   · refine (rich_extensions hJ (snoc_mem_rndBinSeqs empty_mem_rndBinSeqs
-      one_mem_zfNat_two)).mono fun k hk ⟨t, ht, hst, htk⟩ hkE ↦ ?_
+      zfNat_one_mem_two)).mono fun k hk ⟨t, ht, hst, htk⟩ hkE ↦ ?_
     obtain ⟨-, t', ht', htk', h0⟩ := ZFSet.mem_sep.mp hkE
     obtain rfl := hJ.2 t ht t' ht' k hk htk htk'
     exact empty_ne_zfNat_one ((finSeqs_isFunction (rndBinSeqs_subset_finSeqs ht)).2 _ _ _ h0
@@ -449,7 +448,7 @@ theorem not_meagreUniformity_and_not_meagreCovering (hJM : J ∈ M.carrier)
     have hK' := Book.res_generic B.index_top (B.index_lt hγ) (hord hγ) hG
     have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
     have hKG := Book.extend_mono B.index_top (B.index_lt hβ) (hord hβ) hG hK
-    obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ := b3_fsIter_stage_generic_filter M B.mem B.func hβ
+    obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ := fsIter_stage_generic_filter M B.mem B.func hβ
       (good_of_isCopy hL hβ hcopy).1 hG
     obtain ⟨e, he, hc⟩ := hcopy _ hK
     obtain ⟨S, hS, h⟩ := exists_stems hc (hMK hL) (hMK aleph1In_mem) he hKG hH hHO hdir hgen

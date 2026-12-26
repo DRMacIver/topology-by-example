@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.OstaszewskiFull.Split
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import TopologyByExample.Theorems.SubOstaszewski.Stage
-import all TopologyByExample.Forcing.SubOstaszewski.Internal
+import TopologyByExample.Forcing.SubOstaszewski.Internal
 
 /-!
 # Rows of a system which treat families of finite sets
@@ -71,7 +71,7 @@ which are subsets of `d`. -/
     ∀ s ∈ C, Below s d w → ∃ F ∈ ran L, InList L b d F ∧
       ∀ x ∈ F, (∀ n ∈ w, ZFSet.pair n x ∉ y) ∧ ¬ Covered r s d w x
 
-private theorem delta0_inList (L b d F : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+theorem delta0_inList (L b d F : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     InList (ρ L) (ρ b) (ρ d) (ρ F)) :=
   (PureDelta0.pair_mem b F L).and (PureDelta0.subset F d)
 

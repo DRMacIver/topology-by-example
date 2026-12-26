@@ -48,17 +48,17 @@ open TransitiveModel CccPrecaliber
 variable {D : Code.{u}} {N : CTM.{u}} {B : Book N} {η T W Z F I r E : ZFSet.{u}}
 
 /-- The condition `q` forces that the set of pairs named by the table `T` catches `E`. -/
-private def CoversAt (W Z F r E P l T q : ZFSet.{u}) : Prop :=
+@[expose] def CoversAt (W Z F r E P l T q : ZFSet.{u}) : Prop :=
   ∃ ξ₀ ∈ W, ∃ y ∈ Z, ZFSet.pair q (ZFSet.pair ξ₀ y) ∈ T ∧ ∃ e ∈ E, ∀ O ∈ F, (∀ n ∈ O, n ∉ y) →
     ∀ i ∈ e, ∀ s ∈ P, ZFSet.pair s q ∈ l → ∃ s' ∈ P, ZFSet.pair s' s ∈ l ∧
       ∃ ξ ∈ W, ∃ y' ∈ Z, ZFSet.pair s' (ZFSet.pair ξ y') ∈ T ∧ ZFSet.pair ξ i ∈ r ∧ ∀ n ∈ O, n ∉ y'
 
 /-- The condition `q` forces the indices in the set named by the table `T` to be bounded. -/
-private def BoundsAt (W Z P l T q : ZFSet.{u}) : Prop :=
+@[expose] def BoundsAt (W Z P l T q : ZFSet.{u}) : Prop :=
   ∃ γ ∈ W, ∀ s ∈ P, ZFSet.pair s q ∈ l → ∀ ξ ∈ W, ∀ y ∈ Z, ZFSet.pair s (ZFSet.pair ξ y) ∈ T → γ ∉ ξ
 
 /-- There is a larger countable ordinal. -/
-private theorem exists_larger_aleph1 {M : Set ZFSet.{u}} [TransitiveModel M] {γ : ZFSet.{u}}
+theorem exists_larger_aleph1 {M : Set ZFSet.{u}} [TransitiveModel M] {γ : ZFSet.{u}}
     (hγ : γ ∈ aleph1In M) : ∃ δ ∈ aleph1In M, γ ∈ δ := by
   have hM : ({γ} : ZFSet.{u}) ∈ M := singleton_mem (trans aleph1In_mem hγ)
   obtain ⟨δ, hδ, h⟩ := exists_bound_of_isCountableIn_aleph1 hM

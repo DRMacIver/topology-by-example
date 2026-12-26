@@ -133,7 +133,7 @@ private theorem eventually_all {ℱ : Filter ZFSet.{u}} (n : ℕ) {P : ZFSet.{u}
   exact hx k (Finset.mem_range.mpr (zfNat_mem_iff.mp hk))
 
 /-- A sequence of functions from ω to a natural number converges along a P-point. -/
-private theorem exists_limit (hV : IsPPointIn N V) (n : ℕ) {H : ZFSet.{u}} (hH : H ∈ N)
+theorem exists_limit (hV : IsPPointIn N V) (n : ℕ) {H : ZFSet.{u}} (hH : H ∈ N)
     (hHf : ZFSet.IsFunc ZFSet.omega (funsIn N ZFSet.omega (zfNat n)) H) :
     ∃ h ∈ N, ZFSet.IsFunc ZFSet.omega (zfNat n) h ∧ ∀ b : ℕ, ∃ l : ℕ,
       b ≤ l ∧ ∀ k ∈ zfNat b, ∀ j : ZFSet.{u}, ZFSet.pair k j ∈ h →

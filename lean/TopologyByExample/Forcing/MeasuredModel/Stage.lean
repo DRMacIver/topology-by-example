@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Narrow
 public import TopologyByExample.Forcing.RandomGuess.Stage
-import all TopologyByExample.Forcing.CreatureQSet.Numbers
+import TopologyByExample.Forcing.CreatureQSet.Numbers
 import TopologyByExample.Forcing.RandomGuess.RealChoice
 public import TopologyByExample.Forcing.MeasuredQSet.Tests
 

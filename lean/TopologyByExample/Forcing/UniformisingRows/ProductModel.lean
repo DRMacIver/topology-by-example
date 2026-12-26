@@ -16,10 +16,12 @@ import TopologyByExample.Forcing.RandomTreeIteration.QSet
 import TopologyByExample.Forcing.SouslinExtension.Sequences
 import TopologyByExample.Forcing.UniformisingRows.CodedCatch
 import TopologyByExample.Forcing.UniformisingRows.NamedBook
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.QSetIteration.Model
-import all TopologyByExample.Forcing.RandomTreeIteration.Model
-import all TopologyByExample.Forcing.RandomTreeIteration.QSet
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.QSetIteration.Model
+import TopologyByExample.Forcing.RandomTreeIteration.Model
+import TopologyByExample.Forcing.Boolean.ChainCondition
+import TopologyByExample.Forcing.RandomTreeIteration.Reals
+import TopologyByExample.Forcing.SouslinFree.Ground
 
 /-!
 # An iteration of coded posets and posets of sequences that avoid narrow sets
@@ -76,7 +78,7 @@ private theorem productNice_full {V N : Set ZFSet.{u}} [TransitiveModel V] [Tran
   have hR : Definable2 N (fun x a ↦ ∃ ξ ∈ aleph1In V, x = ZFSet.pair ξ a) :=
     ((PureDelta0.bex 2 (PureDelta0.isPair 0 2 1)).toDefinable2 (M := N) [aleph1In V]
       (by simp [hVN hW])).of_iff fun _ _ ↦ Iff.rfl
-  refine hasCCC_of_reflects hT hR (fun x hx ↦ ?_) ?_
+  refine HasCCC.of_relation hT hR (fun x hx ↦ ?_) ?_
   · obtain ⟨ξ, hξ, a, ha, rfl⟩ := ZFSet.mem_prod.mp hx
     exact ⟨a, ha, ξ, hξ, rfl⟩
   · rintro x - x' - a ha b hb ⟨ξ, hξ, rfl⟩ ⟨η, hη, rfl⟩ hc

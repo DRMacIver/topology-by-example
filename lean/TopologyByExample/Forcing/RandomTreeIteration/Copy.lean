@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.RandomTreeIteration.Step
 public import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.MixedIteration.Basic
-import all TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.HechlerIteration.Poset
 
 /-!
 # Sequences that avoid narrow sets
@@ -371,7 +371,7 @@ theorem exists_clustered (hL : L ∈ N) (hO : O ∈ N) (he : e ∈ N) :
   have hTm {j Y i : ZFSet.{u}} (hj : j ∈ ZFSet.omega.{u}) (hY : Y ∈ N) (hYω : Y ⊆ ZFSet.omega)
       (hYk : Thin L k Y) (h1 : ZFSet.pair (apply z j) (ZFSet.pair s Y) ∈ e) :
       ZFSet.pair j i ∈ T ↔ i ∈ Y := by
-    refine Filling.pair_mem_pairSep.trans ⟨?_, fun hi ↦ ⟨hj, hYω hi, _, (hzY j hj).1, hzp hj, Y, hY,
+    refine pair_mem_pairSep.trans ⟨?_, fun hi ↦ ⟨hj, hYω hi, _, (hzY j hj).1, hzp hj, Y, hY,
       hYω, hYk, h1, hi⟩⟩
     rintro ⟨-, -, x, hx, hjx, Z, hZ, hZω, hZk, h2, hi⟩
     rw [← apply_eq_of_mem (isFunction_of_isFunc hzf) hjx] at h2

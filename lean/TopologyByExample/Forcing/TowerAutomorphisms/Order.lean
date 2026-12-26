@@ -160,7 +160,7 @@ theorem le_of_rel (ht : IsTower D B) (hq : q ∈ fsDomain N.carrier α)
 end Conditions
 
 /-- A stem in terms of members of `ω`. -/
-private theorem isStem_iff {n : ℕ} {γ a : ZFSet.{u}} : IsStem n (D.st γ a) ↔
+theorem isStem_iff {n : ℕ} {γ a : ZFSet.{u}} : IsStem n (D.st γ a) ↔
     (∀ i ∈ ZFSet.omega.{u}, ∀ j ∈ ZFSet.omega.{u}, ZFSet.pair γ (ZFSet.pair a (ZFSet.pair i j)) ∈
       D.S → i ∈ zfNat.{u} n ∧ j ∈ zfNat.{u} n) ∧
     (∀ i ∈ zfNat.{u} n, ∃ j ∈ zfNat.{u} n, ZFSet.pair γ (ZFSet.pair a (ZFSet.pair i j)) ∈ D.S) ∧

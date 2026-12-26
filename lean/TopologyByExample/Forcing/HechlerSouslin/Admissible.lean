@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.CoherentTree.Iteration
 public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Orders with countable traces and a ccc product with a Souslin tree
@@ -90,7 +90,7 @@ theorem Admissible.anti {T T' : Set ZFSet.{u}} (hs : T ⊆ T') {S O R : ZFSet.{u
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {S : ZFSet.{u}} {hS : S ∈ N}
   {hT : IsBinarySouslinTreeIn N S}
 
-private theorem tree_compat {s s' : ZFSet.{u}} (hs : s ∈ S) (hs' : s' ∈ S) :
+theorem tree_compat {s s' : ZFSet.{u}} (hs : s ∈ S) (hs' : s' ∈ S) :
     (b3SouslinTreePoset S hS hT).Compat s s' ↔ ∃ t ∈ S, s ⊆ t ∧ s' ⊆ t := by
   have hle := @b3SouslinTreePoset_le_iff N _ S hS hT
   exact ⟨fun ⟨t, _, h, h'⟩ ↦ ⟨t, (hle.mp h).1, (hle.mp h).2.2, (hle.mp h').2.2⟩,

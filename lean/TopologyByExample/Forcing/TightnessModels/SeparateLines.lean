@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.TightnessModels.LineTasks
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import all TopologyByExample.Forcing.BoundedQSet.Tasks
+import TopologyByExample.Forcing.BoundedQSet.Tasks
 
 /-!
 # Separation for the towers of the last model which agree with a given tower

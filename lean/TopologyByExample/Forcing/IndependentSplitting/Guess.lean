@@ -158,7 +158,7 @@ theorem IsGenExt.exists_coinGuess (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
     obtain ⟨h2, h3⟩ := ZFSet.mem_inter.mp hδ
     obtain ⟨hδ1, h2⟩ := ZFSet.mem_sep.mp h2
     obtain ⟨h4, h5⟩ := ZFSet.mem_inter.mp (hC₀s h3)
-    refine ⟨hδ1, h4, fun i hi η hη ↦ Filling.pair_mem_pairSep.trans ⟨?_, fun h ↦ ?_⟩⟩
+    refine ⟨hδ1, h4, fun i hi η hη ↦ pair_mem_pairSep.trans ⟨?_, fun h ↦ ?_⟩⟩
     · rintro ⟨-, hz, p, hp, ξ, hξ, h6, B, -, h7, h8⟩
       obtain rfl := (hDp hδ1).mp h7
       rw [h2] at h8

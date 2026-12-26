@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.CreatureModel.Instance
 public import TopologyByExample.Forcing.AlphaModels.ThinSets
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.MeasuredQSet.Codes
-import all TopologyByExample.Forcing.CreatureQSet.Generic
+import TopologyByExample.Forcing.CreatureQSet.Generic
 
 /-!
 # The branch of a tree of creatures avoids thin sets

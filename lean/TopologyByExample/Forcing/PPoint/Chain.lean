@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.PPoint.Basic
 public import TopologyByExample.Forcing.Layer010
-import all TopologyByExample.Forcing.Layer010
 import TopologyByExample.Forcing.Internal.Selector
 
 /-!

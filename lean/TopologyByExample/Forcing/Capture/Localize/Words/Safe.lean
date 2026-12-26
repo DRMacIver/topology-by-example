@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.Capture.Localize.Words.Phrase
 
 /-!
@@ -97,12 +96,12 @@ theorem enforce (B : Mixing J) (I : C.Iter f i) (hi : i ⊆ j)
       intro G hg _
       rw [I.seen_rho J hi hg hp (hc.cut hi) hT ht hD'.mem, ← answer_iff hD]
       obtain ⟨p, hp', hsafe⟩ := h G hg
-      exact ⟨p, hp', hD.forces (Filling.pair_mem_pairSep.mpr ⟨hp'.mem, ht, hsafe⟩)⟩)
+      exact ⟨p, hp', hD.forces (pair_mem_pairSep.mpr ⟨hp'.mem, ht, hsafe⟩)⟩)
   obtain ⟨p, hp', hpi, hpm, hps⟩ := B.realize I hi hc hT ht hD' hp h₀ hs
   refine ⟨p, hp', hpi, hpm, (safe_iff I J hi hx hm he hf ht).mpr ?_⟩
   intro G hg hpg
   obtain ⟨q, hq, hat⟩ := ((supported_cylinder hD).mp hps).truth hD.mem (trans hT ht) hg hpg
   exact (safe_iff I J hi hx hm he hf ht).mp
-    (Filling.pair_mem_pairSep.mp hat).2.2 G hg hq
+    (pair_mem_pairSep.mp hat).2.2 G hg hq
 
 end TopologyByExample.Forcing.CaptureWords

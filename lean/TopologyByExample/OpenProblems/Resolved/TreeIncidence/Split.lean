@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.Layer007
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 import TopologyByExample.Forcing.Constructible.Condensation
 import TopologyByExample.Forcing.Proper.Basic
 

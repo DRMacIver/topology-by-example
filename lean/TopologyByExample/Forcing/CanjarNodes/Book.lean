@@ -8,8 +8,9 @@ module
 public import TopologyByExample.Forcing.CanjarNodes.Task
 public import TopologyByExample.Forcing.PnRows.KindBook
 import TopologyByExample.Forcing.CanjarQSet.Coding
-import all TopologyByExample.Forcing.PnRows.KindBook
-import all TopologyByExample.Forcing.QSetIteration.Model
+import TopologyByExample.Forcing.QSetIteration.Model
+import TopologyByExample.Forcing.PnRows.CentredStep
+import TopologyByExample.Forcing.PnRows.Kill
 
 /-!
 # Building the Canjar iteration with covered nodes

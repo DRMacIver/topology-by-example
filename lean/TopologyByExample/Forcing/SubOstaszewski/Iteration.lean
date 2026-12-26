@@ -8,8 +8,7 @@ module
 public import TopologyByExample.Forcing.SubOstaszewski.Preserve
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.HechlerIteration.Preserve
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerIteration.Preserve
+import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Dense systems of neighbourhoods in finite support iterations: the steps
@@ -92,7 +91,7 @@ variable (M : CTM.{u}) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
 
 /-- The restrictions of a sequence of conditions to an earlier stage form a sequence of the
 model. -/
-private theorem exists_restrict {α β ρ : ZFSet.{u}} (hα : α ∈ M.carrier) (hβ : β ∈ M.carrier)
+theorem exists_restrict {α β ρ : ZFSet.{u}} (hα : α ∈ M.carrier) (hβ : β ∈ M.carrier)
     (hβα : β ⊆ α) (hρ : ρ ∈ M.carrier)
     (hρf : ZFSet.IsFunc (aleph1In M.carrier) (fsDomain M.carrier α) ρ) :
     ∃ g ∈ M.carrier, ZFSet.IsFunc (aleph1In M.carrier) (fsDomain M.carrier β) g ∧
@@ -114,7 +113,7 @@ private theorem exists_restrict {α β ρ : ZFSet.{u}} (hα : α ∈ M.carrier) 
 
 /-- Two conditions of a successor stage are compatible if their restrictions belong to one generic
 filter in whose extension the last coordinates have a common lower bound. -/
-private theorem compat_succ {β p₁ p₂ ζ : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier)
+theorem compat_succ {β p₁ p₂ ζ : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier)
     (hδ : insert β β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
     {K : Set ZFSet.{u}}
     (hK : IsGeneric (fsIterPoset M.carrier book hb hbf β (ZFSet.mem_insert_of_mem _ hβ)) K)
@@ -149,7 +148,7 @@ variable {T : ZFSet.{u}} (hT : T ∈ M.carrier)
 
 include hT in
 /-- The limit step. -/
-private theorem isDenseIn_limit {α : ZFSet.{u}}
+theorem isDenseIn_limitStage {α : ZFSet.{u}}
     (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) (hne : α ≠ ∅)
     (hlim : ∀ β ∈ α, insert β β ∈ α)
     (ih : ∀ β ∈ α, ∀ (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))

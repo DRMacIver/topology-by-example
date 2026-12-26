@@ -18,10 +18,9 @@ import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import all TopologyByExample.Forcing.CreatureModel.Model
-import all TopologyByExample.Forcing.CreatureQSet.Params
-import all TopologyByExample.Forcing.FiniteNorm.AlternateModel
-import all TopologyByExample.Forcing.JointProfiles.CreatureQSets
+import TopologyByExample.Forcing.CreatureModel.Model
+import TopologyByExample.Forcing.CreatureQSet.Params
+import TopologyByExample.Forcing.FiniteNorm.AlternateModel
 
 /-!
 # Uncountable `Q`-sets and Silver forcing

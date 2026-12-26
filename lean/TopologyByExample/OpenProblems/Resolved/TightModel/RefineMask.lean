@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Tag
-import all TopologyByExample.Forcing.CoherentTree.Branches
+import TopologyByExample.Forcing.CoherentTree.Branches
 import Mathlib.Data.Set.Finite.Lattice
 
 /-!

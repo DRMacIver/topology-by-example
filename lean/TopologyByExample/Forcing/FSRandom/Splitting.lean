@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FSRandom.Bounding
-import all TopologyByExample.Forcing.Examples.DominatingNumberBase
+import TopologyByExample.Forcing.Examples.DominatingNumberBase
 import TopologyByExample.Forcing.Internal.Selector
 
 /-!

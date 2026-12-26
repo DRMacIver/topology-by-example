@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FSRandom.Real
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.FSRandom.TreeSpec
+import TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.FSRandom.TreeSpec
 
 /-!
 # Complementing the bits of binary strings

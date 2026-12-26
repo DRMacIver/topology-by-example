@@ -29,6 +29,7 @@ universe u
 namespace TopologyByExample.OpenProblems.Resolved.CohenMatch
 
 open Forcing Forcing.TransitiveModel Forcing.CohenSymmetry
+open TopologyByExample.Forcing (isOrdinal_omega zfNat_mem_iff)
 
 section Ground
 
@@ -97,7 +98,7 @@ theorem exists_condition {j n : ZFSet.{u}} (hj : IsInjection ZFSet.omega κ j)
     ZFSet.pair (ZFSet.pair (apply j (zfNat k)) n) (zfNat (if k = m then 1 else 0))
   have hF (k : ℕ) : F k ∈ ZFSet.prod (ZFSet.prod κ ZFSet.omega) (zfNat 2) := by
     refine ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr
-      ⟨apply_mem_codomain hj.1 (zfNat_mem_omega k), hn⟩, (zfNat_mem_zfNat_iff _ _).mpr ?_⟩
+      ⟨apply_mem_codomain hj.1 (zfNat_mem_omega k), hn⟩, zfNat_mem_iff.mpr ?_⟩
     split_ifs <;> decide
   have hprod : ZFSet.prod (ZFSet.prod κ ZFSet.omega) (zfNat 2) ∈ M :=
     prod_mem (prod_mem hκ omega_mem) (trans omega_mem (zfNat_mem_omega 2))

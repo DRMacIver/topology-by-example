@@ -10,12 +10,10 @@ public import TopologyByExample.Forcing.TrivialGluing.RandomTrees
 public import TopologyByExample.Forcing.TrivialMiller.Counting
 import TopologyByExample.Forcing.RandomGuess.Tables
 import TopologyByExample.Forcing.RandomGuess.Bits
-import all TopologyByExample.Forcing.TrivialGluing.RandomTrees
-import all TopologyByExample.Forcing.TrivialGluing.Embedding
-import all TopologyByExample.Forcing.RandomSouslin.RandomMeasure
-import all TopologyByExample.Forcing.RandomSouslin.Compare
-import all TopologyByExample.Forcing.ColumnModels.RandomValues
-import all TopologyByExample.Forcing.PartitionTight.Strings
+import TopologyByExample.Forcing.TrivialGluing.Embedding
+import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
+import TopologyByExample.Forcing.RandomSouslin.Compare
+import TopologyByExample.Forcing.ColumnModels.RandomValues
 
 /-!
 # Almost every point is generic

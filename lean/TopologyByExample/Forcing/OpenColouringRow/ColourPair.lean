@@ -10,8 +10,8 @@ public import TopologyByExample.Forcing.OpenColouringRow.ColouringTraces
 import TopologyByExample.Forcing.IndependentSplitting.Covering
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerSouslin.Trees
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerSouslin.Trees
 
 /-!
 # Pairs of colouring posets without a ccc product

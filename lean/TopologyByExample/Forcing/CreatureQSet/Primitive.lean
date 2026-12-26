@@ -68,7 +68,7 @@ private theorem size_sum {t : ℕ → ZFSet.{u}} (ht : ∀ i, t i = {zfNat i}) (
   · exact Set.disjoint_left.mpr fun z hz hz' ↦ hz'.elim (hdis (by decide) hz) (hdis (by decide) hz)
 
 /-- The pairing function of the natural numbers belongs to the model. -/
-private theorem exists_pairing : ∃ π ∈ V, ∀ a b c : ℕ,
+theorem exists_pairing : ∃ π ∈ V, ∀ a b c : ℕ,
     ZFSet.pair (ZFSet.pair (zfNat a) (zfNat b)) (zfNat c) ∈ π ↔ c = Nat.pair a b := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   let t (i : ℕ) : ZFSet.{u} := {zfNat i}

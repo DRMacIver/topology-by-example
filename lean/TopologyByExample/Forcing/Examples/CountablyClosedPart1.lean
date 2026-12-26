@@ -270,7 +270,7 @@ theorem b2_exists_omega_parity :
 
 /-- Every infinite subset `A ⊆ ω` in `M` can be split into two disjoint infinite subsets in `M`
 (its even- and odd-indexed elements in increasing order). -/
-private theorem exists_split_of_isInfiniteSubOmega {A : ZFSet.{u}}
+theorem exists_split_of_isInfiniteSubOmega {A : ZFSet.{u}}
     (hAM : A ∈ M) (hAInf : IsInfiniteSubOmega A) :
     ∃ S ∈ TransitiveModel.powersetIn M ZFSet.omega,
       S ⊆ A ∧ IsInfiniteSubOmega S ∧ IsInfiniteSubOmega (A \ S) := by
@@ -857,7 +857,7 @@ theorem chIn_implies_not_martinAxiomAleph1In (hCH : CHIn M) : ¬ MartinAxiomAlep
   fun hMA => martinAxiomAleph1In_implies_not_towerNumberEqAleph1In hMA
     (chIn_implies_towerNumberEqAleph1In hCH)
 
-private theorem tower_fin_almostBound {κ T : ZFSet.{u}} (hT : IsTowerIn M κ T)
+theorem tower_fin_almostBound {κ T : ZFSet.{u}} (hT : IsTowerIn M κ T)
     (m : ℕ) (S g : ZFSet.{u}) (hSM : S ∈ M) (hSSub : S ⊆ ran T) (hSNe : S ≠ ∅)
     (hgM : g ∈ M) (hgBij : IsBijection (zfNat.{u} m) S g) :
     ∃ α ∈ κ, ∃ N₀ ∈ ZFSet.omega, ∀ x ∈ apply T α, N₀ ∈ x → ∀ X ∈ S, x ∈ X := by
@@ -956,7 +956,7 @@ theorem pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn
     pair_apply_mem (isFunction_of_isFunc hT.2.1) hαDom⟩))
 
 /-- The Mathias–Prikry forcing poset `M(ℱ)` for a family `ℱ ∈ M` of subsets of `ω`. -/
-private def b2MathiasPrikryPoset (M : Set ZFSet.{u}) [TransitiveModel M]
+def b2MathiasPrikryPoset (M : Set ZFSet.{u}) [TransitiveModel M]
     (ℱ : ZFSet.{u}) (hℱM : ℱ ∈ M) : ForcingPoset M :=
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   let FinW := finSubsetsIn M ZFSet.omega
@@ -1040,7 +1040,7 @@ private def b2MathiasPrikryPoset (M : Set ZFSet.{u}) [TransitiveModel M]
         s, hs, F, hF, ∅, h0FW, ∅, h0FF, rfl, ZFSet.empty_subset _, ZFSet.empty_subset _,
         fun _ _ _ X hX => (ZFSet.notMem_empty X hX).elim⟩ }
 
-private theorem b2MathiasPrikryPoset_le_iff {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M)
+theorem b2MathiasPrikryPoset_le_iff {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M)
     (s₁ F₁ s₂ F₂ : ZFSet.{u}) :
     (b2MathiasPrikryPoset M ℱ hℱM).Le (ZFSet.pair s₁ F₁) (ZFSet.pair s₂ F₂) ↔
       s₁ ∈ finSubsetsIn M ZFSet.omega ∧ F₁ ∈ finSubsetsIn M ℱ ∧
@@ -1057,7 +1057,7 @@ private theorem b2MathiasPrikryPoset_le_iff {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M
     exact ⟨⟨⟨hs₁, hF₁⟩, ⟨hs₂, hF₂⟩⟩, s₁, hs₁, F₁, hF₁, s₂, hs₂, F₂, hF₂, rfl, h1, h2, h3⟩
 
 /-- `b2MathiasPrikryPoset M ℱ hℱM` is `σ`-centred via pieces `C_s = { (s, F) | F ∈ FinF }`. -/
-private theorem b2MathiasPrikryPoset_isSigmaCentred {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M) :
+theorem b2MathiasPrikryPoset_isSigmaCentred {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M) :
     IsSigmaCentredIn M (b2MathiasPrikryPoset M ℱ hℱM) := by
   have hTrans := TransitiveModel.trans (M := M)
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem

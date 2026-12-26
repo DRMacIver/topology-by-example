@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.RandomEscape.Offers
 public import TopologyByExample.Forcing.CohenEscape.Statement
 public import TopologyByExample.Forcing.CohenEscape.Records
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Reading offers in a generic filter

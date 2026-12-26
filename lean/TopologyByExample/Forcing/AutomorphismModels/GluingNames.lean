@@ -11,7 +11,6 @@ import TopologyByExample.Forcing.DiamondModels.Flip
 import TopologyByExample.Forcing.SouslinFree.Countable.Family
 import TopologyByExample.Forcing.Unpredictable.Relation
 import TopologyByExample.Forcing.AutomorphismModels.Silver.Names
-import all TopologyByExample.Forcing.AutomorphismModels.LocallyInduced
 
 /-!
 # Candidates for the functions inducing an automorphism

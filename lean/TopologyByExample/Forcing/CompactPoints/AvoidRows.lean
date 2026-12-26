@@ -25,7 +25,7 @@ import TopologyByExample.Forcing.UnseparatedSteps.CopyTests
 import TopologyByExample.Forcing.UnseparatedSteps.QSetStages
 import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasCopies
 import TopologyByExample.Forcing.UnseparatedSteps.TwoIterands
-import all TopologyByExample.Forcing.HittingRows.AvoidIteration
+import TopologyByExample.Forcing.HittingRows.AvoidIteration
 
 /-!
 # Sequentially compact families with an uncountable `Q`-set and large `𝔟`

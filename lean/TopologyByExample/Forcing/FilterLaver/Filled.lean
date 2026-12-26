@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.FilterLaver.Book
 public import TopologyByExample.Forcing.FilterLaver.Reflect
 import TopologyByExample.Forcing.FilterLaver.Fill
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Sequential families are filled in the last model
@@ -40,7 +40,7 @@ private theorem positiveOn_eq {o v w : ZFSet.{u}}
   exact propext (forall₂_congr fun a ha ↦ forall₂_congr fun k _ ↦ exists_congr fun n ↦
     and_congr_right fun hn ↦ and_congr_right fun _ ↦ and_congr_right fun _ ↦ h a ha n hn)
 
-private theorem isSequentialIn_congr {N : Set ZFSet.{u}} {o v w : ZFSet.{u}}
+theorem isSequentialIn_congr {N : Set ZFSet.{u}} {o v w : ZFSet.{u}}
     (h : ∀ a ∈ o, ∀ n ∈ ZFSet.omega.{u}, ZFSet.pair a n ∈ v ↔ ZFSet.pair a n ∈ w)
     (hs : IsSequentialIn N o v) : IsSequentialIn N o w := by
   obtain ⟨h1, h2, h3, h4⟩ := hs
@@ -123,7 +123,7 @@ theorem sequentialFamiliesFilledIn {M : CTM.{u}} (hGCH : GCHIn M.carrier) (B : B
   obtain ⟨-, e, he, hc⟩ | ⟨h, -⟩ := hfit'
   · obtain ⟨hgood, -⟩ := hfit.stageGood M B.mem B.func hF (apply_mem_codomain B.func hα)
     obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ :=
-      b3_fsIter_stage_generic_filter M B.mem B.func hα hgood hG
+      fsIter_stage_generic_filter M B.mem B.func hα hgood hG
     exact isFilledIn_of_generic hc hsα (hMα hO) hwα (hMα hO) he hHO hdir hgen hNK hH
   · exact (h hsα).elim
 

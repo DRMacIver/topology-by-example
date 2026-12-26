@@ -152,7 +152,7 @@ private theorem exists_limiting (hU : IsUltrafilterIn N U) (hi : IsIndexing (ale
   have hV : V ∈ N := pairSep_mem (by unfold In; tvdef) hw hO
   have hVm {j γ : ZFSet.{u}} (hj : j ∈ ZFSet.omega.{u}) (hγ : γ ∈ aleph1In N) :
       ZFSet.pair j γ ∈ V ↔ j ∈ apply T γ :=
-    Filling.pair_mem_pairSep.trans ⟨fun h ↦ (hIn hγ).mp h.2.2, fun h ↦ ⟨hj, hγ, (hIn hγ).mpr h⟩⟩
+    pair_mem_pairSep.trans ⟨fun h ↦ (hIn hγ).mp h.2.2, fun h ↦ ⟨hj, hγ, (hIn hγ).mpr h⟩⟩
   let h : ZFSet.{u} := ZFSet.pairSep (fun γ n ↦ ¬((∃ σ ∈ powersetIn N (aleph1In N),
     (∀ β ∈ aleph1In N, β ∈ σ ↔ β ∈ s ∧ β ∈ γ) ∧ ZFSet.pair (ZFSet.pair γ (ZFSet.pair σ ∅)) n ∈ g) ↔
       γ ∈ s)) (aleph1In N) ZFSet.omega
@@ -169,7 +169,7 @@ private theorem exists_limiting (hU : IsUltrafilterIn N U) (hi : IsIndexing (ale
     have hγ0 : (∅ : ZFSet.{u}) ∩ γ = ∅ := ZFSet.ext fun x ↦ ⟨fun h ↦ (ZFSet.mem_inter.mp h).1,
       fun h ↦ (ZFSet.notMem_empty _ h).elim⟩
     rw [hγ0]
-    refine Filling.pair_mem_pairSep.trans ((and_iff_right hγ).trans ((and_iff_right hn).trans
+    refine pair_mem_pairSep.trans ((and_iff_right hγ).trans ((and_iff_right hn).trans
       (not_congr (iff_congr ⟨fun ⟨σ, h1, h2, h3⟩ ↦ ?_, fun h1 ↦ ?_⟩ Iff.rfl))))
     · exact hσ ((mem_powersetIn hO).mp h1).2 h2 ▸ h3
     · exact ⟨_, (mem_powersetIn hO).mpr ⟨inter_mem hs (trans hO hγ), fun x hx ↦
@@ -192,7 +192,7 @@ private theorem exists_limiting (hU : IsUltrafilterIn N U) (hi : IsIndexing (ale
       fun n ↦ and_congr_right fun _ ↦ and_congr_right fun _ ↦ and_congr_left fun _ ↦
         forall₂_congr fun ζ hζ ↦ imp_congr_left (hres hζ))
   refine ⟨s, h, V, ⟨hs, ZFSet.sep_subset, hh, hbr, hV, fun j hj ↦ ?_, fun j hj ↦
-    ⟨fun γ hγ ↦ (Filling.pair_mem_pairSep.mp hγ).2.1, fun γ hγ hhit ↦ ?_⟩⟩, fun γ hγ ↦ ?_⟩
+    ⟨fun γ hγ ↦ (pair_mem_pairSep.mp hγ).2.1, fun γ hγ hhit ↦ ?_⟩⟩, fun γ hγ ↦ ?_⟩
   · have hj1 := omega_subset_aleph1In (M := N) hj
     obtain ⟨E, -, -, -, -, h1⟩ := hval j hj1
     exact (hVm hj hj1).mpr ((h1 j hj).mpr (.inl rfl))
@@ -274,7 +274,7 @@ theorem IndependentSplittingIn.towerNumberEqAleph1In (h : IndependentSplittingIn
   have hZ : Z ∈ N := pairSep_mem (by tvdef) hI hw
   have hZm {F j : ZFSet.{u}} (hF : F ∈ b3FinSubsetsIn N (aleph1In N))
       (hj : j ∈ ZFSet.omega.{u}) : ZFSet.pair F j ∈ Z ↔ ∀ γ ∈ F, ZFSet.pair j γ ∉ V :=
-    Filling.pair_mem_pairSep.trans ((and_iff_right hF).trans (and_iff_right hj))
+    pair_mem_pairSep.trans ((and_iff_right hF).trans (and_iff_right hj))
   have hbase {F : Set ZFSet.{u}} (hF : F.Finite) (hFO : ∀ γ ∈ F, γ ∈ aleph1In N) :
       ∃ A ∈ U, ∀ γ ∈ F, ∀ j ∈ A, ZFSet.pair j γ ∉ V := by
     induction F, hF using Set.Finite.induction_on with
@@ -296,7 +296,7 @@ theorem IndependentSplittingIn.towerNumberEqAleph1In (h : IndependentSplittingIn
       obtain ⟨j, hj, hmj, hjA⟩ := hU.often A hA m hm
       exact ⟨j, hj, hmj, (hZm hF hj).mpr fun γ hγ ↦ h1 γ hγ j hjA⟩) fun F hF F' hF' ↦ by
       refine ⟨_, fin_union hO hF hF', fun j hj ↦ ?_⟩
-      have hjw := (Filling.pair_mem_pairSep.mp hj).2.1
+      have hjw := (pair_mem_pairSep.mp hj).2.1
       have h1 := (hZm (fin_union hO hF hF') hjw).mp hj
       exact ⟨(hZm hF hjw).mpr fun γ hγ ↦ h1 γ (ZFSet.mem_union.mpr (.inl hγ)),
         (hZm hF' hjw).mpr fun γ hγ ↦ h1 γ (ZFSet.mem_union.mpr (.inr hγ))⟩

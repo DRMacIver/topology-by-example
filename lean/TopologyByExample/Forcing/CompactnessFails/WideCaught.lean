@@ -11,7 +11,6 @@ public import TopologyByExample.Forcing.CompactnessFails.WideChain
 public import TopologyByExample.Forcing.LongMixedTower.WidePad
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.MixedIteration.Basic
-import all TopologyByExample.Forcing.RandomTreeIteration.Labels
 
 /-!
 # Catching with labels and large posets
@@ -169,8 +168,8 @@ theorem Clustered.covers_or_bounds (hO : O ∈ N) (hW : W = aleph1In N) (hZ : Z 
     obtain ⟨ξ, hξ, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hξ, hy⟩) fun β hβ ↦ by
       obtain ⟨ξ, hξ, hβξ, y, hy, h⟩ := hu β hβ
-      exact ⟨ξ, y, Filling.pair_mem_pairSep.mpr ⟨hξ, hy, h⟩, hβξ⟩
-  obtain ⟨hη, hy, z₀, hz₀, hz₀n, hz₀η, hz₀T⟩ := Filling.pair_mem_pairSep.mp hηy
+      exact ⟨ξ, y, pair_mem_pairSep.mpr ⟨hξ, hy, h⟩, hβξ⟩
+  obtain ⟨hη, hy, z₀, hz₀, hz₀n, hz₀η, hz₀T⟩ := pair_mem_pairSep.mp hηy
   obtain ⟨σ, hσ, hσf, hσe, hσs⟩ := hs e he
   have hyN := trans hZ hy
   have hσp {j : ZFSet.{u}} (hj : j ∈ ZFSet.omega) : ZFSet.pair j (apply σ j) ∈ σ :=
@@ -185,7 +184,7 @@ theorem Clustered.covers_or_bounds (hO : O ∈ N) (hW : W = aleph1In N) (hZ : Z 
   obtain ⟨z, hz, hzf, hzs⟩ := exists_selector_of_definable hω hO hP fun j hj ↦ by
     obtain ⟨ξ, y', h1, h2, h3⟩ := hcov _ (hFs y hy j hj) (fun m hm ↦ (ZFSet.mem_sdiff.mp hm).2) _
       (hσe j hj)
-    obtain ⟨hξ, hy', z, hz, h4, -, h5⟩ := Filling.pair_mem_pairSep.mp h1
+    obtain ⟨hξ, hy', z, hz, h4, -, h5⟩ := pair_mem_pairSep.mp h1
     exact ⟨z, hz, h4, ξ, hξ, y', hy', h5, ⟨_, mem_ran.mpr ⟨j, hσp hj⟩, hσp hj, h2⟩,
       fun m hm hmy ↦ h3 m (ZFSet.mem_sdiff.mpr ⟨hm, hmy⟩)⟩
   obtain ⟨q, hq, hqz, hqc⟩ := hcol.cluster z hz hzf n hn z₀ hz₀ hz₀n fun j hj ↦ (hzs j hj).1
@@ -369,11 +368,11 @@ private theorem traces_decide (hZ : Z ∈ N) (hF : F ∈ N) (hI : I ∈ N)
     obtain ⟨ξ, hξ, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hξ, hy⟩) fun β hβ ↦ by
       obtain ⟨ξ, hξ, ⟨y, hy, h⟩, hβξ⟩ := hu β (hW ▸ hβ)
-      exact ⟨ξ, y, Filling.pair_mem_pairSep.mpr ⟨(ZFSet.mem_sep.mp hξ).1, hy, h⟩, hβξ⟩
-  obtain ⟨hη, hy, q, hq, ⟨hqη, hqT⟩, hqt⟩ := Filling.pair_mem_pairSep.mp hηy
+      exact ⟨ξ, y, pair_mem_pairSep.mpr ⟨(ZFSet.mem_sep.mp hξ).1, hy, h⟩, hβξ⟩
+  obtain ⟨hη, hy, q, hq, ⟨hqη, hqT⟩, hqt⟩ := pair_mem_pairSep.mp hηy
   refine ⟨q, hq, hqη, .inl ⟨η, hη, y, hy, hqT, e, he, fun V hV ha i hi q' hq' hle ↦ ?_⟩⟩
   obtain ⟨ξ, y', h1, hri, hVy⟩ := hcov V hV ha i hi
-  obtain ⟨hξ, hy', z, hz, ⟨-, hzT⟩, hzt⟩ := Filling.pair_mem_pairSep.mp h1
+  obtain ⟨hξ, hy', z, hz, ⟨-, hzT⟩, hzt⟩ := pair_mem_pairSep.mp h1
   by_contra hcon
   obtain ⟨κ, hκ, hκY, ρ, hρ, h2, h3⟩ := hpre _ (ZFSet.pair_mem_prod.mpr ⟨hEI e he hi, hV⟩) q' hq'
     (hYm.mpr ⟨hq', hEI e he hi, hV, fun ρ hρ hle h ↦ hcon ⟨ρ, hρ, hle, h⟩⟩)

@@ -77,7 +77,7 @@ theorem limit_mem (S : Setting V B A e Y) {δ : ZFSet.{u}} (hδ : δ ∈ aleph1I
       · exact ev_iff.mp (S.tower.1 l hl δ hlδ)
     filter_upwards [hrow, ev_iff.mp (S.tower.2.1 l hl), hqfree] with k h₁ h₂ h₃ hkA
     have hf := h₃ (h₁ (h₂ hkA))
-    exact ⟨fun _ ↦ hf _ empty_mem_two, fun _ ↦ hf _ one_mem_two⟩
+    exact ⟨fun _ ↦ hf _ empty_mem_zfNat_two, fun _ ↦ hf _ zfNat_one_mem_two⟩
 
 /-- A sequence of stages with its limit. -/
 structure Run (V : Set ZFSet.{u}) [TransitiveModel V] (C Ω B A e Y N : ZFSet.{u}) (ℓ : Line.{u})

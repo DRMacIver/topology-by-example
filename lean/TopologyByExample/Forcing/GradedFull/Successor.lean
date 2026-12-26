@@ -8,10 +8,11 @@ module
 public import TopologyByExample.Forcing.GradedFull.Limit
 public import TopologyByExample.Forcing.LaverHitting.SuccessorOrder
 import TopologyByExample.Forcing.LaverHitting.SuccessorSwap
-import all TopologyByExample.Forcing.LaverHitting.SuccessorTransfer
-import all TopologyByExample.Forcing.LaverHitting.Successor
-import all TopologyByExample.Forcing.PPoint.LimitMaster
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.LaverHitting.SuccessorTransfer
+import TopologyByExample.Forcing.LaverHitting.Successor
+import TopologyByExample.Forcing.PPoint.LimitMaster
+import TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorQuotient
 
 /-!
 # Guarded conditions at successor stages
@@ -37,6 +38,7 @@ namespace TopologyByExample.Forcing.GradedFull
 
 open TransitiveModel PPointLimit
 open LaverHitting.Successor (stage steps project insert_le swap_mem common)
+open IndexedRows.Successor (swap_dense)
 
 /-- Over a submodel all of whose members which meet all rows are met by the columns of `H`, the
 poset has guarded generic conditions. -/
@@ -51,22 +53,6 @@ variable {M : CTM.{u}} {I J e H θ N D F q s t : ZFSet.{u}}
 section TwoStep
 
 variable {P : ForcingPoset M.carrier} (Q : ForcedPosetData M P)
-
-/-- The second coordinates of a dense set of two-step conditions whose first coordinates belong
-to the generic filter are dense. -/
-private theorem swap_dense {D : ZFSet.{u}} (hd : D ∈ M.carrier) (hs : D ⊆ twoStepP M P Q)
-    (hden : (twoStepPoset M P Q).IsDense D) :
-    ∃ d, (∀ z, z ∈ d ↔ ∃ a b, ZFSet.pair a b ∈ D ∧ z = ZFSet.pair b a) ∧
-      ∀ G (hG : IsGeneric P G), (Q.eval hG).IsDense (val G d) := by
-  obtain ⟨θ, hθ, hr, hl, hh⟩ :=
-    exists_regular_uncountable_cardinal_with (singleton_mem hd)
-  have tr := heredCardLtIn_isTransitive hθ hr.1
-  obtain ⟨N, -, hn, he⟩ := exists_countable_elemSubmodel (heredCardLtIn_mem hθ) (singleton_mem hd)
-    (fun _ hi ↦ tr _ hh hi) (isCountableIn_singleton hd)
-  obtain ⟨d, -, -, -, -, hd', hdq⟩ := twoStep_swapDense_name M P Q hθ hr
-    (hr.1.1.isTransitive.mem_trans omega_mem_aleph1In hl) he (hn (ZFSet.mem_singleton.mpr rfl))
-    hs hden
-  exact ⟨d, hd', fun G hG ↦ (hdq G hG).2⟩
 
 /-- A table for the two-step poset gives a table for the iterand in the generic submodel. -/
 private theorem quotient (h : Ctx M.carrier θ N I J e H) (ho : P.one ∈ N)

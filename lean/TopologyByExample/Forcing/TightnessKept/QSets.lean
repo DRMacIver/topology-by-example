@@ -5,12 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.QSetIteration.Start
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.QSetIteration.Ground
 public import TopologyByExample.Forcing.TightnessKept.Iterate
 import TopologyByExample.Forcing.TightnessKept.Continuum
-import all TopologyByExample.Forcing.JointProfiles.Continuum
+import TopologyByExample.Forcing.JointProfiles.Continuum
+import TopologyByExample.Forcing.JointProfiles.Values
+import TopologyByExample.Forcing.QSetIteration.Model
+import TopologyByExample.Forcing.SouslinExtension.Models
+import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
 # Inseparable steps with an uncountable `Q`-set
@@ -110,7 +116,7 @@ theorem Book.Tame.keepsSteps {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}} {I 
   exact ⟨J, hJ, V, hV, hJc, hW ▸ hL⟩
 
 /-- In the last model of the iteration increasing `ω₁`-towers have inseparable steps. -/
-private theorem inseparableStepsIn_of_ready {M₀ M : CTM.{u}} {d : EscapeData.{u}} {B : Book M}
+theorem inseparableStepsIn_of_ready {M₀ M : CTM.{u}} {d : EscapeData.{u}} {B : Book M}
     {s : Prop} {G : Set ZFSet.{u}} {hG : IsGeneric (B.poset B.index_top) G}
     (h : CohenStart M₀ M d ∧ B.Ready d (ZFSet.prod rndBinSeqs d.F) s ∧
       B.Tame d (ZFSet.prod rndBinSeqs d.F)) : InseparableStepsIn (M.extend _ hG).carrier := by

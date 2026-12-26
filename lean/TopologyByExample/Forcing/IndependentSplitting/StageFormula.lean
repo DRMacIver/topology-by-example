@@ -11,10 +11,10 @@ public import TopologyByExample.Forcing.TowerQSet.Poset
 public import TopologyByExample.Forcing.IndependentSplitting.Centring
 public import TopologyByExample.Forcing.IndependentSplitting.GenericBook
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import all TopologyByExample.Forcing.HechlerIteration.Book
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.HechlerQSet.Poset
-import all TopologyByExample.Forcing.IndependentSplitting.Internal
+import TopologyByExample.Forcing.HechlerIteration.Book
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.HechlerQSet.Poset
+import TopologyByExample.Forcing.IndependentSplitting.Internal
 import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
@@ -39,6 +39,7 @@ namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel Forcing.Hechler CccPrecaliber
 open TopologyByExample.Forcing (rnd_pureDelta0_pairPairMem)
+open TopologyByExample.Forcing (isOrdinal_omega)
 
 variable {M : CTM.{u}} {N : Set ZFSet.{u}} [TransitiveModel N]
   {R g a s r h e d c U V α δ n : ZFSet.{u}}
@@ -106,7 +107,8 @@ def IsStage (S : Setup M) (N : Set ZFSet.{u}) [TransitiveModel N] (g α R : ZFSe
 
 /-! ### Formulas -/
 
-private def LimRaw (a : ZFSet.{u}) : Prop :=
+/-- `a` contains the successor of each of its members. -/
+def LimRaw (a : ZFSet.{u}) : Prop :=
   ∀ β ∈ a, ∃ γ ∈ a, β ∈ γ ∧ (∀ δ ∈ β, δ ∈ γ) ∧ ∀ δ ∈ γ, δ = β ∨ δ ∈ β
 
 private def LivesRaw (P O A g a s δ : ZFSet.{u}) : Prop :=
@@ -167,7 +169,7 @@ local macro_rules
       | with_reducible exact eq_def _ _
       | fail_if_no_progress (open CanjarIteration in pure_terms))
 
-private theorem limRaw_def (a : ℕ) :
+theorem limRaw_def (a : ℕ) :
     PureFormula (fun (_ : Set ZFSet.{u}) ρ ↦ LimRaw (ρ a)) := by
   unfold LimRaw
   raw_terms []
@@ -216,7 +218,7 @@ private theorem baseRaw_def (P O A Q o d c w e g a U : ℕ) :
 
 /-! ### Their meaning -/
 
-private theorem limRaw_iff : LimRaw a ↔ IsLim a := by
+theorem limRaw_iff : LimRaw a ↔ IsLim a := by
   refine forall₂_congr fun β _ ↦ ⟨fun ⟨γ, h1, h2, h3, h4⟩ ↦ ?_,
     fun h ↦ ⟨_, h, ZFSet.mem_insert _ _, fun _ h ↦ ZFSet.mem_insert_of_mem _ h,
       fun _ h ↦ ZFSet.mem_insert_iff.mp h⟩⟩
@@ -395,16 +397,17 @@ private theorem limitRaw_iff (hO : aleph1In N = aleph1In M.carrier)
     exact ⟨_, Tower.dual_mem hU, (dualRaw_iff (Tower.dual_mem hU) hU).mpr rfl, k, hk,
       Avoid.copyRaw_iff.mpr h⟩
 
-private def CohenRaw (O Q c R : ZFSet.{u}) : Prop :=
+/-- The relation `R` on `O` is the reverse inclusion of the conditions in `Q` which `c` assigns. -/
+def CohenRaw (O Q c R : ZFSet.{u}) : Prop :=
   ∀ ξ ∈ O, ∀ η ∈ O, ZFSet.pair ξ η ∈ R ↔
     ∃ p ∈ Q, ∃ q ∈ Q, ZFSet.pair ξ p ∈ c ∧ ZFSet.pair η q ∈ c ∧ q ⊆ p
 
-private theorem cohenRaw_def (O Q c R : ℕ) : PureFormula (fun (_ : Set ZFSet.{u}) ρ ↦
+theorem cohenRaw_def (O Q c R : ℕ) : PureFormula (fun (_ : Set ZFSet.{u}) ρ ↦
     CohenRaw (ρ O) (ρ Q) (ρ c) (ρ R)) := by
   unfold CohenRaw
   raw_terms []
 
-private theorem insert_def (x y z : ℕ) : PureFormula (fun (_ : Set ZFSet.{u}) ρ ↦
+theorem insert_def (x y z : ℕ) : PureFormula (fun (_ : Set ZFSet.{u}) ρ ↦
     ρ z = insert (ρ x) (ρ y)) := (PureDelta0.isInsert x y z).toPureFormula
 
 /-- The parameters of the iteration as a list. -/

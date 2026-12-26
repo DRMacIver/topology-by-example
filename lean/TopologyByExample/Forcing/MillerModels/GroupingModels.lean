@@ -74,10 +74,10 @@ end Transfer
 
 variable {M : CTM.{u}}
 
-private theorem laver_grouping : Supplies (laverIterSpec M) AddsGrouping :=
+theorem laver_grouping : Supplies (laverIterSpec M) AddsGrouping :=
   supplies_laver.mono fun N _ h ↦ h ▸ addsGrouping_laver N
 
-private theorem mathias_grouping : Supplies (mathiasIterSpec M) AddsGrouping :=
+theorem mathias_grouping : Supplies (mathiasIterSpec M) AddsGrouping :=
   supplies_mathias.mono fun N _ h ↦ h ▸ addsGrouping_mathias N
 
 private theorem miller_grouping : Supplies (millerIterSpec M) AddsGrouping :=
@@ -86,7 +86,7 @@ private theorem miller_grouping : Supplies (millerIterSpec M) AddsGrouping :=
 private theorem bigFamilies_grouping : Supplies (FilterMiller.iterSpec M) AddsGrouping :=
   FilterMiller.supplies_fmPoset.mono fun N _ h ↦ h ▸ addsGrouping_fmPoset N
 
-private theorem mathias_pic : Supplies (mathiasIterSpec M) fun N Q ↦ IsPicIn N.carrier Q :=
+theorem mathias_pic : Supplies (mathiasIterSpec M) fun N Q ↦ IsPicIn N.carrier Q :=
   supplies_mathias.mono fun _ _ h ↦ h ▸ isPicIn_mathias
 
 private theorem miller_preservesPPoints :

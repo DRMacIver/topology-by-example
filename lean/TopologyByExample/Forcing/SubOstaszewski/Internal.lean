@@ -160,14 +160,14 @@ theorem isSystem_sys {r : ZFSet.{u}} {d : Ordinal.{u}} (hr : ∀ a n b, Nb r a n
   · rw [hs hbd] at hab
     exact hba.ne (show a = b from hab).symm
 
-private theorem mem_or_eq {b d : Ordinal.{u}} :
+theorem mem_or_eq {b d : Ordinal.{u}} :
     b.toZFSet ∈ d.toZFSet ∨ b.toZFSet = d.toZFSet ↔ b ≤ d := by
   rw [Ordinal.toZFSet_mem_toZFSet_iff, Ordinal.toZFSet_injective.eq_iff, le_iff_lt_or_eq]
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- The code of a finite set of indices. -/
-private theorem exists_code {o d : Ordinal.{u}} (ho : o.toZFSet ∈ M) (hd : d ≤ o)
+theorem exists_code {o d : Ordinal.{u}} (ho : o.toZFSet ∈ M) (hd : d ≤ o)
     (s : Finset (Ordinal.{u} × ℕ)) (hs : ∀ p ∈ s, p.1 < d) :
     ∃ z ∈ nsvFinSubsetsIn M (ZFSet.prod o.toZFSet ZFSet.omega), Below z d.toZFSet ZFSet.omega ∧
       ∀ (a : Ordinal.{u}) (k : ℕ), ZFSet.pair a.toZFSet (zfNat k) ∈ z ↔ (a, k) ∈ s := by
@@ -192,7 +192,7 @@ private theorem exists_code {o d : Ordinal.{u}} (ho : o.toZFSet ∈ M) (hd : d �
     exact (Prod.ext (Ordinal.toZFSet_injective h₁) (zfNat_injective h₂) : p = (a, k)) ▸ hp
 
 /-- The finite set of indices coded by a set. -/
-private theorem exists_decode {A z : ZFSet.{u}} (hA : A ∈ M) (hz : z ∈ nsvFinSubsetsIn M A) :
+theorem exists_decode {A z : ZFSet.{u}} (hA : A ∈ M) (hz : z ∈ nsvFinSubsetsIn M A) :
     ∃ s : Finset (Ordinal.{u} × ℕ), ∀ (a : Ordinal.{u}) (k : ℕ),
       ZFSet.pair a.toZFSet (zfNat k) ∈ z ↔ (a, k) ∈ s := by
   have hf := CohenSymmetry.finite_out ((mem_nsvFinSubsetsIn hA).mp hz).2.2
@@ -203,7 +203,7 @@ private theorem exists_decode {A z : ZFSet.{u}} (hA : A ∈ M) (hz : z ∈ nsvFi
     exact Prod.ext (Ordinal.toZFSet_injective h₁) (zfNat_injective h₂)
   exact ⟨hf'.toFinset, fun a k ↦ by simp⟩
 
-private theorem covered_iff {r z : ZFSet.{u}} {d x : Ordinal.{u}} {s : Finset (Ordinal.{u} × ℕ)}
+theorem covered_iff {r z : ZFSet.{u}} {d x : Ordinal.{u}} {s : Finset (Ordinal.{u} × ℕ)}
     (hs : ∀ (a : Ordinal.{u}) (k : ℕ), ZFSet.pair a.toZFSet (zfNat k) ∈ z ↔ (a, k) ∈ s) :
     Covered r z d.toZFSet ZFSet.omega x.toZFSet ↔
       ∃ p ∈ s, p.1 < d ∧ Nb r p.1.toZFSet (zfNat p.2) x.toZFSet := by

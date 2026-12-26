@@ -10,8 +10,9 @@ public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.LaverAlternation.Souslin
 import TopologyByExample.Forcing.AlphaModels.MeasuredAlternation
-import all TopologyByExample.Forcing.JointProfiles.SouslinFree
-import all TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.JointProfiles.SouslinFree
+import TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 
 /-!
 # Borel's conjecture with large `2^ℵ₁` and without small hitting subfamilies

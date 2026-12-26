@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Examples.OCAModel
 public import TopologyByExample.Forcing.OCAZFC.Stages
-import all TopologyByExample.Forcing.Examples.OCAModel
 
 /-!
 # Bookkeeping by guessing names for sequences of reals of length `ω₂`

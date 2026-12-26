@@ -48,11 +48,11 @@ variable {T D B F K a d p s t v x n α η θ : ZFSet.{u}}
 
 /-- An extension of `p` with nodes of level at most `d`, for which `t` is free, puts `v` into the
 set. -/
-private def Puts (C D p d t v : ZFSet.{u}) : Prop :=
+@[expose] def Puts (C D p d t v : ZFSet.{u}) : Prop :=
   ∃ q ∈ C, CondLe q p ∧ ZFSet.pair q v ∈ D ∧ ∃ b G, q = ZFSet.pair b G ∧
     (∀ e ∈ b, LevLe e d) ∧ Free t b
 
-private theorem pureDelta0_puts (C D p d t v : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+theorem pureDelta0_puts (C D p d t v : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     Puts (ρ C) (ρ D) (ρ p) (ρ d) (ρ t) (ρ v)) :=
   (PureDelta0.bex C ((pureDelta0_condLe 0 (p + 1)).and ((PureDelta0.pair_mem 0 (v + 1) (D + 1)).and
     (PureDelta0.bex_pair 0 ((PureDelta0.ball 1 (pureDelta0_levLe 0 (d + 4))).and

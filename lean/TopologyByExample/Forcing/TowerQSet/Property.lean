@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.TowerQSet.Poset
 public import TopologyByExample.Forcing.TowerQSet.Ultrafilter
 public import TopologyByExample.Forcing.HechlerIteration.Book
-import all TopologyByExample.Forcing.HechlerQSet.Poset
+import TopologyByExample.Forcing.HechlerQSet.Poset
 
 /-!
 # The first-order property of the Laver-Prikry iterands

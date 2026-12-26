@@ -7,9 +7,10 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.Coordinate
 import TopologyByExample.Forcing.PartitionTight.ForceMix
-import all TopologyByExample.Forcing.PartitionTight.ForceMix
-import all TopologyByExample.Forcing.PartitionTight.Tail
+import TopologyByExample.Forcing.PartitionTight.Tail
 import TopologyByExample.Forcing.LaverHitting.Successor
+import TopologyByExample.Forcing.CanjarIteration.Definable
+import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!
 # Choosing the last value by one name

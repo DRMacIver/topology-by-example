@@ -13,7 +13,7 @@ import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.QSetIteration.Truth
 import TopologyByExample.Forcing.TreePoset.Model
-import all TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
+import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
 
 /-!
 # The splitting diamond after an iteration which meets traces

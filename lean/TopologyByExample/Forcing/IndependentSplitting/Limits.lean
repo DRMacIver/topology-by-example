@@ -30,6 +30,7 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel CccPrecaliber
+open TopologyByExample.Forcing (isOrdinal_omega)
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {A c U V O e g s r h : ZFSet.{u}}
 
@@ -157,7 +158,7 @@ theorem exists_hasLimits (hCH : CHIn N) (hi : IsIndexing (aleph1In N) e) (he : e
   have hE : E ∈ N := pairSep_mem (by tvdef [hR]) hO hw
   have hEm {δ j : ZFSet.{u}} (hδ : δ ∈ aleph1In N) (hj : j ∈ ZFSet.omega.{u}) :
       ZFSet.pair δ j ∈ E ↔ ¬ Reaches N A c e g δ j :=
-    Filling.pair_mem_pairSep.trans (by simp [hδ, hj])
+    pair_mem_pairSep.trans (by simp [hδ, hj])
   obtain ⟨U, hU, hUb, T, hT, hTU, hTm, hTE⟩ := exists_ultraBase hCH hE
   refine ⟨U, hU, hUb, fun s hsK r hrK h hh hb hcov W hW ht ↦ ?_⟩
   have hs := hK hsK
@@ -173,7 +174,7 @@ theorem exists_hasLimits (hCH : CHIn N) (hi : IsIndexing (aleph1In N) e) (he : e
     have h1 : ZFSet.omega.{u} ∈ insert ZFSet.omega.{u} ZFSet.omega := ZFSet.mem_insert _ _
     rw [h] at h1
     exact hw0 h1
-  have hVm {i η : ZFSet.{u}} : ZFSet.pair i η ∈ V ↔ _ := Filling.pair_mem_pairSep
+  have hVm {i η : ZFSet.{u}} : ZFSet.pair i η ∈ V ↔ _ := pair_mem_pairSep
   have hVs : ∀ η ∈ aleph1In N, ZFSet.pair ZFSet.omega η ∈ V ↔ η ∈ s := fun η hη ↦
     hVm.trans (by simp [hη, omega_mem_slots, hw0, hw3.symm])
   have hVr : ∀ η ∈ aleph1In N, ZFSet.pair (insert ZFSet.omega ZFSet.omega) η ∈ V ↔ η ∈ r :=

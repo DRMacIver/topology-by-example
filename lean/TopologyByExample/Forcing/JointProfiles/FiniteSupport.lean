@@ -24,12 +24,11 @@ import TopologyByExample.Forcing.Universe.AllLargePower
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import all TopologyByExample.Forcing.CanjarIteration.Model
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerIteration.Model
-import all TopologyByExample.Forcing.HechlerSouslin.Model
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerIteration.Model
+import TopologyByExample.Forcing.HechlerSouslin.Model
 
 /-!
 # Finite-support iterations with their profiles
@@ -62,7 +61,7 @@ theorem continuumEqAleph2In_of_ccc {M : CTM.{u}} (hCH : CHIn M.carrier)
   ⟨hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem h,
     (ccc_aleph2In_eq M P hccc hG).symm ▸
       b3_ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
-        (b3_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hP hG⟩
+        (b2_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hP hG⟩
 
 /-! ### Random forcing -/
 

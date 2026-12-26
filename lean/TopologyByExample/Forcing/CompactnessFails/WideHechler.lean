@@ -11,10 +11,10 @@ import TopologyByExample.Forcing.Miller.Definable
 import TopologyByExample.Forcing.PartitionTight.Uniform
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.HechlerIteration.Reals
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Iterations of Hechler forcing with a large continuum
@@ -90,7 +90,7 @@ theorem exists_isCopy_of_power {O : ZFSet.{u}} (h1 : O ∈ N) (hωO : ZFSet.omeg
   have hR : R ∈ N := by
     have hraw := PureDelta0.bex.{u} 1 (PureDelta0.bex 2 ((PureDelta0.isPair 1 0 2).and
       (PureDelta0.bex 4 (PureDelta0.bex 5 (PureDelta0.bex 7 (PureDelta0.bex 8
-        ((code 5 3 1 10).and ((code 4 2 0 10).and (delta0_le 11 8 2 3 1 0)))))))))
+        ((pair_pair_mem 5 3 1 10).and ((pair_pair_mem 4 2 0 10).and (delta0_le 11 8 2 3 1 0)))))))))
     refine sep_mem_of_definable ((hraw.toDefinable1 (M := N) [O, FS, F, e, ZFSet.omega]
       fun z hz ↦ ?_).of_iff fun p hp ↦ ?_) (prod_mem h1 h1)
     · simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
@@ -122,7 +122,7 @@ theorem exists_isCopy_of_power {O : ZFSet.{u}} (h1 : O ∈ N) (hωO : ZFSet.omeg
         s, hs, t, ht, φ, hφ, ψ, hψ, h, h', hle⟩
 
 /-- There is a set of natural numbers which is infinite and has an infinite complement. -/
-private theorem exists_often : ∃ E ∈ N, Often (· ∈ E) ∧ Often (· ∉ E) := by
+theorem exists_often : ∃ E ∈ N, Often (· ∈ E) ∧ Often (· ∉ E) := by
   obtain ⟨φ, hφ⟩ := CreatureQSet.exists_width_of_primrec (V := N)
     (Primrec.nat_iff.mp (Primrec.nat_mod.comp .id (.const 2)))
   have hφN := hφ.mem
@@ -155,7 +155,7 @@ variable {M : CTM.{u}} (I : Frame M.carrier)
         (I.eval (apply book β) (genericSet (I.before hb hbf hβ) K)) I.W e
 
 /-- A stage whose iterand is a copy of Hechler forcing. -/
-private theorem hechler_stage {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+theorem hechler_stage {book : ZFSet.{u}} (hb : book ∈ M.carrier)
     (hbf : ZFSet.IsFunc I.L I.names book) {β : ZFSet.{u}} (hβ : β ∈ I.L)
     (hc : ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hβ) K),
       ∃ e ∈ (M.extend _ hK).carrier, IsCopy (M.extend _ hK).carrier

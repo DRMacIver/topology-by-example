@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarIteration.Bounding
-import all TopologyByExample.Forcing.CanjarIteration.Bounding
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.HechlerIteration.Preserve
-import all TopologyByExample.Forcing.HechlerIteration.Reals
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.HechlerIteration.Preserve
+import TopologyByExample.Forcing.HechlerIteration.Reals
 
 /-!
 # Iterations of orders which keep an unbounded family
@@ -104,7 +103,7 @@ private theorem keepingStep {B β : ZFSet.{u}} (hB : B ∈ M.carrier) (hβ : β 
         (genericSet (FSBook.before M hb hbf hβ) (FSCond.res M.carrier G β)))) :
     Unbounded (M.extend _ hG).carrier (aleph1In M.carrier) B := by
   intro D₀ hD₀ htot
-  obtain ⟨Γ, hΓ, hΓD, -⟩ := exists_code M hb hbf hα hG hD₀
+  obtain ⟨Γ, hΓ, hΓD, -⟩ := exists_pairCode M hb hbf hα hG hD₀
   let P := fsIterPoset M.carrier book hb hbf (insert β β) hα
   let K := FSCond.res M.carrier G β
   let N := (M.extend _ hK).carrier

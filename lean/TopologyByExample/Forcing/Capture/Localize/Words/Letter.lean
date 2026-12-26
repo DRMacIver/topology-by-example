@@ -105,8 +105,8 @@ theorem letter_borel (I : C.Iter f i) (J : C.Iter f j) (hi : i ⊆ j)
   refine CaptureBorel.borel_congr hx hm hd ho fun G hg t ht' ↦ ?_
   constructor
   · rintro ⟨p, hp, ha⟩
-    exact ⟨_, hp, Filling.pair_mem_pairSep.mpr ⟨hg.subset hp, ht', hd.forces ha⟩⟩
+    exact ⟨_, hp, pair_mem_pairSep.mpr ⟨hg.subset hp, ht', hd.forces ha⟩⟩
   rintro ⟨p, hp, ha⟩
-  exact (Filling.pair_mem_pairSep.mp ha).2.2.truth hD (trans ht ht') hg hp
+  exact (pair_mem_pairSep.mp ha).2.2.truth hD (trans ht ht') hg hp
 
 end TopologyByExample.Forcing.CaptureWords

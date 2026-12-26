@@ -22,9 +22,9 @@ import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.Unpredictable.LastStep
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.RandomExtension.Model
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.RandomExtension.Model
+import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # Models with a Souslin tree in which Borel guesses are missed

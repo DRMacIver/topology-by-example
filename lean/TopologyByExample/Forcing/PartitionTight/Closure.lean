@@ -132,7 +132,7 @@ theorem ball (ht : BTerm N t) {Q : ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
     (h : BDef N (fun ρ ↦ Q (ρ 0) (fun i ↦ ρ (i + 1)))) : BDef N (fun ρ ↦ ∀ x ∈ t ρ, Q x ρ) :=
   (bex ht (Q := fun x ρ ↦ ¬ Q x ρ) h.not).not.of_iff fun _ ↦ by simp
 
-private theorem atom {A : ℕ → ℕ → ℕ → ℕ → (ℕ → ZFSet.{u}) → Prop}
+theorem atom {A : ℕ → ℕ → ℕ → ℕ → (ℕ → ZFSet.{u}) → Prop}
     {B : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
     (hA : ∀ i j k l, PureDelta0 (A i j k l)) (hB : ∀ i j k l ρ, A i j k l ρ ↔
       B (ρ i) (ρ j) (ρ k) (ρ l)) (ht : BTerm N t) (hs : BTerm N s) (hr : BTerm N r)

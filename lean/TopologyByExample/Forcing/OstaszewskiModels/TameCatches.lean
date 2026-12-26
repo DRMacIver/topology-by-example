@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.OstaszewskiModels.Width
 import TopologyByExample.Forcing.Internal.Selector
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.MixedIteration.Basic
-import all TopologyByExample.Forcing.Constructible.Axioms
+import TopologyByExample.Forcing.Constructible.Axioms
 
 /-!
 # Tame posets keep catching families with spines
@@ -73,7 +73,7 @@ theorem Runs.Tame.keepsCatching {N : Set ZFSet.{u}} [TransitiveModel N] {I r E R
   have hD' : D' ∈ N := pairSep_mem (by unfold Definable2; definable_terms) hW hW
   have hDm {ξ x : ZFSet.{u}} (hξ : ξ ∈ A) (hx : x ∈ aleph1In N) :
       ZFSet.pair ξ x ∈ D' ↔ ZFSet.pair (apply g ξ) x ∈ D := by
-    refine Filling.pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨ZFSet.sep_subset hξ, hx, _,
+    refine pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨ZFSet.sep_subset hξ, hx, _,
       apply_mem_codomain hgf hξ, hgp hξ, h⟩⟩
     rintro ⟨-, -, z, -, hz, h⟩
     rwa [apply_eq_of_mem hgi hz]

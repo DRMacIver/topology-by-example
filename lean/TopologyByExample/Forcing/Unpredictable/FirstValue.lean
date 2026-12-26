@@ -69,7 +69,7 @@ include hψ
 
 theorem pair_mem_onBase : ZFSet.pair (ZFSet.pair n i) z ∈ onBase ψ ↔
     ∃ j, z = ZFSet.pair n j ∧ Tr exchange n i j := by
-  rw [onBase, RandomGuess.pair_mem_pairSep]
+  rw [onBase, pair_mem_pairSep]
   constructor
   · rintro ⟨-, -, ⟨n', -, i', -, j, -, h1, rfl, h2⟩ | h⟩
     · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h1
@@ -82,7 +82,7 @@ theorem pair_mem_onBase : ZFSet.pair (ZFSet.pair n i) z ∈ onBase ψ ↔
 
 theorem number_mem_onBase (hc : c ∈ ZFSet.omega) :
     ZFSet.pair c z ∈ onBase ψ ↔ ZFSet.pair c z ∈ ψ := by
-  rw [onBase, RandomGuess.pair_mem_pairSep]
+  rw [onBase, pair_mem_pairSep]
   constructor
   · rintro ⟨-, -, ⟨n, -, i, -, j, -, rfl, -⟩ | h⟩
     exacts [absurd hc pair_notMem_omega, h]
@@ -101,13 +101,13 @@ theorem onBase_isInvolution : IsInvolution base (onBase ψ) where
     · obtain ⟨w, hw⟩ := hψ.total z hz
       exact ⟨w, (number_mem_onBase hψ hz).mpr hw⟩
   unique {z w w'} h h' := by
-    rcases mem_base.mp (RandomGuess.pair_mem_pairSep.mp h).1 with ⟨n, hn, i, hi, rfl⟩ | hz
+    rcases mem_base.mp (pair_mem_pairSep.mp h).1 with ⟨n, hn, i, hi, rfl⟩ | hz
     · obtain ⟨j, rfl, hj⟩ := (pair_mem_onBase hψ).mp h
       obtain ⟨j', rfl, hj'⟩ := (pair_mem_onBase hψ).mp h'
       rw [exchange_isLevelwise.unique hj hj']
     · exact hψ.unique ((number_mem_onBase hψ hz).mp h) ((number_mem_onBase hψ hz).mp h')
   symm {z w} h := by
-    rcases mem_base.mp (RandomGuess.pair_mem_pairSep.mp h).1 with ⟨n, hn, i, hi, rfl⟩ | hz
+    rcases mem_base.mp (pair_mem_pairSep.mp h).1 with ⟨n, hn, i, hi, rfl⟩ | hz
     · obtain ⟨j, rfl, hj⟩ := (pair_mem_onBase hψ).mp h
       exact (pair_mem_onBase hψ).mpr ⟨i, rfl, exchange_isLevelwise.symm hj⟩
     · have h := (number_mem_onBase hψ hz).mp h
@@ -199,7 +199,7 @@ theorem idω_mem : idω.{u} ∈ V := pairSep_mem (by zfdef) omega_mem omega_mem
 
 omit [TransitiveModel V] in
 theorem mem_idω : ZFSet.pair c d ∈ idω ↔ c ∈ ZFSet.omega ∧ c = d := by
-  rw [idω, RandomGuess.pair_mem_pairSep]
+  rw [idω, pair_mem_pairSep]
   exact ⟨fun h ↦ ⟨h.1, h.2.2⟩, fun h ↦ ⟨h.1, h.2 ▸ h.1, h.2⟩⟩
 
 theorem idω_isInvolution : IsInvolution ZFSet.omega idω.{u} where

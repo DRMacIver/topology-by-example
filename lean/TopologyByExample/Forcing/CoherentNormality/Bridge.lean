@@ -5,13 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.SplittingCompacta.Bridge
 public import TopologyByExample.Forcing.CoherentNormality.Finite
 public import TopologyByExample.Forcing.CoherentNormality.Principles
 import TopologyByExample.Forcing.Internal.Naturals
 import TopologyByExample.Forcing.Layer011
 import TopologyByExample.Forcing.Layer013
 import TopologyByExample.Forcing.Layer014
-import all TopologyByExample.Forcing.SplittingCompacta.Bridge
 
 /-!
 # The colouring and separation principles in the universe
@@ -34,23 +34,25 @@ open TransitiveModel Set OrdinalCombinatorics
 /-- The code of a countable ordinal. -/
 local notation "cod" => SplittingCompacta.val
 
-private abbrev U : Set ZFSet.{0} := Set.univ
+/-- The universe as a transitive model. -/
+public abbrev U : Set ZFSet.{0} := Set.univ
 
-private abbrev W : ZFSet.{0} := aleph1In U
+/-- The first uncountable cardinal of the universe. -/
+public abbrev W : ZFSet.{0} := aleph1In U
 
 private theorem mem_omega (x : ZFSet.{0}) : x ∈ ZFSet.omega ↔ ∃ n : ℕ, zfNat n = x :=
   mem_omega_iff.trans (exists_congr fun _ ↦ eq_comm)
 
 private theorem val_mem (a : OmegaOne) : cod a ∈ W := (mem_aleph1 _).mpr ⟨a, rfl⟩
 
-private theorem forall_W {P : ZFSet.{0} → Prop} : (∀ x ∈ W, P x) ↔ ∀ a, P (cod a) :=
+public theorem forall_W {P : ZFSet.{0} → Prop} : (∀ x ∈ W, P x) ↔ ∀ a, P (cod a) :=
   ⟨fun h a ↦ h _ (val_mem a), fun h x hx ↦ let ⟨a, ha⟩ := (mem_aleph1 x).mp hx; ha ▸ h a⟩
 
-private theorem exists_W {P : ZFSet.{0} → Prop} : (∃ x ∈ W, P x) ↔ ∃ a, P (cod a) :=
+public theorem exists_W {P : ZFSet.{0} → Prop} : (∃ x ∈ W, P x) ↔ ∃ a, P (cod a) :=
   ⟨fun ⟨x, hx, h⟩ ↦ let ⟨a, ha⟩ := (mem_aleph1 x).mp hx; ⟨a, ha ▸ h⟩,
     fun ⟨a, h⟩ ↦ ⟨_, val_mem a, h⟩⟩
 
-private theorem forall_val {P : ZFSet.{0} → Prop} {d : OmegaOne} :
+public theorem forall_val {P : ZFSet.{0} → Prop} {d : OmegaOne} :
     (∀ x ∈ cod d, P x) ↔ ∀ b < d, P (cod b) :=
   ⟨fun h _ hb ↦ h _ (val_mem_val.mpr hb),
     fun h _ hx ↦ let ⟨b, hb, he⟩ := SplittingCompacta.mem_val.mp hx
@@ -61,10 +63,10 @@ private theorem forall_enc {P : ZFSet.{0} → Prop} {A : Set OmegaOne} :
   ⟨fun h b hb ↦ h _ (mem_enc.mpr ⟨b, hb, rfl⟩), fun h _ hx ↦ let ⟨b, hb, he⟩ := mem_enc.mp hx
     he ▸ h b hb⟩
 
-private theorem enc_subset (A : Set OmegaOne) : enc cod A ⊆ W :=
+public theorem enc_subset (A : Set OmegaOne) : enc cod A ⊆ W :=
   forall_enc.mpr fun b _ ↦ val_mem b
 
-private theorem forall_sub {P : ZFSet.{0} → Prop} :
+public theorem forall_sub {P : ZFSet.{0} → Prop} :
     (∀ A ∈ U, A ⊆ W → P A) ↔ ∀ A : Set OmegaOne, P (enc cod A) :=
   ⟨fun h A ↦ h _ (mem_univ _) (enc_subset A), fun h _ _ hA ↦
     enc_read (g := cod) (fun x hx ↦ (mem_aleph1 x).mp (hA hx)) ▸ h _⟩
@@ -145,7 +147,7 @@ private theorem exists_fun {P : ZFSet.{0} → Prop} : (∃ c ∈ U, ZFSet.IsFunc
   · rintro ⟨c, h⟩
     exact ⟨_, mem_univ _, isFunc_graphCode val_injective mem_aleph1 mem_omega c, h⟩
 
-private theorem exists_fun' {P : ZFSet.{0} → Prop} : (∃ c ∈ U, ZFSet.IsFunc W W c ∧ P c) ↔
+public theorem exists_fun' {P : ZFSet.{0} → Prop} : (∃ c ∈ U, ZFSet.IsFunc W W c ∧ P c) ↔
     ∃ c : OmegaOne → OmegaOne, P (graphCode cod cod c) := by
   constructor
   · rintro ⟨c, -, hc, h⟩

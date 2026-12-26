@@ -11,7 +11,7 @@ import TopologyByExample.Forcing.MixedIteration.Base
 import TopologyByExample.Forcing.MixedIteration.Posets
 import TopologyByExample.Forcing.MixedIteration.Souslin
 import TopologyByExample.Forcing.RandomExtension.Borel
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 
 /-!
 # A model of Martin's axiom for filling posets

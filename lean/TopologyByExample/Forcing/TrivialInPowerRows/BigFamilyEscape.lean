@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.FilterMiller.Decide
 import TopologyByExample.Forcing.FilterMiller.Proper
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.TreePoset.Model
-import all TopologyByExample.Forcing.ProperModels.BigFamilyRows
+import TopologyByExample.Forcing.ProperModels.BigFamilyRows
 
 /-!
 # The forcing with big families keeps escapes

@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.ColumnModels.ContinuumReadings
 public import TopologyByExample.Forcing.ColumnModels.RandomSystem
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.RandomExtension.Model
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.RandomExtension.Model
 
 /-!
 # Adding `μ⁺` random reals
@@ -36,7 +36,7 @@ section Arithmetic
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {A μ : ZFSet.{u}}
 
 /-- If `2 ^ μ ≤ μ⁺`, there are at most `μ⁺` functions from a set of size at most `μ` to `μ⁺`. -/
-private theorem funsIn_succ_le (hμ : μ ∈ M) (hμc : IsCardinalIn M μ) (hω : ZFSet.omega ⊆ μ)
+theorem funsIn_succ_le (hμ : μ ∈ M) (hμc : IsCardinalIn M μ) (hω : ZFSet.omega ⊆ μ)
     (hp : HasInjectionIn M (powersetIn M μ) (cardSuccIn M μ)) (hA : A ∈ M)
     (hAμ : HasInjectionIn M A μ) :
     HasInjectionIn M (funsIn M A (cardSuccIn M μ)) (cardSuccIn M μ) := by

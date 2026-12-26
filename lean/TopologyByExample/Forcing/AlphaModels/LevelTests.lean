@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.AlphaModels.FairGround
 import TopologyByExample.Forcing.AlphaModels.FairNames
 import TopologyByExample.Forcing.Internal.Club
-import all TopologyByExample.Forcing.AlphaModels.FairModel
+import TopologyByExample.Forcing.AlphaModels.FairModel
 
 /-!
 # Countably many tests for a relation between stems and measures

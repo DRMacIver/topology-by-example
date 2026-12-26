@@ -10,8 +10,8 @@ public import TopologyByExample.Forcing.HechlerQSet.Separate
 public import TopologyByExample.Forcing.HittingRows.AvoidRows
 import TopologyByExample.Forcing.SouslinFree.Countable.TreeStep
 import TopologyByExample.Forcing.HittingRows.Iteration
-import all TopologyByExample.Forcing.BoundedQSet.Tasks
-import all TopologyByExample.Forcing.HechlerQSet.Separate
+import TopologyByExample.Forcing.BoundedQSet.Tasks
+import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
 # Uncountable `Q`-sets in tame countable support iterations

@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.Universe.Borel
-import all TopologyByExample.Forcing.JointProfiles.QSets
+import TopologyByExample.Forcing.JointProfiles.QSets
 
 /-!
 # Uncountable `Q`-sets and countably compact dense systems without Souslin trees

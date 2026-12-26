@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Layer028
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # Codes for relations on the natural numbers, and increasing families
@@ -67,7 +67,7 @@ theorem Hits.up {O B ξ η : ZFSet.{u}} {P : ZFSet.{u} → ZFSet.{u} → Prop}
   exact ⟨n, hn, fun x hx ↦ hmn (zfNat_subset_iff.mpr (le_max_left a b) hx), v, hv, hP,
     hkB n hn (fun x hx ↦ hmn (zfNat_subset_iff.mpr (le_max_right a b) hx)) v h⟩
 
-private theorem pair_apply {f a b x : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (hx : x ∈ a) :
+theorem pair_apply {f a b x : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (hx : x ∈ a) :
     ZFSet.pair x (apply f x) ∈ f := by
   obtain ⟨y, hy, -⟩ := hf.2 x hx
   rwa [apply_eq_of_mem (isFunction_of_isFunc hf) hy]

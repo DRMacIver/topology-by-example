@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.PartitionForcing.Test
 public import TopologyByExample.Forcing.Miller.Stage
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.LaverModel
+import TopologyByExample.Forcing.Examples.LaverModel
 
 /-!
 # Names for the forcing at a stage

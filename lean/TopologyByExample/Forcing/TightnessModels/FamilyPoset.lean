@@ -12,9 +12,10 @@ import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.CreatureQSet.Proper
 import TopologyByExample.Forcing.CreatureTower.Facts
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.CreatureQSet.Params
+import TopologyByExample.Forcing.CreatureQSet.Params
 import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.FilterLaver.CoidealTree
+import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Posets which code relations on the differences of a tower, given by a formula
@@ -40,7 +41,6 @@ open CreatureTower hiding IndexOn MemOn
 open CreatureModel
 open CreatureQSet hiding Avoiding part part_mem
 open CoidealTree (pair_parts)
-open Hechler (code)
 
 variable {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N] {c g : ZFSet.{u}}
 
@@ -144,7 +144,7 @@ theorem pure_clubOn : PureFormula (ClubOn.{u}) := by
     | with_reducible exact h₂
     | with_reducible exact (PureDelta0.isFunc _ _ _).toPureFormula
     | with_reducible exact (PureDelta0.isPair _ _ _).toPureFormula
-    | with_reducible exact (code _ _ _ _).toPureFormula
+    | with_reducible exact (pair_pair_mem _ _ _ _).toPureFormula
     | with_reducible refine pure_ex ?_
     | with_reducible refine pure_all ?_
     | with_reducible refine pure_bex _ ?_

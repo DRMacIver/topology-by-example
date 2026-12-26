@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.BranchingTower.Separated
 import TopologyByExample.Forcing.PPoint.LimitPairs
 import TopologyByExample.Forcing.Internal.Selector
 import Mathlib.Order.Filter.Finite
-import all TopologyByExample.Forcing.BoundedQSet.Fusion
+import TopologyByExample.Forcing.BoundedQSet.Fusion
 
 /-!
 # Fusion with values in the submodel
@@ -330,7 +330,7 @@ private theorem limit_mem {j q : ZFSet.{u}} {t : ℕ → ZFSet.{u}}
     | base => exact h₀
     | succ i hni ih =>
       by_cases hki : Free e (a (i + 1)) (zfNat k)
-      · exact ⟨fun _ ↦ hki _ empty_mem_two, fun _ ↦ hki _ one_mem_two⟩
+      · exact ⟨fun _ ↦ hki _ empty_mem_zfNat_two, fun _ ↦ hki _ zfNat_one_mem_two⟩
       by_cases hf : Free e (a i) (zfNat k)
       · obtain ⟨h₂, h₃⟩ := hfol i k hkB hki hf
         exact ⟨fun hy h ↦ S.single (ha _) hkω h (h₂ ((h₁ i hni).mpr hy)),
@@ -385,7 +385,7 @@ private theorem limit_mem {j q : ZFSet.{u}} {t : ℕ → ZFSet.{u}}
     filter_upwards [hrow, ev_iff.mp (S.tower.2.1 l hl), Filter.eventually_ge_atTop (b 0)]
       with k h₁ h₂ hk hkA
     have hf := hqfree k hk (h₁ (h₂ hkA))
-    exact ⟨fun _ ↦ hf _ empty_mem_two, fun _ ↦ hf _ one_mem_two⟩
+    exact ⟨fun _ ↦ hf _ empty_mem_zfNat_two, fun _ ↦ hf _ zfNat_one_mem_two⟩
 
 /-- **Fusion.** Countably many requirements which can be met inside the submodel can be met by a
 single condition `q`: for each `n` there are a set `F` of at most `n` numbers and a condition `r`

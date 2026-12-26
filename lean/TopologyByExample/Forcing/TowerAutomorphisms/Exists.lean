@@ -33,7 +33,7 @@ open TransitiveModel IndependentSplitting
 variable {D : Code.{u}} {N : CTM.{u}}
 
 /-- The normal conditions form a set of the ground model. -/
-private theorem exists_normal_set (ok : D.Ok N.carrier) (B : Book N) :
+theorem exists_normal_set (ok : D.Ok N.carrier) (B : Book N) :
     ∃ Q ∈ N.carrier, ∀ p ∈ fsDomain N.carrier (aleph2In N.carrier), p ∈ Q ↔ Normal D p := by
   obtain ⟨P, hP, h⟩ := definable_normal ok B.index_top 0
   refine ⟨ZFSet.sep P (fsDomain N.carrier (aleph2In N.carrier)),

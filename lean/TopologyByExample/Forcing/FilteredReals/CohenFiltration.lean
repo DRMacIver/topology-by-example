@@ -13,7 +13,6 @@ import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.SplittingCompacta.Cohen
-import all TopologyByExample.Forcing.SplittingCompacta.Cohen
 import TopologyByExample.Forcing.UltrafilterTower.PPointTower
 
 /-!
@@ -257,12 +256,12 @@ private theorem mem_sub {β : ZFSet.{u}} (hβ : β ∈ M.carrier) (hβκ : β �
   constructor
   · rintro ⟨hp, h⟩
     rw [show apply (SplittingCompacta.inclusion hκ hβ hβκ).fn p = p from
-      SplittingCompacta.apply_id hp] at h
+      apply_idFunc hp] at h
     exact ⟨h, ((SplittingCompacta.sub_poset hκ hβ hβκ).mp hp).2⟩
   · rintro ⟨h, hp⟩
     have hp := (SplittingCompacta.sub_poset hκ hβ hβκ).mpr ⟨hG.subset h, hp⟩
     exact ⟨hp, by rwa [show apply (SplittingCompacta.inclusion hκ hβ hβκ).fn p = p from
-      SplittingCompacta.apply_id hp]⟩
+      apply_idFunc hp]⟩
 
 private theorem isGeneric_sub {β : ZFSet.{u}} (hβ : β ∈ M.carrier) (hβκ : β ⊆ κ)
     (hG : IsGeneric (cohenPoset M.carrier κ hκ) G) :

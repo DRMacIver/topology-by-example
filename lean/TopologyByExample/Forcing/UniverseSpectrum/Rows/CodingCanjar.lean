@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.CohenGround
-import all TopologyByExample.Forcing.CanjarQSet.Model
+import TopologyByExample.Forcing.CanjarQSet.Model
+import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
 # Coding with large splitting and small bounding

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 public import TopologyByExample.Forcing.SouslinExtension.Basic
-import all TopologyByExample.Forcing.SequentialModels.FarRelationIn
 import TopologyByExample.Forcing.SequentialModels.FarCore
 import TopologyByExample.Forcing.SequentialModels.DenseFamilies
 import TopologyByExample.Forcing.CoherentTree.Truth

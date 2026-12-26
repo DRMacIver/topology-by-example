@@ -14,7 +14,6 @@ import TopologyByExample.Forcing.Iteration.Succ
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Examples.MartinAxiom
 import TopologyByExample.Forcing.TreePoset.Stage
-import all TopologyByExample.Forcing.TreePoset.Stage
 
 /-!
 # Meeting all promises in an iteration

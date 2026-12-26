@@ -25,7 +25,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -107,7 +107,7 @@ variable (T : CSIterSpec M (aleph2In M.carrier))
 
 /-- The iteration which uses the coding forcing at the stages with a set to be coded, and the
 iterands of `T` at the others. -/
-@[expose] noncomputable def withCodes : CSIterSpec M (aleph2In M.carrier) :=
+noncomputable def withCodes : CSIterSpec M (aleph2In M.carrier) :=
   mix (spec M D hb) T (codes_mem hb)
 
 /-- A property of both kinds of iterands holds at all stages. -/

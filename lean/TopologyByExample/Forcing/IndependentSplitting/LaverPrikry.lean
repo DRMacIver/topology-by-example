@@ -10,8 +10,8 @@ public import TopologyByExample.Forcing.IndependentSplitting.ModelTrace
 public import TopologyByExample.Forcing.IndependentSplitting.Limits
 public import TopologyByExample.Forcing.TowerQSet.Poset
 import TopologyByExample.Forcing.MixedIteration.Basic
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.HechlerQSet.Poset
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.HechlerQSet.Poset
 
 /-!
 # The covering property after Laver-Prikry forcing
@@ -69,7 +69,7 @@ def HasPositiveLimits (N : Set ZFSet.{u}) [TransitiveModel N] (e h J : ZFSet.{u}
 
 theorem pair_mem_laverLe (hs : s ∈ FS.{u}) (hφ : φ ∈ F) (ht : t ∈ FS.{u}) (hψ : ψ ∈ F) :
     ZFSet.pair (ZFSet.pair s φ) (ZFSet.pair t ψ) ∈ laverLe F ↔ ALe s φ t ψ := by
-  refine Filling.pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨hs, hφ⟩,
+  refine pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨hs, hφ⟩,
     ZFSet.pair_mem_prod.mpr ⟨ht, hψ⟩, s, hs, φ, hφ, t, ht, ψ, hψ, rfl, rfl, h⟩⟩
   rintro ⟨-, -, _, -, _, -, _, -, _, -, h1, h2, h⟩
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h1
@@ -242,7 +242,7 @@ private theorem one_step (hF : IsAssignments N J F) (hpos : HasPositiveLimits N 
   have hg1 {k : ZFSet.{u}} (hk : k ∈ X) : apply g k ⊆ aleph1In N :=
     ((mem_powersetIn hO).mp (apply_mem_codomain hgf hk)).2
   have hVm {k η : ZFSet.{u}} (hk : k ∈ X) : ZFSet.pair k η ∈ V ↔ η ∈ apply g k := by
-    refine Filling.pair_mem_pairSep.trans ⟨fun ⟨_, _, W, _, h1, h2⟩ ↦
+    refine pair_mem_pairSep.trans ⟨fun ⟨_, _, W, _, h1, h2⟩ ↦
       apply_eq_of_mem hgF h1 ▸ h2, fun h1 ↦ ⟨hk, hg1 hk h1, _, apply_mem_codomain hgf hk,
         pair_apply_mem hgF ((dom_eq_of_isFunc hgf).symm ▸ hk), h1⟩⟩
   have hVs {k : ZFSet.{u}} (hk : k ∈ X) : {x | ZFSet.pair k x ∈ V} = {x | x ∈ apply g k} :=
@@ -315,7 +315,7 @@ theorem IsGenExt.laver_stationaryCoveringIn
       [FS, ZFSet.omega] (by simp [hFS, hw])).of_iff fun _ _ ↦ Iff.rfl)) (prod_mem hFS hw) hFS
   have hsnm {r k v : ZFSet.{u}} (hr : r ∈ FS.{u}) (hk : k ∈ ZFSet.omega.{u}) :
       ZFSet.pair (ZFSet.pair r k) v ∈ sn ↔ v = snoc r k := by
-    refine Filling.pair_mem_pairSep.trans ⟨?_, ?_⟩
+    refine pair_mem_pairSep.trans ⟨?_, ?_⟩
     · rintro ⟨-, -, r', -, k', -, h2, h3⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h2
       exact h3
@@ -330,7 +330,7 @@ theorem IsGenExt.laver_stationaryCoveringIn
       (htr : t ⊆ r) (h2 : Good N e h F Y r (apply f t)) (h3 : ZFSet.pair r k ∉ φs) :
       Good N e h F Y (snoc r k) (apply f t) := by
     by_contra h4
-    exact h3 (Filling.pair_mem_pairSep.mpr ⟨hr, hk, t, ht, htr, _, apply_mem_codomain hff ht,
+    exact h3 (pair_mem_pairSep.mpr ⟨hr, hk, t, ht, htr, _, apply_mem_codomain hff ht,
       (hfp ht).mpr rfl, h2, _, snoc_mem_finSeqs hr hk, (hsnm hr hk).mpr rfl, h4⟩)
   have hφs : φs ∈ F := by
     refine (hF.mem_iff _).mpr ⟨hφsN, Filling.pairSep_subset, fun r hr ↦ ?_⟩
@@ -349,15 +349,15 @@ theorem IsGenExt.laver_stationaryCoveringIn
             (hsnm hr hk).mp h2 ▸ h3, fun h2 ↦ ⟨hg, _, snoc_mem_finSeqs hr hk,
               (hsnm hr hk).mpr rfl, h2⟩⟩)
         · have hk := (ZFSet.mem_sep.mp hk).1
-          exact Filling.pair_mem_pairSep.mpr ⟨hk, snoc_mem_finSeqs hr hk, (hsnm hr hk).mpr rfl⟩
-        · obtain ⟨hk, -, h2⟩ := Filling.pair_mem_pairSep.mp hv
+          exact pair_mem_pairSep.mpr ⟨hk, snoc_mem_finSeqs hr hk, (hsnm hr hk).mpr rfl⟩
+        · obtain ⟨hk, -, h2⟩ := pair_mem_pairSep.mp hv
           exact (hsnm hr hk).mp h2
       · have : Bad t = ∅ := (ZFSet.eq_empty _).mpr fun k hk ↦ hg (ZFSet.mem_sep.mp hk).2.1
         exact this ▸ hF.empty
     refine hF.mem_of_finite (finite_initial hr) (f := Bad) (fun t ht ↦ hBad t ht.1)
       (sep_mem_of_definable (by tvdef) hw) fun k hk ↦ ?_
     obtain ⟨hk, hp⟩ := ZFSet.mem_sep.mp hk
-    obtain ⟨-, -, t, ht, htr, K, -, h2, h3⟩ := Filling.pair_mem_pairSep.mp hp
+    obtain ⟨-, -, t, ht, htr, K, -, h2, h3⟩ := pair_mem_pairSep.mp hp
     obtain rfl := (hfp ht).mp h2
     exact ⟨t, ⟨ht, htr⟩, ZFSet.mem_sep.mpr ⟨hk, h3⟩⟩
   have hle {s φ t ψ : ZFSet.{u}} := @pair_mem_laverLe F φ ψ s t

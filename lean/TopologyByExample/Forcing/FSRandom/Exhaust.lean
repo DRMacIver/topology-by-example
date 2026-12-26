@@ -6,10 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FSRandom.Real
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.FSRandom.TreeSpec
-import all TopologyByExample.Forcing.FSRandom.Real
+import TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.FSRandom.TreeSpec
 import TopologyByExample.Forcing.Internal.HTheta
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # Finite Exhaustion and Syntactic Cylinder Covering for FS-Iterated Random Forcing
@@ -55,7 +56,7 @@ theorem rndOfFinBool_mem_binSeqs {n : ℕ} (v : Fin n → Bool) :
     rndOfFinBool.{u} v ∈ rndBinSeqs.{u} :=
   mem_finSeqs.mpr ⟨zfNat n, zfNat_mem_omega n, rndOfFinBool_isFunc v⟩
 
-private theorem mem_rndLevel_mem_binSeqs {n : ℕ} {s : ZFSet.{u}}
+theorem mem_rndLevel_mem_binSeqs {n : ℕ} {s : ZFSet.{u}}
     (hs : s ∈ rndLevel (zfNat.{u} n)) : s ∈ rndBinSeqs.{u} :=
   mem_finSeqs.mpr ⟨zfNat n, zfNat_mem_omega n, (mem_rndLevel (zfNat_mem_omega n)).mp hs⟩
 

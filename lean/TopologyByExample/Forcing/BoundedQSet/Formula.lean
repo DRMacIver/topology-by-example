@@ -9,8 +9,9 @@ public import TopologyByExample.Forcing.PartitionForcing.Different.Nice
 public import TopologyByExample.Forcing.PartitionForcing.Names
 public import TopologyByExample.Forcing.Miller.ChainCondition
 import TopologyByExample.Forcing.Boolean.Inclusion
-import all TopologyByExample.Forcing.Examples.LaverModel
+import TopologyByExample.Forcing.Examples.LaverModel
 import TopologyByExample.Forcing.PartitionForcing.Spec
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # Iterands given by a formula and a bookkeeping function
@@ -443,7 +444,7 @@ theorem eval_eq {β : ZFSet.{u}} (hβ : β ∈ M.carrier) (P : ForcingPoset M.ca
   have h1 : (Q.eval hK).one = (E.stagePoset P hK hb hβ).one :=
     ((Q.eval_one hK).trans ((congrArg (val K) h₃).trans (val_check (ho ▸ hK.one_mem) _))).trans
       (E.poset_one _ _ _ _).symm
-  exact ForcingPoset.eq_of_data hp hl h1
+  exact ForcingPoset.ext_fields hp hl h1
 
 /-- A property of the posets in all models which contain `M` is supplied by the iterands. -/
 theorem supplies_spec {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}

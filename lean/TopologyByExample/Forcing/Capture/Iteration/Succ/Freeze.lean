@@ -39,7 +39,7 @@ def freeze (I : C.Iter f i) (y T E : ZFSet.{u}) :=
 /-- Membership in a column of the frozen event. -/
 theorem at_freeze : At (freeze I y T E) p t ↔ p ∈ I.poset.P ∧ t ∈ T ∧
     CaptureEvents.Forces I.augmented E (ZFSet.pair p y) t :=
-  Filling.pair_mem_pairSep
+  pair_mem_pairSep
 
 /-- Freezing an event gives an open code. -/
 theorem freeze_code (hy : y ∈ (C.sys.tail I.mem).P) (hT : T ∈ M.carrier) (he : E ∈ M.carrier) :

@@ -14,7 +14,7 @@ import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.QSetIteration.Limit
 import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.CompactnessFails.WideTables
-import all TopologyByExample.Forcing.RandomTreeIteration.Labels
+import TopologyByExample.Forcing.RandomTreeIteration.Labels
 
 /-!
 # Iterations of large posets that preserve catching with labels
@@ -231,7 +231,7 @@ private theorem catchesLabelled_limit {Z F r E α K : ZFSet.{u}} (hZ : Z ∈ M.c
     unfold Definable2
     definable_terms) hWK hZK
   have hAY {ξ y : ZFSet.{u}} (h : ZFSet.pair ξ y ∈ A) : ZFSet.pair ξ y ∈ Y := by
-    obtain ⟨hξ, hy, p, hp, hpD⟩ := Filling.pair_mem_pairSep.mp h
+    obtain ⟨hξ, hy, p, hp, hpD⟩ := pair_mem_pairSep.mp h
     exact (hYD _ (ZFSet.pair_mem_prod.mpr ⟨hξ, hy⟩)).mpr ⟨p, (hkm.mp hp).1, hpD⟩
   obtain ⟨η, y, hηy, e, he, hcov⟩ := h β hβ hKβ A hA (fun z hz ↦ by
     obtain ⟨ξ, hξ, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
@@ -243,7 +243,7 @@ private theorem catchesLabelled_limit {Z F r E α K : ZFSet.{u}} (hZ : Z ∈ M.c
           obtain ⟨ζ, hx⟩ := mem_dom.mp hx
           have h := ZFSet.pair_mem_prod.mp (((I.mem_conds hαM).mp (hG.subset hpG)).2.1 hx)
           exact hpd x h.1 ζ h.2 hx⟩
-      exact ⟨ξ, y, Filling.pair_mem_pairSep.mpr ⟨(ZFSet.mem_sep.mp hξ).1, hy, p,
+      exact ⟨ξ, y, pair_mem_pairSep.mpr ⟨(ZFSet.mem_sep.mp hξ).1, hy, p,
         hkm.mpr ⟨hpG, hpβ⟩, hpD⟩, hbξ⟩
   refine ⟨η, y, hAY hηy, e, he, fun O hO ha i hi ↦ ?_⟩
   obtain ⟨ξ, y', h1, h2⟩ := hcov O hO ha i hi

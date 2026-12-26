@@ -7,11 +7,11 @@ module
 
 public import TopologyByExample.Forcing.BoundedQSet.Extend
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import all TopologyByExample.Forcing.Examples.DominatingNumberBase
+import TopologyByExample.Forcing.Examples.DominatingNumberBase
 import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Universe.Properties
-import all TopologyByExample.Forcing.BoundedQSet.Ground
+import TopologyByExample.Forcing.BoundedQSet.Ground
 import Mathlib.Order.Interval.Finset.Nat
 
 /-!
@@ -44,7 +44,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V]
 /-- The step of the recursion: `y` meets all rows of `W` infinitely often, has large gaps with
 respect to the function with number `α`, and is almost contained in the previous terms, each of
 which contains infinitely many further points of each row of `W`. -/
-private def Step (W P q α r y : ZFSet.{u}) : Prop :=
+def Step (W P q α r y : ZFSet.{u}) : Prop :=
   (∀ c ∈ ZFSet.omega.{u}, ∀ m ∈ ZFSet.omega.{u}, ∃ k ∈ y, m ⊆ k ∧ ZFSet.pair c k ∈ W) ∧
   (∀ x ∈ y, ∀ z ∈ y, x ∈ z → ∀ w ∈ ZFSet.omega.{u},
     ZFSet.pair α (ZFSet.pair x w) ∈ q → w ∈ z) ∧
@@ -53,7 +53,7 @@ private def Step (W P q α r y : ZFSet.{u}) : Prop :=
     ∀ c ∈ ZFSet.omega.{u}, ∀ m ∈ ZFSet.omega.{u}, ∃ k ∈ a, m ⊆ k ∧ k ∉ y ∧ ZFSet.pair c k ∈ W
 
 /-- The step is possible at countable stages. -/
-private theorem exists_step {W q α r : ZFSet.{u}} (hW : W ∈ V) (hWi : InfiniteRows W)
+theorem exists_step {W q α r : ZFSet.{u}} (hW : W ∈ V) (hWi : InfiniteRows W)
     (hq : q ∈ V)
     (hqf : ∀ x ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u}, ∀ w ∈ ZFSet.omega.{u},
       ZFSet.pair α (ZFSet.pair x w) ∈ q → w = v)

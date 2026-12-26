@@ -6,13 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.Assembly
-import all TopologyByExample.Forcing.RandomKept.OneStep
+import TopologyByExample.Forcing.RandomKept.OneStep
 import TopologyByExample.Forcing.MeasuredModel.SetsOfNumbers
 import TopologyByExample.Forcing.MeasuredQSet.Tests
 import TopologyByExample.Forcing.PointKept.System
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.RandomGuess.CodeGeneric
-import all TopologyByExample.Forcing.RandomGuess.MergeTests
+import TopologyByExample.Forcing.RandomGuess.MergeTests
 import TopologyByExample.Forcing.MeasuredModel.Transfer
 import TopologyByExample.Forcing.RandomGuess.Submodel
 

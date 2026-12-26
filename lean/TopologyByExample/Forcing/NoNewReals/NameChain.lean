@@ -220,7 +220,7 @@ section Extend
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}} {θ T A Y K N : ZFSet.{u}}
 
-private theorem val_canonSet (hG : IsGeneric P G) (hY : ∀ z, z ∈ Y ↔
+theorem val_canonSet (hG : IsGeneric P G) (hY : ∀ z, z ∈ Y ↔
     ∃ N ∈ A, z = ZFSet.pair (genericSubmodelName P N) P.one) (x : ZFSet.{u}) :
     x ∈ val G Y ↔ ∃ N ∈ A, x = genericSubmodel P N G := by
   rw [mem_val]
@@ -232,7 +232,7 @@ private theorem val_canonSet (hG : IsGeneric P G) (hY : ∀ z, z ∈ Y ↔
   · rintro ⟨N, hN, rfl⟩
     exact ⟨_, _, (hY _).mpr ⟨N, hN, rfl⟩, hG.one_mem, rfl⟩
 
-private theorem isName_canonSet (hY : ∀ z, z ∈ Y ↔
+theorem isName_canonSet (hY : ∀ z, z ∈ Y ↔
     ∃ N ∈ A, z = ZFSet.pair (genericSubmodelName P N) P.one) : IsName P.P Y :=
   isName_iff.mpr fun z hz ↦ by
     obtain ⟨N, -, rfl⟩ := (hY z).mp hz

@@ -14,7 +14,7 @@ import TopologyByExample.Forcing.Examples.OCADefs
 import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Width
-import all TopologyByExample.Forcing.FanGuessing.Iteration
+import TopologyByExample.Forcing.FanGuessing.Iteration
 
 /-!
 # Extensions which predict first-order relations

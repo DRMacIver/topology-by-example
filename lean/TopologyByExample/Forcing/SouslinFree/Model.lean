@@ -5,20 +5,21 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.SouslinFree.Preserve
+public import TopologyByExample.Forcing.QSetIteration.Apply
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.Examples.MartinAxiom
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.MixedIteration.Souslin
-import TopologyByExample.Forcing.QSetIteration.Apply
 import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 import TopologyByExample.Forcing.SouslinFree.Ground
-import TopologyByExample.Forcing.SouslinFree.Preserve
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
+import TopologyByExample.Forcing.ProperIteration.Alternate
 
 /-!
 # Souslin's hypothesis with a large covering number and no uncountable `Q`-set
@@ -44,29 +45,24 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel UniverseProfile
+open ProperIteration (singleton_empty_mem)
 
 /-- Data for which every countable colouring of the required kind is linked. -/
-private noncomputable def plainData (M : Set ZFSet.{u}) [TransitiveModel M] : EscapeData.{u} where
+@[expose] noncomputable def plainData (M : Set ZFSet.{u}) [TransitiveModel M] : EscapeData.{u} where
   W := aleph1In M
   l := ZFSet.prod (aleph1In M) {∅}
   L := {∅}
   Z := {∅}
   F := {∅}
 
-private theorem singleton_empty_mem {M : Set ZFSet.{u}} [TransitiveModel M] :
-    ({∅} : ZFSet.{u}) ∈ M := by
-  have h : ({∅} : ZFSet.{u}) = zfNat.{u} 1 := by
-    ext x; simp [zfNat]
-  exact h ▸ trans omega_mem (zfNat_mem_omega 1)
-
-private theorem isFunc_const (W : ZFSet.{u}) : ZFSet.IsFunc W {∅} (ZFSet.prod W {∅}) :=
+theorem isFunc_const (W : ZFSet.{u}) : ZFSet.IsFunc W {∅} (ZFSet.prod W {∅}) :=
   ⟨fun _ h ↦ h, fun _ hx ↦ ⟨∅, ZFSet.pair_mem_prod.mpr ⟨hx, ZFSet.mem_singleton.mpr rfl⟩,
     fun _ h ↦ ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp h).2⟩⟩
 
 private theorem avoids_empty (y : ZFSet.{u}) : Avoids ∅ y :=
   fun _ h ↦ (ZFSet.notMem_empty _ h).elim
 
-private theorem plainData_in {M : Set ZFSet.{u}} [TransitiveModel M] :
+theorem plainData_in {M : Set ZFSet.{u}} [TransitiveModel M] :
     (plainData M).In M where
   W := aleph1In_mem
   l := prod_mem aleph1In_mem singleton_empty_mem
@@ -76,7 +72,7 @@ private theorem plainData_in {M : Set ZFSet.{u}} [TransitiveModel M] :
   func := isFunc_const _
 
 /-- For the trivial data a linked relation has a countable colouring. -/
-private theorem coloured_of_linked {M : Set ZFSet.{u}} [TransitiveModel M] {R c e : ZFSet.{u}}
+theorem coloured_of_linked {M : Set ZFSet.{u}} [TransitiveModel M] {R c e : ZFSet.{u}}
     (h : Linked (plainData M) R c e) : Coloured (aleph1In M) R c := by
   have he (ξ : ZFSet.{u}) (hξ : ξ ∈ aleph1In M) : ZFSet.pair ξ ∅ ∈ e := by
     obtain ⟨z, hz, -⟩ := h.label.2 ξ hξ
@@ -102,7 +98,7 @@ private theorem linkedPoset_of_countable {M N : Set ZFSet.{u}} [TransitiveModel 
     exact ⟨p, hpq.mem_left, Q.le_refl p hpq.mem_left, hpq⟩
 
 /-- A Souslin tree settles countably many questions. -/
-private theorem settlingPoset_souslinTree {N : Set ZFSet.{u}} [TransitiveModel N] {T I : ZFSet.{u}}
+theorem settlingPoset_souslinTree {N : Set ZFSet.{u}} [TransitiveModel N] {T I : ZFSet.{u}}
     (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T) (hI : I ∈ N) (hc : IsCountableIn N I) :
     SettlingPoset I (b3SouslinTreePoset T hTN hT) := by
   intro E hE hm p hp
@@ -117,7 +113,7 @@ private theorem settlingPoset_souslinTree {N : Set ZFSet.{u}} [TransitiveModel N
   exact h r hr hxr
 
 /-- The forcing axiom of the last model, for families of dense sets. -/
-private theorem exists_filter_dense {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}} {I : ZFSet.{u}}
+theorem exists_filter_dense {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}} {I : ZFSet.{u}}
     {s : Prop} (hr : B.Ready d I s) {G : Set ZFSet.{u}} (hG : IsGeneric (B.poset B.index_top) G)
     (Q : ForcingPoset (M.extend _ hG).carrier) (hccc : HasCCC (M.extend _ hG).carrier Q)
     (hQ1 : HasInjectionIn (M.extend _ hG).carrier Q.P (aleph1In (M.extend _ hG).carrier))

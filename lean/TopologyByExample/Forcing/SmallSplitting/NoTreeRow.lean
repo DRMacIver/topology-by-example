@@ -22,9 +22,9 @@ import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.SmallSplitting.CohenTwist
 import TopologyByExample.Forcing.SmallSplitting.IterationMartin
 import TopologyByExample.Forcing.SmallSplitting.MartinCardinals
-import all TopologyByExample.Forcing.Examples.LargeMAModel
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Examples.LargeMAModel
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Universe.QSet
 
 /-!
 # Large cardinal characteristics, no Souslin tree and a small splitting number

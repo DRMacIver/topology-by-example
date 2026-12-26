@@ -13,11 +13,10 @@ import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.HereditaryRows.ListedBook
 import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.SouslinFree.Ground
-import all TopologyByExample.Forcing.CoherentTree.Poset
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.HechlerSouslin.Stages
-import all TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.CoherentTree.Poset
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.HechlerSouslin.Stages
 
 /-!
 # Martin's axiom for the posets which keep two colouring posets ccc
@@ -284,7 +283,7 @@ private theorem Late.hasFilters (hL : Late B D) {G : Set ZFSet.{u}}
     rw [hcG, hcG, h1N] at hlk
     exact hlk.anti hKN
   obtain ⟨H, hH, hHs, hH0, hHu, hHd, hHm⟩ :=
-    b3_fsIter_stage_generic_filter M B.mem B.func hα (hL.good α hα) hG
+    fsIter_stage_generic_filter M B.mem B.func hα (hL.good α hα) hG
   rw [show fsEvalRel M.carrier (apply B.f α) _ = val G σ from hrel] at hHu hHd hHm
   obtain ⟨H', hH', h3, h4, h5, h6, h7⟩ := b3_fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlπ hED hH hHs
     hH0 hHd fun γ hγ ↦ by
@@ -358,7 +357,7 @@ private theorem Late.exists_clique (hL : Late B D) (hCH : CHIn M.carrier) {G : S
     · exact h
     · exact (h ⟨R, hR, hRa, e, he, hem⟩).elim
   obtain ⟨H, hH, hHs, -, -, hHd, hHm⟩ :=
-    b3_fsIter_stage_generic_filter M B.mem B.func hα (hL.good α hα) hG
+    fsIter_stage_generic_filter M B.mem B.func hα (hL.good α hα) hG
   have heN := hKN he
   have hWN := subset_genericExtension (B.poset B.index_top) hG.one_mem h1
   have hWK := hsK h1

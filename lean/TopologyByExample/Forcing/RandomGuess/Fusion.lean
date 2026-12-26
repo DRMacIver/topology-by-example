@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PPoint.LimitGeneric
 public import TopologyByExample.Forcing.PPoint.LimitSetup
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Iteration.Mix
 import TopologyByExample.Forcing.LaverHitting.LimitFusion

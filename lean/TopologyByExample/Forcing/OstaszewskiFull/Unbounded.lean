@@ -96,7 +96,7 @@ theorem IsFullIn.hasLimits (hf : IsFullIn V T) (h : IsDenseSystemIn V T) (hT : T
     fun _ _ ↦ Iff.rfl
   have hBm {F : ZFSet.{u}} : F ∈ B ↔ F ∈ Y ∧ {x | x ∈ F}.encard ≤ j := by
     refine ZFSet.mem_sep.trans (and_congr_right fun hF ↦ ?_)
-    rw [Filling.pair_mem_pairSep, ← hsize hF]
+    rw [pair_mem_pairSep, ← hsize hF]
     exact ⟨fun h ↦ h.2.2, fun h ↦ ⟨zfNat_mem_omega j, hF, h⟩⟩
   have hBs : B ⊆ finSets V := fun F hF ↦ hYs (hBm.mp hF).1
   have hu := usable_cut (fun _ _ _ hn _ hb ↦ h.nb_le hn hb) hK hTK hBK hCK hBs

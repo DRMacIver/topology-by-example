@@ -10,8 +10,8 @@ public import TopologyByExample.Forcing.JointProfiles.StrongPPointKept
 public import TopologyByExample.Forcing.PowerCollapse.Collapse
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.Layer028
-import all TopologyByExample.Forcing.MillerModels.CollapseReflection
-import all TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.MillerModels.CollapseReflection
+import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
 # Strong P-points after a collapse
@@ -67,8 +67,8 @@ private theorem definable_meets {V : Set ZFSet.{u}} [TransitiveModel V] {F i : Z
 private theorem exists_meets {τ F p₀ i ξ p : ZFSet.{u}}
     (h : Named M (collapseAleph2Poset M.carrier A hA) τ F p₀) (hi : i ∈ M.carrier)
     (hif : IsInjection (powersetIn M.carrier ZFSet.omega) (aleph2In M.carrier) i)
-    (hξ : ξ ∈ aleph2In M.carrier) (hp : p ∈ conds M.carrier A) (hpp : p₀ ⊆ p) :
-    ∃ r ∈ conds M.carrier A, p ⊆ r ∧ Meets M.carrier F i ξ r := by
+    (hξ : ξ ∈ aleph2In M.carrier) (hp : p ∈ collapseConds M.carrier A) (hpp : p₀ ⊆ p) :
+    ∃ r ∈ collapseConds M.carrier A, p ⊆ r ∧ Meets M.carrier F i ξ r := by
   let P := collapseAleph2Poset M.carrier A hA
   obtain ⟨K, hK, hpK⟩ := exists_generic M P hp
   have hpK₀ : p₀ ∈ K := hK.upward hpK h.cond ((poset_le_iff hA).mpr ⟨hp, h.cond, hpp⟩)
@@ -91,10 +91,10 @@ private theorem exists_meets {τ F p₀ i ξ p : ZFSet.{u}}
     · obtain ⟨B, hB, η, hη, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
       exact ZFSet.pair_mem_prod.mpr ⟨hB, hη⟩
     · obtain ⟨hBU, η, hη, hBη⟩ := ZFSet.mem_sep.mp hB
-      refine ⟨η, Filling.pair_mem_pairSep.mpr ⟨hB, hη, hBη⟩, fun ζ hζ ↦ ?_⟩
-      exact (isFunction_of_isFunc hif.1).2 _ _ _ (Filling.pair_mem_pairSep.mp hζ).2.2 hBη
-    · have h1 := (Filling.pair_mem_pairSep.mp h1).2.2
-      have h2 := (Filling.pair_mem_pairSep.mp h2).2.2
+      refine ⟨η, pair_mem_pairSep.mpr ⟨hB, hη, hBη⟩, fun ζ hζ ↦ ?_⟩
+      exact (isFunction_of_isFunc hif.1).2 _ _ _ (pair_mem_pairSep.mp hζ).2.2 hBη
+    · have h1 := (pair_mem_pairSep.mp h1).2.2
+      have h2 := (pair_mem_pairSep.mp h2).2.2
       exact hif.2 B (ZFSet.pair_mem_prod.mp (hif.1.1 h1)).1 D
         (ZFSet.pair_mem_prod.mp (hif.1.1 h2)).1 η (ZFSet.pair_mem_prod.mp (hif.1.1 h1)).2 h1 h2
   obtain ⟨Y, hY, hYC⟩ := hU.2 C hC ZFSet.sep_subset (hasInjectionIn_trans hC hξN aleph1In_mem hCi
@@ -137,13 +137,13 @@ theorem NoStrongPPointIn.collapseAleph2 (hM : NoStrongPPointIn M.carrier)
     (fun K hK ↦ (collapseAleph2_noNewAleph1Sequences M hA hK).aleph1In_eq) hG hU
   have hPM : powersetIn M.carrier ZFSet.omega ∈ M.carrier := powersetIn_mem omega_mem
   have h2 : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
-  have hCM : conds M.carrier A ∈ M.carrier := conds_mem hA
+  have hCM : collapseConds M.carrier A ∈ M.carrier := collapseConds_mem hA
   have hF := h.table
   obtain ⟨i, hi, hif⟩ := hc.2
   obtain ⟨c, hcM, hcf, hcq, hcm, hcR⟩ := exists_long_sequence hA (definable_meets hF hi) h.cond
     fun ξ hξ p hp hpp ↦ exists_meets hA h hi hif hξ hp hpp
   have hcP {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph2In M.carrier) := apply_mem_codomain hcf hξ
-  let V := ZFSet.sep (fun B ↦ ∃ ξ ∈ aleph2In M.carrier, ∃ r ∈ conds M.carrier A,
+  let V := ZFSet.sep (fun B ↦ ∃ ξ ∈ aleph2In M.carrier, ∃ r ∈ collapseConds M.carrier A,
     ZFSet.pair ξ r ∈ c ∧ ZFSet.pair r B ∈ F) (powersetIn M.carrier ZFSet.omega)
   have hV : V ∈ M.carrier := sep_mem_of_definable (by zfdef) hPM
   have hVm {B : ZFSet.{u}} : B ∈ V ↔ ∃ ξ ∈ aleph2In M.carrier, ZFSet.pair (apply c ξ) B ∈ F := by
@@ -165,7 +165,7 @@ theorem NoStrongPPointIn.collapseAleph2 (hM : NoStrongPPointIn M.carrier)
       ∃ Y ∈ V, ∀ B ∈ C, AlmostSubset Y B := by
     intro C hC hCV hC1
     obtain ⟨g, hg, hgf, hgs⟩ := Singular.select_rel hC h2
-      (R := fun B ξ ↦ (∃ η ∈ ξ, ZFSet.pair B η ∈ i) ∧ ∃ ζ ∈ ξ, ∃ r ∈ conds M.carrier A,
+      (R := fun B ξ ↦ (∃ η ∈ ξ, ZFSet.pair B η ∈ i) ∧ ∃ ζ ∈ ξ, ∃ r ∈ collapseConds M.carrier A,
         ZFSet.pair ζ r ∈ c ∧ ZFSet.pair r B ∈ F) (by zfdef) fun B hB ↦ by
         obtain ⟨hBP, ζ, hζ, r, hr, hcr, hrB⟩ := ZFSet.mem_sep.mp (hCV hB)
         obtain ⟨γ, hγ, h1, h2⟩ := exists_above (apply_mem_codomain hif.1 hBP) hζ

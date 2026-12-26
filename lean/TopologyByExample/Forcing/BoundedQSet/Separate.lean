@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 public import TopologyByExample.Forcing.BoundedQSet.Slalom
 public import TopologyByExample.Forcing.BoundedQSet.QSet
-import TopologyByExample.Forcing.PartitionForcing.Hereditary
 
 /-!
 # The generic function separates
@@ -91,7 +91,7 @@ theorem Setting.exists_separates (M : CTM.{u}) {B A e Y : ZFSet.{u}}
     · exact ZFSet.mem_sep.mpr ⟨hk, q, hgH.mpr hqH, h⟩
 
 /-- A small set remains small if a small set is added as an element. -/
-private theorem small_insert {V : Set ZFSet.{u}} [TransitiveModel V] {x E : ZFSet.{u}}
+theorem small_insert {V : Set ZFSet.{u}} [TransitiveModel V] {x E : ZFSet.{u}}
     (hx : x ∈ PartitionForcing.Small V) (hE : E ∈ PartitionForcing.Small V) :
     insert x E ∈ PartitionForcing.Small V := by
   have h2 := aleph2In_mem (M := V)

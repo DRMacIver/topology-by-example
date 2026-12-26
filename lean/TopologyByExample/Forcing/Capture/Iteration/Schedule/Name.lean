@@ -73,11 +73,11 @@ theorem slotName_val (C : Plan V) (T j a : ZFSet.{u}) {G : Set ZFSet.{u}} (h₀ 
   rw [mem_val, mem_decoded]
   constructor
   · rintro ⟨u, p, hp, hg, rfl⟩
-    obtain ⟨-, -, t, ht, rfl, h⟩ := Filling.pair_mem_pairSep.mp hp
+    obtain ⟨-, -, t, ht, rfl, h⟩ := pair_mem_pairSep.mp hp
     rw [val_check h₀']
     exact ⟨ht, p, hg, h⟩
   · rintro ⟨ht, p, hg, h⟩
-    exact ⟨_, p, Filling.pair_mem_pairSep.mpr
+    exact ⟨_, p, pair_mem_pairSep.mpr
       ⟨mem_checkN.mpr ⟨t, ht, rfl⟩, hg.1, t, ht, rfl, h⟩, hg, val_check h₀' t⟩
 
 end Plan

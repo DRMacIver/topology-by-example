@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MixedIteration.Basic
-import all TopologyByExample.Forcing.FSRandom.BoundingStep
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.FSRandom.BoundingStep
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Filling families in finite-support iterations
@@ -192,7 +192,7 @@ private theorem definable_eq_restrict (hβ : β ∈ M) (i j : ℕ) :
 
 include hb hbf in
 /-- The initial stage is filling. -/
-private theorem fillsRel_zero (h0 : (∅ : ZFSet.{u}) ∈ insert (aleph2In M) (aleph2In M))
+theorem fillsRel_zero (h0 : (∅ : ZFSet.{u}) ∈ insert (aleph2In M) (aleph2In M))
     (h : Fills M (aleph1In M) f) :
     FillsRel M (aleph1In M) f (fsDomain M ∅) (fsIterLe M book ∅) := by
   intro W hW hWs hu k hk
@@ -218,7 +218,7 @@ private theorem fillsRel_zero (h0 : (∅ : ZFSet.{u}) ∈ insert (aleph2In M) (a
 
 include hb hbf in
 /-- A successor stage is filling if the two-step iteration with an admissible iterand is. -/
-private theorem fillsRel_succ (hβ : β ∈ aleph2In M)
+theorem fillsRel_succ (hβ : β ∈ aleph2In M)
     (ih : FillsRel M (aleph1In M) f (fsDomain M β) (fsIterLe M book β))
     (hs : FSStageGood M β (fsIterLe M book β) (apply book β) →
       StageFills M f β (fsIterLe M book β) (apply book β)) :
@@ -328,7 +328,7 @@ private theorem fillsRel_succ (hβ : β ∈ aleph2In M)
 
 include hb hbf in
 /-- A limit stage is filling if all earlier stages are. -/
-private theorem fillsRel_limit (hf : IsFunction f)
+theorem fillsRel_limit (hf : IsFunction f)
     (hα : α ∈ insert (aleph2In M) (aleph2In M)) (h0 : α ≠ ∅) (hl : ∀ β ∈ α, insert β β ∈ α)
     (ih : ∀ β ∈ α, FillsRel M (aleph1In M) f (fsDomain M β) (fsIterLe M book β)) :
     FillsRel M (aleph1In M) f (fsDomain M α) (fsIterLe M book α) := by

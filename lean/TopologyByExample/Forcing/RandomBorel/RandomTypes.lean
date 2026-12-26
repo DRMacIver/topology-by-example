@@ -7,9 +7,8 @@ module
 
 public import TopologyByExample.Forcing.RandomBorel.RandomOpen
 import TopologyByExample.Forcing.FiniteNorm.Decide
-import all TopologyByExample.Forcing.RandomSouslin.Random
-import all TopologyByExample.Forcing.RandomBorel.RandomTable
-import all TopologyByExample.Forcing.RandomBorel.RandomOpen
+import TopologyByExample.Forcing.RandomSouslin.Random
+import TopologyByExample.Forcing.RandomBorel.RandomTable
 
 /-!
 # Types of names for numbers
@@ -24,7 +23,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 

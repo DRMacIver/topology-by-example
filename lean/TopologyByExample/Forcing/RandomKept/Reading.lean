@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.MeasuredQSet.Arith
 import TopologyByExample.Forcing.FilterMiller.Coding
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.RandomGuess.Weight
-import all TopologyByExample.Forcing.Proper.Laver
+import TopologyByExample.Forcing.Proper.Laver
 
 /-!
 # Pure extensions with convergent relative measures
@@ -166,7 +166,7 @@ theorem Near.le_add {m : ℕ} {w : Str} {e e' : ℝ} (hX : X ∈ laverP M) (h : 
   exact h1.trans (h'.upper q hq L hL)
 
 /-- Approximation of a real number by a multiple of a power of two. -/
-private theorem exists_dyadic (hx : 0 ≤ x) (n : ℕ) :
+theorem exists_dyadic (hx : 0 ≤ x) (n : ℕ) :
     ∃ i : ℕ, |(i : ℝ) / 2 ^ n - x| ≤ 2⁻¹ ^ n * 2⁻¹ := by
   refine ⟨⌊x * 2 ^ n + 2⁻¹⌋₊, ?_⟩
   have h0 : (0 : ℝ) < 2 ^ n := by positivity
@@ -227,14 +227,14 @@ def StrRel' (c L y : ℕ) : Prop :=
 def LoRel' (c k L : ℕ) : Prop :=
   ∃ m w n i, low m w n i = c ∧ (i : ℝ) / 2 ^ n - 2⁻¹ ^ k ≤ dens (strList L) w
 
-private theorem ar_strRel (hA : ArithClosed 𝒩) :
+theorem ar_strRel (hA : ArithClosed 𝒩) :
     Ar 𝒩 fun p : ℕ × ℕ × ℕ ↦ StrRel p.1 p.2.1 p.2.2 := by
   have h2 := primrec_place
   have h3 := primrec_strList
   unfold StrRel
   arith hA [h2, h3]
 
-private theorem ar_loRel (hA : ArithClosed 𝒩) :
+theorem ar_loRel (hA : ArithClosed 𝒩) :
     Ar 𝒩 fun p : ℕ × ℕ × ℕ ↦ LoRel p.1 p.2.1 p.2.2 := by
   have h2 := primrec_place
   have h3 := primrec_strList
@@ -242,7 +242,7 @@ private theorem ar_loRel (hA : ArithClosed 𝒩) :
     ((strList p.2.1, (place p.1).2.1), p.2.2, (place p.1).2.2, (place p.1).2.2))
       (by arith hA [h2, h3])
 
-private theorem ar_upRel (hA : ArithClosed 𝒩) :
+theorem ar_upRel (hA : ArithClosed 𝒩) :
     Ar 𝒩 fun p : ℕ × ℕ × ℕ ↦ UpRel p.1 p.2.1 p.2.2 := by
   have h2 := primrec_place
   have h3 := primrec_strList
@@ -252,13 +252,13 @@ private theorem ar_upRel (hA : ArithClosed 𝒩) :
   dsimp only [UpRel]
   rw [inv_pow, ← one_div, ← add_div, Nat.cast_add, Nat.cast_one]
 
-private theorem ar_strRel' (hA : ArithClosed 𝒩) :
+theorem ar_strRel' (hA : ArithClosed 𝒩) :
     Ar 𝒩 fun p : ℕ × ℕ × ℕ ↦ StrRel' p.1 p.2.1 p.2.2 := by
   have h3 := primrec_strList
   unfold StrRel' low
   arith hA [h3]
 
-private theorem ar_loRel' (hA : ArithClosed 𝒩) :
+theorem ar_loRel' (hA : ArithClosed 𝒩) :
     Ar 𝒩 fun p : ℕ × ℕ × ℕ ↦ LoRel' p.1 p.2.1 p.2.2 := by
   have h3 := primrec_strList
   have h1 : Ar 𝒩 fun p : (ℕ × ℕ × ℕ) × ℕ × Str × ℕ × ℕ ↦
@@ -351,7 +351,7 @@ def LowF (M : Set ZFSet.{u}) [TransitiveModel M] (I : Info.{u}) (E X c : ZFSet.{
           (∀ y ∈ ZFSet.omega, ZFSet.pair c (ZFSet.pair L y) ∈ I.s₁ → ZFSet.pair q y ∈ E) ∧
             ZFSet.pair c (ZFSet.pair n L) ∈ I.s₂
 
-private theorem codes_iff {ρ j p : ZFSet.{u}} {L m : ℕ} (hρ : ∀ c : ℕ, ZFSet.pair j
+theorem codes_iff {ρ j p : ZFSet.{u}} {L m : ℕ} (hρ : ∀ c : ℕ, ZFSet.pair j
     (ZFSet.pair (zfNat L) (zfNat c)) ∈ ρ ↔ ∃ s ∈ strList L, encode (m, s) = c) :
     (∀ c ∈ ZFSet.omega, ZFSet.pair j (ZFSet.pair (zfNat L) c) ∈ ρ → ZFSet.pair p c ∈ E) ↔
       ∀ s ∈ strList L, s ∈ Dc E m p := by
@@ -362,7 +362,7 @@ private theorem codes_iff {ρ j p : ZFSet.{u}} {L m : ℕ} (hρ : ∀ c : ℕ, Z
     obtain ⟨s, hs, rfl⟩ := (hρ _).mp hj
     exact h s hs
 
-private theorem strList_encode (L : List Str) : strList (encode L) = L := by simp [strList]
+theorem strList_encode (L : List Str) : strList (encode L) = L := by simp [strList]
 
 /-- The meaning of the first formula. -/
 theorem nearF_iff (hI : I.Correct M) {j i : ℕ} :

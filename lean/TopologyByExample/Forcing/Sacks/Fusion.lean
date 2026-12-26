@@ -229,7 +229,7 @@ theorem sacks_fusion {s : ZFSet.{u}} (hs : s ∈ M)
         (not_sacksHasSplitsOn_snoc_minSplit (hTree m) htm hdk empty_mem_zfNat_two)
     have h1T : snoc u (zfNat.{u} 1) ∈ T :=
       hKeep m (snoc u (zfNat.{u} 1)) huSpec.2.2.1.2
-        (not_sacksHasSplitsOn_snoc_minSplit (hTree m) htm hdk one_mem_zfNat_two)
+        (not_sacksHasSplitsOn_snoc_minSplit (hTree m) htm hdk zfNat_one_mem_two)
     have huT : u ∈ T := (hMemT u).mpr fun n =>
       (hTree n).prefix_mem ((hMemT _).mp h0T n) ((hTree m).subset_finSeqs huSpec.1)
         (subset_snoc u ∅)

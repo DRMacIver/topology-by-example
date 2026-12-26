@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.SouslinFree.Countable.Iterand
 public import TopologyByExample.Forcing.LaverHitting.SuccessorSwap
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Row tables in a two-step extension
@@ -52,7 +52,7 @@ private theorem row_mem {m : ZFSet.{u}} (hE : E ∈ M.carrier) (hf : F ∈ M.car
   have hl := P.le_mem
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   refine sep_mem_of_definable (((PureDelta0.bex 1 ((PureDelta0.bex_pair 1 (PureDelta0.bex 7
-      ((PureDelta0.pair_mem 2 0 9).and (pureDelta0_triple 0 6 3 10)))).and
+      ((PureDelta0.pair_mem 2 0 9).and (pair_pair_mem 0 6 3 10)))).and
         (PureDelta0.pair_mem 1 0 4))).toDefinable1
     [ZFSet.omega, m, F, P.P, P.le, E] ?_).of_iff fun _ _ ↦ Iff.rfl) (twoStepPoset M P Q).P_mem
   simp only [List.mem_cons, List.not_mem_nil, or_false]
@@ -60,7 +60,7 @@ private theorem row_mem {m : ZFSet.{u}} (hE : E ∈ M.carrier) (hf : F ∈ M.car
 
 /-- The second coordinates of a dense set of two-step conditions whose first coordinates belong
 to the generic filter are dense. -/
-private theorem swap_dense {D : ZFSet.{u}} (hd : D ∈ M.carrier) (hs : D ⊆ twoStepP M P Q)
+theorem swap_dense {D : ZFSet.{u}} (hd : D ∈ M.carrier) (hs : D ⊆ twoStepP M P Q)
     (hden : (twoStepPoset M P Q).IsDense D) :
     ∃ d, (∀ z, z ∈ d ↔ ∃ a b, ZFSet.pair a b ∈ D ∧ z = ZFSet.pair b a) ∧
       ∀ G (hG : IsGeneric P G), (Q.eval hG).IsDense (val G d) := by

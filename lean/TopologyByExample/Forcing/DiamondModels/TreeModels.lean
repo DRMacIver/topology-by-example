@@ -11,7 +11,7 @@ import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.BoundedLocalization.Models
 import TopologyByExample.Forcing.DiamondModels.MillerSplit
 import TopologyByExample.Forcing.JointProfiles.Iterations
-import all TopologyByExample.Forcing.JointProfiles.IterationPower
+import TopologyByExample.Forcing.JointProfiles.IterationPower
 import TopologyByExample.Forcing.DiamondModels.SacksSplit
 import TopologyByExample.Forcing.DiamondModels.SouslinStep
 

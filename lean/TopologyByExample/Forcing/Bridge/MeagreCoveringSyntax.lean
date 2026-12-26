@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.LindelofCones.Syntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.Layer007
 
 /-!
@@ -26,16 +26,19 @@ namespace TopologyByExample.Forcing.CichonSyntax
 
 open PureDelta0 SparseAgreementIn TransitiveModel
 
-private abbrev Z := ZFSet.{0}
+/-- Sets in the lowest universe. -/
+public abbrev Z := ZFSet.{0}
 
-private abbrev Body := Set Z → Z → Z → Z → Z → Prop
+/-- A condition on a transitive set and four sets. -/
+public abbrev Body := Set Z → Z → Z → Z → Z → Prop
 
 private def Expanded (E : Body) (M : Set Z) : Prop :=
   ∃ w ∈ M, w = ZFSet.omega ∧ ∃ κ ∈ M, PureFormula.AlephAt M w κ ∧ ∃ b ∈ M, b = zfNat 2 ∧
     ∃ C ∈ M, (∀ f ∈ M, f ∈ C ↔ ZFSet.IsFunc w b f) ∧
     ∃ S ∈ M, (∀ s ∈ M, s ∈ S ↔ ∃ n ∈ w, ZFSet.IsFunc n b s) ∧ E M w κ C S
 
-private def Expressible (E : Body) : Prop :=
+/-- The condition `E` is given by a pure formula. -/
+@[expose] public def Expressible (E : Body) : Prop :=
   PureFormula fun M ρ ↦ E M (ρ 4) (ρ 3) (ρ 1) (ρ 0)
 
 private theorem expanded_def {E : Body} (hE : Expressible E) :
@@ -70,7 +73,7 @@ private theorem expanded_iff (E : Body) (M : Set Z) [TransitiveModel M] :
       fun _ hx ↦ by rw [mem_cantorRealsIn, and_iff_right hx],
       _, rndBinSeqs_mem, fun _ _ ↦ mem_finSeqs, h⟩
 
-private theorem closed {E : Body} (hE : Expressible E)
+public theorem closed {E : Body} (hE : Expressible E)
     (P : ∀ M : Set Z, ∀ [TransitiveModel M], Prop)
     (hp : ∀ (M : Set Z) [TransitiveModel M],
       E M ZFSet.omega (aleph1In M) (cantorRealsIn M) rndBinSeqs ↔ P M) :
@@ -85,13 +88,14 @@ private theorem closed {E : Body} (hE : Expressible E)
 private def Sparse (S T : Z) : Prop :=
   T ⊆ S ∧ ∀ s ∈ S, ∃ t ∈ S, s ⊆ t ∧ t ∉ T
 
-private def Branch (S x T : Z) : Prop := ∀ s ∈ S, s ⊆ x → s ∈ T
+/-- All initial segments of `x` in `S` belong to `T`. -/
+@[expose] public def Branch (S x T : Z) : Prop := ∀ s ∈ S, s ⊆ x → s ∈ T
 
 private theorem sparse_def (S T : ℕ) :
     PureDelta0 (fun ρ : ℕ → Z ↦ Sparse (ρ S) (ρ T)) :=
   (subset T S).and (ball S (bex (S + 1) ((subset 1 0).and (mem 0 (T + 2)).not)))
 
-private theorem branch_def (S x T : ℕ) :
+public theorem branch_def (S x T : ℕ) :
     PureDelta0 (fun ρ : ℕ → Z ↦ Branch (ρ S) (ρ x) (ρ T)) :=
   ball S ((subset 0 (x + 1)).imp (mem 0 (T + 1)))
 
@@ -99,7 +103,7 @@ private def Covering : Body := fun M _ κ C S ↦
   ∃ F ∈ M, HasInjectionIn M F κ ∧ (∀ T ∈ F, Sparse S T) ∧ ∀ x ∈ C, ∃ T ∈ F, Branch S x T
 
 private theorem covering_def : Expressible Covering :=
-  PureFormula.ex ((hasInjection_def 0 4).and
+  PureFormula.ex ((PureFormula.hasInjectionIn 0 4).and
     ((ball 0 (sparse_def 2 0)).and (ball 2 (bex 1 (branch_def 3 1 0)))).toPureFormula)
 
 private def Luzin : Body := fun M w _ C S ↦
@@ -108,10 +112,10 @@ private def Luzin : Body := fun M w _ C S ↦
       ∃ A ∈ M, (A ⊆ L ∧ ∀ x ∈ L, x ∈ A ↔ Branch S x T) ∧ HasInjectionIn M A w
 
 private theorem luzin_def : Expressible Luzin :=
-  PureFormula.ex ((hasInjection_def 0 5).not.and ((subset 0 2).toPureFormula.and
+  PureFormula.ex ((PureFormula.hasInjectionIn 0 5).not.and ((subset 0 2).toPureFormula.and
     (PureFormula.all ((sparse_def 2 0).toPureFormula.imp (PureFormula.ex
       (((subset 0 2).and (ball 2 ((mem 0 1).iff (branch_def 4 0 2)))).toPureFormula.and
-        (hasInjection_def 0 7)))))))
+        (PureFormula.hasInjectionIn 0 7)))))))
 
 private theorem luzin_iff (M : Set Z) [TransitiveModel M] :
     Luzin M ZFSet.omega (aleph1In M) (cantorRealsIn M) rndBinSeqs ↔ ExistsLuzinSetIn M := by

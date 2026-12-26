@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.RandomSouslin.Unrelated
 public import TopologyByExample.Forcing.CanjarIteration.Definable
-import all TopologyByExample.Forcing.RandomSouslin.Unbounded
-import all TopologyByExample.Forcing.QSetIteration.Bookkeeping
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
+import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 
 /-!
 # Definability of approximate measures

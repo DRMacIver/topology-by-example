@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CanjarIteration.Ground
 public import TopologyByExample.Forcing.Examples.DominatingNumberBase
-import all TopologyByExample.Forcing.CanjarIteration.Ground
-import all TopologyByExample.Forcing.Examples.DominatingNumberBase
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PPoint.Recursion

@@ -10,8 +10,8 @@ public import TopologyByExample.Forcing.FanGuessing.Late
 import TopologyByExample.Forcing.Miller.ReflectClosure
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.FanGuessing.SlowWidth
-import all TopologyByExample.Forcing.DiamondModels.MillerSplit
-import all TopologyByExample.Forcing.FanGuessing.Internal
+import TopologyByExample.Forcing.DiamondModels.MillerSplit
+import TopologyByExample.Forcing.FanGuessing.Internal
 
 /-!
 # A ground model guess which is correct

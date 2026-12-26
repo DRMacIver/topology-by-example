@@ -8,9 +8,9 @@ module
 public import TopologyByExample.Forcing.CanjarIteration.Book
 public import TopologyByExample.Forcing.CanjarIteration.Codes
 public import TopologyByExample.Forcing.HechlerIteration.Cond
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.HechlerIteration.Preserve
-import all TopologyByExample.Forcing.HechlerIteration.Reals
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.HechlerIteration.Preserve
+import TopologyByExample.Forcing.HechlerIteration.Reals
 
 /-!
 # Preservation of an unbounded family
@@ -33,18 +33,13 @@ namespace TopologyByExample.Forcing.CanjarIteration
 
 open TransitiveModel Codes
 
-private theorem pair_apply {f a b x : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (hx : x ∈ a) :
-    ZFSet.pair x (apply f x) ∈ f := by
-  obtain ⟨y, hy, -⟩ := hf.2 x hx
-  rwa [apply_eq_of_mem (isFunction_of_isFunc hf) hy]
-
 section Iteration
 
 variable (M : CTM.{u}) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
 
 /-- Every relation on the natural numbers has a code with countable support. -/
-private theorem exists_code {α D : ZFSet.{u}}
+theorem exists_pairCode {α D : ZFSet.{u}}
     (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) {G : Set ZFSet.{u}}
     (hG : IsGeneric (fsIterPoset M.carrier book hb hbf α hα) G) (hD : D ∈ (M.extend _ hG).carrier) :
     ∃ Γ, IsCode (fsIterPoset M.carrier book hb hbf α hα) Γ ∧
@@ -63,7 +58,7 @@ private theorem exists_code {α D : ZFSet.{u}}
   have hx : x ∈ (M.extend _ hG).carrier := by
     refine sep_mem' omega_mem ?_
     definable_terms
-  obtain ⟨Γ₀, hΓ₀, hx₀, S, hS, hSc, hΓS⟩ := Hechler.exists_code M hb hbf hα hG hx
+  obtain ⟨Γ₀, hΓ₀, hx₀, S, hS, hSc, hΓS⟩ := Hechler.exists_code_of_subset_omega M hb hbf hα hG hx
   have hΓm := hΓ₀.mem
   let Γ := ZFSet.sep (fun z ↦ ∃ n ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u},
     ∃ q ∈ fsDomain M.carrier α, z = ZFSet.pair (ZFSet.pair n v) q ∧ ∃ k ∈ ZFSet.omega.{u},
@@ -86,7 +81,7 @@ private theorem exists_code {α D : ZFSet.{u}}
     fun n hn v hv ↦ ?_, S, hS, hSc, fun n v q h ↦ ?_⟩
   · have hnv := ZFSet.pair_mem_prod.mpr ⟨hn, hv⟩
     have hk := apply_mem_codomain hFi.1 hnv
-    have hkF := pair_apply hFi.1 hnv
+    have hkF := CanjarIteration.Codes.pair_apply hFi.1 hnv
     have hkx : apply F (ZFSet.pair n v) ∈ x ↔ ZFSet.pair n v ∈ D := by
       refine ZFSet.mem_sep.trans ⟨?_, fun h ↦ ⟨hk, n, hn, v, hv, h, hkF⟩⟩
       rintro ⟨-, n', hn', v', hv', h, h'⟩
@@ -160,7 +155,7 @@ private theorem limit_hit {α Γ B S ξ : ZFSet.{u}}
 
 /-- The family is unbounded at a stage if it is unbounded in the ground model and at the successor
 of each earlier stage. -/
-private theorem limit {B α : ZFSet.{u}} (hB : B ∈ M.carrier)
+theorem limit {B α : ZFSet.{u}} (hB : B ∈ M.carrier)
     (hinc : Increasing (aleph1In M.carrier) B)
     (h0 : Unbounded M.carrier (aleph1In M.carrier) B)
     (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
@@ -170,7 +165,7 @@ private theorem limit {B α : ZFSet.{u}} (hB : B ∈ M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (fsIterPoset M.carrier book hb hbf α hα) G) :
     Unbounded (M.extend _ hG).carrier (aleph1In M.carrier) B := by
   intro D hD htot
-  obtain ⟨Γ, hΓ, hΓD, S, hS, hSc, hΓS⟩ := exists_code M hb hbf hα hG hD
+  obtain ⟨Γ, hΓ, hΓD, S, hS, hSc, hΓS⟩ := exists_pairCode M hb hbf hα hG hD
   have hΓM := hΓ.mem
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
@@ -269,7 +264,7 @@ private theorem limit {B α : ZFSet.{u}} (hB : B ∈ M.carrier)
   rw [h1] at hξ₁ hc₁
   obtain ⟨ξ, hξ, h₀ξ, h₁ξ⟩ : ∃ ξ ∈ aleph1In M.carrier, ξ₀ ∈ ξ ∧ ξ₁ ⊆ ξ := by
     obtain ⟨ζ, hζ, h2, h3⟩ := Hechler.exists_upper_index M hξ₀ hξ₁
-    have hζ' : insert ζ ζ ∈ aleph1In M.carrier := Hechler.succ_mem_aleph1 hζ
+    have hζ' : insert ζ ζ ∈ aleph1In M.carrier := succ_mem_aleph1 hζ
     exact ⟨_, hζ', h2 hζ' (ZFSet.mem_insert _ _),
       (isOrdinal_aleph1In.mem hζ').isTransitive _ (h3 hζ' (ZFSet.mem_insert _ _))⟩
   refine ⟨ξ, hξ, (limit_hit M hb hbf hα hG hΓ hΓS hB (trans aleph1In_mem hξ)
@@ -288,7 +283,7 @@ private theorem step {B β : ZFSet.{u}} (hB : B ∈ M.carrier) (hβ : β ∈ ale
         (genericSet (FSBook.before M hb hbf hβ) (FSCond.res M.carrier G β)))) :
     Unbounded (M.extend _ hG).carrier (aleph1In M.carrier) B := by
   intro D₀ hD₀ htot
-  obtain ⟨Γ, hΓ, hΓD, -⟩ := exists_code M hb hbf hα hG hD₀
+  obtain ⟨Γ, hΓ, hΓD, -⟩ := exists_pairCode M hb hbf hα hG hD₀
   let P := fsIterPoset M.carrier book hb hbf (insert β β) hα
   let K := FSCond.res M.carrier G β
   let N := (M.extend _ hK).carrier

@@ -7,9 +7,8 @@ module
 
 public import TopologyByExample.Forcing.RandomBorel.RandomOpen
 import TopologyByExample.Forcing.FiniteNorm.Decide
-import all TopologyByExample.Forcing.RandomSouslin.RandomMeasure
-import all TopologyByExample.Forcing.RandomBorel.RandomTable
-import all TopologyByExample.Forcing.RandomBorel.RandomOpen
+import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
+import TopologyByExample.Forcing.RandomBorel.RandomTable
 
 /-!
 # Codes for the types of names

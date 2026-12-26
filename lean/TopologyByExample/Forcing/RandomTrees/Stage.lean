@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.RandomTrees.Definable
 public import TopologyByExample.Forcing.TreePoset.Stage
-import all TopologyByExample.Forcing.TreePoset.Stage
 
 /-!
 # Names for the conditions of the poset for all good ideals

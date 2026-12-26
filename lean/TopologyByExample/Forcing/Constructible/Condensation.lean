@@ -219,6 +219,24 @@ theorem taggedPair_succUnion_mem (n a b d₁ d₂ r : ℕ) :
 
 end PureDelta0
 
+/-- Membership of `(a, (b, c))` in `s` is a bounded property. -/
+theorem pair_pair_mem (a b c s : ℕ) : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
+    ZFSet.pair (ρ a) (ZFSet.pair (ρ b) (ρ c)) ∈ ρ s :=
+  (PureDelta0.bex_pair_mem s ((PureDelta0.eq 1 (a + 2)).and
+    (PureDelta0.isPair (b + 2) (c + 2) 0))).of_iff fun ρ ↦
+      ⟨fun ⟨u, v, h, hu, hv⟩ ↦ (show u = ρ a from hu) ▸ (show v = _ from hv) ▸ h,
+        fun h ↦ ⟨ρ a, ZFSet.pair (ρ b) (ρ c), h, rfl, rfl⟩⟩
+
+/-- Membership of `((a, b), c)` in `d` is a bounded property. -/
+theorem rnd_pureDelta0_pairPairMem (a b c d : ℕ) :
+    PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
+      ZFSet.pair (ZFSet.pair (ρ a) (ρ b)) (ρ c) ∈ ρ d) :=
+  (PureDelta0.bex_pair_mem d ((PureDelta0.isPair (a + 2) (b + 2) 1).and
+    (PureDelta0.eq 0 (c + 2)))).of_iff fun ρ =>
+      ⟨fun ⟨u, w, huw, hu, hw⟩ => by
+        simp only [envCons_zero, envCons_succ] at hu hw; rw [hu, hw] at huw; exact huw,
+       fun h => ⟨ZFSet.pair (ρ a) (ρ b), ρ c, h, rfl, rfl⟩⟩
+
 namespace PureFormula
 
 theorem bex_pair (p : ℕ) {P : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} (hP : PureFormula P) :
@@ -1216,7 +1234,7 @@ theorem formationSeq_mem_lStage_omega {g x : ZFSet.{u}} (hg : IsFormationSeq ZFS
     intro m
     refine Nat.strong_induction_on m fun m ih hm y hmy => ?_
     have hmDom : zfNat.{u} m ∈ insert (zfNat.{u} n) (zfNat.{u} n) :=
-      (zfNat_mem_zfNat_iff m (n + 1)).mpr (by omega)
+      (zfNat_mem_iff (m := m) (n := n + 1)).mpr (by omega)
     rcases hStep (zfNat m) hmDom y (mem_ran.mpr ⟨zfNat m, hmy⟩) hmy with
       ⟨i, hiw, j, hjw, h | h⟩ | ⟨m₁, hm₁, y₁, _, hm₁y₁, h | h⟩ |
       ⟨m₁, hm₁, m₂, hm₂, y₁, _, y₂, _, hm₁y₁, hm₂y₂, h⟩
@@ -1226,20 +1244,20 @@ theorem formationSeq_mem_lStage_omega {g x : ZFSet.{u}} (hg : IsFormationSeq ZFS
       exact h ▸ codeFormula_mem_lStage_omega (.eq i' j')
     · obtain ⟨m₁', rfl⟩ := mem_omega_iff.mp
         (isOrdinal_omega.isTransitive.mem_trans hm₁ (zfNat_mem_omega m))
-      have hm₁lt := (zfNat_mem_zfNat_iff m₁' m).mp hm₁
+      have hm₁lt := zfNat_mem_iff.mp hm₁
       have hy1 := ih m₁' hm₁lt (by omega) y₁ hm₁y₁
       exact h ▸ pair_mem_lStage_omega (zfNat_mem_lStage_omega 2) hy1
     · obtain ⟨m₁', rfl⟩ := mem_omega_iff.mp
         (isOrdinal_omega.isTransitive.mem_trans hm₁ (zfNat_mem_omega m))
-      have hm₁lt := (zfNat_mem_zfNat_iff m₁' m).mp hm₁
+      have hm₁lt := zfNat_mem_iff.mp hm₁
       have hy1 := ih m₁' hm₁lt (by omega) y₁ hm₁y₁
       exact h ▸ pair_mem_lStage_omega (zfNat_mem_lStage_omega 4) hy1
     · obtain ⟨m₁', rfl⟩ := mem_omega_iff.mp
         (isOrdinal_omega.isTransitive.mem_trans hm₁ (zfNat_mem_omega m))
       obtain ⟨m₂', rfl⟩ := mem_omega_iff.mp
         (isOrdinal_omega.isTransitive.mem_trans hm₂ (zfNat_mem_omega m))
-      have hm₁lt := (zfNat_mem_zfNat_iff m₁' m).mp hm₁
-      have hm₂lt := (zfNat_mem_zfNat_iff m₂' m).mp hm₂
+      have hm₁lt := zfNat_mem_iff.mp hm₁
+      have hm₂lt := zfNat_mem_iff.mp hm₂
       have hy1 := ih m₁' hm₁lt (by omega) y₁ hm₁y₁
       have hy2 := ih m₂' hm₂lt (by omega) y₂ hm₂y₂
       exact h ▸ pair_mem_lStage_omega (zfNat_mem_lStage_omega 3) (pair_mem_lStage_omega hy1 hy2)
@@ -1254,7 +1272,7 @@ theorem formationSeq_mem_lStage_omega {g x : ZFSet.{u}} (hg : IsFormationSeq ZFS
     | succ r ih =>
       intro hr
       have hrDom : zfNat.{u} r ∈ insert (zfNat.{u} n) (zfNat.{u} n) :=
-        (zfNat_mem_zfNat_iff r (n + 1)).mpr (by omega)
+        (zfNat_mem_iff (m := r) (n := n + 1)).mpr (by omega)
       obtain ⟨y, hry, _⟩ := hgF.2 (zfNat r) hrDom
       have heq : restrict g (zfNat.{u} (r + 1)) =
           insert (ZFSet.pair (zfNat.{u} r) y) (restrict g (zfNat.{u} r)) := by
@@ -1392,7 +1410,7 @@ private theorem ran_formationSeq_subset_codedFormulas {g x : ZFSet.{u}}
   have hAll : ∀ j ≤ n, ∀ y, ZFSet.pair (zfNat.{u} j) y ∈ g → y ∈ codedFormulas.{u} := by
     intro j; refine Nat.strong_induction_on j fun j ih hj y hjy => ?_
     have hjd : zfNat.{u} j ∈ insert (zfNat.{u} n) (zfNat.{u} n) :=
-      (zfNat_mem_zfNat_iff j (n + 1)).mpr (by omega)
+      (zfNat_mem_iff (m := j) (n := n + 1)).mpr (by omega)
     rcases hgStep (zfNat j) hjd y (mem_ran.mpr ⟨zfNat j, hjy⟩) hjy with
       ⟨i, hiw, j', hjw, h | h⟩ | ⟨m₁, hm₁, y₁, _, hm₁y₁, h | h⟩ |
       ⟨m₁, hm₁, m₂, hm₂, y₁, _, y₂, _, hm₁y₁, hm₂y₂, h⟩
@@ -1402,20 +1420,20 @@ private theorem ran_formationSeq_subset_codedFormulas {g x : ZFSet.{u}}
       exact h ▸ codeFormula_mem_codedFormulas (.eq i' j'')
     · obtain ⟨m₁', rfl⟩ := mem_omega_iff.mp
         (isOrdinal_omega.isTransitive.mem_trans hm₁ (zfNat_mem_omega j))
-      have hm₁lt := (zfNat_mem_zfNat_iff m₁' j).mp hm₁
+      have hm₁lt := zfNat_mem_iff.mp hm₁
       obtain ⟨ψ₁, hψ₁⟩ := mem_codedFormulas.mp (ih m₁' hm₁lt (by omega) y₁ hm₁y₁)
       exact h ▸ hψ₁ ▸ codeFormula_mem_codedFormulas (.not ψ₁)
     · obtain ⟨m₁', rfl⟩ := mem_omega_iff.mp
         (isOrdinal_omega.isTransitive.mem_trans hm₁ (zfNat_mem_omega j))
-      have hm₁lt := (zfNat_mem_zfNat_iff m₁' j).mp hm₁
+      have hm₁lt := zfNat_mem_iff.mp hm₁
       obtain ⟨ψ₁, hψ₁⟩ := mem_codedFormulas.mp (ih m₁' hm₁lt (by omega) y₁ hm₁y₁)
       exact h ▸ hψ₁ ▸ codeFormula_mem_codedFormulas (.ex ψ₁)
     · obtain ⟨m₁', rfl⟩ := mem_omega_iff.mp
         (isOrdinal_omega.isTransitive.mem_trans hm₁ (zfNat_mem_omega j))
       obtain ⟨m₂', rfl⟩ := mem_omega_iff.mp
         (isOrdinal_omega.isTransitive.mem_trans hm₂ (zfNat_mem_omega j))
-      have hm₁lt := (zfNat_mem_zfNat_iff m₁' j).mp hm₁
-      have hm₂lt := (zfNat_mem_zfNat_iff m₂' j).mp hm₂
+      have hm₁lt := zfNat_mem_iff.mp hm₁
+      have hm₂lt := zfNat_mem_iff.mp hm₂
       obtain ⟨ψ₁, hψ₁⟩ := mem_codedFormulas.mp (ih m₁' hm₁lt (by omega) y₁ hm₁y₁)
       obtain ⟨ψ₂, hψ₂⟩ := mem_codedFormulas.mp (ih m₂' hm₂lt (by omega) y₂ hm₂y₂)
       exact h ▸ hψ₁ ▸ hψ₂ ▸ codeFormula_mem_codedFormulas (.and ψ₁ ψ₂)
@@ -1424,7 +1442,7 @@ private theorem ran_formationSeq_subset_codedFormulas {g x : ZFSet.{u}}
   have hmd := (ZFSet.pair_mem_prod.mp (hgF.1 hmc)).1
   obtain ⟨r, rfl⟩ := mem_omega_iff.mp
     (isOrdinal_omega.isTransitive.mem_trans hmd (zfNat_mem_omega (n + 1)))
-  exact hAll r (Nat.lt_succ_iff.mp ((zfNat_mem_zfNat_iff r (n + 1)).mp hmd)) c hmc
+  exact hAll r (Nat.lt_succ_iff.mp (zfNat_mem_iff.mp hmd)) c hmc
 
 /-- Helper: every finite set of elements of `lStage ω` lies in `lStage ω`. -/
 private theorem finite_mem_lStage_omega {s : ZFSet.{u}}
@@ -1473,11 +1491,11 @@ private theorem ran_formationSeq_finite {g x : ZFSet.{u}}
     have hmd := (ZFSet.pair_mem_prod.mp (hgF.1 hmz)).1
     obtain ⟨r, rfl⟩ := mem_omega_iff.mp
       (isOrdinal_omega.isTransitive.mem_trans hmd (zfNat_mem_omega (n + 1)))
-    exact ⟨r, List.mem_range.mpr ((zfNat_mem_zfNat_iff r (n + 1)).mp hmd),
+    exact ⟨r, List.mem_range.mpr (zfNat_mem_iff.mp hmd),
       apply_eq_of_mem (isFunction_of_isFunc hgF) hmz⟩
   · rintro ⟨r, hr, rfl⟩
     have hrm : zfNat.{u} r ∈ insert (zfNat.{u} n) (zfNat.{u} n) :=
-      (zfNat_mem_zfNat_iff r (n + 1)).mpr (List.mem_range.mp hr)
+      zfNat_mem_iff.mpr (List.mem_range.mp hr)
     exact ⟨zfNat r, pair_apply_mem (isFunction_of_isFunc hgF) ((dom_eq_of_isFunc hgF).symm ▸ hrm)⟩
 
 theorem formDepth_mem_lStage :
@@ -1574,7 +1592,7 @@ theorem formDepth_mem_lStage :
         intro m
         refine Nat.strong_induction_on m fun m ih hm y hmy => ?_
         have hmd : zfNat.{u} m ∈ insert (zfNat.{u} n) (zfNat.{u} n) :=
-          (zfNat_mem_zfNat_iff m (n + 1)).mpr (by omega)
+          (zfNat_mem_iff (m := m) (n := n + 1)).mpr (by omega)
         have hyRan : y ∈ ran g := mem_ran.mpr ⟨zfNat m, hmy⟩
         rcases hStep (zfNat m) hmd y hyRan hmy with
           ⟨i, hiw, j, hjw, h | h⟩ | ⟨m₁, hm₁, y₁, hy₁Ran, hm₁y₁, h | h⟩ |
@@ -1585,20 +1603,20 @@ theorem formDepth_mem_lStage :
           exact ⟨.eq i' j', h, hdw.2.1 y hyRan _ hiw _ hjw (Or.inr h)⟩
         · obtain ⟨m₁', rfl⟩ := mem_omega_iff.mp
             (isOrdinal_omega.isTransitive.mem_trans hm₁ (zfNat_mem_omega m))
-          have hm₁lt : m₁' < m := (zfNat_mem_zfNat_iff m₁' m).mp hm₁
+          have hm₁lt : m₁' < m := zfNat_mem_iff.mp hm₁
           obtain ⟨ψ₁, rfl, h1⟩ := ih m₁' hm₁lt (by omega) y₁ hm₁y₁
           exact ⟨.not ψ₁, h, hdw.2.2.1 y hyRan _ hy₁Ran _ (zfNat_mem_omega _) (Or.inl h) h1⟩
         · obtain ⟨m₁', rfl⟩ := mem_omega_iff.mp
             (isOrdinal_omega.isTransitive.mem_trans hm₁ (zfNat_mem_omega m))
-          have hm₁lt : m₁' < m := (zfNat_mem_zfNat_iff m₁' m).mp hm₁
+          have hm₁lt : m₁' < m := zfNat_mem_iff.mp hm₁
           obtain ⟨ψ₁, rfl, h1⟩ := ih m₁' hm₁lt (by omega) y₁ hm₁y₁
           exact ⟨.ex ψ₁, h, hdw.2.2.1 y hyRan _ hy₁Ran _ (zfNat_mem_omega _) (Or.inr h) h1⟩
         · obtain ⟨m₁', rfl⟩ := mem_omega_iff.mp
             (isOrdinal_omega.isTransitive.mem_trans hm₁ (zfNat_mem_omega m))
           obtain ⟨m₂', rfl⟩ := mem_omega_iff.mp
             (isOrdinal_omega.isTransitive.mem_trans hm₂ (zfNat_mem_omega m))
-          have hm₁lt : m₁' < m := (zfNat_mem_zfNat_iff m₁' m).mp hm₁
-          have hm₂lt : m₂' < m := (zfNat_mem_zfNat_iff m₂' m).mp hm₂
+          have hm₁lt : m₁' < m := zfNat_mem_iff.mp hm₁
+          have hm₂lt : m₂' < m := zfNat_mem_iff.mp hm₂
           obtain ⟨ψ₁, rfl, h1⟩ := ih m₁' hm₁lt (by omega) y₁ hm₁y₁
           obtain ⟨ψ₂, rfl, h2⟩ := ih m₂' hm₂lt (by omega) y₂ hm₂y₂
           have hMax : zfNat.{u} (formDepthNat ψ₁) ∪ zfNat.{u} (formDepthNat ψ₂) =
@@ -1608,14 +1626,14 @@ theorem formDepth_mem_lStage :
               exact ⟨fun hz => hz.elim (fun hz => by
                 obtain ⟨r, rfl⟩ := mem_omega_iff.mp
                   (isOrdinal_omega.isTransitive.mem_trans hz (zfNat_mem_omega _))
-                exact (zfNat_mem_zfNat_iff _ _).mpr
-                  (lt_of_lt_of_le ((zfNat_mem_zfNat_iff _ _).mp hz) hle)) id, Or.inr⟩
+                exact zfNat_mem_iff.mpr
+                  (lt_of_lt_of_le (zfNat_mem_iff.mp hz) hle)) id, Or.inr⟩
             · rw [max_eq_left hle]; ext z; rw [ZFSet.mem_union]
               exact ⟨fun hz => hz.elim id (fun hz => by
                 obtain ⟨r, rfl⟩ := mem_omega_iff.mp
                   (isOrdinal_omega.isTransitive.mem_trans hz (zfNat_mem_omega _))
-                exact (zfNat_mem_zfNat_iff _ _).mpr
-                  (lt_of_lt_of_le ((zfNat_mem_zfNat_iff _ _).mp hz) hle)), Or.inl⟩
+                exact zfNat_mem_iff.mpr
+                  (lt_of_lt_of_le (zfNat_mem_iff.mp hz) hle)), Or.inl⟩
           have hres := hdw.2.2.2 y hyRan _ hy₁Ran _ hy₂Ran _ (zfNat_mem_omega _) _
             (zfNat_mem_omega _) h h1 h2
           rw [hMax] at hres
@@ -1626,7 +1644,7 @@ theorem formDepth_mem_lStage :
       obtain ⟨r, rfl⟩ := mem_omega_iff.mp
         (isOrdinal_omega.isTransitive.mem_trans hmd (zfNat_mem_omega (n + 1)))
       obtain ⟨ψ, rfl, hψ⟩ :=
-        hAgree r (Nat.lt_succ_iff.mp ((zfNat_mem_zfNat_iff r (n + 1)).mp hmd)) c hmc
+        hAgree r (Nat.lt_succ_iff.mp (zfNat_mem_iff.mp hmd)) c hmc
       have hdeq : d = zfNat (formDepthNat ψ) := (isFunction_of_isFunc hdw.1).2 _ _ _ hmem hψ
       exact ⟨ψ, hdeq ▸ rfl⟩
   rw [hEq]
@@ -1941,10 +1959,10 @@ theorem finSeqs_mem_lStage {γ : Ordinal.{u}} (hγ : Ordinal.omega0.{u} ≤ γ) 
         obtain ⟨k, hkm, v, _, rfl⟩ := ZFSet.mem_prod.mp (hsF.1 hp)
         obtain ⟨r, rfl⟩ := mem_omega_iff.mp
           (isOrdinal_omega.isTransitive.mem_trans hkm (zfNat_mem_omega m))
-        exact ⟨r, List.mem_range.mpr ((zfNat_mem_zfNat_iff r m).mp hkm),
+        exact ⟨r, List.mem_range.mpr (zfNat_mem_iff.mp hkm),
           congrArg (ZFSet.pair _) (apply_eq_of_mem (isFunction_of_isFunc hsF) hp)⟩
       · rintro ⟨r, hr, rfl⟩
-        have hrm : zfNat.{u} r ∈ zfNat.{u} m := (zfNat_mem_zfNat_iff r m).mpr (List.mem_range.mp hr)
+        have hrm : zfNat.{u} r ∈ zfNat.{u} m := zfNat_mem_iff.mpr (List.mem_range.mp hr)
         exact pair_apply_mem (isFunction_of_isFunc hsF) ((dom_eq_of_isFunc hsF).symm ▸ hrm)
     · obtain ⟨k, hkm, v, hvA, rfl⟩ := ZFSet.mem_prod.mp (hsF.1 hp)
       have hkG : k ∈ lStage γ :=
@@ -4724,4 +4742,3 @@ theorem exists_ctm_axL : ∃ M : CTM.{u}, Satisfies M.carrier axL.{u} := by
 end ConstructibleCTM
 
 end TopologyByExample.Forcing
-

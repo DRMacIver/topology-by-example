@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilledTowers.Merge
-import all TopologyByExample.Forcing.TowerAutomorphisms.Names
+import TopologyByExample.Forcing.TowerAutomorphisms.Names
 import TopologyByExample.Forcing.TowerAutomorphisms.Extend
 import TopologyByExample.Forcing.FilledTowers.Amalgam
 import TopologyByExample.Forcing.FilledTowers.Follow

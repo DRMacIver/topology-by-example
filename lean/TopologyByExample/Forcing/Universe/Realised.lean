@@ -15,7 +15,7 @@ import TopologyByExample.Forcing.LargePower.Models
 import TopologyByExample.Forcing.Laver.Splitting
 import TopologyByExample.Forcing.Miller.Uniformity
 import TopologyByExample.Forcing.RandomExtension.Borel
-import all TopologyByExample.Forcing.RandomExtension.Model
+import TopologyByExample.Forcing.RandomExtension.Model
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
@@ -75,7 +75,7 @@ are given as in `withTree`. The last argument says whether there are no Souslin 
 variable {s b d c n B P : Bool}
 
 /-- If `𝔱 > ℵ₁` there is an uncountable `Q`-set. -/
-private theorem tower {M : Set ZFSet.{u}} [TransitiveModel M] (h : ¬ ExistsQSetIn M) :
+theorem tower {M : Set ZFSet.{u}} [TransitiveModel M] (h : ¬ ExistsQSetIn M) :
     TowerNumberEqAleph1In M := by
   by_contra ht
   exact h (existsQSetIn_of_not_towerNumberEqAleph1In ht)

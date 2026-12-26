@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import all TopologyByExample.Forcing.Examples.NSVGammaNModel
+import TopologyByExample.Forcing.Examples.NSVGammaNModel
 
 /-!
 # Towers with `σ`-centred posets

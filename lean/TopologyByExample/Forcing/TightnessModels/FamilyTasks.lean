@@ -10,9 +10,8 @@ public import TopologyByExample.Forcing.TightnessModels.FreeStages
 public import TopologyByExample.Forcing.TightnessModels.FamilyPoset
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.BoundedQSet.Tasks
-import all TopologyByExample.Forcing.CreatureQSet.Params
-import all TopologyByExample.Forcing.TightnessModels.FreeStages
+import TopologyByExample.Forcing.BoundedQSet.Tasks
+import TopologyByExample.Forcing.CreatureQSet.Params
 
 /-!
 # Uniformising towers in iterations which localize functions
@@ -27,7 +26,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -94,7 +93,7 @@ theorem supplies_withClubs_preservesSouslin (h : Supplies W PreservesSouslin) :
   supplies_withClubs K hσ hs hb' ((K.described hσ hs).supplies_spec hb' fun _ hN _ _ hc hg ↦
     K.souslin hN hc hg) h
 
-private theorem isLocalizing_withClubs (h𝒲 : F.𝒲 = widths M.carrier)
+theorem isLocalizing_withClubs (h𝒲 : F.𝒲 = widths M.carrier)
     (h𝓑 : F.𝓑 = CreatureQSet.Bound M.carrier) (hW : F.IsLocalizing W) :
     F.IsLocalizing (withClubs K hσ hs hb' W) where
   pic := supplies_withClubs K hσ hs hb' (isPartner_clubSpec K hσ hs hb' h𝒲 h𝓑).pic hW.pic
@@ -126,7 +125,7 @@ theorem isCompanion_withClubs (h𝒲 : F.𝒲 = widths M.carrier)
 /-! ### The stages for codes -/
 
 /-- Every small set with the element `∅` describes the poset of arbitrarily late stages. -/
-@[expose] def ServesClubs (S : CSIterSpec M (aleph2In M.carrier)) : Prop :=
+def ServesClubs (S : CSIterSpec M (aleph2In M.carrier)) : Prop :=
   ∀ x ∈ PartitionForcing.Small M.carrier, ∅ ∈ x → ∀ α ∈ aleph2In M.carrier,
     ∃ β, ∃ hβ : β ∈ aleph2In M.carrier, α ⊆ β ∧ entry b' β = x ∧ ∀ L
       (hL : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)) L),

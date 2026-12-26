@@ -118,7 +118,7 @@ theorem exists_forces_all {P : ForcingPoset N.carrier} (hK : IsGeneric P K) {ι 
     · exact h1 K' hK' (hK'.upward hwK (hK.subset hu) hwu) s hs
 
 /-- A condition in the generic filter decides whether a number is in the set with a given name. -/
-private theorem exists_decides (hα : B.Index α) (hK : IsGeneric (B.poset hα) K) {ν : ZFSet.{u}}
+theorem exists_decides (hα : B.Index α) (hK : IsGeneric (B.poset hα) K) {ν : ZFSet.{u}}
     (hν : ν ∈ N.carrier) (i : ℕ) :
     ∃ u ∈ K, ∀ K', IsGeneric (B.poset hα) K' → u ∈ K' → (i ∈ ev K' ν ↔ i ∈ ev K ν) := by
   by_cases hi : i ∈ ev K ν

@@ -17,7 +17,6 @@ import TopologyByExample.Forcing.SuppliedRates.Large
 import TopologyByExample.Forcing.AutomorphismModels.Silver.LaverPoints
 import TopologyByExample.Forcing.AutomorphismModels.Silver.RandomPoint
 import TopologyByExample.Forcing.AutomorphismModels.Silver.SplittingPoints
-import all TopologyByExample.Forcing.TrivialMiller.Systems
 
 /-!
 # Iterations with Laver forcing and random forcing

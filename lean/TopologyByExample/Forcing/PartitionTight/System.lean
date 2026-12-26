@@ -9,9 +9,9 @@ public import TopologyByExample.Forcing.PartitionTight.Stage
 public import TopologyByExample.Forcing.BoundedQSet.Extend
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import all TopologyByExample.Forcing.Examples.DominatingNumberBase
-import all TopologyByExample.Forcing.BoundedQSet.Ground
-import all TopologyByExample.Forcing.ShortIteration.Guess
+import TopologyByExample.Forcing.Examples.DominatingNumberBase
+import TopologyByExample.Forcing.BoundedQSet.Ground
+import TopologyByExample.Forcing.ShortIteration.Guess
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Internal.Naturals
 
@@ -134,7 +134,7 @@ private theorem exists_isTower_of_steps {T q φ : ZFSet.{u}} (hT : T ∈ V)
       (hqi.mpr ⟨hi, ZFSet.pair_mem_prod.mpr ⟨hx, hz⟩, g, hgF, hig, hxz⟩)
 
 /-- The functions used to take codes apart. -/
-private def part : ℕ → ℕ → ℕ
+@[expose] def part : ℕ → ℕ → ℕ
   | 0, n => n.unpair.1
   | 1, n => n.unpair.2.unpair.1.unpair.1
   | 2, n => Nat.pair 1 (Nat.pair n.unpair.2.unpair.1.unpair.2 n.unpair.2.unpair.2)
@@ -142,7 +142,7 @@ private def part : ℕ → ℕ → ℕ
   | 4, n => n.unpair.2.unpair.2
   | _, n => n.unpair.2.unpair.2.unpair.1
 
-private theorem primrec_part (i : ℕ) : Nat.Primrec (part i) := by
+theorem primrec_part (i : ℕ) : Nat.Primrec (part i) := by
   have h₁ : Primrec fun n : ℕ ↦ n.unpair.1 := Primrec.fst.comp .unpair
   have h₂ : Primrec fun n : ℕ ↦ n.unpair.2 := Primrec.snd.comp .unpair
   apply Primrec.nat_iff.mp
@@ -157,7 +157,7 @@ private theorem primrec_part (i : ℕ) : Nat.Primrec (part i) := by
   | _ + 5 => exact h₁.comp (h₂.comp h₂)
 
 /-- The set `g` codes the data for the stage `α`. -/
-private def CodesAt (P W E ι : ZFSet.{u}) (φ : ℕ → ZFSet.{u}) (α r g : ZFSet.{u}) : Prop :=
+@[expose] def CodesAt (P W E ι : ZFSet.{u}) (φ : ℕ → ZFSet.{u}) (α r g : ZFSet.{u}) : Prop :=
   ∀ n ∈ ZFSet.omega.{u}, n ∈ g ↔
     (ZFSet.pair n (zfNat 0) ∈ φ 0 ∧ ∃ x ∈ ZFSet.omega.{u}, ∃ n' ∈ ZFSet.omega.{u},
       ZFSet.pair n x ∈ φ 1 ∧ ZFSet.pair n n' ∈ φ 2 ∧ ∃ β ∈ α, ZFSet.pair α (ZFSet.pair x β) ∈ E ∧
@@ -167,7 +167,7 @@ private def CodesAt (P W E ι : ZFSet.{u}) (φ : ℕ → ZFSet.{u}) (α r g : ZF
         ∃ T ∈ P, ZFSet.pair T ξ ∈ ι ∧ w ∈ T)
 
 /-- The set `y` contains the marks on the line coded by `v`. -/
-private def MarksAt (φ : ℕ → ZFSet.{u}) (v y : ZFSet.{u}) : Prop :=
+@[expose] def MarksAt (φ : ℕ → ZFSet.{u}) (v y : ZFSet.{u}) : Prop :=
   ∀ m ∈ ZFSet.omega.{u}, m ∈ y ↔ ∃ n ∈ ZFSet.omega.{u}, n ∈ v ∧ ZFSet.pair n (zfNat 0) ∈ φ 0 ∧
     ZFSet.pair n (zfNat 0) ∉ φ 3 ∧ ZFSet.pair n m ∈ φ 5
 
@@ -183,10 +183,10 @@ private def Joint (P q W E ι : ZFSet.{u}) (φ : ℕ → ZFSet.{u}) (Φ : ZFSet.
       ∀ m ∈ ZFSet.omega.{u}, ∃ k ∈ a, m ⊆ k ∧ k ∉ y
 
 /-- The first components of the values of a function. -/
-private def Fst (P α r : ZFSet.{u}) : ZFSet.{u} :=
+@[expose] def Fst (P α r : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.pairSep (fun β y ↦ ∃ p ∈ P, ZFSet.pair β (ZFSet.pair y p) ∈ r) α P
 
-private theorem mem_fst {P α r β y : ZFSet.{u}} : ZFSet.pair β y ∈ Fst P α r ↔
+theorem mem_fst {P α r β y : ZFSet.{u}} : ZFSet.pair β y ∈ Fst P α r ↔
     β ∈ α ∧ y ∈ P ∧ ∃ p ∈ P, ZFSet.pair β (ZFSet.pair y p) ∈ r := by
   constructor
   · intro h
@@ -222,12 +222,12 @@ private theorem fst_step {φ : ℕ → ZFSet.{u}} {Φ : ZFSet.{u} → ZFSet.{u} 
 
 omit [TransitiveModel V] in
 /-- The numbers of a code. -/
-private theorem part_iff {φ : ℕ → ZFSet.{u}} (hφ : ∀ i, Width V (part i) (φ i)) (i n m : ℕ) :
+theorem part_iff {φ : ℕ → ZFSet.{u}} (hφ : ∀ i, Width V (part i) (φ i)) (i n m : ℕ) :
     ZFSet.pair (zfNat n) (zfNat m) ∈ φ i ↔ m = part i n := CreatureQSet.Width.pair_iff (hφ i)
 
 omit [TransitiveModel V] in
 /-- The marks in terms of natural numbers. -/
-private theorem marksAt_iff {φ : ℕ → ZFSet.{u}} (hφ : ∀ i, Width V (part i) (φ i)) {U : Set ℕ}
+theorem marksAt_iff {φ : ℕ → ZFSet.{u}} (hφ : ∀ i, Width V (part i) (φ i)) {U : Set ℕ}
     {y : ZFSet.{u}} : MarksAt φ (natSet U) y ↔ ∀ m : ℕ, zfNat m ∈ y ↔ m ∈ marks U := by
   have key (m : ℕ) : (∃ n ∈ ZFSet.omega.{u}, n ∈ natSet U ∧ ZFSet.pair n (zfNat 0) ∈ φ 0 ∧
       ZFSet.pair n (zfNat 0) ∉ φ 3 ∧ ZFSet.pair n (zfNat m) ∈ φ 5) ↔ m ∈ marks U := by
@@ -330,7 +330,7 @@ private theorem exists_joint {q E ι α r : ZFSet.{u}} {φ : ℕ → ZFSet.{u}}
 
 omit [TransitiveModel V] in
 /-- The rows of the data in terms of natural numbers. -/
-private theorem codesAt_rows {P W E ι α r : ZFSet.{u}} {φ : ℕ → ZFSet.{u}}
+theorem codesAt_rows {P W E ι α r : ZFSet.{u}} {φ : ℕ → ZFSet.{u}}
     (hφ : ∀ i, Width V (part i) (φ i)) {G : Set ℕ} (h : CodesAt P W E ι φ α r (natSet G)) :
     (∀ j s : ℕ, InRow G 0 j s ↔ ∃ β ∈ α, ZFSet.pair α (ZFSet.pair (zfNat j.unpair.1) β) ∈ E ∧
       ∃ a ∈ P, ∃ u ∈ P, ZFSet.pair β (ZFSet.pair a u) ∈ r ∧
@@ -344,7 +344,7 @@ private theorem codesAt_rows {P W E ι α r : ZFSet.{u}} {φ : ℕ → ZFSet.{u}
   · simp
 
 /-- Pairs in a set of pairs given by a relation. -/
-private theorem pair_mem_pairSep {P : ZFSet.{u} → ZFSet.{u} → Prop} {a b x y : ZFSet.{u}} :
+theorem pair_mem_pairSep_prod {P : ZFSet.{u} → ZFSet.{u} → Prop} {a b x y : ZFSet.{u}} :
     ZFSet.pair a b ∈ ZFSet.pairSep P x y ↔ ZFSet.pair a b ∈ ZFSet.prod x y ∧ P a b := by
   rw [ZFSet.mem_pairSep, ZFSet.pair_mem_prod]
   constructor
@@ -354,7 +354,7 @@ private theorem pair_mem_pairSep {P : ZFSet.{u} → ZFSet.{u} → Prop} {a b x y
   · exact fun ⟨⟨h₁, h₂⟩, h⟩ ↦ ⟨_, h₁, _, h₂, rfl, h⟩
 
 /-- Enumerations of the countable ordinals as one relation. -/
-private theorem exists_enumeration : ∃ E ∈ V,
+theorem exists_enumeration : ∃ E ∈ V,
     (∀ α ∈ aleph1In V, ∅ ∈ α → (∀ n : ℕ, ∃ β ∈ α, ZFSet.pair α (ZFSet.pair (zfNat n) β) ∈ E) ∧
       ∀ β ∈ α, ∃ n : ℕ, ZFSet.pair α (ZFSet.pair (zfNat n) β) ∈ E) ∧
     ∀ α β γ, ∀ n : ℕ, ZFSet.pair α (ZFSet.pair (zfNat n) β) ∈ E →
@@ -372,9 +372,9 @@ private theorem exists_enumeration : ∃ E ∈ V,
     obtain ⟨hd, -, hP, -⟩ := hes α hα h0
     constructor
     · intro h
-      obtain ⟨-, -, g, -, hg, h⟩ := pair_mem_pairSep.mp h
+      obtain ⟨-, -, g, -, hg, h⟩ := pair_mem_pairSep_prod.mp h
       exact (apply_eq_of_mem hef hg).symm ▸ h
-    · exact fun h ↦ pair_mem_pairSep.mpr ⟨ZFSet.pair_mem_prod.mpr
+    · exact fun h ↦ pair_mem_pairSep_prod.mpr ⟨ZFSet.pair_mem_prod.mpr
         ⟨hα, ((mem_powersetIn hX).mp hP).2 h⟩, h0, _, hP, pair_apply_mem hef hd, h⟩
   refine ⟨E, pairSep_mem (by zfdef) h1 hX, fun α hα h0 ↦ ⟨fun n ↦ ?_, fun β hβ ↦ ?_⟩,
     fun α β γ n h h' ↦ ?_⟩
@@ -385,7 +385,7 @@ private theorem exists_enumeration : ∃ E ∈ V,
     obtain ⟨x, hx, h⟩ := hs.2 β hβ
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hx
     exact ⟨n, (hE hα h0).mpr h⟩
-  · obtain ⟨hp, h0, -⟩ := pair_mem_pairSep.mp h
+  · obtain ⟨hp, h0, -⟩ := pair_mem_pairSep_prod.mp h
     have hα := (ZFSet.pair_mem_prod.mp hp).1
     obtain ⟨-, -, -, hs⟩ := hes α hα h0
     have hn := isFunction_of_isFunc hs.1
@@ -416,7 +416,7 @@ theorem exists_system (hCH : CHIn V) :
   have hqi {α x w} : ZFSet.pair α (ZFSet.pair x w) ∈ q ↔ α ∈ aleph1In V ∧
       ZFSet.pair x w ∈ ZFSet.prod ZFSet.omega ZFSet.omega ∧
         ∃ g ∈ omegaFunsIn V, ZFSet.pair α g ∈ χ ∧ ZFSet.pair x w ∈ g :=
-    pair_mem_pairSep.trans (by rw [ZFSet.pair_mem_prod, and_assoc])
+    pair_mem_pairSep_prod.trans (by rw [ZFSet.pair_mem_prod, and_assoc])
   have hχn := isFunction_of_isFunc hχf
   obtain ⟨ι, hι, hιi⟩ := hCH
   obtain ⟨E, hE, hEe, hEu⟩ := exists_enumeration (V := V)
@@ -476,7 +476,7 @@ theorem exists_system (hCH : CHIn V) :
     fun α hα n w ↦ ?_, fun α hα k ↦ ?_⟩, ⟨hB, hA, he, empty_mem V, he', htower⟩⟩
   · obtain ⟨b, hb, s, hs, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hb, hs⟩
-  · refine pair_mem_pairSep.trans ⟨?_, fun h ↦ ?_⟩
+  · refine pair_mem_pairSep_prod.trans ⟨?_, fun h ↦ ?_⟩
     · rintro ⟨-, β, hβ, i', -, he, a, -, u, -, hu, n, hn, hnu, h0, h3, h4⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn

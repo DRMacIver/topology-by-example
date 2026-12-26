@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 import TopologyByExample.Forcing.LaverHitting.Names
-import all TopologyByExample.Forcing.QSetIteration.Truth
+import TopologyByExample.Forcing.QSetIteration.Truth
 public import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!

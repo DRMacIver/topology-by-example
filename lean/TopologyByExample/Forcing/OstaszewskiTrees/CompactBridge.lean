@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.SubOstaszewski.Bridge
 public import TopologyByExample.Forcing.OstaszewskiTrees.TreeExtend
-import all TopologyByExample.Forcing.SubOstaszewski.Bridge
 
 /-!
 # Countably compact dense systems in the universe

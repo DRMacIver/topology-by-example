@@ -12,9 +12,9 @@ import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer010
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.CoherentTree.Skeleton
-import all TopologyByExample.Forcing.Constructible.Axioms
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.CoherentTree.Skeleton
+import TopologyByExample.Forcing.Constructible.Axioms
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # A tree order given by countably many copies of a Souslin tree
@@ -191,7 +191,7 @@ theorem exists_order_of_souslinTree (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn 
   have hS : S ∈ N := pairSep_mem (by unfold Definable2; definable_terms) hW hW
   have hSm {x y : ZFSet.{u}} : ZFSet.pair x y ∈ S ↔
       ∃ i s t, At i s x ∧ At i t y ∧ s ⊆ t ∧ ¬ t ⊆ s := by
-    refine Filling.pair_mem_pairSep.trans ⟨fun ⟨_, _, i, _, s, _, t, _, h⟩ ↦ ⟨i, s, t, h⟩, ?_⟩
+    refine pair_mem_pairSep.trans ⟨fun ⟨_, _, i, _, s, _, t, _, h⟩ ↦ ⟨i, s, t, h⟩, ?_⟩
     rintro ⟨i, s, t, h₁, h₂, h⟩
     obtain ⟨hi, hs, hx⟩ := hAtm h₁
     obtain ⟨-, ht, hy⟩ := hAtm h₂

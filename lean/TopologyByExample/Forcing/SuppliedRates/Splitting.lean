@@ -90,7 +90,7 @@ private theorem weight_constant_le (A : Set ℕ) (b : Bool) (m k : ℕ) :
 
 /-- For an infinite set there are small tests which contain all strings that are constant on the
 elements of the set from `m` on, for some length. -/
-private theorem exists_test {A : Set ℕ} (hA : A.Infinite) (m : ℕ) :
+theorem exists_test {A : Set ℕ} (hA : A.Infinite) (m : ℕ) :
     ∃ t : List Str, Small 0 m (t, []) ∧ ∃ k : ℕ, ∀ s : Str, s.length = k →
       (∃ b : Bool, ∀ i : ℕ, i ∈ A → m ≤ i → i < k → s[i]? = some b) → s ∈ t := by
   classical
@@ -208,7 +208,7 @@ private theorem exists_points (h : IsBase V ι r U) : ∃ f ∈ V, ZFSet.IsFunc 
   exact ⟨_, hf, hfun, fun δ hδ ↦ apply_eq_of_mem (isFunction_of_isFunc hfun) (hfm.mpr ⟨hδ, rfl⟩)⟩
 
 /-- Infinite sets of natural numbers. -/
-private theorem infinite_iff {A : Set ℕ} : IsInfiniteSubOmega (natSet.{u} A) ↔ A.Infinite := by
+theorem infinite_iff {A : Set ℕ} : IsInfiniteSubOmega (natSet.{u} A) ↔ A.Infinite := by
   rw [Set.infinite_iff_exists_gt]
   refine ⟨fun h n ↦ ?_, fun h ↦ ⟨natSet_subset _, fun n hn ↦ ?_⟩⟩
   · obtain ⟨k, hk, hnk⟩ := h.2 _ (zfNat_mem_omega n)

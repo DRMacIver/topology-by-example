@@ -13,7 +13,7 @@ import TopologyByExample.Forcing.CohenSymmetry.Names
 import TopologyByExample.Forcing.Layer010
 import TopologyByExample.Forcing.Layer016
 import TopologyByExample.Forcing.Layer018
-import all TopologyByExample.Forcing.SplittingCompacta.Cohen
+import TopologyByExample.Forcing.SplittingCompacta.Cohen
 
 /-!
 # An eventually splitting sequence of Cohen reals

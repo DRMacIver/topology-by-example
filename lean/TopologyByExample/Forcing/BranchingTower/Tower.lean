@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.BranchingTower.Separated
 import TopologyByExample.Forcing.BoundedQSet.Ground
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.DominatingNumberBase
+import TopologyByExample.Forcing.Examples.DominatingNumberBase
 import Mathlib.Order.Filter.Finite
 
 /-!
@@ -106,18 +106,21 @@ private theorem exists_cone {W : ZFSet.{u}} (hW : IsCones V g W) (X : ZFSet.{u})
     · obtain ⟨i, hi, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
       exact ZFSet.pair_mem_prod.mpr ⟨hi, hb⟩
     · by_cases hiX : i ∈ X
-      · exact ⟨_, hsi.mpr ⟨hi, one_mem_two, by simp [hiX]⟩, fun b hb ↦ (hsi.mp hb).2.2.mpr hiX⟩
-      · refine ⟨∅, hsi.mpr ⟨hi, empty_mem_two, by simp [hiX, h10.symm]⟩, fun b hb ↦ ?_⟩
+      · exact ⟨_, hsi.mpr ⟨hi, zfNat_one_mem_two, by simp [hiX]⟩, fun b hb ↦ (hsi.mp hb).2.2.mpr
+        hiX⟩
+      · refine ⟨∅, hsi.mpr ⟨hi, empty_mem_zfNat_two, by simp [hiX, h10.symm]⟩, fun b hb ↦ ?_⟩
         obtain ⟨-, hb, h⟩ := hsi.mp hb
-        exact (mem_two.mp hb).resolve_right fun h' ↦ hiX (h.mp h')
+        exact (mem_zfNat_two_iff.mp hb).resolve_right fun h' ↦ hiX (h.mp h')
   obtain ⟨c, hc, hcs⟩ := hg.2 s hs
   refine ⟨c, hc, fun k ↦ (hW c k).trans ⟨?_, ?_⟩⟩
   · rintro ⟨s', -, t, ht, hcs', hkt, hst⟩
     obtain rfl := (isFunction_of_isFunc hg.1).2 _ _ _ hcs hcs'
     refine ⟨t, ht, hkt, fun i hi ↦ ?_⟩
     by_cases hiX : i ∈ X
-    · exact ⟨_, one_mem_two, hst (hsi.mpr ⟨hi, one_mem_two, by simp [hiX]⟩), by simp [hiX]⟩
-    · exact ⟨∅, empty_mem_two, hst (hsi.mpr ⟨hi, empty_mem_two, by simp [hiX, h10.symm]⟩),
+    · exact ⟨_, zfNat_one_mem_two, hst (hsi.mpr ⟨hi, zfNat_one_mem_two, by simp [hiX]⟩), by simp
+    [hiX]⟩
+    · exact ⟨∅, empty_mem_zfNat_two, hst (hsi.mpr ⟨hi, empty_mem_zfNat_two, by simp [hiX,
+    h10.symm]⟩),
         by simp [hiX, h10.symm]⟩
   · rintro ⟨t, ht, hkt, h⟩
     refine ⟨s, hs, t, ht, hcs, hkt, fun z hz ↦ ?_⟩
@@ -125,7 +128,8 @@ private theorem exists_cone {W : ZFSet.{u}} (hW : IsCones V g W) (X : ZFSet.{u})
     obtain ⟨b', hb', hib, hbi'⟩ := h i hi
     have : b = b' := by
       have := hbi.trans hbi'.symm
-      rcases mem_two.mp hb with rfl | rfl <;> rcases mem_two.mp hb' with rfl | rfl <;>
+      rcases mem_zfNat_two_iff.mp hb with rfl | rfl <;> rcases mem_zfNat_two_iff.mp hb' with rfl |
+        rfl <;>
         simp_all
     exact this ▸ hib
 
@@ -179,7 +183,7 @@ theorem exists_isCones : ∃ g, ∃ W ∈ V, IsCones V g W ∧ InfiniteRows W :=
       · obtain ⟨b, hb, hu⟩ := hn.2 i hin
         exact ⟨b, hti.mpr ⟨hi, (ZFSet.pair_mem_prod.mp (hn.1 hb)).2, .inl hb⟩, fun b' hb' ↦
           (hti.mp hb').2.2.elim (hu b') fun h ↦ (h.1 hin).elim⟩
-      · exact ⟨∅, hti.mpr ⟨hi, empty_mem_two, .inr ⟨hin, rfl⟩⟩, fun b' hb' ↦
+      · exact ⟨∅, hti.mpr ⟨hi, empty_mem_zfNat_two, .inr ⟨hin, rfl⟩⟩, fun b' hb' ↦
           (hti.mp hb').2.2.elim (fun h ↦ (hin (ZFSet.pair_mem_prod.mp (hn.1 h)).1).elim)
             fun h ↦ h.2⟩
   have ht : t ∈ rndBinSeqs.{u} := mem_finSeqs.mpr ⟨_, zfNat_mem_omega L, htf⟩

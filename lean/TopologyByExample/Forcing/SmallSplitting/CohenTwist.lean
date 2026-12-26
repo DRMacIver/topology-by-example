@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.SmallSplitting.CohenStages
 public import TopologyByExample.Forcing.SmallSplitting.LargeIteration
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import all TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.LargeMAModel
+import TopologyByExample.Forcing.Examples.CichonInternal
+import TopologyByExample.Forcing.Examples.LargeMAModel
 
 /-!
 # The product of the Cohen poset and a ccc poset at a stage of an iteration

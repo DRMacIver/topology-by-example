@@ -36,7 +36,7 @@ open TransitiveModel CccPrecaliber
 
 variable {D : Code.{u}} {N : CTM.{u}} {B : Book N} {η : ZFSet.{u}}
 
-private theorem insert_mem_domain (B : Book N) (hη : η ∈ aleph2In N.carrier) {q b : ZFSet.{u}}
+theorem insert_mem_domain (B : Book N) (hη : η ∈ aleph2In N.carrier) {q b : ZFSet.{u}}
     (hq : q ∈ fsDomain N.carrier η) (hb : b ∈ aleph1In N.carrier) :
     insert (ZFSet.pair η b) q ∈ fsDomain N.carrier (insert η η) := by
   have hi := B.index_lt hη

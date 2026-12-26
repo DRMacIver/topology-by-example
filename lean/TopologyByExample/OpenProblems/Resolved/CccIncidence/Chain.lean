@@ -6,9 +6,8 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Master
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # The ℵ₂-chain condition with common labels

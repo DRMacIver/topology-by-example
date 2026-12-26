@@ -6,15 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SplittingCompacta.RandomPart
-import all TopologyByExample.Forcing.SplittingCompacta.RandomPart
 public import TopologyByExample.Forcing.SplittingCompacta.Over
-import all TopologyByExample.Forcing.Examples.CichonCohen
-import all TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.Examples.RandomCichonBase
-import all TopologyByExample.Forcing.RandomExtension.Splitting
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.Examples.CichonInternal
+import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
+import TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.Examples.RandomCichonBase
+import TopologyByExample.Forcing.RandomExtension.Splitting
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer018
@@ -46,7 +45,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- The sequences eventually equal to `b` on an infinite set lie in one internal null set. The
 sequences need not belong to the model. -/
-private theorem exists_nullCode_const {A b : ZFSet.{u}} (hA : A ∈ M)
+theorem exists_nullCode_const {A b : ZFSet.{u}} (hA : A ∈ M)
     (hi : IsInfiniteSubOmega A) (hb : b ∈ zfNat.{u} 2) :
     ∃ c ∈ M, IsNullCodeIn M c ∧ ∀ x, ZFSet.IsFunc ZFSet.omega (zfNat.{u} 2) x →
       (∃ N ∈ ZFSet.omega, ∀ n ∈ A, N ∈ n → ZFSet.pair n b ∈ x) → InNullCode x c := by
@@ -170,7 +169,7 @@ private theorem exists_code_name {Q : ForcingPoset M.carrier}
 
 /-- A null set with a code in the submodel given by `W` does not contain a random real with digits
 outside `W`. -/
-private theorem avoids_nullCode (hκ : κ ∈ M.carrier) (hωκ : ZFSet.omega ⊆ κ) (hπ : π ∈ M.carrier)
+theorem avoids_nullCode (hκ : κ ∈ M.carrier) (hωκ : ZFSet.omega ⊆ κ) (hπ : π ∈ M.carrier)
     (hπi : IsInjection (ZFSet.prod κ ZFSet.omega) κ π) {G : Set ZFSet.{u}}
     (hG : IsGeneric (randomPoset M.carrier κ hκ hωκ) G) {W : ZFSet.{u}} (hW : W ∈ M.carrier)
     (hωW : ZFSet.omega ⊆ W) (hWκ : W ⊆ κ) {i : ZFSet.{u}} (hi : i ∈ κ)
@@ -416,7 +415,7 @@ theorem randomPoset_supportedSplittingIn (hκ : κ ∈ M.carrier) (hωκ : ZFSet
   (randomPoset_splittingOver M hκ hωκ hπ hπi hπω hG hc).supportedSplittingIn
 
 /-- For an uncountable cardinal `κ` there are coordinates for the digits which avoid `ω`. -/
-private theorem exists_digits {M : Set ZFSet.{u}} [TransitiveModel M] {κ : ZFSet.{u}} (hκ : κ ∈ M)
+theorem exists_digits {M : Set ZFSet.{u}} [TransitiveModel M] {κ : ZFSet.{u}} (hκ : κ ∈ M)
     (hcard : IsCardinalIn M κ) (h2 : aleph2In M ⊆ κ) : ∃ π ∈ M,
       IsInjection (ZFSet.prod κ ZFSet.omega) κ π ∧ ∀ z x, ZFSet.pair z x ∈ π → x ∉ ZFSet.omega := by
   have hω : ZFSet.omega.{u} ∈ M := omega_mem

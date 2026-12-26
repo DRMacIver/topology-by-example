@@ -9,7 +9,7 @@ module
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Homogeneity
 public import TopologyByExample.Forcing.CoherentTree.Models
 public import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.Iteration.PowerBounds

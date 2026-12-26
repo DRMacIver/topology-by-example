@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.SouslinExtension.Sequences
 public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # Cardinal characteristics after forcing with a Souslin tree
@@ -35,14 +35,14 @@ section Ground
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-private theorem infiniteSubs_mem :
+theorem infiniteSubs_mem :
     ZFSet.sep IsInfiniteSubOmega (powersetIn M ZFSet.omega) ∈ M := by
   have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 ⊆ ρ 1 ∧ ∀ N ∈ ρ 1, ∃ n ∈ ρ 0, N ∈ n) :=
     (PureDelta0.subset 0 1).and (PureDelta0.ball 1 (PureDelta0.bex 1 (PureDelta0.mem 1 0)))
   exact sep_mem_of_definable ((h.toDefinable1 (M := M) [ZFSet.omega]
     (by simp [omega_mem (M := M)])).of_iff fun _ _ ↦ Iff.rfl) (powersetIn_mem omega_mem)
 
-private theorem nowhereDenseTrees_mem :
+theorem nowhereDenseTrees_mem :
     ZFSet.sep IsNowhereDenseTree (powersetIn M rndBinSeqs.{u}) ∈ M := by
   have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 ⊆ ρ 1 ∧
       ∀ s ∈ ρ 1, ∃ t ∈ ρ 1, s ⊆ t ∧ t ∉ ρ 0) :=
@@ -109,21 +109,21 @@ theorem souslinTree_hasInjectionIn_iff {a b : ZFSet.{u}} (ha : a ∈ M.carrier)
       HasInjectionIn M.carrier a b :=
   ccc_hasInjectionIn_iff M _ (b3SouslinTreePoset_hasCCC S hS hT) hG ha hb
 
-private theorem cover {F Z : ZFSet.{u}}
+theorem cover {F Z : ZFSet.{u}}
     (hF : F ∈ (M.extend (b3SouslinTreePoset S hS hT) hG).carrier) (hZ : Z ∈ M.carrier)
     (hFZ : F ⊆ Z) (h1 : HasInjectionIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier F
       (aleph1In (M.extend (b3SouslinTreePoset S hS hT) hG).carrier)) :
     ∃ C ∈ M.carrier, HasInjectionIn M.carrier C (aleph1In M.carrier) ∧ C ⊆ Z ∧ F ⊆ C :=
   ccc_exists_ground_cover M _ (b3SouslinTreePoset_hasCCC S hS hT) hG hF hZ hFZ h1
 
-private theorem small_up {F : ZFSet.{u}} (hF : F ∈ M.carrier)
+theorem small_up {F : ZFSet.{u}} (hF : F ∈ M.carrier)
     (h : HasInjectionIn M.carrier F (aleph1In M.carrier)) :
     HasInjectionIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier F
       (aleph1In (M.extend (b3SouslinTreePoset S hS hT) hG).carrier) := by
   rw [souslinTree_aleph1In_eq M hS hT hG]
   exact (souslinTree_hasInjectionIn_iff M hS hT hG hF aleph1In_mem).mpr h
 
-private theorem ground_mem {x : ZFSet.{u}} (hx : x ∈ M.carrier) :
+theorem ground_mem {x : ZFSet.{u}} (hx : x ∈ M.carrier) :
     x ∈ (M.extend (b3SouslinTreePoset S hS hT) hG).carrier :=
   subset_genericExtension _ hG.one_mem hx
 

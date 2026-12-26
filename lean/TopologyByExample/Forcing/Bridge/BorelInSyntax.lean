@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 public import TopologyByExample.Forcing.Bridge.BorelIn
 public import TopologyByExample.Forcing.LindelofCones.Syntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.Layer007
 
 /-!
@@ -25,22 +25,25 @@ namespace TopologyByExample.Forcing.BorelIn
 
 open PureDelta0 SparseAgreementIn
 
-private def NestedAt (w X : ZFSet.{u}) : Prop :=
+/-- Members of `X` which match at `j` match at all smaller places. -/
+@[expose] public def NestedAt (w X : ZFSet.{u}) : Prop :=
   ∀ x ∈ X, ∀ y ∈ X, ∀ i ∈ w, ∀ j ∈ w, i ⊆ j → MatchAt w x y j → MatchAt w x y i
 
-private def HitAt (w x f g h n : ZFSet.{u}) : Prop :=
+/-- The value of `x` at the number which `f` assigns to `n` is the value of `g` or of `h` at `n`. -/
+@[expose] public def HitAt (w x f g h n : ZFSet.{u}) : Prop :=
   ∀ i ∈ w, ZFSet.pair n i ∈ f → ∀ v ∈ w, ZFSet.pair i v ∈ x →
     ZFSet.pair n v ∈ g ∨ ZFSet.pair n v ∈ h
 
-private def PredictAt (w W X : ZFSet.{u}) : Prop :=
+/-- For each `f`, two functions `g` and `h` hit all members of `X` at arbitrarily large numbers. -/
+@[expose] public def PredictAt (w W X : ZFSet.{u}) : Prop :=
   ∀ f ∈ W, ∃ g ∈ W, ∃ h ∈ W, ∀ x ∈ X, ∀ N ∈ w, ∃ n ∈ w, N ⊆ n ∧ HitAt w x f g h n
 
-private theorem nested_def (w X : ℕ) :
+public theorem nested_def (w X : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} => NestedAt (ρ w) (ρ X)) :=
   ball X (ball (X + 1) (ball (w + 2) (ball (w + 3) ((subset 1 0).imp
     ((match_def (w + 4) 3 2 0).imp (match_def (w + 4) 3 2 1))))))
 
-private theorem hit_def (w x f g h n : ℕ) :
+public theorem hit_def (w x f g h n : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} => HitAt (ρ w) (ρ x) (ρ f) (ρ g) (ρ h) (ρ n)) :=
   ball w ((pair_mem (n + 1) 0 (f + 1)).imp (ball (w + 1)
     ((pair_mem 1 0 (x + 2)).imp ((pair_mem (n + 2) 0 (g + 2)).or
@@ -51,24 +54,26 @@ private theorem predict_def (w W X : ℕ) :
   ball W (bex (W + 1) (bex (W + 2) (ball (X + 3) (ball (w + 4) (bex (w + 5)
     ((subset 1 0).and (hit_def (w + 6) 2 5 4 3 0)))))))
 
-private def MainAt (T : Set ZFSet.{u}) (w a W : ZFSet.{u}) : Prop :=
+/-- A nested family of size at most `a` of small functions is countable if it can be predicted. -/
+@[expose] public def MainAt (T : Set ZFSet.{u}) (w a W : ZFSet.{u}) : Prop :=
   ∀ X ∈ T, X ⊆ W → HasInjectionIn T X a → (∀ x ∈ X, SmallAt w x) →
     NestedAt w X → PredictAt w W X → HasInjectionIn T X w
 
 private theorem main_def (w a W : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} => fun ρ => MainAt T (ρ w) (ρ a) (ρ W)) :=
   PureFormula.all ((subset 0 (W + 1)).toPureFormula.imp
-    ((hasInjection_def 0 (a + 1)).imp
+    ((PureFormula.hasInjectionIn 0 (a + 1)).imp
       ((ball 0 (small_def (w + 2) 0)).toPureFormula.imp
         ((nested_def (w + 1) 0).toPureFormula.imp
           ((predict_def (w + 1) (W + 1) 0).toPureFormula.imp
-            (hasInjection_def 0 (w + 1)))))))
+            (PureFormula.hasInjectionIn 0 (w + 1)))))))
 
-private def Bound (T : Set ZFSet.{u}) : Prop :=
+/-- The bound on nested families, as a statement about a transitive set `T`. -/
+@[expose] public def Bound (T : Set ZFSet.{u}) : Prop :=
   ∃ w ∈ T, w = ZFSet.omega ∧ ∃ a ∈ T, PureFormula.AlephAt T w a ∧ ∃ W ∈ T,
     FunsAt T w W ∧ MainAt T w a W
 
-private theorem bound_def : PureFormula (fun T : Set ZFSet.{u} => fun _ => Bound T) :=
+public theorem bound_def : PureFormula (fun T : Set ZFSet.{u} => fun _ => Bound T) :=
   PureFormula.ex ((isOmega 0).toPureFormula.and
     (PureFormula.ex ((PureFormula.alephAt 1 0).and (PureFormula.ex ((funs_def 2 0).and
       (main_def 2 1 0))))))
@@ -104,7 +109,7 @@ private theorem main_iff (M : Set ZFSet.{u}) [TransitiveModel M] :
 
 open TransitiveModel
 
-private theorem bound_iff (M : Set ZFSet.{u}) [TransitiveModel M] :
+public theorem bound_iff (M : Set ZFSet.{u}) [TransitiveModel M] :
     Bound M ↔ BorelIn M := by
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
   rw [← main_iff]

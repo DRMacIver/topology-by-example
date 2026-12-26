@@ -356,7 +356,7 @@ private theorem exists_levels (hE : Pool V I R E D) (hI : I ∈ V) (hR : R ∈ V
 
 omit [TransitiveModel V] in
 /-- If finitely many trees cover a perfect tree, one of them contains a cone of it. -/
-private theorem exists_cone {T : ZFSet.{u}} (hT : IsSacksTree V T) {K : Set ZFSet.{u}}
+theorem exists_cone {T : ZFSet.{u}} (hT : IsSacksTree V T) {K : Set ZFSet.{u}}
     (hK : K.Finite) (hpre : ∀ S ∈ K, ∀ v ∈ S, ∀ w ∈ rndBinSeqs.{u}, w ⊆ v → w ∈ S)
     (hc : ∀ u ∈ T, ∃ S ∈ K, u ∈ S) : ∃ S ∈ K, ∃ u ∈ T, sacksSubtree T u ⊆ S := by
   by_contra hno

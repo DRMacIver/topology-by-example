@@ -69,11 +69,11 @@ section Countable
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {X Y f C : ZFSet.{u}}
 
-private theorem pair_apply (hf : ZFSet.IsFunc X Y f) {x : ZFSet.{u}} (hx : x ∈ X) :
+theorem pair_apply (hf : ZFSet.IsFunc X Y f) {x : ZFSet.{u}} (hx : x ∈ X) :
     ZFSet.pair x (apply f x) ∈ f :=
   pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hx)
 
-private theorem pair_iff (hf : ZFSet.IsFunc X Y f) {x y : ZFSet.{u}} (hx : x ∈ X) :
+theorem pair_iff (hf : ZFSet.IsFunc X Y f) {x y : ZFSet.{u}} (hx : x ∈ X) :
     ZFSet.pair x y ∈ f ↔ apply f x = y :=
   ⟨fun h ↦ apply_eq_of_mem (isFunction_of_isFunc hf) h, fun h ↦ h ▸ pair_apply hf hx⟩
 
@@ -114,7 +114,7 @@ private theorem exists_cover {κ : ZFSet.{u}} (hκ : κ ∈ V) (hf : f ∈ V)
   exact (h y hy).2.1 hx
 
 /-- Countably many witnesses below `ω₁` are bounded. -/
-private theorem exists_bound {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 V R)
+theorem exists_bound {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 V R)
     (hC : C ∈ V) (hc : IsCountableIn V C) (h : ∀ x ∈ C, ∃ η ∈ aleph1In V, R x η) :
     ∃ γ ∈ aleph1In V, ∀ x ∈ C, ∃ η ∈ γ, R x η := by
   obtain ⟨f, hf, hff, hfR⟩ := exists_selector_of_definable hC aleph1In_mem hR h
@@ -146,7 +146,7 @@ private theorem exists_closure_point {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR 
     ⟨zfNat_mem_omega 0, hξo⟩) _ (zfNat_mem_omega 0) ξ hξo rfl⟩
 
 /-- Two countable ordinals have a common upper bound. -/
-private theorem exists_upper {ξ η : ZFSet.{u}} (hξ : ξ ∈ aleph1In V) (hη : η ∈ aleph1In V) :
+theorem exists_upper {ξ η : ZFSet.{u}} (hξ : ξ ∈ aleph1In V) (hη : η ∈ aleph1In V) :
     ∃ γ ∈ aleph1In V, ξ ∈ γ ∧ η ∈ γ := by
   have ho : aleph1In V ∈ V := aleph1In_mem
   obtain ⟨γ, hγ, h⟩ := exists_bound_of_isCountableIn_aleph1 (upair_mem (trans ho hξ) (trans ho hη))
@@ -239,7 +239,7 @@ private theorem exists_enumeration (H : Supports M V P κ s g) (hκ : ∃ i, i �
 
 /-- The restriction of a set of pairs to a suitable `δ` is supported by the first `δ` terms of
 a sequence. -/
-private theorem exists_stage (H : Supports M V P κ s g) (hκ : ∃ i, i ∈ κ) {Z : ZFSet.{u}}
+theorem exists_stage (H : Supports M V P κ s g) (hκ : ∃ i, i ∈ κ) {Z : ZFSet.{u}}
     (hZ : Z ∈ V) (hZo : Z ⊆ ZFSet.prod (aleph1In M) (aleph1In M)) :
     ∃ a ∈ M, ZFSet.IsFunc (aleph1In M) κ a ∧
       ∀ f ∈ V, ZFSet.IsFunc (aleph1In M) (aleph1In M) f → ∀ β ∈ aleph1In M,
@@ -354,7 +354,7 @@ private theorem exists_stage (H : Supports M V P κ s g) (hκ : ∃ i, i ∈ κ)
     exact ⟨ξ, hξ, (pair_iff haf (htr hδ hξ)).mpr h⟩
 
 /-- The relation of support belongs to the extension. -/
-private theorem exists_relation (H : Supports M V P κ s g) : ∃ N ∈ V, ∀ S E,
+theorem exists_relation (H : Supports M V P κ s g) : ∃ N ∈ V, ∀ S E,
     ZFSet.pair S E ∈ N ↔ S ∈ cntSubsetsIn M κ ∧ E ∈ V ∧
       E ⊆ ZFSet.prod (aleph1In M) (aleph1In M) ∧ SupportedBy M P κ s g S E := by
   have ho : aleph1In M ∈ M := aleph1In_mem
@@ -385,7 +385,7 @@ private theorem exists_relation (H : Supports M V P κ s g) : ∃ N ∈ V, ∀ S
 
 /-- A set supported by `S` belongs to every model containing the part of the filter with
 support contained in a larger set. -/
-private theorem mem_of_supportedBy (H : Supports M V P κ s g) {N : Set ZFSet.{u}}
+theorem mem_of_supportedBy (H : Supports M V P κ s g) {N : Set ZFSet.{u}}
     [TransitiveModel N] (hN : M ⊆ N) {S W G E : ZFSet.{u}} (hSW : S ⊆ W) (hG : G ∈ N)
     (hGW : ∀ p, p ∈ G ↔ p ∈ g ∧ p ∈ P ∧ apply s p ⊆ W)
     (hE : E ⊆ ZFSet.prod (aleph1In M) (aleph1In M)) (h : SupportedBy M P κ s g S E) : E ∈ N := by

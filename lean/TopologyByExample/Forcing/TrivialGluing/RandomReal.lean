@@ -7,10 +7,9 @@ module
 
 public import TopologyByExample.Forcing.TrivialGluing.Separable
 public import TopologyByExample.Forcing.RandomSouslin.Random
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.RandomSouslin.RandomMeasure
-import all TopologyByExample.Forcing.RandomSouslin.Compare
-import all TopologyByExample.Forcing.RandomSouslin.Random
+import TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
+import TopologyByExample.Forcing.RandomSouslin.Compare
 
 /-!
 # Random forcing is separable

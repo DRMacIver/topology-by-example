@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.RandomSouslin.QSet
 import TopologyByExample.Forcing.Boolean.Joint.Names
 import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.Iteration.FiniteSupport
-import all TopologyByExample.Forcing.RandomSouslin.QSet
 
 /-!
 # No partition into closed sets after adding random reals

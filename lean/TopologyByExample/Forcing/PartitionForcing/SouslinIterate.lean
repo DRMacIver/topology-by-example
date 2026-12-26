@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Souslin
 import TopologyByExample.Forcing.PPoint.LimitDense
-import all TopologyByExample.Forcing.TreeIteration.SouslinPreserve
+import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
 
 /-!
 # Iterations of finitely decisive posets preserve Souslin trees

@@ -13,9 +13,8 @@ import TopologyByExample.Forcing.ConvergenceModels.LastStep
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.IndependentSplitting.Centring
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.MartinAxiomConsequences
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.SmallSplitting.MartinCardinals
+import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 
 /-!
 # Pseudo-intersections of `ℵ₁` sets

@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.QSetIteration.Truth
 import TopologyByExample.Forcing.Miller.ReflectCodes
 import TopologyByExample.Forcing.Proper.CountableWitnesses
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Shadows at limit stages of countable cofinality

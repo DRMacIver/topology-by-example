@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.ConvergenceModels.Internal
 public import TopologyByExample.Forcing.JointProfiles.NoPartition
 public import TopologyByExample.Forcing.JointProfiles.SmallInvariants
@@ -20,8 +19,8 @@ import TopologyByExample.Forcing.PartitionPromise.Iterand
 import TopologyByExample.Forcing.PartitionPromise.Uniformity
 import TopologyByExample.Forcing.OstaszewskiFull.Meets
 import TopologyByExample.Forcing.OstaszewskiFull.Narrow
-import all TopologyByExample.Forcing.JointProfiles.Profiles
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.JointProfiles.Profiles
+import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # More models with a countably compact dense system
@@ -82,7 +81,7 @@ theorem SubOstaszewski.existsFullSystemIn_iteration (hD : DiamondIn M.carrier)
 
 /-- A model of `𝔠 = ℵ₂` with a Souslin tree and `2^ℵ₁ > 𝔠` has the profile of its cell, with either
 value of `2^ℵ₁ > 𝔠`, after a last step which adds no sequences of length `ω₁`. -/
-private theorem exists_withTree_noNewAleph1Sequences {s b d c n B P : Bool} (power : Bool)
+theorem exists_withTree_noNewAleph1Sequences {s b d c n B P : Bool} (power : Bool)
     (W : CTM.{u}) (h : (withTree true s b d c n B P).Cell W.carrier)
     (hT : ExistsBinarySouslinTreeIn W.carrier) (hc : ContinuumEqAleph2In W.carrier) :
     ∃ N, LastStep W N ∧ NoNewAleph1Sequences W.carrier N.carrier ∧

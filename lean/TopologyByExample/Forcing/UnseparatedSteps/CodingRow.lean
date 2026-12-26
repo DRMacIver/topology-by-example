@@ -13,8 +13,9 @@ import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.MillerModels.CodeUltra
 import TopologyByExample.Forcing.MillerModels.MillerUltraPredictor
 import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
-import all TopologyByExample.Forcing.MillerModels.CodingModels
-import all TopologyByExample.Forcing.MillerModels.QSetGrouping
+import TopologyByExample.Forcing.MillerModels.CodingModels
+import TopologyByExample.Forcing.MillerModels.QSetGrouping
+import TopologyByExample.Forcing.PartitionQSet.Trees
 
 /-!
 # Steps of towers which no set separates, with a `Q`-set and a large dominating number
@@ -79,7 +80,7 @@ private theorem supplies_tree_pairs (hk : k ∈ M.carrier) (hb : b ∈ M.carrier
       exact totallyProper_of_subsingleton fun p hp q hq ↦
         (ZFSet.mem_singleton.mp hp).trans (ZFSet.mem_singleton.mp hq).symm
 
-private theorem atStages_pairs {D : RandomGuess.CodingGround M} (hb : b ∈ M.carrier)
+theorem atStages_pairs {D : RandomGuess.CodingGround M} (hb : b ∈ M.carrier)
     (hp : IsCoding p) {T : CSIterSpec M (aleph2In M.carrier)} (hT : Supplies T fun N Q ↦
       RowPreservingFor N.carrier Q (pairRows p)) : AtStages (D.spec hb T) fun N Q ↦
         RowPreservingFor N.carrier Q (pairRows p) := by

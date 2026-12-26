@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.PartitionForcing.Different.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Different.Copy
 public import TopologyByExample.Forcing.ProperModels.Bounded
-import all TopologyByExample.Forcing.PartitionForcing.Different.Poset
 
 /-!
 # Codes for wide trees
@@ -94,7 +93,7 @@ theorem treeOf_mono (h : y ⊆ x) : treeOf J x ⊆ treeOf J y := fun _ hs ↦
 theorem treeOf_empty : treeOf J ∅ = full.{u} := ZFSet.ext fun _ ↦
   mem_treeOf.trans ⟨And.left, fun h ↦ ⟨h, fun _ hi ↦ (ZFSet.notMem_empty _ hi).elim⟩⟩
 
-private theorem listsAt_iff : ListsAt full.{u} J x k w t f ↔ Lists (treeOf J x) k w t f := by
+theorem listsAt_iff : ListsAt full.{u} J x k w t f ↔ Lists (treeOf J x) k w t f := by
   constructor
   · rintro ⟨h₁, h₂⟩
     refine ⟨fun i hi ↦ ?_, fun i hi j hj v hv ↦ h₂ i hi j hj v (mem_treeOf.mp hv).1

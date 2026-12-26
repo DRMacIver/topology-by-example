@@ -11,8 +11,8 @@ import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.QSetIteration.NoNew
 import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.SouslinFree.Preserve
-import all TopologyByExample.Forcing.FSRandom.BoundingStep
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.FSRandom.BoundingStep
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Stages of an iteration as generic extensions of earlier stages
@@ -363,7 +363,7 @@ theorem hasSupports_quot (hζ : B.Index ζ) (hα : B.Index α) (hs : ζ ⊆ α) 
   have hgζ := res_gen hG hζ
   have hsupp {p η : ZFSet.{u}} : ZFSet.pair p η ∈ quotSupp (quot G hζ α) ζ i (aleph1In M.carrier) ↔
       p ∈ quot G hζ α ∧ η ∈ aleph1In M.carrier ∧ ∃ β, β ∉ ζ ∧ ZFSet.pair β η ∈ i ∧ β ∈ dom p :=
-    Filling.pair_mem_pairSep
+    pair_mem_pairSep
   refine ⟨?_, fun p hp ↦ ?_, fun p _ η h ↦ h1 ▸ (hsupp.mp h).2.1, fun p hp q hq hd ↦ ?_⟩
   · have hN := ground_subset hG hζ
     have hQ := quot_mem hG hζ hα

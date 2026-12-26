@@ -67,7 +67,7 @@ structure IsStage (G U : Set ℕ) : Prop where
 
 omit [TransitiveModel V] in
 /-- A uniformly arithmetical property as an unspecified predicate. -/
-private theorem UAr.name {α : Type*} [Primcodable α] {R : Set ℕ → Set ℕ → α → Prop} (h : UAr V R) :
+theorem UAr.name {α : Type*} [Primcodable α] {R : Set ℕ → Set ℕ → α → Prop} (h : UAr V R) :
     ∃ Q : Set ℕ → Set ℕ → α → Prop, UAr V Q ∧ ∀ G U a, R G U a ↔ Q G U a :=
   ⟨R, h, fun _ _ _ ↦ Iff.rfl⟩
 
@@ -75,7 +75,7 @@ private theorem uar_pointAt : UAr V fun _ _ (p : ℕ × Str) ↦ PointAt p.1 p.2
   simp only [PointAt, PointTree, Set.mem_ofPred_eq]
   uarith [Primrec₂.natPair]
 
-private theorem uar_setsOf : UAr V fun G _ (p : ℕ × Str) ↦ p.2 ∈ setsOf G p.1 := by
+theorem uar_setsOf : UAr V fun G _ (p : ℕ × Str) ↦ p.2 ∈ setsOf G p.1 := by
   obtain ⟨Q, hQ, h⟩ := (uar_pointAt (V := V)).name
   have h (G U : Set ℕ) (i : ℕ) (s : Str) : PointAt i s ↔ Q G U (i, s) := h G U (i, s)
   refine UAr.of_iff (R := fun G U (p : ℕ × Str) ↦ Q G U (p.1.unpair.2, p.2) ∨
@@ -105,7 +105,7 @@ private theorem uar_valid :
     fun G U p ↦ by simp only [← h, ← hE']; rfl
   uarith [hQ, hE, Primrec₂.natPair, Primrec.unpair]
 
-private theorem uar_stageSet :
+theorem uar_stageSet :
     UAr V fun G U (p : ℕ × Str) ↦ p.2 ∈ stageSet (setsOf G) (Bound U) p.1 := by
   obtain ⟨Q, hQ, h⟩ := (uar_pointAt (V := V)).name
   have h (G U : Set ℕ) (i : ℕ) (s : Str) : PointAt i s ↔ Q G U (i, s) := h G U (i, s)
@@ -135,7 +135,7 @@ theorem uar_avoids :
   uarith [hQ, primrec_mark, primrec_strs]
 
 /-- The step in the construction of the line is arithmetical. -/
-private theorem uar_advance : UAr V fun G _ (p : ℕ × ℕ × ℕ) ↦ Advance (setsOf G) (treesOf G) p.1
+theorem uar_advance : UAr V fun G _ (p : ℕ × ℕ × ℕ) ↦ Advance (setsOf G) (treesOf G) p.1
     p.2.1.unpair.2 p.2.2.unpair.1 p.2.2.unpair.2 := by
   obtain ⟨Q, hQ, h⟩ := (uar_avoids (V := V)).name
   have h (G U : Set ℕ) (i m x : ℕ) : Avoids (setsOf G i) m x ↔ Q G U (i, m, x) := h G U (i, m, x)

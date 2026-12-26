@@ -53,11 +53,11 @@ local notation "κ" => aleph1In N.carrier
 local notation "w" => ZFSet.omega
 
 /-- The node `s` puts the quadruple into the relation read from `E`. -/
-private def Puts₄ (E s a i b j : ZFSet.{u}) : Prop :=
+@[expose] def Puts₄ (E s a i b j : ZFSet.{u}) : Prop :=
   ZFSet.pair s (ZFSet.pair (ZFSet.pair a i) (ZFSet.pair b j)) ∈ E
 
 /-- Each node has extensions of each countable length. -/
-private theorem exists_long (hT : IsBinarySouslinTreeIn N.carrier S) (hs : s ∈ S) {α : ZFSet.{u}}
+theorem exists_long (hT : IsBinarySouslinTreeIn N.carrier S) (hs : s ∈ S) {α : ZFSet.{u}}
     (hα : α ∈ κ) : ∃ t ∈ S, s ⊆ t ∧ α ⊆ dom t := by
   have ho := isOrdinal_aleph1In (M := N.carrier)
   have hd := hT.isOrdinal_dom hs
@@ -70,7 +70,7 @@ private theorem exists_long (hT : IsBinarySouslinTreeIn N.carrier S) (hs : s ∈
   · exact (h (h' ▸ fun _ h ↦ h)).elim
   · exact (ho.mem hd).isTransitive _ h'
 
-private theorem succ_mem {α : ZFSet.{u}} (h : α ∈ κ) : insert α α ∈ κ :=
+theorem succ_mem {α : ZFSet.{u}} (h : α ∈ κ) : insert α α ∈ κ :=
   isLimitOrdinal_aleph1In.2.2 α h
 
 /-- A node of length greater than `g` which decides `E` between `g` and smaller ordinals. -/

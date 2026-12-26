@@ -7,9 +7,8 @@ module
 
 public import TopologyByExample.Forcing.CoherentTree.Truth
 public import TopologyByExample.Forcing.SouslinPair.Coherent
-import all TopologyByExample.Forcing.Layer012
-import all TopologyByExample.Forcing.SouslinPair.Coherent
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Layer012
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.CoherentTree.Antichains
 import TopologyByExample.Forcing.CoherentTree.Branches
 import TopologyByExample.Forcing.Sacks.Luzin
@@ -80,7 +79,7 @@ theorem IndexTree.pureFormula (k r w : ℕ) :
 variable {K : Set ZFSet.{u}} [TransitiveModel K] {T : ZFSet.{u}}
 
 /-- A Souslin tree has no uncountable chain. -/
-private theorem isCountableIn_chain (hT : T ∈ K) (hS : IsBinarySouslinTreeIn K T) {C f : ZFSet.{u}}
+theorem isCountableIn_chain (hT : T ∈ K) (hS : IsBinarySouslinTreeIn K T) {C f : ZFSet.{u}}
     (hC : C ∈ K) (hf : f ∈ K) (hfT : ZFSet.IsFunc (aleph1In K) T f)
     (hd : ∀ α x, ZFSet.pair α x ∈ f → dom x = α) (hCκ : C ⊆ aleph1In K)
     (hc : ∀ α ∈ C, ∀ β ∈ C, ∀ x y, ZFSet.pair α x ∈ f → ZFSet.pair β y ∈ f → α ∈ β → x ⊆ y) :

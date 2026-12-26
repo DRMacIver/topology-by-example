@@ -11,7 +11,7 @@ import TopologyByExample.Forcing.SmallSplitting.CohenSplitting
 import TopologyByExample.Forcing.SmallSplitting.CohenTree
 import TopologyByExample.Forcing.SmallSplitting.DiagonalConsequences
 import TopologyByExample.Forcing.Precaliber.MartinAxiom
-import all TopologyByExample.Forcing.Examples.LargeMAModel
+import TopologyByExample.Forcing.Examples.LargeMAModel
 
 /-!
 # A Cohen extension retaining a small splitting family

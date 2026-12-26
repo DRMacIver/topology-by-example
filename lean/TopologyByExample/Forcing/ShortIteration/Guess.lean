@@ -136,7 +136,7 @@ private theorem exists_closure {w : ZFSet.{u}} (hw : w ∈ M)
     (pair_apply_mem (isFunction_of_isFunc hwf) ((dom_eq_of_isFunc hwf).symm ▸ hσ))⟩
 
 /-- Enumerations of all nonempty countable ordinals, chosen in the model. -/
-private theorem exists_enumerations :
+theorem exists_enumerations :
     ∃ e ∈ M, IsFunction e ∧ ∀ δ ∈ aleph1In M, ∅ ∈ δ → δ ∈ dom e ∧ apply e δ ∈ M ∧
       apply e δ ∈ powersetIn M (ZFSet.prod ZFSet.omega (aleph1In M)) ∧
       IsSurjection ZFSet.omega δ (apply e δ) := by

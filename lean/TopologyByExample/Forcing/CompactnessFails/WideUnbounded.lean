@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactnessFails.DifferentStage
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.HechlerIteration.Preserve
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.HechlerIteration.Preserve
 
 /-!
 # Preservation of a long unbounded family
@@ -35,11 +35,6 @@ namespace TopologyByExample.Forcing
 open TransitiveModel CanjarIteration Codes
 
 namespace Frame
-
-private theorem pair_apply {f a b x : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (hx : x ∈ a) :
-    ZFSet.pair x (apply f x) ∈ f := by
-  obtain ⟨y, hy, -⟩ := hf.2 x hx
-  rwa [apply_eq_of_mem (isFunction_of_isFunc hf) hy]
 
 section Iteration
 
@@ -76,7 +71,7 @@ private theorem exists_code {α D : ZFSet.{u}} (hα : α ∈ insert I.L I.L)
   have hΓ {x q : ZFSet.{u}} : ZFSet.pair x q ∈ Γ ↔ x ∈ ZFSet.prod ZFSet.omega ZFSet.omega ∧
       q ∈ P.P ∧ q ∈ apply F x := by
     refine ZFSet.mem_sep.trans ⟨?_, fun ⟨hx, hq, h⟩ ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨hx, hq⟩, x, hx, q,
-      hq, rfl, _, apply_mem_codomain hFf hx, pair_apply hFf hx, h⟩⟩
+      hq, rfl, _, apply_mem_codomain hFf hx, CanjarIteration.Codes.pair_apply hFf hx, h⟩⟩
     rintro ⟨-, x', hx, q', hq, he, A, -, hA, hqA⟩
     obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp he
     subst h1 h2
@@ -135,7 +130,7 @@ private theorem exists_code {α D : ZFSet.{u}} (hα : α ∈ insert I.L I.L)
     exact isCountableIn_of_isFiniteIn (dom_mem (trans hYM hq)) ⟨n, hn⟩
   · obtain ⟨hx, -, hq⟩ := hΓ.mp h
     exact fun a ha ↦ ZFSet.mem_sUnion.mpr ⟨_, hmE (ZFSet.mem_sUnion.mpr
-      ⟨_, mem_ran.mpr ⟨_, pair_apply hFf hx⟩, hq⟩), ha⟩
+      ⟨_, mem_ran.mpr ⟨_, CanjarIteration.Codes.pair_apply hFf hx⟩, hq⟩), ha⟩
 
 /-- Successors of members of a stage are stages. -/
 private theorem succ_stage {α γ : ZFSet.{u}} (hα : α ∈ insert I.L I.L) (hγ : γ ∈ α) :

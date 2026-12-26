@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
 import TopologyByExample.Forcing.JointProfiles.Profiles
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperPreservation.Model
-import all TopologyByExample.Forcing.ProperPreservation.Iterate
+import TopologyByExample.Forcing.ProperPreservation.Iterate
 
 /-!
 # Simultaneous approximation in iterations which preserve P-points

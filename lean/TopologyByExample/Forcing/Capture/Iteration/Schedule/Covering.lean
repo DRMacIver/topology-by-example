@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Source
 import TopologyByExample.Forcing.CreatureModel.Covering
 import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
-import all TopologyByExample.Forcing.CreatureQSet.Params
+import TopologyByExample.Forcing.CreatureQSet.Params
 
 /-!
 # Applying localization to the graph parameters and the covering number

@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SplittingCompacta.NamedExtension
-import all TopologyByExample.Forcing.SplittingCompacta.NamedExtension
-import all TopologyByExample.Forcing.SplittingCompacta.Extension
+import TopologyByExample.Forcing.SplittingCompacta.Extension
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Constructible.Axioms

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AlphaModels.FairStep
-import all TopologyByExample.Forcing.AlphaModels.MeasureLimit
+import TopologyByExample.Forcing.AlphaModels.MeasureLimit
 
 /-!
 # Limits of finite measures along an infinite set of indices
@@ -68,7 +68,7 @@ theorem exists_limit_of_infinite {D : Set ℕ} (hD : D.Infinite) {g : ℕ → Co
   have hGm (j : ℕ) (hj : j < m) : G j = 0 :=
     tendsto_nhds_unique (hl j) (by simp [hμm _ j hj])
   obtain ⟨J, hJ⟩ := exists_small_tail hG1 hδ0
-  obtain ⟨f, hf, hfa⟩ := exists_code (m := m) (J := (range J).filter (m ≤ ·))
+  obtain ⟨f, hf, hfa⟩ := exists_code_near (m := m) (J := (range J).filter (m ≤ ·))
     (fun j _ ↦ hG0 j) (hG1 _) (fun j hj ↦ (mem_filter.mp hj).2) hδ0
   refine ⟨f, hf, fun W ↦ ?_⟩
   set V := max W J
@@ -79,7 +79,7 @@ theorem exists_limit_of_infinite {D : Set ℕ} (hD : D.Infinite) {g : ℕ → Co
   set n := φ N
   have hnW : W ≤ n := hNW.trans (hφ.id_le N)
   let R : Finset ℕ := range V ∪ (g (e n)).1.toFinset
-  obtain ⟨E, hE, hEa⟩ := exists_code (m := W) (J := R.filter (V ≤ ·)) (r := μ n)
+  obtain ⟨E, hE, hEa⟩ := exists_code_near (m := W) (J := R.filter (V ≤ ·)) (r := μ n)
     (fun j _ ↦ hμ0 n j) (hμ1 n _)
     (fun j hj ↦ (le_max_left W J).trans (mem_filter.mp hj).2) hδ0
   refine ⟨e n, heD n, hnW.trans (he n).le, E, hE, fun a ↦

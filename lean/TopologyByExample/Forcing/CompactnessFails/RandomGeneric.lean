@@ -8,11 +8,9 @@ module
 public import TopologyByExample.Forcing.RandomSouslin.Random
 public import TopologyByExample.Forcing.RandomExtension.PartitionGeneric
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.RandomSouslin.RandomMeasure
-import all TopologyByExample.Forcing.RandomSouslin.Compare
-import all TopologyByExample.Forcing.RandomSouslin.Random
-import all TopologyByExample.Forcing.RandomExtension.PartitionGeneric
+import TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
+import TopologyByExample.Forcing.RandomSouslin.Compare
 
 /-!
 # Random filters over submodels

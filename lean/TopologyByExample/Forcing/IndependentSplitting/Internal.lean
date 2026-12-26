@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Precaliber.Toolkit
 public import TopologyByExample.Theorems.IndependentSplitting.Traces
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
@@ -41,6 +41,7 @@ namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel
 open TopologyByExample.Forcing (rnd_pureDelta0_pairPairMem)
+open TopologyByExample.Forcing (isOrdinal_omega)
 
 /-- The set `e` codes injections of the members of `O` into `ω`: the triple `((γ, η), n)` belongs
 to `e` if `n` is the number of `η ∈ γ`. -/
@@ -206,13 +207,14 @@ section Sentence
 
 open PureDelta0 MillerSyntax SparseAgreementIn
 
-private def IndexAt (w O e : ZFSet.{u}) : Prop :=
+/-- The function `e` maps each `γ ∈ O` injectively to the numbers. -/
+def IndexAt (w O e : ZFSet.{u}) : Prop :=
   (∀ γ ∈ O, ∀ η ∈ γ, ∃ n ∈ w, ZFSet.pair (ZFSet.pair γ η) n ∈ e ∧
     ∀ m ∈ w, ZFSet.pair (ZFSet.pair γ η) m ∈ e → m = n) ∧
   ∀ γ ∈ O, ∀ η ∈ γ, ∀ ζ ∈ γ, ∀ n ∈ w,
     ZFSet.pair (ZFSet.pair γ η) n ∈ e → ZFSet.pair (ZFSet.pair γ ζ) n ∈ e → η = ζ
 
-private theorem indexAt_def (w O e : ℕ) :
+theorem indexAt_def (w O e : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ IndexAt (ρ w) (ρ O) (ρ e)) :=
   (ball O (ball 0 (bex (w + 2) ((rnd_pureDelta0_pairPairMem 2 1 0 (e + 3)).and
     (ball (w + 3) ((rnd_pureDelta0_pairPairMem 3 2 0 (e + 4)).imp (eq 0 1))))))).and
@@ -220,9 +222,10 @@ private theorem indexAt_def (w O e : ℕ) :
     ((rnd_pureDelta0_pairPairMem 3 2 0 (e + 4)).imp ((rnd_pureDelta0_pairPairMem 3 1 0 (e + 4)).imp
       (eq 2 1)))))))
 
-private def IsMeet (a s γ : ZFSet.{u}) : Prop := (∀ x ∈ a, x ∈ s ∧ x ∈ γ) ∧ ∀ x ∈ s, x ∈ γ → x ∈ a
+/-- `a` is the intersection of `s` and `γ`. -/
+def IsMeet (a s γ : ZFSet.{u}) : Prop := (∀ x ∈ a, x ∈ s ∧ x ∈ γ) ∧ ∀ x ∈ s, x ∈ γ → x ∈ a
 
-private theorem isMeet_iff {a s γ : ZFSet.{u}} : IsMeet a s γ ↔ a = s ∩ γ := by
+theorem isMeet_iff {a s γ : ZFSet.{u}} : IsMeet a s γ ↔ a = s ∩ γ := by
   constructor
   · rintro ⟨h1, h2⟩
     ext x
@@ -236,11 +239,13 @@ private theorem isMeet_def (a s γ : ℕ) :
   (ball a ((mem 0 (s + 1)).and (mem 0 (γ + 1)))).and
     (ball s ((mem 0 (γ + 1)).imp (mem 0 (a + 1))))
 
-private def BranchAt (T : Set ZFSet.{u}) (w O g s r h : ZFSet.{u}) : Prop :=
+/-- The set `h` consists of the pairs `(γ, n)` such that the value of `g` at the traces of `s` and
+`r` below `γ` differs at `n` from the membership of `γ` in `s`. -/
+def BranchAt (T : Set ZFSet.{u}) (w O g s r h : ZFSet.{u}) : Prop :=
   ∀ γ ∈ O, ∀ a ∈ T, IsMeet a s γ → ∀ b ∈ T, IsMeet b r γ → ∀ c ∈ T, c = ZFSet.pair a b →
     ∀ n ∈ w, ZFSet.pair γ n ∈ h ↔ ¬(ZFSet.pair (ZFSet.pair γ c) n ∈ g ↔ γ ∈ s)
 
-private theorem branchAt_def (w O g s r h : ℕ) : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
+theorem branchAt_def (w O g s r h : ℕ) : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
     BranchAt T (ρ w) (ρ O) (ρ g) (ρ s) (ρ r) (ρ h)) :=
   PureFormula.ball O (.all ((isMeet_def 0 (s + 2) 1).toPureFormula.imp
     (.all ((isMeet_def 0 (r + 3) 2).toPureFormula.imp (.all ((isPair 2 1 0).imp
@@ -263,7 +268,8 @@ private def FiniteAt (T : Set ZFSet.{u}) (w O F : ZFSet.{u}) : Prop :=
 
 private theorem finiteAt_def (w O F : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ FiniteAt T (ρ w) (ρ O) (ρ F)) :=
-  (subset F O).toPureFormula.and (.bex w (hasInjection_def (F + 1) 0))
+  (subset F O).toPureFormula.and (.bex w (TopologyByExample.Forcing.PureFormula.hasInjectionIn (F +
+    1) 0))
 
 private theorem finiteAt_iff {M : Set ZFSet.{u}} [TransitiveModel M] {O F : ZFSet.{u}}
     (hO : O ∈ M) (hF : F ∈ M) :

@@ -10,7 +10,7 @@ import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Souslin trees closed under merging are homogeneous

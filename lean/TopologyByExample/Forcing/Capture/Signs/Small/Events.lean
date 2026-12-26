@@ -23,7 +23,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u v
 
@@ -31,12 +31,11 @@ namespace TopologyByExample.Forcing.CaptureSmall
 
 open TransitiveModel MeasureTheory Filter
 
-
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {m : MeasureRep.{u, v} M.carrier P}
   {A B : ZFSet.{u} → Set m.X} {E Z : ZFSet.{u}}
 
 /-- The event that the generic filter contains a condition paired with `z` in `E`. -/
-@[expose] def read (m : MeasureRep.{u, v} M.carrier P) (E z : ZFSet.{u}) : Set m.X :=
+def read (m : MeasureRep.{u, v} M.carrier P) (E z : ZFSet.{u}) : Set m.X :=
   m.event fun p ↦ ZFSet.pair p z ∈ E
 
 /-- Read a set in an extension from the events for its members. -/
@@ -134,7 +133,6 @@ theorem unionOf (h : IsEvent m A) {R : ZFSet.{u} → ZFSet.{u} → Prop}
       obtain ⟨p, ⟨hp, h⟩, hpx⟩ := Set.mem_iUnion₂.mp ((hx i hi).mpr h)
       exact Set.mem_iUnion₂.mpr ⟨p, ⟨hp, i, hi, hr, h⟩, hpx⟩
 
-
 /-- For almost every point, the trace of a definable family of events on a set of indices
 belongs to the generic extension. -/
 theorem trace (h : IsEvent m A) (hZ : Z ∈ M.carrier) :
@@ -158,17 +156,17 @@ theorem trace (h : IsEvent m A) (hZ : Z ∈ M.carrier) :
     · intro h
       obtain ⟨p, ⟨hp, h⟩, hpx⟩ := Set.mem_iUnion₂.mp h
       exact ⟨p, (mem_genericSet hG.subset).mpr ⟨hp, hpx⟩,
-        Filling.pair_mem_pairSep.mpr ⟨hz, hp, h⟩⟩
+        pair_mem_pairSep.mpr ⟨hz, hp, h⟩⟩
     · rintro ⟨p, hp, h⟩
       obtain ⟨hp, hpx⟩ := (mem_genericSet hG.subset).mp hp
-      exact Set.mem_iUnion₂.mpr ⟨p, ⟨hp, (Filling.pair_mem_pairSep.mp h).2.2⟩, hpx⟩
+      exact Set.mem_iUnion₂.mpr ⟨p, ⟨hp, (pair_mem_pairSep.mp h).2.2⟩, hpx⟩
   rw [he]
   exact sep_mem_of_definable (by zfdef) (hsub hZ)
 
 end IsEvent
 
 /-- The measure of event `z` exceeds `b * j / k`, in a form with set-valued parameters. -/
-@[expose] def MeasureAbove (m : MeasureRep.{u, v} M.carrier P) (A : ZFSet.{u} → Set m.X) (b : ℕ)
+def MeasureAbove (m : MeasureRep.{u, v} M.carrier P) (A : ZFSet.{u} → Set m.X) (b : ℕ)
     (z k j : ZFSet.{u}) : Prop :=
   ∃ K J : ℕ, k = zfNat K ∧ j = zfNat J ∧ (b : ℝ) * J < K * m.μ.real (A z)
 
@@ -259,7 +257,7 @@ theorem IsEvent.greater (h : IsEvent m A) (h' : IsEvent m B) (b : ℕ) :
       by simpa only [above_iff, Nat.cast_one] using h'⟩
 
 /-- Union of the events at the indices related to a parameter in the model. -/
-@[expose] def pull {α : Type v} (M : CTM.{u}) (A : ZFSet.{u} → Set α)
+def pull {α : Type v} (M : CTM.{u}) (A : ZFSet.{u} → Set α)
     (R : ZFSet.{u} → ZFSet.{u} → Prop) (z : ZFSet.{u}) : Set α :=
   {x | ∃ i ∈ M.carrier, R z i ∧ x ∈ A i}
 

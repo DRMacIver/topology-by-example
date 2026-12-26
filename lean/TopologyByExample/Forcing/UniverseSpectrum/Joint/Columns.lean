@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.UniverseSpectrum.Rows.CodingCohen
 public import TopologyByExample.Forcing.ConvergenceModels.Internal
 public import TopologyByExample.Forcing.TightnessKept.Iterate
 import TopologyByExample.Forcing.QSetColumns.Tests
-import all TopologyByExample.Forcing.TightnessKept.QSets
+import TopologyByExample.Forcing.TightnessKept.QSets
 
 /-!
 # Test two extra properties on a Q-set iteration

@@ -8,11 +8,11 @@ module
 public import TopologyByExample.Forcing.FSRandom.TreeSpec
 import Mathlib.Algebra.BigOperators.Fin
 import TopologyByExample.Forcing.Layer023
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.Examples.RandomCichonBase
-import all TopologyByExample.Forcing.FSRandom.TreeSpec
+import TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.RandomCichonBase
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # Dynamic Bookkeeping for FS-Iterated Random Forcing
@@ -703,7 +703,7 @@ theorem exists_surj_fsRndTreeNames_of_ch (hCH : CHIn M) {α : ZFSet.{u}} (hα2 :
 
 /-- Helper: if `fsRndEffTree e K ξ ⊆ fsRndEffTree e K η` in `M[K]`, then some `p ∈ K` satisfies
 `fsRndEffSub M α (fsIterLe M book α) e p ξ η`. -/
-private theorem exists_cond_forcing_effSub (M : CTM.{u}) {book α e ξ η : ZFSet.{u}}
+theorem exists_cond_forcing_effSub (M : CTM.{u}) {book α e ξ η : ZFSet.{u}}
     (hBookM : book ∈ M.carrier)
     (hBookFunc : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
     (hα2 : α ∈ aleph2In M.carrier) (heM : e ∈ M.carrier)

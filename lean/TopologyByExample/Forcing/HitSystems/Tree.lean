@@ -12,8 +12,8 @@ import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.ProperModels.TreeIterand
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import TopologyByExample.Forcing.RandomGuess.TotallyProper
-import all TopologyByExample.Forcing.OstaszewskiPreservation.FiniteSets
-import all TopologyByExample.Forcing.OstaszewskiTrees.TreeExtend
+import TopologyByExample.Forcing.OstaszewskiPreservation.FiniteSets
+import TopologyByExample.Forcing.OstaszewskiTrees.TreeExtend
 
 /-!
 # The poset which destroys all Souslin trees keeps systems with hits

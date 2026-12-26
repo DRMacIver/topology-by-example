@@ -113,16 +113,6 @@ theorem rnd_cohen_extend_gap {κ ξ₀ r : ZFSet.{u}} {π : ZFSet.{u}}
   exact ⟨insert (ZFSet.pair u₁ (zfNat.{u} 1)) p, hqP, (cohenPoset M κ hκM).le_trans hqp hpr,
     fun k hk => ZFSet.mem_insert_of_mem _ (hpZ k (by omega)), ZFSet.mem_insert _ _⟩
 
-/-- Helper: `PureDelta0` witness for `ZFSet.pair (ZFSet.pair (ρ a) (ρ b)) (ρ c) ∈ ρ d`. -/
-theorem rnd_pureDelta0_pairPairMem (a b c d : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      ZFSet.pair (ZFSet.pair (ρ a) (ρ b)) (ρ c) ∈ ρ d) :=
-  (PureDelta0.bex_pair_mem d ((PureDelta0.isPair (a + 2) (b + 2) 1).and
-    (PureDelta0.eq 0 (c + 2)))).of_iff fun ρ =>
-      ⟨fun ⟨u, w, huw, hu, hw⟩ => by
-        simp only [envCons_zero, envCons_succ] at hu hw; rw [hu, hw] at huw; exact huw,
-       fun h => ⟨ZFSet.pair (ρ a) (ρ b), ρ c, h, rfl, rfl⟩⟩
-
 /-- Helper: builds the generic gap-length function `g ∈ omegaFunsIn MG` from the `ξ₀`-th Cohen
 real via a pairing injection `π : ω × ω ↪ ω`. -/
 theorem rnd_cohen_generic_gap_fun (M : CTM.{u}) {κ ξ₀ π : ZFSet.{u}}

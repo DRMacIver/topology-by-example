@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Universe.Borel
 public import Mathlib.Order.Filter.AtTopBot.Defs
 public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
@@ -16,9 +17,6 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionTight.Strings
 import TopologyByExample.Forcing.ProperPreservation.Decided
 import TopologyByExample.Forcing.RandomGuess.Uniformity
-import TopologyByExample.Forcing.Universe.Borel
-import all TopologyByExample.Forcing.RandomGuess.Uniformity
-import all TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
@@ -32,7 +30,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -48,7 +46,7 @@ def SmallIn (V : Set ZFSet.{u}) [TransitiveModel V] (𝒜 : Set (Set ℕ)) : Pro
     ∀ S : Set ℕ, natSet S ∈ D ↔ S ∈ 𝒜
 
 /-- The graph of a function as a set of natural numbers. -/
-@[expose] def gr (f : ℕ → ℕ) : Set ℕ := {k | f k.unpair.1 = k.unpair.2}
+def gr (f : ℕ → ℕ) : Set ℕ := {k | f k.unpair.1 = k.unpair.2}
 
 @[simp] theorem pair_mem_gr {f : ℕ → ℕ} {n i : ℕ} : Nat.pair n i ∈ gr f ↔ f n = i := by simp [gr]
 
@@ -84,7 +82,7 @@ theorem mono (h : SmallIn V 𝒜) (hVW : V ⊆ W) (h1 : aleph1In V = aleph1In W)
 
 end SmallIn
 
-private theorem code_mem {f : ℕ → ℕ} : BorelIn.code.{u} f ∈ V ↔ gr f ∈ reals V := by
+theorem code_mem {f : ℕ → ℕ} : BorelIn.code.{u} f ∈ V ↔ gr f ∈ reals V := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   obtain ⟨φ, hφ, hp⟩ := exists_graph_of_primrec (V := V) (f := Nat.pair) Primrec₂.natPair
   constructor
@@ -104,7 +102,7 @@ private theorem code_mem {f : ℕ → ℕ} : BorelIn.code.{u} f ∈ V ↔ gr f �
         obtain ⟨i, hi, j, hj, rfl⟩ := ZFSet.mem_prod.mp ((BorelIn.isFunc_code f).1 hz)
         obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
         obtain ⟨j, rfl⟩ := mem_omega_iff.mp hj
-        exact RandomGuess.pair_mem_pairSep.mpr ⟨hi, hj, _, zfNat_mem_omega _, (hp _ _ _).mpr rfl,
+        exact pair_mem_pairSep.mpr ⟨hi, hj, _, zfNat_mem_omega _, (hp _ _ _).mpr rfl,
           zfNat_mem_natSet.mpr (pair_mem_gr.mpr (BorelIn.pair_code.mp hz))⟩
       · intro hz
         obtain ⟨i, hi, j, hj, rfl, k, hk, h1, h2⟩ := ZFSet.mem_pairSep.mp hz

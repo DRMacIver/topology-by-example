@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.SeqPlan
 public import TopologyByExample.Forcing.RandomGuess.RealChoice
-import all TopologyByExample.Forcing.RandomGuess.SeqPlan
 
 /-!
 # Fusions whose levels lie in alternate intervals
@@ -56,7 +55,7 @@ theorem ar_iterate {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) {g : ℕ �
   · rintro rfl
     have key (m : ℕ) (hm : m < k + 1) :
         ((List.range (k + 1)).map fun i ↦ g^[i] a)[m]? = some (g^[m] a) := by
-      simp [List.getElem?_range hm]
+      rw [List.getElem?_map, List.getElem?_range hm]; rfl
     exact ⟨_, key 0 (by omega), key k (by omega), fun m hm ↦ ⟨_, _, key m (by omega),
       key (m + 1) (by omega), (Function.iterate_succ_apply' ..).symm⟩⟩
 

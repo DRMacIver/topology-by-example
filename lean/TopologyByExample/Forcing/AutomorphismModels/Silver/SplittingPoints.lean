@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.TrivialMiller.Systems
 import TopologyByExample.Forcing.PointKept.System
-import all TopologyByExample.Forcing.SuppliedRates.Splitting
+import TopologyByExample.Forcing.SuppliedRates.Splitting
 import TopologyByExample.Forcing.RandomGuess.PureArith
-import all TopologyByExample.Forcing.TrivialMiller.Covering
+import TopologyByExample.Forcing.TrivialMiller.Covering
 
 /-!
 # The splitting number and random points of the ground model

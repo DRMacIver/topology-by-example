@@ -86,8 +86,8 @@ theorem relation_table (Q : ForcingFamily M.carrier D) (α : Requirement.{u}) (h
       exact ZFSet.pair_mem_prod.mpr ⟨((Q.says_iff (h u hu) hi hi').mp hs).1, hu⟩
     intro p q u hqp hs
     rw [eq] at hs ⊢
-    obtain ⟨-, hu, hh⟩ := Filling.pair_mem_pairSep.mp hs
-    refine Filling.pair_mem_pairSep.mpr ⟨Q.sub _ hi hqp.mem_left, hu,
+    obtain ⟨-, hu, hh⟩ := pair_mem_pairSep.mp hs
+    refine pair_mem_pairSep.mpr ⟨Q.sub _ hi hqp.mem_left, hu,
       (Q.says_semantics (h u hu) hi hi').mpr ⟨hqp.mem_left, fun G hg hq ↦ ?_⟩⟩
     exact ((Q.says_semantics (h u hu) hi hi').mp hh).2 G hg (hg.upward hq hqp.mem_right hqp)
   intro G hg u
@@ -95,6 +95,6 @@ theorem relation_table (Q : ForcingFamily M.carrier D) (α : Requirement.{u}) (h
   refine and_congr_right fun hu ↦ ?_
   rw [← Q.event_iff (h u hu) hi hi' hg, eq]
   exact exists_congr fun p ↦ and_congr_right fun _ ↦ by
-    simp only [event, At, Filling.pair_mem_pairSep, ZFSet.mem_singleton, hu, true_and]
+    simp only [event, At, pair_mem_pairSep, ZFSet.mem_singleton, hu, true_and]
 
 end TopologyByExample.Forcing.ForcingFamily

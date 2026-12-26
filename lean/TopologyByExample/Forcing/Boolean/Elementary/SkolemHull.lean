@@ -250,7 +250,7 @@ theorem size_aleph1_skolemHull {V : Set ZFSet.{u}} [TransitiveModel V]
   obtain ⟨hGM, hGDef⟩ := sep_wfRec_mem_and_def d0_skolemRecStep hAM l hl
   let Gr := wfRecGraph (skolemRecStep A R (finSeqs A) (satRel A) X) ZFSet.omega.{u}
   have hGrM : Gr ∈ V := wfRecGraph_mem hGM hGDef omega_mem
-  have hFn := csIter_isFunction_wfRecGraph
+  have hFn := isFunction_wfRecGraph
     (skolemRecStep A R (finSeqs A) (satRel A) X) ZFSet.omega.{u}
   have hDom : dom Gr = ZFSet.omega.{u} := by
     ext k; rw [mem_dom]; exact ⟨fun ⟨_, h⟩ ↦ by

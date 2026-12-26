@@ -190,8 +190,8 @@ theorem exists_nice_name_of_small_subset (M : CTM.{u}) (P : ForcingPoset M.carri
             fun ⟨b, hb, he⟩ ↦ ⟨ρ 0, ZFSet.mem_singleton.mpr rfl, b, hb, he⟩⟩⟩⟩)
     hSM (powersetIn_mem hidxM)
   have hfam_fn : IsFunction fam := ⟨fun _ hz ↦ let ⟨x, _, B, _, e, _⟩ := ZFSet.mem_pairSep.mp hz
-    ⟨x, B, e⟩, fun _ _ _ h1 h2 ↦ (Filling.pair_mem_pairSep.mp h1).2.2.trans
-      (Filling.pair_mem_pairSep.mp h2).2.2.symm⟩
+    ⟨x, B, e⟩, fun _ _ _ h1 h2 ↦ (pair_mem_pairSep.mp h1).2.2.trans
+      (pair_mem_pairSep.mp h2).2.2.symm⟩
   have hBm {x : ZFSet.{u}} (hx : x ∈ S) : ZFSet.prod {x} (apply F x) ∈ powersetIn M.carrier idx :=
     (mem_powersetIn hidxM).mpr ⟨prod_mem (singleton_mem (TransitiveModel.trans hSM hx))
       (apply_mem hFM' (TransitiveModel.trans hSM hx)), fun _ hz ↦ by
@@ -201,17 +201,17 @@ theorem exists_nice_name_of_small_subset (M : CTM.{u}) (P : ForcingPoset M.carri
   have hidx_eq : idx = ZFSet.sUnion (ran fam) := ZFSet.ext fun pr ↦ by
     simp only [ZFSet.mem_sUnion, mem_ran]; constructor
     · intro hpr; obtain ⟨x, hx, p, _, rfl, hpA⟩ := ZFSet.mem_pairSep.mp hpr
-      exact ⟨_, ⟨x, Filling.pair_mem_pairSep.mpr ⟨hx, hBm hx, rfl⟩⟩,
+      exact ⟨_, ⟨x, pair_mem_pairSep.mpr ⟨hx, hBm hx, rfl⟩⟩,
         ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_singleton.mpr rfl, hpA⟩⟩
     · rintro ⟨_, ⟨x, hB⟩, hprB⟩
-      exact ((mem_powersetIn hidxM).mp (Filling.pair_mem_pairSep.mp hB).2.1).2
-        ((Filling.pair_mem_pairSep.mp hB).2.2 ▸ hprB)
+      exact ((mem_powersetIn hidxM).mp (pair_mem_pairSep.mp hB).2.1).2
+        ((pair_mem_pairSep.mp hB).2.2 ▸ hprB)
   have hidx_sz : HasInjectionIn M.carrier idx (aleph1In M.carrier) := hidx_eq ▸
     hasInjectionIn_sUnion_of_indexed_card aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In
       hSM hSsz hfamM hfam_fn (ZFSet.ext fun x ↦ mem_dom.trans
         ⟨fun ⟨_, hB⟩ ↦ (ZFSet.pair_mem_prod.mp (Filling.pairSep_subset hB)).1,
-         fun hx ↦ ⟨_, Filling.pair_mem_pairSep.mpr ⟨hx, hBm hx, rfl⟩⟩⟩) fun x hx ↦ by
-      rw [apply_eq_of_mem hfam_fn (Filling.pair_mem_pairSep.mpr ⟨hx, hBm hx, rfl⟩)]
+         fun hx ↦ ⟨_, pair_mem_pairSep.mpr ⟨hx, hBm hx, rfl⟩⟩⟩) fun x hx ↦ by
+      rw [apply_eq_of_mem hfam_fn (pair_mem_pairSep.mpr ⟨hx, hBm hx, rfl⟩)]
       obtain ⟨e, heM, hei⟩ := hcc (apply F x) (apply_mem hFM' (TransitiveModel.trans hSM hx))
         ⟨fun _ hp ↦ ZFSet.sep_subset ((hFrel x hx).1 hp), (hFrel x hx).2.1⟩
       exact ⟨ZFSet.pairSep (fun pr α ↦ ∃ b ∈ apply F x, pr = ZFSet.pair x b ∧ ZFSet.pair b α ∈ e)
@@ -224,12 +224,12 @@ theorem exists_nice_name_of_small_subset (M : CTM.{u}) (P : ForcingPoset M.carri
           obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp hpr
           rw [ZFSet.mem_singleton.mp ha] at hpr ⊢
           obtain ⟨α, hα, hαu⟩ := hei.1.2 b hb
-          exact ⟨α, Filling.pair_mem_pairSep.mpr ⟨hpr, (ZFSet.pair_mem_prod.mp (hei.1.1 hα)).2,
-            b, hb, rfl, hα⟩, fun β hβ ↦ let ⟨_, _, he', hb'⟩ := (Filling.pair_mem_pairSep.mp hβ).2.2
+          exact ⟨α, pair_mem_pairSep.mpr ⟨hpr, (ZFSet.pair_mem_prod.mp (hei.1.1 hα)).2,
+            b, hb, rfl, hα⟩, fun β hβ ↦ let ⟨_, _, he', hb'⟩ := (pair_mem_pairSep.mp hβ).2.2
               hαu β ((ZFSet.pair_inj.mp he').2 ▸ hb')⟩⟩,
         fun _ _ _ _ α _ h1 h2 ↦ by
-          obtain ⟨b₁, hb₁, h1e, he₁⟩ := (Filling.pair_mem_pairSep.mp h1).2.2
-          obtain ⟨b₂, hb₂, h2e, he₂⟩ := (Filling.pair_mem_pairSep.mp h2).2.2
+          obtain ⟨b₁, hb₁, h1e, he₁⟩ := (pair_mem_pairSep.mp h1).2.2
+          obtain ⟨b₂, hb₂, h2e, he₂⟩ := (pair_mem_pairSep.mp h2).2.2
           rw [h1e, h2e]
           exact congrArg (ZFSet.pair x) (hei.2 b₁ hb₁ b₂ hb₂ α
             (ZFSet.pair_mem_prod.mp (hei.1.1 he₁)).2 he₁ he₂)⟩
@@ -248,16 +248,16 @@ theorem exists_nice_name_of_small_subset (M : CTM.{u}) (P : ForcingPoset M.carri
         slices idx, pairSep_mem hdef_sl hslicesM hidxM,
       ⟨Filling.pairSep_subset, fun _ hz ↦ by
         obtain ⟨_, x, hx, p, hpA, rfl⟩ := ZFSet.mem_sep.mp hz
-        exact ⟨ZFSet.pair x p, Filling.pair_mem_pairSep.mpr
+        exact ⟨ZFSet.pair x p, pair_mem_pairSep.mpr
           ⟨hz, ZFSet.mem_pairSep.mpr ⟨x, hx, p, ZFSet.sep_subset ((hFrel x hx).1 hpA), rfl, hpA⟩,
            x, p, rfl, rfl⟩,
           fun _ hw ↦ by
-            obtain ⟨_, _, rfl, he⟩ := (Filling.pair_mem_pairSep.mp hw).2.2
+            obtain ⟨_, _, rfl, he⟩ := (pair_mem_pairSep.mp hw).2.2
             obtain ⟨hc, rfl⟩ := ZFSet.pair_inj.mp he
             exact congrArg (fun a ↦ ZFSet.pair a p) (check_inj_pfa hc.symm)⟩⟩,
       fun _ _ _ _ _ _ h1 h2 ↦ by
-        obtain ⟨_, _, rfl, rfl⟩ := (Filling.pair_mem_pairSep.mp h1).2.2
-        obtain ⟨_, _, he, rfl⟩ := (Filling.pair_mem_pairSep.mp h2).2.2
+        obtain ⟨_, _, rfl, rfl⟩ := (pair_mem_pairSep.mp h1).2.2
+        obtain ⟨_, _, he, rfl⟩ := (pair_mem_pairSep.mp h2).2.2
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he; rfl⟩ hidx_sz
   exact ⟨S, hSM, hSB, hSsz, slices, hslicesM, hslicesN, hslices_val,
     fun _ hz ↦ let ⟨_, x, hx, p, hp, he⟩ := ZFSet.mem_sep.mp hz
@@ -309,7 +309,7 @@ theorem exists_hor_cut_of_small_subset {N : CTM.{u}} (d : CaptureHorizontal.Chai
       U ⊆ (d.horPoset (d.δ_ord.mem_trans hj (ZFSet.mem_insert d.κ d.κ))).P := by
   have hE_iff {j r : ZFSet.{u}} : ZFSet.pair j r ∈ d.E_table ↔
       ∃ hjδ : j ∈ d.δ, r = record (d.horPoset hjδ) := by
-    change ZFSet.pair j r ∈ ZFSet.pairSep _ d.δ _ ↔ _; rw [Filling.pair_mem_pairSep]
+    change ZFSet.pair j r ∈ ZFSet.pairSep _ d.δ _ ↔ _; rw [pair_mem_pairSep]
     exact ⟨fun h ↦ h.2.2, fun ⟨hjδ, hr⟩ ↦ ⟨hjδ, ZFSet.mem_range.mpr ⟨⟨j, hjδ⟩, hr.symm⟩, hjδ, hr⟩⟩
   have hdef := definable2_cut_mem d.κ_mem d.toLayout.horizontal
   obtain ⟨B, hBM, hBcov⟩ := collection_of_definable hdef hUN fun p hp ↦ by
@@ -480,14 +480,14 @@ theorem ran_name_small {V : Set ZFSet.{u}} [TransitiveModel V] {P η : ZFSet.{u}
             obtain ⟨σ, p, rfl, _, _⟩ := isName_iff.mp hηN _ hpr
             have hσV := TransitiveModel.trans (TransitiveModel.trans (TransitiveModel.trans hηV hpr)
               (ZFSet.mem_pair.mpr (.inl rfl))) (ZFSet.mem_singleton.mpr rfl)
-            exact ⟨p, Filling.pair_mem_pairSep.mpr ⟨hpr, mem_ran.mpr ⟨σ, hpr⟩, σ, hσV, rfl⟩,
+            exact ⟨p, pair_mem_pairSep.mpr ⟨hpr, mem_ran.mpr ⟨σ, hpr⟩, σ, hσV, rfl⟩,
               fun _ hp' ↦ (ZFSet.pair_inj.mp
-                (Filling.pair_mem_pairSep.mp hp').2.2.choose_spec.2).2.symm⟩⟩,
+                (pair_mem_pairSep.mp hp').2.2.choose_spec.2).2.symm⟩⟩,
           fun p hp ↦ by
             obtain ⟨σ, hσp⟩ := mem_ran.mp hp
             have hσV := TransitiveModel.trans (TransitiveModel.trans (TransitiveModel.trans hηV hσp)
               (ZFSet.mem_pair.mpr (.inl rfl))) (ZFSet.mem_singleton.mpr rfl)
-            exact ⟨ZFSet.pair σ p, hσp, Filling.pair_mem_pairSep.mpr ⟨hσp, hp, σ, hσV, rfl⟩⟩⟩)
+            exact ⟨ZFSet.pair σ p, hσp, pair_mem_pairSep.mpr ⟨hσp, hp, σ, hσV, rfl⟩⟩⟩)
       hηsz⟩
 
 /-- A nice name with pairs `(check one x, p)`, `p ∈ Q`, is a `Q`-name whenever `one ∈ Q`. -/
@@ -511,16 +511,16 @@ theorem func_on_aleph1_size {V : Set ZFSet.{u}} [TransitiveModel V] {f : ZFSet.{
       obtain ⟨ξ, b, rfl⟩ := hf_fn.1 p hp
       have hbV := TransitiveModel.trans (TransitiveModel.trans (TransitiveModel.trans hfV hp)
         (ZFSet.mem_pair.mpr (.inr rfl))) (ZFSet.mem_pair.mpr (.inr rfl))
-      exact ⟨ξ, Filling.pair_mem_pairSep.mpr ⟨hp, hf_dom (mem_dom.mpr ⟨b, hp⟩), b, hbV, rfl⟩,
+      exact ⟨ξ, pair_mem_pairSep.mpr ⟨hp, hf_dom (mem_dom.mpr ⟨b, hp⟩), b, hbV, rfl⟩,
         fun _ hξ' ↦ (ZFSet.pair_inj.mp
-          (Filling.pair_mem_pairSep.mp hξ').2.2.choose_spec.2).1.symm⟩⟩,
+          (pair_mem_pairSep.mp hξ').2.2.choose_spec.2).1.symm⟩⟩,
     fun _ _ _ _ ξ _ h₁ h₂ ↦ by
-      obtain ⟨b₁, _, h1e⟩ := (Filling.pair_mem_pairSep.mp h₁).2.2
-      obtain ⟨b₂, _, h2e⟩ := (Filling.pair_mem_pairSep.mp h₂).2.2
+      obtain ⟨b₁, _, h1e⟩ := (pair_mem_pairSep.mp h₁).2.2
+      obtain ⟨b₂, _, h2e⟩ := (pair_mem_pairSep.mp h₂).2.2
       rw [h1e, h2e]
       exact congrArg (ZFSet.pair ξ) (hf_fn.2 ξ b₁ b₂
-        (h1e ▸ (Filling.pair_mem_pairSep.mp h₁).1)
-        (h2e ▸ (Filling.pair_mem_pairSep.mp h₂).1))⟩
+        (h1e ▸ (pair_mem_pairSep.mp h₁).1)
+        (h2e ▸ (pair_mem_pairSep.mp h₂).1))⟩
 
 private theorem pairSep_mem_pair_left {U : Set ZFSet.{u}} [TransitiveModel U]
     {t α : ZFSet.{u}} (htU : t ∈ U) (hαU : α ∈ U) :
@@ -547,12 +547,12 @@ theorem souslin_subset_binPairs_ground {V : CTM.{u}} {Q : ForcingPoset V.carrier
         pairSep_mem_pair_left htU (hsub hαV),
         ⟨Filling.pairSep_subset, fun p hp ↦ by
           obtain ⟨β, hβ, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hp)
-          exact ⟨β, Filling.pair_mem_pairSep.mpr ⟨hp, hβ, b, hb, rfl⟩,
+          exact ⟨β, pair_mem_pairSep.mpr ⟨hp, hβ, b, hb, rfl⟩,
             fun _ hγ ↦ (ZFSet.pair_inj.mp
-              (Filling.pair_mem_pairSep.mp hγ).2.2.choose_spec.2).1.symm⟩⟩,
+              (pair_mem_pairSep.mp hγ).2.2.choose_spec.2).1.symm⟩⟩,
         fun _ hp₁ _ hp₂ β _ h₁ h₂ ↦ by
-          obtain ⟨b₁, _, h1e⟩ := (Filling.pair_mem_pairSep.mp h₁).2.2
-          obtain ⟨b₂, _, h2e⟩ := (Filling.pair_mem_pairSep.mp h₂).2.2
+          obtain ⟨b₁, _, h1e⟩ := (pair_mem_pairSep.mp h₁).2.2
+          obtain ⟨b₂, _, h2e⟩ := (pair_mem_pairSep.mp h₂).2.2
           rw [h1e, h2e]; rw [h1e] at hp₁; rw [h2e] at hp₂
           have hβd := (ZFSet.pair_mem_prod.mp (hf.1 hp₁)).1
           exact congrArg (ZFSet.pair β)

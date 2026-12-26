@@ -50,14 +50,14 @@ theorem evenBij (hκ : κ ∈ V) (ho : ZFSet.IsOrdinal κ) :
   mem := pairSep_mem definable_evenIdx hκ (evenSet_mem hκ)
   inj := by
     refine ⟨⟨Filling.pairSep_subset, fun α hα ↦ ?_⟩, fun a ha b hb z _ h₁ h₂ ↦ ?_⟩
-    · exact ⟨evenIdx α, Filling.pair_mem_pairSep.mpr
-        ⟨hα, mem_evenSet.mpr ⟨α, hα, rfl⟩, rfl⟩, fun _ hz ↦ (Filling.pair_mem_pairSep.mp hz).2.2⟩
+    · exact ⟨evenIdx α, pair_mem_pairSep.mpr
+        ⟨hα, mem_evenSet.mpr ⟨α, hα, rfl⟩, rfl⟩, fun _ hz ↦ (pair_mem_pairSep.mp hz).2.2⟩
     · exact evenIdx_inj (ho.mem ha) (ho.mem hb)
-        ((Filling.pair_mem_pairSep.mp h₁).2.2.symm.trans (Filling.pair_mem_pairSep.mp h₂).2.2)
+        ((pair_mem_pairSep.mp h₁).2.2.symm.trans (pair_mem_pairSep.mp h₂).2.2)
   onto := by
     intro y hy
     obtain ⟨α, hα, rfl⟩ := mem_evenSet.mp hy
-    exact ⟨α, hα, Filling.pair_mem_pairSep.mpr ⟨hα, hy, rfl⟩⟩
+    exact ⟨α, hα, pair_mem_pairSep.mpr ⟨hα, hy, rfl⟩⟩
 
 /-- The set of coordinates used up to cut `i`: `evenSet i ∪ oddSet i`. -/
 def usedSet (i : ZFSet.{u}) : ZFSet.{u} := evenSet i ∪ oddSet i
@@ -253,7 +253,7 @@ theorem guide_mem_even {i p : ZFSet.{u}} (hi : i ∈ d.δ) (hp : d.C.Valid i p) 
           exact he.mem_inv.mp hp'
         · intro hz
           obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp (he.inj.1.1 hz)
-          exact Filling.pair_mem_pairSep.mpr
+          exact pair_mem_pairSep.mpr
             ⟨he.symm.ran_eq.symm ▸ hx, he.symm.dom_eq.symm ▸ hy, he.mem_inv.mpr hz⟩
       rwa [hinv] at hsub
     rw [heq] at hc
@@ -270,7 +270,7 @@ theorem guide_mem_even {i p : ZFSet.{u}} (hi : i ∈ d.δ) (hp : d.C.Valid i p) 
     intro y hy
     obtain ⟨α, hα, hαy⟩ := he.mem_img.mp hy
     exact mem_evenSet.mpr
-      ⟨α, hp.bound (by rw [← hp.dom_eq]; exact hα), (Filling.pair_mem_pairSep.mp hαy).2.2.symm⟩
+      ⟨α, hp.bound (by rw [← hp.dom_eq]; exact hα), (pair_mem_pairSep.mp hαy).2.2.symm⟩
 
 /-- Order isomorphism between `d.S` on `tailSet d.κ i` and `d.patPoset hi`. -/
 theorem pat_orderMatch {i : ZFSet.{u}} (hi : i ∈ d.δ) :
@@ -340,7 +340,7 @@ theorem hor_reflect_used {i : ZFSet.{u}} (hi : i ∈ d.δ) :
       have hα := ((d.realIter hi).mem_iff.mp hp₁).dom_eq ▸ mem_dom.mpr ⟨v₁, h₁⟩
       have hακ := d.sub_κ hi (((d.realIter hi).mem_iff.mp hp₁).bound hα)
       have hpair : ZFSet.pair α (evenIdx α) ∈ evenBijGraph d.κ :=
-        Filling.pair_mem_pairSep.mpr ⟨hακ, mem_evenSet.mpr ⟨α, hακ, rfl⟩, rfl⟩
+        pair_mem_pairSep.mpr ⟨hακ, mem_evenSet.mpr ⟨α, hακ, rfl⟩, rfl⟩
       exact ha (evenIdx α) v₁ v₂
         (ZFSet.mem_union.mpr (.inl (he.pair_mem_relabel.mpr ⟨α, hpair, h₁⟩)))
         (ZFSet.mem_union.mpr (.inl (he.pair_mem_relabel.mpr ⟨α, hpair, h₂⟩)))
@@ -499,7 +499,7 @@ def layout (hE : d.E_table ∈ M.carrier) (hT : d.T_table ∈ M.carrier) : Layou
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he₁
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he₂
         exact hr₁.trans hr₂.symm
-    · exact Filling.pair_mem_pairSep.mpr
+    · exact pair_mem_pairSep.mpr
         ⟨hi, ZFSet.mem_range.mpr ⟨⟨_, hi⟩, rfl⟩, hi, rfl⟩
   tail := fun hi ↦ by
     apply apply_eq_of_mem
@@ -511,7 +511,7 @@ def layout (hE : d.E_table ∈ M.carrier) (hT : d.T_table ∈ M.carrier) : Layou
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he₁
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he₂
         exact hr₁.trans hr₂.symm
-    · exact Filling.pair_mem_pairSep.mpr
+    · exact pair_mem_pairSep.mpr
         ⟨hi, ZFSet.mem_range.mpr ⟨⟨_, hi⟩, rfl⟩, hi, rfl⟩
   recipe := markAll
   total := markAll_total

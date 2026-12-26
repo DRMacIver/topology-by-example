@@ -16,7 +16,7 @@ import TopologyByExample.Forcing.MillerModels.CollapseReflection
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Sacks.Luzin
 import TopologyByExample.Forcing.SequentialModels.FreeTransfer
-import all TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
 # Free sequences for relations of being far, after a collapse

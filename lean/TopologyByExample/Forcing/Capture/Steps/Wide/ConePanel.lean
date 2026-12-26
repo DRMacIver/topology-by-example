@@ -53,7 +53,7 @@ theorem CaptureStart.FixedCounts.joint_table (k : FixedCounts V W) (hx : X ∈ V
     (k.sub (powersetIn_mem hp)) he fun i hi ↦ by
       have hb := (k.borelPair_down hx hm hn (hr _ hi)).relation_mem hx hm hn
       refine ⟨_, (mem_powersetIn hp).mpr ⟨hb, Filling.pairSep_subset⟩, fun x hx z hz ↦ ?_⟩
-      rw [Filling.pair_mem_pairSep, and_iff_right hx, and_iff_right hz]
+      rw [pair_mem_pairSep, and_iff_right hx, and_iff_right hz]
   exact ⟨_, k.func hi (k.up hc) (powersetIn_mem hp) hE hf, hh⟩
 
 namespace PositiveCone

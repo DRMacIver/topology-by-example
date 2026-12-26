@@ -63,7 +63,7 @@ omit hΘ in
 theorem pair_mem_onCodes (hac : ZFSet.pair a c ∈ J) : ZFSet.pair c d ∈ onCodes B J Θ ↔
     ∃ b, ZFSet.pair a b ∈ Θ ∧ ZFSet.pair b d ∈ J := by
   have ha := ZFSet.pair_mem_prod.mp (hJ.1.1 hac)
-  rw [onCodes, RandomGuess.pair_mem_pairSep]
+  rw [onCodes, pair_mem_pairSep]
   constructor
   · rintro ⟨-, -, ⟨a', -, b, -, h1, h2, h3⟩ | ⟨-, h⟩⟩
     · exact ⟨b, code_inj hJ h1 hac ▸ h3, h2⟩
@@ -82,17 +82,17 @@ theorem onCodes_isInvolution : IsInvolution ZFSet.omega (onCodes B J Θ) where
       obtain ⟨b, hab⟩ := hΘ.total a ha
       obtain ⟨d, -, hbd⟩ := exists_code hJ (ZFSet.pair_mem_prod.mp (hΘ.sub hab)).2
       exact ⟨d, (pair_mem_onCodes hJ hac).mpr ⟨b, hab, hbd⟩⟩
-    · exact ⟨c, RandomGuess.pair_mem_pairSep.mpr ⟨hc, hc, .inr ⟨rfl, fun a ha hac ↦
+    · exact ⟨c, pair_mem_pairSep.mpr ⟨hc, hc, .inr ⟨rfl, fun a ha hac ↦
         h ⟨a, ha, hac⟩⟩⟩⟩
   unique {c d d'} h h' := by
-    obtain ⟨-, -, ⟨a, ha, -, -, hac, -⟩ | ⟨rfl, hn⟩⟩ := RandomGuess.pair_mem_pairSep.mp h
+    obtain ⟨-, -, ⟨a, ha, -, -, hac, -⟩ | ⟨rfl, hn⟩⟩ := pair_mem_pairSep.mp h
     · obtain ⟨b, hab, hbd⟩ := (pair_mem_onCodes hJ hac).mp h
       obtain ⟨b', hab', hbd'⟩ := (pair_mem_onCodes hJ hac).mp h'
       exact code_unique hJ hbd (hΘ.unique hab hab' ▸ hbd')
-    · obtain ⟨-, -, ⟨a, ha, -, -, hac, -⟩ | ⟨rfl, -⟩⟩ := RandomGuess.pair_mem_pairSep.mp h'
+    · obtain ⟨-, -, ⟨a, ha, -, -, hac, -⟩ | ⟨rfl, -⟩⟩ := pair_mem_pairSep.mp h'
       exacts [absurd hac (hn a ha), rfl]
   symm {c d} h := by
-    obtain ⟨hc, hd, ⟨a, ha, b, hb, hac, hbd, hab⟩ | ⟨rfl, hn⟩⟩ := RandomGuess.pair_mem_pairSep.mp h
+    obtain ⟨hc, hd, ⟨a, ha, b, hb, hac, hbd, hab⟩ | ⟨rfl, hn⟩⟩ := pair_mem_pairSep.mp h
     · exact (pair_mem_onCodes hJ hbd).mpr ⟨a, hΘ.symm hab, hac⟩
     · exact h
 

@@ -179,7 +179,7 @@ theorem exists_full (hr : r ∈ Cnd V B A e Y) (F : List ℕ) :
   obtain ⟨m, hm⟩ := setOf_subset F
   obtain ⟨q, hq, hqr, -, h⟩ := S.exists_fill hr (empty_mem V) (empty_mem V) m
   refine ⟨q, hq, hqr, fun k hk hf ↦ ?_⟩
-  exact hf ∅ empty_mem_two ((h _ (hm (zfNat_mem_natSet.mpr hk)) (ZFSet.notMem_empty _)
+  exact hf ∅ empty_mem_zfNat_two ((h _ (hm (zfNat_mem_natSet.mpr hk)) (ZFSet.notMem_empty _)
     (hf.mono hqr)).2 (ZFSet.notMem_empty _))
 
 /-- Extending a condition without values on `F`, so that an open property holds for all extensions

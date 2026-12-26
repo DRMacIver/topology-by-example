@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Theorems.FanGuessing.Guessing
 public import TopologyByExample.Forcing.FanGuessing.Internal
 public import TopologyByExample.Forcing.SplittingCompacta.Bridge
-import all TopologyByExample.Forcing.SplittingCompacta.Bridge
 import TopologyByExample.Forcing.Layer011
 import TopologyByExample.Forcing.Layer013
 import TopologyByExample.Forcing.Layer014
@@ -255,7 +254,7 @@ private theorem admitsAt_iff {B : ℕ → ℕ × ℕ → Set (ℕ × Finset ℕ)
     subst hc
     exact h i (tr_encB.mp ht)
 
-private theorem card_of_code {α : Type} {g : α → ZFSet.{0}} (hg : Function.Injective g)
+theorem card_of_code {α : Type} {g : α → ZFSet.{0}} (hg : Function.Injective g)
     {κ : ZFSet.{0}} (hκ : ∀ x, x ∈ κ ↔ ∃ a, g a = x) : ZFSet.card κ = Cardinal.mk α := by
   have e : α ≃ {x // x ∈ κ} := Equiv.ofBijective (fun a ↦ ⟨g a, (hκ _).mpr ⟨a, rfl⟩⟩)
     ⟨fun a b h ↦ hg (congrArg Subtype.val h), fun ⟨x, hx⟩ ↦

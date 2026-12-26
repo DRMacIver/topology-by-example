@@ -9,11 +9,11 @@ public import TopologyByExample.Forcing.Unpredictable.Bounded
 public import TopologyByExample.Forcing.Unpredictable.FilterMiller
 public import TopologyByExample.Forcing.Unpredictable.Promise
 public import TopologyByExample.Forcing.Unpredictable.Mathias
-import all TopologyByExample.Forcing.Unpredictable.Swap
+import TopologyByExample.Forcing.Unpredictable.Swap
 import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 import TopologyByExample.Forcing.PartitionPromise.Uniformity
 import TopologyByExample.Forcing.ProperIteration.Iterands
-import all TopologyByExample.Forcing.ProperModels.LimitStages
+import TopologyByExample.Forcing.ProperModels.LimitStages
 import TopologyByExample.Forcing.ProperModels.TreeReals
 
 /-!

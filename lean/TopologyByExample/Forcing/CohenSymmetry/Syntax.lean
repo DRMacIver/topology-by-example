@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenSymmetry.Statement
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # First-order sentence for the Cohen two-column hypothesis
@@ -33,18 +34,13 @@ private theorem order_def (I O : ℕ) :
     (ball I (ball (I + 1) (ball (I + 2) ((pair_mem 2 1 (O + 3)).imp
       ((pair_mem 1 0 (O + 3)).imp (pair_mem 2 0 (O + 3))))))))
 
-private theorem injection_def (a b f : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ IsInjection (ρ a) (ρ b) (ρ f)) :=
-  (isFunc a b f).and (ball a (ball (a + 1) (ball (b + 2)
-    ((pair_mem 2 0 (f + 3)).imp ((pair_mem 1 0 (f + 3)).imp (eq 2 1))))))
-
-private theorem finite_def (w a : ℕ) :
+public theorem finite_def (w a : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ ∃ n ∈ ρ w, HasBijectionIn T n (ρ a)) :=
-  PureFormula.bex w (PureFormula.ex ((injection_def 1 (a + 2) 0).and
+  PureFormula.bex w (PureFormula.ex ((PureDelta0.isInjection 1 (a + 2) 0).and
     ((isFunc 1 (a + 2) 0).and
       (ball (a + 2) (bex 2 (pair_mem 0 1 2))))).toPureFormula)
 
-private theorem finite_iff (T : Set ZFSet.{u}) (a : ZFSet.{u}) :
+public theorem finite_iff (T : Set ZFSet.{u}) (a : ZFSet.{u}) :
     (∃ n ∈ ZFSet.omega, HasBijectionIn T n a) ↔ IsFiniteIn T a := by
   constructor
   · rintro ⟨n, hn, h⟩
@@ -130,16 +126,13 @@ private theorem columns_iff (T : Set ZFSet.{u}) (V I O : ZFSet.{u}) :
   simp only [ColumnsAt, TwoColumnsIn, RealisesAt, RealisesIn, finite_iff]
   rfl
 
-private def PowerAt (T : Set ZFSet.{u}) (a p : ZFSet.{u}) : Prop :=
+/-- `p` is the set of all subsets of `a` in `T`. -/
+@[expose] public def PowerAt (T : Set ZFSet.{u}) (a p : ZFSet.{u}) : Prop :=
   ∀ b ∈ T, b ∈ p ↔ b ⊆ a
 
-private theorem power_def (a p : ℕ) :
+public theorem power_def (a p : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ PowerAt T (ρ a) (ρ p)) :=
   PureFormula.all ((mem 0 (p + 1)).iff (subset 0 (a + 1))).toPureFormula
-
-private theorem hasInjection_def (a b : ℕ) :
-    PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ HasInjectionIn T (ρ a) (ρ b)) :=
-  PureFormula.ex (injection_def (a + 1) (b + 1) 0).toPureFormula
 
 private def CoverAt (T : Set ZFSet.{u}) (V I O D : ZFSet.{u}) : Prop :=
   HasInjectionIn T I V ∧
@@ -150,10 +143,10 @@ private def CoverAt (T : Set ZFSet.{u}) (V I O D : ZFSet.{u}) : Prop :=
 
 private theorem cover_def (V I O D : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ CoverAt T (ρ V) (ρ I) (ρ O) (ρ D)) :=
-  (hasInjection_def I V).and
+  (PureFormula.hasInjectionIn I V).and
     ((PureFormula.ball I (PureFormula.ex ((pair_mem 1 0 (D + 2)).toPureFormula.and
       ((subset 0 (V + 2)).toPureFormula.and
-        (PureFormula.ex ((power_def 1 0).and (hasInjection_def 0 (V + 3)))))))).and
+        (PureFormula.ex ((power_def 1 0).and (PureFormula.hasInjectionIn 0 (V + 3)))))))).and
       (PureFormula.ball V (PureFormula.bex (I + 1) (PureFormula.ball (I + 2)
         ((pair_mem 1 0 (O + 3)).toPureFormula.imp
           (PureFormula.all ((pair_mem 1 0 (D + 4)).imp (mem 3 0)).toPureFormula))))))

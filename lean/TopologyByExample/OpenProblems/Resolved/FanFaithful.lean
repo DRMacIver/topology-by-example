@@ -25,6 +25,7 @@ open Cardinal
 namespace TopologyByExample.OpenProblems.Resolved.FanReflection
 
 open Forcing Forcing.TransitiveModel Forcing.CohenSymmetry
+open TopologyByExample.Forcing (isOrdinal_omega zfNat_mem_iff)
 
 variable {L : Type} {l : ZFSet.{0}} (e : Coding L l)
 
@@ -56,7 +57,7 @@ private theorem separated_iff {T : ZFSet.{0}} {S : L → ℕ → L × L} (hT : C
     · obtain ⟨k, hk, x, hx, y, hy, h3, h4⟩ := h2 _ hi
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp
         (isOrdinal_omega.isTransitive.mem_trans hk (zfNat_mem_omega n))
-      have hm := (zfNat_mem_zfNat_iff m n).mp hk
+      have hm := zfNat_mem_iff.mp hk
       obtain ⟨x, rfl⟩ := e.onto x hx
       obtain ⟨y, rfl⟩ := e.onto y hy
       refine ⟨m, hm, ?_⟩
@@ -80,7 +81,7 @@ private theorem separated_iff {T : ZFSet.{0}} {S : L → ℕ → L × L} (hT : C
       exact e.mem_image.mpr ((hm x y).mp h)
     · obtain ⟨i, rfl⟩ := e.onto i (hB hi)
       obtain ⟨k, hk, h⟩ := h2 i hi
-      exact ⟨_, (zfNat_mem_zfNat_iff k n).mpr hk, _, e.mem (S i k).1, _, e.mem (S i k).2,
+      exact ⟨_, zfNat_mem_iff.mpr hk, _, e.mem (S i k).1, _, e.mem (S i k).2,
         (hT i k _ _).mpr rfl, (hm _ _).mpr h⟩
 
 private theorem exists_codes (S : L → ℕ → L × L) :

@@ -53,7 +53,7 @@ structure Preserving (N : Set ZFSet.{u}) (O S L E B U : ZFSet.{u}) : Prop where
         ZFSet.pair ξ (ZFSet.pair n v) ∈ B
 
 /-- Under the continuum hypothesis the subsets of a countable set are enumerated in type ω₁. -/
-private theorem exists_enumeration (hch : CHIn N) {X : ZFSet.{u}} (hX : X ∈ N)
+theorem exists_enumeration (hch : CHIn N) {X : ZFSet.{u}} (hX : X ∈ N)
     (hc : IsCountableIn N X) :
     ∃ C ∈ N, ∀ D ∈ N, D ⊆ X → ∃ α ∈ aleph1In N, ∀ x, ZFSet.pair α x ∈ C ↔ x ∈ D := by
   have hωN : ZFSet.omega.{u} ∈ N := omega_mem
@@ -78,7 +78,7 @@ private theorem exists_enumeration (hch : CHIn N) {X : ZFSet.{u}} (hX : X ∈ N)
       (mem_powersetIn hX).mpr ⟨hD, hDX⟩, hαD, h⟩
 
 /-- The empty set of promises is consistent. -/
-private theorem consistent_empty : Consistent N O S L E B C ∅ := by
+theorem consistent_empty : Consistent N O S L E B C ∅ := by
   intro k hk h hh hf
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
   by_contra! hno

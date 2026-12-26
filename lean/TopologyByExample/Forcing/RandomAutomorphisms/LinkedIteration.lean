@@ -7,11 +7,14 @@ module
 
 public import TopologyByExample.Forcing.IndependentSplitting.LimitStep
 import TopologyByExample.Forcing.Internal.Selector
-import all TopologyByExample.Forcing.HechlerIteration.Book
-import all TopologyByExample.Forcing.HechlerQSet.Book
-import all TopologyByExample.Forcing.HechlerQSet.Separate
-import all TopologyByExample.Forcing.IndependentSplitting.GenericBook
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.HechlerIteration.Book
+import TopologyByExample.Forcing.HechlerQSet.Book
+import TopologyByExample.Forcing.HechlerQSet.Separate
+import TopologyByExample.Forcing.IndependentSplitting.GenericBook
+import TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.HechlerIteration.Ground
+import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Tails of iterations of `σ`-linked posets
@@ -45,6 +48,7 @@ namespace TopologyByExample.RandomAutomorphisms
 
 open Forcing Forcing.TransitiveModel Forcing.Book Forcing.Hechler CccPrecaliber
 open IndependentSplitting Forcing.ZFFormula
+open TopologyByExample.Forcing (pair_apply)
 
 /-- The sections of `c` at the natural numbers cover `P`, and any two members of a section have a
 common lower bound in `P` for the relation `R`. -/
@@ -639,9 +643,9 @@ private theorem exists_codeSet (hB : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In
   · obtain ⟨q, hq, hqp, hd⟩ := hN.exists_determined hζ hα' hs hp
     obtain ⟨T, hT, h⟩ := exists_coded hA hα' hif hii hq hd
     exact ⟨q, hq, (lt_iff hα' hq hp).mp hqp, _, apply_mem_codomain hef.1 hT,
-      Filling.pair_mem_pairSep.mpr ⟨apply_mem_codomain hef.1 hT, hq, T, hT, pair_apply hef.1 hT, h⟩⟩
-  · obtain ⟨-, -, T, hT, h5, h6⟩ := Filling.pair_mem_pairSep.mp h1
-    obtain ⟨-, -, T', hT', h5', h6'⟩ := Filling.pair_mem_pairSep.mp h2
+      pair_mem_pairSep.mpr ⟨apply_mem_codomain hef.1 hT, hq, T, hT, pair_apply hef.1 hT, h⟩⟩
+  · obtain ⟨-, -, T, hT, h5, h6⟩ := pair_mem_pairSep.mp h1
+    obtain ⟨-, -, T', hT', h5', h6'⟩ := pair_mem_pairSep.mp h2
     obtain rfl : T = T' := hef.2 T hT T' hT' n hn h5 h5'
     have hr {p : ZFSet.{u}} (hp : p ∈ fsDomain M.carrier α) := restrict_mem_domain hα' hζ hs hp
     obtain ⟨r, hr', h7, h8, h9⟩ := hN.exists_amalgam hζ hα' hs hp hq (fun β hβ ξ η h h' ↦
@@ -705,9 +709,9 @@ theorem exists_isLinked_quot (hB : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M
         obtain ⟨q, hq, hqw, hn⟩ := h1 w hw
         exact ⟨q, hq, ⟨(B.poset hα').le_trans hqw hwp, hn⟩,
           hwt ▸ fsIter_le_restrict (book := B.f) hα' hζ hs hqw⟩
-    exact ⟨n, hn, Filling.pair_mem_pairSep.mpr ⟨hn, hp, q, hqQ, hqp, h⟩⟩
-  · obtain ⟨-, -, p', hp', h5, h6⟩ := Filling.pair_mem_pairSep.mp h3
-    obtain ⟨-, -, q', hq'', h5', h6'⟩ := Filling.pair_mem_pairSep.mp h4
+    exact ⟨n, hn, pair_mem_pairSep.mpr ⟨hn, hp, q, hqQ, hqp, h⟩⟩
+  · obtain ⟨-, -, p', hp', h5, h6⟩ := pair_mem_pairSep.mp h3
+    obtain ⟨-, -, q', hq'', h5', h6'⟩ := pair_mem_pairSep.mp h4
     have hpd := (hm.mp hp').1
     have hqd := (hm.mp hq'').1
     have hpM := trans (fsDomain_mem (B.index_mem hα')) hpd
@@ -744,9 +748,9 @@ theorem exists_isLinked_stage (hB : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In 
       (fsDomain M.carrier α), pairSep_mem (by tvdef) omega_mem hd, fun p hp ↦ ?_,
         fun n hn p hp q hq h3 h4 ↦ ?_⟩
   · obtain ⟨q, hq, hqp, n, hn, h⟩ := h1 p hp
-    exact ⟨n, hn, Filling.pair_mem_pairSep.mpr ⟨hn, hp, q, hq, hqp, h⟩⟩
-  · obtain ⟨-, -, p', hp', h5, h6⟩ := Filling.pair_mem_pairSep.mp h3
-    obtain ⟨-, -, q', hq', h5', h6'⟩ := Filling.pair_mem_pairSep.mp h4
+    exact ⟨n, hn, pair_mem_pairSep.mpr ⟨hn, hp, q, hq, hqp, h⟩⟩
+  · obtain ⟨-, -, p', hp', h5, h6⟩ := pair_mem_pairSep.mp h3
+    obtain ⟨-, -, q', hq', h5', h6'⟩ := pair_mem_pairSep.mp h4
     obtain ⟨r, hr', h7, h8, -⟩ := h2 n hn p' hp' q' hq' h6 h6' ∅ he (hr.symm ▸ hee) (hr.symm ▸ hee)
     exact ⟨r, hr', (B.poset hα').le_trans h7 h5, (B.poset hα').le_trans h8 h5'⟩
 
@@ -763,15 +767,15 @@ theorem exists_isLinked_iff {N : Set ZFSet.{u}} [TransitiveModel N] {P R : ZFSet
     refine ⟨ZFSet.pairSep (fun p n ↦ ZFSet.pair n p ∈ c) P ZFSet.omega,
       pairSep_mem (by tvdef) hP hw, fun p hp ↦ ?_, fun n hn p hp q hq h h' ↦ ?_⟩
     · obtain ⟨n, hn, h⟩ := h1 p hp
-      exact ⟨n, hn, Filling.pair_mem_pairSep.mpr ⟨hp, hn, h⟩⟩
-    · exact h2 n hn p hp q hq (Filling.pair_mem_pairSep.mp h).2.2
-        (Filling.pair_mem_pairSep.mp h').2.2
+      exact ⟨n, hn, pair_mem_pairSep.mpr ⟨hp, hn, h⟩⟩
+    · exact h2 n hn p hp q hq (pair_mem_pairSep.mp h).2.2
+        (pair_mem_pairSep.mp h').2.2
   · rintro ⟨c, hc, h1, h2⟩
     refine ⟨ZFSet.pairSep (fun n p ↦ ZFSet.pair p n ∈ c) ZFSet.omega P,
       pairSep_mem (by tvdef) hw hP, fun p hp ↦ ?_, fun n hn p hp q hq h h' ↦ ?_⟩
     · obtain ⟨n, hn, h⟩ := h1 p hp
-      exact ⟨n, hn, Filling.pair_mem_pairSep.mpr ⟨hn, hp, h⟩⟩
-    · exact h2 n hn p hp q hq (Filling.pair_mem_pairSep.mp h).2.2
-        (Filling.pair_mem_pairSep.mp h').2.2
+      exact ⟨n, hn, pair_mem_pairSep.mpr ⟨hn, hp, h⟩⟩
+    · exact h2 n hn p hp q hq (pair_mem_pairSep.mp h).2.2
+        (pair_mem_pairSep.mp h').2.2
 
 end TopologyByExample.RandomAutomorphisms

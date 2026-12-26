@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.CheckTerm
 public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Truth
-import all TopologyByExample.Forcing.Layer005
+import TopologyByExample.Forcing.Layer005
 
 /-!
 # Uniform well-founded recursion

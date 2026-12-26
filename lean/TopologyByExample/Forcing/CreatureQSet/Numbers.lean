@@ -299,10 +299,10 @@ section Primrec
 
 theorem primrec_pow : Primrec₂ fun a b : ℕ ↦ a ^ b := Primrec₂.unpaired'.mp Nat.Primrec.pow
 
-private theorem primrec_two_pow {α : Type*} [Primcodable α] {f : α → ℕ} (h : Primrec f) :
+theorem primrec_two_pow {α : Type*} [Primcodable α] {f : α → ℕ} (h : Primrec f) :
     Primrec fun a ↦ 2 ^ f a := primrec_pow.comp (.const 2) h
 
-private theorem primrec_tower : Primrec₂ tower :=
+theorem primrec_tower : Primrec₂ tower :=
   (Primrec.nat_rec (f := fun p : ℕ ↦ p) (g := fun _ q ↦ 2 ^ q.2) .id
     (primrec_two_pow (Primrec.snd.comp .snd))).swap
 
@@ -314,10 +314,10 @@ private theorem primrec_height : Primrec₂ height :=
   primrec_two_pow (Primrec.nat_add.comp (Primrec.nat_mul.comp (.const 8)
     (Primrec.nat_add.comp primrec_colours (primrec_pow.comp primrec_colours .fst))) (.const 16))
 
-private theorem primrec_k' : Primrec k :=
+theorem primrec_k' : Primrec k :=
   Primrec.nat_rec₁ _ (primrec_two_pow (primrec_height.comp (Primrec.succ.comp .fst) .snd))
 
-private theorem primrec_C' : Primrec C :=
+theorem primrec_C' : Primrec C :=
   primrec_colours.comp .id (Primrec.nat_casesOn₁ 0 primrec_k')
 
 private theorem primrec_m : Primrec m := primrec_pow.comp primrec_C' .id

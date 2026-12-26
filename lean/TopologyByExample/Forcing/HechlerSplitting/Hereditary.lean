@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerSplitting.Shift
-import all TopologyByExample.Forcing.HechlerSplitting.Twin
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
-import all TopologyByExample.Forcing.RandomEscape.Support
-import all TopologyByExample.Forcing.Examples.CohenAndRandomTheory
+import TopologyByExample.Forcing.HechlerSplitting.Twin
+import TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.RandomEscape.Support
+import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 

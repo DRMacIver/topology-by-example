@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.MixedIteration.Basic
 public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-import all TopologyByExample.Forcing.Examples.MartinAxiomConsequences
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.Sacks.Luzin
 import TopologyByExample.Forcing.PartitionForcing.Width

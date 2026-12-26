@@ -40,7 +40,7 @@ def image (P Q : ForcingPoset V) (D : ZFSet.{u} → ZFSet.{u} → Prop) (T E : Z
 /-- Membership in the projected event. -/
 theorem at_image : At (image P Q D T E) q t ↔ q ∈ Q.P ∧ t ∈ T ∧
     ∃ p ∈ P.P, CaptureEvents.Forces P E p t ∧ D p q :=
-  Filling.pair_mem_pairSep
+  pair_mem_pairSep
 
 /-- Generic truth of the projected event is matching along the filter. -/
 theorem happens_image (hG : IsFilter Q G) (ht : t ∈ T) :

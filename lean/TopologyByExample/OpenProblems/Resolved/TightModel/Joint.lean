@@ -12,7 +12,7 @@ import all TopologyByExample.OpenProblems.Resolved.CccIncidence.Bridge
 public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.TinyBundle001
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
 import TopologyByExample.Forcing.Iteration.Continuum
 
@@ -37,7 +37,6 @@ open scoped TopologyByExample
 namespace TopologyByExample.TightReflection
 
 open CardinalCharacteristics Forcing Forcing.TransitiveModel Forcing.CoherentTree
-
 
 /-- The four inputs obtained in the finite support model followed by the tree. -/
 def TreeInputs : Prop :=

@@ -13,7 +13,7 @@ import TopologyByExample.Forcing.QSetIteration.Step
 import TopologyByExample.Forcing.Examples.MartinAxiom
 import TopologyByExample.Forcing.SouslinFree.Preserve
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Orders on `ω₁` which keep an approximation system tight

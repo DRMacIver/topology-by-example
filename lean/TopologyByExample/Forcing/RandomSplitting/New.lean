@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.RandomSplitting.Strong
 public import TopologyByExample.Forcing.IndependentSplitting.NewData
 import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.MixedIteration.Basic
-import all TopologyByExample.Forcing.Internal.Club
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
@@ -257,7 +257,7 @@ theorem IsGenExt.cohen_strongIn_new (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
   have hYm {p γ : ZFSet.{u}} : ZFSet.pair p γ ∈ ZFSet.pairSep (fun p γ ↦ α ∈ γ ∧ ∃ ρ ∈ B,
       ZFSet.pair k ρ ∈ U ∧ ZFSet.pair p (ZFSet.pair γ ρ) ∈ Y) (cohen N) (aleph1In N) ↔
         p ∈ cohen N ∧ γ ∈ aleph1In N ∧ α ∈ γ ∧ ∃ ρ ∈ B, ZFSet.pair k ρ ∈ U ∧
-          ZFSet.pair p (ZFSet.pair γ ρ) ∈ Y := Filling.pair_mem_pairSep
+          ZFSet.pair p (ZFSet.pair γ ρ) ∈ Y := pair_mem_pairSep
   have hYk : ZFSet.pairSep (fun p γ ↦ α ∈ γ ∧ ∃ ρ ∈ B, ZFSet.pair k ρ ∈ U ∧
       ZFSet.pair p (ZFSet.pair γ ρ) ∈ Y) (cohen N) (aleph1In N) ∈ N :=
     pairSep_mem (by tvdef) cohen_mem hO

@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.RandomGuess.Ground
 public import TopologyByExample.Forcing.RandomGuess.Tree
 public import TopologyByExample.Forcing.CreatureTower.QSet
 import TopologyByExample.Forcing.RandomGuess.CodePoset
-import all TopologyByExample.Forcing.RandomGuess.CodePoset
 
 /-!
 # An uncountable `Q`-set from the points of the stages

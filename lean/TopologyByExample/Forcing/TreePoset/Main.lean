@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TreePoset.Params
-import all TopologyByExample.Forcing.TreeIteration.SouslinPreserve
+import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
 
 /-!
 # Meeting a dense set while keeping finitely many branches free
@@ -24,7 +24,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public noncomputable section
+@[expose] public noncomputable section
 
 universe u
 
@@ -126,11 +126,11 @@ theorem hull_mem_proms (hZV : Z ∈ V) (hZs : Z ⊆ ZFSet.prod (aleph1In V) (fin
 
 /-- The finite sets of nodes at height `β` refining `s` which are not free for any condition in
 `D` below `p` with nodes of height at most `β`. -/
-private def Bad (D p α s β t : ZFSet.{u}) : Prop :=
+def Bad (D p α s β t : ZFSet.{u}) : Prop :=
   α ⊆ β ∧ (∀ c ∈ t, Lev c β) ∧ Above t s ∧ ¬ ∃ q ∈ D, CondLe q p ∧ ∃ b G, q = ZFSet.pair b G ∧
     (∀ e ∈ b, LevLe e β) ∧ Free t b
 
-private theorem pureDelta0_bad : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ β t, ρ 0 = ZFSet.pair β t ∧
+theorem pureDelta0_bad : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ β t, ρ 0 = ZFSet.pair β t ∧
     Bad (ρ 1) (ρ 2) (ρ 3) (ρ 4) β t) :=
   (PureDelta0.bex_pair 0 ((PureDelta0.subset 5 1).and ((PureDelta0.ball 0
     (pureDelta0_lev 0 2)).and ((pureDelta0_above 0 6).and (PureDelta0.bex 3

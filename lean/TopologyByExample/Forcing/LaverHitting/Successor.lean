@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.LaverHitting.Read
 public import TopologyByExample.Forcing.LaverHitting.SuccessorTable
 public import TopologyByExample.Forcing.LaverHitting.SuccessorTransfer
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # The predecessor of a successor stage in an elementary submodel

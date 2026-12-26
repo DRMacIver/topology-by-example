@@ -122,7 +122,7 @@ private theorem HasTests.exists_code (h : HasTests V Q e r) {D : ZFSet.{u}} (hD 
   obtain ⟨n, hn, -⟩ := hgi.1.2 a ha
   have hnω := (ZFSet.pair_mem_prod.mp (hgi.1.1 hn)).2
   have hB {i : ZFSet.{u}} (hi : i ∈ ZFSet.omega) : ZFSet.pair n i ∈ B ↔ ZFSet.pair a i ∈ U := by
-    refine Filling.pair_mem_pairSep.trans ⟨fun h ↦ h.2.2 a ha hn, fun h ↦ ⟨hnω, hi, ?_⟩⟩
+    refine pair_mem_pairSep.trans ⟨fun h ↦ h.2.2 a ha hn, fun h ↦ ⟨hnω, hi, ?_⟩⟩
     exact fun a' ha' hn' ↦ hgi.2 a ha a' ha' n hnω hn hn' ▸ h
   obtain ⟨i, hi, hiB, hiH⟩ := hit n hnω fun m hm' ↦ by
     obtain ⟨i, hi, hie⟩ := hm.2 m hm'

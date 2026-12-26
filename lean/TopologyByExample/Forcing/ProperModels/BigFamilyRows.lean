@@ -98,10 +98,10 @@ private theorem def_stage (hr : r ∈ V) : DefinablePred V (fun ρ ↦
   pdef [STerm.window, h1]
 
 /-- The subsets of the product of the poset with `ω`. -/
-private noncomputable def tables (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
+@[expose] noncomputable def tables (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
   powersetIn V (ZFSet.prod (fmPoset V).P ZFSet.omega)
 
-private theorem tables_mem : tables V ∈ V :=
+theorem tables_mem : tables V ∈ V :=
   powersetIn_mem (prod_mem (fmPoset V).P_mem omega_mem)
 
 /-- Submodels with a suitable parameter contain the possible results of the steps. -/
@@ -153,7 +153,7 @@ private theorem ev_numbers (hr : r ∈ V) : Ev V (fun N ↦ ∀ T ∈ N, T ∈ t
   rw [dp_cd, de_en, de_en, de_en]
 
 /-- The table puts numbers of every row into the set below each condition. -/
-private def Table (V : Set ZFSet.{u}) [TransitiveModel V] (e T : ZFSet.{u}) : Prop :=
+@[expose] def Table (V : Set ZFSet.{u}) [TransitiveModel V] (e T : ZFSet.{u}) : Prop :=
   T ⊆ ZFSet.prod (fmPoset V).P ZFSet.omega ∧ SetTable (fmPoset V) e T
 
 private theorem Table.reach (hT : Table V e T) {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega)
@@ -412,7 +412,7 @@ private theorem exists_reaching {θ : ZFSet.{u}} (hm : Model V θ N) (hP : (fmPo
   exact ⟨t, ht, ((hR l).2.2.2.2 t htP h3 h4 x hx T hT hl hxT hTt).mono hle'⟩
 
 /-- Natural numbers inject into the conditions. -/
-private theorem omega_injects : HasInjectionIn V ZFSet.omega (fmPoset V).P := by
+theorem omega_injects : HasInjectionIn V ZFSet.omega (fmPoset V).P := by
   let c (m : ℕ) : Pre := ⟨{z | z.Nonempty ∧ ∀ a ∈ z, m ≤ a}, {_s | True}⟩
   have hc : PTerm V (fun ρ ↦ c (de ℕ (ρ 0))) := by
     unfold c

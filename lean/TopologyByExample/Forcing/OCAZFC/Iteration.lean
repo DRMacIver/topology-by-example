@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OCAZFC.Books
-import all TopologyByExample.Forcing.Examples.OCAModel
+import TopologyByExample.Forcing.Examples.OCAModel
 
 /-!
 # The iteration for given bookkeeping, and its good stages

@@ -8,8 +8,7 @@ module
 public import TopologyByExample.Forcing.LargeMASplitting.Cohen
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.HechlerIteration.Ground
-import all TopologyByExample.Forcing.Examples.LargeMAModel
-import all TopologyByExample.Forcing.HechlerIteration.Ground
+import TopologyByExample.Forcing.Examples.LargeMAModel
 
 /-!
 # Stages of the large-continuum iteration whose reals do not split a given set

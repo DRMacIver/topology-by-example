@@ -17,8 +17,6 @@ import TopologyByExample.Forcing.MillerModels.Models
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import all TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
-import all TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # Large tower families with `𝔡 = non(ℳ) = ℵ₁` and a partition into `ℵ₁` closed sets

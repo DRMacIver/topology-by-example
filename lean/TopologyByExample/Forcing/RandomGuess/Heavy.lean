@@ -38,7 +38,7 @@ private theorem weight_above_le (K : ℕ) (t : Str) :
     (fun s ↦ by simp [Nat.add_comm]), weight_level, one_mul]
 
 /-- The strings of length `K` above some member of a set. -/
-private theorem weight_cone_le (K : ℕ) (A : Set Str) :
+theorem weight_cone_le (K : ℕ) (A : Set Str) :
     weight {s | s.length = K ∧ ∃ t ∈ A, t <+: s} ≤ weight A := by
   have h : {s | s.length = K ∧ ∃ t ∈ A, t <+: s} ⊆
       ⋃ t, {s | t ∈ A ∧ s.length = K ∧ t <+: s} := by

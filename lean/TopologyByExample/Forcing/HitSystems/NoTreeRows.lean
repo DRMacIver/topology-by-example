@@ -13,9 +13,16 @@ import TopologyByExample.Forcing.HitSystems.Coding
 import TopologyByExample.Forcing.HitSystems.CreatureRows
 import TopologyByExample.Forcing.HitSystems.GoodRows
 import TopologyByExample.Forcing.HitSystems.SmallTree
-import all TopologyByExample.Forcing.CreatureModel.Instance
-import all TopologyByExample.Forcing.FiniteNorm.AlternateModel
-import all TopologyByExample.Forcing.JointProfiles.CreatureQSets
+import TopologyByExample.Forcing.CreatureModel.Instance
+import TopologyByExample.Forcing.FiniteNorm.AlternateModel
+import TopologyByExample.Forcing.CreatureModel.Model
+import TopologyByExample.Forcing.CreatureTower.Facts
+import TopologyByExample.Forcing.FSRandom.Bounding
+import TopologyByExample.Forcing.ProperModels.TreeReals
+import TopologyByExample.Forcing.RandomGuess.Final
+import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.Universe.Partition
+import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
 # Uncountable `Q`-sets and compact dense systems without Souslin trees

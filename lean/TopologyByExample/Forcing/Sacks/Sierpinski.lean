@@ -1567,7 +1567,7 @@ private theorem pruned_and_dense_of_hit_bound {U : ZFSet.{u}} {k : ℕ}
     obtain ⟨d0, hd0Ge, hd0Fail⟩ :=
       hFail false (by rw [← hChildEq false]; exact hNone ∅ empty_mem_zfNat_two)
     obtain ⟨d1, hd1Ge, hd1Fail⟩ :=
-      hFail true (by rw [← hChildEq true]; exact hNone (zfNat.{u} 1) one_mem_zfNat_two)
+      hFail true (by rw [← hChildEq true]; exact hNone (zfNat.{u} 1) zfNat_one_mem_two)
     let D := max d0 d1
     have hSubD : dom (binSeqOfFin.{u} m' fs) ⊆ zfNat.{u} D :=
       dom_binSeqOfFin m' fs ▸ zfNat_subset_of_le (by omega)

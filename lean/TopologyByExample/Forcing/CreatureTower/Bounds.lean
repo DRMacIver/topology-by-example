@@ -8,9 +8,8 @@ module
 public import TopologyByExample.Forcing.CreatureTower.Borel
 public import TopologyByExample.Forcing.CreatureQSet.ClassIterate
 public import TopologyByExample.Forcing.CreatureQSet.Params
-import all TopologyByExample.Forcing.CreatureQSet.Params
-import all TopologyByExample.Forcing.CreatureTower.Formula
-import all TopologyByExample.Forcing.CreatureTower.Selective
+import TopologyByExample.Forcing.CreatureTower.Formula
+import TopologyByExample.Forcing.CreatureTower.Selective
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.CreatureTower.Laver
 import TopologyByExample.Forcing.QSetIteration.Truth

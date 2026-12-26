@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HereditaryRows.FreeLimit
-import all TopologyByExample.Forcing.HereditaryRows.FreeLimit
 public import TopologyByExample.Forcing.HereditaryRows.FreePoset
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.PartitionForcing.Definability

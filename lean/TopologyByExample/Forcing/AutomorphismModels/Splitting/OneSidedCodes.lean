@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.PartitionQSet.Codes
 public import TopologyByExample.Forcing.AutomorphismModels.Splitting.OneSidedMix
 import TopologyByExample.Forcing.OneSidedCoding.LineLines
-import all TopologyByExample.Forcing.PartitionQSet.Codes
 
 /-!
 # One-sided codes together with other iterands

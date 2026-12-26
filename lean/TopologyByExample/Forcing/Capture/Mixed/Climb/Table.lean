@@ -87,7 +87,7 @@ theorem store_triples (ha : A ∈ V) (hb : B ∈ V)
   have hv : Definable2 V fun k z ↦ ∃ x ∈ A, ∃ y ∈ B, z = ZFSet.pair x y ∧ R k x y := by
     zfdef [hd]
   refine ⟨_, pairSep_mem hv hw (prod_mem ha hb), fun n x y ↦ ?_⟩
-  rw [triple, Filling.pair_mem_pairSep, and_iff_right (zfNat_mem_omega n)]
+  rw [triple, pair_mem_pairSep, and_iff_right (zfNat_mem_omega n)]
   constructor
   · rintro ⟨-, u, hu, v, hv, h, hr⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h

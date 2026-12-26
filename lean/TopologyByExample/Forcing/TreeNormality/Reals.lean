@@ -6,14 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TreeNormality.Extension
-import all TopologyByExample.Forcing.CanjarIteration.Model
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.HechlerIteration.Model
-import all TopologyByExample.Forcing.RandomExtension.Model
-import all TopologyByExample.Forcing.SplittingCompacta.TreeModels
-import all TopologyByExample.Forcing.Universe.Realised
-import all TopologyByExample.Forcing.Universe.RealisedHechler
-import all TopologyByExample.Forcing.Universe.RealisedRandom
+import TopologyByExample.Forcing.CanjarIteration.Model
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.HechlerIteration.Model
+import TopologyByExample.Forcing.RandomExtension.Model
+import TopologyByExample.Forcing.SplittingCompacta.TreeModels
+import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Universe.RealisedHechler
+import TopologyByExample.Forcing.Universe.RealisedRandom
 import TopologyByExample.Forcing.CoherentNormality.Colouring
 import TopologyByExample.Forcing.CoherentTree.Models
 import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
@@ -28,6 +28,7 @@ import TopologyByExample.Forcing.SouslinPair.Diamond
 import TopologyByExample.Forcing.SplittingCompacta.IterationModels
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
+import TopologyByExample.Forcing.RandomExtension.Partition
 
 /-!
 # Separation and unpredictability in the models with a last Souslin tree over a ccc extension
@@ -241,7 +242,7 @@ theorem exists_fsRandom_separation (power : Bool) :
       (e2.symm ▸ fsRndReal_inj_aleph2 M hb hbf hef hw hgd hi hif his hG)
       hasInjectionIn_cantorRealsIn_powerset_omega,
      e2.symm ▸ b3_ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
-      (b3_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hasInjectionIn_fsDomain_aleph2 hG⟩
+      (b2_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hasInjectionIn_fsDomain_aleph2 hG⟩
   have h0 := continuumEqAleph2In_implies_not_chIn hc
   have hp := power_of_ccc hM hccc hasInjectionIn_fsDomain_aleph2 hG hc
   have hcov := fsRandom_not_meagreCoveringEqAleph1In M hb hbf hef hw hgd hi hif his hG

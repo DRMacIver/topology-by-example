@@ -10,7 +10,8 @@ public import TopologyByExample.Forcing.Miller.Stage
 public import TopologyByExample.Forcing.ProperIteration.Alternate
 public import TopologyByExample.Forcing.TreePoset.Iterand
 import TopologyByExample.Forcing.Boolean.Inclusion
-import all TopologyByExample.Forcing.Examples.LaverModel
+import TopologyByExample.Forcing.Examples.LaverModel
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # The iterand of the poset for all good ideals
@@ -152,7 +153,7 @@ theorem idealOrderPoset_le_iff {V : Set ZFSet.{u}} [TransitiveModel V] {w x y : 
 /-- For the correct value of `ω₁`, `idealOrderPoset` is the poset for all good ideals. -/
 theorem idealOrderPoset_aleph1 {V : Set ZFSet.{u}} [TransitiveModel V] :
     idealOrderPoset V (aleph1In V) = idealPoset V := by
-  refine ForcingPoset.eq_of_data (ZFSet.ext fun x ↦ ?_) (ZFSet.ext fun z ↦ ?_) rfl
+  refine ForcingPoset.ext_fields (ZFSet.ext fun x ↦ ?_) (ZFSet.ext fun z ↦ ?_) rfl
   · rw [idealOrderPoset_P, ZFSet.mem_sep]
     exact ⟨fun h ↦ h.1, fun h ↦ ⟨h, .inl ⟨rfl, (idealPoset V).le_refl _ h⟩⟩⟩
   · rw [idealOrderPoset_le, ZFSet.mem_sep]
@@ -432,7 +433,7 @@ theorem eval_eq_idealPoset {M : CTM.{u}} {P : ForcingPoset M.carrier} (ho : P.on
     (h1 : aleph1In (M.extend P hG).carrier = aleph1In M.carrier) :
     Q.eval hG = idealPoset (M.extend P hG).carrier := by
   rw [← idealOrderPoset_aleph1, h1]
-  refine ForcingPoset.eq_of_data ?_ ?_ ?_
+  refine ForcingPoset.ext_fields ?_ ?_ ?_
   · rw [Q.eval_P hG, hQP, val_idealQP M P ho hG]
   · rw [Q.eval_le hG, hQle, val_idealQle M P ho hG]
   · rw [Q.eval_one hG, hQo, val_stageOne (ho ▸ hG.one_mem)]

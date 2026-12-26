@@ -36,7 +36,7 @@ open TransitiveModel RowHitting PartitionForcing Hechler ProperIteration
 
 theorem mem_tailRows {m i : ZFSet.{u}} : ZFSet.pair m i ∈ tailRows ↔
     m ∈ ZFSet.omega ∧ i ∈ ZFSet.omega ∧ m ∈ i :=
-  Filling.pair_mem_pairSep
+  pair_mem_pairSep
 
 theorem tailRows_mem {V : Set ZFSet.{u}} [TransitiveModel V] : tailRows.{u} ∈ V :=
   pairSep_mem (by zfdef) omega_mem omega_mem
@@ -152,7 +152,7 @@ private theorem splitting_of_catches (hVW : V ⊆ W) (h1 : aleph1In W = aleph1In
       obtain ⟨j, hjA, hj⟩ := hAi.2 _ (omega_union hb hm)
       have hjω := hAi.1 hjA
       obtain ⟨i, hi, hji⟩ := exists_code hp hjω hc2
-      refine ⟨i, hi, mem_tailRows.mpr ⟨hm₀, hi, ?_⟩, Filling.pair_mem_pairSep.mpr
+      refine ⟨i, hi, mem_tailRows.mpr ⟨hm₀, hi, ?_⟩, pair_mem_pairSep.mpr
         ⟨hn, hi, fun m' _ c' _ h' ↦ ?_⟩⟩
       · by_contra hmi
         have hi' : i ∈ insert m₀ m₀ := by
@@ -165,7 +165,7 @@ private theorem splitting_of_catches (hVW : V ⊆ W) (h1 : aleph1In W = aleph1In
         exact ⟨j, hjA, mem_of_subset_of_mem hm hjω
           (fun _ h ↦ ZFSet.mem_union.mpr (.inr h)) hj, hji⟩
     · exact ⟨_, ZFSet.omega_succ hm₀, mem_tailRows.mpr ⟨hm₀, ZFSet.omega_succ hm₀,
-        ZFSet.mem_insert _ _⟩, Filling.pair_mem_pairSep.mpr ⟨hn, ZFSet.omega_succ hm₀,
+        ZFSet.mem_insert _ _⟩, pair_mem_pairSep.mpr ⟨hn, ZFSet.omega_succ hm₀,
           fun m _ c _ h' ↦ (hc ⟨m, c, h'⟩).elim⟩⟩
   obtain ⟨-, x, hx, hxB⟩ := mem_decided.mp hB
   have hxf := isFunction_of_isFunc (mem_cantorRealsIn.mp (hXs hx)).2
@@ -173,7 +173,7 @@ private theorem splitting_of_catches (hVW : V ⊆ W) (h1 : aleph1In W = aleph1In
       ∃ j ∈ A, N ∈ j ∧ ZFSet.pair j c ∈ x := by
     obtain ⟨n, hn, hcn⟩ := exists_code hp hN hc
     obtain ⟨i, hi, hiD, hiB⟩ := hBD n hn
-    obtain ⟨j, hj, hNj, hji⟩ := (Filling.pair_mem_pairSep.mp hiD).2.2 N hN c hc hcn
+    obtain ⟨j, hj, hNj, hji⟩ := (pair_mem_pairSep.mp hiD).2.2 N hN c hc hcn
     obtain ⟨t, -, htx, ht⟩ := (hxB i hi).mp hiB
     exact ⟨j, hj, hNj, htx (ht j (hAi.1 hj) c hc hji)⟩
   let a := ZFSet.sep (fun j ↦ ZFSet.pair j (zfNat 1) ∈ x) ZFSet.omega
@@ -183,7 +183,7 @@ private theorem splitting_of_catches (hVW : V ⊆ W) (h1 : aleph1In W = aleph1In
     ZFSet.mem_sep.trans (and_iff_right hj)
   have h1' : IsInfiniteSubOmega (A ∩ a) := ⟨fun j hj ↦ hAi.1 (ZFSet.mem_inter.mp hj).1,
     fun N hN ↦ by
-      obtain ⟨j, hj, hNj, hjx⟩ := key hN one_mem_zfNat_two
+      obtain ⟨j, hj, hNj, hjx⟩ := key hN zfNat_one_mem_two
       exact ⟨j, ZFSet.mem_inter.mpr ⟨hj, (hma (hAi.1 hj)).mpr hjx⟩, hNj⟩⟩
   refine ⟨a, ZFSet.mem_sep.mpr ⟨(mem_powersetIn hω).mpr ⟨ha, ZFSet.sep_subset⟩, fun N hN ↦ ?_,
     x, hx, fun j hj ↦ hma hj⟩, h1', fun j hj ↦ hAi.1 (ZFSet.mem_sdiff.mp hj).1, fun N hN ↦ ?_⟩

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TightnessKept.InseparableSteps
-import all TopologyByExample.Forcing.TightnessKept.InseparableSteps
 
 /-!
 # Two classes of steps of a tower

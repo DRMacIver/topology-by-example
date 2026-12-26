@@ -43,7 +43,7 @@ open CreatureQSet hiding Avoiding
 variable {M : CTM.{u}} {F : SplittingPoset M} {b k : ZFSet.{u}}
 
 /-- Iterands which add unsplit reals can be used together with splitting posets. -/
-private theorem isCompanion_unsplit (U : UnsplitIteration M F.𝒲 F.𝓑) : IsCompanion F U.T where
+theorem isCompanion_unsplit (U : UnsplitIteration M F.𝒲 F.𝓑) : IsCompanion F U.T where
   pic := U.supplies.mono fun _ _ h ↦ h.isPicIn
   localizes := U.supplies.mono fun _ _ h ↦ h.localizes
   almostBounding := U.supplies.mono fun _ _ h ↦ h.almostBounding
@@ -59,7 +59,7 @@ theorem _root_.TopologyByExample.Forcing.isCompanion_withTrees (hb : b ∈ M.car
 
 /-- Souslin trees and iterands which add unsplit reals can be used together with splitting
 posets. -/
-private theorem isCompanion_trees (U : UnsplitIteration M F.𝒲 F.𝓑) (hb : b ∈ M.carrier)
+theorem isCompanion_trees (U : UnsplitIteration M F.𝒲 F.𝓑) (hb : b ∈ M.carrier)
     (hk : k ∈ M.carrier) : IsCompanion F (withTrees hb hk U.T) :=
   isCompanion_withTrees hb hk (isCompanion_unsplit U)
 

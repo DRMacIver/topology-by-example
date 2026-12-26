@@ -53,13 +53,13 @@ theorem preservesSouslin_of_linked {N : CTM.{u}} {Q : ForcingPoset N.carrier}
   have hD : D ∈ N.carrier := pairSep_mem (by zfdef) hT (prod_mem (singleton_mem h0) hI)
   have hDi {x i : ZFSet.{u}} : ZFSet.pair x (ZFSet.pair ∅ i) ∈ D ↔ x ∈ T ∧ i ∈ I ∧
       ∃ t ∈ Q.P, ZFSet.pair t i ∈ C ∧ ZFSet.pair t x ∈ E := by
-    refine Filling.pair_mem_pairSep.trans (and_congr_right fun _ ↦ ⟨?_, fun ⟨hi, h⟩ ↦
+    refine pair_mem_pairSep.trans (and_congr_right fun _ ↦ ⟨?_, fun ⟨hi, h⟩ ↦
       ⟨ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_singleton.mpr rfl, hi⟩, i, hi, rfl, h⟩⟩)
     rintro ⟨-, j, hj, he, h⟩
     obtain ⟨-, rfl⟩ := ZFSet.pair_inj.mp he
     exact ⟨hj, h⟩
   obtain ⟨γ, hγ, h⟩ := exists_settled_level hT hTS hD (fun y _ z hz i hyz hy ↦ by
-    obtain ⟨-, _, j, hj, rfl, h⟩ := Filling.pair_mem_pairSep.mp hy
+    obtain ⟨-, _, j, hj, rfl, h⟩ := pair_mem_pairSep.mp hy
     obtain ⟨t, ht, htj, hty⟩ := h
     exact hDi.mpr ⟨hz, hj, t, ht, htj, hE.up t y z hz hty hyz⟩) hI hIc h0
   refine ⟨p, .refl hp, γ, hγ, fun x hx hγx s hs ↦ ?_⟩
@@ -78,9 +78,9 @@ theorem preservesSouslin_of_countable {N : CTM.{u}} {Q : ForcingPoset N.carrier}
   let C := ZFSet.pairSep (fun x y ↦ x = y) Q.P Q.P
   have hC : C ∈ N.carrier := pairSep_mem (by zfdef) hP hP
   refine preservesSouslin_of_linked hQ hP hc hC
-    (fun x hx ↦ ⟨x, hx, Filling.pair_mem_pairSep.mpr ⟨hx, hx, rfl⟩⟩) fun i _ x hx y _ hxi hyi ↦ ?_
-  obtain ⟨-, -, rfl⟩ := Filling.pair_mem_pairSep.mp hxi
-  obtain ⟨-, -, rfl⟩ := Filling.pair_mem_pairSep.mp hyi
+    (fun x hx ↦ ⟨x, hx, pair_mem_pairSep.mpr ⟨hx, hx, rfl⟩⟩) fun i _ x hx y _ hxi hyi ↦ ?_
+  obtain ⟨-, -, rfl⟩ := pair_mem_pairSep.mp hxi
+  obtain ⟨-, -, rfl⟩ := pair_mem_pairSep.mp hyi
   exact ⟨_, hx, .refl hx, .refl hx⟩
 
 variable (M : CTM.{u}) {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ)
@@ -104,11 +104,11 @@ theorem supplies_narrow_preservesSouslin : Supplies (narrowSpec M hκ ho) Preser
     refine preservesSouslin_of_linked (isPicIn_narrow hL hN).proper hF isCountableIn_finSeqs_omega
       hC (fun x hx ↦ ?_) fun r hr x hx y hy hrx hry ↦ ?_
     · obtain ⟨s, hs, Y, -, hY, rfl⟩ := exists_narrow hL hN hx
-      exact ⟨s, hs, Filling.pair_mem_pairSep.mpr ⟨hx, hs, hasStem_union hY.1⟩⟩
+      exact ⟨s, hs, pair_mem_pairSep.mpr ⟨hx, hs, hasStem_union hY.1⟩⟩
     · obtain ⟨s, hs, Y, hYV, hY, rfl⟩ := exists_narrow hL hN hx
       obtain ⟨t, ht, Z, hZV, hZ, rfl⟩ := exists_narrow hL hN hy
-      obtain rfl := HasStem.unique hr hs (Filling.pair_mem_pairSep.mp hrx).2.2 (hasStem_union hY.1)
-      obtain rfl := HasStem.unique hs ht (Filling.pair_mem_pairSep.mp hry).2.2 (hasStem_union hZ.1)
+      obtain rfl := HasStem.unique hr hs (pair_mem_pairSep.mp hrx).2.2 (hasStem_union hY.1)
+      obtain rfl := HasStem.unique hs ht (pair_mem_pairSep.mp hry).2.2 (hasStem_union hZ.1)
       have hU := union_mem hYV hZV
       exact ⟨_, narrow_mem hL hN hs hU (hY.union hZ),
         (narrow_le hL hN hs hs hU hYV (hY.union hZ) hY).mpr ⟨fun _ h ↦ h,

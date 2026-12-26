@@ -8,9 +8,10 @@ module
 public import TopologyByExample.Forcing.CanjarQSet.Labelled
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.MixedIteration.Basic
-import all TopologyByExample.Forcing.CanjarIteration.Ground
-import all TopologyByExample.Forcing.CanjarIteration.Ultrafilter
-import all TopologyByExample.Forcing.RandomTreeIteration.Runs
+import TopologyByExample.Forcing.CanjarIteration.Ground
+import TopologyByExample.Forcing.CanjarIteration.Ultrafilter
+import TopologyByExample.Forcing.RandomTreeIteration.Runs
+import TopologyByExample.Forcing.Sacks.Tree
 
 /-!
 # An unbounded family with labels
@@ -85,10 +86,11 @@ private theorem catches_gaps {d : EscapeData.{u}} (hd : d.In N) (h : d.Escapes N
   · exact ZFSet.pair_mem_prod.mpr ⟨hn, hm⟩
   · exact ⟨m, hm, rfl⟩
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
-  obtain ⟨t, ht, hst, hmt, htc⟩ := exists_const_extension hs (zfNat_mem_iff.mpr zero_lt_two)
+  obtain ⟨t, ht, hst, hmt, htc⟩ := extend_const_mem_rndBinSeqs hs (zfNat_mem_iff.mpr zero_lt_two)
     (max (max k l) (m + 1))
   obtain ⟨p, hp⟩ := mem_omega_iff.mp (finSeqs_dom_mem_omega (rndBinSeqs_subset_finSeqs ht))
-  obtain ⟨t', ht', htt', hmt', htc'⟩ := exists_const_extension ht (zfNat_mem_iff.mpr one_lt_two)
+  obtain ⟨t', ht', htt', hmt', htc'⟩ := extend_const_mem_rndBinSeqs ht (zfNat_mem_iff.mpr
+    one_lt_two)
     (p + 1)
   rw [hp] at hmt htc' htc
   have hmp := zfNat_subset_iff.mp hmt

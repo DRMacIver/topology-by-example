@@ -7,8 +7,9 @@ module
 
 public import TopologyByExample.Forcing.CompactnessFails.DifferentSide
 public import TopologyByExample.Forcing.CompactnessFails.DifferentStage
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.CompactnessFails.WideUnbounded
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.CompactnessFails.WideUnbounded
+import TopologyByExample.Forcing.Sacks.Tree
 
 /-!
 # Eventually different forcing as a stage
@@ -67,10 +68,6 @@ private structure IsCopy (N : Set ZFSet.{u}) (O e R : ZFSet.{u}) : Prop where
     ZFSet.pair η (ZFSet.pair (ZFSet.pair q' (ZFSet.pair s' m')) H') ∈ e →
       (ZFSet.pair ξ η ∈ R ↔ Ext q s H q' s' H')
 
-private theorem empty_mem_bin : (∅ : ZFSet.{u}) ∈ rndBinSeqs :=
-  mem_finSeqs.mpr ⟨∅, ZFSet.omega_zero, fun _ h ↦ (ZFSet.notMem_empty _ h).elim,
-    fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
-
 private theorem order_mem {S : ZFSet.{u}} (hO : O ∈ N) (he : e ∈ N) (hS : S ∈ N) :
     ZFSet.sep (fun p ↦ ∃ ξ ∈ O, ∃ η ∈ O, p = ZFSet.pair ξ η ∧
       ∃ q ∈ rndBinSeqs.{u}, ∃ s ∈ FS.{u}, ∃ m ∈ ZFSet.omega.{u}, ∃ H ∈ S,
@@ -127,7 +124,7 @@ private theorem exists_copy (hO : O ∈ N) (hωO : ZFSet.omega ⊆ O)
     refine hasInjectionIn_trans hC hCP hO (hasInjectionIn_of_subset hC ZFSet.sep_subset) ?_
     exact hasInjectionIn_trans hCP (prod_mem hO hO) hO (hasInjectionIn_prod_map hY hS hO hO hYi hSi)
       hOO
-  have h0 := hCm empty_mem_bin empty_mem_finSeqs_omega ZFSet.omega_zero (empty_mem N)
+  have h0 := hCm empty_mem_rndBinSeqs empty_mem_finSeqs_omega ZFSet.omega_zero (empty_mem N)
     (side_empty ∅)
   obtain ⟨e, he, hef, hes, he0⟩ := exists_pointed hO hC (hωO ZFSet.omega_zero) h0
     (hasSurjectionIn_of_hasInjectionIn hC hO h0 hCi)

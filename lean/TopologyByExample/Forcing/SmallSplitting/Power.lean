@@ -12,8 +12,8 @@ import TopologyByExample.Forcing.SmallSplitting.CohenSplitting
 import TopologyByExample.Forcing.SmallSplitting.CohenTree
 import TopologyByExample.Forcing.SmallSplitting.DiagonalConsequences
 import TopologyByExample.Forcing.Precaliber.MartinAxiom
-import all TopologyByExample.Forcing.Examples.LargeMAModel
-import all TopologyByExample.Forcing.SplittingCompacta.LargeCohen
+import TopologyByExample.Forcing.Examples.LargeMAModel
+import TopologyByExample.Forcing.SplittingCompacta.LargeCohen
 
 /-!
 # The power of ℵ₂ in Model 10
@@ -89,7 +89,7 @@ theorem powerAleph2LeContinuumIn_univ_iff :
   rw [PowerAleph2LeContinuumIn, hasInjectionIn_univ_iff, powersetIn_univ, powersetIn_univ,
     ZFSet.card_powerset, card_aleph2In_univ, card_powerset_omega]
 
-private theorem power_bound (M : CTM.{u}) (hGCH : GCHIn M.carrier)
+theorem power_bound (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     (P : ForcingPoset M.carrier) (hcc : HasCCC M.carrier P)
     (hP : HasInjectionIn M.carrier P.P (lmaLambda M.carrier))
     {G : Set ZFSet.{u}} (hG : IsGeneric P G)

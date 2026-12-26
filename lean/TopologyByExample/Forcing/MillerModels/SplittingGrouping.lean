@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Bridge.MillerPrinciples
 public import TopologyByExample.Forcing.SplittingCompacta.Internal
-import all TopologyByExample.Forcing.SplittingCompacta.Extension
+import TopologyByExample.Forcing.SplittingCompacta.Extension
 import TopologyByExample.Forcing.FilterMiller.Calculus
 import TopologyByExample.Forcing.Internal.HTheta
 import TopologyByExample.Forcing.Internal.Selector

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.MeasuredQSet.Tests
 public import TopologyByExample.Forcing.PointKept.Lists
 public import TopologyByExample.Forcing.PointKept.Cuts
-import all TopologyByExample.Forcing.RandomGuess.Heavy
+import TopologyByExample.Forcing.RandomGuess.Heavy
 import TopologyByExample.Forcing.RandomGuess.Nonmeagre
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Set.Card.Arithmetic

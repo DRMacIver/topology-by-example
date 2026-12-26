@@ -16,7 +16,7 @@ import TopologyByExample.Forcing.LongMixedTower.WideAvoid
 import TopologyByExample.Forcing.LongMixedTower.WideParam
 import TopologyByExample.Forcing.LongMixedTower.WideSplitting
 import TopologyByExample.Forcing.LongMixedTower.WideTraces
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # A mixed iteration with a large continuum

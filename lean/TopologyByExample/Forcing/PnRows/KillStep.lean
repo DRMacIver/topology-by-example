@@ -10,9 +10,8 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.SubOstaszewski.Iteration
 import TopologyByExample.Forcing.QSetIteration.Truth
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.CoveredNodes.Delta
-import all TopologyByExample.Forcing.PnRows.SouslinOrder
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.CoveredNodes.Delta
 
 /-!
 # Names of orders which destroy a Souslin order

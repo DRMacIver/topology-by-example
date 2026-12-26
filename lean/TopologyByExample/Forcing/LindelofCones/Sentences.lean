@@ -136,7 +136,7 @@ private def ConesAt (T : Set ZFSet.{u}) (a w : ZFSet.{u}) : Prop :=
         s ⊆ y → (∀ b ∈ t, b ∉ y) →
           ∃ s' ∈ T, ∃ t' ∈ T, ZFSet.pair s' t' ∈ V ∧ s' ⊆ y ∧ ∀ b ∈ t', b ∉ y
 
-private theorem lindelof_def : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
+theorem lindelof_def : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
     ∀ U ∈ T, (∀ x ∈ U, ∃ s ∈ T, ∃ t ∈ T, x = ZFSet.pair s t ∧
       (s ⊆ ρ 1 ∧ ∃ n ∈ ρ 2, HasInjectionIn T s n) ∧ t ⊆ ρ 1 ∧ ∃ n ∈ ρ 2, HasInjectionIn T t n) →
       ∃ V ∈ T, V ⊆ U ∧ HasInjectionIn T V (ρ 2) ∧ ∀ y ∈ ρ 0, ∀ s ∈ T, ∀ t ∈ T,

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HechlerSplitting.TwinExtend
 public import TopologyByExample.Forcing.HechlerSplitting.TestSets
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Truth

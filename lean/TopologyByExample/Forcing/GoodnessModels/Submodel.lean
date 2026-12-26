@@ -14,7 +14,7 @@ import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.NoNewReals.NameChain
-import all TopologyByExample.Forcing.SplittingCompacta.Extension
+import TopologyByExample.Forcing.SplittingCompacta.Extension
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!

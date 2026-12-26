@@ -45,7 +45,7 @@ open TransitiveModel
 /-- Let `S` be a relation between a countable set `I` and conditions of a ccc poset on `ω₁`. There
 is a countable ordinal `α` such that each condition related to `i` is compatible with a condition
 in `α` which is related to `i`. -/
-private theorem exists_small_predense {N : Set ZFSet.{u}} [TransitiveModel N] (Q : ForcingPoset N)
+theorem exists_small_predense {N : Set ZFSet.{u}} [TransitiveModel N] (Q : ForcingPoset N)
     (hQ : HasCCC N Q) (hP : Q.P = aleph1In N) {I S : ZFSet.{u}} (hI : I ∈ N)
     (hIc : IsCountableIn N I) (hS : S ∈ N) :
     ∃ α ∈ aleph1In N, ∀ i ∈ I, ∀ ζ ∈ Q.P, ZFSet.pair i ζ ∈ S →
@@ -75,7 +75,7 @@ private theorem exists_small_predense {N : Set ZFSet.{u}} [TransitiveModel N] (Q
 /-- Let `R` be coded by `e` and a relation `r` in the inner model `V`. For each countable ordinal
 `α` there is a labelling by sets of natural numbers of `V` such that compatibility with a member of
 `α` means that a certain number does not belong to the label. -/
-private theorem exists_label {V N : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel N]
+theorem exists_label {V N : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel N]
     (hVN : V ⊆ N) {R e r α : ZFSet.{u}} (h1 : aleph1In N = aleph1In V) (he : e ∈ N)
     (hef : ZFSet.IsFunc (aleph1In V) (aleph1In V) e) (hr : r ∈ V)
     (hc : ∀ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V, Joined (aleph1In V) R ξ η ↔

@@ -155,7 +155,7 @@ theorem b3_sigmaCentred_book_scDef {M : Set ZFSet.{u}} [TransitiveModel M] :
 /-- Under `GCHIn M`, there exists a filtered bookkeeping function `book : ω₂^M → fsNicePreorders M`
 such that every active stage (`FSStageGood`) satisfies `b3FSIsSigmaCentred`, and every `F` forced
 to be a `σ`-centred preorder above `α₀` is accepted cofinally in `ω₂^M`. -/
-private theorem b3_exists_sigmaCentred_book {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem exists_sigmaCentred_book_of_gch {M : Set ZFSet.{u}} [TransitiveModel M]
     (hGCH : GCHIn M) :
     ∃ book ∈ M, ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) book ∧
       (∀ β ∈ aleph2In M, FSStageGood M β (fsIterLe M book β) (apply book β) →
@@ -1506,7 +1506,7 @@ theorem b3_fsIter_satisfies_MA_aleph1_sigmaCentred (M : CTM.{u}) {book : ZFSet.{
       (fun _ hx => subset_genericExtension Pα hGα.toIsFilter.one_mem hx) hFEN
       (genericSet_mem_genericExtension Pα hGα.toIsFilter)
   obtain ⟨H', hH'MG, hH'Sub, h0H', hH'Up, hH'Dir, hH'Dense⟩ :=
-    b3_fsIter_stage_generic_filter M hBookM hBookFunc hα2 (hBookα.symm ▸ hStageGood) hG
+    fsIter_stage_generic_filter M hBookM hBookFunc hα2 (hBookα.symm ▸ hStageGood) hG
   rw [hRαEq] at hH'Up hH'Dir hH'Dense
   exact b3_fsIter_ma_sc_push_filter poset hπMG hπFunc hπ0 hleIff hECov hH'MG hH'Sub h0H' hH'Dir
     (fun γ hγ1 => by
@@ -1887,7 +1887,7 @@ theorem b3_subposet_of_aleph1_sigmaCentred {M : Set ZFSet.{u}} [TransitiveModel 
         obtain ⟨i, hi, _⟩ := hgBij.2.2 x hx; exact (ZFSet.notMem_empty _ hi).elim
       | succ k ih =>
         intro B g hBM hBP' hgM hgBij
-        obtain ⟨y₀, hy₀B, hB'M, hg'M, hg'Bij⟩ := b3_isBijection_sdiff_singleton hBM hgM hgBij
+        obtain ⟨y₀, hy₀B, hB'M, hg'M, hg'Bij⟩ := isBijection_sdiff_singleton hBM hgM hgBij
         obtain ⟨m₁, hm₁⟩ := ih (B \ {y₀}) (restrict g (zfNat k)) hB'M
           (fun x hx => hBP' (ZFSet.mem_sdiff.mp hx).1) hg'M hg'Bij
         obtain ⟨m₀, hm₀⟩ := (hP'Mem y₀).mp (hBP' hy₀B)
@@ -2264,7 +2264,7 @@ private theorem b3HechlerPoset_isSigmaCentred {M : Set ZFSet.{u}} [TransitiveMod
           fun _ h => (ZFSet.notMem_empty _ h).elim, isFiniteIn_empty⟩, fun p hp => ?_⟩
         obtain ⟨i, hi, _⟩ := hfBij.2.2 p hp; exact (ZFSet.notMem_empty _ hi).elim
       | succ k ih =>
-        obtain ⟨p₀, hp₀F, hF'M, hf'M, hf'Bij⟩ := b3_isBijection_sdiff_singleton hFM hfM hfBij
+        obtain ⟨p₀, hp₀F, hF'M, hf'M, hf'Bij⟩ := isBijection_sdiff_singleton hFM hfM hfBij
         obtain ⟨U', hU'In, hU'Sub⟩ := ih (F := F \ {p₀}) hF'M
           (fun p hp => hFC (ZFSet.mem_sdiff.mp hp).1) (f := restrict f (zfNat k)) hf'M hf'Bij
         obtain ⟨A₀, hA₀In, hp₀Eq⟩ := h1 p₀ (hFC hp₀F)
@@ -2316,7 +2316,7 @@ private theorem b3_hechler_extend_seq {M : Set ZFSet.{u}} [TransitiveModel M] {�
       refine ⟨∅, ZFSet.omega_zero, fun f hf => ?_⟩
       obtain ⟨i, hi, _⟩ := heBij.2.2 f hf; exact (ZFSet.notMem_empty _ hi).elim
     | succ r ih =>
-      obtain ⟨f₀, hf₀A, hA'M, he'M, he'Bij⟩ := b3_isBijection_sdiff_singleton hAM heM heBij
+      obtain ⟨f₀, hf₀A, hA'M, he'M, he'Bij⟩ := isBijection_sdiff_singleton hAM heM heBij
       obtain ⟨b₁, hb₁W, hb₁Spec⟩ := ih (A := A \ {f₀}) hA'M
         (fun f hf => hAℱ (ZFSet.mem_sdiff.mp hf).1) (e := restrict e (zfNat r)) he'M he'Bij
       have hf₀Func := (mem_omegaFunsIn.mp (hℱSub (hAℱ hf₀A))).2
@@ -2558,7 +2558,7 @@ private theorem b3_hechler_dense_family {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- `b3MAaleph1SigmaCentred` implies `¬ BoundingNumberEqAleph1In` (via `σ`-centred Hechler forcing).
 -/
-private theorem b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In
+theorem b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In
     {M : Set ZFSet.{u}} [TransitiveModel M] (hMA : b3MAaleph1SigmaCentred M) :
     ¬ BoundingNumberEqAleph1In M := by
   rintro ⟨ℱ, hℱM, hℱInj, hℱSub, hℱUnb⟩
@@ -2664,7 +2664,7 @@ theorem exists_ctm_model7a_st_ma_sigma_centred :
   have : TransitiveModel M₀.carrier := M₀.model
   obtain ⟨T₀, hT₀M, hST₀⟩ := diamondIn_implies_existsBinarySouslinTreeIn hDiam.2
   obtain ⟨book, hBookM, hBookFunc, hBookSC, hBookHit⟩ :=
-    b3_exists_sigmaCentred_book (M := M₀.carrier) hGCH
+    exists_sigmaCentred_book_of_gch (M := M₀.carrier) hGCH
   let P₂ :=
     fsIterPoset M₀.carrier book hBookM hBookFunc (aleph2In M₀.carrier) (ZFSet.mem_insert _ _)
   have hCCC₂ : HasCCC M₀.carrier P₂ :=

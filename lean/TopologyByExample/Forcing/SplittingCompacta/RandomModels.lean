@@ -8,13 +8,10 @@ module
 public import TopologyByExample.Forcing.SplittingCompacta.RandomOver
 public import TopologyByExample.Forcing.RandomExtension.Borel
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Models
-import all TopologyByExample.Forcing.RandomExtension.Model
-import all TopologyByExample.Forcing.RandomExtension.Borel
-import all TopologyByExample.Forcing.RandomSouslin.Models
-import all TopologyByExample.Forcing.RandomSouslin.Bounding.Models
+import TopologyByExample.Forcing.RandomExtension.Model
+import TopologyByExample.Forcing.RandomSouslin.Models
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import TopologyByExample.Forcing.Examples.ModelProfiles
 import TopologyByExample.Forcing.RandomExtension.Bounding
 import TopologyByExample.Forcing.RandomExtension.Splitting

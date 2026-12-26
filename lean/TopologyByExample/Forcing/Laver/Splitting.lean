@@ -12,8 +12,8 @@ import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.Sacks.Tree
 import TopologyByExample.Forcing.Constructible.Axioms
-import all TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.Examples.CichonInternal
+import TopologyByExample.Forcing.Examples.CichonCohen
 
 /-!
 # The splitting number in the Laver model
@@ -124,7 +124,7 @@ private theorem tree_nowhereDense {ι D n m : ZFSet.{u}} (hι : IsInjection Sq Z
     · obtain ⟨a, ha, z, hz, hc⟩ := h
       obtain ⟨j, rfl⟩ := mem_omega_iff.mp ha
       rcases mem_zfNat_two_iff.mp hz with rfl | rfl
-      · obtain ⟨t, ht, hst, hd, hfill⟩ := extend_const_mem_rndBinSeqs hs one_mem_zfNat_two (j + 1)
+      · obtain ⟨t, ht, hst, hd, hfill⟩ := extend_const_mem_rndBinSeqs hs zfNat_one_mem_two (j + 1)
         have hp := hfill _ (hd (zfNat_mem_iff.mpr j.lt_succ_self)) (hlate _ _ ha hz hc)
         refine ⟨t, ht, hst, fun b _ ↦ ⟨fun h ↦ ?_, fun h ↦ ?_⟩⟩
         · exact (code_inj hι hc h).1 ▸ hp
@@ -137,7 +137,7 @@ private theorem tree_nowhereDense {ι D n m : ZFSet.{u}} (hι : IsInjection Sq Z
         · exact (code_inj hι hc h).1 ▸ hp
     · push Not at h
       exact ⟨s, hs, fun _ h ↦ h, fun a ha ↦ ⟨fun hc ↦ (h a ha _ empty_mem_zfNat_two hc).elim,
-        fun hc ↦ (h a ha _ one_mem_zfNat_two hc).elim⟩⟩
+        fun hc ↦ (h a ha _ zfNat_one_mem_two hc).elim⟩⟩
   obtain ⟨t, ht, hst, hp⟩ := key
   exact ⟨t, ht, hst, fun h ↦ (ZFSet.mem_sep.mp h).2 i hi hmi hid hp⟩
 
@@ -343,7 +343,7 @@ theorem splittingNumberEqAleph1In (h : SmallHittingIn M) : SplittingNumberEqAlep
     · obtain ⟨i, hi, hmi, a, ha, hc⟩ := late _ empty_mem_zfNat_two m hm
       exact ⟨i, hi, hmi, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hn, hi⟩,
         n, hn, i, hi, rfl, a, ha, .inl ⟨h0, hc⟩⟩⟩
-    · obtain ⟨i, hi, hmi, a, ha, hc⟩ := late _ one_mem_zfNat_two m hm
+    · obtain ⟨i, hi, hmi, a, ha, hc⟩ := late _ zfNat_one_mem_two m hm
       exact ⟨i, hi, hmi, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hn, hi⟩,
         n, hn, i, hi, rfl, a, ha, .inr ⟨h0, hc⟩⟩⟩)
   have hThinB := (ZFSet.mem_sep.mp (hGH hB)).2.2
@@ -364,7 +364,7 @@ theorem splittingNumberEqAleph1In (h : SmallHittingIn M) : SplittingNumberEqAlep
     obtain ⟨_, _, _, _, hq, a, ha, h⟩ := (ZFSet.mem_sep.mp hd).2
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hq
     exact ⟨a, ha, (h.resolve_right fun h ↦ h.1 rfl).2⟩)
-  have row1 := big _ one_mem_zfNat_two _ ho' fun i hd ↦ (by
+  have row1 := big _ zfNat_one_mem_two _ ho' fun i hd ↦ (by
     obtain ⟨_, _, _, _, hq, a, ha, h⟩ := (ZFSet.mem_sep.mp hd).2
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hq
     exact ⟨a, ha, (h.resolve_left fun h ↦ empty_ne_zfNat_one h.1.symm).2⟩)

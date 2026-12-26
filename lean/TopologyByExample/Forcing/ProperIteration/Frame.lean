@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ProperIteration.Coordinate
 public import TopologyByExample.Forcing.ProperIteration.Extension
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.Iteration.Splice
 
 /-!

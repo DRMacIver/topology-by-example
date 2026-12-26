@@ -11,7 +11,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.RandomSouslin.Tree
 import TopologyByExample.Forcing.TreePoset.Nodes
 import TopologyByExample.Forcing.CoherentNormality.Trace
-import all TopologyByExample.Forcing.TreeIteration.SouslinPreserve
+import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
 
 /-!
 # Uncountable sets of nodes of a coherent Souslin tree in the extension by a branch

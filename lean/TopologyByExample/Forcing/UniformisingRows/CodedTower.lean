@@ -39,13 +39,13 @@ open TransitiveModel
 variable {V N : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel N] {I : ZFSet.{u}} {s : Prop}
 
 /-- The conditions of a restricted poset. -/
-private noncomputable def restrictedP (N : Set ZFSet.{u}) [TransitiveModel N]
+@[expose] noncomputable def restrictedP (N : Set ZFSet.{u}) [TransitiveModel N]
     (A C S₀ S₁ : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun p ↦ ∃ F₀ ∈ nsvFinSubsetsIn N (nsvTriplesIn N C),
     ∃ F₁ ∈ nsvFinSubsetsIn N (nsvTriplesIn N C), p = ZFSet.pair F₀ F₁ ∧ F₀ ⊆ S₀ ∧ F₁ ⊆ S₁)
       (nsvPosetP N A C)
 
-private theorem mem_restrictedP {A C S₀ S₁ F₀ F₁ : ZFSet.{u}} (hA : A ∈ N) (hC : C ∈ N) :
+theorem mem_restrictedP {A C S₀ S₁ F₀ F₁ : ZFSet.{u}} (hA : A ∈ N) (hC : C ∈ N) :
     ZFSet.pair F₀ F₁ ∈ restrictedP N A C S₀ S₁ ↔ IsRestrictedNSVIn N A C S₀ S₁ F₀ F₁ := by
   rw [restrictedP, ZFSet.mem_sep, IsRestrictedNSVIn]
   refine and_congr_right fun h ↦ ⟨?_, fun h' ↦ ?_⟩
@@ -56,7 +56,7 @@ private theorem mem_restrictedP {A C S₀ S₁ F₀ F₁ : ZFSet.{u}} (hA : A �
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact ⟨_, h₀, _, h₁, rfl, h'⟩
 
-private theorem restrictedP_mem {A C S₀ S₁ : ZFSet.{u}} (hA : A ∈ N) (hC : C ∈ N) (h₀ : S₀ ∈ N)
+theorem restrictedP_mem {A C S₀ S₁ : ZFSet.{u}} (hA : A ∈ N) (hC : C ∈ N) (h₀ : S₀ ∈ N)
     (h₁ : S₁ ∈ N) : restrictedP N A C S₀ S₁ ∈ N :=
   have hF := nsvFinSubsetsIn_mem (nsvTriplesIn_mem hC)
   sep_mem_of_definable (((PureDelta0.bex 1 (PureDelta0.bex 2 ((PureDelta0.isPair 1 0 2).and
@@ -64,11 +64,11 @@ private theorem restrictedP_mem {A C S₀ S₁ : ZFSet.{u}} (hA : A ∈ N) (hC :
       [nsvFinSubsetsIn N (nsvTriplesIn N C), S₀, S₁] (by simp [hF, h₀, h₁])).of_iff
         fun _ _ ↦ Iff.rfl) (nsvPosetP_mem hA hC)
 
-private theorem restrictedP_subset {A C S₀ S₁ : ZFSet.{u}} (hA : A ∈ N) (hC : C ∈ N) :
+theorem restrictedP_subset {A C S₀ S₁ : ZFSet.{u}} (hA : A ∈ N) (hC : C ∈ N) :
     restrictedP N A C S₀ S₁ ⊆ (nsvPoset N A C hA hC).P :=
   fun _ h ↦ (ZFSet.mem_sep.mp h).1
 
-private theorem exists_of_mem_restrictedP {A C S₀ S₁ p : ZFSet.{u}} (hA : A ∈ N) (hC : C ∈ N)
+theorem exists_of_mem_restrictedP {A C S₀ S₁ p : ZFSet.{u}} (hA : A ∈ N) (hC : C ∈ N)
     (hp : p ∈ restrictedP N A C S₀ S₁) : ∃ F₀ ∈ nsvFinSubsetsIn N (nsvTriplesIn N C),
       ∃ F₁ ∈ nsvFinSubsetsIn N (nsvTriplesIn N C), p = ZFSet.pair F₀ F₁ ∧
         IsRestrictedNSVIn N A C S₀ S₁ F₀ F₁ := by
@@ -76,7 +76,7 @@ private theorem exists_of_mem_restrictedP {A C S₀ S₁ p : ZFSet.{u}} (hA : A 
   exact ⟨F₀, h₀, F₁, h₁, rfl, (mem_restrictedP hA hC).mp hp⟩
 
 /-- A restricted poset of a club `C` of `N` is a reduct of the poset of a smaller club in `V`. -/
-private theorem isReduct_restricted (hVN : V ⊆ N) (h1 : aleph1In N = aleph1In V)
+theorem isReduct_restricted (hVN : V ⊆ N) (h1 : aleph1In N = aleph1In V)
     {A C₀ C S₀ S₁ : ZFSet.{u}} (hA : A ∈ V) (hC₀ : C₀ ∈ V) (hAN : A ∈ N) (hC : C ∈ N)
     (hCC : C₀ ⊆ C) (h₀ : S₀ ∈ N) (h₁ : S₁ ∈ N) (ho) :
     IsReduct (nsvPoset V A C₀ hA hC₀) ((nsvPoset N A C hAN hC).restrictTo
@@ -113,7 +113,7 @@ private theorem isReduct_restricted (hVN : V ⊆ N) (h1 : aleph1In N = aleph1In 
         fun t ht ↦ ZFSet.mem_sep.mpr ⟨h3 ht, hS₁ ht, ((mem_nsvFinSubsetsIn hT).mp hH₁).2.1 ht⟩⟩
 
 /-- The poset of `A` and `C` has size at most `ℵ₁`. -/
-private theorem hasInjectionIn_nsvPosetP {A C : ZFSet.{u}} (hA : A ∈ V) (hC : C ∈ V) :
+theorem hasInjectionIn_nsvPosetP {A C : ZFSet.{u}} (hA : A ∈ V) (hC : C ∈ V) :
     HasInjectionIn V (nsvPosetP V A C) (aleph1In V) := by
   have h1 := aleph1In_mem (M := V)
   have h1c := isCardinalIn_aleph1In (M := V)

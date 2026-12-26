@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.NarrowColumns.CoherentMartin
 public import TopologyByExample.Forcing.NarrowSplitting.Family
 import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.SmallSplitting.MartinCardinals
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Preserving a coherent tree in the iteration of length ω₃

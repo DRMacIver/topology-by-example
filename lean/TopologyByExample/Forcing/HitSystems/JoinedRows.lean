@@ -10,11 +10,12 @@ public import TopologyByExample.Forcing.OstaszewskiTrees.CompactBridge
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.HitSystems.HechlerRows
 import TopologyByExample.Forcing.HitSystems.MathiasRows
-import all TopologyByExample.Forcing.HittingRows.Models
-import all TopologyByExample.Forcing.MillerModels.GroupingModels
-import all TopologyByExample.Forcing.Unpredictable.Hechler
-import all TopologyByExample.Forcing.Unpredictable.LimitMix
-import all TopologyByExample.Forcing.Unpredictable.Trees
+import TopologyByExample.Forcing.HittingRows.Models
+import TopologyByExample.Forcing.MillerModels.GroupingModels
+import TopologyByExample.Forcing.Unpredictable.Hechler
+import TopologyByExample.Forcing.Unpredictable.Trees
+import TopologyByExample.Forcing.HittingRows.Iteration
+import TopologyByExample.Forcing.MillerModels.CollapseModels
 
 /-!
 # Models with `𝔟 > ℵ₁`, a compact dense system and the unpredictability principle

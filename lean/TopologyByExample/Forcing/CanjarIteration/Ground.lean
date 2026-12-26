@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.CanjarIteration.Bounding
 public import TopologyByExample.Forcing.PPoint.Recursion
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.HechlerIteration.Reals
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.HechlerIteration.Reals
 
 /-!
 # The unbounded family of the ground model
@@ -32,7 +32,7 @@ open TransitiveModel
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
 /-- A function eventually strictly above countably many functions. -/
-private theorem exists_above {I W : ZFSet.{u}} (hI : I ∈ N) (hc : IsCountableIn N I) (hW : W ∈ N)
+theorem exists_above {I W : ZFSet.{u}} (hI : I ∈ N) (hc : IsCountableIn N I) (hW : W ∈ N)
     (h : ∀ i ∈ I, ∀ n ∈ ZFSet.omega.{u}, ∃ a ∈ ZFSet.omega.{u}, ∀ b ∈ ZFSet.omega.{u},
       ZFSet.pair i (ZFSet.pair n b) ∈ W → b = a) :
     ∃ g ∈ omegaFunsIn N, ∀ i ∈ I, ∃ m ∈ ZFSet.omega.{u}, ∀ n ∈ ZFSet.omega.{u}, m ⊆ n →
@@ -78,15 +78,15 @@ private theorem exists_above {I W : ZFSet.{u}} (hI : I ∈ N) (hc : IsCountableI
   exact hgs n hn _ (hjn (zfNat_mem_iff.mpr (Nat.lt_succ_self j))) i hi hk a ha haW
 
 /-- `h` is eventually strictly above `g`. -/
-private def Below (g h : ZFSet.{u}) : Prop :=
+@[expose] def Below (g h : ZFSet.{u}) : Prop :=
   ∃ m ∈ ZFSet.omega.{u}, ∀ n ∈ ZFSet.omega.{u}, m ⊆ n → ∀ a ∈ ZFSet.omega.{u},
     ZFSet.pair n a ∈ g → ∀ b ∈ ZFSet.omega.{u}, ZFSet.pair n b ∈ h → a ∈ b
 
 /-- The relation used in the recursion. -/
-private def Step (F f η r h : ZFSet.{u}) : Prop :=
+@[expose] def Step (F f η r h : ZFSet.{u}) : Prop :=
   (∀ ξ ∈ η, ∀ g ∈ F, ZFSet.pair ξ g ∈ r → Below g h) ∧ ∀ g ∈ F, ZFSet.pair η g ∈ f → Below g h
 
-private theorem definable_step {F f : ZFSet.{u}} (hF : F ∈ N) (hf : f ∈ N) :
+theorem definable_step {F f : ZFSet.{u}} (hF : F ∈ N) (hf : f ∈ N) :
     Definable3 N (Step F f) := by
   have hb (i j : ℕ) : DefinablePred N (fun ρ ↦ Below (ρ i) (ρ j)) := by
     unfold Below
@@ -97,7 +97,7 @@ private theorem definable_step {F f : ZFSet.{u}} (hF : F ∈ N) (hf : f ∈ N) :
   all_goals definable_terms
 
 /-- The step of the recursion. -/
-private theorem exists_next {η T f : ZFSet.{u}} (hη : η ∈ aleph1In N) (hT : T ∈ N)
+theorem exists_next {η T f : ZFSet.{u}} (hη : η ∈ aleph1In N) (hT : T ∈ N)
     (hTf : ZFSet.IsFunc (aleph1In N) (omegaFunsIn N) T) (hf : f ∈ N)
     (hff : ZFSet.IsFunc (aleph1In N) (omegaFunsIn N) f) : ∃ h ∈ omegaFunsIn N,
       (∀ ξ ∈ η, ∀ g ∈ omegaFunsIn N, ZFSet.pair ξ g ∈ T → Below g h) ∧
@@ -126,7 +126,7 @@ private theorem exists_next {η T f : ZFSet.{u}} (hη : η ∈ aleph1In N) (hT :
     obtain ⟨h2, h3⟩ := ZFSet.pair_inj.mp h2
     subst h1 h2 h3
     exact ⟨hξ, hn, ha, h⟩
-  have hηc := isCountableIn_of_mem_aleph1In (Hechler.succ_mem_aleph1 hη)
+  have hηc := isCountableIn_of_mem_aleph1In (succ_mem_aleph1 hη)
   obtain ⟨h, hh, hhW⟩ := exists_above hiN hηc hW fun ξ hξ n hn ↦ by
     by_cases ha : ∃ a, ZFSet.pair ξ (ZFSet.pair n a) ∈ W
     · obtain ⟨a, ha⟩ := ha

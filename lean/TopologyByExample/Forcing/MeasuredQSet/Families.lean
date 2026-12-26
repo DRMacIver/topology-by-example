@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.MeasuredQSet.Codes
 public import TopologyByExample.Forcing.PointKept.Enumerate
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.RandomGuess.System
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Sequences of trees and of tables in a submodel
@@ -79,7 +79,7 @@ noncomputable def nodeRel : ZFSet.{u} :=
 /-- The code of a list is related to the finite sequence. -/
 theorem mem_nodeRel {n : ℕ} {t : ZFSet.{u}} :
     ZFSet.pair (zfNat n) t ∈ nodeRel ↔ ∃ u, encode u = n ∧ t = node u := by
-  refine RandomGuess.pair_mem_pairSep.trans ⟨?_, ?_⟩
+  refine pair_mem_pairSep.trans ⟨?_, ?_⟩
   · rintro ⟨-, -, u, h, rfl⟩
     exact ⟨u, (zfNat_injective h).symm, rfl⟩
   · rintro ⟨u, rfl, rfl⟩

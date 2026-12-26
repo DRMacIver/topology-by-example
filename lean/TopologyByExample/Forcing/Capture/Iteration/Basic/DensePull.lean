@@ -58,7 +58,7 @@ def pull (T E : ZFSet.{u}) :=
 
 /-- Reading a pulled event at a condition and parameter. -/
 theorem at_pull : At (D.pull T E) a t ↔ a ∈ Q.P ∧ t ∈ T ∧ D.PullAt E a t :=
-  Filling.pair_mem_pairSep
+  pair_mem_pairSep
 
 /-- No openness assumption is needed on the original relation. -/
 theorem pull_code (hT : T ∈ V) (hE : E ∈ V) : Code Q T (D.pull T E) := by

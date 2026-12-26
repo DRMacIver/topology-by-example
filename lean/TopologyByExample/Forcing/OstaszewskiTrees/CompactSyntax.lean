@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.OstaszewskiTrees.CompactBridge
 public import TopologyByExample.Forcing.LindelofCones.Syntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import all TopologyByExample.Forcing.SubOstaszewski.Syntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.SubOstaszewski.Syntax
 
 /-!
 # A sentence for countably compact dense systems of neighbourhoods

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.TrivialMiller.Reading
 public import TopologyByExample.Forcing.RandomGuess.Merge
 public import TopologyByExample.Forcing.TrivialMiller.Generic
 import TopologyByExample.Forcing.PPoint.LimitReflect
@@ -12,7 +13,6 @@ import TopologyByExample.Forcing.RandomGuess.Names
 import TopologyByExample.Forcing.RandomGuess.Submodel
 import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.TrivialMiller.Fubini
-import TopologyByExample.Forcing.TrivialMiller.Reading
 
 /-!
 # Random forcing preserves random points over submodels
@@ -90,17 +90,18 @@ theorem exists_outside (hp : p ∈ (randomTrees W.carrier).P) (hB : B ∈ W.carr
   exact ⟨hxp, hx T hT hxT hxp⟩
 
 /-- Almost every point is a branch of a condition of the reading, for all places. -/
-private theorem ae_reading (hR : Reading W N K c v) :
+theorem ae_reading (hR : Reading W N K c v) :
     ∀ᵐ x ∂bits, ∀ m, ∃ l, x ∈ body (strs (c m l)) := by
   refine ae_all_iff.mpr fun m ↦ ?_
   obtain ⟨D, hD, h1, h2⟩ := hR.dense m
   filter_upwards [ae_exists_mem hD h2] with x
     ⟨T, hT, hx⟩
   obtain ⟨l, hl⟩ := h1 T hT
-  exact ⟨l, fun n ↦ ((randomTrees_le W.carrier).mp hl).2.2 (hx n)⟩
+  exact ⟨l, fun n ↦ show toSet (seg x n) ∈ c m l from
+    ((randomTrees_le W.carrier).mp hl).2.2 (hx n)⟩
 
 /-- At almost all branches of a condition which decides a value, the reading gives this value. -/
-private theorem ae_right (hR : Reading W N K c v)
+theorem ae_right (hR : Reading W N K c v)
     (hT : Table (randomTrees W.carrier) ZFSet.omega C U K)
     {m a : ℕ} (hw : ZFSet.pair w (ZFSet.pair (zfNat m) (zfNat a)) ∈ K) :
     ∀ᵐ x ∂bits, x ∈ body (strs w) → Right (fun m l ↦ strs (c m l)) v m x a := by
@@ -140,7 +141,7 @@ theorem good_univ {S : Set Str} (h : (tests V y S d).Good N) : (tests V y Set.un
   exact mem_testsHit.mpr ⟨(congrArg (· ∈ V) hB).mpr hbV, Set.subset_univ _⟩
 
 /-- The points at which some value beyond `i` is bad. -/
-private def Err (E : ℕ → ℕ → Set Str) (v : ℕ → ℕ → ℕ) (y : ℕ → Bool) (i : ℕ) : Set (ℕ → Bool) :=
+@[expose] def Err (E : ℕ → ℕ → Set Str) (v : ℕ → ℕ → ℕ) (y : ℕ → Bool) (i : ℕ) : Set (ℕ → Bool) :=
   {x | ∃ m ≥ i, ∃ a, Right E v m x a ∧ ∃ t : Str, t ∈ listSet a ∧ t = seg y t.length}
 
 /-- Values of names of small lists are bad beyond `i` only at a small part of the branches of the
@@ -219,12 +220,12 @@ private theorem goodAt (hm : ArithModel W.carrier θ N) (hPN : Has N (randomTree
     exact mem_testsHit.mpr ⟨hbV, Set.subset_univ _⟩
 
 /-- The row `e` of a table of names of a double sequence. -/
-private noncomputable def row (P A D e : ZFSet.{u}) : ZFSet.{u} :=
+@[expose] noncomputable def row (P A D e : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun z ↦ ∃ p ∈ P, ∃ m ∈ ZFSet.omega, ∃ a ∈ A, ∃ s ∈ ZFSet.prod ZFSet.omega A,
     ∃ x ∈ grid, s = ZFSet.pair m a ∧ x = ZFSet.pair e m ∧ z = ZFSet.pair p s ∧
       ZFSet.pair p (ZFSet.pair x a) ∈ D) (ZFSet.prod P (ZFSet.prod ZFSet.omega A))
 
-private theorem mem_row {P A e p m a : ZFSet.{u}}
+theorem mem_row {P A e p m a : ZFSet.{u}}
     (hD : D ⊆ ZFSet.prod P (ZFSet.prod grid A)) :
     ZFSet.pair p (ZFSet.pair m a) ∈ row P A D e ↔
       ZFSet.pair p (ZFSet.pair (ZFSet.pair e m) a) ∈ D := by

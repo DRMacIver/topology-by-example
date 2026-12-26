@@ -26,8 +26,7 @@ import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasMix
 import TopologyByExample.Forcing.HitSystems.StemKeeps
 import TopologyByExample.Forcing.HitSystems.NoTreeHechlerRows
 import TopologyByExample.Forcing.HitSystems.SmallTree
-import all TopologyByExample.Forcing.AutomorphismModels.Silver.TowerModels
-import all TopologyByExample.Forcing.AutomorphismModels.Silver.HechlerMix
+import TopologyByExample.Forcing.AutomorphismModels.Silver.TowerModels
 
 /-!
 # Mathias forcing, uncountable `Q`-sets and compact dense systems

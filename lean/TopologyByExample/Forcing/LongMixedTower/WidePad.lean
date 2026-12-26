@@ -11,7 +11,7 @@ import TopologyByExample.Forcing.CoherentTree.Iteration
 import TopologyByExample.Forcing.CoherentTree.ProductChain
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Padded orders

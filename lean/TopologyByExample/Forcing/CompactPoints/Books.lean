@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.CompactPoints.Stages
 public import TopologyByExample.Forcing.UnseparatedSteps.Fillers
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.MixedIteration.Basic
-import all TopologyByExample.Forcing.PartitionQSet.Codes
+import TopologyByExample.Forcing.PartitionQSet.Codes
 
 /-!
 # Bookkeeping beside five reserved kinds of stages
@@ -106,7 +106,7 @@ theorem exists_isPointBook (hGCH : GCHIn M.carrier) : ∃ b ∈ M.carrier, IsPoi
   have hb' : b' ∈ M.carrier :=
     pairSep_mem (by unfold R; zfdef [hF]) h2 PartitionForcing.small_mem
   have hm {β z : ZFSet.{u}} : ZFSet.pair β z ∈ b' ↔ β ∈ aleph2In M.carrier ∧
-      z ∈ PartitionForcing.Small M.carrier ∧ R β z := Filling.pair_mem_pairSep
+      z ∈ PartitionForcing.Small M.carrier ∧ R β z := pair_mem_pairSep
   refine ⟨b', hb', ⟨fun z hz ↦ ?_, fun β hβ ↦ ?_⟩, fun x hx α hα ↦ ?_, fun β hβ h ↦
     hm.mpr ⟨hβ, PartitionForcing.small_empty, .inr ⟨fun _ _ h' ↦ h h'.1, rfl⟩⟩⟩
   · obtain ⟨β, hβ, x, hx, rfl, -⟩ := ZFSet.mem_pairSep.mp hz

@@ -13,12 +13,11 @@ import TopologyByExample.Forcing.RandomBorel.RandomNames
 import TopologyByExample.Forcing.FiniteNorm.Decide
 import TopologyByExample.Forcing.Layer010
 import TopologyByExample.Forcing.Layer026
-import all TopologyByExample.Forcing.RandomSouslin.QSet
-import all TopologyByExample.Forcing.RandomSouslin.Random
-import all TopologyByExample.Forcing.RandomSouslin.RandomMeasure
-import all TopologyByExample.Forcing.RandomBorel.RandomTable
-import all TopologyByExample.Forcing.RandomBorel.RandomOpen
-import all TopologyByExample.Forcing.RandomBorel.RandomTypes
+import TopologyByExample.Forcing.RandomSouslin.QSet
+import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
+import TopologyByExample.Forcing.RandomBorel.RandomTable
+import TopologyByExample.Forcing.RandomBorel.RandomOpen
+import TopologyByExample.Forcing.RandomBorel.RandomTypes
 
 /-!
 # Borel's conjecture after adding random reals
@@ -184,8 +183,8 @@ private theorem exists_sparse (hP : HitAvoidanceIn M.carrier)
     obtain ⟨a, ha, h⟩ := exists_index H.ee_mem he hκ
     obtain ⟨a₀, ha₀, h'⟩ := exists_index H.ee_mem he₀ hκ
     obtain ⟨a₁, ha₁, h''⟩ := exists_index H.ee_mem he₁ hκ
-    obtain ⟨b, hb, hab, hab₀⟩ := exists_above ha ha₀
-    obtain ⟨c, hc, hbc, hac₁⟩ := exists_above hb ha₁
+    obtain ⟨b, hb, hab, hab₀⟩ := exists_mem_aleph1_above ha ha₀
+    obtain ⟨c, hc, hbc, hac₁⟩ := exists_mem_aleph1_above hb ha₁
     refine ⟨c, hc, fun p hp y hy hu ho ↦ (h p hp y hy hu ho).mono fun x hx ↦ ?_,
       fun y hy hu ho ↦ (h' _ hw₀ y hy hu ho).mono fun x hx ↦ ?_,
       fun y hy hu ho ↦ (h'' _ hw₁ y hy hu ho).mono fun x hx ↦ ?_⟩

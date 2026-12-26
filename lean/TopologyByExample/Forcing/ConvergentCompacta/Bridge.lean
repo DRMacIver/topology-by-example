@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.Bridge.Sentence
 public import TopologyByExample.Forcing.ConvergentCompacta.Internal
 public import TopologyByExample.Theorems.ConvergentCompacta.Traces
 public import TopologyByExample.Forcing.IndependentSplitting.Bridge
-import all TopologyByExample.Forcing.IndependentSplitting.Bridge
 
 /-!
 # Node systems without convergent sequences in the universe
@@ -68,8 +67,8 @@ private theorem forall_branch_iff' (hΦ : Agrees Ψ Φ) {e g : ZFSet.{0}}
     exact (hΦ he hi hh).mp (H _ (Set.mem_univ _) (code_subset S) _
       (Set.mem_univ _) (code_subset R) h (Set.mem_univ _) ((branch_iff rfl rfl).mpr hh))
   · intro H s _ hs r _ hr h _ hh
-    obtain ⟨S, hs⟩ := exists_code hs
-    obtain ⟨R, hr⟩ := exists_code hr
+    obtain ⟨S, hs⟩ := exists_code_eq hs
+    obtain ⟨R, hr⟩ := exists_code_eq hr
     exact (hΦ he hi ((branch_iff hs hr).mp hh)).mpr (H S R)
 
 /-- The passage from sets of codes in the universe to subsets of `ω₁`, for a property of

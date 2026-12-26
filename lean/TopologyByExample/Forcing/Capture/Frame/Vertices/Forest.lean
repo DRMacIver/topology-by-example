@@ -146,13 +146,13 @@ def power (hJ : Forest V J) (m : ℕ) : ForcingPoset V where
   one_mem := tuple_mem fun _ ↦ trans hJ.mem hJ.full
   one_mem_P := ZFSet.mem_funs.mpr (tuple_func fun _ ↦ hJ.full)
   le_subset := Filling.pairSep_subset
-  le_refl := fun _ h ↦ Filling.pair_mem_pairSep.mpr ⟨h, h, .refl _ _⟩
+  le_refl := fun _ h ↦ pair_mem_pairSep.mpr ⟨h, h, .refl _ _⟩
   le_trans := fun _ _ _ h h' ↦ by
-    obtain ⟨hp, -, h⟩ := Filling.pair_mem_pairSep.mp h
-    obtain ⟨-, hr, h'⟩ := Filling.pair_mem_pairSep.mp h'
-    exact Filling.pair_mem_pairSep.mpr ⟨hp, hr, h.trans h'⟩
+    obtain ⟨hp, -, h⟩ := pair_mem_pairSep.mp h
+    obtain ⟨-, hr, h'⟩ := pair_mem_pairSep.mp h'
+    exact pair_mem_pairSep.mpr ⟨hp, hr, h.trans h'⟩
   le_one := fun p hp ↦ by
-    refine Filling.pair_mem_pairSep.mpr
+    refine pair_mem_pairSep.mpr
       ⟨hp, ZFSet.mem_funs.mpr (tuple_func fun _ ↦ hJ.full), fun i hi ↦ ?_⟩
     obtain ⟨i, rfl⟩ := index_cases hi
     rw [tuple_apply]
@@ -164,7 +164,7 @@ theorem mem_power : p ∈ (hJ.power m).P ↔ ZFSet.IsFunc (zfNat m) J p := ZFSet
 /-- The order in the finite power is coordinatewise inclusion. -/
 theorem le_iff : (hJ.power m).Le p q ↔ ZFSet.IsFunc (zfNat m) J p ∧
     ZFSet.IsFunc (zfNat m) J q ∧ Below (zfNat m) p q :=
-  Filling.pair_mem_pairSep.trans (and_congr ZFSet.mem_funs (and_congr_left' ZFSet.mem_funs))
+  pair_mem_pairSep.trans (and_congr ZFSet.mem_funs (and_congr_left' ZFSet.mem_funs))
 
 /-- Compatibility in the finite power is coordinatewise compatibility. -/
 theorem compat_iff (hp : ZFSet.IsFunc (zfNat m) J p) (hq : ZFSet.IsFunc (zfNat m) J q) :

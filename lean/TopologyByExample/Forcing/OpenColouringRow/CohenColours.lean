@@ -12,9 +12,9 @@ import TopologyByExample.Forcing.Layer015
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Complex
 import TopologyByExample.Forcing.QSetIteration.Ground
-import all TopologyByExample.Forcing.CoherentTree.Poset
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.SmallSplitting.CohenTree
+import TopologyByExample.Forcing.CoherentTree.Poset
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.SmallSplitting.CohenTree
 
 /-!
 # A colouring of pairs given by a Cohen real

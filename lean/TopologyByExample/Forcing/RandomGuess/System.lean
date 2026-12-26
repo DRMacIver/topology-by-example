@@ -43,16 +43,6 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {y : ℕ → Bool} {S : Set Str
 theorem natSet_injective : Function.Injective natSet.{u} := fun S T h ↦ Set.ext fun n ↦ by
   rw [← zfNat_mem_natSet.{u} (S := S), h, zfNat_mem_natSet]
 
-/-- Pairs in a set of pairs given by a relation. -/
-theorem pair_mem_pairSep {P : ZFSet.{u} → ZFSet.{u} → Prop} {a b A B : ZFSet.{u}} :
-    ZFSet.pair a b ∈ ZFSet.pairSep P A B ↔ a ∈ A ∧ b ∈ B ∧ P a b := by
-  rw [ZFSet.mem_pairSep]
-  constructor
-  · rintro ⟨_, h₁, _, h₂, he, h⟩
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact ⟨h₁, h₂, h⟩
-  · exact fun ⟨h₁, h₂, h⟩ ↦ ⟨_, h₁, _, h₂, rfl, h⟩
-
 /-- The members of the list with a given code. -/
 def listSet (a : ℕ) : Set Str := {s | ∃ l : List Str, encode l = a ∧ s ∈ l}
 

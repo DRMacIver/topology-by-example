@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.Separate
 public import TopologyByExample.Forcing.BoundedQSet.Spec
 public import TopologyByExample.Forcing.PartitionForcing.Different.Avoid
-import all TopologyByExample.Forcing.BoundedQSet.Separate
-import all TopologyByExample.Forcing.PartitionForcing.Different.Avoid
 
 /-!
 # Tasks in iterations with other iterands
@@ -91,7 +89,7 @@ theorem tasksOccur_of_eval_eq {T : ZFSet.{u} → Prop}
   exact fun H hH ↦ ⟨H, hH, fun _ h ↦ h⟩
 
 /-- A small set of the last model has a small name consisting of pairs. -/
-private theorem exists_taskName
+theorem exists_taskName
     (hcc : HasAleph2CC M.carrier (csIterPoset M S (ZFSet.mem_insert _ _)))
     (hPs : (csIterPoset M S (ZFSet.mem_insert _ _)).P ⊆ PartitionForcing.Small M.carrier)
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) {X Z : ZFSet.{u}}

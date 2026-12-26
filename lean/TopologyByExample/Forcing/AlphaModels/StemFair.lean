@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.AlphaModels.FairModel
 public import TopologyByExample.Forcing.AlphaModels.FrechetLimit
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.AlphaModels.FairModel
 
 /-!
 # Orders which keep fair sequences

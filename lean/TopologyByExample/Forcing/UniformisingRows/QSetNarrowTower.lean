@@ -21,10 +21,10 @@ import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.UniformisingRows.ProductModel
 import TopologyByExample.Forcing.UniformisingRows.ProductTower
-import all TopologyByExample.Forcing.Examples.NSVGammaNModel
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerSouslin.Stages
-import all TopologyByExample.Forcing.Universe.QSet
+import TopologyByExample.Forcing.Examples.NSVGammaNModel
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerSouslin.Stages
+import TopologyByExample.Forcing.Boolean.ChainCondition
 
 /-!
 # A `Q`-set and a tower with Martin's axiom, without small nonmeagre sets
@@ -66,7 +66,7 @@ private theorem hasCCC_onePoset_prod {V : Set ZFSet.{u}} [TransitiveModel V] {Q 
   have hR : Definable2 V (fun x p ↦ ∃ z ∈ (onePoset V).P, x = ZFSet.pair z p) :=
     ((PureDelta0.bex 2 (PureDelta0.isPair 0 2 1)).toDefinable2 (M := V) [(onePoset V).P]
       (by simp [(onePoset V).P_mem])).of_iff fun _ _ ↦ Iff.rfl
-  refine hasCCC_of_reflects hQ hR (fun x hx ↦ ?_) ?_
+  refine HasCCC.of_relation hQ hR (fun x hx ↦ ?_) ?_
   · obtain ⟨z, hz, p, hp, rfl⟩ := ZFSet.mem_prod.mp hx
     exact ⟨p, hp, z, hz, rfl⟩
   · rintro x - x' - p hp q hq ⟨z, hz, rfl⟩ ⟨z', hz', rfl⟩ hpq

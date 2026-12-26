@@ -55,7 +55,7 @@ theorem Numbered.decoded (H : Numbered V S L π) :
   have he : projection (encode (aleph1In V) π) (ZFSet.pair β α) =
       apply π (ZFSet.pair β α) := by
     ext z
-    rw [projection, ZFSet.mem_sep, encode, Filling.pair_mem_pairSep]
+    rw [projection, ZFSet.mem_sep, encode, pair_mem_pairSep]
     exact ⟨fun h ↦ h.2.2.2, fun hz ↦
       ⟨h.1.1 hz, ZFSet.pair_mem_prod.mpr ⟨hb, ha⟩, h.1.1 hz, hz⟩⟩
   rw [he]

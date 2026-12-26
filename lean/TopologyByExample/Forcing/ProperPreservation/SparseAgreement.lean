@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.Bridge.BorelIn
 import TopologyByExample.Forcing.Mathias.Slalom
 import TopologyByExample.Forcing.Laver.AgreementSlalom
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import all TopologyByExample.Forcing.ProperPreservation.Iterate
+import TopologyByExample.Forcing.ProperPreservation.Iterate
 
 /-!
 # Borel's conjecture in alternating iterations

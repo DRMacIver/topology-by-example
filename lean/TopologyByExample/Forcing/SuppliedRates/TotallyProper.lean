@@ -14,8 +14,7 @@ import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.PartitionTight.OneStep
 import TopologyByExample.Forcing.PartitionTight.Uniform
 import TopologyByExample.Forcing.RandomGuess.TablesInModel
-import all TopologyByExample.Forcing.RandomGuess.TotallyProper
-import all TopologyByExample.Forcing.RandomGuess.TotallyProperParam
+import TopologyByExample.Forcing.RandomGuess.TotallyProperParam
 
 /-!
 # The one-step property of totally proper posets for a set of rates
@@ -212,7 +211,7 @@ theorem oneStepR_of_powersets {z : ZFSet.{u}} (h : TotallyProper M.carrier Q)
       fun _ _ ↦ Iff.rfl) ⟨Q.one, ZFSet.mem_sep.mpr ⟨Q.one_mem_P, Q.le_one⟩⟩
     exact ⟨o, h2, h1⟩
   obtain ⟨hoP, ho⟩ := ZFSet.mem_sep.mp ho
-  let Q' := withOne Q o hoP ho
+  let Q' := posetWithOne Q o hoP ho
   obtain ⟨q, hq, hqg, hk⟩ := step (Q := Q') h hT hm hpow hPN hLN hoN hAN hBN hTN hg hDN
     ⟨hD.sub, hD.down, hD.unique, hD.small, hD.dense⟩ hW hrN
     ⟨hi.func, hi.below, hi.value, hi.rate, hi.decides⟩ hf

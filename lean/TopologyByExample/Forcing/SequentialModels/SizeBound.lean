@@ -147,7 +147,7 @@ theorem csIter_size_le_aleph2_of_pools (hGCH : GCHIn M.carrier)
     let r := wfRecGraph (csIterStep M spec) α
     have hrM : r ∈ M.carrier := wfRecGraph_mem (fun _ hx _ hr ↦ csIterStep_mem spec hx hr)
       (definable3_csIterStep spec) hαM
-    have hrf : IsFunction r := csIter_isFunction_wfRecGraph (csIterStep M spec) α
+    have hrf : IsFunction r := isFunction_wfRecGraph (csIterStep M spec) α
     obtain ⟨U, hUM, hU⟩ := exists_csIterStepU spec hαM hrM
     let B (γ : ZFSet.{u}) := spec.stageB γ (csIterP M spec γ) (csIterLe M spec γ)
     have hrγ {γ : ZFSet.{u}} (hγ : γ ∈ α) :

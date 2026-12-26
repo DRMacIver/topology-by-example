@@ -10,11 +10,11 @@ import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.IndependentSplitting.Ideals
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerIteration.Book
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.HechlerQSet.Poset
-import all TopologyByExample.Forcing.IndependentSplitting.StageFormula
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerIteration.Book
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.HechlerQSet.Poset
+import TopologyByExample.Forcing.IndependentSplitting.StageFormula
 import TopologyByExample.Forcing.FilledTowers.Book
 
 /-!
@@ -41,7 +41,6 @@ universe u
 namespace TopologyByExample.Forcing.EfimovSpace
 
 open TransitiveModel Book Hechler CccPrecaliber IndependentSplitting
-open MixedTower (insert_inj)
 
 variable {M : CTM.{u}} {S : Setup M} {N : Set ZFSet.{u}} [TransitiveModel N]
   {R g a b s α : ZFSet.{u}}
@@ -118,7 +117,7 @@ theorem of_succ (h : IsAvoidingStage S N g (insert a a) R) :
     ∃ F₀ ∈ N, ZFSet.pair a F₀ ∈ S.raw ∧ ∃ k ∈ N, Avoid.IsCopy
       (Avoid.small N S.fam (fsEvalRel M.carrier F₀ g)) R (aleph1In M.carrier) k := by
   rcases h with ⟨h, -⟩ | ⟨b, -, h1, h⟩
-  exacts [(not_isLim_succ h).elim, insert_inj h1 ▸ h]
+  exacts [(not_isLim_succ h).elim, Book.succ_inj h1 ▸ h]
 
 end IsAvoidingStage
 

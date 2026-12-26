@@ -7,10 +7,13 @@ module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Internal
 public import TopologyByExample.Forcing.Universe.Realised
-import all TopologyByExample.Forcing.RandomTreeIteration.Model
-import all TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.RandomTreeIteration.Model
 import TopologyByExample.Forcing.GenericLSpace.Iterate
 import TopologyByExample.Forcing.GenericLSpace.NodeSystems
+import TopologyByExample.Forcing.RandomTreeIteration.Reals
+import TopologyByExample.Forcing.SouslinFree.Ground
+import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.Universe.Partition
 
 /-!
 # A compact L-space together with Souslin's hypothesis

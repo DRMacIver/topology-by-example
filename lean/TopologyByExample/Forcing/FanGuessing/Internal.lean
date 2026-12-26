@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 
 /-!
 # The fan guessing principle in a transitive model
@@ -140,9 +140,9 @@ private theorem smallAt_def (V δ n k : ℕ) : PureFormula (fun T : Set ZFSet.{u
     ((mem 0 3).iff (delta0_tr (V + 4) (δ + 4) (n + 4) 0)).toPureFormula).and
       ((PureFormula.all ((mem 0 2).iff (subset 0 3)).toPureFormula).and
         ((PureFormula.all ((mem 0 1).iff (subset 0 2)).toPureFormula).and
-          (hasInjection_def 0 (k + 3)))))))
+          (PureFormula.hasInjectionIn 0 (k + 3)))))))
 
-private theorem isCorrect_def (w o S V e B δ f x : ℕ) :
+theorem isCorrect_def (w o S V e B δ f x : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
       IsCorrect T (ρ w) (ρ o) (ρ S) (ρ V) (ρ e) (ρ B) (ρ δ) (ρ f) (ρ x)) := by
   have h₁ := PureFormula.all.{u} ((reads_def (w + 1) (e + 1) (δ + 1) (f + 1) 0).toPureFormula.imp

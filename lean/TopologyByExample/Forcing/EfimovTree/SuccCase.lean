@@ -75,7 +75,7 @@ theorem mem_of_subset_cohen {N N' H : Set ZFSet.{u}} [TransitiveModel N]
     obtain ⟨h₁, h₂, h₃⟩ := mem_cohen.mp hpc
     exact mem_cohen.mpr ⟨h₁.subset fun z hz ↦ hq hz, fun z hz ↦ h₂ (hq hz),
       fun ξ h h' ↦ h₃ ξ (hq h) (hq h')⟩
-  exact hX.upward p hp q hqc (Filling.pair_mem_pairSep.mpr ⟨hpc, hqc, hq⟩)
+  exact hX.upward p hp q hqc (pair_mem_pairSep.mpr ⟨hpc, hqc, hq⟩)
 
 variable (hG : IsGeneric (B.poset B.index_top) G)
 
@@ -210,7 +210,7 @@ theorem Reduct.exists_isRefinement_succ (hM : IsNodeModel hG I d c) (hκ : κ �
   have hγ : γ ∈ aleph1In M.carrier := hT ▸ hφ.bound'
   have hγκ := hN (TransitiveModel.trans hOM hγ)
   have hγT := hκT hγκ
-  have hFm {w t : ZFSet.{u}} := Filling.pair_mem_pairSep (a := w) (b := t) (A := aleph1In M.carrier)
+  have hFm {w t : ZFSet.{u}} := pair_mem_pairSep (a := w) (b := t) (A := aleph1In M.carrier)
     (B := aleph1In M.carrier) (R := fun w t ↦ w ∈ C₁ ∧ γ ∈ w ∧ ∃ p ∈ Hs, Puts Y K₀ p w t)
   have hFs := Filling.pairSep_subset (A := aleph1In M.carrier) (B := aleph1In M.carrier)
     (R := fun w t ↦ w ∈ C₁ ∧ γ ∈ w ∧ ∃ p ∈ Hs, Puts Y K₀ p w t)
@@ -298,7 +298,7 @@ theorem Reduct.exists_isRefinement_succ (hM : IsNodeModel hG I d c) (hκ : κ �
         ZFSet.pair (ZFSet.pair b m) ξ ∈ d → ZFSet.pair ξ j ∉ r) ∧
           ∃ s' ∈ P, ∃ a' ∈ aleph1In M.carrier, ∃ D' ∈ aleph1In M.carrier, CodeOf e s' a' D' t ∧
             (∀ z ∈ s', z ∈ a') ∧ Drops δ w s' D' x (s ∩ b) q
-  have hKm {r q : ZFSet.{u}} := Filling.pair_mem_pairSep (a := r) (b := q)
+  have hKm {r q : ZFSet.{u}} := pair_mem_pairSep (a := r) (b := q)
     (A := cohen (St hG hκi)) (B := b) (R := R)
   have hω {m : ZFSet.{u}} (hm : m ∈ ZFSet.omega.{u}) :
       m ∈ (insert ZFSet.omega ZFSet.omega : ZFSet.{u}) := ZFSet.mem_insert_of_mem _ hm
@@ -343,8 +343,8 @@ theorem Reduct.exists_isRefinement_succ (hM : IsNodeModel hG I d c) (hκ : κ �
   · obtain ⟨-, -, w, hw, t, ht, hwC, hγw, ⟨p, hp, hpt, hpr⟩, -, s', hs', a', ha', D', hD', hc',
       hsa', hdr⟩ := hKm.mp h
     obtain ⟨h, hh, h₁, h₂⟩ := hX.directed p₀ hp₀ r hr
-    have h₁ := (Filling.pair_mem_pairSep.mp h₁).2.2
-    have h₂ := (Filling.pair_mem_pairSep.mp h₂).2.2
+    have h₁ := (pair_mem_pairSep.mp h₁).2.2
+    have h₂ := (pair_mem_pairSep.mp h₂).2.2
     have hpH := hsubH hh fun z hz ↦ (hpr z hz).elim (h₁ ·) (h₂ ·)
     exact ⟨w, hw, t, ht, hFm.mpr ⟨mem_aleph1_trans hw hxO, mem_aleph1_trans ht hxO, hwC, hγw, p,
       (hHm p).mpr hpH, hpt⟩, s', hs', a', ha', D', hD', hc', hsa',

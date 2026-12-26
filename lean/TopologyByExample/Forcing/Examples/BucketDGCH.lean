@@ -3588,7 +3588,7 @@ private lemma exists_succ_block_above {d : ZFSet.{u}} (hd2 : d ∈ aleph2In M) :
         (omega_subset_alephNatIn 2) hd2, Or.inl ⟨rfl, rfl⟩⟩
     | succ m =>
       have hmIn : zfNat m ∈ zfNat (m + 1) :=
-        (zfNat_mem_zfNat_iff m (m + 1)).mpr (Nat.lt_succ_self m)
+        zfNat_mem_iff.mpr (Nat.lt_succ_self m)
       have hPrev : apply r (zfNat m) ∈ aleph2In M := apply_mem_codomain hrFunc hmIn
       refine ⟨zfSucc (apply r (zfNat m)),
         zfSucc_mem_of_isCard h2M isCardinalIn_aleph2In (omega_subset_alephNatIn 2) hPrev,
@@ -3606,7 +3606,7 @@ private lemma exists_succ_block_above {d : ZFSet.{u}} (hd2 : d ∈ aleph2In M) :
     intro m
     rcases hbStep (zfNat (m + 1)) (zfNat_mem_omega (m + 1)) with ⟨h0, _⟩ | ⟨j, hj, hEq, hPrev⟩
     · exact (ZFSet.notMem_empty (zfNat m)
-        (h0 ▸ (zfNat_mem_zfNat_iff m (m + 1)).mpr (Nat.lt_succ_self m))).elim
+        (h0 ▸ zfNat_mem_iff.mpr (Nat.lt_succ_self m))).elim
     · have hjW : j ∈ ZFSet.omega :=
         isOrdinal_omega.isTransitive.mem_trans hj (zfNat_mem_omega (m + 1))
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hjW
@@ -3615,7 +3615,7 @@ private lemma exists_succ_block_above {d : ZFSet.{u}} (hd2 : d ∈ aleph2In M) :
       have hP := pair_apply_mem (isFunction_of_isFunc hbFunc)
         (dom_eq_of_isFunc hbFunc ▸ zfNat_mem_omega n)
       have hR : ZFSet.pair (zfNat n) (apply b (zfNat n)) ∈ restrict b (zfNat (n + 1)) :=
-        pair_mem_restrict.mpr ⟨hP, (zfNat_mem_zfNat_iff n (n + 1)).mpr (Nat.lt_succ_self n)⟩
+        pair_mem_restrict.mpr ⟨hP, zfNat_mem_iff.mpr (Nat.lt_succ_self n)⟩
       exact hPrev _ (mem_ran.mpr ⟨_, hR⟩) hR
   have hMono : ∀ m n : ℕ, m < n → apply b (zfNat m) ∈ apply b (zfNat n) := by
     intro m n hlt
@@ -3641,7 +3641,7 @@ private lemma exists_succ_block_above {d : ZFSet.{u}} (hd2 : d ∈ aleph2In M) :
         (hMono 0 (m + 1) (Nat.zero_lt_succ m))
   · obtain ⟨m, rfl⟩ := mem_omega_iff.mp hj
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hk
-    exact hMono m n ((zfNat_mem_zfNat_iff m n).mp hjk)
+    exact hMono m n (zfNat_mem_iff.mp hjk)
 
 /-- Build an `ω`-sequence of strictly increasing `ω`-blocks of successor ordinals in `ω₂^M`,
 all strictly above a given countable set `S ⊆ ω₂^M`. -/
@@ -6242,12 +6242,12 @@ private lemma exists_bucketD_code {d D B1 B2 α n : ZFSet.{u}}
     · obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp h1
       rw [ZFSet.mem_singleton.mp hb]
       exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_union.mpr (Or.inl (ZFSet.mem_inter.mp ha).2),
-        (zfNat_mem_zfNat_iff 0 2).mpr (by omega)⟩
+        (zfNat_mem_iff (m := 0) (n := 2)).mpr (by omega)⟩
     · obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp h2
       rw [ZFSet.mem_singleton.mp hb]
       exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_union.mpr (Or.inr
         (isOrdinal_aleph1In.isTransitive.mem_trans ha hθ1)),
-        (zfNat_mem_zfNat_iff 1 2).mpr (by omega)⟩
+        (zfNat_mem_iff (m := 1) (n := 2)).mpr (by omega)⟩
   let ψ := ZFSet.sep (fun pr =>
       (∃ r ∈ R, pr = ZFSet.pair r (ZFSet.pair r (zfNat.{u} 0))) ∨
       (∃ x ∈ T, ∃ ξ ∈ θ, ZFSet.pair x ξ ∈ g ∧ pr = ZFSet.pair x (ZFSet.pair ξ (zfNat.{u} 1))))
@@ -6993,10 +6993,10 @@ private lemma definable_bucketDHasCode {d : ZFSet.{u}} (hd2 : d ∈ aleph2In M) 
       rcases h1.2.1.1 z hz with ⟨r, hr, rfl⟩ | ⟨ξ, hξ, rfl⟩
       · exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_union.mpr (Or.inl
         (((mem_cntSubsetsIn hdM).mp hR).2.1 hr)),
-          (zfNat_mem_zfNat_iff 0 2).mpr (by omega)⟩
+          (zfNat_mem_iff (m := 0) (n := 2)).mpr (by omega)⟩
       · exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_union.mpr (Or.inr
           (isOrdinal_aleph1In.isTransitive.mem_trans hξ hθ)),
-          (zfNat_mem_zfNat_iff 1 2).mpr (by omega)⟩
+          (zfNat_mem_iff (m := 1) (n := 2)).mpr (by omega)⟩
     have hCCnt : IsCountableIn M C :=
       isCountableIn_of_hasSurjectionIn hCM' ((mem_cntSubsetsIn h2M).mp hD).1 ⟨ψ, hψM, hBij.2⟩
         ((mem_cntSubsetsIn h2M).mp hD).2.2
@@ -7058,12 +7058,12 @@ private lemma definable_bucketDHasCode {d : ZFSet.{u}} (hd2 : d ∈ aleph2In M) 
         rw [ZFSet.mem_singleton.mp hb]
         exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_union.mpr (Or.inl
           (((mem_cntSubsetsIn hdM).mp hR).2.1 hr)),
-          (zfNat_mem_zfNat_iff 0 2).mpr (by omega)⟩
+          (zfNat_mem_iff (m := 0) (n := 2)).mpr (by omega)⟩
       · obtain ⟨ξ, hξ, b, hb, rfl⟩ := ZFSet.mem_prod.mp h
         rw [ZFSet.mem_singleton.mp hb]
         exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_union.mpr (Or.inr
           (isOrdinal_aleph1In.isTransitive.mem_trans hξ hθ)),
-          (zfNat_mem_zfNat_iff 1 2).mpr (by omega)⟩
+          (zfNat_mem_iff (m := 1) (n := 2)).mpr (by omega)⟩
     have hCCnt : IsCountableIn M C :=
       isCountableIn_of_hasSurjectionIn hCM' ((mem_cntSubsetsIn h2M).mp hCond.1).1 ⟨ψ, hψM, hBij.2⟩
         ((mem_cntSubsetsIn h2M).mp hCond.1).2.2

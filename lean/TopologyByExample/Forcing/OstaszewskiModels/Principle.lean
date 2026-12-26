@@ -102,7 +102,7 @@ theorem IsSeq.subset_of_mem (h : IsSeq ZFSet.omega W Φ S a) (hδ : δ ∈ W) {m
     (hmy : Tr S δ m y) (hnz : Tr S δ n z) : y ⊆ z := by
   obtain ⟨i, rfl⟩ := mem_omega_iff.mp hm
   obtain ⟨j, rfl⟩ := mem_omega_iff.mp hn
-  have hij : i + 1 ≤ j := (zfNat_mem_zfNat_iff _ _).mp hmn
+  have hij : i + 1 ≤ j := zfNat_mem_iff.mp hmn
   clear hmn
   induction j, hij using Nat.le_induction generalizing z with
   | base => exact h.mono δ hδ _ hm _ hn rfl y hy z hz hmy hnz

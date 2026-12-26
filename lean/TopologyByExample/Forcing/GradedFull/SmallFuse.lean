@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.GradedFull.SmallFree
 public import TopologyByExample.Forcing.GradedFull.SmallMove
 public import TopologyByExample.Forcing.TreePoset.Fusion
-import all TopologyByExample.Forcing.TreePoset.Fusion
+import Mathlib.Data.Set.Finite.Lattice
 
 /-!
 # The fusion for small conditions
@@ -226,6 +226,5 @@ theorem exists_lift_step (H : IsoPair V θ K₁ K₂ h) (hP : nodes V ∈ K₁)
   · obtain ⟨T, hT, x, hx, hTK, hT', rfl⟩ := hpre c hc
     exact hsE _ hc (ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨H.image hTK, hbin _ x hT' hx⟩,
       d, hd, hdc⟩)
-
 
 end TopologyByExample.Forcing.PartitionForcing.SmallTrees

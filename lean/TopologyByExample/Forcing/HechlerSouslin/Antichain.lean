@@ -11,7 +11,6 @@ import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.CoherentTree.Specialise
 
 /-!
 # The auxiliary order of a Souslin tree has no uncountable antichain
@@ -170,8 +169,8 @@ private theorem Reading.antichain_countable (r : Reading N hS hT E s₀ R)
       rcases (ord hξκ).mem_trichotomous (ord hγ) with h | h | h
       · exact ZFSet.mem_insert_of_mem _ h
       · exact h ▸ ZFSet.mem_insert _ _
-      obtain ⟨s, β, rfl⟩ := nodes_cases (hAX hx)
-      obtain ⟨hs, hβ, -⟩ := mem_nodes.mp (hAX hx)
+      obtain ⟨s, β, rfl⟩ := specialNodes_cases (hAX hx)
+      obtain ⟨hs, hβ, -⟩ := mem_specialNodes.mp (hAX hx)
       exact (hno ⟨ξ, hξκ, s, hs, h, hW.mpr ⟨hξκ, hs, _, hx, β, hβ, rfl, hξ⟩⟩).elim
   let K := (N.extend _ hb).carrier
   have hNK : N.carrier ⊆ K := subset_genericExtension _ hb.one_mem
@@ -192,7 +191,7 @@ private theorem Reading.antichain_countable (r : Reading N hS hT E s₀ R)
   have h₀ : s₀ ∈ b := by
     obtain ⟨ξ, -, s, hs, -, h⟩ := hbu ∅ (omega_subset_aleph1In ZFSet.omega_zero)
     obtain ⟨-, -, _, hx, β, -, rfl, -⟩ := hW.mp h
-    exact hbr.down s hs _ r.node (mem_nodes.mp (hAX hx)).2.2.1.1
+    exact hbr.down s hs _ r.node (mem_specialNodes.mp (hAX hx)).2.2.1.1
   have hCc : IsCountableIn K C := ha b hb h₀ C hC ZFSet.sep_subset fun α hα β hβ h ↦ by
     obtain ⟨-, s, hs, _, hx, rfl⟩ := ZFSet.mem_sep.mp hα
     obtain ⟨-, s', hs', _, hy, rfl⟩ := ZFSet.mem_sep.mp hβ
@@ -209,8 +208,10 @@ private theorem Reading.antichain_countable (r : Reading N hS hT E s₀ R)
     have hx := hAX (ZFSet.mem_sep.mp hx).1
     have hy := hAX (ZFSet.mem_sep.mp hy).1
     have hc := hbr.chain s (hgm.mp hs) s' (hgm.mp hs')
-    have h₁ := r.sub_of_le hx (mem_nodes.mp hy).1 (mem_nodes.mp hy).2.2.1 (fun _ h ↦ h) hc
-    have h₂ := r.sub_of_le hy (mem_nodes.mp hx).1 (mem_nodes.mp hx).2.2.1 (fun _ h ↦ h) hc.symm
+    have h₁ := r.sub_of_le hx (mem_specialNodes.mp hy).1 (mem_specialNodes.mp hy).2.2.1
+      (fun _ h ↦ h) hc
+    have h₂ := r.sub_of_le hy (mem_specialNodes.mp hx).1 (mem_specialNodes.mp hx).2.2.1
+      (fun _ h ↦ h) hc.symm
     rw [ZFSet.ext fun z ↦ ⟨fun h ↦ h₁ h, fun h ↦ h₂ h⟩]
   obtain ⟨α, hα, hbd⟩ := exists_countable_bound hB hBc (R := fun x ξ ↦ ZFSet.pair x ξ ∈ i)
     ((Delta0Pred.pair_mem_const trans nonempty (hNK hi) 0 1).toDefinable.of_iff
@@ -235,7 +236,7 @@ theorem exists_thinOrder_antichain (hc : Coherent S)
         ThinOrder (N.extend _ hb).carrier X D) ∧
       ∀ A ∈ N.carrier, A ⊆ X → (∀ x ∈ A, ∀ y ∈ A, ZFSet.pair x y ∉ D) →
         IsCountableIn N.carrier A := by
-  obtain ⟨E, s₀, R, r, h₀, ha⟩ := exists_reading hb hsou
+  obtain ⟨E, s₀, R, r, h₀, ha⟩ := exists_reading_of_isGeneric hb hsou
   obtain ⟨s₁, h₁, r', ha'⟩ := r.exists_noAntichain hb h₀ ha
   exact ⟨r'.X, r'.X_mem, r'.D, r'.D_mem, r'.card_X, r'.not_countable_X hb h₁,
     fun b hb ↦ r'.thin hc hb, fun A hA hAX h ↦ r'.antichain_countable ha' hA hAX h⟩

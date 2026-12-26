@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.JointProfiles.SouslinFree
 public import TopologyByExample.Forcing.PartitionPromise.Iterand
 public import TopologyByExample.Forcing.Unpredictable.Trees
 public import TopologyByExample.Forcing.Unpredictable.LocalSwap
-import all TopologyByExample.Forcing.Unpredictable.Trees
 import TopologyByExample.Forcing.Constructible.Condensation
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionPromise.Definable
@@ -149,8 +148,8 @@ private theorem turnedPoint_isPoint (hx : IsPoint x) : IsPoint (turnedPoint x) :
       rw [mem_zfNat_two_iff] at hi2 ⊢
       have := (tr_exchange.mp hj).2.2.2
       grind
-    refine ⟨j, RandomGuess.pair_mem_pairSep.mpr ⟨hn, hj2, i, hi2, hi, hj⟩, fun k hk ↦ ?_⟩
-    obtain ⟨-, -, i', -, hi', hik⟩ := RandomGuess.pair_mem_pairSep.mp hk
+    refine ⟨j, pair_mem_pairSep.mpr ⟨hn, hj2, i, hi2, hi, hj⟩, fun k hk ↦ ?_⟩
+    obtain ⟨-, -, i', -, hi', hik⟩ := pair_mem_pairSep.mp hk
     obtain rfl := hu i' hi'
     exact hl.unique hik hj
 
@@ -163,7 +162,7 @@ private theorem branch_turned (h : Branch (turned a) x) :
     obtain ⟨m, -, hf⟩ := mem_finSeqs.mp h1
     obtain ⟨n, -, i, -, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hz)
     obtain ⟨j, hj, hji⟩ := (mem_turn hl (node_fin ht)).mp hz
-    obtain ⟨-, -, i', -, hi', hij⟩ := RandomGuess.pair_mem_pairSep.mp (htx hj)
+    obtain ⟨-, -, i', -, hi', hij⟩ := pair_mem_pairSep.mp (htx hj)
     exact hl.unique (hl.symm hij) hji ▸ hi'
   rw [mem_turned h1, turn_turn_bin ht] at h2
   exact h2
@@ -189,9 +188,9 @@ private theorem rows_turned (h : Rows V F) : Rows V (turnedAll F) where
         fun b hb hbx ↦ ?_, fun n _ b _ b' _ hn hn' ↦ ?_⟩
     · obtain ⟨a, ha, rfl⟩ := (mem_turnedAll h.sub).mp hb
       obtain ⟨n, hn, hna⟩ := h1 a ha (branch_turned hbx)
-      exact ⟨n, hn, RandomGuess.pair_mem_pairSep.mpr ⟨hn, hb, a, ha, hna, isImage_iff.mpr rfl⟩⟩
-    · obtain ⟨hnω, -, a, ha, hna, hab⟩ := RandomGuess.pair_mem_pairSep.mp hn
-      obtain ⟨-, -, a', ha', hna', hab'⟩ := RandomGuess.pair_mem_pairSep.mp hn'
+      exact ⟨n, hn, pair_mem_pairSep.mpr ⟨hn, hb, a, ha, hna, isImage_iff.mpr rfl⟩⟩
+    · obtain ⟨hnω, -, a, ha, hna, hab⟩ := pair_mem_pairSep.mp hn
+      obtain ⟨-, -, a', ha', hna', hab'⟩ := pair_mem_pairSep.mp hn'
       rw [isImage_iff.mp hab, isImage_iff.mp hab', h2 n hnω a ha a' ha' hna hna']
 
 private theorem thin_turned (hF : ∀ a ∈ F, a ⊆ rndBinSeqs.{u}) (h : Thin V F T) :

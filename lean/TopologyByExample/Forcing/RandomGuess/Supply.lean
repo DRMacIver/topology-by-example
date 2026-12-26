@@ -21,8 +21,8 @@ import TopologyByExample.Forcing.FilterMiller.Param
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.Proper.CountableGeneric
-import all TopologyByExample.Forcing.LaverHitting.Successor
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.LaverHitting.Successor
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Good submodels at all stages of an iteration

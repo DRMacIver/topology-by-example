@@ -10,10 +10,10 @@ public import TopologyByExample.Forcing.Universe.Properties
 public import TopologyByExample.Forcing.CompactnessFails.LabelBook
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.LongMixedTower.WideQSet
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.MixedIteration.Book
-import all TopologyByExample.Forcing.QSetIteration.Apply
-import all TopologyByExample.Forcing.QSetIteration.SeparatingPoset
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
+import TopologyByExample.Forcing.Layer028
 
 /-!
 # Filters and `Q`-sets from the iteration with labels
@@ -307,7 +307,7 @@ theorem isQSetIn (hd : d.In M.carrier)
     isCountableIn_prod hW₀ hS₀ isCountableIn_omega isCountableIn_rndBinSeqs
   have hdN := hd.mono hMN
   have hWX₀ := prod_mem hW₀ hX
-  obtain ⟨c, hc, e, he, hcL⟩ := exists_linked hY hdN (hMN₀ hh) hhi (by
+  obtain ⟨c, hc, e, he, hcL⟩ := exists_sepLinked hY hdN (hMN₀ hh) hhi (by
       rw [hF]
       ext a
       rw [mem_finSubsetsIn_iff hW₀, mem_finSubsetsIn_iff hW]) fun E hE ↦ by

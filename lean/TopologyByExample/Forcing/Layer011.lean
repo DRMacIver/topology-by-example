@@ -125,7 +125,7 @@ theorem hasInjectionIn_univ_iff {a b : ZFSet.{u}} :
 
 /-- The von Neumann `ω` is the `ZFSet` of the ordinal `ω`. Proved here from `zfNat_eq_toZFSet`
 to keep this file's imports small (the library also has `omega0_toZFSet_eq_omega`). -/
-private theorem omega0_toZFSet' : (ω : Ordinal.{u}).toZFSet = ZFSet.omega.{u} := by
+theorem omega0_toZFSet' : (ω : Ordinal.{u}).toZFSet = ZFSet.omega.{u} := by
   ext x
   rw [Ordinal.mem_toZFSet_iff, mem_omega_iff]
   constructor

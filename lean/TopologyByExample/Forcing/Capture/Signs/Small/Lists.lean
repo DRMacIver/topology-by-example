@@ -33,7 +33,6 @@ namespace TopologyByExample.Forcing.CaptureSmall
 
 open TransitiveModel MeasureTheory Filter
 
-
 open PartitionForcing CreatureQSet
 
 /-- Within `U`, the first occurrence of `G` at or above `N` is at `n`. Only used for `N ≤ n`. -/
@@ -209,7 +208,7 @@ theorem exists_bias_slalom (D : DenseEvents m) (C : Coins m) (d : Pairing M.carr
     have hs : slice S n ⊆ ⋃ p ∈ F, L p := by
       intro a ha
       obtain ⟨-, ha, j, hj, N, hN, hjn, hNn, c, hc, hce, hr⟩ :=
-        Filling.pair_mem_pairSep.mp ha
+        pair_mem_pairSep.mp ha
       obtain ⟨j, rfl⟩ := mem_omega_iff.mp hj
       obtain ⟨N, rfl⟩ := mem_omega_iff.mp hN
       have hp : (j, N) ∈ F := Finset.mem_product.mpr
@@ -223,7 +222,7 @@ theorem exists_bias_slalom (D : DenseEvents m) (C : Coins m) (d : Pairing M.carr
     have hjω := (ZFSet.pair_mem_prod.mp (hei.1.1 hj)).2
     obtain ⟨j, rfl⟩ := mem_omega_iff.mp hjω
     filter_upwards [eventually_ge_atTop j] with n hn N hN a _ hp hb
-    exact Filling.pair_mem_pairSep.mpr ⟨zfNat_mem_omega n, zfNat_mem_omega a,
+    exact pair_mem_pairSep.mpr ⟨zfNat_mem_omega n, zfNat_mem_omega a,
       _, hjω, _, zfNat_mem_omega N, zfNat_subset_iff.mpr hn, zfNat_subset_iff.mpr hN,
       c, hc, hj, (he c hc N n a).mpr ⟨hp, hb⟩⟩
 

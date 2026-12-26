@@ -18,7 +18,6 @@ import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.UniformisingRows.CodedModel
 import TopologyByExample.Forcing.UniformisingRows.CodedTower
-import all TopologyByExample.Forcing.Universe.QSet
 
 /-!
 # A `Q`-set and a tower with Martin's axiom, with a small nonmeagre set

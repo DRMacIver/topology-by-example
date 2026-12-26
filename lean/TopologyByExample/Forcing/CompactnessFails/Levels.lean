@@ -11,8 +11,8 @@ import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.NoNewReals.Base
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.PartitionTight.Stage
-import all TopologyByExample.Forcing.PartitionTight.Cover
+import TopologyByExample.Forcing.PartitionTight.Stage
+import TopologyByExample.Forcing.PartitionTight.Cover
 import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
@@ -53,7 +53,7 @@ structure IsLevels (N₀ N : Set ZFSet.{u}) [TransitiveModel N₀] [TransitiveMo
     (ZFSet.pair β x ∈ S ↔ x ∈ V β)
   cover : ∀ A ∈ N₀, IsCountableIn N₀ A → ∀ x ∈ N, x ⊆ A → ∃ β ∈ aleph1In N, x ∈ V β
 
-private theorem isCountableIn_prod_omega :
+theorem isCountableIn_prod_omega :
     IsCountableIn N₀ (ZFSet.prod ZFSet.omega ZFSet.omega) :=
   hasInjectionIn_card_prod_self omega_mem (isCardinalIn_alephNatIn 0) fun _ h ↦ h
 
@@ -71,7 +71,7 @@ private theorem apply_subset_iff {f g n : ZFSet.{u}} : apply f n ⊆ apply g n �
     exact ZFSet.mem_sUnion.mpr ⟨w, ZFSet.mem_sep.mpr ⟨hw, hnw⟩, hz⟩
 
 /-- The order modulo finite sets is definable. -/
-private theorem definable_eventuallyLe : Definable2 N EventuallyLe.{u} := by
+theorem definable_eventuallyLe : Definable2 N EventuallyLe.{u} := by
   have h := PureDelta0.bex.{u} 2 (PureDelta0.ball 3 ((PureDelta0.subset 1 0).imp
     (PureDelta0.ball_ran 2 ((PureDelta0.pair_mem 1 0 3).imp (PureDelta0.ball 0
       (PureDelta0.bex_ran 5 ((PureDelta0.pair_mem 3 0 6).and (PureDelta0.mem 1 0))))))))
@@ -281,7 +281,7 @@ theorem IsLevels.closedPartitionIn (hV : IsLevels N₀ N V)
         have hj := pair_apply_mem hg ((dom_eq_of_isFunc (hFa hγ)).symm ▸ zfNat_mem_omega.{u} j)
         rw [hh γ j hγ] at hj
         exact ⟨fun h' ↦ zfNat_injective (hg.2 _ _ _ h' hj), fun h' ↦ h' ▸ hj⟩
-      refine NoNewReals.pair_mem_pairSep.trans ⟨?_, fun hv ↦ ⟨hγ, zfNat_mem_omega _, _,
+      refine pair_mem_pairSep.trans ⟨?_, fun hv ↦ ⟨hγ, zfNat_mem_omega _, _,
         apply_mem_codomain hFf hγ, pair_apply_mem hFn (dom_eq_of_isFunc hFf ▸ hγ), _,
         zfNat_mem_omega j, _, zfNat_mem_omega v, (hπi _ _ _).mpr rfl, (hmem j v).mpr hv⟩⟩
       rintro ⟨-, -, g, -, hγg, i, hi, w, hw, hc, hg⟩

@@ -9,8 +9,8 @@ public import TopologyByExample.Forcing.LadderRows.Poset
 public import TopologyByExample.Forcing.TreePoset.Stage
 public import TopologyByExample.Forcing.Miller.Stage
 import TopologyByExample.Forcing.Boolean.Inclusion
-import all TopologyByExample.Forcing.TreePoset.Stage
-import all TopologyByExample.Forcing.Examples.LaverModel
+import TopologyByExample.Forcing.Examples.LaverModel
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # The iterand uniformising a ladder system
@@ -340,7 +340,7 @@ theorem eval_eq_ladderPoset {M : CTM.{u}} {P : ForcingPoset M.carrier} (ho : P.o
     (hQle : Q.qLe = stageQle M.carrier x P.P P.le) (hQo : Q.qOne = ∅)
     {G : Set ZFSet.{u}} (hG : IsGeneric P G) :
     Q.eval hG = ladderPoset (M.extend P hG).carrier x := by
-  refine ForcingPoset.eq_of_data ?_ ?_ ?_
+  refine ForcingPoset.ext_fields ?_ ?_ ?_
   · rw [Q.eval_P hG, hQP, val_stageQP M P ho hx hxp hG]
   · rw [Q.eval_le hG, hQle, val_stageQle M P ho hx hxp hG]
   · rw [Q.eval_one hG, hQo, val_empty]

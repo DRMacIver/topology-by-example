@@ -69,7 +69,7 @@ theorem chain (hi : I ∈ V) (ht : T ∈ V) (hf : Definable3 V F) :
   have hm := pairSep_mem hP hi ht
   have h : R α (restrict H α) (apply H α) := he α hα
     ⟨_, (mem_powersetIn hp).mpr ⟨hm, Filling.pairSep_subset⟩, fun _ hs _ ht ↦
-      Filling.pair_mem_pairSep.trans (and_iff_right hs |>.trans (and_iff_right ht))⟩
+      pair_mem_pairSep.trans (and_iff_right hs |>.trans (and_iff_right ht))⟩
   refine (h s hs t ht').trans (exists_congr fun β ↦ and_congr_right fun hβ ↦ ?_)
   rw [apply_restrict (isFunction_of_isFunc hhf)
     ((dom_eq_of_isFunc hhf).symm ▸ smaller hα hβ) hβ]

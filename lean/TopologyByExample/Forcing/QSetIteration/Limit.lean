@@ -10,7 +10,7 @@ import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.QSetIteration.Truth
 import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Escaping sequences at limit stages

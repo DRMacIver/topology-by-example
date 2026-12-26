@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Universe.Realised
-import all TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.Universe.Rows
 

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Layer007
 public import TopologyByExample.Forcing.Unpredictable.Crossing
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.DiamondModels.Flip
 import TopologyByExample.Forcing.Iteration.Splice
 import TopologyByExample.Forcing.Layer026

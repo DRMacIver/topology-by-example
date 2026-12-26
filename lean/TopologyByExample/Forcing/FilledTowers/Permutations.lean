@@ -12,11 +12,11 @@ public import TopologyByExample.Forcing.FilledTowers.Order
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.MeasuredQSet.Arith
 import TopologyByExample.Forcing.QSetIteration.Hit
-import all TopologyByExample.Forcing.FilledTowers.Exists
+import TopologyByExample.Forcing.FilledTowers.Exists
 import TopologyByExample.Forcing.FilledTowers.Follow
 import TopologyByExample.Forcing.FilledTowers.Step
 import TopologyByExample.Forcing.TowerAutomorphisms.Names
-import all TopologyByExample.Forcing.TowerAutomorphisms.Permutations
+import TopologyByExample.Forcing.TowerAutomorphisms.Permutations
 import TopologyByExample.Forcing.Internal.Naturals
 
 /-!

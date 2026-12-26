@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.SmallSplitting.TreeAntichain
 public import TopologyByExample.Forcing.SmallSplitting.CohenReal
 public import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.FiniteNorm.Decide
@@ -12,8 +13,7 @@ import TopologyByExample.Forcing.IndependentSplitting.Extension
 import TopologyByExample.Forcing.Layer015
 import TopologyByExample.Forcing.Precaliber.Complex
 import TopologyByExample.Forcing.SmallSplitting.Coherent
-import TopologyByExample.Forcing.SmallSplitting.TreeAntichain
-import all TopologyByExample.Forcing.Layer012
+import TopologyByExample.Forcing.Layer012
 
 /-!
 # Adding a Cohen real adds a Souslin tree
@@ -47,7 +47,7 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {e : ZFSet.{u} → ZFSet.{u} �
 
 /-- The coherent injections of a model can be given by one of its elements, so they are definable in
 each larger model. -/
-private theorem exists_coherent (M : Set ZFSet.{u}) [TransitiveModel M] :
+theorem exists_coherent (M : Set ZFSet.{u}) [TransitiveModel M] :
     ∃ e : ZFSet.{u} → ZFSet.{u} → ℕ,
       (∀ N : Set ZFSet.{u}, ∀ [TransitiveModel N], M ⊆ N →
         Definable3 N (fun n x y ↦ de ℕ n = e x y)) ∧
@@ -89,14 +89,14 @@ private theorem exists_coherent (M : Set ZFSet.{u}) [TransitiveModel M] :
 /-! ### The tree -/
 
 /-- The sequence `t` of length `α` is the function given by `σ` and the real `C` along `e α`. -/
-private def Fits (N : Set ZFSet.{u}) [TransitiveModel N] (C : Set ℕ)
+@[expose] def Fits (N : Set ZFSet.{u}) [TransitiveModel N] (C : Set ℕ)
     (e : ZFSet.{u} → ZFSet.{u} → ℕ) (i : ℕ) (t α σ : ZFSet.{u}) : Prop :=
   (∀ β ∈ aleph1In N, β ∈ α ↔ ZFSet.pair β (zfNat 1) ∈ t ∨ ZFSet.pair β (zfNat 0) ∈ t) ∧
     ∀ β ∈ α, ZFSet.pair β (zfNat 1) ∈ t ↔ Val C e α σ β i
 
 /-- The countable sequences which differ from the functions given by the real at finitely many
 places. -/
-private noncomputable def tree (N : Set ZFSet.{u}) [TransitiveModel N] (C : Set ℕ)
+@[expose] noncomputable def tree (N : Set ZFSet.{u}) [TransitiveModel N] (C : Set ℕ)
     (e : ZFSet.{u} → ZFSet.{u} → ℕ) (i : ℕ) : ZFSet.{u} :=
   ZFSet.sep (fun t ↦ ∃ α ∈ aleph1In N, ∃ σ ∈ b3FinSubsetsIn N
     (ZFSet.prod (aleph1In N) ZFSet.omega), ZFSet.pair α σ ∈ pairs N ∧ Fits N C e i t α σ)
@@ -113,7 +113,7 @@ private theorem definable_fits (he : Definable3 N (fun n x y ↦ de ℕ n = e x 
   unfold Fits Val
   tvdef [pred_dec, natFun₂ he, hm]
 
-private theorem tree_mem (he : Definable3 N (fun n x y ↦ de ℕ n = e x y)) (hC : Real N C) :
+theorem tree_mem (he : Definable3 N (fun n x y ↦ de ℕ n = e x y)) (hC : Real N C) :
     tree N C e i ∈ N := by
   have hO := aleph1In_mem (M := N)
   have hF := fin_mem (M := N)
@@ -153,7 +153,7 @@ private theorem subset_of_ones (ht : Bin α t) (hs : Bin η s) (h : α ⊆ η)
 
 /-- The members of the tree are the sequences with finitely many differences from the function given
 by the real. -/
-private theorem mem_tree (hi : i < 2) : t ∈ tree N C e i ↔ t ∈ N ∧ ∃ α ∈ aleph1In N, Bin α t ∧
+theorem mem_tree (hi : i < 2) : t ∈ tree N C e i ↔ t ∈ N ∧ ∃ α ∈ aleph1In N, Bin α t ∧
     {β | β ∈ α ∧ ¬ (ZFSet.pair β (zfNat 1) ∈ t ↔ 2 * e α β + i ∈ C)}.Finite := by
   classical
   have hP := prod_mem (aleph1In_mem (M := N)) omega_mem
@@ -190,7 +190,7 @@ private theorem mem_tree (hi : i < 2) : t ∈ tree N C e i ↔ t ∈ N ∧ ∃ �
       by_cases h1 : ZFSet.pair β (zfNat 1) ∈ t <;> by_cases h2 : 2 * e α β + i ∈ C <;>
         simp [h1, h2, hβ]
 
-private theorem normalTree_tree (hi : i < 2) (he : Definable3 N (fun n x y ↦ de ℕ n = e x y))
+theorem normalTree_tree (hi : i < 2) (he : Definable3 N (fun n x y ↦ de ℕ n = e x y))
     (hC : Real N C)
     (hcoh : ∀ α ∈ aleph1In N, ∀ γ ∈ α, {β | β ∈ γ ∧ e α β ≠ e γ β}.Finite) :
     NormalTree (aleph1In N) (tree N C e i) := by
@@ -303,16 +303,16 @@ private theorem normalTree_tree (hi : i < 2) (he : Definable3 N (fun n x y ↦ d
 /-! ### The Cohen real -/
 
 /-- The real given by the generic filter. -/
-private def real (G : Set ZFSet.{u}) : Set ℕ := {k | ∃ p, p ∈ nums G ∧ k < len p ∧ k ∈ bits p}
+@[expose] def real (G : Set ZFSet.{u}) : Set ℕ := {k | ∃ p, p ∈ nums G ∧ k < len p ∧ k ∈ bits p}
 
-private theorem mem_real {M : Set ZFSet.{u}} [TransitiveModel M] {G : Set ZFSet.{u}}
+theorem mem_real {M : Set ZFSet.{u}} [TransitiveModel M] {G : Set ZFSet.{u}}
     (hG : IsGeneric (realPoset M) G) {p : ℕ} (hp : p ∈ nums G) {k : ℕ} (hk : k < len p) :
     k ∈ bits p ↔ k ∈ real G := by
   refine ⟨fun h ↦ ⟨p, hp, hk, h⟩, fun ⟨q, hq, hkq, h⟩ ↦ ?_⟩
   obtain ⟨r, -, h1, h2⟩ := nums_directed hG hp hq
   exact (h1.2 k hk).mp ((h2.2 k hkq).mpr h)
 
-private theorem real_real (M : CTM.{u}) {G : Set ZFSet.{u}}
+theorem real_real (M : CTM.{u}) {G : Set ZFSet.{u}}
     (hG : IsGeneric (realPoset M.carrier) G) : Real (M.extend _ hG).carrier (real G) := by
   have hg := STerm.const (real_nums M hG)
   have h : DefinablePred (M.extend _ hG).carrier (fun ρ ↦ ∃ p, p ∈ nums G ∧ de ℕ (ρ 0) < len p ∧
@@ -323,7 +323,7 @@ private theorem real_real (M : CTM.{u}) {G : Set ZFSet.{u}}
 
 /-- An uncountable set of codes in the extension contains two codes, for different ordinals, such
 that the functions given by the second one extend those given by the first one. -/
-private theorem exists_agree (M : CTM.{u}) {G : Set ZFSet.{u}}
+theorem exists_agree (M : CTM.{u}) {G : Set ZFSet.{u}}
     (hG : IsGeneric (realPoset M.carrier) G)
     (heM : Definable3 M.carrier (fun n x y ↦ de ℕ n = e x y))
     (hinj : ∀ α ∈ aleph1In M.carrier, ∀ β ∈ α, ∀ γ ∈ α, e α β = e α γ → β = γ)
@@ -397,7 +397,7 @@ private theorem exists_agree (M : CTM.{u}) {G : Set ZFSet.{u}}
   exact hs.val_iff fun k hk ↦ mem_real hG hq hk
 
 /-- The tree given by a Cohen real is a Souslin tree. -/
-private theorem isBinarySouslinTreeIn_tree (M : CTM.{u}) {G : Set ZFSet.{u}}
+theorem isBinarySouslinTreeIn_tree (M : CTM.{u}) {G : Set ZFSet.{u}}
     (hG : IsGeneric (realPoset M.carrier) G)
     (he : ∀ N : Set ZFSet.{u}, ∀ [TransitiveModel N], M.carrier ⊆ N →
       Definable3 N (fun n x y ↦ de ℕ n = e x y))

@@ -17,9 +17,8 @@ import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import all TopologyByExample.Forcing.RandomExtension.Borel
-import all TopologyByExample.Forcing.RandomExtension.Model
-import all TopologyByExample.Forcing.RandomSouslin.Models
+import TopologyByExample.Forcing.RandomExtension.Model
+import TopologyByExample.Forcing.RandomSouslin.Models
 
 /-!
 # Cohen and random extensions with their profiles
@@ -232,7 +231,8 @@ theorem exists_random_continuumGt (V : CTM.{u}) (hp : HasInjectionIn V.carrier
       exact ⟨fun x hx ↦ hsub (hcθ.1.isTransitive _ hθθ hx), fun hi ↦ hcθ.2 θ hθθ
         (hasInjectionIn_trans hθ' hκ (trans hθ' hθθ) (hasInjectionIn_of_subset hθ' hsub) hi)⟩
     subst h
-    exact hshort.not_hasInjectionIn_funsIn aleph1In_mem hκ ht (hasInjectionIn_aleph1_aleph2 hp)
+    exact hshort.not_hasInjectionIn_funsIn aleph1In_mem hκ ht
+      (hasInjectionIn_funsIn_aleph1_aleph2_of_pow1To2 hp)
   refine ⟨κ, hκ, hω, hcard, h2κ, fun G hG ↦
     ⟨fun h ↦ ?_, not_power_of_short_union V hκ hcard hω hF hc ht htf htd htc hts hG⟩⟩
   have hccc : HasCCC V.carrier (randomPoset V.carrier κ hκ hω) := randomPoset_hasCCC hκ hω

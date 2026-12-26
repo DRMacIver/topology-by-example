@@ -367,10 +367,10 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 theorem zfNat_two_mem : zfNat.{u} 2 ∈ M :=
   TransitiveModel.trans TransitiveModel.omega_mem (zfNat_mem_omega 2)
 
-private theorem zfNat_zero_mem_two : zfNat.{u} 0 ∈ zfNat.{u} 2 :=
+theorem zfNat_zero_mem_two : zfNat.{u} 0 ∈ zfNat.{u} 2 :=
   zfNat_mem_iff.mpr (by omega)
 
-private theorem zfNat_one_mem_two : zfNat.{u} 1 ∈ zfNat.{u} 2 :=
+theorem zfNat_one_mem_two : zfNat.{u} 1 ∈ zfNat.{u} 2 :=
   zfNat_mem_iff.mpr (by omega)
 
 /-- The Cohen forcing poset `Add(ω, κ)` in `M`: finite partial functions `κ × ω ⇀ 2`, ordered
@@ -963,7 +963,7 @@ theorem cohenPoset_hasCCC {κ : ZFSet.{u}} (hκM : κ ∈ M) :
 omit [TransitiveModel M] in
 /-- Given a finite set `d` in `M` and two indices `α, β`, there exists `n : ℕ` such that neither
 `(α, n)` nor `(β, n)` lies in `d`. -/
-private theorem exists_nat_notMem_pair_dom {d : ZFSet.{u}} (hfin : IsFiniteIn M d)
+theorem exists_nat_notMem_pair_dom {d : ZFSet.{u}} (hfin : IsFiniteIn M d)
     (α β : ZFSet.{u}) :
     ∃ n : ℕ, ZFSet.pair α (zfNat.{u} n) ∉ d ∧ ZFSet.pair β (zfNat.{u} n) ∉ d := by
   obtain ⟨k, f, _, hfI, hfS⟩ := hfin

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FormulaMeta.Tactic
-import all TopologyByExample.Forcing.Layer009
+import TopologyByExample.Forcing.Layer009
 
 /-!
 # Check names as uniform terms
@@ -48,7 +48,6 @@ theorem uniform_check : Uniform.{u} fun _ _ ρ ↦ ρ 0 = check (ρ 1) (ρ 2) :=
     (fun _ _ _ hr ↦ prod_mem (ran_mem hr) (singleton_mem (hρ 1)))
     (definable3_checkStep (hρ 1)) (hρ 2)
   exact ⟨_, hf, ha, hx, h.trans (ha.apply_eq hx).symm⟩
-
 
 /-- A check name for a term, using the specified greatest condition. -/
 theorem Term.checkName {t s : ∀ (V : Set ZFSet.{u}) [TransitiveModel V],

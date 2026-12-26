@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 public import TopologyByExample.Forcing.PPoint.Chain
 public import TopologyByExample.Forcing.JointProfiles.StrongPPoint
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # Strong P-points in transitive models
@@ -46,14 +46,14 @@ of size at most `ℵ₁` has a pseudointersection in the ultrafilter. -/
 namespace NoStrongPPointIn
 
 /-- The defining properties of a strong P-point in a form given by a formula. -/
-private def Strong (M : Set ZFSet.{u}) (w κ U : ZFSet.{u}) : Prop :=
+@[expose] public def Strong (M : Set ZFSet.{u}) (w κ U : ZFSet.{u}) : Prop :=
   ((∀ A ∈ U, MillerSyntax.InfiniteAt w A) ∧
     ∀ A ∈ U, ∀ B ∈ U, ∃ C ∈ U, C ⊆ A ∧ C ⊆ B) ∧
   (∀ B ∈ M, B ⊆ w → ((∀ A ∈ U, A ⊆ B → B ∈ U) ∧ (B ∈ U ∨ ∃ A ∈ U, ∀ n ∈ A, n ∉ B))) ∧
   ∀ C ∈ M, C ⊆ U → HasInjectionIn M C κ →
     ∃ Y ∈ U, ∀ A ∈ C, ∃ N ∈ w, ∀ n ∈ Y, N ∈ n → n ∈ A
 
-private theorem strong_iff {M : Set ZFSet.{u}} [TransitiveModel M] {U : ZFSet.{u}} (hU : U ∈ M) :
+public theorem strong_iff {M : Set ZFSet.{u}} [TransitiveModel M] {U : ZFSet.{u}} (hU : U ∈ M) :
     Strong M ZFSet.omega (aleph1In M) U ↔ IsStrongPPointIn M U := by
   have hω : ZFSet.omega.{u} ∈ M := omega_mem
   constructor
@@ -81,14 +81,14 @@ section Syntax
 
 open PureDelta0 SparseAgreementIn MillerSyntax
 
-private theorem strong_def (w κ U : ℕ) :
+public theorem strong_def (w κ U : ℕ) :
     PureFormula (fun (M : Set ZFSet.{u}) ρ ↦ Strong M (ρ w) (ρ κ) (ρ U)) :=
   .and (((ball U (infinite_def (w + 1) 0)).and
     (ball U (ball (U + 1) (bex (U + 2) ((subset 0 2).and (subset 0 1)))))).toPureFormula) (.and
     (.all ((subset 0 (w + 1)).toPureFormula.imp (((ball (U + 1) ((subset 0 1).imp
       (mem 1 (U + 2)))).and ((mem 0 (U + 1)).or
         (bex (U + 1) (ball 0 (mem 0 2).not)))).toPureFormula)))
-    (.all ((subset 0 (U + 1)).toPureFormula.imp ((hasInjection_def 0 (κ + 1)).imp
+    (.all ((subset 0 (U + 1)).toPureFormula.imp ((PureFormula.hasInjectionIn 0 (κ + 1)).imp
       ((bex (U + 1) (ball 1 (bex (w + 3) (ball 2 ((mem 1 0).imp (mem 0 2)))))).toPureFormula)))))
 
 private def NoStrong : Body.{0} := fun M w κ _ _ _ _ ↦ ∀ U ∈ M, ¬ Strong M w κ U

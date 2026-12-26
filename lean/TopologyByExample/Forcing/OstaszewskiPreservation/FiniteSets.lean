@@ -13,7 +13,7 @@ import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.OstaszewskiModels.Ground
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # Finite sets which meet compact sets
@@ -80,7 +80,7 @@ private theorem exists_ultrafilter {f γ δ : ZFSet.{u}}
 
 /-- There are at most `k` points each neighbourhood of which meets `F α` for almost all `α`, if the
 sets `F α` have at most `k` elements. -/
-private theorem encard_limits_le (h : IsDenseSystemIn N T) (u : Ultrafilter ZFSet.{u})
+theorem encard_limits_le (h : IsDenseSystemIn N T) (u : Ultrafilter ZFSet.{u})
     {F : ZFSet.{u} → Set ZFSet.{u}} {k : ℕ} (hF : ∀ᶠ α in u, (F α).encard ≤ k) :
     {z | z ∈ aleph1In N ∧ ∀ n : ℕ, ∀ᶠ α in u, ∃ y ∈ F α, Nb T z (zfNat n) y}.encard ≤ k := by
   classical

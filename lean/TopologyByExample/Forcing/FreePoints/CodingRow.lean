@@ -16,8 +16,8 @@ import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.FreePoints.Iterand
-import all TopologyByExample.Forcing.JointProfiles.CreatureQSets
-import all TopologyByExample.Forcing.RandomGuess.Model
+import TopologyByExample.Forcing.RandomGuess.Model
+import TopologyByExample.Forcing.RandomGuess.Final
 
 /-!
 # Uncountable `Q`-sets and free sets of points with `non(ℳ) = ℵ₁ < 𝔡`

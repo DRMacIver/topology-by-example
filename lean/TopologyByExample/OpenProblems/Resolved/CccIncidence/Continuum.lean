@@ -6,9 +6,8 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Stages
-import all TopologyByExample.Forcing.Iteration.Continuum
+import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Iteration.SmallFamilies
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers

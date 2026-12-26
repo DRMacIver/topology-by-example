@@ -46,14 +46,14 @@ theorem oddBijGraph_mem (hκ : κ ∈ M.carrier) : oddBijGraph κ ∈ M.carrier 
 /-- The even indices given by a subset of `κ`. -/
 theorem ran_evenBijGraph (hi : i ⊆ κ) : ran (restrict (evenBijGraph κ) i) = evenSet i := by
   ext y
-  simp only [mem_ran, pair_mem_restrict, evenBijGraph, Filling.pair_mem_pairSep, mem_evenSet]
+  simp only [mem_ran, pair_mem_restrict, evenBijGraph, pair_mem_pairSep, mem_evenSet]
   exact exists_congr fun α ↦ ⟨fun h ↦ ⟨h.2, h.1.2.2.symm⟩,
     fun ⟨h, e⟩ ↦ ⟨⟨hi h, ⟨α, hi h, e⟩, e.symm⟩, h⟩⟩
 
 /-- The odd indices given by a subset of `κ`. -/
 theorem ran_oddBijGraph (hi : i ⊆ κ) : ran (restrict (oddBijGraph κ) i) = oddSet i := by
   ext y
-  simp only [mem_ran, pair_mem_restrict, oddBijGraph, Filling.pair_mem_pairSep, mem_oddSet]
+  simp only [mem_ran, pair_mem_restrict, oddBijGraph, pair_mem_pairSep, mem_oddSet]
   exact exists_congr fun α ↦ ⟨fun h ↦ ⟨h.2, h.1.2.2.symm⟩,
     fun ⟨h, e⟩ ↦ ⟨⟨hi h, ⟨α, hi h, e⟩, e.symm⟩, h⟩⟩
 

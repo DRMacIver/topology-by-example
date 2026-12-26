@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.ProperPreservation.Model
 public import TopologyByExample.Forcing.Miller.ReflectRows
 import TopologyByExample.Forcing.MillerModels.SlalomApproximation
 import TopologyByExample.Forcing.ProperIteration.Iterands
-import all TopologyByExample.Forcing.ProperPreservation.Iterate
+import TopologyByExample.Forcing.ProperPreservation.Iterate
 
 /-!
 # Simultaneous approximation in iterations with the Laver property

@@ -10,8 +10,8 @@ public import TopologyByExample.Forcing.MeasuredQSet.Sequence
 public import TopologyByExample.Forcing.MeasuredQSet.Tests
 import TopologyByExample.Forcing.CreatureQSet.Proper
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.CreatureQSet.Primitive
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.CreatureQSet.Primitive
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Steps of conditions which decide sequences of tests

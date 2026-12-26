@@ -8,11 +8,10 @@ module
 public import TopologyByExample.Forcing.IndependentSplitting.GenericBook
 public import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.IndependentSplitting.GenericBook
-import all TopologyByExample.Forcing.HechlerIteration.Book
-import all TopologyByExample.Forcing.HechlerQSet.Book
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.HechlerIteration.Book
+import TopologyByExample.Forcing.HechlerQSet.Book
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # An iteration with prescribed limit stages and free successor stages
@@ -54,13 +53,6 @@ theorem exists_eq_of_notMem_limitStages {α : ZFSet.{u}} (hα : α ∈ aleph2In 
 
 theorem insert_notMem_limitStages (γ : ZFSet.{u}) : insert γ γ ∉ limitStages N :=
   fun h ↦ (ZFSet.mem_sep.mp h).2 ⟨γ, ZFSet.mem_insert _ _, rfl⟩
-
-theorem insert_inj {γ δ : ZFSet.{u}} (h : insert γ γ = insert δ δ) : γ = δ := by
-  rcases ZFSet.mem_insert_iff.mp (h ▸ ZFSet.mem_insert γ γ : γ ∈ insert δ δ) with h1 | h1
-  · exact h1
-  rcases ZFSet.mem_insert_iff.mp (h ▸ ZFSet.mem_insert δ δ : δ ∈ insert γ γ) with h2 | h2
-  · exact h2.symm
-  · exact (ZFSet.mem_asymm h1 h2).elim
 
 /-- Before each successor there is a last ordinal which is not a successor. -/
 theorem exists_prev {δ : ZFSet.{u}} (hδ : δ ∈ aleph2In N) (h : δ ∉ limitStages N) :
@@ -183,7 +175,7 @@ theorem exists_book' (M : CTM.{u}) (hGCH : GCHIn M.carrier)
       ⟨⟨γ, ZFSet.mem_insert _ _, rfl, hp⟩, hα, hF, h _ hα hlt⟩
     refine ⟨_, hα, hlt, insert_notMem_limitStages γ, ?_⟩
     rcases hfree _ hα (insert_notMem_limitStages γ) with ⟨⟨δ, -, he, h'⟩, -⟩ | ⟨h', -⟩
-    · obtain rfl := insert_inj he
+    · obtain rfl := Book.succ_inj he
       exact hri.2 _ _ _ h' hp
     · exact (h' ⟨F, trans hNM hF, hFG⟩).elim
 

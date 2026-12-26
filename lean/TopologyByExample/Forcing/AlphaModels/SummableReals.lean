@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionTight.Strings
 public import TopologyByExample.Forcing.AlphaModels.ThinSets
 public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.HechlerIteration.Preserve
@@ -13,10 +14,8 @@ public import TopologyByExample.Forcing.AlphaModels.RealBook
 public import TopologyByExample.Forcing.AlphaModels.SummableStems
 import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionTight.Strings
-import all TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.RandomGuess.Uniformity
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.RandomGuess.Uniformity
 
 /-!
 # The reals added by the iteration of the poset of strings
@@ -75,10 +74,10 @@ section Stems
 variable {N K : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel K] {R O e H : ZFSet.{u}}
 
 /-- The stems of the conditions in `H`. -/
-private def stems (N : Set ZFSet.{u}) (H e : ZFSet.{u}) : Set (List Str) :=
+@[expose] def stems (N : Set ZFSet.{u}) (H e : ZFSet.{u}) : Set (List Str) :=
   {s | ∃ ξ ∈ H, ∃ U ∈ reals N, Cond U ∧ ZFSet.pair ξ (natSet U) ∈ e ∧ IsStem U s}
 
-private theorem stems_mem (hNK : N ⊆ K) (hH : H ∈ K) (he : e ∈ N) :
+theorem stems_mem (hNK : N ⊆ K) (hH : H ∈ K) (he : e ∈ N) :
     Ar (reals K) fun s ↦ s ∈ stems N H e := by
   have h𝒦 : ArithClosed (reals K) := arithClosed_reals
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
@@ -108,7 +107,7 @@ private theorem stems_mem (hNK : N ⊆ K) (hH : H ∈ K) (he : e ∈ N) :
   refine (hSa.comp h𝒦 (f := fun s : List Str ↦ encode s) (by arith h𝒦)).of_iff fun s ↦ ?_
   exact ⟨fun ⟨t, ht, h⟩ ↦ encode_injective h ▸ ht, fun h ↦ ⟨s, h, rfl⟩⟩
 
-private theorem isStems (h : IsRealCopy summablePoset N R O e) (hO : O ∈ N)
+theorem isStems (h : IsRealCopy summablePoset N R O e) (hO : O ∈ N)
     (he : e ∈ N) (hHO : H ⊆ O)
     (hdir : ∀ ξ ∈ H, ∀ η ∈ H, ∃ ζ ∈ H, ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ η ∈ R)
     (hgen : ∀ D ∈ N, (∀ ξ ∈ O, ∃ η ∈ D, η ∈ O ∧ ZFSet.pair η ξ ∈ R) → ∃ ξ ∈ H, ξ ∈ D) :
@@ -234,7 +233,7 @@ private theorem exists_generic {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier
     (hK : IsGeneric (FSBook.before M hb hbf hβ) (FSCond.res M.carrier G β)) :
     ∃ g : ℕ → Str, (Ar (reals (M.extend _ hG).carrier) fun p : ℕ × Str ↦ g p.1 = p.2) ∧
       ∃ S, IsStems (reals (M.extend _ hK).carrier) S ∧ IsLimit S g := by
-  obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ := b3_fsIter_stage_generic_filter M hb hbf hβ hgood hG
+  obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ := fsIter_stage_generic_filter M hb hbf hβ hgood hG
   obtain ⟨e, he, hc⟩ := hcopy _ hK
   have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   have hNK : (M.extend _ hK).carrier ⊆ (M.extend _ hG).carrier :=
@@ -254,7 +253,7 @@ private theorem exists_generic {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier
   rw [h1, ← hk, hg.eq s hs n _ h1]
 
 /-- A function of natural numbers of the model is a function in the model. -/
-private theorem exists_omegaFun {N : Set ZFSet.{u}} [TransitiveModel N] {f : ℕ → ℕ}
+theorem exists_omegaFun {N : Set ZFSet.{u}} [TransitiveModel N] {f : ℕ → ℕ}
     (hf : Ar (reals N) fun p : ℕ × ℕ ↦ f p.1 = p.2) :
     ∃ h ∈ omegaFunsIn N, ∀ n, apply h (zfNat n) = zfNat (f n) := by
   have h𝒩 : ArithClosed (reals N) := arithClosed_reals
@@ -298,7 +297,7 @@ private theorem exists_omegaFun {N : Set ZFSet.{u}} [TransitiveModel N] {f : ℕ
     apply_eq_of_mem (isFunction_of_isFunc hfun) ((hm n _).mpr rfl)⟩
 
 /-- A function in the model is given by a function of natural numbers of the model. -/
-private theorem exists_fun_of_mem {N : Set ZFSet.{u}} [TransitiveModel N] {f : ZFSet.{u}}
+theorem exists_fun_of_mem {N : Set ZFSet.{u}} [TransitiveModel N] {f : ZFSet.{u}}
     (hfN : f ∈ N) (hff : ZFSet.IsFunc ZFSet.omega ZFSet.omega f) : ∃ f' : ℕ → ℕ,
       (Ar (reals N) fun p : ℕ × ℕ ↦ f' p.1 = p.2) ∧ ∀ n, apply f (zfNat n) = zfNat (f' n) := by
   have h𝒩 : ArithClosed (reals N) := arithClosed_reals
@@ -328,7 +327,7 @@ private theorem exists_fun_of_mem {N : Set ZFSet.{u}} [TransitiveModel N] {f : Z
   exact ⟨fun ⟨q, h, hq⟩ ↦ encode_injective h ▸ hq, fun h ↦ ⟨p, rfl, h⟩⟩
 
 /-- A set of binary sequences in the model is arithmetical over the model. -/
-private theorem ar_toSet {N : Set ZFSet.{u}} [TransitiveModel N] {T : ZFSet.{u}} (hT : T ∈ N) :
+theorem ar_toSet {N : Set ZFSet.{u}} [TransitiveModel N] {T : ZFSet.{u}} (hT : T ∈ N) :
     Ar (reals N) fun s : Str ↦ s ∈ {s : Str | toSet s ∈ T} := by
   have hB : rndBinSeqs.{u} ∈ N := rndBinSeqs_mem
   obtain ⟨C, hC, hCs⟩ := exists_coding (W := N)

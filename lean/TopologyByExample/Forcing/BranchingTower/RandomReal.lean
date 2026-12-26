@@ -11,13 +11,13 @@ public import TopologyByExample.Forcing.TrivialGluing.RandomSpec
 import TopologyByExample.Forcing.OstaszewskiFull.Linked
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Hereditary
-import all TopologyByExample.Forcing.Examples.CichonCohen
-import all TopologyByExample.Forcing.Examples.RandomCichonBase
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.FSRandom.Real
-import all TopologyByExample.Forcing.FSRandom.TreeSpec
-import all TopologyByExample.Forcing.TrivialGluing.RandomSpec
-import all TopologyByExample.Forcing.TrivialGluing.RandomTrees
+import TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.Examples.RandomCichonBase
+import TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.FSRandom.Real
+import TopologyByExample.Forcing.FSRandom.TreeSpec
+import TopologyByExample.Forcing.TrivialGluing.RandomTrees
+import Mathlib.Algebra.Order.Ring.Star
 
 /-!
 # The random real, bounding and Souslin trees
@@ -473,8 +473,9 @@ theorem randomSpec_small (γ : ZFSet.{u}) (P : ForcingPoset M.carrier)
   have hBf : (finSeqs ZFSet.omega.{u}) ∈ M.carrier := finSeqs_mem_of_mem omega_mem
   exact (randomDescribed M.carrier).names_small hcc hs (fun t ht ↦ small_trans
     (finSeqs_mem_heredCardLtIn aleph2In_mem aleph2_regular omega_mem_aleph2 omega_small)
-      (rndBinSeqs_subset_finSeqs ht))
-    (hasInjectionIn_trans hB hBf h1 (hasInjectionIn_of_subset hB rndBinSeqs_subset_finSeqs)
+      (rndBinSeqs_subset_finSeqs (randomDescribed_X M.carrier ▸ ht)))
+    (randomDescribed_X M.carrier ▸ hasInjectionIn_trans hB hBf h1
+      (hasInjectionIn_of_subset hB rndBinSeqs_subset_finSeqs)
       (hasInjectionIn_trans hBf omega_mem h1 isCountableIn_finSeqs_omega
         (hasInjectionIn_of_subset omega_mem (omega_subset_alephNatIn 1))))
 

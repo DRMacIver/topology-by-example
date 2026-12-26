@@ -8,8 +8,7 @@ module
 public import TopologyByExample.Forcing.RandomBorel.Heavy
 public import TopologyByExample.Forcing.RandomBorel.RandomTable
 import TopologyByExample.Forcing.FiniteNorm.Decide
-import all TopologyByExample.Forcing.RandomSouslin.Random
-import all TopologyByExample.Forcing.RandomBorel.RandomTable
+import TopologyByExample.Forcing.RandomSouslin.Random
 
 /-!
 # Open sets of conditions for guesses and tables
@@ -22,7 +21,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -34,7 +33,7 @@ variable {M : CTM.{u}} {κ : ZFSet.{u}} {hκ : κ ∈ M.carrier} {hω : ZFSet.om
   {E e e' ξ η g p₀ q : ZFSet.{u}} {n k m d : ℕ}
 
 /-- The entry of a table which says that the sequence with index `ξ` has the value `j` at `k`. -/
-@[expose] def entry (ξ : ZFSet.{u}) (k j : ℕ) : ZFSet.{u} := ZFSet.pair ξ (ZFSet.pair (en k) (en j))
+def entry (ξ : ZFSet.{u}) (k j : ℕ) : ZFSet.{u} := ZFSet.pair ξ (ZFSet.pair (en k) (en j))
 
 theorem entry_mem {N : Set ZFSet.{u}} [TransitiveModel N] (hξ : ξ ∈ N) (k j : ℕ) :
     entry ξ k j ∈ N :=
@@ -42,7 +41,7 @@ theorem entry_mem {N : Set ZFSet.{u}} [TransitiveModel N] (hξ : ξ ∈ N) (k j 
 
 /-- The conditions below `q` which decide that the guess `g` is the value at `k` of the sequence
 with the index `ξ`. -/
-@[expose] def Agree (P : ForcingPoset M.carrier) (E ξ : ZFSet.{u}) (k : ℕ) (q g r : ZFSet.{u}) :
+def Agree (P : ForcingPoset M.carrier) (E ξ : ZFSet.{u}) (k : ℕ) (q g r : ZFSet.{u}) :
     Prop :=
   P.Le r q ∧ ∃ j : ℕ, ZFSet.pair r (entry ξ k j) ∈ E ∧ ∃ p ∈ P.P, ZFSet.pair p (en j) ∈ g ∧
     P.Le r p

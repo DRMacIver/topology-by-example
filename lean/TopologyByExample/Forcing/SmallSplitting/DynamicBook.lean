@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.SmallSplitting.IterationData
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.CoherentTree.Iteration
+import TopologyByExample.Forcing.CoherentTree.Iteration
 
 /-!
 # Bookkeeping by recursion along an iteration of an arbitrary length

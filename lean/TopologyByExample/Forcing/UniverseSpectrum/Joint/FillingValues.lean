@@ -13,7 +13,7 @@ import TopologyByExample.Forcing.MixedIteration.Posets
 import TopologyByExample.Forcing.MixedIteration.Souslin
 import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.Universe.QSet
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 
 /-!
 # The common conclusions of two filling iterations

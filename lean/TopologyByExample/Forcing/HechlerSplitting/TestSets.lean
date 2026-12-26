@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerIteration.Step
-import all TopologyByExample.Forcing.HechlerIteration.Step
 
 /-!
 # Explicit test sets for Hechler forcing

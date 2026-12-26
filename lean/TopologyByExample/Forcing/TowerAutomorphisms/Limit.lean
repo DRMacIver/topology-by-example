@@ -61,7 +61,7 @@ theorem _root_.TopologyByExample.IndependentSplitting.IsUltrafilterIn.exists_sub
     exacts [h3, h1 s hs h2]
 
 /-- Sequences of sets of natural numbers have limits along an ultrafilter. -/
-private theorem exists_limits {V : Set ZFSet.{u}} [TransitiveModel V] (hU : IsUltrafilterIn V U)
+theorem exists_limits {V : Set ZFSet.{u}} [TransitiveModel V] (hU : IsUltrafilterIn V U)
     {R : ZFSet.{u}} (hR : R ∈ V) : ∃ C : ℕ → ZFSet.{u}, (∀ l, C l ∈ V) ∧ ∀ J n : ℕ,
       ∃ s ∈ U, ∀ j ∈ s, ∀ l < J, ∀ i < n, (zfNat i ∈ C l ↔
         ZFSet.pair (zfNat l) (ZFSet.pair j (zfNat i)) ∈ R) := by

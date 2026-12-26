@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.IndependentSplitting.NewBranch
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
@@ -47,7 +47,7 @@ noncomputable def dataSet (M : CTM.{u}) (d c g s r : ZFSet.{u}) : ZFSet.{u} :=
     (aleph1In M.carrier) ZFSet.omega
 
 theorem isDataSet_dataSet : IsDataSet M d c g s r (dataSet M d c g s r) := fun _ hδ _ hn ↦
-  Filling.pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨hδ, hn, h⟩⟩
+  pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨hδ, hn, h⟩⟩
 
 section Definable
 

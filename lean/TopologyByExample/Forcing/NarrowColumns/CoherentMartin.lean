@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.NarrowColumns.CoherentProduct
 public import TopologyByExample.Forcing.Tall.Narrow
 public import TopologyByExample.Forcing.CoherentTree.Poset
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Martin's axiom for posets with ccc product with a tree

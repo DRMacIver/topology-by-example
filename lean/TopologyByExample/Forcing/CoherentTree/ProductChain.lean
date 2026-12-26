@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CoherentTree.Thin
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.Examples.PFAImpliesOCA
 import TopologyByExample.Forcing.Layer026

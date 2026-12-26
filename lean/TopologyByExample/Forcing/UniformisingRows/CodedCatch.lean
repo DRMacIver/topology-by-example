@@ -12,8 +12,8 @@ import TopologyByExample.Forcing.QSetIteration.Limit
 import TopologyByExample.Forcing.QSetIteration.NoNew
 import TopologyByExample.Forcing.QSetIteration.Preserve
 import TopologyByExample.Forcing.Iteration.FiniteSupport
-import all TopologyByExample.Forcing.RandomTreeIteration.Labels
-import all TopologyByExample.Forcing.UniformisingRows.CodedStep
+import TopologyByExample.Forcing.UniformisingRows.CodedStep
+import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Coded iterands keep families of sets caught with labels
@@ -65,8 +65,8 @@ private theorem exists_covers_or_bounds_coded {V N : Set ZFSet.{u}} [TransitiveM
     (hH : H ∈ V) (he : e ∈ N) (hL : CompatCoded H d.W Q.le e)
     (h : CatchesLabelled d.W d.Z d.F r E N) {η₀ : ZFSet.{u}} (hη₀ : η₀ ∈ d.W) :
     ∃ q ∈ d.W, ZFSet.pair q η₀ ∈ Q.le ∧
-      (CoversAt d.W d.Z d.F r E Q.le T q ∨ BoundsAt d.W d.Z Q.le T q) := by
-  by_cases hno : BoundsAt d.W d.Z Q.le T η₀
+      (LabelCoversAt d.W d.Z d.F r E Q.le T q ∨ LabelBoundsAt d.W d.Z Q.le T q) := by
+  by_cases hno : LabelBoundsAt d.W d.Z Q.le T η₀
   · exact ⟨η₀, hη₀, Q.le_refl _ (hQP ▸ hη₀), .inr hno⟩
   have hWN := hd.W
   have hZN := hd.Z
@@ -99,19 +99,19 @@ private theorem exists_covers_or_bounds_coded {V N : Set ZFSet.{u}} [TransitiveM
       obtain ⟨v, hv, -⟩ := hlf.2 z hz
       have hvZ := (ZFSet.pair_mem_prod.mp (hlf.1 hv)).2
       obtain ⟨w, hw, -⟩ := hJ.func.2 _ (ZFSet.pair_mem_prod.mpr ⟨hy, hvZ⟩)
-      exact hb ξ w (Filling.pair_mem_pairSep.mpr ⟨hξ, (ZFSet.pair_mem_prod.mp (hJ.func.1 hw)).2,
+      exact hb ξ w (pair_mem_pairSep.mpr ⟨hξ, (ZFSet.pair_mem_prod.mp (hJ.func.1 hw)).2,
         z, hz, y, hy, v, hvZ, hzη, hzT, hv, hw⟩) hβξ
-  obtain ⟨hη, -, q, hq, y, hy, v, hv, hqη, hqT, hqv, hw⟩ := Filling.pair_mem_pairSep.mp hηw
+  obtain ⟨hη, -, q, hq, y, hy, v, hv, hqη, hqT, hqv, hw⟩ := pair_mem_pairSep.mp hηw
   refine ⟨q, hq, hqη, .inl ⟨η, hη, y, hy, hqT, e', he', fun O hO ha i hi q' hq' hle ↦ ?_⟩⟩
   by_contra hcon
   have hiI := hEI e' he' hi
   -- If `q'` omits `i`, then it is compatible with a condition `σ` below `α` which does so.
   obtain ⟨σ, hσ, hσS, ρ₀, hρ₀, hρ₀q, hρ₀σ⟩ := hαS _ (ZFSet.pair_mem_prod.mpr ⟨hiI, hO⟩) q'
-    (hQP ▸ hq') (Filling.pair_mem_pairSep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hiI, hO⟩, hq',
+    (hQP ▸ hq') (pair_mem_pairSep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hiI, hO⟩, hq',
       fun i₁ _ O₁ _ heq ρ hρ hρq ξ hξ y' hy' hρT hri ha' ↦ by
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
         exact hcon ⟨ρ, hρ, hρq, ξ, hξ, y', hy', hρT, hri, ha'⟩⟩)
-  obtain ⟨-, -, hσo⟩ := Filling.pair_mem_pairSep.mp hσS
+  obtain ⟨-, -, hσo⟩ := pair_mem_pairSep.mp hσS
   obtain ⟨m, hm, hmσ⟩ := hlσ σ hσ
   have hmv : m ∉ v := (hmσ q hq v hqv).mpr ⟨ρ₀, hQP ▸ hρ₀, Q.le_trans hρ₀q hle, hρ₀σ⟩
   have hmF : ({m} : ZFSet.{u}) ∈ d.F := by
@@ -121,7 +121,7 @@ private theorem exists_covers_or_bounds_coded {V N : Set ZFSet.{u}} [TransitiveM
   obtain ⟨U, hU, hUw, hUr⟩ := hJ.refine y v w hw O hO _ hmF ha
     fun n hn ↦ ZFSet.mem_singleton.mp hn ▸ hmv
   obtain ⟨ξ, w', hξw, hri, hUw'⟩ := hcov U hU hUw i hi
-  obtain ⟨hξ, -, z, hz, y', hy', v', -, -, hzT, hzv, hw'⟩ := Filling.pair_mem_pairSep.mp hξw
+  obtain ⟨hξ, -, z, hz, y', hy', v', -, -, hzT, hzv, hw'⟩ := pair_mem_pairSep.mp hξw
   obtain ⟨hOy, hmv'⟩ := hUr y' v' w' hw' hUw'
   obtain ⟨ρ, hρ, hρz, hρσ⟩ := (hmσ z hz v' hzv).mp (hmv' m (ZFSet.mem_singleton.mpr rfl))
   exact hσo i hiI O hO rfl ρ hρ hρσ ξ hξ y' hy' (hTd _ _ _ hρz hzT) hri hOy

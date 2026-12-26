@@ -8,10 +8,10 @@ module
 public import TopologyByExample.Forcing.RandomTreeIteration.Labels
 public import TopologyByExample.Forcing.TowerAutomorphisms.Coding
 public import TopologyByExample.Forcing.TowerAutomorphisms.Order
-import all TopologyByExample.Forcing.RandomTreeIteration.Labels
 import TopologyByExample.Forcing.QSetIteration.Limit
 import TopologyByExample.Forcing.QSetIteration.NoNew
 import TopologyByExample.Forcing.TowerAutomorphisms.CatchStep
+import TopologyByExample.Forcing.QSetIteration.Preserve
 
 /-!
 # The iteration of tower forcings keeps catching families of sets

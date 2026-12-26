@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.SouslinFree.Countable.Requirements
 public import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Forcing with a Souslin tree is row preserving

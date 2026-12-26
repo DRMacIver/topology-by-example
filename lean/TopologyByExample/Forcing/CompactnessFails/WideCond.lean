@@ -12,8 +12,7 @@ import TopologyByExample.Forcing.QSetIteration.Limit
 import TopologyByExample.Forcing.Layer026
 import TopologyByExample.Forcing.Examples.MartinAxiom
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
-import all TopologyByExample.Forcing.Examples.MartinAxiom
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Stages of finite support iterations of large posets

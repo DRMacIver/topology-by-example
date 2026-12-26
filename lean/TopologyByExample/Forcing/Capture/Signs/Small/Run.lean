@@ -122,7 +122,7 @@ theorem Run.splits (h : Run L x Y (aleph1In V) g) (hL : Letters V L)
   filter_upwards [h.good hL hfun hα] with j hj hj' a ha
   obtain ⟨k, _, hh⟩ := hf.val α hα j
   obtain rfl := (hh a).mp ha
-  rw [positives, Filling.pair_mem_pairSep]
+  rw [positives, pair_mem_pairSep]
   constructor
   · rintro ⟨-, -, A, -, hu, hp⟩
     obtain ⟨p, hr, he⟩ := hj A hu

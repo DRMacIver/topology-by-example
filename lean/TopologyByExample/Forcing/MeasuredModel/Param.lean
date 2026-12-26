@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.RandomGuess.Submodel
 import TopologyByExample.Forcing.MeasuredModel.Family
 import TopologyByExample.Forcing.MeasuredModel.Point
 import TopologyByExample.Forcing.RandomGuess.TotallyProper
-import all TopologyByExample.Forcing.RandomGuess.TotallyProperParam
+import TopologyByExample.Forcing.RandomGuess.TotallyProperParam
 
 /-!
 # Parameters of the one-step property

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarIteration.Ground
-import all TopologyByExample.Forcing.CanjarIteration.Ground
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PPoint.Recursion
 import TopologyByExample.Forcing.CompactnessFails.LongFamily

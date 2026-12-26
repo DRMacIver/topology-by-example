@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.PointKept.Fix
 public import TopologyByExample.Forcing.PointKept.Patch
 public import TopologyByExample.Forcing.PointKept.Cover
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Sequences of conditions in a submodel

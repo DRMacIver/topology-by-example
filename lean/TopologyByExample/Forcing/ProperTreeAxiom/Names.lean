@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.Stages
 import TopologyByExample.Forcing.CoherentTree.Truth
-import all TopologyByExample.Forcing.Examples.PFAModelCore
+import TopologyByExample.Forcing.Examples.PFAModelCore
 import TopologyByExample.Forcing.Boolean.Equality
 
 /-!

@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FanGuessing.CorrectGuess
 public import TopologyByExample.Forcing.FanGuessing.Late
 public import TopologyByExample.Forcing.FanGuessing.Internal
 import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.FanGuessing.CorrectGuess
 
 /-!
 # The fan guessing principle after an iteration
@@ -48,7 +48,7 @@ theorem pair_notMem_ordinal {o x y : ZFSet.{u}} (ho : ZFSet.IsOrdinal o) : ZFSet
       rwa [← h] at h')
 
 /-- The set which contains the relevant part of each task. -/
-private noncomputable def codeSet (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
+@[expose] noncomputable def codeSet (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
   ZFSet.prod ZFSet.omega (aleph1In V) ∪ ZFSet.prod ZFSet.omega
     (ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) (ZFSet.prod ZFSet.omega (fins V)))
 
@@ -56,12 +56,12 @@ section Sets
 
 variable {V N : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel N]
 
-private theorem codeSet_mem : codeSet V ∈ V := by
+theorem codeSet_mem : codeSet V ∈ V := by
   have hw : ZFSet.omega.{u} ∈ V := omega_mem
   exact union_mem (prod_mem hw aleph1In_mem)
     (prod_mem hw (prod_mem (prod_mem hw hw) (prod_mem hw fins_mem)))
 
-private theorem codeSet_small : HasInjectionIn V (codeSet V) (aleph1In V) := by
+theorem codeSet_small : HasInjectionIn V (codeSet V) (aleph1In V) := by
   have hw : ZFSet.omega.{u} ∈ V := omega_mem
   have ho : aleph1In V ∈ V := aleph1In_mem
   have hwo : ZFSet.omega.{u} ⊆ aleph1In V := omega_subset_aleph1In
@@ -77,12 +77,12 @@ private theorem codeSet_small : HasInjectionIn V (codeSet V) (aleph1In V) := by
       (key (prod_mem hw hw) (prod_mem hw hF) (key hw hw hwi hwi) (key hw hF hwi hFi)))
 
 /-- The member `y` belongs to the answer which `Q` gives for the history `t`. -/
-private def Answer (N : Set ZFSet.{u}) (o A B Q t y : ZFSet.{u}) : Prop :=
+@[expose] def Answer (N : Set ZFSet.{u}) (o A B Q t y : ZFSet.{u}) : Prop :=
   ∃ s ∈ N, ∃ v ∈ N, ∃ e ∈ N, ∃ E ∈ N, s = comp A t ∧ v = comp B t ∧
     ZFSet.pair (dom t) (ZFSet.pair (ZFSet.pair s v) (ZFSet.pair e E)) ∈ Q ∧
       ((y ∈ ZFSet.prod ZFSet.omega o ∧ y ∈ e) ∨ (y ∉ ZFSet.prod ZFSet.omega o ∧ y ∈ E))
 
-private theorem exists_answers {o A B Q Y : ZFSet.{u}} (ho : o ∈ N) (hA : A ∈ N) (hB : B ∈ N)
+theorem exists_answers {o A B Q Y : ZFSet.{u}} (ho : o ∈ N) (hA : A ∈ N) (hB : B ∈ N)
     (hQ : Q ∈ N) (hY : Y ∈ N) : ∃ F ∈ N, ∀ t ∈ N, t ⊆ ZFSet.prod o o → ∀ y,
       y ∈ section_ F Y t ↔ y ∈ Y ∧ Answer N o A B Q t y := by
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
@@ -100,7 +100,7 @@ private theorem exists_answers {o A B Q Y : ZFSet.{u}} (ho : o ∈ N) (hA : A �
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
   exact h
 
-private theorem eq_comp_restrict {A T δ s : ZFSet.{u}} (hs : Restricts δ (comp A T) s) :
+theorem eq_comp_restrict {A T δ s : ZFSet.{u}} (hs : Restricts δ (comp A T) s) :
     s = comp A (restrict T δ) := by
   ext u
   constructor
@@ -115,7 +115,7 @@ private theorem eq_comp_restrict {A T δ s : ZFSet.{u}} (hs : Restricts δ (comp
     exact hs.2 _ (pair_mem_comp.mpr ⟨ζ, h1, h2⟩) ⟨d, ha, {d, z}, ZFSet.mem_pair.mpr (.inr rfl), z,
       ZFSet.mem_pair.mpr (.inr rfl), rfl⟩
 
-private theorem isGuess_comp {A B T : ZFSet.{u}} (hVN : V ⊆ N) (hT : IsGuessTable V A B)
+theorem isGuess_comp {A B T : ZFSet.{u}} (hVN : V ⊆ N) (hT : IsGuessTable V A B)
     (hTf : ZFSet.IsFunc (aleph1In V) (aleph1In V) T) :
     IsGuess N ZFSet.omega (aleph1In V) (comp A T) (comp B T) := by
   have hwN : ZFSet.omega.{u} ∈ N := omega_mem
@@ -140,7 +140,7 @@ private theorem isGuess_comp {A B T : ZFSet.{u}} (hVN : V ⊆ N) (hT : IsGuessTa
       pair_mem (trans hwN hn) hz', hz, rfl, rfl⟩
 
 /-- The correctness which is predicted gives the correctness of the final guesses. -/
-private theorem isCorrect_of_guessRel {A B T Q q δ ζ f x e E : ZFSet.{u}} (hVN : V ⊆ N)
+theorem isCorrect_of_guessRel {A B T Q q δ ζ f x e E : ZFSet.{u}} (hVN : V ⊆ N)
     (hT : IsGuessTable V A B) (hTN : T ∈ N) (hTf : ZFSet.IsFunc (aleph1In V) (aleph1In V) T)
     (hδ : δ ∈ aleph1In V) (hζ : ZFSet.pair δ ζ ∈ T) (he : e ∈ N) (hE : E ∈ N)
     (hQ : ∀ c ∈ N, ∀ c' ∈ N,

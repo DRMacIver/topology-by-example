@@ -7,9 +7,12 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Last
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Tests
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.HechlerQSet.Separate
-import all TopologyByExample.Forcing.HechlerQSet.Poset
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.HechlerQSet.Separate
+import TopologyByExample.Forcing.HechlerQSet.Poset
+import TopologyByExample.Forcing.Iteration.Listing
+import TopologyByExample.Forcing.MixedIteration.Basic
+import TopologyByExample.Forcing.Universe.QSet
 
 /-!
 # Creation and preservation at a successor
@@ -47,7 +50,7 @@ private theorem often_values (h : IsCopy (blocks N O B) R O e) (hB : B ∈ N)
       ZFSet.pair ξ k ∈ B) O
   have hD : D ∈ N := by
     refine sep_mem_of_definable (((PureDelta0.bex.{u} 1 (PureDelta0.bex 3
-      ((code 2 1 0 5).and (PureDelta0.bex 6 ((PureDelta0.mem 8 0).and
+      ((pair_pair_mem 2 1 0 5).and (PureDelta0.bex 6 ((PureDelta0.mem 8 0).and
         ((PureDelta0.mem_ran 0 2).and (PureDelta0.pair_mem 9 0 10))))))).toDefinable1 (M := N)
         [FS, blocks N O B, e, ZFSet.omega, m, ξ, B] fun z hz ↦ ?_).of_iff fun _ _ ↦ Iff.rfl) hO
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
@@ -139,7 +142,7 @@ theorem successor (hβ : β ∈ aleph2In M.carrier) (hg : b.Good β)
   obtain ⟨Y, hY, hy, hxy⟩ := htable x hx
   let Γ := ZFSet.pairSep (fun j q ↦ ZFSet.pair q j ∈ Y ∧ Occurs F e q j) ZFSet.omega O
   have hm : Γ ∈ N := pairSep_mem ((((PureDelta0.pair_mem 1 0 2).and (PureDelta0.bex 3
-    (PureDelta0.bex 5 ((code 3 1 0 7).and (PureDelta0.mem_ran 2 1))))).toDefinable2
+    (PureDelta0.bex 5 ((pair_pair_mem 3 1 0 7).and (PureDelta0.mem_ran 2 1))))).toDefinable2
       (M := N) [Y, FS, F, e] (by
         simp [show Y ∈ N from hY, FS_mem, hF, show e ∈ N from he])).of_iff fun _ _ ↦ Iff.rfl) hw hO
   refine hit x Γ ho hm Filling.pairSep_subset ?_

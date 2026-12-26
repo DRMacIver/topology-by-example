@@ -47,7 +47,7 @@ naturals almost contains `A (g α) \ A α` for uncountably many `α` and is almo
 variable {A : OmegaOne → Set ℕ}
 
 /-- An open set which contains the points of an interval almost contains the step. -/
-private theorem finite_step_diff (hA : IsIncreasingOmega1Tower A) {U : Set (GammaN A)}
+theorem finite_step_diff (hA : IsIncreasingOmega1Tower A) {U : Set (GammaN A)}
     (hU : IsOpen U) {α β : OmegaOne} (h : ∀ γ, α < γ → γ ≤ β → idx γ ∈ U) :
     ((A β \ A α) \ nat ⁻¹' U).Finite := by
   induction β using WellFoundedLT.induction with | ind β ih

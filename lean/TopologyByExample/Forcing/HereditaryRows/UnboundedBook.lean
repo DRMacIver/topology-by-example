@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.CanjarQSet.Stage
 public import TopologyByExample.Forcing.RandomTreeIteration.Runs
 public import TopologyByExample.Forcing.HereditaryRows.CopyLabels
-import all TopologyByExample.Forcing.CanjarQSet.Iteration
-import all TopologyByExample.Forcing.RandomTreeIteration.Labels
+import TopologyByExample.Forcing.CanjarQSet.Iteration
+import TopologyByExample.Forcing.RandomTreeIteration.Labels
 
 /-!
 # Iterations which keep a family unbounded with labels

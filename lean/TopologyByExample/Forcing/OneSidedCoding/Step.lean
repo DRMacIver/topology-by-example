@@ -31,7 +31,7 @@ namespace TopologyByExample.Forcing.OneSidedCoding
 
 open TransitiveModel PartitionForcing PPointLimit
 open BoundedQSet (Ev ev_iff Has Free IsCode IsTower Has.mono Free.mono definable_has definable_free
-  empty_mem_two one_mem_two one_ne_empty mem_two not_free)
+  one_ne_empty not_free)
 
 /-- The condition `r` has no new values up to `K`. -/
 def Keeps (e p r K : ZFSet.{u}) : Prop :=
@@ -271,7 +271,7 @@ theorem exists_followed (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A e Y
   rcases lt_or_ge k (max m (K + 1)) with hk | hk
   · exact S.single hs (zfNat_mem_omega k) (hs0 _ (zfNat_mem_iff.mpr hk) (zfNat_mem_iff.mpr hKk)
       (hrK k hKk hkB)) h
-  · exact hfree k hk hkB _ one_mem_two h
+  · exact hfree k hk hkB _ zfNat_one_mem_two h
 
 end Setting
 

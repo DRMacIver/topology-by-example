@@ -12,7 +12,7 @@ public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Transport
 public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.TreePoset.Iso
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # The symmetry preparation forcing
@@ -98,17 +98,17 @@ theorem symPrep_closed (hκ : κ ∈ V) : IsCountablyClosedIn V (symPrep V κ h�
     refine ⟨Filling.pairSep_subset, fun n hn ↦ ?_⟩
     obtain ⟨v, hv, hvu⟩ := hfun.2 n hn
     obtain ⟨p, hp, _, -, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp (hfun.1 hv)).2
-    refine ⟨p, Filling.pair_mem_pairSep.mpr
+    refine ⟨p, pair_mem_pairSep.mpr
       ⟨hn, hp, ZFSet.pair p _, mem_ran.mpr ⟨n, hv⟩, hv, (fst_pair _ _).symm⟩, fun a ha ↦ ?_⟩
-    obtain ⟨v', -, hv', he⟩ := (Filling.pair_mem_pairSep.mp ha).2.2
+    obtain ⟨v', -, hv', he⟩ := (pair_mem_pairSep.mp ha).2.2
     rw [he, hvu v' hv', fst_pair]
   have h2_fn : ZFSet.IsFunc ZFSet.omega (tokPoset V κ hκ).P f₂ := by
     refine ⟨Filling.pairSep_subset, fun n hn ↦ ?_⟩
     obtain ⟨v, hv, hvu⟩ := hfun.2 n hn
     obtain ⟨_, -, q, hq, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp (hfun.1 hv)).2
-    refine ⟨q, Filling.pair_mem_pairSep.mpr
+    refine ⟨q, pair_mem_pairSep.mpr
       ⟨hn, hq, ZFSet.pair _ q, mem_ran.mpr ⟨n, hv⟩, hv, (snd_pair _ _).symm⟩, fun b hb ↦ ?_⟩
-    obtain ⟨v', -, hv', he⟩ := (Filling.pair_mem_pairSep.mp hb).2.2
+    obtain ⟨v', -, hv', he⟩ := (pair_mem_pairSep.mp hb).2.2
     rw [he, hvu v' hv', snd_pair]
   have ha1 : ∀ n, apply f₁ (zfNat n) = fst (apply f (zfNat n)) := fun n ↦ by
     have hv := pair_apply_mem (isFunction_of_isFunc hfun)
@@ -116,7 +116,7 @@ theorem symPrep_closed (hκ : κ ∈ V) : IsCountablyClosedIn V (symPrep V κ h�
     have hval := apply_mem_codomain hfun (zfNat_mem_omega n)
     obtain ⟨p, hp, q, -, he⟩ := ZFSet.mem_prod.mp hval
     have := apply_eq_of_mem (isFunction_of_isFunc h1_fn)
-      (Filling.pair_mem_pairSep.mpr
+      (pair_mem_pairSep.mpr
         ⟨zfNat_mem_omega n, hp, _, mem_ran.mpr ⟨_, hv⟩, hv, by rw [he, fst_pair]⟩)
     rw [this, he, fst_pair]
   have ha2 : ∀ n, apply f₂ (zfNat n) = snd (apply f (zfNat n)) := fun n ↦ by
@@ -125,7 +125,7 @@ theorem symPrep_closed (hκ : κ ∈ V) : IsCountablyClosedIn V (symPrep V κ h�
     have hval := apply_mem_codomain hfun (zfNat_mem_omega n)
     obtain ⟨p, _, q, hq, he⟩ := ZFSet.mem_prod.mp hval
     have := apply_eq_of_mem (isFunction_of_isFunc h2_fn)
-      (Filling.pair_mem_pairSep.mpr
+      (pair_mem_pairSep.mpr
         ⟨zfNat_mem_omega n, hq, _, mem_ran.mpr ⟨_, hv⟩, hv, by rw [he, snd_pair]⟩)
     rw [this, he, snd_pair]
   have hc1 := (isCountablyClosedIn_iff_isSigmaClosed _).mp (prep_closed hκ false)

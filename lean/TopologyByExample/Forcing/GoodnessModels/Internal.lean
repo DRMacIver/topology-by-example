@@ -51,6 +51,7 @@ namespace TopologyByExample.GoodnessModels
 
 open Forcing Forcing.TransitiveModel Forcing.PPointLimit IndependentSplitting
 open FilterMiller (de en de_en en_de)
+open TopologyByExample.Forcing (isOrdinal_omega)
 
 variable {ι : Type*} {w : ι → Set ZFSet.{u}} {hit Z : Set ZFSet.{u}}
 variable {B K O V Y e h s v z z' δ θ : ZFSet.{u}}
@@ -197,7 +198,7 @@ def patterns (O : ZFSet.{u}) : ZFSet.{u} := ZFSet.pairSep (fun k t ↦ t ⊆ k) 
 def items (O : ZFSet.{u}) : ZFSet.{u} := ZFSet.prod stemSet (fins (patterns O))
 
 theorem mem_patterns {k t : ZFSet.{u}} : ZFSet.pair k t ∈ patterns O ↔ k ∈ fins O ∧ t ⊆ k := by
-  refine Filling.pair_mem_pairSep.trans ⟨fun h ↦ ⟨h.1, h.2.2⟩, fun h ↦ ⟨h.1, ?_, h.2⟩⟩
+  refine pair_mem_pairSep.trans ⟨fun h ↦ ⟨h.1, h.2.2⟩, fun h ↦ ⟨h.1, ?_, h.2⟩⟩
   obtain ⟨h1, h2⟩ := mem_fins.mp h.1
   exact mem_fins.mpr ⟨fun _ hx ↦ h1 (h.2 hx), h2.subset fun _ hx ↦ h.2 hx⟩
 
@@ -382,7 +383,7 @@ theorem exists_infinite_of_goodAt (hK : Model N θ K) (hR : Rich (aleph1In N) K)
           ⟨_, ZFSet.mem_singleton.mpr rfl, rfl⟩, fun y hy ↦ ZFSet.mem_singleton.mp hy, h1,
           fun x hx ↦ ZFSet.mem_sep.trans (and_iff_right hx)⟩
   have hsub {j : ℕ} {k : ZFSet.{u}} (hk : k ∈ fins O) : a j k ∈ fins O :=
-    (Filling.pair_mem_pairSep.mp (mem_patterns.mpr ⟨hk, ZFSet.sep_subset⟩)).2.1
+    (pair_mem_pairSep.mp (mem_patterns.mpr ⟨hk, ZFSet.sep_subset⟩)).2.1
   have hst : StemOf z t := ⟨0, by
     have h1 : z ∩ zfNat 0 = ∅ := by
       ext x
@@ -459,7 +460,7 @@ theorem exists_interval_of_goodAt (hK : Model N θ K) (hR : Rich (aleph1In N) K)
   have hcp {n : ℕ} {k : ZFSet.{u}} (hk : k ∈ fins O) : ZFSet.pair k (c n k) ∈ patterns O :=
     mem_patterns.mpr ⟨hk, ZFSet.sep_subset⟩
   have hcf {n : ℕ} {k : ZFSet.{u}} (hk : k ∈ fins O) : c n k ∈ fins O :=
-    (Filling.pair_mem_pairSep.mp (hcp hk)).2.1
+    (pair_mem_pairSep.mp (hcp hk)).2.1
   have hS {a b : ℕ} {k y : ZFSet.{u}} (hk : k ∈ fins O) :
       y ∈ S a b k ↔ ∃ n, a ≤ n ∧ n < b ∧ y = ZFSet.pair k (c n k) :=
     ZFSet.mem_sep.trans (and_iff_right_of_imp fun ⟨_, _, _, h⟩ ↦ h ▸ hcp hk)

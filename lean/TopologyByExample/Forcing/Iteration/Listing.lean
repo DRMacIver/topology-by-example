@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Layer007
 public import TopologyByExample.Forcing.Layer012
 import TopologyByExample.Forcing.Layer018
 import TopologyByExample.Forcing.Internal.Selector
@@ -30,13 +31,6 @@ namespace TopologyByExample.Forcing
 open TransitiveModel
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {X x₀ T t₀ : ZFSet.{u}}
-
-private theorem pair_pair_mem (a b c s : ℕ) : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
-    ZFSet.pair (ρ a) (ZFSet.pair (ρ b) (ρ c)) ∈ ρ s :=
-  (PureDelta0.bex_pair_mem s ((PureDelta0.eq 1 (a + 2)).and
-    (PureDelta0.isPair (b + 2) (c + 2) 0))).of_iff fun ρ ↦
-      ⟨fun ⟨u, v, h, hu, hv⟩ ↦ (show u = ρ a from hu) ▸ (show v = _ from hv) ▸ h,
-        fun h ↦ ⟨ρ a, ZFSet.pair (ρ b) (ρ c), h, rfl, rfl⟩⟩
 
 /-- A set of size at most an infinite cardinal `κ` has an enumeration of length `κ` in which each
 member occurs cofinally often. -/

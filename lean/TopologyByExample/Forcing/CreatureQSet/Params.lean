@@ -30,7 +30,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
@@ -41,7 +41,7 @@ open TransitiveModel PartitionForcing
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- The numbers in a set. -/
-@[expose] def nums (O : ZFSet.{u}) : Set ℕ := {d | zfNat d ∈ O}
+def nums (O : ZFSet.{u}) : Set ℕ := {d | zfNat d ∈ O}
 
 /-- The data in the ground model which define the poset. -/
 structure Params (M : Set ZFSet.{u}) [TransitiveModel M] where
@@ -74,11 +74,11 @@ structure Params (M : Set ZFSet.{u}) [TransitiveModel M] where
     ∃ a, ZFSet.pair l (ZFSet.pair (zfNat j) (zfNat a)) ∈ x ∧ d < N j ∧ r j d a
 
 /-- The bounds in the model below towers of a fixed height over the numbers of points. -/
-@[expose] def Bound (M : Set ZFSet.{u}) (b : ℕ → ℕ) : Prop :=
+def Bound (M : Set ZFSet.{u}) (b : ℕ → ℕ) : Prop :=
   (∃ φ, Width M b φ) ∧ ∃ a, ∀ᶠ j in Filter.atTop, b j ≤ tower a (Num.P j)
 
 /-- The widths for which some power exceeds the numbers of points. -/
-@[expose] def Wide (c : ℕ → ℕ) : Prop := ∃ i, ∀ᶠ j in Filter.atTop, Num.P j ≤ c j ^ i
+def Wide (c : ℕ → ℕ) : Prop := ∃ i, ∀ᶠ j in Filter.atTop, Num.P j ≤ c j ^ i
 
 /-- The class of bounds is closed under exponentiation. -/
 theorem Bound.pow {b : ℕ → ℕ} (h : Bound M b) : Bound M fun n ↦ 2 ^ b n := by
@@ -116,7 +116,7 @@ variable (D : Params M)
 
 /-- The number of nodes of length `j + 1`, multiplied by a bound for the number of fixed points
 and by `j + 1`. -/
-@[expose] def W (j : ℕ) : ℕ := (∏ i ∈ Finset.range (j + 1), D.N i) * D.sys.fix j * (j + 1)
+def W (j : ℕ) : ℕ := (∏ i ∈ Finset.range (j + 1), D.N i) * D.sys.fix j * (j + 1)
 
 /-- The number of nodes has a power below the width of the slaloms avoided in larger models. -/
 theorem pow_W_le (j : ℕ) : ((j + 1) * D.W j) ^ (j + 2) ≤ Num.s' j := D.pow_le j

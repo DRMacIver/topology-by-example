@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.BoundedQSet.Spec
 public import TopologyByExample.Forcing.OneSidedCoding.Rows
-import all TopologyByExample.Forcing.BoundedQSet.Mixed
+import TopologyByExample.Forcing.BoundedQSet.Mixed
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionPromise.Rows

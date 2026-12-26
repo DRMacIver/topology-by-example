@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CanjarIteration.Stage
 public import TopologyByExample.Forcing.QSetIteration.Start
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.CanjarQSet.Ground
@@ -12,8 +13,9 @@ import TopologyByExample.Forcing.CanjarQSet.Iteration
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import all TopologyByExample.Forcing.CanjarIteration.Cardinals
-import all TopologyByExample.Forcing.QSetIteration.Model
+import TopologyByExample.Forcing.CanjarIteration.Cardinals
+import TopologyByExample.Forcing.QSetIteration.Model
+import TopologyByExample.Forcing.SouslinExtension.Models
 
 /-!
 # An uncountable `Q`-set with small `𝔟` and a large splitting number
@@ -43,7 +45,7 @@ namespace CanjarQSet
 open TransitiveModel CanjarIteration UniverseProfile
 
 /-- If stages occur at arbitrarily late steps, then the splitting number is not `ℵ₁`. -/
-private theorem not_splitting {M : CTM.{u}} {B : Book M} {Q A : ZFSet.{u}}
+theorem not_splitting {M : CTM.{u}} {B : Book M} {Q A : ZFSet.{u}}
     (hB : ∀ γ ∈ aleph2In M.carrier, ∃ α, ∃ hα : α ∈ aleph2In M.carrier, γ ∈ α ∧
       ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K,
         Stage (M.extend _ hK).carrier (aleph1In M.carrier) ZFSet.omega Q A (B.rel hα K))
@@ -62,7 +64,7 @@ private theorem not_splitting {M : CTM.{u}} {B : Book M} {Q A : ZFSet.{u}}
     Book.res_generic B.index_top (B.index_lt hγ) (isOrdinal_aleph2In.isTransitive _ hγ) hG
   obtain ⟨hgood, -⟩ := stageGood M B.mem B.func hα h
   obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ :=
-    b3_fsIter_stage_generic_filter M B.mem B.func hα hgood hG
+    fsIter_stage_generic_filter M B.mem B.func hα hgood hG
   have hsubK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   have hR := fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hsubK
     (apply_mem_codomain B.func hα) (genericSet_mem_genericExtension _ hK.toIsFilter)

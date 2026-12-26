@@ -9,8 +9,8 @@ public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Theorems.TinyBundle001
 import TopologyByExample.Axioms.Independence.CardinalCharacteristics
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # A small splitting number in a transitive model
@@ -56,7 +56,7 @@ private theorem statement_def :
     ((ball 2 ((infinite_def 4 0).imp (bex 1
       ((ball 5 (bex 2 ((mem 1 0).and (mem 0 2)))).and
         (ball 5 (bex 2 ((mem 1 0).and (mem 0 2).not))))))).toPureFormula.and
-      ((hasInjection_def 2 0).not.and (hasInjection_def 1 0).not)))
+      ((PureFormula.hasInjectionIn 2 0).not.and (PureFormula.hasInjectionIn 1 0).not)))
 
 private theorem statement_iff (M : Set ZFSet.{u}) [TransitiveModel M] :
     Statement M (alephOmegaIn M) (powersetIn M ZFSet.omega) ZFSet.omega ↔

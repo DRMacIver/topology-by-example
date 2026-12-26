@@ -11,8 +11,8 @@ import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 import TopologyByExample.Forcing.RandomTreeIteration.Narrow
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.HechlerIteration.Poset
 
 /-!
 # A poset which adds an antichain to a tree
@@ -136,7 +136,7 @@ private theorem treeCond_empty {W : ZFSet.{u}} (hE : IsFins (ZFSet.prod ZFSet.om
     fun _ h ↦ (ZFSet.notMem_empty _ h).elim, fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
 
 /-- The union of two compatible conditions. -/
-private theorem TreeCond.union {W : ZFSet.{u}} (hE : IsFins (ZFSet.prod ZFSet.omega W) E)
+theorem TreeCond.union {W : ZFSet.{u}} (hE : IsFins (ZFSet.prod ZFSet.omega W) E)
     (hΦ : IsFins W Φ) (h : TreeCond ZFSet.omega W E Φ S a U)
     (h' : TreeCond ZFSet.omega W E Φ S b V) (hab : ∀ x ∈ a, x ∉ V) (hba : ∀ x ∈ b, x ∉ U) :
     TreeCond ZFSet.omega W E Φ S (a ∪ b) (U ∪ V) := by
@@ -150,7 +150,7 @@ private theorem TreeCond.union {W : ZFSet.{u}} (hE : IsFins (ZFSet.prod ZFSet.om
   · rcases ZFSet.mem_union.mp hx with hx | hx <;> rcases ZFSet.mem_union.mp hx' with hx' | hx'
     exacts [h₄ x hx hx', hab x hx hx', hba x hx hx', h₄' x hx hx']
 
-private theorem union_mem_fins {W : ZFSet.{u}} (hΦ : IsFins W Φ) (ha : a ∈ Φ) (hb : b ∈ Φ) :
+theorem union_mem_fins {W : ZFSet.{u}} (hΦ : IsFins W Φ) (ha : a ∈ Φ) (hb : b ∈ Φ) :
     a ∪ b ∈ Φ := by
   obtain ⟨h₁, h₂⟩ := (hΦ a).mp ha
   obtain ⟨h₃, h₄⟩ := (hΦ b).mp hb

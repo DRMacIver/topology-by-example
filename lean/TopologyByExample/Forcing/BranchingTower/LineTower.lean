@@ -9,14 +9,14 @@ public import TopologyByExample.Forcing.BranchingTower.Tower
 public import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import all TopologyByExample.Forcing.Examples.DominatingNumberBase
-import all TopologyByExample.Forcing.BoundedQSet.Ground
-import all TopologyByExample.Forcing.ShortIteration.Guess
+import TopologyByExample.Forcing.Examples.DominatingNumberBase
+import TopologyByExample.Forcing.BoundedQSet.Ground
+import TopologyByExample.Forcing.ShortIteration.Guess
 import TopologyByExample.Forcing.Internal.Selector
-import all TopologyByExample.Forcing.PartitionTight.Stage
-import all TopologyByExample.Forcing.PartitionTight.System
-import all TopologyByExample.Forcing.PartitionTight.Ground
-import all TopologyByExample.Forcing.BranchingTower.DenseTower
+import TopologyByExample.Forcing.PartitionTight.Stage
+import TopologyByExample.Forcing.PartitionTight.System
+import TopologyByExample.Forcing.PartitionTight.Ground
+import TopologyByExample.Forcing.BranchingTower.DenseTower
 import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
@@ -328,7 +328,7 @@ theorem exists_denseSystem (hCH : CHIn V) {K : ZFSet.{u}} (hK : K ∈ V) (hKi : 
   have hqi {α x w} : ZFSet.pair α (ZFSet.pair x w) ∈ q ↔ α ∈ aleph1In V ∧
       ZFSet.pair x w ∈ ZFSet.prod ZFSet.omega ZFSet.omega ∧
         ∃ g ∈ omegaFunsIn V, ZFSet.pair α g ∈ χ ∧ ZFSet.pair x w ∈ g :=
-    pair_mem_pairSep.trans (by rw [ZFSet.pair_mem_prod, and_assoc])
+    pair_mem_pairSep_prod.trans (by rw [ZFSet.pair_mem_prod, and_assoc])
   have hχn := isFunction_of_isFunc hχf
   obtain ⟨ι, hι, hιi⟩ := hCH
   obtain ⟨E, hE, hEe, hEu⟩ := exists_enumeration (V := V)
@@ -388,7 +388,7 @@ theorem exists_denseSystem (hCH : CHIn V) {K : ZFSet.{u}} (hK : K ∈ V) (hKi : 
     fun α hα n w ↦ ?_, fun α hα k ↦ ?_⟩, ⟨hB, hA, he, empty_mem V, he', htower⟩, hdense⟩
   · obtain ⟨b, hb, s, hs, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hb, hs⟩
-  · refine pair_mem_pairSep.trans ⟨?_, fun h ↦ ?_⟩
+  · refine pair_mem_pairSep_prod.trans ⟨?_, fun h ↦ ?_⟩
     · rintro ⟨-, β, hβ, i', -, he, a, -, u, -, hu, n, hn, hnu, h0, h3, h4⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn

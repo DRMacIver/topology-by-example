@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.HechlerIteration.Ground
 public import TopologyByExample.Forcing.OstaszewskiFull.Basic
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.OstaszewskiFull.Families
-import all TopologyByExample.Forcing.SubOstaszewski.Internal
+import TopologyByExample.Forcing.SubOstaszewski.Internal
 
 /-!
 # A full system of neighbourhoods from diamond

@@ -30,7 +30,7 @@ open TransitiveModel CohenSymmetry Filter
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {X A S : ZFSet.{u}}
 
-private theorem finite_colour (hsub : X ⊆ omegaFunsIn M)
+theorem finite_colour (hsub : X ⊆ omegaFunsIn M)
     (hbd : ∀ x ∈ X, ∀ i ∈ ZFSet.omega, apply x i ⊆ i) (n : ℕ) (A : ZFSet.{u}) :
     ∃ c : ℕ → Set (Fin n → Fin n), ∀ i j, c i = c j →
       Same X A (zfNat n) (zfNat i) (zfNat j) := by

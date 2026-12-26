@@ -8,8 +8,7 @@ module
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.ColumnModels.RandomReadingsInternal
 public import TopologyByExample.Forcing.LindelofCones.Syntax
-import all TopologyByExample.Forcing.ColumnModels.RandomReadingsInternal
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # Random readings below the continuum
@@ -85,7 +84,7 @@ private theorem expandedC_def : PureFormula fun (T : Set ZFSet.{u}) _ ↦ Expand
   .ex ((isOmega 0).toPureFormula.and (.ex ((power_def 1 0).and (.ex ((PureFormula.alephAt 2 0).and
     (.ex ((subset 1 0).toPureFormula.and (.ex ((PureFormula.alephAt 1 0).and (.ex ((power_def 2
       0).and
-      ((hasInjection_def 1 4).and ((hasInjection_def 0 1).and
+      ((PureFormula.hasInjectionIn 1 4).and ((PureFormula.hasInjectionIn 0 1).and
         (.ex (.ex (.ex (.ex (.ex (.ex (.ex (.ex (.ex (isReadings_def 14 13 11 10 8 7 6 5 4 3 2 1
           0)))))))))))))))))))))))
 

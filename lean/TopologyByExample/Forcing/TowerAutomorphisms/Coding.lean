@@ -44,7 +44,7 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N]
     {ZFSet.pair ζ ν} ∈ D.X
 
 /-- The countable names for sets of natural numbers. -/
-private noncomputable def names (N : Set ZFSet.{u}) [TransitiveModel N] : ZFSet.{u} :=
+@[expose] noncomputable def names (N : Set ZFSet.{u}) [TransitiveModel N] : ZFSet.{u} :=
   cntSubsetsIn N (ZFSet.prod ZFSet.omega (fsDomain N (aleph2In N)))
 
 /-- The members of `ν` are pairs of a number and a condition with domain in `ζ + 1`. -/
@@ -58,7 +58,7 @@ private noncomputable def promises (N : Set ZFSet.{u}) [TransitiveModel N] : ZFS
     (ZFSet.prod (aleph2In N) (names N))
 
 /-- The set `s` is the graph of a stem. -/
-private def Graph (s : ZFSet.{u}) : Prop :=
+@[expose] def Graph (s : ZFSet.{u}) : Prop :=
   ∃ k ∈ ZFSet.omega.{u},
     ((∀ i ∈ ZFSet.omega.{u}, ∀ j ∈ ZFSet.omega.{u}, ZFSet.pair i j ∈ s → i ∈ k ∧ j ∈ k) ∧
       ∀ i ∈ k, ∃ j ∈ k, ZFSet.pair i j ∈ s) ∧
@@ -68,7 +68,7 @@ private def Graph (s : ZFSet.{u}) : Prop :=
       ZFSet.pair i j ∈ s → ZFSet.pair i' j ∈ s → i = i'
 
 /-- The graphs of stems. -/
-private noncomputable def stems (N : Set ZFSet.{u}) [TransitiveModel N] : ZFSet.{u} :=
+@[expose] noncomputable def stems (N : Set ZFSet.{u}) [TransitiveModel N] : ZFSet.{u} :=
   ZFSet.sep Graph (nsvFinSubsetsIn N (ZFSet.prod ZFSet.omega ZFSet.omega))
 
 /-- The pair `y` is a condition of the stage `β`. -/
@@ -76,7 +76,7 @@ private def Pre (N : Set ZFSet.{u}) [TransitiveModel N] (β y : ZFSet.{u}) : Pro
   ∃ s ∈ stems N, ∃ L ∈ nsvFinSubsetsIn N (promises N), y = ZFSet.pair s L ∧
     ∀ x ∈ L, ∃ ζ ∈ β, ∃ ν ∈ names N, x = ZFSet.pair ζ ν
 
-private theorem names_mem : names N ∈ N :=
+theorem names_mem : names N ∈ N :=
   cntSubsetsIn_mem (prod_mem omega_mem (fsDomain_mem aleph2In_mem))
 
 private theorem definable_at : Definable2 N (At N) := by
@@ -91,7 +91,7 @@ private theorem promises_mem : promises N ∈ N := by
   have hA := definable_at (N := N)
   exact sep_mem_of_definable (by zfdef [hA]) (prod_mem h2 hn)
 
-private theorem stems_mem : stems N ∈ N := by
+theorem stems_mem : stems N ∈ N := by
   have hG : Definable1 N Graph := by unfold Graph; zfdef
   exact sep_mem_of_definable hG (nsvFinSubsetsIn_mem (prod_mem omega_mem omega_mem))
 
@@ -172,9 +172,9 @@ private theorem pre_inj (hCH : CHIn N) {β : ZFSet.{u}} (hβ : β ∈ aleph2In N
   exacts [hζ, (isOrdinal_aleph2In.mem hβ).isTransitive _ hζ hγ]
 
 /-- The set of numbers `(i, j)` in the graph `s`. -/
-private def rel (s : ZFSet.{u}) (i j : ℕ) : Prop := ZFSet.pair (zfNat i) (zfNat j) ∈ s
+@[expose] def rel (s : ZFSet.{u}) (i j : ℕ) : Prop := ZFSet.pair (zfNat i) (zfNat j) ∈ s
 
-private theorem Graph.isStem {s : ZFSet.{u}} (h : Graph s) : ∃ k, IsStem k (rel s) := by
+theorem Graph.isStem {s : ZFSet.{u}} (h : Graph s) : ∃ k, IsStem k (rel s) := by
   obtain ⟨k, hk, ⟨h1, h2⟩, h3, h4⟩ := h
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
   have hω := zfNat_mem_omega.{u}
@@ -187,7 +187,7 @@ private theorem Graph.isStem {s : ZFSet.{u}} (h : Graph s) : ∃ k, IsStem k (re
     obtain ⟨j, hj', rfl⟩ := mem_zfNat_nat_iff.mp hj
     exact ⟨j, hj', h⟩
 
-private theorem exists_graph {k : ℕ} {f : ℕ → ℕ → Prop} (h : IsStem k f) :
+theorem exists_graph {k : ℕ} {f : ℕ → ℕ → Prop} (h : IsStem k f) :
     ∃ s ∈ stems N, rel s = f := by
   have hωω : ZFSet.prod ZFSet.omega ZFSet.omega ∈ N := prod_mem omega_mem omega_mem
   let g (x : ℕ × ℕ) : ZFSet.{u} := ZFSet.pair (zfNat x.1) (zfNat x.2)
@@ -227,7 +227,7 @@ private theorem exists_graph {k : ℕ} {f : ℕ → ℕ → Prop} (h : IsStem k 
 
 /-- A set with a member `y₀` and at most `ω₁` members is the image of a function on `ω₁` with
 value `y₀` at `∅`. -/
-private theorem exists_enum {Y Z y₀ : ZFSet.{u}} (hY : Y ∈ N) (hYZ : Y ⊆ Z) (hy₀ : y₀ ∈ Y)
+theorem exists_enum {Y Z y₀ : ZFSet.{u}} (hY : Y ∈ N) (hYZ : Y ⊆ Z) (hy₀ : y₀ ∈ Y)
     (h : HasInjectionIn N Y (aleph1In N)) :
     ∃ e ∈ N, ZFSet.IsFunc (aleph1In N) Z e ∧ ZFSet.pair ∅ y₀ ∈ e ∧
       (∀ a y, ZFSet.pair a y ∈ e → y ∈ Y) ∧ ∀ y ∈ Y, ∃ a ∈ aleph1In N, ZFSet.pair a y ∈ e := by

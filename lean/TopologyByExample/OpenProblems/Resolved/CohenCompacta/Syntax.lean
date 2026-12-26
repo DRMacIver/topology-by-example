@@ -6,7 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.CohenCompacta.Statement
-import all TopologyByExample.Forcing.CohenSymmetry.Syntax
+import TopologyByExample.Forcing.CohenSymmetry.Syntax
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # A sentence expressing simultaneous splitting
@@ -65,7 +66,7 @@ private theorem split_def (w e G F L R i : ℕ) :
     (ball w ((bex (w + 1) ((mem 1 0).and (him.and hp))).and
       (bex (w + 1) ((mem 1 0).and (him.and hp.not)))))
 
-open CohenSymmetry (finite_def hasInjection_def power_def)
+open CohenSymmetry (finite_def power_def)
 
 private theorem covers_def (w κ E : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ Covers T (ρ w) (ρ κ) (ρ E)) :=
@@ -86,14 +87,15 @@ private theorem select_def (w κ E D B G : ℕ) :
     ((subset 0 (κ + 2)).toPureFormula.imp (PureFormula.all
       ((isFunc (E + 3) (κ + 3) 0).toPureFormula.imp
         (PureFormula.bex (D + 3) ((subset 0 (κ + 4)).toPureFormula.and
-          ((hasInjection_def 0 (w + 4)).and ((closed_def (w + 4) (κ + 4) 1 0).and
+          ((PureFormula.hasInjectionIn 0 (w + 4)).and ((closed_def (w + 4) (κ + 4) 1 0).and
             ((h 3 0).and (h 2 0)).toPureFormula)))))))))
 
 private theorem uniform_def (w e κ D B G : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
       Uniform T (ρ w) (ρ e) (ρ κ) (ρ D) (ρ B) (ρ G)) :=
   PureFormula.all ((ball 0 (bex (κ + 2) (bex (w + 3) (isPair 1 0 2)))).toPureFormula.imp
-    ((hasInjection_def 0 (w + 1)).imp (PureFormula.ex ((hasInjection_def 0 (w + 2)).and
+    ((PureFormula.hasInjectionIn 0 (w + 1)).imp (PureFormula.ex ((PureFormula.hasInjectionIn 0 (w +
+      2)).and
       (ball (D + 2) (ball (B + 3) (ball (κ + 4) ((mem 0 2).not.imp ((mem 0 3).not.imp
         ((clean_def (w + 5) 1 2 0).imp
           (split_def (w + 5) (e + 5) (G + 5) 1 2 4 0))))))).toPureFormula))))
@@ -103,7 +105,7 @@ private theorem principle_def : PureFormula (fun T : Set ZFSet.{u} ↦ fun _ ↦
     (PureFormula.ex ((isEmpty 0).toPureFormula.and
       (PureFormula.ex ((power_def 2 0).and
         (PureFormula.ex (PureFormula.ex (PureFormula.ex (PureFormula.ex (PureFormula.ex
-          ((hasInjection_def 4 5).and ((hasInjection_def 5 4).and
+          ((PureFormula.hasInjectionIn 4 5).and ((PureFormula.hasInjectionIn 5 4).and
             ((covers_def 7 4 3).and ((select_def 7 4 3 2 1 0).and
               (uniform_def 7 6 4 2 1 0)))))))))))))))
 

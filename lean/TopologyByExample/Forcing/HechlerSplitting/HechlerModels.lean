@@ -7,11 +7,10 @@ module
 
 public import TopologyByExample.Forcing.SplittingCompacta.UniverseModels
 public import TopologyByExample.Forcing.SplittingCompacta.TreeModels
-import all TopologyByExample.Forcing.SplittingCompacta.UniverseModels
-import all TopologyByExample.Forcing.Universe.RealisedHechler
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.Examples.PFAModelOCA
+import TopologyByExample.Forcing.Universe.RealisedHechler
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Examples.PFAModelOCA
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.Iteration.Continuum
@@ -128,7 +127,7 @@ private theorem exists_coded_hechler_extension (M : CTM.{u}) (hCH : CHIn M.carri
   have hnCH : ¬ CHIn N := fun h ↦ hB (chIn_implies_boundingNumberEqAleph1In h)
   have hle : HasInjectionIn N (powersetIn N ZFSet.omega) (aleph2In N) := e2.symm ▸
     b3_ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
-      (b3_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hasInjectionIn_fsDomain_aleph2 hG
+      (b2_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hasInjectionIn_fsDomain_aleph2 hG
   have hcont : ContinuumEqAleph2In N :=
     ⟨hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hnCH,
       hle⟩
@@ -166,7 +165,7 @@ theorem realised_hechler_power_splitting :
   obtain ⟨P, G, hG, hccc, -, hc, hs, hB, hC, hU, hST, hS⟩ := exists_coded_hechler_extension M hCH
   have hp' := not_powerAleph1EqContinuumIn_of_extension M P hG (ccc_alephNatIn_eq M P hccc hG)
     hc.2 hp
-  exact ⟨M.extend P hG, holds_of_power (hechler_cell hc hs hB hC hU true (by simp [hp']))
+  exact ⟨M.extend P hG, holds_withTree_of_power (hechler_cell hc hs hB hC hU true (by simp [hp']))
     ⟨T, subset_genericExtension P hG.one_mem hT, hST T hT hTS⟩, hS.supportedSplittingIn⟩
 
 end UniverseProfile

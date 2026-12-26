@@ -11,7 +11,7 @@ public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Princip
 import TopologyByExample.Axioms.Independence.Club
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesCoding
 import TopologyByExample.Forcing.InternalForms.Alephs
-import all TopologyByExample.Forcing.LindelofCones.Sentences
+import TopologyByExample.Forcing.LindelofCones.Sentences
 
 /-!
 # The weak diamond on all stationary sets in a transitive model

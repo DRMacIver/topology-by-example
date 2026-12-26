@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Order.Filter.AtTopBot.Defs
 public import TopologyByExample.Forcing.Universe.Properties
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.FSRandom.Bounding
@@ -13,10 +14,11 @@ import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.Proper.LaverDecision
-import all TopologyByExample.Forcing.Layer010
+import TopologyByExample.Forcing.Layer010
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Order.Filter.Finite
 import Mathlib.Order.Interval.Finset.Nat
+import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
 # Uncountable `Q`-sets when the tower number is large
@@ -49,18 +51,6 @@ open TransitiveModel
 open scoped Filter
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
-
-private theorem pair_mem_pairSep {R : ZFSet.{u} → ZFSet.{u} → Prop} {X Y a b : ZFSet.{u}} :
-    ZFSet.pair a b ∈ ZFSet.pairSep R X Y ↔ a ∈ X ∧ b ∈ Y ∧ R a b := by
-  rw [ZFSet.mem_pairSep]
-  refine ⟨?_, fun ⟨ha, hb, h⟩ ↦ ⟨a, ha, b, hb, rfl, h⟩⟩
-  rintro ⟨a', ha, b', hb, he, h⟩
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  exact ⟨ha, hb, h⟩
-
-private theorem pair_apply {a b f x : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (hx : x ∈ a) :
-    ZFSet.pair x (apply f x) ∈ f :=
-  pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hx)
 
 /-! ### Rothberger's argument -/
 
@@ -355,12 +345,12 @@ private theorem eq_of_isFunc_of_subset {x s t m : ZFSet.{u}}
     exact (isFunction_of_isFunc hx).2 n b c (hsx hp) (htx hc) ▸ hc
   exact ZFSet.ext fun p ↦ ⟨fun h ↦ key hs ht hsx htx h, fun h ↦ key ht hs htx hsx h⟩
 
-private theorem isFunc_restrict {x : ZFSet.{u}} (hx : ZFSet.IsFunc ZFSet.omega (zfNat 2) x)
+theorem isFunc_restrict {x : ZFSet.{u}} (hx : ZFSet.IsFunc ZFSet.omega (zfNat 2) x)
     (n : ℕ) : ZFSet.IsFunc (zfNat n) (zfNat 2) (restrict x (zfNat n)) :=
   (mem_rndLevel (zfNat_mem_omega n)).mp (restrict_mem_rndLevel_of_cantor hx n)
 
 /-- Two different points have different restrictions to all large numbers. -/
-private theorem eventually_separated {x y : ZFSet.{u}}
+theorem eventually_separated {x y : ZFSet.{u}}
     (hx : ZFSet.IsFunc ZFSet.omega (zfNat 2) x) (hy : ZFSet.IsFunc ZFSet.omega (zfNat 2) y) :
     ∀ᶠ m : ℕ in Filter.atTop, ∀ s, ZFSet.IsFunc (zfNat m) (zfNat 2) s → s ⊆ x → s ⊆ y → x = y := by
   by_cases h : x ⊆ y
@@ -577,7 +567,7 @@ theorem isQSetIn_of_not_towerNumberEqAleph1In (ht : ¬ TowerNumberEqAleph1In M)
 /-! ### Existence -/
 
 /-- Cantor space is uncountable in `M`. -/
-private theorem not_isCountableIn_cantorRealsIn : ¬ IsCountableIn M (cantorRealsIn M) := by
+theorem not_isCountableIn_cantorRealsIn : ¬ IsCountableIn M (cantorRealsIn M) := by
   intro hc
   have hW : ZFSet.omega.{u} ∈ M := omega_mem
   have h1 : zfNat.{u} 1 ∈ M := trans hW (zfNat_mem_omega 1)

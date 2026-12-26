@@ -13,7 +13,7 @@ import TopologyByExample.Forcing.FillingAxiom.Model
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
 import TopologyByExample.Forcing.GenericLSpace.SpecialisingPoset
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # The systems of sequences of nodes in a finite support iteration
@@ -156,7 +156,7 @@ theorem nodeSystems_mem (h : IsSplittingNodes V S) : nodeSystems V S ∈ V := by
       (ZFSet.prod Seqs (finSets V))) : o ∈ objects V S b ↔ ZFSet.pair b o ∈ ZFSet.pairSep
         (fun b o ↦ o ∈ objects V S b) (aleph1In V)
           (ZFSet.prod (aleph1In V) (ZFSet.prod Seqs (finSets V))) := by
-    rw [Filling.pair_mem_pairSep]
+    rw [pair_mem_pairSep]
     exact ⟨fun h ↦ ⟨hb, ho, h⟩, fun h ↦ h.2.2⟩
   have h₂ : ZFSet.pairSep (fun b o ↦ o ∈ lefts V S b) (aleph1In V)
       (ZFSet.prod (ZFSet.prod (aleph1In V) (ZFSet.prod Seqs (finSets V)))
@@ -181,10 +181,10 @@ theorem nodeSystems_mem (h : IsSplittingNodes V S) : nodeSystems V S ∈ V := by
       ZFSet.prod (aleph1In V) (ZFSet.prod Seqs (finSets V)) := ZFSet.sep_subset
   exact family_mem hW hX hZ h₁ h₂ h₃ (fun b hb ↦ ⟨(hA hb).obj_mem, hOX, fun o ho ↦ hE hb ho⟩)
     (fun b hb ↦ ⟨(hA hb).left_mem, fun _ h ↦ prod_mono_left hOX (ZFSet.sep_subset h), fun o ho ↦ by
-      rw [Filling.pair_mem_pairSep]
+      rw [pair_mem_pairSep]
       exact ⟨fun h ↦ ⟨hb, ho, h⟩, fun h ↦ h.2.2⟩⟩)
     fun b hb ↦ ⟨(hA hb).right_mem, fun _ h ↦ prod_mono_left hOX (ZFSet.sep_subset h), fun o ho ↦ by
-      rw [Filling.pair_mem_pairSep]
+      rw [pair_mem_pairSep]
       exact ⟨fun h ↦ ⟨hb, ho, h⟩, fun h ↦ h.2.2⟩⟩
 
 /-- The members of a triple in the set of systems. -/

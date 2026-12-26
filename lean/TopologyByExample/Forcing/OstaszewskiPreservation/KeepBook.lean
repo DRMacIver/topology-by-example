@@ -12,9 +12,8 @@ import TopologyByExample.Forcing.Layer007
 import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.HereditaryRows.ListedBook
 import TopologyByExample.Forcing.QSetIteration.Hit
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.HechlerIteration.Poset
 
 /-!
 # Martin's axiom for the posets which keep a dense system
@@ -38,12 +37,12 @@ open TransitiveModel Runs CanjarIteration
 /-! ### Syntax -/
 
 /-- The sequence `υ` is bad for the sequence `ρ` of conditions. -/
-private def BadSeq (w T X W ρ υ : ZFSet.{u}) : Prop :=
+@[expose] def BadSeq (w T X W ρ υ : ZFSet.{u}) : Prop :=
   ZFSet.IsFunc W W υ ∧ ∀ c ∈ W, ∃ y ∈ W, ZFSet.pair c y ∈ υ ∧ c ∈ y ∧ ∃ x ∈ W, c ∈ x ∧ ∃ n ∈ w,
     ∀ c' ∈ W, ∀ y' ∈ W, ZFSet.pair c' y' ∈ υ → (∃ p ∈ W, ∃ p' ∈ W, ZFSet.pair c p ∈ ρ ∧
       ZFSet.pair c' p' ∈ ρ ∧ Meet W X p p') → ¬ Nb T x n y'
 
-private theorem delta0_badSeq (w T X W ρ υ : ℕ) : PureDelta0 (fun σ : ℕ → ZFSet.{u} ↦
+theorem delta0_badSeq (w T X W ρ υ : ℕ) : PureDelta0 (fun σ : ℕ → ZFSet.{u} ↦
     BadSeq (σ w) (σ T) (σ X) (σ W) (σ ρ) (σ υ)) :=
   (PureDelta0.isFunc W W υ).and (PureDelta0.ball W (PureDelta0.bex (W + 1)
     ((PureDelta0.pair_mem 1 0 (υ + 2)).and ((PureDelta0.mem 1 0).and (PureDelta0.bex (W + 2)
@@ -53,7 +52,7 @@ private theorem delta0_badSeq (w T X W ρ υ : ℕ) : PureDelta0 (fun σ : ℕ �
             ((PureDelta0.pair_mem 3 0 (ρ + 8)).and (delta0_meet (W + 8) (X + 8) 1 0))))).imp
               (delta0_nb (T + 6) 3 2 0).not)))))))))))
 
-private theorem badSeq_iff {T X W ρ υ : ZFSet.{u}} (hρ : ZFSet.IsFunc W W ρ) :
+theorem badSeq_iff {T X W ρ υ : ZFSet.{u}} (hρ : ZFSet.IsFunc W W ρ) :
     BadSeq ZFSet.omega T X W ρ υ ↔
       IsBad W T υ fun c c' ↦ Meet W X (apply ρ c) (apply ρ c') := by
   have hρi := isFunction_of_isFunc hρ
@@ -270,7 +269,7 @@ theorem exists_keep_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) (hT : T ∈ M.ca
     unfold Keeps at this
     rwa [h1K (B.index_lt hα) hK, h1N] at this
   obtain ⟨H, hH, hHs, hH0, hHu, hHd, hHm⟩ :=
-    b3_fsIter_stage_generic_filter M B.mem B.func hα (hgood α hα) hG
+    fsIter_stage_generic_filter M B.mem B.func hα (hgood α hα) hG
   rw [show fsEvalRel M.carrier (apply B.f α) _ = val G σ from hrel] at hHu hHd hHm
   obtain ⟨H', hH', h3, h4, h5, h6, h7⟩ := b3_fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlπ hED hH hHs
     hH0 hHd fun γ hγ ↦ by

@@ -54,7 +54,7 @@ theorem of_pred {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
       Happens (apply A t) x.val z ↔ w t x = z := by
     by_cases hz : z ∈ T
     · rw [eq t hu, ← he t hu x z hz]
-      exact exists_congr fun p ↦ and_congr_right fun h ↦ Filling.pair_mem_pairSep.trans
+      exact exists_congr fun p ↦ and_congr_right fun h ↦ pair_mem_pairSep.trans
         ((and_iff_right (x.property.subset h)).trans (and_iff_right hz))
     exact iff_of_false (fun ⟨_, _, h⟩ ↦ hz ((hc t hu).parts h).2)
       (fun e ↦ hz (e ▸ hw t hu x))

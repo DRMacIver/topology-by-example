@@ -28,16 +28,8 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel TreeIterLocal TreeIterSchedule
 
-theorem pureDelta0_dom_eq (i j : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} => dom (ρ i) = ρ j) :=
-  ((PureDelta0.ball_dom i (PureDelta0.mem 0 (j + 1))).and
-    (PureDelta0.ball j (PureDelta0.mem_dom 0 (i + 1)))).of_iff fun ρ => by
-      simp only [envCons_zero, envCons_succ]
-      exact ⟨fun ⟨h1, h2⟩ => ZFSet.ext fun a => ⟨h1 a, h2 a⟩,
-        fun h => ⟨fun a ha => h ▸ ha, fun a ha => h.symm ▸ ha⟩⟩
-
 /-- A level of a normal binary Souslin tree is countable in `M`. -/
-private theorem isCountableIn_treeLevel {N : Set ZFSet.{u}} [TransitiveModel N] {T α : ZFSet.{u}}
+theorem isCountableIn_treeLevel {N : Set ZFSet.{u}} [TransitiveModel N] {T α : ZFSet.{u}}
     (hTM : T ∈ N) (hT : IsBinarySouslinTreeIn N T) (hα : α ∈ aleph1In N) :
     IsCountableIn N (ZFSet.sep (fun t => dom t = α) T) := by
   have hαM : α ∈ N := trans aleph1In_mem hα
@@ -60,7 +52,7 @@ private theorem isCountableIn_treeLevel {N : Set ZFSet.{u}} [TransitiveModel N] 
 
 /-- The initial segment `T_{< δ} = { t ∈ T | dom t ∈ δ }` of a normal binary Souslin tree is
 countable in `M` whenever `δ ∈ ω₁^M`. -/
-private theorem isCountableIn_treeBelow {N : Set ZFSet.{u}} [TransitiveModel N] {T δ : ZFSet.{u}}
+theorem isCountableIn_treeBelow {N : Set ZFSet.{u}} [TransitiveModel N] {T δ : ZFSet.{u}}
     (hTM : T ∈ N) (hT : IsBinarySouslinTreeIn N T) (hδ : δ ∈ aleph1In N) :
     IsCountableIn N (ZFSet.sep (fun t => dom t ∈ δ) T) := by
   have hδM : δ ∈ N := trans aleph1In_mem hδ
@@ -386,7 +378,7 @@ private theorem extend_antichain_maximal {N : Set ZFSet.{u}} [TransitiveModel N]
         hCompOfCompat (ZFSet.mem_sep.mp (hBW hbB)).1 ht hcomp.symm⟩
 
 /-- Helper: if `x ∈ N` where `N ≺ H(θ)^M` is a countable elementary submodel, then `dom x ∈ N`. -/
-private theorem elemSubmodel_dom_mem {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem elemSubmodel_dom_mem {M : Set ZFSet.{u}} [TransitiveModel M]
     {θ N x : ZFSet.{u}} (hm : PPointLimit.Model M θ N) (hxN : x ∈ N) :
     dom x ∈ N := by
   have hHTrans := heredCardLtIn_isTransitive hm.mem hm.regular.1
@@ -557,7 +549,7 @@ private theorem treeIter_souslin_submodel (M : CTM.{u})
 omit [TreeIteration.{u}] in
 /-- Helper: for a countable elementary submodel `N ≺ H(θ)^M`, `δ = N ∩ ω₁^M` is a countable
 ordinal in `ω₁^M` and level `T_δ` admits a surjection `enumT : ω ↠ T_δ` in `M`. -/
-private theorem treeIter_souslin_level_enum (M : CTM.{u}) {T θ N : ZFSet.{u}}
+theorem treeIter_souslin_level_enum (M : CTM.{u}) {T θ N : ZFSet.{u}}
     (hTM : T ∈ M.carrier) (hT : IsBinarySouslinTreeIn M.carrier T)
     (hm : PPointLimit.Model M.carrier θ N) :
     let δ := ZFSet.sep (fun α => α ∈ N) (aleph1In M.carrier)
@@ -951,6 +943,5 @@ theorem treeIter_preserves_of_souslinDense (M : CTM.{u})
     obtain ⟨f, hfM, hfInj⟩ := isCountableIn_treeBelow hTM hT hδ1
     exact ⟨f, hSub hfM, hfInj⟩
   exact isCountableIn_of_subset hAMG (hSub hBelowM) hSubBelow hBelowCtbl
-
 
 end TopologyByExample.Forcing

@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.CreatureModel.Iteration
 public import TopologyByExample.Forcing.SilverModels.FreeStages
 public import TopologyByExample.Forcing.FilterLaver.StepFilled
 public import TopologyByExample.Forcing.FilterLaver.SoleFormula
-import all TopologyByExample.Forcing.FilterLaver.Filled
+import TopologyByExample.Forcing.FilterLaver.Filled
 import TopologyByExample.Forcing.PartitionForcing.Different.Avoid
 import TopologyByExample.Forcing.ProperModels.LimitStages
 

@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.RandomSouslin.Bounding.Bins
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
 import Mathlib.MeasureTheory.Measure.SeparableMeasure
-import all TopologyByExample.Forcing.RandomSouslin.Destroy
+import TopologyByExample.Forcing.RandomSouslin.Destroy
 
 /-!
 # Unions of regular sets and level sets of conditional expectations

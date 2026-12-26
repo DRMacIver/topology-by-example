@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.SouslinFree.Countable.Iterand
 public import TopologyByExample.Forcing.LaverHitting.Master
-import all TopologyByExample.Forcing.LaverHitting.Master
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 
 /-!

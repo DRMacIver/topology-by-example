@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.HechlerQSet.Poset
 import TopologyByExample.Forcing.Internal.Selector
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.HechlerIteration.Step
-import all TopologyByExample.Forcing.HechlerQSet.Poset
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.HechlerIteration.Step
+import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # The Laver-Prikry poset of a filter
@@ -104,7 +104,8 @@ theorem exists_isCopy (hCH : CHIn N) (hFM : F ∈ N)
   have hR : R ∈ N := by
     have hraw := PureDelta0.bex.{u} 1 (PureDelta0.bex 2 ((PureDelta0.isPair 1 0 2).and
       (PureDelta0.bex 4 (PureDelta0.bex 5 (PureDelta0.bex 7 (PureDelta0.bex 8
-        ((code 5 3 1 10).and ((code 4 2 0 10).and (delta0_ale 11 8 2 3 1 0)))))))))
+        ((pair_pair_mem 5 3 1 10).and ((pair_pair_mem 4 2 0 10).and (delta0_ale 11 8 2 3 1
+          0)))))))))
     refine sep_mem_of_definable ((hraw.toDefinable1 (M := N) [aleph1In N, FS, F, e, ZFSet.omega]
       fun z hz ↦ ?_).of_iff fun p hp ↦ ?_) (prod_mem h1 h1)
     · simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
@@ -145,7 +146,7 @@ theorem isSigmaCentredIn_of_copy (h : IsCopy F R O e) (hFM : F ∈ N) (hz : ∅ 
   let C (s : ZFSet.{u}) := ZFSet.sep (fun ξ ↦ ∃ φ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) P.P
   have hC {s : ZFSet.{u}} (hs : s ∈ FS.{u}) : C s ∈ powersetIn N P.P := by
     refine (mem_powersetIn P.P_mem).mpr ⟨?_, ZFSet.sep_subset⟩
-    have hraw := PureDelta0.bex.{u} 1 (code 1 3 0 4)
+    have hraw := PureDelta0.bex.{u} 1 (pair_pair_mem 1 3 0 4)
     refine sep_mem_of_definable ((hraw.toDefinable1 (M := N) [F, s, e]
       fun z hz ↦ ?_).of_iff fun p hp ↦ ?_) P.P_mem
     · simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
@@ -157,7 +158,7 @@ theorem isSigmaCentredIn_of_copy (h : IsCopy F R O e) (hFM : F ∈ N) (hz : ∅ 
       (ZFSet.prod FS (powersetIn N P.P))
   have hg : g ∈ N := by
     have hraw := PureDelta0.bex.{u} 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-      (PureDelta0.ball 5 ((PureDelta0.mem 0 1).iff (PureDelta0.bex 7 (code 1 3 0 9))))))
+      (PureDelta0.ball 5 ((PureDelta0.mem 0 1).iff (PureDelta0.bex 7 (pair_pair_mem 1 3 0 9))))))
     refine sep_mem_of_definable ((hraw.toDefinable1 (M := N) [FS, powersetIn N P.P, P.P, F, e]
       fun z hz ↦ ?_).of_iff fun p hp ↦ ?_) (prod_mem hFS hQ)
     · simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
@@ -199,7 +200,7 @@ theorem isSigmaCentredIn_of_copy (h : IsCopy F R O e) (hFM : F ∈ N) (hz : ∅ 
         exact (ZFSet.notMem_empty _ hi).elim
       | succ k ih =>
         intro B hB hBC g hg hgB
-        obtain ⟨η, hη, h1, h2, h3⟩ := b3_isBijection_sdiff_singleton hB hg hgB
+        obtain ⟨η, hη, h1, h2, h3⟩ := isBijection_sdiff_singleton hB hg hgB
         obtain ⟨ξ, hξ, hle⟩ := ih _ h1 (fun x hx ↦ hBC (ZFSet.mem_sdiff.mp hx).1) _ h2 h3
         obtain ⟨hξP, φ, hφ, hcξ⟩ := ZFSet.mem_sep.mp hξ
         obtain ⟨hηP, ψ, hψ, hcη⟩ := ZFSet.mem_sep.mp (hBC hη)

@@ -101,19 +101,6 @@ section Definable
 
 variable {Ex Ee : ZFSet.{u}} {i : (ℕ → ZFSet.{u}) → ℕ × ℕ} {l n : (ℕ → ZFSet.{u}) → ℕ}
 
-private theorem copy_def (hx : Ex ∈ W.carrier) (he : Ee ∈ W.carrier) (k : ℕ)
-    (hi : Term W.carrier i) (hl : Term W.carrier l) (hn : Term W.carrier n) :
-    DefinablePred W.carrier (fun ρ ↦ Copy Q Ex Ee (ρ k) (i ρ) (l ρ) (n ρ)) := by
-  have h1 : DefinablePred W.carrier (fun ρ : ℕ → ZFSet.{u} ↦ Q.Le (ρ 0) (ρ (k + 1)) →
-      ZFSet.pair (ρ 0) (en ((i fun n ↦ ρ (n + 1)).2, n fun n ↦ ρ (n + 1))) ∉ Ee ∧
-        ZFSet.pair (ρ 0) (en (l fun n ↦ ρ (n + 1))) ∉ Ex) :=
-    .imp (Q.delta0_le 0 (k + 1)).toDefinable
-      (.and (.not (pair_en_def he 0 (.prodMk hi.shift.snd hn.shift)))
-        (.not (pair_en_def hx 0 hl.shift)))
-  exact .and (pair_en_def he k (.prodMk hi.fst hn))
-    (.or (.and (pair_en_def he k (.prodMk hi.snd hn)) (pair_en_def hx k hl))
-      (.ball_const trans Q.P_mem h1))
-
 /-- The condition `r` refutes the copying of `l` to `n`: no stronger condition decides it
 positively. -/
 private def Refutes (Q : ForcingPoset W.carrier) (Ex Ee r : ZFSet.{u}) (i : ℕ × ℕ) (l n : ℕ) :
@@ -127,17 +114,6 @@ private theorem refutes_def (hx : Ex ∈ W.carrier) (he : Ee ∈ W.carrier) (k :
       ¬ Copy Q Ex Ee (ρ 0) (i fun n ↦ ρ (n + 1)) (l fun n ↦ ρ (n + 1)) (n fun n ↦ ρ (n + 1))) :=
     .imp (Q.delta0_le 0 (k + 1)).toDefinable (copy_def hx he 0 hi.shift hl.shift hn.shift).not
   exact .ball_const trans Q.P_mem h1
-
-private theorem copies_def (hx : Ex ∈ W.carrier) (he : Ee ∈ W.carrier) (k : ℕ)
-    (hi : Term W.carrier i) (hl : Term W.carrier l) (hn : Term W.carrier n) :
-    DefinablePred W.carrier (fun ρ ↦ Copies Q Ex Ee (ρ k) (i ρ) (l ρ) (n ρ)) := by
-  have h1 : DefinablePred W.carrier (fun ρ : ℕ → ZFSet.{u} ↦ Q.Le (ρ 0) (ρ (k + 1)) →
-      ¬ Refutes Q Ex Ee (ρ 0) (i fun n ↦ ρ (n + 1)) (l fun n ↦ ρ (n + 1))
-        (n fun n ↦ ρ (n + 1))) :=
-    .imp (Q.delta0_le 0 (k + 1)).toDefinable (refutes_def hx he 0 hi.shift hl.shift hn.shift).not
-  refine DefinablePred.of_iff (.ball_const trans Q.P_mem h1) fun ρ _ ↦ ?_
-  simp only [Refutes, Copies, not_forall, not_not, exists_prop]
-  exact Iff.rfl
 
 end Definable
 

@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.PointKept.Rows
 import TopologyByExample.Forcing.FilterMiller.Coding
 import TopologyByExample.Forcing.MeasuredModel.Family
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import all TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # The splitting posets preserve covering by narrow tests

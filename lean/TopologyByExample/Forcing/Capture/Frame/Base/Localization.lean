@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Stored
 public import TopologyByExample.Forcing.CreatureQSet.Params
-import all TopologyByExample.Forcing.CreatureQSet.Params
 
 /-!
 # Localization with parameters

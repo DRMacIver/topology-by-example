@@ -62,7 +62,7 @@ theorem exists_isFreeBook {b : ZFSet.{u}} (hb : b ∈ M.carrier)
   have hb' : b' ∈ M.carrier :=
     pairSep_mem (by unfold R Third Last; zfdef) h2 PartitionForcing.small_mem
   have hm {β z : ZFSet.{u}} : ZFSet.pair β z ∈ b' ↔ β ∈ aleph2In M.carrier ∧
-      z ∈ PartitionForcing.Small M.carrier ∧ R β z := Filling.pair_mem_pairSep
+      z ∈ PartitionForcing.Small M.carrier ∧ R β z := pair_mem_pairSep
   refine ⟨b', hb', ⟨fun z hz ↦ ?_, fun β hβ ↦ ?_⟩, fun x hx α hα ↦ ?_⟩
   · obtain ⟨β, hβ, x, hx, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hβ, hx⟩

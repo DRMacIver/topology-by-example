@@ -11,9 +11,9 @@ import TopologyByExample.Forcing.PPoint.LimitDense
 import TopologyByExample.Forcing.PPoint.LimitPairs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.Iteration.Succ
-import all TopologyByExample.Forcing.ProperPreservation.Iterate
+import TopologyByExample.Forcing.ProperPreservation.Iterate
 
 /-!
 # The Laver property modulo a P-point at limit stages

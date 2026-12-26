@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerSplitting.Combine
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -106,7 +106,7 @@ theorem Twin.glue (hα : B.Index α) (hδ : B.Index δ) (hs : δ ⊆ α)
     · exact h'.same β hβ (((hO.mem hβ).notMem_iff_subset hO').mp hβδ)
 
 /-- All relations of the iteration in one set of the ground model. -/
-private theorem exists_flat (B : Book M) (hα : B.Index α) : ∃ F ∈ M.carrier,
+theorem exists_flat (B : Book M) (hα : B.Index α) : ∃ F ∈ M.carrier,
     ∀ β ∈ α, ∀ ξ ∈ aleph1In M.carrier, ∀ n ∈ aleph1In M.carrier, ∀ t,
       ZFSet.pair (ZFSet.pair (ZFSet.pair β ξ) n) t ∈ F ↔
         t ∈ fsDomain M.carrier β ∧ t ∈ apply (apply B.f β) (ZFSet.pair ξ n) := by

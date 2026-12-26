@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 public import TopologyByExample.Forcing.CompactPoints.Principle
-import all TopologyByExample.Forcing.SequentialModels.FarRelationIn
 import TopologyByExample.Forcing.InternalForms.Alephs
 import TopologyByExample.Forcing.InternalForms.Codes
 
@@ -126,6 +125,9 @@ section Universe
 
 open Set UniverseCode
 
+private noncomputable abbrev P := nat.pow
+private noncomputable abbrev W := ord aleph1In_univ
+
 private theorem isUltraOn_iff {U : ZFSet.{0} → Prop} :
     IsUltraOn ZFSet.omega (powersetIn univ ZFSet.omega) U ↔
       ∃ v : Ultrafilter ℕ, ∀ A, U (P.enc A) ↔ A ∈ v := by
@@ -175,7 +177,7 @@ private theorem isSeqCompactFamily_iff
       ∀ s : ℕ → Set ℕ, ∃ b : Set ℕ, b.Infinite ∧ ∃ x, ∀ A B, far R A B → A ∈ y x →
         ∃ k, ∀ n ∈ b, k < n → B ∉ y (s n) := by
     refine nat.all_rel_iff nat fun s ↦ P.ex_iff.trans (exists_congr fun b ↦
-      and_congr unbounded_iff ?_)
+      and_congr unbounded_enc_iff ?_)
     have ht {n : ℕ} {t : Set ℕ} : (∀ m ∈ ZFSet.omega, m ∈ P.enc t ↔
         ZFSet.pair (nat.enc n) m ∈ s) ↔ t = nat.rel nat s n :=
       nat.all_iff.trans (Iff.trans (forall_congr' fun _ ↦ iff_congr nat.enc_mem Iff.rfl)

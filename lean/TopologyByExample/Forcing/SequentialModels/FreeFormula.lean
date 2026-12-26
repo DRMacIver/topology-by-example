@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.SequentialModels.LeastOrder
 public import TopologyByExample.Forcing.SequentialModels.GuessedRelations
 public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
 import TopologyByExample.Forcing.CoherentTree.Truth
-import all TopologyByExample.Forcing.SequentialModels.FarRelationIn
+import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 
 /-!
 # A formula for posets which add free sequences

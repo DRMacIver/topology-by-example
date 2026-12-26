@@ -89,7 +89,7 @@ If all given families could be treated, t > aleph1 and 2^aleph1 = c would follow
 
 **Does the iteration behind `exists_ctm_model7b_predicts` work without CH? No.** Read in `Forcing/RandomExtension/Borel.lean` and `Forcing/Examples/SigmaCentredModel7b.lean`. CH of the ground (`hCH1`) is used twice.
  1. `b3_exists_book7b` needs it through `b3_exists_stage7b_nicePreorder` and `b3_stage7b_dense_localGood`: CH holds at every stage below omega2, so there are an ultrafilter enumerated by omega1 and all functions enumerated by omega1 (`b3_exists_nonprincipal_ultrafilter_of_ch`, `b3_exists_surj_aleph1_uf_funs`). The conditions, with **all** of U and omega^omega, are then coded by omega1.
- 2. `b3_ch_ccc_powerset_omega_bound` with `b3_hasInjectionIn_funsIn_omega_aleph2_of_ch` gives c <= aleph2.
+ 2. `b3_ch_ccc_powerset_omega_bound` with `b2_hasInjectionIn_funsIn_omega_aleph2_of_ch` gives c <= aleph2.
 The second use is only a count. The first is essential: `fsIterPoset` takes names of preorders on omega1 (`fsNicePreorders`). Nothing else in the proof uses CH: 2^aleph1 > c comes from aleph3 subsets of omega1 in the ground, and the tree from sigma-centredness.
 
 **No dense subset helps in Theorem A.** If D is dense in Hechler forcing, the functions f with (s,f) in D for some s are a dominating family. So |D| >= d, and d = aleph3 in V_0, because of the aleph3 Cohen reals. If D is dense in M(U), the sets A with (s,A) in D generate U together with the cofinite sets, so |D| >= the character of U, which is at least cov(M) = aleph3 in V_0. So already the first step does not fit on omega1 (or on omega2).

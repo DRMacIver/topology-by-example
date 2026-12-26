@@ -14,9 +14,9 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionPromise.Decisive
 import TopologyByExample.Forcing.Miller.Stage
 import TopologyByExample.Forcing.Boolean.Inclusion
-import all TopologyByExample.Forcing.TreePoset.Stage
-import all TopologyByExample.Forcing.QSetIteration.Truth
-import all TopologyByExample.Forcing.Examples.LaverModel
+import TopologyByExample.Forcing.QSetIteration.Truth
+import TopologyByExample.Forcing.Examples.LaverModel
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # The forcing with promises as an iterand
@@ -361,7 +361,7 @@ open ProperIteration
 theorem supplies_promise :
     Supplies (promiseSpec M hκ ho) fun N Q ↦ Q = promisePoset N.carrier := by
   intro β _ P ho Q h₁ h₂ h₃ K hK
-  refine ForcingPoset.eq_of_data ?_ ?_ ?_
+  refine ForcingPoset.ext_fields ?_ ?_ ?_
   · exact (Q.eval_P hK).trans (h₁ ▸ val_stageQP M P ho hK)
   · exact (Q.eval_le hK).trans (h₂ ▸ val_stageQle M P ho hK)
   · exact (Q.eval_one hK).trans (h₃ ▸ val_stageOne (ho ▸ hK.one_mem))

@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.FormulaMeta.ElemTactic
 import TopologyByExample.Forcing.Examples.CohenGaps
 import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Primitive recursive functions in an elementary submodel
@@ -64,11 +65,6 @@ theorem Shape.mem (s : Shape) (r : ℕ) :
     PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦ s.eval ρ ∈ ρ r :=
   (PureDelta0.bex r s.eq).of_iff fun _ ↦ ⟨fun ⟨_, h, he⟩ ↦ he ▸ h, fun h ↦ ⟨_, h, rfl⟩⟩
 
-/-- A pair with a pair in the second coordinate. -/
-theorem pure_right (a b c r : ℕ) : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
-    ZFSet.pair (ρ a) (ZFSet.pair (ρ b) (ρ c)) ∈ ρ r :=
-  (Shape.node (.var a) (.node (.var b) (.var c))).mem r
-
 /-- A pair with a triple in the second coordinate. -/
 theorem pure_entry (p t i y r : ℕ) : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
     ZFSet.pair (ρ p) (ZFSet.pair (ZFSet.pair (ρ t) (ρ i)) (ρ y)) ∈ ρ r :=
@@ -94,7 +90,7 @@ theorem ElemModel.exists_graph {V : Set ZFSet.{u}} [TransitiveModel V] {θ K : Z
         ZFSet.pair (ZFSet.pair a b) c ∈ G ↔ ∃ n ∈ ZFSet.omega.{u},
           ZFSet.pair u (ZFSet.pair n a) ∈ T ∧ ZFSet.pair v (ZFSet.pair n b) ∈ T ∧
             ZFSet.pair w (ZFSet.pair n c) ∈ T := by
-    elem_witness [rnd_pureDelta0_pairPairMem, pure_right]
+    elem_witness [rnd_pureDelta0_pairPairMem, pair_pair_mem]
     let R x := ∃ a ∈ ZFSet.omega.{u}, ∃ b ∈ ZFSet.omega.{u}, ∃ c ∈ ZFSet.omega.{u},
       x = ZFSet.pair (ZFSet.pair a b) c ∧ ∃ n ∈ ZFSet.omega.{u},
         ZFSet.pair u (ZFSet.pair n a) ∈ T ∧ ZFSet.pair v (ZFSet.pair n b) ∈ T ∧

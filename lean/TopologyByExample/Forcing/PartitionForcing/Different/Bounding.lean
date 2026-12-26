@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Approx
 public import TopologyByExample.Forcing.PartitionForcing.Different.Reflect
-import all TopologyByExample.Forcing.PartitionForcing.Approx
 import Mathlib.Data.Set.Finite.Lattice
 
 /-!

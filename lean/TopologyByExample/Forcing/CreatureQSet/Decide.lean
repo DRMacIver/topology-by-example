@@ -141,11 +141,11 @@ structure Fronted (D : Params M) (T 𝒟 : ZFSet.{u}) (n₀ : ℕ) (s r : ZFSet.
   front : ∃ L ≥ lh s, ∀ v ∈ r, lh v = L → cone r v ∈ 𝒟
 
 /-- The definition of fronts in the model. -/
-private def FrontedOn (D : Params M) (T 𝒟 n s r : ZFSet.{u}) : Prop :=
+def FrontedOn (D : Params M) (T 𝒟 n s r : ZFSet.{u}) : Prop :=
   (∀ v ∈ r, s ⊆ v → dom v ∈ T → ZFSet.pair (dom v) (ZFSet.pair n (lab r v)) ∈ D.β) ∧
     ∃ L ∈ ZFSet.omega.{u}, dom s ⊆ L ∧ ∀ v ∈ r, dom v = L → cone r v ∈ 𝒟
 
-private theorem frontedOn_iff {r : ZFSet.{u}} (hr : D.IsTree r) (hs : s ∈ r) :
+theorem frontedOn_iff {r : ZFSet.{u}} (hr : D.IsTree r) (hs : s ∈ r) :
     FrontedOn D T 𝒟 (zfNat n₀) s r ↔ D.Fronted T 𝒟 n₀ s r := by
   have hsub {v : ZFSet.{u}} (hv : v ∈ r) : lab r v ⊆ zfNat (D.N (lh v)) := fun d hd ↦ by
     obtain ⟨k, rfl⟩ := mem_omega_iff.mp (ZFSet.mem_sep.mp hd).1

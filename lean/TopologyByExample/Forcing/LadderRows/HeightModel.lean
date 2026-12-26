@@ -9,9 +9,9 @@ public import TopologyByExample.Forcing.TreePoset.Model
 public import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Unpredictable.GoodModel
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.Unpredictable.GoodModel
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Countable elementary submodels with height in a stationary set

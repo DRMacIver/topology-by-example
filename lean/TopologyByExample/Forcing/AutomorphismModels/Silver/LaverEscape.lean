@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 public import TopologyByExample.Forcing.Proper.Laver
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.LaverHitting.Master
+import TopologyByExample.Forcing.LaverHitting.Master
 
 /-!
 # Laver forcing keeps escapes

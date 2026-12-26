@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.Capture.Mixed.Threads.Tags
 
 /-!
@@ -45,8 +44,8 @@ theorem tag (ha : a ∈ Q.P) : ZFSet.pair i a ∈ h.poset.P :=
 /-- Decoding reflects and preserves comparison. -/
 theorem le (hp : p ∈ h.poset.P) (hq : q ∈ h.poset.P) :
     h.poset.Le p q ↔ Q.Le (h.read p) (h.read q) :=
-  ⟨fun hl ↦ (h.compare_iff hp hq).mp (Filling.pair_mem_pairSep.mp hl).2.2,
-    fun hl ↦ Filling.pair_mem_pairSep.mpr ⟨hp, hq, (h.compare_iff hp hq).mpr hl⟩⟩
+  ⟨fun hl ↦ (h.compare_iff hp hq).mp (pair_mem_pairSep.mp hl).2.2,
+    fun hl ↦ pair_mem_pairSep.mpr ⟨hp, hq, (h.compare_iff hp hq).mpr hl⟩⟩
 
 /-- Decoding is order preserving. -/
 theorem mono (hl : h.poset.Le p q) : Q.Le (h.read p) (h.read q) :=

@@ -58,7 +58,7 @@ theorem exists_realizes (a : P.ElementName S) (hs : S ∈ M.carrier) :
       a.name.isName (isName_check P.one_mem_P t)
     rw [val_check x.property.one_mem] at he
     refine Iff.trans ?_ he.symm
-    exact exists_congr fun p ↦ and_congr_right fun hp ↦ Filling.pair_mem_pairSep.trans
+    exact exists_congr fun p ↦ and_congr_right fun hp ↦ pair_mem_pairSep.trans
       ((and_iff_right (x.property.subset hp)).trans (and_iff_right ht))
   exact iff_of_false (fun ⟨_, _, hp⟩ ↦ ht (hc.parts hp).2) (fun h ↦ ht (h ▸ a.mem x))
 

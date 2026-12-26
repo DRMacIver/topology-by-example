@@ -219,7 +219,7 @@ theorem Avoiding.not_ch (h : Avoiding K) : ¬CHIn K := by
   have hthin : IsThin K (aleph1In K) R rndBinSeqs.{u} := by
     refine ⟨rndBinSeqs_isSacksTree, fun i hi t ht ↦ ?_⟩
     have h0 := snoc_mem_rndBinSeqs ht empty_mem_zfNat_two
-    have h1 := snoc_mem_rndBinSeqs ht one_mem_zfNat_two
+    have h1 := snoc_mem_rndBinSeqs ht zfNat_one_mem_two
     have hsub (b : ZFSet.{u}) : t ⊆ snoc t b := fun _ h ↦ mem_snoc.mpr (.inr h)
     by_cases h : ZFSet.pair i (snoc t ∅) ∈ R
     · refine ⟨_, h1, hsub _, fun h' ↦ ?_⟩

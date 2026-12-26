@@ -9,11 +9,10 @@ public import TopologyByExample.Forcing.Examples.RandomCichonBase
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.FieldSimp
-import all TopologyByExample.Forcing.Examples.CichonCohen
-import all TopologyByExample.Forcing.Examples.CichonInternal
-import all TopologyByExample.Forcing.Examples.ModelProfiles
-import all TopologyByExample.Forcing.Examples.RandomCichonBase
-import all TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.Examples.CichonInternal
+import TopologyByExample.Forcing.Examples.ModelProfiles
+import TopologyByExample.Forcing.Examples.RandomModel
 
 /-!
 # Random-Real Cichoń Certifications and Four-Universe Separation
@@ -55,7 +54,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 /-- Complement-density injection predicate inside `M`: asserts
 `HasInjectionIn M (Fac × (L_L \ U)) L_L`, witnessed in `𝒫^M((FacBound × rndBinSeqs) × rndBinSeqs)`.
 -/
-private def rndComplInj (M : Set ZFSet.{u}) [TransitiveModel M]
+def rndComplInj (M : Set ZFSet.{u}) [TransitiveModel M]
     (FacBound Fac L U : ZFSet.{u}) : Prop :=
   let B := rndBinSeqs.{u}
   let ZSet := ZFSet.prod FacBound B
@@ -209,7 +208,7 @@ private theorem rndComplInj_iff {FacBound Fac U : ZFSet.{u}} {c L : ℕ}
 
 /-- Special case 1 of `rndComplInj`: `Fac = zfNat (k + 1)` encodes
 `k * 2^n ≤ (k + 1) * |S ∩ L_n|`. -/
-private theorem rndComplInj_null_iff {FacBound S : ZFSet.{u}} {k n : ℕ}
+theorem rndComplInj_null_iff {FacBound S : ZFSet.{u}} {k n : ℕ}
     (hFBM : FacBound ∈ M) (hSub : zfNat.{u} (k + 1) ⊆ FacBound) (hSM : S ∈ M) :
     rndComplInj M FacBound (zfNat.{u} (k + 1)) (zfNat.{u} n) S ↔
       k * 2 ^ n ≤ (k + 1) * (rndLevelSet S n).card := by
@@ -301,7 +300,7 @@ private theorem rndComplInj_exhaust_iff {U : ZFSet.{u}} {m n L : ℕ}
     exact_mod_cast hR
 
 /-- **Any dense family on a fixed support `e_I` is predense in all of `randomPoset M κ`**. -/
-private theorem rnd_predense_of_dense_on_eI {κ e_I S : ZFSet.{u}}
+theorem rnd_predense_of_dense_on_eI {κ e_I S : ZFSet.{u}}
     (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ)
     (he_IF : e_I ∈ TransitiveModel.funsIn M ZFSet.omega.{u} κ)
     (he_IInj : IsInjection ZFSet.omega.{u} κ e_I) (hCovI : ZFSet.omega.{u} ⊆ ran e_I)
@@ -462,7 +461,7 @@ private theorem rndMeas_le_of_eventually_level_sub {A B : ZFSet.{u}}
 
 /-- Helper: `PureDelta0` predicate expressing `s ∈ rndPullbackTree e_I e R`:
 env indices `0=s, 1=ω, 2=R, 3=e_I, 4=e, 5=zfNat 2`. -/
-private theorem rnd_pureDelta0_memPullback :
+theorem rnd_pureDelta0_memPullback :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       ∀ n ∈ ρ 1, ∃ t ∈ ρ 2, dom t = n ∧
         ∀ j ∈ dom (ρ 0), ∀ i ∈ n, ∀ x ∈ ran (ρ 3),
@@ -1766,7 +1765,7 @@ private theorem rnd_avoid_nullCode_level_meas {κ e₀ T₀ e_I e Φ : ZFSet.{u}
     linarith
 
 /-- `rndPullbackTree e₁ e₂ A` is always downward-closed (a binary tree). -/
-private theorem rndPullbackTree_isTree (e₁ e₂ A : ZFSet.{u}) :
+theorem rndPullbackTree_isTree (e₁ e₂ A : ZFSet.{u}) :
     rndIsTree (rndPullbackTree e₁ e₂ A) := by
   refine ⟨fun _ h => (ZFSet.mem_sep.mp h).1, fun t ht l hlW hlt => ?_⟩
   obtain ⟨htB, htSpec⟩ := ZFSet.mem_sep.mp ht
@@ -2524,7 +2523,7 @@ private theorem rndReal_exists_forcesSeq (M : CTM.{u}) {κ π α : ZFSet.{u}}
 relation `(k, s) ↦ s ∈ c(k)` is represented by a nice antichain map `Φ : (ω × 2^{<ω}) → A(P)`
 supported on `ran e_I` disjoint from `J_α = { π(α, n) | n ∈ ω }`, then `rndReal α` avoids the
 null set coded by `c`. -/
-private theorem rndReal_avoids_nullCode (M : CTM.{u}) {κ π α e_I Φ c : ZFSet.{u}}
+theorem rndReal_avoids_nullCode (M : CTM.{u}) {κ π α e_I Φ c : ZFSet.{u}}
     (hκM : κ ∈ M.carrier) (hωκ : ZFSet.omega.{u} ⊆ κ)
     (hπM : π ∈ M.carrier) (hπInj : IsInjection (ZFSet.prod κ ZFSet.omega.{u}) κ π) (hακ : α ∈ κ)
     (he_IF : e_I ∈ TransitiveModel.funsIn M.carrier ZFSet.omega.{u} κ)
@@ -2683,7 +2682,7 @@ private theorem rndReal_avoids_nullCode (M : CTM.{u}) {κ π α e_I Φ c : ZFSet
 
 /-- Helper: given a pairing injection `π : κ × ω ↪ κ` and a subset `J ∈ M` injecting into `lam`,
 the set of coordinates `α ∈ A` whose `π`-block meets `J` lies in `M` and injects into `lam`. -/
-private theorem rnd_bad_coords_inj {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem rnd_bad_coords_inj {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ π A J lam : ZFSet.{u}}
     (hκM : κ ∈ M) (hπM : π ∈ M) (hπInj : IsInjection (ZFSet.prod κ ZFSet.omega.{u}) κ π)
     (hAM : A ∈ M) (hJM : J ∈ M) (hLamM : lam ∈ M) (hJInj : HasInjectionIn M J lam) :
@@ -3414,7 +3413,7 @@ private theorem rnd_xorRoth_nice_map (M : CTM.{u}) {κ e_I π₀ Φx x : ZFSet.{
       exact (rnd_xorRoth_dec_agree M hκM hωκ hΦxFuns hG hxF hΦxRep hs huG hyB hD2 hBits).mp hyIn
 
 /-- Helper: convert an injection `X ↪ A` with `x₀ ∈ X` into a surjection `f : A ↠ X` inside `M`. -/
-private theorem rnd_surj_of_inj {M : Set ZFSet.{u}} [TransitiveModel M] {A X x₀ : ZFSet.{u}}
+theorem rnd_surj_of_inj {M : Set ZFSet.{u}} [TransitiveModel M] {A X x₀ : ZFSet.{u}}
     (hAM : A ∈ M) (hXM : X ∈ M) (hx₀X : x₀ ∈ X) (hInj : HasInjectionIn M X A) :
     ∃ f ∈ M, ZFSet.IsFunc A X f ∧ ∀ x ∈ X, ∃ ξ ∈ A, apply f ξ = x := by
   have hx₀M : x₀ ∈ M := TransitiveModel.trans hXM hx₀X
@@ -3453,7 +3452,7 @@ private theorem rnd_surj_of_inj {M : Set ZFSet.{u}} [TransitiveModel M] {A X x�
     (ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξA, hxX⟩, ξ, hξA, x, hxX, rfl, Or.inl hxξ⟩)⟩
 
 /-- Helper: if `I ∈ M` injects into `ℵ₁^M`, then `I ∪ ω` also injects into `ℵ₁^M`. -/
-private theorem rnd_union_omega_inj_aleph1 {M : Set ZFSet.{u}} [TransitiveModel M] {I : ZFSet.{u}}
+theorem rnd_union_omega_inj_aleph1 {M : Set ZFSet.{u}} [TransitiveModel M] {I : ZFSet.{u}}
     (hIM : I ∈ M) (hIInj : HasInjectionIn M I (aleph1In M)) :
     HasInjectionIn M (I ∪ ZFSet.omega.{u}) (aleph1In M) := by
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem

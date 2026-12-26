@@ -9,10 +9,12 @@ public import TopologyByExample.Forcing.CreatureQSet.Poset
 public import TopologyByExample.Forcing.CreatureTower.Assembly
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Forcing.CreatureTower.Formula
-import all TopologyByExample.Forcing.CreatureQSet.Params
+import TopologyByExample.Forcing.CreatureTower.Formula
+import TopologyByExample.Forcing.CreatureQSet.Params
 import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.FilterLaver.CoidealTree
+import TopologyByExample.Forcing.Iteration.Listing
+import TopologyByExample.Forcing.CreatureQSet.Primitive
 
 /-!
 # The posets of trees along the sets of a tower, given by a formula
@@ -37,7 +39,6 @@ open TransitiveModel PartitionForcing PartitionForcing.Different BoundedQSet Pro
 open ProperPreservation
 open CreatureQSet hiding Avoiding tower
 open CoidealTree (pair_parts)
-open Hechler (code)
 
 /-- The set of the tower given by the first term of the pair `c`. -/
 def levels (c g : ZFSet.{u}) : ZFSet.{u} :=
@@ -91,7 +92,7 @@ theorem pure_treeOn : PureFormula (TreeOn.{u}) := by
     | with_reducible exact (PureDelta0.isFunc _ _ _).toPureFormula
     | with_reducible exact (delta0_snoc_mem _ _ _).toPureFormula
     | with_reducible exact (PureDelta0.isPair _ _ _).toPureFormula
-    | with_reducible exact (code _ _ _ _).toPureFormula
+    | with_reducible exact (pair_pair_mem _ _ _ _).toPureFormula
     | with_reducible refine pure_ex ?_
     | with_reducible refine pure_all ?_
     | with_reducible refine pure_bex _ ?_

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.NoNewReals.Filter
 public import TopologyByExample.Forcing.NoNewReals.Complete
-import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Filters on submodels at a single step

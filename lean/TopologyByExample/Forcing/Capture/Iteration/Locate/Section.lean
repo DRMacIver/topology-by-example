@@ -53,7 +53,7 @@ def portion (P : ForcingPoset M.carrier) (H : Set ZFSet.{u}) (T E : ZFSet.{u}) :
 
 /-- Evaluation of the open code. -/
 theorem at_portion : At (portion P H T E) p t ↔ p ∈ P.P ∧ t ∈ T ∧
-    ∃ w ∈ H, At E (ZFSet.pair p w) t := Filling.pair_mem_pairSep
+    ∃ w ∈ H, At E (ZFSet.pair p w) t := pair_mem_pairSep
 
 /-- The open code is internal to the intermediate extension. -/
 theorem portion_code (hh : IsGeneric Q H) (ht : T ∈ M.carrier)

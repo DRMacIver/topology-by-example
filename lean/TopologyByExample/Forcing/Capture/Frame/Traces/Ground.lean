@@ -58,7 +58,7 @@ theorem merge (hy : Y ∈ V) (hk : K ∈ V) (hc : IsCountableIn V K)
       exact hy
     have hsub : slice L n ⊆ ⋃ i ∈ Finset.range (r n), A i := by
       intro y hy
-      obtain ⟨-, -, S, hS, hi, he⟩ := Filling.pair_mem_pairSep.mp hy
+      obtain ⟨-, -, S, hS, hi, he⟩ := pair_mem_pairSep.mp hy
       rw [hv n] at hi
       obtain ⟨i, hi, heq⟩ := mem_zfNat_nat_iff.mp hi
       exact Set.mem_biUnion (Finset.mem_range.mpr hi) ⟨_, hS, heq, he⟩
@@ -70,7 +70,7 @@ theorem merge (hy : Y ∈ V) (hk : K ∈ V) (hc : IsCountableIn V K)
     exact (Nat.pow_le_pow_right (h₁ n) (show 2 ≤ 4 by decide)).trans (hw n)
   obtain ⟨i, e⟩ := mem_omega_iff.mp (apply_mem_codomain hi.1 he)
   obtain ⟨k, h⟩ := hg (i + 1)
-  refine Filter.eventually_atTop.2 ⟨k, fun n hn y hys ↦ Filling.pair_mem_pairSep.mpr
+  refine Filter.eventually_atTop.2 ⟨k, fun n hn y hys ↦ pair_mem_pairSep.mpr
     ⟨zfNat_mem_omega n, (ZFSet.pair_mem_prod.mp ((hK he).sub hys)).2, S, he, ?_, hys⟩⟩
   rw [hv n, e]
   exact zfNat_mem_iff.mpr (h n hn)

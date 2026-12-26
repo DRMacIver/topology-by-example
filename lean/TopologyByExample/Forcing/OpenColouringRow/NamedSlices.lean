@@ -12,7 +12,6 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Proper.CountableCover
 import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.Examples.OCAModel
 
 /-!
 # Names of countable sets and closed sets of finite sequences
@@ -189,7 +188,7 @@ theorem exists_shadow_bound (hQ : HasCountableTraces K Q) (hZ : Z ∈ K) (hR : R
 
 /-- A point in the bad slice of a set with name `R` belongs to the bad slice of the shadow of `R`
 at a condition in the filter. -/
-private theorem exists_bad_shadow {G : Set ZFSet.{u}} (hG : IsGeneric Q G)
+theorem exists_bad_shadow {G : Set ZFSet.{u}} (hG : IsGeneric Q G)
     {X B W n k z V x : ZFSet.{u}} (hX : X ∈ K) (hB : B ∈ K) (hx : x ∈ K) (hR : R ∈ K)
     (hW : ∀ u, u ∈ W ↔ u ∈ finSeqs X ∧ ∃ a ∈ G, ZFSet.pair a u ∈ R)
     (hn : n ∈ ZFSet.omega.{u}) (hk : k ∈ n) (hVK : V ∈ K) (hzK : z ∈ K)

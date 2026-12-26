@@ -140,14 +140,14 @@ def product (P Q : ForcingPoset V) : ForcingPoset V where
   le_subset := Filling.pairSep_subset
   le_refl := by
     intro x hx
-    refine Filling.pair_mem_pairSep.mpr ⟨hx, hx, ?_⟩
+    refine pair_mem_pairSep.mpr ⟨hx, hx, ?_⟩
     obtain ⟨p, hp, q, hq, rfl⟩ := mem_points.mp hx
     exact below_iff.mpr ⟨.refl hp, .refl hq⟩
   le_trans := by
     intro x y z h₁ h₂
-    obtain ⟨hx, hy, h₁⟩ := Filling.pair_mem_pairSep.mp h₁
-    obtain ⟨-, hz, h₂⟩ := Filling.pair_mem_pairSep.mp h₂
-    refine Filling.pair_mem_pairSep.mpr ⟨hx, hz, ?_⟩
+    obtain ⟨hx, hy, h₁⟩ := pair_mem_pairSep.mp h₁
+    obtain ⟨-, hz, h₂⟩ := pair_mem_pairSep.mp h₂
+    refine pair_mem_pairSep.mpr ⟨hx, hz, ?_⟩
     obtain ⟨_, -, _, -, rfl⟩ := mem_points.mp hx
     obtain ⟨_, -, _, -, rfl⟩ := mem_points.mp hy
     obtain ⟨_, -, _, -, rfl⟩ := mem_points.mp hz
@@ -156,7 +156,7 @@ def product (P Q : ForcingPoset V) : ForcingPoset V where
     exact below_iff.mpr ⟨h₁.trans h₃, h₂'.trans h₄⟩
   le_one := by
     intro x hx
-    refine Filling.pair_mem_pairSep.mpr ⟨hx, pack_points.mpr ⟨P.one_mem_P, Q.one_mem_P⟩, ?_⟩
+    refine pair_mem_pairSep.mpr ⟨hx, pack_points.mpr ⟨P.one_mem_P, Q.one_mem_P⟩, ?_⟩
     obtain ⟨_, hp, _, hq, rfl⟩ := mem_points.mp hx
     exact below_iff.mpr ⟨P.le_one _ hp, Q.le_one _ hq⟩
 
@@ -165,8 +165,8 @@ theorem mem_product : pack p q ∈ (product P Q).P ↔ p ∈ P.P ∧ q ∈ Q.P :
 
 /-- Comparison in the product. -/
 theorem product_le : (product P Q).Le (pack p q) (pack r t) ↔ P.Le p r ∧ Q.Le q t :=
-  ⟨fun h ↦ below_iff.mp (Filling.pair_mem_pairSep.mp h).2.2, fun h ↦
-    Filling.pair_mem_pairSep.mpr ⟨pack_points.mpr ⟨h.1.mem_left, h.2.mem_left⟩,
+  ⟨fun h ↦ below_iff.mp (pair_mem_pairSep.mp h).2.2, fun h ↦
+    pair_mem_pairSep.mpr ⟨pack_points.mpr ⟨h.1.mem_left, h.2.mem_left⟩,
       pack_points.mpr ⟨h.1.mem_right, h.2.mem_right⟩, below_iff.mpr h⟩⟩
 
 /-- Compatibility in the product. -/

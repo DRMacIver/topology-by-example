@@ -1624,7 +1624,7 @@ theorem isName_check {P one : ZFSet.{u}} (hone : one ∈ P) (x : ZFSet.{u}) :
     obtain ⟨y, hyx, rfl⟩ := mem_check.mp hz
     exact ⟨check one y, one, rfl, hone, ih y hyx⟩
 
-private theorem definable3_checkStep {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem definable3_checkStep {M : Set ZFSet.{u}} [TransitiveModel M]
     {one : ZFSet.{u}} (hone : one ∈ M) :
     Definable3 M (fun x r y => y = checkStep one x r) := by
   have hTrans := TransitiveModel.trans (M := M)

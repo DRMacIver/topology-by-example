@@ -10,7 +10,7 @@ import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.LaverHitting.Names
-import all TopologyByExample.Forcing.QSetIteration.Truth
+import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!
 # The least name for an order with a given property

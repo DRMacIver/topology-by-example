@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.CohenEscape.Meeting
+import TopologyByExample.Forcing.CohenEscape.Meeting
 
 /-!
 # A dense relation of answers to finite positive tests

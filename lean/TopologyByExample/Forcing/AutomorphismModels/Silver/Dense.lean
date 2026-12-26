@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.TrivialInPowerRows.Reflect
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.LocalStep
 import TopologyByExample.Forcing.SouslinFree.Countable.Family
 import TopologyByExample.Forcing.Unpredictable.Relation
-import all TopologyByExample.Forcing.TrivialGluing.Core
+import TopologyByExample.Forcing.TrivialGluing.Core
 
 /-!
 # Density of the induced parts of an automorphism

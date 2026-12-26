@@ -23,7 +23,7 @@ import TopologyByExample.Forcing.SuppliedRates.Large
 import TopologyByExample.Forcing.SuppliedRates.Splitting
 import TopologyByExample.Forcing.SuppliedRates.TotallyProper
 import TopologyByExample.Forcing.Universe.Partition
-import all TopologyByExample.Forcing.CreatureModel.Instance
+import TopologyByExample.Forcing.CreatureModel.Instance
 
 /-!
 # An uncountable `Q`-set and Borel's conjecture with small splitting number
@@ -97,7 +97,7 @@ structure SplittingKeeps : Prop where
   points : ∀ (M : CTM.{u}) (U : ZFSet.{u} → Set ℕ) (D : Params M.carrier), IsMeasured M U D →
     KeepsPoints M D
 
-private theorem totallyProper_one (V : CTM.{u}) : TotallyProper V.carrier (onePoset V.carrier) := by
+theorem totallyProper_one (V : CTM.{u}) : TotallyProper V.carrier (onePoset V.carrier) := by
   intro θ _ _ _ _ K _ _ _ t ht htK
   refine ⟨t, (onePoset V.carrier).le_refl t ht, fun D hD hs hd ↦ ?_⟩
   obtain ⟨d, hdD, hdt⟩ := hd t ht
@@ -105,20 +105,20 @@ private theorem totallyProper_one (V : CTM.{u}) : TotallyProper V.carrier (onePo
   exact ⟨d, hdD, htK, hdt⟩
 
 /-- The parameter may be replaced by a parameter which gives it. -/
-private theorem oneStepR_mono {V : CTM.{u}} {T : TestSystem.{u}} {R z z' : ZFSet.{u}}
+theorem oneStepR_mono {V : CTM.{u}} {T : TestSystem.{u}} {R z z' : ZFSet.{u}}
     {Q : ForcingPoset V.carrier} (h : OneStepR V T R Q z')
     (hz : ∀ θ N, Model V.carrier θ N → z ∈ N → z' ∈ N) : OneStepR V T R Q z :=
   fun h1 h2 h3 h4 h5 h6 h7 h8 ↦ h h1 h2 h3 h4 h5 h6 h7 (hz _ _ ⟨h1, h2, h3, h5⟩ h8)
 
 attribute [local irreducible] OneStepR
 
-private theorem fst_mem {V : CTM.{u}} {a b c : ZFSet.{u}} (θ N : ZFSet.{u})
+theorem fst_mem {V : CTM.{u}} {a b c : ZFSet.{u}} (θ N : ZFSet.{u})
     (hm : Model V.carrier θ N) (h : ZFSet.pair (ZFSet.pair a b) c ∈ N) : ZFSet.pair a c ∈ N := by
   obtain ⟨h1, h2⟩ := elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 h
   exact elemSubmodel_pair_mem hm.mem hm.regular hm.omega hm.elem.2.2
     (elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 h1).1 h2
 
-private theorem snd_mem {V : CTM.{u}} {a b c : ZFSet.{u}} (θ N : ZFSet.{u})
+theorem snd_mem {V : CTM.{u}} {a b c : ZFSet.{u}} (θ N : ZFSet.{u})
     (hm : Model V.carrier θ N) (h : ZFSet.pair (ZFSet.pair a b) c ∈ N) : ZFSet.pair b c ∈ N := by
   obtain ⟨h1, h2⟩ := elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 h
   exact elemSubmodel_pair_mem hm.mem hm.regular hm.omega hm.elem.2.2
@@ -127,14 +127,14 @@ private theorem snd_mem {V : CTM.{u}} {a b c : ZFSet.{u}} (θ N : ZFSet.{u})
 variable {M : CTM.{u}} {F : SplittingPoset M} {S : CSIterSpec M (aleph2In M.carrier)}
   {G : Set ZFSet.{u}} {U : ZFSet.{u} → Set ℕ} {D : Params M.carrier}
 
-private theorem poset_eq {s : ZFSet.{u}} {hs : Width M.carrier Num.s' s}
+theorem poset_eq {s : ZFSet.{u}} {hs : Width M.carrier Num.s' s}
     (hF : F.E = fullDescribed D hs) {N : CTM.{u}} (hN : M.carrier ⊆ N.carrier) {d g : ZFSet.{u}}
     (hd : d ∈ N.carrier) (hg : g ∈ N.carrier) :
     F.E.poset N.carrier hN hd hg = fullPoset D N.carrier hN hd hg := by
   rw [hF]; rfl
 
 /-- All iterands have the one-step property for the tests with values of the ground model. -/
-private theorem exists_values_step (hK : KeepsValues M U D) (hB : ∃ ι r, IsBase M.carrier ι r U)
+theorem exists_values_step (hK : KeepsValues M U D) (hB : ∃ ι r, IsBase M.carrier ι r U)
     {s : ZFSet.{u}} {hs : Width M.carrier Num.s' s} (hF : F.E = fullDescribed D hs) :
     ∃ z₀ ∈ M.carrier, ∀ (N : CTM.{u}) (hMN : M.carrier ⊆ N.carrier),
       aleph1In N.carrier = aleph1In M.carrier → ∀ δ ∈ aleph1In M.carrier, ∀ l ∈ M.carrier,
@@ -159,7 +159,7 @@ private theorem exists_values_step (hK : KeepsValues M U D) (hB : ∃ ι r, IsBa
   · exact SuppliedRates.oneStepR_pair_onePoset hI' (hMN hl) hreg h1' hA hB'
 
 /-- All iterands have the one-step property for all points. -/
-private theorem exists_points_step (hK : KeepsPoints M D) {s : ZFSet.{u}}
+theorem exists_points_step (hK : KeepsPoints M D) {s : ZFSet.{u}}
     {hs : Width M.carrier Num.s' s} (hF : F.E = fullDescribed D hs) :
     ∃ z₀ ∈ M.carrier, ∀ (N : CTM.{u}) (hMN : M.carrier ⊆ N.carrier),
       aleph1In N.carrier = aleph1In M.carrier → ∀ l ∈ M.carrier,

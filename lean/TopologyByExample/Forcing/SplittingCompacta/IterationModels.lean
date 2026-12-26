@@ -8,9 +8,8 @@ module
 public import TopologyByExample.Forcing.SplittingCompacta.Iteration
 public import TopologyByExample.Forcing.RandomEscape.Model
 public import TopologyByExample.Forcing.SplittingCompacta.UniverseModels
-import all TopologyByExample.Forcing.SplittingCompacta.UniverseModels
-import all TopologyByExample.Forcing.Universe.Realised
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.LargePower.Models
 import TopologyByExample.Forcing.SouslinExtension.Models
@@ -60,7 +59,7 @@ theorem exists_ctm_fsRandom_large_power_splitting :
   have e2 : aleph2In N = aleph2In M.carrier := ccc_aleph2In_eq M P hccc hG
   have hle : HasInjectionIn N (powersetIn N ZFSet.omega) (aleph2In N) := e2.symm ▸
     b3_ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
-      (b3_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hasInjectionIn_fsDomain_aleph2 hG
+      (b2_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hasInjectionIn_fsDomain_aleph2 hG
   have hge : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) :=
     hasInjectionIn_trans aleph2In_mem cantorRealsIn_mem (powersetIn_mem omega_mem)
       (e2.symm ▸ fsRndReal_inj_aleph2 M hb hbf hef hw hgd hi hif his hG)
@@ -91,7 +90,7 @@ theorem realised_fsRandom_power_splitting :
   have h0 := continuumEqAleph2In_implies_not_chIn hc
   have hB := not_borelIn_of_boundingNumberEqAleph1In hb
   have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  refine ⟨M, holds_of_power ?_ hT, hS⟩
+  refine ⟨M, holds_withTree_of_power ?_ hT, hS⟩
   constructor <;> simp [withTree, *]
 
 end TopologyByExample.Forcing.UniverseProfile

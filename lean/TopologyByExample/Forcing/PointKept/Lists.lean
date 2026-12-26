@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PointKept.Prune
 public import TopologyByExample.Forcing.PointKept.Cover
-import all TopologyByExample.Forcing.CreatureQSet.Numbers
+import TopologyByExample.Forcing.CreatureQSet.Numbers
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Data.Set.Finite.List

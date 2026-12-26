@@ -103,7 +103,7 @@ theorem guide_of_testGuide (h : Base V X S) (hs : Sections V X)
   refine (h.read_tuples hm ht.test).of_iff fun x hx ↦ ?_
   rw [ZFSet.mem_sep, and_iff_right (h.tuples_sub hm hx)]
   have he {A z} (ha : A ∈ U) (hz : z ∈ A) : row e x z ↔ R x z := by
-    rw [row, Filling.pair_mem_pairSep, and_iff_right hx, and_iff_right (C.tuple (hsub ha) hz)]
+    rw [row, pair_mem_pairSep, and_iff_right hx, and_iff_right (C.tuple (hsub ha) hz)]
   exact ⟨fun ⟨_, ha, hh⟩ ↦ ⟨_, ha, fun _ hz ↦ (he ha hz).mp (hh _ hz)⟩,
     fun ⟨_, ha, hh⟩ ↦ ⟨_, ha, fun _ hz ↦ (he ha hz).mpr (hh _ hz)⟩⟩
 

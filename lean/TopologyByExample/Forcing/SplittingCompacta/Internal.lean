@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Layer009
 import TopologyByExample.Forcing.Layer007
-import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 
 /-!
 # Splitting reals with supports in a transitive model
@@ -119,10 +119,11 @@ private def Statement : Body.{0} := fun T w o P _ _ _ ↦
     SplittingIn T w o κ r N ∧ SequenceIn T o κ N
 
 private theorem statement_def : Expressible Statement := by
-  have h := PureFormula.all ((isRel_def.{0} 8 0).toPureFormula.imp ((hasInjection_def 0 9).imp
+  have h := PureFormula.all ((isRel_def.{0} 8 0).toPureFormula.imp ((PureFormula.hasInjectionIn 0
+    9).imp
     (.ex ((subset 0 4).toPureFormula.and
-      ((hasInjection_def 0 10).and (pair_mem 0 1 2).toPureFormula)))))
-  exact .ex (.ex (.ex ((hasInjection_def 6 2).and (h.and
+      ((PureFormula.hasInjectionIn 0 10).and (pair_mem 0 1 2).toPureFormula)))))
+  exact .ex (.ex (.ex ((PureFormula.hasInjectionIn 6 2).and (h.and
     ((splittingIn_def 8 7 2 1 0).and (sequenceIn_def 7 2 0))))))
 
 /-- A closed sentence for the existence of at least `𝔠` splitting reals with supports. -/

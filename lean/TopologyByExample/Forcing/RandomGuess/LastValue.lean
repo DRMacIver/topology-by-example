@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.Mix
-import all TopologyByExample.Forcing.Iteration.CountableSupport
-import all TopologyByExample.Forcing.PartitionTight.Tail
-import all TopologyByExample.Forcing.LaverHitting.Successor
+import TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.PartitionTight.Tail
+import TopologyByExample.Forcing.LaverHitting.Successor
 import TopologyByExample.Forcing.PPoint.LimitOrder
 import TopologyByExample.Forcing.NoNewReals.NameChain
 

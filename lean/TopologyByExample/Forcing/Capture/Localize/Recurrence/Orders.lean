@@ -85,7 +85,7 @@ theorem def_layer (ht : T ∈ V) :
 theorem at_layer (hn : n ∈ ZFSet.omega) :
     At (L.layer T A n) p t ↔ p ∈ (L.poset n hn).P ∧ t ∈ T ∧ ZFSet.pair (ZFSet.pair n p) t ∈ A := by
   rw [← L.eq _ hn]
-  exact Filling.pair_mem_pairSep
+  exact pair_mem_pairSep
 
 /-- A code for the new part of `E` over `F`, at the indicated cut. -/
 def difference (T n E F : ZFSet.{u}) :=

@@ -14,7 +14,7 @@ import TopologyByExample.Forcing.OstaszewskiFull.Ground
 import TopologyByExample.Forcing.OstaszewskiPreservation.Antichain
 import TopologyByExample.Forcing.OstaszewskiPreservation.Discrete
 import TopologyByExample.Forcing.OstaszewskiPreservation.KeepBook
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 
 /-!
 # A dense system of neighbourhoods with a large tower number and without Souslin trees

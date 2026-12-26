@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.CompactnessFails.WideLabels
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.RandomTreeIteration.Runs
-import all TopologyByExample.Forcing.RandomTreeIteration.QSet
+import TopologyByExample.Forcing.RandomTreeIteration.QSet
 
 /-!
 # Small bounding and splitting numbers in iterations of large posets

@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Universe.Borel
 public import TopologyByExample.Forcing.Universe.Realised
-import all TopologyByExample.Forcing.Universe.Borel
-import all TopologyByExample.Forcing.RandomExtension.Borel
-import all TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.RandomExtension.Borel
+import TopologyByExample.Forcing.Examples.RandomModel
 import TopologyByExample.Forcing.Examples.DominatingNumberBase
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Universe.Partition
@@ -50,7 +50,7 @@ open BorelIn
 /-! ### Binary strings -/
 
 /-- The first `L` bits of `x`, as a finite binary sequence. -/
-private noncomputable def str (x : ℕ → Bool) (L : ℕ) : ZFSet.{u} :=
+@[expose] noncomputable def str (x : ℕ → Bool) (L : ℕ) : ZFSet.{u} :=
   rndOfFinBool fun i : Fin L ↦ x i
 
 /-- The bit `b` as a set. -/
@@ -60,10 +60,10 @@ private theorem bit_injective {a b : Bool} (h : bit.{u} a = bit b) : a = b := by
   have := zfNat_injective h
   cases a <;> cases b <;> simp_all
 
-private theorem bit_mem (b : Bool) : bit.{u} b ∈ zfNat 2 :=
+theorem bit_mem (b : Bool) : bit.{u} b ∈ zfNat 2 :=
   zfNat_mem_iff.mpr (by cases b <;> simp)
 
-private theorem pair_mem_str {x : ℕ → Bool} {L i : ℕ} {c : ZFSet.{u}} :
+theorem pair_mem_str {x : ℕ → Bool} {L i : ℕ} {c : ZFSet.{u}} :
     ZFSet.pair (zfNat i) c ∈ str x L ↔ i < L ∧ c = bit (x i) := by
   have hb (b : Bool) : bit.{u} b = if b then zfNat 1 else ∅ := by cases b <;> rfl
   rw [str, pair_mem_rndOfFinBool_iff, hb]
@@ -74,7 +74,7 @@ private theorem pair_mem_str {x : ℕ → Bool} {L i : ℕ} {c : ZFSet.{u}} :
   · rintro ⟨h, rfl⟩
     exact ⟨⟨i, h⟩, rfl, rfl⟩
 
-private theorem str_mem (x : ℕ → Bool) (L : ℕ) : str.{u} x L ∈ rndBinSeqs :=
+theorem str_mem (x : ℕ → Bool) (L : ℕ) : str.{u} x L ∈ rndBinSeqs :=
   mem_finSeqs.mpr ⟨_, zfNat_mem_omega L, rndOfFinBool_isFunc _⟩
 
 private theorem exists_pair_of_mem_str {x : ℕ → Bool} {L : ℕ} {p : ZFSet.{u}}
@@ -84,7 +84,7 @@ private theorem exists_pair_of_mem_str {x : ℕ → Bool} {L : ℕ} {p : ZFSet.{
   obtain ⟨h, rfl⟩ := pair_mem_str.mp hp
   exact ⟨i, h, rfl⟩
 
-private theorem exists_str {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs) :
+theorem exists_str {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs) :
     ∃ (x : ℕ → Bool) (L : ℕ), s = str x L := by
   obtain ⟨m, hm, hf⟩ := mem_finSeqs.mp hs
   obtain ⟨L, rfl⟩ := mem_omega_iff.mp hm
@@ -116,7 +116,7 @@ private theorem str_subset {x y : ℕ → Bool} {K L : ℕ} (hKL : K ≤ L)
 /-! ### Leaving a nowhere dense tree -/
 
 /-- A string which agrees with `w` from `m` onwards, and is at least as long, leaves `T`. -/
-private def Avoids (T m w : ZFSet.{u}) : Prop :=
+@[expose] def Avoids (T m w : ZFSet.{u}) : Prop :=
   ∀ v ∈ rndBinSeqs.{u}, (∀ i ∈ ZFSet.omega, ∀ c ∈ zfNat 2, ZFSet.pair i c ∈ w →
     ∃ c' ∈ zfNat 2, ZFSet.pair i c' ∈ v ∧ (m ⊆ i → c' = c)) →
       ∃ t ∈ rndBinSeqs.{u}, t ⊆ v ∧ t ∉ T
@@ -130,7 +130,7 @@ private theorem pureDelta0_avoids (T m w B o l : ℕ) : PureDelta0 (fun ρ : ℕ
         (PureDelta0.eq 0 1))))))).imp
           (PureDelta0.bex (B + 1) ((PureDelta0.subset 0 1).and (PureDelta0.mem 0 (T + 2)).not)))
 
-private theorem exists_avoids {T : ZFSet.{u}} (hT : IsNowhereDenseTree T) (m : ℕ) :
+theorem exists_avoids {T : ZFSet.{u}} (hT : IsNowhereDenseTree T) (m : ℕ) :
     ∃ w ∈ rndBinSeqs.{u}, Avoids T (zfNat m) w := by
   have key (S : Finset (Fin m → Bool)) : ∃ (x : ℕ → Bool) (L : ℕ), m ≤ L ∧ ∀ p ∈ S,
       ∀ y : ℕ → Bool, (∀ i : Fin m, y i = p i) → (∀ i, m ≤ i → i < L → y i = x i) →
@@ -233,7 +233,7 @@ private theorem code_iterate {B : ℕ → ℕ} (hB : BorelIn.code.{u} B ∈ M) :
 
 /-- If `𝔟 > ℵ₁` and every family of `ℵ₁` functions is predicted along every function, then
 `cov(ℳ) > ℵ₁`. -/
-private theorem not_meagreCoveringEqAleph1In_of_exists_predicts
+theorem not_meagreCoveringEqAleph1In_of_exists_predicts
     (hb : ¬ BoundingNumberEqAleph1In M)
     (hp : ∀ X ∈ M, X ⊆ omegaFunsIn M → HasInjectionIn M X (aleph1In M) →
       ∀ f : ℕ → ℕ, BorelIn.code.{u} f ∈ M → ∃ g : ℕ → ℕ, BorelIn.code.{u} g ∈ M ∧ Predicts X f g) :

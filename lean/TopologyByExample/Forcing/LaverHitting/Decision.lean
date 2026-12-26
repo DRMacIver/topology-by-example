@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Proper.LaverDecision
-import all TopologyByExample.Forcing.Proper.LaverDecision
 
 /-!
 # Hitting a name on a pure Laver extension

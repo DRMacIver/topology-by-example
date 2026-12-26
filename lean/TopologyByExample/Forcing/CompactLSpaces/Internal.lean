@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.SplittingCompacta.Bridge
 public import TopologyByExample.Forcing.LindelofCones.Sentences
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
 public import TopologyByExample.Theorems.CompactLSpaces.Principle
@@ -12,8 +13,6 @@ import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.PartitionPromise.Fusion
-import all TopologyByExample.Forcing.LindelofCones.Sentences
-import all TopologyByExample.Forcing.SplittingCompacta.Bridge
 
 /-!
 # The nodes of a compact L-space in transitive models
@@ -88,15 +87,15 @@ namespace CompactLSpaces
 
 open PureDelta0
 
-private theorem finPart_def (o w c : ℕ) : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
+theorem finPart_def (o w c : ℕ) : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
     FinPart T (ρ o) (ρ w) (ρ c)) :=
   (subset c o).toPureFormula.and (PureFormula.bex w (PureFormula.hasInjectionIn (c + 1) 0))
 
-private theorem same_def (S d n d' n' x : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+theorem same_def (S d n d' n' x : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     Same (ρ S) (ρ d) (ρ n) (ρ d') (ρ n') (ρ x)) :=
   (delta0_tr S d n x).iff (delta0_tr S d' n' x)
 
-private theorem below_def (o S e d n d' n' : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+theorem below_def (o S e d n d' n' : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     ∀ x ∈ ρ o, x ∈ ρ e ∨ x = ρ e → Same (ρ S) (ρ d) (ρ n) (ρ d') (ρ n') x) :=
   ball o (((mem 0 (e + 1)).or (eq 0 (e + 1))).imp
     (same_def (S + 1) (d + 1) (n + 1) (d' + 1) (n' + 1) 0))
@@ -151,7 +150,7 @@ private theorem linked_def (o w S : ℕ) : PureFormula (fun T : Set ZFSet.{u} �
         (on_def (S + 8) 3 5 2 1 5 4))))).toPureFormula))))))
   exact .all (h₁.imp (h₂.imp h₃))
 
-private theorem isLSpaceNodes_def (o w S : ℕ) : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
+theorem isLSpaceNodes_def (o w S : ℕ) : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
     IsLSpaceNodes T (ρ o) (ρ w) (ρ S)) := by
   have h₁ := (ball.{u} o (ball 0 (ball (w + 2) (bex (w + 3)
     (below_def (o + 4) (S + 4) 2 3 1 2 0))))).toPureFormula
@@ -179,9 +178,7 @@ local notation "ov" => SplittingCompacta.val
 
 local notation "en" => SplittingCompacta.enc
 
-private abbrev U : Set ZFSet.{0} := univ
-
-private theorem finPart_enc (a : Finset OmegaOne) :
+theorem finPart_enc (a : Finset OmegaOne) :
     FinPart U (aleph1In U) ZFSet.omega (en ov a) :=
   have h : {x | x ∈ en ov (a : Set OmegaOne)}.Finite :=
     (a.finite_toSet.image ov).subset fun _ hx ↦ mem_enc.mp hx
@@ -189,22 +186,22 @@ private theorem finPart_enc (a : Finset OmegaOne) :
     (isFiniteIn_iff_exists_hasInjectionIn_omega (mem_univ _)).mp
       (PartitionPromise.isFiniteIn_of_finite (mem_univ _) h)⟩
 
-private theorem mem_enc_finset {a : Finset OmegaOne} {x : OmegaOne} :
+theorem mem_enc_finset {a : Finset OmegaOne} {x : OmegaOne} :
     ov x ∈ en ov (a : Set OmegaOne) ↔ x ∈ a :=
   (code_mem_enc val_injective).trans Finset.mem_coe
 
-private theorem mem_or_eq {x e : OmegaOne} : ov x ∈ ov e ∨ ov x = ov e ↔ x ≤ e := by
+theorem mem_or_eq {x e : OmegaOne} : ov x ∈ ov e ∨ ov x = ov e ↔ x ≤ e := by
   rw [val_mem_val, val_injective.eq_iff, le_iff_lt_or_eq]
 
 /-- The nodes which are given by a set of triples. -/
-private noncomputable def nodes (S : ZFSet.{0}) (d : OmegaOne) (n : ℕ) (x : OmegaOne) : Bool :=
+@[expose] noncomputable def nodes (S : ZFSet.{0}) (d : OmegaOne) (n : ℕ) (x : OmegaOne) : Bool :=
   @decide (Tr S (ov d) (zfNat n) (ov x)) (Classical.propDecidable _)
 
-private theorem nodes_iff {S : ZFSet.{0}} {d x : OmegaOne} {n : ℕ} :
+theorem nodes_iff {S : ZFSet.{0}} {d x : OmegaOne} {n : ℕ} :
     nodes S d n x = true ↔ Tr S (ov d) (zfNat n) (ov x) :=
   @decide_eq_true_iff _ (Classical.propDecidable _)
 
-private theorem nodes_eq_iff {S : ZFSet.{0}} {d d' x : OmegaOne} {n n' : ℕ} :
+theorem nodes_eq_iff {S : ZFSet.{0}} {d d' x : OmegaOne} {n n' : ℕ} :
     nodes S d n x = nodes S d' n' x ↔
       Same S (ov d) (zfNat n) (ov d') (zfNat n') (ov x) :=
   @decide_eq_decide _ _ (Classical.propDecidable _) (Classical.propDecidable _)

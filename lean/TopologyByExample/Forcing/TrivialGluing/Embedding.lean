@@ -45,7 +45,7 @@ structure DenseEmbedding {V : Set ZFSet.{u}} [TransitiveModel V] (Q' Q : Forcing
 variable {W : CTM.{u}} {Q' Q : ForcingPoset W.carrier} {I : ZFSet.{u}} {G : Set ZFSet.{u}}
 
 /-- The conditions whose images belong to `G`. -/
-private def pull (I : ZFSet.{u}) (G : Set ZFSet.{u}) : Set ZFSet.{u} :=
+@[expose] def pull (I : ZFSet.{u}) (G : Set ZFSet.{u}) : Set ZFSet.{u} :=
   {T | ∃ c ∈ G, ZFSet.pair T c ∈ I}
 
 private theorem image_mem (h : DenseEmbedding Q' Q I) (hG : IsGeneric Q G) {T c : ZFSet.{u}}
@@ -66,7 +66,7 @@ private theorem exists_below (h : DenseEmbedding Q' Q I) (hG : IsGeneric Q G) {c
       exact ⟨d, h2.mem_left, h2, T, (h.sub _ _ h1).1, h1⟩
   exact ⟨T, ⟨d, hd, h1⟩, d, hd, h1, h2⟩
 
-private theorem isGeneric_pull (h : DenseEmbedding Q' Q I) (hG : IsGeneric Q G) :
+theorem isGeneric_pull (h : DenseEmbedding Q' Q I) (hG : IsGeneric Q G) :
     IsGeneric Q' (pull I G) := by
   have hI := h.mem
   have hP := Q.P_mem

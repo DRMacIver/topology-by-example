@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Miller.Test
 public import TopologyByExample.Forcing.Examples.LaverModel
-import all TopologyByExample.Forcing.Examples.LaverModel
 
 /-!
 # Names of the carrier and order of a Miller iterand
@@ -105,6 +104,5 @@ theorem definable_millerStageQle (M : Set ZFSet.{u}) [TransitiveModel M] :
   rw [mem_millerStageQle (hρ 1) (hρ 2)]
   simp only [Function.comp_apply, envCons_zero, envCons_succ]
   exact ⟨fun ⟨_, _, he, h⟩ ↦ he ▸ h, fun h ↦ ⟨_, laverNiceB_mem (hρ 1) (hρ 2), rfl, h⟩⟩
-
 
 end TopologyByExample.Forcing

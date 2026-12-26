@@ -13,7 +13,7 @@ public import TopologyByExample.Forcing.SouslinFree.Catch
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperTreeAxiom.Kept
 import TopologyByExample.Forcing.ProperTreeAxiom.Names
-import all TopologyByExample.Forcing.CompactLSpaces.Internal
+import TopologyByExample.Forcing.CompactLSpaces.Internal
 
 /-!
 # The class of extensions which keep the nodes of a compact L-space

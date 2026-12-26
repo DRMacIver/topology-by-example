@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.DiamondModels.Core
 public import TopologyByExample.Forcing.ConvergenceModels.StageReflect
-import all TopologyByExample.Forcing.ConvergenceModels.StageReflect
 import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.Layer025
 

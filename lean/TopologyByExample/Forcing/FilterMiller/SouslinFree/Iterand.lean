@@ -10,7 +10,8 @@ public import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 import TopologyByExample.Forcing.FilterMiller.Real
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.Boolean.Inclusion
-import all TopologyByExample.Forcing.Examples.CountablyClosedPart1
+import TopologyByExample.Forcing.Examples.CountablyClosedPart1
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # The forcing with big families as an iterand
@@ -74,7 +75,7 @@ theorem preservesPPoints_fmPoset : PreservesPPoints N (fmPoset N.carrier) :=
 /-- The iterand is the forcing with big families. -/
 theorem supplies_fmPoset : Supplies (iterSpec M) fun N Q ↦ Q = fmPoset N.carrier := by
   intro β _ P ho Q h₁ h₂ h₃ K hK
-  exact ForcingPoset.eq_of_data ((Q.eval_P hK).trans (h₁ ▸ val_stageQP M P ho hK))
+  exact ForcingPoset.ext_fields ((Q.eval_P hK).trans (h₁ ▸ val_stageQP M P ho hK))
     ((Q.eval_le hK).trans (h₂ ▸ val_stageQle M P ho hK))
     ((Q.eval_one hK).trans (h₃ ▸ val_check (ho ▸ hK.one_mem) _))
 

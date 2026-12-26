@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.Ground
 import TopologyByExample.Forcing.RandomGuess.Merge
-import all TopologyByExample.Forcing.RandomGuess.System
+import TopologyByExample.Forcing.RandomGuess.System
 
 /-!
 # The set of all systems of tests

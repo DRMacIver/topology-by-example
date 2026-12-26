@@ -13,7 +13,6 @@ import TopologyByExample.Forcing.SmallSplitting.MartinCardinals
 import TopologyByExample.Forcing.ProperTreeAxiom.ChainSequence
 import TopologyByExample.Forcing.ProperTreeAxiom.FreeFilter
 import TopologyByExample.Forcing.ProperTreeAxiom.NamedKeeping
-import all TopologyByExample.Forcing.SequentialModels.FarRelationIn
 
 /-!
 # Free sequences from the proper forcing axiom for a Souslin tree
@@ -55,7 +54,7 @@ theorem ProperTreeAxiomIn.not_towerNumberEqAleph1In (h : ProperTreeAxiomIn W N.c
 
 /-- One formula says of a tuple that its first entry is a Souslin tree and that there is a free
 sequence for the other entries. -/
-private theorem exists_formula_free : ∃ φ : ZFFormula, ∀ (T : Set ZFSet.{u}) [TransitiveModel T],
+theorem exists_formula_free : ∃ φ : ZFFormula, ∀ (T : Set ZFSet.{u}) [TransitiveModel T],
     ∀ S ∈ T, ∀ o ∈ T, ∀ p ∈ T, ∀ w ∈ T, ∀ R ∈ T,
       Holds φ T (ZFSet.pair S (ZFSet.pair (ZFSet.pair o p) (ZFSet.pair w R))) ↔
         IsBinarySouslinTreeIn T S ∧ ∃ A ∈ T, ∃ B ∈ T, IsFreeSequenceOn T o p w R A B := by

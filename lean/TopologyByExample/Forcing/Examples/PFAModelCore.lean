@@ -186,13 +186,13 @@ private theorem rank_add_one_lt_of_isCardinalIn {κ : ZFSet.{u}} (hκM : κ ∈ 
         ZFSet.rank_lt_of_mem (ZFSet.mem_insert_iff.mpr (Or.inl rfl))
   exact lt_of_le_of_lt hSuccRk (ZFSet.rank_lt_of_mem hSuccMem)
 
-private theorem vStageIn_trans {κ x y : ZFSet.{u}} (hκM : κ ∈ M) (hκOrd : ZFSet.IsOrdinal κ)
+theorem vStageIn_trans {κ x y : ZFSet.{u}} (hκM : κ ∈ M) (hκOrd : ZFSet.IsOrdinal κ)
     (hx : x ∈ vStageIn M κ) (hyx : y ∈ x) : y ∈ vStageIn M κ := by
   obtain ⟨hxM, hxRk⟩ := (mem_vStageIn_iff hκM hκOrd).mp hx
   exact (mem_vStageIn_iff hκM hκOrd).mpr
     ⟨TransitiveModel.trans hxM hyx, (ZFSet.rank_lt_of_mem hyx).trans hxRk⟩
 
-private theorem empty_mem_vStageIn {κ : ZFSet.{u}} (hκM : κ ∈ M) (hWκ : ZFSet.omega.{u} ∈ κ)
+theorem empty_mem_vStageIn {κ : ZFSet.{u}} (hκM : κ ∈ M) (hWκ : ZFSet.omega.{u} ∈ κ)
     (hκOrd : ZFSet.IsOrdinal κ) : (∅ : ZFSet.{u}) ∈ vStageIn M κ :=
   (mem_vStageIn_iff hκM hκOrd).mpr ⟨TransitiveModel.empty_mem M,
     ZFSet.rank_lt_of_mem (hκOrd.isTransitive.mem_trans ZFSet.omega_zero hWκ)⟩
@@ -211,12 +211,12 @@ private theorem insert_mem_vStageIn {κ a b : ZFSet.{u}} (hκM : κ ∈ M)
     · exact lt_of_lt_of_le (ZFSet.rank_lt_of_mem hzb) (le_max_right _ _)
   exact lt_of_le_of_lt hLe (max_lt (rank_add_one_lt_of_isCardinalIn hκM hWκ hκCard haRk) hbRk)
 
-private theorem singleton_mem_vStageIn {κ a : ZFSet.{u}} (hκM : κ ∈ M)
+theorem singleton_mem_vStageIn {κ a : ZFSet.{u}} (hκM : κ ∈ M)
     (hWκ : ZFSet.omega.{u} ∈ κ) (hκCard : IsCardinalIn M κ) (ha : a ∈ vStageIn M κ) :
     ({a} : ZFSet.{u}) ∈ vStageIn M κ :=
   insert_mem_vStageIn hκM hWκ hκCard ha (empty_mem_vStageIn hκM hWκ hκCard.1)
 
-private theorem pair_mem_vStageIn {κ a b : ZFSet.{u}} (hκM : κ ∈ M)
+theorem pair_mem_vStageIn {κ a b : ZFSet.{u}} (hκM : κ ∈ M)
     (hWκ : ZFSet.omega.{u} ∈ κ) (hκCard : IsCardinalIn M κ)
     (ha : a ∈ vStageIn M κ) (hb : b ∈ vStageIn M κ) :
     ZFSet.pair a b ∈ vStageIn M κ := by
@@ -227,7 +227,7 @@ private theorem pair_mem_vStageIn {κ a b : ZFSet.{u}} (hκM : κ ∈ M)
   rw [hEq]
   exact insert_mem_vStageIn hκM hWκ hκCard h1 (singleton_mem_vStageIn hκM hWκ hκCard h2)
 
-private theorem powersetIn_mem_vStageIn {κ a : ZFSet.{u}} (hκM : κ ∈ M)
+theorem powersetIn_mem_vStageIn {κ a : ZFSet.{u}} (hκM : κ ∈ M)
     (hWκ : ZFSet.omega.{u} ∈ κ) (hκCard : IsCardinalIn M κ) (ha : a ∈ vStageIn M κ) :
     TransitiveModel.powersetIn M a ∈ vStageIn M κ := by
   obtain ⟨haM, haRk⟩ := (mem_vStageIn_iff hκM hκCard.1).mp ha
@@ -239,7 +239,7 @@ private theorem powersetIn_mem_vStageIn {κ a : ZFSet.{u}} (hκM : κ ∈ M)
     exact lt_of_le_of_lt hzLe (Order.lt_succ _)
   exact lt_of_le_of_lt hLe (rank_add_one_lt_of_isCardinalIn hκM hWκ hκCard haRk)
 
-private theorem prod_mem_vStageIn {κ a b : ZFSet.{u}} (hκM : κ ∈ M)
+theorem prod_mem_vStageIn {κ a b : ZFSet.{u}} (hκM : κ ∈ M)
     (hWκ : ZFSet.omega.{u} ∈ κ) (hκCard : IsCardinalIn M κ)
     (ha : a ∈ vStageIn M κ) (hb : b ∈ vStageIn M κ) :
     ZFSet.prod a b ∈ vStageIn M κ := by
@@ -277,7 +277,7 @@ private theorem tc_mem_vStageIn {κ a : ZFSet.{u}} (hκM : κ ∈ M)
   have hLe : (tc a).rank ≤ a.rank := ZFSet.rank_le_iff.mpr fun z hz => rank_lt_of_mem_tc hz
   exact lt_of_le_of_lt hLe haRk
 
-private theorem subset_mem_vStageIn {κ a b : ZFSet.{u}} (hκM : κ ∈ M)
+theorem subset_mem_vStageIn {κ a b : ZFSet.{u}} (hκM : κ ∈ M)
     (hκCard : IsCardinalIn M κ)
     (haM : a ∈ M) (hab : a ⊆ b) (hb : b ∈ vStageIn M κ) :
     a ∈ vStageIn M κ := by
@@ -782,7 +782,7 @@ theorem pfaStageNotGood_eq {M : Set ZFSet.{u}} [TransitiveModel M] {f β P le : 
   unfold pfaStageQP pfaStageQle pfaStageQone pfaStageB
   simp only [hNot, ↓reduceDIte, and_self]
 
-private theorem triple_components_mem {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem triple_components_mem {M : Set ZFSet.{u}} [TransitiveModel M]
     {f β QP Qle Qone : ZFSet.{u}} (hfM : f ∈ M)
     (hMem : ZFSet.pair β (ZFSet.pair (ZFSet.pair QP Qle) Qone) ∈ f) :
     QP ∈ M ∧ Qle ∈ M ∧ Qone ∈ M := by
@@ -4518,7 +4518,7 @@ theorem exists_jLamFun_mem_ultrapower (M : CTM.{u}) {κ lam U : ZFSet.{u}}
     fun α hα => apply_eq_of_mem hjFn ((hjLamMem α (j_U α)).mpr ⟨hα, rfl⟩)⟩
 
 /-- Helper: check names of elements of `V_κ^M` stay in `V_κ^M` (for supercompact `κ`). -/
-private theorem check_mem_vStageIn_of_mem {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem check_mem_vStageIn_of_mem {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ : ZFSet.{u}} (hSC : IsSupercompactIn M κ) :
     ∀ x ∈ vStageIn M κ, check (∅ : ZFSet.{u}) x ∈ vStageIn M κ := by
   have hκM := hSC.1; have hWκ := hSC.2.1; have hκReg := hSC.2.2.1; have hκCard := hκReg.1
@@ -4929,7 +4929,7 @@ private theorem liftedHName_mem {N : Set ZFSet.{u}} [TransitiveModel N]
 /-- Given the generic lifting setup where stage `κ` of `specN` is `(QP', Qle', Qone')` and
 `G_full` extends `G₁ = csIterSuccFilter specN hκLt G_κ H` (and restricts back to `G₁` on `P₁`),
 the pointwise image `H' = { liftEmb q | q ∈ H }` belongs to `N_U[G_full]`! -/
-private theorem exists_lifted_H_mem (M : CTM.{u}) {κ f lam U QP' Qle' Qone' : ZFSet.{u}}
+theorem exists_lifted_H_mem (M : CTM.{u}) {κ f lam U QP' Qle' Qone' : ZFSet.{u}}
     (hSC : IsSupercompactIn M.carrier κ) (hfM : f ∈ M.carrier)
     (hfFunc : ZFSet.IsFunc κ (vStageIn M.carrier κ) f)
     (hlamM : lam ∈ M.carrier) (hlamCard : IsCardinalIn M.carrier lam) (hκLam : κ ⊆ lam)

@@ -13,8 +13,7 @@ import TopologyByExample.Forcing.TreeIteration.Laver
 import TopologyByExample.Forcing.TreeIteration.Miller
 import TopologyByExample.Forcing.ProperPreservation.Category
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import all TopologyByExample.Forcing.PartitionForcing.Iterate
-import all TopologyByExample.Forcing.ProperModels.TreeIterand
+import TopologyByExample.Forcing.PartitionForcing.Iterate
 
 /-!
 # The Laver property of alternating iterations

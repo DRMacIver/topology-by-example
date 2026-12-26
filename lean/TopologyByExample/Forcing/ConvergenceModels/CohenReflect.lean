@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.Step
 public import TopologyByExample.Forcing.SplittingCompacta.Cohen
-import all TopologyByExample.Forcing.SplittingCompacta.Cohen
 import TopologyByExample.Forcing.ConvergenceModels.Closure
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.CohenSymmetry.Names
@@ -137,9 +136,9 @@ private theorem part_eq (hκ : κ ∈ M.carrier) (he : e ∈ M.carrier) (heκ : 
   constructor
   · rintro ⟨h, hp⟩
     have hp := (sub_poset hκ he heκ).mpr ⟨hG.subset h, hp⟩
-    exact ⟨hp, by rwa [show apply (inclusion hκ he heκ).fn p = p from apply_id hp]⟩
+    exact ⟨hp, by rwa [show apply (inclusion hκ he heκ).fn p = p from apply_idFunc hp]⟩
   · rintro ⟨hp, h⟩
-    rw [show apply (inclusion hκ he heκ).fn p = p from apply_id hp] at h
+    rw [show apply (inclusion hκ he heκ).fn p = p from apply_idFunc hp] at h
     exact ⟨h, ((sub_poset hκ he heκ).mp hp).2⟩
 
 /-- The part given by a set of indices in the ground model is generic. -/

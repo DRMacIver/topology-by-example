@@ -127,7 +127,7 @@ private theorem hasSurjectionIn_finSeqs_finSubsetsIn {A : ZFSet.{u}} (hA : A ∈
 
 /-- If `A ∈ M` injects into an infinite cardinal `κ ∈ M`, then `finSubsetsIn M A` injects into
 `κ`. -/
-private theorem hasInjectionIn_finSubsetsIn {A κ : ZFSet.{u}} (hA : A ∈ M) (hκ : κ ∈ M)
+theorem hasInjectionIn_finSubsetsIn {A κ : ZFSet.{u}} (hA : A ∈ M) (hκ : κ ∈ M)
     (hκCard : IsCardinalIn M κ) (hWκ : ZFSet.omega ⊆ κ) (hInj : HasInjectionIn M A κ) :
     HasInjectionIn M (finSubsetsIn M A) κ :=
   hasInjectionIn_trans (finSubsetsIn_mem hA) (finSeqs_mem_of_mem hA) hκ
@@ -351,7 +351,7 @@ private theorem exists_max_finSubset_aleph1 {F : ZFSet.{u}}
 /-! #### Consequence 1: `MA(ℵ₁) → ¬ (𝔱 = ℵ₁)` via Mathias–Prikry forcing -/
 
 /-- Mathias–Prikry forcing poset `M(T)` for a tower `T : ω₁^M → 𝒫^M(ω)`. -/
-private def mathiasTowerPoset (M : Set ZFSet.{u}) [TransitiveModel M] {T : ZFSet.{u}}
+def mathiasTowerPoset (M : Set ZFSet.{u}) [TransitiveModel M] {T : ZFSet.{u}}
     (hTM : T ∈ M)
     (hTFunc : ZFSet.IsFunc (aleph1In M) (TransitiveModel.powersetIn M ZFSet.omega) T) :
     ForcingPoset M where
@@ -447,7 +447,7 @@ private def mathiasTowerPoset (M : Set ZFSet.{u}) [TransitiveModel M] {T : ZFSet
       s, hs, F, hF, ∅, h0ω, ∅, h01, rfl, ZFSet.empty_subset _, ZFSet.empty_subset _,
       fun _ _ _ α hα => (ZFSet.notMem_empty _ hα).elim⟩
 
-private theorem mathiasTowerPoset_le_iff {T s' F' s F : ZFSet.{u}}
+theorem mathiasTowerPoset_le_iff {T s' F' s F : ZFSet.{u}}
     (hTM : T ∈ M) (hTFunc : ZFSet.IsFunc (aleph1In M) (TransitiveModel.powersetIn M ZFSet.omega) T)
     (hs' : s' ∈ finSubsetsIn M ZFSet.omega) (hF' : F' ∈ finSubsetsIn M (aleph1In M))
     (hs : s ∈ finSubsetsIn M ZFSet.omega) (hF : F ∈ finSubsetsIn M (aleph1In M)) :
@@ -467,7 +467,7 @@ private theorem mathiasTowerPoset_le_iff {T s' F' s F : ZFSet.{u}}
       s', hs', F', hF', s, hs, F, hF, rfl, hss, hFF, hNew⟩
 
 /-- Helper: construct the two parts `𝒟₁` and `𝒟₂` of the Mathias–Prikry dense family in `M`. -/
-private theorem mathiasTower_dense_parts {T : ZFSet.{u}}
+theorem mathiasTower_dense_parts {T : ZFSet.{u}}
     (hTM : T ∈ M)
     (hTFunc : ZFSet.IsFunc (aleph1In M) (TransitiveModel.powersetIn M ZFSet.omega) T) :
     let poset := mathiasTowerPoset M hTM hTFunc
@@ -665,7 +665,7 @@ private theorem mathiasTower_dense_parts {T : ZFSet.{u}}
 
 /-- Helper: the Mathias–Prikry dense family `𝒟` (`D_α` for `α ∈ ω₁^M` and `E_k` for `k ∈ ω`) lies
 in `M`, injects into `ω₁^M`, and consists of dense subsets of `mathiasTowerPoset`. -/
-private theorem mathiasTower_dense_family {T : ZFSet.{u}}
+theorem mathiasTower_dense_family {T : ZFSet.{u}}
     (hTM : T ∈ M) (hTower : IsTowerIn M (aleph1In M) T) :
     let poset := mathiasTowerPoset M hTM hTower.2.1
     ∃ 𝒟 ∈ M, HasInjectionIn M 𝒟 (aleph1In M) ∧ (∀ D ∈ 𝒟, poset.IsDense D) ∧
@@ -1577,7 +1577,7 @@ theorem souslinTree_empty_and_inj {T : ZFSet.{u}} (hTM : T ∈ M)
 
 /-- Helper: the dense family `𝒟 = { D_β | β ∈ ω₁^M }` for forcing a cofinal branch through a
 normal binary Souslin tree `T`. -/
-private theorem souslinTree_dense_family {T : ZFSet.{u}}
+theorem souslinTree_dense_family {T : ZFSet.{u}}
     (hTM : T ∈ M) (hT : IsBinarySouslinTreeIn M T) (hEmptyT : ∅ ∈ T) :
     let poset := souslinTreePoset M hTM hEmptyT
     ∃ 𝒟 ∈ M, HasInjectionIn M 𝒟 (aleph1In M) ∧ (∀ D ∈ 𝒟, poset.IsDense D) ∧

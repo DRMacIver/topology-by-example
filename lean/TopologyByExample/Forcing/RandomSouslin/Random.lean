@@ -7,9 +7,8 @@ module
 
 public import TopologyByExample.Forcing.RandomSouslin.Compare
 public import TopologyByExample.Forcing.RandomSouslin.Destroy
-import all TopologyByExample.Forcing.Examples.RandomModel
-import all TopologyByExample.Forcing.RandomSouslin.RandomMeasure
-import all TopologyByExample.Forcing.RandomSouslin.Compare
+import TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
 
 /-!
 # Random reals over a model of Martin's axiom add no Souslin tree
@@ -35,7 +34,7 @@ open TransitiveModel MeasureTheory
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {κ : ZFSet.{u}}
 
-private theorem randomSet_pair (e T : ZFSet.{u}) :
+theorem randomSet_pair (e T : ZFSet.{u}) :
     randomSet (ZFSet.pair e T) = branches (place e) T := by
   ext x
   constructor
@@ -45,7 +44,7 @@ private theorem randomSet_pair (e T : ZFSet.{u}) :
   · exact fun hx ↦ ⟨e, T, rfl, hx⟩
 
 /-- The measure of the set represented by a condition is the measure of its tree. -/
-private theorem coinMeasure_randomSet {e T : ZFSet.{u}} (he : IsInjection ZFSet.omega κ e)
+theorem coinMeasure_randomSet {e T : ZFSet.{u}} (he : IsInjection ZFSet.omega κ e)
     (hT : rndIsTree T) : coinMeasure.real (randomSet (ZFSet.pair e T)) = rndMeas T := by
   rw [randomSet_pair, coinMeasure_branches (place_injective he) hT]
 
@@ -89,7 +88,7 @@ private theorem exists_common_support (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ
   · rw [randomSet_pair, randomSet_pair, branches_pullback hi₁ hi hr₁ hSM.2]
   · rw [randomSet_pair, randomSet_pair, branches_pullback hi₂ hi hr₂ hTM.2]
 
-private theorem randomSet_mono (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {p q : ZFSet.{u}}
+theorem randomSet_mono (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {p q : ZFSet.{u}}
     (h : (randomPoset M κ hκ hω).Le p q) : randomSet p ⊆ randomSet q := by
   obtain ⟨e₂, -, T₂, -, rfl, hi₂, -⟩ := (mem_randomPoset_P hκ hω).mp h.mem_left
   obtain ⟨e₁, -, T₁, hT₁, rfl, hi₁, -⟩ := (mem_randomPoset_P hκ hω).mp h.mem_right
@@ -98,7 +97,7 @@ private theorem randomSet_mono (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {p q 
     ← branches_pullback hi₁ hi₂ hr ((mem_powersetIn rndBinSeqs_mem).mp hT₁).2]
   exact branches_mono _ hT
 
-private theorem randomSet_inter (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {p q : ZFSet.{u}}
+theorem randomSet_inter (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {p q : ZFSet.{u}}
     (hp : p ∈ (randomPoset M κ hκ hω).P) (hq : q ∈ (randomPoset M κ hκ hω).P)
     (h : 0 < coinMeasure.real (randomSet p ∩ randomSet q)) :
     ∃ r, (randomPoset M κ hκ hω).Le r p ∧ (randomPoset M κ hκ hω).Le r q ∧
@@ -121,7 +120,7 @@ private theorem randomSet_inter (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {p q
     fun s hs ↦ (ZFSet.mem_inter.mp (ZFSet.sep_subset hs)).2⟩, by
       rw [randomSet_pair, branches_prune]⟩
 
-private theorem randomSet_union (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {p q : ZFSet.{u}}
+theorem randomSet_union (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {p q : ZFSet.{u}}
     (hp : p ∈ (randomPoset M κ hκ hω).P) (hq : q ∈ (randomPoset M κ hκ hω).P) :
     ∃ r ∈ (randomPoset M κ hκ hω).P, randomSet r = randomSet p ∪ randomSet q := by
   obtain ⟨e, he, hi, hωe, e₁, S, e₂, T, rfl, rfl, -, -, hS, hT, hSM, hTM, hpos, h1, h2⟩ :=
@@ -151,7 +150,7 @@ private theorem randomSet_union (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {p q
   simpa [or_comm] using this
 
 /-- Finitely many members of a maximal antichain cover almost everything. -/
-private theorem randomSet_exhaust (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {A : ZFSet.{u}} (hA : A ∈ M)
+theorem randomSet_exhaust (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {A : ZFSet.{u}} (hA : A ∈ M)
     (hanti : (randomPoset M κ hκ hω).IsAntichain A)
     (hmax : ∀ p ∈ (randomPoset M κ hκ hω).P, ∃ a ∈ A, (randomPoset M κ hκ hω).Compat p a)
     {ε : ℝ} (hε : 0 < ε) :
@@ -258,7 +257,7 @@ private theorem randomSet_exhaust (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {A
 
 /-- The representation of the conditions for adding `κ` random reals by sets of sequences of
 coin tosses. -/
-noncomputable def randomMeasureRep (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) :
+@[expose] noncomputable def randomMeasureRep (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) :
     MeasureRep.{u, u + 1} M (randomPoset M κ hκ hω) where
   X := ZFSet.{u} → Bool
   μ := coinMeasure

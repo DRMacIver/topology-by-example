@@ -41,7 +41,7 @@ structure Holds (T : Set ZFSet.{u}) (D : Code.{u}) (K : Set ZFSet.{u}) (G Q : ZF
   E_sub : ∀ β a x, ZFSet.pair β (ZFSet.pair a x) ∈ D.E → x ∈ ZFSet.sUnion D.X
 
 omit [TransitiveModel T] in
-private theorem parts_mem (hT : IsTransitiveClass T) {x y : ZFSet.{u}} (h : ZFSet.pair x y ∈ T) :
+theorem parts_mem (hT : IsTransitiveClass T) {x y : ZFSet.{u}} (h : ZFSet.pair x y ∈ T) :
     x ∈ T ∧ y ∈ T := by
   have h2 : ({x, y} : ZFSet.{u}) ∈ ZFSet.pair x y := by simp [ZFSet.pair]
   exact ⟨hT (hT h h2) (by simp), hT (hT h h2) (by simp)⟩

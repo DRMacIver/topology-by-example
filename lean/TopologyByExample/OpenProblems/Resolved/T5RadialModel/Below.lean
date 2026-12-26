@@ -8,7 +8,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Schedule
 import TopologyByExample.Forcing.CreatureTower.Selective
-import all TopologyByExample.Forcing.ProperModels.LimitStages
+import TopologyByExample.Forcing.ProperModels.LimitStages
 
 /-!
 # Domination below a reflection stage

@@ -298,10 +298,10 @@ theorem noStrongPPointIn_of_freeIn (hG : IsGeneric (full S) G) (hAll : AllPic S)
         have hgD := apply_mem_codomain hgf hn
         ext i
         refine ZFSet.mem_sep.trans ⟨fun ⟨_, h⟩ ↦ ?_, fun hi ↦ ?_⟩
-        · obtain ⟨-, -, a, -, hna, hi⟩ := Filling.pair_mem_pairSep.mp h
+        · obtain ⟨-, -, a, -, hna, hi⟩ := pair_mem_pairSep.mp h
           rwa [apply_eq_of_mem hgi hna]
         · have hiω := (hP.infinite (huU (hDu hgD))).1 hi
-          exact ⟨hiω, Filling.pair_mem_pairSep.mpr ⟨hn, hiω, _, hgD, hp, hi⟩⟩
+          exact ⟨hiω, pair_mem_pairSep.mpr ⟨hn, hiω, _, hgD, hp, hi⟩⟩
       obtain ⟨Y, hY, h⟩ := hseq f ((mem_powersetIn (prod_mem hωN hωN)).mpr
         ⟨pairSep_mem (by zfdef) hωN hωN, fun z hz ↦ by
           obtain ⟨n, hn, i, hi, rfl, -⟩ := ZFSet.mem_pairSep.mp hz

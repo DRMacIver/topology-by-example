@@ -27,7 +27,6 @@ namespace TopologyByExample.Forcing.Capture
 
 open TransitiveModel
 
-
 open Trace CreatureQSet CreatureQSet.Params PartitionForcing
 open Filter (atTop)
 
@@ -57,7 +56,7 @@ theorem splits (hmv : M ⊆ V) (hc : Codes D Y U) (hL : L ∈ V)
   refine ⟨_, pairSep_mem hP hω hω, _, ht, infinite_levels hc hl hp, fun α hα ↦ ?_⟩
   filter_upwards [right_eventually hc hp hα] with j hj
   intro hjT x hx
-  rw [Filling.pair_mem_pairSep]
+  rw [pair_mem_pairSep]
   constructor
   · rintro ⟨-, -, α', hα', hx', d, hd, ⟨l, hl, rfl⟩, hE⟩
     obtain ⟨d, rfl⟩ := mem_omega_iff.mp hd

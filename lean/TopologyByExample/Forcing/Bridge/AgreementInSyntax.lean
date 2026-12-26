@@ -62,19 +62,11 @@ private theorem avoid_def (w x f g : ℕ) :
     ((pair_mem 1 0 (f + 3)).imp (ball (w + 3)
       ((pair_mem 1 0 (x + 4)).imp (pair_mem 2 0 (g + 4)).not))))))
 
-public theorem injection_def (a b f : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ IsInjection (ρ a) (ρ b) (ρ f)) :=
-  (isFunc a b f).and (ball a (ball (a + 1) (ball (b + 2)
-    ((pair_mem 2 0 (f + 3)).imp ((pair_mem 1 0 (f + 3)).imp (eq 2 1))))))
-
-public theorem hasInjection_def (a b : ℕ) :
-    PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ HasInjectionIn T (ρ a) (ρ b)) :=
-  PureFormula.ex (injection_def (a + 1) (b + 1) 0).toPureFormula
-
-private def FunsAt (T : Set ZFSet.{u}) (w W : ZFSet.{u}) : Prop :=
+/-- `W` is the set of all functions from `w` to `w` in `T`. -/
+@[expose] public def FunsAt (T : Set ZFSet.{u}) (w W : ZFSet.{u}) : Prop :=
   ∀ f ∈ T, f ∈ W ↔ ZFSet.IsFunc w w f
 
-private theorem funs_def (w W : ℕ) :
+public theorem funs_def (w W : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ FunsAt T (ρ w) (ρ W)) :=
   PureFormula.all ((mem 0 (W + 1)).iff (isFunc (w + 1) (w + 1) 0)).toPureFormula
 
@@ -85,7 +77,7 @@ private def ConclusionAt (T : Set ZFSet.{u}) (w W X : ZFSet.{u}) : Prop :=
 private theorem conclusion_def (w W X : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ ConclusionAt T (ρ w) (ρ W) (ρ X)) :=
   PureFormula.bex W (PureFormula.ball (W + 1) (PureFormula.ex
-    ((hasInjection_def 0 (w + 3)).and (ball (X + 3)
+    ((PureFormula.hasInjectionIn 0 (w + 3)).and (ball (X + 3)
       ((mem 0 1).not.imp (avoid_def (w + 4) 0 3 2))).toPureFormula)))
 
 private def BodyAt (T : Set ZFSet.{u}) (w a W : ZFSet.{u}) : Prop :=
@@ -95,7 +87,7 @@ private def BodyAt (T : Set ZFSet.{u}) (w a W : ZFSet.{u}) : Prop :=
 private theorem body_def (w a W : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ BodyAt T (ρ w) (ρ a) (ρ W)) :=
   PureFormula.all ((subset 0 (W + 1)).toPureFormula.imp
-    ((hasInjection_def 0 (a + 1)).imp
+    ((PureFormula.hasInjectionIn 0 (a + 1)).imp
       ((ball 0 (small_def (w + 2) 0)).toPureFormula.imp
         ((ball 0 (ball 1 ((eq 1 0).not.imp (diff_def (w + 3) 2 1 0)))).toPureFormula.imp
           (conclusion_def (w + 1) (W + 1) 0)))))
@@ -109,24 +101,24 @@ private theorem expanded_def : PureFormula (fun T : Set ZFSet.{u} ↦ fun _ ↦ 
     (PureFormula.ex ((PureFormula.alephAt 1 0).and (PureFormula.ex ((funs_def 2 0).and
       (body_def 2 1 0))))))
 
-private theorem output_iff {x i w : ZFSet.{u}} (hx : ZFSet.IsFunc w w x) (hi : i ∈ w)
+public theorem output_iff {x i w : ZFSet.{u}} (hx : ZFSet.IsFunc w w x) (hi : i ∈ w)
     (P : ZFSet.{u} → Prop) :
     (∀ v ∈ w, ZFSet.pair i v ∈ x → P v) ↔ P (apply x i) := by
   refine ⟨fun h ↦ h _ (apply_mem_codomain hx hi) ?_, fun h v _ hv ↦ ?_⟩
   · exact pair_apply_mem (isFunction_of_isFunc hx) ((dom_eq_of_isFunc hx).symm ▸ hi)
   · exact (apply_eq_of_mem (isFunction_of_isFunc hx) hv) ▸ h
 
-private theorem not_pair_iff {x i w : ZFSet.{u}} (hx : ZFSet.IsFunc w w x) (hi : i ∈ w)
+public theorem not_pair_iff {x i w : ZFSet.{u}} (hx : ZFSet.IsFunc w w x) (hi : i ∈ w)
     (v : ZFSet.{u}) : ZFSet.pair i v ∉ x ↔ v ≠ apply x i := by
   refine ⟨fun h he ↦ h ?_, fun h h' ↦ h (apply_eq_of_mem (isFunction_of_isFunc hx) h').symm⟩
   rw [he]
   exact pair_apply_mem (isFunction_of_isFunc hx) ((dom_eq_of_isFunc hx).symm ▸ hi)
 
-private theorem small_iff {w x : ZFSet.{u}} (hx : ZFSet.IsFunc w w x) :
+public theorem small_iff {w x : ZFSet.{u}} (hx : ZFSet.IsFunc w w x) :
     SmallAt w x ↔ ∀ i ∈ w, apply x i ⊆ i :=
   forall_congr' fun _ ↦ imp_congr_right fun hi ↦ output_iff hx hi (fun v ↦ v ⊆ _)
 
-private theorem match_iff {w x y i : ZFSet.{u}} (hx : ZFSet.IsFunc w w x)
+public theorem match_iff {w x y i : ZFSet.{u}} (hx : ZFSet.IsFunc w w x)
     (hy : ZFSet.IsFunc w w y) (hi : i ∈ w) :
     MatchAt w x y i ↔ apply x i = apply y i :=
   (output_iff hx hi (fun v ↦ ZFSet.pair i v ∈ y)).trans

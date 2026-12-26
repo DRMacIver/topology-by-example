@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Rare
-import all TopologyByExample.Forcing.CoherentTree.Antichains
+import TopologyByExample.Forcing.CoherentTree.Antichains
 
 /-!
 # Δ-systems of deviations of finite conditions from the branch
@@ -20,7 +20,6 @@ Deklan Webster.
 namespace TopologyByExample.Forcing.Incidence
 
 open TransitiveModel PureDelta0
-
 
 open CoherentTree
 

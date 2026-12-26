@@ -9,8 +9,8 @@ public import TopologyByExample.Axioms.Independence.BinarySouslinTree
 public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.OstaszewskiTrees.CompactBridge
+public import TopologyByExample.Forcing.OstaszewskiTrees.CompactSyntax
 import TopologyByExample.Forcing.NoNewReals.Main
-import TopologyByExample.Forcing.OstaszewskiTrees.CompactSyntax
 import TopologyByExample.Forcing.OstaszewskiFull.Ground
 import TopologyByExample.Forcing.OstaszewskiTrees.Iterate
 
@@ -25,7 +25,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 David R. MacIver.
 -/
 
-public noncomputable section
+@[expose] public noncomputable section
 
 universe u
 

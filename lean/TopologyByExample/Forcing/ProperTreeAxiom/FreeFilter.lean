@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperTreeAxiom.NamedKeeping
 import TopologyByExample.Forcing.SequentialModels.FreeCriterion
-import all TopologyByExample.Forcing.SequentialModels.FarRelationIn
 import TopologyByExample.Forcing.Examples.PFAImpliesOCA
 
 /-!

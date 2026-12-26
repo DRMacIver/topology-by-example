@@ -75,13 +75,13 @@ theorem small_size {x : ZFSet.{u}} (hx : x ∈ Small V) :
   exact hasInjectionIn_trans (tc_mem hxV) (trans h2 hκ) aleph1In_mem ⟨g, hg, hgi⟩ hκ1
 
 /-- The pair `a` codes the set `x` by means of a map `e` on its transitive closure. -/
-private def Code (V : Set ZFSet.{u}) [TransitiveModel V] (x a : ZFSet.{u}) : Prop :=
+def Code (V : Set ZFSet.{u}) [TransitiveModel V] (x a : ZFSet.{u}) : Prop :=
   ∃ e ∈ V, IsInjection (tc x) (aleph1In V) e ∧ ∃ r ∈ V, ∃ m ∈ V, a = ZFSet.pair r m ∧
     (∀ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V, ZFSet.pair ξ η ∈ r ↔
       ∃ y ∈ tc x, ∃ z ∈ y, ZFSet.pair z ξ ∈ e ∧ ZFSet.pair y η ∈ e) ∧
     ∀ ξ ∈ aleph1In V, ξ ∈ m ↔ ∃ y ∈ x, ZFSet.pair y ξ ∈ e
 
-private theorem Code.subset {x x' a : ZFSet.{u}} (h : Code V x a) (h' : Code V x' a) :
+theorem Code.subset {x x' a : ZFSet.{u}} (h : Code V x a) (h' : Code V x' a) :
     x ⊆ x' := by
   obtain ⟨e, he, hei, r, hr, m, hm, rfl, hr₁, hm₁⟩ := h
   obtain ⟨e', he', hei', r', hr', m', hm', heq, hr₂, hm₂⟩ := h'
@@ -115,10 +115,10 @@ private theorem Code.subset {x x' a : ZFSet.{u}} (h : Code V x a) (h' : Code V x
   obtain ⟨y', hy', h⟩ := (hm₂ ξ hξ1).mp ((hm₁ ξ hξ1).mpr ⟨y, hy, hξ⟩)
   exact key y y' ξ hξ h ▸ hy'
 
-private theorem definable_tc : Definable2 V fun y x ↦ y = tc x :=
+theorem definable_tc : Definable2 V fun y x ↦ y = tc x :=
   (definable2_tc.reindex (fun | 0 => 1 | _ => 0)).of_iff fun _ _ ↦ Iff.rfl
 
-private theorem definable_isInjection : Definable3 V IsInjection :=
+theorem definable_isInjection : Definable3 V IsInjection :=
   (Delta0Pred.isInjection trans nonempty 0 1 2).toDefinable
 
 /-- Under the generalised continuum hypothesis there are at most `ℵ₂` small sets. -/
