@@ -7,9 +7,12 @@ module
 
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.SparseTwin062
+import TopologyByExample.Theorems.UltrametricPairs
+import Mathlib.Topology.Separation.Connected
 
 /-!
 # Counting neighbourhood filters with a σ-locally finite network
@@ -17,7 +20,8 @@ public import TopologyByExample.Theorems.SparseTwin062
 A small Lindelöf degree bounds the size of each locally finite family, so
 the countably many network members through a point can take only continuum
 many values as a family. This bounds cardinality under T₀ and weight under
-first countability.
+first countability. A countable dispersion set allows the same
+cardinality argument on its complement.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -82,6 +86,14 @@ private theorem layer_size (h : lindelofDegree X ≤ 𝔠) {B : Set (Set X)}
       (mul_le_of_le aleph0_le_continuum hs (ciSup_le' small)))
       (one_le_aleph0.trans aleph0_le_continuum)))
 
+private theorem degree_of_closedDiscrete (hd : VanDouwenDSpace X)
+    (he : ∀ D : Set X, IsClosed D → IsDiscrete D → #D ≤ 𝔠) : lindelofDegree X ≤ 𝔠 := by
+  refine (lindelofDegree_le_iff aleph0_le_continuum).mpr fun U ho hc ↦ ?_
+  choose N hn hm using Refinements.member hc
+  obtain ⟨D, hD, hi, hcov⟩ := hd N fun x ↦ ⟨hm x, ho _ (hn x)⟩
+  refine ⟨N '' D, image_subset_iff.mpr fun x _ ↦ hn x, mk_image_le.trans (he D hD hi), ?_⟩
+  rwa [sUnion_image]
+
 variable [SigmaLocallyFiniteNetwork X]
 
 private theorem representatives (h : lindelofDegree X ≤ 𝔠) :
@@ -124,6 +136,63 @@ public theorem cardinality_of_meta [T0Space X] [MetaLindelofSpace X] (hd : densi
     exact hxy.eq.symm ▸ hy
   rwa [he, mk_univ] at hs
 
+/-- A D-space with small closed discrete sets has small density, even
+when different points have the same neighbourhoods. -/
+public theorem density_of_extent (hd : VanDouwenDSpace X)
+    (he : ¬ ∃ D : Set X, IsClosed D ∧ IsDiscrete D ∧ 𝔠 ≤ #D) : density X ≤ 𝔠 := by
+  obtain ⟨S, hs, hS⟩ := representatives (degree_of_closedDiscrete hd fun D hD hi ↦
+    le_of_not_gt fun h ↦ he ⟨D, hD, hi, h.le⟩)
+  refine (density_le_iff aleph0_le_continuum).mpr ⟨S, dense_iff_inter_open.mpr ?_, hs⟩
+  rintro U ho ⟨x, hx⟩
+  obtain ⟨y, hy, hy'⟩ := hS x
+  exact ⟨y, (hy'.mem_open_iff ho).mp hx, hy⟩
+
+private theorem small_outside {E : Set X} (hc : E.Countable) [T0Space (Eᶜ : Set X)]
+    (h : lindelofDegree X ≤ 𝔠) : #X ≤ 𝔠 := by
+  obtain ⟨S, hs, hS⟩ := representatives h
+  choose f hf he using fun x : (Eᶜ : Set X) ↦ hS x.val
+  have hi : Function.Injective (fun x ↦ (⟨f x, hf x⟩ : S)) := by
+    intro x y heq
+    have e : f x = f y := congrArg Subtype.val heq
+    exact ((subtype_inseparable_iff x y).mpr ((e ▸ he x).trans (he y).symm)).eq
+  rw [← mk_univ, ← union_compl_self E]
+  exact (mk_union_le _ _).trans (add_le_of_le aleph0_le_continuum
+    ((le_aleph0_iff_set_countable.mpr hc).trans aleph0_le_continuum)
+    ((mk_le_of_injective hi).trans hs))
+
+/-- Cover a countable dispersion set first and apply the D-space property
+to the closed subspace left over. -/
+public theorem cardinality_of_dispersion [HasCountableDispersionSet X]
+    (he : ¬ ∃ D : Set X, IsClosed D ∧ IsDiscrete D ∧ 𝔠 ≤ #D) : #X ≤ 𝔠 := by
+  obtain ⟨E, hc, ht⟩ := HasCountableDispersionSet.exists_set (X := X)
+  have : TotallyDisconnectedSpace (Eᶜ : Set X) := totallyDisconnectedSpace_subtype_iff.mpr ht
+  refine small_outside hc ((lindelofDegree_le_iff aleph0_le_continuum).mpr fun U ho hu ↦ ?_)
+  choose N hn hm using Refinements.member hu
+  let C := (⋃ x ∈ E, N x)ᶜ
+  have hcl : IsClosed C := (isOpen_biUnion fun x _ ↦ ho _ (hn x)).isClosed_compl
+  have hsub : C ⊆ Eᶜ := fun x hx hx' ↦ hx (mem_iUnion₂.mpr ⟨x, hx', hm x⟩)
+  have : T1Space C := (IsEmbedding.inclusion hsub).t1Space
+  have : SigmaLocallyFiniteNetwork C := SigmaLocallyFiniteNetwork.of_isInducing .subtypeVal
+  have hd : VanDouwenDSpace C := vanDouwen_of_t1_sigmaLocallyFiniteNetwork
+  obtain ⟨D, hD, hi, hcov⟩ := hd (fun x ↦ Subtype.val ⁻¹' N x.val)
+    (fun x ↦ ⟨hm x.val, (ho _ (hn x.val)).preimage continuous_subtypeVal⟩)
+  have hD' := hcl.isClosedEmbedding_subtypeVal.isClosed_iff_image_isClosed.mp hD
+  have hs : #(Subtype.val '' D) ≤ 𝔠 :=
+    le_of_not_gt fun h ↦ he ⟨_, hD', hi.image IsInducing.subtypeVal, h.le⟩
+  have hs' : #(E ∪ Subtype.val '' D : Set X) ≤ 𝔠 :=
+    (mk_union_le _ _).trans (add_le_of_le aleph0_le_continuum
+      ((le_aleph0_iff_set_countable.mpr hc).trans aleph0_le_continuum) hs)
+  refine ⟨N '' (E ∪ Subtype.val '' D), image_subset_iff.mpr fun x _ ↦ hn x,
+    mk_image_le.trans hs', ?_⟩
+  rw [sUnion_image]
+  refine eq_univ_of_forall fun z ↦ mem_iUnion₂.mpr ?_
+  by_cases hz : z ∈ C
+  · obtain ⟨x, hx, h⟩ := mem_iUnion₂.mp
+      (show (⟨z, hz⟩ : C) ∈ ⋃ x ∈ D, Subtype.val ⁻¹' N x.val by rw [hcov]; trivial)
+    exact ⟨x.val, .inr (mem_image_of_mem _ hx), h⟩
+  obtain ⟨x, hx, h⟩ := mem_iUnion₂.mp (not_not.mp hz)
+  exact ⟨x, .inl hx, h⟩
+
 variable [FirstCountableTopology X]
 
 /-- Use a countable local base at one representative of each neighbourhood filter. -/
@@ -146,24 +215,18 @@ public theorem weight_of_meta [MetaLindelofSpace X] (hd : density X ≤ 𝔠) :
     WeightAtMostContinuum X :=
   weight_of_degree (lindelofDegree_le_density.trans hd)
 
-private theorem weight_of_closedDiscrete (hd : VanDouwenDSpace X)
-    (he : ∀ D : Set X, IsClosed D → IsDiscrete D → #D ≤ 𝔠) : WeightAtMostContinuum X := by
-  refine weight_of_degree ((lindelofDegree_le_iff aleph0_le_continuum).mpr fun U ho hc ↦ ?_)
-  choose N hn hm using Refinements.member hc
-  obtain ⟨D, hD, hi, hcov⟩ := hd N fun x ↦ ⟨hm x, ho _ (hn x)⟩
-  refine ⟨N '' D, image_subset_iff.mpr fun x _ ↦ hn x, mk_image_le.trans (he D hD hi), ?_⟩
-  rwa [sUnion_image]
-
 /-- Small closed discrete sets suffice in a D-space. -/
 public theorem weight_of_extent (hd : VanDouwenDSpace X)
     (he : ¬ ∃ D : Set X, IsClosed D ∧ IsDiscrete D ∧ 𝔠 ≤ #D) : WeightAtMostContinuum X :=
-  weight_of_closedDiscrete hd fun D hD hi ↦ le_of_not_gt fun h ↦ he ⟨D, hD, hi, h.le⟩
+  weight_of_degree (degree_of_closedDiscrete hd fun D hD hi ↦
+    le_of_not_gt fun h ↦ he ⟨D, hD, hi, h.le⟩)
 
 /-- A disjoint expansion bounds the size of each closed discrete set by the density. -/
 public theorem weight_of_collectionwiseHausdorff [h : CollectionwiseHausdorffSpace X]
     (hd : VanDouwenDSpace X) (hs : density X ≤ 𝔠) : WeightAtMostContinuum X := by
   obtain ⟨S, hS, hc⟩ := (density_le_iff aleph0_le_continuum).mp hs
-  apply weight_of_closedDiscrete hd
+  apply weight_of_degree
+  apply degree_of_closedDiscrete hd
   intro D hD hi
   obtain ⟨U, ho, hu, hp⟩ := h.expand D hD hi
   choose y hy hys using fun i ↦ hS.inter_open_nonempty (U i) (ho i) ⟨_, hu i⟩
