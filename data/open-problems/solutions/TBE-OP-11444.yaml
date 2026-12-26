@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11444
+resolution: consistent
+side: consistent
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11444_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Use CH to enumerate countable families of real open sets and choose distinct real
+  points by recursion along ω₁. Each family covering finite sets of rationals then
+  covers every finite subset of the union of the rationals and a tail of the chosen
+  points. Isolate the irrational points. A block selection gives the ω-Rothberger
+  property. The isolated points witness failure of hereditary Lindelöfness and the
+  coarser metric topology supplies a Gδ diagonal. The ZFC question remains open.

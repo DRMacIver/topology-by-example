@@ -1,15 +1,31 @@
 problem_id: TBE-OP-7786
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12B.curated100Frontier7786_not_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 10
-notes: >-
-  Half-award independence resolution (consistent_not) under CH (c = aleph_1): every dyadic space is
-  compact Hausdorff, and in ZFC every non-sequentially-compact compact Hausdorff space has
-  cardinality >= 2^{aleph_1} > c under CH.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12B.curated100Frontier7786_not_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 10
+    notes: >-
+      Half-award independence resolution (consistent_not) under CH (c = aleph_1): every dyadic space is
+      compact Hausdorff, and in ZFC every non-sequentially-compact compact Hausdorff space has
+      cardinality >= 2^{aleph_1} > c under CH.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op7786_of_small_splitting
+    forcing_declaration: TopologyByExample.Forcing.model9SplittingAleph1AndPowerAleph1ConsistentWithZFC
+    points: 10
+    notes: >-
+      When 2^ℵ₁ = 𝔠 the Cantor cube on ω₁ has cardinality continuum. A splitting family of
+      size ℵ₁ gives a sequence in this dyadic compactum with no convergent subsequence. The
+      two assumptions hold together in the certified model. Alongside the earlier exclusion
+      under CH this gives independence.
