@@ -1,12 +1,25 @@
 problem_id: TBE-OP-7853
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondB.tbe_op_7853"
-forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `fedorchuk-stalk-dup-full`)."
-points: 5
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondB.tbe_op_7853"
+    forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `fedorchuk-stalk-dup-full`)."
+    points: 5
+  - resolution: proved
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.completelyNormalSequentiallyDiscrete_not_zeroDimensional
+    points: 5
+    notes: >-
+      The ZFC witness for TBE-OP-9191 is perfectly normal, hence completely normal. It is
+      sequentially discrete and fails zero-dimensionality. This settles the existence
+      question unconditionally after the positive consistency half.
