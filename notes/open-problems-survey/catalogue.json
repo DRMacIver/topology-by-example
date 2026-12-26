@@ -107166,7 +107166,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 11 (Vaughan), Problem 2.10 (almost compact case), p. 200",
       "axioms_or_forcing_note": "Without separability, omega-bounded examples exist (Vaughan 1979, 1988); separable almost compact case is open in ZFC.",
-      "status_notes": "Almost-compact strengthening of Vaughan's question; open. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 8; not checked here.",
+      "status_notes": "Almost-compact strengthening of Vaughan's question. Such a space exists when 𝔱 = ℵ₁. Existence in ZFC remains open, and the opposite direction requires a model with no such space. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 8; not checked here.",
       "rank": 3683,
       "id": "TBE-OP-3683"
     },

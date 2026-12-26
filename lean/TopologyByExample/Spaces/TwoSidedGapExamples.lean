@@ -131,7 +131,7 @@ end TopologyByExample.TwoSidedGap
 
 namespace TopologyByExample.CardinalCharacteristics
 
-/-- The bounding number being ℵ₁ suffices for the gap partition to be capturing. -/
+/-- If the bounding number is ℵ₁, then so is the tower number. -/
 theorem towerNumber_eq_of_boundingNumber_eq (h : boundingNumber = ℵ₁) : towerNumber = ℵ₁ :=
   le_antisymm (towerNumber_le_boundingNumber.trans_eq h) aleph_one_le_towerNumber
 

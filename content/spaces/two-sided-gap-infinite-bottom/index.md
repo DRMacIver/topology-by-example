@@ -1,6 +1,6 @@
 ---
 name: Two-sided gap space with an infinite initial left layer
-aliases: [Bardyla–Nyikos–Zdomskyy gap space]
+aliases: [two-sided gap space with an infinite bottom layer]
 family: two-sided-gaps
 hypothesis: [infinite-bottom]
 order: 1

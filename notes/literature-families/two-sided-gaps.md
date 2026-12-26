@@ -1,11 +1,13 @@
 # Two-sided gaps and TBE-OP-3683
 
 We used the topology in Bardyla, Nyikos and Zdomskyy,
-[preprint](https://arxiv.org/abs/2404.09004v2), Lemma 6.1, p. 15.
+[preprint](https://arxiv.org/abs/2404.09004v2), Lemma 6.1, p. 15. Its authors credit the idea to Nyikos and Vaughan
+(1983, doi:10.1090/S0002-9947-1983-0709563-4), whose gap spaces include a
+countably compact nonnormal example at $\mathfrak t=\aleph_1$.
 [Two-sided gaps](../../content/families/two-sided-gaps/index.md)
 have a countable set of isolated points and two closed ordinal sides.
 A separation of tails of the sides yields a separator of the gap on the
-natural points. Both sides have compact clopen neighbourhoods, so their
+natural points. Every point has a compact clopen neighbourhood, so this
 failure of separation gives a locally compact nonnormal space.
 
 Call the gap capturing if each infinite set of natural points meets

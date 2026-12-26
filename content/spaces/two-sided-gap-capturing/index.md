@@ -14,6 +14,10 @@ example_name: the capturing gap space obtained from a tower
 construction: base
 lean:
   module: TopologyByExample.Spaces.TwoSidedGapExamples
+references:
+  - source: nyikos-vaughan-1983
+    locator: 'whole paper'
+    note: 'spaces built from gaps, and a separable, first countable, countably compact nonnormal example when $\mathfrak t=\aleph_1$'
 forms:
   subject: a two-sided gap space capturing every infinite set
 ---

@@ -3,6 +3,8 @@ name: The tower number is at most the bounding number
 kind: general
 status: lean
 lean: TopologyByExample.CardinalCharacteristics.towerNumber_le_boundingNumber
+references:
+  - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Theorem 3.1, p. 116", note: '$\aleph_1 \le \mathfrak{t} \le \mathfrak{b} \le \mathfrak{c}$'}
 ---
 ## Statement
 

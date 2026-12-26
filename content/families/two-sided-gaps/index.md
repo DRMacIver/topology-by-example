@@ -20,6 +20,9 @@ references:
   - source: bardyla-nyikos-zdomskyy-2025
     locator: 'Lemma 6.1, p. 15 of the preprint'
     note: 'the topology on two ordinal sides and one set of natural points, with the decreasing family written here by taking complements'
+  - source: nyikos-vaughan-1983
+    locator: 'whole paper'
+    note: 'spaces built from gaps, and a separable, first countable, countably compact nonnormal example when $\mathfrak t=\aleph_1$'
 forms:
   subject: a two-sided gap space
 ---

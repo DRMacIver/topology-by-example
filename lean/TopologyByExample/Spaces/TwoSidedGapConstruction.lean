@@ -305,7 +305,8 @@ def Partitions : Prop :=
   (∀ s, G.layer s ⊥ = ∅) ∧
     ∀ i, ⊥ < i → G.layer false i ∪ G.layer true i = cotower (initialIndex i)
 
-/-- A capturing gap gives a tower indexed by ω₁. -/
+/-- The complements of the paired layers of a capturing gap form a tower indexed by ω₁, so the
+tower number is ℵ₁. -/
 theorem towerNumber_of_captures (hcap : G.Captures) : 𝔱 = ℵ₁ := by
   let R (i) := (G.layer false i ∪ G.layer true i)ᶜ
   have hs (i j) (hij : i < j) : (R i \ R j).Infinite := by

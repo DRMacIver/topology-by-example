@@ -2576,10 +2576,13 @@ functions agree at two points), `CantorPairs`, `FamilyLimits`, `FilterTree`, `Si
 ## Two-sided gaps
 
 `Spaces.TwoSidedGap` defines [two ordinal sides over a common countable
-set](../content/families/two-sided-gaps/index.md). `TwoSidedGapConstruction`
-splits the complements of a tower and `TwoSidedGapRemainder` characterises
-when the Stone–Čech remainder is a singleton. `TwoSidedGapExamples` gives
-three applications.
+set](../content/families/two-sided-gaps/index.md). `TwoSidedGapProperties`
+proves nonnormality and shows that countable compactness, pseudocompactness
+and capture coincide. `TwoSidedGapConstruction` partitions prescribed sets,
+in particular the complements of a tower, into the layers of a gap.
+`TwoSidedGapRemainder` characterises when the Stone–Čech remainder is a
+singleton. `TwoSidedGapExamples` proves the remaining local properties and
+the equivalences with 𝔱 = ℵ₁.
 
 ## Misra’s separation examples
 

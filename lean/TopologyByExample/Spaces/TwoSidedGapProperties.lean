@@ -83,7 +83,7 @@ theorem not_normalSpace : ¬NormalSpace G.Space := by
 /-- The block including all positive ordinal points on one side up to a given height. -/
 abbrev patch (s : Bool) (a : OmegaOne) : Set G.Space := G.block s a ⊥ ∅
 
-/-- The compact patches are the building blocks of the locally compact topology. -/
+/-- Every patch is compact. -/
 theorem isCompact_patch (s : Bool) (a : OmegaOne) : IsCompact (G.patch s a) := by
   classical
   induction a using WellFoundedLT.induction with

@@ -3481,3 +3481,15 @@
   title: No tall analytic ideal is Ramsey
   url: https://github.com/Mira-Cult/math/tree/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/set-theory/tall-analytic-ideals/lean
   licence: MIT
+- id: nyikos-vaughan-1983
+  kind: reference
+  authors: [Peter J. Nyikos, Jerry E. Vaughan]
+  title: 'On first countable, countably compact spaces. I. (ω₁, ω₁*)-gaps'
+  edition: null
+  year: 1983
+  publisher: "Transactions of the American Mathematical Society 279, no. 2, pp. 463–469"
+  isbn: null
+  doi: 10.1090/S0002-9947-1983-0709563-4
+  notes: >-
+    Not held in references/ and not read directly. Cited through
+    arXiv:2404.09004v2 (Lemma 6.1) and arXiv:2007.12171 (proof of Theorem 5.2).
