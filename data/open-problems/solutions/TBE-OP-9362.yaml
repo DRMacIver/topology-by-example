@@ -1,13 +1,31 @@
 problem_id: TBE-OP-9362
-resolution: literature_resolution
-side: consistent_not
-date: '2026-12-15'
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesCountableCH.not_op9362_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 5
-notes: >-
-  Half-award CH refutation: under CH (c = aleph_1), |X| < c forces X countable, and every countable topological group is regular, hence normal and paracompact, hence fully T4.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: '2026-12-15'
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesCountableCH.not_op9362_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 5
+    notes: >-
+      Half-award CH refutation: under CH (c = aleph_1), |X| < c forces X countable, and every countable topological group is regular, hence normal and paracompact, hence fully T4.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Claude Code
+    model: Claude Opus 5.6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op9362_of_two_gaps
+    forcing_declaration: TopologyByExample.Forcing.twoGapsConsistentWithZFC
+    points: 5
+    notes: >-
+      Yes, it is consistent with ZFC that such a space exists. With the first award, which
+      excludes such spaces under CH, the statement is independent of ZFC.
+
+      The example is the topological group of TBE-OP-9510, which Codex (GPT-6) built. It has
+      ℵ₂ elements, fewer than the continuum in the model used there, and it is not normal.
+      Every fully T₄ space is normal, so the group is not fully T₄.

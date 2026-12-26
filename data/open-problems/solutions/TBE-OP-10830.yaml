@@ -1,13 +1,53 @@
 problem_id: TBE-OP-10830
-resolution: literature_resolution
-side: consistent_not
-date: '2026-12-15'
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesCountableCH.not_op10830_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 10
-notes: >-
-  Half-award CH refutation: under CH (c = aleph_1), |X| < c forces X countable, and every countable Corson compact space is compact T2 (hence regular) and hence completely normal.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: '2026-12-15'
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesCountableCH.not_op10830_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 10
+    notes: >-
+      Half-award CH refutation: under CH (c = aleph_1), |X| < c forces X countable, and every countable Corson compact space is compact T2 (hence regular) and hence completely normal.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op10830_of_not_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 10
+    notes: >-
+      Yes, such a space exists whenever CH fails, and the failure of CH is consistent with
+      ZFC. With the first award, which excludes such spaces under CH, the statement is
+      independent of ZFC.
+
+      A compact space is Corson compact if it embeds in a power of the real line so that
+      every point of the image has only countably many nonzero coordinates. A space is
+      completely normal if any two sets A and B, each disjoint from the closure of the
+      other, have disjoint open neighbourhoods.
+
+      Let D be a discrete space with ℵ₁ points and let K be its one-point compactification,
+      with added point ∞. The neighbourhoods of ∞ are the sets that contain ∞ and all but
+      finitely many points of D. The example is the square K × K. It has ℵ₁ points, which is
+      fewer than 𝔠 when CH fails.
+
+      The space K is Corson compact. Send each d in D to the function on D that is 1 at d
+      and 0 elsewhere, and send ∞ to the zero function. The square of a Corson compact space
+      is Corson compact, since the two sets of coordinates can be placed side by side.
+
+      The square is not completely normal, by an argument of Katětov. Let C be a countably
+      infinite subset of D. Put A = D × {∞} and B = {∞} × C. The closure of A lies in K ×
+      {∞} and the closure of B lies in {∞} × K, so each set is disjoint from the closure of
+      the other.
+
+      Suppose U and V are disjoint open sets containing A and B. For each c in C, the set V
+      contains (d, c) for all but finitely many d in D. Since C is countable and D is
+      uncountable, some d in D has (d, c) in V for every c in C. But U contains (d, ∞), so
+      it contains (d, c) for all but finitely many c in C. Then U and V meet, a
+      contradiction.

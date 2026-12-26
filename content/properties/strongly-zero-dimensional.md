@@ -1,7 +1,7 @@
 ---
 name: 'Strongly zero-dimensional'
 aliases: []
-role: secondary
+role: main
 cross_ids:
   pi-base: P000217
 lean: TopologyByExample.StronglyZeroDimensionalSpace X

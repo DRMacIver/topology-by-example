@@ -1,0 +1,30 @@
+problem_id: TBE-OP-11426
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ScottCover.proved
+points: 10
+notes: >-
+  Yes. For a suitable uncountable set A of reals, take two kinds of points. Each
+  point is a nonempty countable compact set of reals, namely the range of a
+  continuous function on a finite power of a convergent sequence with its limit.
+  A set K of the first kind may meet A only in isolated points of K. A set of the
+  second kind must be a subset of A. Order each kind by reverse inclusion, with no
+  relations between the two kinds, and use the Scott topology.
+
+  A recursion of length continuum chooses A to make this space Lindelöf. The
+  parameters for the first kind are the functions together with radii that isolate
+  their values in A. The choice ensures that every nonempty closed set F of
+  parameters has a member at which each coordinate with value in A keeps that value
+  throughout a neighbourhood in F.
+
+  The square is not Lindelöf. For each a in A, pair the copy of {a} of the first
+  kind with the copy of the second kind. Let K be of the first kind and L of the
+  second. Then K \ A and L are disjoint compact sets, and separating them by open
+  sets of reals gives a neighbourhood of (K, L) that contains the pair for a only
+  when a is in K. Since K is countable, this happens for only countably many a.
+  Every other point of the square has a neighbourhood containing none of the pairs.
+  A k-Lindelöf space has a Lindelöf square, so this space is not k-Lindelöf.

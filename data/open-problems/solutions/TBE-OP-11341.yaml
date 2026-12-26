@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11341
+resolution: proved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.compactKCNotKThree
+points: 10
+notes: >-
+  Yes. The compactification of the injectively labelled almost disjoint family is
+  compact, hence k₁, and KC. The original space is dense and proper, so it is not
+  closed, but it meets every compact Hausdorff subspace in a relatively closed set.
+  Indeed, the intersection is closed in the original space and each of its points
+  has a compact neighbourhood in it. This forces it to meet only finitely many
+  blocks infinitely often, and hence to be compact.

@@ -1,0 +1,36 @@
+problem_id: TBE-OP-11413
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_op11413
+points: 10
+notes: >-
+  No. Every core-compact space with a σ-locally finite k-network is first countable, so it
+  has countable π-character. No separation axiom is needed.
+
+  An open set V is way below an open set U if V lies in U and every open cover of U has a
+  finite subfamily covering V. A space is core-compact if every point of an open set U has
+  an open neighbourhood way below U. A k-network is a family of sets such that whenever a
+  compact set K lies in an open set U, finitely many members cover K and lie in U. It is
+  σ-locally finite if it is a countable union of locally finite families. Countable
+  π-character means that each point has a countable family of nonempty open sets such that
+  every neighbourhood of the point contains one of them.
+
+  Given a point x, choose an open neighbourhood W of x way below the whole space. Then W
+  meets only finitely many members of each locally finite layer, so the traces of the
+  k-network on W form a countable k-network there. The open subspace W is again
+  core-compact.
+
+  A core-compact space with a countable k-network has a countable base, formed by the
+  interiors of finite unions of members. To see this, let y lie in an open set U and take an
+  open neighbourhood V of y way below U. If no finite union of members inside U covered V,
+  there would be a sequence in V in which the nth term avoids the first n of these members.
+
+  A space with a countable network is hereditarily Lindelöf, and this gives the sequence a
+  subsequence converging in U. The subsequence and its limit form a compact subset of U, so
+  finitely many of the members cover it, which is a contradiction.
+
+  Thus W has a countable base, and x has a countable neighbourhood base.

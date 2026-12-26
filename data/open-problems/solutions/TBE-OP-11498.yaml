@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11498
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeakCompactTests.core
+points: 10
+notes: >-
+  In a k₃-space any sequence converging to each of its own terms is
+  constant. This gives compactness of the intersection of a decreasing
+  sequence of sets, each way below its predecessor. Interpolation in
+  a core-compact space then gives a compact neighbourhood inside any
+  prescribed open neighbourhood.

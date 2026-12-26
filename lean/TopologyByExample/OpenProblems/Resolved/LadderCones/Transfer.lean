@@ -278,12 +278,15 @@ theorem unbounded_eval (hG : IsGeneric P G) (hN : NameOK w P.P P.le O H) (hw : w
 
 end Main
 
-/-- Models of the forcing statement have generic extensions satisfying the ladder principle. -/
-theorem exists_ladder_model (M : CTM.{0}) (hM : ForcingIn M.carrier) :
-    ∃ N : CTM.{0}, LadderIn N.carrier := by
+/-- A model of the forcing statement for given sets has a larger model with the ladder principle
+for the same index set. -/
+theorem exists_ladder_extension (M : CTM.{0}) {w P L o O H : ZFSet.{0}}
+    (hw : w ∈ M.carrier) (hwo : w = ZFSet.omega) (hP : P ∈ M.carrier)
+    (hL : L ∈ M.carrier) (ho : o ∈ M.carrier) (hO : O ∈ M.carrier) (hH : H ∈ M.carrier)
+    (hM : ForcingAt M.carrier w P L o O H) :
+    ∃ N : CTM.{0}, M.carrier ⊆ N.carrier ∧ ∃ Q ∈ N.carrier, LadderAt N.carrier w O Q := by
   have : TransitiveModel M.carrier := M.model
-  obtain ⟨w, hw, hwo, P, hP, L, hL, o, ho, O, hO, H, hH, ⟨ho', hsub, hrefl, htrans, htop⟩, hN,
-    hF, hC⟩ := hM
+  obtain ⟨⟨ho', hsub, hrefl, htrans, htop⟩, hN, hF, hC⟩ := hM
   have hsub' : L ⊆ ZFSet.prod P P := fun z hz ↦ by
     obtain ⟨p, hp, q, hq, rfl⟩ := hsub z hz
     exact ZFSet.pair_mem_prod.2 ⟨hp, hq⟩
@@ -294,7 +297,14 @@ theorem exists_ladder_model (M : CTM.{0}) (hM : ForcingIn M.carrier) :
   have hs : M.carrier ⊆ (M.extend F hG).carrier := subset_genericExtension F hG.one_mem
   obtain ⟨Q, hQN, hQ⟩ := exists_proj hG hH
   have hw₀ : ∃ l, l ∈ w := ⟨∅, hwo ▸ ZFSet.omega_zero⟩
-  exact ⟨M.extend F hG, w, hs hw, hwo, O, hs hO, Q, hQN, coh_eval hG hN hQ, lad_eval hG hN hQ,
+  exact ⟨M.extend F hG, hs, Q, hQN, coh_eval hG hN hQ, lad_eval hG hN hQ,
     selects_eval hG hN hw hw₀ hO hH hQ hF, unbounded_eval hG hN hw hO hH hQ hC⟩
+
+/-- Models of the forcing statement have generic extensions satisfying the ladder principle. -/
+theorem exists_ladder_model (M : CTM.{0}) (hM : ForcingIn M.carrier) :
+    ∃ N : CTM.{0}, LadderIn N.carrier := by
+  obtain ⟨w, hw, hwo, P, hP, L, hL, o, ho, O, hO, H, hH, h⟩ := hM
+  obtain ⟨N, hs, Q, hQ, hN⟩ := exists_ladder_extension M hw hwo hP hL ho hO hH h
+  exact ⟨N, w, hs hw, hwo, O, hs hO, Q, hQ, hN⟩
 
 end TopologyByExample.LadderCones

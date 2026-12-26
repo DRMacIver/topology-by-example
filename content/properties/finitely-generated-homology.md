@@ -1,7 +1,7 @@
 ---
 name: Finitely generated total homology
 aliases: [has finitely generated total homology, finite-type bounded homology]
-role: secondary
+role: main
 lean: TopologyByExample.FinitelyGeneratedHomologySpace X
 lean_invariant: TopologyByExample.Homeomorph.finitelyGeneratedHomologySpace_iff
 forms:

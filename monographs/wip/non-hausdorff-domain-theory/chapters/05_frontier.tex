@@ -219,16 +219,18 @@ Thus it lies above both limits, contradicting the choice of $C$.
 This argument leads to local compactness for coherent core-compact
 $d$-spaces with the game property, as shown in TBE-J-00095.
 
-For a first-countable coherent core-compact dcpo with the Scott topology
-one can go further and prove sobriety. In an irreducible closed set $A$
-choose two points and decreasing countable open local bases at them.
-Local compactness and irreducibility give a sequence of compact sets
-meeting $A$, each inside the corresponding two basic neighbourhoods,
-each meeting $A$ in its interior and containing the next compact set
-in its interior. The nested intersection theorem for first-countable
-coherent Scott dcpos gives a common point in $A$. This is an upper bound
-of the chosen pair. Thus $A$ is directed and is the closure of its
-supremum.
+For a dcpo with the Scott topology, \cref{thm:coherent-scott}
+gives more. Coherence and core compactness suffice for local
+compactness and sobriety, with no countability or game hypothesis.
+In fact only the existence of infima of bounded decreasing sequences
+is needed in place of coherence. A Scott dcpo that is core-compact
+but fails well-filteredness must therefore have a decreasing sequence
+with lower bounds and no greatest lower bound.
+
+Cardinality gives another restriction. A locally compact dcpo with fewer
+than $2^{\aleph_0}$ points is sober in its Scott topology. Thus a
+counterexample to any of the four remaining profiles has at least
+$2^{\aleph_0}$ points.
 
 \subsection{A coherent Scott dcpo with a countable base}
 
@@ -275,33 +277,82 @@ Adjoining an isolated greatest point gives the Baire property when
 desired. Finally, adjoining a least point gives compactness when desired.
 This realises all eight combinations.
 
-\subsection{Three comparisons between existence questions}
+\section{A single question for the remaining cases}
+\label{sec:one-scott-question}
 
-All \DTNumUnresolved{} remaining cases ask for Scott dcpos failing
-well-filteredness. Four are coherent and core-compact but fail local
-compactness. Of the eight locally compact cases, four require coherence
-without first countability and four require first countability without
-coherence. He's example has neither property. The sobriety argument above
-excludes their conjunction.
+All \DTNumUnresolved{} remaining combinations ask for a first-countable
+locally compact Scott dcpo that fails well-filteredness. The two
+remaining choices are compactness and the Baire property. There is
+one existence question behind all four.
 
-Each remaining question comes in a compact and a noncompact version.
-These versions are equivalent. Adjoining a least point whose only
-neighbourhood is the whole space gives the compact version. For the
-reverse implication take the sum with a countably infinite discrete
-space. Both operations preserve the other required signs in these
-cases. Thus we can work throughout with noncompact examples.
+\begin{openproblem}[He, Problem~4.6 in \cite{he-2026-locally-compact-dcpo}]
+Must a dcpo with a first-countable locally compact Scott topology
+be sober?
+\end{openproblem}
 
-This leaves three pairs of questions, one pair for each of the following
-requirements.
-\begin{enumerate}
-\item Coherence and core-compactness without local compactness.
-\item Local compactness and first countability without coherence.
-\item Local compactness and coherence without first countability.
-\end{enumerate}
-In each pair the two requirements on the Baire property are opposite.
-The closed extension turns any non-Baire example into a Baire one.
-The added greatest point is open and lies in every nonempty open set.
-It therefore belongs to every dense open set. The extension preserves
-the Scott topology of a dcpo and preserves and reflects first
-countability, coherence, core-compactness, local compactness and
-well-filteredness.
+For locally compact $\Tzero$ spaces, sobriety and well-filteredness
+are equivalent. Each of the four combinations would therefore give
+a negative answer. We show how to go the other way.
+
+\begin{proposition}\label{prop:baire-test}
+A first-countable $d$-space is sober if and only if every irreducible
+closed subspace is Baire.
+\end{proposition}
+
+\begin{proof}
+In the closure of a singleton $\{p\}$, every nonempty relatively
+open set contains $p$. Every countable intersection of dense open
+sets therefore contains $p$ and is dense.
+
+Conversely, let $A$ be irreducible and closed. For any two points of
+$A$, take countable open neighbourhood bases at both points.
+The trace on $A$ of every member of either base is dense in $A$
+by irreducibility. The Baire property of $A$ gives a point in the
+intersection of all those traces. It is an upper bound of both points.
+Hence $A$ is directed. Its supremum belongs to $A$ by the $d$-space
+property and is its generic point.
+\end{proof}
+
+\begin{proposition}
+A negative answer to He's question gives examples for all four
+combinations.
+\end{proposition}
+
+\begin{proof}
+Take a counterexample $X$. By \cref{prop:baire-test} it has an
+irreducible closed subspace $A$ which fails the Baire property.
+
+The subspace is first countable and locally compact. Indeed, intersect
+a compact neighbourhood in $X$ with $A$ to get a compact neighbourhood
+in $A$. Moreover $A$ is a dcpo with its Scott topology. Every
+nonempty directed subset of $A$ has its supremum in $A$ by Scott
+closedness. Thus relatively open sets are Scott-open in $A$.
+Conversely, if $U$ is Scott-open in $A$, then
+$U\cup(X\setminus A)$ is upper in $X$ since $A$ is lower. A directed
+set whose supremum is in this union either meets $X\setminus A$
+or lies wholly in $A$ and meets $U$. Thus the union is Scott-open
+in $X$ and $U$ is relatively open.
+
+Take the disjoint sum of $A$ and a countably infinite discrete space.
+The sum is noncompact. The Scott topology is unchanged on each
+summand since every directed set lies in one summand. The sum is
+locally compact and first countable, and it fails the Baire property
+because its open subspace $A$ does. Hence it cannot be well-filtered,
+by the locally compact Baire theorem of \cref{sec:thm-baire}.
+
+For a Baire example adjoin an isolated greatest point, using the
+closed extension. The new point belongs to every nonempty open set.
+The old space is closed, so the extension is still noncompact.
+The extension preserves first countability, local compactness and
+the Scott topology of a dcpo, and reflects well-filteredness.
+Finally, in either case use the open extension to adjoin a least point
+whose only neighbourhood is the whole space. This gives compactness
+while leaving the other required properties unchanged.
+
+All four spaces fail coherence by \cref{thm:coherent-scott}. They
+cannot be second countable by the sobriety theorem of He and
+Zhang~\cite{he-zhang-2026-scott}, hence cannot be countable since
+they are first countable. Nor can any be $\TD$, since a $\TD$ Scott
+space is Alexandrov and an Alexandrov dcpo with its Scott topology
+is sober. These restrictions give precisely the remaining cases.
+\end{proof}

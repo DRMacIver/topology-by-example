@@ -1,0 +1,147 @@
+\chapter{Twenty questions}
+\label{questions}
+
+Fix a point $p$ and a neighbourhood $U$. Suppose one can always find
+a smaller neighbourhood $V$ of $p$ and shrink $V$ to a point without
+leaving $U$. Can one choose $V$ so that the shrinking stays in $V$?
+What if $p$ even has a basis of simply connected open sets?
+
+Both answers are negative. We will construct a countable compact space
+in which the obstruction is visible on just six points. It is important
+to look at \emph{all} neighbourhoods, including those that are not open.
+Shrinking one member of a basis in the next larger member would say
+little by itself about the intervening sets.
+
+\begin{theorem}\label{classification}
+Among arbitrary topological spaces, exactly \TotalProfiles\ combinations
+of the twenty properties below occur. The first twelve admit 56
+combinations, the last eight admit 114, and any two of these choices
+can be made together. Every combination has a nonempty example.
+\end{theorem}
+
+\section{Where the homotopy takes place}
+
+A neighbourhood of $x$ contains an open set containing $x$. All the
+following requirements apply at every point $x$. A simply connected
+space is nonempty and path connected, and any two paths with the same endpoints are
+homotopic relative to those endpoints.
+
+\begin{description}[leftmargin=2em,style=multiline,labelwidth=1.4em]
+\item[$A$] \textbf{Locally contractible.} There is a basis of contractible open sets.
+\item[$B$] \textbf{$LC$.} Each neighbourhood $U$ contains a neighbourhood
+$V$ whose inclusion into $U$ is nullhomotopic.
+\item[$C$] \textbf{Locally simply connected.} There is a basis of simply connected open sets.
+\item[$D$] \textbf{$LC^1$.} Each neighbourhood $U$ contains a path connected
+neighbourhood $V$ such that paths in $V$ with the same endpoints are
+homotopic in $U$ relative to the endpoints.
+\item[$E$] \textbf{Weakly locally contractible.} There is a contractible neighbourhood.
+\item[$F$] \textbf{Weakly locally simply connected.} There is a simply connected neighbourhood.
+\item[$G$] \textbf{Semilocally contractible.} The inclusion of some neighbourhood
+into the whole space is nullhomotopic.
+\item[$H$] \textbf{Semilocally simply connected.} Every loop based at $x$ in
+some fixed neighbourhood of $x$ contracts in the whole space through
+loops based at $x$.
+\end{description}
+
+\clearpage
+\section{Paths and components}
+
+The next four properties record some of the information left when one
+forgets about homotopies. A space is \emph{injectively path connected}
+when each pair of distinct points can be joined by a continuous
+injection from the unit interval. No separation axiom is understood.
+
+\begin{description}[leftmargin=2em,style=multiline,labelwidth=1.4em]
+\item[$I$] \textbf{Locally connected.} There is a basis of connected open sets.
+\item[$J$] \textbf{Locally path connected.} There is a basis of path connected open sets.
+\item[$K$] \textbf{Locally injectively path connected.} There is a basis of
+injectively path connected open sets.
+\item[$L$] \textbf{Open path components.} Each path component of the space is open.
+\end{description}
+
+\begin{center}
+\begin{tikzpicture}[x=1.55cm,y=1.35cm,
+ dot/.style={circle,draw=boxrule,fill=boxbg,text=linknavy,minimum size=7mm,inner sep=0pt},
+ arrow/.style={-{Stealth[length=1.9mm]},semithick,accentteal}]
+\foreach \letter/\x/\y in {A/3/4,B/2/3,C/4/3,E/6/3,D/2/2,G/5/2,F/7/2,
+                          K/0/2,J/1/1,H/6/1,I/0/0,L/4/0}
+  \node[dot] (\letter) at (\x,\y) {$\letter$};
+\foreach \a/\b in {A/B,A/C,A/E,B/D,B/G,C/D,C/F,D/H,D/J,E/F,E/G,F/H,G/H,
+                   G/L,J/I,J/L,K/J}
+  \draw[arrow] (\a)--(\b);
+\draw[arrow] (F) to[out=-70,in=10] (L);
+\end{tikzpicture}
+
+\smallhead{Implications between the first twelve properties}
+\end{center}
+
+Taking the whole space for $U$ gives $B\Rightarrow G$ and $D\Rightarrow H$.
+Under $D$ each point of an open set $U$ has a path connected neighbourhood
+inside $U$. The path components of $U$ are therefore open, which proves
+$D\Rightarrow J$.
+A contraction in the whole space joins every point of its domain to
+the same point. Thus $G$ makes each path component a neighbourhood of
+each of its points, proving $L$. A simply connected neighbourhood gives
+the same conclusion. A nullhomotopy of an inclusion contracts every
+loop in its domain relative to its base point by the square argument below.
+
+For $B\Rightarrow D$, first observe that $B$ makes the path components
+of each open set open. At each of their points a small neighbourhood
+contracts inside the given open set, hence stays in that component at
+time zero. Now shrink the domain of the contraction to a path connected
+neighbourhood. For a path $\gamma$ there, apply the contraction to
+$\gamma$ to obtain a map on the square. The bottom edge is homotopic
+relative to its ends to the route along the other three edges, by linear
+interpolation in the square. That route depends only on the two
+endpoints. In particular a loop is homotopic to the constant path
+at its base point. This also proves $G\Rightarrow H$.
+
+\clearpage
+\section{Coverings, separation and convergence}
+
+\begin{description}[leftmargin=2em,style=multiline,labelwidth=1.4em]
+\item[$M$] \textbf{Compact.} Every open cover has a finite subcover.
+\item[$N$] \textbf{Locally compact.} Each point has a basis of compact neighbourhoods.
+\item[$O$] \textbf{First countable.} Each point has a countable neighbourhood basis.
+\item[$P$] \textbf{$T_0$.} For two distinct points there is an open set containing exactly one.
+\item[$Q$] \textbf{Separable.} There is a countable dense subset.
+\item[$R$] \textbf{Paracompact.} Every open cover has a locally finite open refinement
+which covers the space.
+\item[$S$] \textbf{$\sigma$-compact.} Countably many compact subsets cover the space.
+\item[$T$] \textbf{Sequential.} A set containing every limit of every sequence
+of its points is closed.
+\end{description}
+
+The restrictions on these eight properties are
+\[
+ M\Rightarrow R,\qquad M\Rightarrow S,\qquad O\Rightarrow T,
+ \qquad N\land Q\land R\Rightarrow S.
+\]
+A finite subcover is locally finite. First countability lets us approach
+any point of a closure by a sequence, by taking successive finite
+intersections of a neighbourhood basis. For the last implication, cover
+the space by the interiors of compact neighbourhoods and take a locally
+finite open refinement. Each nonempty member meets a fixed countable
+dense set, and each point belongs to only finitely many members. The
+nonempty members are therefore countable in number. One of the original
+compact neighbourhoods for each of them suffices.
+
+\section{Counting the possibilities}\label{count}
+
+First suppose $D$ fails. Then $A,B,C$ fail. If $F,G$ both fail, $E$
+fails and $H$ is free. There are six choices on $I,J,K,L$. With $J$
+true, only $K$ is free. With $J$ false, $K$ fails and $I,L$ are free.
+This gives $2\cdot6=12$. If at least one of $F,G$ holds, $H,L$ hold.
+There are four choices on $E,F,G$ and four on $I,J,K$, giving 16 more.
+
+Now suppose $D$ holds. Then $H,I,J,L$ hold and $K$ is free. If neither
+$F$ nor $G$ holds there is just one choice on $A,B,C,E$. If exactly one
+holds there are two choices for each of the two cases. If both hold,
+$B,C,E$ are free and $A$ can hold only when all three do. Altogether
+there are $2(1+4+9)=28$ choices, giving $28+28=56$.
+
+For the last eight, $M$ true leaves four choices for $N,Q,R,S$, and
+$M$ false leaves $16-1=15$. The pair $O,T$ has three possibilities and
+$P$ is free. Thus $(4+15)\cdot3\cdot2=114$. The upper bound is
+$56\cdot114$, excluding \Impossible\ assignments. To attain it we
+will need examples which fail very few properties at once.

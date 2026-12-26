@@ -1,18 +1,57 @@
 problem_id: TBE-OP-5897
-resolution: consistent
-side: consistent_not
-date: "2026-12-14"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Claude Code"
-model: "Claude Fable 5.2 / Claude Opus"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5897"
-forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
-points: 0
-points_waived: true
-notes: >-
-  From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
-  already follows from a library theorem under a certified axiom. Under MA(ℵ₁), the theorem
-  TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_ccc_countablyTight_separable excludes
-  every such space, so the nonexistence is consistent (half award); whether such a space can exist
-  is still open.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5897"
+    forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
+      already follows from a library theorem under a certified axiom. Under MA(ℵ₁), the theorem
+      TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_ccc_countablyTight_separable excludes
+      every such space, so the nonexistence is consistent (half award); whether such a space can exist
+      is still open.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op5897_of_cohen_tree
+    forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistentWithTree
+    points: 120
+    notes: >-
+      Yes, it is consistent with ZFC that such a space exists. With the first award, which
+      excludes such spaces under MA(ℵ₁), the statement is independent of ZFC.
+
+      The example is a cone over the space X of TBE-OP-5898, with a connected compact space
+      as its height in place of an interval. Both spaces exist in the model obtained by
+      adding ℵ₂ Cohen reals to a model of V = L.
+
+      The space X is compact Hausdorff with at most 𝔠 points and is not separable. It
+      satisfies the countable chain condition (ccc), meaning that every family of disjoint
+      nonempty open sets is countable. It has countable tightness, meaning that every point
+      in the closure of a set A is in the closure of a countable subset of A. It is not
+      completely normal and has no convergent sequence of distinct points.
+
+      The height C is the space of branches constructed by Deklan Webster for TBE-OP-5933
+      and TBE-OP-5934. It is compact, connected and hereditarily separable, and has no
+      convergent sequence of distinct points. Collapse X × {q} to a point in X × C, for some
+      q in C.
+
+      The cone is a union of copies of C that share the collapsed point, so it is connected.
+      A sequence converging to the collapsed point is eventually constant because its
+      projection to C is. Near any other point the cone is a product of open subsets of X
+      and C.
+
+      The product X × C is ccc because C is separable. It has countable tightness because
+      both factors are compact Hausdorff with countable tightness. Both properties pass to
+      the cone. The open part X × (C∖{q}) maps onto X, so the cone is not separable. A slice
+      X × {p} with p ≠ q is a copy of X, so the cone is not completely normal.

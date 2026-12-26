@@ -1,0 +1,23 @@
+problem_id: TBE-OP-8945
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op8945
+points: 10
+notes: >-
+  Yes, such a space exists in ZFC. The space X constructed for TBE-OP-8266 is an
+  example.
+
+  A connected space is biconnected if it is not the union of two disjoint connected sets
+  with more than one point each. A space is strongly connected if every continuous real
+  function on it is constant.
+
+  X is locally compact and connected, and it has a point p whose removal leaves a
+  totally disconnected space. Of two disjoint connected sets, at least one misses p and
+  so has at most one point. Hence X is biconnected.
+
+  There is an unbounded continuous real function on X. It is not constant, so X is not
+  strongly connected.

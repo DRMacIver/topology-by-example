@@ -1,0 +1,65 @@
+problem_id: TBE-OP-2169
+resolution: consistent
+side: consistent_not
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_op2169_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  No, not if CH holds. Under CH there is a regular T₁ Lindelöf space that satisfies the
+  selection principle although Player ONE has a winning strategy. So a negative answer is
+  consistent with ZFC.
+
+  The selection principle says that, given open covers U_α for α < ω₁, one can choose
+  finitely many members of each so that all the chosen sets together cover the space. In the
+  game, at each stage α < ω₁ Player ONE plays an open cover, knowing all earlier replies, and
+  Player TWO picks finitely many members of it. TWO wins if the sets picked cover the space.
+
+  The space X is the set of all strings of length ω₁ of nonnegative rationals, ordered
+  lexicographically, with the order topology. It is a variant of the space of binary strings
+  that Rodrigo R. Dias and Franklin D. Tall used for the version with single choices
+  (Indestructibility of compact spaces, arXiv:1211.1719v2, Theorem 1.9), which is
+  TBE-OP-1325. Their space is compact, so it does not help here. On a compact space TWO wins
+  at the first stage by picking a finite subcover.
+
+  For a string x and a stage a, the cylinder of x at a is the set of strings that agree with
+  x before a. Every neighbourhood of x contains such a cylinder. The proof rests on one fact
+  about limits. Let a₀ < a₁ < ... be stages with supremum b, and let L_n be the set of
+  strings that agree with x before a_n and have a smaller digit than x at a_n. Then every
+  neighbourhood of the string that agrees with x before b and is 0 from b on contains some
+  L_n.
+
+  To see that X is Lindelöf, fix an open cover and call a cylinder bad if no countable
+  subfamily covers it. Suppose C is bad. If all bad cylinders inside C had a common string x,
+  some member of the cover would contain the cylinder of x at some stage a. The other strings
+  in C leave x at a stage before a. There are countably many such stages and countably many
+  rationals, so these strings lie in countably many cylinders inside C that miss x. None of
+  those is bad, so C would not be bad either.
+
+  Hence C contains two bad cylinders whose strings differ at some stage. Discard the one with
+  the smaller digit at the first such stage, and repeat the argument inside the other. This
+  gives stages a₀ < a₁ < ... and a string x in all the cylinders kept, and the nth discarded
+  cylinder lies in L_n. By the fact about limits, some discarded cylinder lies in a single
+  member of the cover, so it is not bad, a contradiction. So no cylinder is bad, and X is
+  itself a cylinder.
+
+  Under CH there are only ℵ₁ strings that are 0 from some stage on. Given ω₁ open covers,
+  divide them into two groups of size ℵ₁. Use the first group to cover these strings, one
+  string for each cover. What is left is a closed set K containing no such string. Each x in
+  K is the least element of K in one of its own cylinders. Otherwise there would be stages
+  a₀ < a₁ < ... for which K meets every L_n, and the closed set K would contain a string that
+  is 0 from some stage on. So x is determined by a countable initial segment, and K has at
+  most ℵ₁ points. The second group covers them. One set from each cover is enough, so X
+  satisfies the selection principle.
+
+  Player ONE wins by building a string x that TWO never covers. At stage a the digits of x
+  before a have been fixed by the earlier replies. For each rational t ≥ 0, let O_t be the
+  set of all strings except those that agree with x before a and have digit at least t at a.
+  These sets are open, and they cover X because every digit is less than some t. TWO picks
+  finitely many of them, and ONE takes the digit of x at a to be the largest t picked, or 0
+  if TWO picks nothing. Then x lies outside every set picked at stage a. After ω₁ stages the
+  sets picked do not cover x. This strategy does not need CH.

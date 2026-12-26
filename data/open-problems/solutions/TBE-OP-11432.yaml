@@ -1,0 +1,53 @@
+problem_id: TBE-OP-11432
+resolution: proved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LevelRefinement.triple717
+points: 10
+notes: >-
+  Yes, such a space exists in ZFC. It is a Hausdorff refinement of the topology of βℕ, the
+  space of ultrafilters on ℕ.
+
+  A k-cover is a family of proper open sets such that every compact set lies in one of them.
+  A space is k-Rothberger if one can choose one member from each k-cover in a sequence so
+  that the chosen sets form a k-cover. It is Markov k-Menger if finitely many members can be
+  chosen from each cover, with the same result, by a strategy that sees only the current
+  cover and the turn number. A space is metacompact if every open cover has an open
+  refinement in which each point lies in only finitely many members.
+
+  Give each point of βℕ a natural number, its level, so that every infinite closed set meets
+  every level. A transfinite recursion does this. There are 2^𝔠 pairs consisting of a
+  countably infinite set and a level, and the closure of each such set has 2^𝔠 points, so
+  each pair can be given a point not used before. The principal ultrafilters are put at
+  level zero.
+
+  Call a set small if it is finite on each level and its points have open neighbourhoods in
+  βℕ such that each point of βℕ lies in only finitely many of them. The open sets of the new
+  topology are the unions of sets U∖S with U open in βℕ and S small. Every small set is
+  closed and discrete in this topology.
+
+  Since βℕ is compact, every open cover of the new space has a finite subfamily that covers
+  everything outside a small set S. For each s in S, take a member of the cover containing s
+  and intersect it with the chosen neighbourhood of s. These sets and the finite subfamily
+  form the refinement needed for metacompactness.
+
+  Every compact set in the new space is finite. An infinite one would be closed in βℕ, so it
+  would meet infinitely many levels. Choosing points on different levels with disjoint
+  neighbourhoods would give an infinite small subset, which is closed and discrete. A
+  compact set has no such subset.
+
+  Each level is relatively compact, meaning that every open cover of the whole space has a
+  finite subfamily covering that level. This holds because a small set has only finitely
+  many points on a level. So the space is a countable union of relatively compact sets.
+  Since its compact sets are finite, this gives a Markov strategy that deals with larger
+  finite subsets of more levels as the game goes on.
+
+  The space is not k-Rothberger. Since compact sets are finite, that property would imply
+  the Rothberger property, which lets one choose one member from each open cover in a
+  sequence so that the chosen sets cover the space. But βℕ, and hence the new space, maps
+  continuously onto [0,5]. Take the preimages of the open intervals of length 2^(-n) as the
+  nth cover, for n = 0, 1, 2, and so on. The chosen intervals have total length 2 and cannot
+  cover [0,5].

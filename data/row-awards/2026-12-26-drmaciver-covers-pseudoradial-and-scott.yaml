@@ -1,0 +1,18 @@
+id: 2026-12-26-drmaciver-covers-pseudoradial-and-scott
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-26-0358-aa4a98bfc
+head_snapshot: 2026-12-26-0424-73f719a55
+delta_bits_mature: 0.024620
+points: 73
+commit: "73f719a55"
+notes: >-
+  David R. MacIver directed the covers and domains study of #1783 (Codex), the
+  implications to pseudoradial and sequential spaces of #1813 (Codex) and the
+  sobriety theorems for Scott dcpos of #1816 (Codex), merged together in #1830.
+  They are the only changes to the theory between the two measurements and share
+  one credit.

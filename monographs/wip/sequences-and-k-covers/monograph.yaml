@@ -1,0 +1,14 @@
+id: sequences-and-k-covers
+series: Topology by Example
+status: wip
+title: Sequences and Compact Covers
+subtitle: Covering games, cozero sets and dimension
+version: "0.2.0"
+date: "2026-12-26"
+slice: sequences-and-k-covers
+summary: >-
+  A winning strategy can catch all compact sets even when no countable
+  family of compact sets suffices. Ultrafilter spaces separate two forms
+  of the F-space property. These examples and the remainders of half-cylinders
+  give a classification of 20,736 combinations, and a second count relates
+  a cardinal bound to the power of the first uncountable cardinal.

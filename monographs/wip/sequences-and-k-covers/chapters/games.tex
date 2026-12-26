@@ -1,0 +1,152 @@
+\chapter{One choice or several?}\label{games}
+
+A winning Markov strategy for the $k$-Rothberger game is equivalent
+to a fixed list of compact sets. The unrestricted game behaves
+differently even on spaces with no infinite compact subspace.
+
+\section{What the round number can do}
+
+\begin{proposition}
+A space is hemicompact if and only if the second player has a winning
+Markov strategy in the $k$-Rothberger game.
+\end{proposition}
+
+\begin{proof}
+Given a cofinal sequence of compact sets, choose a member containing
+the $n$th one at turn $n$, using a fixed choice function. Conversely,
+let a winning Markov strategy be given. The compact case is immediate.
+In the noncompact case all the proper open sets form a $k$-cover. If a compact set $C$ has
+no proper open superset, every open cover of the space has a finite
+subfamily covering $C$, hence covering the space. That would contradict noncompactness.
+
+Let $S_n$ be the intersection of the replies to all covers on turn
+$n$. If a compact $C$ were contained in no $S_n$, choose separately
+at each turn a cover whose reply misses a point of $C$. This defeats
+the strategy since its replies are independent of earlier covers.
+
+It remains to enlarge each $S_n$ to a compact set. For any compact
+$C$ let $C^*$ be the intersection of its open supersets. This set
+is compact, since finitely many members of an open cover suffice
+to cover $C$, hence $C^*$. If $S_n$ were contained in no compact
+set, for each $C$ an open superset of $C$ would omit some point
+of $S_n$. All such open sets together form a $k$-cover to which
+no reply can contain $S_n$. This contradicts the definition of $S_n$.
+\end{proof}
+
+\section{Finite words}\label{words}
+
+For a space $X$ form the space $W(X)$ of all finite words on $X$,
+including the empty word. Require an open set to have an open trace
+on each $X^m$ with its product topology. If the set contains a word,
+it must also contain all strictly shorter words made from its letters
+in any order and with arbitrary repetitions. Write $W_n(V)$ for the
+words of length at most $n$ on $V\subseteq X$. This set is open when
+$V$ is open and finite when $V$ is finite.
+
+
+Suppose all countable subsets of $X$ are closed. Then every compact
+subset of $W(X)$ is finite. Indeed, given a countable set $D$ of
+words, let $B$ be the set of all their letters. A word of length
+$n$ with set of letters $A$ has a neighbourhood
+\[
+                  W_n\bigl(X\setminus(B\setminus A)\bigr)
+\]
+meeting $D$ only in $W_n(A)$. A compact set containing $D$ therefore
+forces $D$ to be finite, which excludes every infinite compact set.
+
+For the next argument the first player presents families of open sets
+catching each finite set in one member. The whole space may occur.
+We require the second player to catch each finite set in one selected
+member in \emph{every sufficiently late round}. Call this eventual
+coverage. On a space whose compact sets are finite this suffices
+to win the corresponding game on $k$-covers.
+
+\begin{lemma}
+If the second player can achieve eventual coverage on $X$, then the
+same holds on $W(X)$. A strategy making just one choice each round
+retains that feature.
+\end{lemma}
+
+\begin{proof}
+At turn $n$ replace the given family $\mathcal U$ by the open $V$
+in $X$ for which some $U\in\mathcal U$ contains $W_n(V)$. If $E$
+is finite, a single $U$ contains $W_n(E)$. For each word in
+$W_n(E)$ take a product neighbourhood inside $U$ at that length.
+For $x\in E$ intersect the finitely many neighbourhoods chosen at
+positions occupied by $x$, taking $X$ for an empty intersection.
+The union $V$ of the resulting neighbourhoods works. Indeed, replace
+each letter of a word on $V$ by a letter of $E$ whose neighbourhood
+contains it. The word lies in the product chosen at its replacement.
+
+Use the strategy on $X$. For each selected $V$ reply with one
+corresponding $U$. A finite set of words has finitely many letters,
+caught together in some selected $V$ each sufficiently late round.
+Eventually $n$ also bounds all their lengths.
+\end{proof}
+
+\section{Two alphabets}
+
+First take the
+\spacepage{fortissimo-uncountable}{Fortissimo space}, the real
+numbers as isolated points and an extra point $p$ with cocountable
+neighbourhoods. On each turn choose a member containing $p$ and the
+first $n$ entries of fixed enumerations of the complements of all
+earlier choices. Pad an enumeration by $p$ if needed. Every point
+ever missed is included from some turn onwards. This gives eventual
+coverage with one choice.
+
+
+Every countable subset of the alphabet is closed. Thus on
+\spacepage{fortissimo-words}{its space of words} the second player
+wins the one-choice game. Hemicompactness fails, since the compact
+sets are finite and even the one-letter words are uncountable.
+
+For the second alphabet take $X=[0,1]\times\mathbb Z$. A set is open
+if at every $(x,k)$ in it there are an ordinary interval neighbourhood
+$V$ of $x$ and a countable set $C$ such that the set contains
+\[
+        (V\setminus C)\times\{j\in\mathbb Z:j>k\}.
+\]
+The point $x$ may belong to $C$. All countable subsets are closed,
+since one can delete their first coordinates.
+
+\smallhead{Finite choices.}
+Give $[0,1]$ the topology generated by ordinary open sets with
+countable deletions. On this finer interval the second player can
+achieve eventual coverage with finite choices. To see this, fix a
+finite set $E$ to include and a tuple length $l$. For each ordinary
+$l$-tuple choose a member of the family covering $E$ and all its
+entries. Around the tuple take an ordinary open box such that the
+chosen member contains every entry of every tuple in the box
+avoiding a fixed countable exceptional set. Compactness of the
+ordinary cube supplies finitely many boxes, and the exceptional
+sets together are still countable.
+
+In round $n$ use this argument for every $l\le n$ and every subset
+$E$ of a finite list of previously encountered exceptions. Make the
+list increasing by adding the first $n+1$ entries of the enumerations
+of all exceptional sets seen up to that round. For any fixed finite
+set, all its points ever listed as exceptions are eventually on the
+finite list. Use those as $E$, and the remaining points as the tuple.
+This proves eventual coverage.
+
+Put $H_n(V)=V\times\{-n,\ldots,n\}$. At round $n$ pass from a family
+on $X$ to the open sets $V$ of the finer interval for which $H_n(V)$
+lies in some member. To catch a finite $E$, take a member containing
+$H_{n+1}(E)$. Apply the openness condition at $(x,-n-1)$ for each
+$x\in E$ and restore the point $x$ to the interval neighbourhood
+after deleting the exceptions. The union gives a suitable $V$.
+The strategy on the finer interval therefore applies on $X$, since
+every finite set is eventually in the bands. Now pass to words.
+
+
+\smallhead{One choice fails.}
+The projection $X\to[0,1]$ is continuous and onto for the ordinary
+interval topology. In round $n$ use all open subsets of the interval
+of length less than $2^{-n-2}$, allowing finite unions of intervals
+of this total length. Take the words of arbitrary length on each
+inverse image. Each resulting family is a $k$-cover, since a finite
+set of words involves only finitely many first coordinates. One
+choice per turn cannot even cover all one-letter words, since the
+sum of the lengths is less than one. This is the failure of the
+\spacepage{integer-level-words}{one-choice property for integer levels}.

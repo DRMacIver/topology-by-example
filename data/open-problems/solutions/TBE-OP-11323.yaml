@@ -1,0 +1,33 @@
+problem_id: TBE-OP-11323
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11323
+points: 10
+notes: >-
+  Yes. There is such a space whose points are the countable ordinals.
+
+  For each countable ordinal α take a finite-to-one function e_α from the ordinals below α
+  to the positive integers, chosen coherently: any two of the functions differ at only
+  finitely many places where both are defined. Put e_α(α) = 0. A basic neighbourhood of α is
+  given by a countable ordinal β and a number n. It consists of those γ for which every
+  value of e_γ that is at most n and is taken at a place below β is also the value of e_α at
+  that place.
+
+  Points are Gδ. Fix β above α and let n vary. A point γ in all these neighbourhoods has e_γ
+  equal to e_α wherever e_γ is defined below β, and the marker 0 then forces γ = α.
+
+  By coherence the functions have only countably many restrictions to any countable initial
+  segment. Given a sequence of ω-covers, a closing-off argument finds one segment such that
+  each cover has, for each finite set F, a member containing every point whose restriction
+  agrees with that of a point of F. There are countably many finite sets of restrictions, so
+  one inning can be given to each. Hence the space is ω-Rothberger.
+
+  A similar argument shows that every Hausdorff subspace is countable: for a suitable
+  segment, two points of the subspace with the same restriction have no disjoint
+  neighbourhoods in it. Since points are Gδ the space is T₁, so its zero-dimensional
+  subspaces are Hausdorff and therefore countable. Countably many of them cannot cover an
+  uncountable space.

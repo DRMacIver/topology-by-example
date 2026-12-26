@@ -1,7 +1,7 @@
 ---
 name: '$B$-space'
 aliases: [locally finitary]
-role: secondary
+role: main
 lean: TopologyByExample.BSpace X
 lean_invariant: TopologyByExample.Homeomorph.bSpace_iff
 forms:

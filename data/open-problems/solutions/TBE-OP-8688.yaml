@@ -1,13 +1,51 @@
 problem_id: TBE-OP-8688
-resolution: literature_resolution
-side: consistent_not
-date: '2026-12-15'
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesCountableCH.not_op8688_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 5
-notes: >-
-  Half-award CH refutation: under CH (c = aleph_1), |X| < c forces X countable, and every countable regular space is paracompact, hence countably metacompact.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: '2026-12-15'
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesCountableCH.not_op8688_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 5
+    notes: >-
+      Half-award CH refutation: under CH (c = aleph_1), |X| < c forces X countable, and every countable regular space is paracompact, hence countably metacompact.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op8688_of_two_gaps
+    forcing_declaration: TopologyByExample.Forcing.twoGapsConsistentWithZFC
+    points: 5
+    notes: >-
+      Yes, it is consistent with ZFC that such a space exists. With the first award, which
+      excludes such spaces under CH, the statement is independent of ZFC.
+
+      A space is countably metacompact if every countable open cover has an open refinement
+      in which each point lies in only finitely many sets. A Dowker space is a normal T₁
+      space that is not countably paracompact. A normal space is countably paracompact
+      exactly when it is countably metacompact.
+
+      The example is the Dowker space X of Rodrigo Rey Carvalho and Vinicius de Oliveira
+      Rodrigues (A Dowker P-space of cardinality ℵ₂ in ZFC, arXiv:2612.09821, Theorem D). It
+      exists in ZFC and has exactly ℵ₂ points. Being normal and T₁, it is completely
+      regular.
+
+      X is a closed subspace of ω₂ × ℤ, with a topology defined from walks on ordinals. Its
+      first coordinates are unbounded in ω₂, and of any two disjoint closed subsets of X at
+      least one has bounded first coordinates.
+
+      Let Fₙ be the set of points of X with second coordinate below −n. These closed sets
+      decrease to the empty set, and each is unbounded in the first coordinate. If Uₙ is an
+      open set containing Fₙ, then the complement of Uₙ is closed and disjoint from Fₙ, so
+      it is bounded. Countably many bounded sets have a bounded union, so some point of X
+      lies in every Uₙ. In a countably metacompact space the Uₙ could be chosen with empty
+      intersection, so X is not countably metacompact.
+
+      It remains to have ℵ₂ < 𝔠. This holds in the model used here, where 𝔠 = ℵ₇. The model
+      is obtained by adding ℵ₇ Cohen reals to a model of CH.

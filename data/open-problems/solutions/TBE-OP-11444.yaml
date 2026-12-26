@@ -1,0 +1,41 @@
+problem_id: TBE-OP-11444
+resolution: consistent
+side: consistent
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11444_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Yes, under CH. The example is an uncountable subspace of the Michael line that contains
+  the rationals. Whether ZFC alone gives such a space is not settled by this award.
+
+  The Michael line is the real line with every irrational point made isolated, while
+  rational points keep their usual neighbourhoods. An ω-cover is an open cover, without the
+  whole space as a member, in which every finite set lies in some member. A space is
+  ω-Rothberger if from every sequence of ω-covers one can choose one member of each so that
+  every finite set lies in a chosen member.
+
+  Under CH the countable families of open sets of reals can be listed in order type ω₁. A
+  recursion of length ω₁ chooses distinct irrational numbers, each meeting countably many
+  dense open conditions. It follows that if a listed family has a member containing each
+  finite set of rationals, then it also has a member containing each finite set of rationals
+  and points chosen from that stage on. Let S consist of the rationals and the chosen
+  points, with the topology of the Michael line.
+
+  The chosen points are isolated, so they form an uncountable discrete subspace and S is not
+  hereditarily Lindelöf. The usual topology of the reals is coarser and metrizable, which
+  gives a Gδ diagonal.
+
+  For the ω-Rothberger property, divide the ω-covers into infinitely many infinite blocks.
+  Given a finite set F, one can choose from the covers of a block members that contain F and
+  between them cover all finite sets of rationals. By the recursion, only a countable set of
+  exceptions keeps a finite set from being covered in this block. Some countable set Z
+  contains the exceptions for all blocks and all finite F ⊆ Z. Assign the finite subsets of
+  Z to the blocks. A finite set A is then covered in the block assigned to A ∩ Z.
+
+  Michael used CH to find a subspace of this kind with all finite powers Lindelöf, as
+  described in arXiv:1104.2793.

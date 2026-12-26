@@ -26,11 +26,11 @@ many clopens. Each step counts the refined outputs and subtracts their
 immediate projections on the same restricted inputs. See the proofs in
 Theorems/ProjectionGroups.lean and Theorems/ProjectionGroupSizes.lean.
 
-An additional split on the Euler characteristic is available on the
-unmarked side. Positive numbers of figure-eights and isolated points
-give the same disjunctive changes for all multiplicities. They adjust
-Euler characteristic by any integer before doubling the sum. See
-Theorems/EulerCorrection.lean.
+Adjust the Euler characteristic by repeating summands of characteristic
+one and minus one. A point, an interval or a two-sphere together with a
+figure-eight supplies the positive unit. Use a figure-eight for the negative
+unit. See Theorems/EulerSuppliers.lean and the realisation theorems
+SumCoordinates.realise_unmarked_signed and SumCoordinates.realise_marked_avoiding.
 
 Finally, connected_images counts projections copied to connected spaces
 and deducts a bound on possible overlaps with the marker-only outputs.
@@ -533,36 +533,83 @@ def _finite_clopens(row):
             or row.get("noetherian") or (row.get("pseudocompact") and row.get("open-components")))
 
 
-def _euler_rows(theory, named, laws, extras, rows):
-    """Project the finest unmarked matrix after requiring both correction spaces.
+def _euler_cases(theory, named, laws, extras, rows, *, marked=False):
+    """Disjoint projections with the figure-eight and a positive correction.
 
-    The fixed columns already supplied by either space can be deleted. All
-    other columns must be certified by the remaining summands. Requiring
-    neutral FG rules out any supplier with unknown or infinite homology.
-    Each resulting projection already occurs in the finest count. It now
-    admits both Euler signs with HFPP false, so contributes one extra.
+    A point supplies an isolated point and an H-space structure. An interval
+    supplies only the latter, so exclude isolated points from every summand.
+    The sphere and figure-eight together have Euler characteristic 1 and
+    allow sums with no H-space structure. Check the separating signs even
+    when the available laws vary.
+
+    FG implies finitely many clopens, so even a supplier with some unknown
+    group signs is eligible. Only the output needs all signs certified.
     """
-    if not laws.get(FG) or EULER in laws or HFPP in laws:
-        return set()
     columns = (*laws, *extras)
-    extended = laws | dict.fromkeys(extras, True)
-    corrections = []
-    for name in ("figure-eight", "one-point-space"):
+    code = RowCode(laws, extras)
+
+    def signature(name):
         row = next((v for sid, zfc, v in named if zfc and sid == name), None)
         if row is None:
-            return set()
+            return None
         values = next(forced_rows(theory, [row]))
         if not values.get(FG) or values.get(EMPTY) is not False:
-            return set()
-        code = RowCode(extended)
+            return None
         bits = next(iter(code.matrices(code.encode([values]), columns, False)[0]))
-        if "?" in bits or bits not in rows:
-            return set()
-        corrections.append(bits)
-    # FG itself remains, so even the constant projection has positive width.
-    keep = [i for i, pair in enumerate(zip(*corrections)) if pair == ("0", "0")]
-    fg = columns.index(FG)
-    return {"".join(row[i] for i in keep) for row in rows if row[fg] == "0"}
+        if "?" in bits:
+            return None
+        if marked:
+            if name != "one-point-space" and not values.get("connected"):
+                return None
+            if bits + "0" not in rows and bits + "1" not in rows:
+                return None
+        elif bits not in rows:
+            return None
+        return bits
+
+    eight = signature("figure-eight")
+    if eight is None:
+        return
+    previous = []
+    for name, absent in (("one-point-space", None), ("unit-interval", "has-isolated-point"),
+                         ("sphere", "h-space")):
+        if absent is not None and laws.get(absent) is not False:
+            continue
+        other = signature(name)
+        if other is None:
+            continue
+        changed = {i for i, pair in enumerate(zip(eight, other, strict=True)) if "1" in pair}
+        inputs = rows
+        if absent is not None:
+            i = code.index[absent]
+            if i in changed or any(i not in earlier for earlier in previous):
+                continue
+            # No summand may change this coordinate, even inadvertently.
+            inputs = (row for row in rows if row[i] == "0")
+        previous.append(changed)
+        # FG guarantees positive width even for a constant projection.
+        keep = [j for j in range(len(columns)) if j not in changed]
+        # A nontrivial marker automatically avoids a singleton. For the
+        # sphere correction it must avoid both connected components.
+        avoid = (eight,) if name == "one-point-space" else (eight, other)
+        yield _project_euler(inputs, keep, marked, avoid)
+
+
+def _project_euler(rows, keep, marked, avoid):
+    """Retain a marker only with a known difference from each correction."""
+    def project(row):
+        bits = "".join(row[i] for i in keep)
+        if not marked:
+            return bits
+        # Test before projection, since the distinguishing bit may be one
+        # of the changes made compulsory by the corrections.
+        distinct = row[-1] == "1" and all(
+            any(x != "?" and x != y for x, y in zip(row[:-1], correction, strict=True))
+            for correction in avoid
+        )
+        return bits + ("1" if distinct else "0")
+
+    return {project(row) for row in rows}
 
 
 def _projection_cases(rows, laws, keep, split, extras, *, avoids_marker=frozenset()):
@@ -579,12 +626,12 @@ class SumLayout:
     keeps: dict[tuple[str, ...], tuple[int, bool]]
     branches: int
     layers: int
-    finest: int
-    euler: int | None
+    #: (branch, index of its Euler refinement) for each eligible branch
+    euler: tuple[tuple[int, int], ...]
     sizes: tuple[int, ...]
     images: tuple
     marker_caps: dict[tuple[str, ...], int]
-    refined: bool
+    group_width: int
     conditional: bool
 
     def to_json(self) -> dict:
@@ -600,6 +647,7 @@ class SumLayout:
 
         return cls(**raw | dict(
             full=tuple(raw["full"]), sizes=tuple(raw["sizes"]),
+            euler=tuple(tuple(pair) for pair in raw["euler"]),
             keeps={tuple(keep): (i, marked) for keep, i, marked in raw["keeps"]},
             marker_caps={tuple(keep): cap for keep, cap in raw["marker_caps"]},
             images=tuple(Image(**image | {"copied": tuple(image["copied"])}) for image in raw["images"]),
@@ -699,6 +747,18 @@ def _sum_cases(engine, target, rows, *, partners=(), extra_keep_sets=(), trial_r
         keeps[keep] = (len(cases), use_marker)
         cases.extend(code.projection_cases(coded, keep, use_marker))
 
+    full = tuple(laws)
+    branches = 1 + int(keeps[full][1])
+    use_euler = EULER in target and laws.get(FG) and EULER not in laws and HFPP not in laws
+
+    def euler_inputs(batch):
+        # Unlike the nested group refinements, require FG instead of known
+        # group signs. Preserve certificates of marker avoidance.
+        fg = code.index[FG]
+        return code.matrices(((s, a) for s, a in batch if s[fg] == "0"),
+                             (*full, *extras), branches == 2)[:branches]
+
+    suppliers = euler_inputs(coded) if use_euler else ()
     if getattr(engine, "operators", None):
         originals = [v for _, zfc, v in named if zfc]
         inputs = list(forced_rows(engine.theory, originals))
@@ -717,23 +777,22 @@ def _sum_cases(engine, target, rows, *, partners=(), extra_keep_sets=(), trial_r
             return _coded(found, code)
 
         def additions(batch):
-            return [matrix for keep, (_, use_marker) in keeps.items()
-                    for matrix, _ in code.projection_cases(batch, keep, use_marker)]
+            matrices = [matrix for keep, (_, use_marker) in keeps.items()
+                        for matrix, _ in code.projection_cases(batch, keep, use_marker)]
+            if use_euler:
+                matrices.extend(euler_inputs(batch))
+            return matrices
 
-        _build_matrices([matrix for matrix, _ in cases], batches, additions, large=len(eligible) > 1000)
+        _build_matrices([matrix for matrix, _ in cases] + list(suppliers),
+                        batches, additions, large=len(eligible) > 1000)
 
-    full = tuple(laws)
-    branches = 1 + int(keeps[full][1])
-    # The full projection comes first. Each group layer adds a coarse/fine
-    # pair per branch, starting with the unmarked branch.
     layers = len(_group_layers(extras))
-    finest = branches + (layers - 1) * 2 * branches + 1 if layers else 0
-    euler_index = None
-    if EULER in target:
-        correction = _euler_rows(engine.theory, named, laws, extras, cases[finest][0])
-        if correction:
-            euler_index = len(cases)
-            cases.append((correction, False))
+    euler = []
+    for branch, matrix in enumerate(suppliers):
+        marker = bool(branch)
+        for correction in _euler_cases(engine.theory, named, laws, extras, matrix, marked=marker):
+            euler.append((branch, len(cases)))
+            cases.append((correction, marker))
     sizes = [len(rows) for rows, _ in cases]
     images = list(connected_images(engine, target, laws)) if split else []
     image_cases = [(_compact(project(cases[0][0], laws, image)), False) for image in images]
@@ -748,9 +807,9 @@ def _sum_cases(engine, target, rows, *, partners=(), extra_keep_sets=(), trial_r
             indices = range(i + 1, i + 2 + 4 * layers, 4) if use_marker else ()
             marker_caps[keep] = sum(row.endswith("1") for k in indices for row in cases[k][0])
     cases = [(_compact(rows), marker) for rows, marker in cases]
-    layout = SumLayout(full=full, keeps=keeps, branches=branches, layers=layers, finest=finest,
-                       euler=euler_index, sizes=tuple(sizes), images=tuple(images),
-                       marker_caps=marker_caps, refined=bool(extras), conditional=conditional)
+    layout = SumLayout(full=full, keeps=keeps, branches=branches, layers=layers,
+                       euler=tuple(euler), sizes=tuple(sizes), images=tuple(images),
+                       marker_caps=marker_caps, group_width=len(extras), conditional=conditional)
     # Only the unrestricted branches use adaptive counting. Each fully
     # certified coarse group output has its own leaf. Replace that leaf by
     # all its fine witnesses, which preserve every sign on the path.
@@ -808,7 +867,7 @@ def combine_sums(layout, counts):
     for keep, (i, use_marker) in layout.keeps.items():
         positive = counts[i+1] if use_marker else 0
         refinements = []
-        if layout.refined:
+        if layout.group_width:
             j = i + 1 + use_marker
             previous = counts[i:j]
             refinements = [0] * len(previous)
@@ -820,9 +879,22 @@ def combine_sums(layout, counts):
                     refinements[branch] += fine - coarse
                     previous[branch] = fine
                     j += 2
-        euler = counts[layout.euler] if keep == layout.full and layout.euler is not None else 0
-        if euler > counts[layout.finest]:
-            raise ValueError("inconsistent Euler refinement count")
+        euler = 0
+        if keep == layout.full:
+            # Old representatives are pairwise distinguished on the laws,
+            # group coordinates and HFPP. Thus each fully certified signature
+            # here can coincide with at most one of them, even when it was
+            # absent from the finest restricted group count. Both Euler signs
+            # occur on disconnected sums, so at least one is additional and
+            # neither can collide with a connected image.
+            # The counts of one branch are of disjoint sets, by the
+            # separating signs in _euler_cases, so they can be added.
+            by_branch = [0] * branches
+            for branch, refined in layout.euler:
+                by_branch[branch] += counts[refined]
+                if counts[refined] < 0 or by_branch[branch] > counts[branch] << layout.group_width:
+                    raise ValueError("inconsistent Euler refinement count")
+            euler = sum(by_branch)
         total = counts[i] + positive + sum(refinements) + euler
         if keep == layout.full and contexts:
             # Each ZFC refinement remains valid in the first context.

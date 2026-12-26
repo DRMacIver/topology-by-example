@@ -1,0 +1,134 @@
+\chapter{A countable group of characters}\label{characters}
+
+Put $D=\Z/2\Z$ with its discrete topology and $K_0=D^{\N}$ with
+the product topology. The functions
+\[
+ p_i:K_0\longrightarrow D,\qquad p_i(z)=z_i
+\]
+are continuous homomorphisms. Let $\Gamma$ consist of their finite
+sums, including zero. Give $\Gamma$ the topology of pointwise
+convergence, as a subspace of $D^{K_0}$. This is a countable
+Hausdorff topological group.
+
+\section{What finite tests see}
+
+A basic neighbourhood of $g$ asks for agreement with $g$ on a
+finite set of tests $z^1,\ldots,z^m\in K_0$. For each index $i$,
+form the column
+\[
+ \big(z^1_i,\ldots,z^m_i\big)\in D^m.
+\]
+Among any $2^m+1$ indices two have equal columns. For such $i\ne j$,
+the difference $p_i-p_j$ vanishes on every test. It is nonzero
+on the sequence that is $1$ at $i$ and $0$ elsewhere. Thus the
+neighbourhood contains $g+p_i-p_j\ne g$.
+
+This shows that no point is isolated. A natural way to look for
+a sequence converging to zero would be to try more and more pairs
+of coordinates. The difficulty is that a single test can see many
+pairs at once.
+
+\begin{proposition}
+The group $\Gamma$ has countable fan tightness. In general one
+cannot reduce the finite choices in this property to singletons.
+\end{proposition}
+
+\begin{proof}
+Suppose $g\in\cl{A_n}$ for every $n$. For each $h\in A_n$, put
+\[
+ U_h=\{(z^1,\ldots,z^n)\in K_0^n:
+             h(z^j)=g(z^j)\ \text{for all }j\}.
+\]
+Each $U_h$ is open since $h$ and $g$ are continuous and $D$ is
+discrete. The closure assumption says these sets cover $K_0^n$.
+By compactness choose a finite $B_n\subseteq A_n$ whose sets
+still cover. Applied to the tuple of any $n$ tests, this gives a
+member of $B_n$ passing them all. Hence $g\in\cl{\bigcup_n B_n}$.
+
+For the second assertion take pairwise disjoint infinite sets
+$I_n\subseteq\N$. Put
+\[
+ A_n=\{p_i-p_j:i,j\in I_n,\ i\ne j\}.
+\]
+The column argument gives $0\in\cl{A_n}$ for every $n$. For any
+single choices $p_{i_n}-p_{j_n}$, take $z$ to be the indicator
+of $\{i_n:n\in\N\}$. Every choice takes value $1$ on $z$, so none
+belongs to the neighbourhood of zero given by this one test.
+\end{proof}
+
+\section{What sequences see}
+
+We give the argument in the generality of the
+\law{compact-group-discrete-target-sequentially-discrete}{pointwise
+convergence theorem for homomorphisms}.
+
+\begin{lemma}\label{seq}
+Let $K$ be a compact topological group and $D'$ a discrete group.
+If continuous homomorphisms $h_n:K\to D'$ converge pointwise to
+a continuous homomorphism $h$, then $h_n=h$ for all sufficiently
+large $n$.
+\end{lemma}
+
+\begin{proof}
+The closed sets
+\[
+ F_n=\{z\in K:h_m(z)=h(z)\ \text{for all }m\geq n\}
+\]
+cover $K$. A compact topological group is Baire, so some $F_n$
+contains a nonempty open set $U$. There are finitely many left
+translates $a_1U,\ldots,a_rU$ covering $K$. Take $m$ large enough
+that $m\geq n$ and $h_m$ agrees with $h$ at all the $a_i$, and
+likewise for every later term. For $z=a_i u$ with $u\in U$,
+\[
+ h_m(z)=h_m(a_i)h_m(u)=h(a_i)h(u)=h(z).
+\]
+The bound on $m$ is independent of $z$.
+\end{proof}
+
+\section{Networks and local bases}
+
+\begin{proposition}\label{gap}
+Every compact subset of $\Gamma$ is finite. The group has a
+countable $k$-network but has no countable local $\pi$-base at zero.
+\end{proposition}
+
+\begin{proof}
+By \cref{seq} every convergent sequence in $\Gamma$ eventually
+equals its limit. In particular we can apply the
+\law{sequentially-discrete-hereditarily-lindelof-implies-anticompact}{compact
+subset criterion for hereditarily Lindel\"of spaces}, since $\Gamma$
+is countable. Here is a direct argument in this case.
+
+For each pair of distinct characters choose a test distinguishing
+them. Restriction to this countable set of tests is a continuous
+injection into a countable product of copies of $D$. On any compact
+subset it is a homeomorphism onto its image. Thus each compact
+subset is metrizable. If one were infinite, a sequence of distinct
+points in it would have a convergent subsequence, contradicting
+\cref{seq}. The singletons therefore form a countable $k$-network.
+
+Suppose $(V_i)$ were a countable local $\pi$-base at zero. The sets
+$V_i-V_i$ would be an ordinary neighbourhood base there. Indeed,
+given a neighbourhood $U$ of zero, choose a neighbourhood $W$ with
+$W-W\subseteq U$ and some $V_i\subseteq W$. Now choose a nonzero
+character in each of the successive finite intersections of the
+$V_i-V_i$. This is possible because zero is nonisolated. The
+resulting sequence converges to zero, again contradicting \cref{seq}.
+\end{proof}
+
+\subsection*{Adding a point}
+
+Form the open extension $o(\Gamma)$ by adjoining a point $b$ whose
+only neighbourhood is the whole space. Keep all old opens. The
+extension contracts to $b$ by staying at the identity map until
+time $1$ and then taking the constant value $b$. In particular
+$A$ through $I$ hold.
+
+The old space is open, so a local $\pi$-base at zero would still
+give one in $\Gamma$. The old $k$-network together with the whole
+space suffices, since any open set containing $b$ is the whole
+space. At $b$ a single choice from each set suffices for fan
+tightness. At old points intersect the sets with $\Gamma$ and
+use the finite choices already obtained. Countability and the
+implications of \cref{networks} give all the remaining positive
+answers. Thus precisely $J$ and $R$ fail.

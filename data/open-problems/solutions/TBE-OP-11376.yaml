@@ -1,0 +1,26 @@
+problem_id: TBE-OP-11376
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11376
+points: 10
+notes: >-
+  Yes. Add one point p to the real line. The open sets are the open subsets of the line,
+  together with the sets containing p whose trace on the line is open and whose complement
+  is finite. The line is an open subspace, so the unit interval still gives a nonconstant
+  path.
+
+  In the Rothberger game, the second player first chooses a cover member containing p. It
+  misses only finitely many points, which are covered one at a time on later turns.
+
+  For the k₃ property, let A have closed trace on every compact Hausdorff subspace. Then the
+  trace of A on the line is closed, which suffices if p belongs to A. Suppose that p is not
+  in A and that A is infinite. Then A contains an infinite discrete subspace D. Adding p to
+  D gives a compact Hausdorff subspace in which p is a limit of D, so the trace of A there
+  is not closed. This is a contradiction. Hence A is finite, and finite sets are closed.
+
+  The space is not Hausdorff. No Hausdorff example exists, since every Hausdorff Rothberger
+  space is totally path disconnected.

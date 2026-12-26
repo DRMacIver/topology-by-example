@@ -1,7 +1,7 @@
 ---
 name: Scott topology
 aliases: [has the Scott topology]
-role: secondary
+role: main
 counted: false
 lean: TopologyByExample.ScottTopologySpace X
 lean_invariant: TopologyByExample.Homeomorph.scottTopologySpace_iff

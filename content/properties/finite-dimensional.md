@@ -1,7 +1,7 @@
 ---
 name: Finite-dimensional
 aliases: [finite covering dimension]
-role: secondary
+role: main
 lean: TopologyByExample.FiniteDimensionalSpace X
 lean_invariant: TopologyByExample.Homeomorph.finiteDimensionalSpace_iff
 forms:

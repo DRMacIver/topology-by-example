@@ -1,0 +1,36 @@
+problem_id: TBE-OP-3754
+resolution: literature_resolution
+side: consistent
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op3754_of_not_boundingNumber_eq_aleph_one
+forcing_declaration: TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC
+points: 30
+notes: >-
+  Yes, it is consistent with ZFC that such a space exists. If the bounding number 𝔟 is
+  greater than ℵ₁, the discrete space of cardinality ℵ₁ is an example.
+
+  The property E**_ω concerns sequences of countable open covers. It asks for finitely many
+  members of each cover whose unions either form a γ-cover, meaning that each point lies
+  in all but finitely many of them, or give a finite cover. Menger's property allows
+  arbitrary open covers, but only asks that all the chosen sets together cover the space.
+  The number 𝔟 is the least size of a family of functions from ℕ to ℕ with no common
+  eventual upper bound.
+
+  A discrete space is perfectly normal and T₁, since every subset is open. When it is
+  uncountable it is not Menger. Take the cover by single points at every stage. Finite
+  choices then cover only countably many points in all.
+
+  For E**_ω, list each countable cover as a sequence. If one of the covers has a finite
+  subcover, choose that and nothing from the others. Otherwise send each point x to the
+  function whose value at n is the index of some member of the nth cover containing x.
+  There are only ℵ₁ of these functions, fewer than 𝔟, so one function g eventually bounds
+  them all. From the nth cover take the members with index at most g(n). Each point lies
+  in the union of the chosen sets for all but finitely many n.
+
+  The example is in Bukovský's survey "Hurewicz properties, non distinguishing convergence
+  properties and sequence selection properties" (2003). The question asks for a space that
+  exists in ZFC alone, and this example uses the extra assumption 𝔟 > ℵ₁.

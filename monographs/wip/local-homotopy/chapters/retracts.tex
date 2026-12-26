@@ -1,0 +1,210 @@
+\chapter{A retract that keeps moving}
+\label{descending}
+
+The key examples have a nested basis $N_0\supseteq N_1\supseteq\cdots$
+at one point $p$. Inside $N_n$ we will see a finite space that cannot
+contract. It remains a retract of every neighbourhood inside $N_n$
+that still contains those points.
+Passing from $N_n$ to $N_{n+1}$ removes exactly one of those points.
+A different copy of the same finite space takes its place.
+
+\section{Two finite models}
+
+Write $x\le y$ if every open set containing $x$ contains $y$. This is
+the specialisation preorder. If two continuous maps $f,g$ satisfy
+$f\le g$ pointwise, they are homotopic. Use $f$ at time zero and $g$
+at every positive time. For an open set $U$ in the target the inverse
+image is the union of $f^{-1}(U)\times[0,1]$ and
+$g^{-1}(U)\times(0,1]$. In particular a subspace with a least or a
+greatest point is contractible.
+
+Give a finite ordered set the topology of upper sets. Let $M_d$ have
+$d+1$ levels of two points each, for $d=1,2$. Every point is below
+both points of each higher level. Points of the same level are
+incomparable. The diagrams on the cover show these two orders.
+For more on finite spaces and order see \cite{finite}.
+
+\begin{lemma}\label{models}
+$M_1$ has an essential loop. The space $M_2$ is simply connected
+and has nonzero second integral homology.
+\end{lemma}
+\begin{proof}
+The principal upper sets of the two bottom points are open,
+contractible and cover the space. In $M_1$ their intersection is
+discrete with two points. Reduced Mayer--Vietoris therefore gives
+$H_1(M_1;\Z)\cong\Z$. Since $M_1$ is path connected, its fundamental
+group is nontrivial. In $M_2$ the intersection is $M_1$. Van Kampen
+now gives simple connectedness, and a second application of
+Mayer--Vietoris gives $H_2(M_2;\Z)\cong H_1(M_1;\Z)$.
+\end{proof}
+
+If a continuous map $q:U\to M_d$ has a continuous right inverse $j$, a contraction
+of $U$ gives one of $M_d$ by precomposing with $j$ and postcomposing
+with $q$. The same argument applies to homotopies of paths. Thus a
+retract $M_1$ prevents simple connectedness and a retract $M_2$
+prevents contractibility.
+
+\clearpage
+\section{Descending two-spheres}
+\label{spheres}
+
+Start with $p$ and an increasing chain $r_0<r_1<\cdots$ incomparable
+with $p$. For each $i\ge0$ take a separate four-point circle $A_i$
+with a marked lower point $t_i$. Add the following comparisons and
+no others beyond those forced by the order.
+\[
+ p<A_j \quad\text{for all }j,\qquad
+ r_i<A_j\quad(i\le j),\qquad t_i<A_j\quad(i<j).
+\]
+Here $x<A$ means that $x$ is below every member of $A$.
+An upper set is open if, whenever it contains $p$, it also meets the
+chain. This extra requirement passes to finite intersections because
+meeting the chain entails containing a tail. It passes to arbitrary
+unions as well. Call this space $D_2$.
+
+Every point except $p$ has its principal upper set as a smallest
+neighbourhood. At $p$ a basis is
+\[
+ N_n=D_2\setminus\{r_i:i<n\}.
+\]
+In particular all four-point circles belong to every neighbourhood
+of $p$. The prescribed order is the specialisation order, since one
+can also omit any given chain point from some $N_n$. The basis is
+countable and consists of compact open sets. Indeed $N_n$ is covered
+by any two of its relatively open subsets containing $p$ and $r_n$
+respectively. For a principal upper set just its least point suffices.
+In particular $N_0=D_2$ is compact.
+
+\begin{proposition}\label{retract}
+Every neighbourhood of $p$ in $D_2$ admits $M_2$ as a retract.
+Moreover $N_n$ is homotopy equivalent to $M_2$ for every $n$.
+\end{proposition}
+\begin{proof}
+Take any neighbourhood $W$, and let $n$ be least with $r_n\in W$.
+Then $\{p,r_n\}\cup A_n\subseteq W\subseteq N_n$. These six points
+define a continuous map $j$ from $M_2$, with $p,r_n$ at the bottom.
+Define $q$ on $N_n$ as follows, identifying the image with $M_2$.
+\[
+\begin{array}{c|ccc}
+x & \{p,r_n\}\cup A_n & A_i\ (i<n) & A_i\text{ or }r_i\ (i>n)\\
+\hline
+q(x)&x&p&t_n
+\end{array}
+\]
+The map preserves order. Among the points of $A_n$ only $t_n$ has a
+successor in a later circle. Inverse images of opens are upper sets,
+and one containing $p$ also contains every $r_i$ with $i>n$, since
+$t_n$ lies above $p$. Thus $q$ is continuous. Restrict to $W$ to get
+$qj=\mathrm{id}$.
+
+On $N_n$ define $s,c$ to fix all points except $r_i$ with $i>n$.
+Put $s(r_i)=r_{i-1}$ and $c(r_i)=t_{i-1}$. These maps preserve
+order and are continuous at $p$, since $s$ takes tails to tails and
+$c$ takes every late chain point above $p$. We have
+$\mathrm{id}\ge s\le c\ge jq$ on $N_n$. For the last comparison
+use $t_{i-1}\ge t_n$ when $i>n$. This gives the homotopy.
+\end{proof}
+
+\clearpage
+\section{What happens on shrinking}
+\label{circles}
+
+On $N_{n+1}$ every value of $c$ lies above $p$, so the same pair of
+maps gives
+\[
+ \text{inclusion}\ \ge s|_{N_{n+1}}\ \le c|_{N_{n+1}}\
+ \ge \operatorname{const}_p
+ \qquad\text{as maps into }N_n.
+\]
+This contracts $N_{n+1}$ inside $N_n$. At other points the smallest
+open neighbourhood contracts in itself. Thus $D_2$ is $LC$, and by
+\cref{models,retract} it is locally simply connected. Yet $p$ does
+not have even one contractible neighbourhood.
+
+\begin{summarybox}[Why the index is chosen in the neighbourhood itself]
+An open neighbourhood meets the chain in a tail. A general neighbourhood
+can contain that tail and some scattered earlier points. Taking $n$ to
+be the first chain index present ensures both that the section lands in
+the neighbourhood and that the collapse is defined on the whole of it.
+\end{summarybox}
+
+\subsection*{Descending circles}
+
+For the companion $D_1$ keep $p$ and the chain $r_i$. Add a second
+increasing chain $c_i$ with $p<c_i$ and $r_i<c_j$ exactly for $i<j$.
+At each $n$ add two maximal points $u_n,v_n$, both above $p$ and the
+$r_i,c_i$ with $i\le n$. Impose no further strict comparisons. Use
+the same condition on upper sets containing $p$ and the same formula
+for the neighbourhoods $N_n$. As before we have a compact $T_0$ space
+with a countable basis of compact opens.
+
+To shrink $N_{n+1}$ in $N_n$, send $r_i$ first to $r_{i-1}$ and in
+the second map to $c_i$, fixing all other points in both maps. These
+maps preserve order and are continuous at $p$ for the same reasons
+as in $D_2$. Since $r_{i-1}<c_i$, the same three comparisons prove
+$LC$.
+
+Given any neighbourhood $W$ of $p$, again take $n$ least with $r_n\in W$.
+Now $p,r_n,u_n,v_n$ give a section of $M_1$ into $W$. On $N_n$
+fix these four points, send $c_i$ with $i\le n$ to $p$, and send
+all remaining points to $u_n$. This respects the order. In particular,
+every $c_i$ above $r_n$ goes to $u_n$. The inverse image of any open
+set containing $p$ contains every $r_i$ with $i>n$, so again the
+collapse is continuous. Restricting to $W$ gives a retraction. By
+\cref{models} no neighbourhood of $p$ is simply connected.
+
+Both $D_1$ and $D_2$ are path connected. Comparable points are joined
+by a path, and each $r_i$ has a common upper bound with $p$. No
+nontrivial injective path can lie in either countable space. We will
+supply the missing paths by a single extra coordinate.
+
+\clearpage
+\section{One height for an entire retract}
+\label{height}
+
+Let $J$ be $[0,1]$ with the right order topology, generated by
+the rays $(a,1]$. Its point $0$ has just one neighbourhood, $J$.
+Every nonempty open set has a greatest point, so is contractible.
+Each is also injectively path connected by straight segments and
+has more than one point.
+
+\begin{lemma}\label{lift}
+Let $p\in X$ and suppose the only neighbourhood of $b\in Y$ is $Y$.
+Suppose every neighbourhood $U$ of $p$ admits continuous maps
+$j:M\to U$ and $q:U\to M$ with $qj=\mathrm{id}$. Suppose also that
+all but at most one point of $j(M)$ lie above or equal to $p$.
+Then every neighbourhood of $(p,b)$ has a retract homeomorphic to $M$.
+\end{lemma}
+\begin{proof}
+Project such a neighbourhood $W$ onto $X$ to obtain $U$ and choose
+$j,q$ there. If $x$ is the exceptional point, choose $y$ with
+$(x,y)\in W$. If there is none, take $y=b$. A basic open rectangle
+inside $W$ about $(p,b)$ contains $(z,y)$ for every $z\ge p$.
+Thus $m\mapsto(j(m),y)$ takes values in $W$ and has the continuous
+left inverse $(z,t)\mapsto q(z)$.
+\end{proof}
+
+In both descending spaces only $r_n$ is exceptional. Consequently
+$D_2\times J$ has no contractible neighbourhood at $(p,0)$, and
+$D_1\times J$ has no simply connected one there. Products of the
+contractions in the two factors give $LC$. Products of simply
+connected basic opens give local simple connectedness for $D_2\times J$.
+
+\subsection*{Injective paths, including at equal heights}
+
+For any path connected $U$ and nonempty open $V$ in $J$, consider
+distinct points $(x,i),(z,j)$ of $U\times V$. Pair a path $\gamma$
+from $x$ to $z$ with the straight segment from $i$ to $j$ if $i\ne j$.
+If $i=j$, then $x\ne z$. Choose $w\ne i$ in $V$ and let $u$ be the
+last time with $\gamma(u)\in\overline{\{x\}}$. This exists because
+the set of such times is closed and contains zero.
+
+Travel from height $i$ to $w$, keeping $x$ as first coordinate up to
+the last instant, when it becomes $\gamma(u)$. This is continuous
+since each neighbourhood of $\gamma(u)$ contains $x$. Return from
+$w$ to $i$ while following $\gamma$ from $u$ to $1$. After the turn
+the first coordinate differs from $x$, even if $u=1$, when it is
+constantly $z$. Each leg is injective in height and the legs meet
+only at the turn. The construction also works with a nondegenerate ordinary
+interval in place of $V$. Applied to a basis of rectangles, it gives
+property $K$ in both products.

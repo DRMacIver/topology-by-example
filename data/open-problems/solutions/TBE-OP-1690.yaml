@@ -1,0 +1,48 @@
+problem_id: TBE-OP-1690
+resolution: consistent
+side: consistent
+points: 30
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ColumnGapSolution.op1690
+forcing_declaration: TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC
+notes: >-
+  Yes, if the bounding number 𝔟 is ℵ₁, which is consistent with ZFC. Whether ZFC alone gives
+  such a space is not settled by this award.
+
+  Start with the array ℕ × ℕ, all of whose points are isolated, and two copies of ω₁. The
+  space is built from sets A_α and B_α of array points for α < ω₁. These are disjoint for
+  each α, meet each column in a finite set, and increase modulo finite sets. They form a
+  gap: no single set contains every A_α up to finitely many points and meets every B_α in a
+  finite set. A neighbourhood of the point α > 0 on the first side contains the points of
+  that side in some interval (β, α] and all but finitely many elements of A_α \ A_β. The
+  second side uses B in the same way. Finally add one limit point for each column.
+
+  The space is zero-dimensional, T₁, first countable and locally compact. The array points
+  and the two points with index 0 form a countable dense set.
+
+  It is not countably compact, because the column limits form an infinite closed discrete
+  set. Every closed discrete set is nevertheless countable. It meets each of the two closed
+  copies of ω₁ in a finite set, and only countably many points lie outside them.
+
+  For pseudocompactness, take functions f_α for α < ω₁ that are strictly increasing,
+  increase with α modulo finite sets, and have no common eventual bound. They exist as 𝔟 =
+  ℵ₁. The gap can be chosen with A_0 and B_0 empty and with A_α ∪ B_α equal to the region on
+  and below the graph of f_α for each α > 0. An infinite set of array points that meets
+  every column and every region in a finite set would give a common eventual bound for the
+  f_α. So every infinite set of array points has infinitely many points in one column or in
+  one A_α or B_α, and these lie in a compact part of the space. An unbounded continuous
+  function would be unbounded on the dense set, and would give an infinite set of array
+  points meeting each compact set in a finite set.
+
+  Within this family of spaces the hypothesis 𝔟 = ℵ₁ is also necessary. If 𝔟 > ℵ₁, one
+  function g lies eventually above all the sets A_α and B_α, and its graph is an infinite
+  closed set of isolated points.
+
+  Earlier examples of first countable pseudocompact spaces with countable extent that are
+  not countably compact are due to Nyikos, from 𝔟 = ℵ₁, and van Douwen, from 𝔟 = 𝔠 (The
+  integers and topology, Section 13, as reported by Juhász, Soukup and Szentmiklóssy,
+  arXiv:2401.01631). The construction here was not compared with theirs.

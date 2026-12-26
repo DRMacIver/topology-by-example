@@ -1,0 +1,169 @@
+\chapter{When the order intervenes}\label{rules}
+
+\section{The restrictions}
+
+Juxtaposition means conjunction, so $HL\Rightarrow RP$ gives two
+implications. It is convenient to group the twenty-eight implications
+according to which questions they involve.
+
+\smallhead{Covering conditions alone}
+\[
+ B\Rightarrow EF,\qquad C\Rightarrow B,\qquad
+ D\Rightarrow E,\qquad E\Rightarrow A,\qquad T\Rightarrow C.
+\]
+Local finiteness gives point-finiteness. For a star-finite cover,
+any member containing a given point witnesses local finiteness there.
+A point-finite refinement can be repeated at every stage. The step
+\law{submetacompact-implies-countably-metacompact}{$E\Rightarrow A$}
+uses the countability of the given cover.
+
+\smallhead{The order and the topology}
+\[
+\begin{gathered}
+ G\Rightarrow H,\quad I\Rightarrow H,\quad
+ J\Rightarrow GI,\quad GI\Rightarrow J,\quad S\Rightarrow J,\\
+ K\Rightarrow R,\quad R\Rightarrow L,\quad
+ HL\Rightarrow RP,\quad IL\Rightarrow N,\quad NOR\Rightarrow P.
+\end{gathered}
+\]
+A principal upper set is compact since a single member covering its
+generator covers the set. Thus $G$ and $I$ each give a basis of compact
+neighbourhoods, which gives $H$. Conversely, to prove
+\law{c-space-compact-open-basis-implies-b-space}{$GI\Rightarrow J$},
+cover a compact open neighbourhood $U$ by the interiors of principal
+upper sets generated in $U$. Take finitely many and discard any upper
+set contained in another. Each remaining generator is in the interior
+of some remaining upper set, necessarily its own by maximality. As
+that interior is upper, the whole principal upper set is open.
+
+A \law{quasi-sober-implies-well-filtered}{quasi-sober space is well-filtered}.
+In combination with core compactness, well-filteredness gives
+\law{well-filtered-core-compact-implies-locally-compact}{compact neighbourhood bases},
+and hence both
+\law{locally-compact-well-filtered-implies-quasi-sober}{quasi-sobriety}
+and the \law{locally-compact-well-filtered-implies-baire}{Baire property}.
+
+The \law{c-space-well-filtered-implies-scott}{Scott topology}
+follows from $IL$. Finally a Scott space has
+\law{scott-implies-open-components}{open components}. In an extremally
+disconnected space with open components, each component is
+hyperconnected. Indeed, the closure of a nonempty relatively open set
+in it is clopen and hence the entire component. Quasi-sobriety now gives
+a generic point in each component. Every dense open set contains all
+these points, which proves
+\law{quasi-sober-extremally-disconnected-open-components-implies-baire}{$NOR\Rightarrow P$}.
+
+\smallhead{Mixed restrictions}
+\[
+\begin{gathered}
+ CH\Rightarrow T,\quad CN\Rightarrow T,\quad CO\Rightarrow T,\quad
+ DI\Rightarrow T,\quad DN\Rightarrow T,\\
+ EI\Rightarrow B,\quad AFI\Rightarrow B,\\
+ EIOP\Rightarrow T,\quad ENOP\Rightarrow T,\quad AFNOP\Rightarrow T.
+\end{gathered}
+\]
+Paracompactness and core compactness give
+\law{core-compact-paracompact-implies-locally-relatively-compact}{closed compact neighbourhoods},
+which suffice for
+\law{para-lindelof-locally-relatively-compact-implies-strongly-paracompact}{star-finite refinements}
+in a paracompact space. The same conclusion follows from
+\law{extremally-disconnected-paracompact-implies-strongly-paracompact}{extremal disconnectedness and paracompactness}.
+Subparacompactness gives disjoint open refinements in both
+\law{c-space-subparacompact-implies-ultraparacompact}{$C$-spaces}
+and \law{scott-subparacompact-implies-ultraparacompact}{Scott spaces}.
+For $C$-spaces, both
+\law{c-space-submetacompact-implies-metacompact}{submetacompactness}
+and the \law{c-space-countably-metacompact-meta-lindelof-implies-metacompact}{combination of $A$ and $F$}
+give metacompactness.
+
+\section{Finding compact neighbourhoods}
+
+Here is the mechanism behind
+\law{scott-paracompact-implies-weakly-locally-compact}{$CN\Rightarrow T$}.
+Identify points with the same open neighbourhoods. This preserves
+\law{kolmogorov-quotient-paracompact}{paracompactness} and the
+\law{kolmogorov-quotient-scott}{Scott property}, and
+\law{kolmogorov-quotient-weakly-locally-compact}{compact neighbourhoods lift back}.
+We can therefore work with a partial order.
+
+Write $D_0$ for the closed points. Every point lies above a
+\law{t0-submetacompact-nonempty-implies-has-closed-point}{closed point},
+since paracompactness implies submetacompactness. Any subset of
+$D_0$ is Scott-closed. It is lower, and every directed set in it
+is a singleton. Thus the sets
+\[
+ X\setminus(D_0\setminus\{d\})\qquad (d\in D_0)
+\]
+form an open cover. Take a locally finite refinement and choose a
+member $V_d$ containing each $d$. No member can contain two closed
+points. Moreover $\uparrow d\subseteq V_d$.
+
+For a given point take a neighbourhood $W$ meeting only finitely
+many of these members. Every point of $W$ lies above some closed
+point, so
+\[
+ W\subseteq\bigcup\{\uparrow d : V_d\cap W\ne\varnothing\}.
+\]
+The union on the right is compact. This gives a compact neighbourhood
+of every point, and now
+\law{paracompact-weakly-locally-compact-implies-strongly-paracompact}{paracompactness suffices for strong paracompactness}.
+
+\section{The role of Baire category}
+
+Both $C$-spaces and Scott spaces have open components. Suppose also
+that the space is extremally disconnected and Baire. A point-finite
+open family can have only finitely many members meeting any one
+component. Otherwise choose a countably infinite sequence of distinct
+such members. Their traces are dense open sets in the component, so
+have a common point, a contradiction. Thus
+\law{extremally-disconnected-baire-open-components-point-finite}{point-finiteness gives local finiteness}.
+
+In particular, countable metacompactness gives countable
+paracompactness. With
+\law{extremally-disconnected-open-components-countably-paracompact-submetacompact-implies-paracompact}{submetacompactness}
+or the \law{extremally-disconnected-open-components-countably-paracompact-meta-lindelof-implies-paracompact}{meta-Lindel\"of property},
+this gives paracompactness, hence $T$ by $CO\Rightarrow T$. This
+proves the last three mixed restrictions, using $E\Rightarrow A$
+in the first two.
+
+\section{Counting the possibilities}
+
+First choose $A,B,C,D,E,F,T$. The six implications on these letters
+give the fourteen choices in \cref{counts}. Set aside $M$ and $Q$,
+which occur in no restriction. Among the eleven remaining questions
+there are 98 possibilities before the mixed restrictions are applied.
+Here is a short enumeration. Choose $G,I$ independently, set $J$ to
+their conjunction, and take $H$ true whenever either is true. This gives
+five choices for $G,H,I,J$. Choose $K,R,L$ in decreasing order of strength
+with $K\Rightarrow R\Rightarrow L$. Choose $N,O,P,S$ and discard choices
+violating $S\Rightarrow J$, $HL\Rightarrow RP$, $IL\Rightarrow N$ or
+$NOR\Rightarrow P$.
+
+For each of the fourteen covering patterns the mixed restrictions
+now forbid just the conjunctions in the second column of \cref{counts}.
+For example, when $C$ holds but $T$ fails, $H,N,O$ must all fail.
+Then $I$ fails too, since $I\Rightarrow H$. Every other mixed
+restriction is automatic. Exactly eight of the 98 possibilities
+remain in that case.
+
+\begin{table}[htbp]
+\centering
+\caption{Compatibility of the covering and order conditions}\label{counts}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+\smallhead{ABC DEFT} & \smallhead{Forbidden} &
+\smallhead{Of 98} & \smallhead{With $M,Q$}\\
+\midrule
+\inputrows generated/counts.tex
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Total}} & 834 & \textbf{3,336}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The last column multiplies by four to restore the free choices of
+$M,Q$. Thus the proposed number is an upper bound. The examples
+will show that all these choices really are free, including the
+possibility of coherence without weak Lindel\"ofness and its converse.

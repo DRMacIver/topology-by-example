@@ -1,14 +1,35 @@
 problem_id: TBE-OP-4836
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12B.chFrontier35CardLeCAndNotSeqCompactAndHsep_not_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 10
-notes: >-
-  Half-award independence resolution (consistent_not) under CH (c = aleph_1): follows from the ZFC
-  theorem that every non-sequentially-compact compact Hausdorff space has cardinality >= 2^{aleph_1}.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12B.chFrontier35CardLeCAndNotSeqCompactAndHsep_not_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 10
+    notes: >-
+      Half-award independence resolution (consistent_not) under CH (c = aleph_1): follows from the ZFC
+      theorem that every non-sequentially-compact compact Hausdorff space has cardinality >= 2^{aleph_1}.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.hereditarilySeparable_not_seqCompact_of_cohen
+    forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistent
+    points: 10
+    notes: >-
+      Consistently yes, so with the earlier exclusion under CH the question is independent
+      of ZFC. In the model obtained by adding ℵ₂ Cohen reals to a model of GCH, take the
+      branches of the binary tree of height ω₁ with a compact Hausdorff topology read off
+      from the Cohen reals. There are 2^ℵ₁ = 𝔠 branches. Every subspace is separable, and
+      the Cohen reals split every candidate sequence, so the space is not sequentially
+      compact. The space is the one used for TBE-OP-5935. The consistency follows from
+      published work. Dow (Set-Theoretic Update on Topology, Theorem 4.4 and its proof)
+      obtains a hereditarily separable compact space without convergent sequences by adding
+      random reals, and a suitable ground model keeps its size at most 𝔠.

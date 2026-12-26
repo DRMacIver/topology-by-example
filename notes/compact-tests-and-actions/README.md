@@ -74,6 +74,10 @@ add an open dense singleton. For each row a construction on the left or an
 obstruction on the right would settle both cells. A positive answer on the
 right alone leaves the left to investigate. These comparisons have no award.
 
+Later, the second and fourth rows were settled negatively, since a
+[coherent core-compact Scott dcpo is sober](../../content/theorems/coherent-core-compact-scott-d-space-implies-sober.md)
+and locally compact. The two cells of the third row were proved equivalent.
+
 ### 2. Marking a space and recovering its symmetries
 
 [96](../../journal/00096-marked-coarsenings/article.md) retains the old open
@@ -170,7 +174,11 @@ both a point and a figure eight. After fixing all signs forced by these
 summands, positive multiplicities can adjust the Euler characteristic
 by any integer. Doubling forces failure of the homeomorphism fixed-point
 property and preserves vanishing or nonvanishing. Thus each eligible
-finest projection gains one further distinction. See
+finest projection gains one further distinction. Since #1812 the same
+correction also applies to sums that keep a fixed-point marker known to
+differ from the figure eight, and every summand with finitely generated
+homology can take part, even with some group signs unknown. The counts
+below predate that change. See
 [the correction theorem](../../lean/TopologyByExample/Theorems/EulerCorrection.lean)
 and [the finite clopen tests](../../lean/TopologyByExample/Theorems/FiniteClopenTests.lean).
 For the conditional lower count the construction keeps incompatible

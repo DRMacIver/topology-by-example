@@ -1,8 +1,4 @@
-"""Study updates derive outcomes, preserve progress and reuse only matching work.
-
-The compiler and proof renderer are simulated here; real canonical generation and
-Lean checking are exercised by the coordinator's complete-study acceptance run.
-"""
+"""Study updates derive outcomes, preserve progress and reuse only matching work."""
 from dataclasses import replace
 import importlib.util
 from itertools import product
@@ -14,6 +10,8 @@ import pytest
 import yaml
 
 from topology_by_example.content import load_content
+from topology_by_example.construction_queries import load_study_inventory
+from topology_by_example.open_problems import SolutionRecord
 
 TOOLS = Path(__file__).parents[1] / 'tools'
 sys.path.insert(0, str(TOOLS))
@@ -55,6 +53,202 @@ def witnessed(out):
 
 def run(study, out, toy, **kwargs):
     return module.update(study, out, content=toy, **kwargs)
+
+
+@pytest.fixture
+def proofs(monkeypatch):
+    from topology_by_example import reconstruction
+
+    facts = {
+        'TBE-OP-0001': [('alpha', True), ('beta', True), ('gamma', True)],
+        'TBE-OP-0002': [('beta', False)],
+        'TBE-OP-0003': [('gamma', False)],
+        'TBE-OP-0004': [('alpha', False), ('beta', False), ('gamma', True)],
+    }
+    records = {pid: SolutionRecord(pid, 'proved', '', '', 'Example.result') for pid in facts}
+    records['TBE-OP-0004'] = replace(records['TBE-OP-0004'], side='disproved')
+    monkeypatch.setattr(reconstruction, 'catalogue_rows', lambda _: (facts, records))
+    return facts, records
+
+
+def test_solution_seeds_survive_search_and_independent_replay(study, toy, tmp_path, proofs):
+    recipe = 'sum(solution(tbe-op-0002), sum(s011, solution(tbe-op-0003)))'
+    path, out = tmp_path / 'recipes.txt', tmp_path / 'run'
+    path.write_text(f'solution(tbe-op-0001)\n{recipe}\nsolution(tbe-op-0004)\nsolution(tbe-op-0005)\n')
+    first = run(study, out, toy, recipes_file=path, verify=True)
+    assert witnessed(out) == {'101', '011', '110', '111', '000'}
+    inv = inventory(out)
+    assert recipe in inv['rows'][0]['verified_witnesses']
+    assert inv['verified_named_patterns'] == 3
+    assert {skip['recipe'] for skip in inv['skipped_recipes']} == {
+        'solution(tbe-op-0004)', 'solution(tbe-op-0005)'}
+    assert first['counts']['checked_patterns'] == 5
+    assert not any(name.startswith('solution(') for name in toy.spaces)
+    forged = inventory(out)
+    forged['rows'][0]['verified_witnesses'] = ['solution(tbe-op-0001)']
+    with pytest.raises(ValueError, match='wrong pattern'):
+        module.verify_inventory(toy, forged)
+
+    again = run(study, out, toy, recipes_file=path, verify=True)
+    assert again['reused'] and again['counts']['checked_patterns'] == 5
+    resumed = run(study, out, toy, search_steps=1, max_evaluations=100, verify=True)
+    assert not resumed['restoration']['refreshed']
+    assert resumed['counts']['checked_patterns'] == 8
+    assert recipe in inventory(out)['rows'][0]['verified_witnesses']
+
+
+def test_changed_solution_invalidates_cached_coverage_and_opportunities(study, toy, tmp_path, proofs):
+    import study_opportunities
+
+    facts, records = proofs
+    path, out = tmp_path / 'recipes.txt', tmp_path / 'run'
+    path.write_text('solution(tbe-op-0001)\n')
+    run(study, out, toy, recipes_file=path, verify=True)
+    facts['TBE-OP-0001'].pop()
+    with pytest.raises(ValueError, match='stale'):
+        study_opportunities.report(out, content=toy)
+    result = run(study, out, toy, recipes_file=path, verify=True)
+    assert not result['reused'] and '111' not in witnessed(out)
+    assert inventory(out)['incomplete_witnesses']['solution(tbe-op-0001)'] == ['gamma']
+    report = study_opportunities.report(out, content=toy)
+    assert any(f['statement']['recipe'] == 'solution(tbe-op-0001)' for f in report['facts'])
+    # Half awards are absent from catalogue_rows, as are missing awards.
+    del records['TBE-OP-0001']
+    result = run(study, out, toy, recipes_file=path)
+    assert not result['reused']
+    assert 'solution(tbe-op-0001)' not in inventory(out)['witness_recipes']
+
+
+def test_in_place_award_edit_bypasses_content_memo(study, toy, tmp_path, proofs, monkeypatch):
+    from topology_by_example import reconstruction
+
+    facts, records = proofs
+
+    def memoized(content):
+        return content.__dict__.setdefault('_old_catalogue', (facts, records.copy()))
+
+    monkeypatch.setattr(reconstruction, 'catalogue_rows', memoized)
+    memoized(toy)
+    path, out = tmp_path / 'recipes.txt', tmp_path / 'run'
+    path.write_text('solution(tbe-op-0001)\n')
+    run(study, out, toy, recipes_file=path, verify=True)
+    assert '111' in witnessed(out)
+    records['TBE-OP-0001'] = replace(records['TBE-OP-0001'], side='disproved')
+    run(study, out, toy, recipes_file=path, verify=True)
+    assert '111' not in witnessed(out)
+
+
+def test_search_checkpoint_keeps_proof_leaves_before_materialization(study, toy, tmp_path, proofs):
+    def interrupt(event):
+        if event['phase'] == 'searching':
+            raise KeyboardInterrupt
+
+    path, out = tmp_path / 'recipes.txt', tmp_path / 'run'
+    path.write_text('solution(tbe-op-0001)\n')
+    with pytest.raises(KeyboardInterrupt):
+        run(study, out, toy, recipes_file=path, progress=interrupt)
+    assert not (out / 'recipes.json').exists()
+    resumed = run(study, out, toy, verify=True)
+    assert not resumed['restoration']['refreshed']
+    assert '111' in witnessed(out)
+
+
+def test_cli_cache_reloads_proved_seeds_without_recipe_argument(toy, tmp_path, proofs, monkeypatch):
+    from topology_by_example import construct
+
+    monkeypatch.setattr(construct, 'load_content', lambda _: toy)
+    output = tmp_path / 'result.json'
+    args = ['--query', 'alpha,beta,gamma', '--output', str(output),
+            '--cache', str(tmp_path / 'cache.json'), '--max-evaluations', '0']
+    construct.main([*args, '--recipe', 'solution(tbe-op-0001)'])
+    construct.main(args)
+    result = json.loads(output.read_text())
+    assert not result['cache']['refreshed']
+    assert result['results'][0]['recipe'] == 'solution(tbe-op-0001)'
+
+
+def test_bare_proof_uses_only_the_unguarded_reconstruction_rules(study, toy, tmp_path, proofs):
+    from topology_by_example.content import Condition
+
+    facts, _ = proofs
+    facts['TBE-OP-0001'] = [('alpha', True), ('gamma', True)]
+    del toy.spaces['s001']  # Its signs would contradict the guarded rule.
+    toy.conditions['nonempty'] = Condition('nonempty', toy.properties['alpha'].forms,
+        'Nonempty X', (('gamma', True),), 'Toy.proof')
+    rule = load_content(toy.root).theorems['alpha-implies-beta']
+    toy.theorems[rule.id] = replace(rule, conditions=((None, 'nonempty'),))
+    path, out = tmp_path / 'recipes.txt', tmp_path / 'run'
+    path.write_text('solution(tbe-op-0001)\nsum(solution(tbe-op-0001), s110)\n')
+    run(study, out, toy, recipes_file=path, verify=True)
+    inv = inventory(out)
+    assert inv['incomplete_witnesses']['solution(tbe-op-0001)'] == ['beta']
+    row = next(r for r in inv['rows'] if r['pattern'] == '110')
+    assert 'sum(solution(tbe-op-0001), s110)' in row['verified_witnesses']
+    assert '111' not in witnessed(out)
+
+
+@pytest.mark.parametrize('kind', ['inventory', 'recipes'])
+def test_unreadable_seeds_remove_the_checked_status_of_the_previous_run(study, toy, tmp_path, kind):
+    out, path = tmp_path / 'run', tmp_path / 'seeds'
+    option = {'inventory_path' if kind == 'inventory' else 'recipes_file': path}
+    path.write_text(json.dumps({'properties': PROPS, 'rows': []}) if kind == 'inventory' else 's110\n')
+    assert run(study, out, toy, verify=True, **option)['counts']['checked_patterns'] == 3
+    path.write_text('{' if kind == 'inventory' else 'sum(s110')
+    with pytest.raises(ValueError):
+        run(study, out, toy, verify=True, **option)
+    saved = json.loads((out / 'run.json').read_text())
+    assert saved['status'] == 'failed' and saved['error']
+    assert saved['counts']['checked_patterns'] == 0
+    assert saved['verification'] == {'status': 'not-checked'}
+
+
+def test_saved_queries_require_ambient_even_for_complete_patterns(toy, tmp_path):
+    path = tmp_path / 'old.json'
+    del toy.spaces['s001'].values['gamma']
+    path.write_text(json.dumps({'properties': PROPS[:2], 'ambient': ['gamma'], 'rows': [
+        {'pattern': '11', 'verified_witnesses': ['s110']},
+        {'pattern': '10', 'verified_witnesses': ['s001']},
+        {'pattern': '01', 'verified_witnesses': ['s011']},
+    ]}))
+    loaded = load_study_inventory(toy, path)
+    assert loaded.witnesses == {'01': 's011'}
+    assert loaded.queries == ('alpha,beta,gamma', 'alpha,~beta,gamma')
+    assert loaded.stale_witnesses[0]['conflicts'] == ['gamma']
+    assert loaded.stale_witnesses[1]['missing'] == ['gamma']
+
+
+def test_inventory_solutions_use_current_signs_and_no_ambient_defaults(study, toy, tmp_path, proofs):
+    path, out = tmp_path / 'old.json', tmp_path / 'run'
+    path.write_text(json.dumps({'properties': PROPS[:2], 'rows': [
+        {'pattern': '00', 'verified_witnesses': ['solution(tbe-op-0001)']},
+        {'pattern': '10', 'verified_witnesses': ['solution(tbe-op-0002)']},
+    ]}))
+    loaded = load_study_inventory(toy, path)
+    assert len(loaded.stale_witnesses) == 2
+    assert not loaded.witnesses
+    study.write_text(yaml.safe_dump({'id': 'toy-study', 'properties': PROPS[:2], 'ambient': ['gamma']}))
+    run(study, out, toy, inventory_path=path, verify=True)
+    assert witnessed(out) == {'10', '01', '11'}
+    assert inventory(out)['incomplete_witnesses']['solution(tbe-op-0002)'] == ['alpha', 'gamma']
+
+
+def test_ambient_gaps_are_required_facts_and_cannot_hide_obstructions(study, toy, tmp_path, proofs):
+    import study_opportunities
+
+    facts, _ = proofs
+    facts['TBE-OP-0001'].pop()
+    path, out = tmp_path / 'recipes.txt', tmp_path / 'run'
+    path.write_text('solution(tbe-op-0001)\nsolution(tbe-op-0002)\n')
+    study.write_text(yaml.safe_dump({'id': 'toy-study', 'properties': PROPS[:2], 'ambient': ['gamma']}))
+    run(study, out, toy, recipes_file=path, verify=True)
+    result = study_opportunities.report(out, content=toy, max_missing_facts=1,
+                                        auxiliary_properties=['gamma'])
+    assert witnessed(out) == {'10', '01'}
+    assert {tuple(b['statement']['all_required_facts']) for b in result['bundles']} == {('gamma',)}
+    assert result['one_fact_row_ids'] == ['toy-study:11']
+    assert all(o['statement']['ambient'] == ['gamma'] for o in result['obstructions'])
+    assert any(o['row_ids'] == ['toy-study:11'] for o in result['obstructions'])
+    assert result['auxiliary_constraints']['by_property'][0]['forced_true_count'] == 2
 
 
 def test_projection_is_complete_even_when_seed_inventory_omits_or_refutes_rows(

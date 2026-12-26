@@ -1,7 +1,7 @@
 ---
 name: Abelian fundamental group
 aliases: [has abelian fundamental group]
-role: secondary
+role: main
 lean: TopologyByExample.AbelianFundamentalGroupSpace X
 lean_invariant: TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff
 forms:

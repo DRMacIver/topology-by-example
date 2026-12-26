@@ -1,0 +1,31 @@
+problem_id: TBE-OP-11462
+resolution: consistent
+side: consistent_not
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_op11462_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Under the continuum hypothesis there is no such space: every strongly KC k₁-space is
+  sequential. A space is strongly KC, or C-closed, if its countably compact subsets are
+  closed. It is a k₁-space if a set is closed whenever its intersection with each compact
+  subspace K is closed in K.
+
+  Let K be a compact subspace. The terms of a sequence in K lie in a countably compact
+  subset of K with at most continuum many points. This subset is closed, hence compact.
+  Under CH it is countable or of size ℵ₁, and compact spaces of these sizes are sequentially
+  compact. So K is sequentially compact.
+
+  A sequentially closed subset of K is then sequentially compact, hence countably compact,
+  hence closed. Thus a sequentially closed subset of the whole space has closed intersection
+  with every K, and the k₁ property makes it closed.
+
+  For compact Hausdorff spaces this direction is known. M. Ismail and P. Nyikos (Topology
+  Appl. 11 (1980), 281–292) proved that compact C-closed spaces are sequential if 2^𝔱 > 2^ω,
+  which follows from CH. A. Dow (Acta Math. Hungar. 153 (2017), 1–15) showed that it is
+  consistent to have a compact Hausdorff C-closed space that is not sequential. Such a space
+  is an example of the kind requested. That half is not formalised here.

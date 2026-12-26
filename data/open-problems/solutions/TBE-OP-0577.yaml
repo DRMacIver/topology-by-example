@@ -1,0 +1,25 @@
+problem_id: TBE-OP-0577
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_op0577_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Yinhe Peng, Scheepers’ conjecture and the Scheepers diagram, Trans. Amer. Math. Soc.
+  376 (2023), 1199–1229, doi:10.1090/tran/8787, states the CH counterexample in the
+  abstract. Here use a Cantor array with designated last positions in its rows. For
+  every choice of one position per row, include a point realizing infinitely many of its
+  choices as last positions. The complements of the corresponding closed sets give open
+  γ-covers defeating all diagonal selections. To preserve clopen γ-selection, represent
+  clopens by closed sets containing their finite supports in the interior. Enumerate the
+  resulting matrices under CH. If a row misses an eligible point infinitely often,
+  add that point. Otherwise compactness gives refinements preserving all but finitely
+  many available positions across all unused rows together. Preserve the finitely
+  many exceptions separately and retain the selected diagonal as a requirement for
+  later points. The clopen criterion yields α₂ at zero in the pointwise function space.
+  This gives the negative consistency direction.

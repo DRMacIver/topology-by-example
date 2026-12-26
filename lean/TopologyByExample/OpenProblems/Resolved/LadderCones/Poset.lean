@@ -347,8 +347,8 @@ theorem mem_cF {R : X → Om → ℕ → Om → Prop} {x : X} {b β : Om} {k : �
 
 end Code
 
-/-- The forcing statement is true. -/
-theorem forcingIn_univ : ForcingIn univ := by
+/-- The forcing construction can use precisely the countable ordinals as indices. -/
+theorem forcingAt_oc : ∃ P L o H, ForcingAt univ ZFSet.omega P L o Oc H := by
   obtain ⟨c, hc⟩ := exists_code (Cnd Om)
   obtain ⟨o, ho, htop⟩ := exists_top (Ω := Om)
   let H := cH c fun r b a β k n ↦ Pre r.val b a β k n
@@ -359,8 +359,7 @@ theorem forcingIn_univ : ForcingIn univ := by
   have htip : ∀ (r : Cnd Om) a, IsTip Oc ZFSet.omega (At H (c r)) (oc a) ↔ Tip r.val a :=
     fun r a ↦ by
       simp only [IsTip, exists_oc, exists_om, hlev, Tip, Prod.exists]
-  refine ⟨_, trivial, rfl, cset c fun _ ↦ True, trivial, cle c (· ≤ ·), trivial, c ⟨o, ho⟩,
-    trivial, Oc, trivial, H, trivial, ⟨?_, ?_, ?_, ?_, ?_⟩, ?_, ?_, ?_⟩
+  refine ⟨cset c fun _ ↦ True, cle c (· ≤ ·), c ⟨o, ho⟩, H, ⟨?_, ?_, ?_, ?_, ?_⟩, ?_, ?_, ?_⟩
   · exact (cset_mem hc).2 trivial
   · intro z hz
     obtain ⟨⟨x, y⟩, -, rfl⟩ := mem_cset.1 hz
@@ -395,5 +394,10 @@ theorem forcingIn_univ : ForcingIn univ := by
     simp only [Catches, forall_cd, exists_cd, forall_om, hlev, htip, mem_cle hc, oc_mem]
     exact fun p ↦ exists_catch (fun r a β k ↦
       ZFSet.pair (c r) (trip (oc a) (oc β) (Forcing.zfNat k)) ∈ g) p
+
+/-- The forcing statement is true. -/
+theorem forcingIn_univ : ForcingIn univ := by
+  obtain ⟨P, L, o, H, h⟩ := forcingAt_oc
+  exact ⟨_, trivial, rfl, P, trivial, L, trivial, o, trivial, Oc, trivial, H, trivial, h⟩
 
 end TopologyByExample.LadderCones

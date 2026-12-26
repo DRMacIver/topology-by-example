@@ -8,7 +8,6 @@ cells:
   - {space: collapsed-spine, property: semiregular}
   - {space: compact-injective-mad, property: has-countable-dispersion-set}
   - {space: compact-injective-mad, property: scattered}
-  - {space: compact-injective-mad, property: semiregular}
   - {space: compact-injective-mad, property: totally-disconnected}
   - {space: corkscrew-dispersion-tree-two-limit-rudin, property: second-category}
   - {space: corkscrew-dispersion-tree-two-limit-rudin, property: semiregular}

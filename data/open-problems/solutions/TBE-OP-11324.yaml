@@ -1,0 +1,36 @@
+problem_id: TBE-OP-11324
+resolution: proved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ultrafilterInterval11324
+points: 10
+notes: >-
+  Yes. There is a space in ZFC with a basis of compact open sets, unique sequential limits
+  and a nonconstant path.
+
+  Start with the real line. Over each real x add two copies of the space of free
+  ultrafilters on the natural numbers, one for the left side of x and one for the right. For
+  a < b let K(a,b) consist of everything over the open interval (a,b), the right copy over a
+  and the left copy over b. A neighbourhood of an ordinary point x is a set K(a,b) with a <
+  x < b, without the two copies over x. At a free ultrafilter p on one side of x, take a set
+  A in p. The neighbourhood consists of the free ultrafilters containing A on that side,
+  together with the sets K over the n-th interval of a fixed overlapping sequence shrinking
+  to x from that side, for n in A. The example is K(0,1).
+
+  Compact open basis: let an ultrafilter contain K(a,b), and let x be the limit of its
+  projection to the line. It converges to a point over x, namely the ordinary point, a point
+  of an added copy, or, at an end of the interval, the free ultrafilter of indices of the
+  shrinking intervals it follows. So K(a,b) is compact, and the same argument applies to the
+  basic neighbourhoods.
+
+  Unique sequential limits: p contains a residue class modulo three, and the intervals with
+  indices in that class are pairwise disjoint. Sending each such interval to its index gives
+  a map to the Stone–Čech compactification of the natural numbers that is continuous at p.
+  Convergent sequences there are eventually constant, so a sequence converging to p is
+  eventually equal to p. Two different ordinary limits are separated by the projection to
+  the line.
+
+  Nonconstant path: the ordinary points of (0,1) carry their usual topology.

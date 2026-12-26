@@ -24,4 +24,6 @@ Since it is also [anticompact](anticompact.md), it is
 The prescribed gaps give an [$\omega$-cover without a groupable $\omega$-subcover](omega-choose-groupable.md).
 
 The space is [T₁](t1.md), and any two nonempty open sets [meet](hyperconnected.md). It is
-[nowhere locally compact](nowhere-locally-compact.md).
+[nowhere locally compact](nowhere-locally-compact.md) and
+[not a Baire space](baire.md), and it has a
+[retract that is not closed](closed-retracts.md).

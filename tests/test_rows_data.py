@@ -61,6 +61,15 @@ def test_exact_parity_with_all_canonical_slices(content, engine):
         ), sid
 
 
+def test_single_choices_on_strategically_k_menger_k1_spaces(engine):
+    """All admissible counterexamples are non-Hausdorff and have ZFC witnesses."""
+    study = engine.study("compactness-selection-games")
+    exceptions = study.where("k1-space & strategically-k-menger & ~k-rothberger")
+    assert len(exceptions) == 144
+    assert exceptions.counts()["zfc_witness"] == len(exceptions)
+    assert not exceptions.where("t2")
+
+
 def test_compact_hausdorff_independence_populated(engine):
     """Promoted Compact Hausdorff conditional exclusions yield substantial independence & refutations."""
     ch = engine.study("compact-hausdorff").counts()
@@ -140,15 +149,25 @@ def test_real_data_ergonomic_queries(engine):
     assert ws_gen["irreducible_count"] <= ws_gen["total_target"]
     assert ws_gen["rows"][-1]["cumulative_unlock"] == ws_gen["total_target"]
 
-    # 6. Cross-study pockets finds the coherence cascade of non-Hausdorff domain theory and
-    #    other-properties' rare-cell pairs via min_cell sort.
+    # 6. The Scott dcpos still in question vary independently in compactness and
+    #    category. Removing any one sign forces just its opposite on the remainder.
     nh_pks = engine.study("non-hausdorff-domain-theory").unresolved().pockets(max_size=1, max_rows=10, sort="forced")
-    assert nh_pks and len(nh_pks[0]["new_forced"]) >= 3
+    assert {tuple(p["literals"]) for p in nh_pks} == {
+        ((prop, sign),) for prop in ("compact", "baire") for sign in (False, True)
+    }
+    for p in nh_pks:
+        [(prop, sign)] = p["literals"]
+        assert p["target_count"] == 2
+        assert p["new_forced"] == [(prop, not sign)]
+
+    # Keep a test of several consequences from a single literal as well.
+    op_u = engine.study("other-properties").unresolved()
+    op_pks = op_u.pockets(max_size=1, max_rows=10, sort="forced")
+    assert op_pks and len(op_pks[0]["new_forced"]) >= 3
 
     all_pks, _ = engine.pockets_all(exclude_open_problems=True, max_rows=10, top=15)
     assert all_pks and all(p["open_problem_count"] == 0 for p in all_pks)
 
-    op_u = engine.study("other-properties").unresolved()
     op_min = op_u.pairs(sort="min_cell", max_cell_count=10, top=10)
     assert op_min and all(0 < p["min_nonzero_count"] <= 10 for p in op_min)
 

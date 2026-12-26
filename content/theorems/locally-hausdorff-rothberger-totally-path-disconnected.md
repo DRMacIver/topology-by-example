@@ -25,3 +25,6 @@ between distinct points in a Hausdorff subspace of $X$. It
 injection $f:[0,1]\to X$. Each fibre has Lebesgue measure zero, contrary
 to the [measure obstruction](locally-hausdorff-rothberger-null-fibres.md).
 $\blacksquare$
+
+More strongly, these spaces are [punctiform](locally-hausdorff-rothberger-punctiform.md), and
+[punctiform spaces are totally path disconnected](punctiform-implies-totally-path-disconnected.md).

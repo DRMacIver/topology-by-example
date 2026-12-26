@@ -87,6 +87,14 @@ accelerator when `g++` is available. Small cases and the portable fallback
 use a CNF with uniquely determined auxiliary variables. Tests compare both
 against exhaustive selection of summands.
 
+The count also separates the two signs of vanishing Euler characteristic on
+spaces with finitely generated homology. Adjoin copies of a figure-eight
+(characteristic −1) and of a point, an interval, or a sphere with a
+figure-eight (characteristic 1). The interval case excludes isolated points and the
+sphere case excludes H-space structures, so the three sets of signatures are
+disjoint. A marker must differ from every connected correction in a known
+sign.
+
 The summands also include products of unconditional nonempty inputs with a
 fixed list of nonempty partners. This step runs once, without feeding products
 back as factors. Unit propagation on the reduced ZFC clauses can leave bits

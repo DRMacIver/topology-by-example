@@ -1,0 +1,22 @@
+problem_id: TBE-OP-3413
+resolution: equivalent
+equivalent_to: TBE-OP-2563
+negated: true
+points: 60
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ColumnSequenceSolution.op3413_iff_not_op2563
+notes: >-
+  For a σ-discrete collectionwise Hausdorff Moore space, normality
+  implies metrizability. Refine each discrete piece into countably
+  many closed discrete pieces using stars of the development.
+  Normality lets one shrink disjoint open expansions of each piece
+  to a locally finite family. First countability then gives a
+  σ-locally finite base. Conversely every metrizable space is
+  normal. Thus the catalogue implication is the negation of the
+  existence assertion in TBE-OP-2563. At 𝔡 = ℵ₁ that existence
+  assertion holds. The consistency of universal metrizability
+  requested by the source remains unanswered.

@@ -1,0 +1,29 @@
+problem_id: TBE-OP-11284
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_op11284
+points: 10
+notes: >-
+  No. Every hereditarily Lindelöf compactly generated space is pseudoradial. A set is
+  radially closed if it contains every limit of every transfinite sequence of its points,
+  and a space is pseudoradial if its radially closed sets are closed. Compactly generated
+  means that a set A is closed whenever its preimage under every continuous map from a
+  compact Hausdorff space is closed.
+
+  In a hereditarily Lindelöf space a subspace is compact exactly when it is sequentially
+  compact. It follows that a radially closed set A meets every compact subspace in a compact
+  set.
+
+  Let f be a continuous map from a compact Hausdorff space K, and let F be the preimage of
+  A. If each member of a decreasing well-ordered family of closed subsets of K meets F, then
+  so does the intersection. To see this, take an open set U maximal among those containing
+  none of the compact sets A ∩ f(C), for C in the family. Points of these sets outside U
+  form a transfinite sequence converging to the image of a point of the intersection.
+
+  Apply this by transfinite induction to closed neighbourhoods of a point of the closure of
+  F whose intersection is that point. The point lies in F, so F is closed. Hence A is
+  closed.

@@ -1,0 +1,38 @@
+problem_id: TBE-OP-11479
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11479
+points: 10
+notes: >-
+  Yes. The rational tree, a countable space, has all three properties. It is even
+  homogeneous and contractible.
+
+  The orbit of a point is the set of its images under homeomorphisms of the space. A space
+  is homogeneous if there is only one orbit, and that orbit is then open. A space is
+  semilocally contractible if each point has a neighbourhood whose inclusion into the space
+  is homotopic to a constant map. In a contractible space the whole space is such a
+  neighbourhood.
+
+  A point of the rational tree is a pair (k, f), where k is an integer, called the level,
+  and f assigns a rational label to each integer, with only finitely many labels nonzero. A
+  basic neighbourhood of (k, f) consists of the points of level at least k whose labels
+  below k agree with f and whose label at k lies in a chosen open set of rationals
+  containing f(k).
+
+  Shifting the levels and the labels together, and adding a fixed label function, are
+  homeomorphisms. Together they move any point to any other, so the space is homogeneous.
+
+  To contract the space, send (k, f) to a point with all labels zero whose level is below k,
+  0 and every index with a nonzero label. This map is continuous. Every neighbourhood of the
+  image of a point contains both the point itself and (0, 0). One can therefore keep the
+  identity map, or the constant map at (0, 0), until the final moment and then jump to this
+  map. Both are homotopic to it, and hence to each other.
+
+  On the basic neighbourhood of (k, f) with no restriction on the label at k, that label is
+  a continuous function to the rationals, so it is constant on connected sets. It takes
+  other values in every neighbourhood of (k, f). Hence no connected neighbourhood of the
+  point lies inside this one, and the space is not locally connected.

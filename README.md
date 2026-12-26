@@ -148,6 +148,17 @@ deployment to the site (`monographs/README.md`):
     and countable-dispersion-set questions.
   - ***[Other Properties](monographs/wip/other-properties/)***: 26-property consolidation of the six
     earlier foundational studies.
+  - ***[Local Homotopy and Paths](monographs/wip/local-homotopy/)***: complete classification of
+    20 properties of arbitrary spaces, with ZFC examples for all 6,384 possible combinations.
+  - ***[Homology and Networks](monographs/wip/homology-and-networks/)***: complete classification of
+    20 homotopy, homology and countability properties, with ZFC examples for all 9,408 possible
+    combinations.
+  - ***[Covers and Domains](monographs/wip/covers-and-domains/)***: complete classification of
+    20 covering, order and category properties of arbitrary spaces, with ZFC examples for all
+    3,336 possible combinations.
+  - ***[Sequences and Compact Covers](monographs/wip/sequences-and-k-covers/)***: complete classification of
+    20 sequence, covering-game, dimension and cozero-set properties of arbitrary spaces, with ZFC examples
+    for all 20,736 possible combinations.
 
 ### 2. The *Topology by Example* Journal (`journal/`)
 

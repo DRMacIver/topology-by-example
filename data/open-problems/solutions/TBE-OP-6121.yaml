@@ -1,0 +1,29 @@
+problem_id: TBE-OP-6121
+resolution: equivalent
+equivalent_to: TBE-OP-6120
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FirstScottEquivalence.op6121_iff_op6120
+points: 120
+notes: >-
+  Equivalent to TBE-OP-6120. Both ask for a first-countable, locally compact dcpo in its
+  Scott topology that is not sober. Sober means that every irreducible closed set is the
+  closure of exactly one point. Here the space must be Baire, and in TBE-OP-6120 it must not
+  be.
+
+  Suppose X answers this question. A first-countable dcpo in its Scott topology is sober
+  exactly when each irreducible closed subspace is Baire, so some irreducible closed
+  subspace A of X is not Baire. As a closed subspace, A is again a first-countable, locally
+  compact dcpo with its Scott topology. The disjoint sum of A with the discrete natural
+  numbers is noncompact and not Baire, and it answers TBE-OP-6120.
+
+  Conversely, add an isolated greatest point to an answer to TBE-OP-6120. This point lies in
+  every nonempty open set, so the new space is Baire. The other required properties are
+  preserved.
+
+  The first argument starts from any first-countable locally compact Scott dcpo that is not
+  sober. Both questions therefore ask for a negative answer to Problem 4.6 of Zhengmao He,
+  arXiv:2612.04077.

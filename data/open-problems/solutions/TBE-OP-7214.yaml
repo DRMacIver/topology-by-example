@@ -1,12 +1,34 @@
 problem_id: TBE-OP-7214
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondA.tbe_op_7214"
-forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `fedorchuk-spine`)."
-points: 15
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondA.tbe_op_7214"
+    forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `fedorchuk-spine`)."
+    points: 15
+  - resolution: equivalent
+    equivalent_to: TBE-OP-7112
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op7214_iff_op7112
+    points: 15
+    notes: >-
+      Equivalent to TBE-OP-7112, which asks for sequential discreteness instead of the
+      absence of an injective convergent sequence. A space is sequentially discrete if every
+      convergent sequence is eventually equal to its limit. This excludes injective
+      convergent sequences, so a witness there is a witness here.
+
+      Conversely, a space that is not anticompact has an infinite compact subspace K.
+      Identify points of K with the same open neighbourhoods and choose one representative
+      of each closed point of the quotient. The representatives form a compact T₁ subspace.
+      It is infinite, since otherwise every sequence in K would have a convergent
+      subsequence. A T₁ space without injective convergent sequences is sequentially
+      discrete, and a subspace of a space without a copy of βℕ has none either.

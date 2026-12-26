@@ -25,7 +25,7 @@ use crate::engine::{
     can_dedup_dir, dedup_want_href, ensure_parent_dirs_fds, page_dir, recycle,
     with_dir_dedup_shared, write_and_scan_in_dir_fd, MathJax, NavCache, VouchedNav, Written,
 };
-use crate::examples::{self, List as ExampleList};
+use crate::examples::{self, List as ExampleList, THEOREM_LIMIT};
 use crate::mathtext::{extract_math, plain_tokens, restore_math_with, TexLint};
 use crate::pages::MathJaxData;
 use crate::reasons::{self, and_list, cap_html, Item, Lexicon, Words};
@@ -913,7 +913,7 @@ impl TheoremSite {
             (Some(idx), Some(et)) => et
                 .studies
                 .iter()
-                .map(|st| st.by_theorem.get(&idx).map_or(0, |v| v.len() * 140))
+                .map(|st| st.by_theorem.get(&idx).map_or(0, |v| v.len().min(THEOREM_LIMIT) * 140))
                 .sum(),
             _ => 0,
         };
@@ -1172,6 +1172,9 @@ impl TheoremSite {
                     out.push_str(" of the combinations that occur in ");
                     out.push_str(slice_link);
                     out.push_str(":</p>\n  <details class=\"uses-list\"><summary>The ");
+                    if count > THEOREM_LIMIT {
+                        let _ = write!(out, "first {THEOREM_LIMIT} of the ");
+                    }
                     let _ = write!(out, "{count}");
                     out.push_str(" example");
                     if count != 1 {
@@ -1459,7 +1462,7 @@ impl TheoremSite {
                 (Some(idx), Some(et)) => et
                     .studies
                     .iter()
-                    .map(|st| st.by_theorem.get(&idx).map_or(0, Vec::len))
+                    .map(|st| st.by_theorem.get(&idx).map_or(0, |v| v.len().min(THEOREM_LIMIT)))
                     .sum(),
                 _ => 0,
             };

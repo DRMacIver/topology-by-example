@@ -117,8 +117,9 @@ theorem word_last {a : A} {i : B × ℕ} (ha : ∃ n, R a a i.1 i.2 n) :
   rw [(h.word_eq hn).1, List.range_succ, List.filterMap_append]
   simp [h.entry_eq hn]
 
-/-- The ladders on compact trees. -/
-theorem exists_system : ∃ G : LSys A (B × ℕ), ∀ i x, {w | x ∈ (G.L i).cone w}.Finite := by
+/-- The ladders on compact trees, with labels given by finite words of tips. -/
+theorem exists_system_with_labels : ∃ G : LSys A (B × ℕ), G.Label = List A ∧
+    ∀ i x, {w | x ∈ (G.L i).cone w}.Finite := by
   refine ⟨{
     Label := List A
     L := fun i ↦ treeLayer A i.2
@@ -130,7 +131,7 @@ theorem exists_system : ∃ G : LSys A (B × ℕ), ∀ i x, {w | x ∈ (G.L i).c
     nonempty := fun a i _ ↦ (level A i.2).inhabited _ (word_length a i)
     inj := fun i a ha b hb hab ↦ ?_
     select := fun S ↦ ?_
-    crowded := h.crowded }, fun i ↦ (level A i.2).finite⟩
+    crowded := h.crowded }, rfl, fun i ↦ (level A i.2).finite⟩
   · refine Finite.of_finite_image (f := Prod.snd) ((finite_lt_nat k).subset ?_) ?_
     · rintro _ ⟨i, hi, rfl⟩
       exact hi.2
@@ -159,6 +160,11 @@ theorem exists_system : ∃ G : LSys A (B × ℕ), ∀ i x, {w | x ∈ (G.L i).c
         exact (level A i.2).nested _ _ hx
       · exact eq_empty_of_forall_notMem fun b hb ↦ (hl i.1 i.2 hli hi).2 ha b hb.1
 
+/-- The ladders on compact trees. -/
+theorem exists_system : ∃ G : LSys A (B × ℕ), ∀ i x, {w | x ∈ (G.L i).cone w}.Finite := by
+  obtain ⟨G, -, hG⟩ := h.exists_system_with_labels
+  exact ⟨G, hG⟩
+
 end Ladders
 
 /-- An unbounded set in the membership order is infinite. -/
@@ -169,11 +175,12 @@ theorem infinite_of_unbounded {T : Set ZFSet.{0}} (hne : T.Nonempty)
   obtain ⟨b, hb, hab⟩ := h a ha
   exact (hmax hb (ZFSet.rank_lt_of_mem hab).le).not_gt (ZFSet.rank_lt_of_mem hab)
 
-/-- The ladder principle provides ladders on types. -/
-theorem exists_ladders (h : LadderPrinciple) : ∃ (A B : Type) (R : A → A → B → ℕ → ℕ → Prop),
-    Ladders A B R := by
+/-- Ladders on types, retaining the bound on the sizes of the tips and levels. -/
+theorem exists_ladders_at {O Q : ZFSet.{0}} (h : LadderAt univ ZFSet.omega O Q) :
+    ∃ (A : Type) (R : A → A → Shrink.{0} O → ℕ → ℕ → Prop),
+      Nonempty (A ↪ Shrink.{0} O) ∧ Ladders A (Shrink.{0} O) R := by
   classical
-  obtain ⟨w, -, rfl, O, -, Q, -, hcoh, ⟨hfunc, hunb⟩, hsel, hcr⟩ := h
+  obtain ⟨hcoh, ⟨hfunc, hunb⟩, hsel, hcr⟩ := h
   -- small copies of the elements of `O`
   let B := Shrink.{0} O
   let e : B → ZFSet.{0} := fun b ↦ ((equivShrink O).symm b).val
@@ -195,7 +202,7 @@ theorem exists_ladders (h : LadderPrinciple) : ∃ (A B : Type) (R : A → A →
     exact ⟨⟨b, β, hβ, k, hk, hl⟩, rfl⟩
   have hc : ∀ {b a : A} {β k n}, R b a β k n → _ := fun {b a β k n} hr ↦
     hcoh _ (he b.val) _ (he a.val) _ (he β) _ (hnn k) _ (hnn n) hr
-  refine ⟨A, B, R, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨A, R, ⟨⟨Subtype.val, Subtype.val_injective⟩⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact fun hr ↦ Forcing.zfNat_mem_zfNat_iff _ _ |>.1 (hc hr).1
   · exact fun hr ↦ (hc hr).2.2.1
   · exact fun hr hr' ↦ Subtype.ext (hinj ((hc hr).2.2.2.1 _ (he _) hr'))
@@ -246,6 +253,13 @@ theorem exists_ladders (h : LadderPrinciple) : ∃ (A B : Type) (R : A → A →
       obtain ⟨x, -, hax, hx⟩ := h _ (he a.val)
       obtain ⟨b, hb, rfl⟩ := hfib x hx
       exact ⟨_, ⟨b, hb, rfl⟩, hax⟩
+
+/-- The ladder principle provides ladders on types. -/
+theorem exists_ladders (h : LadderPrinciple) : ∃ (A B : Type) (R : A → A → B → ℕ → ℕ → Prop),
+    Ladders A B R := by
+  obtain ⟨w, -, rfl, O, -, Q, -, hQ⟩ := h
+  obtain ⟨A, R, -, hR⟩ := exists_ladders_at hQ
+  exact ⟨A, Shrink.{0} O, R, hR⟩
 
 /-- The ladder principle gives a completely normal Eberlein compactum with a nonparacompact
 subspace. -/

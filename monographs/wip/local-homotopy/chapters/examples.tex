@@ -1,0 +1,244 @@
+\chapter{Twenty-two examples}
+\label{examples}
+
+To build a space with prescribed failures we shall take disjoint sums.
+Each example in this chapter is chosen to keep as many positive
+properties as possible while omitting a specified one. We write $X_A$
+for the example chosen to fail $A$, and likewise for the other letters.
+There are three choices for $S$. The tables list \emph{all} failures.
+Definitions of the spaces and further proofs are available in the
+catalogue \cite{catalogue}.
+
+\section{Twelve ways to lose a local property}
+\label{localexamples}
+
+Let $o(X)$ be the open extension of $X$. Adjoin a new point with
+only the whole space as a neighbourhood, keeping $X$ open with its
+original topology. Write $\N_{\cof}$ for the cofinite naturals.
+Recall $D_1,D_2$ and the right order interval $J$ from \cref{descending}.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}cll@{}}
+\toprule
+\smallhead{Index} & \smallhead{Space} & \smallhead{Properties that fail}\\
+\midrule
+\inputrows generated/local-examples.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+All twelve spaces are compact, locally compact, first countable,
+$T_0$ and separable, and hence satisfy $M$ through $T$. The comb and the
+two countable powers are compact and metrizable. In $\N_{\cof}$ every subset
+is compact and there are only countably many open sets. The Sierpi\'nski
+space is finite. For the two
+products this follows from the countable compact open bases in the
+first factors. In $J$ the rays with rational endpoints together with $J$
+form a countable basis. Each $[a,1]$ is compact since it has a least point.
+For $a<x$ it is a neighbourhood of $x$, and $J$ itself works at zero. For an open
+extension, compactness follows at once from the new point. The old space
+is open, so a compact neighbourhood basis there still works, and the
+whole extension gives such a basis at the new point. First countability,
+separability and $T_0$ likewise pass to the extension.
+
+\clearpage
+\subsection*{The role of an extra point}
+
+The new point of $o(X)$ is least in specialisation order. In particular
+the extension is contractible, giving $E$ through $H$ and $L$.
+Properties $A,B,C,D,I,J$ pass in both directions. They restrict to
+an open subspace, and at the new point the whole extension works.
+This explains the difference between $X_A$ and $X_E$, and between
+$X_C$ and $X_F$.
+
+Property $K$ needs a little care at the new point. If $X$ is injectively
+path connected with at least two points, then so is $o(X)$. To reach
+an old point, take an injective path ending there from a different old
+point and change its value at time zero to the new point. Continuity
+holds since the new point has only one neighbourhood. The products in
+\cref{height} are injectively path connected by the argument there, both
+globally and on a basis. Their extensions therefore retain $K$.
+
+\subsection*{The two countable powers}
+
+In $(S^d)^{\N}$, for $d=1,2$, basic boxes restrict finitely many
+coordinates to small open balls. The boxes are path connected, and
+are simply connected for $d=2$, by taking paths and homotopies
+coordinatewise. Injective paths between distinct points result by
+making the path injective in a coordinate where the points differ.
+The same holds in the whole product, so the open extensions have $K$.
+
+Every neighbourhood leaves some coordinate unrestricted in a smaller
+basic box. Vary that coordinate alone to obtain a copy of $S^d$ whose
+inclusion into the whole product has a continuous left inverse.
+For $d=2$ this prevents $G$ since $S^2$ is not contractible. For
+$d=1$ it prevents even $H$ by a loop in that circle based at the
+given point. This gives $X_G,X_H$, and their open extensions
+give $X_B,X_D$.
+
+\subsection*{Connected sets and paths}
+
+The comb consists of $[0,1]\times\{0\}$ and the vertical unit segments
+over $0$ and $1/n$ for positive integers $n$. It contracts by sliding
+down to the base and then along it. Near $(0,1)$, above the base,
+a connected subset projects to a single point on the horizontal axis.
+It cannot be a neighbourhood there.
+
+In $\N_{\cof}$ each nonempty open set is connected. Every path is
+constant by Sierpi\'nski's theorem on countable partitions of a continuum
+into closed sets, applied to the fibres. Thus $H$ holds while $L$ fails.
+In its open extension $L$ holds but $J$ still fails. Finally the
+Sierpi\'nski space, the two-point chain with upper opens, has
+contractible basic opens. Its least point has no injectively path
+connected neighbourhood, since a nonconstant injection from $[0,1]$
+requires infinitely many points.
+
+\clearpage
+\section{Ten ways to change the last eight answers}
+\label{otherexamples}
+
+Write $I$ for the ordinary unit interval. Form $c(X)$ by adjoining
+a point $a$ and taking the nonempty opens to be $\{a\}\cup U$ with
+$U$ open in $X$, possibly empty. Thus $X$ is closed and $a$ is a
+greatest point. Each of the following spaces has $A$ and $K$, hence
+all twelve properties in the first group.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}cll@{}}
+\toprule
+\smallhead{Index} & \smallhead{Space} & \smallhead{Properties that fail}\\
+\midrule
+\inputrows generated/other-examples.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\subsection*{Three cylinders}
+
+Every nonempty open subset of $c(X)$ has a greatest point, hence
+contracts. The same holds for $o(c(X))$. In the upper-set topology on
+$\omega_1$, every nonempty open has a least point and is compact and
+contractible. Multiplication by $I$ supplies $K$ by \cref{height}.
+All three cylinders are compact and $T_0$.
+
+The rational line is closed in $c(\Q)$, which is open in $o(c(\Q))$.
+If $X_N$ were locally compact, this property would pass to the closed
+slice at height zero, then to the open subspace and the closed
+subspace, giving local compactness of $\Q$. This is impossible since
+a compact subset of $\Q$ is closed in $\R$ and cannot contain a
+rational interval of positive length. Both extensions preserve second
+countability here.
+
+The space $\omega_1$ has a smallest open neighbourhood at each point,
+but any countable set misses an open tail. Thus $X_Q$ is first
+countable and nonseparable. The Stone--\v Cech compactification
+$\beta\N$ is separable and compact Hausdorff. In $c(\beta\N)$, adjoining
+$a$ to each compact neighbourhood still gives a compact neighbourhood.
+In $\beta\N$ the dense set $\N$ is sequentially closed. No sequence
+of naturals can converge to a free ultrafilter, since an injective
+subsequence could be split into two infinite parts with disjoint
+clopen closures. The closed copy of $\beta\N$ at height zero therefore
+prevents $X_T$ from being sequential.
+
+\clearpage
+\subsection*{Three topologies on the reals}
+
+For $X_O$, every nonempty open $U$ is cofinite. It is compact and
+injectively path connected since every injection from $I$ to $U$
+is continuous. To contract $U$, choose such an injection $f$. Use
+the identity at time zero and the constant value $f(t)$ at positive
+time $t$. Each point inverse is closed, being a singleton at time
+zero together with at most one full time slice. This space is
+sequential since any sequence of distinct points converges to every
+point. A countable family of neighbourhoods misses only countably
+many points in total, so cannot be a local basis.
+
+In $X_P$ the indiscrete topology lets every map into the space be
+continuous. Only $T_0$ fails. In $X_R$ the proper nonempty opens are
+rays $(a,\infty)$. Linear interpolation contracts each such ray and
+the entire space. It is continuous in this topology because the formula
+is increasing in the space variable and continuous in the ordinary
+topology. Straight segments are injective paths. The sets
+$[a,\infty)$ are compact neighbourhoods of points above $a$. Integer
+choices give a countable cover. The open cover $(-n,\infty)$ has
+no finite subcover and no locally finite open refinement, since every
+two nonempty opens meet. Rational rays give a countable basis.
+
+\subsection*{The three failures of sigma-compactness}
+
+The usual real line $X_M$ fails just compactness. Its countable power
+$X_{S_N}$ is a separable completely metrizable space with a basis of
+open convex sets. A compact subset has empty interior since its
+projections are bounded and an open box leaves some coordinate free.
+Thus there is no compact neighbourhood, and Baire's theorem rules
+out a countable cover by compact sets. In the uncountable discrete
+space $X_{S_Q}$ all compact subsets are finite.
+
+For $X_{S_R}$ double each point of the real line. The lower line is open
+and ordinary. At an upper point $x'$ take basic neighbourhoods consisting
+of $x'$ and a punctured lower interval about $x$. They are homeomorphic
+to intervals, so the space is locally compact and first countable with
+$A$ and $K$. The lower rationals are dense. The upper copy is closed,
+discrete and uncountable. It meets each compact set in a finite set.
+Thus $S$ fails, and $N,Q$ force $R$ to fail as well.
+
+\begin{summarybox}[Why there are three choices]
+A failure of $S$ forces $M$ to fail and requires at least one of $N,Q,R$
+to fail. Each of the last three spaces gives up exactly one of these three
+properties. This is the only place where a single specified failure has
+several maximal solutions.
+\end{summarybox}
+
+\clearpage
+\section{Assembling a prescribed combination}
+\label{assembly}
+
+\begin{lemma}\label{sumlemma}
+Each of the twenty properties holds in a nonempty finite disjoint sum
+exactly when it holds in each summand.
+\end{lemma}
+\begin{proof}
+Each summand is open and closed. Paths starting in it stay there.
+For a homotopy with starting map in that summand, apply this assertion
+to the track of each point. Thus neighbourhoods and their contractions
+can be tested in the summand. In the weak conditions $E,F$, even a
+neighbourhood chosen in the whole sum must lie in one summand since
+it is path connected. For $G,H$ intersect with the summand before
+restricting the homotopies. Path components are computed separately.
+
+First countability, local compactness, $T_0$ and sequentiality can
+also be checked in the open summands. A dense subset meets each
+summand densely. Restricting a compact subset to a closed summand
+preserves compactness. For paracompactness restrict refinements to
+the summand after adding its complement to the cover. In the other
+direction combine the covers by compact sets, the dense subsets or
+the refinements. Finiteness of the sum preserves the required finite
+or countable bounds, and each summand is open for local finiteness.
+\end{proof}
+
+\begin{proof}[Proof of \cref{classification}]
+Take any assignment satisfying the implications of \cref{questions}.
+For each letter that is false choose the corresponding example from
+the two tables. For $S$, choose any one of the subscripts $N,Q,R$
+that is also false. Inspection of the failure columns shows that every
+property lost in a chosen example is required to fail. Indeed, except
+for the chosen subscript, all additional failures follow by reading
+single-premise arrows backwards from a failure. Thus every desired
+positive property survives in every summand, and each desired negative
+one fails somewhere. Apply \cref{sumlemma}. If nothing is to fail,
+take a one-point space.
+\end{proof}
+
+\begin{corollary}
+To obtain all combinations by nonempty finite sums from a fixed list
+of spaces requires at least 23 different profiles on that list.
+\end{corollary}
+\begin{proof}
+A sum realising a maximal profile with a specified property false
+must have some summand failing that property. Such a summand has
+all the positives of the sum, so maximality forces its profile to be
+the same. All 22 profiles in the tables are maximal in this sense.
+For the all-positive profile every summand must be all-positive.
+\end{proof}

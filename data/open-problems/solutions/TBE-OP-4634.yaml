@@ -1,12 +1,32 @@
 problem_id: TBE-OP-4634
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_4634"
-forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `todorcevic-strong-s-cone`)."
-points: 10
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_4634"
+    forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `todorcevic-strong-s-cone`)."
+    points: 10
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-08"
+    contributor: Lucas Wiman
+    github: lucaswiman
+    agent: Claude Code
+    model: Claude Fable 5.2
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4634.not_of_maAlephOne
+    forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+    points: 10
+    notes: >-
+      Under MA(ℵ₁) no such space exists. By a theorem of Szentmiklóssy (1980), every
+      hereditarily separable compact Hausdorff space is then perfectly normal. A compact
+      perfectly normal space is first countable, so its character is countable. With the
+      first award, the statement is independent of ZFC.
+
+      The date is that of the proof, which was recorded here on 2026-12-26. The same
+      contribution also proved the positive side under Jensen's diamond, before the first
+      award was made.

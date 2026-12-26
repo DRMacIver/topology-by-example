@@ -10,7 +10,8 @@ from typing import Any
 from .content import Content
 from .mathlib_crosswalk import LEAN_DIR, _substitute_x
 
-HAND_WRITTEN_DIRS = ("Axioms", "Cardinals", "ForbiddenTriples", "Operators", "Spaces", "Theorems")
+# Some ordinary operator laws are proved in the study that uses them.
+HAND_WRITTEN_DIRS = ("Axioms", "Cardinals", "ForbiddenTriples", "Operators", "Slices", "Spaces", "Theorems")
 ARG_VARS = ("X", "Y", "Z", "W")
 
 

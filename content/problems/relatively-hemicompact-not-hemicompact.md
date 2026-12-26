@@ -27,3 +27,9 @@ the finite initial segments of the tower are
 Every compact set is [finite](../spaces/ultrafilter-levels/anticompact.md),
 whereas the space is [uncountable](../spaces/ultrafilter-levels/countable.md).
 A countable family of compact sets cannot even cover the singletons.
+
+A [Hausdorff](../families/level-refinements/values/t2.md) example is a
+[level refinement of $\beta\mathbb N$](../families/level-refinements/index.md)
+with splitting heights. The initial segments of its levels are
+[cofinal among relatively compact sets](../theorems/level-ideal-cofinality.md),
+but it is [not hemicompact](../families/level-refinements/values/not-hemicompact.md).

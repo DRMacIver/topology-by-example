@@ -1,6 +1,6 @@
 ---
 name: Weakly locally simply connected
-role: secondary
+role: main
 cross_ids:
   pi-base: P000231
 lean: TopologyByExample.LocalHomotopy.WeakLocalSimple (X)

@@ -1,12 +1,37 @@
 problem_id: TBE-OP-7717
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_7717"
-forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `todorcevic-strong-s-cone`)."
-points: 15
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_7717"
+    forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `todorcevic-strong-s-cone`)."
+    points: 15
+  - resolution: equivalent
+    equivalent_to: TBE-OP-7156
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallSSpaces.op7717_iff_op7156
+    points: 15
+    notes: >-
+      Equivalent to TBE-OP-7086. Such a space exists if 𝔟 = ℵ₁. The proof passes through
+      TBE-OP-7156, which asks for a regular hereditarily separable space that is not
+      Lindelöf.
+
+      A regular hereditarily Lindelöf space is perfectly normal, so a realcompact space that
+      is not perfectly normal has a subspace that is not Lindelöf.
+
+      Conversely, such a space has an uncountable zero-dimensional subspace X in which every
+      point x has a countable clopen neighbourhood D(x). Send y to the function on X that is
+      1 at x exactly when y ∈ D(x), and add the zero function to the image. Every
+      neighbourhood of zero misses only countably many points of the image, so the resulting
+      space Y is Lindelöf and zero is not a Gδ point of Y. Y is also zero-dimensional,
+      Hausdorff and hereditarily separable. So Y is realcompact, and it is not perfectly
+      normal.

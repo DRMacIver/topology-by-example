@@ -1,0 +1,42 @@
+problem_id: TBE-OP-5219
+resolution: literature_resolution
+side: consistent
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op5219_of_diamond
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 10
+notes: >-
+  Yes, if Jensen's diamond principle holds, and diamond is consistent with ZFC. Diamond
+  gives a sequence of sets, one for each countable ordinal, that guesses the initial
+  segments of every subset of ω₁ on a stationary set. A space is perfectly normal if it is
+  normal and each closed set is a countable intersection of open sets. It is Lindelöf if
+  every open cover has a countable subcover, and weakly locally compact if every point has a
+  compact neighbourhood.
+
+  Start with Ostaszewski's space X, which is constructed from diamond. It is Hausdorff,
+  perfectly normal, locally compact and separable. It is also countably compact, meaning
+  that every countable open cover has a finite subcover, but it is not compact. Hence X is
+  not Lindelöf. However, X is far from connected, since it has a base of sets that are both
+  open and closed.
+
+  To connect it, choose a dense sequence d₀, d₁, … in X. In the cylinder X × ℝ identify (dₙ,
+  n) with (dₙ₊₁, n) for each natural number n. The vertical lines over dₙ and dₙ₊₁ now meet,
+  so the union of all the lines over the sequence is connected. It is dense, so the whole
+  quotient is connected.
+
+  The product of X with the real line is perfectly normal and locally compact. Only finitely
+  many of the identified pairs lie below any given height, so the quotient map is closed and
+  has finite fibres. Both properties therefore pass to the quotient. No points are
+  identified at height −1, which is a closed copy of X. Closed subspaces of Lindelöf spaces
+  are Lindelöf, so the quotient is not Lindelöf.
+
+  Rudin and Zenor had already obtained such a space from the continuum hypothesis, namely a
+  perfectly normal nonmetrizable manifold (Houston J. Math. 2 (1976), 129–134). ZFC alone
+  does not give one. Dow and Tall state (arXiv:1607.04364, Theorem 1.4) that it is
+  consistent with ZFC that every locally compact perfectly normal space is paracompact, and
+  a connected locally compact paracompact Hausdorff space is Lindelöf. That direction is not
+  formalised here, so this award covers only the existence half.

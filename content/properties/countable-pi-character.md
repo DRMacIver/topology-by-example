@@ -1,6 +1,6 @@
 ---
 name: Has countable $\pi$-character
-role: secondary
+role: main
 cross_ids:
   pi-base: P000244
 lean: TopologyByExample.CountablePiCharacter X

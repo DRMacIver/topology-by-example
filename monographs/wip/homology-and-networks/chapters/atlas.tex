@@ -1,0 +1,84 @@
+\chapter{Finding an example}\label{atlas}
+
+Write 1 for yes and 0 for no. Look up the first nine digits on
+the next page and the last eleven on the page after that. If
+either part is absent, the combination is impossible. Otherwise
+take the disjoint sum of the spaces indicated. Each index links
+back to the relevant list in \cref{alglist,netlist}. A dash
+contributes nothing. For two dashes take the one-point space.
+
+\section{Shortest sums}
+
+Here we count each example on the lists as one unit, regardless
+of its internal construction. The lengths are minimal among sums
+built from these examples and the one-point space. They need not
+be minimal among other constructions of the same spaces.
+
+\begin{center}
+\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+\smallhead{Summands} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+\inputrows generated/lengths.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+List all subsets of the fourteen examples in \cref{alglist} in
+increasing order of size. Take the union of their sets of failures,
+recording just the first occurrence of each union. Do the same
+for the eleven examples in \cref{netlist}. Each list contributes
+zeros only to its own part of the word, so combining the two
+shortest choices gives a shortest choice overall.
+
+\subsection*{Why eight are sometimes needed}
+
+For \texttt{010\,101\,001} the true letters are $B,D,F,I$.
+Keeping them while losing $A$ requires $A_1$. Losing $G$ then
+requires $C$, losing $E$ requires $E$ and losing $H$ requires $H$.
+The four suffice. For \texttt{0000\,0000\,000}, each of $J,M,O,P$
+is false in exactly one example, different for each letter. These
+four examples together lose every letter on the second list.
+Thus to combine these two words we need all eight of
+\[
+ A_1,\ C,\ E,\ H,\ J,\ M,\ O,\ P.
+\]
+
+\clearpage
+\section{Algebra and connected components}
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.01}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{\hspace{3mm}}ll@{\hspace{3mm}}ll@{}}
+\toprule
+\texttt{ABC DEF GHI} & Spaces &
+\texttt{ABC DEF GHI} & Spaces &
+\texttt{ABC DEF GHI} & Spaces\\
+\midrule
+\inputrows generated/algebra.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\clearpage
+\section{Countability}
+
+\begin{center}
+\small
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}ll@{\hspace{1cm}}ll@{}}
+\toprule
+\texttt{JKLM NOPQ RST} & Spaces & \texttt{JKLM NOPQ RST} & Spaces\\
+\midrule
+\inputrows generated/networks.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+For example, take \texttt{001\,101\,111} from the preceding
+page and \texttt{0111\,1111\,011} here. The choice is
+$A_3\sqcup J$. A fundamental group is nonabelian and finite,
+and $H_1$ vanishes, so that group is perfect. The sum has a
+countable $k$-network and fails countable $\pi$-character.

@@ -1,7 +1,7 @@
 ---
 name: F-space in the zero-set sense
 aliases: []
-role: secondary
+role: main
 cross_ids:
   pi-base: P000248
 lean: TopologyByExample.ZeroSetFSpace X

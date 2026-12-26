@@ -1,7 +1,7 @@
 ---
 name: Aspherical
 aliases: ['$K(\pi, 1)$-space', 'Eilenberg–MacLane space of type $K(\pi, 1)$']
-role: secondary
+role: main
 lean: TopologyByExample.AsphericalSpace X
 lean_invariant: TopologyByExample.Homeomorph.asphericalSpace_iff
 forms:

@@ -1,0 +1,19 @@
+problem_id: TBE-OP-9190
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op9190
+points: 10
+notes: >-
+  Yes, such a space exists in ZFC. The space X constructed for TBE-OP-8266 is an
+  example.
+
+  A dispersion point of a connected space is a point whose removal leaves a totally
+  disconnected space. A space is strongly connected if every continuous real function on
+  it is constant.
+
+  X is locally compact and has a dispersion point. It also has an unbounded continuous
+  real function. This function is not constant, so X is not strongly connected.

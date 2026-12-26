@@ -1,0 +1,17 @@
+id: 2026-12-26-drmaciver-subparacompact-and-sober
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-26-0246-bf4c6e67e
+head_snapshot: 2026-12-26-0301-00dbbe287
+delta_bits_mature: 0.010966
+points: 32
+commit: "00dbbe287"
+notes: >-
+  David R. MacIver directed the implication to subparacompactness of #1793
+  (Codex) and the two implications to sobriety of #1794 (Codex), merged together
+  in #1799. They are the only changes to the theory between the two measurements
+  and share one credit.

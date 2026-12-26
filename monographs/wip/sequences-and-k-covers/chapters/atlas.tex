@@ -1,0 +1,113 @@
+\chapter{Constructing any admissible example}\label{atlas}
+
+\section{How to read the lists}
+
+Each line gives the \emph{complete} set of failures of a space.
+All other letters hold. The first column is an index, whose initial
+letter is one for which the given failure set is minimal. A space
+can serve several letters. For example, every failure of $G$ forces
+a failure of $D$ and conversely, so the line indexed by $D$ in
+the first list serves both.
+
+Given any choice of answers, let $U$ consist of the letters that
+should fail. For each implication, a failed conclusion requires at
+least one failed premise. If this test fails, the choice is impossible.
+Otherwise, for each $x\in U$ choose a line containing $x$ whose entire
+failure set lies in $U$.
+
+Why is there such a line? In the relevant group of ten letters,
+take an inclusion-minimal admissible subset of $U$ containing $x$.
+The lists contain every such set. To verify this last finite step,
+enumerate the 128 and 162 possibilities in \cref{first,second}.
+For each letter, scan the sets of failures containing that letter in
+increasing order of size. Keep a set unless it contains one already
+kept for that letter. Removing duplicates across the lists of retained
+sets gives exactly the sets printed below.
+
+Now take the disjoint sum of the selected spaces. On a finite
+\href{https://topologybyexample.com/operators/sum.html}{disjoint sum}
+each of the twenty properties holds if and only if it holds on every
+summand. Hence the failures are exactly the union of the selected sets,
+namely $U$. If $U$ is empty take a one-point space. This completes
+the proof of \cref{main-count}.
+
+\smallhead{An example.}
+Suppose $A,D,F,G,K,Q,R,T$ are to fail and everything else is to hold.
+Take $A,F,K_3$ from the lists. The twice extended tree loses only $A$,
+the words over integer levels lose $D,F,G$, and the half-strip
+remainder loses $K,Q,R,T$. Their sum has precisely the required
+failures. It needs all three terms within these lists, since no
+single line loses two of $A,F,K$.
+
+\section{The first ten questions}
+
+In the first two lines take the
+\href{https://topologybyexample.com/operators/closed-extension.html}{closed extension}
+and then the
+\href{https://topologybyexample.com/operators/open-extension.html}{open extension}. A closed extension adds a point to every nonempty open
+set and also allows that point as an open singleton. An open extension
+adjoins a point whose only neighbourhood is the whole space, keeping
+all old open sets open.
+
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lp{.63\linewidth}l@{}}
+\toprule
+Index & Space & Failures\\
+\midrule
+\inputrows generated/first.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular $F$ as an index denotes the example failing the
+one-choice property $F$ while retaining the finite-choice property
+$E$. Its companion $D$ retains both unrestricted strategies but
+fails the Markov requirement.
+
+\section{The last ten questions}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lp{.60\linewidth}l@{}}
+\toprule
+Index & Space & Failures\\
+\midrule
+\inputrows generated/second.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The open point in $Q_2$ is particularly simple. In the single
+ultrafilter space of \cref{tracks}, require every neighbourhood
+of $p$ to contain a new isolated point $r$. This is a countable
+normal F-space. Its cozero set of natural numbers has no cozero
+complement. Indeed, the values $1/(n+1)$ at $n$ and zero at $p,r$
+give the set. A disjoint cozero set with dense union would have to
+contain $r$, hence $p$ since every continuous real function agrees
+on those two points. That is impossible as every neighbourhood of
+$p$ meets the integers. For $P_1$ attach the same $r$ to both limits
+of two copies. The two sets of integers are disjoint cozero sets,
+but zero sets containing them must contain the respective limits,
+and hence must both contain $r$.
+
+\section{How many summands?}
+
+Start from the empty failure set. Adjoin one line at a time, always
+processing shorter sums before longer ones. Keep just the first
+occurrence of each union, since the possible next unions depend
+only on that union. Doing this separately in the two lists suffices.
+The two shortest lengths add because no line spans both lists.
+Count the one-point space as one term when nothing fails.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+Summands & 1&2&3&4&5&6&7&8&9\\
+\midrule
+\inputrows generated/lengths.tex
+\bottomrule
+\end{tabular*}
+\end{center}

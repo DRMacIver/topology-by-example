@@ -1,12 +1,39 @@
 problem_id: TBE-OP-7876
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondB.tbe_op_7876"
-forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `alexandroff-duplicate(co-punctured-fedorchuk)`)."
-points: 5
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondB.tbe_op_7876"
+    forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `alexandroff-duplicate(co-punctured-fedorchuk)`)."
+    points: 5
+  - resolution: equivalent
+    equivalent_to: TBE-OP-7112
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op7876_iff_op7112
+    points: 5
+    notes: >-
+      Equivalent to TBE-OP-7112, which asks for failure of anticompactness instead of
+      failure of well-filteredness. A space is anticompact if its compact subsets are
+      finite, and sequentially discrete if every convergent sequence is eventually equal to
+      its limit. It is well-filtered if, whenever a filtered family of compact saturated
+      sets has its intersection inside an open set, some member already lies in that open
+      set.
+
+      Anticompact spaces are well-filtered, so a witness here is a witness there.
+
+      Conversely, a sequentially discrete space that is not anticompact has an infinite
+      compact subspace K. By Zorn's lemma K has a chain of infinite closed sets whose total
+      intersection E is finite. Delete E, and let the nonempty open sets of the remainder be
+      the sets U \ E with U open in K and containing E. The remaining parts of the chain are
+      nonempty and compact but have empty intersection, so well-filteredness fails.
+      Sequential discreteness is preserved. If the new space contained βℕ, a smaller copy of
+      βℕ inside it would embed in K.

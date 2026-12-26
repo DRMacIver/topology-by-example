@@ -239,7 +239,7 @@ def theorem_view(site: Site, rid: str, root: str) -> dict[str, Any]:
     examples = example_table(site)
     if examples is None:
         witnessed = [{"slice": link("slice", sid, root), "count": len(occurring),
-                      "examples": _example_pieces(site, sid, root, occurring)}
+                      "examples": _example_pieces(site, sid, root, occurring[:EXAMPLE_LIMIT])}
                      for sid, occurring in site.theorem_witnessed(rid)]
     else:
         witnessed = [{"slice": link("slice", sid, root), "count": count, "examples": items}
@@ -306,6 +306,10 @@ def macros(site: Site, template: str, root: str) -> Any:
 #: native table of them (``tbe_site::examples``), where the pages are rendered natively.
 #: :func:`_example_pieces`, over ``Site.theorem_witnessed``, is its reference.
 NATIVE_EXAMPLES = hasattr(_query, "ExampleTable")
+
+#: The most examples of one study that a theorem's page lists (``tbe_site::examples::THEOREM_LIMIT``
+#: and ``theorem.html`` have the same number). The study's page has them all.
+EXAMPLE_LIMIT = 100
 
 
 class _ExampleHost:

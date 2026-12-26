@@ -1,0 +1,18 @@
+id: 2026-12-26-drmaciver-cofinite-lines-and-psi-spectra
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-26-0635-8a5802b20
+head_snapshot: 2026-12-26-0652-a0061dd9e
+delta_bits_mature: 0.013102
+points: 39
+commit: "a0061dd9e"
+notes: >-
+  David R. MacIver directed the work of #1809, #1849, #1850, #1854, #1855,
+  #1858, #1859 and #1861 (all Codex), merged together in #1888. It includes
+  sums of lines with two cofinite points, separation in the circle tower and
+  the spectra of Ψ-spaces. These are the only changes to the theory between the
+  two measurements and share one credit.

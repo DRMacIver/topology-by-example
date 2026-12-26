@@ -1,0 +1,42 @@
+problem_id: TBE-OP-11381
+resolution: consistent
+side: consistent_not
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_op11381_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Not under the continuum hypothesis (CH), so it is consistent with ZFC that no such space
+  exists. In ZFC, every symmetrizable space with a basis of size at most ℵ₁ has at most 𝔠
+  points. Under CH, weight at most 𝔠 means weight at most ℵ₁.
+
+  A space is symmetrizable if it has a distance function d, symmetric and zero exactly on
+  the diagonal but not required to satisfy the triangle inequality, such that a set is open
+  exactly when it contains a ball around each of its points. Such a space is T₁.
+
+  Suppose that a space with a basis of size at most ℵ₁ has more than 𝔠 points. If every
+  point could be singled out by its membership in countably many basic open sets, there
+  would be at most 𝔠 points. So some point x cannot be singled out in this way.
+
+  For any countable family of basic open sets there is then a point y ≠ x that lies in the
+  same members of the family as x. Some basic open set contains y but not x, and it contains
+  a ball around y. A single radius r works for every countable family, since otherwise the
+  union of one failing family for each radius 1/n would fail for all radii.
+
+  List the basis in order type ω₁. At each step choose such a point y together with a basic
+  open set U that contains the ball of radius r around y and misses x. Require y to agree
+  with x on the current member of the list and on all the sets U chosen earlier. Since x is
+  outside those sets, so is each later y.
+
+  The set of all chosen points is closed. To see this, take a point z outside it. By the
+  symmetry of d, the ball of radius r around z contains only chosen points whose set U
+  contains z. If there are any such sets, let U be the first one. A smaller ball around z
+  lies in U, which excludes the later points, and it can also be chosen to miss the point
+  belonging to U.
+
+  The closed set of chosen points omits x. But every basic open set containing x appears in
+  the list and so contains the point chosen at that step. This is a contradiction.

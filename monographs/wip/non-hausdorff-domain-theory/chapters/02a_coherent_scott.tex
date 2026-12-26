@@ -1,0 +1,364 @@
+\chapter{Decreasing Sequences and Scott Sobriety}
+\label{ch:coherent-scott}
+
+Let $A$ be an irreducible closed subset of a dcpo with its Scott
+topology. We would like to show that two points $a,b$ of $A$ have
+a common upper bound in $A$. Their open neighbourhoods intersect
+inside $A$, so we can meet any finite list of neighbourhood conditions.
+But an upper bound has to meet \emph{all} of them. Even for one point,
+there need be no countable neighbourhood base.
+
+We will change the choice of points. Inside $A$ we find a dense
+subset $D$ whose points admit a countable description by upper sets.
+These upper sets need not be open. They will be chosen so that every
+countable list of them has a common point in $D$. This will make $D$
+directed, and its supremum will be the desired generic point of $A$.
+
+\begin{theorem}\label{thm:coherent-scott}
+Let $X$ be a dcpo with its Scott topology. Suppose $X$ is core-compact
+and every decreasing sequence with a lower bound in $X$ has a greatest
+lower bound. Then $X$ is locally compact and sober, and every closed
+subspace of $X$ is Baire. In particular all three conclusions hold for
+every coherent core-compact Scott dcpo.
+\end{theorem}
+
+He and Zhang prove sobriety for locally compact coherent
+meet-continuous dcpos~\cite[Theorem~3.2]{he-zhang-2026-scott}.
+We use their idea of taking infima down the columns of an array, and
+their lower-bound argument for sequences~\cite[Lemma~4.1]{he-zhang-2026-scott}.
+Here finite sets of choices make the array possible under core
+compactness. A maximal family of upper sets lets us choose $D$ without
+an assumption of meet continuity.
+
+\section{Common lower bounds}
+
+Throughout the chapter, order is the specialisation order, hence
+$\down x=\overline{\{x\}}$. All open sets are upper and all closed
+sets are lower. We write $V\llopen U$ if $V\subseteq U$ and each
+open cover of $U$ has a finite subfamily covering $V$.
+
+\begin{lemma}\label{lem:descending-cones}
+Suppose $\up a\cap\up b$ is compact for all $a,b\in X$. Then every
+decreasing sequence in $X$ bounded below has an infimum.
+\end{lemma}
+
+\begin{proof}
+Let $L$ be the set of lower bounds of the sequence $(x_n)$.
+For $a,b\in L$ the closed sets $\down x_n$ are nested, and each
+meets $\up a\cap\up b$ at $x_n$. Compactness gives a point of $L$
+above $a$ and $b$. Thus $L$ is directed. Its supremum exists and is
+below each $x_n$, so is the greatest member of $L$.
+\end{proof}
+
+Each $\up a$ is compact since a single open neighbourhood of $a$
+covers it. It is saturated since it is the intersection of all such
+neighbourhoods. Coherence therefore gives the compactness needed in
+\cref{lem:descending-cones}. This is the only use we make of coherence.
+
+\begin{lemma}\label{lem:scott-sequence}
+If $U$ is open and $V\llopen U$, every sequence in $V$ has a
+subsequence with a common lower bound in $U$.
+\end{lemma}
+
+\begin{proof}
+Suppose $(x_n)$ is a counterexample. Each point of $U$ lies below
+only finitely many terms, so the increasing sets
+\[
+ O_k=\{y\in U\mid y\not\le x_n\text{ for all }n\ge k\}
+\]
+cover $U$. They are upper. To see that $O_k$ is Scott-open, let a
+directed set have supremum in $O_k$. Take a member $y$ in $U$, using
+Scott openness of $U$. For each of the finitely many $n\ge k$ with
+$y\le x_n$, choose a member of the directed set outside $\down x_n$.
+Such a member exists since the supremum is outside. A common upper
+bound of these choices and $y$ in the directed set lies in $O_k$.
+Thus the $O_k$ form an increasing open cover of $U$. Some $O_k$
+contains $V$, contradicting $x_k\in V$.
+\end{proof}
+
+\begin{corollary}\label{cor:finite-reps}
+For $V\llopen U$ with $U$ open and each $S\subseteq V$, there is a
+finite subset $F(S)\subseteq S$ such that each $x\in S$ has a common
+lower bound in $U$ with some $r\in F(S)$. If $S$ lies in a lower set,
+so do all these lower bounds.
+\end{corollary}
+
+\begin{proof}
+Otherwise, starting with the empty family, repeatedly choose a member
+of $S$ sharing no lower bound in $U$ with any earlier choice. Even
+two terms of the resulting sequence cannot have the common lower bound
+provided by \cref{lem:scott-sequence}.
+\end{proof}
+
+\section{An increasing sequence through open sets}
+
+Suppose henceforth that $X$ satisfies the hypotheses of
+\cref{thm:coherent-scott}. We use interpolation for open sets in a
+core-compact space. If $V\llopen U$ with $U$ open, cover $U$ by opens
+$P_x$ chosen with $x\in P_x\llopen Q_x\llopen U$. This is possible
+by two applications of core compactness. A finite family of $P_x$
+covers $V$. The union $W$ of the corresponding $Q_x$ satisfies
+$V\llopen W\llopen U$, by taking finite subcovers for each of the
+finitely many pairs.
+
+\begin{lemma}\label{lem:increasing-through-opens}
+Let $L$ be any lower set, and let the open sets $U_i$ satisfy
+$U_{i+1}\llopen U_i$ and $L\cap U_i\ne\varnothing$ for every $i\ge0$.
+Then there is an increasing sequence $d_i\in L\cap U_i$.
+Its supremum belongs to $\overline L\cap\bigcap_i U_i$.
+\end{lemma}
+
+\begin{proof}
+Interpolate once to get $U_{i+1}\llopen W_i\llopen U_i$. Then
+interpolate repeatedly below $W_i$ to obtain opens
+\[
+ U_{i+1}=V_{i,0}\llopen V_{i,1}\llopen V_{i,2}
+ \llopen\cdots\llopen W_i\llopen U_i .
+\]
+Write $F_{i,k}$ for a choice as in \cref{cor:finite-reps} for the
+pair $V_{i,k}\llopen V_{i,k+1}$. We seek an array
+\[
+ r_{i,k}\in L\cap V_{i,k},\qquad
+ r_{i,k+1}\le r_{i,k},\qquad r_{i,k+1}\le r_{i+1,k}.
+\]
+The first index is the column and the second is the depth.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.1cm,y=-0.95cm,
+  entry/.style={text=linknavy,inner sep=3pt},
+  vert/.style={-{Stealth[length=4pt]},linknavy},
+  cross/.style={-{Stealth[length=4pt]},accentteal,thick}]
+  \foreach \i in {0,1,2,3}{
+    \foreach \k in {0,1,2}{
+      \node[entry] (p\i\k) at (\i,\k) {$r_{\i,\k}$};
+    }
+    \node[text=linknavy] (inf\i) at (\i,3.45) {$d_{\i}$};
+    \draw[vert,densely dotted] (inf\i) -- (p\i2);
+    \draw[vert] (p\i2) -- (p\i1);
+    \draw[vert] (p\i1) -- (p\i0);
+  }
+  \foreach \i/\j in {0/1,1/2,2/3}{
+    \draw[cross] (p\i1) -- (p\j0);
+    \draw[cross] (p\i2) -- (p\j1);
+    \draw[cross] (inf\i) -- (inf\j);
+  }
+  \node[anchor=west,text=accentteal] at (3.35,3.45) {$\cdots$};
+\end{tikzpicture}
+\caption{Arrows point towards larger elements. Each column descends to
+its infimum. The diagonal arrows put that infimum below every entry
+of the next column.}
+\label{fig:scott-grid}
+\end{figure}
+
+\emph{Finite choices at each position.}
+Fix $p_i\in L\cap V_{i,0}$ and set
+\[
+ R_{i,0}=\{p_i\}\cup F_{i,0}(L\cap V_{i,0}).
+\]
+Recursively let $R_{i,k+1}$ consist of $p_i$ together with the union of
+the finite families
+\[
+ F_{i,k+1}(L\cap V_{i,k+1}\cap\down a\cap\down b)
+       \quad(a\in R_{i,k},\ b\in R_{i+1,k}).
+\]
+Each $R_{i,k}$ is a nonempty finite subset of $L\cap V_{i,k}$.
+A representative in the displayed family meets both required order
+inequalities with $a$ and $b$.
+
+\emph{Filling a finite square.}
+For $0\le i,k\le N$ fill the last column with $p_N$. Work from right
+to left. Given column $i+1$, let $x=r_{i+1,N}$. This point is below
+every entry in that column and belongs to $L\cap V_{i,0}$ because
+$V_{i+1,N}\subseteq U_{i+1}$. Choose $r_{i,0}\in R_{i,0}$ sharing a
+lower bound $w_0\in L\cap V_{i,1}$ with $x$.
+
+Suppose $w_k\in L\cap V_{i,k+1}$ is below both $r_{i,k}$ and $x$.
+Then $w_k\le r_{i+1,k}$, so it belongs to the set used to form the
+family for $a=r_{i,k}$ and $b=r_{i+1,k}$. From that family choose
+$r_{i,k+1}$ sharing with $w_k$ a lower bound
+$w_{k+1}\in L\cap V_{i,k+2}$. This lower bound is still below $x$,
+as required for the next step.
+
+\emph{Passing to the infinite array.}
+Give each $R_{i,k}$ the discrete topology. In the compact product
+$\prod_{i,k}R_{i,k}$ each inequality is a closed condition, since it
+involves only two coordinates. Every finite list of inequalities
+occurs in some finite square. Hence we can choose all $r_{i,k}$
+simultaneously.
+
+\emph{Taking infima.}
+Column $i$ lies in $W_i$. By \cref{lem:scott-sequence} it has a
+subsequence bounded below in $U_i$. As it is decreasing, the entire
+column has this lower bound. Its infimum $d_i$ therefore exists and
+lies in $U_i$ by upperness. It also lies in $L$ by lowerness. As
+\cref{fig:scott-grid} shows, $d_i$ is below every member of the next
+column, so $d_i\le d_{i+1}$. Finally every Scott-open neighbourhood
+of $\sup_i d_i$ contains a term of the sequence. Its supremum thus
+belongs to $\overline L$ and lies in each $U_i$ by upperness.
+\end{proof}
+
+\section{Compact neighbourhoods and category}
+
+\begin{proposition}\label{prop:compact-intersection}
+If $U_{i+1}\llopen U_i$ for a sequence of opens, the intersection
+$K=\bigcap_i U_i$ is compact. Every open set containing $K$ contains
+some $U_i$.
+\end{proposition}
+
+\begin{proof}
+If no $U_i$ lies in an open set $O$, the closed lower set $X\setminus O$
+meets every $U_i$. By \cref{lem:increasing-through-opens} it meets $K$.
+Now let $O$ be the union of an open cover of $K$. We have $U_i\subseteq O$
+for some $i$, so finitely many members cover $U_{i+1}$ and hence $K$.
+\end{proof}
+
+Given an open neighbourhood $U$ of $x$, take $x\in V\llopen U$ with
+$V$ open. Starting with $U_0=U$, interpolate recursively to obtain
+$V\llopen U_{i+1}\llopen U_i$. The intersection is a compact
+neighbourhood of $x$ contained in $U$. This proves local compactness.
+
+For the category assertion let $A$ be closed, with a sequence of
+relatively open dense subsets $A\cap W_i$, where each $W_i$ is open
+in $X$. Start with an arbitrary open $U_0$ meeting $A$. Since
+$U_i\cap W_i$ meets $A$, choose an open $U_{i+1}\llopen U_i\cap W_i$
+still meeting $A$. The sequence lemma gives a point of $A\cap U_0$
+in all the $W_i$. Thus $A$ is Baire.
+
+The same construction with a lower set $L$ dense in $A$ gives a
+sequence in $L$ with a supremum in $A$. The distinction will matter
+when we need properties inherited by increasing suprema but not
+necessarily by arbitrary closure points.
+
+\section{Choosing a dense set of points}
+
+Fix a nonempty irreducible closed subset $A$ of $X$. We shall use
+upper sets as tests. An upper set may be avoidable by a dense subset
+of $A$ even though it meets $A$. We first arrange to avoid whole
+families simultaneously.
+
+\begin{definition}
+Choose a family $\mathcal I$ of upper sets, maximal subject to the
+following conditions. It contains the empty set, it is closed under
+finite unions, and $A\setminus B$ is dense in $A$ for each
+$B\in\mathcal I$. Call an upper set \emph{essential} if it does
+not belong to $\mathcal I$.
+\end{definition}
+
+The family $\{\varnothing\}$ is admissible, and so is the union of
+any nonempty chain of admissible families. Zorn's lemma supplies
+$\mathcal I$. For each essential $C$ there are $B\in\mathcal I$
+and an open $W$ meeting $A$ such that
+\begin{equation}\label{eq:essential-test}
+ A\cap W\subseteq B\cup C .
+\end{equation}
+Otherwise we could adjoin all the sets $B\cup C$ with
+$B\in\mathcal I$, including $C$ itself. The enlarged family would
+still satisfy all three conditions.
+
+\begin{lemma}\label{lem:avoid-many}
+For any sequence $(B_n)$ from $\mathcal I$, the set
+$A\setminus\bigcup_n B_n$ is dense in $A$.
+\end{lemma}
+
+\begin{proof}
+Given an open $U$ meeting $A$, choose an open $V\llopen U$ meeting
+$A$. Choose $x_n\in A\cap V$ outside $B_0\cup\cdots\cup B_n$.
+By \cref{lem:scott-sequence} there is a point $y\in U$ below
+arbitrarily late terms. It belongs to $A$, since $A$ is lower.
+If $y\in B_k$, every term above $y$ would lie in $B_k$, an
+impossibility for indices at least $k$.
+\end{proof}
+
+Define
+\[
+ D=\left\{d\in A\ \middle|\,
+   \begin{array}{l}
+     \text{there are essential upper sets }C_0,C_1,\ldots\\
+     \text{with }\bigcap_n C_n\subseteq\up d
+   \end{array}\right\}.
+\]
+This set is lower. It is also closed under suprema of increasing
+sequences. Indeed, the supremum belongs to $A$ by Scott closedness.
+List together the countably many essential sets for all terms. Any
+point in their intersection bounds every term, hence their supremum.
+
+\begin{lemma}\label{lem:avoid-dense}
+For any sequence $(B_n)$ from $\mathcal I$, the set
+$D\setminus\bigcup_n B_n$ is dense in $A$.
+\end{lemma}
+
+\begin{proof}
+Given an open $U$ meeting $A$, choose an open $V\llopen U$ meeting
+$A$ and, as before, interpolate to get
+\[
+ U_0=U,\qquad V\llopen U_{i+1}\llopen U_i,\qquad
+ K=\bigcap_i U_i .
+\]
+We will find $m\in A\cap K$ avoiding the $B_n$ for which each of
+the upper sets
+\[
+ C_i(m)=\up(U_i\cap\down m)
+\]
+is essential. Membership of $z$ in $C_i(m)$ means that $z$ shares
+with $m$ a lower bound in $U_i$.
+
+For each $i$ consider
+\[
+ S_i=\{x\in A\cap U_{i+1}\mid C_i(x)\in\mathcal I\}.
+\]
+Apply \cref{cor:finite-reps} with $U_{i+1}\llopen U_i$ to get a
+finite family $F_i\subseteq S_i$. Each $x\in S_i$ lies in $C_i(r)$
+for some $r\in F_i$. Thus a single member of $\mathcal I$, namely
+$E_i=\bigcup_{r\in F_i} C_i(r)$, covers $S_i$.
+
+By \cref{lem:avoid-many} take $y\in A\cap V$ outside all $E_i$
+and $B_n$. Choose a minimal point $m$ of $K$ below $y$.
+Indeed, $K$ is compact by \cref{prop:compact-intersection}, and
+$K\cap\down y$ is nonempty and closed in $K$. For any nonempty chain
+in it, the principal lower sets of the chain members have a common
+point there by compactness. Thus Zorn's lemma applies. Any point
+of $K$ below $m$ is below $y$, so minimality holds in all of $K$.
+
+As $m\le y$, we have $m\in A$ and $m$ still avoids all $B_n$ and
+$E_i$. It follows that $m\notin S_i$, and so $C_i(m)$ is essential
+for every $i$. If $z\in\bigcap_i C_i(m)$, the closed lower set
+$\down m\cap\down z$ meets each $U_i$. By
+\cref{lem:increasing-through-opens} it meets $K$. Its point in $K$
+must be $m$ by minimality, so $m\le z$. These essential sets
+witness $m\in D$.
+\end{proof}
+
+\section{The generic point}
+
+\begin{proof}[Conclusion of the proof of \cref{thm:coherent-scott}]
+Let $C_0,C_1,\ldots$ be any essential upper sets. Choose $B_i$
+and $W_i$ as in \eqref{eq:essential-test} for $C_i$.
+The lower set $L=D\setminus\bigcup_i B_i$ is dense in $A$ by
+\cref{lem:avoid-dense}. Choose open $U_i\subseteq W_i$ meeting
+$A$ with $U_{i+1}\llopen U_i$. We can start with $U_0=W_0$.
+At the next step, irreducibility gives a point in
+$A\cap U_i\cap W_{i+1}$, and core compactness gives the required
+open neighbourhood of that point inside $U_i\cap W_{i+1}$.
+
+Each $U_i$ meets $L$. Apply \cref{lem:increasing-through-opens}
+to obtain an increasing sequence $d_i\in L\cap U_i$. Since
+$d_i\in A\cap W_i$ and $d_i\notin B_i$, we have $d_i\in C_i$.
+Consequently $\sup_i d_i$ belongs to every $C_i$ and lies in $D$.
+
+Taking $B_i=\varnothing$ in \cref{lem:avoid-dense} gives density
+of $D$ in $A$, hence nonemptiness. Given two points of $D$, combine
+their witnessing sequences of essential sets into one. We have just
+found a point in $D$ in their common intersection, hence an upper
+bound of the pair. Thus $D$ is directed. Its supremum $p$ is in
+$A$ by Scott closedness, and
+\[
+ A=\overline D\subseteq\down p=\overline{\{p\}}\subseteq A .
+\]
+The generic point is unique since the order is antisymmetric.
+\end{proof}
+
+In particular a core-compact Scott dcpo which fails sobriety must
+have a decreasing sequence admitting lower bounds but no greatest
+one. A failure of coherence alone gives much less information about
+the shape of an example.

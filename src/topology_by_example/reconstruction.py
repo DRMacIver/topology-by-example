@@ -416,8 +416,8 @@ def _canonical_unit_propagator(content):
     return entry
 
 
-def can_reconstruct(content, problem_id, wanted, *, catalogue=None):
-    seed, _ = _solution(content, problem_id, catalogue)
+def reconstructed_values(content, seed):
+    """Close a single existential witness under unguarded implications."""
     fast = _canonical_unit_propagator(content)
     if fast is not None:
         prop, var = fast
@@ -425,28 +425,24 @@ def can_reconstruct(content, problem_id, wanted, *, catalogue=None):
         if any((p, not s) in seed_set for p, s in seed_set):
             raise ValueError('Contradictory seed')
         assumptions = []
-        untracked = set()
         for p, s in seed_set:
             v = var.get(p)
             if v is not None:
                 assumptions.append(v if s else -v)
-            else:
-                untracked.add((p, s))
         ok, derived = prop.propagate(assumptions)
-        if not ok:
-            # Raise exact UnitConflict via reference propagate.
-            return set(wanted) <= propagate(canonical_rules(content), seed).keys()
-        derived_set = set(derived)
-        for p, s in wanted:
-            v = var.get(p)
-            if v is None:
-                if (p, s) not in untracked:
-                    return False
-            else:
-                if (v if s else -v) not in derived_set:
-                    return False
-        return True
-    return set(wanted) <= propagate(canonical_rules(content), seed).keys()
+        if ok:
+            values = dict(seed_set)
+            known = set(derived)
+            values.update((p, v in known) for p, v in var.items() if v in known or -v in known)
+            return values
+        # Raise the exact UnitConflict via reference propagation.
+    return dict(propagate(canonical_rules(content), seed).keys())
+
+
+def can_reconstruct(content, problem_id, wanted, *, catalogue=None):
+    seed, _ = _solution(content, problem_id, catalogue)
+    values = reconstructed_values(content, seed)
+    return all(values.get(p) == sign for p, sign in wanted)
 
 
 _SOLUTION_MODULE_CACHE: dict[str, set[str]] | None = None

@@ -1,0 +1,34 @@
+problem_id: TBE-OP-11308
+resolution: proved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CofiniteCross.triple206
+points: 10
+notes: >-
+  Yes. There is a space in ZFC that is k-Menger and symmetrizable but is not a
+  k_{ω,1}-space.
+
+  Take the set of pairs (x,n) with x real and n a natural number. Call a set open if it
+  meets each row and each column in the empty set or in all but finitely many points of that
+  line. This is the cross topology of the cofinite reals and the cofinite natural numbers.
+
+  Compact sets: a set is compact exactly when finitely many rows and columns cover it.
+  Otherwise one can choose infinitely many of its points with no two in the same row or
+  column, and these form a closed discrete set.
+
+  Not a k_{ω,1}-space: every k_{ω,1}-space has a sequence of compact sets such that each
+  compact set lies in one of them. Here countably many compact sets use only countably many
+  columns in their finite covers. An unused column is compact and lies in none of them.
+
+  k-Menger: the second player wins the k-Rothberger game, which is stronger. Each answer
+  contains a fixed column, so it misses finitely many points of each row and fails to
+  contain only countably many columns. The player lists these columns and covers more and
+  more of them, and of the rows, on later turns. Every compact set then lies in all
+  sufficiently late answers.
+
+  Symmetrizable: every infinite cofinite space has decreasing symmetric balls that test
+  openness, built from a well-order of its points. The union of a ball along the row and a
+  ball along the column does the same for the cross topology.

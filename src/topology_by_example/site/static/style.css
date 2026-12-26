@@ -542,6 +542,7 @@ svg.dag-svg { display: block; width: 100%; height: auto; max-width: var(--dag-w)
 .dag-node.dag-isolated rect { stroke-dasharray: 4 3; }
 .dag-node rect:target, a.dag-node:hover rect, a.dag-node:focus-visible rect { fill: var(--surface-2); stroke: var(--accent); stroke-width: 2; }
 .dag-node rect:target + text, a.dag-node:hover text { fill: var(--accent); }
+g.dag-node a.dag-node:focus-visible text { fill: var(--accent); text-decoration: underline; }
 .dag-edge .dag-line { fill: none; stroke: var(--muted); stroke-width: 1.4; }
 .dag-edge .dag-head { fill: var(--muted); }
 .dag-edge .dag-hit { fill: none; stroke: transparent; stroke-width: 14; pointer-events: stroke; }

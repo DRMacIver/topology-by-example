@@ -574,6 +574,21 @@ a module flag, and is what the tests compare the kernel with:
   asked instead. The independent check of a manifest (`check_projection`) still uses a SAT
   solver. Rust unit tests compare it with brute force; `tests/test_content.py` with the solver
   on random theories, and `tests/test_content_data.py` on every study of the content.
+- **Conditional refutations** (`sparse_studies.conditional_refutations`). The multi-step
+  search uses the same ZFC implication clauses as projection, without the extra profile
+  clauses. A selector for each conditional theorem enables it in the appropriate axiom
+  contexts. First try all the selectors together. A model here witnesses satisfiability
+  under every subset, even if the combined axioms have no joint consistency evidence.
+  Any conflict at this stage simply puts the candidate in the next batch.
+  `_query.Projector.inconsistent_rows` propagates each remaining candidate once, then
+  tests its contexts independently, undoing the assumptions and search decisions after
+  each test. The only pairs it skips are those admitting a model. PySAT still checks every
+  possible contradiction and supplies the core used to identify theorems and assumptions.
+  Both routes find the same conflicts, but after a different sequence of solves the solver
+  may choose a different, equally valid core.
+  If the search exhausts its budget, PySAT handles the full table. The Rust tests compare
+  every pair with exhaustive truth tables on small formulas. `tests/test_sparse_studies.py`
+  checks the replay, budget fallback and absence of a native extension.
 - **Digest of the mathematical records** (`sparse_studies.input_digest`; reference
   `json_digest` of `_mathematical`). `_query.mathematical_json` writes the same JSON text
   (sorted keys, `json.dumps` escapes) in one pass over the records and returns `None` for any
