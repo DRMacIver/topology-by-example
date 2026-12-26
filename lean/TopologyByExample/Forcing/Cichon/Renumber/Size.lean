@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Reflection.LevyResult
+public import TopologyByExample.Forcing.Collapse.Poset
 public import TopologyByExample.Forcing.Cichon.Renumber.Countable
 public import TopologyByExample.Forcing.Cichon.Reflection.Ordered
 import TopologyByExample.Forcing.Layer025
@@ -22,11 +22,11 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 
 @[expose] public noncomputable section
 
-namespace TopologyByExample.Forcing.Reflection.Levy
+namespace TopologyByExample.Forcing.Collapse
 
 universe u
 
-open ZFSet TransitiveModel
+open ZFSet TransitiveModel Reflection
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {A θ μ : ZFSet.{u}}
 
@@ -50,4 +50,4 @@ theorem size_successor (hm : μ ∈ M) (hu : IsCardinalIn M μ) (hw : omega ⊆ 
     (hasInjectionIn_trans (dom_mem hpm) (trans hk hb) hm
       (hasInjectionIn_of_subset (dom_mem hpm) hdom) (hasInjectionIn_of_mem_cardSuccIn hm hb))
 
-end TopologyByExample.Forcing.Reflection.Levy
+end TopologyByExample.Forcing.Collapse

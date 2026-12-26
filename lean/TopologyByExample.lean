@@ -785,8 +785,6 @@ public import TopologyByExample.Forcing.Cichon.Reflection.BinaryPieces
 public import TopologyByExample.Forcing.Cichon.Reflection.BitTable
 public import TopologyByExample.Forcing.Cichon.Reflection.Budget
 public import TopologyByExample.Forcing.Cichon.Reflection.Charts
-public import TopologyByExample.Forcing.Cichon.Reflection.Closed
-public import TopologyByExample.Forcing.Cichon.Reflection.ClosedSequences
 public import TopologyByExample.Forcing.Cichon.Reflection.Cutoff
 public import TopologyByExample.Forcing.Cichon.Reflection.Duality
 public import TopologyByExample.Forcing.Cichon.Reflection.ExactForcing
@@ -799,9 +797,6 @@ public import TopologyByExample.Forcing.Cichon.Reflection.Hull
 public import TopologyByExample.Forcing.Cichon.Reflection.Initial
 public import TopologyByExample.Forcing.Cichon.Reflection.InitialStep
 public import TopologyByExample.Forcing.Cichon.Reflection.Interpret
-public import TopologyByExample.Forcing.Cichon.Reflection.Levy
-public import TopologyByExample.Forcing.Cichon.Reflection.LevyClosed
-public import TopologyByExample.Forcing.Cichon.Reflection.LevyResult
 public import TopologyByExample.Forcing.Cichon.Reflection.MeagreProblem
 public import TopologyByExample.Forcing.Cichon.Reflection.NullProblem
 public import TopologyByExample.Forcing.Cichon.Reflection.Ordered
@@ -818,7 +813,6 @@ public import TopologyByExample.Forcing.Cichon.Reflection.SectionValues
 public import TopologyByExample.Forcing.Cichon.Reflection.Selection
 public import TopologyByExample.Forcing.Cichon.Reflection.Sentence
 public import TopologyByExample.Forcing.Cichon.Reflection.Sequences
-public import TopologyByExample.Forcing.Cichon.Reflection.ShortSequences
 public import TopologyByExample.Forcing.Cichon.Reflection.SlalomProblem
 public import TopologyByExample.Forcing.Cichon.Reflection.Steps
 public import TopologyByExample.Forcing.Cichon.Reflection.Syntax
@@ -976,6 +970,9 @@ public import TopologyByExample.Forcing.CoherentTree.Skeleton
 public import TopologyByExample.Forcing.CoherentTree.Specialise
 public import TopologyByExample.Forcing.CoherentTree.Truth
 public import TopologyByExample.Forcing.CoherentTree.Twist
+public import TopologyByExample.Forcing.Collapse.Closed
+public import TopologyByExample.Forcing.Collapse.Poset
+public import TopologyByExample.Forcing.Collapse.ShortSequences
 public import TopologyByExample.Forcing.ColumnModels.ContinuumReadings
 public import TopologyByExample.Forcing.ColumnModels.RandomContinuumRows
 public import TopologyByExample.Forcing.ColumnModels.RandomDensity
@@ -3081,7 +3078,6 @@ public import TopologyByExample.Forcing.SmallSplitting.CohenStages
 public import TopologyByExample.Forcing.SmallSplitting.CohenTree
 public import TopologyByExample.Forcing.SmallSplitting.CohenTwist
 public import TopologyByExample.Forcing.SmallSplitting.Coherent
-public import TopologyByExample.Forcing.SmallSplitting.Collapse
 public import TopologyByExample.Forcing.SmallSplitting.Diagonal
 public import TopologyByExample.Forcing.SmallSplitting.DiagonalConsequences
 public import TopologyByExample.Forcing.SmallSplitting.Dominating

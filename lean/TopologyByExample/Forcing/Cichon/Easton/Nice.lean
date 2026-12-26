@@ -26,7 +26,7 @@ David R. MacIver.
 
 universe u
 
-namespace TopologyByExample.Forcing.Reflection.ShortSequences
+namespace TopologyByExample.Forcing.ShortSequences
 
 open TransitiveModel ZFSet
 
@@ -78,4 +78,4 @@ theorem niceSubset (h : ShortSequences M.carrier N.carrier κ) (hw : omega ∈ �
   exact read hg.ground hd hold (isFunction_of_isFunc hu) (dom_eq_of_isFunc hu) hs
     fun x hx ↦ he x hx G hg
 
-end TopologyByExample.Forcing.Reflection.ShortSequences
+end TopologyByExample.Forcing.ShortSequences

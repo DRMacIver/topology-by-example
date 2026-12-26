@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Reflection.ShortSequences
+public import TopologyByExample.Forcing.Cichon.Reflection.SameReals
 
 /-!
 # Truncating relational minima at an uncountable cardinal
@@ -20,19 +20,21 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 
 @[expose] public noncomputable section
 
-namespace TopologyByExample.Forcing.Reflection
+namespace TopologyByExample.Forcing
 
 universe u
 
 open ZFSet
 
+variable {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
+variable {κ K L δ : ZFSet.{u}} {r s : (ℕ → ℕ) → (ℕ → ℕ) → Prop}
+
+namespace Reflection
+
 /-- The lesser of K and the cutoff κ, in the order on ordinals. -/
 def cutoff (κ K : ZFSet.{u}) : ZFSet.{u} := by
   classical
   exact if K ∈ κ then K else κ
-
-variable {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
-variable {κ K L δ : ZFSet.{u}} {r s : (ℕ → ℕ) → (ℕ → ℕ) → Prop}
 
 theorem cutoff_of_mem (h : K ∈ κ) : cutoff κ K = K := ite_eq_left h
 
@@ -61,7 +63,11 @@ theorem CoversIn.enlarge (h : CoversIn N s K) (hk : K ∈ N) (hl : L ∈ N)
   obtain ⟨D, hd, hj, hs, he⟩ := (covers_iff hk).mp h
   exact (covers_iff hl).mpr ⟨D, hd, hasInjectionIn_trans hd hk hl hj hi, hs, he⟩
 
+end Reflection
+
 namespace ShortSequences
+
+open Reflection
 
 theorem covers (h : ShortSequences M N κ) (hw : omega ∈ κ) (hd : δ ∈ κ)
     (he : ∀ x y, r x y ↔ s x y) : CoversIn N s δ ↔ CoversIn M r δ := by
@@ -99,4 +105,4 @@ theorem minimum_same (h : ShortSequences M N κ) (hw : omega ∈ κ) (hk : IsCar
 
 end ShortSequences
 
-end TopologyByExample.Forcing.Reflection
+end TopologyByExample.Forcing

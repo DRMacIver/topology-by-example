@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Reflection.LevyResult
+public import TopologyByExample.Forcing.Collapse.Poset
+public import TopologyByExample.Forcing.Cichon.Reflection.SameReals
 public import TopologyByExample.Forcing.Cichon.Renumber.Countable
 public import TopologyByExample.Forcing.Cichon.Renumber.Successor
 import TopologyByExample.Forcing.Boolean.Equality
@@ -24,11 +25,11 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 
 @[expose] public noncomputable section
 
-namespace TopologyByExample.Forcing.Reflection.Levy
+namespace TopologyByExample.Forcing.Collapse
 
 universe u
 
-open ZFSet TransitiveModel
+open ZFSet TransitiveModel Reflection
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {A θ : ZFSet.{u}}
 
@@ -99,4 +100,4 @@ theorem renumber_aleph1 (M : CTM.{u}) {θ : ZFSet.{u}} (ht : θ ∈ M.carrier)
     exact injection aleph1In_mem isRegularCardinalIn_aleph1In ht hg
   exact ⟨SameReals.of_sigma_closed M hq hg, h₁, hi, renumber M Q ht hc hw hs hg h₁ hi⟩
 
-end TopologyByExample.Forcing.Reflection.Levy
+end TopologyByExample.Forcing.Collapse

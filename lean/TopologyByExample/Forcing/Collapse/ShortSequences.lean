@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Reflection.SameReals
 public import TopologyByExample.Forcing.Internal.HTheta
 
 /-!
@@ -14,15 +13,14 @@ public import TopologyByExample.Forcing.Internal.HTheta
 For every ground set, sequences of its elements with length below κ are
 already in the ground. Consequently so are small subsets of any ground
 set, with their size bounds. Cardinality and regularity through κ are
-preserved. This generalises the small-set argument for ω₁-sequences in
-the power collapse.
+preserved.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
 
-namespace TopologyByExample.Forcing.Reflection
+namespace TopologyByExample.Forcing
 
 universe u
 
@@ -105,10 +103,6 @@ theorem aleph1 (h : ShortSequences M N κ) (hw : omega ∈ κ) :
     aleph1In N = aleph1In M :=
   h.successor hw
 
-theorem reals (h : ShortSequences M N κ) (hw : omega ∈ κ) : SameReals M N :=
-  ⟨h.subset, fun _ hf => h.mem hw TransitiveModel.omega_mem
-    (mem_omegaFunsIn.mp hf).1 (mem_omegaFunsIn.mp hf).2⟩
-
 end ShortSequences
 
-end TopologyByExample.Forcing.Reflection
+end TopologyByExample.Forcing

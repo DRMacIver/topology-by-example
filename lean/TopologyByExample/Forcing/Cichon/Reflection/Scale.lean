@@ -28,8 +28,9 @@ open ZFSet Cichon Thinning
 variable {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
 variable {v : Fin 10 → ZFSet.{u}} {e : Pattern 4} {κ : ZFSet.{u}}
 
-theorem ShortSequences.scale (h : ShortSequences M N κ) (hk : IsCardinalIn M κ)
-    (hw : omega ∈ κ) (ho : ExactIn M v) (hg : Gaps v e) (hi : HasInjectionIn N (v 9) κ) :
+theorem _root_.TopologyByExample.Forcing.ShortSequences.scale (h : ShortSequences M N κ)
+    (hk : IsCardinalIn M κ) (hw : omega ∈ κ) (ho : ExactIn M v) (hg : Gaps v e)
+    (hi : HasInjectionIn N (v 9) κ) :
     ExactIn N (cutoff κ ∘ v) := by
   apply (h.reals hw).map_values ho
   · rw [Function.comp_apply, ho.one, h.aleph1 hw]
@@ -43,8 +44,9 @@ theorem ShortSequences.scale (h : ShortSequences M N κ) (hk : IsCardinalIn M κ
     exact h.minimum hw hk he (hasInjectionIn_trans (h.subset (entry_cardinal ho i).1)
       (h.subset ho.continuum.1) (h.subset h.bound) (h.up hj) hi) hm
 
-theorem ShortSequences.pattern (h : ShortSequences M N κ) (hk : IsCardinalIn M κ)
-    (hw : omega ∈ κ) (ho : ExactIn M v) (hg : Gaps v e) (hi : HasInjectionIn N (v 9) κ) :
+theorem _root_.TopologyByExample.Forcing.ShortSequences.pattern (h : ShortSequences M N κ)
+    (hk : IsCardinalIn M κ) (hw : omega ∈ κ) (ho : ExactIn M v) (hg : Gaps v e)
+    (hi : HasInjectionIn N (v 9) κ) :
     PatternIn N (surviving κ v e) :=
   ⟨_, h.scale hk hw ho hg hi, cutoff_gaps ho hg hk.1⟩
 
