@@ -7,17 +7,21 @@ module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.Trees
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.Prepared
-public import TopologyByExample.Forcing.CanjarNodes.Model
+public import TopologyByExample.Forcing.CoveredNodes.Internal
 public import TopologyByExample.Forcing.CanjarNodes.Values
 public import TopologyByExample.Forcing.CanjarNodes.Tree
 public import TopologyByExample.Forcing.CanjarQSet.Ground
 public import TopologyByExample.Forcing.CoveredNodes.CentredBook
 public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
+public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.Universe.Partition
+import TopologyByExample.Forcing.Universe.Splitting
 import all TopologyByExample.Forcing.CanjarIteration.Cardinals
 import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import all TopologyByExample.Forcing.QSetIteration.Model
-import all TopologyByExample.Forcing.CanjarNodes.Model
+import all TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # Reusing the Cohen preparation before adding nodes
@@ -42,6 +46,21 @@ namespace Signed
 
 open TransitiveModel CanjarIteration PnRows Runs UniverseProfile GenericLSpace CanjarQSet
 open TopologyByExample.Forcing.CompactLSpaces
+
+private theorem holds {N : Set ZFSet.{u}} [TransitiveModel N]
+    (hc : ContinuumEqAleph2In N) (hp : PowerAleph1EqContinuumIn N)
+    (hQ : ExistsQSetIn N) (hcov : ¬ MeagreCoveringEqAleph1In N)
+    (hb : BoundingNumberEqAleph1In N) (hs : ¬ SplittingNumberEqAleph1In N)
+    (hT : ¬ ExistsBinarySouslinTreeIn N) :
+    (withQSet false false true true true false false true).Holds N := by
+  have h0 := continuumEqAleph2In_implies_not_chIn hc
+  have hn := mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs
+  have hd := mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov
+  have hB := not_borelIn_of_boundingNumberEqAleph1In hb
+  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
+  refine holds_of_cell ?_ (by simp [withQSet, hT]) (by simp [withQSet, hQ])
+    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hb) rfl rfl
+  constructor <;> simp [withQSet, withTree, *]
 
 /-- All three stages are strict. Both the unbounded family and the nodes
 survive into the model where the Q-set is verified. -/
@@ -90,7 +109,7 @@ theorem nodes_canjar : CTM.Builds Ground fun N : CTM.{u} =>
   have hX₀ := cantorRealsIn_mem (M := M₀.carrier)
   have hb := boundingNumberEqAleph1In (hsub.trans hMN) (h1N.trans h1)
     (h1 ▸ (hunb _ B.index_top G hG).unbounded hr.zero_label hr.zero_finite) hT hTf hAT
-  refine ⟨CanjarQSet.holds hc hp ⟨cantorRealsIn M₀.carrier, hMN (t.sub hX₀),
+  refine ⟨holds hc hp ⟨cantorRealsIn M₀.carrier, hMN (t.sub hX₀),
     fun hh => ?_, ?_⟩ (hr.not_meagreCoveringEqAleph1In hG) hb (hB.largeSplitting t hunb hG)
       (hB.noTree hG), B.coveredNodesIn B.index_top (hP _ B.index_top) hS hG, hc⟩
   · have hinj := (hasInjectionIn_aleph1_of_not_isCountableIn hX₀
@@ -102,6 +121,13 @@ theorem nodes_canjar : CTM.Builds Ground fun N : CTM.{u} =>
     rw [h10]
     exact (hasInjectionIn_trans hX₀ (powersetIn_mem hω) aleph1In_mem
       hasInjectionIn_cantorRealsIn_powerset_omega h.ch).in_larger_model t.sub
+
+/-- There is a model of covered nodes with no Souslin trees, an uncountable `Q`-set,
+`𝔟 = ℵ₁`, `𝔰, cov(ℳ) > ℵ₁` and `2^ℵ₀ = 2^ℵ₁ = ℵ₂`. -/
+theorem _root_.TopologyByExample.Forcing.CanjarQSet.exists_ctm_coveredNodes_qset_largeSplitting :
+    ∃ N : CTM.{u}, (withQSet false false true true true false false true).Holds N.carrier ∧
+      CoveredNodesIn N.carrier ∧ ContinuumEqAleph2In N.carrier :=
+  (byRecipe nodes_canjar).exists_model
 
 end Signed
 

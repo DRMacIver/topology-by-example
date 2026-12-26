@@ -49,20 +49,17 @@ theorem builds_strong_martinAxiom_nontrivialAutomorphism :
         hasInjectionIn_fsDomain_aleph2 hg.1 hG).1⟩,
     MixedTower.nontrivialAutomorphismIn hG hT ok hD ht⟩
 
-theorem exists_ctm_martinAxiom_nontrivialAutomorphism :
-    CTM.ByRecipe fun N : CTM.{u} ↦ MartinAxiomAleph1In N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ NontrivialAutomorphismIn N.carrier :=
-  byRecipe builds_strong_martinAxiom_nontrivialAutomorphism
-
 theorem builds_martinAxiom_nontrivialAutomorphism :
     CTM.Builds Ground.{u} fun N ↦ UniverseProfile.martinAxiom.Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ NontrivialAutomorphismIn N.carrier :=
   builds_strong_martinAxiom_nontrivialAutomorphism.mono fun _ h ↦
     ⟨UniverseProfile.holds_martinAxiom h.1, h.2⟩
 
-theorem exists_martinAxiom_nontrivialAutomorphism :
-    CTM.ByRecipe fun N : CTM.{u} ↦ UniverseProfile.martinAxiom.Holds N.carrier ∧
+/-- The profile of `MA(ℵ₁)`, together with `𝔠 = ℵ₂` and an automorphism of the subsets of `ω`
+modulo finite sets which is not given by a self-map of `ω`. -/
+theorem _root_.TopologyByExample.Forcing.UniverseProfile.exists_martinAxiom_nontrivialAutomorphism :
+    ∃ N : CTM.{u}, UniverseProfile.martinAxiom.Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ NontrivialAutomorphismIn N.carrier :=
-  byRecipe builds_martinAxiom_nontrivialAutomorphism
+  (byRecipe builds_martinAxiom_nontrivialAutomorphism).exists_model
 
 end TopologyByExample.Forcing.Signed

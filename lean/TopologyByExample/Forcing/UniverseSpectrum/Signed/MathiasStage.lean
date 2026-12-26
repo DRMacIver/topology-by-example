@@ -6,12 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.MathiasGround
-public import TopologyByExample.Forcing.UniverseSpectrum.Signed.MathiasMixed
+public import TopologyByExample.Forcing.ShortMathias.Model
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import all TopologyByExample.Forcing.ShortMathias.Model
 
 /-!
 # The mixed extension and the property of its future extensions
@@ -45,7 +44,7 @@ structure MathiasStage (W : CTM.{u}) : Prop where
 
 theorem next_mathias (M : CTM.{u}) (h : MathiasGround M) : M.Next MathiasStage := by
   obtain ⟨⟨W, hW, hWT, hN⟩, hc, hp, hMA, hCH, -, hb⟩ := h
-  obtain ⟨P, hP, hs, hall⟩ := mixed_poset M hc hp
+  obtain ⟨P, hP, hs, hall⟩ := ShortMathias.mixed_poset M hc hp
   refine CTM.Next.of_change M P (fun h ↦ Bool.false_ne_true (h.cell.largeBounding.mpr hb))
     fun G hG ↦ ?_
   obtain ⟨V, hT, hV, h⟩ := hall G hG

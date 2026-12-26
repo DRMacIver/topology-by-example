@@ -9,7 +9,7 @@ public import TopologyByExample.Axioms.Independence.BinarySouslinTree
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
 public import TopologyByExample.Forcing.FillingAxiom.Axiom
-public import TopologyByExample.Forcing.FillingAxiom.Model
+public import TopologyByExample.Forcing.UniverseSpectrum.Signed.FillingBook
 import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!

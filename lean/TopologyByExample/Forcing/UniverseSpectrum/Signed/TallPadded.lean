@@ -95,12 +95,14 @@ theorem builds_martin_towerFamily_dominating :
       (powersetIn_mem omega_mem) hpow (hasInjectionIn_trans (hk.subset aleph3In_mem)
         (hk.subset hR) (powersetIn_mem omega_mem) (h₃.in_larger_model hk.subset) hold)
 
-theorem exists_ctm_martin_towerFamily_dominating :
-    CTM.ByRecipe fun N : CTM.{u} ↦ UniverseProfile.martinAxiom.Holds N.carrier ∧
+/-- The joint model for a small dominating family, Martin's axiom at `ℵ₁` and
+a large tower family. -/
+theorem _root_.TopologyByExample.Forcing.PaddedMartin.exists_ctm_martin_towerFamily_dominating :
+    ∃ N : CTM.{u}, UniverseProfile.martinAxiom.Holds N.carrier ∧
       MartinAxiomAleph1In N.carrier ∧ ¬ ContinuumEqAleph2In N.carrier ∧
       PowerAleph2LeContinuumIn N.carrier ∧ LargeTowerFamilyIn N.carrier ∧
       ∃ A ∈ N.carrier, HasInjectionIn N.carrier A (aleph2In N.carrier) ∧
         IsDominatingIn N.carrier A :=
-  byRecipe builds_martin_towerFamily_dominating
+  (byRecipe builds_martin_towerFamily_dominating).exists_model
 
 end TopologyByExample.Forcing.Signed

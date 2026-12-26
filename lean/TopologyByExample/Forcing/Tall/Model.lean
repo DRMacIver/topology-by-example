@@ -210,21 +210,4 @@ theorem Meet.tower (h : Meet N)
 
 end Tall
 
-/-- A countable transitive model with `𝔱 = 𝔠 = 2^ℵ₂ = ℵ₃`. -/
-theorem exists_ctm_tower_aleph3 :
-    ∃ M : CTM.{u}, TowerNumberEqContinuumIn M.carrier ∧ ContinuumGtAleph2In M.carrier ∧
-      HasInjectionIn M.carrier (powersetIn M.carrier (aleph2In M.carrier))
-        (aleph3In M.carrier) := by
-  obtain ⟨M, -, hGCH, -⟩ := exists_ctm_constructible.{u}
-  let I := Tall.frame M.carrier
-  obtain ⟨raw, hr, hrf, hhit⟩ := Tall.listing hGCH
-  obtain ⟨book, hb, hbf, h⟩ := Tall.exists_book I hr hrf
-  let P := I.poset book hb hbf I.L (ZFSet.mem_insert _ _)
-  obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
-  have hm := (h.rows hhit hG).meet
-  have hp := Tall.power hGCH h.ccc Tall.conds_le hG
-  exact ⟨M.extend P hG, hm.tower hp, hm.continuum, hp⟩
-
-assert_standard_axioms exists_ctm_tower_aleph3
-
 end TopologyByExample.Forcing

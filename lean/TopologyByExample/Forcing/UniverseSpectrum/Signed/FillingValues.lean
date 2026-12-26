@@ -7,8 +7,10 @@ module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.Ground
 public import TopologyByExample.Forcing.FillingAxiom.Model
-public import TopologyByExample.Forcing.FilledTowers.FillingRow
+public import TopologyByExample.Forcing.QSetIteration.Stage
 import TopologyByExample.Forcing.MixedIteration.Base
+import TopologyByExample.Forcing.MixedIteration.Posets
+import TopologyByExample.Forcing.MixedIteration.Souslin
 import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.Universe.QSet
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
@@ -32,7 +34,7 @@ universe u
 
 namespace TopologyByExample.Forcing.Signed
 
-open TransitiveModel
+open TransitiveModel Filling
 
 /-- Joint output, before choosing which statements to retain at the boundary. -/
 structure FillingResult (N : CTM.{u}) : Prop where
@@ -79,17 +81,34 @@ theorem filling_values {M : CTM.{u}} (B : Book M) (hg : GCHIn M.carrier)
     FillingResult (M.extend _ hG) := by
   let P := B.poset B.index_top
   let N := M.extend P hG
-  have hcc : HasCCC M.carrier P := fsIter_hasCCC M B.mem B.func _ B.index_top
-  have h1 : aleph1In N.carrier = aleph1In M.carrier := ccc_aleph1In_eq M P hcc hG
+  have hccc : HasCCC M.carrier P := fsIter_hasCCC M B.mem B.func _ B.index_top
+  have h1 : aleph1In N.carrier = aleph1In M.carrier := ccc_aleph1In_eq M P hccc hG
   have hfN : f ∈ N.carrier := subset_genericExtension P hG.one_mem hf
-  have hNf : Filling.Fills N.carrier (aleph1In N.carrier) f :=
-    h1 ▸ Filling.fills_of_fillsRel M P aleph1In_mem hf (hs _ B.index_top) hG
+  have hNf : Fills N.carrier (aleph1In N.carrier) f :=
+    h1 ▸ fills_of_fillsRel M P aleph1In_mem hf (hs _ B.index_top) hG
   have hfi := isFunction_of_isFunc hff
-  obtain ⟨hsc, htree, hma, hch, hc⟩ := Filling.final_model B hg hf hfi hrec hs hhit hG
-  refine ⟨Filling.fillingMartinAxiomIn_of_forcingPoset hfN (h1.symm ▸ hff) hNf ?_,
-    hsc, htree, hma, hch, hc⟩
-  intro Q hQ hQf D hD hi hd
-  exact Filling.exists_filter B.mem B.func hf hfi hs hhit hG Q
-    (h1 ▸ hQ) (h1 ▸ hQf) hD (h1 ▸ hi) hd
+  -- Martin's axiom for filling posets of size at most `ℵ₁`
+  have hMA (Q : ForcingPoset N.carrier) (hQ : HasInjectionIn N.carrier Q.P (aleph1In N.carrier))
+      (hQf : FillsRel N.carrier (aleph1In N.carrier) f Q.P Q.le) {𝒟 : ZFSet.{u}}
+      (h𝒟 : 𝒟 ∈ N.carrier) (h𝒟i : HasInjectionIn N.carrier 𝒟 (aleph1In N.carrier))
+      (h𝒟d : ∀ D ∈ 𝒟, Q.IsDense D) := exists_filter B.mem B.func hf hfi hs hhit hG Q
+        (h1 ▸ hQ) (h1 ▸ hQf) h𝒟 (h1 ▸ h𝒟i) h𝒟d
+  have hsc : b3MAaleph1SigmaCentred N.carrier := fun Q hQs hQ 𝒟 h𝒟 h𝒟i h𝒟d ↦
+    hMA Q hQ (fillsRel_of_isSigmaCentredIn hNf hQs) h𝒟 h𝒟i h𝒟d
+  have hCH : ¬ CHIn N.carrier := fun h ↦
+    b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hsc
+      (chIn_implies_boundingNumberEqAleph1In h)
+  have hc : ContinuumEqAleph2In N.carrier :=
+    ⟨hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH,
+      (ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2 hg hG).1⟩
+  refine ⟨fillingMartinAxiomIn_of_forcingPoset hfN (h1.symm ▸ hff) hNf
+      fun Q hQ hQf _ hD hi hd ↦ hMA Q hQ hQf hD hi hd,
+    b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc, ?_,
+    not_martinAxiomAleph1In hfN hfi hNf (h1 ▸ hrec), hCH, hc⟩
+  rintro ⟨T, hTN, hT⟩
+  obtain ⟨𝒟, h𝒟, h𝒟i, h𝒟d, hno⟩ := hT.exists_not_filter hTN
+  obtain ⟨H, hH, hHT, -, -, hHd, hHm⟩ := hMA (b3SouslinTreePoset T hTN hT)
+    (souslinTree_empty_and_inj hTN hT).2 (fillsRel_souslinTree N hfN hNf hTN hT) h𝒟 h𝒟i h𝒟d
+  exact hno H hH hHT hHd hHm
 
 end TopologyByExample.Forcing.Signed

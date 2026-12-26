@@ -19,20 +19,16 @@ public import TopologyByExample.Forcing.UniverseSpectrum.Signed.FillingMartin
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.FillingTower
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.ColouringModel
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.MathiasModel
-public import TopologyByExample.Forcing.Tall.Models
-public import TopologyByExample.Forcing.NarrowColumns.CoherentModel
-public import TopologyByExample.Forcing.PaddedMartin.Mixed
-public import TopologyByExample.Forcing.FilledTowers.MartinRow
 
 /-!
-# Joint requirements from the signed models
+# Nineteen joint requirements
 
-The original existence theorem fixes the whole predicate on the final
-model, including every conjunct. The construction must meet that very
-predicate uniformly over the same class of grounds. Each predicate may
-use a different forcing.
+Each requirement is a conclusion about one model, with a uniform construction over every ground
+satisfying GCH and diamond, and the profile of thirteen properties which it implies. All of them and
+all realised profiles have strict Boolean recipes over a single ground.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Gemini (Google's AI model) working under the
+direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -43,49 +39,70 @@ universe u
 
 namespace Signed
 
-/-- A joint demand obtained from an original theorem and its recipe. -/
+open UniverseProfile
+
+/-- A joint requirement: a property of models which can be forced over every common ground, with a
+profile which it implies. -/
 structure Joint where
   /-- The full conclusion at a single model. -/
   target : CTM.{u} → Prop
   /-- A construction of that very conclusion over every common ground. -/
   builds : CTM.Builds Ground target
+  /-- The values of the thirteen properties. -/
+  profile : UniverseProfile
+  /-- The profile is one of the realised profiles. -/
+  mem_profiles : profile ∈ profiles
+  /-- Every model meeting the full requirement has the profile. -/
+  implies : ∀ N : CTM.{u}, target N → profile.Holds N.carrier
 
-/-- Unification checks that both theorems refer to the same predicate. -/
-def joint {φ : CTM.{u} → Prop} (_ : ∃ N, φ N) (h : CTM.Builds Ground φ) : Joint.{u} :=
-  ⟨φ, h⟩
-
-/-- The nineteen additional joint records, in source order. -/
+/-- The nineteen joint requirements. -/
 def requests : List Joint.{u} :=
-  [joint PnRows.exists_ctm_coveredNodes_largeTowerNumber nodes_large,
-   joint PnRows.exists_ctm_coveredNodes_tower_qset nodes_tower,
-   joint PnRows.exists_ctm_coveredNodes_splitting_qset nodes_splitting,
-   joint TopologyByExample.Forcing.exists_ctm_fillingMartinAxiom_largeTowerNumber
-     builds_fillingMartinAxiom_largeTowerNumber,
-   joint UniverseProfile.realised_largeTowerNumber_noTree_openColouring
-     builds_largeTowerNumber_noTree_openColouring,
-   joint UniverseProfile.exists_largeTowerNumber_noTree_nontrivialAutomorphism
-     builds_largeTowerNumber_noTree_nontrivialAutomorphism,
-   joint UniverseProfile.exists_martinAxiom_nontrivialAutomorphism
-     builds_martinAxiom_nontrivialAutomorphism,
-   joint TopologyByExample.Forcing.exists_ctm_model10_splitting_power
-     builds_model10_splitting_power,
-   joint PaddedMartin.exists_ctm_martin_towerFamily_dominating
-     builds_martin_towerFamily_dominating,
-   joint Tall.exists_martin_columns builds_martin_columns,
-   joint Tall.exists_martin_columns_nsv builds_martin_columns_nsv,
-   joint TopologyByExample.Forcing.exists_ctm_coherent_splittingColumns
-     builds_coherent_splittingColumns,
-   joint Tall.exists_sigma_columns_nsv builds_sigma_columns_nsv,
-   joint Tall.exists_tree_columns builds_tree_columns,
-   joint CanjarQSet.exists_ctm_coveredNodes_qset_largeSplitting nodes_canjar,
-   joint TopologyByExample.Forcing.exists_ctm_largeTowerNumber_splitting_power
-     builds_largeTowerNumber_splitting_power,
-   joint (SplittingColumns.realised_qset_columns_steps false) (qset_columns false),
-   joint (SplittingColumns.realised_qset_columns_steps true) (qset_columns true),
-   joint ShortMathias.realised_sacks_towerFamily_ultrafilterTower
-     builds_sacks_towerFamily_ultrafilterTower]
-
-open UniverseProfile
+  [⟨_, nodes_large,
+    largeTowerNumber true, by decide +kernel, fun _ h => h.1⟩,
+   ⟨_, nodes_tower,
+    withQSet false true true true true false false true, by decide +kernel,
+    fun _ h => h.1⟩,
+   ⟨_, nodes_splitting,
+    withQSet true true true true true false false true, by decide +kernel,
+    fun _ h => h.1⟩,
+   ⟨_, builds_fillingMartinAxiom_largeTowerNumber,
+    largeTowerNumber true, by decide +kernel, fun _ h => h.2.2⟩,
+   ⟨_, builds_largeTowerNumber_noTree_openColouring,
+    largeTowerNumber true, by decide +kernel, fun _ h => h.1⟩,
+   ⟨_, builds_largeTowerNumber_noTree_nontrivialAutomorphism,
+    largeTowerNumber true, by decide +kernel, fun _ h => h.1⟩,
+   ⟨_, builds_martinAxiom_nontrivialAutomorphism,
+    martinAxiom, by decide +kernel, fun _ h => h.1⟩,
+   ⟨_, builds_model10_splitting_power,
+    martinAxiom, by decide +kernel, fun _ h => h.1⟩,
+   ⟨_, builds_martin_towerFamily_dominating,
+    martinAxiom, by decide +kernel, fun _ h => h.1⟩,
+   ⟨_, builds_martin_columns,
+    martinAxiom, by decide +kernel, fun _ h => h.1⟩,
+   ⟨_, builds_martin_columns_nsv,
+    martinAxiom, by decide +kernel, fun _ h => h.1⟩,
+   ⟨_, builds_coherent_splittingColumns,
+    withoutTree false false true true true true false false, by decide +kernel,
+    fun _ h => h.1⟩,
+   ⟨_, builds_sigma_columns_nsv,
+    largeTowerNumber false, by decide +kernel, fun _ h => h.1⟩,
+   ⟨_, builds_tree_columns,
+    withTree false false true true true true false false, by decide +kernel,
+    fun _ h => h.1⟩,
+   ⟨_, nodes_canjar,
+    withQSet false false true true true false false true, by decide +kernel,
+    fun _ h => h.1⟩,
+   ⟨_, builds_largeTowerNumber_splitting_power,
+    largeTowerNumber false, by decide +kernel, fun _ h => h.1⟩,
+   ⟨_, qset_columns false,
+    withQSet true false true true false false false false, by decide +kernel,
+    fun _ h => h.1⟩,
+   ⟨_, qset_columns true,
+    withQSet true false true true false false false true, by decide +kernel,
+    fun _ h => h.1⟩,
+   ⟨_, builds_sacks_towerFamily_ultrafilterTower,
+    withTree false true false false false false false true, by decide +kernel,
+    fun _ h => h.1⟩]
 
 /-- A strict Boolean recipe of positive length, with the ground fixed. -/
 def Over (M : CTM.{u}) (φ : CTM.{u} → Prop) : Prop :=

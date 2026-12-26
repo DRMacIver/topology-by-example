@@ -6,12 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.Trees
-public import TopologyByExample.Forcing.PnRows.Rows
+public import TopologyByExample.Forcing.PnRows.Row
+public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.PnRows.KindBook
 public import TopologyByExample.Forcing.PnRows.Martin
 public import TopologyByExample.Forcing.PnRows.Values
 import all TopologyByExample.Forcing.Universe.Realised
-import all TopologyByExample.Forcing.PnRows.Rows
 
 /-!
 # Three applications of the node forcing
@@ -66,6 +66,24 @@ theorem nodes_large : CTM.Builds Ground fun N : CTM.{u} =>
     (pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn
       (martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hMA))
 
+private theorem singleton_ne_empty (a : ZFSet.{u}) : ({a} : ZFSet.{u}) ≠ ∅ := fun h ↦
+  ZFSet.notMem_empty a (h.subset (ZFSet.mem_singleton.mpr rfl))
+
+/-- The profile of a model with an uncountable `Q`-set, `𝔱 = ℵ₁` and large `𝔟` and `cov(ℳ)`. -/
+private theorem holds_withQSet {N : Set ZFSet.{u}} [TransitiveModel N] {s : Bool}
+    (hs : s ↔ SplittingNumberEqAleph1In N) (ht : TowerNumberEqAleph1In N)
+    (h : ContinuumEqAleph2In N) (hp : PowerAleph1EqContinuumIn N)
+    (hb : ¬ BoundingNumberEqAleph1In N) (hc : ¬ MeagreCoveringEqAleph1In N)
+    (hQ : ExistsQSetIn N) (hT : ¬ ExistsBinarySouslinTreeIn N) :
+    (withQSet s true true true true false false true).Holds N := by
+  have h0 := continuumEqAleph2In_implies_not_chIn h
+  have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb
+  have hn := mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb
+  have hB := not_borelIn_of_not_meagreCoveringEqAleph1In hc
+  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
+  refine holds_of_cell ?_ (by simp [withQSet, hT]) (by simp [withQSet, hQ]) ht rfl rfl
+  constructor <;> simp [withQSet, withTree, *]
+
 /-- Joint endpoint for either choice of the splitting number. -/
 def NodesQSet (s : Bool) (N : CTM.{u}) : Prop :=
   (withQSet s true true true true false false true).Holds N.carrier ∧
@@ -92,7 +110,7 @@ theorem nodes_tower : CTM.Builds.{u} Ground (NodesQSet false) := by
   have hK : IsKindBook B A B₀ m := ⟨hg', hst, hl⟩
   refine CTM.Next.of_change M (B.poset B.index_top) (nodes_qset_absent hg) ?_
   intro G hG
-  obtain ⟨hc, hp, hb, hC⟩ := hK.large hg (PnRows.singleton_ne_empty _) hG
+  obtain ⟨hc, hp, hb, hC⟩ := hK.large hg (singleton_ne_empty _) hG
   have hs := hK.not_splittingNumberEqAleph1In hCH hA hTA.increasing hnar hB₀.B_mem hm
     (fun z hz => by
       rw [ZFSet.mem_singleton.mp hz]
@@ -106,7 +124,7 @@ theorem nodes_tower : CTM.Builds.{u} Ground (NodesQSet false) := by
     ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG
   have hnG := hK.narrow hCH hA hTA.increasing hnar hB₀.B_mem B.index_top hG
   have ht := hnG.towerNumberEqAleph1In hsub h1G hT₀ hTt hTA
-  exact ⟨PnRows.holds_withQSet (s := false) (by simp [hs]) ht hc hp hb hC
+  exact ⟨holds_withQSet (s := false) (by simp [hs]) ht hc hp hb hC
     (hK.existsQSetIn hB₀ (fun ξ h =>
       empty_ne_zfNat_one (ZFSet.pair_inj.mp (ZFSet.mem_singleton.mp h)).1) hG)
     (hK.not_existsBinarySouslinTreeIn hG), B.coveredNodesIn B.index_top (hP _ B.index_top) hS hG,
@@ -124,16 +142,41 @@ theorem nodes_splitting : CTM.Builds.{u} Ground (NodesQSet true) := by
   have hK : IsKindBook B ∅ B₀ {∅} := ⟨hg', hst, hl⟩
   refine CTM.Next.of_change M (B.poset B.index_top) (nodes_qset_absent hg) ?_
   intro G hG
-  obtain ⟨hc, hp, hb, hC⟩ := hK.large hg (PnRows.singleton_ne_empty _) hG
+  obtain ⟨hc, hp, hb, hC⟩ := hK.large hg (singleton_ne_empty _) hG
   have hs := hK.splittingNumberEqAleph1In (gchIn_implies_chIn hg) hB₀.B_mem (fun h => by
     obtain ⟨a, -, b, -, he⟩ := ZFSet.mem_prod.mp (h (ZFSet.mem_singleton.mpr rfl))
     exact hpair a b he) hG
-  exact ⟨PnRows.holds_withQSet (s := true) (by simp [hs])
+  exact ⟨holds_withQSet (s := true) (by simp [hs])
     (splittingNumberEqAleph1In_implies_towerNumberEqAleph1In hs) hc hp hb hC
     (hK.existsQSetIn hB₀ (fun ξ h => hpair _ _ (ZFSet.mem_singleton.mp h).symm) hG)
     (hK.not_existsBinarySouslinTreeIn hG), B.coveredNodesIn B.index_top (hP _ B.index_top) hS hG,
     hc⟩
 
 end Signed
+
+namespace PnRows
+
+open UniverseProfile
+open TopologyByExample.Forcing.CompactLSpaces
+
+/-- **The row with `𝔱 > ℵ₁`.** -/
+theorem exists_ctm_coveredNodes_largeTowerNumber :
+    ∃ N : CTM.{u}, (largeTowerNumber true).Holds N.carrier ∧ CoveredNodesIn N.carrier ∧
+      MartinAxiomSigmaCentredIn N.carrier ∧ ContinuumEqAleph2In N.carrier :=
+  (Signed.byRecipe Signed.nodes_large).exists_model
+
+/-- **The row with `𝔱 = ℵ₁ < 𝔰, 𝔟, cov(ℳ), non(ℳ)` and an uncountable `Q`-set.** -/
+theorem exists_ctm_coveredNodes_tower_qset :
+    ∃ N : CTM.{u}, (withQSet false true true true true false false true).Holds N.carrier ∧
+      CoveredNodesIn N.carrier ∧ ContinuumEqAleph2In N.carrier :=
+  (Signed.byRecipe Signed.nodes_tower).exists_model
+
+/-- **The row with `𝔰 = ℵ₁ < 𝔟, cov(ℳ), non(ℳ)` and an uncountable `Q`-set.** -/
+theorem exists_ctm_coveredNodes_splitting_qset :
+    ∃ N : CTM.{u}, (withQSet true true true true true false false true).Holds N.carrier ∧
+      CoveredNodesIn N.carrier ∧ ContinuumEqAleph2In N.carrier :=
+  (Signed.byRecipe Signed.nodes_splitting).exists_model
+
+end PnRows
 
 end TopologyByExample.Forcing

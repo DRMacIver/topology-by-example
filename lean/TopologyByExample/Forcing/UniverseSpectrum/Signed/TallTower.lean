@@ -42,11 +42,4 @@ theorem builds_tower_aleph3 :
   have hp := Tall.power hg.1 h.ccc Tall.conds_le hG
   exact ⟨hg.powers.strict hG hm.continuum, hm.tower hp, hm.continuum, hp⟩
 
-theorem exists_ctm_tower_aleph3 :
-    CTM.ByRecipe fun M : CTM.{u} ↦
-      TowerNumberEqContinuumIn M.carrier ∧ ContinuumGtAleph2In M.carrier ∧
-      HasInjectionIn M.carrier (powersetIn M.carrier (aleph2In M.carrier))
-        (aleph3In M.carrier) :=
-  byRecipe builds_tower_aleph3
-
 end TopologyByExample.Forcing.Signed

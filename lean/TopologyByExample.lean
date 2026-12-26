@@ -490,7 +490,6 @@ public import TopologyByExample.Forcing.CanjarIteration.Stems
 public import TopologyByExample.Forcing.CanjarIteration.Step
 public import TopologyByExample.Forcing.CanjarIteration.Ultrafilter
 public import TopologyByExample.Forcing.CanjarNodes.Book
-public import TopologyByExample.Forcing.CanjarNodes.Model
 public import TopologyByExample.Forcing.CanjarNodes.Task
 public import TopologyByExample.Forcing.CanjarNodes.Traces
 public import TopologyByExample.Forcing.CanjarNodes.Tree
@@ -1372,7 +1371,6 @@ public import TopologyByExample.Forcing.FilledTowers.Covers
 public import TopologyByExample.Forcing.FilledTowers.Dense
 public import TopologyByExample.Forcing.FilledTowers.Exists
 public import TopologyByExample.Forcing.FilledTowers.Extend
-public import TopologyByExample.Forcing.FilledTowers.FillingRow
 public import TopologyByExample.Forcing.FilledTowers.Fills
 public import TopologyByExample.Forcing.FilledTowers.Follow
 public import TopologyByExample.Forcing.FilledTowers.Formula
@@ -1382,7 +1380,6 @@ public import TopologyByExample.Forcing.FilledTowers.GuessBook
 public import TopologyByExample.Forcing.FilledTowers.Keep
 public import TopologyByExample.Forcing.FilledTowers.Limit
 public import TopologyByExample.Forcing.FilledTowers.Martin
-public import TopologyByExample.Forcing.FilledTowers.MartinRow
 public import TopologyByExample.Forcing.FilledTowers.Meaning
 public import TopologyByExample.Forcing.FilledTowers.Merge
 public import TopologyByExample.Forcing.FilledTowers.Nice
@@ -2254,9 +2251,7 @@ public import TopologyByExample.Forcing.NarrowColumns.Closure
 public import TopologyByExample.Forcing.NarrowColumns.Codes
 public import TopologyByExample.Forcing.NarrowColumns.CoherentBook
 public import TopologyByExample.Forcing.NarrowColumns.CoherentMartin
-public import TopologyByExample.Forcing.NarrowColumns.CoherentModel
 public import TopologyByExample.Forcing.NarrowColumns.CoherentProduct
-public import TopologyByExample.Forcing.NarrowColumns.CoherentStage
 public import TopologyByExample.Forcing.NarrowColumns.Columns
 public import TopologyByExample.Forcing.NarrowColumns.Frame
 public import TopologyByExample.Forcing.NarrowColumns.Iterations
@@ -2271,7 +2266,6 @@ public import TopologyByExample.Forcing.NarrowColumns.Stage
 public import TopologyByExample.Forcing.NarrowColumns.Tree
 public import TopologyByExample.Forcing.NarrowColumns.Witness
 public import TopologyByExample.Forcing.NarrowSplitting.Family
-public import TopologyByExample.Forcing.NarrowSplitting.Martin
 public import TopologyByExample.Forcing.NarrowSplitting.Names
 public import TopologyByExample.Forcing.NarrowSplitting.Reaping
 public import TopologyByExample.Forcing.NarrowSplitting.Rows
@@ -2459,7 +2453,6 @@ public import TopologyByExample.Forcing.PaddedMartin.Blocks
 public import TopologyByExample.Forcing.PaddedMartin.Book
 public import TopologyByExample.Forcing.PaddedMartin.Dominating
 public import TopologyByExample.Forcing.PaddedMartin.Martin
-public import TopologyByExample.Forcing.PaddedMartin.Mixed
 public import TopologyByExample.Forcing.PaddedMartin.Names
 public import TopologyByExample.Forcing.PaddedMartin.Order
 public import TopologyByExample.Forcing.PaddedMartin.Power
@@ -2613,7 +2606,6 @@ public import TopologyByExample.Forcing.PnRows.Row
 public import TopologyByExample.Forcing.PnRows.RowBook
 public import TopologyByExample.Forcing.PnRows.RowMartin
 public import TopologyByExample.Forcing.PnRows.RowSouslin
-public import TopologyByExample.Forcing.PnRows.Rows
 public import TopologyByExample.Forcing.PnRows.SetNames
 public import TopologyByExample.Forcing.PnRows.SouslinCode
 public import TopologyByExample.Forcing.PnRows.SouslinOrder
@@ -2784,7 +2776,6 @@ public import TopologyByExample.Forcing.QSetColumns.Closed
 public import TopologyByExample.Forcing.QSetColumns.Diagonal
 public import TopologyByExample.Forcing.QSetColumns.Extend
 public import TopologyByExample.Forcing.QSetColumns.Limit
-public import TopologyByExample.Forcing.QSetColumns.Models
 public import TopologyByExample.Forcing.QSetColumns.Shadow
 public import TopologyByExample.Forcing.QSetColumns.Step
 public import TopologyByExample.Forcing.QSetColumns.Tests
@@ -3104,9 +3095,7 @@ public import TopologyByExample.Forcing.Tall.Centred
 public import TopologyByExample.Forcing.Tall.Cohen
 public import TopologyByExample.Forcing.Tall.Filters
 public import TopologyByExample.Forcing.Tall.Model
-public import TopologyByExample.Forcing.Tall.Models
 public import TopologyByExample.Forcing.Tall.Narrow
-public import TopologyByExample.Forcing.Tall.Nsv
 public import TopologyByExample.Forcing.Tall.Sigma
 public import TopologyByExample.Forcing.Tall.SigmaBook
 public import TopologyByExample.Forcing.Tall.Transfer
@@ -3464,7 +3453,6 @@ public import TopologyByExample.Forcing.UniverseSpectrum.Signed.FillingValues
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.Ground
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.Joint
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.MathiasGround
-public import TopologyByExample.Forcing.UniverseSpectrum.Signed.MathiasMixed
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.MathiasModel
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.MathiasPair
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.MathiasStage

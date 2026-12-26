@@ -27,16 +27,20 @@ universe u
 
 namespace TopologyByExample.Forcing.Signed
 
-theorem builds_filling : CTM.Builds Ground.{u} FillingResult := by
-  refine CTM.Builds.single fun M hg ↦ ?_
-  have hCH := gchIn_implies_chIn hg.1
+/-- Over every model of GCH one strict forcing gives Martin's axiom for filling posets, without
+Souslin trees and with failure of `MA(ℵ₁)`. -/
+theorem next_filling (M : CTM.{u}) (hg : GCHIn M.carrier) : M.Next FillingResult := by
+  have hCH := gchIn_implies_chIn hg
   obtain ⟨f, hf, hff, hfill, hrec⟩ := Filling.exists_fills_of_chIn hCH
   obtain ⟨book, hb, hbf, hbs, hhit⟩ :=
-    FilteredBook.exists_book hg.1 (Filling.definable_stageFills hf)
+    FilteredBook.exists_book hg (Filling.definable_stageFills hf)
   let B : Book M := ⟨book, hb, hbf⟩
   have hs := Filling.fillsRel_fsIter hb hbf (isFunction_of_isFunc hff) hfill hbs
   refine CTM.Next.of_change M (B.poset B.index_top) (fun h ↦ h.not_ch hCH) fun _ hG ↦ ?_
-  exact filling_values B hg.1 hf hff hrec hs hhit hG
+  exact filling_values B hg hf hff hrec hs hhit hG
+
+theorem builds_filling : CTM.Builds Ground.{u} FillingResult :=
+  .single fun M hg ↦ next_filling M hg.1
 
 theorem builds_fillingMartinAxiom :
     CTM.Builds Ground.{u} fun N ↦ FillingMartinAxiomIn N.carrier ∧
@@ -46,21 +50,25 @@ theorem builds_fillingMartinAxiom :
   builds_filling.mono fun _ h ↦
     ⟨h.filling, h.sigma, h.noTree, h.not_martin, h.not_ch, h.continuum, h.power⟩
 
-theorem exists_ctm_fillingMartinAxiom :
-    CTM.ByRecipe fun N : CTM.{u} ↦ FillingMartinAxiomIn N.carrier ∧
+/-- There is a model with Martin's axiom for filling posets and for `σ`-centred posets and
+continuum `ℵ₂`, without Souslin trees, in which Martin's axiom fails at `ℵ₁`. -/
+theorem _root_.TopologyByExample.Forcing.exists_ctm_fillingMartinAxiom :
+    ∃ N : CTM.{u}, FillingMartinAxiomIn N.carrier ∧
       MartinAxiomSigmaCentredIn N.carrier ∧ ¬ ExistsBinarySouslinTreeIn N.carrier ∧
       ¬ MartinAxiomAleph1In N.carrier ∧ ¬ CHIn N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
       PowerAleph1EqContinuumIn N.carrier :=
-  byRecipe builds_fillingMartinAxiom
+  (byRecipe builds_fillingMartinAxiom).exists_model
 
 theorem builds_fillingMartinAxiom_largeTowerNumber :
     CTM.Builds Ground.{u} fun N ↦ FillingMartinAxiomIn N.carrier ∧
       ¬ TowerNumberEqAleph1In N.carrier ∧ (UniverseProfile.largeTowerNumber true).Holds N.carrier :=
   builds_filling.mono fun _ h ↦ ⟨h.filling, h.tower, h.profile⟩
 
-theorem exists_ctm_fillingMartinAxiom_largeTowerNumber :
-    CTM.ByRecipe fun N : CTM.{u} ↦ FillingMartinAxiomIn N.carrier ∧
+/-- Martin's axiom for filling posets holds in some model with `𝔱 > ℵ₁` and without Souslin trees
+in which `MA(ℵ₁)` fails. -/
+theorem _root_.TopologyByExample.Forcing.exists_ctm_fillingMartinAxiom_largeTowerNumber :
+    ∃ N : CTM.{u}, FillingMartinAxiomIn N.carrier ∧
       ¬ TowerNumberEqAleph1In N.carrier ∧ (UniverseProfile.largeTowerNumber true).Holds N.carrier :=
-  byRecipe builds_fillingMartinAxiom_largeTowerNumber
+  (byRecipe builds_fillingMartinAxiom_largeTowerNumber).exists_model
 
 end TopologyByExample.Forcing.Signed

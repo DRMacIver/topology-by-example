@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.FillingValues
+public import TopologyByExample.Forcing.TowerAutomorphisms.Principle
 import TopologyByExample.Forcing.MixedIteration.Base
 import TopologyByExample.Forcing.MixedIteration.Posets
 import TopologyByExample.Forcing.QSetIteration.Model
@@ -57,9 +58,16 @@ theorem builds_largeTowerNumber_noTree_nontrivialAutomorphism :
       ContinuumEqAleph2In N.carrier ∧ NontrivialAutomorphismIn N.carrier :=
   builds_filling_automorphism.mono fun _ h ↦ ⟨h.1.profile, h.1.continuum, h.2⟩
 
-theorem exists_largeTowerNumber_noTree_nontrivialAutomorphism :
-    CTM.ByRecipe fun N : CTM.{u} ↦ (UniverseProfile.largeTowerNumber true).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ NontrivialAutomorphismIn N.carrier :=
-  byRecipe builds_largeTowerNumber_noTree_nontrivialAutomorphism
-
 end TopologyByExample.Forcing.Signed
+
+namespace TopologyByExample.Forcing.UniverseProfile
+
+/-- There is a model with `𝔱 > ℵ₁`, `cov(ℳ) > ℵ₁` and `𝔠 = ℵ₂`, without Souslin trees, in which
+`MA(ℵ₁)` fails and some automorphism of the subsets of `ω` modulo finite sets is not given by a
+self-map of `ω`. -/
+theorem exists_largeTowerNumber_noTree_nontrivialAutomorphism :
+    ∃ N : CTM.{u}, (largeTowerNumber true).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ NontrivialAutomorphismIn N.carrier :=
+  (Signed.byRecipe Signed.builds_largeTowerNumber_noTree_nontrivialAutomorphism).exists_model
+
+end TopologyByExample.Forcing.UniverseProfile

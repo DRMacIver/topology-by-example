@@ -162,34 +162,11 @@ theorem exists_ctm_sigmaCentred_pairCode :
       MartinAxiomSigmaCentredIn N.carrier ∧ ¬ CHIn N.carrier ∧
       ¬ TowerNumberEqAleph1In N.carrier ∧ ¬ BoundingNumberEqAleph1In N.carrier := by
   obtain ⟨M, hGCH, hW⟩ := exists_ctm_gch_pairCode.{u}
-  obtain ⟨b, hb, hbf, hSC, hHit⟩ := b3_exists_sigmaCentred_book (M := M.carrier) hGCH
-  let hκ : aleph2In M.carrier ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
-    ZFSet.mem_insert _ _
-  let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) hκ
-  have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ hκ
+  obtain ⟨P, hccc, hP⟩ := exists_forces_sigmaCentred M hGCH
   obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
-  let N := (M.extend P hG).carrier
-  have hMA : b3MAaleph1SigmaCentred N :=
-    b3_fsIter_satisfies_MA_aleph1_sigmaCentred M hb hbf hHit hG
-  have hB : ¬ BoundingNumberEqAleph1In N :=
-    b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMA
-  have hCH : ¬ CHIn N := fun h ↦ hB (chIn_implies_boundingNumberEqAleph1In h)
-  have h2 : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH
-  obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
-    hGCH hG
-  have hSCN := b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMA ⟨h2, h0⟩
-  have hs : M.carrier ⊆ N := subset_genericExtension P hG.one_mem
-  refine ⟨M.extend P hG, hW.mono hs (ccc_aleph1In_eq M P hccc hG) fun W hW hWT ↦
-      fsIter_sigmaCentred_preserves_binarySouslinTree M hb hbf
-      (fun β hβ hGood Gβ hGβ ↦ (b3_fsIter_isSigmaCentred_iff M hb hbf
-        (ZFSet.mem_insert_of_mem _ hβ) (apply_mem_codomain hbf hβ) hGood.1).mp
-        (hSC β hβ hGood) Gβ hGβ) hκ hG hW hWT,
-    ⟨h2, h0⟩, hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem
-      (powersetIn_mem omega_mem) h1 h2, hSCN, hCH, fun ht ↦ ?_, hB⟩
-  exact not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hCH ht
-    (pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn
-      (martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hSCN))
+  obtain ⟨hT, h⟩ := hP G hG
+  exact ⟨M.extend P hG, hW.mono (subset_genericExtension P hG.one_mem)
+    (ccc_aleph1In_eq M P hccc hG) hT, h⟩
 
 /-- The finite-support iteration of random forcing, with a pair of trees of the ground model. -/
 theorem exists_ctm_fsRandom_pairOver :

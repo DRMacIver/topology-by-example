@@ -63,9 +63,10 @@ theorem builds_largeTowerNumber_splitting_power :
     (fun h ↦ martinAxiomAleph1In_implies_not_existsBinarySouslinTreeIn h ht) false (by simp [ht]),
     (hS.extend M hG).splittingNumberLeAleph2In, hp.cohen M hG⟩
 
-theorem exists_ctm_largeTowerNumber_splitting_power :
-    CTM.ByRecipe fun N : CTM.{u} ↦ (UniverseProfile.largeTowerNumber false).Holds N.carrier ∧
+/-- A Souslin tree, large tower number and small splitting cube in a single model. -/
+theorem _root_.TopologyByExample.Forcing.exists_ctm_largeTowerNumber_splitting_power :
+    ∃ N : CTM.{u}, (UniverseProfile.largeTowerNumber false).Holds N.carrier ∧
       SplittingNumberLeAleph2In N.carrier ∧ PowerAleph2LeContinuumIn N.carrier :=
-  byRecipe builds_largeTowerNumber_splitting_power
+  (byRecipe builds_largeTowerNumber_splitting_power).exists_model
 
 end TopologyByExample.Forcing.Signed

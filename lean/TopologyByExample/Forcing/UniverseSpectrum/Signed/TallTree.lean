@@ -72,13 +72,14 @@ theorem builds_tree_columns :
   exact ⟨hs.strict hG hN.noQSet, hcell.holds hN.souslin hN.noQSet ht rfl rfl rfl rfl,
     fun h ↦ hr.large h.2, hp, hs2, hv, hr.reaping hc, hw, he, hu⟩
 
-theorem exists_tree_columns :
-    CTM.ByRecipe fun N : CTM.{u} ↦
-      (UniverseProfile.withTree false false true true true true false false).Holds N.carrier ∧
+/-- The model with splitting columns, a Souslin tree and `𝔱 = ℵ₁ < 𝔰 = ℵ₂`. -/
+theorem _root_.TopologyByExample.Forcing.Tall.exists_tree_columns :
+    ∃ N : CTM.{u}, (UniverseProfile.withTree false false true true true true false false).Holds
+      N.carrier ∧
       ¬ ContinuumEqAleph2In N.carrier ∧ PowerAleph2LeContinuumIn N.carrier ∧
       SplittingNumberLeAleph2In N.carrier ∧ SplittingColumnsIn N.carrier ∧
       ReapingNumberEqContinuumIn N.carrier ∧ BorelGuessesMissedIn N.carrier ∧
       SeparationPrincipleIn N.carrier ∧ UnpredictabilityPrincipleIn N.carrier :=
-  byRecipe builds_tree_columns
+  (byRecipe builds_tree_columns).exists_model
 
 end TopologyByExample.Forcing.Signed

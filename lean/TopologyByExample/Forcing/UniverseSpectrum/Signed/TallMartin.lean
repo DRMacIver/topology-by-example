@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.TallNsv
-public import TopologyByExample.Forcing.NarrowSplitting.Martin
+public import TopologyByExample.Forcing.NarrowColumns.Columns
+public import TopologyByExample.Forcing.NarrowSplitting.Family
+public import TopologyByExample.Forcing.SmallSplitting.Reaping
 import TopologyByExample.Forcing.NarrowColumns.Tree
 import TopologyByExample.Forcing.Universe.Realised
 
@@ -74,18 +76,20 @@ theorem builds_martin_columns_nsv :
   obtain ⟨h, hm, hc, hp, hs, hv, hr, hn⟩ := hP G hG
   exact ⟨h, hm, hc, hp, hs, hv, hr, hn hg.2.2⟩
 
-theorem exists_martin_columns :
-    CTM.ByRecipe fun N : CTM.{u} ↦ UniverseProfile.martinAxiom.Holds N.carrier ∧
+/-- Martin's axiom and splitting columns with a small splitting family. -/
+theorem _root_.TopologyByExample.Forcing.Tall.exists_martin_columns :
+    ∃ N : CTM.{u}, UniverseProfile.martinAxiom.Holds N.carrier ∧
       ¬ ContinuumEqAleph2In N.carrier ∧ PowerAleph2LeContinuumIn N.carrier ∧
       SplittingNumberLeAleph2In N.carrier ∧ SplittingColumnsIn N.carrier ∧
       ReapingNumberEqContinuumIn N.carrier :=
-  byRecipe builds_martin_columns
+  (byRecipe builds_martin_columns).exists_model
 
-theorem exists_martin_columns_nsv :
-    CTM.ByRecipe fun N : CTM.{u} ↦ UniverseProfile.martinAxiom.Holds N.carrier ∧
+/-- The same conclusions together with a σ-centred NSV tower. -/
+theorem _root_.TopologyByExample.Forcing.Tall.exists_martin_columns_nsv :
+    ∃ N : CTM.{u}, UniverseProfile.martinAxiom.Holds N.carrier ∧
       ¬ ContinuumEqAleph2In N.carrier ∧ PowerAleph2LeContinuumIn N.carrier ∧
       SplittingNumberLeAleph2In N.carrier ∧ SplittingColumnsIn N.carrier ∧
       ReapingNumberEqContinuumIn N.carrier ∧ ExistsSigmaCentredNSVTowerIn N.carrier :=
-  byRecipe builds_martin_columns_nsv
+  (byRecipe builds_martin_columns_nsv).exists_model
 
 end TopologyByExample.Forcing.Signed

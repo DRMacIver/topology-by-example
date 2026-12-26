@@ -73,15 +73,17 @@ theorem builds_coherent_splittingColumns :
     hsplit.reaping hc', hsplit, hwb, colouringPrincipleIn_extend hcoh hMA hG, hse, huc, hV,
     freeOrBoundedIn_extend M hS hT hcoh hMA hG⟩
 
-theorem exists_ctm_coherent_splittingColumns :
-    CTM.ByRecipe fun N : CTM.{u} ↦
-      (UniverseProfile.withoutTree false false true true true true false false).Holds N.carrier ∧
+/-- A model of the colouring, separation, unpredictability and splitting columns
+principles with `𝔱 = ℵ₁ < 𝔰 = ℵ₂ < 𝔠 = ℵ₃`. -/
+theorem _root_.TopologyByExample.Forcing.exists_ctm_coherent_splittingColumns :
+    ∃ N : CTM.{u}, (UniverseProfile.withoutTree false false true true true true false false).Holds
+      N.carrier ∧
       ContinuumEqAleph3In N.carrier ∧ PowerAleph2LeContinuumIn N.carrier ∧
       SplittingNumberLeAleph2In N.carrier ∧ SplittingNumberSmallIn N.carrier ∧
       ReapingNumberEqContinuumIn N.carrier ∧ Tall.SplitsSmall N.carrier ∧
       BorelGuessesMissedIn N.carrier ∧ ColouringPrincipleIn N.carrier ∧
       SeparationPrincipleIn N.carrier ∧ UnpredictabilityPrincipleIn N.carrier ∧
       SplittingColumnsIn N.carrier ∧ FreeOrBoundedIn N.carrier :=
-  byRecipe builds_coherent_splittingColumns
+  (byRecipe builds_coherent_splittingColumns).exists_model
 
 end TopologyByExample.Forcing.Signed

@@ -67,12 +67,12 @@ theorem builds_sigma_columns_nsv :
     fun h ↦ hs.large h.2, hpow, hs2, hv.splittingColumnsIn aleph2In_mem hc.1 hc.2 hpow,
     hs.reaping hc, hns hn⟩
 
-theorem exists_sigma_columns_nsv :
-    CTM.ByRecipe fun N : CTM.{u} ↦
-      (UniverseProfile.largeTowerNumber false).Holds N.carrier ∧
+/-- The model with a σ-centred NSV tower and a surviving Souslin tree. -/
+theorem _root_.TopologyByExample.Forcing.Tall.exists_sigma_columns_nsv :
+    ∃ N : CTM.{u}, (UniverseProfile.largeTowerNumber false).Holds N.carrier ∧
       ¬ ContinuumEqAleph2In N.carrier ∧ PowerAleph2LeContinuumIn N.carrier ∧
       SplittingNumberLeAleph2In N.carrier ∧ SplittingColumnsIn N.carrier ∧
       ReapingNumberEqContinuumIn N.carrier ∧ ExistsSigmaCentredNSVTowerIn N.carrier :=
-  byRecipe builds_sigma_columns_nsv
+  (byRecipe builds_sigma_columns_nsv).exists_model
 
 end TopologyByExample.Forcing.Signed

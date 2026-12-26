@@ -65,11 +65,13 @@ theorem builds_model10_splitting_power :
     continuumGeAlephOmegaIn_implies_not_continuumEqAleph2In hc,
     hs.splittingNumberSmallIn (continuumGeAlephOmegaIn_implies_continuumGtAleph2In hc)⟩
 
-theorem exists_ctm_model10_splitting_power :
-    CTM.ByRecipe fun N : CTM.{u} ↦ UniverseProfile.martinAxiom.Holds N.carrier ∧
+/-- Martin's axiom at `ℵ₁`, a splitting family of size at most `ℵ₂`, and as few subsets of `ω₂` as
+reals, in the same extension. -/
+theorem _root_.TopologyByExample.Forcing.exists_ctm_model10_splitting_power :
+    ∃ N : CTM.{u}, UniverseProfile.martinAxiom.Holds N.carrier ∧
       MartinAxiomAleph1In N.carrier ∧ SplittingNumberLeAleph2In N.carrier ∧
       PowerAleph2LeContinuumIn N.carrier ∧ ContinuumGeAlephOmegaIn N.carrier ∧
       ¬ ContinuumEqAleph2In N.carrier ∧ SplittingNumberSmallIn N.carrier :=
-  byRecipe builds_model10_splitting_power
+  (byRecipe builds_model10_splitting_power).exists_model
 
 end TopologyByExample.Forcing.Signed
