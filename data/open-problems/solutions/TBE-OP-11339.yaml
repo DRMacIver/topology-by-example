@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11339
+resolution: disproved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.no_nonaspherical_curve_gdelta
+points: 10
+notes: >-
+  Every map from a compact metrizable space into a space of dimension at
+  most one with Gδ points factors through a compact metrizable space of
+  dimension at most one. The light-map bound uses the contact sets of
+  singletons and of decreasing closed sequences with empty intersection.
+  The compact curve test then gives asphericity.
