@@ -159,7 +159,7 @@ theorem weak_cofinite (A : Type*) [Infinite A] : RadialMore.Weak (_root_.Cofinit
   obtain ⟨n, hn⟩ := h x hx
   let y := e.symm (n, a)
   have hey : e y = (n, a) := e.apply_symm_apply _
-  have hy : y ∈ U := hn (.inr (.inl (by show n ≤ (e y).1; rw [hey])))
+  have hy : y ∈ U := hn (.inr (.inl (by change n ≤ (e y).1; rw [hey])))
   obtain ⟨m, hm⟩ := h y hy
   obtain ⟨z, hz, ht⟩ := ha m
   exact hz (hm (.inr (.inr (by rwa [hey]))))
