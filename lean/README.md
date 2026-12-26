@@ -4369,3 +4369,8 @@ General results extracted from solutions of open problems:
   `TwoHalfLineRemainders` distinguish the two F-space conditions and cozero complementation.
 - `Spaces/RealTracksBasic` and `RealTracks` realise the continuous real functions
   of the line on a locally countable, sigma-connected F-space.
+- `Theorems/SignLimits` constructs an ultrafilter limit operation that preserves
+  connectedness and supplies continuous sign separators. The `Spaces/LinkedTracks`
+  modules realise prescribed limits topologically. `Spaces/SignLimitTracks`
+  attains the sharp bound of two to the first uncountable power for a connected
+  zero-set F-space admitting a nonconstant real function.

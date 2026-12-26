@@ -1,0 +1,188 @@
+\chapter{When the two powers agree}\label{signs}
+
+There is a sharp converse to the obstruction in \cref{tree}. To
+state it we use property $P$, separation of disjoint cozero sets by
+disjoint zero sets. The example will also settle a variant of the
+twenty questions in which we keep strong zero-dimensionality.
+
+\section{Adding sign functions}
+
+\begin{theorem}\label{sharp}
+The least cardinality of a connected space with $P$ admitting a
+nonconstant continuous real function is $2^{\aleph_1}$.
+\end{theorem}
+
+\begin{proof}
+Two distinct nonempty fibres of such a function are disjoint zero
+sets. Connectedness rules out a clopen separator, so \cref{tree}
+gives the lower bound.
+
+For the converse put $\lambda=2^{\aleph_1}$, $I_0=[0,1]$ and
+\[
+ J=\{(s,n):s\subset\omega_1\text{ finite},\ n\in\mathbb N\}.
+\]
+Choose an ultrafilter $\mathcal U$ containing all tails in the
+product order given by inclusion and the usual order. On a set $Y$
+give each family $(y_i)_{i\in J}$ a designated limit in $Y$. Say
+that a function to a Hausdorff space \emph{preserves limits} if it
+sends the designated limit to the $\mathcal U$-limit of the image.
+On $I_0$ use ordinary $\mathcal U$-limits. These exist by compactness.
+A function on $I_0$ preserving limits is continuous. Indeed, read a
+convergent sequence at $(s,n)$ by its $n$th term. A sequence in the
+inverse image of a closed set must then have its limit in that
+inverse image.
+
+Start with $Y=I_0$. We describe the successor step for a set $Y$
+of size at most $\lambda$. Index coordinates by the family $F$ of
+all real functions on $Y$ preserving limits. Over $y$ permit those
+vectors $v\in I_0^F$ with
+\[
+ v_f=1\ \text{if }f(y)>0,\qquad
+ v_f=0\ \text{if }f(y)<0.
+\]
+To control the size, start with one permitted vector at each $y$
+and close this collection under line segments and coordinatewise
+$\mathcal U$-limits. The resulting collection has size at most
+$\lambda$. Each expression is a well-founded tree whose nodes are
+labelled by a starting vector, a segment parameter or the limit
+operation. There are only $\aleph_1$ possible finite addresses of
+nodes and at most $\lambda$ choices at each address, including
+absence. Now $\lambda^{\aleph_1}=\lambda$.
+
+Use the pairs $(y,v)$ with $v$ in this collection and permitted at
+$y$. Take the old designated limit in the first coordinate and the
+coordinatewise limit in the second. The two sign requirements are
+preserved since each strict inequality at the limit holds on a set
+in $\mathcal U$. Projection onto $Y$ is surjective. Each lifted
+$f$ has acquired a function $2v_f-1$ preserving limits, equal to
+its sign away from its zeros.
+
+A binary function preserving limits is constant on each fibre.
+Indeed, on a segment in a fibre, any family has the same designated
+limit as the constant family at the point with the limiting segment
+parameter. The binary function on this segment therefore preserves
+limits from $I_0$, so is constant by connectedness. Thus the function
+factors through $Y$. Its factor preserves limits too, by lifting any
+family along the projection.
+
+Iterate through $\omega_1$, using inverse limits with coordinatewise
+operations at limit ordinals. All projections remain surjective by
+successive lifting. The same cardinal calculation bounds every stage
+by $\lambda$.
+
+At any limit stage $\delta\le\omega_1$, a binary function preserving
+limits must factor through an earlier stage. Otherwise for each
+$(s,n)$ choose two points with opposite values agreeing through the
+largest ordinal in $s\cap\delta$, using stage zero when the intersection
+is empty. In each earlier coordinate the two families agree on a
+member of $\mathcal U$. Their limits coincide, since the operations
+at every stage respect equality on a member of $\mathcal U$. This
+contradicts the opposite values. Induction from the connected interval
+now gives constancy of every such binary function.
+
+For a real function preserving limits at the last stage, repeat the
+argument with a fixed $\varepsilon>0$ and pairs whose values differ
+by at least $\varepsilon$. Thus agreement at some earlier stage
+forces the values to differ by less than $\varepsilon$. Take the
+supremum of these stages for $\varepsilon=1/(n+1)$. It is a countable
+ordinal, so the function factors through a stage followed by a
+successor step. Its sign function there pulls back to the last stage.
+
+Finally use the construction of \cref{tracks} with these final
+labels and $B=J\cup\{p\}$ built from $\mathcal U$. Use every family
+of labels as a track, assigning its designated limit at $p$. There
+are at most $\lambda$ tracks. Continuous real or binary functions
+correspond precisely to functions on the labels preserving limits,
+by the link argument. Hence the space is connected, and projection
+to the original interval gives a nonconstant real function. For
+disjoint cozero sets written as $\{u>0\},\{v>0\}$ with $u,v\ge0$,
+take a sign function for $u-v$. Its fibres at $1$ and $-1$ give
+the two required disjoint zero sets.
+\end{proof}
+
+\section{Counting with the sharp example}
+
+Suppose $2^{\aleph_1}=\mathfrak c$. In the notation of \cref{size},
+the \href{https://topologybyexample.com/spaces/sign-limit-tracks.html}{space
+of \cref{sharp}} fails exactly
+\[
+                       D,E,F,G,N,Q,R .
+\]
+Indeed, $P$ gives $O$, so \cref{image} rules out $E$ since the image
+contains an interval. This also rules out $D,F,G$. The arguments
+for $OQ$ and $OR$ in \cref{functions} rule out $Q,R$, and the
+components are open by connectedness. Normality fails since the
+singleton endpoints of a link are disjoint closed sets with no
+disjoint open neighbourhoods. This precludes $N$. The arguments
+for $J,K,L,M$ in \cref{tracks} apply unchanged.
+
+For $A$, at points with a least neighbourhood one can take the union
+of the tails inside that neighbourhood. At a vertex over $p$ there
+is no countably infinite convergent set tending to it. Indeed, the
+vertex has an open neighbourhood consisting of its track and the
+incident links of that track. Apart from the vertex and its own link,
+this neighbourhood maps at most two-to-one to $J$. An infinite set
+converging there would give an infinite set almost contained in every
+member of $\mathcal U$. Split it into two infinite parts to get a
+contradiction. This proves $A$ and hence $B,C$.
+
+Adjoining this space to the lists of \cref{size} gives 48 further
+combinations. To see this, take unions of its failure set with
+each of the $20{,}464$ earlier failure sets, retaining distinct new
+unions. In the 128 possibilities still to consider these are exactly
+the ones failing $N$. Under the equality of powers this leaves
+\[
+              20{,}512\ \le\ \text{number realised}\ \le\ 20{,}592 .
+\]
+The remaining 80 require normality.
+
+\clearpage
+\section{Keeping strong zero-dimensionality}
+
+Restore $T$ to its original meaning. Replace $N$ alone by the
+condition $|X|\le\mathfrak c$.
+
+\begin{theorem}
+For these twenty questions $15{,}648$ combinations occur in ZFC.
+Each of a further 96 occurs if and only if
+$2^{\aleph_1}=\mathfrak c$. No others occur.
+\end{theorem}
+
+\begin{proof}
+Keep the restrictions on the first ten questions. For the rest
+delete the two implications involving the old $N$ and add
+\[
+           N\Rightarrow H,I,\qquad ENO\Rightarrow T .
+\]
+The latter is a consequence of \cref{image}, since a countable real
+image admits a cut between any two distinct values and disjoint
+zero sets can be mapped to $0$ and $1$. These tests leave $15{,}744$
+possibilities. Adding $NP\Rightarrow T$, valid by \cref{tree} if
+$2^{\aleph_1}>\mathfrak c$, leaves $15{,}648$.
+
+For the smaller list start from \cref{atlas}. Delete
+$K_2,K_3,L_2,L_3$. Replace each line whose index reappears below
+and add $P_3$.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lp{.55\linewidth}l@{}}
+\toprule
+Index & Space & Failures\\
+\midrule
+\inputrows generated/sign.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The 23 resulting lines give exactly the minimal sets of failures for
+individual letters under the more restrictive test. All their sums
+are available in ZFC. Under equality of the powers add the space of
+\cref{sharp}, now failing $D,E,F,G,Q,R,T$. The enlarged list gives
+all the minimal sets for the less restrictive test.
+
+For a direct count of the difference, impose $N,P$ and the failure
+of $T$. Then $H,I,O$ hold and $D,E,F,G,Q,R$ fail. There are four
+choices for $A,B,C$ and three for $K,L$. Each of $J,M,S$ is free,
+giving $4\cdot3\cdot2^3=96$.
+\end{proof}

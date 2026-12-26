@@ -3,7 +3,7 @@ series: Topology by Example
 status: wip
 title: Sequences and Compact Covers
 subtitle: Covering games, cozero sets and dimension
-version: "0.1.0"
+version: "0.2.0"
 date: "2026-12-26"
 slice: sequences-and-k-covers
 summary: >-
