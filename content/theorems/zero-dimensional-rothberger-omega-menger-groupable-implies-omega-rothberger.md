@@ -5,6 +5,8 @@ hypotheses: [zero-dimensional, rothberger, omega-menger, omega-choose-groupable]
 conclusion: omega-rothberger
 status: lean
 lean: TopologyByExample.CoverGames.omegaRothberger_of_zeroDimensional_groupable
+references:
+  - {source: tsaban-weiss-2005-products, locator: "Theorem 4.3", note: "The result for sets of real numbers, with a stronger conclusion."}
 ---
 ## Statement
 
@@ -40,15 +42,11 @@ coordinatewise to the designated cells infinitely often.
 
 Induct on $r$, starting with the empty tuple. Split the rounds into
 infinitely many infinite rows. In each row use the Rothberger property to
-designate first cells covering $X$. In each row we can truncate this
-list to a finite prefix so that each point belongs to a designated cell
-in all but finitely many rows. To see this, take as an auxiliary cover
-in row $n$ all finite unions of the designated cells in that row. For
-rows with a finite subcover the assertion is immediate. For the other
-rows these unions form $\omega$-covers. Repeat the common refinement,
-finite selection and grouping argument above on those rows, if infinitely
-many remain. Finitely many exceptional rows can simply be ignored. In each row a long enough prefix covers the union of its
-block, as required.
+designate first cells covering $X$. By the theorem on
+[bounded selections](omega-menger-groupable-bounded-covers.md), applied to
+the covers formed by these cells, each row has a finite prefix such that
+every point belongs to a designated cell in the prefix of all but finitely
+many rows.
 
 For each row take the common refinement of the partitions in its finite
 prefix. Apply the induction hypothesis to this sequence of refinements for
@@ -64,3 +62,14 @@ all the designated cells, choose a member of $\mathcal U_n$ containing it.
 Otherwise choose arbitrarily. Each tuple matches the designated cells
 arbitrarily late, when some member of the block contains the tuple and
 therefore all those cells. This gives the required choices. $\blacksquare$
+
+Every [regular](../properties/regular.md) Rothberger space is zero-dimensional. It is
+[Lindelöf](menger-implies-lindelof.md), hence [normal](regular-lindelof-implies-normal.md)
+and so [completely regular](normal-r0-implies-completely-regular.md), and it is
+[strongly zero-dimensional](rothberger-implies-strongly-zero-dimensional.md). Such spaces are
+[zero-dimensional](completely-regular-strongly-zero-dimensional-implies-zero-dimensional.md).
+
+The groupable ω-subcover property cannot be omitted under the
+[continuum hypothesis](../axioms/ch.md). The
+[Luzin set with prescribed sums](../spaces/sum-luzin-set/index.md) is zero-dimensional,
+Rothberger and ω-Menger but [not ω-Rothberger](../spaces/sum-luzin-set/omega-rothberger.md).

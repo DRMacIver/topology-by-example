@@ -9,12 +9,16 @@ concerns:
   - scattered
 status: lean
 lean: TopologyByExample.CoverGames.preperfect_empty_of_compact
+references:
+  - {source: aurichi-2010-d-spaces, locator: "Proposition 5.5", note: "Compact Hausdorff spaces are Rothberger exactly when they are scattered."}
 ---
 ## Statement
 
 Let $X$ be [locally Hausdorff](../properties/locally-hausdorff.md) and
-[Rothberger](../properties/rothberger.md). Each nonempty subset of a
-[compact](../properties/compact.md) subspace has a point isolated in that subset.
+[Rothberger](../properties/rothberger.md). Then every
+[compact](../properties/compact.md) subspace of $X$ is
+[scattered](../properties/scattered.md): each of its nonempty subsets has a
+point isolated in that subset.
 
 ## Proof
 

@@ -18,6 +18,7 @@ A [locally Hausdorff](../properties/locally-hausdorff.md)
 
 ## Proof
 
-A compact subspace with nonempty interior would have an isolated point
-in its interior by the [compact subset theorem](locally-hausdorff-rothberger-compact-subspaces.md). This point would be
-isolated in the whole space. $\blacksquare$
+If a compact subspace had nonempty interior, that interior would have an
+isolated point by the
+[compact subset theorem](locally-hausdorff-rothberger-compact-subspaces.md).
+This point would be isolated in the whole space, a contradiction. $\blacksquare$
