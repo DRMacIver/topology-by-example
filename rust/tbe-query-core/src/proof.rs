@@ -2004,6 +2004,20 @@ fn arithmetic_lean_lines(law: ArithLaw, t: &[String], k: usize) -> Vec<String> {
             format!("{} ≤ {}", t[2], t[3]),
             "fun h ↦ by simpa only [Cardinal.two_power_aleph0] using Cardinal.power_le_power_left (two_ne_zero : (2 : Cardinal.{0}) ≠ 0) h",
         ),
+        ArithLaw::PowerBaseMono => (
+            vec![format!("{} ≤ {}", t[0], t[1])],
+            format!("{} ≤ {}", t[4], t[5]),
+            "fun h ↦ Cardinal.power_le_power_right h",
+        ),
+        ArithLaw::PowerBothMono => (
+            vec![
+                format!("{} ≤ {}", t[0], t[1]),
+                format!("{} ≤ {}", t[2], t[3]),
+                format!("(0 : Cardinal.{{0}}) < {}", t[1]),
+            ],
+            format!("{} ≤ {}", t[4], t[5]),
+            "fun h k p ↦ (Cardinal.power_le_power_right h).trans (Cardinal.power_le_power_left p.ne' k)",
+        ),
         ArithLaw::LtAlephOne => (
             vec![format!("{} < Cardinal.aleph 1", t[0])],
             format!("{} ≤ Cardinal.aleph0", t[0]),

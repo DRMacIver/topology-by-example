@@ -43,6 +43,29 @@ def test_counting_open_families():
     assert deduce(frozenset({"countable-k-network", "noetherian"})).order.binary("countably-many-open-sets")
 
 
+def test_star_degree_bounds_and_guards():
+    p = deduce(frozenset({"t1", "countable-extent"}))
+    assert p.order.binary("strongly-star-lindelof") is True
+    assert p.order.binary("star-lindelof") is True
+    assert p.order.binary("lindelof") is None
+    assert deduce(frozenset({"countable-extent"})).order.binary("strongly-star-lindelof") is None
+    p = deduce(frozenset({"collectionwise-hausdorff", "strongly-star-lindelof"}))
+    assert p.order.binary("countable-extent") is True
+    p = deduce(frozenset({"star-lindelof", "fully-t4"}))
+    assert p.order.binary("lindelof") is True
+    assert deduce(frozenset({"weakly-lindelof"})).order.binary("star-lindelof") is True
+
+
+def test_multiplicity_bounds():
+    for basis, small in (
+        ("point-countable-base", "separable"),
+        ("sigma-disjoint-base", "countable-chain-condition"),
+        ("sigma-locally-countable-base", "weakly-lindelof"),
+    ):
+        assert deduce(frozenset({basis, small})).order.binary("second-countable") is True
+        assert deduce(frozenset({basis})).order.binary("second-countable") is None
+
+
 def test_nodec_covering_degrees():
     p = deduce(frozenset({"weakly-lindelof", "countable-extent", "nodec"}))
     assert p.order.binary("lindelof")

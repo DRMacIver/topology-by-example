@@ -16,6 +16,23 @@ use crate::sat::{Lit, SatSolver, SolveResult};
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
+/// Preservation by arbitrary powers, including the zeroth power. The constant-family
+/// search and proof-producing solver must use the same laws.
+pub(crate) const POWER_PRESERVED: &[(&str, &str, &str)] = &[
+    ("compact", "exact Pi.compactSpace", "Tychonoff's theorem (`Pi.compactSpace`): any power of a compact space is compact"),
+    ("t0", "exact inferInstance", "any power of a T₀ space is T₀ (`Pi.instT0Space`)"),
+    ("t1", "exact inferInstance", "any power of a T₁ space is T₁ (`Pi.t1Space`)"),
+    ("t2", "exact inferInstance", "any power of a Hausdorff space is Hausdorff (`Pi.t2Space`)"),
+    ("regular", "exact inferInstance", "any power of a regular space is regular (`Pi.regularSpace`)"),
+    ("t3", "exact inferInstance", "any power of a T₃ space is T₃ (`Pi.t3Space`)"),
+    ("completely-regular", "exact inferInstance", "any power of a completely regular space is completely regular (`Pi.completelyRegularSpace`)"),
+    ("tychonoff-space", "exact ⟨inferInstance, inferInstance⟩", "any power of a Tychonoff space is Tychonoff"),
+    ("connected", "exact inferInstance", "any power of a connected space is connected (`Pi.connectedSpace`)"),
+    ("path-connected", "exact inferInstance", "any power of a path-connected space is path-connected (`Pi.pathConnectedSpace`)"),
+    ("totally-disconnected", "exact inferInstance", "any power of a totally disconnected space is totally disconnected (`Pi.totallyDisconnectedSpace`)"),
+    ("totally-separated", "exact inferInstance", "any power of a totally separated space is totally separated (`Pi.totallySeparatedSpace`)"),
+];
+
 /// Structural homeomorphism kind for concrete cardinal powers `X^0`, `X^1`, `X^2`, `X^aleph_0`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PowerEquivKind {
@@ -968,20 +985,6 @@ impl DpllEnv {
                 }
 
                 // 1. Arbitrary-product preservation laws valid for EVERY cardinal `exp` (including 0!).
-                const POWER_PRESERVED: &[(&str, &str, &str)] = &[
-                    ("compact", "exact Pi.compactSpace", "Tychonoff's theorem (`Pi.compactSpace`): any power of a compact space is compact"),
-                    ("t0", "exact inferInstance", "any power of a T₀ space is T₀ (`Pi.instT0Space`)"),
-                    ("t1", "exact inferInstance", "any power of a T₁ space is T₁ (`Pi.t1Space`)"),
-                    ("t2", "exact inferInstance", "any power of a Hausdorff space is Hausdorff (`Pi.t2Space`)"),
-                    ("regular", "exact inferInstance", "any power of a regular space is regular (`Pi.regularSpace`)"),
-                    ("t3", "exact inferInstance", "any power of a T₃ space is T₃ (`Pi.t3Space`)"),
-                    ("completely-regular", "exact inferInstance", "any power of a completely regular space is completely regular (`Pi.completelyRegularSpace`)"),
-                    ("tychonoff-space", "exact ⟨inferInstance, inferInstance⟩", "any power of a Tychonoff space is Tychonoff"),
-                    ("connected", "exact inferInstance", "any power of a connected space is connected (`Pi.connectedSpace`)"),
-                    ("path-connected", "exact inferInstance", "any power of a path-connected space is path-connected (`Pi.pathConnectedSpace`)"),
-                    ("totally-disconnected", "exact inferInstance", "any power of a totally disconnected space is totally disconnected (`Pi.totallyDisconnectedSpace`)"),
-                    ("totally-separated", "exact inferInstance", "any power of a totally separated space is totally separated (`Pi.totallySeparatedSpace`)"),
-                ];
                 for &(prop_id, tactic, eng) in POWER_PRESERVED {
                     if let Some(&pi) = kb.prop_idx.get(prop_id) {
                         self.add_labelled(
@@ -1108,6 +1111,11 @@ impl DpllEnv {
             }
             CardTermSpec::Exp => exp_node,
             CardTermSpec::Const { id } => Some(self.cards.intern(CardKey::Const(id.clone()))),
+            CardTermSpec::Pow { base, exp } => {
+                let b = self.eval_card_term_spec(base, sid, arg_ids, exp_node)?;
+                let e = self.eval_card_term_spec(exp, sid, arg_ids, exp_node)?;
+                Some(self.cards.intern(CardKey::Pow(b, e)))
+            }
             CardTermSpec::Max { left, right } => {
                 let l = self.eval_card_term_spec(left, sid, arg_ids, exp_node)?;
                 let r = self.eval_card_term_spec(right, sid, arg_ids, exp_node)?;

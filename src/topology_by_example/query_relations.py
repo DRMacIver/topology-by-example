@@ -49,6 +49,60 @@ RELATIONAL_TRANSFERS: tuple[dict[str, Any], ...] = (
             "projectively-gamma",
         )
     ),
+    # Specialize the two generic star-image theorems at each selection size.
+    *(
+        {
+            "id": f"continuous-image-{prop}",
+            "relation": "surjects",
+            "map_quals": _mq(),
+            "premise_prop": prop,
+            "conclusion_prop": prop,
+            "lean_term": f"TopologyByExample.StarCover.{form}.image (b := .{size}) hp hf hsurj",
+            "lean_module": "TopologyByExample.Theorems.StarCoverImages",
+        }
+        for prop, form, size in (
+            ("star-compact", "FamilyStar", "finite"),
+            ("star-lindelof", "FamilyStar", "countable"),
+            ("strongly-star-compact", "PointStar", "finite"),
+            ("strongly-star-lindelof", "PointStar", "countable"),
+        )
+    ),
+    {
+        "id": "continuous-image-alster",
+        "relation": "surjects",
+        "map_quals": _mq(),
+        "premise_prop": "alster",
+        "conclusion_prop": "alster",
+        "lean_term": "TopologyByExample.Alster.image hp hf hsurj",
+        "lean_module": "TopologyByExample.Theorems.AlsterMaps",
+    },
+    # Pull a basis back, retaining the multiplicity bound on each layer.
+    *(
+        {
+            "id": f"hereditary-{prop}",
+            "relation": "embeds",
+            "embed_quals": _eq(),
+            "premise_prop": prop,
+            "conclusion_prop": prop,
+            "lean_term": (
+                f"TopologyByExample.BasisMultiplicity.{equiv}.mpr "
+                "(TopologyByExample.BasisMultiplicity.HasBase.of_isInducing hf.isInducing "
+                f"(TopologyByExample.BasisMultiplicity.{equiv}.mp hp))"
+            ),
+            "lean_module": "TopologyByExample.Theorems.BasisMultiplicityDiscrete",
+        }
+        for prop, equiv in (
+            ("point-countable-base", "pointCountable"),
+            ("point-finite-base", "pointFinite"),
+            ("locally-countable-base", "locallyCountable"),
+            ("locally-finite-base", "locallyFinite"),
+            ("sigma-locally-countable-base", "sigmaLocallyCountable"),
+            ("sigma-locally-finite-base", "sigmaLocallyFinite"),
+            ("sigma-point-finite-base", "sigmaPointFinite"),
+            ("sigma-disjoint-base", "sigmaDisjoint"),
+            ("sigma-discrete-base", "sigmaDiscrete"),
+        )
+    ),
     # --- Hereditary (bare embedding X ↪ Y: P(Y) -> P(X)) ---
     {
         "id": "hereditary-t0",

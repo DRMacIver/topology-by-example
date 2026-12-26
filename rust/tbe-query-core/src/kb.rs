@@ -364,6 +364,12 @@ pub enum CardTermSpec {
         left: Box<CardTermSpec>,
         right: Box<CardTermSpec>,
     },
+    /// Bounds for products can use the cardinal function of one factor
+    /// raised to a cardinal function of the other.
+    Pow {
+        base: Box<CardTermSpec>,
+        exp: Box<CardTermSpec>,
+    },
 }
 
 /// Declarative cardinal bound/identity for a topological construction (`sum`, `product`, `power`, ...).
@@ -2107,6 +2113,8 @@ impl KbIndex {
             "knw" | "k-network-weight" | "knetworkweight" => Some("kNetworkWeight"),
             "o" | "open-set-count" | "opensetcount" => Some("openSetCount"),
             "ro" | "regular-open-count" | "regularopencount" => Some("regularOpenCount"),
+            "we" | "weak-extent" | "weakextent" => Some("weakExtent"),
+            "stl" | "star-lindelof-degree" | "starlindelofdegree" => Some("starLindelofDegree"),
             "clop" | "clopen-count" | "clopencount" => Some("clopenCount"),
             "wl" | "weak-lindelof-degree" | "weaklindelofdegree" => Some("weakLindelofDegree"),
             "al" | "almost-lindelof-degree" | "almostlindelofdegree" => Some("almostLindelofDegree"),

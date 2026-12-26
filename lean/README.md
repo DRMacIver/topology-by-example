@@ -271,8 +271,17 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Cardinals/CompactAtInfinity` and `AlgebrasAtInfinity` treat the effect of
   adjoining a point on weight, character, pseudocharacter, networks and
   families of opens. `CompactExamples` treats the rationals and Baire space.
-  `OpenProducts` bounds the number of opens in a product. For infinite
-  powers see `Theorems/OpenFamilyPowers`.
+  `OpenProducts` and `ProductAlgebras` bound the numbers of open, clopen
+  and regular open sets in a product. For infinite powers see
+  `Theorems/OpenFamilyPowers`.
+  `Theorems/StarCovering` and the other `Star*` modules study point and
+  family selections for open covers. `Cardinals/StarDegrees`, `StarInequalities`,
+  `StarMaps`, `StarProducts` and `StarRefinements` treat weak extent and
+  star-Lindelöf degree. The `BasisMultiplicity` modules in `Theorems` and
+  `Cardinals` compare pointwise and local bounds on layers of a basis.
+  `Theorems/AlsterCovers`, `ProductivelyLindelof` and `LindelofPowers` start
+  the study of products, squares and countable powers with the Lindelöf property.
+  `Operators/ProjectiveCocountable` and `Spaces/LinkedCompactRows` give examples.
   At cardinality ℵ₁, `Theorems/CompactlyGeneratedAlephOne` and `Theorems/PseudoradialKC`
   prove pseudoradiality from two compactness tests. `Theorems/CountableBoxes`,
   `Theorems/SemiHausdorffOrbits` and `Theorems/OrbitCcc` bound the size or density

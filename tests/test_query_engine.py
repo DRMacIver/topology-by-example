@@ -761,6 +761,101 @@ def test_open_family_queries(real_kb_engine: QueryEngine) -> None:
 
 
 @pytest.mark.integration
+def test_star_queries(real_kb_engine: QueryEngine) -> None:
+    for query in (
+        "forall(x, we(x) <= d(x))",
+        "forall(x, we(x) <= s(x))",
+        "forall(x, we(x) <= l(x))",
+        "forall(x, t1(x) -> we(x) <= e(x))",
+        "forall(x, collectionwise-hausdorff(x) -> e(x) <= we(x))",
+        "forall(x, collectionwise-hausdorff(x) & t1(x) -> we(x) = e(x))",
+        "forall(x, stL(x) <= we(x))",
+        "forall(x, stL(x) <= wL(x))",
+        "forall(x, fully-t4(x) -> stL(x) = l(x))",
+        "forall(x, star-lindelof(x) -> stL(x) = aleph0)",
+        "forall(x, weak-extent(x) = aleph0 -> strongly-star-lindelof(x))",
+        "forall(x, y, we(x + y) = max(we(x), we(y)))",
+        "forall(x, y, stL(x + y) = max(stL(x), stL(y)))",
+        "forall(x, y, surjects(x, y) -> we(y) <= we(x) & stL(y) <= stL(x))",
+        "forall(x, y, stL(x * y) <= max(stL(x), covK(y)))",
+        "forall(x, y, stL(x * y) <= max(stL(y), covK(x)))",
+        "forall(x, y, we(x * y) <= max(we(x), max(d(y), covK(y))))",
+        "forall(x, y, we(x * y) <= max(we(y), max(d(x), covK(x))))",
+        "forall(x, we(x) <= we(countable-power(x)))",
+        "forall(x, y, ~empty-space-property(x) -> stL(y) <= stL(x * y))",
+        "forall(x, y, star-compact(x) & compact(y) -> star-compact(x * y))",
+        "forall(x, y, strongly-star-lindelof(x) & separable(y) & sigma-compact(y) -> strongly-star-lindelof(x * y))",
+        "forall(x, y, surjects(x, y) & star-compact(x) -> star-compact(y))",
+        "forall(x, y, surjects(x, y) & strongly-star-compact(x) -> strongly-star-compact(y))",
+        "forall(x, y, surjects(x, y) & star-lindelof(x) -> star-lindelof(y))",
+        "forall(x, y, surjects(x, y) & strongly-star-lindelof(x) -> strongly-star-lindelof(y))",
+    ):
+        result = real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)
+        assert result["status"] == "yes", (query, result["status"])
+    # A nontrivial indiscrete doubling can have no nonempty closed discrete subsets.
+    weaker = "forall(x, collectionwise-hausdorff(x) -> we(x) = e(x))"
+    assert real_kb_engine.run(weaker, sweep_axioms=False, timeout_ms=5000)["status"] == "no"
+
+
+@pytest.mark.integration
+def test_lindelof_and_bases_queries(real_kb_engine: QueryEngine) -> None:
+    for query in (
+        "forall(x, point-countable-base(x) -> w(x) = d(x))",
+        "forall(x, sigma-disjoint-base(x) -> w(x) = c(x))",
+        "forall(x, sigma-locally-countable-base(x) -> w(x) = wL(x))",
+        "forall(x, alster(x) -> productively-lindelof(x) & omega-hurewicz(x))",
+        "forall(x, powerfully-lindelof(x) -> lindelof-square(x))",
+        "forall(x, y, productively-lindelof(x) & lindelof(y) -> lindelof(x * y))",
+        "forall(x, y, alster(x) & alster(y) -> alster(x * y))",
+        "forall(x, y, surjects(x, y) & alster(x) -> alster(y))",
+        "forall(x, y, surjects(x, y) & productively-lindelof(x) -> productively-lindelof(y))",
+        "forall(x, y, surjects(x, y) & powerfully-lindelof(x) -> powerfully-lindelof(y))",
+        "forall(x, y, surjects(x, y) & lindelof-square(x) -> lindelof-square(y))",
+        "forall(x, y, embeds(closed, x, y) & alster(y) -> alster(x))",
+        "forall(x, y, embeds(closed, x, y) & productively-lindelof(y) -> productively-lindelof(x))",
+        "forall(x, y, embeds(closed, x, y) & powerfully-lindelof(y) -> powerfully-lindelof(x))",
+        "forall(x, y, embeds(closed, x, y) & lindelof-square(y) -> lindelof-square(x))",
+        "forall(x, y, embeds(x, y) & point-countable-base(y) -> point-countable-base(x))",
+        "forall(x, y, embeds(x, y) & point-finite-base(y) -> point-finite-base(x))",
+        "forall(x, y, embeds(x, y) & locally-countable-base(y) -> locally-countable-base(x))",
+        "forall(x, y, embeds(x, y) & locally-finite-base(y) -> locally-finite-base(x))",
+        "forall(x, y, embeds(x, y) & sigma-locally-countable-base(y) -> sigma-locally-countable-base(x))",
+        "forall(x, y, embeds(x, y) & sigma-point-finite-base(y) -> sigma-point-finite-base(x))",
+        "forall(x, y, embeds(x, y) & sigma-disjoint-base(y) -> sigma-disjoint-base(x))",
+        "forall(x, y, embeds(x, y) & sigma-discrete-base(y) -> sigma-discrete-base(x))",
+        "forall(x, y, point-countable-base(x) & point-countable-base(y) -> point-countable-base(x * y))",
+        "forall(x, y, point-finite-base(x) & point-finite-base(y) -> point-finite-base(x * y))",
+        "forall(x, y, locally-countable-base(x) & locally-countable-base(y) -> locally-countable-base(x * y))",
+        "forall(x, y, locally-finite-base(x) & locally-finite-base(y) -> locally-finite-base(x * y))",
+        "forall(x, y, sigma-locally-countable-base(x) & sigma-locally-countable-base(y) -> sigma-locally-countable-base(x * y))",
+        "forall(x, y, sigma-point-finite-base(x) & sigma-point-finite-base(y) -> sigma-point-finite-base(x * y))",
+        "forall(x, y, sigma-disjoint-base(x) & sigma-disjoint-base(y) -> sigma-disjoint-base(x * y))",
+        "forall(x, y, sigma-discrete-base(x) & sigma-discrete-base(y) -> sigma-discrete-base(x * y))",
+    ):
+        result = real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)
+        assert result["status"] == "yes", (query, result["status"])
+
+
+@pytest.mark.integration
+def test_product_algebra_queries(real_kb_engine: QueryEngine) -> None:
+    for query in (
+        "forall(x, y, o(x * y) <= o(x)^nw(y))",
+        "forall(x, y, o(x * y) <= o(y)^nw(x))",
+        "forall(x, y, clop(x * y) <= clop(x)^density(y))",
+        "forall(x, y, clop(x * y) <= clop(y)^density(x))",
+        "forall(x, y, ro(x * y) <= ro(x)^piw(y))",
+        "forall(x, y, ro(x * y) <= ro(y)^piw(x))",
+        "forall(x, y, separable(y) -> clop(x * y) <= clop(x)^aleph0)",
+        "forall(x, y, countable-network(y) -> o(x * y) <= o(x)^aleph0)",
+        "forall(x, y, countable-pi-weight(x) -> ro(x * y) <= ro(y)^aleph0)",
+        "forall(x, ro(countable-power(x)) = aleph0 -> hyperconnected(x))",
+        "forall(x, o(countable-power(x)) = aleph0 -> indiscrete(x))",
+        "forall(x, no-infinite-discrete-subspace(countable-power(x)) -> indiscrete(x))",
+    ):
+        result = real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)
+        assert result["status"] == "yes", (query, result["status"])
+
+
 def test_infinity_queries(real_kb_engine: QueryEngine) -> None:
     for query in (
         "forall(x, nw(one-point-compactification(x)) = nw(x))",

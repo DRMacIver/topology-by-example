@@ -77,6 +77,15 @@ TOPICS = [
         van-douwen-d-space finite-cantor-bendixson-rank scattered door symmetrizable semimetrizable t1
         t-d almost-discrete
     """),
+    ("star-covers", "Stars of open covers", """
+        compact countably-compact quasi-h-closed feebly-compact pseudocompact
+        strongly-star-compact star-compact strongly-star-lindelof star-lindelof
+        weakly-lindelof lindelof countable-extent countable-spread separable
+    """),
+    ("lindelof-products", "Lindelöf products and powers", """
+        compact sigma-compact alster productively-lindelof powerfully-lindelof
+        omega-lindelof lindelof-square lindelof hurewicz omega-hurewicz menger
+    """),
     ("lindelof", "Lindelöfness and separability", """
         second-countable countable-network hereditarily-separable hereditarily-lindelof
         countable-spread countable-extent separable lindelof countable-chain-condition weakly-lindelof
@@ -93,6 +102,12 @@ TOPICS = [
         locally-sigma-compact weakly-locally-compact locally-pseudometrizable
         first-countable second-countable countable-k-network countable-network
         separable countable-chain-condition sigma-compact lindelof weakly-lindelof
+    """),
+    ("basis-multiplicity", "Multiplicity of bases", """
+        second-countable locally-countable-base locally-finite-base
+        point-countable-base point-finite-base sigma-discrete-base sigma-disjoint-base
+        sigma-point-finite-base sigma-locally-finite-base sigma-locally-countable-base
+        locally-second-countable first-countable pseudometrizable
     """),
     ("networks", "Bases and networks", """
         second-countable countable-k-network countable-network sigma-locally-finite-base

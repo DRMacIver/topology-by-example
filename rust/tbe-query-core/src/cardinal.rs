@@ -61,6 +61,10 @@ pub enum ArithLaw {
     CardFloor,
     /// `[a, b, p, q]` with `p = 2^a` and `q = 2^b`: `a ≤ b → p ≤ q`.
     PowerMono,
+    /// Monotonicity in the base at a fixed exponent, even at zero.
+    PowerBaseMono,
+    /// Joint weak monotonicity with a provably nonzero upper base.
+    PowerBothMono,
     /// `[a]`: `a < ℵ₁ → a ≤ ℵ₀`.
     LtAlephOne,
     /// `[a, s, b]` with `s = a⁺`: `a < b → s ≤ b`.
@@ -252,6 +256,8 @@ pub const CARD_FUNCS: &[&str] = &[
     "openSetCount",
     "regularOpenCount",
     "clopenCount",
+    "weakExtent",
+    "starLindelofDegree",
 ];
 
 /// The index is resolved once when compiling symbols or interning a new key.
@@ -322,6 +328,8 @@ pub struct CardinalGraph {
     max_min_nodes: Vec<usize>,
     /// Pairs (κ, 2^κ), including the named powers among the constants.
     two_powers: Vec<(usize, usize)>,
+    /// Explicit powers (base, exponent, value). The named powers of two use two_powers.
+    powers: Vec<(usize, usize, usize)>,
     /// Pre-interned standard constant node IDs (populated by `seed_constants`).
     id_zero: usize,
     id_aleph0: usize,
@@ -380,6 +388,7 @@ impl CardinalGraph {
             space_funcs: Vec::new(),
             max_min_nodes: Vec::new(),
             two_powers: Vec::new(),
+            powers: Vec::new(),
             id_zero: 0,
             id_aleph0: 0,
             id_aleph1: 0,
@@ -604,6 +613,7 @@ impl CardinalGraph {
                 );
             }
             CardKey::Pow(base, exp) => {
+                self.powers.push((base, exp, id));
                 let two = self.intern(CardKey::Nat(2));
                 if base == two {
                     self.two_powers.push((exp, id));
@@ -1339,6 +1349,41 @@ impl CardinalGraph {
                             changed = true;
                         }
                     }
+                }
+            }
+
+            for i in 0..self.powers.len() {
+                let (a, k, p) = self.powers[i];
+                for j in 0..self.powers.len() {
+                    let (b, l, q) = self.powers[j];
+                    if self.is_le(p, q) || !self.is_le(a, b) || !self.is_le(k, l) {
+                        continue;
+                    }
+                    let mut premises = vec![Premise::Path(a, b, false)];
+                    let law = if k == l {
+                        ArithLaw::PowerBaseMono
+                    } else if self.is_lt(self.id_zero, b) {
+                        premises.push(Premise::Path(k, l, false));
+                        premises.push(Premise::Path(self.id_zero, b, true));
+                        ArithLaw::PowerBothMono
+                    } else {
+                        // In particular 0^0 = 1 but 0^1 = 0.
+                        continue;
+                    };
+                    changed |= self.add_derived_edge(
+                        p,
+                        q,
+                        false,
+                        CardReason::Arithmetic {
+                            desc: format!(
+                                "{} ≤ {} by monotonicity of cardinal powers",
+                                self.display_node(p), self.display_node(q),
+                            ),
+                            law,
+                            args: self.terms(&[a, b, k, l, p, q]),
+                        },
+                        premises,
+                    )?;
                 }
             }
 
@@ -2080,6 +2125,39 @@ mod tests {
             CardReason::Arithmetic { law: ArithLaw::PowerMono, .. })));
         assert!(steps.iter().any(|step| matches!(step,
             CardReason::QueryAssumption { desc } if desc == "d < k")));
+    }
+
+    #[test]
+    fn positive_base_is_required_to_increase_an_exponent() {
+        let mut g = CardinalGraph::new_zfc();
+        let a = g.intern(CardKey::Var("a".into()));
+        let b = g.intern(CardKey::Var("b".into()));
+        let k = g.intern(CardKey::Var("k".into()));
+        let l = g.intern(CardKey::Var("l".into()));
+        let z = g.id_zero;
+        let one = g.intern(CardKey::Nat(1));
+        let zz = g.intern(CardKey::Pow(z, z));
+        let zo = g.intern(CardKey::Pow(z, one));
+        let ak = g.intern(CardKey::Pow(a, k));
+        let bk = g.intern(CardKey::Pow(b, k));
+        let bl = g.intern(CardKey::Pow(b, l));
+        g.add_edge(a, b, false, assume("a ≤ b")).unwrap();
+        g.add_edge(k, l, false, assume("k ≤ l")).unwrap();
+        g.close_powers_and_unequals().unwrap();
+        assert!(g.is_le(ak, bk));
+        assert!(!g.is_le(ak, bl));
+        assert!(!g.is_le(zz, zo));
+        g.add_edge(z, b, true, assume("0 < b")).unwrap();
+        g.close_powers_and_unequals().unwrap();
+        assert!(g.is_le(ak, bl));
+        assert!(!g.is_lt(ak, bl));
+        let steps = g.add_edge(bl, ak, true, assume("b^l < a^k")).unwrap_err().steps;
+        for fact in ["a ≤ b", "k ≤ l", "0 < b"] {
+            assert!(steps.iter().any(|step| matches!(step,
+                CardReason::QueryAssumption { desc } if desc == fact)));
+        }
+        assert!(steps.iter().any(|step| matches!(step,
+            CardReason::Arithmetic { law: ArithLaw::PowerBothMono, .. })));
     }
 
     #[test]

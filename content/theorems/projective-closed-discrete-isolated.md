@@ -17,7 +17,7 @@ then every closed discrete subspace of $E$ has it.
 ## Proof
 
 Let $D$ be closed discrete in $E$. We can suppose $D$ is nonempty, as
-[countable spaces suffice](projective-selection-countable-images.md).
+the empty space has all five properties.
 The trace $A=i^{-1}[D]$ is closed discrete in $X$. We claim $s[A]$
 is closed in $E$. Above $X\setminus A$ there is nothing to check. For
 $x\in A$, pull back an open neighbourhood of $x$ meeting $A$ only in $x$.

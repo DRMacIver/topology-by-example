@@ -28,7 +28,8 @@ universe u
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
 
-private theorem open_pullback (hf : Continuous f) {U : Set (Set Y)}
+/-- Pull an open cover back along a continuous map. -/
+theorem preimage_open_cover (hf : Continuous f) {U : Set (Set Y)}
     (ho : ∀ u ∈ U, IsOpen u) (hu : ⋃₀ U = univ) :
     (∀ v ∈ Set.preimage f '' U, IsOpen v) ∧ ⋃₀ (Set.preimage f '' U) = univ := by
   refine ⟨?_, by rw [sUnion_image, ← preimage_sUnion, hu, preimage_univ]⟩
@@ -39,7 +40,7 @@ private theorem open_pullback (hf : Continuous f) {U : Set (Set Y)}
 theorem weakLindelofDegree_on_image (hf : Continuous f) {U : Set (Set Y)}
     (ho : ∀ u ∈ U, IsOpen u) (hu : ⋃₀ U = univ) :
     ∃ V ⊆ U, #V ≤ weakLindelofDegree X ∧ ∀ x, f x ∈ closure (⋃₀ V) := by
-  obtain ⟨h₁, h₂⟩ := open_pullback hf ho hu
+  obtain ⟨h₁, h₂⟩ := preimage_open_cover hf ho hu
   obtain ⟨A, ha, hm, hd⟩ :=
     (weakLindelofDegree_le_iff (aleph0_le_weakLindelofDegree X)).mp le_rfl _ h₁ h₂
   obtain ⟨V, hv, hc, rfl⟩ := lift_subfamily ha
@@ -50,7 +51,7 @@ theorem weakLindelofDegree_on_image (hf : Continuous f) {U : Set (Set Y)}
 theorem almostLindelofDegree_on_image (hf : Continuous f) {U : Set (Set Y)}
     (ho : ∀ u ∈ U, IsOpen u) (hu : ⋃₀ U = univ) :
     ∃ V ⊆ U, #V ≤ almostLindelofDegree X ∧ ∀ x, ∃ v ∈ V, f x ∈ closure v := by
-  obtain ⟨h₁, h₂⟩ := open_pullback hf ho hu
+  obtain ⟨h₁, h₂⟩ := preimage_open_cover hf ho hu
   obtain ⟨A, ha, hm, hd⟩ :=
     (almostLindelofDegree_le_iff (aleph0_le_almostLindelofDegree X)).mp le_rfl _ h₁ h₂
   obtain ⟨V, hv, hc, rfl⟩ := lift_subfamily ha
@@ -79,7 +80,9 @@ theorem almostLindelofDegree_le_of_continuous_surjective (hf : Continuous f) (hs
 
 variable (X Y)
 
-private theorem sum_lower {κ a b : Cardinal.{u}} (hk : ℵ₀ ≤ κ)
+/-- For a degree bounded by the Lindelöf degree, continuous surjections onto nonempty
+summands suffice to prove the lower bound for a sum. -/
+theorem max_le_of_sum_surjections {κ a b : Cardinal.{u}} (hk : ℵ₀ ≤ κ)
     (ha : a ≤ lindelofDegree X) (hb : b ≤ lindelofDegree Y)
     (hl : ∀ f : X ⊕ Y → X, Continuous f → Surjective f → a ≤ κ)
     (hr : ∀ f : X ⊕ Y → Y, Continuous f → Surjective f → b ≤ κ) :
@@ -109,7 +112,7 @@ theorem weakLindelofDegree_sum :
     rintro (x | y)
     · exact closure_mono (sUnion_mono subset_union_left) (hd x)
     · exact closure_mono (sUnion_mono subset_union_right) (he y)
-  · exact sum_lower X Y (aleph0_le_weakLindelofDegree _)
+  · exact max_le_of_sum_surjections X Y (aleph0_le_weakLindelofDegree _)
       ((weakLindelofDegree_le_almostLindelofDegree _).trans
         (almostLindelofDegree_le_lindelofDegree _))
       ((weakLindelofDegree_le_almostLindelofDegree _).trans
@@ -132,7 +135,7 @@ theorem almostLindelofDegree_sum :
       exact ⟨v, Or.inl h, hx⟩
     · obtain ⟨w, h, hy⟩ := he y
       exact ⟨w, Or.inr h, hy⟩
-  · exact sum_lower X Y (aleph0_le_almostLindelofDegree _)
+  · exact max_le_of_sum_surjections X Y (aleph0_le_almostLindelofDegree _)
       (almostLindelofDegree_le_lindelofDegree _) (almostLindelofDegree_le_lindelofDegree _)
       (fun _ ↦ almostLindelofDegree_le_of_continuous_surjective)
       (fun _ ↦ almostLindelofDegree_le_of_continuous_surjective)

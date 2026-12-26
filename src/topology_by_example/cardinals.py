@@ -93,6 +93,14 @@ FUNCTIONS = {
         "k-network weight", "knw", "countable-k-network",
         "The least size of a family of subsets such that, whenever a compact set K lies "
         "in an open set U, some finite union of members contains K and lies in U."),
+    "weakExtent": Function(
+        "Weak extent", "we", "strongly-star-lindelof",
+        "The least bound on the size of a set of points whose star covers the space, "
+        "for each open cover. The star is the union of the cover members meeting the set."),
+    "starLindelofDegree": Function(
+        "Star-Lindelöf degree", "stL", "star-lindelof",
+        "The least bound on the number of members one can select from any open cover "
+        "so that the union of the cover members meeting the selection covers the space."),
     "openSetCount": Function(
         "Number of open sets", "o", "countably-many-open-sets",
         "The cardinality of the topology, equivalently the number of closed sets."),
@@ -221,6 +229,10 @@ ORDERS = (
     ("networkWeight", "kNetworkWeight"), ("kNetworkWeight", "weight"),
     ("kNetworkWeight", "networkWeight", "anticompact"),
     ("weight", "kNetworkWeight", "locally-compact"),
+    ("weakExtent", "density"), ("weakExtent", "spread"), ("weakExtent", "lindelofDegree"),
+    ("weakExtent", "extent", "t1"), ("extent", "weakExtent", "collectionwise-hausdorff"),
+    ("starLindelofDegree", "weakExtent"), ("starLindelofDegree", "weakLindelofDegree"),
+    ("lindelofDegree", "starLindelofDegree", "fully-t4"),
     ("weakLindelofDegree", "cellularity"), ("weakLindelofDegree", "almostLindelofDegree"),
     ("almostLindelofDegree", "lindelofDegree"),
     ("lindelofDegree", "almostLindelofDegree", "regular"),
@@ -249,6 +261,10 @@ RULES = (
     Rule("hereditaryDensity", "spread", "Standard.hereditaryDensity_le_spread_of_scattered", "scattered"),
     Rule("weight", "networkWeight", "Standard.weight_le_networkWeight_of_compact", ("compact", "t2")),
     Rule("character", "pseudocharacter", "Standard.character_le_pseudocharacter_of_compact", ("compact", "t2")),
+    Rule("weight", "density", "weight_le_density_of_pointCountableBase", "point-countable-base"),
+    Rule("weight", "cellularity", "weight_le_cellularity_of_sigmaDisjointBase", "sigma-disjoint-base"),
+    Rule("weight", "weakLindelofDegree", "weight_le_weakLindelofDegree_of_sigmaLocallyCountableBase",
+         "sigma-locally-countable-base"),
     Rule("piWeight", "cellularity", "piWeight_le_cellularity_of_denseIsolated", "dense-isolated-points"),
     Rule("piCharacter", "tightness", "piCharacter_le_tightness_of_denseIsolated", "dense-isolated-points"),
     Rule("lindelofDegree", "extent", "lindelofDegree_le_extent_of_vanDouwenD", "van-douwen-d-space"),
@@ -362,7 +378,9 @@ _EXP_TERM = {"kind": "exp"}
 _COMPACT_NUMBERS = ("compactCoveringNumber", "compactCofinality")
 _COVER_DEGREES = ("omegaLindelofDegree", "kLindelofDegree")
 _CLOSURE_DEGREES = ("weakLindelofDegree", "almostLindelofDegree")
+_STAR_DEGREES = ("weakExtent", "starLindelofDegree")
 _SUM_MODULES = {
+    **dict.fromkeys(_STAR_DEGREES, "StarMaps"),
     **dict.fromkeys(("openSetCount", "clopenCount", "regularOpenCount"), "OpenFamilySums"),
     **dict.fromkeys(_CLOSURE_DEGREES, "WeakCoverMaps"),
     **dict.fromkeys(("card", "weight", "density", "cellularity", "lindelofDegree", "character"), "Operators"),
@@ -384,7 +402,11 @@ def _mixed_product_laws():
         *((f, "compactCoveringNumber") for f in _CLOSURE_DEGREES),
         ("omegaLindelofDegree", "compactCoveringNumber"),
         ("kLindelofDegree", "compactCofinality"),
+        ("starLindelofDegree", "compactCoveringNumber"),
     ):
+        module = "WeakCoverProducts" if func in _CLOSURE_DEGREES else "MixedCoverProducts"
+        if func in _STAR_DEGREES:
+            module = "StarProducts"
         lemma = f"{NS}{func}_prod_le_{bound}"
         for first, second in ((0, 1), (1, 0)):
             proof = f"{lemma} ({{arg{first}}}) ({{arg{second}}})"
@@ -397,8 +419,24 @@ def _mixed_product_laws():
                 right=_max_term(_arg_fn(first, func), _arg_fn(second, bound)),
                 desc=f"{func}(A × B) ≤ max({func}({'AB'[first]}), {bound}({'AB'[second]}))",
                 lean_lines=(f"have _cb := {proof}",),
-                lean_module=NS + ("WeakCoverProducts" if func in _CLOSURE_DEGREES else "MixedCoverProducts"),
+                lean_module=NS + module,
             )
+
+    for first, second in ((0, 1), (1, 0)):
+        proof = f"{NS}weakExtent_prod_le ({{arg{first}}}) ({{arg{second}}})"
+        if first == 1:
+            proof = (f"({NS}weakExtent_homeomorph (Homeomorph.prodComm ({{arg0}}) ({{arg1}}))).le.trans "
+                     f"({proof})")
+        a, b = "AB"[first], "AB"[second]
+        yield ConstructionCardinalLaw(
+            id=f"weakExtent-prod-{second}", operator="product",
+            left=_res_fn("weakExtent"), op="<=",
+            right=_max_term(_arg_fn(first, "weakExtent"),
+                            _max_term(_arg_fn(second, "density"), _arg_fn(second, "compactCoveringNumber"))),
+            desc=f"we(A × B) ≤ max(we({a}), max(d({b}), covK({b})))",
+            lean_lines=(f"have _cb := {proof}",),
+            lean_module=NS + "StarProducts",
+        )
 
 
 def _quasi_h_closed_laws():
@@ -531,6 +569,23 @@ def _infinity_laws():
 
 def _open_product_laws():
     for first, second in ((0, 1), (1, 0)):
+        for func, bound, module in (
+            ("openSetCount", "networkWeight", "OpenProducts"),
+            ("clopenCount", "density", "ProductAlgebras"),
+            ("regularOpenCount", "piWeight", "ProductAlgebras"),
+        ):
+            proof = f"{NS}{func}_prod_le ({{arg{first}}}) ({{arg{second}}})"
+            if first == 1:
+                proof = (f"({NS}{func}_homeomorph (Homeomorph.prodComm ({{arg0}}) ({{arg1}}))).le.trans "
+                         f"({proof})")
+            yield ConstructionCardinalLaw(
+                id=f"{func}-prod-{bound}-{second}", operator="product",
+                left=_res_fn(func), op="<=",
+                right={"kind": "pow", "base": _arg_fn(first, func), "exp": _arg_fn(second, bound)},
+                desc=f"{func}(A × B) ≤ {func}({'AB'[first]}) ^ {bound}({'AB'[second]})",
+                lean_lines=(f"have _cb := {proof}",),
+                lean_module=NS + module,
+            )
         proof = f"{NS}openSetCount_prod_le_of_finite ({{arg{first}}}) ({{arg{second}}}) hfin"
         if first == 1:
             proof = (f"({NS}openSetCount_homeomorph (Homeomorph.prodComm ({{arg0}}) ({{arg1}}))).le.trans "
@@ -552,6 +607,7 @@ def _open_product_laws():
 def _coordinate_laws():
     modules = {**dict.fromkeys((*_COVER_DEGREES, *_COMPACT_NUMBERS), "CoverRetractions"),
                **dict.fromkeys(_CLOSURE_DEGREES, "WeakCoverMaps"),
+               **dict.fromkeys(_STAR_DEGREES, "StarMaps"),
                "kNetworkWeight": "NetworkPowers", "networkWeight": "NetworkConstructions"}
     for func in modules:
         for i, side in enumerate(("left", "right")):
@@ -1049,6 +1105,7 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
             ("lindelofDegree", "Operators"),
             ("omegaLindelofDegree", "CoverDegreeMaps"),
             *((f, "WeakCoverMaps") for f in _CLOSURE_DEGREES),
+            *((f, "StarMaps") for f in _STAR_DEGREES),
             ("compactCoveringNumber", "CompactNumberMaps"),
             ("hereditaryDensity", "MapMonotonicity"),
             ("hereditaryLindelof", "MapMonotonicity"),
