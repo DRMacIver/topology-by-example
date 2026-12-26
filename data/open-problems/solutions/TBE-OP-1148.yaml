@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1148
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HilbertCubeGroup.op1148
+notes: >-
+  The Hilbert cube homeomorphism group is topologically simple, so a
+  nontrivial continuous action by linear isometries would be faithful.
+  The embedded generalized Heisenberg group of convergent sequences
+  then forces a topological embedding of the additive group of the
+  null sequences into a reflexive isometry group, contrary to the
+  obstruction used for TBE-OP-1974. This settles TBE-OP-1879 as well.
