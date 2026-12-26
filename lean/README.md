@@ -2266,6 +2266,15 @@ give the countable paracompactness tests, `Spaces.PsiFullTree` treats the
 family of all branches, and `Spaces.PsiDevelopment` and `Spaces.PsiExamples`
 supply the remaining values and the three example spaces.
 
+## Michael modifications
+
+`Spaces.MichaelModification` defines the [Michael topology](../content/families/michael-modifications/index.md)
+on the union of two subsets of an ambient space. `MichaelCovers`
+and `MichaelCompact` give criteria for the Lindelöf property and
+the size of compact subsets. `MichaelProfiles` brings together the Bernstein and
+Luzin examples and `MichaelProducts` treats the failure of the
+Menger property in a product of ω-Rothberger modifications.
+
 ## Products of Menger spaces
 
 Under CH, `Spaces/WidePackets`, `Spaces/WideVariations` and

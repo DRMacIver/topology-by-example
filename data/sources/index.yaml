@@ -3047,6 +3047,21 @@
     All spaces Hausdorff (p. 1091). Under V = L, locally compact normal
     spaces are collectionwise Hausdorff, and locally compact normal
     metacompact spaces are paracompact.
+- id: szewczak-tsaban-2017-general-menger
+  kind: reference
+  authors: [Piotr Szewczak, Boaz Tsaban]
+  title: Products of general Menger spaces
+  edition: arXiv preprint 1607.01687v2
+  year: 2017
+  publisher: arXiv
+  url: https://arxiv.org/abs/1607.01687v2
+  doi: 10.1016/j.topol.2019.01.005
+  notes: >-
+    Section 2 introduces the Michael topology on a family of infinite
+    subsets of the natural numbers together with all finite subsets.
+    Lemma 2.2 relates unbounded families to concentration in this
+    topology. Proposition 2.4 gives a closed discrete diagonal in a product.
+
 - id: szeptycki-1996-paranormal-l
   kind: reference
   authors: [Paul J. Szeptycki]
