@@ -46,13 +46,6 @@ def energy (f : α → ℝ) : ℝ :=
 theorem energy_nonneg [Finite γ] (f : α → ℝ) : 0 ≤ m.energy h f :=
   (m.sample r).couple_prod_nonneg h (onSample f)
 
-theorem energy_le {f : α → ℝ} (hf : ∀ a, |f a| ≤ 1) : m.energy h f ≤ 1 := by
-  refine le_trans ?_ (((m.sample r).couple h).avg_const (1 : ℝ)).le
-  refine ((m.sample r).couple h).mono fun p _ ↦ (le_abs_self _).trans ?_
-  rw [abs_mul]
-  exact (mul_le_of_le_one_right (abs_nonneg _) (abs_onSample_le hf _)).trans
-    (abs_onSample_le hf _)
-
 /-- A character whose product is determined by the observation. -/
 theorem power_le_energy [Finite γ] (f g : α → ℝ)
     (hg : ∀ a b, h a = h b → onSample g a * onSample g b = 1) :

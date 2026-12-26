@@ -17,6 +17,15 @@ public import TopologyByExample.Forcing.Capture.Steps.Wide.StepFormula
 /-!
 # The label plan of the signed iteration
 
+Suppose that every step of a localized sequence has names for its guides,
+for their certificates and for the labels of new variables. One uniform
+formula recognizes such names, so they can be chosen for all steps in a
+single table of the extension (`exists_names_table`). From the table we
+read, in one internal set, all pairs of graphs of names related by the
+labels. This gives a plan of projections of labels between all the cuts
+(`exists_bookPlan`). It preserves Borel families, and each of its one-step
+maps reads the names chosen in the table.
+
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
 -/
@@ -699,8 +708,7 @@ theorem exists_bookPlan (s : LocalizedSequence hg ho c.requirement (rows M) c.in
       (hgerm i (mem_D hj) J W R Z X ht B)⟩
   choose W R Z X ht hn B N hsel hrep using hstep
   let L : LabelPlan s.iter ∅ Y E :=
-    { start := ZFSet.empty_subset _
-      alphabets := hY
+    { alphabets := hY
       shrink := fun {i j} I J _ h hj ↦ by
         rw [hpool i (mem_closed s.iter I fun _ hx ↦ hj (h hx)), hpool j (mem_closed s.iter J hj)]
         exact FreshPool.anti h

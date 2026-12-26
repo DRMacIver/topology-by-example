@@ -77,6 +77,11 @@ theorem pure_entry (p t i y r : ℕ) : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
     ZFSet.pair (ρ p) (ZFSet.pair (ZFSet.pair (ρ t) (ρ i)) (ρ y)) ∈ ρ r :=
   (Shape.node (.var p) (.node (.node (.var t) (.var i)) (.var y))).mem r
 
+/-- Membership of a pair nested twice on the left. -/
+theorem pure_twice (c x i y r : ℕ) : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
+    ZFSet.pair (ZFSet.pair (ZFSet.pair (ρ c) (ρ x)) (ρ i)) (ρ y) ∈ ρ r :=
+  (Shape.node (.node (.node (.var c) (.var x)) (.var i)) (.var y)).mem r
+
 /-- The graph of a primitive recursive function on pairs belongs to every
 elementary submodel containing the table of all of them. -/
 theorem ElemModel.exists_graph {V : Set ZFSet.{u}} [TransitiveModel V] {θ K : ZFSet.{u}}

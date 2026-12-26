@@ -30,19 +30,6 @@ open TransitiveModel ForcingPoset CaptureEvents CaptureIteration CaptureVertices
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}}
   {D S A B x y i p : ZFSet.{u}} {α : Requirement.{u}}
 
-/-- A varying last parameter in the assertion at an index. -/
-theorem says_family_def (Q : ForcingFamily V D) (α : Requirement.{u})
-    (hs : S ∈ V) (ha : A ∈ V) (hb : B ∈ V) (hx : x ∈ V) :
-    Definable3 V (Q.Says α S A B x) := by
-  unfold Says
-  zfdef [Q.graph, relationGraph_def Q.one_mem hs, apply_def (V := V),
-    apply_internal (V := V)]
-  exact α.forced_term (.var 3) (.var 2) (.var 6) (.var 1) (.var 0)
-    (.const (check_mem Q.one_mem hx))
-    (.app1 ((definable2_check (M := V) Q.one_mem).reindex
-      (fun | 0 => 1 | _ => 0) |>.of_iff fun _ _ ↦ Iff.rfl)
-      (fun _ h ↦ check_mem Q.one_mem h) (.var 4))
-
 /-- Internal open codes uniformly over bounded parameter sets. -/
 theorem relation_table (Q : ForcingFamily M.carrier D) (α : Requirement.{u}) (hd : D ∈ M.carrier)
     (hs : S ∈ M.carrier) {W H : ZFSet.{u}} (hw : W ∈ M.carrier) (hh : H ∈ M.carrier) :
@@ -109,18 +96,5 @@ theorem relation_table (Q : ForcingFamily M.carrier D) (α : Requirement.{u}) (h
   rw [← Q.event_iff (h u hu) hi hi' hg, eq]
   exact exists_congr fun p ↦ and_congr_right fun _ ↦ by
     simp only [event, At, Filling.pair_mem_pairSep, ZFSet.mem_singleton, hu, true_and]
-
-/-- Internal open codes for all the output relations. -/
-theorem relations (Q : ForcingFamily M.carrier D) (α : Requirement.{u}) (hd : D ∈ M.carrier)
-    (hs : S ∈ M.carrier) (ha : A ∈ M.carrier) (hb : B ∈ M.carrier) (hx : x ∈ M.carrier) :
-    ∃ E ∈ M.carrier, ∀ i, ∀ hi : i ∈ D, Code (Q.poset i hi) S (apply E i) ∧
-      ∀ G, ∀ hg : IsGeneric (Q.poset i hi) G, ∀ u,
-        u ∈ eval S (apply E i) G ↔ u ∈ S ∧ α.test (M.extend _ hg).carrier
-          (eval S (apply A i) G) (eval S (apply B i) G) x u := by
-  obtain ⟨T, ht, hT⟩ := Q.relation_table α hd hs (insert_mem ha (singleton_mem hb))
-    (singleton_mem hx)
-  exact ⟨_, apply_mem ht (pair_mem (pair_mem ha hb) hx),
-    (hT A (ZFSet.mem_insert _ _) B (ZFSet.mem_pair.mpr (.inr rfl)) x
-      (ZFSet.mem_singleton.mpr rfl)).2⟩
 
 end TopologyByExample.Forcing.ForcingFamily

@@ -42,7 +42,7 @@ theorem unique_letter {j x y : ZFSet.{u}} (hm : m ∈ ZFSet.omega)
   exact (ZFSet.mem_sep.mp hx).2.symm.trans (ZFSet.mem_sep.mp hy).2
 
 /-- A Borel word gives a decision table on the full power. -/
-theorem Words.table (h : Words V c.X (zfNat l) Y H F) (hH : Capture.Trace.Alphabet V Y H)
+theorem Words.table (h : Words V c.X (zfNat l) Y H F) (hy : Y ∈ V) (hH : CountablyMany V Y H)
     (p : ZFSet.{u}) :
     ∃ D, Table (c.forest.power l) p Y D ∧
       ∀ q j y, ZFSet.pair q (ZFSet.pair j y) ∈ D →
@@ -50,7 +50,6 @@ theorem Words.table (h : Words V c.X (zfNat l) Y H F) (hH : Capture.Trace.Alphab
   have hm := zfNat_mem_omega.{u} l
   have hv := trans (omega_mem (M := V)) hm
   have ht := tuples_mem _ c.mem_X _ hv
-  have hy := hH.values
   let E q j y := Ensures c (zfNat l) q (fibre (tuples V c.X (zfNat l)) F j y)
   have he : Definable3 V E := by
     unfold E
@@ -79,7 +78,7 @@ theorem Words.table (h : Words V c.X (zfNat l) Y H F) (hH : Capture.Trace.Alphab
     exact unique_letter hm (c.forest.mem_power.mp hq) h (hiff.mp h').2.2.2
   intro j hj q hq
   have hf := c.forest.mem_power.mp hq.mem_left
-  obtain ⟨r, hr, hrq, y, hy, h⟩ := h.decide hm hH hf hj
+  obtain ⟨r, hr, hrq, y, hy, h⟩ := h.decide hm hy hH hf hj
   exact ⟨r, c.forest.le_iff.mpr ⟨hr, hf, hrq⟩, y,
     hiff.mpr ⟨c.forest.mem_power.mpr hr, hj, hy, h⟩⟩
 
@@ -100,12 +99,12 @@ theorem def_captured (c : Construction V) (hm : m ∈ V) (hf : F ∈ V) :
 /-- Every rectangle admits a refinement and a slalom covering all the words
 on sufficiently late distinct tuples in that refinement. -/
 theorem Words.rectangle (h : Words V c.X m Y H F) (hm : m ∈ ZFSet.omega)
-    (hH : Capture.Trace.Alphabet V Y H) (hp : ZFSet.IsFunc m c.J p)
+    (hy : Y ∈ V) (hH : CountablyMany V Y H) (hp : ZFSet.IsFunc m c.J p)
     (hw : Width V w γ) (hg : Grows w) (h₁ : ∀ n, 1 ≤ w n) :
     ∃ r, ZFSet.IsFunc m c.J r ∧ Below m r p ∧
       ∃ S, Slim V Y w S ∧ ∃ α ∈ aleph1In V, Captured c m F r S α := by
   obtain ⟨l, rfl⟩ := mem_omega_iff.mp hm
-  obtain ⟨D, hd, he⟩ := h.table hH p
+  obtain ⟨D, hd, he⟩ := h.table hy hH p
   obtain ⟨r, hr, S, hs, hh⟩ := c.hits hw hg h₁ hd (c.forest.mem_power.mpr hp)
   obtain ⟨hrf, -, hrp⟩ := c.forest.le_iff.mp hr
   have hv := trans (omega_mem (M := V)) hm
@@ -126,7 +125,7 @@ theorem Words.rectangle (h : Words V c.X m Y H F) (hm : m ∈ ZFSet.omega)
     obtain ⟨ht, e⟩ := ZFSet.mem_sep.mp ht
     exact (hE _ hj _).mpr ⟨ht, e.symm ▸ hyS⟩
   refine ⟨_, hrf, hrp, _, hs, _, hβ, fun t ht ho z hz ↦ ?_⟩
-  have hf := h.value hH.values ht.1
+  have hf := h.value hy ht.1
   obtain ⟨j, hj, y, -, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hz)
   obtain ⟨α, hα, h⟩ := hb _ hj
   rw [← apply_eq_of_mem (isFunction_of_isFunc hf) hz]

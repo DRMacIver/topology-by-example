@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Capture.Steps.Wide.GoodOrder
 public import TopologyByExample.Forcing.Capture.Steps.Cone.GuideRows
 import TopologyByExample.Forcing.Capture.Steps.Cone.Preservation
 import TopologyByExample.Forcing.Capture.Iteration.Step.GuideCone
-import TopologyByExample.Forcing.Capture.Iteration.Projection.DetectCone
+import TopologyByExample.Forcing.Capture.Iteration.Projection.ColumnDetection
 import TopologyByExample.Forcing.Capture.Iteration.Locate.ProjectCone
 
 /-!

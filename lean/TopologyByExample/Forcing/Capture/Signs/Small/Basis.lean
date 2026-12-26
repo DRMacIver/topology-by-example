@@ -44,6 +44,11 @@ structure Basis (S B W v : ZFSet.{u}) : Prop extends Array S B v where
   /-- The listed variables belong to the pool. -/
   pool : ∀ ⦃t⦄, t ∈ S → ∀ n, seq v t n ∈ W
 
+/-- A basis containing all natural numbers. -/
+structure Full (S B v : ZFSet.{u}) : Prop extends Basis S B S v where
+  /-- The natural numbers are listed at each parameter. -/
+  includes : ∀ t ∈ S, ∀ i, zfNat i ∈ Set.range (seq v t)
+
 /-- The list contains each allowed configuration with support in the
 specified set of constants and the parameter. -/
 def ListsAll (F : Frame V S X B) (W D v : ZFSet.{u}) :=

@@ -73,11 +73,6 @@ def past (x : ZFSet.{u} → β → κ) (k : ℕ) : Finset κ :=
 theorem mem_past {a : κ} : a ∈ past x k ↔ ∃ n < k, ∃ i, x (zfNat n) i = a := by
   simp [past]
 
-theorem past_mono (x : ZFSet.{u} → β → κ) : Monotone (past x) := by
-  intro n m h a ha
-  obtain ⟨r, hr, i, he⟩ := mem_past.mp ha
-  exact mem_past.mpr ⟨r, hr.trans_le h, i, he⟩
-
 /-- A reduced certificate with the required frozen and omitted labels. -/
 structure Trial (L : ZFSet.{u}) (R : ZFSet.{u} → Prop) (x : ZFSet.{u} → β → κ)
     (A : Finset β) (g : β → κ) (D k : ℕ) (u : Ticket q j) : Prop where

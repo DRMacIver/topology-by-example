@@ -62,19 +62,6 @@ theorem early_row_pull (a : Algebra S B) (hs : Stored V S B) (hr : Ranked V B r)
   filter_upwards [hr.choose hr.growth hd] with δ hh f hf
   exact hh f hf (row_pull a hq (early_sub hf))
 
-/-- All natural columns of all earlier coefficient arrays are earlier. -/
-theorem early_columns (a : Algebra S B) (hs : Stored V S B) (hr : Ranked V B r) :
-    ∀ᶠ δ in clubs V, ∀ n ∈ ZFSet.omega, RowPull S (early B r δ) (fun x ↦ ZFSet.pair x n) := by
-  have hS := hs.domain
-  have hd : Definable2 V fun p g ↦ ∀ t ∈ S, ∀ z ∈ S, row g t z ↔
-      row (unpack p).1 (ZFSet.pair t (unpack p).2) z := by
-    unfold row
-    zfdef [internal_left.mem, internal_left.defn, internal_right.mem, internal_right.defn]
-  filter_upwards [hr.choose (hr.growth.product (Growth.nat V)) hd] with δ hh n hn f hf
-  have hw := hh _ (ZFSet.pair_mem_prod.mpr ⟨hf, hn⟩)
-  simp only [unpack_pair] at hw
-  exact hw (row_pull a (.pair .var (.const (a.nat hn))) (early_sub hf))
-
 /-- The substitutions needed to adjoin one parameter on either side. -/
 structure JointPull (S B E : ZFSet.{u}) (q : ZFSet.{u} → ZFSet.{u}) : Prop where
   /-- The original countable basis. -/

@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.Capture.Models.QSetNoTree
 public import TopologyByExample.Forcing.Capture.Signs.Stages.AllCuts
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeStep
 public import TopologyByExample.Forcing.Capture.Signs.Stages.FanStep
-public import TopologyByExample.Forcing.Capture.Signs.Stages.NameSteps
 public import TopologyByExample.Forcing.Capture.Signs.Stages.TreeStep
 
 /-!
@@ -45,11 +44,8 @@ variable {M : CTM.{u}}
 theorem ColumnSetup.splitCuts (c : ColumnSetup M) :
     SplitCuts M c.requirement (rows M) c.input c.X c.signs :=
   splitCuts_of_steps c (signedKind c)
-    (fun hj _ s he hin _ hi J _ _ _ hn ↦ stepNames_of_named_signed (hj := hj) s he hin hi J
-      (fun p h hW he hin hi hs hiI hZ ↦ p.stepColumn h hW he hin hi hs hiI hZ)
-      (fun D _ _ _ _ a _ hg ↦ cone_crosses D a hg)
-      (fun p h hW he hin hi hs hiI hZ hc ↦ p.stepColumn h hW he hin hi hs hiI hZ hc)
-      (fun p h _ he hin hi hs hiI hZ ↦ p.stepColumn h he hin hi hs hiI hZ) hn)
+    (fun h hw he hin hi' hsub hi ↦ .orElse (fan_solves h hw he hin hi' hsub hi)
+      (.orElse (cone_solves h hw he hin hi' hsub hi) (tree_solves h he hin hi' hsub hi)))
     fun hj _ s he _ hi J ↦ exists_named_signed (hj := hj) s he hi J
 
 end TopologyByExample.Forcing.CaptureWide

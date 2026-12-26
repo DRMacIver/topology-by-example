@@ -36,17 +36,8 @@ variable {α β U W f g x y z t a b u v j i l δ Z Y e : ZFSet.{u}}
   {F : ZFSet.{u} → ℕ → ℕ → Series ℕ} {d : ℕ} {C : ℝ}
   (p : Station V S X B)
 
-
 /-- The pool has no labels bearing the new tag. -/
 def Clear (W : ZFSet.{u}) := ∀ z ∈ W, ¬ HasTag p.k z
-
-theorem label_range (hf : Array S B f) (hx : x ∈ S) (hz : z ∈ S)
-    (hl : p.Label f x z) (hw : ∀ i, seq f x i ∈ W) :
-    z ∈ W ∨ HasTag p.k z := by
-  rcases hl with h | ⟨-, h⟩
-  · obtain ⟨i, rfl⟩ := (p.fixed_spec hf hx hz h).exists
-    exact .inl (hw _)
-  exact .inr h.hasTag
 
 /-- Arrays only need to avoid the new tag on a filter set.
 This permits extending a partial array by any default. -/

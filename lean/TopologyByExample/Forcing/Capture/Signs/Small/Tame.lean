@@ -86,32 +86,6 @@ theorem tame_test (D : Frame V S X B) (hs : Stored V S B) (d : ℕ) :
 def refineAt (D : Frame V S X B) (hs : Stored V S B) (d : ℕ) : Motive S B W n p :=
   { A with prior := A.Tame d, test := A.tame_test D hs d, nat := fun _ _ h ↦ A.nat h.1 }
 
-open Filter CaptureGuides
-
-/-- Simultaneous restrictions which hold on the filter. -/
-structure Live {U : ZFSet.{u}} (hu : Ultra V U) (t : ZFSet.{u}) (d : ℕ) : Prop where
-  /-- Every name is allowed. -/
-  pool : A.Allowed t
-  /-- The earlier conditions, degree bounds and inequalities are large. -/
-  prior : ∀ᶠ l in letters hu, A.Tame d t l
-  /-- No label is constant on the filter. -/
-  moving : ∀ i, ∀ z ∈ S, ∀ᶠ l in letters hu, atLetter (A.names i) t l ≠ z
-  /-- The coefficient bounds are large. -/
-  faint : ∀ j m, ∀ᶠ l in letters hu, ∀ s, |A.field t l j s| ≤ threshold m
-
-variable {A} {U a : ZFSet.{u}} {hu : Ultra V U} {d : ℕ}
-
-theorem Live.ready (h : A.Live hu t d) (ht : t ∈ S)
-    (D : Frame V S X B) (hs : Stored V S B)
-    (hj : ∀ R, (∀ᶠ l in letters hu, R l) → J R) : (A.refineAt D hs d).Ready J t d := by
-  refine ⟨h.pool, fun _ hl _ _ ↦ hl.2.1 _ _, fun _ hl ↦ hl.2.2, fun m ↦ hj _ ?_⟩
-  refine h.prior.and (Eventually.and ?_ (eventually_all.mpr fun j ↦ h.faint j m))
-  apply eventually_all.mpr
-  intro i
-  apply eventually_all.mpr
-  intro j
-  exact (Set.finite_Iio m).eventually_all.mpr fun k _ ↦ h.moving i _ ((A.lists j).seq_mem ht k)
-
 end Motive
 
 end TopologyByExample.Forcing.CaptureSmall

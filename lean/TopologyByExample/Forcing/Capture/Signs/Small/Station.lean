@@ -31,7 +31,6 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 
 open Germ Program CaptureGuides Levels Filter Walsh
 
-
 /-- A level together with its ultrafilter and labelling data. -/
 structure Station (V : Set ZFSet.{u}) [TransitiveModel V] (S X B : ZFSet.{u}) where
   /-- The domain of parameters. -/
@@ -84,7 +83,6 @@ variable {α β U W f g x y z t a b u v j i l δ Z Y e : ZFSet.{u}}
   {F : ZFSet.{u} → ℕ → ℕ → Series ℕ} {d : ℕ} {C : ℝ}
   (p : Station V S X B)
 
-
 /-- The index of a particular array. -/
 def key (f : ZFSet.{u}) := ZFSet.pair p.level f
 
@@ -125,21 +123,6 @@ theorem same_label (hf : Array S B f) (hg : Array S B g) (hx : x ∈ S)
 theorem fixed_spec (hf : Array S B f) (hx : x ∈ S) (hz : z ∈ S)
     (h : fixed p.Q (p.key f) x z) : ∀ᶠ i in p.filter, seq f x i = z :=
   (roll_iff p.ultra (fun _ ↦ Iff.rfl)).mpr ((p.fixed_iff hf hx hz).mp h)
-
-theorem distinct (hf : Array S B f) (hg : Array S B g) (hx : x ∈ S)
-    (hy : y ∈ S) (hz : z ∈ S) (ha : a ∈ S) (hf' : p.Label f x z) (hg' : p.Label g y a)
-    (hne : z ≠ a) : ∀ᶠ i in p.filter, seq f x i ≠ seq g y i := by
-  have hf'' := trans p.stored.tests hf.mem
-  have hg'' := trans p.stored.tests hg.mem
-  have hx' := trans p.stored.domain hx
-  have hy' := trans p.stored.domain hy
-  have hd : Definable1 V fun l ↦ atLetter f x l = atLetter g y l := by
-    unfold atLetter
-    zfdef [CaptureVertices.def_app, CaptureVertices.app_mem]
-  rcases Levels.decide p.ultra hd with he | he
-  · exact (hne (p.same_label hf hg hx hy hz ha hf' hg'
-      ((roll_iff p.ultra (fun _ ↦ Iff.rfl)).mpr he))).elim
-  exact (roll_iff p.ultra (fun _ ↦ Iff.rfl)).mpr he
 
 end Station
 

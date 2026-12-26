@@ -66,13 +66,6 @@ theorem all_sub_nat :
   obtain ⟨s, rfl⟩ := subset_pos hx
   exact h s
 
-theorem ex_sub_nat :
-    (∃ x ∈ V, x ⊆ zfNat n ∧ P x) ↔ ∃ s : Finset (Fin n), P (pack pos s) := by
-  refine ⟨?_, fun ⟨s, hp⟩ ↦ ⟨_, pack_pos_in s, pack_sub s, hp⟩⟩
-  rintro ⟨x, _, hx, hp⟩
-  obtain ⟨s, rfl⟩ := subset_pos hx
-  exact ⟨s, hp⟩
-
 theorem pack_le (hf : Function.Injective f) (hs : pack f s ∈ V) :
     HasInjectionIn V (pack f s) (zfNat n) ↔ s.card ≤ n := by
   rw [hasInjectionIn_iff_size hs (trans omega_mem (zfNat_mem_omega n)), pack_size hf,

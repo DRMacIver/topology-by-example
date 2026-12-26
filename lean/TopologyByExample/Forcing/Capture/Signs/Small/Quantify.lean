@@ -31,7 +31,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 namespace Language
 
 variable {m : Language.{u}} {R Q : Predicate.{u}}
-  {T U : Obstruction.{u}} {x y k t : ZFSet.{u}} {f g : Oracle.{u}}
+  {T U : Op.{u}} {x y k t : ZFSet.{u}} {f g : Oracle.{u}}
 
 private theorem pair_ne_empty (x y : ZFSet.{u}) : ZFSet.pair x y ≠ ∅ := by
   have : ({x} : ZFSet.{u}) ∈ ZFSet.pair x y := ZFSet.mem_pair.mpr (.inl rfl)

@@ -82,20 +82,6 @@ theorem Projects.weight [D.NeBot] (h : Projects D σ F G) (hs : Separates D σ)
   have hh := ha.cost (s.image (σ a))
   rwa [Finset.sum_image he] at hh
 
-theorem Projects.constant (h : Projects D σ F G) (hs : Separates D σ) :
-    Tendsto (fun a ↦ F a ∅) D (𝓝 (G ∅)) := by
-  refine (h ∅).congr' ?_
-  filter_upwards [hs.card ∅] with a ha
-  rw [Finset.card_empty, Finset.card_eq_zero] at ha
-  rw [ha]
-
-theorem Projects.abs_le [D.NeBot] (h : Projects D σ F G) (hs : Separates D σ)
-    (hw : ∀ᶠ a in D, ∀ m, m ≠ ∅ → |F a m| ≤ C) (m : Finset κ) (hm : m ≠ ∅) :
-    |G m| ≤ C := by
-  refine le_of_tendsto (h m).abs ?_
-  filter_upwards [hs.card m, hw] with a he ha
-  exact ha _ (fun hz ↦ hm (Finset.card_eq_zero.mp (he.symm.trans (by rw [hz]; rfl))))
-
 theorem Weight.large_finite (h : Weight G d C) (he : 0 < ε) :
     {m | ε ≤ |G m|}.Finite := by
   have hh := h.summable.tendsto_cofinite_zero.eventually_lt_const he

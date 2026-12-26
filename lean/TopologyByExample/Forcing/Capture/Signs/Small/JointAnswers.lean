@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.JointAction
-public import TopologyByExample.Forcing.Capture.Signs.Small.JointTransfer
+public import TopologyByExample.Forcing.Capture.Signs.Small.JointStation
 
 /-!
 # Reading the signs and evaluation bounds from a successful answer
@@ -78,8 +78,10 @@ theorem evaluates_small (hn : N.Correct q) {R : ZFSet.{u} → Series ℕ}
   rw [← hr _ hz]
   exact ((hn.pass ..).mp (h hs)).trans hlt
 
-/-- The realized scheme gives both row laws on each permitted pool. -/
-theorem good (hn : N.Correct q) (hu : TestFilter B D U) (ho : JointOps S B L)
+/-- One scheme realized in the guide gives both row laws, when the columns of
+the available tables are available. -/
+theorem good (hn : N.Correct q) (hu : TestFilter B D U)
+    (ho : ∀ n ∈ ZFSet.omega, RowPull S L fun x ↦ ZFSet.pair x n)
     (ha : Answer N S B D L (arraysOn S B S) p.s p.w q k Y Z U p.E p.Q p.c)
     (hZ : Z ∈ B) (hw : W ∈ L) (hω : ZFSet.omega ⊆ W) (hy : W ⊆ Y) :
     p.Good L W Z := by
@@ -101,7 +103,7 @@ theorem good (hn : N.Correct q) (hu : TestFilter B D U) (ho : JointOps S B L)
     simp only [Literal, unpack_pair] at hl
     exact hl.mono fun _ h ↦ (h (supported_iff.mpr hs) hm).trans hw'
   intro v hv hv' e he t ht n d C hw' hd
-  obtain ⟨g, hg, heq⟩ := (ho.column _ (zfNat_mem_omega n)).series p.frame he
+  obtain ⟨g, hg, heq⟩ := (ho _ (zfNat_mem_omega n)).series p.frame he
   refine p.evaluates_small (e := g) hn (fun _ hz ↦ heq _ (p.frame.alg.pair ht hz))
     hw' hd fun d hd n hn ↦ ?_
   exact Requires.large ((hh W hw hω hy v hv (Check.basis_iff.mpr hv')).2 g hg d hd n hn t ht)

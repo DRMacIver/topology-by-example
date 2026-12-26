@@ -115,10 +115,6 @@ theorem avg_mask_mul (e : β → Bool) (hx : Set.InjOn x s)
     simp only [prob, pow_one]
     ring
 
-theorem avg_mask (e : β → Bool) (hx : Set.InjOn x s) :
-    (fair ι).avg (mask s x e) = prob s.card := by
-  simpa using avg_mask_mul (f := fun _ ↦ 1) e hx (fun _ _ _ ↦ rfl)
-
 /-- The deviation from the fair probability of this mask. -/
 def error (s : Finset β) (x : β → ι) (e : β → Bool) (z : ι → Bool) :=
   mask s x e z - prob s.card

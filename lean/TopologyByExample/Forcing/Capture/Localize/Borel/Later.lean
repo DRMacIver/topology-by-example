@@ -29,7 +29,9 @@ open TransitiveModel CaptureTraces
 
 open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureRecurrence
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+section
+
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {R : Requirement.{u}}
   {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L y z v c x U : ZFSet.{u}}
   {G H : Set ZFSet.{u}} {K : C.Iter f δ} {I : C.Iter f i}
 
@@ -56,7 +58,7 @@ theorem coverage (h : Cuts M.carrier i δ x) (ho : δ.IsOrdinal) :
 theorem later_match (h : Cuts M.carrier i δ x) (hs : C.Pattern i s)
     (hp : C.Valid δ p) (hi : i ∈ M.carrier)
     (hc : ∀ k ∈ dom p, ∃ n ∈ ZFSet.omega, k ∈ apply x n) :
-    ∃ n ∈ ZFSet.omega, Matches (apply x n) δ s p := by
+    ∃ n ∈ ZFSet.omega, Matches (apply x n) δ s p C.indices := by
   have hu := dom_mem hp.mem
   have hv := sdiff_mem hu hi
   have hsub : dom p ⊆ C.κ := hp.dom_eq ▸ C.sys.dom_subset hp.pattern
@@ -76,6 +78,12 @@ theorem later_match (h : Cuts M.carrier i δ x) (hs : C.Pattern i s)
     exact hk' (he k ⟨a, b, hv, hb, hne⟩)
   rw [hab]
   exact hys hb
+
+end
+
+variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+  {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L y z v c x U : ZFSet.{u}}
+  {G H : Set ZFSet.{u}} {K : C.Iter f δ} {I : C.Iter f i}
 
 /-- A seen event has a witness with domain covered by the chosen cuts. -/
 theorem covered_witness (h : Cuts M.carrier i δ x)

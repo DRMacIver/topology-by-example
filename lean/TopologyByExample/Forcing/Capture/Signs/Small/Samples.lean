@@ -35,17 +35,6 @@ theorem avg_bit (a : α) : m.avg (fun b ↦ bit (b = a)) = m.wt a := by
     simp [hne]
   · simp
 
-theorem avg_bit_mul (a : α) (f : α → ℝ) :
-    m.avg (fun b ↦ bit (b = a) * f b) = m.wt a * f a := by
-  rw [avg, Finset.sum_eq_single a]
-  · simp
-  · intro b _ hne
-    simp [hne]
-  · simp
-
-theorem prod_at (i : Fin r) (f : Fin r → ℝ) :
-    (∏ j, if j = i then f j else 1) = f i := by simp
-
 /-- Test two separate draws from a sample. -/
 theorem avg_sample_mul {i j : Fin r} (hne : i ≠ j) (f g : α → ℝ) :
     (m.sample r).avg (fun a ↦ f (a i) * g (a j)) = m.avg f * m.avg g := by

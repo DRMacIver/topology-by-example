@@ -34,8 +34,6 @@ variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
 
 /-- The hypotheses on one-step maps over a fixed interval. -/
 structure LabelPlan (K : C.Iter f δ) (o Y E : ZFSet.{u}) where
-  /-- Initial cut. -/
-  start : o ⊆ δ
   /-- The ground sequence of alphabets. -/
   alphabets : Y ∈ M.carrier
   /-- All labels of a later alphabet are available earlier. -/

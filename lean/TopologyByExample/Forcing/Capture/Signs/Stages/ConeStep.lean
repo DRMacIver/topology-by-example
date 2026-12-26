@@ -12,7 +12,7 @@ public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeChart
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeCross
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeGood
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeReadings
-public import TopologyByExample.Forcing.Capture.Signs.Stages.StepColumn
+public import TopologyByExample.Forcing.Capture.Signs.Stages.NameSteps
 
 /-!
 # A cone step of the iteration
@@ -174,10 +174,9 @@ section
 
 variable (p : ConeColumn c D i W R)
   (hin : IsInjection I (aleph1In M.carrier) e) (hi : i ∈ I)
-  (hz : ∀ k ∈ aleph1In M.carrier, ∀ F ∈ V.carrier, F ⊆ ZFSet.prod D.poset.P
-    (stagePool c.S c.spec.w e (insert i i)) → ∀ y ∈ stagePool c.S c.spec.w e i,
-      LabelAt Z k F y ↔ ConeEntry V.carrier D.poset.P c.S (tests V.carrier c.X c.S)
-        (stagePool c.S c.spec.w e (insert i i)) R c.spec.w e i k F y)
+  (hz : ReadsLabels V.carrier (aleph1In M.carrier) D.poset.P c.S c.spec.w e i Z
+    (ConeEntry V.carrier D.poset.P c.S (tests V.carrier c.X c.S)
+      (stagePool c.S c.spec.w e (insert i i)) R c.spec.w e i))
 
 include p hin hi hz
 
@@ -195,11 +194,7 @@ theorem respects {θ N j δ k : ZFSet.{u}} (a : ReadyModel c V e i W R Z D.poset
   have hRk := hm.lookup a.certificates hkN
   have hg := f.vertex (apply_mem_codomain c.spec.distinct.1 hk)
   have hκ := tag.mem f c.spec.distinct hin hi hg
-  have hii : insert i i ⊆ j := fun x hx ↦
-    (ZFSet.mem_insert_iff.mp hx).elim (fun h ↦ h ▸ a.proper) fun h ↦ a.below h
-  have hT := hm.pool_mem (X := c.X) a.space a.number a.stages
-    (hm.insert a.current a.current) (a.here.one.symm ▸ c.spec.distinct.1)
-    (a.here.one.symm ▸ a.inj.1) hii
+  have hT := a.next_pool
   have hTS : stagePool c.S c.spec.w e (insert i i) ⊆ c.S := ZFSet.sep_subset
   obtain ⟨B, hWN, hvN, hfN⟩ := D.exists_basis h hs a.here.full.fresh a.here.full.ccc ha a.forcing
     a.space a.algebra hT hTS (FreshPool.naturals fun _ hn ↦ h.domain.nat hn) hA hE.labels
@@ -260,27 +255,32 @@ theorem respects {θ N j δ k : ZFSet.{u}} (a : ReadyModel c V e i W R Z D.poset
     _).eventually (gt_mem_nhds (h₅.trans_lt h₁)))).exists
   exact lt_asymm h₆ h₇
 
-end
-
 /-- The order of a positive cone, with its guides and labels, is a step of the iteration. -/
-theorem stepColumn (p : ConeColumn c D i W R) (h : Prefix M V c.X c.S) (_ : W ∈ V.carrier)
-    (he : e ∈ M.carrier) (hin : IsInjection I (aleph1In M.carrier) e) (hi' : i ∈ M.carrier)
-    (hsub : i ⊆ I) (hi : i ∈ I)
-    (hz : ∀ k ∈ aleph1In M.carrier, ∀ F ∈ V.carrier, F ⊆ ZFSet.prod D.poset.P
-      (stagePool c.S c.spec.w e (insert i i)) → ∀ y ∈ stagePool c.S c.spec.w e i,
-        LabelAt Z k F y ↔ ConeEntry V.carrier D.poset.P c.S (tests V.carrier c.X c.S)
-          (stagePool c.S c.spec.w e (insert i i)) R c.spec.w e i k F y)
-    (hc : ∀ {θ N j δ : ZFSet.{u}}, ReadyModel c V e i W R Z D.poset θ N j δ →
-      ∀ G, ∀ hg : IsGeneric D.poset G,
-        c.Passing (V.extend _ hg) (genericSubmodel D.poset N G) e (insert i i) δ) :
-    StepColumn c V e i W R Z D.poset where
+theorem stepColumn (h : Prefix M V c.X c.S) (he : e ∈ M.carrier) (hi' : i ∈ M.carrier)
+    (hsub : i ⊆ I) : StepColumn c V e i W R Z D.poset where
   cover := p.cover
   ccc := D.ccc h.full.ccc
-  law _ hk := p.labelLaw h he hin hi' hsub hi hk (hz _ hk)
-  borel _ hk := p.borelLabels h he hin hi' hi hk (hz _ hk)
+  law _ hk := p.labelLaw h he hin hi' hsub hi hk hz
+  borel _ hk := p.borelLabels h he hin hi' hi hk hz
   respects a _ hk hkN := p.respects hin hi hz a hk hkN
-  crosses a := .inl (hc a)
+  crosses a := .inl fun _ hg ↦ cone_crosses D a hg
+
+end
 
 end CaptureWide.ConeColumn
+
+/-- The cone orders have labels read by their formula, with all the properties of a step. -/
+theorem CaptureWide.cone_solves {M V : CTM.{u}} {c : ColumnSetup M} {e i W I : ZFSet.{u}}
+    (h : Prefix M V c.X c.S) (hw : W ∈ V.carrier) (he : e ∈ M.carrier)
+    (hin : IsInjection I (aleph1In M.carrier) e) (hi' : i ∈ M.carrier) (hsub : i ⊆ I)
+    (hi : i ∈ I) : (StepKind.cone c.spec.device).Solves c V e i W := by
+  intro A ha R hr hc Z hz
+  change ConeRows _ c.spec.device c.X c.S (generated _ c.S (seeds M.carrier c.X c.S))
+    (aleph1In M.carrier) c.spec.w c.spec.q c.spec.H i W A R at hc
+  rw [← h.gen, ← h.one] at hc
+  obtain ⟨n, D, rfl, p⟩ := c.coneColumn h hw ha hr hc
+  refine ⟨_, p.stepColumn hin hi ?_ h he hi' hsub⟩
+  rw [h.gen]
+  exact hz
 
 end TopologyByExample.Forcing

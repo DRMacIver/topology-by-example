@@ -30,7 +30,6 @@ namespace TopologyByExample.Forcing.CaptureWide
 
 open TransitiveModel
 
-
 open CapturePatterns CaptureIteration CaptureStart CaptureTraces CaptureFrame
 
 /-- All parameters of the iteration, including its sign assignment. -/
@@ -75,7 +74,7 @@ theorem prepare (hd : DiamondIn M.carrier)
   obtain ⟨H, hH⟩ := CaptureSmall.exists_markerSchedule hd D.domain hw hr.mem
   obtain ⟨N, q, hq, hn⟩ := CaptureSmall.Program.Device.prepare (b.frame h.sections) (b.stored h.ch)
   obtain ⟨m, hm⟩ := exists_numbering M.carrier
-  exact ⟨X, S, h, hf, b, ⟨D, b.seed_basis, P, L, hL, N, q, hq, hn, w, hw, hi, H, hH.mem⟩,
+  exact ⟨X, S, h, hf, b, ⟨D, P, L, hL, N, q, hq, hn, w, hw, hi, H, hH.mem⟩,
     r, Z, hr, hH, m, hm, d, hc⟩
 
 /-- The successor rule read by the recursion. -/
@@ -95,6 +94,5 @@ theorem history (h : SplitCuts M c.requirement (rows M) c.input c.X c.signs) :
       s.parameter) g.mem (Full.initial g c.fresh) g.localizes c.calendar g.ch c.origin.mem h
 
 end ColumnSetup
-
 
 end TopologyByExample.Forcing.CaptureWide

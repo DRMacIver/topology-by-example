@@ -12,9 +12,8 @@ public import TopologyByExample.Forcing.Capture.Signs.Small.Probe
 # Projecting a sequence of polynomials
 
 The sequence uses a common list of variables. Representatives of their
-germs transport all its columns simultaneously. On the actual labels
-the projected series agree for all choices of representatives and
-compose through every intermediate cut.
+germs transport all its columns simultaneously. Projections compose
+through every intermediate cut.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -58,17 +57,6 @@ theorem transfer (h : Projection A x v F u G)
     ∃ p : Probe ℕ, p.tests = G ∧ p.degree = d ∧ p.cost = C ∧ p.budget = L :=
   Probe.transfer (F := F) h.reps.distinct.separates h.projects hw hl
 
-/-- On the actual labels each output polynomial is unique. -/
-theorem canonical (h : Projection A x v F u G) (k : Projection A x v F w K) (n : ℕ) :
-    carry u (G n) = carry w (K n) :=
-  h.reps.canonical k.reps (h.projects n) (k.projects n) (h.tight n) (k.tight n)
-
-/-- Hence the evaluations agree even for an external assignment of signs. -/
-theorem value_eq (h : Projection A x v F u G) (k : Projection A x v F w K)
-    (z : ZFSet.{u} → Bool) (n : ℕ) :
-    value (G n) (z ∘ u) = value (K n) (z ∘ w) := by
-  rw [← value_carry, ← value_carry, h.canonical k]
-
 variable {B : GermMap g U S} {r : R.Generics → ℕ ↪ ZFSet.{u}}
   {J : R.Generics → ℕ → Series ℕ}
 
@@ -86,14 +74,6 @@ theorem comp (h : Projection (A.comp B) x r J u G)
     .of_forall fun y ↦ ⟨(i y).reps⟩
   exact hs.canonical (h.reps.monomial_comp hi o.reps)
     (.of_forall fun y ↦ (i y).tight n) (o.tight n) (h.reps.inner_decides hi) (h.tight n)
-
-/-- An external evaluation bound passes through a composite exactly as
-through the two individual projections. -/
-theorem value_comp (h : Projection (A.comp B) x r J u G)
-    (i : ∀ y, Projection B y r J (v y) (F y)) (o : Projection A x v F w K)
-    (z : ZFSet.{u} → Bool) (n : ℕ) :
-    value (G n) (z ∘ u) = value (K n) (z ∘ w) := by
-  rw [← value_carry, ← value_carry, h.comp i o]
 
 end Projection
 

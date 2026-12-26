@@ -81,20 +81,4 @@ theorem Decides.eventual (hd : m.Decides D)
 
 end Language
 
-/-- A measurable ultrafilter on the naturals decides configuration tests. -/
-theorem Germ.decisions {m : Language.{u}} {V : Set ZFSet.{u}} [TransitiveModel V]
-    {U : ZFSet.{u}} (hs : Stored V m.space m.tests) (hu : CaptureGuides.Ultra V U)
-    (hm : Measurable m.space m.tests U) : m.Decides (letters hu) where
-  points := (natural hu).mono fun _ hl ↦ m.alg.nat hl
-  decide Q hq := by
-    have he := trans hs.tests hq.test
-    have hv := TransitiveModel.inter_mem he omega_mem
-    have hh (z) (hz : z ∈ ZFSet.omega) :
-        z ∈ ZFSet.sep Q m.space ∩ ZFSet.omega ↔ Q z := by
-      rw [ZFSet.mem_inter, and_iff_left hz, ZFSet.mem_sep, and_iff_right (m.alg.nat hz)]
-    refine (decides hu hv (fun _ h ↦ (ZFSet.mem_inter.mp h).2)).imp ?_ ?_
-    · exact fun h ↦ (h.and (natural hu)).mono fun _ hp ↦ (hh _ hp.2).mp hp.1
-    exact fun h ↦ (h.and (natural hu)).mono fun _ hp ↦ mt (hh _ hp.2).mpr hp.1
-  limits := hm
-
 end TopologyByExample.Forcing.CaptureSmall

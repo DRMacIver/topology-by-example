@@ -10,8 +10,9 @@ public import TopologyByExample.Forcing.Capture.Signs.Small.Specification
 /-!
 # Serving the signed stages
 
-The hypotheses on traces and localization in a proper prefix give
-both kinds of guides. Tree guides may select any prescribed node.
+The trace chain condition and localization at an earlier stage give fan
+guides. When the request is a function, they predict it; otherwise
+they meet the prescribed columns.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -53,17 +54,6 @@ variable {k α : ZFSet.{u}} (h : Base V X S) (F : Frame V S X (tests V X S))
   (he : tests V X S = generated V S A) (hl : Localizes M V S (tests V X S)) (hj : j ∈ V)
 
 include h F hs hcc hmv h₁ he hl hj
-
-theorem serve_tree (ht : CaptureGuides.Levels V (aleph1In V) π)
-    (hη : η ∈ aleph1In V) (hα : α ∈ aleph1In V) (hk : k ∈ ZFSet.omega) :
-    ∃ R ∈ V, Family V S (tests V X S) (aleph1In V) π inhabited (restrict R (aleph1In V)) ∧
-      HasLists M V S (tests V X S) (aleph1In V) (restrict R (aleph1In V)) ∧
-      ({k} : ZFSet.{u}) ∈ apply R α ∧ treeAux s.device V R s.key j π η := by
-  have hη' := trans aleph1In_mem hη
-  have hJ := apply_mem (hmv s.rows) (pair_mem hj (apply_mem (hmv s.vertices) hη'))
-  obtain ⟨R, hr, hh, hL, h₀, hz⟩ := Levels.tree_at h F hs hcc hmv hl (hmv s.num) s.accurate
-    hJ (hmv s.vertices) (h₁.symm ▸ s.distinct) ht hα hk
-  exact ⟨_, hr, hh, hL, h₀, (s.tree_read hmv h₁ he hj hη').mpr hz⟩
 
 theorem serve_fan (hv : s.params.Valid V) (hw : W ∈ V) (ht : t ∈ V) :
     ∃ R ∈ V, NodeFilter M V S (tests V X S) (apply R ∅) ∧ fanAux s.device V R s.key j W t := by

@@ -52,14 +52,10 @@ structure StageModel (c : ColumnSetup M) (V : CTM.{u}) (θ N e j i δ : ZFSet.{u
   model : CountableElemModel V.carrier θ N
   /-- The height of the submodel. -/
   height : N ∩ aleph1In V.carrier = δ
-  /-- The parameters of the iteration belong to the submodel. -/
-  vertices : c.X ∈ N
   /-- The configurations belong to the submodel. -/
   space : c.S ∈ N
   /-- The numbering of the vertices belongs to the submodel. -/
   number : c.spec.w ∈ N
-  /-- The code of the device belongs to the submodel. -/
-  device : c.spec.q ∈ N
   /-- The schedule of markers belongs to the submodel. -/
   schedule : c.spec.H ∈ N
   /-- The numbering of the stems belongs to the submodel. -/
@@ -68,23 +64,14 @@ structure StageModel (c : ColumnSetup M) (V : CTM.{u}) (θ N e j i δ : ZFSet.{u
   primitives : PartitionTight.primSet ∈ N
   /-- The test algebra belongs to the submodel. -/
   algebra : tests V.carrier c.X c.S ∈ N
-  /-- The numbering of the stages belongs to the original ground. -/
-  ground : e ∈ M.carrier
   /-- The numbering of the stages belongs to the submodel. -/
   stages : e ∈ N
   /-- Different stages have different numbers. -/
   inj : IsInjection j (aleph1In M.carrier) e
-  /-- The cut is a proper one. -/
-  cut : j ∈ aleph2In M.carrier
   /-- The current stage belongs to the submodel. -/
   current : i ∈ N
   /-- The current stage is at or before the cut. -/
   below : i ⊆ j
-
-/-- The sets of natural numbers in the submodel are closed under arithmetical definitions. -/
-theorem StageModel.arith {c : ColumnSetup M} {V : CTM.{u}} {θ N e j i δ : ZFSet.{u}}
-    (h : StageModel c V θ N e j i δ) : PartitionTight.ArithModel V.carrier θ N :=
-  ⟨⟨h.model.mem, h.model.regular, h.model.large, h.model.toIsCountableElemSubmodel⟩, h.primitives⟩
 
 /-- The schedule at stage `i` predicts the tag of every guide, the tags to avoid
 and the signs. This is the instance of `Markers` at one stage. -/

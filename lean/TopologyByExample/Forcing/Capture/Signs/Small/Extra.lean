@@ -29,7 +29,6 @@ open TransitiveModel PartitionForcing Capture.Trace
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 
-
 open TreePoset CreatureQSet
 open CaptureFormula (With4 with4_iff Auxiliary)
 
@@ -73,12 +72,5 @@ theorem data (hmv : M ⊆ V) (hL : Letters M L) (hv : D.Valid V) (hy : Y ∈ V) 
     Data V L D.x Y := by
   refine ⟨hL.lift hmv, ⟨hmv D.family.mem, ?_, ?_, ?_⟩, hv.avoiding, hy⟩ <;> rw [hv.aleph1]
   exacts [D.family.sub, D.family.val, D.family.diff]
-
-/-- Solve a coding slot assuming the localization and trace hypotheses. -/
-theorem node_extra (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
-    (hl : Localizes M V S B) (hL : Letters M L) (hv : D.Valid V) (hy : Y ∈ V) :
-    ∃ U, NodeFilter M V S B U ∧ Extra V U (token M L D.x) Y := by
-  obtain ⟨U, hu, hc⟩ := (data hmv hL hv hy).node hmv F hs hl
-  exact ⟨U, hu, (extra_iff hmv hv.aleph1 hL D.family.mem).mpr hc⟩
 
 end TopologyByExample.Forcing.CaptureSmall

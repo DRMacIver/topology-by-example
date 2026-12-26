@@ -117,10 +117,6 @@ variable {F : ZFSet.{u} → ZFSet.{u} → ℕ → Series ℕ}
 def chosen (F : ZFSet.{u} → ZFSet.{u} → ℕ → Series ℕ) (t z : ZFSet.{u}) :=
   selectVar id (F t z)
 
-/-- Take the selected position at the first occurrence of each output label. -/
-def substitute (F : ZFSet.{u} → ZFSet.{u} → ℕ → Series ℕ) (b u t z : ZFSet.{u}) (i : ℕ) :=
-  chosen F t z (source b u t i)
-
 theorem chosen_code [Numerical m]
     (h : m.Expansion fun w _ ↦ F (unpack w).1 (unpack w).2) :
     m.Fn fun w _ ↦ chosen F (unpack w).1 (unpack w).2 := by
@@ -128,11 +124,6 @@ theorem chosen_code [Numerical m]
     Expansion.selectVar (F := fun w _ (_ : ℕ) ↦ F (unpack w).1 (unpack w).2)
       (u := fun _ _ _ ↦ id) (h.comp Simple.id.snd.fn) Simple.id.snd.fn
   exact hv.pull ((Simple.const 0).pair Simple.id)
-
-/-- The field with its new substitution is arithmetic on pairs. -/
-theorem joint_field [Numerical m] (h : m.Expansion fun w _ ↦ F (unpack w).1 (unpack w).2)
-    (hu : Enumerates m.space m.tests b u) : m.JointField F (substitute F b u) :=
-  ⟨h, (chosen_code (F := F) h).comp (Enumerates.source_code (m := m) hu).first⟩
 
 end Germ
 

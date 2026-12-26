@@ -7,7 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Stages.StepColumn
 public import TopologyByExample.Forcing.Capture.Signs.Models.ExamBook
-public import TopologyByExample.Forcing.Capture.Steps.Wide.LocalizedSequence
+public import TopologyByExample.Forcing.Capture.Steps.Wide.ColumnLift
+public import TopologyByExample.Forcing.Capture.Steps.Wide.ColumnTask
 public import TopologyByExample.Forcing.Capture.Signs.Germs.BorelSteps
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.SuccessorGerms
 public import TopologyByExample.Forcing.Boolean.GuidedIter.GoodParameters
@@ -35,6 +36,23 @@ open TransitiveModel Elementary CaptureFrame CaptureSmall CaptureIteration Captu
 open CaptureIteration.Plan GuidedIter
 
 variable {M : CTM.{u}} {G : Set ZFSet.{u}} {i j f e : ZFSet.{u}}
+
+/-- Every stage up to the cut is a prefix of the iteration. -/
+theorem LocalizedSequence.here {c : ColumnSetup M} {hj : j ∈ aleph2In M.carrier}
+    {hg : IsGeneric (prep (trans aleph2In_mem hj) true) G}
+    (s : LocalizedSequence hg (isOrdinal_aleph2In.mem hj) c.requirement (rows M) c.input c.X f)
+    (hij : i ⊆ j) (I : (widePlan hg (isOrdinal_aleph2In.mem hj)).Iter f i) {y : Set ZFSet.{u}}
+    (hy : IsGeneric I.poset y) : Prefix M ((M.extend _ hg).extend _ hy) c.X c.S := by
+  have hjo := isOrdinal_aleph2In.mem hj
+  have hjM : j ∈ M.carrier := trans aleph2In_mem hj
+  have hv : CaptureStart.FixedCounts M.carrier (M.extend _ hg).carrier :=
+    ⟨subset_genericExtension _ hg.one_mem, CapturePatterns.noNew hjM true _ hg⟩
+  have hi : i ∈ aleph2In M.carrier := by
+    rcases (I.ord.subset_iff_eq_or_mem hjo).mp hij with rfl | h
+    · exact hj
+    exact isOrdinal_aleph2In.isTransitive _ hj h
+  exact (column_service c.spec c.base c.numbering).atPrefix hv c.initial.ch hi
+    (s.localizing.cut I hij) hy
 
 /-- Names for the guides, certificates and labels at the last coordinate of `J`,
 with all the properties of one step in every generic extension of the prefix. -/

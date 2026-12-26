@@ -12,7 +12,7 @@ public import TopologyByExample.Forcing.Capture.Steps.Wide.GoodFan
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeCross
 public import TopologyByExample.Forcing.Capture.Signs.Stages.FanTransfer
 public import TopologyByExample.Forcing.Capture.Signs.Stages.GoodStations
-public import TopologyByExample.Forcing.Capture.Signs.Stages.StepColumn
+public import TopologyByExample.Forcing.Capture.Signs.Stages.NameSteps
 
 /-!
 # The fan step of the signed iteration
@@ -59,10 +59,9 @@ section Model
 
 variable (p : FanColumn c F i W R) (hw : W ∈ V.carrier) (he : e ∈ M.carrier)
   (hin : IsInjection I (aleph1In M.carrier) e) (hi' : i ∈ M.carrier) (hsub : i ⊆ I) (hi : i ∈ I)
-  (hz : ∀ k ∈ aleph1In M.carrier, ∀ E ∈ V.carrier, E ⊆ ZFSet.prod F.poset.P
-    (stagePool c.S c.spec.w e (insert i i)) → ∀ y ∈ stagePool c.S c.spec.w e i,
-      LabelAt Z k E y ↔ FanEntry V.carrier F.poset.P c.m W c.S (tests V.carrier c.X c.S)
-        (stagePool c.S c.spec.w e (insert i i)) (aleph1In V.carrier) c.spec.w e i R k E y)
+  (hz : ReadsLabels V.carrier (aleph1In M.carrier) F.poset.P c.S c.spec.w e i Z
+    (FanEntry V.carrier F.poset.P c.m W c.S (tests V.carrier c.X c.S)
+      (stagePool c.S c.spec.w e (insert i i)) (aleph1In V.carrier) c.spec.w e i R))
   {θ N j δ : ZFSet.{u}} (a : ReadyModel c V e i W R Z F.poset θ N j δ)
 
 include hsub hz a in
@@ -120,28 +119,35 @@ theorem respects {k : ZFSet.{u}} (hk : k ∈ aleph1In M.carrier) :
     (p.within hw he hin hi' hi a)
     (trans (tests_mem h.base.mem_X h.base.mem_S) a.signs_mem)
     ((c.numbering.mono h.sub).stem_at k) (fun q ↦ @hr q)
-    (p.laws h hw he hin hi' hsub hi hk (hz k hk)).1 (hz k hk) hA hE hAE ht g hw' hv
+    (p.laws h hw he hin hi' hsub hi hk hz).1 (hz k hk) hA hE hAE ht g hw' hv
 
-end Model
-
+include p hw he hin hi' hsub hi hz in
 /-- A fan step has all the properties used by the iteration. -/
-theorem stepColumn (p : FanColumn c F i W R) (h : Prefix M V c.X c.S) (hw : W ∈ V.carrier)
-    (he : e ∈ M.carrier) (hin : IsInjection I (aleph1In M.carrier) e) (hi' : i ∈ M.carrier)
-    (hsub : i ⊆ I) (hi : i ∈ I)
-    (hz : ∀ k ∈ aleph1In M.carrier, ∀ E ∈ V.carrier, E ⊆ ZFSet.prod F.poset.P
-      (stagePool c.S c.spec.w e (insert i i)) → ∀ y ∈ stagePool c.S c.spec.w e i,
-        LabelAt Z k E y ↔ FanEntry V.carrier F.poset.P c.m W c.S (tests V.carrier c.X c.S)
-          (stagePool c.S c.spec.w e (insert i i)) (aleph1In V.carrier) c.spec.w e i R k E y) :
-    StepColumn c V e i W R Z F.poset where
+theorem stepColumn (h : Prefix M V c.X c.S) : StepColumn c V e i W R Z F.poset where
   cover := p.cover h
   ccc := isSigmaCentredIn_implies_hasCCC _ F.isSigmaCentred
-  law k hk := (p.laws h hw he hin hi' hsub hi hk (hz k hk)).1
-  borel k hk := (p.laws h hw he hin hi' hsub hi hk (hz k hk)).2
+  law _ hk := (p.laws h hw he hin hi' hsub hi hk hz).1
+  borel _ hk := (p.laws h hw he hin hi' hsub hi hk hz).2
   respects a _ hk _ := p.respects hw he hin hi' hsub hi hz a hk
   crosses a := .inr fun q hq ↦ by
     obtain ⟨k, hk, hm⟩ := p.exists_guide h hq
     exact ⟨k, a.model.toElemModel.omega_sub hk, omega_subset_aleph1In hk, hm⟩
 
+end Model
+
 end FanColumn
+
+/-- The fan orders have labels read by their formula, with all the properties of a step. -/
+theorem fan_solves (h : Prefix M V c.X c.S) (hw : W ∈ V.carrier) (he : e ∈ M.carrier)
+    (hin : IsInjection I (aleph1In M.carrier) e) (hi' : i ∈ M.carrier) (hsub : i ⊆ I)
+    (hi : i ∈ I) : (StepKind.fan c.spec.device).Solves c V e i W := by
+  intro A ha R hr hc Z hz
+  change FanCertificates _ c.spec.device c.m c.S (generated _ c.S (seeds M.carrier c.X c.S))
+    CaptureGuides.flat c.spec.w c.spec.q c.spec.H i W A R at hc
+  rw [← h.gen] at hc
+  obtain ⟨F, rfl, p⟩ := c.fanColumn h hw ha hr hc
+  refine ⟨_, p.stepColumn hw he hin hi' hsub hi ?_ h⟩
+  rw [h.gen, h.one]
+  exact hz
 
 end TopologyByExample.Forcing.CaptureWide

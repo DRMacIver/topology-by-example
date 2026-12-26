@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Formula.Classes
 public import TopologyByExample.Forcing.Capture.Signs.Small.Big
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 
@@ -29,7 +30,7 @@ open TransitiveModel PartitionForcing Capture.Trace
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 
-open Filter CreatureQSet
+open Filter CreatureQSet CaptureFormula
 
 variable {L x Y a i t : ZFSet.{u}} {R : ZFSet.{u} → Prop} {q d j : ℕ}
 
@@ -99,11 +100,6 @@ def Often (S L : ZFSet.{u}) (R : ZFSet.{u} → Prop) : Prop :=
   ∀ n ∈ ZFSet.omega, ∃ q ∈ ZFSet.omega, n ∈ q ∧ ∃ d ∈ ZFSet.omega,
     ∀ k ∈ ZFSet.omega, ∃ j ∈ ZFSet.omega, k ∈ j ∧
       ∃ t ∈ S, Candidate S L R (ZFSet.pair q d) j t
-
-theorem all_nat {P : ZFSet.{u} → Prop} : (∀ i ∈ ZFSet.omega, P i) ↔ ∀ n, P (zfNat n) := by
-  refine ⟨fun h n ↦ h _ (zfNat_mem_omega n), fun h i hi ↦ ?_⟩
-  obtain ⟨n, rfl⟩ := mem_omega_iff.mp hi
-  exact h n
 
 omit [TransitiveModel V] in
 theorem has_iff (h : Domain S) (hL : Letters V L) :

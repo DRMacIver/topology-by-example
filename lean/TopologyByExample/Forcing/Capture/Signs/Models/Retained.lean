@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Models.Retain
+public import TopologyByExample.Forcing.Capture.Signs.Small.Selecting
 public import TopologyByExample.Forcing.Capture.Signs.Small.PolynomialProjection
 public import TopologyByExample.Forcing.Capture.Signs.Small.ProjectScalar
 

@@ -69,15 +69,6 @@ theorem upper_iff {u : I.augmented.Generics → ℝ} {v : J.augmented.Generics �
   exact ⟨fun h G hg hw ↦ (he' ⟨G, hg⟩).mpr (h _ ((hh ⟨G, hg⟩).mpr hw)),
     fun h x hx ↦ (he' x).mp (h _ x.property ((hh x).mp hx))⟩
 
-/-- The same assertion with an actual matching upper condition. -/
-theorem of_matching {u : I.augmented.Generics → ℝ} {v : J.augmented.Generics → ℝ} {b : ℝ}
-    (h : a.Upper u v b) (x : I.poset.Generics)
-    (hT : T ∈ M.carrier) (ht : t ∈ T) (hf : Code J.augmented T F)
-    (hv : ∀ y, Happens F y.val t → v y ≤ b) (hw : J.Witness i x.val s F t) :
-    u (a.point x) ≤ b :=
-  h x (((a.answers.eventually_pattern a.sub a.pattern (a.sound.cut a.sub) x hT ht hf).mpr hw).mono
-    hv)
-
 end Segment
 
 end TopologyByExample.Forcing.CaptureIteration.Plan

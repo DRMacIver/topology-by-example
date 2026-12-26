@@ -60,11 +60,6 @@ theorem vanish {f g : ℕ → ℝ} (hg : Tendsto g atTop (𝓝 0))
   have hh : Tendsto (fun n ↦ -g n) atTop (𝓝 0) := by simpa using hg.neg
   exact hh.squeeze hg (fun n ↦ (abs_le.mp (h n)).1) (fun n ↦ (abs_le.mp (h n)).2)
 
-/-- A row accepts a coefficientwise limit when evaluations reach its value
-up to arbitrarily small losses on arbitrarily late terms. -/
-def Accept (z : κ → Bool) (F : ℕ → Series κ) (f : Series κ) : Prop :=
-  ∀ a < value f z, ∃ᶠ n in atTop, a < value (F n) z
-
 /-- One test of the sign assignment by a converging sequence of bounded series. -/
 structure Challenge (κ : Type*) where
   /-- Sequence of polynomials. -/
@@ -75,9 +70,6 @@ structure Challenge (κ : Type*) where
   limit : ∀ a, Tendsto (fun n ↦ tests n a) atTop (𝓝 (target a))
   /-- Uniform bounds on degree and weight. -/
   bounded : ∃ d C, ∀ n, Weight (tests n) d C
-
-/-- A row meets this test. -/
-def Challenge.Met (c : Challenge κ) (z : κ → Bool) := Accept z c.tests c.target
 
 end Walsh
 

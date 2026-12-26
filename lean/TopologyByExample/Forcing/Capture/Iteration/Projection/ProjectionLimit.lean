@@ -76,7 +76,7 @@ theorem join (hm : m ∈ ZFSet.omega) (hd : D ∈ M.carrier) (hc : IsCountableIn
   obtain ⟨x, c, hu⟩ := exists_cuts K.mem K.ord h.limit hi hu hs hcnt
   obtain ⟨H, ha⟩ := approximate (orders K c) ht (step K c ht hd)
   have hr : Regular (orders K c) X m (step K c ht hd) H :=
-    ⟨ha, hx, hm, preserves K c hx hm hd hc
+    ⟨ha, hx, hm, CaptureBorel.preserves K c (plain_internal K ht) hx hm hd hc
       (fun _ hj _ hk hsub ↦ h.below _ hj _ (K.stage _ hk) hsub _ hm) hp⟩
   refine hr.projected_union (K.stage _ hi) hi h.sound h.mixing h.earlier h.trace ?_
     (fun _ hF ↦ (he _ hF).toCode) hu hsup

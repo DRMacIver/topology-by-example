@@ -83,11 +83,6 @@ theorem of_iff (h : m.Arith P) (he : ∀ t ∈ m.space, ∀ f, m.Total f → ∀
   obtain ⟨R, hr, hh⟩ := h
   exact ⟨R, hr, fun t ht f hf a ↦ (hh t ht f hf a).trans (he t ht f hf a)⟩
 
-theorem seed {R : ZFSet.{u} → ZFSet.{u} → Prop} (hr : Binary m.space m.tests R)
-    (he : ∀ t ∈ m.space, ∀ a, R t (m.write a) ↔ P t (fun _ ↦ ∅) a)
-    (hc : ∀ t f a, P t f a ↔ P t (fun _ ↦ ∅) a) : m.Arith P :=
-  ⟨_, .seed hr, fun t ht f _ a ↦ (he t ht a).trans (hc t f a).symm⟩
-
 theorem start {T : ZFSet.{u} → α → Prop} {R : ZFSet.{u} → ZFSet.{u} → Prop}
     (hr : Binary m.space m.tests R) (he : ∀ t ∈ m.space, ∀ a, R t (m.write a) ↔ T t a) :
     m.Arith (fun t _ ↦ T t) :=

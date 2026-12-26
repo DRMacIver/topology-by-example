@@ -42,8 +42,6 @@ structure JointOps (S B L : ZFSet.{u}) : Prop where
   left : JointPull S B L fun x ↦ (unpack x).1
   /-- Read from the second parameter. -/
   right : JointPull S B L fun x ↦ (unpack x).2
-  /-- Take a natural column of the table. -/
-  column : ∀ n ∈ ZFSet.omega, RowPull S L (fun x ↦ ZFSet.pair x n)
   /-- Compare a variable to any constant. -/
   constant : ∀ f ∈ L, f ∈ arraysOn S B S → ∃ g ∈ L, ∀ x ∈ S, ∀ y ∈ S, ∀ z ∈ S,
     row g (ZFSet.pair x y) z ↔ atLetter f x z = y
@@ -72,10 +70,9 @@ theorem joint_ops (F : Frame V S X B) (hs : Stored V S B) (hr : Ranked V B r) :
     unfold row atLetter
     zfdef [def_app, app_mem]
   filter_upwards [ops F hs hr, joint_pull F hs hr (.left .var), joint_pull F hs hr (.right .var),
-    early_columns F.alg hs hr, hr.choose hr.growth hC, choose_two hr hE] with
-    δ h₀ h₁ h₂ h₃ h₄ h₅
-  exact ⟨h₀, h₁, h₂, h₃, fun _ hf ha ↦ h₄ _ hf (constant_rows F.alg ha),
-    fun _ hf ha _ hg hb ↦ h₅ _ hf _ hg (compare_rows F.alg ha hb)⟩
+    hr.choose hr.growth hC, choose_two hr hE] with δ h₀ h₁ h₂ h₃ h₄
+  exact ⟨h₀, h₁, h₂, fun _ hf ha ↦ h₃ _ hf (constant_rows F.alg ha),
+    fun _ hf ha _ hg hb ↦ h₄ _ hf _ hg (compare_rows F.alg ha hb)⟩
 
 theorem joint_monitor (F : Frame V S X B) (hs : Stored V S B) (hr : Ranked V B r)
     (hn : N.Correct q) (hq : q ∈ V) :

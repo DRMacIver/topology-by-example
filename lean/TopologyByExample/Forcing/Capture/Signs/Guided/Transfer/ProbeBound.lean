@@ -33,10 +33,6 @@ def ProbeBound (F : ℕ → Series ι) (d : ℕ) :=
 theorem ProbeBound.zero (d : ℕ) : ProbeBound (fun _ ↦ fun _ : Finset ι ↦ 0) d :=
   ⟨fun _ ↦ ⟨fun _ _ ↦ rfl, by simp⟩, by simp⟩
 
-/-- A common numerical bound exhibits the series as a probe. -/
-def ProbeBound.probe (h : ProbeBound F d) : Probe ι :=
-  ⟨F, d, d, d, h.1, h.2⟩
-
 namespace Language
 
 universe u

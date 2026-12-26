@@ -64,16 +64,6 @@ theorem comparisons :
   exact ((hf.comp (Simple.id.fst.pair Simple.id.snd.fst.fst).fn).coeff
     (h.pull (Simple.id.fst.pair Simple.id.snd.fst.snd)))
 
-omit [Numerical m] in
-include hu in
-theorem projection (hs : Stored V m.space m.tests) (ht : t ∈ m.space) (n : ℕ)
-    (hb : ∀ᶠ i in roll hu, Weight (F t i n) d C) :
-    Projects (roll hu) (imageVar (v t)) (fun i ↦ F t i n) (projected hu F v t n) := by
-  refine project_spec hb fun s q ↦ ?_
-  exact Arith.decided (P := fun t i (p : (ℕ × Finset ℕ) × Fraction) ↦
-    fraction p.2 < F t i p.1.1 (imageVar (v t) i p.1.2))
-    (comparisons (F := F) (v := v) hf hv) hs hu ht ((n,s),q)
-
 include hu hm
 
 /-- Lower cuts of projected coefficients are arithmetic. -/

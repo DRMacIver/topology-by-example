@@ -40,9 +40,6 @@ theorem internal {P : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSe
   rw [realize_reindex, ← hφ V ρ hρ]
   exact iff_of_eq (congrArg (Realize V φ) (funext fun i ↦ by simp))
 
-/-- Three arguments are sufficient for every program. -/
-abbrev Op := ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop
-
 theorem Routine.defn {F : Op.{u}} (h : Routine F) : Definable3 V F := internal h
 
 /-- Uniform predicates for the numerical tests at a stage. -/

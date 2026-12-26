@@ -53,25 +53,19 @@ theorem exists_projection (hw : ∀ n, ∀ᶠ y in germFilter f x, Weight (F y n
     ∃ u G, Nonempty (Projection A x v F u G) := by
   let w y := selectVar id (F y)
   choose a ha using h.names
-  obtain ⟨u, r, ⟨hr⟩, hc⟩ := Representatives.select (v := v) (w := w) A x a
-    (fun i ↦ .of_forall (ha i)) (fun i ↦ ⟨Nat.pair 0 i, .of_forall fun _ ↦ selectVar_basic ..⟩)
+  let p i := (A.label (a i)).eval x
+  let r := Walsh.retain p
+  obtain ⟨hr, hc⟩ := Representatives.retain (v := v) (w := w) A x a (fun i ↦ .of_forall (ha i))
+    (fun i ↦ ⟨Nat.pair 0 i, .of_forall fun _ ↦ selectVar_basic ..⟩) (p := p) fun _ ↦ rfl
+  let u : ℕ ↪ ZFSet.{u} := ⟨p ∘ r, hr⟩
   let σ y := w y ∘ r
   let G n := project (germFilter f x) (imageVar σ) (fun y ↦ F y n)
-  refine ⟨u, G, ⟨⟨σ, hr, fun n ↦ hc.tight (F := F) (u := fun _ ↦ id) (hw n), ?_⟩⟩⟩
+  refine ⟨u, G, ⟨⟨σ, ⟨a ∘ r, fun i ↦ .of_forall (ha (r i)), fun _ ↦ rfl⟩,
+    fun n ↦ hc.tight (F := F) (u := fun _ ↦ id) (hw n), ?_⟩⟩⟩
   intro n m
   have he : HasCuts fun y ↦ F y n (imageVar σ y m) := by
     simpa only [Finset.image_image, σ, w, imageVar] using h.cuts n (m.image r)
   exact he.tendsto (f := f) x ((hw n).mono fun _ h ↦ h.abs_le _)
-
-/-- With a column bound the projected sequence remains a probe, with all
-three bounds unchanged. -/
-theorem exists_probe (hw : ∀ n, ∀ᶠ y in germFilter f x, Weight (F y n) d C)
-    (hl : ∀ s : Finset ℕ, ∀ᶠ y in germFilter f x, ∀ m, ∑ n ∈ s, |F y n m| ≤ L) :
-    ∃ (u : ℕ ↪ ZFSet.{u}) (p : Probe ℕ), Nonempty (Projection A x v F u p.tests) ∧
-      p.degree = d ∧ p.cost = C ∧ p.budget = L := by
-  obtain ⟨u, G, ⟨k⟩⟩ := h.exists_projection A x hw
-  obtain ⟨p, he, hb⟩ := k.transfer hw hl
-  exact ⟨u, p, he.symm ▸ (show Nonempty (Projection A x v F u G) from ⟨k⟩), hb⟩
 
 end Readings
 

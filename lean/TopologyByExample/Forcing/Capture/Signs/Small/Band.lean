@@ -129,11 +129,6 @@ theorem cover : ∃ K : Obstacles, ∀ k, (a.ticket k).exc ⊆ K.list (a.index k
   have hj := a.room k
   exact Finset.mem_biUnion.mpr ⟨k, Finset.mem_range.mpr (by omega), by simpa [f] using he⟩
 
-theorem obstacles : ∃ K : Obstacles, ∀ P b : ZFSet.{u}, K.Clear P b →
-    ∀ᶠ k in atTop, ∀ α ∈ b, column P α (a.index k) ∉ (a.ticket k).exc := by
-  obtain ⟨K, hk⟩ := a.cover
-  exact ⟨K, fun _ _ hc ↦ (a.grows.eventually hc).mono fun k hh α hα he ↦ hh α hα (hk k he)⟩
-
 end Band
 
 end TopologyByExample.Forcing.CaptureSmall

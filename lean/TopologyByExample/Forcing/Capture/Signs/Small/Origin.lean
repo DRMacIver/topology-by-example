@@ -96,12 +96,4 @@ theorem prepare (h : Base V c.X S) (f : Frame V S c.X (tests V c.X S))
 
 end Origin
 
-theorem Check.Graded.narrow {E W Y Z : ZFSet.{u}} (h : Check.Graded S B E Y Z)
-    (hw : W ⊆ Y) : Check.Graded S B E W Z := by
-  intro v hv hb
-  exact h _ hv ⟨hb.toArray, hb.inj, fun _ ht n ↦ hw (hb.pool ht n)⟩
-
-theorem Check.Graded.approved {E Y Z : ZFSet.{u}} (h : Check.Graded S B E Y Z) :
-    Diagram.Approved S B E Y Z := fun _ _ _ hw ↦ h.narrow hw
-
 end TopologyByExample.Forcing.CaptureSmall

@@ -60,18 +60,6 @@ variable {G α : Type*} [AddCommGroup G] (T : Table G)
 theorem val_add (a b c : G) : T.val a (b + c) = T.val a b * T.val a c := by
   rw [T.symm, T.add, T.symm b, T.symm c]
 
-theorem sum_val {ι : Type*} (s : Finset ι) (g : ι → G) (a : G) :
-    T.val (∑ i ∈ s, g i) a = ∏ i ∈ s, T.val (g i) a := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | @insert i s hi ih => rw [Finset.sum_insert hi, Finset.prod_insert hi, T.add, ih]
-
-theorem val_sum {ι : Type*} (s : Finset ι) (g : ι → G) (a : G) :
-    T.val a (∑ i ∈ s, g i) = ∏ i ∈ s, T.val a (g i) := by
-  rw [T.symm, T.sum_val]
-  exact Finset.prod_congr rfl fun i _ ↦ T.symm _ _
-
 /-- Every nonconstant character has mean zero. -/
 theorem balanced [Fintype G] {a : G} (ha : a ≠ 0) :
     (Mass.uniform G).avg (T.val a) = 0 := by
@@ -84,15 +72,6 @@ theorem balanced [Fintype G] {a : G} (ha : a ≠ 0) :
   rw [Finset.sum_neg_distrib] at hh
   have hz : ∑ x, T.val a x = 0 := by linarith
   simp only [Mass.avg, Mass.uniform, ← Finset.mul_sum, hz, mul_zero]
-
-/-- One coupled-product estimate works for every character. -/
-theorem correlation [Fintype α] [DecidableEq G] [Finite G] (m : Mass α) (g : α → G)
-    (r : ℕ) (f : α → ℝ) (a : G) :
-    m.avg (fun x ↦ f x * T.val a (g x)) ^ (r * 2) ≤
-      m.energy (fun u : Fin r → α ↦ ∑ i, g (u i)) f := by
-  refine m.power_le_energy _ _ (fun x ↦ T.val a (g x)) ?_
-  intro u v he
-  simp only [Mass.onSample, ← T.val_sum, he, val_mul_self]
 
 end Table
 

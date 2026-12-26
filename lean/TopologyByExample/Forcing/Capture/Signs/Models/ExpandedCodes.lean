@@ -36,16 +36,6 @@ variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {j f : ZFSet.{u}}
 def examRow (P : ForcingPoset M.carrier) (S F t : ZFSet.{u}) (r : ℕ) (y : P.Generics) :=
   matrix (exam (eval S F y.val) t) r
 
-/-- Include the significant variables from every column of a given row. -/
-theorem ExamCodes.expand (h : ExamCodes J.augmented X S T A F) (b : Base M.carrier X S)
-    (hs : Sections M.carrier X) (hc : Stored M.carrier S (tests M.carrier X S)) (r : ℕ) :
-    ∃ U V, Changed J.augmented S (tests M.carrier X S) chooseHeavy r A F U V := by
-  let m := language (b.frame hs)
-  let := numerical (b.frame hs) hc
-  obtain ⟨a, k, hk, he⟩ := compile_heavy (b.frame hs) hc
-  exact he.at_index (m := m) known_heavy hc hk J.augmentedFamily (insert_mem J.mem J.mem)
-    (ZFSet.mem_insert j j) h.labels.code.mem h.table.mem r
-
 /-- One open code computes the comparisons at all rational arguments. -/
 theorem ExamCodes.comparisons (h : ExamCodes P X S T A F) (b : Base M.carrier X S)
     (hs : Sections M.carrier X)

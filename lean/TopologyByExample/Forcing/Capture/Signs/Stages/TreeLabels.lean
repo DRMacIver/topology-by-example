@@ -337,10 +337,9 @@ theorem entry_iff {T : ZFSet.{u}} (p : TreeColumn c H i W R) (hη : η ∈ aleph
 variable (p : TreeColumn c H i W R) (h : Prefix M V c.X c.S)
   (he : e ∈ M.carrier) (hin : IsInjection I (aleph1In M.carrier) e)
   (hi' : i ∈ M.carrier) (hsub : i ⊆ I) (hi : i ∈ I) (hη : η ∈ aleph1In M.carrier)
-  (hz : ∀ F ∈ V.carrier, F ⊆ ZFSet.prod H.poset.P
-    (stagePool c.S c.spec.w e (insert i i)) → ∀ y ∈ stagePool c.S c.spec.w e i,
-      LabelAt Z η F y ↔ TreeEntry V.carrier H.poset.P c.S (tests V.carrier c.X c.S)
-        (stagePool c.S c.spec.w e (insert i i)) (aleph1In V.carrier) c.spec.w e i R η F y)
+  (hz : ReadsLabels V.carrier (aleph1In M.carrier) H.poset.P c.S c.spec.w e i Z
+    (TreeEntry V.carrier H.poset.P c.S (tests V.carrier c.X c.S)
+      (stagePool c.S c.spec.w e (insert i i)) (aleph1In V.carrier) c.spec.w e i R))
 
 include p h he hin hi' hi hη hz
 
@@ -356,7 +355,7 @@ theorem labelLaw : LabelLaw H.poset (stagePool c.S c.spec.w e (insert i i))
   refine treeLabelLaw q f (h.base.stored h.ch) (p.family h hη) hk hT
     (fun _ ht ↦ (mem_freshPool.mp ht).1) (fun _ ↦ stagePool.fresh hg)
     (FreshPool.anti (Plan.sub_succ i)) (fun _ ↦ stagePool.here c.spec.distinct hin hsub hi)
-    (fun r ↦ ?_) fun F hF hs y hy ↦ (hz F hF hs y hy).trans (p.entry_iff hη h q)
+    (fun r ↦ ?_) fun F hF hs y hy ↦ (hz η hη F hF hs y hy).trans (p.entry_iff hη h q)
   rw [p.record η hη]
   have hr := p.rows (h.one.symm ▸ hη)
   exact @hr r
@@ -371,7 +370,7 @@ theorem borelLabels : BorelLabels H.poset c.X c.S (stagePool c.S c.spec.w e (ins
   exact treeBorelLabels q f (h.base.stored h.ch) (p.family h hη)
     (tag.mem f c.spec.distinct hin hi hg) h.base h.sections h.ch rfl
     (fun _ ht ↦ (mem_freshPool.mp ht).1)
-    fun F hF hs y hy ↦ (hz F hF hs y hy).trans (p.entry_iff hη h q)
+    fun F hF hs y hy ↦ (hz η hη F hF hs y hy).trans (p.entry_iff hη h q)
 
 end TreeColumn
 

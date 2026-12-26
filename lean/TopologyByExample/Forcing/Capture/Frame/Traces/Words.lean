@@ -7,13 +7,16 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.SectionProperty
 public import TopologyByExample.Forcing.Capture.Frame.Base.Localization
+public import TopologyByExample.Forcing.CohenSymmetry.Finite
 
 /-!
 # Words parametrized by finite tuples
 
-At each position, the word has one letter from a prescribed finite alphabet.
-For fixed position and letter, the set of parameters giving that letter must
-be Borel. We formulate localization for these words, including in later models.
+At each position, the word has one letter from a prescribed alphabet. For fixed
+position and letter, the set of parameters giving that letter must be Borel. We
+formulate localization for these words, including in later models. When only
+countably many letters are allowed at each position, every rectangle can be
+refined to decide a given letter.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -89,38 +92,47 @@ theorem def_fibre (hp : P ∈ V) (hf : F ∈ V) :
     zfdef [def_app, app_mem]
   exact h.of_iff fun _ _ ↦ by simp only [fibre, ZFSet.mem_sep]
 
-/-- A finite family of guarantees admits a single common threshold. -/
-theorem finite_ensures {K : Set ZFSet.{u}} (hk : K.Finite)
-    {A : ZFSet.{u} → ZFSet.{u}} (h : ∀ y ∈ K, Ensures c m p (A y)) :
-    ∃ α ∈ aleph1In V, ∀ y ∈ K, Inside c m p (A y) α := by
-  induction K, hk using Set.Finite.induction_on with
-  | empty => exact ⟨_, omega_mem_aleph1In, fun _ h ↦ h.elim⟩
-  | @insert a K _ _ ih =>
-    obtain ⟨α, hα, ha⟩ := h a (Set.mem_insert a K)
-    obtain ⟨β, hβ, hb⟩ := ih fun _ hy ↦ h _ (.inr hy)
-    obtain ⟨δ, hδ, h₁, h₂⟩ := higher hα hβ
-    refine ⟨_, hδ, fun y hy ↦ ?_⟩
-    rcases hy with rfl | hy
-    · exact ha.later (sub_stage hδ h₁)
-    exact (hb y hy).later (sub_stage hδ h₂)
+/-- At each coordinate the relation `H` allows only countably many letters. -/
+def CountablyMany (V : Set ZFSet.{u}) [TransitiveModel V] (Y H : ZFSet.{u}) : Prop :=
+  ∀ j ∈ ZFSet.omega.{u}, ∃ A ∈ V, IsCountableIn V A ∧ A ⊆ Y ∧ ∀ y ∈ Y, ZFSet.pair j y ∈ H → y ∈ A
+
+/-- A countable set of letters allows countably many at each coordinate. -/
+theorem CountablyMany.of_countable (hy : Y ∈ V) (hc : IsCountableIn V Y) : CountablyMany V Y H :=
+  fun _ _ ↦ ⟨Y, hy, hc, fun _ h ↦ h, fun _ h _ ↦ h⟩
+
+/-- An alphabet allows finitely many letters at each coordinate. -/
+theorem CountablyMany.of_alphabet (h : Capture.Trace.Alphabet V Y H) : CountablyMany V Y H := by
+  intro j hj
+  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hj
+  have hH := h.mem
+  have hj := trans (omega_mem (M := V)) hj
+  have hA : ZFSet.sep (fun y ↦ ZFSet.pair (zfNat k) y ∈ H) Y ∈ V :=
+    sep_mem_of_definable (by zfdef) h.values
+  exact ⟨_, hA, isCountableIn_of_isFiniteIn hA (CohenSymmetry.finite_in hA
+    ((h.finite k).subset fun _ hy ↦ (ZFSet.mem_sep.mp hy).2)), ZFSet.sep_subset,
+    fun _ hy h ↦ ZFSet.mem_sep.mpr ⟨hy, h⟩⟩
 
 /-- Every rectangle admits a refinement deciding a letter. -/
-theorem Words.decide (h : Words V c.X m Y H F) (hm : m ∈ ZFSet.omega)
-    (hH : Capture.Trace.Alphabet V Y H) (hp : ZFSet.IsFunc m c.J p) (hj : j ∈ ZFSet.omega) :
+theorem Words.decide (h : Words V c.X m Y H F) (hm : m ∈ ZFSet.omega) (hy : Y ∈ V)
+    (hH : CountablyMany V Y H) (hp : ZFSet.IsFunc m c.J p) (hj : j ∈ ZFSet.omega) :
     ∃ q, ZFSet.IsFunc m c.J q ∧ Below m q p ∧
       ∃ y ∈ Y, Ensures c m q (fibre (tuples V c.X m) F j y) := by
   by_contra! hno
-  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hj
-  have h₁ (y) (he : y ∈ slice H k) : Ensures c m p
-      (neg (tuples V c.X m) (fibre (tuples V c.X m) F (zfNat k) y)) := by
-    have hy := (ZFSet.pair_mem_prod.mp (hH.sub he)).2
-    have ha : fibre (tuples V c.X m) F (zfNat k) y ∈ borel V c.X m := h.fibres _ hj y hy
-    exact (resolved c hm ha).omit hm hp (trans (borel_mem _ c.mem_X _ (trans omega_mem hm)) ha)
-      fun _ hq hle ↦ hno _ hq hle y hy
-  obtain ⟨α, hα, ha⟩ := finite_ensures (hH.finite k) h₁
-  obtain ⟨t, ht, ho⟩ := late_rectangle c hm hp hα
-  have he : apply (apply F t) (zfNat k) ∈ slice H k :=
-    h.allowed _ ht.1 (graph (h.value hH.values ht.1) hj)
-  exact (mem_neg.mp (ha _ he t ht ho)).2 (ZFSet.mem_sep.mpr ⟨ht.1, rfl⟩)
+  have hv := trans (omega_mem (M := V)) hm
+  have ht := tuples_mem _ c.mem_X _ hv
+  have hpv := func_mem hm c.forest.mem hp
+  have hjv := trans (omega_mem (M := V)) hj
+  have hd : Definable2 V fun y ξ ↦ Inside c m p
+      (neg (tuples V c.X m) (fibre (tuples V c.X m) F j y)) ξ := by
+    zfdef [def_neg, neg_mem, def_inside c hv, def_fibre ht h.mem, fibre_mem ht h.mem]
+  obtain ⟨A, hA, hc, hAY, hAH⟩ := hH j hj
+  obtain ⟨β, hβ, hb⟩ := bound_requests hA hc hd fun y hye ↦ by
+    have ha : fibre (tuples V c.X m) F j y ∈ borel V c.X m := h.fibres _ hj y (hAY hye)
+    exact (resolved c hm ha).omit hm hp (trans (borel_mem _ c.mem_X _ hv) ha)
+      fun _ hq hle ↦ hno _ hq hle y (hAY hye)
+  obtain ⟨t, ht, ho⟩ := late_rectangle c hm hp hβ
+  have hf := h.value hy ht.1
+  obtain ⟨ξ, hξ, ha⟩ := hb _ (hAH _ (apply_mem_codomain hf hj) (h.allowed _ ht.1 (graph hf hj)))
+  exact (mem_neg.mp (ha.later (sub_stage hβ hξ) _ ht ho)).2 (ZFSet.mem_sep.mpr ⟨ht.1, rfl⟩)
 
 end TopologyByExample.Forcing.CaptureTraces

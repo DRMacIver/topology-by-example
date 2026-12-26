@@ -116,16 +116,6 @@ theorem holds_of_random (M : CTM.{u})
     (splittingNumberEqAleph1In_implies_towerNumberEqAleph1In hs') rfl rfl
   constructor <;> simp [withQSet, withTree, *]
 
-/-- Realise the profile with the prescribed answer to Souslin's hypothesis. -/
-theorem realised_of_random (M : CTM.{u})
-    (hc : MeagreCoveringEqAleph1In M.carrier) (hb : ¬ BoundingNumberEqAleph1In M.carrier)
-    (hQ : ExistsQSetIn M.carrier) (hB : ¬ BorelIn M.carrier) {sh : Bool}
-    (ht : let P := randomPoset M.carrier ZFSet.omega omega_mem (fun _ h ↦ h)
-      ∀ G, ∀ hG : IsGeneric P G, sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend P hG).carrier) :
-    (withQSet true true true false true false false sh).Realised.{u} := by
-  obtain ⟨G, hG, -⟩ := exists_generic M (oneRandomPoset M) (oneRandomPoset M).one_mem_P
-  exact ⟨_, holds_of_random M hc hb hQ hB hG (ht G hG)⟩
-
 /-- An old Souslin tree supplies the remaining field of the profile at every generic. -/
 theorem holds_souslin (M : CTM.{u})
     (hc : MeagreCoveringEqAleph1In M.carrier) (hb : ¬ BoundingNumberEqAleph1In M.carrier)
@@ -138,17 +128,6 @@ theorem holds_souslin (M : CTM.{u})
     ⟨T, subset_genericExtension _ hG.one_mem hT,
       randomPoset_preserves_binarySouslinTree M _ _ hG hT hTS⟩
   simp [ht]
-
-/-- An uncountable Q-set and a Souslin tree can coexist with small splitting and covering
-numbers and a large bounding number if the corresponding model before adding the random real
-exists. -/
-theorem realised_souslin (M : CTM.{u})
-    (hc : MeagreCoveringEqAleph1In M.carrier) (hb : ¬ BoundingNumberEqAleph1In M.carrier)
-    (hQ : ExistsQSetIn M.carrier) (hB : ¬ BorelIn M.carrier)
-    (hT : ExistsBinarySouslinTreeIn M.carrier) :
-    (withQSet true true true false true false false false).Realised.{u} := by
-  obtain ⟨_, hG, -⟩ := exists_generic M (oneRandomPoset M) (oneRandomPoset M).one_mem_P
-  exact ⟨_, holds_souslin M hc hb hQ hB hT hG⟩
 
 /-- Adding one random real takes the large splitting profile with a Q-set and a
 Souslin tree to its small splitting counterpart. The change makes the step strict. -/

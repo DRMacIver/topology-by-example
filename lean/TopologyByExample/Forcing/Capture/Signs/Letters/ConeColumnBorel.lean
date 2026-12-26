@@ -34,10 +34,9 @@ variable {M V : CTM.{u}} {n A i W R I e η Z : ZFSet.{u}}
 theorem borelLabels (p : ConeColumn c D i W R) (h : Prefix M V c.X c.S)
     (he : e ∈ M.carrier) (hin : IsInjection I (aleph1In M.carrier) e)
     (hi' : i ∈ M.carrier) (hi : i ∈ I) (hη : η ∈ aleph1In M.carrier)
-    (hz : ∀ F ∈ V.carrier, F ⊆ ZFSet.prod D.poset.P
-      (stagePool c.S c.spec.w e (insert i i)) → ∀ y ∈ stagePool c.S c.spec.w e i,
-        LabelAt Z η F y ↔ ConeEntry V.carrier D.poset.P c.S (tests V.carrier c.X c.S)
-          (stagePool c.S c.spec.w e (insert i i)) R c.spec.w e i η F y) :
+    (hz : ReadsLabels V.carrier (aleph1In M.carrier) D.poset.P c.S c.spec.w e i Z
+      (ConeEntry V.carrier D.poset.P c.S (tests V.carrier c.X c.S)
+        (stagePool c.S c.spec.w e (insert i i)) R c.spec.w e i)) :
     BorelLabels D.poset c.X c.S (stagePool c.S c.spec.w e (insert i i))
       (stagePool c.S c.spec.w e i) Z η := by
   obtain ⟨a⟩ := p.station η hη
@@ -46,6 +45,6 @@ theorem borelLabels (p : ConeColumn c D i W R) (h : Prefix M V c.X c.S)
   have hk := tag.mem f c.spec.distinct hin hi hg
   have ht := h.sub (FreshPool.mem c.base.mem_S c.spec.vertices he (insert_mem hi' hi'))
   exact a.borelLabels hk h.base h.sections h.full.fresh h.full.ccc ht
-    (fun _ ht ↦ (mem_freshPool.mp ht).1) hz
+    (fun _ ht ↦ (mem_freshPool.mp ht).1) (hz η hη)
 
 end TopologyByExample.Forcing.CaptureWide.ConeColumn

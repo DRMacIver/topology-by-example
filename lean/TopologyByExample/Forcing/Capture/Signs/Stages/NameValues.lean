@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Stages.ModelArithmetic
 public import TopologyByExample.Forcing.Capture.Signs.Stages.SubsetCodes
 public import TopologyByExample.Forcing.Capture.Iteration.Locate.Support
 public import TopologyByExample.Forcing.RandomGuess.Coordinate
@@ -13,7 +14,8 @@ public import TopologyByExample.Forcing.Boolean.GuidedIter.GoodParameters
 public import TopologyByExample.Forcing.Capture.Steps.Wide.PrefixPool
 public import TopologyByExample.Forcing.Capture.Signs.Models.ExamCodes
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.MasterPattern
-public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.Determines
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.Later
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.PatternGeneric
 
 /-!
 # Values of names along a pattern of an elementary submodel
@@ -38,16 +40,6 @@ namespace TopologyByExample.Forcing
 open TransitiveModel Elementary CaptureEvents CaptureLocate
 
 variable {M : CTM.{u}} {P Q : ForcingPoset M.carrier} {θ K S B E F t y : ZFSet.{u}}
-
-/-- Membership of a nested pair is a bounded formula. -/
-private theorem pure_pair₂ (a b y f : ℕ) : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
-    ZFSet.pair (ZFSet.pair (ρ a) (ρ b)) (ρ y) ∈ ρ f := by
-  have h : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦ ∃ r ∈ ρ f, ∃ A ∈ r, ∃ w ∈ A,
-      w = ZFSet.pair (ρ a) (ρ b) ∧ r = ZFSet.pair w (ρ y) := by pure_delta0
-  refine h.of_iff fun ρ ↦ ⟨?_, fun h ↦ ?_⟩
-  · rintro ⟨r, hr, -, -, w, -, rfl, rfl⟩
-    exact hr
-  exact ⟨_, h, _, ZFSet.mem_pair.mpr (.inl rfl), _, ZFSet.mem_singleton.mpr rfl, rfl, rfl⟩
 
 /-- The part of `t` in `K` meets every dense subset of `Q` belonging to `K`. -/
 def MeetsDense (Q : ForcingPoset M.carrier) (K t : ZFSet.{u}) : Prop :=
@@ -92,7 +84,7 @@ theorem exists_frozen (h : ElemModel M.carrier θ K) (hP : P.P ∈ K) (hPl : P.l
     generalize P.le = B at *
     generalize Q.P = A' at *
     generalize Q.le = B' at *
-    elem_sep_mem [pure_pair₂]
+    elem_sep_mem [pure_left]
   have hdense : Q.IsDense D := by
     intro q hq
     obtain ⟨y, hy, F, -, hF⟩ := hr q hq
@@ -112,7 +104,7 @@ theorem exists_frozen (h : ElemModel M.carrier θ K) (hP : P.P ∈ K) (hPl : P.l
     generalize P.le = B at *
     generalize Q.P = A' at *
     generalize Q.le = B' at *
-    elem_sep_mem [pure_pair₂]
+    elem_sep_mem [pure_left]
   obtain ⟨y₁, hy₁, F₁, hc, hF₁⟩ := hr y hyQ
   have hy₁Q := hy₁.mem_left
   have hiff {p z : ZFSet.{u}} (hp : p ∈ P.P) (hz : z ∈ S) :

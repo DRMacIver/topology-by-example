@@ -68,18 +68,19 @@ accepts its guides.
 includes a matrix `ColumnSetup.signs`, whose rows split every infinite set of the final model.
 Unlike the rest, this part is proved for one requirement, `ColumnSetup.requirement`. A further
 order or task means changing `columnTask`, `column_service` and `ColumnGuides`, with its lemmas
-`of_test` and `lift` and the theorem `exists_named_columns`. Then two things are needed for
+`of_test` and `lift` and the theorem `exists_named_signed`. Then two things are needed for
 `splitCuts_of_steps`.
 
 * A `StepKind`, with one uniform formula for the certificates of the guides and one for the
   labels of names, and a proof that labelled names exist at every step.
-* A `StepColumn`. It asks for the chain condition, for labels at each guide, and for the
-  inequality `respects` at the height of a countable elementary submodel. The last field
+* A proof that this kind `Solves` every step, that is, a `StepColumn` for names which read its
+  formulas. It asks for the chain condition, for labels at each guide, and for the inequality
+  `respects` at the height of a countable elementary submodel. The last field
   `crosses` says that the signs pass to the next stage, or that the guides in the submodel
   cover the order.
 
-The theorems `FanColumn.stepColumn`, `ConeColumn.stepColumn` and `TreeColumn.stepColumn` treat
-the three orders. Then `ColumnSetup.history` gives the final model, as in
+The theorems `fan_solves`, `cone_solves` and `tree_solves` treat the three orders, and
+`Solves.orElse` combines them. Then `ColumnSetup.history` gives the final model, as in
 `Capture/Models/SignedNoTree`.
 
 ## Where to look

@@ -80,7 +80,7 @@ theorem localizes (c : Construction V) : Localizes V V c.X := by
   intro m hm w hw Y H hH F hf
   obtain ⟨r, hr, hle⟩ := hw.root
   obtain ⟨ρ, hρ⟩ := hr.code
-  obtain ⟨K, hk, hs, hc, h⟩ := all_lists c hm hH hρ hr.grows hr.one F hf
+  obtain ⟨K, hk, hs, hc, h⟩ := all_lists c hm hH.values (.of_alphabet hH) hρ hr.grows hr.one F hf
   obtain ⟨L, hl, h'⟩ := merge hH.values hk hc hs hρ hr.grows hr.one hle
   refine ⟨_, hl, fun t ht ↦ ?_⟩
   obtain ⟨S, hs, hS⟩ := h t ht

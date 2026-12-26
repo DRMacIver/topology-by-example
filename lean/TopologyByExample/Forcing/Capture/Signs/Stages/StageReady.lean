@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.Capture.Signs.Stages.AlgebraModel
 public import TopologyByExample.Forcing.Capture.Signs.Stages.StepNames
 public import TopologyByExample.Forcing.Capture.Signs.Stages.SuccessorForcing
-public import TopologyByExample.Forcing.Capture.Steps.Wide.ColumnTask
-public import TopologyByExample.Forcing.Capture.Steps.Wide.ColumnLift
 public import TopologyByExample.Forcing.Boolean.GuidedIter.GoodHeights
 
 /-!
@@ -44,14 +42,10 @@ structure BookModel (hj : j ∈ aleph2In M.carrier)
     (a : GoodModel M (trans aleph2In_mem hj) hg θ) : Prop where
   /-- The iteration belongs to the model. -/
   forcing : ForcingModel s.iter.poset θ a.K
-  /-- The vertices belong to the model. -/
-  vertices : c.X ∈ a.K
   /-- The configurations belong to the model. -/
   space : c.S ∈ a.K
   /-- The numbering of the vertices belongs to the model. -/
   number : c.spec.w ∈ a.K
-  /-- The code of the device belongs to the model. -/
-  device : c.spec.q ∈ a.K
   /-- The schedule of markers belongs to the model. -/
   schedule : c.spec.H ∈ a.K
   /-- The numbering of the stems belongs to the model. -/
@@ -60,16 +54,10 @@ structure BookModel (hj : j ∈ aleph2In M.carrier)
   seeds : seeds M.carrier c.X c.S ∈ a.K
   /-- The table of primitive recursive functions belongs to the model. -/
   primitives : PartitionTight.primSet ∈ a.K
-  /-- The numbering of the stages belongs to the ground model. -/
-  ground : e ∈ M.carrier
   /-- Different stages have different numbers. -/
   inj : IsInjection j (aleph1In M.carrier) e
   /-- The numbering of the stages belongs to the model. -/
   stages : e ∈ a.K₀
-  /-- The cut belongs to the model. -/
-  cut : j ∈ a.K₀
-  /-- The iteration book belongs to the model. -/
-  book : f ∈ a.K
   /-- The table of names belongs to the model. -/
   table : T ∈ a.K
   /-- The sequence of alphabets belongs to the model. -/
@@ -159,23 +147,6 @@ theorem up {x : ZFSet.{u}} (hi : i ∈ a.K₀) (hij : i ⊆ j)
   RandomGuess.sub_extend ⟨h.mem, h.regular, h.large, a.hK.toIsCountableElemSubmodel⟩
     h.one hy.one_mem hy hx
 
-omit b in
-/-- Every stage up to the cut is a prefix of the iteration. -/
-theorem _root_.TopologyByExample.Forcing.CaptureWide.LocalizedSequence.here
-    (s : LocalizedSequence hg (isOrdinal_aleph2In.mem hj) c.requirement (rows M) c.input c.X f)
-    (hij : i ⊆ j) (I : (widePlan hg (isOrdinal_aleph2In.mem hj)).Iter f i) {y : Set ZFSet.{u}}
-    (hy : IsGeneric I.poset y) : Prefix M ((M.extend _ hg).extend _ hy) c.X c.S := by
-  have hjo := isOrdinal_aleph2In.mem hj
-  have hjM : j ∈ M.carrier := trans aleph2In_mem hj
-  have hv : FixedCounts M.carrier (M.extend _ hg).carrier :=
-    ⟨subset_genericExtension _ hg.one_mem, CapturePatterns.noNew hjM true _ hg⟩
-  have hi : i ∈ aleph2In M.carrier := by
-    rcases (I.ord.subset_iff_eq_or_mem hjo).mp hij with rfl | h
-    · exact hj
-    exact isOrdinal_aleph2In.isTransitive _ hj h
-  exact (column_service c.spec c.base c.numbering).atPrefix hv c.initial.ch hi
-    (s.localizing.cut I hij) hy
-
 /-- The test algebra at a stage belongs to the generic submodel. -/
 theorem tests_mem (hi : i ∈ a.K₀) (hij : i ⊆ j)
     (I : (widePlan hg (isOrdinal_aleph2In.mem hj)).Iter f i) {y : Set ZFSet.{u}}
@@ -227,18 +198,14 @@ theorem ready (hi : i ∈ j) (hi' : i ∈ a.K₀)
     here := s.here (hj := hj) hsub J.prev hy
     model := hp.lift_countable hcc hy a.hK.countable
     height := a.height_after hp hcc hy
-    vertices := up b.vertices
     space := up b.space
     number := up b.number
-    device := up b.device
     schedule := up b.schedule
     stems := up b.stems
     primitives := up b.primitives
     algebra := b.tests_mem hi' hsub J.prev hy
-    ground := b.ground
     stages := up (a.ground_sub b.stages)
     inj := b.inj
-    cut := hj
     current := up (a.ground_sub hi')
     below := hsub
     proper := hi

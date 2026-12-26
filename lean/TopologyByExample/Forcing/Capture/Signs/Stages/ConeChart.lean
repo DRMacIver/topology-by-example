@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Relations
 public import TopologyByExample.Forcing.Capture.Signs.Small.ArithmeticMove
-public import TopologyByExample.Forcing.Capture.Signs.Small.JointTransfer
+public import TopologyByExample.Forcing.Capture.Signs.Small.JointStation
 public import TopologyByExample.Forcing.Capture.Signs.Small.Ranks
 public import TopologyByExample.Forcing.Capture.Signs.Letters.JointMove
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.Scores

@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Capture.Steps.Wide.GoodOrder
 public import TopologyByExample.Forcing.Capture.Steps.Fan.GuideRows
 public import TopologyByExample.Forcing.Capture.Iteration.Step.GuideTrees
 import TopologyByExample.Forcing.Capture.Iteration.Locate.ProjectTrees
-import TopologyByExample.Forcing.Capture.Iteration.Projection.FanDetection
+import TopologyByExample.Forcing.Capture.Iteration.Projection.ColumnDetection
 import TopologyByExample.Forcing.Capture.Steps.Fan.Centred
 import TopologyByExample.Forcing.Capture.Frame.Rank.FanTrace
 import TopologyByExample.Forcing.Capture.Frame.Rank.Frame

@@ -130,29 +130,9 @@ def bundle (E H U B : ZFSet.{u}) := ZFSet.pair E (ZFSet.pair H (ZFSet.pair U B))
 /-- The hereditarily finite code of the ticket. -/
 def encode : ZFSet.{u} := bundle (pack pos u.exc) u.group u.graph (pack pos u.live)
 
-theorem encode_in : u.encode ∈ V :=
-  pair_mem (pack_pos_in _) (pair_mem u.group_in (pair_mem u.graph_in (pack_pos_in _)))
-
 theorem encode_mem (h : Domain S) : u.encode ∈ S :=
   h.pair (pack_mem h fun a _ ↦ h.nat (pos_omega a)) (h.pair (u.group_mem h)
     (h.pair (u.graph_mem h) (pack_mem h fun i _ ↦ h.nat (pos_omega i))))
-
-theorem encode_inj : Function.Injective (encode.{u} (q := q) (j := j)) := by
-  intro u v he
-  obtain ⟨he, hF⟩ := ZFSet.pair_inj.mp he
-  obtain ⟨hH, hF⟩ := ZFSet.pair_inj.mp hF
-  obtain ⟨hU, hB⟩ := ZFSet.pair_inj.mp hF
-  have hr : u.row = v.row := by
-    funext i
-    apply pack_inj (pos_inj.{u})
-    apply (v.pair_graph_iff (i := i)).mp
-    rw [← hU]
-    exact u.pair_graph_iff.mpr rfl
-  have ha := pack_inj pos_inj he
-  have hb := pack_inj pos_inj hB
-  have hc := pack_inj (pack_inj pos_inj) hH
-  cases u with | mk u _ => cases v with | mk v _ =>
-    cases u; cases v; congr
 
 end Ticket
 

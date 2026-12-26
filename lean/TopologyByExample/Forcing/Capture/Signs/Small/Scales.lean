@@ -37,8 +37,6 @@ theorem w_pos (d j : ℕ) : 0 < w d j := Nat.two_pow_pos _
 
 theorem w_zero (j : ℕ) : w 0 j = Num.P j := by simp [w, Num.P]
 
-theorem w_one (j : ℕ) : w 1 j = Num.s j := by simp [w, Num.s]
-
 theorem w_two (j : ℕ) : w 2 j = Num.s' j := rfl
 
 theorem w_anti {d e : ℕ} (h : d ≤ e) (j : ℕ) : w e j ≤ w d j :=
