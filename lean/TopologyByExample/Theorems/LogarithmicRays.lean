@@ -45,6 +45,28 @@ theorem one_lt_norm_exp_smul (ht : 0 < t) (hz : z ∈ sphere (0 : ℂ) 1) :
     mem_sphere_zero_iff_norm.mp hz, mul_one]
   exact Real.one_lt_exp_iff.mpr ht
 
+/-- Powers preserve the circle of directions. -/
+theorem mapsTo_pow_sphere_one (d : ℕ) :
+    MapsTo (fun z : ℂ ↦ z ^ d) (sphere 0 1) (sphere 0 1) := by
+  intro z hz
+  rw [mem_sphere_zero_iff_norm, norm_pow, mem_sphere_zero_iff_norm.mp hz, one_pow]
+
+/-- Exterior coordinates give a continuous family of parametrised rays. -/
+theorem continuousOn_logarithmicRay [TopologicalSpace Y]
+    (hφ : ContinuousOn φ {w | 1 < ‖w‖}) :
+    ContinuousOn (fun p : ℝ × ℂ ↦ logarithmicRay φ p.1 p.2) (Ioi 0 ×ˢ sphere 0 1) :=
+  hφ.comp (f := fun p : ℝ × ℂ ↦ Real.exp p.1 • p.2)
+    ((Real.continuous_exp.comp continuous_fst).smul continuous_snd).continuousOn
+    fun _ h ↦ one_lt_norm_exp_smul h.1 h.2
+
+/-- Control of the exterior map on an annulus controls all the rays
+over the corresponding time interval. -/
+theorem mapsTo_logarithmicRay {K : Set Y} {R : ℝ}
+    (hm : ∀ w : ℂ, 1 < ‖w‖ → Real.log ‖w‖ ≤ R → φ w ∈ K)
+    (t) (ht : t ∈ Ioc 0 R) (z) (hz : z ∈ sphere (0 : ℂ) 1) :
+    logarithmicRay φ t z ∈ K :=
+  hm _ (one_lt_norm_exp_smul ht.1 hz) ((log_norm_exp_smul t hz).trans_le ht.2)
+
 /-- A power map in exterior coordinates multiplies time by its degree. -/
 theorem map_logarithmicRay (he : ∀ w : ℂ, 1 < ‖w‖ → G (φ w) = φ (w ^ d))
     (ht : 0 < t) (hz : z ∈ sphere (0 : ℂ) 1) :
