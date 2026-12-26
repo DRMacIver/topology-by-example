@@ -4225,3 +4225,6 @@ General results extracted from solutions of open problems:
   the space of a maximal almost disjoint family. `Spaces/RationalKTopologyGames`
   proves the rational K-topology connected, punctiform and strongly Choquet,
   with a countable cover by relatively compact sets.
+- `Spaces/UltrafilterSelection` uses the tower number to obtain a free ultrafilter
+  with singleton selections. Its one-point extension of the integers has countable
+  strong fan tightness and fails the Reznichenko property.
