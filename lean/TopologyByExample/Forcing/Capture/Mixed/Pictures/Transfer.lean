@@ -83,12 +83,6 @@ theorem further_iff (hσ : σ ∈ names P K) (hτ : τ ∈ names P K) :
   S.inner.transfer hg.generic hg'.generic (hg.agree hg' S.meets)
     (pure_further 0 1) [σ, τ] (by simp [hσ, hτ])
 
-/-- Acquisition of a promise is independent of the picture. -/
-theorem holds_iff (hσ : σ ∈ names P K) (hζ : ζ ∈ names P K) :
-    Holds (val G σ) (val G ζ) ↔ Holds (val G' σ) (val G' ζ) :=
-  S.inner.transfer hg.generic hg'.generic (hg.agree hg' S.meets)
-    (pure_holds 0 1) [σ, ζ] (by simp [hσ, hζ])
-
 /-- Target membership agrees in the two pictures. -/
 theorem target_iff (hσ : σ ∈ names P K)
     (hp : val G σ ∈ conditions (S.pat hg) (S.labels hg)) (hτ : τ ∈ names P K) :

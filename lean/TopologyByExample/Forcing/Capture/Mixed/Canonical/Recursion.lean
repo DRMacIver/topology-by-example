@@ -91,8 +91,4 @@ theorem rank : Uniform.{u} fun _ _ ρ ↦ ρ 0 = (ρ 1).rank.toZFSet := by
     (fun _ _ _ _ _ hr ↦ union_mem (sUnion_mem (ran_mem hr)) (ran_mem hr))
     h).of_iff fun _ _ _ _ ↦ by rw [wfRec_rankStep_eq]
 
-/-- Check names for an order with empty top. -/
-theorem checked : Uniform.{u} fun _ _ ρ ↦ ρ 0 = check ∅ (ρ 1) :=
-  (Term.checkName .empty (.var 0)).graph
-
 end TopologyByExample.Forcing.CaptureCanonical

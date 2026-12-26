@@ -47,19 +47,6 @@ def aligned (P : ForcingPoset V) (K h : ZFSet.{u}) :=
 theorem mem_aligned : p ∈ aligned P K h ↔ IsNGenericIn V P K p ∧ Moves P K h p :=
   ZFSet.mem_sep.trans (and_iff_right_of_imp fun h ↦ h.1.1)
 
-/-- The event belongs to the universe. -/
-theorem aligned_mem (P : ForcingPoset V) (hk : K ∈ V) (hh : h ∈ V) :
-    aligned P K h ∈ V := by
-  have hp := P.P_mem
-  refine sep_mem_of_definable ?_ hp
-  have he : Definable1 V (Moves P K h) := by
-    have hd : Definable1 V fun p ↦
-        ∀ a ∈ K, a ∈ P.P → ∀ v ∈ P.P, P.Le v p → P.Le v a → P.Le v (apply h a) := by
-      zfdef [definable_le P, apply_def (V := V), apply_internal (V := V)]
-    exact hd.of_iff fun _ _ ↦ ⟨fun h a ha hx v hv ↦ h a ha hx v hv.mem_left hv,
-      fun h a ha hx v _ ↦ h a ha hx v⟩
-  zfdef [def_master P, he]
-
 /-- The event is decreasing. -/
 theorem down (hl : P.Le q p) (hp : p ∈ aligned P K h) : q ∈ aligned P K h := by
   obtain ⟨hm, hv⟩ := mem_aligned.mp hp

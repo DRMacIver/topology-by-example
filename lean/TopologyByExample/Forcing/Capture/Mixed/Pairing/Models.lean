@@ -83,20 +83,6 @@ theorem same (hx : x ∈ K) (hi : x ∈ i) : x ∈ N := ((H₀.init x).mp ⟨hx,
 theorem common (hx : x ∈ K) (hy : x ∈ N) (hκ : x ∈ aleph2In V) : x ∈ i :=
   ((H₀.init x).mpr ⟨hy, H₀.below x hx hκ⟩).2
 
-/-- Initial segments of the models at either separated index agree. -/
-theorem equal : K ∩ i = N ∩ j :=
-  ZFSet.ext fun x ↦ ZFSet.mem_inter.trans ((H₀.init x).trans ZFSet.mem_inter.symm)
-
-/-- Initial segments also agree at common cuts. -/
-theorem same_below (ha : a ∈ K) (hb : a ∈ N) (hκ : a ∈ aleph2In V) :
-    K ∩ a = N ∩ a := by
-  have ho := isOrdinal_aleph2In (M := V)
-  ext x
-  rw [ZFSet.mem_inter, ZFSet.mem_inter]
-  exact ⟨fun h ↦ ⟨H₀.same h.1 ((ho.mem H₀.first).mem_trans h.2 (H₀.common ha hb hκ)), h.2⟩,
-    fun h ↦ ⟨((H₀.init _).mpr ⟨h.1,
-      (ho.mem H₀.second).mem_trans h.2 (H₀.below _ ha hκ)⟩).1, h.2⟩⟩
-
 /-- A countable element of the first model below the index is fixed pointwise. -/
 theorem fixed_set (hx : x ∈ K) (hc : IsCountableIn V x) (hs : x ⊆ i) : apply h x = x := by
   have hK := H₀.iso.model₁.countable_subset hx hc

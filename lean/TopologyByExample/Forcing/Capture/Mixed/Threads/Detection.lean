@@ -46,15 +46,6 @@ theorem Detected.compare (h : Detected P R) (hx : x ∈ R.P) (hy : y ∈ R.P)
   obtain ⟨_, e, hq, he⟩ := hs _ hp
   exact compat_of_subset e hq he hv
 
-/-- Compare a Boolean piece with a principal value by looking at arbitrarily late cuts. -/
-theorem Detected.piece (h : Detected P R) (ha : A ⊆ R.P) (hy : y ∈ R.P)
-    (hs : ∀ p ∈ P.P, ∃ Q, Cut Q R ∧ p ∈ Q.P ∧ cover Q R A ⊆ shadow Q R y) :
-    A ⊆ shadow R R y := by
-  intro x hx
-  refine shadow_mono R (h.compare (ha hx) hy fun p hp ↦ ?_) (self_shadow (ha hx))
-  obtain ⟨Q, e, hq, he⟩ := hs _ hp
-  exact ⟨_, e, hq, fun _ hv ↦ he (shadow_sub Q R hx hv)⟩
-
 /-- Each old condition occurs after every specified index of the schedule. -/
 theorem Schedule.eventually {U : ℕ → ForcingPoset V} {v : ℕ → ZFSet.{u}}
     (h : Schedule P D U v) (s : System P D) (hp : p ∈ P.P) (m : ℕ) :

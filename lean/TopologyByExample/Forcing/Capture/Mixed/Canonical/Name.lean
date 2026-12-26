@@ -81,19 +81,6 @@ theorem Canonical.value (h : Canonical R M.carrier P.P P.le P.one b c d a)
   have hn : Name P x := ⟨hx, hv'.1⟩
   exact hv _ (hn.value hg) ((R.forced_iff hn hb hc hd P.one_mem_P).mp hv'.2 _ hg hg.one_mem)
 
-/-- For uniquely specified values in all extensions, the canonical name
-is forced to meet its own specification. -/
-theorem Canonical.satisfies (h : Canonical R M.carrier P.P P.le P.one b c d a)
-    (ha : a ∈ M.carrier) (hb : Name P b) (hc : Name P c) (hd : Name P d)
-    (he : ∀ G, ∀ hg : IsGeneric P G, ∃! x, x ∈ (M.extend P hg).carrier ∧
-      R.test (M.extend P hg).carrier x (val G b) (val G c) (val G d))
-    (hg : IsGeneric P G) :
-    R.test (M.extend P hg).carrier (val G a) (val G b) (val G c) (val G d) := by
-  obtain ⟨x, hx, hu⟩ := he _ hg
-  have hv := h.value ha hb hc hd (fun G hg ↦ (he G hg).exists)
-    hg (fun _ hy hh ↦ hu _ ⟨hy, hh⟩)
-  exact hv.symm ▸ hx.2
-
 end Interpretation
 
 end TopologyByExample.Forcing.CaptureCanonical

@@ -70,16 +70,6 @@ theorem above (h : Earlier Q P D) (hp : p ∈ P.P) :
   rcases s.chain _ h.index _ g.index with hs | hs
   exacts [⟨R, g, nested h.toCut g.toCut hs, hx⟩, ⟨Q, h, .refl _, hs hx⟩]
 
-/-- Every cut is separative. -/
-theorem earlier_normal (h : Earlier Q P D) : Normal Q := by
-  intro p q hv
-  refine (h.le hv.1 hv.2.1).mp (s.normal ⟨h.sub hv.1, h.sub hv.2.1, ?_⟩)
-  intro r hr hrp
-  obtain ⟨x, hx, hxp, hxr⟩ := h.below hv.1 ⟨r, hr, hrp, .refl hr⟩
-  obtain ⟨y, hy, hyx, hyq⟩ := hv.2.2 _ hx hxp
-  obtain ⟨z, hz, hzy, hzr⟩ := hxr _ hy hyx
-  exact ⟨_, hz, hzr, hzy.trans (h.mono hyq)⟩
-
 end System
 
 end TopologyByExample.Forcing.CaptureThreads

@@ -44,10 +44,6 @@ variable (w : Walk Λ X)
 /-- Conditions in this model seen from the endpoint. -/
 abbrev seen (K : ZFSet.{u}) := w.Q.P ∩ Λ.view w.hg K
 
-/-- Earlier generic at a rung. -/
-theorem local_gen (n : ℕ) : IsGeneric (Λ.hor (w.rung n)) (part (Λ.hor (w.rung n)) w.G) :=
-  (Λ.cut (w.rung n) w.hi (w.large n)).generic w.hg
-
 /-- The tower at a rung, lifted just to that rung. -/
 abbrev localTail (n : ℕ) :=
   family (Λ.hor (w.rung n)) (part (Λ.hor (w.rung n)) w.G) (w.s.tail n)

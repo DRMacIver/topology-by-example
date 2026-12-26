@@ -83,19 +83,6 @@ theorem Reference.meets {S : Scope P C θ θ' K N g} {hg' : Suits P K N g G'}
       [σ, τ] (by simp [h.names_sub hσ, hτ])
   exact ⟨_, hσ, hh.mpr hq⟩
 
-/-- A common set of names, full and bounded in each realization. -/
-theorem common (hg' : Suits P K N g G') (hσ : σ ∈ names P K)
-    (hp : val G' σ ∈ (S.order hg').P) :
-    ∃ X ∈ M.carrier, X ⊆ names P K ∧ σ ∈ X ∧
-      (∀ G (hg : Suits P K N g G), ∀ x ∈ X, val G x ∈ (S.order hg).P) ∧
-      (∀ G (hg : Suits P K N g G), ∀ D ∈ genericSubmodel P K G,
-        D ⊆ (S.order hg).P → (S.order hg).IsDense D → ∃ x ∈ X, val G x ∈ D) ∧
-      ∀ G (hg : Suits P K N g G), ∃ r ∈ (S.order hg).P,
-        ∀ x ∈ X, (S.order hg).Le r (val G x) := by
-  obtain ⟨X, Q, h, hσ⟩ := S.reference hg' hσ hp
-  exact ⟨_, h.names_mem, h.names_sub, hσ, fun _ hg _ hx ↦ h.conditions hg hx,
-    fun _ hg _ hd ↦ h.meets hg hd, fun _ hg ↦ h.lower hg⟩
-
 end Scope
 
 end TopologyByExample.Forcing.CaptureMarks

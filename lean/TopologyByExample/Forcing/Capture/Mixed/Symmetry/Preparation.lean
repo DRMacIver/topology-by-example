@@ -334,12 +334,6 @@ theorem symPrep_cc (hCH : CHIn V) (hκ : κ ∈ V) : HasAleph2CC V (symPrep V κ
   rw [← hE]
   exact iso_compat_symPrep H hfix (hanti.1 ha) haK (hE.symm ▸ hanti.1 hb)
 
-/-- `symPrep` preserves `ω₁`, `ω₂`, and `ω₃` under CH. -/
-theorem symPrep_alephNat (hCH : CHIn M.carrier) (hκ : κ ∈ M.carrier)
-    (hG : IsGeneric (symPrep M.carrier κ hκ) G) (n : ℕ) :
-    alephNatIn (M.extend _ hG).carrier n = alephNatIn M.carrier n :=
-  aleph2CC_and_countablyClosed_preserves_alephNat M _ (symPrep_closed hκ) (symPrep_cc hCH hκ) hG n
-
 /-- `symPrep` adds no new countable subsets of ground sets. -/
 theorem symPrep_noNew (hκ : κ ∈ M.carrier) : NoNewReals.NoNew (symPrep M.carrier κ hκ) :=
   fun _ hG _ hA _ hX hs hc ↦ (old_countable (symPrep_closed hκ) hG hA hX hs hc).1

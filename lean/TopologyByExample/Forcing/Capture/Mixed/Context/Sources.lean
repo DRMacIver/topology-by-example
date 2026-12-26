@@ -45,16 +45,6 @@ theorem Knows.restrictGeneric (hk : Knows P θ K) (hc : HasCCC V P) (hg : IsGene
     Elementary.IsElemGeneric P K {p | p ∈ G ∧ p ∈ K} :=
   Elementary.isElemGeneric_inter_of_ccc hc hk.elemModel hk.points hk.order hk.top hg
 
-/-- Reading a value of a name in the lifted model gives a name in
-the ground model of parameters. The set of candidates may be fixed in advance. -/
-theorem Knows.origin {P : ForcingPoset M.carrier} (hk : Knows P θ K)
-    (hc : HasCCC M.carrier P) (hg : IsGeneric P G)
-    (ha : A ∈ K) (hn : ∀ x ∈ A, IsName P.P x)
-    (hy : y ∈ genericSubmodel P K G) (hs : ∃ x ∈ A, val G x = y) :
-    ∃ x ∈ K, x ∈ A ∧ val G x = y := by
-  exact (hk.restrictGeneric hc hg).origin hk.elemModel hk.points hk.order hk.pow hg
-    (fun _ h ↦ h.1) ha hn hy hs
-
 /-- A constituent of a name suffices to read an element of its value. -/
 theorem Knows.constituent {P : ForcingPoset M.carrier} (hk : Knows P θ K)
     (hc : HasCCC M.carrier P) (hg : IsGeneric P G) (ha : a ∈ K) (hn : IsName P.P a)

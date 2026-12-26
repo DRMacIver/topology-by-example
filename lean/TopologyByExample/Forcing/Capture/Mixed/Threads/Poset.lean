@@ -91,17 +91,6 @@ theorem compat (hx : Thread P D X) (hy : Thread P D Y) :
   rintro ⟨Z, hz, hv, hw⟩
   exact ⟨_, mem_threads.mpr hz, s.le.mpr ⟨hz, hx, hv⟩, s.le.mpr ⟨hz, hy, hw⟩⟩
 
-/-- Inclusion already gives the separative preorder. -/
-theorem separative : Normal s.limit := by
-  intro X Y h
-  have hx := mem_threads.mp h.1
-  have hy := mem_threads.mp h.2.1
-  refine s.le.mpr ⟨hx, hy, fun p hp ↦ ?_⟩
-  have hz := hx.restrict s hp
-  by_contra hn
-  exact hx.disjoint s hp hn ((s.compat hz hy).mp
-    (h.2.2 _ (mem_threads.mpr hz) (s.le.mpr ⟨hz, hx, hx.slice_sub p⟩)))
-
 /-- Retain the earlier conditions and add a tagged copy of every thread. -/
 theorem present (hi : i ∈ V) (hf : Fresh P.P i) : Tags P s.limit i (CaptureThreads.principal P) :=
   ⟨hi, hf, def_principal P, fun _ hp ↦ mem_threads.mpr (s.principal hp), principal_top P⟩

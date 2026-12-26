@@ -101,12 +101,4 @@ theorem Scheme.fuse (h : Scheme P D X U B E) (g : Inverse P Q D)
   obtain ⟨x, p, hp, hx, _, he, -⟩ := (s.next _ _ _).mp hq
   exact ⟨x, hx, p, hp, he⟩
 
-/-- The root condition already forces each persistent target. -/
-theorem Fusion.initial (h : Fusion Q X U B E a b d S) (hy : y ∈ Q.P)
-    {R : ZFSet.{u} → Prop} (ha : R a)
-    (hs : ∀ n, ∀ x ∈ X, ∀ z ∈ X, E n x z → R x → R z)
-    (hv : ∀ n, ∀ z ∈ X, R z → B n z ⊆ shadow (U n) Q y) :
-    Q.Le d y :=
-  h.force h.root hy (.refl h.below.mem_left) h.below ha (fun n _ ↦ hs n) (fun n _ ↦ hv n)
-
 end TopologyByExample.Forcing.CaptureFlow

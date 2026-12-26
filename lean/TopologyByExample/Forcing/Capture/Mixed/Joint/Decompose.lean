@@ -81,17 +81,4 @@ theorem split_generic (hg : IsGeneric (product P Q) G) :
   rw [he, mem_joint] at ht
   exact ht.symm
 
-/-- Start with a generic for either factor and complete it to a
-generic of the normalized product. -/
-theorem assemble {P Q : ForcingPoset M.carrier} (hg : IsGeneric P G)
-    (hj : IsGeneric (later Q (subset_genericExtension _ hg.one_mem) :
-      ForcingPoset (M.extend _ hg).carrier) J) :
-    ∃ H, ∃ hh : IsGeneric (product P Q) H,
-      (M.extend _ hh).carrier = ((M.extend _ hg).extend _ hj).carrier := by
-  have ht := joint_generic (Q := Q) hg hj
-  let e := (matching P Q).symm
-  have hh := e.embedding.preimage_isGeneric ht
-  exact ⟨_, hh, (e.extension_eq hh ht (fun _ hp _ hq h ↦ e.preimage_iff hp hq h)).trans
-    (joint_extension (Q := Q) hg hj)⟩
-
 end TopologyByExample.Forcing.CaptureJoint

@@ -76,12 +76,6 @@ theorem restrict (s : System P D) (hp : p ∈ X) : Thread P D (slice P X p) := b
   obtain ⟨d, hd, hdc, hda⟩ := hb' _ hc ((h.le hc hb).mp hcb)
   exact mem_slice.mpr ⟨_, hw _ hd hda, k.mono hdc, (k.mono (hda.trans har)).trans hrp⟩
 
-/-- A subthread can be tested by the old points it rules out. -/
-theorem disjoint (s : System P D) (hp : p ∈ X) (hn : p ∉ Y) :
-    ¬ ∃ Z, Thread P D Z ∧ Z ⊆ slice P X p ∧ Z ⊆ Y := by
-  rintro ⟨_, hz, hs, ht⟩
-  exact hn (ht (hz.contains s (hx.sub hp) (fun _ hv ↦ slice_principal _ _ _ (hs hv))))
-
 /-- An actual condition is compatible with a thread exactly when it is listed in it. -/
 theorem compatible (s : System P D) (hp : p ∈ P.P) :
     (∃ Z, Thread P D Z ∧ Z ⊆ principal P p ∧ Z ⊆ X) ↔ p ∈ X := by

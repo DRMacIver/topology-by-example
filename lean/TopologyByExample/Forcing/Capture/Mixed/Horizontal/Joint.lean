@@ -59,17 +59,6 @@ theorem evenBij (hκ : κ ∈ V) (ho : ZFSet.IsOrdinal κ) :
     obtain ⟨α, hα, rfl⟩ := mem_evenSet.mp hy
     exact ⟨α, hα, Filling.pair_mem_pairSep.mpr ⟨hα, hy, rfl⟩⟩
 
-/-- Image of a subset `A ⊆ κ` under `evenBijGraph κ` equals `evenSet A`. -/
-theorem img_evenBij (hκ : κ ∈ V) (ho : ZFSet.IsOrdinal κ) {A : ZFSet.{u}} (hA : A ⊆ κ) :
-    Bij.img (evenBijGraph κ) A = evenSet A := by
-  ext y
-  rw [(evenBij hκ ho).mem_img, mem_evenSet]
-  constructor
-  · rintro ⟨α, hα, hy⟩
-    exact ⟨α, hα, (Filling.pair_mem_pairSep.mp hy).2.2.symm⟩
-  · rintro ⟨α, hα, rfl⟩
-    exact ⟨α, hα, Filling.pair_mem_pairSep.mpr ⟨hA hα, mem_evenSet.mpr ⟨α, hA hα, rfl⟩, rfl⟩⟩
-
 /-- The set of coordinates used up to cut `i`: `evenSet i ∪ oddSet i`. -/
 def usedSet (i : ZFSet.{u}) : ZFSet.{u} := evenSet i ∪ oddSet i
 
@@ -474,80 +463,6 @@ theorem mem_le_limit {a z : ZFSet.{u}} (ha : a ∈ d.δ) (hl : CaptureStages.Lim
   · rintro ⟨j, hj, hz⟩
     obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp ((d.horPoset _).le_subset hz)
     exact ((hc hj).le hx hy).mpr hz
-
-/-- Under CH every proper cut of the horizontal chain has size at most `ℵ₁`. -/
-theorem small (hCH : CHIn M.carrier) (_hκ : d.κ = aleph2In M.carrier) :
-    ∀ i ∈ aleph2In M.carrier, ∀ hi : i ∈ d.δ,
-      HasInjectionIn M.carrier (d.horPoset hi).P (aleph1In M.carrier) := by
-  intro i hi hiδ
-  have hiM := TransitiveModel.trans d.δ_mem hiδ
-  have h₁ := aleph1In_mem (M := M.carrier)
-  have h_real : HasInjectionIn M.carrier (d.realIter hiδ).poset.P (aleph1In M.carrier) :=
-    d.C.size_stage hCH hi
-  have h_disc : HasInjectionIn M.carrier (d.discPoset hiδ).P (aleph1In M.carrier) := by
-    have hodd_sz : HasInjectionIn M.carrier (oddSet i) (aleph1In M.carrier) := by
-      have hi_sz : HasInjectionIn M.carrier i (aleph1In M.carrier) :=
-        hasInjectionIn_of_mem_cardSuccIn h₁ hi
-      refine hasInjectionIn_trans (oddSet_mem hiM) hiM h₁ ?_ hi_sz
-      have hod : Definable2 M.carrier (fun y α ↦ y = oddIdx α) :=
-        (definable_oddIdx (V := M.carrier)).reindex (fun | 0 => 1 | 1 => 0 | _ => 0)
-      let inv_o := ZFSet.pairSep (fun y α ↦ y = oddIdx α) (oddSet i) i
-      have hinv_m : inv_o ∈ M.carrier := pairSep_mem hod (oddSet_mem hiM) hiM
-      refine ⟨inv_o, hinv_m, ⟨Filling.pairSep_subset, fun y hy ↦ ?_⟩, ?_⟩
-      · obtain ⟨α, hα, rfl⟩ := mem_oddSet.mp hy
-        refine ⟨α, Filling.pair_mem_pairSep.mpr ⟨hy, hα, rfl⟩, fun β hβ ↦ ?_⟩
-        exact oddIdx_inj ((d.δ_ord.mem hiδ).mem (Filling.pair_mem_pairSep.mp hβ).2.1)
-          ((d.δ_ord.mem hiδ).mem hα) (Filling.pair_mem_pairSep.mp hβ).2.2.symm
-      · intro _ _ _ _ _ _ h₁' h₂'
-        exact (Filling.pair_mem_pairSep.mp h₁').2.2.trans (Filling.pair_mem_pairSep.mp h₂').2.2.symm
-    have hlet_sz : HasInjectionIn M.carrier (letters M.carrier false) (aleph1In M.carrier) :=
-      hasInjectionIn_of_subset omega_mem omega_subset_aleph1In
-    have hprod_sz := size_product 1 (oddSet_mem hiM) (letters_mem (V := M.carrier) (wide := false))
-      hodd_sz hlet_sz
-    have hctbl_sz := size_countable_subsets 0 hCH
-      (prod_mem (oddSet_mem hiM) (letters_mem (V := M.carrier) (wide := false))) hprod_sz
-    have hprod_mem := prod_mem (oddSet_mem hiM) (letters_mem (V := M.carrier) (wide := false))
-    refine hasInjectionIn_trans (d.discPoset hiδ).P_mem
-      (TreePoset.ctbl_mem hprod_mem)
-      h₁ (hasInjectionIn_of_subset (d.discPoset hiδ).P_mem ?_) hctbl_sz
-    intro q hq
-    obtain ⟨hqp, hqd⟩ := System.mem_poset.mp hq
-    obtain ⟨hqa, -⟩ := d.S.mem_patterns.mp hqp
-    obtain ⟨hqm, hqs, -, -⟩ := (mem_assignments d.κ_mem).mp hqa
-    refine (TreePoset.mem_ctbl (prod_mem (oddSet_mem hiM)
-      (letters_mem (V := M.carrier) (wide := false)))).mpr ⟨hqm, ?_, ?_⟩
-    · intro z hz
-      obtain ⟨x, _, v, hv, rfl⟩ := ZFSet.mem_prod.mp (hqs hz)
-      exact ZFSet.pair_mem_prod.mpr ⟨hqd (mem_dom.mpr ⟨v, hz⟩), hv⟩
-    · exact assignment_countable d.κ_mem hqa
-  have hprod_sz := size_product 1 (d.realIter hiδ).poset.P_mem (d.discPoset hiδ).P_mem
-    h_real h_disc
-  refine hasInjectionIn_trans (d.horPoset hiδ).P_mem
-    (prod_mem (d.realIter hiδ).poset.P_mem (d.discPoset hiδ).P_mem) h₁ ?_ hprod_sz
-  let unpack := ZFSet.pairSep (fun x y ↦ ∃ p ∈ (d.realIter hiδ).poset.P,
-    ∃ q ∈ (d.discPoset hiδ).P, x = CaptureJoint.pack p q ∧ y = ZFSet.pair p q)
-    (d.horPoset hiδ).P (ZFSet.prod (d.realIter hiδ).poset.P (d.discPoset hiδ).P)
-  have hdef : Definable2 M.carrier (fun x y ↦ ∃ p ∈ (d.realIter hiδ).poset.P,
-      ∃ q ∈ (d.discPoset hiδ).P, x = CaptureJoint.pack p q ∧ y = ZFSet.pair p q) := by
-    have hP := (d.realIter hiδ).poset.P_mem
-    have hQ := (d.discPoset hiδ).P_mem
-    zfdef [pack_def (V := M.carrier), pack_internal (V := M.carrier)]
-  refine ⟨unpack, pairSep_mem hdef (d.horPoset hiδ).P_mem
-    (prod_mem (d.realIter hiδ).poset.P_mem (d.discPoset hiδ).P_mem),
-    ⟨Filling.pairSep_subset, ?_⟩, ?_⟩
-  · intro x hx
-    obtain ⟨p, hp, q, hq, rfl⟩ := mem_points.mp hx
-    refine ⟨ZFSet.pair p q, Filling.pair_mem_pairSep.mpr
-      ⟨hx, ZFSet.pair_mem_prod.mpr ⟨hp, hq⟩, p, hp, q, hq, rfl, rfl⟩, ?_⟩
-    intro y hy
-    obtain ⟨p', -, q', -, he, rfl⟩ := (Filling.pair_mem_pairSep.mp hy).2.2
-    obtain ⟨rfl, rfl⟩ := pack_eq.mp he
-    rfl
-  · intro _ _ _ _ _ _ h₁' h₂'
-    obtain ⟨_, -, _, -, rfl, rfl⟩ := (Filling.pair_mem_pairSep.mp h₁').2.2
-    obtain ⟨_, -, _, -, rfl, he⟩ := (Filling.pair_mem_pairSep.mp h₂').2.2
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    rfl
 
 /-- The table of horizontal orders. -/
 @[nolint defsWithUnderscore]
