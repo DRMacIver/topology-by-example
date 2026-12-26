@@ -887,6 +887,8 @@ def combine_sums(layout, counts):
             # absent from the finest restricted group count. Both Euler signs
             # occur on disconnected sums, so at least one is additional and
             # neither can collide with a connected image.
+            # The counts of one branch are of disjoint sets, by the
+            # separating signs in _euler_cases, so they can be added.
             by_branch = [0] * branches
             for branch, refined in layout.euler:
                 by_branch[branch] += counts[refined]

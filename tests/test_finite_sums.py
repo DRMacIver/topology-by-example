@@ -226,7 +226,7 @@ def test_three_disjoint_euler_corrections(monkeypatch):
              ("unit-interval", True, interval), ("sphere", True, sphere)]
 
     def counts(extra, names=named):
-        rows = [point, eight, interval, sphere, extra]
+        rows = [point, eight, interval, sphere, extra, *(row for _, _, row in names)]
         layout, cases = sums._sum_cases(engine, props, rows, named=names)
         values = sums._count_cases(layout, cases)
         total, info = sums.combine_sums(sums.SumLayout.from_json(layout.to_json()), values)
@@ -247,6 +247,18 @@ def test_three_disjoint_euler_corrections(monkeypatch):
     assert counts(partial) == [4, 2, 1, 2, 0, 0]
     assert counts(marker, named[:2]) == [4, 2]
     assert counts(marker, named[:2] + [("unit-interval", False, interval)]) == [4, 2]
+
+    # Nor can it be the figure-eight shared by all three corrections.
+    assert counts(eight | {sums.HFPP: True}) == [2, 2, 1, 0, 0, 0]
+
+    def replaced(name, row):
+        return [(sid, zfc, row if sid == name else v) for sid, zfc, v in named]
+
+    # Drop a correction that makes its own separating change, or whose
+    # separator an earlier one leaves open. Drop one with an unknown sign.
+    assert counts(marker, replaced("unit-interval", interval | {isolated: True})) == [4, 2, 2, 1]
+    assert counts(marker, replaced("unit-interval", interval | {hspace: False})) == [4, 8, 2, 4]
+    assert counts(marker, replaced("sphere", {k: v for k, v in sphere.items() if k != "b"})) == [4, 4, 2, 2]
 
     # With no observed isolated-point column the first two projections
     # need not be disjoint. With neither separator only the point remains.
