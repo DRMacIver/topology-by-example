@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3886
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpJapanese.op3886
+notes: >-
+  Yes in ZFC. V. V. Tkachuk, Sixteen years of Cp-theory, Questions and
+  Answers in General Topology 35 (2017), Problem 90, p. 42,
+  https://doi.org/10.82665/qagt.35.1_1.
+  Apply the general separability and pseudocharacter argument of
+  TBE-OP-3509 to a Lindelöf Σ-space. The project definition includes
+  the required Tychonoff hypothesis.

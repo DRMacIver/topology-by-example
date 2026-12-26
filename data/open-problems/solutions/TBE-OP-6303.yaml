@@ -1,0 +1,19 @@
+problem_id: TBE-OP-6303
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Motion.Wide.op6303
+notes: >-
+  Use the direct sum indexed by natural numbers and real numbers over
+  the algebraic closure of the field of three elements. The linear part
+  fixes all but finitely many basis vectors. A shear outside the union
+  of countably many supports fixes the specified countable set pointwise.
+  Contact forces that fixed set to have empty interior. Thus no countable
+  set is dense and the catalogue CDH condition holds vacuously.
+  The projective action fixes fresh lines. As compact sets are finite,
+  continuous compact-open operations would make an affine chart a
+  topological group, contradicting the failure of Urysohn separation there.
+points: 120

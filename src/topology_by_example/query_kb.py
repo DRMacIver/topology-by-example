@@ -1443,9 +1443,8 @@ def _merge_discovered_relational_transfers(
         mq = tr.get("map_quals") or {}
         return (
             tr["relation"],
-            bool(eq.get("closed")),
-            bool(eq.get("open")),
-            bool(eq.get("dense")),
+            bool(tr.get("embedding_forward")),
+            tuple(sorted(key for key, value in eq.items() if value)),
             bool(mq.get("open")),
             bool(mq.get("closed")),
             bool(mq.get("quotient")),
@@ -1666,10 +1665,11 @@ def _discover_operator_relations(
 ) -> list[dict[str, Any]]:
     """Built-in + auto-discovered structural embeddings and projections for registered operators."""
     out: list[dict[str, Any]] = []
-    seen: set[tuple[str, str, int]] = set()
+    seen: set[tuple[str, str, int, tuple]] = set()
 
     def add(entry: dict[str, Any]) -> None:
-        key = (entry["operator"], entry["relation"], entry["arg_index"])
+        guard = tuple(entry.get("embed_guard", {}).items())
+        key = (entry["operator"], entry["relation"], entry["arg_index"], guard)
         if key in seen:
             return
         if entry["operator"] not in content.operators:
@@ -1708,18 +1708,113 @@ def _discover_operator_relations(
         "lean_module": "",
         "desc": "clopen summand embedding (right)",
     })
+    for i, (side, other) in enumerate((("inl", "inr"), ("inr", "inl"))):
+        add({
+            "id": f"sum-{side}-proper-embedding",
+            "operator": "sum",
+            "relation": "embeds",
+            "arg_index": i,
+            "embed_guard": {"nonempty": 1 - i},
+            "embed_quals": {"closed": True, "open": True, "proper": True},
+            "lean_qualified_proof": (
+                f"fun ⟨p⟩ ↦ ⟨Sum.{side}, Topology.IsClosedEmbedding.{side}, "
+                f"Topology.IsOpenEmbedding.{side}, fun hs ↦ (hs (Sum.{other} p)).elim "
+                "fun _ he ↦ nomatch he⟩"
+            ),
+            "desc": "a summand is proper when the other summand is nonempty",
+        })
+    misses_infty = "fun hs ↦ (hs OnePoint.infty).elim fun x hx ↦ OnePoint.coe_ne_infty x hx"
     add({
         "id": "one-point-compactification-open-embedding",
         "operator": "one-point-compactification",
         "relation": "embeds",
         "arg_index": 0,
-        "embed_quals": {"closed": False, "open": True, "dense": False},
+        "embed_quals": {"open": True, "proper": True},
         "map_quals": {},
         "lean_embed_expr": "OnePoint.isOpenEmbedding_coe",
+        "lean_qualified_proof": f"⟨OnePoint.some, OnePoint.isOpenEmbedding_coe, {misses_infty}⟩",
         "lean_open_proof": "⟨OnePoint.some, OnePoint.isOpenEmbedding_coe⟩",
         "lean_bare_proof": "⟨OnePoint.some, OnePoint.isOpenEmbedding_coe.isEmbedding⟩",
         "lean_module": "",
         "desc": "open embedding into its one-point compactification",
+    })
+    add({
+        "id": "one-point-compactification-dense-embedding",
+        "operator": "one-point-compactification",
+        "relation": "embeds",
+        "arg_index": 0,
+        "embed_guard": {"noncompact": 0},
+        "embed_quals": {"open": True, "dense": True, "proper": True},
+        "lean_qualified_proof": (
+            "fun h ↦ by haveI := not_compactSpace_iff.mp h; "
+            "exact ⟨OnePoint.some, OnePoint.isOpenEmbedding_coe, OnePoint.denseRange_coe, "
+            f"{misses_infty}⟩"
+        ),
+        "desc": "a noncompact space is dense in its one-point compactification",
+    })
+    add({
+        "id": "one-point-compactification-clopen-embedding",
+        "operator": "one-point-compactification",
+        "relation": "embeds",
+        "arg_index": 0,
+        "embed_guard": {"compact": 0},
+        "embed_quals": {"closed": True, "open": True, "proper": True},
+        "lean_qualified_proof": (
+            "fun h ↦ ⟨OnePoint.some, ⟨OnePoint.isOpenEmbedding_coe.isEmbedding, "
+            "by rw [← Set.image_univ]; exact OnePoint.isClosed_image_coe.mpr "
+            "⟨isClosed_univ, h.isCompact_univ⟩⟩, OnePoint.isOpenEmbedding_coe, "
+            f"{misses_infty}⟩"
+        ),
+        "desc": "a compact space is clopen in its one-point compactification",
+    })
+    ce = "TopologyByExample.ClosedExtension"
+    oe = "TopologyByExample.OpenExtension"
+    ext_module = "TopologyByExample.Operators.SparseTwin001"
+    add({
+        "id": "closed-extension-closed-subspace",
+        "operator": "closed-extension",
+        "relation": "embeds",
+        "arg_index": 0,
+        "embed_quals": {"closed": True, "nowhere_dense": True, "proper": True},
+        "lean_embed_expr": f"{ce}.isClosedEmbedding_some",
+        "lean_qualified_proof": (
+            f"⟨{ce}.some, {ce}.isClosedEmbedding_some, by rw [{ce}.range_some]; "
+            f"exact (isClosed_compl_and_isNowhereDense_compl.mpr ⟨{ce}.isOpen_singleton_point, "
+            f"{ce}.dense_singleton_point⟩).2, "
+            f"fun hs ↦ (hs {ce}.point).elim fun x hx ↦ {ce}.some_ne_point x hx⟩"
+        ),
+        "lean_closed_proof": f"⟨_, {ce}.isClosedEmbedding_some⟩",
+        "lean_bare_proof": f"⟨_, {ce}.isEmbedding_some⟩",
+        "lean_module": ext_module,
+        "desc": "closed nowhere dense embedding into its closed extension",
+    })
+    misses_point = f"fun hs ↦ (hs {oe}.point).elim fun x hx ↦ {oe}.some_ne_point x hx"
+    add({
+        "id": "open-extension-open-subspace",
+        "operator": "open-extension",
+        "relation": "embeds",
+        "arg_index": 0,
+        "embed_quals": {"open": True, "proper": True},
+        "lean_embed_expr": f"{oe}.isOpenEmbedding_some",
+        "lean_qualified_proof": f"⟨{oe}.some, {oe}.isOpenEmbedding_some, {misses_point}⟩",
+        "lean_open_proof": f"⟨_, {oe}.isOpenEmbedding_some⟩",
+        "lean_bare_proof": f"⟨_, {oe}.isEmbedding_some⟩",
+        "lean_module": ext_module,
+        "desc": "proper open embedding into its open extension",
+    })
+    add({
+        "id": "open-extension-dense-subspace",
+        "operator": "open-extension",
+        "relation": "embeds",
+        "arg_index": 0,
+        "embed_guard": {"nonempty": 0},
+        "embed_quals": {"open": True, "dense": True, "proper": True},
+        "lean_qualified_proof": (
+            f"fun h ↦ by haveI := h; exact ⟨{oe}.some, {oe}.isOpenEmbedding_some, "
+            f"{oe}.denseRange_some, {misses_point}⟩"
+        ),
+        "lean_module": ext_module,
+        "desc": "a nonempty space is dense in its open extension",
     })
     add({
         "id": "countable-power-diagonal-embedding",
@@ -1776,9 +1871,13 @@ def _discover_operator_relations(
         "operator": "uniform-cone",
         "relation": "embeds",
         "arg_index": 0,
-        "embed_quals": {"closed": True, "open": False, "dense": False},
+        "embed_quals": {"closed": True, "proper": True},
         "map_quals": {},
         "lean_embed_expr": "TopologyByExample.UniformCone.isClosedEmbedding_base",
+        "lean_qualified_proof": (
+            "⟨TopologyByExample.UniformCone.base, TopologyByExample.UniformCone.isClosedEmbedding_base, "
+            "fun hs ↦ (hs TopologyByExample.UniformCone.apex).elim fun _ he ↦ nomatch he⟩"
+        ),
         "lean_closed_proof": "⟨TopologyByExample.UniformCone.base, TopologyByExample.UniformCone.isClosedEmbedding_base⟩",
         "lean_bare_proof": "⟨TopologyByExample.UniformCone.base, TopologyByExample.UniformCone.isClosedEmbedding_base.isEmbedding⟩",
         "lean_module": "TopologyByExample.Theorems.SparseTwin013",
@@ -1869,6 +1968,21 @@ def _universal_relations(content: Content) -> list[dict[str, Any]]:
     """Declarative universality theorems (`embeds(Y, U)` and `surjects(U, Y)`) backed by Lean."""
     raw = [
         # --- Universal embeddings into named spaces (prefer simpler named spaces before powers!) ---
+        {
+            "id": "universal-real-line",
+            "relation": "embeds",
+            "embed_quals": {},
+            "map_quals": {},
+            "universal_space": {"kind": "named", "id": "real-line"},
+            "required_props": ["embeddable-in-real-line"],
+            "required_conds": [],
+            "card_func": None,
+            "card_bound": None,
+            "lean_term": "TopologyByExample.EmbeddableInRealLine.out (X := {target})",
+            "lean_module": "TopologyByExample.Theorems.PolishSpacesProperties",
+            "theorem_id": None,
+            "desc": "the defining embedding into the real line",
+        },
         {
             "id": "universal-hilbert-cube",
             "relation": "embeds",
@@ -2534,6 +2648,32 @@ def compile_kb(
             "is_induced": False,
         })
 
+    def transfer_literals(clause):
+        return [{"role": role, "property": prop, "positive": pos} for role, prop, pos in clause]
+
+    # A few canonical laws explicitly cite a proof in a solution module.
+    # Locate just those declarations for the standalone query proof. Keep the
+    # solution modules out of the index used to discover new transfer rules.
+    solution_decls = None
+
+    def transfer_modules(text):
+        nonlocal solution_decls
+        modules = _mods_for(text)
+        if lean_dir is None or ".OpenProblems." not in text:
+            return modules
+        for name in _TBE_REF_RE.findall(text):
+            if ".OpenProblems." not in name or decl_to_mods.get(name):
+                continue
+            if solution_decls is None:
+                from .content_lean import _scan_hand_written
+
+                root = lean_dir / "TopologyByExample" / "OpenProblems" / "Resolved"
+                paths = tuple(sorted(".".join(p.relative_to(lean_dir).with_suffix("").parts)
+                                     for p in root.rglob("*.lean")))
+                solution_decls, _, _ = _scan_hand_written(lean_dir, paths, (lean_dir.resolve(), paths))
+            modules = sorted(set(modules).union(solution_decls.get(name, ())))
+        return modules
+
     transfers = []
     for th in content.theorems.values():
         if th.kind != "transfer" or th.status not in allowed_statuses or not th.operator:
@@ -2560,13 +2700,21 @@ def compile_kb(
             cl_conds = th.clause_conditions(cl)
             cl_lean = fwd_expr if (idx == 0 and fwd_expr) else proof_expr
             clauses.append({
-                "literals": [
-                    {"role": role, "property": prop, "positive": pos}
-                    for role, prop, pos in cl
-                ],
+                "literals": transfer_literals(cl),
                 "conditions": [[role or "result", cid] for role, cid in cl_conds],
                 "lean": cl_lean,
             })
+        # The SAT clauses include exchanged consequences and can absorb
+        # asymmetric conditions into literals. Lean proves the original law.
+        exchange = None
+        if th.stated is not None:
+            if not op.exchange:
+                raise ValueError(f"Missing argument exchange for {th.id}")
+            exchange = {
+                "lean": op.exchange,
+                "conditions": [[role or "result", cid] for role, cid in th.stated_conditions],
+                "clauses": [{"literals": transfer_literals(cl)} for cl in th.stated_clauses],
+            }
         transfers.append({
             "id": th.id,
             "name": th.name,
@@ -2576,11 +2724,13 @@ def compile_kb(
             "rule_property": th.rule_property,
             "conditions": [[role or "result", cid] for role, cid in th.conditions],
             "clauses": clauses,
+            **({"exchange": exchange} if exchange else {}),
             "lean": th.lean,
             "lean_proof": th.lean_proof,
             "lean_expr": proof_expr,
             "forward_lean_expr": fwd_expr,
-            "lean_modules": _mods_for(proof_expr + " " + (fwd_expr or "") + " " + op.lean),
+            "lean_modules": transfer_modules(" ".join((proof_expr, fwd_expr or "", op.lean,
+                                                        op.exchange if exchange else ""))),
         })
 
     characterisations = []
@@ -2772,7 +2922,12 @@ def _json_text(payload: Any, *, sort_keys: bool, ensure_ascii: bool) -> str:
 def _kb_inputs_stat_key(*, lean_only: bool, include_open_problems: bool) -> str:
     """Fast stat-based fingerprint of KB source files for on-disk JSON caching."""
     prefix = f"v{KB_VERSION}:lean={int(lean_only)}:op={int(include_open_problems)}\n"
-    roots: list[Path] = [Path(__file__), REPO_ROOT / "content"]
+    roots: list[Path] = [
+        Path(__file__),
+        Path(__file__).with_name("content_lean.py"),
+        Path(__file__).with_name("query_relations.py"),
+        REPO_ROOT / "content",
+    ]
     if include_open_problems:
         roots.extend([
             REPO_ROOT / "notes" / "open-problems-survey" / "catalogue.json",

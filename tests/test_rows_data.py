@@ -61,6 +61,15 @@ def test_exact_parity_with_all_canonical_slices(content, engine):
         ), sid
 
 
+def test_single_choices_on_strategically_k_menger_k1_spaces(engine):
+    """All admissible counterexamples are non-Hausdorff and have ZFC witnesses."""
+    study = engine.study("compactness-selection-games")
+    exceptions = study.where("k1-space & strategically-k-menger & ~k-rothberger")
+    assert len(exceptions) == 144
+    assert exceptions.counts()["zfc_witness"] == len(exceptions)
+    assert not exceptions.where("t2")
+
+
 def test_compact_hausdorff_independence_populated(engine):
     """Promoted Compact Hausdorff conditional exclusions yield substantial independence & refutations."""
     ch = engine.study("compact-hausdorff").counts()

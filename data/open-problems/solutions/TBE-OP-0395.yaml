@@ -1,0 +1,23 @@
+problem_id: TBE-OP-0395
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_op0395_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Tsaban, Selection principles and special sets of reals, arXiv:math/0609601v5, p. 4,
+  Problem 2.3, Update 1, reports the negative answer of Banakh and Zdomskyy for 𝔟 = 𝔡.
+  Here we use 𝔟 = 𝔠, in particular CH. Consider the Borel set of finite supports and
+  supports with infinitely many odd positions in Cantor space. Perturb each member f of
+  a bounding scale to 2f + x for a binary sequence x. For fixed f, the perturbations in
+  a compact subset of the Borel set have a compact set of parameters, all with
+  infinitely many ones. Bound the positions of their ones and use a diagonal choice to
+  escape any prescribed countable union of such compacta. Handle one sequence of compact
+  sets per scale member. The perturbed scale together with the finite supports is
+  Hurewicz in each finite power and admits no intermediate σ-compact set. Embed in the
+  real line. This proves the negative consistency direction.

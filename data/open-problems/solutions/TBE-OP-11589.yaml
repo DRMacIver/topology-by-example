@@ -1,0 +1,23 @@
+problem_id: TBE-OP-11589
+resolution: consistent
+side: consistent
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code / Codex
+model: Claude Opus 5.6 / GPT-6
+lean_declaration: TopologyByExample.Forcing.SmallSplitting.op11589
+forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistentWithTree
+points: 360
+notes: >-
+  Yes, there is such a model. Add ℵ₂ Cohen reals to a model of V = L.
+
+  The compactum and its Cohen model are due to Deklan Webster, who built them for
+  TBE-OP-5935. The space is infinite, zero-dimensional, hereditarily separable and compact
+  Hausdorff, has at most 𝔠 points and has no nontrivial convergent sequence. A hereditarily
+  separable compact Hausdorff space is countably tight. In this model 2^ℵ₁ = 𝔠, so the
+  space embeds as a set into 2^ω₁.
+
+  Diamond in the ground model gives a normal binary Souslin tree, and it remains one after
+  the Cohen reals are added. Codex proved this for the certificate used here. The tree, the
+  cardinal equality and the compactum therefore all occur in the same model.

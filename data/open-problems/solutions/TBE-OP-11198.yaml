@@ -1,0 +1,20 @@
+problem_id: TBE-OP-11198
+resolution: disproved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NovakRows.op11198
+points: 180
+notes: >-
+  Every admissible selection gives character strictly above 2^𝔠.
+  Lift countable rows through a minimal closed surjection onto
+  a continuum-dimensional binary cube with extra coordinates.
+  Each row accumulates at a common point with every bit zero.
+  A matrix with 2^𝔠 rows and 𝔠 columns realizes all countable
+  prescriptions of natural numbers. Use its entries as thresholds
+  forcing ones in the lifts. If a local base had size at most 2^𝔠,
+  choose a point from its assigned row in each base member. Every
+  countable subset of these points is separated from the common
+  point by one bit, contradicting closure in the countable modification.

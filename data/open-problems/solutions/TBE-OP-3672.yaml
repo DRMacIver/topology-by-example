@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3672
+resolution: consistent
+side: consistent
+points: 30
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ColumnSequenceSolution.op3672
+forcing_declaration: TopologyByExample.Forcing.dominatingNumberEqAleph1IndependentOfZFC
+notes: >-
+  Assume 𝔡 = ℵ₁. The column sequence space of a dominating list records
+  the heights of earlier labels in its compact columns. Every choice
+  of finitely many points per column passes the separation test, so
+  every countable closed discrete set can be separated from a disjoint
+  closed set. The countable union of the compact columns is closed and
+  cannot be separated from the tips, since a separation would bound
+  the list. This gives a regular first-countable T₁ witness to the
+  positive consistency direction. ZFC existence remains open.

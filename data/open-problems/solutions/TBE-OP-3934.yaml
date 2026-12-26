@@ -1,0 +1,25 @@
+problem_id: TBE-OP-3934
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PPGroup.op3934
+notes: >-
+  Yes in ZFC. Arhangel'skii and Tkachenko, Topological Groups and Related
+  Structures (2008), Problem 6.9.3, first part, p. 395. Adapt the translation
+  argument of Deklan Webster for TBE-OP-4414 and the q-space argument of
+  TBE-OP-4420. For the intersection H of shrinking neighborhoods Vₙ at 1
+  witnessing pointwise pseudocompactness, pick h in H and a small identity
+  neighborhood W. A cluster point z of Vₙ ∩ hⁿW gives hᵐv = zt, then
+  hⁿu = ztwt⁻¹ with n > m and t,u,v,w in W. Thus h⁻¹vw = hⁿ⁻ᵐ⁻¹ut
+  forces h⁻¹ into H. For x in the closure of an open U take nonempty open
+  Oₙ inside Vₙ such that x Oₙ Vₙ₊₁ lies in U. With z clustering the Oₙ,
+  the Gδ coset xH = xzH lies in the closure of U.
+  The printed problem does not state the Tychonoff hypothesis of the
+  catalogue. The argument needs only regularity; the Hausdorff
+  nonregular case is not addressed. M. Tkachenko's report on solved problems
+  from the book (Questions Answers Gen. Topology 37 (2019), 47–64) has no
+  entry for this one.

@@ -1,0 +1,22 @@
+problem_id: TBE-OP-0444
+resolution: literature_resolution
+side: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 180
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpOrdinalPullback.op0444
+notes: >-
+  No in ZFC. Take the compact ordinal interval X = [0, ω₁]. Use the
+  variable-height space Z from Masami Sakai, A realcompact non-Lindelöf
+  space X such that Cp(X) is Lindelöf, Questions Answers Gen. Topology
+  11 (1993), 123–126, as formalised for TBE-OP-0627. Its projection
+  onto [0, ω₁) extends to a continuous surjection from Y = Z ⊕ 1 onto X
+  by sending the isolated extra point to ω₁. Pullback embeds Cp(X) into
+  Cp(Y), which is Lindelöf as a product of Cp(Z) and the real line.
+  At ω₁ the countable tightness conclusion fails. A simpler example of
+  the same kind is in V. V. Tkachuk, A Cp-Theory Problem Book:
+  Topological and Function Spaces (2011), Problems S.316 and S.318:
+  Cp(ω₁) is Lindelöf and Cp(ω₁ + 1) embeds in it.

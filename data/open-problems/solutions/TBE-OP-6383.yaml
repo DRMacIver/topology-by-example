@@ -1,0 +1,15 @@
+problem_id: TBE-OP-6383
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.AffineProfile.op6383
+points: 120
+notes: >-
+  Give the affine line over the rationals a connected Hausdorff topology whose full
+  homeomorphism group is the doubly transitive affine group. Translation by one has infinite
+  order and fails to commute with doubling. Translation by one has no fixed point. All compact
+  sets are finite. Continuous composition would make addition continuous on the affine line,
+  contradicting connectedness.

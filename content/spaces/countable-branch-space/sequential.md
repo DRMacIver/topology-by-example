@@ -1,5 +1,10 @@
 ---
-value: unknown
-problem: dcpo-and-core-compact-main-questions
+value: true
+status: lean
+lean: instance
 ---
-Whether this space satisfies [Sequential](../../properties/sequential.md) is recorded as an [open question](../../problems/dcpo-and-core-compact-main-questions.md).
+Every point of the closure of a set is a
+[limit of a sequence from that set](frechet-urysohn.md). Hence every
+sequentially closed set is closed, by the
+[Fréchet–Urysohn criterion](../../theorems/frechet-urysohn-implies-sequential.md).
+$\blacksquare$

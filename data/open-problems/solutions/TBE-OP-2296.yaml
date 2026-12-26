@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2296
+resolution: equivalent
+equivalent_to: TBE-OP-1422
+negated: false
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Solutions.FilterPowers.filter_powers_iff
+notes: >-
+  For each free filter F, subtract the value at the unique nonisolated point to get a
+  filter-null sequence. This is the standard splitting described by Dobrowolski,
+  Marciszewski and Mogilski (1991), immediately before Corollary 3.5. Store the extra
+  real coordinate by reindexing on the infinite complement of a filter member or,
+  for the cofinite filter, by shifting the whole sequence. This identifies C_p(N_F)
+  with c_F. The common countable-power question remains open.

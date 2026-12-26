@@ -1,0 +1,19 @@
+id: 2026-12-26-drmaciver-column-sequences-michael-and-orbits
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-26-0818-7bf6563ec
+head_snapshot: 2026-12-26-0933-01782227a
+delta_bits_mature: 0.018446
+points: 55
+commit: "01782227a"
+notes: >-
+  David R. MacIver directed the work of #1869, #1870, #1872, #1877, #1879,
+  #1881, #1882 and #1883 (all Codex), merged together in #1895. It includes
+  column sequence spaces, powers of the directional interval, k-networks,
+  k-covers on core-compact spaces, cones over oscillating supports, Michael
+  modifications and orbit repetition spaces. These are the only changes to the
+  theory between the two measurements and share one credit.

@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3207
+resolution: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpOrdinalSteps.op3207
+notes: >-
+  No in ZFC. On the space of countable ordinals, finite rational step
+  functions are uniformly dense. Every radially closed subfamily is preserved
+  by arbitrarily late truncations, reducing its closedness to sequences on
+  countable initial segments. Failure of pseudoradiality of the full pointwise
+  space is a known special case of the ordinal classification of Gerlits,
+  Nagy and Szentmiklóssy, quoted in G. Dimov and G. Tironi, Some Remarks on
+  Almost Radiality in Function Spaces (1987), Theorem 2.7,
+  https://dml.cz/handle/10338.dmlcz/701923. We prove that part directly
+  using real tags for tail indicators.

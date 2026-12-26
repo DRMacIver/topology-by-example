@@ -2,11 +2,19 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import pytest
 
 from forked import exit_child
-from topology_by_example.query import QueryEngine
+from topology_by_example.query import QueryEngine, verify_lean_proof
 from topology_by_example.query_kb import KB_VERSION, compile_kb_json
+
+
+def test_lean_verification_rejects_an_incomplete_proof(monkeypatch):
+    warning = "<stdin>:7:0: warning: declaration uses 'sorry'"
+    reply = subprocess.CompletedProcess([], 0, stdout=warning, stderr="")
+    monkeypatch.setattr(subprocess, "run", lambda *a, **kw: reply)
+    assert verify_lean_proof("") == (False, warning)
 
 
 def _prop(pid: str, pred: str, neg: str, lean: str) -> dict:
@@ -340,6 +348,46 @@ def test_parse_explicit_quantifiers_and_relations(synth_engine: QueryEngine) -> 
     canon2 = synth_engine.parse("exists(x, contains(dense, x, I) & embeds(closed, x, omega_1))")
     assert "unit-interval embeds dense in x" in canon2
     assert "x embeds closed in omega-one" in canon2
+
+
+def test_signed_image_queries_with_legacy_kb(synth_engine: QueryEngine) -> None:
+    call = "exists(x, y, embeds(closed nowhere-dense ~open proper compact-closure, y, x))"
+    reverse = "exists(x, y, contains(~open proper compact_closure nowhere_dense closed, x, y))"
+    assert synth_engine.parse(call) == synth_engine.parse(reverse)
+    assert synth_engine.parse(call) == synth_engine.parse(synth_engine.parse(call))
+
+    result = synth_engine.run("forall(x, y, embeds(~locally-closed, y, x) -> contains(~open ~closed proper, x, y))")
+    assert result["status"] == "yes"
+    statement = result["proof"]["lean"]
+    assert "¬ IsLocallyClosed (Set.range f)" in statement
+    assert "¬ Function.Surjective f" in statement
+    assert "¬ IsOpen (Set.range f)" in statement
+    assert "¬ IsClosed (Set.range f)" in statement
+
+    impossible = synth_engine.run("exists(x, y, embeds(clopen dense proper, x, y))")
+    assert impossible["status"] == "no"
+
+
+def test_signed_image_statements(synth_engine: QueryEngine) -> None:
+    # Check the proposition on both sides of the implication, independently
+    # of any helper lemmas used to prove it.
+    for qualifier, positive, negative in (
+        ("open", "Topology.IsOpenEmbedding f", "¬ IsOpen (Set.range f)"),
+        ("closed", "Topology.IsClosedEmbedding f", "¬ IsClosed (Set.range f)"),
+        ("dense", "DenseRange f", "¬ DenseRange f"),
+        ("locally-closed", "IsLocallyClosed (Set.range f)", "¬ IsLocallyClosed (Set.range f)"),
+        ("nowhere-dense", "IsNowhereDense (Set.range f)", "¬ IsNowhereDense (Set.range f)"),
+        ("compact-closure", "IsCompact (closure (Set.range f))", "¬ IsCompact (closure (Set.range f))"),
+        ("proper", "¬ Function.Surjective f", "Function.Surjective f"),
+    ):
+        for word, predicate in ((qualifier, positive), ("~" + qualifier, negative)):
+            query = f"forall(x, y, embeds({word}, x, y) -> contains({word}, y, x))"
+            result = synth_engine.run(query)
+            assert result["status"] == "yes"
+            statement = result["proof"]["lean"].partition(":= by")[0]
+            if word not in {"open", "closed"}:
+                predicate = "Topology.IsEmbedding f ∧ " + predicate
+            assert statement.count(predicate) == 2, query
 
 
 def test_existential_witness_and_proofs(synth_engine: QueryEngine) -> None:

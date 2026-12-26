@@ -23,6 +23,7 @@ use crate::search::{
 };
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
+use std::sync::Arc;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct WitnessMatch {
@@ -344,6 +345,7 @@ impl<'a> ProverState<'a> {
                         Formula::Atom(Atom::NatCmp { .. }) => true,
                         Formula::Atom(Atom::Surjects { .. }) => true,
                         Formula::Atom(Atom::Embeds { .. }) => true,
+                        Formula::Atom(Atom::Homeo { .. }) => true,
                         Formula::And(_) => true,
                         _ => false,
                     }
@@ -1755,9 +1757,6 @@ impl<'a> ProverState<'a> {
             if law.relation != relation {
                 continue;
             }
-            if relation == "embeds" && !law.embed_quals.entails(embed_quals) {
-                continue;
-            }
             if relation == "surjects" && !law.map_quals.close().entails(map_quals.close()) {
                 continue;
             }
@@ -1985,7 +1984,9 @@ impl<'a> ProverState<'a> {
                 cited_spaces.push(id.clone());
             }
             let atom = if relation == "embeds" {
-                format!("{target_expr} embeds in {universal_expr}")
+                Atom::Embeds {
+                    source: target_expr.clone(), target: universal_expr.clone(), quals: law.embed_quals,
+                }.to_string()
             } else {
                 format!("{target_expr} is continuous image of {universal_expr}")
             };
@@ -2002,13 +2003,20 @@ impl<'a> ProverState<'a> {
                 cited_theorems,
                 cited_spaces,
             };
-            if lemmas.is_empty() {
-                return Some(body);
+            let proof = if lemmas.is_empty() {
+                body
+            } else {
+                ProofNode::WithLemmas { lemmas, body: Box::new(body) }
+            };
+            if relation == "embeds" {
+                if let Some(proof) = self.adapt_embedding(
+                    env, target_expr, universal_expr, law.embed_quals, embed_quals, proof,
+                ) {
+                    return Some(proof);
+                }
+                continue;
             }
-            return Some(ProofNode::WithLemmas {
-                lemmas,
-                body: Box::new(body),
-            });
+            return Some(proof);
         }
         None
     }
@@ -2134,7 +2142,7 @@ impl<'a> ProverState<'a> {
         ) {
             if let Some(Some(deriv)) = env.rels.homeos.get(&(a, b)) {
                 let english = format!(
-                    "{} is homeomorphic to {} (by assumption/symmetry).",
+                    "{} is homeomorphic to {} by the given relations.",
                     render_space_english(left, self.kb),
                     render_space_english(right, self.kb)
                 );
@@ -2163,6 +2171,7 @@ impl<'a> ProverState<'a> {
             } else {
                 Atom::Prop { prop: guard.name.to_string(), space }
             });
+            let formula = if guard.positive { formula } else { Formula::Not(Box::new(formula)) };
             let proof = self.prove_qf_by_dpll(env, &formula)?;
             lemmas.push(LocalLemma { formula, is_class: false, proof });
         }
@@ -2171,7 +2180,7 @@ impl<'a> ProverState<'a> {
             english,
             lean_term: proof.lean_term,
             imports: proof.modules,
-            cited_theorems: Vec::new(),
+            cited_theorems: proof.cited_theorems,
             cited_spaces: Vec::new(),
         };
         Some(if lemmas.is_empty() {
@@ -2350,6 +2359,73 @@ impl<'a> ProverState<'a> {
         }
     }
 
+    /// Project a proof of a particular embedding to exactly the fields requested by the
+    /// query. A proof of "closed" has a different Lean type even from a proof of "bare".
+    fn adapt_embedding(
+        &self,
+        env: &DpllEnv,
+        source: &SpaceExpr,
+        target: &SpaceExpr,
+        supplied: EmbedQuals,
+        wanted: EmbedQuals,
+        proof: ProofNode,
+    ) -> Option<ProofNode> {
+        if supplied == wanted {
+            return Some(proof);
+        }
+        if supplied.union(wanted).conflict().is_some() {
+            return None;
+        }
+        let mut probe = env.clone();
+        let s = probe.intern_space(source, self.kb);
+        let t = probe.intern_space(target, self.kb);
+        let mut deriv = Arc::new(MapDeriv::Given {
+            source: s,
+            target: t,
+            shape: MapShape::Embedding(supplied),
+        });
+        if !supplied.entails(wanted) {
+            let (yes, no) = probe.check_consistency_known(self.kb).ok()?;
+            let has = |id: usize, name: &str, positive: bool| {
+                let bits = if positive { &yes[id] } else { &no[id] };
+                self.kb
+                    .prop_idx
+                    .get(name)
+                    .is_some_and(|&i| bits[i / 64] >> (i % 64) & 1 != 0)
+            };
+            let mut q = supplied;
+            if !q.closed && has(s, "compact", true) && has(t, "t2", true) {
+                deriv = Arc::new(MapDeriv::CompactToT2(deriv));
+                q.closed = true;
+            }
+            (deriv, q) = deriv.qualify(q, |g| has(g.space, g.name, g.positive));
+            if !q.entails(wanted) {
+                return None;
+            }
+        }
+        let atom = |quals| Atom::Embeds {
+            source: source.clone(),
+            target: target.clone(),
+            quals,
+        };
+        let body = self.prove_from_deriv(
+            &probe,
+            &deriv,
+            MapGoal::Map(MapShape::Embedding(wanted)),
+            atom(wanted).to_string(),
+            format!("The same embedding shows that {}.", atom(wanted)),
+        )?;
+        let lemma = LocalLemma {
+            formula: Formula::Atom(atom(supplied)),
+            is_class: false,
+            proof,
+        };
+        Some(ProofNode::WithLemmas {
+            lemmas: vec![lemma],
+            body: Box::new(body),
+        })
+    }
+
     fn prove_embeds(
         &self,
         env: &DpllEnv,
@@ -2357,75 +2433,106 @@ impl<'a> ProverState<'a> {
         target: &SpaceExpr,
         quals: EmbedQuals,
     ) -> Option<ProofNode> {
-        // 1. Reflexivity (`X embeds in X`, closed, open, dense, clopen!).
+        if quals.conflict().is_some() {
+            return None;
+        }
+        let atom = |quals| {
+            Atom::Embeds {
+                source: source.clone(),
+                target: target.clone(),
+                quals,
+            }
+            .to_string()
+        };
         if source == target {
-            let lean = crate::proof::embed_refl_lean(quals);
-            return Some(ProofNode::DirectAtom {
-                atom: format!("{source} embeds in {target}"),
+            let supplied = if EmbedQuals::IDENTITY.entails(quals) {
+                quals
+            } else {
+                EmbedQuals::IDENTITY
+            };
+            let proof = ProofNode::DirectAtom {
+                atom: atom(supplied),
                 english: format!(
                     "The identity embeds {} into itself.",
                     render_space_english(source, self.kb)
                 ),
-                lean_term: lean.to_string(),
+                lean_term: crate::proof::embed_refl_lean(supplied)?,
                 imports: Vec::new(),
                 cited_theorems: Vec::new(),
                 cited_spaces: Vec::new(),
-            });
+            };
+            if let Some(p) = self.adapt_embedding(env, source, target, supplied, quals, proof) {
+                return Some(p);
+            }
         }
 
-        // 2. Empty space embeds (clopen) into every space (except dense unless target is empty).
-        if matches!(source, SpaceExpr::Named { id } if id == "empty-space") && !quals.dense {
-            let lean = if quals.closed && quals.open {
-                "⟨Empty.elim, ⟨Topology.IsEmbedding.of_subsingleton _, by rw [Set.range_eq_empty]; exact isClosed_empty⟩, Topology.IsOpenEmbedding.of_isEmpty _⟩"
-            } else if quals.closed {
-                "⟨Empty.elim, ⟨Topology.IsEmbedding.of_subsingleton _, by rw [Set.range_eq_empty]; exact isClosed_empty⟩⟩"
-            } else if quals.open {
-                "⟨Empty.elim, Topology.IsOpenEmbedding.of_isEmpty _⟩"
-            } else {
-                "⟨Empty.elim, Topology.IsEmbedding.of_subsingleton _⟩"
-            };
-            return Some(ProofNode::DirectAtom {
-                atom: format!("{source} embeds in {target}"),
+        // The empty image is clopen, nowhere dense and has compact closure. Whether it is
+        // proper or dense depends on the target.
+        let named_empty = matches!(source, SpaceExpr::Named { id } if id == "empty-space");
+        let empty_assumption = if !named_empty
+            && env.has_query_assumptions
+            && matches!(source, SpaceExpr::Var { .. })
+            && self.kb.prop_idx.contains_key("empty-space-property")
+        {
+            let formula = Formula::Atom(Atom::Prop {
+                prop: "empty-space-property".to_string(),
+                space: source.clone(),
+            });
+            self.prove_qf_by_dpll(env, &formula)
+                .map(|proof| LocalLemma {
+                    formula,
+                    is_class: true,
+                    proof,
+                })
+        } else {
+            None
+        };
+        if named_empty || empty_assumption.is_some() {
+            let mut proof = ProofNode::DirectAtom {
+                atom: atom(EmbedQuals::EMPTY),
                 english: format!(
                     "The empty space embeds as a clopen subspace of {}.",
                     render_space_english(target, self.kb)
                 ),
-                lean_term: lean.to_string(),
-                imports: Vec::new(),
+                lean_term: "⟨isEmptyElim, ⟨Topology.IsEmbedding.of_subsingleton _, \
+                    by rw [Set.range_eq_empty]; exact isClosed_empty⟩, Topology.IsOpenEmbedding.of_isEmpty _, \
+                    by rw [Set.range_eq_empty]; exact isNowhereDense_empty, \
+                    by rw [Set.range_eq_empty, closure_empty]; exact isCompact_empty⟩".into(),
+                imports: vec!["Mathlib.Topology.GDelta.Basic".into()],
                 cited_theorems: Vec::new(),
-                cited_spaces: vec!["empty-space".to_string()],
-            });
+                cited_spaces: if named_empty { vec!["empty-space".to_string()] } else { Vec::new() },
+            };
+            if let Some(lemma) = empty_assumption {
+                proof = ProofNode::WithLemmas {
+                    lemmas: vec![lemma],
+                    body: Box::new(proof),
+                };
+            }
+            if let Some(p) =
+                self.adapt_embedding(env, source, target, EmbedQuals::EMPTY, quals, proof)
+            {
+                return Some(p);
+            }
         }
 
-        // 3. Declarative structural operator embeddings (`kb.operator_relations`: built-ins + auto-discovered!).
         if let SpaceExpr::Op { op, args } = target {
             for orel in &self.kb.kb.operator_relations {
-                if orel.relation != "embeds" || orel.operator != *op {
+                if orel.relation != "embeds"
+                    || orel.operator != *op
+                    || orel.embed_guard.is_some()
+                    || args.get(orel.arg_index) != Some(source)
+                    || !orel.embed_quals.entails(quals)
+                {
                     continue;
                 }
-                if args.get(orel.arg_index) != Some(source) {
-                    continue;
-                }
-                if !orel.embed_quals.entails(quals) {
-                    continue;
-                }
-                let lean_opt = if quals.closed && quals.open {
-                    orel.lean_clopen_proof.as_deref()
-                } else if quals.closed {
-                    orel.lean_closed_proof.as_deref()
-                } else if quals.open {
-                    orel.lean_open_proof.as_deref()
-                } else {
-                    orel.lean_bare_proof.as_deref()
-                };
-                if let Some(lean_term) = lean_opt {
+                if let Some(lean_term) = orel.embed_proof(quals) {
                     let imports = if orel.lean_module.is_empty() {
                         Vec::new()
                     } else {
                         vec![orel.lean_module.clone()]
                     };
                     return Some(ProofNode::DirectAtom {
-                        atom: format!("{source} embeds in {target}"),
+                        atom: atom(quals),
                         english: format!(
                             "{} embeds into {} ({}).",
                             render_space_english(source, self.kb),
@@ -2441,28 +2548,29 @@ impl<'a> ProverState<'a> {
             }
         }
 
-        // 4. Concrete KB relations (`concrete_relations`), plus transitive closure in `env.rels`!
         if let (SpaceExpr::Named { id: sid }, SpaceExpr::Named { id: tid }) = (source, target) {
             for cr in &self.kb.kb.concrete_relations {
-                if cr.relation == "embeds"
-                    && cr.source == *sid
+                if cr.source == *sid
                     && cr.target == *tid
-                    && cr.embed_quals.entails(quals)
-                    && cr.axioms.iter().all(|a| env.axioms.contains(a))
+                    && cr.embedding_endpoints(self.kb, &env.axioms).is_some()
                 {
-                    return Some(ProofNode::DirectAtom {
-                        atom: format!("{source} embeds in {target}"),
+                    let proof = ProofNode::DirectAtom {
+                        atom: atom(cr.embed_quals),
                         english: cr.note.clone(),
                         lean_term: cr.lean_proof.clone(),
                         imports: vec![cr.lean_module.clone()],
                         cited_theorems: vec![cr.id.clone()],
                         cited_spaces: vec![sid.clone(), tid.clone()],
-                    });
+                    };
+                    if let Some(p) =
+                        self.adapt_embedding(env, source, target, cr.embed_quals, quals, proof)
+                    {
+                        return Some(p);
+                    }
                 }
             }
         }
 
-        // 4b. Declarative universal-space embedding theorems (`kb.universal_relations`, e.g. Alexandroff/Tychonoff/Hilbert/Cantor cubes).
         if let Some(p) = self.prove_universal_relation(
             env,
             "embeds",
@@ -2474,62 +2582,58 @@ impl<'a> ProverState<'a> {
             return Some(p);
         }
 
-        // 5. Already proved/assumed inside `env.rels` (only check when `env` has relations or ops!).
-        if !env.rels.embeds.is_empty()
-            || !env.rels.homeos.is_empty()
-            || matches!(source, SpaceExpr::Op { .. })
-            || matches!(target, SpaceExpr::Op { .. })
+        // Assumptions, structural maps, upgrades and compositions are all replayed. A bare
+        // lemma name from the graph would not be a proof of the requested existential.
+        if env.rels.embeds.is_empty()
+            && env.rels.homeos.is_empty()
+            && !matches!(source, SpaceExpr::Op { .. })
+            && !matches!(target, SpaceExpr::Op { .. })
         {
-            let mut probe = env.clone();
-            let s_id = probe.intern_space(source, self.kb);
-            let t_id = probe.intern_space(target, self.kb);
-            let has_product = probe
-                .spaces
-                .iter()
-                .any(|s| s.op.as_ref().is_some_and(|(o, _)| o == "product"));
-            let empty_known = vec![HashSet::new(); probe.spaces.len()];
-            probe.rels.close(&empty_known);
-            if !has_product && !probe.rels.embeds.contains_key(&(s_id, t_id)) {
-                return None;
+            return None;
+        }
+        let mut probe = env.clone();
+        let s = probe.intern_space(source, self.kb);
+        let t = probe.intern_space(target, self.kb);
+        // A named map can be an intermediate step, for instance ℚ ↪ ℝ ↪ ℝ⁺. Keep
+        // this local to the proof search and only use spaces already in the query.
+        let endpoint = |id: &str| {
+            probe
+                .space_by_expr
+                .get(&SpaceExpr::Named { id: id.to_string() })
+                .copied()
+        };
+        for cr in &self.kb.kb.concrete_relations {
+            if cr.embedding_endpoints(self.kb, &env.axioms).is_none() {
+                continue;
             }
-            if probe.check_consistency_ok(self.kb).is_ok() {
-                if let Some(edge) = probe.rels.find_embed(s_id, t_id, quals) {
-                    let (eng, lean) = match &edge.prov {
-                        RelProvenance::QueryAssumption => (
-                            format!("By assumption, {source} embeds in {target}."),
-                            "by assumption".to_string(),
-                        ),
-                        RelProvenance::Structural { desc, lean, .. }
-                        | RelProvenance::Upgrade { desc, lean } => (desc.clone(), lean.clone()),
-                        RelProvenance::Concrete { lean, .. } => {
-                            (format!("{source} embeds in {target}."), lean.clone())
-                        }
-                        RelProvenance::Composed { .. } => (
-                            format!("{source} embeds in {target} by composition of embeddings."),
-                            "Topology.IsEmbedding.comp".to_string(),
-                        ),
-                        RelProvenance::Reflexive => (
-                            format!("{source} embeds in itself."),
-                            "⟨id, Topology.IsEmbedding.id⟩".to_string(),
-                        ),
-                    };
-                    let atom = format!("{source} embeds in {target}");
-                    let goal = MapGoal::Map(MapShape::Embedding(quals));
-                    if let Some(p) = self.prove_from_deriv(&probe, &edge.deriv, goal, atom, eng.clone()) {
-                        return Some(p);
-                    }
-                    return Some(ProofNode::DirectAtom {
-                        atom: format!("{source} embeds in {target}"),
-                        english: eng,
-                        lean_term: lean,
-                        imports: Vec::new(),
-                        cited_theorems: Vec::new(),
-                        cited_spaces: Vec::new(),
-                    });
-                }
+            if let (Some(a), Some(b)) = (endpoint(&cr.source), endpoint(&cr.target)) {
+                let prov = RelProvenance::Concrete {
+                    id: cr.id.clone(),
+                    lean: cr.lean_proof.clone(),
+                    module: cr.lean_module.clone(),
+                };
+                probe.rels.add_embed(a, b, cr.embed_quals, prov);
             }
         }
-        None
+        let has_guarded = probe.spaces.iter().any(|s| {
+            s.op.as_ref()
+                .is_some_and(|(o, _)| self.kb.has_guarded_maps(o))
+        });
+        probe.rels.close(&[]);
+        if !has_guarded && !probe.rels.embeds.contains_key(&(s, t)) {
+            return None;
+        }
+        probe.check_consistency_ok(self.kb).ok()?;
+        let edge = probe.rels.find_embed(s, t, quals)?;
+        let english = match &edge.prov {
+            RelProvenance::Structural { desc, .. } | RelProvenance::Upgrade { desc, .. } => {
+                desc.clone()
+            }
+            RelProvenance::Composed { .. } => format!("By composition, {}.", atom(quals)),
+            _ => format!("By the given relations, {}.", atom(quals)),
+        };
+        let goal = MapGoal::Map(MapShape::Embedding(quals));
+        self.prove_from_deriv(&probe, &edge.deriv, goal, atom(quals), english)
     }
 
     fn prove_surjects(
@@ -3896,10 +4000,11 @@ pub(crate) fn evaluate_query_within(
                                     kb.prop_idx.get(&tr.premise_prop),
                                     kb.prop_idx.get(&tr.conclusion_prop),
                                 ) {
-                                    if (reqs[v].0[pi / 64] & (1u64 << (pi % 64))) != 0 {
+                                    let (premise, conclusion) = tr.endpoints(u, v);
+                                    if (reqs[premise].0[pi / 64] & (1u64 << (pi % 64))) != 0 {
                                         let bit = 1u64 << (ci % 64);
-                                        if (reqs[u].0[ci / 64] & bit) == 0 {
-                                            reqs[u].0[ci / 64] |= bit;
+                                        if (reqs[conclusion].0[ci / 64] & bit) == 0 {
+                                            reqs[conclusion].0[ci / 64] |= bit;
                                             changed = true;
                                         }
                                     }

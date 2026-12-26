@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3151
+resolution: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpBlocks.op3151
+notes: >-
+  No in ZFC. V. V. Tkachuk, Cp-theory in 2022, Questions and Answers in
+  General Topology 41 (2023), Problem 37, p. 102,
+  https://doi.org/10.82665/qagt.41.2_75. The nonempty subspace of
+  TBE-OP-3150 is even dense. Its interval-valued function space is
+  discretely selective, and the property fails after adjoining the
+  cocountable limits of its uncountable blocks to the domain. For the
+  subspace see the Gruenhage–Tkachuk example in Tkachuk's 2024 lecture,
+  https://webpages.charlotte.edu/adow/vvt-talk-sem-uncc-usa-2024.pdf#page=24.

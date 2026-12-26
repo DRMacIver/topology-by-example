@@ -27,3 +27,9 @@ It is [$\omega$-Rothberger](omega-rothberger.md) and hence
 [$k$-Rothberger](../../theorems/anticompact-omega-rothberger-implies-k-rothberger.md).
 The coordinate cover $\{[\{i\}]:i\in\mathbb N\}$ has
 [no groupable $\omega$-subcover](omega-choose-groupable.md).
+
+The space is [T₁](t1.md) and [uncountable](countable.md), and any two nonempty
+open sets [meet](hyperconnected.md). It is
+[nowhere locally compact](nowhere-locally-compact.md) and
+[not a Baire space](baire.md), and it has a
+[retract that is not closed](closed-retracts.md).

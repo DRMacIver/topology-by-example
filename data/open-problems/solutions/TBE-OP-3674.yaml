@@ -1,0 +1,86 @@
+problem_id: TBE-OP-3674
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    points: 30
+    date: "2026-12-26"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.PsiScaleSolution.op3674
+    forcing_declaration: TopologyByExample.Forcing.dominatingNumberEqAleph1IndependentOfZFC
+    notes: >-
+      Yes, it is consistent with ZFC that such a space exists. There is one whenever the
+      dominating number 𝔡 is ℵ₁, for example under the continuum hypothesis. With the second
+      award, which excludes such spaces in a Cohen extension, the two answers follow from
+      two consistent hypotheses.
+
+      A space is pseudonormal if disjoint closed sets, one of them countable, have disjoint
+      open neighbourhoods. The bounding number 𝔟 is the least size of a family of functions
+      from ℕ to ℕ with no common eventual bound. The dominating number 𝔡 is the least size
+      of a family that eventually bounds every function. Always ℵ₁ ≤ 𝔟 ≤ 𝔡, so 𝔡 = ℵ₁ gives
+      𝔟 = 𝔡.
+
+      Take a 𝔟-scale, an unbounded family of 𝔟 increasing functions in which each function is
+      eventually below all later ones. Any two of their graphs have finite intersection. The
+      space consists of the points of ℕ², all isolated, and one further point for each graph.
+      A neighbourhood of that point contains all but finitely many points of its graph. The
+      space is locally compact, first countable and Hausdorff, ℕ² is dense, and the added
+      points form a closed discrete set. Its size is 𝔟 = 𝔡.
+
+      For pseudonormality it is enough, given countably many graphs, to find a set Z
+      containing almost all of each of them and only finitely many points of every other
+      graph. Choose a function f of the scale above all the given ones, and keep only points
+      below the graph of f. This handles f and all later graphs. Fewer than 𝔟 graphs come
+      before f, so one function eventually bounds the places where they separate from the
+      given graphs. Removing an initial part of each given graph, as this bound prescribes,
+      handles the earlier graphs.
+
+      Hernández-Hernández and Hrušák (Q-sets and normality of Ψ-spaces, Topology Proc. 29
+      (2005), pp. 163–164) observe that the question is equivalent to the existence of a
+      λ-set of size 𝔡. They also recall that ZFC gives a λ-set of size 𝔟.
+  - resolution: literature_resolution
+    side: consistent_not
+    points: 30
+    date: "2026-12-26"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.PsiCohenSolution.op3674_negative
+    forcing_declaration: TopologyByExample.Forcing.PsiCohen.independent
+    notes: >-
+      No, such a space need not exist. There is none after adding ℵ₂ Cohen reals to a model
+      of the continuum hypothesis. With the first award, which gives an example when
+      𝔡 = ℵ₁, the two answers follow from two consistent hypotheses.
+
+      A λ-set is a set of reals in which every countable subset is a relative G_δ. The
+      proof uses two facts about the Cohen extension: every λ-set has size at most ℵ₁, and
+      the dominating number 𝔡 is greater than ℵ₁.
+
+      Suppose there were a space as required, with countable dense set D of isolated points.
+      Its complement is closed and discrete and has size 𝔡. Choose for each point of the
+      complement a sequence in D converging to it, and code the sequence by its graph, a set
+      of natural numbers. Distinct points give graphs with finite intersection.
+
+      By pseudonormality, any countable set S of these points and the rest of the complement
+      have disjoint open neighbourhoods. They give a set Z of natural numbers that meets the
+      graphs from S in infinite sets and all other graphs in finite sets. Meeting Z
+      infinitely often is a G_δ condition, so the characteristic functions of the graphs form
+      a λ-set of size 𝔡. This contradicts the two facts.
+
+      For the bound on λ-sets, a λ-set of size ℵ₂ would give ℵ₂ sets of natural numbers such
+      that every countable subfamily is picked out by infinite intersection with a single
+      set Z. In the ground model, choose ℵ₂ of their names that are copies of one another and
+      whose countable supports overlap only in a common root. Take countably many of these
+      names, and suppose that Z meets all the corresponding sets infinitely often. The name
+      of Z has countable support, so some further name in the family shares only root
+      coordinates with it. Finite conditions can be copied between the names, so Z also
+      meets this further set infinitely often. Thus Z does not pick out the chosen
+      subfamily.
+
+      The answer is known. Hernández-Hernández and Hrušák (Q-sets and normality of Ψ-spaces,
+      Topology Proc. 29 (2005), pp. 163–164) reduce the question to λ-sets of size 𝔡. They
+      cite Miller (Special sets of reals, 1993, Theorem 22) for the bound ℵ₁ in the Cohen
+      model. The argument with names is a direct proof of that bound.
