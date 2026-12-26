@@ -29,8 +29,21 @@ awards:
     forcing_declaration: TopologyByExample.LadderCones.ladderPrincipleConsistentWithZFC
     points: 120
     notes: >-
-      Adjoin a Cantor summand to the scattered compactum of TBE-OP-5804. The sum remains
-      zero-dimensional, completely normal and Eberlein, has weight greater than the
-      continuum and retains a nonparacompact subspace. The Cantor summand prevents
-      scatteredness. This gives existence opposite the earlier exclusion under diamond for
-      stationary systems.
+      Yes, it is consistent with ZFC that such a space exists. With the first award, which
+      excludes such spaces under diamond for stationary systems, the statement is
+      independent of ZFC.
+
+      An Eberlein compactum is a compact Hausdorff space that embeds in some c₀(Γ) with the
+      pointwise topology. A space is scattered if every nonempty subset has an isolated
+      point, and completely normal if every subspace is normal.
+
+      Start with the space X of TBE-OP-5804, which exists under the ladder principle, a
+      combinatorial statement that holds in a forcing extension. It is a scattered,
+      completely normal Eberlein compactum of weight greater than 𝔠 with a nonparacompact
+      subspace. It is built from Deklan Webster's ladder compactification for TBE-OP-5800.
+
+      The required space is the disjoint sum of X and the Cantor space. The Cantor space has
+      no isolated points, so the sum is not scattered. Since X is compact Hausdorff and
+      scattered, it is zero-dimensional, and so is the sum. The Cantor space is compact and
+      metrizable, hence completely normal and Eberlein, and both properties pass to the sum.
+      The large weight and the nonparacompact subspace come from X.

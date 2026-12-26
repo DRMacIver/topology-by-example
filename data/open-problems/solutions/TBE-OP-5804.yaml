@@ -29,9 +29,29 @@ awards:
     forcing_declaration: TopologyByExample.LadderCones.ladderPrincipleConsistentWithZFC
     points: 120
     notes: >-
-      The clopen family separating points of the ladder compactification is point-finite. A
-      maximal support in the closure of any nonempty subset gives an isolated point of the
-      subset. Adjoin the Fort compactum on a discrete set of cardinality two to the
-      continuum to raise the weight. The sum is scattered, completely normal and Eberlein
-      and retains a nonparacompact subspace. This gives existence opposite the earlier
-      exclusion under diamond for stationary systems.
+      Yes, it is consistent with ZFC that such a space exists. With the first award, which
+      excludes such spaces under diamond for stationary systems, the statement is
+      independent of ZFC.
+
+      An Eberlein compactum is a compact Hausdorff space that embeds in some c₀(Γ) with the
+      pointwise topology. A space is scattered if every nonempty subset has an isolated
+      point, and completely normal if every subspace is normal.
+
+      The ladder principle, a combinatorial statement that holds in a forcing extension,
+      yields a locally compact, completely normal space that is not paracompact. Deklan
+      Webster constructed it for TBE-OP-5800 and showed that its one-point compactification
+      K is a completely normal Eberlein compactum. The proof gives a family of clopen
+      subsets of K that separates points and is point-finite, meaning that each point lies
+      in only finitely many members.
+
+      Such a family makes a compact space scattered. Given a nonempty set S, compactness
+      gives a maximal subfamily whose intersection meets the closure of S. This subfamily is
+      finite, so its intersection is open. By maximality, all points of the closure of S in
+      this intersection lie in the same members of the family, so there is only one such
+      point. It belongs to S and is isolated in S.
+
+      To raise the weight, take the disjoint sum of K and the one-point compactification of
+      a discrete space of cardinality 2^𝔠. The second summand has 2^𝔠 isolated points, so
+      its weight is greater than 𝔠. It is scattered, Eberlein and hereditarily paracompact,
+      so the sum has all the required properties, and K supplies the nonparacompact
+      subspace.

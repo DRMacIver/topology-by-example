@@ -11,8 +11,12 @@ import Mathlib.Order.Zorn
 /-!
 # Compact spaces with a point-finite separating family of clopen sets
 
-Choose a point in the closure of a given set that belongs to a maximal
-subfamily. The intersection of that subfamily isolates the point.
+A compact space is scattered if its points are separated by a family of clopen
+sets such that each point lies in only finitely many members. Given a nonempty
+set `s`, Zorn's lemma and compactness give a maximal subfamily whose
+intersection meets the closure of `s`. It is finite, so its intersection is
+open, and by maximality this intersection contains exactly one point of the
+closure. That point belongs to `s` and is isolated in it.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

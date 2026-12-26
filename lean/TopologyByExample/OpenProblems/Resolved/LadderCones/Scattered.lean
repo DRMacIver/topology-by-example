@@ -14,10 +14,12 @@ import TopologyByExample.Theorems.PointFiniteClopens
 /-!
 # Two zero-dimensional Eberlein compacta of large weight
 
-The clopen sets used to embed the compactification of the ladder space
-are point-finite, so that compactification is scattered. A Fort summand
-raises the weight. A further Cantor summand removes scatteredness.
-Both sums retain the nonparacompact subspace.
+The one-point compactification of the ladder space, constructed by Deklan
+Webster in `LadderCones.Compact`, is separated by a point-finite family of
+clopen sets, so it is scattered. Adding the one-point compactification of a
+discrete space of cardinality `2^𝔠` raises the weight above the continuum and
+answers TBE-OP-5804. Adding the Cantor space as well destroys scatteredness and
+answers TBE-OP-5803. The nonparacompact subspace survives in both sums.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -27,7 +29,8 @@ namespace TopologyByExample.LadderCones
 
 open CompactHausdorff OpenProblems.CompactProfiles
 
-/-- The ladder compactification can be taken scattered. -/
+/-- The ladder principle gives a scattered, completely normal Eberlein compactum with a
+nonparacompact subspace. -/
 public theorem exists_scattered_of_ladderPrinciple (h : LadderPrinciple) :
     ∃ (X : Type) (_ : TopologicalSpace X), CompactSpace X ∧ T2Space X ∧
       ¬ HereditarilyParacompactSpace X ∧ CompletelyNormalSpace X ∧
@@ -39,7 +42,8 @@ public theorem exists_scattered_of_ladderPrinciple (h : LadderPrinciple) :
     scatteredSpace_of_pointFinite_clopens (clopens G) clopens_isClopen
       (clopens_finite hG) clopens_separate, eberlein G hG⟩
 
-/-- TBE-OP-5804. The Fort summand gives weight greater than the continuum. -/
+/-- The ladder principle gives the profile TBE-OP-5804: add a Fort space of weight greater than
+the continuum to the scattered ladder compactification. -/
 public theorem op5804_of_ladderPrinciple (h : LadderPrinciple) :
     CompactProfile0000000011111100010110000110 := by
   obtain ⟨X, t, hc, ht, hn, hcn, hs, he⟩ := exists_scattered_of_ladderPrinciple h
@@ -51,7 +55,8 @@ public theorem op5804_of_ladderPrinciple (h : LadderPrinciple) :
     scatteredSpace_sum_iff.mpr ⟨hs, FortTwoToC.scatteredSpace⟩,
     eberleinCompactSpace_sum_iff.mpr ⟨he, FortTwoToC.eberleinCompactSpace⟩⟩
 
-/-- TBE-OP-5803. Cantor space supplies a non-scattered clopen subspace. -/
+/-- The ladder principle gives the profile TBE-OP-5803: add the Cantor space, which is not
+scattered, to the space for TBE-OP-5804. -/
 public theorem op5803_of_ladderPrinciple (h : LadderPrinciple) :
     CompactProfile0000000011111100010010000110 := by
   obtain ⟨X, t, hc, ht, hw, hn, hcn, hs, he⟩ := op5804_of_ladderPrinciple h
