@@ -1,5 +1,7 @@
 ---
-value: unknown
-problem: stationary-graph-and-moore-l-space-questions
+value: false
+status: lean
+lean: TopologyByExample.CountableDeletion.Moore.not_firstCountable
 ---
-Whether this space satisfies [First countable](../../properties/first-countable.md) is recorded as an [open question](../../problems/stationary-graph-and-moore-l-space-questions.md).
+Every [first-countable subspace is countable](results/first-countable-subspaces.md).
+The whole space has [cardinality $\aleph_1$](cardinality-aleph-one.md). $\blacksquare$
