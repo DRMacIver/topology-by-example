@@ -39,7 +39,7 @@ theorem cone (C : PositiveCone V.carrier X n) (hv : M ⊆ V.carrier)
     GoodOrder M C.poset X Ω W where
   cover := hp.cover
   ccc := C.ccc hf.ccc
-  decisions _ hk := (hp.guide _ hk).decisions hf.ccc
+  decisions _ hk := (hp.guide _ hk).event_decisions hf.ccc
   projects _ hm _ hk := GuideProjects.cone C (hp.guide _ hk) hf.ccc hm
   detection := hp.detection hr hf.ccc hf.sections hf.fresh
   estimates _ hk := GuideEstimate.cone C hv hf.ccc (hp.guide _ hk) (hp.captures _ hk)

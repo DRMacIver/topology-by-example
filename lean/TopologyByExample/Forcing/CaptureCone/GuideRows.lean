@@ -52,7 +52,7 @@ theorem Panel.cover (h : C.Panel M Ω W) : GuideCover C.poset Ω W where
   meet := fun d _ _ hd ↦ (h.guide d hd).inter
   cover := fun p ↦ h.covers p
 
-theorem Guide.decisions {K : CTM.{u}} {C : PositiveCone K.carrier X n}
+theorem Guide.event_decisions {K : CTM.{u}} {C : PositiveCone K.carrier X n}
     (h : C.Guide U) (hc : TraceCCC K.carrier X) :
     GuideDecisions C.poset fun p ↦ p ∈ U := by
   intro T E t hT he ht
