@@ -1,5 +1,5 @@
 ---
-name: 'Compact Hausdorff tests on a cofinite-point extension'
+name: 'A cofinite-point extension is a $k_3$-space iff the space is'
 kind: transfer
 operator: cofinite-point
 rule: iff-all
@@ -28,17 +28,22 @@ since $X$ is open in $E(X)$.
 Each infinite $B\subseteq X$ contains an infinite discrete subset.
 If it meets some compact Hausdorff subspace $K$ in an infinite set,
 take a sequence of [pairwise disjoint nonempty open sets](infinite-hausdorff-disjoint-open-sequence.md)
-in $B\cap K$ and choose one point from each. If instead $B$ meets
-each compact Hausdorff subspace in a
-finite set, every subset of $B$ is closed in $X$ by the $k_3$ property.
+in $B\cap K$ and choose one point from each. These points form a discrete
+subspace. If instead $B$ meets each compact Hausdorff subspace in a finite
+set, every subset of $B$ has finite, hence closed, trace on each of them. By
+the $k_3$ property every subset of $B$ is closed in $X$, so $B$ itself is
+discrete.
 
 *The extra point.* Let $A\subseteq E(X)$ meet each compact Hausdorff
-subspace in a relatively closed set. Then $A\cap X$ is closed in $X$.
-If $p\in A$, this suffices. Otherwise, if $A$ is infinite, it contains
-an infinite discrete $D\subseteq X$. The space $D\cup\{p\}$ is
+subspace in a relatively closed set. Compact Hausdorff subspaces of $X$ are
+also subspaces of $E(X)$, so $A\cap X$ is closed in $X$ by the $k_3$
+property. If $p\in A$, the complement of $A$ is an open subset of $X$, and
+$A$ is closed in $E(X)$. Otherwise, if $A$ is infinite, it contains an infinite discrete $D\subseteq X$. The space $D\cup\{p\}$ is
 [compact](cofinite-point-compact.md) and Hausdorff. Indeed, points of
 $D$ are isolated in this subspace, and since
 [$X$ is $T_1$](k3-space-implies-t1.md), the complement of any one of
-them is a neighbourhood of $p$. Yet $p$ lies in the closure of $D$,
-contrary to the hypothesis on $A$. Thus $A$ is finite, so it is
+them is a neighbourhood of $p$. Every neighbourhood of $p$ omits only
+finitely many points, so $p$ lies in the closure of $D$. Since $p\notin A$,
+the trace of $A$ on $D\cup\{p\}$ is $D$, which is not closed there, contrary
+to the hypothesis on $A$. Thus $A$ is finite, so it is
 [closed in $E(X)$](cofinite-point-t1.md). $\blacksquare$
