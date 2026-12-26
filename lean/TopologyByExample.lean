@@ -147,10 +147,9 @@ public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.ForbiddenTriples.Generated.Sharpness
 public import TopologyByExample.Forcing.AlphaModels.AvoidFair
 public import TopologyByExample.Forcing.AlphaModels.Catching
-public import TopologyByExample.Forcing.AlphaModels.CofinalReals
 public import TopologyByExample.Forcing.AlphaModels.CreatureBranch
 public import TopologyByExample.Forcing.AlphaModels.FairGround
-public import TopologyByExample.Forcing.AlphaModels.FairIteration
+public import TopologyByExample.Forcing.AlphaModels.FairNames
 public import TopologyByExample.Forcing.AlphaModels.FairMixed
 public import TopologyByExample.Forcing.AlphaModels.FairModel
 public import TopologyByExample.Forcing.AlphaModels.FairStep
@@ -587,7 +586,7 @@ public import TopologyByExample.Forcing.Bridge.MillerPrinciplesCoding
 public import TopologyByExample.Forcing.Bridge.MillerPrinciplesSentence
 public import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 public import TopologyByExample.Forcing.Bridge.BorelInSyntax
-public public import TopologyByExample.Forcing.CanjarIteration.Book
+public import TopologyByExample.Forcing.CanjarIteration.Book
 public import TopologyByExample.Forcing.CanjarIteration.Bounding
 public import TopologyByExample.Forcing.CanjarIteration.Cardinals
 public import TopologyByExample.Forcing.CanjarIteration.Definable
@@ -1117,7 +1116,6 @@ public import TopologyByExample.Forcing.CompactPoints.TwoStages
 public import TopologyByExample.Forcing.CompactPoints.AvoidRows
 public import TopologyByExample.Forcing.CompactPoints.QSetRows
 public import TopologyByExample.Forcing.CompactnessFails.Bit
-public import TopologyByExample.Forcing.CompactnessFails.Bookkeeping
 public import TopologyByExample.Forcing.CompactnessFails.DifferentPoset
 public import TopologyByExample.Forcing.CompactnessFails.DifferentSide
 public import TopologyByExample.Forcing.CompactnessFails.DifferentStage
@@ -1662,7 +1660,6 @@ public import TopologyByExample.Forcing.GoodnessModels.Submodel
 public import TopologyByExample.Forcing.GradedFull.CodeStep
 public import TopologyByExample.Forcing.GradedFull.Coded
 public import TopologyByExample.Forcing.GradedFull.Families
-public import TopologyByExample.Forcing.GradedFull.Fusion
 public import TopologyByExample.Forcing.GradedFull.Guess
 public import TopologyByExample.Forcing.GradedFull.Keep
 public import TopologyByExample.Forcing.GradedFull.LateFull
@@ -1745,7 +1742,6 @@ public import TopologyByExample.Forcing.HereditaryRows.Principle
 public import TopologyByExample.Forcing.HereditaryRows.QSetNarrowRow
 public import TopologyByExample.Forcing.HereditaryRows.QSetSplittingRow
 public import TopologyByExample.Forcing.HereditaryRows.QSetStart
-public import TopologyByExample.Forcing.HereditaryRows.ReturningBook
 public import TopologyByExample.Forcing.HereditaryRows.RuleFilters
 public import TopologyByExample.Forcing.HereditaryRows.StageFilters
 public import TopologyByExample.Forcing.HereditaryRows.StageRule
@@ -2449,7 +2445,6 @@ public import TopologyByExample.Forcing.OstaszewskiModels.Sentence
 public import TopologyByExample.Forcing.OstaszewskiModels.SouslinOrder
 public import TopologyByExample.Forcing.OstaszewskiModels.Step
 public import TopologyByExample.Forcing.OstaszewskiModels.TameCatches
-public import TopologyByExample.Forcing.OstaszewskiModels.TaskBook
 public import TopologyByExample.Forcing.OstaszewskiModels.TreeBook
 public import TopologyByExample.Forcing.OstaszewskiModels.TreePoset
 public import TopologyByExample.Forcing.OstaszewskiModels.TreeTame
@@ -3443,7 +3438,6 @@ public import TopologyByExample.Forcing.UniformisingRows.CodedPosets
 public import TopologyByExample.Forcing.UniformisingRows.CodedStep
 public import TopologyByExample.Forcing.UniformisingRows.CodedTower
 public import TopologyByExample.Forcing.UniformisingRows.CohenFilling
-public import TopologyByExample.Forcing.UniformisingRows.DefaultBook
 public import TopologyByExample.Forcing.UniformisingRows.LargeTower
 public import TopologyByExample.Forcing.UniformisingRows.NamedBook
 public import TopologyByExample.Forcing.UniformisingRows.ProductClass

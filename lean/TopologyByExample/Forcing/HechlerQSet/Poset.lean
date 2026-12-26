@@ -243,10 +243,6 @@ private theorem copyRaw_iff : CopyRaw F R O e FS ZFSet.omega ↔ IsCopy F R O e 
   simp only [ale_iff]
   exact ⟨fun ⟨a, b, c, d, e⟩ ↦ ⟨a, b, c, d, e⟩, fun ⟨a, b, c, d, e⟩ ↦ ⟨a, b, c, d, e⟩⟩
 
-/-- The assignment `R, S, O, c, c, …`. -/
-@[expose] def env (R S O c : ZFSet.{u}) : ℕ → ZFSet.{u} :=
-  envCons R (envCons S (envCons O fun _ ↦ c))
-
 private def Raw (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
   ∃ p B, ρ 3 = ZFSet.pair p B ∧ ∃ w ∈ T, w = ZFSet.omega ∧
     ∃ P ∈ T, (∀ D ∈ T, D ∈ P ↔ D ⊆ w) ∧

@@ -10,7 +10,7 @@ import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Constructible.Condensation
 import TopologyByExample.Forcing.Layer007
 import TopologyByExample.Forcing.MixedIteration.Book
-import TopologyByExample.Forcing.OstaszewskiModels.TaskBook
+import TopologyByExample.Forcing.HereditaryRows.ListedBook
 import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.SouslinFree.Ground
 import all TopologyByExample.Forcing.CoherentTree.Poset
@@ -420,8 +420,8 @@ theorem exists_colour_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) (hD : IsColour
       (hK : IsGeneric (B.poset hα) K) (i : Bool) :
       conds (M.extend _ hK).carrier (D i) = conds M.carrier (D i) :=
     conds_eq (hsK hα hK) (h1K hα hK)
-  obtain ⟨B, hB, hlate⟩ := Book.exists_task_book M hGCH hΘ (pair_mem (hS true) (hS false))
-    fun B α hα K hK A hA ↦ by
+  obtain ⟨B, hB, hlate⟩ := Book.exists_companions M hGCH hΘ (pair_mem (hS true) (hS false))
+    fun B α hα K hK A hA _ ↦ by
       have hWK := hsK (B.index_lt hα) hK h1
       by_cases hS : Allowed (M.extend _ hK).carrier S₀ S₁ A (aleph1In M.carrier)
       · exact ⟨A, hA, hS.sub, (hspec _ _ _ _ _ _ h0).mpr (.inl ⟨hS, rfl⟩)⟩

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.HechlerIteration.Book
+import TopologyByExample.Forcing.GenericLSpace.MixedBook
 import all TopologyByExample.Forcing.HechlerIteration.Poset
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
@@ -30,32 +30,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel ZFFormula
-
-namespace FSBook
-
-variable (M : CTM.{u}) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
-  (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
-
-/-- The relation named by `F` has property `Φ` in every generic extension by stage `α`. -/
-@[expose] def Always (Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop) (p F : ZFSet.{u})
-    {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) : Prop :=
-  ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (before M hb hbf hα) K), Φ (M.extend _ hK).carrier
-    (env (fsEvalRel M.carrier F (genericSet (before M hb hbf hα) K)) (aleph1In M.carrier) p)
-
-private theorem loc_iff {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} {φ : ZFFormula}
-    (hφ : ∀ T : Set ZFSet.{u}, IsTransitiveClass T →
-      ∀ F ∈ T, ∀ G ∈ T, ∀ O ∈ T, ∀ p ∈ T, ∀ R ∈ T,
-        (∀ z, z ∈ R ↔ (∃ a ∈ O, ∃ b ∈ O, z = ZFSet.pair a b) ∧
-          ∃ A ∈ ran F, ZFSet.pair z A ∈ F ∧ ∃ t ∈ A, t ∈ G) →
-        (Realize T φ (env' F G O p) ↔ Φ T (env R O p)))
-    {p F α : ZFSet.{u}} (hp : p ∈ M.carrier) (hF : F ∈ fsNicePreorders M.carrier)
-    (hα : α ∈ aleph2In M.carrier) :
-    Loc M.carrier φ p α (fsIterLe M.carrier book α) ∅ F ↔ Always M hb hbf Φ p F hα :=
-  ⟨fun h _ hK ↦ (truth M hb hbf hα hφ hp hF hK).mpr ⟨∅, hK.one_mem, h.2⟩,
-    fun h ↦ ⟨hα, of_all_generic M hb hbf hα (trans fsNicePreorders_mem hF) hp
-      fun K hK ↦ (truth M hb hbf hα hφ hp hF hK).mp (h K hK)⟩⟩
-
-end FSBook
 
 namespace Hechler
 
@@ -124,76 +98,15 @@ theorem exists_mixed_book (hGCH : GCHIn M.carrier) (hCH : CHIn M.carrier)
         ∃ α ∈ aleph2In M.carrier, α₀ ∈ α ∧ apply book α = F) ∧
       ∀ α₀ ∈ aleph2In M.carrier, ∃ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α ∧
         AlwaysCopy M hb hbf (apply book α) hα := by
-  obtain ⟨raw, hr, hrf, hrh⟩ := exists_fsBookkeeping_of_gch (M := M.carrier) hGCH
   obtain ⟨Φ, hΦ, hspec⟩ := exists_property.{u}
-  obtain ⟨φ, hφ⟩ := FSBook.exists_formula hΦ
-  obtain ⟨ψ, hψ⟩ := FSBook.exists_formula hΨ
-  have hri := isFunction_of_isFunc hrf
-  have hNM : fsNicePreorders M.carrier ∈ M.carrier := fsNicePreorders_mem
-  have hFSM : FS.{u} ∈ M.carrier := FS_mem
-  let P₁ (α l F : ZFSet.{u}) := ZFSet.pair α F ∈ raw ∧ FSBook.Loc M.carrier ψ p α l ∅ F
-  let P₂ (α l F : ZFSet.{u}) := FSBook.Loc M.carrier φ FS α l ∅ F
-  have h₁ : Definable3 M.carrier P₁ :=
-    ((Delta0Pred.pair_mem_const trans nonempty hr 0 2).toDefinable.and
-      ((FSBook.definable_loc ψ hp 1 2 0 3).spec (empty_mem M.carrier))).of_iff fun _ _ ↦ Iff.rfl
-  have h₂ : Definable3 M.carrier P₂ :=
-    ((FSBook.definable_loc φ hFSM 1 2 0 3).spec (empty_mem M.carrier)).of_iff fun _ _ ↦ Iff.rfl
-  let P (α l F : ZFSet.{u}) :=
-    P₁ α l F ∨ (¬ ∃ F' ∈ fsNicePreorders M.carrier, P₁ α l F') ∧ P₂ α l F
-  have hP : Definable3 M.carrier P := by
-    refine (DefinablePred.or h₁ ((DefinablePred.bex_const trans hNM
-      (DefinablePred.reindex h₁ (fun | 0 => 1 | 1 => 2 | _ => 0))).not.and h₂)).of_iff
-        fun _ _ ↦ ?_
-    simp only [P, Function.comp_apply, envCons_zero, envCons_succ]
-  obtain ⟨C, hC, hu, hs⟩ := FSBook.exists_choice (M := M.carrier) hNM FSBook.empty_nice hP
-  obtain ⟨book, hb, hbf, hbC⟩ := b3_exists_dynamic_fsBook hC hu
-  have hcopy {F α : ZFSet.{u}} (hF : F ∈ fsNicePreorders M.carrier)
-      (hα : α ∈ aleph2In M.carrier) (h : P₂ α (fsIterLe M.carrier book α) F) :
-      AlwaysCopy M hb hbf F hα := fun K hK ↦
-    (hspec _ _ _).mp ((FSBook.loc_iff M hb hbf hφ hFSM hF hα).mp h K hK)
-  have hbP (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier) :
-      P α (fsIterLe M.carrier book α) (apply book α) := by
-    refine hs _ _ _ (hbC α hα) ?_
-    by_cases h : ∃ F' ∈ fsNicePreorders M.carrier, P₁ α (fsIterLe M.carrier book α) F'
-    · obtain ⟨F, hF, h⟩ := h
-      exact ⟨F, hF, .inl h⟩
-    · obtain ⟨F, hF, hl⟩ := FSBook.exists_loc M hφ hFSM hb hbf hα fun K hK ↦ by
-        obtain ⟨R, hR, hRs, h⟩ := exists_copy M hb hbf hCH hα hK
-        exact ⟨R, hR, hRs, (hspec _ _ _).mpr h⟩
-      exact ⟨F, hF, .inr ⟨h, hl⟩⟩
-  have hraw {α F : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) (h : apply raw α = F) :
-      ZFSet.pair α F ∈ raw := h ▸ pair_apply_mem hri ((dom_eq_of_isFunc hrf).symm ▸ hα)
-  refine ⟨book, hb, hbf, fun α hα ↦ ?_, fun F hF α₀ hα₀ h ↦ ?_, fun α₀ hα₀ ↦ ?_⟩
-  · have hF := apply_mem_codomain hbf hα
-    rcases hbP α hα with h | h
-    · exact .inl ((FSBook.loc_iff M hb hbf hψ hp hF hα).mp h.2)
-    · exact .inr (hcopy hF hα h.2)
-  · obtain ⟨α, hα, hα₀α, hrα⟩ := hrh F hF α₀ hα₀
-    have hF' : P₁ α (fsIterLe M.carrier book α) F :=
-      ⟨hraw hα hrα, (FSBook.loc_iff M hb hbf hψ hp hF hα).mpr (h α hα hα₀α)⟩
-    refine ⟨α, hα, hα₀α, ?_⟩
-    rcases hbP α hα with h' | ⟨h', -⟩
-    · exact hri.2 _ _ _ h'.1 hF'.1
-    · exact (h' ⟨F, hF, hF'⟩).elim
-  · have hB : b3FBad M.carrier ∈ fsNicePreorders M.carrier := b3FBad_mem_fsNicePreorders
-    obtain ⟨α, hα, hα₀α, hrα⟩ := hrh _ hB α₀ hα₀
-    refine ⟨α, hα, hα₀α, ?_⟩
-    rcases hbP α hα with h' | h'
-    · rw [hri.2 _ _ _ h'.1 (hraw hα hrα)] at h'
-      obtain ⟨K, hK⟩ := exists_generic M (FSBook.before M hb hbf hα)
-        (FSBook.before M hb hbf hα).one_mem_P
-      have := (FSBook.loc_iff M hb hbf hψ hp hB hα).mp h'.2 K hK.1
-      have he : fsEvalRel M.carrier (b3FBad M.carrier)
-          (genericSet (FSBook.before M hb hbf hα) K) = ∅ := by
-        refine (ZFSet.eq_empty _).mpr fun z hz ↦ ?_
-        obtain ⟨hz, t, ht, -⟩ := ZFSet.mem_sep.mp hz
-        have hf := ((mem_funsIn (prod_mem aleph1In_mem aleph1In_mem)
-          (cntSubsetsIn_mem (fsDomain_mem aleph2In_mem))).mp hB).2
-        rw [apply_eq_of_mem (isFunction_of_isFunc hf)
-          (ZFSet.pair_mem_prod.mpr ⟨hz, ZFSet.mem_singleton.mpr rfl⟩)] at ht
-        exact ZFSet.notMem_empty _ ht
-      exact (h0 _ _ (he ▸ this)).elim
-    · exact hcopy (apply_mem_codomain hbf hα) hα h'.2
+  obtain ⟨B, h1, h2, h3⟩ := Book.exists_mixed M hGCH hΨ hΦ hp FS_mem (fun T ↦ h0 T _)
+    fun B α hα K hK ↦ by
+      obtain ⟨R, hR, hRs, h⟩ := exists_copy M B.mem B.func hCH hα hK
+      exact ⟨R, hR, hRs, (hspec _ _ _).mpr h⟩
+  exact ⟨B.f, B.mem, B.func, fun α hα ↦ (h1 α hα).imp_right fun h K hK ↦ (hspec _ _ _).mp (h K hK),
+    h2, fun α₀ hα₀ ↦
+      let ⟨α, hα, hα₀α, h⟩ := h3 α₀ hα₀
+      ⟨α, hα, hα₀α, fun K hK ↦ (hspec _ _ _).mp (h K hK)⟩⟩
 
 end Hechler
 

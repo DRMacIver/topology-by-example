@@ -23,7 +23,10 @@ Under the generalised continuum hypothesis there is a list of length `ω₂` of 
 `ω₁` in which each name occurs at arbitrarily late places. Let `Θ` be a first-order property of
 pairs of relations on `ω₁`. Suppose that for each relation `S` in each intermediate model there is
 a relation `R` such that `Θ` holds for `R` and `S`. Then there is a finite support iteration such
-that `Θ` holds at each stage for the relation used by the iteration and the listed relation.
+that `Θ` holds at each stage for the relation used by the iteration and the listed relation
+(`Book.exists_companions`). The iteration can be chosen so that a name which is forced to denote a
+companion of itself at all late stages is used at arbitrarily late stages
+(`Book.exists_companions_returning`).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -55,11 +58,12 @@ theorem exists_listed_empty (M : CTM.{u}) : ∃ F ∈ fsNicePreorders M.carrier,
     (ZFSet.pair_mem_prod.mpr ⟨hz, ZFSet.mem_singleton.mpr rfl⟩)] at ht
   exact ZFSet.notMem_empty _ ht
 
-/-- **Iterations computed from a list of relations.** If each relation on `ω₁` in each intermediate
+/-- **Iterations which return to suitable names.** If each relation on `ω₁` in each intermediate
 model has a companion with the first-order property `Θ`, then there is an iteration such that the
 relation used at each stage is a companion of a listed one, and each name for a relation is listed
-at arbitrarily late stages. -/
-theorem exists_companions (M : CTM.{u}) (hGCH : GCHIn M.carrier)
+at arbitrarily late stages. If the relation with the name `F` is a companion of itself at all late
+stages, then the name `F` itself is used at arbitrarily late stages. -/
+theorem exists_companions_returning (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     {Θ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} (hΘ : PureFormula Θ) {c : ZFSet.{u}}
     (hc : c ∈ M.carrier)
     (hex : ∀ (B : Book M) (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier) (K : Set ZFSet.{u})
@@ -68,6 +72,11 @@ theorem exists_companions (M : CTM.{u}) (hGCH : GCHIn M.carrier)
         ∃ R ∈ (M.extend _ hK).carrier, R ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) ∧
           Θ (M.extend _ hK).carrier (Avoid.env R S (aleph1In M.carrier) c)) :
     ∃ B : Book M,
+      (∀ F ∈ fsNicePreorders M.carrier, ∀ γ ∈ aleph2In M.carrier,
+        (∀ α, ∀ hα : α ∈ aleph2In M.carrier, γ ∈ α → ∀ K,
+          ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, Θ (M.extend _ hK).carrier
+            (Avoid.env (B.listed (B.index_lt hα) F K) (B.listed (B.index_lt hα) F K)
+              (aleph1In M.carrier) c)) → ∃ α ∈ aleph2In M.carrier, γ ∈ α ∧ apply B.f α = F) ∧
       (∀ α, ∀ hα : α ∈ aleph2In M.carrier, ∃ F ∈ fsNicePreorders M.carrier, ∀ K,
         ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, Θ (M.extend _ hK).carrier
           (Avoid.env (B.rel hα K) (B.listed (B.index_lt hα) F K) (aleph1In M.carrier) c)) ∧
@@ -80,12 +89,15 @@ theorem exists_companions (M : CTM.{u}) (hGCH : GCHIn M.carrier)
   have hri := isFunction_of_isFunc hrf
   have hNM : fsNicePreorders M.carrier ∈ M.carrier := fsNicePreorders_mem
   let L (α l F₀ F : ZFSet.{u}) := FSBook.Loc M.carrier θ (ZFSet.pair F₀ c) α l ∅ F
-  let P (α l F : ZFSet.{u}) := ∃ F₀ ∈ fsNicePreorders M.carrier, ZFSet.pair α F₀ ∈ raw ∧ L α l F₀ F
+  let P (α l F : ZFSet.{u}) := ∃ F₀ ∈ fsNicePreorders M.carrier, ZFSet.pair α F₀ ∈ raw ∧
+    L α l F₀ F ∧ (L α l F₀ F₀ → F = F₀)
   have hP : Definable3 M.carrier P :=
     -- the variables are `F₀, α, l, F`
     (DefinablePred.bex_const trans hNM
       ((Delta0Pred.pair_mem_const trans nonempty hr 1 0).toDefinable.and
-        (FSBook.definable_loc_pair (M := M.carrier) θ hc 1 2 3 0))).of_iff fun _ _ ↦ Iff.rfl
+        ((FSBook.definable_loc_pair (M := M.carrier) θ hc 1 2 3 0).and
+          ((FSBook.definable_loc_pair (M := M.carrier) θ hc 1 2 0 0).imp
+            (PureDelta0.eq 3 0).toDefinablePred)))).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨C, hC, hu, hs⟩ := FSBook.exists_choice (M := M.carrier) hNM FSBook.empty_nice hP
   obtain ⟨book, hb, hbf, hbC⟩ := b3_exists_dynamic_fsBook hC hu
   let B : Book M := ⟨book, hb, hbf⟩
@@ -119,6 +131,8 @@ theorem exists_companions (M : CTM.{u}) (hGCH : GCHIn M.carrier)
       P α (fsIterLe M.carrier book α) (apply book α) := by
     refine hs _ _ _ (hbC α hα) ?_
     have hF₀ := apply_mem_codomain hrf hα
+    by_cases hself : L α (fsIterLe M.carrier book α) (apply raw α) (apply raw α)
+    · exact ⟨_, hF₀, _, hF₀, hraw hα rfl, hself, fun _ ↦ rfl⟩
     obtain ⟨F, hF, hl⟩ := FSBook.exists_loc_of_realize M θ (hpM hF₀) hb hbf hα
       (Q := fun K hK R ↦ Θ (M.extend _ hK).carrier (Avoid.env R
         (fsEvalRel M.carrier (apply raw α) (genericSet (FSBook.before M hb hbf hα) K))
@@ -126,13 +140,41 @@ theorem exists_companions (M : CTM.{u}) (hGCH : GCHIn M.carrier)
         hex B α hα K hK _ (fsEvalRel_mem_ext (N := (M.extend _ hK).carrier)
           (subset_genericExtension _ hK.one_mem) hF₀
             (genericSet_mem_genericExtension _ hK.toIsFilter)) ZFSet.sep_subset
-    exact ⟨F, hF, _, hF₀, hraw hα rfl, hl⟩
-  refine ⟨B, fun α hα ↦ ?_, fun F hF γ hγ ↦ ?_⟩
-  · obtain ⟨F₀, hF₀, -, h⟩ := hbP α hα
+    exact ⟨F, hF, _, hF₀, hraw hα rfl, hl, fun h ↦ (hself h).elim⟩
+  refine ⟨B, fun F hF γ hγ hall ↦ ?_, fun α hα ↦ ?_, fun F hF γ hγ ↦ ?_⟩
+  · obtain ⟨α, hα, hγα, hrα⟩ := hrh F hF γ hγ
+    obtain ⟨F₀, hF₀, hr₀, -, h⟩ := hbP α hα
+    obtain rfl := hri.2 _ _ _ hr₀ (hraw hα hrα)
+    exact ⟨α, hα, hγα, h ((FSBook.loc_iff_realize M hb hbf (hpM hF₀) hF₀ hα).mpr fun K hK ↦
+      (hreal hF₀ hF₀ hα K hK).mpr (hall α hα hγα K hK))⟩
+  · obtain ⟨F₀, hF₀, -, h, -⟩ := hbP α hα
     exact ⟨F₀, hF₀, hL hF₀ (apply_mem_codomain hbf hα) hα h⟩
   · obtain ⟨α, hα, hγα, hrα⟩ := hrh F hF γ hγ
-    obtain ⟨F₀, hF₀, hr₀, h⟩ := hbP α hα
+    obtain ⟨F₀, hF₀, hr₀, h, -⟩ := hbP α hα
     obtain rfl := hri.2 _ _ _ hr₀ (hraw hα hrα)
     exact ⟨α, hα, hγα, hL hF₀ (apply_mem_codomain hbf hα) hα h⟩
+
+/-- **Iterations computed from a list of relations.** If each relation on `ω₁` in each intermediate
+model has a companion with the first-order property `Θ`, then there is an iteration such that the
+relation used at each stage is a companion of a listed one, and each name for a relation is listed
+at arbitrarily late stages. -/
+theorem exists_companions (M : CTM.{u}) (hGCH : GCHIn M.carrier)
+    {Θ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} (hΘ : PureFormula Θ) {c : ZFSet.{u}}
+    (hc : c ∈ M.carrier)
+    (hex : ∀ (B : Book M) (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier) (K : Set ZFSet.{u})
+      (hK : IsGeneric (B.poset (B.index_lt hα)) K), ∀ S ∈ (M.extend _ hK).carrier,
+        S ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) →
+        ∃ R ∈ (M.extend _ hK).carrier, R ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) ∧
+          Θ (M.extend _ hK).carrier (Avoid.env R S (aleph1In M.carrier) c)) :
+    ∃ B : Book M,
+      (∀ α, ∀ hα : α ∈ aleph2In M.carrier, ∃ F ∈ fsNicePreorders M.carrier, ∀ K,
+        ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, Θ (M.extend _ hK).carrier
+          (Avoid.env (B.rel hα K) (B.listed (B.index_lt hα) F K) (aleph1In M.carrier) c)) ∧
+      ∀ F ∈ fsNicePreorders M.carrier, ∀ γ ∈ aleph2In M.carrier, ∃ α,
+        ∃ hα : α ∈ aleph2In M.carrier, γ ∈ α ∧ ∀ K,
+          ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, Θ (M.extend _ hK).carrier
+            (Avoid.env (B.rel hα K) (B.listed (B.index_lt hα) F K) (aleph1In M.carrier) c) :=
+  let ⟨B, _, h⟩ := exists_companions_returning M hGCH hΘ hc hex
+  ⟨B, h⟩
 
 end TopologyByExample.Forcing.Book

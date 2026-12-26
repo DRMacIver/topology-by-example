@@ -76,7 +76,7 @@ private theorem exists_keeping (M : CTM.{u}) (hGCH : GCHIn M.carrier) {J Y : ZFS
   obtain ⟨Φ, hΦ, hspec⟩ := Narrow.exists_property.{u}
   obtain ⟨B, hB, hhit, hBl⟩ := Book.exists_mixed M hGCH pureFormula_inClass hΦ (pair_mem hJ hY)
     (q := ZFSet.pair ZFSet.omega (ZFSet.pair FS (levels j)))
-    (pair_mem omega_mem (pair_mem FS_mem hL)) (fun _ _ ↦ not_inClass_empty) fun B α hα K hK ↦ by
+    (pair_mem omega_mem (pair_mem FS_mem hL)) (fun _ ↦ not_inClass_empty) fun B α hα K hK ↦ by
       have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
       obtain ⟨R, hR, hRs, h⟩ := exists_isCopy (B.chIn_stage hCH hα hK) (hMK hL)
       rw [ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hα)) hK] at hRs h

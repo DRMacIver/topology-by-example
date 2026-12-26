@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HechlerSouslin.Book
+public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.QSetIteration.Stage
-import all TopologyByExample.Forcing.HechlerSouslin.Book
 import all TopologyByExample.Forcing.HechlerIteration.Book
-import all TopologyByExample.Forcing.HechlerIteration.Poset
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
@@ -43,7 +41,7 @@ open TransitiveModel ZFFormula
 theorem exists_mixed (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     {Ψ Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} (hΨ : PureFormula Ψ) (hΦ : PureFormula Φ)
     {p q : ZFSet.{u}} (hp : p ∈ M.carrier) (hq : q ∈ M.carrier)
-    (h0 : ∀ T O, ¬ Ψ T (FSBook.env ∅ O p))
+    (h0 : ∀ T, ¬ Ψ T (FSBook.env ∅ (aleph1In M.carrier) p))
     (hex : ∀ (B : Book M) (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier) (K : Set ZFSet.{u})
       (hK : IsGeneric (B.poset (B.index_lt hα)) K), ∃ R ∈ (M.extend _ hK).carrier,
         R ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) ∧
@@ -120,7 +118,7 @@ theorem exists_mixed (M : CTM.{u}) (hGCH : GCHIn M.carrier)
         rw [apply_eq_of_mem (isFunction_of_isFunc hf)
           (ZFSet.pair_mem_prod.mpr ⟨hz, ZFSet.mem_singleton.mpr rfl⟩)] at ht
         exact ZFSet.notMem_empty _ ht
-      exact (h0 _ _ (he ▸ this)).elim
+      exact (h0 _ (he ▸ this)).elim
     · exact hdef hα h'.2
 
 end TopologyByExample.Forcing.Book
