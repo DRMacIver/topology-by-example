@@ -1,0 +1,17 @@
+problem_id: TBE-OP-6402
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op6402
+points: 120
+notes: >-
+  Reserve a vertex for each j that all generators with letter at most j fix. The marker
+  construction still gives a connected Hausdorff space with countable discrete doubly
+  transitive homeomorphism group. Choose a marker on a root above the letters and roots
+  in the images of the six anchors. A word bringing the image marker back must bring
+  those images to the anchors. The normalized map then preserves every marker and fixes
+  every vertex outside the anchors. A reserved vertex above the letters in the word is
+  fixed by the original map. An alternating word has infinite order at a fresh root.

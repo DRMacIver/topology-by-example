@@ -1,0 +1,17 @@
+problem_id: TBE-OP-6401
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op6401
+points: 120
+notes: >-
+  In the rooted word construction arbitrary neighbourhoods of two points have
+  intersecting closures, giving connectedness. Singleton colours on one marker isolate
+  the identity in the compact-open topology. The generator with letter zero and a
+  generator interchanging two pairs of roots differ at every vertex, so their product
+  has no fixed point. Its powers have alternating words of unbounded length at a fresh
+  root. The action is doubly transitive and the six anchors bound the group by a
+  countable set.
