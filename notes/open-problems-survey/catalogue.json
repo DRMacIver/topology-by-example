@@ -59267,7 +59267,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 6.11, p. 431",
       "axioms_or_forcing_note": "ZFC open; U(l^2) is universal for unitarily representable Polish groups, while no linearly universal separable reflexive Banach space exists.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Disproved in ZFC. For each proposed universal group, tests on products of commuting elements yield a countable family of obstructions. A well-founded tree construction with real supremum blocks and ℓ² sums produces a separable complete abelian group with stable norm which cannot embed. Its stable norm gives a reflexive representation by weak compactness and interpolation.",
       "rank": 1976,
       "id": "TBE-OP-1976"
     },
