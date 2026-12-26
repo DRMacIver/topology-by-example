@@ -1468,6 +1468,10 @@
     {
       "recipe": "circle-handle-blow-up-suspension",
       "pattern": "0010100000000001011"
+    },
+    {
+      "recipe": "small-cover-suspension-sum",
+      "pattern": "0000100010001001011"
     }
   ]
 }
