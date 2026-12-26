@@ -1120,7 +1120,7 @@ def _assert_examples_match(site, theorems, root, *, include_studies=True, table=
         return 0
     compared = 0
     for tid in theorems:
-        want = [(sid, len(occurring), views._example_pieces(site, sid, root, occurring).__html__())
+        want = [(sid, len(occurring), views._example_pieces(site, sid, root, occurring[:views.EXAMPLE_LIMIT]).__html__())
                 for sid, occurring in site.theorem_witnessed(tid)]
         got = [(sid, count, items.__html__()) for sid, count, items in table.witnessed(tid, root)]
         assert got == want, tid
