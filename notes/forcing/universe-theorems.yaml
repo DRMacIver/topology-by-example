@@ -270,7 +270,6 @@ rules:
 - {rule: 'RR, C2, ~X => V', theorem: TopologyByExample.Forcing.RandomReadingsIn.separableSeqCompactCardinality}
 - {rule: 'CR => V', theorem: TopologyByExample.Forcing.ContinuumReadingsIn.separableSeqCompactCardinality}
 - {rule: 'RR, C2, ~X => CR', theorem: TopologyByExample.Forcing.RandomReadingsIn.continuumReadingsIn}
-- {rule: 'FQ => N', theorem: TopologyByExample.UniverseProperty.N_of_pointFamiliesFree}
 - {rule: 'FM => L', theorem: TopologyByExample.OpenProblems.SubOstaszewski.L_of_fillingMartinAxiom}
 - {rule: 'FM => K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.K_of_fillingMartinAxiom}
 - {rule: '~O => SO', theorem: TopologyByExample.existsSubOstaszewskiSpace_of_binarySouslinTree}
@@ -1274,7 +1273,7 @@ translations:
 - {property: MF, theorem: TopologyByExample.Forcing.monotoneFreeInjectionIn_univ_iff}
 - {property: DL, theorem: TopologyByExample.Forcing.clubDominatingContinuumIn_univ_iff}
 - {property: BE, theorem: TopologyByExample.Forcing.boundingNumberEqContinuumIn_univ_iff}
-- {property: FQ, theorem: TopologyByExample.Forcing.PointFamiliesFreeIn.univ_iff}
+- {property: PP, theorem: TopologyByExample.Forcing.PointFamiliesFreeIn.univ_iff}
 - {property: NE, theorem: TopologyByExample.Forcing.nullCoveringEqContinuumIn_univ_iff}
 - {property: NB, theorem: TopologyByExample.Forcing.noTowerOfLengthOmegaTwoIn_univ_iff}
 - {property: SC, theorem: TopologyByExample.Forcing.SplittingColumns.splittingColumnsIn_univ}
@@ -1296,4 +1295,3 @@ translations:
 - {property: US, theorem: TopologyByExample.Forcing.UnseparatedStepsIn.univ_iff}
 - {property: NA, theorem: TopologyByExample.Forcing.NontrivialAutomorphismIn.univ_iff}
 - {property: SQ, theorem: TopologyByExample.Forcing.seqCompactPointsFullIn_univ_iff}
-- {property: PP, theorem: TopologyByExample.Forcing.PointFamiliesFreeIn.univ_iff}
