@@ -5455,6 +5455,9 @@ public import TopologyByExample.Theorems.SeamedSheets
 public import TopologyByExample.Theorems.SecondCountableDispersion
 public import TopologyByExample.Theorems.SecondLimitOrdinal
 public import TopologyByExample.Theorems.SecondScottSobriety
+public import TopologyByExample.Theorems.CoherentLocalScottSobriety
+public import TopologyByExample.Theorems.IrreducibleBaire
+public import TopologyByExample.Theorems.ScottClosedSubspace
 public import TopologyByExample.Theorems.SelectionCompactExclusions
 public import TopologyByExample.Theorems.SemilatticeSeedCompletions
 public import TopologyByExample.Theorems.SemimetrizableProperties
