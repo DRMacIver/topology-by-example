@@ -633,3 +633,5 @@
 - [todorcevic-tower-compactum, weight, '=', tower, TopologyByExample.TodorcevicPairs.Tower.weight_eq]
 - [todorcevic-tower-compactum, character, '=', tower, TopologyByExample.TodorcevicPairs.Tower.character_eq]
 - [todorcevic-tower-compactum, pseudocharacter, '=', tower, TopologyByExample.TodorcevicPairs.Tower.pseudocharacter_eq]
+- [todorcevic-left, size, '=', aleph1, TopologyByExample.TodorcevicPairs.Side.cardinality_left]
+- [todorcevic-right, size, '=', aleph1, TopologyByExample.TodorcevicPairs.Side.cardinality_right]

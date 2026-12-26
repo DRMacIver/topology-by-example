@@ -43,6 +43,12 @@ theorem WeaklySeparated.countable {X : Type*} [TopologicalSpace X] [CountableNet
 
 namespace Side
 
+/-- Cardinality of the left factor. -/
+theorem cardinality_left : #(Side false) = ℵ₁ := cardinality false
+
+/-- Cardinality of the right factor. -/
+theorem cardinality_right : #(Side true) = ℵ₁ := cardinality true
+
 variable (d : Bool)
 
 instance : Uncountable (Side d) :=
