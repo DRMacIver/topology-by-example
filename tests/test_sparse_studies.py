@@ -381,6 +381,61 @@ def test_conditional_refutation_counts_are_deduplicated_and_formal(tmp_path, mon
     assert sparse.conditional_refutations(c, s) == {}
 
 
+def test_conditional_refutation_batch_replays_conflicts_and_falls_back(tmp_path, monkeypatch):
+    from pysat.solvers import Solver
+    from topology_by_example._query import Projector
+
+    _, c, _, _ = fixture(tmp_path, monkeypatch, conditional=True, allow_unresolved=True)
+    s = c.slices["toy"]
+    t = c.theorems["delta-implies-not-beta"]
+    # Delta is outside the study. With gamma => delta, the axiom rules out
+    # beta and gamma together, but no one clause sees both coordinates.
+    c.theorems["bridge"] = replace(t, id="bridge", axioms=(), hypotheses=(("gamma", True),),
+                                  conclusion=("delta", True))
+    calls = []
+    solve = Solver.solve
+
+    def count(self, *, assumptions):
+        calls.append(assumptions)
+        return solve(self, assumptions=assumptions)
+
+    monkeypatch.setattr(Solver, "solve", count)
+    monkeypatch.setattr(sparse, "_NATIVE_PROJECTOR", Projector)
+    refs = sparse.conditional_refutations(c, s)
+    assert set(refs) == {sparse.word("011"), sparse.word("111")}
+    assert len(calls) == 2
+    assert all([(r.theorem, r.axioms) for r in proofs] == [(t.id, t.axioms)]
+               for proofs in refs.values())
+
+    # Budget exhaustion, an older extension, or no extension at all: solve every pair.
+    monkeypatch.setattr(sparse, "_PROJECTION_BUDGET", 0)
+    for backend in (Projector, object, None):
+        calls.clear()
+        monkeypatch.setattr(sparse, "_NATIVE_PROJECTOR", backend)
+        assert sparse.conditional_refutations(c, s) == refs
+        assert len(calls) == len(s.sparse.candidates)
+
+
+def test_selector_union_is_only_a_model_filter(tmp_path, monkeypatch):
+    _, c, _, _ = fixture(tmp_path, monkeypatch, conditional=True, allow_unresolved=True)
+    s = c.slices["toy"]
+    t = c.theorems["delta-implies-not-beta"]
+    # The two implications together rule out gamma with beta. No consistent
+    # context activates both. No refutation may use the combined screen.
+    bridge = replace(t, id="bridge", axioms=("~toy-axiom",),
+                     hypotheses=(("gamma", True),), conclusion=("delta", True))
+    c.theorems["bridge"] = bridge
+    assert sparse.conditional_refutations(c, s) == {}
+    # Changing a selector set and changing the clauses in place must both
+    # invalidate the screen, even though the candidate rows stay the same.
+    c.theorems["bridge"] = replace(bridge, axioms=t.axioms)
+    refs = sparse.conditional_refutations(c, s)
+    assert set(refs) == {sparse.word("011"), sparse.word("111")}
+    assert all(proof.axioms == t.axioms for proofs in refs.values() for proof in proofs)
+    c.theorems["bridge"] = replace(bridge, axioms=t.axioms, conclusion=("delta", False))
+    assert sparse.conditional_refutations(c, s) == {}
+
+
 def test_conditional_refutation_specialises_only_true_ambient_literals(tmp_path, monkeypatch):
     from topology_by_example.slices import study_clause
 

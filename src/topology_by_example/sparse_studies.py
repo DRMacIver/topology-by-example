@@ -6,6 +6,7 @@ The solver and the signed rule engine are tested independently of the library bu
 from __future__ import annotations
 
 from dataclasses import dataclass, field, fields, is_dataclass
+from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
@@ -246,10 +247,8 @@ def write_witnesses_config(path: Path, config: dict) -> None:
     path.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
 
 
-def candidate_theory(content) -> tuple[dict[str, int], list[list[int]]]:
-    """The variables and clauses every study's candidates are enumerated from: the Lean-verified
-    implications of ZFC, with their side conditions. The same for every study of a content, so
-    :func:`ensure_sparse_manifests` makes them once."""
+def _implication_theory(content) -> tuple[dict[str, int], list[list[int]]]:
+    """The Lean-verified ZFC implications, including induced ones and side conditions."""
     from .content import induced_implications
 
     var: dict[str, int] = {}
@@ -271,6 +270,14 @@ def candidate_theory(content) -> tuple[dict[str, int], list[list[int]]]:
         for p, val in cond.implied_by:
             if p in content.properties:
                 clauses.append([-v(p) if val else v(p), v("?" + cond.id)])
+    return var, clauses
+
+
+def candidate_theory(content) -> tuple[dict[str, int], list[list[int]]]:
+    """The variables and clauses every study's candidates are enumerated from: the Lean-verified
+    implications of ZFC, with their side conditions. The same for every study of a content, so
+    :func:`ensure_sparse_manifests` makes them once."""
+    var, clauses = _implication_theory(content)
     from .profile_clauses import checked_clauses
     clauses.extend(list(clause) for clause in checked_clauses(content, var))
     return var, clauses
@@ -1174,6 +1181,33 @@ def _consistent_axiom_contexts(c, cond_theorems) -> list[tuple[tuple[str, ...], 
     return sorted(((base, cl) for cl, base in by_closure.items()), key=lambda item: (len(item[0]), item[0]))
 
 
+@lru_cache(maxsize=16)
+def _context_conflicts(backend, nvars, clauses, coordinates, rows, selectors, budget):
+    """Indices to recheck per context, or None for a complete PySAT pass.
+
+    Validation, status reports and the site ask the same questions. Key the cache by
+    the actual SAT problem, since the content and its study records can be edited in place.
+    The cache holds neither proofs nor decisions about which contexts are consistent.
+    """
+    projector = backend(nvars, clauses)
+    assumptions = [[v if (row >> i) & 1 else -v for i, v in enumerate(coordinates)] for row in rows]
+    indices = range(len(rows))
+    if len(selectors) > 1:
+        # A model with every selector enabled also works in each individual context.
+        # Only a *model* here means anything: the union need not be a consistent
+        # axiom context. Revisit all other rows with the actual selector sets.
+        union = sorted(set().union(*selectors))
+        screened = projector.inconsistent_rows(assumptions, [union], budget)
+        if screened is None:
+            return None
+        indices = screened[0]
+        assumptions = [assumptions[i] for i in indices]
+    failed = projector.inconsistent_rows(assumptions, selectors, budget)
+    if failed is None:
+        return None
+    return tuple(tuple(indices[j] for j in group) for group in failed)
+
+
 def conditional_refutations(c, s) -> dict[int, list]:
     """Applicable formal conditional refutations, retaining every recorded consistent context.
 
@@ -1189,8 +1223,7 @@ def conditional_refutations(c, s) -> dict[int, list]:
     always requires explicitly recorded consistency evidence (``consistency_covered``).
     """
     from pysat.solvers import Solver
-    from .content import axiom_closure, consistency_covered, induced_implications
-    from .frontier import Theory
+    from .content import axiom_closure, consistency_covered
     from .slices import Refuted, study_clauses, violates
 
     out: dict[int, list] = {}
@@ -1251,57 +1284,55 @@ def conditional_refutations(c, s) -> dict[int, list]:
     if not contexts or not s.sparse.candidates:
         return out
 
-    theory = Theory(c)
-    try:
-        base_clauses = []
-        for th in list(c.theorems.values()) + induced_implications(c, ()):
-            if th.kind != "implication" or th.status != "lean" or th.axioms:
-                continue
-            base_clauses.append(
-                [theory._lit(p, v) for p, v in th.implication_clause()]
-                + [-theory._v("?" + cid) for _, cid in th.conditions]
-            )
-        for cond in c.conditions.values():
-            for p, v in cond.implied_by:
-                if p in c.properties:
-                    base_clauses.append([-theory._lit(p, v), theory._v("?" + cond.id)])
-        for p in s.properties:
-            theory._v(p)
-        for p in s.ambient:
-            base_clauses.append([theory._lit(p, True)])
+    var, base_clauses = _implication_theory(c)
 
-        # Pre-encode all eligible conditional implications with per-theorem selector variables.
-        cond_encoded: list[tuple[Any, int, list[int]]] = []
-        sel_to_thm: dict[int, Any] = {}
-        for t in eligible:
-            sel = theory._v("$cond_sel:" + t.id)
-            cl = (
-                [theory._lit(p, v) for p, v in t.implication_clause()]
-                + [-theory._v("?" + cid) for _, cid in t.conditions]
-                + [-sel]
-            )
-            cond_encoded.append((t, sel, cl))
-            sel_to_thm[sel] = t
+    def v(name: str) -> int:
+        return var.setdefault(name, len(var) + 1)
 
-        coords = [theory.var[p] for p in s.properties]
-        cand_assumptions = [
-            (row, [v if (row >> i) & 1 else -v for i, v in enumerate(coords)])
-            for row in s.sparse.candidates
-        ]
-    finally:
-        theory.close()
+    coords = tuple(v(p) for p in s.properties)
+    base_clauses.extend([v(p)] for p in s.ambient)
+
+    # A selector enables each conditional implication. Keep the reference solver's clause
+    # order: its unsatisfiable cores supply the actual theorem and axiom provenance.
+    sel_to_thm = {}
+    for t in eligible:
+        sel = v("$cond_sel:" + t.id)
+        sel_to_thm[sel] = t
+        base_clauses.append(
+            [v(p) if val else -v(p) for p, val in t.implication_clause()]
+            + [-v("?" + cid) for _, cid in t.conditions]
+            + [-sel]
+        )
+    rows = tuple(s.sparse.candidates)
+    selectors = tuple(tuple(sel for sel, t in sel_to_thm.items() if set(t.axioms) <= closure)
+                      for _, closure in contexts)
+
+    # Only skip pairs admitting a model. Recheck every possible conflict with PySAT,
+    # falling back to all pairs when the bounded native search cannot finish.
+    conflicts = None
+    if hasattr(_NATIVE_PROJECTOR, "inconsistent_rows"):
+        try:
+            conflicts = _context_conflicts(
+                _NATIVE_PROJECTOR, len(var), tuple(map(tuple, base_clauses)),
+                coords, rows, selectors, _PROJECTION_BUDGET,
+            )
+        except (TypeError, ValueError, OverflowError):
+            pass
+    if conflicts is not None and not any(conflicts):
+        return out
 
     with Solver(bootstrap_with=base_clauses) as solver:
-        for _, _, cl in cond_encoded:
-            solver.add_clause(cl)
-        for _, cl_closure in contexts:
-            active_sels = [sel for t, sel, _ in cond_encoded if set(t.axioms) <= cl_closure]
+        for i, (_, cl_closure) in enumerate(contexts):
+            active_sels = selectors[i]
             if not active_sels:
                 continue
-            for row, row_lits in cand_assumptions:
+            pending = range(len(rows)) if conflicts is None else conflicts[i]
+            for j in pending:
+                row = rows[j]
                 if any(prev <= cl_closure for prev in refuted_closures.get(row, ())):
                     continue
-                if not solver.solve(assumptions=row_lits + active_sels):
+                row_lits = [v if (row >> k) & 1 else -v for k, v in enumerate(coords)]
+                if not solver.solve(assumptions=[*row_lits, *active_sels]):
                     core = set(solver.get_core() or ())
                     core_thms = [sel_to_thm[s_var] for s_var in active_sels if s_var in core]
                     if not core_thms:

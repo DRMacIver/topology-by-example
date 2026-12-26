@@ -1426,6 +1426,7 @@ public import TopologyByExample.Operators.SubsetRefinement
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.SumCompactCovers
 public import TopologyByExample.Operators.SumExtendedTransfers
+public import TopologyByExample.Operators.SumKThree
 public import TopologyByExample.Operators.SumReflection
 public import TopologyByExample.Operators.SumPreconnected
 public import TopologyByExample.Operators.SumRetractProperties
@@ -1883,6 +1884,7 @@ public import TopologyByExample.Spaces.CombFortRigid
 public import TopologyByExample.Spaces.CompactCantorBiconnected
 public import TopologyByExample.Spaces.CompactChainSpaces
 public import TopologyByExample.Spaces.CompactDoublePowerStar
+public import TopologyByExample.Spaces.CompactGDeltaTightness
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch12SuslinFedorchuk77
@@ -2219,7 +2221,9 @@ public import TopologyByExample.Spaces.IndecomposableExamples
 public import TopologyByExample.Spaces.IndependentPowerset
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.InfiniteCage
+public import TopologyByExample.Spaces.InitialChains
 public import TopologyByExample.Spaces.InjectiveMADCompact
+public import TopologyByExample.Spaces.InjectiveMADTests
 public import TopologyByExample.Spaces.IntegerBroom
 public import TopologyByExample.Spaces.IntegerGroup
 public import TopologyByExample.Spaces.InterlockingInterval
@@ -5891,3 +5895,17 @@ public import TopologyByExample.Theorems.FreeGroupCountableCompactness
 public import TopologyByExample.Theorems.LineCircleSubgroups
 public import TopologyByExample.Theorems.RaikovCompleteAbelian
 public import TopologyByExample.Theorems.StoneCechDimension
+public import TopologyByExample.Theorems.LocalHomotopySum
+public import TopologyByExample.Theorems.LocalHomotopyExtension
+public import TopologyByExample.Theorems.LocalHomotopyProduct
+public import TopologyByExample.Theorems.LocalProductPaths
+public import TopologyByExample.Theorems.NeighbourhoodRetracts
+public import TopologyByExample.Spaces.DescendingSpheres
+public import TopologyByExample.Spaces.DescendingSpheresLC
+public import TopologyByExample.Spaces.DescendingSpheresModel
+public import TopologyByExample.Spaces.DescendingSpheresProperties
+public import TopologyByExample.Spaces.DescendingCirclesProduct
+public import TopologyByExample.Spaces.BooleanCharacterGroup
+public import TopologyByExample.Spaces.BooleanCharacterFan
+public import TopologyByExample.Theorems.OpenExtensionFan
+public import TopologyByExample.Theorems.SumPiWeight

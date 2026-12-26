@@ -12,6 +12,7 @@ from pathlib import Path
 import sys
 import tempfile
 import time
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -19,11 +20,16 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from study_inventory import canonical_patterns
 from topology_by_example.construct import ConstructionSearch
-from topology_by_example.construction_queries import _load_study_inventory, load_recipe_file, parse_recipe
+from topology_by_example.construction_queries import (
+    _load_study_inventory, fresh_catalogue, load_recipe_file, parse_recipe,
+    requested_solutions, study_values, with_solution_seeds,
+)
 from topology_by_example.content import CONTENT_DIR, evaluate, expr_str, load_content
 from topology_by_example.mathlib_crosswalk import LEAN_DIR
 from topology_by_example.recipe_validation import validate_recipe
-from topology_by_example.sparse_studies import check_projection, projection_laws, recipe_pattern, word, input_digest, json_digest
+from topology_by_example.sparse_studies import (
+    check_projection, check_witness, input_digest, json_digest, projection_laws, solution_catalogue,
+)
 from topology_by_example.yaml_load import safe_load_yaml
 
 FORMAT = "topology-by-example.study-update.v2"
@@ -136,7 +142,7 @@ def _locked(output):
         yield
 
 
-def _inputs(paths, content_dir, content, lean_dir):
+def _inputs(paths, content_dir, content, lean_dir, *, solutions=(), catalogue=None):
     """Retain exact source/input hashes, not just an opaque status or Git revision."""
     external = {str(path.resolve()): _sha(path) for path in sorted(set(paths))}
     canonical = {p.relative_to(content_dir).as_posix(): _sha(p)
@@ -151,6 +157,15 @@ def _inputs(paths, content_dir, content, lean_dir):
     if content is not None:
         # Tests/clients may provide an already loaded and modified content object.
         result["provided_content_sha256"] = input_digest(content)
+    if solutions:
+        # Proofs live outside content/. Bind the exact signed premises, including
+        # missing awards, so a changed statement or award invalidates a saved run.
+        rows, records = catalogue
+        result["solutions"] = {
+            pid: {"facts": [list(lit) for lit in rows[pid]], "declaration": records[pid].lean_declaration}
+            if pid in rows and pid in records and records[pid].side == "proved" else None
+            for pid in solutions
+        }
     return result
 
 
@@ -187,17 +202,24 @@ def _summary(run):
             "Publication is a separate coordinator action; no canonical records were written.\n")
 
 
-def verify_inventory(content, inventory):
+def verify_inventory(content, inventory, *, catalogue=None):
     """Independently check projected coverage and every signed witness."""
     props = inventory["properties"]
     rows = inventory["rows"]
     patterns = [r["pattern"] for r in rows]
     ambient = inventory.get("ambient", ())
     check_projection(content, props, ambient, patterns, projection_laws(content))
-    for row in rows:
-        for recipe in row["verified_witnesses"]:
-            if recipe_pattern(content, props, recipe, ambient=ambient)[0] != word(row["pattern"]):
-                raise ValueError(f"wrong pattern for {recipe}")
+    study = SimpleNamespace(properties=props, ambient=ambient)
+    witnesses = [{"recipe": recipe, "pattern": row["pattern"]}
+                 for row in rows for recipe in row["verified_witnesses"]]
+    if catalogue is None and any('solution(' in w['recipe'] for w in witnesses):
+        catalogue = fresh_catalogue(content)
+    catalogue = solution_catalogue(content, witnesses, base_catalogue=catalogue)
+    for witness in witnesses:
+        try:
+            check_witness(content, study, witness, catalogue=catalogue)
+        except ValueError as exc:
+            raise ValueError(f"wrong pattern for {witness['recipe']}: {exc}") from exc
     return sum(bool(r["verified_witnesses"]) for r in rows)
 
 
@@ -245,7 +267,32 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
             raise ValueError("refusing to overwrite unmanaged study output files")
         if previous is not None and previous.get("context") != context:
             raise ValueError("study id, ordered properties or module context changed; use a separate output directory")
-        inputs = _inputs(input_paths, content_dir, content, lean_dir)
+        try:
+            previous_recipes = []
+            if previous and _matches(output, previous.get("artifacts", {}).get("recipes")):
+                previous_recipes = _read(output / "recipes.json").get("recipes", [])
+            supplied = {path: load_recipe_file(path) for path in recipe_paths}
+            solutions = set(requested_solutions(
+                [entry["recipe"] for entry in previous_recipes]
+                + [name for recipes in supplied.values() for name in recipes], inventory_path))
+            if previous:
+                # The search checkpoint can precede the first recipes.json.
+                solutions.update(previous["inputs"].get("solutions", ()))
+            solutions = sorted(solutions)
+            original = content
+            if solutions and original is None:
+                original = load_content(content_dir)
+            catalogue = fresh_catalogue(original) if solutions else None
+            inputs = _inputs(input_paths, content_dir, content, lean_dir, solutions=solutions, catalogue=catalogue)
+        except BaseException as exc:
+            # Unreadable inputs leave the saved results without current credit.
+            if previous is not None:
+                _save_run(output, dict(
+                    previous, status="interrupted" if isinstance(exc, KeyboardInterrupt) else "failed",
+                    error={"type": type(exc).__name__, "message": str(exc)},
+                    counts=dict(previous.get("counts", {}), checked_patterns=0),
+                    verification={"status": "not-checked"}))
+            raise
         digest = json_digest(inputs)
         timings = {"fingerprint": time.monotonic() - started}
         run = dict(previous or {}, format=FORMAT, context=context, inputs=inputs,
@@ -284,8 +331,9 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
 
         def check(current, inventory):
             moment = phase("verifying")
-            count = verify_inventory(current, inventory)
-            if _inputs(input_paths, content_dir, content, lean_dir) != inputs:
+            count = verify_inventory(current, inventory, catalogue=catalogue)
+            latest = fresh_catalogue(current) if solutions else None
+            if _inputs(input_paths, content_dir, content, lean_dir, solutions=solutions, catalogue=latest) != inputs:
                 raise ValueError("study inputs changed during verification")
             run["verification"] = {"status": "checked", "method": "SAT and recipe replay"}
             run["counts"]["checked_patterns"] = count
@@ -304,15 +352,15 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
                 run["status"] = "replayed"
                 run["search"] = dict(run.get("search", {}), stopped="not-requested", new_evaluations=0)
                 if verify:
-                    check(content if content is not None else load_content(content_dir), inventory)
+                    check(original or load_content(content_dir), inventory)
                 return finish()
 
             moment = phase("loading")
-            original = content if content is not None else load_content(content_dir)
+            original = original or load_content(content_dir)
             if original.problems:
                 raise ValueError(f"content load errors: {original.problems}")
             _validate_spec(spec, original)
-            search = ConstructionSearch(original)
+            search = ConstructionSearch(with_solution_seeds(original, solutions, catalogue=catalogue))
             run["canonical_input_sha256"] = input_digest(original)
             run["search_fingerprint"] = search.digest
             timings["loading"] = time.monotonic() - moment
@@ -357,11 +405,10 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
                 if origin not in entry["origins"]:
                     entry["origins"].append(origin)
 
-            if previous and _matches(output, artifacts.get("recipes")):
-                for entry in _read(output / "recipes.json").get("recipes", []):
-                    for origin in entry.get("origins", ["previous-run"]):
-                        request(entry["recipe"], origin)
-            for sid in sorted(search.content.spaces):
+            for entry in previous_recipes:
+                for origin in entry.get("origins", ["previous-run"]):
+                    request(entry["recipe"], origin)
+            for sid in sorted(original.spaces):
                 request(sid, "canonical-space:" + run["canonical_input_sha256"])
             inventory_evidence = None
             if inventory_path is not None:
@@ -374,8 +421,8 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
                 stale.extend(loaded.stale_witnesses)
                 inventory_evidence = {"path": str(inventory_path), "sha256": _sha(inventory_path),
                                       "counts": loaded.counts, "role": "recipe suggestions only; saved candidates and source claims are not canonical evidence"}
-            for path in recipe_paths:
-                for recipe in load_recipe_file(path):
+            for path, recipes in supplied.items():
+                for recipe in recipes:
                     request(recipe, "recipe-file:" + str(path.resolve()) + "#sha256=" + inputs["files"][str(path.resolve())])
             if (output / "search.json").exists():
                 cached = _read(output / "search.json")
@@ -424,10 +471,11 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
             witnesses = {pattern: [] for pattern in patterns}
             incomplete = {}
             for name in sorted(provenance):
-                row = evaluate(search.content, parse_recipe(name), ())
+                expression = parse_recipe(name)
+                row = evaluate(search.content, expression, ())
                 if row.contradictions:
                     raise ValueError(f"contradictory replayed witness: {name}")
-                values = {p: d.value for p, d in row.derivations.items() if d.status == "lean"}
+                values = study_values(search.content, expression, row, (*properties, *ambient))
                 provenance[name]["replayed_input_sha256"] = run["canonical_input_sha256"]
                 if any(values.get(p) is False for p in ambient):
                     provenance[name]["outside_ambient"] = True
@@ -445,7 +493,7 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
             inventory = {**context,
                          "candidate_count": len(patterns), "canonical_candidate_count": len(patterns),
                          "verified_patterns": sum(bool(names) for names in witnesses.values()),
-                         "verified_named_patterns": sum(any(name in search.content.spaces for name in names) for names in witnesses.values()),
+                         "verified_named_patterns": sum(any(name in original.spaces for name in names) for names in witnesses.values()),
                          "witness_recipes": sorted(provenance), "incomplete_witnesses": incomplete,
                          "rows": [{"pattern": p, "id": spec["id"] + ":" + p,
                                    "verified_witnesses": names, "source_supported_witnesses": []}
