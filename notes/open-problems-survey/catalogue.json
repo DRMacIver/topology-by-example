@@ -168905,7 +168905,7 @@
       "source_id": "Topology by Example",
       "locator": "Partial-match space cell (clopen-dispersion-tree / compact-open-homeo-group)",
       "axioms_or_forcing_note": "",
-      "status_notes": "Local compactness fails here. Every compact set has empty interior, so a point can be chosen outside any finite union of compact tests. Connectedness prevents using clopen swaps to move it. Can homeomorphisms supported in small open sets do so? The recorded implications and direct Lean proof search settled neither direction. Literature search: limited to the project’s homeomorphism group results and references. No claim of novelty.",
+      "status_notes": "Local compactness fails here. Every compact set has empty interior, so a point can be chosen outside any finite union of compact tests. Connectedness prevents using clopen swaps to move it. Can homeomorphisms supported in small open sets do so? Exchanging matching clopen patches of sibling copies before the metric collapse does give nontrivial homeomorphisms (TBE-OP-5556). The recorded implications and direct Lean proof search settled neither direction. Literature search: limited to the project’s homeomorphism group results and references. No claim of novelty.",
       "rank": 5913,
       "id": "TBE-OP-5960",
       "difficulty": "D3"
