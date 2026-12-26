@@ -1,0 +1,18 @@
+id: 2026-12-26-drmaciver-covers-chains-and-scott-sums
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-26-0514-0e71ba4ba
+head_snapshot: 2026-12-26-0608-9b08d966c
+delta_bits_mature: 0.003448
+points: 10
+commit: "9b08d966c"
+notes: >-
+  David R. MacIver directed the work of #1828, #1829 and #1831, merged in #1863,
+  and of #1833 to #1840, merged in #1876 (all Codex). It includes tests for
+  anticompactness, covering implications, locally finite networks, infinite chain
+  extensions and marked Scott sums. These are the only changes to the theory
+  between the two measurements and share one credit.
