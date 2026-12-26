@@ -79,6 +79,40 @@ theorem exists_countable_event (hc : HasCCC V P) (a : P.completion) :
   obtain ⟨A, ha, hs, he⟩ := exists_event_antichain a
   exact ⟨A, ha, hs, hc A ha hs, he⟩
 
+/-- Test equality just on the canonical dense set of principal values. -/
+theorem eq_iff_atCondition {a b : P.completion} :
+    a = b ↔ ∀ p, ∀ hp : p ∈ P.P, P.atCondition hp ≤ a ↔ P.atCondition hp ≤ b := by
+  refine ⟨by rintro rfl _ _; rfl, fun h ↦ ?_⟩
+  refine Subtype.ext (P.openCode_injective (ZFSet.ext fun p ↦ ?_))
+  by_cases hp : p ∈ P.P
+  · simpa only [atCondition_le_iff] using h p hp
+  exact iff_of_false (fun he ↦ hp (openCode_subset _ he)) (fun he ↦ hp (openCode_subset _ he))
+
+variable {M : CTM.{u}} {Q : ForcingPoset M.carrier} {ι : Type*}
+  {f : ι → Q.completion} {b : Q.completion}
+
+/-- A value evaluated by existential quantification is a join. This does
+not assume external completeness of the ground algebra. -/
+theorem isLUB_of_point (h : ∀ G (hg : IsGeneric Q G), hg.point b ↔ ∃ i, hg.point (f i)) :
+    IsLUB (Set.range f) b := by
+  constructor
+  · rintro _ ⟨i, rfl⟩
+    exact le_iff_point.mpr fun G hg he ↦ (h G hg).mpr ⟨i, he⟩
+  intro c hc
+  refine le_iff_point.mpr fun G hg he ↦ ?_
+  obtain ⟨i, hi⟩ := (h G hg).mp he
+  exact le_iff_point.mp (hc (Set.mem_range_self i)) G hg hi
+
+/-- The universal counterpart of `isLUB_of_point`. -/
+theorem isGLB_of_point (h : ∀ G (hg : IsGeneric Q G), hg.point b ↔ ∀ i, hg.point (f i)) :
+    IsGLB (Set.range f) b := by
+  constructor
+  · rintro _ ⟨i, rfl⟩
+    exact le_iff_point.mpr fun G hg he ↦ (h G hg).mp he i
+  intro c hc
+  exact le_iff_point.mpr fun G hg he ↦
+    (h G hg).mpr fun i ↦ le_iff_point.mp (hc (Set.mem_range_self i)) G hg he
+
 end ForcingPoset
 
 @[forcing_simps]
