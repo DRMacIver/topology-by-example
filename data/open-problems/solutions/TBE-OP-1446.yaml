@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1446
+resolution: equivalent
+equivalent_to: TBE-OP-0876
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeGroupRepresentations.op1446_iff_op0876
+notes: >-
+  Restricting scalars and complexifying a real action on a Hilbert space
+  preserve the strong operator embedding property. The free topological
+  group formulations therefore ask the same question, which remains open.
