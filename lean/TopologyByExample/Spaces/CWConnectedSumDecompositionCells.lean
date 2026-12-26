@@ -125,7 +125,10 @@ private theorem label_param (i : ι ⊕ κ ⊕ Bool) (v : Fin (dimensions f g d 
     exact (label_middle a b f g p (cylinderMap p v).1 h₀ h₁).trans
       (congrArg (fun x ↦ Sum.inr (Sum.inr x)) (ite_eq_right h))
 
-variable (hd : 0 < d) (hf : ∀ i, f.dim i < d + 1) (hg : ∀ j, g.dim j < d + 1)
+section
+
+variable (hd : 0 < d) (hf : ∀ u, f.dim (f.label (endpoint a u)) < d + 1)
+  (hg : ∀ u, g.dim (g.label (endpoint b u)) < d + 1)
   (hp : f.dim (f.label (endpoint a p)) = 0) (hq : g.dim (g.label (endpoint b p)) = 0)
 
 include hd hf hg in
@@ -134,11 +137,11 @@ private theorem lower_end (u : Boundary (d + 1)) {t : I} (h : u = p ∨ t = 0 �
   by_cases h₀ : t = 0
   · subst t
     rw [cylinder_zero, label_right]
-    exact hg _
+    exact hg u
   by_cases h₁ : t = 1
   · subst t
     rw [cylinder_one, label_left]
-    exact hf _
+    exact hf u
   obtain rfl := h.resolve_right (not_or.mpr ⟨h₀, h₁⟩)
   rw [label_middle a b f g _ _ h₀ h₁, ite_eq_left rfl]
   exact Nat.succ_lt_succ hd
@@ -160,6 +163,11 @@ private theorem lower (i : ι ⊕ κ ⊕ Bool) (v : Fin (dimensions f g d i) →
       exact hp.trans_lt Nat.zero_lt_one
   · exact lower_end a b f g p hd hf hg _ (cylinderMap_boundary p hv)
 
+end
+
+variable (hd : 0 < d) (hf : ∀ i, f.dim i < d + 1) (hg : ∀ j, g.dim j < d + 1)
+  (hp : f.dim (f.label (endpoint a p)) = 0) (hq : g.dim (g.label (endpoint b p)) = 0)
+
 include hd hf hg hp hq in
 /-- The connected sum of two finite cell complexes has a finite CW
 structure whenever the chosen boundary direction lands at vertices of
@@ -169,6 +177,6 @@ public theorem cw_of_decompositions [T2Space X] [T2Space Y] [Finite ι] [Finite 
   Decomposition.cw
     ⟨dimensions f g d, label a b f g p, param a b f g p, param_cont a b f g p,
       param_inj a b f g p, param_onto a b f g p, label_param a b f g p,
-      lower a b f g p hd hf hg hp hq⟩
+      lower a b f g p hd (fun _ ↦ hf _) (fun _ ↦ hg _) hp hq⟩
 
 end TopologyByExample.CWConnectedSum
