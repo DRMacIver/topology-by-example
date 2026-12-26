@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3676
+resolution: disproved
+points: 60
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PrueferSolution.op3676
+notes: >-
+  Take the Prüfer surface over an uncountable λ-set of reals obtained
+  from the graphs of a bounding scale. It is locally compact, locally
+  path connected and developable. The λ-set property gives disjoint open
+  neighbourhoods of the countably many boundary lines meeting a given
+  countable closed set and the remaining boundary lines. Use a metrizable
+  subspace and a thickening of the interior points to get pseudonormality.
+  Crossing rays at distinct centres rule out normality and metrizability.
