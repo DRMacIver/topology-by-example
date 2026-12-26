@@ -15,9 +15,11 @@ import TopologyByExample.Spaces.MichaelTail
 /-!
 # An ω-Rothberger subspace of the Michael line under CH
 
-Isolate the irrationals of a set concentrated on the rationals for
-finite-subset covers. In a block of innings cover each finite set of
-rationals in turn, including a fixed auxiliary finite set in every choice.
+Take a set of reals containing the rationals such that every countable open
+family covering the finite sets of rationals covers all finite sets off a
+countable exception set. Give it the topology of the Michael line, in which
+irrational points are isolated. In a block of innings cover each finite set
+of rationals in turn, including a fixed auxiliary finite set in every choice.
 The real open sets obtained this way cover every finite set outside a
 countable exception set.
 

@@ -4060,6 +4060,7 @@ construction or its results.
 - `Spaces/LuzinLadders`: ladders on a Luzin set.
 - `Spaces/MadCofinite`: a maximal almost disjoint family with cofinite neighbourhoods.
 - `Spaces/MengerFilterBernsteinExtensions`: Bernstein extensions of a Menger filter with isolated points.
+- `Spaces/MichaelTail`: under CH, an uncountable set of reals containing the rationals in which covers of the finite sets of rationals cover all finite sets off a countable set.
 - `Spaces/OpcArensSpace`: one-point compactification of Arens space.
 - `Spaces/OverlappingSequences`: overlapping convergent sequences.
 - `Spaces/PairedMooreCategory`: convergence and category in the paired Moore space.

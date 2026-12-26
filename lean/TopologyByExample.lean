@@ -5963,3 +5963,4 @@ public import TopologyByExample.Spaces.CrossedExtensionCovers
 public import TopologyByExample.Theorems.ClosedRefinements
 public import TopologyByExample.Operators.CrossedExtension
 public import TopologyByExample.Spaces.CrossedIncidences
+public import TopologyByExample.Spaces.MichaelTail

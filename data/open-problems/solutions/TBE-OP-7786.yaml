@@ -14,7 +14,7 @@ awards:
       Half-award independence resolution (consistent_not) under CH (c = aleph_1): every dyadic space is
       compact Hausdorff, and in ZFC every non-sequentially-compact compact Hausdorff space has
       cardinality >= 2^{aleph_1} > c under CH.
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent
     date: "2026-12-26"
     contributor: David R. MacIver
@@ -25,7 +25,24 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.model9SplittingAleph1AndPowerAleph1ConsistentWithZFC
     points: 10
     notes: >-
-      When 2^ℵ₁ = 𝔠 the Cantor cube on ω₁ has cardinality continuum. A splitting family of
-      size ℵ₁ gives a sequence in this dyadic compactum with no convergent subsequence. The
-      two assumptions hold together in the certified model. Alongside the earlier exclusion
-      under CH this gives independence.
+      Yes, it is consistent with ZFC that such a space exists. The example is the Cantor
+      cube {0,1}^ω₁. With the first award, which excludes such spaces under CH, the
+      statement is independent of ZFC.
+
+      A dyadic space is a compact Hausdorff space that is empty or a continuous image of a
+      Cantor cube, so the cube itself is dyadic. A set S of natural numbers splits an
+      infinite set B if both B ∩ S and B \ S are infinite. The splitting number 𝔰 is the
+      least size of a family of sets that splits every infinite set of natural numbers.
+
+      Suppose that 𝔰 = ℵ₁ and 2^ℵ₁ = 𝔠. Both hold in the model obtained by adding ℵ₂ random
+      reals to the constructible universe. The second equation says that the cube has
+      exactly 𝔠 points.
+
+      Index the coordinates by a splitting family of size ℵ₁, and let the n-th term of a
+      sequence have value 1 at the coordinate S exactly when n belongs to S. A subsequence
+      is given by an infinite set B of indices. Some S in the family splits B, so at the
+      coordinate S the subsequence takes both values infinitely often and does not converge.
+
+      This is the known fact that a Cantor cube with κ coordinates is sequentially compact
+      exactly when κ is less than 𝔰. Under CH the splitting number is also ℵ₁, but then the
+      cube has more than 𝔠 points.

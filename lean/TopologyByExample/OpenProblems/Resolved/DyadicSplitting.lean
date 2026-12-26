@@ -11,9 +11,10 @@ import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 /-!
 # A dyadic compactum of size continuum without sequential compactness
 
-The Cantor cube on ω₁ has cardinality 2^ℵ₁. When the splitting number
-is ℵ₁, the characteristic functions of a splitting family give a sequence
-in the cube with no convergent subsequence.
+The Cantor cube on ω₁ has cardinality 2^ℵ₁, which is the continuum in some
+models where the splitting number is ℵ₁. In such a model use a splitting
+family as the set of coordinates. The sequence whose n-th term records which
+members of the family contain n has no convergent subsequence.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
