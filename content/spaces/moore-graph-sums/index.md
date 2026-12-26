@@ -25,7 +25,7 @@ differing only finitely from each later star there.
 For example, take $V=\mathbb N$ and for $x<y$ use the single edge
 $(x,y,x+y,x+y)$. There are no other edges. At each vertex a later
 star omits only edges for which the sum is below its cutoff.
-Thus [all stars are compact](../../theorems/moore-graph-sums.md).
+Thus [all stars are compact](../../theorems/moore-graph-sum-stars.md).
 
 ## Description
 
