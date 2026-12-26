@@ -3436,3 +3436,21 @@
   title: No tall analytic ideal is Ramsey
   url: https://github.com/Mira-Cult/math/tree/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/set-theory/tall-analytic-ideals/lean
   licence: MIT
+
+- id: bell-1981-combinatorial-principle
+  kind: reference
+  authors: [Murray G. Bell]
+  title: On the combinatorial principle P(c)
+  year: 1981
+  journal: Fundamenta Mathematicae
+  volume: '114'
+  pages: 149–157
+  doi: 10.4064/fm-114-2-149-157
+  url: https://doi.org/10.4064/fm-114-2-149-157
+
+- id: ulrich-2018-streamlined
+  kind: reference
+  authors: [Douglas Ulrich]
+  title: A streamlined proof of p = t
+  year: 2018
+  url: https://arxiv.org/abs/1810.09426v1
