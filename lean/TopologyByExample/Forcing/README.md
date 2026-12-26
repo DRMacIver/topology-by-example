@@ -56,7 +56,7 @@ universe, and the ordinary theory of forcing over countable transitive models.
   binary Souslin tree. `Rows/Table` has the list `profiles` of all 101 realised profiles, and the theorem
   `UniverseProfile.realised_iff`, that a profile is realised if and only if it is in the list. `Spectrum/` states a
   profile as one closed sentence and combines the recipes into one Boolean forcing whose possible outcomes are exactly
-  these profiles (`exists_spectrum_profiles`). `Signed/` does the same with joint requirements on further properties
+  these profiles (`exists_spectrum_profiles`). `Joint/` does the same with joint requirements on further properties
   (`packed_spectrum`). `BorelSentence/` and `TreeSentences/` have the sentences for Borel's conjecture and for Souslin
   trees.
 
@@ -68,9 +68,9 @@ $\aleph_1$, $\mathrm{add}(\mathcal M)$ and $\mathrm{cof}(\mathcal M)$ can take a
 
 | Theorem | Module | Statement |
 |---|---|---|
-| `Reflection.maximum_nine` | [`Cichon/Ambient/Nine`](Cichon/Ambient/Nine.lean) | For a weakly increasing sequence of nine uncountable cardinals, of which the first eight are regular and the last satisfies $\kappa^{\aleph_0}=\kappa$, a ccc poset forces them to be $\mathrm{add}(\mathcal N)$, $\mathrm{cov}(\mathcal N)$, $\mathfrak b$, $\mathrm{non}(\mathcal M)$, $\mathrm{cov}(\mathcal M)$, $\mathfrak d$, $\mathrm{non}(\mathcal N)$, $\mathrm{cof}(\mathcal N)$ and $\mathfrak c$. |
-| `Reflection.maximum_ambient`, `maximum_ambient_joint` | [`Cichon/Ambient/Maximum`](Cichon/Ambient/Maximum.lean) | The same with the first eight cardinals arranged in four pairs. The second also gives the Boolean value and the sentence for the pattern of gaps. |
-| `Reflection.diagram_independent` | [`Cichon/Reflection/Sentence`](Cichon/Reflection/Sentence.lean) | For each admissible pattern of equalities and strict inequalities, the sentence which describes it is neither provable nor refutable in ZFC. |
+| `Cichon.maximum_nine` | [`Cichon/Ambient/Nine`](Cichon/Ambient/Nine.lean) | For a weakly increasing sequence of nine uncountable cardinals, of which the first eight are regular and the last satisfies $\kappa^{\aleph_0}=\kappa$, a ccc poset forces them to be $\mathrm{add}(\mathcal N)$, $\mathrm{cov}(\mathcal N)$, $\mathfrak b$, $\mathrm{non}(\mathcal M)$, $\mathrm{cov}(\mathcal M)$, $\mathfrak d$, $\mathrm{non}(\mathcal N)$, $\mathrm{cof}(\mathcal N)$ and $\mathfrak c$. |
+| `Cichon.maximum_ambient`, `Reflection.maximum_ambient_joint` | [`Cichon/Ambient/Maximum`](Cichon/Ambient/Maximum.lean) | The same with the first eight cardinals arranged in four pairs. The second also gives the Boolean value and the sentence for the pattern of gaps. |
+| `Cichon.diagram_independent` | [`Cichon/Reflection/Sentence`](Cichon/Reflection/Sentence.lean) | For each admissible pattern of equalities and strict inequalities, the sentence which describes it is neither provable nor refutable in ZFC. |
 | `Cichon.cube` | [`Cichon/Alephs/Cube`](Cichon/Alephs/Cube.lean) | One generic extension of a model of CH contains, for each of the 512 patterns of strict gaps, an intermediate model with this pattern, and the models are ordered as the patterns. |
 | `Cichon.Master.supports_iff` | [`Cichon/Alephs/Criterion`](Cichon/Alephs/Criterion.lean) | Which finite diagrams of values $\aleph_n$ occur in this way. |
 
@@ -86,8 +86,7 @@ The order of the argument is as follows.
    countable transitive models to the forcing relation over the universe.
 5. `Alephs/`, `Easton/`, `Return/`: the cube of intermediate models, and its comparison with the 101 profiles.
 
-`Diagram/`, `System/` and `Reflector/` have general statements on diagrams of forcings, and are used outside `Cichon/`
-too. The namespaces are not those of the directories: most of the last step is in `Forcing.Reflection`.
+`Diagram/`, `System/` and `Joint/` have the statements about diagrams of forcings which these steps share. The namespaces are not those of the directories: most of the last step is in `Forcing.Reflection`.
 
 ## Constructions of models
 

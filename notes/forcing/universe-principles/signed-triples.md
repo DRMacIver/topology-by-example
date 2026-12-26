@@ -6,10 +6,10 @@ names, chosen by closing the stage under a choice of witnesses.
 
 ## 1. The Menger product in the two large Martin models
 
-Put $\kappa=\aleph_3$. The [two models](../../../lean/TopologyByExample/Forcing/NarrowSplitting/Martin.lean)
+Put $\kappa=\aleph_3$. The [two models](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/TallMartin.lean)
 come from a finite-support ccc iteration of length $\omega_3$ with
 iterands on $\omega_1$. The first ground satisfies GCH. The second is
-the intermediate model after the [first two steps of Model 6b](../../../lean/TopologyByExample/Forcing/Tall/Nsv.lean), with a
+the intermediate model after the [first two steps of Model 6b](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/TallNsv.lean), with a
 $\sigma$-centred NSV tower. In both grounds
 $2^{\aleph_1}=\aleph_2$ and $2^{\aleph_2}=\kappa$. Each nice name for a
 ccc preorder on $\omega_1$ with top zero is treated cofinally often, and the iteration
@@ -23,7 +23,7 @@ In particular $\mathfrak c\ge\kappa$. Counting names gives
 $2^{\aleph_2}\le\kappa$, so
 $\mathfrak r=\mathfrak c=\kappa\ge\mathfrak d$. The
 [reaping bound](../../../lean/TopologyByExample/Forcing/SmallSplitting/Reaping.lean)
-and [product rule](../../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/Rules.lean)
+and [product rule](../../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/MengerAlphaRules.lean)
 give $\neg Mp$. We obtain $V,\neg Mp$ together with $\neg D,C,Co,K,N,L$.
 The second construction also gives $\neg J$.
 
@@ -112,7 +112,7 @@ on the root). Thus $\neg O$. The tower remains a $\sigma$-centred NSV tower
 by [Compact convergence, §5.5](compact-convergence.md), since the extension
 is ccc. The rules $C,NS\Rightarrow NM$ and $NM\Rightarrow\neg J$ apply.
 
-The [joint theorem](../../../lean/TopologyByExample/Forcing/Tall/Models.lean)
+The [joint theorem](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/TallSigma.lean)
 gives $C,\neg O,\neg J,V$. The argument of §1 gives
 $\mathfrak s=\aleph_2<\mathfrak r=\mathfrak c=2^{\aleph_2}=\aleph_3$
 and $\neg Mp$.
@@ -180,7 +180,7 @@ witnesses for compatibility and density. The iteration includes the
 $\sigma$-centred orders, in particular Cohen forcing. Thus the
 cardinal bounds and the pseudointersection argument of §1 still apply.
 
-Force with $S$ last. The [joint theorem](../../../lean/TopologyByExample/Forcing/NarrowColumns/CoherentModel.lean)
+Force with $S$ last. The [joint theorem](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/TallCoherent.lean)
 uses the [free or bounded principle](../../../lean/TopologyByExample/Forcing/HereditaryRows/Martin.lean)
 for $L$, hence $O$, and separation for $F$. The tests from §3 give $V$.
 We thus have $L,V,F,Hp,WB,\neg D,Hu,R,SL,S2,P2,\neg Mp$ together.
@@ -192,7 +192,7 @@ Over GCH first use the [iteration of orders of size at most $\aleph_2$](../../..
 The filter principle for these orders applied to Cohen and Mathias–Prikry
 forcing gives $\mathfrak t=\mathfrak c=2^{\aleph_2}=\aleph_3$.
 
-The [second iteration](../../../lean/TopologyByExample/Forcing/PaddedMartin/Mixed.lean)
+The [second iteration](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/TallPadded.lean)
 has finite supports and $\omega_2$ blocks of $\omega_3$ stages each.
 Each block handles the names for orders on $\omega_1$, using Hechler
 forcing as a fallback. In particular each block has a Hechler stage.

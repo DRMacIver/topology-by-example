@@ -88,7 +88,7 @@ to the fourteen further properties leaves 282. Many triples are witnessed by the
 [signed triples](universe-principles/signed-triples.md).
 
 **Joint proofs in Lean.** In the
-[iterations making a $Q$-set](../../lean/TopologyByExample/Forcing/QSetColumns/Models.lean),
+[iterations making a $Q$-set](../../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Columns.lean),
 the same bookkeeping gives both splitting columns and inseparable steps.
 Thus $V$ and $J$ hold together even with $¬E$, hence $¬F$. The version with
 a Souslin tree also gives $¬Hp$. So the triples
@@ -109,14 +109,14 @@ The [iteration in blocks](universe-principles/signed-triples.md#4-failing-both-s
 keeps a taller tree while cofinally many Hechler reals bound the dominating
 number. This gives $¬D,¬T,¬V$ together.
 
-The [two Martin models](../../lean/TopologyByExample/Forcing/NarrowSplitting/Martin.lean)
+The [two Martin models](../../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/TallMartin.lean)
 give $V$ with $¬D,C,Co,L,N,K$ and even $¬J$ in the model with an NSV tower.
-The [restricted iteration](../../lean/TopologyByExample/Forcing/Tall/Models.lean)
+The [restricted iteration](../../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/TallTree.lean)
 over the intermediate ground of Model 6b gives $V$ together with $C,¬O,¬J$. For $V$ with
 $\mathfrak t=\aleph_1<\mathfrak s$, force with a Souslin tree at the end
 of a related iteration. The splitting tests come from the intermediate
 model where pseudointersections of $\aleph_1$ sets are still available.
-The [coherent tree](../../lean/TopologyByExample/Forcing/NarrowColumns/CoherentModel.lean)
+The [coherent tree](../../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/TallCoherent.lean)
 gives $L,V,F$ together, using free or bounded sets for $L$ and separation for $F$.
 
 ## Hereditary paracompactness of completely normal Corson compacta
@@ -130,7 +130,7 @@ The first exclusion removes 336 assignments, and the 192 removed by the second a
 
 **The implications from $M ∧ O$, $Hu ∧ O$ and $¬D ∧ O$ to $Hp$ all
 have the same Lean countermodel.** The
-[iteration preserving a compact L-space](../../lean/TopologyByExample/Forcing/PnRows/Rows.lean)
+[iteration preserving a compact L-space](../../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Nodes.lean)
 gives $C,O$, hence also $M,Hu,¬D,¬E$. Its compact L-space is
 zero-dimensional. This is enough to supply Lindelöf cones, and $Hu$ gives
 finite selections. The [deduction](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/ClopenCones.lean)
@@ -459,8 +459,8 @@ the single-theorem results.
 
 Some of the witnesses are joint theorems about several principles. The
 [filling axiom model](../../lean/TopologyByExample/Forcing/FillingAxiom/Model.lean)
-refutes $K ⇒ Co$. The [Martin](../../lean/TopologyByExample/Forcing/FilledTowers/MartinRow.lean)
-and [filling](../../lean/TopologyByExample/Forcing/FilledTowers/FillingRow.lean)
+refutes $K ⇒ Co$. The [Martin](../../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/FillingMartin.lean)
+and [filling](../../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/FillingTower.lean)
 models with nontrivial automorphisms refute the implications from $C,Co,L,N,K$
 to $Tr$. The [open colouring model](../../lean/TopologyByExample/Forcing/OpenColouringRow/OpenColouringRow.lean)
 supplies another positive witness for $J$. Finally, the proofs that an escaping

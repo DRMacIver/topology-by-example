@@ -142,7 +142,7 @@ larger. Only the successor argument is in place for the induction in
 
 [Definition 16.1.23 and Theorem 16.1.24, p. 452](https://vo-rodrigues.github.io/settheory/settheory.pdf#page=462)
 use dense self-embeddings moving any $p$ compatibly with any $q$.
-[IsDenselyHomogeneous](../../../lean/TopologyByExample/Forcing/Cichon/Reflector/Homogeneity.lean)
+[IsDenselyHomogeneous](../../../lean/TopologyByExample/Forcing/Boolean/Reflector/Homogeneity.lean)
 uses regular density, which suffices for density after Boolean completion.
 The existing automorphism criterion implies it, and the property passes to the
 positive completion. Any invariant Boolean event is zero or one.

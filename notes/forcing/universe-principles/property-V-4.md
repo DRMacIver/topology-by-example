@@ -1,6 +1,6 @@
 # Property V, part 4: V in further rows with a Q-set
 
-In the Q rows of cell 8 V is proved in Lean (`Forcing/QSetColumns/Models.lean`: `realised_qset_tree_splittingColumns`, `realised_qset_noTree_splittingColumns`). Section 1 is an earlier proof for the row without Souslin trees.
+In the Q rows of cell 8 V is proved in Lean (`Forcing/UniverseSpectrum/Joint/Columns.lean`: `realised_qset_tree_splittingColumns`, `realised_qset_noTree_splittingColumns`). Section 1 is an earlier proof for the row without Souslin trees.
 Section 4 describes the method of the Lean proof and a principle behind it. Section 2 asks what is needed for cell 1 with a Q-set, where V is undecided; the other side, a universe of that cell with ~V, is continued in [property-V-5](property-V-5.md). Section 3 looks at cell 12 with a Q-set, also undecided.
 The labels are explained in the [README](README.md).
 

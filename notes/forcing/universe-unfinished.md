@@ -135,7 +135,7 @@ Hechler reals, [axioms-7](universe-principles/axioms-7.md)).
 ### Trivial automorphisms with a Q-set
 
 *By towers, for cell 8.* The iteration in
-[`AutomorphismModels/TowerBook`](../../lean/TopologyByExample/OpenProblems/Resolved/AutomorphismModels/TowerBook)
+[`AutomorphismModels/TowerBook`](../../lean/TopologyByExample/Forcing/AutomorphismModels/TowerBook)
 has, for each lifted automorphism which is not induced, a closed stage whose iterand is the poset of its tower
 (`IsTowerBook.exists_tower_stage`). Unfilled towers stay unfilled (`splitsStages`). It remains to do the following.
 

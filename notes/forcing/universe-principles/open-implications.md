@@ -303,7 +303,7 @@ Kept objects: reals y which are random over N[G] (`RandomGuess`). For a name of 
 *Failure point:* an increasing union of w1 such sets can contain all kept y, since X is chosen after them. **This is the failure point of 13.1.3 with measure for closed sets.** So the plain rows (for 𝒵*P) and this row wait for one lemma: *𝓖 can be chosen, for each X at a stage, so that a kept family stays outside Bad.* There is no proof, and no example of an X for which it fails. A universe of 10 Q T whose Q-set coding does not use random pairs has not been tried.
 
 ## 14. V in the rows with a Q-set, and T => ~V
-No value of V is known in the Q rows of the cells 1, 2, 2B, 3, 4, 6, 6B, 9, 10, 11, 11P, 12 and 12P, in the plain rows of 2, 2B, 3 and 4, and in the plain rows of 6B and 11 without a Souslin tree. In 8 with a Q-set both values are proved in Lean (`Forcing/QSetColumns/Models.lean`).
+No value of V is known in the Q rows of the cells 1, 2, 2B, 3, 4, 6, 6B, 9, 10, 11, 11P, 12 and 12P, in the plain rows of 2, 2B, 3 and 4, and in the plain rows of 6B and 11 without a Souslin tree. In 8 with a Q-set both values are proved in Lean (`Forcing/UniverseSpectrum/Joint/Columns.lean`).
 [property-V-4](property-V-4.md) contains what is known: a principle for ground-model families which gives V in 8 Q, conditions under which ultrafilters extend, and the attempts for cell 1 Q. For T => ~V (T: every compact Hausdorff space of size at most c is sequentially compact) no
 rule and no model is known; V fails if 2^t > c.
 

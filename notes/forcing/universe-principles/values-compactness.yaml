@@ -14,12 +14,12 @@ principles:
 rules:
 - {rule: '~X, ~Hu => ~T', kind: lean, source: 'section 2.2'}
 - {rule: 'NB, C2, ~X => ~T', kind: lean, source: 'section 2.6'}
-- {rule: 'E => J', kind: lean, source: 'E_imp_J (OpenProblems/Resolved/UniverseProperties/Rules.lean); paper proof section 5.2'}
-- {rule: 'O1 => J', kind: lean, source: 'O1_imp_J (OpenProblems/Resolved/UniverseProperties/PrincipleRules.lean); paper proof section 5.3'}
+- {rule: 'E => J', kind: lean, source: 'E_imp_J (OpenProblems/Resolved/UniverseProperties/TightnessRules.lean); paper proof section 5.2'}
+- {rule: 'O1 => J', kind: lean, source: 'O1_imp_J (OpenProblems/Resolved/UniverseProperties/TightnessRules.lean); paper proof section 5.3'}
 - {rule: 'NM => ~J', kind: lean, source: 'section 5.5 (from completelyNormalSpace_gammaN_of_maSigmaCentred)'}
 - {rule: 'A, J => B', kind: lean, source: 'compact_t2_completelyNormal_sequentiallyCompact_of_tightness_and_mooreMrowka'}
-- {rule: 'X => ~V', kind: lean, source: 'X_imp_not_V (OpenProblems/Resolved/UniverseProperties/Rules.lean)'}
-- {rule: 'TC => ~V', kind: lean, source: 'TC_imp_not_V (OpenProblems/Resolved/UniverseProperties/Rules.lean)'}
+- {rule: 'X => ~V', kind: lean, source: 'X_imp_not_V (OpenProblems/Resolved/UniverseProperties/SequentialCompactnessRules.lean)'}
+- {rule: 'TC => ~V', kind: lean, source: 'TC_imp_not_V (OpenProblems/Resolved/UniverseProperties/SequentialCompactnessRules.lean)'}
 - {rule: 'SC => V', kind: lean, source: 'section 3.3'}
 - {rule: 'DP => ~A', kind: lean, source: 'section 4.1'}
 - {rule: 'DP => ~N', kind: lean, source: 'section 4.1'}

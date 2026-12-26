@@ -58,14 +58,14 @@ The same argument gives $LC$ and $\neg Hp$ in both models of part 16,
 It has $\mathfrak b=\aleph_1$, so that last application of finite selections
 does not follow there.
 
-The [three iterations in Lean](../../../lean/TopologyByExample/Forcing/PnRows/Rows.lean)
+The [three iterations in Lean](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Nodes.lean)
 give the covered nodes principle in the final models. During the proof of
 [thinning](../../../lean/TopologyByExample/Forcing/PnRows/Thin.lean) the
 auxiliary extensions preserve the ground relations that catch whole columns
 on unbounded sets. The countable traces of the block order suffice for this.
 In the final models the finite covering property for basic open sets gives a nonseparable perfectly
 normal closed subspace of the Boolean cube, so the clopen argument applies.
-The [Canjar variant](../../../lean/TopologyByExample/Forcing/CanjarNodes/Model.lean)
+The [Canjar variant](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Canjar.lean)
 first adds the Cohen reals and then adds the generic nodes. Countable
 compatibility traces for the finite-tree forcing preserve the labelled
 unbounded family. The same argument handles the stages destroying Souslin

@@ -1,6 +1,6 @@
 # Trivial automorphisms in the rows with 2^aleph1 > c
 
-Tr says that every automorphism of P(omega)/fin is induced by a map of omega. The method of [axioms-8.md](../axioms-8.md) and [axioms-check-10.md](../axioms-check-10.md) gives it in Lean in many rows, in [`AutomorphismModels/Silver`](../../../../lean/TopologyByExample/OpenProblems/Resolved/AutomorphismModels/Silver). Sections 1 and 2 give the proofs in the form used there. Section 3 is the plan for cell 4, which is not finished.
+Tr says that every automorphism of P(omega)/fin is induced by a map of omega. The method of [axioms-8.md](../axioms-8.md) and [axioms-check-10.md](../axioms-check-10.md) gives it in Lean in many rows, in [`AutomorphismModels/Silver`](../../../../lean/TopologyByExample/Forcing/AutomorphismModels/Silver). Sections 1 and 2 give the proofs in the form used there. Section 3 is the plan for cell 4, which is not finished.
 
 ## 1. The iteration
 

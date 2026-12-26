@@ -39,7 +39,7 @@ construction.
   limit a small set may be
   [captured at different stages](../../../lean/TopologyByExample/Forcing/Boolean/Joint/Capture.lean) for different
   generics.
-* **Symmetry.** The [zero-one law](../../../lean/TopologyByExample/Forcing/Cichon/Reflector/Homogeneity.lean) needs
+* **Symmetry.** The [zero-one law](../../../lean/TopologyByExample/Forcing/Boolean/Reflector/Homogeneity.lean) needs
   invariance. This holds for a profile of the last universe, and has to be checked separately for named objects.
 
 ## Three ways to compose
@@ -71,7 +71,7 @@ Each has a strict recipe of positive length over any ground which satisfies GCH 
 extension with a listed profile, and each listed profile occurs. The truth values of the profiles are nonzero, pairwise
 disjoint and have least upper bound one. `spectrum_of_recipes` does the same for any nonempty finite selection. This
 packages witnesses which are already constructed. It does not find new profiles.
-[Packed](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Signed/Packed.lean) adds outcomes for nineteen joint
+[Packed](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Packed.lean) adds outcomes for nineteen joint
 requirements with further properties, over a ground with GCH and diamond. `UniverseProfile.le_value_iff` connects the
 meet of the thirteen signed tests to the forcing relation for one closed sentence.
 [Homogeneity](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Spectrum/Homogeneity.lean) proves that dense

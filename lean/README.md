@@ -620,7 +620,7 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   transitive model (CTM) forcing and combinatorial set-theory library backing the companion
   monograph *Set Theory by Example* (`v0.5.0`). See the
   [guide to the forcing library](TopologyByExample/Forcing/README.md). `Forcing/Cichon/` proves Cichoń's
-  maximum without large cardinals (`Reflection.maximum_nine`). `Forcing/UniverseSpectrum/Rows/Table.lean` has the
+  maximum without large cardinals (`Cichon.maximum_nine`). `Forcing/UniverseSpectrum/Rows/Table.lean` has the
   single list `profiles` of the 101 assignments to thirteen topological properties of a universe which occur, and
   the theorem `UniverseProfile.realised_iff`, that a profile is realised if and only if it is in the list. The
   combinations with further properties are counted outside Lean, by
