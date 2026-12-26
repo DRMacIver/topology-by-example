@@ -30,7 +30,7 @@ namespace TopologyByExample.BanachCK
 open Banach
 
 variable {K E : Type*} [TopologicalSpace K] [CompactSpace K] [T2Space K]
-  [NormedAddCommGroup E] [NormedSpace ℝ E] {A : Set K} [CompactSpace A]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {A : Set K}
   (hA : IsClosed A) {s : C(A, E) → C(K, E)} (hs : Continuous s)
   (hr : ∀ f (x : A), s f x = f x)
 
@@ -66,6 +66,8 @@ theorem splitRestrictionHomeomorph_smul (hm : ∀ (r : ℝ) f, s (r • f) = r �
   rw [splitRestrictionHomeomorph, Homeomorph.trans_apply, Homeomorph.trans_apply,
     sectionProdHomeomorph_smul _ _ _ _ hm]
   exact map_smul (restrictionCoordinates hA) _ _
+
+variable [CompactSpace A]
 
 /-- A Lipschitz extension operator gives bi-Lipschitz coordinates. -/
 theorem lipschitz_splitRestrictionHomeomorph {c : ℝ≥0} (hl : LipschitzWith c s) :

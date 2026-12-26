@@ -33,6 +33,7 @@ variable {K E : Type*} [TopologicalSpace K] [CompactSpace K] [T2Space K]
   (hA : IsClosed A) {s : C(A, E) → C(K, E)} (hs : Continuous s)
   (hr : ∀ f (x : A), s f x = f x) (hm : ∀ (r : ℝ) f, s (r • f) = r • s f)
 
+omit [CompactSpace A] in
 /-- Extending by zero on a closed subset preserves the norm. -/
 theorem norm_extendZero_compl (g : C₀(↥(Aᶜ), E)) : ‖extendZero hA.isOpen_compl g‖ = ‖g‖ :=
   (vectorRestrictionKernelEquiv E hA).symm.norm_map g
