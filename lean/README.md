@@ -87,6 +87,10 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 
 ### Compact tests and homeomorphism actions
 
+* `Operators.SumKThree` proves that the compact Hausdorff subspace test
+  passes to closed subspaces and is preserved by disjoint sums.
+  `Spaces.InjectiveMADTests` shows that the compactification of the
+  injectively labelled family fails this test and is strategically Rothberger.
 * `Theorems.FiniteLowerCore` relates the core compactness of a space to
   that of its finite lower Vietoris space. `Spaces.QueryCylinderWords`
   constructs a countable base space using closed subsets of the binary
