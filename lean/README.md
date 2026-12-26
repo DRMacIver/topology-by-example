@@ -2530,6 +2530,10 @@ locally path connected exactly when the partition exists.
 injective sequence converging to all of its terms. `Theorems/FeeblyCompactBaire` treats
 feebly compact quasi-regular spaces. `Theorems/UpperVietorisFiniteContractible` contains the
 transfers of anticompactness, local contractibility and the Baire property for `FiniteUpper`.
+`Theorems/CoreCompactKNetwork` derives countable bases from k-networks in core-compact spaces.
+`Theorems/NetworkSubmetacompact` gives submetacompactness for countably paracompact spaces
+with σ-locally finite networks. `Spaces/QSetCentreNetwork` describes the k-network of the
+Q-set with a layer of centres and proves a countable metacompactness criterion using fibres.
 
 The spaces that show the limits of these theorems are `Spaces/NovakLevels`, `NovakCones`,
 `NovakSuffixLevels` and `NovakDenseTopology` (countably compact spaces built from Novák's

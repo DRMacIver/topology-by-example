@@ -3016,6 +3016,8 @@ public import TopologyByExample.Theorems.OrbitInteriors
 public import TopologyByExample.Theorems.OrbitRefinements
 public import TopologyByExample.Theorems.OrbitRegular
 public import TopologyByExample.Theorems.NetworkCompactTests
+public import TopologyByExample.Theorems.NetworkSubmetacompact
+public import TopologyByExample.Spaces.QSetCentreNetwork
 public import TopologyByExample.Theorems.NetworkExtent
 public import TopologyByExample.Theorems.NetworkRadial
 public import TopologyByExample.Theorems.NetworkSeparation
@@ -4159,6 +4161,7 @@ public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CoreCompactCharts
 public import TopologyByExample.Theorems.CoreCompactClosedPoints
 public import TopologyByExample.Theorems.CoreCompactNetwork
+public import TopologyByExample.Theorems.CoreCompactKNetwork
 public import TopologyByExample.Theorems.CoreCompactBaire
 public import TopologyByExample.Theorems.FeeblyCompactBaire
 public import TopologyByExample.Theorems.SmallSpacePaths

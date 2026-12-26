@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11309
+resolution: consistent
+side: consistent
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11309_of_maAlephOne
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+points: 5
+notes: >-
+  Under Martin’s axiom at ℵ₁ take a Q-set with a layer of centres. The projection has
+  finite fibres over a space in which all subsets are Gδ, so the space is countably
+  metacompact. A countable base on the open copy together with the singletons of the
+  centres forms a σ-locally finite k-network. The space fails submetacompactness. The
+  ZFC question remains open.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11413
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_op11413
+points: 10
+notes: >-
+  Each point has a core-compact open neighbourhood meeting only finitely many members of
+  each layer of the k-network. The resulting countable k-network on the neighbourhood
+  gives a countable base. Thus the space is first countable, so it has countable
+  π-character.
