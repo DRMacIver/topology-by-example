@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Basic
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Bounds
 import TopologyByExample.Forcing.CreatureTower.Covering
 import TopologyByExample.Forcing.FSRandom.Bounding

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Builds
-public import TopologyByExample.Forcing.Universe.Properties
+public import TopologyByExample.Forcing.Universe.Pattern
 import TopologyByExample.Forcing.Constructible.Axioms
 
 /-!
@@ -70,6 +70,39 @@ theorem UniformlyPresented.presented (h : UniformlyPresented.{u} v) : Presented.
 theorem Presented.realised (h : Presented.{u} v) : Realised.{u} v := by
   obtain ⟨M, P, G, hG, hv⟩ := h
   exact ⟨M.extend P hG, hv⟩
+
+namespace Pattern
+
+/-- The strict extension forces the ordinary profile with `𝔠 = ℵ₂ < 2^ℵ₁`. -/
+def Raised (x : Pattern) (sh : Bool) : Prop :=
+  CTM.Builds CommonGround fun N : CTM.{u} ↦
+    ContinuumEqAleph2In N.carrier ∧ (x.ordinary true sh).Holds N.carrier
+
+variable {x : Pattern} {sh : Bool}
+
+/-- A construction over CH that makes the continuum `ℵ₂` is a strict extension. -/
+theorem Raised.of_ch (M : CTM.{u}) (P : ForcingPoset M.carrier) (hCH : CHIn M.carrier)
+    (h : ∀ G (hG : IsGeneric P G), ContinuumEqAleph2In (M.extend P hG).carrier ∧
+      ¬ PowerAleph1EqContinuumIn (M.extend P hG).carrier ∧
+      (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend P hG).carrier) ∧
+      x.Fits (M.extend P hG).carrier) :
+    M.Next (fun N => ContinuumEqAleph2In N.carrier ∧ (x.ordinary true sh).Holds N.carrier) := by
+  refine CTM.Next.of_change M P (fun hp ↦ continuumEqAleph2In_implies_not_chIn hp.1 hCH) ?_
+  intro G hG
+  obtain ⟨hc, hp, hT, hfit⟩ := h G hG
+  exact ⟨hc, hfit.raised hc hp hT⟩
+
+/-- Force a coding profile over CH. -/
+theorem coding_of_ch (M : CTM.{u}) (P : ForcingPoset M.carrier) (hCH : CHIn M.carrier)
+    (h : ∀ G (hG : IsGeneric P G), (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend P hG).carrier) ∧
+      ExistsQSetIn (M.extend P hG).carrier ∧ TowerNumberEqAleph1In (M.extend P hG).carrier ∧
+      x.Fits (M.extend P hG).carrier) : (x.coding sh).Next M := by
+  refine CTM.Next.of_change M P (fun hp ↦ Bool.false_ne_true (hp.ch.mpr hCH)) ?_
+  intro G hG
+  obtain ⟨hT, hQ, ht, hfit⟩ := h G hG
+  exact hfit.coding hT hQ ht
+
+end Pattern
 
 end UniverseProfile
 

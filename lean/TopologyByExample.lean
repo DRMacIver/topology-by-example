@@ -3397,6 +3397,7 @@ public import TopologyByExample.Forcing.Universe.Borel
 public import TopologyByExample.Forcing.Universe.Cell
 public import TopologyByExample.Forcing.Universe.OpenCells
 public import TopologyByExample.Forcing.Universe.Partition
+public import TopologyByExample.Forcing.Universe.Pattern
 public import TopologyByExample.Forcing.Universe.Properties
 public import TopologyByExample.Forcing.Universe.QSet
 public import TopologyByExample.Forcing.Universe.Realised
@@ -3432,7 +3433,6 @@ public import TopologyByExample.Forcing.UniverseSpectrum.Rows.CodingTable
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.CohenGround
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Collapse
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Ordinary
-public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Pattern
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.PowerBase
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Preserving
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.PreservingCCC
