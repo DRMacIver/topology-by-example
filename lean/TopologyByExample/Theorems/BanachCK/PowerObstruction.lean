@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Normed.Operator.Basic
-public import Mathlib.Topology.Algebra.Module.Equiv.Pi
+public import TopologyByExample.Theorems.BanachCK.PowerMatrix
 import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 
 /-!
 # A dimension obstruction for finite Banach powers
@@ -40,36 +38,18 @@ include ha hu hd in
 /-- Surjectivity between finite powers gives a dimension inequality. -/
 theorem card_le_of_surjective_power (T : (I → E) →L[𝕜] (J → E)) (ht : Function.Surjective T) :
     Fintype.card J ≤ Fintype.card I := by
-  classical
-  let row (j : J) : (I → E) →L[𝕜] E :=
-    (ContinuousLinearMap.proj (R := 𝕜) j).comp T
-  let block (i : I) (j : J) := (row j).comp (ContinuousLinearMap.single 𝕜 (fun _ ↦ E) i)
-  choose C hc he using fun i j ↦ hd (block i j)
-  obtain ⟨a, h⟩ : ∃ a, a ∉ ⋃ i, ⋃ j, C i j := by
+  obtain ⟨C, hc, he⟩ := exists_matrix_at_coordinates u hd T
+  obtain ⟨a, h⟩ : ∃ a, a ∉ C := by
     by_contra! h
-    exact ha (countable_univ_iff.mp ((countable_iUnion fun i ↦ countable_iUnion (hc i)).mono
-      (fun x _ ↦ by simpa only [mem_iUnion] using h x)))
-  choose c hcoeff using fun i j ↦ he i j a
-    (fun hx ↦ h (mem_iUnion.mpr ⟨i, mem_iUnion.mpr ⟨j, hx⟩⟩))
-  let M : (I → 𝕜) →ₗ[𝕜] (J → 𝕜) :=
-    { toFun x j := ∑ i, c i j * x i
-      map_add' x y := by
-        funext j
-        simp [mul_add, Finset.sum_add_distrib]
-      map_smul' r x := by
-        funext j
-        simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum]
-        exact Finset.sum_congr rfl fun i _ ↦ mul_left_comm _ _ _ }
+    exact ha (countable_univ_iff.mp (hc.mono fun x _ ↦ h x))
+  obtain ⟨M, hM⟩ := he a h
   have hm : Function.Surjective M := by
     intro y
     obtain ⟨z, hz⟩ := hu a
     obtain ⟨x, hx⟩ := ht (fun j ↦ y j • z)
-    refine ⟨fun i ↦ u a (x i), funext fun j ↦ ?_⟩
-    have hj : ∑ i, block i j (x i) = y j • z :=
-      (ContinuousLinearMap.sum_comp_single 𝕜 _ (row j) x).trans (congrFun hx j)
-    have he := congrArg (u a) hj
-    rw [map_sum, map_smul, hz, smul_eq_mul, mul_one] at he
-    exact (Finset.sum_congr rfl fun i _ ↦ (hcoeff i j (x i)).symm).trans he
+    refine ⟨u a ∘ x, ?_⟩
+    rw [← hM, hx]
+    exact funext fun j ↦ by simp [hz]
   simpa only [Module.finrank_pi] using LinearMap.finrank_le_finrank_of_surjective hm
 
 include ha hu hd in
