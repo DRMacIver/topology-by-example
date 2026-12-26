@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1456
+resolution: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpReal.op1456
+notes: >-
+  No in ZFC. Take the closed ordinal interval ending at the successor
+  of the continuum. A dense realcompact subspace must realize any function
+  whose countable restrictions it realizes. Fix a prefix and a terminal
+  value of opposite sign to the last value of the prefix. Constant
+  extensions of that prefix in the subspace must have bounded lengths,
+  or we could realize a discontinuity at the top. There are at most
+  continuum many codes for each prefix length. A closure point of their
+  bounds of uncountable cofinality contradicts density, since continuous
+  real functions are constant just to the left of that point.

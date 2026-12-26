@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2752
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpMonolithic.op2752
+notes: >-
+  Yes in ZFC. Reduce to a separable pointwise space by passing to the
+  quotient determined by the functions of a given countable set. Baire's
+  theorem in the space of bounded continuous functions gives one piece
+  uniformly dense on a ball. Clipping a countable pointwise dense family
+  and choosing countably many uniform approximants in that piece gives
+  a relative closure of countable network weight which still approximates
+  the smaller ball. Evaluation and a second application of countable
+  network transfer give a countable network on the pointwise space.
