@@ -6,18 +6,19 @@ lean_proof: TopologyByExample.TailFan.omegaRothberger (TopologyByExample.TailFan
 ---
 ## Proof
 
-First prescribe
-any countable set of points and add the tip and all nodes. Given a
-sequence of ω-covers, at stage $n$ choose one member containing the
-first $n$ points of this enumeration and all nodes of length $n$ in
-rows $k\le n$. The largest threshold needed at these finitely many
-nodes defines a function of $n$. Except for countably many branches,
-each $w_b$ eventually dominates that function. Every leaf of the
-corresponding columns therefore belongs to every sufficiently late
-selection. The same holds for the prescribed points.
+Let $(\mathcal U_n)$ be a sequence of $\omega$-covers and let $A$ be a
+countable set of points. Enumerate $A$ together with the tip and all
+nodes. Choose $V_n\in\mathcal U_n$ containing the first $n$ points of
+this enumeration and all nodes with labels of length $n$ in rows $k\le n$.
+Every point of the enumeration belongs to $V_n$ for all sufficiently large $n$.
 
-Now split the sequence of covers into countably many infinite rows.
-Apply this procedure in each row, prescribing all the exceptional
-points from earlier rows. In every sufficiently late row a given
-point belongs to all sufficiently late selections. This suffices
-to cover any finite set by a single selection. $\blacksquare$
+Let $g(n)$ be the largest threshold needed for $V_n$ at these finitely
+many nodes. For all but countably many branches $b$ we have
+$g(n)\le w_b(n)$ for all sufficiently large $n$. For such $b$ and any $k$,
+the node in row $k$ labelled by the first $n$ digits of $b$ shows that
+$(k,b)\in V_n$ for all sufficiently large $n$.
+
+Only the leaves in countably many columns are exceptional, and these form a
+countable set. The space is therefore ω-Rothberger by
+[selection with countably many exceptions](../../theorems/omega-rothberger-countable-exceptions.md).
+$\blacksquare$
