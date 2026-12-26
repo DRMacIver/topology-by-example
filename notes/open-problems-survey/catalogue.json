@@ -14483,8 +14483,8 @@
       ],
       "source_id": "tsaban-2011-selection-survey",
       "locator": "Problem 2.3, Sec. 3.1, p. 4 (also pearl-2007-open-problems-ii, Ch. 9, Problem 2.3, p. 93)",
-      "axioms_or_forcing_note": "ZFC question on Borel separation; open even when B is F_{sigma-delta} (whereas true for G_delta B by classical Hurewicz theorem).",
-      "status_notes": "Open in ZFC even in the special case where B is an F_{σδ} subset of ℝ. Positive for G_δ sets B and related to the Hurewicz dichotomy. Literature check 2026-12-09: reported not provable in ZFC (false under b = d) by T. Banakh and L. Zdomskyy, Topology Appl. 156 (2008) 10-15 (reported in issue #47; Update 1 to Problem 2.3 in Tsaban, arXiv:math/0609601v5, read); not yet formalised here.",
+      "axioms_or_forcing_note": "ZFC. The separation assertion fails even for an Fσδ superset. It holds for a Gδ superset.",
+      "status_notes": "Disproved in ZFC. A Hurewicz subset of the reals with Hurewicz finite powers lies in an Fσδ set containing no σ-compact superset of it. The construction uses sparse compact sets indexed by a bounding scale and countable well-founded ranks. Tsaban, arXiv:math/0609601v5, Update 1 to Problem 2.3, reports a counterexample under 𝔟 = 𝔡 due to Banakh and Zdomskyy.",
       "rank": 395,
       "id": "TBE-OP-0395"
     },

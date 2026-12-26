@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0395
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.SelectionAndReals.not_hurewiczSubsetOfBorelSeparatedBySigmaCompact
+points: 180
+notes: >-
+  In ZFC there is a Hurewicz set of reals inside an Fσδ set with no
+  σ-compact intermediate set. Every finite power of the example is
+  Hurewicz. The proof uses well-founded ranks of finite row patterns
+  and an unbounded scale. Update 1 of Tsaban's survey gives a negative
+  answer under 𝔟 = 𝔡. This argument requires no such assumption.

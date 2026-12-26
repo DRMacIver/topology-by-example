@@ -104,6 +104,15 @@ for countably tight compact Hausdorff spaces in which the closure of
 every countable set has weight below the covering number of the meagre
 ideal. PFA gives sequentiality under this same local weight bound.
 
+### Selection principles
+
+`Theorems/TsabanSelection` treats open and Borel cover classes,
+critical cardinalities, continuous and Borel images, finite powers
+and selection from large covers. The real-set constructions include
+a Hurewicz subfield of size 𝔟. `Hulls` gives the Gδ hull criterion
+and `BorelCounterexample` supplies an Fσδ superset of a Hurewicz
+set with no intermediate σ-compact set.
+
 ### The pseudointersection and tower numbers
 
 * `Axioms/PseudoIntersectionTower` proves the Malliaris–Shelah equality
