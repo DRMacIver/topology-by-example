@@ -1,4 +1,4 @@
-# Property B, proof side: fourth check
+# Report on `property-B-proof-side-3.md`, and on R1 to R5 of `property-B-check-3.md`
 
 Object: `property-B-proof-side-3.md` ("file 3"), claims 1.3, 1.4, 1.5, 2.2, 2.3, 3.1; and, as second reader, R1, R2, R4, R5 of `property-B-check-3.md` ("check 3"), sections 3.1-3.5. Files 1 and 2 are `property-B-proof-side.md` and `-2.md`. Library paths are under `lean/TopologyByExample/`, and from section 3 on mostly under its folder `Forcing/`. "pic" is the aleph_2-properness isomorphism condition.
 
@@ -112,7 +112,7 @@ This settles item 5 of file 3's check list. The form of each condition, compared
 ## 4. Attempts to refute
 
 ### 4.1 Rules
-I closed every variant of `values-B-proof.yaml` under the rules of the notes at level "paper" with the code of `tools/universe_rows.py` (222 clauses). No variant is contradictory. All 13 exact values are determined for each entry, except O in `ch-A-B`, where this is recorded.
+I closed every variant of `values-B-proof.yaml` under the rules of the notes at level "paper" with the code of `topology_by_example.universes` (222 clauses). No variant is contradictory. All 13 exact values are determined for each entry, except O in `ch-A-B`, where this is recorded.
 The relevant clauses and the reason why they do not apply:
 * A => not LS, not FG, not DP, not diamond; B => not LS, not FG, not diamond. The new rows get these negations. c = aleph2, so diamond is false. For DP and FG see 4.2.
 * J, MA => not NT and J, NS, TC => BN: here t = aleph1 < c, MA fails, and TC is not present with NS.

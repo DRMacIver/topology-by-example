@@ -1,4 +1,4 @@
-# Check of perfect-normality-2.md (2.1, 2.3, 2.4, 3.1 to 3.3, 5.1, 5.2, 6.1), of the new yaml entries, and of the big-families proof in section 12
+# Report on perfect-normality-2.md (2.1, 2.3, 2.4, 3.1 to 3.3, 5.1, 5.2, 6.1), of the new yaml entries, and on the big-families proof in section 12
 
 Every proof was reconstructed by hand, with the lemmas of section 1 on which they rest. Nothing was compiled. Library statements were read in the source;
 their proofs were taken as compiled. I had read `perfect-normality.md`, `perfect-normality-check-3.md` and the forcing notes for the background.
@@ -145,7 +145,7 @@ Remark: with 3.2 this X survives P*_T for every Souslin tree T of an intermediat
 *HL.* If K (computed in the extension from its projections) is not HL, there are basic clopen U_α, α<ω1, with U_α∩K not contained in O_α=∪_{β<α}U_β. Countable sequences of finite objects on ω1 are coded by reals and a countable ordinal, so O_α∈V. ν(O_α) is constant from some δ on. For α≥δ, U_α∩F, F=K\O_δ, is a compact null set, so it misses the support M
 of ν|F, and is a compact open subset of F\M. This is open and null in F, so second countable, and has countably many compact open subsets in V. The sets U_α∩F, α≥δ, are pairwise different, as U_α∩F⊄O_α and inclusions of this kind are absolute. The injection from ω1\δ into a countable set of V is a contradiction. QED
 *Not separable.* Given HL, the text is right: a point d is the only point of K with a certain restriction to a countable A⊆ω1; A and d|A are in V, so d∈V. A sequence of points is coded by a real, so it is in V.
-*Replacement for the citation.* Under CH take the space K of `perfect-normality.md`, section 10, with c_δ∈V Cohen over the δ-th countable submodel (the remark on models of CH there; Repair C of `perfect-normality-check-2.md`). It was shown that K is HL, and that for a closed null x⊆K_ε, x_δ∩N_δ=∅ for all but countably many δ. K is HL, so a closed null set of K is the
+*Replacement for the citation.* Under CH take the space K of `perfect-normality.md`, section 10, with c_δ∈V Cohen over the δ-th countable submodel (the remark on models of CH there). It was shown that K is HL, and that for a closed null x⊆K_ε, x_δ∩N_δ=∅ for all but countably many δ. K is HL, so a closed null set of K is the
 preimage of such an x. Its projection to some K_δ is injective, so it is metrizable. An open null subset G of a closed set F is locally compact and Lindelöf, so it is covered by countably many open sets with compact null closure in G. So it is second countable. The proof of HL above applies; it does not use that ν is strictly positive.
 Let q_δ have last coordinate 1 at stage δ, Z=cl{q_δ : δ<ω1} and F_α=cl{q_β : β<α}. In the extension Z is HL, so countably tight, so Z=∪F_α. A countable dense set would be in one F_α, but q_α∉F_α. So Z is a compact L-space there, without the argument on new points. QED
 So 6.1 uses only results proved in these files.

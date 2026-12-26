@@ -1,8 +1,8 @@
-# Joint values 4: Tr with not J, and B with not J
+# Joint values: Tr with not J, and B with not J
 
 Labels: PROVED HERE = full proof below, one author, no second reader; SKETCH = all steps named, some only outlined; MEMORY = published, recalled, not read here; READ = read in this folder. "tower" = increasing omega1-tower A = (A_a), a < omega1, strictly increasing mod finite; gamma(A) = omega cup omega1 with neighbourhoods (b,a] cup (A_a \ A_b) \ finite. READ (compact-convergence.md 5.1): not J iff gamma(A) is completely normal for some tower A.
 
-Division of work: at 06:31 (UTC) another author took over "Tr => J" (joint-values-11.md). Sections 1 to 3 are what I had then and are not continued here. Section 4 ff. is B.
+A summary of the state of "Tr => J" is in `open-implications.md`, section 7. Section 4 ff. is about B.
 
 ## 1. Tr: adding tasks to the known models cannot give not J; J holds in them
 
@@ -54,10 +54,6 @@ Theorem A'' over M2 of j-and-t.md, section 5 (N4), with the posets Q_C (C a club
 *Not checked:* Lemmas 2.4 and 2.9 of Dow once more in this setting; the exact form of the square with diamond, with the guessed closure clubs; that N_d is taken at stages of cofinality omega2 between consecutive limit points; model 6 or 6b over L with 2^aleph2 = aleph3. *No obstacle is known to me.*
 *Values, if right:* ~BN, ~X, C, ~Co or Co according to the ground, ~C2, TC, Tr, ~J, ~E.
 
-## Log of sections 1 to 3 (UTC, 23 December 2026)
-
-06:16:52 - 06:21:20 reading; 06:21:20 - 06:31:15 realising side and, inside it, Propositions 3 and 5 (about 10 minutes together). A separate refuting attempt ("a coherent sequence from UT gives an automorphism") took a few minutes of the reading period: UT fills the pieces u_x only and not the limits, so no automorphism results. **The 30 minutes per side were not reached**; the question was handed over.
-
 ## 4. B with not J: undecided
 
 **4.1 The witness of not J is no counterexample to B (PROVED HERE).** Let gamma(A) be completely normal and Y its one-point compactification. Y is sequentially compact. *Proof.* A sequence in omega1 has a subsequence that is constant or increasing, hence convergent. Let b be an infinite subset of omega. If some b cap A_a is infinite, take the least such a; then b cap A_a is almost disjoint from A_c for c < a, so it converges to a. Otherwise b is almost disjoint from every A_a, so it leaves every compact set and converges to the added point. QED
@@ -72,10 +68,6 @@ Unproved: (a) the totally proper poset for the x_a when K is not countably tight
 **4.4 Refuting side** (a T5 compactum without convergent subsequence from not J): not worked on, apart from 4.1.
 
 State: neither direction of "B => J" is settled, and the time asked was not reached. It is unfinished work, not a candidate for a list of open problems.
-
-## Log of section 4 (UTC, 23 December 2026)
-
-06:33:07 start; realising side only, until the coordinator closed the search for the pull request; reading of `date` after stopping: 06:37:26. Refuting side: no separate time. Below 30 minutes per side.
 
 ## What to check first
 

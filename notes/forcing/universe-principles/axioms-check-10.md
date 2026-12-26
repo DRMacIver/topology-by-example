@@ -1,6 +1,6 @@
-# Referee's report on Theorem T and section 4a of axioms-check-8.md
+# Report on Theorem T and section 4a of axioms-check-8.md
 
-Finished 23 December 2026. Labels: PROVED HERE, LIBRARY (statement or proof read in the Lean sources, nothing built), PUBLISHED (read / not read).
+Labels: PROVED HERE, LIBRARY (statement or proof read in the Lean sources, nothing built), PUBLISHED (read / not read).
 "Report 8" is axioms-check-8.md. V, W = V[G_xi], S*, S*_I, R, (E), Tr are as there.
 
 ## 0. Errors first
@@ -206,11 +206,11 @@ Proposition C is correct (the chain has length omega2, only its proper initial s
 
 | | Theorem T | Theorem A' |
 |---|---|---|
-| Guessing | none | diamond on S21 (`Forcing/TrivialAutomorphisms/Diamond.lean`, done), coding of names for (Phi, tower): missing |
+| Guessing | none | diamond on S21 (done), coding of names for (Phi, tower): missing |
 | New posets | S* | T_lambda, a tower of length omega1 with sealing and ccc; ADF |
 | Kept property | (E), one open requirement; model: `catchesRows_iterate_on` | towers stay unfilled in four kinds of steps |
 | ZFC lemmas | none beyond what is below | Dow's 2.9 and 2.4, two cohering principles |
-| Done | modules `TrivialAutomorphisms{Cubes,Trace,Induced,Tuples,Principle}`, usable for both | the same, and `Towers`, `Killing`; `Wip/TrivialAutomorphisms/Stage.lean` |
+| Done | modules `TrivialAutomorphisms{Cubes,Trace,Induced,Tuples,Principle}`, usable for both | the same, and `Towers`, `Killing`; `OpenProblems/Resolved/AutomorphismModels/Stage.lean` |
 | Rows | the seven `realised_*_noTree_power` constructions, with two more iterands | new finite-support iterations |
 
 *A trap in the order of Report 8, section 6.* Its step 5 quotes `mem_Jsigma_of_baireMeasurable`, `mem_Jcont_of_Jsigma_partition`, `Jcont_subset_Jca`. These are theorems about the universe. Claim 3 is needed inside the model W, a countable transitive model, where they do not apply (the notebook records the same obstacle for A'). The following replacement uses the finished modules.

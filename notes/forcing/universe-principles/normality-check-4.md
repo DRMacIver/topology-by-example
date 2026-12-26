@@ -1,6 +1,6 @@
-# Fourth check of normality.md: Theorems 11a, 11 and H, Lemma 10 (iv), section 8, items A1 and A2
+# Report on normality.md: Theorems 11a, 11 and H, Lemma 10 (iv), section 8, items A1 and A2
 
-Scope: the parts of `normality.md` (446 lines, version of 23 Dec 2026 00:03) named in the title, and `values-normality.yaml`. Each proof was
+Scope: the parts of `normality.md`  named in the title, and `values-normality.yaml`. Each proof was
 reconstructed. The tracked copy `notes/forcing/universe-principles/normality.md` has the same text, so the corrections apply to it too. Nothing was built in Lean; Lean statements are quoted from the source files as they stand.
 
 ## 0. Errors, by importance
@@ -13,7 +13,7 @@ reconstructed. The tracked copy `notes/forcing/universe-principles/normality.md`
 3. **A2 omits a step.** It proves that hereditary Lindelofness survives a sigma-centred poset, but not that the C_a stay point-countable at
    the *new* points of Y. Without this the space in the extension need not be Corson. Repair in section 5. The third report passed A2; this was overlooked there.
 4. **LC has two meanings.** In `values-normality.yaml` it is the plain statement; in `notes/forcing/universe-principles.yaml` it is
-   `ConeSpaces.StrongLindelofCones` ("with the selection property used for Q-sets"). `universe_rows.py` merges declarations with the same code, so rules and
+   `ConeSpaces.StrongLindelofCones` ("with the selection property used for Q-sets"). `topology_by_example.universes` merges declarations with the same code, so rules and
    values stated for one meaning are used with the other. Details in section 6.
 5. **Theorem H, step (5)**: "a_{x,0} < ... < a_{x,k-1}" cannot be arranged. One condition may contain several triples with the same second
    coordinate (different n, or different s). Repair in section 2; the argument survives.
@@ -45,7 +45,7 @@ reconstructed. The tracked copy `notes/forcing/universe-principles/normality.md`
 Hypotheses: S is a coherent binary Souslin tree, closed under initial segments. The root forces (h) for the B(a), that m -> y(a,m) is one-to-one, and
 that Y_a minus finitely many B(b), b different from a, is infinite. If only a node forces this, change the names off that node to the trivial family (B empty, Y = omega).
 
-* **(1), (2).** (h) for singletons gives point-countability. {b : Y_a meets B(b)} is then countable in V[g], and since S is ccc it has a countable cover N_a in V.
+* **(1), (2).** (h) for singletons gives point-countability. {b: Y_a meets B(b)} is then countable in V[g], and since S is ccc it has a countable cover N_a in V.
   At level l_b every y(b,m) in B(a), a <= b, is decided; at level l_a every y(a,m) in B(b), b in N_a, is decided; for b outside N_a the root decides.
   So both halves of each constraint of (3) are decided by the node of their own triple.
 * **(4).** A new n puts (n,a,s) in without any constraint. For lengthening c(n,a,s), only the finitely many b with (n,b,t) in the domain and
@@ -68,7 +68,7 @@ because (3) speaks only of a < b.
   the rest of D_{x,i} lying above all the levels used earlier. Let g_j be g changed on R_j. For each level below some l_{a_{z,j}} the initial segment of g_j is
   an initial segment of a node s_{z,j}, so it is in S. It is not necessary that S be closed under finite changes. So g_j is a cofinal branch, it is generic because S is
   Souslin, and V[g_j] = V[g].
-* **The ultrafilter.** For x in G the sets {z : the failure of (x,z) has index (i,j,m)} are finitely many, and the index set does not depend on x. So one triple
+* **The ultrafilter.** For x in G the sets {z: the failure of (x,z) has index (i,j,m)} are finitely many, and the index set does not depend on x. So one triple
   (i,j,m) serves for uncountably many x. For finite H in this set one z works for all x in H, and s_{z,j} forces that the B(a_{x,i}), x in H, have a common point. This statement
   is decided at level l_b, b = max a_{x,i}, and there s_{z,j} agrees with g_j. So the family is centred in V[g_j], against (h) there. (h) holds in
   V[g_j] because the root forces it and g_j is generic.
@@ -102,7 +102,7 @@ xi -> N_xi is in M. CH gives aleph1 types. The two models have the same height d
 applied at height d. At coordinates belonging to one of the models only, or to neither, properness is enough. (C1)-(C4) follow as in the library.
 
 **Repair of (H2).** Give the condition a parameter: `IsPicOff V E e Q` says that for countable elementary K1, K2 and an isomorphism h with height not in E,
-with Q *and e* in K1 and h(Q) = Q, h(e) = e, the conclusion holds. Here e = (E, (h_d : d in E)). In step 1 put e in S0. Then e is in N1 and N2 and
+with Q *and e* in K1 and h(Q) = Q, h(e) = e, the conclusion holds. Here e = (E, (h_d: d in E)). In step 1 put e in S0. Then e is in N1 and N2 and
 h(e) = e, and the lift h' fixes e because it fixes the check name of e. Lemma 10 (iv) then applies. For A and R the parameter is not used.
 
 **What the Lean change really involves.** The text says that the proof uses of the hulls only that they are countable elementary submodels containing {xi} u S0, given by a
@@ -142,7 +142,7 @@ the sequence is in V. For each k the set of the q_i', i >= k, is dense below q, 
 set K_a lies over some E_k. So G misses K_a. QED
 
 **The correct statement.** A Cohen real destroys (N+). Let I_n be disjoint finite blocks of omega, |I_n| >= 2 log_2(n+2), let c choose c(n) in 2^{I_n}, and
-O_k = {z : z|I_n = c(n) for some n >= k}. The measure of O_k tends to 0. Let G be the complement of O_k in Y_omega.
+O_k = {z: z|I_n = c(n) for some n >= k}. The measure of O_k tends to 0. Let G be the complement of O_k in Y_omega.
 For every a, O_k n K_a is dense in K_a: let U be a basic clopen set of V meeting K_a. For every n the part U n K_a meets [s] for some s in 2^{I_n}, and genericity gives an n >= k for which c(n) is such an s.
 If m(K_a) > m(O_k), then K_a n G is nonempty and has empty interior in K_a, so it is not relatively open. Uncountably many a satisfy this for one k.
 So the method (N+) stops at Cohen reals, as the text wants. LC of the family does not: Cohen forcing is countable, and A2 applies.
@@ -180,7 +180,7 @@ The plain T rows are `realised_all_large`, `realised_random_bounding`, `realised
 `realised_random`, `realised_hechler`, `realised_mathias`, `realised_canjar`, `realised_noPartition`, `realised_noPartition_uniformity`.
 
 **Cell 5, plain S** (the question left in log item H1): the ground there satisfies Martin's axiom only for posets with countable traces, and it cannot satisfy MA_aleph1(S), since s = aleph1.
-The poset P' need not have countable traces: the trace of a triple (n,b,t) on d depends on {a < d : t forces y(b,m) in B(a)}, and these may be uncountably many sets. So Theorem H gives nothing for Hp in this model.
+The poset P' need not have countable traces: the trace of a triple (n,b,t) on d depends on {a < d: t forces y(b,m) in B(a)}, and these may be uncountably many sets. So Theorem H gives nothing for Hp in this model.
 
 ### 6.2 The file
 
@@ -188,7 +188,7 @@ The poset P' need not have countable traces: the trace of a triple (n,b,t) on d 
 * **Recorded values.** All eight entries agree with the text. F and Hp for `realised_all_large_noTree` may be marked checked. F also holds in `realised_hechler_noTree`, which is only present as the variant `branch-5-plain-S`.
 * **Variants: 114.** 30 from F+ (26 T: 13 cells, power and plain; 4 S: cells 6 and 9); 6 from a final branch; 1 coherent; 24 from Theorem 7; 53 from Theorem 11 (13 cells, four rows, and CH with a tree).
   In every cell the exact values agree with `universe-combinations.yaml`. LC occurs in T rows and where CN holds. ~Hp occurs in all ladder T rows, and in ladder S rows only for 12 and 12P. All as in the text.
-* **One model each.** All the values of a variant hold together in one model: in the power rows the model of the text, in the plain rows its collapse of 2^aleph1 (Theorem D), or the library model. `universe_rows.py` reads all the files and closes all 260 models under the rules without a conflict; this includes the 114.
+* **One model each.** All the values of a variant hold together in one model: in the power rows the model of the text, in the plain rows its collapse of 2^aleph1 (Theorem D), or the library model. `topology_by_example.universes` reads all the files and closes all 260 models under the rules without a conflict; this includes the 114.
 * `branch-1-plain-S` and `coherent-1-plain-S` are the same model; the second contains the first.
 * **The code LC.** With the strong meaning, ~O => LC and CN => LC need the selection property. The families of Theorems E and 13 have it, but the citation for the plain statement does not give it. With the plain meaning, LC, ~E => ~Hp needs
   b > aleph1, as the file has it. Use two codes, or declare the strong meaning here and prove both rules for it.

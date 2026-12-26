@@ -19,7 +19,7 @@ Ground: L (GCH, diamond on cofinality omega1; for T a Souslin tree). Countable s
 | further stages outside U1, U2, cofinally often | Laver forcing, `laverPoset` |
 | row S only: tagged stages | the decoded Souslin trees (`withTrees`) |
 
-No Laver real below the codes and no `treePoset` is needed. U1, U2 and the task stages are made disjoint as in `BranchingTower3/HechlerMix.lean` (`exists_splitsFreeStages`, `exists_reaching_split`).
+No Laver real below the codes and no `treePoset` is needed. U1, U2 and the task stages are made disjoint as in `Forcing/SilverModels/FreeStages` (`exists_splitsFreeStages`, `exists_reaching_split`).
 
 ## (b) Facts needed for each iterand
 
@@ -28,7 +28,7 @@ No Laver real below the codes and no `treePoset` is needed. U1, U2 and the task 
 | | Silver | MS | measured poset | Laver | tree (S) |
 |---|---|---|---|---|---|
 | (V) | **new**, 300 | **new**, 500 after plan 10, part 5 | library proof, more general values | library proof, more general values | library (totally proper) |
-| (P) | TrivialGluing6 | **new**, 400 | library (`KeepsPoints`) | TrivialGluing6 | TrivialGluing6 |
+| (P) | TrivialGluing | **new**, 400 | library (`KeepsPoints`) | TrivialGluing | TrivialGluing |
 | (E) | library | plan 10, part 4 | **new**, 900 | `laverPoset_keepsEscape` | library |
 | (S) | library | plan 10, part 4 | library | library (used in 6B T) | - |
 | (C) | - | plan 10, part 4 | - | - | - |

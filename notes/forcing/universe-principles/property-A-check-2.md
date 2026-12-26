@@ -1,4 +1,4 @@
-# Property A in the power rows: check of property-A-power.md
+# Report on property-A-power.md
 
 Second reader, not the author. "PA" = `property-A.md`, "check 1" = `property-A-check.md`, "file n" = `property-B-proof-side-n.md`; section numbers without a file are those of `property-A-power.md`. Labels: PROVED (here), LEAN (statement read, nothing built), MEMORY (statement from memory, source not opened). "ct" = countably tight, "pic" = aleph2-pic. `property-A-Q.md` is not judged here.
 
@@ -89,7 +89,7 @@ No theorem is false. One hypothesis is too weak as written and must be replaced;
 | 5.1 | CORRECT AFTER REPAIR (item 4: order with Q * P), relative to pic and to file 6, 9.3 (d) |
 | 5.2 | CORRECT |
 
-**The fourteen power rows and the plain rows 1, 2B, 5, 6B stand.** `values-A.yaml` did not exist. In `values-B-proof.yaml` (this folder) I added 18 entries at the end, 14 `*-power-noTree-A-B` and 4 `collapsed-*-noTree-A-B`, with `checked: true`. No other entry was changed. The older comments there which say that A is not known in these rows are out of date.
+**The fourteen power rows and the plain rows 1, 2B, 5, 6B stand.** Their entries in `values-B-proof.yaml` are the 14 with names `*-power-noTree-A-B` and the 4 with names `collapsed-*-noTree-A-B`.
 *Limits of this check:* one reader; no Lean; the pic theorem from memory; the values of the cells were not proved again, only that T_a satisfies what check 16 requires of such iterands.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

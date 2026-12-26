@@ -1,4 +1,4 @@
-# Hostile check of `axioms-5.md`: Theorems P1 and P2 (Tr in cell 11P, T rows)
+# Report on `axioms-5.md`: Theorems P1 and P2 (Tr in cell 11P, T rows)
 
 Labels: LEAN = declaration found in the library (statement read, not rebuilt); PROVED = proof given here in full; STANDARD = textbook fact used without proof; PUBLISHED = named paper.
 MHD = Moore, Hrusak, Dzamonja, Parametrized diamonds. FS = Farah, Shelah, Trivial automorphisms (arXiv 1112.3571). BRL = every real a of the model has omega1^(L[a]) < omega1.
@@ -241,8 +241,5 @@ All directories are under `lean/TopologyByExample/Forcing/`.
 Items 1 to 8 are changes of existing files, not new mathematics.
 **EXPECTED extension to the other four rows of 11P with ~Tr (not proved here; to be checked).** Rows S: mix Q0 with `treePoset` by `souslinFree`, as in `UniverseProfile.realised_noSouslin_partition_uniformity` (`souslinFree_closedPartitionIn`, `preservesLines_of_totallyProper`) and with `slalom_of_totallyProper` for localisation, as in `exists_noPartition_splitting_noTree`. Rows Q: `withCodes` with Q0 as backdrop in place of wide trees, as in `PartitionQSet/Uniformity.lean`
 (`withCodes_preservesLines`), with `codePoset_slalom` and `supplies_tree_slalom` for localisation. All ingredients other than Q0 are in the library.
-
-## 8. Log
-Second session (writing, library check for section 7), UTC 23 December 2026: 02:23:59 to 02:31:30. (First session, reading and proofs: ended before 02:23:59; its start was not kept.) No information from the memory notes was used.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

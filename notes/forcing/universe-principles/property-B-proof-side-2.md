@@ -1,4 +1,4 @@
-# Property B, proof side, second manuscript
+# When B holds, part 2
 
 Questions: (1) A from MA(aleph1) and OCA(aleph1), or from less than PFA; is SA + J enough; A => B, B => A. (2) Which rows can have B; the rules B => C, B => Co, B => b > aleph1, B => R. (3) The row t > aleph1, SH, not MA(aleph1) without a large cardinal.
 Marks as before: PROVED HERE, PUBLISHED (read / not read), LEAN, GUESS. "File 1" is `property-B-proof-side.md`. The file was checked by a second reader (`property-B-check-3.md`, "check 3"), and the repairs of that report are worked in. **Lemma 1.7 for arbitrary E and Lemma 1.8 for arbitrary E, as first written here, were false, and so was the first proof of 2.2.1 (b).** The repairs in 1.6-1.12 (check 3, 3.1-3.5) are confirmed in `property-B-check-4.md`, section 5. I make no claim that anything is new.
@@ -153,14 +153,5 @@ The repairs of `property-B-check-2.md` (second check of file 1) concern steps us
 
 ## 7. Literature
 Read: Dow and Eisworth, arXiv 1409.0579 (not the results it quotes); Dow, *Generalized side-conditions and Moore-Mrowka*, sections 1-7 for the most part. Not read: Judah and Repicky (above); Eisworth 2006; Eisworth and Nyikos 2005; Juhasz and Szentmiklossy on convergent free sequences; Shelah's book for the aleph2-pic. Abraham and Todorcevic, *Partition properties of omega1 compatible with CH*, was downloaded but has no text layer and was not read; nothing here depends on it.
-
-## 8. Time log (UTC, 23 December 2026)
-| Clock | Work |
-|---|---|
-| 01:26:56-01:45:27 | question (1), about 18.5 minutes: reading, 1.1-1.12, 1.15, 1.16. Left because the main parts were settled; A => B without J stays open |
-| 01:45:27-01:50:23 | question (2), about 5 minutes: 2.1-2.4 |
-| 01:50:23-02:02 | question (3), about 12 minutes: 3.1, 3.2, 3.3, 3.4, and this includes the correction of 1.14, sections 4-8 and reading the referee's report on file 1 |
-
-No question received the 30 minutes. Questions (2) and (3) were left early while parts of them were open. The times of single attempts inside a line were not recorded separately.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

@@ -1,6 +1,6 @@
-# Property I, check 11: `property-I-10.md`, Theorems 42, 44, 46, 47, Corollary 45, Proposition 48
+# Report on `property-I-10.md`, Theorems 42, 44, 46, 47, Corollary 45, Proposition 48
 
-Second reader, 23 December 2026. Nothing was compiled. READ: property-I-10.md in full; property-I-6.md, F1; Dow and Shelah, *An Efimov space from Martin's Axiom*, sections 2, 3 and the start of 4 (for Proposition 48). The facts on Mathias forcing are standard and were not looked up. Lemma 43 was checked because 44 and 45 use it. Sections 2 and 3 (mixed chains, (R2), (R3)) are attempts and get no verdict.
+Nothing was compiled. READ: property-I-10.md in full; property-I-6.md, F1; Dow and Shelah, *An Efimov space from Martin's Axiom*, sections 2, 3 and the start of 4 (for Proposition 48). The facts on Mathias forcing are standard and were not looked up. Lemma 43 was checked because 44 and 45 use it. Sections 2 and 3 (mixed chains, (R2), (R3)) are attempts and get no verdict.
 
 ## 0. Errors first
 **No statement is false and no proof has a gap that matters.** To add or to say more carefully:

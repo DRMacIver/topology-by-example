@@ -1,6 +1,6 @@
-# Perfect normality 18: L false in cell 3, and in power rows without Souslin trees
+# Perfect normality, part 18: L false in cell 3, and in power rows without Souslin trees
 **Second reader: `perfect-normality-check-24.md`. Sections 1-3 are confirmed after the repairs R1-R4 below, which are worked in. Section 4 did not prove its claims and is replaced by section 4 of that report. Section 5 was not checked.**
-23 December 2026. Continues 14 (sections 8-11) and uses (PN) of `perfect-normality-16.md` ("16"). PROVED HERE = mine, **no second reader**. PUBLISHED = quoted, not reread. SKETCH = steps are missing, and are named.
+Continues 14 (sections 8-11) and uses (PN) of `perfect-normality-16.md` ("16"). PROVED HERE = mine, **no second reader**. PUBLISHED = quoted, not reread. SKETCH = steps are missing, and are named.
 
 ## 0. Result
 | row (all with SH) | L false | rests on |
@@ -13,13 +13,17 @@
 | 4, all three | open: 5.3 | |
 
 The script of values has "true" for L in 3 Q, so L takes both values there. In 7 power, 3 power and 3 plain it has no value at all: whether L can hold there is open.
-Everything marked PROVED HERE was written by me in one go; no other agent has read it. Not tested against the sources: the library files behind section 1 (module texts read, not the statements).
+Everything marked PROVED HERE has not been read by anyone else. Not tested against the sources: the library files behind section 1 (module texts read, not the statements).
 
 ## 1. Cell 3, Q S
 **Theorem (PROVED HERE).** *There is a universe with a Q-set, SH, b=aleph1, s=cov(M)=d=non(M)=c=2^{aleph1}=aleph2 and ~L.*
 Proof. The library's iteration `CanjarQSet` starts with GCH, adds aleph1 Cohen reals g, takes X=the reals of the first model, and iterates in w2 steps with finite supports: countable posets, Q-set posets for Y⊆X, Mathias-Prikry posets for suitable ultrafilters, and all Souslin trees. All posets except the trees are σ-centred (its header says so). Take the ground model V' of 9, 3.1, and replace each tree S by Kill(S) of 16, 3.4.
 *K is HL:* by 16, 1.3, 1.4 and 3.4 all stages have (PN) over V'; use 16, 1.2. As in 16, section 4, L fails.
-*b=aleph1:* the library keeps an increasing family B "unbounded with labels". A family of relations with labels y∈X^{<w} is given by a name in a countable N. Kill(S) has countable traces (16, section 5). For a trace t, let R_t be the relations forced by some member of t, with their neighbourhoods of labels. If p forces that the relation at y is total, the relation R_t at y is total for the trace t of p. There are countably many R_t in the ground model, and B is increasing, so one member of B escapes all of them at all labels where they are total. So Kill(S) keeps the invariant. The ultrafilters are built in the library over any model of CH in which B has it.
+*b=aleph1:* the library keeps an increasing family B "unbounded with labels". A family of relations with labels y∈X^{<w} is given by a name in a countable N. Kill(S) has countable traces (16, section 5). For a trace t, let R_t be the relations forced by some member of t, with their neighbourhoods of labels. If p forces that the relation at y is total, the relation R_t at y is total for the trace t of p. There are countably many R_t in the ground model, and B is increasing, so one member of B escapes all of them at all labels where they are total. So Kill(S) keeps the invariant.
+*In detail:* The labels are the finite y⊆X. A code D is a set of (n,(v,O)); at y it gives the relation {(n,v) : (n,(v,O))∈D for some O disjoint from y}. Invariant: for each code in the model one member b_ρ of B is, for all y at which the relation is total, infinitely often above the relation (above some v related to n). B is <*-increasing.
+ Let Ḋ be a name, N a countable elementary submodel with S, E, Ḋ in it. For p let t(p)={r∈N : r compatible with p}; there are countably many t(p) (`perfect-normality-check-22.md`, section 6; N closed downwards in S). Put D_t={(n,(v,O)) : some r∈t forces it into Ḋ}. Suppose p forces that Ḋ is total at y, and that b_ρ is not above it at any n>=m. Then D_{t(p)} is total at y: some p'<=p decides v, O for a given n; an antichain in N, maximal for this decision, has a member r compatible with p', and r forces the same. For each t the invariant gives an index ρ_t. If ρ is above all ρ_t, b_ρ is still infinitely often above, at all labels where D_t is total. So there are n>=m and (n,(v,O))∈D_{t(p)}, O disjoint from y, v below b_ρ(n). Some r compatible with p forces this into Ḋ. Contradiction. One ρ served all p and all y. QED
+ If Kill(S)=S no real is added, and the same argument applies. In a mixture over an antichain of P the case is decided in the stage.
+The ultrafilters are built in the library over any model of CH in which B has it.
 The other cardinals and the Q-set come from the same iterands. SH by 16, 3.3. QED
 So 14, 11.6 is not needed for this row.
 
@@ -57,16 +61,5 @@ By 2.6 and (Ψ) we need, over a model of CH, a σ-centred poset of size aleph1 w
 **5.2 Cell 9, Q.** *After adding aleph1 or more random (or Cohen) reals by a product or measure algebra there is no uncountable Q-set* (notes, first method). So the way of 14, section 11, is closed. I tried posets making a 𝓑-name of a subset A of X a relative G_δ in the last model (finite sets of rectangles [s]×C, promises μ((U_n)_x∩A_x)<2^{-n}). They are not ccc when the events A_x are independent, in agreement with the first sentence. Finite supports of length w2 make cov(M) large. So countable supports are needed, as in the notes (creature posets).
 **5.3 Cell 4.** The same: finite supports exclude cov(M)=aleph1, and random reals at the end exclude s>aleph1 (they make s<=non(N)=aleph1). *Countable supports, attempt:* the usual limit theorem treats, for a countable N, countably many functions η which escape N. (Ψ) needs all η_e, e>=N∩w1, with one generic condition, since the index e in 14, 8.3 is chosen after the condition. *Attempt with Miller forcing, one step:* put y_t(z)=the least value of ẋ(z) forced by some tree with stem t. If η escapes y_t for all t, the *whole* tree has extensions forcing ẋ(z)<=η(z). But a later, thinner tree p' may omit exactly these; there are continuum many p', and "countable traces" fails. *(PN) for countable supports:* a proper poset which is not ccc has uncountable families without lower bounds; one needs the version "for each name of an uncountable sequence there are conditions p_i deciding its terms, with the finite intersection property in a nice extension". It holds for σ-closed posets and for posets which are nice themselves, and passes to two-step iterations if the second poset has it over all nice extensions; at limits of cofinality w I have no proof.
 *Missing statement for cells 4 and 9 Q:* a limit lemma for one of these two properties.
-
-## 6. Times (`date`, UTC)
-| what | start | end |
-|---|---|---|
-| reading part 16 | 04:15:30 | within the next line |
-| cell 3 Q; universal trees and 7 power; 9 Q; 4; 4.1-4.3 | 04:15:30 | 04:18:54 |
-| library `CanjarQSet` | 04:18:54 | 04:18:58 |
-| writing | 04:18:58 | 04:20:08 |
-| checking quoted claims against the script, part 14 and the library; corrections | 04:20:41 | 04:21:36 |
-
-`date` was asked around every approach. I ran it at the change between reading, thought and writing only; the approaches in the second line have no single times, so this file gives no usable time for an open row alone. The reading, and the thought on all approaches together, took 3 min 24 s.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

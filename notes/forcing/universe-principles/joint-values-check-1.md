@@ -1,4 +1,4 @@
-# Check of joint-values-1.md (second reader)
+# Report on joint-values-1.md
 
 Read: `joint-values-1.md` in full, `values-joint-1.yaml`, and the places it cites (`compact-convergence.md` 2.1, 2.4, 3.3, 3.4, 4.1, 4.3, 5.5, 10.3; `property-V.md` 1.1, 1.3 with Repair D; `property-B-proof-side-2.md` 2.2, 2.4; `j-and-t.md` Lemmas 6, 7 with `j-and-t-check.md`; `perfect-normality-2.md` 1, 2, 5; `axioms-12.md` 4, `axioms-check-23.md` 6).
 Lean statements were read where named, nothing was compiled. Cited results already marked as checked were used, not proved again. Section 5 of the file (LEADs) was not refereed.
@@ -76,7 +76,7 @@ The dependence on pic, on Shapirovskii's theorem and on the published properness
 
 ## 4. ~A for recorded entries
 
-In each of these 51 entries ~N is recorded, A is not recorded and not derivable, and the witness is a locally compact, perfectly normal, countably compact, noncompact space of the ground model (pn 7 and 12, or pn-2 5.1, or an Ostaszewski, full or measured space). So ~A can be added. `universe_rows` finds no contradiction at the levels checked and paper.
+In each of these 51 entries ~N is recorded, A is not recorded and not derivable, and the witness is a locally compact, perfectly normal, countably compact, noncompact space of the ground model (pn 7 and 12, or pn-2 5.1, or an Ostaszewski, full or measured space). So ~A can be added. `topology_by_example.universes` finds no contradiction at the levels checked and paper.
 
 * `guess-qset-*` (5): large-splitting-tree, narrow-tree, narrow-no-compact-l-space, no-partition-tree, no-partition-uniformity-tree. **Not** large-splitting-no-compact-l-space (E1).
 * `ostaszewski-*` (all 9): all-large-notree, hechler-notree, hechler-qset-notree, hechler-qset-tree, mathias-prikry-cohen-notree, nosouslin-cohen, qset-notree, tower-qset-notree, tower-qset-tree.
@@ -86,6 +86,6 @@ These values are as good as the entries themselves: I checked which space is use
 
 ## 5. Entries
 
-All ten entries of `values-joint-1.yaml` are set to `checked: true`. The values are unchanged. `universe_rows` gives no contradiction for them at the levels checked and paper.
+All ten entries of `values-joint-1.yaml` are set to `checked: true`. The values are unchanged. `topology_by_example.universes` gives no contradiction for them at the levels checked and paper.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

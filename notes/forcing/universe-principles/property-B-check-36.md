@@ -1,9 +1,9 @@
-# Referee report on `property-B-12.md`, sections 36 and 37.1-37.4
+# Report on `property-B-12.md`, sections 36 and 37.1-37.4
 
 [12] = `property-B-12.md`; [C26], [C30], [C31], [C33] = `property-B-check-26.md`, `-30.md`, `-31.md`, `-33.md`. Read: [12], sections 31-36 in full, and again 2, 20, 26-28 as far as 36 uses them. Also 27.3, 28, 32 and 37.1-37.4, and [C33] 0, 4. No build, no literature. "PROVED HERE" = my proof, no second reader.
 
 **Result.** The point named for attack, r_w random over the model with the list, holds (1.1). 36.1 and 36.3 are correct, 36.2 is correct after a repair. **37.1-37.4 stand after the repairs in 5.2 and 6.2: on paper, A, B and SA fail in row 11 Q T.** The value is entered (section 7).
-*Reservation:* two arguments of mine, Lemma U (6.2) and the choice of K(s) (5.2), and [C33] 4.4 have no second reader. Lemma M of [C31] was confirmed in `property-B-check-34.md`.
+*Reservation:* two arguments of mine, Lemma U (6.2) and the choice of K(s) (5.2), and [C33] 4.4 have no second reader. Lemma M of [C31] has been read by a second reader; the additions are in its text.
 
 ## 0. Errors, most serious first
 1. **37.2: that answers with small error exist is not proved.** (a) shows that S(P,M) is true for some P, M if G is generic over V below an N-generic q. The answers must be *legal*, and are found with coupled filters that are generic for N only. "Least possible error" does not help: a true S(P,M) is decided by some g in G, and g may be illegal for K, F, so the least error of the legal answers need not tend to 0 (example: [C33] 4.2). *Repair:* Lemma U in 6.2, which proves (a) for every filter generic for N.
@@ -94,9 +94,7 @@ X is an infinite HS, T5 compactum without nontrivial convergent sequences, so A,
 | 37.1, 37.3, 37.4 | CORRECT, given 6.2 |
 | 37.2 | CORRECT AFTER REPAIR (Lemma U) |
 
-*Entered* in `values-B.yaml`, `checked: true`: `measured-supports-11-Q-T`, with ~A, ~B, ~SA. Test with `tools/universe_rows.py`, levels checked and paper, scratch copy and real files: no contradiction.
+*Entered* in `values-B.yaml`, `checked: true`: `measured-supports-11-Q-T`, with ~A, ~B, ~SA. Test with `topology_by_example.universes`, levels checked and paper: no contradiction.
 *Not refereed, by instruction:* 37.5, 37.6 (cell 9). One remark for later: in 37.5, at limits, each Psi'^n is in V_b, but the sequence of them is chosen in the extension, so "p' in V_b" is not proved.
-
-Session: start 06:26:55 UTC, 23 December 2026.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

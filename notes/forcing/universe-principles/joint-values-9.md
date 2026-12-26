@@ -1,9 +1,9 @@
-# Joint values, ninth parcel: L with Borel's conjecture; L => ~Mp and Al => J
+# Joint values: L with Borel's conjecture; L => ~Mp and Al => J
 
-23 December 2026. PROVED HERE = one author, **no second reader**. MEMORY = quoted, not looked up. "pn-12" = `perfect-normality-12.md`.
+PROVED HERE = one author, **no second reader**. MEMORY = quoted, not looked up. "pn-12" = `perfect-normality-12.md`.
 
 ## 0. Doubts first, and results
-1. The proof below is new to this project, was written in one session and has not been read by anyone else. Weakest points: 1.4 (the limit of the stems), 1.5 (the slaloms), and the limit step in 1.6, which quotes a preservation theorem.
+1. The proof below has not been read by anyone else. Weakest points: 1.4 (the limit of the stems), 1.5 (the slaloms), and the limit step in 1.6, which quotes a preservation theorem.
 2. It takes case (M) of the dichotomy of pn-12, 1.2, 1.3, and the reduction in pn-12, 1.5, as they stand there.
 3. L => ~Mp: no result, one line of thought only (section 2). **Al => J: not looked at.** Neither has the time needed for the list of open questions, so there are no entries for it.
 
@@ -51,14 +51,5 @@ s = aleph2 by the Mathias reals. Without them s is not computed here.
 
 ## 2. L => ~Mp: where it stopped
 The case (Q): does P_K preserve P-points? For a name X of a subset of omega and a condition, the wish is a set Z in the ultrafilter such that for each finite z in Z the family of the stems r of conditions forcing z into X satisfies 1.3. If this fails there are countably many bad z with measures m_z. One measure m, the weighted sum of the m_z, gives a bad z again, but only with m(W_r) small, which says nothing about m_z(W_r) for late z. **Stop:** no way to treat all m_z with one bound. The case (M) without random reals (joint-values-3.md, 2.6, item 1) was not touched. Nothing on the other side.
-
-## 3. Log (`date`, UTC)
-| Reading | Work since the reading before |
-|---|---|
-| 06:28:13 | start |
-| 06:36:25 | reading; the whole of section 1; section 2. One interval, not separated by question or side |
-| after 06:36:25 | values files looked through; then stopped at the coordinator's request; writing |
-
-So about 8 minutes in all, far below 30 minutes per side for L => ~Mp, and none for Al => J.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

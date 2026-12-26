@@ -1,6 +1,6 @@
-# Property B, eighth manuscript: the 28 rows with s = aleph1 which fan guessing cannot reach
+# Property B, part 8: the rows with s = aleph1 which fan guessing cannot reach
 
-23 Dec 2026 (UTC). Labels: PROVED HERE (no second reader), OUTLINE (missing step named), PUBLISHED (read / abstract read / second hand), LEAN, GUESS. [5], [6], [7] = `property-B-5.md`, `-6.md`, `-7.md`; [D] = Dow, arXiv 2012.02758. T, S: there is, there is no Souslin tree. LS = splitting principle, TS = `TreeSplitting`.
+Labels: PROVED HERE (no second reader), OUTLINE (missing step named), PUBLISHED (read / abstract read / second hand), LEAN, GUESS. [5], [6], [7] = `property-B-5.md`, `-6.md`, `-7.md`; [D] = Dow, arXiv 2012.02758. T, S: there is, there is no Souslin tree. LS = splitting principle, TS = `TreeSplitting`.
 
 ## 0. Answer
 1. **LS in the form in which all our models have it refutes uncountable Q-sets** (1.1). So LS is no candidate in the 16 Q rows of the list (14 of them have a model; the two of cell 6 have none).
@@ -25,7 +25,8 @@ So for each of the eight rows the question is only: **is there a model W with th
 
 ## 2. The eight rows with random reals at the end
 **2.1 Cell 6B T, power and plain: LS holds, not A, not B (PROVED HERE, relative to Judah-Shelah-Woodin).** Let W be the library's Laver model (`realised_laver_power`): Z, b = c = aleph2, 2^aleph1 > aleph2, a Souslin tree. Add aleph2 random reals. Then c = aleph2 < 2^aleph1, b > aleph1, and D, ~R, M, E, LS by 1.3, the tree stays. *Borel's conjecture stays:* Judah, Shelah, Woodin, *The Borel conjecture*, Ann. Pure Appl. Logic 50 (1990) 255-269. I have not read that paper. I read the statement "adding any number of random reals by measure algebra to the model of Borel conjecture preserves Borel conjecture", used for the Laver model, in Cieslak, arXiv 2609.28669, section 2. *Plain row:* start from `realised_laver` with 2^aleph1 = aleph2; E holds by 1.2.
-*Attack first:* the exact hypothesis of the 1990 theorem (which model, how many random reals).
+*In Lean* (`Forcing/RandomBorel/RandomBorel.lean`, `RandomTable.borelIn_randomPoset`): if the ground model has b > aleph1 and the avoidance property (P) below, then Borel's conjecture holds after adding random reals at any infinite number of coordinates. (P), `HitAvoidanceIn`: let H be a set of tuples (n,xi,k,i) (the value i hits xi at coordinate k and level n) which is sparse, that is, for each n there is K such that K different xi are never hit by one value at a large coordinate; then there is f such that for each g <= f all but countably many xi are hit by g(n) at f(n) only for finitely many n. (P) holds in the Laver model.
+*On the printed proof.* The proof of Lemma 3.8 of the 1990 paper uses Ex(h(f|n)) = mu[p = f|n] for h(s) = mu[p = s]. By Definition 3.2 there, Ex(h(f|n)) is the sum over s of mu[p = s] mu[f|n = s]. The two agree if p and f are independent, and not in general: let f_a = r + x_a with one random real r and old reals x_a; all f_a|n are uniform, so Ex(h(f_a|n)) = 2^-n for every h of sum 1, while p = f_0|n gives mu[p = f_0|n] = 1. The proof in Lean does not use this lemma.
 *Note.* The library's Laver model itself is not touched by this; the row has a different model.
 
 **2.2 Cell 11P S, power: LS holds, not A, not B (PROVED HERE, relative to Hirschorn).** Hirschorn, *Random trees under CH*, Israel J. Math. 157 (2007) 123-153 (abstract read, paper not read): it is consistent with CH that Souslin's hypothesis holds in every forcing extension by a measure algebra. Let W be such a model, k = beth_{omega1}, and add k random reals. Then k^omega = k, so c = k; cf(k) = omega1, so 2^aleph1 > k = c by König's theorem. d = aleph1, D, ~R, M, E, O. Z fails as b = aleph1. Pa holds since W satisfies CH (LEAN for any number of random reals over a model of CH: `randomPoset_closedPartitionIn`). LS by 1.3. *Plain row:* k with k^aleph1 = k; that row is not in the list.
@@ -38,6 +39,7 @@ So for each of the eight rows the question is only: **is there a model W with th
 
 ## 3. Cell 7 Q T
 **3.1 The property SC\*(A).** A is a set of reals of V. For each uncountable branch x, each stationary S, each m and r: S -> A^m there are d in S and a finite F such that *for all i and all finite L outside hat a_F there are uncountably many g in S with r(g)|i = r(d)|i and L contained in hat a_g.* ([6] 3.2 has points in place of finite sets L.) It implies ScP.
+*Two stronger forms are false.* A has to be fixed in V: for labels r with values in all reals of a later model the property fails ([6] 3.1). And F cannot serve all stationary subsets of S: this would say that each l outside hat a_F is in hat a_g for all g in S outside a nonstationary set, and generic reals at the nodes refute that.
 **3.2 Lemma (PROVED HERE). SC\*(A) is kept by Cohen forcing, permutation posets, R(Y) for Y in A, and limits.** The proofs of [6] 3.2 work with L for the point: in each case one uses the ground property once and then a compatibility which does not mention the point. At limits with a new branch, [D] Lemma 30: with y, psi as there, each member xi of L has a least j(xi) with xi in hat a_{e(j)}, and j(xi) is not in dom psi because L is outside hat a_F. There are finitely many j(xi); lengthen the injection psi so that it sends all of them into the prescribed block. One condition then puts all of L into hat a_g.
 **3.3 Lemma (PROVED HERE). SC\*(A) is kept by the poset with narrow sets.** Conditions (s,Y), Y narrow of width k; new terms of s are not in Y. *Proof.* Let p force the hypotheses. For stationarily many g take p_g = (s,Y_g) <= p forcing g in S and deciding r(g), with one s and one width k. The set K of narrow sets of width at most k is a compact metric space. Apply SC\*(A) in the ground to g -> r(g); get d, F. For i and finite L outside hat a_F let T_{i,L} be the set of Y in K each of whose neighbourhoods contains Y_g for uncountably many g with r(g)|i = r(d)|i and L in hat a_g. It is closed, and not empty because K is compact metric and there are uncountably many such g. T_{i',L'} is contained in T_{i,L} for i <= i', L contained in L'. **So the sets have the finite intersection property** (here finite sets L are needed), and there is Y* in all of them.
 Let q = (s, Y* u Y_d) <= p_d. It forces d in S. Given (s',Y') <= q, i, L and a countable bound, the terms of s' after s are not in Y*. So this holds for all Y near Y*, and there is g beyond the bound with these terms not in Y_g, r(g)|i = r(d)|i and L in hat a_g. Then (s', Y' u Y_g) extends (s',Y') and p_g. So q forces that d, F are as required. QED
@@ -81,20 +83,9 @@ So the obstacle "P_T has no property K" of [6] 4.1 does not concern the covering
 
 ## 7. For Lean
 1.2 and 1.3 (short; most of 1.3 is there). 2.2 and 2.1 need published theorems which are not in the library. 3.3 is short once the covering property exists; it belongs to the `EfimovTree` development, and the property should be stated there with finite sets L from the start.
+*State.* `Wip/LabelledCovering` states the property with finite sets of traces in place of L (`LabelledCoveringIn`) and proves that it implies the property without labels, and that it is kept by posets with linked colourings and labels (`linked_labelledCoveringIn`; so R(Y) and Cohen forcing), by the poset with narrow sets (`narrow_labelledCoveringIn`, 3.3), by Cohen stages with the new branches (`cohenStep_labelledCoveringIn`) and at limits (`limit_labelledCoveringIn`). Not proved: the iteration with its bookkeeping, the induction over its stages, and 3.4 itself. For cell 8 Q T the failure of A and B is proved by another way (`EfimovSpace.exists_ctm_refinedSplitting_nonMeagre_qSet`).
 
 ## 8. What a referee should attack first
 2.1 (the 1990 theorem); 3.2, limits (that Dow's extension treats all of L with one g); 3.3 (the choice of Y*, and d); 4.1 (F constant, and that S_h is stationary for each h); 2.2 (that Hirschorn's theorem covers k = beth_{omega1}).
-
-## 9. Log (UTC, 23 Dec 2026, `date` readings)
-| start | end | work | stop |
-|---|---|---|---|
-| 03:30:39 | 03:33:54 | definitions of LS and TS; the library's models of the rows; [6] | - |
-| 03:33:54 | 03:37:25 | LS along Hechler forcing and P_T; LS against Q-sets | 1.1; 4.3 stops at limits |
-| 03:37:25 | 03:38:52 | search and reading: Borel's conjecture and random reals; Hirschorn; last steps; partition and random names | 2.1, 2.2; 2.3, 2.4 name missing lemmas |
-| 03:38:52 | 03:40:16 | narrow posets and the covering property; [D] Lemma 30 read again | 3.3 |
-| 03:40:16 | 03:44:41 | specialising posets, covering property and spaces; writing; checks against the list and Lean (not separated) | 4.1; 4.2 outline |
-| 03:44:41 | 03:45:45 | limits for 4.2; repair of this log | 4.2', points (a), (b) |
-
-Less than 30 minutes in all. So no row left without a value here may be listed as open on the strength of this file.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

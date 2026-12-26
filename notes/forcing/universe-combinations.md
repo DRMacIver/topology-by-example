@@ -1,23 +1,22 @@
 # Which combinations of the thirteen properties occur?
 
-23 December 2026
-
 This continues [Topological properties of a universe](universe-properties.md). Thirteen of
 the properties chosen there have exact set-theoretic translations, and the known implications
-leave 101 assignments. The task is to find universes realising them.
+leave 101 assignments. This note gives a universe for each of them.
 
 **Lean proves that all 101 occur.**
 
-Nine of the library models were added for this note. Models 9a to 9e add
+Among the library models, 9a to 9e add
 [random reals](#adding-many-random-reals), and 11a, 13a, A1 and B1
 [raise the power of $\aleph_1$](#raising-the-power-of-aleph_1).
 
-**Lean proves complete assignments, with all thirteen values, for the entries with a `lean` field in the
-[data file](universe-combinations.yaml).** The theorems are called
-`realised_…`, most of them in the files `Realised*.lean` of
-[`Forcing/Universe`](../../lean/TopologyByExample/Forcing/Universe/Realised.lean), and
-`tools/universe_properties.py coverage` checks that they match the table. Everything else new here is an
-ordinary mathematical argument or a citation, not a Lean proof. The
+**The theorem for each entry is named in the [data file](universe-combinations.yaml).** The theorems are called
+`realised_…`, and many of them are in the files `Realised*.lean` of
+[`Forcing/Universe`](../../lean/TopologyByExample/Forcing/Universe/Realised.lean).
+`uv run python -m topology_by_example.universes coverage` checks that they match the table. One theorem,
+`UniverseProfile.realised_iff` in
+[`Rows/Table`](../../lean/TopologyByExample/Forcing/UniverseSpectrum/Rows/Table.lean), says that the realised
+assignments are exactly the 101 of its list. The arguments below are the mathematics behind these theorems. The
 [sources section](#how-far-each-source-was-checked) says which publications I read.
 
 **What these theorems say.** Each states, without any hypothesis, that some countable transitive
@@ -694,7 +693,7 @@ old reals become meagre and $\mathfrak d$ is still $\aleph_1$. This gives **cell
 ## Eight models for cells 2 and 6
 
 The Lean proofs cover the [four models with a Souslin tree](../../lean/TopologyByExample/Forcing/Capture/Models/Trees.lean),
-[2 power S and 2 plain S](../../lean/TopologyByExample/Forcing/Capture/Models/PowerPlainNoTree.lean),
+[2 power S and 2 plain S](../../lean/TopologyByExample/Forcing/Capture/Mixed/Final/Models.lean),
 [2 $Q$ S](../../lean/TopologyByExample/Forcing/Capture/Models/QSetNoTree.lean)
 and [6 $Q$ S](../../lean/TopologyByExample/Forcing/Capture/Models/SignedNoTree.lean).
 The [formalisation notes](eight-models/lean.md) say where each written argument is in Lean.
@@ -785,9 +784,9 @@ powers of $U$.
   Judah–Shelah on Suslin forcing, and Miyamoto's
   iteration theorem for the Mathias model.
 
-The [data file](universe-combinations.yaml) lists every entry. `uv run tools/universe_properties.py
+The [data file](universe-combinations.yaml) lists every entry. `uv run python -m topology_by_example.universes
 coverage` checks that the cells contain each of the 101 assignments exactly once, that no assignment
-is counted twice, computes how many more the partial results must add, and that all library models are placed consistently with their known values.
+is counted twice, and that all library models are placed consistently with their known values.
 
 This note was written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model)
 working under the direction of David R. MacIver.

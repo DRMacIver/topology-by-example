@@ -1,4 +1,4 @@
-# Referee report on `perfect-normality-14.md`, 11.1-11.4 (cell 9, plain S and power S, with L false), and an addendum on (PN)
+# Report on `perfect-normality-14.md`, 11.1-11.4 (cell 9, plain S and power S, with L false), and an addendum on (PN)
 
 Read for this: 14, sections 8, 9, 11.1-11.4; part 9, sections 2-5; `perfect-normality-check-21.md`; `notes/forcing/universe-combinations.md` (removing Q-sets, restricted axiom, random reals, cell 3 with a Q-set); in the library the *statements* of `HasUniformFamilies`, `thresholdPoset_hasUniformFamilies`, `Adm`, and module headers. `perfect-normality-check-20.md` only by its verdicts. No build. MEMORY = not looked up.
 
@@ -53,7 +53,5 @@ The rules leave L undetermined in both rows, and ~L is consistent, at lean, chec
 **4.4 Measure algebras keep (PN) (PROVED HERE).** Let P have (PN), and p_i force b_i to be in a measure algebra (any size) of V'[P], of measure >= eps. In a nice V'' take J' and an ultrafilter W containing p_i for i in J'. For finite F in J' let nu(F) be the W-limit of the measures of the meet of b_i, i in F. This is a finitely additive measure on the clopen subsets of 2^{J'}, so it extends to a Radon measure. Its measure algebra over V'' has property K and is bounding, so the extension is nice; there uncountably many b_i are in the generic filter. A finite set F of these has nu(F)>0, so for some rational q>0 "the meet has measure >q" is in W, and it meets all p_i. That gives a lower bound. QED So K stays HL also after many random reals over the models of part 16. LEAD: cell 6 (not Borel), plain S and power S, where the script has L open; missing is the version of Theta with (PN).
 
 Entries were made only for the two rows of section 3; none for section 4.
-
-Times (`date`, UTC, 23 December 2026): 04:15:33 - 04:20:08; section 4 was not timed separately.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

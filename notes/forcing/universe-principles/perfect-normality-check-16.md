@@ -1,6 +1,6 @@
-# Sixteenth check: weak-diamond-more.md, section 6 (K and N in 2B and 6B, power S and plain S)
+# Report on weak-diamond-more.md, section 6 (K and N in 2B and 6B, power S and plain S)
 
-Second reader, 23 December 2026. First `date` 03:50:11 UTC; the last one is at the end. Labels: READ (where), PROVED (here), MEMORY, SEARCH (seen only in a search summary). HS, HL: hereditarily separable, hereditarily Lindelöf. "Part n" is `perfect-normality-n.md`. No Lean was built.
+Labels: READ (where), PROVED (here), MEMORY, SEARCH (seen only in a search summary). HS, HL: hereditarily separable, hereditarily Lindelöf. "Part n" is `perfect-normality-n.md`. No Lean was built.
 
 ## 0. Errors and omissions first
 
@@ -94,9 +94,7 @@ So L of step 3, and the closed sets A^i_z, have countable pi-character. A separa
 
 ## 6. Values
 
-The four profiles are consistent with all rules at the levels `checked` and `paper` (tested with the functions of `tools/universe_rows.py`).
+The four profiles are consistent with all rules at the levels `checked` and `paper` (tested with the functions of `topology_by_example.universes`).
 Four entries added to `values-perfect-normality.yaml`, `checked: true`: `ultrafilter-mathias-notree-power`, `ultrafilter-mathias-notree`, `ultrafilter-laver-notree-power`, `ultrafilter-laver-notree`. L is not decided in these universes.
-
-Second reading: 03:50:11 to 03:55:34 UTC (`date`).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

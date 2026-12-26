@@ -1,6 +1,6 @@
-# Property B: every completely normal compact Hausdorff space is sequentially compact (negation of TBE-OP-1343)
+# Property B: every completely normal compact Hausdorff space is sequentially compact
 
-Status labels as in the brief: PROVED HERE, PUBLISHED (read), PUBLISHED (not read), LEAN, GUESS, HEURISTIC.
+Status labels as in the [README](README.md): PROVED HERE, PUBLISHED (read), PUBLISHED (not read), LEAN, GUESS, HEURISTIC.
 Work in progress; saved as I go.
 
 ## 0. Sources read so far

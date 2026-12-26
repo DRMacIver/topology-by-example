@@ -1,4 +1,4 @@
-# Referee report on `property-B-check-27.md`, sections 3 and 4: a universe in the row 2B Q T with SA, J, B
+# Report on `property-B-check-27.md`, sections 3 and 4: a universe in the row 2B Q T with SA, J, B
 
 Read: check 27 in full; `property-B-proof-side-12.md` ("file 12") in full; file 11, section 2; file 10, section 3; file 7, sections 1 to 3; file 4, 5.1 to 5.3 and 5.6; check 6, sections 2 and 3; check 22, section 2. Lean, read and not built: `CreatureQSet/ClassIterate`, `CreatureTower/{Bounds,Borel}`. Shown again here: 3.1 to 3.5 and 4.1 (a) to (g). *Not* shown again: the results of files 4, 7, 10, 11 confirmed in checks 6, 20, 22; file 12, 7.3 and 7.4, read again only where 4.1 changes them; the iteration theorem of the library. No literature search.
 
@@ -57,8 +57,5 @@ So the rest of the generic condition is below (t,A^t_{n+1},B^t_{n+1}), and h(n) 
 ## 3. The entry
 `mathias-tower-labels-Q-tree-B` is added to `values-B-proof.yaml`: `~BN, ~X, ~D, ~C, Hu, Me, ~R, M, ~E, Z, ~Co, ~O, ~Pa, C2, J, SA, B`, kind paper, `checked: true`, source with "Mahlo cardinal". Tested first on a copy of all `values-*.yaml`: no contradiction at the levels checked and paper. On the copy `values-joint-2.yaml` was left out: at that moment it was not valid YAML (`rules: []` followed by an item). Its author has since corrected the line, and the test on a copy of all files, with it, gives no contradiction either.
 For the author of file 12: 7.0 (3), 7.5 (a) and the row "2B Q, 2 Q" of 7.6 have to be changed as check 27, section 5, says, now without "one more reader needed". The row 2 Q T keeps no model.
-
-## 4. Log (`date`, UTC, 23 December 2026)
-Start 05:45:35; sources read by 05:48:55; entry added by 05:51:53; report written at 05:52:39.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

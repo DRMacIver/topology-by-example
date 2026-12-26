@@ -1,14 +1,14 @@
-# Property I without CH: further attempts on the proof side, and a ZFC construction from not CH
+# Property I, part 6: I without CH, and a ZFC construction from not CH
 
 Continues section 2 of `property-I-5.md`. Notation as there: a counterexample to I in RO form is K = St(B) with
 Clop(2^{omega1}) inside B inside RO(2^{omega1}), no nontrivial convergent sequence, no copy of beta N. The frame is
 s = c > aleph1; the test case is MA(aleph1) + c = aleph2, or PFA.
 
-*Use of Theorem 1 of property-I-5.md.* After the report property-I-check-5.md, Theorem 1 holds under
+*Use of Theorem 1 of property-I-5.md.* Theorem 1 holds under
 MA_{aleph1}(Fn(omega1,2)) (for example p > aleph1), or under cov(M) > aleph1 with a countable family **A**. This file
 uses it only under p > aleph1 (in (a) and (c) below), which is covered by the repaired form.
 
-Times are `date` stamps (UTC, 2026-12-23). They include writing.
+They include writing.
 
 ## 0. Two facts used throughout (PROVED HERE, ZFC)
 
@@ -18,8 +18,8 @@ open with countable support S_n. Take xi outside the union of the S_n. The clope
 of y, so it contains some c_n. But c_n does not depend on xi, so it meets {x_xi = 1 - y_xi} as well. QED
 
 **F2.** If |B'| < s and B' is a Boolean algebra, St(B') is sequentially compact. *Proof.* Let (u_n) be points; the
-sets {n : b in u_n}, b in B', are fewer than s, so some infinite J is not split by any of them. The b with
-{n in J : b in u_n} cofinite form an ultrafilter u, and (u_n : n in J) converges to u. QED
+sets {n: b in u_n}, b in B', are fewer than s, so some infinite J is not split by any of them. The b with
+{n in J: b in u_n} cofinite form an ultrafilter u, and (u_n: n in J) converges to u. QED
 *Consequence.* In the frame s = c, for every subalgebra B' of B of size < c, St(B') has nontrivial convergent
 sequences (it is infinite). A counterexample K must have weight c, and none of the convergent sequences of its
 quotients of smaller weight lifts. Every argument that only meets aleph1 elements of B is therefore useless unless
@@ -27,7 +27,7 @@ the statement it gives about the quotient passes up to K.
 
 ## 1. Approach (a): PFA, or MA with a proper poset
 
-**Start 02:33:39** (thought only until 02:35:16; then the referee's message; written from 02:47:40).
+(thought only; then the referee's message; written).
 
 (a1) *The reflection obstruction (PROVED HERE).* Let Q be any poset in V with ⊩_Q "St(B) has a nontrivial convergent
 sequence", and let Q be proper (for example Col(omega1, omega2) followed by a ccc poset). PFA gives, for a model N of
@@ -37,7 +37,7 @@ reflection adds is N-genericity of the sequence, a property relative to B cap N 
 needs the decision of aleph2 = |B| sets. So the forcing axiom, applied to any poset adding a convergent sequence,
 gives no information unless one has a lemma "convergence in St(B cap N) for N-generic sequences, for stationarily
 many N, implies convergence of a lift in K". For arbitrary convergent sequences of the quotients such a lemma is
-false: under PFA (b = c) the Efimov space of Dow-Shelah (PUBLISHED, read in an earlier parcel at the level of the
+false: under PFA (b = c) the Efimov space of Dow-Shelah (PUBLISHED, read at the level of the
 statement) has no convergent sequence, while its quotients of weight aleph1 have them by F2. For N-generic sequences
 I have no such lemma.
 The same holds for copies of beta N: beta N in K needs c = aleph2 independent clopen sets, and B cap N has only
@@ -90,11 +90,9 @@ F^e_k outside c_i for infinitely many k in J_i would give a cluster point in L_{
 misses almost all F^e_k, k in J_3, so by Corollary 6 it contains only finitely many F^e_k; it still meets L_{J_1} cap
 L_{J_2}. This does not contradict Corollary 6, and I have no argument excluding such triples.
 
-**End of (a): 02:50:58.** Recorded for (a): 02:33:39-02:35:16 and 02:47:40 to this stamp.
+Recorded for (a):
 
 ## 2. Approach (b): an iteration of length omega2 that catches small counterexamples
-
-**Start 02:51:03.**
 
 Setting: V satisfies GCH; P_{omega2} is a finite-support iteration of ccc posets Q_alpha of size <= aleph1, with
 Cohen reals added cofinally; G is generic; B in V[G] refutes I in RO form. Then c = aleph2 and V[G_alpha] satisfies CH
@@ -144,26 +142,22 @@ constant, and a prescribed combination of sides of b_{alpha_1}, ..., b_{alpha_m}
 regular open intersection is nonzero, which is exactly what is to be proved.
 *The constraints of (b2)-(b3) do not give independence (PROVED HERE, an example in 2^omega).* For z in 2^omega let
 b_z be the union of the cylinders [z|n, 1 - z(n)] with n even, and Delta(w,z) the first place where w and z differ;
-so b_z = {w : Delta(w,z) even}, a regular open set whose boundary is {z}. Thus z is on the boundary of b_z and every
+so b_z = {w: Delta(w,z) even}, a regular open set whose boundary is {z}. Thus z is on the boundary of b_z and every
 z' different from z is in the interior of b_z or of its complement, as in (b3). But take z_1, z_2, z_3 with
 z_2(0) = z_3(0) different from z_1(0). If w is outside b_{z_1}, then Delta(w,z_1) is odd, so w(0) = z_1(0) and
 Delta(w,z_2) = Delta(w,z_3) = 0, so w is in b_{z_2}. Hence the complements of b_{z_1} and b_{z_2} are disjoint, and no
 three of these sets, indeed no two, need be independent. So any proof along (b) must use more of K than the fact that
 the later b_alpha split the fibre over the new generic point and are constant over the others.
 
-**End of (b): 02:53:53.**
-
 ## 3. Approach (c): clopen sets that split almost all fibres on one side
 
-**Start 02:53:53.**
-
-Setting of Theorem 5 and Corollary 6 of property-I-5.md: pi : M -> T^omega onto, M zero-dimensional without beta N,
+Setting of Theorem 5 and Corollary 6 of property-I-5.md: pi: M -> T^omega onto, M zero-dimensional without beta N,
 T with a point p of character c = kappa regular, fibres F^e_k over q^e_k, and F_infty the fibre over (p, p, ...).
 
 (c1) *Reformulation by ultrafilter limits (PROVED HERE).* For fixed e, k -> F^e_k extends to a continuous map Phi_e
 from beta omega into the hyperspace of closed sets of M (Vietoris topology; the hyperspace of a compactum is compact
-Hausdorff). For W in omega* and clopen b: Phi_e(W) is inside b iff {k : F^e_k inside b} is in W, and Phi_e(W) meets b
-iff {k : F^e_k meets b} is in W (the sets {F : F inside b} and {F : F meets b} are clopen in the hyperspace). Each
+Hausdorff). For W in omega* and clopen b: Phi_e(W) is inside b iff {k: F^e_k inside b} is in W, and Phi_e(W) meets b
+iff {k: F^e_k meets b} is in W (the sets {F: F inside b} and {F: F meets b} are clopen in the hyperspace). Each
 Phi_e(W) is nonempty and lies in F_infty (q^e_k -> (p, p, ...) and the graph of pi is closed).
 Hence the conclusion of Corollary 6 for e says exactly: **the closed sets Phi_e(W), W in omega*, pairwise intersect**
 (two disjoint ones are separated by a clopen b, which then contains F^e_k for a set of k in W and misses F^e_k for
@@ -189,7 +183,7 @@ lifts x^e_k, since the b_e are supplied by the failure of convergence of the lif
 
 (c4) *Choosing the lifts (PROVED HERE for countably many neighbourhoods; then the exact point).* Fix W in omega* and
 a point h of Lambda_e = Phi_e(W). For clopen neighbourhoods N_0, N_1, ... of h, the sets
-A_n = {k : F^e_k meets N_0 cap ... cap N_n} are in W and decrease. For k in A_0 let n(k) be the largest n <= k with k in
+A_n = {k: F^e_k meets N_0 cap ... cap N_n} are in W and decrease. For k in A_0 let n(k) be the largest n <= k with k in
 A_n, and pick x^e_k in F^e_k cap N_0 cap ... cap N_{n(k)}. For k in A_n with k >= n, n(k) >= n, so x^e_k is in N_n
 for W-almost all k. QED. So the W-limit of the lifts can be made to lie in any prescribed G_delta set around h.
 For aleph1 neighbourhoods the same diagonalisation needs a choice of finite sets F_k inside omega1 with every i in
@@ -218,7 +212,7 @@ the T_{I_n}, and the inclusion of C in B gives the map. (iii) B is the union of 
 T^omega replaced by the product of the T_{I_n}: for all but fewer than c of the e, no clopen set of K contains
 infinitely many of the fibres F^e_k and misses infinitely many.
 *Proof.* Theorem 5 and its proof go through for a product of different factors T_n with points p_n of character
-kappa: choose bases (N^n_d : d < kappa) at p_n and z^n_e different from p_n in the intersection of the N^n_d, d < e; let
+kappa: choose bases (N^n_d: d < kappa) at p_n and z^n_e different from p_n in the intersection of the N^n_d, d < e; let
 q^e_k have z^k_e at the place k and p_n at every other place n. An open set O around q^e_k restricts finitely many
 places; at each restricted place i different from k its factor is a neighbourhood of p_i, so it contains N^i_d for
 some d and hence z^i_{d'} for all d' > d. This gives t(e,k), and the rest of the proof is unchanged (it never used
@@ -239,22 +233,20 @@ have supports leaving I).
 (c6) *The second case of the dichotomy (PROVED HERE; p > aleph1, c = aleph2).* Let J = omega1 minus D and
 B_J = B cap RO(2^J). Then St(B_J) is sequentially compact.
 *Proof.* (1) For countable I inside J, T_I is sequentially compact: if (y_j) is a sequence in T_I and x a cluster
-point, the sets {j : y_j in N}, N in a local base of size <= aleph1 at x, have infinite finite intersections, so by
-p > aleph1 they have an infinite pseudointersection L, and (y_j : j in L) converges to x.
+point, the sets {j: y_j in N}, N in a local base of size <= aleph1 at x, have infinite finite intersections, so by
+p > aleph1 they have an infinite pseudointersection L, and (y_j: j in L) converges to x.
 (2) Write J as the union of an increasing continuous chain of countable sets I_a (a < omega1). Given points x_j of
-St(B_J), choose infinite sets L_a decreasing mod finite such that the images of (x_j : j in L_a) converge in T_{I_a}:
+St(B_J), choose infinite sets L_a decreasing mod finite such that the images of (x_j: j in L_a) converge in T_{I_a}:
 at successors and at limits first take a pseudointersection of the earlier L's (countably many), then apply (1) in
 T_{I_a}. By t >= p > aleph1 the L_a have an infinite pseudointersection L. Every member of B_J has countable support,
-hence support inside some I_a, so it contains almost all or almost none of the x_j, j in L. So (x_j : j in L)
+hence support inside some I_a, so it contains almost all or almost none of the x_j, j in L. So (x_j: j in L)
 converges in St(B_J). QED
 So in the second case K maps onto T_D x St(B_J), with T_D of countable pi-weight and without beta N (Lemma 8) and
 St(B_J) sequentially compact. *Exact point:* the members of B that mix coordinates of D and of J are not controlled.
 A convergent subsequence in St(B_J) of the images of a sequence in K is split by a member of B whose support meets D,
 and I do not have a lemma that converts these mixed splitters into points of character c in blocks disjoint from D.
 
-**End of (c): 02:58:19.**
-
-(d) *Addendum on the proof side, start 02:58:48.* **Lemma 10 (PROVED HERE; p > aleph1, c = aleph2).** If K refutes I in RO
+(d) *Addendum on the proof side.* **Lemma 10 (PROVED HERE; p > aleph1, c = aleph2).** If K refutes I in RO
 form, some countable I has T_I with a point of character c. *Proof.* Otherwise every T_I is sequentially compact by
 (c6)(1), and the tower argument of (c6)(2) with J = omega1 makes K sequentially compact; an infinite sequentially
 compact space has a nontrivial convergent sequence. QED (In (c6)(1) only character < p was used; here every
@@ -265,11 +257,9 @@ applies again, giving D_1 inside J, and so on; an irreducible closed part of the
 counterexample in RO form over omega1 minus (D u D_1 u ...) (by compactness the intersection maps onto that cube). Nothing forces the first case to occur, and the first case gives only Theorem 9, not a
 contradiction.
 
-**End of (d): 03:01:24.**
-
 ## 4. The other side: a ZFC construction of a counterexample from not CH alone
 
-**Start 03:01:34.** Since SL (s < c, s < aleph_omega) gives not I, a ZFC proof of "not CH implies not I" would have to
+Since SL (s < c, s < aleph_omega) gives not I, a ZFC proof of "not CH implies not I" would have to
 construct a counterexample when s = c > aleph1 (or s >= aleph_omega), with no further hypothesis.
 
 (z1) *What not CH supplies (PROVED HERE).* The measure criterion 4.3 of property-I-2.md needs |B_0| < c and fewer than
@@ -284,11 +274,11 @@ colours as in 4.3. Under CH this form is not available (B_0 would have to be cou
 RO(2^{omega1}) splits a single point: the split set of b is the boundary of the regular open set b, which is a
 cylinder over the boundary of b in 2^{supp b}, nonempty and of size 2^{aleph1}. (ii) Cylinders over single points
 occur: for countable S enumerated as (s_m), z in 2^S, M inside omega infinite and coinfinite, let
-b(S,z,M) = {w : Delta(w|S, z) is in M}, Delta the first m with w(s_m) different from z(s_m). It is a union of
-cylinders, its closure adds exactly C(S,z) = {w : w|S = z} (each set {Delta = m} is clopen), so it is regular open
+b(S,z,M) = {w: Delta(w|S, z) is in M}, Delta the first m with w(s_m) different from z(s_m). It is a union of
+cylinders, its closure adds exactly C(S,z) = {w: w|S = z} (each set {Delta = m} is clopen), so it is regular open
 with boundary C(S,z). (iii) *Killing one sequence.* If x_n -> x in St(B_a), with distinct images y_n -> y in
 2^{omega1}, choose a countable S such that the y_n|S are distinct and different from y|S, and pass to a subsequence
-with distinct values Delta(y_n|S, y|S). With M = {Delta(y_n|S, y|S) : n in A}, A infinite and coinfinite, the set
+with distinct values Delta(y_n|S, y|S). With M = {Delta(y_n|S, y|S): n in A}, A infinite and coinfinite, the set
 b(S, y|S, M) contains y_n for n in A and misses it for the other n, so no lift of (x_n) converges. Sequences with
 eventually constant images (inside one fibre) are killed as well (PROVED HERE): pass to a subsequence with pairwise
 disjoint clopen neighbourhoods c_n in B_a of the x_n (possible for distinct points converging to x, choosing c_n
@@ -317,7 +307,7 @@ or at least every sequence of the final space, at some stage. A sequence of the 
 ultrafilters of B; it is determined by its projection to X_a only for large a, and the number of candidates at stage
 a is |X_a|^omega, which can be 2^{aleph1} > c in ZFC + not CH (for example in the row with 2^{aleph1} = aleph4 of
 property-I-5.md, section 1.2). So the construction would have to kill sequences without listing them, as
-Dow-Shelah do under b = c with a dominating-function argument (PUBLISHED, read in an earlier parcel at the level of
+Dow-Shelah do under b = c with a dominating-function argument (PUBLISHED, read at the level of
 the statement). s = c gives d = c (s <= d); whether s = c > aleph1 is consistent with b < c and
 2^{aleph1} > c together I have not checked, so I do not claim that the bookkeeping fails in the frame s = c.
 
@@ -352,7 +342,7 @@ all stages are countable, which is why the CH construction works. I have no sing
 uncountable character, and without it the colouring of (ii) is lost.
 
 (v) *A restriction on where kills are needed (PROVED HERE).* If a point t' of a compactum has a decreasing
-neighbourhood base (U_xi : xi < omega1), no sequence of points different from t' converges to it: each such point
+neighbourhood base (U_xi: xi < omega1), no sequence of points different from t' converges to it: each such point
 t'_n lies outside some U_{xi_n}, and U_zeta, zeta the supremum of the xi_n, contains none of them. So the kills of
 (iii)-(iv) are needed only at limit points whose character is not carried by such a tower; points split cofinally
 often along a chain of cofinality omega1 need not have such a base, and I have not determined which points of the
@@ -379,10 +369,10 @@ not of its part inside G, and it can occur as soon as the branch has infinitely 
 
 (vii) *Why uncountable character cannot be avoided when t > aleph1 and cf(c) > omega1 (PROVED HERE).* Consider a
 chain construction as in (ii) which succeeds (the final space has no convergent sequence), with single-point kills.
-Let (t_n : n in J_0) converge at some stage. Recursively, let xi_{e+1} be the first stage after xi_e at which the
+Let (t_n: n in J_0) converge at some stage. Recursively, let xi_{e+1} be the first stage after xi_e at which the
 current limit of the lifts along J_e is split (it exists, as the final space has no convergent sequence), and let
 J_{e+1} be an infinite part of J_e lying on one side of that split; at limits e < omega1 take a pseudointersection.
-By t > aleph1 the tower (J_e : e < omega1) has an infinite pseudointersection J*. Let a be the supremum of the xi_e,
+By t > aleph1 the tower (J_e: e < omega1) has an infinite pseudointersection J*. Let a be the supremum of the xi_e,
 of cofinality omega1, and a < c since cf(c) > omega1. The lifts along J* converge at every stage below a to the point
 of the branch, hence at stage a to its limit t*. t* has uncountable character: a countable base at stage a comes
 from some stage xi_0 < a, and a later split of an ancestor of t* has both sides accumulating at that ancestor, so a
@@ -402,18 +392,5 @@ character at stages of cofinality omega1 (z6 (iv)); the reduction (z6 (i)) needs
 the bookkeeping when 2^{aleph1} > c (z4), which is not shown to occur together with s = c. By (z6) (vii), when
 t > aleph1 and cf(c) > omega1 the single-point kills necessarily meet limit points of uncountable character. None of
 these points uses CH in a way that not CH could replace, and no construction from not CH alone was found.
-
-**End of section 4: 03:10:43.**
-
-## 5. Recorded time
-
-* "I holds in some universe without CH" (proof side), in this file: (a) 02:33:39-02:35:16 and 02:47:40-02:50:58;
-  (b) 02:51:03-02:53:53; (c) 02:53:53-02:58:19; (d) 02:58:48-03:01:24. Total about 15 minutes. Between 02:35:16 and
-  02:47:40 the work was interrupted by the referee's message and by reading property-I-check-5.md; that interval is
-  not counted. Together with the 17.7 minutes of property-I-5.md, 2.2, this side has about 33 minutes in all; this file alone has
-  only 15 of them.
-* "Not CH implies not I" by a ZFC construction (counterexample side): 03:01:34-03:10:43, section 4, about 9 minutes:
-  **short of the 10 minutes asked**, by about one minute.
-* All stamps are tool stamps and include writing. No value of I results, and values-I.yaml is unchanged.
 
 This file was written by Claude (Anthropic's AI model).

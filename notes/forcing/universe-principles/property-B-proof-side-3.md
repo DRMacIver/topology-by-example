@@ -1,4 +1,4 @@
-# Property B, proof side, third manuscript
+# When B holds, part 3
 
 Question: extend the method of cells 10 and 12P (plain, no Souslin tree) to the other countable support rows; above all the transfer of J. Notation and marks as in `property-B-proof-side-2.md` ("file 2"); file 1 is `property-B-proof-side.md`. The file was checked in `property-B-check-4.md` ("check 4"). Two proofs were wrong there and are repaired here: Miller's partition posets in 1.4 (ii), and the third step of 1.4 (iv). I wrote the repairs of check 4 into the text as their second reader and agree with both; see section 8. No claim is made that anything is new.
 
@@ -110,21 +110,6 @@ Two ways. *(a) Keep a ground tree S through the iteration.* One needs that for N
 Corrections to file 2: 2.3 (b) says that the transfer of J stops for Laver and Mathias because "the set of x not excluded by a pure extension is not closed". That set is closed; what fails is that it may meet W (4.1 above). The sources: `notes/forcing/universe-combinations.md`; Dow and Eisworth, arXiv 1409.0579 (read).
 
 The records are in `values-B-proof.yaml`.
-
-## 7. Time log (UTC, 23 December 2026)
-| Clock | Work |
-|---|---|
-| 02:02:41-02:08:40 | reading the tables; attempts 4.2, 4.3, 4.1 and others, in thought, in one run (single times not recorded) |
-| 02:08:40-02:14:52 | reading the descriptions of the iterands and Dow-Eisworth again; the game (G), 1.3; a first version of section 2; 4.4 |
-| 02:14:52-02:16:00 | writing sections 1-6 |
-| 02:16:00-02:17:25 | reading my own first proof in section 2 again; it used wrongly that an intersection of separable sets of the filter is separable; withdrawn |
-| 02:17:25-02:19:58 | check 3 read; Lemma 2.2 for joint promises; repairs of file 2; records |
-| 02:19:58-02:21:45 | proof of 2.3 found and written; stop 2.5 |
-| 02:21:45-02:25:14 | cell 9: Q_Y read in the library, 1.4 (vi) (stop); wide trees with Miller forcing, 1.5; 2.3 read again; 4.2 once more with 2.3, same stop |
-| 02:25:14-02:26:10 | 1.5 read again and corrected in wording; 4.4, second form |
-| 02:26:10-02:27:27 | joint form of 2.3 (a) tried again, no progress; section 5 (a) |
-
-From 02:02:41 to 02:27:27, repairs of file 2 and records included; this is less than the 30 minutes asked for the question. The attempts were not all timed separately.
 
 ## 8. Check 4 and its repairs
 Check 4 finds all other claims of sections 1-3 correct; it reads 2.3, so Eisworth 2006 is not needed. *Repair 2.1 (big families):* I went through it. The point is that a node of the block l is in Sigma at every move after l, so the second half z_b always serves it; and the stem of r' determines its move because the blocks are disjoint. I agree. *Repair 2.2 (partition posets):* I agree. The pieces are disjoint, so a piece containing a cone of T* contains the kept branch there and is K(x_R); this is used. For the last step one needs a branch of r which is not kept; there is one because r is perfect. *CH and diamond in 3.1* are as in check 4, 3.6 (CH before omega2 by the pic; the reals of V_g are those listed before g for a club of g). In 3.1 the partition poset of cells 11 and 12 is the one for a single partition; for cell 12 use the one step lemmas named in check 4, 2.2.

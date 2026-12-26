@@ -1,11 +1,7 @@
-# Axioms, part 11: Tr true in cell 4 and in the Q rows
+# Tr in cell 4 and in the rows with a Q-set
 
-Parcel `axioms`. Read with `axioms-8.md` (Theorem T'), `axioms-9.md` 3-4, `axioms-check-8.md` 3 (Report 8), `axioms-check-10.md`,
-`axioms-check-16.md`. Labels as in BRIEF.md. Second reader: axioms-check-22.md ("Report 22"). **Its repairs were written into this file by that reader** and are marked [Report 22]: clause (R1*) in place of (R1), a new proof of Lemma 2.3, the rounding and the names in 2.6 (ii). The old clause and proof are kept in 2.3a.
-
-## 0. Log
-
-* 03:42:53 start of the round (reading); 03:43:23 Question 1 (library `FiniteNorm`).
+Read with `axioms-8.md` (Theorem T'), `axioms-9.md` 3-4, `axioms-check-8.md` 3 (Report 8), `axioms-check-10.md`,
+`axioms-check-16.md`. Labels as in the [README](README.md). Second reader: axioms-check-22.md ("Report 22"). **Its repairs were written into this file by that reader** and are marked [Report 22]: clause (R1*) in place of (R1), a new proof of Lemma 2.3, the rounding and the names in 2.6 (ii). The old clause and proof are kept in 2.3a.
 
 ## 1. Question 1: Tr in cell 4, power and plain
 
@@ -65,7 +61,7 @@ means b of the nu^((l)) show that for large l the tails from l on add at most ep
 The union q+ forces all p_n into G. Each partial sum of S_(e_i)(nu^i, t) is a partial sum of S_(e_i)(nu^(i,n), t) for some n, so it is at most the value at the entry of i plus eps. QED
 
 **(N'3)** If V satisfies CH and P is an iteration of length omega2 as in Theorem T' whose iterands satisfy (L) or (B), then cov(M) = aleph1. *Proof.* Let g be a name of a member of prod X_j and p a condition. Take M containing both, t in V escaping M, and q as in (N'2). q forces that t
-escapes M[G]. The point masses of g form a weight. So g(j) = t(j) only finitely often. Hence the sets {g : g(j) differs from t(j) for almost all j}, t in V, are aleph1 meagre sets which cover prod X_j. QED
+escapes M[G]. The point masses of g form a weight. So g(j) = t(j) only finitely often. Hence the sets {g: g(j) differs from t(j) for almost all j}, t in V, are aleph1 meagre sets which cover prod X_j. QED
 
 *Who satisfies (L).* `fkPoset`: LEAN `fkPoset_localizes` (all widths c with P(j) <= c(j)^e for some e, all bounds which are iterated exponentials of k_j) and `exists_slim`. Silver forcing: the Laver property (LEAN `supplies_silver_hasLaverProperty`). R adds no reals.
 
@@ -81,8 +77,6 @@ Ground model L[Add(omega1, omega3)]. Countable-support iteration of length omega
 * Plain rows: Proposition C of Report 8 and axioms-check-16 3.3.
 
 So **Tr holds in cell 4 power T, power S, plain T, plain S** (PROVED HERE, relative to Theorem T').
-
-* 03:51:10 Question 1 written (sections 1.1-1.3). 03:51:10 Question 2 begun.
 
 ## 2. Question 2: the Q rows
 
@@ -124,7 +118,7 @@ So **Theorem T' holds for iterations of posets which keep good models and satisf
 
 ### 2.3 Two-sided codings do not have (E); a one-sided coding poset
 
-*Correction of my first version of this section (written 03:58, withdrawn 04:03 after `date` 04:02:53):* I had used posets whose generic set D almost contains the graph of x_l for l in Y and is almost disjoint from it otherwise. These do **not** have (E).
+I had used posets whose generic set D almost contains the graph of x_l for l in Y and is almost disjoint from it otherwise. These do **not** have (E).
 Let l in Y, l' not in Y, both outside M, and suppose no real of M separates the two graphs. Then A = graph x_l cup graph x_l', z = graph x_l is a pair which escapes M, while D captures it below *every* condition.
 The same difficulty for the two-sided posets C_Y of `BoundedQSet` was found independently, and repaired, in axioms-check-17.md: with a *branching* tower M separates the rows, (E) holds, and the four entries of axioms-9 for cells 11 and 11P stand. Here I change the coding instead of the family.
 
@@ -133,7 +127,7 @@ is i instead of j, while P(j), C(j), labels(j) stay. As i <= j, all estimates (`
 (R0) for l not in Y: at almost all levels j in T, at every node some label d has x_l(j) not in u_d;
 (R1*) [Report 22] for l in Y: every branch of the tree has infinitely many nodes s, |s| = j in T, at which x_l is *possible*, that is, x_l(j) is in u_d for some label d of s.
 By Koenig's lemma (R1*) says: for each m there is m' > m such that each branch has a node of length in [m, m') at which x_l is possible. The full tree satisfies (R1*); it passes to the part of a tree above a node, and it is kept when conditions below the parts above finitely many nodes of one length are glued (LEAN `Decide.lean`, `exists_glue`).
-The generic branch gives D = {(j, p) : j in T, p in u_(d(j))}. By density (Lemma 2.3) D meets the graph of x_l in an infinite set iff l is in Y. So, if all Y are treated, each subset of the set of these graphs is a relative G_delta, and there is an uncountable Q-set. (As in LEAN `RandomGuess/CodeQSet.lean`.)
+The generic branch gives D = {(j, p): j in T, p in u_(d(j))}. By density (Lemma 2.3) D meets the graph of x_l in an infinite set iff l is in Y. So, if all Y are treated, each subset of the set of these graphs is a relative G_delta, and there is an uncountable Q-set. (As in LEAN `RandomGuess/CodeQSet.lean`.)
 
 *Facts about creatures used.* (F1) One unit pays for colouring with C(j) colours, two for prescribing few points (LEAN `System`). A subset obtained by finitely many such operations has at least the part w(j)^(-1/2) of the labels, for large j. (F2) If D has norm n + 1 at the i-th level then D contains some D1 of norm n in which each pattern on at most i points outside the fixed points has at least **3/4** of the expected share. *Proof.* As `Uniform.exists_evenlyRich`, with 3/4 for 1/2: if a pattern on b <= i points has less than 3/4 of its share, some
 other pattern on the same points has more than (1 + 2^(-i-2)) times its share, and near-uniformity costs a factor 1 + 2^(-i-4), so the density still increases by the factor 1 + 2^(-i-3) used there. (F3) If D1 is as in (F2) and D' is a subset of D1 with |D1 minus D'| <= 2^(-i-3)|D1|, then D' has norm n - 1 (n >= 1) **and the same fixed points as D1**. *Proof.* Each pattern keeps at least 3/4 - 1/8 of its share, so D' is evenly rich outside the fixed points of D1;
@@ -173,7 +167,7 @@ For l in a, x_l(j) is in K_j for almost all j, so by "late n" (n late also for t
   Every l is thus in order: (R0) and (R1*) hold for q. The tiny removals for the names of weights are made in D'(s) too. So q is a condition, M-generic, M[G] is good, and each extension of q has an extension refuting z for (e', k), for each requirement. QED(b)
 *(c).* Let S be a Souslin tree, z_0, z_1, ... its nodes of height delta. The step for z_n (LEAN `Souslin.lean`: a condition of M is extended in M, with the same nodes up to a level, so that all late nodes put z_n into the named set) depends on the branch b below z_n, which is not in M. But b is M-generic for S, and S adds no new sequences of length omega. So the sequence of candidates (over n), which is in M[b], is in M. Hence the above applies. QED
 
-**Corollary 2.5.** In every iteration of posets which keep good models, over GCH, cov(M) = aleph1. *Proof.* For g in prod P(j) take a good M with g in M[G], M[G] good. The point masses of g form a weight, so g(j) is not in K^delta_j, hence differs from x_delta(j), for almost all j. So the aleph1 meagre sets {g : g eventually different from x_delta} cover. QED
+**Corollary 2.5.** In every iteration of posets which keep good models, over GCH, cov(M) = aleph1. *Proof.* For g in prod P(j) take a good M with g in M[G], M[G] good. The point masses of g form a weight, so g(j) is not in K^delta_j, hence differs from x_delta(j), for almost all j. So the aleph1 meagre sets {g: g eventually different from x_delta} cover. QED
 
 ### 2.4 Cell 9, Q T and Q S: Tr holds (PROVED HERE)
 
@@ -212,8 +206,6 @@ Over L: Silver on E1, random on E2; elsewhere, cofinally often: Mathias forcing;
   *(iii) End.* If p forces that g is as described, take M good containing all names, x in X minus M, and q as in (i), (ii). The point masses of g form a weight, so g(m) = t(m) only finitely often. Contradiction.
 * ~Pa: d > aleph1. t = aleph1 (t <= cov(M) here: LEAN `CreatureTower/Covering.lean`). c = aleph2 = 2^aleph1. Souslin trees: LEAN for Mathias forcing; 2.4; R in the S row.
 
-* [Report 22] The repairs in this file were entered at 04:25:26 by the author of axioms-check-22.md.
-
 This poset with "place parameter i at the i-th level of T" is the reason why no tower of sets T is needed here, unlike in the library.
 
 ### 2.7 Not reached: 6B Q; 10; 12, 12P (unfinished work)
@@ -244,11 +236,5 @@ variants:
 - {id: tr-axioms11-cell2B-qset-souslin, values: '~BN, ~C, ~Co, C2, ~TC, Tr, ~PF, ~R, ~D, Hu, Me, M, Z, ~Pa, ~X, ~E, O', kind: paper, source: 'axioms-11.md 2.6: Silver, random, Mathias and one-sided coding along Mathias reals'}
 ```
 The entries for cells 11 and 11P with a Q-set are those of axioms-9 as repaired in axioms-check-17.md; nothing is changed there.
-
-## 4. End log
-
-* 03:58:16 first version of section 2 finished. 04:02:53 the error in 2.3 (two-sided coding) corrected: 2.3 and 2.4 (Prop.) rewritten, the count in 2.6 (ii) repaired. 04:06:07 axioms-check-17.md read, the remarks on cells 11 and 11P corrected.
-* 04:06:43 end. The ten value strings were parsed and matched with the rows of `none.py Tr`: each settles one row which had only the value false.
-* No Lean build, lint, tests, web search or memory notes were used. No other file of the repository was changed.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

@@ -1,4 +1,4 @@
-# Referee report on `property-B-proof-side-11.md`: FP, SA, J and B in the exact rows 11P Q, 12P Q, 2B Q, 6B Q, 10 Q
+# Report on `property-B-proof-side-11.md`: FP, SA, J and B in the exact rows 11P Q, 12P Q, 2B Q, 6B Q, 10 Q
 
 Material: the manuscript in full; `property-B-proof-side-10.md`, `-7.md`; `property-B-check-20.md`, `-13.md`. Lean: section 6; there READ means that I opened the declaration. File 7, 10 and the earlier checks are taken as confirmed. No build, no paper opened.
 
@@ -95,7 +95,7 @@ So q is a condition. Every node of q lies in the cone of a state of each later s
 The requirements for a further iterand are the fields of `IsCompanion`: pic, `SystemSteps` for all systems of the ground model, and the size of the names. `steps_totallyProper` (hypothesis `TotallyProper` only) gives the second for Q * P and R. The third belongs to the formal bookkeeping and holds on paper, as in check 10. `CodingGround.last_model` works for any companion and gives the Q-set, b = s = non(M) = cov(M) = aleph1 and c = 2^aleph1 = aleph2; it uses GCH in the ground, which is compatible with diamond on S. d > aleph1 by Miller reals; so ~Pa.
 
 ## 5. Search for a contradiction: none found
-* *Tool* (`tools/universe_rows.py`, all four levels): each of the five assignments is exactly one row; with C2, J, SA it is consistent, and B is then forced. J is not forced by SA. A is not decided.
+* *Tool* (`topology_by_example.universes`, all four levels): each of the five assignments is exactly one row; with C2, J, SA it is consistent, and B is then forced. J is not forced by SA. A is not decided.
 * *J is recorded as false* in other models of all five rows. Judging by their names and by the entries with UT, these are models in which a tower is uniformised or coded, and UT => ~J; I did not open their sources. The posets here do not separate: Z_Y, L_Y, L_{Y,T}, L^m_Y and also RG_Y decide membership in Y by "finite" against "infinite" ("the branch takes the value x_i[j] infinitely often exactly for i in Y"). So 4.3 is plausible for the library's own poset, and the observation of the manuscript, that 10 Q needs no new coding poset, is right.
 * *The rows themselves* have Lean models with a Q-set and no Souslin tree. The cardinals are not in question.
 
@@ -128,7 +128,5 @@ Statements, and proofs where they are named above. Below `lean/TopologyByExample
 | 10 Q | ~BN ~X D ~C ~Hu Me ~R ~M ~E ~Z ~Co O ~Pa |
 
 *Entries added to* `values-B-proof.yaml`: `one-sided-lines-Q-noTree-B` (12P Q), `one-sided-lines-wide-Q-noTree-B` (11P Q), `mathias-tower-labels-Q-noTree-B` (2B Q), `measured-labels-laver-Q-noTree-B` (6B Q), `random-guess-miller-Q-noTree-B` (10 Q). With C2, J, SA, B; A is not known.
-
-Times (`date`, UTC, 23 December 2026): start 04:47:26, report written 04:55:28.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

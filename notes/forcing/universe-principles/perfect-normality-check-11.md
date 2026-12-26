@@ -1,6 +1,6 @@
-# Check of perfect-normality-10.md, part 2: sections 1, 3 and 4
+# Report on perfect-normality-10.md, part 2: sections 1, 3 and 4
 
-Independent reading, begun 03:19:25 UTC on 23 December 2026 (`date`). Nothing was compiled. Files written: this one, and four entries of `values-perfect-normality.yaml`.
+Independent reading. Nothing was compiled. Files written: this one, and four entries of `values-perfect-normality.yaml`.
 "Read" means that the source was read here, in the repository; "from memory" means a published fact that was not looked up.
 Section 2 of the paper was read by the first referee (`perfect-normality-check-10.md`); I use its results 2.1 and 2.2.
 

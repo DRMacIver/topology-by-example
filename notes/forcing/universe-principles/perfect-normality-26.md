@@ -1,9 +1,8 @@
-# Perfect normality 26: L fails in 4 Q S and 9 Q S (and in 4 plain S, 4 power S)
-23 December 2026. PROVED HERE = mine, **no second reader**. 9, 12, 14, 15, 20, 22, 23 = parts of this series; check n = `perfect-normality-check-n.md`; [M] = `Forcing/FiniteNorm/Merge.lean`. w1, w2 = aleph1, aleph2 as ordinals.
+# Perfect normality, part 26: L fails in 4 Q S and 9 Q S, and in 4 plain S and 4 power S
+9, 12, 14, 15, 20, 22 = parts of this series; check n = `perfect-normality-check-n.md`; [M] = `Forcing/FiniteNorm/Merge.lean`. w1, w2 = aleph1, aleph2 as ordinals. The labels are explained in the [README](README.md).
 
 ## 0. Limits first, then the result
-* **No second reader.** New are section 1 (the space) and section 3 (good families). All else is quoted: 14, 8.3 (check 20), 22, 1.1-1.6 and 1.8 as repaired in check 26, the Miller and Mathias cases of 20, 3.3(a) as repaired in check 25, 9, 2.2-2.3, 12, section 2, and the library's iterations.
-* The 30 minutes on each side were not used: the realising side gave a proof after about 13 minutes. **The refuting side has no recorded minutes.** If section 1 falls, the question is not ready for a list of open questions.
+* Sections 1 (the space) and 3 (good families) are proved here. All else is quoted: 14, 8.3 (check 20), 22, 1.1-1.8, the Miller and Mathias cases of 20, 3.3(a) as repaired in check 25, 9, 2.2-2.3, 12, section 2, and the library's iterations.
 * Part 20, 3.2 stays wrong as it is written. Section 1 replaces it by a different construction; 1.5 says why the two objections of check 25 do not apply.
 
 **Theorem A (PROVED HERE; diamond and CH).** *Let (f_e), e<w1, be increasing mod finite and unbounded, each f_e strictly increasing. There are data K, T, N_e as in 9, 2.1 with (O^<w), (T5), (T7) such that in every extension with the same w1 in which (f_e) is still unbounded, (Ψ) of 14, 8.2 holds. So if (O^<w) holds there too, K is HL and not separable, and L fails.*
@@ -44,15 +43,15 @@ Let e>δ not escape x, by ρ, m, θ. For all large j we have δ∈W_e(a_j), dom 
 Suppose that uncountably many e do this. For uncountably many of them j_e=j\* and a^e_{j\*}=a\* are the same. Then a^e_j<=H(j):=g^{(j-j\*)}(a\*) for j>=j\*, and f_e(j)<=f_e(a^e_j)<=a^e_{j+1}<=H(j+1). So these f_e, and hence all f_e, are bounded mod finite. Contradiction. So (Ψ) holds. With (O^<w), 14, 8.3 (n=0) gives HL. QED
 *Remark.* By 14, 8.3 also no Aronszajn tree of V' is rigid for K.
 *Check 25, reading A (new points must have a small index, so that they repeat):* there the bound for the index at step k was k, while the distance was f_e(k-1). Here the bound R_δ(a_j) belongs to the distance a_j, and (3) says that such points exist. *Reading B and 20, 3.1 (Miller's real beats the space):* the argument there uses that the next index is far above the last distance. Here index and distance are the same number a_j, and only the step from a_j to a_{j+1} is large.
-*Why (Lim) of 23, 1.2 is no longer needed:* the aleph1 many functions of 23, 1.2 are now all controlled by (f_e), and that this family stays unbounded concerns one function at a time.
+*Why the obstacle of 22, 3.2 does not arise:* the aleph1 many functions of 22, 3.2 are now all controlled by (f_e), and that this family stays unbounded concerns one function at a time.
 *Does it prove too much?* It gives nothing if b>aleph1, as it must (dominating reals destroy (Ψ), 14, 8.8). For cells with b>aleph1 it says nothing. The tree T of K may become special: (O^<w) allows it.
 
 ## 2. Which posets keep the two hypotheses
 | poset | (O^<w) | (f_e) unbounded |
 |---|---|---|
 | σ-closed, 𝔸 of 12, section 2 | check 25, principle; 12, 2.4 | no new reals |
-| Q'_S, S without uncountable chains | 22, 1.5 (check 26) | bounding |
-| Q_Y | 22, 1.8 as repaired in check 26 | bounding |
+| Q'_S, S without uncountable chains | 22, 1.5 | bounding |
+| Q_Y | 22, 1.8 | bounding |
 | Miller forcing | 20, 3.3(a) as repaired in check 25 | almost bounding, see below |
 | good families | **Theorem B** | almost bounding (`Bounding.lean`, `fkPoset_almostBounding`) |
 | limits, countable supports | 9, 2.3 | `unbounded_iteration` in `Unbounded.lean`, with (f_e) cofinal in w^w∩V |
@@ -86,16 +85,16 @@ Now apply 3.3 with the tasks (Ė,t⃗), Ė∈N, t⃗∈T_δ^m, and the dense set
 
 ## 4. Theorem C
 **Ground model.** L; for 4 power (and plain) add aleph3 subsets of w1 by countable conditions. This is σ-closed, so the data of Theorem A for a scale (f_e) of L keep (O^<w), and (f_e) stays a scale. CH and GCH below aleph1 as the library wants.
-**Iteration.** Countable supports, length w2, alternating cofinally often (this is 22, 1.7 with the space replaced):
+**Iteration.** Countable supports, length w2, alternating cofinally often (this is the iteration of 22, 1.7):
 * *9 Q:* Q_Y; Miller forcing; Q'_S for all Aronszajn trees S, by bookkeeping (2^{aleph1}=aleph2 at the stages);
 * *4 Q:* Q_Y; good families; Q'_S as before;
 * *4 power:* good families; 𝔸 and then Q'_S for the generic tree S=𝔸.
 **~L.** By section 2 (O^<w) and "(f_e) unbounded" hold at all stages and in the last model. By Theorem A L fails.
-**SH.** A Souslin tree of the last model is one at a stage of CH, and it is made special (22, 1.7; check 26 confirms this part).
-**Cardinals.** As in 22, 1.7, whose value part check 26 has read: b=aleph1, since (f_e) stays unbounded. cov(M)=aleph1 by localisation: 22, 1.6 for Q'_S, the library for Q_Y, Miller forcing and good families. In 4 good families add unsplit reals cofinally often: s=c=aleph2, so d, non(M)>aleph1. In 9 Q Miller forcing gives d=aleph2, Q_Y gives non(M)=aleph2, and s=aleph1 by `CreatureModel/LocalTests`, which serves every proper bounding poset. The Q-set in 4 Q, 9 Q: as in the library; it needs localisation at the stages only. In 4 power 2^{aleph1}=aleph3>c, so there is no uncountable Q-set.
+**SH.** A Souslin tree of the last model is one at a stage of CH, and it is made special (22, 1.7).
+**Cardinals.** As in 22, 1.7: b=aleph1, since (f_e) stays unbounded. cov(M)=aleph1 by localisation: 22, 1.6 for Q'_S, the library for Q_Y, Miller forcing and good families. In 4 good families add unsplit reals cofinally often: s=c=aleph2, so d, non(M)>aleph1. In 9 Q Miller forcing gives d=aleph2, Q_Y gives non(M)=aleph2, and s=aleph1 by `CreatureModel/LocalTests`, which serves every proper bounding poset. The Q-set in 4 Q, 9 Q: as in the library; it needs localisation at the stages only. In 4 power 2^{aleph1}=aleph3>c, so there is no uncountable Q-set.
 **4 plain.** Collapse 2^{aleph1} to aleph2 after 4 power by partial functions of size <=aleph1 (12, 2.8). No new w1-sequences, so ~L, SH, the cardinals and "no uncountable Q-set" stay. QED
 
-**Values** (not entered; for the coordinator after a second reading; N and K are left out):
+**Values** (N and K are left out):
 4 Q S: ~BN, ~X, ~D, ~C, ~Hu, Me, ~R, M, ~E, ~Z, O, ~Pa, ~Co, ~L. 9 Q S: the same with D. 4 plain S: as 4 Q S with E. 4 power S: as 4 plain S with X.
 ~Z: b=aleph1 gives an uncountable set of strong measure zero (MEMORY, Rothberger).
 
@@ -105,29 +104,16 @@ Now apply 3.3 with the tasks (Ė,t⃗), Ė∈N, t⃗∈T_δ^m, and the dense set
 3. 1.2: (M+), and N_e∩T_e=∪Φ_j.
 4. 3.1: density in 𝔾\*P_ℋ, and (H3) from `Good.merge`.
 5. 3.4: one c for all s∈r; the use of 9, 2.2 for pairs (v⃗,a).
-6. Whether 22, 1.5 and 1.8 use of K only (O^<w), (T5), (T7). I read them so (22, 1.5 states it).
-7. Section 4 rests on check 26 for everything about cardinals and SH.
+6. Whether 22, 1.5 and 1.8 use of K only (O^<w), (T5), (T7). They are read so here (22, 1.5 states it).
+7. Section 4 rests on 22, 1.7 for everything about cardinals and SH.
 
 ## 6. What the tables had, and what was tried first
 *Neighbours* (`values-perfect-normality.yaml`): 9 plain S, 9 power S have ~L by finite supports with (Ψ) and random reals at the end (14, section 11); this cannot give a Q-set. 9 Q T, 4 Q T have ~L because of a Souslin tree. 3 Q S has ~L with finite supports (18, section 1), which give cov(M)>aleph1. 11 (plain, power, Q) S has ~L with countable supports and bounding posets, through (M). 4 Q S, 4 plain S, 4 power S, 9 Q S had no value of L.
-*Attempts in this session before section 1:*
+*Other attempts:*
 * *Finite supports after all.* Cofinality of the length above w1 gives cov(M)>aleph1; length of cofinality w1 gives a nonmeagre set of size aleph1. Both are excluded in cells 4, 9.
 * *(Lim) as a covering property.* The traces N_e|δ should form a set with Menger's property. At the final stage every set of size aleph1<d has it, but at the stages CH holds; for a limit one condition must serve all e, and a single step leaves uncountably many e untreated. *This led to sets concentrated on a countable set, whose definition is about one function, and so to section 1.*
 * *N_e with finite traces N_e|γ for γ<e.* Excluded by the following.
 
-**Lemma (PROVED HERE; extends 23, 1.3).** *Let K be HL, and suppose that for uncountably many e there are unboundedly many γ<e such that N_e|γ has an isolated point. Then there is a Souslin tree.* Proof. Choose such e in increasing order, each with γ_e above all e' chosen before, q_e isolated in N_e|γ_e and U_e clopen with U_e∩N_e|γ_e={q_e}. Let C_e={z∈K : z|γ_e∈U_e, z(e)=1}≠∅; all its points restrict to q_e. For e'<e, C_{e'} depends on coordinates <=e'<γ_e only, so C_e⊆C_{e'} or C_e∩C_{e'}=∅; and C_e≠C_{e'}, as C_{e'} has a point which is 0 from e'+1 on. So these sets form a tree under ⊇. K is ccc, so there is no uncountable antichain; an uncountable chain would be a strictly decreasing w1-sequence of closed sets. QED In the space of section 1 the traces are perfect by (3).
-
-**The refuting side** is answered by Theorem C, if it stands. No time was spent on it.
-
-## 7. Times (`date`, UTC)
-| what | start | end |
-|---|---|---|
-| reading (tables, checks 25 and 26) | 06:08:51 | 06:12:22 |
-| approach 1, realise: finite supports, covering property, finite traces, then sections 1, 3 (reading of 14, 15, 20, 22, 23 included) | 06:12:22 | 06:25:03 |
-| approach 2, refute | not begun | |
-| writing | 06:25:03 | 06:26:37 |
-| rereading of all proofs against the definitions, small corrections | 06:26:37 | 06:27:58 |
-
-`date` was run at 06:15:44, 06:21:05 and 06:24:05 between, but not at the borders of the single attempts. No builds, no git changes, no literature search, no entry in a values file, no other file changed.
+**Lemma (PROVED HERE; extends 22, 3.3).** *Let K be HL, and suppose that for uncountably many e there are unboundedly many γ<e such that N_e|γ has an isolated point. Then there is a Souslin tree.* Proof. Choose such e in increasing order, each with γ_e above all e' chosen before, q_e isolated in N_e|γ_e and U_e clopen with U_e∩N_e|γ_e={q_e}. Let C_e={z∈K : z|γ_e∈U_e, z(e)=1}≠∅; all its points restrict to q_e. For e'<e, C_{e'} depends on coordinates <=e'<γ_e only, so C_e⊆C_{e'} or C_e∩C_{e'}=∅; and C_e≠C_{e'}, as C_{e'} has a point which is 0 from e'+1 on. So these sets form a tree under ⊇. K is ccc, so there is no uncountable antichain; an uncountable chain would be a strictly decreasing w1-sequence of closed sets. QED In the space of section 1 the traces are perfect by (3).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

@@ -1,4 +1,4 @@
-# Universe principles, axioms parcel, round 14: Tr in cell 10 and in 6B Q
+# Tr in cell 10, and in cell 6B with a Q-set
 
 Labels: PROVED HERE (one author, no second reader), PUBLISHED (read here), MEMORY (published, not read here). "axioms-13" = Theorem T'' and the tree poset SP of axioms-13.md. A real g is *infinitely often equal (i.o.e.) over W in prod h* if g is in prod h and, for every t in W, a partial function in prod h with infinite domain, g(n) = t(n) for infinitely many n in dom t.
 
@@ -6,9 +6,9 @@ Labels: PROVED HERE (one author, no second reader), PUBLISHED (read here), MEMOR
 
 **Superseded in part by section 7: Tr holds in models of all six rows of cell 10 (paper proof, no second reader); the reduction of 6B Q in section 5 is wrong. Section 8: Tr also in both rows of 6B Q (paper outline, no second reader). Section 9: 8.3, 8.4 and Borel's conjecture written out, with corrections; repairs of Report 27. Section 10: repairs of Report 29 (sections 8 and 9), and a second reading of its 2.3 and 2.4. Where section 10 differs from 8 and 9, section 10 is right.**
 
-1. **The time asked for was not reached.** I worked about 20 minutes on realising Tr, about 6 minutes on refuting it (the refutation reasoning is interleaved with the other approaches and not separately clocked), and 2 minutes on 6B Q. Section 6 gives the `date` stamps. I stopped because each line ended at a step that I could neither prove nor refute.
+1. **The time asked for was not reached.** I stopped because each line ended at a step that I could neither prove nor refute.
 2. *axioms-13 5.3* "cov(M) = aleph1 is not proved, and I expect it to fail", and "I recall a theorem (MEMORY)": both are replaced by **Lemma P** (1.1): with SP the value is cov(M) > aleph1, and the cell-10 iteration of axioms-13 is excluded.
-3. *The coordinator's caution is right in general*: an i.o.e. real in a bounded product over **total** ground functions says nothing about cov(M). What makes cov(M) large is the **partial** version together with d > aleph1. SP gives the partial version (5.1 of axioms-13 works for any infinite domain).
+3. *In general* an i.o.e. real in a bounded product over **total** ground functions says nothing about cov(M). What makes cov(M) large is the **partial** version together with d > aleph1. SP gives the partial version (5.1 of axioms-13 works for any infinite domain).
 4. *axioms-13 1, the remark on the literature.* SP is **not** Shelah's splitting forcing, which I have now read in Schilhan, arXiv 2106.07511, Definition 1.2 (PUBLISHED). There each cone need only *cover* almost every coordinate (both values occur); SP asks for a *splitting node* at each late level. SP is a stronger requirement, and the published results do not transfer to it automatically. They are consistent with mine: in Schilhan's Theorem 4.1 the countable-support iteration of splitting forcing has cof(M) = aleph1 = d = non(M) < r = non(N) = c (PUBLISHED, read with its proof).
 5. **Result: neither direction settled, for cell 10 or for 6B Q.** What is proved is a list of necessary conditions for any proof of Tr by Theorem T'' in cell 10 (section 2), one candidate poset with its exact gap (section 3), and the reason why every known criterion for ~Tr fails in such models (section 4).
 
@@ -16,7 +16,7 @@ Labels: PROVED HERE (one author, no second reader), PUBLISHED (read here), MEMOR
 
 **Lemma P (PROVED HERE).** Let V satisfy CH, and let P be a countable-support iteration of length omega2 with the aleph2-chain condition and d > aleph1 at the end. Suppose that cofinally often, for every bound h of the stage model W, some later stage adds a real which is i.o.e. over W in prod h. Then cov(M) > aleph1.
 *Proof.* By Bartoszynski's characterisation (MEMORY), cov(M) is the least size of a family F of functions in omega^omega such that each g is eventually different from some member of F. Let F have size aleph1. F lies in some stage model, and since |F| < d some h in a later stage model W is dominated by no member of F, that is, A_f = {n : f(n) < h(n)} is infinite for every f in F. Take g i.o.e. over W in prod h. For each f in F, g(n) = f(n) for infinitely many n in A_f, so F is not a witness. QED
-* SP adds such reals for every h (axioms-13 5.1; the proof uses only that dom t is infinite). With Miller forcing in the iteration, cov(M) > aleph1. **SP is excluded from cell 10.** This also settles the coordinator's variants: (a) restricting SP to trees with a fixed lag or bounding function does not help, because the coding windows of 5.1 can be put as late as needed; (b) "SP and Miller with a fusion keeping the ground meagre sets covering" contradicts Lemma P.
+* SP adds such reals for every h (axioms-13 5.1; the proof uses only that dom t is infinite). With Miller forcing in the iteration, cov(M) > aleph1. **SP is excluded from cell 10.** This also settles the variants: (a) restricting SP to trees with a fixed lag or bounding function does not help, because the coding windows of 5.1 can be put as late as needed; (b) "SP and Miller with a fusion keeping the ground meagre sets covering" contradicts Lemma P.
 * The lemma does not apply when d = aleph1, so cells 12 and 12P (axioms-13) are untouched.
 
 ## 2. What an E2 poset Q for cell 10 needs (PROVED HERE, for Theorem T'' as the method)
@@ -53,16 +53,7 @@ What cov(M) = aleph1 gives directly is co-singleton slaloms (width f - 1), and n
 
 The invariant "a splits intervals over M" of axioms-11 2.4 is kept by the bounding iterands (Silver, random, and Q(T, Y), which is bounding for good M) and by Miller forcing. So 6B Q reduces to one lemma: **Laver forcing keeps "a splits intervals over M" by a fusion** (then s = aleph1 by CH, and the rest is axioms-11 2.6 with Laver for Mathias). The lemma is proved for names decided by the immediate successors of a node: keep the successors i with I^{t i} inside a, using the sequence (I^{t i})_i in M. It is also proved, by a cruder argument, for names with finitely many possible values at each n. *Point of failure:* in general the sets are decided only above nodes of positive rank. The rank argument then needs, at each node, a sequence in M of sets decided by that node's own stem, with min tending to infinity. A Laver condition cannot lengthen a stem past a splitting node, and the choices further up depend on a, which is not in M. Neutrality (axioms-8 Lemma S) is kept by Laver forcing, but not known for Q(T, Y) (axioms-11 2.7). I know no single invariant kept by all four.
 
-## 6. Log (UTC, 23 December 2026, from `date`)
-
-* 04:46:01 start; checking the caution and the first part of R1 and R2 (Lemma P, the necessary conditions): until 04:56:19.
-* 04:56:19 - 04:59:10 R2/R3 continued; 04:59:10 - 05:02:13 literature check (Shelah-Steprans slides, read; the criterion was already in axioms.md).
-* 05:02:55 - 05:03:54 refutation (section 4).
-* 05:03:54 - 05:05:36 MSP and lag variants; 05:05:36 - 05:06:50 Schilhan's paper read (Definition 1.2, Theorem 4.1, section 2).
-* 05:06:50 - 05:08:21 6B Q. 05:08:21 - 05:10:00 MSP fusion, the gap of section 3. 05:10:32 - 05:11:29 writing.
-* No Lean, no data file changed. Web searches concerned mathematics only.
-
-## 7. Second session: Tr is realised in cell 10 (supersedes the "Result" of 0.5 and section 4)
+## 7. Tr is realised in cell 10
 
 ### 7.0 Errors in the sections above, first
 
@@ -136,7 +127,7 @@ What the ranks do give (PROVED HERE): Laver forcing keeps the version for sequen
 * *(a) Mix.* [7.5 repairs and others: 9.1.] Random forcing lacks (N1), and no other stage can supply it: at cofinally many stages it gives cov(N) = c <= non(M). Each iterand must keep the ground reals nonmeagre and not null (or keep good models) by itself; only "no ties" is needed at E2 alone. MS does all of it.
 * *(b), (c)* Not needed after 7.1. `KeepsEscape` was not used; the invariant is "y stays random".
 * *Refutation.* If r = aleph1 < d then u = aleph1 (Aubrey, MEMORY), and every ultrafilter with fewer than d generators is a P-point: for f not bounded on a set of U, take g increasing, not dominated by the functions n -> min{x in B : f(x) >= n}, B in the base; then {x : x <= g(f(x))} is in U. So Tr fails by Theorem U (compare joint-values-2 5). So Tr in cell 10 needs r = c. This holds after Silver reals, so it gives no refutation, and by 7.4 none exists. Towers of functions and guessing were therefore not pursued.
-* No paragraph for the open list is given for cell 10. For 6B Q: "Is it consistent that s = aleph1 < b, cov(M) = aleph1, Borel's conjecture holds, there is an uncountable Q-set, and all automorphisms of P(omega)/fin are trivial?" Known: every single requirement but s = aleph1 is met in a model (axioms-11 2.6 with Laver forcing); block splitting cannot be the invariant.
+* For 6B Q: "Is it consistent that s = aleph1 < b, cov(M) = aleph1, Borel's conjecture holds, there is an uncountable Q-set, and all automorphisms of P(omega)/fin are trivial?" Known: every single requirement but s = aleph1 is met in a model (axioms-11 2.6 with Laver forcing); block splitting cannot be the invariant.
 
 ### 7.8 Points for a referee
 
@@ -144,13 +135,7 @@ What the ranks do give (PROVED HERE): Laver forcing keeps the version for sequen
 
 ### 7.9 Values (not written to a data file; no second reader)
 
-All six: ~BN, D, ~Hu, Me, ~R, ~M, ~C, ~Co, ~Z, C2, ~TC, Tr, ~OC, ~PF, ~O1, ~Pa; with X, E (power), ~X, E (plain), ~X, ~E (Q); ~O (T) or O (S). Checked with `tools/universe_rows.py` (level paper): no conflict, each list fixes one row, and none of these rows had a model of Tr.
-
-### 7.10 Log (from `date`)
-
-* 05:17:26 start; 05:18:50 files read again; 05:23:10 MS, the entropy argument and the refutation by small ultrafilters found; 05:23:57 - 05:24:57 the library's cell 10; 05:27:28 (E) for the coding posets and 6B Q; 05:29:18 closure and numerical test done; then writing.
-* Realising, refuting and 6B Q were worked on together, about 12 minutes in all by the clock. **The 24 further minutes on the refutation were not spent**, since the positive result makes a refutation impossible.
-* No Lean, no data file changed, no web search in this session.
+All six: ~BN, D, ~Hu, Me, ~R, ~M, ~C, ~Co, ~Z, C2, ~TC, Tr, ~OC, ~PF, ~O1, ~Pa; with X, E (power), ~X, E (plain), ~X, ~E (Q); ~O (T) or O (S). Checked with `topology_by_example.universes` (level paper): no conflict, each list fixes one row, and none of these rows had a model of Tr.
 
 ## 8. Cell 6B, Q rows: Tr is realised (supersedes section 5, 7.6 last line, and the 6B paragraph in 7.7)
 
@@ -209,7 +194,7 @@ State at an end node u: under the branch measure of p_i above u, the event av(a)
 * **Z** (Borel's conjecture): axioms-11 2.6 with Laver for Mathias reals. The tail keeps (T): Silver and Laver forcing by the Laver property, MS by 8.2 (Points), Q(T, Y) by 2.6 (ii), T being a Laver real over a model containing r. (I) is not needed there jointly.
 * ~Pa since d > aleph1. Souslin trees: MS by (Meet), the others as in axioms-11 2.6; R in the S row.
 
-List: ~BN, D, Hu, Me, ~R, M, ~C, ~Co, Z, C2, BE, ~TC, Tr, ~PF, ~Pa, ~X, ~E, with ~O (T) or O (S). `tools/universe_rows.py` (level paper): no conflict, each list fixes one row, and neither had a model of Tr. Not written to a data file.
+List: ~BN, D, Hu, Me, ~R, M, ~C, ~Co, Z, C2, BE, ~TC, Tr, ~PF, ~Pa, ~X, ~E, with ~O (T) or O (S). `topology_by_example.universes` (level paper): no conflict, each list fixes one row, and neither had a model of Tr. Not written to a data file.
 
 ### 8.6 The questions of the commission
 
@@ -220,13 +205,6 @@ List: ~BN, D, Hu, Me, ~R, M, ~C, ~Co, Z, C2, BE, ~TC, Tr, ~PF, ~Pa, ~X, ~E, with
 ### 8.7 Points for a referee
 
 1. 8.4 as a whole, above all the passage from N to N[a] in step 2 and the candidates in step 4. 2. 8.3: convergence of all numbers at once, and the Borel choice of i. 3. 8.2: the closed event and the Claim. 4. That (T) for Laver in place of Mathias reals was only stated, not written out, in axioms-11 2.7.
-
-### 8.8 Log (from `date`)
-
-* 05:32:46 start (reading the library's model of the rows begins); 05:33:34 the invariant and 8.2-8.4; 05:36:01 closure check; 05:36:30 end of the mathematical work; then writing.
-* 6B Q in earlier sessions: 05:06:50 - 05:08:21 (section 5), and a part of 05:24:57 - 05:27:28 (7.6), not separately clocked.
-* **The 30 minutes for each side were not reached:** about 4 minutes by the clock in this session, all on one approach to realising. No separate approach to refuting was run or clocked, since the positive argument was found first.
-* No Lean, no data file changed, no web search.
 
 ## 9. Written out in full: 8.3, 8.4 steps 2 and 4, Borel's conjecture; and the repairs of Report 27
 
@@ -239,7 +217,7 @@ List: ~BN, D, Hu, Me, ~R, M, ~C, ~Co, Z, C2, BE, ~TC, Tr, ~PF, ~Pa, ~X, ~E, with
 5. **8.2 (Points) was only a sketch, and its averaging is not enough as stated.** Blocks chosen late leave gaps. The proof in 9.4 works with the whole continuous reading instead.
 6. **Checked here (not checked in 8.2):** the counting bound N_j = (j+1) prod_(i<j) 2^(P(i)) <= w(j) holds for the library's numbers. C(j) >= 2^(k_(j-1)) = P(j-1) gives k_j >= 2^(2^(P(j-1))). So L_j >= ((k_j/4)^(1/(j+2))) - 1, which is far above j P(j-1) + log(j+1). (Read from `CreatureQSet/Numbers.lean`: `colours`, `height`, `nextLog`.)
 
-### 9.1 Repairs of Report 27 (axioms-check-27.md), put in
+### 9.1 The repairs of axioms-check-27.md
 
 * **(N3)**, section 2, is replaced by: *from some stage on, there is an h in the stage model W for which no later stage adds a real i.o.e. over W in prod h* (Report 27, 1.1). The form "no i.o.e. reals in any prod h" is false: by (N2), x itself is i.o.e. in prod 2. Test (i) of 7.4 is meant in the corrected form. MS satisfies it with h = 2^(k_j), by 7.2 and Lemma P.
 * **(N1)-(N4)** are what the proof by T'' uses, not necessary conditions for any proof. Necessary for the model, by any method, is only: from some stage on some nonmeagre set of aleph1 reals stays nonmeagre (Report 27, 1.6).
@@ -324,7 +302,7 @@ These are the modifications of the library's two-sided `Right` clause (`Thread.i
 ### 9.5 State
 
 * 6B Q, Tr: paper proof, now written out at the three points named. Weakest now: 9.3 step 4 (the counting at late n) and the joint removal in 9.4 (ii) for Q(T, Y).
-* Log: 05:38:35 start; 05:40:32 library read (MeasuredModel, PointKept, RandomKept, NarrowRows headers); 05:43:53 numbers checked; 05:48:46 end of the mathematics; then writing. `borelIn_randomPoset` (Wip/NarrowRows) was read only as a header: it concerns random reals, not Laver reals, and was not used.
+* `borelIn_randomPoset` (`Forcing/RandomBorel`) was read only as a header: it concerns random reals, not Laver reals, and was not used.
 * No Lean built, no data file changed, no web search.
 
 ## 10. Repairs of Report 29, and a second reading of its 2.3 and 2.4
@@ -385,6 +363,6 @@ So Q(T, Y) is proper and has (E) for every countable N. Silver, MS, Laver forcin
 
 ### 10.6 State
 
-Second reading of Report 29, 2.3 and 2.4: done. 10.2, 10.3 (start) and 10.4 have no further reader. Weakest: 10.4, the two-sided posets. Start of this round 06:03:41 UTC. No Lean built, no data file changed, no web search.
+Second reading of Report 29, 2.3 and 2.4: done. 10.2, 10.3 (start) and 10.4 have no further reader. Weakest: 10.4, the two-sided posets. No Lean built, no data file changed, no web search.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

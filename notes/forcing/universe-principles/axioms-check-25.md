@@ -1,6 +1,6 @@
-# Referee's report on tr-cell6-lean-plan.md, sections 1 to 3: Theorem V' (Tr after a finite support iteration and kappa >= aleph3 random reals)
+# Report on tr-cell6-lean-plan.md, sections 1 to 3: Theorem V' (Tr after a finite support iteration and kappa >= aleph3 random reals)
 
-Written 23 December 2026, begun about 04:56 UTC. Labels: PROVED (here), READ (where), MEMORY, SKETCH. No Lean was built. In `ApproximateHom.lean` I read only the statement of `exists_points_near`, not its proof.
+Labels: PROVED (here), READ (where), MEMORY, SKETCH. No Lean was built. In `ApproximateHom.lean` I read only the statement of `exists_points_near`, not its proof.
 
 ## 0. Errors first
 

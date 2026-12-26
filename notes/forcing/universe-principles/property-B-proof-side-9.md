@@ -1,6 +1,6 @@
-# Property B, proof side, ninth file: E with FP in the plain rows with b > aleph1
+# When B holds, part 9: E with FP in the plain rows with b > aleph1
 
-Labels: PROVED HERE = my proof, no second reader; READ (where); LEAN = statement read; MEMORY; LEAD = not proved. "File n" = `property-B-proof-side-n.md`; "NB" = `colouring-kept-notebook.md`, second task. W denotes a universe, K the poset of 1.1.
+Labels: PROVED HERE = my proof, no second reader; READ (where); LEAN = statement read; MEMORY; LEAD = not proved. "File n" = `property-B-proof-side-n.md`; "NB" = `property-B-proof-side-6.md`, section 1A. W denotes a universe, K the poset of 1.1.
 
 ## 0. Results, errors first
 1. **Error in file 8, 2.3, first bullet.** I wrote that for one relation and its copy only the choice of the start is new and "the rest is as in Lemma 6". That is not so: Lemma 5 gives in N a condition whose new points lie in a set open for *one* of the two relations, and the set needed is an intersection of two sets, one for each. This is the "two topologies" problem. A correct proof is in file 6, 9.2, which was written at the same time (section 3 here).
@@ -27,7 +27,7 @@ File 6, 9.3 (d) (READ) gives FP and SA in the power rows, c = aleph2, 2^aleph1 =
 The same argument gives FP again in the ten plain rows with b = aleph1 of `property-B-check-10.md`, without diamond on S and without the pair (A,W); the ground model has 2^aleph1 = aleph3.
 **Count:** 14 plain and 6 Q rows (1, 3, 5, 7, 8, and t > aleph1 without MA(aleph1)), **20 exact rows with ~BN, ~X, O and FP, SA, J, B**.
 
-**2.2 What E needs in the plain rows with b > aleph1.** The clauses of `tools/universe_rows.py` (level paper) force E in none of them. The rules with conclusion E are X => E, F => E, SR => E and four with two or three premises. By X the 12 power rows with b > aleph1 and E have E for free.
+**2.2 What E needs in the plain rows with b > aleph1.** The clauses of `topology_by_example.universes` (level paper) force E in none of them. The rules with conclusion E are X => E, F => E, SR => E and four with two or three premises. By X the 12 power rows with b > aleph1 and E have E for free.
 
 | Plain rows (S and T) | Other values | Cheapest proof of E | FP, SA with it |
 |---|---|---|---|
@@ -64,15 +64,5 @@ With one common U and one common sequence of points, as in file 6, the diagonal 
 ## 4. What to check first
 1. File 6, 9.2 and 9.3 (d), by a full second reading: everything in 2.1 depends on it. 2. 1.2: that K decides all pairs in omega2 steps without a bound at omega2. 3. 1.3 for Z.
 No values file was changed, no build was run.
-
-## 5. Log (`date`, 23 December 2026, UTC)
-| Work | Times |
-|---|---|
-| reading `weak-diamond-more.md` 6, check 16, check 13; list of the rules for E and of the rows | 03:58:33 - 03:59:00 |
-| pairs by Malykhin (3.1), two topologies (3.2), coins again | 03:59:00 - 04:03:03 |
-| table of the rows, F, Z | 04:03:03 - 04:03:19 |
-| reading file 6, sections 2.2 and 9; 3.3; the collapse, 1.2 | 04:03:27 - 04:04:08 |
-| check with the tool | 04:04:08 - 04:04:13 |
-| writing | 04:04:57 - 04:04:57 |
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

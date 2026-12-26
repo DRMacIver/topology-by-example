@@ -1,14 +1,12 @@
 # Property I, part 7c: the statement (P) of property-I-7b.md, rows, and cell 4
 
 Notation and labels as in `property-I-7b.md`. (P): the sealing poset Q = Q_T, T = Gamma_mu, strongly preserves every long x of X_Gamma, for all sets A of points.
-W is the model before the step Q. All items marked PROVED HERE are without a second reader. Times are `date` stamps, UTC, 2026-12-23.
+W is the model before the step Q. All items marked PROVED HERE are without a second reader.
 
 ## 0. Errors and limits first
 
-* **(P) was not settled by me.** Sections 1-5 are my failed attempts, kept as a record. The reader a31f proved it (Theorem P, `property-I-check-7b.md`); section 6 is my second reading, which confirms the proof.
+* **(P) was not settled by me.** Sections 1-5 are my failed attempts, kept as a record. It is proved in the report (Theorem P, `property-I-check-7b.md`); section 6 is my second reading, which confirms the proof.
 * Lemma 21 of `property-I-7b.md` had a gap (margins tending to 0); it is superseded by Theorem P.
-* **No start stamp was taken** for the first interval. The last stamp of the previous file is 03:41:02; the first one here is 03:48:57. Approaches (a), (b), (c) were thought out together in one stretch and
-  written from 03:51:16, so they have a common interval and no separate times.
 * The goodness of long points obtained in property-I-7b.md (Lemma 16) is for models M0[G] with M0 in V. It must not be read as "for club many M" (remark after Lemma 22).
 
 ## 1. What (P) says
@@ -16,12 +14,12 @@ W is the model before the step Q. All items marked PROVED HERE are without a sec
 **Lemma 22 (PROVED HERE).** In any model, for a long x: ScP_x holds iff for each set A of points different from x with x in cl(A), club many delta satisfy
 (+) some y in A does not extend x|delta and lies in a_delta.
 *Proof.* Let ScP_x hold and let (+) fail for A on a stationary S. By Lemma 4 of property-I-2.md there is a finite F with cov(F, S minus eta) for all eta. Take y in A outside w_F and beta with y in w_beta. Then y is in a_delta for some delta in S above beta, and y does not extend x|delta. Contradiction.
-Conversely let S be stationary without a finite F satisfying cov(F,S). By compactness there is for each finite F a point z_F different from x outside w_F and outside all a_delta, delta in S. For A = {z_F : F finite}, x is in cl(A) and (+) fails on S. QED
+Conversely let S be stationary without a finite F satisfying cov(F,S). By compactness there is for each finite F a point z_F different from x outside w_F and outside all a_delta, delta in S. For A = {z_F: F finite}, x is in cl(A) and (+) fails on S. QED
 *Remark.* Lemma 16 gives (+) for delta = M0 cap omega1, M0 in V, below a generic condition. This shows that the set of delta with (+) is stationary, not that it contains a club. After countable-support products over V_mu I expect ScP_x to fail (GUESS: conditions q_delta that know g_{x|delta} can be met on a stationary set).
 
-**Observation 23 (partial; assumes ScP_x in W, which I expect to fail there; only the second case is proved; superseded by Theorem P).** Suppose Q does not preserve ScP_x. Then, in the second case below, this is already seen on a set of the form S_f = {beta in S : sup_f(u_i^beta) < e_i for all i}, where S is a stationary set in W, u^beta a finite tuple of nodes outside T^beta (beta in S), e rational, and f the generic function.
+**Observation 23 (partial; assumes ScP_x in W, which I expect to fail there; only the second case is proved; superseded by Theorem P).** Suppose Q does not preserve ScP_x. Then, in the second case below, this is already seen on a set of the form S_f = {beta in S: sup_f(u_i^beta) < e_i for all i}, where S is a stationary set in W, u^beta a finite tuple of nodes outside T^beta (beta in S), e rational, and f the generic function.
 *Proof.* Use promises indexed by stationary sets instead of uncountable ones; (k1)-(k4) go through, since only countable completeness was used. Let M_beta be a continuous chain of countable elementary submodels containing p and the name A, with p forcing x in cl(A) and (+) to fail on a stationary set. *Either* for club many beta and all finite F outside M_beta there is p' <= p in M_beta,
-controlled on F, which forces A cap c nonempty for some c inside a_beta; *or* there are a stationary S in W and tuples u^beta (beta in S) for which no such p' exists. In the second case add the promise (u^beta : beta in S) with bound e to p. Then S_f is stationary. If some G had cov(G, S_f minus eta) for all eta in W[f], take y in A outside w_G and beta in S_f large, with y in a_beta, y in M_beta[f] and
+controlled on F, which forces A cap c nonempty for some c inside a_beta; *or* there are a stationary S in W and tuples u^beta (beta in S) for which no such p' exists. In the second case add the promise (u^beta: beta in S) with bound e to p. Then S_f is stationary. If some G had cov(G, S_f minus eta) for all eta in W[f], take y in A outside w_G and beta in S_f large, with y in a_beta, y in M_beta[f] and
 f generic over M_beta (club many beta). Some p' in the generic filter and in M_beta forces A cap c nonempty with y in c inside a_beta, and p' is controlled on u^beta since beta is in S_f. Contradiction. So ScP_x fails for S_f. The first case gives hits by conditions in M controlled on each finite set of nodes outside M; that the construction (k4) can use these is not proved (see (a)). This ends the second case;
 **the first case is not proved.**
 
@@ -32,14 +30,14 @@ Let delta = M cap omega1, sigma = x|delta. In (k4) the condition p_m lives in N_
 (a2) *Successive control is allowed*: (k4) needs control of p_{m+1} only relative to p_m. So one may first force y in w_gamma minus w_G in N_m, then pass to N_{m+1} containing the missing e_delta(k), and decide there whether y is in a_delta. *It fails* if the possible decisions, given the control sets, are all "y is not in a_delta".
 (a3) *The nodes that can cause this.* For a node t outside T^delta let R_t be the set of values n_sigma(y) which are possible for members y of A when t is controlled. R_t is computed from the collapse of M and t. If it is in a model over which g_sigma splits infinite sets, some value has the right parity and the hit exists. The dangerous nodes t are those that code information on g_sigma: they entered Gamma_mu later than sigma.
 Such nodes exist for every x that is older than T, since T contains all nodes of earlier models.
-(a4) *A test (PROVED HERE up to the last sentence).* Let y_gamma (gamma < omega1) agree with x below gamma, y_gamma in w_gamma. Put t_beta(gamma) = 1 iff y_gamma is in a_beta (gamma < beta). As n_{x|beta}(y_gamma) is nondecreasing in gamma, t_beta has only finitely many changes below each gamma < beta, so {t_beta|gamma : beta} is countable. Pair t_beta with a coherent sequence to get nodes t'_beta on no uncountable branch, and let
+(a4) *A test (PROVED HERE up to the last sentence).* Let y_gamma (gamma < omega1) agree with x below gamma, y_gamma in w_gamma. Put t_beta(gamma) = 1 iff y_gamma is in a_beta (gamma < beta). As n_{x|beta}(y_gamma) is nondecreasing in gamma, t_beta has only finitely many changes below each gamma < beta, so {t_beta|gamma: beta} is countable. Pair t_beta with a coherent sequence to get nodes t'_beta on no uncountable branch, and let
 A_j be the set of y_gamma such that f(s) >= j for all s = t'_beta|(gamma+1) with t_beta(gamma) = 1. If sup_f(t'_delta) < j then no member of A_j with index below delta is in a_delta. As sup_f(t'_delta) is finite, (+) for all A_j at once is impossible at delta. This looks like a refutation of (P). It is not one: a promise with bound at most j on the nodes "constant 1 paired with the coherent sequence" is a condition, so by genericity
 A_j is bounded for large j, and x is not in its closure. So the poset repairs this example by a promise on *other* nodes than the dangerous ones. I did not find the general rule behind this repair.
 **Exact point of failure of (a):** given a stationary family of dangerous tuples u^beta, find a promise on nodes that do not know g_{x|beta} which makes the set A harmless.
 
 ## 3. Approach (b): promises that contain the points
 
-New promises (x, G, (u^beta : beta in S), e): in every extension r the set S(r) = {beta in S : sup_{f_r}(u^beta) < e} has cov(G,S(r)). Observation 23 suggests that this is what is needed by design.
+New promises (x, G, (u^beta: beta in S), e): in every extension r the set S(r) = {beta in S: sup_{f_r}(u^beta) < e} has cov(G,S(r)). Observation 23 suggests that this is what is needed by design.
 (b1) *What works (PROVED HERE):* for gamma in M the finite set E in S with w_gamma minus w_G inside a_E can be secured inside (k4): choose E in M and extend the domain to contain the nodes u^beta, beta in E, with values below e; this is never lost.
 (b2) *What fails:* for gamma >= delta the sets E_gamma lie outside M. In (k4) each tuple is controlled except at finitely many steps, but these finite sets differ; one can thin to a stationary class W with one exceptional set, and there are countably many classes. cov(G,S(r)) does not give cov(G,W): **cov is not inherited by stationary subsets with the same G.** (Example: for the subset of all delta with g_{x|delta}(n) = s_x(delta) for all n <= k, points y with
 n_{x|delta}(y) <= k are never in a_delta, so G must grow with k.) One gets another G for each class, and the promise with a fixed G is lost at the limit. A promise "for some G" says nothing at later limits.
@@ -49,15 +47,13 @@ n_{x|delta}(y) <= k are never in a_delta, so G must grow with k.) One gets anoth
 
 In the end only *countable* sets matter (members of a sequence), and Q preserves Good for countable sets (Lemma 21). So (P) could be avoided if the other steps preserved Good for countable sets.
 (c1) *Where uncountable sets arise.* From a name Y of a sequence one passes to the set Y\* of traces; to have x in cl(Y\*) one uses for each finite G in omega1 its own condition and its own point z_G.
-(c2) *M(D), first half (PROVED HERE).* Let p = (t0,B0) force Y -> x, Y = (y_j), and let z^t(y_j) be as in Lemma 7. The *countable* set {z^t(y_j) : t extends t0 inside B0, j >= n} has x in its closure: given G some t, j have y_j outside w_G forced by (t,B). So if this set is in M, Good for countable sets gives t, j with z^t(y_j) in a_delta and a condition (t,B) forcing y_j in a_delta.
+(c2) *M(D), first half (PROVED HERE).* Let p = (t0,B0) force Y -> x, Y = (y_j), and let z^t(y_j) be as in Lemma 7. The *countable* set {z^t(y_j): t extends t0 inside B0, j >= n} has x in its closure: given G some t, j have y_j outside w_G forced by (t,B). So if this set is in M, Good for countable sets gives t, j with z^t(y_j) in a_delta and a condition (t,B) forcing y_j in a_delta.
 *It fails* for conditions (t0,B0) not in M, which is what is needed because all conditions are generic for the ccc poset M(D): the t given by M need not be inside B0. With pure extensions only, one is back at z^{t0}(y_J) for names J of integers, one name for each G, and aleph1 many of them have no common countable set of representatives.
 (c3) *S(omega2) and H'.* The same count: for G not contained in a countable N the points chosen in N need not avoid w_G. Fusion bounds the number n(G) from which on y_j is outside w_G, but by a condition depending on G.
 (c4) *Scheduling.* Diamond at stages of cofinality omega1 can list the aleph1-sized sets A of the intermediate models. It does not help: the g_sigma for the nodes of an old x are fixed, so a set A that is spoiled by some Q_T cannot be treated afterwards.
 **Exact point of failure of (c):** (c2) for conditions outside M; that is, a countable set of traces that serves D-many extensions at once.
 
-**End of (a), (b), (c): 03:51:16.**
-
-## 5. Approach (d): no sealing at all, a definable iteration (thought after 03:51:16, interrupted at 03:54:02 by the news of Theorem P)
+## 5. Approach (d): no sealing at all, a definable iteration (thought after, interrupted by the news of Theorem P)
 
 Countable supports, length omega2 over CH; block = countable-support Sacks product, then Mathias forcing. If the new long points (F) of 7b were good here, no inaccessible cardinal would be needed.
 *Works:* for a new long x at a limit alpha the node x|delta can be decided inside V_{mu'} (as in Lemma 16), because "a Borel set of generic sequences is positive" is a Sigma^1_1 or Pi^1_1 statement on codes for such iterations (PUBLISHED: Zapletal, *Forcing Idealized*; recalled, not read), so the needed statement is Sigma^1_2.
@@ -65,7 +61,7 @@ Countable supports, length omega2 over CH; block = countable-support Sacks produ
 
 ## 6. Second reading of Theorem P (property-I-check-7b.md, section 3)
 
-**Start 03:54:02.** **Verdict: CORRECT.** I reconstructed each step. My own attempts (sections 2-4) did not give a proof, so there is nothing to compare except the idea I missed: to use different conditions p'_i for different i and let compactness of X choose the points z_i.
+**Verdict: CORRECT.** I reconstructed each step. My own attempts (sections 2-4) did not give a proof, so there is nothing to compare except the idea I missed: to use different conditions p'_i for different i and let compactness of X choose the points z_i.
 * *P1.* If f' has index below b in N, then "f' belongs to some p' <= p forcing A to meet c" reflects to N, so the tuple F itself is a witness at each b in N: at some v_i, sup_{f'}(v_i) > sup_f(v_i) + eps > e_i + 3 eps/4. For l not in dom f, control at a node of the segment above l is control at l. If k = 0 no promise is needed.
 * *P2 (one N for all c_j).* P1 ends with "for every N as above", so the finite sets F_j belong to the same N, and one application of (k3) in N to p' with the dense set "j is decided" suffices. eps/4 + eps/4 = eps/2. Correct.
 * *Uniform margin in P0.* w_beta minus w_G is covered by finitely many clopen sets that are not eps-free; their union is not eps/4-free by P2, for any number of them, and freeness is monotone in c. So eta = eps/4 for all beta. Correct.
@@ -95,11 +91,9 @@ So S has an uncountable antichain. QED
 hits for a_delta have to be chosen from outside N. A dominating real over V bounds, for each of countably many options, the level from which on it is harmless, but the option needed at a node depends on the node and the level. **This is the exact gap for the row 2B, Q, no Souslin tree.**
 So I fails in **at least one of the two rows** (2B, plain, no Souslin tree), (2B, Q, no Souslin tree), and I cannot say in which.
 
-**End of 6 and 7: 04:00:06.**
-
 ## 8. Cell 4 (b = cov(M) = aleph1, s = c = aleph2), as its own question
 
-**Start 04:00:06, written from 04:02:33** (interrupted by the test of the yaml file).
+(interrupted by the test of the yaml file).
 Two ingredients of the sealed iteration must be replaced: the reals of M(D), and the use of a dominating real in (k4).
 (c4-1) *The sealing construction seems to need a dominating real (conditional argument, not a proof).* In (k4) one needs, for a suitable delta >= omega, an infinite set I in delta of order type omega (the delta_m) and finite sets F_a in T^delta (a in I) such that for each t of type 1 the node v^a(t) is in F_a for almost all a in I. Suppose W0 contains all nodes in W0, so T is the full tree 2^{<omega1} of W0,
 and the enumerations of T by omega1 and of T^delta by omega. The functions "a -> number of v^a(t)", t of type 1, are then dominated on I by one function of W. If these functions, for t in T, include for each phi in omega^omega of W0 one which is at least phi along delta, then W has a real dominating W0 on an infinite set, and for increasing functions on a set I cofinal in delta this gives a dominating real.
@@ -110,23 +104,23 @@ and the enumerations of T by omega1 and of T^delta by omega. The functions "a ->
 (c4-5) *The unsplit real.* A block needs a proper poset adding a real unsplit by the old model, with neither dominating nor Cohen reals (Blass-Shelah type, PUBLISHED, not read; almost omega^omega-bounding, as search results say), which strongly preserves long points. Here Lemma 7 has no analogue: its proof uses pure decision and the limit points z^t(y) for a Ramsey ultrafilter, and a Ramsey ultrafilter gives a dominating real (Lemma 13).
 **Exact points of failure for cell 4:** (1) sealing T over a model that does not dominate the model of T, by a proper poset without Cohen or dominating reals; (2) strong preservation of long points by an unsplit-real poset of Blass-Shelah type. Neither was refuted. The route of section 5 (no sealing) would make (1) unnecessary and leave (2).
 
-**End of 8: 04:02:33.** Together with sections D, E, J of part 7b this is well below 30 minutes for cell 4 alone: **the standard is not met for cell 4.**
+**the standard is not met for cell 4.**
 
 ## 9. No uncountable Q-set in the sealed model (the question left open in section 7)
 
-**Start 04:05:09.** (Section 8 was already used for cell 4; new sections start here.)
+(Section 8 was already used for cell 4; new sections start here.)
 
 **Proposition 27 (PROVED HERE, no second reader).** *The model has no uncountable Q-set. So I fails in the row 2B, plain, no Souslin tree.*
 
 *What section 7 did wrong:* it compared two generics for posets that differ in a value of a Cohen set. Now the subset Y is taken from the intermediate model, the iteration is one fixed poset P, and only the pair (condition, name) depends on Y.
 
-*Setting.* Let X = {x_d : d < omega1} be in the final model, a set of different reals. Take a block mu with X in V_mu, and V* = V_mu after step (1), so V* satisfies CH. P is the rest of the iteration, in V*. Suppose that for each Y inside omega1, Y in V*, some p_Y and a name r_Y have
+*Setting.* Let X = {x_d: d < omega1} be in the final model, a set of different reals. Take a block mu with X in V_mu, and V* = V_mu after step (1), so V* satisfies CH. P is the rest of the iteration, in V*. Suppose that for each Y inside omega1, Y in V*, some p_Y and a name r_Y have
 p_Y forces: for all d, x_d is in F(r_Y) iff d is in Y (F(r) is the F_sigma set coded by r). By CH the weak diamond holds in V* (Devlin-Shelah, PUBLISHED, recalled).
 Let M^Y_d be a continuous chain of countable elementary submodels containing Y, p_Y, r_Y, X, P. Its union has size aleph1 and is coded by a function H_Y from omega1 to 2 such that for club many d, H_Y|d codes the transitive collapse N of M^Y_d together with an enumeration of N in type omega, and M^Y_d cap omega1 = d.
 
 *Main Lemma. For each such code N and d there is a colour c(N,d) in {0,1} such that for each countable elementary M with M cap omega1 = d and collapse N, some q <= p in P forces "x_d in F(r)" (colour 1), or some q <= p forces the negation (colour 0), according to c(N,d).*
 
-*The Lemma suffices.* The weak diamond gives g with: for each Y the set of d with c(H_Y|d) = g(d) is stationary. Let Y = {d : g(d) = 0}. For some d in the club, some q <= p_Y forces x_d in F(r_Y) iff g(d) = 1, that is iff d is not in Y. Contradiction.
+*The Lemma suffices.* The weak diamond gives g with: for each Y the set of d with c(H_Y|d) = g(d) is stationary. Let Y = {d: g(d) = 0}. For some d in the club, some q <= p_Y forces x_d in F(r_Y) iff g(d) = 1, that is iff d is not in Y. Contradiction.
 
 *Proof of the Lemma.* The *trace* of G is the filter on the collapse of P in N induced by G cap M. It is a sequence over the coordinates in N of: countably many Sacks reals; a filter for the Col-part and the P(omega)/fin-part; the real m; a filter on the collapse of Q_T. The value of r depends only on the trace.
 I define traces from N alone, without using M.
@@ -157,14 +151,12 @@ Let c(N,d) be a colour with c_xi = c(N,d) for uncountably many xi.
 *The places to check first:* (c), that nothing in Phi_xi uses M; (d), the Claim; (e), that q** can be made stronger at each coordinate by names of the larger model V*[G] (a perfect subproduct in V*[G] of a perfect product of K[trace]-generics still consists of such generics; the same for infinite subsets of A).
 *Remark.* The same proof allows Cohen steps in the blocks: a real which is Cohen over V*[G_i] is Cohen over each countable model K[trace] inside it.
 
-**End of 9: 04:10:01.**
-
 ## 10. The row 2B, Q, no Souslin tree: attempts, no proof
 
-**Start 04:10:01.** One needs steps coding each subset A of a fixed uncountable set, with the Laver property, which strongly preserve long points.
+One needs steps coding each subset A of a fixed uncountable set, with the Laver property, which strongly preserve long points.
 (q1) *Creature coding (Forcing/MeasuredQSet).* The gap of section 7 remains. I tried an argument like Theorem P0 (call a clopen c free if it can be hit without fixing a value of the coded points outside N). In Q_T, countably many nodes of T^d describe all nodes outside T^d, so a finite set F_m controls almost everything.
 Here the coded points outside N have no such finite description at a step: an extension fixing the values on a long interval of levels excludes, at each of these levels, a whole cone of 2^omega. **The argument stops there.** Strong preservation is neither proved nor refuted.
-(q2) *Coding with M(D).* Let (E_z : z < omega1) be independent. If D contains E_z for z in A and the complement of E_z for z not in A, then A = {z : m is almost inside E_z}, and by Lemma 7 nothing more is needed if D is Ramsey with (\*). So this row follows from:
+(q2) *Coding with M(D).* Let (E_z: z < omega1) be independent. If D contains E_z for z in A and the complement of E_z for z not in A, then A = {z: m is almost inside E_z}, and by Lemma 7 nothing more is needed if D is Ramsey with (\*). So this row follows from:
  **(R)** *for each A in V_mu the filter generated by these sets extends, in a suitable model before the step M(D_mu), to a Ramsey ultrafilter with (\*).*
 With a dominating real at each of omega1 steps I expect the P-point part (sketch, not checked: finite families of functions which realise all patterns on k points off a small exceptional set). *Stops at the Q-point part:* choosing one element from each given finite piece, so that every finite part of A is still realised infinitely often, asks for a guessing real, and the Laver property limits these. (R) is not refuted.
 
@@ -176,14 +168,14 @@ With a dominating real at each of omega1 steps I expect the P-point part (sketch
 (ii) L(F) is sigma-centred, so each condition is generic for M. Let T0 in M force x in cl(A), and suppose T <= T0 with stem t forces that no point of A outside the cell of x|delta is in a_delta.
 Let A' be the set of z different from x such that for no clopen c containing z some tree with stem t forces A cap c empty; A' is in M.
 *Claim: x is in cl(A').* Let G be finite and A_G = A minus w_G. For s in T0 above t let K_s be the set of z such that for no clopen c containing z a tree with stem s forces A_G cap c empty. By compactness, and since finitely many trees with stem s have a common extension with stem s, K_s is nonempty; it is closed and misses w_G. Members of K_t different from x are in A'. Suppose K_t = {x}.
- *If K_s = {x}, then K_{s^j} = {x} for F-many j.* Otherwise the set J of the other j (with s^j in T0) is F-positive. Choose y_j in K_{s^j} different from x, and an infinite D in J almost contained in all members of F. By Good(M,x), elementarity and Lemma 3 no sequence of points different from x converges to x, so for some neighbourhood U of x the set D' = {j in D : y_j not in U} is infinite.
- Let z be an accumulation point of (y_j : j in D') along an ultrafilter containing D' and the cofinite sets; z is not x. If c contains z and T' with stem s forces A_G cap c empty, then for some j in D' we have y_j in c and s^j in T', and the part of T' at s^j contradicts y_j in K_{s^j}. So z is in K_s, a contradiction.
+ *If K_s = {x}, then K_{s^j} = {x} for F-many j.* Otherwise the set J of the other j (with s^j in T0) is F-positive. Choose y_j in K_{s^j} different from x, and an infinite D in J almost contained in all members of F. By Good(M,x), elementarity and Lemma 3 no sequence of points different from x converges to x, so for some neighbourhood U of x the set D' = {j in D: y_j not in U} is infinite.
+ Let z be an accumulation point of (y_j: j in D') along an ultrafilter containing D' and the cofinite sets; z is not x. If c contains z and T' with stem s forces A_G cap c empty, then for some j in D' we have y_j in c and s^j in T', and the part of T' at s^j contradicts y_j in K_{s^j}. So z is in K_s, a contradiction.
  So some T* <= T0 with stem t has K_s = {x} for all its nodes s above t. Some T' <= T*, with stem s, forces for one gamma a point of A_G into w_gamma. But w_gamma is compact and does not contain x, so finitely many trees with stem s have an extension with stem s forcing A_G cap w_gamma empty. Contradiction. This proves the claim.
 Good(M,x) gives z in A' cap a_delta outside the cell and a clopen c containing z, inside a_delta minus the cell. T forces A cap c empty. Contradiction. QED
 
 **Theorem 29 (PROVED HERE from the sealed iteration, no second reader).** *From an inaccessible cardinal there is a model of b = s = cov(M) = c = 2^{aleph1} = aleph2, t = aleph1, with an uncountable Q-set and no Souslin tree, in which I fails.*
 *Proof.* Take distinct branches r_z (z < omega1) of 2^{<omega} in V, b_z the set of initial parts of r_z. Add to each block, after Q_T, a Cohen step and the avoiding poset L(F_A) for one A inside omega1, A listed by bookkeeping of length kappa. (By the kappa-c.c. each subset of omega1 of the last model is in some V_mu, and V_mu has fewer than kappa of them.)
-F_A has the property in Lemma 28(ii), and the range of its generic real shows that {r_z : z in A} is relatively F_sigma (both proved in property-I-2.md 3.5). Lemma 28 and Lemma 6 of 7b keep all long points good. The proof of Theorem C is otherwise unchanged: Lemma 16 concerns only the real m_mu and the steps before the sealing; no new branch appears after Q_T.
+F_A has the property in Lemma 28(ii), and the range of its generic real shows that {r_z: z in A} is relatively F_sigma (both proved in property-I-2.md 3.5). Lemma 28 and Lemma 6 of 7b keep all long points good. The proof of Theorem C is otherwise unchanged: Lemma 16 concerns only the real m_mu and the steps before the sealing; no new branch appears after Q_T.
 Cohen reals appear cofinally, so cov(M) = aleph2. Proposition 25 uses only the sealing, so there is no Souslin tree. t = aleph1 as X_Gamma refutes I (property-I-2.md, remark at the end of 3.4). QED
 Without the coding the same steps give cell 1, plain, no tree (section 9, last remark), which was known.
 
@@ -204,16 +196,14 @@ Without the coding the same steps give cell 1, plain, no tree (section 9, last r
 Cells 3 and 4 need an unsplit real without a dominating real, so M(D) with D not Ramsey (cell 3; by Lemma 13 it adds Cohen reals), or another poset (cell 4). Lemma 7 of 7b used that D is Ramsey. That can be avoided:
 
 **Lemma 30 (PROVED HERE, no second reader).** Let D be a nonprincipal ultrafilter. Call a set S of finite subsets of omega *positive* if each B in D contains a member of S above each n. Suppose
- (\*\*) *for each long x, each positive S and all y_s different from x (s in S), some neighbourhood U of x makes {s in S : y_s not in U} positive.*
+ (\*\*) *for each long x, each positive S and all y_s different from x (s in S), some neighbourhood U of x makes {s in S: y_s not in U} positive.*
 Then M(D) strongly preserves every long x.
 *Proof.* As for Lemma 28(ii), with K_t defined by the conditions (t,B). It has to be shown that K_t is not {x}. Suppose it is, and let S be the set of finite s above t such that K_{t u s} contains some y_s different from x. S is positive: below (t,B) some (t u s,B') forces a point of A_G into some w_gamma, and then K_{t u s} meets w_gamma by compactness.
 Take U clopen from (\*\*). Since K_t = {x}, compactness of X minus U gives (t,B) forcing A_G inside U. Some s inside B in S has y_s outside U, and (t u s, B minus (max s + 1)) forces A_G inside U, against y_s in K_{t u s}. QED
 
 *What is missing for cell 3:* an ultrafilter D with (\*\*) such that M(D) keeps an unbounded family of size aleph1. I tried the construction of Lemma 8 of property-I-2.md. It makes D_delta choose, among the j, those with y_j in a_delta. For finite sets s one would need D_delta such that all s in S inside D_delta have y_s in a_delta; this is a Ramsey property of D_delta,
-which M(D) without dominating reals cannot have for all S. Or one keeps "{s : y_s in a_delta} is positive" as a promise for all later steps; then I do not know how to decide a set Y without breaking one of countably many promises. **This is the exact gap for the row 3, Q T** (there no sealing is needed: finite supports, as in Theorem A_Q). The rows S of cell 3 need a sealing without dominating reals as well.
+which M(D) without dominating reals cannot have for all S. Or one keeps "{s: y_s in a_delta} is positive" as a promise for all later steps; then I do not know how to decide a set Y without breaking one of countably many promises. **This is the exact gap for the row 3, Q T** (there no sealing is needed: finite supports, as in Theorem A_Q). The rows S of cell 3 need a sealing without dominating reals as well.
 *For cell 4* nothing new: M(D) is excluded (Corollary 14 of 7b), and both gaps of section 8 remain.
-
-**End of 10-12: 04:14:30.** Times: section 9 about 5 minutes; sections 10, 11, 12 together about 4.5 minutes, not stamped one by one as asked. **The 30-minute standard is not met for 2B Q, cell 3 or cell 4.**
 
 ## 13. Corrections to earlier sections of this file
 

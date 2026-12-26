@@ -1,13 +1,13 @@
-# Property I with s = c: second independent worker
+# Property I, part 2: s = c
 
 I: every infinite compact Hausdorff space contains a copy of beta N, a point of countable pi-character, or a nontrivial
-convergent sequence. Labels as in the brief (PROVED HERE, PUBLISHED (read / not read), LEAN, GUESS). Times are UTC from `date`.
+convergent sequence. Labels as in the [README](README.md) (PROVED HERE, PUBLISHED (read / not read), LEAN, GUESS).
 
 ## 0. Results
 * **Theorem A (PROVED HERE; confirmed by an independent reader, `property-I-check.md`).** Over any model of diamond there is a finite-support iteration of
   sigma-centred posets of length omega2 which forces b = s = c = aleph2 and a compact space X that has character aleph1, maps onto
   2^{omega1}, has no point of countable pi-character and has no nontrivial convergent sequence. Hence X has no copy of beta N, and
-  **not I is consistent with s = c = aleph2** (also with b = cov(M) = c). 2^{aleph1} may be aleph2 or larger. In this model t = aleph1.
+  **not I is consistent with s = c = aleph2** (also with b = cov(M) = c). 2^{aleph1} may be aleph2 or larger. In this model t = aleph1. (LEAN, with all nodes from the start: section 3.6.)
 * So `s = c > aleph1` does not imply I. Whether I is consistent with not CH, and the value of I under MA, b = c or PFA, and in the
   models 4, 6, 6b, 7a, 7b, 8, 12, is not settled by this theorem (section 5 says why the space cannot be used there).
 * **Theorem A_Q (proof by the referee, confirmed by me as second reader):** the same with an uncountable Q-set, section 3.5. So not I holds in three rows of cell 1 (section 7).
@@ -162,6 +162,14 @@ This covers Hechler forcing in tree form (F cofinite) and the avoiding posets: g
 antichain of 2^{<omega} meets each b_xi in at most one point. The poset is sigma-centred and has size aleph1 under CH, so 3.1-3.4 are unaffected (Gamma changes only at the first stage of a block), and the Corollary gives the new successor step. For xi in A_nu the complement of b_xi is in F, so the range of the generic function is almost disjoint from b_xi. For xi not in A_nu,
 b_xi is almost disjoint from all b_eta, eta in A_nu, so it is F-positive and the range meets it infinitely often. So A_nu is relatively F_sigma in {r_xi}. QED
 
+### 3.6 All nodes at once
+The three rows of section 7 are proved in Lean by a variant of the iteration in which the sets Gamma_alpha do not occur (`IndependentSplitting.exists_ctm_independentSplitting_tree` and `exists_ctm_independentSplitting_qSet`, with `UniversePrinciple.IS_imp_not_I`). At each limit a < omega2 force with Fn(omega1,2), read as Cohen reals c_a^gamma and d_a^gamma and coins t_a^gamma (gamma < omega1),
+and then with L(D_a). For a node sigma let rho(sigma) be the least limit a with sigma in V[G_a], and put g_sigma = c_a^{|sigma|} for a = rho(sigma). Lemma 7 now has two cases for a new branch x of V[G_a]: either rho(x|gamma) = a for all large gamma, or all rho(x|gamma) are < a with supremum a, and then cf(a) = omega1 (a supremum below a is impossible by Lemma 6).
+Lemma 8 is needed only for x in V[G_a], with diamond in V[G_a]; at delta the real c_a^delta is used first, then d_a^delta, then the coin.
+**One real for each stage is not enough (PROVED HERE).** *If g_sigma = c_{rho(sigma)} for nodes of every length, X can have a nontrivial convergent sequence.* *Proof.* Number the predecessors of gamma by i_gamma = e_gamma^{-1} such that i_gamma(k) = k for finite gamma, and i_gamma(k) = 2k for infinite gamma and even k < omega. Let x have all special and all free bits 0. All its nodes are in V, so g_{x|gamma} = c := c_0 for all gamma.
+By genericity there are infinitely many even k with c(k) = c(2k) = 0. For such k let y_k have special bits 0 and the free bit 1 at k only. For gamma < k the points y_k and x agree up to gamma. For gamma > k, by induction, k is the only predecessor eta of gamma with y_k in w_eta, so n_{x|gamma}(y_k) is k or 2k, where c is 0, the special bit of x. So y_k is in w_gamma only for gamma = k, and y_k -> x. QED
+The numbers n_{x|gamma}(y) at different gamma have to be met with independent reals; this is why the real depends on the length of the node.
+
 ## 4. The remaining case (MA, b = c, PFA): what is proved
 **4.1 Reduction to regular open algebras (PROVED HERE).** Let X be zero-dimensional and map onto 2^{omega1}. A closed K in X on which the map is irreducible is the Stone space of an algebra B with
 Clop(2^{omega1}) inside B inside RO(2^{omega1}). Every b in B depends on countably many coordinates. So I fails by a zero-dimensional space iff there is such a B with no nontrivial convergent
@@ -193,18 +201,18 @@ For zeta_1 < ... < zeta_m take z_j in w_{zeta_j} minus the earlier w_{zeta_i}, n
 If p > aleph1, a compact space with no nontrivial convergent sequence has no point of character aleph1 in the closure of a countable set not containing it. So under MA every point in the closure of a countable set not containing it must have character c, while the nodes sigma at which
 a sequence is split in section 2 must be G_delta in the space Y of the earlier levels. In the space of Theorem A each node has countable length; under MA one needs c many splittings at some points.
 
-## 6. Attempts (log)
-* 23:42-23:46 **A1, Lemma O.** Settled: false (section 1). End of attempt: not an obstruction any more, but 2^{omega1}'s own points remain unsplittable, so chains of point splittings over 2^{omega1} are trivial.
-* 23:42-23:46 **A2, resolutions of points by larger fibres.** A one-point resolution of 2^{omega1} is trivial for every compact fibre: a map from 2^{omega1} minus a point to a compact space extends. Large split sets are forced (last remark of 4.3). Led to 4.1-4.3.
-* 23:46-23:49 **A3, quotients/fibre products.** The fibre product over 2^{omega1} of Efimov spaces T^eps mapping onto 2^eps (eps < omega1) has no beta N by 4.3, and every convergent sequence in it is eventually constant in 2^{omega1} and in each T^eps. Stops at sequences inside an infinite product of fibres:
+## 6. Attempts
+* **A1, Lemma O.** Settled: false (section 1). End of attempt: not an obstruction any more, but 2^{omega1}'s own points remain unsplittable, so chains of point splittings over 2^{omega1} are trivial.
+* **A2, resolutions of points by larger fibres.** A one-point resolution of 2^{omega1} is trivial for every compact fibre: a map from 2^{omega1} minus a point to a compact space extends. Large split sets are forced (last remark of 4.3). Led to 4.1-4.3.
+* **A3, quotients/fibre products.** The fibre product over 2^{omega1} of Efimov spaces T^eps mapping onto 2^eps (eps < omega1) has no beta N by 4.3, and every convergent sequence in it is eventually constant in 2^{omega1} and in each T^eps. Stops at sequences inside an infinite product of fibres:
   same obstacle as Lemma Pi. Obstruction for this scheme, missing lemma for the variants with dependent fibres.
-* 23:46-23:49 **A4, T-algebra over T x 2^omega.** A tower of T-algebras cannot work: a chain of point splittings over a base cannot decide a clopen set whose boundary maps onto 2^omega (at each successor only one point leaves the boundary, so its image stays all of 2^omega; at limits use compactness). Obstruction.
-* 23:49-23:57 **A5, forcing (Dow's scheme with free coordinates).** Success: Theorem A. First tries failed because Dow's ultrafilter is built by guessing points of the space, and with free coordinates there are 2^{aleph1} relevant sequences; replaced by Lemma 8 (generic pseudointersections, pressing down on the finite part H).
-* 23:58 onwards **A6, MA / b = c, counterexample.** Dow-Shelah's strategy (*An Efimov space from Martin's Axiom*, sections 3, 4, read in full) works over a base that is countable near the point: it needs compact G_delta sets K_k around the points of the sequence with K_k -> the split cell.
+* **A4, T-algebra over T x 2^omega.** A tower of T-algebras cannot work: a chain of point splittings over a base cannot decide a clopen set whose boundary maps onto 2^omega (at each successor only one point leaves the boundary, so its image stays all of 2^omega; at limits use compactness). Obstruction.
+* **A5, forcing (Dow's scheme with free coordinates).** Success: Theorem A. First tries failed because Dow's ultrafilter is built by guessing points of the space, and with free coordinates there are 2^{aleph1} relevant sequences; replaced by Lemma 8 (generic pseudointersections, pressing down on the finite part H).
+* **A6, MA / b = c, counterexample.** Dow-Shelah's strategy (*An Efimov space from Martin's Axiom*, sections 3, 4, read in full) works over a base that is countable near the point: it needs compact G_delta sets K_k around the points of the sequence with K_k -> the split cell.
   Read with a first countable compact base in place of omega (GUESS: same proof; not written out) it would handle, with omega1 trees, all sequences that differ at tree levels below omega1. It stops at sequences in a countable product whose differences sit at levels >= omega1: the
   constant coordinates have uncountable character, so no G_delta sets shrink to them, and the cells have to be larger G_delta sets M; the missing point is an arrangement of c many such M into fewer than c trees (4.3). By 4.4 it cannot be done freely. Missing lemma: Lemma Pi.
 * A6 also: could omega1 many first countable quotients separate the points of the factors? No: then the factors would have character aleph1, impossible under MA (section 5). Obstruction for that variant.
-* 00:01-00:02 **A6 continued, a weaker criterion.** In 4.3 a third alternative may be allowed for alpha < beta of the same colour: *b_beta is constant on the preimage of Z_alpha* (PROVED HERE: by Ramsey one gets infinitely many alpha_j of one type; in the new case the side
+* **A6 continued, a weaker criterion.** In 4.3 a third alternative may be allowed for alpha < beta of the same colour: *b_beta is constant on the preimage of Z_alpha* (PROVED HERE: by Ramsey one gets infinitely many alpha_j of one type; in the new case the side
   of Z_{alpha_j} on which b_{alpha_j} differs from its values on the earlier Z_{alpha_i} depends on i, so pass to a subsequence where it is the same side e_j for all i < j; that side is disjoint from all earlier Z_{alpha_i}, so these sides are pairwise disjoint of measure >= delta).
   This lets new split sets contain old ones, which happens when the new limit point is an accumulation point of old ones. It still needs clopen neighbourhoods U_k of the x_k missing neighbourhoods of uncountably many old Z_alpha at once; stops there. Missing lemma (same place).
 * **A7, proof of I: induction towards an independent family of size c.** Exchange step (PROVED HERE): let L map irreducibly by h onto P = 2^J, J uncountable, L without convergent sequences. h is not one-to-one, so there is a clopen a in L with p in h(a) cap h(L minus a). The interiors of h(a), h(L minus a) are regular open and depend on a countable E in J, so h(a) and
@@ -216,17 +224,17 @@ a sequence is split in section 2 must be G_delta in the space Y of the earlier l
 * PFA: a counterexample has uncountable tightness, and perfect preimages of omega1 in it need not contain omega1 (which would give a convergent sequence): the PFA theorems I know need countable tightness. Not pursued further. OCA: no approach found.
 * Also considered: diamond on cofinality omega (from 2^{aleph1} = aleph2) only improves the guessing of sequences, which bookkeeping already does for b = c; it does not touch Lemma Pi. A space of weight aleph1 is destroyed by the first sigma-centred step that makes s > aleph1.
 
-* 00:02-00:03 **A9, a counterexample with p = c built along an iteration, and a test of Lemma Pi on T^omega.** Let b_alpha be a Cohen-generic union of clopen neighbourhoods U_k of a sequence x_k -> x. With free generics 4.4 applies. To make the sets dependent one wants U_k inside the side of b_alpha containing x_k, for all earlier alpha of the same colour.
+* **A9, a counterexample with p = c built along an iteration, and a test of Lemma Pi on T^omega.** Let b_alpha be a Cohen-generic union of clopen neighbourhoods U_k of a sequence x_k -> x. With free generics 4.4 applies. To make the sets dependent one wants U_k inside the side of b_alpha containing x_k, for all earlier alpha of the same colour.
   PROVED HERE: *if z lies in Z_alpha for alpha in a set C of order type omega1, cofinal in beta, with the tree condition of 4.3, and each b_alpha (alpha in C) really splits z|alpha, then no G_delta set of St(B_beta) containing z lies in all the sides of b_alpha (alpha in C) that contain z.* Proof: take z'_alpha with the same restriction to B_alpha as z and on
   the other side of b_alpha; every clopen neighbourhood of z in St(B_beta) belongs to some B_nu, nu < beta, hence contains z'_alpha for alpha in C, alpha >= nu; so every G_delta containing z contains some z'_alpha. QED
   Also PROVED HERE: let c = aleph2 and let points z^k_beta (k < omega, beta < omega2) of X satisfy: every neighbourhood of x contains z^k_beta for all k and all large beta. Then a single clopen set splits (z^k_beta)_k for only boundedly many beta (it contains or misses a neighbourhood of x), so aleph2 many different b_alpha are needed near x, and with fewer than c colours one
   colour contains aleph2 many. Together these say that the natural arrangement (all z^k_beta in the earlier split sets of that colour) cannot be continued at stages of cofinality omega1. I could not turn this into a proof that Lemma Pi fails for T^omega: the lifts z^k_beta need not lie in the earlier Z_alpha, and later steps of other colours may separate
   z from the z'_alpha before the sequence is treated. This is a partial obstruction, and the most promising lead towards a proof of I from p = c.
 
-* 00:03-00:04 **A10, the countable-support Mathias model.** (Corrected: this is not Model 7b, which is a finite-support iteration of M(U) x Hechler forcing with cov(M) > aleph1; A10 says nothing about 7b.) p = aleph1 there, so a space of character aleph1 is not excluded as in section 5. Mathias forcing is P(omega)/fin followed by the Mathias forcing of the generic ultrafilter U. For old x and old points y_j != x, U-lim y_j != x whenever no old sequence converges to x (density). But U adds no reals, so if every countable node of the ground
+* **A10, the countable-support Mathias model.** (Corrected: this is not Model 7b, which is a finite-support iteration of M(U) x Hechler forcing with cov(M) > aleph1; A10 says nothing about 7b.) p = aleph1 there, so a space of character aleph1 is not excluded as in section 5. Mathias forcing is P(omega)/fin followed by the Mathias forcing of the generic ultrafilter U. For old x and old points y_j != x, U-lim y_j != x whenever no old sequence converges to x (density). But U adds no reals, so if every countable node of the ground
   model is treated, the point U-lim y_j is a new long point (Lemma 6 fails: P(omega)/fin is not sigma-centred), and the Mathias real makes a subsequence of (y_j) converge to it. So section 3 does not carry over as it stands: nodes would have to be left untreated for a while, or later steps would have to split that sequence. Missing lemma.
 
-Recorded time of this worker: 23:42 to 00:04, on both sides (A5, A6, A9 for a counterexample; A7, A8 and the end of A9 for a proof).
+A7, A8 and the end of A9 for a proof).
 
 **What to try next.** (1) Lemma Pi for the single product T^omega, with the weakened criterion of A6 and with the DS families Z_lambda adapted to products. (2) Its negation (uniform splitting) under MA(sigma-centred). (3) A model with p = aleph2 obtained by an iteration of length omega2 in which the space is built along
 the iteration with points of character aleph2; section 3.1 (Lemma 7) and Lemma 8 are the parts that seem reusable.

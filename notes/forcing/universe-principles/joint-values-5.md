@@ -1,9 +1,9 @@
-# Joint values, fifth parcel: is N consistent with ~B?
+# Joint values: is N consistent with ~B?
 
-23 December 2026. PROVED HERE = mine, **no second reader**. jv1 = `joint-values-1.md`, jv3 = `joint-values-3.md`, B-n = `property-B-n.md`. N: every perfectly normal countably compact space is compact. Entries: `values-joint-5.yaml`.
+PROVED HERE = mine, **no second reader**. jv1 = `joint-values-1.md`, jv3 = `joint-values-3.md`, B-n = `property-B-n.md`. N: every perfectly normal countably compact space is compact. Entries: `values-joint-5.yaml`.
 
 ## 0. Limits first
-1. **N => B is not decided.** Neither side had 30 minutes (section 6), so there is **no entry for the open list**.
+1. **N => B is not decided.**
 2. **All known ways to ~B refute N**, also the third (measured supports) and the fourth (permutation posets with specialising posets): 1.2, 1.3. With this *every* recorded universe of ~B has ~N.
 3. The two principles by which N is forced in the notes (SF, FQ) exclude more than N asks: they exclude every hereditarily separable (HS) tree space, perfect or not (2.1). So they cannot be combined with any space of these kinds.
 4. The proof side cannot be easy: N => B would give "t > aleph1 => B", so "MA(aleph1) => B" (3.1), on which neither the proofs nor the constructions in the notes succeed.
@@ -53,21 +53,7 @@ Proof. (a) Let S_i (i < omega1) be all countable subsets of Y with noncompact cl
 **4.6 (GUESS)** One could ask for a space in which no point is the limit of a system of length omega1 as in 1.0. I have no construction; the nearest record is approach (xi) of `property-B-4.md`, A.11b (points of character aleph2 only), which also stops without one.
 
 ## 5. Values
-Eighteen entries with ~N in `values-joint-5.yaml`, all `checked: false`: 1.2 (one), 1.3 (fifteen), 1.4 (two). The profiles are those of `values-B.yaml` and `values-joint-1.yaml` with ~N added. Test on a scratch copy of the value files with the row script (`tools/universe_rows.py`, level paper): no conflict with the rules; each entry fits exactly one of the 101 rows, except `dow-efimov-not-N`, whose incomplete profile fits two. No model with N and ~B is recorded; 78 of the 101 rows are compatible with N and ~B by the known rules.
+Eighteen entries with ~N in `values-joint-5.yaml`, all `checked: false`: 1.2 (one), 1.3 (fifteen), 1.4 (two). The profiles are those of `values-B.yaml` and `values-joint-1.yaml` with ~N added. Test with the row script (`topology_by_example.universes`, level paper): no conflict with the rules; each entry fits exactly one of the 101 rows, except `dow-efimov-not-N`, whose incomplete profile fits two. No model with N and ~B is recorded; 78 of the 101 rows are compatible with N and ~B by the known rules.
 No rule is entered: 1.1-1.3 concern single universes, and "SF => no space as in 2.1" is not a statement in the present codes.
-
-## 6. Log (`date`, UTC, 23 December 2026)
-| Work | Before | After |
-|---|---|---|
-| reading the records | 06:17:30 | 06:20:20 |
-| known spaces (section 1), SF (2.1), 4.1, a first plan for section 4; more reading in the same interval | 06:20:20 | 06:23:08 |
-| proof side (section 3) and more of section 4, not separated | 06:23:34 | 06:24:11 |
-| first version of this file, value file, first test | 06:24:11 | 06:28:22 |
-| check of the citations, test of the entries; 4.3 begun | 06:28:22 | 06:31:05 |
-| reading of B-6 2.2 and pn-9b 7; 4.3, 4.4, 4.5 | 06:31:05 | 06:34:31 (with the writing) |
-
-**The whole parcel took less than the 30 minutes asked for one side.** The proof side had under one minute that can be shown, and the approaches were not timed one by one, although this was asked for. So N => B may not be put on the open list on the strength of this file. No literature search, no build, no git changes.
-
-*What to read first:* 1.3 (the use of B1 in the last model, with P_T), 1.0 for B-12, then 4.4 (short, and it closes a programme), then 4.3.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

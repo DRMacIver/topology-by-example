@@ -230,7 +230,6 @@ some countable ordinal, then the U_α, α∈dom a_ζ, miss H, H_r and all points
    force u∈C, a condition from a countable antichain compatible with p_z forces C to miss a neighbourhood of u, and the same holds for nearby (u,z). For the p_ξ with large ξ, compatibility with such q is the same as for p_{y_ξ}, so (u_ξ,y_ξ)∈C*. The projection of C* to 2^w is closed, so contains some u_η with η∉A. Then a p_z forces u_η∈C, and
    p_z is below the common part of the p_ξ. Contradiction.
 
-
 **Theorem 8.4. There is a universe in cell 7, plain S, in which L holds.** So **neither b=aleph1 nor s=aleph1 refutes L.** Start with GCH and aleph1 Cohen reals. Iterate w2 times with finite supports Cohen forcing, the posets with narrow sets, Souslin trees, and P*_X for all compact L-spaces X of weight aleph1 of the
 intermediate models (|Z|≤c=aleph1 there). Properties 2 and 3 are kept by P*_X, by countable posets, by trees, which add no reals, and at limits: at cofinality w the tail decides one value of each J_l over V[G_k], and those values already give a contradiction. For the narrow sets Lemma 8.3 holds in the same form for
 conditions (s,Y) with s and the width fixed: otherwise a cluster point of bad conditions is compatible with no member of the antichain. For 3 see the notes. So s=b=aleph1, there is no uncountable Q-set, and cov(M), non(M)>aleph1. There are no Souslin trees.
@@ -275,7 +274,6 @@ p(β)∧e(α,β)=0 for α<β in dom p. A stronger condition has a larger domain 
 p_η(β) minus all e(α,β), α∈a_ξ, must fail for some β∈a_η. So there are i,j with μ(e(a_ξ(i),a_η(j)))≥ε/n=:ε'.
 Let D be a uniform ultrafilter on w1. Fix i,j and uncountable Γ such that for ξ∈Γ this holds for D-almost all η. For a name E of a subset of w1 let h_E∈L^∞(R) be given by ∫_c h_E=lim_D μ(c∧[η∈E]). In V[G] this defines a finitely additive probability m on the subsets of w1, m(E)=h_E(G), which vanishes on countable sets. Let E_ξ be the set of η with
 x_{a_η(j)}∈V_{a_ξ(i)}. For ξ∈Γ the integral of h_{E_ξ} is ≥ε', so h_{E_ξ}≥ε'/2 on a set of measure ≥ε'/2. So some condition forces m(E_ξ)≥ε'/2 for uncountably many ξ∈Γ. Let λ be the Radon probability on Z with ∫f dλ=∫f(x_{a_η(j)})dm(η) for continuous f. Then λ(Z\F_α)≥λ(cl V_α)≥ε'/2 for uncountably many α, so for all α. This contradicts step 1. QED
-
 
 *N and K.* Moore, Theorem 5.2 (read with proof): after forcing with a homogeneous nonseparable measure algebra over any model there is a perfectly normal, countably compact, noncompact topology on w1, and a compact S-space. So in **cell 6, power S and plain S**, whose Lean models are random reals over MA(aleph1), **L holds and N and K fail.**
 There s=cov(M)=non(N)=aleph1. So L does not imply N or K, and none of these three equalities refutes L.
@@ -499,11 +497,9 @@ PUBLISHED (read): diamond(s^omega) => not N. cof(N)=aleph1 => not L (Plebanek, a
 In letters: `C => N`, `Co => L,N,K`, `L => O`, `K => O`, `K => Hu`, `BN => ~L`, `BN, ~O => ~N`.
 Not implied: L => N, L => K, L => Hu, L => Co, `C, O => Co`; and L, N, K together do not give MA(aleph1) (section 8). O does not give L (cell 8, or CH and SH). Hu does not give K (cell 6 with SH).
 
-## 15. Log of attempts
+## 15. Attempts
 
-Session of 22 December 2026, times UTC. These are first attempts by one worker. **Nothing below is proposed as an open problem**: the recorded time is far below the 30 minutes on each side which the owner requires.
-
-The session ran from 23:36 to 23:46. The times are for the session as a whole, not for the single questions. Attempts made before 23:36 are recorded in sections 9-12 without times.
+None of these questions is claimed to be open. Earlier attempts are in sections 9-12.
 
 **L when non(M)=aleph1 and SH (rows 8 p S; 10 S; and whether non(M)=aleph1 refutes L).**
 * *For not L.* Run section 10 with a nonmeagre set {n_α : α<w1} in place of the Cohen reals. For each closed set x one needs that the point used at stage δ is Cohen over x and y_δ for all but countably many δ. A nonmeagre set gives this for one α, and diamond(non(M)) gives it for stationarily many δ. At the other stages closed sets keep being split, and the space is not HL.

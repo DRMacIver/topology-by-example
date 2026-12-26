@@ -1,7 +1,7 @@
-# Parcel menger-alpha, second note: Mp and Al in the unsettled rows
+# Mp and Al, part 2: further rows
 
-Continuation of menger-alpha.md (sections cited as "MA 2.7" and so on). Labels as in BRIEF.md. Times are UTC, from `date`.
-Row counts from a copy of `tools/universe_rows.py undecided` run on the values files at level paper (2026-12-23 00:23):
+Continuation of menger-alpha.md (sections cited as "MA 2.7" and so on). Labels as in the [README](README.md).
+Row counts from a copy of `python -m topology_by_example.universes undecided` run on the values files at level paper:
 Mp forced in 26 rows, both values seen in 1, only one value seen in 31 (30 F, 1 T), neither in 43. Al forced in 62, both seen in 3,
 one value in 19 (7 T, 12 F), neither in 17.
 
@@ -18,7 +18,7 @@ one value in 19 (7 T, 12 F), neither in 17.
 * I found no source for "Mp implies g > aleph1 or u < g". Search (2026-12-23, terms "Menger productive" with "u < g", "groupwise density", "add(Menger)",
   "min{r,d}"): 1903.03170 Problems 4.3 and 4.4 ask whether u < g gives Mp and whether "d <= r or add(Menger) < d" is necessary for not Mp; Zdomskyy's Question 1.2
   in arXiv 1806.10385 is similar. So the implication is not known to me as a published result.
-* A mistake I made and corrected (00:16): d-unbounded X gives Menger X u Fin (1603.03361 Corollary 2.4), but Theorem 2.7 there needs X itself Menger and inside
+* A mistake I made and corrected: d-unbounded X gives Menger X u Fin (1603.03361 Corollary 2.4), but Theorem 2.7 there needs X itself Menger and inside
   [N]^infinity; X x Y is not closed in (X u Fin) x Y. No ZFC refutation of Mp results.
 
 **Why rows remain open for Mp.** With c = aleph2, Mp fails in cells 1-8 except 4 (rules 'Hu, C2 => ~Mp', 'R, C2 => ~Mp'), and Mp fails whenever d = aleph1.
@@ -35,7 +35,7 @@ Mildenberger (u < g with b large, Freiburg preprint, seen as excerpt only) gets 
   question negatively. Conversely a proof of "Mp => b = aleph1" would, together with a positive answer to Problem 4.3, answer it positively. Neither is a reduction of the
   row question to Todorcevic's question (Problem 4.3 is not known), but it shows that excluding or realising Mp in the rows with Hu true (16 of the 43 rows without values) touches
   that question. The rows with R true and Hu false (cov(M) > aleph1 = b) are in the same position: under Mp, cov(M) <= r = u < d, so cov(M) > aleph1 needs u >= aleph2 and c >= aleph3.
-  Search: the terms "u < g" with "c > aleph2", "Todorcevic", "Menger productive" with "b > omega1" (2026-12-23 00:27-00:30) gave nothing beyond Moore's survey and
+  Search: the terms "u < g" with "c > aleph2", "Todorcevic", "Menger productive" with "b > omega1"  gave nothing beyond Moore's survey and
   arXiv 2503.17969 (b > omega1 is used there only for a product of a Hurewicz and a Menger set).
 
 ## 1c. Mp true in cell 4 (the big-family model) and in cell 10 with Souslin's hypothesis: what the Lean proof of MA* in the Miller model uses
@@ -66,7 +66,7 @@ proof W comes from counting protected splits of Miller trees (Width.lean), so it
 ## 1d. Finite-support iterations do not give Mp
 
 **Lemma A.** PROVED HERE (the idea is the footnote to Lemma 2.17 of 1903.03170, read). Let V' extend V, let X be a set of reals of V, and suppose that every continuous
-f : X -> omega^omega of V' is coded in a model W with X subset W subset V' over which V' has an unbounded real. Then X is Menger in V'. Proof: f[X] lies in W, so it is not
+f: X -> omega^omega of V' is coded in a model W with X subset W subset V' over which V' has an unbounded real. Then X is Menger in V'. Proof: f[X] lies in W, so it is not
 dominating; by Hurewicz's characterisation (a set of reals is Menger iff no continuous image in omega^omega is dominating) X is Menger.
 **Lemma B.** PROVED HERE. Let P be an iteration of length lambda, cf(lambda) > omega, such that every real of the extension appears at a stage below lambda and every intermediate model
 V_xi has a real unbounded over it in the final model. Then add(Menger) <= cf(lambda). Proof: for xi < lambda, R_xi = [N]^infinity cap V_xi is Menger in V_lambda by Lemma A applied to the
@@ -92,16 +92,11 @@ and d = add(Menger) (1903.03170 Theorem 2.14), so cf(lambda) <= cov(M) < d = add
 * **Al varies in cell 6B, plain T.** Model 11 (Laver model): Al true (LEAN `twoOne_of_laver`). Model 11 plus aleph2 random reals (MA 6.4 as repaired after the third
   report): Al false; Borel's conjecture there rests on Judah-Shelah-Woodin (PUBLISHED, not read). `checked: false`.
 
-## 3. Log
-
-* 00:14:57-00:18:18, question 1, proof side ("Mp => b = aleph1"): reduced to finding, from b > aleph1 and r < d, a Menger subset of [N]^infinity which contains a
-  d-unbounded set. **Stops at:** a d-unbounded set can be chosen non-dominating, but the Menger property needs all continuous images non-dominating; no mechanism uses b > aleph1.
-* 00:21-00:24: rows recomputed (above).
-* 00:27:06-00:30, question 1, literature (both sides): Blass's theorem and Todorcevic's question (1b).
-* 00:28:21-00:33, question 2, proof side (Mp true in cells 4 and 10 S): read the Lean proof of MA\* in the Miller model; Cohen-tail counterexample to the lemma for arbitrary tails;
-  partition regularity of bigness (1c). Stops at the bounded-width lemma.
-* 00:33:43-00:36, question 1, model side, different in kind (which forcing constructions could give Mp with c >= aleph3): read Theorem 2.16 and
-  Lemma 2.17 of 1903.03170; Theorem C (1d): no finite-support ccc iteration of uncountable cofinality forces Mp. Stops at: no construction of other kinds (template or
-  matrix iterations without cofinal Cohen reals, or countable-support iterations of length > omega2) known to me that keeps cov(M) and r below d with c >= aleph3. 00:24-00:26: third referee report worked into menger-alpha.md and values-menger-alpha.yaml.
+## 3. Where the attempts stop
+* *"Mp => b = aleph1".* This is reduced to finding, from b > aleph1 and r < d, a Menger subset of [N]^infinity which contains a d-unbounded set. A d-unbounded set can be chosen non-dominating, but the
+  Menger property needs all continuous images non-dominating, and no mechanism uses b > aleph1.
+* *Mp in cells 4 and 10 S.* The proof of MA\* in the Miller model stops at the bounded-width lemma (1c).
+* *Mp with c >= aleph3.* By Theorem C (1d) no finite-support ccc iteration of uncountable cofinality forces Mp. I know no construction of other kinds (template or matrix iterations without cofinal Cohen reals, or
+  countable-support iterations of length > omega2) that keeps cov(M) and r below d with c >= aleph3.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

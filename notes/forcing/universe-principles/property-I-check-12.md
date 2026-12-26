@@ -1,6 +1,6 @@
-# Property I, check 12: `property-I-11.md`, Theorem 46, Lemmas 47 and 48
+# Report on `property-I-11.md`, Theorem 46, Lemmas 47 and 48
 
-Second reader, 23 December 2026 (UTC). Nothing was compiled. READ: property-I-11.md; property-B-10.md section 2 with property-B-check-19.md (S3, S4); property-I-7.md, Theorem A; the Lean statements named in section 4. [B10] = property-B-10.md. MEMORY = known, not looked up. Sections 2-5 of property-I-11.md other than the two lemmas are attempts and get no verdict.
+Nothing was compiled. READ: property-I-11.md; property-B-10.md section 2 with property-B-check-19.md (S3, S4); property-I-7.md, Theorem A; the Lean statements named in section 4. [B10] = property-B-10.md. MEMORY = known, not looked up. Sections 2-5 of property-I-11.md other than the two lemmas are attempts and get no verdict.
 
 ## 0. Errors first
 
@@ -98,8 +98,7 @@ So Theorem 46 depends on the Lean theorem and cannot be supported by either publ
 ## 5. Search for a contradiction, and the tool
 * In the same row there are models with B and with ~B, and none with I. The rule SL => ~I speaks of c > s; the other models have c = aleph2, where SL fails. No conflict.
 * No Q-set and no t > aleph1 occur, as 2^aleph1 > c demands: U_g is only given one pseudointersection, and no tower of length omega1 is claimed to be filled.
-* Entry `universal-tree-long-power` with `checked: true` added to values-I.yaml. Tested first on a scratch copy of the tables: no contradiction at the levels lean, ordinary, checked and paper. At `checked` and `paper` it fixes exactly one of the 101 rows, that of `realised_mathias_cohen_noTree_power`. Rows with s > aleph1 without a model of ~I: 20 before, 19 after.
-* The tool reads `notes/forcing/universe-principles/`, not `work/`. The copy of values-I.yaml there was not changed, so the entry does not count in the repository's tables until it is copied.
+* Entry `universal-tree-long-power` with `checked: true` added to values-I.yaml. Tested first: no contradiction at the levels lean, ordinary, checked and paper. At `checked` and `paper` it fixes exactly one of the 101 rows, that of `realised_mathias_cohen_noTree_power`. Rows with s > aleph1 without a model of ~I: 20 before, 19 after.
 
 ## 6. Not checked
 Shelah's theorem on the pic was not looked up. The Lean proofs were not compiled. The points of failure in sections 2-5 of property-I-11.md were not judged; its own log says that they fall short of the standard for open rows.

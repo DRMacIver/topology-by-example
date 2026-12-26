@@ -1,6 +1,6 @@
-# Referee report on `property-B-12.md`, sections 20-22 and 26 (exact row 11P Q T), then 27 and 28
+# Report on `property-B-12.md`, sections 20-22 and 26 (exact row 11P Q T), then 27 and 28
 
-Material: the manuscript in the state of 06:00 UTC (sections 0-30); my report `property-B-check-26.md` = [C26]; `property-B-proof-side-11.md`, 1.1-1.3. Lean, READ with proofs: `PartitionTight/{Labels,Switch}`, part of `Reorder`; READ, statements: `PartitionTight/{Join,OneStep,Ground,Cover}`, `PartitionQSet/{Walk,Partition}`, `BoundedQSet.IsTower`. No build, no literature. "PROVED HERE" = my proof, no second reader.
+Material: the manuscript (sections 0-30); my report `property-B-check-26.md` = [C26]; `property-B-proof-side-11.md`, 1.1-1.3. Lean, READ with proofs: `PartitionTight/{Labels,Switch}`, part of `Reorder`; READ, statements: `PartitionTight/{Join,OneStep,Ground,Cover}`, `PartitionQSet/{Walk,Partition}`, `BoundedQSet.IsTower`. No build, no literature. "PROVED HERE" = my proof, no second reader.
 
 **Result.** (1) *11P Q T:* I found no obstruction, but two places do not stand as written, also after the repairs of section 26: the positivity of the walks in 22.5, and the trimming lemma 26.2. I repair both here. **The value is not entered:** `checked: true` means that a second reader has confirmed the proof, and nobody has read these two new arguments (2.2, 4.2). The line for `values-B.yaml` is ready and tested (section 6). (2) *27.2 is WRONG* (counterexample in 7.2), so 27.3 cannot be applied, and 28.4 and the rows of section 29 fall back to "open". The row 11P Q T does not use 27 or 28.
 
@@ -65,11 +65,11 @@ A condition p with proper random parts is treated by its coding part with full r
 * *d = aleph1:* the list of tasks contains "decide h(k)"; at step k there are finitely many branches and values, all in V, and almost all steps succeed. So h is almost everywhere below a function of V. This closes, for 11P, the point which the author rightly marks in [C26] 4.4 (bounding only asserted). So b = s = cov(M) = aleph1.
 * non(M) = aleph2 by the random reals; c = 2^aleph1 = aleph2 by 11.5; each Y contained in omega1 appears before omega2, so there is a Q-set; Souslin tree by 21; partition by 22.
 
-## 6. The entry (tested on a scratch copy, NOT added)
+## 6. The entry (tested, NOT added)
 ```
 - {id: measured-supports-11P-Q-T, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, ~Co, ~O, Pa, ~A, ~B', kind: paper, checked: true, source: 'property-B-12.md sections 20-22 and 26, with the repairs of property-B-check-26.md and property-B-check-30.md'}
 ```
-The code of `tools/universe_rows.py`, all four levels, on copies of the `values-*.yaml`: no contradiction with the rules or with a recorded model; the values fix exactly one of the 101 rows, that of `realised_qSet_partition_uniformity`. The rules alone leave A and B undecided there.
+The code of `topology_by_example.universes`, all four levels, on copies of the `values-*.yaml`: no contradiction with the rules or with a recorded model; the values fix exactly one of the 101 rows, that of `realised_qSet_partition_uniformity`. The rules alone leave A and B undecided there.
 *Before it is added, a reader other than me should confirm 2.2 and 4.2* (also 1.2, third point, and 4.4, which are short).
 
 ## 7. Sections 27 and 28

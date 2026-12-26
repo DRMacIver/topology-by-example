@@ -1,6 +1,6 @@
-# Referee report on `property-B-proof-side-7.md`: FP, SA, J and B in cells 1 Q, 5 Q and the row t > aleph1 without MA(aleph1)
+# Report on `property-B-proof-side-7.md`: FP, SA, J and B in cells 1 Q, 5 Q and the row t > aleph1 without MA(aleph1)
 
-Material: the manuscript in full; `j-and-t.md` sections 1, 5 and part of 2; `property-B-check-10.md` sections 2-5; `colouring-kept-notebook.md` (the posets Q, P); Lean, statements and descriptions only: `Theorems/CompletelyNormalTightness`, `Forcing/TightnessKept/InseparableSteps` (here also the proof), `Forcing/HechlerQSet`, `Forcing/TowerQSet` (`Narrow`, `Robust`, `robust_dual`, `exists_test_sets`). No build. Published facts are marked MEMORY.
+Material: the manuscript in full; `j-and-t.md` sections 1, 5 and part of 2; `property-B-check-10.md` sections 2-5; `property-B-proof-side-6.md`, section 1A (the posets Q, P); Lean, statements and descriptions only: `Theorems/CompletelyNormalTightness`, `Forcing/TightnessKept/InseparableSteps` (here also the proof), `Forcing/HechlerQSet`, `Forcing/TowerQSet` (`Narrow`, `Robust`, `robust_dual`, `exists_test_sets`). No build. Published facts are marked MEMORY.
 
 **Result.** The three rows stand. I found no error in 1.2, 1.3, 2.1-2.3, 3.1, 4.1-4.4. Three entries added to `values-B-proof.yaml`.
 
@@ -50,7 +50,7 @@ The definition asks that the iterand keeps goodness for N[G_c] and an x in the g
 **Correction of the question (0.1 of the manuscript): right.** `E => J` is a rule, so the six rows with E and b > aleph1 are not touched.
 
 ## 5. Search for a contradiction
-* `tools/universe_rows.py`: the three rows with J, SA, C2 are consistent, B follows (levels lean, ordinary, checked). The three entries, closed under the rules, are consistent at levels checked and paper, one exact row each. The comparison with the recorded *models* could not be run: `Universe.models` fails at present with "unknown property RR", from an uncommitted line of `notes/forcing/universe-theorems.yaml` (683, `realised_random_randomReadings`), not mine.
+* `topology_by_example.universes`: the three rows with J, SA, C2 are consistent, B follows (levels lean, ordinary, checked). The three entries, closed under the rules, are consistent at levels checked and paper, one exact row each. The comparison with the recorded *models* could not be run: `Universe.models` fails at present with "unknown property RR", from an uncommitted line of `notes/forcing/universe-theorems.yaml` (683, `realised_random_randomReadings`), not mine.
 * b = c holds in all three. There is then a compact infinite space without convergent sequences (Dow and Shelah, MEMORY); it need not be countably tight or T5. B with b = c is recorded elsewhere (`oca-ma-A-B`, `coherent-tree-B`). No conflict.
 * Cell 5 Q: s = aleph1 gives a compact space of weight aleph1 without sequential compactness, 2^{omega1}; not T5, not countably tight. No conflict with B, SA.
 * The recorded models with ~B in cells 1 Q and 5 Q (`efimov-1-Q-T`, `efimov-5-Q-T`) have Souslin trees; here there are none. So B is a new value for the S rows, and says nothing on A.
@@ -58,7 +58,5 @@ The definition asks that the iterand keeps goodness for N[G_c] and an x in the g
 
 ## 6. Entries
 Added to `values-B-proof.yaml`: `sigma-centred-Q-noTree-B`, `tower-Q-noTree-B`, `hechler-Q-noTree-B`, all with `checked: true`. Values: the exact row with C2, J, SA, B. A is left open.
-
-Times (`date`, UTC, 23 December 2026): manuscript read from 03:49:14; rules and Lean statements 03:52:22; entries checked 03:53:35.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

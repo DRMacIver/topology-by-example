@@ -1,8 +1,8 @@
-# Third referee report: axioms-2.md, and Theorem C with section 1c of menger-alpha-2.md
+# Report on axioms-2.md, and Theorem C with section 1c of menger-alpha-2.md
 
 Scope: cell 6B Q rows, Lemma A, Theorem B, the claims taken from Dow (arXiv 2207.10557), Theorem A with its four gaps, Theorem C, section 1c, and the
 entries of values-axioms.yaml that cite axioms-2.md. Proofs were reconstructed on paper. Lean files were read, not compiled; nothing was built or run except
-`tools/universe_rows.py models --level paper` (read only). Notation is that of axioms-2.md. "Real" means a member of P(N) or N^N. F or Phi: an automorphism of
+`python -m topology_by_example.universes models --level paper` (read only). Notation is that of axioms-2.md. "Real" means a member of P(N) or N^N. F or Phi: an automorphism of
 P(N)/fin with a lifting; triv(F): the ideal of A such that F restricted to P(A) is induced by an almost injection (finite sets included). S21: the ordinals below omega2 of
 cofinality omega1. triv is an ideal containing the finite sets.
 "This report proves" marks an argument written here which no second reader has seen.
@@ -246,7 +246,7 @@ Read: Approximation, ApproximationStage, Predict, Cone, Width in `Forcing/Miller
 
 ## 9. values-axioms.yaml
 
-`universe_rows.py models --level paper` accepts all entries with no contradiction to the rules (the tracked copy of the file was used). Entries that cite axioms-2.md:
+`python -m topology_by_example.universes models --level paper` accepts all entries with no contradiction to the rules (the tracked copy of the file was used). Entries that cite axioms-2.md:
 
 | Entry | Model, value, row |
 |---|---|

@@ -1,4 +1,4 @@
-# Second reading of `perfect-normality-24.md`, 6.12 (Theorem E) and 6.15
+# Report on `perfect-normality-24.md`, 6.12 (Theorem E) and 6.15
 
 E = no uncountable Q-set; Hu = b > aleph1; WB = `BorelGuessesMissed` (Lean, definition read). I did not open Miller's paper; the direction of his Proposition 7 that is used is proved in the manuscript in one sentence, and I checked that proof.
 
@@ -26,7 +26,5 @@ In Lean: `MeasurableSet.analyticSet`, a closed representation of analytic sets, 
 
 ## 4. Test (values files of ``)
 No contradiction with a rule or a model at levels checked and paper (1414 and 1444 models). Combinations of the exact properties: 64608 before, 62448 after. `~WB, Hu, E` and `N, ~O, Hu, E` are now excluded; the latter had 2160 combinations.
-
-Clock (`date`, UTC, 23 December 2026): 06:17:27-06:21:23, shared with `property-B-check-34.md`; the writing came after.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

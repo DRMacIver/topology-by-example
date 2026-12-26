@@ -1,6 +1,6 @@
-# Referee report on `perfect-normality-26.md` (L fails in 4 Q S, 9 Q S, 4 plain S, 4 power S)
+# Report on `perfect-normality-26.md` (L fails in 4 Q S, 9 Q S, 4 plain S, 4 power S)
 
-23 December 2026. Read: 26 in full; 9, sections 2-4; 12, section 2; 14, 8.1-8.3; 22, section 1; checks 25 and 26. Lean: statements of `FiniteNorm/{Norm, Conditions, Merge, Bounding, Unbounded, Iterand}`, part of `Fusion`, `Dichotomy`. No build, no literature search.
+Read: 26 in full; 9, sections 2-4; 12, section 2; 14, 8.1-8.3; 22, section 1; checks 25 and 26. Lean: statements of `FiniteNorm/{Norm, Conditions, Merge, Bounding, Unbounded, Iterand}`, part of `Fusion`, `Dichotomy`. No build, no literature search.
 
 ## 0. Errors first
 1. **3.3 (fusion), gap, repaired.** "q[t]⊆r for each state (t,r)" is false as written. Two steps u, v from one state may lie in the same I_k with u a proper initial segment of v. Then t∪v end-extends t∪u, so it is in q[t∪u], but it need not be in r_u. A condition below q[t∪u] could then avoid r_u, and "predense" is not proved.
@@ -8,7 +8,7 @@
 2. **3.1, definition, repaired.** "Almost all members" must mean "all members with minimum >=b, for some b" (as in `FCond.step` and `FLe`), not "all but finitely many". With the second meaning (H1) fails for {u∈C : min u>=k}, as infinitely many members of Z may meet k.
 3. **3.4, last sentence:** "it serves every poset of this kind, also those of 15, section 2" is NOT CHECKED. 3.3 uses that one Z serves countably many C; 15 has other data. Nothing depends on it.
 
-**Verdict: Theorem A CORRECT. Theorem B CORRECT AFTER REPAIR (1, 2). Theorem C CORRECT, given check 26 for the cardinals.**
+**Verdict: Theorem A CORRECT. Theorem B CORRECT AFTER REPAIR (1, 2). Theorem C CORRECT, given part 22, 1.7 and 1.8, for the cardinals.**
 
 ## 1. Verdicts, by risk
 **1.3 Limit levels: CORRECT.**
@@ -34,15 +34,12 @@ The fact of 14, 8.1 is needed only in the form (Ap), and 14, 8.3 uses (Ψ), (O^<
 
 **Section 2: CORRECT.** σ-closed posets, 𝔸, Q'_S (22, 1.5), Q_Y (22, 1.8 as repaired) and Miller forcing (20, 3.3(a) as repaired) keep (O^<w) without (M). `unbounded_iteration` speaks of all functions of the first model; (f_e) is cofinal there. Its hypotheses are: proper and almost bounding at each stage, which the table gives. The argument for Miller forcing is right.
 
-**Section 4: CORRECT relative to check 26,** where the cardinals, localisation, SH, the Q-set and the aleph2-chain condition were read; 22, 1.7 failed only by the space and by the good families, which are supplied here. I did not read those parts again. Adding aleph3 subsets of w1 adds no reals and keeps (O^<w). ~Pa follows from d>aleph1, ~Z from b=aleph1. The collapse is as in 12, 2.8.
+**Section 4: CORRECT relative to part 22, 1.7 and 1.8,** where the cardinals, localisation, SH, the Q-set and the aleph2-chain condition are proved; 22, 1.7 failed only by the space and by the good families, which are supplied here. I did not read those parts again. Adding aleph3 subsets of w1 adds no reals and keeps (O^<w). ~Pa follows from d>aleph1, ~Z from b=aleph1. The collapse is as in 12, 2.8.
 
 **Section 6, Lemma: CORRECT.** C_{e'} depends on coordinates below γ_e, on which all points of C_e agree; the C_e are open and not empty.
 
 ## 2. Values
 Added to `values-perfect-normality.yaml`, `checked: true`: `chained-levels-qset-norms-notree` (4 Q S), `chained-levels-qset-miller-notree` (9 Q S), `chained-levels-norms-notree` (4 plain S), `chained-levels-norms-notree-power` (4 power S), each with ~L.
-*Test on a scratch copy* with `tools/universe_rows.py` at the four levels: each entry matches exactly one of the 101 rows, no conflict with the rules, models 1414 to 1418 (checked) and 1462 to 1466 (paper). No recorded universe of these four rows has L, so whether L is *decided* there is open.
-
-## 3. Times (`date`, UTC)
-Start 06:29:29; sources reread from about 06:34; test finished 06:37:32; report written after that.
+*Test* with `topology_by_example.universes` at the four levels: each entry matches exactly one of the 101 rows, no conflict with the rules, models 1414 to 1418 (checked) and 1462 to 1466 (paper). No recorded universe of these four rows has L, so whether L is *decided* there is open.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

@@ -1,4 +1,4 @@
-# Referee report on `property-B-13.md`: Theorems 1 and 2
+# Report on `property-B-13.md`: Theorems 1 and 2
 
 Read: the manuscript, sections 0-4, line by line; section 5 only for consistency. `property-B-check-24.md`, section 2, checked again. Lean: headers and statements of `Theorems/ConvergentFreeSequence`, `Forcing/ConvergenceModels/SouslinCompactum`, `UniverseProperties/{SouslinCompactumRule,SequentialBRules,Translations}`. No build. "File n" = `property-B-proof-side-n.md`.
 

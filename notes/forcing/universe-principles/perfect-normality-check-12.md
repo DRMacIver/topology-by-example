@@ -1,4 +1,4 @@
-# Perfect normality, check 12: independent reading of `perfect-normality-9.md`
+# Report on `perfect-normality-9.md`
 
 Marks: READ (where), MEMORY (not looked up), MINE (my own argument, no second reader).
 L was read in `lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/Definitions.lean`: every perfectly
@@ -115,7 +115,7 @@ The absoluteness in 4.3: the k indices are found in an extension by B(v), but th
 
 ## 5. Which rows
 Proved: ~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~Co, O, ~L. The rules add ~Z and ~K
-(closure computed with `tools/universe_rows.py`). **E and Pa are undecided**, so the model lies in one of exactly four rows:
+(closure computed with `topology_by_example.universes`). **E and Pa are undecided**, so the model lies in one of exactly four rows:
 11 S and 11P S, each in the column plain (E) or Q (~E). Theorem A shows that ~L is realised in at least one of
 them and does not say in which. No single row may be marked as realised.
 
@@ -127,12 +127,12 @@ step n given all tasks up to n. For 11P one must show that Q_S and random forcin
 ## 6. Entry made
 One entry in `values-perfect-normality.yaml`, id `special-trees-bounding-compact-l-space`,
 without E and Pa, `checked: true`. The tool reads the copy in `notes/forcing/universe-principles/`, which does not
-have the entry yet. Tested on a scratch copy of that directory with the edited file put in, at the levels
+have the entry yet. Tested with the edited file put in, at the levels
 `checked` and `paper`: it loads without conflict; ~L and L both remain allowed in each of the four rows; it is the only
 model with d=aleph1<non(M), SH and a value of L.
 
 ## 7. Reading
 READ in full: parts 8 and 9; the values file (some long lines only in part). Not looked up: the paper on specialising with norms that part 9
-quotes, the iteration theorems, Rothberger's inequality (MEMORY). Start 03:20:56, end of the reading 03:28:52, 23 December 2026 (`date`).
+quotes, the iteration theorems, Rothberger's inequality (MEMORY).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

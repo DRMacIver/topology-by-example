@@ -1,6 +1,6 @@
-# Check 18: `perfect-normality-15.md`, sections 1 and 2, and `perfect-normality-check-19.md`, sections 4 and 5
+# Report on `perfect-normality-15.md`, sections 1 and 2, and `perfect-normality-check-19.md`, sections 4 and 5
 
-Hostile second reading, 23 December 2026. Notation of the two files. "Part n" is `perfect-normality-n.md`.
+Notation of the two files. "Part n" is `perfect-normality-n.md`.
 Labels: PROVED HERE = argument written out below; read = I read the source named; from memory = not looked up.
 
 ## 1. Verdict
@@ -100,11 +100,5 @@ The three yaml entries have the right thirteen values; 7 Q T has M, and 8 has ~M
 * An interval of 2^{v+1} consecutive positive integers has a member divisible by 2^v exactly. The number x_n takes all values of an interval with more than 2^{v+1} members, because at least 2^{v(k)+2} points of B_i in [h_n,h_{n+1}) are free; the other points of this interval and the missing points below h_n are finitely many and can be fixed first. The string ρ is then known, and θ(x_n) can be made σ_v with ρ⌢σ_v∈D. φ is in V_λ, as B_i and D are.
 * *For cov(M)>aleph1:* CH holds in V_λ, so a function not dominated by V_λ appears at some later stage if d>aleph1 at the end, and the next Q_Y adds a real Cohen over V_λ. aleph1 meagre sets lie in some V_λ.
 So 15, 2.7 is right to use the library's coding for 4 and 9.
-
-## 6. Entries and times
-Set to `checked: true` in `values-perfect-normality.yaml`: `closed-omega1-ch-notree`, `near-miller-splitting-qset-tree`, `near-miller-unsplit-qset-tree`, `tower-cohen-qset-notree`, `tower-cohen-qset-tree`, `tower-wide-cohen-qset-tree`.
-Not checked: sections 3-5 of part 15; sections 3-6 of the paper of Eisworth and Nyikos; the proof of Conclusion 2 of Eisworth, Nyikos and Shelah. Nothing was compiled and no script was run on the values.
-
-Reading began at 04:02:08 with part 15; check 19 was opened at 04:07:23; this file was first saved before 04:10:07 (`date`). No separate times for the sections.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

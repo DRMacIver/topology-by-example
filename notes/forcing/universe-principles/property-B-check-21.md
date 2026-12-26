@@ -1,6 +1,6 @@
-# Check 21: `property-B-check-18.md`, sections 3 to 6
+# Report on `property-B-check-18.md`, sections 3 to 6
 
-Second reading, 23 December 2026 (UTC). Notation of the text; [9] = `property-B-9.md`, [C17] = `property-B-check-17.md`. Labels: PROVED HERE (no further reader), READ (where), MEMORY. Sections 1 and 2 of the text were read only as far as sections 3-5 use them (1.1, 1.2, 1.4, 1.6: agreed).
+Notation of the text; [9] = `property-B-9.md`, [C17] = `property-B-check-17.md`. Labels: PROVED HERE (no further reader), READ (where), MEMORY. Sections 1 and 2 of the text were read only as far as sections 3-5 use them (1.1, 1.2, 1.4, 1.6: agreed).
 
 ## 0. Errors first
 1. **3.2: the step "(elementarity)" is wrong as written.** The claim denies a condition q *in N*; from this it does not follow that K' = x_p|F u K is in Y, as K' is not in N and a q outside N with x_q|F in K' is not excluded. The lemma is true. Repair T1: use the sets x_p|F u (A n K), which are in N.
@@ -36,7 +36,7 @@ More than one coordinate makes no difference: all sets are subsets of F x omega1
 * For a promise treated at step m all later points in F x omega1 are in K|F minus e. So x_q|F lies in cofinally many members of Y.
 * All dense sets in N are met inside N. So q is a lower bound of a generic sequence, and R* is totally proper also in the sense of Lean (`RowHitting.TotallyProper`, READ).
 
-**3.4. CORRECT.** *The clause.* That h is the identity on N n N' is part of the published definition: Definition 1.3, clause 8, of arXiv math/9812133, as read in `normality-check-3.md` (READ there). I did not open the paper. If j is in N and h(j) is in N, then h(j) is in N n N', so h(h(j)) = h(j) and h(j) = j. So the coordinates of N are either common and fixed, or moved out of N; two different coordinates do not get the same image, and no moved coordinate meets one of N.
+**3.4. CORRECT.** *The clause.* That h is the identity on N n N' is part of the published definition: Definition 1.3, clause 8, of arXiv math/9812133, as quoted in `normality.md`, section 11. I did not open the paper. If j is in N and h(j) is in N, then h(j) is in N n N', so h(h(j)) = h(j) and h(j) = j. So the coordinates of N are either common and fixed, or moved out of N; two different coordinates do not get the same image, and no moved coordinate meets one of N.
 *Promises with a common and a moved coordinate.* Let r be the union of all p_n and h(p_n). On a common coordinate the two parts are equal, because countable sets of ordinals below d are fixed. So r|F = x_q|F for each finite F in N, and r|h(F) is the copy of x_q|F. The promise (F,Y) is served by q alone. The promise (h(F),h(Y)) asks that this copy is in cofinally many members of h(Y): K_j is chosen in I_j n I_{h(j)}, which is possible because both ideals are closed under subsets and have the same members in the two models; the exceptions are found by (P) in I_{h(F)} for the set h({L in Y : ...}). Two finite sets are removed instead of one. No other interaction occurs, as a promise sees only its own F. QED
 *Use with other posets.* `IsPicIn` in Lean has no such clause, so it is the stronger condition; the Sacks, Miller and promise posets have it (`isPicIn_sacks`, `promisePoset_isPicIn`), so they have Shelah's. The iteration theorem (MEMORY) is applied on paper to all of them. The text says rightly that the Lean iteration does not take R* as it stands.
 
@@ -74,9 +74,7 @@ The rest is correct: Z is orthogonal to I_j. If an infinite y in I_j were contai
 * *Models with N:* `gently-*` have N and ~DP in all these rows. The same remark applies.
 * *CH and Souslin's hypothesis.* R* adds no reals, is totally proper, and one step of it kills all Aronszajn trees of the model from being Souslin. This is known to be possible under CH (Jensen; Abraham and Todorcevic, MEMORY).
 
-## 5. Entries and times
-Added to `values-B.yaml` with `checked: true`: `omega1-random-over-promises-noTree-power`, `omega1-random-over-sacks-noTree`, `-power`, `omega1-random-over-miller-noTree`, `-power`. Nothing else was changed there. 12 S plain has its entry already; by section 1 above it no longer depends on Hirschorn's paper if R* replaces his poset, but I left its source line as it is.
-Relative to: the iteration theorem for the pic (Shelah, MEMORY), Bartoszynski's characterisation of non(M) (MEMORY), and the library's theorems named above (statements READ, nothing built).
-Times (`date`): 04:35:14 to Wed Dec 23 04:40:39 UTC 2026.
+## 5. What this is relative to
+The iteration theorem for the pic (Shelah, MEMORY), Bartoszynski's characterisation of non(M) (MEMORY), and the library's theorems named above.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

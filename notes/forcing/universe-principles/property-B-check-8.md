@@ -1,6 +1,6 @@
-# Eighth check of property B: second reading of Lemma R, Theorem R and Lemma 4.1' (`property-B-check-5.md`), and of section 9 of `property-B-check-7.md`
+# Report on Lemma R, Theorem R and Lemma 4.1' (`property-B-check-5.md`), and on section 9 of `property-B-check-7.md`
 
-Second reader's report, 23 Dec 2026 (UTC). [DM] = Dow, *Generalized side-conditions and Moore-Mrowka* (preprint of 22 Sept 2014). Read for this report: [DM] sections 1-5 and the start of 6, with proofs. Not read again: the Velickovic-Venturi paper (its lemma that M_q u M_r generates a finite chain closed under intersections is used as published). No Lean was run. The order was: the statement and [DM]'s definitions, my own proof, then the comparison.
+[DM] = Dow, *Generalized side-conditions and Moore-Mrowka* (preprint of 22 Sept 2014). Read for this report: [DM] sections 1-5 and the start of 6, with proofs. Not read again: the Velickovic-Venturi paper (its lemma that M_q u M_r generates a finite chain closed under intersections is used as published). No Lean was run. The order was: the statement and [DM]'s definitions, my own proof, then the comparison.
 
 ## 0. Verdicts
 | item | verdict |
@@ -53,12 +53,5 @@ The poset (partial functions of size <= aleph1 from omega2 to P(omega1)) is clos
 * `property-B-4.md` D.1, D.2, D.6: ground model L, with check-5 sections 2-5 and the repairs of sections 2, 4, 5 here.
 * `dow-specialised-not-A`, `dow-ma-not-A`, `dow-sigma-centred-tree-not-A`: `source` fields updated. **I have not set `checked: true`**: Lemma R and Theorem R are confirmed by two readers, but the proof of Lemma 4.1' as I found it was wrong, and the corrected proof (4.1-4.3 and section 5) has been read by its author only. What remains for a fresh reader is exactly those paragraphs and the repair in section 2, about one page.
 * `property-B-3.md` 4.1 and 4.2 need the same change; "the ground model needs only 2^omega < 2^{omega1} = omega2" there is not justified by the published proof.
-
-## 8. Log (UTC; `date` readings)
-| start | end | work | stop |
-|---|---|---|---|
-| 03:05:25 | 03:08:27 | reading [DM] 1-4 | interrupted by a message |
-| 03:08:27 | 03:13:03 | [DM] 4-6; Lemma R, Theorem R, Lemma 4.1', corollary, collapse | errors of sections 2, 4, 5 found and repaired |
-| 03:13:54 | 03:14:42 | this file, the notices and corrections in property-B-4.md, -5.md, -6.md, `source` fields in values-B.yaml | done |
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

@@ -1,10 +1,10 @@
 # Lean plan: L fails without a Souslin tree (cells 11, 11P; power S, plain S, Q S)
 
-23 December 2026. Mathematics: `perfect-normality-9.md` ("9, x.y") and `-12.md` ("12, x.y") with the repairs of
+Mathematics: `perfect-normality-9.md` ("9, x.y") and `-12.md` ("12, x.y") with the repairs of
 `-check-12.md` and `-check-13.md`. DONE = compiled. CLAIM = my argument, no second reader, not in Lean.
 Line numbers for work not done are estimates from the size of the comparable file named with them.
 
-## 1. The principle   (DONE, `lean/TopologyByExample/Wip/CompactLSpaces/`)
+## 1. The principle   (in Lean, `lean/TopologyByExample/Forcing/CompactLSpaces/`)
 **Form.** Not (O^m) itself, but what the last model has to satisfy. One object: nodes `t d n x` (d,x<w1, n<w, values
 0/1, only x<=d counts). In the notation of 9, 2.1 the nodes at d are T_{d+1}; node n at d is *active* if t d n d=1,
 and then t d n|d runs through T_d∩N_d. N_d need not be coded: by (M) it is the closure of T_d∩N_d.
@@ -53,11 +53,11 @@ poset with promises (`promisePoset_finitelyDecisive`), which destroys the partit
 | part | content | comparable | lines |
 |---|---|---|---|
 | A | DONE: `Tuples` (261), `Transfer` (220), `Iteration` (94): sequences of nodes as an approximation system, `linked`, `reading` in bounding extensions | | 575 |
-| B | ground: 9, 3.1 from diamond. Written by a4f0. Target for this plan: `CompactLSpaces.IsGroundNodes M S` (`Transfer.lean`): `nodes`, `twin`, `tight` for all b | `OstaszewskiFull/{Ground,Row,Split}` 816 | 1300 |
+| B | ground: 9, 3.1 from diamond. Target for this plan: `CompactLSpaces.IsGroundNodes M S` (`Transfer.lean`): `nodes`, `twin`, `tight` for all b | `OstaszewskiFull/{Ground,Row,Split}` 816 | 1300 |
 | C | DONE: `Approximation` (189), `ApproximationLimit` (209), `ApproximationSteps` (128): criterion, limits, iteration, last step | | 526 |
 | D | DONE: `ApproximationMeets` (135), `ApproximationWide` (208): `MeetsDense`, finitely decisive, promises, Miller, wide trees. No random forcing | | 343 |
 | E1 | 9, section 4: copies (4.3), by the proof of section 6 below. DONE | `IsCopyData.exists_copies` | 2149 |
-| E2 | norms, filling, fusion for the simpler poset of section 7: DONE | `Wip/CompactLSpaces2/{Systems,...,Fusion}` | - |
+| E2 | norms, filling, fusion for the simpler poset of section 7: DONE | `Wip/CompactLSpaces/{Systems,...,Fusion}` | - |
 | E3 | proper and bounding: DONE (`Reflecting.lean`); keeps the system of S tight: OPEN | `exists_master`, `IsCopyData.exists_copies`, `isTight_extend` | 250 |
 | E4 | OPEN: generic uncountable antichain in T, iterand, iteration theorem for one fixed system, no Souslin tree at the end | `BoundedQSet/{Tree,NoSouslin}`, `ApproximationSteps` | 700 |
 | F | 12, 2.1-2.6: the poset 𝔸, pic, all trees of the model at once (power S) | `SouslinFree` | 900 |
@@ -68,7 +68,7 @@ poset with promises (`promisePoset_finitelyDecisive`), which destroys the partit
 
 Rows: 11 power S and plain S need A-G, J: about 7750 lines. 11P, the same two, add H: 1600 (and do not need G). Both Q S rows add I (and H for 11P).
 All six: about 10650. "Plain S" costs nothing extra: `exists_withoutTree_of_power` and part C.
-**Order:** A, C, D, E1, E2 are done, and E3 except tightness. Next the rest of E3, E4, then F, J with B from a4f0; then H, I.
+**Order:** A, C, D, E1, E2 are done, and E3 except tightness. Next the rest of E3, E4, then F, J with B; then H, I.
 
 ## 4. Points to settle before the parts are given out
 1. *The poset of the library which destroys Souslin trees cannot be used*: it is totally proper of the kind of 8, 3.3, which
@@ -79,7 +79,7 @@ All six: about 10650. "Plain S" costs nothing extra: `exists_withoutTree_of_powe
    Part D includes one. **Settled:** wide trees keep (O^m) (5.6, `supplies_wide_keepsTight`), so random forcing is not needed. That H may be replaced by the slalom property is not checked, nor for Q_S.
 3. *Size.* Q_S must have size aleph1 under CH for the bookkeeping, as `BoundedQSet.IsBackdrop` asks.
 
-## 5. Paper proofs for parts A, C, D (23 December, second stage)   (DONE in Lean; (Kept) is `IsTight`)
+## 5. Paper proofs for parts A, C, D   (in Lean; (Kept) is `IsTight`)
 **5.1 Approximation systems.** V a model, w1=w1^V. Data in V: a countable set I; a set O; triples L,R⊆O×w1×I; C⊆w1×O with countable
 sections C_g. Write o→(b,t) for L ("approximates") and o∋(b,t) for R ("passes through"). Conditions:
 (low) o→(b,t) implies o∈C_g for some g<b;
@@ -114,8 +114,8 @@ Files in `Wip/CompactLSpaces`: `Incomparable`, `Families`, `Splitting`, `Boxes`,
 **Hypotheses** (`IsCopyData V S T R`). *Nodes* (`IsSplittingNodes`): `coherent`; `extend`: each node at e has an extension at each larger d < w1; `split`: for each e there is
 e' > e such that for d > e', a node n at d and a finite a there is a node at d which agrees with n up to e and on a, but not up to e'. *Tight* for all b.
 *Tree* (`IsThinTree`): any set with a reflexive tree order, countable sets of predecessors, no uncountable chain. The former field `bar` is gone: it was false for
-2^{<w} with a node above each of aleph1 branches, as a45b found. `extend` and `split` are not in `IsGroundNodes`: the ground model must supply them.
-**Trees.** A family Y of finite sets is wide if for each countable Q it has a member disjoint from Q. One of two parts of a wide family is wide. `exists_decision` (a45b), with the wide
+2^{<w} with a node above each of aleph1 branches. `extend` and `split` are not in `IsGroundNodes`: the ground model must supply them.
+**Trees.** A family Y of finite sets is wide if for each countable Q it has a member disjoint from Q. One of two parts of a wide family is wide. `exists_decision`, with the wide
 subfamilies of a wide Y as conditions (sizes <= n) and the questions "is s comparable with an element of a?", gives Z <= T, such that any finitely many answers are obeyed by a wide subfamily.
 Z has no antichain with n+1 elements (a member avoiding the predecessors has an element above each of them, two of them the same), so Z is countable. Finite sets off Z are incomparable
 with all members of a wide subfamily (`exists_off`). By induction finitely many wide families have pairwise incomparable members (`exists_free`).
@@ -126,11 +126,11 @@ Reflect "there are n+1 pairwise incomparable members, one below each part" to K.
 By induction on k there are k pairwise incomparable members with a common point (`exists_common`).
 **Result** (`exists_copies`). For each b there is a finite list of sets such that for K containing it, of height d, F in K, (o,rho) in F with rho disjoint from K and o through (d,t), and each k:
 k members (o_j,rho_j) of F in K, all o_j approximate (d,t), the rho_j pairwise incomparable; if |rho| < k, one rho_j is incomparable with rho. The sizes of the rho in F need no bound.
-A Souslin tree with inclusion satisfies `IsThinTree`: done, `isThinTree_of_souslin` in `Wip/CompactLSpaces2/SouslinThin.lean`.
+A Souslin tree with inclusion satisfies `IsThinTree`: done, `isThinTree_of_souslin` in `Forcing/CompactLSpaces/SouslinThin.lean`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
 
-## 7. E2-E4: a simpler poset (files in `lean/TopologyByExample/Wip/CompactLSpaces2/`)
+## 7. E2-E4: a simpler poset (files in `lean/TopologyByExample/Wip/CompactLSpaces/`)
 
 Only "no Souslin trees at the end" is needed, so the poset adds an uncountable antichain to a tree (T,R)
 instead of specialising it. T is a thin tree with *room*: for finite F and countable Q some x in T\Q is

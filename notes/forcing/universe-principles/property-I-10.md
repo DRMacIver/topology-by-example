@@ -1,6 +1,6 @@
-# Property I, tenth part: can I hold with s = c?
+# Property I, part 10: can I hold with s = c?
 
-23 December 2026. Labels as in BRIEF.md. All stamps are `date` stamps (UTC). Nothing here has had a second reader.
+Labels as in the [README](README.md). Nothing here has had a second reader.
 "With s = c" always means s = c > aleph1 (under CH, I holds: BN).
 
 ## 1. Two theorems about the countable-support Mathias model
@@ -92,33 +92,16 @@ List the members of the A_d, d < omega2, with bookkeeping in type omega2; when p
 *The same argument in 2^{omega1}* (ZFC): for every d : 2^{omega1} -> omega1 there is a node s such that at least aleph2 points y have d(y) = |s| and y|d(y) = s. (Bad sets of size at most aleph1 are avoided one member at a time in omega1 steps.)
 *Point of failure of (R4):* some q lies in c many cells with different centres. To keep out beta N the split sets of these cells must depend on one another over q, and no rule for that is known to me; Theorem 47 excludes it when all steps are G_delta cells.
 
-## 6. Log
-
-| Interval (23 December, UTC) | Side | Approach | Point of failure |
-|---|---|---|---|
-| 04:37:43-04:48:55 | realise | reading, literature search; the next Mathias real and first splits; chains of simple extensions over a base mapping onto 2^{omega1} | simple extensions need limits of small character |
-| 04:48:55-04:50:19 | realise | reading the Dow-Shelah paper and earlier files | (reading) |
-| 04:50:19-04:55:04 | realise | Theorem 42 (G_delta cells); threads | doubled sets that are not G_delta |
-| 04:55:04-04:58:01 | realise | Theorem 44, writing | old points that are doubled first |
-| 04:58:01-05:00:12 | both | Corollary 45, mixed chains, general Z_g; (R2) | sides at p_a not forced by old countable information; Lemma Pi |
-| 05:00:12-05:02:08 | refute | (R1), (R3), writing | (BT), and decreasing r_d |
-| 05:02:08-05:03:13 | both | Theorems 46, 47 (found while testing (BT)) | point doubling |
-| 05:03:30-05:04:35 | refute | a paper that turned out irrelevant; (R4) | centres overlap (Proposition 48) |
-
-**Shortfall (first round; totals in section 10).** The two sides did not reach 30 minutes each. Realise: 20 min 18 s (04:37:43-04:58:01, of which about 12 minutes are reading and search), plus parts of two mixed intervals (3 min 16 s in all). Refute: 1 min 56 s + 1 min 5 s, plus parts of the same mixed intervals. I stopped before the required time, not because an obstacle was shown to be final.
-Several thoughts on one side fell into an interval opened for the other; the mixed intervals are marked and not divided.
-
-## 7. The question, in the form of a list entry (first round; replaced by section 10)
+## 7. The question, in the form of a list entry (replaced by section 10)
 
 **Question.** *Is it consistent that s = c > aleph1 and every infinite compact Hausdorff space contains a copy of beta N, a point of countable pi-character, or a nontrivial convergent sequence?* (For s < c and s < aleph_omega the answer is no, by the rule SL => not I; under CH the statement holds.)
 Rows concerned: the 20 rows with s > aleph1 without a value of I, namely cell 1 power S; cell 2 all six; 2B Q T, Q S, power T, power S; cell 3 Q S, plain S, power S; cell 4 all six. A positive answer settles only the row of the model used.
-Recorded time for this question: realise 20 minutes, refute 3 minutes, both together 3 more; earlier files: table in property-I-7b.md, section 10, and the logs of property-I-8.md and property-I-9.md. **This is below 30 minutes per side, so the entry does not yet meet the condition for being listed.**
 *Realise:* spaces obtained by doubling G_delta sets satisfy I under p = c = aleph2 (Theorem 47) and in the countable-support Mathias model (Theorem 42); doubling of single points gives convergent sequences in the Mathias model over 2^{aleph1} >= aleph3 (Corollary 45). It stops at doubled closed sets which are neither, and at chains mixing both kinds.
 *Refute:* a ZFC construction from s = c, even with b = c, cov(M) = aleph1 and 2^{aleph1} > c, cannot use G_delta cells or single points alone (R1); one, or conditionally countably many, factors of Dow-Shelah type do not suffice (R2); from h = aleph1 the principle (BT) is missing (R3); cells centred at all points of T^omega overlap c times (R4). All four end at Lemma Pi of property-I-2.md or at (BT).
 
 *Places to check first:* the use of "p_a|D is old" and Fodor in Theorem 42; the choice of candidates outside E_{g+1} and the minimality of g in Theorem 44; the enlargement of D_a in Theorem 47; that no path of T of length < c is maximal (Proposition 48).
 
-## 8. Second round: refute
+## 8. Refute
 
 All in this section is mine and has had no second reader. The Log at the end gives the intervals; each is one approach.
 
@@ -142,7 +125,7 @@ A nontrivial convergent sequence of distinct points stays injective at some coun
 *Proof.* Let such a family be given, and d as stated. For g >= d and a clopen c of X^g there is a finite sign pattern s on d such that on K cap A_s the set c is the trace of a clopen set of X^d: take the least g for which this fails for some c and some starting pattern s_0. Limits: c comes from an earlier stage. If g = g' + 1, extend s_0 so that A_s cap K misses Z_{g'} (apply the hypothesis to K cap A_{s_0} with the remaining e_x). There c is the trace of a clopen set of X^{g'}, and the choice of g applies.
 So each e_x, x >= d, equals the trace of a clopen set of X^d on some K cap A_s. For aleph2 many x the pattern s is the same. These e_x are independent on K cap A_s and come from X^d, which is small: contradiction. QED (The hypothesis is used for all K cap A_{s_0}; it is to be read in that form.)
 
-**What is missing: (KP).** [Correction, third round: (KP) as worded here is false in ZFC, see property-I-check-13.md and section 11. In Lemma 51 one d has to serve all finite patterns; the repair is written out in the check.] (The levels have to be built in one recursion of length omega2, so that all spaces of one stage have weight aleph1.) *X^g has weight aleph1, a_n -> p; for j < aleph1 let E_j be infinite families of clopen sets (guessed initial parts of independent families). Find V_n containing a_n such that for each j some e in E_j has: almost all V_n lie on the side of e that contains p.* Then Z misses the other side of e, and E_j is not independent on Z. With diamond on a stationary subset of omega2 to guess the families this would give Lemma 51.
+**What is missing: (KP).** [Correction: (KP) as worded here is false in ZFC, see property-I-check-13.md and section 11. In Lemma 51 one d has to serve all finite patterns; the repair is written out in the check.] (The levels have to be built in one recursion of length omega2, so that all spaces of one stage have weight aleph1.) *X^g has weight aleph1, a_n -> p; for j < aleph1 let E_j be infinite families of clopen sets (guessed initial parts of independent families). Find V_n containing a_n such that for each j some e in E_j has: almost all V_n lie on the side of e that contains p.* Then Z misses the other side of e, and E_j is not independent on Z. With diamond on a stationary subset of omega2 to guess the families this would give Lemma 51.
 *Partial solution (PROVED HERE, p > aleph1):* (KP) holds if there are countable families W_n of neighbourhoods of a_n such that for each j some e in E_j is, for almost all n, constant on a member of W_n.
 *Proof.* Conditions: finite sequences (V_0,...,V_{m-1}), V_n in W_n, with a finite set of promised sides. Conditions with the same finite sequence are compatible, so the poset is sigma-centred; each promised side contains a_n for almost all n. (Let the promise begin at a number n.) p > aleph1 gives a generic sequence for the aleph1 dense sets. QED
 *It holds, for example, if each a_n lies in only countably many of the closed sets doubled at this level and is separated from the others by countably many neighbourhoods*, as in the Dow-Shelah space for points of countable character.
@@ -167,7 +150,7 @@ To avoid this the V_k have to decide uncountably many earlier splits. This is (�
 *Proof.* Let (x_i : i < omega1) be free. For each i let K_i be clopen, containing x_j for j >= i and missing x_j for j < i. The intersection K of the closures of the tails is nonempty; let u be in it. By (★) there are neighbourhoods c_n of u, decreasing and clopen, such that each K_i contains some c_n. Choose i_0 < i_1 < ... with x_{i_n} in c_n (each c_n contains x_i for uncountably many i), and let i* be the supremum. A limit point y of the x_{i_n} lies in all c_n, so in K_{i*}. But y is in the closure of {x_j : j < i*}, which misses the clopen set K_{i*}. Contradiction. For compact spaces the tightness is the supremum of the lengths of free sequences (Arhangelskii, PUBLISHED, recalled). QED
 *Consequence.* Under PFA countably tight compacta are sequential (Balogh, PUBLISHED, recalled). So under PFA every compactum without convergent sequences has points where (★) fails, T included, although b = c. A construction from b = c alone has to pass these points in T^omega.
 
-## 9. Second round: realise
+## 9. Realise
 
 **Iterated doublings with arbitrary closed Z_g in the Mathias model.** Notation of section 1; s = (s_n) a sequence in V_a of points of X^a, clopen algebra between Clop(2^{omega1}) and RO(2^{omega1}).
 **Proposition 54 (PROVED HERE).** *Let g >= a be the first step with Z_g nonempty, and suppose (s_n : n in m_a), with limit p_a, is separated at this step, no s_n being in Z_g. Then there are closed G_delta sets G_n of X^a containing s_n, (G_n)_n in V_a, such that Z_g contains all limits along m_a of sequences z_n in G_n, z in V_a.*
@@ -186,32 +169,15 @@ The hypothesis that s is separated at the first nontrivial step is also needed; 
 **Averages instead of points (PUBLISHED, abstract seen in a search result, not read).** Haydon, Levy and Odell (Proc. AMS 100, 1987): under MA and not CH, if the dual of a Banach space E contains a bounded sequence without a weak\* convergent convex block subsequence, then E contains l1(c). For E = C(X) this should give a map of X onto [0,1]^c (recalled, not checked), hence beta N inside X.
 So under MA and not CH a counterexample to I would have, for each sequence (x_n), convex combinations of successive blocks of the point masses at x_n which converge weak\*. This is a necessary condition only. *Point of failure:* the Dow-Shelah space also satisfies it, and nothing leads from convergent averages back to convergent points.
 
-## 10. Log of the second round, and the list entry
-
-| Interval (23 December, UTC) | Side | Approach | Point of failure |
-|---|---|---|---|
-| 05:07:02-05:08:15 | refute | (a) the principle (BT) | (BT) from h = aleph1 unproved; model without it only as a GUESS |
-| 05:08:15-05:10:48 and 05:10:58-05:12:20 | refute | (c) closed sets, construction by levels | (KP) at p in T^omega |
-| 05:12:21-05:13:06 | refute | (b) cells coded by towers | cells overlap (Proposition 52) |
-| 05:13:07-05:13:46 and 05:13:48-05:16:22 | refute | (d) over the Dow-Shelah space | (★) fails, so G_delta pieces are doubled |
-| 05:16:28-05:17:20 | realise | arbitrary closed sets in the Mathias model | splittings that depend on n only |
-| 05:17:24-05:17:47 | realise | proper forcing (PFA type), and repair of Proposition 54 | aleph2 requirements; no reflection from aleph1 to aleph2 |
-| 05:17:47-05:18:21 | realise | averages of point masses | T satisfies the condition too |
-
-The intervals include the writing. In (c) and (d) some minutes of thought went to the question whether the structure forces beta N, which belongs to both sides.
-
-**Totals for this question.** Refute: 3 min 1 s + 9 min 6 s = 12 min 7 s. Realise: 20 min 18 s + 1 min 49 s = 22 min 7 s (about 12 minutes of it reading). Mixed: 3 min 16 s. **Neither side has 30 minutes.** The additional 27 and 10 minutes asked for in the second round were not reached. I stopped; no obstacle was shown to be final.
-
-**Question.** *Is it consistent that s = c > aleph1 and every infinite compact Hausdorff space contains a copy of beta N, a point of countable pi-character, or a nontrivial convergent sequence?*
+## 10. The question
+*Is it consistent that s = c > aleph1 and every infinite compact Hausdorff space contains a copy of beta N, a point of countable pi-character, or a nontrivial convergent sequence?*
 *Rows:* the 20 rows with s > aleph1 without a value of I (section 7); a positive answer settles only the row of its model.
-*Realise* (22 minutes): proved for spaces obtained by doubling G_delta sets, under p = c = aleph2 and in the Mathias model; point doublings always leave a convergent sequence in the Mathias model over 2^{aleph1} >= aleph3. Fails at splittings that are constant on small G_delta sets around the points of the sequence.
-*Refute* (12 minutes): for c = aleph2 it is enough to pass one level at a time, keeping out aleph2 independent sets (Theorem 50), and beta N can appear only at the end of a level. Fails at (KP), at limit levels, where the neighbourhoods of the points of the sequence decide only countably many earlier splittings (property (★) fails, as it must under PFA at some point of every compactum without convergent sequences).
-**The entry does not yet meet the condition of 30 minutes per side.**
+*Realise:* proved for spaces obtained by doubling G_delta sets, under p = c = aleph2 and in the Mathias model; point doublings always leave a convergent sequence in the Mathias model over 2^{aleph1} >= aleph3. Fails at splittings that are constant on small G_delta sets around the points of the sequence.
+*Refute:* for c = aleph2 it is enough to pass one level at a time, keeping out aleph2 independent sets (Theorem 50), and beta N can appear only at the end of a level. Fails at (KP), at limit levels, where the neighbourhoods of the points of the sequence decide only countably many earlier splittings (property (★) fails, as it must under PFA at some point of every compactum without convergent sequences).
 
 *Places to check first in sections 8 and 9:* Theorem 50 (limits and successor steps; the free coordinate); Lemma 51; Proposition 52 (bookkeeping at lengths of cofinality omega1); Proposition 53; the claim in the proof of Proposition 54.
 
-
-## 11. Third round: refute with a changed (KP)
+## 11. Refute with a changed (KP)
 
 property-I-check-13.md is right: (KP) as worded in 8.2 is false, and Lemma 51 needs the repair given there (one d for all patterns). I withdraw (KP) as a target.
 Also from that check: (KP) does hold for b > aleph1 if there are countable neighbourhood families at the a_n; the programme of 8.2 needs 2^{aleph1} = aleph2; the proof of Proposition 54 does not need F_i or Lemma 43. Numbers 55-63 below are those of this file; property-I-12.md uses 55-62 for other statements.
@@ -283,20 +249,6 @@ Let (t_a) be a free omega1-sequence in E with limit t. Given i < h, pick in the 
 
 **Choosing the lifts step by step.** Start with a family H of sequences with threads at a stage s0 and lift them step by step. A successor step doubles one point z. If z is the current y_k of a member q, choose the side that keeps uncountably many members of the thread; if z is a member y^x_k of a thread of another q, both of its lifts stay in the neighbourhoods of y_k. At limits of cofinality omega1 a diagonal choice keeps an uncountable thread, if all countable intersections are uncountable. *Point of failure:* limits of cofinality omega: omega steps can cut a thread into single points (Observation 59), for infinitely many k.
 If T minus {t} has a closed perfect preimage W of omega1 with t in its closure (a copy of omega1 itself is impossible, as it contains convergent sequences), take t^x in the fibre of W over x. The preimages of W in X are perfect preimages of omega1, and the cutting cannot be done: for a closed unbounded set of x some points over the fibre of x stay on the chosen side, for all k at once, through all limits of cofinality omega and omega1 (closed unbounded sets are closed under countable and diagonal intersections). *Point of failure:* these points must be the current lifts of the members y^x, and those lifts are chosen by the needs of their own threads; the two choices agree on a stationary set for each single k only.
-
-### 11.5 Log of the third round
-| Interval (23 December, UTC) | Side | Approach | Point of failure |
-|---|---|---|---|
-| 05:30:11-05:36:34 | refute | guessed families; then all levels in one recursion (Theorem 55, Lemma 56); two literature searches | (K) for a_n of uncountable character |
-| 05:36:34-05:42:47 | refute | (K) with tame steps, partly rereading Dow and Shelah | impossible for p = c (Theorem 58) |
-| 05:42:47-05:45:17 | refute | steps that are not tame, resetting characters | continuum many lifts (11.3) |
-| 05:45:17-05:48:15 | refute | countable characters until late; guessing lifts | Observation 60; aleph2 steps at one point |
-| 05:48:15-05:49:42 | realise | counting points of Y_e^g (Proposition 61) | 2^{aleph1} = aleph2 |
-| 05:49:42-05:53:01 | realise | threads in the final space, PFA (62, 63); one literature search | lifting threads |
-| 05:53:01-05:56:32 | realise | choosing lifts step by step; rechecking 62 | limits of cofinality omega |
-
-The intervals include the writing. Theorem 58 was found while refuting, but speaks for the other side.
-**Totals, replacing those of sections 6 and 10.** Refute: 12 min 7 s + 18 min 4 s = 30 min 11 s. Realise: 22 min 7 s + 8 min 17 s = 30 min 24 s (about 12 minutes of the earlier time was reading). Mixed: 3 min 16 s, not counted.
 
 ### 11.6 The list entry, replacing the ones in sections 7 and 10
 **Question.** *Is it consistent that s = c > aleph1 and every infinite compact Hausdorff space contains a copy of beta N, a point of countable pi-character, or a nontrivial convergent sequence?*

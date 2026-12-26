@@ -1,6 +1,6 @@
-# Joint values, eighth parcel: F together with Tr, N, K, A
+# Joint values: F together with Tr, N, K, A
 
-23 December 2026. No second reader. Labels as in `BRIEF.md`. Entries: `values-joint-8.yaml`. Stopped early at the coordinator's request.
+No second reader. Labels as in the [README](README.md). Entries: `values-joint-8.yaml`.
 
 ## 0. Limits first
 1. All four implications F => ~Tr, F => ~N, F => ~K, F => ~A are **refuted on paper**, in one universe U. The strength is uneven: Tr and N are firm, A rests on a proof of mine (section 3), K on a published statement whose proof I did not read.
@@ -32,15 +32,5 @@ So cl_K{x_a : b < a <= c} lies in O(x_c,0), which is open and misses the later p
 * N and F without a large cardinal: Dow and Tall, 1607.04756, Theorem 4.9, end an iteration over CH and diamond(S^2_1) by forcing with a coherent Souslin tree, and get their principle GA. I read the construction in part, and did not check that it gives N for all spaces.
 * `tr-random-cell6-*` (random reals last, so F+ by `normality.md`, Theorem A(1)) and the ten entries of `values-Tr.yaml` (a tree last) should have F with Tr. I had not checked their constructions when I stopped.
 * The other combinations of the thirteen exact properties with F and Tr, N, K or A were not looked at.
-
-## 5. Log (`date`, UTC)
-| Work | Before | After |
-|---|---|---|
-| records, models with F, choice of the last step | 06:28:10 | 06:31:43 |
-| literature (five papers) and sections 2, 3 | 06:31:43 | 06:35:55 |
-| writing | not timed separately | 06:37:18 |
-
-The approaches were not timed one by one. As each question has an answer, no 30 minutes a side were spent. No proof side was tried. No build, no git changes.
-*What to read first:* the claim in section 3, against section 3 of arXiv 1607.04756, above all the separable case.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

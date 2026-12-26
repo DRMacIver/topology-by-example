@@ -1,4 +1,4 @@
-# Referee report on `normality-4.md`
+# Report on `normality-4.md`
 
 The proofs were reconstructed by a reader who did not write them. As instructed, Theorem 1 of `normality-3.md` (N3) is
 assumed, as checked in `normality-check-6.md`. N1 and N2 are `normality.md` and `normality-2.md`. Library declarations

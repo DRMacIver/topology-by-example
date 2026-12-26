@@ -1,11 +1,11 @@
-# Property I, check 15: `property-I-10.md`, section 11, and the literature
+# Report on `property-I-10.md`, section 11, and the literature
 
-Reader independent of the author. Read: section 11 in full; refereed: Theorem 55, Lemmas 56, 57, Theorem 58, Propositions 61, 62, Theorem 63, 11.6. Not refereed: 11.3 (Observations 59, 60 and the attempts), the remarks after Theorem 63, the times in 11.5. Started 05:58 UTC, 23 December 2026. Nothing compiled.
+Reader independent of the author. Read: section 11 in full; refereed: Theorem 55, Lemmas 56, 57, Theorem 58, Propositions 61, 62, Theorem 63, 11.6. Not refereed: 11.3 (Observations 59, 60 and the attempts), the remarks after Theorem 63, the times in 11.5. Nothing compiled.
 Labels: READ (paper opened, the place read), ABSTRACT, REPORTED (as stated in another paper), MEMORY.
 
 ## 0. Errors first
 1. **11.6 does not say how the question is related to Efimov's problem.** It must. The statement without the clause on pi-character is false whenever b = c, so under MA and PFA (Dow and Shelah, READ). That space does not refute I. Rewritten entry in section 4.
-2. **11.6, "the 20 rows":** the tables now give **19** rows with s > aleph1 without a value of I (levels checked and paper, `work/` copy). They are listed in section 3.
+2. **11.6, "the 20 rows":** the tables now give **19** rows with s > aleph1 without a value of I (levels checked and paper). They are listed in section 3.
 3. **11.6 asks for s = c only.** The reason should be stated: if s < c and s < aleph_w, then I fails (Lean rule SL => ~I). A row fixes only s > aleph1, so ~I in a row would also follow from a model of it with s = aleph2 < c = aleph3.
 4. **Theorem 55, last sentence:** "every nontrivial convergent sequence of each Y_e^g is killed" needs a definition, because a sequence has many lifts once its terms have been doubled. Use: *no choice of points of X over the terms converges.* With this the last step of the proof is right.
 5. **Theorem 58, (2):** M must contain omega1 as a subset, so that s = M n omega2 is an ordinal.

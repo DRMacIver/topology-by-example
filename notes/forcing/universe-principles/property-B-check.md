@@ -1,7 +1,7 @@
-# Referee report on property-B-2.md and values-B.yaml
+# Report on property-B-2.md and values-B.yaml
 
 Labels: PROVED HERE (I reconstructed the proof in full), LEAN (declaration named; I read its statement), PUBLISHED (read / not read).
-Paths are relative to `lean/TopologyByExample/`. No Lean was built. Times: 23 December, 00:18 to the time of writing.
+Paths are relative to `lean/TopologyByExample/`. No Lean was built.
 
 ## 0. Errors, in order of importance
 
@@ -10,7 +10,7 @@ Paths are relative to `lean/TopologyByExample/`. No Lean was built. Times: 23 De
 2. **LS in the Hechler model: GAP, repaired (3.3).** The model M(z,t) contains the *sequence* (c_{t|b})_{b<|t|}. For it to lie in V[G_S] the sequence b -> a(t|b) must have a support that avoids a(t). An injective a with t in V[G_{a(t)}] does not give this.
    a must be chosen by recursion, with a(t) above the supports of t *and* of (a(t|b))_{b<|t|}.
 3. **The step to `realised_hechler` uses an unjustified lemma, repaired (2.6, 3.4).** The "general lemma" of `property-B.md` (REPAIR 2: additive LS is preserved by every forcing that adds no countable sets) is not proved. The support of H|d need not
-   lie in the union of the supports of H(e), e < d; `splitting-lean-notebook.md` says the same. For Souslin trees there is a short correct argument: V[G][s] = V[s][G], and V[s] is a model of CH. It also replaces 4.5.
+   lie in the union of the supports of H(e), e < d. For Souslin trees there is a short correct argument: V[G][s] = V[s][G], and V[s] is a model of CH. It also replaces 4.5.
 4. **FG as stated is not one principle (1.1).** "The construction given by g|d" depends on choices (rates f_b, colourings, ladders, the h_i). FG must say that *some run* of the construction, choices included, guesses. Nothing else changes.
 5. **values-B.yaml, definition of LS.** It fixes one countable set E_z for each z and asks E_{H|d} inside 2^{<d} for club many d. The proofs give this only when the set of exceptions may be chosen for each pair (H,d). State it with a relation "E is a set of exceptions
    for z", as `SupportedSplitting` does, or use `SplittingPrinciple`.

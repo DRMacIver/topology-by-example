@@ -1,6 +1,6 @@
-# Perfect normality, check 13: independent reading of `perfect-normality-12.md`
+# Report on `perfect-normality-12.md`
 
-23 December 2026; second reading of part 12 begun 03:35:01 UTC, finished about 03:41 (`date -u`). Nothing was compiled.
+Nothing was compiled.
 Marks: READ, MEMORY (not looked up), MINE (my own argument, no second reader). "9, x.y" and "12, x.y" are numbers of parts 9 and 12.
 L was read in `Definitions.lean`: every perfectly normal compact Hausdorff space `X : Type` is separable.
 
@@ -113,7 +113,7 @@ To add a name Ψ̇ and a dense set, take in N[G_{a_1}] for each switch time m an
 
 ## 8. Entries and limits
 Eight entries in `values-perfect-normality.yaml`, `checked: true`. N is not claimed in any of them; ~K follows from b=aleph1 (Lean).
-Tested with the clauses of `tools/universe_rows.py` at the level `paper`, reading the values files from `work/`: each entry is satisfiable and fixes all 13 exact values, namely those of the row named in it.
+Tested with the clauses of `topology_by_example.universes` at the level `paper`: each entry is satisfiable and fixes all 13 exact values, namely those of the row named in it.
 From MEMORY: the theorems on countable supports (properness, bounding, aleph2-pic), minimax, cov(N)<=non(M), Judah and Shelah's poset. The sources were not opened. READ: parts 9 and 12, check 12, the notes on partitions, Q-sets and lowering the power, the L entries of the values file. Not read: the Lean of `PartitionPromise` and `BoundedQSet`; parts 13 and 14 beyond their first page. The repairs in 4-6 are MINE and have no second reader.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

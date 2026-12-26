@@ -1,6 +1,6 @@
-# Property I, check 7d: `property-I-7c.md`, sections 9-12
+# Report on `property-I-7c.md`, sections 9-12
 
-Second reader, 23 December 2026. First stamp 04:15:59, last stamp before writing 04:24:30 UTC (`date`). Nothing was compiled.
+Nothing was compiled.
 READ: 7c in full; 7b sections 1-10; checks 7b and 7c; `property-I-2.md` sections 2 and 3; `UniverseProperty.I` and E in `Definitions.lean`; the entries Pa, Co, O, E of `universe-properties.yaml`;
 the statement of `Theorems/WeakDiamond/Guess.lean`; the headers and definitions of `Forcing/HechlerQSet/{Poset,Separate,Model}.lean`. MEMORY = not looked up. PROVED HERE = mine, **no second reader**.
 

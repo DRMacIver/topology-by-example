@@ -1,6 +1,6 @@
-# Eleventh check of property B: the repairs of `property-B-check-8.md`, and the Q rows of `property-B-6.md`
+# Report on the repairs of `property-B-check-8.md`, and the Q rows of `property-B-6.md`
 
-Hostile reading, 23 Dec 2026 (UTC). [DM] = Dow, *Generalized side-conditions and Moore-Mrowka* (preprint, 22 Sept 2014). [D] = Dow, arXiv 2012.02758. [5] = `property-B-5.md`.
+[DM] = Dow, *Generalized side-conditions and Moore-Mrowka* (preprint, 22 Sept 2014). [D] = Dow, arXiv 2012.02758. [5] = `property-B-5.md`.
 
 **What was read.** [DM]: sections 1 to 7 up to 7.1, from a text extraction of the PDF; I verified 2.8, 2.9, 4.3 and 5.2, and used the rest as confirmed in checks 5 and 8. [D]: sections 1 to 5, TeX source. `property-B-check-5.md`, `-6.md`, `-check-7.md`, `-check-8.md`, `-5.md`, `property-V-3.md`. Not read: Koszmider's paper on Souslin-free posets, Koppelberg, Velickovic-Venturi. Lemma R, Theorem R and [5] were not refereed again. No Lean was run.
 
@@ -93,7 +93,7 @@ So s = aleph1, and D holds. The other values are clear. L_U does not satisfy (+)
 **All three rows.** By [5] 5.2 the space X is an infinite HS T5 compactum without nontrivial convergent sequences, which refutes A, B and K.
 
 ## 7. Consistency test
-With `tools/universe_rows.py` (level paper, 226 clauses) and the `values-*.yaml` of this directory, each of the six entries is satisfiable, and each determines all 13 exact values, which are those of the intended row. In the three Q rows ~A, ~B, ~K agree with everything that is forced. This tests only against recorded rules.
+With `topology_by_example.universes` (level paper, 226 clauses) and the `values-*.yaml` of this directory, each of the six entries is satisfiable, and each determines all 13 exact values, which are those of the intended row. In the three Q rows ~A, ~B, ~K agree with everything that is forced. This tests only against recorded rules.
 
 ## 8. Changes made and to be made
 * `values-B.yaml`: `checked: true` for `dow-ma-not-A`, `dow-sigma-centred-tree-not-A`, `dow-specialised-not-A`, `efimov-1-Q-T`, `efimov-5-Q-T`, `efimov-8-Q-T`, with this file in `source`.

@@ -1,4 +1,4 @@
-# FG without Souslin trees: settled NEGATIVELY
+# Fan guessing gives a Souslin tree
 
 Question: does the fan guessing principle FG hold in the Miller and Sacks rows without Souslin trees (O holds)?
 Answer: no, in no model. **FG => there is a Souslin tree**, in ZFC (rule `FG => ~O`). So the wanted condition for
@@ -6,7 +6,7 @@ countably many isomorphisms cannot exist for these iterations, for any choice of
 Written by Claude (Anthropic's AI model). Related published fact (statement read in arXiv math/0608641, Theorem 4.7):
 the parametrised diamond for non(M) gives a Souslin tree (Moore, Hrusak, Dzamonja 2004). FG is not literally that principle, see 2.1.
 
-## Approach 1: the condition for countably many isomorphisms. 2026-12-23 03:46 - 03:52 UTC. STOPPED by section 2.
+## Approach 1: the condition for countably many isomorphisms.. STOPPED by section 2
 Statement wanted: N countable elementary, delta = N cap omega1, gamma = e(delta), N' countable with N, delta, gamma in N'. A condition
 q below p, N-generic, such that for every G with q in G and every involution F in N' at gamma: G^F cap N = G cap N.
 (Countably many F suffice, because the wanted guess and hence F lies in N'[..] if q is N'-generic.)
@@ -21,9 +21,9 @@ q below p, N-generic, such that for every G with q in G and every involution F i
   at height delta, which are known only later than c. This is the exact point at which the argument breaks.
 Test of this point: could a clever generic antichain always escape c? A Souslin tree built against the guesses says yes: section 2.
 
-## Approach 2: FG => a Souslin tree. 2026-12-23 03:52 - 04:04 UTC. PROVED, ALSO IN LEAN.
-Lean: `Capturing.FanGuessing.existsBinarySouslinTree` (Wip/FanGuessing/SouslinTree; also Scheduling = 2.2, TreeLevels, CountableAntichains = 2.3),
-no sorry, standard axioms. The rule `FG => ~O` follows with `UniverseProperty.SouslinTree_imp_not_O`; checked in a scratch file.
+## Approach 2: FG => a Souslin tree.. PROVED, ALSO IN LEAN
+Lean: `Capturing.FanGuessing.existsBinarySouslinTree` (Theorems/FanGuessing/SouslinTree; also Scheduling = 2.2, TreeLevels, CountableAntichains = 2.3),
+no sorry, standard axioms. The rule `FG => ~O` follows with `UniverseProperty.SouslinTree_imp_not_O`.
 ### 2.1 What has to be done
 As under diamond, build a normal binary tree of height omega1 with countable levels; at a limit delta choose for each node s below delta
 a cofinal branch t_s through s, using the guess (S,V) at delta. Let y be a subset of the tree below delta which is *dense*: each node has an extension above a
@@ -31,11 +31,11 @@ member of y. Wanted: if the guess is correct at delta for the code of y, then ea
 S alone is not enough for the obvious argument: S agrees infinitely often with what y asks for, but the lengths of the wrong proposals are not bounded
 (an infinitely often equal real need not give a Cohen real). The sets V repair this.
 ### 2.2 Scheduling lemma
-Let the nodes below delta be listed by e : N -> T_delta; index of a node = its number. For n < m say y *steps from n to m* if each e(u), u < n, has
+Let the nodes below delta be listed by e: N -> T_delta; index of a node = its number. For n < m say y *steps from n to m* if each e(u), u < n, has
 an extension e(v), v < m, which is above some e(a), a in y, a < m, and whose level is at least that of e(0..n-1).
 A proposal at k is a number N and a chain k <= c_0 < ... < c_k = N. y *accepts* it if y steps from c_i to c_(i+1) for all i < k. This depends only on y cap N,
 and a dense y accepts some proposal at each k. So it is an event of the kind allowed in FG (size N, code r).
-Let C = {y : y cap n in V(n) for all n}. *Lemma.* For each start there is an increasing cofinal sequence of nodes which passes above a member of each
+Let C = {y: y cap n in V(n) for all n}. *Lemma.* For each start there is an increasing cofinal sequence of nodes which passes above a member of each
 y in C that accepts the proposal at infinitely many k with |V(N_k)| < k.
 *Proof.* A state is a pair (l,p), p < l: a time and the index of the node reached. y is *served* if p is above e(a) for some a in y, a < l.
 A *wish* at (l,p) is a triple (k,i,y): y in C accepts the proposal of k, i < k, l <= c_i, y not served. Among the wishes take one with the least
@@ -59,10 +59,10 @@ Now consistent: A and B hold in some models without Souslin trees, and FG refute
 No separate approach was needed. Excluded by section 2 for every method: specialising with countable or finite conditions, NNR iterations, branches, a ground model without Souslin trees.
 What remains for not A, not B in the noTree rows is a principle weaker than FG: capturing (`CapturingPrinciple`) or the splitting diamond DP. The proof above does not refute these.
 
-# Without Souslin trees: DP, tree splitting, capturing (started 2026-12-23 04:05:14 UTC)
-Marks: LEAN; PROVED HERE (informal, not yet checked by a second agent); OUTLINE; OPEN.
+# Without Souslin trees: DP, tree splitting, capturing 
+Marks: LEAN; PROVED HERE (informal, not checked by a second reader); OUTLINE; OPEN.
 
-## Approach 3: does DP, LS, TreeSplitting or capturing give a Souslin tree? 04:05:14 - 04:16 UTC
+## Approach 3: does DP, LS, TreeSplitting or capturing give a Souslin tree?
 **3.1 DP does not (LEAN).** `realised_random_martin_splittingDiamond`, `realised_random_martin_power_splittingDiamond`,
 `realised_random_keeping_splittingDiamond`, `realised_random_keeping_power_splittingDiamond` (Forcing/OstaszewskiFull/RandomRows) are models of
 `withoutTree ..` with `SplittingDiamondIn`. Cells 6 S and 9 S, plain and power: random reals over MA or over a restricted MA. Axioms: standard, checked.
@@ -75,7 +75,7 @@ is the same model for diamond(non(N)). So non(M) = aleph1 together with LS or DP
 by a real, so F_d is in W[G|h(d)] for some h(d) >= d. Read g_d from the random real at h(d). For f in 2^omega1, f|d is in W[G|d] for a club of d.
 Then F_d(f|d) is in W[G|h(d)], and g_d splits it if it is infinite. QED
 
-## Approach 4: cells 10, 12, 12P S. 04:16 - 04:21 UTC
+## Approach 4: cells 10, 12, 12P S
 **4.1 Correction to property-B-8, second point at the top.** It says that a last step of aleph1 or more random reals gives only rows with M. Its 1.3 argues only for aleph2 or more.
 With exactly omega1 random reals non(M) can stay aleph1:
 **4.2 Lemma (PROVED HERE).** *If cof(N) = aleph1 in W, then cof(N) = aleph1 in W[B(omega1)].* A null set there has a name using a countable J in omega1, and is a section of a
@@ -98,7 +98,7 @@ Iterate with countable supports, length omega2, the poset with promises and the 
 * *The models of the library* (`realised_miller_noTree` etc.): DP not known at level lean in any row of cells 10-12P S. 4.3 gives other models, so in cell 12 S plain A can fail.
   In the models of the library A and B remain open.
 
-## Approach 5: capturing. 04:16 - 04:21 UTC
+## Approach 5: capturing
 **5.1 Theorem (PROVED HERE, uses Shapirovskii).** *CapturingPrinciple => cov(M) = aleph1, so ~R.* K is compact and hereditarily separable, so countably tight, so of countable pi-character
 at each point (Shapirovskii); it is separable, so it has a countable pi-base of boxes, with coordinates below some d0. So the restriction maps from K_a = K|a to K_d0 are irreducible for
 d0 < a < omega1. K_d0 has no isolated point, since such a point would give an isolated point of K, against the clause split. By irreducibility the points of K_d0 with one preimage in K_a
@@ -107,16 +107,16 @@ Hence capturing fails in every row with R. LS holds after adding aleph2 Cohen re
 **5.2 Does capturing give a Souslin tree?** Expected: no. In the model of 3.2 the LS space has weight aleph1 by CH, and its restrictions to a club of countable sets of nodes should capture. OUTLINE only:
 nodes outside the countable set need `exists_countable_adherent` inside an elementary submodel. With ~CH and ~R: OPEN.
 
-## Approach 6: a weakening of FG for ~B only. 04:16 - 04:21 UTC
+## Approach 6: a weakening of FG for ~B only
 **6.1 In the power rows there is none.** LEAN rules: X => J (`X_imp_J`) and A, J => B (`A_and_J_imp_B`). So X and ~B give ~A. The same holds in every row with J.
 A principle for ~B with A true must refute J: it must give a separable completely normal compactum which is not countably tight.
 **6.2 The converse direction is the cheap one:** DP gives ~A without a tree (LEAN) and says nothing known about B.
 **6.3 What in FG makes the tree:** 2.4 uses the clause event for arbitrary closed collections. `Capture.lean` uses it only for the collections "this fan has k^k levels at every limit
 point". Restricting FG to these collections still gives capturing, so ~A and ~B, by the same proof. Whether the restricted principle gives a tree, or holds in a row of 10-12P S: OPEN.
 
-| Approach | start | end | result |
-|---|---|---|---|
-| 3 | 04:05:14 | 04:16 | DP, LS: no tree (Lean); with CH relative to Hirschorn |
-| 4 | 04:16 | 04:21 | ~A in 12 S plain; missing lemmas for the others |
-| 5, 6 | 04:16 | 04:21 | capturing => ~R; no principle for ~B only in the power rows |
-(End of writing: 04:21:38 UTC. The bounds 04:16 and 04:21 are readings of `date` between approaches 3 and 4-6; 4, 5, 6 were done together.)
+| Approach | result |
+|---|---|
+| 3 | DP, LS: no tree (Lean); with CH relative to Hirschorn |
+| 4 | ~A in 12 S plain; missing lemmas for the others |
+| 5, 6 | capturing => ~R; no principle for ~B only in the power rows |
+

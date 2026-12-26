@@ -1,4 +1,4 @@
-# Referee report: Theorem S and Theorem E of `normality-check-8.md`
+# Report on Theorem S and Theorem E of `normality-check-8.md`
 
 Paper mathematics, together with a reading of the Lean definitions. Nothing was compiled. No literature search was made. Notation as in `normality-check-8.md` (N8). For countable N write e = N n omega1.
 

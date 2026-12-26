@@ -141,7 +141,7 @@ Live bridge coverage in `Axioms/Independence/` now stands at **22 / 22 forcing a
 ## 3. Discovered and Lean-Verified Open-Problem Certificates
 
 1. **`TBE-OP-2175` (`SelectionAndReals.RealConvergenceNumberEqualsTowerNumber`)** —
-   `lean/TopologyByExample/OpenProblems/Solutions/TbeOp2175.lean`:
+   `lean/TopologyByExample/OpenProblems/Resolved/TbeOp2175.lean`:
    * Tier B (score 82), Type A (ZFC), Blass (2003, Sec. 3, p. 13).
    * `realConvNumber_eq_splittingNumber` (ZFC): identifies the real-valued convergence cardinal
      with the splitting number $\mathfrak{s}$ (via indicator functions of a splitting family and
@@ -154,7 +154,7 @@ Live bridge coverage in `Axioms/Independence/` now stands at **22 / 22 forcing a
    * `split : SplitByConsistentHypotheses RealConvergenceNumberEqualsTowerNumber` certified by Models 1 and 7b.
 
 2. **The finite-clique restriction of Martin’s axiom**
-   (`lean/TopologyByExample/OpenProblems/Solutions/TbeOp3393.lean`).
+   (`lean/TopologyByExample/OpenProblems/Resolved/PorterWoodsMonkSetTheory.lean`).
    This was the earlier formulation of TBE-OP-3393. Todorčević’s question concerns reflection
    from a forcing extension, so the split below applies to the earlier principle.
    * `of_maAlephOne`: holds under $\mathsf{MA}(\aleph_1)$ (every ccc finite-clique poset is a
@@ -165,7 +165,7 @@ Live bridge coverage in `Axioms/Independence/` now stands at **22 / 22 forcing a
    * `split : SplitByConsistentHypotheses FiniteCliqueForcingAxiom` certified by Models 4 and 1.
 
 3. **`TBE-OP-4521` (`FrontierMined.ChFrontier01CccAndNotCountTightAndT5`)** —
-   `lean/TopologyByExample/OpenProblems/Solutions/TbeOp4521.lean`:
+   `lean/TopologyByExample/OpenProblems/Resolved/FrontierMinedCompactHausdorff.lean`:
    * Compact Hausdorff Frontier Triple #1 (ccc, completely normal, not countably tight — covering
      50 Compact Hausdorff study candidates).
    * `of_maAlephOne_and_nsv`: holds under $\mathsf{MA}(\aleph_1) \land \mathsf{NSV}$ via
@@ -178,7 +178,7 @@ Live bridge coverage in `Axioms/Independence/` now stands at **22 / 22 forcing a
      6 and 1.
 
 4. **`TBE-OP-4633` (`FrontierMined.PolytopeChStrictPicharLtTightnessCcc`)** —
-   `lean/TopologyByExample/OpenProblems/Solutions/TbeOp4633.lean`,
+   `lean/TopologyByExample/OpenProblems/Resolved/FrontierMinedCompactHausdorff.lean`,
    `data/open-problems/solutions/TBE-OP-4633.yaml`:
    * Tier C (score 74), Type A (ZFC) — **complete ZFC resolution** (`proved`, registered as
      `literature_resolution`).

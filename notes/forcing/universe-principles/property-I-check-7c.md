@@ -1,6 +1,6 @@
-# Property I, check 7c: `property-I-7c.md`, section 7 (Propositions 24-26)
+# Report on `property-I-7c.md`, section 7 (Propositions 24-26)
 
-Second reader, 23 December 2026, begun 04:07:18 UTC (`date`). READ for this: section 7, `property-I-7b.md` 3, 6 (Theorem C) and 8, `property-I-check-7b.md`. MEMORY marks facts not looked up. PROVED: argument here.
+READ for this: section 7, `property-I-7b.md` 3, 6 (Theorem C) and 8, `property-I-check-7b.md`. MEMORY marks facts not looked up. PROVED: argument here.
 
 ## 0. Errors first
 No step is false. To be added:
@@ -42,7 +42,5 @@ Hence no Souslin tree survives, and none is added at the end, since a tree of th
 
 ## 4. Value
 `sealed-laver-property-borel` in `values-I.yaml` is set to `checked: true`. It keeps the note INACCESSIBLE CARDINAL and fixes no single row, since E is not decided.
-
-Reading: 04:07:18 to 04:08:31 UTC (`date`).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

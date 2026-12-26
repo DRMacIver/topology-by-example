@@ -1,6 +1,6 @@
-# Property I, check 10: `i-goodness-lean-plan.md`, section 7 (one guess and one coin for all later stages)
+# Report on `i-goodness-lean-plan.md`, section 7 (one guess and one coin for all later stages)
 
-Second reader, 23 December 2026, begun 04:54 UTC (`date`). Nothing was compiled. READ: the plan in full; property-I-8.md, section 1; property-I-check-8.md; property-I-2.md, 3.1-3.5; the four files of `Wip/GoodnessModels`;
+Nothing was compiled. READ: the plan in full; property-I-8.md, section 1; property-I-check-8.md; property-I-2.md, 3.1-3.5; the four files of `Wip/GoodnessModels`;
 from `Forcing/IndependentSplitting` the statements used here (`Level`, headers of `NewBranch` and `CohenStep`, `GenericBook.exists_generic_book`), and `SequenceFreeNodesIn`. PROVED HERE = mine, no second reader.
 
 ## 0. Errors first

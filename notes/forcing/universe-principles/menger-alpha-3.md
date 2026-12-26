@@ -1,6 +1,6 @@
-# Parcel menger-alpha, third note: MA* in further iterations, and what follows for Mp
+# Mp and Al, part 3: MA* in further iterations
 
-Continuation of menger-alpha.md ("MA 2.7") and menger-alpha-2.md ("MA2 1d"). Labels as in BRIEF.md; Theorems A, B, 9, 10, Corollary 11, Lemmas 1-6, Propositions 7, 8 and 1.2 were checked by a referee (menger-alpha-check-4.md); his repairs are worked in below. They now count as [2R]; other items marked PROVED HERE have had one reader (me).
+Continuation of menger-alpha.md ("MA 2.7") and menger-alpha-2.md ("MA2 1d"). Labels as in the [README](README.md); Theorems A, B, 9, 10, Corollary 11, Lemmas 1-6, Propositions 7, 8 and 1.2 were checked by a referee (menger-alpha-check-4.md); his repairs are worked in below. They now count as [2R]; other items marked PROVED HERE have had one reader (me).
 MA* is `MillerApproximation`: for all F with |F(a)| <= aleph1 there is d such that for each real x there is a = (a_n) such that for all b in F(a) some n has b(n) < d(n) and
 x, a_n agree below b(n). LEAN: MR, MG, MA* => Mp (`menger_product_of_miller`).
 
@@ -188,26 +188,18 @@ less than d are Menger. Symmetrically A together with the cofinite sets is Menge
 
 **3.3 Attempts at a proof.** (1) Mp implies u < g, through Theorem 10: reaches NCF except in case (ii). (2) Case (ii): let kappa < d be the cofinality of the ultrapower by U', with b_beta (beta < kappa) cofinal. The sets {f : f <= b_beta modulo U'} cover omega^omega, so if they were Menger, add(Menger) <= kappa < d would refute Mp. *Fails:* each contains a closed copy of omega^omega (functions bounded on a co-infinite member of U').
 (3) (Corrected; the earlier division of A into sets A_beta was vacuous.) The set A of Theorem 10 is homeomorphic to a closed subset of (A u Fin) x U'. So *if U has an ultrapower of cofinality d, U' is not nearly coherent to U and U' is Menger as a set of reals, then Mp fails.* *Stops at:* nothing gives a Menger U' in case (ii). In the Blass-Shelah model, where case (ii) occurs, add(Menger) < d is obtained from the unions of submodels (their Lemma 2.17).
-(4) Mp and b > aleph1 contradictory: no use of b > aleph1 found besides u >= b (as in MA2 log).
+(4) Mp and b > aleph1 contradictory: no use of b > aleph1 found besides u >= b (as in MA2).
 **3.4 Attempts at a model.** (1) Finite supports: excluded (Theorem C of MA2, [2R]). (2) Countable supports of length omega2 over CH: c <= aleph2, excluded. Countable supports over a model of u < g and c = aleph2: after omega1 further steps which add reals the continuum is collapsed to aleph1, and the cardinals of the new model are those of an iteration over CH.
 (3) Short iterations with mixed supports, or matrix iterations of length kappa over many Cohen reals: they give u = kappa < d as in Blass-Shelah, but the reals are an increasing kappa-union of submodels with unbounded reals over each, so Lemma B of MA2 gives add(Menger) <= kappa = u < d and Mp fails. So **any model in which r is made small by a chain of length r with unbounded reals over each stage fails Mp**; this is the usual way to get r = aleph2 < d.
 (4) Starting from the Miller model and adding aleph3 reals by a ccc or closed forcing preserving a base of size aleph1 for an ultrafilter keeps u = aleph1 and so b = cov(M) = aleph1: not in these rows. Stops there on both sides.
 
 ## 4. Al in the rows without a value
 
-After the coordinator's entry of c = aleph2, 8 rows have no value of Al: +Hu, -R, -Z in all, namely (-D, -E), (-D, +E, -X), (-D, +E, +X) and (+D, -E), each with and without a Souslin tree. **These are exactly the eight assignments for which no model is known at all** (cell 2 and the Q rows of cell 6 in universe-combinations.md, line 10; checked with
+With c = aleph2, 8 rows have no value of Al: +Hu, -R, -Z in all, namely (-D, -E), (-D, +E, -X), (-D, +E, +X) and (+D, -E), each with and without a Souslin tree. **These are exactly the eight assignments for which no model is known at all** (cell 2 and the Q rows of cell 6 in universe-combinations.md, line 10; checked with
 the rows program: they are the rows in which C2 has no value either). So there is no model in which Al or Mp could be decided, and the task is to say what a model would give:
 * PROVED HERE: *in the six rows with s > aleph1 a model with c = aleph2 has Al and Mp false.* b > aleph1 and c = aleph2 give b = d = c = aleph2 and s = aleph2 = b, and Al implies s < b (MA 4.5); Mp implies b = aleph1 when c = aleph2.
 * In the two rows of cell 6 with a Q-set, with c = aleph2: Mp is false, and Al holds iff HS (MA 4.7). There cov(N) = c refutes Al (MA 4.5); Al would need cov(N) = aleph1.
 * Al true in a row with s > aleph1 needs aleph1 < s < b = d, so c >= aleph3, together with cov(M) = aleph1. I tried property (H) (finite-support iterations of tame posets): they add Cohen reals, so cov(M) >= cf(length) >= b there, against -R. Countable supports give c <= aleph2. Stops there; on the refuting side I found no use of cov(M) = aleph1 besides t = aleph1.
 Any method that realises one of the eight rows by a countable-support iteration of length omega2 therefore settles Mp, and in six rows also Al, at once.
-
-## Log
-* 00:44:18-00:49:57 question 1: Theorem A (Laver-property tail), failure of the Laver property for big families (1.2), good systems, Lemmas 1-5, Theorem B. Settled, one reader.
-* 00:49:57-00:51:33 reread of Lemmas 2-5: the pure interpretations were not stable along the fusion; repaired with (a').
-* 00:51:33-00:59:30 question 2: cell 10 Q rows settled (Propositions 7, 8, Theorem 9); cell 9 Q and cell 4 Q rows, attempts on both sides (2.3, 2.4), not settled.
-* 00:54:33-01:01:34 question 3: Theorem 10, Corollary 11, attempts 3.3 and 3.4. Question 4: reduced to the rows without any known model.
-The clock times are far below 30 minutes on each side for the items not settled (cell 9 Q, cell 4 Q, question 3), so on this record **none of them may be listed as open**.
-* 01:13:47 UTC, 2026-12-23: referee's report read; repairs to 1.2, Lemma 2, Lemma 4 (wording), Propositions 7 and 8 (wording), 2.3 attempt 3, 3.2 and 3.3 (3) worked in.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

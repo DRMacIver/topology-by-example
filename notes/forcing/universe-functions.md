@@ -152,16 +152,16 @@ inputs. The same draft also contradicts $F=¬N ∧ Hp$, as does
 
 ## Search and reproduction
 
-Run [the search](../../tools/universe_functions.py) from the repository root.
+The search is part of the [universe calculations](../../src/topology_by_example/universes.py). Run it from the repository root.
 
 ```sh
-uv run tools/universe_functions.py
-uv run tools/universe_functions.py --level lean
-uv run tools/universe_functions.py --max-arity 4
-uv run tools/universe_functions.py --include-partial --csv
-uv run tools/universe_functions.py --informative
-uv run tools/universe_functions.py --joint lean
-uv run tools/universe_functions.py --joint paper
+uv run python -m topology_by_example.universes functions
+uv run python -m topology_by_example.universes functions --level lean
+uv run python -m topology_by_example.universes functions --max-arity 4
+uv run python -m topology_by_example.universes functions --include-partial --csv
+uv run python -m topology_by_example.universes functions --informative
+uv run python -m topology_by_example.universes functions --joint lean
+uv run python -m topology_by_example.universes functions --joint paper
 ```
 
 The truth tables run in binary order from all false to all true with the
@@ -172,7 +172,7 @@ This discards dummy arguments and counts functions that agree throughout
 that domain only once for a fixed output and set of inputs.
 
 For each input tuple, collect both output signs from the
-[joint records](../../tools/universe_rows.py). Seeing both rules out the
+[joint records](universe-theorems.yaml). Seeing both rules out the
 equation. With neither, the partial search tries each output allowed by
 the rules. Every record, including one with unknown inputs, must have some
 completion obeying the proposed equation and the rules, keeping its known

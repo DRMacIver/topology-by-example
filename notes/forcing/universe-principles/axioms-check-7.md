@@ -1,6 +1,6 @@
-# Referee report on sections 0b, 1 and 2 of `axioms-4.md` (Tr in the random model)
+# Report on sections 0b, 1 and 2 of `axioms-4.md` (Tr in the random model)
 
-Read: the version of 01:58 UTC, 23 December 2026. Section 3, added later, is not refereed (two remarks in 6.6).
+Read: an earlier version. Section 3, added later, is not refereed (two remarks in 6.6).
 Read for this report: Brian-Dow, arXiv 2603.07214 (introduction, 2.1, end of section 3); the survey arXiv 2201.11618
 (6.7, 7.5); Shelah-Steprans, math/9308214, Lemma 1.1; Fremlin, *Measure Theory* 3, section 333; Dow-Fremlin, "Compact
 sets without converging sequences in the random real model", section 2. Tr in Lean says that every autohomeomorphism
@@ -74,7 +74,7 @@ in E with B_e not null. QED
 **G'.** J destroyed by a Cohen real, X infinite and orthogonal to J in the aleph2-Cohen extension, Phi extending Psi there:
 Phi(X) is infinite, orthogonal to Psi[J], and lies in M[c'] for one Cohen real c'. The remark on MAD families needs both kinds
 under CH. The destructible kind also exists: refine to a maximal almost disjoint family inside the tall Cohen-destructible ideal
-{a : a cap A_y is finite for comeagre many y}. QED
+{a: a cap A_y is finite for comeagre many y}. QED
 
 ### 2.3 Theorem N
 Assume A infinite; otherwise K is improper and the theorem fails for proper J.
@@ -112,10 +112,10 @@ correct; it uses only that Cohen forcing is countable.
 
 ### 2.4 Proposition B and cof(J_0)
 **B.** For a in M_alpha (alpha above the root) all but aleph1 of the xi in I have (r_xi, u_xi) random over M_alpha. If a is in J_f,
-f(r_xi) cap a is finite for these, so Phi(a) misses h(r_xi, w, u_xi) mod finite. If {(x,u) : Phi(a) cap g(x,u) infinite} were positive,
+f(r_xi) cap a is finite for these, so Phi(a) misses h(r_xi, w, u_xi) mod finite. If {(x,u): Phi(a) cap g(x,u) infinite} were positive,
 coded in M_beta, then of countably many of the points with xi above beta, which are independent over M_beta, one would lie in it.
 The converse is the same with the roles exchanged. A code of f in V[G] has countable support, which goes into the root.
-Every J_f is Exh of the submeasure mu{z : a meets f(z)}, so an analytic P-ideal, not only for f of branch type. QED
+Every J_f is Exh of the submeasure mu{z: a meets f(z)}, so an analytic P-ideal, not only for f of branch type. QED
 
 **cof(J_0).** Take the pieces of each U_n pairwise incomparable. A branch in infinitely many pieces lies in infinitely many U_n, a
 null event, so a_N is in J_0. A branch y in N has a piece t_n of U_n below it with 2^(-|t_n|) < 2^(-n), so
@@ -123,7 +123,7 @@ infinitely many different pieces. Hence cof(J_0) >= cof(N) >= non(M) >= cov(N) =
 
 ### 2.5 Theorem S
 **Source for the relative Maharam theorem (read).** Fremlin, *Measure Theory* 3, 333C(b): for totally finite measure
-algebras A, B, a closed subalgebra D of A and a measure-preserving homomorphism phi : D -> B, if the relative Maharam types of A_a over D
+algebras A, B, a closed subalgebra D of A and a measure-preserving homomorphism phi: D -> B, if the relative Maharam types of A_a over D
 and of B_b over phi[D] agree for all nonzero a, b, then phi extends to a measure isomorphism A -> B. If D is countably
 generated and A is homogeneous of uncountable type kappa, the relative type is kappa everywhere (argument of 333D). The special case of a
 free product is 333E-333G. The author's citation is right in substance, but it asks for phi to preserve measure.
@@ -131,7 +131,7 @@ free product is 333E-333G. The author's citation is right in substance, but it a
 **Proof.** C is the measure algebra in W_0 = V[G|R], homogeneous of type kappa, |R| < kappa. Statements with
 parameters in W_0 are decided by 1, so 1 forces that psi(., p) defines an automorphism, and the name of Phi is invariant
 under *every* Boolean automorphism of C in W_0, measure-preserving or not. For r_0 the author's argument is correct: H(r_0, u) and
-H(r_0, u') both represent Phi(r_0), and for almost all (x, u') the measure of {u : H(x,u), H(x,u') differ beyond n} tends
+H(r_0, u') both represent Phi(r_0), and for almost all (x, u') the measure of {u: H(x,u), H(x,u') differ beyond n} tends
 to 0, so F(x) =* H(x,u'). So 1 forces Phi(r_0) =* F(r_0).
 Now let s be random over W_0 and q in G' force this. Then nu(E) = mu(q meet [[s in E]]) is absolutely continuous; let rho be its
 density. As rho(s) is finite, some q_1 = q meet [[rho(s) <= m]] is in G'; shrink it so that its measure is below 1. Its density rho_1 is
@@ -168,7 +168,7 @@ Not re-proved: the quoted theorems of 2.9.
 - **To amend:** the source of `axioms3-cell11-qset-souslin-not-tr` says "CH ground with the Souslin pair" and the promise iterands, as for row T.
   In row S the trees must be killed: `axioms-check-5.md` 3.1 uses the version with trees (`supplies_tree_slalom`). The values are right.
 - Run read-only on the work copies with the other current files: consistent, 101 exact rows. The figure is now 66860 combinations; the
-  figure 68396 and the four Tr counts of 0b belong to the files of 01:17 and could not be reproduced.
+  figure 68396 and the four Tr counts of 0b belong to an earlier state of the files and could not be reproduced.
 - `notes/forcing/universe-principles/values-axioms.yaml` still lacks the six variants and the two `checked` marks.
 
 ## 4. Literature
@@ -180,49 +180,49 @@ Not re-proved: the quoted theorems of 2.9.
   sets dense. This says nothing about random reals alone.
 - Dow-Fremlin (section 2 read): random reals add no nontrivial converging sequence to a compact F-space of the ground model; every infinite
   set of new points is separated by a *ground* sequence of disjoint clopen sets. This bears on the question (5.1); the note does not cite it.
-- Web searches (02:00, 02:07) found no answer and no later paper. I have not shown that there is none.
+- Web searches  found no answer and no later paper. I have not shown that there is none.
 
-## 5. An attempt on the sharpened question (02:06:06 to 02:22:48)
+## 5. An attempt on the sharpened question 
 
-M is a stage, r random over M, X_a = {k : r|g(k) in a_k} for a in M, a_k a set of strings of length g(k). Every set of M[r] is
+M is a stage, r random over M, X_a = {k: r|g(k) in a_k} for a in M, a_k a set of strings of length g(k). Every set of M[r] is
 =* some X_a (approximate by clopen sets, Borel-Cantelli). Theta fixes every set of M.
 
 ### 5.1 The Cohen/random difference for pointwise maps
-If c_k -> c are Cohen over M, then {k : c in E_k} -> {k : c_k in E_k} is well defined mod finite and fixes ground sets: whether c is in a ground Borel
+If c_k -> c are Cohen over M, then {k: c in E_k} -> {k: c_k in E_k} is well defined mod finite and fixes ground sets: whether c is in a ground Borel
 set is decided by a finite part of c. For random reals the same formula needs r_k -> r in the Stone space of the ground measure algebra. That algebra is
 complete, so by Dow-Fremlin there is no such sequence, except an eventually constant one.
 
 ### 5.2 Rigidity of pointwise maps, level by level (PROVED)
-**Theorem D.** Let Theta : P(omega)^(M[r])/fin -> P(omega)^W/fin be a homomorphism fixing M. If for every g in M some rho_g in W has
-Theta(X_a) =* {k : rho_g(k) in a_k} for all a in M of level g, then Theta is the identity.
+**Theorem D.** Let Theta: P(omega)^(M[r])/fin -> P(omega)^W/fin be a homomorphism fixing M. If for every g in M some rho_g in W has
+Theta(X_a) =* {k: rho_g(k) in a_k} for all a in M of level g, then Theta is the identity.
 Proof. Let rho = rho_g0 differ from r|g0 on an infinite Z, g0 increasing, Delta_k the first difference, k in Z. Constants give Delta_k -> infinity.
 Random forcing is bounding, so some increasing h in M has, for almost all n, at least 4^n points k of Z in [n, h(n)) with distinct
 Delta_k < h(n). Let g = max(g0, h), n_(j+1) = h(n_j), I_j = [n_j, n_(j+1)), G_j = n_(j+1). By (F) rho_g(k) extends rho(k) for almost all k. For almost all j the
 strings rho_g(k)|G_j, k in I_j, take at least 4^j values. Choose W_j, a set of strings of length G_j, each with probability 2^(-j). Almost surely |W_j|
 <= 2^(1-j) 2^(G_j) and W_j contains one of these values, for almost all j. By (F) a sequence (W_j) in M does this. Let a_k be the
-strings extending W_j, k in I_j. Then X_a is finite and {k : rho_g(k) in a_k} is infinite. Contradiction. QED
-**Corollary.** Theta cannot be compatible with ground finite-to-one maps. If Theta_T on P(T_g), T_g = {(k, s) : |s| = g(k)}, fixes ground sets and
+strings extending W_j, k in I_j. Then X_a is finite and {k: rho_g(k) in a_k} is infinite. Contradiction. QED
+**Corollary.** Theta cannot be compatible with ground finite-to-one maps. If Theta_T on P(T_g), T_g = {(k, s): |s| = g(k)}, fixes ground sets and
 satisfies Theta_T(q^(-1)[Z]) = q^(-1)[Theta(Z)] for the projection q, then the image of the graph of r|g is the graph of a function mod
 finite (a double or empty fibre over infinitely many k is pulled back to a contradiction), so rho_g exists. So a natural family of such maps is the identity.
 
 ### 5.3 A partial map that moves r (PROVED), and one that cannot be extended (PROVED)
 Let flip(s) change the last bit of s.
-**Proposition.** X_a -> {k : flip(r|k) in a_k}, a_k a set of strings of length k, is a well-defined automorphism of the algebra
-{X_a : a in M} (size aleph1, it contains P(omega) cap M). It fixes P(omega) cap M and sends r to its complement (up to a shift of the index).
+**Proposition.** X_a -> {k: flip(r|k) in a_k}, a_k a set of strings of length k, is a well-defined automorphism of the algebra
+{X_a: a in M} (size aleph1, it contains P(omega) cap M). It fixes P(omega) cap M and sends r to its complement (up to a shift of the index).
 Proof. Given r|(k-1), each child has probability 1/2. By Levy's conditional Borel-Cantelli lemma, r|k is in a_k infinitely often iff
 r|(k-1) has a child in a_k infinitely often iff flip(r|k) is in a_k infinitely often. QED
 
-**Theorem E.** Let the index set be D = {(n, q) : n in I_N, |q| = m_N}, with I_N consecutive intervals, |I_N| = 8^N, m_N > max I_N. The same
-map at level l(n, q) = n, {(n,q) : r|n in a_(n,q)} -> {(n,q) : flip(r|n) in a_(n,q)}, is also a well-defined automorphism of its algebra
+**Theorem E.** Let the index set be D = {(n, q): n in I_N, |q| = m_N}, with I_N consecutive intervals, |I_N| = 8^N, m_N > max I_N. The same
+map at level l(n, q) = n, {(n,q): r|n in a_(n,q)} -> {(n,q): flip(r|n) in a_(n,q)}, is also a well-defined automorphism of its algebra
 over M. It has **no** extension to an automorphism Theta of P(D)/fin of M[r] (or of W) that fixes the ground sets.
-Proof. Suppose a condition forces that Theta is one; take probabilities relative to it. Let U = {(n,q) : q initial in r}, V = Theta(U).
-(1) U is contained in {(n,q) : q|n = r|n}, a set of level l, so for almost all (n,q) in V, q|n = flip(r|n).
+Proof. Suppose a condition forces that Theta is one; take probabilities relative to it. Let U = {(n,q): q initial in r}, V = Theta(U).
+(1) U is contained in {(n,q): q|n = r|n}, a set of level l, so for almost all (n,q) in V, q|n = flip(r|n).
 (2) For an infinite ground c, U has infinitely many points over c, so V has too. If the probabilities that V has a point over n had lim inf 0, a ground c
 with summable probabilities would contradict this. So they are >= delta > 0 for almost all n.
 (3) So with probability >= delta/2, V has a point (n, q_n) over at least (delta/2) 8^N of the n in I_N. By (1) q_n first differs from r at its n-th bit, so
 these q_n are distinct.
 (4) Choose sets A_N of strings of length m_N, each string with probability 2^(-N). For large N some choice in M has measure <= 2^(2-N) and contains one of the q_n
-with probability >= delta/4. Let a = {(n,q) : n in I_N, q in A_N}, a ground set. U cap a is finite by Borel-Cantelli, but V cap a is infinite with
+with probability >= delta/4. Let a = {(n,q): n in I_N, q in A_N}, a ground set. U cap a is finite by Borel-Cantelli, but V cap a is infinite with
 positive probability. Contradiction. QED
 So a partial automorphism over M with an uncountable domain, preserving all types over M, need not extend, even to one more set.
 
@@ -234,27 +234,10 @@ probability 1/n, on bits of r after G_n and before I_(n+1), happens. For a in M 
 the image condition is that the sum of e'_n/n diverges. These agree almost surely, since conditional probabilities of e_n and e'_n given r|(min I_n - 1) differ at
 most by a factor 2. So the flip extends over X_b, not pointwise.
 *Stops at:* extending the flip over an arbitrary X_b. In finite form: given y uniform in 2^d and a random set J(y) of levels, find for r uniform a random set Z(r)
-of levels such that {flip(r|k) : k in Z} and {y|k : k in J} hit every set of strings with probabilities within a constant factor C, and the same for the
+of levels such that {flip(r|k): k in Z} and {y|k: k in J} hit every set of strings with probabilities within a constant factor C, and the same for the
 complements, with C independent of d. Linear programs gave as the largest least C 2.00 for d = 2 (about 1350 choices of J, with hill climbing) and 2.2 for
 d = 3 (23 choices only). This is no
 evidence about growth. Theorem E shows that with many indices at one level the constant is unbounded.
 So neither side is settled. A non-identity Theta must be non-pointwise at some level (Theorem D) and cannot extend a flip of a level used by many indices (Theorem E).
-
-Time by `date`: 02:06:06 to 02:22:48, 16.7 minutes. This includes about 10.5 minutes of waiting for the linear programs, during which nothing
-else was done. Theorem D, 5.1 and 5.3 (Proposition) were found just before 02:06, while the proofs of section 2 were being checked.
-
-## 6. The logged attempts
-
-1. **Side Tr: real and different.** The Sigma^1_2 suggestion (refuted), the Delta-system on the coordinates (four variants), the transposed Silver argument, the
-   functional equation, gaps and the ideals J_f. Each stops at a stated step, and the stated steps are correct.
-2. **Side not Tr: real, but fewer than nine.** C1, C3 and C9 stop at one obstacle, a B-linear extension of the Boolean power. C2, C5 and 2.8 are one approach,
-   coherent families over J_0. C4 is one line. C6 is a review of literature. C7 is separate. C8 is a sketch with a guess at its main step. So
-   there are about four different approaches.
-3. **Time.** The log gives 27.5 minutes (Tr) and 21 minutes (not Tr), and itself removes a sleep of 150 seconds. The file times agree with it.
-4. Theorem R is the main gain: it turns the question into one about automorphisms fixing the ground sets.
-5. The question remains open here. Neither side should get a value in the yaml.
-6. *On section 3, seen at 02:16 and not refereed.* Its Theorem L is my Theorem D and its Proposition W is close to 5.3; I had both before I read
-   them. Proposition V (3.1) repeats the false statement on nonmeagre ground reals; the measure argument of 2.1 repairs it. Theorem E above is
-   different from its Theorem O: no further sets have to be fixed.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

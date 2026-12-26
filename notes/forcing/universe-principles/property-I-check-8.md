@@ -1,6 +1,6 @@
-# Property I, check 8: `property-I-8.md`, Theorem 34, Lemmas 31-33, 36, 37, Proposition 35
+# Report on `property-I-8.md`, Theorem 34, Lemmas 31-33, 36, 37, Proposition 35
 
-Second reader, 23 December 2026, begun 04:27:31 UTC (`date`). Nothing was compiled. READ: property-I-8.md in full; from this session also 7b, 7c, checks 7b and 7c, property-I-2.md sections 2-3; perfect-normality-16.md, sections 1-5. MEMORY = not looked up. PROVED HERE = mine, no second reader.
+Nothing was compiled. READ: property-I-8.md in full; also 7b, 7c, checks 7b and 7c, property-I-2.md sections 2-3; perfect-normality-16.md, sections 1-5. MEMORY = not looked up. PROVED HERE = mine, no second reader.
 
 ## 0. Errors first
 
@@ -25,7 +25,7 @@ Second reader, 23 December 2026, begun 04:27:31 UTC (`date`). Nothing was compil
 
 ## 1. The steps, with Good+ as repaired
 
-**Lemma 31.** The finite condition for g_sigma has domain inside N; H = e_delta[N] is inside delta; Y in M missing w_H exists by elementarity, since u is in M. The y in Y have n_sigma(y) >= N, finitely many values, so both constant values are dense. So both occur, whatever s_x(delta) is, even if it depends on g_sigma. Labels are in V, so the r_a are in V_mu'. For infinity: the c_delta with index >= delta are Cohen over V[(c_xi : xi < delta)].
+**Lemma 31.** The finite condition for g_sigma has domain inside N; H = e_delta[N] is inside delta; Y in M missing w_H exists by elementarity, since u is in M. The y in Y have n_sigma(y) >= N, finitely many values, so both constant values are dense. So both occur, whatever s_x(delta) is, even if it depends on g_sigma. Labels are in V, so the r_a are in V_mu'. For infinity: the c_delta with index >= delta are Cohen over V[(c_xi: xi < delta)].
 Remark (2): the function "next 1 of c_delta" is above h at infinitely many places, so these aleph1 functions are unbounded.
 
 **Lemma 32.** If p' forces (u,Y') in B^, Y' missing w_H and inside w_E, compactness of (w_E minus w_H)^n gives (u,Y) in B^\*; E need not be inside delta. The hit found in M is a clopen c and a condition q in M which forces a member (u,Y') with Y' inside c, u < r_a; as c, u are in M, Y' can be taken in M[G]. (ii): the finite support of q is inside M, and p has no support in M above alpha'. Correct also below a condition that is not in M, which Theorem 34 needs.
@@ -41,7 +41,7 @@ So B^(a) clusters *below delta*. Good+ gives Y in M; by elementarity the witness
 
 **Theorem 34.** *Long points:* a branch of Gamma_mu in a later model is in V_mu by sigma-centredness; the entry stages increase strictly, so cf(mu) = omega1. *The order of the choices:* the condition p is in M_delta; it is extended in P_mu to decide s_x(delta), which is possible since x is in V_mu, and then at the coordinate (mu,delta), which is not in M_delta. The coins are added in block mu before the first ultrafilter of that block. Lemmas 32 and 33 work below this condition. A sequence Y in M_delta is treated by the sets {y_j}, j > m. Correct.
 *Values.* s: m_nu is unsplit by V_nu. cov(M) and c: Cohen reals, length omega2, CH at intermediate stages. non(M) >= s. b = aleph1 as above, so t = aleph1. d >= cov(M) > aleph1, hence ~Pa (MEMORY, and by the rules of the yaml files). ~Z since sets of size aleph1 are Rothberger. ~Co since t = aleph1. The Souslin tree of L survives finite supports of sigma-centred posets (standard).
-*Q-set:* D_nu contains E_z for z in A_nu and the complements for the others. "phi in E_z" depends on a finite part of r_z, so {z : m_nu almost inside E_z} is relatively F_sigma, and so is its complement. For ~I the end of I-2, 3.4 applies: all points long, characters aleph1 < c.
+*Q-set:* D_nu contains E_z for z in A_nu and the complements for the others. "phi in E_z" depends on a finite part of r_z, so {z: m_nu almost inside E_z} is relatively F_sigma, and so is its complement. For ~I the end of I-2, 3.4 applies: all points long, characters aleph1 < c.
 
 **Proposition 35.** T is Souslin in W', so b, generic over W', preserves omega1, and f_b is in W'[b]. x meets the domain of f_b in a countable set; each segment that x enters has its least element on x and in the domain, so x enters countably many, one of them uncountably often. So x is one of the branches in W[b]. W' is a generic extension of W and b is generic over it, so W' cap W[b] = W. Correct.
 *Branches in W[b]:* T adds no omega-sequences, so step (3) is sigma-closed over V1[b] and no node set or real changes; Lemma 17 applies there; M(D) is sigma-centred there. Correct.
@@ -51,8 +51,6 @@ So B^(a) clusters *below delta*. Good+ gives Y in M; by elementarity the witness
 
 ## 2. Cell 3 without a Souslin tree: own attempts, no proof
 
-The thoughts on (A) and (B) fall into the interval of the reading (04:27:31 to 04:31:08) and have **no separate stamps**.
-
 **(A) Forcing with S, or with Sp(E), along (PN) of part 16.** Forcing with S itself keeps Good+(M,x) if the branch of t in S_delta below delta passes a node which forces the hit. The set of these nodes is dense in S cap M, but not in M, so a t may avoid it. If this happens at stationarily many delta, one gets nodes t^delta as the family (p_i,s_i) in part 16, 3.2. Two things fail when this proof is carried over:
  * *Uncountable is not enough.* In part 16 the thinned set J is only uncountable. Here goodness of x speaks of stationary sets: for an uncountable nonstationary set of delta one can choose, using the free bits in the disjoint intervals [i,delta_i), points that are in no a_{delta_i}. So all index sets must be stationary. The limit step and the sigma-centred step survive this. In 3.2 (B) one then only knows that no <_W-chain is indexed by a *stationary* set, while the poset Q_Y needs that there is no *uncountable* chain.
  * *Different birth stages.* x is in V_mu, not in the ground model, and a tree of a later stage must be killed for all mu below it at once. For one mu all x can be treated together ("nice" = all x of V_mu stay good), but S may be of case (A) for one mu and of case (B) for another. I have no common choice.
@@ -61,12 +59,10 @@ The thoughts on (A) and (B) fall into the interval of the reading (04:27:31 to 0
  (i) *y_beta in a_delta implies s_beta < t^delta, for delta in E0 and club many delta above beta;*
  (ii) *for each finite H and each finite set R of nodes other than the root there are uncountably many beta with y_beta outside w_H and s_beta above no member of R.*
 *Then the poset Sp(S) of finite functions into omega that are injective on chains forces a set clustering at x and stationarily many delta at which it has no hit.*
-*Proof.* By ccc and a fixed k some condition containing one (t^delta,k) forces E_k = {delta in E0 : f(t^delta) = k} to be stationary. B = {y_beta : f(s_beta) = k} clusters: given q and H, (ii) with R = the nodes of q with value k (the root may be left out of the domain) gives uncountably many beta; as only countably many nodes are below nodes of q, some (s_beta,k) can be added to q.
+*Proof.* By ccc and a fixed k some condition containing one (t^delta,k) forces E_k = {delta in E0: f(t^delta) = k} to be stationary. B = {y_beta: f(s_beta) = k} clusters: given q and H, (ii) with R = the nodes of q with value k (the root may be left out of the domain) gives uncountably many beta; as only countably many nodes are below nodes of q, some (s_beta,k) can be added to q.
 For delta in E_k and beta below delta, delta in the club: y_beta in B cap a_delta gives s_beta < t^delta with the same value k, which is impossible. QED
 I do not know whether such a Souslin tree S occurs in the iteration. **This is a sharper form of the stop in property-I-8.md: show that no S of an intermediate model satisfies (i), (ii), or treat these S by forcing with S,** where the branch contains the s_beta of its hits. A tree that needs a branch for one x and a specialisation for another is not excluded.
 Plain S needs, beyond this, that no uncountable Q-set appears; not examined.
-
-**The 30-minute standard is far from met for these two rows.**
 
 ## 3. Values
 

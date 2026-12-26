@@ -1,4 +1,4 @@
-# Tr in the rows with one value or none (axioms-9)
+# Tr in cells 11 and 11P with a Q-set
 
 Commission: list the rows in which Tr (all automorphisms of P(omega)/fin trivial) still has one value or none on paper,
 group them by the question they depend on, take the largest group that Theorem T' (axioms-8.md 3) might reach, then cell 4
@@ -9,12 +9,7 @@ Labels: PROVED HERE (an argument written here, one author, no second reader), PU
 
 ## 0. Errors and results first
 
-* **Tool error (not mine to fix).** `uv run python tools/universe_rows.py undecided --level paper` cannot be run on the
-  work/ copies: (a) the variant id `cohen-over-sigma-centred` occurs in both `values-compactness.yaml` and
-  `values-convergence-models.yaml` (the tool stops with "two models are called ..."); (b) a `recorded` entry names the
-  model `realised_cohen_noTree`, which no profile defines. I renamed the duplicate and dropped the unknown name in a
-  scratch copy only. The tracked copies in notes/ run, and give the older counts: Tr forced 2, both 29, one 58, neither 12.
-* **Counts with work/ files and the eight entries of axioms-8.md:** of 101 rows, Tr is forced in 2, has both values in 40,
+* **Counts with the eight entries of axioms-8.md:** of 101 rows, Tr is forced in 2, has both values in 40,
   one value in 47, none in 12.
 * **Settled here (PROVED HERE, relative to the library and Theorem T'):** Tr holds in **cell 11, Q T and Q S** and in
   **cell 11P, Q T and Q S** (section 2). Four proposed entries in section 6. Each of these rows had only ~Tr before.
@@ -24,8 +19,7 @@ Labels: PROVED HERE (an argument written here, one author, no second reader), PU
 
 ## 1. The rows and their groups
 
-Script: imports `tools/universe_rows.py` with the values directory pointed to a scratch copy of work/ (plus the eight
-entries of axioms-8.md), workarounds as in section 0.
+Script: imports `topology_by_example.universes` with the eight entries of axioms-8.md added.
 
 *Only ~Tr (34 rows).*
 * Q rows (18): cells 4, 2B, 11, 11P, 10, 9, 6B, 12, 12P, each Q T and Q S.
@@ -109,12 +103,12 @@ the Q-set with creature or tree posets (`CreatureModel` for 9, `CreatureTower` f
 
 **Lemma R (PROVED HERE).** Let x_l (l < omega1) be ground reals in prod_m P(m) with each x_l, l >= alpha, random over a
 countable elementary submodel containing x_{<alpha} (the CH construction can be done this way). Let a CS iteration add
-random reals u_n, viewed in prod_m P(m), at stages alpha_n increasing to gamma. In V[G_gamma] put S(m) = {u_n(m) : n <= m},
+random reals u_n, viewed in prod_m P(m), at stages alpha_n increasing to gamma. In V[G_gamma] put S(m) = {u_n(m): n <= m},
 a slalom of width m + 1. Then x_l(m) is in S(m) for infinitely many m, for uncountably many l. So `Avoiding` for any width
 s >= m + 1 (in the library s' = P^(1/4)) fails, and the creature posets become trivial (`Valid` fails).
 *Proof.* Given p and beta, take N containing p with l >= N cap omega1 and l > beta. Then x_l is random over N[G_{alpha_n}]
 for each n (u_n is random over a model containing x_l, so the pair is random for the product). Fix n and a positive
-condition p(n). The sets V_m = {v : p(n) cap [u(m) = v] is positive} have missing densities d_m with finite sum, because
+condition p(n). The sets V_m = {v: p(n) cap [u(m) = v] is positive} have missing densities d_m with finite sum, because
 the coordinates u(m) are independent and the measure of p(n) is at most a product of the (1 - d_m) over m. So x_l(m) is
 in V_m for almost all m, and some q(n) <= p(n) forces u_n(m) = x_l(m) for some m >= n. Doing this for every n inside the
 fusion of the iteration gives q <= p forcing infinitely many hits. Density in beta gives uncountably many l. QED
@@ -123,8 +117,8 @@ method, not a proof of ~Tr.
 
 **What does survive (PROVED HERE).** One random step keeps `Avoiding` for a *ground* family, with a loss of j^2 in the
 width. Given a name S of width w, let mu_j(v) be the probability of v in S(j). Ground reals x outside the slalom
-T_j = {v : mu_j(v) >= j^-2} (width w j^2) have finite sum of mu_j(x(j)). By Borel-Cantelli, the set of random r with
-x(j) in S[r](j) infinitely often is null and coded in a model containing x, so a random real avoids it. The same holds
+T_j = {v: mu_j(v) >= j^-2} (width w j^2) have finite sum of mu_j(x(j)). By Borel-Cantelli, the set of random r with
+`x(j) in S[r](j)` infinitely often is null and coded in a model containing x, so a random real avoids it. The same holds
 for the measure version, which composes with steps having the Laver property. Lemma R shows that this property does not
 pass through limits.
 
@@ -174,7 +168,7 @@ Iteration over L[Add(omega1, omega3)]: Silver on E1, random on E2, and the forci
   j's are unbounded across the parts. I have not checked that the amalgamation (`Merge.lean`, `exists_treat`) allows it.
   If it does, Theorem T' gives Tr in cell 4 power T/S and, by Proposition C, plain T/S.
 
-## 5. Stopping points for the next session
+## 5. Where the arguments stop
 
 1. Theorem 9.1: an independent check of the (E) argument for C_Y, and of whether `Meets` can be weakened in Lean.
 2. Section 4: the amalgamation step for fkPoset. If it holds, four more rows.
@@ -193,17 +187,6 @@ variants:
 
 The value strings are those of the `axioms3-cell11-qset-*-not-tr` and `axioms6-cell11P-qset-*-not-tr` entries with ~Tr
 replaced by Tr (and ~Z added in cell 11, which follows from d = aleph1). Checked by script: the four strings parse and give no conflict under the 306 rules of notes/forcing and
-work/ (03:37:57). The ids are new.
-
-## 7. Log
-
-* 03:06:35 start; row list 03:06:51 - 03:07:26.
-* Q rows: 03:07:41 - 03:13:57 (library reading, 11/11P, Lemma R); 03:21:07 - 03:36:37 (CreatureQSet, the coding fusion,
-  Lemma R hypotheses, the tower-of-slaloms lead, C_Y in cell 9; one web search, nothing found). About 22 clock minutes in
-  all, less than the 30 asked. The `date` timestamps advanced slowly compared with the work done, and I did not wait to
-  fill time.
-* Cell 4: 03:13:57 - 03:21:07 (FiniteNorm reading); the argument of section 4 was written afterwards.
-* End: 03:37:57 (entries checked).
-* No Lean, lint or tests run. No memory notes used. No file changed except this one.
+work/. The ids are new.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

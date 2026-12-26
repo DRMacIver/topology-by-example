@@ -1,10 +1,9 @@
-# Triviality of the autohomeomorphisms of N*, and the open colouring principles: second round
+# Tr and the open colouring principles
 
 Notation, labels, models, cells and rows are those of `axioms.md` (section 0). Tr is "every automorphism of
 P(N)/fin is trivial" (equivalently, every autohomeomorphism of N* = beta N \ N is induced by an almost
 permutation). Labels: PROVED HERE, PROVED HERE* (uses a named published result, read), PUBLISHED (read / not read),
 LEAN, GUESS; models: REALISED-LEAN, REALISED (named forcing over a Lean model, value proved on paper), LEAD.
-Times are the output of `date` (UTC, 23 December 2026). The log of each question is in section 9.
 
 ## 1. Results of this round
 
@@ -128,7 +127,6 @@ minus the guessing stages that lists every name of a poset of size < kappa (ther
 and ccc) cofinally often. The proof uses (1) only for Cohen, Hechler, the almost disjoint family posets, the posets P_a,
 the Q-set posets and closure under sigma-centred posets of size < kappa, so it goes through, and so do the values above.
 The yaml entry is therefore `kind: paper` (the published bookkeeping needs this repair).
-
 
 ### 2.4 Theorem A: Tr by a finite-support iteration without OCA. PROVED HERE (DRAFT, NOT CHECKED, four gaps)
 
@@ -391,7 +389,7 @@ The question of `axioms.md` 9.2 is answered by the localisation already in Lean;
 needed. Cell 6 Q rows have no model.
 
 ### 7.2 The two-column principle, and NSV in the Laver models
-No progress this round beyond `axioms.md` 9.3 and 9.4; see the log for the time spent.
+No progress this round beyond `axioms.md` 9.3 and 9.4.
 
 ## 8. What to formalise
 
@@ -401,30 +399,6 @@ No progress this round beyond `axioms.md` 9.3 and 9.4; see the log for the time 
    theorem itself), a Lean version of G3 with Tr false.
 3. Cell 1 plain T / plain S / power T with Tr false then follow from existing Lean tools (Souslin pair extension,
    coherent tree, large power ground) plus Lemma A.
-
-## 9. Log (UTC, 23 December 2026)
-Only 00:02:50, 00:04, 00:27:46, 00:30:56 and 00:36:46 were read from `date`; the boundary 00:12:45 is approximate.
-
-- 00:02:50-00:04:00. Started; read the reference list of Brian-Dow 2601.19999 (to find the model of Tr with c > aleph2:
-  their [7] is Dow 2207.10557).
-- 00:04:00-00:12:45 (Q1, Q3). Downloaded and read Dow 2207.10557 (abstract, sections 2-5 in part) and Shelah-Steprans
-  math/0011166 (all of section 2 and section 3). Read Farah et al. 2201.11618, section 7.1 (oracle-c.c., Lemma 7.1
-  sketch). Read Shelah-Steprans 1994 (math/9308214), section 1 and the oracle lemmas. Searched the web for the
-  cardinal invariants of Shelah's oracle model (query on oracle-c.c., non(M), nonmeagre ground reals): nothing.
-- 00:12:45-00:27:46 (Q1, Q2, Q4). Re-read Farah-Shelah sections 4.4-5 and Moore 2021 section 1. Web search on random
-  reals and triviality (found: Todorcevic's PFA(S) paper on Souslin forcing keeping Tr; Brian-Dow's remark that the
-  random case is open). Worked out 2.1 (bowtie from b = aleph1; slaloms; weakening the measurable), 2.2, 3.
-- 00:27:46-00:30:56 (Q3, Q4, Q5). Wrote this file: Theorem B and its corollaries (4.2, 4.3, worked out in the
-  previous slot together with Lemma A), the bowtie obstruction (5), attempts T1, T2, F1, the variants (6).
-- 00:30:56-00:36:46 (principles, Q2). Read the interfaces `SplittingPoset`, `IsLocalizing`, `IsAlternation` and
-  `exists_measuredSplitting`: the measured posets do localise, which settles 6B Q (3.1). Rechecked the successor
-  step of Theorem A (the names Y range over T-names whose antichains lie in M_d; the forcing relation must use
-  conditions r of the earlier part together with the pattern of A on E, which is why Velickovic's lemma is needed)
-  and wrote 2.4 with its gaps. Rechecked the hypotheses of Shelah-Steprans Theorem 2.1 (kappa regular, C closed
-  under omega1-limits; no GCH needed beyond the sizes of the stages).
-- Time honesty: the attempts recorded above add up to about 34 minutes of this session in all (00:02:50 to 00:36:46), not 30 minutes per
-  question. Questions 1 and 3 had most of it (with the reading); question 4 (random models) a few minutes of
-  new work beyond `axioms.md` 9.5; the two-column principle and NSV in the Laver models had none this round.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.

@@ -1,6 +1,6 @@
-# Referee's report on property-V.md
+# Report on property-V.md
 
-Read: property-V.md, BRIEF.md, compact-convergence.md section 3, compact-convergence-2.md section 1, universe-combinations.md, values-compactness.yaml, and the Lean files named below.
+Read: property-V.md, compact-convergence.md section 3, compact-convergence-2.md section 1, universe-combinations.md, values-compactness.yaml, and the Lean files named below.
 Lean paths are relative to `lean/TopologyByExample/Forcing/`. Nothing was built. The three files compact-convergence-check*.md were consulted only by their headings; the statements used from the two
 earlier manuscripts were checked directly.
 

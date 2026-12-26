@@ -1,4 +1,4 @@
-# Second referee report on `compact-convergence.md`
+# Report on `compact-convergence.md`
 
 Scope: 3.3, 3.4, 4.1 (models A, A1), 5.3, 11.1, the lemma of 11.2 and A in 7b, the reduction for V in random models (11.3), sections 12 and 13,
 and T in the plain rows. Proofs were reconstructed on paper. Nothing here is a Lean proof. "Read" means that I read the text in the paper.
@@ -21,7 +21,7 @@ and T in the plain rows. Proofs were reconstructed on paper. Nothing here is a L
 7. **4.2, a missing lead.** Dow-Eisworth's model of CH with A also satisfies J (E holds under CH), so it satisfies B by the rule A, J => B. The CH row containing it is a lead for B as well.
 8. **11.5, a question with an answer.** The Dow-Shelah Efimov space from b = c is the Stone space of a T-algebra (so stated in Dow's survey, read), an inverse limit of simple extensions of a metrizable space. By Koppelberg's theorem
    (Dow, *Efimov spaces and the splitting number*, Proposition 1, read) it does not map onto [0,1]^{omega1}, so by Sapirovskii it has a point of countable pi-character. It satisfies I and gives no counterexample.
-9. **Omission.** The library has a further model, 8a (`exists_ctm_oca_ma_aleph1`: full OCA, MA(aleph1), c = 2^aleph1 = aleph2, no NSV tower, from ZFC alone). It is in neither the brief nor the table. There T +, J + (OCA), V - (t = c); A, B, I are not settled.
+9. **Omission.** The library has a further model, 8a (`exists_ctm_oca_ma_aleph1`: full OCA, MA(aleph1), c = 2^aleph1 = aleph2, no NSV tower, from ZFC alone). It is not in the table. There T +, J + (OCA), V - (t = c); A, B, I are not settled.
 
 ## 2. Verdicts
 
@@ -35,7 +35,7 @@ and T in the plain rows. Proofs were reconstructed on paper. Nothing here is a L
 | 4.1 not A in A and A1 | CORRECT, given Suslin ccc subiterations (Judah-Shelah, not read) |
 | 5.3 OCA(aleph1) => J | CORRECT |
 | 11.1 theorem and its consequence for weights | CORRECT. Dow's Proposition 2.2 and Corollary 2.3 read with proofs; "Reduces": see item 3 |
-| 11.2 lemma; A fails in 7b | CORRECT, given Theorem G of the perfect-normality parcel (checked by its own referee, not by me) |
+| 11.2 lemma; A fails in 7b | CORRECT, given Theorem G of the note on perfect normality (checked by its own referee, not by me) |
 | 11.3 reduction for V in random models | CORRECT as a conditional statement. Its hypothesis is open |
 | 12 counts for T, A, J, V, I as the manuscript has them | CORRECT; B wrong (item 4). All change in section 6 |
 | 13 "at least as hard as cell 2" | FALSE for B and I as a whole; plausible for the remainders named in item 1 |

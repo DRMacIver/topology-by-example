@@ -1,11 +1,11 @@
-# Referee report on Theorem 1 of `normality-3.md` (Hp, not F, no uncountable Q-set)
+# Report on Theorem 1 of `normality-3.md` (Hp, not F, no uncountable Q-set)
 
-Reader: a worker who had no part in writing `normality-3.md` ("N3"). Read: `BRIEF.md`, `normality.md` ("N1"), `normality-2.md` ("N2"), N3, and the Lean definitions of `IsPicIn`, `IsoPair`, `AllPic`. Nothing was run in Lean.
+"N3" is `normality-3.md`. Read: `normality.md` ("N1"), `normality-2.md` ("N2"), N3, and the Lean definitions of `IsPicIn`, `IsoPair`, `AllPic`. Nothing was run in Lean.
 
 **Verdict: CORRECT AFTER REPAIR.** The statement of Theorem 1, (a) and (b), stands. **Its proof of Hp does not**: it cites N2, Theorem 5, which is false as stated. Section 7 gives a different proof that UC fails, for the iterations of N3, both (a) and (b), with one countable model in place of an isomorphic pair. It has had no second reader.
 The rest (the system, Lemmas 2 to 6, not F, no uncountable Q-set) is correct; six places need a sentence more than the text has, supplied below. Used without a new check: N2, Theorem 4 (i) (~Hp => UC), whose proof I read, and what N1, Theorem 11, takes from the library for the thirteen other values.
 
-*Correction of my first version.* It accepted Theorem 5 of N2 ("I saw no error"). That was wrong; the coordinator pointed out the error.
+*Correction of my first version.* It accepted Theorem 5 of N2 ("I saw no error"). That was wrong.
 
 ## 1. The system and Lemma 2
 * *System.* z(e,i) lies in N(e,j) iff j <= i, in N(h_e(i),j) iff j <= f_e(i), and in no other set. So tips a < b share at most one point, z(b,i) with h_b(i) = a, and only for j <= f_b(i) on the side of a. For the pair (e,h_e(i)) the sets meet iff i >= p(e) and f_e(i) >= p(h_e(i)). This gives the two reformulations. In "separated" one passes from p to p' >= p with p'(e) beyond the finitely many bad i. Both properties survive an increase of p, so this can be done at all e at once.
@@ -57,7 +57,7 @@ These do not affect Theorem 1.
 
 ### 7.1 The error
 N2, Theorem 5, takes isomorphic N, N' and a condition q generic for both which forces h[G n N] = G n N'. The induction which gives such a q applies the isomorphism condition of one iterand to N[G], N'[G]. So it needs a stage g with h(g) = g, that is, a stage common to N and N'. The names r_x, r_y use the stages of N and N' from x and y on, which are not common. There the conclusion is in general impossible: if a Cohen real is added at a stage g of N with g < h(g), the Cohen real of stage h(g) is generic over a model containing that of stage g, so it is different from it.
-*The theorem is false, not only its proof:* an uncountable Q-set gives UC (N2, Theorem 4 (iii)), and there are countable-support iterations with the isomorphism condition which make a fixed ground model set a Q-set (the coordinator's example; `Forcing/BoundedQSet`, where I saw `treeStage_isPicIn` and `IsBackdrop.allPic`, but did not trace the rest). Further iterands Add(omega1,1) change nothing in this.
+*The theorem is false, not only its proof:* an uncountable Q-set gives UC (N2, Theorem 4 (iii)), and there are countable-support iterations with the isomorphism condition which make a fixed ground model set a Q-set (`Forcing/BoundedQSet`, where I saw `treeStage_isPicIn` and `IsBackdrop.allPic`, but did not trace the rest). Further iterands Add(omega1,1) change nothing in this.
 The proof of N2, Theorem 5c, uses the same step. So N2, Corollary 6, loses its proof too. I did not try to repair it; section 7.3 says what would be needed. The chain condition (N1, Theorem 11a, (C1)) uses the isomorphism at common stages only, and is not affected.
 
 ### 7.2 Theorem R

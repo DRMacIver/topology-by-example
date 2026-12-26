@@ -1,41 +1,36 @@
 # Topological properties of a universe
 
-22 December 2026
-
 The aim is to treat models of ZFC as we treat spaces. Choose topological
 statements that ZFC does not decide, regard each as a property a universe may
-have, and ask which combinations occur. This note does the first step, choosing the
-properties. It starts from the ledger as it stands on the branch of
-[topological extremes](topological-extremes.md), whose ten statements are all kept
-in some form.
+have, and ask which combinations occur. This note chooses the properties from the ledger of open problems
+and says what is known about their combinations. The ten statements of the note on
+[topological extremes](topological-extremes.md), called the earlier note below, are all kept in some form.
 
-I recommend **27 properties**, in two groups.
+There are **27 properties**, in two groups.
 
-* **Thirteen have exact set-theoretic translations.** For these the first of
-  the two planned steps is finished, and the question of which combinations
-  occur is already one of pure set theory. The implications I know allow
-  **101 of the 8192** assignments. The 28 library models and the two extra
-  models of the earlier note realise at most 22 of them.
+* **Thirteen have exact set-theoretic translations.** Which combinations
+  occur is then a question of pure set theory. The implications between them allow
+  **101 of the 8192** assignments, and [each of these occurs](universe-combinations.md).
 * **Fourteen are known to hold in some universe and fail in another**, with no
-  exact translation yet. Here the reduction is the next job.
+  exact translation yet.
 
 ## How the ledger was sorted
 
 I took every entry with a certified consistency result on at least one side and
 no decision in ZFC, together with entries merged into one of these by a proved
-equivalence. There are 957. Of these 162 have both sides, 754 have one, and 41
+equivalence. There are 1154. Of these 270 have both sides, 803 have one, and 81
 have only the equivalence. The
-[classification](universe-properties.yaml) puts each in exactly one of 60 classes
-and records whether it is equivalent to the class statement, to its negation, or
-only related. *Related* makes no logical claim.
+[classification](universe-properties.yaml) puts 953 of them in exactly one of 60 classes each,
+and records whether the entry is equivalent to the class statement, to its negation, or
+only related. *Related* makes no logical claim. The other 201 are listed there and wait for a class.
 
 | | Classes | Entries |
 |---|---:|---:|
 | Exact properties | 13 | 110 |
-| Properties with both sides | 14 | 275 |
+| Properties with both sides | 14 | 273 |
 | Extended list | 6 | 61 |
-| Reserve, one side missing | 18 | 247 |
-| Set aside | 9 | 264 |
+| Reserve, one side missing | 18 | 246 |
+| Set aside | 9 | 263 |
 
 I also went through the theorem pages that assume an axiom. Several of the best
 candidates have no ledger entry in the right form and come from there.
@@ -157,7 +152,7 @@ That is eleven patterns. The Dow–Tall and Judah–Shelah models of
 the earlier note give at most two more. The library models vary O very little.
 It holds in them only together with $\mathrm{MA}(\aleph_1)$.
 
-The [next note](universe-combinations.md) gives a model for each of the 101
+A [separate note](universe-combinations.md) gives a model for each of the 101
 assignments, proved in Lean.
 
 ## Fourteen properties without a known translation
@@ -216,54 +211,54 @@ Further implications link these to the first group.
   closed discrete set.
 
 K implies O: a Souslin tree gives a hereditarily separable compact Hausdorff space which is not
-perfectly normal. This is [proved in Lean](universe-theorems.yaml), and the table below does not yet use it, so K
-is blank there in some models with a Souslin tree.
+perfectly normal. This is [proved in Lean](universe-theorems.yaml).
 
 Without D, only I has an exact reformulation in the library, and it is still about spaces. It says that
 if a compact Hausdorff space without nontrivial convergent sequences has a closed subspace
 mapping onto $2^{\omega_1}$, then it has one mapping onto $2^{\mathfrak c}$.
 
-## The table so far
+## The library models
 
-An asterisk marks a value that uses an ordinary argument or a published result,
-including those of the earlier note. Other values come from certified hypotheses
+The table covers the 28 models registered in the library. The models built for single assignments are in
+[universe-combinations.md](universe-combinations.md) and [universe-theorems.yaml](universe-theorems.yaml).
+An asterisk marks a value that uses an ordinary argument or a published result.
+Other values come from certified hypotheses
 through implications proved in Lean. They are statements about what the hypotheses
 imply, not Lean proofs of a sentence inside the model. A blank is unknown here.
 
 | Model | BN | X | D | C | Hu | Me | R | M | E | Z | Co | O | Pa | L | N | K | T | A | B | J | V | I | Hp | F | Mp | Al | Tr |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | 1 | ✓ | ✓ | ✓ | – | – | – | – | – | ✓ | – | – | – | ✓ | – | – | – | ✓ | – | – | ✓ | – | ✓ | ✓ | ✓ | – | – | – |
-| 2 | – | – | ✓ | – | – | ✓ | ✓ | – | ✓\* | – | –\* | – | –\* | – |  | – | – |  |  | ✓\* | ✓ | – |  |  | –\* | – |  |
-| 3 | – | – | ✓ | – | – | ✓ | ✓ | – | ✓\* | – | –\* | – | –\* | – |  | – | – |  |  | ✓\* |  | – |  |  |  | – |  |
-| 4 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  |  | – |  |  | – | –\* |  |  |
+| 2 | – | – | ✓ | – | – | ✓ | ✓ | – | ✓\* | – | – | – | – | – | –\* | – | – | –\* | –\* | ✓\* | ✓ | – |  |  | – | – | –\* |
+| 3 | – | – | ✓ | – | – | ✓ | ✓ | – | ✓\* | – | – | – | – | – |  | – | – |  |  | ✓\* | ✓\* | – |  |  |  | – | –\* |
+| 4 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  |  | – |  | ✓ | – | – | – |  |
 | 5a | ✓ | ✓ | ✓ | – | – | – | – | – | ✓ | – | – | – | ✓ | – | – | – | ✓ | – | – | ✓ | – | ✓ |  |  | – | – | – |
-| 5b | – | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | – | –\* | – | –\* | – |  | – | ✓ |  |  | ✓ | – | – |  |  | –\* | – |  |
-| 6 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  | – | – |  |  | – | –\* |  |  |
-| 6b | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | –\* | – | – | – | ✓ |  | ✓ |  |  | – | – |  | – | – | –\* |  |  |
-| 7a | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | –\* | – | – | – | ✓ |  | ✓ |  |  |  | – |  | – | – | –\* |  |  |
-| 7b | – | ✓ | – | – | ✓ | ✓ | ✓\* | ✓ | ✓ | –\* | –\* | – | –\* | – |  |  | ✓ |  |  | ✓ | – |  |  |  | –\* |  |  |
-| 8 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  | ✓\* | – |  |  | – | –\* |  |  |
-| 8a | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  | ✓ | – |  |  | – | –\* |  | ✓ |
-| 9 | – | – | ✓ | – | – | – | – | ✓ | ✓\* | – | –\* | – | ✓\* | – |  | – | – |  |  | ✓\* |  | – |  |  | –\* | – |  |
-| 9a | – | ✓ | ✓ | – | – | – | – | ✓ | ✓ | – | –\* | – | ✓\* | – |  | – | ✓ |  |  | ✓ | – | – |  |  | –\* | – |  |
-| 9b | – | – | ✓ | – | – | ✓ | – | ✓ | ✓\* | – | –\* | – | –\* | – |  | – | – |  |  | ✓\* |  | – |  |  |  | – |  |
-| 9c | – | ✓ | ✓ | – | – | ✓ | – | ✓ | ✓ | – | –\* | – | –\* | – |  | – | ✓ |  |  | ✓ | – | – |  |  |  | – |  |
-| 9d | – | – | ✓ | – | ✓ | ✓ | – | ✓ | ✓\* | –\* | –\* | – | –\* | – |  |  | – |  |  | ✓\* |  | – |  |  | –\* |  |  |
-| 9e | – | ✓ | ✓ | – | ✓ | ✓ | – | ✓ | ✓ | –\* | –\* | – | –\* | – |  |  | ✓ |  |  | ✓ | – | – |  |  | –\* |  |  |
-| 10 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | –\* | ✓ | ✓ | ✓ | –\* |  |  |  |  |  |  | –\* |  |  |  |
-| 11 | – | – | ✓\* | – | ✓ | ✓ | – | ✓ | ✓\* | ✓ | –\* | – | –\* | – |  |  | –\* |  |  | ✓\* |  | –\* |  |  | –\* | ✓ |  |
-| 11a | – | ✓ | ✓\* | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | –\* | – | –\* | – |  |  | ✓ |  |  | ✓ | – | –\* |  |  | –\* | ✓ |  |
-| 12 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – |  |  | – | –\* |  | ✓ |
-| 13 | – | – | ✓\* | – | – | ✓ | – | –\* | ✓\* | – | –\* | – | –\* | – |  | – | –\* |  |  | ✓\* |  | –\* |  |  | ✓ | – |  |
-| 13a | – | ✓ | ✓\* | – | – | ✓ | – | –\* | ✓ | – | –\* | – | –\* | – |  | – | ✓ |  |  | ✓ | – | –\* |  |  | ✓ | – |  |
-| A | – | – | ✓ | – | – | ✓ | ✓ | ✓ | ✓\* | – | –\* | – | –\* | – |  | – | – |  |  | ✓\* |  | – |  |  | –\* | – |  |
-| A1 | – | ✓ | ✓ | – | – | ✓ | ✓ | ✓ | ✓ | – | –\* | – | –\* | – |  | – | ✓ |  |  | ✓ | – | – |  |  | –\* | – |  |
-| B | – | – | ✓ | – | – | – | – | – | ✓\* | – | –\* | – | ✓\* | – | –\* | – | – |  |  | ✓\* |  | – |  |  | –\* | – |  |
-| B1 | – | ✓ | ✓ | – | – | – | – | – | ✓ | – | –\* | – | ✓\* | – |  | – | ✓ |  |  | ✓ | – | – |  |  | –\* | – |  |
+| 5b | – | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | – | – | – | – | – | – | – | ✓ | – | –\* | ✓ | – | – |  |  | – | – | –\* |
+| 6 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  | – | – |  | ✓ | – | – | – |  |
+| 6b | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | – | – | – | – | ✓ | – | ✓ |  |  | – | – |  | – | – | – | – |  |
+| 7a | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | – | – | – | – | ✓ | – | ✓ |  |  |  | – |  | – | – | – | – |  |
+| 7b | – | ✓ | – | – | ✓ | ✓ | ✓\* | ✓ | ✓ | –\* | – | – | – | – | – | – | ✓ | – |  | ✓ | – |  |  |  | – | – |  |
+| 8 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  | ✓\* | ✓\* | – |  | ✓ | – | – | – |  |
+| 8a | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | – |  | ✓ | – | – | – | ✓ |
+| 9 | – | – | ✓ | – | – | – | – | ✓ | ✓\* | – | – | – | ✓\* | – | –\* | – | – | –\* | –\* | ✓\* |  | – |  |  | – | – |  |
+| 9a | – | ✓ | ✓ | – | – | – | – | ✓ | ✓ | – | – | – | ✓\* | – | – | – | ✓ | – | –\* | ✓ | – | – |  |  | – | – |  |
+| 9b | – | – | ✓ | – | – | ✓ | – | ✓ | ✓\* | – | – | – | – | – | –\* | – | – | –\* | –\* | ✓\* |  | – |  |  | –\* | – |  |
+| 9c | – | ✓ | ✓ | – | – | ✓ | – | ✓ | ✓ | – | – | – | – | – | – | – | ✓ | – | –\* | ✓ | – | – |  |  | –\* | – |  |
+| 9d | – | – | ✓ | – | ✓ | ✓ | – | ✓ | ✓\* | –\* | – | – | – | – | –\* | – | – | –\* | –\* | ✓\* |  | – |  |  | – | –\* |  |
+| 9e | – | ✓ | ✓ | – | ✓ | ✓ | – | ✓ | ✓ | –\* | – | – | – | – | – | – | ✓ | – | –\* | ✓ | – | – |  |  | – | –\* |  |
+| 10 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | –\* |  |  |  |  | –\* | ✓ | – |  | – |  |
+| 11 | – | – | ✓ | – | ✓ | ✓ | – | ✓ | ✓\* | ✓ | – | – | – | – | –\* | – | – | –\* |  | ✓\* |  | – |  |  | – | ✓ | –\* |
+| 11a | – | ✓ | ✓ | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | – | – | – | – | – | – | ✓ | – |  | ✓ | – | – |  |  | – | ✓ | –\* |
+| 12 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – |  | ✓ | – | – | – | ✓ |
+| 13 | – | – | ✓\* | – | – | ✓ | – | –\* | ✓\* | – | – | – | – | – | –\* | – | – | –\* |  | ✓\* | ✓\* | –\* |  |  | ✓ | – | – |
+| 13a | – | ✓ | ✓\* | – | – | ✓ | – | –\* | ✓ | – | – | – | – | – | – | – | ✓ | – |  | ✓ | – | –\* |  |  | ✓ | – | – |
+| A | – | – | ✓ | – | – | ✓ | ✓ | ✓ | ✓\* | – | – | – | – | – | –\* | – | – | –\* | –\* | ✓\* |  | – |  |  | – | – |  |
+| A1 | – | ✓ | ✓ | – | – | ✓ | ✓ | ✓ | ✓ | – | – | – | – | – | – | – | ✓ | – | –\* | ✓ | – | – |  |  | – | – |  |
+| B | – | – | ✓ | – | – | – | – | – | ✓\* | – | – | – | ✓\* | – | –\* | – | – | –\* |  | ✓\* | ✓\* | – |  |  | – | – | –\* |
+| B1 | – | ✓ | ✓ | – | – | – | – | – | ✓ | – | – | – | ✓\* | – | – | – | ✓ | – |  | ✓ | – | – |  |  | – | – | –\* |
 
-Every blank is something this note does not settle, and some may be answered in the literature.
-The columns A, B, V, Hp, F, Al and Tr are nearly empty because each has been tested only at two
-poles. The values of F without a star use the uncountable $Q$-set construction inside
+Some of the blanks may be answered in the literature. Most of them are in the columns Hp, F, Tr and B.
+The values of F without a star use the uncountable $Q$-set construction inside
 [the solution of 3688](../../lean/TopologyByExample/OpenProblems/Resolved/MultiCatLayer036.lean).
 Its stated theorem has two further hypotheses that the proof does not use.
 
@@ -323,18 +318,18 @@ entry says nothing about its conclusion, so it is only ever listed as related.
 1. Find translations for T, K, N and L, where the present hypotheses on the two sides are
    closest. For T we know that $\mathfrak c<2^{\mathfrak t}$ suffices and
    $\mathfrak c<2^{\mathfrak s}$ is necessary.
-2. Fill the blank columns at the existing models. Al and Tr at the Cohen, random and Sacks
-   models are good places to begin, after a literature check.
+2. Fill the blanks of the table, after a literature check. Hp and F at the Cohen and random models are good
+   places to begin.
 3. Prove in Lean that a partition of Cantor space into $\aleph_1$ closed sets gives one of $[0,1]$.
 
-`uv run tools/universe_properties.py check` compares the classification with the ledger.
-With `table` and `count` it reproduces the table and the number 101, and `coverage` checks the
+`uv run python -m topology_by_example.universes check` compares the classification with the ledger.
+`table` prints the table above, `count` gives the number 101, and `coverage` checks the
 list of realised combinations. New ledger entries
-will make `check` report what has to be added.
+make `check` report what has to be added.
 
 ## Combinations of all the properties
 
-`uv run tools/universe_rows.py` treats the 27 properties together, by the method used for the sparse
+`uv run python -m topology_by_example.universes` treats the 27 properties together, by the method used for the sparse
 studies of spaces. The [principles](universe-principles.yaml) which decide a property in some model
 are variables beside the properties, every implication is a clause, and an exact model counter
 projects the clauses on the properties. The manuscripts and their tables of values are in
@@ -348,7 +343,9 @@ are listed in [universe-theorems.yaml](universe-theorems.yaml).
   exact properties for which a value of another property is unknown.
 * `remaining` compares the allowed combinations with those realised by one Lean theorem and with the
   questions listed as open.
-* `unproved` lists the implications which have no Lean proof, and `definitions` the principles without
+* `unproved` lists the implications which do not follow from the named Lean theorems. A rule carries the
+  label `lean` in the tables if it does follow from them. Three rules on principles are left, namely
+  `PF => C2`, then `C2, ~X, T => SU`, and `~NT => J`. `definitions` lists the principles without
   a definition in Lean or a form for models of ZFC.
 
 A combination counts as realised only if a single Lean theorem gives one model with the whole of it.

@@ -1,4 +1,4 @@
-# Results of compact-convergence.md in the form of BRIEF.md ("Machine-readable results").
+# Results of compact-convergence.md.
 # Codes: notes/forcing/universe-properties.yaml and notes/forcing/universe-principles.yaml; DP, LS, NB, SC, NM are
 # proposed below. A tilde negates. kind: lean (proved in Lean), paper (a proof in compact-convergence.md).
 # checked: true means that a second reader reconstructed the proof on paper (for proofs originating with the

@@ -1,4 +1,4 @@
-# Hostile check of `axioms-6.md`, methods 1 to 3, and of P2 in `axioms-check-9.md`, 5.1 and 5.6
+# Report on `axioms-6.md`, methods 1 to 3, and on P2 in `axioms-check-9.md`, 5.1 and 5.6
 
 Labels: LEAN = declaration found in the library (statement read, not rebuilt; "proof read" is said where it applies); PROVED = proof given here; STANDARD = textbook fact.
 Tr is `UniverseProperty.Tr`: every self-homeomorphism of `BetaNatRemainder` satisfies `IsTrivialBetaNatAutohomeo`, i.e. is induced by a bijection between two cofinite sets. Method 4 was not examined.

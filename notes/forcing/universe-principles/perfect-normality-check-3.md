@@ -1,4 +1,4 @@
-# Check of perfect-normality.md, sections 7, 8, 9 (9.1 to 9.3) and 12
+# Report on perfect-normality.md, sections 7, 8, 9 (9.1 to 9.3) and 12
 
 A sceptical reading of the four sections that had had no second reader. Every proof was reconstructed by hand. Nothing was
 compiled, and no file other than this one was written. "Reconstructed" means that I redid each step, not that I agree with the statement.
@@ -101,7 +101,7 @@ sets one is compact. X is not compact, since the initial segments cover it.
 1. `BinarySouslinTree` (`Axioms/BinarySouslinTree.lean`): infinite levels above a node; countable levels; a predense set above u has a countable predense subset (from `antichains`).
 2. Points: nodes of limit height. Order them by level, then by an enumeration of the level in type ω. This gives a `LinearOrder` with countable `Iio`.
 3. A row lemma for a limit of limits (finite clopen partition of a compact zero-dimensional countable space). Phrase it with `piece` as in
-   `Wip/SubOstaszewski/Stage.lean`, but with the Q_l not unions of whole pieces. For the successor step `splitRow` with countably many sets to split is enough; only the pieces for different t_l
+   `Forcing/SubOstaszewski`, but with the Q_l not unions of whole pieces. For the successor step `splitRow` with countably many sets to split is enough; only the pieces for different t_l
    must be disjoint, for `IsRow.disjoint`.
 4. Recursion over levels, with invariants 1 and 2 and `IsRow` for all points so far; result `NeighbourhoodSystem.IsSystem`.
 5. The uncountable-set argument gives the second half of `IsDenseSystem`.
@@ -147,7 +147,7 @@ Checked: S adds no countable sets, so the levels γ_α exist; P has size ℵ1; P
 * V[g] contains uncountably many of the t_ξ, so the corresponding p_ξ are pairwise incompatible (two compatible p with t's in g would give compatible pairs).
 * p_ξ∪p_η with common part removed fails only through a pair s_{ξ,i}<s_{η,j}: the levels are increasing, and pairs with the common part are fine, after fixing the values on the common part and thinning out.
 * g_i is g with finitely many values changed. Its initial segments are in S for uncountably many levels, hence for all. It is an uncountable branch of a Souslin tree of V, so generic over V (`IsBranch.isGeneric`), and V[g_i]=V[g].
-  **So closure of S under finite modification is not needed**, and the reservation in `perfect-normality-check-2.md` (its first item and its Repair A) does not concern this proof.
+  **So closure of S under finite modification is not needed**.
 * The last contradiction takes place in V[g_j], where X^{g_j} is a compact L-space with its own points. γ and δ are chosen there, and Γ∈V[g_j]. Correct.
 The remark on first countable compact S-spaces is correct if one sequence ξ_k is chosen for all the finitely many g_i at once, in the finite product of the spaces X^{g_i}.
 *Row.* The Lean model of cell 1, plain S, is of this form. L there is correct.

@@ -1,4 +1,4 @@
-# Property B, proof side: sixth check
+# Report on `property-B-proof-side-4.md`
 
 Object: `property-B-proof-side-4.md` ("file 4"), read in the order 5.1, 5.2, 5.3, 5.6, then 1.1-1.3 and 2.1-2.5. File 1 is `property-B-proof-side.md`. Statements A, B, E, J, SA were read in `UniverseProperties/Definitions.lean` and `UniverseProperties/SequentialBRules.lean`. Nothing was compiled.
 
@@ -78,7 +78,7 @@ The Mathias stages are unbounded in 5.3 (Laver function) and in 5.6 (cofinality 
 *pic:* the isomorphism fixes countable ordinals, so the sequences, the Z_e, the A^a and the nodes below level d; only promises move. (ii) treats f and h(f); the conditions r is below are p_n and h(p_n), which decide membership of q and h(q) in the generic filter in the same way.
 
 ## 4. Does it prove too much?
-* **Closure under the rules.** With the code of `tools/universe_rows.py` at level "paper" (222 clauses) none of the three entries is contradictory. Consequences include ~Dia, ~LS, ~FG, ~DP, ~UT, ~NM for all three.
+* **Closure under the rules.** With the code of `topology_by_example.universes` at level "paper" (222 clauses) none of the three entries is contradictory. Consequences include ~Dia, ~LS, ~FG, ~DP, ~UT, ~NM for all three.
 * **Models where A or B fails.** Diamond, LS, FG and DP are the sources of the recorded failures. LS => ~MG and DP, FG => D. h > aleph1 gives s, g > aleph1, so 5.1 and 5.2 do not apply in any of these models (Cohen, random, Hechler, Laver, Miller, Sacks, 1, 5a). In 7b A fails because of a countably compact sub-Ostaszewski space (`compact-convergence.md` 4.4); this concerns A, which is not claimed for cells 1 and 2B.
 * **`dow-efimov`** (cell 1 plain T, not A, not B). J holds there, so the space is countably tight and SA fails. If h > aleph1 there, 5.1 gives a proper poset which destroys the example. This is no contradiction: that iteration never uses such a poset. So both values of B occur in this row, the positive one from a Mahlo cardinal.
 * **`dow-sigma-centred-tree-not-A`**, and the MA models with not A. There t > aleph1. Their example is a compactification of a first countable, countably compact space, so sequences converge, and 5.1 says nothing. 5.1 does not give A, and 5.5 states the stop correctly.
@@ -115,7 +115,7 @@ On the mathematics all three may be marked `checked: true`, with this file, 2.1-
 * `pfa-tree-forced-plainTree-B` and `laver-property-tree-forced-plainTree-B`: relative to a Mahlo cardinal.
 * `pfa-tree-A-B`: relative to a supercompact cardinal, S coherent and closed under finite changes, and A relative to Dow's Theorem 2.1. Without A a Mahlo cardinal is enough, as the source says.
 
-**A point of policy before that is done.** `BRIEF.md` says that a row obtained from a large cardinal is a lead until the axiom and the forcing model are formalised, and that leads are left out of the values files. `tools/universe_rows.py` has no field for this: at the level `checked` a variant with `checked: true` counts as a realised combination. So either the entries keep a separate mark for the large cardinal which the tool respects, or they should not be counted as realised. This is for the coordinator to decide.
+**A point of policy before that is done.** The [README](README.md) says that a row obtained from a large cardinal is a lead until the axiom and the forcing model are formalised, and that leads are left out of the values files. `topology_by_example.universes` has no field for this: at the level `checked` a variant with `checked: true` counts as a realised combination. So either the entries keep a separate mark for the large cardinal which the tool respects, or they should not be counted as realised.
 
 ## 8. What was read
 File 4 (all), file 1 (sections 0-8), the head of `property-B-check-2.md` and of `property-B-check-4.md`, the values files (the entries which mention A, B, SA, J, LS, FG), the two Lean files named above, and statements in `Forcing/Mathias/Souslin.lean` and `Forcing/ProperPreservation/Iterate.lean`. From outside: Dow, *PFA(S) and countable tightness*, sections 1 and 2. Known and used without reading: Sapirovskii's theorem on pi-character, Arhangelskii's theorem on free sequences, the standard facts on countable support iterations quoted in 2.1.

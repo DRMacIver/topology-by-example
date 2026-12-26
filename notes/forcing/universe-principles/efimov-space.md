@@ -1,16 +1,16 @@
 # A compact space from a system of nodes with refinements
 
-Claim to be checked: the system of nodes in the last model V of the iteration of `Forcing/IndependentSplitting` gives a
-compact Hausdorff space which is hereditarily separable (HS), completely normal and infinite, and has no nontrivial
-convergent sequence. So A, B and K fail in V (section 7).
+The system of nodes in the last model V of the iteration of `Forcing/IndependentSplitting` gives a compact Hausdorff space
+which is hereditarily separable (HS), completely normal and infinite, and has no nontrivial convergent sequence. So A, B and
+K fail in V (section 7).
 
-**Status.** Sections 4 and 5, and the way section 6 uses the covering property, are new and have been read by nobody but the
-author. The statement (Refl) of section 2 is proved in Lean (`Wip/EfimovTree/Refl.lean`). The covering property (SC) is
-proved in Lean (`IsBook.independentSplittingIn`; it needs CH and diamond in the ground model). Sections 1, 3 and 7 are
-proved in Lean (`SplittingCompacta/Space.lean`, `Wip/EfimovTree/{Compactum,Universe}.lean`) from (E), (L), (P) of section 3;
-the proofs are repeated here to make the text complete. This text uses no other facts about the forcing.
+This is the written form of a proof which is in Lean: the refinement (Refl) of section 2 in `Forcing/EfimovTree` (it needs CH
+in the ground model), the covering property (SC) in `Forcing/IndependentSplitting/Covering.lean` (it needs CH and diamond in the
+ground model), the main lemma of section 4 in `Forcing/EfimovSpace/Frames.lean` (`IsRefined.good`), the statements of section 3
+in `Forcing/EfimovSpace/{Space, Separate}.lean`, and the consequences for the space in `Theorems/SplittingCompacta/Space.lean`. No other facts
+about the forcing are used.
 
-**Conventions.** All ordinals u, v, w, b, c, d, q are countable unless said otherwise. A *branch* is x : omega1 -> 2; x|b is
+**Conventions.** All ordinals u, v, w, b, c, d, q are countable unless said otherwise; the ordinals D_u of section 2 are countable too. A *branch* is x : omega1 -> 2; x|b is
 its restriction to b; a *node* is a pair (x|b, b). Branches x, y with x|d = y|d, x(d) != y(d) *leave each other at d*;
 d is unique. "Almost all u in A" means: all u in A outside a nonstationary set. So countably many conditions which each hold
 for almost all u hold together for almost all u, and if for each w the condition P_w holds for almost all u in A, then for
@@ -88,7 +88,7 @@ This is `exists_isRefinement`. Dictionary: delta = lambda, `Member φ u s a D` w
 **(SC).** For a branch x call V, a subset of omega1, a *trace* if for each c such that V n c is nonempty: if n is the least #_c(q),
 q in V n c, and r_{x|c}(n) != x(c), then c is in V. In this situation (V n c nonempty, r_{x|c}(n) != x(c)) we say that V *hits* c. *For each
 stationary S there is a finite F such that for every beta there is a finite T contained in S such that every trace that contains
-beta meets F or hits a member of T.* This is `IndependentSplittingIn` for the pair (x, empty set): there the data at the node of length c
+beta meets F or hits a member of T.* This is what the proof of `IsBook.independentSplittingIn` gives for the pair (x, empty set), with the numbering #_b and the reals r_{x|b} of (Refl); the statement `IndependentSplittingIn` alone only says that some numbering and some reals have the property. There the data at the node of length c
 are those of the pair of restrictions; its level is the least limit stage containing both, and the empty set is in every stage. The
 numbering is the same (`Setup.e`).
 
@@ -263,12 +263,7 @@ which contradicts (L). In the same way B is covered by countably many clopen set
 * *B* (every completely normal compact Hausdorff space is sequentially compact) fails, by 7.5 and 7.2.
 * *K* (every hereditarily separable compact Hausdorff space is perfectly normal) fails: a perfectly normal compact space is first countable, and an infinite one then has a nontrivial convergent sequence.
 
-## 8. For the reader
-
-* (A) is used only in Case III, to see that the drops do not change if omega1 takes the place of lambda. It is verified in 5.1.
-* Most in need of attack: 4.3. In particular that Claim(e_w) is used for the *new* H-system (H'_u) on T1, with the *old* branches x_u, so that (R) need not be proved for new branches;
-  that the second case of 3 in (Refl) speaks of w in T0, the index set of the family to which (Refl) is applied; and the passage from Case II to Case III.
-* A bound gamma is needed in (Refl) for countable lambda. This is why nodes in [lambda,u) and nodes >= u are treated separately.
-* Is (Refl) as stated here what `IsRefinement` says? (Files `Codes`, `Reduce`, `Refine`.)
+**Remarks.** Property (A) of frames is used only in Case III, to see that the drops do not change if omega1 takes the place of lambda. A bound gamma
+is needed in (Refl) for countable lambda; this is why nodes in [lambda,u) and nodes >= u are treated separately.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

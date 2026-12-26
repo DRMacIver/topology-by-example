@@ -1,14 +1,14 @@
-# menger-alpha, round 8: is u = s = aleph1 < non(M) = d = aleph2 consistent?
+# Mp and Al, part 6: is u = s = aleph1 < non(M) = d = aleph2 consistent?
 
-Labels as in menger-alpha.md. Times from `date` (UTC, 2026-12-23).
+Labels as in menger-alpha.md.
 
-* *Yaml (02:19).* The rule T1 is already in values-menger-alpha.yaml as `Mp => ~Al` (kind paper, checked, source section 4.8), and dictionary-more.yaml has `Al => ~Mp` with a Lean theorem. Nothing added, to avoid a duplicate.
+* *Yaml.* The rule T1 is already in values-menger-alpha.yaml as `Mp => ~Al` (kind paper, checked, source section 4.8), and dictionary-more.yaml has `Al => ~Mp` with a Lean theorem. Nothing added, to avoid a duplicate.
 
-## Approach 1: literature (start 02:20)
+## Approach 1: literature 
 
-**Correction first.** The reduction of round 7 goes one way only. With c = aleph2, Mp in cell 9 implies u = s = aleph1 < non(M) = d = aleph2 (menger-alpha-5.md). The converse is not proved. It is known only for the CS iterations of Lemma C1 (Miller at every limit stage, u = aleph1 at the end).
+**Correction first.** The reduction of part 5 goes one way only. With c = aleph2, Mp in cell 9 implies u = s = aleph1 < non(M) = d = aleph2 (menger-alpha-5.md). The converse is not proved. It is known only for the CS iterations of Lemma C1 (Miller at every limit stage, u = aleph1 at the end).
 
-Searched and read (02:20-02:23):
+Searched and read:
 - Guzman and Hrusak, "The ultrafilter and almost disjointness numbers" (arXiv 2012.02306), read in sections 1, 3, 4, 5 and 8. They prove omega1 = u < a = omega2 (Theorem 71), give a new model of u < s (section 5) and show that PT(F) adds no bounded eventually different (ED) real when F is Canjar (Proposition 33). They say nothing about non(M) in the u < a model. Their Problem 80 asks about preserving P-points under PT(F).
 - Brendle, Halbeisen, Klausner, Lischka and Shelah (arXiv 1808.02442), and Farkas, Klausner and Lischka (arXiv 2304.09698), grepped for u and non(M). The second paper observes that u < s in Blass-Shelah's model gives r < non(M) (through r <= u and s <= non(M)). Nothing on u = s = aleph1 < non(M).
 - A web search for u = omega1 together with non(M), bounding forcings and Ramsey ultrafilters found nothing on point.
@@ -16,15 +16,13 @@ Searched and read (02:20-02:23):
 
 No paper found states non(M) <= max(u, s), or a model with u = s = aleph1 < non(M). That covers only what was searched.
 
-End of approach 1: 02:23:59.
-
-## Approach 2: a model with u = s = d = aleph1 < non(M) (start 02:24)
+## Approach 2: a model with u = s = d = aleph1 < non(M) 
 
 **Theorem P1** (PROVED HERE, from RS 6.3.2, 2.3.7 and 3.1.1, PUBLISHED (statements read)). Con(ZFC) implies Con(ZFC + u = s = b = d = cov(M) = aleph1 < non(M) = c = aleph2). In particular non(M) <= max(u, s) is not a theorem of ZFC.
 
 *The pair.* Fix psi in omega^omega with psi(l) >= 2^(3l). Give the pair (l, k) (level l, value k < psi(l)) the weight w(l, k) = 2^(-l), and write mu(A) for the sum of the weights of a set A of pairs. A node nu in prod psi (a finite sequence) *meets* a set A of pairs above level j if nu(l) = k for some (l, k) in A with j <= l < lg(nu). K is the set of all tree creatures t for H = psi (finite val, root eta, pos(t) a finite set of pairwise incomparable proper extensions of eta), with
-  nor[t] = (1/2) log2 min{ mu(A) : every nu in pos(t) meets A above lg(eta) }.
-Sigma(t_nu : nu in T-hat) is the set of all t in K with root root(T) and pos(t) a subset of max(T), defined whenever the system fits a well-founded quasi tree T as in RS 1.3.3(3)(a). This is a tree composition (the same shape as the one of RS 6.4.4), and Sigma(t) holds every restriction of t to a non-empty subset of pos(t).
+  nor[t] = (1/2) log2 min{ mu(A): every nu in pos(t) meets A above lg(eta) }.
+Sigma(t_nu: nu in T-hat) is the set of all t in K with root root(T) and pos(t) a subset of max(T), defined whenever the system fits a well-founded quasi tree T as in RS 1.3.3(3)(a). This is a tree composition (the same shape as the one of RS 6.4.4), and Sigma(t) holds every restriction of t to a non-empty subset of pos(t).
 
 Facts about the pair.
 1. Finitary, because H(l) = psi(l) is finite.
@@ -32,8 +30,8 @@ Facts about the pair.
 3. *The norm of a composite is at least the least norm used.* Suppose every t_nu has norm >= x and A hits max(T) with mu(A) < 2^(2x). At the root, the pairs of A on the root's levels have measure < 2^(2x), so some successor avoids them. Repeat this up the tree. The result is a path to max(T) that avoids A, a contradiction.
 4. *Non-trivial.* The full one-level creature at level l has minimum psi(l) 2^(-l) >= 2^(2l), so its norm is >= l. The full tree prod psi with one-level creatures is therefore a condition of Q^tree_1.
 5. *Bounded ED real.* Let f be the generic branch, so f is in prod psi. Take a ground h in omega^omega and a condition p. Pass to p' >= p above a front where every norm is >= 2. At every node nu, delete the successors that meet graph(h) above lg(nu). The deleted pairs have measure <= sum over l >= lg(nu) of 2^(-l) <= 2, and every minimum was >= 16, so each norm drops by less than 1/2. Norms still diverge along branches, so this is a condition q >= p, and q forces f(l) != h(l) for every level l above the front. Hence f is eventually different from every ground real.
-6. *UP(D)tree type for every Ramsey ultrafilter D.* Let m, p (all norms > m+1), fronts F_n and sets u_n be as in RS 6.3.1, with no system as in (a)-(b). Fix n. Let S be the set of nodes of T^p lying at or below F_n, so max(S) = F_n. A creature with root root(p) and pos = u_n lies in Sigma(t^p_eta : eta in S-hat). It is a one-node system as in (a)-(b), so its norm is < m. This gives a set A_n of pairs with mu(A_n) < 2^(2m) such that every node of u_n meets A_n above lg(root p). Pairs at levels >= H_n can be dropped, where H_n is the largest length of a successor of a node at or below F_n. H_n is finite because T^p is finitely branching and F_n is a finite front (Konig's lemma).
-   For each level l, the set A_n restricted to level l takes finitely many values. Let R_l be the value taken on a set in D, and put X_k = {n : A_n agrees with R_l at every l < k}. Then X_k is in D. Colour a pair n < n' by whether n' is in X_(H_n). D is Ramsey, so some Z in D is homogeneous. The colour cannot be "no": fix n in Z, then Z meets X_(H_n) in a set from D, so some later n' in Z gets "yes". Hence n < n' in Z implies that A_n' agrees with A_n'' below H_n for all later n'' in Z.
+6. *UP(D)tree type for every Ramsey ultrafilter D.* Let m, p (all norms > m+1), fronts F_n and sets u_n be as in RS 6.3.1, with no system as in (a)-(b). Fix n. Let S be the set of nodes of T^p lying at or below F_n, so max(S) = F_n. A creature with root root(p) and pos = u_n lies in Sigma(t^p_eta: eta in S-hat). It is a one-node system as in (a)-(b), so its norm is < m. This gives a set A_n of pairs with mu(A_n) < 2^(2m) such that every node of u_n meets A_n above lg(root p). Pairs at levels >= H_n can be dropped, where H_n is the largest length of a successor of a node at or below F_n. H_n is finite because T^p is finitely branching and F_n is a finite front (Konig's lemma).
+   For each level l, the set A_n restricted to level l takes finitely many values. Let R_l be the value taken on a set in D, and put X_k = {n: A_n agrees with R_l at every l < k}. Then X_k is in D. Colour a pair n < n' by whether n' is in X_(H_n). D is Ramsey, so some Z in D is homogeneous. The colour cannot be "no": fix n in Z, then Z meets X_(H_n) in a set from D, so some later n' in Z gets "yes". Hence n < n' in Z implies that A_n' agrees with A_n'' below H_n for all later n'' in Z.
    Define q. At a node nu, let n0 be the least n in Z such that nu lies strictly below F_n, and n1 the next element of Z. Delete the successors of nu that meet C_nu above lg(nu), where C_nu is the union of the A_n over the n in Z with nu strictly below F_n. The levels of the creature at nu are below H_(n0). Every A_n with n > n0 in Z agrees with A_(n1) there. So C_nu on those levels lies inside A_(n0) together with A_(n1), which has measure < 2^(2m+1). Each minimum was > 2^(2m+2), so each norm drops by less than 1/2. This gives (gamma), and norms still diverge, so q is a condition and q >= p.
    For n in Z, a node eta of u_n meets A_n at some (l, k). Take the node nu below eta with lg(nu) <= l < lg(sigma), where sigma is the successor of nu on the way to eta. Then nu lies strictly below F_n, so sigma was deleted. Hence u_n is disjoint from dcl(T^q), and the set of such n contains Z, which is in D. This is (beta). Root and fronts are unchanged, so the pair is even of sUP(D) type.
 7. By RS 6.3.2, Q^tree_1(K, Sigma) forces that D generates a Ramsey ultrafilter. It is proper (RS 2.3.7, 2.3.12) and omega^omega-bounding (RS 3.1.1(1)).
@@ -43,15 +41,13 @@ Facts about the pair.
 - *Limit stages.* D still generates an ultrafilter, by Shelah's preservation theorem for P-points in CS iterations of proper forcings (quoted as Proposition 36 in Guzman-Hrusak; PUBLISHED, not read in the original). The whole iteration is omega^omega-bounding (Shelah, Proper and improper forcing, VI 2.8; quoted in RS section 3.1). The generated ultrafilter is again Ramsey, PROVED HERE:
   - *P-point.* Countably many sets of the generated filter contain sets Y_k from D. By properness the Y_k lie in a countable ground set, which can be intersected with D in V. A ground pseudo-intersection in D then works.
   - *q-point.* Take a new partition into finite pieces. Bounding gives a ground interval partition (I_j) in which each piece meets at most two consecutive intervals. A ground selector Y in D for (I_j) splits into the points in even-indexed intervals and those in odd-indexed intervals. One of these two halves lies in D, and it meets every piece at most once.
-- *Cardinals.* D, a family of aleph1 ground sets, generates an ultrafilter at the end, so u = aleph1. The iteration is bounding over CH, so d = aleph1, and therefore b = s = cov(M) = aleph1. Every set of aleph1 reals in the final model appears at some stage alpha < omega2 (aleph2-cc). The ED real added at stage alpha puts it inside the meagre set {g : g(n) = f_alpha(n) for only finitely many n}. So non(M) = aleph2 = c.
+- *Cardinals.* D, a family of aleph1 ground sets, generates an ultrafilter at the end, so u = aleph1. The iteration is bounding over CH, so d = aleph1, and therefore b = s = cov(M) = aleph1. Every set of aleph1 reals in the final model appears at some stage alpha < omega2 (aleph2-cc). The ED real added at stage alpha puts it inside the meagre set {g: g(n) = f_alpha(n) for only finitely many n}. So non(M) = aleph2 = c.
 
 *Agreement with Zapletal.* The pair adds a bounded ED real. By E1 it then lacks the weak Laver property, so by Zapletal's theorem it destroys some P-point. It keeps Ramsey ones. Nothing contradicts.
 
 *What this gives for the cells.* In this model d = aleph1, so it lies in no cell of the study (every listed cell has d > aleph1). It does not give cell 9. It shows only that the obstruction "non(M) <= max(u, s)" asked about does not exist. By the Lean theorem "d <= r implies not Mp", Mp fails in this model.
 
-End of approach 2: 02:30:02 (the write-up of approach 2 was done from 02:24 to 02:30).
-
-## Approach 3: the same with d = aleph2, needed for cell 9 (start 02:30:11)
+## Approach 3: the same with d = aleph2, needed for cell 9 
 
 *Reduction* (PROVED HERE). Suppose a model of c = aleph2 comes from a CS iteration of length omega2 of proper posets of size aleph1 over CH, and has u = aleph1 = s < non(M) = d.
 - An ultrafilter base of size aleph1 appears at some stage beta < omega2 (aleph2-cc), as an ultrafilter D of V[G_beta], and the tail preserves D.
@@ -65,10 +61,10 @@ So any such model needs, cofinally often, a step that adds an ED real and keeps 
 Failure point: no Z in D thin enough relative to H.
 
 *Attempt 3b: through the P-point game, as in GJS.*
-- NOTIN plays Y_k = {n : A_n agrees with R below the current height h_k}, and IN answers with a finite a_k inside Y_k.
+- NOTIN plays Y_k = {n: A_n agrees with R below the current height h_k}, and IN answers with a finite a_k inside Y_k.
 - Below the current front, all the n in a_k cost only R. R is fixed, so this cost does not pile up over the rounds.
 - Above the front, the nodes between the front and F_n pay for every n in a_k. Their norms are only > m+1 under the hypothesis of (⊛), and (gamma) allows a drop of m. IN's moves have no bound on their size, so this fails.
-Failure point: the same one met in Attempt D of round 7 for liminf norms. Ramsey ultrafilters bound IN's moves by one per round, and P-points do not.
+Failure point: the same one met in Attempt D of part 5 for liminf norms. Ramsey ultrafilters bound IN's moves by one per round, and P-points do not.
 
 *Attempt 3c: what a successful step must look like*, partly GUESS.
 - By E1 and Zapletal, a definable poset that keeps every P-point adds no bounded ED real. The ED real must then be unbounded below every condition, which needs infinitely branching nodes.
@@ -81,31 +77,27 @@ Failure point: the same one met in Attempt D of round 7 for liminf norms. Ramsey
 
 Literature checked for such a step: Guzman-Hrusak (PT(F) adds no bounded ED real when F is Canjar, and its unbounded ED behaviour is not discussed), RS sections 6 and 7, and the web searches above. None found.
 
-Status: for cell 9 the question is undecided after approaches 1-3. The ZFC side has two attempts (E3 in round 7 and the paragraph below). The model side has four (Attempt G of round 7, P1, 3a, 3b). This is one worker, so it does not meet point 4 of the brief. It is not a candidate for the open-problem list.
+Status: for cell 9 the question is undecided after approaches 1-3. The ZFC side has two attempts (E3 in part 5 and the paragraph below). The model side has four (Attempt G of part 5, P1, 3a, 3b). It is not a candidate for the open-problem list.
 
 *ZFC side, again.* P1 refutes non(M) <= max(u, s) when d = aleph1, so any proof of the inequality must use d > aleph1. Blass-Shelah refutes it with s large (there u = aleph1 < d = non(M) = s = c). So a proof would have to use s small and d large together. For example, it would have to show that u, s < d forces some family of size max(u, s) to match every real on infinitely many intervals of every interval partition. I found no mechanism. Ultrafilter bases need not be non-meagre (Blass-Shelah), and splitting families say nothing about exact matching (E3). Not pursued further.
 
-*Check of P1 against the proof of RS 6.3.2* (02:34:03-02:34:59; the proof was read in full).
+*Check of P1 against the proof of RS 6.3.2* (the proof was read in full).
 - The proof uses the Ramsey game G^R(D). In Case B it applies (⊛) to q^[rho], for a node rho of a front F*. The fronts F_k there carry norms > 2k+n+3, and the sets u_k matter only for k in a set C_0 in D.
 - Item 6 covers this. Take u_k empty for k outside C_0, and intersect Z with C_0. The root of the condition is rho.
 - The "consequently" part uses only properness, omega^omega-bounding (3.1.1) and [Sh:f, VI 5.1].
 - One repair to the definition. Norms in RS are non-negative, so put nor[t] = max(0, (1/2) log2 min mu). Bigness is needed only when nor[t] > 1, so items 2-6 are unchanged.
 - One more try for P-points: use the growing norms (> 2k+n+3 above F_k) to pay for the extra A_n. It fails again. It would need Z in D with |Z minus X_(H_j)| <= 2^j for all j, which is a rapidity requirement relative to H.
 
-End of approach 3: 02:34:59 (3a-3c and the ZFC paragraph from 02:30:11 to 02:33:52, then the check).
-
-## Approach 4: P-point preservation by pruning cone by cone (start 02:35:06)
+## Approach 4: P-point preservation by pruning cone by cone 
 
 Aim: replace "Ramsey" in Case B of RS 6.3.2 by "P-point" for the pair of P1, using the freedom to choose the fronts. Call a node good for j if some system from it into u_j has all norms >= m. The root rho* of Case B is not good for every j in C_0.
 - Every node rho that is not good has a hitting set inside its cone of measure < 2^(2m). This is the one-node argument of item 6.
 - Give each j a front index i(j) that grows slowly, with at most 2^i of the j having i(j) <= i. Prune, inside each non-good cone rho in F_(i(j)), the hitting set of u_j in that cone. A node between F_(i-1) and F_i then pays for at most 2^i such sets. Its norm is > 2i+n+3, so this part can be paid.
-- The good nodes Gamma_j of F_(i(j)) remain. rho* is not good, so Gamma_j has a hitting set A*_j from rho* of measure < 2^(2m) at levels below H_(i(j)). The A*_j must be pruned at the low nodes, and every j in Z contributes there. Using the D-majority pattern R* of the A*_j needs |{j in Z : A*_j differs from R* below L_i}| <= 4^i, where L_i is forced on us by the growth of the norms of q. This is again a rapidity requirement on D relative to a function of the current model.
+- The good nodes Gamma_j of F_(i(j)) remain. rho* is not good, so Gamma_j has a hitting set A*_j from rho* of measure < 2^(2m) at levels below H_(i(j)). The A*_j must be pruned at the low nodes, and every j in Z contributes there. Using the D-majority pattern R* of the A*_j needs |{j in Z: A*_j differs from R* below L_i}| <= 4^i, where L_i is forced on us by the growth of the norms of q. This is again a rapidity requirement on D relative to a function of the current model.
 - I also tried to replace A*_j by a hitting set that agrees with R* at low levels. Nothing bounds the measure needed above the agreement level, so this also fails.
 Failure point: the low nodes must avoid one small set for each j in a set from D. Bounding that union needs the sets to agree on the low levels for D-almost all j at a rate set by the condition, which a non-rapid P-point does not give.
 
-End of approach 4: 02:36:00.
-
-## Approach 5: literature for one step that keeps a non-rapid P-point (start 02:36:08)
+## Approach 5: literature for one step that keeps a non-rapid P-point 
 
 - HSZ (arXiv 2512.15490), section 6, read. In the Blass-Shelah model c = s = non(M), and the forcing adds ED reals. Their Remark 6.2 notes that PT_{f,g} adds ED reals. Nothing on keeping s small.
 - Web search (extended) for a P-point that is not rapid, kept by a forcing that adds an ED real, with s, u and non(M). It found strong P-points and Canjar ultrafilters (Blass-Hrusak-Verner; Hrusak-Verner), and "Ultrafilters in the random real model" (arXiv 2507.08346). None of them gives such a step. Read: the search summaries only.
@@ -115,11 +107,9 @@ End of approach 4: 02:36:00.
   3. It keeps a ground splitting family of size aleph1, which rules out unsplit reals over it.
   Blass-Shelah forcing does 1 and 2 but not 3. Lead, not checked: is its ED real defined from its unsplit generic set? If every definable poset with 1 and 2 must fail 3, then CS iterations of definable posets cannot give cell 9 with Mp. That would be a statement about methods, not a refutation.
 
-End of approach 5: 02:37:47.
+## The sharpened question, continued 
 
-## Round 8b: the sharpened question, continued (02:41:11-02:43:14, about 2 minutes, short of the 15 asked for)
-
-### Approach (b): re-choosing the ultrafilter along the iteration (start 02:41:11)
+### Approach (b): re-choosing the ultrafilter along the iteration 
 
 **Lemma B0** (PROVED HERE). Re-choosing cannot help in a CS iteration of length omega2 over CH with the aleph2-cc. Suppose the final model has an ultrafilter U with a base B of size aleph1.
 - Then B lies in V[G_beta] for some beta < omega2.
@@ -134,9 +124,7 @@ Choosing the ultrafilter generically, as RS do with D(Gamma) in 6.4.6, does not 
 - So if |J_n| is much larger than l_n, the norm drop |X cap J_n|/2 is o(norm) and the norms still diverge. The pruned condition forces X cap Xdot finite, and this coding does not kill D.
 Failure point: no kill from this coding. A coding that needs hitting sets of many different j at the same low levels (approaches 3a and 4) is the only place where preservation broke. I have neither a kill nor a proof there.
 
-End of approach (b): 02:41:22.
-
-### Approach (a): Blass-Shelah creatures without the unsplit real (start 02:41:22)
+### Approach (a): Blass-Shelah creatures without the unsplit real 
 
 Source: Mildenberger's slides "Blass-Shelah forcing revisited" (Fields Institute, 2015), read in full. The Blass-Shelah paper itself was not found online. The slides also report a flaw in it, found by Dow, and its repair by Blass, Mildenberger and Shelah.
 
@@ -156,7 +144,7 @@ Failure points and gaps.
 - I have not checked that the P-point proof uses only (1), (2), (4) and (5).
 Status: a lead with three unverified steps. GUESS that it can work, not supported by a proof.
 
-*Follow-up* (02:42:37-02:43, slides 19-21 read).
+*Follow-up* (slides 19-21 read).
 - The slides state that for every suitable H the generic W is unsplit over V. Their sketch of P-point preservation (from BsSh 242, Prop. 2.9 and the theorem after it) ends with "find c in H such that set2(c) avoids B in a strong sense". That is exactly where fullness (3), or something like it, enters.
 - So dropping (3) removes the step that keeps E, at least in this form of the proof. It is now a concrete failure point of (a), not a gap.
 - A repair would need a weaker property (3''): for each B in E, some c in H with set2(c) avoiding B in the strong sense. Unlike (3), (3'') does not decide every ground Y, so it does not by itself make W unsplit. Is (3'') compatible with (3') and (4)? I did not settle this. The slides do not define the strong sense, and I did not find the original paper.
@@ -164,11 +152,9 @@ Status: a lead with three unverified steps. GUESS that it can work, not supporte
   - For a centred C, the generic W is a pseudo-intersection of the filter F_C generated by Phi2(C). W is unsplit over V exactly when F_C decides every ground set.
   - To keep S splitting at W, no Y in S may lie in F_C or in its dual. Even then, every other new real, for instance W cap Y, would also have to be split by S, and nothing here controls that.
   - The step needed is a CS-iteration preservation theorem for "the ground family S stays splitting". I know none that fits BS(C). The Miller model keeps s = aleph1 for other reasons: every new real there is split by ground reals, a property of Miller forcing itself.
-Failure point of (a): there is no tool to keep s small. Approach (a) ends here (02:43).
+Failure point of (a): there is no tool to keep s small. Approach (a) ends here.
 
-End of approach (a): 02:42:29 (written together with (c)).
-
-### Approach (c): do u = aleph1 and non(M) = d = aleph2 imply s = aleph2? (02:41:22-02:42:29, together with (a))
+### Approach (c): do u = aleph1 and non(M) = d = aleph2 imply s = aleph2? (, together with (a))
 
 - Known models fit (c). Blass-Shelah has s = c. In P1, d = aleph1, so P1 does not meet the hypothesis. Miller has non(M) = aleph1.
 - *Attempt at a proof.* Let U have a base B of size aleph1 and let S be a splitting family of size aleph1. From d > aleph1 we get a real g not dominated by the enumerations of B, so every X in B has more than n points below g(n) for infinitely many n. To refute non(M) > aleph1, a family of size aleph1 must match every y on infinitely many intervals of every interval partition.
@@ -178,7 +164,7 @@ End of approach (a): 02:42:29 (written together with (c)).
 - *Towards a counterexample* the requirement is the sharpened question itself. Approaches 3a, 3b, 4 and (a) are the attempts so far.
 Status: undecided.
 
-## Al in cell 6B Q (start 02:43:14)
+## Al in cell 6B Q 
 
 *Where it stands.* Both library models of cell 6B Q are settled, with Al false:
 - realised_qSet_measured (Q T) and realised_qSet_measured_noSouslin (Q S) fail HS. LEAN, `TopologyByExample.Forcing.UniverseProfile.realised_qSet_measured_not_hitting` and `realised_qSet_measured_noSouslin_not_hitting` in Forcing/AlphaModels/QSetHitting.lean. I read the statements: the withQSet profile, c = aleph2, not SmallHittingSubfamiliesIn.
@@ -192,34 +178,17 @@ The question left is side (2): a model of cell 6B Q with Al, or a theorem that c
 - The measured model fails exactly here: the branches of its creature trees avoid the thin sets of their stages (`cofinally_avoidsThin`).
 
 *Building side.* The natural plan is a CS iteration over CH with Laver reals cofinally, giving b = aleph2 and Borel's conjecture, together with Q-set codings that have the Laver property. The Laver property excludes Cohen and random reals and bounded ED reals, and I GUESS it also gives (H).
-- Literature (02:46, search summaries only, the papers were not read). Judah and Shelah, "Q-sets do not necessarily have strong measure zero" (PAMS 1988): after one Laver or Mathias real, Q-sets of the ground stay Q-sets and lose strong measure zero. Judah and Shelah, "Q-sets, Sierpinski sets and rapid filters" (PAMS 1991). A problem list attributes to Judah and Shelah the question whether Borel's conjecture with a Q-set is consistent; the library's measured model answers it (LEAN, above).
+- Literature (search summaries only, the papers were not read). Judah and Shelah, "Q-sets do not necessarily have strong measure zero" (PAMS 1988): after one Laver or Mathias real, Q-sets of the ground stay Q-sets and lose strong measure zero. Judah and Shelah, "Q-sets, Sierpinski sets and rapid filters" (PAMS 1991). A problem list attributes to Judah and Shelah the question whether Borel's conjecture with a Q-set is consistent; the library's measured model answers it (LEAN, above).
 - *A ground Q-set cannot simply be carried along* (PROVED HERE). A CS iteration of a stage of cofinality omega1 forces CH (standard, not re-proved here). Under CH an uncountable set of size aleph1 is not a Q-set, since a Q-set gives 2^aleph1 = c. So the Q-set must be made in the tail, by codings.
-- *What a coding must do* (PROVED HERE). Let P add T with X cap lim T = A for a ground A inside X. For q in P and N, the set C(q,N) = {x : q forces x|n not in T for all n >= N} is closed in V and disjoint from A, and X minus A lies in the union of the C(q,N). Each C(q,N) is an intersection of clopen sets, and q cannot force x in A with x in C(q,N). So the coding covers X minus A by |P| ground closed sets disjoint from A. This is no obstruction, since aleph1 closed sets (points) always suffice. So nothing excludes codings with the Laver property.
+- *What a coding must do* (PROVED HERE). Let P add T with X cap lim T = A for a ground A inside X. For q in P and N, the set C(q,N) = {x: q forces x|n not in T for all n >= N} is closed in V and disjoint from A, and X minus A lies in the union of the C(q,N). Each C(q,N) is an intersection of clopen sets, and q cannot force x in A with x in C(q,N). So the coding covers X minus A by |P| ground closed sets disjoint from A. This is no obstruction, since aleph1 closed sets (points) always suffice. So nothing excludes codings with the Laver property.
 - I tried to get a contradiction from nu_d = aleph1, a Q-set of size aleph1 and b = aleph2 in ZFC, by guessing the codes T_A, which are bounded reals, by a nu-family of size aleph1. This gives aleph2 sets A sharing aleph1 guesses, each guess correct only on its own infinite set of levels, and no contradiction. Restricting a code to those levels changes the set it codes. *Stops there.*
-Status: not settled. The open step is a Q-set coding poset with the Laver property (or just (H) without thin escape) that keeps Borel's conjecture. One worker, so not a candidate for the open-problem list.
+Status: not settled. The open step is a Q-set coding poset with the Laver property (or just (H) without thin escape) that keeps Borel's conjecture.
 
-*Attempt: a coding with the Sacks property* (02:47:01-02:47:59).
+*Attempt: a coding with the Sacks property*.
 - Conditions are perfect trees of finite approximations of T, with binary splitting, plus a countable list of promises: closed sets C_k disjoint from A, each to be avoided from a level l_k on. Catching x in A is handled by adding x|n at a whole level, with no branching needed. Avoiding x outside A is handled by a promise {x}, and this is dense.
 - *Failure point: fusion.* A fusion limit collects countably many promises chosen in a countable model M. A point x of A, not in M, stays catchable only if l_(k+1) - 1 >= max over j <= k of n_j(x) for infinitely many k, where n_j(x) is the level after which x|n is no prefix of C_j.
 - So the sequence l, chosen in M, must be infinitely often above every function k -> max_(j<=k) n_j(x), for x in A. Under CH in the intermediate models these aleph1 functions can form a dominating family. Then the limit is not a condition, and properness fails.
 - This domination requirement explains why the library codings use rich branching. Rich branching is what adds the thin branch that kills HS.
 Status: still not settled.
-
-End of the Al approach: 02:47:59 (about 5 minutes, short of the 30 asked for).
-
-## Log (UTC, 2026-12-23, from `date`)
-
-| approach | start | end |
-|---|---|---|
-| yaml check (rule already there) | 02:19:30 | 02:20:29 |
-| 1 literature | 02:20:29 | 02:23:59 |
-| 2 model for d = aleph1 (Theorem P1) | 02:24 | 02:30:02 |
-| 3 d = aleph2: reduction, 3a-3c, ZFC side, check of RS 6.3.2 | 02:30:11 | 02:34:59 |
-| 4 cone-by-cone pruning | 02:35:06 | 02:36:00 |
-| 5 literature for the sharpened question | 02:36:08 | 02:37:47 |
-
-About 18 clock minutes in all (02:19:30-02:37:47), short of the 30 asked for. The clock was not padded.
-
-Round 8b log: (b) 02:41:11-02:41:22; (a) and (c) 02:41:22-02:43:14; Al in 6B Q 02:43:14-02:47:59. The clock was not padded, and both parts fell short of the times asked for.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

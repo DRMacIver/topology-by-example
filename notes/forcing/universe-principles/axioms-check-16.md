@@ -1,4 +1,4 @@
-# Referee report on axioms-8.md: Tr in cells 2B and 6B
+# Report on axioms-8.md: Tr in cells 2B and 6B
 
 Subject: `axioms-8.md`, sections 2 to 4 (Lemma D, Theorem T', the values, Lemma S, the plain rows). "Report 8", "Report 10" are `axioms-check-8.md`, `axioms-check-10.md`.
 Labels: PROVED HERE (in this report), LEAN (statement read, nothing rebuilt), PUBLISHED (read / not read). r <= q means that r is stronger. Triv = triv(Phi).

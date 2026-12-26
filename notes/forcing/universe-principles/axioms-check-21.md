@@ -1,6 +1,6 @@
-# Check of k-lean-plan.md, section 2, and of menger-alpha-8.md, Theorem R and Lemma N
+# Report on k-lean-plan.md, section 2, and on menger-alpha-8.md, Theorem R and Lemma N
 
-Second reader. Started 04:08:54 UTC, written 04:12:29 UTC, 23 December 2026 (`date`). Labels: PROVED HERE, READ (where), MEMORY. "Part 4" is `perfect-normality-4.md`, "Check 16" is `perfect-normality-check-16.md`, "WDM" is `weak-diamond-more.md`. No Lean was built. I read `Wip/CountableTightness/Principle.lean` in full.
+Second reader. Labels: PROVED HERE, READ (where), MEMORY. "Part 4" is `perfect-normality-4.md`, "Check 16" is `perfect-normality-check-16.md`, "WDM" is `weak-diamond-more.md`. No Lean was built. I read `Forcing/CountableTightness` in full.
 
 ## 0. Errors first
 
@@ -62,11 +62,11 @@ Then (q1) holds, and the clause `points` can be dropped for 6.3, which does not 
 
 **2.3 To add in 4.3, Attempt 1.** "U lies in some V_f iff U and W are nearly coherent" is false for general W: for a Q-point U = W and any f some a in U has all gaps longer than f. It is true here because W has a base of fewer than d sets: then the functions n -> next element of B after n, B in the base, are bounded modulo W, as b(W) = d. (After a finite-to-one map for U different from W.) The use made of it, that U lies in no V_f when b(U) < d, needs only the other direction, which is standard.
 
-**2.4 Catalogue.** The status note of TBE-OP-0575 says that add >= min{b, g} is proved. Known is add >= max{b, g} (2.2), as its note on axioms says. For the owner or coordinator to change; I changed nothing.
+**2.4 Catalogue.** The status note of TBE-OP-0575 says that add >= min{b, g} is proved. Known is add >= max{b, g} (2.2), as its note on axioms says.
 
 ## 4. k-lean-plan 7: (q3') in place of (q3), and the one-step lemma (added later)
 
-Started 04:31:07 UTC, written 04:32:33 UTC (`date`). READ: k-lean-plan 7; WDM 6.2-6.4; Check 16, sections 3, 4; Lean: `CountableTightness2/Spaces`, `Dense` (`exists_bound` with its proof; `exists_bound_model`, statement), parts of `Poset`, `Points`. No build.
+READ: k-lean-plan 7; WDM 6.2-6.4; Check 16, sections 3, 4; Lean: `Forcing/CountableTightness/Spaces`, `Dense` (`exists_bound` with its proof; `exists_bound_model`, statement), parts of `Poset`, `Points`. No build.
 
 **4.0 Correction of 1.4.** The remark there, "(q3) holds in a countably compact Z when b > aleph1", is not a proof, and the objection of the plan is right. At the stage CH holds, so r has to be reflected from W. For Z_B the closures are smaller than in Z or X, and B is added at the stage, so "the intersection of cl_{Z_B} D_(k,i) is contained in O" says nothing in M_a.
 

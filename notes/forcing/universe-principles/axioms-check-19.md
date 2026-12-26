@@ -1,4 +1,4 @@
-# Second reading of the repairs in axioms-check-17.md (Tr in cells 11 and 11P with a Q-set)
+# Report on the repairs in axioms-check-17.md (Tr in cells 11 and 11P with a Q-set)
 
 Labels: PROVED HERE, LEAN (statement read in the library, nothing rebuilt). r <= q means that r is stronger. Theorem T' of `axioms-8.md` and the preservation facts quoted from `axioms-check-8.md` 4a and `axioms-check-16.md` 5 are taken as given.
 
@@ -65,7 +65,7 @@ This is a paper argument; the changed recursion is not in Lean.
 
 *Values.* The Q-set gives ~E and ~X. All iterands are bounding (Silver, random, C_Y, `thinPoset`, Souslin trees), so d = aleph_1. Random reals on E2 give M. ~Pa in cell 11 is `avoiding_of_tasks` (LEAN), which does not depend on the other iterands. Pa in cell 11P is section 3 with the facts quoted for Silver and random forcing. Preservation of Souslin trees by the task posets is LEAN for every `Ground` (`supplies_task_preservesSouslin`). For the S rows `IsBackdrop.withTrees` and `not_existsBinarySouslinTreeIn_of_trees` were read as statements.
 
-*Test by SAT* (rules at level `paper` of `tools/universe_rows.py`, 236 clauses): each of the four lists is satisfiable and fixes all 13 exact values. They are ~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, ~Co, with O or ~O and Pa or ~Pa as the names say.
+*Test by SAT* (rules at level `paper` of `topology_by_example.universes`, 236 clauses): each of the four lists is satisfiable and fixes all 13 exact values. They are ~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, ~Co, with O or ~O and Pa or ~Pa as the names say.
 
 ## 5. Not checked
 

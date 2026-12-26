@@ -1,4 +1,4 @@
-# Referee report on `property-B-13.md`, sections 8 and 9
+# Report on `property-B-13.md`, sections 8 and 9
 
 [13] = `property-B-13.md`. Read: sections 0-3 and 5 of [13] for the setting (sections 0-4 were confirmed in `property-B-check-29.md`), 8 and 9 in full; `perfect-normality-2.md` = pn-2, sections 1, 2, with the entries of `perfect-normality-check-4.md` on 1.1-1.3 and 2.3; Lean, definition and statements only: `Forcing/OstaszewskiModels/Guess` (`EscapingGuess`). No build, no literature: the theorems 4.7 and 6.6 of Moore, Hrusak and Dzamonja (MHD) are used as [13] quotes them. "PROVED HERE" = my proof, no second reader.
 
@@ -55,8 +55,6 @@ An unsplit a alone defines an ultrafilter of W_b that is in general not in W_b. 
 | 9.1 | CORRECT |
 
 *Entered, `checked: true`:* ~SA in `guess-qset-narrow-tree` (7), `guess-qset-no-partition-uniformity-tree` (11), `guess-qset-no-partition-tree` (12) in `values-perfect-normality.yaml`, and in `uniformised-tower-guess-12-tree` in `values-joint-1.yaml`; the rule `EG, ~O => ~SA` in `values-B.yaml`. *Reservation:* the step EG => (E) is mine and has no second reader; the four values do not use it.
-*Test:* code of `tools/universe_rows.py`, levels checked and paper, all entries of all values files, scratch copy and then the real files: no contradiction, ids unique.
-
-Session: start 06:16:50 UTC, test on the scratch copy done 06:22:59 UTC, 23 December 2026; the writing came after.
+*Test:* code of `topology_by_example.universes`, levels checked and paper, all entries of all values files: no contradiction, ids unique.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

@@ -1,6 +1,6 @@
-# Universe principles, axioms parcel, round 5: Tr with d = aleph1; NSV towers in the Laver models
+# Tr with d = aleph1, and NSV towers in the Laver models
 
-Continues `axioms-4.md`. Labels as in BRIEF.md. Times from `date`.
+Continues `axioms-4.md`. Labels as in the [README](README.md).
 
 **P2 has now been read again:** sections 5.1 and 5.6 of `axioms-check-9.md` in `axioms-check-12.md` 4 (5.1 is correct after a repair: conditions coded by reals, for which genericity over countable models holds pointwise), and that repair in `axioms-check-14.md` 6. Both P2 rows are checked.
 **Second reader:** `axioms-check-9.md` ("check-9"): P1 and P2 are correct after repairs, which are worked in below; where the proof is long, the text gives the steps and the section of check-9 that has it in full. Errors of the first version: (E1) in 2.3 all iterands were random; (E2) Moore-Hrusak-Dzamonja Lemma 6.8 is false as printed, so 6.6-6.12 are no longer used;
@@ -143,12 +143,5 @@ Let tau = h(x)+1 if x is in V and tau = 0 if not. Let q have empty stems at all 
 fixing the remaining first values as either of two different ground sequences, which give different values of tau. So infinitely many stems must be changed to decide tau, there are aleph1 many such changes, and
 two of them are in general incompatible. Taking these changes into the decreasing sequence fails at limits, because a stem may then grow infinitely often. *Stops here;* it explains why limits of countable cofinality are the obstacle.
 *Next:* treat the choice of ground sequences of stems separately, as the part of the iteration that adds no reals.
-
-## 4. Log (UTC, 23 December 2026, from `date`)
-- 02:41:05-02:42:36 repairs of check-9 worked in.
-- 02:07:35-02:10:37 question 3, not Tr in 11P: attempts, reading Moore-Hrusak-Dzamonja 6.5-6.12 and 7.6; written 02:12:19.
-- 02:10:37-02:14:04 question 3, Tr: reading Farah-Shelah sections 2, 4, 5; Lemma I, Theorem P2; written by 02:14:04 (overlaps with the previous item).
-- 02:12:32-02:14:59 question 4, both sides, in the same period as the writing of section 2.
-- The questions marked unsettled in 1.4, 2.4 and 3 have not had 30 minutes on each side.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

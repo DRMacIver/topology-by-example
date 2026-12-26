@@ -1,6 +1,6 @@
-# Property I, check 7b: `property-I-7b.md`, sections 3, 6 and 8, and a proof of (P)
+# Report on `property-I-7b.md`, sections 3, 6 and 8, and a proof of (P)
 
-23 December 2026, begun 03:42 UTC (`date -u`). Nothing was compiled. Labels: READ, MEMORY (not looked up), PROVED HERE (mine, **no second reader**).
+Nothing was compiled. Labels: READ, MEMORY (not looked up), PROVED HERE (mine, **no second reader**).
 I was read in `Definitions.lean`: every infinite compact Hausdorff `X : Type` contains a copy of beta N, a point of countable
 pi-character, or a nontrivial convergent sequence. Notation of part 7b; Q = Q_T; W is the model in which Q is defined, W0 the smaller model containing T.
 `property-I-7c.md` was not opened.

@@ -1,6 +1,6 @@
-# Check of section 1 of `property-B-lean-plan.md` (the poset proves FP directly)
+# Report on section 1 of `property-B-lean-plan.md` (the poset proves FP directly)
 
-Independent reading on paper on 2026-12-23. Nothing was compiled. "PROVED HERE" = my proof, no second reader. Notation of the plan. X << Y: R(Y^c,X); y << W: F << W for some F in the ultrafilter y. T is the Souslin tree, U generic for Q, V1 = V[U].
+Nothing was compiled. "PROVED HERE" = my proof, no second reader. Notation of the plan. X << Y: R(Y^c,X); y << W: F << W for some F in the ultrafilter y. T is the Souslin tree, U generic for Q, V1 = V[U].
 
 ## Result
 The theorem of section 1 is **CORRECT AFTER REPAIR**. Two statements are false as written, (H') and Lemma 4', both for the same reason: they speak of all ultrafilters of V1, and U itself is one. They are true for ultrafilters which are members of V, and nothing else is used.
@@ -83,7 +83,7 @@ One must keep the book so that each f in each Phi_{p_m} is treated for each e'. 
 SA iff FP is as stated. "Compactification of omega" should read "compact space with a map of omega onto a dense set": the points of omega need be neither different nor isolated in it.
 
 ## 8. What Lean should change
-1. `exists_family` with countably many I_k, closed under subsets, one of them containing the empty set. (A form for one family J is now in `Wip/FarRelationRows/Families.lean`; I read the statement only.)
+1. `exists_family` with countably many I_k, closed under subsets, one of them containing the empty set. (A form for one family J is now in `Forcing/FarRelationRows/Families.lean`; I read the statement only.)
 2. (H'') and 4'' with ultrafilters of the ground model.
 3. The limit z along an ultrafilter of the ground model.
 

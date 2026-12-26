@@ -1,12 +1,10 @@
-# (PN) is kept by specialising an Aronszajn tree: an independent proof
+# (PN) is kept by specialising an Aronszajn tree: a second proof
 
-Subject: Theorem A of `perfect-normality-25.md`. Written 06:11 to 06:16 UTC, 23 December 2026. "16", "9" = `perfect-normality-16.md`, `-9.md`. Nothing compiled.
-*How independent.* **Not blind:** I read the proof in 25, section 2, before I wrote this one. The plan is the author's: make the coordinates incomparable one after the other in further extensions with (PN), leave the generic branch in case (A), and use (PN) of the iterated poset at the end (section 6). Section 5, the treatment of the other coordinates, is a different argument from 25, 2.1 (c)-(d). Sections 3 and 4 go through 16, 2.2 and 3.2 again, with a shorter thinning. Each step was then checked again line by line.
+This is a second proof of Theorem A of [part 25](perfect-normality-25.md). "16", "9", "25" are the parts of the series. The plan is the same: make the coordinates incomparable one after the other in further extensions with (PN), leave the generic branch in case (A), and use (PN) of the iterated poset at the end (section 6). Section 5, the treatment of the other coordinates, is a different argument from 25, 2.1 (c)-(d); it chooses among finitely many candidates and is the one which the files in `Wip/PnAronszajn` follow. Sections 3 and 4 go through 16, 2.2 and 3.2 again, with a shorter thinning.
 
 ## 0. Result, limits first
 * The proof rests on **one black box**, (BB) in section 1 (9, 5.5 for tree-like orders; read in `perfect-normality-check-22.md`, section 3). I did not prove it again.
 * A Lean version needs two-step iterations with (PN) and names for J; no Boolean values except in section 4.
-* No counterexample exists if (BB) holds, and I found no error in the proof of 25, 2.1, 2.2.
 
 **Theorem.** *Let P have (PN), and let P force that S is a tree on omega1 with countable levels and without uncountable chains. Then P\*Sp(S) has (PN).* Sp(S) = finite functions from S to omega which are injective on chains, ordered by extension.
 The same proof works for Sp(Y), Y a name of a subset of a tree S with countable levels, if Y has no uncountable chain; S itself may have cofinal branches.
@@ -102,7 +100,8 @@ Let g be the union of the g_x, x in F. It is a function. Two comparable points o
 * *S with cofinal branches after the first step* is allowed: (2) speaks only of the nodes s^l_x, x in J.
 * *A poset without (PN)* (14, 8.7) is not touched, as (PN) of P is used at the start.
 
-## 9. Suggested order for a formal proof
+## 9. Order for a formal proof
+The combinatorics of 2 is in `Wip/PnAronszajn`; the rest is not in Lean.
 1. Lemma 1 and Lemma 2: pure combinatorics of an order with levels.
 2. 5.2 and 5.3: combinatorics in one model. *Input:* an antichain (e_z), indices x(z,n) with (a) to (c). *Output:* n and an uncountable Z such that each coordinate has (1) or (2).
 3. Corollary 5, both cases, as statements on a tree Z in M and a generic branch or a generic function.

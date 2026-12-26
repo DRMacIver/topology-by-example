@@ -1,4 +1,4 @@
-# Referee report on `perfect-normality-9b.md`, sections 7.1, 7.2 and 7.4
+# Report on `perfect-normality-9b.md`, sections 7.1, 7.2 and 7.4
 
 Read: 9b in full; `perfect-normality.md` sections 1-3, 11; `Definitions.lean`; `universe-combinations.md`; the rules and values with N, DP, CD, EG; in Lean `TowerQSet/{Narrow,Step,Book,Model}`, `HechlerQSet/{Poset,Step,Preserve,Separate,Model}`, `Mathias/{Model,Realised}`, `Universe/Realised`, `SouslinExtension/QSet`. Nothing was compiled.
 

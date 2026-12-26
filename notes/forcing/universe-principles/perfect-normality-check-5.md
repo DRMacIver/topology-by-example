@@ -1,4 +1,4 @@
-# Check of `perfect-normality-3.md`
+# Report on `perfect-normality-3.md`
 
 Sections §n are those of `perfect-normality.md`, "part 2" is `perfect-normality-2.md`, "check-4" its report, "the notes" `notes/forcing/universe-combinations.md`, ENS the paper of Eisworth, Nyikos and Shelah. Definitions of L, N, K: `UniverseProperties/Definitions.lean`; N there has no separation axiom, and the T0 quotient reduces it to perfectly normal Hausdorff spaces, so the use in the manuscript is right.
 

@@ -1,4 +1,4 @@
-# Referee report on `property-B-proof-side-10.md`: FP, SA, J and B in the exact rows 12 Q, 11 Q, 9 Q, 4 Q
+# Report on `property-B-proof-side-10.md`: FP, SA, J and B in the exact rows 12 Q, 11 Q, 9 Q, 4 Q
 
 Material: the manuscript in full; `property-B-proof-side-7.md`, `-8.md`; `property-B-check-10.md` section 5; checks 13 and 15; `property-B-proof-side-3.md` 1.4, 1.5; `property-B-check-4.md` in part. Lean: see section 7. Citations are marked READ (where) or MEMORY. No build, no paper opened. Sections 0.2, 4 and the leads of the manuscript are not judged.
 
@@ -13,7 +13,7 @@ Material: the manuscript in full; `property-B-proof-side-7.md`, `-8.md`; `proper
 6. **3.7, s = b = aleph1 in 9 Q** is quoted for the library's iteration, not for this one. A direct proof is in 5.
 
 ## 1. Search for a contradiction with known theorems: none found
-* *Tool* (`universe_rows.py`, levels lean, ordinary, checked, paper): each of the four assignments is exactly one row. With C2, J, SA it is consistent, and ~B is then excluded. J is not forced by SA.
+* *Tool* (`topology_by_example.universes`, levels lean, ordinary, checked, paper): each of the four assignments is exactly one row. With C2, J, SA it is consistent, and ~B is then excluded. J is not forced by SA.
 * *J is recorded as false* in other models of all four rows (`uniformised-tower-qset-12-noTree`, `-11-noTree`, `creature-tower-coding-9-noTree`, `-4-noTree`, `exists_qSet_*_uniformisingTower`). They use posets which uniformise a tower, and UT => ~J. The present posets do not separate. Z_Y gives W with W n A_i finite for i in Y and only *infinite* for i outside Y. The posets for Y and for its complement together give two such sets, and no Boolean combination of them is forced to almost contain an A_i. This is the most dangerous point, since the complements of the B_i are an increasing tower with A_i inside its steps. No conflict.
 * *cov(M) = aleph1 with a coding of all subsets:* the library has this in cells 9 and 4 (READ, `CreatureModel/Final`, `FiniteNorm/Instance`: `realised_qSet_splitting_noSouslin`, `realised_qSet_unsplit_noSouslin`), and d = aleph1 in cells 11 and 12 (READ, `BoundedQSet/SouslinFree`). The cardinals of the rows are therefore not in question, only the new posets.
 * *non(M) = aleph1 with a Q-set of size aleph1:* some set of size aleph1 is not a Q-set. No conflict.
@@ -148,7 +148,5 @@ Lean, statements, with proofs only where named above: `CreatureQSet/{Creature,Nu
 
 ## 8. Entries in `values-B-proof.yaml`
 `bounded-one-sided-Q-noTree-B` (12 Q), `bounded-one-sided-wide-Q-noTree-B` (11 Q), `label-trees-miller-Q-noTree-B` (9 Q), `label-trees-good-families-Q-noTree-B` (4 Q), all `checked: true`, with the repairs named. Values: the exact row with C2, J, SA, B.
-
-Times (`date`, UTC, 23 December 2026): first look at the library 04:30:03; rows with the tool 04:35:49; report written 04:38:23.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

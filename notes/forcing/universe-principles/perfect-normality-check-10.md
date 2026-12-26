@@ -1,4 +1,4 @@
-# Check of perfect-normality-10.md, part 1: theorem 2.1, theorem 2.2, corollary 2.3
+# Report on perfect-normality-10.md, part 1: theorem 2.1, theorem 2.2, corollary 2.3
 
 Independent reading. Nothing was compiled; the only file written is this one. "Read" means the source file or the note was read here;
 "from memory" means a published fact that was not looked up. Part 2 (sections 3 and 4) has not been read critically.

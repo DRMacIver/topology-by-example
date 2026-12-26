@@ -1,6 +1,6 @@
-# Property B: third check, of `property-B-proof-side-2.md`
+# Report on `property-B-proof-side-2.md`
 
-Referee report, 23 December 2026. Numbers are those of the manuscript; "file 1" is `property-B-proof-side.md`, "check 2" is `property-B-check-2.md`.
+Numbers are those of the manuscript; "file 1" is `property-B-proof-side.md`, "check 2" is `property-B-check-2.md`.
 A, B, J, SA as there. "V_g" is the model at stage g. FS, CS: finite, countable supports. Nothing here has been compiled in Lean, and the repairs below have had no second reader.
 
 ## 1. Verdicts, errors first
@@ -120,7 +120,7 @@ So 2.1, 2.2, 2.4 and 3.1 rest on that paper. **1.1, 1.2, 1.12, 1.15 do not**: th
 **2.4 (cell 8).** Correct. If x is Cohen over N and c is Cohen over V, then x is Cohen over N[c]; so Cohen forcing keeps the ground reals nonmeagre in the strong sense, and non(M) = aleph1. cov(M) = d = aleph2 from the Cohen reals.
 
 **Attempts to refute B in cells 10, 12P, 8.**
-1. *All rules.* I ran the clauses of `tools/universe_rows.py` at level `paper` on each proposed set of values: all are consistent. They force ~LS, ~FG, ~Dia, ~DP there (section 8).
+1. *All rules.* I ran the clauses of `topology_by_example.universes` at level `paper` on each proposed set of values: all are consistent. They force ~LS, ~FG, ~Dia, ~DP there (section 8).
 2. *LS* holds for iterations with an additive real c_t for each node which splits all sets with a support not containing t; its known models are FS iterations and measure algebras. It implies not A, so it must fail here; there is no direct contradiction with the cardinals.
 3. *FG* (`property-B-2.md`, section 3) is the serious test: it gives not A and not B for CS iterations with the Laver property and nonmeagre ground reals. Its proof needs Borel iterands, each equivalent to its product with a two-atom algebra, so that P = P0 * (T x P') with P' not depending on T. The posets for K(F_g) are not Borel: they are defined from a guess F_g which uses the generic for T. The factorisation fails, so there is no contradiction. The space built in V_{omega1} from FG is countably tight, without convergent sequences, and is exactly what such a stage destroys.
 4. *Diamond* fails as c > aleph1. The parametrised diamonds of Moore, Hrusak and Dzamonja need the same factorisation.
@@ -152,7 +152,7 @@ Properness cannot be dropped, and two-step iterations are not covered by the the
 So cov(N) = aleph1 and MA(aleph1) fails. t > aleph1 from sigma-centred posets of size aleph1, Souslin's hypothesis from the tree poset, A and SA from section 5 with Lemma R. **J is not claimed and is not known there**; so neither is B.
 
 ## 8. Records which may be entered as checked
-Values are for the order BN X D C Hu Me R M E Z Co O Pa. They are all forced by the values proved and the rules (computed with the clauses of `tools/universe_rows.py`).
+Values are for the order BN X D C Hu Me R M E Z Co O Pa. They are all forced by the values proved and the rules (computed with the clauses of `topology_by_example.universes`).
 
 | Record | The 13 values | Further values | Relative to |
 |---|---|---|---|

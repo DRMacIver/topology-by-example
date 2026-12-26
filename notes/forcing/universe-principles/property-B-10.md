@@ -1,6 +1,6 @@
-# Property B, tenth manuscript: 5 S (Q, plain, power), 7 S and 8 S power, and the Q rows of 9, 6B, 11, 11P
+# Property B, part 10: cells 5, 7 and 8 without Souslin trees, and cells 9, 6B, 11, 11P with a Q-set
 
-23 Dec 2026 (UTC). Labels as in `property-B-9.md` ([9]). [5]-[8] = `property-B-5.md` to `-8.md`; [D] = Dow, arXiv 2012.02758.
+Labels as in `property-B-9.md` ([9]). [5]-[8] = `property-B-5.md` to `-8.md`; [D] = Dow, arXiv 2012.02758.
 
 ## 1. Cells 5 S Q and 5 S plain, and cells 1 S Q and 1 S plain
 **1.0 What was wrong with the question in [9] 1.8.** The lemma (NC) is not needed for Hechler forcing: [6] 2.2 already keeps the equivalent property (CC0) under Hechler forcing (in tree form) and the avoiding posets. What was missing is (CC0) for the posets against trees. That is short:
@@ -42,16 +42,6 @@ Here cov(M) = aleph1 < non(M) and there is an uncountable Q-set.
 **Exact missing statement:** *(H) there is a proper poset which adds no Cohen real and adds, for V_{b*}, one sequence of choices (v_i,p_i) in N such that for each z in V_{b*} which is in all D_i some z_{v_i} is in O(z).* This asks for a real outside aleph1 meager sets of a special kind only, so cov(M) = aleph1 does not refute it. I did not find a proof or a refutation.
 **3.4 Iterations without countable supports.** Finite supports of cofinality omega1 give non(M) = aleph1; of larger cofinality cov(M) > aleph1. A last step of aleph1 or more random reals destroys Q-sets ([8] 1.2). *Next idea (GUESS, from memory, nothing read):* Brendle's "shattered iterations", a ccc method which does not add Cohen reals at limits. To be tested: whether a Q-set can be coded there, and whether [5] 4.2 has a counterpart for random in place of permutation posets.
 **3.5 Not a rule either.** Nothing here derives B from the row. That side was not tried in this file.
-
-## Log (UTC, Wed 23 Dec 2026)
-| Approach | start | end | result |
-|---|---|---|---|
-| 1a. reading what was named; 5 S Q | 04:15:34 | 04:17:31 | solved by (CC0) with countable traces |
-| 1b. 5 S plain (first: no Q-set by freeness of Cohen bits; stops because P_T has a name using aleph1 coordinates; then S last, V[S] as ground) | 04:17:31 | 04:18:32 | 5 S plain, 1 S Q, 1 S plain proved on paper |
-| 2. 5, 7, 8 S power (first with real generic trees in a mixed-support iteration, which fails since compatibility at a root coordinate depends on names; then with names, 2.2; in 2.3 first with Cohen sequences, which would fail for cells 5, 7; then 2.3 (c)) | 04:18:32 | 04:21:16 | proved on paper |
-| 3. Q rows of 9, 6B, 11, 11P: countable supports, one condition for all points; random choices; other iterations | 04:21:16 | 04:23:22 | not settled; missing statement (H) |
-
-**Total.** 04:15:34 to 04:23:22. That is far less than 30 minutes on a side for the Q rows of section 3: **they may not be listed as open on the strength of this file.**
 
 ## Table
 | row | A, B, K | where |

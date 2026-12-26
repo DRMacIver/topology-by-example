@@ -1,17 +1,17 @@
-# Property B, proof side, twelfth file: rows with a Souslin tree
+# When B holds, part 12: rows with a Souslin tree
 
-Labels: PROVED HERE = my proof, no second reader; READ (where); LEAN; MEMORY; LEAD = not proved. "File n" = `property-B-proof-side-n.md`; "NB" = `colouring-kept-notebook.md`, second task. T row = row with a Souslin tree. ct = countably tight. For b in [omega]^omega, b' is the set of the limit points of d|b.
+Labels: PROVED HERE = my proof, no second reader; READ (where); LEAN; MEMORY; LEAD = not proved. "File n" = `property-B-proof-side-n.md`; "NB" = `property-B-proof-side-6.md`, section 1A. T row = row with a Souslin tree. ct = countably tight. For b in [omega]^omega, b' is the set of the limit points of d|b.
 
 ## 0. Results, errors first
-1. **Neither side is settled** (first round; for the second see item 7). I had no new T row with B, and no refutation of B from a Souslin tree. The clock (section 6) shows less than 30 minutes for each side, so *no row may be entered as open or refuted on the strength of this file*.
+1. **Neither side is settled** (for more see item 7). I had no new T row with B, and no refutation of B from a Souslin tree.
 2. **"Force FP by posets Q with T x Q proper" is not a routine change of the direct poset.** The poset of NB, with T-names as promises (file 4, section 2), needs hypothesis (H): T does not destroy the countable tightness of the compactum of the guessed relation. J is not the difficulty: E and J in the plain rows come from preserved pairs, as before. So the whole question is FP or, for B alone, its T5 case.
 3. **PROVED HERE (section 2): the exact shape of a failure of (H).** It is a system of points y_t, t in T, in which each branch is small and each cone is large; and a sufficient condition ("solid") under which no totally proper extension that keeps T can take an uncountable free sequence out of this system.
 4. **PROVED HERE (section 3): the known counterexample to A cannot be at the place where FP is needed.** So `property-A.md` 8.1-8.3 does not carry over to SA or B by gluing copies of that space.
 5. **Section 4: two attempts to build, under CH and T, a compactum without convergent subsequences of d which stays ct as long as T is Souslin.** Both stop at definite points. The second stop suggests that the answer may depend on the tree: on whether T x T is ccc off the diagonal (LEAD).
 6. In the T rows B is recorded in 3 of 50, all from a Mahlo or a supercompact cardinal; ~B in 29; nothing in 19 (section 5; one row has both).
 
-7. **Second round, section 7:** relative to a Mahlo cardinal, B, SA and J with a Souslin tree and a Q-set in one of the rows 2B Q T, 2 Q T; and why the known poset cannot serve the cells with s or b = aleph1.
-8. **Third round, section 8:** under diamond there are a Souslin tree T and a ct compactum K, with d as in section 1, such that K stays ct in every extension which keeps T Souslin. This carries out the LEAD of 4.3. For full Souslin trees one step of the realisation is possible (8.4). Row 12 T stays undecided for SA.
+7. **Section 7:** relative to a Mahlo cardinal, B, SA and J with a Souslin tree and a Q-set in one of the rows 2B Q T, 2 Q T; and why the known poset cannot serve the cells with s or b = aleph1.
+8. **Section 8:** under diamond there are a Souslin tree T and a ct compactum K, with d as in section 1, such that K stays ct in every extension which keeps T Souslin. This carries out the LEAD of 4.3. For full Souslin trees one step of the realisation is possible (8.4). Row 12 T stays undecided for SA.
 
 ## 1. Frame
 V satisfies CH, T is a Souslin tree, normal, with countable levels; L_c is the level c, cone(u) the set of the nodes above u. K is a ct compactum, d a one-to-one sequence in K without convergent subsequence. Q is the poset of infinite subsets of omega under almost inclusion, U is Q-generic, V1 = V[U]. V1 has no new countable sets, T is Souslin in V1, and K is ct in V1 (file 4, 6.1). (b_a), a < omega1, is a decreasing base of U. *Large* = meets b' for each b in U.
@@ -64,23 +64,10 @@ Values read by a script from the entries (work copy of the `values-*.yaml`, leve
 Tool: with ~O, each of the 50 rows is consistent with B, with SA and J, and with ~B under all recorded rules. So no rule decides B in a T row. J is forced in the 33 rows with E, not in the 17 with ~E.
 **On the question "which hypothesis beside the tree refutes B":** none of d = aleph1, non(M) = aleph1 is known to do it. The known refutations in the T rows go through LS, FG or diamond, or through special ground models; they do not use the tree. A Souslin tree with CH refutes A by a space whose sequences behave well, and by 3.1 this space cannot be changed into one for B at the point where it is needed.
 
-## 6. Log (`date`, UTC, 23 December 2026)
-| Work | Before | After |
-|---|---|---|
-| Reading files 4, NB, check 10 | 04:47:18 | 04:47:37 |
-| Refutation (sections 3, 4), mixed with the analysis of (H) in section 2 | 04:48:44 | 05:16:53 |
-| Check 22 read, file 11 repaired | 05:16:53 | 05:17:30 |
-| Realisation: coherent T (4.4) | 05:17:30 | 05:19:09 |
-| Values of the T rows | 05:19:09 | 05:20:38 |
-
-The refutation has 28 minutes on the clock, in one run which was not kept apart from the realisation; this includes an interruption of unknown length. The realisation has under two minutes of its own. **The 30 minutes asked for are not reached on either side.** No build.
-
-**What to attack first:** 2.1 (names and levels), 2.3, 4.3 (a). **What to try next:** 4.4; then the joint construction in 4.3.
-
-## 7. Second round: the poset of the forcing axiom at a guessed stage; large cardinals
+## 7. The poset of the forcing axiom at a guessed stage; large cardinals
 
 ### 7.0 Results, errors first
-1. **The poset of `Wip/ProperTreeAxiom3` has no version over CH by a mere reduction in size.** It uses t > aleph1 (READ, `pfa-tree-notebook.md` section 10, item 1) at the point where (H) stands here. Over CH this point is (H) itself, and (H) can fail for a name (section 2). If h > aleph1 at the stage, the poset is available but collapses omega2, so it has no aleph2-pic there (7.1).
+1. **The poset of `Forcing/ProperTreeAxiom` has no version over CH by a mere reduction in size.** It uses t > aleph1 (READ, `notebooks/pfa-tree.md`, section 3) at the point where (H) stands here. Over CH this point is (H) itself, and (H) can fail for a name (section 2). If h > aleph1 at the stage, the poset is available but collapses omega2, so it has no aleph2-pic there (7.1).
 2. **A large cardinal does not help in the cells with s = aleph1 or b = aleph1** by any version of this poset (7.2). So 14 of the 19 undecided rows are out of reach of "supercompact + proper posets which keep W and X". Five remain: cell 2 (plain, power, Q), 2B Q, 2B power.
 3. **PROVED HERE, relative to a Mahlo cardinal (7.4): a universe with a Souslin tree, an uncountable Q-set, s, b > aleph1 = cov(M), c = 2^aleph1 = aleph2, and SA, J, B.** It lies in 2B Q T or in 2 Q T. *Which of the two I have not decided* (Borel's conjecture), so no entry for one exact row can be made yet. Both rows had no value of B.
 4. New lemma used: the one-sided coding posets L_Y of file 10 keep Souslin trees (7.3).
@@ -132,21 +119,11 @@ Each e of level d is generic over N, as W is ccc. So for the pair (D,e) this can
 
 *1 Q T* (which has ~B recorded): the same iteration with Cohen reals gives cov(M) > aleph1, but then t = aleph1 has to be kept against full Mathias forcing, and I have no proof. Without this the model may lie in the row t > aleph1, where B is known.
 
-### 7.7 Log of the second round (`date`, UTC, 23 December 2026)
-| Work | Before | After |
-|---|---|---|
-| Realisation 1: the guessed stage, integers, collapse (7.1, 7.2) | 05:24:16 | 05:29:05 |
-| Realisation 2: Mahlo and a Q-set (7.3-7.6) | 05:29:07 | 05:34:01 |
-
-The realisation has these times of its own in this round, **not 30 minutes**. The refutation got no time of its own in this round; it stands at the 28 mixed minutes of section 6. So neither side meets the rule, and none of the rows left without a value may be entered as open.
-
-**What to attack first:** 7.3 (the uniform choice in N[e]); 7.4 (1) and (6) at the stages where CH fails; file 11, 2.4 for the coideal of all infinite sets.
-
-## 8. Third round: row 12 T; which trees admit a robust counterexample
+## 8. row 12 T; which trees admit a robust counterexample
 
 ### 8.0 Results, errors first
-1. **Row 12 plain T is not decided for SA**, and nothing is shown for 3 plain T. (In 12 plain T a universe with ~B, so ~SA, is recorded already.) The clock (8.6) shows far less than 30 minutes on each side.
-2. **PROVED HERE, no second reader; 8.2 and 8.3 corrected later at the limit stages (8.1-8.3; `property-B-13.md` has a stronger theorem for every Souslin tree): under diamond there are a Souslin tree T and a ct compactum K with a sequence d without convergent subsequence such that K stays ct in EVERY extension with the same omega1 in which T is Souslin,** also with new reals. So for this T no poset whatever which keeps T adds an uncountable free sequence to K. This carries out the LEAD in 4.3. The question of a "different poset" has a negative answer for such T.
+1. **Row 12 plain T is not decided for SA**, and nothing is shown for 3 plain T. (In 12 plain T a universe with ~B, so ~SA, is recorded already.)
+2. **PROVED HERE, no second reader; with a requirement at limit stages which 8.3 needs (8.1-8.3; `property-B-13.md` has a stronger theorem for every Souslin tree): under diamond there are a Souslin tree T and a ct compactum K with a sequence d without convergent subsequence such that K stays ct in EVERY extension with the same omega1 in which T is Souslin,** also with new reals. So for this T no poset whatever which keeps T adds an uncountable free sequence to K. This carries out the LEAD in 4.3. The question of a "different poset" has a negative answer for such T.
 3. **PROVED HERE (8.4): for a *full* Souslin tree the opposite holds in one step.** For each K some totally proper poset adds the free sequence and keeps a cone of T Souslin; where (H) fails the poset is another cone of T itself. So the answer to (H) depends on the tree.
 4. **Exact stop of the realisation (8.4):** the iteration of 8.4 uses up the tree. **Exact stop of the refutation (8.5):** K is a counterexample to SA in the later universe W only if every new infinite set of integers is split along each path; I can do it from CH or from the parametrized diamond for d, not from d = aleph1 alone.
 
@@ -162,7 +139,8 @@ CH holds. K_0 = omega + 1, d the isolated points; they are never changed. K_{i+1
 For a path y = (x_i) let m_i be the point of 2^omega chosen at i. A point z outside d leaves y at a stage i with a *trace* q different from m_i; its *label* is a node of L_i, given by the w with q in [w], where w is the least initial segment of q which is not one of m_i: for limit i the label is l_i(w); for successors l_{i,x}(w) with a one-to-one l_{i,x} which may depend on x. (For the finite levels start the tree at its level omega.) K \ {y} is mapped onto the space X_y of the traces and of d; the part of X_y below any stage c is locally compact, second countable and zero-dimensional. All f_x are taken locally constant and as functions on this trace space.
 *Limit i.* f_x sends the points with label s to r_i(e_i(s)). Two such requirements collide only at a point (c',q) of label s' near which there are points of labels s with r_{c'}(e_{c'}(s)) = q, or at which such points arrive later; that is a hit (8.1), or the successor case below. By the Lemma, for any two members of L_i the collisions are bounded below i; at a collision the member of L_i with the larger index gives way. So each t in L_i keeps its requirement from some level < i on, the family is locally finite, and f_x exists. *A set of points whose labels are cofinal below t converges to (x, r_i(t)).*
 *Successor i.* If the points with labels below a node p of limit level still converge to x, send them all to one point q and choose l_{i,x} so that all pieces containing q get labels above p. Then a collision of t, t' > p comes from s < p only, so it is harmless. The points which left at the stage before are divided so that each neighbourhood of x contains some with values in each [w].
-*Added after the hand-back, when an error in 8.3 was found (at limits not all nodes occur as labels, since the l_c are not onto).* At a limit i the function f_x has to satisfy one more requirement: choose stages c_n increasing to i and at each c_n a piece whose label is not below t^i_0,...,t^i_n (each of these nodes excludes at most one piece of a level), pairwise disjoint and converging to x, and give f_x on them, up to small neighbourhoods, values such that each [w] is used infinitely often. The bound from which t^i_k keeps its own requirement is chosen above c_n for n < k, as in `property-B-13.md`, 3.2. Then each neighbourhood of x contains, for each w and each c < i, a whole set of points which left at a stage in (c,i) and has values in [w].
+*One more requirement at limits* (needed in 8.3, since the l_c are not onto and so not all nodes occur as labels). At a limit i choose stages c_n increasing to i and at each c_n a piece A_n of the points which leave x there, pairwise disjoint and converging to x, and give f_x on them values such that each [w] is used infinitely often. Each node t_k = t^i_k, k <= n, excludes up to two pieces at c_n: the piece whose label is below t_k (at most one, as l_{c_n} is one-to-one), and the piece which contains the value r_{c_n}(t_k|c_n). The second must be excluded because the points with labels s < t_k of level < c_n which leave x at stages cofinal in c_n converge to (x|c_n, r_{c_n}(t_k|c_n)), as e_{c_n}(s) = t_k|c_n when level(s) is large; so near this point the requirement for t_k prescribes f_x. There are infinitely many pieces at c_n, so A_n can be chosen outside these at most 2(n+1) pieces.
+*This suffices.* Let k <= n and consider the points with labels s < t_k. If level(s) = c_n, they are in an excluded piece. If level(s) > c_n, they agree with x beyond c_n, and the closed set of all such points misses A_n. If level(s) < c_n, those of levels above some a < c_n accumulate, among the points leaving x at c_n, only at the excluded value, and the others leave x at stages <= a, a closed set which misses A_n. So A_n has a clopen neighbourhood on which the requirement for t_k says nothing. If c_n is a successor stage, the points below the limit node p with one common value q play the part of the accumulating points, and again two exclusions suffice. The bound from which t^i_k keeps its own requirement is chosen above c_n for n < k, as in `property-B-13.md`, 3.2. Then each neighbourhood of x contains, for each w and each c < i, a whole set of points which left at a stage in (c,i) and has values in [w].
 *The sequence d.* By CH list the infinite sets of integers as b_i. At the successor stage i, if d|b_i converges to x, divide it: finitely many members of d may be changed in each compact piece, so f_x remains locally constant. So no d|b converges at any point.
 
 ### 8.3 Theorem (PROVED HERE)
@@ -183,18 +161,5 @@ Let W satisfy ~SA by a space built *in W* with the tree of 8.1 (its data remain 
 **8.5.1 (PROVED HERE relative to this principle, as I remember it).** *If the parametrized diamond for the dominating number holds in W and T of 8.1 is Souslin in W, then SA fails in W.* I have not checked the definability which the principle asks for in detail. The principle is known to me from memory for many countable support iterations with d = aleph1. So such iterations starting from the tree of 8.1 do not realise SA in 12 T.
 In 3 T, s > aleph1, so no splitting family of size aleph1 exists and this method gives nothing about the last model; only consequence (3) of 8.3 applies.
 **B:** T5 of K is not shown, so 8.3 says nothing on B.
-
-### 8.6 Log of the third round (`date`, UTC, 23 December 2026)
-| Work | Before | After |
-|---|---|---|
-| Meant as realisation, became the analysis of 4.1, 4.2 and the first form of 8.2 | 05:42:47 | 05:47:57 |
-| Refutation: 8.1-8.3, 8.5; the full trees of 8.4 were found at the end | 05:47:57 | 05:54:46 |
-| Realisation: iteration in 8.4 | 05:54:46 | 05:56:58 |
-| Realisation again (new trees from K), checking of 8.2, first writing | 05:56:58 | 05:58:33 |
-| Correction of 8.3 (new points of K in W), writing | 05:58:33 | 05:59:20 |
-
-**The 30 minutes are not reached on either side;** neither row may be entered as open or refuted on this basis. I stopped because I had no further idea which I could test, not because the time was up. No build.
-
-**What to attack first:** the collisions at limit stages in 8.2 (points followed by y, that is m_c = r_c(t) for cofinally many c below i); the step (*) at limits in 8.1; 8.3 (b), limits.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

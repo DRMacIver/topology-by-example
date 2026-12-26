@@ -1,33 +1,19 @@
-# Check of the sketch "graded fullness for the Q-set rows"
+# Graded fullness: dense systems which stay full in the rows with a Q-set
 
-Object: the last section of `ostaszewski-lean-notebook.md` (2026-12-23, third part). Independent reading on paper; nothing was compiled. "PROVED HERE" = my proof, no second reader. LEAN = declaration read. V, B, A, e, C = Cnd, T, delta as there. A *code* c is a finite set of pairs (a,n); Cov(c) is the union of the sets U(a,n); it is compact, open and countable. "E is near (a,n)": E is contained in U(a,n).
+The Q-set rows of the cells 11, 11P, 12, 12P need a countably compact dense system (so that K and N fail) which survives the coding posets. These posets do not meet dense sets of a submodel, so fullness is replaced by a stronger property, graded by a tower. The theorem on iterations, the ground model and the rows are in Lean (`Forcing/GradedFull`; the rows without Souslin trees use a small form of the poset `treePoset`). This file has the proofs in ordinary language, and one result which is not in Lean, section 6: forcing with a Souslin tree need not keep a full system.
 
-## Result
+## 1. Definitions
+T is a dense system: sets U(a,n) for a < omega1, n < omega, compact, open and countable, U(a,n) contained in a+1. A *code* c is a finite set of pairs (a,n), and Cov(c) is the union of the sets U(a,n), (a,n) in c. A finite set E *misses* c if it is disjoint from Cov(c), and it is *near* (a,n) if it is contained in U(a,n). A family of finite sets is *unbounded* if for each code c some member misses c. T is *full* if for each unbounded family Y there is d < omega1 such that for a >= d and all n some member of Y is near (a,n).
+B = (B_i : i < omega1) is a tower of infinite sets of numbers, decreasing modulo finite sets, as used by the coding posets (`codePoset`). Its rows have gaps: for each g : omega to omega there is a row i such that for almost all x in B_i all y > x in B_i have y > g(x).
+A *graded finite set* is a tuple (x,i,z,E), x and z numbers, i < omega1, E a finite set of countable ordinals; it stands for E, for the final segment B_i - z of the row i, and for x. A set Z of such tuples is *wide* if for each m and each code c some (x,i,z,E) in Z has x >= m and E missing c.
+A countable elementary submodel N, of height delta = N n omega1, is *good* if for each wide Z in N, each k, each a not in N and each n there is (x,i,z,E) in Z n N with x >= k, B_delta - (x+1) contained in B_i - z, and E near (a,n).
+**(F+)** Each finite list of parameters lies in some good N.
 
-| item | verdict |
-|---|---|
-| 0 codePoset does not meet dense sets | CORRECT |
-| 1 definitions, F+ implies full | CORRECT |
-| 2 diamond gives F+ for each tower | CORRECT, details in 2 |
-| 3 posets which meet dense sets | CORRECT |
-| 3 codePoset, step at row delta | CORRECT; but `Meets` and `exists_next` do **not** "stay as they are" in Lean (3.3) |
-| 4 limits | CORRECT, proof in 4 |
-| 4/5 treePoset | works; proof in 5 (transfer lemma) |
-| 5 forcing with the Souslin trees themselves | **FALSE in general**: counterexample in 6. Replace `treeStage` by `treePoset` |
-| wide trees (uniformity rows) | **GAP** in the sketch: not covered, as they do not meet dense sets; closed in 7 |
-| 6 filter Miller | no claim to check |
+**F+ implies full.** Let Y be unbounded. Z = {(m,0,0,E) : E in Y} is wide; take a good N with Y in N. For a >= delta and n there is E in Y near (a,n). QED
+There is no conflict with b > aleph1, which excludes a full system, as d = aleph1 in these rows.
 
-With 5 and 7 the programme works on paper: F+ in the ground model, kept by all iterands and at limits, gives a full system in the last model, and so N fails in the Q-set rows whose iterands are of the kinds treated here (see 8).
-
-## 1. Search for a contradiction
-* b > aleph1 excludes a full system? The Q-set rows have d = aleph1, so nothing follows.
-* In V a full system makes no trouble for an uncountable Q-set that I could find: the Q-set is a set of reals coded along B, and T is a space on omega1 which is not second countable. I know no theorem "Q-set implies N", and searched none beyond the notebooks.
-* For "each Souslin tree keeps full systems" the search succeeds: section 6.
-
-**F+ implies full: CORRECT.** Y unbounded; Z = {(m,0,0,E) : E in Y} is wide; take a good N with Y in N. For a >= delta and n there is E in Y near (a,n). Smallness of Y is not used.
-
-## 2. Ground model (PROVED HERE)
-B is any tower as in `IsTower`. Its last clause gives, for g : omega to omega, a row i such that for almost all x in B_i all y > x in B_i have y > g(x).
+## 2. Ground model
+B is any tower as in section 1. (The Lean proof uses diamond-star in place of diamond; both hold in the constructible ground model.)
 
 **2.1 Guessing.** T will be defined by recursion from B and the diamond sequence (D_d). Afterwards let P be a parameter. Take M elementary in H(theta) with B, T, P, omega1 in M, omega1 a subset of M, |M| = aleph1; code (M, membership, the function from omega1 to the codes of the ordinals) by a subset of omega1. For club many d the countable part M_d coded below d is elementary in M and M_d n omega1 = d; for stationarily many of them D_d is the code of M_d. For Z in M_d the set Z n M_d = Z n (omega x d x omega x [d]^{<omega}) can be computed from D_d alone, by collapsing: all these tuples are fixed by the collapse. So at stage d we can read off a countable list L_d of sets of such tuples, without knowing T or P. (If D_d is not such a code, L_d is empty.)
 
@@ -50,16 +36,14 @@ U(a,n) = {a} u the union of the K_s, s >= n. Each U(p_j,0) meets only finitely m
 "Q keeps good": for N good, p in N, there is an (N,Q)-generic q <= p forcing "N[G] is good". We replace a name Z by "Z if this is wide, otherwise everything"; so Z is always forced to be wide.
 **Countably many requirements suffice.** A requirement is (Z,k,(a,n)) with a name Z in N. By `IsDenseSystemIn.exists_list` (LEAN) there are countably many (x_j,m_j), x_j >= delta, and beta such that each U(a,n), a > beta, contains some U(x_j,m_j). Add all pairs (a,n) with delta <= a <= beta. This inclusion is absolute, so the list also serves for V[G].
 
-**3.1 Posets which meet dense sets: CORRECT.** For r in N the set Z_r of the tuples which some s <= r forces into Z is in N and wide. As N is good there are x >= k in B_delta and (x,i,z,E) in Z_r n N, E near (a,n), B_delta - (x+1) in B_i - z, and by elementarity s <= r in N forcing it into Z. So these s are dense in the part of Q in N. Add the dense sets of N itself; then q is also N-generic.
+**3.1 Posets which meet dense sets.** For r in N the set Z_r of the tuples which some s <= r forces into Z is in N and wide. As N is good there are x >= k in B_delta and (x,i,z,E) in Z_r n N, E near (a,n), B_delta - (x+1) in B_i - z, and by elementarity s <= r in N forcing it into Z. So these s are dense in the part of Q in N. Add the dense sets of N itself; then q is also N-generic.
 
-**3.2 codePoset: CORRECT.** Let p in N be a condition, F finite, p free on F, l < delta. Z' = the set of (m,i,z,E) for which, for each w in m+1, there is r_w <= p, free on F and on B_i - z, defined almost everywhere on A_l, with the values of w at the points of (m+1) \ F where p is free, such that for each v : F -> 2 the condition r_w u v forces some (m,i',z',E') into Z with E' in E and B_i - z in B_{i'} - z'.
+**3.2 codePoset.** Let p in N be a condition, F finite, p free on F, l < delta. Z' = the set of (m,i,z,E) for which, for each w in m+1, there is r_w <= p, free on F and on B_i - z, defined almost everywhere on A_l, with the values of w at the points of (m+1) \ F where p is free, such that for each v : F -> 2 the condition r_w u v forces some (m,i',z',E') into Z with E' in E and B_i - z in B_{i'} - z'.
 *Z' is wide* (it contains tuples for all m; those with F not in m+1 cause no trouble). Given m and c, treat the finitely many w one by one. Give p the values w, and the right values on almost all of A_l \ F; the result is a condition free on F, since it is still free on almost all of some B_i with i > l. Then for each v in turn extend r u v to force a tuple with first coordinate m and finite set missing c into Z, and take the values on F away again. At the end r_w is free on almost all of some row. Let i be above these finitely many rows and all i', E the union of the finitely many E', z large. E misses c.
 Z' is in N. As N is good there are x >= k, x > max F, x in B_delta, with (x,i,z,E) in Z' n N, E near (a,n), B_delta - (x+1) in B_i - z. By elementarity r_w and the finitely many tuples can be taken in N, for all w in x+1 (these are in N). Let t be any subset of omega, w = t n (x+1). On B_delta, r_w has values which p does not have only at points <= x, because it is free on B_i - z, and there it follows t. This is the conclusion of `Setting.exists_step` with m = x+1, one m for all t. And B_delta - (x+1) is in B_{i'} - z'. So q forces (x,i',z',E') in Z, in N, E' near (a,n), as wanted.
 The final fusion has a row j >= delta which may be different from delta, chosen after the bounds x. It only uses that the bound is uniform in t and that the row j has gaps longer than the bounds. So nothing changes. Since conditions defined on F are dense, "every extension of r defined on F forces the requirement" is enough.
 
-**3.3 What Lean must change.** `Meets` asks for a set D in N, D contained in the requirement, which decides below all (m,w). Here D depends on x and is not a set of N with a value for *all* m. So `exists_step` cannot be quoted, and `exists_next` (private) must be cut in two: first "the conclusion of `exists_step`" as a hypothesis on (N,p,F,n,l), then the rest. `exists_bound`, `exists_run`, `fusion` then take this hypothesis in place of `Meets`; `limit_mem` is unchanged. The old case (dense sets D in N) gives the hypothesis by `exists_step`. I read these proofs; they use `Meets` only through `exists_step`.
-
-## 4. Limits (PROVED HERE)
+## 4. Limits
 All iterands proper, keep good, and P_beta is the countable support iteration. **Claim.** Let N be good and contain the iteration, alpha < beta in N. Let q be (N,P_alpha)-generic and force that N[G_alpha] is good, and let p be a P_alpha-name, forced by q to be in P_beta n N with p|alpha in G_alpha. Then there is q' in P_beta, q'|alpha = q, which is (N,P_beta)-generic, forces N[G_beta] to be good, and p in G_beta.
 Induction on beta. *Successor:* go to the predecessor, then use section 3 in V[G_gamma] for N[G_gamma].
 *Limit:* let beta_n increase to sup(N n beta), beta_0 = alpha, all in N. List the requirements (Z,k,(a,j)) for P_beta-names Z in N and the dense sets of P_beta in N. Build q_n and names p_n: q_n is as in the claim for beta_n, q_{n+1}|beta_n = q_n, q_n forces p_n in P_beta n N, p_n|beta_n in G, p_{n+1} <= p_n. In V[G_{beta_n}] with q_n in G, let the n-th requirement be (Z,k,(a,j)). Let
@@ -69,7 +53,7 @@ q' = the union of the q_n. For n <= m we have p_m|beta_m <= p_n|beta_m, forced i
 The tower B stays a tower in all V[G_gamma], since the only clause which speaks of all functions is kept by bounding posets (all iterands here are bounding).
 **End of length omega2:** a parameter of V[G] has a name in some good N with p in N (2.5). So F+ holds in V[G].
 
-## 5. The transfer lemma, and treePoset (PROVED HERE)
+## 5. The transfer lemma, and treePoset
 **Lemma.** *Let Q be proper and add no countable sequences of members of V. If T is full in V[G], then for each good N with Q in N each (N,Q)-generic condition forces that N[G] is good. So Q keeps good.*
 Proof. Let Z in N[G] be wide in V[G]. In V[G] all unbounded families have limits (`IsFullIn.hasLimits`, LEAN, no smallness is needed). *There is a countable wide Z_0 in Z.* Let K be countable elementary with Z, T in K. Let m, c be given. Y_m = {(i,z,E) : (m,i,z,E) in Z}; its sets E form an unbounded family, so by reflection each (a,n) with a not in K has such an E near it with (i,z,E) in K. As Cov(c) is countable and closed, choose such an a not in Cov(c) and n with U(a,n) disjoint from Cov(c). So E misses c, and Z_0 = Z n K is wide.
 By elementarity there is such a Z_0 in N[G]. It is countable, so it is in V, and N[G] n V = N by genericity. So Z_0 is in N, and it is wide in V, since the codes are the same. N is good, so it has the required tuples in Z_0 n N, which is in Z n N[G]. delta, B, T and nearness are absolute. QED
@@ -77,10 +61,8 @@ By elementarity there is such a Z_0 in N[G]. It is countable, so it is in V, and
 **treePoset.** `isFullIn_treePoset` (LEAN; I read the statement: for each countable transitive M, T a dense system full in M; no further hypothesis, in particular not CH) and `totallyProper_treePoset` (LEAN) give the two hypotheses. So treePoset keeps good. No analogue of `Tree.lean` for graded families is needed.
 The lemma applies to every totally proper poset which keeps full systems.
 
-**In Lean** the hypothesis "keeps good" for treePoset then needs only the lemma, a short proof from `reflect_family` and `hasLimits`.
-
 ## 6. Forcing with a Souslin tree does not keep full systems in general
-**Theorem (PROVED HERE).** *Diamond implies that there are a Souslin tree S and a dense system T with F+ such that T is not full after forcing with S.*
+**Theorem (not in Lean, no second reader).** *Diamond implies that there are a Souslin tree S and a dense system T with F+ such that T is not full after forcing with S.*
 
 Idea: nodes of S are points, each point avoids the branch below it, and so the generic branch has late points which are not limits of it.
 
@@ -113,16 +95,11 @@ After all o_l the invariant holds for all codes in X_mu u {o_l : l}, by (H_l) fo
 
 **Consequence.** Rows without Souslin trees cannot be treated by "each Souslin tree keeps full systems", nor by "keeps good": F+ in the extension would imply fullness. I do not claim that every full system is destroyed by some Souslin tree; for a T chosen for one given iteration this was not decided. It is not needed:
 
-**Repair.** At the stages without a task use `treePoset` instead of `treeStage`. It keeps good (section 5) and adds an uncountable antichain to each Souslin tree. What the backdrop needs from it: `isPicIn_treePoset`, `supplies_treePoset_givesBounding`, `totallyProper_treePoset` (so slalom property), `supplies_treePoset_preservesLines` for the rows with partitions, `destroysSouslinTrees` (LEAN, statements read, no proofs). **Not found, to be checked:** the field `small` of `IsBackdrop` for treePoset. `mixData_small` uses that conditions are sets of finite binary sequences. Conditions of treePoset are pairs of countable sets of nodes and of promises, so hereditarily of size at most aleph1, and 2^aleph1 = aleph2 at all stages before the end; I expect the field to hold after a change of the proof (GUESS). Also the bookkeeping proof `no_souslinTree` is replaced by the argument used for `souslinFree` (GUESS that it applies to the mixed iteration without change).
+**Instead** use `treePoset` at the stages which have to destroy Souslin trees. It keeps good (section 5) and adds an uncountable antichain to each Souslin tree. In Lean its promises are restricted to those of size aleph1, coded by subsets of omega1, so that names for conditions stay small (`Forcing/GradedFull/{SmallPoset, SmallCode, NoTreeRow}.lean`).
 
-## 7. Wide trees keep good (PROVED HERE)
-Wide.lean notes that wide trees are only Reflecting, so 3.1 does not apply. Let S in N be a wide tree with 2k-splitting above level m_0, Z a name in N. Put(m,i,z,E) = the set of conditions which force some (m,i',z',E') into Z with E' in E and B_i - z in B_{i'} - z'. Z' = {(m,i,z,E) : some U, h satisfy `Reduced` (Put(m,i,z,E)) S m_0 k U h}.
+## 7. Wide trees keep good
+Wide trees do not meet dense sets of N, so 3.1 does not apply. Let S in N be a wide tree with 2k-splitting above level m_0, Z a name in N. Put(m,i,z,E) = the set of conditions which force some (m,i',z',E') into Z with E' in E and B_i - z in B_{i'} - z'. Z' = {(m,i,z,E) : some U, h satisfy `Reduced` (Put(m,i,z,E)) S m_0 k U h}.
 *Z' is wide:* given m, c, the conditions which force some tuple with first coordinate m and set missing c into Z are open and dense. As in `unbdd_putRed` this gives U, h, and for each of the finitely many nodes t of U of level h a tuple forced by the part of U at t. Let E be the union, i the supremum, z large.
 Z' is in N. As N is good, for a >= delta, n, k' there are x >= k' in B_delta and (x,i,z,E) in Z' n N suitable and near (a,n); U, h and the finitely many tuples can be taken in N. So each condition of N has a reduction U in N such that U forces: one of finitely many suitable tuples of N, near (a,n), is in Z. This is the hypothesis of the fusion used in `isFullIn_of_wide`. Mix the dense sets of N in. QED
-
-## 8. What remains before a row is claimed
-1. All iterands of the row must be of one of the kinds: codePoset (3.2), meets dense sets (thinPoset and the one-point poset are finitely decisive, LEAN: `thinPoset_finitelyDecisive`, `onePoset_finitelyDecisive`), treePoset (5), wide trees (7). I checked this for `exists_qSet_noPartition` and `exists_qSet_noPartition_uniformity`: the tasks are codePoset and thinPoset (`mixPoset`). In `exists_qSet_partition` (`PartitionQSet.withCodes`) the iterands are codePoset and, without Souslin trees, `treeStage`, to be replaced. Other Q-set rows (creature forcing, `CreatureQSets.lean`, and others) were not looked at.
-2. The ground models of the rows need diamond and their own tower (`exists_setting`, `exists_lines`); section 2 takes any tower.
-3. Suggested order in Lean: definition of good; section 2; lemma of section 5; section 3 (with the cut of `exists_next`); limits; section 7.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

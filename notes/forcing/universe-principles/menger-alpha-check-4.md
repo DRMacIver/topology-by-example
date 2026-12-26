@@ -1,8 +1,8 @@
-# Fourth referee report: menger-alpha-3.md
+# Report on menger-alpha-3.md
 
 Scope: Theorem A, 1.2, 1.3 (Lemmas 1-5, Theorem B), 2.1 (Lemma 6, Propositions 7 and 8, Theorem 9), section 3, the new entries of
 values-menger-alpha.yaml, and an order of lemmas for Lean. Proofs were reconstructed on paper. Lean files were read, nothing was built. The rules
-program (`tools/universe_rows.py models`, levels checked and paper) was run. "MA 2.x" is menger-alpha.md; labels as in BRIEF.md.
+program (`python -m topology_by_example.universes models`, levels checked and paper) was run. "MA 2.x" is menger-alpha.md; labels as in the [README](README.md).
 
 ## 1. Errors, largest first
 
@@ -14,7 +14,7 @@ program (`tools/universe_rows.py models`, levels checked and paper) was run. "MA
 3. **Lemma 2: the new interpretations are not yet stable when the window is used.** Making them stable at the new nodes t changes the family, so it must happen after B_l is
    chosen and only beyond B_l; q must take the members of Z^[l] inside B_l from before that extension. Also "l > j" is too weak: (M) needs l at least all numbers in use.
 4. **3.2, last item: "All rows of the table with a known model have c = aleph2" is false.** `realised_random_keeping_power` and `realised_random_martin_power`
-   (cells 9 and 6, power S) have c > aleph2 (LEAN: `realised_random_keeping_power_not_principles`, `realised_random_martin_power_not_principles`, Wip/MillerModels/RandomModels.lean), as have Models 3 and 10. Mp still fails there, by d <= r (MA 6.3, 6.5), not by the C2-rules.
+   (cells 9 and 6, power S) have c > aleph2 (LEAN: `realised_random_keeping_power_not_principles`, `realised_random_martin_power_not_principles`, Forcing/MillerModels/RandomModels.lean), as have Models 3 and 10. Mp still fails there, by d <= r (MA 6.3, 6.5), not by the C2-rules.
 5. **3.3 (3): the division into the sets A_beta is vacuous.** Each a_alpha contains the set P in U', so every a in A meets [n, b(n)] for all n in P as soon as b(n) >= n;
    every A_beta is all of A. What the argument gives is stated in section 6.
 6. **2.3, attempt 3: the half "Conversely ... U survives" is a GAP.** Different nodes of one level can have different verdicts, which the count of types does not control.
@@ -149,7 +149,7 @@ the program as separate models and do not inherit MB; that is a matter of the pr
 3. *Laver property of the tail.* `allLaver_alternate supplies_miller_hasLaverProperty supplies_treePoset_hasLaverProperty`, then `laver_iteration` from alpha+1 to omega2; use `Localizes` with width 2^n, X a set of codes of finite strings, F = {(n, w) : w of length m(n)}, f(n) = x|m(n). Output: S in N[H], `Slim`, with x|m(n) in S(n).
 4. *New: one step for Miller forcing alone.* For a name of such S in N the set of T' with the following is dense: there are B in N (finite nonempty sets B(s) of reals) and thresholds in N such that for s in T' splitting and k: if s^i is on the real and i is above the threshold of s at k, some y in B(s) agrees with x below k. Fusion by `MillerGraft` (Miller/Graft.lean) and `miller_fusion`; compactness as in Miller/Convergence\*.lean. This is the only new mathematics of A.
 5. *Predictor.* `MillerPredict.exists_predictor` takes exactly the output of 4, and gives d before x. Conclude as in `millerApproximationIn_miller` (`real_sequence_mono` transports the agreement).
-6. *Models.* `MillerApproximationIn` for `souslinFree (millerIterSpec M)`; `LastStep.millerApproximationIn_iff` for the plain row, inside `exists_miller_noTree`; MR is `exists_miller_noTree_reaping`; MG from `StageReflect.reflect_grouping` (Wip/MillerModels/StageGrouping.lean, another session's work in progress) and `miller_records_grouping`; `menger_product_of_miller`.
+6. *Models.* `MillerApproximationIn` for `souslinFree (millerIterSpec M)`; `LastStep.millerApproximationIn_iff` for the plain row, inside `exists_miller_noTree`; MR is `exists_miller_noTree_reaping`; MG from `StageReflect.reflect_grouping` (Forcing/MillerModels/StageGrouping.lean) and `miller_records_grouping`; `menger_product_of_miller`.
 
 **B. Theorem B.**
 1. Structure of a system (E, e, C), `Good k x`, closedness, (M). `GoodFor N' R`.

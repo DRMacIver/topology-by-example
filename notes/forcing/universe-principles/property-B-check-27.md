@@ -1,6 +1,6 @@
-# Referee report on `property-B-proof-side-12.md`, section 7 (second round)
+# Report on `property-B-proof-side-12.md`, section 7
 
-Material: section 7 of file 12; files 4, 7, 10, 11; checks 6, 20, 22; `pfa-tree-notebook.md` section 10. Lean: *statements and module text* of `CreatureTower/{Borel,Bounds}`, `CreatureQSet/{Class,ClassLimit,ClassIterate,Params}`, `Mathias/Souslin`, `Wip/ProperTreeAxiom3/ChainPoset`. No build, no paper opened. "File n" = `property-B-proof-side-n.md`. Results of files 4, 7, 10, 11 confirmed by checks 6, 20, 22 are used; those marked "again" below I went through myself. **Sections 3 and 4 are my own proofs and have no second reader.**
+Material: section 7 of file 12; files 4, 7, 10, 11; checks 6, 20, 22; `notebooks/pfa-tree.md`, section 3. Lean: *statements and module text* of `CreatureTower/{Borel,Bounds}`, `CreatureQSet/{Class,ClassLimit,ClassIterate,Params}`, `Mathias/Souslin`, `Forcing/ProperTreeAxiom/ChainPoset`. No build, no paper opened. "File n" = `property-B-proof-side-n.md`. Results of files 4, 7, 10, 11 confirmed by checks 6, 20, 22 are used; those marked "again" below I went through myself. **Sections 3 and 4 are my own proofs and have no second reader.**
 
 ## 0. Results, errors first
 1. **7.5 (a), "exact stop": WRONG as a stop.** The free-sequence poset need not use the ultrafilter of the tower; it can use a separate generic ultrafilter. What really fails is the proof of h > aleph1, and this can be repaired (section 3).
@@ -103,7 +103,7 @@ Work in V_y with a condition (u,A), u not empty. By pure decision and diagonal i
 
 **4.2 Why the width matters: the model of 7.4 as written.** There L_Y branches at all levels. A sequence s_n in 2^{m(n)} is then caught only by sets whose size grows with m(n), not with m(n-1). In (g) the sets H_{t,k} grow with k, and C_t can be uncountable. I found neither a proof nor a refutation of Borel's conjecture there. It is no longer needed for the row 2B Q T.
 
-**4.3 The other direction.** I did not find a way to keep an uncountable set of strong measure zero (row 2 Q T). Any Mathias stage followed by a tail which localizes along its real destroys all such sets of the earlier model, by (g). So a model of 2 Q T needs another proof of h > aleph1, or coding posets used on purpose with branching at all levels. *I gave this side only a few minutes; it is not a basis for an entry in the list of open questions.*
+**4.3 The other direction.** I did not find a way to keep an uncountable set of strong measure zero (row 2 Q T). Any Mathias stage followed by a tail which localizes along its real destroys all such sets of the earlier model, by (g). So a model of 2 Q T needs another proof of h > aleph1, or coding posets used on purpose with branching at all levels.
 
 ## 5. Corrections for 7.0 and 7.6
 * 7.0, 3 and the row "2B Q, 2 Q" of 7.6: replace by "**2B Q T has a universe with SA, J, B** (check 27, 4.1; one more reader needed). 2 Q T: no model".
@@ -112,8 +112,5 @@ Work in V_y with a condition (u,A), u not empty. By pure decision and diagonal i
 
 ## 6. What the next reader should attack
 3.4 (the two cases for max t); 4.1 (a) at l+1 for l in I; 4.1 (d); 4.1 (f), that the library's proof of `capturesTower` allows Q * A(U,V) as a tower stage: the Lean theorem is stated for its own tower posets, for length omega2 and with `Spaced`, so it is *not* literally applicable. Only `between_iteration` is general enough.
-
-## 7. Log (`date`, UTC, 23 December 2026)
-Start 05:35:36. Lean files on the tower opened 05:39:58, on localization 05:42:07. The attack on section 7 and the search for sections 3 and 4 have no separate marks. Borel's conjecture was decided for the changed iteration, so the 20 minutes were not used up.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

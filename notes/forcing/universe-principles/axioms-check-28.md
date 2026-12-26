@@ -1,4 +1,4 @@
-# Report 28: axioms-14.md section 7 (Tr in cell 10 by the poset MS)
+# Report on axioms-14.md section 7 (Tr in cell 10 by the poset MS)
 
 Reader: not the author. LEAN = statement read, nothing rebuilt; MEMORY = published, not read here. W is a stage model, V the ground model, "Report 27" = axioms-check-27.md.
 *Independence.* I reached the verdicts and repairs 1-3 below from the manuscript and the library. A command then showed me the first page of Report 27 (its result and error list); I read its section 2 only after that.
@@ -67,7 +67,7 @@ Let r_i in M decide the names C_m, m < i, as C*_m, with y outside C*_m for m >= 
 * *The two uses of MS are separate*: T'' uses (Meet) with sets depending on a, 7.2 another generic condition. Both speak about V[G] through forced statements, so no common q is needed.
 
 ### 2.5 The values
-non(M) = aleph1 by (Meet) and Report 24, 2.5 and 2.6; cov(M) <= non(N) = aleph1 in the non-Q rows; in the Q rows both by LEAN `meagreUniformityEqAleph1In` and `meagreCoveringEqAleph1In`, which ask only for `Supplied`. b and s are <= non(M). d > aleph1 by Miller reals, so ~Pa; ~Z by b = aleph1. ~BE since b < c. Q-set and 2^aleph1 = c: LEAN `last_model`. Trees: (Meet) for MS and Silver forcing, LEAN for Miller and the coding posets; in the S rows destroyed as in the earlier rows. Plain rows by Proposition C.
+non(M) = aleph1 by (Meet) and axioms-13, 2.5 and 2.6; cov(M) <= non(N) = aleph1 in the non-Q rows; in the Q rows both by LEAN `meagreUniformityEqAleph1In` and `meagreCoveringEqAleph1In`, which ask only for `Supplied`. b and s are <= non(M). d > aleph1 by Miller reals, so ~Pa; ~Z by b = aleph1. ~BE since b < c. Q-set and 2^aleph1 = c: LEAN `last_model`. Trees: (Meet) for MS and Silver forcing, LEAN for Miller and the coding posets; in the S rows destroyed as in the earlier rows. Plain rows by Proposition C.
 *Attacks that failed.* Bounded localisation refutes Tr: it fails, as a narrow slalom would tie two late coordinates. MR with Me gives PT and so not Tr: r = c, as x splits all old sets. A Laver-type bound on x: excluded in the same way. The older models of not Tr in the Q rows have neither Silver nor MS stages.
 
 ## 3. Report 27, sections 2.4 and 2.5
@@ -75,10 +75,7 @@ non(M) = aleph1 by (Meet) and Report 24, 2.5 and 2.6; cov(M) <= non(N) = aleph1 
 
 ## 4. Entries
 Added to `values-Tr-2.yaml` in this folder, `checked: true`: `tr-ms-cell10-{power,plain,qset}-{tree,souslin}`; the lists of 7.9 with ~BE. The copy under notes/ was not touched.
-Test on scratch copies of one snapshot of notes/: no conflict at the levels checked and paper; models 1317 to 1323 (checked), 1351 to 1357 (paper); clauses unchanged (251, 255) and the number of combinations unchanged (65728). Each entry lies in exactly one of the 101 rows, the six rows are different, and none had a model of Tr before.
+Test: no conflict at the levels checked and paper; models 1317 to 1323 (checked), 1351 to 1357 (paper); clauses unchanged (251, 255) and the number of combinations unchanged (65728). Each entry lies in exactly one of the 101 rows, the six rows are different, and none had a model of Tr before.
 Weakest points: 2.2 (paper only), and T' and T'' themselves.
-
-## 5. Log (UTC, 23 December 2026, from `date`)
-05:31:55 start; 05:37:05 library read, own verdicts reached; 05:39:36 sections 2.3 to 4 of Report 27 opened; 05:41:14 writing. No Lean build, no web search, no git operation, no memory note used.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

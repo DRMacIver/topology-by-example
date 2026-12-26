@@ -1,4 +1,4 @@
-# Universe principles, axioms parcel, round 8: Tr in cells 2B and 6B
+# Tr in cells 2B and 6B
 
 Codes, cells and labels as in `axioms.md` to `axioms-6.md`. "Report 8", "Report 10" are `axioms-check-8.md`, `axioms-check-10.md`. PROVED HERE = proof below, no second reader. No claim of novelty is made.
 
@@ -12,14 +12,14 @@ Errors and overstatements in earlier reports:
 3. In Report 8, 4a, the value s = aleph1 of cell 6B rested on a published theorem which I had not read, and on S*. Section 4 has a direct proof.
 4. Trap: random forcing is not known here to be row preserving for `tailRows`, and the obvious argument fails (section 4, remark). So s = aleph1 in cell 6B does not follow from the library's statements on Laver and Silver forcing.
 
-## 1. What the data files have (02:57-03:00)
+## 1. What the data files have 
 
 * `values-axioms.yaml`: Tr false in `realised_mathias*`, `realised_laver*` (four rows each: power, plain, T, S), by Lemma 3.2.1 of `axioms.md`; also in the Q rows of both cells. Checked.
 * Tr true: no entry for 2B, 6B in any file. The four entries once proposed were withdrawn.
 
 ## 2. Lemma D: density suffices (PROVED HERE)
 
-Phi is an automorphism of P(omega)/fin (a lifting of it). triv(Phi) is the ideal of the a such that some one-to-one h_a : a -> omega satisfies Phi(b) =* h_a[b] for all b inside a. "Injection" means a one-to-one partial function from omega to omega.
+Phi is an automorphism of P(omega)/fin (a lifting of it). triv(Phi) is the ideal of the a such that some one-to-one h_a: a -> omega satisfies Phi(b) =* h_a[b] for all b inside a. "Injection" means a one-to-one partial function from omega to omega.
 
 **Lemma D.** Suppose that every infinite set has an infinite subset in triv(Phi), and that there are countably many injections h_k, k < omega, such that for each a in triv(Phi) some k has h_a almost contained in h_k. Then Phi is trivial.
 
@@ -42,7 +42,7 @@ Let p_n be in A'_n* and p the limit of the p_n along a nonprincipal ultrafilter 
 
 *Step 1: triv(Phi) is dense.* Suppose A is infinite and has no infinite subset in triv(Phi). Take xi in E1 in the club of the reflection, with A in W = V[G_xi]. Then the same holds for Phi_xi in W. Repeat 3.3 of Report 8 with all intervals I_n one-point sets. A condition is then a partial function to 2 with infinite complement of its domain, that is, a Silver condition.
 Start with a condition f with domain omega minus A. The M-generic f1 extends f, so D = omega minus dom f1 is an infinite subset of A. Choose a inside D with a and D minus a infinite. Claims 1 and 2 hold word for word; S(c), c = D minus a, is Silver forcing on c. Points used again and checked for one-point intervals:
-* the filter on M is {f' in M : f' inside x}: if h and f' are compatible and the domain of their union is cofinite, then dom f' minus dom h is infinite, and h can be extended by a value different from that of f';
+* the filter on M is {f' in M: f' inside x}: if h and f' are compatible and the domain of their union is cofinite, then dom f' minus dom h is infinite, and h can be extended by a value different from that of f';
 * f1 cup chi_b is a condition for each b inside a, since D minus a is infinite;
 * (E) holds for Silver forcing: Lemma 2 (iii) of Report 8. Silver forcing really is `FinitelyDecisive` (LIBRARY `silver_finitelyDecisive`), unlike S*.
 
@@ -115,15 +115,6 @@ variants:
 4. Lemma S for Laver forcing (cell 6B only).
 
 *Leads, not attempted.* Theorem T' gives shorter proofs of cells 9 and 11 (Silver has the Laver property, so Proposition N gives cov(M) = aleph1 at once; Lemma S gives s in cell 9). For cell 4 one still needs (N) for the forcing with big families. Cells 2 and 6 need b > aleph1 = cov(M) with an uncountable strong measure zero set, so other dominating reals.
-
-## 7. Log (UTC, 23 December 2026, from `date`)
-
-* 02:57:03-03:00:10 data files, axioms-6.md, axioms.md 3.2-3.3.
-* 03:00:10-03:02:31 *Realise:* two web searches; Brian-Dow section 4, GKSW 1112.4424, Reports 8 and 10 read again; Lemma D, Theorem T'.
-* 03:02:31-03:04:05 *Realise:* values; the trap with `tailRows`; library searches; Lemma S.
-* 03:04:05-03:05:18 *Realise / Exclude:* re-reading of the steps, the list of exclusion methods in section 5, writing.
-
-The asked 30 minutes per side were **not** used: the realising side ended with a proof after about ten minutes, and that proof makes the excluding side impossible. The excluding side had only the check in section 5, a few minutes.
 
 ## 8. Sources and tools
 

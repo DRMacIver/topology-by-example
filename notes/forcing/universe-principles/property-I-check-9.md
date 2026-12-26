@@ -1,6 +1,6 @@
-# Property I, check 9: `property-I-9.md`, section 1 (Theorem 40) and Lemma 41
+# Report on `property-I-9.md`, section 1 (Theorem 40) and Lemma 41
 
-Independent reader, 23 December 2026. Nothing was compiled. READ: property-I-9.md; 7b sections 3, 6, 8; 7c sections 6, 7, 9, 13, 14; checks 7b, 7c, 7d, 8; property-I-8.md; property-I-2.md section 2 and Lemma 6. MEMORY = a standard fact that was not looked up. PROVED HERE = mine, no second reader.
+Nothing was compiled. READ: property-I-9.md; 7b sections 3, 6, 8; 7c sections 6, 7, 9, 13, 14; checks 7b, 7c, 7d, 8; property-I-8.md; property-I-2.md section 2 and Lemma 6. MEMORY = a standard fact that was not looked up. PROVED HERE = mine, no second reader.
 As in the manuscript, S is the Souslin tree, Gamma the tree to be sealed, C the club of levels.
 
 ## 0. Errors first

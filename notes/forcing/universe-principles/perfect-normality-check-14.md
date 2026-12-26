@@ -1,6 +1,6 @@
-# Check of perfect-normality-11.md (part A) and of weak-diamond-more.md (part B)
+# Report on perfect-normality-11.md (part A) and of weak-diamond-more.md (part B)
 
-Independent reading, 23 December 2026. The first `date` of this session is 03:36:22 UTC. Nothing was compiled. "Read" = the source was read here; "from memory" = not looked up; "notes" = I rely on an earlier report of this project.
+Nothing was compiled. "Read" = the source was read here; "from memory" = not looked up; "notes" = I rely on an earlier report of this project.
 Sentences of the two papers that are not named below were not checked.
 
 # Part A. perfect-normality-11.md
@@ -185,4 +185,4 @@ Not changed: the comment at the end of the yaml which lists 'WB, ~O => ~N', 'X =
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
 
-*Note on tools.* `tools/universe_rows.py` reads the copies under `notes/forcing/universe-principles/`. If the working file has not been copied there, its counts say nothing about the four entries above. I compared these by hand with the entries of the same rows and with the rules on N and K in the working file, and found no conflict.
+*Note on tools.* `topology_by_example.universes` reads the copies under `notes/forcing/universe-principles/`. If the working file has not been copied there, its counts say nothing about the four entries above. I compared these by hand with the entries of the same rows and with the rules on N and K in the working file, and found no conflict.

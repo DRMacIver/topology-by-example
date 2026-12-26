@@ -1,4 +1,4 @@
-# Fourth referee report: `compact-convergence-2.md`, sections 1 to 3, and the new entries of `values-compactness.yaml`
+# Report on `compact-convergence-2.md`, sections 1 to 3, and the new entries of `values-compactness.yaml`
 
 I did not write the text. Proofs were reconstructed on paper. Lean statements were read, not run. Papers: Balcar, Pelant and Simon (BPS) was read, pp. 16-21.
 

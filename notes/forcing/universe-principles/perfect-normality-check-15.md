@@ -1,4 +1,4 @@
-# Referee report on perfect-normality-14.md, section 1: posets which keep every compact L-space
+# Report on perfect-normality-14.md, section 1: posets which keep every compact L-space
 
 Labels: PROVED HERE, LEAN (rule with a Lean theorem, not rebuilt), MEMORY (published, not read here), SEARCH (seen only in a search summary, paper not opened). (FC) is the finite character property of the manuscript. HL: hereditarily Lindelöf. L: every perfectly normal compact Hausdorff space is separable.
 
@@ -50,7 +50,7 @@ Finite-support limits of length λ. For cofinality ω, uncountably many witnesse
 
 ## 4. Rows with ~L by (B) alone
 
-Computed with `tools/universe_rows.py` at level `checked`: 101 rows, 50 with ~O and 51 with O.
+Computed with `topology_by_example.universes` at level `checked`: 101 rows, 50 with ~O and 51 with O.
 
 - **Rows with ~O (50): ~L is forced by the LEAN rule in all of them.** Section 1 gives a second proof where the row has a model by finite supports of precaliber aleph_1 posets over CH. For t > aleph_1 there is exactly one such row: `~BN, ~X, ~D, C, Hu, Me, R, M, ~E, ~Z, ~Co, ~O, ~Pa`.
 - **Rows with O (51): none.** Finite-support iterations of infinite length of nontrivial posets give ~O. Sigma-closed posets and one Mathias step over CH leave CH true, where ~L is known. A single step over a model with O and not CH keeps ~L only if the ground model had it, and I know no such step which reaches a row whose value was missing. This last sentence is a report of what I tried, not a proof of impossibility.
@@ -60,9 +60,5 @@ So the answer to the question is: by (B) alone, no exact row receives a value of
 ## 5. Entry
 
 Written to `values-perfect-normality.yaml` with `checked: true`: `precaliber-martin-compact-l-space`, values `~BN, C, TC, ~Co, ~O, ~L`. TC (t = c) because the model satisfies MA(sigma-centred) and c = κ (Bell, MEMORY; the note at `TC` in the table). It records the model; it settles no new cell. No conflict with the rules at level `paper`.
-
-## 6. Log
-
-Times from `date`, 23 December 2026, UTC. Start 03:39 (together with `axioms-check-17.md`); rows computed 03:45; this file written 03:50. Two web searches and one abstract page; no paper was opened.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

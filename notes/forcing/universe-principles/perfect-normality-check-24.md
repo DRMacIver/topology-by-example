@@ -1,6 +1,6 @@
-# Referee report on `perfect-normality-18.md`: L false in 3 Q S and 7 power S; section 4 completed
+# Report on `perfect-normality-18.md`: L false in 3 Q S and 7 power S; section 4 completed
 
-23 December 2026. Read: 18 in full; 16 and `perfect-normality-check-22.md`; 14, sections 1, 8, 9, 11; 9, sections 2-4; `perfect-normality-check-20.md` (it confirms 14, 8.1-8.6). Lean, statements read: `CanjarQSet/Labelled`, `Iteration` (`unbounded_extend`, `exists_iteration`), `Stage` (`Keep`, `LabelledStage`), `Model` (`exists_model`, with its proof); headers of `Promise`, `Ultrafilter`, `Coding`. No build, no literature search. MEMORY marks what was not looked up.
+Read: 18 in full; 16 and `perfect-normality-check-22.md`; 14, sections 1, 8, 9, 11; 9, sections 2-4; `perfect-normality-check-20.md` (it confirms 14, 8.1-8.6). Lean, statements read: `CanjarQSet/Labelled`, `Iteration` (`unbounded_extend`, `exists_iteration`), `Stage` (`Keep`, `LabelledStage`), `Model` (`exists_model`, with its proof); headers of `Promise`, `Ultrafilter`, `Coding`. No build, no literature search. MEMORY marks what was not looked up.
 
 ## 0. Errors first
 1. **2.1-2.2, false as written: no reading of the order gives both properties used.** The order is "end extension of C_S".
@@ -66,8 +66,5 @@ M(𝒰) is σ-centred, of size aleph1 under CH, and adds a real which the old se
 | 5 | not checked |
 
 Values: `canjar-qset-tree-by-tree-notree` (3 Q S) and `universal-trees-random-cohen-notree-power` (7 power S), checked: true. `universal-trees-ultrafilter-notree-power`, `...-notree` (3 power, 3 plain), checked: false.
-
-## 6. Times (`date`, UTC)
-Reading 18, 16 and check 22 began at 04:22:23. Reading part 14, part 9 and the Lean files began at 04:22:30. All thought was done by 04:28:10, apart from details settled while writing. Writing ended at 04:29:28; corrections of notation in 4.2, rereading of it and the entries: 04:29:50. The single questions were not timed.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

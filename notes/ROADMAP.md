@@ -4,17 +4,37 @@ Maintained 21 December 2026. Read this after [`AGENTS.md`](../AGENTS.md). For mo
 strategy and future volume prospectuses, see
 [the monograph series roadmap](monograph-series-roadmap.md).
 
-## Forcing by Example prototype
+## Forcing
 
-[Draft #1734](https://github.com/DRMacIver/topology-by-example/pull/1734)
-contains the Boolean bridge, Cichoń’s maximum, the 93 verified profiles
-from #1725 and a separate test of #1727. The [arguments adapted from
-Vinicius de Oliveira Rodrigues](forcing/boolean/rodrigues.md) include a
-shared proof for the random and Mathias iterations, a test for membership
-in an earlier extension, a two-step density bound and a symmetry criterion.
-The [plan](forcing/boolean/README.md#resume-here) covers the remaining
-finite-support density induction, the staged clients and promotion from
-`Wip`. The eight deferred profiles remain a separate test.
+The [forcing library](../lean/TopologyByExample/Forcing/README.md) realises all 101 assignments to the thirteen exact
+[properties of a universe](#properties-of-universes), and contains Cichoń's maximum without large cardinals. The
+constructions for the other properties which are begun or planned are in
+[universe-unfinished.md](forcing/universe-unfinished.md).
+
+### Boolean completions
+
+The [guide](forcing/boolean/README.md) describes the Boolean completions of the library, and
+[another note](forcing/boolean/rodrigues.md) the arguments adapted from Vinicius de Oliveira Rodrigues. Three
+things are open.
+
+1. **The density of a finite-support iteration.** The successor estimate in Rodrigues's Lemma 16.3.7 is proved
+   (`twoStep_dense_bound_of_size`), but [Theorem 16.4.12](forcing/boolean/rodrigues.md#how-large-a-dense-presentation-is-needed)
+   is not. If the infinite cardinal $\kappa$ bounds the density of each iterand, the aim is
+   $\max(\kappa,|\gamma|)$ at stage $\gamma$. Relate the actual successor orders to `twoStepPoset`. At a limit,
+   assemble one ground family of dense sets from the earlier stages, prove that the union of their images is dense, and
+   bound it in the ground. An external choice of one set for each stage does not suffice, since the family has to be
+   coded in the ground. Start with the finite-support order of the library.
+2. **Capturing families in the bookkeeping.** The random and Mathias iterations use `StageCapture`. An iteration whose
+   bookkeeping needs a whole family can pass the family returned by `finiteSupport_family` or
+   `countableSupport_family` to the next step. State whether the stage is chosen after the generic is known: the
+   proofs for Cichoń's maximum need a stage chosen uniformly for the name. At countable cofinality, check first that
+   the support is bounded. Restriction and splicing lemmas could be shared between ideals of supports, but a change of
+   the prefix in the countable-support order can invalidate a later coordinate, so the hypotheses on supports and
+   preservation have to stay visible.
+3. **What a search for models can use.** Index each constructor by its hypotheses on the ground, its named witnesses,
+   its preservation results, the hypotheses at limits, and any dense set or symmetry proof. Dense homogeneity rules out
+   two profiles over the same ground, and signed conditions about one witness can be tested by a joint meet on one run.
+   A good test is to hide one recipe, reconstruct its profile from shorter constructors, and let Lean check the result.
 
 ## Current verified state
 
@@ -36,9 +56,8 @@ Tier-2 textbook lemma pool.
 
 The [theorem pipeline](../docs/theory-pipeline.md) checks potential implications
 and named-space facts, recomputes the study and catalogue consequences and
-emits Lean proofs. The [theory guide](../docs/theory-pipeline.md#ask-what-would-change)
-ranks conjectures, follows both signs of catalogue answers and simulates
-extra assumptions. See the [measurements](theory-pipeline.md#closing-the-theory-and-testing-conjectures)
+emits Lean proofs. The [theory guide](../docs/theory-pipeline.md)
+describes the commands. See the [measurements](theory-pipeline.md#closing-the-theory-and-testing-conjectures)
 for counterexample screening and verification inputs. The [partial reasoning audit](theory-pipeline.md#how-far-partial-understanding-gets-us)
 tracks exact and one-way deductions on the original 3,903 opaque questions.
 
@@ -85,7 +104,7 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
 which are independent of ZFC. All 101 assignments to the thirteen exact properties have
 [models in Lean](forcing/universe-combinations.md). For the other
 fourteen, 746 of the 1414 pairs of an assignment and a property are settled in Lean, and 963 with the
-paper proofs which a second reader has confirmed. `uv run tools/universe_rows.py` counts the combinations
+paper proofs which a second reader has confirmed. `uv run python -m topology_by_example.universes` counts the combinations
 and ranks the questions left. The [signed implication audit](forcing/universe-implications.md) gives
 84 implications and 1216 refutations from the Lean results, leaving 104 gaps up to contraposition.
 Of these, 47 remain even with the drafts. The [triple audit](forcing/universe-implications.md#which-triples-are-missing)
@@ -96,10 +115,10 @@ The [three covered-node iterations](../lean/TopologyByExample/Forcing/PnRows/Row
 give $¬L,¬Hp,O$ with $C$ or with either value of $D$ under $¬C$.
 [Finite selections from a small nonmeagre set](forcing/universe-principles/clopen-cones.md)
 give $Hp ∧ ¬M ⇒ E$. Of 55,216 allowed assignments, 11,528 require splitting number above $\aleph_2$.
-[The unfinished Lean models](forcing/universe-unfinished.md)
-lists the next steps. The
-nearest is the joint poset for free sequences (`Wip/JointFar3`, giving A, B and J in further
-assignments).
+[The unfinished Lean models](forcing/universe-unfinished.md) lists the next steps. The nearest is a
+countable-support iteration of the
+[joint poset for free sequences](../lean/TopologyByExample/Forcing/FarRelationRows/JointRows.lean),
+which would give A, B and J in further assignments.
 
 ### Artinian spaces
 

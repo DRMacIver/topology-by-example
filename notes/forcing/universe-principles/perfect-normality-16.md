@@ -1,5 +1,5 @@
-# Perfect normality 16: L false with t > aleph1 and SH, and in cells 1 and 5 with a Q-set
-23 December 2026. Continues part 14, section 7, and the lead at the end of `perfect-normality-check-17.md`. PROVED HERE = mine, **no second reader**. Notation: 9, 12, 14 = the parts of this series. K, T are those of 9, 3.1 (the *old* space; the redesign of 14, 8.1 is not needed).
+# Perfect normality, part 16: L false with t > aleph1 and SH, and in cells 1 and 5 with a Q-set
+Continues part 14, section 7, and the lead at the end of `perfect-normality-check-17.md`. PROVED HERE = mine, **no second reader**. Notation: 9, 12, 14 = the parts of this series. K, T are those of 9, 3.1 (the *old* space; the redesign of 14, 8.1 is not needed).
 
 ## 0. Result
 **Theorem (PROVED HERE, from 9, sections 3-5).** *Con(ZFC) implies the consistency of each of:*
@@ -65,14 +65,5 @@ So L fails in 1 Q S and 5 Q S. The Lean statements with a fixed book do not appl
 * *Generic ultrafilters W with <_W Aronszajn.* Need not exist: one name can code all reals c of V' and give <_c a branch for each of them. In 3.2 only sets of nodes without long chains are used.
 * **Open:** plain rows (no uncountable Q-set) and power rows of cells 1 and 5; cell 3; 7 Q S and 8 Q S (1.4 applies if the coding posets are sigma-centred; not checked).
 * No entry was made in a values file: there is no second reader.
-
-## 8. Times (`date`, UTC)
-| what | start | end |
-|---|---|---|
-| all approaches of section 7, the opposite side, sections 1-3 | 03:59:01 | 04:08:30 |
-| reading 14, section 8, which appeared at 04:08; rules for the three rows; statements in the library; writing | 04:08:30 | 04:09:37 |
-| rereading sections 1-3 and 5 against the library's module texts; correcting section 6 | 04:09:37 | 04:10:32 |
-
-Part 14 had no section 8 when I began. I did not run `date` between the approaches, although it was asked for; their single times are not known.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

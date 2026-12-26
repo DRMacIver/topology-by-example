@@ -1,9 +1,9 @@
-# Property B, proof side
+# When B holds
 
 **B**: every T5 compactum is sequentially compact (compactum = compact Hausdorff space). **A**: every countably tight compactum is sequential.
 **SA** (new abbreviation): every countably tight compactum is sequentially compact. So A => SA.
 **J**: every separable T5 compactum is countably tight. **SZ**: every countably tight compactum of countable spread is hereditarily Lindelof (HL).
-Labels as in the brief. Times are UTC, 23 December 2026, from `date`.
+Labels as in the [README](README.md).
 
 ## 0. Results
 **Referee verdict on `property-B-3.md`, sections 1 and 2: correct**, with three small repairs (section 1).
@@ -17,7 +17,7 @@ What else is proved here (no second reader has checked any of this yet):
    and **keeps every ccc poset of size aleph1 ccc**. So SA is exactly what a forcing axiom for the posets R(K) gives, and it is compatible with prescribed Souslin trees and with prescribed failures of MA(aleph1).
 4. **Theorem 6.2 (no large cardinal).** It is consistent that B, and also SA, hold with MA(aleph1), OCA(aleph1) and c = aleph2 (for B alone Theorem 2.2 is simpler and better); and B holds in some model of **cell 1 plain S**. (It uses one published iteration theorem, whose statement I read.)
    **Theorem 6.1.** From a Mahlo cardinal, B (with SA, J, OCA(aleph1), c = aleph2) holds in models of each of these rows: **t > aleph1 with a Souslin tree; t > aleph1 with Souslin's hypothesis and without MA(aleph1); cell 1 plain T**.
-   None of the models of 6.1 and 6.2 is a library model. Under the rule of the brief the results of 6.1 are leads until the large cardinal is formalised.
+   None of the models of 6.1 and 6.2 is a library model. Under the rule of the [README](README.md) the results of 6.1 are leads until the large cardinal is formalised.
 5. **Theorem 5.4 (no large cardinals).** t > aleph1, Souslin's hypothesis, OCA(aleph1) and not MA(aleph1) are consistent together. So J holds in a universe of that row (asked in `compact-convergence-2.md` 2.3).
 6. **Theorem 7.1 (ZFC).** If a compactum K has a point-separating family of continuous functions whose traces on the sequence (d_n) form a union of fewer than t analytic sets, and K contains no copy of beta omega (for instance K is T5), then (d_n) has a convergent subsequence. So for t > aleph1 a counterexample to B is not of this kind for aleph1 analytic sets; in particular it is not Sigma^1_2.
 7. Under MA(aleph1), or PID with p > aleph1, every hereditarily aleph1-collectionwise Hausdorff compactum is sequentially compact (7.2). PID with p > aleph1 gives SZ.
@@ -235,6 +235,12 @@ In case (1) this is SA, and J follows from OCA(aleph1); so B holds.
 Case (2): SA holds in V[G][g]. In the proof of Theorem 3.1 let t be the condition at which the recursion stops, and L = K(F_t | b). For all generic g containing t the compactum K is countably tight and maps continuously onto L computed in V[G][g], so L is countably tight there. S is coherent: for s of the height of t each generic branch through s becomes, by a finite change, a generic branch through t which gives the same extension. So L is countably tight in all extensions by S, and SA_E contradicts the choice of b.
 In V[G][g] there is no uncountable Q-set (proof in 3.2), so J and B hold. QED
 
+*Corrections: the form which is proved in Lean* (`Forcing/SymmetricSystems`, `Forcing/SequentialModels`).
+(1) The condition q above, made of N_p, h[N_p], M_i, M_j, does not satisfy the isomorphism condition in the form `IsPicIn`, which asks that *each* v <= q with v <= a, a in N_i cap P, satisfies v <= h(a); the text shows this only for an extension s of v, and the order of P is not separative. Example: p empty, v = q with one more model N in M_i of a smaller level, N not fixed by h; then v <= ({N};x) but v <= h(({N};x)) would need h(N) in v.
+*Repair.* Use only conditions which also satisfy: (iv) if M, N in N_p have the same level and X in N_p cap M, then h_{MN}(X) is in N_p. Each condition has an extension with the same levels and points which satisfies (iv) (add all h_{MN}(X), level by level from the top; `IsSystem.exists_symmetric`). With q the symmetric closure of the condition above, N in N_a, a in N_i cap P, gives h(N) = h_{M_i M_j}(N) in N_v by (iv), so v <= h(a) (`isPicIn_symPoset`). S stays Souslin (`symPoset_keeps_souslin`).
+(2) The conditions are not sets of finite sequences of integers, so the size bound for the iteration needs a coding of H(aleph2) by omega2: M is determined by the countable set of the indices of its members.
+(3) In the last step S must be closed under merging (if s', t' have the same height and u extends t', then s' u (u \ t') is in S). Coherence, that is, finite differences between nodes of one height, is not enough. The recursion along S runs through a list (t_x), x < omega1, of the nodes below t_0, with a decreasing sequence a_x of infinite sets modulo finite.
+
 *What is not covered.* In a model of (2) before forcing with S, SA is proved only for compacta which stay countably tight after forcing with S. For cell 1 plain T one would keep S (x) T, and the same restriction appears. For these two rows and for the pair E_0, E_1 (which adds reals, so that (D) in V[g] is not available) I have only the proof from a Mahlo cardinal.
 
 *Compare.* Dow, *PFA(S) and countable tightness*, Theorem 2.1 (read): PFA(S) implies A. With 5.4a (E = S, after the collapse) PFA(S) implies OCA, hence J, hence B. This is a second route to case 2, from a supercompact cardinal. In its Lemma 2.4 the set Y[b,s,l] should be the set of *all* y in X with s forcing y in Y_l, not only those in b, since the final set a consists of limit points of b; with this change the proof reads correctly.
@@ -316,35 +322,8 @@ Leads from a Mahlo cardinal (Theorem 6.1): `C, ~Co, ~O, ~BN, ~X, C2, TC, O1, J, 
 **Section 2a**, above all steps (2) and (5) of the main lemma. I read the S-space part of Lemma 8.1 of `perfect-normality.md` again for SZ; it is used here with n = 2 and E_0 = E_1, and I found no error. It is elementary and a good candidate for Lean: OCA(aleph1) and MA(aleph1) are hypotheses there, SZ is the other ingredient.
 Section 6.2 (written last and read once: the main lemma, (S), and the aleph2-pic argument against the exact definition in Shelah's book); section 4 (Steps 3, 4 and 7), Theorem 5.1 (limit step), Lemma 5.4a, and the reflection in 6.1.
 
-## 11. Literature read in this session
+## 11. Literature read
 Dow, *PFA(S) and countable tightness* (sections 1, 2); Dow-Tall, arXiv 1607.04368 (sections 2-4); Dow-Eisworth, arXiv 1409.0579 (introduction, Proposition 1.3, Theorem 3); Golshani, *A generic absoluteness principle consistent with large continuum*, arXiv 2304.03953 (1.2 only); Nyikos, Classic Problems V, VI and the list on p. 94-95 of arXiv math/0312456; Todorcevic, *Combinatorial dichotomies in set theory* (section 23, 18.8); Dow, *Set-theoretic update on topology* (abstract, section 3); Dow, *Compact C-closed spaces need not be sequential* (sections 1, 2; 2.3: after adding many Cohen reals the closure of a countably tight compactum K is sequentially compact); Baillif (2022), statement of Theorem 2.10 only.
 Not obtained: Dow-Hart, *PFA-free* paper (server error; a search summary says that it has a dichotomy which is consistent with and independent of MA + c = aleph2; it may overlap with 6.2); Nyikos (1992); Balogh-Dow-Fremlin-Nyikos (1988; the file served was not the paper); Dow (1992); the 1992 Topology Proceedings paper (certificate error at the server; I rely on the reading reported in `property-B-3.md`). Larson-Todorcevic, *Katetov's problem*, was not looked for.
-
-## 12. Log
-Clock readings. Several approaches were worked on in one uninterrupted run; then the run is given, not a separate time.
-| Time (UTC) | Work |
-|---|---|
-| 00:41:21 - 00:43:09 | reading the task files; referee pass |
-| 00:43:09 - 00:45:46 | literature |
-| 00:45:46 - 00:47:14 | 7.2 (PID, no S-spaces) |
-| 00:47:14 - 00:49:04 | reading Dow, PFA(S) |
-| 00:49:04 - 00:55:02 | one run: 3.1 and 8.7 (Souslin tree), 8.3 (OCA), 8.6 (Cohen real), section 5 |
-| 00:55:17 - 01:00:39 | one run: sections 4 and 6.1, 7.1, 7.3, 8.1, 8.2, 8.4 |
-| 01:00:39 - 01:07:02 | Dow-Eisworth; writing |
-| 01:07:02 - 01:08:52 | second reading of sections 3-7 step by step; 8.8 (b = c) settled |
-| 01:08:52 - 01:12:20 | 8.5: Theorem 6.2, found and written |
-| 01:12:20 - 01:14:06 | literature: aleph2-pic, MA and countable tightness |
-| 01:14:06 - 01:14:56 | 8.5 again: Proposition 8.5.1; plain T and the mixed row, no progress |
-| 01:14:56 - 01:16:38 | checking; Dow's survey and his C-closed paper; 8.6a |
-| 01:16:38 - 01:17:28 | 8.3 again: Lemma 8.3.1 |
-| 01:17:28 - 01:19:52 | 8.3 again: Theorems 2.1 and 2.2, found and written |
-| 01:19:52 - 01:21:29 | checking them; rows without MA(aleph1) (remarks (c), (d)); first attempt with OCA(aleph1) |
-| 01:21:29 - 01:21:48 | Theorem 2.3 |
-| 01:21:48 - 01:23:14 | MA(aleph1) with OCA(aleph1) only: reduction to aleph1 pairs, section 2a rewritten |
-| 01:23:14 - 01:23:29 | reading section 2a again; Lemma 8.1 of `perfect-normality.md` again |
-| 01:23:29 - 01:25:00 | mixed row (second variants), cell 1 with OCA; reading sections 4, 5, 7, 8 again |
-| 01:25:00 - 01:26:20 | text scan for consistency (includes a pause of 75 seconds); end |
-
-Per approach, as far as the clock shows it: OCA directly (8.3 and 2a) about 7 minutes in separate runs plus a share of the run from 00:49; the forcing side (4, 6, 8.5) about 6 minutes plus a share of the run from 00:55; the others only inside the two long runs. b = c took under 2 minutes, because the library already refutes it.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

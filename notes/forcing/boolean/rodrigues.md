@@ -6,7 +6,7 @@ below. References use the numbering and printed pages of that version. The page
 links open the published PDF, which can change. We adapted the mathematical
 arguments to the existing Lean library and wrote the proofs here.
 
-The [design and remaining work](README.md) use diagrams of forcing orders over
+The [design of the library](README.md) uses diagrams of forcing orders over
 one ground. Keep the actual orders for supports and dense sets. Use the internal
 Boolean algebras to combine questions about the same generic. These arguments
 give a useful test of that division of labour.
@@ -150,7 +150,7 @@ positive completion. Any invariant Boolean event is zero or one.
 [UniverseProfile.unique_of_homogeneous](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Spectrum/Homogeneity.lean)
 applies this to the thirteen endpoint properties. Over a fixed ground there is
 at most one possible profile for such a forcing. Even the original presentation
-of the 93-profile Boolean lottery therefore fails this symmetry test.
+of the Boolean lottery over the 101 profiles therefore fails this symmetry test.
 The criterion alone cannot identify the profile. When a question mentions
 a named witness, prove invariance before applying it.
 

@@ -1,6 +1,6 @@
-# Second reader's report on section 5 of axioms-check-10.md (cell 9), and on Lemma X
+# Report on section 5 of axioms-check-10.md (cell 9), and on Lemma X
 
-23 December 2026. Labels as in axioms-check-10.md ("Report 10"). "Report 8" is axioms-check-8.md.
+Labels as in axioms-check-10.md ("Report 10"). "Report 8" is axioms-check-8.md.
 
 ## 0. Errors and verdicts first
 

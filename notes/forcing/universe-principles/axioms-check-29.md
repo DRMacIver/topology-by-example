@@ -1,6 +1,6 @@
-# Report 29: `axioms-14.md`, sections 8 and 9 (Tr in cell 6B with an uncountable Q-set)
+# Report on `axioms-14.md`, sections 8 and 9 (Tr in cell 6B with an uncountable Q-set)
 
-Reader: not the author, 23 December 2026 (UTC). READ: axioms-14 sections 7-9; axioms-11 1.2 and 2; axioms-13 section 3; Reports 22, 27, 28; module headers of LEAN `MeasuredQSet`, `RandomKept`, `MeasuredModel`; `CreatureQSet/Numbers.lean`, `MeasuredQSet/Numbers.lean`, `Creature.lean` (definitions and statements). Nothing compiled. MEMORY = published, not read. "Report 8" = axioms-check-8.md, which was not read again. Notation of axioms-11: P(j) = 2^(k_j), w(j), C(j), T, K = K^delta, x_l; "K-good" = good as in axioms-11 2.2 (K escapes N). P_mu is the probability under mu.
+READ: axioms-14 sections 7-9; axioms-11 1.2 and 2; axioms-13 section 3; Reports 22, 27, 28; module headers of LEAN `MeasuredQSet`, `RandomKept`, `MeasuredModel`; `CreatureQSet/Numbers.lean`, `MeasuredQSet/Numbers.lean`, `Creature.lean` (definitions and statements). Nothing compiled. MEMORY = published, not read. "Report 8" = axioms-check-8.md, which was not read again. Notation of axioms-11: P(j) = 2^(k_j), w(j), C(j), T, K = K^delta, x_l; "K-good" = good as in axioms-11 2.2 (K escapes N). P_mu is the probability under mu.
 
 ## 0. Errors first
 
@@ -101,7 +101,7 @@ s and cov(M) are at most non(N) = aleph1 (Rothberger; s <= non(N)). b > aleph1 b
 *Search for a contradiction.* The library's model of the same rows (Laver forcing with measured posets) satisfies localisation below one bound, and so ~Tr. No conflict: here LB fails, since a narrow slalom for x on long blocks would tie two late coordinates of an MS real. P-points of character aleph1 (PT) are destroyed by Silver and MS reals. Laver and MS stages do not disturb each other: MS is bounding and random reals stay random under both.
 
 ## 4. Entries
-`tr-ms-cell6B-qset-tree` and `tr-ms-cell6B-qset-souslin`, `checked: true`, added to values-Tr-2.yaml in this folder. Tested before on a scratch copy of the tables: no conflict at the levels lean, ordinary, checked and paper; models 1382 to 1384 (checked), 1415 to 1417 (paper); 65728 combinations as before. Each entry lies in exactly one of the 101 rows, and neither row had a model of Tr. The copy under notes/ was not changed, so the repository's tables do not yet count them.
+`tr-ms-cell6B-qset-tree` and `tr-ms-cell6B-qset-souslin`, `checked: true`, added to values-Tr-2.yaml in this folder. Tested before: no conflict at the levels lean, ordinary, checked and paper; models 1382 to 1384 (checked), 1415 to 1417 (paper); 65728 combinations as before. Each entry lies in exactly one of the 101 rows, and neither row had a model of Tr. The copy under notes/ was not changed, so the repository's tables do not yet count them.
 
 ## 5. Not checked, and weakest points
 2.3 and 2.4 have no further reader; they are the points to attack next. T' and T'' beyond Reports 16 and 24; (E) for Laver forcing (Report 8); the published limit theorems (MEMORY). Q(T, Y) is one-sided, with the place parameter i at the i-th level of T; the library's theorems are for the two-sided poset, so they support 2.3 by analogy only.

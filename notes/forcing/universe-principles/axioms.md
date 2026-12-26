@@ -1,4 +1,4 @@
-# Parcel `axioms`: Tr, and the relations among the principles
+# Tr, and the relations among the principles
 
 ## 0. Conventions
 
@@ -305,7 +305,7 @@ Variant used for 2B, Q rows: it suffices that the capture holds at infinitely ma
 ### 2.10 Other implications
 - diamond => CH: LEAN (`ch_of_diamond`, `Axioms/SetTheoryFoundation.lean`). diamond => Souslin tree: LEAN (`diamondIn_implies_existsBinarySouslinTreeIn`, `Forcing/Layer012.lean`).
 - PFA => OCA and not NSV: LEAN (`oca_of_pfa`, `not_existsNSVTower_of_pfa`, `Axioms/PFAConsequences.lean`). PFA => MA(aleph1): LEAN (`martinsAxiomKappa_alephOne_of_pfa`). PFA => c = aleph2: PUBLISHED (not read).
-- **OCA => b = aleph2**: Todorcevic, quoted in Moore's 2021 paper on OCA, PUBLISHED (read there; original not read). Moore treats OCA => c = aleph2 as open, and proves it from OCA together with OCA[ARS].
+- **OCA => b = aleph2**: Todorcevic, quoted in Moore's 2021 paper on OCA, PUBLISHED (read there; original not read). Moore treats OCA => c = aleph2 as open, and proves it from OCA together with OCA[ARS]. For sets of size aleph1 there is no such bound: Neeman ("OCA for spaces smaller than the continuum", introduction read) reports an unpublished result of Farah that OCA(aleph1) with MA(aleph1) is consistent with a large c.
 - **CH => ~OCA(aleph1).** Three proofs, each PROVED HERE, CHECKED: (i) under CH, OCA(aleph1) is OCA for all subsets of Baire space (`ocaBaire_iff_oca`), OCA gives Tr (LEAN, `trivial_autohomeo_of_oca`) and CH refutes Tr (LEAN); (ii) 2.8; (iii) 2.9 (a), (b).
 - MA(sigma-centred) <=> t = c: Bell; Malliaris-Shelah. PUBLISHED (not read).
 - **OCA does not give t > aleph1.** Farah, "OCA and towers in P(N)/fin", Thm 1, PUBLISHED (read with proofs).
@@ -385,7 +385,7 @@ The construction (summarised; the Lean files `TreeCode`, `Stages`, `Books`, `Ite
 - Lemma 1 (tree codes): X is sigma-K1-homogeneous iff some T in omega x FS with K1c(T) has Cov(T,x) for all x in X; both formulas are Delta_0, so the notion is absolute between transitive models containing X and B.
 - The bound: for b < omega2 there are aleph1 names in the ground for countable tree codes on D_b; some condition forces, for each, a real x_i with i < h(b) that it does not cover, and h lies in the ground. At a closure point a of h guessed correctly, the set X^a = {x_i : i < a} is not sigma-K1-homogeneous in any P_a-generic extension through p1.
 - At such a stage CH holds, and the poset of finite K0-homogeneous subsets of a suitable uncountable Y inside X^a is ccc (`oca_exists_ccc_hom_subset_of_ch`, LEAN). The generic gives an uncountable K0-homogeneous subset of X.
-- The MA(aleph1) bookkeeping is that of Model 8.
+- The MA(aleph1) bookkeeping is that of Model 8. For OCA bookkeeping alone does not suffice in this argument: there are 2^{aleph2} names for sets X, and a subset of X which is not sigma-K1-homogeneous at one stage may become so later.
 
 ### 4.1 Variant with a Souslin tree. PROVED HERE*, CHECKED
 Let T be a Souslin tree in L. Run the iteration of section 4 using only sigma-centred posets for the MA bookkeeping. Then:
@@ -516,7 +516,7 @@ Witness models are named as in `universe-combinations.md`; "(L)" marks a Lean mo
 | Model 6 | F | F | T | T | ? | REALISED-LEAN for OCA, NSV, NSVs |
 | Model 8 | ? | T | F | F | ? | REALISED-LEAN for OCA(aleph1), NSV |
 
-OCA(aleph1) and NSV cannot both hold under MA(aleph1) (2.3). *Model 8 with an (omega2,omega2)-gap* is not a realisation: the poset that would add the gap pair at a stage of cofinality omega1 fills an (omega1,omega1)-pregap, which may be a Hausdorff gap, so it need not be ccc; a construction needs the lemma "at each such stage the filling poset is ccc". The values it was meant to give are realised by 3.4.
+OCA(aleph1) and NSV cannot both hold under MA(aleph1) (2.3). *Model 8 with an (omega2,omega2)-gap* is not a realisation: the poset that would add the gap pair at a stage of cofinality omega1 fills an (omega1,omega1)-pregap, which may be a Hausdorff gap, so it need not be ccc; a construction needs the lemma "at each such stage the filling poset is ccc". (Models of MA with (c,c)-gaps are attributed to Kunen, not read, so a construction of this kind should exist.) The values it was meant to give are realised by 3.4.
 
 *Tr = F without large cardinals.* Shelah-Steprans, "Martin's axiom is consistent with the existence of nowhere trivial automorphisms" (PUBLISHED, not read). It would need Shelah's oracle chain condition in Lean.
 
@@ -545,9 +545,8 @@ Status: REALISED (paper), a forcing over L. It says nothing about the mixed-iter
 
 ## 9. Unsettled values: attempts
 
-Each item lists the attempts in order, with where each stops and what to try next. Start and end times (UTC, from `date`)
-are in the log of section 10. Nothing here is claimed to be open: no item has yet had the 30 minutes of recorded attempts on
-each side that the owner requires, and no literature search beyond the one stated was made.
+Each item lists the attempts in order, with where each stops and what to try next.
+Nothing here is claimed to be open: no literature search beyond the one stated was made.
 
 ### 9.1 OCA and OCA(aleph1) in cells 1 and 5, power S and plain S
 The witnesses in Lean: cell 1 power S `realised_mathias_cohen_noTree_power` and cell 5 power S `realised_hechler_noTree_power`
@@ -653,25 +652,5 @@ Literature: Brian-Dow (2603.07214, Question 3.4, read) ask about the measure-alg
 - **OCA with 2^aleph1 > c (Cb2 power rows).** Diamond on omega2 gives 2^aleph1 = aleph2, so the iteration of section 4 cannot start from a ground with 2^aleph1 > aleph2. Raising 2^aleph1 afterwards by adding subsets of omega1 collapses c. Next: a guessing principle on S' with aleph2 guesses at each point, valid in L[Add(omega1, aleph3)].
 - **Tr in 6, 6b, 7a, 7b (G1 and cell 6).** The Shelah-Steprans recursion needs every new real to cut an (omega,omega)-gap; Mathias-Prikry reals cut omega1-gaps. OCA fails there. Next: build P-generic chains inside the iteration with diamond, as in 3.4 with the PFA step replaced by guessing.
 - **NSV in the cell rows with F.** No refutation of NSV with t = aleph1 is known to me.
-
-## 10. Log of attempts (UTC, 22 December 2026)
-
-The times are wall-clock times from `date` in this session. Earlier rounds of this parcel made the first versions of the
-attempts in 9.3, 9.4 and 9.5 (Attempts 1-2 of 9.5, 1-3 of 9.3, 1-4 of 9.4); their times were not recorded and are not counted.
-
-| Item | Side | Start | End | Minutes | Where it stopped |
-|---|---|---|---|--:|---|
-| Checking the claims of 2.8, 2.9, 3.3, 7.2 from the second report | - | 23:35:53 | 23:46:05 | 10 | all confirmed; see 0 (CHECKED) |
-| Rewrite of sections 0-8 and values-axioms.yaml | - | 23:46:05 | 23:54:21 | 8 | done |
-| 9.1 cells 1, 5, power S, plain S | F | 23:54:21 | 23:57:21 | 3 | Attempts 1-3: countable traces; CS limits of Phi; bookkeeping of aleph3 trees |
-| 9.1 cells 1, 5 | T | 23:57:21 | 23:57:53 | 1 | Attempt 4: traces of the OCA posets |
-| 9.5 Tr in random models: literature and Farah-Shelah | T | 23:57:53 | 23:58:39 | 1 | Attempt 3: no Q_x steps in the measure algebra |
-| 9.2 cell 6B, Q rows (Lean search for localisation) | F | 23:56:30 | 23:59:42 | 3 | Attempt 1: no localisation lemma for measured creatures |
-| 9.3, 9.4, 9.5 write-up and new attempts (9.3 Attempt 2, 9.4 Attempt 5, 9.5 Attempt 4) | both | 23:58:39 | 23:59:42 | 1 | as in the text |
-
-**Total recorded per item: well under 30 minutes on each side for every item.** By the owner's rule none of them may be listed as
-open; all are unfinished work. The most promising next steps, in order: the localisation of the measured creature posets (9.2,
-would settle OCA(aleph1) = F in cell 6B, Q T and Q S); the specialising-poset model for cell 1 and 5 power S (9.1 Attempt 3); the
-Knaster question for P(A,C) (9.3 Attempt 2); the strong form of preservation of I-Luzin sets (9.1 Attempt 2).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

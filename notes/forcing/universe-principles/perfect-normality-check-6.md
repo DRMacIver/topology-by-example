@@ -1,4 +1,4 @@
-# Referee's report on perfect-normality-4.md, sections 0-6
+# Report on perfect-normality-4.md, sections 0-6
 
 Read: the manuscript; parts 1 (sections 7, 12), 2, 3 and check-5; `notes/forcing/universe-combinations.{md,yaml}`; the part-4 entries of `values-perfect-normality.yaml`; the Lean statements named below. Sections 7-10 are outside this report, except the sentences of 9 which repeat 6.1.
 Method: each proof was written out again. Nothing was compiled. The yaml was compared with the cells and rows by a script (section 5).
@@ -106,7 +106,7 @@ A script compared each entry with the cell and row in `universe-combinations.yam
 * No entry asserts what E1 refutes.
 
 ## 6. Order of lemmas for Lean
-The files of `Wip/OstaszewskiPreservation` have moved to `Forcing/OstaszewskiPreservation` (Keep, Cut, Antichain, Stages, Escape, FiniteSets, Discrete, KeepBook, LargeTower, Consistent). They treat finite supports and ccc posets, so they give nothing for R; `Escape` has useful facts on dense systems (`cpt_cov`, `Cpt.exists_cov`, `exists_escape`).
+The files of `Forcing/OstaszewskiPreservation` have moved to `Forcing/OstaszewskiPreservation` (Keep, Cut, Antichain, Stages, Escape, FiniteSets, Discrete, KeepBook, LargeTower, Consistent). They treat finite supports and ccc posets, so they give nothing for R; `Escape` has useful facts on dense systems (`cpt_cov`, `Cpt.exists_cov`, `exists_escape`).
 
 **A. 1.1 and 1.2 (one new value, CH + SH without N and K; shortest).**
 1. Inside a transitive model: "countably compact dense system", with block property and hereditary separability as statements about `IsDenseSystemIn` (`SubOstaszewski/Internal`); a totally proper extension keeps countable compactness.

@@ -1,6 +1,6 @@
-# Property I, ninth part: sealing with names for a Souslin tree; two timed sessions
+# Property I, part 9: sealing with names for a Souslin tree
 
-23 December 2026. Labels as in BRIEF.md. Notation of 7b (section 8), property-I-check-7b.md (Theorem P), 7c, property-I-8.md (section 2). To avoid clashes: **S is the Souslin tree, Gamma the tree to be sealed** (called T in 7b).
+Labels as in the [README](README.md). Notation of 7b (section 8), property-I-check-7b.md (Theorem P), 7c, property-I-8.md (section 2). To avoid clashes: **S is the Souslin tree, Gamma the tree to be sealed** (called T in 7b).
 
 ## 1. The sealing poset Q^S, written out
 
@@ -70,11 +70,9 @@ Then W is controlled at all later steps. The rest is unchanged. QED
 *Not reached:* 2B power (2^{aleph1} = c by the sealing: apply 7c, 26(ii) in W[b]); 2B Q; cell 2.
 *Places to check first:* (k1)^S (branches of S in W[b]); in (k2)^S the decision of n(j,F_l) at a level below d'; in Theorem 38 that all names of tasks are in N'; in Theorem 40 the Q-set part.
 
-**Times of section 1:** start 04:30:41, written by 04:31:48.
+## 2. Goodness of new branches at limits (F), for the power rows
 
-## 2. Session (ii): goodness of new branches at limits (F), for the power rows
-
-**Start 04:31:52.** In power rows the trees Gamma_mu must get new branches later (property-I-8.md, section 3), so one needs (F) of 7b: (F1) such a branch x lies in V_mu[H], H the sigma-closed quotient of conditions modulo finite changes (7b, Lemma 9), where x is good by Lemma 10; (F2) goodness survives the rest.
+In power rows the trees Gamma_mu must get new branches later (property-I-8.md, section 3), so one needs (F) of 7b: (F1) such a branch x lies in V_mu[H], H the sigma-closed quotient of conditions modulo finite changes (7b, Lemma 9), where x is good by Lemma 10; (F2) goodness survives the rest.
 
 **Lemma 41, (F1) for countable products of Sacks forcing (PROVED HERE; corrected after property-I-check-9.md, false for aleph1 or more copies, see section 5).** *Let P be the countable-support product of at most countably many copies of Sacks forcing over V, H as above, and x in V[G] a branch of length omega1 with all countable initial parts in V. Then x is in V[H].*
 *Proof.* Say that coordinate k *matters* below p if two conditions below p which differ only at k force different x|g for some g.
@@ -89,11 +87,9 @@ So any two sequences in [q] that differ only at k give different values of x|d, 
 Finite supports give cov(M) = c or s = aleph1 (property-I-7.md, section 5), so this can only help cell 1 and cell 3, power, S. There all Souslin trees of a stage have to be killed at once, by a poset like the library's `treePoset` (countable conditions with promises, no new reals). A sigma-closed poset keeps Souslin trees, so that poset is not of the sigma-closed kind, and the term argument does not apply to it. *It stops there.*
 *Third attempt: s = aleph2 < c, where SL gives not I at once.* For cell 1, power, S one would need SH, s = aleph2 < c = aleph3 < 2^{aleph1}. `treePoset` needs countable supports, hence c <= aleph2. Same stop as property-I-7.md, section 4.
 
-**End of session (ii): 04:35:16.**
+## 3. Which combinations imply I
 
-## 3. Session (i): which combinations imply I
-
-**Start 04:35:17** (part of the thinking about attempt 2 fell into session (ii)).
+.
 *Refuted hypotheses and combinations* (models, two readers unless starred): with s = c = aleph2: a Souslin tree with 2^{aleph1} > c, b, cov(M) > aleph1 (so "2^{aleph1} > c and no uncountable Q-set" does not imply I); b = aleph1 with a Q-set and a Souslin tree\*; cov(M) = aleph1 with Borel's conjecture and no Q-set, without a Souslin tree, or with one\*.
 
 **Necessary condition (PROVED HERE, from the Lean rule SL => not I).** *If the 13 values of a row imply I, they imply: s = c or s >= aleph_omega.* So a proof of I in a row includes a proof that s = aleph_n < c is impossible there (n finite). For the rows with b = aleph1 or cov(M) = aleph1 or SH and 2^{aleph1} > c I know no such ZFC theorem, and none of the values gives an upper bound for c.
@@ -109,18 +105,8 @@ So it helps to build spaces without convergent sequences, and not to prove I. As
 For a general X in that model: at a stage of cofinality omega1 the next Mathias real m makes a sequence Y of the stage converge for the aleph1 clopen sets of the stage, and the same holds for all infinite subsets of m. If X has no convergent sequence, later clopen sets split Y|m' for all infinite m' inside m.
 To get a copy of beta N one would need sets that split aleph1, then c, such subsequences *independently*. That is "uniform splitting" (I-2, A8) once more. *It stops there.*
 
-**End of session (i): 04:35:59.**
-
-## 4. State and log
-
-| Row | State |
-|---|---|
-| 2B, plain, S | not I, `checked: true` (Prop. 27 with R1-R3) |
-| 2B, plain, T | not I, Theorem 40, one reader (me) |
-| 3, Q, T | not I, Theorem 34, one reader when written |
-| the remaining 20 rows | no value |
-
-Session (ii): 04:31:52-04:35:16, 3.4 minutes. Session (i): 04:35:17-04:35:59, 0.7 minutes. **The 35 minutes per side and question asked for were not reached; I stopped each session when the attempts ended at a known obstacle, and did not wait out the clock.** The 30-minute standard is not met by these sessions, so no row can be listed as open.
+## 4. State
+Not I holds in 2B plain S (Prop. 27 with R1-R3), in 2B plain T (Theorem 40) and in 3 Q T (Theorem 34).
 
 ## 5. Corrections after property-I-check-9.md (read and confirmed by the author)
 

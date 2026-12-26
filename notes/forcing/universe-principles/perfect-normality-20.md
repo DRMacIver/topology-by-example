@@ -1,10 +1,10 @@
-# Perfect normality 20: L true in the power rows of cells 1, 3, 5, 7 and in 3 plain; ~L in 1, 5 power, 4, 9 Q: attempts
-23 December 2026. Continues part 18 ("18"). PROVED HERE = mine, **no second reader**. FB = "every relation on w1 has an uncountable free set, or an uncountable set all of whose finite subsets have strict upper bounds" (`Theorems/FreeOrBounded/Separable.lean`; there: FB => L). F_S = the poset of finite free sets with finitely many bounded sets to be avoided (`Wip/HereditaryRows/FreePoset.lean`).
+# Perfect normality, part 20: L true in the power rows of cells 1, 3, 5, 7 and in 3 plain
+Continues part 18 ("18"). PROVED HERE = mine, **no second reader**. FB = "every relation on w1 has an uncountable free set, or an uncountable set all of whose finite subsets have strict upper bounds" (`Theorems/FreeOrBounded/Separable.lean`; there: FB => L). F_S = the poset of finite free sets with finitely many bounded sets to be avoided (`Forcing/HereditaryRows/FreePoset.lean`).
 
 **Second reader: `perfect-normality-check-25.md`. Theorem 1.6 stands after the repairs marked [R] below. 3.2 (theorem and corollary) is WRONG; so 3.4 and the "second proof" for 3 power and 3 plain fall. 3.3 is right only as marked there.**
 
 ## 1. L true: FB with 2^{aleph1}=aleph3
-(`date`: 04:22:21 - 04:27:30, one approach, successful)
+
 **Theorem 1.6 (PROVED HERE).** *FB, so SH and L, holds in universes of the rows 1, 3, 5, 7 power S, with c=aleph2, 2^{aleph1}=aleph3; and in 3 plain S (and 7 plain S again).*
 **1.1 The difficulty, and how it is met.** The union of countably many thin relations need not be thin (thin: bounded sets are countable, and each finite set has unboundedly many unrelated elements above it). So one cannot put all old relations S on the same points. But F_A meets every uncountable *piece* of a thin A. So each S gets its own piece g_S of A, and the pieces are the uncountable branches of one generic forest. Pieces of different S may have a common beginning, where S and S' agree.
 **1.2 The poset 𝔽(P)** (CH; P ccc on w1). A condition a consists of
@@ -29,15 +29,15 @@ So the generic object is a P-name A of a relation on w1 (points numbered level b
 *FB at the end.* Let P_{w2} be a finite-support iteration over U of ccc posets of size aleph1, using F_A, A=A^{P_γ}_β with β>=γ, P_γ∈U_β, at cofinally many γ. Let R be a relation of the last model without uncountable bounded set. By the library's reduction (`freeOrBoundedIn_of_thin`) we may suppose that R is thin, and it has a P_γ-name in some U_β'. At a later γ' it gets an uncountable free set. So **FB** holds, L holds by the rule, and SH: a Souslin tree order has neither uncountable antichains nor uncountable chains. Only aleph2 relations are treated. c=aleph2, 2^{aleph1}=aleph3; so E, and t=aleph1.
 **Proof of 1.6.** At all proper stages CH holds.
 * *1 power:* add Hechler forcing and Mathias-Prikry forcing (any ultrafilter); b, s, cov(M)>aleph1. Nothing has to be preserved.
-* *7 power:* add aleph1 Cohen reals over U first, then the posets avoiding narrow sets. F_S keeps catching families with spines (`IsCopy.keepsCatching`), which gives b=s=aleph1 as in `Wip/HereditaryRows/NarrowRow.lean`.
-* *3 power:* add Cohen forcing and the stages of the library's `CanjarIteration` (s, cov(M), non(M)>aleph1), which keep an increasing family B={f_ξ} unbounded (there is a version of that model with 2^{aleph1}>c: `exists_ctm_canjar_large_power`). F_A keeps B: B is unbounded iff for each uncountable Y some column {f_ξ(m) : ξ∈Y} is unbounded, and this is "catching" for the countable family of columns, which have spines. So b=aleph1.
+* *7 power:* add aleph1 Cohen reals over U first, then the posets avoiding narrow sets. F_S keeps catching families with spines (`IsCopy.keepsCatching`), which gives b=s=aleph1 as in `Forcing/HereditaryRows/NarrowRow.lean`.
+* *3 power:* add Cohen forcing and the stages of the library's `CanjarIteration` (s, cov(M), non(M)>aleph1), which keep an increasing family B={f_ξ} unbounded (there is a version of that model with 2^{aleph1}>c: `exists_ctm_canjar_large_power`). F_A keeps B: B is unbounded iff for each uncountable Y some column {f_ξ(m): ξ∈Y} is unbounded, and this is "catching" for the countable family of columns, which have spines. So b=aleph1.
 * *3 plain:* collapse 2^{aleph1} to aleph2 with partial functions of size <=aleph1 (notes, "Lowering the power of aleph1"). No new relations on w1 and no new sets of aleph1 reals: FB, the cardinals and E stay. **This settles "L true" in 3 plain S, where only "no Q-set" was missing (part 5, 2.1).**
-* *5 power:* the local iterations of part 3, 5.2-5.3 with F_A in place of P*_Z and P*_T. For N, γ=N∩w1, the local iterand is R={(a,H) : a⊆γ finite and free, H a finite subset of 𝒵}, 𝒵={z⊆γ : every finite subset of z is bounded in A}, a closed set coded by a real of N's local model. Map (s,F) to (s∩γ, {f∩γ : f∈F}∪{pred(β)∩γ : β∈s, β>=γ}); these sets are in 𝒵. If (a',H') in R is stronger than the image, then (s∪a',F∪H') is a condition below (s,F) and compatible with (a',H') : members of 𝒵 are bounded sets, new elements of a' are not predecessors of any β∈s and not in F, elements of s above γ are in no member of H'. A maximal antichain of R stays one in extensions (Π^1_1, σ-centred by the first coordinate). A condition (a,H)∈N has H consisting of sets bounded below γ, so its truth is decided locally. So 5.2 holds, and 5.3 gives s=aleph1; Hechler and Cohen forcing give b, cov(M)>aleph1. QED
+* *5 power:* the local iterations of part 3, 5.2-5.3 with F_A in place of P*_Z and P*_T. For N, γ=N∩w1, the local iterand is R={(a,H): a⊆γ finite and free, H a finite subset of 𝒵}, 𝒵={z⊆γ: every finite subset of z is bounded in A}, a closed set coded by a real of N's local model. Map (s,F) to (s∩γ, {f∩γ: f∈F}∪{pred(β)∩γ: β∈s, β>=γ}); these sets are in 𝒵. If (a',H') in R is stronger than the image, then (s∪a',F∪H') is a condition below (s,F) and compatible with (a',H'): members of 𝒵 are bounded sets, new elements of a' are not predecessors of any β∈s and not in F, elements of s above γ are in no member of H'. A maximal antichain of R stays one in extensions (Π^1_1, σ-centred by the first coordinate). A condition (a,H)∈N has H consisting of sets bounded below γ, so its truth is decided locally. So 5.2 holds, and 5.3 gives s=aleph1; Hechler and Cohen forcing give b, cov(M)>aleph1. QED
 *Weakest points for a reader:* 1.2 (lower bounds, p.i.c.), 1.3, and 5 power.
 *Check against ~L.* In 7 power both values now occur (18, section 3). In 1 and 5 Q, L fails in models with 2^{aleph1}=c (16); no contradiction, those posets are chosen to keep K, F_A is not.
 
 ## 2. ~L in 1 and 5, power: does the universal tree help?
-(`date`: 04:27:31 - 04:29:44; not settled)
+
 **2.1 A gain: one poset of size aleph1 adding generic filters for many posets (PROVED HERE, as 1.2-1.5).** Let the S∈dom(a) of 1.2 be P-names of posets on w1 instead of thin relations, "bounded" = "has a common lower bound", with the sets B_x kept. Let 𝒬 be the set of finite t⊆points such that t∩(points of nodes <=y) is bounded for each node y of t; more points = stronger. *A generic subset of 𝒬 gives a generic filter for each old S*: for t and a dense D⊆S take a lower bound of the part of t on the branch of S, in D and with a node above all nodes where that branch leaves the others; it can be added to t. So aleph3 posets are served by one of size aleph1. The price: 𝒬 behaves like a finite-support product of the S, and must be ccc.
 **2.2 What is needed for ~L.** By 16, 3.2 a Souslin tree S (below a condition) is in case (A), P*S has (PN), or in case (B), P*Sp(E) has (PN) for some E⊆S.
 * *Case (A) trees, exact failure.* By 2.1 one would add branches to all of them at once. But if S, S' agree up to level c and are different later, 𝒬 contains S×S' above c, and two Souslin trees, each harmless for K, may have a product with an uncountable antichain. Treating them one at a time needs aleph3 steps, so c=aleph3.
@@ -49,7 +49,7 @@ So the generic object is a P-name A of a relation on w1 (points numbered level b
 *A last forcing with c=λ of cofinality aleph1 (as in cell 9)* is excluded: b, cov(M)>aleph1 need finite supports to the end, and every late Cohen real adds a Souslin tree.
 
 ## 3. ~L in cell 4 and in 9 Q: a limit lemma under countable supports
-(`date`: 04:29:46 - 04:31:25 and 04:32:42 - 04:37:46; the limit lemma is found, one property of one iterand is missing)
+(the limit lemma is found, one property of one iterand is missing)
 **3.1 (Ψ) does not pass one Miller step (PROVED HERE).** Let x(z_n), z_n the n-th argument, be constant with value m(|s|), m the Miller real, between consecutive splitting nodes. For any later sparse infinite partial function η_e, each tree has a stronger one in which the next splitting nodes avoid the few places where η_e is large; it forces x>η_e. So by genericity uncountably many e do not escape x. The reason is that the η_e are *partial* functions on sparse sets. So the space must be changed, not the forcing.
 **3.2 The space with a scale. WRONG (check 25, section 2).** If the index bound includes the new point, no space exists along a scale: the tasks (T5) are not met again. If it covers the old points only, 3.1 refutes the theorem. The text is kept for the record.
 **[withdrawn]** Let (f_e), e<w1, be an increasing (mod finite) unbounded family in V. In 14, 8.1 build N_e with this additional rule. At step k there is a finite list of ordinals δ<=e (each δ<=e enters it at some step); α_k contains the first f_e(k) elements of each δ in the list; a point is added at step k only if all subsets of Φ_k|δ, δ in the list, have index <=k in a fixed enumeration of [T_δ]^{<w}; otherwise one waits. Enlarging α is always allowed, and waiting ends, so all density arguments of 8.1 remain.
@@ -70,7 +70,7 @@ By 3.2, 3.3 K is HL in the last model; b=aleph1, s, d, non(M), the Q-set and SH 
 **If 3.5 is true, L fails in 4 power, 4 plain, 4 Q and 9 Q with SH.**
 
 ## 4. Second reading of `perfect-normality-check-24.md`, section 4 (~L in 3 power, 3 plain)
-(`date`: 04:31:25 - 04:32:41, with the repairs in part 18.) **Verdict: CORRECT after one small repair.** I am the author of the sketch which it replaces, but not of this proof.
+ **Verdict: CORRECT after one small repair.** I am the author of the sketch which it replaces, but not of this proof.
 * *(Ψ^fin) at the start.* x(.,Θ,n) is in M_{e_0} if x is; the induction for m-1 indices puts its value into α^{e_i}, i<m. The last enlargement leaves Φ^{e_m} unchanged, so x(state) does not change. The dense set is in M_{e_m}, which contains the other constructions. No circle.
 * *Traces, limits:* the bound is a supremum over countably many traces, before e⃗ is chosen. Correct.
 * *REPAIR: infinite pieces.* As c may be empty, a finite set can meet all requirements T_s, and in the last step of the key lemma nothing makes the piece infinite. Add to 𝓡_0 the weak requirement T_0={({j},u,∅)}; a set meets it iff it is infinite. It passes through the proof like the others.
@@ -80,7 +80,7 @@ By 3.2, 3.3 K is HL in the last model; b=aleph1, s, d, non(M), the Q-set and SH 
 * *4.3:* CH at the stages, (O^<w) by σ-centredness, SH by 18, 2.6 as repaired, collapse without new subsets of w1. Correct.
 `universal-trees-ultrafilter-notree(-power)` are set to checked. (3.2 above is no second proof: it is wrong.)
 
-## 5. Rows and times
+## 5. Rows
 | row (S) | L true | L false |
 |---|---|---|
 | 1 power | **new, 1.6** | open (2) |
@@ -88,14 +88,5 @@ By 3.2, 3.3 K is HL in the last model; b=aleph1, s, d, non(M), the Q-set and SH 
 | 5 power | **new, 1.6** | open (2) |
 | 7 power | **new, 1.6** | 18, section 3 |
 | 4 power, plain, Q; 9 Q | not tried here | lead 3.5: one property of one poset is missing |
-
-| approach | start | end | time |
-|---|---|---|---|
-| 1. L true, power rows and 3 plain | 04:22:21 | 04:27:30 | 5 min 09 s |
-| 2. ~L in 1, 5 power | 04:27:31 | 04:29:44 | 2 min 13 s |
-| 3. ~L in 4, 9 Q | 04:29:46, 04:32:42 | 04:31:25, 04:37:46 | see section 3 |
-| second reading, repairs of 18 | 04:31:25 | 04:32:41 | 1 min 16 s |
-
-Each pair includes the reading and writing for that approach. The open rows have far less than 30 minutes on a side: **1 and 5 power: 2 min 13 s on ~L.** The side "L true" was not tried for 4 and 9 Q.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

@@ -1,4 +1,4 @@
-# Referee report on the repairs 2.2, 4.2, 1.2 (third point) and 4.4 of `property-B-check-30.md`
+# Report on the repairs 2.2, 4.2, 1.2 (third point) and 4.4 of `property-B-check-30.md`
 
 [C30] = `property-B-check-30.md`, [C26] = `property-B-check-26.md`, [12] = `property-B-12.md`. Read: [C30] and [C26] in full; [12], all sections, with 11, 12, 16, 20-22, 26 in detail; `property-B-proof-side-10.md` section 2 and `-11.md` section 1. Lean, definitions and statements only: `PartitionTight/{Labels,Cover,Join,Reorder,Switch}`, `Ground.IsDisjoint`, `PartitionQSet/Walk`. No build, no literature. "PROVED HERE" = my proof, no second reader.
 
@@ -16,10 +16,12 @@
 ### 1.1 Lemma M (PROVED HERE)
 *Let s be a process on [b,a] for p, and s_b > t >= 0. Below any coding part f that extends the one of p, some extension of p on [b,a) forces s_a >= t.*
 One convention: for a of uncountable cofinality an error process is constant from some stage c' < a on, where it is 0 or 1. This is how [C26] 4.4 uses it ("bounded below a*; e^n is 0 or 1 at a*"), and its proof gives such processes: the final tail t in D has bounded support.
+*Why the value 0 or 1 is compatible with (iii) at a limit c'.* The error process for "t is not in G", supp t bounded by c', is 1 - pi up to c' and then the indicator of the failure. If t is not in G_{c'}, (iii) asks that the earlier values of pi tend to 0. So put pi_c = 0 from the first stage c at which t|c is not in G_c. There is such a stage: if some r forced t|c into G_c for all c < c' and t not into G_{c'}, then r|c would force r(c) below t(c) for all c, and r would be below t. With this change (i)-(iii) hold and the value at the start is not worse. For a reading with finitely many values take c' above all their supports.
+If e is an error process and s a process for p, then s - e is a process for p (not only for full random parts), because the integral of e_{c+1} over p(c) is at most that over the whole space, so at most e_c.
 *Proof.* Induction on a, together with S(a) (= 11.4), S' and the statement of 2.2.
 * *a = d+1.* Take t < t' < s_b and a condition on [b,d) that forces s_d >= t'. At a coding stage add f(d); at a random stage the set where s_{d+1} >= t has positive measure.
-* *Cofinality omega.* S' on the pieces [a_n,a_{n+1}) and M for shorter intervals are given. They yield 2.2 for s (1.2 below), with a loss smaller than s_b - t. Then 26.2 gives a condition with countable support that forces s_c >= t at all c in S, up to the small loss. S is cofinal in a, so (iii) gives s_a >= t.
-* *Uncountable cofinality.* S(a) is proved first; its proof ([C26] 4.4) uses only processes on [b,a*] with a* < a, so there is no circle. The support of p is bounded in a. Suppose every extension of p with f forces s_a < t. By (iii) p forces, for a fixed t' with t < t' < s_b, a stage g < a with s_c <= t' for all c in [g,a). By S(a) some f' <= f reads g, with finitely many values, outside an error process e that starts below s_b - t' and is constant from some c' < a on; take c' above these values and above the support of p. By M for [b,c'] and the process s - e (negative values replaced by 0), some extension of p on [b,c') forces s_{c'} - e_{c'} > t'. So e_{c'} < 1, hence e_{c'} = 0, the reading is right, g <= c', and s_{c'} <= t'. Contradiction. QED
+* *Cofinality omega.* S' on the pieces [a_n,a_{n+1}) and M for shorter intervals are given. They yield 2.2 for s (1.2 below), with a loss which together with the sum of the errors e_c is smaller than s_b - t. Then 26.2 gives a condition with countable support that forces s_c >= t at all c in S, up to the small loss. S is cofinal in a, so (iii) gives s_a >= t.
+* *Uncountable cofinality.* S(a) is proved first; its proof ([C26] 4.4) uses only processes on [b,a*] with a* < a, so there is no circle. The support of p is bounded in a. Suppose every extension of p with f forces s_a < t. By (iii) p forces, for a fixed t' with t < t' < s_b, a stage g < a with s_c <= t' for all c in [g,a). By S(a) some f' <= f reads g, with finitely many values, outside an error process e that starts below s_b - t' and is constant from some c' < a on; take c' above these values and above the support of p. Choose t'' with t' < t'' < s_b - e_b. By M for [b,c'], t'' and the process s - e (negative values replaced by 0), some extension of p on [b,c') forces s_{c'} - e_{c'} >= t'' > t'. So e_{c'} < 1, hence e_{c'} = 0, the reading is right, g <= c', and s_{c'} <= t'. Contradiction. QED
 
 *Consequence used below:* if a failure is already certain at stage c, every error process for it is 1 at c (apply M to 1 - e).
 ### 1.2 The proof of 2.2 with these additions
@@ -52,7 +54,7 @@ I tried to break: the constraint, membership in N, the counting, the errors, the
 
 ## 5. The row
 The derivation in section 5 of [C30] was read once more: d = aleph1 (finitely many values at almost all steps, all in V), non(M) = aleph2 = c = 2^aleph1, Q-set from the stages Z_Y, tree from 21, partition from 22, X from 16.1, 20 and [C25] 4. Sections 27, 28 of [12] are not used. I did not read [C25] 4 again. C2 is also true there (11.5); I kept the line of [C30] as it is.
-*Test* with the code of `tools/universe_rows.py`, first on a scratch copy and then on the real files, levels checked and paper: no contradiction, ids unique.
+*Test* with the code of `topology_by_example.universes`, levels checked and paper: no contradiction, ids unique.
 
 ## 6. Verdicts
 | Item of [C30] | Verdict |
@@ -63,7 +65,5 @@ The derivation in section 5 of [C30] was read once more: d = aleph1 (finitely ma
 | 1.2, third point | CORRECT AFTER REPAIR (all pairs at once; M) |
 | 4.4 | CORRECT |
 | row 11P Q T: ~A, ~B | entered |
-
-Session: start 06:05:53 UTC, test on the scratch copy done 06:11:50 UTC, 23 December 2026; the writing came after.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

@@ -1,4 +1,4 @@
-# Referee report on Theorem A' (axioms-check-3.md), with a proof for the plain rows
+# Report on Theorem A' (axioms-check-3.md), with a proof for the plain rows
 
 Scope: Theorem A' and sections 4-6 of `axioms-check-3.md`; Theorems A and B of `axioms-2.md`; the gaps g3 and g4. The author of this
 report wrote neither manuscript. "The first report" is `axioms-check-3.md`.
@@ -235,7 +235,7 @@ taken closed under the function giving the next occurrence. The repair is CORREC
 The order of 6.8 of the first report is right. For Theorem A'' add: (1) the splitting lemma of 5.2 (a chain in 2^{<omega}, countably many values); (2) the lemma of 5.4, whose parts (i), (ii) are general facts on ccc posets and trees; (3) the entangled set of 5.5, needed only for ~O1 in cells 1 and 5. The shortest new targets are plain T of cell 5 and of cell 3, which need neither colour posets nor Q-sets.
 
 ## 9. Values and sources
-`values-Tr.yaml` has 22 variants. The 16 marked checked (G1, G2, the ten Q rows, plain T and S of cells 7, 8) are established by the first report and here. The six for the plain rows of cells 1, 3, 5 rest on section 5 only and need a second reader. A copy of the tracked values files with this file added passes `universe_rows.py models --level paper` without contradiction.
+`values-Tr.yaml` has 22 variants. The 16 marked checked (G1, G2, the ten Q rows, plain T and S of cells 7, 8) are established by the first report and here. The six for the plain rows of cells 1, 3, 5 rest on section 5 only and need a second reader. A copy of the tracked values files with this file added passes `python -m topology_by_example.universes models --level paper` without contradiction.
 
 Read: math/0011166 (section 2 complete, last section); 2207.10557 (complete; 2.4, 2.9 and 2.14 checked line by line, the main lemma of section 4 read but not reconstructed); math/9308214 (section 1); 1112.3571 (as stated in section 7). Not read: the original proof of Velickovic's lemma (the library's statements replace it), Solovay's and Jensen's papers on Souslin algebras.
 No information from the memory notes was used.

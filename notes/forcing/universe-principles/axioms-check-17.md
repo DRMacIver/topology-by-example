@@ -1,4 +1,4 @@
-# Referee report on axioms-9.md: Theorem 9.1 (Tr in cells 11 and 11P with a Q-set) and Lemma R
+# Report on axioms-9.md: Theorem 9.1 (Tr in cells 11 and 11P with a Q-set) and Lemma R
 
 Labels: PROVED HERE, LEAN (statement and proof read in the library, nothing rebuilt), MEMORY (published, not read here). Theorem T' of `axioms-8.md` is taken as given (`axioms-check-16.md`). r <= q means that r is stronger. "(E)" is the property of `axioms-check-8.md` 3.1. "Report 8" is that file. The repairs in sections 2 to 4 are by this reader and have had no second reader.
 
@@ -97,7 +97,7 @@ Functions of M[G_ξ] are bounded by functions of M ∩ V when G_ξ is M-generic,
 
 **4.3 Cardinals.** Each iterand is proper with the isomorphism condition: Silver LEAN (`isPicIn_silver`), random and Cohen as posets of reals under CH, C_Y LEAN, trees LEAN. Hence aleph_2-c.c., CH at earlier stages and c = aleph_2. The ground model satisfies GCH, for 2^aleph_1 = aleph_2 and the bookkeeping.
 
-**4.4 Values.** The coding makes a set of size aleph_1 a Q-set: ~E, ~X. All iterands except Cohen are bounding, so E2 must carry *random* forcing: d = aleph_1 gives D, ~Hu, ~Me, ~R, ~C, ~TC, ~Co, ~Z, ~O1, ~OC, ~PF (by the rules of the table). Random reals on E2 give M. Cell 11: ~Pa by `Avoiding` (LEAN, `avoiding_of_tasks`, with the version `withTasks`). Cell 11P: Pa by line preservation: C_Y and trees LEAN, random by Report 8, 4a, Silver by `axioms-check-16.md` section 5. T rows: a Souslin tree survives C_Y and Silver (LEAN), random (Knaster) and limits (LEAN). S rows: `not_existsBinarySouslinTreeIn_of_trees` (LEAN). CORRECT. The four value lists were closed under the rules at level `paper` by `tools/universe_rows.py`: no conflict.
+**4.4 Values.** The coding makes a set of size aleph_1 a Q-set: ~E, ~X. All iterands except Cohen are bounding, so E2 must carry *random* forcing: d = aleph_1 gives D, ~Hu, ~Me, ~R, ~C, ~TC, ~Co, ~Z, ~O1, ~OC, ~PF (by the rules of the table). Random reals on E2 give M. Cell 11: ~Pa by `Avoiding` (LEAN, `avoiding_of_tasks`, with the version `withTasks`). Cell 11P: Pa by line preservation: C_Y and trees LEAN, random by Report 8, 4a, Silver by `axioms-check-16.md` section 5. T rows: a Souslin tree survives C_Y and Silver (LEAN), random (Knaster) and limits (LEAN). S rows: `not_existsBinarySouslinTreeIn_of_trees` (LEAN). CORRECT. The four value lists were closed under the rules at level `paper` by `topology_by_example.universes`: no conflict.
 
 ## 5. Lemma R
 
@@ -108,9 +108,5 @@ The proof takes the random real x_l at stage α_l and says that it is random ove
 ## 6. Entries
 
 Written to `values-axioms.yaml` with `checked: true`: `tr-silver-cell11-qset-tree`, `tr-silver-cell11-qset-souslin`, `tr-silver-cell11P-qset-tree`, `tr-silver-cell11P-qset-souslin`. Values as in `axioms-9.md` section 6. The weakest points for a next reader are 3.2 (Case 2) and the marks in the 11P tower (section 2).
-
-## 7. Log
-
-Times from `date`, 23 December 2026, UTC. Start 03:39; readings 03:40, 03:42, 03:43, 03:45, 03:48; this file written 03:50. No Lean build, lint or test was run. The reference copies of the books are not on this machine.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

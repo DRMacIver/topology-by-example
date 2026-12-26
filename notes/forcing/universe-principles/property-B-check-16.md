@@ -1,6 +1,6 @@
-# Property B, sixteenth check: property-B-proof-side-6.md, section 9 and 3.1
+# Report on property-B-proof-side-6.md, section 9 and 3.1
 
-Second reader, not the author. "NB" = `colouring-kept-notebook.md`, second task. Labels: READ (where), PROVED (here), LEAN (statement read, nothing built), MEMORY.
+Second reader, not the author. "NB" = `property-B-proof-side-6.md`, section 1A. Labels: READ (where), PROVED (here), LEAN (statement read, nothing built), MEMORY.
 Not judged: 7.3, that is A in the CH row.
 
 ## 0. Errors and omissions first
@@ -15,7 +15,7 @@ No step is false. To repair or add, in order of weight:
 
 ## 1. Search for a contradiction
 * *The configuration of 2.5.* D = "a point of H' is added" is dense. If the constraints for f and h(f) excluded H', step (i) for D would give a point of H' in O_n. So by 9.2 the configuration does not occur. The reason is visible: the targets are points y below d, near which both sides agree, and only the choice among them is made on the sides.
-* *Domination.* My own attempt (`far-relations-pic.md`) stopped because for a promise (W_a) the levels from which on W_a is kept are functions of j, and with b = aleph1 no uncountable set of such functions need be bounded. Here only the countably many sets M_1, M_2, ... occur, so "one m for uncountably many a" is a countable pigeonhole. A family like a scale would give, by the recursion of Lemma 3, a free sequence of R. So b is not used, correctly.
+* *Domination.* An earlier attempt, with functions as bounds in place of the sets M_m, stopped because for a promise (W_a) the levels from which on W_a is kept are functions of j, and with b = aleph1 no uncountable set of such functions need be bounded. Here only the countably many sets M_1, M_2, ... occur, so "one m for uncountably many a" is a countable pigeonhole. A family like a scale would give, by the recursion of Lemma 3, a free sequence of R. So b is not used, correctly.
 * *Where the hypothesis enters.* For a relation with a free sequence Lemma 3 fails, so nothing is claimed for all compacta.
 * *Weak diamond.* X alone cannot refute SA or B: CH with A and B is consistent (Dow and Eisworth, as recorded in `ch-A-B`).
 * *Parametrised diamonds.* The diamond for s refutes A (READ, `compact-convergence.md` as cited in the manuscript), and it holds in many models with s = aleph1 obtained by iterating definable posets. P depends on U and K_0 and is not definable, so these theorems do not apply. The entries claim SA and B, not A, so that rule gives no conflict in any case.
@@ -61,11 +61,11 @@ Q, P, Q_T are totally proper, < omega1-proper and aleph1-iterable (Q_T: notes, 7
 | 6B | s, cov(M) = aleph1, Borel | as 5 and 2B |
 
 Lower bounds (values > aleph1) come from the reals added cofinally, and need only the aleph2-c.c. ~Z: in cells with b = aleph1, and with cov(M) > aleph1 (LEAN lemmas used in `ProperModels/`). ~Pa: from d > aleph1, except 11 and 12.
-*List of rows.* By the code of `tools/universe_rows.py` each of the 15 entries fixes all thirteen exact values, each is one of the 101 rows, and it is the row of the library's model of that cell (`realised_*_noTree_power`, for cell 8 `realised_noSouslin_cohen_power`, for cell 9 `realised_random_keeping_power`, for CH `realised_continuumHypothesis_souslinHypothesis`). The fourteen are cells 1, 2B, 3, 4, 5, 6B, 7, 8, 9, 10, 11, 11P, 12, 12P. Cell 6 is not covered. A has no value in the fourteen.
+*List of rows.* By the code of `topology_by_example.universes` each of the 15 entries fixes all thirteen exact values, each is one of the 101 rows, and it is the row of the library's model of that cell (`realised_*_noTree_power`, for cell 8 `realised_noSouslin_cohen_power`, for cell 9 `realised_random_keeping_power`, for CH `realised_continuumHypothesis_souslinHypothesis`). The fourteen are cells 1, 2B, 3, 4, 5, 6B, 7, 8, 9, 10, 11, 11P, 12, 12P. Cell 6 is not covered. A has no value in the fourteen.
 
 ## 6. Verdict
 9.0, Lemmas A, B, C, 9.2, 9.3 (a)-(d) and 3.1 stand, relative to the pic theorem (Shelah), and (c) also to the Main Theorem of the notes. In `values-B-proof.yaml` I set `checked: true` for the 14 entries `*-power-noTree-B` and for `ch-noTree-A-B`. **From the last I removed the value A**, with a comment above it, because an entry can only be marked as a whole and A (7.3) has no second reader. Its id still says A. Nothing else was changed there.
 
-Times (`date`, 23 December 2026, UTC): 04:02:23 to Wed Dec 23 04:08:48 UTC 2026. No Lean was built.
+No Lean was built.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

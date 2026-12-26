@@ -1,6 +1,6 @@
-# Property I, check 13: `property-I-10.md`, sections 8 and 9
+# Report on `property-I-10.md`, sections 8 and 9
 
-Second reader, 23 December 2026. Read: sections 8 to 10 in full, and section 1 for the setting. Nothing was compiled. Refereed: Observation 49, Theorem 50, Lemma 51, (KP) with its partial solution, Propositions 52, 53, 54.
+Read: sections 8 to 10 in full, and section 1 for the setting. Nothing was compiled. Refereed: Observation 49, Theorem 50, Lemma 51, (KP) with its partial solution, Propositions 52, 53, 54.
 Not refereed: 8.1 (BT), the attempts and "points of failure", the remarks on PFA and on averages. PUBLISHED facts quoted there were not looked up.
 
 ## 0. Errors first

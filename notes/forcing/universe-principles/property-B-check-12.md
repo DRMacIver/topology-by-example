@@ -1,6 +1,6 @@
-# Second reading of `property-B-7.md` (fan guessing over s = aleph1)
+# Report on `property-B-7.md` (fan guessing over s = aleph1)
 
-Independent reader. [7] = `property-B-7.md`, [2] = `property-B-2.md`, [MHD] = Moore-Hrusak-Dzamonja. "Read" means that I opened the place named; "memory" means that I did not. No Lean was built and nothing here is formalised. Clock: first reading of `date` 23 Dec 2026 03:30:37 UTC; last one before writing 23 Dec 2026 03:40:18 UTC.
+Independent reader. [7] = `property-B-7.md`, [2] = `property-B-2.md`, [MHD] = Moore-Hrusak-Dzamonja. "Read" means that I opened the place named; "memory" means that I did not. No Lean was built and nothing here is formalised.
 
 ## 0. Verdicts
 | item | verdict |
@@ -128,7 +128,7 @@ For *one* family F in N (partition posets) the set of conditions with a tree dis
 **3.3.** Let W' have no new omega1-sequences of members of W. K is given by the run, a sequence of length omega1 of hereditarily countable objects, and its points are subsets of omega1. So K has the same points and the same clopen sets in W'. Since the algebra of clopen sets has size aleph1, the worry about ultrafilters in `property-B-6.md` 1.1 (read) does not arise. Subsets of K may be new. *Hereditarily separable:* a left-separated sequence of length omega1 with clopen neighbourhoods would be in W. *Completely normal:* for separated P, Q take countable dense H, L; the sets cl H \ cl L and cl L \ cl H are in W, separated, and contain P and Q. *Convergent sequences* are in W. QED
 
 ## 6. Section 3.4 of [7]: the exact row
-**Test.** Does some recorded rule or theorem give A or B in cell 12 T? No: the rules for B need t > aleph1, or SR and SZ, or Souslin-free hypotheses, and SZ, K fail here. With `tools/universe_rows.py`, level paper, both variants are consistent with all rules. Undetermined are then Hp, F, Tr for the power row, and also N, V for the plain one.
+**Test.** Does some recorded rule or theorem give A or B in cell 12 T? No: the rules for B need t > aleph1, or SR and SZ, or Souslin-free hypotheses, and SZ, K fail here. With `topology_by_example.universes`, level paper, both variants are consistent with all rules. Undetermined are then Hp, F, Tr for the power row, and also N, V for the plain one.
 
 *Ground model.* L[Add(omega1,aleph3)] satisfies diamond, CH and 2^aleph1 = aleph3 (memory; standard). In the library `exists_isGround true` (read) gives a model with `DiamondIn` and 2^aleph1 > aleph2.
 **Reference to change.** `realised_noPartition_power` starts from `exists_ctm_ch_large_power`, which *does not state diamond*. The right theorem is **`exists_noPartition_tree`** (`JointProfiles/NoPartition.lean`, read). It has M with `IsGround M true`, the iteration `promiseSpec` of length omega2 over M, and a last step N. For `power = true` it gives `withTree true true false false false false false false`, and for `power = false` the same with 2^aleph1 = c.

@@ -1,6 +1,6 @@
-# Referee report on `joint-values-1.md`, sections 8 and 9
+# Report on `joint-values-1.md`, sections 8 and 9
 
-Reader independent of the author. Read: sections 8, 9; Dow, arXiv 2012.02758 ([D]), Lemmas 15 and 30 with proofs; `property-B-5.md` 1 to 5, `property-B-6.md` 3, `property-B-check-7.md`, `-check-11.md` 4 to 6; `compact-convergence.md` 5.5, 5.6; `axioms.md` 2.0; `property-A.md` 6, `property-A-Q.md` 0, 1 with `property-A-check-3.md`; `j-and-t.md` 2 with `j-and-t-check.md`. Work done 05:42 to 05:55 UTC, 23 December 2026. Nothing compiled.
+Reader independent of the author. Read: sections 8, 9; Dow, arXiv 2012.02758 ([D]), Lemmas 15 and 30 with proofs; `property-B-5.md` 1 to 5, `property-B-6.md` 3, `property-B-check-7.md`, `-check-11.md` 4 to 6; `compact-convergence.md` 5.5, 5.6; `axioms.md` 2.0; `property-A.md` 6, `property-A-Q.md` 0, 1 with `property-A-check-3.md`; `j-and-t.md` 2 with `j-and-t-check.md`. Nothing compiled.
 
 ## 0. Errors first
 No step is false. Two sentences to add, both in section 9:
@@ -41,6 +41,6 @@ r0 = p_u∪p_v is the greatest lower bound: a condition below p_u and p_v contai
 * *8.3* is immediate: A and ~J hold together.
 
 ## 5. Values
-`values-joint-1.yaml`: `uniformised-tower-12-noTree-A`, `uniformised-tower-11-noTree-A`, `nsv-qset-cohen-tree-dow-space` set to `checked: true`. Test on a scratch copy, level checked: 1357 to 1360 models, 251 clauses and 65728 combinations unchanged, no conflict; level paper unchanged. The two entries of section 12 were not read.
+`values-joint-1.yaml`: `uniformised-tower-12-noTree-A`, `uniformised-tower-11-noTree-A`, `nsv-qset-cohen-tree-dow-space` set to `checked: true`. Test, level checked: 1357 to 1360 models, 251 clauses and 65728 combinations unchanged, no conflict; level paper unchanged. The two entries of section 12 were not read.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

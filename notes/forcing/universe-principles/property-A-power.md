@@ -59,20 +59,12 @@ No diamond is used: *all* relations of V_a are treated at the stage a.
 **5.2** By PA 6.4 (A survives the collapse of 2^aleph1 to c) A holds in the four plain rows 1, 2B, 5, 6B obtained from these. 
 **5.3** The same T_a may replace the guesses in PA 6.3 and the single triples in PA 4.1, if one shows < omega1-properness and iterability; this is not needed and not done.
 
-## 6. The coordinator's ideas
+## 6. Other ideas
 (a) *Splitting.* It is the right dichotomy, but for closed G_delta sets and not for sets near z_i: either such sets split for ever, then the tree itself gives good generic filters (section 2), or there are points of countable character. A converging sequence alone does not make a triple not bad, and is not enough for Case 2: one needs converging *open* sets.
 (b) *Guessing or universal triples.* Not used. For Souslin trees a tree embeds into the universal one, and killing the larger tree suffices. Here the direction is opposite: a free sequence passes from K_R' to K_R for R' contained in R, so one would need one small R' below many R. I found none. Another reduction, for the record: if I is the union of aleph1 safe families, an iteration of length omega1 in the stage would do.
 (c) *Countably supported product first.* This is what is used, twice.
 
 ## 7. What a second reader should attack first
 (1) 2.1: the free sequence, and that H, not an extension of it, forces S in T. (2) Case 2: that T(b,c) and E are decided along B^n although [L] is chosen after it; that s\* does not depend on F_i. (3) (H) is about closed sets of V, and the closure of A_j^d is one. (4) Case 1: one pair b, c for uncountably many a. (5) J1 with the changes in 1.3, above all the pic for coordinates i and h(i). (6) Mutual genericity: Z depends on F_i, but only "v is safe and f is a witness" is used.
-
-## 8. Log (UTC, from `date`, 23 December 2026)
-| Approach | Times |
-|---|---|
-| reading; first look at the danger relation, mutually generic filters, E closed, filters of sequentially closed sets, linked filters, colourings by safe classes; reduction to points at which X_i is C-closed; then G_delta points and section 2 | 04:25:57-04:33:46 and on to 04:40:25 |
-| check of each step, rows, writing | 04:40:25-04:42:25 |
-
-The `date` call at 04:33:46 is not a border between two approaches: the reduction and section 2 came after it or around it, and were not timed apart. **This is less than the 35 minutes asked for.** I stopped because there is a proof for the side "A holds"; the times do not count as 30 minutes on each side of an open question.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

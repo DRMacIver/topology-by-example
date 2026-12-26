@@ -1,121 +1,215 @@
-# Fourteen more properties: working notes
+# Arguments about the fourteen further properties of universes
 
-These notes extend the study of [which topological properties occur together](../universe-combinations.md)
-to the fourteen properties without an exact translation, and to the set-theoretic principles that decide them.
-[The brief](brief.md) gives the aim and the rules.
+Thirteen of the 27 [properties of universes](../universe-properties.md) are equivalent to statements about
+cardinals, and all 101 combinations of their values are realised in Lean. This directory is about the other
+fourteen: L, N, K, T, A, B, J, V, I, Hp, F, Mp, Al and Tr. It holds the arguments which decide their values in the
+101 rows, together with the set-theoretic principles which are used for this. It also holds the attempts on the
+questions which remain.
 
-**These are drafts of ordinary mathematical arguments, not Lean results.** A combination counts as realised only
-once Lean proves it. Each manuscript is checked by an independent reader who did not write it, and the reports are
-kept here. A manuscript may be older than its report, or contain newer sections that have not been checked.
+**These are drafts of ordinary mathematical arguments, not Lean results.** A manuscript may be older than the report
+on it, and may contain later sections which have not been checked. What is proved in Lean is listed in
+[`universe-theorems.yaml`](../universe-theorems.yaml) and [`universe-combinations.yaml`](../universe-combinations.yaml).
+What is begun in Lean and not finished is described in [universe-unfinished.md](../universe-unfinished.md).
 
-| Properties | Manuscript | Reports |
-|---|---|---|
-| F, Hp | [normality](normality.md), [second paper](normality-2.md), [third paper](normality-3.md), [fourth paper](normality-4.md), [fifth paper](normality-5.md), [does F imply Hp](f-implies-hp.md), [second part](f-implies-hp-2.md), [third part](f-implies-hp-3.md) | [first](normality-check.md), [second](normality-check-2.md), [third](normality-check-3.md), [fourth](normality-check-4.md), [fifth](normality-check-5.md), [sixth](normality-check-6.md), [seventh](normality-check-7.md), [eighth](normality-check-8.md), [ninth](normality-check-9.md) |
-| L, N, K | [perfect normality](perfect-normality.md), [further models](perfect-normality-2.md), [third paper](perfect-normality-3.md), [fourth paper](perfect-normality-4.md), [fifth paper](perfect-normality-5.md), [sixth paper](perfect-normality-6.md), [cells 11 and 11P](perfect-normality-7.md), [eighth paper](perfect-normality-8.md), [N with a Souslin tree](perfect-normality-9b.md) ([report](perfect-normality-check-9.md)), [N, large powers and Q-sets](perfect-normality-10.md) ([report](perfect-normality-check-10.md), [second part](perfect-normality-check-11.md)), [L with d = aleph_1](perfect-normality-9.md) ([report](perfect-normality-check-12.md)), [L in cells 11 and 11P](perfect-normality-12.md) ([report](perfect-normality-check-13.md)), [N in 26 rows](n-rows-proof.md) ([report](n-rows-check.md)), [with a Souslin tree](perfect-normality-13.md) ([report](perfect-normality-check-19.md)), [three rows](perfect-normality-15.md), [on N](perfect-normality-11.md) ([report](perfect-normality-check-14.md)), drafts [on L](perfect-normality-14.md) and [on large powers](weak-diamond-more.md), [full systems and Q-sets](ostaszewski-check-1.md), [hit systems](ostaszewski-check-2.md) | [first](perfect-normality-check.md), [second](perfect-normality-check-2.md), [third](perfect-normality-check-3.md), [fourth](perfect-normality-check-4.md), [fifth](perfect-normality-check-5.md), [sixth](perfect-normality-check-6.md), [seventh](perfect-normality-check-7.md), [eighth](perfect-normality-check-8.md) |
-| Mp, Al | [Menger and α-spaces](menger-alpha.md), [second paper](menger-alpha-2.md), [third paper](menger-alpha-3.md), [fourth paper](menger-alpha-4.md), [fifth part](menger-alpha-5.md), [sixth part](menger-alpha-6.md) | [first](menger-alpha-check.md), [second](menger-alpha-check-2.md), [third](menger-alpha-check-3.md), [fourth](menger-alpha-check-4.md), [fifth](menger-alpha-check-5.md) |
-| T, A, B, J, V, I | [compactness and convergence](compact-convergence.md), [second part](compact-convergence-2.md), [J and T](j-and-t.md), [second part](j-and-t-2.md), [J with a Q-set](j-and-t-check-2.md), [B, second part](property-B-check-3.md), [B, third part](property-B-check-4.md), [B with a Souslin tree](property-B-proof-side-4.md) ([report](property-B-check-6.md)), [B in cell 1](sequential-models-check.md), [B fails, fourth paper](property-B-4.md), [B fails in a power row](property-B-5.md) ([report](property-B-check-7.md)), [more rows](property-B-6.md) ([second reading](property-B-check-8.md), [third reading](property-B-check-11.md)), [A and B with s = aleph_1](property-B-7.md) ([report](property-B-check-12.md)), [more rows with s = aleph_1](property-B-8.md) ([report](property-B-check-14.md)), [B with Q-sets](property-B-proof-side-7.md) ([report](property-B-check-13.md)), [second part](property-B-proof-side-8.md), [plain rows](property-B-proof-side-9.md), [fan guessing gives a Souslin tree](fan-no-tree.md), attempts [with a Souslin tree](property-B-proof-side-5.md) and [with a large power](property-B-proof-side-6.md), [a plan for Lean](property-B-lean-plan.md) ([report](property-B-check-9.md)), [a check of the method for free sequences](property-B-check-10.md), [property V](property-V.md), [V and Q-sets](property-V-2.md), [a model of V with a Q-set](property-V-3.md), [further Q-set rows](property-V-4.md), [when B holds](property-B-proof-side.md), [second part](property-B-proof-side-2.md), [third part](property-B-proof-side-3.md), [property I](property-I-4.md), [small splitting number](property-I-5.md) ([report](property-I-check-5.md)), [its power row](property-I-7.md) ([report](property-I-check-6.md)) | [first](compact-convergence-check.md), [second](compact-convergence-check-2.md), [third](compact-convergence-check-3.md), [fourth](compact-convergence-check-4.md), [J and T](j-and-t-check.md), [property V](property-V-check.md), [V with a Q-set](property-V-check-2.md), [property I](property-I-check-4.md), [when B holds](property-B-check-2.md) |
-| B | [property B](property-B.md), [second paper](property-B-2.md), [third paper](property-B-3.md) | [second paper](property-B-check.md) |
-| I | [property I](property-I.md), [the case s = c](property-I-2.md), [Martin's axiom](property-I-3.md) | [second paper](property-I-check.md), [third paper](property-I-check-2.md), [iteration](property-I-check-3.md), drafts on the case s = c: [conditional refutation](property-I-7b.md) ([report](property-I-check-7b.md)), [its rows](property-I-7c.md) |
-| Tr and the principles | [axioms](axioms.md), [second paper](axioms-2.md), [third paper](axioms-3.md), [fourth paper](axioms-4.md), [fifth paper](axioms-5.md), [sixth paper](axioms-6.md), [seventh paper](axioms-7.md), [eighth paper](axioms-8.md), [ninth paper](axioms-9.md), [tenth paper](axioms-10.md) | [first](axioms-check.md), [second](axioms-check-2.md), [third](axioms-check-3.md), [fourth](axioms-check-4.md), [fifth](axioms-check-5.md), [sixth](axioms-check-6.md), [seventh](axioms-check-7.md), [eighth](axioms-check-8.md), [ninth](axioms-check-9.md), [tenth](axioms-check-10.md), [eleventh](axioms-check-11.md), [twelfth](axioms-check-12.md), [thirteenth](axioms-check-13.md), [fourteenth](axioms-check-14.md), [fifteenth](axioms-check-15.md), [sixteenth](axioms-check-16.md) |
+## How to read them
 
-Further readings: [the first space](efimov-check-1.md), [K and N](perfect-normality-check-16.md), [Martin's axiom keeping an L-space](perfect-normality-check-17.md), [an L-space without Souslin trees](perfect-normality-check-20.md), [towers](axioms-check-18.md), [branching towers](axioms-check-19.md), [random reals and automorphisms](axioms-check-20.md).
+*Codes.* The letters for the properties are explained in [universe-properties.md](../universe-properties.md) and in
+[`universe-properties.yaml`](../universe-properties.yaml), and the principles, such as FP or OCA, in
+[`universe-principles.yaml`](../universe-principles.yaml). A sign ~ is a negation. The *cells* 1 to 12P are the
+possible patterns of cardinal characteristics in [universe-combinations.md](../universe-combinations.md). A *row* is a
+cell with T or S (there is a Souslin tree, or none) and with "power" ($2^{\aleph_1}>\mathfrak c$), "Q" (there is an
+uncountable $Q$-set) or "plain" (neither). SH is Souslin's hypothesis. "Model 7b" and the like are the
+[models of the library](../topological-extremes.md).
 
-More recent parts, read independently unless marked as a draft:
+*Labels.*
 
-- L, N, K: [Souslin trees and generic L-spaces](perfect-normality-16.md) ([report](perfect-normality-check-22.md), and [a reading](perfect-normality-check-23.md) of the rows with random reals), readings of the [three rows](perfect-normality-check-18.md) and of the [models without L](perfect-normality-check-21.md), [K with large covering](axioms-check-21.md).
-- L with a large power of aleph_1: [paper](perfect-normality-18.md) ([report](perfect-normality-check-24.md)); [further attempts](perfect-normality-19.md) (draft), [L true with a large power, and a limit lemma](perfect-normality-20.md) (draft; [report](perfect-normality-check-25.md)), [L fails in cells 4 and 9](perfect-normality-22.md) (draft; reports [one](perfect-normality-check-26.md), [two](perfect-normality-check-27.md)), [N with a Souslin tree and Q-sets](perfect-normality-21.md) ([report](perfect-normality-check-28.md), which corrects two statements), [plan for Lean](pn-lean-plan.md).
-- A, B: [property A](property-A.md) ([report](property-A-check.md) on sections 1 to 6), [the isomorphism condition for far relations](far-relations-pic.md), [B fails in seven more rows](property-B-9.md) ([report](property-B-check-17.md)), [eight more](property-B-10.md) ([report](property-B-check-19.md)), [a principle for sequences without Souslin trees](property-B-check-18.md) ([report](property-B-check-21.md)), [report on B with one-sided coding](property-B-check-20.md), [attempts on the rows with a Q-set](property-B-11.md), [A in the power rows](property-A-power.md) ([report](property-A-check-2.md)), [A in the rows with a Q-set](property-A-Q.md) (reports [one](property-A-check-3.md), [two](property-A-check-4.md)), [B in five more rows with a Q-set](property-B-proof-side-11.md) ([report](property-B-check-22.md)), [plan for rows without Souslin trees in Lean](r-star-lean-plan.md) ([report](r-star-check-2.md)), [a space from splitting along a tree](efimov-space.md) ([report](efimov-check-2.md)), [random splitting with a Q-set](property-B-12.md) (draft), [B with a Souslin tree](property-B-proof-side-12.md) (draft), [one-sided coding](one-sided-lean-plan.md) ([report](property-B-check-23.md)), [plan for A in Lean](a-lean-plan.md), [plan for many relations at once](joint-far-lean-plan.md), [free or bounded sets with random reals](joint-lean-check.md) (report), [plan for Lean](b-rows-lean-plan.md), readings of [the plain rows](property-B-check-15.md) and [the power rows](property-B-check-16.md).
-- Joint values of several properties in one model: [first group](joint-values-1.md) ([report](joint-values-check-1.md)), [second group](joint-values-2.md) (drafts).
-- I: readings of its rows, [first](property-I-check-7c.md) and [second](property-I-check-7d.md) part, [a model without large cardinals](property-I-8.md) ([report](property-I-check-8.md)), [ninth part](property-I-9.md) ([report](property-I-check-9.md)), [~I in cell 1](property-I-11.md) ([report](property-I-check-12.md)), [large splitting number](property-I-10.md) ([report on its later sections](property-I-check-13.md)) ([report](property-I-check-11.md)), [plan for Lean](i-goodness-lean-plan.md) ([report](property-I-check-10.md)).
-- Mp, Al: [seventh part](menger-alpha-7.md), [eighth part](menger-alpha-8.md), [Al in cell 6B](al-6B.md) ([report](al-6B-check.md)).
-- Tr: [eleventh paper](axioms-11.md) ([report](axioms-check-22.md)), [random reals over iterations](axioms-12.md) ([report](axioms-check-23.md)), [bounding models](axioms-13.md) ([report](axioms-check-24.md)), [plan for cell 6](tr-cell6-lean-plan.md) ([report](axioms-check-25.md)), [plan for splitting trees](sp-lean-plan.md), [cell 10](axioms-14.md) (draft).
+| Label | Meaning |
+|---|---|
+| PROVED HERE | the proof stands in the note, and only its author has read it |
+| CHECKED | a second reader has confirmed the proof |
+| PUBLISHED (read) | a published theorem whose statement was read in the source |
+| PUBLISHED (not read), MEMORY | a published theorem quoted from memory or from an abstract |
+| LEAN, LIBRARY | a named Lean declaration whose statement was read |
+| OUTLINE, SKETCH | an argument with steps left out |
+| LEAD, GUESS, HEURISTIC | not a proof |
 
-The constructions for the eight rows left open by the Lean models are those of [the notes on eight models](https://github.com/DRMacIver/topology-by-example/pull/1717); our readings of them: [the core](eight-check-1.md), [Q-sets and one random real](eight-check-2.md), [the mixed iteration](eight-check-3.md), and why [a simpler iteration fails](eight-short.md).
+*What counts.* A combination of values counts as realised only when Lean proves it. A result which uses a large
+cardinal is a lead until both the axiom and the forcing model are formalised, and leads are left out of the tables.
+An undecided combination is a candidate for the list of open problems only after several different attempts to
+realise it and to refute it, with the places where they fail written down, and after a search of the literature.
 
-## Later parts
+*Tables.* The files `values-*.yaml` list the values which these arguments give, with their sources. The entry
+`checked: true` says that a second reader has confirmed the proof. The tables are read by
+`uv run python -m topology_by_example.universes`, whose options say which evidence is to be used.
 
-Titles as in the files. A paper without a report below has had no independent reader.
+## The manuscripts
 
-### Papers and drafts
+### F and Hp
 
-- [Lean plan for the rows 2 power S and 2 plain S (part M of the first attempt)](eight-mixed-plan.md)
-- [Mp => ~Tr, Mp => J, C => B, Co => B: unfinished work](joint-values-10.md)
-- [Joint values 12: does A imply B? Undecided; structure of a witness, and a plan with its stop](joint-values-12.md)
-- [Joint values, third parcel: K => B, A => B, L => ~Mp](joint-values-3.md)
-- [Joint values 4: Tr with not J, and B with not J](joint-values-4.md)
-- [Joint values, fifth parcel: is N consistent with ~B?](joint-values-5.md)
-- [Joint values, sixth part: K => L and K => N](joint-values-6.md)
-- [Joint values 7: Al with L, and Al with V](joint-values-7.md)
-- [Joint values, eighth parcel: F together with Tr, N, K, A](joint-values-8.md)
-- [Joint values, ninth parcel: L with Borel's conjecture; L => ~Mp and Al => J](joint-values-9.md)
-- [N: the 29 rows without both values](perfect-normality-17.md)
-- [Perfect normality 23: attempts to repair ~L with SH in cells 4, 9 Q and in 1, 5 (power, plain)](perfect-normality-23.md)
-- [Group A once more: N, a Souslin tree and Q-sets, with the Borel version BC*\_B](perfect-normality-24.md)
-- [Perfect normality 25: L fails in 1 and 5, power and plain, without Souslin trees](perfect-normality-25.md)
-- [Perfect normality 26: L fails in 4 Q S and 9 Q S (and in 4 plain S, 4 power S)](perfect-normality-26.md)
-- [(PN) is kept by specialising an Aronszajn tree: an independent proof](perfect-normality-pn-aronszajn.md)
-- [Running an iteration of L over L(H): what survives when 2^aleph1 becomes large](power-transfer.md)
-- [Property B, thirteenth manuscript: a Souslin tree gives a countably tight compactum without G\_delta points; CH and a Souslin tree refute SA](property-B-13.md)
-- [Property B, fourteenth manuscript: CH, a Souslin tree and hereditary normality](property-B-14.md)
-- [Property B, proof side, tenth file: the S rows with a Q-set and without Cohen reals](property-B-proof-side-10.md)
-- [Property I, twelfth part: s = c > aleph1, new approaches on both sides](property-I-12.md)
-- [Property I without CH: further attempts on the proof side, and a ZFC construction from not CH](property-I-6.md)
-- [Property V, fifth file: not V in cell 1 Q by the lead of property-V-4.md 2.4-2.13](property-V-5.md)
+- [F and Hp](normality.md); [report](normality-check-4.md)
+- [F and Hp, part 2: Hp after a Souslin tree](normality-2.md); [report](normality-check-5.md)
+- [F and Hp, part 3: Hp does not imply F](normality-3.md); reports [1](normality-check-6.md), [2](normality-check-8.md), [3](normality-check-9.md)
+- [F and Hp, part 4: more rows with Hp and not F](normality-4.md); [report](normality-check-7.md)
+- [F and Hp, part 5: finite antichains](normality-5.md)
+- [Does F imply Hp?](f-implies-hp.md)
+
+### L, N and K
+
+- [Perfect normality in compact and countably compact spaces](perfect-normality.md); [report](perfect-normality-check-3.md)
+- [Perfect normality, part 2: further models](perfect-normality-2.md); [report](perfect-normality-check-4.md)
+- [Perfect normality, part 3](perfect-normality-3.md); [report](perfect-normality-check-5.md)
+- [Perfect normality, part 4](perfect-normality-4.md); reports [1](perfect-normality-check-6.md), [2](perfect-normality-check-7.md)
+- [Perfect normality, part 5](perfect-normality-5.md)
+- [Perfect normality, part 6: L without a Souslin tree in the cells 8 (power), 10, 11, 11P](perfect-normality-6.md); [report](perfect-normality-check-8.md)
+- [Perfect normality, parts 7 and 8: L in the cells 11 and 11P (d=aleph1<non(M))](perfect-normality-8.md)
+- [Perfect normality, part 9: a universe with d = aleph1 < non(M), SH and not L](perfect-normality-9.md); [report](perfect-normality-check-12.md)
+- [Perfect normality, part 9b: the rows of N and K without a value](perfect-normality-9b.md); [report](perfect-normality-check-9.md)
+- [Perfect normality, part 10: N, large powers and Q-sets](perfect-normality-10.md); reports [1](perfect-normality-check-10.md), [2](perfect-normality-check-11.md)
+- [Perfect normality, part 11: cell 6, and the rows with one value of N](perfect-normality-11.md); [report](perfect-normality-check-14.md)
+- [Perfect normality, part 12: L in the six Souslin-free rows of cells 11 and 11P](perfect-normality-12.md); [report](perfect-normality-check-13.md)
+- [Perfect normality, part 13: Q-sets, Souslin trees and N](perfect-normality-13.md); [report](perfect-normality-check-19.md)
+- [Perfect normality, part 14: L in the other rows without a Souslin tree](perfect-normality-14.md); reports [1](perfect-normality-check-15.md), [2](perfect-normality-check-17.md), [3](perfect-normality-check-20.md), [4](perfect-normality-check-21.md), [5](perfect-normality-check-23.md)
+- [Perfect normality, part 15: N with a Souslin tree and a Q-set in three rows](perfect-normality-15.md); [report](perfect-normality-check-18.md)
+- [Perfect normality, part 16: L false with t > aleph1 and SH, and in cells 1 and 5 with a Q-set](perfect-normality-16.md); [report](perfect-normality-check-22.md)
+- [Perfect normality, part 18: L false in cell 3, and in power rows without Souslin trees](perfect-normality-18.md); [report](perfect-normality-check-24.md)
+- [Perfect normality, part 20: L true in the power rows of cells 1, 3, 5, 7 and in 3 plain](perfect-normality-20.md); [report](perfect-normality-check-25.md)
+- [Perfect normality, part 21: N, Souslin trees, Q-sets and d = aleph1](perfect-normality-21.md)
+- [Perfect normality, part 22: posets which keep the invariant of a compact L-space and kill Souslin trees](perfect-normality-22.md)
+- [Perfect normality, part 24: N, a Souslin tree and Q-sets, with a Borel version of the guessing principle](perfect-normality-24.md); reports [1](perfect-normality-check-30.md), [2](perfect-normality-check-34.md)
+- [Perfect normality, part 25: L fails in 1 and 5, power and plain, without Souslin trees](perfect-normality-25.md); [report](perfect-normality-check-33.md)
+- [(PN) is kept by specialising an Aronszajn tree: a second proof](perfect-normality-pn-aronszajn.md)
+- [Perfect normality, part 26: L fails in 4 Q S and 9 Q S, and in 4 plain S and 4 power S](perfect-normality-26.md); [report](perfect-normality-check-35.md)
+- [What else does 2^aleph0 < 2^aleph1 exclude without a Souslin tree? (N, K, L)](weak-diamond-more.md); [report](perfect-normality-check-16.md)
+- [Running an iteration of L over L[H]: what survives when 2^aleph1 becomes large](power-transfer.md)
+- [Hereditary paracompactness and small nonmeagre sets](clopen-cones.md)
+
+### T, A, J and V, with first results on B and I
+
+- [Compactness and convergence: T, A, B, J, V, I](compact-convergence.md); reports [1](compact-convergence-check.md), [2](compact-convergence-check-2.md)
+- [Compactness and convergence, part 2: V, J, T, A](compact-convergence-2.md); [report](compact-convergence-check-4.md)
+- [J and T over the 101 rows](j-and-t.md); [report](j-and-t-check.md)
+- [J and T, part 2](j-and-t-2.md)
+- [Property A: compacta of countable tightness are sequential, in the rows with 2^aleph0 < 2^aleph1 and no Souslin tree](property-A.md); [report](property-A-check.md)
+- [Property A in the power rows without a Souslin tree](property-A-power.md); [report](property-A-check-2.md)
+- [Property A in the S rows with a Q-set, and what is left](property-A-Q.md); reports [1](property-A-check-3.md), [2](property-A-check-4.md)
+- [Property V: every separable sequentially compact compactum has size at most c](property-V.md); [report](property-V-check.md)
+- [Property V, part 2](property-V-2.md)
+- [Property V, part 3: V does not refute Q-sets](property-V-3.md)
+- [Property V, part 4: V in further rows with a Q-set](property-V-4.md)
+- [Property V, part 5: V in cell 1 with a Q-set](property-V-5.md)
+
+### B
+
+- [Property B: every completely normal compact Hausdorff space is sequentially compact](property-B.md)
+- [Property B, part 2](property-B-2.md); [report](property-B-check.md)
+- [Property B, part 3: t > aleph1, the Laver models, and model 7b](property-B-3.md)
+- [Property B, part 4: counterexamples](property-B-4.md); reports [1](property-B-check-5.md), [2](property-B-check-8.md), [3](property-B-check-11.md)
+- [Property B, part 5: Dow's Efimov space over the ground model of 7b](property-B-5.md); [report](property-B-check-7.md)
+- [Property B, part 6: further rows for Dow's Efimov space](property-B-6.md)
+- [Property B, part 7: in which rows with s = aleph1 can fan guessing hold?](property-B-7.md); [report](property-B-check-12.md)
+- [Property B, part 8: the rows with s = aleph1 which fan guessing cannot reach](property-B-8.md); [report](property-B-check-14.md)
+- [Property B, part 9: Souslin-free rows with Q-sets, random reals at the end, and rows without Cohen reals](property-B-9.md); [report](property-B-check-17.md)
+- [Property B, part 10: cells 5, 7 and 8 without Souslin trees, and cells 9, 6B, 11, 11P with a Q-set](property-B-10.md); [report](property-B-check-19.md)
+- [Property B, part 12: cells 11, 11P, 9 and 6B with a Q-set](property-B-12.md); reports [1](property-B-check-25.md), [2](property-B-check-26.md), [3](property-B-check-30.md), [4](property-B-check-31.md), [5](property-B-check-33.md), [6](property-B-check-36.md)
+- [Property B, part 13: a Souslin tree gives a countably tight compactum without G_delta points; CH and a Souslin tree refute SA](property-B-13.md); reports [1](property-B-check-29.md), [2](property-B-check-35.md)
+- [A compact space from a system of nodes with refinements](efimov-space.md)
+- [The space with one real at each node, for a finite-support iteration of length omega2 over CH](efimov-check-1.md)
+- [Graded fullness: dense systems which stay full in the rows with a Q-set](graded-fullness.md)
+- [Fan guessing gives a Souslin tree](fan-no-tree.md); reports [1](property-B-check-18.md), [2](property-B-check-21.md)
+- [When B holds](property-B-proof-side.md); [report](property-B-check-2.md)
+- [When B holds, part 2](property-B-proof-side-2.md); [report](property-B-check-3.md)
+- [When B holds, part 3](property-B-proof-side-3.md); [report](property-B-check-4.md)
+- [When B holds, part 4: rows with a Souslin tree](property-B-proof-side-4.md); [report](property-B-check-6.md)
+- [When B holds, part 5: plain rows with a Souslin tree and s = aleph1 or b = aleph1](property-B-proof-side-5.md)
+- [When B holds, part 6: 2^aleph0 < 2^aleph1 without Souslin trees](property-B-proof-side-6.md); reports [1](property-B-check-10.md), [2](property-B-check-16.md)
+- [When B holds, part 7: J with b > aleph1 and with a Q-set](property-B-proof-side-7.md); [report](property-B-check-13.md)
+- [When B holds, part 8: cells 3, 7 and 8 with a Q-set](property-B-proof-side-8.md); [report](property-B-check-15.md)
+- [When B holds, part 9: E with FP in the plain rows with b > aleph1](property-B-proof-side-9.md)
+- [When B holds, part 10: the S rows with a Q-set and without Cohen reals](property-B-proof-side-10.md); [report](property-B-check-20.md)
+- [When B holds, part 11: cells 11P, 12P, 2B, 6B and 10 with a Q-set](property-B-proof-side-11.md); [report](property-B-check-22.md)
+- [When B holds, part 12: rows with a Souslin tree](property-B-proof-side-12.md); reports [1](property-B-check-24.md), [2](property-B-check-27.md), [3](property-B-check-28.md)
+
+### I
+
+- [Property I with s > aleph1](property-I.md)
+- [Property I, part 2: s = c](property-I-2.md); [report](property-I-check.md)
+- [Property I, part 3: s = c, continued](property-I-3.md)
+- [Property I, part 4: s = c = aleph2 and t > aleph1](property-I-4.md); [report](property-I-check-4.md)
+- [Property I, part 5: s < c, and I without CH](property-I-5.md)
+- [Property I, part 6: I without CH, and a ZFC construction from not CH](property-I-6.md)
+- [Property I, part 7: power rows with s < c](property-I-7.md)
+- [Property I, part 7b: refuting I from s = c = aleph2 with cov(M) = aleph1](property-I-7b.md); [report](property-I-check-7b.md)
+- [Property I, part 7c: the statement (P) of property-I-7b.md, rows, and cell 4](property-I-7c.md); reports [1](property-I-check-7c.md), [2](property-I-check-7d.md)
+- [Property I, part 8: a model without large cardinals](property-I-8.md); [report](property-I-check-8.md)
+- [Property I, part 9: sealing with names for a Souslin tree](property-I-9.md); [report](property-I-check-9.md)
+- [Property I, part 10: can I hold with s = c?](property-I-10.md); reports [1](property-I-check-11.md), [2](property-I-check-13.md), [3](property-I-check-15.md)
+- [Property I, part 11: further rows with s > aleph1 in which I fails](property-I-11.md); reports [1](property-I-check-12.md), [2](property-I-check-14.md)
+- [Property I, part 12: s = c > aleph1](property-I-12.md)
 - [Martin's axiom at ℵ₁ and centred subsets of ccc posets](todorcevic-velickovic.md)
 
-### Reports
+### Mp and Al
 
-- [Referee report on axioms-9.md: Theorem 9.1 (Tr in cells 11 and 11P with a Q-set) and Lemma R](axioms-check-17.md)
-- [Report 27: a hostile reading of axioms-14.md (Tr in cell 10, all sections up to 7.10)](axioms-check-27.md)
-- [Report 28: axioms-14.md section 7 (Tr in cell 10 by the poset MS)](axioms-check-28.md)
-- [Report 29: axioms-14.md, sections 8 and 9 (Tr in cell 6B with an uncountable Q-set)](axioms-check-29.md)
-- [Check of joint-values-2.md (second reader)](joint-values-check-2.md)
-- [Referee report on joint-values-1.md, sections 8 and 9](joint-values-check-3.md)
-- [Referee report on joint-values-1.md, section 12 (B => N refuted), and further values in the 2B Q T model of property-B-check-27.md](joint-values-check-4.md)
-- [Check of joint-values-1.md, sections 14 and 15](joint-values-check-5.md)
-- [Second reading of menger-alpha-8.md, section 8, with a further attempt at Mp in group B](menger-alpha-check-8.md)
-- [Referee report on perfect-normality-14.md, section 1: posets which keep every compact L-space](perfect-normality-check-15.md)
-- [Referee report on perfect-normality-24.md, and on the corrections in perfect-normality-21.md; the open question](perfect-normality-check-30.md)
-- [Check 31: perfect-normality-15.md, section 2 (N with a Q-set and a Souslin tree, cells 9 and 4)](perfect-normality-check-31.md)
-- [Referee report on perfect-normality-23.md, section 6 (cells 1 and 5, plain, no Souslin tree)](perfect-normality-check-32.md)
-- [Referee report on perfect-normality-25.md: L fails in 1 and 5, power and plain, without Souslin trees](perfect-normality-check-33.md)
-- [Second reading of perfect-normality-24.md, 6.12 (Theorem E) and 6.15](perfect-normality-check-34.md)
-- [Referee report on perfect-normality-26.md (L fails in 4 Q S, 9 Q S, 4 plain S, 4 power S)](perfect-normality-check-35.md)
-- [Referee report on property-B-proof-side-12.md, with a reduction for the lead](property-B-check-24.md)
-- [Referee report on property-B-12.md, sections 1.1, 2, 5.2, and on (M1), (M2)](property-B-check-25.md)
-- [Referee report on property-B-12.md, sections 9-13, 16, 17](property-B-check-26.md)
-- [Referee report on property-B-proof-side-12.md, section 7 (second round)](property-B-check-27.md)
-- [Referee report on property-B-check-27.md, sections 3 and 4: a universe in the row 2B Q T with SA, J, B](property-B-check-28.md)
-- [Referee report on property-B-13.md: Theorems 1 and 2](property-B-check-29.md)
-- [Referee report on property-B-12.md, sections 20-22 and 26 (exact row 11P Q T), then 27 and 28](property-B-check-30.md)
-- [Referee report on the repairs 2.2, 4.2, 1.2 (third point) and 4.4 of property-B-check-30.md](property-B-check-31.md)
-- [Referee report on property-B-14.md (1.1, 1.2, 3.1) and on the requirement added in property-B-proof-side-12.md, 8.2/8.3](property-B-check-32.md)
-- [Referee report on property-B-12.md, sections 32 and 34, and on joint-values-3.md, 1.3, 2.2 (a), 2.5](property-B-check-33.md)
-- [Second reading of Lemma M (property-B-check-31.md, 1.1) and of HS and T5 (property-B-check-25.md, section 4)](property-B-check-34.md)
-- [Referee report on property-B-13.md, sections 8 and 9](property-B-check-35.md)
-- [Referee report on property-B-12.md, sections 36 and 37.1-37.4](property-B-check-36.md)
-- [Fifth check of property B: property-B-4.md, section D, and C.11.11, C.11.12, C.11.14](property-B-check-5.md)
-- [Property I, check 14: second part of property-I-11.md (11-A to 11-F, 8.2, 8.4, 9.3)](property-I-check-14.md)
-- [Property I, check 15: property-I-10.md, section 11, and the literature](property-I-check-15.md)
-- [Property I, check 16: statements of property-I-12.md](property-I-check-16.md)
+- [Mp, Al, the Miller principles and small hitting](menger-alpha.md)
+- [Mp and Al, part 2: further rows](menger-alpha-2.md)
+- [Mp and Al, part 3: MA* in further iterations](menger-alpha-3.md); [report](menger-alpha-check-4.md)
+- [Mp and Al, part 4: a second value](menger-alpha-4.md)
+- [Mp and Al, part 5: the remaining second values](menger-alpha-5.md)
+- [Mp and Al, part 6: is u = s = aleph1 < non(M) = d = aleph2 consistent?](menger-alpha-6.md)
+- [Mp and Al, part 7: Al in cell 6B with a Q-set](menger-alpha-7.md)
+- [Mp and Al, part 8: Mp in the rows with one known value](menger-alpha-8.md); [report](menger-alpha-check-8.md)
+- [Al in the rows of cell 6B with a Q-set](al-6B.md); [report](al-6B-check.md)
+
+### Tr, and the principles
+
+- [Tr, and the relations among the principles](axioms.md)
+- [Tr and the open colouring principles](axioms-2.md); reports [1](axioms-check-3.md), [2](axioms-check-4.md), [3](axioms-check-6.md), [4](axioms-check-8.md), [5](axioms-check-10.md), [6](axioms-check-13.md)
+- [Trivial automorphisms of P(N)/fin, part 3](axioms-3.md); [report](axioms-check-5.md)
+- [Trivial automorphisms of P(N)/fin, part 4: the random model](axioms-4.md); [report](axioms-check-7.md)
+- [Tr with d = aleph1, and NSV towers in the Laver models](axioms-5.md); [report](axioms-check-9.md)
+- [Tr fails: four methods](axioms-6.md); reports [1](axioms-check-11.md), [2](axioms-check-12.md), [3](axioms-check-14.md), [4](axioms-check-18.md)
+- [Tr fails where Hechler forcing meets the towers (cell 5)](axioms-7.md); [report](axioms-check-15.md)
+- [Tr in cells 2B and 6B](axioms-8.md); [report](axioms-check-16.md)
+- [Tr in cells 11 and 11P with a Q-set](axioms-9.md); reports [1](axioms-check-17.md), [2](axioms-check-19.md)
+- [Cell 6 without a Q-set](axioms-10.md)
+- [Tr in cell 4 and in the rows with a Q-set](axioms-11.md); [report](axioms-check-22.md)
+- [Tr after many random reals (cell 6)](axioms-12.md); [report](axioms-check-23.md)
+- [Tr with non(M) = aleph1](axioms-13.md)
+- [Tr in cell 10, and in cell 6B with a Q-set](axioms-14.md); reports [1](axioms-check-27.md), [2](axioms-check-28.md), [3](axioms-check-29.md)
+
+### Several properties in one model
+
+- [Undecided implications between the 27 properties](open-implications.md)
+- [Joint values of Tr, A, B, N, K, L, J, V, T: six models](joint-values-1.md); reports [1](joint-values-check-1.md), [2](joint-values-check-3.md), [3](joint-values-check-4.md), [4](joint-values-check-5.md)
+- [Joint values of Mp, Al and V with the other properties](joint-values-2.md)
+- [Joint values: K => B, A => B, L => ~Mp](joint-values-3.md)
+- [Joint values: Tr with not J, and B with not J](joint-values-4.md)
+- [Joint values: is N consistent with ~B?](joint-values-5.md)
+- [Joint values: F together with Tr, N, K, A](joint-values-8.md)
+- [Joint values: L with Borel's conjecture; L => ~Mp and Al => J](joint-values-9.md)
+- [Witnesses for signed triples involving sequential compactness](signed-triples.md)
 
 ### Plans for Lean
 
-- [Lean plan for the rows of property-B-8.md (not A, not B)](b8-lean-plan.md)
-- [Lean plan for 2 power T and 2 plain T: the interface between the three parts](eight-lean-plan.md)
-- [Lean plan: I false with s = b = c = aleph2 and cov(M) = aleph1](i-fails-lean-plan.md)
-- [K in Lean: plan](k-lean-plan.md)
-- [Lean plan: L fails in cell 7, plain S](l-cell7-lean-plan.md)
+- [Lean plan for A (countably tight compacta are sequential)](a-lean-plan.md)
+- [Lean plan: the joint poset for all far relations of a stage](joint-far-lean-plan.md)
+- [Lean plan: B with a Souslin tree and h > aleph1](property-B-lean-plan.md); [report](property-B-check-9.md)
+- [Lean plan: B fails in the S rows of cells 5, 7 and 8](ml-b-lean-plan.md)
+- [Lean plan: K](k-lean-plan.md); [report](axioms-check-21.md)
 - [Lean plan: L fails without a Souslin tree (cells 11, 11P; power S, plain S, Q S)](l-fails-lean-plan.md)
-- [Lean plan: ladder uniformisation (UL) in the rows of normality.md, Theorem 11](ladder-lean-plan.md)
-- [~B in the S rows of cells 5, 7, 8 in Lean: the plan](ml-b-lean-plan.md)
-- [N in Lean: plan for the 41 rows](n-rows-lean-plan.md)
 - [Lean plan: N with a Q-set and a Souslin tree (cells 9 and 4)](n-souslin-lean-plan.md)
-- [Lean plan: trivial automorphisms in cell 10 with nearly fair measures (MS)](tr-cell10-lean-plan.md)
+- [Lean plan: I false with s = b = c = aleph2 and cov(M) = aleph1](i-fails-lean-plan.md)
+- [Lean plan: I false with b = aleph1, s = cov(M) = c = aleph2, a Q-set and a Souslin tree](i-goodness-lean-plan.md); [report](property-I-check-10.md)
+- [Lean plan: Tr in the T rows of cell 6](tr-cell6-lean-plan.md); [report](axioms-check-25.md)
 - [Lean plan: trivial automorphisms in cell 6B with an uncountable Q-set (rows T and S)](tr-cell6BQ-lean-plan.md)
+- [Lean plan: trivial automorphisms in cell 10 with nearly fair measures (MS)](tr-cell10-lean-plan.md)
 
-### Unfinished Lean work
+### Working notes for unfinished constructions
 
-[What is unfinished, and the next step for each part](../universe-unfinished.md); the [working notebooks](notebooks/) hold the details.
+- [N with a Q-set and a Souslin tree by filter-Laver forcing](notebooks/filter-laver.md)
+- [J with a Q-set by one-sided label trees](notebooks/step-rows.md)
+- [B fails in cell 12: the fan criterion](notebooks/fan-criterion.md)
+- [L in cell 6: free or bounded sets after random reals](notebooks/hereditary-random.md)
+- [Tr in the rows with a large power](notebooks/trivial-power.md) and [in cell 9 with a Q-set](notebooks/trivial-miller-q.md)
+- [The forcing axiom for the proper posets which keep a Souslin tree](notebooks/pfa-tree.md)
 
 These notes were written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

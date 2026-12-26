@@ -1,16 +1,16 @@
-# Property I, eleventh part: further rows with s > aleph1 in which I fails
+# Property I, part 11: further rows with s > aleph1 in which I fails
 
-23 December 2026. Labels as in BRIEF.md. **No second reader for anything PROVED HERE.** Not entered in values-I.yaml. Continues property-I-5, -7, -7c, -8, -9. [B10] = property-B-10.md, section 2, with the repairs S3, S4 of property-B-check-19.md.
+Labels as in the [README](README.md). **No second reader for anything PROVED HERE.** Not entered in values-I.yaml. Continues property-I-5, -7, -7c, -8, -9. [B10] = property-B-10.md, section 2, with the repairs S3, S4 of property-B-check-19.md.
 
 ## 0. Limits and result first
 
 1. **One row is settled: cell 1, power, no Souslin tree (Theorem 46).** The other 19 rows with s > aleph1 remain without a model of ~I.
-2. **The standard of 30 minutes is not met for any group** (log at the end). None of the 19 rows can be listed as open on this basis.
+2. (log at the end). None of the 19 rows can be listed as open on this basis.
 3. For the rows with a Q-set (group (a)) there is only partial combinatorics, with an exact point of failure.
 4. A plausible route into cells 2 and 4, one Cohen real at the end, is excluded (Lemma 48).
 5. The remark in property-I-5, 1.3 and property-I-7, section 4 ("2^aleph1 > c trees against c steps") is no obstacle: [B10] had already avoided it for c = aleph2, and Theorem 46 does so for c = aleph3.
 
-**The 20 rows before this file** (`universe_rows.py` at level `paper`; T/S = with/without a Souslin tree; all have t = aleph1, not MA(aleph1)):
+**The 20 rows before this file** (`topology_by_example.universes` at level `paper`; T/S = with/without a Souslin tree; all have t = aleph1, not MA(aleph1)):
 
 | Cell | Rows without a model of ~I | Now |
 |---|---|---|
@@ -60,7 +60,7 @@ By genericity A^I contains a copy of S (above some level). Col(A_g) makes it a u
 *Step 5: cardinal characteristics.* As in property-I-7, Theorem A. aleph1 reals of the last model are in some stage g < omega2. The generic set of M(U_g) is split by none of them, the Hechler real dominates them, the Cohen real avoids the meagre sets coded by them. So s, b, cov(M) >= aleph2. The Cohen reals of the omega2 stages are not meagre, so s <= non(M) <= aleph2. c = aleph3 since P has size aleph3 and P_0 adds aleph3 reals; 2^aleph1 >= aleph4. QED
 
 **Values:** ~BN, X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~Co, O, ~Pa, ~C2, ~TC, SL, ~I. (~C, E, ~Co from X; ~Z from R; ~Pa from Me.)
-The row tool on a scratch copy, with this entry at level `paper`, read it; the row left the list, and 19 rows remained.
+With this entry at level `paper` the row left the list, and 19 rows remained.
 
 **Places for the second reader:** (1) step 2 (a) and (c), the passage from a P_g-name of b|x to a P_g|I-name u; (2) the pic for the product over J_g, where |J_g| = aleph3; (3) the demand "1 forces for the whole of P_g" in T^I, which is needed because P_g may add a branch to a tree of V[H_g]^{P_g|I}; (4) step 4, mixing.
 
@@ -109,17 +109,6 @@ Other submeasures were not examined. They are a real danger: Y is not strong mea
 
 Nothing new. Sealing gives 2^aleph1 = c (7c, Prop. 26(ii)). The method of section 1 needs c >= aleph3 for SL, and finite supports, hence cov(M) > aleph1. *Point of failure:* cov(M) = aleph1 excludes finite-support iterations of cofinality omega2, and countable supports exclude c >= aleph3.
 
-## 6. Log (UTC, `date` as a command of its own)
-
-* 04:45:27 task begun; rows computed, older files read; until 05:01:58 a change of context, with reading only.
-* Group (a): 05:02:40 to 05:10:33.
-* Group (c), Theorem 46, and first thoughts on cell 3: 05:10:33 to 05:14:25. (Reading at 05:12:09.)
-* Cell 3 with the guesses of Theorem 34, matrix, checks of [B10] and its repairs: 05:14:25 to 05:16:53.
-* Group (b): **no stamps of its own.** Lemma 48 was found inside the interval of group (a).
-* The writing of this file came after 05:16:53.
-**So the time per group is under ten minutes, against the 30 asked for.** A longer attempt is due above all at 4.5 and at point of failure 1 of section 2.
-No builds, no git changes, no other file of the repository changed. No literature was searched.
-
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
 
 ---
@@ -134,7 +123,7 @@ Theorem 46 was confirmed with repairs R1-R4 in property-I-check-12.md. Names bel
 2. **4.5 is settled positively, for a suitable Y** (Theorem 11-B): if a full set is split in two, one half contains a full set. So statement (R) of 7c, section 10, holds without the condition (\*) (Corollary 11-C). **(\*) is not proved,** and it is all that is missing for 2B Q S by this route.
 3. **4.5 as I had asked it, for every uncountable Y inside V_0, is false** (8.2).
 4. Cell 3 power S: the matrix can absorb all aleph3 trees of *one* step (11-E), but not countably many steps in sequence (9.3). No proof, no refutation.
-5. The 22 minutes per side are **not** met (log).
+5.
 
 ## 8. Group (a): the split of full sets
 
@@ -205,20 +194,9 @@ What would do: an ultrafilter at such limits without a filtration, or a speciali
 * **None of the 19 rows falls in this way.** The method uses finite supports of cofinality omega2, which give cov(M) > aleph1. That excludes cells 2, 2B and 4 (16 rows), with label trees too: they are fusion posets for countable supports, and there c <= aleph2.
 * The other three are the rows of cell 3 without a tree. *3 Q S* has the same obstacle as 9.3, in two forms: the trees, and the subsets A of Y, whose initial parts A|b lie in the row b only for b in a club. As with the trees, one step can be treated for all A at once; the sequence of steps loses all rows.
 
-## 11. Log of the second part (UTC, `date`)
-
-* The message was answered with thought on cell 3 **before** the first stamp; the last stamp before it is 05:18:40. First stamp 05:22:33: 9.1-9.3 were found before it (at most 4 minutes).
-* 05:22:33 to 05:28:50: group (a), 8.1-8.4, and section 10.
-* 05:28:50 to 05:30:18: (\*), comparison with 7b, Lemma 19.
-* Writing after 05:30:18.
-**So about 8 minutes for (a) and at most 4 for cell 3, against 22 each.** What I would do next: a second reader for 11-A and 11-B; then Good+ with labels from Y through the sealed iteration, and (\*) from it.
-No builds, no git changes, no other file changed, no literature searched.
-
-This part was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
-
 # Third part of property-I-11 (same day)
 
-Question: (\*) of 8.4 for 2B Q S, by Good+ with finite labels carried through M(D), the Sacks products and Q_T. Reader of the second part: `property-I-check-14.md`. Times are `date` stamps (UTC, 23 December 2026), see section 14.
+Question: (\*) of 8.4 for 2B Q S, by Good+ with finite labels carried through M(D), the Sacks products and Q_T. Reader of the second part: `property-I-check-14.md`.
 
 ## 12. Errors and result first
 
@@ -262,14 +240,3 @@ Good+ gives c_n with all these properties and y_{c_n} in a_delta. Let Q = {c_n}.
 
 **13.5 On (U_delta).** (a) *SKETCH:* inside the omega steps of 11-B the stretch can be avoided. Cut at step j only at levels >= lambda_j: K^{j+1}_m = K^j_m cap {y : y|k not in Z^j_k for all k >= max(m,lambda_j)}; the contradiction of 11-B uses only late levels, so it still works. If lambda_j grows fast enough (chosen with (ii) from the sizes of the Z^j_k), the sets Z'_k = union of the Z^j_k with lambda_j <= k are small for every e of V_0, and by 11-A only countably many y meet Z'_k infinitely often. All other y are cut at finitely many steps only, so f_y stays bounded along the sequence and the lower bound can keep the indices. The same device for the sets avoiding Y_j. Not written out.
 (b) *Point of failure:* for the chain of length omega1 the thresholds lambda_i would have to be finite-to-one on every countable delta, hence on omega1, which is impossible. So (U_delta) needs another argument. It would suffice for a stationary set of delta: M can be taken with delta in it, and Good+(M[G],x) holds for all M containing the names (as in Lemma 31). I have no proof and no counterexample.
-
-## 14. Log of the third part (UTC, `date`)
-* 05:32:15 start of the task; to 05:38:51 reading (lean plan, 7b, check-7b section 3, property-I-2 section 2).
-* The coordinator's message (check 14) arrived at about 05:39; reading it and approach 1 (labels as points, 13.1-13.2) until 05:57:12. No stamp was taken at the start of this approach; the last stamp before it is 05:38:51.
-* 05:57:12 to 06:03:12: approach 2, Lemma 11-G and 13.4.
-* 06:03:12 to 06:05:37: approaches 3 and 4 (13.5; M(D) and Mathias in 13.2).
-* Writing after 06:05:37.
-**About 26 minutes on (\*) from 05:38:51, of which about 2 were reading check 14.**
-No builds, no git changes, no other file changed, no literature searched. The Lean files `Wip/GoodnessModels*` were not opened; only the plan was read.
-
-This part was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

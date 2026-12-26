@@ -1,6 +1,6 @@
-# Second reader's report on axioms-12.md: Theorems V and V+ (Tr in cell 6 without a Q-set)
+# Report on axioms-12.md: Theorems V and V+ (Tr in cell 6 without a Q-set)
 
-First `date` 04:15:31 UTC, written 04:19:46 UTC, 23 December 2026. Labels: PROVED (here), READ (where), MEMORY. "Report 8" = `axioms-check-8.md`. No Lean was built. Taken as given: Theorem S and Lemma M'' of `axioms-4.md` (checked in `axioms-check-7.md`), and Report 8.
+Labels: PROVED (here), READ (where), MEMORY. "Report 8" = `axioms-check-8.md`. No Lean was built. Taken as given: Theorem S and Lemma M'' of `axioms-4.md` (checked in `axioms-check-7.md`), and Report 8.
 
 ## 0. Errors first
 

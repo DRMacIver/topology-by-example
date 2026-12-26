@@ -1,4 +1,4 @@
-# Referee report on `axioms-3.md`
+# Report on `axioms-3.md`
 
 The proofs were reconstructed by a reader who did not write them. Library declarations were read, not built.
 Read in their arXiv versions: Shelah-Steprans, math/0011166, section 2, and math/9308214, section 1; Farah-Shelah,
@@ -266,7 +266,7 @@ property of Pi^1_2 sets are then not needed for this step.
    even Delta^1_2 sets without the Baire property exist.
 3. The measure version over L fails as well at the level Sigma^1_2. By the theorem of Raisonnier and Stern (cited from memory),
    measurability of all Sigma^1_2 sets implies the Baire property of all Sigma^1_2 sets, which was just refuted. (This
-   proves the statement marked GUESS in the log.) The random reals of the iteration give Delta^1_2 measurability only,
+   proves the statement marked GUESS there.) The random reals of the iteration give Delta^1_2 measurability only,
    and K is Sigma^1_2.
 4. The measure version needs K to be non-null. It is only known to be nonmeagre, and there are nonmeagre ideals which
    are null (Talagrand, cited from memory).

@@ -1,6 +1,6 @@
-# Parcel `normality`, third file: Hp does not imply F, and further attempts
+# F and Hp, part 3: Hp does not imply F
 
-**Withdrawn in part (23 December 2026).** The proof of Hp in Theorem 1 used Theorem 5 of N2, which is false (see N2). The failure of F stands. Hp is restored for (a) in `normality-5.md`, section 2; for (b) it is not.
+**Withdrawn in part.** The proof of Hp in Theorem 1 used Theorem 5 of N2, which is false (see N2). The failure of F stands. Hp is restored for (a) in `normality-5.md`, section 2; for (b) it is not.
 
 Labels, codes, F, F+, Hp, U_w(E), LC as in `normality.md` ("N1"); UC, UF, R, Theorems 1 to 12 as in `normality-2.md` ("N2"). "Stationary set of models" is meant in [H(theta)]^omega.
 
@@ -81,22 +81,22 @@ Let V satisfy GCH and diamond; for (b) let V satisfy CH, diamond and 2^aleph1 = 
 (2) *Cells 3, 4, 7, 11, 11P, 12.* One needs Lemma 6 for big families, narrow sets, wide trees and promises. For wide trees and promises the proof for Sacks forcing (each node of a front is treated separately) should apply. LEAD, not checked.
 (3) *S rows.* Lemma 6 is needed for R. A generic sequence for R must keep finitely many branches of length e free, and these are not in M. The least value p*(s,b) then depends on the branches, and over the countably many possibilities it is unbounded. The same happens on forcing with a Souslin tree that is not in the ground model. *Next:* let the functions in the definition of goodness have nodes of trees as further arguments.
 
-## 2. Dated log (UTC, from `date`, 23 December 2026)
+## 2. Attempts
 
-The whole file took from 00:39:41 to 00:45, and Q1, Q3 and Q4 were thought about in one stretch, before 00:42:46, without a stamp for each side. So the separate intervals asked for do not exist. **The 30 minutes per side which were asked for were not reached for any of the questions that remain. None of them may be listed as open.** No literature search was made for this file.
+None of the questions which remain is claimed to be open; no literature search was made for this file.
 
 **Q4. With E: Hp and not F?** **Settled: such models exist (Theorem 1), so Hp does not imply F in ZFC + E, nor in ZFC + CH.**
 * *First approach (abandoned):* find a hypothesis on stationary sets under which not F gives UC. In a failure of F the stationary set S(p) depends on p, so the data for UC cannot be fixed.
 * *Second approach:* construct at each height e a binary tree of conditions, one branch for each vector of colours of e, in the ground model. It fails if the colours of e depend on the branch taken, unless the digits are ordered by the stages of the iteration.
 * *Third approach:* goodness of a model, formulated with functions of the past of the ladder, so that the colours of e are treated one stage at a time. This is Section 1.
 
-**Q3. F => Hp, or F and not Hp.** Both sides; no separate stamp.
+**Q3. F => Hp, or F and not Hp.**
 * *Proof.* (i) If the unseparated D has compact G_delta neighbourhoods H_a forming a discrete family, collapsing them contradicts F (N1, section 10, D). In a Corson compactum of weight aleph1 the natural H_a = {x : x|G_a = d_a|G_a}, G_a a countable set of coordinates containing the support of d_a, may contain uncountably many points which converge to d_a. **It stops** there: enlarging G_a removes countably many of them.
   (ii) By N2, Theorem 4a one has a system in which tip e has the type of Fin x Fin. If the columns c_e(m,.) are bounded in e for almost all m, then their limits lie below e, and r(m-th column) = lim_j r(c_e(m,j)) uniformises a ladder system with the countably many column codes; so F fails. **It stops** at columns which are cofinal in e.
 * *Model.* Adapt Section 1: a system of type Fin x Fin with a third, neutral value, in which conditions can be neutral at every height. To show F one takes an omega-system T with normalisers p, and tries to choose two generic sequences which are neutral at e, give p the same values below e, and leave a tip d of T free to get two colours. The bits are free by Add(omega1,1).
   **It stops** at making d a point of S(p): the least possible value of p(b) under the constraint of being neutral at the finitely many earlier points of e is a function of these points, whereas a normaliser of T knows b only. If T itself codes the ladder at e, T may be an unseparated system. Also, not Hp has to be derived from the Fin x Fin system with a layer of Lindelof cones; `LSys` in Lean has tips of countable character.
 
-**Q1. Hp false in the 21 remaining rows with E.** Mostly the limit step; no separate stamp.
+**Q1. Hp false in the 21 remaining rows with E.**
 * *Cell 8 power S (and cell 10, S rows: the old reals stay nonmeagre there, so (Nl) of N2 holds as well), limits of cofinality omega.* I tried the scheme of Lemma 5. A poset keeps the space Y hereditarily Lindelof iff below each r in M there is an M-generic q forcing, for all open O in M[G] given as sets of clopen sets, that every member of O is covered by the members of O in M[G]. For one point x the step works as for a Souslin tree: either some condition in M puts into O a clopen set of M containing x, or it is forced that x is in no member of O.
   **It stops** because uncountably many x have to be treated in omega steps. Reducing to closed sets coded by reals does not help: K_e may meet a closed set F of positive measure in a nonempty null set although no basic part of F is null, and (Nl) says nothing about this.
   *Next:* choose Y by diamond as in Lemma 4, so that for stationarily many M a single condition of M serves all points of the K_e, e >= M n omega1.

@@ -1,4 +1,4 @@
-# Referee report on property-I-2.md
+# Report on property-I-2.md
 
 I did not write the manuscript. I reconstructed each step and compared section 3 with Dow, *An Efimov space with character less than s*
 (arXiv 2012.02758, sections 1-5 read, Lemmas 12-15, 18-23, 30 and Theorems 22, 24, 31 with proofs). Nothing here is checked in Lean.
@@ -110,6 +110,9 @@ unaffected, and the successor step is the Corollary. The generic range is almost
 **Souslin tree at the end.** Let S be a Souslin tree of V, b generic for S over V[G]. Theorem A's conclusion remains true in V[G][b] if the coin in Lemma 8 also picks a node: diamond guesses S x P_delta-names of x and W_j; for club many delta each of the countably many nodes s in S_delta decides x|delta and reduces W_j cap delta to P_delta-names;
 the delta-th Cohen factor first picks s, then continues as before for the pair (x|delta, W_j cap delta) given by s. A condition below p can pick the node on b. The statement obtained by genericity ("all j > m in the intersection over H have k_j = i") does not mention the choice, so pressing down works in V'[b][c]. Lemmas 4, 5, 6, 7 and 9 are applied over V[b],
 where the iteration is still a finite-support iteration of the same sigma-centred posets, since S adds no countable sequences over V[G_alpha]. The next bit x(delta) is decided by extending in S only. This is a second way to remove Q-sets; it is not needed below.
+*The step where the node is changed.* Let (u,p) force D-lim y_j = x, delta > dom p a correct guess, and suppose that some (u',p') <= (u,p), u' of height above delta, forces that u_0 and u_1, computed for the node s = u'|delta, are both infinite. The condition p' may already have picked another node. The statement depends only on the generic below delta, on d and on s, and not on the pick; so the pick in p' can be changed to s, and the result is still below p, as delta is not in dom p.
+Extend u' to decide i = s_x(delta) and let the coin be 1-i. Then D_delta is inside {j : y_j in a_delta}, a contradiction. So for the node of b at level delta one of u_0, u_1 is finite. It is u_{1-i}: if u_i were finite, D_delta, being inside d, would be almost contained in {j : k_j = 1-i} for every pick. The rest is as in Lemma 8, with the pressing down in V'[b][c].
+*What it gives.* X_Gamma computed in V[G][b] refutes I there. There is no uncountable Q-set in V[G][b] (LEAN: `souslinTree_not_existsQSetIn`), so over the model of Theorem A_Q one arrives in the plain row, and over a ground with 2^{aleph1} = aleph3 one stays in the power row. If S x S' is ccc for a second Souslin tree S' of V, which diamond allows, S' remains Souslin. So no row is obtained beyond the three of section 6.
 
 ## 4. Lemma O
 The regular open O is not clopen, so it has a boundary point x. A' = cl int(complement of O) is the complement of O, because O is regular open. So A u A' is everything, g is onto, and x is in both. Each copy of O, O' is dense in its half, g is injective over O u O', so g is irreducible. x is not isolated in A or in A', so F minus {x} is the union of two disjoint open

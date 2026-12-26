@@ -1,4 +1,4 @@
-# Referee report on `property-B-proof-side-8.md`, section 1 (cells 3 Q, 7 Q, 8 Q), and `property-B-proof-side-9.md`, 1.1-1.3 and 2.1 (the collapse; plain cells 1, 2B, 5, 6B)
+# Report on `property-B-proof-side-8.md`, section 1 (cells 3 Q, 7 Q, 8 Q), and `property-B-proof-side-9.md`, 1.1-1.3 and 2.1 (the collapse; plain cells 1, 2B, 5, 6B)
 
 Material: both manuscripts; `property-B-proof-side-7.md` (1.2, 2.3, 3.1, 4.1, 4.5); `property-B-check-10.md`; `property-B-check-13.md`; the list of results in `j-and-t.md`; `property-B-proof-side-6.md`, section 9 (read through for its statements, not checked); Lean, statements only: `UniverseProperties/Definitions` (E, J, B), `Translations` (`E_iff`), `SequentialBRules` (SA), `SequentialModels/FarRelation` (FP), `QSetExtent` (Q-sets), header of `BoundedQSet/Ground`. Citations are marked READ (where) or MEMORY. No paper was opened, no build was run.
 
@@ -94,12 +94,9 @@ All four are among the 101 rows. The count of 20 rows in file 9 (ten and four pl
 
 ## 7. Entries in `values-B-proof.yaml`
 * `checked: true`: `almost-disjoint-canjar-Q-noTree-B` (3 Q), `almost-disjoint-random-Q-noTree-B` (7 Q), `almost-disjoint-cohen-Q-noTree-B` (8 Q).
-* Without `checked`: `collapsed-mathias-cohen-noTree-B` (1), `collapsed-mathias-noTree-B` (2B), `collapsed-hechler-noTree-B` (5), `collapsed-laver-noTree-B` (6B). To be marked only when `property-B-check-16.md` confirms file 6, 9.2, 9.3 (d) for these four cells. At 04:08 the power entries for these cells had just been given `checked: true` by another hand, with no report present; I did not rely on the mark alone.
+* Without `checked`: `collapsed-mathias-cohen-noTree-B` (1), `collapsed-mathias-noTree-B` (2B), `collapsed-hechler-noTree-B` (5), `collapsed-laver-noTree-B` (6B). To be marked only when `property-B-check-16.md` confirms file 6, 9.2, 9.3 (d) for these four cells. The power entries for these cells had been given `checked: true` with no report present; I did not rely on the mark alone.
 
 Values: the exact row with C2, J, SA, B. A is left open. The copy under `notes/forcing/universe-principles/` was not touched.
 *Relative to:* the iteration theorem for the pic (MEMORY); FP in the Q rows by check 10; file 7 by check 13; the library's poset against Souslin trees. I did not check these again beyond the hypotheses named above.
-
-## 8. Times (`date`, UTC, 23 December 2026)
-Start 03:58:29; rules and recorded models for file 8 04:00:23 - 04:01:11; its entries 04:03:23; file 9 opened 04:05:48; definitions and tool for file 9 04:06:13; report and last look for check 16 04:08:02.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

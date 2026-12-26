@@ -1,6 +1,6 @@
-# Seventh check: perfect-normality-4.md, sections 7, 8, 9
+# Report on perfect-normality-4.md, sections 7, 8, 9
 
-Second reader, 23 December 2026, 01:22-01:30 UTC (`date`). Read for this: the manuscript; parts 2 and 3 where they are used; `perfect-normality-check-5.md`; `Definitions.lean`; the rows and cells of `universe-combinations`; and the TeX source of Eisworth, Nyikos and Shelah, "Gently killing S-spaces" (arXiv math/9812133, cited as ENS), all of its proofs. The poset below is compared with theirs line by line. Sections 1-6 of part 4 were **not** checked here; the table of section 9 uses them.
+Second reader. Read for this: the manuscript; parts 2 and 3 where they are used; `perfect-normality-check-5.md`; `Definitions.lean`; the rows and cells of `universe-combinations`; and the TeX source of Eisworth, Nyikos and Shelah, "Gently killing S-spaces" (arXiv math/9812133, cited as ENS), all of its proofs. The poset below is compared with theirs line by line. Sections 1-6 of part 4 were **not** checked here; the table of section 9 uses them.
 
 ## 1. Errors, in order of importance
 

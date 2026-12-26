@@ -1,7 +1,7 @@
-# Referee report on `normality-2.md`
+# Report on `normality-2.md`
 
 Labels as in the manuscript; N1 = `normality.md`. "Checked" means that I wrote out the proof myself. Nothing was built in Lean.
-All statements about the library come from reading the sources. I ran `tools/universe_rows.py` on the values files (section 6).
+All statements about the library come from reading the sources. I ran `topology_by_example.universes` on the values files (section 6).
 
 ## 0. Errors and omissions, by importance
 
@@ -215,7 +215,7 @@ max(dom t, dom v), finitely many. (P) holds at d. If A is a maximal antichain, t
 **Lemma 11, Theorem 12.** The tree with property (P) and limit reflecting ordinals; its binary form, `IsBinarySouslinTreeIn`; `settlingPoset_souslinTree` (private in `SouslinFree/Model.lean`); diamond at intermediate stages; bookkeeping in `SouslinFree` and `QSetIteration`; U_w(E); Theorem 9; the two implications of N1.
 
 ## 8. Sources
-`normality-2.md`, `normality.md`, `normality-check-4.md`, `BRIEF.md`, the values files, and the Lean files named above. I took from N1, without proving them again here, its section 5, its Theorems 12 and 13, Theorems C and D, and section 10 A2 as it was used.
+`normality-2.md`, `normality.md`, `normality-check-4.md`, the values files, and the Lean files named above. I took from N1, without proving them again here, its section 5, its Theorems 12 and 13, Theorems C and D, and section 10 A2 as it was used.
 Gruenhage-Koszmider, Main Result (a), is used as cited by the author.
 
 *This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.*

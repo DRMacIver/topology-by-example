@@ -1,4 +1,4 @@
-# Perfect normality: the unsettled values
+# Perfect normality, part 2: further models
 
 This continues `perfect-normality.md`, whose notation, labels and section numbers (written there §7, §12, …) are used here. L, N, K are the three properties. T and S mean "there is a Souslin tree" and "there is none".
 **2.1, 2.3, 2.4, 3.1-3.3, 5.1, 5.2 and 6.1 were confirmed by a second reader (`perfect-normality-check-4.md`), after repairs which are worked in here.** The text builds on §7, §8 and §12, which a referee has confirmed (`perfect-normality-check-3.md`). Nothing is in Lean. Nothing is proposed as an open problem.
@@ -116,7 +116,6 @@ reduces to a statement like N, for HS spaces which need not be perfectly normal.
 
 ## 5. N without a Souslin tree   (rows 1-12P S other than 6 and 9 p,pl)
 
-
 **Theorem 5.1 (PROVED HERE; for the parts confirmed by a second reader see the top). The guess gives an Ostaszewski space without any Souslin tree.** Fix a partition of w into infinite sets A_l, l<w. Say that δ escapes N *in all classes* if for every F∈N as in section 1 and every l, F(s^δ|n)⊆H_{n+1} for infinitely many n∈A_l. All statements of sections 1-3 "with parity" hold with "in all classes", with the same proofs, as n is chosen in any prescribed infinite set that belongs to V.
 Let V be as in section 1. There is a space X∈V such that in every extension W with the same w1, in which for each D∈W some countable elementary submodel N∋X,D has δ=N∩w1 escaping N in all classes, *every closed set of X is compact or co-countable*, and X is locally compact, Hausdorff and not compact, with countable open initial segments. So X is perfectly normal and countably compact, and **N and K fail in W.**
 *Construction.* The points are the countable ordinals, S_γ is the infinite set of points added at the limit level γ, and Y_γ the set of points of lower level. We keep: every point of level >β is in cl S_β. For each point x choose a compact open neighbourhood U_x when x is added. Let S_η={t_l : l<w}. As in §7, t_l gets the neighbourhoods {t_l}∪Q_l\K, K compact open, for a partition of Y_η into clopen noncompact sets Q_l.
@@ -182,29 +181,5 @@ compact open subsets, and the same sets are given by basic clopen sets in the ex
 | 3 Q S | **+ (3.3)** | ? | - forced |
 | 1, 2B, 4, 5, 6B, 9, 10: Q T | - forced | ? | - forced |
 | other rows with "?" in §13 | unchanged | unchanged | unchanged |
-
-## 9. Log
-
-UTC. The clock times are those of `date`. **The sessions were short: no question has the 30 minutes on each side which the owner requires, and nothing is proposed as open.** Several questions were worked on inside one interval, and I did not measure them separately.
-
-| Interval | Questions | Result |
-|---|---|---|
-| 22 Dec 23:46:57 - 23:57:11 | (1) coding posets; (3) and (4) with P*_T; first attempts A-D in sections 4 and 5; section 6 | 2.1-2.3, 3.1-3.3; failure points as written |
-| 22 Dec 23:57:47 - 23 Dec 00:00:42 | (4) for L: a poset with countable conditions; Miller forcing, for not L | 6.1; no value |
-| 23 Dec 00:00:42 - 00:05:39 | (1) cells 11P and 12P with lines; repairs of §7, §9.2, §12 | 2.4, 2.5; then 5.1, 5.2 for (3) |
-
-Attempts on each side so far:
-
-| Question | For + | For - |
-|---|---|---|
-| N, Q T, cells 4, 9, 10 | none | one plan each (section 2) |
-| N, Q T, cells 1, 2B, 5, 6B | none | none in this file; §12, last list |
-| N, S rows other than 7 pl,Q | one (5 D) | three (5 A, B, C), and 5.1 with the four points after 5.2 |
-| K, S rows with b>aleph1 | two (4 C, D) | two (4 A, B) |
-| L, 7 p, 8 p, 3 p, 1 p S | one (section 6) | none |
-| L, 5 S, 1 Q S | one, and §15 | §15 |
-| L, 2B, 4, 6B, 9 Q S | one (section 6) | none |
-| L, 10 S | none | one (section 6) |
-| L, 11, 11P S | none | one (section 6) |
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

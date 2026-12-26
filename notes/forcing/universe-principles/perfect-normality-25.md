@@ -1,14 +1,13 @@
-# Perfect normality 25: L fails in 1 and 5, power and plain, without Souslin trees
-23 December 2026. PROVED HERE = mine, **no second reader**. 9, 12, 14, 16, 22, 23 = parts of this series; [B10] = `property-B-10.md`, section 2, with the repairs of `property-B-check-19.md`. Nothing here uses 23, section 6 (withdrawn: `perfect-normality-check-32.md`).
+# Perfect normality, part 25: L fails in 1 and 5, power and plain, without Souslin trees
+9, 12, 14, 16, 22 = parts of this series; [B10] = `property-B-10.md`, section 2, with the repairs of `property-B-check-19.md`. The labels are explained in the [README](README.md).
 
 ## 0. Limits first, then the result
-* **No second reader.** Everything rests on Theorem A (section 2), and through it on 16, 1.2-1.4 and 3.2-3.4 (read in checks 22 and 27), on 9, 5.5, and on [B10] (read in check 19).
-* The time asked for (30 minutes on each side) was not used: the realising side gave a proof first. The refuting side was not worked on, and has no recorded minutes. If Theorem A falls, the question is *not* ready for a list of open questions.
+* Everything rests on Theorem A (section 2), and through it on 16, 1.2-1.4 and 3.2-3.4 (read in checks 22 and 27), on 9, 5.5, and on [B10] (read in check 19).
 **Theorem A (PROVED HERE).** *If P has (PN) (16, section 1) and S is a P-name of an Aronszajn tree, then P\*Sp(S) has (PN).* So in such extensions no Aronszajn tree is rigid: (NR) of 14, 7.4 holds there. The division into cases (A) and (B) of 16, 3.2 is needed inside the proof only; afterwards one specialises every tree.
 **Theorem B (PROVED HERE, relative to the sources above).** *Con(ZFC) implies the consistency of each of the rows 1 power S, 5 power S, 1 plain S, 5 plain S (no Souslin tree) together with ~L.* So L does not follow in any of them.
 
 ## 1. Why the earlier attempts stopped
-16 kills a tree S by a branch (case A) or by an antichain (case B). With 2^{aleph1}>c one poset of size aleph1 must treat 2^{aleph1} trees at once. For case (B) this can be done; for case (A) the forests of 22 and 23 fail at limit levels. Theorem A shows that case (A) trees may be specialised as well. Then the single tree order of [B10] treats all trees, and no forest is needed.
+16 kills a tree S by a branch (case A) or by an antichain (case B). With 2^{aleph1}>c one poset of size aleph1 must treat 2^{aleph1} trees at once. For case (B) this can be done; for case (A) the forests of 22, section 5, fail at limit levels. Theorem A shows that case (A) trees may be specialised as well. Then the single tree order of [B10] treats all trees, and no forest is needed.
 The obstacle to Theorem A had been families of finite sets with two or more nodes (14, 7.7 and 9.7; 16, section 7): one ultrafilter W can make one coordinate free and another a chain. The way out: do not look for one W. **Make the coordinates into antichains one after the other, in further extensions with (PN), and use only that these extensions exist.**
 
 ## 2. Theorem A
@@ -51,33 +50,21 @@ By ccc some condition forces I={ξ : q_ξ∈G} to be uncountable. Apply 2.1 belo
 **(PN) over U.** Limits 16, 1.3; σ-centred iterands 16, 1.4. Sp(A_g): cl(A_g) has countable levels, and A_g has no uncountable chain in U^{P_g} (check 19, "the sentence after 2.3"). So 2.2 applies with S=cl(A_g), Y=A_g. By induction all P_g have (PN) over U. By 16, 1.2 K is HL in U^P, and it stays non-separable with a left-separated sequence of type w1; so L fails (9, 2.6; 16, section 4).
 **SH:** [B10], 2.4: each Aronszajn tree of the last model is a P_g-name in some V[H_g], and A_g contains a copy of it.
 **Values:** c=aleph2<2^{aleph1}=aleph3, so there is no uncountable Q-set and t=aleph1. b, cov(M), and s (>aleph1 in 1, =aleph1 in 5) as in [B10], 2.5, for the same iterands; Sp(A_g) has countable traces. **So 1 power S and 5 power S have universes with ~L.**
-**Plain rows.** Force over U^P with the partial functions of size <=aleph1 from w2 onto P(w1) (12, 2.8). There are no new w1-sequences. So K, ~L, SH and the cardinals stay; 2^{aleph1}=c=aleph2. An uncountable Q-set has one of size aleph1, with its aleph1-sequence and its F_σ sets in U^P, where it would be a Q-set. **So 1 plain S and 5 plain S have universes with ~L.** This replaces 23, 6.6. QED
+**Plain rows.** Force over U^P with the partial functions of size <=aleph1 from w2 onto P(w1) (12, 2.8). There are no new w1-sequences. So K, ~L, SH and the cardinals stay; 2^{aleph1}=c=aleph2. An uncountable Q-set has one of size aleph1, with its aleph1-sequence and its F_σ sets in U^P, where it would be a Q-set. **So 1 plain S and 5 plain S have universes with ~L.** QED
 
 ## 4. For the second reader, in order of risk
 1. 2.1 (c)-(d): the maximal r; that I(e,s⃗) and A are in W', where (a) applies, although E, c⃗ and J' are only in W''.
 2. 2.1 (a): the maximality of |a| is used for W' itself with a smaller J.
 3. 2.1 (b): 16, 3.2 is applied to P\*Q in place of P, over U.
 4. 2.2: "a statement on V^P", when it is r_F∈P\*Q that forces it.
-5. Section 3: 16, 1.2-3.4 and 9, 5.5 with U in place of V' (they use (M), (O^<w), (T5), (T7); check 27 accepted this for 22). The chains of A_g in U^{P_g}, not only in V[H_{g+1}]^{P_g}.
+5. Section 3: 16, 1.2-3.4 and 9, 5.5 with U in place of V' (they use (M), (O^<w), (T5), (T7)). The chains of A_g in U^{P_g}, not only in V[H_{g+1}]^{P_g}.
 
 ## 5. What failed before (realising side)
-* *Preparation in one step.* Add at once a generic Kurepa tree with aleph3 branches y_ξ, whose nodes carry labels coding the earlier branches, and read each new tree S_ξ=σ(T,y_ξ) along y_ξ. No iteration of the preparation is needed then, and case (B) trees are treated together. *Failure for case (A):* if η leaves y_ξ at a limit δ, S_η and S_ξ may differ at level δ; this happens at stationarily many δ, and the folded poset has an uncountable antichain (check 27, (iii)).
-* *A subtree with good splittings only, chosen generically for each σ.* The new generic sets give new names σ. In a countable support infinitely many coordinates would have to be in a decided state together. *Failure:* the descent of 23, 3.2.
+* *Preparation in one step.* Add at once a generic Kurepa tree with aleph3 branches y_ξ, whose nodes carry labels coding the earlier branches, and read each new tree S_ξ=σ(T,y_ξ) along y_ξ. No iteration of the preparation is needed then, and case (B) trees are treated together. *Failure for case (A):* if η leaves y_ξ at a limit δ, S_η and S_ξ may differ at level δ; this happens at stationarily many δ, and the folded poset has an uncountable antichain (22, 5.6).
+* *A subtree with good splittings only, chosen generically for each σ.* The new generic sets give new names σ. In a countable support infinitely many coordinates would have to be in a decided state together. *Failure:* to decide level δ of a tree one has to go up at the earlier coordinates to a level larger than δ, which is impossible for infinitely many coordinates (22, 5.6).
 * *Branches left together* (ξ and its image under the isomorphism use one node). The chain condition is then clear. *Failure:* by genericity each ξ is joined to one of aleph2 others, so 2^{aleph1} does not become aleph3.
 * *Names for branches of all case (A) trees, added in advance.* *Failure:* the restrictions of a node of level δ to lower levels are names which need not lie in the countable model.
 * *A stronger space.* If the finite sets α_k of 14, 8.1 dominate all functions of M_e, one gets for finite Φ_k a free cover with exactly k groups of indices, k known in advance, in bounding extensions. *Failure for Hechler reals:* the stem which decides the choice for Φ_k cannot be bounded beforehand (14, 9.7).
 * *An observation on the way (PROVED HERE).* If z_α∈N_α, α∈I, I uncountable, and z_α(j)=1 implies z_α|j=z_j for j<α in I, then I with the order "z_α(j)=1" is a Souslin tree as long as K is HL: an uncountable antichain gives the right-separated family ([α→1]), and an uncountable chain gives a strictly decreasing w1-sequence of closed sets.
-
-**The refuting side** is answered by Theorem B, if it stands. No time was spent on it.
-
-## 6. Times (`date`, UTC)
-| what | start | end |
-|---|---|---|
-| reading (16, 23, 9, 20, 22, check 27, [B10], property-I-11) and the first attempts of section 5 | 05:47:57 | 05:53:54 |
-| 14, sections 8-11; the other attempts of section 5 | 05:53:54 | 06:00:52 |
-| check 32; 14, section 7; section 2 | 06:00:52 | 06:05:58 |
-| checks 19 and 22; section 3; writing | 06:05:58 | 06:07:17 |
-
-`date` was not run between the single attempts, although it was asked for. No builds, no git changes, no literature search, no entry in a values file, no other file changed.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

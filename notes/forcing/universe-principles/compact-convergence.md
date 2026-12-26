@@ -1,4 +1,4 @@
-# Parcel compact-convergence: T, A, B, J, V, I
+# Compactness and convergence: T, A, B, J, V, I
 
 * T: every compact Hausdorff space of size at most c is sequentially compact (negation of TBE-OP-4944).
 * A: every countably tight compact Hausdorff space is sequential (Moore-Mrowka; negation of 1340).
@@ -259,7 +259,7 @@ MHD Proposition 5.1: s^omega lies below non(M) and non(N) in the Borel Tukey ord
 * **Cohen (2, 3, 5b).** MHD 6.1 (proof read; no hypothesis on the ground): aleph1 Cohen reals give diamond(non(M)); adding k >= aleph1 by the product is adding k and then aleph1.
 * **Random (9, 9a-9e).** MHD 6.1: aleph1 random reals give diamond(non(N)) over any ground; the measure algebra on k >= aleph1 coordinates factors the same way.
 * **Sacks, Miller, Laver (B, B1, 13, 13a, 11, 11a).** MHD 6.6 (proof read): for a proper countable-support iteration of length omega2 of Borel posets each equivalent to its product with P(2)+, diamond(A,B,E) holds iff the invariant is at
-  most aleph1. non(M) = aleph1 in B, B1, 13, 13a (library). In the Laver models non(N) = aleph1 (Judah-Shelah, *The Kunen-Miller chart*; PUBLISHED, abstract read: old reals keep outer measure one); the perfect-normality parcel gives a direct proof that s^omega = aleph1 there.
+  most aleph1. non(M) = aleph1 in B, B1, 13, 13a (library). In the Laver models non(N) = aleph1 (Judah-Shelah, *The Kunen-Miller chart*; PUBLISHED, abstract read: old reals keep outer measure one); the note on perfect normality gives a direct proof that s^omega = aleph1 there.
 * **A and A1.**
   - *The iteration.* In Lean the iterand is a copy of random forcing given by an enumeration (`FSRandomStageWith`); the iteration is equivalent to the finite-support iteration of the random forcing of each stage.
   - *Subiterations.* For S a subset of omega2 let P_S use only the stages in S, with the random forcing of the P_{S cap a}-extension at stage a. P_S is a complete suborder, because random forcing is Suslin ccc and a countable maximal antichain of
@@ -353,12 +353,12 @@ since otherwise pressing down a point of a_{i_d} cap N_d, for stationarily many 
 *Not covered:* LS implies s = aleph1 (any aleph1 of the c_t form a splitting family), so it fails in all models with s > aleph1. In the Sacks and Miller models some ultrafilter has a base of aleph1 sets (u = aleph1; PUBLISHED, not read), and aleph2 of the c_t would then fail to split one base set, so LS fails there. In the Laver model I decided nothing.
 
 ### 4.4 Sub-Ostaszewski spaces; A fails in 7b (PROVED HERE, CHECKED by reader 2)
-A *sub-Ostaszewski* space is a locally compact space on omega1 with countable open initial segments in which every uncountable set has co-countable closure (perfect-normality parcel, section 3; such spaces are hereditarily separable).
+A *sub-Ostaszewski* space is a locally compact space on omega1 with countable open initial segments in which every uncountable set has co-countable closure (note on perfect normality, section 3; such spaces are hereditarily separable).
 **Lemma.** Its one-point compactification aX is countably tight; aX is sequential iff X has no closed, noncompact, countably compact subset; and such a subset is perfectly normal, countably compact and not compact. So **N implies that aX is sequential for every sub-Ostaszewski X.**
 Proof. Points have countable compact neighbourhoods, so X is first countable and only sequences converging to the added point matter. A closed S has that point in its closure iff S is not compact, and no sequence of S converges to it iff S is countably compact.
 Closed sets of X are countable or co-countable, and a countable closed countably compact set is compact; so closed subsets of S are compact or co-countable in S. Co-countable closed sets are G_delta; a compact set lies in a countable compact open metrizable set, so is G_delta;
 of two disjoint closed sets one is compact, so they can be separated. QED
-**7b.** The perfect-normality parcel (section 6, Theorem G) gives in 7b a countably compact, noncompact sub-Ostaszewski space; by the lemma A fails there. In 6b and 7a, N holds (t > aleph1), so this route gives nothing.
+**7b.** The note on perfect normality (section 6, Theorem G) gives in 7b a countably compact, noncompact sub-Ostaszewski space; by the lemma A fails there. In 6b and 7a, N holds (t > aleph1), so this route gives nothing.
 
 ### 4.5 A reduction under p > aleph1 (PROVED HERE)
 **Theorem.** If X is compact and countably tight, and every point of every separable closed subspace has character below p, then X is Frechet-Urysohn, hence sequential.
@@ -436,7 +436,7 @@ So the variant without (iv) lies in **cell 8, Q T**, and with (iv) in **cell 8, 
   Hence A and E give B, and A with OCA(aleph1) gives B.
 * Diamond refutes B (Fedorchuk's compactum, LEAN); LS refutes B (4.2); PFA gives B (model 12).
 * LEADS: PFA(S)[S] gives B (by A there and E; Tall, arXiv 1104.3471, Theorem 7.2, read by reader 2); Dow-Eisworth's model of CH with A gives B (CH gives J). *To formalise:* as in 4.6.
-* Further work on B is in the parcel `property-B.md`.
+* Further work on B is in `property-B.md`.
 
 ## 7. I
 CH gives I; s = aleph1 with not CH refutes it (LEAN). Equivalent form (LEAN, 0562): if a compact space without nontrivial convergent sequences has a closed subspace mapping onto 2^{omega1}, it has one mapping onto 2^c.
@@ -465,8 +465,6 @@ gives clopen sets determined by free bits at cofinal stages, and then no point h
 
 ## 10. Unsettled values: attempts
 
-Log (UTC, from `date`, 2026-12-22): verification of the second report and the attempts below, 23:39-23:55; writing this text and the values file, 23:55-00:00. Together far less than 30 minutes per item and side: nothing here is put forward for the open-problem list, and each item is unfinished work.
-
 ### 10.1 A in 4, 6, 6b, 7a, 8, 8a, 10
 By 4.5 a counterexample needs a separable closed subspace with a point of character at least aleph2 (equal to c except in 10). The constructions of 4.1-4.4 have weight at most c with points of character aleph1 only along levels below omega1, or need s = aleph1 or not N, so none applies.
 * *Attempt 1 (toward A): reflection along a chain of submodels.* Let X = cl C be a counterexample, C contained in a sequentially closed S, x in cl C \ S, and M_a (a < omega2) a continuous chain of elementary submodels of size aleph1. The quotients X_a given by the continuous functions in M_a have weight aleph1, so are Frechet by 4.5,
@@ -491,7 +489,7 @@ In these models 2^t = c and 2^k = c for k < s, so 3.1 and 3.2 give nothing.
 * *Models 4 and 10.* The constructions treat all ccc posets of size aleph1 with a bookkeeping the theorems leave unspecified; the value of J depends on it. Variants: model 6 (NSV tower first, then MA(aleph1)) has not J, model 8 (bookkeeping that also forces OCA(aleph1)) has J. For c = aleph_{omega+1}: the variant
   "model 6b, then the finite-support iteration of all ccc posets of size aleph1 of length aleph_{omega+1}" has not J (PROVED HERE: the sigma-centred NSV tower persists by 5.5, and MA(aleph1) with an NSV tower refutes J by `completelyNormalSpace_gammaN_of_maAlephOne_ccc`); it has MA(aleph1), s = aleph2 < c by 2.4, hence not T and not I. J in a model of MA(aleph1) with c = aleph_{omega+1}:
   *attempt*: for each tower A, force with the poset of finite K0-homogeneous subsets of range (tripleCode A) for the colouring of 5.3, which by 5.3 kills complete normality of gamma(A) permanently once it adds an uncountable homogeneous set. *Where it fails:* this poset is ccc only after the preparation used in OCA proofs, which in model 8 needs CH at intermediate stages; with c >= aleph2 at intermediate stages I have no ccc version. *Next:* the work of Gilton and Neeman on OCA of Abraham-Rubin-Shelah with c = aleph3 (PUBLISHED, not read) for a ccc treatment of sets of size aleph1.
-* *Model 7a.* Its bookkeeping treats sigma-centred posets whose product with the tree is ccc; whether it adds a sigma-centred NSV tower is not fixed by the theorem. In the row of 7a (t > aleph1 with a Souslin tree) both values are realised: not J by 6b, and J by the variant `axioms-oca-souslin-tree` of the parcel `axioms.md` (OCA(aleph1) with a Souslin tree; I have not checked that construction), with 5.3. The value in 7a itself depends on its bookkeeping.
+* *Model 7a.* Its bookkeeping treats sigma-centred posets whose product with the tree is ccc; whether it adds a sigma-centred NSV tower is not fixed by the theorem. In the row of 7a (t > aleph1 with a Souslin tree) both values are realised: not J by 6b, and J by the variant `axioms-oca-souslin-tree` of `axioms.md` (OCA(aleph1) with a Souslin tree; I have not checked that construction), with 5.3. The value in 7a itself depends on its bookkeeping.
 * *Q rows, not J.* Done for cell 8 Q T and Q S (5.6). For cells 1, 3, 5, 7 (cov(M) > aleph1) the same stages can be added, but the cell values s = aleph1 or b = aleph1 must then be kept without the nonmeagre argument (non(M) > aleph1 there); posets of finite homogeneous sets can make ground unbounded families bounded (that is how OCA gives b > aleph1), so a specific preservation lemma for the posets Q(A,C,S0,S1) is missing. In cells with cov(M) = aleph1 these sigma-centred posets cannot be used (they add Cohen reals).
 * *Q rows, J.* With b = aleph1 OCA(aleph1) is not available (it gives b > aleph1, by the argument for OCA; PUBLISHED, not read for the aleph1 form). *Attempt:* in the iteration making one set X a Q-set, show that no Z(A) (5.2) becomes a Q-set, using that Z(A) is almost disjoint and X can be chosen as a set of Cohen reals (pairwise with infinite intersections), so Z(A) meets X in at most one point.
   *Where it fails:* a set of size aleph1 that injects continuously into X is a Q-set, and I could not exclude continuous injections of Z(A) into X coded at later stages. *Next:* a preservation argument of the kind used in `universe-combinations.md` ("Cohen reals and Souslin trees") for sets which do not inject continuously into X.
@@ -514,7 +512,7 @@ Rows: 5 special rows (CH with a Souslin tree; CH with Souslin's hypothesis; MA(a
 | V | 34: - in power and CH rows | 0 | 6: - in MA(aleph1) and both t > aleph1 rows; + in cells 8, 10, 12P plain T | 61: the other 29 plain rows and the 32 Q rows |
 | I | 68: + in 2 CH rows; - in 66 rows of cells 5-12P | 0 | 1: - in MA(aleph1) (model 10) | 32: cells 1, 2, 2B, 3, 4 (30) and the two rows with t > aleph1 |
 
-Sums: each line has 101 rows. These counts were recomputed with `tools/universe_rows.py undecided` (level paper) with `values-compactness.yaml` and the other values files of `` loaded. Leads (not counted): A in a CH row and in cell 1 plain (Dow-Eisworth; PFA(S)[S]); not A in MA(aleph1) (Dow); B in a CH row and in cell 1 plain (Dow-Eisworth; PFA(S)[S]).
+Sums: each line has 101 rows. These counts were recomputed with `python -m topology_by_example.universes undecided` (level paper) with `values-compactness.yaml` and the other values files of `` loaded. Leads (not counted): A in a CH row and in cell 1 plain (Dow-Eisworth; PFA(S)[S]); not A in MA(aleph1) (Dow); B in a CH row and in cell 1 plain (Dow-Eisworth; PFA(S)[S]).
 Cell 2 (four rows) and cell 6 Q (two rows) have no model, so their entries are only "decided" or "unknown".
 
 This file was written by Claude (Anthropic's AI model) working under the direction of

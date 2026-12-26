@@ -619,11 +619,12 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
 - **`Forcing/` and `Axioms/`** The countable
   transitive model (CTM) forcing and combinatorial set-theory library backing the companion
   monograph *Set Theory by Example* (`v0.5.0`). See the
-  [forcing architecture guide](TopologyByExample/Forcing/README.md) for the promoted
-  `Forcing/Boolean/`, `Forcing/Cichon/`, `Forcing/UniverseSpectrum/`, `Forcing/Tools/`, and
-  `Forcing/FormulaMeta/` hierarchies, including the 99/101 universe-profile snapshot and
-  19 signed joint witnesses wired in `Forcing/UniverseSpectrum/Rows/Snapshot99.lean` and
-  `Forcing/UniverseSpectrum/Signed/Packed.lean`. Constructs 15 flagship models of ZFC (including
+  [guide to the forcing library](TopologyByExample/Forcing/README.md). `Forcing/Cichon/` proves Cichoń's
+  maximum without large cardinals (`Reflection.maximum_nine`). `Forcing/UniverseSpectrum/Rows/Table.lean` has the
+  single list `profiles` of the 101 assignments to thirteen topological properties of a universe which occur, and
+  the theorem `UniverseProfile.realised_iff`, that a profile is realised if and only if it is in the list. The
+  combinations with further properties are counted outside Lean, by
+  `uv run python -m topology_by_example.universes`. Constructs 15 flagship models of ZFC (including
   Gödel's $L \models \diamondsuit_{\mathrm{stat}}$, the Souslin-preserving $\sigma$-centred NSV
   model, the Laver model, and Baumgartner's full $\mathsf{PFA}$ model from a supercompact
   cardinal), proves syntactic ZFC independence for 19 core axioms, and certifies the
@@ -1252,10 +1253,10 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
   locally compact, Hausdorff, not compact, not Lindelöf, not separable, not perfectly normal;
   totally separated and zero-dimensional; `ω₁ × (ω₁ + 1)` is not normal. Also a coherent sequence
   of finite-to-one functions on `ω₁` (`OmegaOne.coherentSeq`), used for Vaughan's space.
-- [OmegaOneFiniteAvoidance](TopologyByExample/Theorems/OmegaOneFiniteAvoidance.lean)
+- [OmegaOneFiniteAvoidance](TopologyByExample/Theorems/LeafBundle021.lean)
   gives a uniform tail bound for avoiding finite sets along an unbounded subset
   of the countable ordinals, including the case of marked finite-to-one rows.
-- [SmallDiagonal](TopologyByExample/Theorems/SmallDiagonal.lean) defines Hušek's
+- [SmallDiagonal](TopologyByExample/Theorems/SparseTwin013.lean) defines Hušek's
   small diagonal. [SmallDiagonalReflection](TopologyByExample/Theorems/SmallDiagonalReflection.lean)
   proves metrizability criteria using closed families and continuous maps,
   the reduction to separable closures, and uniform splitting of nonmetrizable
@@ -2369,15 +2370,14 @@ preorder with the positive part of its Boolean completion. `RegularOpen`, `Value
 `Canonical`, `Dense` and `Extension` transport generic filters and identify the extensions.
 `Projection`, `Mixing`, `ChainCondition` and `Cardinals` give the algebraic and size lemmas.
 `Builds`, `Recipe`, `History` and `Replay` record the steps of finite constructions.
-The [Forcing by Example notes](../notes/forcing/boolean/README.md) distinguish these
-library modules from the experimental clients under `Wip/`.
+The [guide](../notes/forcing/boolean/README.md) says how to use them and which parts the models need.
 
 ## Choosing witnesses and locating them in an iteration
 
 [`Iteration/Maximum`](TopologyByExample/Forcing/Iteration/Maximum.lean) proves the
 maximum principle for first-order properties in the library's language. If each
 generic extension through a condition has a witness, one name supplies all of them.
-This is used to bound the density of two-step iterations in the Boolean prototype.
+This is used to bound the density of two-step iterations.
 
 Following Vinicius de Oliveira Rodrigues, *Teoria dos Conjuntos*, Theorem 16.4.10,
 [`Iteration/Capture`](TopologyByExample/Forcing/Iteration/Capture.lean) reads a subset
@@ -2410,7 +2410,7 @@ Cantor space, CH and 𝔡), `Universe/Borel` (Borel's conjecture, 𝔟 and cov(�
 uncountable strong measure zero set and cov(ℳ) = ℵ₁ < 𝔟 which the older models do not give. They
 need an iteration in which a guide at each coordinate limits the choice of conditions. The opening
 comment of `Forcing/Capture` explains how to use it for other models. The theorems are in
-`Forcing/Capture/Models`.
+`Forcing/Capture/Models` and `Forcing/Capture/Mixed/Final/Models`.
 
 `Forcing/Universe/OpenCells` proves constraints on these eight assignments. If
 cov(ℳ) < 𝔟, a strong measure zero set with fewer than 𝔟 points has no fat subset, up to a countable

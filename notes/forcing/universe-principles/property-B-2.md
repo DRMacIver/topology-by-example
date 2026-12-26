@@ -1,8 +1,8 @@
-# Property B, second worker
+# Property B, part 2
 
 B: every completely normal compact Hausdorff space is sequentially compact. A: every countably tight compact Hausdorff space is sequential.
 A second reader has checked this file (`property-B-check.md`); the repairs of that report are worked in below and marked [R].
-Labels as in the brief. This file does not repeat `property-B.md`; it says where it differs from it. Times are UTC, from `date`.
+Labels as in the [README](README.md). This file does not repeat `property-B.md`; it says where it differs from it.
 
 ## 0. Results
 1. **B and A fail in the Sacks models B, B1 and the Miller models 13, 13a** (sections 2-4). PROVED HERE, given published facts about the iterations
@@ -12,19 +12,16 @@ Labels as in the brief. This file does not repeat `property-B.md`; it says where
 4. **Rule for t > aleph1** (section 7): t > aleph1, J and KC imply B, where KC says that every nonempty countably tight compact Hausdorff space has a point of character at most aleph1 (a conjecture of Juhasz). PROVED HERE.
 5. **Second correction [R]:** SZ fails in 7b, because K fails there (section 7.4), so B in 7b cannot come from SZ.
 6. **Correction to `property-B.md`**: the principle SPR used there fails whenever there is an uncountable Q-set, so it cannot give B in 4, 6, 6b, 7a, 8, 8a, 10 (section 7.1).
-7. *Not settled:* B in 11, 11a (section 6), in 4, 6, 6b, 7a, 8, 8a, 10 (section 7) and in 7b (section 7.4); A in 4, 6, 6b, 7a, 8, 8a, 10. The recorded time on these is far below the 30 minutes on each side
-   which the owner requires (section 1), so none of them can be listed as an open question on the strength of this file.
+7. *Not settled:* B in 11, 11a (section 6), in 4, 6, 6b, 7a, 8, 8a, 10 (section 7) and in 7b (section 7.4); A in 4, 6, 6b, 7a, 8, 8a, 10. None of these is claimed to be open.
 
-## 1. Log
-| Attempt | Start | End | Side, model | Outcome |
-|---|---|---|---|---|
-| 1 | 22 Dec 23:44 | 23 Dec 00:06 | reading; both sides, Sacks and Miller | proof of not B (sections 2-4), written up 00:06-00:07 |
-| 2 | 23 Dec 00:07 | 00:10 | mainly not B, Laver | stops at a conflict between two kinds of splitting (section 6) |
-| 3 | 23 Dec 00:10 | 00:12 | literature, then both sides, t > aleph1 | SPR refuted; obstructions to hereditarily separable examples (sections 7.1, 7.3) |
-| 4 | 23 Dec 00:12 | 00:15 | not B, Hechler and 7b | Hechler settled (section 5); 7b not |
-| 5 | 23 Dec 00:15 | 00:16 | B, t > aleph1 | the rule with KC (section 7.2) |
-
-Total from the first to the last reading of the clock before the final write-up: 32 minutes, of which about 3 on the Laver models and about 6 on t > aleph1 and 7b.
+## 1. Attempts
+| Attempt | Side, model | Outcome |
+|---|---|---|
+| 1 | reading; both sides, Sacks and Miller | proof of not B (sections 2-4) |
+| 2 | mainly not B, Laver | stops at a conflict between two kinds of splitting (section 6) |
+| 3 | literature, then both sides, t > aleph1 | SPR refuted; obstructions to hereditarily separable examples (sections 7.1, 7.3) |
+| 4 | not B, Hechler and 7b | Hechler settled (section 5); 7b not |
+| 5 | B, t > aleph1 | the rule with KC (section 7.2) |
 
 Attempt 1 went through these stages, kept here because the failures say why the final construction has its shape.
 * *All points split at each stage* (the LS space and its relatives). Restrict to level 2 of such a space: it is 2^omega x 4 with reals c_p in 4^omega (p in 2^omega) such

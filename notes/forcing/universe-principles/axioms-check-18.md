@@ -1,9 +1,9 @@
 # Theorem Z and Lemma 4.3 of axioms-6.md with their repairs: an independent reading
 
-23 December 2026 (UTC). Read: `axioms-6.md` 4; `axioms-check-11.md` 0 to 2 (the repairs: errors 1, 2, 4); `axioms-check-14.md` 1 to 4; `axioms-check-4.md` 6; `tower-automorphisms-notebook.md`; Lean statements named below. The author of `axioms-check-14.md` is the author of `axioms-6.md`; I wrote none of these texts. Nothing was compiled.
+Read: `axioms-6.md` 4; `axioms-check-11.md` 0 to 2 (the repairs: errors 1, 2, 4); `axioms-check-14.md` 1 to 4; `axioms-check-4.md` 6; a plan for the Lean proof of Theorem Z; Lean statements named below. The author of `axioms-check-14.md` is the author of `axioms-6.md`; I wrote none of these texts. Nothing was compiled.
 
 ## 0. Errors first
-1. **The plan for item 7 in `tower-automorphisms-notebook.md` takes the wrong stem.** It says "G from the stem of mu". At a stage where the top coordinate eta is shared, G has to be the stem of **r(eta)**. Section 3.1. The paper proof is not affected.
+1. **The plan for the Lean proof of Theorem Z takes the wrong stem.** It says "G from the stem of mu". At a stage where the top coordinate eta is shared, G has to be the stem of **r(eta)**. Section 3.1. The paper proof is not affected, and the Lean proof ([`Forcing/TowerAutomorphisms`](../../../lean/TopologyByExample/Forcing/TowerAutomorphisms)) takes the right stem.
 2. **The same plan needs infinitely many different xi_j.** `Catches` as stated may be witnessed by one index for all i; then the argument "xi_j with support disjoint from r" is empty. A two-line repair is in 3.2.
 3. **The density proof for D (`axioms-check-4.md` 6, used in check-11, 2.1) skips one case:** a promise whose stated level lies above the index but which belongs to an earlier model. Repair in 2.1. The Lean definition of the order avoids the case.
 4. Theorem Z and Lemma 4.3 with their repairs: **no error**.
@@ -15,7 +15,7 @@
 | Theorem Z, limits (a); largest element (b) | CORRECT |
 | Theorem Z, cofinality omega and omega1, with repairs 1 and 2 | CORRECT |
 | Lemma 4.3, both directions, with repair 4 | CORRECT; already in Lean in the form needed (4) |
-| Notebook, item 7 as planned | CORRECT AFTER REPAIR (3.1, 3.2) |
+| Theorem Z, plan for the Lean proof | CORRECT AFTER REPAIR (3.1, 3.2) |
 
 ## 1. Conflicts with known theorems
 Looked for first. (Pr) for runs gives b = s = aleph1. Would Theorem Z keep it through an iteration which must destroy it? Free iterands are assumed to keep it, so MA(aleph1) or Hechler forcing gives no conflict. The towers force non(M) > aleph1, which is consistent with b = s = aleph1 (the library has such models). "w is nonmeagre" is not an instance of (Pr), because l may not depend on a new partition. The posets add Cohen reals; these keep (Pr) by Lemma 4.2 (i). No conflict found.
@@ -42,7 +42,7 @@ The rest of the density proof is right: the clause on promises, the common heigh
 **2.4 (a), (b).** (a) A set of pairs already in an earlier model has (Pr) there, and a pair that works for a subset works for the set. At cofinality omega1 no coordinate above the root is shared, so conditions unite. (b) eta = theta+, since C is closed; all promises are in V[G_eta], index theta is dense there, and a stem legal for h\* below n' is legal for h_xi. Correct.
 
 ## 3. For the formalisation
-**3.1 The stem G.** Compare `merge` in `Wip/TowerAutomorphisms/Merge.lean` (statement read). For shared gamma and a promise of p whose level zeta is not in dom r, hypothesis h3 asks that the stem of r at gamma is, from k on, contained in G. With gamma = eta and zeta a coordinate of p between mu and eta, G must contain the part of r(eta) above k. The stem of r(mu) agrees with it on the promised sets only.
+**3.1 The stem G.** Compare `merge` in `Forcing/TowerAutomorphisms/Merge.lean` (statement read). For shared gamma and a promise of p whose level zeta is not in dom r, hypothesis h3 asks that the stem of r at gamma is, from k on, contained in G. With gamma = eta and zeta a coordinate of p between mu and eta, G must contain the part of r(eta) above k. The stem of r(mu) agrees with it on the promised sets only.
 *With G = the stem of r(eta):* h3 for gamma = eta is trivial. h2 and h4 ask that r(eta) follows the permutation of zeta on ev(nu), zeta <= mu, for promises (zeta,nu) of p_xi. This is a composition: r(eta) follows the permutation of mu on the limit set (promise (mu, nu\*_l)); that set equals ev(nu) below n; and the permutation of mu follows that of zeta on ev(nu) from k on, because p_xi|(mu+1) is in the filter, is normal, and has (zeta,nu) at mu. For zeta = mu the last step is empty.
 For the shared gamma <= mu, h3 does not arise: levels below gamma <= mu that occur in p_xi lie in its support below mu; for the xi chosen, first replace r by its merge with a condition z of K0 below both p_xi|(mu+1) and r|(mu+1) (item 5 of the notebook does the same); then these levels are in dom r.
 If eta is not in the common root, no coordinate above mu is shared, and G = the stem of r(mu) is right. So there are two cases.
@@ -64,7 +64,5 @@ Let c_rho(n) >= v be the relation B.
 
 ## 5. Not checked
 Lean proofs; `axioms-6.md` 4.1, 4.4 and the values (they are the subject of check-11); Lemma 4.2 was read only as far as Theorem Z uses it. No literature was searched for this report. No memory note was used.
-
-Time: written about 03:58 UTC, after the reading for `property-B-check-14.md` (`date`).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

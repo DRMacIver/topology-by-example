@@ -1,4 +1,4 @@
-# Parcel perfect-normality, part 15
+# Perfect normality, part 15: N with a Souslin tree and a Q-set in three rows
 
 L: every perfectly normal (PN) compact space is separable. N: every PN countably compact space is compact. K: every hereditarily separable compact space is PN. T: there is a Souslin tree. S: there is none.
 
@@ -10,7 +10,7 @@ The ground model satisfies ZFC and (in section 7) GCH; the poset is a countable 
 So the row `+++-----+--++` has a universe with N and one without (`full-ch-notree`). Nothing has to be added to the iteration. The question about Eisworth-Nyikos-Shelah is then settled negatively: that paper gives c=aleph2, not CH.
 Not claimed: values of L and K in this model.
 
-## 2. The Q T rows of cells 4 and 9: N holds   (PROVED HERE, no second reader)
+## 2. The Q T rows of cells 4 and 9: N holds   (PROVED HERE; read in `perfect-normality-check-18.md`, section 2)
 The question (b) led to this poset, so (c) comes first. **Theorem 2.7.** *There are universes of the rows 4 Q T and 9 Q T in which N holds.* So these rows have both values.
 
 **2.1 Setting.** X is PN, countably compact, not compact. By 9b, 7.1 we may take X=cl(D), D countable, D=w as a set, X=∪U_a (a<w1), U_a open and increasing, X in no U_a, D⊆U_c. A set is *small* if it is contained in some U_a. Known for X (9b, 7.1):
@@ -24,9 +24,10 @@ All closed sets below are given by reals, so they are in V.
 *P destroys X.* Let B be the union of the stems. It is infinite. Let V be open with X\U_a⊆V. The sets s∈p with s\st(p)⊆V form a condition, as its E contains E(p)\U_a∈𝓖. So B\V is finite. Apply this to open V_{a,n}⊇X\U_a with ∩_n cl V_{a,n}=X\U_a. In any further extension with a countably compact X' in which the same data hold, B has an accumulation point in X\U_a for all a. Contradiction.
 
 **2.3 Lemma (near extensions).** *Let p∈P, t∈p, and Δ open and dense below p. Let C=C(p,t,Δ) be the set of u with min u>max t, t∪u∈p for which some r<=p[t∪u] with st(r)=t∪u is in Δ. Then acc(C)∈𝓖.*
-Proof. Call s∈p settled if some r<=p[s] with stem s is in Δ. Put rank 0 on settled s; s has rank <=ρ if Y_ρ(s)=acc{u : s∪u∈p has rank <ρ} is in 𝓖. *All s∈p have a rank.* Let p' be the set of those without one, s_0∈p'. For s∈p' the set Y(s)=acc{u : s∪u∈p has a rank} is not in 𝓖. By (G1), (G2) there is {z_j : j<w}∈𝓖, contained in E(p), whose closure is disjoint from Y(s) for all s∈p'.
-Start with s_0; for each s already in q and all j,i choose u⊆W^{z_j}_i with s∪u∈p, such that s∪u has no rank; this exists as z_j∈E(p)\Y(s). The set q of all s obtained is a condition, as E(q) contains all z_j. Some r<=q is in Δ. Its stem is in q⊆p' and is settled. Contradiction.
-Let K∈𝓖 be contained in the closed sets Y_ρ(s), ρ the rank of s, for s of rank >0, and in E(r_s) for settled s with r_s as above. Let y∈K, W a neighbourhood. From t go to t∪u_1, t∪u_1∪u_2, ..., u_i⊆W, with decreasing ranks, until a settled node is reached; if t is settled take one step in r_t. The union u of the u_i is in C and in W. QED
+Proof. Call s∈p settled if some r<=p[s] with st(r)=s is in Δ. For s∈p let C(s) be the set of the u with min u>max s for which s∪u∈p is settled, and let S be the set of the s∈p with acc(C(s))∈𝓖. As C(t)=C, the claim is t∈S; we show S=p.
+(i) *If s∈p and acc{u : min u>max s, s∪u∈S}∈𝓖, then s∈S.* By (G1) a member of 𝓖 is contained in this set and in acc(C(s∪u)) for all u with s∪u∈S. Let y be one of its points and W a neighbourhood of y. There is u⊆W with s∪u∈S, and then u'⊆W with u'∈C(s∪u). So u∪u'∈C(s) and u∪u'⊆W.
+(ii) *S=p.* Otherwise let s_0∈p\S, and let q be the set of the nodes of p\S which are s_0 or end-extend it. For s∈q each u with s∪u∈p has s∪u∈S or s∪u∈q. The set of the first kind has acc not in 𝓖, by (i); so the set of the second kind has acc in 𝓖, by (G2). By (G1) q is a condition. Take r<=q in Δ and s=st(r). For s∪u∈r the condition r[s∪u] is in Δ, as Δ is open, so s∪u is settled. So C(s) contains the steps of r at s, and s∈S; but s∈q. Contradiction. QED
+In a condition the nodes between s and s∪u∪u' need not be present; this is used in (i), where two steps are made into one.
 
 **2.4 Fusion.** Let N be a countable elementary submodel of H(θ)^{V'} with X,𝓖∈N. By (G1) fix {y_j : j<w}∈𝓖 contained in all members of 𝓖∩N. A *state* is (t,r), r∈N∩P, st(r)=t. Suppose for each state, for the tasks of a list, there is a set C of u with conditions r_u∈N, r_u<=r[t∪u], st(r_u)=t∪u, which do the task, and all y_j∈acc(C). Then for p∈N∩P there is q<=p such that for each task the states of depth n which do it are predense below q.
 Proof. Start with (st(p),p). For a state (t,r) of depth n, and j,i, choose u⊆W^{y_j}_i for the n-th task, with min u above all numbers used before, and add the state (t∪u,r_u). q is the set of all t obtained. All y_j∈E(q). By the choice of the minima t⊏t' in q means that t' comes from t; so q[t]⊆r_t. A condition below q has a stem in q and has members of every depth. QED
@@ -43,11 +44,17 @@ By 2.3 for the dense set of conditions which put some v>=v_1 into O, the union o
 
 **2.6 At a stage of an iteration.** Let the final model W have c=aleph2, CH at the stages <w2, X a counterexample in W. X is separable and first countable, so |X|<=aleph2; code points by ordinals <w2, and X by the relations "d∈W^y_i", "y∈U_a". For almost all λ<w2 of cofinality w1 there is M≺H(θ)^W, |M|=aleph1, X∈M, M∩w2=λ, whose reals and countable subsets of λ are those of W_λ. The restriction of the code to λ is in W_λ. For y,e∈M, "e∈W^y_i" and "y∈acc(C)", C a real, are read off from the traces on D (as cl W^y_{i+1}⊆W^y_i, closures of countable sets too).
 (F1), (F2) for sequences of closed sets given by reals or countable sets hold in W, so by elementarity solutions E are in M, and hence in W_λ. 2.1-2.5 use nothing else about X. So 𝒵 and P can be defined in W_λ from the restricted code, with the same proofs, and B contradicts the countable compactness of X in W (V_{a,n}∈M for a<w1).
-Start with V=L. Diamond for the λ<w2 of cofinality w1 guesses names for the codes; use 𝒵*P at λ if the guess satisfies the above.
+Start with V=L. Diamond for the λ<w2 of cofinality w1 guesses names for the codes; use 𝒵*P at λ if the guess satisfies the two conditions of `perfect-normality-check-18.md`, R1: the traces w(y,i)=W^y_i∩D, for regular open W^y_i, give a decreasing base of a topology on the guessed set, for which the U_a are open, increasing and proper; and (F1), (F2) hold for the least class of closed sets which contains all cl(E), acc(C) and X\U_a and is closed under countable intersections. (Only sets of this class are used in 2.1-2.5, and for them (F1), (F2) pass from W to W_λ; for all closed sets of the guessed space this is not shown.) The stages λ have to be kept free of the tasks for the Q-set (R2 there), and for the isomorphism condition the guessed set is transferred to w1 (R3 there).
 
 **2.7 Proof of the theorem.** *9 Q T*: the iteration of `Forcing/CreatureModel/Final.lean` with a Souslin tree of V kept: Q_Y at the stages with a task, Miller forcing at the others; at stages λ as in 2.6 use 𝒵*P instead. The library asks of the other iterands (`IsPartner`): the isomorphism condition, localization, rows: (a), (b), (d); and (e) for the tree. *4 Q T*: the iteration of `Forcing/FiniteNorm/AlternateModel.lean`, which asks for the isomorphism condition, Souslin trees, localization, almost bounding: (a), (e), (b), (c). The posets with good families are still used cofinally, so s=aleph2.
 So all thirteen values are as in the library, a Souslin tree survives, and N holds by 2.6. L and K fail because of the tree. QED
-*To be checked by a reader:* 2.3, 2.5(e), and 2.6. *Consistency checks.* (i) P cannot exist for a filter given by an unbounded family, as b=aleph1 is kept: there are no points y there, and (F2) fails. (ii) The space of part 1, §12 is destroyed, though P preserves unbounded reals: §12 needs functions on finite subsets of w1; for uncountably many tasks no E∈𝓖 lies in all acc(C). (iii) WB, T => ~N: a Q-set refutes WB, so there is no conflict.
+*Consistency checks.* (i) P cannot exist for a filter given by an unbounded family, as b=aleph1 is kept: there are no points y there, and (F2) fails. (ii) The space of part 1, §12 is destroyed, though P preserves unbounded reals: §12 needs functions on finite subsets of w1; for uncountably many tasks no E∈𝓖 lies in all acc(C). (iii) WB, T => ~N: a Q-set refutes WB, so there is no conflict.
+
+**2.8 What the poset uses.** Let 𝓗 be the family of the sets C of finite nonempty sets with acc(C)∈𝓖. By (G1) a condition is a tree all of whose sets of steps are in 𝓗. For 2.3-2.5 one needs only that ∅∉𝓗, that the set of all finite nonempty sets is in 𝓗, and:
+1. supersets of members are members; 2. if C∪C'∈𝓗, then C∈𝓗 or C'∈𝓗; 3. if C∈𝓗, then {u∈C : min u>=m}∈𝓗;
+4. *(merging)* if B∈𝓗 and C_u∈𝓗 for u∈B, then {u∪u' : u∈B, u'∈C_u}∈𝓗;
+5. *(choice)* if C_k∈𝓗 for k<w, there are v(k,l)∈C_k such that {v(G(l),l) : l<w}∈𝓗 for every G:w→w.
+4 is (i) of 2.3. For 5 take {y_j : j<w}∈𝓖 inside all acc(C_k), and v(k,l)∈C_k inside W^{y_j}_i for l=(j,i): whatever G is, all y_j are in the acc of {v(G(l),l)}. 2.3 uses 1, 2 and 4. For the fusion apply 5 at each state and let G push the blocks beyond those already used; in 2.5(b) G(l) is the length decided, in (c) a member of A not below the number of the state and l, in (d) an m with k(v(m,l),m)∈H. As 5 may be applied to sets C outside N, the transfer of 2.4 is not needed. In Lean this is the structure `Merging`; 2.3 is `Merging.near`, and (b), (c), (d), (e) are `poset_localizes`, `poset_almostBounding`, `poset_rowPreserving`, `poset_souslin` (`Wip/MergingFamilies`).
 
 ## 3. The other Q T rows with b=aleph1<d: 3, 7, 8, 10   (LEAD)
 **Superseded for 3 (part 13, theorem A) and for 7 and 8 (`perfect-normality-check-19.md`, theorem 4.2, unread): the tower coding of part 13 has no labels.**
@@ -69,16 +76,6 @@ What a model needs: iterands which do not keep "δ escapes N", so none of Sacks,
 **Superseded by `perfect-normality-check-19.md`, theorem 4.2 (unread).**
 Attempts. (i) Countable supports, Cohen, Q_Y, P(𝒳) or 𝒵*P of section 2: the failure point of section 3, at the step for P and again at limits of cofinality w. (ii) Finite supports, Mathias-Prikry posets M(F) which destroy X. For the filter F(v) itself, a chunk forced by a name may lie near a pair (e,e') only, and countably many pairs need not suffice for all compact sets. With an ultrafilter G (part 10) chunks lie near one point, but then unsplit reals are added cofinally, and non(M)>=s>aleph1.
 So one needs a filter between F(v) and an ultrafilter, or a poset with one-point chunks for each finite z⊆X'. (iii) X' small (γ-set, Menger), so that one k_n works for all z: not carried out; I did not find a reason why the maps z↦k_z of new names stay continuous.
-
-## 6. Values and times (`date -u`)
-In the yaml, unchecked: `closed-omega1-ch-notree`, `near-miller-splitting-qset-tree`, `near-miller-unsplit-qset-tree`. Script, 03:59:52: N forced 20, both 48, one value 26, unknown 7.
-The paper was looked for and read from 03:36:27; the end of the reading has no `date`. Sections 3, 4 and 5 record what was tried in this one sitting, by one worker; they are no basis for calling anything open.
-| Work | Start | End |
-|---|---|---|
-| (a) reading | 03:36:27 | not noted (last `date` 03:36:51) |
-| (a) deduction and writing | 03:43:05 | 03:49:33 |
-| (b), (c) and (d): worked on together, **not one at a time**, no separate times; (b) began before (a) was written down, (d) got least | 03:44:00 | 03:59:41 |
-| yaml, scripts | 03:59:41 | 03:59:52 |
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.

@@ -1,6 +1,6 @@
-# Parcel `normality`, fourth file: more rows with Hp and not F, and the attempts on (A), (B), (C)
+# F and Hp, part 4: more rows with Hp and not F
 
-**Status (23 December 2026).** A referee (`normality-check-7.md`) found Lemmas 2, 3 and the failure of F in Theorem 1 correct, and Proposition 4, Lemmas 5 (iii), 6, 7 correct after the repairs below. **Hp in Theorem 1 is withdrawn**: it used Theorem 5 of N2, which is false. Lemmas 2 and 3 (goodness) stand.
+**Status.** A referee (`normality-check-7.md`) found Lemmas 2, 3 and the failure of F in Theorem 1 correct, and Proposition 4, Lemmas 5 (iii), 6, 7 correct after the repairs below. **Hp in Theorem 1 is withdrawn**: it used Theorem 5 of N2, which is false. Lemmas 2 and 3 (goodness) stand.
 
 Labels, codes and principles as in `normality.md` ("N1"), `normality-2.md` ("N2"), `normality-3.md` ("N3"). No second reader has seen this file.
 
@@ -73,18 +73,3 @@ So some q in W n M has no node below any z^k. Its nodes have height below j, so 
 No new result.
 * *Hp true.* By the rules of N1 only Q S rows matter, and LC must fail if b > aleph1. One would have to destroy every cone space by ccc posets and keep the cardinals. I have no such poset with controlled values.
 * *Hp false outside 8, 12, 12P.* For cells 1 and 5 the plan of section 3 would also serve: LC, a Q-set and b > aleph1 refute Hp (N1, Theorem 12), and there no uniformisation of ladders is needed. The same gap remains.
-
-## 5. Dated log (UTC, from `date`, 23 December 2026)
-
-**The 30 minutes of clock time per side were not reached for any question.** The stamps below are those of the commands run; work between two stamps is attributed to the question named, and where two questions share an interval this is said.
-
-* 00:48:46 - 00:49:09. Repairs to `normality-2.md` and the yaml after the second reader's report. (Not an attempt.)
-* 00:49:32 - 00:49:54. Reading Lean files for (D). I had announced this interval as the start of (A); it was used for (D).
-* 00:49:54 - 00:51:12. No separate record of its use.
-* 00:51:12 - 00:54:45. Shared by (A), not Hp side (section 2), and the start of (B).
-* 00:54:45 - 01:00:02. (B), counterexample side (section 3).
-* 01:00:02 - 01:02:51. (D) (section 1, with two repairs to the proof of Lemma 3 and the merge test), and at the end a few thoughts on (C) (section 4), without a stamp of their own.
-
-(A), (B), (C) are unfinished work, not candidates for the open-problem list. No literature search was made for this file.
-
-*This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.*

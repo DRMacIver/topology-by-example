@@ -1,6 +1,6 @@
-# Check 17: `property-B-9.md`
+# Report on `property-B-9.md`
 
-Hostile second reading, 23 December 2026 (UTC). Notation of the manuscript; [5], [8] = `property-B-5.md`, `-8.md`; (o), (+) as in its 1.4. Labels: PROVED HERE = written out below, no further reader; READ (where); MEMORY.
+Notation of the manuscript; [5], [8] = `property-B-5.md`, `-8.md`; (o), (+) as in its 1.4. Labels: PROVED HERE = written out below, no further reader; READ (where); MEMORY.
 
 ## 0. Errors first
 1. **1.4, stage P_T, case "uncountably many z_u|l0 are different": the step is wrong as written.** It applies (o) to conditions p'_v <= p_v chosen anew. (o) needs one common root for both families. The root of the p'_v may contain a node t with a colour c such that every p_u (u in J) has a node of colour c above t; then no p'_v is compatible with any p_u, and no uncountable chain arises. The two other uses of (o) are for one family and are right. **Repair R1, in full, below.** The theorem stands.
@@ -91,12 +91,6 @@ p' forces s in U\*. So p' is compatible with some a, with nodes below h, which f
 ## 4. Search for a conflict
 * The five random models have E, X or C2, J, and LS. By SA and J => B they have ~SA. The rows 6B S power, 11 S power with B (`property-B-check-16.md`) are obtained from posets without new reals which force SA; random reals at the end destroy it. No conflict.
 * With R1-R4, X exists together with specialising posets for all trees. Under MA(aleph1) it cannot exist; there (NC) must fail, and the proof stops at posets which are neither centred, nor with countable traces, nor with parameters in A.
-* *Tool.* I closed the seven entries under the rules at the levels ordinary, checked and paper (`tools/universe_rows.py`, on a copy of the values files): no contradiction. Each entry fixes the thirteen exact values and gives one of the allowed rows.
-
-## 5. Entries and times
-`checked: true` in `values-B.yaml`: the seven entries from `qset-specialised-8-S-Q` to `random-over-promises-noTree-power`.
-Nothing was compiled. Not read: the 2007 paper of Hirschorn; [D] again. Times (`date`): 04:15:32 until the time at the end of this file.
-
-End: Wed Dec 23 04:22:30 UTC 2026.
+* *Tool.* I closed the seven entries under the rules at the levels ordinary, checked and paper (`topology_by_example.universes`, on a copy of the values files): no contradiction. Each entry fixes the thirteen exact values and gives one of the allowed rows.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

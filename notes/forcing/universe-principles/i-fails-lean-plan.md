@@ -1,6 +1,6 @@
-# Lean plan: `I` false with s = b = c = aleph2 and cov(M) = aleph1
+# Lean plan: I false with s = b = c = aleph2 and cov(M) = aleph1
 
-Paper: `property-I-7b.md`, `property-I-check-7b.md` (Theorem P). Folder: `lean/TopologyByExample/Wip/ConvergentCompacta/`.
+Paper: `property-I-7b.md`, `property-I-check-7b.md` (Theorem P). Folder: `lean/TopologyByExample/Forcing/ConvergentCompacta/`.
 Marks: **LEAN** = built; **READ** = the library file was opened; **NAMES** = only the header or statement was seen; **EXPECTED** = not checked. Line numbers are guesses
 by comparison with neighbouring developments (`Forcing/IndependentSplitting` has 8820 lines, `Forcing/ProperTreeAxiom` about 2300).
 
@@ -86,18 +86,16 @@ So the question is open on paper, and this plan keeps the inaccessible. It says 
 ## 5. Order of work
 
 1. On paper: section 3.1; Good and hits for traces (section 2); the second reading of Theorem P.
-2. Parcels that need no iteration: (a) Q_T, (k1)-(k4), Theorem 20; (b) S(omega2); (c) M(D); (d) the model with an inaccessible cardinal.
+2. Parts that need no iteration: (a) Q_T, (k1)-(k4), Theorem 20; (b) S(omega2); (c) M(D); (d) the model with an inaccessible cardinal.
 3. Strong preservation: definition, sigma-closed, limit step. Then Theorem P, Lemma 7, Lemma 19 against this definition.
 4. The spec, bookkeeping, the last model, `SequenceFreeNodesIn`.
 5. Rows. The model has s = b = c = 2^{aleph1} = aleph2, cov(M) = aleph1, h = t = aleph1: cells 2 and 2B. Souslin trees, Q-sets and Borel's conjecture are undecided there, so **no single row follows yet**. This should be settled on paper before step 4.
 
 Recommendation: do not start step 4 before 3.1, the reading of Theorem P and the rows are settled.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+## 6. Q_T and Theorem P with colours instead of reals: a shorter proof
 
-## 6. Q_T and Theorem P with colours instead of reals: a shorter proof for Lean (on paper only, NO second reader; nothing in Lean yet)
-
-Written 23 December 2026, when work on Q_T was interrupted for the ~Tr rows. It replaces the real numbers, eps, the k-tuples and the thinning in (k4) of `property-I-7b.md`, and the lists L, e, u of P1. Expected: about 2000 lines instead of 3500.
+The parts of this which are proved in Lean are described in section 7. The argument replaces the real numbers, eps, the k-tuples and the thinning in (k4) of `property-I-7b.md`, and the lists L, e, u of P1. 
 
 **Setting** (in a transitive model V). T is a strict partial order << on omega1, contained in <, with linearly ordered sets of predecessors. (A tree of size aleph1 with countable sets of predecessors has such an enumeration; T^d becomes the ordinal d.) T0 inside omega1 has no uncountable chain.
 (Dom) *for each 0 < d < omega1 there is h : d -> [d]^{<omega} such that each t < omega1 has a0 < d with: either all s <<= t, s < d, are < a0; or for all a in [a0,d) the least s <<= t with s >= a lies in h(a).* This follows from a real dominating a model that contains T (h(a) = nodes with number at most the bound at a).
@@ -133,4 +131,24 @@ Let n be least such that for some unbounded Z' inside Z and unboundedly many b t
  *Internal compactness* (a trace z_i in V) is needed in P0: recursion on omega1, or an ultrafilter in V. Not looked for in the library yet.
 
 **CH** is used only in (O). **Tools found:** `PPointLimit.Model` with `witness`, `sep`, `finite_mem`; `exists_model_list`; `TotallyProper` (`SouslinFree/Countable/ProperStep`); tactic `zfdef`; pattern for a poset with promises: `Forcing/TreePoset` (`Main.exists_free_extension`, `Properness`), its `Stage`/`Iterand` for names.
-**Files intended** (`Wip/ConvergentCompacta2`): Demand (definitions, poset), Kill (k1), Extend (X, k2), Reach, Proper (k4), Obstacles (P0), Strong (P). None exists yet.
+
+## 7. The part in Lean
+
+The modules in `lean/TopologyByExample/Wip/SealingTrees` prove, in a transitive model V, the fusion theorem and total properness of the sealing poset (`LowerBound`), and Theorem P in the form of `NameRich.exists_strong` and `exists_totallyProper` (`Strong`). They differ from section 6 in the following points.
+
+* CH is not used. Reach(D,p,E) says that for some a < omega1 every demand outside a with colours in E which p satisfies is satisfied by some q <= p in D of height at most a. The negation gives the set Z of (O) directly by separation.
+* (R2) is not needed, since P0 uses reachability only below p itself (`taller` keeps all colours of E free at all nodes).
+* P0 needs no fusion: for each a < delta one trace misses all late beta (`exists_trace_not_late`).
+* `IsName` is stated for a set of triples (q,(S,R)), and `Selects V T K B` replaces "hits delta" by any family B of boxes. In the poset `tagged` the conditions carry a parameter X, so that a condition in K gives X in K, as `TotallyProper` requires.
+* `Families` contains hitting relations H and coherent families of boxes, with `traceSet_traces` (`TraceSet` for the traces of H) and the step from `Catches` to `Selects`. `Tables` treats names in an arbitrary poset: the possible boxes form a ground family (`Coh.coherent`), and coherence is forced (`exists_coh`).
+
+What is missing before the iteration:
+
+1. `Bounded V T`, which is (Dom), from a real dominating a model containing T.
+2. `TraceSet`, and that the traces at a branch are not `Vanishing`, from `NoVanishingTracesIn` or from `Catches` applied to tails.
+3. A variant of `exists_strong`: for every D in K some d in K above q meets a box of B or has no extension below which D accumulates. Use the dense set of conditions which decide this; its code comes from `exists_section_code`.
+4. `IsName` for {(q,x) : Coh and Yes at (X,q)} in the poset `tagged`.
+5. The property `TracePreserving`, modelled on `RowPreserving`, and its meaning in M[G] via `genericSubmodel`, with the table of a name as in `LaverHitting.positive_submodel`, for boxes in place of numbers.
+6. That the generic colouring makes the tree special. The density of large heights is `exists_taller`.
+
+This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

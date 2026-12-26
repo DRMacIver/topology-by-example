@@ -1,4 +1,4 @@
-# Property B, proof side, fourth manuscript: rows with a Souslin tree
+# When B holds, part 4: rows with a Souslin tree
 
 Question: B (or A) in rows with a Souslin tree. Marks: PROVED HERE, PUBLISHED (read / not read), LEAN, GUESS. Files 1, 2, 3 are `property-B-proof-side.md`, `-2.md`, `-3.md`. No second reader yet; no claim is made that anything is new.
 
@@ -126,19 +126,6 @@ But this does not help: the usual poset which adds a Souslin tree by countable c
 0. **5.1, above all (1), (2) and the use of A\* in (3) (ii); 5.2; 5.3 with Borel's conjecture; 5.6.** 1. 2.3 and 2.4 (names as promises), and N^+ in 2.5 (ii). 2. (H) from the Q-generic filter, with V[h]. 3. 1.2: that 4.1 of file 1 needs only h > aleph1 and W ccc of size aleph1. 4. 1.1, the lifting argument. 5. 4.2.
 
 ## 8. Literature
-Read in earlier sessions: Dow, *PFA(S) and countable tightness*, sections 1, 2; Dow and Tall, arXiv 1607.04368, sections 2-4; Dow and Eisworth, arXiv 1409.0579, sections 2-5. Not read: Todorcevic's papers on PFA(S); Miyamoto; Shelah on Cohen reals and Souslin trees; Shelah's book for the aleph2-pic.
-
-## 9. Time log (UTC, 23 December 2026)
-| Clock | Work |
-|---|---|
-| 02:28:37-02:42:19 | approaches (a), (b), (c) in thought, in one mixed run (single times not recorded); web search and reading at 02:38; writing of sections 0-4, 6 from 02:42 |
-| 02:43:03-02:45:43 | repairs of check 4 in file 3, note in file 2, marks in the records |
-| 02:45:43-02:46:59 | 4.5; the idea of large h |
-| 02:46:59-02:50:42 | 5.1-5.4 found and written |
-| 02:50:42-02:52:12 | 5.1 and 5.2 read again step by step; Borel's conjecture in 5.3; 5.5; section 2 read again; records |
-| 02:52:12-02:53:25 | 5.6 (Mahlo cardinal), 5.7 |
-| 02:53:25-02:54:37 | sections 4 and 6 and 6.1 of file 1 read again; 5.8; 5.1 read a second time; a gap in the proof of h > aleph1 in 5.6 closed; 5.5, second try; this log |
-
-The approaches were not timed separately. From 02:28:37 to the end this is less than 30 minutes, and the repairs and records are included in it; so the 30 minutes asked for the question were not reached.
+Read: Dow, *PFA(S) and countable tightness*, sections 1, 2; Dow and Tall, arXiv 1607.04368, sections 2-4; Dow and Eisworth, arXiv 1409.0579, sections 2-5. Not read: Todorcevic's papers on PFA(S); Miyamoto; Shelah on Cohen reals and Souslin trees; Shelah's book for the aleph2-pic.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

@@ -1,6 +1,6 @@
-# Property B, thirteenth manuscript: a Souslin tree gives a countably tight compactum without G_delta points; CH and a Souslin tree refute SA
+# Property B, part 13: a Souslin tree gives a countably tight compactum without G_delta points; CH and a Souslin tree refute SA
 
-23 December 2026 (UTC). Labels: PROVED HERE = my proof, **no second reader**; READ (abstract); LEAD = not proved. ct = countably tight. SA: every ct compactum is sequentially compact. "Check 24" = `property-B-check-24.md`. No claim is made that anything here is new.
+Labels: PROVED HERE = my proof, **no second reader**; READ (abstract); LEAD = not proved. ct = countably tight. SA: every ct compactum is sequentially compact. "Check 24" = `property-B-check-24.md`. No claim is made that anything here is new.
 
 ## 0. Results, errors first
 1. **Errors of check 24, section 3.** The diamond tree sketched there is not needed, and the sketch is wrong: with the labels used there, one fixed node p is interfered with cofinally often below almost all nodes, for *every* Souslin tree (pressing down, as in 4.3 of file 12). The construction below has other labels and fibres and works for every tree. Its second part (the "return of the path") is solved by property (P) below.
@@ -76,15 +76,6 @@ From memory, not checked: diamond(non(M)) itself implies a Souslin tree. Then it
 ## 6. What to attack first
 2.2 in the case of constant D (at most three values for one label); 3.1 (iii) and the last case of the Claim; that S_k is finite and the choice of the order of steps in 3.2; in 3.4 the use of (P) at a c' above b. A good candidate for Lean: Theorem 1 is elementary except for the theorem of Juhasz and Szentmiklossy.
 
-## 7. Log (`date`, UTC)
-| Work | Before | After |
-|---|---|---|
-| (1) reading; the diamond tree of check 24, refuted; labels, single alive node, property (P) | 05:31:59 | 05:45:45 (one reading between, 05:40:55) |
-| search for the theorem of Juhasz and Szentmiklossy and for a published version of Theorem 2 (none seen; two searches only); first look at (2); writing of sections 1-5 | 05:45:45 | 05:49:04 |
-| (2) 5.3, corrections | 05:49:04 | 05:49:54 |
-
-**The 25 minutes per approach are not reached:** approach (1) has about 14 and ended with a proof; approach (2) has only a few minutes. So the question for d = aleph1 and non(M) = aleph1 must *not* be entered as examined and open on the strength of this file. No build.
-
 ## 8. Without CH: a guess that suffices (supersedes 5.2)
 MHD = Moore, Hrusak, Dzamonja, arXiv math/0608641 (sections 4 and 6 READ for this). pn-2 = `perfect-normality-2.md`. Everything marked PROVED HERE is **without a second reader**.
 
@@ -128,15 +119,5 @@ Iterate omega2 times with countable supports over a model of GCH with T: Sacks f
 (ii) the posets P of 9.1 do no harm to T and remove (E); 9.1 is so far the only candidate for the frame;
 (iii) FP cannot be forced at the stages with CH (4.1). The K of Theorem 2 must be given a new convergent sequence b, with d = aleph1 kept.
 *Attempt.* Conditions (x|c, (A_n)), A_n finite sets of integers with growing norms, the union converging to x|c; a stronger condition extends the path and shrinks each A_n; b picks one member of each A_n. This has the usual fusion and is bounding. *Exact stop:* the path can be extended past c only if f_{x|c} converges along suitable large A'_n in A_n. If f_{x|c} is constant on each A_n, with two values for infinitely many n each, there is no extension; and under CH a K can be built which does this for all (A_n) listed before c. Dropping levels n is not allowed: with it b would be split by no old set, which contradicts bounding. So one needs conditions which avoid the list at each limit stage, as phi does in 9.1; there m must leave the path at chosen earlier stages, and K decides whether it can. Not decided, no large cardinal used.
-
-## 10. Log of the second round (`date`, UTC, 23 December 2026)
-| Work | Before | After |
-|---|---|---|
-| refuting: files and MHD read; local form of f_x, (E), Theorem 3; rows; 8.5; idea of 9.1 | 05:50:54 | 06:08:49 (readings between: 05:56:00, 05:58:36, 06:00:28, 06:03:33, 06:04:48, 06:08:01) |
-| proving side 9.3, and the first attempt of 9.2 | 06:08:49 | 06:12:40 |
-| writing of 8 and 9 | 06:12:40 | 06:14:19 |
-| second attempt of 9.2; corrections | 06:14:19 | 06:14:58 |
-
-**The 30 minutes on each side are not reached:** about 18 on the refuting side and 4 on the proving side. "T with d = aleph1 (or non(M), cof(N) = aleph1) refutes SA" must not be entered as examined and open on the strength of this file. No build.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

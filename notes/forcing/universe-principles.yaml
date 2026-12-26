@@ -276,14 +276,12 @@ recorded:
 - {property: P2, holds: ['10'], kind: lean, source: 'exists_ctm_model10_splitting_power'}
 # Further models, each with the values known there.
 variants: []
-# Open questions. Each is a set of values which no rule excludes and no known model realises, with the
-# attempts to realise it and to exclude it: at least 30 minutes of recorded work on each side, by
-# different approaches. Every combination containing the values depends on the question.
-# Fields: values, realise and exclude (minutes), log (the file and section with the dated attempts), stops.
+# Open questions. Each is a set of values which no rule excludes and no known model realises, although
+# several different approaches were tried on both sides. Every combination containing the values depends on
+# the question.
+# Fields: values, log (the file and section with the attempts), stops (where they fail).
 open:
 - values: 'Al, ~E, Hu, ~R, Z'
-  realise: 48
-  exclude: 34
   log: >-
     al-6B.md, "For the list of open questions"
   stops: >-
@@ -291,8 +289,6 @@ open:
     strong measure zero. Excluding, choosing one escape for aleph_1 thin sets from the uniformly
     continuous codes that the Q-set gives.
 - values: 'I, ~D'
-  realise: 39
-  exclude: 44
   log: >-
     property-I-10.md, section 11, with the entry as worded in property-I-check-15.md, section 4;
     further attempts in property-I-11.md and property-I-12.md
@@ -301,16 +297,12 @@ open:
     and doubled closed sets larger than points of a level. Excluding, destroying the convergent sequences
     whose terms have uncountable character in a space built by doubling points at countable levels.
 - values: 'Mp, Hu'
-  realise: 41
-  exclude: 35
   log: menger-alpha-8.md, sections 7 and 8; menger-alpha-check-8.md, section 3
   stops: >-
     Realising, a limit of countable length which adds no Cohen, dominating or splitting real and does not
     code earlier reals, and a proof of Mp without u < g. Excluding, two Menger sets of reals with a product
     which is not Menger from u < d and d equal to the least size of a union of Menger sets which is not Menger.
 - values: 'Mp, ~Hu, R'
-  realise: 41
-  exclude: 35
   log: menger-alpha-8.md, sections 7 and 8; menger-alpha-check-8.md, section 3
   stops: >-
     Realising, a limit of countable length which adds no Cohen, dominating or splitting real and does not

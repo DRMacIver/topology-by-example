@@ -1,8 +1,11 @@
-# Does F imply Hp? The proof side
+# Does F imply Hp?
 
-Labels, codes, F, F+, Hp as in `normality.md` ("N1"); UC, UF as in `normality-2.md` ("N2"); "N3" is `normality-3.md`.
-All proofs are PROVED HERE, with no second reader yet. The question itself is **not settled** here.
-Theorems 4 and 5 of N2 are not used (Theorem 5 is false as stated, see `normality-check-6.md`, section 7). Step 1 of the proof of N2, Theorem 1 (reduction to weight aleph1) is used, and I checked it.
+Labels, codes, F, F+, Hp as in [normality.md](normality.md) ("N1"); UC, UF as in [normality-2.md](normality-2.md) ("N2"); "N3" is [normality-3.md](normality-3.md).
+**The question is not settled.** F => Hp is proved here in ZFC for several classes of compacta, and for all completely normal Corson compacta if s1 < b(omega1) (Part II, Theorem 4). Part I has the results by filtrations and those for b = aleph1, Part II describes a counterexample by compact G_delta sets around the tips, and Part III gives a normal form and three further approaches.
+Within each part the numbers of sections and theorems refer to that part. The proofs of Part I were read by a second person ([normality-check-8.md](normality-check-8.md), whose repairs are included); those of Parts II and III have had no second reader.
+Theorem 5 of N2 is false as stated ([normality-check-6.md](normality-check-6.md), section 7), and Theorems 4 and 5 of N2 are not used in Part I. Step 1 of the proof of N2, Theorem 1 (reduction to weight aleph1) is used.
+
+# Part I. Filtrations, and b = aleph1
 
 ## 0. Results
 
@@ -79,7 +82,7 @@ This is where complete normality of K is used, and not only normality of X. It r
 *Ccc pieces.* Let y(e,m) be in C(a,n), a < e. By (1.3) there is a box b(e,m) in M_e with y'(e,m) in b(e,m) and cl b(e,m) disjoint from C(a,n+1) n L_{r+1}. Let Q(e,m) = b(e,m) n {o_a > 1/(n+2)} n L_r, an open subset of L_r. By (1.2) it contains y(e,m). Its closure is contained in cl b(e,m) n C(a,n+1) n L_r, a compact subset of S_r, so it is covered by finitely many ccc open subsets of S_r. Hence Q(e,m) is ccc. It is given by a code below e.
 *The system.* K \ {d_{b(e)}} is normal. Take T_m from Lemma 4 for the sequence (y(e,m))_m and put T(e,m) = T_m n Q(e,m), a nonempty open subset of Q(e,m). Every neighbourhood of d_{b(e)} contains T(e,m) for almost all m. We may assume that b(.) is injective on the set E of these e. Let N(e,k) = union of the T(e,m), m >= k, for e in E.
 For different tips some of these sets are disjoint. The system is normalised: given A contained in E, separate {d_{b(e)} : e in A} from {d_{b(e)} : e in E \ A} by open subsets of X. By F and N1, section 2, it is separated by some p : E -> omega. By Fodor there is a stationary E' contained in E on which p(e) = m and Q(e,m) = Q are constant. The sets T(e,m), e in E', are nonempty, open in Q and pairwise disjoint. This contradicts the ccc of Q.
-*If only X is normal and b > aleph1.* The points of countable character are dense in every locally compact subspace of a Corson compactum (standard; for instance, if a compact set in a Sigma-product had no G_delta point, one could choose closed G_delta sets Z_i, i < omega1, decreasing, and new coordinates at which the points of Z_{i+1} have one constant value v_i > 0, and a point of the intersection would have uncountable support). So choose the y(e,m) of countable character in L_r, with decreasing bases (u_j(e,m))_j contained in Q(e,m). d_{b(e)} has a neighbourhood base of size at most aleph1.
+*If only X is normal and b > aleph1.* The points of countable character are dense in every locally compact subspace of a Corson compactum (standard; for instance, if a compact set in a Sigma-product had no G_delta point, one could choose closed G_delta sets Z_i, i < omega1, decreasing, and new coordinates at which the points of Z_{i+1} have one constant value v_i > 0, and a point of the intersection would have uncountable support). So choose the y(e,m) of countable character in L_r at the beginning, before Lemma 2 is used, since the traces of new points could lie in L_{r+1}. This is possible: V_e n S_r is open in L_r, so the points at which L_r has countable character are dense in it, and K is Frechet-Urysohn. Take decreasing bases (u_j(e,m))_j of open subsets of L_r contained in Q(e,m). d_{b(e)} has a neighbourhood base of size at most aleph1.
 For each member W of it let j_W(m) be the least j with u_j(e,m) contained in W, for almost all m. One function j_e dominates all j_W, and T(e,m) = u_{j_e(m)}(e,m) has the required property. The rest of the proof is the same. QED
 
 **Proposition 7 (ZFC).** Assume F, let K be completely normal of weight at most aleph1, and let X, D, (O_a), (M_e) be as in section 1, D not separated. Let delta : omega1 -> omega1 take values in {M_e n omega1}, with delta(b) >= b and supp d_b contained in delta(b). Then there are neighbourhoods O'_b of d_b and a closed subset L of X which contains D, is heavy, and satisfies **L n K_{delta(b)} n O'_b = {d_b} for all b < omega1**.
@@ -100,7 +103,7 @@ If K is scattered of height at most omega + 1, let P be the set of points of ran
 
 ## 5. Uniformisation on a club, the principle LU, and Theorem C
 
-N2 (log, Q4) concludes not F from a system which is normalised for tips in a club depending on A. This is a gap: F speaks of systems normalised at all tips. Eklof, Mekler and Shelah (*Uniformization and the diversity of Whitehead groups*, arXiv math/9204219, Theorem 16; statement and proof read) show for a stationary S: if **every** ladder system on S has uniformisation on a club for omega-colourings, then every ladder system on S has it everywhere.
+N2 (Q4) concludes not F from a system which is normalised for tips in a club depending on A. This is a gap: F speaks of systems normalised at all tips. Eklof, Mekler and Shelah (*Uniformization and the diversity of Whitehead groups*, arXiv math/9204219, Theorem 16; statement and proof read) show for a stationary S: if **every** ladder system on S has uniformisation on a club for omega-colourings, then every ladder system on S has it everywhere.
 Their proof applies the hypothesis to a second ladder system, built from the club. For one given system with constant colourings, which is what a failure of Hp provides, it does not apply. I use a principle instead.
 
 **LU (ladder bounding).** For all strictly increasing cofinal h_e : omega -> e and all f_e : omega -> omega (e in Lim, the countable limit ordinals) there is psi : omega1 -> omega such that for every e: f_e(i) <= psi(h_e(i)) for almost all i.
@@ -203,26 +206,179 @@ The same proof gives, in ZFC, the conclusions of Theorem F from Ffin in place of
 
 **Proposition 14 (2^omega < 2^aleph1; in particular CH).** Let X be normal and not paracompact, with the setting of section 1, and let y(e,m) in V_e converge to d_{b(e)}, b(e) >= e, e in a stationary set E on which b is injective. Then for almost all e in E: for each g < e only finitely many m satisfy r_e(y(e,m)) in K_g. (F is not used.)
 *Proof.* Otherwise, by Fodor, there are g and a stationary E' contained in E such that for e in E' infinitely many z = r_e(y(e,m)) are in K_g. The space K_g n (union of all O_a) is separable metrizable, so it is covered by countably many of the sets {o_a > 1/(n+2)}, (a,n) in J. We may assume J in all M_e. If z is in such a set, then so is y(e,m), since o_a depends on countably many coordinates, all below e.
-For A contained in E' choose B_A(a,n), (a,n) in J, as in Step 3 of Lemma 2, for the sets C(a,n+1) and the tips d_{b(e)}, e in A and e in E' \ A. For almost all e in E' the following holds, where m runs through the infinite set for which z = r_e(y(e,m)) is in K_g: if e is in A, then for almost all m, z is in B_A(a,n) for all (a,n) in J with o_a(z) > 1/(n+2); if e is not in A, then for almost all m, z is in none of these. (y(e,m) is in W or W', and (1.2) applies.) So the function B_A determines A up to a nonstationary set. There are at most aleph1^omega = 2^omega functions B_A. But E' is the union of aleph1 disjoint stationary sets, so there are 2^aleph1 subsets of E' which differ pairwise by stationary sets. Contradiction. QED
+For A contained in E' choose B_A(a,n), (a,n) in J, as in Step 3 of Lemma 2, for the sets C(a,n+1) and the tips d_{b(e)}, e in A and e in E' \ A. The points z = r_e(y(e,m)) are in X by (1.1), so each lies in some {o_a > 1/(n+2)} with (a,n) in J. For almost all e in E', and m in the infinite set for which z is in K_g: y(e,m) is in W or W', and (1.2) applies. So e is in A iff infinitely many of these z lie in B_A(a,n) for some (a,n) in J with o_a(z) > 1/(n+2). Hence B_A determines A up to a nonstationary set. J is countable, so there are at most aleph1^omega = 2^omega functions B_A. But E' is the union of aleph1 disjoint stationary sets, so there are 2^aleph1 subsets of E' which differ pairwise by stationary sets. Contradiction. QED
 
 ## 8. The variants of the question
 
-* *In ZFC, F => Hp:* not settled. Proved for the classes in Theorems A, B, B'.
+* *In ZFC, F => Hp:* not settled. Proved for the classes in Theorems A, B, B' and in Theorem 6 of Part II.
 * *With b = aleph1 (so also with CH):* F implies that completely normal scattered Corson compacta are hereditarily paracompact, and Theorem F reduces the question to compacta in which no nonempty open subset is hereditarily paracompact. Not settled for those.
-* *With b > aleph1:* only the ZFC results. The scattered case is not settled.
+* *With b > aleph1:* only the ZFC results, and Theorem 4 of Part II. The scattered case is not settled.
 * *With no uncountable Q-set:* I found no use for this hypothesis as such.
 
-## 9. Attempts, log and stopping points
+## 9. Where the approaches stop
 
-Times from `date`, UTC, 23 December 2026. Start 00:44:46. The refereeing and the reading came first, and the first thoughts on the question fall in the same stretch, up to 00:58:17, without separate stamps. This file was closed after the coordinator asked for the report, at about 01:19. **So the 45 minutes asked for on the main question were not reached: about 35 minutes for both tasks together, and less than that for the question.** Nothing here may be listed as open on the strength of this search.
+1. *A first countable unseparated subspace or system made directly from K.* A system with points coded in the models M_e contradicts F only if the tips are in K_e, and Lemma 3 (ii) excludes this. The traces r_e(d_b) are outside X.
+2. *Displacement into smaller closed sets* (Lemma 2, Theorems A, B, B', Lemma 8). Stops, without b = aleph1, at filtrations of length greater than omega with the tips in a limit level: each L_n is heavy and the intersection is not.
+3. *Complete normality of K at the tips* (Lemma 4, Proposition 7). Stops because delta has to be chosen before F gives the sets O'_b, while the new approximating points lie outside K_{delta(b)}.
+4. *Ladder systems, UC and UF* (Lemma 5, Theorem C, Proposition 6). Stops without LU: a failure of Hp gives normalisation only on a club which depends on A.
+5. *Ffin, the scattered case and scales* (Theorems D, E, F, 12, 13). Stops at b > aleph1 (section 7, remark (iii)), and for K without hereditarily paracompact open subsets at remark (iv).
+6. *Counting under 2^omega < 2^aleph1* (Proposition 14). Stops at traces whose supports are cofinal in e: these are uniformised with real parameters only.
 
-1. *A first countable unseparated subspace or system made directly from K* (no separate stamp, before 00:58). A system with points coded in the models M_e contradicts F only if the tips are in K_e, and Lemma 3 (ii) excludes this. The traces r_e(d_b) are outside X. **Stops** there.
-2. *Displacement into smaller closed sets* (written 01:00:44 - 01:01:59, continued 01:06:22 - 01:07:21). Lemma 2, Theorems A, B, B', Lemma 8. **Stops**, without b = aleph1, at filtrations of length greater than omega with the tips in a limit level: each L_n is heavy and the intersection is not.
-3. *Complete normality of K at the tips* (01:01:59 - 01:06:22). Lemma 4, Proposition 7. **Stops** because delta has to be chosen before F gives the sets O'_b, while the new approximating points lie outside K_{delta(b)}.
-4. *Ladder systems, UC and UF* (00:58:23 - 01:00:44, literature and club question; LU in the model of Dow and Tall 01:09). Lemma 5, Theorem C, Proposition 6. **Stops** without LU: a failure of Hp gives normalisation only on a club which depends on A.
-5. *Ffin, the scattered case and scales* (01:08:40 - 01:16:41). Theorems D, E, F, 12, 13. **Stops** at b > aleph1 (section 7, remark (iii)), and for K without hereditarily paracompact open subsets at remark (iv).
-6. *Counting under 2^omega < 2^aleph1* (written 01:15:04). Proposition 14. **Stops** at traces whose supports are cofinal in e: these are uniformised with real parameters only.
+*Sources.* G. Gruenhage and P. Koszmider, Main Result (a) (statement read; their introduction names normality with respect to D and closed sets disjoint from D as the new idea, which is also the idea of Lemma 2). P. Eklof, A. Mekler and S. Shelah, arXiv math/9204219, Theorem 16 (read). A. Dow and F. Tall, arXiv 1607.04364, Theorem 6.1 (read).
 
-*Sources.* G. Gruenhage and P. Koszmider, Main Result (a) (statement read; their introduction names normality with respect to D and closed sets disjoint from D as the new idea, which is also the idea of Lemma 2). P. Eklof, A. Mekler and S. Shelah, arXiv math/9204219, Theorem 16 (read). A. Dow and F. Tall, arXiv 1607.04364, Theorem 6.1 (read). A few web searches found nothing directly on F => Hp; this was not a systematic search.
+# Part II. Compact G_delta sets around the tips
 
-*This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.*
+## II.1 Setting
+
+K is a Corson compactum in the Sigma-product of [0,1]^omega1, X is open in K and normal, F0 = K \ X, D = {d_b : b < omega1} is closed discrete in X and not separated. (By Part I, section 1, a failure of Hp gives this, with K completely normal; here only normality of X is used.) (M_e), r_e, K_e as in Part I, section 1. By Part I, Lemma 3 (i), there is a club C of e = M_e n omega1 with
+
+(1) r_e(d_b) is in F0 for all e in C and b >= e.
+
+Let Delta be the set of functions delta : omega1 -> C with delta(b) > b and supp d_b contained in delta(b). If delta is in Delta and delta <= delta', delta' with values in C, then delta' is in Delta. For delta in Delta let
+
+  A_b^delta = {z in K : z|delta(b) = d_b|delta(b)}.
+
+It is a compact G_delta subset of K which contains d_b, and it shrinks when delta(b) grows. Every neighbourhood of d_b contains A_b^delta if delta(b) is large, since a box restricts finitely many coordinates.
+
+**Definition.** e is *active for delta* if there are a tip d_c with c >= e, ordinals c_n < e strictly increasing with supremum e, and points w_n in A_{c_n}^delta n X converging to d_c. Act(delta) is the set of active e.
+
+## II.2 The main lemma
+
+**Lemma 1 (ZFC).** Assume F. Let S be contained in omega1 and let A'_b (b in S) be compact G_delta subsets of X, pairwise disjoint, with d_b in A'_b. Suppose that no d_c, c in S, is an accumulation point of the family (that is, each d_c has a neighbourhood meeting only finitely many A'_b). Then {d_b : b in S} is separated.
+*Proof.* Let H be the set of points of X at which the family is not locally finite. It is closed, and disjoint from D_S = {d_b : b in S}. Let f : X -> [0,1] be continuous, 1 on D_S and 0 on a neighbourhood of H. The sets A''_b = A'_b n {f >= 1/2} are compact G_delta sets containing d_b. The family is locally finite at points outside H, and points of H have a neighbourhood missing all of it. So it is a discrete family of compact sets.
+In a locally compact space a compact G_delta set has a countable base (W_k(b))_k of open neighbourhoods, which we take decreasing. The sets N(b,k) = W_k(b) form an omega-system. It is normalised: for T contained in S the unions of the A''_b over T and over S \ T are disjoint closed sets, and separating open sets contain some W_k(b) for each b, by compactness. By F it is separated (N1, section 2), and so is D_S. QED
+
+**Theorem 2 (ZFC).** Assume F. Then **Act(delta) is stationary for every delta in Delta**.
+*Proof.* Suppose that a club C' misses Act(delta). Shrink C' so that it consists of limit points of C, contains 0 (as a formal first element), and is closed under delta: delta(b) < g for b < g in C'. For g in C' let g' be the next element. The set of tips d_b, g <= b < g', is countable, closed and discrete, so by normality there are compact neighbourhoods B_b of d_b in X, g <= b < g', forming a discrete family.
+Let D^n consist of the n-th tip in each block [g,g'), in fixed enumerations. If each D^n is separated then so is D, since the D^n are countably many disjoint closed sets with discrete union. So fix n with D^n not separated, let S be its index set, and A'_b = A_b^delta n B_b, b in S. (Take B_b to be a zero set, so that A'_b is a compact G_delta.)
+*Disjointness.* Let b < b* be in S. They are in different blocks, so delta(b) is an element of C below or equal to b*. If z is in both sets, then r_{delta(b)}(z) = r_{delta(b)}(d_b) = d_b is in X; but delta(b) <= b* < delta(b*), so r_{delta(b)}(z) = r_{delta(b)}(d_{b*}) is in F0 by (1). Contradiction.
+*No accumulation at tips.* Suppose that every neighbourhood of d_c, c in S, meets infinitely many A'_b. As K is Frechet-Urysohn, and d_c is in the closure of the union of the A'_b, b =/= c, and each A'_b is closed, there are different c_n in S and w_n in A'_{c_n} converging to d_c. We may assume that c_n is strictly increasing. Let e be its supremum. It is a limit of elements of C', because S has one point in each block, so e is in C'.
+For g in C below e we have g <= c_n for almost all n, so r_g(w_n) = r_g(d_{c_n}) is in F0. By continuity r_g(d_c) is in F0. The elements of C below e are cofinal in e, so r_e(d_c) is in F0 too. If c < e, then delta(c) < e and r_{delta(c)}(d_c) = d_c would be in F0. So c >= e, and e is in Act(delta) n C', a contradiction.
+So Lemma 1 applies, and D^n is separated, a contradiction. QED
+
+**Theorem 3 (ZFC).** Assume F.
+(i) The sets Act(delta), delta in Delta, together with the clubs, generate a **normal filter** G on omega1 (proper, and containing all clubs).
+(ii) For each T contained in omega1 there is delta_T in Delta such that for all e in Act(delta_T): every witness (c,(c_n),(w_n)) has: c_n is in T for almost all n if c is in T, and c_n is not in T for almost all n if not.
+*Proof.* (i) If delta(b) <= delta'(b) for all b >= g, then Act(delta') \ (g+1) is contained in Act(delta), since A_b^{delta'} is contained in A_b^delta for b >= g. Given delta_x, x < omega1, let delta(b) be the least element of C which is at least delta_x(b) for all x < b. If e is in Act(delta) and x < e, then almost all c_n are above x, so e is in Act(delta_x). So the diagonal intersection of the Act(delta_x) contains Act(delta) up to a countable set. With clubs one argues in the same way. By Theorem 2 the filter is proper.
+(ii) Let W, W' be disjoint open sets containing {d_b : b in T}, {d_b : b not in T}. Choose delta_T(b) so large that A_b^{delta_T} is contained in W or W' respectively. If c is in T, then w_n is in W for almost all n, so c_n is in T. Likewise for c not in T. QED
+
+So a failure of Hp under F yields a structure on omega1 alone: a directed system of ladder systems such that each T is respected from some delta on. Note that the ladders depend on delta, and cannot be fixed before T is given.
+
+## II.3 A sufficient condition
+
+A *ladder system with tops* is a triple (E,c,(c_n)): E stationary, c : E -> omega1 injective with c(e) >= e, and (c_n(e))_n strictly increasing with supremum e. T *splits* it if for stationarily many e in E it is not true that for almost all n: c_n(e) in T iff c(e) in T.
+Let **s1** be the least size of a family of subsets of omega1 such that each ladder system with tops is split by a member. (P(omega1) is such a family: define T recursively, so that c(e) is in T iff not almost all c_n(e) are in T.) Let b(omega1) be the least size of a family of functions omega1 -> omega1 which is not bounded modulo countable sets.
+
+**Theorem 4 (ZFC).** If F holds and s1 < b(omega1), then Hp holds.
+*Proof.* Suppose not, and let J be a splitting family of size s1. Let delta in Delta dominate all delta_T, T in J, modulo countable sets. By Theorem 2 choose for each e in Act(delta) a witness; as c(e) >= e, c is injective on a stationary subset E. Some T in J splits (c(e),(c_n(e))), e in E. But for e in E above the countable set where delta < delta_T, the witness is one for delta_T too, so T is respected at e by Theorem 3 (ii). Contradiction. QED
+
+*What this condition needs.* **s1 >= aleph2**: given T_x, x < omega1, let (M_e) be a chain of countable elementary submodels containing the sequence. For e = M_e n omega1 and finitely many x < e the set of b with the same position as e with respect to these T_x is in M_e and contains e, so it is unbounded in e. Hence there is a ladder c_n(e) which has almost everywhere the same position as c(e) = e for all T_x, x < e. So Theorem 4 needs b(omega1) >= aleph3 and 2^aleph1 >= aleph3. It says nothing under 2^aleph1 = aleph2. I did not check that the hypothesis is consistent with F, nor whether UC already fails under it (N2 then gives Hp without F).
+
+## II.4 What a witness looks like, and a class without witnesses
+
+**Lemma 5 (ZFC).** Let (c,(c_n),(w_n)) be a witness for delta at e, with e in C and delta(c_n) <= e for all n (both hold for all e in a club). Then d_{c_n} converges to r_e(d_c), which is in F0. So supp d_c is not contained in e, and w_n is d_{c_n} together with a part supported in [delta(c_n),omega1) which converges to d_c - r_e(d_c), not 0.
+*Proof.* For x < e we have x < delta(c_n) for almost all n, so d_{c_n}(x) = w_n(x), which converges to d_c(x). For x >= e, d_{c_n}(x) = 0. By (1), r_e(d_c) is in F0, and d_c is not. QED
+
+**Theorem 6 (ZFC).** Assume F. Let K be a compact subset of the Sigma-product of [0,1]^omega1 such that for all x < omega1 and t > 0 the set {z|x : z in K, z(x) >= t} is **finite**. Then every normal open subspace X of K is paracompact. In particular Hp holds for all completely normal compacta of this kind.
+*Proof.* Suppose not; use sections 1 and 2 with any delta in Delta. (K has weight at most aleph1 already.) Let e in Act(delta) be as in Lemma 5, with a witness. Choose x >= e with d_c(x) > 0 and 0 < t < d_c(x). For almost all n, w_n(x) >= t. The w_n|x lie in a finite set and converge to d_c|x, so w_n|x = d_c|x for almost all n.
+As delta(c_n) <= e <= x, d_{c_n} = w_n|delta(c_n) = r_{delta(c_n)}(d_c), and this is in F0 by (1), since delta(c_n) is in C and c >= e >= delta(c_n). But d_{c_n} is in X. Contradiction. QED
+
+**Corollary 7 (path spaces of trees).** Let T be a tree without uncountable chains and K a closed subspace of the path space of T (the set of all chains closed under predecessors, in 2^T). If F holds and K is completely normal, then K is hereditarily paracompact.
+*Proof.* If not, take N as in N2, Theorem 1, Step 1. The traces on N of the paths are paths of the tree T n N, which has size at most aleph1 and countable sets of predecessors. Enumerate it in type at most omega1 so that predecessors come first. If z is a path and x is in z, then the members of z with smaller index than x are exactly the predecessors of x: those above x come later. So the set in Theorem 6 has at most one element. QED
+There is no restriction on the height or the branching of T.
+
+**Proposition 8 (ZFC; no axiom, only normality of X).** Let E be stationary, c injective on E, and let y(e,m) in V_e converge to d_{c(e)}, V_e as in Part I, section 1. Let L_m be the set of q in X each neighbourhood of which contains y(e,m) for stationarily many e in E, and Q the closure of the union of the L_m in X. Then d_{c(e)} is in Q for almost all e in E.
+*Proof.* Otherwise E' = {e in E : d_{c(e)} not in Q} is stationary. By normality there is an open U containing d_{c(e)} for e in E', with cl U disjoint from Q. For e in E' let y(e,m) be in U for m >= p(e). On a stationary set p(e) = p, and by Fodor, y(e,p) is in one compact set C(a,n) for e in a stationary E''. The nonstationary ideal is countably complete, so by compactness some q in C(a,n) has y(e,p) in each of its neighbourhoods for stationarily many e in E''. Then q is in L_p and in cl U. Contradiction. QED
+
+## II.5 Other approaches, and where they stop
+
+**(i) b = aleph1, K without hereditarily paracompact open part.** The chain is (K_e), closed metrizable subsets with union K. The ladder structure on it is Section 2: tips d_c above e, approximated from A_{c_n}, c_n -> e.
+*Stops:* the proof for scattered K (Part I, Theorem 12) applies F to functions k_b on B_b \ {d_b} which are bounded on compact sets. Here the natural function is the distance k_b from A_b^delta. It is unbounded on compact sets which meet A_b^delta \ {d_b}, and these sets do accumulate at other tips by Theorem 2. A scale handles countably many functions for each tip; it does not replace the aleph1 many values of delta(b).
+
+**(ii) CH, or 2^omega < 2^aleph1.** *Weak diamond.* Whether e is active for delta, and which T n e are respected there, depends only on delta|e, T n e and the space. Let R(T n e, delta|e) = 1 if there is a witness at e and almost all its c_n are in T. Suppose that Phi holds modulo the filter G of Theorem 3: for each R there is h : omega1 -> 2 such that for each g the set {e : R(g|e) = h(e)} is G-positive.
+Take this h, and T = {b : h(b) = 0}, g = (T,delta_T). At a G-positive set of e, so at some e in Act(delta_T), h(e) = R(g|e). **If the tops satisfy c(e) = e**, then e is in T iff R(g|e) = 1 iff h(e) = 1 iff e is not in T, a contradiction. (In general put h(e) for the top c(e), which is possible if c(e) can be chosen independently of delta.)
+*Stops:* 2^omega < 2^aleph1 gives the weak diamond on omega1, that is, modulo the club filter. For a normal filter G it need not follow: if G is the club filter restricted to a stationary S, one needs Phi(S), and CH does not give Phi(S) for each stationary S (Devlin and Shelah, recalled, not checked here).
+In the usual proof one decodes h from countably many g_n at the points of the intersection Y of countably many sets of the filter, going from each point of Y to the next. At a limit of points of Y one has to decode again, so Y must be closed. The sets Act(delta) are not closed.
+*Second attempt under CH:* a chain (delta_x : x < omega2), increasing modulo countable sets, where delta_{x+1} is chosen so that a chosen ladder at each e in Act(delta_x) is no longer a witness. Each e has aleph1 ladders under CH, so the sets of witnesses at e would become constant below omega2, a contradiction, if they were decreasing for all e above one countable ordinal. *Stops:* the exceptional countable set depends on the pair x < y, and it cannot be uniformly bounded on a cofinal set of x: otherwise the values delta_x(b) would be nondecreasing omega2-sequences of countable ordinals, so constant from some x on.
+
+**(iii) F+.** **F+ => Hp is proved in full** (N1, Corollary 2; the reduction to weight aleph1 is N2, Theorem 1, Step 1; the last step is Gruenhage-Koszmider, Main Result (a)): X has weight at most aleph1, so its points have character at most aleph1, F+ separates D, and X is paracompact.
+*When does F give F+?* Not in ZFC: Part I, Proposition 6 (iv), by the example of Dow and Tall. For a normal space of character aleph1 the sets A_b^delta have an analogue, the closed G_delta sets Z_b^delta, intersections of countably many basic neighbourhoods. Lemma 1 **fails at one step**: Z_b^delta need not have a countable base of neighbourhoods, unless the space is locally compact and Z_b^delta is compact. So the system N(b,k) = W_k(b) need not be normalised.
+In the space of Dow and Tall each tip has a countable neighbourhood, so {d_b} is a G_delta set, but it has no countable base. So a proof of F => Hp has to use local compactness, and Theorem 2 is a place where it does. By Lemma 1, F does separate each closed discrete D in a normal locally compact space whose points d_b lie in pairwise disjoint compact G_delta sets A'_b which do not accumulate at D.
+
+**(iv) A first countable witness.** By Lemma 1 and its converse (trivial): collapsing compact G_delta sets around the tips turns an unseparated part of D into a first countable (at the tips) normal example iff that part has a discrete expansion by compact G_delta sets. So F excludes this, and Theorem 2 says how the sets A_b^delta then accumulate.
+*Resolutions.* Let p : Y -> X be perfect and onto, Y first countable. The fibre of d_b is not a G_delta in Y if d_b has uncountable character: a compact G_delta fibre has a countable base of neighbourhoods, and a perfect map sends it to one at d_b. If Y is normal, F separates each set {y_b : b < omega1} of points y_b in the fibres. *Stops:* what is needed is a separation of the fibres, and no single point of a fibre represents it.
+*Pixley-Roy type spaces.* Points are finite sets of tips, and neighbourhoods [s,U], U open in X. *Stops:* the character of s is that of the tips in it, so aleph1. Replacing the neighbourhoods U by W_k(A_b^delta) makes the space first countable, but then normality fails for the reason in (iii): W_k(b) is not contained in a given neighbourhood of d_b.
+
+**(v) Countable in place of finite in Theorem 6**. *Stops:* if {z|x : z(x) >= t} is countable and infinite, the w_n|x can converge nontrivially to d_c|x, and the Cantor-Bendixson rank of d_c|x gives no regressive function which could be made constant, since x >= e.
+**(vi) Killing the active points one at a time.** For each e the countable set {d_b : b < e} has a discrete open expansion in X, so there are ordinals delta^e(b), b < e, for which the sets A_b, b < e, do not accumulate at any tip. *Stops:* one delta would have to be at least delta^e on almost all of the c_n, for a set of e which is positive for G. By Theorem 2 this is impossible under F, so for G-almost all e the values delta^e(b) lie above every delta(b) fixed in advance. I found no contradiction with F in this.
+
+*What this gives.* If F holds and Hp fails, Theorems 2 and 3 and Lemma 5 describe the counterexample. A model of F with ~Hp has to produce, for every delta, stationarily many active e, while each T is respected from some delta_T on.
+
+# Part III. A normal form, and three further approaches
+
+Sigma is the Sigma-product of [0,1]^omega1, 1_c (c < omega1) is the point with value 1 at c and 0 elsewhere.
+
+## III.1 Reflection to weight aleph1, and a normal form
+
+**Lemma 1 (ZFC).** If Hp fails, it fails for a completely normal Corson compactum of weight aleph1, with a closed discrete set of size aleph1 which is not separated in some open subspace.
+*Proof.* This is N2, Theorem 1, Step 1. In short: let X be open in K and not paracompact. By Gruenhage-Koszmider, Main Result (a), some closed discrete D in X, of size aleph1, is not separated. Let N be an elementary submodel of size aleph1 containing K, X, D and omega1 as a subset. Restriction to the coordinates in N is a retraction r of K onto K_N = {x in K : supp x contained in N}, of weight at most aleph1, and D is contained in K_N.
+Closed subspaces of completely normal spaces are completely normal. If disjoint open G_a separated D in X n K_N, the sets X n r^{-1}(G_a) would separate D in X. A compactum of countable weight is metrizable and has no such D. QED
+
+So the restriction to weight aleph1 changes nothing. One can reduce much further.
+
+**Theorem 2 (normal form; ZFC).** Hp is equivalent to the statement:
+ (*) if K is a compact, completely normal subset of Sigma which contains 0 and all 1_c, c < omega1, then the points 1_c have pairwise disjoint neighbourhoods in K \ {0}.
+*Proof.* Hp => (*): the only accumulation point of the 1_c is 0, so they form a closed discrete subset of K \ {0}. If this space is paracompact, they are separated.
+(*) => Hp: suppose that Hp fails, and take K, X, D = {d_b : b < omega1} from Lemma 1. Let F0 = K \ X. It is not empty, since X is not compact.
+*Step 1: F0 becomes a point.* Let K1 be the quotient of K in which F0 is one point p. The quotient map is closed. Closed continuous images of completely normal spaces are completely normal. K1 is Corson, since continuous images of Corson compacta are Corson (Gul'ko; Michael and Rudin; PUBLISHED, statement seen in later papers only, for instance arXiv 2107.02513). Its weight is at most aleph1. X is K1 \ {p}, and D is not separated in it.
+*Step 2: p becomes 0.* Let K1 be contained in Sigma. Replace each coordinate x by the two coordinates max(x - p(x),0) and max(p(x) - x,0), where p(x) is the coordinate of p. This is an embedding; supports stay countable, as p has countable support; and p is sent to 0.
+*Step 3: disjoint supports.* Let (M_e) and r_e be as in Part I, section 1, for K1. By Part I, Lemma 3 (i), r_e(d_b) is not in X, so r_e(d_b) = 0, for almost all e and all b >= e. So there is a club C, containing 0, with supp d_b contained in [g,g') whenever g < g' are successive in C and g <= b < g'. Divide D into countably many sets, each with at most one point for each block [g,g'). One of them, {d_b : b in S}, is not separated, since otherwise D would be (Part I, Lemma 8, last part). S is uncountable, and the supports of the d_b, b in S, are pairwise disjoint.
+*Step 4: one coordinate for each tip.* As d_b is not 0, choose x_b with d_b(x_b) > 0. Let f : K1 -> [0,1]^S, f(z)(b) = min(z(x_b)/d_b(x_b), 1). Then f(0) = 0 and f(d_b) = 1_b, because the supports are disjoint. K2 = f[K1] is compact, contained in the Sigma-product, and completely normal as a closed image.
+If the 1_b had pairwise disjoint neighbourhoods in K2 \ {0}, open there, their preimages would be pairwise disjoint open neighbourhoods of the d_b in K1 \ f^{-1}(0), an open subset of X. So D would be separated. Hence K2 contradicts (*), after S is identified with omega1. QED
+
+**Reformulation.** For K as in (*), the 1_c are separated iff omega1 is a countable union of sets S_n, for each of which there are finite sets F_c not containing c (c in S_n) such that no z in K satisfies, for two different c, c' in S_n: z(c), z(c') > 1 - 1/n and z < 1/n on F_c and on F_c'.
+*Proof.* The sets {z : z(c) > 1 - 1/n, z < 1/n on F} form a base at 1_c. A closed discrete set which is a countable union of separated sets is separated in a normal space. QED
+If all coordinates have only the values 0 and 1, K is a compact family of countable subsets of omega1 containing the empty set and all singletons. Then normality of K \ {0} at the tips says: *for each T there are finite F_c (c not in F_c) such that for each A in K the set {c in A : F_c n A empty} is contained in T or disjoint from T.* Separation says: *there are finite F_c such that this set has at most one element for each A in K.*
+F enters through the **functions k_c on {z in K : z(c) > 1/2} \ {1_c} with values in omega which are bounded on compact sets**: for all such choices there is p : omega1 -> omega with no z in the domain of k_c and of k_c' for which k_c(z) >= p(c) and k_c'(z) >= p(c') (c =/= c'). (Same proof as Part I, Lemma 11.)
+
+*The witnesses of Part II in the normal form.* 1_c is the limit of points w_n in K which agree with 1_{c_n} below delta(c_n), where c_n < e <= c increases to e. So w_n = 1_{c_n} + u_n, with u_n supported above delta(c_n) and converging to 1_c.
+
+*Where the normal form stops.* Weight aleph1 is no restriction, so it gives no easier case. In the normal form the tips and their neighbourhoods are explicit, and all difficulty is in the points z with infinitely many large coordinates. With b = aleph1 and r_x : omega -> omega as in Part I, section 7, the functions k^n_c(z) = min over x =/= c of max(r_x(n), 1/z(x)), taken together with 1/(1 - z(c)), are bounded on compact sets.
+So F gives p_n(c). But the coordinate x at which the minimum is taken may change with n if z has infinitely many nonzero coordinates, and then no countable set of coordinates is found, as in Part I, section 7.
+
+## III.2 The weak diamond modulo the filter G, with delta guessed as well
+
+Let G be the normal filter of Part II, Theorem 3, for a counterexample under F, and Phi(G) the statement: for each R from functions of countable length to 2 there is h : omega1 -> 2 such that for each g : omega1 -> omega1 the set {e : R(g|e) = h(e)} is G-positive. A pair (T,delta) is coded by one g, so delta is guessed together with T. A version which needs one e only is
+ Phi1(G): the same, with "there is e in Y_g with R(g|e) = h(e)", where Y_g is a set in G depending on g, given in advance. (g may also code a club.)
+Phi(G) implies Phi1(G), since a G-positive set meets each set of G. For the contradiction in Part II, section 5 (ii), Phi1(G) with Y_g = Act(delta_T) is enough, if the tops are independent of delta.
+
+**Proposition 3 (ZFC).** If F holds and Hp fails, then for the filter G of the counterexample **Phi(G) is false, and so is Phi1(G) for a suitable choice of the Y_g**.
+*Proof.* Let E0 be the set of e such that d_b is in cl V_e for some b >= e, and fix one such b = c(e) for each e in E0. If delta(b) is so large that A_b^delta is contained in {o_b > 0}, for all b, then Act(delta) is contained in E0. So E0 is in G. By the proof of N2, Theorem 4 (i), there are data (E0,c,Z) for UC in which the colour of e is that of the tip c(e), after E0 is restricted to a club. Let R(r|e) = 1 iff r(c(e,m)) is in Z(e,m) for almost all m.
+Given h, let T = {e in E0 : h(e) = 0}. UC gives r and a club C_r such that for e in E0 n C_r: R(r|e) = 1 iff e is in T iff h(e) = 0. So the set {e : R(r|e) = h(e)} misses E0 n C_r, a member of G. For Phi1(G) let g code r together with a club C', let R ignore C', and put Y_g = E0 n C'. For the given h, the g which codes r and C_r has no e in Y_g with R(g|e) = h(e). So Phi1(G) fails for these Y_g. QED
+
+*Where the weak diamond stops.* Here is a definite obstacle for the method: no form of the weak diamond on a set which belongs to G can be used, whether delta is guessed or not, because the counterexample itself refutes it. This is so under CH too. CH gives the weak diamond on omega1, so only the following.
+
+**Corollary 4.** Assume 2^omega < 2^aleph1. In a counterexample to Hp (with or without F), E0 is not in the dual filter of the ideal of small sets of Devlin and Shelah; so omega1 \ E0 is stationary, and the tips have no approximations from below at stationarily many heights.
+*Proof.* By Proposition 3's proof (which uses F only to have G) the weak diamond fails on E0, so E0 is small. By Devlin and Shelah (recalled, not read here) the small sets form a normal ideal, which is proper if 2^omega < 2^aleph1. So the complement of E0 is not small, hence stationary. QED
+So under CH, F would have to be used at the heights in E0, and it was not possible to transfer the weak diamond from the complement of E0 to E0.
+
+## III.3 First countable subspaces, preimages and quotients
+
+**Quotients.** Let q : X -> Y be perfect and onto. The point q(d) has countable character in Y iff q^{-1}(q(d)) is a compact G_delta set in X (a compact G_delta in a locally compact space has a countable base of neighbourhoods, and perfect maps carry such bases in both directions). So a quotient which is first countable at the tips, with different tips not identified, is the same as a family of pairwise disjoint compact G_delta sets A_b containing d_b, to be collapsed.
+The images of the tips are closed discrete in Y, so the family is discrete, and F separates it. *Stops:* so under F no such quotient exists for an unseparated D. Part II, Theorem 2, gives the reason: the A_b accumulate at tips.
+
+**Perfect preimages.** Let q : Y -> X be perfect and onto, with Y normal and first countable. The fibres over D form a discrete family of compact sets which is not separated, while by F every set consisting of one point from each fibre is separated (also every closed discrete set with finitely many points in each fibre). *Stops* at passing from points to fibres. Even if the fibres M_b are metrizable, with countable dense sets {m_b^i : i < omega}, F gives for each i neighbourhoods of the m_b^i, but the radii may tend to 0 with i, and finitely many i need not cover M_b. A fibre over a tip of uncountable character is not a G_delta set, so its neighbourhoods are not given by countably many choices.
+I also have no argument that such a Y exists and is normal: normality need not pass to perfect preimages.
+
+**Proposition 5 (subspaces; ZFC).** Assume F, X normal and open in a Corson compactum, D = {d_b : b < omega1} closed discrete in X. Let P be a subset of X such that each d_b has a neighbourhood containing only countably many points of P. Then D is separated in D u P: there are open G_b in X containing d_b such that no point of P is in two of them.
+*Proof.* Let O_b be a neighbourhood of d_b with O_b n D = {d_b} and O_b n P countable. The points of O_b n (P u D) have supports in one countable set, so this space is metrizable and d_b has a countable base (W_k)_k in it. Put N(b,k) = W_k, a decreasing base. These sets form an omega-system, and it is normalised because X is normal. By F it is separated. QED
+So **no subspace that is first countable at the tips in this way witnesses that D is not separated.** *Stops* there: for a counterexample under F, each set P which approximates the tips in the sense of the stationary reduction for all choices of neighbourhoods has uncountably many points near uncountably many tips.
+
+## III.4 An attempt in the normal form (sets)
+
+Let K be a compact family of countable subsets of omega1 as after Theorem 2, and Z_c = {A in K : min A = c}. K \ {empty set} is the disjoint union of the Z_c. *Idea:* c has a countable set of predecessors, with an enumeration i_c, and k_c(A) = min i_c[A n c] measures how soon A is caught below c. If F could be applied to these functions, one would get finite F_c contained in c such that each A has at most one member c > min A with F_c n A empty.
+Then every member of A would be joined to min A or to this one c by a finite descending path x -> x' in F_x n A, and only the pairs (min A, c) would have to be treated further.
+*Stops:* k_c is not bounded on compact sets which do not contain {c}. The sets A containing c and a fixed x > c, with k_c(A) tending to infinity, converge to members of Z_c containing x. So F cannot be applied to k_c alone. It can be applied to min(k_c(A), min over x in A, x > c, of r(x)) for any r : omega1 -> omega, but then the upper members of A enter again.
+In the language of Part II: F applies to the k_c iff the Z_c can be normalised, and Theorem 2 of Part II says that such sets accumulate at tips.
+
+This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

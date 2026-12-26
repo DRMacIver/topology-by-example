@@ -1,5 +1,5 @@
-# Perfect normality 9: referee report on part 8 (3.1, 3.4), and a universe with d = aleph1 < non(M), SH and not L
-Times from `date -u`, 23 December 2026. PROVED HERE = written by me, **no second reader**. PUBLISHED = quoted. Notation of parts 6-8.
+# Perfect normality, part 9: a universe with d = aleph1 < non(M), SH and not L
+PROVED HERE = written by me, **no second reader**. PUBLISHED = quoted. Notation of parts 6-8.
 (Part 9b is by another author and is independent of this file.)
 
 ## 0. Result
@@ -117,18 +117,5 @@ So d=aleph1 and c=2^{aleph1}=aleph2. Any aleph1 null sets are coded at an earlie
 (f) *N_d missing a sigma-ideal of small sets which contains the closed sets missing T.* Points of T would then be active at finitely many levels only, and (O) fails by free sets.
 (g) *R with promises F_p on closed subsets of K* (conditions: countable antichain of S, promises on tuples of S, promises on K). Preservation of (O) and killing of S both work; the limit condition need not keep the K-promises: a box meeting F can lose, one at a time, all parts C(τ) that witness it. Not repaired; superseded by section 5.
 (h) *Section 5 with one fixed threshold, or with thresholds tending to infinity and decisions "for ever" at each step.* With one threshold infinitely many replacements spoil the norms; with growing ones a condition whose norms grow slowly escapes all steps. Asking for success at step i with threshold M_i<M_{i+1}, and thinning only at the end, avoids both.
-
-## 9. Times
-| what | start | end |
-|---|---|---|
-| reading, then section 1 | 02:38:23 | 02:45:35 |
-| 8(a)-(g), 2, 3, a first form of 4.1 | 02:45:35 | 03:05:00 |
-| literature (one search on specialising posets, one on compact L-spaces and d; the paper read) | 03:08:09 | 03:09:18 |
-| 4.3, 8(h), section 5, rereading part 8 section 2 and the table | 03:09:18 | 03:18:13 |
-| writing, in one step with its last thoughts | 03:18:13 | 03:18:13 |
-| rereading sections 2-5 step by step, 7.2 corrected | 03:18:13 | 03:18:54 |
-
-Time on (2): 02:45:35-03:05:00 and 03:08:09-03:18:54, together about 30 minutes. I did not run `date` between the approaches (a)-(g), nor between 4.3 and 5.5, so their single times are not known. Between 03:05:00 and 03:08:09 notes were condensed, with no mathematics.
-Next: an independent reading of 4.3 and 5.5; 7.2 and 7.3; Q-sets.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

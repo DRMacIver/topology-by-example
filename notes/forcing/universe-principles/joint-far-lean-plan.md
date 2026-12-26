@@ -1,8 +1,8 @@
 # Lean plan: the joint poset for all far relations of a stage
 
 Source: `property-B-proof-side-6.md` sections 2, 3, 9 (Theorem 9.2, 9.3 (a), (d)), check: `property-B-check-16.md`.
-Files: `lean/TopologyByExample/Wip/JointFar/` (namespace `Forcing.FarRelationRows.Joint`). State 2026-12-23: part A is
-finished (2600 lines, `--wfail`, axioms propext, Classical.choice, Quot.sound); parts B to E are not started.
+Files: `lean/TopologyByExample/Forcing/JointFar/` (namespace `Forcing.FarRelationRows.Joint`). State: part A is
+finished (2600 lines, `--wfail`, axioms propext, Classical.choice, Quot.sound); so are parts B, C, D and E, except for the iterand of section C0.
 
 ## 0. How the Lean proof differs from section 9
 
@@ -37,7 +37,7 @@ finished (2600 lines, `--wfail`, axioms propext, Classical.choice, Quot.sound); 
 | `Step` | 243 | `exists_dense_step` (step (i)), `exists_bound_model`, `refine_promise`, `refine_mark` |
 | `Fusion` | 580 | `Tame.exists_master` (one sequence, common lower bound), `Tame.totallyProper`, `Tame.isPicIn` |
 
-Reused from `Wip/FarRelationRows` (a9a962): Setting, GoodSets (`FarRel.exists_family` is general in the ideal J, so it gives
+Reused from `Forcing/FarRelationRows` : Setting, GoodSets (`FarRel.exists_family` is general in the ideal J, so it gives
 Lemma 3 and the claim in Lemma B), Families, Promise, Poset (`restr`, `supps`), two small lemmas of Dense. From the library:
 `exists_run`, `exists_club_closed`, `exists_unbounded_piece`, `IsoPair`, `exists_mem_model`.
 
@@ -62,7 +62,7 @@ Z = the ultrafilters of V; E = the finite joins of the splitting far relations o
 * `Chain` (150): under CH each condition is small (as `FarRelationRows/Small`). The aleph2-c.c. of the iteration comes from the
   pic, so it is not needed for one step.
 
-### B is finished (2026-12-23): `Wip/JointFar2/`, 1560 lines
+### B is in Lean: `Forcing/JointFar/`, 1560 lines
 
 | File | Main statements |
 |---|---|
@@ -80,13 +80,13 @@ positive on some set around z for R', then to R'.
 
 ## C. Free sequences and the iterand (about 1100 lines)
 
-**C is finished (2026-12-23) as existence of one poset, `Wip/JointFar3/`:** FreeSequence, AddTop, TwoStep, NamedPoset, Stage
+**C is in Lean as the existence of one poset, `Forcing/JointFar/`:** FreeSequence, AddTop, TwoStep, NamedPoset, Stage
 (`exists_stagePoset`: every N with CH has Q, `one = ∅`, pic, totally proper, freeing all far splitting relations of N). The
-definable choice of names is in a9a962's `FarRelationRows6`. The notes below are the older plan.
+definable choice of names is in `Forcing/JointProfiles/GroundChoice`. The following was the plan.
 * `FreeSequence` (400): for each R in E the poset adds a free sequence for R (hence for each smaller relation), copying
   `FarRelationRows/FreeSequence`: marks (R, (sup p, z)) are dense, a point containing a late B_b can be added keeping
   countably many promises (T4) and marks (T5 with `Listed`), all heights below omega1 occur by total properness.
-* `Stage` (700): the iterand. **`SmallCopy`, `Guess` and `CopyForm` of a9a962 cannot be used**: they need 2^aleph1 <= aleph2
+* `Stage` (700): the iterand. **`SmallCopy`, `Guess` and `CopyForm` cannot be used**: they need 2^aleph1 <= aleph2
   (copies on pairs of ordinals below omega2), and here there are aleph3 conditions. Instead a definable iterand with small
   conditions, as `TreePoset/Iterand` (all trees at once), with a fixed well-order of the small sets of M as a parameter: the
   list k and the tower B are the first ones in it. A choice of (k, B) by the generic filter is not possible, since then p and
@@ -95,14 +95,18 @@ definable choice of names is in a9a962's `FarRelationRows6`. The notes below are
   Result: `Supplies jointSpec (IsPicIn)`, `(TotallyProper)`, small names, and "at each stage a of cofinality omega1 all splitting
   far relations of V_a get free sequences".
 
-## C0. The choice of names (a9a962, 2026-12-23)
+## C0. The choice of names
 
-Agreed with a3fc: a3fc proves `exists_stagePoset` (a poset for each model N of CH; a3fc reports it finished in Wip/JointFar3/Stage) and `exists_forcedPoset`
-(Wip/JointFar3/NamedPoset). The ground model with definable choice is finished (Wip/FarRelationRows6/GroundChoice, `exists_isGround_choice`).
-Open: the `CSIterSpec` from these two, and `HasJointIterands` changed to one ground model. Details: Step 10 of the notebook
-`colouring-kept-notebook.md`.
+In Lean there are `exists_stagePoset` (a poset for each model N of CH, `Forcing/JointFar/Stage`), `exists_forcedPoset`
+(`Forcing/Iteration/NamedPoset`), and the ground model with definable choice (`Forcing/JointProfiles/GroundChoice`, `exists_isGround_choice`).
+`HasJointIterands` now asks for one ground model. Open: the `CSIterSpec` from these two. *Plan.* Let R be a property of posets given by a pure
+formula. Good(P, le, A, L) says that A, L are P-names and that the poset (P, le, empty) forces "(A, L, empty) is a poset with R"
+(`forcesF`, `forces_iff_forall_generic`). `exists_forcedPoset` gives such names for each P, and definable choice (`HasDefinableChoice`)
+picks them; the set of the stage is insert empty (niceNamePool ..) (`ZFFormula.isNicePoolInsertF`). For R take: the isomorphism condition
+(`PicF`), total properness (`TotF`), and "if CH holds, there are free sequences for all splitting far relations" (`freePsi`); where CH fails
+take the trivial poset. This gives the three hypotheses of `hasJointIterands_of_frees`.
 
-## D0. The interface J (written by a9a962; Lean: `Wip/FarRelationRows5/Joint.lean`, namespace `Forcing.FarRelationRows`)
+## D0. The interface J (Lean: `Forcing/FarRelationRows/Joint.lean`, namespace `Forcing.FarRelationRows`)
 
 `structure JointIterand (M : CTM) (J : CSIterSpec M (aleph2In M.carrier)) (Psi : CTM -> Prop) : Prop` with the fields
 * `pic : Supplies J fun N Q => IsPicIn N.carrier Q`;
@@ -114,12 +118,12 @@ trees at the odd stages. `withJointTwo J A B` has in addition B at the successor
 stage, so for FP it is the infinite sets followed by the joint poset, as ONE poset. The hypotheses are to hold in all
 extensions `M.extend P hK` (that is the meaning of `Supplies`), also where CH fails: there let J be the trivial poset.
 
-*To get `last` for FP (a3fc, part C):* `JointIterand.of_frees hCH pic totallyProper frees`, where
+*To get `last` for FP (part C):* `JointIterand.of_frees hCH pic totallyProper frees`, where
 `frees : Supplies J (FreesSplittingFar M)`, that is: if N has CH and the aleph1, aleph2 of M, then for each far splitting relation R in N on
 the subsets of omega in N (R contained in the square of `powersetIn N omega`) and each H generic for Q over N,
 `HasFreeSequenceOver N.carrier (N.extend Q hH).carrier R`.
-*For P (aa50), or another principle:* prove `last` from `StageReflect.exists_stage_relation hG hAll hCH hR hRs Q hQ hQe hQm`
-(`Wip/FarRelationRows5/Reflect.lean`), which needs no diamond and no bound on 2^aleph1: for a relation R between reals of the last
+*For P, or another principle:* prove `last` from `StageReflect.exists_stage_relation hG hAll hCH hR hRs Q hQ hQe hQm`
+(`Forcing/FarRelationRows/Reflect.lean`), which needs no diamond and no bound on 2^aleph1: for a relation R between reals of the last
 model and a definable increasing test Q there is a stage a, countably bounded and closed under Q, such that the restriction of R to V_a is in V_a.
 `AgreesAtLimits` with `SameStage.stage` gives the iterand at a (a is a limit: `isLimitOrdinal_of_countablyBounded`). A triple is coded by one relation as in `a-lean-plan.md` 3.
 FP and P together: Psi = both; one J must do both at each limit stage.
@@ -129,14 +133,14 @@ c = aleph2, no Souslin trees, no Q-sets, Psi and the profile of the row, for thi
 2^aleph1 = c if `KeptByLastStep Psi`. For FP this is proved (`keptByLastStep_splittingFar`, `Collapse.lean`); for another principle
 it has to be proved with `collapseAleph2_reflection`, as in `Collapse.lean`.
 
-## D. Reflection without diamond (FINISHED: `Wip/FarRelationRows5/Reflect.lean`, 430 lines)
+## D. Reflection without diamond (FINISHED: `Forcing/FarRelationRows/Reflect.lean`, 430 lines)
 
 2.4: R a splitting far relation of the last model; a club of a, for cf a = omega1: R n V_a is in V_a, far and splitting there
 (names for the reals of V_a, aleph1 decisions each; `AllPic.stage_facts` for CH at the stages). With C:
-`splittingFarHasFreeSequenceIn` for the last model. a9a962 proves this step with the diamond for stationary systems, which is
-not available with 2^aleph1 > aleph2; the closure argument is new, the statement and the use of `HasFreeSequenceOver` are not.
+`splittingFarHasFreeSequenceIn` for the last model. One can prove this step with the diamond for stationary systems, which is
+not available with 2^aleph1 > aleph2; the closure argument does without it.
 
-## E. The rows (FINISHED relative to the interface: `Wip/FarRelationRows5/Joint.lean`, `Collapse.lean`, `Rows.lean`)
+## E. The rows (FINISHED relative to the interface: `Forcing/FarRelationRows/Joint.lean`, `Collapse.lean`, `Rows.lean`)
 
 The Lean proof uses `souslinFree (limitMix J A)`, so the points `Mixed`, small names and small conditions below are not needed.
 What remains is `HasJointIterands` for FP: parts B and C, then `hasJointIterands_of_frees`. The original plan was:

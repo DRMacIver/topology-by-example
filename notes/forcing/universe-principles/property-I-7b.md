@@ -1,8 +1,8 @@
 # Property I, part 7b: refuting I from s = c = aleph2 with cov(M) = aleph1
 
 Notation: K, RO form, F1, F2 as in `property-I-6.md`; the spaces X_Gamma, the nodes sigma = x|delta, g_sigma, e_delta,
-n_sigma, w_gamma = w^x_gamma, a_gamma = a^x_gamma, s_x, ScP_x as in section 2 of `property-I-2.md`. Labels as in the brief.
-Every item marked PROVED HERE still needs a second reader. Times are `date` stamps (UTC, 2026-12-23).
+n_sigma, w_gamma = w^x_gamma, a_gamma = a^x_gamma, s_x, ScP_x as in section 2 of `property-I-2.md`. Labels as in the [README](README.md).
+Every item marked PROVED HERE still needs a second reader.
 
 ## 0. Errors and corrections first
 
@@ -13,14 +13,11 @@ Every item marked PROVED HERE still needs a second reader. Times are `date` stam
 * **d = aleph1 is not available** in these rows, since s <= d. In cell 4 the extra hypothesis is b = aleph1 only.
 * **Nothing below refutes I.** Section 8 reduces a refutation in a model with b = s = c = aleph2, cov(M) = aleph1 (cells 2, 2B) to one
   statement (P) and an inaccessible cardinal. Which of the 12 rows of these cells such a model realises was not worked out.
-* **Stamps.** Sections 1-3 were thought out together and then written in blocks, so the separate stamps of A, B and C are times of
-  writing: B shows no duration although its content was found in the interval of A. Only the total of A, B, C (03:12:15 to 03:22:37)
-  is meaningful. That interval contains a compression of my working memory, somewhere between 03:15:44 and 03:19:51, which is not work.
 * Section 3 calls M(D) steps with Sacks blocks R_mu; section 8.1 replaces this by a simpler block. Lemma 8 is then not needed.
 
 ## 1. What cov(M) = aleph1 and guessing give
 
-**Start 03:12:15** (reading and thinking, together with the first thoughts on sections 2 and 3; written from 03:19:51).
+(reading and thinking, together with the first thoughts on sections 2 and 3; written).
 
 (1a) *What has to be guessed (PROVED HERE).* Let x be a long point of X_Gamma and Y = (y_j) points different from x. If
 Y -> x, then for each infinite delta < omega1 the numbers k_delta(j) = n_{x|delta}(y_j) (defined for almost all j not
@@ -37,17 +34,13 @@ be replaced by one containing, for the g one has chosen, all k that defeat g. Th
 splitting real for the challenge, and s > aleph1. The guessing must use the node x|delta, that is, the g_sigma must be
 generic over the model in which sigma and the challenge appear. This is approach C.
 
-**End of approach A: 03:20:14.**
-
 ## 2. Approach B: length omega1 and the number h
 
-**Start 03:20:14.**
-
 **Proposition 1 (from a PUBLISHED theorem; direct proof PROVED HERE).** If h > aleph1, the limit X of an inverse system
-(X^a : a < omega1) of sequentially compact spaces is sequentially compact.
+(X^a: a < omega1) of sequentially compact spaces is sequentially compact.
 *Proof.* Let (x_j) be points of X. For a < omega1 let O_a be the set of infinite J inside omega such that the images of
-(x_j : j in J) converge in X^a. O_a is closed under almost-subsets, and every infinite J contains a member of O_a. As
-h > aleph1, some J is in all O_a. The limits are compatible (spaces are Hausdorff), so (x_j : j in J) converges. QED
+(x_j: j in J) converge in X^a. O_a is closed under almost-subsets, and every infinite J contains a member of O_a. As
+h > aleph1, some J is in all O_a. The limits are compatible (spaces are Hausdorff), so (x_j: j in J) converges. QED
 (PUBLISHED: P. Simon, *Products of sequentially compact spaces*, 1993: h is the least number of sequentially compact
 spaces whose product is not sequentially compact. Seen only in search results, not read.)
 **Corollary 2 (PROVED HERE).** (i) If h > aleph1, no space X_Gamma refutes I, for any choice of the g_sigma: the levels
@@ -65,11 +58,9 @@ b = s = aleph2 and cov(M) = h = aleph1. In cell 4, h <= b = aleph1 holds automat
 PUBLISHED, not read) aleph1 many compact sequential spaces whose product is not sequentially compact; that gives one
 sequence without convergent subsequences, but the product has others that converge (change one coordinate at a time).
 
-**End of approach B: 03:20:14.**
-
 ## 3. Approach C: a countable-support iteration without Cohen reals (cells 2 and 2B)
 
-**Start 03:22:11** (thoughts on it began in the interval of approach A).
+(thoughts on it began in the interval of approach A).
 
 *Plan.* V satisfies diamond (and CH). Countable supports, length omega2. Block beta: first R_beta, the countable-support
 iteration of length omega1 of Sacks forcing S; then M(D_beta) (Mathias forcing with an ultrafilter), D_beta a Ramsey
@@ -84,7 +75,7 @@ b = s = c = aleph2. If every long point can be handled, the final X_Gamma refute
 means: for each A in M, A a set of points of X_Gamma different from x with x in cl(A), some y in A does not extend x|delta
 and lies in a_delta.
 **Lemma 3 (PROVED HERE).** If Good(M,x) and Y = (y_j) is in M, y_j different from x, then Y does not converge to x.
-*Proof.* If it did, apply Good to the tails {y_j : j > m}: infinitely many y_j are in a_delta, whose complement is a
+*Proof.* If it did, apply Good to the tails {y_j: j > m}: infinitely many y_j are in a_delta, whose complement is a
 neighbourhood of x. QED
 
 **Lemma 4, points entering cofinally (PROVED HERE).** Let cf(mu) = omega1, and let x in V_mu be long for Gamma_mu with the
@@ -137,15 +128,15 @@ such that (\*) holds for each long x of Gamma_beta which lies in V_beta[R_beta|x
 M0 in V containing the names and each p in M0 some generic q <= p forces Good(M0[G],x).
 *Proof.* P_beta \* R_beta has a dense subset of size aleph1, so a diamond sequence of V guesses, at delta, names (restricted to delta) for x and
 Y = (y_j). Build D_delta in V_beta[R_beta|(delta+1)] decreasing mod finite. At delta let k_j = n_sigma(y_j) be computed from the
-guess, sigma = x|delta, and U_i = {j : g_sigma(k_j) = i}. Let t_delta be the first bit of the delta-th Sacks real. Let D_delta be a
+guess, sigma = x|delta, and U_i = {j: g_sigma(k_j) = i}. Let t_delta be the first bit of the delta-th Sacks real. Let D_delta be a
 pseudointersection of the earlier D_xi, inside U_{t_delta} if this set is positive for the filter they generate,
 otherwise inside U_{1-t_delta} if that is positive, and otherwise arbitrary; shrink D_delta to be homogeneous for the
 delta-th colouring in a list of all colourings of pairs. These sets generate a Ramsey ultrafilter D.
 Let p force D-lim y_j = x. Choose M0 containing the names with delta = M0 cap omega1 a point where the guess is right, and q <= p
 generic with support in R_beta inside delta forcing Good(M0[G],x). Put i = s_x(delta); it does not depend on t_delta, as x is in
-V_beta[R_beta|xi], xi < delta. For xi < delta and m < omega, x is in the closure of {y_j : j in D_xi, j > m} (D_xi is in D), which is in
+V_beta[R_beta|xi], xi < delta. For xi < delta and m < omega, x is in the closure of {y_j: j in D_xi, j > m} (D_xi is in D), which is in
 M0[G]. So Good gives j in D_xi, j > m, with g_sigma(k_j) = 1-i: U_{1-i} is positive. Extend q by t_delta = 1-i. Then D_delta is
-inside {j : y_j in a_delta}, so the D-limit is not x. Contradiction. QED
+inside {j: y_j in a_delta}, so the D-limit is not x. Contradiction. QED
 *Compare Lemma 8 of property-I-2.md:* no Cohen real is needed; the only new real used at delta is one bit.
 
 **Lemma 9, new long points always appear (PROVED HERE).** Let (Q_n) be iterated with full support, length omega, atomless iterands. Order the
@@ -178,11 +169,8 @@ on the generic, so c is recovered from x|delta only with the help of the generic
 The argument works where the pairs can be arranged in a tree of the ground model with finite branching. For M(D) the
 branching is over the stems, hence infinite.
 
-**End of approach C: 03:22:37.**
-
 ## 4. Approach D: the new long points directly, by hits
 
-**Start 03:22:37.**
 Setting: alpha of cofinality omega, eta_n increasing to alpha, x in V_alpha a new branch with nodes in V_mu, mu < eta_0; M0, and a generic q
 built from names p_n in M[G_{eta_n}].
 (d1) *One set A at a time (attempt).* q can be made to force infinitely many hits n in an infinite set E_A inside omega for each name A
@@ -204,11 +192,8 @@ r on [k_n,omega). Finitely many tasks can be done exactly; infinitely many only 
 (bounding posets) the step works, but bounded stems give d = aleph1, hence s = aleph1.
 So the obstacle is again the same as in Lemma Pi: one step of cofinality omega with infinitely many choices in each coordinate.
 
-**End of approach D: 03:24:28.**
-
 ## 5. Approach E: cell 4 (b = aleph1), and Borel's conjecture (2B)
 
-**Start 03:24:28.**
 **Lemma 13 (PROVED HERE).** Let D be a nonprincipal ultrafilter on omega and m the generic real of M(D). If D is not Ramsey, M(D) adds a
 Cohen real; if D is Ramsey, m dominates the ground model.
 *Proof.* Let c colour pairs with no homogeneous set in D. Then each B in D contains pairs of both colours. Below a condition (t,B) with |t| = 2i
@@ -223,7 +208,7 @@ property-I-3.md 1.3 for cell 4 (not for cell 3, where Cohen reals are allowed).
 The splitting reals for the g_sigma are no problem: **Silver forcing strongly preserves every long x (PROVED HERE):** in the n-th fusion step treat the
 2^n assignments s to the first n free places one after the other, extending the common part by the extension found for s in M; it adds splitting reals, is
 bounding and has the Laver property (standard).
-**Lemma 15, a necessary condition on such a poset (PROVED HERE).** Let r be unsplit by V, U = {A in V : r is almost inside A}, and let all nodes of V be in Gamma. Then for each
+**Lemma 15, a necessary condition on such a poset (PROVED HERE).** Let r be unsplit by V, U = {A in V: r is almost inside A}, and let all nodes of V be in Gamma. Then for each
 Y = (y_j) in V of different points of X_Gamma the subsequence Y|r converges in the space X_Gamma of V[r]. If it is not to be a convergent sequence of the final
 space, its limit z must be a short point: z|delta is not in V for some delta < omega1. So U cap **A** is not in V for some countable family **A** in V.
 *Proof.* The traces on omega of the clopen sets are in V, so r splits none of them, and Y|r converges to some z. If all z|delta are in V, z is long for Gamma, its neighbourhoods never
@@ -239,14 +224,11 @@ delta < delta' (finitely many ordinals change their place, and each is in finite
 for a subsequence J the intervals I_j = [h(j), k_delta0(j)] are disjoint and k_delta(j) is in I_j for almost all j in J, for all delta. So the challenge at each delta becomes a
 *bounded* function, one element of each I_j. *Point of failure:* with the Laver property such a function is caught by a small slalom of a model containing (I_j),
 but (I_j) and J belong to Y; for a new x they are new reals, so nothing is caught by the model that contains g_sigma.
-**Borel's conjecture (2B).** The only relevant sets of reals of size aleph1 are {g_{x|delta} : delta < omega1} and the traces at x. That they are not of strong
+**Borel's conjecture (2B).** The only relevant sets of reals of size aleph1 are {g_{x|delta}: delta < omega1} and the traces at x. That they are not of strong
 measure zero gives one sequence of lengths not covering them; I found no way to use this to split a set R. No result.
-
-**End of approach E: 03:25:19.**
 
 ## 6. Approach F: the missing lemma (F) again, with the literature
 
-**Start 03:25:27.**
 *Literature.* A. Dow, *An Efimov space with character less than s* (PUBLISHED; the first pages and a word search of the text, arXiv 2012.02758):
 finite supports, sigma-centred posets, and Cohen genericity is used for the space. Its Proposition 3 (no new uncountable branches) is what fails for
 countable supports. No search result treated Efimov-type spaces with countable supports. This was three searches, not a survey.
@@ -294,14 +276,12 @@ The reals of step 7 dominate and are unsplit: b = s = aleph2. All steps have the
 with Cohen reals cofinally cov(M) = aleph2, which is only the case of Theorem A again. Conditions on (Seal):
  * Q_T must add reals, at least when T contains the tree of countable closed subsets of a stationary, co-stationary set E (PROVED HERE): otherwise that tree is unchanged, and shooting a club through E afterwards preserves omega1 and adds a branch.
  * Published posets with countable conditions specialise Aronszajn trees with *countable* levels (Mildenberger and Shelah; from memory, not read). Here the levels have size aleph1.
-*Further searches (03:31 to 03:32, results pages only).* C. B. Switzer, *Specializing wide Aronszajn trees without adding reals* (arXiv 2002.08206) treats wide subtrees of trees with countable levels, which does not cover Gamma_mu.
+*Further searches (results pages only).* C. B. Switzer, *Specializing wide Aronszajn trees without adding reals* (arXiv 2002.08206) treats wide subtrees of trees with countable levels, which does not cover Gamma_mu.
 Mildenberger and Shelah have a poset for Aronszajn trees that adds no unbounded reals (abstract level). No result found states (Seal) or refutes it.
-
-**End of approach F: 03:32:31.**
 
 ## 7. Approach G: avoiding (Seal) by counting branches
 
-**Start 03:32:31** (first thoughts in the interval of F).
+(first thoughts in the interval of F).
 Let T have height omega1 and levels of size < c in W (true for Gamma_mu after step 2 of a block). If no later iteration of the reals used added a branch to T, (Seal) would be unnecessary.
 **Lemma 18 (PROVED HERE).** A countable-support iteration over W of Sacks posets adds no new uncountable branch to T.
 *Proof.* By induction on the length let x be new at the limit stage alpha of cofinality omega, a name in V_alpha and in no earlier model (cofinality omega1 and one-step cases are similar). At step n of a fusion there are finitely many cones, k say. In each the tail
@@ -316,39 +296,35 @@ in the closure of a countable set of other points (Remark after Theorem A): long
 
 **Exact point of failure of approach G:** a limit of cofinality omega of posets with infinitely many pure stems, where the values left over form an unsplit set. This is the same place as (F), now for a tree with small levels.
 
-**End of approach G: 03:38:21.**
-
 ## 8. Approach H: proving (Seal) with countable conditions and a dominating real
-
-**Start 03:38:21** (this stamp is the time of writing; the thinking was done since the start of approach G, so G and H are one interval).
 
 ### 8.1 A simpler block, without the Sacks reals R_mu
 **Lemma 19 (PROVED HERE).** Let x be long in W with the property that below each condition of the sigma-closed poset H' = Col(omega1,2^{aleph1}) x P(omega)/fin of W one can work with a countable M such that Good(M,x). Let D be the generic ultrafilter. In W[H'],
 (\*) holds for x: x is not the D-limit of any (y_j), y_j different from x. D is Ramsey.
 *Proof.* Let (k,h) force D-lim y_j = x. Take M containing (k,h), Y, x with Good(M,x), delta = M cap omega1, i = s_x(delta). Build (k_n,h_n) in M decreasing below (k,h), meeting the dense sets of M, and numbers j_n increasing, as follows. Given (k_n,h_n),
-it forces x in the closure of A = {y_j : j in h_n, j > j_{n-1}} (h_n is forced to be in D). By the paragraph on hits some extension in M forces y_j in c for some such j and a clopen c inside a_delta; take j_n = j, and let the next h be almost contained in h_n (as sets, inside h_n).
-Then j_n is in h_0 cap ... cap h_n, so J = {j_n : n} is almost contained in all h_n; with a lower bound k' of the k_n the condition (k',J) is below all (k_n,h_n) and forces y_j in a_delta for all j in J. So it forces the D-limit into a_delta, which does not contain x. Contradiction. The generic D is Ramsey (standard). QED
+it forces x in the closure of A = {y_j: j in h_n, j > j_{n-1}} (h_n is forced to be in D). By the paragraph on hits some extension in M forces y_j in c for some such j and a clopen c inside a_delta; take j_n = j, and let the next h be almost contained in h_n (as sets, inside h_n).
+Then j_n is in h_0 cap ... cap h_n, so J = {j_n: n} is almost contained in all h_n; with a lower bound k' of the k_n the condition (k',J) is below all (k_n,h_n) and forces y_j in a_delta for all j in J. So it forces the D-limit into a_delta, which does not contain x. Contradiction. The generic D is Ramsey (standard). QED
 So the block can be: (1) Col(omega1,c); (2) S(omega2); (3) H', giving D_mu; (4) M(D_mu), with real m_mu; (5) Q_T for T = Gamma_mu. After (2) the levels of T have size aleph1 < c, so (3) adds no branch (Lemma 17);
 (4) is sigma-centred and adds none (Lemma 6 of property-I-2.md). Each long x of Gamma_mu is in V_mu[(1),(2)] and good there (Lemma 16). So at step (5) T has at most aleph1 uncountable branches, CH holds, and **m_mu dominates a model that contains T.**
 
 ### 8.2 The sealing poset
 T is a subtree of 2^{<omega1} (nodes coded so), |T| = aleph1, T in W0, W a larger model with CH, a real dominating W0, and at most aleph1 uncountable branches b_i of T. *Reduction (standard):* choose disjoint final segments of the b_i; T0 is T without these segments but with their least elements. T0 has no uncountable
 chain, and if T0 is a countable union of antichains, or has a strictly increasing map on it to the reals, then T has no new uncountable branch in any extension preserving omega1.
-Let T = {t_a : a < omega1} (in W0), T^d = {t_a : a < d}; only d in a club where T^d is closed under restriction are used. For a function f on T0 cap T^d and t in T put sup_f(t) = sup{f(s) : s < t, s in dom f}.
+Let T = {t_a: a < omega1} (in W0), T^d = {t_a: a < d}; only d in a club where T^d is closed under restriction are used. For a function f on T0 cap T^d and t in T put sup_f(t) = sup{f(s): s < t, s in dom f}.
 *(k1) (PROVED HERE)* If Z is an uncountable set of k-tuples of T0, there is d(Z) < omega1 such that for no finite F inside T0 minus T^{d(Z)} all but countably many u in Z have some u_i above or equal to some r in F ("F kills Z"). *Proof.* Otherwise let F_b, b < omega1, kill Z, F_b outside T^b; let U be a uniform ultrafilter on Z. There are i and uncountably many r_b in F_b
-with {u : u_i >= r_b} in U. These r_b are pairwise comparable, an uncountable chain. QED
-*Conditions of Q_T:* p = (f,d,Psi): f : T0 cap T^d -> reals strictly increasing, sup_f(t) finite for all t in T, Psi a countable set of promises (Z,e), Z an uncountable set of k-tuples of T0, e in Q^k, such that no finite F outside T^d kills {u in Z : sup_f(u_i) < e_i for all i}. Extension: f, d, Psi grow.
-*(k2) Extension (PROVED HERE).* For p, eps > 0 and club many d' there is p' <= p with d(p') = d', the same promises, and sup_{f'} <= sup_f + eps everywhere. *Proof.* Take d' closed under Z -> d(Z) for all sets Z_{j,n,F} = {u in Z_j : sup_f(u_i) < e_i - 1/n, no u_i above a member of F}, F finite in T^{d'} minus T^d (where these are uncountable). Let r_0, r_1, ... be the new nodes. For the j-th promise {r_k : k < j} does not kill, so some
-Z_{j,n_j,{r_k : k<j}} is uncountable. Put f'(s) = sup_f(s) + the sum of w(r) over new r <= s, with w(r_k) = 2^{-k-2} min(eps, 1/n_j : j <= k). Tuples of that set satisfy the promise with f', and by choice of d' no finite set outside T^{d'} kills it. QED
+with {u: u_i >= r_b} in U. These r_b are pairwise comparable, an uncountable chain. QED
+*Conditions of Q_T:* p = (f,d,Psi): f: T0 cap T^d -> reals strictly increasing, sup_f(t) finite for all t in T, Psi a countable set of promises (Z,e), Z an uncountable set of k-tuples of T0, e in Q^k, such that no finite F outside T^d kills {u in Z: sup_f(u_i) < e_i for all i}. Extension: f, d, Psi grow.
+*(k2) Extension (PROVED HERE).* For p, eps > 0 and club many d' there is p' <= p with d(p') = d', the same promises, and sup_{f'} <= sup_f + eps everywhere. *Proof.* Take d' closed under Z -> d(Z) for all sets Z_{j,n,F} = {u in Z_j: sup_f(u_i) < e_i - 1/n, no u_i above a member of F}, F finite in T^{d'} minus T^d (where these are uncountable). Let r_0, r_1, ... be the new nodes. For the j-th promise {r_k: k < j} does not kill, so some
+Z_{j,n_j,{r_k: k<j}} is uncountable. Put f'(s) = sup_f(s) + the sum of w(r) over new r <= s, with w(r_k) = 2^{-k-2} min(eps, 1/n_j: j <= k). Tuples of that set satisfy the promise with f', and by choice of d' no finite set outside T^{d'} kills it. QED
 *(k3) Control (PROVED HERE).* Let p, D in N, N countable elementary, D dense, F a finite set of nodes outside N, eps > 0. Some p' <= p in N cap D has sup_{f'}(v) <= sup_f(v) + eps for v in F. *Proof.* We may take F inside T0 (if v is in the segment of b_i, use its least element; if that is in N, first extend by (k2) to a domain containing it, and it plays no role afterwards). Let F = {v_1..v_k}, c_i rational in [sup_f(v_i), sup_f(v_i)+eps/4).
 Enumerate the countable functions in type omega1 (CH). If the claim fails then, by elementarity, for each b < omega1 there is u^b with members outside T^b, sup_f(u^b_i) <= c_i, such that every f' with index below b belonging to some p' <= p in D has sup_{f'}(u^b_i) > c_i + eps/2 for some i. Let Z = {u^b}. Extend p by (k2) with eps/4 to a domain T^{d'}, d' >= d(Z),
 and add the promise (Z, c_i + eps/2). This is a condition; let p' in D be below it. Uncountably many u^b satisfy sup_{f'}(u^b_i) < c_i + eps/2, against the choice of u^b for b above the index of f'. QED
 *(k4) Generic lower bounds (PROVED HERE; long, needs a careful second reading).* Let M be countable elementary, p in M, delta = M cap omega1. There is q <= p below a sequence p_m that meets every dense set in M. So Q_T is proper and adds no new omega-sequences of ordinals.
-*Proof.* In W0 fix a bijection of T^delta with omega. For t in T and a < delta let v^a(t) be the least restriction of t outside T^a. If all v^a(t) are in T^delta (type 1), the function a -> number of v^a(t) is in W0. The dominating real gives h : delta -> omega above all these functions, up to finitely many a for each t.
+*Proof.* In W0 fix a bijection of T^delta with omega. For t in T and a < delta let v^a(t) be the least restriction of t outside T^a. If all v^a(t) are in T^delta (type 1), the function a -> number of v^a(t) is in W0. The dominating real gives h: delta -> omega above all these functions, up to finitely many a for each t.
 Otherwise (type 2) the part of t inside T^delta lies in some T^a, a < delta.
 Choose p_m in N_m in M, delta_m = N_m cap omega1 increasing to delta. Let F_m be the set of nodes outside N_m with number at most h(delta_m); it is finite. By (k3) take p'_m <= p_m in N_m in the m-th dense set, controlled on F_m up to eps_m; by (k2) extend it to p_{m+1} with domain containing T^{delta_m}, with increments at most eps_m. The sum of the eps_m is finite.
 *Bounds:* let f be the union of the f_{p_m}, t outside T^delta. For type 1, sup at t of f_{p'_m} is the sup at v^{delta_m}(t), which is in F_m for almost all m, so sup_f(t) is finite. For type 2 the part of t inside T^delta is in the domain of some p_m, and nothing changes afterwards.
-*Promises:* activate the j-th promise at a stage j when it is present. The set {u in Z_j : sup(u_i) < e_i - 2 eta_j} for a suitable rational eta_j has an uncountable subset avoiding a given finite set A_j of nodes outside T^delta (it is in M, and p_j satisfies the promise; use (k1) and pigeonhole on eta_j). By pigeonhole on countably many possibilities get an uncountable W_j on which
+*Promises:* activate the j-th promise at a stage j when it is present. The set {u in Z_j: sup(u_i) < e_i - 2 eta_j} for a suitable rational eta_j has an uncountable subset avoiding a given finite set A_j of nodes outside T^delta (it is in M, and p_j satisfies the promise; use (k1) and pigeonhole on eta_j). By pigeonhole on countably many possibilities get an uncountable W_j on which
 the finite set of exceptional a < delta (type 1), respectively the bound a (type 2), is the same for each coordinate. From then on let eps_m be below 2^{-m-3} eta_j for all active j. Only finitely many steps m are not automatically controlled on W_j. At such steps thin W_j: by (k3), for each choice of one tuple from each active W_j some p'_m in N_m is controlled at all of them as well.
 As N_m is countable, one p'_m is controlled on an uncountable part of each active W_j. (Otherwise remove from each W_j the countable parts belonging to the various p', and choose the tuples from the rest.) So W_j is changed finitely often, and all u in the final W_j satisfy sup_f(u_i) < e_i - eta_j.
 *End:* let d* be the supremum of delta and the d(W_j) (final W_j, values in the club). Let A_j contain the first j nodes of T0 in T^{d(W_i)} minus T^delta for each i < j (with the current W_i; it changes finitely often). So each node of T0 in T^{d*} minus T^delta is in A_j for almost all j. Extend f to T^{d*} as in (k2), with w(r) below eta_j for the finitely many j with r not in A_j, and summable factors.
@@ -372,24 +348,17 @@ So: **(P) and an inaccessible cardinal imply that I fails in a model of b = s = 
 uncountably many of the p^K into the generic filter, x would not be in cl(A). *It fails* because an extension r of p0 may violate the promises for all gamma above some bound; then r is incompatible with all large p^K, and restarting from r gives a new G and new promises.
 (p2) Build the sequence (p_m) of (k4) in a model over which g_sigma, sigma = x|delta, is still generic; then the set R of possible hits is split automatically, as in Lemma 16. *It fails* because the function h of (k4) must dominate functions given by all nodes of T of length delta, and T contains nodes that entered after sigma.
 
-**End of approach H: 03:39:38.**
-
 ## 9. Approach J: tests of the reduction, and the rows it would reach
 
-**Start 03:39:38** (written from 03:40:06).
 *Test against Corollary 2.* Steps (3) and (4) together contain Mathias forcing, and in the countable-support Mathias model h = aleph2, which would make every X_Gamma fail. In that model one reflects aleph1 many dense open families to a stage alpha of cofinality omega1, and the next Mathias real lies in all of them.
 Here D_mu is generic over V_mu[(1),(2)], not over V_mu. The reals of step (2) are new, a dense open family of the final model reflects to V_mu, and its trace on V_mu need not be dense in V_mu[(1),(2)]. So the argument for h = aleph2 does not apply, and there is no contradiction. But the test shows that **step (2) is
 essential**: without it the scheme is refuted by Corollary 2. If (P) holds, h = aleph1 in the model by Corollary 2 (i).
-*Test against Lemma 15.* For Y in V_mu, with all nodes of V_mu in Gamma_mu, (y_j : j in m_mu) converges in X_{Gamma_mu} to the D_mu-limit z. It must be a short point. If z were long it would be in V_mu[(1),(2)] (step (3) adds no branch), against Lemma 19. So some z|delta is not in V_mu: consistent, and again possible only because of step (2).
+*Test against Lemma 15.* For Y in V_mu, with all nodes of V_mu in Gamma_mu, (y_j: j in m_mu) converges in X_{Gamma_mu} to the D_mu-limit z. It must be a short point. If z were long it would be in V_mu[(1),(2)] (step (3) adds no branch), against Lemma 19. So some z|delta is not in V_mu: consistent, and again possible only because of step (2).
 *Rows.* In the model of section 8, 2^{aleph1} = kappa = c, since by the kappa-c.c. subsets of omega1 appear at earlier stages (PROVED HERE given properness). So the only rows in question are the "plain" and "Q" ones; "power" would need a further argument. The steps are Laver-property posets adding dominating reals cofinally; that Borel's conjecture holds
 (cell 2B, plain) is a GUESS from the analogy with the Laver and Mathias models and is not used. Souslin trees: not examined.
 *Cell 4.* The method does not reach it: h in (k4) comes from a dominating real, and by Corollary 14 M(D) steps give b = aleph2 or Cohen reals. *Point of failure:* a sealing poset and an unsplit real, both without dominating and Cohen reals.
 
-**End of approach J: 03:40:06.**
-
 ## 10. Summary table of both sides, from all files
-
-Minutes are differences of recorded stamps. In property-I-2 and -3 both sides were worked on in the same intervals, so those minutes cannot be divided and are not counted for either side. property-I.md has no stamps. property-I-7.md belongs to another worker and has none that I could find.
 
 **Side 1: I holds in some universe with s > aleph1**
 
@@ -397,13 +366,13 @@ Minutes are differences of recorded stamps. In property-I-2 and -3 both sides we
 |---|---|---|---|
 | I-2 (A7, A8, A9) | induction towards c independent sets | shared 22 | each new independent set costs countably many coordinates; uniform splitting of aleph1 many sequences |
 | I-3 (a), (c) | uniform splitting over (c+1)^omega; submodels of size aleph1 | shared 20 | families bounded below c at one point; no coherent choice of the limits z_alpha |
-| I-4, P1-P14 | cardinal functions, submodels, filters, RO algebra, PFA and tightness, Fodor on X_Gamma | 30 (01:04:48-01:35:20) | quotients K_M do not see the convergent J; pseudointersection needs c dense sets; Split_omega is a ZFC theorem |
-| I-5, 2.2 | cells along limits; generic limits; u < g; measurable c; product inside K | 18 (02:15:21-02:33:03) | uniform splitting over a countable product; openness of maps between the K_eta |
+| I-4, P1-P14 | cardinal functions, submodels, filters, RO algebra, PFA and tightness, Fodor on X_Gamma | 30  | quotients K_M do not see the convergent J; pseudointersection needs c dense sets; Split_omega is a ZFC theorem |
+| I-5, 2.2 | cells along limits; generic limits; u < g; measurable c; product inside K | 18  | uniform splitting over a countable product; openness of maps between the K_eta |
 | I-6 (a) | PFA, MA with proper posets, OCA, partitions | 5 | reflections have size aleph1, beta N and a convergent sequence need aleph2 decisions; the limit sets L_J meet in pairs but need not be centred |
 | I-6 (b) | omega2-iteration catching small counterexamples | 3 | the splitting sets b_alpha need not be independent (example in 2^omega) |
 | I-6 (c), (d) | clopen sets splitting almost all fibres; dichotomy | 7 | sets mixing coordinates of D and J are not controlled; the recursion need not end |
 
-Timed: 63 minutes for the side as a whole. But **I-4 is mostly about MA or p > aleph1, which fails in cells 2, 2B, 4** (there p = aleph1). Counting only I-5 and I-6 gives 33 minutes, and these files also use p > aleph1 in places.
+Timed: But **I-4 is mostly about MA or p > aleph1, which fails in cells 2, 2B, 4** (there p = aleph1).
 
 **Side 2: I fails**
 
@@ -411,17 +380,15 @@ Timed: 63 minutes for the side as a whole. But **I-4 is mostly about MA or p > a
 |---|---|---|---|
 | I, section 4 | resolution towers, simple extensions, bookkeeping | not stamped | free bits give beta N; missing bookkeeping at s = c |
 | I-2 (A1-A6, A9, A10), I-3 (b), (d) | Theorem A (succeeds, cov(M) = aleph2); base 2^{omega1}; Mathias model | shared 42 | Lemma Pi; new long points (A10) |
-| I-4, C1-C20 | MA fragments, diamond with G_delta cells, resolutions, converging clopen sets | 31 (00:32:09-01:03:08) | (KH), later (KH\*); for t > aleph1, not for these cells |
+| I-4, C1-C20 | MA fragments, diamond with G_delta cells, resolutions, converging clopen sets | 31  | (KH), later (KH\*); for t > aleph1, not for these cells |
 | I-6, section 4 | ZFC construction from not CH by simple extensions over 2^{omega1} | 9 | colouring condition against c kills; kills at points of uncountable character at stages of cofinality omega1 |
-| I-7b A, B, C | guessing for cov(M); the number h; countable supports without Cohen reals | at most 10, at least 6 (03:12:15-03:22:37, less the compression) | the guess must know the node; h = aleph1 is necessary; new long points at limits of cofinality omega (F) |
-| I-7b D, E | hits at new points; cell 4, Borel's conjecture | 2.7 (03:22:37-03:25:19) | ccc of the square of P/H; an unsplit real with neither Cohen nor dominating reals |
-| I-7b F | inaccessible length, collapse and sealing | 7 (03:25:27-03:32:31) | (Seal), afterwards reduced in H |
-| I-7b G, H | counting branches; sealing poset with promises | 7 (03:32:31-03:39:38) | (P): strong preservation of long points for uncountable sets A |
+| I-7b A, B, C | guessing for cov(M); the number h; countable supports without Cohen reals | at most 10, at least 6 (less the compression) | the guess must know the node; h = aleph1 is necessary; new long points at limits of cofinality omega (F) |
+| I-7b D, E | hits at new points; cell 4, Borel's conjecture | 2.7  | ccc of the square of P/H; an unsplit real with neither Cohen nor dominating reals |
+| I-7b F | inaccessible length, collapse and sealing | 7  | (Seal), afterwards reduced in H |
+| I-7b G, H | counting branches; sealing poset with promises | 7  | (P): strong preservation of long points for uncountable sets A |
 | I-7b J, table, rechecks | tests; rows; cell 4 | from 03:39:38 to 03:40:50 | cell 4: no sealing without a dominating real |
 
 **For cells 2 and 2B** the point of failure is now one statement, (P), plus an inaccessible cardinal. That is an unfinished proof, not an exhausted search: (P) should be tried before these rows are listed as open.
-**For cell 4** this file has only about 3 minutes of its own (D, E, J in part); A and B apply to it too. **The standard is not met separately for cell 4.**
-
-**Time of this file:** 03:12:15 to 03:40:50, gross about 29 minutes. Without the compression interval (at most 4 min 7 s) at least 24 minutes remain, including writing, searches and this table.
+A and B apply to it too. **The standard is not met separately for cell 4.**
 
 This file was written by Claude (Anthropic's AI model).

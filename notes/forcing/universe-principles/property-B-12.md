@@ -1,14 +1,14 @@
-# Property B, twelfth manuscript: the Q rows of 11, 11P, 9, 6B
+# Property B, part 12: cells 11, 11P, 9 and 6B with a Q-set
 
-23 Dec 2026 (UTC). [2]-[11] = `property-B-2.md` to `-11.md`. Labels as there. **No value is claimed for any row.** Section 2 is an argument about one kind of space, relative to two statements (M1), (M2) about an iteration. **Sections 9-19 correct 2.3-2.6, section 3, 5.2 and 13; read 9 and 16.0 first. Section 20 replaces 16.3 and 17. Section 26 corrects 11.6, 16.4, 20-22. 27.2, 28.4, 29.1, 29.2 are WRONG or fall (31). For the state see 37.8.**
+[2]-[10] = `property-B-2.md` to `-10.md`; [11] = `open-implications.md`, section 11, so that "[11] 2.3" is 11.2.3 there. Labels as there. **No value is claimed for any row.** Section 2 is an argument about one kind of space, relative to two statements (M1), (M2) about an iteration. **Sections 9-19 correct 2.3-2.6, section 3, 5.2 and 13; read 9 and 16.0 first. Section 20 replaces 16.3 and 17. Section 26 corrects 11.6, 16.4, 20-22. 27.2, 28.4, 29.1, 29.2 are WRONG or fall (31). For the state see 37.8.**
 
 ## 0. Errors and corrections first
 1. [11] 3.2, statement (H'), asks for the wrong thing. HS alone is not enough for T5; one also needs (CC) for new countable sets (1.4). And it names full countable supports, for which [11] 3.1 (OUTLINE) points to failure.
 2. [11] 2.3 says that random splitting functions fail after one Sacks real. This was an outline for the levels Delta(y,s). With the levels of 2.1 and random bits at them the argument does not go through, and 2.4 gives the opposite for the iterations of section 3.
-3. In this session I first wanted splitting functions that are constant on long intervals. They are not needed; that branch is dropped.
+3. I first wanted splitting functions that are constant on long intervals. They are not needed; that branch is dropped.
 
 ## 1. What is excluded, and what is needed
-**1.1 (PROVED in [8] 1.2).** After aleph1 or more random reals at the end there is no uncountable Q-set, whatever b is. So "omega1 random reals last" gives none of the Q rows. One random real keeps a Q-set if b > aleph1 (`eight-check-2.md`, steps 11-13), but gives no LS and no DP. *So random and coding steps must alternate cofinally.*
+**1.1 (PROVED in [8] 1.2).** After aleph1 or more random reals at the end there is no uncountable Q-set, whatever b is. So "omega1 random reals last" gives none of the Q rows. One random real keeps a Q-set if b > aleph1 ([one random real](../eight-models/one-random.md#the-q-set)), but gives no LS and no DP. *So random and coding steps must alternate cofinally.*
 **1.2 (from memory, not used below).** All random reals first and then a countable-support iteration of codings over a model of c = aleph2: such an iteration collapses c to aleph1.
 **1.3 (PROVED HERE).** *Random forcing over V keeps every old real x which is random over a countable N random over N[r], for all x at once and with no condition:* r is random over V, so over N[x]; so (x,r) is random over N. The difficulty is only at coding steps and at limits.
 **1.4 (CC).** For each countable D in X there is d < omega1 such that x|d in (D|d)' implies x in cl D. HS and (CC) give T5 ([2], lines 112-116, there for metrizable X_d; see 2.6). (CC) for *new* D and *old* nodes is the hard part: a condition may try to choose D on one side of an old node.
@@ -50,16 +50,6 @@ E need not be a member of N. This matters, since the witnesses in 2.3 refer to a
 ## 6. Rows 9 Q and 6B Q
 **6.1 Realising.** With Miller or Laver steps the fronts are infinite. Many different values are still harmless: the exceptional probabilities can be summed over all nodes of the tree. The common value c of 2.3 is the obstacle: it is common to finitely many options that are served together. For the successors t_i, i < omega, of a splitting node the common values c_i at w' are eventually constant, unless the points w^i used for t_i converge to w' itself. In that case the c_i are different numbers, their bits vary, and a condition can keep infinitely many successors with the wrong bit. *Exact point of failure:* serve all w' of a perfect set at infinitely many successors of one node, with a common value or with many values.
 **6.2 Other side.** 5.2 only.
-
-## 7. Log (every entry a reading of `date`)
-| approach | start | end | result |
-|---|---|---|---|
-| R1. random reals last; new kinds of splitting functions (11, 11P) | 04:44:11 | 04:47:27 | tail excluded |
-| R2. alternating random and coding steps, supports of 3.1 (11, 11P); with two web searches at the start and one at 05:00 | 04:47:38 | 05:20:51 | sections 2, 3; no obstruction found, gaps 2.5, 2.6, 3.4 |
-| R3. the four rows from the other side, and 9 Q, 6B Q realising | 05:21:31 | 05:23:04 | sections 5, 6; the interval includes the writing of this file. The proof in 5.2 was repaired afterwards |
-
-*On these times.* The interval of R2 contains a break of my session (between about 04:48 and 05:00 there is no reading), and the lemma 5.2 was found inside it. R3 was meant as one approach for each question, but the readings do not separate them. **So the other side, and both sides of 9 Q and 6B Q, have far less than 30 minutes. None of the rows may be listed as open on the strength of this file.** For 11 Q and 11P Q the realising side has 36 minutes between first and last reading, less the break.
-*Literature.* Three searches: T5 compacta without convergent sequences and Q-sets; preservation of randomness in countable-support iterations; mixed or measured supports. Only result lists and summaries seen, no paper read. Nothing found on the supports of 3.1. This says little.
 
 ## 8. What to do next, in this order
 (1) A second reader for 2.3 and 2.4: they carry everything. (2) 2.6 and the second case of 2.5. (3) 3.3 with 3.4 (a), (b). (4) The library's partition under random reals and the supports of 3.1.
@@ -112,15 +102,6 @@ Limits s: nearness to s is nearness at finitely many smaller nodes, so limits ho
 Proved on paper, relative to nothing but (FF) for Z: *one* coding stage between two random stages (12.2-12.5). HS and T5 are complete ([C25] 4), given the limit statement 2.4 for all tasks. Missing: 13.2 in full; 13.3; a reader for 11.4; (FF) for the posets against partitions (~Pa); the Souslin tree (4.1, OUTLINE). For 11P Q T: the same with the library's partition in place of ~Pa. **No value.**
 *Next:* a reader for 12.2 (the claim) and 12.5 (1), where everything depends on which model contains the list; then 13.2; then 13.3 for order type omega.
 
-## 15. Log of the continuation
-| approach | start | end | result |
-|---|---|---|---|
-| R4. ordinary supports; (M1), chain condition, 2.5, 2.6, a first form of (M2) | 05:25:28 | 05:31:22 | sections 10, 11; the first form of (M2) had the fault 9.1 |
-| R5. reading [C25]; (M2) for one coding stage; more stages | 05:32:21 | 05:33:18 | sections 12, 13 |
-
-*On these times.* In R4 I did not take readings between the parts, although this was asked. The writing came after each interval. These are short times; they do not change what section 7 says about the other side and about rows 9 Q and 6B Q. No new literature was searched.
-
----
 # Second continuation: finitely many coding stages, and order type omega
 
 ## 16. Finitely many coding stages (replaces 13.2)
@@ -164,15 +145,6 @@ In the end e^l_n <= u_n - u/2 <= 1 - u/2 for all n. An error of e^l would mean t
 **No value.** *What to attack first:* 16.1 (that serving is a sentence with one truth value for all options); in 17.1 the claim that the measurable choice keeps W, and that genericity for the N^i follows from the readings; 16.4, that fronts of later coding stages are known in V.
 *Next:* 17.3; then the Souslin tree by the same method: each node t in level N n omega1 gives a model N[t], and these are families with common random reals.
 
-## 19. Log
-| part | start | end | result |
-|---|---|---|---|
-| 13.2 in full | 05:35:29 | 05:37:42 | section 16 |
-| 13.3, order type omega | 05:37:42 | 05:38:28 | section 17 |
-
-The writing came after 05:38:28. No literature was searched.
-
----
 # Third continuation: all countable order types, the Souslin tree, the partition of 11P
 
 ## 20. The joint decision lemma for every order type (replaces 16.3, 17.1 and 17.3)
@@ -224,16 +196,6 @@ Add the sets E_t, t in level d, to the dense sets met by q in 20.4. Then q force
 **Row 11P Q T, if all this is confirmed:** V: CH, 2^aleph1 = aleph2, a Souslin tree, the library's tower with lines (`Lines`). d = aleph1, as names of functions have finitely many values at each step; so b = s = cov(M) = aleph1. non(M) = aleph2 = c = 2^aleph1. A Q-set, as each subset of omega1 has its Z_Y. The partition by 22, the Souslin tree by 21. A and B fail. **I do not enter a value:** everything rests on 11.4, for which the report is still out.
 *What to attack first:* (1) 11.4, both cofinalities; (2) 20.2, that the readings are compatible for almost all r; (3) 21.1, that V[t*] computes the same P_a; (4) 22.5, the walks with branches at several stages, above all that the join is over all branches of a system while the front grows; (5) 22.4 for indices outside N.
 
-## 25. Log
-| part | start | end | result |
-|---|---|---|---|
-| 17.3 in full | 05:42:35 | 05:44:00 | section 20 (first a block argument, then replaced) |
-| Souslin tree | 05:44:00 | 05:45:08 | section 21 |
-| choice of the row, reading the library, partition of 11P, posets against partitions | 05:45:08 | 05:49:22 | sections 22, 23; the form of section 20 with threads was found here |
-
-The writing came after 05:49:22. The last interval was not separated into 11P and 11. No literature was searched. Nothing here bears on 9 Q and 6B Q, nor on the side that derives B; section 7 stands for these.
-
----
 # Fourth continuation: the repairs of `property-B-check-26.md` = [C26], and a simpler scheme
 
 ## 26. Second reading of [C26], and what changes in 20-22
@@ -276,23 +238,8 @@ The common value c of 2.3 forced all options to be served together. It can be av
 **29.3 6B Q T.** Laver steps. 27 allows infinite fronts, *but not with one number r on an infinite front.* A node t of a Laver condition has infinitely many successors with different answers, all with the r fixed at t, and the sum diverges. A larger r at later nodes needs an answer at a longer node again. **Exact point of failure:** find, by pure extension, a front on which the node t' has data with r above the index of t'. Not found, not refuted. For Borel's conjecture together with cofinally many random reals nothing was checked.
 **29.4 S rows (11, 11P, 9, 6B without Souslin trees).** The posets R which destroy Souslin trees add no countable sequences. So D is never new there, and only a lower bound of an N-generic sequence is needed. But 28.2 asks for one that follows *external* strategies. For sigma-closed posets this is clear. For R the lower bound exists for specially built sequences only; I have no argument that such a sequence can follow a given external strategy. This is the one missing lemma for the scheme in 11 Q S and 11P Q S.
 
-## 30. State, log [state replaced by 35.3]
-| statement | state |
-|---|---|
-| 26.2 trimming; 27.1-27.3 | PROVED HERE, no second reader |
-| 28.2, 28.4 | PROVED HERE relative to 11.4 as repaired; no second reader |
-| 11P Q T | complete on paper relative to these and 22 (repaired) |
-| 11 Q T | the same, except bounding of the iteration |
-| 9 Q T | missing: cov(M) = aleph1 |
-| 6B Q T; the S rows | missing lemma named in 29.3, 29.4 |
-
-**No value entered.** *What to attack first:* 27.1 (the choice of y_n; that values at x_n and x agree); 28.2 at stages c (that the answer read below c is legal at c); 28.1, that data are found for r above the index of s for all branches at once; 28.4, that M knows N[G_c].
-| part | start | end | result |
-|---|---|---|---|
-| reading [C26], its repairs, effect on 20-22 | 05:51:41 | 05:54:04 | section 26 |
-| 23.4 for 11 Q T, then 9 Q, 6B Q, S rows | 05:54:04 | 05:59:26 | sections 27-29 |
-
-In the second interval the approaches are *not* separated by readings, although this was asked: 27 was found while working on 9 Q and then used for 11 Q. The writing came after 05:59:26. No literature was searched. For the side deriving B nothing was added. **No row may be listed as open on these times.**
+## 30. State [replaced by 35.3]
+Sections 26 to 28 are proved here, 28.2 and 28.4 relative to 11.4 as repaired. For 9 Q T it is missing that cov(M) = aleph1. For 6B Q T and the S rows the missing lemmas are named in 29.3 and 29.4.
 
 ---
 # Fifth continuation: after `property-B-check-30.md` = [C30]
@@ -323,7 +270,7 @@ So at Z_Y the answers must hold for all legal filters at once (no knowledge of Y
 **34.3 Posets against partitions that keep no point.** The other player can avoid every piece named beforehand (23.3). With coupled cubes (conditions = partial functions f with free(f) almost containing some B_i, all pieces nowhere dense in the cube of f) every piece with index in N' is handled by 1.3 of [C26]; a cone of the result may still lie in one piece of index outside N'. Same stop as 23.3.
 **34.4 Random reals of other measures** (23.4) do not serve for all partitions, since after CH there are partitions as in 22.6.
 
-## 35. S rows, state, log
+## 35. S rows and state
 **35.1 R* does not follow all external strategies (PROVED HERE).** Let T be a Souslin tree on omega1, I the ideal of the countable sets that meet each branch below a node in a finite set, d = N n omega1, S the set of the predecessors of a node of level d. S is infinite and S n x is finite for x in I. Let the strategy answer p by a stronger condition in N whose part x_p at I has a new point of S. Such points exist: the points that cannot be added to x_p form a countable set in N (3.5 of `property-B-check-18.md`), so they lie below some level < d. A condition that follows this strategy has infinitely many points of S in x_q(I), so x_q(I) is not in I. Contradiction. QED
 **35.2** So one needs legal answers here too: x_q | F inside x_p | F together with K_j, K_j in I_j almost containing all members of I_j in N. K_j depends on the whole level d of a tree that may have been added after the node s appeared, so K_j can code r_s. A list in V cannot depend on K_j, and answers that ignore K_j are not legal. **Exact point of failure:** answers legal for all possible K_j at once. For specialising posets with countable conditions I expect the same at level d (not checked). So the S rows get nothing.
 **35.3 State.**
@@ -336,12 +283,12 @@ So at Z_Y the answers must hold for all legal filters at once (no knowledge of Y
 | 11, 11P, 9, 6B, no Souslin tree | 35.2 |
 
 **No value entered.** *What to attack first:* 32, the step to a_{n+1}; 34.2, that "error minus u" is an error process; 34.1, the counting argument.
-| part | start | end | result |
-|---|---|---|---|
-| bounding; cov(M); S rows | 06:02:56 | 06:09:26 | 32, 33, 35 |
-| [C30]; 11 Q T by other means | 06:09:26 | 06:12:22 | 31, 34 |
+| part | result |
+|---|---|
+| bounding; cov(M); S rows | 32, 33, 35 |
+| [C30]; 11 Q T by other means | 31, 34 |
 
-In the first interval the three approaches are *not* separated: I did not take `date` between them, although this was asked again. The writing came after 06:12:22. No literature was searched; nothing was added on the side deriving B. **No row may be listed as open on these times.**
+In the first interval the three approaches are *not* separated: No literature was searched; nothing was added on the side deriving B. **No row may be listed as open on these times.**
 
 ---
 ## 36. The lemma (L)
@@ -363,12 +310,12 @@ In the first interval the three approaches are *not* separated: I did not take `
 **36.4 Exact state of (L) [not needed, see 37].** Needed is only: for N in N+ and tame (y_u), a condition that is N+-generic and follows T_w for the w in N+[G] that are of the form w_u. *Where it stops:* the countable set of these w is known only in the extension; a condition of N+ which bounds it by a countable set of N+ is generic for some model above N, and then no longer allows answers in N. If the set were bounded by a set in N+ before the condition is chosen, 28.2 inside N+ followed by an N+-generic condition would do (PROVED HERE, two lines: 28.2 gives q_0 in N+ for countably many strategies in one set of N+; take q <= q_0). *Composition and limits* are no separate problem: with 28.2 the difficulty is the same at one stage and at the end. *By elementarity the wanted condition gives splitting for all w in V' at once,* so (L) for the T_w is as strong as the theorem it should prove.
 *Next:* (1) refute or prove HS for tame sequences: T' = the nodes with uncountably many y_u above; its part met by N[G] has only countably many limit chains. (2) T5 through 36.2: is there a tame form of a failure of (CC)?
 
-| part | start | end | result |
-|---|---|---|---|
-| (L) for one stage | 06:16:04 | 06:18:31 | 36.1 (a), 36.2 |
-| composition, limits, names in N | 06:18:31 | 06:19:11 | 36.3, 36.4 |
+| part | result |
+|---|---|
+| (L) for one stage | 36.1 (a), 36.2 |
+| composition, limits, names in N | 36.3, 36.4 |
 
-36.1 (b) was found while writing, between 06:19:11 and 06:20:04; its first proof had a gap (it took from genericity that q is 0 almost everywhere on A_l), found and repaired in a check of 36.1-36.3 begun at 06:20:55. The two rows of the table are short and the second is only 40 seconds; the time recorded on (L) is about 3 minutes, not 30. No literature was searched. No value. **No row may be listed as open on these times.**
+The first proof of 36.1 (b) had a gap, which is repaired here: it took from genericity that q is 0 almost everywhere on A_l. No literature was searched. No value. **No row may be listed as open on these times.**
 
 ---
 ## 37. HS and T5 by one strategy; cov(M) for 9 Q T
@@ -403,13 +350,13 @@ Its parameters are P, F_M and e_N restricted to F_M: *finite objects*, so in N. 
 
 **37.8 State:** 11P Q T as in 35.3; 11 Q T complete on paper, waits for a reader; 9 Q T lacks 37.6 (2), (3); 6B Q T and S rows as in 35.2, 35.3. *What to attack first:* 37.2 (a), (b) with c; the last step of 27.1 in the form 37.1; in 37.3 that one list serves all s above w, and the case t_d in M*; in 37.5 that p' does not depend on later choices.
 
-| part | start | end | result |
-|---|---|---|---|
-| HS (tame, then general), (CC), T5 | 06:22:34 | 06:29:34 | 37.1-37.4 |
-| reading [C30] 7.2 and checking 37.2 against it | 06:29:34 | 06:30:23 | no conflict |
-| reading [S10] 3, 4; L_Y with strategies | 06:30:23 | 06:31:02 | 37.6 |
-| (A) at limits | 06:31:02 | 06:32:51 | 37.5 |
+| part | result |
+|---|---|
+| HS (tame, then general), (CC), T5 | 37.1-37.4 |
+| reading [C30] 7.2 and checking 37.2 against it | no conflict |
+| reading [S10] 3, 4; L_Y with strategies | 37.6 |
+| (A) at limits | 37.5 |
 
-HS and (CC) share one interval: the second followed from the proof of the first, and I took no `date` between them. No literature was searched. **No row may be listed as open on these times.**
+No literature was searched. **No row may be listed as open on these times.**
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

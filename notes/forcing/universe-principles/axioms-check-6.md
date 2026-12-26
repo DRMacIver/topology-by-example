@@ -1,4 +1,4 @@
-# Referee report on g3 (axioms-check-4.md, section 5), on the four repairs, and on g4
+# Report on g3 (axioms-check-4.md, section 5), on the four repairs, and on g4
 
 Scope: section 5 (g3), the four repairs at the head, and gap g4 of `axioms-check-4.md`; the six unchecked entries of `values-Tr.yaml`. I wrote none of these. Notation of that report; "4: 5.2" means its section 5.2.
 Labels: PROVED HERE; LIBRARY (statement read in the Lean sources, nothing was run); PUBLISHED (read).
@@ -172,8 +172,6 @@ A generic x through p extends to a generic G containing q, so z(x) =* Phi(x_xi).
 *What is missing*: (PR) at limits of cofinality omega. The tool should be the library's proof that iterations of R add no reals (`NoNewReals/`: uniform extension of filters, `Info`, `Engine`), relative to x: at an R-stage one chooses a filter over K[x] with lower bounds for all traces with names in N, K in N. A real depends on x in the desired way for one K.
 But the real coordinates of the resulting condition must be generic for the larger models as well, and they are then not Borel functions of x known in V. I have no proof that they can be so chosen, and no counterexample.
 Other attempts: (i) R after the whole definable iteration: CH is gone, and a poset with countable conditions of this kind may collapse c; Tr would not follow either. (ii) Specialising posets with finite conditions: a node above level delta restricts infinitely many nodes below, so the part below delta is not completely embedded, and 5.1 (b) fails.
-
-**Time log for g4 (`date`).** Start 01:49:09 UTC, 23 December 2026. End: 02:04:25 UTC (more than 15 minutes, including the writing of sections 5 and 6 and a last check of 5.4, 5.7 and the reduction).
 
 ## 7. The four repairs at the head of axioms-check-4.md
 1. *Killing.* With only one generic X the argument of `axioms-check-3.md` does not exclude that Phi(X cap E) is computed correctly by accident. With all X symdiff Delta one gets countably many Borel functions Psi_{p,u,v} covering a relatively comeagre part of P(E). Then E is in triv. dom s cap E is finite, so the changes are automorphisms of the poset. CORRECT.

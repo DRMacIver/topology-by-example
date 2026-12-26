@@ -1,8 +1,24 @@
-# Referee report on `efimov-tree-notebook.md`, sections 3.3-3.5
+# The space with one real at each node, for a finite-support iteration of length omega2 over CH
 
-Material: the notebook in full; `Wip/EfimovTree/{Principle,Staged}.lean` and `Theorems/SplittingCompacta/{Space,Limits}.lean` (statements, and the proofs I use); `property-B-5.md`, `property-B-check-7.md`; A. Dow, arXiv 2012.02758 = [D] (TeX source: stationary covering property up to the beginning of Lemma 13 [label thirteen], section "the final model" and the proof of the main theorem read; the diamond theorem [Theorem 24] only in statement and beginning). No build.
+Material: the first version of the statements below ("the notebook"); `EfimovTree/{Principle,Staged}.lean` and `Theorems/SplittingCompacta/{Space,Limits}.lean` (statements, and the proofs I use); `property-B-5.md`, `property-B-check-7.md`; A. Dow, arXiv 2012.02758 = [D] (TeX source: stationary covering property up to the beginning of Lemma 13 [label thirteen], section "the final model" and the proof of the main theorem read; the diamond theorem [Theorem 24] only in statement and beginning). No build.
 
 **Result.** The mathematics of 3.3-3.5 stands, over CH alone. The refutation of A and B in cell 1 T does not need diamond. Four places need more words than the notebook has; the repairs are below. The *literal* claim "the iteration has an `IsStaged` system" is not proved, and the notebook does not say it is.
+
+## The statements (numbered 3.0, 3.3-3.5 as below)
+The statements are given in full, with short proofs where the later sections only name the repair. The sides and levels of the nodes are those of `efimov-space.md`, section 1.
+
+**3.0 The model.** Finite supports, length omega2, over CH. At even e: Fn(omega1,2), with reals c^e_i (i < omega1); c_e = c^e_0 is used for splitting. At e+1: Laver-Prikry forcing L(D) for an ultrafilter D of V_(e+1) with (G) below. All iterands are sigma-centred; L(D) gives s, b > aleph1, the Cohen reals cov(M) > aleph1. *System:* stage(x|a) = the least even e with x|a in V_e and e > stage(x|b) for all b < a; the real of the node x|a is c_e for this e. (An iteration with all ccc posets of size aleph1, as in `TowerPowerRow`, cannot serve: there t > aleph1, so each point of character aleph1 in the closure of a countable set is the limit of a sequence from it, for every system; and such iterands need not have property K.)
+
+**3.3 First differences below one height.** Let y_u (u < omega1) be different members of 2^l, all sets {y_u|b : u}, b < l, countable, and x_u a branch through y_u. A node x_u|a, a >= l, is *bad* if the levels of the y_w at it are unbounded and its real omits one value on almost all of them. *For each e < omega2, for all but countably many u no node of x_u of stage < e is bad.* Induction on e. *(a) e = e'+1.* Let uncountably many u have a bad node of stage e', with one value i and one bound n. Let q_u in the tail decide x_u = x'_u, in V_(e'). By 3.1 below one finite part psi at c_(e') forces, for all pairs from an uncountable set, that c_(e') omits i at the level of y'_w at x'_u if this level is >= n. By the hypothesis for the family x' the levels are unbounded at some x'_u; lengthen psi there by the value i. *(b) cofinality omega1:* see 3.2.
+**3.4 First differences which go up to omega1:** the claim (e) of section 2, for its two types of families.
+3.3 and 3.4 give the clauses (E) and (L) of `efimov-space.md`, section 3.
+
+**3.5 No convergent sequence.** Let A_a = {d < a : a branch which leaves x at d is on the wrong side at x|a}. **SEP(x):** every infinite countable subset of omega1 has infinite intersection with some A_a. Let g be the supremum of the stages of x; x is in V_g, a countable subset of omega1 in V_g has appeared before some stage(x|a), and this node splits it. So SEP(x) holds in V_g.
+**(CO)** *In every later model, for uncountable C, Z contained in omega1 there are d in C and a in Z with d in A_a.* Proof. Otherwise property K gives in V_g pairs (d_u,a_u) with d_u < a_u < d_v for u < v and d_u not in A_(a_v). For club many v the set {d_u : u < v} is in V_(stage(x|a_v)) and has unbounded levels at x|a_v (1.2), so some d_u is in A_(a_v). QED *So for uncountable Z the complement of the union of the A_a, a in Z, is covered by a finite union O of sets A_b* (1.2).
+**(G)** (for an ultrafilter D on omega, all x with stages <= e at once) *for every f : omega -> omega1 there is a D-limit in Y_x:* f is constant on a member of D or maps one into some A_a, and the limit is the point so determined.
+**SEP(x) is kept** at limits, by Fn(omega1,2) (1.3) and by L(D) if D has (G) (1.4): if p forces that H = {h_j : j} meets each A_a in a finite set, take an uncountable Z, a stem t and n such that (t,phi_a) forces h_j not in A_a for j >= n, a in Z, and O for Z; some (t,phi) forces h_j in O for all j >= n. **An ultrafilter with (G) exists** by CH in V_(e+1) (1.5).
+
+**Conclusion.** The space refutes A and B in cell 1 with a Souslin tree, plain and with 2^aleph1 > c, *over CH alone*. The proof in Lean (`EfimovSpace.exists_ctm_refinedSplitting_tree`, for the iteration of `Forcing/IndependentSplitting`) uses diamond in the ground model for the covering property and the one clause (Refl) of `efimov-space.md` in place of 3.3 and 3.4.
 
 ## 0. Errors, most serious first
 1. **3.3 (a), "So psi alone forces the relation": the inference is wrong as written.** From "q_u, q_w compatible, same finite part psi at c_e" one gets that a *common extension r* forces the relation. r may contain more of c_e than psi, for instance if q_u has at coordinate e+1 a stem that depends on c_e. Then psi cannot be lengthened freely. Repair in 3.1.
@@ -65,12 +81,10 @@ Only an ultrafilter with (G) is used; no diamond, no elementary submodel.
 * MA(aleph1): there `separate` fails for every system (a compact infinite space of character aleph1 has a convergent sequence if p > aleph1). The proof does fail for arbitrary ccc iterands: property K is used in 1.1, (CO) and all reflections, and the limit step needs only ccc. Consistent.
 * t = aleph1 follows from SEP, as it must: a cluster point of a countable set with character aleph1 and no convergent sequence.
 * s = aleph2: L(D) adds an unsplit set H. In Y_x it converges to some b, so it is no counterexample to SEP. b = aleph2: Hechler-type reals do not make a point of character aleph1 a limit. No conflict.
-* `tools/universe_rows.py`, levels lean, ordinary, checked, paper: ~A, ~B, ~K are consistent with all six rows of cell 1. The recorded B in cell 1 (`pfa-tree-forced-plainTree-B`, `coherent-tree-B`) are other models.
+* `topology_by_example.universes`, levels lean, ordinary, checked, paper: ~A, ~B, ~K are consistent with all six rows of cell 1. The recorded B in cell 1 (`pfa-tree-forced-plainTree-B`, `coherent-tree-B`) are other models.
 * Existing entries: `dow-efimov`, `dow-efimov-power`, `efimov-1-plain-T`. This proof gives no new row. It removes the dependence on [D] and on diamond. **No entry added.**
 
 ## 5. Points outside 3.3-3.5
 3.0 (b), 3.6: right as far as I checked them. In 3.7 the estimate for the ultrafilter should include 1.5 for *nodes* of V_{e+1}, i.e. the path recursion of countable length; it is the longest new argument.
-
-Times (`date`, UTC, 23 December 2026): start 03:43:49, reading of [D] and the notebook until 03:48:19, rule check 03:49:14.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

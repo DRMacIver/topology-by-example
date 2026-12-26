@@ -1,6 +1,6 @@
-# Referee report on `perfect-normality-14.md`, section 8 (8.1-8.6): cell 7, plain S, with L false
+# Report on `perfect-normality-14.md`, section 8 (8.1-8.6): cell 7, plain S, with L false
 
-23 December 2026; first `date` 04:03:20 UTC. Read for this: section 8; section 7 with `perfect-normality-check-17.md`; part 9, sections 2-4 (its 4.1-4.3 and 5 were confirmed in `perfect-normality-check-12.md`). MEMORY marks facts not looked up. 8.7 and 8.8 were not checked, and no value depends on them.
+Read for this: section 8; section 7 with `perfect-normality-check-17.md`; part 9, sections 2-4 (its 4.1-4.3 and 5 were confirmed in `perfect-normality-check-12.md`). MEMORY marks facts not looked up. 8.7 and 8.8 were not checked, and no value depends on them.
 
 ## 0. Errors and omissions first
 
@@ -75,7 +75,5 @@ K is compact by its definition through finite projections, and HL by 8.3 with n 
 
 ## 6. Value
 One entry in `values-perfect-normality.yaml`: `generic-levels-random-special`, cell 7 plain S, with ~L, `checked: true`. N is not decided there; ~K follows from b = aleph1. L now has both values in this row.
-
-Times: 04:03:20 to 04:06:29 UTC (`date`).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

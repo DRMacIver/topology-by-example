@@ -1,8 +1,8 @@
-# Property B, seventh manuscript: in which rows with s = aleph1 can fan guessing hold?
+# Property B, part 7: in which rows with s = aleph1 can fan guessing hold?
 
 *Status.* The proofs in 2.1-2.5 and 3.1 are condensed and were written in one short stretch. Nothing here has had a second reader; use 3.4 only after one.
 
-23 Dec 2026 (UTC). Labels: PROVED HERE (no second reader), OUTLINE (steps missing, named), PUBLISHED (read), LEAN, GUESS. [2] = `property-B-2.md` (construction 2.1-2.7), [MHD] = Moore-Hrusak-Dzamonja, *Parametrized diamonds* (math/0608641), 3.1, 4.7 and 6.6-6.11 read. FG is the Lean principle `Capturing.FanGuessing`. R, M, Me, Hu mean cov(M), non(M), d, b > aleph1; D means s = aleph1; O means Souslin's hypothesis.
+Labels: PROVED HERE (no second reader), OUTLINE (steps missing, named), PUBLISHED (read), LEAN, GUESS. [2] = `property-B-2.md` (construction 2.1-2.7), [MHD] = Moore-Hrusak-Dzamonja, *Parametrized diamonds* (math/0608641), 3.1, 4.7 and 6.6-6.11 read. FG is the Lean principle `Capturing.FanGuessing`. R, M, Me, Hu mean cov(M), non(M), d, b > aleph1; D means s = aleph1; O means Souslin's hypothesis.
 
 ## 0. Answer
 1. **FG implies cov(M) = cov(N) = non(M) = aleph1** (1.1, ZFC). So FG is false in every row with R or M. Of the 39 rows with s = aleph1 and no value of B, 28 have R or M: **FG can give nothing there**, in any model.
@@ -76,14 +76,5 @@ Rows with s = aleph1 and no value of B (and A).
 
 ## 7. What a referee should attack first
 2.1 (that the generic e_d satisfies (J)); 2.4 (that several names keep their bounds m_i through a limit); 3.1, families; 2.5 (that E and B|d depend only on the run below d).
-
-## 8. Log (UTC, 23 Dec 2026, `date` readings)
-| start | end | work | stop |
-|---|---|---|---|
-| 03:15:37 | 03:19:48 | rows without a value; Lean definition of FG; [2] again | - |
-| 03:19:48 | 03:25:11 | consequences of FG; list of the iterands; [MHD] | 1.1 proved; FG => Souslin tree not obtained |
-| 03:25:11 | 03:28:30 | poset with promises; criterion; the classes; both codings; writing; rereading, with the correction in 2.1 (one stretch, not separated) | 12 T settled; steps of 4.1-4.4 |
-
-The time is below 30 minutes on each side, so no row may be listed as open on the strength of this file.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

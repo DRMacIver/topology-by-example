@@ -1,4 +1,4 @@
-# Universe principles, axioms parcel, round 13: Tr with non(M) = aleph1
+# Tr with non(M) = aleph1
 
 Labels: PROVED HERE (one author, no second reader), LEAN (statement read in the library, nothing rebuilt), MEMORY (published, not read here). "Report 8" = axioms-check-8.md, "Report 17" = axioms-check-17.md. r <= q: r is stronger.
 
@@ -6,7 +6,7 @@ Labels: PROVED HERE (one author, no second reader), LEAN (statement read in the 
 
 1. *axioms-11.md 2.7, axioms-9.md G1:* "no iterand is known which leaves all late coordinates free and keeps the ground reals nonmeagre". The requirement was too strong. Step 2 of Theorem T' needs only that **no condition forces x(l) = x(l') for two different late l, l'**, together with fusion for dense sets that are not in M. A tree poset SP (section 1) has both, is omega^omega-bounding, and keeps Cohen reals over M Cohen.
 2. My plan of a different kind (freezing gaps by posets without new reals) is not needed and was dropped.
-3. **Result (PROVED HERE, relative to Theorem T' as read in axioms-check-16.md): Tr holds in cells 12 and 12P, all twelve rows** (power, plain, Q; T and S). So neither d = aleph1 = non(M), nor diamond(non(M)), nor diamond(d) refutes Tr (section 4).
+3. **Result (PROVED HERE, relative to Theorem T' as read in axioms-check-16.md): Tr holds in cells 12 and 12P, all twelve rows** (power, plain, Q; T and S). So neither d = aleph1 = non(M), nor diamond(non(M)), nor diamond(d) refutes Tr (section 4). The twelve rows are proved in Lean: `SplittingTrees.exists_{noTree,tree}_smallInvariants`, `SplittingTrees.exists_{noTree,tree}_smallInvariants_partition`, `SplittingTrees.exists_qSet_partition_automorphismsInduced` and `BranchingTower.exists_qSet_smallInvariants_automorphismsInduced`.
 4. **Not reached: cell 10 (six rows) and 6B Q (two rows).** SP adds a bounded infinitely-often-equal real for every bound (section 5). This excludes SP from 6B outright, and in cell 10 it removes the only argument I have for cov(M) = aleph1.
 
 ## 1. The poset SP (PROVED HERE)
@@ -28,7 +28,7 @@ So SP is proper and omega^omega-bounding.
 
 **1.5 SP is `Fusing`** in the sense of LEAN `PartitionTight/Forced.lean` (orders <=_n, pieces indexed by finite sequences: q_w is determined by q and w). I compared each clause of the structure with 1.2 and 1.3. By LEAN `preservesLines_of_fusing` SP preserves lines.
 
-**1.6 The isomorphism condition** holds as for the other posets of reals under CH.
+**1.6 The isomorphism condition.** Let h: N -> N' be an isomorphism of countable elementary submodels. It fixes each real, so each condition of SP in N; so N and N' have the same conditions, and D cap N = h(D) cap N' for dense sets D in N. Hence one N-generic q <= p serves for both models. Under CH SP has size aleph1.
 
 *Test.* SP does not have the Laver property. Let |I_k| > 2^k. A slalom with at most k functions on I_k leaves two points of I_k on which all of them have equal values; so by 1.1 it does not capture x|I_k. This is consistent with "localisation over a CH ground gives not Tr". x also defeats every bowtie (D_a, f_a) of the ground, since x(l) != x(f_a(l)) for infinitely many l.
 
@@ -44,7 +44,7 @@ Let Q satisfy (Meet), M countable, Q and p in M.
 
 **2.4 Other iterands.** (Meet) holds for `FinitelyDecisive` posets: Silver (LEAN `silver_finitelyDecisive`) and the promise poset of cell 12 (LEAN `promisePoset_finitelyDecisive`). For R, or a Souslin tree used as a poset, M[G] has the reals of M, so 2.1 and 2.2 are trivial for every M-generic condition.
 
-**2.5 Posets with the Sacks property.** *Every M-generic condition keeps c Cohen.* Let E in M be a name of a dense open set. Names k_0 < k_1 < ... and u_n in 2^{[k_n, k_{n+1})} are chosen in M such that s u_n forces membership in E for every s of length k_n. By bounding there is an interval partition (J_i) in M such that J_i contains at least i + 1 of the intervals [k_n, k_{n+1}), and by the Sacks property, and genericity over M, a slalom in M with at most i + 1 candidates for the list of the (k_n, u_n) inside J_i.
+**2.5 Posets with the Sacks property.** *Every M-generic condition keeps c Cohen.* Let E in M be a name of a dense open set. Names k_0 < k_1 < ... and u_n in 2^{[k_n, k_{n+1})} are chosen in M such that s u_n forces membership in E for every s of length k_n. By bounding there is an interval partition (J_i) in M such that J_i contains at least i + 1 of the intervals [k_n, k_{n+1}) as subsets (those which cross an end point of J_i are not counted), and by the Sacks property, and genericity over M, a slalom in M with at most i + 1 candidates for the list of the (k_n, u_n) inside J_i. Candidates with fewer than i + 1 whole intervals in J_i are dropped.
 In M there is v_i in 2^{J_i} which agrees with at least one u_n of every candidate: choose an interval with the least right end among all candidates still to be served; it meets at most one interval of each other candidate; go on. So the dense open set of the y with y|J_i = v_i for some i is in M and inside E, and contains c. QED
 
 **2.6 Iterations.** Countable-support iterations of proper posets keep "c is Cohen over M" if the iterands do. This is the proof of Report 8, Lemma 2 (vi), with "p' forces [c|m] inside E_n for some m" as n-th requirement. It can be joined with the requirements of (E). Under CH in V, every such iteration of length omega2 keeps the ground reals nonmeagre: given names of countably many dense open sets take M containing them and c in V Cohen over M. So non(M) = aleph1.
@@ -53,7 +53,7 @@ In M there is v_i in 2^{J_i} which agrees with at least one u_n of every candida
 
 **Theorem T''.** *Theorem T' of axioms-8.md holds with SP in place of Cohen or random forcing at the stages in E2.*
 
-*Proof.* Step 1 (triv(Phi) is dense) uses only the Silver stages E1 and (E) for the tail. *Step 2.* Let xi in E2 be in the club, W = V[G_xi], q a condition of the tail (names normalised as in Report 10, 2.1) forcing y' = Phi(x) and y'' = Phi^{-1}(x), and M < H(theta)^W countable with q, y', y'', Phi_xi in M. Put p = q(xi). Let e_i (i < omega) be the SP-names in M of partial functions from omega to 2. For T <= p in M and i put
+*Proof.* Step 1 (triv(Phi) is dense) uses only the Silver stages E1 and (E) for the tail. *Step 2.* Let xi in E2 be in the club, W = V[G_xi], q a condition of the tail (names normalised as in Report 10, 2.1) forcing that y' = Phi(x), that y'' = Phi^{-1}(x), that Phi extends Phi_xi, and that h_a induces Phi on P(a) for each a in triv(Phi_xi), and M < H(theta)^W countable with q, y', y'', Phi_xi in M. (There is such a q, since for xi in the club each h_a induces Phi on P(a) in V[G]. This is used below for the set x cap a, which is not in W.) Put p = q(xi). Let e_i (i < omega) be the SP-names in M of partial functions from omega to 2. For T <= p in M and i put
   G_{T,i} = {(n, l) : l >= K_T(empty), T forces e_i(n) = x(l)}.
 By 1.1 G_{T,i} is a function n -> l, and it is in M. For T, T' <= p in M and i, i' put
   g(T, i, T', i') = {(l, n) : (n, l) in G_{T,i} and (l, n) in G_{T',i'}}.
@@ -82,11 +82,12 @@ E1, E2 disjoint stationary subsets of S21, Silver on E1, SP on E2, countable sup
 
 * *(E):* Silver, SP, promise poset 2.1, 2.4; R trivial; C_Y Report 17, 3 (its proof needs of the earlier stages only that they are bounding). So **Tr** by T''.
 * *d = aleph1:* all iterands are bounding. Hence D, ~Hu, ~Me, ~R, ~Z. The gap property of the tower is kept for the same reason.
-* *non(M) = aleph1:* 2.2, 2.4 and 2.6; for C_Y 2.5. (C_Y has the Sacks property at stage xi: in Report 17, 3.4, let requirement i decide f(i); F_i has i + 1 points, which gives at most 2^{i+1} values. Bounds can be made as slow as wanted in the usual way.) So ~M.
+* *non(M) = aleph1:* 2.2, 2.4 and 2.6; for C_Y 2.5. (C_Y has the Sacks property at stage xi, LEAN `codePoset_slalom`, for every `Setting`, so also for the branching tower. By hand: in Report 17, 3.4, let requirement i decide f(i); F_i has i + 1 points, which gives at most 2^{i+1} values. Bounds can be made as slow as wanted in the usual way.) So ~M.
 * *Souslin trees:* 2.3 for Silver, SP and the promise poset, LEAN for C_Y; limits as in the earlier reports. In the S rows they are destroyed as before.
 * *Cardinals:* isomorphism condition, so aleph2-c.c., CH at earlier stages, c = aleph2; X in the power rows, 2^aleph1 = c in the Q rows.
 
-**Is there a rule?** No, for d, non(M) and the usual diamonds. Take only Silver and SP, following a ground-model pattern. Both posets are Borel, and each is equivalent to its product with P(2)+ (decide x(0)). By Theorem 6.6 of Moore, Hrusak and Dzamonja (PUBLISHED, used in axioms.md 2.2) diamond(A, B, E) holds in the extension for every Borel invariant of value aleph1, in particular diamond(non(M)) and diamond(d). Tr holds there. What does give a nontrivial automorphism is an invariant that SP makes large, such as localisation (diamond(LP)).
+**Is there a rule?** No, for d, non(M) and the usual diamonds. Take only Silver and SP, following a ground-model pattern. Both posets are Borel, and each is equivalent to its product with P(2)+ (decide x(0)). By Theorem 6.6 of Moore, Hrusak and Dzamonja (PUBLISHED, used in axioms.md 2.2) diamond(A, B, E) holds in the extension for every Borel invariant of value aleph1, in particular diamond(non(M)) and diamond(d). Tr holds there. What does give a nontrivial automorphism is an invariant that SP makes large, such as localisation (the parametrised diamond for the Laver property; this is not the property LP of the tables).
+In these models cof(N) = aleph1 must fail, as it refutes Tr, and it does: by 5.1 SP leaves each old slalom infinitely often and makes the ground reals null, so non(N) = cof(N) = aleph2, while cof(M) = aleph1. Nor is there an ultrafilter with a base of size aleph1: for a Silver real x the set of the n such that x has an even number of ones below n splits every old infinite set.
 
 ## 5. Cells 10 and 6B Q: what fails
 
@@ -108,13 +109,6 @@ E1, E2 disjoint stationary subsets of S21, Silver on E1, SP on E2, countable sup
 
 ## 7. Values (not written to a data file; no second reader)
 
-All twelve: ~BN, D, ~Hu, ~Me, ~R, ~M, ~C, ~Co, ~Z, C2, ~TC, Tr, ~OC, ~PF, ~O1; with Pa (12P) or ~Pa (12); X, E (power), ~X, E (plain), ~X, ~E (Q); ~O (T) or O (S). Closed under the rules of `tools/universe_rows.py` (level paper): no conflict, each list fixes one row, and none of these rows had a model of Tr before.
-
-## 8. Log (UTC, 23 December 2026, from `date`)
-
-* 04:15:38 start; axioms-11.md, axioms-9.md read; two web searches (mathematics only), nothing used from them.
-* Between 04:25:56 and 04:37:12, approaches in this order (no separate `date` calls were made for each): freezing gaps without new reals (dropped, the ideal triv need not be a P-ideal); S* and variants with sparse free blocks (fail: some infinite set of pairs is tied); SP; the stronger poset of 5.4 for cell 10; a converse rule (refuted by section 3).
-* 04:31:25 and 04:37:12 `Fusing`, axioms-check-16.md 5 and axioms-check-17.md 1-4 read. 04:38:45 sections 0-7 written. 04:39:38 closure check finished.
-* No Lean was written or built. No data file was changed.
+All twelve: ~BN, D, ~Hu, ~Me, ~R, ~M, ~C, ~Co, ~Z, C2, ~TC, Tr, ~OC, ~PF, ~O1; with Pa (12P) or ~Pa (12); X, E (power), ~X, E (plain), ~X, ~E (Q); ~O (T) or O (S). Closed under the rules of `topology_by_example.universes` (level paper): no conflict, each list fixes one row, and none of these rows had a model of Tr before.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

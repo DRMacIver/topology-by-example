@@ -1,4 +1,4 @@
-# Referee report on `perfect-normality-16.md`: ~L without Souslin trees for t > aleph1, cell 1 Q, cell 5 Q
+# Report on `perfect-normality-16.md`: ~L without Souslin trees for t > aleph1, cell 1 Q, cell 5 Q
 
 Read for this: 16 in full; part 9, sections 2-5; part 14, sections 1, 7, 8; `perfect-normality-check-12.md`, `-20.md`; `-13.md`, 4.2. Lean, statements: `TowerQSet/Narrow` (`narrow_of_countableTraces`, `narrow_iteration`), `HechlerQSet/Preserve` (`eventuallySplits_mixed`), `HechlerSouslin/Traces` (`CountableTraces`), `TowerQSet/Model`, `HechlerQSet/Model`; the other headers of the two folders. MEMORY marks facts not looked up. No build.
 
@@ -78,7 +78,5 @@ The slim orders of the library are not used, rightly: MA for all of them could d
 
 ## 7. Entries
 In `values-perfect-normality.yaml`, `checked: true`: `tree-by-tree-sigma-centred-notree` (t > aleph1, S, not MA), `tree-by-tree-tower-qset-notree` (1 Q S), `tree-by-tree-hechler-qset-notree` (5 Q S), each with ~L. K and N are not given.
-
-Times (`date`, UTC, 23 December 2026): 04:15:30 - 04:19:42.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

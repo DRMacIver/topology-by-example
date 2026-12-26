@@ -1,11 +1,7 @@
-# Property V, third file: V does not refute Q-sets
+# Property V, part 3: V does not refute Q-sets
 
 **Result. PROVED HERE (not refereed).** Over GCH there is a finite-support iteration of length omega2 of sigma-centred posets after which V holds, there is an uncountable Q-set,
 c = 2^aleph1 = aleph2, cov(M) = aleph2 and non(M) = aleph1. So the rule "V => no uncountable Q-set" is false, already in cell 8 (Q row with a Souslin tree).
-
-## Log
-* 01:54:13 start (date). Approach: replace the countable-support iterations of property-V-2.md by a finite-support iteration, and look at 1.7(f) there again.
-* The proof below was found on the first approach. The text was finished at 01:55:30 (date). So side (a) was settled and side (b), "a Q-set refutes V", is refuted by the same model; it was not attempted separately.
 
 ## 0. Why the obstacle of property-V-2.md 1.7(f) goes away
 There, conditions outside N_i put demands on reals q_b with q_b not in N_i. In a finite-support iteration a condition makes only finitely many such demands. If the reals q_b come from one fixed set Q of size aleph1 in the ground model, pigeonhole over aleph2 stages fixes the demands.

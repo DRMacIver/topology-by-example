@@ -1,7 +1,6 @@
 # Lean plan: N with a Q-set and a Souslin tree (cells 9 and 4)
 
-23 December 2026. Mathematics: `perfect-normality-15.md` section 2, with the repairs R1-R3 of `perfect-normality-check-18.md` and the
-shorter 2.3 of `perfect-normality-check-31.md`. All files named without a path are in `lean/TopologyByExample/Wip/PointFamilies3/`.
+Mathematics: `perfect-normality-15.md` section 2, with the repairs R1-R3 of `perfect-normality-check-18.md`. All files named without a path are in `lean/TopologyByExample/Wip/MergingFamilies/`.
 
 ## 1. The route
 * **No points in the poset.** The poset depends only on the family 𝓗 of the sets C of finite sets with acc(C)∈𝓖. Five properties of 𝓗
@@ -34,13 +33,13 @@ beyond every number has them (one point, whose neighbourhoods are the final segm
 5. `Principle.lean` (500): sequential families with points (sets v_a⊆ω, points as t⊆ω×ω, conditions 1 and 2 of R1); the principle "each such family has an infinite B
    with B\v_a finite for all a" gives N. Template: `Theorems/SequentialFamilies/Principle.lean`. `SequentialFamiliesFilled` itself cannot be used, it refutes b=ℵ₁.
 6. `Tower.lean` (450): under CH the sequence E_ξ of section 1 in the model, and `HasPoints` for its family.
-7. `Step.lean` (600): the poset at guessed stages, copies on small codes, the isomorphism condition (`exists_copy_of_size`, `powerset_inject_small` in `Wip/PointFamilies2`),
+7. `Step.lean` (600): the poset at guessed stages, copies on small codes, the isomorphism condition (`exists_copy_of_size`, `powerset_inject_small` in `Forcing/PointFamilies`),
    reflection and guessing after `Forcing/FilterLaver/Step*.lean` (`exists_stationary_book`).
 8. `Rows9.lean`, `Rows4.lean` (300): partners `IsPartner` (9) and `IsCompanion` (4), after `Forcing/FilterLaver/StepRows.lean`.
 
 1-4 depend only on what is built and can go in parallel; 5 and 6 are independent of 1-4; 7 needs 5 and 6; 8 needs all.
 
-## 4. What carries over from `Wip/PointFamilies2`
+## 4. What carries over from `Forcing/PointFamilies`
 Copies of posets of small size, the pattern `NamedOrder.Choice`, the bookkeeping with the value ∅ at the free stages, and the lemmas about the partners. Not `IsFreeing`:
 its poset is not known to keep a Souslin tree. If 1-4 are done, a structure like `IsFreeing` with the fields pic, Souslin, localization, rows, almost bounding and
 "destroys the guessed family" is the interface between 7 and 8.

@@ -1,6 +1,6 @@
-# ~B in the S rows of cells 5, 7, 8 in Lean: the plan
+# Lean plan: B fails in the S rows of cells 5, 7 and 8
 
-23 Dec 2026. Sources: `property-B-9.md` 1.4-1.7 ([9]), `property-B-10.md` 1, 2 ([10]), `efimov-space.md` ([ES]),
+Sources: `property-B-9.md` 1.4-1.7 ([9]), `property-B-10.md` 1, 2 ([10]), [efimov-space.md](efimov-space.md) ([ES]),
 `property-B-check-17.md` (R1). Everything marked PAPER here is by the writer of this file and has no second reader.
 
 ## 1. The test of the P_T stage
@@ -8,7 +8,7 @@
 Result: **no gap found.** R1 of check 17 (hereditary separability at a stage P_T) was gone through line by line. Two
 simplifications, both PAPER:
 
-* The permutation posets are not needed. The system of nodes of `Wip/EfimovTree`, `Wip/EfimovSpace` (Cohen reals in blocks at
+* The permutation posets are not needed. The system of nodes of `Forcing/EfimovTree`, `Forcing/EfimovSpace` (Cohen reals in blocks at
   limit stages, `RefinedSplittingIn`) has the topology, the limits and the steps with new nodes in Lean. The kind of an
   iterand is used only in `StepAt` (`EfimovTree/Descend.lean`).
 * `StepAt` as it stands (every relation E between members of the family reflects) needs uncountably many pairwise
@@ -63,7 +63,7 @@ of the sets W_c(x), or for a club of c the set D n c is thick at x|c.* (In [10]:
 club.) Kept by orders with countable traces ([10] 1.1), at limits ([10] 1.2), and by Hechler and avoiding posets
 (`property-B-6.md` 2.2). It gives `separate`. For 8 S Q with R(Y) and for 7 S Q use (NC) of [9] 1.5 instead.
 
-**State in Lean (end of the first session).** `lean/TopologyByExample/Wip/PermutedTrees/`: `Sorted`, `Colour`, `Linked`, `Places`, `Drops`. The
+**State in Lean.** `lean/TopologyByExample/Wip/PermutedTrees/`: `Sorted`, `Colour`, `Linked`, `Places`, `Drops`. The
 statements proved there are simpler than those above and replace them:
 
 * (ML-2) uses one unbounded family K of finite sets instead of the sets L(w): for (u,t) in F and K contained in u, some member of K is allowed
@@ -82,7 +82,7 @@ Not yet in Lean: that sigma-centred orders are sorted; the two forms of `exists_
 | tables, conditions which force the relation | `EfimovTree/Reflect.exists_realises` |
 | Fodor, countable partitions | `IndependentSplitting/Stationary` |
 | P_T, its ccc, countable traces | `CoherentTree/{Poset,Antichains}`, `HechlerSouslin/Colour` |
-| limits | `EfimovTree/Reflect.reflect_supports`; `RandomSplitting3/{Strong,New}` is another form, for (SC) |
+| limits | `EfimovTree/Reflect.reflect_supports`; `RandomSplitting/{Strong,New}` is another form, for (SC) |
 | last Souslin tree (5 S plain) | `EfimovSpace/Persist` |
 | models | `JointProfiles/Continuum` (`realised_hechler_qset_noTree_continuum` and others) |
 
@@ -97,5 +97,15 @@ Not yet in Lean: that sigma-centred orders are sorted; the two forms of `exists_
 **First row: 5 S Q.** All iterands are sigma-centred or have countable traces, so (CC0) suffices and (NC) is not needed. Then 5 S plain
 (by `Persist`), 8 S Q and 7 S Q (these need (NC)), and the power rows last (these need the preparation of [10] 2.2). There is no paper
 entry of ~B for 7 S plain and 8 S plain.
+
+## 5. The other rows without a Souslin tree
+Not A, not B, not K hold on paper in the rows 1 S (Q, plain, power) as well ([10]; `property-B-6.md` 2.4 = "[6] 2.4"), and for these and the rows above the target in Lean is the same principle, `EfimovTree.TreeSplitting`; LS+ is false in the Q rows. (In the rows 6B, 11 and 11P without a Souslin tree the principle LS is used, `SupportedSplitting`; they are in Lean.)
+
+**`IsCohesive` follows from [9], [10] as follows (PROVED HERE, short).** Let z, w be as in `earlier`, so z_v|v = w_v|v. *Case 1: some {z_u|l0} is uncountable.* Thin out so that all are different, all v >= l0; HS for z gives v < u with z_v leaving z_u at D < l0 in O(z_u,F_u); w_v leaves z_u at the same D. *Case 2: no such l0, and no branch contains z_u|u for stationarily many u.* Q gives D < v, and w_v leaves z_u at D. *Case 3: a branch z\* contains them.* w_v is different from z\* for large v and leaves it at D_v >= v; B1 with L_v = {D_v}; thin out so that D_v < u for v < u; then w_v leaves z_u at D_v. *`later`* is the statement that bounded height is hereditarily Lindelof, [9] 1.3. *`separate`* follows from (NC), or from (CC0) of [10]: a sequence of levels with compact closure, or whose closure contains a club, is divided by some set at a node of x.
+So the target for each model is: **ML (that is HS, Q, B1) and `separate` at the last stage.** Use `earlier` and `later` themselves as the induction statements, for the families in V_b with F_u restricted to nodes of level < b. This saves the compactness form 1.1 of [9].
+
+* *A form which covers all of them.* A finite-support iteration of length omega2 over CH with Fn(omega1,2) at limits, and at successors iterands which are sigma-centred, or the colouring poset of an order on omega1 in which predecessors of a point are pairwise comparable and countable in number and which has no uncountable chain; each iterand keeps `separate` for branches of earlier stages (`Sep`). `Sep` passes limits of cofinality omega, and holds for posets with countable traces ([10] 1.1, 1.2), for Hechler and avoiding posets ([6] 2.2), and for R(Y) and the narrow posets by (NC) ([9] 1.5).
+* *1 S:* the further step is `Sep` for the Laver-Prikry posets L_U ([6] 2.4).
+* *5, 7, 8, 1 S power:* a countable-support preparation of names together with a finite-support iteration ([10] 2.2, 2.3 (c)). The library has nothing like it.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

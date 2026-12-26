@@ -1,6 +1,6 @@
-# Second reading of the proofs written by the referees in axioms-check-11.md and axioms-check-12.md
+# Report on the proofs written by the referees in axioms-check-11.md and axioms-check-12.md
 
-23 December 2026. Material: check-11, 2.1 to 2.3 and 2.6 (its errors 1, 2, 4); check-12, 3.3 and 4.1.
+Material: check-11, 2.1 to 2.3 and 2.6 (its errors 1, 2, 4); check-12, 3.3 and 4.1.
 
 **Independence.** I am the author of `axioms-6.md`, where the faulty versions stand, but not of these repairs. For each item I made my own proof from the statement and the definitions, then compared line by line. I had both reports open in full before that, so the outline of each proof was known to me. A reader who has seen neither would be more independent.
 
@@ -69,6 +69,6 @@ The definitions were compared with `Tree.lean`, `Walk.lean`, `Weight.lean` and `
 
 ## 7. Consequence
 All entries listed in check-11, 5 and check-12, 6 may be marked checked, with the sources given there.
-Nothing was compiled. No memory note was used. Reading and reconstruction from 03:01:49 to 03:03:28 and after; writing finished at 03:04:52 (UTC, from `date`).
+Nothing was compiled. No memory note was used.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

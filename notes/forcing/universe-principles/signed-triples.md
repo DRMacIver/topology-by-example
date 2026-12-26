@@ -243,4 +243,14 @@ the ultrafilter tower gives $PT$. Thus $\neg T,\neg V,\neg Tr$ hold together.
 The [joint record](../universe-theorems.yaml) uses
 `ShortMathias.realised_sacks_towerFamily_ultrafilterTower`.
 
+## Names of the models
+
+Other notes and the [table of theorems](../universe-theorems.yaml) name three of these models as follows.
+
+| Name | Theorem |
+|---|---|
+| `martin-aleph3-V` | `Tall.exists_martin_columns` |
+| `nsv-martin-aleph3-V` | `Tall.exists_martin_columns_nsv`; it starts after the first two steps of Model 6b |
+| `canjar-qset-tree-by-tree-notree` | `CanjarQSet.exists_ctm_coveredNodes_qset_largeSplitting` |
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

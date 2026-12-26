@@ -1,4 +1,4 @@
-# Check of `j-and-t.md` and `values-JT.yaml`
+# Report on `j-and-t.md` and `values-JT.yaml`
 
 I did not write the text. Every proof was reconstructed by hand. Lean files were read, not run; "read" below means that the statement and the relevant part of the proof were read.
 Codes, cells and notation as in `j-and-t.md`. A, B (sequences), P(A,C), gamma(A), u_x = A_{c_{x+1}} \ A_{c_x} as there.

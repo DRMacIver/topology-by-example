@@ -1,4 +1,4 @@
-# Referee report on axioms-7.md, section 1 (Theorem H): not Tr in cell 5, power T and plain T
+# Report on axioms-7.md, section 1 (Theorem H): not Tr in cell 5, power T and plain T
 
 Subject: `axioms-7.md` section 1 and the entries `axioms7-cell5-power-tree-not-tr`, `axioms7-cell5-plain-tree-not-tr`. Sections 2 to 4 of that file are not refereed.
 Labels: PROVED HERE (in this report), LEAN (statement read, nothing rebuilt), PUBLISHED (read / not read). r <= q means that r is stronger.

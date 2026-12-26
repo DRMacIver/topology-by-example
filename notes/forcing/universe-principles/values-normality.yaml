@@ -1,4 +1,4 @@
-# F and Hp: rules and values from normality.md, in the form of BRIEF.md.
+# F and Hp: rules and values from normality.md.
 # checked: true means a second reader (normality-check, -2, -3, -4) confirmed the proof. Leads are left out.
 # CN (cof(N) = aleph_1) is declared in values-perfect-normality.yaml; LC, LP and UL in notes/forcing/universe-principles.yaml.
 rules:

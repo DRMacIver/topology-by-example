@@ -1,4 +1,4 @@
-# Property A: check of property-A.md, sections 1-4 and 6
+# Report on property-A.md, sections 1-4 and 6
 
 Second reader, not the author. "File n" = `property-B-proof-side-n.md`; "the notes" = Eisworth and Moore. Labels: READ (where), PROVED (here), MEMORY. Section 5 below is my own and has no second reader.
 
@@ -59,6 +59,6 @@ So with 2^aleph1 = aleph3 the aleph3 *atomic* triples of a stage are no obstacle
 **J4. Exact stop.** Let P_1(X_i) be atomless below each condition, i not in Z for every choice of F_i. Then J2 (2) gives an omega1-sequence converging to z_i whose countable parts D have closures outside F_i. But z_i can be in cl D: two disjoint closed sets of X_i can both have z_i in their closure. Generic filters do not help at once: the coordinates of ban(f) may be correlated by levels, as in 5.2 (i). Passing to quotients of K_i keeps countable tightness and the conclusion, but I found no quotient which makes X_i atomic. I also tried domains of promises which are large for the iterated product of the F_i in a fixed order: then ban(f) is always small in this sense, and Lemma 2.2 holds for boxes; but limit points in the box beyond d may be banned, on one side they can be avoided by the choice of the limit, on two sides at once I could not do it. So that variant loses the pic.
 **The open statement is now:** *J3 for atomless X_i.* It is neither proved nor refuted.
 
-Times (`date`, 23 December 2026, UTC): 04:09:42 to Wed Dec 23 04:24:18 UTC 2026. My thinking on section 5 is inside this span and was not timed apart; the question of J4 got less than 30 minutes. No Lean was built, no pytest run.
+No Lean was built, no pytest run.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

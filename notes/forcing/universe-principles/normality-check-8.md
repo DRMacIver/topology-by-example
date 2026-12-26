@@ -1,6 +1,6 @@
-# Referee report: Theorem R, Theorem 1 of `normality-3.md`, and `f-implies-hp.md`
+# Report on Theorem R, Theorem 1 of `normality-3.md`, and `f-implies-hp.md`
 
-Reader: a worker who wrote none of these files. N1 to N5 are `normality.md`, `normality-2.md`, ..., `normality-5.md`; C5, C6 are `normality-check-5.md`, `normality-check-6.md`. Nothing was run in Lean; library definitions were read. No literature search was made.
+N1 to N5 are `normality.md`, `normality-2.md`, ..., `normality-5.md`; C5, C6 are `normality-check-5.md`, `normality-check-6.md`. Nothing was run in Lean; library definitions were read. No literature search was made.
 
 ## 0. Errors first, and verdicts
 

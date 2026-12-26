@@ -1,6 +1,6 @@
-# Second reader's report on g4 (axioms-check-6.md, section 5), and the power rows without Souslin trees
+# Report on g4 (axioms-check-6.md, section 5), and the power rows without Souslin trees
 
-Started 02:05:06 UTC, 23 December 2026. Labels: PROVED HERE, PUBLISHED (read / not read), LIBRARY (declaration named; statement read, not rebuilt).
+Labels: PROVED HERE, PUBLISHED (read / not read), LIBRARY (declaration named; statement read, not rebuilt).
 
 ## Correction notice (added later)
 
@@ -258,7 +258,7 @@ The first five are the entries of axioms-check-6.md, section 5; section 3 remove
 
 I propose no entry for cells 2, 4, 6, 10, 12, 12P. MF, O1 and OC are not claimed anywhere.
 
-*Consistency check.* I closed each of the 20 entries under the 302 rules of the form "A => B" in the project's notes and values files by unit propagation (scratch script, not kept). No conflict was found. This tests the bookkeeping, not the proofs.
+*Consistency check.* I closed each of the 20 entries under the 302 rules of the form "A => B" in the project's notes and values files by unit propagation . No conflict was found. This tests the bookkeeping, not the proofs.
 
 ## 6. Order of lemmas for Lean
 
@@ -286,12 +286,6 @@ The caller may prefer to formalise Theorem T alone: it gives the T rows and the 
 * Bartoszynski and Judah (sections 6.3, 7.3), Judah and Shelah (Laver forcing and outer measure), Shelah (almost bounding posets): from memory, not read; used only in cells 6B and 9.
 * LIBRARY statements were read, not rebuilt. No lake, lint or pytest was run. No web search was made, so nothing is said here about what is known.
 * No memory note was used.
-
-## 9. Time log (UTC, 23 December 2026, from `date` and the session's time stamps)
-
-* 02:05:05 to 02:19:25: reading, the referee's checks of section 5, and the search for a proof without the inaccessible cardinal. The idea that settles the rows without Souslin trees came at the end of this stretch; I did not record when I turned to the gap.
-* 02:19:26 to 02:37:38: the gap: which iterands satisfy (E), library checks, writing and rereading of Theorem T, then the further cells in 4a. The write-up of section 2 (5.4, 5.5) also falls here.
-* So the time surely spent after turning to the gap is that of the second stretch only, which is less than the 20 minutes asked for; with the unrecorded part of the first stretch it may be more. The gap was closed (subject to a second reader) well before its end.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
 

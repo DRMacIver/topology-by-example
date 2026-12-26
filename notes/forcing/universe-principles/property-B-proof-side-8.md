@@ -1,4 +1,4 @@
-# Property B, proof side, eighth file: cells 3 Q, 7 Q, 8 Q; and coins for E
+# When B holds, part 8: cells 3, 7 and 8 with a Q-set
 
 Labels: PROVED HERE = my proof, no second reader; READ (where); LEAN = statement read in the library; MEMORY; LEAD = not proved. "File 7" is `property-B-proof-side-7.md`; its Theorem 1.2 (limits with countable supports, one test at a time) is used throughout. P, Q, R, S as there. CS = countable supports.
 
@@ -63,7 +63,7 @@ F'' forces that no member of any Z(t,m) is in U. So for (t,A') in M(U) and m the
 **2.1 Lemma (PROVED HERE): coins on which nothing depends.** *Let T be the poset of countable partial functions from omega2 x omega1 to 2, Z a poset in V, Z x T proper, and suppose that each set of aleph1 reals of V[G x A] is in V[G x A|(g x omega1)] for some g < omega2. Then there is no uncountable Q-set in V[G x A].*
 *Proof.* Let X = {x_v : v < omega1}, different points, have a name which uses only coins in g x omega1, and let A_g = {v : A(g,v) = 1}. Suppose (p,t) forces that a name C of a code of an F_sigma set satisfies: x_v in C iff v in A_g. Take N with all this in it, d = N n omega1, and an N-generic (q,t') <= (p,t). The set of the coins in N decided by an N-generic condition has the domain N n (omega2 x omega1), and (g,d) is not in it. We may choose t' without (g,d) in its domain: N-genericity needs only the part of t' on N, since changing coins outside N is an automorphism of Z x T which fixes all its members in N. Let G x A be generic below (q,t') and A' = A changed at (g,d) only. G x A' is generic below (q,t') as well, and V[G x A] = V[G x A']. G x A and G x A' have the same members in N. So C has the same value in both, and x_d too. But v = d is in A_g for exactly one of them. Contradiction. QED
 So the answer to the question is **yes**: with countable supports too, one coin at one place outside N defeats a coding, whatever Z is, so also with b > aleph1. Properness of Z x T is a hypothesis: a countably closed poset of V need not stay proper after a proper Z, for instance if Z specialises a tree whose branches T adds (MEMORY). I have not checked it for iterations.
-I compared with the finite-support version by its descriptions (`Wip/CompactnessFails/Bit.lean`, `Rows.lean`, READ: docstrings).
+I compared with the finite-support version by its descriptions (`Forcing/CompactnessFails/Bit.lean`, `Rows.lean`, READ: docstrings).
 
 **2.2 Why this does not give FP. Exact stop.** Let K be a splitting far relation of V[G x A]. T adds no reals over V[G] when Z x T behaves well, but K is a set of aleph2 pairs of reals and depends on the coins. Its part at stage a lies in V[G_a x A|a], and P for this part is a poset of that model, not of V[G_a]. In 2.1 the block g is chosen after X, and the code of the F_sigma set may appear at a later stage; the stages a between them see block g through K. Hiding all coins from all iterands would treat only the K in V[G].
 To ask in V[G_a] for a new generic set A* of coins and a free sequence for K computed from A* does not help: A* is uncountable and in the model of stage a+1, so it is not part of the real A.
@@ -79,15 +79,5 @@ To ask in V[G_a] for a new generic set A* of coins and a free sequence for K com
 1. 1.3 (b): F_1 and the interval [k,H(k)). 2. The equivalence of T0 and (U) at limits. 3. 1.5: the partitions and that F'' is proper. 4. That file 7, 1.2 and 2.3 are right: nothing here stands without them; no second reader yet.
 *For Lean:* 1.3 is short and does not need labels.
 No values file was changed. No build was run.
-
-## 4. Log (`date`, 23 December 2026, UTC)
-| Work | Times |
-|---|---|
-| (1): start; reading `BoundedQSet`, file 7; the coding with countable conditions; pairs for it; 1.3; 1.5; the rows | 03:45:58 - 03:54:01 |
-| (2): start; reading the notebook, check 10; 2.1-2.3 | 03:54:01 - 03:57:24 |
-| of which: reading `property-B-proof-side-3.md` section 2, joint promises, 2.3 second half, 2.4 | 03:55:23 - 03:57:24 |
-| writing and reading once more | 03:57:24 - 03:57:40 |
-
-**Not as asked:** the attempts inside (1), and those inside (2), were made in one run of thought each, so they have common marks, not one pair per approach.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

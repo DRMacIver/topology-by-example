@@ -1,6 +1,6 @@
-# Referee report on `perfect-normality-20.md`, sections 1 and 3 (FB in the power rows; the space along a scale)
+# Report on `perfect-normality-20.md`, sections 1 and 3 (FB in the power rows; the space along a scale)
 
-23 December 2026. Read: 20, sections 1 and 3; 17; 18; `perfect-normality-check-24.md`; 3, section 5; 9, sections 2-5; 14, sections 1, 8, 9, 11; 12, section 2; 16, sections 1-3. Lean, statements read: `Forcing/HereditaryRows/{FreePoset, FreeCopy, FreeReduction, FreeLimit, KeptBook, NarrowRow}`, `CanjarIteration/{Ground, Bounding, Stage, Model}`, `ProperIteration/{Pic, ChainCondition}`, `CreatureQSet/Fusion`. No build, no literature search. 3.5 was not judged.
+Read: 20, sections 1 and 3; 17; 18; `perfect-normality-check-24.md`; 3, section 5; 9, sections 2-5; 14, sections 1, 8, 9, 11; 12, section 2; 16, sections 1-3. Lean, statements read: `Forcing/HereditaryRows/{FreePoset, FreeCopy, FreeReduction, FreeLimit, KeptBook, NarrowRow}`, `CanjarIteration/{Ground, Bounding, Stage, Model}`, `ProperIteration/{Pic, ChainCondition}`, `CreatureQSet/Fusion`. No build, no literature search. 3.5 was not judged.
 
 ## 0. Errors first
 1. **3.2 is WRONG AS WRITTEN, theorem and corollary.** "Enlarging α is always allowed, and waiting ends, so all density arguments remain" fails: in one reading the space does not exist, in the other the theorem is false. Details in section 2. So the second proof of ~L in 3 power and 3 plain, 3.4, and the theorem of part 22 (cells 4 and 9 Q) are **not proved**. The proof of ~L for cell 3 in check 24, section 4, does not use 3.2 and is not affected.
@@ -8,7 +8,7 @@
 3. **1.3, gap.** A continuous chain of countable models N_α, α<w1, contains only aleph1 of the aleph2 or more names S. The same gap was found in part 18 (check 24, error 2), and the same repair works.
 4. **1.4, gap.** 1.3 is proved for V^{𝔽\*P} only, but is used in V^{𝔽\*ℍ\*P}, ℍ the other factors and the tail.
 5. **3.3(a), Miller forcing.** "Finitely many exceptions at each node separately" does not give a transitive order.
-6. **3.3(b)** does not apply to Q_Y as stated: deleted sets of nodes outside N are not controlled at x_ξ, ξ>=δ. Part 22, 1.8 repairs this; see `perfect-normality-check-26.md`.
+6. **3.3(b)** does not apply to Q_Y as stated: deleted sets of nodes outside N are not controlled at x_ξ, ξ>=δ. Part 22, 1.8 repairs this.
 
 **Theorem 1.6 stands after the repairs of 2-4:** FB, hence no Souslin tree and L, in 1 power S, 3 power S, 3 plain S, 5 power S, 7 power S.
 

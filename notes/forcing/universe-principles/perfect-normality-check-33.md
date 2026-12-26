@@ -1,6 +1,6 @@
-# Referee report on `perfect-normality-25.md`: L fails in 1 and 5, power and plain, without Souslin trees
+# Report on `perfect-normality-25.md`: L fails in 1 and 5, power and plain, without Souslin trees
 
-23 December 2026. Independent of the author. Read: 25 in full; 16, sections 1-5; 9, sections 2-6; 12, section 2; `property-B-10.md`, section 2 ([B10]); 14, section 7; checks 22, 27, 32 and the parts of check 19 on 2.1-2.5. No build, no literature search.
+Independent of the author. Read: 25 in full; 16, sections 1-5; 9, sections 2-6; 12, section 2; `property-B-10.md`, section 2 ([B10]); 14, section 7; checks 22, 27, 32 and the parts of check 19 on 2.1-2.5. No build, no literature search.
 
 ## 0. Errors first
 1. **Section 3, "cl(A_g) has countable levels": WRONG.** Only the closures cl(A) of the *conditions* have countable levels. A_g contains c^S for c with a new first value, again and again, so by density A_g has uncountably many first values: level 1 of cl(A_g) is uncountable. (`perfect-normality-check-13.md`, 4.2, noted the same for the older poset.) So 2.2 cannot be applied with S=cl(A_g), and 2.1 uses countable levels at every step. **Repaired in section 3**: A_g is isomorphic to a subset of another tree, which has countable levels. The repair needs the countable traces of [B10] 2.1.
@@ -55,7 +55,7 @@ So 25, 2.2 applies with S\* and Y, and P_g\*Sp(A_g) has (PN) over U. QED
 
 ## 5. Entries
 Added to `values-perfect-normality.yaml`, `checked: true`, before `principles:`: `specialised-hechler-laver-notree-power` (1 power S), `specialised-hechler-notree-power` (5 power S), `specialised-hechler-laver-notree` (1 plain S), `specialised-hechler-notree` (5 plain S). Each has ~L; K and N are not given.
-*Test on a scratch copy,* before the change, with `tools/universe_rows.py` at the levels lean, ordinary, checked, paper: each entry matches exactly one of the 101 rows; ~L does not contradict the rules; the models grow from 1407 to 1411 (checked) and from 1437 to 1441 (paper). In all four rows there is also a recorded universe with L, so **L is undecided in all four.**
+*Test,* before the change, with `topology_by_example.universes` at the levels lean, ordinary, checked, paper: each entry matches exactly one of the 101 rows; ~L does not contradict the rules; the models grow from 1407 to 1411 (checked) and from 1437 to 1441 (paper). In all four rows there is also a recorded universe with L, so **L is undecided in all four.**
 *For the owner of the file:* sections 2 and 3 of this report are mine and have no further reader. The entries depend on section 3 (short), not on section 2.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

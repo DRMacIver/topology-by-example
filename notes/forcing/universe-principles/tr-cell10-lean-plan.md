@@ -7,7 +7,7 @@ Labels: DONE = compiled with `--wfail`, no `sorry`; READ = declaration read here
 ## 0. Result
 
 * Cell 10 without Q (four rows) needs one new iterand and no new iteration theorem. The assembly is that of
-  `Wip/TrivialMiller2/Rows.lean` with MS in place of random forcing; `Catching` replaces `Separable` as in SplittingTrees12.
+  `Forcing/TrivialMiller` with MS in place of random forcing; `Catching` replaces `Separable` as in `Forcing/SplittingTrees`.
 * **Entropy is not needed.** Conditioning follows from a finite inequality (1.2). So no measure theory of Mathlib is used
   for MS itself: a measure is a function on nodes, and all integrals are finite sums over levels.
 * **Lebesgue density and upper semicontinuity are not needed** in the Claim of 7.2: see 1.4.
@@ -16,7 +16,7 @@ Labels: DONE = compiled with `--wfail`, no `sorry`; READ = declaration read here
 
 ## 1. Combinatorics outside models (DONE, 1099 lines)
 
-`Str = List Bool`; the successors of `s` are `s ++ [b]`, as in SplittingTrees12.
+`Str = List Bool`; the successors of `s` are `s ++ [b]`, as in `Forcing/SplittingTrees`.
 
 1. Mass.lean. `sumAt f s k` = sum of `f` over the extensions of `s` by `k` digits, defined by recursion on `k`.
    `IsMass m`: `0 <= m s` and `m (s0) + m (s1) = m s` (total mass not normalised). `gap m s = |m (s1) - m (s0)|`.
@@ -41,14 +41,14 @@ Labels: DONE = compiled with `--wfail`, no `sorry`; READ = declaration read here
 
 ## 2. What carries over from SP
 
-| SplittingTrees12 | use for MS |
+| `Forcing/SplittingTrees` | use for MS |
 |---|---|
 | Catching, Names, Tail, Cover (`Catches`, `Meeting`, `Untied`, `automorphismsInducedIn_silverMix_of_catching`) | unchanged |
 | Preserving: `rowPreserving_of_meeting`, `FinitelyMeeting.souslin`; ModelFusion: `FinitelyMeeting.meeting`, `.reflecting` | unchanged (stated for any poset) |
 | Splitting: `IsSplitting.exists_ne` (no ties), `exists_extension` | unchanged, through `NearlyFair.isSplitting` |
 | Branch: `forces`, `exists_name`, `exists_untied_split`, `addsReal` | same proofs with `supp` for `tree`; best generalised to a poset with a map to splitting trees which reflects the order and contains cones |
 | Poset: numbering of `List Bool`, `rel_mem`, `forall_omega`, `BoundedPoset` | numbering and tools; new formula |
-| Splitting: `Family.exists_step`, `of_fusion`; SplittingTrees12P: `exists_front` | replaced by section 1.3 (serving a level is weaker than fairness) |
+| Splitting: `Family.exists_step`, `of_fusion`; `Forcing/SplittingTrees`P: `exists_front` | replaced by section 1.3 (serving a level is weaker than fairness) |
 
 ## 3. Codes, closure in models, poset (DONE: Arith, Code, Submodel, Poset, ArithSection)
 
@@ -135,7 +135,7 @@ stages, Miller at the other even stages; at the odd stages `C` = tree poset (S) 
 
 (Order of the arguments, READ in Profiles.lean: power, s = aleph1, b, d, cov(M), non(M) > aleph1, Borel's conjecture, closed partition.)
 
-## 7. Cell 10, Q rows (second parcel, about 1500)
+## 7. Cell 10, Q rows (about 1500 lines)
 
     withQSet true false true false false false false sh, sh = false (T), true (S), with AutomorphismsInducedIn
 
@@ -143,7 +143,7 @@ stages, Miller at the other even stages; at the odd stages `C` = tree poset (S) 
    finitely many members up to measure `2^(-i)`, glue the decided relations along clopen sets and use `catch_` (check 27, 2.5).
 2. `SystemSteps` for Silver: `oneStep_of_finitelyDecisive` (READ) is stated for every system that can be merged, so this should be a corollary
    as for `pointSteps_finitelyDecisive` (30). My argument in check 27, 2.5 for Silver is then not needed.
-3. **`KeepsEscape` for the coding poset** (700): check 27, 2.6. The only other real risk; start with it in this parcel.
+3. **`KeepsEscape` for the coding poset** (700): check 27, 2.6. The only other real risk; start with it.
 4. `IsCompanion` for the mix, and the gluing theorem for `withCodes`: the reaching sets must avoid the stages with tasks (250).
 5. Rows (150).
 
@@ -152,7 +152,7 @@ stages, Miller at the other even stages; at the odd stages `C` = tree poset (S) 
 Order: 3, 4, 5c, 5b, 5a, 5d, 5e, 5f, 6; then 7. Parts 4 and 5b-c can go in parallel after 3. Total still to write: about 2850 for the four rows
 without Q (3: 780 with closure and rational values; 4: 550; 5: 1300; 6: 220), and about 1500 more for the two Q rows.
 
-State, 23 December 2026, 06:40 UTC: parts 1-3 are built. Of part 5: `Served.lean` (`exists_served`, `tendsto_mean`: the pure mathematics of 5b)
+State: parts 1-3 are built. Of part 5: `Served.lean` (`exists_served`, `tendsto_mean`: the pure mathematics of 5b)
 and `PointDense.lean` (`exists_branch_mem`: 5c). To write: parts 4, 5a, the statement of 5b in the model (the set of closed sets
 of the two kinds belongs to `N` and is dense, by `exists_served`, then `exists_branch_mem`), 5d-f, 6, 7. Sections 4 and 5 were written before
 part 3: where they speak of level words and of `exists_rational`, read the cuts of part 3. `lake lint` not run.
@@ -160,6 +160,6 @@ part 3: where they speak of level words and of `exists_rational`, read the cuts 
 A proposal for cell 6B, Q rows (new families made by Laver and random forcing before each coding step) does not carry over to
 cell 10 as it stands: Laver reals make b > aleph1, and random reals cofinally often make non(M) > aleph1, while cell 10 has b = non(M) = aleph1.
 
-On integration: SplittingTrees12 remains a dependency (Splitting, Catching, Preserving).
+On integration: `Forcing/SplittingTrees` remains a dependency (Splitting, Catching, Preserving).
 
 This plan was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

@@ -1,7 +1,7 @@
-# Property B, third manuscript: t > aleph1, not-A with t > aleph1, the Laver models, 7b
+# Property B, part 3: t > aleph1, the Laver models, and model 7b
 
 A: every countably tight compact Hausdorff space is sequential. B: every completely normal (T5) compact Hausdorff space is sequentially compact.
-J: every separable T5 compactum is countably tight. Labels as in the brief. "Compactum" means compact Hausdorff space. For b contained in a countable dense set, b' is the set of accumulation points of b.
+J: every separable T5 compactum is countably tight. Labels as in the [README](README.md). "Compactum" means compact Hausdorff space. For b contained in a countable dense set, b' is the set of accumulation points of b.
 
 ## 0. Results
 Errors first.
@@ -14,7 +14,7 @@ Results.
 5. **MA(aleph1) => SZ is now proved** (section 1), from Lemma 8.1 of `perfect-normality.md`.
 6. **not-A is realised with t > aleph1**, in the row MA(aleph1) (PUBLISHED, read: Dow) and in the row "t > aleph1 with a Souslin tree" (from the same paper, 4.2). Both are variants, not library models.
 7. After forcing with a Souslin tree a separable T5 compactum has no uncountable relatively discrete family of nonempty closed G_delta sets (3.1, PROVED HERE).
-8. *Not settled:* B in 4, 6, 6b, 7a, 8, 8a, 10, 7b, 11, 11a, realised_all_large_noTree; A in 4, 6, 6b, 7a, 8, 8a, 10. **The 30 minutes on each side are not reached for any of them** (section 7).
+8. *Not settled:* B in 4, 6, 6b, 7a, 8, 8a, 10, 7b, 11, 11a, realised_all_large_noTree; A in 4, 6, 6b, 7a, 8, 8a, 10. (section 7).
 
 ## 1. SZ (PROVED HERE)
 SZ: every countably tight compactum of countable spread is hereditarily Lindelof (HL).
@@ -91,23 +91,13 @@ If K is a counterexample of weight aleph1, 2.2(c) says that no sequence of K con
 ### 6.3 7b
 SPR and J hold (2^aleph1 > c), SZ fails (section 1), LS and FG fail (s = aleph2). A counterexample has countable spread, is not HL, and by 2.2 has no convergent sequence; its weight is at least s = c = aleph2. So it is a compactum of countable spread and weight aleph2 of the kind attempted in section 5, but with t = aleph1, so 2.3 does not apply at points of character aleph1. For not B in 7b the construction of section 5 is therefore *less* restricted than under t > aleph1; only the obstacle (i) is known. For B one would need that a T5 compactum of countable spread has a point of countable character or a convergent sequence. Not settled.
 
-## 7. Log (UTC, Wed 23 Dec 2026)
-| Start | End | Question, side | Where it stopped |
-|---|---|---|---|
-| 00:20 | 00:27 | literature for (1b), (2); first ideas on not A and not B with t > aleph1 | Dow's theorem; the obstacle in section 5 |
-| 00:27 | 00:28 | repairs of the referee worked into property-B-2.md and values-B.yaml | done |
-| 00:28 | 00:37 | one long run through (1a) not B, (1b) B, (2), then (3) and (4), both sides | theorem 2.1, lemma 3.1, 4.2; stops as in 3.2, 3.3, 5, 6 |
-| 00:37 | 00:40 | writing | |
-
-The clock was not read between the questions within the third entry, so no split by question can be given; most of it went to section 5. **Total mathematical time about 16 minutes for all questions together.** So no question here has 30 minutes on either side, and none can be listed as open on this basis.
-
 ## 8. Values
 Rules: SZ => K; Co => SZ. Variants: `dow-ma-not-A` (4.1), `dow-sigma-centred-tree-not-A` (4.2). No value of B is new.
 
 ## 9. What needs checking
 2.1-2.3, 3.1, section 1, and 4.2 (that the lemmas of Dow's paper are used within their hypotheses).
 
-## 10. Literature read in this session
+## 10. Literature read
 Nyikos, Classic Problems V and VI with the comments of 2003 (arXiv math/0312456); Nyikos, Shapirovskii, Szentmiklossy, Velickovic (1992); Tall, arXiv 1607.04368 (section 4) and 1607.04370 (sections 2-4); Tall, arXiv 1104.3471 (sections 5-6 in part); Dow, *Generalized side-conditions and Moore-Mrowka* (introduction, 5.5, section 6, 7.1); Dow and Juhasz, arXiv 2012.02751, section 2.
 Not obtained: Larson-Todorcevic, *Katetov's problem*; Nyikos, *Hereditary normality versus countable tightness in countably compact spaces* (1992).
 

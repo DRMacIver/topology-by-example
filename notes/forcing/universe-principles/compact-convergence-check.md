@@ -1,4 +1,4 @@
-# Referee report on `compact-convergence.md`
+# Report on `compact-convergence.md`
 
 Every result labelled PROVED HERE was reconstructed on paper. Lean statements and proofs were read, not run. "Read" for a paper means
 that I read the statement (and the proof where noted) in the paper itself. Table and rules were compared by script with the

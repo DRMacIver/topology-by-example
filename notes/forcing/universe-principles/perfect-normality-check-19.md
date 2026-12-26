@@ -1,5 +1,5 @@
-# Check 19: `perfect-normality-13.md`, part (a), theorem A (N in the row 3 Q T)
-Read as a hostile second reader. Notation of part 13. "10, 4.x" is `perfect-normality-10.md` with the repairs of `perfect-normality-check-11.md`, "15" is `perfect-normality-15.md`.
+# Report on `perfect-normality-13.md`, part (a), theorem A (N in the row 3 Q T)
+Notation of part 13. "10, 4.x" is `perfect-normality-10.md` with the repairs of `perfect-normality-check-11.md`, "15" is `perfect-normality-15.md`.
 
 ## 1. Verdict
 **Theorem A stands.** The gap named by the author (limits) is closed in section 3; Miyamoto's theorem is not needed. Small repairs in section 2. All 13 values are right. Remark 1 gives more than it says for cells 7 and 8, and fails for 4, 9, 10 (sections 4, 5).
@@ -42,11 +42,6 @@ Let (σ_v) list 2^{<w}, θ(x)=σ_v if 2^v is the largest power of 2 dividing x, 
 The length of θ(x_0)⌢...⌢θ(x_{n-1}) is at most β(h_n), β∈V_λ. For k<w let v(k) be so large that each string ρ of length <=β(k) has some σ_v, v<=v(k), with ρ⌢σ_v∈D, and let φ(k) be such that B_i∩[k,φ(k)) has at least 2^{v(k)+2} elements. φ∈V_λ. Take n with h_n>=m, h_{n+1}>=φ(h_n). Define p at the missing points below h_n and at the missing points of [h_n,h_{n+1})\B_i.
 The free points of B_i allow x_n to be any number of an interval of length >2^{v+1}, so θ(x_n)=σ_v is possible, and c is forced into D. QED
 So for 4 and 9 the library's coding has to be used, as in 15, 2.7. **10 Q T stays a LEAD**, with the failure point of 15, section 3.
-
-## 6. Values, times
-Entered: `tower-chunk-canjar-qset-tree` (3 Q T, N), `checked: true`. Entered with `checked: false`: `tower-cohen-qset-notree` (8 Q S), `tower-cohen-qset-tree` (8 Q T), `tower-wide-cohen-qset-tree` (7 Q T).
-Script (`date` 04:05:39): N forced 20, both 52, one value 22, unknown 7. The main file `notes/forcing/universe-principles.yaml` now has the code PF twice; I dropped the second copy for the count only.
-Reading, sections 3-5 and writing: from 04:02:07; this file was saved just after 04:05:16. No separate times were taken for the sections. No web search. Nothing was compiled.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.

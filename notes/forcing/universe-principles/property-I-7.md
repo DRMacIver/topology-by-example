@@ -1,12 +1,12 @@
-# Property I, seventh part: power rows with s < c
+# Property I, part 7: power rows with s < c
 
-23 December 2026. Labels as in BRIEF.md. Continues property-I-5.md section 1 and property-I-check-5.md. Theorems A and B were checked in property-I-check-6.md (its section 5 lists the parts not read), which also found the shorter route read in section 7 and compiled in Lean. Section 8 has no second reader.
-Only one rule is used for I: **SL => ~I** (LEAN), SL being "s < c and s < aleph_omega".
+Labels as in the [README](README.md). Continues property-I-5.md section 1. Theorems A and B have had a second reader; section 7 has a shorter proof for the row of Theorem B, which is compiled in Lean. No second reader: section 5, attempts 1, 2 and 4 of section 4, the reading of `exists_ctm_model7b_predicts` in section 3, and section 8.
+Only one rule is used for I: **SL => ~I** (LEAN). SL says that for some cardinal k with s <= k < c the countable subsets of k have a cofinal family of size k; "s < c and s < aleph_omega" implies it. In the models of this file k = aleph2.
 Codes: BN = CH; X = 2^aleph1 > c; ~D, C, Hu, Me, R, M say that s, t, b, d, cov(M), non(M) > aleph1; ~E = uncountable Q-set; Z = Borel's conjecture; Co = MA(aleph1); ~O = Souslin tree; Pa = partition of [0,1] into aleph1 closed sets.
 
 ## 0. Errors and limits first
 
-1. Section 6 of property-I-check-5.md cannot give a power row: MA(aleph1) for sigma-centred posets gives t > aleph1, hence 2^aleph1 = c, and the collapse forces 2^aleph1 <= aleph3 = c.
+1. The iterations of property-I-5.md 1.1, also in the Lean form (length aleph_{omega+1}, then a collapse of c to aleph3), cannot give a power row: MA(aleph1) for sigma-centred posets gives t > aleph1, hence 2^aleph1 = c, and the collapse forces 2^aleph1 <= aleph3 = c.
 2. The iteration behind `exists_ctm_model7b_predicts` does **not** work without CH in the ground (section 3).
 3. The iterands of Theorem A have **no** small dense subsets (section 3), so Theorem A does not fit `fsIterPoset` or `lmaIterPoset`. Theorem B replaces them by other posets of size aleph1 and does fit `lmaIterPoset`.
 4. I have **no** proof for the row without a Souslin tree (section 4).
@@ -32,7 +32,7 @@ Conditions of the first two with the same s have a common extension, so the prod
  - cov(M) > aleph1: the Cohen real of step a is in no meagre set coded in V_a.
 
 *Upper bound for s.* Let c_a be the Cohen real of step a. A meagre set has its code in some V_a with a < omega2 and does not contain c_a. So {c_a : a < omega2} is not meagre and non(M) <= aleph2.
-s <= non(M) in ZFC: for infinite x the set of y with x cap y or x minus y finite is meagre, so a nonmeagre set of reals (its infinite members) splits every x. Hence **s = aleph2 < c = aleph3**, and SL holds.
+s <= non(M) in ZFC: for infinite x the set of y with x cap y or x minus y finite is meagre, so a nonmeagre set of reals (its infinite members) splits every x. Hence **s = aleph2 < c = aleph3**, and SL holds. In the same way b <= non(M) <= aleph2. The Hechler reals of the steps a < omega2 dominate every real, so d <= aleph2 and cov(M) <= d gives cov(M) = aleph2.
 
 *Tree.* A poset with property K keeps T ccc: given uncountably many pairs (p_i,t_i), pass to uncountably many i with the p_i pairwise compatible; two of the t_i are comparable. So P x T is ccc and T is ccc in V*. T is normal, so it stays Souslin. QED
 
@@ -69,7 +69,8 @@ The 13 values, and SL, are those of Theorem A, for the same reasons.
  - **Cohen forcing.**
 In the first two, (s,a) and (s,a') have the common extension (s, a cup a'). So they are sigma-centred, and they have aleph1 conditions. A coding of the pairs by omega1 in L turns each into a preorder on omega1 which is **defined uniformly** from (x_i). No choice of an ultrafilter is needed.
 
-*Iteration.* Let (r_z : z < lambda) list the nice names of subsets of omega for the final poset P_lambda; there are lambda^aleph0 = lambda of them. Let a -> (k_a, e_a) from lambda to {0,1,2} x E take each value cofinally often, with e_a given together with an enumeration of length omega1.
+*Iteration.* Let D be the set of finite partial functions from lambda to omega1; the conditions with values in omega1 (and not names) are dense at each stage and belong to D, whatever the iterands are. Let (r_z : z < lambda) list all functions from omega to the countable subsets of D; there are lambda^aleph0 = lambda of them. The value of r_z in a generic extension is the set of n such that r_z(n) meets the generic filter, and r_z is a P_a-name if all conditions in it have domain inside a.
+So the list does not depend on the iteration, and by the ccc every real of the final model is the value of some r_z. Let a -> (k_a, e_a) from lambda to {0,1,2} x E take each value cofinally often, with e_a given together with an enumeration of length omega1.
 At step a let x_i be the value of r_z, z the i-th member of e_a, if r_z is a P_a-name, and x_i = omega otherwise. Use the poset of kind k_a for this sequence.
 
 *(a) Cardinals.* All iterands are sigma-centred, so P_lambda has property K, and T stays Souslin as in Theorem A. P_lambda has a dense subset of size lambda, so c <= lambda^aleph0 = lambda, and there are lambda Cohen reals. So c = lambda < lambda^+ <= 2^aleph1.
@@ -78,6 +79,7 @@ At step a let x_i be the value of r_z, z the i-th member of e_a, if r_z is a P_a
 For each kind k there is a > b with (k_a, e_a) = (k, e). Then every member of Y is some x_i at step a. Kind 0 gives an infinite set which no member of Y splits, kind 1 a function dominating those coded in Y, kind 2 a real in none of the meagre sets coded in Y.
 
 *(c) s <= aleph2.* LEAN, read and not compiled: `LargeMASplitting.narrow` holds for **every** book of `lmaIterPoset`; the active iterands need only be ccc. Consequence: if S is the set of steps using one fixed name of Cohen forcing, then for each infinite x in V* all but aleph1 of the Cohen reals with index in S split x. So any aleph2 of them form a splitting family.
+*A proof on paper.* Close the countable support of a name for x under "all coordinates used by the names of the iterands at its members". Each iterand has a name with aleph1 conditions, so the closure Z has size at most aleph1, and P_Z is a complete suborder. For a Cohen step u outside Z the set Z u {u} is closed too, and its poset is P_Z x C. So the Cohen real of step u is Cohen over a model containing x, and splits x.
 In `splittingNumberLeAleph2In` the hypothesis `hH` (the book hits every name cofinally often) is used only once, to see that S has size lambda. Here that holds by the choice of k_a. QED
 
 *Why t = aleph1 survives.* For given sets with infinite finite intersections one would like a pseudo-intersection. The list E only gives a larger family, in which finite intersections may be finite, and the recursion may then choose complements of the given sets.
@@ -91,7 +93,7 @@ If all given families could be treated, t > aleph1 and 2^aleph1 = c would follow
 The second use is only a count. The first is essential: `fsIterPoset` takes names of preorders on omega1 (`fsNicePreorders`). Nothing else in the proof uses CH: 2^aleph1 > c comes from aleph3 subsets of omega1 in the ground, and the tree from sigma-centredness.
 
 **No dense subset helps in Theorem A.** If D is dense in Hechler forcing, the functions f with (s,f) in D for some s are a dominating family. So |D| >= d, and d = aleph3 in V_0, because of the aleph3 Cohen reals. If D is dense in M(U), the sets A with (s,A) in D generate U together with the cofinite sets, so |D| >= the character of U, which is at least cov(M) = aleph3 in V_0. So already the first step does not fit on omega1 (or on omega2).
-Length omega2 with iterands on omega1 fails too: families of aleph1 reals taken from aleph3 reals need at least aleph3 tasks.
+This bookkeeping also fails for length omega2 with iterands on omega1: families of aleph1 reals taken from aleph3 reals need at least aleph3 tasks. (This does not show that no such iteration exists.)
 
 | Iterand | `fsIterPoset` (length omega2, on omega1) | `lmaIterPoset` (length aleph_{omega+1}, on omega1) |
 |---|---|---|
@@ -133,6 +135,8 @@ At the level `paper`, I is open in 33 of the 101 rows; 9 of them have a model of
 
 ## 6. Order of lemmas for Theorem B in Lean
 
+Not needed for the row, which is compiled by the route of section 7. Steps 12 and 13 would need more than a weaker hypothesis: `exists_cohen` and `lma_cohen_nice` take the book as an argument and give the Cohen name only behind an existential quantifier, so the name has to be defined before the book.
+
 Write W for the ground, L for lambda = `lmaLambda W`. Names marked (exists) were read; the others are to be written. Many lemmas of `LargeMAModel.lean` are private and need `import all`, as in `LargeMASplitting`.
 
 1. **Ground.** `addOmega1Poset` with kappa = (aleph_{omega+1})^+ over `exists_ctm_constructible`: CH, Souslin tree, alephs up to aleph_omega (exists: `addOmega1Poset_isCountablyClosed`, `_aleph2_cc_of_ch`, `_adds_kappa_subsets`, `aleph2CC_and_countablyClosed_preserves_alephOmega`). New: aleph_{omega+1} and its successor are preserved, so 2^aleph1 does not inject into L.
@@ -146,16 +150,16 @@ Write W for the ground, L for lambda = `lmaLambda W`. Names marked (exists) were
 9. **The tree survives.** Port `fsIter_sigmaCentred_prod_hasCCC` (or `CoherentTree.fsIter_prod_hasCCC`) to `lmaIterPoset`, then `b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree` (exists, for any poset).
 10. **Capture.** A family of aleph1 reals of the final model consists of values at one step a, of any wanted kind (`ccc_exists_ground_cover` (exists), step 3, `lmaNicePreorder_support_bound` (exists)).
 11. **s, b, cov(M) > aleph1** from 5, 10 and `lmaIter_stage_generic_filter` (exists).
-12. **s <= aleph2.** Restate `splittingNumberLeAleph2In` with the hypothesis that the one Cohen name occurs cofinally often; the proof does not change.
+12. **s <= aleph2.** Restate `splittingNumberLeAleph2In` with the hypothesis that the one Cohen name, defined independently of the book, occurs cofinally often.
 13. **c >= aleph_omega and c > aleph2.** The same weakening of the hypothesis in `lmaIter_adds_lambda_reals`.
 14. **c <= L < 2^aleph1.** `b3_ch_ccc_powerset_omega_bound` (exists; despite its name it takes the count as a hypothesis) with step 2, then step 1.
 15. **Joint theorem.** `realised_of_power` with `withTree true false true true true true false false` (as in `realised_all_large_power`) gives the profile; `SplittingNumberLeAleph2In.splittingNumberSmallIn` (exists) gives SL. State both for the same model.
 
-The main costs are steps 4, 6 and 9. Steps 5, 12 and 13 are safe first parcels.
+The main costs are steps 4, 6 and 9. Steps 5, 12 and 13 are independent of these.
 
-## 7. Second reading of the short route (section 4 of property-I-check-6.md)
+## 7. A shorter route to the row of Theorem B
 
-**Verdict: correct.** It replaces Theorem B for cell 1, power, with a tree. Notation: L is the constructible model (GCH); P in L is the ccc iteration of `TowerRow.lean`, L[G] satisfies MA(aleph1), s <= aleph2 and c >= aleph_omega; Q in L is the set of countable partial functions from kappa x omega1 to 2, where kappa is the successor in L of a cardinal which is at least |P(omega x P)|; C is Cohen forcing; H x G x r is generic for Q x P x C over L, W = L[H], K = L[G][r], N = W[G][r].
+**Theorem.** N, defined below, has the 13 values of cell 1, power, with a Souslin tree, and SL. (This replaces Theorem B for that row. The proof has had a second reader and is compiled in Lean.) Notation: L is the constructible model (GCH); P in L is the ccc iteration of `TowerRow.lean`, L[G] satisfies MA(aleph1), s <= aleph2 and c >= aleph_omega; Q in L is the set of countable partial functions from kappa x omega1 to 2, where kappa is the successor in L of a cardinal which is at least |P(omega x P)|; C is Cohen forcing; H x G x r is generic for Q x P x C over L, W = L[H], K = L[G][r], N = W[G][r].
 
 1. **P is ccc in W.** Suppose q forces that t is an injection of omega1 onto an antichain of P. Build in L a decreasing sequence q_i (i < omega1) below q and a_i in P such that q_i forces t(i) = a_i. At a limit i the sequence built so far is countable and lies in L, so it has a lower bound. For i < j the condition q_j forces a_i and a_j to be distinct and incompatible; both statements are absolute. So {a_i} is an uncountable antichain of P in L, a contradiction. (Q must be closed in L and P must lie in L; nothing is said about posets of W.)
 2. **Generic filters.** A dense subset of P in L is one in W, so a G generic over W is generic over L, and L[G] is the TowerRow model for that G. Every theorem used about L[G] holds for all generic G. P is not claimed to be an MA iteration in W, and MA(aleph1) fails in N.
@@ -169,7 +173,7 @@ What does not pass: t > aleph1 and MA(aleph1). A set B as in 4 need not have the
 
 *Correction to section 2.* The remark there that the tree cannot be obtained by the method of `TowerRow.lean` does not follow and is withdrawn: 7 does it.
 
-**LEAN.** All of this is compiled in `lean/TopologyByExample/Wip/RestrictedMartin/`: `ClosedChain` (1), `Covers` (3, 4), `CoverValues` (5), `PowerExtension` (2^aleph1 > c, for any ccc poset over any model of CH), `TowerPowerRow` (`exists_holds_all_large_power_splittingNumberSmall`: the row and SL in one model).
+**LEAN.** All of this is compiled in `lean/TopologyByExample/Forcing/RestrictedMartin/`: `ClosedChain` (1), `Covers` (3, 4), `CoverValues` (5), `PowerExtension` (2^aleph1 > c, for any ccc poset over any model of CH), `TowerPowerRow` (`exists_holds_all_large_power_splittingNumberSmall`: the row and SL in one model).
 
 ## 8. Which other power rows the trick gives
 

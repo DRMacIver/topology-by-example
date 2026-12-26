@@ -1,4 +1,4 @@
-# Lean results of lean/TopologyByExample/Forcing/ConvergenceModels, in the form of BRIEF.md ("Machine-readable results").
+# Lean results of lean/TopologyByExample/Forcing/ConvergenceModels.
 # Each source theorem gives ONE countable transitive model with the profile (or the values of the numbered model) and SC.
 # V follows from SC by SC_imp_V in every case. BL, SP: bounded localisation, slalom property.
 recorded:

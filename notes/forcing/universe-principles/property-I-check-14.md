@@ -1,6 +1,6 @@
-# Property I, check 14: second part of `property-I-11.md` (11-A to 11-F, 8.2, 8.4, 9.3)
+# Report on second part of `property-I-11.md` (11-A to 11-F, 8.2, 8.4, 9.3)
 
-Second reader, 23 December 2026. Read: `property-I-11.md` sections 4, 7 to 11; `property-I-7b.md` (Good, Lemmas 5 to 8, 19); parts of `property-I-7c.md`, `property-I-8.md`, `property-I-check-8.md`. Nothing compiled, no paper opened. Not refereed: sections 1 to 6, 8.3, 9.1, section 10.
+Read: `property-I-11.md` sections 4, 7 to 11; `property-I-7b.md` (Good, Lemmas 5 to 8, 19); parts of `property-I-7c.md`, `property-I-8.md`, `property-I-check-8.md`. Nothing compiled, no paper opened. Not refereed: sections 1 to 6, 8.3, 9.1, section 10.
 
 ## 0. Errors first
 1. **8.2 is wrong as argued.** The configuration (S_n), B which the proof calls contradictory exists already in V_0[m_0], for *all* sequences of V_0, and for the colouring used there both halves contain full sets (counterexample in section 3). So **item 7.3, "4.5 for every uncountable Y inside V_0 is false", is not established.** It may still be true through another colouring; I have no proof either way. 11-A to 11-F do not use 8.2.
@@ -78,6 +78,6 @@ But K*_m is a real of W, chosen after x|delta. Good+ for *all* reals of W as lab
 ## 7. Next
 (1) 6.4: define admissible candidates, or find x and (y_c) for which the obstruction has a Z not seen by labels in V_0[m_0]. (2) Withdraw 7.3 and 8.2, or find another colouring.
 
-Times (`date`, UTC, 23 December 2026): start 05:32:12, report written 05:45:18. No builds, no git changes, no other file changed.
+No builds, no git changes, no other file changed.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

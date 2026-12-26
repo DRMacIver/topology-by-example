@@ -1,4 +1,4 @@
-# Referee report on `perfect-normality-14.md`, 9.2 (cell 7, Q S, with L false) and 9.4 (cell 9, reduction)
+# Report on `perfect-normality-14.md`, 9.2 (cell 7, Q S, with L false) and 9.4 (cell 9, reduction)
 
 Read for this: 14, sections 7-9; `perfect-normality-check-20.md` in full; part 9, sections 2-4; the verdicts of `perfect-normality-check-12.md`; `notes/forcing/universe-combinations.md` (random reals over a restricted axiom; narrow sets); headers of `Forcing/RandomSouslin/Bounding/{Keep,Poset,Thin}.lean`. I did not open `perfect-normality-check-17.md`; section 7 is used only through check 20. MEMORY marks facts not looked up. No build.
 "System" = open system O_{z,v}, z in Z_delta, v < w, increasing in v. eta(k), z_k as in check 20, section 2.
@@ -16,7 +16,7 @@ Read for this: 14, sections 7-9; `perfect-normality-check-20.md` in full; part 9
 * *A Q-set and K.* The Q-set gives uncountable closed discrete sets in normal spaces of its own, not in K. No theorem known to me passes from an uncountable Q-set to L.
 * *cov(N), cov(M) > aleph1.* Points of K have countable support, so K is a Corson compactum; it is ccc and not separable. That needs the failure of MA(aleph1), which holds as b = aleph1. If K carried a strictly positive measure, cov(N) > aleph1 would make it metrizable (Kunen and van Mill, MEMORY); (O^<w) excludes such a measure (check 12, section 2).
 * *X large in the ground model.* X is the set of all reals of V0. Later it is meagre and null (Cohen, random reals). Any set of reals of size aleph1 can be made a Q-set by ccc posets, so nothing special about X is used.
-* *The rules* (`universe_rows.py`): the profile with ~L is consistent at the levels lean, checked and paper; it forces ~K and leaves N open. The row has entries with L true (`guess-qset-narrow-no-compact-l-space`, `gently-qset-narrow-notree`); they come from other iterations. So L takes both values there.
+* *The rules* (`topology_by_example.universes`): the profile with ~L is consistent at the levels lean, checked and paper; it forces ~K and leaves N open. The row has entries with L true (`guess-qset-narrow-no-compact-l-space`, `gently-qset-narrow-notree`); they come from other iterations. So L takes both values there.
 
 ## 2. The space and the invariant
 **K after X: CORRECT.** The approximations to N_e are a countable poset in V0[N_{e'} : e'<e], so the iteration is ccc of length w1 and CH holds in V1 = V0[N_e : e<w1]. *Guessing:* a name for an uncountable set E of objects is coded by a subset of w1 in V0; diamond guesses its part below d for stationarily many d; by the ccc a club of V1 contains a club of V0, so at some guessed d the value is E restricted to T_{<d} and (T_{<d},E restricted) is elementary. T_d is built in V0[N_{e'} : e'<d], where this value is known. So the proof of (O^m) in 9, 3.1 goes through. (T5), (T7) as before; they concern countable objects.
@@ -70,7 +70,5 @@ So the row is exactly cell 7, Q S. ~K follows by the rules; N is not decided.
 
 ## 6. Value
 One entry in `values-perfect-normality.yaml`: `generic-levels-over-qset-special`, cell 7 Q S, with ~L, `checked: true`. None for cell 9.
-
-Times (`date`, UTC, 23 December 2026): 04:09:22 - 04:13:09.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

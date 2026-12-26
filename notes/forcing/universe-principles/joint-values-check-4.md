@@ -1,4 +1,4 @@
-# Referee report on `joint-values-1.md`, section 12 (B => N refuted), and further values in the 2B Q T model of `property-B-check-27.md`
+# Report on `joint-values-1.md`, section 12 (B => N refuted), and further values in the 2B Q T model of `property-B-check-27.md`
 
 Read: section 12 and 4.3, 4.4 of `joint-values-1.md`; `perfect-normality-10.md` ("pn-10") section 2; `perfect-normality-11.md` ("pn-11") section 1; `perfect-normality.md` section 7; `perfect-normality-4.md` ("pn-4") sections 2, 4, 5; `perfect-normality-3.md` section 2; `property-B-proof-side-4.md` 5.1 to 5.3 and 5.6. Lean, read and not built: `JointProfiles/{OneBound,OneBoundTower}`, `CreatureQSet/{Params,Numbers,Class}`, `UltrafilterTower/Tower`. Section 13 of `joint-values-1.md` was not refereed. No literature search.
 
@@ -26,7 +26,7 @@ Read: section 12 and 4.3, 4.4 of `joint-values-1.md`; `perfect-normality-10.md` 
 *Compatibility with B and SA.* The compactification has no uncountable free sequence, but each sequence in it has a convergent subsequence. So SA says nothing about it.
 
 ## 2. The 2B Q T model: what is decided
-**By existing rules** (`universe_rows`, level lean): ~L, ~K, ~Mp, ~Al, ~WB. They need no new argument.
+**By existing rules** (`topology_by_example.universes`, level lean): ~L, ~K, ~Mp, ~Al, ~WB. They need no new argument.
 
 **~Tr (PROVED HERE): the model satisfies LB (localisation below one bound), and LB => ~Tr is LEAN.**
 *Proof.* Let P_j = 2^{k_j} be the numbers of points of `CreatureQSet/Numbers`, w(j) = s'(j) = 2^{k_j/4}, and b(j) = 2^{2^{P_j}}. For each m, m w(j) <= P_j for almost all j, so 2^{2^{m w(j)}} <= b(j). This is what LB asks of w and b.
@@ -51,9 +51,5 @@ The tower (T_x) of length omega2 does generate an ultrafilter. The construction 
 **V.** The rules do not decide it: no X, no t = c, and no SC, TF or TT is proved. `property-V-2.md` 1.10 and 1.13 leave V undecided already in the Mathias model.
 **I.** The rules do not decide it: s = c, so SL fails, and neither IS nor SN is proved. `property-I-10.md` leaves the Mathias model undecided.
 These four are statements about our records and my short attempts, **not** candidates for a list of open questions.
-
-## 4. Test and log
-Changed: the two entries (and the sentence about them in the header comment) of `values-joint-1.yaml`; the entry above in `values-B-proof.yaml`. Tested first on a copy of all `values-*.yaml`, then on the files: no contradiction at the levels checked and paper.
-`date`, UTC, 23 December 2026: start 05:54:27, values entered by 06:03:33, report written at 06:04:44. The attempts of section 3 were not timed separately.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

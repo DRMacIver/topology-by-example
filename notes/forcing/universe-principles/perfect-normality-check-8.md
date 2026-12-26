@@ -1,4 +1,4 @@
-# Referee report on `perfect-normality-6.md`
+# Report on `perfect-normality-6.md`
 
 Read: sections 0-3 of part 6, with parts 1-5 and `perfect-normality-check-7.md` as background; the Lean files named in section 7. No Lean was compiled.
 

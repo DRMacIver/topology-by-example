@@ -1,7 +1,7 @@
-# Property B, proof side, seventh file: J with b > aleph1 and with a Q-set, beside the promise poset
+# When B holds, part 7: J with b > aleph1 and with a Q-set
 
 Labels: PROVED HERE = my proof, no second reader; READ (where); LEAN = statement read in the library, not its proof unless said; MEMORY; LEAD = not proved.
-P is the poset with promises of `colouring-kept-notebook.md`, Q = P(omega)/fin, R the library's totally proper poset against Souslin trees, S = {a < omega2 : cf a = omega1}. "CS" = countable supports, "FS" = finite supports.
+P is the poset with promises of `property-B-proof-side-6.md`, section 1A, Q = P(omega)/fin, R the library's totally proper poset against Souslin trees, S = {a < omega2 : cf a = omega1}. "CS" = countable supports, "FS" = finite supports.
 
 ## 0. Results, errors first
 1. **Error in the question, which comes from my wording in `property-B-check-10.md` 5.6.** E => J is a rule (LEAN, `E_imp_J`). So in the six rows with E and b > aleph1 it is not J that is missing, it is **E**: a model of that kind has to be shown to lie in the row at all. J by another way does not show E. **None of the six rows is obtained here** (section 5).
@@ -96,19 +96,10 @@ So E stays open in these models. In 2B and 6B Borel's conjecture would have to b
 | plain 3, 4, 7, 8, 9, 10, 11, 11P, 12, 12P | `property-B-check-10.md`, section 5 |
 | 1 Q; 5 Q; t > aleph1 without MA(aleph1) | here, 4.2-4.4, no second reader |
 
-Thirteen rows. Checked with the clauses of `tools/universe_rows.py` (level paper): SA and J are consistent with the three new rows, B follows, UT and NM are false there, and none of the three has a recorded value of B. Nothing entered in a values file: no second reader.
+Thirteen rows. Checked with the clauses of `topology_by_example.universes` (level paper): SA and J are consistent with the three new rows, B follows, UT and NM are false there, and none of the three has a recorded value of B. Nothing entered in a values file: no second reader.
 
 ## 7. What to check first
 1. 1.2: that W* is in N[G_{a_n}] and x is used only for the choice of l. 2. 3.1 against `j-and-t.md` section 5. 3. 4.3: the equivalence for increasing sequences. 4. That the FP stages do not disturb the bookkeeping for X: the avoiding poset is defined in the current model from the codes of X and a subset of X.
 *For Lean:* the finite-support framework `Book` does not apply; the CS framework of the notebook does. 1.2 with the tests of 1.4 is one theorem.
-
-## 8. Log (`date`, 23 December 2026, UTC)
-| Work | Times |
-|---|---|
-| start; reading the definitions of IP and the posets | 03:33:05 |
-| (a) and (b) together: 1.2, 2, 3, the attempts of section 5 (in thought); reading `j-and-t.md`, `HechlerQSet`, `TowerQSet` | up to 03:39:52 |
-| rows with the tool, 4.2-4.5 | 03:41:23 - 03:41:39 |
-
-The separate attempts have no times of their own: I did not run `date` between them. No build was run.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

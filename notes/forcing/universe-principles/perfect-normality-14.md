@@ -1,5 +1,5 @@
-# Perfect normality 14: L in the other rows without a Souslin tree
-23 December 2026, times from `date -u`. Continues parts 9 and 12 ("9, x.y", "12, x.y"). PROVED HERE = mine, **no second reader**. SKETCH = steps are missing, and are named.
+# Perfect normality, part 14: L in the other rows without a Souslin tree
+Continues parts 9 and 12 ("9, x.y", "12, x.y"). PROVED HERE = mine, **no second reader**. SKETCH = steps are missing, and are named.
 
 ## 0. Result: preservation lemmas, but no row settled with full proof
 Codes: X: 2^{aleph1}>c; ~E: a Q-set; D: s=aleph1; Hu: b>aleph1; Me: d>aleph1; R: cov(M)>aleph1; M: non(M)>aleph1; Z: Borel's conjecture; C: t>aleph1; O: SH. The list has 37 rows: 6 of cells 11, 11P (part 12), 3 of cell 2, and 28 others; all 28 have d>aleph1. "known" = value shown by the script.
@@ -20,8 +20,8 @@ Codes: X: 2^{aleph1}>c; ~E: a Q-set; D: s=aleph1; Hu: b>aleph1; Me: d>aleph1; R:
 **L false: my method gives no value in any of the 28 rows.** (O^m) survives everywhere, but the space also needs (M), and (M) is d=aleph1 (section 2). **L true:** the two-case method needs a list of all compact spaces, so 2^{aleph1}=c; in the plain rows one must exclude Q-sets as well (12, section 6). It is usable in the Q S rows only: two sketches, and exact obstacles in 1, 2B, 4, 5.
 Results which are proved: 1.1-1.5 (what preserves compact HL spaces), 2.1, 3.1 (a ccc poset for L), 3.2, 3.3 (a measured poset for L which keeps the old reals non-null).
 
-**Second round: section 7** (MA for posets keeping K; rigid trees). It settles no row either, but isolates the one missing statement, (NR).
-**Third round: section 8.** For a redesigned space (NR) holds after Cohen and random reals, and **L is false with SH in cell 7, plain**. **Fourth round: section 9**: the same in cell 7, Q; table in 9.8. **Fifth round: section 11**: the same in cell 9, plain and power. The tables below are those of the first round; for cell 7 see 8.5-8.6.
+**Section 7** (MA for posets keeping K; rigid trees). It settles no row either, but isolates the one missing statement, (NR).
+**Section 8.** For a redesigned space (NR) holds after Cohen and random reals, and **L is false with SH in cell 7, plain**. **Section 9**: the same in cell 7, Q; table in 9.8. **Section 11**: the same in cell 9, plain and power. The tables below are those of sections 1 to 6; for cell 7 see 8.5-8.6.
 
 ## 1. Posets which keep every compact L-space
 For K⊆2^{w1} compact, coded by its projections, K is also the space with this code in an extension. Boxes [σ]⊆K, σ finite. K is not HL iff there are σ_ξ, ξ<w1, with [σ_ξ]⊄∪_{η<ξ}[σ_η]; by compactness: iff [σ_ξ] is in no finite union of earlier ones. **This is a property of finite subfamilies, and absolute for each of them.**
@@ -78,7 +78,7 @@ The version with approximations, needed for countable supports ("preserving rand
 ## 5. Next
 1. 2.3, failure 3 (L false with t>aleph1 and SH; cells 1, 5): continued in section 7, next step in 7.11. 2. The three missing points of 4.3. 3. (FC) or "K is HL" at limits of countable supports, for which Mathias iterations are the first test (cell 2B).
 
-## 7. Second round: MA for the posets which keep K, and rigid trees
+## 7. MA for the posets which keep K, and rigid trees
 **Result: rows 1, 5 and t>aleph1 with SH are still not settled.** PROVED HERE (no second reader): the restricted axiom is consistent (7.4); a Souslin tree can be destroyed with K alive unless it is of one kind, "rigid" (7.2, 7.3); the ground model of part 9 has no rigid tree (7.5), and the Souslin trees made directly from a Cohen real are not rigid (7.6). MISSING: that *no* tree of the final model is rigid.
 K is a zero-dimensional compact HL space, [σ] its basic clopen sets, S an Aronszajn tree (countable levels, no uncountable branch). Two finite subsets of S are *free* if all their cross pairs are incomparable. A poset *keeps K* if K stays HL.
 
@@ -94,7 +94,7 @@ So Sp(S) is the *best* poset: if anything at all specialises S with K alive, Sp(
 
 **7.3 The dichotomy asked for (PROVED HERE).** *(a) If a Souslin tree S keeps K as a poset, then S has no rigid family of single nodes. (b) If S has a rigid family of single nodes E, then in every extension with the same w1 in which K is HL, E has no uncountable antichain. So as long as K lives, a subtree of S stays Souslin (or gets a branch, and then K is dead by (a)).*
 Proof. (b) HL applied to an uncountable antichain in E gives α and B. (a) Let E⊂S be uncountable, dense above t, and b∋t generic. By genericity there are s_ξ∈E which leave b at heights above those of all earlier s_η; they are pairwise incomparable, uncountably many. If K is HL in V[b], (b) is violated. A cofinal branch of a Souslin tree in any extension with the same w1 is generic, which gives the bracket. QED
-Hence rigid families of single nodes are an absolute obstacle: such a tree cannot be killed by *any* poset that keeps K. Idea (a) of the brief works exactly for the other trees. *Not shown:* the analogue of (a) for families of finite sets of several nodes (in V[b] the rest of S may still be Souslin and rigid).
+Hence rigid families of single nodes are an absolute obstacle: such a tree cannot be killed by *any* poset that keeps K. Idea (a) works exactly for the other trees. *Not shown:* the analogue of (a) for families of finite sets of several nodes (in V[b] the rest of S may still be Souslin and rigid).
 
 **7.4 MA(keeping K) (PROVED HERE).** *Let GCH hold and K be compact, zero-dimensional, HL, not separable, of weight aleph1. A finite-support iteration of length w2 gives c=2^{aleph1}=aleph2, K HL, and:*
 > **MA(K):** for every ccc poset which keeps K, and aleph1 dense sets, there is a filter meeting them.
@@ -131,7 +131,7 @@ So the lead in 2.3 is correct for the standard Souslin tree of a Cohen real: it 
 
 **7.11 Next** (answered in section 8 for a redesigned K). Decide (NR) in V[c] for *all* trees of V[c], c one Cohen real: this is the smallest open case. Either a rigid tree appears (then SH and this K are incompatible above V[c]), or the argument should pass to Hechler forcing by its rank.
 
-## 8. Third round: (NR) after one Cohen real, and a row
+## 8. (NR) after one Cohen real, and a row
 **Result (PROVED HERE, no second reader; uses 4.1-4.3 of part 9).** For a space K redesigned as in 8.1, (NR) holds after one Cohen real *for all trees*, and at all stages of finite-support iterations of Cohen forcing, measure algebras and Sp(S). **So L is false, with SH, in cell 7, plain (s=b=aleph1<d, cov(M), non(M); 2^{aleph1}=c, no uncountable Q-set).** The script has "true" there, so L takes both values in that row.
 NOT decided: (NR) for the space of part 9 itself; cells 1, 5 and t>aleph1, because the invariant 8.2 implies b=aleph1; the excluding side (8.7).
 
@@ -175,7 +175,7 @@ Note that 𝕊 does not have countable traces, so 8.3 does not refute the attemp
 3. *Cell 7, Q S:* a coding poset for one set X which preserves (Ψ); expected by compactness, not proved. *Cell 7, power S:* aleph3 trees.
 4. *Cells 4, 9:* cov(M)=aleph1 excludes finite supports of this length.
 
-## 9. Fourth round: the other rows with SH
+## 9. The other rows with SH
 **Result.** PROVED HERE (no second reader): **L is false in cell 7, Q S** (9.2). Cells 8, 10, 12, 12P need nothing. NOT settled: cell 7 power, cells 3, 4, 9, and 1, 5; for each the missing statement is named.
 
 **9.1 Cells 8, 10, 12, 12P (all rows).** Here non(M)=aleph1, and L implies non(M)>aleph1 (known, section 0). So L is false in every universe of these cells, and they are not on the list. (Ψ) is not needed.
@@ -260,48 +260,5 @@ The failure in 9.5 came from using single e; finite sets F of indices are direct
 The library's axiom `exists_keepingMartinAxiom` treats 2^{aleph1}<=aleph2 only, and gives power rows only through random reals above, as in 1.
 
 **11.8 Table, changes to 9.8 (L false with SH).** Cell 9 plain and power: **realised, 11.4**. Cell 9 Q: open. Cell 3 Q: sketch, 11.6. Cell 3 plain: sketch and 8.6(A). Cells 3, 7 power: 11.7, 4.
-
-## 12. Times
-| what | start | end |
-|---|---|---|
-| list, codes, rereading part 6 section 2; then in one session of thought: 1, 2 (three attempts), 3, 4 | 03:31:13 | 03:38:13 |
-| writing (in the same step as the end of the thought), rereading | 03:38:13 | 03:38:23 |
-
-Second round (section 7):
-
-| what | start | end |
-|---|---|---|
-| idea (b): library and notes; rereading parts 9 and 14; ideas (a) and (c), thought through together | 03:39:16 | 03:51:25 |
-| idea (b) again (the Lean statements); writing of section 7, with 7.5 and 7.6 checked while writing | 03:51:25 | 03:53:08 |
-| rereading 7.2-7.6 step by step, one correction in 7.2 | 03:53:08 | 03:53:21 |
-
-I did not run `date` at the change between (a), (b) and (c): the attempts were interleaved, and their single times are not known.
-
-Third round (section 8):
-
-| what | start | end |
-|---|---|---|
-| thought on both sides (first 8.1-8.4 for one Cohen real, then 8.7, then random reals and iterations) | not logged; after 03:53:21 | 04:00:42 |
-| list of rows, notes on cell 7, writing of section 8 with 8.6 | 04:00:42 | 04:02:06 |
-| rereading 8.1-8.6 | 04:02:06 | 04:02:29 |
-
-I again failed to run `date` per approach: the first call of this round came after the thought.
-
-Fourth round (section 9):
-
-| what | start | end |
-|---|---|---|
-| 9.1; reading the notes; then cells 9, 7 Q, 7 power, 3, 4, 1/5 in this order, and writing | 04:03:23 | 04:08:24 |
-
-`date` was asked for each row; I called it only at the start and after writing, so the single times are not known.
-
-Fifth round (section 11):
-
-| what | start | end |
-|---|---|---|
-| 11.1 and the reduction of cell 9 | not logged; after 04:08:24 | 04:10:14 |
-| library lemma for 11.3, then 11.2-11.4, 11.5-11.6, 11.7; writing | 04:10:14 | 04:12:43 |
-
-First round: I did not run `date` between the approaches, although it was asked for. No literature search; facts on Miller, Laver, Mathias and random forcing are from memory or from the notes.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

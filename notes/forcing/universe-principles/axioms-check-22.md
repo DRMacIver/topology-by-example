@@ -1,6 +1,6 @@
-# Report 22: a hostile reading of axioms-11.md (Tr true in cell 4 and in the Q rows)
+# Report on axioms-11.md (Tr true in cell 4 and in the Q rows)
 
-Reader: parcel `menger-alpha`, not the author. Read: axioms-11.md in full; axioms-8.md, axioms-9.md 2-6, axioms-check-17.md, axioms-check-19.md; Report 8 (axioms-check-8.md) 3.1-3.4, 4a, A.1, A.2;
+Read: axioms-11.md in full; axioms-8.md, axioms-9.md 2-6, axioms-check-17.md, axioms-check-19.md; Report 8 (axioms-check-8.md) 3.1-3.4, 4a, A.1, A.2;
 the Lean files named below, by reading only. No build, no web search.
 
 ## 0. Errors
@@ -34,7 +34,7 @@ No contradiction was found (section 1). Proposition 2.4 (b), the point most in d
 * *Bounding posets and s.* The argument of 2.4 for s = aleph1 shows that every bounding step keeps "a splits intervals over M". This agrees with s <= d.
 * *fk_w adds unsplit reals and keeps cov(M) = aleph1; Mathias forcing does the same.* No conflict.
 * *Q-sets.* In the Q rows 2^aleph1 = c = aleph2 over L. In cell 2B the Q-set is not of strong measure zero, as 2.6 proves, so Z and ~E do not clash.
-* *Rules.* I closed each of the ten value strings under the checked rules (`tools/universe_rows.py`, stage `paper`): no contradiction. All values except C2 follow from the row and Tr; C2 holds since the iterations have length omega2 over CH.
+* *Rules.* I closed each of the ten value strings under the checked rules (`topology_by_example.universes`, stage `paper`): no contradiction. All values except C2 follow from the row and Tr; C2 holds since the iterations have length omega2 over CH.
 
 ## 2. Details and repairs
 
@@ -106,9 +106,5 @@ All ten entries of axioms-11.md section 3 stand. b = aleph1 gives ~O1, ~OC in ce
 ## 4. Not checked
 
 Theorem T' itself beyond what Reports 10 and 16 say; that Miller forcing has the Laver property and is almost bounding, and that countable-support iterations of almost bounding posets keep the ground reals unbounded (published theorems, quoted from memory by the author and by me); the Lean statements beyond those named. Nothing here is built in Lean.
-
-## 5. Log (`date`)
-
-04:08:55 start, first reading of axioms-11.md and the background. 04:10:11 second reading with the Lean files. 04:12:23 FiniteNorm. 04:12:43 Report 8, 4a. 04:14:24 value strings. 04:15:18 arithmetic of (F2), (F3) and of the exponents. 04:16:31 written.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

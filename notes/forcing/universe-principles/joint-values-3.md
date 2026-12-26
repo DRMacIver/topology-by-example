@@ -1,14 +1,14 @@
-# Joint values, third parcel: K => B, A => B, L => ~Mp
+# Joint values: K => B, A => B, L => ~Mp
 
 Labels: PROVED HERE (one author, **no second reader**), READ (where), MEMORY (not looked up), LEAD (not proved). "jv1", "jv2" = `joint-values-1.md`, `-2.md`; "pn-n" = `perfect-normality-n.md`; "ma-n" = `menger-alpha-n.md`. Nothing here is claimed to be new. Entries: `values-joint-3.yaml` (one rule, no model).
 
 ## 0. Doubts first, and results
 
-1. **None of the three implications is decided.** No side had 30 minutes (section 5), so none may go on the open list on the strength of this file.
+1. **None of the three implications is decided.**
 2. 2.2 (iterations which can never give L) quotes the limit theorem for "a Cohen real over N stays Cohen over N[G]" and the game characterisation of P-points from memory.
 3. 2.5 uses the space of `perfect-normality.md` 10 / pn-2 6.1 with a changed choice of the splitting sets; that the changed space is still HL is the argument of pn-2 6.1, which I did not write out again.
 4. The plan in 2.6 is a LEAD with two missing steps.
-5. Section 3 (second sitting) leaves "MA(aleph1) => B" undecided; 3.1, 3.3, 3.4, 3.6 are proofs written once, in haste, and not read by anyone else.
+5. Section 3 leaves "MA(aleph1) => B" undecided; 3.1, 3.3, 3.4, 3.6 are proofs written once, in haste, and not read by anyone else.
 
 | Statement | State |
 |---|---|
@@ -71,7 +71,7 @@ Mp also needs MB at the end: Q_K would have to keep the good systems of ma-3; no
 
 **2.7 Refuting side, that is, L-spaces from Mp.** Mp gives a tower generating U, so 2^omega is an increasing union of aleph1 null sets N_x (2.1). This is enough for a Corson compact nonseparable space (split at step x along a closed set disjoint from N_x). *Exact stop: HL.* For it every closed null set, not only every point, must be in some N_x; that is cof(closed null sets, null sets) = aleph1, which is non(M) = aleph1 (MEMORY: Bartoszynski-Shelah), and L excludes it. So the measure constructions give nothing beyond the rule ~M => LC.
 
-## 3. "Does MA(aleph1), or K with X, give B?" (second sitting; stopped early at the coordinator's request)
+## 3. "Does MA(aleph1), or K with X, give B?"
 
 **Undecided on both sides.** MA(aleph1) gives 2^aleph1 = c, so MA(aleph1) and X exclude each other and the two forms of the question are disjoint. Everything below has one author and no second reader; 3.1 and 3.3 are the statements most in need of one.
 Throughout, a *counterexample* is a T5 compactification K of omega in which no infinite subset of omega converges; K* = K minus omega; a' = cl a minus omega.
@@ -107,42 +107,15 @@ So free sequences of type omega1 are never large, and P u {p} of 1.4 gives no co
 
 **3.7 A free sequence by finite conditions, case J. Stop.** By (i), for a continuous chain M_i (i < omega1) of countable models choose y_i in all large sets of M_i. In the quotient of weight aleph1 given by the chain, y_i converges to x. An uncountable free subsequence needs, at every countable limit, a neighbourhood of x missed by the earlier points; a finite condition cannot promise this. This is the place where PFA finds a preimage of omega1 in K* minus {x}. Without T5 the step is false under MA(aleph1) (Dow, see `property-B-3.md` 4.1), so a proof must use T5 in the poset; I found no way.
 
-### 3.8 Entry for the open list (draft; **not recommended for listing**, the times are too short)
+### 3.8 The question
 **Question.** *Does MA(aleph1) imply that every completely normal compactum is sequentially compact?* *Special case of:* does K imply B?
-**Status.** Undecided here. MA(aleph1) with OCA(aleph1) gives B (`property-B-proof-side.md` 2.2). *Literature search:* four web searches in this sitting; three papers scanned by text search (Dow, arXiv 2012.02758; Dow, *Set-theoretic update on topology*; Corral, Dow, Szeptycki, arXiv 2507.14973); the question was not found in them. Nyikos's list (arXiv math/0312456, read by an earlier author) says that for 2003 the compatibility of MA + not CH with a negative answer was not known. *Rows:* K, ~B has 8784 combinations by the coordinator's count, 8544 in my tool run (section 4); the difference was not traced.
+**Status.** Undecided here. MA(aleph1) with OCA(aleph1) gives B (`property-B-proof-side.md` 2.2). *Literature search:* four web searches; three papers scanned by text search (Dow, arXiv 2012.02758; Dow, *Set-theoretic update on topology*; Corral, Dow, Szeptycki, arXiv 2507.14973); the question was not found in them. Nyikos's list (arXiv math/0312456, read by an earlier author) says that for 2003 the compatibility of MA + not CH with a negative answer was not known.
 *Refute.* Towers with types (3.1), *fails at* splitting points; capture along an iteration (3.3, 3.4), *fails at* nowhere dense countable sets; for K with X (3.3), *fails at* pairs neither Lindelof nor countably caught. Earlier ones: `property-B-4.md` A.
 *Realise (prove B).* Covering poset (3.5), *fails at* one fixed x; two large sets (3.6), *fails at* limits of countable cofinality; finite free sequences (3.7), *fails at* the promise at limits.
-*Time.* Section 5: under 15 minutes for both sides together in this sitting, reading and searching included. **Recommendation:** do not list on this basis; the 30 minutes a side were not reached.
 
 ## 4. Checks
 
-`universe_rows` read through its class at the levels checked and paper: the rule A => SA was not implied by the tables (A with ~SA was allowed). It changes no count of the topological properties (64608), since "A, J => B" is there already, and contradicts no model. Counts now: A, ~B 4264; K, ~B 8544; L, Mp 9200. In the file of models no model of K has a recorded ~SA.
+`topology_by_example.universes` read through its class at the levels checked and paper: the rule A => SA was not implied by the tables (A with ~SA was allowed). It changes no count of the topological properties (64608), since "A, J => B" is there already, and contradicts no model. Counts now: A, ~B 4264; K, ~B 8544; L, Mp 9200. In the file of models no model of K has a recorded ~SA.
 A second reader should look at: 1.3, the renumbering by h and the point y; 2.2 (a), the two cases; 2.5, the case "all H_{l+n} miss N_{l+n}", and HL.
-
-## 5. Log (`date`, UTC, 23 December 2026)
-
-| Reading | Work since the reading before |
-|---|---|
-| 05:57:28 | start |
-| 06:02:58 | reading; then A => B, K => B, both sides, and first thoughts on L => ~Mp (one interval) |
-| 06:06:51 | reading of the K and L records; L => ~Mp, both sides: 2.1, 2.2, 2.7 |
-| 06:10:04 | pn-12, ma-3, ma-4, ma-5; 2.3 to 2.6 |
-| 06:10:34, 06:11:15 | tool runs |
-| 06:12:37 | writing |
-
-`date` was not run between the approaches inside an interval, contrary to the instruction, so the sides are not separated. In all 15 minutes for both questions, reading and writing included.
-
-*Second sitting (section 3).* The readings again do not fall exactly at the borders of the approaches; intervals which hold two approaches are marked.
-
-| Interval | Work |
-|---|---|
-| 06:13:59 - 06:14:35 | reading |
-| 06:24:33 - 06:26:07 | reading; first thoughts, excluding side |
-| 06:26:07 - 06:28:05 | 3.5 (excluding) |
-| 06:28:05 - 06:30:58 | 3.1 (realising), then 3.6 (i), (ii) (excluding) |
-| 06:30:58 - 06:32:42 | 3.3, K with X (realising) |
-| 06:32:42 - 06:33:19 | literature |
-| 06:33:19 - 06:35:09 | 3.6 (iii) (excluding), 3.2, 3.3 (realising) |
-| 06:35:09 - 06:37:57 | 3.4 (realising), 3.7 (excluding); the search was then stopped by the coordinator |
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

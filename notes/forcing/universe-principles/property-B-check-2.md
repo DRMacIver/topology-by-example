@@ -1,6 +1,6 @@
-# Property B: second check, of `property-B-proof-side.md`
+# Report on `property-B-proof-side.md`
 
-Referee report, 23 December 2026. Sections, steps and theorem numbers are those of the manuscript. B, A, J, SZ, SA as there; T: every compact Hausdorff space of size at most c is sequentially compact.
+Sections, steps and theorem numbers are those of the manuscript. B, A, J, SZ, SA as there; T: every compact Hausdorff space of size at most c is sequentially compact.
 I followed the proofs line by line; nothing here has been compiled in Lean.
 
 ## 1. Verdicts, errors first

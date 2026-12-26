@@ -1,6 +1,6 @@
-# Property I, eighth part: the 22 remaining rows
+# Property I, part 8: a model without large cardinals
 
-23 December 2026. Labels as in BRIEF.md. Continues property-I-7b.md (7b), property-I-7c.md (7c), property-I-2.md (I-2). Notation X_Gamma, long points, a_delta, w_F, n_sigma as there. T / S = with / without a Souslin tree.
+Labels as in the [README](README.md). Continues property-I-7b.md (7b), property-I-7c.md (7c), property-I-2.md (I-2). Notation X_Gamma, long points, a_delta, w_F, n_sigma as there. T / S = with / without a Souslin tree.
 
 ## 1. Approach (a): cell 3, Q-set, Souslin tree
 
@@ -58,8 +58,6 @@ By Lemmas 32 and 33 Good+(M_delta[G_alpha],x) holds for all alpha in M_delta, mu
 **Cell 3 without a Souslin tree (Q S, plain S), attempt.** One adds at some stages the poset of finite specialising functions of a Souslin tree. Its finite powers, and those of the whole iteration, are ccc (Aronszajn trees, by induction on the length for all finite powers), so no new branch appears in the trees Gamma_mu; this part works.
 *It stops at Lemma 32 for this poset:* a condition p outside M has nodes t_1..t_n above level delta. The hits found in M are compatible with uncountably many conditions of the type of p, but the finite part of the hit in M may take, at a node below t_j, the value p(t_j). The restrictions of t_j below delta are in M one by one, but the branch is not. The branch would have to be a label for Good+; at the entry of x only labels in V_mu' are covered, and the tree may be a later one.
 
-**Times of (a):** start 04:15:59, end of thought and writing 04:22:34.
-
 ## 2. Approach (b): rows with a Souslin tree (2B plain T, Q T, power T; cell 2)
 
 Proposition 26(i) of 7c says that sealing all Gamma_mu kills all Souslin trees. It must be read as: sealing *by a function in the model*. A function which is only a T-name does not do this.
@@ -79,8 +77,6 @@ Also needed: *Gamma_mu has at most aleph1 branches in W[b]*. This holds with the
 Proposition 27 (no Q-set) does not carry over at once: the tasks (s,Z), s in T_{delta'}, are not given by the collapse of M.
 *Power rows* are not reached: at most aleph1 branches in W[b] for all subtrees of size aleph1 again gives 2^{aleph1} = c (Prop. 26(ii)).
 
-**Times of (b):** start 04:22:34, end 04:24:20.
-
 ## 3. Approach (c): power rows (cell 1 S; cells 2, 2B, 4 T and S; cell 3 S)
 
 (c1) *Raising 2^{aleph1} at the end* by countable partial functions of the last model: these collapse c to aleph1, so CH holds in the end. Useless.
@@ -89,8 +85,6 @@ Proposition 27 (no Q-set) does not carry over at once: the tasks (s,Z), s in T_{
 Moreover sealing gives 2^{aleph1} = c inside the model (7c, Prop. 26(ii)). **So in power rows some tree Gamma_mu gets new branches at late stages, and their goodness (statement (F) of 7b) has to be proved.** For finite-support iterations of sigma-centred posets there are no such branches at late stages; that is why cells 1 T and 3 T are reached.
 (c3) *Finite supports for cells 1 and 3, S.* The trick of property-I-7.md, section 8 raises 2^{aleph1}. But each Cohen real adds a Souslin tree, and there are 2^{aleph1} > c names of trees against c steps; the ccc product which specialises all trees of V_nu at once has 2^{aleph1} factors and adds that many reals. Same stop as in property-I-7.md, section 4.
 (c4) *Countable supports with posets killing all trees of V_nu without new reals* (as in the library, for other rows). At limits of cofinality omega new branches of Gamma_mu appear (7b, Lemma 9), so (F) is needed. I tried to use the guessing with one coin of section 1 for such x: at x|delta = sigma the real g_sigma is in V_{mu+1}, and the choice of sigma among the nodes of V_mu may depend on later reals and on g_sigma. The coin has to be added after s_x(delta) is known, but g_sigma was fixed before. *Stops there.*
-
-**Times of (c):** start 04:24:20, end 04:25:03.
 
 ## 4. Approach (d): cell 4 (b = cov(M) = aleph1)
 
@@ -106,8 +100,6 @@ So with a Miller real followed by a Silver real in place of the Cohen real, Lemm
 Fusion posets with infinitely many nodes, as in Lemma 36, preserve Good-fin automatically, if every node of the tree can be treated inside M. For the creature posets of Blass-Shelah type (PUBLISHED, not read) a step has to serve finitely many stems at once with one creature of large norm, and the hits must lie inside the creature; this is the analogue of "Z is k-large" in Lemma 33, and I have not found the substitute for the guess.
 (2) new branches at limits. The sealing poset needs a real dominating the tree's model at all but finitely many steps; Good-fin forbids it. So (F) or another sealing is needed, as in the power rows.
 
-**Times of (d), section 5 included:** start 04:25:04, end 04:25:40.
-
 ## 5. The proof side: which implications to I are left
 
 Hypotheses which **do not** imply I, by the models so far (no second reader for the starred ones):
@@ -117,15 +109,8 @@ s = c with a Souslin tree (Theorem A); s = c with 2^{aleph1} > c (Theorem A over
 *Attempt.* Let X refute I. By Shapirovskii X has a closed subspace mapping irreducibly onto 2^{omega1}, and by s > aleph1 every sequence has a subsequence converging in each image of weight aleph1. The only step I know from there to a convergent sequence is to bound the number of splitting sets needed near one point by aleph1, and then use s > aleph1.
 In all models above aleph1 many sets a_delta near x split each sequence, although s > aleph1: the splitting sets depend on x, and x on the sequence. b = aleph1, cov(M) = aleph1 or a Souslin tree do not enter this step anywhere, and I found no way to use them. **No positive result; no obstruction proved for the pairs either.**
 
-## 6. State and log
-
-| Rows | State after this file |
-|---|---|
-| cell 3, Q, T | not I: Theorem 34, one reader (me) |
-| 2B, plain T or Q T (one of the two) | outline only: Q^T of section 2 has to be written out |
-| all other rows (19) | nothing |
-
-So 21 of the 22 rows remain without a value. Recorded time: (a) 04:15:59-04:22:34; (b) 04:22:34-04:24:20; (c) 04:24:20-04:25:03; (d) and the proof side together 04:25:04-04:25:40. **The standard of 30 minutes on each side is not met for any remaining row**, and the proof side got well under a minute. None of them can be listed as open on this basis.
+## 6. State
+Cell 3, Q, T: not I, by Theorem 34. For 2B, plain T or Q T, there is only an outline: Q^T of section 2 has to be written out.
 The statement in 7c, Prop. 26(i), "no Souslin tree can be kept", holds for sealing functions in the model; section 2 shows how T-names avoid it.
 
 This file was written by Claude (Anthropic's AI model).

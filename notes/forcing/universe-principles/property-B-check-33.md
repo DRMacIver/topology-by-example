@@ -1,6 +1,6 @@
-# Referee report on `property-B-12.md`, sections 32 and 34, and on `joint-values-3.md`, 1.3, 2.2 (a), 2.5
+# Report on `property-B-12.md`, sections 32 and 34, and on `joint-values-3.md`, 1.3, 2.2 (a), 2.5
 
-23 December 2026. [12] = `property-B-12.md`, [C26], [C30], [C31] = `property-B-check-26/30/31.md`, [S10] = `property-B-proof-side-10.md`, [jv3] = `joint-values-3.md`, [pn] = `perfect-normality.md`. Read: [12] 9-13, 16, 17, 20, 23, 26-35; [C26], [C30] in full; [C31], beginning (Lemma M, 2.2); [S10] 2.1-2.6; [jv3] in full; [pn] section 10; pn-2, 6.1. No build, no literature search. "PROVED HERE" = my proof, **no second reader**.
+[12] = `property-B-12.md`, [C26], [C30], [C31] = `property-B-check-26/30/31.md`, [S10] = `property-B-proof-side-10.md`, [jv3] = `joint-values-3.md`, [pn] = `perfect-normality.md`. Read: [12] 9-13, 16, 17, 20, 23, 26-35; [C26], [C30] in full; [C31], beginning (Lemma M, 2.2); [S10] 2.1-2.6; [jv3] in full; [pn] section 10; pn-2, 6.1. No build, no literature search. "PROVED HERE" = my proof, **no second reader**.
 
 ## 0. Errors, most serious first
 1. **[jv3] 2.5: the changed space need not be HL.** With choices of the N'_n that the text allows, K is *not* hereditarily Lindelof (counterexample in 6.2), so it is not a compact L-space. The author's doubt 3 was justified. Repair: one more demand on the N'_n, which can be met (6.3). The displayed statement about L_H is right for every choice.

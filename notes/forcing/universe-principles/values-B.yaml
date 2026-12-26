@@ -1,4 +1,4 @@
-# Results on A and B from property-B.md and property-B-2.md, in the form of BRIEF.md. Leads are left out.
+# Results on A and B from property-B.md and property-B-2.md. Leads are left out.
 # checked: true means that a second reader has confirmed the proof (property-B-check.md for the results of property-B-2.md).
 principles:
 - {code: LS, name: the splitting principle LS, definition: 'reals c_t (t in 2^{<omega1}) taking both values infinitely often, and a relation "E is a set of exceptions for z" (E a countable set of nodes, z hereditarily countable, every z having one), such that c_t splits every infinite set of L[z, t, (c_{t|b}), (e_b)] when t is not in E, for every set E of exceptions for z, and for every H: omega1 -> HC and club many d some set of exceptions for H|d lies inside 2^{<d} (property-B.md, section 2)'}

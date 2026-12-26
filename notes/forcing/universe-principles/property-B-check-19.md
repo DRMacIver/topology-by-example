@@ -1,6 +1,6 @@
-# Check 19: `property-B-10.md`, sections 1 and 2
+# Report on `property-B-10.md`, sections 1 and 2
 
-Hostile second reading, 23 December 2026 (UTC). [5], [6], [9] = `property-B-5.md`, `-6.md`, `-9.md`; [D] = Dow, arXiv 2012.02758. R1-R6 of `property-B-check-17.md` are taken as part of [9]. Labels: PROVED HERE = written out below, no further reader; READ (where); MEMORY.
+[5], [6], [9] = `property-B-5.md`, `-6.md`, `-9.md`; [D] = Dow, arXiv 2012.02758. R1-R6 of `property-B-check-17.md` are taken as part of [9]. Labels: PROVED HERE = written out below, no further reader; READ (where); MEMORY.
 
 ## 0. Errors and omissions first
 No step is false, and all eight rows stand. Seven places need a repair, in order of weight.
@@ -110,7 +110,5 @@ s = aleph1 in cell 5: `notes/forcing/universe-combinations.md`, "With Hechler fo
 [D] was not opened again; its Lemmas 8, 23 and Proposition 10 are used as in checks 7 and 11. [9] 1.4, 1.5 are taken from check 17; I read them only for what they use of T and of the ground. Nothing was compiled.
 
 `checked: true` in `values-B.yaml` for the eight entries `cc-5-S-Q` to `universal-tree-1-S-power`.
-
-Times (`date`): 04:25:06 to Wed Dec 23 04:34:35 UTC 2026.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

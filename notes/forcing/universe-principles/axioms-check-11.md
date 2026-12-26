@@ -1,4 +1,4 @@
-# Referee report on method 4 of axioms-6.md: finite supports with Shelah-Steprans towers
+# Report on method 4 of axioms-6.md: finite supports with Shelah-Steprans towers
 
 Subject: `axioms-6.md` section 4 (Theorem Z) and the nine rows claimed from it: cell 7 power T, plain T, plain S, Q T, Q S; cell 3 power T, plain T, Q T, Q S. Methods 1 to 3 are not treated.
 Labels: PROVED HERE (in this report), LEAN (declaration named; statement read, nothing rebuilt), PUBLISHED (read / not read). Larger conditions are written as smaller: r <= q means that r is stronger.
@@ -179,7 +179,5 @@ Cheapest row: **cell 7 power T** (Cohen reals and towers only; no labels, no Q-s
 - That D_alpha is dense was taken from `axioms-check-4.md` 6 after checking that zeta+ in place of zeta+1 changes nothing. It is the fact on which Lemma M rests, so it should be the first thing written out for Lean.
 - The facts of ZFC used for ~C, ~TC, ~Co (t <= b, MA(aleph1) => b > aleph1) are the library's rules.
 - No literature search was made. Nothing here is claimed to be new. No memory note was used.
-
-Time (UTC, 23 December 2026, from `date`): reading and reconstruction from about 02:47; library comparison until 02:53:33; then writing.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

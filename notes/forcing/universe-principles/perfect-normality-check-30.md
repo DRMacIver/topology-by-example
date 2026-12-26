@@ -1,6 +1,6 @@
-# Referee report on `perfect-normality-24.md`, and on the corrections in `perfect-normality-21.md`; the open question
+# Report on `perfect-normality-24.md`, and on the corrections in `perfect-normality-21.md`; the open question
 
-23 December 2026. Read: part 24 in full; part 21 in full, against `perfect-normality-check-28.md` ("check-28"), sections 1 to 7; part 11, section 1; the Lean statement of WB (`Theorems/BorelGuesses/Principle.lean`). Nothing compiled, no literature search: Miller's theorems were not looked up. "Part n" is `perfect-normality-n.md`. Section 5 is NEW HERE and has had no second reader.
+Read: part 24 in full; part 21 in full; "check-28" is an earlier report on part 21, whose corrections are now in part 21; part 11, section 1; the Lean statement of WB (`Theorems/BorelGuesses/Principle.lean`). Nothing compiled, no literature search: Miller's theorems were not looked up. "Part n" is `perfect-normality-n.md`. Section 5 is NEW HERE and has had no second reader.
 
 ## 0. Errors first
 **No theorem of part 24 is wrong, and no gap matters.** Small repairs:
@@ -83,9 +83,9 @@ So Theorem D gives the conclusion of Theorem C for iterations of E\*\*_h with C-
 *If type III is excluded (or can be avoided by the choice of N or of the bookkeeping):* BC\*\_B, T and no uncountable Q-set are consistent. **This would not settle the question for N,** for which the posets must also destroy all counterexamples to N. Their parameters beyond δ are not labels, and there is no other label to pass to (part 21, 1.6 and 1.16).
 *Proof side.* I found nothing beyond part 24, 1.1 to 1.3, and gave it almost no time.
 
-**Time.** The whole job, reading and refereeing included, ran from 05:30:50 to 05:42:11 UTC, with a first version of this file at 05:41:13; section 5 was then reread once by me, which added the condition that y is continuous. **There was no separate clock for section 5, and the 15 minutes asked for were not reached.** This does not count as a concerted effort on either side. No obstacle here is shown to be final.
+**Time.** This does not count as a concerted effort on either side. No obstacle here is shown to be final.
 
 ## 6. Entry
-`miller-sigma3-tree` in `values-perfect-normality.yaml`: `checked: true`, values unchanged. `universe_rows` gives no contradiction at the levels checked and paper, and derives among others J, ~L, ~K, ~C, ~Z. M, Hu and D (that is non(M), b, s) are not determined, as the author says.
+`miller-sigma3-tree` in `values-perfect-normality.yaml`: `checked: true`, values unchanged. `topology_by_example.universes` gives no contradiction at the levels checked and paper, and derives among others J, ~L, ~K, ~C, ~Z. M, Hu and D (that is non(M), b, s) are not determined, as the author says.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

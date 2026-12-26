@@ -1,5 +1,5 @@
-# Perfect normality 12: L in the six Souslin-free rows of cells 11 and 11P
-23 December 2026, times from `date -u`. Continues `perfect-normality-9.md` (cited as "9, x.y"), whose text I leave alone. PROVED HERE = mine, **no second reader**. Everything about "L fails" rests on 9, whose check is not in yet; section 1 (L holds) uses from 9 only the pattern of the proof of 9, 5.5.
+# Perfect normality, part 12: L in the six Souslin-free rows of cells 11 and 11P
+Continues `perfect-normality-9.md` (cited as "9, x.y"), whose text I leave alone. PROVED HERE = mine, **no second reader**. Everything about "L fails" rests on 9, whose check is not in yet; section 1 (L holds) uses from 9 only the pattern of the proof of 9, 5.5.
 
 ## 0. Result
 Cells: s=b=d=cov(M)=aleph1<non(M); 11 = no partition of [0,1] into aleph1 closed sets, 11P = a partition. All rows here have SH.
@@ -103,14 +103,5 @@ In (b) SH holds since L implies it.
 
 ## 7. Weakest points, for a reader
 1. 1.4: the Claim, and that E in the proof has members above every c. 2. 1.2. 3. 2.2 and 2.3 together. 4. 5.3. 5. 4.3 at limits (standard pattern, written out only briefly). 6. The aleph2-pic of the iteration in 2.7 with 3.5 (standard, quoted).
-
-## 8. Times
-| what | start | end |
-|---|---|---|
-| reading the list, notes, `power-transfer.md`; then questions 1, 2, 3, 4, 5 in this order, in one session of thought | 03:20:57 | 03:27:23 |
-| writing | 03:27:23 | 03:29:16 |
-| rereading; the Claim of 1.4, 4.1, 4.2, 5.1-5.3 rewritten | 03:29:16 | 03:29:54 |
-
-I did not run `date` between the questions, although it was asked for, so there are no separate times. No literature search was made; Kelley's theorem, Miller, Judah and Shelah, and Shelah's preservation theorems are quoted from memory or from the notes.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

@@ -1,6 +1,6 @@
-# Referee report on `perfect-normality-14.md`, section 7 (7.0-7.7, 7.10)
+# Report on `perfect-normality-14.md`, section 7 (7.0-7.7, 7.10)
 
-Material: section 7 as on disk at 03:53:21 UTC; sections 1, 2 of the same file; `perfect-normality-9.md` sections 2-6; `perfect-normality-check-12.md`; `perfect-normality-12.md` 2.1-2.8. Marks: READ, MEMORY, MINE (my argument, no second reader).
+Material: section 7; sections 1, 2 of the same file; `perfect-normality-9.md` sections 2-6; `perfect-normality-check-12.md`; `perfect-normality-12.md` 2.1-2.8. Marks: READ, MEMORY, MINE (my argument, no second reader).
 
 **Result.** 7.0-7.6 stand. MA(K) is consistent with t > aleph1, c = 2^aleph1 = aleph2 and ~L. One proof (7.1) needs a small repair, two statements need an added argument. No row is settled, as the author says.
 
@@ -15,7 +15,7 @@ Material: section 7 as on disk at 03:53:21 UTC; sections 1, 2 of the same file; 
 **Szentmiklossy's theorem** (MEMORY; the project has the rule `Co => L`). From a compact HL non-separable space one takes a left-separated sequence x_c and neighbourhoods U_c of x_c missing the earlier points. The poset consists of the finite sets F of indices with x_d not in U_c for different c, d in F. It is ccc, and gives an uncountable discrete subspace. This is an uncountable right-separated family, so **the poset does not keep K, by definition**: MA(K) does not apply to it, and there is no contradiction. More generally, no filter that MA(K) provides can produce a bad family, as K is HL in that model.
 **Is SH enough?** The posets used under SH are those which specialise trees. Theorem A of part 9 (checked in check 12) has SH, even all Aronszajn trees special, and ~L. So SH alone does not give L.
 **Is t > aleph1 enough?** No: sigma-centred posets keep a Souslin tree, and its line is a compact L-space.
-**t > aleph1 and SH together:** I know no theorem that gives L from them, and the two arguments above do not combine: the ccc poset needed has no precaliber aleph1. The rules agree: in the row C, ~Co, O the value of L is open, and ~L is consistent at levels lean, checked, paper (`tools/universe_rows.py`).
+**t > aleph1 and SH together:** I know no theorem that gives L from them, and the two arguments above do not combine: the ccc poset needed has no precaliber aleph1. The rules agree: in the row C, ~Co, O the value of L is open, and ~L is consistent at levels lean, checked, paper (`topology_by_example.universes`).
 **MA(aleph1) and spaces mapping onto [0,1]^{omega1}** (Todorcevic and Velickovic, MEMORY: MA(aleph1) holds iff every compact ccc non-separable space has such a map). K has none, being first countable in every closed subspace. This only shows again that MA(aleph1) fails.
 **Test with a Souslin line.** Let K be the zero-dimensional compact line of a Souslin tree S. The nodes s_c with boxes inside the intervals of s_c, no box covered by boxes of incomparable nodes, form a rigid family of single nodes. By 7.3 S is Souslin as long as K lives. 7.4 then gives "MA for the posets which keep S", which is the known axiom of that kind. So 7.4 does not prove too much, and rigid trees do occur for some K.
 
@@ -48,7 +48,5 @@ Material: section 7 as on disk at 03:53:21 UTC; sections 1, 2 of the same file; 
 
 ## 6. Not checked
 7.8 (statements on the library) and 7.9 (failed attempts), beyond reading them; the column "would follow" of 7.10 for rows 1 and 5.
-
-Times (`date`, UTC, 23 December 2026): start 03:54:41, rules run 03:56:58.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

@@ -1,6 +1,6 @@
-# Property B, sixth manuscript: further rows for Dow's Efimov space
+# Property B, part 6: further rows for Dow's Efimov space
 
-Question (coordinator, 23 Dec 2026): in which further rows does the general form 5.3 of `property-B-5.md` give not B, not A, not K; and can the library's theorem for model 7b be proved again with Dow's ultrafilters?
+Question: in which further rows does the general form 5.3 of `property-B-5.md` give not B, not A, not K; and can the library's theorem for model 7b be proved again with Dow's ultrafilters?
 
 Labels: PROVED HERE (no second reader), PUBLISHED (read), PUBLISHED (not read), GUESS. [D] = Dow, arXiv 2012.02758. [5] = `property-B-5.md` (with a referee now). **Everything here depends on [5], sections 2-5.** T, S: there is, there is no Souslin tree. X, Y_x, V_a, E are as in [5]; "iteration" means a finite-support iteration of sigma-centred posets with the permutation poset at a set E of limit stages cofinal in the length k, cf(k) > omega.
 
@@ -48,7 +48,7 @@ The avoiding posets add dominating reals. Here b = aleph1, so the finite coding 
 **3.3 Theorem (PROVED HERE, relative to [5]). A and B fail in a universe of cell 8 Q T.** *Proof.* Over CH and 2^aleph1 = aleph2 fix A of size aleph1 in V and iterate in length omega2 Cohen forcing (first omega1 times, and cofinally), permutation posets at E and R(Y) for all Y contained in A. This is one of the iterations of `property-V-3.md`, section 1 (the permutation poset is countable, so it is Cohen forcing). That file, section 3, proves c = 2^aleph1 = cov(M) = d = aleph2, non(M) = aleph1 (so s = b = t = aleph1), a Souslin tree, and that A is a Q-set. By 3.2 ScP holds at all stages; apply [5] 5.3. QED
 
 ## 4. The rows which remain, and the exact step that fails
-List: `tools/universe_rows.py`, level paper, read through its `Universe` class row by row, 02:57 UTC. It did not yet contain the entries of [5]. For A and B the missing rows are the same, except 1 plain S (A fails, B missing), 6B plain and power T and "t > aleph1 with T" (A fails, B missing).
+List: `topology_by_example.universes`, level paper, read row by row, without the entries of [5]. For A and B the missing rows are the same, except 1 plain S (A fails, B missing), 6B plain and power T and "t > aleph1 with T" (A fails, B missing).
 1. **No Souslin tree (all S rows): the method cannot give them.** (PROVED HERE.) The first Cohen real adds a Souslin tree, and the sigma-centred rest keeps it. If posets which kill trees are added (P_T, finite antichains of T, as in `perfect-normality-3.md` 1.3): P_T is ccc with countable traces, and 2.1(a) there, read with "stationary" for "uncountable", should keep CC (GUESS). *What fails is [5] 2.1:* P_T has no property K, and it can destroy HL of a compactum (a compact Souslin line, with its own tree). *Exact missing lemma:* if T is a Souslin tree of V_a, and (t_u, y_u), u < omega1, are given with y_u of one height, then some t_u, t_v are incomparable with y_v in N(y_u,F). I can prove it only if all e(y_u) are at least a stage containing T: then the permutation is generic over V_e[T] too, and [5] 3.1 Case 1 goes through. For points split before T appears I have no proof. Forcing with T instead of P_T meets the same point.
 2. **M true and R false (cells 2, 2B, 4, 6, 6B, 9, 11, 11P): impossible for this method** (PROVED HERE). An iteration as above adds Cohen reals cofinally, so non(M) <= cf(k) <= cov(M). If non(M) > aleph1 then cov(M) > aleph1.
 3. **t > aleph1 (with or without MA(aleph1)): impossible**, since X has character aleph1 (C.11.0 of `property-B-4.md`).
@@ -69,13 +69,5 @@ Not needed: diamond, 2^aleph1 = aleph2, Dow's Theorems 22 and 24.
 
 ## 6. What a referee should attack first
 2.4 (the count of the h'; that the limit is never x); 2.2 (ranks below p0); 3.2, limits with x new (that Dow's argument gives every large g); 1.1 (same points).
-
-## 7. Log (UTC, 23 Dec 2026, `date` readings)
-| start | end | work |
-|---|---|---|
-| 02:57:05 | 02:57:40 | notice in property-B-4.md; list of the rows |
-| 02:57:40 | 02:59:39 | collapse; Q-set coding: 3.1 found, then SC(A) |
-| 02:59:39 | 03:04:57 | property-V-3 sections 1-3 for cell 8; TowerQSet for section 5; writing of this file (one interval, not separated) |
-| 03:14:30 | 03:14:42 | additions to 1.2, and 1.3, after `property-B-check-7.md` |
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

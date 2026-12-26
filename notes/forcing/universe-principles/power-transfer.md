@@ -1,9 +1,9 @@
 # Running an iteration of L over L[H]: what survives when 2^aleph1 becomes large
 
 Question: a plain model K = L[G] is finished. Force first over L with Q = Add(omega1, kappa) (countable partial functions kappa x omega1 -> 2), then
-with the *same* poset P, computed in L. What is true in N = L[H][G]? Seed: `property-I-check-6.md` section 4.
+with the *same* poset P, computed in L. What is true in N = L[H][G]? The starting point is `property-I-7.md` section 7.
 
-Labels as in the brief. Everything below marked PROVED HERE has been read only by its author. Nothing was compiled.
+Labels as in the [README](README.md). Everything below marked PROVED HERE has been read only by its author. Nothing was compiled.
 
 ## 0. Limits first
 
@@ -40,7 +40,7 @@ and (P3) follow: a set of lambda names in W is covered by a set of lambda names 
 
 ### 1.1 Case (a)
 
-(P2): `property-I-check-6.md` section 4. The poset P stays ccc in W, so a name for an omega-sequence is a countable set, and Q adds no countable subsets of V0.
+(P2): `property-I-7.md` section 7. The poset P stays ccc in W, so a name for an omega-sequence is a countable set, and Q adds no countable subsets of V0.
 (P4): let (q0,p0) force that Ḣ is such a set. Choose in V0 a descending sequence q_i and conditions p_i <= p0, i < omega1, and names z_i for members of Z, with (q_i,p_i) forcing
 z_i in Ḣ and different from the earlier z_j. Countable limits exist in Q. As P is ccc in V0, some p <= p0 forces that p_i is in G for uncountably many i. Let H* be the set of these z_i. It is in K. Given finitely many of
 them, one condition (q_i,p) with p in G forces them all into Ḣ, hence forces their set into Phi. This speaks only about K, so it is true there. QED
@@ -152,7 +152,7 @@ s, b, d, cov(M), non(M): unchanged. BN, X, C, E, Co, O: as in the row power T. T
 
 ## 4. The rows without a value
 
-Source: `tools/universe_rows.py` (loaded by a script that prints each row), 23 December 2026, with the value files as they were then. "Allowed" below was checked first: a value is allowed if no rule recorded for the row forces the opposite.
+Source: `topology_by_example.universes` with the tables as they were when this was written. "Allowed" below was checked first: a value is allowed if no rule recorded for the row forces the opposite.
 Hypothesis of Theorem 1 for the sources: I read their descriptions in the data files and the notes, **not** the constructions. Each source has to be checked for "over CH, ccc or iterands of size aleph1" before its value is recorded.
 
 ### 4.1 The fourteen properties, level paper
@@ -206,7 +206,7 @@ Cell 1: ~NP, ~NB, ~OC, ~O1, ~MB (sources 6b, 4), ~BL, ~LB (8a), SL with ~C2. Cel
 
 ## 5. What would be worth formalising
 
-1. Case (a) is enough for the cell 1 values with a ccc source, and is short: ccc in L[H], names are countable, (P3), (P4). The worker on property I has (P1)-(P3) and the tree already in hand.
+1. Case (a) is enough for the cell 1 values with a ccc source, and is short: ccc in L[H], names are countable, (P3), (P4). The notes on property I have (P1)-(P3) and the tree.
 2. One theorem per class in the form "K and N have the same omega-sequences of members of K, and aleph1-covering" (3.1 (I), (II)) would give all values of 4.4 except ~OC and ~O1, which need (P4).
 3. Case (b) is needed for ~Tr in cell 9 and ~Al in cell 6B if the sources are countable-support iterations. Lemma 2 needs no preservation theorem, only properness of the stages in L, their dense sets of size aleph1, and the aleph2-chain condition.
 

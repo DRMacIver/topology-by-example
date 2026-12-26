@@ -1,13 +1,13 @@
-# Triviality of automorphisms of P(N)/fin: third round
+# Trivial automorphisms of P(N)/fin, part 3
 
 Notation, labels and rows are those of `axioms.md` and `axioms-2.md`. A row is written by its cell as s b d cov(M) non(M)
 (1 = aleph1, > = larger), then power / plain / Q, then T (Souslin tree) / S (Souslin's hypothesis), then Pa or Z if they
-hold. Labels as before. Times are from `date` (UTC, 23 December 2026). Theorem A' (repaired Theorem A of `axioms-2.md`,
+hold. Labels as before. Theorem A' (repaired Theorem A of `axioms-2.md`,
 in `axioms-check-3.md`) is under a separate reader and is not worked on here.
 
 ## 0. Results of this round
 
-Rows where Tr had no value at the start (`universe_rows.py undecided`, tracked yaml at paper level): 56. Of the rows
+Rows where Tr had no value at the start (`python -m topology_by_example.universes undecided`, tracked yaml at paper level): 56. Of the rows
 with t > aleph1, G1 and G3 had both values and G2 (t > aleph1, Souslin's hypothesis, no MA(aleph1)) had none.
 
 1. **Cell 9 (1 1 > 1 >), plain T: Tr false.** REALISED (paper), PROVED HERE from Lean models (section 2.1).
@@ -41,10 +41,10 @@ Setting: V a model of ZFC, B = B(kappa) the measure algebra on 2^{kappa x omega}
 V[G] lies in V[G|T] for some countable T, and for a outside T the real r_a is random over V[G|T].
 
 ### 1.1 Obstruction (a): omega^omega-cohere fails if d = aleph1 in V. PROVED HERE
-Dow's route to Tr (arXiv 2207.10557, Lemma 2.9, read) needs omega^omega-cohere: every coherent family {h_f : f in N^N},
-h_f a function on f-below = {(n,m) : m < f(n)}, has a global h coherent with it.
+Dow's route to Tr (arXiv 2207.10557, Lemma 2.9, read) needs omega^omega-cohere: every coherent family {h_f: f in N^N},
+h_f a function on f-below = {(n,m): m < f(n)}, has a global h coherent with it.
 - In V let (f_a)_{a < omega1} be a <*-increasing dominating scale (d = b = aleph1 is needed; with d = aleph1 < b
-  impossible, so assume d = aleph1, which gives b = aleph1). If V satisfies CH, build h_a : f_a-below -> 2 by
+  impossible, so assume d = aleph1, which gives b = aleph1). If V satisfies CH, build h_a: f_a-below -> 2 by
   recursion, coherent, with h_a disagreeing infinitely often with the a-th function g_a of an enumeration of all
   functions N x N -> 2 on f_a-below... (at successor steps extend arbitrarily and change infinitely many values not
   constrained mod finite; at limits use a diagonal union). So no h in V fills the tower (h_a).
@@ -82,18 +82,18 @@ So a nontrivial automorphism of V[G], if there is one, is not determined by alep
   G have, for each A in G, Phi(A) =* phi_n(A) for some n, then Phi is trivial. The model is Farah-Shelah Lemma 4.9
   (read): two continuous representations of a homomorphism that agree on a conull set agree everywhere, by
   Steinhaus (K and K Delta c both of measure > 1/2 meet). For countably many phi_n: the sets
-  G_n = {A in G : Phi(A) =* phi_n(A)} cover G, so one has positive outer measure. *Stops at:* G_n need not be
+  G_n = {A in G: Phi(A) =* phi_n(A)} cover G, so one has positive outer measure. *Stops at:* G_n need not be
   measurable (Phi is arbitrary), and Steinhaus fails for sets of positive outer measure; the category proof faces the same
   issue and I could not reconstruct how Velickovic avoids it (his 1986 paper not read). *Next:* read Velickovic 1986 and
   Farah's "Analytic quotients" 1.3 (Baire-measurable liftings); try "Phi has a Haar-measurable lifting => trivial",
   then show the lifting from G_n is measurable relative to the random-real structure.
-- **T1' (01:02-01:08): one Borel map suffices. Lemma M, PROVED HERE.** *If psi is Borel and Phi(A) =* psi(A) for all A
+- **T1': one Borel map suffices. Lemma M, PROVED HERE.** *If psi is Borel and Phi(A) =* psi(A) for all A
   in a conull Borel set G, then Phi has a Borel lifting, hence is trivial* (Borel, even Baire-measurable, liftings give
   trivial automorphisms of P(N)/fin: Velickovic 1986, PUBLISHED, not read; quoted in Shelah-Steprans 1994 and the survey).
   *Proof.* Fix C. The set G cap (G Delta C) is conull, and for A in it
   Phi(C) =* Phi(A) Delta Phi(A Delta C) =* psi(A) Delta psi(A Delta C) =: theta_A(C). Let F_A = theta_A(C) Delta Phi(C),
-  a finite set. The sets {A : F_A meets [K, infinity)} decrease to the empty set as K grows, so their measures tend to 0,
-  and for k large, k is in Phi(C) iff mu{A : k in theta_A(C)} > 1/2. Define theta(C) = {k : mu{A : k in theta_A(C)} > 1/2}.
+  a finite set. The sets {A: F_A meets [K, infinity)} decrease to the empty set as K grows, so their measures tend to 0,
+  and for k large, k is in Phi(C) iff mu{A: k in theta_A(C)} > 1/2. Define theta(C) = {k: mu{A: k in theta_A(C)} > 1/2}.
   It is Borel (measures of sections of a Borel set), and theta(C) =* Phi(C) for every C. QED
   This is the measure analogue of the case n = 1 of Velickovic's lemma, with Fubini-free majority voting in place of
   Farah-Shelah's Lemma 4.9.
@@ -110,18 +110,18 @@ So a nontrivial automorphism of V[G], if there is one, is not determined by alep
 
 ### 1.4 Attempts at not Tr (F side)
 - **F1: extend a ground automorphism through one random real** (Brian-Dow's method for Cohen reals). For
-  a new X = F(r) the type of X over P(N) cap V is L_X = {Y : r in B_Y}, B_Y the Borel set where Y is almost inside
+  a new X = F(r) the type of X over P(N) cap V is L_X = {Y: r in B_Y}, B_Y the Borel set where Y is almost inside
   F(r). For a Cohen real L_X is countably generated (the forcing is countable), which is what the Cohen method uses. For
   a random real it is not: for X = r, L_X = fin and the type is "splits every ground set", which can be matched (any Y
   splitting every set of Phi[V] works for the algebra generated by V and X); the next reals, Borel functions of r with
   ground codes, carry types with uncountable cofinality. *Stops at* the second real, as before (`axioms-2.md` 5, F1).
-- **F2: a coherent family of finite maps built from the random reals themselves** (the coordinator's
-  suggestion). Use r_a to choose transpositions in the blocks of a fixed interval partition, giving permutations
+- **F2: a coherent family of finite maps built from the random reals themselves.**
+  Use r_a to choose transpositions in the blocks of a fixed interval partition, giving permutations
   sigma_a coherent mod finite along an omega1-chain of supports. *Stops at* obstruction (b): any family of aleph1 such
   maps lies in V[G|T], and a random real r_b, b not in T, is split by every block structure they use, so the family does
   not decide r_b and Phi(r_b) is not defined by it. A construction must use aleph2 coordinates for each value, which
   only an elementary-chain (Davies-tree) argument like Brian-Dow's gives; that argument needs countably generated types.
-- *Search.* Web search (23 December, "automorphisms of P(omega)/fin random real model trivial 2026"): the question is
+- *Search.* Web search ("automorphisms of P(omega)/fin random real model trivial 2026"): the question is
   still listed as open in Brian-Dow 2603.07214 (Question 3.4) and in the survey 2201.11618 (section 7.4); I found no
   answer. So this is a published open question; the attempts above are recorded, not a claim of openness of my own.
 
@@ -206,13 +206,13 @@ a nowhere trivial automorphism: row G2 with Tr false.
      increasing list and let each coordinate follow its predecessor from k on; at each coordinate add the promises of
      the other members of level below mu. Promises of level at least mu belong to distinct coordinates, so they do not
      conflict; those of level below mu are respected through r. This is the referee's two-condition amalgam with the
-     list of two blocks replaced by |F| blocks. So {p_xi : xi in F} has a common extension.
+     list of two blocks replaced by |F| blocks. So {p_xi: xi in F} has a common extension.
 2. *Consequences.* f is filling in V[G], so MA(aleph1) fails (`MixedIteration/Posets.lean`). sigma-centred posets of
    size aleph1 are filling, so MA(sigma-centred) holds for aleph1 dense sets and t > aleph1. Souslin trees are filling,
    and each Souslin tree of V[G] is a Souslin tree at its stage and is given a branch later (`MixedIteration/Souslin.lean`),
    so there are none. The automorphism is nowhere trivial by the repaired Shelah-Steprans argument (onto, well defined,
    nowhere trivial; `axioms-check-3.md` 4). c = 2^aleph1 = aleph2 from t > aleph1 and the length.
-*The |F|-block amalgam, checked here (01:00-01:05, against Definitions 2.1-2.2 of Shelah-Steprans, read again).*
+*The |F|-block amalgam, checked here (against Definitions 2.1-2.2 of Shelah-Steprans, read again).*
 In P^w the witness requires, at each coordinate gamma of Gamma, alpha_gamma = the predecessor of gamma in Gamma, max a = k,
 and, for gamma' < gamma in Gamma, that the promises at gamma lying in the tower algebra of gamma' are exactly the promises
 at gamma'. Order the blocks 1 < ... < m (m = |F|). At a coordinate of block i put: its own promises, all promises of the
@@ -237,7 +237,7 @@ cov(N) = non(M) = aleph2 (random reals at stationarily many stages), cov(M) = al
 cell 1111>, and over L[Add(omega1, aleph3)] in its power rows. LEAD (the posets and the large cardinal are not in Lean).
 
 **Attempt T1: remove the uniformisation.** In their Lemma 4.13 the set
-K = {a : (a, b, f, g) in Z for some (b, f, g)} is Sigma^1_2 (projection of the Delta^1_2 set Z), is an ideal containing the
+K = {a: (a, b, f, g) in Z for some (b, f, g)} is Sigma^1_2 (projection of the Delta^1_2 set Z), is an ideal containing the
 finite sets, equals Triv1(Phi), and is nonmeagre once Phi is locally topologically trivial. An ideal containing fin
 with the Baire property is meagre or improper (Jalali-Naini, Talagrand; PUBLISHED, not read here, standard). So if K had
 the Baire property, omega would be in K, Phi would have a continuous representation on P(omega), and so would be trivial
@@ -280,24 +280,6 @@ fails there (`axioms.md` 2.4). So the question is NT.
   b = aleph2 and the Borel conjecture; neither speaks about omega1-sequences. *Stops at* the absence of a refuting
   principle with t = aleph1, as in `axioms.md` 9.3 attempt 4.
 Both unfinished.
-
-## 6. Log (UTC, 23 December 2026)
-- 00:38:24 start; ran `universe_rows.py undecided` and a read-only script listing the rows without a Tr value.
-- 00:38-00:50: web search on the random model; reread Farah-Shelah 1.1, 4.4-5 and Dow section 2; obstruction (a)
-  and (b) worked out; downloaded and read the introductions of Shelah, "Large continuum, oracles" and "Non Cohen
-  oracle c.c.c."; checked the localisation interfaces and the Souslin pair in `CreatureModel/Model.lean`.
-- 00:50-00:55: Theorem E, section 2.2, wide trees against Lemma 3.2.1, the 0-1 law idea of section 4 (in thought).
-- 00:55-00:56: read the referee's report `axioms-check-3.md`; repairs in `axioms-2.md` and the yaml.
-- 00:56-00:59:26: wrote this file. A first draft of this log gave planned time ranges for the attempts of sections
-  1.3-5; they were not real and have been removed. All attempts recorded above up to this point were made between
-  00:38 and 00:59, about 21 minutes for all four questions together, far below 30 minutes per question and side.
-- 00:59:36-01:02:09: checked the |F|-block amalgam of Theorem E against Shelah-Steprans Definitions 2.1, 2.2; added
-  the two variants to the yaml and checked them with a read-only copy of `universe_rows.py` (both consistent; rows
-  without a Tr value: 56 -> 54, rows with only Tr false: 39 -> 41).
-- 01:02:09-01:03:01: Lemma M; the 0-1 law route of section 4 rechecked (GUESS, not proved: Sigma^1_2 measurability fails in the
-  Farah-Shelah iteration over L, because no slalom of the extension catches all reals of L, so the union of the null sets
-  coded in L is not null; if so only the inaccessible route remains).
-- Total for this round: about 26 minutes for all questions. No question received 30 minutes on each side.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.

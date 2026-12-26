@@ -1,6 +1,6 @@
-# Referee report on property-B-8.md: sections 1 to 3 and 4.1
+# Report on property-B-8.md: sections 1 to 3 and 4.1
 
-23 December 2026 (UTC). Reader independent of the author. [5], [6] = `property-B-5.md`, `-6.md`; [D] = Dow, arXiv 2012.02758. Nothing was compiled.
+Reader independent of the author. [5], [6] = `property-B-5.md`, `-6.md`; [D] = Dow, arXiv 2012.02758. Nothing was compiled.
 
 ## 0. Errors first
 1. **4.1 (specialising posets) has a gap.** SC\*(A) speaks of *all* uncountable branches of the final model. The proof treats branches of the ground model only. A sigma-centred poset adds no new branch through an old tree; P_T is not sigma-centred, so this needs a proof. Repair in section 4. No value depends on it.
@@ -63,7 +63,5 @@ Marked `checked: true`: `narrow-7-Q-T`, `random-over-laver-power`, `random-over-
 
 ## 6. Not checked
 The proof of [5] 5.3 (reported on elsewhere), the proof of Hirschorn's theorem, Fact 3.4 of the 1990 paper line by line, the Lean proofs, the outlines 2.3 to 2.5, 4.2 to 4.3. No claim of novelty is made. No memory note was used.
-
-Time: from 03:47:42 to about 03:58 UTC (`date`), including part of the reading for `axioms-check-18.md`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

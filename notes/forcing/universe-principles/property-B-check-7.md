@@ -1,4 +1,4 @@
-# Referee report on `property-B-5.md`: Dow's Efimov space is T5 and hereditarily separable
+# Report on `property-B-5.md`: Dow's Efimov space is T5 and hereditarily separable
 
 Material: `property-B-5.md`; A. Dow, arXiv 2012.02758 = [D] (TeX source, sections 1-5 read in full, section 6 in part); `UniverseProperties/Definitions.lean`; the two `values-B*.yaml`; `universe-theorems.yaml`, `universe-principles.yaml`, `universe-combinations.md` (first half). Files `property-B-check-5.md` and `-6.md` appeared while I worked; I did not open them. Item numbers are those of the manuscript.
 

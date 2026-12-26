@@ -1,4 +1,4 @@
-# Property B, proof side, eleventh file: 11P Q, 12P Q, 2B Q, 6B Q, 10 Q
+# When B holds, part 11: cells 11P, 12P, 2B, 6B and 10 with a Q-set
 
 Labels: PROVED HERE = my proof, no second reader; READ (where) = proof or statement read, as said; LEAN = module description or statement only; MEMORY; LEAD. "File n" = `property-B-proof-side-n.md`. Notation and frame of files 7 and 10; file 10 is used in its corrected form (after `property-B-check-20.md`). All rows: c = 2^aleph1 = aleph2, no Souslin tree.
 
@@ -8,7 +8,7 @@ Labels: PROVED HERE = my proof, no second reader; READ (where) = proof or statem
 3. **PROVED HERE, given the LEAN statements named: FP, SA, J, B together in the exact rows 11P Q, 12P Q, 2B Q, 6B Q, 10 Q.** Nothing is left open among the five.
 4. The weakest places: 3.3 (the library's one-step proofs carried over to a changed poset; I read the places where the coded set enters, not all of the measure estimates) and 4.3.
 5. **Errors of this file found by `property-B-check-22.md`, confirmed as author and corrected:** 2.4 used a property which is not hereditary; in 4.3 the string family z_F of step B must use only the i in F_n n N', freeness is needed a second time (for N'), it holds only below the stage of the light set, and E(p) must be a light set of V. The five rows stand.
-6. The times are short; see the log. No row is listed as open, so the 30-minute rule is not used.
+6. The times are short; see the log.
 
 **What is used throughout.** J by file 7, 2.3: each iterand keeps goodness of pairs. The row invariants are kept by *other* tests; each test is a separate application of a limit theorem, and no condition has to serve two of them, except where said. FP and SA: Q * P at the stages in S (file 7, 4.1); Q, P, R add no reals and are totally proper. B by SA and J.
 
@@ -94,16 +94,5 @@ The library's iteration with Miller forcing (`RandomGuess/{Assembly,Model,Final}
 Exact rows without Souslin trees with FP, SA, J, B: 24 after file 10 (checked), with 11P Q, 12P Q, 2B Q, 6B Q, 10 Q: **29** (these five without a second reader). So all S rows with a Q-set that have a recorded model are reached. Left with a Q-set: 2 Q and 6 Q *without* Borel's conjecture, which have no recorded model at all. The tool (paper level) finds SA + J consistent with the five rows, and B follows (run again at the end). No values file was changed.
 **What to attack first:** 4.3, step B with step A before it (the states); 3.3, that Y enters the library's proofs only at the three places; 1.2 (d), (e); 2.5, selectivity at a+1; 2.4, the diagonal intersection.
 **For Lean:** 4.3 is a statement about an existing poset. 1.2 needs a third variant of `PartitionQSet/Preserve`, best with (a)-(e) as an interface.
-
-## Log (`date`, UTC, 23 December 2026)
-| Approach | Before | After |
-|---|---|---|
-| 1. 11P Q, 12P Q: reading the proofs, 1.2 | 04:29:38 | 04:30:39 |
-| 2. 2B Q: reading `CreatureTower`, section 2 | 04:30:48 | 04:32:36 |
-| 3. 6B Q: section 3; two attempts without measured labels were dropped (rich labels with an "infinitely often" test for s = aleph1: Laver forcing does not seem to keep it; trees branching along earlier Laver reals) | 04:32:36 | 04:40:06 |
-| Check 20 read, repairs entered in file 10 | 04:40:33 | 04:41:04 |
-| 4. 10 Q: reading `RandomGuess`, section 4 | 04:41:04 | 04:43:42 |
-
-Approaches 2 and 3 share one mark, and so do the repairs and approach 4. There was a change of context after 04:30:39. Writing up to 04:45:29, corrections in 4.3 up to 04:46:06. The tool was run once more after 04:45:29, with the same result. Nothing was built.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

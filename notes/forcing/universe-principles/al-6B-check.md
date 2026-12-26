@@ -1,6 +1,6 @@
-# Second reading of al-6B.md, "Second session" (Theorems 7 and 8), and of menger-alpha.md 4.7
+# Report on al-6B.md, Theorems 7 and 8, and on menger-alpha.md 4.7
 
-Labels as in BRIEF.md. Nothing here is claimed to be new. The reader is not the author of al-6B.md or menger-alpha.md.
+Labels as in the [README](README.md). Nothing here is claimed to be new. The reader is not the author of al-6B.md or menger-alpha.md.
 
 ## Verdict
 
@@ -86,15 +86,6 @@ Values from the text: ~BN, C2, ~X, ~E, D, ~C, Hu, Me, R, M, ~Z (X is uncountable
    - Every y in S_delta is above a member of G_e n N, as S is Souslin. So the fusion of step 3 can treat each of the countably many y in S_delta at every branch, with conditions in N. The result forces D' to contain every y in S_delta. So every maximal antichain of S in the extension is bounded.
 4. *Iteration.* Countable supports keep a Souslin tree if each step does: LEAN `souslin_iteration_of_step` (its use in LaverAlternation/Iteration.lean read), and `preservesSouslin_laver` for Laver forcing.
 
-No universe in the value files had a value of MG in cell 5 Q (query of all models with tools/universe_rows.py). Both values are entered with `checked: false`, since only I have read this section. L_A itself is not in Lean.
-
-## Log (UTC, 2026-12-23)
-
-| from | to | content |
-|---|---|---|
-| 05:01:41 | 05:04:08 | al-6B.md, menger-alpha.md 2.12, 2.13, 4 read; Theorems 7 and 8 and 4.7 checked (one block) |
-| 05:04:08 | 05:05:44 | sources for 2.11 and 2.14, Lean statements, query of the recorded models, Proposition of section 5 |
-| 05:05:44 | 05:07:14 | Souslin trees, repairs worked out |
-| end of the row above | 05:07:31 | this note written, yaml entries added and loaded with tools/universe_rows.py |
+No universe in the value files had a value of MG in cell 5 Q (query of all models with topology_by_example.universes). Both values are entered with `checked: false`, since only I have read this section. L_A itself is not in Lean.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

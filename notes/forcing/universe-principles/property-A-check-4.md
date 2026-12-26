@@ -1,6 +1,6 @@
 # Two short checks: the new Z in step 5 of property-A-Q.md 3.1, and MG in cell 5 Q (al-6B-check.md, section 5)
 
-23 December 2026. Another reader, not the author of either text. Labels: PROVED (argument redone by me), READ (statement or note read). No Lean was built.
+Another reader, not the author of either text. Labels: PROVED (argument redone by me), READ (statement or note read). No Lean was built.
 
 ## 0. Errors first
 No error found in either argument. Small additions:
@@ -20,7 +20,7 @@ No error found in either argument. Small additions:
 3.1 for cells 2 and 6 stays **conditional on `eight-models`**. The repair of step 5 now has a second reader.
 
 ## 1. The new Z (property-A-check-3.md, section 3)
-**Invariance (PROVED).** Let tau be the identity below alpha and i <= alpha. As in 8-check-3, R8, the generics (G,F) and (tau G, tau F) give the same universe, T_i is carried to tau T_i, and an induction on names shows that a code with all slots below i has the same value for both. So:
+**Invariance (PROVED).** Let tau be the identity below alpha and i <= alpha. As in "Permutations" of [the details of the eight models](../eight-models/details.md), the generics (G,F) and (tau G, tau F) give the same universe, T_i is carried to tau T_i, and an induction on names shows that a code with all slots below i has the same value for both. So:
 * "c is a valid code" may depend on the whole preparation, but in the same way for both. Hence the set I of coded triples and its order by the least code are the same.
 * Steps 1, 2 and 4 take all objects without a choice, so their filters are the same objects. In step 3 the promises are relabelled.
 * "T_i forces that i is still ct" and "T_i forces that a finite set of triples is safe" are statements about T_i up to isomorphism with ground objects fixed. By recursion along the order the *same set* Z results. Only the T-names in the promises of P_T(Z) are relabelled.

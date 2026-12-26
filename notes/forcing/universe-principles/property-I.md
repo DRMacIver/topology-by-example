@@ -1,11 +1,11 @@
-# Property I (TBE-OP-0562) with s > aleph1
+# Property I with s > aleph1
 
 I: every infinite compact Hausdorff space contains a copy of beta N, a point of countable pi-character, or a nontrivial convergent
 sequence (Lean: `PearlC52CompactContainsBetaNatOrPiCharOrConvSeq`, `OpenProblems/PearlTopologyProceedings1.lean`).
 
-Labels as in the brief: PROVED HERE, PUBLISHED (read), PUBLISHED (not read), LEAN (declaration checked), GUESS.
+Labels as in the [README](README.md): PROVED HERE, PUBLISHED (read), PUBLISHED (not read), LEAN (declaration checked), GUESS.
 
-## 0. Summary (updated as I go)
+## 0. Summary
 
 * **Theorem 1 (PROVED HERE, from LEAN components).** If s <= kappa < c and cf([kappa]^omega, subset) <= kappa, then I fails.
   In particular I fails whenever s < c and s < aleph_omega (cf([aleph_n]^omega) = aleph_n is LEAN, `cofinalCountable_aleph`).
@@ -84,7 +84,6 @@ For the library and the 101 rows, where c <= aleph2 or (model 10) s = aleph2, th
 
 Lean route: the change to `exists_tower` is the addition of an `Option` to Kc; `not_tendsto` needs no change. The surjection is a
 short lemma from `thread_mem` and the discreteness of `Res Unit s` (`resTop` of a one-point space).
-
 
 ## 2. Model 10 and the other models with s > aleph1
 

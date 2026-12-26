@@ -1,4 +1,4 @@
-# Lean plan: `I` false with b = aleph1, s = cov(M) = c = aleph2, a Q-set and a Souslin tree
+# Lean plan: I false with b = aleph1, s = cov(M) = c = aleph2, a Q-set and a Souslin tree
 
 Paper: `property-I-8.md` (Lemmas 31-33, Theorem 34) with the repairs 1 and 2 of `property-I-check-8.md`. No large cardinal. Folder: `lean/TopologyByExample/Wip/GoodnessModels/`.
 Marks: **LEAN** = built; **READ** = the header and the statement used were read; **NAMES** = only a name or header was seen; **EXPECTED** = not checked. New sizes are guesses by comparison
@@ -76,14 +76,14 @@ Whether that forcing keeps a form of Good+ is a separate question on paper; it w
 | 7 | `Keeps`, `Stages` | Lemma 32. `GoodAt.extend` for an `IsGenExt` whose conditions are reflected by K (`Reflects`): countable dense set, Fn(omega1,2), copies. `BookBase`: K inside a finite-support iteration; `goodAt_limit`, `goodAt_succ`, `reflects_cohenAt` | 887 | **LEAN** |
 | 8 | `Entry` | Lemma 31: `goodAt_new` (case B, also for infinity: h(delta) is a Cohen real of a stage in K), `goodAt_sup` (case A); `goodAt_branch_new`, `goodAt_branch_sup` for the data set of a branch | 566 | **LEAN**; the hypothesis `IsSup` of case A comes from `exists_level_club` for delta in a club of V_alpha: file 12 has to put a club of V below it into K |
 | 9 | `Guess` | one guess and one coin for all nu in M; **readings filtered to nonempty sets that miss H**, void steps, all parameters of 7.2 | 800 | section 7, repaired |
-| 10 | `MathiasStep`, `PatternStep` | M(D) keeps Good+ (section 8), in `Wip/GoodnessModels2` | 643 | **LEAN** |
-| 10b | `Maximal`, `Consistency`, `Selection`, `External`, `Stage` | D_nu in V_nu (R7), in `Wip/GoodnessModels3` | 1376 | **LEAN** |
-| 10c | `Successor` | K_{beta+1} against K_beta[G(beta)]: `BookBase.goodAt_mathias`, in `Wip/GoodnessModels3` | 408 | **LEAN** |
-| 11 | `StageFormula`, `Reading`, `Book` | iterands, formula, `exists_isBook`, for arbitrary static data (`StageSetup`), in `Wip/GoodnessModels3` | about 1000 | **LEAN**; the existence of a setup with right guesses is not there (file 9) |
+| 10 | `MathiasStep`, `PatternStep` | M(D) keeps Good+ (section 8), in `Wip/GoodnessModels` | 643 | **LEAN** |
+| 10b | `Maximal`, `Consistency`, `Selection`, `External`, `Stage` | D_nu in V_nu (R7), in `Wip/GoodnessModels` | 1376 | **LEAN** |
+| 10c | `Successor` | K_{beta+1} against K_beta[G(beta)]: `BookBase.goodAt_mathias`, in `Wip/GoodnessModels` | 408 | **LEAN** |
+| 11 | `StageFormula`, `Reading`, `Book` | iterands, formula, `exists_isBook`, for arbitrary static data (`StageSetup`), in `Wip/GoodnessModels` | about 1000 | **LEAN**; the existence of a setup with right guesses is not there (file 9) |
 | 12 | `LastModel` | induction over nu in M; `SequenceFreeNodesIn`, b = aleph1 | 700 | |
 | 13 | `QSet`, `Values` | Q-set from E_z; s, cov(M), c, 2^{aleph1}, tree; `Realised` | 600 | |
 
-Sum: about 7900 lines, 3291 done in files 1-8, file 10 by the other worker in `GoodnessModels2`. Order: 9 is settled on paper (section 7); then 11, 12, 13.
+Sum: about 7900 lines, 3291 done in files 1-8, file 10 in `Wip/GoodnessModels`. Order: 9 is settled on paper (section 7); then 11, 12, 13.
 
 **Risk 1, the guess: settled on paper, see section 7.** One subset of omega1 is guessed by the diamond of the ground model; no guessed model has to be collapsed or decoded.
 **Risk 2, requirements of earlier steps: gone.** File 3 gives the ultrafilter under a hypothesis (`Good` for *all* requirements which the earlier steps could have produced) that does not mention the construction. So neither the sequence (R_xi) nor its definition enters the stage formula or M.
@@ -150,7 +150,7 @@ The step for infinity uses other delta's: one delta serves one point. (Treating 
 * *`noVanishingTracesIn`: strong enough.* B_m = {({}, {(k, W_j cap k)}) : j > m, k finite, W_j cap k nonempty} is extendable with the same j. If each ordinal is in finitely many W_j, it clusters (k = H and one element of W_j). A member that hits delta gives, for the trace W_j itself, that W_j hits delta.
 * *Lemma 32:* {(u,Y) : some q <= p forces (u,Y) in B^} is extendable if p forces that B^ is. The same with the restriction to an earlier stage at limits.
 * *Claim 1 and file 4:* extending y keeps "misses H0", so the pairs stay in f_H0. `bundleSet` is extendable with the same u: [u] is compact, so finitely many finite sets Z_1,...,Z_r of pairs witness (u,Y); extend each pair with its own label part, and let Y' come from the union of all the new Z_i. `Catches` is monotone in Z, so the union is a witness at every label extending u. No change of the definition is needed, but this is a lemma to prove (`hM` of `good_of_goodClass` is now needed for extendable members only).
-* *Lemma 33:* no limit argument, as stated by the coordinator, with E3.
+* *Lemma 33:* no limit argument, with E3.
 
 **E1 (section 7.2, step 2).** F_delta may contain only *extendable* guessed proposals: drop f_xi if it is not extendable for finite H inside delta. Otherwise F_delta contains all proposals of M[G_nu], and for one that is not extendable `Good` can fail, so the condition 7.4 would say nothing at a right guess. For right guesses the filter keeps exactly the extendable members of M[G_nu], by elementarity.
 **E2 (the same u).** "Extendable" must be stated with the same u, not only for the sections B^(a). For sections the new u' < r_a varies over infinitely many sets, and in Lemma 33 infinitely many members of D would have to be intersected.
@@ -160,9 +160,9 @@ The step for infinity uses other delta's: one delta serves one point. (Treating 
 
 **Open point, not caused by this change (R7).** `exists_ultrafilter_treats` is about `Ultrafilter ℕ` and sets of the ambient theory. The stage needs D_nu as a member of V_nu, for the sets of V_nu. I found no general transfer in the library (the search was not complete); so files 3 and 4 probably need an internal version (recursion in the model, as in `CanjarQSet/Ultrafilter.lean`). This is not in the sizes of section 5.
 
-**R7 is closed (`Wip/GoodnessModels3`).** `GuessData.exists_ultrafilterIn` gives D ∈ N, an ultrafilter of the transitive model N, with `TreatedBy D δ` for every place δ at which `GoodAtPlace B δ` holds (this is the type-level `Proposal.Good`); `GuessData.treatsAt` turns this into `TreatsAt K D Z O e h δ`. The recursion of Claim 2 is done in N; consistency in N equals consistency outside N (`consistent_of_conIn`, `conIn_of_consistent`), so the type-level Claim 1 is used unchanged. File 11 still has to supply: the family of the sets f ∩ K as a member of N, the tables of missing and hit points in N, `GoodAtPlace` at the relevant places, and the consistency of B.
+**R7 is closed (`Wip/GoodnessModels`).** `GuessData.exists_ultrafilterIn` gives D ∈ N, an ultrafilter of the transitive model N, with `TreatedBy D δ` for every place δ at which `GoodAtPlace B δ` holds (this is the type-level `Proposal.Good`); `GuessData.treatsAt` turns this into `TreatsAt K D Z O e h δ`. The recursion of Claim 2 is done in N; consistency in N equals consistency outside N (`consistent_of_conIn`, `conIn_of_consistent`), so the type-level Claim 1 is used unchanged. File 11 still has to supply: the family of the sets f ∩ K as a member of N, the tables of missing and hit points in N, `GoodAtPlace` at the relevant places, and the consistency of B.
 
-**File 10 is LEAN, in `Wip/GoodnessModels2`.**
+**File 10 is LEAN, in `Wip/GoodnessModels`.**
 * `MathiasStep`: `GoodData.extend`, abstract, for a set J of data, a set I of indices, relations "misses" and "extends" (finitely many extensions for each datum and index), and sets L, Ht of the model. For infinity "extends" is equality. `IsMathias P U e` describes the poset by a coding of the conditions; `IsMathias.of_surjection` has the form of `Order` in `CanjarQSet/Stage`.
 * `PatternStep`: `goodAt_extend`: if U is closed under intersections and `TreatsAt K U Z O e h delta` holds, then `GoodAt` holds for K[G] and delta = the height of K. Hypotheses on K: `CccBase`, `Rich`, U and the coding in K, and the power set of P x items in K. E3 is not needed in this form: the name is changed so that every condition which puts a datum in the set also forces an extension; so f^ is extendable for all s.
 * `TreatsAt` is what file 11 has to supply for D_nu; it speaks about f in K that are extendable for each s (E1, E2).
@@ -179,7 +179,7 @@ The step for infinity uses other delta's: one delta serves one point. (Treating 
 * `StageSetup` has codes (a,(r,(b1,b2))) for each nu: a for the sets E_z in D_nu, r for the guessed proposals. Only extendable proposals are kept (E1).
 * **Open:** a `StageSetup` for which the guesses are right (diamond, injections of F_nu into omega1, the sets e_mu, an independent family giving `free`), in the form of the interface which the author of `Entry` is writing (`Reader`).
 
-## 9. State at the stop of 2026-12-23 and the next steps (author of `Internal`)
+## 9. State in Lean and what is missing
 
 **LEAN, no sorry, standard axioms, in `Wip/GoodnessModels`:** `Bundles`, `Families`, `Place` (right guess and `GoodAt` give `GuessData.GoodAtPlace`: `GuessData.Right.goodAtPlace`); `Levels` (`exists_first_stage`, `exists_ground_club`, `exists_coin`); `Climb` (`BookBase.goodAt_of_stages`: induction over the stages in K); `Treating` (`StageSetup.IsTreating.exists_mem`: D_nu and its code belong to K_nu, if a large set T with `Full N T` does). Not built: `Reader`, `LastModel`, any row theorem.
 
@@ -189,7 +189,7 @@ The step for infinity uses other delta's: one delta serves one point. (Treating 
 1. `Reader`: structures `RightAt` (reading) and `Standard` (meaning of ind, mis, sh, gr, ind1, ind2; `Combines`); from these and `IsReading`: fam, hit, B in K_nu, `GuessData.Right`, and hypothesis `hF` of `GuessData.treatsAt`.
    `RightAt S K G h delta alpha`: some (alpha,(a0,(r,(b1,b2)))) in dat such that the sets {(p,i) : (((p,delta),xi),i) in r}, xi < delta, are exactly the sets E cap K for E in K, E inside fsDomain alpha x J; and ((some p in gs with ((p,delta),n) in b1) <-> (some p in gs with (p,delta) in b2)) <-> (delta,n) in h. J = fins omega x items omega1; needs `BookBase B theta K J` for the tables.
 2. T = H(l) of the stage for `Treating`: `Full` for H(l), and P(J) of each stage in it; choose l regular in the last model with P(J) of the last model in H(l), it then works at all earlier stages (on paper).
-3. Existence of a `Standard` setup with right guesses, from the diamond (other worker).
+3. Existence of a `Standard` setup with right guesses, from the diamond.
 4. `LastModel`: K from `exists_filtration` with the club C0 of `exists_ground_club` in X; `goodAt_branch_new` / `goodAt_branch_sup`; in case A the data set must belong to V_mu (`dataAt_iff`); `goodAt_of_stages`; `noVanishingTracesIn_of_goodAt`, `exists_interval_of_goodAt`.
 5. File 13 (Q-set, other values, `Realised`).
 
