@@ -39,6 +39,7 @@ public import TopologyByExample.Axioms.OCAReduction
 public import TopologyByExample.Axioms.PFAConsequences
 public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Axioms.PseudoIntersectionAlephOne
+public import TopologyByExample.Axioms.PseudoIntersectionTower
 public import TopologyByExample.Axioms.RothbergerTower
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber

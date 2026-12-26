@@ -65,6 +65,17 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 
 ## Library architecture and major results
 
+### The pseudointersection and tower numbers
+
+* `Axioms/PseudoIntersectionTower` proves the Malliaris–Shelah equality
+  `CardinalCharacteristics.pseudoIntersectionNumber_eq_towerNumber`
+  in ZFC. Its immediate corollaries give regularity of the pseudointersection
+  number and the equivalence of the two continuum assumptions. The supporting
+  modules work directly with finite sets indexed by the integers.
+  `Thinning`, `Selection` and `Constraints` supply the recursion principles.
+  `Words`, `Gap` and `Cofinality` construct and analyse a hypothetical gap.
+  `Colouring`, `Freedom` and `Assignments` rule it out.
+
 ### Markov and Zariski topologies
 
 * `Theorems/MarkovGrid` constructs a central extension with a set of
