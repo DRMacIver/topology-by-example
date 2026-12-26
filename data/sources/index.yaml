@@ -3505,3 +3505,25 @@
   volume: 153
   pages: 1–15
   doi: 10.1007/s10474-017-0739-x
+- id: tsaban-weiss-2005-products
+  kind: reference
+  authors: [Boaz Tsaban, Tomasz Weiss]
+  title: Products of special sets of real numbers
+  year: 2005
+  journal: Real Analysis Exchange
+  volume: 30
+  number: 2
+  pages: 819–836
+  doi: 10.14321/realanalexch.30.2.0819
+  url: https://arxiv.org/abs/math/0307226
+  notes: Checked Theorem 4.3 in arXiv version 4 and the publication data in Crossref.
+- id: aurichi-2010-d-spaces
+  kind: reference
+  authors: [Leandro F. Aurichi]
+  title: D-spaces, topological games, and selection principles
+  year: 2010
+  journal: Topology Proceedings
+  volume: 36
+  pages: 107–122
+  url: https://topology.nipissingu.ca/tp/reprints/v36/tp36009.pdf
+  notes: Checked the statement and proof of Proposition 5.5.
