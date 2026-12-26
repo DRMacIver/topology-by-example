@@ -59,7 +59,8 @@ theorem approx (hY : IsUniformlyDenseInCp Y) (f : CpSpace X) {r : ℝ} (hr : 0 <
   obtain ⟨n, hn⟩ := hu r hr
   exact ⟨⟨s n, hs n⟩, hn n le_rfl⟩
 
-private theorem dense [T35Space X] (hY : IsUniformlyDenseInCp Y) :
+/-- Uniform density in Cₚ implies pointwise density in the full product. -/
+theorem dense [T35Space X] (hY : IsUniformlyDenseInCp Y) :
     IsDenseInducing (fun y : Y ↦ y.val.val) := by
   have hi : IsInducing (Subtype.val : CpSpace X → X → ℝ) := ⟨rfl⟩
   have hj : IsInducing (fun y : Y ↦ y.val.val) := hi.comp IsInducing.subtypeVal
@@ -74,18 +75,25 @@ private theorem dense [T35Space X] (hY : IsUniformlyDenseInCp Y) :
   rw [← hg x hx]
   exact hy x
 
-/-- Countable coordinate separation for a pair in a normal uniformly dense piece. -/
-theorem test_pair [T35Space X] [NormalSpace Y] (hY : IsUniformlyDenseInCp Y)
+/-- Countable coordinate separation for a pair in a normal pointwise dense piece. -/
+theorem test_pair_dense [NormalSpace Y] (he : IsDenseInducing (fun y : Y ↦ y.val.val))
     {B : Set Y} (hc : IsClosed B) (A : Set Y) (ha : IsClosed A) (hd : Disjoint A B) :
       ∃ E : Set X, E.Countable ∧ ∀ y ∈ A, ∃ F : Finset X, (F : Set X) ⊆ E ∧
         ∃ r : ℝ, 0 < r ∧ ∀ b ∈ B, ¬∀ x ∈ F, |b.val.val x - y.val.val x| < r := by
-    obtain ⟨J, _, F, I, ho, hA, hB⟩ := NormalDense.exists_boxes (L := Y) (dense hY) ha hc hd
+    obtain ⟨J, _, F, I, ho, hA, hB⟩ := NormalDense.exists_boxes (L := Y) he ha hc hd
     refine ⟨⋃ j, (F j : Set X), countable_iUnion fun j ↦ (F j).countable_toSet, fun y hy ↦ ?_⟩
     obtain ⟨j, hj⟩ := hA y hy
     obtain ⟨r, hr, h⟩ := radius (F := F j) (u := I j) (f := y.val.val)
       fun x hx ↦ ⟨ho j x, hj x hx⟩
     exact ⟨F j, subset_iUnion (fun j ↦ (F j : Set X)) j, r, hr, fun b hb he ↦
       hB b hb j fun x hx ↦ h x hx _ (he x hx)⟩
+
+/-- Countable coordinate separation for a pair in a normal uniformly dense piece. -/
+theorem test_pair [T35Space X] [NormalSpace Y] (hY : IsUniformlyDenseInCp Y)
+    {B : Set Y} (hc : IsClosed B) (A : Set Y) (ha : IsClosed A) (hd : Disjoint A B) :
+      ∃ E : Set X, E.Countable ∧ ∀ y ∈ A, ∃ F : Finset X, (F : Set X) ⊆ E ∧
+        ∃ r : ℝ, 0 < r ∧ ∀ b ∈ B, ¬∀ x ∈ F, |b.val.val x - y.val.val x| < r := by
+    exact test_pair_dense (dense hY) hc A ha hd
 
 /-- Countably many coordinates suffice to test a closed set in Y. -/
 private theorem tests [T35Space X] [PerfectlyNormalSpace Y] (hY : IsUniformlyDenseInCp Y)
@@ -112,7 +120,7 @@ private theorem continuous_proj (E : Set X) : Continuous (proj E) :=
     (continuous_subtypeVal : Continuous (Subtype.val : CpSpace X → X → ℝ))
 
 /-- Near a point off the closed set, approximants avoid small thickenings. -/
-private theorem avoid {A : Set (CpSpace X)} (ha : IsClosed A)
+theorem avoid {A : Set (CpSpace X)} (ha : IsClosed A)
     {f : CpSpace X} (hf : f ∉ A) :
     ∃ n : ℕ, ∀ (Y : Set (CpSpace X)) (y : Y),
       (∀ x, |y.val.val x - f.val x| < 1 / (n + 1 : ℝ)) → y ∉ thick Y A (1 / (n + 1 : ℝ)) := by
@@ -141,13 +149,13 @@ private theorem avoid {A : Set (CpSpace X)} (ha : IsClosed A)
   constructor <;> linarith
 
 /-- Clamping keeps specified values while moving uniformly close to a. -/
-private theorem clamp (hY : IsUniformlyDenseInCp Y) {r : ℝ} (hr : 0 < r)
-    {A : Set (CpSpace X)} {a : CpSpace X} (ha : a ∈ A) (y : Y) {F : Finset X}
-    (hf : ∀ x ∈ F, |y.val.val x - a.val x| < 2 * r) {s : ℝ} (hs : 0 < s) :
-    ∃ b ∈ thick Y A r, ∀ x ∈ F, |b.val.val x - y.val.val x| < s := by
-  let g : CpSpace X := ⟨fun x ↦ max (a.val x - 2 * r) (min (y.val.val x) (a.val x + 2 * r)),
+theorem clamp (hY : IsUniformlyDenseInCp Y) {r : ℝ} (hr : 0 < r)
+    {A : Set (CpSpace X)} {a : CpSpace X} (ha : a ∈ A) (y : CpSpace X) {F : Finset X}
+    (hf : ∀ x ∈ F, |y.val x - a.val x| < 2 * r) {s : ℝ} (hs : 0 < s) :
+    ∃ b ∈ thick Y A r, ∀ x ∈ F, |b.val.val x - y.val x| < s := by
+  let g : CpSpace X := ⟨fun x ↦ max (a.val x - 2 * r) (min (y.val x) (a.val x + 2 * r)),
     (a.property.sub continuous_const).max
-      (y.val.property.min (a.property.add continuous_const))⟩
+      (y.property.min (a.property.add continuous_const))⟩
   obtain ⟨b, hb⟩ := approx hY g (lt_min hr hs)
   refine ⟨b, subset_closure ⟨a, ha, fun x ↦ ?_⟩, fun x hx ↦ ?_⟩
   · have h₁ : a.val x - 2 * r ≤ g.val x := le_max_left _ _
@@ -157,7 +165,7 @@ private theorem clamp (hY : IsUniformlyDenseInCp Y) {r : ℝ} (hr : 0 < r)
     rw [abs_lt]
     constructor <;> linarith
   · obtain ⟨h₁, h₂⟩ := abs_lt.mp (hf x hx)
-    have he : g.val x = y.val.val x := by
+    have he : g.val x = y.val x := by
       dsimp only [g]
       rw [min_eq_left (by linarith), max_eq_right (by linarith)]
     rw [← he]
@@ -204,7 +212,7 @@ theorem detects (h : HasTests X) {A : Set (CpSpace X)} (ha : IsClosed A) :
     have h₂ : |y.val.val x - f.val x| < r := hfy x
     rw [abs_lt] at h₁ h₂ ⊢
     constructor <;> linarith
-  obtain ⟨b, hb, he⟩ := clamp hY hr ha' y hclose hs'
+  obtain ⟨b, hb, he⟩ := clamp hY hr ha' y.val hclose hs'
   exact hsep b hb he
 
 /-- Countable coordinate detection gives normality and the Gδ property. -/
