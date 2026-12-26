@@ -21,7 +21,7 @@ inventories of models are in [`notes/forcing/`](../../../notes/forcing/).
 `ProperIteration.CHStages`: the iterands are proper, the iteration has the $\aleph_2$-chain condition, and the
 continuum hypothesis holds at every stage before the last. If each iterand satisfies the isomorphism condition for
 elementary submodels, `AllPic.chStages` gives this; if they satisfy it at stationarily many heights, use
-`LadderRows.PicAt.chStages`, and if the stages are isomorphic, `csIter_chStages`. Then the theorems in the namespace
+`PicAt.chStages`, and if the stages are isomorphic, `csIter_chStages`. Then the theorems in the namespace
 `CHStages` compute the last model: `alephNatIn_eq`, `continuumEqAleph2In`, `not_existsBinarySouslinTreeIn`, and
 `not_bounding`, `not_splitting` and the like for reals added cofinally often. They are in `ProperIteration/` and
 `ProperModels/Reals`.
