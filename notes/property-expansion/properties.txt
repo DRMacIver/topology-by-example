@@ -4,6 +4,7 @@ countable-type
 delta-space
 dense-isolated-points
 feebly-compact
+functionally-countable
 gamma-space
 h-closed
 has-compact-set-of-countable-character

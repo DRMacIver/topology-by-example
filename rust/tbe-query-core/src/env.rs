@@ -1807,7 +1807,7 @@ impl DpllEnv {
         for _ in 0..8 {
             let mut c_changed = false;
             for sid in 0..n_spaces {
-                match cards.propagate_space_rules_bits(sid, kb, &m_true[sid]) {
+                match cards.propagate_space_rules_bits(sid, kb, &m_true[sid], &m_false[sid]) {
                     Ok(true) => c_changed = true,
                     Ok(false) => {}
                     Err(_) => return None,
@@ -2138,7 +2138,9 @@ impl DpllEnv {
                         changed = true;
                     }
                 }
-                match self.cards.propagate_space_rules_bits(sid, kb, &known_true[sid]) {
+                match self.cards.propagate_space_rules_bits(
+                    sid, kb, &known_true[sid], &known_false[sid],
+                ) {
                     Ok(true) => changed = true,
                     Ok(false) => {}
                     Err(conflict) => return Err(self.card_conflict_contradiction(conflict, kb)),

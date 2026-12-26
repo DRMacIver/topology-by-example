@@ -228,7 +228,7 @@ TOPICS = [
     """),
     ("selection-powers", "Finite powers and the Gerlits–Nagy properties", """
         sigma-compact hurewicz omega-hurewicz menger omega-menger omega-lindelof
-        gamma-space delta-space omega-choose-groupable rothberger omega-rothberger
+        gamma-space delta-space omega-choose-groupable rothberger omega-rothberger functionally-countable
         strategically-rothberger countable
     """),
     ("selection-variants", "Selection principles for k-covers and ω-covers", """

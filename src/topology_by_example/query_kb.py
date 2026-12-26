@@ -2644,7 +2644,7 @@ def compile_kb(
 
     cardinal_rules = []
     for r in card_mod.QUERY_RULES:
-        if any(g not in content.properties for g in r.guards):
+        if any(g.removeprefix("~") not in content.properties for g in r.guards):
             continue
         cardinal_rules.append({
             "left": r.left,

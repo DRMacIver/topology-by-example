@@ -32,12 +32,21 @@ def test_isolated_points_and_nodec_bounds():
     p = deduce(frozenset(inputs))
     assert p.order.binary("countable-pi-weight")
     assert p.order.binary("countable-pi-character")
-    inputs = {"t-d", "nodec", "countable-extent", "countable-chain-condition"}
+    inputs = {"nodec", "countable-extent", "countable-chain-condition"}
     assert deduce(frozenset(inputs)).order.binary("countable-spread")
     for missing in inputs:
         assert deduce(frozenset(inputs - {missing})).order.binary("countable-spread") is None
     inputs = {"t-d", "nodec", "countable-extent", "resolvable"}
     assert deduce(frozenset(inputs)).order.binary("countable-spread")
+
+
+def test_crowded_nodec_bound_needs_a_negative_fact():
+    inputs = {"t0", "nodec", "countable-extent"}
+    assert deduce(frozenset(inputs)).order.binary("countable-spread") is None
+    for sign, result in [("~", True), ("", None)]:
+        p = deduce(frozenset(inputs | {sign + "has-isolated-point"}))
+        assert p.order.binary("countable-spread") is result
+    assert deduce(frozenset({"van-douwen-d-space", "countable-extent"})).order.binary("lindelof")
 
 
 def test_weak_and_almost_degrees_remain_distinct():

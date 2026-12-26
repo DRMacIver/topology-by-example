@@ -713,6 +713,30 @@ def test_closure_degree_queries(real_kb_engine: QueryEngine) -> None:
 
 
 @pytest.mark.integration
+def test_signed_and_functional_queries(real_kb_engine: QueryEngine) -> None:
+    for query in (
+        "forall(x, nodec(x) -> s(x) <= max(c(x), e(x)))",
+        "forall(x, k : card, nodec(x) & c(x) <= k & e(x) <= k -> s(x) <= k)",
+        "forall(x, t0(x) & nodec(x) & ~has-isolated-point(x) -> s(x) = e(x))",
+        "forall(x, van-douwen-d-space(x) -> l(x) = e(x))",
+        "forall(x, y, surjects(x, y) & functionally-countable(x) -> functionally-countable(y))",
+        "forall(x, compact(x) & t2(x) & functionally-countable(x) -> scattered(x))",
+        "forall(x, sigma-compact(x) & scattered(x) -> functionally-countable(x))",
+        "forall(x, normal(x) & functionally-countable(x) -> countable-extent(x))",
+        "forall(x, strategically-menger(x) -> hurewicz(x))",
+        "forall(x, locally-lindelof(countable-power(x)) -> lindelof(x))",
+        "forall(x, locally-sigma-compact(countable-power(x)) -> compact(x))",
+        "forall(x, locally-countable-network(countable-power(x)) -> countable-network(x))",
+        "forall(x, t0(x) & nodec(x) -> van-douwen-d-space(x))",
+    ):
+        result = real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)
+        assert result["status"] == "yes", (query, result["status"])
+    # Omitting the negative guard would wrongly force countable spread.
+    query = "forall(x, t0(x) & nodec(x) & countable-extent(x) -> countable-spread(x))"
+    assert real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)["status"] == "no"
+
+
+@pytest.mark.integration
 def test_network_and_local_queries(real_kb_engine: QueryEngine) -> None:
     for query in (
         "forall(x, y, nw(x + y) = max(nw(x), nw(y)))",

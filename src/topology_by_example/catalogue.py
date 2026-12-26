@@ -548,7 +548,8 @@ def order(c):
     for r in (*cf.RULES, *cf.MAX_RULES):
         fixed = bool({r.left, r.right}.intersection(cf.FIXED))
         vs = spaces(level="Type" if fixed else "Type u")
-        vs.extend(premise(f"guard{i}", c.properties[g].lean) for i, g in enumerate(r.guards))
+        vs.extend(premise(f"guard{i}", c.properties[g.removeprefix("~")].lean,
+                          value=not g.startswith("~")) for i, g in enumerate(r.guards))
         vs.extend(
             ["hyp", f"h{i}", ["≤", endpoint(a), endpoint(b)]]
             for i, (a, b) in enumerate(r.needs)

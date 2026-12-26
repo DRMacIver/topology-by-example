@@ -78,7 +78,7 @@ on ω₁ × ℕ. These values refer to those choices.</dd>
 <ul>
 {% for rule in t.conditional %}
 <li>{{ cf.function_link(rule.left, true) }} ≤ {{ cf.function_link(rule.right, true) }}
-for {% for g in rule.guards %}{{ site.link("property", g, root) }} {% endfor %}spaces
+for {% for g in rule.guards %}{{ site.literal_html(g.removeprefix("~"), not g.startswith("~"), root) }} {% endfor %}spaces
 ({{ cf.proof(t.namespace ~ rule.theorem, "proof") }})</li>
 {% endfor %}
 </ul>

@@ -174,7 +174,7 @@ BRIDGES.update({
 
 @dataclass(frozen=True)
 class Rule:
-    """A weak inequality, given a property and/or other weak inequalities."""
+    """A weak inequality with signed property guards (e.g. ~t1) and optional bounds."""
     left: str
     right: str
     theorem: str
@@ -235,6 +235,8 @@ RULES = (
     Rule("character", "pseudocharacter", "Standard.character_le_pseudocharacter_of_compact", ("compact", "t2")),
     Rule("piWeight", "cellularity", "piWeight_le_cellularity_of_denseIsolated", "dense-isolated-points"),
     Rule("piCharacter", "tightness", "piCharacter_le_tightness_of_denseIsolated", "dense-isolated-points"),
+    Rule("lindelofDegree", "extent", "lindelofDegree_le_extent_of_vanDouwenD", "van-douwen-d-space"),
+    Rule("spread", "extent", "spread_le_extent_of_nodec", ("t0", "nodec", "~has-isolated-point")),
     Rule("spread", "extent", "spread_le_extent_of_resolvable", ("t-d", "nodec", "resolvable")),
     Rule("piWeight", "extent", "piWeight_le_extent_of_sigmaLocallyFinitePiBase",
          ("t-half", "sigma-locally-finite-pi-base")),
@@ -269,7 +271,7 @@ RULES = (
 _COMMON_BOUNDS = (
     ("piWeight", "density", "piCharacter", "piWeight_le_of_density_piCharacter", ()),
     ("weight", "card", "character", "weight_le_of_card_character", ()),
-    ("spread", "cellularity", "extent", "spread_le_of_cellularity_extent", ("t-d", "nodec")),
+    ("spread", "cellularity", "extent", "spread_le_of_nodec", ("nodec",)),
 )
 
 
@@ -285,7 +287,7 @@ def _common_bounds(*, maxima: bool) -> tuple[Rule, ...]:
 MAX_RULES = _common_bounds(maxima=True)
 QUERY_RULES = RULES + MAX_RULES
 RULES += _common_bounds(maxima=False)
-INPUTS = frozenset(BRIDGES) | {g for r in RULES for g in r.guards}
+INPUTS = frozenset(BRIDGES) | {g.removeprefix("~") for r in RULES for g in r.guards}
 
 
 @dataclass(frozen=True)

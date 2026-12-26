@@ -342,6 +342,7 @@ pub struct CardinalRuleDef {
     #[serde(default)]
     pub lean_modules: Vec<String>,
     #[serde(default)]
+    /// Signed property ids. A leading tilde requires a proof of the negation.
     pub guards: Vec<String>,
     /// Additional weak inequalities `(a, b)` meaning `a <= b` required to fire this rule.
     #[serde(default)]
@@ -769,12 +770,17 @@ pub struct CompiledCardinalBridge {
     pub op: crate::ast::CmpOp,
 }
 
+/// Preserve negative guards all the way to the proof of the bound.
+pub(crate) fn property_guard(g: &str) -> (&str, bool) {
+    g.strip_prefix('~').map_or((g, true), |name| (name, false))
+}
+
 /// Pre-compiled cardinal rule for zero-allocation evaluation in `CardinalGraph::propagate_space_rules_bits`.
 #[derive(Clone)]
 pub struct CompiledCardinalRule {
     pub valid: bool,
     pub needs_t1: bool,
-    pub guard_pis: Vec<usize>,
+    pub guard_pis: Vec<(usize, bool)>,
     pub needs: Vec<(crate::cardinal::CardSym, crate::cardinal::CardSym)>,
     pub left: crate::cardinal::CardSym,
     pub right: crate::cardinal::CardSym,
@@ -1144,7 +1150,7 @@ impl KbIndex {
         }
         for r in &kb.cardinal_rules {
             for g in &r.guards {
-                if let Some(&pi) = prop_idx.get(g) {
+                if let Some(&pi) = prop_idx.get(property_guard(g).0) {
                     trigger_set.insert(pi);
                 }
             }
@@ -1827,8 +1833,9 @@ impl KbIndex {
                 let mut valid = true;
                 let mut guard_pis = Vec::with_capacity(r.guards.len());
                 for g in &r.guards {
-                    if let Some(&pi) = prop_idx.get(g) {
-                        guard_pis.push(pi);
+                    let (prop, positive) = property_guard(g);
+                    if let Some(&pi) = prop_idx.get(prop) {
+                        guard_pis.push((pi, positive));
                     } else {
                         valid = false;
                         break;

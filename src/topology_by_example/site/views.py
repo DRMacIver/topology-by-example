@@ -1738,7 +1738,8 @@ def cardinal_view(site: Site, key: str, root: str) -> dict[str, Any]:
             for edge in ct.orders if key in edge[:2]]
         view["conditional"] = [
             {"left": short(rule.left), "right": short(rule.right),
-             "guards": [link("property", g, root) for g in rule.guards],
+             "guards": [site.literal_html(g.removeprefix("~"), not g.startswith("~"), root)
+                        for g in rule.guards],
              "proof": proof(f"{ct.namespace}{rule.theorem}", "proof")}
             for rule in ct.conditional if rule.left == key]
     cells = _cardinal_cells(site, root)

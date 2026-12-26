@@ -150,6 +150,15 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `NodecUniqueLimits`, `THalfSobriety` and `GenericNodec` treat separation,
   coherence and sobriety. `IsolatedComplement`, `Operators/IsolatedLeafDensity`
   and `Operators/CofiniteLayerDensity` give further extension criteria.
+  `Theorems/NodecOrder` relates nodec to directed sets and Scott topology,
+  `Cardinals/NodecSpaces` compares spread, cellularity and extent,
+  `Spaces/PrimeIdealNodec` treats prime ideals, and
+  `Operators/PrivateSequenceDensity` treats private sequences.
+  `Theorems/FunctionallyCountable*` studies countability of real images,
+  its metrizable image criterion, selection principles and products.
+  `Operators/FunctionallyCountable*` treats quotient maps, sums, powers
+  and indiscrete fibres. `Theorems/StrategicMengerHurewicz` obtains the
+  Hurewicz property from a winning strategy for the second player.
   `Theorems/VolterraSpaces`, `LocalVolterra` and `VolterraInducing` study
   intersections of dense Gδ sets, almost P-spaces and the two Volterra
   properties. The `Operators/Volterra*` modules treat sums, products, powers,

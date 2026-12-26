@@ -6,7 +6,7 @@
 //! bidirectional bridge exchange with the SAT solver.
 
 use crate::ast::{CardExpr, CmpOp, EmbedQuals, MapQuals};
-use crate::kb::KbIndex;
+use crate::kb::{property_guard, KbIndex};
 use crate::maps::MapDeriv;
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::sync::Arc;
@@ -188,7 +188,10 @@ impl CardReason {
                     .collect()
             }
             CardReason::GeneralRule { space_id, guards, .. } => {
-                guards.iter().map(|g| (*space_id, g.as_str(), true)).collect()
+                guards.iter().map(|g| {
+                    let (name, positive) = property_guard(g);
+                    (*space_id, name, positive)
+                }).collect()
             }
             CardReason::RelationalRule { source, target, guards, deriv, .. } => guards
                 .iter()
@@ -1620,6 +1623,7 @@ impl CardinalGraph {
         sid: usize,
         kb: &KbIndex,
         known_true_bits: &[u64],
+        known_false_bits: &[u64],
     ) -> Result<bool, CardConflict> {
         #[inline]
         fn has_bit(bits: &[u64], pi: usize) -> bool {
@@ -1636,7 +1640,9 @@ impl CardinalGraph {
                 if !cr.valid || (cr.needs_t1 && !is_t1) {
                     continue;
                 }
-                if !cr.guard_pis.iter().all(|&pi| has_bit(known_true_bits, pi)) {
+                if !cr.guard_pis.iter().all(|&(pi, positive)| {
+                    has_bit(if positive { known_true_bits } else { known_false_bits }, pi)
+                }) {
                     continue;
                 }
                 let nl = self.resolve_sym(sid, &cr.left);

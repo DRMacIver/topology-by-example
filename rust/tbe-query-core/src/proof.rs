@@ -9,7 +9,7 @@ use crate::ast::{
 };
 use crate::cardinal::{ArithLaw, CardReason, CardTerm, CARD_FUNCS};
 use crate::env::{ClauseLabel, Contradiction, PowerEquivKind};
-use crate::kb::{CardinalRuleDef, ImplicationDef, KbIndex};
+use crate::kb::{property_guard, CardinalRuleDef, ImplicationDef, KbIndex};
 use crate::maps::{MapDeriv, MapGoal, MapShape, ReplayedMap, SpaceGuard};
 use crate::parser::{
     subst_card_formula, subst_family_const_formula, subst_nat_formula, subst_space_formula,
@@ -2144,7 +2144,10 @@ pub fn cardinal_rule_examples(kb: &KbIndex) -> String {
             continue;
         };
         let mut hyps: Vec<String> =
-            rule.guards.iter().map(|g| prop_lean_at(kb, g, "X", true)).collect();
+            rule.guards.iter().map(|g| {
+                let (prop, positive) = property_guard(g);
+                prop_lean_at(kb, prop, "X", positive)
+            }).collect();
         for (a, b) in &rule.needs {
             let (Some(a), Some(b)) = (symbol(a), symbol(b)) else { continue };
             hyps.push(format!("{a} ≤ {b}"));
@@ -2353,12 +2356,13 @@ fn cardinal_general_rule_lean_lines(
     let mut instances = Vec::new();
     let mut discharge = String::new();
     for (i, guard) in rule.guards.iter().enumerate() {
+        let (guard, positive) = property_guard(guard);
         if let Some(&pi) = kb.prop_idx.get(guard) {
             imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
         }
-        signature.push_str(&format!("({}) → ", prop_lean_at(kb, guard, "X", true)));
+        signature.push_str(&format!("({}) → ", prop_lean_at(kb, guard, "X", positive)));
         names.push_str(&format!(" hg{i}"));
-        if is_prop_class(kb, guard, true) {
+        if is_prop_class(kb, guard, positive) {
             instances.push(format!("  let := hg{i}"));
             discharge.push_str(" (by first | infer_instance | grind | tauto)");
         } else {

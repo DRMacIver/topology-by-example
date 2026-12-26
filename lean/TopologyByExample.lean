@@ -106,6 +106,7 @@ public import TopologyByExample.Cardinals.MapMonotonicity
 public import TopologyByExample.Cardinals.MixedCoverProducts
 public import TopologyByExample.Cardinals.NetworkConstructions
 public import TopologyByExample.Cardinals.NetworkPowers
+public import TopologyByExample.Cardinals.NodecSpaces
 public import TopologyByExample.Cardinals.Operators
 public import TopologyByExample.Cardinals.RankedCubeWitness
 public import TopologyByExample.Cardinals.SpacesAdvanced
@@ -1422,6 +1423,8 @@ public import TopologyByExample.Operators.FenceEnvelope
 public import TopologyByExample.Operators.FrechetOnePoint
 public import TopologyByExample.Operators.FrechetPointExtensions
 public import TopologyByExample.Operators.FrechetSelectionProducts
+public import TopologyByExample.Operators.FunctionallyCountable
+public import TopologyByExample.Operators.FunctionallyCountableFibres
 public import TopologyByExample.Operators.GapTransfers
 public import TopologyByExample.Operators.HClosedEnvelope
 public import TopologyByExample.Operators.HClosedEnvelopeCountableType
@@ -1447,6 +1450,7 @@ public import TopologyByExample.Operators.PairSelection
 public import TopologyByExample.Operators.PathlessCircleCone
 public import TopologyByExample.Operators.PointBlowUp
 public import TopologyByExample.Operators.PointwiseFunctionSpace
+public import TopologyByExample.Operators.PrivateSequenceDensity
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.PuncturedRigidAttachment
@@ -1684,6 +1688,7 @@ public import TopologyByExample.Cardinals.WeakCoverProducts
 public import TopologyByExample.Spaces.OstaszewskiNotLocallyConnected
 public import TopologyByExample.Spaces.PLots
 public import TopologyByExample.Spaces.PortBouquetHubs
+public import TopologyByExample.Spaces.PrimeIdealNodec
 public import TopologyByExample.Spaces.ProperSpecializations
 public import TopologyByExample.Spaces.PrueferHalfPlaneCovers
 public import TopologyByExample.Spaces.PseudocompactNonCountablyMetacompact
@@ -1788,6 +1793,14 @@ public import TopologyByExample.Theorems.FrechetSelectionExamples
 public import TopologyByExample.Theorems.FrechetSequentialSets
 public import TopologyByExample.Theorems.FreeTopologicalGroupValues
 public import TopologyByExample.Theorems.FunctionSpaceSelection
+public import TopologyByExample.Theorems.FunctionallyCountable
+public import TopologyByExample.Theorems.FunctionallyCountableGames
+public import TopologyByExample.Theorems.FunctionallyCountableMetric
+public import TopologyByExample.Theorems.FunctionallyCountablePSpace
+public import TopologyByExample.Theorems.FunctionallyCountableProducts
+public import TopologyByExample.Theorems.FunctionallyCountableRectangles
+public import TopologyByExample.Theorems.FunctionallyCountableRothberger
+public import TopologyByExample.Theorems.FunctionallyCountableScattered
 public import TopologyByExample.Theorems.GDeltaTransfers
 public import TopologyByExample.Theorems.GenericNodec
 public import TopologyByExample.Theorems.HClosedEmbeddings
@@ -1817,6 +1830,7 @@ public import TopologyByExample.Theorems.MetacompactRegularity
 public import TopologyByExample.Theorems.MetacompactRetracts
 public import TopologyByExample.Theorems.NodecBetaNat
 public import TopologyByExample.Theorems.NodecCompactSets
+public import TopologyByExample.Theorems.NodecOrder
 public import TopologyByExample.Theorems.NodecSequences
 public import TopologyByExample.Theorems.NodecUniqueLimits
 public import TopologyByExample.Theorems.PairedMooreHurewicz
@@ -3266,6 +3280,7 @@ public import TopologyByExample.Theorems.PathDevelopmentRoutes
 public import TopologyByExample.Theorems.PathDevelopmentTrans
 public import TopologyByExample.Theorems.PerfectFundamentalGroups
 public import TopologyByExample.Theorems.PerfectPartialLifts
+public import TopologyByExample.Theorems.StrategicMengerHurewicz
 public import TopologyByExample.Theorems.StrongFrechetUrysohn
 public import TopologyByExample.Theorems.SubcontinuumMaps
 public import TopologyByExample.Theorems.SubmaximalFiltered
