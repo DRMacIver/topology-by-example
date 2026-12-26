@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiTrees.TreeExtend
-import TopologyByExample.Forcing.OstaszewskiTrees.Master
+import TopologyByExample.Forcing.TreePoset.Properness
 import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
 
 /-!

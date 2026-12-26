@@ -2450,7 +2450,6 @@ public import TopologyByExample.Forcing.OstaszewskiTrees.CompactSyntax
 public import TopologyByExample.Forcing.OstaszewskiTrees.Iterate
 public import TopologyByExample.Forcing.OstaszewskiTrees.Late
 public import TopologyByExample.Forcing.OstaszewskiTrees.Limit
-public import TopologyByExample.Forcing.OstaszewskiTrees.Master
 public import TopologyByExample.Forcing.OstaszewskiTrees.Model
 public import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
 public import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
