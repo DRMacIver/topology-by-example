@@ -2859,6 +2859,10 @@ public import TopologyByExample.Theorems.CechCompleteSelection
 public import TopologyByExample.Theorems.CompactFilterGame
 public import TopologyByExample.Theorems.CompactPieceSelection
 public import TopologyByExample.Theorems.NetworkCardinality
+public import TopologyByExample.Theorems.NyikosExtensions.Compact
+public import TopologyByExample.Theorems.NyikosExtensions.LocallyCompact
+public import TopologyByExample.Theorems.NyikosExtensions.Tychonoff
+public import TopologyByExample.Theorems.NyikosExtensions.Rigid
 public import TopologyByExample.Theorems.NetworkFanTests
 public import TopologyByExample.Theorems.NetworkGDelta
 public import TopologyByExample.Theorems.CountableCozero

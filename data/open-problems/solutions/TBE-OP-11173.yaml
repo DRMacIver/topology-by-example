@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11173
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.NyikosExtensions.bardyla_conditional
+points: 60
+notes: >-
+  Yes. Under 𝔟 = 𝔰 = 𝔠 the extension construction preserves a family of
+  continuous functions separating points from basic closed sets. The
+  resulting first-countable countably compact extension is Tychonoff.
+  This proves the conditional in ZFC and also gives the characterization
+  of the unconditional statement of TBE-OP-1726.
