@@ -91,7 +91,7 @@ fn run() -> Result<(), String> {
     let args: Vec<String> = std::env::args().collect();
     if args.len() < 2 {
         return Err(
-            "Usage: tbe-frontier <build-pool|mine|filter-mined|sample-mined|screen|reserves-to-mined|merge-reserves|dag|select|deep-verify|verify-portfolio|sweep|shadow-check|shadow-impact|dump-closures|audit-draw|audit-report|export|verify> [flags]"
+            "Usage: tbe-frontier <build-pool|mine|filter-mined|sample-mined|sweep-mined|screen|reserves-to-mined|merge-reserves|dag|select|deep-verify|verify-portfolio|sweep|shadow-check|shadow-impact|dump-closures|audit-draw|audit-report|export|verify> [flags]"
                 .into(),
         );
     }
@@ -366,6 +366,44 @@ fn run() -> Result<(), String> {
                 save_json(&path, &sample.queries)?;
             }
             save_bin(&out, &sample)?;
+        }
+        "sweep-mined" => {
+            let pool: BuiltPool = load_bin(&get_arg(rest, "--pool").ok_or("missing --pool")?)?;
+            let kb = load_checked_kb(rest, &pool)?;
+            let out = get_arg(rest, "--out-dir").ok_or("missing --out-dir")?;
+            let inputs = get_arg(rest, "--mined").ok_or("missing --mined a.bin,b.bin,...")?;
+            let mut batches = BTreeMap::new();
+            for path in inputs.split(',').map(str::trim) {
+                let name = Path::new(path).file_name().ok_or("invalid input path")?;
+                let dest = Path::new(&out).join(name);
+                if dest.exists() || batches.contains_key(&dest) {
+                    return Err(format!("refusing to overwrite {}", dest.display()));
+                }
+                let batch: MinedGaps = load_bin(path)?;
+                check_mined(&batch, &pool)?;
+                batches.insert(dest, batch);
+            }
+            let index = tbe_query_core::kb::KbIndex::build(kb);
+            let bank = tbe_frontier::ops::OperatorBank::build(&index, &pool, &[]);
+            let outputs = tbe_frontier::screen::operator_columns(&pool, &bank, None);
+            eprintln!(
+                "sweep-mined: {} distinct operator outputs",
+                outputs.n_profiles
+            );
+            for (dest, mut batch) in batches {
+                let before = batch.queries.len();
+                tbe_frontier::screen::filter_witnessed(&mut batch.queries, &outputs);
+                batch.by_arity.clear();
+                for q in &batch.queries {
+                    batch.by_arity.entry(q.len()).or_default().after_excl += 1;
+                }
+                eprintln!(
+                    "{}: {before} -> {} candidates",
+                    dest.display(),
+                    batch.queries.len()
+                );
+                save_bin(dest.to_str().ok_or("invalid output path")?, &batch)?;
+            }
         }
         "screen" => {
             let pool_path = get_arg(rest, "--pool").ok_or("missing --pool")?;

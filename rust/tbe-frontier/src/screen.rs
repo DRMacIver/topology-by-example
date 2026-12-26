@@ -235,100 +235,84 @@ enum OpProgram {
     BinaryLeftFixed(usize, usize),
 }
 
-/// Screen mined triples through operator sweep, `QueryEngine`, exact closure,
-/// grouped cached operator-image SAT contradiction detection, and near-witness profiling.
-pub fn screen_triples(
-    kb: &KnowledgeBase,
+/// Apply each unary operator to the pool and each binary operator to pairs of
+/// named profiles. Index the resulting profiles once, independently of the
+/// candidate queries, so that the same sweep can filter several searches.
+pub fn operator_columns(
     pool: &BuiltPool,
-    mined: &MinedGaps,
-    cfg: &ScreenConfig,
-) -> ScreenedReserve {
-    let kb_index = KbIndex::build(kb.clone());
-    let op_bank = OperatorBank::build(&kb_index, pool, &cfg.fixed_base_spaces);
-    let n_props = pool.prop_ids.len();
-    let n_lits = 2 * n_props;
+    op_bank: &OperatorBank,
+    max_binary_named_pairs: Option<usize>,
+) -> ProfileColumns {
+    let t0 = std::time::Instant::now();
+    let named_indices: Vec<usize> = pool
+        .profiles
+        .iter()
+        .enumerate()
+        .filter_map(|(i, p)| p.is_named.then_some(i))
+        .collect();
 
-    let mut summary = ScreenSummary {
-        input_triples: mined.queries.len(),
-        ..Default::default()
-    };
-
-    // Stage 1: Operator transfer witness sweep (unary over all profiles, binary over named profiles).
-    let mut alive: Vec<Vec<u16>> = mined.queries.clone();
-    if cfg.run_operator_sweep && !alive.is_empty() && !op_bank.ops.is_empty() {
-        let t0 = std::time::Instant::now();
-        let mut freqs = vec![0usize; n_lits];
-        for t in &alive {
-            for &l in t {
-                freqs[l as usize] += 1;
-            }
-        }
-        let tidx = OperatorBank::index_tuples(n_lits, &alive, &freqs);
-        let named_indices: Vec<usize> = pool
-            .profiles
-            .iter()
-            .enumerate()
-            .filter_map(|(i, p)| p.is_named.then_some(i))
-            .collect();
-
-        // Unary sweep over all profiles (deduped by input signature, zero-alloc scratch).
-        let unary_outputs: Vec<FxHashSet<LitBits>> = op_bank
-            .ops
-            .iter()
-            .filter(|op| op.arity == 1)
-            .collect::<Vec<_>>()
-            .into_par_iter()
-            .map_init(
-                || op_bank.new_scratch(),
-                |scratch, op| {
-                    let mut seen_in: FxHashSet<(Vec<u64>, u64)> = FxHashSet::default();
-                    let mut outs: FxHashSet<LitBits> = FxHashSet::default();
-                    for prof in &pool.profiles {
-                        let proj = op.project(&prof.bits, 1);
-                        let cm = prof.cond_bits & op.cond_masks[1];
-                        if !seen_in.insert((proj, cm)) {
-                            continue;
-                        }
-                        if op_bank
-                            .forward_unit_into(op, &prof.bits, prof.cond_bits, None, 0, scratch)
-                            .is_some()
-                        {
-                            outs.insert(scratch.out.clone());
-                        }
+    // Unary sweep over all profiles (deduped by input signature, zero-alloc scratch).
+    let unary_outputs: Vec<FxHashSet<LitBits>> = op_bank
+        .ops
+        .iter()
+        .filter(|op| op.arity == 1)
+        .collect::<Vec<_>>()
+        .into_par_iter()
+        .map_init(
+            || op_bank.new_scratch(),
+            |scratch, op| {
+                let mut seen_in: FxHashSet<(Vec<u64>, u64)> = FxHashSet::default();
+                let mut outs: FxHashSet<LitBits> = FxHashSet::default();
+                for prof in &pool.profiles {
+                    let proj = op.project(&prof.bits, 1);
+                    let cm = prof.cond_bits & op.cond_masks[1];
+                    if !seen_in.insert((proj, cm)) {
+                        continue;
                     }
-                    outs
-                },
-            )
-            .collect();
+                    if op_bank
+                        .forward_unit_into(op, &prof.bits, prof.cond_bits, None, 0, scratch)
+                        .is_some()
+                    {
+                        outs.insert(scratch.out.clone());
+                    }
+                }
+                outs
+            },
+        )
+        .collect();
 
-        // Binary sweep over ordered pairs of highest-coverage distinct projections (parallelized across reps1).
-        let per_side_cap = ((cfg.max_binary_named_pairs as f64).sqrt() as usize).max(64);
-        let mut all_outputs: FxHashSet<LitBits> = FxHashSet::default();
-        for s in unary_outputs {
-            all_outputs.extend(s);
-        }
-        for op in op_bank.ops.iter().filter(|op| op.arity == 2) {
-            let mut sigs1: FxHashSet<(Vec<u64>, u64)> = FxHashSet::default();
-            let mut reps1: Vec<usize> = Vec::new();
-            let mut sigs2: FxHashSet<(Vec<u64>, u64)> = FxHashSet::default();
-            let mut reps2: Vec<usize> = Vec::new();
-            for &pi in &named_indices {
-                let prof = &pool.profiles[pi];
-                if reps1.len() < per_side_cap
-                    && sigs1.insert((op.project(&prof.bits, 1), prof.cond_bits & op.cond_masks[1]))
-                {
-                    reps1.push(pi);
-                }
-                if reps2.len() < per_side_cap
-                    && sigs2.insert((op.project(&prof.bits, 2), prof.cond_bits & op.cond_masks[2]))
-                {
-                    reps2.push(pi);
-                }
-                if reps1.len() >= per_side_cap && reps2.len() >= per_side_cap {
-                    break;
-                }
+    // Profiles are ordered by coverage. Without a cap we visit every distinct pair of inputs.
+    let per_side_cap = max_binary_named_pairs
+        .map(|cap| ((cap as f64).sqrt() as usize).max(64))
+        .unwrap_or(named_indices.len());
+    let mut all_outputs: FxHashSet<LitBits> = FxHashSet::default();
+    for s in unary_outputs {
+        all_outputs.extend(s);
+    }
+    for op in op_bank.ops.iter().filter(|op| op.arity == 2) {
+        let mut sigs1: FxHashSet<(Vec<u64>, u64)> = FxHashSet::default();
+        let mut reps1: Vec<usize> = Vec::new();
+        let mut sigs2: FxHashSet<(Vec<u64>, u64)> = FxHashSet::default();
+        let mut reps2: Vec<usize> = Vec::new();
+        for &pi in &named_indices {
+            let prof = &pool.profiles[pi];
+            if reps1.len() < per_side_cap
+                && sigs1.insert((op.project(&prof.bits, 1), prof.cond_bits & op.cond_masks[1]))
+            {
+                reps1.push(pi);
             }
-            let partial_outs: Vec<FxHashSet<LitBits>> = reps1
+            if reps2.len() < per_side_cap
+                && sigs2.insert((op.project(&prof.bits, 2), prof.cond_bits & op.cond_masks[2]))
+            {
+                reps2.push(pi);
+            }
+            if reps1.len() >= per_side_cap && reps2.len() >= per_side_cap {
+                break;
+            }
+        }
+        // Bound peak memory when the two sides have thousands of signatures.
+        for chunk in reps1.chunks(128) {
+            let partial_outs: Vec<FxHashSet<LitBits>> = chunk
                 .par_iter()
                 .map_init(
                     || op_bank.new_scratch(),
@@ -359,36 +343,55 @@ pub fn screen_triples(
                 all_outputs.extend(s);
             }
         }
-        let n_unique_outs = all_outputs.len();
-        let out_vec: Vec<LitBits> = all_outputs.into_iter().collect();
-        let hit_chunks: Vec<Vec<u32>> = out_vec
-            .par_chunks(1024)
-            .map(|chunk| {
-                let mut hits = Vec::new();
-                for out in chunk {
-                    tidx.lookup(out, &mut hits);
-                }
-                hits.sort_unstable();
-                hits.dedup();
-                hits
-            })
-            .collect();
+        eprintln!(
+            "  [operators] {}: {} x {} inputs, {} distinct outputs so far ({:.1}s)",
+            op.id,
+            reps1.len(),
+            reps2.len(),
+            all_outputs.len(),
+            t0.elapsed().as_secs_f64()
+        );
+    }
+    ProfileColumns::from_bitsets(2 * pool.prop_ids.len(), &all_outputs)
+}
 
-        let mut killed = vec![false; alive.len()];
-        for hv in hit_chunks {
-            for idx in hv {
-                killed[idx as usize] = true;
-            }
-        }
+/// Remove questions with a direct witness among the computed operator images.
+pub fn filter_witnessed(queries: &mut Vec<Vec<u16>>, outputs: &ProfileColumns) {
+    *queries = std::mem::take(queries)
+        .into_par_iter()
+        .filter(|q| !outputs.any_match_slice(q))
+        .collect();
+}
+
+/// Screen mined triples through operator sweep, `QueryEngine`, exact closure,
+/// grouped cached operator-image SAT contradiction detection, and near-witness profiling.
+pub fn screen_triples(
+    kb: &KnowledgeBase,
+    pool: &BuiltPool,
+    mined: &MinedGaps,
+    cfg: &ScreenConfig,
+) -> ScreenedReserve {
+    let kb_index = KbIndex::build(kb.clone());
+    let op_bank = OperatorBank::build(&kb_index, pool, &cfg.fixed_base_spaces);
+    let n_props = pool.prop_ids.len();
+    let n_lits = 2 * n_props;
+
+    let mut summary = ScreenSummary {
+        input_triples: mined.queries.len(),
+        ..Default::default()
+    };
+
+    // Stage 1: Operator transfer witness sweep (unary over all profiles, binary over named profiles).
+    let mut alive: Vec<Vec<u16>> = mined.queries.clone();
+    if cfg.run_operator_sweep && !alive.is_empty() && !op_bank.ops.is_empty() {
+        let t0 = std::time::Instant::now();
+        let outputs = operator_columns(pool, &op_bank, Some(cfg.max_binary_named_pairs));
         let before = alive.len();
-        alive = alive
-            .into_iter()
-            .enumerate()
-            .filter_map(|(i, t)| (!killed[i]).then_some(t))
-            .collect();
+        filter_witnessed(&mut alive, &outputs);
         summary.op_sweep_removed = before - alive.len();
         eprintln!(
-            "  [screen 1/4] op sweep ({n_unique_outs} unique outputs) removed {} ({} left) in {:.1}s",
+            "  [screen 1/4] op sweep ({} unique outputs) removed {} ({} left) in {:.1}s",
+            outputs.n_profiles,
             summary.op_sweep_removed,
             alive.len(),
             t0.elapsed().as_secs_f64()
@@ -1205,6 +1208,27 @@ mod tests {
             }
             mined.queries.reverse();
         }
+    }
+
+    #[test]
+    fn sweep_keeps_arguments_separate_and_reuses_output_columns() {
+        let mut kb = quotient_test_kb();
+        // Only s1 has a and only s2 has b. The result has c from
+        // its first argument and d from its second.
+        kb.spaces.remove(0);
+        kb.implications.clear();
+        kb.operators[0].arity = 2;
+        kb.transfers[1].clauses[0].literals[0].role = "arg2".into();
+        let pool = build_pool(&kb, None, None, false).unwrap();
+        let bank = OperatorBank::build(&KbIndex::build(kb), &pool, &[]);
+        let images = operator_columns(&pool, &bank, None);
+        assert_eq!(images.n_profiles, 4);
+        let mut batch = vec![vec![0, 2], vec![4, 6], vec![4, 7]];
+        filter_witnessed(&mut batch, &images);
+        assert_eq!(batch, vec![vec![0, 2], vec![4, 7]]);
+        let mut second = vec![vec![4, 6]];
+        filter_witnessed(&mut second, &images);
+        assert!(second.is_empty());
     }
 
     #[test]

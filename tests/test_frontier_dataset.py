@@ -259,6 +259,17 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     assert "mismatched" in run("verify-portfolio", *graph, "--portfolio", tampered, fail=True)
     remine = tmp_path / "remine.bin"
     run("reserves-to-mined", "--pool", pool_p, "--reserves", f"{res_p},{res_p}", "--out", remine)
+    # With no operators the shared sweep must leave both input sets intact.
+    unhit = tmp_path / "unhit"
+    sweep = ["sweep-mined", "--kb", kb_p, "--pool", pool_p, "--mined",
+             f"{mined_p},{remine}", "--out-dir", unhit]
+    assert "0 distinct operator outputs" in run(*sweep)
+    assert "refusing to overwrite" in run(*sweep, fail=True)
+    for original in (mined_p, remine):
+        before, after = tmp_path / "before.bin", tmp_path / "after.bin"
+        for source, dest in ((original, before), (unhit / original.name, after)):
+            run("sample-mined", "--mined", source, "--per-file", "100", "--out", dest)
+        assert before.read_bytes() == after.read_bytes()
     sample = tmp_path / "sample.bin"
     run("sample-mined", "--mined", remine, "--per-file", "2", "--seed", "1", "--out", sample)
     first = sample.read_bytes()
