@@ -52,6 +52,13 @@ theorem open_of_locallyClosed_dense [TopologicalSpace X]
   rw [hd.closure_range, inter_univ] at eq
   exact ⟨hf, eq.symm ▸ ho⟩
 
+/-- An open nowhere dense set is closed and has compact closure, since it is empty. -/
+theorem closed_compactClosure_of_open_nowhereDense {s : Set Y} (ho : IsOpen s)
+    (hn : IsNowhereDense s) : IsClosed s ∧ IsCompact (closure s) := by
+  have h : s ⊆ (∅ : Set Y) := hn ▸ interior_maximal subset_closure ho
+  rw [eq_empty_of_subset_empty h, closure_empty]
+  exact ⟨isClosed_empty, isCompact_empty⟩
+
 /-- An open embedding with nowhere dense range has empty domain. -/
 theorem isEmpty_of_open_nowhereDense [TopologicalSpace X]
     (ho : IsOpenEmbedding f)
@@ -97,6 +104,27 @@ theorem not_nowhereDense_comp (hf : ¬ IsNowhereDense (range f)) (hg : IsOpenEmb
   rw [IsNowhereDense, hg.isEmbedding.closure_eq_preimage_closure_image,
     ← hg.isOpenMap.preimage_interior_eq_interior_preimage hg.continuous, ← range_comp,
     show interior (closure (range (g ∘ f))) = ∅ from h, preimage_empty]
+
+/-- A dense second embedding reflects nowhere denseness of the first image. -/
+theorem not_nowhereDense_comp_of_dense (hf : ¬ IsNowhereDense (range f))
+    (hg : IsEmbedding g) (hd : DenseRange g) : ¬ IsNowhereDense (range (g ∘ f)) := by
+  intro h
+  apply hf
+  obtain ⟨U, ho, he⟩ := hg.isOpen_iff.mp (isOpen_interior (s := closure (range f)))
+  have hs : g '' (g ⁻¹' U) ⊆ closure (range (g ∘ f)) := by
+    rw [he, range_comp]
+    exact (image_mono interior_subset).trans (image_closure_subset_closure_image hg.continuous)
+  have hu : U ⊆ closure (range (g ∘ f)) :=
+    (hd.subset_closure_image_preimage_of_isOpen ho).trans (closure_minimal hs isClosed_closure)
+  have he' : U ⊆ (∅ : Set Z) := h ▸ interior_maximal hu ho
+  rw [IsNowhereDense, ← he, eq_empty_of_subset_empty he', preimage_empty]
+
+/-- After a dense first map the composite has the same image closure as the second map. -/
+theorem closure_range_comp_of_dense (hf : DenseRange f) (hg : Continuous g) :
+    closure (range (g ∘ f)) = closure (range g) := by
+  refine (closure_mono (range_comp_subset_range f g)).antisymm ?_
+  rw [range_comp]
+  exact closure_minimal (hg.range_subset_closure_image_dense hf) isClosed_closure
 
 omit [TopologicalSpace Y] in
 /-- Compact closure of the outer image suffices for every composite. -/

@@ -278,10 +278,25 @@ pub(crate) const INFER: &[Rule] = &[
     // The empty set is the only open nowhere dense set. If it is also dense, the
     // ambient space is empty. These assertions do not assume either space nonempty.
     (Closed, Open, NowhereDense, |o, n, _| {
-        format!("⟨{o}.isEmbedding, by haveI := {LEMMAS}.isEmpty_of_open_nowhereDense {o} {n}; rw [Set.range_eq_empty]; exact isClosed_empty⟩")
+        format!("⟨{o}.isEmbedding, ({LEMMAS}.closed_compactClosure_of_open_nowhereDense {o}.isOpen_range {n}).1⟩")
     }),
     (CompactClosure, Open, NowhereDense, |o, n, _| {
-        format!("by haveI := {LEMMAS}.isEmpty_of_open_nowhereDense {o} {n}; rw [Set.range_eq_empty, closure_empty]; exact isCompact_empty")
+        format!("({LEMMAS}.closed_compactClosure_of_open_nowhereDense {o}.isOpen_range {n}).2")
+    }),
+    (NotOpen, NotClosed, NowhereDense, |c, n, _| {
+        format!("fun h => {c} ({LEMMAS}.closed_compactClosure_of_open_nowhereDense h {n}).1")
+    }),
+    (NotNowhereDense, NotClosed, Open, |c, o, _| {
+        format!("fun h => {c} ({LEMMAS}.closed_compactClosure_of_open_nowhereDense {o}.isOpen_range h).1")
+    }),
+    (NotOpen, NotCompactClosure, NowhereDense, |k, n, _| {
+        format!("fun h => {k} ({LEMMAS}.closed_compactClosure_of_open_nowhereDense h {n}).2")
+    }),
+    (NotNowhereDense, NotCompactClosure, Open, |k, o, _| {
+        format!("fun h => {k} ({LEMMAS}.closed_compactClosure_of_open_nowhereDense {o}.isOpen_range h).2")
+    }),
+    (NotNowhereDense, NotCompactClosure, Dense, |k, d, _| {
+        format!("fun h => {k} (by haveI := {LEMMAS}.isEmpty_of_dense_nowhereDense {d} h; exact (Set.toFinite _).isCompact)")
     }),
     (Onto, Dense, NowhereDense, |d, n, _| {
         format!("by haveI := {LEMMAS}.isEmpty_of_dense_nowhereDense {d} {n}; exact fun y => isEmptyElim y")
@@ -327,6 +342,9 @@ pub(crate) const COMPOSE: &[Rule] = &[
     (NotNowhereDense, NotNowhereDense, Open, |a, b, _| {
         format!("{LEMMAS}.not_nowhereDense_comp {a} {b}")
     }),
+    (NotNowhereDense, NotNowhereDense, Dense, |a, b, e| {
+        format!("{LEMMAS}.not_nowhereDense_comp_of_dense {a} {e} {b}")
+    }),
     (NotDense, NotDense, Embedding, |a, b, _| {
         format!("{LEMMAS}.not_dense_comp {a} {b}")
     }),
@@ -352,11 +370,12 @@ pub(crate) const COMPOSE: &[Rule] = &[
     (NotLocallyClosed, Onto, NotLocallyClosed, |a, b, _| {
         format!("by rw [{a}.range_comp]; exact {b}")
     }),
-    (NotNowhereDense, Onto, NotNowhereDense, |a, b, _| {
-        format!("by rw [{a}.range_comp]; exact {b}")
+    // A dense first factor leaves the closure of the second image unchanged.
+    (NotNowhereDense, Dense, NotNowhereDense, |a, b, e| {
+        format!("by rw [IsNowhereDense, {LEMMAS}.closure_range_comp_of_dense {a} {e}.continuous]; exact {b}")
     }),
-    (NotCompactClosure, Onto, NotCompactClosure, |a, b, _| {
-        format!("by rw [{a}.range_comp]; exact {b}")
+    (NotCompactClosure, Dense, NotCompactClosure, |a, b, e| {
+        format!("by rw [{LEMMAS}.closure_range_comp_of_dense {a} {e}.continuous]; exact {b}")
     }),
 ];
 
@@ -615,6 +634,26 @@ mod tests {
 
     #[test]
     fn signed_qualifier_laws() {
+        // Full patterns allowed by the elementary topological constraints,
+        // independently of the Horn rules in INFER. These are also the 24
+        // projections of the constructed examples in notes/subspaces/core.md.
+        let patterns: Vec<_> = (0..1 << 7)
+            .map(|mask| {
+                let mut q = EmbedQuals::BARE;
+                for (i, &(_, yes, no)) in Image::PREDICATES.iter().enumerate() {
+                    q.insert(if mask & (1 << i) != 0 { yes } else { no });
+                }
+                q
+            })
+            .filter(|q| {
+                q.not_proper == (q.closed && q.dense)
+                    && (!(q.open || q.closed) || q.locally_closed)
+                    && (!(q.dense && q.locally_closed) || q.open)
+                    && (!(q.open && q.nowhere_dense) || (q.closed && q.compact_closure))
+                    && (!(q.dense && q.nowhere_dense) || q.not_proper)
+            })
+            .collect();
+        assert_eq!(patterns.len(), 24);
         for mut code in 0..3usize.pow(7) {
             let mut q = EmbedQuals::BARE;
             for &(_, yes, no) in Image::PREDICATES {
@@ -631,6 +670,15 @@ mod tests {
             assert!(q.close().entails(q));
             assert!(q.then(EmbedQuals::IDENTITY).entails(q));
             assert!(EmbedQuals::IDENTITY.then(q).entails(q));
+
+            // Every partial assignment either contains a detectable conflict
+            // or closes to exactly the common signs of its completions.
+            let forced = patterns.iter().copied().filter(|p| p.union(q) == *p)
+                .reduce(EmbedQuals::intersect);
+            assert_eq!(q.conflict().is_some(), forced.is_none(), "{q:?}");
+            if let Some(forced) = forced {
+                assert_eq!(q.close(), forced, "{q:?}");
+            }
         }
     }
 

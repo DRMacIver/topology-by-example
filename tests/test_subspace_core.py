@@ -78,6 +78,8 @@ def test_all_core_profiles_have_derivations():
     derivations = core.generate()
     assert len(derivations) == 2463
     assert derivations.keys() == core.envelope()
+    # The image-only projection used by the Rust qualifier tests.
+    assert len({mask & core.IMAGE for mask in derivations}) == 24
     known = set()
     for mask, (source, *args) in derivations.items():
         if source in ('sum', 'product'):
