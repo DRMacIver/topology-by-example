@@ -65,6 +65,17 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 
 ## Library architecture and major results
 
+### Bridged sums
+
+`Operators/BridgedSum/Main` attaches a closed interval to two spaces.
+The attachment points are arbitrary. An absent summand leaves a free
+endpoint. Swapping the summands reverses the interval. The operator
+preserves and reflects connectedness, path connectedness, both local
+variants and T₀, T₁ and Hausdorff separation. Its interval retract
+rules out total disconnectedness, total separation and a clopen base.
+`ArbitraryWedge` and `Separation` give the corresponding positive
+transfers for wedges without closedness assumptions.
+
 ### The two-term S-unit equation
 
 `Theorems/SUnit/Finiteness` proves the unit equation in a number field by

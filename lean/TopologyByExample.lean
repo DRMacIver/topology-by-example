@@ -1331,6 +1331,7 @@ public import TopologyByExample.Forcing.Universe.RealisedSacks
 public import TopologyByExample.Forcing.Universe.RealisedSouslinFree
 public import TopologyByExample.Forcing.Universe.Rows
 public import TopologyByExample.Forcing.Universe.Splitting
+public import TopologyByExample.Operators.BridgedSum.Main
 public import TopologyByExample.Operators.ChainExtension
 public import TopologyByExample.Operators.ChainExtensionCoherence
 public import TopologyByExample.Operators.ChainExtensionCovers
