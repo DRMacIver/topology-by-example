@@ -38,28 +38,6 @@ namespace TopologyByExample.Forcing.Unpredictable
 open TransitiveModel ProperIteration CoherentNormality UniverseProfile
   LaverHitting.Successor
 
-/-! ### Involutions of the generic filters -/
-
-/-- An involution of a poset gives an involution of the generic filters. -/
-theorem HasInvolution.hasSwap {N : CTM.{u}} {Q : ForcingPoset N.carrier}
-    {T : Set ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
-    (hT : PureFormula fun V ρ ↦ T V (ρ 0) (ρ 1) (ρ 2)) {c e : ZFSet.{u}} (hc : c ∈ N.carrier)
-    (h : HasInvolution T c e N Q) : HasSwap T c e N Q := by
-  obtain ⟨f, hf, hTf, hfl, he, hi⟩ := h
-  have hm {H : Set ZFSet.{u}} (hH : IsGeneric Q H) :
-      moved T c N Q H = {p | p ∈ Q.P ∧ f p ∈ H} := by
-    ext p
-    refine and_congr_right fun hp ↦ ⟨fun ⟨q, hq, hpq⟩ ↦ ?_, fun h ↦ ?_⟩
-    · exact (hTf p hp q (hH.subset hq)).mp hpq ▸ hq
-    · exact ⟨f p, h, (hTf p hp _ (hf p hp).1).mpr rfl⟩
-  have hg {H : Set ZFSet.{u}} (hH : IsGeneric Q H) : IsGeneric Q (moved T c N Q H) :=
-    hm hH ▸ generic_image hT hc hf hTf hfl hH
-  refine ⟨he, fun H hH ↦ ⟨hg hH, fun p hp ↦ ?_, fun h1 h2 ↦ ?_⟩⟩
-  · rw [hm (hg hH), hm hH] at hp
-    exact (hf p hp.1).2 ▸ hp.2.2
-  · rw [hm hH] at h2
-    exact hi (hH.toIsFilter.compat h1 h2.2)
-
 /-! ### Invariance -/
 
 section Mix

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Splitting.Chain
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 
 /-!
 # No name fills the image of the tower

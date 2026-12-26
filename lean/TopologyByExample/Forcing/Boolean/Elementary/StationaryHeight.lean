@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Boolean.Elementary.Skolem
 import TopologyByExample.Forcing.Boolean.Elementary.SkolemHull
 import TopologyByExample.Forcing.FormulaMeta.Tactic
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 
 /-!
 # Heights of Skolem hulls
@@ -76,7 +76,7 @@ theorem hull_heights :
     have hK := h.hull_model hr hw hx hs hc hne hα
     exact ⟨_, hK.inter_aleph1_isOrdinal.2, X ∪ α, union_mem hx (trans ho hα),
       fun _ _ ↦ ZFSet.mem_union, _, hK.internal, rfl, fun _ hi hi' ↦ ZFSet.mem_inter.mpr ⟨hi, hi'⟩⟩
-  obtain ⟨C, hm, hC, hg⟩ := IndependentSplitting.exists_club_closed hd hp
+  obtain ⟨C, hm, hC, hg⟩ := exists_club_closed hd hp
   refine ⟨_, hm, hC, fun δ hδ ↦ ?_⟩
   obtain ⟨hz, hcl⟩ := hg δ hδ
   have hd' := hC.1 hδ

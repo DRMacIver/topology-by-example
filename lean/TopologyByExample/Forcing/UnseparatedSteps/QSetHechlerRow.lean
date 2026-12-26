@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.BinarySouslinTree
-public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
-public import TopologyByExample.Axioms.Independence.Cichon
+public import TopologyByExample.Axioms.Independence.Witnesses
 public import TopologyByExample.Forcing.Bridge.SmallHitting
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 public import TopologyByExample.Forcing.Universe.Realised
@@ -114,46 +112,20 @@ together with the cardinal arithmetic and the cardinal characteristics of the mo
     (splittingNumber = ℵ₁ ∧ boundingNumber ≠ ℵ₁ ∧ meagreCoveringNumber ≠ ℵ₁) ∧
     ¬ SuslinLine.ExistsBinarySouslinTree
 
-/-- The model `M` satisfies the sentence of a certificate for `P`. -/
-private def Witnessed (M : CTM.{0}) (P : Prop) : Prop :=
-  ∃ h : ConsistentWithZFC P, Satisfies M.carrier h.sentence
-
-private theorem Witnessed.and {M : CTM.{0}} {P Q : Prop} (hp : Witnessed M P)
-    (hq : Witnessed M Q) : Witnessed M (P ∧ Q) := by
-  obtain ⟨p, h⟩ := hp
-  obtain ⟨q, k⟩ := hq
-  exact ⟨p.and q ⟨M, h, k⟩, h, k⟩
-
-private theorem Witnessed.of_sentence {M : CTM.{0}} {P : Prop}
-    {Q : (K : Set ZFSet.{0}) → [TransitiveModel K] → Prop}
-    (hQ : ∃ φ : ZFFormula, φ.IsSentence ∧
-      ∀ (K : Set ZFSet.{0}) [TransitiveModel K], Satisfies K φ ↔ Q K)
-    (hu : Q Set.univ ↔ P) (h : Q M.carrier) : Witnessed M P := by
-  obtain ⟨φ, hs, hφ⟩ := hQ
-  exact ⟨⟨φ, hs, (hφ _).trans hu, M, (hφ _).mpr h⟩, (hφ _).mpr h⟩
-
-private theorem exists_witnessed : ∃ M : CTM.{0}, Witnessed M QSetFreeSequenceHypotheses := by
+private theorem exists_witness : ∃ M : CTM.{0}, M.Witnesses QSetFreeSequenceHypotheses := by
   obtain ⟨M, hM, hc, hfree, hsteps, -⟩ := exists_hechler_qSet_freeSequences.{0}
   have hQ : ExistsQSetIn M.carrier := by
     by_contra h
     exact absurd (hM.noQSet.mpr h) (by decide)
-  refine ⟨M, (((Witnessed.of_sentence SplittingFarHasFreeSequenceIn.exists_sentence
-      splittingFarHasFreeSequenceIn_univ_iff hfree).and
-      (.of_sentence UnseparatedStepsIn.exists_sentence UnseparatedStepsIn.univ_iff hsteps)).and
-      (.of_sentence ExistsQSetIn.exists_sentence existsQSetIn_univ_iff hQ)).and
-    ((Witnessed.and ?_ ?_).and ((Witnessed.and ?_ (Witnessed.and ?_ ?_)).and ?_))⟩
-  · exact ⟨continuumEqAleph2IndependentOfZFC.toConsistentWithZFC,
-      satisfies_continuumEqAleph2Sentence_iff.mpr hc⟩
-  · exact ⟨powerAleph1EqContinuumIndependentOfZFC.toConsistentWithZFC,
-      satisfies_powerAleph1EqContinuumSentence_iff.mpr hQ.powerAleph1EqContinuumIn⟩
-  · exact ⟨splittingNumberEqAleph1IndependentOfZFC.toConsistentWithZFC,
-      satisfies_splittingNumberEqAleph1Sentence_iff.mpr (hM.smallSplitting.mp rfl)⟩
-  · exact ⟨boundingNumberEqAleph1IndependentOfZFC.consistentNot,
-      fun h ↦ hM.largeBounding.mp rfl (satisfies_boundingNumberEqAleph1Sentence_iff.mp h)⟩
-  · exact ⟨meagreCoveringEqAleph1IndependentOfZFC.consistentNot,
-      fun h ↦ hM.largeCovering.mp rfl ((meagreCoveringEqAleph1Sentence_iff _).mp h)⟩
-  · exact ⟨binarySouslinTreeIndependentOfZFC.consistentNot, fun h ↦
-      hM.souslinHypothesis.mp rfl (satisfies_existsBinarySouslinTreeSentence_iff.mp h)⟩
+  exact ⟨M, .and (.and (.and
+      (.of_sentence SplittingFarHasFreeSequenceIn.exists_sentence
+        splittingFarHasFreeSequenceIn_univ_iff hfree)
+      (.of_sentence UnseparatedStepsIn.exists_sentence UnseparatedStepsIn.univ_iff hsteps))
+      (.of_sentence ExistsQSetIn.exists_sentence existsQSetIn_univ_iff hQ))
+    (.and (.arithmetic hc hQ.powerAleph1EqContinuumIn) (.and
+      (.and (.splitting_eq (hM.smallSplitting.mp rfl))
+        (.and (.bounding_ne (hM.largeBounding.mp rfl)) (.covering_ne (hM.largeCovering.mp rfl))))
+      (.noSouslinTree (hM.souslinHypothesis.mp rfl))))⟩
 
 /-- **Free sequences and an uncountable `Q`-set are consistent with ZFC**: all splitting relations
 of being far have free sequences of length `ω₁`, all increasing `ω₁`-towers have two classes of
@@ -161,6 +133,6 @@ steps which no set separates, there is an uncountable `Q`-set, there are no Sous
 `𝔠 = 2^ℵ₁ = ℵ₂`, `𝔰 = ℵ₁`, and `𝔟` and `cov(ℳ)` are larger than `ℵ₁`. -/
 def qSetFreeSequenceHypothesesConsistentWithZFC :
     ConsistentWithZFC QSetFreeSequenceHypotheses :=
-  Classical.choice (let ⟨_, h, _⟩ := exists_witnessed; ⟨h⟩)
+  Classical.choice (let ⟨_, h⟩ := exists_witness; h.consistent)
 
 end TopologyByExample.Forcing.FarQSetRows

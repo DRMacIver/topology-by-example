@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Layer010
 import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.Precaliber.Toolkit

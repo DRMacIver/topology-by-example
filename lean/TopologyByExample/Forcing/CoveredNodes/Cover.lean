@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Transfer
 public import TopologyByExample.Forcing.CoveredNodes.Internal
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionPromise.Fusion

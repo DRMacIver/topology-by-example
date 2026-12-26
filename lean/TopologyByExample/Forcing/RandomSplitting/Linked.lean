@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomSplitting.Strong
 import TopologyByExample.Forcing.Layer020
-import all TopologyByExample.Forcing.IndependentSplitting.Stationary
+import all TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!

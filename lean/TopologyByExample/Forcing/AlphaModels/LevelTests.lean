@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.AlphaModels.FairGround
 import TopologyByExample.Forcing.AlphaModels.FairIteration
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import all TopologyByExample.Forcing.AlphaModels.FairModel
 
 /-!
@@ -241,7 +241,7 @@ theorem exists_tests (hCH : CHIn N) {A : Set ℕ} (hA : A ∈ reals N) (b : ℕ)
     rw [hXr η hη, hBi, hr] at hxB
     exact hxB hm b'
   obtain ⟨ξ, hξ, h⟩ := hfair.exists_index hX hA b
-  have hη : insert ξ ξ ∈ aleph1In N := IndependentSplitting.succ_mem_aleph1 hξ
+  have hη : insert ξ ξ ∈ aleph1In N := succ_mem_aleph1 hξ
   obtain ⟨s, hs, hns⟩ := (hPi _).mp (hXr _ hη ▸ (hfs _ hη).1)
   exact hns fun φ hφ hφs ↦ h s hs _ hη (ZFSet.mem_insert _ _) φ hφ hφs
 

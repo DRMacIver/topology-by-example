@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.CoveredNodes.TwoSteps
 public import TopologyByExample.Forcing.PnRows.SouslinOrder
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 
 /-!
 # Unbounded chains and antichains of tree orders

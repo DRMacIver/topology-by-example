@@ -8,7 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Splitting.Step
 public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Splitting.Tail
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Splitting.Tower
 
 /-!
@@ -242,7 +242,7 @@ theorem exists_cofinal_tower {N' : Set ZFSet.{u}} [TransitiveModel N'] (hN : N �
     exact (hSs ξ hξ).2.1 η hη _ (apply_mem_codomain hSf hη1)
       (pair_mem_restrict.mpr ⟨(pair_mem_iff_apply hSf hη1).mpr rfl, hη⟩)
   · have hb' : st b ∈ powersetIn N ZFSet.omega := (mem_powersetIn hω).mpr ⟨hb, st_subset b⟩
-    obtain ⟨ξ, hξ, -, h⟩ := hKs _ hb' ∅ IndependentSplitting.zero_mem_aleph1
+    obtain ⟨ξ, hξ, -, h⟩ := hKs _ hb' ∅ zero_mem_aleph1
     have h1 := (hSs ξ hξ).2.2 _ hb' h (by rwa [rd_st])
     rw [rd_st] at h1
     exact ⟨ξ, hξ, h1⟩

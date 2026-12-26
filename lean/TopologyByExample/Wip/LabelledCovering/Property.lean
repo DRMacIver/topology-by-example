@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Wip.LabelledCovering.Joint
 public import TopologyByExample.Forcing.QSetIteration.Escape
-import all TopologyByExample.Forcing.IndependentSplitting.Stationary
+import all TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!

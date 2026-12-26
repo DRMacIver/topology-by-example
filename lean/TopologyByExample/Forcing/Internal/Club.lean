@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.Constructible.Axioms
+import TopologyByExample.Forcing.Internal.FiniteBound
 import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
@@ -29,9 +30,9 @@ public section
 
 universe u
 
-namespace TopologyByExample.IndependentSplitting
+namespace TopologyByExample.Forcing
 
-open Forcing Forcing.TransitiveModel CccPrecaliber
+open TransitiveModel CccPrecaliber
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {S C I α β γ : ZFSet.{u}}
   {R : ZFSet.{u} → ZFSet.{u} → Prop}
@@ -91,19 +92,19 @@ theorem exists_club_closed (hR : Definable2 M R) (h : ∀ γ ∈ aleph1In M, ∃
   obtain ⟨-, rfl⟩ := ZFSet.pair_inj.mp he
   exact hr
 
-theorem _root_.TopologyByExample.Forcing.IsStationaryIn.inter_club (hS : IsStationaryIn M S)
+theorem IsStationaryIn.inter_club (hS : IsStationaryIn M S)
     (hC : C ∈ M) (hCc : IsClubIn M C) : IsStationaryIn M (S ∩ C) := by
   refine ⟨fun x hx ↦ hS.1 (ZFSet.mem_inter.mp hx).1, fun D hD hDc ↦ ?_⟩
   obtain ⟨α, h1, h2⟩ := hS.2 _ (inter_mem hC hD) (isClubIn_inter hC hD hCc hDc)
   obtain ⟨h2, h3⟩ := ZFSet.mem_inter.mp h2
   exact ⟨α, ZFSet.mem_inter.mpr ⟨h1, h2⟩, h3⟩
 
-theorem _root_.TopologyByExample.Forcing.IsStationaryIn.mono {T : ZFSet.{u}}
+theorem IsStationaryIn.mono {T : ZFSet.{u}}
     (hS : IsStationaryIn M S) (h : S ⊆ T) (hT : T ⊆ aleph1In M) : IsStationaryIn M T :=
   ⟨hT, fun C hC hCc ↦ let ⟨α, h1, h2⟩ := hS.2 C hC hCc; ⟨α, h h1, h2⟩⟩
 
 /-- The members of a stationary set above a given countable ordinal form a stationary set. -/
-theorem _root_.TopologyByExample.Forcing.IsStationaryIn.above (hS : IsStationaryIn M S)
+theorem IsStationaryIn.above (hS : IsStationaryIn M S)
     (hα : α ∈ aleph1In M) : IsStationaryIn M (ZFSet.sep (fun δ ↦ α ∈ δ) S) := by
   obtain ⟨h1, h2⟩ := isClubIn_above hα
   refine (hS.inter_club h1 h2).mono (fun x hx ↦ ?_) fun x hx ↦ hS.1 (ZFSet.mem_sep.mp hx).1
@@ -116,7 +117,7 @@ private theorem definable_club : Definable1 M (IsClubIn M) := by
   tvdef
 
 /-- The pressing-down lemma in a transitive model. -/
-theorem _root_.TopologyByExample.Forcing.IsStationaryIn.press (hS : IsStationaryIn M S)
+theorem IsStationaryIn.press (hS : IsStationaryIn M S)
     (hSM : S ∈ M) (hR : Definable2 M R) (h : ∀ γ ∈ S, ∃ ξ ∈ γ, R ξ γ) :
     ∃ ξ ∈ aleph1In M, IsStationaryIn M (ZFSet.sep (R ξ) S) := by
   have hO := aleph1In_mem (M := M)
@@ -166,7 +167,7 @@ theorem _root_.TopologyByExample.Forcing.IsStationaryIn.press (hS : IsStationary
   · exact mem_trans_aleph1 (mem_aleph1_trans hcδ hδ1) h hμc
 
 /-- A stationary set divided into countably many pieces has a stationary piece. -/
-theorem _root_.TopologyByExample.Forcing.IsStationaryIn.press_countable
+theorem IsStationaryIn.press_countable
     (hS : IsStationaryIn M S) (hSM : S ∈ M) (hI : I ∈ M) (hc : IsCountableIn M I)
     (hR : Definable2 M R) (h : ∀ γ ∈ S, ∃ i ∈ I, R i γ) :
     ∃ i ∈ I, IsStationaryIn M (ZFSet.sep (R i) S) := by
@@ -190,29 +191,11 @@ theorem _root_.TopologyByExample.Forcing.IsStationaryIn.press_countable
 /-- A finite subset of a limit ordinal is bounded. -/
 theorem exists_bound_of_finite {K δ : ZFSet.{u}} (hK : {x | x ∈ K}.Finite) (hKδ : K ⊆ δ)
     (hδ : δ ∈ aleph1In M) (h0 : ∅ ∈ δ) (hs : ∀ γ ∈ δ, ∃ β ∈ δ, γ ∈ β) : ∃ η ∈ δ, K ⊆ η := by
-  suffices h : ∀ s : Set ZFSet.{u}, s.Finite → (∀ x ∈ s, x ∈ δ) → ∃ η ∈ δ, ∀ x ∈ s, x ∈ η by
-    obtain ⟨η, h1, h2⟩ := h _ hK fun x hx ↦ hKδ hx
-    exact ⟨η, h1, fun x hx ↦ h2 x hx⟩
-  intro s hs'
-  induction s, hs' using Set.Finite.induction_on with
-  | empty => exact fun _ ↦ ⟨∅, h0, fun x hx ↦ hx.elim⟩
-  | @insert a s _ _ ih =>
-    intro h
-    obtain ⟨η, h1, h2⟩ := ih fun x hx ↦ h x (.inr hx)
-    obtain ⟨β, h3, h4⟩ := hs a (h a (.inl rfl))
-    rcases lt_trichotomy_aleph1 (mem_aleph1_trans h1 hδ) (mem_aleph1_trans h3 hδ) with h5 | h5 | h5
-    · refine ⟨β, h3, fun x hx ↦ ?_⟩
-      rcases hx with rfl | hx
-      exacts [h4, mem_trans_aleph1 (mem_aleph1_trans h3 hδ) (h2 x hx) h5]
-    · refine ⟨β, h3, fun x hx ↦ ?_⟩
-      rcases hx with rfl | hx
-      exacts [h4, h5 ▸ h2 x hx]
-    · refine ⟨η, h1, fun x hx ↦ ?_⟩
-      rcases hx with rfl | hx
-      exacts [mem_trans_aleph1 (mem_aleph1_trans h1 hδ) h4 h5, h2 x hx]
+  obtain ⟨η, h1, h2⟩ := exists_bound_finite (isOrdinal_aleph1In.mem hδ) h0 hs hK fun _ h ↦ hKδ h
+  exact ⟨η, h1, fun x hx ↦ h2 x hx⟩
 
 /-- The pressing-down lemma for finite subsets. -/
-theorem _root_.TopologyByExample.Forcing.IsStationaryIn.press_finite (hS : IsStationaryIn M S)
+theorem IsStationaryIn.press_finite (hS : IsStationaryIn M S)
     (hSM : S ∈ M) (hR : Definable2 M R)
     (h : ∀ γ ∈ S, ∃ K ∈ b3FinSubsetsIn M (aleph1In M), K ⊆ γ ∧ R K γ) :
     ∃ K ∈ b3FinSubsetsIn M (aleph1In M), IsStationaryIn M (ZFSet.sep (R K) S) := by
@@ -257,4 +240,4 @@ theorem _root_.TopologyByExample.Forcing.IsStationaryIn.press_finite (hS : IsSta
   obtain rfl := hci L hL K hK ξ (ZFSet.pair_mem_prod.mp (hcf.1 hp)).2 hp' hp
   exact ZFSet.mem_sep.mpr ⟨(ZFSet.mem_inter.mp hx).1, hr⟩
 
-end TopologyByExample.IndependentSplitting
+end TopologyByExample.Forcing

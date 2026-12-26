@@ -8,7 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Splitting.Split
 public import TopologyByExample.Forcing.IndependentSplitting.Extension
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!

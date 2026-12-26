@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.CoveredNodes.TwoSteps
 import TopologyByExample.Forcing.CoveredNodes.Delta
 import TopologyByExample.Forcing.IndependentSplitting.Covering
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Internal.FiniteBound
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SouslinPair.Coherent

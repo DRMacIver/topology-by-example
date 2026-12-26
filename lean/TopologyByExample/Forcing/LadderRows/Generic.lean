@@ -71,7 +71,7 @@ theorem System.exists_agrees (S : System N.carrier E L) (hf : f ∈ N.carrier)
     exact and_congr_right fun _ ↦ exists_congr fun p ↦ and_congr_left fun _ ↦ hgm
   have hgood {p : ZFSet.{u}} (hp : p ∈ H) := (S.mem_conds.mp (hH.subset hp)).2.1
   refine ⟨u, hu, ⟨ZFSet.sep_subset, fun y hy ↦ ?_⟩, fun d hd ↦ ?_⟩
-  · obtain ⟨p, hp, h⟩ := hdef (IndependentSplitting.succ_mem_aleph1 hy)
+  · obtain ⟨p, hp, h⟩ := hdef (succ_mem_aleph1 hy)
     obtain ⟨k, hk, hc⟩ := h y (ZFSet.mem_insert _ _)
     refine ⟨k, hum.mpr ⟨⟨hy, hk⟩, p, hp, hc⟩, fun k' h' ↦ ?_⟩
     obtain ⟨⟨-, hk'⟩, p', hp', hc'⟩ := hum.mp h'

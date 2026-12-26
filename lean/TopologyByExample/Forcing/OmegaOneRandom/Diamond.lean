@@ -15,7 +15,7 @@ import all TopologyByExample.Forcing.SplittingCompacta.Random
 import all TopologyByExample.Forcing.OstaszewskiFull.RandomDigits
 import all TopologyByExample.Forcing.OstaszewskiFull.RandomDiamond
 import TopologyByExample.Forcing.Examples.NSVGammaNModel
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer010
 import TopologyByExample.Forcing.Layer020
@@ -120,7 +120,7 @@ theorem exists_fresh_indices (hκ : κ ∈ M) (h1 : aleph1In M ⊆ κ) (hπ : π
       ZFSet.pair (ZFSet.pair β k) i ∈ ρ ∧ ZFSet.pair (ZFSet.pair i n) x ∈ π ∧
         ZFSet.pair δ x ∈ J) hO hO (by zfdef) fun δ hδ ↦ by
     obtain ⟨γ, hγ, h⟩ := hbd hJ hJc hδ
-    have hβ := union_mem_aleph1In (IndependentSplitting.succ_mem_aleph1 hδ) hγ
+    have hβ := union_mem_aleph1In (succ_mem_aleph1 hδ) hγ
     refine ⟨_, hβ, ZFSet.mem_union.mpr (.inl (ZFSet.mem_insert_iff.mpr (.inl rfl))), fun hk ↦ ?_⟩
     exact ZFSet.mem_irrefl _ (ZFSet.mem_union.mpr (.inr (h _ hβ hk)))
   let ι := ZFSet.sep (fun w ↦ ∃ δ ∈ aleph1In M, ∃ k ∈ ZFSet.omega, ∃ i ∈ κ,
@@ -151,7 +151,7 @@ theorem exists_fresh_indices (hκ : κ ∈ M) (h1 : aleph1In M ⊆ κ) (hπ : π
   · obtain ⟨hδ, hk, hi, h⟩ := hm.mp h
     obtain ⟨hz, hxκ⟩ := ZFSet.pair_mem_prod.mp (hπi.1.1 hx)
     exact (hbs δ hδ).2 ⟨k, hk, i, hi, n, (ZFSet.pair_mem_prod.mp hz).2, x, hxκ, h, hx, hJx⟩
-  · obtain ⟨E, hE, hEc, h⟩ := IndependentSplitting.exists_club_closed (M := M) (R := fun ξ γ ↦
+  · obtain ⟨E, hE, hEc, h⟩ := exists_club_closed (M := M) (R := fun ξ γ ↦
       ∀ β ∈ aleph1In M, (∃ k ∈ ZFSet.omega, ∃ i ∈ κ, ∃ n ∈ ZFSet.omega, ∃ x ∈ κ,
         ZFSet.pair (ZFSet.pair β k) i ∈ ρ ∧ ZFSet.pair (ZFSet.pair i n) x ∈ π ∧
           ZFSet.pair ξ x ∈ R) → β ∈ γ) (by zfdef) fun ξ hξ ↦ hbd hR hRc hξ

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.FanGuessing.Predictive
 public import TopologyByExample.Forcing.FanGuessing.SouslinStep
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Internal.HTheta
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer020

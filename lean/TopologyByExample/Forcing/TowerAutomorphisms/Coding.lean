@@ -11,7 +11,7 @@ import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.Examples.OCADefs
 import TopologyByExample.Forcing.FSRandom.Spec
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
@@ -272,8 +272,8 @@ private theorem exists_enum {Y Z y₀ : ZFSet.{u}} (hY : Y ∈ N) (hYZ : Y ⊆ Z
     exact fun y' _ b _ _ h ↦ ZFSet.notMem_empty b (h.symm ▸ ZFSet.mem_insert b b)
   · obtain ⟨b, hb, -⟩ := hgf.2 y hy
     have hb1 := (ZFSet.pair_mem_prod.mp (hgf.1 hb)).2
-    exact ⟨_, IndependentSplitting.succ_mem_aleph1 hb1,
-      (he _ _).mpr ⟨IndependentSplitting.succ_mem_aleph1 hb1, hy, .inl ⟨b, hb1, hb, rfl⟩⟩⟩
+    exact ⟨_, succ_mem_aleph1 hb1,
+      (he _ _).mpr ⟨succ_mem_aleph1 hb1, hy, .inl ⟨b, hb1, hb, rfl⟩⟩⟩
 
 /-- **The coding of the conditions.** Under the continuum hypothesis there is a coding with the
 properties needed for the iteration, in which every countable name occurs. -/

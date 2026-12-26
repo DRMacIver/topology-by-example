@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.TallProduct
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 
 /-!
 # A triple that witnesses proper extension by the NSV product
@@ -45,7 +45,7 @@ theorem product_splits_of_tower {M N : Set ZFSet.{u}} [TransitiveModel M] [Trans
   rw [he _ h0] at hn'
   obtain ⟨hnB, hnc⟩ := ZFSet.mem_inter.mp hn
   let C := ZFSet.sep (fun δ ↦ zfNat 1 ∈ δ) (aleph1In M)
-  have hC : C ∈ clubsIn M := mem_clubsIn.mpr (IndependentSplitting.isClubIn_above h1)
+  have hC : C ∈ clubsIn M := mem_clubsIn.mpr (isClubIn_above h1)
   let t := ZFSet.pair (ZFSet.pair ∅ (zfNat.{u} 1)) ∅
   have ht : t ∈ nsvTriplesIn M C := by
     refine mem_nsvTriplesIn.mpr ⟨_, h0, _, h1, ∅, ZFSet.omega_zero, rfl, h01,

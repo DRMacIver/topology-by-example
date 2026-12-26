@@ -101,10 +101,10 @@ theorem IsStationaryIn.extend (hS : IsStationaryIn M.carrier S) (hSM : S ∈ M.c
   have hσK : val H σ ∈ genericSubmodel P K H :=
     (mem_genericSubmodel_iff P hH'.one_mem).mpr ⟨σ, hin (by simp [S₀, S₁]), hσn, rfl⟩
   have hδ : Model.height M.carrier K ∈ aleph1In M.carrier := hS.1 hKS
-  refine h5 _ (h4 _ hδ ⟨∅, ?_, IndependentSplitting.zero_mem_aleph1⟩ fun β hβ ↦ ?_) hKS
+  refine h5 _ (h4 _ hδ ⟨∅, ?_, zero_mem_aleph1⟩ fun β hβ ↦ ?_) hKS
   · exact ZFSet.mem_inter.mpr ⟨hK.countable_subset (hK.omega_mem hPK)
       (hasInjectionIn_refl omega_mem) ZFSet.omega_zero,
-      IndependentSplitting.zero_mem_aleph1⟩
+      zero_mem_aleph1⟩
   · rw [← hh] at hβ ⊢
     obtain ⟨hβK, hβ1⟩ := ZFSet.mem_inter.mp hβ
     obtain ⟨γ, hγ, hβγ⟩ := h3 β (h1 hH' ▸ hβ1)

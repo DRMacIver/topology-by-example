@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondIntern
 public import TopologyByExample.Forcing.OstaszewskiModels.Ground
 public import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.ConvergenceModels.LastStep
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.PartitionForcing.Definability

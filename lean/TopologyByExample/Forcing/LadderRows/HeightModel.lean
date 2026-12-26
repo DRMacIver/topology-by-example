@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TreePoset.Model
-public import TopologyByExample.Forcing.IndependentSplitting.Stationary
+public import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Unpredictable.GoodModel
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import all TopologyByExample.Forcing.Unpredictable.GoodModel

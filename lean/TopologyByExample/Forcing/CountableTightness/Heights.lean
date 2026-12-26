@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CountableTightness.Zones
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.TreePoset.Params
@@ -49,7 +49,7 @@ private theorem exists_closed_model (hK : Model V θ K) (hne : ∃ x, x ∈ K) {
   have hEV := hK.trans hE
   have h1 := hK.aleph1 hne.choose_spec
   have h0 := elemSubmodel_empty_mem hK.mem hK.regular hK.omega hK.elem.2.2 hne
-  obtain ⟨C, -, hC, hCc⟩ := IndependentSplitting.exists_club_closed (M := V)
+  obtain ⟨C, -, hC, hCc⟩ := exists_club_closed (M := V)
     (R := fun γ β ↦ ∀ B ∈ E, ∃ a ∈ β, ZFSet.pair γ a ∈ B) (by zfdef) fun γ hγ ↦ by
       have := trans (aleph1In_mem (M := V)) hγ
       obtain ⟨α, hα, h'⟩ := exists_countable_bound hEV

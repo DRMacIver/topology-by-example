@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HechlerIteration.Ground
 public import TopologyByExample.Forcing.OstaszewskiTrees.TreeExtend
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.PPoint.Recursion
 import TopologyByExample.Forcing.OstaszewskiTrees.Active
@@ -339,7 +339,7 @@ theorem exists_compactSystem_of_diamondIn (hD : DiamondIn M) :
     have hrc : IsCountableIn M (ran f) := isCountableIn_of_hasInjectionIn (ran_mem hf) hw
       (hasInjectionIn_ran_of_func hw hf hff) isCountableIn_omega
     obtain ⟨γ, hγ, hγr⟩ := exists_bound_of_isCountableIn_aleph1 (ran_mem hf) hrs hrc
-    obtain ⟨hL, hLc⟩ := IndependentSplitting.isClubIn_above hγ
+    obtain ⟨hL, hLc⟩ := isClubIn_above hγ
     obtain ⟨b, hbS, hbL⟩ := (hDg _ ((mem_powersetIn h1).mpr ⟨ran_mem hf, hrs⟩)).2 _ hL hLc
     obtain ⟨hb, hbf⟩ := ZFSet.mem_sep.mp hbS
     obtain ⟨-, hγb⟩ := ZFSet.mem_sep.mp hbL

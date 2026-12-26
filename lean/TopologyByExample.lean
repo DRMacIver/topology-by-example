@@ -38,6 +38,7 @@ public import TopologyByExample.Axioms.Independence.SparseAgreement
 public import TopologyByExample.Axioms.Independence.SplittingCompacta
 public import TopologyByExample.Axioms.Independence.SquareOmegaOne
 public import TopologyByExample.Axioms.Independence.TopologicalAlternatives
+public import TopologyByExample.Axioms.Independence.Witnesses
 public import TopologyByExample.Axioms.LeafBundle001
 public import TopologyByExample.Axioms.MeagreCovering
 public import TopologyByExample.Axioms.OCAReduction
@@ -469,6 +470,7 @@ public import TopologyByExample.Forcing.Bridge.CantorTreeCoding
 public import TopologyByExample.Forcing.Bridge.MeagreCovering
 public import TopologyByExample.Forcing.Bridge.MeagreCoveringSyntax
 public import TopologyByExample.Forcing.Bridge.LaverPrinciplesSentence
+public import TopologyByExample.Forcing.Bridge.Sentence
 public import TopologyByExample.Forcing.Bridge.SmallHitting
 public import TopologyByExample.Forcing.Bridge.SmallHittingBridge
 public import TopologyByExample.Forcing.Bridge.MillerPrinciples
@@ -1732,7 +1734,7 @@ public import TopologyByExample.Forcing.IndependentSplitting.SmallTower
 public import TopologyByExample.Forcing.IndependentSplitting.Splitting
 public import TopologyByExample.Forcing.IndependentSplitting.StageBook
 public import TopologyByExample.Forcing.IndependentSplitting.StageFormula
-public import TopologyByExample.Forcing.IndependentSplitting.Stationary
+public import TopologyByExample.Forcing.Internal.Club
 public import TopologyByExample.Forcing.IndependentSplitting.Ultrafilter
 public import TopologyByExample.Forcing.IndependentSplitting.Uniform
 public import TopologyByExample.Forcing.Internal.CountableSubsets

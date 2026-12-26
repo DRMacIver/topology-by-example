@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Bridge.Sentence
 public import TopologyByExample.Forcing.Layer009
 public import TopologyByExample.Theorems.CountableTightness.Families
 import TopologyByExample.Forcing.InternalForms.Alephs
@@ -339,14 +339,11 @@ theorem nonempty_consistentWithZFC_families
     (h : ∃ M : CTM.{0}, CompactFamiliesPointedIn M.carrier ∧
       UncoveredFamiliesSeparatedIn M.carrier) :
     Nonempty (ConsistentWithZFC (CompactFamiliesPointed ∧ UncoveredFamiliesSeparated)) := by
-  obtain ⟨φ, hφ, hφM⟩ := CompactFamiliesPointedIn.exists_sentence
-  obtain ⟨ψ, hψ, hψM⟩ := UncoveredFamiliesSeparatedIn.exists_sentence
-  obtain ⟨M, hM, hM'⟩ := h
-  have hs := (hφM M.carrier).mpr hM
-  have hs' := (hψM M.carrier).mpr hM'
-  exact ⟨ConsistentWithZFC.and
-    ⟨φ, hφ, (hφM _).trans CompactFamiliesPointedIn.univ_iff, M, hs⟩
-    ⟨ψ, hψ, (hψM _).trans UncoveredFamiliesSeparatedIn.univ_iff, M, hs'⟩ ⟨M, hs, hs'⟩⟩
+  obtain ⟨M, h1, h2⟩ := h
+  exact (CTM.Witnesses.and (M := M)
+    (.of_sentence CompactFamiliesPointedIn.exists_sentence CompactFamiliesPointedIn.univ_iff h1)
+    (.of_sentence UncoveredFamiliesSeparatedIn.exists_sentence
+      UncoveredFamiliesSeparatedIn.univ_iff h2)).consistent
 
 end Universe
 

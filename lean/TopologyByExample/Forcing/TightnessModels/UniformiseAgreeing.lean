@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.Separate
 public import TopologyByExample.Forcing.TightnessModels.UniformisingTowerIn
 public import TopologyByExample.Forcing.TightnessModels.AgreeingTower
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TightnessModels.IncreasingEnumeration
@@ -249,10 +249,10 @@ private theorem exists_club_first {C D e : ZFSet.{u}} (hC : C ∈ V) (hCc : IsCl
   have heD {α} (hα : α ∈ aleph1In V) : apply e α ∈ D := apply_mem_codomain hef hα
   have hea {α} (hα : α ∈ aleph1In V) : ZFSet.pair α (apply e α) ∈ e :=
     pair_apply_mem hen ((dom_eq_of_isFunc hef).symm ▸ hα)
-  obtain ⟨C₁, hC₁, hC₁c, hC₁s⟩ := IndependentSplitting.exists_club_closed (M := V)
+  obtain ⟨C₁, hC₁, hC₁c, hC₁s⟩ := exists_club_closed (M := V)
     (R := fun γ β ↦ ZFSet.pair γ β ∈ e) (by zfdef) fun γ hγ ↦
       ⟨_, hDs (heD hγ), hea hγ⟩
-  obtain ⟨hC₂, hC₂c⟩ := IndependentSplitting.isClubIn_above (M := V) omega_mem_aleph1In
+  obtain ⟨hC₂, hC₂c⟩ := isClubIn_above (M := V) omega_mem_aleph1In
   refine ⟨_, inter_mem hC (inter_mem hC₁ hC₂), isClubIn_inter hC (inter_mem hC₁ hC₂) hCc
     (isClubIn_inter hC₁ hC₂ hC₁c hC₂c), fun d hd ↦ ?_⟩
   obtain ⟨hdC, hd⟩ := ZFSet.mem_inter.mp hd

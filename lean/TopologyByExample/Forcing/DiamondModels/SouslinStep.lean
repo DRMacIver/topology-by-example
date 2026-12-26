@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.JointProfiles.Profiles
 import all TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
 import TopologyByExample.Forcing.ConvergenceModels.LastStep
 import TopologyByExample.Forcing.Examples.NSVGammaNModel
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SouslinExtension.Cardinals

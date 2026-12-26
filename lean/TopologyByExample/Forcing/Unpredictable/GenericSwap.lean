@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Unpredictable.Swap
+public import TopologyByExample.Forcing.Layer007
+public import TopologyByExample.Forcing.Unpredictable.Crossing
 import all TopologyByExample.Forcing.Iteration.CountableSupport
-import all TopologyByExample.Forcing.Unpredictable.Swap
 import TopologyByExample.Forcing.DiamondModels.Flip
 import TopologyByExample.Forcing.Iteration.Splice
 import TopologyByExample.Forcing.Layer026
@@ -54,6 +54,20 @@ poset `Q`, and no generic filter which contains `e` is moved to one which contai
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ} {d c e : ZFSet.{u}}
   {T : Set ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
+
+/-- The last coordinate of a condition is a name for a member of the iterand. -/
+private theorem last_name (hd : d ∈ κ) (hs : insert d d ∈ insert κ κ) {t : ZFSet.{u}}
+    (ht : t ∈ (P S hs).P) (hdt : d ∈ dom t) :
+    apply t d ∈ M.carrier ∧ IsName (stage S hd).P (apply t d) ∧
+      ∀ K (hK : IsGeneric (stage S hd) K), restrict t d ∈ K →
+        val K (apply t d) ∈ ((csIterStageQ M S hd).eval hK).P := by
+  have hdi := ZFSet.mem_insert_of_mem κ hd
+  have hn := coord_name hs (ZFSet.mem_insert d d) ht hdt hdi
+  refine ⟨hn.1, hn.2, fun K hK h ↦ ?_⟩
+  rw [(csIterStageQ M S hd).eval_P hK]
+  exact (forcesMem_iff_forall_generic M _ (hK.subset h) hn.1 (csIterStageQ M S hd).Q_P_mem hn.2
+    (csIterStageQ M S hd).Q_P_name).mp
+      (((mem_csIterP S hs).mp ht).2.2.2.2 d (ZFSet.mem_insert d d) hdt).2 K hK h
 
 /-- A name for the image of a generic filter under the relation `T` at the last iterand. -/
 private theorem exists_moved_name (hT : PureFormula fun V ρ ↦ T V (ρ 0) (ρ 1) (ρ 2))

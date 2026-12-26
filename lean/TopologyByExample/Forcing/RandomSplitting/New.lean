@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.RandomSplitting.Strong
 public import TopologyByExample.Forcing.IndependentSplitting.NewData
 import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.MixedIteration.Basic
-import all TopologyByExample.Forcing.IndependentSplitting.Stationary
+import all TopologyByExample.Forcing.Internal.Club
 
 /-!
 # The uniform covering property and new reals

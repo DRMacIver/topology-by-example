@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.SealingTrees.Extend
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 
 /-!
 # Compactness for sets of countable ordinals in a transitive model
@@ -126,7 +126,7 @@ private theorem exists_approx (hG : Definable2 V G) (hS : S₀ ∈ V) (hR : R₀
       refine (next_congr fun x hx ↦ ?_).mp ((hwα β hβα).mp hβw)
       exact huniq hβ (fun γ hγ ↦ hwα γ (htr hα hβα γ hγ)) ih' x hx
     · intro h
-      have hs := IndependentSplitting.succ_mem_aleph1 hβ
+      have hs := succ_mem_aleph1 hβ
       have hwV := insert_mem (TransitiveModel.trans aleph1In_mem hβ)
         (inter_mem hz (TransitiveModel.trans aleph1In_mem hβ))
       have hw {x : ZFSet.{u}} (hx : x ∈ β) :

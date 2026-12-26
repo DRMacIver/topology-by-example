@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.PPoint.LimitMaster
 public import TopologyByExample.Forcing.Proper.Basic
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Examples.PFADefs
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.NoNewReals.NameChain
@@ -80,7 +80,7 @@ theorem exists_filtration (hX : X ∈ V) (hXc : IsCountableIn V X) :
   let hull (ξ : ZFSet.{u}) : ZFSet.{u} := skolemHull H R (X ∪ ξ)
   have hsubξ {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In V) : X ∪ ξ ⊆ H := fun x hx ↦
     hsub (ZFSet.mem_union.mpr ((ZFSet.mem_union.mp hx).imp_right fun h ↦
-      IndependentSplitting.mem_aleph1_trans h hξ))
+      mem_aleph1_trans h hξ))
   have hξV {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In V) : ξ ∈ V := trans hO hξ
   have hhV {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In V) : hull ξ ∈ V :=
     skolemHull_mem_general hH hR (union_mem hX (hξV hξ))
@@ -129,7 +129,7 @@ theorem exists_filtration (hX : X ∈ V) (hXc : IsCountableIn V X) :
       (∀ x ∈ h, x ∈ aleph1In V → x ∈ β) ∧ ∃ h' ∈ V, h' = hull β ∧
         ∀ x ∈ ZFSet.sUnion F, ZFSet.pair x ξ ∈ i → x ∈ h' := by
     tvdef [hdef]
-  obtain ⟨C, hC, hCc, hCs⟩ := IndependentSplitting.exists_club_closed hdef' fun ξ hξ ↦ by
+  obtain ⟨C, hC, hCc, hCs⟩ := exists_club_closed hdef' fun ξ hξ ↦ by
     obtain ⟨β₁, hβ₁, h1⟩ := SplittingCompacta.exists_bound (V := V)
       (R := fun x η ↦ ZFSet.pair x η ∈ i) (by tvdef) (hhV hξ) (hhc hξ) fun x hx ↦ by
         obtain ⟨η, hη, -⟩ := hij.1.2 x (hF1.mpr ⟨ξ, hξ, hx⟩)
@@ -156,9 +156,9 @@ theorem exists_filtration (hX : X ∈ V) (hXc : IsCountableIn V X) :
   have hδO := hCc.1 hδ
   obtain ⟨h0, hcl⟩ := hCs δ hδ
   have htr {α β : ZFSet.{u}} (hα : α ∈ β) (hβ : β ∈ δ) : α ∈ δ :=
-    IndependentSplitting.mem_trans_aleph1 hδO hα hβ
+    mem_trans_aleph1 hδO hα hβ
   have hδ' {ξ : ZFSet.{u}} (hξ : ξ ∈ δ) : ξ ∈ aleph1In V :=
-    IndependentSplitting.mem_aleph1_trans hξ hδO
+    mem_aleph1_trans hξ hδO
   have hunion (x : ZFSet.{u}) : x ∈ hull δ ↔ ∃ ξ ∈ δ, x ∈ hull ξ := by
     have : Nonempty {ξ // ξ ∈ δ} := ⟨⟨∅, h0⟩⟩
     refine (skolemHull_directed_union (fun ξ : {ξ // ξ ∈ δ} ↦ X ∪ ξ.val)
@@ -166,8 +166,8 @@ theorem exists_filtration (hX : X ∈ V) (hXc : IsCountableIn V X) :
         ⟨fun ⟨ξ, h⟩ ↦ ⟨ξ, ξ.property, h⟩, fun ⟨ξ, hξ, h⟩ ↦ ⟨⟨ξ, hξ⟩, h⟩⟩
     · have hle {ξ η : ZFSet.{u}} (hη : η ∈ δ) (h : ξ ∈ η) : X ∪ ξ ⊆ X ∪ η := fun x hx ↦
         ZFSet.mem_union.mpr ((ZFSet.mem_union.mp hx).imp_right fun h' ↦
-          IndependentSplitting.mem_trans_aleph1 (hδ' hη) h' h)
-      rcases IndependentSplitting.lt_trichotomy_aleph1 (hδ' ξ.property) (hδ' η.property)
+          mem_trans_aleph1 (hδ' hη) h' h)
+      rcases lt_trichotomy_aleph1 (hδ' ξ.property) (hδ' η.property)
         with h | h | h
       · exact ⟨η, hle η.property h, fun _ h ↦ h⟩
       · exact ⟨η, h ▸ fun _ h ↦ h, fun _ h ↦ h⟩

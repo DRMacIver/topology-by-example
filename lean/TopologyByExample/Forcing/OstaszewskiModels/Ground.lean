@@ -11,10 +11,12 @@ import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
 import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.Examples.MartinAxiom
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.Proper.LaverDecision
+import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import all TopologyByExample.Forcing.Constructible.Axioms
 
 /-!
@@ -101,125 +103,30 @@ contains a closed unbounded set. -/
 private theorem exists_club {Φ h : ZFSet.{u}} (hΦ : Φ ∈ M) (hΦf : IsFins (aleph1In M) Φ)
     (hh : h ∈ M) (hhf : ZFSet.IsFunc Φ (aleph1In M) h) : ∃ C ∈ M, IsClubIn M C ∧
       ∀ δ ∈ C, ∀ y ∈ Φ, y ⊆ δ → apply h y ∈ δ := by
-  have hw : ZFSet.omega.{u} ∈ M := omega_mem
   have hW := aleph1In_mem (M := M)
-  have hWo := isOrdinal_aleph1In (M := M)
-  have hin (x : ZFSet.{u}) (hx : x ∈ aleph1In M) : insert x x ∈ aleph1In M :=
-    succ_mem_aleph1 hx
-  let sub (γ : ZFSet.{u}) := ZFSet.sep (fun y ↦ ∀ x ∈ y, x ∈ γ ∨ x = γ) Φ
-  have hsub {γ : ZFSet.{u}} (hγ : γ ∈ aleph1In M) : sub γ ∈ M := sep_mem_of_definable
-    (((PureDelta0.ball.{u} 0 ((PureDelta0.mem 0 2).or (PureDelta0.eq 0 2))).toDefinable1 (M := M)
-      [γ] (by simp [trans hW hγ])).of_iff fun _ _ ↦ Iff.rfl) hΦ
-  have hsc {γ : ZFSet.{u}} (hγ : γ ∈ aleph1In M) : IsCountableIn M (sub γ) := by
-    have hγ' := hin γ hγ
-    have hc := b3_hasInjectionIn_finSubsetsIn (M := M) (trans hW hγ') hw
-      (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) (isCountableIn_of_mem_aleph1In hγ')
-    refine isCountableIn_of_subset (hsub hγ) (b3FinSubsetsIn_mem (trans hW hγ')) (fun y hy ↦ ?_) hc
-    obtain ⟨hy, hs⟩ := ZFSet.mem_sep.mp hy
-    exact (isFins_b3FinSubsetsIn (trans hW hγ') y).mpr ⟨fun x hx ↦
-      ZFSet.mem_insert_iff.mpr (hs x hx).symm, ((hΦf y).mp hy).2⟩
-  -- the values at the finite sets below `γ`, enumerated
-  obtain ⟨e, he, hef, hes⟩ := exists_selector_of_definable (M := M)
-    (P := fun γ g ↦ ∀ y ∈ Φ, (∀ x ∈ y, x ∈ γ ∨ x = γ) → ∀ v ∈ aleph1In M, ZFSet.pair y v ∈ h →
-      v ∈ ran g) hW (funsIn_mem hw hW) (((PureDelta0.ball 2 ((PureDelta0.ball 0
-        ((PureDelta0.mem 0 2).or (PureDelta0.eq 0 2))).imp (PureDelta0.ball 4
-          ((PureDelta0.pair_mem 1 0 6).imp (PureDelta0.mem_ran 0 3))))).toDefinable2 (M := M)
-            [Φ, aleph1In M, h] (by simp [hΦ, hW, hh])).of_iff fun _ _ ↦ Iff.rfl) fun γ hγ ↦ by
-      have h0 : ∅ ∈ sub γ := ZFSet.mem_sep.mpr ⟨(hΦf ∅).mpr ⟨ZFSet.empty_subset _, by simp⟩,
-        fun x hx ↦ (ZFSet.notMem_empty x hx).elim⟩
-      obtain ⟨g, hg, hgf, hgs⟩ := hasSurjectionIn_of_hasInjectionIn (hsub hγ) hw h0 (hsc hγ)
-      let k := ZFSet.pairSep (fun n v ↦ ∃ y ∈ Φ, ZFSet.pair n y ∈ g ∧ ZFSet.pair y v ∈ h)
-        ZFSet.omega (aleph1In M)
-      have hk : k ∈ M := pairSep_mem (((PureDelta0.bex.{u} 2 ((PureDelta0.pair_mem 1 0 4).and
-        (PureDelta0.pair_mem 0 2 5))).toDefinable2 (M := M) [Φ, g, h] (by
-          simp [hΦ, hg, hh])).of_iff fun _ _ ↦ Iff.rfl) hw hW
-      have hkm {n v : ZFSet.{u}} : ZFSet.pair n v ∈ k ↔ n ∈ ZFSet.omega ∧ v ∈ aleph1In M ∧
-          ∃ y ∈ Φ, ZFSet.pair n y ∈ g ∧ ZFSet.pair y v ∈ h := by
-        rw [ZFSet.mem_pairSep]
-        constructor
-        · rintro ⟨n', hn, l', hl, he, h⟩
-          obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-          exact ⟨hn, hl, h⟩
-        · exact fun ⟨hn, hl, h⟩ ↦ ⟨n, hn, v, hl, rfl, h⟩
-      refine ⟨k, (mem_funsIn hw hW).mpr ⟨hk, fun z hz ↦ ?_, fun n hn ↦ ?_⟩,
-        fun y hy hyγ v hv hyv ↦ ?_⟩
-      · obtain ⟨n, hn, v, hv, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-        exact ZFSet.pair_mem_prod.mpr ⟨hn, hv⟩
-      · obtain ⟨y, hy, hu⟩ := hgf.2 n hn
-        have hyΦ := ZFSet.sep_subset (ZFSet.pair_mem_prod.mp (hgf.1 hy)).2
-        obtain ⟨v, hv, hu'⟩ := hhf.2 y hyΦ
-        refine ⟨v, hkm.mpr ⟨hn, (ZFSet.pair_mem_prod.mp (hhf.1 hv)).2, y, hyΦ, hy, hv⟩,
-          fun v' h' ↦ ?_⟩
-        obtain ⟨-, -, y', -, h₁, h₂⟩ := hkm.mp h'
-        obtain rfl := hu y' h₁
-        exact hu' v' h₂
-      · obtain ⟨n, hn, hny⟩ := hgs y (ZFSet.mem_sep.mpr ⟨hy, hyγ⟩)
-        exact mem_ran.mpr ⟨n, hkm.mpr ⟨hn, hv, y, hy, hny, hyv⟩⟩
-  have hei {γ : ZFSet.{u}} (hγ : γ ∈ aleph1In M) :=
-    ((mem_funsIn hw hW).mp (apply_mem_codomain hef hγ)).2
-  have hep {γ : ZFSet.{u}} (hγ : γ ∈ aleph1In M) : ZFSet.pair γ (apply e γ) ∈ e :=
-    pair_apply_mem (isFunction_of_isFunc hef) ((dom_eq_of_isFunc hef).symm ▸ hγ)
-  have hwW := prod_mem hw hW
-  obtain ⟨φ, hφ, hφf, hφs⟩ := exists_selector_of_definable (M := M)
-    (P := fun p v ↦ ∃ n ∈ ZFSet.omega, ∃ γ ∈ aleph1In M, p = ZFSet.pair n γ ∧
-      ∃ g ∈ ran e, ZFSet.pair γ g ∈ e ∧ ZFSet.pair n v ∈ g) hwW hW
-      (((PureDelta0.bex 2 (PureDelta0.bex 4 ((PureDelta0.isPair 1 0 2).and (PureDelta0.bex_ran 6
-        ((PureDelta0.pair_mem 1 0 7).and (PureDelta0.pair_mem 2 4 0)))))).toDefinable2 (M := M)
-          [ZFSet.omega, aleph1In M, e] (by simp [hw, hW, he])).of_iff fun _ _ ↦ Iff.rfl)
-      fun p hp ↦ by
-        obtain ⟨n, hn, γ, hγ, rfl⟩ := ZFSet.mem_prod.mp hp
-        exact ⟨_, apply_mem_codomain (hei hγ) hn, n, hn, γ, hγ, rfl, _, mem_ran.mpr ⟨γ, hep hγ⟩,
-          hep hγ, pair_apply_mem (isFunction_of_isFunc (hei hγ))
-            ((dom_eq_of_isFunc (hei hγ)).symm ▸ hn)⟩
-  obtain ⟨hC, hCc⟩ := isClubIn_closedUnder_omega_prod hφ hφf
-  obtain ⟨C, hCd⟩ : ∃ C, C = ZFSet.sep (fun α ↦ ∀ n ∈ ZFSet.omega.{u}, ∀ ξ ∈ α,
-    apply φ (ZFSet.pair n ξ) ∈ α) (aleph1In M) := ⟨_, rfl⟩
-  change ZFSet.sep (fun α ↦ ∀ n ∈ ZFSet.omega.{u}, ∀ ξ ∈ α,
-    apply φ (ZFSet.pair n ξ) ∈ α) (aleph1In M) ∈ M at hC
-  change IsClubIn M (ZFSet.sep (fun α ↦ ∀ n ∈ ZFSet.omega.{u}, ∀ ξ ∈ α,
-    apply φ (ZFSet.pair n ξ) ∈ α) (aleph1In M)) at hCc
-  rw [← hCd] at hC hCc
-  have hC' : ZFSet.sep (fun δ ↦ δ ≠ ∅) C ∈ M := sep_mem_of_definable
-    (((PureDelta0.isEmpty.{u} 0).not.toDefinable1 (M := M) [] (by simp)).of_iff
-      fun _ _ ↦ Iff.rfl) hC
-  refine ⟨_, hC', ⟨ZFSet.sep_subset.trans hCc.1,
-      fun α hα ↦ ?_, fun α hα hne h ↦ ZFSet.mem_sep.mpr ⟨hCc.2.2 α hα hne fun β hβ ↦ ?_, hne⟩⟩,
-        fun δ hδ y hy hyδ ↦ ?_⟩
-  · obtain ⟨β, hβ, h⟩ := hCc.2.1 α hα
-    exact ⟨β, ZFSet.mem_sep.mpr ⟨hβ, fun h0 ↦ ZFSet.notMem_empty _ (h0 ▸ h)⟩, h⟩
-  · obtain ⟨γ, hγ, h⟩ := h β hβ
-    exact ⟨γ, ZFSet.sep_subset hγ, h⟩
-  obtain ⟨hδ, hne⟩ := ZFSet.mem_sep.mp hδ
-  obtain ⟨hδW, hcl⟩ := ZFSet.mem_sep.mp (hCd ▸ hδ)
-  have hδo := hWo.mem hδW
-  -- an upper bound of the finite set
-  obtain ⟨γ, hγ, hyγ⟩ : ∃ γ ∈ δ, ∀ x ∈ y, x ∈ γ ∨ x = γ := by
-    have hf := ((hΦf y).mp hy).2
-    have hs : ∀ x ∈ {x | x ∈ y}, x ∈ δ := fun x hx ↦ hyδ hx
-    suffices ∃ γ ∈ δ, ∀ x ∈ {x | x ∈ y}, x ∈ γ ∨ x = γ from this
-    generalize {x | x ∈ y} = X at hf hs
-    induction X, hf using Set.Finite.induction_on with
-    | empty =>
-      obtain ⟨γ, hγ⟩ := (ZFSet.eq_empty_or_nonempty δ).resolve_left hne
-      exact ⟨γ, hγ, fun x hx ↦ hx.elim⟩
-    | @insert a X _ _ ih =>
-      obtain ⟨γ, hγ, h⟩ := ih fun x hx ↦ hs x (.inr hx)
-      have ha := hs a (.inl rfl)
-      rcases (hδo.mem ha).mem_trichotomous (hδo.mem hγ) with h' | h' | h'
-      · exact ⟨γ, hγ, fun x hx ↦ hx.elim (fun e ↦ .inl (e ▸ h')) (h x)⟩
-      · exact ⟨γ, hγ, fun x hx ↦ hx.elim (fun e ↦ .inr (e.trans h')) (h x)⟩
-      · refine ⟨a, ha, fun x hx ↦ hx.elim .inr fun hx ↦ .inl ?_⟩
-        rcases h x hx with h'' | rfl
-        exacts [(hδo.mem ha).isTransitive.mem_trans h'' h', h']
-  have hγW := hWo.isTransitive.mem_trans hγ hδW
-  have hyh := pair_apply_mem (isFunction_of_isFunc hhf) ((dom_eq_of_isFunc hhf).symm ▸ hy)
-  obtain ⟨n, hn⟩ := mem_ran.mp (hes γ hγW y hy hyγ _ (apply_mem_codomain hhf hy) hyh)
-  have hnω := (ZFSet.pair_mem_prod.mp ((hei hγW).1 hn)).1
-  have h := hcl n hnω γ hγ
-  obtain ⟨n', -, γ', -, hp, g, -, hg, hng⟩ := hφs _ (ZFSet.pair_mem_prod.mpr ⟨hnω, hγW⟩)
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-  obtain rfl := apply_eq_of_mem (isFunction_of_isFunc hef) hg
-  rwa [(isFunction_of_isFunc (hei hγW)).2 _ _ _ hn hng]
+  obtain ⟨C, hC, hCc, h⟩ := exists_club_closed (M := M)
+    (R := fun γ β ↦ ∀ y ∈ Φ, y ⊆ γ → ∃ v ∈ β, ZFSet.pair y v ∈ h) (by tvdef) fun γ hγ ↦ by
+      have hγM := trans hW hγ
+      have hS : ZFSet.sep (fun y ↦ y ⊆ γ) Φ ∈ M := sep_mem_of_definable (by tvdef) hΦ
+      obtain ⟨β, hβ, h⟩ := exists_countable_bound (R := fun y v ↦ ZFSet.pair y v ∈ h) hS
+        (isCountableIn_of_subset hS (b3FinSubsetsIn_mem hγM) (fun y hy ↦
+          (isFins_b3FinSubsetsIn hγM y).mpr
+            ⟨(ZFSet.mem_sep.mp hy).2, ((hΦf y).mp (ZFSet.mem_sep.mp hy).1).2⟩)
+          (b3_hasInjectionIn_finSubsetsIn hγM omega_mem (isCardinalIn_alephNatIn 0)
+            (fun _ h ↦ h) (isCountableIn_of_mem_aleph1In hγ))) (by tvdef) fun y hy ↦ by
+              have hv := pair_apply_mem (isFunction_of_isFunc hhf)
+                ((dom_eq_of_isFunc hhf).symm ▸ (ZFSet.mem_sep.mp hy).1)
+              exact ⟨_, (ZFSet.pair_mem_prod.mp (hhf.1 hv)).2, hv⟩
+      exact ⟨β, hβ, fun y hy hyγ ↦ h y (ZFSet.mem_sep.mpr ⟨hy, hyγ⟩)⟩
+  refine ⟨C, hC, hCc, fun δ hδ y hy hyδ ↦ ?_⟩
+  obtain ⟨h0, hs⟩ := h δ hδ
+  have hδW := hCc.1 hδ
+  obtain ⟨γ, hγ, hyγ⟩ := exists_bound_of_finite ((hΦf y).mp hy).2 hyδ hδW h0 fun γ hγ ↦
+    let ⟨β, hβ, h, _⟩ := hs γ hγ; ⟨β, hβ, h⟩
+  obtain ⟨β, hβ, -, β', hβ', h⟩ := hs γ hγ
+  obtain ⟨v, hv, hyv⟩ := h y hy hyγ
+  rw [apply_eq_of_mem (isFunction_of_isFunc hhf) hyv]
+  exact mem_trans_aleph1 hδW (mem_trans_aleph1 (mem_aleph1_trans hβ hδW) hv hβ') hβ
 
 private theorem delta0_consec (w Φ s : ℕ) {L : (ℕ → ZFSet.{u}) → ZFSet.{u} → ZFSet.{u} → Prop}
     (hL : PureDelta0 fun ρ ↦ L (fun i ↦ ρ (i + 4)) (ρ 1) (ρ 0)) :

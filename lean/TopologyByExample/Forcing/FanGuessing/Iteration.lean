@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FanGuessing.Late
 public import TopologyByExample.Forcing.FanGuessing.Internal
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.FanGuessing.CorrectGuess
 
@@ -266,7 +266,7 @@ theorem fanGuessingIn_iteration (hG : IsGeneric (full S) G) (hAll : AllPic S)
   refine ⟨comp A T, comp_mem hAW hTW, comp C T, comp_mem hCW hTW, isGuess_comp hMW hAC hTf,
     fun f hf hfs x hx hxs g hg hgf ↦ ?_⟩
   -- We take a member of a closed unbounded set of ordinals which are closed under `g`.
-  obtain ⟨E, hE, hEc, hEg⟩ := IndependentSplitting.exists_club_closed (M := W.carrier)
+  obtain ⟨E, hE, hEc, hEg⟩ := exists_club_closed (M := W.carrier)
     (R := fun ξ η ↦ ZFSet.pair ξ η ∈ g) (by zfdef) fun ξ hξ ↦ by
       rw [h1] at hξ ⊢
       obtain ⟨η, hη, -⟩ := hgf.2 ξ hξ

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.JointFar.Setting
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.TreePoset.Params
 
@@ -78,7 +78,7 @@ theorem exists_coherent (heV : e ∈ V) (hec : IsCountableIn V e) (he : ∀ d �
     have hrV := trans hω hr
     have hrc : IsCountableIn V r := isCountableIn_of_mem_aleph1In (omega_subset_aleph1In hr)
     -- the ordinals closed under one step
-    obtain ⟨C, -, hCc, hC⟩ := IndependentSplitting.exists_club_closed (M := V)
+    obtain ⟨C, -, hCc, hC⟩ := exists_club_closed (M := V)
       (R := fun a c ↦ ∀ r' ∈ r, ∃ γ' ∈ c, a ∈ γ' ∧ ZFSet.pair r' γ' ∈ U ∧
         ∀ d ∈ e, ∃ β ∈ c, ZFSet.pair R (ZFSet.pair γ' β) ∈ d) (by zfdef) fun a ha ↦ by
       obtain ⟨c, hc, h⟩ := exists_countable_bound hrV hrc (R := fun r' c ↦ ∃ γ' ∈ c,

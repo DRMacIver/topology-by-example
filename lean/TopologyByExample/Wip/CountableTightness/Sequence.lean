@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Wip.CountableTightness.Raw
 import TopologyByExample.Forcing.CohenSymmetry.Bounds
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Wip.GoodnessModels.Maximal
 
 /-!

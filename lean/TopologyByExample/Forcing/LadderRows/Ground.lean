@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.LadderRows.Principle
 import all TopologyByExample.Forcing.Layer010
 import TopologyByExample.Forcing.LindelofCones.Syntax
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 
 /-!
 # Ladder systems under the diamond principle

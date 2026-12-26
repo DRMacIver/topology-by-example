@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Splitting.Chain
 public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Splitting.Fillers
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Internal.HTheta
 import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.Miller.ReflectBound

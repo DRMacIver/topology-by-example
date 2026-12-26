@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Bridge.Sentence
 public import TopologyByExample.Forcing.ConvergentCompacta.Internal
 public import TopologyByExample.Theorems.ConvergentCompacta.Traces
 public import TopologyByExample.Forcing.IndependentSplitting.Bridge
@@ -217,10 +218,8 @@ theorem univ_iff : SequenceFreeNodesIn (Set.univ : Set ZFSet.{0}) ↔ SequenceFr
 /-- If the principle holds in a countable transitive model of ZFC, then it is certified consistent
 with ZFC. -/
 theorem nonempty_consistentWithZFC (h : ∃ M : CTM.{0}, SequenceFreeNodesIn M.carrier) :
-    Nonempty (ConsistentWithZFC SequenceFreeNodes) := by
-  obtain ⟨φ, h1, h2⟩ := exists_sentence
-  obtain ⟨M, hM⟩ := h
-  exact ⟨⟨φ, h1, (h2 _).trans univ_iff, M, (h2 _).mpr hM⟩⟩
+    Nonempty (ConsistentWithZFC SequenceFreeNodes) :=
+  HasSentence.consistent exists_sentence univ_iff h
 
 end SequenceFreeNodesIn
 

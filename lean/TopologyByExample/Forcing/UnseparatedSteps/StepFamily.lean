@@ -7,7 +7,7 @@ module
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
 public import TopologyByExample.Forcing.SouslinFree.Countable.Family
 import TopologyByExample.Forcing.HechlerIteration.Step
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperPreservation.Decided
@@ -121,7 +121,7 @@ theorem exists_stepFamily (hN : InseparableStepsIn N) (hA : A ∈ N)
   have hin {α β : ZFSet.{u}} (h : ZFSet.pair α β ∈ g) := ZFSet.pair_mem_prod.mp (hgf.1 h)
   have hlt {α β : ZFSet.{u}} (h : ZFSet.pair α β ∈ g) : α ∈ β :=
     (hsteps _ (hin h).1 _ (hin h).2 h).1
-  obtain ⟨C, hC, hCc, hcl⟩ := IndependentSplitting.exists_club_closed (M := N)
+  obtain ⟨C, hC, hCc, hcl⟩ := exists_club_closed (M := N)
     (R := fun γ β ↦ ZFSet.pair γ β ∈ g) (by zfdef) fun γ hγ ↦ hval hγ
   have hCo {δ : ZFSet.{u}} (h : δ ∈ C) := hCc.1 h
   have hclosed {δ γ β : ZFSet.{u}} (hδ : δ ∈ C) (hγ : γ ∈ δ) (h : ZFSet.pair γ β ∈ g) : β ∈ δ := by

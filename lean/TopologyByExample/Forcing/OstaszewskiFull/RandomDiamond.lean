@@ -14,7 +14,7 @@ import all TopologyByExample.Forcing.OstaszewskiModels.Runs
 import all TopologyByExample.Forcing.SplittingCompacta.Random
 import all TopologyByExample.Forcing.OstaszewskiFull.RandomDigits
 import TopologyByExample.Forcing.Examples.NSVGammaNModel
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer010
 import TopologyByExample.Forcing.Layer025
@@ -133,7 +133,7 @@ private theorem exists_club_avoiding (hκ : κ ∈ M) (hπ : π ∈ M)
       ZFSet.pair (ZFSet.pair i n) x ∈ π → ZFSet.pair ξ x ∉ R := by
   have hω : ZFSet.omega.{u} ∈ M := omega_mem
   have hO : aleph1In M ∈ M := aleph1In_mem
-  obtain ⟨E, hE, hEc, h⟩ := IndependentSplitting.exists_club_closed (M := M) (R := fun ξ β ↦
+  obtain ⟨E, hE, hEc, h⟩ := exists_club_closed (M := M) (R := fun ξ β ↦
     ∀ δ ∈ aleph1In M, (∃ k ∈ ZFSet.omega, ∃ i ∈ κ, ∃ n ∈ ZFSet.omega, ∃ x ∈ κ,
       ZFSet.pair (ZFSet.pair δ k) i ∈ ι ∧ ZFSet.pair (ZFSet.pair i n) x ∈ π ∧
         ZFSet.pair ξ x ∈ R) → δ ∈ β) (by zfdef) fun ξ hξ ↦ by

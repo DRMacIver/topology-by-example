@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FreePoints.Fusion
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer029
 import TopologyByExample.Forcing.NoNewReals.Chain
@@ -438,7 +438,7 @@ theorem exists_free (hξ : ξ ∈ X) : ∃ D ∈ (N.extend _ hH).carrier, D ⊆ 
     exacts [(hne hw h he).elim, h, (hne hv h he.symm).elim]
   · obtain ⟨v, hv, rfl⟩ := hDm ht
     have htT := (hZm (hfZ hv)).1
-    have hv' := IndependentSplitting.succ_mem_aleph1 hv
+    have hv' := succ_mem_aleph1 hv
     obtain ⟨m₁, hm₁, h₁⟩ := (hwit hv htT).resolve_left fun ⟨A, hA, h⟩ ↦ hnot hv hA h
     obtain ⟨A, hA, m₂, hm₂, h₂⟩ := hnear hv' (ZFSet.mem_insert _ _)
     obtain ⟨m, hm, hmm₁, hmm₂⟩ := Fams.max_omega hm₁ hm₂

@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.FanGuessing.Internal
 public import TopologyByExample.Forcing.FanGuessing.Late
 import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.Examples.OCADefs
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Width
 import all TopologyByExample.Forcing.FanGuessing.Iteration
@@ -91,7 +91,7 @@ theorem PredictiveExtension.fanGuessingIn (h : PredictiveExtension V N) : FanGue
   refine ⟨comp A T, comp_mem hAN hTN, comp C T, comp_mem hCN hTN, isGuess_comp h.subset hAC hTf,
     fun f hf hfs x hx hxs g hg hgf ↦ ?_⟩
   -- We take a member of a closed unbounded set of ordinals which are closed under `g`.
-  obtain ⟨E, hE, hEc, hEg⟩ := IndependentSplitting.exists_club_closed (M := N)
+  obtain ⟨E, hE, hEc, hEg⟩ := exists_club_closed (M := N)
     (R := fun ξ η ↦ ZFSet.pair ξ η ∈ g) (by zfdef) fun ξ hξ ↦ by
       rw [h.aleph1] at hξ ⊢
       obtain ⟨η, hη, -⟩ := hgf.2 ξ hξ

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Bridge.Sentence
 public import TopologyByExample.Forcing.Layer009
 public import TopologyByExample.Theorems.UltrafilterTower.Tower
 import TopologyByExample.Forcing.InternalForms.Alephs
@@ -127,10 +127,8 @@ theorem univ_iff :
 /-- If a countable transitive model of ZFC has a nonprincipal ultrafilter with a base of length
 `ω₁` which decreases modulo finite sets, then this statement is certified consistent with ZFC. -/
 theorem nonempty_consistentWithZFC (h : ∃ M : CTM.{0}, UltrafilterTowerIn M.carrier) :
-    Nonempty (ConsistentWithZFC SetTheory.UltrafilterTower) := by
-  obtain ⟨φ, h1, h2⟩ := exists_sentence
-  obtain ⟨M, hM⟩ := h
-  exact ⟨⟨φ, h1, (h2 _).trans univ_iff, M, (h2 _).mpr hM⟩⟩
+    Nonempty (ConsistentWithZFC SetTheory.UltrafilterTower) :=
+  HasSentence.consistent exists_sentence univ_iff h
 
 end Universe
 

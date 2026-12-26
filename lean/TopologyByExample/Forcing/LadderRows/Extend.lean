@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Data.Set.Finite.Basic
-public import TopologyByExample.Forcing.IndependentSplitting.Stationary
+public import TopologyByExample.Forcing.Internal.Club
 public import Mathlib.Order.Filter.Finite
 
 /-!
@@ -121,7 +121,7 @@ theorem exists_extend (S : System V E L) (hpV : p ∈ V) (hp : Good (aleph1In V)
   have h1 : aleph1In V ∈ V := aleph1In_mem
   have hβV := TransitiveModel.trans h1 hβ
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
-  have hsβ : insert β β ∈ aleph1In V := IndependentSplitting.succ_mem_aleph1 hβ
+  have hsβ : insert β β ∈ aleph1In V := succ_mem_aleph1 hβ
   obtain ⟨e, heV, hei⟩ := isCountableIn_of_mem_aleph1In hsβ
   have hβo := isOrdinal_aleph1In.mem hβ
   have hidx {d : ZFSet.{u}} (hd : d ∈ E) (hdβ : d ⊆ β) : d ∈ insert β β := by

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Splitting.Seal
 public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Splitting.Step
 import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Splitting.Recursion
-import TopologyByExample.Forcing.IndependentSplitting.Stationary
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.OCAZFC.Books

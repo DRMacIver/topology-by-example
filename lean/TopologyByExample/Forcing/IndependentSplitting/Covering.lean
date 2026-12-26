@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.IndependentSplitting.Internal
-public import TopologyByExample.Forcing.IndependentSplitting.Stationary
+public import TopologyByExample.Forcing.Internal.Club
 
 /-!
 # The covering property inside a transitive model
