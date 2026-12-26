@@ -3942,6 +3942,7 @@ public import TopologyByExample.Theorems.CompactAbelian.PeterWeyl
 public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotient
 public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientOnto
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
+public import TopologyByExample.Theorems.CompactBlockers
 public import TopologyByExample.Theorems.CompactCharacterArc
 public import TopologyByExample.Theorems.CompactCharacterDuality
 public import TopologyByExample.Theorems.CompactCharacterGroups
@@ -5500,6 +5501,7 @@ public import TopologyByExample.Theorems.SmallFanTree
 public import TopologyByExample.Theorems.SmallHomotopy
 public import TopologyByExample.Theorems.SmallPBases
 public import TopologyByExample.Theorems.SmallPropertySets
+public import TopologyByExample.Theorems.SmallScott
 public import TopologyByExample.Theorems.SmallSpaceSymmetry
 public import TopologyByExample.Theorems.SmallSetTopology
 public import TopologyByExample.Theorems.SmallWeightPseudo

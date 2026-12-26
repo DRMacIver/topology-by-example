@@ -76,7 +76,13 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   counts, using the cardinal sequences of `PartitionLarge`. See the
   [full classification](../notes/partitions/README.md) for the replay.
 
-### Scott spaces of trees
+### Scott spaces
+
+* `Theorems.CompactBlockers` proves a finite transversal theorem for closed
+  sets meeting a compact set of cardinality less than the continuum.
+  `Theorems.SmallScott` applies it to principal lower sets, proving sobriety
+  for locally compact Scott dcpos of this size and more generally for
+  Scott dcpos with neighbourhood bases of upward closures of such compact sets.
 
 * `Spaces.SupportScottTree` defines labels and nested supports.
   `Spaces.SupportScottCodes` proves compactness for finite observations, and
