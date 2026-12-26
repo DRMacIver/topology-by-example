@@ -1916,6 +1916,12 @@ fn exchanged_transfers_replay_the_stated_law() {
     kb.implications.clear();
     kb.cardinal_bridges.clear();
     let laws = [
+        // The proof of this transfer lives under Slices/Dispersion.
+        (
+            "product-arc-connected",
+            "arc-connected(x) & arc-connected(y)",
+            "arc-connected(product(x,y))",
+        ),
         (
             "product-baire-transfers",
             "~empty-space-property(x) & ~empty-space-property(y) & baire(y) & locally-compact(x) & well-filtered(x)",

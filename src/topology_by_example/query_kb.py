@@ -2901,6 +2901,7 @@ def _kb_inputs_stat_key(*, lean_only: bool, include_open_problems: bool) -> str:
     prefix = f"v{KB_VERSION}:lean={int(lean_only)}:op={int(include_open_problems)}\n"
     roots: list[Path] = [
         Path(__file__),
+        Path(__file__).with_name("content_lean.py"),
         Path(__file__).with_name("query_relations.py"),
         REPO_ROOT / "content",
     ]
