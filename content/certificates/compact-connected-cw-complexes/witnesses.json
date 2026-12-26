@@ -1356,6 +1356,14 @@
     {
       "recipe": "projective-plane-circle-connected-sum",
       "pattern": "0010100000100001011"
+    },
+    {
+      "recipe": "projective-plane-circle-connected-sum-cross-dihedral-projective-bundle",
+      "pattern": "0000000000000001011"
+    },
+    {
+      "recipe": "projective-plane-circle-connected-sum-cross-real-projective-plane",
+      "pattern": "0010000000000001011"
     }
   ]
 }
