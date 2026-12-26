@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3206
+resolution: literature_resolution
+side: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpMarkedApproximants.refute
+notes: >-
+  No in ZFC, as established by J. Aguilar-Velázquez, R. Rojas-Hernández
+  and V. V. Tkachuk, If K is a Valdivia compact space, then Cp(K) is uniformly
+  ψ-separable, European Journal of Mathematics 9 (2023), article 114,
+  https://doi.org/10.1007/s40879-023-00713-1. The published abstract states
+  the negative result. This independently constructed proof uses a discrete
+  summand and a one-point compactification of a larger discrete space. A marker
+  coordinate for each approximant makes closures of countable sets countable
+  in the uniformly dense subspace, while singleton spikes in the full space
+  preclude a countable network.
