@@ -39,7 +39,7 @@
   {% for u in t.witnessed %}
   <h3>Examples it describes</h3>
   <p>Used to work out the properties of the example for {{ u.count }} of the combinations that occur in {{ u.slice }}:</p>
-  <details class="uses-list"><summary>The {{ u.count }} example{% if u.count != 1 %}s{% endif %}</summary>
+  <details class="uses-list"><summary>The {% if u.count > 100 %}first 100 of the {% endif %}{{ u.count }} example{% if u.count != 1 %}s{% endif %}</summary>
   <ul>{{ u.examples }}</ul>
   </details>
   {% endfor %}
