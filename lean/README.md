@@ -2145,6 +2145,17 @@ arc connectedness of indiscrete locally arc-connected spaces.
 
 `Theorems/AlmostDisjointFamily.lean` proves the Zorn extension theorem and existence of an infinite maximal almost-disjoint family on the naturals. `Spaces/PsiSpace.lean` defines the associated topology and proves its basis, separation, local compactness, countability and scatteredness properties. `Spaces/PsiPseudocompact.lean` proves pseudocompactness from maximality. `Spaces/MADPsiSpace.lean` selects a maximal extension of the binary-branch family, proves continuum cardinality and the countable-compactness, normality, realcompactness and countable-paracompactness obstructions, and supplies the database's chosen Ψ-space.
 
+## Partitions, scales and closed discrete subspaces
+
+`Spaces.PsiPartitions` and `Spaces.PsiBranches` give the normality and
+pseudonormality tests for [Ψ-spaces](../content/families/psi-spaces/index.md).
+`Spaces.PsiExtraction` and `Spaces.PsiSpectrum` relate the possible sizes
+of closed discrete subspaces to λ-sets. The positive example uses
+`Spaces.PsiScale`. The `Forcing.PsiCohen` files disprove recognition
+of all countable sets by a matrix of size ℵ₂ in the Cohen extension.
+`Axioms.Independence.PsiCohenIndependence` gives the two consistent cases
+for the dominating number.
+
 ## Products of Menger spaces
 
 Under CH, `Spaces/WidePackets`, `Spaces/WideVariations` and
