@@ -31,6 +31,25 @@ from .reconstruction import compact, generated_targets
 
 BIN_PATH = REPO_ROOT / "rust" / "target" / "release" / "tbe-frontier"
 
+# A CSV question can be read without the glossary or the site's definition
+# links. In particular, "has open components" can sound existential. Expand
+# these forms only while the original short phrases are still in use.
+_STANDALONE_PHRASES = {
+    "has closed retracts": "has all its retracts closed",
+    "has connected quasicomponents": "has all its quasicomponents connected",
+    "does not have connected quasicomponents": "has a disconnected quasicomponent",
+    "has countably many continuous self-maps": "has at most countably many continuous self-maps",
+    r"has $G_\delta$ points": r"has all its singletons as $G_\delta$ sets",
+    r"does not have $G_\delta$ points": r"has a non-$G_\delta$ singleton",
+    "has nontrivial point stabilizers": "has a nontrivial stabilizer at every point",
+    "has open components": "has all its connected components open",
+    "does not have open components": "has a non-open connected component",
+    "has open path components": "has all its path components open",
+    "does not have open path components": "has a non-open path component",
+    "has open homeomorphism orbits": "has all its homeomorphism orbits open",
+    "does not have open homeomorphism orbits": "has a non-open homeomorphism orbit",
+}
+
 
 def _extract_definition_prose(body: str) -> str:
     """Preserve the whole definition, including rules that span several paragraphs."""
@@ -60,8 +79,8 @@ def export_property_metadata(content: Content) -> dict[str, dict[str, Any]]:
             "lean_pos": predicate,
             "lean_neg": f"¬{predicate}",
             "lean_modules": ["TopologyByExample"],
-            "phrase_pos": prop.forms.predicate,
-            "phrase_neg": prop.forms.negation,
+            "phrase_pos": _STANDALONE_PHRASES.get(prop.forms.predicate, prop.forms.predicate),
+            "phrase_neg": _STANDALONE_PHRASES.get(prop.forms.negation, prop.forms.negation),
             "role": prop.role,
         }
     return meta

@@ -76,6 +76,11 @@ def test_complete_definition_and_signed_predicates():
     meta = export_property_metadata(SimpleNamespace(properties={"p": p}))["p"]
     assert meta["definition_prose"] == "One.\n\nTwo.\n\nThree."
     assert meta["lean_neg"] == "¬((P X) ∧ (Q X))"
+    p.forms = SimpleNamespace(predicate="has open components", negation="does not have open components")
+    standalone = export_property_metadata(SimpleNamespace(properties={"p": p}))["p"]
+    assert standalone["phrase_pos"] == "has all its connected components open"
+    assert standalone["phrase_neg"] == "has a non-open connected component"
+    assert standalone["lean_neg"] == meta["lean_neg"]
     p.lean = None
     with pytest.raises(ValueError, match="predicate"):
         export_property_metadata(SimpleNamespace(properties={"p": p}))
