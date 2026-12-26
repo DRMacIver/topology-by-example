@@ -1,12 +1,28 @@
 problem_id: TBE-OP-8252
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondB.tbe_op_8252"
-forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `nyikos-diamond-dowker`)."
-points: 5
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondB.tbe_op_8252"
+    forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `nyikos-diamond-dowker`)."
+    points: 5
+  - resolution: equivalent
+    equivalent_to: TBE-OP-7156
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallSSpaces.op8252_iff_op7156
+    points: 5
+    notes: >-
+      A regular Lindelöf space is paracompact. Conversely, map a locally countable S-space
+      to a Boolean cube by indicators of countable clopen neighbourhoods and adjoin the
+      origin. Deleting the corner over this non-Gδ point in the product with a convergent
+      sequence gives a zero-dimensional hereditarily separable space that fails countable
+      paracompactness. The existence question remains open as TBE-OP-7086.

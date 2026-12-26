@@ -1,13 +1,29 @@
 problem_id: TBE-OP-7982
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.OnePointStrongS.op7982
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 5
-notes: >-
-  Under CH take Todorčević’s strong S-space X. Its product with its one-point compactification has hereditarily separable finite powers. Separating the diagonal from the copy at infinity would give a countable compact cover of X by taking sections over a countable dense set. The product is locally compact Hausdorff. Consistency of nonexistence remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.OnePointStrongS.op7982
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 5
+    notes: >-
+      Under CH take Todorčević’s strong S-space X. Its product with its one-point compactification has hereditarily separable finite powers. Separating the diagonal from the copy at infinity would give a countable compact cover of X by taking sections over a countable dense set. The product is locally compact Hausdorff. Consistency of nonexistence remains open.
+  - resolution: equivalent
+    equivalent_to: TBE-OP-7156
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallSSpaces.op7982_iff_op7156
+    points: 5
+    notes: >-
+      A completely regular Lindelöf space is normal. Conversely, the Boolean cube image of a
+      locally countable S-space acquires a non-Gδ point on adjoining the origin. Cross it
+      with a convergent sequence and delete the corner over the origin. The resulting
+      zero-dimensional hereditarily separable space has two closed edges that cannot be
+      separated. The existence question remains open as TBE-OP-7086.

@@ -1,12 +1,28 @@
 problem_id: TBE-OP-7156
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_7156"
-forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `todorcevic-strong-s-space`)."
-points: 15
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_7156"
+    forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `todorcevic-strong-s-space`)."
+    points: 15
+  - resolution: equivalent
+    equivalent_to: TBE-OP-7086
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallSSpaces.op7156_iff_op7086
+    points: 15
+    notes: >-
+      Take the graph of an injection into the real line from a zero-dimensional S-space of
+      size ℵ₁. This graph is hereditarily separable, as a subspace of a product with a
+      second-countable factor. It maps onto a non-Lindelöf space and is realcompact by
+      complete regularity, submetrizability and the cardinal bound. Realcompactness implies
+      regularity for the converse. The existence question remains open as TBE-OP-7086.

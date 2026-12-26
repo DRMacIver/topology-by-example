@@ -2891,6 +2891,11 @@ ccc poset has an uncountable centred subfamily, and `SzentmiklossyFirstCountable
 for Szentmiklóssy's theorem: under `MA(ℵ₁)` a regular hereditarily Lindelöf first-countable space
 (in particular one with a point-countable base) is separable.
 
+`Theorems/LocallyCountableClopens.lean` gives a clopen base in a regular
+locally countable space. `Theorems/LocallyCountableCube.lean` maps an uncountable
+locally countable zero-dimensional space into a Boolean cube so that adjoining
+the origin yields a Lindelöf space with a non-Gδ point.
+
 `Theorems/MrowkaBoundingNonEmbedding.lean` proves the Bardyla–Nyikos–Zdomskyy example: an almost disjoint
 family on `ℕ` (the columns and the graphs of a prefix-coded unbounded family) whose Mrówka space has
 weight at most `𝔟` and embeds in no Hausdorff first-countable countably compact space.
