@@ -4497,3 +4497,13 @@ General results extracted from solutions of open problems:
   modules realise prescribed limits topologically. `Spaces/SignLimitTracks`
   attains the sharp bound of two to the first uncountable power for a connected
   zero-set F-space admitting a nonconstant real function.
+- `Spaces/MadLimitAlmostDiscrete` identifies the unique nonisolated point of
+  the space of a maximal almost disjoint family. `Spaces/RationalKTopologyGames`
+  proves the rational K-topology connected, punctiform and strongly Choquet,
+  with a countable cover by relatively compact sets.
+- `Spaces/UltrafilterSelection` uses the tower number to obtain a free ultrafilter
+  with singleton selections. Its one-point extension of the integers has countable
+  strong fan tightness and fails the Reznichenko property.
+- `Theorems/HittingFilter` constructs a filter under CH preserving finite blocks
+  of selectors. `Spaces/HittingFilterSpace` realises countable strong fan tightness
+  and the Reznichenko property without the Pytkeev property.
