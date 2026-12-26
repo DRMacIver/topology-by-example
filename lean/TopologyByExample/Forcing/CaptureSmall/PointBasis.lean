@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CaptureSmall.PointExam
 public import TopologyByExample.Forcing.CaptureSmall.Basis
+import TopologyByExample.Forcing.CaptureSmall.SequenceArray
 public import TopologyByExample.Forcing.CaptureFrame.Occurs
 import TopologyByExample.Forcing.RandomExtension.Splitting
 import Mathlib.Order.Filter.Cofinite
@@ -49,11 +50,7 @@ theorem pointBasis (h : Base V X S) (hs : Sections V X)
       (prod_mem hω hω) hfω (isCountableIn_prod hω hω isCountableIn_omega isCountableIn_omega))
     obtain ⟨i, hi, j, hj, rfl⟩ := ZFSet.mem_prod.mp (hfω hz)
     exact a.pair (a.nat hi) (a.nat hj)
-  have hl : Listing S (tests V X S) fun _ i j ↦ ZFSet.pair i j ∈ f := by
-    refine ⟨by trace_def a, fun _ _ i h ↦ ?_⟩
-    obtain ⟨j, hj, he⟩ := hi'.1.2 i h
-    exact ⟨_, ⟨a.nat (ZFSet.pair_mem_prod.mp (hfω hj)).2, hj⟩, fun _ he' ↦ he _ he'.2⟩
-  obtain ⟨v, hv, he⟩ := array_of_listing a h.naturals hl
+  obtain ⟨v, hv, he⟩ := array_of_graph a h.naturals ht hi'.1 (fun _ he ↦ a.nat (hi.1 he))
   have hm (t) (ht : t ∈ S) (n : ℕ) : seq v t n ∈ A :=
     (ZFSet.pair_mem_prod.mp (hi'.1.1 (he _ ht _ (zfNat_mem_omega n)))).2
   refine ⟨_, ⟨hv, fun t ht i j hij ↦ ?_, fun t ht n ↦ hi.1 (hm t ht n)⟩, hm⟩
