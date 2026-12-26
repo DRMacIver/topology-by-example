@@ -16,7 +16,7 @@ public import TopologyByExample.Wip.SmallModel.ExpandedCodes
 Let `Q` be a forcing order in an elementary submodel `N`. The open codes in `N` are
 closed under complements, intersections and bounded projections, so also under the
 formulas of the arithmetic language of `N` with a coded table as an oracle. Hence
-the codes of an exam expanded at all its significant variables can be chosen in `N`.
+the codes of an exam after an arithmetic change of positions can be chosen in `N`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -128,6 +128,11 @@ def Tracked (Q : ForcingPoset M.carrier) (N S H : ZFSet.{u})
     (R : Set ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop) : Prop :=
   ∃ E ∈ N, CaptureEvents.Code Q S E ∧ ∀ G, IsGeneric Q G → ∀ t ∈ S, ∀ y ∈ H,
     Happens E G (ZFSet.pair t y) ↔ R G t y
+
+/-- Positions computed arithmetically from an exam. -/
+def Positioned (w : Exam ℕ → ℕ → ℕ → ℕ) : Prop :=
+  ∀ m : Language.{u}, ∀ [Numerical m], ∀ A : ZFSet.{u} → Oracle.{u} → Exam ℕ, m.Scalar A →
+    m.Fn fun t f (p : ℕ × ℕ) ↦ w (A t f) p.1 p.2
 
 section Closure
 
@@ -315,30 +320,34 @@ theorem exists_table_code {α : Type*} [Codec (modelLanguage hk.toElemModel F hB
   exact ⟨E, hE, hc', fun G hg t ht a ↦ (he G hg t ht _ (Language.written _ a)).trans
     (hh _ (Core.domain F).empty _ (ho G t) a)⟩
 
-/-- The codes of an exam expanded at all significant variables can be chosen in the submodel. -/
-theorem ExamCodes.expand_mem {T A B : ZFSet.{u}}
-    (h : ExamCodes Q X S T A B) (hT : PartitionTight.primSet ∈ N) (hA : A ∈ N) (hB' : B ∈ N)
-    (r : ℕ) : ∃ U ∈ N, ∃ V ∈ N, Changed Q S (tests M.carrier X S) chooseHeavy r A B U V := by
+/-- The codes of an exam after an arithmetic change of positions can be chosen in the
+submodel. -/
+theorem ExamCodes.expand_mem {T A B : ZFSet.{u}} (h : ExamCodes Q X S T A B)
+    (hT : PartitionTight.primSet ∈ N) (hA : A ∈ N) (hB' : B ∈ N)
+    {w : Exam ℕ → ℕ → ℕ → ℕ} (hw : Positioned.{u} w) (r : ℕ) :
+    ∃ U ∈ N, ∃ V ∈ N, Changed Q S (tests M.carrier X S) (fun _ e t ↦ w (exam e t)) r A B U V := by
   let n := modelLanguage hk.toElemModel F hB hs
   let := model_numerical hk.toElemModel F hB hs hT
   have ha := Scalar.realAt (α := ℕ × ℕ × Finset ℕ) n 0
-  have hp : n.Fn fun _ f (p : ℕ × ℕ) ↦ selectVar id (matrix (n.realAt f 0) p.1) p.2 :=
-    ha.positions
+  have hp : n.Fn fun _ f (p : ℕ × ℕ) ↦ w (n.realAt f 0) p.1 p.2 := hw n _ ha
   obtain ⟨E₁, hE₁, hc₁, h₁⟩ := exists_table_code hk F hB hs hS hp hB' h.table.toCode
   obtain ⟨E₂, hE₂, hc₂, h₂⟩ := exists_table_code hk F hB hs hS
-    (ha.reindex (w := fun _ f i ↦ selectVar id (matrix (n.realAt f 0) i)) hp) hB' h.table.toCode
+    (ha.reindex (w := fun _ f ↦ w (n.realAt f 0)) hp) hB' h.table.toCode
   have he (G t) : n.realAt (readTable S B G t) 0 = exam (CaptureEvents.eval S B G) t := by
     unfold readTable; rw [exam_read]
-  have hw (G t i) : selectVar id (matrix (n.realAt (readTable S B G t) 0) i) =
-      chooseHeavy (CaptureEvents.eval S A G) (CaptureEvents.eval S B G) t i := by
-    rw [he]; rfl
+  have h₁ (G) (hG : IsGeneric Q G) (t) (ht : t ∈ S) (i l j) :
+      Happens E₁ G (ZFSet.pair t (ZFSet.pair (ZFSet.pair (zfNat i) (zfNat l)) (zfNat j))) ↔
+        w (exam (CaptureEvents.eval S B G) t) i l = j := by
+    refine (h₁ G hG t ht ((i, l), j)).trans ?_
+    beta_reduce
+    rw [← he]
   have h₂ (G) (hG : IsGeneric Q G) (t) (ht : t ∈ S) (i l s q) :
       Happens E₂ G (ZFSet.pair t (entry (i, l, s) q)) ↔ fraction q <
         matrix (exam (CaptureEvents.eval S B G) t) i l (s.image
-          (chooseHeavy (CaptureEvents.eval S A G) (CaptureEvents.eval S B G) t i)) := by
+          (w (exam (CaptureEvents.eval S B G) t) i)) := by
     refine (h₂ G hG t ht ((i, l, s), q)).trans ?_
     beta_reduce
-    rw [← hw, ← he]
+    rw [← he]
   have hH := core_mem hk.toElemModel F hB
   have hp' := hk.prod_mem hS hS
   have hp'' := hk.prod_mem hS hp'
@@ -367,13 +376,16 @@ theorem ExamCodes.expand_mem {T A B : ZFSet.{u}}
     exact ⟨_, by elem_sep_mem, fun _ ↦ ZFSet.mem_sep⟩
   have hWc := const_code Q (hk.inside hW) fun w hw ↦ ((hW' w).mp hw).1
   have hc₃ := relay_code (hk.inside hS) (hk.inside hD) hc₁ h.labels.code
-  obtain ⟨b, k, -, hb⟩ := compile_heavy F hs
+  let l := language F
+  let := numerical F hs
+  obtain ⟨b, k, -, hb⟩ := Selection.compile (m := l) (W := fun f ↦ w (l.realAt f 0))
+    (w := fun _ e t ↦ w (exam e t)) hs (hw l _ (Scalar.realAt l 0))
+    fun _ _ _ ↦ by rw [pair_exam]
   refine ⟨_, relay_mem hk hS hD hE₁ hA, _, inter_mem_model hk.toElemModel hE₂
     (hk.prod_mem hk.points hW), hc₃, hc₂.inter hWc, fun G hG L hL hsub hu hv ↦ ?_⟩
-  let := numerical F hs
-  let := numerical_enlarge (m := language F) hL hsub
-  refine hb.rewritten (m := (language F).enlarge hL hsub) (V := M.carrier) (r := r) (k := k)
-    known_heavy hu hv (fun u ↦ ?_) fun u ↦ ?_
+  let := numerical_enlarge (m := l) hL hsub
+  refine hb.rewritten (m := l.enlarge hL hsub) (V := M.carrier) (r := r) (k := k)
+    (fun m _ _ e _ he ↦ hw m _ (read_exam he)) hu hv (fun u ↦ ?_) fun u ↦ ?_
   · refine (hc₃.eval_iff.trans (happens_relay hc₁ h.labels.code hG.toIsFilter)).trans
       (and_congr_right fun hu' ↦ ?_)
     rw [Selection.labels_iff]
@@ -386,14 +398,12 @@ theorem ExamCodes.expand_mem {T A B : ZFSet.{u}}
       obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
       obtain ⟨j, rfl⟩ := mem_omega_iff.mp hj
       refine ⟨t, ht, _, hi, z, hz, hw', (hb.label_iff hu ht _ _ _ _).mpr ?_⟩
-      have h₁ : selectVar id (matrix (n.realAt (readTable S B G t) 0) r) i = j :=
-        (h₁ G hG t ht ((r, i), j)).mp hv₁
-      rw [← hw G t r, h₁]
+      rw [(h₁ G hG t ht r i j).mp hv₁]
       exact (hu.at_iff ht hj).mp (h.labels.code.eval_iff.mpr hv₂)
     rintro ⟨t, ht, i, hi, z, hz, rfl, hh⟩
     obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
     have hh := (hb.label_iff hu ht _ _ _ _).mp hh
-    set j := chooseHeavy (CaptureEvents.eval S A G) (CaptureEvents.eval S B G) t r i with hj'
+    set j := w (exam (CaptureEvents.eval S B G) t) r i with hj'
     have hi' := a.nat hi
     have hj := a.nat (zfNat_mem_omega j)
     have hr' := a.nat (zfNat_mem_omega r)
@@ -407,7 +417,7 @@ theorem ExamCodes.expand_mem {T A B : ZFSet.{u}}
     refine ⟨_, m₅, _, m₆, (hd _).mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hu', m₇⟩, t, ht, _, hi, _,
       zfNat_mem_omega j, z, hz, _, m₁, _, m₂, _, m₃, _, m₄, rfl, rfl, rfl, rfl, _, hu', _, m₅, _,
       m₆, _, m₇, rfl, rfl, rfl, rfl, rfl⟩, ?_, ?_⟩
-    · exact (h₁ G hG t ht ((r, i), j)).mpr (congrFun (hw G t r) i)
+    · exact (h₁ G hG t ht r i j).mpr rfl
     exact h.labels.code.eval_iff.mp ((hu.at_iff ht (zfNat_mem_omega j)).mpr hh)
   refine ((hc₂.inter hWc).eval_iff.trans (happens_inter hc₂ hWc hG.toIsFilter)).trans ?_
   rw [Selection.coefficients_iff, happens_const hG.toIsFilter, hW']
