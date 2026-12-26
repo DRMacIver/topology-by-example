@@ -4986,7 +4986,9 @@ public import TopologyByExample.Theorems.QuotientRadial
 public import TopologyByExample.Theorems.QuotientSobriety
 public import TopologyByExample.Theorems.QuotientWeight
 public import TopologyByExample.Theorems.DoubleRecognition
+public import TopologyByExample.Theorems.HemicompactNetwork
 public import TopologyByExample.Theorems.NetworkPairs
+public import TopologyByExample.Theorems.NetworkProduct
 public import TopologyByExample.Theorems.NetworkValues
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.NewHelperBaseMainClosures
