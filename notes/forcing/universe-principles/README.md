@@ -39,7 +39,9 @@ An undecided combination is a candidate for the list of open problems only after
 realise it and to refute it, with the places where they fail written down, and after a search of the literature.
 
 *Tables.* The files `values-*.yaml` list the values which these arguments give, with their sources. The entry
-`checked: true` says that a second reader has confirmed the proof. The tables are read by
+`checked: true` says that a second reader has confirmed the proof. An entry stays when Lean proves the same values
+later, since it leads to the argument and the manuscripts refer to it. A model which was found in Lean is listed only
+in [`universe-theorems.yaml`](../universe-theorems.yaml). The tables are read by
 `uv run python -m topology_by_example.universes`, whose options say which evidence is to be used.
 
 ## The manuscripts
