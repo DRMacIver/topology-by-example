@@ -3886,6 +3886,15 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
   idempotent ultrafilter, indexed by `ℕ ⊕ ℝ` and glued along a sum ultrafilter; a homogeneous,
   separable, locally connected Lipham space that is not countable dense homogeneous.
 
+## Orbit repetition spaces
+
+`Spaces.OrbitRepetitionExamples` collects the [orbit repetition spaces](../content/families/orbit-repetitions/index.md)
+of three fans and a circle. The permutation argument in
+`OrbitRepetitionActions` gives homogeneity. `OrbitRepetitionHomotopy`
+reduces homotopy to the coordinate maps, and `OrbitRepetitionMenger` and
+`OrbitRepetitionDichotomy` study selection and category. The fan examples
+vary separability and tightness while remaining contractible.
+
 ## Homeomorphism groups: rigid slot sums, invariant summands and copies
 
 - `Theorems/MovingCutReal.lean` constructs a continuous real function from a moved cut point
