@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.InternalForms.Splitting
 public import TopologyByExample.Forcing.LargeMASplitting.Model
 public import TopologyByExample.Forcing.PowerCollapse.Sequences
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.SmallSplitting.Collapse
+import TopologyByExample.Forcing.Collapse.Poset
 import TopologyByExample.Forcing.SmallSplitting.Martin
 
 /-!
@@ -17,8 +17,8 @@ import TopologyByExample.Forcing.SmallSplitting.Martin
 
 The model of `exists_ctm_model10_splitting` satisfies Martin's axiom at `ℵ₁` and `𝔰 = ℵ₂`, but its
 continuum is larger than `ℵ_ω`. Collapsing the continuum to `ω₃` with conditions of size `ℵ₂` adds
-no `ω₂`-sequences. So Martin's axiom at `ℵ₁` and the splitting family of size `ℵ₂` are kept, and
-`𝔠 = ℵ₃` in the extension.
+no `ω₂`-sequences (`Collapse.result`). So Martin's axiom at `ℵ₁` and the splitting family of size
+`ℵ₂` are kept, and `𝔠 = ℵ₃` in the extension.
 
 * `SplittingNumberLeAleph2In.splittingNumberSmallIn`: if `𝔰 ≤ ℵ₂ < 𝔠` then `𝔰 < 𝔠` and `𝔰 < ℵ_ω`.
 * `exists_extension_continuumEqAleph3In`: the collapse of the continuum.
@@ -82,14 +82,24 @@ end
 theorem exists_extension_continuumEqAleph3In (M : CTM.{u}) (hc : ContinuumGtAleph2In M.carrier) :
     ∃ N : CTM.{u}, NoNewAleph1Sequences M.carrier N.carrier ∧ ContinuumEqAleph3In N.carrier := by
   have hA : powersetIn M.carrier ZFSet.omega ∈ M.carrier := powersetIn_mem omega_mem
-  obtain ⟨G, hG, -⟩ := exists_generic M (collapseAleph3Poset M.carrier _ hA)
+  have h2 : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
+  have h23 : aleph2In M.carrier ∈ aleph3In M.carrier :=
+    mem_cardSuccIn_of_isOrdinal h2 isOrdinal_aleph2In
+  have hr : IsRegularCardinalIn M.carrier (aleph3In M.carrier) :=
+    (isRegularCardinalIn_cardSuccIn h2 isCardinalIn_aleph2In (omega_subset_alephNatIn 2)).1
+  obtain ⟨G, hG, -⟩ := exists_generic M (Collapse.poset aleph3In_mem hr hA)
     (ForcingPoset.one_mem_P _)
-  have h := collapseAleph3_noNewAleph1Sequences M hA hG
-  refine ⟨_, h, ?_, ?_⟩
-  · rw [h.powersetIn_omega_eq, collapseAleph3_aleph3In_eq M hA hG]
-    exact h.up (hasInjectionIn_cardSuccIn_of_not_hasInjectionIn hA aleph2In_mem hc)
-  · rw [h.powersetIn_omega_eq]
-    exact collapseAleph3_hasInjectionIn M hA hG
+  obtain ⟨hs, -, hi⟩ := Collapse.result aleph3In_mem hr hA hG
+  have h : NoNewAleph1Sequences M.carrier (M.extend _ hG).carrier := ⟨hs.subset,
+    fun _ hZ _ hf hfZ ↦ hs.mem (isOrdinal_aleph3In.isTransitive.mem_trans aleph1In_mem_aleph2In h23)
+      hZ hf hfZ⟩
+  have h3 : aleph3In (M.extend _ hG).carrier = aleph3In M.carrier := by
+    change cardSuccIn _ (aleph2In _) = _
+    rw [h.aleph2In_eq]
+    exact hs.successor h23
+  refine ⟨_, h, ?_, ?_⟩ <;> rw [h.powersetIn_omega_eq, h3]
+  · exact h.up (hasInjectionIn_cardSuccIn_of_not_hasInjectionIn hA h2 hc)
+  · exact hi
 
 /-- **Martin's axiom at `ℵ₁` with `𝔰 = ℵ₂` and `𝔠 = ℵ₃`.** Some countable transitive model of ZFC
 has the profile of Martin's axiom at `ℵ₁`, a splitting family of size at most `ℵ₂`, and `𝔠 = ℵ₃`. In

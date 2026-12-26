@@ -27,11 +27,8 @@ The forcing with promises, with or without wide trees, rules out the partition.
 Random and Sacks forcing give the two positive cases. For Sacks forcing we use
 the diamond principle available at the end of the common first step.
 
-This file adapts proofs by Claude (Anthropic's AI model) in
-`Forcing.PartitionPromise.Model`, `Forcing.PartitionPromise.Uniformity`,
-`Forcing.RandomExtension.Model` and `Forcing.ShortIteration.Model`.
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

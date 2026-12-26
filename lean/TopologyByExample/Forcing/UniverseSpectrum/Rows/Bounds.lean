@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Pattern
+public import TopologyByExample.Forcing.Universe.Pattern
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
@@ -20,28 +20,11 @@ others. All lemmas apply in any one model.
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
-@[expose] public section
+public section
 
 universe u
 
 namespace TopologyByExample.Forcing.UniverseProfile.Pattern
-
-/-- `𝔟 > ℵ₁` determines `𝔡`, `non(ℳ)` and the partition entry. -/
-def largeB (s c B : Bool) : Pattern := ⟨s, true, true, c, true, B, false⟩
-
-/-- `𝔟 = ℵ₁ < 𝔡` determines the Borel and partition entries. -/
-def splitBD (s c n : Bool) : Pattern := ⟨s, false, true, c, n, false, false⟩
-
-/-- `𝔡 = ℵ₁` determines `𝔟`, `𝔰`, `cov(ℳ)` and the Borel entry. -/
-def smallD (n P : Bool) : Pattern := ⟨true, false, false, false, n, false, P⟩
-
-/-- The sixteen cells in which CH fails and `𝔱 = ℵ₁`. -/
-def cells : List Pattern :=
-  [largeB false true false, largeB false false true, largeB false false false,
-   splitBD false true true, splitBD false false true, largeB true true false,
-   largeB true false false, largeB true false true, splitBD true true true,
-   splitBD true true false, splitBD true false true, splitBD true false false,
-   smallD true false, smallD true true, smallD false false, smallD false true]
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {s c n B P : Bool}
 

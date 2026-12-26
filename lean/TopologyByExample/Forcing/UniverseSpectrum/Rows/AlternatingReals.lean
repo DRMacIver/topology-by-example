@@ -23,10 +23,8 @@ import TopologyByExample.Forcing.Universe.Splitting
 Use Mathias and Laver to vary splitting under Borel's conjecture. With small splitting
 we can replace Laver by Hechler, narrow-set or Miller forcing to vary the other bounds.
 
-This file adapts proofs by Claude (Anthropic's AI model) in
-`Forcing.ProperModels.LaverPropertyModels` and `Forcing.ProperModels.SplittingModels`.
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

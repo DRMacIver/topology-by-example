@@ -22,11 +22,8 @@ description of its labels in the preceding model. `Prepared` makes that
 information available to each construction. After either choice of tree
 bookkeeping the Q-set is the set of reals of the original ground.
 
-This file adapts proofs by Claude (Anthropic's AI model) in
-`Forcing.QSetIteration.Model`, `Forcing.RandomTreeIteration.QSet` and
-`Forcing.CanjarQSet.Model`.
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section
@@ -87,6 +84,12 @@ theorem prepared_cohen (hg : GCHIn M₀.carrier) (ht : ExistsBinarySouslinTreeIn
     cohenData_in hG, cohenData_escapes hG, ⟨j, hsub hj, hJ⟩,
     (cohenData_W hG).trans h1.symm, cohenData_L hG, cohenData_Z hG, cohenData_F hG⟩
 
+/-- Some model is prepared over another one. -/
+theorem exists_prepared : ∃ (M₀ M : CTM.{u}) (d : EscapeData.{u}), Prepared M₀ M d := by
+  obtain ⟨M₀, hg, ht⟩ := exists_commonGround.{u}
+  obtain ⟨G, hG, -⟩ := exists_generic M₀ (addOne M₀) (addOne M₀).one_mem_P
+  exact ⟨M₀, _, _, prepared_cohen hg ht hG⟩
+
 /-- The first stage as a reusable construction rule, retaining the original
 ground and the parameters of the Cohen family. -/
 theorem prepare_cohen :
@@ -110,6 +113,18 @@ variable (h : Prepared M₀ M d) {B : Book M} {I : ZFSet.{u}}
 
 include h
 
+/-- The set of tests is countable. -/
+theorem countable_tests : IsCountableIn M.carrier d.F := by
+  have hω := omega_mem (M := M₀.carrier)
+  rw [h.finite]
+  exact (b3_hasInjectionIn_finSubsetsIn hω hω (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
+    isCountableIn_omega).in_larger_model h.sub
+
+/-- The empty set is a test. -/
+theorem empty_mem_tests : ∅ ∈ d.F := by
+  rw [h.finite]
+  exact empty_mem_finSubsetsIn omega_mem
+
 /-- The prepared questions are countable when their first coordinate is countable. -/
 theorem countable {J : ZFSet.{u}} (hJ : J ∈ M₀.carrier) (hc : IsCountableIn M₀.carrier J) :
     IsCountableIn M.carrier (ZFSet.prod J d.F) := by
@@ -129,8 +144,7 @@ theorem ready (hI : I ∈ M.carrier)
     exact HasInjectionIn.in_larger_model h.ch h.sub
   · rw [h.labels]
     exact (mem_powersetIn hω).mpr ⟨empty_mem _, ZFSet.empty_subset _⟩
-  · rw [h.finite]
-    exact empty_mem_finSubsetsIn hω
+  · exact h.empty_mem_tests
 
 /-- All three iterations turn the Cantor space of the original ground into an
 uncountable Q-set, with large covering. The remaining inputs specify bounding,

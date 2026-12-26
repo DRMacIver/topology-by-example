@@ -22,11 +22,8 @@ The Mathias and Laver models satisfy Borel's conjecture. The two Miller models
 have `𝔟 = ℵ₁ < 𝔡` and `cov(ℳ) = ℵ₁`. In each pair it is the value of `𝔰` that
 determines the remaining entries.
 
-This file adapts proofs by Claude (Anthropic's AI model) in
-`Forcing.LargePower.Models`, `Forcing.Mathias.Model`, `Forcing.FilterMiller.Model` and
-`Forcing.Universe.Realised`.
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

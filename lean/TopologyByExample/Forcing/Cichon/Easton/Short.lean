@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Easton.Chain
-public import TopologyByExample.Forcing.Cichon.Reflection.ClosedSequences
+public import TopologyByExample.Forcing.Collapse.Closed
 import TopologyByExample.Forcing.Layer028
 
 /-!
@@ -28,7 +28,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel ZFSet Reflection
+open TransitiveModel ZFSet
 
 variable {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N] {P : ForcingPoset M}
   {κ δ D Y f : ZFSet.{u}}
@@ -59,7 +59,7 @@ theorem IsSigmaClosed.closedBelow (hc : IsSigmaClosed M P) : ClosedBelow P (alep
   exact ⟨q, hq, fun i hi ↦ hl _ (mem_ran.mpr ⟨i, pair_apply_mem
     (isFunction_of_isFunc hu) ((dom_eq_of_isFunc hu).symm ▸ hi)⟩)⟩
 
-namespace Reflection.ShortSequences
+namespace ShortSequences
 
 /-- Functions on small ground domains into old sets were present in the ground. -/
 theorem function (h : ShortSequences M N κ) (hd : δ ∈ κ) (hD : D ∈ M)
@@ -93,6 +93,6 @@ theorem function (h : ShortSequences M N κ) (hd : δ ∈ κ) (hD : D ∈ M)
       exact hcb
   exact he.symm ▸ compFunc_mem hD hδ hY (invFunc_mem hδ hD hg) ht
 
-end Reflection.ShortSequences
+end ShortSequences
 
 end TopologyByExample.Forcing

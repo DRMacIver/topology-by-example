@@ -47,18 +47,18 @@ theorem IntervalCollapse.over (h : IntervalCollapse M Q κ θ) (hq : ClosedBelow
 /-- An individual interval in the diagram of a ccc extension can be
 collapsed in one further forcing step, constructible already from the
 ground cardinals and the single ground power bound. -/
-theorem Levy.interval_step (hm : μ ∈ M.carrier) (hu : IsCardinalIn M.carrier μ)
+theorem collapse_interval_step (hm : μ ∈ M.carrier) (hu : IsCardinalIn M.carrier μ)
     (hw : omega ⊆ μ) (ht : θ ∈ M.carrier) (hc : IsCardinalIn M.carrier θ) (hl : μ ∈ θ)
     (hb : HasInjectionIn M.carrier (TransitiveModel.funsIn M.carrier μ θ) θ)
     (hp : HasCCC M.carrier P) (hg : IsGeneric P G)
     (hs : HasTables (M.extend P hg).carrier) (ho : ExactIn (M.extend P hg).carrier v)
     (he : Gaps v e) (hne : intervalGaps (cardSuccIn M.carrier μ) θ v e ≠ e) :
     let κ := cardSuccIn M.carrier μ
-    let Q := poset (cardSuccIn_mem hm) (isRegularCardinalIn_cardSuccIn hm hu hw).1 ht
+    let Q := Collapse.poset (cardSuccIn_mem hm) (isRegularCardinalIn_cardSuccIn hm hu hw).1 ht
     IntervalCollapse (M.extend P hg) (Q.over hg.base_subset) κ θ ∧
       DiagramStep (M.extend P hg) (Q.over hg.base_subset)
         (intervalValue κ θ ∘ v) (intervalGaps κ θ v e) := by
-  obtain ⟨hq, h⟩ := interval hm hu hw ht hc hl hb
+  obtain ⟨hq, h⟩ := collapse_interval hm hu hw ht hc hl hb
   have hi := h.over hq hp hg
   exact ⟨hi, hi.step hs ho he hne⟩
 

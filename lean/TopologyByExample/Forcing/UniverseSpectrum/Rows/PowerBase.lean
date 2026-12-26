@@ -15,7 +15,6 @@ From any model of GCH, add `ℵ₃` subsets of `ω₁` by countable conditions. 
 keeps CH, gives diamond (hence a Souslin tree), and raises the power of `ω₁`.
 This is also a strict witness to the CH profile with a tree.
 
-
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 

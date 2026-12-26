@@ -20,7 +20,7 @@ public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Random
 The constructors for a given power and tree entry use one of three routes. A
 tree-preserving recipe pairs with an alternating iteration. For Sacks forcing we
 use a diamond ground. For the two random cases we attach a random extension
-to an earlier construction with a tree, and use full or restricted Martin's
+to a construction with a tree, and use full or restricted Martin's
 axiom on the other side. The cell with `cov(ℳ) = ℵ₁ < 𝔰` in which Borel's conjecture fails uses
 the capture iterations.
 

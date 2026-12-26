@@ -24,10 +24,8 @@ In the presence of Souslin's hypothesis, force closed partitions using ground li
 prevent them using promise stages. Independently choose the uniformity of the meagre
 ideal by inserting wide trees.
 
-This file adapts proofs by Claude (Anthropic's AI model) in
-`Forcing.PartitionPromise` and `Forcing.PartitionTight`.
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

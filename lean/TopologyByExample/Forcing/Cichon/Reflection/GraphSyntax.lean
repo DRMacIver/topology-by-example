@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Reflection.Syntax
+public import TopologyByExample.Forcing.FormulaMeta.Expresses
 public import TopologyByExample.Forcing.Cichon.Families.Covers
 
 /-!

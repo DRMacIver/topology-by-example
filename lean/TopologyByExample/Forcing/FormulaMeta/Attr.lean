@@ -19,9 +19,6 @@ for registering first-order definability lemmas:
 - `@[zf_term]`: registers lemmas proving `CaptureFormula.Term`, `DefTerm`,
   or functional graph characterizations.
 
-This file uses Lean 4.28's module-system `public meta` convention (matching
-`Crosswalk/AssertDecl.lean`).
-
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.
 -/

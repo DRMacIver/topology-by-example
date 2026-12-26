@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Algebra.Presentation
-public import TopologyByExample.Forcing.Cichon.Ambient.Small
-public import TopologyByExample.Forcing.Cichon.Submodel.Recovery
+public import TopologyByExample.Forcing.Boolean.Algebra.SmallCompletion
+public import TopologyByExample.Forcing.Boolean.Algebra.ConeRecovery
 public import Mathlib.CategoryTheory.NatIso
 
 /-!

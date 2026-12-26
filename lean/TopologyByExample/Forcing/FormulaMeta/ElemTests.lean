@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.FormulaMeta.ElemTactic
 
 /-!
-# Regression tests for `ElemTactic` (`zfdef_auto`, `elem_*`)
+# Regression tests for `ElemTactic` (`elem_*`)
 
 Exercises every tactic in `FormulaMeta/ElemTactic.lean` against
 `Forcing.Boolean.Elementary.ElemModel` and bare
@@ -26,54 +26,7 @@ namespace TopologyByExample.Forcing.FormulaMeta.ElemTests
 
 open TransitiveModel Elementary
 
-/-! ### 1. `zfdef_auto` -/
-
-/-- `zfdef_auto` handles `P.Compat`, `ForcesMem`, `apply`, and `check` in one line. -/
-theorem test_zfdef_auto_combo {M : Set ZFSet.{u}} [TransitiveModel M]
-    (P PN : ForcingPoset M) {r₀ X node e₁ : ZFSet.{u}}
-    (hr₀ : r₀ ∈ M) (hX : X ∈ M) (hnode : node ∈ M) (he₁ : e₁ ∈ M) :
-    Definable1 M (fun r ↦
-      P.Compat r r₀ ∧
-      ForcesMem PN (check P.one r) (check PN.one node) (apply X e₁)) := by
-  zfdef_auto
-
-/-- `zfdef_auto` handles nested bounded quantifiers with `restrict`, `dom`,
-`apply`, `Compat`, `Le`, and `ForcesMem`. -/
-theorem test_zfdef_nested_bex_combo {M : Set ZFSet.{u}} [TransitiveModel M]
-    (P PN : ForcingPoset M) {A U W E p₀ X δ τ : ZFSet.{u}}
-    (hA : A ∈ M) (hU : U ∈ M) (hW : W ∈ M) (hE : E ∈ M)
-    (hp₀ : p₀ ∈ M) (hX : X ∈ M) (hδ : δ ∈ M) (hτ : τ ∈ M) :
-    Definable1 M (fun p ↦
-      ∃ a ∈ A, ∃ u ∈ U, p = ZFSet.pair a u ∧ ∃ ur ∈ W, ur = restrict u δ ∧
-        (¬ P.Compat (ZFSet.pair a ur) p₀ ∨
-         (P.Le (ZFSet.pair a ur) p₀ ∧ δ ∈ dom u ∧
-          ∃ e ∈ E, ZFSet.pair δ e ∈ u ∧
-            ForcesMem PN (ZFSet.pair a ur) (apply X e) τ))) := by
-  zfdef_auto
-
-/-- 8-level nested bounded quantifier combining `pair`, `restrict`, `dom`, `apply`,
-`⊆`, `Compat`, `Le`, and `ForcesMem`. -/
-theorem test_zfdef_8level_bex_combo {M : Set ZFSet.{u}} [TransitiveModel M]
-    (P PN : ForcingPoset M)
-    {Q A B C D F G H J L X δ p₀ τ : ZFSet.{u}}
-    (hQ : Q ∈ M) (hA : A ∈ M) (hB : B ∈ M) (hC : C ∈ M)
-    (hD : D ∈ M) (hF : F ∈ M) (hG : G ∈ M) (hH : H ∈ M)
-    (hJ : J ∈ M) (hL : L ∈ M) (hX : X ∈ M) (hδ : δ ∈ M)
-    (hp₀ : p₀ ∈ M) (hτ : τ ∈ M) :
-    Definable2 M (fun p z ↦
-      z ∈ Q ∧ ∃ a ∈ A, ∃ u ∈ B, p = ZFSet.pair a u ∧
-      ∃ ur ∈ C, ur = restrict u δ ∧ ∃ c ∈ D, c ⊆ ur ∧
-      ∃ r ∈ F, r ⊆ c ∧ ∃ s ∈ G, ∃ t ∈ H,
-        z = ZFSet.pair r (ZFSet.pair s t) ∧
-        (¬ δ ∈ dom u ∨ ∃ idx ∈ J, ∃ ξ ∈ L,
-          ZFSet.pair δ (ZFSet.pair idx ξ) ∈ u ∧
-          (P.Compat (ZFSet.pair a ur) p₀ ∨
-           (P.Le (ZFSet.pair a ur) p₀ ∧
-            ForcesMem PN (ZFSet.pair a ur)
-              (apply X (ZFSet.pair idx ξ)) τ)))) := by
-  zfdef_auto
-
-/-! ### 2. `elem_sep_mem`, `elem_witness`, and `elem_unique_mem` on `ElemModel` -/
+/-! ### `elem_sep_mem`, `elem_witness`, and `elem_unique_mem` on `ElemModel` -/
 
 /-- `elem_sep_mem` closes separation by a bounded compatibility predicate on `ElemModel`. -/
 theorem test_elem_sep_mem_model {V : Set ZFSet.{u}} [TransitiveModel V]
@@ -102,7 +55,7 @@ theorem test_elem_unique_mem_model {V : Set ZFSet.{u}} [TransitiveModel V]
   elem_unique_mem [pure_apply 1 2 0] using huniq
   exact hyH
 
-/-! ### 3. `elem_sep_mem` & `elem_witness` on bare `IsElemSubmodel` -/
+/-! ### `elem_sep_mem` & `elem_witness` on bare `IsElemSubmodel` -/
 
 /-- `elem_sep_mem` works directly with bare `IsElemSubmodel (heredCardLtIn M θ) N`. -/
 theorem test_elem_sep_mem_bare {M : Set ZFSet.{u}} [TransitiveModel M]

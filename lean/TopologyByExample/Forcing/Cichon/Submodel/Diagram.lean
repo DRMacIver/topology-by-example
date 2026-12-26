@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Submodel.Functor
-public import TopologyByExample.Forcing.Cichon.Submodel.Inclusion
+public import TopologyByExample.Forcing.Boolean.Algebra.NestedSubalgebras
 
 /-!
 # Collapsing a diagram of complete subalgebras

@@ -10,17 +10,11 @@ public meta import Lean.Elab.Tactic
 public meta import TopologyByExample.Forcing.FormulaMeta.Attr
 
 /-!
-# Automated `MetaM` tactics for `DefinablePred` and `K ≺ H(θ)^V`
+# Tactics for elementary submodels `K ≺ H(θ)^V`
 
-Provides lean, `Tools`-free `MetaM` tactics built directly on
-`Forcing.Boolean.Elementary` (`ElemModel`, `HThetaSpace`, `PureDelta0`) and
-`FormulaMeta.Tactic` (`pure_delta0`, `uform_auto`):
+The tactics below use `ElemModel` and `HThetaSpace` of `Forcing.Boolean.Elementary` together with
+the tactic `pure_delta0`.
 
-- `zfdef_auto`: closes `DefinablePred`, `Definable1..3`, and `DefTerm` goals
-  with arbitrary arities, `apply`, `pair`, `insert`, `singleton`, `union`,
-  `inter`, `sdiff`, `sUnion`, `dom`, `ran`, `restrict`, `prod`, `check`,
-  `ForcesMem`, `ForcesEq`, `P.Le`, `P.Compat`, constants in `M`, and optional
-  `[h₁, h₂, ...]`, falling back to `zfdef` and `uniform_toDefinablePred`.
 - `elem_sep_mem`: closes `ZFSet.sep P A ∈ K` by abstracting free `∈ K`
   parameters into `l : List ZFSet`, calling `ElemModel.sep` (or
   `elemSepMem_of_pureDelta0`), and discharging `PureDelta0` via `pure_delta0`.
@@ -114,7 +108,7 @@ theorem elemUniqueMem_of_pureDelta0 {M : Set ZFSet.{u}} [TransitiveModel M]
     elemWitness_of_pureDelta0 hθM hθReg hωθ hEl hd l hl hne he ⟨d, hdH, rfl⟩
   exact hw ▸ hwN
 
-/-! ### Minimal `DefTerm` and `DefinablePred` helpers for `zfdef_auto` -/
+/-! ### Definable terms -/
 
 private theorem defTerm_of_term1 {M : Set ZFSet.{u}} [TransitiveModel M]
     {F : ZFSet.{u} → ZFSet.{u}}
@@ -138,16 +132,19 @@ theorem defTerm_apply {M : Set ZFSet.{u}} [TransitiveModel M]
     {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M t) (hs : DefTerm M s) :
     DefTerm M fun ρ ↦ apply (t ρ) (s ρ) :=
   defTerm_of_term2 (term_apply (.var 0) (.var 1)) ht hs
+
 /-- `singleton` preserves `DefTerm`. -/
 theorem defTerm_singleton {M : Set ZFSet.{u}} [TransitiveModel M]
     {t : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M t) :
     DefTerm M fun ρ ↦ ({t ρ} : ZFSet.{u}) :=
   defTerm_of_term1 (term_singleton (.var 0)) ht
+
 /-- `∪` preserves `DefTerm`. -/
 theorem defTerm_union {M : Set ZFSet.{u}} [TransitiveModel M]
     {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M t) (hs : DefTerm M s) :
     DefTerm M fun ρ ↦ t ρ ∪ s ρ :=
   defTerm_of_term2 (term_union (.var 0) (.var 1)) ht hs
+
 /-- `insert` preserves `DefTerm`. -/
 theorem defTerm_insert {M : Set ZFSet.{u}} [TransitiveModel M]
     {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M t) (hs : DefTerm M s) :
@@ -156,43 +153,6 @@ theorem defTerm_insert {M : Set ZFSet.{u}} [TransitiveModel M]
   ⟨fun ρ hρ ↦ insert_mem (ht.mem ρ hρ) (hs.mem ρ hρ),
     h.graph.of_iff fun _ _ ↦ by
       simp only [ZFSet.ext_iff, ZFSet.mem_union, ZFSet.mem_singleton, ZFSet.mem_insert_iff]⟩
-/-- `ZFSet.sUnion` preserves `DefTerm`. -/
-theorem defTerm_sUnion {M : Set ZFSet.{u}} [TransitiveModel M]
-    {t : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M t) :
-    DefTerm M fun ρ ↦ ZFSet.sUnion (t ρ) := by
-  refine ⟨fun ρ hρ ↦ sUnion_mem (ht.mem ρ hρ), ?_⟩
-  have h : DefinablePred M fun ρ ↦
-      (∀ z ∈ ρ 0, ∃ y ∈ t (fun n ↦ ρ (n + 1)), z ∈ y) ∧
-      (∀ y ∈ t (fun n ↦ ρ (n + 1)), ∀ z ∈ y, z ∈ ρ 0) :=
-    (DefinablePred.ball' (.var 0)
-      (DefinablePred.bex' ht.shift.shift (DefinablePred.mem' (.var 1) (.var 0)))).and
-    (DefinablePred.ball' ht.shift
-      (DefinablePred.ball' (.var 0) (DefinablePred.mem' (.var 0) (.var 2))))
-  exact h.of_iff fun ρ _ ↦ ⟨fun ⟨h1, h2⟩ ↦ by
-    ext z; exact ⟨fun hz ↦ ZFSet.mem_sUnion.mpr (h1 z hz),
-      fun hz ↦ let ⟨y, hy, hzy⟩ := ZFSet.mem_sUnion.mp hz; h2 y hy z hzy⟩,
-    fun he ↦ he ▸ ⟨fun _ hz ↦ ZFSet.mem_sUnion.mp hz,
-      fun _ hy _ hzy ↦ ZFSet.mem_sUnion.mpr ⟨_, hy, hzy⟩⟩⟩
-/-- `∩` preserves `DefTerm`. -/
-theorem defTerm_inter {M : Set ZFSet.{u}} [TransitiveModel M]
-    {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M t) (hs : DefTerm M s) :
-    DefTerm M fun ρ ↦ t ρ ∩ s ρ :=
-  defTerm_of_term2 (term_inter (.var 0) (.var 1)) ht hs
-/-- `\` preserves `DefTerm`. -/
-theorem defTerm_sdiff {M : Set ZFSet.{u}} [TransitiveModel M]
-    {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M t) (hs : DefTerm M s) :
-    DefTerm M fun ρ ↦ t ρ \ s ρ :=
-  defTerm_of_term2 (term_sdiff (.var 0) (.var 1)) ht hs
-/-- `ran` preserves `DefTerm`. -/
-theorem defTerm_ran {M : Set ZFSet.{u}} [TransitiveModel M]
-    {t : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M t) :
-    DefTerm M fun ρ ↦ ran (t ρ) :=
-  defTerm_of_term1 (term_ran (.var 0)) ht
-/-- `ZFSet.prod` preserves `DefTerm`. -/
-theorem defTerm_prod {M : Set ZFSet.{u}} [TransitiveModel M]
-    {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M t) (hs : DefTerm M s) :
-    DefTerm M fun ρ ↦ ZFSet.prod (t ρ) (s ρ) :=
-  defTerm_of_term2 (term_prod (.var 0) (.var 1)) ht hs
 
 /-- `check` preserves `DefTerm` when `one ∈ M`. -/
 theorem defTerm_check {M : Set ZFSet.{u}} [TransitiveModel M]
@@ -202,28 +162,6 @@ theorem defTerm_check {M : Set ZFSet.{u}} [TransitiveModel M]
   DefTerm.app1
     ((definable2_check hone).reindex (fun | 0 => 1 | _ => 0) |>.of_iff fun _ _ ↦ Iff.rfl)
     (fun _ hx ↦ check_mem hone hx) ht
-
-/-- `P.Le` is `Definable2 M`. -/
-theorem definable2_poset_le {M : Set ZFSet.{u}} [TransitiveModel M] (P : ForcingPoset M) :
-    Definable2 M P.Le :=
-  definable_le P
-
-/-- `P.Compat` is `Definable2 M`. -/
-theorem definable2_poset_compat {M : Set ZFSet.{u}} [TransitiveModel M] (P : ForcingPoset M) :
-    Definable2 M P.Compat :=
-  (DefinablePred.bex' (DefTerm.const P.P_mem)
-    (((P.delta0_le 0 1).toDefinable).and ((P.delta0_le 0 2).toDefinable))).of_iff
-    fun _ _ ↦ Iff.rfl
-
-/-- `ForcesMem P` is `Definable3 M`. -/
-theorem definable3_forcesMem' {M : Set ZFSet.{u}} [TransitiveModel M] (P : ForcingPoset M) :
-    Definable3 M (ForcesMem P) :=
-  definable3_forcesMem P
-
-/-- `ForcesEq P` is `Definable3 M`. -/
-theorem definable3_forcesEq' {M : Set ZFSet.{u}} [TransitiveModel M] (P : ForcingPoset M) :
-    Definable3 M (ForcesEq P) :=
-  definable3_forcesEq P
 
 end TopologyByExample.Forcing.FormulaMeta
 
@@ -235,18 +173,6 @@ open Lean Elab Tactic Meta
 
 /-! ### Shared `MetaM` utilities -/
 
-private def elemTry (t : TacticM Unit) : TacticM Bool := do
-  let s ← saveState; let prevMsgs ← Core.getMessageLog; Core.setMessageLog {}
-  try
-    t
-    let msgs ← Core.getMessageLog
-    if msgs.hasErrors then Core.setMessageLog prevMsgs; restoreState s; return false
-    Core.setMessageLog (prevMsgs ++ msgs); return true
-  catch _ => Core.setMessageLog prevMsgs; restoreState s; return false
-
-private def elemFirst (ts : List (TacticM Unit)) : TacticM Bool := do
-  for t in ts do if ← elemTry t then return true
-  return false
 private def elemTarget : TacticM Expr := do
   return (← instantiateMVars (← (← getMainGoal).getType)).consumeMData.headBeta
 private def elemOnMain (t : TacticM Unit) : TacticM Unit := do
@@ -264,45 +190,6 @@ private def refineAndSolveEach (t : TacticM Unit) (solvers : List (TacticM Unit)
     idx := idx + 1
   setGoals rest
 
-private def refineAndSolve (t : TacticM Unit) (solveSub : TacticM Unit) : TacticM Unit :=
-  refineAndSolveEach t [solveSub]
-
-private def elemSimpHead : TacticM Unit := do
-  let ty ← instantiateMVars (← (← getMainGoal).getType)
-  if (ty.find? fun s ↦ match s with | .app (.lam ..) _ => true | _ => false).isSome then
-    let _ ← elemTry (evalTactic (← `(tactic| beta_reduce)))
-  let ty' ← instantiateMVars (← (← getMainGoal).getType)
-  if (ty'.find? fun s ↦ match s.constName? with
-      | some `TopologyByExample.Forcing.Definable1
-      | some `TopologyByExample.Forcing.Definable2
-      | some `TopologyByExample.Forcing.Definable3
-      | some ``Function.comp
-      | some ``TopologyByExample.Forcing.envCons => true
-      | _ => false).isSome then
-    let _ ← elemTry (evalTactic (← `(tactic| dsimp only [
-      Forcing.Definable1, Forcing.Definable2, Forcing.Definable3,
-      Function.comp_def, envCons_zero, envCons_succ])))
-
-private def peekUnaryBodyExpr? (ty : Expr) : MetaM (Option Expr) := do
-  let some arg := ty.consumeMData.getAppArgs.back? | return none
-  match arg.consumeMData.headBeta with
-  | .lam _ _ b _ => return some b.consumeMData.headBeta
-  | a =>
-    match (← whnfR a).consumeMData with
-    | .lam _ _ b _ => return some b.consumeMData.headBeta
-    | _ => return none
-
-private def peekUnaryBodyHead? (ty : Expr) : MetaM (Option Name) :=
-  return (← peekUnaryBodyExpr? ty).bind (·.getAppFn.constName?)
-
-private def elemIsArrowSafe (e : Expr) : Bool :=
-  match e with | .forallE _ _ b _ => !b.hasLooseBVar 0 | _ => false
-private def isUnaryEnvVar (ty : Expr) : MetaM Bool := do
-  let some arg := ty.getAppArgs.back? | return false
-  let .lam rn rd rb rbi ← whnfR arg | return false
-  withLocalDecl rn rbi rd fun ρFv ↦ do
-    let body := (rb.instantiate1 ρFv).headBeta
-    return body.isApp && body.getAppFn == ρFv && body.getAppArgs.size == 1
 private def isZFSetExpr (e : Expr) : MetaM Bool := do
   if e.hasLooseBVars then return false
   try return (← whnfR (← inferType e)).getAppFn.constName? == some `ZFSet
@@ -385,55 +272,6 @@ private partial def shiftAndBind (e oldρ xFv : Expr) : MetaM Expr := do
     return .letE n (← shiftAndBind t oldρ xFv) (← shiftAndBind v oldρ xFv)
       (← shiftAndBind b oldρ xFv) nd
   | _ => return e
-
-/-! ### Head-symbol index for user-supplied extras -/
-
-private structure ElemCand where
-  stx : TSyntax `term
-  targetHead : Name
-  bodyHead : Name
-
-private abbrev ElemCandIndex := Std.HashMap Name (Array ElemCand)
-
-private def ElemCandIndex.lookup (idx : ElemCandIndex) (head? : Option Name) : Array ElemCand :=
-  (match head? with | some h => if h.isAnonymous then #[] else idx.getD h #[] | none => #[]) ++
-    idx.getD .anonymous #[]
-
-private def elemTargetSkip : Name → Nat
-  | `TopologyByExample.Forcing.DefinablePred
-  | `TopologyByExample.Forcing.Definable1
-  | `TopologyByExample.Forcing.DefTerm => 1
-  | `TopologyByExample.Forcing.Definable2 => 2
-  | `TopologyByExample.Forcing.Definable3 => 3
-  | _ => 0
-
-private def elemBodyHeadFromType (ty : Expr) (skip : Nat) : MetaM Name := do
-  let some arg := ty.getAppArgs.back? | return .anonymous
-  let mut e := arg
-  for _ in [:skip] do
-    match ← whnfR e with | .lam _ _ b _ => e := b | _ => return .anonymous
-  return e.headBeta.getAppFn.constName?.getD .anonymous
-
-private def buildElemExtrasIndex (extras : Array (TSyntax `term)) :
-    TacticM (ElemCandIndex × Array (TSyntax `term)) := do
-  let mut idx : ElemCandIndex := {}
-  let mut unindexed := #[]
-  for e in extras do
-    let s ← saveState; let prevMsgs ← Core.getMessageLog; Core.setMessageLog {}
-    let info? ← try
-      let res ← withAssignableSyntheticOpaque do
-        let ty ← inferType (← Term.elabTerm e none)
-        forallTelescopeReducing ty fun _ body ↦ do
-          let some th := body.getAppFn.constName? | return none
-          let skip := elemTargetSkip th
-          let bh ← if skip == 0 then pure .anonymous else elemBodyHeadFromType body skip
-          return some (th, bh)
-      Core.setMessageLog prevMsgs; restoreState s; pure res
-    catch _ => Core.setMessageLog prevMsgs; restoreState s; pure none
-    match info? with
-    | some (th, bh) => idx := idx.insert bh ((idx.getD bh #[]).push ⟨e, th, bh⟩)
-    | none => unindexed := unindexed.push e
-  return (idx, unindexed)
 
 /-! ### Local context membership & elementary-submodel finders -/
 
@@ -592,325 +430,7 @@ private def mkForallListProof (α pLam : Expr) (items : Array (Expr × Expr)) :
     return (consL, p)
   build 0
 
-/-! ### 1. `zfdef_auto` -/
-
-private def memMRules : Array (Name × Name × Nat) := #[
-  (``EmptyCollection.emptyCollection, ``Forcing.TransitiveModel.empty_mem, 0),
-  (``ZFSet.empty, ``Forcing.TransitiveModel.empty_mem, 0),
-  (``ZFSet.omega, ``Forcing.TransitiveModel.omega_mem, 0),
-  (``TopologyByExample.Forcing.aleph1In, ``Forcing.aleph1In_mem, 0),
-  (``TopologyByExample.Forcing.ForcingPoset.P, ``Forcing.ForcingPoset.P_mem, 0),
-  (``TopologyByExample.Forcing.ForcingPoset.le, ``Forcing.ForcingPoset.le_mem, 0),
-  (``TopologyByExample.Forcing.ForcingPoset.one, ``Forcing.ForcingPoset.one_mem, 0),
-  (``Singleton.singleton, ``Forcing.TransitiveModel.singleton_mem, 1),
-  (``ZFSet.sUnion, ``Forcing.TransitiveModel.sUnion_mem, 1),
-  (``TopologyByExample.Forcing.dom, ``Forcing.dom_mem, 1),
-  (``TopologyByExample.Forcing.ran, ``Forcing.ran_mem, 1),
-  (``TopologyByExample.Forcing.apply, ``Forcing.apply_mem, 2),
-  (``TopologyByExample.Forcing.check, ``Forcing.check_mem, 2),
-  (``ZFSet.pair, ``Forcing.TransitiveModel.pair_mem, 2),
-  (``Insert.insert, ``Forcing.TransitiveModel.insert_mem, 2),
-  (``Union.union, ``Forcing.TransitiveModel.union_mem, 2),
-  (``Inter.inter, ``Forcing.TransitiveModel.inter_mem, 2),
-  (``SDiff.sdiff, ``Forcing.TransitiveModel.sdiff_mem, 2),
-  (``ZFSet.prod, ``Forcing.TransitiveModel.prod_mem, 2),
-  (``TopologyByExample.Forcing.restrict, ``Forcing.restrict_mem, 2)
-]
-
-private def closeMemM (fuel : Nat := 12) : TacticM Bool := do
-  match fuel with
-  | 0 => return false
-  | fuel' + 1 =>
-  if ← elemTry (evalTactic (← `(tactic| assumption))) then return true
-  let ty ← elemTarget
-  let elemHead? := if ty.isAppOfArity ``Membership.mem 5 then
-    ty.getAppArgs[4]!.headBeta.getAppFn.constName? else none
-  let recur := do if !(← closeMemM fuel') then throwError "memM"
-  if let some h := elemHead? then
-    for (c, lem, arity) in memMRules do
-      if c == h then
-        let ok ← elemTry do
-          let g ← getMainGoal
-          let rest := (← getGoals).filter (· != g)
-          let newGs ← g.apply (← mkConstWithFreshMVarLevels lem)
-          if arity > 0 then
-            for ng in newGs do
-              setGoals [ng]; recur
-              unless (← getGoals).isEmpty do throwError "memM"
-          else unless newGs.isEmpty do throwError "memM"
-          setGoals rest
-        if ok then return true
-  elemFirst [
-    do evalTactic (← `(tactic|
-      exact Elementary.ElemModel.inside (by assumption) (by assumption))),
-    do evalTactic (← `(tactic|
-      exact Forcing.TransitiveModel.trans (by assumption) (by assumption)))
-  ]
-
-private def defTermRules : Array (Name × Name) := #[
-  (``TopologyByExample.Forcing.apply, ``FormulaMeta.defTerm_apply),
-  (``ZFSet.pair, ``Forcing.DefTerm.pair),
-  (``Insert.insert, ``FormulaMeta.defTerm_insert),
-  (``Singleton.singleton, ``FormulaMeta.defTerm_singleton),
-  (``Union.union, ``FormulaMeta.defTerm_union),
-  (``Inter.inter, ``FormulaMeta.defTerm_inter),
-  (``SDiff.sdiff, ``FormulaMeta.defTerm_sdiff),
-  (``ZFSet.sUnion, ``FormulaMeta.defTerm_sUnion),
-  (``TopologyByExample.Forcing.dom, ``Forcing.DefTerm.dom),
-  (``TopologyByExample.Forcing.ran, ``FormulaMeta.defTerm_ran),
-  (``TopologyByExample.Forcing.restrict, ``Forcing.DefTerm.restrict),
-  (``ZFSet.prod, ``FormulaMeta.defTerm_prod)
-]
-
-private partial def solveDefTermIdx (fuel : Nat) (extraIdx : ElemCandIndex)
-    (unindexed : Array (TSyntax `term)) : TacticM Unit := do
-  if fuel == 0 then throwError "zfdef_auto: DefTerm depth exhausted"
-  for _ in (← getGoals) do
-    if (← getGoals).isEmpty then return
-    elemSimpHead
-    let ty ← elemTarget
-    let recur := solveDefTermIdx (fuel - 1) extraIdx unindexed
-    if ← isUnaryEnvVar ty then
-      if ← elemTry (evalTactic (← `(tactic| with_reducible exact Forcing.DefTerm.var _)))
-      then continue
-    let head? ← peekUnaryBodyHead? ty
-    let mut builtinOk := false
-    if let some h := head? then
-      if h == ``TopologyByExample.Forcing.check then
-        builtinOk ← elemTry (refineAndSolveEach (evalTactic (← `(tactic|
-          with_reducible refine FormulaMeta.defTerm_check ?_ ?_)))
-          [do if !(← closeMemM) then throwError "defTerm_check one", recur])
-      else for (c, lem) in defTermRules do
-        if c == h && !builtinOk then
-          builtinOk ← elemTry (refineAndSolve (do
-            let g ← getMainGoal
-            setGoals (← withReducible (g.apply (← mkConstWithFreshMVarLevels lem)))) recur)
-    if builtinOk then continue
-    let mut found := false
-    for c in extraIdx.lookup head? do
-      if c.targetHead == `TopologyByExample.Forcing.DefTerm then
-        if ← elemTry (evalTactic (← `(tactic| exact $(c.stx)))) then found := true; break
-        if ← elemTry (refineAndSolve (evalTactic (← `(tactic| apply $(c.stx)))) recur) then
-          found := true; break
-    if !found then
-      for e in unindexed do
-        if ← elemTry (evalTactic (← `(tactic| exact $e))) then found := true; break
-        if ← elemTry (refineAndSolve (evalTactic (← `(tactic| apply $e))) recur) then
-          found := true; break
-    if !found then
-      found ← elemTry (do
-        evalTactic (← `(tactic| with_reducible refine Forcing.DefTerm.const ?_))
-        if !(← closeMemM) then throwError "const mem")
-    if !found then
-      found ← elemTry (refineAndSolve
-        (evalTactic (← `(tactic| with_reducible apply Forcing.DefTerm.shift))) recur)
-    unless found do throwError "zfdef_auto: could not synthesize DefTerm for:\n{← elemTarget}"
-
-/-- Build a `DefTerm M t` recursively. -/
-partial def solveDefTerm (fuel : Nat) (extras : Array (TSyntax `term)) : TacticM Unit := do
-  let (extraIdx, unindexed) ← buildElemExtrasIndex extras
-  solveDefTermIdx fuel extraIdx unindexed
-
-private def assignDefOfIff (g : MVarId) (pr : Expr) (simpTac : TacticM Unit) : TacticM Bool := do
-  let s ← saveState
-  try
-    let gTy ← instantiateMVars (← g.getType)
-    let prTy ← instantiateMVars (← inferType pr)
-    if ← isDefEq gTy prTy then g.assign pr; return true
-    guard (gTy.isAppOfArity `TopologyByExample.Forcing.DefinablePred 2)
-    guard (prTy.isAppOfArity `TopologyByExample.Forcing.DefinablePred 2)
-    let mExpr := gTy.getAppArgs[0]!
-    let qPred := prTy.getAppArgs[1]!
-    let pPred := gTy.getAppArgs[1]!
-    let .forallE _ envTy _ _ ← inferType pPred | throwError "not a pred"
-    let iffTy ← withLocalDecl `ρ .default envTy fun ρFv ↦ do
-      let hρTy ← withLocalDecl `i .default (mkConst ``Nat) fun iFv ↦ do
-        mkForallFVars #[iFv] (← mkAppM ``Membership.mem #[mExpr, mkApp ρFv iFv])
-      withLocalDecl `hρ .default hρTy fun hρFv ↦ do
-        mkForallFVars #[ρFv, hρFv] (← mkAppM ``Iff #[mkApp qPred ρFv, mkApp pPred ρFv])
-    let iffMv ← mkFreshExprMVar iffTy
-    setGoals [iffMv.mvarId!]; simpTac
-    unless (← getGoals).isEmpty do throwError "iff not closed"
-    let res ← mkAppM ``TopologyByExample.Forcing.DefinablePred.of_iff
-      #[pr, ← instantiateMVars iffMv]
-    setGoals [g]
-    if ← isDefEq (← g.getType) (← inferType res) then g.assign res; return true
-    restoreState s; return false
-  catch _ => restoreState s; return false
-
-private def tryZFDefQuant (solveSub : TacticM Unit) (extraIdx : ElemCandIndex)
-    (unindexed : Array (TSyntax `term)) : TacticM Bool := do
-  let g ← getMainGoal
-  let s ← saveState
-  g.withContext do
-  try
-    let ty ← elemTarget
-    guard (ty.isAppOfArity `TopologyByExample.Forcing.DefinablePred 2)
-    let mExpr := ty.getAppArgs[0]!
-    let .lam rn rd rb rbi ← whnfR ty.getAppArgs[1]! | return false
-    let res? ← withLocalDecl rn rbi rd fun ρFv ↦ do
-      let body := (rb.instantiate1 ρFv).headBeta
-      let classify (isEx : Bool) (xn : Name) (xd xb : Expr) (xbi : BinderInfo) :=
-        withLocalDecl xn xbi xd fun xFv ↦ do
-          let xb := (xb.instantiate1 xFv).headBeta
-          let pair? := if isEx then
-              if xb.isAppOfArity ``And 2 then some (xb.getAppArgs[0]!, xb.getAppArgs[1]!) else none
-            else match xb with | .forallE _ hMem inner _ => some (hMem, inner) | _ => none
-          let some (hMem, inner) := pair? | return none
-          unless hMem.isAppOfArity ``Membership.mem 5 && hMem.getAppArgs[4]! == xFv do return none
-          let setExpr := hMem.getAppArgs[3]!
-          let pBody ← mkLambdaFVars #[xFv, ρFv] inner
-          let bLam ← mkLambdaFVars #[ρFv] (← shiftAndBind inner ρFv xFv)
-          if setExpr == mExpr then
-            return some (if isEx then `ex else `all, mExpr, pBody, bLam)
-          else if !setExpr.containsFVar xFv.fvarId! then
-            return some (if isEx then `bex else `ball,
-              ← mkLambdaFVars #[ρFv] setExpr, pBody, bLam)
-          else return none
-      match body with
-      | .forallE xn xd xb xbi => classify false xn xd xb xbi
-      | _ =>
-        if body.isAppOfArity ``Exists 2 then
-          match body.getAppArgs[1]! with
-          | .lam xn xd xb xbi => classify true xn xd xb xbi
-          | _ => return none
-        else return none
-    let some (kind, tLam, pBody, bLam) := res? | return false
-    let rest := (← getGoals).filter (· != g)
-    let bMv ← mkFreshExprMVar
-      (← mkAppM ``TopologyByExample.Forcing.DefinablePred #[mExpr, bLam])
-    let fnPr ← if kind == `ball || kind == `bex then do
-      let dtMv ← mkFreshExprMVar (← mkAppM ``TopologyByExample.Forcing.DefTerm #[mExpr, tLam])
-      setGoals [dtMv.mvarId!]; solveDefTermIdx 32 extraIdx unindexed
-      setGoals [bMv.mvarId!]; solveSub
-      let appName := if kind == `ball then ``TopologyByExample.Forcing.DefinablePred.ball'
-        else ``TopologyByExample.Forcing.DefinablePred.bex'
-      mkAppOptM appName #[none, none, some tLam, some pBody,
-        some (← instantiateMVars dtMv), some (← instantiateMVars bMv)]
-    else do
-      setGoals [bMv.mvarId!]; solveSub
-      let appName := if kind == `all then ``TopologyByExample.Forcing.DefinablePred.all'
-        else ``TopologyByExample.Forcing.DefinablePred.ex'
-      mkAppOptM appName #[none, none, some pBody, some (← instantiateMVars bMv)]
-    setGoals [g]
-    if ← isDefEq (← g.getType) (← inferType fnPr) then
-      g.assign fnPr; setGoals rest; return true
-    if ← assignDefOfIff g fnPr (evalTactic (← `(tactic|
-        intro _ _; simp only [Forcing.envCons_zero, Forcing.envCons_succ]))) then
-      setGoals rest; return true
-    restoreState s; return false
-  catch _ => restoreState s; return false
-
-private partial def solveZFDefIdx (fuel : Nat) (extraIdx : ElemCandIndex)
-    (unindexed : Array (TSyntax `term)) (rawExtras : Array (TSyntax `term)) : TacticM Unit := do
-  if fuel == 0 then throwError "zfdef_auto: depth exhausted"
-  for _ in (← getGoals) do
-    if (← getGoals).isEmpty then return
-    (← getMainGoal).withContext do
-      elemSimpHead
-      let ty ← elemTarget
-      if ty.getAppFn.constName? == some `TopologyByExample.Forcing.DefTerm then
-        solveDefTermIdx (fuel - 1) extraIdx unindexed; return
-      let recur := solveZFDefIdx (fuel - 1) extraIdx unindexed rawExtras
-      let recurTerm := solveDefTermIdx (fuel - 1) extraIdx unindexed
-      let body? ← peekUnaryBodyExpr? ty
-      let head? := body?.bind (·.getAppFn.constName?)
-      let structuralOk ← match body? with
-        | some body =>
-          match body.getAppFn.constName? with
-          | some ``True => elemTry (evalTactic (← `(tactic|
-              with_reducible exact Forcing.DefinablePred.prop' True)))
-          | some ``False =>
-            elemTry (evalTactic (← `(tactic|
-              with_reducible exact Forcing.DefinablePred.prop' False)))
-          | some ``Not => elemTry (refineAndSolve (evalTactic (← `(tactic|
-              with_reducible refine Forcing.DefinablePred.not ?_))) recur)
-          | some ``Ne => elemTry (refineAndSolve (evalTactic (← `(tactic|
-              with_reducible refine (Forcing.DefinablePred.eq' ?_ ?_).not))) recurTerm)
-          | some ``And => elemTry (refineAndSolve (evalTactic (← `(tactic|
-              with_reducible refine Forcing.DefinablePred.and ?_ ?_))) recur)
-          | some ``Or => elemTry (refineAndSolve (evalTactic (← `(tactic|
-              with_reducible refine Forcing.DefinablePred.or ?_ ?_))) recur)
-          | some ``Iff => elemTry (refineAndSolve (evalTactic (← `(tactic|
-              with_reducible refine Forcing.DefinablePred.iff ?_ ?_))) recur)
-          | some ``Exists => elemFirst [
-              do unless ← tryZFDefQuant recur extraIdx unindexed do throwError "not quant",
-              refineAndSolveEach (evalTactic (← `(tactic|
-                with_reducible refine Forcing.DefinablePred.bex' ?_ ?_))) [recurTerm, recur],
-              refineAndSolve (evalTactic (← `(tactic|
-                with_reducible refine Forcing.DefinablePred.ex' ?_))) recur]
-          | _ =>
-            if elemIsArrowSafe body then
-              elemTry (refineAndSolve (evalTactic (← `(tactic|
-                with_reducible refine Forcing.DefinablePred.imp ?_ ?_))) recur)
-            else if body.isForall then
-              elemFirst [
-                do unless ← tryZFDefQuant recur extraIdx unindexed do throwError "not quant",
-                refineAndSolveEach (evalTactic (← `(tactic|
-                  with_reducible refine Forcing.DefinablePred.ball' ?_ ?_))) [recurTerm, recur],
-                refineAndSolve (evalTactic (← `(tactic|
-                  with_reducible refine Forcing.DefinablePred.all' ?_))) recur]
-            else pure false
-        | none => pure false
-      if structuralOk then return
-      let atomicOk ← match head? with
-        | some `TopologyByExample.Forcing.ForcesMem =>
-          elemTry (refineAndSolve (evalTactic (← `(tactic|
-            with_reducible refine (FormulaMeta.definable3_forcesMem' _).app ?_ ?_ ?_))) recurTerm)
-        | some `TopologyByExample.Forcing.ForcesEq =>
-          elemTry (refineAndSolve (evalTactic (← `(tactic|
-            with_reducible refine (FormulaMeta.definable3_forcesEq' _).app ?_ ?_ ?_))) recurTerm)
-        | some `TopologyByExample.Forcing.ForcingPoset.Le =>
-          elemTry (refineAndSolve (evalTactic (← `(tactic|
-            with_reducible refine (FormulaMeta.definable2_poset_le _).app ?_ ?_))) recurTerm)
-        | some `TopologyByExample.Forcing.ForcingPoset.Compat =>
-          elemTry (refineAndSolve (evalTactic (← `(tactic|
-            with_reducible refine (FormulaMeta.definable2_poset_compat _).app ?_ ?_))) recurTerm)
-        | some ``Membership.mem => elemTry (refineAndSolve (evalTactic (← `(tactic|
-            with_reducible refine Forcing.DefinablePred.mem' ?_ ?_))) recurTerm)
-        | some ``Eq => elemTry (refineAndSolve (evalTactic (← `(tactic|
-            with_reducible refine Forcing.DefinablePred.eq' ?_ ?_))) recurTerm)
-        | some ``HasSubset.Subset | some ``LE.le => elemTry (refineAndSolve (evalTactic
-            (← `(tactic| with_reducible refine Forcing.DefinablePred.subset' ?_ ?_))) recurTerm)
-        | _ => pure false
-      if atomicOk then return
-      for c in extraIdx.lookup head? do
-        if ← elemTry (evalTactic (← `(tactic| exact $(c.stx)))) then return
-        if ← elemTry (evalTactic (← `(tactic| exact ($(c.stx)).reindex _))) then return
-        if ← elemTry (refineAndSolve (evalTactic (← `(tactic| apply $(c.stx)))) recur) then
-          return
-      for e in unindexed do
-        if ← elemTry (evalTactic (← `(tactic| exact $e))) then return
-        if ← elemTry (evalTactic (← `(tactic| exact ($e).reindex _))) then return
-      let ok ← elemFirst [
-        do elemOnMain do
-             if rawExtras.isEmpty then evalTactic (← `(tactic| zfdef))
-             else evalTactic (← `(tactic| zfdef [$rawExtras,*]))
-             unless (← getGoals).isEmpty do throwError "zfdef left unsolved goals",
-        do evalTactic (← `(tactic| refine FormulaMeta.uniform_toDefinablePred ?_ _))
-           if rawExtras.isEmpty then evalTactic (← `(tactic| uform_auto))
-           else evalTactic (← `(tactic| uform_auto [$rawExtras,*]))]
-      unless ok do
-        throwError "zfdef_auto: could not synthesize DefinablePred for:\n{← elemTarget}"
-
-/-- Synthesize `DefinablePred M P` recursively. -/
-partial def solveZFDef (fuel : Nat) (extras : Array (TSyntax `term)) : TacticM Unit := do
-  let (extraIdx, unindexed) ← buildElemExtrasIndex extras
-  solveZFDefIdx fuel extraIdx unindexed extras
-
-/-- Synthesize `DefinablePred`, `Definable1..3`, or `DefTerm` goals. -/
-syntax (name := zfdefAutoTac) "zfdef_auto" ("[" term,* "]")? : tactic
-
-/-- Elaborator for `zfdef_auto`. -/
-@[tactic zfdefAutoTac]
-def evalZfdefAuto : Tactic := fun stx ↦ withMainContext do
-  let extras := match stx with
-    | `(tactic| zfdef_auto) => #[]
-    | `(tactic| zfdef_auto [$xs,*]) => xs.getElems
-    | _ => #[]
-  solveZFDef 64 extras
-
-/-! ### 2. `elem_witness`, `elem_sep_mem`, and `elem_unique_mem` -/
+/-! ### `elem_witness`, `elem_sep_mem`, and `elem_unique_mem` -/
 
 /-- Shared setup for `elem_witness`, `elem_sep_mem`, and `elem_unique_mem`:
 extracts free `∈ kExpr` parameters, builds `l`, `hl`, `rLam`, and proves `PureDelta0 rLam`. -/

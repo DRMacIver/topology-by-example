@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Algebra.Presentation
-public import TopologyByExample.Forcing.Cichon.Reflector.Localization
+public import TopologyByExample.Forcing.Boolean.Reflector.Localization
 public import Mathlib.CategoryTheory.Adjunction.Reflective
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 

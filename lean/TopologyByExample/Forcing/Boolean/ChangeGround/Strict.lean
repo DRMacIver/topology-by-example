@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Families
-public import TopologyByExample.Forcing.Cichon.Reflector.Atoms
+public import TopologyByExample.Forcing.Boolean.Reflector.Atoms
 import TopologyByExample.Forcing.Boolean.Minimality
 
 /-!

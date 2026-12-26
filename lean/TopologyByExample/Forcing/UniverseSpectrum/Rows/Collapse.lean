@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Pattern
+public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Basic
 import TopologyByExample.Forcing.PowerCollapse.Realised
 
 /-!

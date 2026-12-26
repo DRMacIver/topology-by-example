@@ -24,12 +24,8 @@ these stages we choose between wide trees (large uniformity) and a fixed coding
 poset (small uniformity). A third choice inserts stages devoted to destroying
 Souslin trees. This one construction gives all eight assignments.
 
-This file adapts proofs by Claude (Anthropic's AI model) in
-`Forcing.BoundedQSet.Realised`, `Forcing.BoundedQSet.Uniformity`,
-`Forcing.BoundedQSet.SouslinFree`, `Forcing.PartitionQSet.Realised` and
-`Forcing.PartitionQSet.Uniformity`.
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

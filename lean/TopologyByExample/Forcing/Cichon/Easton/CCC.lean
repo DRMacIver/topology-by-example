@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Easton.Stabilize
-public import TopologyByExample.Forcing.Cichon.System.Over
+public import TopologyByExample.Forcing.Boolean.Over
 import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!

@@ -22,10 +22,8 @@ The tower construction keeps splitting large. Its odd stages allow optional
 tree forcing. Alternation with measured creatures gives small splitting and
 uses a choice of alternation for the tree entry.
 
-This file adapts proofs by Claude (Anthropic's AI model) in
-`Forcing.CreatureTower.Model` and `Forcing.MeasuredModel.Rows`.
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

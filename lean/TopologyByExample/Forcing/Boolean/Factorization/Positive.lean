@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Factorization.Embedding
-public import TopologyByExample.Forcing.Cichon.Reflector.Universal
+public import TopologyByExample.Forcing.Boolean.Reflector.Universal
 
 /-!
 # The ground isomorphism on positive Boolean codes

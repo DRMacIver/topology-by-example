@@ -22,7 +22,7 @@ David R. MacIver.
 
 universe u
 
-namespace TopologyByExample.Forcing.Reflection.ShortSequences
+namespace TopologyByExample.Forcing.ShortSequences
 
 open TransitiveModel ZFSet
 
@@ -63,4 +63,4 @@ theorem over (h : ShortSequences M.carrier N.carrier κ) (ho : κ.IsOrdinal)
       exact hiy
   exact heq.symm ▸ compFunc_mem hδ hθ hx hg' (invFunc_mem hx hθ he)
 
-end TopologyByExample.Forcing.Reflection.ShortSequences
+end TopologyByExample.Forcing.ShortSequences

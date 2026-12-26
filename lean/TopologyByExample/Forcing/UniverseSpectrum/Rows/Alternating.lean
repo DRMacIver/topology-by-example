@@ -17,10 +17,8 @@ An iterand supplied over each ground of CH gives a strict extension for each cho
 of the power of `ℵ₁`, once the seven entries are known for its alternation with the
 tree poset. Quantifying over generics after choosing the iterand is essential.
 
-This file adapts proofs by Claude (Anthropic's AI model) in
-`Forcing.ProperModels.Assembly`.
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

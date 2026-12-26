@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Joint.ConeGeneric
-import TopologyByExample.Forcing.Cichon.System.Over
+import TopologyByExample.Forcing.Boolean.Over
 public import TopologyByExample.Forcing.Boolean.Extension
 import TopologyByExample.Forcing.Boolean.Minimality
 

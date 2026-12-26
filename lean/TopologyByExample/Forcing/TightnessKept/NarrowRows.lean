@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.TightnessKept.Iterate
 import TopologyByExample.Forcing.TightnessKept.QSets
 import all TopologyByExample.Forcing.JointProfiles.Continuum
-import all TopologyByExample.Forcing.RandomTreeIteration.QSet
+import TopologyByExample.Forcing.RandomTreeIteration.QSet
 
 /-!
 # Inseparable steps with a `Q`-set, small `𝔟`, `𝔰` and large covering and uniformity numbers
@@ -57,63 +57,42 @@ private theorem omega_injects_labelled {N : Set ZFSet.{u}} [TransitiveModel N] {
   · exact (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp ((hm.mp h).2.symm.trans (hm.mp h').2)).1).1
 
 /-- The iteration of nice and locally compatible posets gives a model with inseparable steps. -/
-private theorem exists_narrow_model (s : Prop) (M₀ : CTM.{u}) (hGCH₀ : GCHIn M₀.carrier) :
-    ∃ N : CTM.{u}, M₀.carrier ⊆ N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ InseparableStepsIn N.carrier ∧
-      ExistsQSetIn N.carrier ∧ ¬ MeagreCoveringEqAleph1In N.carrier ∧
-      ¬ MeagreUniformityEqAleph1In N.carrier ∧ BoundingNumberEqAleph1In N.carrier ∧
-      SplittingNumberEqAleph1In N.carrier ∧ (s → ¬ ExistsBinarySouslinTreeIn N.carrier) ∧
-      (¬ s → ∀ T ∈ M₀.carrier, IsBinarySouslinTreeIn M₀.carrier T →
-        IsBinarySouslinTreeIn N.carrier T) := by
-  obtain ⟨M, d, B, G, hG, hGCH, hd, hW, hF, h0, hB, hsub, hc, -, h⟩ :=
-    exists_qset_model s M₀ hGCH₀
+private theorem exists_narrow_model (sh : Bool) : ∃ N : CTM.{u},
+    (withQSet true false true true true false false sh).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ InseparableStepsIn N.carrier := by
+  obtain ⟨M₀, M, d, hP⟩ := Pattern.exists_prepared.{u}
+  obtain ⟨B, hB, hc, hN⟩ := exists_narrow_book hP sh
+  obtain ⟨G, hG, -⟩ := exists_generic M (B.poset B.index_top) (B.poset B.index_top).one_mem_P
+  have hd := hP.data
+  have hW := hP.index
   have hKeeps : B.KeepsSteps (ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) d.F) := by
     intro β hβ _ K hK
     have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
     rcases hB β hβ K hK with ⟨c, hc, e, he, -, h⟩ | h
     · refine h.imp (fun h ↦ ?_) fun h ↦ .inr (hW ▸ h.2)
       obtain ⟨J, hJ, V, hV, hJc, hL⟩ := h.1.exists_locallyCompatible (hd.mono hMK) hc he
-        (hF.in_larger_model hMK)
+        (hP.countable_tests.in_larger_model hMK)
       exact ⟨J, hJ, V, hV, hJc, hW ▸ hL⟩
     · exact .inl h
-  exact ⟨M.extend _ hG, hsub, hc, hKeeps.inseparableStepsIn
-    (prod_mem (prod_mem omega_mem omega_mem) hd.F) (omega_injects_labelled hd.F h0)
-    (gchIn_implies_chIn hGCH) hG, h⟩
-
-/-- The profile of a model with an uncountable `Q`-set in which `𝔟 = 𝔰 = ℵ₁` and
-`cov(ℳ), non(ℳ) > ℵ₁`. -/
-private theorem holds_smallBounding {N : CTM.{u}} {sh : Bool}
-    (hc : ContinuumEqAleph2In N.carrier) (hQ : ExistsQSetIn N.carrier)
-    (hcov : ¬ MeagreCoveringEqAleph1In N.carrier) (hn : ¬ MeagreUniformityEqAleph1In N.carrier)
-    (hb : BoundingNumberEqAleph1In N.carrier) (hs : SplittingNumberEqAleph1In N.carrier)
-    (hT : sh ↔ ¬ ExistsBinarySouslinTreeIn N.carrier) :
-    (withQSet true false true true true false false sh).Holds N.carrier :=
-  (InvariantValues.of_large (iff_of_true rfl hs)
-    (iff_of_false Bool.false_ne_true (not_not_intro hb)) (iff_of_true rfl hcov)
-    (iff_of_true rfl hn) (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-    (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)).holds_withQSet hc hQ
-      (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hb) hT
+  exact ⟨M.extend _ hG, hN.holds hG, hc G hG, hKeeps.inseparableStepsIn
+    (prod_mem (prod_mem omega_mem omega_mem) hd.F)
+    (omega_injects_labelled hd.F hP.empty_mem_tests) (gchIn_implies_chIn hP.gch) hG⟩
 
 /-- **A `Q`-set and a Souslin tree with `𝔟 = 𝔰 = ℵ₁` and inseparable steps.** In one model
 `𝔰, 𝔟 = ℵ₁` and `𝔡, cov(ℳ), non(ℳ) > ℵ₁`, with an uncountable `Q`-set and a Souslin tree, `𝔠 = ℵ₂`,
 and increasing `ω₁`-towers have inseparable steps. -/
 theorem realised_qset_narrow_tree_inseparableSteps : ∃ N : CTM.{u},
     (withQSet true false true true true false false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ InseparableStepsIn N.carrier := by
-  obtain ⟨M₀, hGCH, T, hT, hST, -⟩ := exists_ctm_gch_souslinPair.{u}
-  obtain ⟨N, hsub, hc, hI, hQ, hcov, hn, hb, hs, -, h⟩ := exists_narrow_model False M₀ hGCH
-  exact ⟨N, holds_smallBounding hc hQ hcov hn hb hs (iff_of_false Bool.false_ne_true
-    (not_not_intro ⟨T, hsub hT, h id T hT hST⟩)), hc, hI⟩
+      ContinuumEqAleph2In N.carrier ∧ InseparableStepsIn N.carrier :=
+  exists_narrow_model false
 
 /-- **A `Q`-set without Souslin trees with `𝔟 = 𝔰 = ℵ₁` and inseparable steps.** In one model
 `𝔰, 𝔟 = ℵ₁` and `𝔡, cov(ℳ), non(ℳ) > ℵ₁`, with an uncountable `Q`-set and no Souslin trees,
 `𝔠 = ℵ₂`, and increasing `ω₁`-towers have inseparable steps. -/
 theorem realised_qset_narrow_noTree_inseparableSteps : ∃ N : CTM.{u},
     (withQSet true false true true true false false true).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ InseparableStepsIn N.carrier := by
-  obtain ⟨M₀, hGCH, -⟩ := exists_ctm_gch_souslinPair.{u}
-  obtain ⟨N, -, hc, hI, hQ, hcov, hn, hb, hs, h, -⟩ := exists_narrow_model True M₀ hGCH
-  exact ⟨N, holds_smallBounding hc hQ hcov hn hb hs (iff_of_true rfl (h trivial)), hc, hI⟩
+      ContinuumEqAleph2In N.carrier ∧ InseparableStepsIn N.carrier :=
+  exists_narrow_model true
 
 assert_standard_axioms realised_qset_narrow_tree_inseparableSteps
 assert_standard_axioms realised_qset_narrow_noTree_inseparableSteps

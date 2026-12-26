@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Transport
-public import TopologyByExample.Forcing.Cichon.Reflector.Endpoints
+public import TopologyByExample.Forcing.Boolean.Reflector.Endpoints
 
 /-!
 # Truth along a regularly dense map in one ground

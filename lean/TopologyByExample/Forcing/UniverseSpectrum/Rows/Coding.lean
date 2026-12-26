@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Basic
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Bounds
 import TopologyByExample.Forcing.CreatureTower.Covering
 import TopologyByExample.Forcing.FSRandom.Bounding
@@ -63,6 +64,12 @@ theorem CodeAt.of_small (hsmall : x.splitting || !x.bounding || !x.covering)
       (not_not.mp fun h ↦ Bool.false_ne_true (hb ▸ hx.2.1.mpr h))
   · exact CreatureTower.towerNumberEqAleph1In_of_meagreCoveringEqAleph1In
       (not_not.mp fun h ↦ Bool.false_ne_true (hc ▸ hx.2.2.2.1.mpr h))
+
+/-- A poset which codes a Q-set gives the profile in each extension. -/
+theorem CodeAt.holds {P : ForcingPoset M.carrier} (h : x.CodeAt (M := M) sh P)
+    {G : Set ZFSet.{u}} (hG : IsGeneric P G) : (x.coding sh).Holds (M.extend P hG).carrier :=
+  let ⟨hT, hQ, ht, hfit⟩ := h G hG
+  hfit.coding hT hQ ht
 
 /-- Forget the explicit poset after using all its properties. -/
 theorem CodeAt.step {P : ForcingPoset M.carrier} (h : x.CodeAt (M := M) sh P) :

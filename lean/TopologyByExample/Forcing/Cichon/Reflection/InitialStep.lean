@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cichon.Reflection.Scale
 public import TopologyByExample.Forcing.Cichon.Reflection.Initial
-public import TopologyByExample.Forcing.Cichon.Reflection.LevyResult
+public import TopologyByExample.Forcing.Collapse.Poset
 public import TopologyByExample.Forcing.Cichon.Reflection.Patterns
 
 /-!
@@ -31,10 +31,10 @@ open ZFSet Cichon Thinning
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {v : Fin 10 → ZFSet.{u}} {e : Pattern 4}
 
-theorem Levy.diagramStep (ht : HasTables M.carrier) (ho : ExactIn M.carrier v) (hg : Gaps v e)
+theorem collapse_diagramStep (ht : HasTables M.carrier) (ho : ExactIn M.carrier v) (hg : Gaps v e)
     (hk : κ ∈ M.carrier) (hr : IsRegularCardinalIn M.carrier κ) (hw : omega ∈ κ)
     (hne : surviving κ v e ≠ e) :
-    DiagramStep M (Levy.poset hk hr ho.continuum.1) (cutoff κ ∘ v) (surviving κ v e) := by
+    DiagramStep M (Collapse.poset hk hr ho.continuum.1) (cutoff κ ∘ v) (surviving κ v e) := by
   refine ⟨ht, fun i => ?_, cutoff_gaps ho hg hr.1.1, fun G hG => ?_⟩
   · rw [Function.comp_apply]
     by_cases hi : v i ∈ κ
@@ -42,8 +42,8 @@ theorem Levy.diagramStep (ht : HasTables M.carrier) (ho : ExactIn M.carrier v) (
       exact entry_cardinal ho i
     · rw [cutoff_of_notMem hi]
       exact ⟨hk, hr.1⟩
-  · let P := Levy.poset hk hr ho.continuum.1
-    obtain ⟨h, _, hi⟩ := Levy.result hk hr ho.continuum.1 hG
+  · let P := Collapse.poset hk hr ho.continuum.1
+    obtain ⟨h, _, hi⟩ := Collapse.result hk hr ho.continuum.1 hG
     have hv := h.scale hr.1 hw ho hg hi
     refine ⟨⟨h.subset, fun hs => ?_⟩, hv⟩
     have hp : PatternIn (M.extend P hG).carrier (surviving κ v e) :=
@@ -61,9 +61,9 @@ theorem initial_step (ht : HasTables M.carrier) (ho : ExactIn M.carrier v) (hg :
         DiagramStep M P (cutoff κ ∘ v) (initial e n) ∧
         ∀ G, ∀ hG : IsGeneric P G, ShortSequences M.carrier (M.extend P hG).carrier κ := by
   obtain ⟨κ, hk, hr, hw, he⟩ := exists_cutoff ho hg n
-  have hc := Levy.closed hk hr ho.continuum.1
+  have hc := Collapse.closed hk hr ho.continuum.1
   rw [← he] at hne ⊢
-  exact ⟨κ, hk, hr, hw, _, hc, Levy.diagramStep ht ho hg hk hr hw hne,
+  exact ⟨κ, hk, hr, hw, _, hc, collapse_diagramStep ht ho hg hk hr hw hne,
     fun _ hG => hc.sequences hk hr.1.1 hG⟩
 
 /-- The result as an arrow from any suitable ground, retaining the poset
@@ -87,10 +87,10 @@ theorem initial_builds (e : Pattern 4) (n : ℕ) (hne : initial e n ≠ e) :
   intro M hp
   obtain ⟨v, ho, hg⟩ := hp
   obtain ⟨κ, hk, hr, hw, he⟩ := exists_cutoff ho hg n
-  apply CTM.Next.of_change M (Levy.poset hk hr ho.continuum.1)
+  apply CTM.Next.of_change M (Collapse.poset hk hr ho.continuum.1)
     (fun h => hne (h.unique ⟨v, ho, hg⟩))
   intro G hG
-  obtain ⟨h, _, hi⟩ := Levy.result hk hr ho.continuum.1 hG
+  obtain ⟨h, _, hi⟩ := Collapse.result hk hr ho.continuum.1 hG
   exact he ▸ h.pattern hr.1 hw ho hg hi
 
 end TopologyByExample.Forcing.Reflection

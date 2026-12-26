@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Comparison
-public import TopologyByExample.Forcing.Cichon.Reflector.Localization
+public import TopologyByExample.Forcing.Boolean.Reflector.Localization
 
 /-!
 # When the old completion is still complete

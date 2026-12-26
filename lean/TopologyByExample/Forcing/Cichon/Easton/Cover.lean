@@ -25,7 +25,7 @@ David R. MacIver.
 
 universe u
 
-namespace TopologyByExample.Forcing.Reflection.ShortSequences
+namespace TopologyByExample.Forcing.ShortSequences
 
 open TransitiveModel ZFSet
 
@@ -92,4 +92,4 @@ theorem ground_sequence (h : ShortSequences M.carrier N.carrier κ) (ho : κ.IsO
   exact h.niceSubset hw hp hg hμ (prod_mem hδ hy)
     (hasInjectionIn_prod_of_bounds hm hc hl hδ hy hi hb) hf ht
 
-end TopologyByExample.Forcing.Reflection.ShortSequences
+end TopologyByExample.Forcing.ShortSequences

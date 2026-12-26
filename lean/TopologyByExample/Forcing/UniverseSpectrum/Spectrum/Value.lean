@@ -28,7 +28,7 @@ universe u
 variable {M : CTM.{u}} (v : UniverseProfile) (P : ForcingPoset M.carrier)
   {G : Set ZFSet.{u}} {p : ZFSet.{u}}
 
-/-- The tests in the field order of the existing universe profile. -/
+/-- The tests in the order of the fields of the universe profile. -/
 def requests : List (Joint.Request P) :=
   [Test.ch.request P v.ch, Test.power.request P v.largePower,
    Test.splitting.request P v.smallSplitting, Test.tower.request P v.largeTower,

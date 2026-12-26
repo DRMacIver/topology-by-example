@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.System.Over
+public import TopologyByExample.Forcing.Boolean.Over
 public import TopologyByExample.Forcing.Boolean.Extension
 public import TopologyByExample.Forcing.Boolean.Product.Extension
 

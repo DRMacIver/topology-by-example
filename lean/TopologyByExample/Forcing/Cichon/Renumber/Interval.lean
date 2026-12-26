@@ -80,16 +80,16 @@ theorem IntervalCollapse.minimum (h : IntervalCollapse M Q κ θ) (hg : IsGeneri
 
 /-- A bounded partial function collapse gives this effect at a successor
 cutoff, with just one power hypothesis in its ground. -/
-theorem Levy.interval (hm : μ ∈ M.carrier) (hu : IsCardinalIn M.carrier μ) (hw : omega ⊆ μ)
+theorem collapse_interval (hm : μ ∈ M.carrier) (hu : IsCardinalIn M.carrier μ) (hw : omega ⊆ μ)
     (ht : θ ∈ M.carrier) (hc : IsCardinalIn M.carrier θ) (hl : μ ∈ θ)
     (hp : HasInjectionIn M.carrier (TransitiveModel.funsIn M.carrier μ θ) θ) :
-    let Q := poset (cardSuccIn_mem hm) (isRegularCardinalIn_cardSuccIn hm hu hw).1 ht
+    let Q := Collapse.poset (cardSuccIn_mem hm) (isRegularCardinalIn_cardSuccIn hm hu hw).1 ht
     ClosedBelow Q (cardSuccIn M.carrier μ) ∧ IntervalCollapse M Q (cardSuccIn M.carrier μ) θ := by
   obtain ⟨hr, hx⟩ := isRegularCardinalIn_cardSuccIn hm hu hw
   have hk := cardSuccIn_mem hm
-  have hq := closed hk hr ht
-  have hs := size_successor hm hu hw ht hc hl hp ht (hasInjectionIn_refl ht)
+  have hq := Collapse.closed hk hr ht
+  have hs := Collapse.size_successor hm hu hw ht hc hl hp ht (hasInjectionIn_refl ht)
   exact ⟨hq, ⟨ht, hc, fun _ h => hc.1.isTransitive _ hl (hw h), hs⟩,
-    hk, hr.1, hx, fun _ hg => hq.sequences hk hr.1.1 hg, fun _ hg => injection hk hr ht hg⟩
+    hk, hr.1, hx, fun _ hg => hq.sequences hk hr.1.1 hg, fun _ hg => Collapse.injection hk hr ht hg⟩
 
 end TopologyByExample.Forcing.Reflection

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Algebra.Cones
-public import TopologyByExample.Forcing.Cichon.Ambient.Recovery
+public import TopologyByExample.Forcing.Boolean.Algebra.ConeNaturality
 public import Mathlib.CategoryTheory.Adjunction.Reflective
 
 /-!

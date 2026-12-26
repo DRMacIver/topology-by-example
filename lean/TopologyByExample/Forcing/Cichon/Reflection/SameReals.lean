@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cichon.Families.Continuum
 public import TopologyByExample.Forcing.Cichon.Families.IdealDefs
+public import TopologyByExample.Forcing.Collapse.ShortSequences
 public import TopologyByExample.Forcing.Layer017
 
 /-!
@@ -47,6 +48,12 @@ theorem of_sigma_closed (M : CTM.{u}) {P : ForcingPoset M.carrier}
   ⟨subset_genericExtension P hg.one_mem, fun _ hf =>
     sigmaClosed_no_new_omega_seq M P hp hg TransitiveModel.omega_mem
       (mem_omegaFunsIn.mp hf).1 (mem_omegaFunsIn.mp hf).2⟩
+
+/-- An extension with no new sequences of length `ω` has the same reals. -/
+theorem _root_.TopologyByExample.Forcing.ShortSequences.reals {κ : ZFSet.{u}}
+    (h : ShortSequences M N κ) (hw : omega ∈ κ) : SameReals M N :=
+  ⟨h.subset, fun _ hf => h.mem hw TransitiveModel.omega_mem
+    (mem_omegaFunsIn.mp hf).1 (mem_omegaFunsIn.mp hf).2⟩
 
 theorem space (h : SameReals M N) : omegaFunsIn M = omegaFunsIn N :=
   ZFSet.ext fun f =>

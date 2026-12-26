@@ -23,10 +23,8 @@ import TopologyByExample.Forcing.Universe.Splitting
 Vary the splitting and bounding numbers using Mathias forcing or the forcing with big
 families. Cofinally many Cohen stages raise the covering number.
 
-This file adapts proofs by Claude (Anthropic's AI model) in
-`Forcing.ProperModels` (Cohen, Mathias and big families) and `FilterMiller.SouslinFree`.
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

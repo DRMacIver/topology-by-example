@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Internal
-public import TopologyByExample.Forcing.Cichon.Preparation.Layout
+public import TopologyByExample.Forcing.Boolean.Label.Step
 
 /-!
 # Boolean orders with labels from the ground

@@ -26,11 +26,8 @@ With a tree we can use the usual power collapse after adding the reals. Without
 a tree we have two cardinal choices for the random forcing. A cardinal of
 cofinality `ω₁` with `κ^ω = κ` gives a continuum with larger `ℵ₁`-power.
 
-This file adapts proofs by Claude (Anthropic's AI model) in
-`Forcing.RandomSouslin.Models`, `Forcing.RandomSouslin.Bounding.Models` and
-`Forcing.RandomExtension.Model`.
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

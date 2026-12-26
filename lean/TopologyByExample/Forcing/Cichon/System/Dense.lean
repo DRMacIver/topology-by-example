@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.System.Diagram
+public import TopologyByExample.Forcing.Boolean.Joint.ForcingDiagram
 
 /-!
 # Changing presentations throughout a diagram

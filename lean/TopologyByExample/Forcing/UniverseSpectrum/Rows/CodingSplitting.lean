@@ -26,11 +26,8 @@ A splitting poset is used at the coding stages. On the other stages Miller
 forcing leaves a small splitting family and finite-norm forcing adds unsplit
 reals. A separate choice determines whether to include the tree stages.
 
-This file adapts proofs by Claude (Anthropic's AI model) in
-`Forcing.CreatureModel.Model`, `Forcing.FiniteNorm.AlternateModel` and
-`Forcing.FiniteNorm.Instance`.
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section
