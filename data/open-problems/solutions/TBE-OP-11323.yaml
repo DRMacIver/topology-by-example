@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11323
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11323
+points: 10
+notes: >-
+  Every Hausdorff subspace of the coherent trace space is countable. At each stage
+  choose one witnessing ordinal for each trace and value bound for which low-entry
+  containment can fail. Enlarge the initial segment to include the witnesses and iterate
+  countably often. Points with equal trace on the resulting segment have no disjoint
+  neighbourhoods. The whole space is uncountable, has Gδ points and is ω-Rothberger. Gδ
+  points imply T₁, so every zero-dimensional subspace is Hausdorff and hence countable.

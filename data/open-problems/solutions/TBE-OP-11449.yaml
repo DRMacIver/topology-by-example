@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11449
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11449
+points: 10
+notes: >-
+  Give the marked graphs of coherent finite-to-one functions on the countable ordinals a
+  topology restricting their low entries. The space has Gδ points and is ω-Rothberger by
+  countability of traces on initial segments and a diagonal choice of bounds.
+  Multiplying by the countably infinite cofinite space preserves both properties and
+  produces uncountably many disjoint connected fibres.

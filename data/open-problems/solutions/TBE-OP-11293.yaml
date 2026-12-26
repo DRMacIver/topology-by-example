@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11293
+resolution: consistent
+side: consistent
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11293_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Under CH take a generic Luzin set times the countably infinite cofinite space. The
+  product is ω-Rothberger, hence Rothberger, and both factors have Gδ diagonals. No
+  countable set can meet every connected fibre. The ZFC question remains open.
