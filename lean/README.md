@@ -159,6 +159,10 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Operators/FunctionallyCountable*` treats quotient maps, sums, powers
   and indiscrete fibres. `Theorems/StrategicMengerHurewicz` obtains the
   Hurewicz property from a winning strategy for the second player.
+  `Theorems/SingletonSaturations` connects almost P-spaces with the
+  interiors of singleton saturations. `Operators/CopiesDensity`,
+  `CocountableDensity`, `VolterraCopies` and `VolterraCocountable` treat
+  dense families of clopen copies and co-countable extensions.
   `Theorems/VolterraSpaces`, `LocalVolterra` and `VolterraInducing` study
   intersections of dense Gδ sets, almost P-spaces and the two Volterra
   properties. The `Operators/Volterra*` modules treat sums, products, powers,
@@ -177,7 +181,9 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   the countable chain condition, the Lindelöf property or σ-compactness.
   `Cardinals/LocalDegrees`, `LocalKNetworks` and `Theorems/LocalToGlobal`
   bound the corresponding global invariants by the Lindelöf degree
-  or the weak Lindelöf degree. `Theorems/LocalPowerRetracts` proves
+  or the weak Lindelöf degree. `Theorems/LocalBaseCriteria` treats chart
+  domains and partition topologies. `Cardinals/LocalTightness` reduces
+  tightness bounds to neighbourhoods. `Theorems/LocalPowerRetracts` proves
   that the local conditions are global in countable powers.
   `Theorems/StrongFrechetUrysohn` and `FrechetAlpha` characterise the strong
   and strict Fréchet–Urysohn properties by sequence selection. `FrechetCompact`,
@@ -202,7 +208,13 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Theorems/CountableProductCompactness` and `ClosureCoverShrinkings`
   treat compact boxes and closure covers. `Operators/HClosedEnvelopeLevels`,
   `HClosedEnvelopeCountableType` and `CofiniteRowCompactness` apply these
-  ideas to extensions.
+  ideas to extensions. `Theorems/CompactCharacterLocalBases` and
+  `CompactCharacterSigmaBases` treat countable type via local bases.
+  `Spaces/CantorTailFibres`, `UpperLexChain`, `UpperLexConnectedness`
+  and `Operators/PrivateCocountableExtension*` give further examples.
+  `Theorems/QuasiHClosedCutPoints` excludes cut-point spaces, and
+  `Spaces/CantorTraceRemainder` describes the discrete complement and
+  the failure of weak Volterra in the refined Cantor space.
   At cardinality ℵ₁, `Theorems/CompactlyGeneratedAlephOne` and `Theorems/PseudoradialKC`
   prove pseudoradiality from two compactness tests. `Theorems/CountableBoxes`,
   `Theorems/SemiHausdorffOrbits` and `Theorems/OrbitCcc` bound the size or density

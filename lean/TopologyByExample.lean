@@ -100,6 +100,7 @@ public import TopologyByExample.Cardinals.LeafBundle002
 public import TopologyByExample.Cardinals.LeafBundle003
 public import TopologyByExample.Cardinals.LocalDegrees
 public import TopologyByExample.Cardinals.LocalKNetworks
+public import TopologyByExample.Cardinals.LocalTightness
 public import TopologyByExample.Cardinals.LocallyFiniteDegrees
 public import TopologyByExample.Cardinals.LocallyFinitePiBases
 public import TopologyByExample.Cardinals.MapMonotonicity
@@ -1373,6 +1374,7 @@ public import TopologyByExample.Operators.ClosedPointBounds
 public import TopologyByExample.Operators.ClosureCoverExtensions
 public import TopologyByExample.Operators.ClosureCoverFibres
 public import TopologyByExample.Operators.CocountableCoarsening
+public import TopologyByExample.Operators.CocountableDensity
 public import TopologyByExample.Operators.CocountableExtension
 public import TopologyByExample.Operators.CocountableExtensionGames
 public import TopologyByExample.Operators.CocountableRefinement
@@ -1393,6 +1395,7 @@ public import TopologyByExample.Operators.ConnectorTopology
 public import TopologyByExample.Operators.ColimitPower
 public import TopologyByExample.Operators.CompactChain
 public import TopologyByExample.Operators.CompactEnds
+public import TopologyByExample.Operators.CopiesDensity
 public import TopologyByExample.Operators.CoreExtensionTransfers
 public import TopologyByExample.Operators.CoreOnePointTransfers
 public import TopologyByExample.Operators.CorePowerTransfers
@@ -1450,6 +1453,8 @@ public import TopologyByExample.Operators.PairSelection
 public import TopologyByExample.Operators.PathlessCircleCone
 public import TopologyByExample.Operators.PointBlowUp
 public import TopologyByExample.Operators.PointwiseFunctionSpace
+public import TopologyByExample.Operators.PrivateCocountableExtensionCountableType
+public import TopologyByExample.Operators.PrivateCocountableExtensionNormal
 public import TopologyByExample.Operators.PrivateSequenceDensity
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
@@ -1484,9 +1489,13 @@ public import TopologyByExample.Operators.SumWellBased
 public import TopologyByExample.Operators.TiltedKnasterBouquet
 public import TopologyByExample.Operators.TwoPoleTransfers
 public import TopologyByExample.Operators.UniformAttachment
+public import TopologyByExample.Operators.VolterraCocountable
+public import TopologyByExample.Operators.VolterraCopies
 public import TopologyByExample.Operators.VolterraExtensions
 public import TopologyByExample.Operators.VolterraFibres
+public import TopologyByExample.Operators.VolterraLeaves
 public import TopologyByExample.Operators.VolterraOnePoint
+public import TopologyByExample.Operators.VolterraPrivateSequences
 public import TopologyByExample.Operators.VolterraProducts
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeAt
@@ -1624,8 +1633,10 @@ public import TopologyByExample.Spaces.BranchLimits
 public import TopologyByExample.Spaces.BranchingSequences
 public import TopologyByExample.Spaces.BrianStackValues
 public import TopologyByExample.Spaces.CHBouquetValues
+public import TopologyByExample.Spaces.CantorTailFibres
 public import TopologyByExample.Spaces.CantorTraceCountability
 public import TopologyByExample.Spaces.CantorTraceRefinement
+public import TopologyByExample.Spaces.CantorTraceRemainder
 public import TopologyByExample.Spaces.Clouds
 public import TopologyByExample.Spaces.CofiniteDescendingCircles
 public import TopologyByExample.Spaces.DiamondFanProperties
@@ -1710,6 +1721,8 @@ public import TopologyByExample.Spaces.StrataProducts
 public import TopologyByExample.Spaces.StratifiedStrip
 public import TopologyByExample.Spaces.SwingleValues
 public import TopologyByExample.Spaces.UncountableStrata
+public import TopologyByExample.Spaces.UpperLexChain
+public import TopologyByExample.Spaces.UpperLexConnectedness
 public import TopologyByExample.Spaces.UpperLexSegment
 public import TopologyByExample.Spaces.VaughanChainValues
 public import TopologyByExample.Spaces.Wallace.CyclicPackage
@@ -1741,8 +1754,10 @@ public import TopologyByExample.Theorems.ClosureCovers
 public import TopologyByExample.Theorems.CompactCharacterCoherence
 public import TopologyByExample.Theorems.CompactCharacterDevelopments
 public import TopologyByExample.Theorems.CompactCharacterLift
+public import TopologyByExample.Theorems.CompactCharacterLocalBases
 public import TopologyByExample.Theorems.CompactCharacterPSpace
 public import TopologyByExample.Theorems.CompactCharacterRemainder
+public import TopologyByExample.Theorems.CompactCharacterSigmaBases
 public import TopologyByExample.Theorems.CompactInteriorSeparation
 public import TopologyByExample.Theorems.CompactLayers
 public import TopologyByExample.Theorems.CompactOuterCharacter
@@ -1816,6 +1831,7 @@ public import TopologyByExample.Theorems.LayerBases
 public import TopologyByExample.Theorems.LayerOrders
 public import TopologyByExample.Theorems.LayerSelection
 public import TopologyByExample.Theorems.LayeredTopology
+public import TopologyByExample.Theorems.LocalBaseCriteria
 public import TopologyByExample.Theorems.LocalCountability
 public import TopologyByExample.Theorems.LocalCountabilityImplications
 public import TopologyByExample.Theorems.LocalCountabilityMaps
@@ -2867,6 +2883,7 @@ public import TopologyByExample.Theorems.PaintedLeaves
 public import TopologyByExample.Theorems.DoorSymmetry
 public import TopologyByExample.Theorems.PseudoradialKC
 public import TopologyByExample.Theorems.CompactlyGeneratedAlephOne
+public import TopologyByExample.Theorems.QuasiHClosedCutPoints
 public import TopologyByExample.Theorems.QuasiHClosedProducts
 public import TopologyByExample.Theorems.QuasiRegular
 public import TopologyByExample.Theorems.QuasiRegularIsolated
@@ -2887,6 +2904,7 @@ public import TopologyByExample.Theorems.SigmaCompactTotallySeparated
 public import TopologyByExample.Theorems.SigmaLocallyFinitePiBase
 public import TopologyByExample.Theorems.SigmaPowers
 public import TopologyByExample.Theorems.SineInsertionFixedPoints
+public import TopologyByExample.Theorems.SingletonSaturations
 public import TopologyByExample.Theorems.SpaceStrata
 public import TopologyByExample.Theorems.StabilizerEvaluation
 public import TopologyByExample.Theorems.StabilizerTransfers
