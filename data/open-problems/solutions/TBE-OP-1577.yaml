@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1577
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BooleanGridRepresentations.op1577
+notes: >-
+  The completion of a countable Boolean group provides a Polish
+  counterexample. Weighted chain and antichain relations separate a
+  marker from zero, yet all strongly continuous isometric actions on
+  reflexive spaces kill it by the weak limit permutation argument.
+  The equivalent formulation in TBE-OP-1878 fails too.

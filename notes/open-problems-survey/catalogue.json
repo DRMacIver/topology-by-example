@@ -47969,7 +47969,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 6.10, p. 292",
       "axioms_or_forcing_note": "ZFC question; Ferri-Galindo proved c_0 is not reflexively representable as an embedding yet admits a continuous injective reflexive representation, whereas 2-step nilpotent H(c_0) does not (Theorem 6.11).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Disproved. A Polish Boolean group has a nonidentity element in the kernel of every strongly continuous linear isometric representation on a reflexive space. A tree of copies of the same construction gives even a nontrivial Polish Boolean group with only trivial such representations.",
       "rank": 1577,
       "id": "TBE-OP-1577"
     },
@@ -56473,7 +56473,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Glasner & Megrelishvili, Representations of Dynamical Systems on Banach Spaces, Question 10.7, p. 457",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Ferri and Galindo showed that c_0 is not reflexively representable as an embedding yet still admits a continuous injective reflexive representation; the general abelian case remains open.",
+      "status_notes": "Disproved via the equivalence with TBE-OP-1577. Already a Polish Boolean group can have a nontrivial common kernel for all its strongly continuous reflexive representations.",
       "rank": 1878,
       "id": "TBE-OP-1878"
     },
