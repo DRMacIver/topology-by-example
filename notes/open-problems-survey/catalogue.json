@@ -141358,7 +141358,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 2.5, p. 424 (almost-transitive follow-up per Pestov 2017, §6.5)",
       "axioms_or_forcing_note": "ZFC open; proved for Hilbert spaces by Stoyanov. Explicitly proposed as the adjusted form of Question 2.5 by V. Pestov (Adv. Math. 311 (2017), arXiv:1601.03084, §6.5), with L^p([0, 1]) (1 < p < ∞, p ≠ 2) as a key test case.",
-      "status_notes": "Follow-up to TBE-OP-2409 adding Pestov's dense-orbit (almost transitive) hypothesis after TBE-OP-2409 as printed was refuted via non-transitive norms (Jarosz's theorem / ℝ × ℓ² with max norm).",
+      "status_notes": "Disproved. In the completion of the periodic sequences with the fourth-power mean norm a constant unit vector has dense orbit. The norm of the sum with that vector has no weak-ball extension, as two weakly null unit sequences give different limits. See TBE-OP-4950 for the transitive case.",
       "lean_name": "TopologyByExample.OpenProblems.Opit2Ch38To55.MegrelishviliAlmostTransitiveReflexiveSphereMaximalCompactificationWeakBall",
       "lean_line": 2663,
       "rank": 4902,
@@ -141391,7 +141391,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 2.5, p. 424 (transitive-sphere follow-up)",
       "axioms_or_forcing_note": "ZFC open; implied by an affirmative answer to Mazur's rotation problem via Stoyanov's theorem for Hilbert spaces.",
-      "status_notes": "Transitive-action follow-up to TBE-OP-2409 (stronger hypothesis than TBE-OP-4949), avoiding the non-transitive counterexamples to TBE-OP-2409 as printed.",
+      "status_notes": "Equivalent in ZFC to the reflexive case of Mazur’s rotation problem. For each separable reflexive real space with a transitive sphere, even weak-ball extendability of the distances to fixed ambient points forces the parallelogram identity. Conversely the full extension property holds for Hilbert spheres in every dimension. The universal statement remains undecided. See TopologyByExample.OpenProblems.Solutions.TbeOp4950.iff_reflexiveRotation.",
       "lean_name": "TopologyByExample.OpenProblems.Opit2Ch38To55.MegrelishviliTransitiveReflexiveSphereMaximalCompactificationWeakBall",
       "lean_line": 2687,
       "rank": 4903
