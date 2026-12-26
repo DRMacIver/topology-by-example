@@ -2648,6 +2648,9 @@ def compile_kb(
             "is_induced": False,
         })
 
+    def transfer_literals(clause):
+        return [{"role": role, "property": prop, "positive": pos} for role, prop, pos in clause]
+
     transfers = []
     for th in content.theorems.values():
         if th.kind != "transfer" or th.status not in allowed_statuses or not th.operator:
@@ -2674,13 +2677,21 @@ def compile_kb(
             cl_conds = th.clause_conditions(cl)
             cl_lean = fwd_expr if (idx == 0 and fwd_expr) else proof_expr
             clauses.append({
-                "literals": [
-                    {"role": role, "property": prop, "positive": pos}
-                    for role, prop, pos in cl
-                ],
+                "literals": transfer_literals(cl),
                 "conditions": [[role or "result", cid] for role, cid in cl_conds],
                 "lean": cl_lean,
             })
+        # The SAT clauses include exchanged consequences and can absorb
+        # asymmetric conditions into literals. Lean proves the original law.
+        exchange = None
+        if th.stated is not None:
+            if not op.exchange:
+                raise ValueError(f"Missing argument exchange for {th.id}")
+            exchange = {
+                "lean": op.exchange,
+                "conditions": [[role or "result", cid] for role, cid in th.stated_conditions],
+                "clauses": [{"literals": transfer_literals(cl)} for cl in th.stated_clauses],
+            }
         transfers.append({
             "id": th.id,
             "name": th.name,
@@ -2690,11 +2701,13 @@ def compile_kb(
             "rule_property": th.rule_property,
             "conditions": [[role or "result", cid] for role, cid in th.conditions],
             "clauses": clauses,
+            **({"exchange": exchange} if exchange else {}),
             "lean": th.lean,
             "lean_proof": th.lean_proof,
             "lean_expr": proof_expr,
             "forward_lean_expr": fwd_expr,
-            "lean_modules": _mods_for(proof_expr + " " + (fwd_expr or "") + " " + op.lean),
+            "lean_modules": _mods_for(" ".join((proof_expr, fwd_expr or "", op.lean,
+                                                 op.exchange if exchange else ""))),
         })
 
     characterisations = []

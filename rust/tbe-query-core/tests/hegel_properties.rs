@@ -1908,6 +1908,59 @@ fn homeomorphisms_from_closed_dense_embeddings_are_derived() {
     verify_batch(&proofs);
 }
 
+/// Search uses the consequences for both orders of a binary operator. The
+/// original proof only supplies the stated order, with its own conditions.
+#[test]
+fn exchanged_transfers_replay_the_stated_law() {
+    let mut kb = load_engine().index.kb.clone();
+    kb.implications.clear();
+    kb.cardinal_bridges.clear();
+    let laws = [
+        (
+            "product-baire-transfers",
+            "~empty-space-property(x) & ~empty-space-property(y) & baire(y) & locally-compact(x) & well-filtered(x)",
+            "baire(product(x,y))",
+        ),
+        (
+            "p-space-lindelof-product",
+            "lindelof(x) & lindelof(y) & p-space(y)",
+            "lindelof(product(x,y))",
+        ),
+        (
+            "product-connected-fibre-action",
+            "~empty-space-property(x) & ~empty-space-property(y) & connected(x) & totally-disconnected(y) & homogeneous(product(x,y))",
+            "homogeneous(y)",
+        ),
+        (
+            "sum-connected-homogeneous-compact-not-linearly-orderable",
+            "~empty-space-property(x) & connected(y) & homogeneous(y) & compact(x) & linearly-orderable(sum(x,y))",
+            "compact(y)",
+        ),
+        (
+            "sum-ctd-hfpp-left",
+            "~empty-space-property(x) & ~subsingleton(y) & connected(y) & totally-disconnected(x) & homeomorphism-fixed-point-property(y)",
+            "homeomorphism-fixed-point-property(sum(x,y))",
+        ),
+        (
+            "wedge-locally-compact-summand",
+            "has-closed-point(x) & has-closed-point(y) & locally-compact(y) & nondegenerate(y)",
+            "~nowhere-locally-compact(wedge(x,y))",
+        ),
+    ];
+    kb.transfers
+        .retain(|t| laws.iter().any(|(id, _, _)| t.id == *id));
+    let engine = QueryEngine::from_kb(kb);
+    let mut proofs = Vec::new();
+    for (id, premise, goal) in laws {
+        let query = format!("forall(x,y, ({premise}) -> {goal})");
+        let proof = positive_proof(&engine, &query);
+        assert!(proof.cited_theorems.iter().any(|t| t == id), "{query}");
+        assert!(proof.lean.contains("_tr_swap"), "{query}");
+        proofs.push((query, proof.lean));
+    }
+    verify_batch(&proofs);
+}
+
 /// Every embedding transfer applies to its stated range and endpoint hypotheses.
 #[test]
 fn every_subspace_transfer_compiles() {

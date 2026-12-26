@@ -279,6 +279,15 @@ pub struct TransferClause {
     pub lean: Option<String>,
 }
 
+/// An exchangeable binary law before adding the consequences for reversed
+/// operands. The homeomorphism is supplied by the operator.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TransferExchange {
+    pub lean: String,
+    pub conditions: Vec<(String, String)>,
+    pub clauses: Vec<TransferClause>,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TransferDef {
     pub id: String,
@@ -293,6 +302,8 @@ pub struct TransferDef {
     #[serde(default)]
     pub conditions: Vec<(String, String)>,
     pub clauses: Vec<TransferClause>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub exchange: Option<TransferExchange>,
     pub lean: Option<String>,
     pub lean_proof: Option<String>,
     #[serde(default)]

@@ -9,7 +9,7 @@ use crate::ast::{
 };
 use crate::cardinal::{ArithLaw, CardReason, CardTerm, CARD_FUNCS};
 use crate::env::{ClauseLabel, Contradiction, PowerEquivKind};
-use crate::kb::{CardinalRuleDef, ImplicationDef, KbIndex};
+use crate::kb::{CardinalRuleDef, ImplicationDef, KbIndex, TransferExchange};
 use crate::maps::{MapDeriv, MapGoal, MapShape, ReplayedMap, SpaceGuard};
 use crate::parser::{
     subst_card_formula, subst_family_const_formula, subst_nat_formula, subst_space_formula,
@@ -751,7 +751,11 @@ pub fn proof_from_contradiction(
                             let mut cond_parts = Vec::new();
                             let mut cond_names = Vec::new();
                             let mut cond_insts = Vec::new();
-                            for (i, (role, cid)) in th.conditions.iter().enumerate() {
+                            let (conditions, clauses) = match &th.exchange {
+                                Some(e) => (&e.conditions, &e.clauses),
+                                None => (&th.conditions, &th.clauses),
+                            };
+                            for (i, (role, cid)) in conditions.iter().enumerate() {
                                 let target_v = if role == "result" {
                                     res_tmpl.as_str()
                                 } else if let Some(rest) = role.strip_prefix("arg") {
@@ -805,7 +809,7 @@ pub fn proof_from_contradiction(
                                 }
                                 _ => {
                                     let mut parts = Vec::new();
-                                    for cl in &th.clauses {
+                                    for cl in clauses {
                                         let mut negs = Vec::new();
                                         let mut poss = Vec::new();
                                         for lit in &cl.literals {
@@ -877,6 +881,16 @@ pub fn proof_from_contradiction(
                                 app.push_str(&format!(" ({}) inferInstance", render_space_lean(ae, kb)));
                             }
                             lean_lines.push(format!("have _tr{k} := {app}"));
+                            if let Some(exchange) = &th.exchange {
+                                lean_lines.extend(exchange_lean_lines(
+                                    k,
+                                    kb,
+                                    exchange,
+                                    arg_exprs,
+                                    op_tmpl,
+                                    &mut imports,
+                                ));
+                            }
                             lean_lines.push(format!("clear _tr_gen{k}"));
 
                             // If forward_lean_expr exists (for `iff-all` with side conditions), also emit unconditional forward direction!
@@ -1539,6 +1553,72 @@ pub fn proof_from_contradiction(
         cited_spaces: cited_spaces.into_iter().collect(),
         imports: imports.into_iter().collect(),
     }
+}
+
+/// Apply the stated theorem in the other order and transport the properties
+/// of the result along the operator's homeomorphism. Each application keeps
+/// its own side conditions, including those on just one of the operands.
+fn exchange_lean_lines(
+    k: usize,
+    kb: &KbIndex,
+    exchange: &TransferExchange,
+    args: &[SpaceExpr],
+    template: &str,
+    imports: &mut BTreeSet<String>,
+) -> Vec<String> {
+    let [x, y] = args else { return Vec::new() };
+    let x = format!("({})", render_space_lean(x, kb));
+    let y = format!("({})", render_space_lean(y, kb));
+    let left = template.replace("{arg1}", &x).replace("{arg2}", &y);
+    let right = template.replace("{arg1}", &y).replace("{arg2}", &x);
+    let mut lines = vec![
+        format!("have _tr_swap{k} := @_tr_gen{k} {y} inferInstance {x} inferInstance"),
+        format!(
+            "obtain ⟨_ex{k}⟩ : Nonempty (({left}) ≃ₜ ({right})) := {}",
+            exchange.lean
+        ),
+    ];
+    let props: BTreeSet<_> = exchange
+        .clauses
+        .iter()
+        .flat_map(|cl| &cl.literals)
+        .filter(|lit| lit.role == "result")
+        .map(|lit| &lit.property)
+        .collect();
+    for (i, p) in props.into_iter().enumerate() {
+        if let Some(&pi) = kb.prop_idx.get(p) {
+            let prop = &kb.kb.properties[pi];
+            if let Some(inv) = &prop.lean_invariant {
+                imports.extend(prop.lean_modules.iter().cloned());
+                lines.push(format!(
+                    "have _tr_inv{k}_{i} : ({}) ↔ ({}) := {inv} _ex{k}",
+                    prop_lean_at(kb, p, &left, true),
+                    prop_lean_at(kb, p, &right, true),
+                ));
+            }
+        }
+    }
+    // The content loader folds asymmetric side conditions into property
+    // literals before exchanging them. Expose those equivalences to Lean.
+    for (cid, prop, lemma) in [
+        ("nonempty", "empty-space-property", "not_isEmpty_iff"),
+        (
+            "nontrivial",
+            "subsingleton",
+            "not_subsingleton_iff_nontrivial",
+        ),
+    ] {
+        if exchange.conditions.iter().any(|(_, c)| c == cid) {
+            for (i, arg) in [&x, &y].into_iter().enumerate() {
+                lines.push(format!(
+                    "have _tr_{cid}{k}_{i} : ({}) ↔ ({}) := {lemma}",
+                    prop_lean_at(kb, prop, arg, false),
+                    cond_lean_at(kb, cid, arg),
+                ));
+            }
+        }
+    }
+    lines
 }
 
 fn render_axiom_lit_lean(ax: &str, kb: &KbIndex) -> String {

@@ -1466,6 +1466,7 @@ mod tests {
                 lean: Some(format!("{op}_{needs}")),
                 lean_proof: None,
                 lean_expr: None,
+                exchange: None,
                 forward_lean_expr: None,
                 lean_modules: vec![],
                 hypothetical: false,
