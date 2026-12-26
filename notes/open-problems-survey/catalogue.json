@@ -17325,8 +17325,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Ch. 5 (Heath, Exactly k-to-1 Maps), Question 7, p. 92",
-      "axioms_or_forcing_note": "ZFC open problem; Mioduszewski proved the Knaster buckethandle admits no 2-to-1 map, while Lewis constructed a decomposable arc-like continuum admitting one.",
-      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by J. Krzempek, An exactly two-to-one map from an indecomposable chainable continuum, Bull. Polish Acad. Sci. Math. 52 (2004), no. 3, 335-339, DOI 10.4064/ba52-3-13; Example 2, pp. 336-337 (free CC-BY PDF from impan.pl, product 85557); full text audited; not yet formalised here.",
+      "axioms_or_forcing_note": "Proved in ZFC.",
+      "status_notes": "Krzempek, An exactly two-to-one map from an indecomposable chainable continuum, Bull. Polish Acad. Sci. Math. 52 (2004), 335–339, Example 2, doi 10.4064/ba52-3-13, answers Heath affirmatively. The formal construction uses odd cosine folds and the full three-branch tent map, and checks the fibres at the endpoints separately.",
       "rank": 495,
       "id": "TBE-OP-0495"
     },
