@@ -13,12 +13,12 @@ public import TopologyByExample.Forcing.CaptureSmall.StagePools
 
 The pool read at a row uses only the guessed order and the number
 assigned to the current stage. When the relations are correct it
-agrees with the pool obtained by restricting to the stages in the
-elementary model. The computation does not need the model as a
+excludes exactly the tags of the earlier stages in the elementary
+model. The computation does not need the model as a
 parameter.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -32,24 +32,25 @@ open TransitiveModel CaptureVertices Germ DiamondTable
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
   {S w e d p b i δ α β A : ZFSet.{u}}
 
-/-- Base variables and all variables tagged using a number in the
-predicted upper interval. -/
-def predictedPool (S w d p δ α : ZFSet.{u}) := ZFSet.sep (fun z ↦ z ∈ ZFSet.omega ∨
-  ∃ β ∈ δ, later d p δ α β ∧ ∃ g ∈ S, HasTag (ZFSet.pair (apply w β) g) z) S
+/-- Variables without any tag using a number in the predicted lower interval. -/
+def predictedPool (S w d p δ α : ZFSet.{u}) := ZFSet.sep (fun z ↦
+  ∀ β ∈ δ, later d p δ β β → ¬ later d p δ α β →
+    ∀ g ∈ S, ¬ HasTag (ZFSet.pair (apply w β) g) z) S
 
 theorem Compression.pool (h : Compression d p b δ e A) (hi : i ∈ A) :
-    predictedPool S w d p δ (apply e i) = stagePool S w e A i := by
+    predictedPool S w d p δ (apply e i) = FreshPool S w e (A ∩ i) := by
   ext z
-  rw [predictedPool, ZFSet.mem_sep, stagePool, mem_tagPool]
-  refine and_congr_right fun _ ↦ or_congr_right ?_
-  constructor
-  · rintro ⟨β, hb, he, ht⟩
-    obtain ⟨l, hl, hn, rfl⟩ := (h.interval _ hi _ hb).mp he
-    exact ⟨_, ZFSet.mem_sdiff.mpr ⟨hl, hn⟩, ht⟩
-  rintro ⟨l, hl, ht⟩
-  obtain ⟨hl, hn⟩ := ZFSet.mem_sdiff.mp hl
-  have hr := h.range _ hl
-  exact ⟨_, hr, (h.interval _ hi _ hr).mpr ⟨l, hl, hn, rfl⟩, ht⟩
+  rw [predictedPool, ZFSet.mem_sep, mem_freshPool]
+  refine and_congr_right fun _ ↦ ⟨fun hz l hl ↦ ?_, fun hz β hb he hn ↦ ?_⟩
+  · obtain ⟨hl, hli⟩ := ZFSet.mem_inter.mp hl
+    have hr := h.range _ hl
+    refine hz _ hr ((h.interval _ hl _ hr).mpr ⟨l, hl, ZFSet.mem_irrefl _, rfl⟩) fun ht ↦ ?_
+    obtain ⟨k, hk, hki, he⟩ := (h.interval _ hi _ hr).mp ht
+    exact hki (h.inj _ hl _ hk he ▸ hli)
+  obtain ⟨l, hl, rfl⟩ := h.of_later _ hb he
+  refine hz _ (ZFSet.mem_inter.mpr ⟨hl, ?_⟩)
+  by_contra hli
+  exact hn ((h.interval _ hi _ hb).mpr ⟨l, hl, hli, rfl⟩)
 
 /-- Require the prescribed tag exactly when the lookup is unambiguous. -/
 def assigned (d p b i δ α : ZFSet.{u}) :=

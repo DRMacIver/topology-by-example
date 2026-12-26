@@ -43,8 +43,8 @@ structure Projected (c : ExamCodes Q X S T A F) (p : GermMap g T R) (r : ℕ)
   index : ∀ x : P.Generics, ∀ t ∈ S, ∀ i,
     seq (eval S A' x.val) t i = seq (eval S U x.val) t (retain (seq (eval S U x.val) t) i)
   /-- The positions in the monomials are changed accordingly. -/
-  coeff : ∀ x : P.Generics, ∀ t ∈ S, ∀ n s, rowAt P S F' t r x n s =
-    rowAt P S V t r x n (s.image (retain (seq (eval S U x.val) t)))
+  coeff : ∀ x : P.Generics, ∀ t ∈ S, ∀ n s, examRow P S F' t r x n s =
+    examRow P S V t r x n (s.image (retain (seq (eval S U x.val) t)))
 
 /-- Deleting repetitions gives the required projected exam. -/
 theorem RawProjection.first (h : c.RawProjection p r U V)
@@ -62,9 +62,9 @@ theorem RawProjection.first (h : c.RawProjection p r U V)
 /-- The interpreted output has the projected coefficients on actual variable labels. -/
 theorem Projected.projection (h : c.Projected p r U V A' F') {t} (ht : t ∈ S)
     (x : P.Generics) {d : ℕ} {C : ℝ}
-    (hw : ∀ n, ∀ᶠ y in germFilter g x, Weight (rowAt Q S F t r y n) d C) :
-    Nonempty (Projection p x (c.list ht) (rowAt Q S F t r)
-      (h.output.list ht x) (rowAt P S F' t r x)) :=
+    (hw : ∀ n, ∀ᶠ y in germFilter g x, Weight (examRow Q S F t r y n) d C) :
+    Nonempty (Projection p x (c.list ht) (examRow Q S F t r)
+      (h.output.list ht x) (examRow P S F' t r x)) :=
   (h.selected _ ht x).projection (h.index x _ ht) (h.coeff x _ ht) hw
 
 end TopologyByExample.Forcing.CaptureSmall.ExamCodes

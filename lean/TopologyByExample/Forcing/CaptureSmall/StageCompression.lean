@@ -82,6 +82,10 @@ structure Compression (d p b δ e A : ZFSet.{u}) : Prop where
   lookup : ∀ i ∈ A, ∀ α ∈ δ, numbered d p b δ i α ↔ α = apply e i
   /-- The guessed upper interval is exactly the image of the upper interval in A. -/
   interval : ∀ i ∈ A, ∀ β ∈ δ, later d p δ (apply e i) β ↔ ∃ l ∈ A, l ∉ i ∧ β = apply e l
+  /-- The guessed range contains only the numbers of stages in A. -/
+  of_later : ∀ β ∈ δ, later d p δ β β → ∃ l ∈ A, β = apply e l
+  /-- Different stages of A have different numbers. -/
+  inj : ∀ i ∈ A, ∀ l ∈ A, apply e i = apply e l → i = l
 
 namespace StageCodes
 
@@ -153,16 +157,19 @@ theorem guess_cut (hj : j ∈ aleph2In V) (he : e ∈ V) (hi : IsInjection j (al
       obtain rfl := hi.apply_inj ht hi'' heq
       exact h'
     exact fun h' ↦ ⟨i, ht, rfl, h'⟩
-  refine ⟨hu, ?_, hl⟩
+  have hrange (α) (hα : α ∈ δ) (h₁ : later d p δ α α) : ∃ k ∈ K ∩ j, α = apply e k := by
+    obtain ⟨k, hk', rfl, -⟩ := (hR _ hα _ hα).mp h₁
+    exact ⟨k, ZFSet.mem_inter.mpr ⟨(hk.apply_mem_iff he' hi hk').mp
+      (ZFSet.mem_inter.mp hα).1, hk'⟩, rfl⟩
+  refine ⟨hu, ?_, hl, hrange, fun _ h _ h' ↦
+    hi.apply_inj (ZFSet.mem_inter.mp h).2 (ZFSet.mem_inter.mp h').2⟩
   intro i hi' α hα
   constructor
   · rintro ⟨h₁, h₂⟩
-    obtain ⟨k, hk', rfl, -⟩ := (hR _ hα _ hα).mp h₁
-    have hk'' := (hk.apply_mem_iff he' hi hk').mp (ZFSet.mem_inter.mp hα).1
+    obtain ⟨k, hm', rfl⟩ := hrange α hα h₁
     have hsub : K ∩ j ⊆ K ∩ aleph2In V := fun _ hz ↦
       let ⟨h₁, h₂⟩ := ZFSet.mem_inter.mp hz
       ZFSet.mem_inter.mpr ⟨h₁, isOrdinal_aleph2In.isTransitive _ hj h₂⟩
-    have hm' := ZFSet.mem_inter.mpr ⟨hk'', hk'⟩
     have heq := h.separate hk hb (hsub hm') (hsub hi') fun β hβ ↦
       (hbit k hm' β hβ).symm.trans (h₂ β hβ)
     exact congrArg (apply e) heq

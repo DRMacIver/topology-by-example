@@ -42,8 +42,8 @@ structure CaptureSmall.ExamCodes.RawProjection (c : ExamCodes Q X S T A F)
   table : Named P S (tests M.carrier X S) V
   /-- The two interpretations are obtained from the same selection of positions. -/
   selected : ∀ t, ∀ ht : t ∈ S, ∀ x : P.Generics,
-    Walsh.Selected p x (c.list ht) (rowAt Q S F t r)
-      (seq (eval S U x.val) t) (rowAt P S V t r x)
+    Walsh.Selected p x (c.list ht) (examRow Q S F t r)
+      (seq (eval S U x.val) t) (examRow P S V t r x)
 
 namespace CaptureIteration.Plan.LabelPlan
 

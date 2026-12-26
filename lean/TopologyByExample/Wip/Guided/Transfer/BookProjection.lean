@@ -37,7 +37,7 @@ variable {M : CTM.{u}} {C : Plan M.carrier true} {o i j f δ Y E X S A F t : ZFS
 theorem projections (h : Base M.carrier X S) (hsec : Sections M.carrier X)
     (hs : Stored M.carrier S (tests M.carrier X S)) (ht : t ∈ S)
     (ho : ∀ i, D i → o ⊆ i) (he : ∀ i, D i → i ⊆ j)
-    (hw : ∀ y n, Weight (rowAt J.augmented S F t r y n) d b) :
+    (hw : ∀ y n, Weight (examRow J.augmented S F t r y n) d b) :
     (R.data h.mem_S ht).Projected L D d b := by
   have reads {i} (I : C.Iter f i) (hi : D i) : (R.data h.mem_S ht).Reading I Y d b := by
     have hp := R.projected i I (ho _ hi) (he _ hi) (L.projection I J (ho _ hi) (he _ hi) hj)
@@ -45,14 +45,14 @@ theorem projections (h : Base M.carrier X S) (hsec : Sections M.carrier X)
       hp.output.readings h hsec hs (L.alphabet I) ht r, fun x n ↦ ?_⟩
     obtain ⟨p⟩ := R.readsFrom h.mem_S ht (ho _ hi) (he _ hi) hw x
     exact (p.projects n).weight p.reps.distinct.separates (.of_forall fun y ↦ hw y n)
-  exact ⟨ho, fun I hi _ ↦ reads I hi, j, J, hj, c.list ht, rowAt J.augmented S F t r,
+  exact ⟨ho, fun I hi _ ↦ reads I hi, j, J, hj, c.list ht, examRow J.augmented S F t r,
     fun I hi _ ↦ ⟨he _ hi, R.readsFrom h.mem_S ht (ho _ hi) (he _ hi) hw⟩⟩
 
 /-- In addition, each projected row of a uniformly bounded probe remains
 a probe with the same three bounds. -/
 theorem probe (hS : S ∈ M.carrier) (ht : t ∈ S) (ho : o ⊆ i) (h : i ⊆ j)
-    (hw : ∀ y n, Weight (rowAt J.augmented S F t r y n) d b)
-    (hb : ∀ y a, ∀ s : Finset ℕ, ∑ n ∈ s, |rowAt J.augmented S F t r y n a| ≤ B)
+    (hw : ∀ y n, Weight (examRow J.augmented S F t r y n) d b)
+    (hb : ∀ y a, ∀ s : Finset ℕ, ∑ n ∈ s, |examRow J.augmented S F t r y n a| ≤ B)
     (x : I.augmented.Generics) :
     ∃ p : Probe ℕ, p.tests = (R.data hS ht).tests I x ∧
       p.degree = d ∧ p.cost = b ∧ p.budget = B := by
@@ -62,9 +62,9 @@ theorem probe (hS : S ∈ M.carrier) (ht : t ∈ S) (ho : o ⊆ i) (h : i ⊆ j)
 
 /-- The projected score at the top is exactly the original evaluation. -/
 theorem score_top (hS : S ∈ M.carrier) (ht : t ∈ S) (ho : o ⊆ j)
-    (hw : ∀ y n, Weight (rowAt J.augmented S F t r y n) d b)
+    (hw : ∀ y n, Weight (examRow J.augmented S F t r y n) d b)
     (Z : ZFSet.{u}) (n : ℕ) (x : J.augmented.Generics) :
-    (R.data hS ht).scores Z n J x = value (rowAt J.augmented S F t r x n)
+    (R.data hS ht).scores Z n J x = value (examRow J.augmented S F t r x n)
       (signs Z (eval S A x.val) t) := by
   have h : j ⊆ j := fun _ h ↦ h
   obtain ⟨p⟩ := R.readsFrom hS ht ho h hw x

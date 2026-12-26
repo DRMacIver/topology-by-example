@@ -33,7 +33,7 @@ variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {j f : ZFSet.{u}}
   {J : C.Iter f j} {P : ForcingPoset M.carrier} {X S T A F U V t : ZFSet.{u}} {r : ℕ}
 
 /-- The polynomial sequence in the designated row, as a function of the generic point. -/
-def rowAt (P : ForcingPoset M.carrier) (S F t : ZFSet.{u}) (r : ℕ) (y : P.Generics) :=
+def examRow (P : ForcingPoset M.carrier) (S F t : ZFSet.{u}) (r : ℕ) (y : P.Generics) :=
   matrix (exam (eval S F y.val) t) r
 
 /-- Include the significant variables from every column of a given row. -/
@@ -53,7 +53,7 @@ theorem ExamCodes.comparisons (h : ExamCodes P X S T A F) (b : Base M.carrier X 
     (hc : Changed P S (tests M.carrier X S) chooseHeavy r A F U V) (ht : t ∈ S)
     (n : ℕ) (s : Finset ℕ) :
     CutEvents P S V (fun q ↦ ZFSet.pair t (entry (r, n, s) q))
-      (fun y ↦ rowAt P S F t r y n (s.image (selectVar id (rowAt P S F t r y)))) := by
+      (fun y ↦ examRow P S F t r y n (s.image (selectVar id (examRow P S F t r y)))) := by
   let m := language (b.frame hs)
   exact ⟨hc.coefficients, fun q ↦ b.domain.pair ht (m.arg ((r, n, s), q)), fun y q ↦
     hc.coefficients.eval_iff.symm.trans

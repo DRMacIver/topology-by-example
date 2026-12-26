@@ -17,8 +17,8 @@ Read the table of station certificates with the ground numbering of the
 guides. The tag of a guide is the selected stage vertex paired with its
 index vertex. The corresponding labels can be computed by a single formula.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -86,23 +86,23 @@ variable {c} {D : PositiveCone V.carrier c.X n} {I e η Z : ZFSet.{u}}
 law between consecutive pools in the final sign argument. -/
 theorem labelLaw (p : ConeColumn c D i W R) (h : Prefix M V c.X c.S)
     (he : e ∈ M.carrier) (hin : IsInjection I (aleph1In M.carrier) e)
-    (ha : A ∈ M.carrier) (hsub : A ⊆ I) (hi : i ∈ A) (hη : η ∈ aleph1In M.carrier)
+    (hi' : i ∈ M.carrier) (hsub : i ⊆ I) (hi : i ∈ I) (hη : η ∈ aleph1In M.carrier)
     (hz : ∀ F ∈ V.carrier, F ⊆ ZFSet.prod D.poset.P
-      (stagePool c.S c.spec.w e A (insert i i)) → ∀ y ∈ stagePool c.S c.spec.w e A i,
+      (stagePool c.S c.spec.w e (insert i i)) → ∀ y ∈ stagePool c.S c.spec.w e i,
         LabelAt Z η F y ↔ ConeEntry V.carrier D.poset.P c.S (tests V.carrier c.X c.S)
-          (stagePool c.S c.spec.w e A (insert i i)) R c.spec.w e i η F y) :
-    LabelLaw D.poset (stagePool c.S c.spec.w e A (insert i i))
-      (stagePool c.S c.spec.w e A i) (apply W η) Z η := by
+          (stagePool c.S c.spec.w e (insert i i)) R c.spec.w e i η F y) :
+    LabelLaw D.poset (stagePool c.S c.spec.w e (insert i i))
+      (stagePool c.S c.spec.w e i) (apply W η) Z η := by
   obtain ⟨a⟩ := p.station η hη
   have f := h.base.frame h.sections
   have hg := f.vertex (apply_mem_codomain c.spec.distinct.1 hη)
-  have hk := tag.mem f c.spec.distinct hin (hsub hi) hg
-  have hi' := trans ha hi
-  have ht := h.sub (stagePool.mem c.base.mem_S c.spec.vertices he ha (insert_mem hi' hi'))
+  have hk := tag.mem f c.spec.distinct hin hi hg
+  have ht := h.sub (FreshPool.mem c.base.mem_S c.spec.vertices he (insert_mem hi' hi'))
   exact a.labelLaw hk h.base (apply_mem p.mem (h.sub (trans aleph1In_mem hη)))
-    h.sections h.full.ccc h.ch ht (fun _ ht ↦ (mem_tagPool.mp ht).1)
-    (fun _ ↦ stagePool.fresh c.spec.distinct hin hsub (hsub hi))
-    (stagePool.anti (Plan.sub_succ i)) (fun _ ↦ stagePool.here hi hg) hz
+    h.sections h.full.ccc h.ch ht (fun _ ht ↦ (mem_freshPool.mp ht).1)
+    (fun _ ↦ stagePool.fresh hg)
+    (FreshPool.anti (Plan.sub_succ i))
+    (fun _ ↦ stagePool.here c.spec.distinct hin hsub hi) hz
 
 end ConeColumn
 

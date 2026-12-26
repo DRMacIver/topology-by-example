@@ -14,10 +14,10 @@ public import TopologyByExample.Forcing.CaptureWide.SignedCuts
 Choose a numbering for the target cut. The stationary condition for
 this numbering is imposed on the height of the good model. The
 correct tag and pool are then available at every stage of its trace.
-The terminal pool contains exactly the base variables.
+The terminal pool contains all the base variables.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -50,7 +50,7 @@ theorem LocalizedSequence.splitsAt_markers (hj : j ∈ aleph2In M.carrier)
       Graded S (tests M.carrier X S) (a.K ∩ tests M.carrier X S) S (apply U a.height) →
       let C := tests ((M.extend _ hg).extend _ hl).carrier X S
       Graded S C (genericSubmodel s.iter.poset a.K L ∩ C)
-        (stagePool S w e (a.K₀ ∩ j) j) (apply U a.height)) :
+        (stagePool S w e j) (apply U a.height)) :
     SplitsAt ((M.extend _ hg).extend _ hl).carrier U := by
   obtain ⟨e, he, hi⟩ := hasInjectionIn_of_mem_cardSuccIn aleph1In_mem hj
   obtain ⟨x, hx, σ, hσ, hst, hc⟩ := hH.targets _ hj _ he hi
@@ -60,7 +60,7 @@ theorem LocalizedSequence.splitsAt_markers (hj : j ∈ aleph2In M.carrier)
   obtain ⟨hxe, ha'⟩ := a.hK.unpair hpack
   obtain ⟨hx', he'⟩ := a.hK₀.unpair ((a.inter_ground _).mp ⟨hxe, pair_mem hx he⟩)
   have hm' := hc θ _ a.hK₀.toElemModel hx' he' hδ
-  exact ⟨_, TagPool.naturals (fun _ h ↦ b.domain.nat h),
+  exact ⟨_, FreshPool.naturals (fun _ h ↦ b.domain.nat h),
     transfer _ he hi θ a he' hm ha' hr ht' hm' hg'⟩
 
 end TopologyByExample.Forcing.CaptureWide

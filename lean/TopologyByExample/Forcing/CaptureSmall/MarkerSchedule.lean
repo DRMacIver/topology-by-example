@@ -18,8 +18,8 @@ tag, the predicted pool, and the sign assignment of that row.
 For any fixed proper cut and any numbering of it, the sequences are
 correct simultaneously on its model trace at stationary many heights.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -36,7 +36,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V]
 /-- What each guide receives at the height of a model. -/
 def Markers (S w Z H e A δ : ZFSet.{u}) :=
   ∀ i ∈ A, ∀ g ∈ S, apply (apply H (ZFSet.pair i g)) δ =
-    Levels.mark (tag w e i g) (stagePool S w e A i) (apply Z δ)
+    Levels.mark (tag w e i g) (FreshPool S w e (A ∩ i)) (apply Z δ)
 
 /-- A schedule with the correct markers at every proper target cut,
 on a stationary set depending on that cut and its numbering. -/

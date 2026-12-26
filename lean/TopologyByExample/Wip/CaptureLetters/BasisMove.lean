@@ -61,7 +61,7 @@ theorem eventually_move (i : ℕ) :
     ∀ᶠ z in C.filter x.property,
       seq B.v t (jointMove B.v B.f t z i) = seq (eval S A x.val) t i := by
   filter_upwards [B.eventually_injective h hs ha ht x hi, B.reads t ht i x] with z hz hv
-  rw [jointMove, embed, dif_pos hz]
+  rw [jointMove, embed, dite_eq_left hz]
   exact (seq_slot (show atLetter B.f (joinArg t i) z ∈ Set.range (seq B.v t)
     from hv.symm ▸ B.lists _ ht i x)).trans hv
 

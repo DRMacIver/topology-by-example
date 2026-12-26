@@ -18,8 +18,8 @@ Each stage uses its own vertex and each stem contributes a distinct
 tag. The input pool has none of these tags. The new pool admits all of
 them, including tags inherited from a proper extension of the stem.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -55,15 +55,14 @@ namespace FanColumn
 variable {c} {F : CaptureFan.System V.carrier} {I e η Z : ZFSet.{u}}
   (p : FanColumn c F i W R) (h : Prefix M V c.X c.S) (hw : W ∈ V.carrier)
   (he : e ∈ M.carrier) (hin : IsInjection I (aleph1In M.carrier) e)
-  (ha : A ∈ M.carrier) (hsub : A ⊆ I) (hi : i ∈ A)
+  (hi' : i ∈ M.carrier) (hsub : i ⊆ I) (hi : i ∈ I)
 
 /-- The station at each stem uses only the signed table stored at that stem. -/
 def labelling : Labelling F c.S c.X (tests V.carrier c.X c.S)
-    (stagePool c.S c.spec.w e A (insert i i)) where
-  alphabet := h.sub (stagePool.mem c.base.mem_S c.spec.vertices he ha
-    (insert_mem (trans ha hi) (trans ha hi)))
-  empty := TagPool.naturals (h.base.algebra h.sections).nat ZFSet.omega_zero
-  sub := fun _ hz ↦ (mem_tagPool.mp hz).1
+    (stagePool c.S c.spec.w e (insert i i)) where
+  alphabet := h.sub (FreshPool.mem c.base.mem_S c.spec.vertices he (insert_mem hi' hi'))
+  empty := FreshPool.naturals (h.base.algebra h.sections).nat ZFSet.omega_zero
+  sub := fun _ hz ↦ (mem_freshPool.mp hz).1
   m := c.m
   numbers := c.numbering.mono h.sub
   W := W
@@ -72,13 +71,13 @@ def labelling : Labelling F c.S c.X (tests V.carrier c.X c.S)
   w := c.spec.w
   vertices := h.sub c.spec.vertices
   b := apply c.spec.w (apply e i)
-  vertex := h.sub (apply_mem c.spec.vertices (apply_mem he (trans ha hi)))
-  fresh _ _ _ := stagePool.fresh c.spec.distinct hin hsub (hsub hi)
+  vertex := h.sub (apply_mem c.spec.vertices (apply_mem he hi'))
+  fresh _ hs _ := stagePool.fresh ((h.base.algebra h.sections).toDomain.words hs)
   R := R
   certs := p.mem
   node _ ht := (p.tables h ht).station (h.base.frame h.sections) (h.base.stored h.ch)
     levels_flat (p.family ht) (ZFSet.mem_singleton.mpr rfl)
-    (tag.mem (h.base.frame h.sections) c.spec.distinct hin (hsub hi)
+    (tag.mem (h.base.frame h.sections) c.spec.distinct hin hi
       ((h.base.algebra h.sections).toDomain.words ht))
   tag _ _ := rfl
   letter t ht := (CaptureTraces.read_restrict (p.signed t ht).1
@@ -89,20 +88,20 @@ def labelling : Labelling F c.S c.X (tests V.carrier c.X c.S)
     (apply_mem p.mem (trans (finSeqs_mem_of_mem omega_mem) ht)) aleph1In_mem)
     (p.tables h ht).stamp_eq
 
-include p h hw he hin ha hsub hi in
+include p h hw he hin hi' hsub hi in
 /-- The local law between the two stage pools. -/
 theorem laws (hη : η ∈ aleph1In M.carrier)
     (hz : ∀ E ∈ V.carrier, E ⊆ ZFSet.prod F.poset.P
-      (stagePool c.S c.spec.w e A (insert i i)) → ∀ y ∈ stagePool c.S c.spec.w e A i,
+      (stagePool c.S c.spec.w e (insert i i)) → ∀ y ∈ stagePool c.S c.spec.w e i,
         LabelAt Z η E y ↔ FanEntry V.carrier F.poset.P c.m W c.S (tests V.carrier c.X c.S)
-          (stagePool c.S c.spec.w e A (insert i i)) (aleph1In V.carrier) c.spec.w e i R η E y) :
-    LabelLaw F.poset (stagePool c.S c.spec.w e A (insert i i))
-      (stagePool c.S c.spec.w e A i) (apply W η) Z η ∧
-    BorelLabels F.poset c.X c.S (stagePool c.S c.spec.w e A (insert i i))
-      (stagePool c.S c.spec.w e A i) Z η := by
-  let u := p.labelling h hw he hin ha hsub hi
-  refine ⟨u.labelLaw (h.one.symm ▸ hη) (stagePool.anti (Plan.sub_succ i))
-    (fun _ ht _ ↦ stagePool.here hi ((h.base.algebra h.sections).toDomain.words ht)) hz, ?_⟩
+          (stagePool c.S c.spec.w e (insert i i)) (aleph1In V.carrier) c.spec.w e i R η E y) :
+    LabelLaw F.poset (stagePool c.S c.spec.w e (insert i i))
+      (stagePool c.S c.spec.w e i) (apply W η) Z η ∧
+    BorelLabels F.poset c.X c.S (stagePool c.S c.spec.w e (insert i i))
+      (stagePool c.S c.spec.w e i) Z η := by
+  let u := p.labelling h hw he hin hi' hi
+  refine ⟨u.labelLaw (h.one.symm ▸ hη) (FreshPool.anti (Plan.sub_succ i))
+    (fun _ _ _ ↦ stagePool.here c.spec.distinct hin hsub hi) hz, ?_⟩
   intro v E hE hv hb l hl
   obtain ⟨f, hf⟩ := u.parameters h.base h.sections h.full.ccc hE hv hb
   have hs := u.numbers.stem_at η

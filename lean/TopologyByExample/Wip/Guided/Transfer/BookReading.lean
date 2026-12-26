@@ -36,7 +36,7 @@ variable {M : CTM.{u}} {Q : ForcingPoset M.carrier} {X S A F W t : ZFSet.{u}}
 theorem CaptureSmall.ExamCodes.readings (h : ExamCodes Q X S W A F)
     (b : Base M.carrier X S) (hsec : CaptureTraces.Sections M.carrier X)
     (hs : Stored M.carrier S (tests M.carrier X S)) (hw : W ∈ M.carrier)
-    (ht : t ∈ S) (r : ℕ) : Walsh.Readings W (h.list ht) (rowAt Q S F t r) := by
+    (ht : t ∈ S) (r : ℕ) : Walsh.Readings W (h.list ht) (examRow Q S F t r) := by
   obtain ⟨a, k, hk, he⟩ := compile_heavy (b.frame hsec) hs
   have hv : ∀ x : Q.Generics, ∀ i, seq ((h.labels.code.name b.mem_S).eval x.property) t i ∈ W :=
     fun x i ↦ by rw [CaptureEvents.Code.eval_name]; exact h.labels.pool x _ ht i
@@ -48,9 +48,9 @@ theorem CaptureSmall.ExamCodes.readings (h : ExamCodes Q X S W A F)
   refine ⟨fun i ↦ ?_, fun n s ↦ ?_⟩
   · obtain ⟨a, ha⟩ := hr.names i
     refine ⟨a, fun y ↦ ?_⟩
-    simpa only [ExamCodes.list, rowAt, Function.Embedding.coeFn_mk,
+    simpa only [ExamCodes.list, examRow, Function.Embedding.coeFn_mk,
       CaptureEvents.Code.eval_name] using ha y
-  simpa only [CaptureEvents.Code.eval_name, rowAt] using hr.cuts n s
+  simpa only [CaptureEvents.Code.eval_name, examRow] using hr.cuts n s
 
 namespace CaptureIteration.Plan.LabelPlan.ExamBook
 
@@ -71,9 +71,9 @@ theorem basisAt (hS : S ∈ M.carrier) (ht : t ∈ S) (ho : o ⊆ i) (h : i ⊆ 
 
 /-- The interpretation of every output row is a projection of the original input row. -/
 theorem readsFrom (hS : S ∈ M.carrier) (ht : t ∈ S) (ho : o ⊆ i) (h : i ⊆ j)
-    (hw : ∀ y n, Weight (rowAt J.augmented S F t r y n) d b) (x : I.augmented.Generics) :
+    (hw : ∀ y n, Weight (examRow J.augmented S F t r y n) d b) (x : I.augmented.Generics) :
     Nonempty (Walsh.Projection (L.projection I J ho h hj).map x (c.list ht)
-      (rowAt J.augmented S F t r) ((R.basisAt hS ht ho h).labels x)
+      (examRow J.augmented S F t r) ((R.basisAt hS ht ho h).labels x)
       ((R.data hS ht).tests I x)) :=
   (R.projected _ I ho h (L.projection I J ho h hj)).projection ht x
     (fun n ↦ .of_forall fun y ↦ hw y n)
