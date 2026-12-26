@@ -6,19 +6,21 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.UnstablePointLocal
-public import TopologyByExample.Theorems.HaverSelections
+public import TopologyByExample.Theorems.CompatibleIndices
 import Mathlib.Topology.Algebra.Algebra
 import Mathlib.Topology.EMetricSpace.Paracompact
 import Mathlib.Topology.Order.ProjIcc
 import Mathlib.Topology.UniformSpace.UniformApproximation
 
 /-!
-# Instantaneous avoidance on spaces with Haver's property C
+# Instantaneous avoidance from compatible indices
 
 To decide how small a later push has to be, test an earlier endpoint
 against all possible choices of the preceding times. These choices
 form a compact cube. The resulting increasing open covers allow a
-compatible continuous choice of times by property C.
+compatible continuous choice of times when the source admits compatible
+indices. This holds in particular for normal paracompact spaces with
+Haver's property C and for domains of proper maps to such spaces.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -85,9 +87,7 @@ private theorem continuous_limit {Z : Type*} [TopologicalSpace Z]
       ((add_lt_add (mem_ball.mp hy) (mem_ball.mp hx)).trans_eq (add_halves ε))
   exact hu.continuous (Eventually.frequently (Eventually.of_forall hf))
 
-variable {Z : Type*} [TopologicalSpace Z] [ParacompactSpace Z] [NormalSpace Z]
-
-private theorem compatible_times (hc : HasPropertyC Z) {p : Y → Z} (hp : IsProperMap p)
+private theorem compatible_times (hc : HasCompatibleIndices Y)
     (S : ℕ → Y × (ℕ → I) → X) (hs : ∀ i, Continuous (S i)) (hm : ∀ i p, S i p ≠ a) :
     ∃ u : ℕ → Y → I, (∀ i, Continuous (u i)) ∧ (∀ y m, ∃ i ≥ m, u i y = 1) ∧
       ∀ y i j, i < j → u i y ≠ 0 → u j y ≠ 0 →
@@ -98,17 +98,14 @@ private theorem compatible_times (hc : HasPropertyC Z) {p : Y → Z} (hp : IsPro
   have hcov (i q) : ∃ j, q ∈ E i j := exists_nat_one_div_lt (dist_pos.mpr (hm i q))
   have hmono (i) : Monotone (E i) :=
     fun _ _ hj _ hy ↦ (scale_anti hj).trans_lt hy
-  obtain ⟨u, hu, he, hcomp⟩ := hc.compatible_functions_of_proper
-    (hp.comp isProperMap_fst_of_compactSpace) ho hcov hmono
-  exact ⟨fun i ↦ u i ∘ p, fun i ↦ (hu i).comp hp.continuous, fun y ↦ he (p y),
-    fun y i j hij hi hj v ↦ hcomp (y, v) i j hij hi hj⟩
+  obtain ⟨u, hu, he, hcomp⟩ := hc.on_fibres isProperMap_fst_of_compactSpace ho hcov hmono
+  exact ⟨u, hu, he, fun y i j hij hi hj v ↦ hcomp (y, v) i j hij hi hj⟩
 
-/-- A map from a space admitting a proper map to a normal paracompact
-space with Haver's property C can be
+/-- A map from a space admitting compatible indices can be
 deformed instantly off a homotopically unstable point, keeping every value
 outside a prescribed neighbourhood fixed. -/
-theorem SmallPushes.instantOn_of_proper_propertyC
-    (h : SmallPushes a) (hc : HasPropertyC Z) {p : Y → Z} (hp : IsProperMap p)
+theorem SmallPushes.instantOn_of_compatible_indices
+    (h : SmallPushes a) (hc : HasCompatibleIndices Y)
     {f : Y → X} (hf : Continuous f)
     {U : Set X} (hu : U ∈ 𝓝 a) :
     ∃ G : Y × I → X, Continuous G ∧ (∀ y, G (y, 0) = f y) ∧
@@ -122,7 +119,7 @@ theorem SmallPushes.instantOn_of_proper_propertyC
     | zero => exact hf.comp continuous_fst
     | succ i ih => exact (hH i).comp (ih.prodMk ((continuous_apply i).comp continuous_snd))
   let S (i : ℕ) (p : Y × (ℕ → I)) := H i (R i p, 1)
-  obtain ⟨u, hcont, hcov, hcomp⟩ := compatible_times hc hp S
+  obtain ⟨u, hcont, hcov, hcomp⟩ := compatible_times hc S
     (fun i ↦ (hH i).comp ((hr i).prodMk continuous_const)) (fun i _ ↦ hm i _ 1 rfl)
   let v (p : Y × I) (i : ℕ) := u i p.1 * run i p.2
   have hv : Continuous v := continuous_pi fun i ↦
@@ -172,14 +169,34 @@ theorem SmallPushes.instantOn_of_proper_propertyC
   intro n p
   exact (hs n (F n p) (v p n)).imp_right fun h ↦ ⟨h.1.2, h.2.2⟩
 
+/-- Compatible indices on a neighbourhood suffice for the instantaneous
+deformation criterion. -/
+theorem smallPushes_iff_instantPush_of_compatible_indices {K : Set X} (hk : K ∈ 𝓝 a)
+    (hc : HasCompatibleIndices K) : SmallPushes a ↔ InstantPush a := by
+  refine ⟨fun h ↦ ?_, InstantPush.smallPushes⟩
+  obtain ⟨G, hg, hz, -, hm⟩ :=
+    ((smallPushes_iff_subtype hk).mp h).instantOn_of_compatible_indices
+      hc continuous_id Filter.univ_mem
+  exact (instantPush_iff_subtype hk).mpr ⟨G, hg, hz, hm⟩
+
+variable {Z : Type*} [TopologicalSpace Z] [ParacompactSpace Z] [NormalSpace Z]
+
+/-- A map from a space admitting a proper map to a normal paracompact
+space with Haver's property C can be deformed instantly off a homotopically
+unstable point, keeping every value outside a prescribed neighbourhood fixed. -/
+theorem SmallPushes.instantOn_of_proper_propertyC
+    (h : SmallPushes a) (hc : HasPropertyC Z) {p : Y → Z} (hp : IsProperMap p)
+    {f : Y → X} (hf : Continuous f)
+    {U : Set X} (hu : U ∈ 𝓝 a) :
+    ∃ G : Y × I → X, Continuous G ∧ (∀ y, G (y, 0) = f y) ∧
+      (∀ y, f y ∉ U → ∀ t, G (y, t) = f y) ∧ ∀ y (t : I), 0 < (t : ℝ) → G (y, t) ≠ a :=
+  h.instantOn_of_compatible_indices (hc.hasCompatibleIndices.of_proper hp) hf hu
+
 /-- A neighbourhood admitting a proper map to a space with property C
 suffices for the instantaneous deformation criterion. -/
 theorem smallPushes_iff_instantPush_of_proper_propertyC {K : Set X} (hk : K ∈ 𝓝 a)
-    (hc : HasPropertyC Z) {p : K → Z} (hp : IsProperMap p) : SmallPushes a ↔ InstantPush a := by
-  refine ⟨fun h ↦ ?_, InstantPush.smallPushes⟩
-  obtain ⟨G, hg, hz, -, hm⟩ := ((smallPushes_iff_subtype hk).mp h).instantOn_of_proper_propertyC
-    hc hp continuous_id Filter.univ_mem
-  exact (instantPush_iff_subtype hk).mpr ⟨G, hg, hz, hm⟩
+    (hc : HasPropertyC Z) {p : K → Z} (hp : IsProperMap p) : SmallPushes a ↔ InstantPush a :=
+  smallPushes_iff_instantPush_of_compatible_indices hk (hc.hasCompatibleIndices.of_proper hp)
 
 /-- The criterion holds, in particular, on a neighbourhood with Haver's property C. -/
 theorem smallPushes_iff_instantPush_of_propertyC {K : Set X} (hk : K ∈ 𝓝 a)
