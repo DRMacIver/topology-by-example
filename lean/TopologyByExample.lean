@@ -1712,6 +1712,7 @@ public import TopologyByExample.Theorems.CompletelyNormalHyperconnected
 public import TopologyByExample.Theorems.ConeBlowUpCovering
 public import TopologyByExample.Theorems.ContractibleCurveFixedPoints
 public import TopologyByExample.Theorems.CountablyCompactGroupSubmonoid
+public import TopologyByExample.Theorems.CoverSelectionExamples
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotNormal
 public import TopologyByExample.Theorems.CrownStrata
 public import TopologyByExample.Theorems.DeltaRothberger

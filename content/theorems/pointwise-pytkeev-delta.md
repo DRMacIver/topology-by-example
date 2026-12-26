@@ -1,9 +1,10 @@
 ---
 name: The Pytkeev property of pointwise convergence on a δ-space
-kind: general
-concerns:
-  operators: [pointwise-function-space]
-  properties: [pytkeev, metrizable]
+kind: transfer
+operator: pointwise-function-space
+clauses:
+  - [~arg1.delta-space, ~arg2.metrizable, result.pytkeev]
+lean_proof: "fun h _ ↦ TopologyByExample.PointwiseFunctionSpace.pytkeev_of_delta h"
 status: lean
 lean: TopologyByExample.PointwiseFunctionSpace.pytkeev_of_delta
 references:
