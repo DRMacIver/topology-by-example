@@ -25,6 +25,6 @@ namespace TopologyByExample.OpenProblems.Resolved
 theorem not_op11381_of_ch (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1) :
     ¬FrontierMined.RankedTriple0557 := by
   rintro ⟨X, _, hlarge, hsymm, hw⟩
-  exact hlarge (Develop.cardinal_le_continuum_of_weight_ch hCH hsymm hw)
+  exact hlarge (Develop.cardinal_le_continuum_of_weight_ch hCH)
 
 end TopologyByExample.OpenProblems.Resolved

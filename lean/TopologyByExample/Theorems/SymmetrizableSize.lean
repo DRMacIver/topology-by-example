@@ -30,7 +30,9 @@ open Set Cardinal TopologicalSpace
 
 namespace TopologyByExample.Develop
 
-variable {X : Type} [TopologicalSpace X]
+universe u
+
+variable {X : Type u} [TopologicalSpace X]
 
 omit [TopologicalSpace X] in
 private theorem exists_undetermined {B : Set (Set X)} [Nonempty B] (hc : #B ≤ 𝔠)
@@ -54,8 +56,10 @@ private theorem exists_undetermined {B : Set (Set X)} [Nonempty B] (hc : #B ≤ 
     rcases ha with ⟨ha, hn⟩ | ⟨ha, hn⟩ <;> simp [ha, hn] at hb
   apply hx
   refine (mk_le_of_injective hi).trans ?_
-  rw [mk_arrow, mk_prod, lift_id, lift_id, lift_id, lift_id, mk_nat]
-  have hb : #Bool ≤ 𝔠 := mk_le_aleph0.trans aleph0_le_continuum
+  rw [mk_arrow, lift_uzero, mk_nat, lift_aleph0, mk_prod, lift_uzero]
+  have hb : lift.{u} #Bool ≤ 𝔠 := by
+    rw [mk_bool, lift_ofNat]
+    exact (natCast_le_aleph0 (n := 2)).trans aleph0_le_continuum
   exact (power_le_power_right ((mul_le_mul' hc hb).trans_eq continuum_mul_self)).trans_eq
     continuum_power_aleph0
 
@@ -111,8 +115,8 @@ theorem cardinal_le_continuum_of_small_basis [Symmetrizable X] {B : Set (Set X)}
     exact hbad n (y, ⟨U, hu⟩) ⟨fun u h ↦ hy u (mem_iUnion.mpr ⟨n, h⟩),
       fun h ↦ hsub h rfl, hmem, hn⟩
   obtain ⟨n, hn⟩ := huniform
-  have hcard : #B ≤ #OmegaOne := hc.trans_eq OrdinalCardinalities.omegaOne.symm
-  obtain ⟨b⟩ := hcard
+  obtain ⟨b⟩ : Nonempty (B ↪ OmegaOne) := lift_mk_le'.mp (by
+    rwa [lift_uzero, OrdinalCardinalities.omegaOne, lift_aleph, Ordinal.lift_one])
   let e := Function.invFun b
   have he : Function.Surjective e := Function.invFun_surjective b.injective
   let tests (a : OmegaOne) (old : ∀ i, i < a → X × B) :=
@@ -140,9 +144,11 @@ theorem cardinal_le_continuum_of_small_basis [Symmetrizable X] {B : Set (Set X)}
   exact hs (hcur.mp hxu) (mem_range_self a)
 
 /-- Under CH a symmetrizable space of weight at most continuum has size at most continuum. -/
-theorem cardinal_le_continuum_of_weight_ch (hCH : continuum.{0} = aleph 1)
-    (hs : Symmetrizable X) (hw : WeightAtMostContinuum X) : #X ≤ 𝔠 := by
+theorem cardinal_le_continuum_of_weight_ch [Symmetrizable X] [hw : WeightAtMostContinuum X]
+    (hCH : continuum.{0} = aleph 1) : #X ≤ 𝔠 := by
   obtain ⟨B, hb, hc⟩ := hw.out
-  exact cardinal_le_continuum_of_small_basis hb (hc.trans_eq hCH)
+  have he : continuum.{u} = aleph 1 := by
+    simpa only [lift_continuum, lift_aleph, Ordinal.lift_one] using congrArg lift.{u, 0} hCH
+  exact cardinal_le_continuum_of_small_basis hb (hc.trans_eq he)
 
 end TopologyByExample.Develop
