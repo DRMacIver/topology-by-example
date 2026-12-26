@@ -42,14 +42,15 @@ def DestroysSouslinTreesAt {κ : ZFSet.{u}} (spec : CSIterSpec M κ) (β : ZFSet
   ∀ (hβ : β ∈ κ) K (hK : IsGeneric (csIterPoset M spec (ZFSet.mem_insert_of_mem _ hβ)) K),
     DestroysSouslinTrees (M.extend _ hK) ((csIterStageQ M spec hβ).eval hK)
 
-variable {spec : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
-  (hAll : AllPic spec) (hCH : CHIn M.carrier)
-  (hG : IsGeneric (csIterPoset M spec (ZFSet.mem_insert _ _)) G)
+section CHStages
 
-include hAll hCH
+variable {spec : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
+  (hAll : CHStages spec) (hG : IsGeneric (csIterPoset M spec (ZFSet.mem_insert _ _)) G)
+
+include hAll
 
 /-- A Souslin tree of the last model is a Souslin tree in the models of all late enough stages. -/
-theorem AllPic.exists_stage_souslinTree {T : ZFSet.{u}} (hTN : T ∈ (M.extend _ hG).carrier)
+theorem CHStages.exists_stage_souslinTree {T : ZFSet.{u}} (hTN : T ∈ (M.extend _ hG).carrier)
     (hT : IsBinarySouslinTreeIn (M.extend _ hG).carrier T) :
     ∃ β ∈ aleph2In M.carrier, ∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), β ⊆ α →
       T ∈ (M.extend _ (generic_upTo hG hα)).carrier ∧
@@ -59,7 +60,7 @@ theorem AllPic.exists_stage_souslinTree {T : ZFSet.{u}} (hTN : T ∈ (M.extend _
   let w := aleph1In M.carrier
   have hw : w ∈ M.carrier := aleph1In_mem
   have hsN : M.carrier ⊆ N := subset_genericExtension _ hG.one_mem
-  have h1 : aleph1In N = w := hAll.alephNatIn_eq hCH hG 1
+  have h1 : aleph1In N = w := hAll.alephNatIn_eq hG 1
   have h2w : zfNat.{u} 2 ⊆ w := fun x hx ↦ omega_subset_aleph1In
     (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2) hx)
   have hdd : ZFSet.prod w (zfNat 2) ∈ M.carrier :=
@@ -91,7 +92,7 @@ theorem AllPic.exists_stage_souslinTree {T : ZFSet.{u}} (hTN : T ∈ (M.extend _
     exact ⟨fun ⟨a, ha, b, hb, he, h⟩ ↦ by
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       exact ⟨ha, hb, h⟩, fun ⟨ha, hb, h⟩ ↦ ⟨ξ, ha, η, hb, rfl, h⟩⟩
-  obtain ⟨β, hβ, hβX⟩ := exists_stage_of_subset (hAll.aleph2CC hCH) hG (prod_mem hw hw)
+  obtain ⟨β, hβ, hβX⟩ := exists_stage_of_subset hAll.aleph2CC hG (prod_mem hw hw)
     (hasInjectionIn_card_prod_self hw isCardinalIn_aleph1In omega_subset_aleph1In)
     (pairSep_mem (M := N) hR (hsN hw) (hsN hw)) fun z hz ↦ by
       obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
@@ -156,12 +157,12 @@ theorem AllPic.exists_stage_souslinTree {T : ZFSet.{u}} (hTN : T ∈ (M.extend _
 
 /-- If cofinally many iterands destroy all Souslin trees of their models, then the last model has
 no Souslin tree. -/
-theorem AllPic.not_existsBinarySouslinTreeIn
+theorem CHStages.not_existsBinarySouslinTreeIn
     (hd : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧
       DestroysSouslinTreesAt spec β) :
     ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier := by
   rintro ⟨T, hTN, hT⟩
-  obtain ⟨α, hα, h⟩ := hAll.exists_stage_souslinTree hCH hG hTN hT
+  obtain ⟨α, hα, h⟩ := hAll.exists_stage_souslinTree hG hTN hT
   obtain ⟨β, hβ, hαβ, hdβ⟩ := hd α hα
   obtain ⟨hTK, hTS⟩ := h β hβ hαβ
   have hK := generic_upTo hG hβ
@@ -174,5 +175,33 @@ theorem AllPic.not_existsBinarySouslinTreeIn
   have h3 := iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG
   exact hdβ hβ _ hK H hH T hTK hTS
     (IsBinarySouslinTreeIn.anti hsub (h3.trans (h1.trans h2).symm) hT)
+
+end CHStages
+
+section AllPic
+
+variable {spec : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
+  (hAll : AllPic spec) (hCH : CHIn M.carrier)
+  (hG : IsGeneric (csIterPoset M spec (ZFSet.mem_insert _ _)) G)
+
+include hAll hCH
+
+/-- A Souslin tree of the last model is a Souslin tree in the models of all late enough stages. -/
+theorem AllPic.exists_stage_souslinTree {T : ZFSet.{u}} (hTN : T ∈ (M.extend _ hG).carrier)
+    (hT : IsBinarySouslinTreeIn (M.extend _ hG).carrier T) :
+    ∃ β ∈ aleph2In M.carrier, ∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), β ⊆ α →
+      T ∈ (M.extend _ (generic_upTo hG hα)).carrier ∧
+      IsBinarySouslinTreeIn (M.extend _ (generic_upTo hG hα)).carrier T :=
+  (hAll.chStages hCH).exists_stage_souslinTree hG hTN hT
+
+/-- If cofinally many iterands destroy all Souslin trees of their models, then the last model has
+no Souslin tree. -/
+theorem AllPic.not_existsBinarySouslinTreeIn
+    (hd : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧
+      DestroysSouslinTreesAt spec β) :
+    ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier :=
+  (hAll.chStages hCH).not_existsBinarySouslinTreeIn hG hd
+
+end AllPic
 
 end TopologyByExample.Forcing.ProperIteration

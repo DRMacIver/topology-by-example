@@ -122,7 +122,7 @@ theorem twoStep_isPicIn (ho : P.one = ∅) (hP : IsPicIn M.carrier P)
   have hqτ₀ := hpτ₀.mono hq
   obtain ⟨τ, hτ, hτF, hle, hgen, hmv⟩ := exists_coord M P Q H ho hpow hPK hLK hhP hhL h2 h2L hh2
     hh2L hP.proper hqg hqm hτ₀ (fun G hG _ ↦ (mem_genericSubmodel_iff P hG.one_mem).mpr
-      ⟨τ₀, hτ₀K, Q.B_names _ hτ₀, rfl⟩) hqτ₀ fun G hG _ ↦ hQ G hG
+      ⟨τ₀, hτ₀K, Q.B_names _ hτ₀, rfl⟩) hqτ₀ fun G hG _ g' H' _ ↦ hQ G hG θ _ _ g' H'
   refine ⟨ZFSet.pair q τ, twoStepPoset_le_iff.mpr ⟨mem_twoStepP.mpr ⟨hq.mem_left, hτ, hτF⟩, hx₀,
     hq, hle⟩, hgen, fun a haK ha v hv hva ↦ ?_⟩
   obtain ⟨a, -, σ, -, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.sep_subset

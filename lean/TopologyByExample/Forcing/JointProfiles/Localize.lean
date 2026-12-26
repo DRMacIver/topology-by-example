@@ -136,17 +136,18 @@ theorem Localizes.slalomPropertyIn {L V W : Set ZFSet.{u}} [TransitiveModel L] [
 
 variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
 
-/-- **The slalom property in iterations.** Over a model of the continuum hypothesis, let the
-iterands of a countable support iteration of length `ω₂` satisfy the isomorphism condition and have
-the Laver property. If `𝔡 = ℵ₁` in the last model, then the slalom property holds there. -/
-theorem AllLaver.slalomPropertyIn (hS : AllLaver S) (hAll : AllPic S) (hCH : CHIn M.carrier)
+/-- **The slalom property in iterations.** Let the iterands of a countable support iteration of
+length `ω₂` be proper and have the Laver property, and let the iteration have the `ℵ₂`-chain
+condition and satisfy the continuum hypothesis at every stage before the last. If `𝔡 = ℵ₁` in the
+last model, then the slalom property holds there. -/
+theorem AllLaver.slalomPropertyIn_of_chStages (hS : AllLaver S) (hAll : CHStages S)
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G)
     (hd : DominatingNumberEqAleph1In (M.extend _ hG).carrier) :
     SlalomPropertyIn (M.extend _ hG).carrier := by
   have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hww := prod_mem hω hω
   obtain ⟨D, hD, hD1, hDs, hDd⟩ := hd
-  obtain ⟨β, hβ, hDβ⟩ := exists_stage_family hAll hCH hG hww
+  obtain ⟨β, hβ, hDβ⟩ := hAll.exists_stage_family hG hww
     (hasInjectionIn_trans hww hω aleph1In_mem hasInjectionIn_omega_prod_omega
       (hasInjectionIn_of_subset hω (omega_subset_alephNatIn 1))) hD
     (fun f hf ↦ (mem_omegaFunsIn.mp (hDs hf)).2.1) hD1
@@ -157,11 +158,20 @@ theorem AllLaver.slalomPropertyIn (hS : AllLaver S) (hAll : AllPic S) (hCH : CHI
     laver_iteration hAll.proper hS _ (ZFSet.mem_insert _ _) β (ZFSet.mem_insert_of_mem _ hβ)
       (isOrdinal_aleph2In.isTransitive _ hβ) G hG
   refine hloc.slalomPropertyIn (upTo_subset hG hβ) (subset_genericExtension _ hK.one_mem)
-    (ProperIteration.csIter_ch S hCH hAll hβ hK)
+    (hAll.ch hβ hK)
     ((iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG).trans
       (iter_aleph1 hAll.proper (ZFSet.mem_insert_of_mem _ hβ) hK).symm) fun f hf ↦ ?_
   obtain ⟨r, hr, hfr⟩ := hDd f hf
   exact ⟨r, mem_omegaFunsIn.mpr ⟨TransitiveModel.trans hDβ hr, (mem_omegaFunsIn.mp (hDs hr)).2⟩,
     hfr⟩
+
+/-- **The slalom property in iterations.** Over a model of the continuum hypothesis, let the
+iterands of a countable support iteration of length `ω₂` satisfy the isomorphism condition and have
+the Laver property. If `𝔡 = ℵ₁` in the last model, then the slalom property holds there. -/
+theorem AllLaver.slalomPropertyIn (hS : AllLaver S) (hAll : AllPic S) (hCH : CHIn M.carrier)
+    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G)
+    (hd : DominatingNumberEqAleph1In (M.extend _ hG).carrier) :
+    SlalomPropertyIn (M.extend _ hG).carrier :=
+  hS.slalomPropertyIn_of_chStages (hAll.chStages hCH) hG hd
 
 end TopologyByExample.Forcing.ProperPreservation

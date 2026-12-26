@@ -7,7 +7,10 @@ module
 
 public import TopologyByExample.Forcing.LadderRows.Principle
 public import TopologyByExample.Forcing.LadderRows.Supplies
-public import TopologyByExample.Forcing.LadderRows.Tame
+public import TopologyByExample.Forcing.LadderRows.OffIteration
+public import TopologyByExample.Forcing.PartitionPromise.Avoid
+public import TopologyByExample.Forcing.ProperIteration.Continuum
+public import TopologyByExample.Forcing.ProperIteration.Souslin
 public import TopologyByExample.Forcing.ProperModels.LimitStages
 public import TopologyByExample.Forcing.ProperModels.Assembly
 import TopologyByExample.Forcing.LadderRows.Stationary
@@ -60,7 +63,7 @@ theorem System.supplies_uniformisesStep (S : System M.carrier E L) {κ : ZFSet.{
 variable {spec : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
 
 /-- **The last model uniformises all colourings.** -/
-theorem uniformises_last (hAll : Tame spec) (hU : Cofinally spec fun N Q ↦
+theorem uniformises_last (hAll : CHStages spec) (hU : Cofinally spec fun N Q ↦
       aleph1In N.carrier = aleph1In M.carrier → UniformisesStep E L N Q)
     (hG : IsGeneric (csIterPoset M spec (ZFSet.mem_insert _ _)) G) :
     Uniformises (M.extend _ hG).carrier E L := by
@@ -88,7 +91,7 @@ theorem uniformises_last (hAll : Tame spec) (hU : Cofinally spec fun N Q ↦
 
 /-- **Ladder uniformisation in the last model** of an iteration in which the poset uniformising a
 ladder system occurs at arbitrarily late stages. -/
-theorem ladderUniformisationIn_last (hAll : Tame spec) (hU : Cofinally spec fun N Q ↦
+theorem ladderUniformisationIn_last (hAll : CHStages spec) (hU : Cofinally spec fun N Q ↦
       aleph1In N.carrier = aleph1In M.carrier → UniformisesStep E L N Q)
     (hE : E ∈ M.carrier) (hh : h ∈ M.carrier) (hS : IsStationaryIn M.carrier E)
     (hL : Codes E L h) (hG : IsGeneric (csIterPoset M spec (ZFSet.mem_insert _ _)) G) :
@@ -138,8 +141,8 @@ noncomputable abbrev System.mixed (S : System M.carrier E L)
 stage. -/
 theorem System.mixed_tame (S : System M.carrier E L) (hCH : CHIn M.carrier)
     (hA : Supplies A fun N Q ↦ IsPicIn N.carrier Q) (hTM : T ∈ M.carrier)
-    (hTs : IsStationaryIn M.carrier T) (hT : ∀ δ ∈ T, δ ∉ E) : Tame (S.mixed A) :=
+    (hTs : IsStationaryIn M.carrier T) (hT : ∀ δ ∈ T, δ ∉ E) : CHStages (S.mixed A) :=
   (picAt_alternate (supplies_limitMix (picStep_of_isPicIn hA T) (S.supplies_picStep _ _ hT))
-    (picStep_of_isPicIn (supplies_treePoset_isPicIn _ _) T) hTM hTs).tame hCH
+    (picStep_of_isPicIn (supplies_treePoset_isPicIn _ _) T) hTM hTs).chStages hCH
 
 end TopologyByExample.Forcing.LadderPoset

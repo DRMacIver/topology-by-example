@@ -9,8 +9,9 @@ public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.LindelofCones.Sentences
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.LadderRows.General
-import TopologyByExample.Forcing.LadderRows.TameReals
-import TopologyByExample.Forcing.LadderRows.Agreement
+import TopologyByExample.Forcing.ProperModels.Reals
+import TopologyByExample.Forcing.JointProfiles.Localize
+import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 import TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
@@ -80,7 +81,7 @@ theorem exists_laver_ladder (power : Bool) :
           supplies_laver_rowPreservingFor (fun _ _ h ↦ h.rowPreserving _) hγ hK)
         (ZFSet.mem_insert _ _) hG)
       (hAll.not_bounding hG supplies_laver_addsDominating.cofinally_limit)
-      (AllLaver.borelIn_of_tame (fun γ hγ K hK ↦ S.mixed_stage
+      (AllLaver.borelIn_of_chStages (fun γ hγ K hK ↦ S.mixed_stage
         (Φ := fun _ Q ↦ HasLaverProperty Q) supplies_laver_hasLaverProperty
         (fun _ _ h ↦ hasLaverProperty_of_totallyProper h) hγ hK) hAll
         supplies_laver_addsAvoiding.cofinally_limit hG)) power
@@ -96,7 +97,7 @@ theorem exists_mathias_ladder (power : Bool) :
     (fun M E L S hCH hAll G hG ↦ .of_mathias
       (hAll.not_splitting hG supplies_mathias_addsUnsplit.cofinally_limit)
       (hAll.not_bounding hG supplies_mathias_addsDominating.cofinally_limit)
-      (AllLaver.borelIn_of_tame (fun γ hγ K hK ↦ S.mixed_stage
+      (AllLaver.borelIn_of_chStages (fun γ hγ K hK ↦ S.mixed_stage
         (Φ := fun _ Q ↦ HasLaverProperty Q) supplies_mathias_hasLaverProperty
         (fun _ _ h ↦ hasLaverProperty_of_totallyProper h) hγ hK) hAll
         supplies_mathias_addsAvoiding.cofinally_limit hG)) power

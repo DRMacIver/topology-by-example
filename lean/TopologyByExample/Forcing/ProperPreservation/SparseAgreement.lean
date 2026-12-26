@@ -195,7 +195,8 @@ variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u
 
 /-- A family of at most `ℵ₁` subsets of a small set of the ground model belongs to the models of
 all late enough stages. -/
-theorem exists_stage_family (hAll : AllPic S) (hCH : CHIn M.carrier)
+theorem _root_.TopologyByExample.Forcing.ProperIteration.CHStages.exists_stage_family
+    (hAll : CHStages S)
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) {a F : ZFSet.{u}}
     (ha : a ∈ M.carrier) (ha1 : HasInjectionIn M.carrier a (aleph1In M.carrier))
     (hF : F ∈ (M.extend _ hG).carrier) (hs : ∀ X ∈ F, X ⊆ a)
@@ -217,7 +218,7 @@ theorem exists_stage_family (hAll : AllPic S) (hCH : CHIn M.carrier)
   have hXs : X ⊆ ZFSet.prod (aleph1In M.carrier) a := fun z hz ↦ by
     obtain ⟨ξ, hξ, n, hn, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hξ, hn⟩
-  obtain ⟨α, hα, hαX⟩ := exists_stage_of_subset (hAll.aleph2CC hCH) hG hp
+  obtain ⟨α, hα, hαX⟩ := exists_stage_of_subset (hAll.aleph2CC) hG hp
     (hasInjectionIn_trans hp (prod_mem h1 h1) h1
       (hasInjectionIn_prod_map h1 ha h1 h1 (hasInjectionIn_refl h1) ha1)
       (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In (omega_subset_alephNatIn 1)))
@@ -263,14 +264,14 @@ theorem exists_stage_family (hAll : AllPic S) (hCH : CHIn M.carrier)
 
 /-- **Sparse agreement.** If all iterands have the Laver property and avoiding reals are added
 cofinally often, then the last model has the sparse agreement property. -/
-theorem AllLaver.sparseAgreementIn (hS : AllLaver S) (hAll : AllPic S) (hCH : CHIn M.carrier)
+theorem AllLaver.sparseAgreementIn (hS : AllLaver S) (hAll : CHStages S)
     (hav : Cofinally S AddsAvoiding)
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
     SparseAgreementIn (M.extend _ hG).carrier := by
   intro X hX hs hi hbd hsep
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hww := prod_mem hw hw
-  obtain ⟨α, hα, hαX⟩ := exists_stage_family hAll hCH hG hww
+  obtain ⟨α, hα, hαX⟩ := hAll.exists_stage_family hG hww
     (hasInjectionIn_trans hww hw aleph1In_mem hasInjectionIn_omega_prod_omega
       (hasInjectionIn_of_subset hw (omega_subset_alephNatIn 1))) hX
     (fun f hf ↦ (mem_omegaFunsIn.mp (hs hf)).2.1) hi
@@ -306,6 +307,15 @@ theorem AllLaver.sparseAgreementIn (hS : AllLaver S) (hAll : AllPic S) (hCH : CH
   rw [he]
   exact (hsl n hn).2.2 (he ▸ hbd x hx _ (apply_mem_codomain hrf hn))
 
+/-- **Borel's conjecture.** Let a countable support iteration of length `ω₂` have proper iterands
+with the Laver property, the `ℵ₂`-chain condition and CH at every stage before the last. If avoiding
+reals are added cofinally often, then Borel's conjecture holds in the last model. -/
+theorem AllLaver.borelIn_of_chStages (hS : AllLaver S) (hAll : CHStages S)
+    (hav : Cofinally S AddsAvoiding)
+    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
+    BorelIn (M.extend _ hG).carrier :=
+  BorelIn.of_sparseAgreement (hS.sparseAgreementIn hAll hav hG)
+
 /-- **Borel's conjecture.** Over a model of CH, let the iterands of a countable support iteration
 of length `ω₂` satisfy the isomorphism condition and have the Laver property. If avoiding reals
 are added cofinally often, then Borel's conjecture holds in the last model. -/
@@ -313,7 +323,7 @@ theorem AllLaver.borelIn (hS : AllLaver S) (hAll : AllPic S) (hCH : CHIn M.carri
     (hav : Cofinally S AddsAvoiding)
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
     BorelIn (M.extend _ hG).carrier :=
-  BorelIn.of_sparseAgreement (hS.sparseAgreementIn hAll hCH hav hG)
+  hS.borelIn_of_chStages (hAll.chStages hCH) hav hG
 
 /-- The Laver iterand adds an avoiding real. -/
 theorem supplies_laver_addsAvoiding : Supplies (laverIterSpec M) AddsAvoiding :=

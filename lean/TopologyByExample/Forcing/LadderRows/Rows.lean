@@ -9,7 +9,8 @@ public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.LindelofCones.Sentences
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.LadderRows.General
-import TopologyByExample.Forcing.LadderRows.TameReals
+import TopologyByExample.Forcing.ProperModels.Reals
+import TopologyByExample.Forcing.JointProfiles.Localize
 import TopologyByExample.Forcing.BoundedQSet.Iterate
 import TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
@@ -83,7 +84,7 @@ theorem exists_sacks_ladder (power : Bool) :
   have hd : DominatingNumberEqAleph1In (M.extend _ hG).carrier :=
     hN.dominatingNumberEqAleph1In_iff.mp
       (not_not.mp fun hd ↦ Bool.false_ne_true (h.largeDominating.mpr hd))
-  refine ⟨N, h, hc, hU, hN.slalomPropertyIn (AllLaver.slalomPropertyIn_of_tame (fun γ hγ K hK ↦
+  refine ⟨N, h, hc, hU, hN.slalomPropertyIn (AllLaver.slalomPropertyIn_of_chStages (fun γ hγ K hK ↦
     S.mixed_stage (Φ := fun _ Q ↦ HasLaverProperty Q) supplies_sacks_hasLaverProperty
       (fun _ _ h ↦ hasLaverProperty_of_totallyProper h) hγ hK) hAll hG hd)⟩
 
@@ -107,7 +108,7 @@ theorem exists_promise_ladder (power : Bool) :
           (Φ := fun N Q ↦ RowPreserving N.carrier Q) (supplies_promise_rowPreserving M _ _)
           (fun _ _ h ↦ h.rowPreserving) hγ hK) (ZFSet.mem_insert _ _) hG)))
       (iff_of_false Bool.false_ne_true (PartitionPromise.not_closedPartitionIn_of_avoiding
-        ((promiseStages_limitMix _ _ _ _).avoiding_of_tame hAll hG)))) power
+        ((promiseStages_limitMix _ _ _ _).avoiding_of_chStages hAll hG)))) power
   have := (M.extend _ hG).model
   refine ⟨N, h, hc, hU, hN.slalomPropertyIn (Slalom.slalomPropertyIn
     (subset_genericExtension _ hG.one_mem) hCH

@@ -47,6 +47,26 @@ theorem AllPic.proper {M : CTM.{u}} {κ : ZFSet.{u}} {spec : CSIterSpec M κ} (h
   have : TransitiveModel (M.extend _ hG).carrier := (M.extend _ hG).model
   exact (h γ hγ G hG).proper
 
+/-- The iterands at the stages of `N₁` below `i` satisfy the isomorphism condition for the liftings
+of `h` to the generic extensions of `N₁` and `N₂`. -/
+def LiftsPic {M : CTM.{u}} (spec : CSIterSpec M (aleph2In M.carrier))
+    (θ N₁ N₂ h i : ZFSet.{u}) : Prop :=
+  ∀ γ (hγ : γ ∈ aleph2In M.carrier), γ ∈ i → γ ∈ N₁ → ∀ q,
+    IsNGenericIn M.carrier (csIterPoset M spec (ZFSet.mem_insert_of_mem _ hγ)) N₁ q →
+    ∀ G (hG : IsGeneric (csIterPoset M spec (ZFSet.mem_insert_of_mem _ hγ)) G), q ∈ G →
+    ∀ g', IsoPair (M.extend _ hG).carrier θ
+      (genericSubmodel (csIterPoset M spec (ZFSet.mem_insert_of_mem _ hγ)) N₁ G)
+      (genericSubmodel (csIterPoset M spec (ZFSet.mem_insert_of_mem _ hγ)) N₂ G) g' →
+    (∀ σ ∈ N₁, IsName (csIterP M spec γ) σ → apply g' (val G σ) = val G (apply h σ)) →
+      PicFor ((csIterStageQ M spec hγ).eval hG) θ
+        (genericSubmodel (csIterPoset M spec (ZFSet.mem_insert_of_mem _ hγ)) N₁ G) g'
+
+/-- If all iterands satisfy the isomorphism condition, then they satisfy it for the lifted
+isomorphisms. -/
+theorem AllPic.lifts {M : CTM.{u}} {spec : CSIterSpec M (aleph2In M.carrier)} (hAll : AllPic spec)
+    {θ N₁ N₂ h i : ZFSet.{u}} : LiftsPic spec θ N₁ N₂ h i :=
+  fun γ hγ _ _ _ _ G hG _ g' H _ ↦ hAll γ hγ G hG θ _ _ g' H
+
 /-- Two isomorphic countable elementary submodels containing an iteration of length `ω₂`. -/
 structure Frame {M : CTM.{u}} (spec : CSIterSpec M (aleph2In M.carrier))
     (θ N₁ N₂ h i j : ZFSet.{u}) : Prop where

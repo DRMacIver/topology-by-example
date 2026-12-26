@@ -143,7 +143,7 @@ variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {E : ZFSet.{u}}
 
 /-- **No partition.** After a countable support iteration which uses the forcing with promises
 cofinally often, point-countable families of `ℵ₁` closed sets omit points. -/
-theorem PromiseStages.avoiding (hE : PromiseStages S E) (hCH : CHIn M.carrier) (hAll : AllPic S)
+theorem PromiseStages.avoiding_of_chStages (hE : PromiseStages S E) (hAll : CHStages S)
     {G : Set ZFSet.{u}} (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
     Avoiding (M.extend _ hG).carrier := by
   intro R hR hc ⟨T, hT⟩
@@ -163,7 +163,7 @@ theorem PromiseStages.avoiding (hE : PromiseStages S E) (hCH : CHIn M.carrier) (
     hasInjectionIn_trans hZ (prod_mem h1 h1) h1 (hasInjectionIn_prod_map h1 hB h1 h1
       (hasInjectionIn_of_subset h1 fun _ h ↦ h) hB1)
       (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In hsub)
-  have hcc := hAll.aleph2CC hCH
+  have hcc := hAll.aleph2CC
   -- Only the pairs of an index and a node matter.
   let R' := ZFSet.sep (· ∈ R) (ZFSet.prod (aleph1In M.carrier) rndBinSeqs.{u})
   have hR' : R' ∈ W := sep_mem_of_definable (by zfdef)
@@ -203,5 +203,12 @@ theorem PromiseStages.avoiding (hE : PromiseStages S E) (hCH : CHIn M.carrier) (
   refine ⟨y, hy, hyp, fun i hi hr ↦ ?_⟩
   obtain ⟨a, ha, h⟩ := exists_row hR' hi
   exact hn a ha fun t ht hty ↦ (h t ht).mpr ((hRi hi ht).mpr (hr t ht hty))
+
+/-- **No partition.** After a countable support iteration which uses the forcing with promises
+cofinally often, point-countable families of `ℵ₁` closed sets omit points. -/
+theorem PromiseStages.avoiding (hE : PromiseStages S E) (hCH : CHIn M.carrier) (hAll : AllPic S)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
+    Avoiding (M.extend _ hG).carrier :=
+  hE.avoiding_of_chStages (hAll.chStages hCH) hG
 
 end TopologyByExample.Forcing.PartitionPromise

@@ -77,7 +77,7 @@ private theorem exists_laver_stage (hS : AllPic S) (hlav : LaverStages S) (hCH :
             ∀ z ∈ X, z ∉ N → Covers (reals N) (len L) (pointOf z) := by
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hww := prod_mem hw hw
-  obtain ⟨α, hα, hαX⟩ := exists_stage_family hS hCH hG hww
+  obtain ⟨α, hα, hαX⟩ := (hS.chStages hCH).exists_stage_family hG hww
     (hasInjectionIn_trans hww hw aleph1In_mem hasInjectionIn_omega_prod_omega
       (hasInjectionIn_of_subset hw (omega_subset_alephNatIn 1))) hX
     (fun f hf ↦ (mem_omegaFunsIn.mp (hN.sub hf)).2.1) hi

@@ -238,7 +238,8 @@ theorem le_image {a r : ZFSet.{u}} (ha : a ∈ N₁)
     exact (key δ hδi hd').2
 
 /-- The successor step for conditions moving the generic filters. -/
-private theorem succ_step (hAll : AllPic spec) {W γ : ZFSet.{u}}
+private theorem succ_step (hprop : CSIterAllProper M spec)
+    (hL : LiftsPic spec θ N₁ N₂ h i) {W γ : ZFSet.{u}}
     (hW : ∀ β r, ZFSet.pair β r ∈ W ↔ β ∈ insert i i ∧
       r ∈ csIterP M spec (aleph2In M.carrier) ∧ MovesUpTo spec N₁ h i β r)
     (hγ : γ ∈ aleph2In M.carrier)
@@ -321,8 +322,8 @@ private theorem succ_step (hAll : AllPic spec) {W γ : ZFSet.{u}}
   obtain ⟨τ, hτB, hr₀τMem, hr₀τLe, hr₀τGen, hτM⟩ := exists_coord M Pγ Qγ F.iso rfl
     hPow2H hPγN hLeγN hhP hhL h2PN h2LeN (F.fix _ h2PN h2PN₂) (F.fix _ h2LeN h2LeN₂)
     (csIter_isProper_of_shelahIH spec hγIn
-      (csIter_shelah_extension spec hAll.proper hγIn))
-    hr₀Gen hMv hτ₀B hτ₀NG hr₀τ₀Mem (fun G hG _ => hAll γ hγ G hG)
+      (csIter_shelah_extension spec hprop hγIn))
+    hr₀Gen hMv hτ₀B hτ₀NG hr₀τ₀Mem (hL γ hγ hγi hγN r₀ hr₀Gen)
   have hPairMem : ZFSet.pair r₀ τ ∈ twoStepP M Pγ Qγ := mem_twoStepP.mpr ⟨hr₀P, hτB, hr₀τMem⟩
   obtain ⟨hrP, hrRestrγ, hrAppγ⟩ := csIter_succ_insert spec hγ hγ1In hPairMem
   let r := insert (ZFSet.pair γ τ) r₀
@@ -411,10 +412,11 @@ private theorem succ_step (hAll : AllPic spec) {W γ : ZFSet.{u}}
       · exact (spec.κ_ord.mem hγ).isTransitive _ hεγ hx
   exact ⟨r, hrP, hrRestrβ, hrGen, (hW _ _).mpr ⟨hγ1i, hr2, hmoves⟩, hrCL⟩
 
-/-- **The master theorem.** If every iterand satisfies the isomorphism condition, every
-condition of the first submodel at a stage `α ∈ N₁` up to `i` has a generic extension which
-moves the generic filters at all stages of `N₁` below `i` and up to `α`. -/
-theorem exists_master (hAll : AllPic spec) {α p : ZFSet.{u}} (hα : α ∈ insert i i) (hαN : α ∈ N₁)
+/-- **The master theorem.** If all iterands are proper and satisfy the isomorphism condition for
+the lifted isomorphisms, every condition of the first submodel at a stage `α ∈ N₁` up to `i` has a
+generic extension which moves the generic filters at all stages of `N₁` below `i` and up to `α`. -/
+theorem exists_master (hprop : CSIterAllProper M spec)
+    (hL : LiftsPic spec θ N₁ N₂ h i) {α p : ZFSet.{u}} (hα : α ∈ insert i i) (hαN : α ∈ N₁)
     (hα2 : α ∈ aleph2In M.carrier) (hp : p ∈ csIterP M spec α) (hpN : p ∈ N₁) :
     ∃ r, (csIterPoset M spec (ZFSet.mem_insert_of_mem _ hα2)).Le r p ∧
       IsNGenericIn M.carrier (csIterPoset M spec (ZFSet.mem_insert_of_mem _ hα2)) N₁ r ∧
@@ -439,7 +441,7 @@ theorem exists_master (hAll : AllPic spec) {α p : ZFSet.{u}} (hα : α ∈ inse
     · exact hβ
   have hext : Ext spec θ N₁ W (ZFSet.mem_insert_of_mem _ hα2) :=
     extension spec (W := W) (δ := i) F.iso.mem F.iso.regular F.iso.large F.iso.left hWM
-    (fun γ hγ hγ1 hs hγN hE ↦ F.succ_step hAll hW hγ hγ1 (hmem (hκ hγ1 hs) hs)
+    (fun γ hγ hγ1 hs hγN hE ↦ F.succ_step hprop hL hW hγ hγ1 (hmem (hκ hγ1 hs) hs)
       (hs (ZFSet.mem_insert _ _)) hγN hE)
     (fun α hα hs hαN hl r hr H ↦ by
       have hα2 := hκ hα hs

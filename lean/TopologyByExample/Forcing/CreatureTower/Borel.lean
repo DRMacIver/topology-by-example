@@ -54,7 +54,7 @@ theorem sparseAgreementIn_of_tower (hS : UsesTower S E) (hE : Spaced (aleph2In M
   intro X hX hs hi hbd hsep
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hww := prod_mem hw hw
-  obtain ⟨α, hα, hαX⟩ := exists_stage_family hAll hCH hG hww
+  obtain ⟨α, hα, hαX⟩ := (hAll.chStages hCH).exists_stage_family hG hww
     (hasInjectionIn_trans hww hw aleph1In_mem hasInjectionIn_omega_prod_omega
       (hasInjectionIn_of_subset hw (omega_subset_alephNatIn 1))) hX
     (fun f hf ↦ (mem_omegaFunsIn.mp (hs hf)).2.1) hi

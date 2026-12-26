@@ -133,10 +133,10 @@ theorem System.mixedTwo_tame (S : System M.carrier E L) (hCH : CHIn M.carrier)
     (hA : Supplies A fun N Q ↦ IsPicIn N.carrier Q)
     (hB : Supplies B fun N Q ↦ IsPicIn N.carrier Q)
     (hTM : T ∈ M.carrier) (hTs : IsStationaryIn M.carrier T) (hT : ∀ δ ∈ T, δ ∉ E) :
-    Tame (S.mixedTwo A B) :=
+    CHStages (S.mixedTwo A B) :=
   (picAt_alternate (supplies_limitMix (picStep_of_isPicIn hA T) (picStep_of_isPicIn hB T))
     (supplies_limitSuccMix (S.supplies_picStep _ _ hT)
-      (picStep_of_isPicIn (supplies_treePoset_isPicIn _ _) T)) hTM hTs).tame hCH
+      (picStep_of_isPicIn (supplies_treePoset_isPicIn _ _) T)) hTM hTs).chStages hCH
 
 /-- What the four iterands supply holds at every stage of the mixed iteration. -/
 theorem System.mixedTwo_stage (S : System M.carrier E L)
@@ -159,12 +159,12 @@ theorem exists_noTree_two {s b d c n P Q : Bool}
     (hB : ∀ M, Supplies (B M) fun N Q ↦ IsPicIn N.carrier Q)
     (hAr : ∀ M, Supplies (A M) AddsReal)
     (h : ∀ (M : CTM.{u}) (E L : ZFSet.{u}) (S : System M.carrier E L), CHIn M.carrier →
-      Tame (S.mixedTwo (A M) (B M)) → ∀ (G : Set ZFSet.{u})
+      CHStages (S.mixedTwo (A M) (B M)) → ∀ (G : Set ZFSet.{u})
       (hG : IsGeneric (csIterPoset M (S.mixedTwo (A M) (B M)) (ZFSet.mem_insert _ _)) G),
       InvariantValues (M.extend _ hG).carrier s b d c n P Q) (power : Bool) :
     ∃ (M : CTM.{u}) (E L : ZFSet.{u}) (S : System M.carrier E L) (G : Set ZFSet.{u})
       (hG : IsGeneric (csIterPoset M (S.mixedTwo (A M) (B M)) (ZFSet.mem_insert _ _)) G)
-      (N : CTM.{u}), CHIn M.carrier ∧ Tame (S.mixedTwo (A M) (B M)) ∧
+      (N : CTM.{u}), CHIn M.carrier ∧ CHStages (S.mixedTwo (A M) (B M)) ∧
       LastStep (M.extend _ hG) N ∧
       (withoutTree power s b d c n P Q).Holds N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
       LadderUniformisationIn N.carrier := by

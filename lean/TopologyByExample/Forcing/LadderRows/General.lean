@@ -55,12 +55,12 @@ theorem exists_noTree {s b d c n B P : Bool}
     (A : ∀ M : CTM.{u}, CSIterSpec M (aleph2In M.carrier))
     (hA : ∀ M, Supplies (A M) fun N Q ↦ IsPicIn N.carrier Q) (hAr : ∀ M, Supplies (A M) AddsReal)
     (h : ∀ (M : CTM.{u}) (E L : ZFSet.{u}) (S : System M.carrier E L), CHIn M.carrier →
-      Tame (S.mixed (A M)) → ∀ (G : Set ZFSet.{u})
+      CHStages (S.mixed (A M)) → ∀ (G : Set ZFSet.{u})
       (hG : IsGeneric (csIterPoset M (S.mixed (A M)) (ZFSet.mem_insert _ _)) G),
       InvariantValues (M.extend _ hG).carrier s b d c n B P) (power : Bool) :
     ∃ (M : CTM.{u}) (E L : ZFSet.{u}) (S : System M.carrier E L) (G : Set ZFSet.{u})
       (hG : IsGeneric (csIterPoset M (S.mixed (A M)) (ZFSet.mem_insert _ _)) G) (N : CTM.{u}),
-      CHIn M.carrier ∧ Tame (S.mixed (A M)) ∧ LastStep (M.extend _ hG) N ∧
+      CHIn M.carrier ∧ CHStages (S.mixed (A M)) ∧ LastStep (M.extend _ hG) N ∧
       (withoutTree power s b d c n B P).Holds N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
       LadderUniformisationIn N.carrier := by
   obtain ⟨M, hM⟩ := exists_isGround.{u} true

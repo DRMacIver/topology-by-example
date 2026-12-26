@@ -8,7 +8,8 @@ module
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.LindelofCones.Sentences
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.LadderRows.TameReals
+import TopologyByExample.Forcing.ProperModels.Reals
+import TopologyByExample.Forcing.JointProfiles.Localize
 import TopologyByExample.Forcing.LadderRows.TwoIterands
 import TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
@@ -117,7 +118,7 @@ theorem exists_promise_wide_ladder (power : Bool) :
       (iff_of_true rfl (hAll.not_meagreUniformity hG
         (supplies_wide_makesMeagre M _ _).cofinally_nonlimit))
       (iff_of_false Bool.false_ne_true (PartitionPromise.not_closedPartitionIn_of_avoiding
-        ((promiseStages_limitMix _ _ _ _).avoiding_of_tame hAll hG)))) power
+        ((promiseStages_limitMix _ _ _ _).avoiding_of_chStages hAll hG)))) power
   exact ⟨N, h⟩
 
 end TopologyByExample.Forcing
