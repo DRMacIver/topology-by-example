@@ -4015,3 +4015,7 @@ General results extracted from solutions of open problems:
 - `Spaces/ScottCliqueOrder`, `ScottCliqueTests` and `ScottCliqueIncidence`
   refine the word tests by countable cliques to separate the meta-Lindelöf
   property from metacompactness.
+- `Spaces/CrossedColumnsTrace` controls compact intersections away from
+  distinguished roots. `CrossedExtension` and `CrossedExtensionOrder`
+  attach these columns to a closed subspace and prove that the construction
+  preserves well-filteredness and the Scott topology for well-filtered Scott spaces.

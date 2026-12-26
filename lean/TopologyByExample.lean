@@ -5919,3 +5919,6 @@ public import TopologyByExample.Spaces.ScottIncidence
 public import TopologyByExample.Spaces.ScottCliqueOrder
 public import TopologyByExample.Spaces.ScottCliqueTests
 public import TopologyByExample.Spaces.ScottCliqueIncidence
+public import TopologyByExample.Spaces.CrossedColumnsTrace
+public import TopologyByExample.Spaces.CrossedExtension
+public import TopologyByExample.Spaces.CrossedExtensionOrder

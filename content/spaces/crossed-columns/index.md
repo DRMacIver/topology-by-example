@@ -4,7 +4,7 @@ construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
-  type: TopologyByExample.CrossedColumns
+  type: TopologyByExample.CrossedColumns Empty
   module: TopologyByExample.Spaces.CrossedColumns
 forms:
   subject: the space of crossed columns
