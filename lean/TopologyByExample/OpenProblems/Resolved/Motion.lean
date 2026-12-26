@@ -34,6 +34,7 @@ open Filter Set
 
 namespace TopologyByExample.OpenProblems.Resolved.Motion
 
+/-- The direct sum with one coordinate for each natural number. -/
 abbrev X (K : Type) [Field K] := ℕ →₀ K
 
 variable {K : Type} [Field K]
@@ -83,6 +84,7 @@ instance : MulAction (action K) (X K) where
 theorem faithful {g h : action K} (he : ∀ x : X K, g • x = h • x) : g = h :=
   Subtype.ext (AffineEquiv.ext he)
 
+/-- The linear part of the displacement of a motion. -/
 def delta (g : action K) : X K →ₗ[K] X K :=
   g.val.linear.toLinearMap - LinearMap.id
 
@@ -104,6 +106,7 @@ theorem even (g : action K) :
   rw [add_comm, add_comm (g • x)]
   exact (g.val.map_vadd x (basis K (2 * n))).trans (congrArg (· + g.val x) hn)
 
+/-- Translation by the given vector. -/
 def shift (v : X K) : action K :=
   ⟨AffineEquiv.constVAdd K (X K) v, by
     refine ⟨?_, Eventually.of_forall fun _ ↦ rfl⟩

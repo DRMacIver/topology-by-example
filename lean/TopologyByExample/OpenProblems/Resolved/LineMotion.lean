@@ -26,8 +26,10 @@ open Set Filter
 
 namespace TopologyByExample.OpenProblems.Resolved.Motion.Line
 
+/-- The space of lines through the origin. -/
 abbrev P (K : Type) [Field K] := Projectivization K (X K)
 
+/-- The subgroup fixing the origin acts on lines. -/
 def group (K : Type) [Field K] : Subgroup (action K) :=
   MulAction.stabilizer (action K) (0 : X K)
 
@@ -63,9 +65,11 @@ theorem basis_ne (K : Type) [Field K] (i : ℕ) : basis K i ≠ 0 := by
   have he := congrArg (fun v : X K ↦ v i) h
   simp [basis] at he
 
+/-- The first coordinate line. -/
 def pt (K : Type) [Field K] : P K := Projectivization.mk K (basis K 0) (basis_ne K 0)
 
 open scoped Classical in
+/-- The line spanned by a vector, using the first coordinate line at zero. -/
 def proj (x : X K) : P K := if h : x ≠ 0 then Projectivization.mk K x h else pt K
 
 theorem proj_ne {x : X K} (hx : x ≠ 0) : proj x = Projectivization.mk K x hx :=

@@ -221,7 +221,7 @@ public theorem decorated_rich [Countable X] [Infinite X]
   exact ⟨t, h⟩
 
 /-- The finite fixed set version of the decorated action theorem. -/
-public theorem decorated [Countable X] [Countable G] [Infinite X]
+public theorem decorated [Countable X] [Infinite X]
     {D : Set X} {c : X → Color} (r : Rich G c D) (sep : Separates G c)
     (trans : ∀ x y : X, ∃ g : G, g • x = y)
     (_fin : ∀ g : G, g ≠ 1 → {x ∈ D | g • x = x}.Finite)

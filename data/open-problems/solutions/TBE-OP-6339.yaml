@@ -6,7 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Resolved.Motion.Line.op6339
-points: 120
+points: 60
 notes: >-
   Coarsen the projective motion topology. Every transformation fixes a late even coordinate
   line. The open sets retained by an invariant filter give a hyperconnected T₁ space.

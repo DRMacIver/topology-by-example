@@ -27,6 +27,7 @@ namespace TopologyByExample.OpenProblems.Resolved.Motion.Line
 
 variable {K : Type} [Field K]
 
+/-- Every finite colouring appears repeatedly on even shifts after projection. -/
 @[expose] public def Patterns (c : P K → Color) : Prop :=
   ∀ (t : Finset (X K)) (f : X K → Color), ∃ᶠ n in atTop,
     ∀ x ∈ t, c (proj (x + basis K (2 * n))) = f x

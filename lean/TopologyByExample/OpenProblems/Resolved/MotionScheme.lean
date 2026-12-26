@@ -33,8 +33,11 @@ namespace TopologyByExample.OpenProblems.Resolved.Motion
 
 variable {K : Type} [Field K]
 
+/-- Displacement tables together with a vector that detects each table. -/
 structure Tables (K : Type) [Field K] where
+  /-- The allowed displacements at each level. -/
   E : ℕ → Set (X K)
+  /-- Test vectors whose images determine the recorded displacements. -/
   s : ℕ → X K
   zero : ∀ n, 0 ∈ E n
   small : ∀ n x, x ∈ E n → rank x ≤ n
@@ -84,12 +87,16 @@ limit point. The points used to realize finite patterns must eventually
 avoid all encodings. -/
 structure Scheme (K G Y : Type) [Field K] [Group G] [MulAction G Y]
     (p : Y) (r : Y → ℕ) (pat : X K → ℕ → Y) where
+  /-- The underlying displacement tables. -/
   tab : Tables K
+  /-- Each transformation expressed as an affine motion. -/
   π : G → action K
   inj : Function.Injective π
   one : π 1 = 1
+  /-- The increasing sequence of levels used for the tests. -/
   j : ℕ → ℕ
   mono : StrictMono j
+  /-- The test points for this action. -/
   s : ℕ → Y
   read : ∀ n (g : G), Fits (tab.E (j n)) (j n) (π g) →
     r (g • s n) = j n + 1 ∧ r (g • p) ≤ j n

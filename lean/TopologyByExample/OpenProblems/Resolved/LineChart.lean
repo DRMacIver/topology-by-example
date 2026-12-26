@@ -32,6 +32,7 @@ open TopologyByExample.OpenProblems.Resolved.ContactRigid
 
 namespace TopologyByExample.OpenProblems.Resolved.Motion.Line
 
+/-- The additive subgroup with zeroth coordinate zero. -/
 def H (K : Type) [Field K] : AddSubgroup (X K) where
   carrier := {x | x 0 = 0}
   zero_mem' := rfl
@@ -44,6 +45,7 @@ def H (K : Type) [Field K] : AddSubgroup (X K) where
 
 variable {K : Type} [Field K]
 
+/-- The affine chart obtained by setting the zeroth coordinate to one. -/
 def chart (v : H K) : P K := proj (basis K 0 + v.val)
 
 private theorem unit (v : H K) : (basis K 0 + v.val) 0 = 1 := by

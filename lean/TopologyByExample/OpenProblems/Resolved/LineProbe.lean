@@ -24,6 +24,7 @@ namespace TopologyByExample.OpenProblems.Resolved.Motion.Line
 
 variable {K : Type} [Field K]
 
+/-- The least initial segment of the basis spanning this line. -/
 def rankP (p : P K) : ℕ := rank p.rep
 
 theorem rank_proj {x : X K} (hx : x ≠ 0) : rankP (proj x) = rank x := by

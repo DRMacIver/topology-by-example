@@ -6,7 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Resolved.Motion.op6267
-points: 120
+points: 60
 notes: >-
   Coarsen the affine motion topology. Nonzero translations have no fixed point. The open
   sets retained by an invariant filter give a hyperconnected T₁ space. Restricting to proper
