@@ -13,8 +13,9 @@ public import TopologyByExample.Spaces.LexicographicOmegaOne
 The response at each stage determines one bit of a sequence omitted by the
 responses. The lower ray records one, the upper ray records zero.
 
-This construction is due to Dias and Tall, *Indestructibility of compact
-spaces*, arXiv:1211.1719v2, Theorem 1.9, Corollary 3.11 and Proposition 3.14.
+The space, and the fact that ONE has a winning strategy on it, are due to Dias and Tall,
+*Indestructibility of compact spaces*, arXiv:1211.1719v2, Theorem 1.9 and Corollary 3.11.
+They argue through destructibility by countably closed forcing; the strategy here is explicit.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

@@ -23,7 +23,31 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
     points: 10
     notes: >-
-      Square the one-point compactification of a discrete space of cardinality ℵ₁. The
-      square is Corson compact. Katětov’s product obstruction rules out complete normality.
-      Its cardinality ℵ₁ is below the continuum when CH fails. The previous award covers the
-      CH exclusion.
+      Yes, such a space exists whenever CH fails, and the failure of CH is consistent with
+      ZFC. With the first award, which excludes such spaces under CH, the statement is
+      independent of ZFC.
+
+      A compact space is Corson compact if it embeds in a power of the real line so that
+      every point of the image has only countably many nonzero coordinates. A space is
+      completely normal if any two sets A and B, each disjoint from the closure of the
+      other, have disjoint open neighbourhoods.
+
+      Let D be a discrete space with ℵ₁ points and let K be its one-point compactification,
+      with added point ∞. The neighbourhoods of ∞ are the sets that contain ∞ and all but
+      finitely many points of D. The example is the square K × K. It has ℵ₁ points, which is
+      fewer than 𝔠 when CH fails.
+
+      The space K is Corson compact. Send each d in D to the function on D that is 1 at d
+      and 0 elsewhere, and send ∞ to the zero function. The square of a Corson compact space
+      is Corson compact, since the two sets of coordinates can be placed side by side.
+
+      The square is not completely normal, by an argument of Katětov. Let C be a countably
+      infinite subset of D. Put A = D × {∞} and B = {∞} × C. The closure of A lies in K ×
+      {∞} and the closure of B lies in {∞} × K, so each set is disjoint from the closure of
+      the other.
+
+      Suppose U and V are disjoint open sets containing A and B. For each c in C, the set V
+      contains (d, c) for all but finitely many d in D. Since C is countable and D is
+      uncountable, some d in D has (d, c) in V for every c in C. But U contains (d, ∞), so
+      it contains (d, c) for all but finitely many c in C. Then U and V meet, a
+      contradiction.

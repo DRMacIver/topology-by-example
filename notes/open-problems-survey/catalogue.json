@@ -40809,8 +40809,8 @@
       ],
       "source_id": "qagt-v29n2-p91-tall",
       "locator": "Problem 5.4 (S_1), p. 8",
-      "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open; by Theorem 5.5, ONE lacking a winning strategy in G_1^{omega_1}(O, O) characterizes Lindelof indestructibility.",
+      "axioms_or_forcing_note": "ZFC; the answer is negative under CH",
+      "status_notes": "Under CH the answer is negative: Dias and Tall (Indestructibility of compact spaces, arXiv:1211.1719, Theorem 1.9) give a compact Hausdorff space that satisfies S_1^{omega_1}(O, O) although ONE has a winning strategy in G_1^{omega_1}(O, O). Their Problem 3.15 asks for such a space in ZFC or under weaker hypotheses such as MA. By Theorem 5.5 of the source, ONE lacking a winning strategy in G_1^{omega_1}(O, O) characterizes Lindelof indestructibility.",
       "rank": 1325,
       "id": "TBE-OP-1325"
     },
