@@ -20,7 +20,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 open Set
 

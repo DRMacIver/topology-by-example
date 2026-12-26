@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11740
+resolution: disproved
+points_waived: true
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 0
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StripSelections.op11740
+notes: >-
+  The strip ω₁ × [0,1] has subordinate partitions of unity for
+  point-finite open covers. The field in TBE-OP-2705 admits a global
+  constant map taking allowed values wherever zero is absent and has
+  no selection. This also answers the formulation with the stronger
+  cover condition missing from TBE-OP-3850.

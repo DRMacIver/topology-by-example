@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2705
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StripSelections.op2705
+notes: >-
+  Prescribe the constant boundary value for the linear field in
+  TBE-OP-2250. The same constant works at every point where zero is
+  absent, but the resulting lower semicontinuous closed convex field
+  on the ordinal strip has no continuous selection.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2250
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StripSelections.op2250
+notes: >-
+  A lower semicontinuous family of closed linear subspaces over
+  ω₁ × [0,1] has the zero selection. A constant selection on the closed
+  bottom edge cannot extend, by compactness of the range on the strip
+  and countability of the coordinates used in the summable families.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1837
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StripSelections.op1837
+notes: >-
+  On the countably compact collectionwise normal strip ω₁ × [0,1], the
+  closed convex field obtained by prescribing a value along the bottom
+  edge has singleton values wherever it omits zero. A selection would
+  extend the forbidden boundary values for the underlying linear field.
