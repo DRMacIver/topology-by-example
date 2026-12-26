@@ -26,6 +26,9 @@ functions vanishes on the root and exceeds every chosen threshold at
 the tested point. The finite detection property of the supports then
 gives a contradiction.
 
+The last step of `op3509` follows `small_pseudocharacter` in Deklan Webster's
+solution of TBE-OP-0831.
+
 This file was written by Codex (OpenAI's GPT-6 model) working under the direction
 of Evgenii Pavlov.
 -/

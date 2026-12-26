@@ -18,6 +18,8 @@ coordinates witnesses this. For each of those neighbourhoods, its basic
 support and F therefore share a coordinate on which f is nonzero, by
 finite interpolation.
 
+The lemma `finite_test` follows `cp_cyl` in Deklan Webster's solution of TBE-OP-0831.
+
 This file was written by Codex (OpenAI's GPT-6 model) working under the direction
 of Evgenii Pavlov.
 -/
