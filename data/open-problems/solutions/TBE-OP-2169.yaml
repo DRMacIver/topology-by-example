@@ -1,0 +1,21 @@
+problem_id: TBE-OP-2169
+resolution: consistent
+side: consistent_not
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_op2169_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Use the lexicographic power of the nonnegative rationals of length ω₁. This order
+  topology is regular and T₁. A cylinder with no countable subcover would split into two
+  such cylinders. Iterating to the right forces the discarded cylinders into a
+  neighbourhood of an eventually zero string, proving Lindelöfness. Under CH partition
+  the innings into two sets of size ℵ₁. Single choices suffice to cover the eventually
+  zero strings first and then the closed remainder, whose points are determined by
+  countable prefixes. In the game the first player forces a missed string by recording
+  an upper bound on the finitely many chosen thresholds at each inning. This gives the
+  negative consistency direction.
