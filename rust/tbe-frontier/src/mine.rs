@@ -917,30 +917,33 @@ pub fn filter_mined(
                         t0.elapsed().as_secs_f64()
                     );
                 }
-                let Some(ucls) = unit_closure(sat, n_props, q) else {
-                    return Outcome::RejectedFast;
-                };
-                if filter
-                    .exclude_closure_any
-                    .iter()
-                    .any(|&l| ucls.has(l as usize))
+                if !filter.exclude_closure_any.is_empty() || !filter.require_closure_all.is_empty()
                 {
-                    return Outcome::RejectedFast;
-                }
-                if !filter.require_closure_all.is_empty() {
-                    let mut probe = Vec::with_capacity(q.len() + 1);
-                    for &l in q {
-                        probe.push(Lit(l as u32));
+                    let Some(ucls) = unit_closure(sat, n_props, q) else {
+                        return Outcome::RejectedFast;
+                    };
+                    if filter
+                        .exclude_closure_any
+                        .iter()
+                        .any(|&l| ucls.has(l as usize))
+                    {
+                        return Outcome::RejectedFast;
                     }
-                    for &req in &filter.require_closure_all {
-                        if ucls.has(req as usize) {
-                            continue;
+                    if !filter.require_closure_all.is_empty() {
+                        let mut probe = Vec::with_capacity(q.len() + 1);
+                        for &l in q {
+                            probe.push(Lit(l as u32));
                         }
-                        probe.push(Lit(lit_neg(req) as u32));
-                        let sat_res = sat.solve(&probe);
-                        probe.pop();
-                        if matches!(sat_res, SolveResult::Sat) {
-                            return Outcome::RejectedFast;
+                        for &req in &filter.require_closure_all {
+                            if ucls.has(req as usize) {
+                                continue;
+                            }
+                            probe.push(Lit(lit_neg(req) as u32));
+                            let sat_res = sat.solve(&probe);
+                            probe.pop();
+                            if matches!(sat_res, SolveResult::Sat) {
+                                return Outcome::RejectedFast;
+                            }
                         }
                     }
                 }

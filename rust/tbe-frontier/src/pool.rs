@@ -1,6 +1,6 @@
 //! Baseline profile pool construction, exact SAT closure, and deduplication.
 
-use crate::bitset::{lit_code, lit_neg, LitBits};
+use crate::bitset::{lit_code, LitBits};
 use crate::shadow::ShadowOverlay;
 use rayon::prelude::*;
 use rustc_hash::{FxHashMap, FxHashSet};
@@ -87,63 +87,16 @@ pub fn solver_from_clauses(n_props: usize, zfc_clauses: &[Vec<u16>]) -> SatSolve
     sat
 }
 
-/// Compute exact SAT closure of `seed` literals under `sat`:
-/// unit propagation plus model-pruned probing of remaining variables.
-/// Returns `None` if `seed` is UNSAT.
+/// All consequences on the property variables, or `None` if the seed is inconsistent.
+/// Reuse the query solver's opposite-polarity search. It keeps the seed on the
+/// trail and drops every variable that changes sign between two models.
 pub fn exact_closure(sat: &mut SatSolver, n_props: usize, seed: &[u16]) -> Option<LitBits> {
-    let assump: Vec<Lit> = seed.iter().map(|&c| Lit(c as u32)).collect();
+    let assumptions: Vec<_> = seed.iter().map(|&c| Lit(c as u32)).collect();
+    let vars: Vec<_> = (0..n_props).collect();
+    let forced = sat.forced_literals(&assumptions, &vars).ok()?;
     let mut bits = LitBits::new(2 * n_props);
-
-    match sat.unit_propagate_under(&assump) {
-        Err(()) => return None,
-        Ok(forced) => {
-            for (v, val) in forced {
-                if v < n_props {
-                    bits.set(lit_code(v, val) as usize);
-                }
-            }
-        }
-    }
-    for &c in seed {
-        if (c as usize) < 2 * n_props {
-            bits.set(c as usize);
-        }
-    }
-
-    let model = match sat.solve(&assump) {
-        SolveResult::Unsat(_) => return None,
-        SolveResult::Sat => sat.snapshot_model(n_props),
-    };
-
-    // Candidate literals implied by the first model that aren't yet proved forced.
-    let mut candidates: Vec<u16> = Vec::new();
-    for v in 0..n_props {
-        let pos_c = lit_code(v, true);
-        let neg_c = lit_code(v, false);
-        if bits.has(pos_c as usize) || bits.has(neg_c as usize) {
-            continue;
-        }
-        let val = model[v] == 1;
-        candidates.push(lit_code(v, val));
-    }
-
-    // Check remaining candidates directly against SAT, pruning using each witness model.
-    while let Some(cand) = candidates.pop() {
-        let mut probe = assump.clone();
-        probe.push(Lit(lit_neg(cand) as u32));
-        match sat.solve(&probe) {
-            SolveResult::Unsat(_) => {
-                bits.set(cand as usize);
-            }
-            SolveResult::Sat => {
-                let m = sat.snapshot_model(n_props);
-                candidates.retain(|&c| {
-                    let v = (c >> 1) as usize;
-                    let want = if (c & 1) == 0 { 1u8 } else { 2u8 };
-                    m[v] == want
-                });
-            }
-        }
+    for (v, val) in forced {
+        bits.set(lit_code(v, val) as usize);
     }
     Some(bits)
 }
@@ -250,8 +203,16 @@ pub fn build_pool(
 ) -> Result<BuiltPool, String> {
     let (effective_kb, shadow_rule_ids, shadow_space_ids) = if let Some(ov) = shadow {
         let aug = crate::shadow::augment_kb(kb, ov, shadow_include_extra);
-        let rids: Vec<String> = ov.rules.iter().map(|r| format!("shadow-rule-{}", r.id)).collect();
-        let sids: Vec<String> = ov.spaces.iter().map(|s| format!("shadow-space-{}", s.id)).collect();
+        let rids: Vec<String> = ov
+            .rules
+            .iter()
+            .map(|r| format!("shadow-rule-{}", r.id))
+            .collect();
+        let sids: Vec<String> = ov
+            .spaces
+            .iter()
+            .map(|s| format!("shadow-space-{}", s.id))
+            .collect();
         (aug, rids, sids)
     } else {
         (kb.clone(), Vec::new(), Vec::new())
@@ -259,8 +220,18 @@ pub fn build_pool(
     let zero_shadow = shadow.is_none();
     let kb_index = KbIndex::build(effective_kb);
     let n_props = kb_index.kb.properties.len();
-    let prop_ids: Vec<String> = kb_index.kb.properties.iter().map(|p| p.id.clone()).collect();
-    let cond_ids: Vec<String> = kb_index.kb.conditions.iter().map(|c| c.id.clone()).collect();
+    let prop_ids: Vec<String> = kb_index
+        .kb
+        .properties
+        .iter()
+        .map(|p| p.id.clone())
+        .collect();
+    let cond_ids: Vec<String> = kb_index
+        .kb
+        .conditions
+        .iter()
+        .map(|c| c.id.clone())
+        .collect();
     let cond_triggers: Vec<(usize, u16)> = kb_index
         .compiled_cond_implied_by
         .iter()
@@ -511,4 +482,45 @@ pub fn build_pool(
         raw_profile_count,
         inconsistent_skipped,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn closure_matches_exhaustive_models_on_reused_solver() {
+        // A implies B by cases on C, with a unit, a free variable and
+        // further restrictions on B and C. Include inconsistent seeds.
+        let clauses = vec![vec![1, 2, 4], vec![1, 2, 5], vec![3, 5], vec![6]];
+        let n = 5;
+        let mut solver = solver_from_clauses(n, &clauses);
+        let holds = |m: usize, l: u16| (m >> (l / 2)) & 1 != (l & 1) as usize;
+        for mut code in 0..3usize.pow(n as u32) {
+            let mut seed = Vec::new();
+            for v in 0..n {
+                if code % 3 != 0 {
+                    seed.push(lit_code(v, code % 3 == 1));
+                }
+                code /= 3;
+            }
+            let models: Vec<_> = (0..1 << n)
+                .filter(|&m| {
+                    clauses.iter().all(|c| c.iter().any(|&l| holds(m, l)))
+                        && seed.iter().all(|&l| holds(m, l))
+                })
+                .collect();
+            let result = exact_closure(&mut solver, n, &seed);
+            assert_eq!(result.is_none(), models.is_empty(), "seed {seed:?}");
+            if let Some(closed) = result {
+                for l in 0..(2 * n) as u16 {
+                    assert_eq!(
+                        closed.has(l as usize),
+                        models.iter().all(|&m| holds(m, l)),
+                        "seed {seed:?}, literal {l}"
+                    );
+                }
+            }
+        }
+    }
 }
