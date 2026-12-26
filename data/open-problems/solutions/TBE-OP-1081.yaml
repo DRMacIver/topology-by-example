@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1081
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpTag.op1081
+notes: >-
+  Yes in ZFC. V. V. Tkachuk, Cp-theory in 2022, Questions Answers Gen.
+  Topology 41 (2023), Problem 64, p. 116. For every nonseparable compactum
+  we construct a discrete family whose closure contains zero and a nonzero
+  function vanishing on each prescribed countable set. In the ccc case,
+  put bumps on a π-base in one region and distinguish their approximants
+  using pairs of evaluations in another. The large-density argument uses
+  the method of M. Džamonja and I. Juhász, CH, a problem of Rolewicz and
+  bidiscrete systems, https://arxiv.org/abs/0910.3091. Local π-character
+  and two pairs per test cover singular cardinals.
