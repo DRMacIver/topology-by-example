@@ -45,11 +45,6 @@ theorem IsTower.extend_of_dominated {V W : Set ZFSet.{u}} [TransitiveModel V] [T
   rw [apply_eq_of_mem (isFunction_of_isFunc hff) hxz] at hz
   exact (isOrdinal_omega.mem hy).isTransitive _ this hz
 
-/-- The set `P` almost contains the rows with index in `Y` and is almost disjoint from the other
-rows with index in `I`. -/
-def Separates (I A Y P : ZFSet.{u}) : Prop :=
-  ∀ i ∈ I, ∀ᶠ k : ℕ in Filter.atTop, ZFSet.pair i (zfNat k) ∈ A → (zfNat k ∈ P ↔ i ∈ Y)
-
 /-- The generic object of the coding forcing gives a separating set. -/
 theorem Setting.exists_separates (M : CTM.{u}) {B A e Y : ZFSet.{u}}
     (S : Setting M.carrier B A e Y) {I : ZFSet.{u}} (hI : I = aleph1In M.carrier)
