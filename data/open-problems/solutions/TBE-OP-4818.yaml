@@ -1,12 +1,31 @@
 problem_id: TBE-OP-4818
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsCH.tbe_op_4818"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under ch (witnessed by `luzin-comb-compact`)."
-points: 10
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsCH.tbe_op_4818"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under ch (witnessed by `luzin-comb-compact`)."
+    points: 10
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code / Codex"
+    model: "Claude Opus 5.6 / GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TreeIncidence.op4818
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.TreeIncidence.op4818Certificate
+    notes: >-
+      Force with a merging Souslin tree over a model of the restricted Martin axiom, as in
+      Larson and Todorčević's Katětov's problem. A splitting principle, adapting an argument of
+      Larson and Tall, and a finite-incidence colouring principle control the decomposition at
+      ω₁, and Shelah's argument in Diamonds gives the guessing principle at ω₂. Every open
+      subspace of a first countable completely normal compact Hausdorff space then partitions
+      into relatively clopen Lindelöf pieces, giving hereditary paracompactness. Larson and Tall
+      proved a stronger statement from a supercompact cardinal, which is not needed here.
+    points: 10

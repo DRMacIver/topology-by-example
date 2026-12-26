@@ -1,14 +1,30 @@
 problem_id: TBE-OP-4836
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12B.chFrontier35CardLeCAndNotSeqCompactAndHsep_not_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 10
-notes: >-
-  Half-award independence resolution (consistent_not) under CH (c = aleph_1): follows from the ZFC
-  theorem that every non-sequentially-compact compact Hausdorff space has cardinality >= 2^{aleph_1}.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12B.chFrontier35CardLeCAndNotSeqCompactAndHsep_not_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 10
+    notes: >-
+      Half-award independence resolution (consistent_not) under CH (c = aleph_1): follows from the ZFC
+      theorem that every non-sequentially-compact compact Hausdorff space has cardinality >= 2^{aleph_1}.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallCohenCompacta.op4836
+    forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistent
+    notes: >-
+      The binary branch construction for TBE-OP-5935 uses the approach of §4 of Alan Dow's
+      Set-Theoretic Update on Topology. Adding ℵ₂ Cohen reals over GCH gives the splitting
+      principle and 2^ℵ₁ = 𝔠. The resulting compact Hausdorff space is hereditarily separable,
+      has at most 𝔠 points and is not sequentially compact.
+    points: 10

@@ -1,14 +1,29 @@
 problem_id: TBE-OP-4522
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12B.chFrontier02CardLeCAndCountTightAndNotSeqCompact_not_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 10
-notes: >-
-  Half-award independence resolution (consistent_not) under CH (c = aleph_1): follows from the ZFC
-  theorem that every non-sequentially-compact compact Hausdorff space has cardinality >= 2^{aleph_1}.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12B.chFrontier02CardLeCAndCountTightAndNotSeqCompact_not_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 10
+    notes: >-
+      Half-award independence resolution (consistent_not) under CH (c = aleph_1): follows from the ZFC
+      theorem that every non-sequentially-compact compact Hausdorff space has cardinality >= 2^{aleph_1}.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallCohenCompacta.op4522
+    forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistent
+    notes: >-
+      The Cohen model example for TBE-OP-5935 is a hereditarily separable compact Hausdorff
+      space with at most 𝔠 points which is not sequentially compact. Hereditary separability
+      gives countable tightness.
+    points: 10

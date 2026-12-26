@@ -1,12 +1,29 @@
 problem_id: TBE-OP-4841
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsCH.tbe_op_4841"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under ch (witnessed by `nyikos-bella-ch-radial`)."
-points: 10
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsCH.tbe_op_4841"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under ch (witnessed by `nyikos-bella-ch-radial`)."
+    points: 10
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code / Codex"
+    model: "Claude Opus 5.6 / GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.RadialTraces.op4841
+    forcing_declaration: TopologyByExample.Forcing.Dow.consistent
+    notes: >-
+      Following Alan Dow's On compact separable radial spaces (1997), a finite support iteration
+      of length ω₂ forces a principle for two families of subsets of the natural numbers.
+      Applying it to convergent sequences in a countable dense set and to open sets separating a
+      cluster point from initial segments of a free sequence shows that every separable radial
+      compact Hausdorff space is Fréchet–Urysohn.
+    points: 350
