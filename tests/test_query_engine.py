@@ -700,6 +700,8 @@ def test_closure_degree_queries(real_kb_engine: QueryEngine) -> None:
         "forall(x, y, embeds(dense, x, y) -> wL(y) <= wL(x))",
         "forall(x, y, surjects(x, y) -> aL(y) <= aL(x))",
         "forall(x, dense-isolated-points(x) -> piw(x) = c(x))",
+        "forall(x, sigma-locally-finite-pi-base(x) -> piw(x) = wL(x))",
+        "forall(x, t-half(x) & sigma-locally-finite-pi-base(x) -> piw(x) <= e(x))",
         "forall(x, t-d(x) & nodec(x) & resolvable(x) -> s(x) = e(x))",
         "forall(x, t-d(x) & nodec(x) -> s(x) <= max(c(x), e(x)))",
         "forall(x, k : card, t-d(x) & nodec(x) & c(x) <= k & e(x) <= k -> s(x) <= k)",

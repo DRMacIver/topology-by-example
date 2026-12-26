@@ -149,11 +149,20 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   intersections of dense Gδ sets, almost P-spaces and the two Volterra
   properties. The `Operators/Volterra*` modules treat sums, products, powers,
   extensions, indiscrete fibres and the one-point compactification.
+  `Theorems/SigmaLocallyFinitePiBase`, `VolterraCategory`, `VolterraNetworks`
+  and `VolterraSelections` connect the Volterra properties to category.
+  `Cardinals/LocallyFinitePiBases` bounds π-weight by weak Lindelöf degree
+  and, under T₁⁄₂, by extent. The `Operators/LocallyFinitePi*` modules
+  treat the corresponding π-bases under the standard constructions.
   `Theorems/StrongFrechetUrysohn` and `FrechetAlpha` characterise the strong
   and strict Fréchet–Urysohn properties by sequence selection. `FrechetCompact`,
   `FrechetProductConverse` and `Operators/FrechetSelectionProducts` relate them
   to countable compactness, products and topological groups.
   `FrechetSequentialSets` supplies almost discrete examples.
+  `Operators/DuplicateFrechetSelection` proves reflection and preservation
+  by the Alexandroff duplicate. `Theorems/CompleteCoverMenger` deduces
+  σ-compactness from Menger selection and a complete sequence of covers
+  in a regular space.
   `Operators/FrechetOnePoint` describes first countability at infinity and
   transfers of sequence selection. `Theorems/CompactOuterCharacter`,
   `PointwiseTypeCriteria`, `CountableTypeAt` and `CompactCharacterCoherence`
@@ -3760,6 +3769,8 @@ and not Hausdorff.
 `Spaces/PairedMoore` combines two copies of Moore’s construction with
 successive oscillation counts to separate Rothberger from ω-Lindelöf, and
 `Spaces/PairedMooreSeparation` proves that it is Tychonoff.
+`Theorems/PairedMooreHurewicz` and `PairedMooreSquare` prove that it is
+Hurewicz and that its square is not Lindelöf.
 `Theorems/RetractGames` transfers winning strategies in the cover games and the
 strong Choquet game to retracts. `Operators/DuplicateGames` applies this to the
 Alexandroff duplicate, lifts the compact cover games and the strong Choquet game

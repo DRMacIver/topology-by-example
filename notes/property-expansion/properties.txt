@@ -14,6 +14,7 @@ pointwise-countable-type
 quasi-h-closed
 quasi-regular
 resolvable
+sigma-locally-finite-pi-base
 strictly-frechet-urysohn
 strongly-frechet-urysohn
 submaximal

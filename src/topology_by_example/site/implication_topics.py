@@ -83,7 +83,7 @@ TOPICS = [
     ("networks", "Bases and networks", """
         second-countable countable-k-network countable-network sigma-locally-finite-base
         sigma-locally-finite-k-network sigma-locally-finite-network aleph-zero-space aleph-space cosmic
-        sigma-space regular-hausdorff
+        sigma-space regular-hausdorff sigma-locally-finite-pi-base countable-pi-weight
     """),
     ("sequences", "Sequences and tightness", """
         first-countable w-space strictly-frechet-urysohn strongly-frechet-urysohn frechet-urysohn
@@ -110,6 +110,7 @@ TOPICS = [
     """),
     ("volterra", "Dense intersections", """
         p-space almost-p-space volterra weakly-volterra baire second-category
+        sigma-locally-finite-pi-base countable-pi-weight
         dense-isolated-points countable-sets-closed gdelta-points has-isolated-point resolvable
     """),
     ("completeness", "Completeness and category", """

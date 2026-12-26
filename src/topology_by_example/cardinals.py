@@ -217,6 +217,7 @@ ORDERS = (
     ("lindelofDegree", "almostLindelofDegree", "regular"),
     ("lindelofDegree", "weakLindelofDegree", "paracompact"),
     ("weight", "weakLindelofDegree", "sigma-locally-finite-base"),
+    ("piWeight", "weakLindelofDegree", "sigma-locally-finite-pi-base"),
     ("networkWeight", "lindelofDegree", "sigma-locally-finite-network"),
     ("kNetworkWeight", "lindelofDegree", "sigma-locally-finite-k-network"),
 )
@@ -233,6 +234,8 @@ RULES = (
     Rule("piWeight", "cellularity", "piWeight_le_cellularity_of_denseIsolated", "dense-isolated-points"),
     Rule("piCharacter", "tightness", "piCharacter_le_tightness_of_denseIsolated", "dense-isolated-points"),
     Rule("spread", "extent", "spread_le_extent_of_resolvable", ("t-d", "nodec", "resolvable")),
+    Rule("piWeight", "extent", "piWeight_le_extent_of_sigmaLocallyFinitePiBase",
+         ("t-half", "sigma-locally-finite-pi-base")),
     Rule("size", "card", "mk_le_card"),
     Rule("card", "cellularity", "card_le_cellularity_of_discrete", "discrete"),
     Rule("card", "extent", "card_le_extent_of_discrete", "discrete"),

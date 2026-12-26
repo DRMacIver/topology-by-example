@@ -99,6 +99,7 @@ public import TopologyByExample.Cardinals.LeafBundle001
 public import TopologyByExample.Cardinals.LeafBundle002
 public import TopologyByExample.Cardinals.LeafBundle003
 public import TopologyByExample.Cardinals.LocallyFiniteDegrees
+public import TopologyByExample.Cardinals.LocallyFinitePiBases
 public import TopologyByExample.Cardinals.MapMonotonicity
 public import TopologyByExample.Cardinals.MixedCoverProducts
 public import TopologyByExample.Cardinals.NetworkPowers
@@ -1407,6 +1408,7 @@ public import TopologyByExample.Operators.DenseSetProducts
 public import TopologyByExample.Operators.DiscreteProductTransfers
 public import TopologyByExample.Operators.DiscreteProductTransfers.Records
 public import TopologyByExample.Operators.DuplicateClosureCovers
+public import TopologyByExample.Operators.DuplicateFrechetSelection
 public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Operators.DyadicStepFunctions
 public import TopologyByExample.Operators.DyadicStepFunctionsProperties
@@ -1426,6 +1428,10 @@ public import TopologyByExample.Operators.JonesChain
 public import TopologyByExample.Operators.KolmogorovQuotient
 public import TopologyByExample.Operators.LeafBundle001
 public import TopologyByExample.Operators.LocallyCountableTransfers
+public import TopologyByExample.Operators.LocallyFinitePiExtensions
+public import TopologyByExample.Operators.LocallyFinitePiFibres
+public import TopologyByExample.Operators.LocallyFinitePiPower
+public import TopologyByExample.Operators.LocallyFinitePiProducts
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.PSpaceSelection
 public import TopologyByExample.Operators.PairGluing
@@ -1723,6 +1729,7 @@ public import TopologyByExample.Theorems.CompactOuterCharacter
 public import TopologyByExample.Theorems.CompactRefinements
 public import TopologyByExample.Theorems.CompactSquareBouquets
 public import TopologyByExample.Theorems.CompactSquareNetworks
+public import TopologyByExample.Theorems.CompleteCoverMenger
 public import TopologyByExample.Theorems.CompletelyNormalHyperconnected
 public import TopologyByExample.Theorems.ConeBlowUpCovering
 public import TopologyByExample.Theorems.ContractibleCurveFixedPoints
@@ -1782,6 +1789,7 @@ public import TopologyByExample.Theorems.MetacompactRegularity
 public import TopologyByExample.Theorems.MetacompactRetracts
 public import TopologyByExample.Theorems.NodecCompactSets
 public import TopologyByExample.Theorems.PairedMooreHurewicz
+public import TopologyByExample.Theorems.PairedMooreSquare
 public import TopologyByExample.Theorems.PairedPlaneCompact
 public import TopologyByExample.Spaces.OrdinalChainStar
 public import TopologyByExample.Spaces.CountableMetrizableWitnesses
@@ -2831,6 +2839,7 @@ public import TopologyByExample.Theorems.SharpBouquetCovering
 public import TopologyByExample.Theorems.SharpBouquetLaws
 public import TopologyByExample.Theorems.SheetStrata
 public import TopologyByExample.Theorems.SigmaCompactTotallySeparated
+public import TopologyByExample.Theorems.SigmaLocallyFinitePiBase
 public import TopologyByExample.Theorems.SigmaPowers
 public import TopologyByExample.Theorems.SineInsertionFixedPoints
 public import TopologyByExample.Theorems.SpaceStrata
@@ -4614,7 +4623,10 @@ public import TopologyByExample.Theorems.UniformBridgeSize
 public import TopologyByExample.Theorems.UniformUltrafilterDoubledExtra
 public import TopologyByExample.Theorems.UniformConeReflections
 public import TopologyByExample.Theorems.UnitCommutativity
+public import TopologyByExample.Theorems.VolterraCategory
 public import TopologyByExample.Theorems.VolterraInducing
+public import TopologyByExample.Theorems.VolterraNetworks
+public import TopologyByExample.Theorems.VolterraSelections
 public import TopologyByExample.Theorems.VolterraSpaces
 public import TopologyByExample.Theorems.WCompactCovers
 public import TopologyByExample.Theorems.WFiltered
