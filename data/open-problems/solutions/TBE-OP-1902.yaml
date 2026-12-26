@@ -1,0 +1,22 @@
+problem_id: TBE-OP-1902
+resolution: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpBeta.op1902
+notes: >-
+  No in ZFC for the uncountable-index question of Tkachenko and
+  Tkachuk, as recorded in Tkachuk, A Cp-Theory Problem Book, Vol. 4,
+  Open Problem 4.1.10, p. 651. Use the one-point compactification
+  of the sum of Stone–Čech compactifications of discrete sets A_n.
+  Rescale evaluations in component n by n+1 and clip to the unit
+  interval. Every cube vector lifts by componentwise extension and
+  division by n+1. A discrete C*-embedded set meets only finitely
+  many components, since otherwise an alternating bounded function
+  could not extend continuously at infinity. Choose each A_n larger
+  than the preceding compactified components and infinity together.
+  This gives a counterexample at a singular cardinal and leaves
+  the regular cardinal case undecided.
