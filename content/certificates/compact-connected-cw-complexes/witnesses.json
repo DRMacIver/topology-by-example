@@ -1400,6 +1400,34 @@
     {
       "recipe": "rationally-acyclic-small-cover",
       "pattern": "0000110010001001011"
+    },
+    {
+      "recipe": "order-blow-up-suspension-double",
+      "pattern": "0000000001001001011"
+    },
+    {
+      "recipe": "order-blow-up-double",
+      "pattern": "0000000001101001011"
+    },
+    {
+      "recipe": "order-blow-up-suspension-higman",
+      "pattern": "0000100001001001011"
+    },
+    {
+      "recipe": "order-blow-up-higman",
+      "pattern": "0000100001101001011"
+    },
+    {
+      "recipe": "order-blow-up-suspension-icosahedral",
+      "pattern": "0001000001001001011"
+    },
+    {
+      "recipe": "order-blow-up-icosahedral",
+      "pattern": "0001000001101001011"
+    },
+    {
+      "recipe": "order-blow-up-suspension",
+      "pattern": "0111100001001001011"
     }
   ]
 }
