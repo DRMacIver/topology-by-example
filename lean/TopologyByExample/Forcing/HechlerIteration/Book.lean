@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 public import TopologyByExample.Forcing.Miller.Uniform
 import TopologyByExample.Forcing.Internal.Selector
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Finite support iterations of definable forcing
@@ -462,21 +461,6 @@ private theorem exists_choice {B b₀ : ZFSet.{u}} {P : ZFSet.{u} → ZFSet.{u} 
   · rintro x y b (h | ⟨h, -⟩) hex
     · exact h.1
     · exact (h hex).elim
-
-/-- The name with the empty values is a nice name. -/
-theorem empty_nice : ZFSet.prod (ZFSet.prod (aleph1In M) (aleph1In M)) {∅} ∈
-    fsNicePreorders M := by
-  have h1 := prod_mem (aleph1In_mem (M := M)) aleph1In_mem
-  have hP2 : fsDomain M (aleph2In M) ∈ M := fsDomain_mem aleph2In_mem
-  have h0 := empty_mem M
-  refine (mem_funsIn h1 (cntSubsetsIn_mem hP2)).mpr
-    ⟨prod_mem h1 (singleton_mem h0), fun z hz ↦ ?_, fun z hz ↦ ?_⟩
-  · obtain ⟨x, hx, A, hA, rfl⟩ := ZFSet.mem_prod.mp hz
-    rw [ZFSet.mem_singleton.mp hA]
-    exact ZFSet.pair_mem_prod.mpr ⟨hx, (mem_cntSubsetsIn hP2).mpr ⟨h0,
-      fun _ h ↦ (ZFSet.notMem_empty _ h).elim, isCountableIn_of_isFiniteIn h0 isFiniteIn_empty⟩⟩
-  · exact ⟨∅, ZFSet.pair_mem_prod.mpr ⟨hz, ZFSet.mem_singleton.mpr rfl⟩,
-      fun A hA ↦ ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hA).2⟩
 
 /-- The condition `q` forces the relation named by `F` to have the property. -/
 private def Loc (M : Set ZFSet.{u}) [TransitiveModel M] (φ : ZFFormula) (p α le q F : ZFSet.{u}) :

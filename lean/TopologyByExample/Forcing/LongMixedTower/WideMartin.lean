@@ -164,7 +164,7 @@ private theorem admissible_point {Q : ForcingPoset N} (hQ : HasCCC N Q)
   have hm {ξ η : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) (hη : η ∈ aleph1In N) :
       ZFSet.pair ξ η ∈ ZFSet.pairSep (fun ξ η ↦ ZFSet.pair ξ (ZFSet.pair η ∅) ∈ W) (aleph1In N)
         (aleph1In N) ↔ ZFSet.pair ξ (ZFSet.pair η ∅) ∈ W :=
-    pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨hξ, hη, h⟩⟩
+    Filling.pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨hξ, hη, h⟩⟩
   have h0 : (∅ : ZFSet.{u}) ∈ ({∅} : ZFSet.{u}) := ZFSet.mem_singleton.mpr rfl
   obtain ⟨ξ, hξ, ξ', hξ', hne, η, hη, η', hη', h1, h2, h3⟩ := h.linked _
     (first_mem hW aleph1In_mem) fun γ hγ ↦ by

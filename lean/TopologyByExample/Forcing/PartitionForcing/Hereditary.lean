@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Iteration.PowerBounds
-import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Iteration.Listing
 import TopologyByExample.Forcing.Miller.ChainCondition
-import TopologyByExample.Forcing.PPoint.LimitChoice
 
 /-!
 # Sets hereditarily of size at most `ℵ₁`
@@ -183,55 +180,11 @@ theorem small_card (hGCH : GCHIn V) : HasInjectionIn V (Small V) (aleph2In V) :=
 /-- Bookkeeping: a function on `ω₂` which takes every small set as a value arbitrarily late. -/
 theorem exists_book (hGCH : GCHIn V) : ∃ b ∈ V, ZFSet.IsFunc (aleph2In V) (Small V) b ∧
     ∀ x ∈ Small V, ∀ α ∈ aleph2In V, ∃ β ∈ aleph2In V, α ⊆ β ∧ ZFSet.pair β x ∈ b := by
-  have h2 := aleph2In_mem (M := V)
-  have hS := small_mem (V := V)
-  have hS2 := prod_mem hS h2
-  have ho := isOrdinal_aleph2In (M := V)
-  have h02 : (∅ : ZFSet.{u}) ∈ aleph2In V := omega_subset_alephNatIn 2 (zfNat_mem_omega 0)
-  obtain ⟨s, hs, hsf, hss⟩ := hasSurjectionIn_of_hasInjectionIn hS2 h2
-    (ZFSet.pair_mem_prod.mpr ⟨small_empty, h02⟩)
-    (hasInjectionIn_trans hS2 (prod_mem h2 h2) h2 (hasInjectionIn_prod_map hS h2 h2 h2
-      (small_card hGCH) (hasInjectionIn_of_subset h2 fun _ h ↦ h))
-      (hasInjectionIn_card_prod_self h2 isCardinalIn_aleph2In (omega_subset_alephNatIn 2)))
-  let b := ZFSet.pairSep (fun β x ↦ ∃ δ ∈ aleph2In V, ZFSet.pair β (ZFSet.pair x δ) ∈ s)
-    (aleph2In V) (Small V)
-  have hbi {β x} : ZFSet.pair β x ∈ b ↔ β ∈ aleph2In V ∧ x ∈ Small V ∧
-      ∃ δ ∈ aleph2In V, ZFSet.pair β (ZFSet.pair x δ) ∈ s := by
-    constructor
-    · intro h
-      obtain ⟨_, h₁, _, h₂, he, h⟩ := ZFSet.mem_pairSep.mp h
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-      exact ⟨h₁, h₂, h⟩
-    · exact fun ⟨h₁, h₂, h⟩ ↦ ZFSet.mem_pairSep.mpr ⟨_, h₁, _, h₂, rfl, h⟩
-  refine ⟨b, pairSep_mem (by zfdef) h2 hS, ⟨fun z hz ↦ ?_, fun β hβ ↦ ?_⟩, fun x hx α hα ↦ ?_⟩
-  · obtain ⟨β, hβ, x, hx, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hβ, hx⟩
-  · obtain ⟨p, hp, hu⟩ := hsf.2 β hβ
-    obtain ⟨x, hx, δ, hδ, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp (hsf.1 hp)).2
-    refine ⟨x, hbi.mpr ⟨hβ, hx, δ, hδ, hp⟩, fun y hy ↦ ?_⟩
-    obtain ⟨-, -, δ', -, hy⟩ := hbi.mp hy
-    exact (ZFSet.pair_inj.mp (hu _ hy)).1
-  · by_contra hno
-    push Not at hno
-    have hαV := trans h2 hα
-    have hxV := trans hS hx
-    obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable
-      (P := fun δ β ↦ ZFSet.pair β (ZFSet.pair x δ) ∈ s) h2 hαV (by zfdef) (fun δ hδ ↦ by
-        obtain ⟨β, hβ, h⟩ := hss _ (ZFSet.pair_mem_prod.mpr ⟨hx, hδ⟩)
-        refine ⟨β, ?_, h⟩
-        by_contra hβα
-        refine hno β hβ (fun z hz ↦ ?_) (hbi.mpr ⟨hβ, hx, δ, hδ, h⟩)
-        rcases (ho.mem hα).mem_trichotomous (ho.mem hβ) with h | rfl | h
-        · exact (ho.mem hβ).isTransitive _ h hz
-        · exact hz
-        · exact (hβα h).elim)
-    refine isCardinalIn_aleph2In.2 α hα ⟨F, hF, hFf, fun δ hδ δ' hδ' c hc h h' ↦ ?_⟩
-    have hn := isFunction_of_isFunc hFf
-    have hs₁ := hFs δ hδ
-    have hs₂ := hFs δ' hδ'
-    rw [apply_eq_of_mem hn h] at hs₁
-    rw [apply_eq_of_mem hn h'] at hs₂
-    exact (ZFSet.pair_inj.mp ((isFunction_of_isFunc hsf).2 _ _ _ hs₁ hs₂)).2
+  obtain ⟨b, hb, hbf, h⟩ := exists_cofinal_listing small_mem small_empty (small_card hGCH)
+  refine ⟨b, hb, hbf, fun x hx α hα ↦ ?_⟩
+  obtain ⟨β, hβ, hαβ, rfl⟩ := h x hx α hα
+  exact ⟨β, hβ, (isOrdinal_aleph2In.mem hβ).isTransitive _ hαβ,
+    pair_apply_mem (isFunction_of_isFunc hbf) (dom_eq_of_isFunc hbf ▸ hβ)⟩
 
 /-- Canonical names for small sets are small. -/
 theorem small_check {x : ZFSet.{u}} (hx : x ∈ Small V) : check ∅ x ∈ Small V := by

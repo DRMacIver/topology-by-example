@@ -17,6 +17,7 @@ import TopologyByExample.Forcing.HechlerQSet.Poset
 import TopologyByExample.Forcing.Layer024
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import TopologyByExample.Forcing.LongMixedTower.WideParam
+import TopologyByExample.Forcing.MixedIteration.Basic
 import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import all TopologyByExample.Forcing.IndependentSplitting.StageFormula
 import all TopologyByExample.Forcing.QSetIteration.Model
@@ -166,7 +167,7 @@ private theorem isSigmaCentredIn_pad {N M : Set ZFSet.{u}} [TransitiveModel N] [
       (PureDelta0.pair_mem 4 1 3))).toDefinable2 (M := N) [o, c, ∅]
         (by simp [ho, hc, h0N])).of_iff fun _ _ ↦ Iff.rfl) hO omega_mem
   have hm {ξ n : ZFSet.{u}} (hξ : ξ ∈ O) : ZFSet.pair ξ n ∈ c' ↔ ZFSet.pair (ret o ξ) n ∈ c := by
-    refine pair_mem_pairSep.trans ⟨fun ⟨_, _, h⟩ ↦ ?_, fun h ↦ ⟨hξ,
+    refine Filling.pair_mem_pairSep.trans ⟨fun ⟨_, _, h⟩ ↦ ?_, fun h ↦ ⟨hξ,
       (ZFSet.pair_mem_prod.mp (hcf.1 h)).2, ?_⟩⟩
     · rcases h with ⟨h, h'⟩ | ⟨h, h'⟩
       · rwa [ret_of_mem h]

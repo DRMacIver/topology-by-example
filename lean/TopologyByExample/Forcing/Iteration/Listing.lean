@@ -10,10 +10,11 @@ import TopologyByExample.Forcing.Layer018
 import TopologyByExample.Forcing.Internal.Selector
 
 /-!
-# Lists of length `ω₂` which return to each member
+# Lists which return to each member
 
-A set of size at most `ℵ₂` has an enumeration of length `ω₂` in which each member occurs at
-arbitrarily late places (`exists_cofinal_listing`). Two such sets can be listed together so that
+A set of size at most an infinite cardinal `κ` has an enumeration of length `κ` in which each member
+occurs at arbitrarily late places (`exists_cofinal_listing_of_isCardinalIn`). This is used most
+often for `κ = ω₂` (`exists_cofinal_listing`). Two such sets can be listed together so that
 each pair of members occurs at arbitrarily late places (`exists_tagged_listing`).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
@@ -37,29 +38,28 @@ private theorem pair_pair_mem (a b c s : ℕ) : PureDelta0 fun ρ : ℕ → ZFSe
       ⟨fun ⟨u, v, h, hu, hv⟩ ↦ (show u = ρ a from hu) ▸ (show v = _ from hv) ▸ h,
         fun h ↦ ⟨ρ a, ZFSet.pair (ρ b) (ρ c), h, rfl, rfl⟩⟩
 
-/-- A set of size at most `ℵ₂` has an enumeration of length `ω₂` in which each member occurs
-cofinally often. -/
-theorem exists_cofinal_listing (hX : X ∈ M) (h₀ : x₀ ∈ X)
-    (hi : HasInjectionIn M X (aleph2In M)) :
-    ∃ b ∈ M, ZFSet.IsFunc (aleph2In M) X b ∧
-      ∀ x ∈ X, ∀ α ∈ aleph2In M, ∃ β ∈ aleph2In M, α ∈ β ∧ apply b β = x := by
-  have h2 := aleph2In_mem (M := M)
-  have ho := isOrdinal_aleph2In (M := M)
-  have h02 : (∅ : ZFSet.{u}) ∈ aleph2In M := omega_subset_alephNatIn 2 ZFSet.omega_zero
+/-- A set of size at most an infinite cardinal `κ` has an enumeration of length `κ` in which each
+member occurs cofinally often. -/
+theorem exists_cofinal_listing_of_isCardinalIn {κ : ZFSet.{u}} (h2 : κ ∈ M)
+    (hc : IsCardinalIn M κ) (hκ : ZFSet.omega ⊆ κ) (hX : X ∈ M) (h₀ : x₀ ∈ X)
+    (hi : HasInjectionIn M X κ) : ∃ b ∈ M, ZFSet.IsFunc κ X b ∧
+      ∀ x ∈ X, ∀ α ∈ κ, ∃ β ∈ κ, α ∈ β ∧ apply b β = x := by
+  have ho := hc.1
+  have h02 : (∅ : ZFSet.{u}) ∈ κ := hκ ZFSet.omega_zero
   obtain ⟨s, hs, hsf, hss⟩ := hasSurjectionIn_of_hasInjectionIn (prod_mem hX h2) h2
     (ZFSet.pair_mem_prod.mpr ⟨h₀, h02⟩) (hasInjectionIn_trans (prod_mem hX h2) (prod_mem h2 h2) h2
       (hasInjectionIn_prod_map hX h2 h2 h2 hi (hasInjectionIn_refl h2))
-      (hasInjectionIn_card_prod_self h2 isCardinalIn_aleph2In (omega_subset_alephNatIn 2)))
+      (hasInjectionIn_card_prod_self h2 hc hκ))
   have hsu := isFunction_of_isFunc hsf
   obtain ⟨b, hb, hbf, hbs⟩ := exists_selector_of_definable h2 hX
-    (P := fun β x ↦ ∃ δ ∈ aleph2In M, ZFSet.pair β (ZFSet.pair x δ) ∈ s)
-    (((PureDelta0.bex 2 (pair_pair_mem 1 2 0 4)).toDefinable2 [aleph2In M, s]
+    (P := fun β x ↦ ∃ δ ∈ κ, ZFSet.pair β (ZFSet.pair x δ) ∈ s)
+    (((PureDelta0.bex 2 (pair_pair_mem 1 2 0 4)).toDefinable2 [κ, s]
       (by simp [h2, hs])).of_iff fun _ _ ↦ Iff.rfl) fun β hβ ↦ by
         obtain ⟨x, hx, δ, hδ, h⟩ := ZFSet.mem_prod.mp (apply_mem_codomain hsf hβ)
         exact ⟨x, hx, δ, hδ, h ▸ pair_apply_mem hsu ((dom_eq_of_isFunc hsf).symm ▸ hβ)⟩
   refine ⟨b, hb, hbf, fun x hx α hα ↦ ?_⟩
   by_contra! hno
-  have hα' : insert α α ∈ aleph2In M := isLimitOrdinal_aleph2In.2.2 α hα
+  have hα' : insert α α ∈ κ := (isLimitOrdinal_of_isCardinalIn h2 hc hκ).2.2 α hα
   obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable h2 (trans h2 hα')
     (P := fun δ β ↦ ZFSet.pair β (ZFSet.pair x δ) ∈ s)
     (((pair_pair_mem 1 2 0 3).toDefinable2 [x, s] (by simp [trans hX hx, hs])).of_iff
@@ -71,11 +71,20 @@ theorem exists_cofinal_listing (hX : X ∈ M) (h₀ : x₀ ∈ X)
           exact (hno β hβ h' (ZFSet.pair_inj.mp (hsu.2 _ _ _ h'' h)).1).elim
         · exact ZFSet.mem_insert_iff.mpr (.inl h'.symm)
         · exact ZFSet.mem_insert_of_mem _ h'
-  refine isCardinalIn_aleph2In.2 _ hα' ⟨F, hF, isInjection_of_apply_inj hFf
+  refine hc.2 _ hα' ⟨F, hF, isInjection_of_apply_inj hFf
     fun δ hδ δ' hδ' h ↦ ?_⟩
   have h1 := hFs δ hδ
   rw [h] at h1
   exact (ZFSet.pair_inj.mp (hsu.2 _ _ _ h1 (hFs δ' hδ'))).2
+
+/-- A set of size at most `ℵ₂` has an enumeration of length `ω₂` in which each member occurs
+cofinally often. -/
+theorem exists_cofinal_listing (hX : X ∈ M) (h₀ : x₀ ∈ X)
+    (hi : HasInjectionIn M X (aleph2In M)) :
+    ∃ b ∈ M, ZFSet.IsFunc (aleph2In M) X b ∧
+      ∀ x ∈ X, ∀ α ∈ aleph2In M, ∃ β ∈ aleph2In M, α ∈ β ∧ apply b β = x :=
+  exists_cofinal_listing_of_isCardinalIn aleph2In_mem isCardinalIn_aleph2In
+    (omega_subset_alephNatIn 2) hX h₀ hi
 
 /-- Two sets of size at most `ℵ₂` have enumerations of length `ω₂` in which each pair of members
 occurs at arbitrarily late places. -/
