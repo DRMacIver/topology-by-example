@@ -548,6 +548,17 @@
     Page 556 restates Roy’s construction with positive line numbers and gives
     the boundary neighbourhoods on lines one and two explicitly.
 
+- id: hatcher-algebraic-topology-ch2
+  kind: reference
+  authors: [Allen Hatcher]
+  title: Algebraic Topology
+  year: 2002
+  publisher: Cambridge University Press
+  url: https://pi.math.cornell.edu/~hatcher/AT/ATch2.pdf
+  notes: >-
+    Chapter 2, including the Mayer–Vietoris sequence and the identification
+    of first homology with the abelianization of the fundamental group.
+
 - id: hatcher-algebraic-topology
   kind: reference
   authors: [Allen Hatcher]
