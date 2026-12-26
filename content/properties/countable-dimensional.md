@@ -1,7 +1,7 @@
 ---
 name: Countable-dimensional
 aliases: []
-role: secondary
+role: main
 lean: TopologyByExample.CountableDimensionalSpace X
 lean_invariant: TopologyByExample.Homeomorph.countableDimensionalSpace_iff
 forms:

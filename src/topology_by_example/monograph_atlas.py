@@ -8,28 +8,35 @@ failures, so disjoint sums are unions, and the one-point space is the identity.
 from collections import deque
 from itertools import product
 
-from .content import chain_resolvent
+from .content import chain_resolvent, expand_rule
 from .sparse_studies import recipe_pattern
 
 
-def _unconditional(content, tid):
+def _implication(content, tid, axioms):
     t = content.theorems[tid]
-    if t.status != "lean" or t.axioms or t.conditions:
-        raise ValueError(f"Expected an unconditional law: {tid}")
+    if (t.kind != "implication" or t.status != "lean" or t.conditions
+            or not set(t.axioms).issubset(axioms)):
+        raise ValueError(f"Implication unavailable under these hypotheses: {tid}")
     return t
 
 
-def _check_laws(content, key, arrows, proofs):
+def check_laws(content, key, arrows, proofs, *, axioms=()):
     """Match each printed restriction and sum rule to the underlying results."""
+    # Preservation and reflection may be proved in separate records.
+    sum_clauses = {
+        frozenset(clause)
+        for t in content.theorems.values()
+        if t.operator == "sum" and t.status == "lean" and not t.axioms and not t.conditions
+        for clause in t.clauses
+    }
     for p in key.values():
-        t = _unconditional(content, "sum-" + p)
-        if (t.operator, t.rule, t.rule_property) != ("sum", "iff-all", p):
+        if not all(frozenset(c) in sum_clauses for c in expand_rule("iff-all", p, 2)):
             raise ValueError(f"Disjoint sums must take conjunction for {p}")
     for lhs, rhs in arrows.items():
         for y in rhs:
             default = "-".join(key[x] for x in lhs) + "-implies-" + key[y]
             ids = proofs.get((lhs, y), (default,))
-            laws = [_unconditional(content, tid) for tid in ids]
+            laws = [_implication(content, tid, axioms) for tid in ids]
             forbidden = laws[0].forbidden() if len(laws) == 1 else chain_resolvent(content, ids)
             if set(forbidden) != {(key[x], True) for x in lhs} | {(key[y], False)}:
                 raise ValueError(f"Wrong implication for {lhs} -> {y}")
@@ -96,7 +103,7 @@ def checked_atlas(content, study, key, split, arrows, proofs, examples):
     """Independently recover the whole classification from the examples and arrows."""
     if tuple(key.values()) != tuple(study.properties) or study.ambient:
         raise ValueError("Update the key for this study")
-    _check_laws(content, key, arrows, proofs)
+    check_laws(content, key, arrows, proofs)
     identity, _ = recipe_pattern(content, study.properties, "one-point-space")
     if identity != (1 << len(key)) - 1:
         raise ValueError("The one-point space must satisfy all properties")

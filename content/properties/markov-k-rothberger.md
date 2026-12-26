@@ -1,6 +1,6 @@
 ---
 name: Markov k-Rothberger
-role: secondary
+role: main
 cross_ids:
   pi-base: P000158
 lean: TopologyByExample.CoverGames.Wins .compact .one .current X

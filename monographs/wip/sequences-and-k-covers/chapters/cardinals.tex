@@ -1,0 +1,124 @@
+\chapter{How many real values?}\label{cardinals}
+
+The examples with connected remainders suggest replacing the
+separation condition $T$ by a cardinal bound. There are two
+obstructions, one arising from the game and the other from
+transfinite separation.
+
+\section{Small F-spaces and games}
+
+\begin{theorem}\label{image}
+Suppose $X$ is an F-space of size less than $2^{\mathfrak c}$.
+If the second player can win the $k$-Menger game, every continuous
+real function on $X$ has countable image.
+\end{theorem}
+
+\begin{proof}
+Fix a continuous $f:X\to\mathbb R$. First suppose that $A\subseteq X$ is covered
+by the closures of finitely many members of each nonempty open cover
+of $X$. We claim that $f[A]$ is finite.
+
+Otherwise choose disjoint open intervals $I_n$ meeting $f[A]$.
+For instance, take a strictly monotone sequence from the image
+and use alternate terms as endpoints. For $B\subseteq\mathbb N$ put
+\[
+                 U_B=f^{-1}\left(\bigcup_{n\in B}I_n\right).
+\]
+These are cozero sets. For each ultrafilter $p$ on $\mathbb N$ there
+is a point in every $\overline{U_B}$ with $B\in p$. Indeed, if their
+intersection were empty, their open complements would cover $X$.
+Take finitely many whose closures cover $A$. An index $n$ common to
+the corresponding members of $p$ gives an open set $f^{-1}(I_n)$
+meeting $A$ and missing all these closures, a contradiction.
+
+Different ultrafilters contain complementary sets of indices. By
+the F-space condition their chosen points must be different. This
+contradicts the existence of
+\spacepage{stone-cech-naturals}{$2^{\mathfrak c}$ ultrafilters}
+on $\mathbb N$.
+
+Now use the ordinary Menger game on open covers, where the second
+player chooses finitely many members at each turn to cover $X$ in
+the course of the game. A winning $k$-Menger strategy gives one for
+this game. Pass from each cover to its finite unions. If one is $X$,
+win at once. Otherwise they form a $k$-cover. Expand each chosen
+union back to its finitely many constituents.
+
+
+Fix the resulting strategy. For a finite history $s$ of covers
+let $R(s,\mathcal U)$ denote the union of its next response to
+$\mathcal U$. Form
+\[
+   K_s=\bigcap_{\mathcal U}\overline{R(s,\mathcal U)},
+   \qquad E_s=f[K_s].
+\]
+Here $\mathcal U$ ranges over nonempty open covers. Since each
+response is finite, $K_s$ has the covering property just considered,
+so $E_s$ is finite.
+
+Repeating any cover shows that $X$ is Lindel\"of. The open set
+$X\setminus f^{-1}(E_s)$ is a countable union of closed subsets and
+is therefore Lindel\"of too. It misses $K_s$, so countably many sets
+$X\setminus\overline{R(s,\mathcal U)}$ cover it. Retain the corresponding
+covers $\mathcal U$ as possible continuations, adding the trivial cover
+if necessary. From the empty history this gives a countable tree.
+If $f(x)$ lay outside the union of all $E_s$ on the tree, we could
+always continue by a cover whose reply misses $x$. That would defeat
+the strategy. Thus $f[X]$ is countable.
+\end{proof}
+
+In particular $X$ is strongly zero-dimensional. For disjoint zero
+sets of $f,g$, the function $|f|/(|f|+|g|)$ misses some value
+strictly between zero and one. Cutting there separates the sets
+by a clopen set.
+
+\section{The power of the first uncountable cardinal}
+
+\begin{theorem}\label{tree}
+A space satisfying $P$ of cardinality below $2^{\aleph_1}$ is strongly
+zero-dimensional.
+\end{theorem}
+
+\begin{proof}
+As in \cref{functions}, any two disjoint zero sets lie in disjoint
+cozero sets, by comparing the absolute values of the defining
+functions in both directions. Start with such a pair $U,V$. For
+any disjoint cozero pair fix disjoint zero sets $A,B$ containing
+its respective members. Form two extensions
+\[
+                 (X\setminus B,V),\qquad (U,X\setminus A).
+\]
+Each is a disjoint cozero pair increasing both coordinates weakly.
+Between them these two extensions cover $X$.
+
+
+For each binary sequence of length $\omega_1$ follow the corresponding
+extensions, taking unions separately in the two coordinates at
+each limit stage below $\omega_1$. The two unions are still disjoint,
+by monotonicity. They are cozero sets since each such limit is
+countable. For the latter fact one can sum the absolute values of
+the defining functions after truncating at one and weighting by
+$2^{-n}$.
+
+A point missed by one branch cannot be missed by a second branch,
+as the two extensions at the first disagreement together cover $X$.
+If every branch missed a point, the space would have at least
+$2^{\aleph_1}$ points. Thus some branch covers the space. The two
+final unions are disjoint open sets covering $X$, giving the required
+clopen separation.
+\end{proof}
+
+The proof explains why $2^{\aleph_1}$ appears here. At the last
+stage we need only that the two unions be open. To continue beyond
+it in the same fashion we would need to know that an uncountable
+increasing union of cozero sets is again a cozero set.
+
+\smallhead{Two different obstructions.}
+For a space of size at most $\mathfrak c$, \cref{image} assumes
+only $O$ among the two F-space conditions, and uses a winning
+strategy. \Cref{tree} can dispense with the strategy if $P$ holds
+and $2^{\aleph_1}>\mathfrak c$. The
+\spacepage{interval-tracks}{space of tracks} illustrates why the two
+hypotheses merit separate treatment. It satisfies $O$, it has size
+$\mathfrak c$, and its projection onto the interval has uncountable
+image. It therefore lacks $E$, and we saw directly that it lacks $P$.
