@@ -2510,6 +2510,14 @@ functions agree at two points), `CantorPairs`, `FamilyLimits`, `FilterTree`, `Si
 
 `Theorems/StoneCechClosedCopies.lean` proves that every infinite closed subset of βℕ contains a closed copy of βℕ, using disjoint supports and an ultrafilter-map left inverse. It also records the absence of convergent injective sequences and a closed subspace that is not extremally disconnected.
 
+## Two-sided gaps
+
+`Spaces.TwoSidedGap` defines [two ordinal sides over a common countable
+set](../content/families/two-sided-gaps/index.md). `TwoSidedGapConstruction`
+splits the complements of a tower and `TwoSidedGapRemainder` characterises
+when the Stone–Čech remainder is a singleton. `TwoSidedGapExamples` gives
+three applications.
+
 ## Misra’s separation examples
 
 `Spaces/MisraE0.lean` constructs the two-sheet Hausdorff semiregular P-space that is not Urysohn. `Spaces/MisraSubspace.lean` defines its closed deleted-sheet subspace, which is totally separated but not semiregular. `Spaces/MisraCardinality.lean` proves both carriers have cardinality aleph one. `Spaces/MisraCountableParacompactness.lean` proves their countable-paracompactness obstructions, and `Spaces/MisraProperties.lean` supplies scatteredness, metacompactness, isolated-point obstructions and the subspace’s failure of extremal disconnectedness.
