@@ -34,9 +34,7 @@ variable {M : CTM.{u}} (X : Marked M) {Q : ForcingPoset M.carrier}
 def reindex {L : Type} [Finite L] (k : L → X.Label) : Marked M where
   poset := X.poset
   Label := L
-  name := X.name ∘ k
-  mem a := X.mem (k a)
-  valid a := X.valid (k a)
+  mark := X.mark ∘ k
 
 /-- The reindexed family is identified with the selected old labels. -/
 def selected {L : Type} [Finite L] (k : L → X.Label) : X.reindex k ⟶ X :=
@@ -50,9 +48,7 @@ of their names. -/
 def push : Marked M where
   poset := Q
   Label := X.Label
-  name := i.mapName ∘ X.name
-  mem a := i.mapName_mem (X.mem a)
-  valid a := i.isName_mapName (X.valid a)
+  mark a := (X.mark a).map i
 
 /-- Keep all marks along any complete embedding. -/
 def retain : X ⟶ X.push i :=

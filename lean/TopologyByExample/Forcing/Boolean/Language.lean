@@ -35,6 +35,10 @@ open TreePoset CaptureFormula
 variable {M : CTM.{u}} (P : ForcingPoset M.carrier) (ρ : ℕ → P.Name)
   {p : ZFSet.{u}} {G : Set ZFSet.{u}}
 
+theorem Name.mem_extend {Q : ForcingPoset M.carrier} (τ : Q.Name) (hg : IsGeneric Q G) :
+    τ.eval hg ∈ (M.extend Q hg).carrier :=
+  τ.eval_mem hg
+
 /-- Evaluate a uniformly definable assertion at the given names. -/
 def boolean (R : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → Prop)
     (hR : Uniform R) : P.completion :=

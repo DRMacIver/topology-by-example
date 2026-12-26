@@ -247,6 +247,7 @@ public import TopologyByExample.Forcing.Boolean.Embedding.Product
 public import TopologyByExample.Forcing.Boolean.Embedding.TwoStep
 public import TopologyByExample.Forcing.Boolean.Embedding.Values
 public import TopologyByExample.Forcing.Boolean.Equality
+public import TopologyByExample.Forcing.Boolean.Expressions
 public import TopologyByExample.Forcing.Boolean.Extension
 public import TopologyByExample.Forcing.Boolean.Factorization.Coherence
 public import TopologyByExample.Forcing.Boolean.Factorization.Comparison
@@ -1488,6 +1489,7 @@ public import TopologyByExample.Forcing.FormulaMeta.Attr
 public import TopologyByExample.Forcing.FormulaMeta.Combinators
 public import TopologyByExample.Forcing.FormulaMeta.ElemTactic
 public import TopologyByExample.Forcing.FormulaMeta.ElemTests
+public import TopologyByExample.Forcing.FormulaMeta.Forcing
 public import TopologyByExample.Forcing.FormulaMeta.HTheta
 public import TopologyByExample.Forcing.FormulaMeta.Lib
 public import TopologyByExample.Forcing.FormulaMeta.Tactic

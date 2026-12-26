@@ -33,9 +33,7 @@ def unmarked : ForcingPoset M.carrier ⥤ Marked M where
   obj P := {
     poset := P
     Label := Empty
-    name := Empty.elim
-    mem a := Empty.elim a
-    valid a := Empty.elim a }
+    mark := Empty.elim }
   map i := ⟨i, id, fun a => Empty.elim a⟩
 
 theorem unmarked_forget : unmarked M ⋙ forget M = 𝟭 _ := rfl

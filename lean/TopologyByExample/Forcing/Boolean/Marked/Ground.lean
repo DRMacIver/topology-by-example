@@ -36,9 +36,7 @@ def over : Marked M ⥤ Marked N where
   obj X := {
     poset := X.poset.over h
     Label := X.Label
-    name := X.name
-    mem a := h (X.mem a)
-    valid := X.valid }
+    mark a := ⟨X.name a, h (X.mem a), X.valid a⟩ }
   map f := Hom.ofEval (f.base.over h) (fun a => f.labels a) fun _ hg a =>
     f.eval (IsGeneric.ground (h := h) hg) a
   map_id _ := rfl

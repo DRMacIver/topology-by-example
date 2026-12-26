@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Algebra.Presentation
-public import TopologyByExample.Forcing.Boolean.ChangeGround.Names
+public import TopologyByExample.Forcing.Boolean.Name
 
 /-!
 # Marked forcing presentations over a countable ground
@@ -35,18 +35,22 @@ structure Marked (M : CTM.{u}) where
   /-- Labels for selected objects. -/
   Label : Type
   [finite : Finite Label]
-  /-- Ground codes of the selected objects. -/
-  name : Label → ZFSet.{u}
-  /-- Each name is in the ground. -/
-  mem : ∀ a, name a ∈ M.carrier
-  /-- Each code is a name over this forcing. -/
-  valid : ∀ a, IsName poset.P (name a)
+  /-- A name over this forcing for each selected object. -/
+  mark : Label → poset.Name
 
 namespace Marked
 
 attribute [instance] finite
 
 variable {M : CTM.{u}} {X Y Z : Marked M} {G : Set ZFSet.{u}}
+
+/-- Underlying name code, for use with the set-coded forcing relation. -/
+def name (X : Marked M) (a : X.Label) : ZFSet.{u} := (X.mark a).code
+
+theorem mem (X : Marked M) (a : X.Label) : X.name a ∈ M.carrier := (X.mark a).mem
+
+theorem valid (X : Marked M) (a : X.Label) : IsName X.poset.P (X.name a) :=
+  (X.mark a).isName
 
 /-- A comparison retains each source label up to forced equality.
 Additional labels are allowed in the target. -/

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Total.Density
-import TopologyByExample.Forcing.Iteration.Maximum
+import TopologyByExample.Forcing.FormulaMeta.Forcing
 
 /-!
 # A density bound from existence in every extension
@@ -36,30 +36,21 @@ theorem dense_enumeration_name (hi : I ∈ M.carrier)
       ZFSet.IsFunc I (D.eval hg).P f ∧ (D.eval hg).IsDense (ran f)) :
     ∃ f ∈ M.carrier, IsName P.P f ∧ ∀ G, ∀ hg : IsGeneric P G,
       ZFSet.IsFunc I (D.eval hg).P (val G f) ∧ (D.eval hg).IsDense (ran (val G f)) := by
-  let ν := envCons (check P.one I) (envCons D.qP (fun _ ↦ D.qLe))
-  have hm (i) : ν i ∈ M.carrier := by
-    rcases i with _ | _ | i
-    exacts [check_mem P.one_mem hi, D.Q_P_mem, D.Q_le_mem]
-  have hn (i) : IsName P.P (ν i) := by
-    rcases i with _ | _ | i
-    exacts [isName_check P.one_mem_P _, D.Q_P_name, D.Q_le_name]
-  let R (ρ : ℕ → ZFSet.{u}) := ZFSet.IsFunc (ρ 1) (ρ 2) (ρ 0) ∧
-    ∀ y ∈ ρ 2, ∃ x ∈ ran (ρ 0), ZFSet.pair x y ∈ ρ 3
-  have hr : PureDelta0 R :=
-    (PureDelta0.isFunc 1 2 0).and
-      (PureDelta0.ball 2 (PureDelta0.bex_ran 1 (PureDelta0.pair_mem 0 1 5)))
+  let B : P.Name := ⟨D.qP, D.Q_P_mem, D.Q_P_name⟩
+  let L : P.Name := ⟨D.qLe, D.Q_le_mem, D.Q_le_name⟩
+  have choose := witness% P [a := P.checkName hi, b := B, l := L] in _V for f =>
+    ZFSet.IsFunc a b f ∧ ∀ y ∈ b, ∃ x ∈ ran f, ZFSet.pair x y ∈ l
   have key {G} (hg : IsGeneric P G) (f : ZFSet.{u}) :
-      R (envCons f (val G ∘ ν)) ↔ ZFSet.IsFunc I (D.eval hg).P f ∧
-        (D.eval hg).IsDense (ran f) := by
-    change (ZFSet.IsFunc (val G (check P.one I)) (val G D.qP) f ∧
-      ∀ y ∈ val G D.qP, ∃ x ∈ ran f, ZFSet.pair x y ∈ val G D.qLe) ↔ _
-    rw [val_check hg.one_mem, ← D.eval_P hg, ← D.eval_le hg]
+      (ZFSet.IsFunc ((P.checkName hi).eval hg) (B.eval hg) f ∧
+        ∀ y ∈ B.eval hg, ∃ x ∈ ran f, ZFSet.pair x y ∈ L.eval hg) ↔
+          ZFSet.IsFunc I (D.eval hg).P f ∧ (D.eval hg).IsDense (ran f) := by
+    unfold ForcingPoset.IsDense ForcingPoset.Le
+    rw [ForcingPoset.Name.eval_checkName, D.eval_P, D.eval_le]
     rfl
-  obtain ⟨f, hf, hfn, hs⟩ :=
-    (P.uniform_name_iff hr.toPureFormula hm hn P.one_mem_P).mp fun G hg _ ↦ by
-      obtain ⟨f, hf, h⟩ := he G hg
-      exact ⟨f, hf, (key hg f).mpr h⟩
-  exact ⟨f, hf, hfn, fun G hg ↦ (key hg _).mp (hs G hg hg.one_mem)⟩
+  obtain ⟨τ, hτ⟩ := choose fun G hg ↦ by
+    obtain ⟨f, hf, hd⟩ := he G hg
+    exact ⟨f, hf, (key hg f).mpr hd⟩
+  exact ⟨τ.code, τ.mem, τ.isName, fun G hg ↦ (key hg _).mp (hτ G hg)⟩
 
 /-- Two-step density from an existential assertion in every prefix extension.
 No particular name for a function or for its range is required. -/
