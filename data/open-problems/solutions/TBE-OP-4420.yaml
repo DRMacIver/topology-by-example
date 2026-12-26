@@ -16,3 +16,6 @@ notes: >-
   use a cluster point y of its powers, then a cluster point of y h⁻ⁿ,
   to prove that h⁻¹ belongs to H. A cluster point z of the pₙ is in H,
   so xH = xzH lies in the closure of U.
+  The printed problem does not state the Tychonoff hypothesis of the
+  catalogue. The argument needs only regularity; the Hausdorff
+  nonregular case is not addressed.
