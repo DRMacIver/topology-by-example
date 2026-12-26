@@ -121,7 +121,11 @@ words. All are definable in the expanded model. On unused positions
 evaluation can take the first value of the order. The model-theoretic
 presentation by an elementary extension and any additional language are
 irrelevant once these data are given. The tree of words is rooted at
-the empty word and ordered by initial segment.
+the empty word and ordered by initial segment. Definition 2.3(7) does
+not separately assert the root and uses inconsistent conventions for
+the last index. We use positions strictly below the length and the
+empty word as in the constructions of §3. An append rule for words
+below the ceiling alone would not imply that the empty word exists.
 
 The theorem `TopologyByExample.CofinalitySpectrum.spectrum_empty` uses
 `Language.ESTT` on this reduct. The treetop cardinal is attained by
