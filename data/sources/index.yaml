@@ -2935,6 +2935,29 @@
     barriers and proves in ZFC that k-cascade (respectively Schreier-cascade)
     countable compactness of a Hausdorff topological group G implies countable
     compactness of G^k (respectively G^ω).
+- id: rodrigues-ronchim-szeptycki-2021-special-sets
+  kind: reference
+  authors: [Vinicius de Oliveira Rodrigues, Victor dos Santos Ronchim, Paul Szeptycki]
+  title: Special sets of reals and weak forms of normality on Isbell–Mrówka spaces
+  year: 2021
+  publisher: arXiv
+  url: https://arxiv.org/abs/2112.09830v1
+  notes: >-
+    Preprint arXiv:2112.09830v1. Sections 2–4 relate partitioners of
+    almost disjoint families to normality, pseudonormality and special
+    subsets of the Cantor space. Section 5 recalls the Δ-set criterion
+    for countable paracompactness of a branch space.
+- id: corral-rojas-rodrigues-ronchim-2026-weak-lambda
+  kind: reference
+  authors: [César Ismael Corral Rojas, Vinicius de Oliveira Rodrigues, Victor dos Santos Ronchim]
+  title: Weak λ-sets and almost-normal Isbell–Mrówka spaces
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2611.11025v1
+  notes: >-
+    Preprint arXiv:2611.11025v1. Corollary 6.6 gives the upper bound ℵ₁
+    for weak λ-sets after adding ℵ₂ Cohen reals over a model of CH.
+
 - id: rodrigues-2026-almost-disjointness-q-spaces
   kind: reference
   authors:

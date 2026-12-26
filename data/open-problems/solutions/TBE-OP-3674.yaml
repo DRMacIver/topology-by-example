@@ -1,0 +1,37 @@
+problem_id: TBE-OP-3674
+awards:
+  - resolution: consistent
+    side: consistent
+    points: 30
+    date: "2026-12-26"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.PsiScaleSolution.op3674
+    forcing_declaration: TopologyByExample.Forcing.dominatingNumberEqAleph1IndependentOfZFC
+    notes: >-
+      When 𝔡 is ℵ₁, the bounding number 𝔟 is also ℵ₁. Take the Ψ-space of
+      the graphs of a bounding scale. Each countable subfamily is bounded
+      by an index of the scale. A common eventual bound on fewer than 𝔟
+      functions separates it from the earlier remaining graphs, and a
+      cutoff at that index separates it from the later graphs. This
+      proves pseudonormality and gives the requested space of size 𝔡.
+  - resolution: consistent
+    side: consistent_not
+    points: 30
+    date: "2026-12-26"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.PsiCohenSolution.op3674_negative
+    forcing_declaration: TopologyByExample.Forcing.PsiCohen.independent
+    notes: >-
+      Adding ℵ₂ Cohen reals over CH gives 𝔡 greater than ℵ₁ and no λ-set
+      of size ℵ₂. Compare Corral Rojas, Rodrigues and Ronchim, arXiv:2611.11025v1,
+      Corollary 6.6. The proof here uses a matrix argument with countably many
+      rows of a Cohen name. In every separable pseudonormal Fréchet–Urysohn
+      Hausdorff space the size of a closed discrete subspace is the size of
+      a λ-set. The discrete remainder of the proposed example would be too
+      large. Together the two awards give a split by consistent hypotheses.
