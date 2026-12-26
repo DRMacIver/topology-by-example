@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0846
+resolution: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 180
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpFranklin.op0846
+notes: >-
+  No in ZFC. Arhangel'skii's question in Tkachuk, A Cp-Theory Problem
+  Book, Functional Equivalencies, Open Problem 4.5.15, p. 660.
+  The example for TBE-OP-0643 also applies here. Franklin's separable
+  nonmetrizable compactum fails to be Corson, while its function space
+  embeds in that of a one-point compactification of a discrete space.
+  The latter compactum is Eberlein and hence Corson.
