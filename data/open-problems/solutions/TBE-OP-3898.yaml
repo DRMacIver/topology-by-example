@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3898
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpBaturov.op3898
+notes: >-
+  Yes in ZFC, even for two collectionwise Hausdorff pieces. If both
+  pieces are dense, ccc makes every closed discrete set meet each of
+  them countably. Otherwise a nonempty open subset of one piece
+  has this property and countably many translates suffice. Baturov's
+  theorem then gives Lindelöfness for the compact domain, hence
+  normality. The countable-extent case of that theorem is proved
+  here by the method of Buzyakova and Gruenhage (A note on D-spaces,
+  Propositions 2.2–2.6, https://arxiv.org/abs/math/0503275).
+  This treats Tkachuk, Volume 2, Problem 4.7.6 for compact X.
+  Compare Casarrubias-Segura, Topology Proceedings 24, Question 4.7.
+points: 60
