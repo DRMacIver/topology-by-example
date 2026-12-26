@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11481
+resolution: proved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.rothberger_kThree_nontrivialFirst
+points: 10
+notes: >-
+  The punctured double of the circle is compact, T1 and k₃. One point
+  has only cocountable neighbourhoods, so the second player can cover
+  it first and enumerate the remaining points. A section and a projection preserve
+  continuity on all singular simplices and split off the circle's H₁.
