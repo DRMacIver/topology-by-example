@@ -86,3 +86,22 @@
 - lc
 - locally-simply-connected
 - locally-contractible
+# Homology and networks
+- abelian-fundamental-group
+- torsion-free-fundamental-group
+- finite-fundamental-group
+- finitely-generated-fundamental-group
+- aspherical
+- torsion-free-homology
+- trivial-first-homology
+- finitely-generated-homology
+- open-components
+- countable-pi-character
+- countable-network
+- countable-k-network
+- countable-spread
+- countable-extent
+- countable-fan-tightness
+- countable-pi-weight
+- hereditarily-lindelof
+- hereditarily-separable
