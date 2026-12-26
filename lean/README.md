@@ -768,6 +768,11 @@ compactly generated spaces using compactness and sequential compactness of subsp
 strongly KC spaces. Under CH, `Theorems/StronglyKCContinuum.lean` extends this
 conclusion to compactly coherent strongly KC spaces.
 
+`Theorems/CompactNoSequences.lean` and `Theorems/SmallCompactTests.lean` give
+three conditions under which every infinite compact subspace contains an
+injective convergent sequence. They apply to spaces of cardinality ℵ₁, spaces
+with a Gδ diagonal, and k₁-Hausdorff spaces with Gδ points.
+
 The [ranked triples](../notes/triple-priorities/investigation.md) also use
 `Theorems/PseudoradialGDelta.lean`, `Theorems/CompactTestsR1.lean` and
 `Theorems/WellBasedPaths.lean` for exclusions. Witnesses use
@@ -2609,6 +2614,10 @@ locally path connected exactly when the partition exists.
 injective sequence converging to all of its terms. `Theorems/FeeblyCompactBaire` treats
 feebly compact quasi-regular spaces. `Theorems/UpperVietorisFiniteContractible` contains the
 transfers of anticompactness, local contractibility and the Baire property for `FiniteUpper`.
+`Theorems/CoreCompactKNetwork` derives countable bases from k-networks in core-compact spaces.
+`Theorems/NetworkSubmetacompact` gives submetacompactness for countably paracompact spaces
+with σ-locally finite networks. `Spaces/QSetCentreNetwork` describes the k-network of the
+Q-set with a layer of centres and proves a countable metacompactness criterion using fibres.
 
 The spaces that show the limits of these theorems are `Spaces/NovakLevels`, `NovakCones`,
 `NovakSuffixLevels` and `NovakDenseTopology` (countably compact spaces built from Novák's
@@ -3219,6 +3228,10 @@ uses an ordinal rank and induction on closed sets to construct
 strategies. `CompactFilterGame` detects compact filter members on
 $k$-Menger spaces. `PointwiseCountableType` applies this to neighbourhood
 filters, including those of $W$-spaces and Čech-complete spaces.
+`Theorems/LocalHausdorffRothberger.lean` uses adaptive selections to prove
+that compact subspaces of a locally Hausdorff Rothberger space are scattered.
+`Theorems/GroupableTupleSelections.lean` uses clopen partitions and groupable
+ω-subcovers to obtain Rothberger selections for finite tuples.
 
 `Theorems/OmegaLindelofPowers.lean` proves that a space is ω-Lindelöf exactly
 when every finite power is Lindelöf. `Theorems/CpTightness.lean` applies this
