@@ -21,3 +21,7 @@ of that point. Since $|M|<\mathfrak{c}$ and the upward closure of $M$ is
 still a neighbourhood, the
 [sobriety criterion for small compact generators](small-compact-basis-scott-d-space-implies-sober.md)
 applies. $\blacksquare$
+
+The bound on the cardinality cannot simply be dropped.
+[He's locally compact dcpo](../spaces/he-dcpo/index.md) has the Scott
+topology but is [not sober](../spaces/he-dcpo/sober.md).

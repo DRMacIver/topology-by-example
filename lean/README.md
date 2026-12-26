@@ -130,8 +130,10 @@ preserves compactness, T₁ and the Gδ property.
 
 ### Finite approximation in Scott spaces
 
-`Theorems.CompactBlockers` proves a finite transversal theorem for closed
-sets meeting a compact set of cardinality less than the continuum.
+`Theorems.CompactBlockers` proves that a family of closed sets has a finite
+transversal inside a compact set of cardinality less than the continuum, provided
+every sequence from the family has a point of that compact set in infinitely many
+terms.
 `Theorems.SmallScott` applies it to principal lower sets, proving sobriety
 for locally compact Scott dcpos of this size and more generally for
 Scott dcpos with neighbourhood bases of upward closures of such compact sets.

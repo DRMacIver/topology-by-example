@@ -42,8 +42,9 @@ unranked closed subsets $A,C$ of $H$ with ranked intersection.
 
 Among such pairs choose one minimising the rank of $A\cap C$. If the
 intersection is nonempty, choose an unranked closed subset $A'$ of $A$
-missing $B_{A\cap C}$. Either $A'\cap C$ is empty or it has smaller
-rank. Thus in all cases $H$ has two disjoint unranked closed subsets.
+missing $B_{A\cap C}$. If $A'\cap C$ were nonempty, it would have smaller
+rank than $A\cap C$, contradicting the choice of $A,C$. So $A'$ and $C$ are
+disjoint. Thus in all cases $H$ has two disjoint unranked closed subsets.
 
 Starting with $H$ and splitting at each finite binary word gives a binary
 tree of nonempty closed sets, with disjoint children contained in their

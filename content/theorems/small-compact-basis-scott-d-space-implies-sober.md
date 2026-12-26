@@ -5,6 +5,8 @@ concerns:
   properties: [scott, d-space, compact, cardinality-less-than-c, sober]
 status: lean
 lean: TopologyByExample.SmallScott.soberSpace_of_basis
+references:
+  - {source: he-2026-locally-compact-dcpo, locator: "Lemma 5.1 and Theorem 5.2, pp. 15–16", note: "The corresponding criterion for countable generating sets, and the dense directed subset argument."}
 ---
 ## Statement
 

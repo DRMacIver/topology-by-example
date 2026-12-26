@@ -148696,7 +148696,7 @@
       "source_id": "steen-seebach-2e",
       "locator": "Other properties: countability, compactness, separation, and connectedness minimal unrealised assignment (size 4, 10 open rows)",
       "axioms_or_forcing_note": "",
-      "status_notes": "Minimal unrealised assignment (size 4) covering 10 uncovered open row(s) of the Other properties: countability, compactness, separation, and connectedness monograph.",
+      "status_notes": "Minimal unrealised assignment (size 4) covering 10 uncovered open row(s) of the Other properties: countability, compactness, separation, and connectedness monograph. Diamond gives such a space (formalised), and Rudin and Zenor obtained one from CH. Consistently there is none, since every locally compact perfectly normal space may be paracompact (Dow and Tall, arXiv:1607.04364, Theorem 1.4). The unpaid half is a certified model with no such space.",
       "rank": 5172,
       "id": "TBE-OP-5219"
     },
