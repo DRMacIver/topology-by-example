@@ -66,10 +66,10 @@ theorem Mixing.failure_step {K₀ : C.Iter f δ} (B : Mixing K₀) (I : C.Iter f
   exact ha.of_not hs hG hT ht (J.rho_code K₀ hT hE.mem) fun hw ↦
     hn ((B.witness_compose I J hij hδ hc hT ht hE hs).mp hw)
 
-/-- Answers on all shorter segments suffice for failure to propagate along the cuts. -/
-theorem Mixing.failure_propagates {K₀ : C.Iter f δ} (B : Mixing K₀) (H : Cuts M.carrier i δ x)
+/-- Propagation only uses decisions between the initial cut and the endpoint. -/
+theorem Mixing.failure_propagates_from {K₀ : C.Iter f δ} (B : Mixing K₀) (H : Cuts M.carrier i δ x)
     (I : C.Iter f i) (hc : C.Sound f δ)
-    (ha : ∀ j, ∀ hj : j ∈ δ, ∀ k, ∀ J : C.Iter f k, k ⊆ j →
+    (ha : ∀ j, ∀ hj : j ∈ δ, ∀ k, ∀ J : C.Iter f k, i ⊆ k → k ⊆ j →
       Answers J (K₀.stage j hj)) (hs : C.Pattern i s)
     (hT : T ∈ M.carrier) (ht : t ∈ T) (hE : Code K₀.augmented T E) :
     (H.failure K₀ hT hE.mem).Propagates s t := by
@@ -77,8 +77,17 @@ theorem Mixing.failure_propagates {K₀ : C.Iter f δ} (B : Mixing K₀) (H : Cu
   have J := K₀.stage _ (H.inside n hn)
   have hδ := H.inside _ (next_nat hn)
   exact B.failure_step J (K₀.stage _ hδ) (H.step n hn)
-    (K₀.ord.isTransitive _ hδ) hc (ha _ hδ _ J (H.step n hn))
+    (K₀.ord.isTransitive _ hδ) hc (ha _ hδ _ J (H.lower hn) (H.step n hn))
     (hs.tail I.mem J.mem (H.lower hn)) hG hT ht hE h
+
+/-- Answers on all shorter segments suffice for failure to propagate along the cuts. -/
+theorem Mixing.failure_propagates {K₀ : C.Iter f δ} (B : Mixing K₀) (H : Cuts M.carrier i δ x)
+    (I : C.Iter f i) (hc : C.Sound f δ)
+    (ha : ∀ j, ∀ hj : j ∈ δ, ∀ k, ∀ J : C.Iter f k, k ⊆ j →
+      Answers J (K₀.stage j hj)) (hs : C.Pattern i s)
+    (hT : T ∈ M.carrier) (ht : t ∈ T) (hE : Code K₀.augmented T E) :
+    (H.failure K₀ hT hE.mem).Propagates s t :=
+  B.failure_propagates_from H I hc (fun j hj k J _ ↦ ha j hj k J) hs hT ht hE
 
 /-- Specialization to iterations of fans. -/
 theorem Built.failure_step {C : Plan M.carrier} (B : C.Built R Z d f δ)

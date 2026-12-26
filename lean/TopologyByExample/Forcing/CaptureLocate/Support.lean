@@ -30,7 +30,9 @@ variable {M N : CTM.{u}} {G H J : Set ZFSet.{u}}
 
 open CaptureIteration CaptureIteration.Plan CaptureWide
 
-variable {C : Plan M.carrier true} {I : C.Iter f i} {K : C.Iter f j} {R : C.Iter f δ}
+section
+
+variable {wide : Bool} {C : Plan M.carrier wide} {I : C.Iter f i} {K : C.Iter f j}
 
 /-- A reading replaces supported truth with ordinary forcing. -/
 theorem Reads.support (h : Reads I.poset (C.sys.tail I.mem) T E F y)
@@ -72,6 +74,10 @@ theorem Reads.replace (h : Reads K.poset (C.sys.tail K.mem) T E F y)
     K.Witness i G s E t ↔ K.Witness i G s (plain K.poset (C.sys.tail K.mem) T F) t :=
   (h.witness hy hs hys ht).trans
     ((plain_reads _ hf).witness hy hs hys ht).symm
+
+end
+
+variable {C : Plan M.carrier true} {I : C.Iter f i}
 
 /-- Every Borel name at a safe cut has a local old reading. -/
 theorem read_borel (h : Safe I) (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega)

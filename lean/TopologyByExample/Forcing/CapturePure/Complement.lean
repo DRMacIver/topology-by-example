@@ -62,10 +62,11 @@ theorem Mixing.compose_answers {K : C.Iter f k} (B : Mixing K) (I : C.Iter f i)
   exact ⟨p, hp, hg, hm, h₂.failure hjk (hc.cut hjk) (hs.tail I.mem J.mem hij) hT ht hE hp
     (by rw [failure, J.neg_eq]; exact hf)⟩
 
-/-- Every segment of the scheduled iteration gives pure answers. -/
-theorem Mixing.answers {K : C.Iter f δ} (B : Mixing K) (I : C.Iter f i) (h : i ⊆ δ)
+/-- The one-step hypothesis is only needed on `[i, δ)`. This allows the iteration to
+start with a forcing which has no notion of pure decision. -/
+theorem Mixing.answers_from {K : C.Iter f δ} (B : Mixing K) (I : C.Iter f i) (h : i ⊆ δ)
     (hc : C.Sound f δ)
-    (ho : ∀ j, ∀ J : C.Iter f (insert j j), insert j j ⊆ δ → Answers J.prev J) :
+    (ho : ∀ j, ∀ J : C.Iter f (insert j j), i ⊆ j → insert j j ⊆ δ → Answers J.prev J) :
     Answers I K := by
   induction δ using ZFSet.inductionOn generalizing i with
   | _ δ ih =>
@@ -78,18 +79,25 @@ theorem Mixing.answers {K : C.Iter f δ} (B : Mixing K) (I : C.Iter f i) (h : i 
         (fun he ↦ he ▸ (fun _ h ↦ h : j ⊆ j)) (K.prev.ord.isTransitive i)
       exact B.compose_answers I K.prev hij (sub_succ _) hc
         (ih j hj (K := K.stage _ hj) (fun _ h ↦ B _ (K.ord.isTransitive j hj h)) I hij
-          (hc.cut (sub_succ _)) (fun k J h ↦ ho k J (fun _ hu ↦ sub_succ _ (h hu))))
-        (ho _ K fun _ h ↦ h)
+          (hc.cut (sub_succ _)) (fun k J hik h ↦ ho k J hik (fun _ hu ↦ sub_succ _ (h hu))))
+        (ho _ K hij fun _ h ↦ h)
     have hl : ∀ j ∈ δ, insert j j ∈ δ := by
       intro j hj
       have h' : insert j j ⊆ δ := fun _ h ↦ (ZFSet.mem_insert_iff.mp h).elim
         (fun he ↦ he ▸ hj) (fun hk ↦ K.ord.isTransitive j hj hk)
       exact ((ZFSet.isOrdinal_succ (K.ord.mem hj)).eq_or_mem_of_subset
         K.ord h').resolve_left fun he ↦ hs ⟨j, he.symm⟩
-    refine B.limit_answers hl I hi hc fun j hj _ J h' ↦ ?_
+    refine B.limit_answers_from hl I hi hc fun j hj _ J hij h' ↦ ?_
     have hs := K.ord.isTransitive j hj
     exact ih j hj (K := K.stage _ hj) (fun _ h ↦ B _ (hs h)) J h' (hc.cut hs)
-      (fun k J h ↦ ho k J (fun _ hu ↦ hs (h hu)))
+      (fun k J hik h ↦ ho k J (fun _ hu ↦ hik (hij hu)) (fun _ hu ↦ hs (h hu)))
+
+/-- Every segment of the scheduled iteration gives pure answers. -/
+theorem Mixing.answers {K : C.Iter f δ} (B : Mixing K) (I : C.Iter f i) (h : i ⊆ δ)
+    (hc : C.Sound f δ)
+    (ho : ∀ j, ∀ J : C.Iter f (insert j j), insert j j ⊆ δ → Answers J.prev J) :
+    Answers I K :=
+  B.answers_from I h hc (fun j J _ ↦ ho j J)
 
 /-- Pure truth commutes with complementation at every pair of cuts. -/
 theorem Answers.rho_opposite {I : C.Iter f i} {J : C.Iter f j} (ha : Answers I J) (h : i ⊆ j)

@@ -31,7 +31,7 @@ variable {M N : CTM.{u}} {G H J : Set ZFSet.{u}}
 open CaptureLocate CaptureRecurrence
 open CaptureIteration CaptureIteration.Plan CaptureWide
 
-variable {C : Plan M.carrier true} {I : C.Iter f i} {K : C.Iter f δ}
+variable {wide : Bool} {C : Plan M.carrier wide} {I : C.Iter f i} {K : C.Iter f δ}
 
 /-- A condition supported on the union of the cuts matches the given
 pattern above one of them, by coherence. -/

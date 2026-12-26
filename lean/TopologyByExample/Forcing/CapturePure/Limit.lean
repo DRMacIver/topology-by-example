@@ -79,11 +79,11 @@ theorem Cuts.not_seen (H : Cuts M.carrier i δ x) (I : C.Iter f i)
   exact (J.seen_failure K h' hs' (hc.cut h') hT ht hE.mem
     (K.project_generic J h' hG)).mp (hf n hn) hw
 
-/-- At any limit ordinal the induction hypothesis on shorter segments gives pure answers. -/
-theorem Mixing.limit_answers {K₀ : C.Iter f δ} (B : Mixing K₀)
+/-- Pure decisions pass to a limit on the interval starting at `i`. -/
+theorem Mixing.limit_answers_from {K₀ : C.Iter f δ} (B : Mixing K₀)
     (hl : ∀ j ∈ δ, insert j j ∈ δ) (I : C.Iter f i) (hi : i ∈ δ)
     (hc : C.Sound f δ)
-    (ha : ∀ j, ∀ hj : j ∈ δ, ∀ k, ∀ J : C.Iter f k, k ⊆ j →
+    (ha : ∀ j, ∀ hj : j ∈ δ, ∀ k, ∀ J : C.Iter f k, i ⊆ k → k ⊆ j →
       Answers J (K₀.stage j hj)) : Answers I K₀ := by
   intro s hs G hG T E t hT ht hE
   by_cases hpos : K₀.Witness i G s E t
@@ -102,13 +102,21 @@ theorem Mixing.limit_answers {K₀ : C.Iter f δ} (B : Mixing K₀)
   have hcnt := isCountableIn_of_subset hm' hm (fun _ h ↦ (ZFSet.mem_sdiff.mp h).1)
     hxc
   obtain ⟨p, hp, he, hm, hd, hp'⟩ := B.follow I h (H.failure K₀ hT hE.mem) hc hT ht hs
-    hm' hsub hcnt (hG.subset hq) h₀ (B.failure_propagates H I hc ha hs hT ht hE)
+    hm' hsub hcnt (hG.subset hq) h₀ (B.failure_propagates_from H I hc ha hs hT ht hE)
   have hs' := hs.tail I.mem K₀.mem h
   refine ⟨p, hp, he.symm ▸ hq, hm, (K₀.supported_iff hp hs' hc (trans hT ht)
     (opposite_code _ hT hE.mem)).mpr ?_⟩
   intro L hL hpL
   exact (K₀.seen_opposite hL hs' hc hT ht hE).mpr
     (H.not_seen I K₀ h hc D hT ht hE hs hu hx hm hd hL hpL (hp' L hL hpL))
+
+/-- At any limit ordinal the induction hypothesis on shorter segments gives pure answers. -/
+theorem Mixing.limit_answers {K₀ : C.Iter f δ} (B : Mixing K₀)
+    (hl : ∀ j ∈ δ, insert j j ∈ δ) (I : C.Iter f i) (hi : i ∈ δ)
+    (hc : C.Sound f δ)
+    (ha : ∀ j, ∀ hj : j ∈ δ, ∀ k, ∀ J : C.Iter f k, k ⊆ j →
+      Answers J (K₀.stage j hj)) : Answers I K₀ :=
+  B.limit_answers_from hl I hi hc (fun j hj k J _ ↦ ha j hj k J)
 
 /-- Specialization to iterations of fans. -/
 theorem Built.limit_answers {C : Plan M.carrier} (B : C.Built R Z d f δ)
