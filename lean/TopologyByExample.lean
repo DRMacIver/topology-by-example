@@ -1382,6 +1382,7 @@ public import TopologyByExample.Operators.CofinitePointEscape
 public import TopologyByExample.Operators.CofinitePointHomeoTransfers
 public import TopologyByExample.Operators.CofinitePointHomeoTransfers.Records
 public import TopologyByExample.Operators.CofiniteRefinement
+public import TopologyByExample.Operators.CofiniteRowCompactness
 public import TopologyByExample.Operators.CoherentRetract
 public import TopologyByExample.Operators.ConnectorCore
 public import TopologyByExample.Operators.ConnectorExtension
@@ -1423,7 +1424,9 @@ public import TopologyByExample.Operators.FrechetPointExtensions
 public import TopologyByExample.Operators.FrechetSelectionProducts
 public import TopologyByExample.Operators.GapTransfers
 public import TopologyByExample.Operators.HClosedEnvelope
+public import TopologyByExample.Operators.HClosedEnvelopeCountableType
 public import TopologyByExample.Operators.HClosedEnvelopeD
+public import TopologyByExample.Operators.HClosedEnvelopeLevels
 public import TopologyByExample.Operators.HairyColimit
 public import TopologyByExample.Operators.HedgehogCone
 public import TopologyByExample.Operators.IliadisAbsolute
@@ -1617,6 +1620,7 @@ public import TopologyByExample.Spaces.BranchLimits
 public import TopologyByExample.Spaces.BranchingSequences
 public import TopologyByExample.Spaces.BrianStackValues
 public import TopologyByExample.Spaces.CHBouquetValues
+public import TopologyByExample.Spaces.CantorTraceCountability
 public import TopologyByExample.Spaces.CantorTraceRefinement
 public import TopologyByExample.Spaces.Clouds
 public import TopologyByExample.Spaces.CofiniteDescendingCircles
@@ -1695,11 +1699,13 @@ public import TopologyByExample.Spaces.ScatteredRankValues
 public import TopologyByExample.Spaces.SharpBouquetModels
 public import TopologyByExample.Spaces.SingleInfinity
 public import TopologyByExample.Spaces.SmallDenseCubeValues
+public import TopologyByExample.Spaces.SplitArensFort
 public import TopologyByExample.Spaces.SplitCompactum.Convergence
 public import TopologyByExample.Spaces.StrataProducts
 public import TopologyByExample.Spaces.StratifiedStrip
 public import TopologyByExample.Spaces.SwingleValues
 public import TopologyByExample.Spaces.UncountableStrata
+public import TopologyByExample.Spaces.UpperLexSegment
 public import TopologyByExample.Spaces.VaughanChainValues
 public import TopologyByExample.Spaces.Wallace.CyclicPackage
 public import TopologyByExample.Spaces.WindowCone.NotCountablyParacompact
@@ -1725,9 +1731,12 @@ public import TopologyByExample.Theorems.CirclePowerSubspaces
 public import TopologyByExample.Theorems.ClosedCollapse
 public import TopologyByExample.Theorems.ClosedExtensionStabilizers
 public import TopologyByExample.Theorems.ClosureCoverImages
+public import TopologyByExample.Theorems.ClosureCoverShrinkings
 public import TopologyByExample.Theorems.ClosureCovers
 public import TopologyByExample.Theorems.CompactCharacterCoherence
+public import TopologyByExample.Theorems.CompactCharacterDevelopments
 public import TopologyByExample.Theorems.CompactCharacterLift
+public import TopologyByExample.Theorems.CompactCharacterPSpace
 public import TopologyByExample.Theorems.CompactCharacterRemainder
 public import TopologyByExample.Theorems.CompactInteriorSeparation
 public import TopologyByExample.Theorems.CompactLayers
@@ -1740,6 +1749,7 @@ public import TopologyByExample.Theorems.CompletelyNormalHyperconnected
 public import TopologyByExample.Theorems.ConeBlowUpCovering
 public import TopologyByExample.Theorems.ContractibleCurveFixedPoints
 public import TopologyByExample.Theorems.CountableNetworkProducts
+public import TopologyByExample.Theorems.CountableProductCompactness
 public import TopologyByExample.Theorems.CountableTypeAt
 public import TopologyByExample.Theorems.CountableTypeGdelta
 public import TopologyByExample.Theorems.CountableTypeMaps
@@ -1800,6 +1810,7 @@ public import TopologyByExample.Theorems.LocalCountabilityMetric
 public import TopologyByExample.Theorems.LocalCountabilityProducts
 public import TopologyByExample.Theorems.LocalCountabilitySums
 public import TopologyByExample.Theorems.LocalCountableType
+public import TopologyByExample.Theorems.LocalPowerRetracts
 public import TopologyByExample.Theorems.LocalToGlobal
 public import TopologyByExample.Theorems.LocalVolterra
 public import TopologyByExample.Theorems.MetacompactRegularity

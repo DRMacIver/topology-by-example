@@ -168,7 +168,8 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   the countable chain condition, the Lindelöf property or σ-compactness.
   `Cardinals/LocalDegrees`, `LocalKNetworks` and `Theorems/LocalToGlobal`
   bound the corresponding global invariants by the Lindelöf degree
-  or the weak Lindelöf degree.
+  or the weak Lindelöf degree. `Theorems/LocalPowerRetracts` proves
+  that the local conditions are global in countable powers.
   `Theorems/StrongFrechetUrysohn` and `FrechetAlpha` characterise the strong
   and strict Fréchet–Urysohn properties by sequence selection. `FrechetCompact`,
   `FrechetProductConverse` and `Operators/FrechetSelectionProducts` relate them
@@ -185,6 +186,14 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Spaces/DiscreteCantorFibres` separates countable type from first countability.
   `Theorems/CountableType*` and `Operators/CountableType*` treat products,
   sums, subspaces, extensions and indiscrete fibres.
+  `Theorems/CompactCharacterDevelopments` and `CompactCharacterPSpace`
+  treat developments and P-spaces. `Spaces/SplitArensFort` and
+  `Spaces/UpperLexSegment` separate countable type, the k₁ condition
+  and existence of a nonempty compactum of countable character.
+  `Theorems/CountableProductCompactness` and `ClosureCoverShrinkings`
+  treat compact boxes and closure covers. `Operators/HClosedEnvelopeLevels`,
+  `HClosedEnvelopeCountableType` and `CofiniteRowCompactness` apply these
+  ideas to extensions.
   At cardinality ℵ₁, `Theorems/CompactlyGeneratedAlephOne` and `Theorems/PseudoradialKC`
   prove pseudoradiality from two compactness tests. `Theorems/CountableBoxes`,
   `Theorems/SemiHausdorffOrbits` and `Theorems/OrbitCcc` bound the size or density
