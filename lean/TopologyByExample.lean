@@ -2240,6 +2240,7 @@ public import TopologyByExample.Spaces.InfiniteCage
 public import TopologyByExample.Spaces.InitialChains
 public import TopologyByExample.Spaces.InjectiveMADCompact
 public import TopologyByExample.Spaces.InjectiveMADTests
+public import TopologyByExample.Spaces.RankedCompactification
 public import TopologyByExample.Spaces.IntegerBroom
 public import TopologyByExample.Spaces.IntegerGroup
 public import TopologyByExample.Spaces.InterlockingInterval
@@ -5859,6 +5860,7 @@ public import TopologyByExample.Spaces.RigidLineSpace
 public import TopologyByExample.Spaces.SharedRay
 public import TopologyByExample.Spaces.SpikedHurewiczSet
 public import TopologyByExample.Spaces.CellFan
+public import TopologyByExample.Spaces.BernsteinCellFanProfile
 public import TopologyByExample.Spaces.CellLadders
 public import TopologyByExample.Spaces.LadderFanSum
 public import TopologyByExample.Spaces.LuzinLadderSpace
@@ -5886,6 +5888,7 @@ public import TopologyByExample.Theorems.CompactlyGeneratedLocallyCompactProduct
 public import TopologyByExample.Theorems.CopiesWithLimit
 public import TopologyByExample.Theorems.CountableDeletionGames
 public import TopologyByExample.Theorems.CountableErrors
+public import TopologyByExample.Theorems.HausdorffKMenger.Selections
 public import TopologyByExample.Theorems.FilterExtension
 public import TopologyByExample.Theorems.FilterSubspaces
 public import TopologyByExample.Theorems.FinerHausdorffTopology
