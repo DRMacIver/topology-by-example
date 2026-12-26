@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FarRelationRows.Components
 public import TopologyByExample.Forcing.FarRelationRows.GoodSets
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.SequentialModels.FreeCriterion
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.NoNewReals.Chain
@@ -296,50 +296,15 @@ theorem isFreeSequenceOn {L : Set ZFSet.{u}} {A B : ZFSet.{u}}
     (hR : ∀ ξ ∈ aleph1In V, Far R (apply A ξ) (apply B ξ))
     (h : ∀ η ∈ aleph1In V, ∃ x ∈ I, ∀ ξ ∈ aleph1In V,
       (ξ ⊆ η → In k x (apply B ξ)) ∧ (η ∈ ξ → In k x (apply A ξ))) :
-    IsFreeSequenceOn L (aleph1In V) (reals V) ZFSet.omega R A B := by
-  have hfin {s : ZFSet.{u}} (h : ∃ n ∈ ZFSet.omega.{u}, HasInjectionIn L s n) :
-      Set.Finite {x | x ∈ s} := by
-    obtain ⟨n, hn, f, -, hf, hi⟩ := h
-    obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-    refine CohenSymmetry.finite_relation ((Set.finite_lt_nat n).image zfNat.{u})
-      (fun y x ↦ x ∈ s ∧ ZFSet.pair x y ∈ f) (fun y _ x x' h h' ↦ ?_) fun x hx ↦ ?_
-    · exact hi x h.1 x' h'.1 y (ZFSet.pair_mem_prod.mp (hf.1 h.2)).2 h.2 h'.2
-    · obtain ⟨y, hy, -⟩ := hf.2 x hx
-      have hyn := (ZFSet.pair_mem_prod.mp (hf.1 hy)).2
-      obtain ⟨k, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ hn hyn)
-      exact ⟨_, ⟨k, zfNat_mem_iff.mp hyn, rfl⟩, hx, hy⟩
-  have hp {F ξ : ZFSet.{u}} (hF : ZFSet.IsFunc (aleph1In V) (reals V) F) (hξ : ξ ∈ aleph1In V) :
-      ZFSet.pair ξ (apply F ξ) ∈ F :=
-    pair_apply_mem (isFunction_of_isFunc hF) ((dom_eq_of_isFunc hF).symm ▸ hξ)
-  have hmeet {x : ZFSet.{u}} (hx : x ∈ I) {s : Set ZFSet.{u}} (hs : s.Finite)
-      {F : ZFSet.{u} → ZFSet.{u}} (hF : ∀ ξ ∈ s, In k x (F ξ)) :
-      ∃ E, In k x E ∧ ∀ ξ ∈ s, E ⊆ F ξ := by
-    induction s, hs using Set.Finite.induction_on with
-    | empty =>
-      refine ⟨ZFSet.omega, ((S.isUltra hx).ultra omega_reals).resolve_right fun h ↦ ?_,
-        fun _ h ↦ h.elim⟩
-      obtain ⟨n, hn⟩ := (S.isUltra hx).nonempty h
-      exact (mem_co.mp hn).2 (mem_co.mp hn).1
-    | @insert y s _ _ ih =>
-      obtain ⟨E, hE, h⟩ := ih fun ξ hξ ↦ hF ξ (.inr hξ)
-      refine ⟨E ∩ F y, (S.isUltra hx).inter hE (hF y (.inl rfl)), fun ξ hξ ↦ ?_⟩
-      rcases hξ with rfl | hξ
-      · exact inter_right
-      · exact fun n hn ↦ h ξ hξ (inter_left hn)
-  refine ⟨hA, hB, fun ξ hξ a _ b _ ha hb ↦ ?_, fun η hη s _ t _ hs ht hsη htη ↦ ?_⟩
-  · rw [← apply_eq_of_mem (isFunction_of_isFunc hA) ha,
-      ← apply_eq_of_mem (isFunction_of_isFunc hB) hb]
-    exact hR ξ hξ
-  obtain ⟨x, hx, hxs⟩ := h η hη
-  obtain ⟨E, hE, hEs⟩ := hmeet hx (hfin hs.2) (F := apply B) fun ξ hξ ↦
-    (hxs ξ (hs.1 hξ)).1 (hsη ξ hξ)
-  obtain ⟨E', hE', hEt⟩ := hmeet hx (hfin ht.2) (F := apply A) fun ξ hξ ↦
-    (hxs ξ (ht.1 hξ)).2 (htη ξ hξ)
-  obtain ⟨n, hnE⟩ := (S.isUltra hx).nonempty ((S.isUltra hx).inter hE hE')
-  obtain ⟨hnE, hnE'⟩ := ZFSet.mem_inter.mp hnE
-  exact ⟨n, sub_omega (S.in_reals hE).2 hnE,
-    fun ξ hξ ↦ ⟨_, apply_mem_codomain hB (hs.1 hξ), hp hB (hs.1 hξ), hEs ξ hξ hnE⟩,
-    fun ξ hξ ↦ ⟨_, apply_mem_codomain hA (ht.1 hξ), hp hA (ht.1 hξ), hEt ξ hξ hnE'⟩⟩
+    IsFreeSequenceOn L (aleph1In V) (reals V) ZFSet.omega R A B :=
+  isFreeSequenceOn_of_filters hA hB hR fun η hη ↦
+    let ⟨x, hx, h⟩ := h η hη
+    have hu := S.isUltra hx
+    ⟨In k x, (hu.ultra omega_reals).resolve_right fun h ↦
+      let ⟨_, hn⟩ := hu.nonempty h
+      (mem_co.mp hn).2 (mem_co.mp hn).1, hu.inter, fun h ↦
+        let ⟨n, hn⟩ := hu.nonempty h
+        ⟨n, sub_omega (S.in_reals h).2 hn, hn⟩, h⟩
 
 omit S in
 /-- The points which are first members of the values of `g` at the numbers in `β`. -/

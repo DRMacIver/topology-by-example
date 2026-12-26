@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.Settle
 public import TopologyByExample.Forcing.ProperTreeAxiom.ChainLevels
+import TopologyByExample.Forcing.SymmetricSystems.FarLevels
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SouslinExtension.Basic
 
@@ -16,10 +17,7 @@ import TopologyByExample.Forcing.SouslinExtension.Basic
 Let `U` be a generic filter for the poset of infinite sets modulo finite sets over a model in which
 no tower has length `ω₁`, and suppose that the extension has no free sequence for the relation.
 Then the ultrafilters of the ground model and the filter `U` give data for the forcing with finite
-chains of models. A point meets the requirement `b ∈ U` if it contains `b`.
-
-* `FarPoints.exists_nbhds`: neighbourhoods which are far from members of `U`.
-* `FarPoints.exists_chainData`: the data.
+chains of models (`exists_chainData`). A point meets the requirement `b ∈ U` if it contains `b`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -33,70 +31,8 @@ namespace TopologyByExample.FiniteChains
 
 open Forcing TransitiveModel IndependentSplitting SymmetricSystems
 
-namespace FarPoints
-
-variable {M : CTM.{u}} (Q : FarPoints M.carrier) {T : ZFSet.{u}} {U : Set ZFSet.{u}}
+variable {M : CTM.{u}} (Q : FarFamily M.carrier) {T : ZFSet.{u}} {U : Set ZFSet.{u}}
   (hU : IsGeneric (infPoset M.carrier) U)
-
-/-- **Neighbourhoods.** In the extension there are functions `X` and `B` such that the point `j` is
-off the set `X j`, whose complement is far from the member `B j` of the generic filter. -/
-theorem exists_nbhds : ∃ X ∈ (M.extend _ hU).carrier, ∃ B ∈ (M.extend _ hU).carrier,
-    ZFSet.IsFunc (Q.Pt) (powersetIn M.carrier ZFSet.omega) X ∧
-      ZFSet.IsFunc (Q.Pt) (infs M.carrier) B ∧
-        ∀ j ∈ Q.Pt, Q.Off (apply X j) j ∧ apply B j ∈ U ∧
-          ZFSet.pair (ZFSet.omega \ apply X j) (apply B j) ∈ Q.R := by
-  let N := (M.extend _ hU).carrier
-  have hsub : M.carrier ⊆ N := subset_genericExtension _ hU.one_mem
-  have h1 := Q.Pt_mem
-  have hω := omega_mem (M := M.carrier)
-  have hi := infs_mem (V := M.carrier)
-  have hP := powersetIn_mem hω
-  have hR := Q.R_mem
-  have hW := Q.offTab_mem
-  obtain ⟨H, hHN, hH⟩ : ∃ H ∈ N, ∀ t, t ∈ H ↔ t ∈ U :=
-    ⟨_, genericSet_mem_genericExtension _ hU.toIsFilter, fun t ↦ mem_genericSet hU.subset⟩
-  let P (j b X : ZFSet.{u}) := ZFSet.pair X j ∈ Q.offTab ∧ ∃ W ∈ powersetIn M.carrier ZFSet.omega,
-    (∀ n ∈ ZFSet.omega, n ∈ W ↔ n ∉ X) ∧ ZFSet.pair W b ∈ Q.R
-  have hgen (j) (hj : j ∈ Q.Pt) : ∃ b ∈ infs M.carrier, b ∈ H ∧
-      ∃ X ∈ powersetIn M.carrier ZFSet.omega, P j b X := by
-    have hjM := trans h1 hj
-    obtain ⟨b, hb, hbD⟩ := hU.meets_dense
-      (ZFSet.sep (fun b ↦ ∃ X ∈ powersetIn M.carrier ZFSet.omega, P j b X) (infs M.carrier))
-      (sep_mem_of_definable (by dsimp only [P]; zfdef) hi) fun b₀ hb₀ ↦ by
-        obtain ⟨W, hW, a, ha, hab, h, ho⟩ := Q.exists_nbhd hj hb₀
-        refine ⟨a, ZFSet.mem_sep.mpr ⟨ha, _, compl_pow hW, Q.mem_offTab.mpr
-          ⟨compl_pow hW, hj, ho⟩, W, hW, fun n hn ↦ ?_, h⟩, infPoset_le.mpr
-            ⟨ha, hb₀, .of_subset hab⟩⟩
-        rw [ZFSet.mem_sdiff, not_and_not_right]
-        exact ⟨fun h _ ↦ h, fun h ↦ h hn⟩
-    obtain ⟨hbi, h⟩ := ZFSet.mem_sep.mp hbD
-    exact ⟨b, hbi, (hH b).mpr hb, h⟩
-  replace h1 := hsub h1
-  replace hω := hsub hω
-  replace hi := hsub hi
-  replace hP := hsub hP
-  replace hR := hsub hR
-  replace hW := hsub hW
-  have hPd : Definable3 N P := by zfdef
-  obtain ⟨B, hB, hBf, hBs⟩ := exists_selector_of_definable (M := N) h1 hi
-    (P := fun j b ↦ b ∈ H ∧ ∃ X ∈ powersetIn M.carrier ZFSet.omega, P j b X) (by zfdef [hPd]) hgen
-  have hBp {j : ZFSet.{u}} (hj : j ∈ Q.Pt) : ZFSet.pair j (apply B j) ∈ B :=
-    pair_apply_mem (isFunction_of_isFunc hBf) ((dom_eq_of_isFunc hBf).symm ▸ hj)
-  obtain ⟨X, hX, hXf, hXs⟩ := exists_selector_of_definable (M := N) h1 hP
-    (P := fun j X ↦ ∃ b ∈ infs M.carrier, ZFSet.pair j b ∈ B ∧ P j b X) (by zfdef [hPd])
-    fun j hj ↦ by
-      obtain ⟨X, hX, h⟩ := (hBs j hj).2
-      exact ⟨X, hX, _, apply_mem_codomain hBf hj, hBp hj, h⟩
-  refine ⟨X, hX, B, hB, hXf, hBf, fun j hj ↦ ?_⟩
-  obtain ⟨b, -, hjb, h, W, hW, hWX, hWR⟩ := hXs j hj
-  obtain rfl := apply_eq_of_mem (isFunction_of_isFunc hBf) hjb
-  refine ⟨(Q.mem_offTab.mp h).2.2, (hH _).mp (hBs j hj).1, ?_⟩
-  convert hWR
-  ext n
-  rw [ZFSet.mem_sdiff]
-  exact ⟨fun h ↦ (hWX n h.1).mpr h.2, fun h ↦
-    have hn := ((mem_powersetIn omega_mem).mp hW).2 h
-    ⟨hn, (hWX n hn).mp h⟩⟩
 
 /-- **The data of a relation of being far.** The point `i` is in the interior of the neighbourhood
 of `j` only if it is off the set `X j`, whose complement is far from the requirement of `j`. A point
@@ -111,7 +47,7 @@ theorem exists_chainData (ht : ¬ TowerNumberEqAleph1In M.carrier)
         ZFSet.IsFunc Q.Pt (infs M.carrier) D.nb ∧
           (∀ j ∈ Q.Pt, ZFSet.pair (ZFSet.omega \ apply X j) (apply D.nb j) ∈ Q.R) ∧
             (∀ i j, ZFSet.pair i j ∈ D.inn → Q.Off (apply X j) i) ∧
-              ∀ b i, ZFSet.pair b i ∈ D.ok → b ∈ i := by
+              ∀ b i, ZFSet.pair b i ∈ D.ok → b ∈ Q.val i := by
   let N := (M.extend _ hU).carrier
   have hsub : M.carrier ⊆ N := subset_genericExtension _ hU.one_mem
   have he1 : aleph1In N = aleph1In M.carrier :=
@@ -121,6 +57,7 @@ theorem exists_chainData (ht : ¬ TowerNumberEqAleph1In M.carrier)
   have hP := hsub (powersetIn_mem (omega_mem (M := M.carrier)))
   have hR := hsub Q.R_mem
   have hO := hsub Q.offTab_mem
+  have hk := hsub Q.tab_mem
   have hle := @souslinTreePoset_le_iff (M.extend _ hU) T hTN hT'
   obtain ⟨H, hHN, hH⟩ : ∃ H ∈ N, ∀ t, t ∈ H ↔ t ∈ U :=
     ⟨_, genericSet_mem_genericExtension _ hU.toIsFilter, fun t ↦ mem_genericSet hU.subset⟩
@@ -137,7 +74,8 @@ theorem exists_chainData (ht : ¬ TowerNumberEqAleph1In M.carrier)
   let inn := ZFSet.sep (fun z ↦ ∃ i ∈ Q.Pt, ∃ j ∈ Q.Pt,
     z = ZFSet.pair i j ∧ ∃ Y ∈ powersetIn M.carrier ZFSet.omega, ZFSet.pair j Y ∈ X ∧
       ZFSet.pair Y i ∈ Q.offTab) (ZFSet.prod Q.Pt Q.Pt)
-  let ok := ZFSet.sep (fun z ↦ ∃ b ∈ H, ∃ i ∈ Q.Pt, z = ZFSet.pair b i ∧ b ∈ i) (ZFSet.prod H Q.Pt)
+  let ok := ZFSet.sep (fun z ↦ ∃ b ∈ H, ∃ i ∈ Q.Pt, z = ZFSet.pair b i ∧
+    ZFSet.pair i b ∈ Q.tab) (ZFSet.prod H Q.Pt)
   have hinn : inn ∈ N := sep_mem_of_definable (by zfdef) (prod_mem hPt hPt)
   have hok : ok ∈ N := sep_mem_of_definable (by zfdef) (prod_mem hHN hPt)
   have hmi {i j : ZFSet.{u}} : ZFSet.pair i j ∈ inn ↔
@@ -149,12 +87,12 @@ theorem exists_chainData (ht : ¬ TowerNumberEqAleph1In M.carrier)
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
     obtain rfl := (hiff hXf hj).mp hY
     exact ⟨hi, hj, (Q.mem_offTab.mp ho).2.2⟩
-  have hmo {b i : ZFSet.{u}} : ZFSet.pair b i ∈ ok ↔ b ∈ H ∧ i ∈ Q.Pt ∧ b ∈ i := by
+  have hmo {b i : ZFSet.{u}} : ZFSet.pair b i ∈ ok ↔ b ∈ H ∧ i ∈ Q.Pt ∧ b ∈ Q.val i := by
     refine ZFSet.mem_sep.trans ⟨?_, fun ⟨hb, hi, h⟩ ↦
-      ⟨ZFSet.pair_mem_prod.mpr ⟨hb, hi⟩, b, hb, i, hi, rfl, h⟩⟩
+      ⟨ZFSet.pair_mem_prod.mpr ⟨hb, hi⟩, b, hb, i, hi, rfl, Q.mem_tab.mpr ⟨hi, h⟩⟩⟩
     rintro ⟨-, b, hb, i, hi, h, h'⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
-    exact ⟨hb, hi, h'⟩
+    exact ⟨hb, hi, (Q.mem_tab.mp h').2⟩
   have hfin : b3FinSubsetsIn N Q.Pt ∈ N := b3FinSubsetsIn_mem hPt
   obtain ⟨θ, hθ, hθr, hθ1, hs⟩ := exists_regular_uncountable_cardinal_with
     (pair_mem (pair_mem hPt hfin) (pair_mem hTN hHN))
@@ -207,23 +145,23 @@ theorem exists_chainData (ht : ¬ TowerNumberEqAleph1In M.carrier)
     exact Q.mem_of_almost hx hqx (infs_sub (hHi (hcH hb))) (hqf n hn)
   -- positive sets
   let L (t b : ZFSet.{u}) := b ∈ H ∧
-    ((∀ y ∈ Q.Pt, ∀ s ∈ T, s ⊆ t → ZFSet.pair y s ∈ Y → b ∉ y) ∨
+    ((∀ y ∈ Q.Pt, ∀ s ∈ T, s ⊆ t → ZFSet.pair y s ∈ Y → ZFSet.pair y b ∉ Q.tab) ∨
       ∃ c ∈ powersetIn N Q.Pt, IsCountableIn N c ∧
         (∀ y ∈ c, ∃ s ∈ T, s ⊆ t ∧ ZFSet.pair y s ∈ Y) ∧
           ¬ ∃ a ∈ infs M.carrier, a ⊆ b ∧ ∃ A ∈ powersetIn M.carrier ZFSet.omega,
-            ZFSet.pair A a ∈ Q.R ∧ ∀ y ∈ c, A ∈ y)
+            ZFSet.pair A a ∈ Q.R ∧ ∀ y ∈ c, ZFSet.pair y A ∈ Q.tab)
   have hcnt := definable1_isCountableIn (M := N)
   have hpP := powersetIn_mem hPt
   have hL : Definable2 N L := by zfdef [hcnt]
   obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable hTN hi hL fun t ht ↦ by
     have htN := TransitiveModel.trans hTN ht
-    obtain ⟨b, hb, h⟩ := Q.exists_settled hU hno (Y := ZFSet.sep (fun y ↦ ∃ s ∈ T, s ⊆ t ∧
+    obtain ⟨b, hb, h⟩ := exists_settled hU Q hno (Y := ZFSet.sep (fun y ↦ ∃ s ∈ T, s ⊆ t ∧
       ZFSet.pair y s ∈ Y) Q.Pt) (sep_mem_of_definable (by zfdef) hPt) ZFSet.sep_subset
     refine ⟨b, hU.subset hb, (hH b).mpr hb, h.imp (fun h y hy s hs hst hY ↦
-      h y (ZFSet.mem_sep.mpr ⟨hy, s, hs, hst, hY⟩)) ?_⟩
+      h y (ZFSet.mem_sep.mpr ⟨hy, s, hs, hst, hY⟩) ∘ fun h ↦ (Q.mem_tab.mp h).2) ?_⟩
     rintro ⟨c, hc, hcc, hcY, h⟩
     exact ⟨c, (mem_powersetIn hPt).mpr ⟨hc, hcY.trans ZFSet.sep_subset⟩, hcc,
-      fun y hy ↦ (ZFSet.mem_sep.mp (hcY hy)).2, h⟩
+      fun y hy ↦ (ZFSet.mem_sep.mp (hcY hy)).2, (Q.inCl_iff (hcY.trans ZFSet.sep_subset)).mp h⟩
   obtain ⟨b, hb, hbf⟩ := exists_lower_family hU ht hTM hT1 hf hff fun t ht ↦
     (hH _).mp (hfs t ht).1
   refine ⟨b, (hH b).mpr hb, fun t htT x _ hbx hxt ↦ ?_⟩
@@ -231,7 +169,7 @@ theorem exists_chainData (ht : ¬ TowerNumberEqAleph1In M.carrier)
   have htT : t ∈ T := htT
   have hftx := Q.mem_of_almost hx hbx (infs_sub (apply_mem_codomain hff htT)) (hbf t htT)
   obtain ⟨hfH, h | ⟨c, hc, hcc, hcY, hcl⟩⟩ := hfs t htT
-  · exact (h x hx t htT (fun _ h ↦ h) hxt hftx).elim
+  · exact (h x hx t htT (fun _ h ↦ h) hxt (Q.mem_tab.mpr ⟨hx, hftx⟩)).elim
   obtain ⟨hc, hc1⟩ := (mem_powersetIn hPt).mp hc
   refine ⟨t, htT, hle.mpr ⟨htT, htT, fun _ h ↦ h⟩, c, hc, _, hfH, hcc, hc1, fun y hy ↦ ?_,
     fun x hx hxi J hJ hJx ↦ ?_⟩
@@ -246,12 +184,10 @@ theorem exists_chainData (ht : ¬ TowerNumberEqAleph1In M.carrier)
     fun j hj ↦ by
       rcases hj with rfl | hj
       exacts [(hXB _ hx).1, (hmi.mp (hJx j hj)).2.2]
-  obtain ⟨y, hy, hWy⟩ := Q.exists_mem_of_inCl hc1 hcl hx hxi hW hWx
+  obtain ⟨y, hy, hWy⟩ := Q.exists_mem_of_inCl hc1 ((Q.inCl_iff hc1).mpr hcl) hx hxi hW hWx
   refine ⟨y, hy, fun j hj ↦ ?_⟩
   have hj1 := (hmi.mp (hJx j hj)).2.1
   exact hmi.mpr ⟨hc1 hy, hj1, hWy.mono Q (hc1 hy) hW (apply_mem_codomain hXf hj1)
     (hWJ j (.inr hj))⟩
-
-end FarPoints
 
 end TopologyByExample.FiniteChains

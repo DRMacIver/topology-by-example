@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.SymmetricSystems.Operations
 public import TopologyByExample.Forcing.SymmetricSystems.Decide
+public import TopologyByExample.Forcing.SymmetricSystems.FarLevels
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.ConvergenceModels.LastStep
@@ -53,7 +54,7 @@ variable {M : CTM.{u}} (Q : Points M.carrier) {T Y : ZFSet.{u}} (hTM : T ∈ M.c
 below `t`. -/
 @[expose] def YesAt (N : Set ZFSet.{u}) (T Y b t : ZFSet.{u}) : Prop :=
   ∃ c ∈ N, IsCountableIn N c ∧ c ⊆ aleph1In M.carrier ∧
-    (∀ y ∈ c, ∃ s ∈ T, s ⊆ t ∧ ZFSet.pair y s ∈ Y) ∧ Q.InCl c b
+    (∀ y ∈ c, ∃ s ∈ T, s ⊆ t ∧ ZFSet.pair y s ∈ Y) ∧ Q.family.InCl c b
 
 variable {U : Set ZFSet.{u}} (hU : IsGeneric (infPoset M.carrier) U)
 
@@ -97,7 +98,7 @@ theorem exists_generic_decision
     refine ⟨b, ZFSet.mem_sep.mpr ⟨hb, t', ht', htt, h.imp (fun h b' hb' hbb x hx s hs hst hF h' ↦
       h b' hb' hbb x hx s hs hst hF (Q.mem_tab.mp h').2) ?_⟩, infPoset_le.mpr ⟨hb, hb₀, hbb⟩⟩
     rintro ⟨c, hc, hcc, hc1, h, hcl⟩
-    exact ⟨c, (mem_powersetIn h1).mpr ⟨hc, hc1⟩, hcc, h, (Q.inCl_iff hc1).mp hcl⟩
+    exact ⟨c, (mem_powersetIn h1).mpr ⟨hc, hc1⟩, hcc, h, (Q.family.inCl_iff hc1).mp hcl⟩
   obtain ⟨hbi, t', ht', htt, h⟩ := ZFSet.mem_sep.mp hbD
   refine ⟨b, hb, t', ht', htt, h.imp (fun h x hx s hs hst hxs hbx ↦ ?_) ?_⟩
   · obtain ⟨p, hp, hpF⟩ := (hFY hx hs).mp hxs
@@ -108,7 +109,7 @@ theorem exists_generic_decision
     obtain ⟨hc, hc1⟩ := (mem_powersetIn h1).mp hc
     exact ⟨c, hsub hc, ⟨e, hsub he, hei⟩, hc1, fun y hy ↦
       let ⟨s, hs, hst, hsF⟩ := h y hy; ⟨s, hs, hst, (hFY (hc1 hy) hs).mpr ⟨b, hb, hsF⟩⟩,
-      (Q.inCl_iff hc1).mpr hcl⟩
+      (Q.family.inCl_iff hc1).mpr hcl⟩
 
 /-- **Positive sets.** For each set `Y` of pairs of a point and a node there is a countable ordinal
 `γ` as follows. If a node `t` puts a point which contains all members of the generic filter in the
@@ -123,7 +124,7 @@ theorem key
         ∃ t' ∈ T, t ⊆ t' ∧ ∃ c ∈ (M.extend _ hU).carrier,
           IsCountableIn (M.extend _ hU).carrier c ∧ c ⊆ aleph1In M.carrier ∧
             (∀ y ∈ c, ∃ s ∈ T, s ⊆ t' ∧ ZFSet.pair y s ∈ Y) ∧
-              ∃ i ∈ aleph1In M.carrier, apply Q.r i ∈ U ∧ Q.InCl c (apply Q.r i) := by
+              ∃ i ∈ aleph1In M.carrier, apply Q.r i ∈ U ∧ Q.family.InCl c (apply Q.r i) := by
   let N := (M.extend _ hU).carrier
   have hsub : M.carrier ⊆ N := subset_genericExtension _ hU.one_mem
   have hcl := infPoset_isCountablyClosed (V := M.carrier)
@@ -169,7 +170,7 @@ theorem key
   have ht₁S : t₁ ∈ S := ZFSet.mem_sep.mpr ⟨ht₁, j, hj, _, (hH _).mpr hb, (hrp hj).mpr rfl,
     h.imp (fun h x hx s hs hst hxs hb ↦ h x hx s hs hst hxs (Q.mem_tab.mp hb).2)
       fun ⟨c, hc, hcc, hc1, h, hcl⟩ ↦ ⟨c, (mem_powersetIn h1).mpr ⟨hc, hc1⟩, hcc, h,
-        (Q.inCl_iff hc1).mp hcl⟩⟩
+        (Q.family.inCl_iff hc1).mp hcl⟩⟩
   obtain ⟨a, ha, t', ht', ht₁', hat'⟩ := hAm t₁ ht₁S
   obtain ⟨-, -, ht₁'⟩ := hle.mp ht₁'
   obtain ⟨-, haT, hat'⟩ := hle.mp hat'
@@ -185,67 +186,7 @@ theorem key
   · obtain ⟨hc, hc1⟩ := (mem_powersetIn h1).mp hc
     exact ⟨t', ht', htt', c, hc, hcc, hc1, fun y hy ↦
       let ⟨s, hs, hsa, hsY⟩ := h y hy; ⟨s, hs, hsa.trans hat', hsY⟩, _, hi1, hbU,
-      (Q.inCl_iff hc1).mpr hcl⟩
-
-/-- **Neighbourhoods.** In the extension there are functions `X` and `B` such that the point `j` is
-off the set `X j`, whose complement is far from the member `B j` of the generic filter. -/
-theorem exists_nbhds : ∃ X ∈ (M.extend _ hU).carrier, ∃ B ∈ (M.extend _ hU).carrier,
-    ZFSet.IsFunc (aleph1In M.carrier) (powersetIn M.carrier ZFSet.omega) X ∧
-      ZFSet.IsFunc (aleph1In M.carrier) (infs M.carrier) B ∧
-        ∀ j ∈ aleph1In M.carrier, Q.Off (apply X j) j ∧ apply B j ∈ U ∧
-          ZFSet.pair (ZFSet.omega \ apply X j) (apply B j) ∈ Q.R := by
-  let N := (M.extend _ hU).carrier
-  have hsub : M.carrier ⊆ N := subset_genericExtension _ hU.one_mem
-  have h1 := aleph1In_mem (M := M.carrier)
-  have hω := omega_mem (M := M.carrier)
-  have hi := infs_mem (V := M.carrier)
-  have hP := powersetIn_mem hω
-  have hR := Q.R_mem
-  have hW := Q.offTab_mem
-  obtain ⟨H, hHN, hH⟩ : ∃ H ∈ N, ∀ t, t ∈ H ↔ t ∈ U :=
-    ⟨_, genericSet_mem_genericExtension _ hU.toIsFilter, fun t ↦ mem_genericSet hU.subset⟩
-  let P (j b X : ZFSet.{u}) := ZFSet.pair X j ∈ Q.offTab ∧ ∃ W ∈ powersetIn M.carrier ZFSet.omega,
-    (∀ n ∈ ZFSet.omega, n ∈ W ↔ n ∉ X) ∧ ZFSet.pair W b ∈ Q.R
-  have hgen (j) (hj : j ∈ aleph1In M.carrier) : ∃ b ∈ infs M.carrier, b ∈ H ∧
-      ∃ X ∈ powersetIn M.carrier ZFSet.omega, P j b X := by
-    have hjM := trans h1 hj
-    obtain ⟨b, hb, hbD⟩ := hU.meets_dense
-      (ZFSet.sep (fun b ↦ ∃ X ∈ powersetIn M.carrier ZFSet.omega, P j b X) (infs M.carrier))
-      (sep_mem_of_definable (by dsimp only [P]; zfdef) hi) fun b₀ hb₀ ↦ by
-        obtain ⟨W, hW, a, ha, hab, h, ho⟩ := Q.exists_nbhd hj hb₀
-        refine ⟨a, ZFSet.mem_sep.mpr ⟨ha, _, compl_pow hW, Q.mem_offTab.mpr
-          ⟨compl_pow hW, hj, ho⟩, W, hW, fun n hn ↦ ?_, h⟩, infPoset_le.mpr
-            ⟨ha, hb₀, .of_subset hab⟩⟩
-        rw [ZFSet.mem_sdiff, not_and_not_right]
-        exact ⟨fun h _ ↦ h, fun h ↦ h hn⟩
-    obtain ⟨hbi, h⟩ := ZFSet.mem_sep.mp hbD
-    exact ⟨b, hbi, (hH b).mpr hb, h⟩
-  replace h1 := hsub h1
-  replace hω := hsub hω
-  replace hi := hsub hi
-  replace hP := hsub hP
-  replace hR := hsub hR
-  replace hW := hsub hW
-  have hPd : Definable3 N P := by zfdef
-  obtain ⟨B, hB, hBf, hBs⟩ := exists_selector_of_definable (M := N) h1 hi
-    (P := fun j b ↦ b ∈ H ∧ ∃ X ∈ powersetIn M.carrier ZFSet.omega, P j b X) (by zfdef [hPd]) hgen
-  have hBp {j : ZFSet.{u}} (hj : j ∈ aleph1In M.carrier) : ZFSet.pair j (apply B j) ∈ B :=
-    pair_apply_mem (isFunction_of_isFunc hBf) ((dom_eq_of_isFunc hBf).symm ▸ hj)
-  obtain ⟨X, hX, hXf, hXs⟩ := exists_selector_of_definable (M := N) h1 hP
-    (P := fun j X ↦ ∃ b ∈ infs M.carrier, ZFSet.pair j b ∈ B ∧ P j b X) (by zfdef [hPd])
-    fun j hj ↦ by
-      obtain ⟨X, hX, h⟩ := (hBs j hj).2
-      exact ⟨X, hX, _, apply_mem_codomain hBf hj, hBp hj, h⟩
-  refine ⟨X, hX, B, hB, hXf, hBf, fun j hj ↦ ?_⟩
-  obtain ⟨b, -, hjb, h, W, hW, hWX, hWR⟩ := hXs j hj
-  obtain rfl := apply_eq_of_mem (isFunction_of_isFunc hBf) hjb
-  refine ⟨(Q.mem_offTab.mp h).2.2, (hH _).mp (hBs j hj).1, ?_⟩
-  convert hWR
-  ext n
-  rw [ZFSet.mem_sdiff]
-  exact ⟨fun h ↦ (hWX n h.1).mpr h.2, fun h ↦
-    have hn := ((mem_powersetIn omega_mem).mp hW).2 h
-    ⟨hn, (hWX n hn).mp h⟩⟩
+      (Q.family.inCl_iff hc1).mpr hcl⟩
 
 /-- Each countable part of the generic filter in a sequence of members of the filter or in the list
 of infinite sets is contained in a point. -/
@@ -288,10 +229,10 @@ theorem exists_admissible {B α : ZFSet.{u}} (hB : B ∈ (M.extend _ hU).carrier
   refine ⟨x, hx, fun i hi hiU ↦ ?_, fun i hi ↦ ?_⟩
   · have h := (hfs i hi).2 ⟨_, (hH _).mpr hiU, hpair Q.r_func (hα1 hi)⟩
     rw [apply_eq_of_mem (isFunction_of_isFunc Q.r_func) h]
-    exact Q.mem_of_almost hx hpx (infs_sub (apply_mem_codomain hff hi))
+    exact Q.family.mem_of_almost hx hpx (infs_sub (apply_mem_codomain hff hi))
       (hpq.trans (hqf i hi) (infs_omega hpi))
   · rw [← hgB i hi]
-    exact Q.mem_of_almost hx hpx (infs_sub (apply_mem_codomain hgf hi))
+    exact Q.family.mem_of_almost hx hpx (infs_sub (apply_mem_codomain hgf hi))
       (hpq'.trans (hqg i hi) (infs_omega hpi))
 
 /-- **The data of a relation of being far.** In the extension by the generic filter `U` there are
@@ -309,7 +250,7 @@ theorem exists_data
         ZFSet.IsFunc (aleph1In M.carrier) (powersetIn M.carrier ZFSet.omega) X ∧
           ZFSet.IsFunc (aleph1In M.carrier) (infs M.carrier) B ∧
             (∀ j ∈ aleph1In M.carrier, ZFSet.pair (ZFSet.omega \ apply X j) (apply B j) ∈ Q.R) ∧
-              (∀ i j, ZFSet.pair i j ∈ D.inn → Q.Off (apply X j) i) ∧
+              (∀ i j, ZFSet.pair i j ∈ D.inn → Q.family.Off (apply X j) i) ∧
                 ∀ α i, ZFSet.pair α i ∈ D.ok → ∀ j ∈ α, apply B j ∈ apply Q.k i := by
   let N := (M.extend _ hU).carrier
   have hsub : M.carrier ⊆ N := subset_genericExtension _ hU.one_mem
@@ -319,19 +260,19 @@ theorem exists_data
   have hi := hsub (infs_mem (V := M.carrier))
   have hP := hsub (powersetIn_mem (omega_mem (M := M.carrier)))
   have hW := hsub Q.tab_mem
-  have hO := hsub Q.offTab_mem
+  have hO := hsub Q.family.offTab_mem
   have hr := hsub Q.r_mem
   have hle := @souslinTreePoset_le_iff (M.extend _ hU) T hTN hT'
   obtain ⟨H, hHN, hH⟩ : ∃ H ∈ N, ∀ t, t ∈ H ↔ t ∈ U :=
     ⟨_, genericSet_mem_genericExtension _ hU.toIsFilter, fun t ↦ mem_genericSet hU.subset⟩
-  obtain ⟨X, hX, B, hB, hXf, hBf, hXB⟩ := Q.exists_nbhds hU
+  obtain ⟨X, hX, B, hB, hXf, hBf, hXB⟩ := Q.family.exists_nbhds hU
   have hiff {β B f ξ y : ZFSet.{u}} (hf : ZFSet.IsFunc β B f) (hξ : ξ ∈ β) :
       ZFSet.pair ξ y ∈ f ↔ y = apply f ξ :=
     ⟨fun h ↦ (apply_eq_of_mem (isFunction_of_isFunc hf) h).symm, fun h ↦ h ▸
       pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hξ)⟩
   let inn := ZFSet.sep (fun z ↦ ∃ i ∈ aleph1In M.carrier, ∃ j ∈ aleph1In M.carrier,
     z = ZFSet.pair i j ∧ ∃ Y ∈ powersetIn M.carrier ZFSet.omega, ZFSet.pair j Y ∈ X ∧
-      ZFSet.pair Y i ∈ Q.offTab) (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier))
+      ZFSet.pair Y i ∈ Q.family.offTab) (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier))
   let ok := ZFSet.sep (fun z ↦ ∃ α ∈ aleph1In M.carrier, ∃ i ∈ aleph1In M.carrier,
     z = ZFSet.pair α i ∧ (∀ j ∈ α, ∀ b ∈ H, ZFSet.pair j b ∈ Q.r → ZFSet.pair i b ∈ Q.tab) ∧
       ∀ j ∈ α, ∀ b ∈ infs M.carrier, ZFSet.pair j b ∈ B → ZFSet.pair i b ∈ Q.tab)
@@ -339,14 +280,14 @@ theorem exists_data
   have hinn : inn ∈ N := sep_mem_of_definable (by zfdef) (prod_mem h1 h1)
   have hok : ok ∈ N := sep_mem_of_definable (by zfdef) (prod_mem h1 h1)
   have hmi {i j : ZFSet.{u}} : ZFSet.pair i j ∈ inn ↔
-      i ∈ aleph1In M.carrier ∧ j ∈ aleph1In M.carrier ∧ Q.Off (apply X j) i := by
+      i ∈ aleph1In M.carrier ∧ j ∈ aleph1In M.carrier ∧ Q.family.Off (apply X j) i := by
     refine ZFSet.mem_sep.trans ⟨?_, fun ⟨hi, hj, h⟩ ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨hi, hj⟩, i, hi,
       j, hj, rfl, _, apply_mem_codomain hXf hj, (hiff hXf hj).mpr rfl,
-      Q.mem_offTab.mpr ⟨apply_mem_codomain hXf hj, hi, h⟩⟩⟩
+      Q.family.mem_offTab.mpr ⟨apply_mem_codomain hXf hj, hi, h⟩⟩⟩
     rintro ⟨-, i, hi, j, hj, h, Y, -, hY, ho⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
     obtain rfl := (hiff hXf hj).mp hY
-    exact ⟨hi, hj, (Q.mem_offTab.mp ho).2.2⟩
+    exact ⟨hi, hj, (Q.family.mem_offTab.mp ho).2.2⟩
   have hmo {α i : ZFSet.{u}} : ZFSet.pair α i ∈ ok ↔
       α ∈ aleph1In M.carrier ∧ i ∈ aleph1In M.carrier ∧
         (∀ j ∈ α, apply Q.r j ∈ U → apply Q.r j ∈ apply Q.k i) ∧
@@ -402,17 +343,18 @@ theorem exists_data
   · obtain ⟨s, hs, hst, h⟩ := hcY y hy
     exact ⟨s, hs, hle.mpr ⟨ht', hs, hst⟩, h⟩
   obtain ⟨-, hx, hxi, -⟩ := hmo.mp hxi
-  obtain ⟨W, hW, hWx, hWJ⟩ := Q.exists_off_finite hx ((mem_fins.mp hJ).2.insert x) ⟨x, .inl rfl⟩
-    (F := apply X) (fun j hj ↦ by
+  obtain ⟨W, hW, hWx, hWJ⟩ := Q.family.exists_off_finite hx ((mem_fins.mp hJ).2.insert x)
+    ⟨x, .inl rfl⟩ (F := apply X) (fun j hj ↦ by
       rcases hj with rfl | hj
       exacts [apply_mem_codomain hXf hx, apply_mem_codomain hXf (hmi.mp (hJx j hj)).2.1])
     fun j hj ↦ by
       rcases hj with rfl | hj
       exacts [(hXB _ hx).1, (hmi.mp (hJx j hj)).2.2]
-  obtain ⟨y, hy, hWy⟩ := Q.exists_mem_of_inCl hc1 hcl hx (hxi i (ZFSet.mem_insert _ _) hiU) hW hWx
+  obtain ⟨y, hy, hWy⟩ := Q.family.exists_mem_of_inCl hc1 hcl hx
+    (hxi i (ZFSet.mem_insert _ _) hiU) hW hWx
   refine ⟨y, hy, fun j hj ↦ ?_⟩
   have hj1 := (hmi.mp (hJx j hj)).2.1
-  exact hmi.mpr ⟨hc1 hy, hj1, hWy.mono Q (hc1 hy) hW (apply_mem_codomain hXf hj1)
+  exact hmi.mpr ⟨hc1 hy, hj1, hWy.mono Q.family (hc1 hy) hW (apply_mem_codomain hXf hj1)
     (hWJ j (.inr hj))⟩
 
 end Points

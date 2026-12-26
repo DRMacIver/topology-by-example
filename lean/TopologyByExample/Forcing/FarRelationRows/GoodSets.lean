@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.TreePoset.Poset
 public import TopologyByExample.Forcing.FarRelationRows.Setting
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.SequentialModels.FreeCriterion
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.NoNewReals.Chain
 import TopologyByExample.Forcing.Precaliber.Toolkit
@@ -252,20 +252,6 @@ private theorem exists_step (hJV : J ∈ V) (hz : z ∈ V) (hzJ : ∀ K ∈ z, K
     ZFSet.mem_insert_of_mem _ (ZFSet.mem_sep.mpr ⟨inter_reals hO' hc, η, hη, hq⟩)
   exact ⟨hm ha' ⟨a', ha', b', hb', C', hC', h, O, hO, .inl rfl⟩,
     fun hi ↦ hm hb' ⟨a', ha', b', hb', C', hC', h, O, hO, .inr ⟨hi, rfl⟩⟩⟩
-
-omit [TransitiveModel V] S in
-/-- A set which is finite in some model is finite. -/
-theorem finite_of_part {s o : ZFSet.{u}}
-    (h : s ⊆ o ∧ ∃ n ∈ ZFSet.omega.{u}, HasInjectionIn V s n) : Set.Finite {x | x ∈ s} := by
-  obtain ⟨-, n, hn, f, -, hf, hi⟩ := h
-  obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-  refine CohenSymmetry.finite_relation ((Set.finite_lt_nat n).image zfNat.{u})
-    (fun y x ↦ x ∈ s ∧ ZFSet.pair x y ∈ f) (fun y _ x x' h h' ↦ ?_) fun x hx ↦ ?_
-  · exact hi x h.1 x' h'.1 y (ZFSet.pair_mem_prod.mp (hf.1 h.2)).2 h.2 h'.2
-  · obtain ⟨y, hy, -⟩ := hf.2 x hx
-    have hyn := (ZFSet.pair_mem_prod.mp (hf.1 hy)).2
-    obtain ⟨k, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ hn hyn)
-    exact ⟨_, ⟨k, zfNat_mem_iff.mp hyn, rfl⟩, hx, hy⟩
 
 omit S in
 private theorem exists_last {L : Set ZFSet.{u}} (hL : L.Finite) (hne : L.Nonempty)

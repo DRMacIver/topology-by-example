@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.SequentialModels.FreeCriterion
 public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
 public import TopologyByExample.Forcing.CompactPoints.Proper
-import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.NoNewReals.Chain
@@ -139,46 +139,12 @@ theorem isFreeSequenceOn (S : PointSetting V R k I) {L : Set ZFSet.{u}} {A B : Z
     (hR : ∀ ξ ∈ aleph1In V, ZFSet.pair (apply A ξ) (apply B ξ) ∈ R)
     (h : ∀ η ∈ aleph1In V, ∃ x ∈ aleph1In V, ∀ ξ ∈ aleph1In V,
       (ξ ⊆ η → In k x (apply B ξ)) ∧ (η ∈ ξ → In k x (apply A ξ))) :
-    IsFreeSequenceOn L (aleph1In V) (reals V) ZFSet.omega R A B := by
-  have hfin {s : ZFSet.{u}} (h : ∃ n ∈ ZFSet.omega.{u}, HasInjectionIn L s n) :
-      Set.Finite {x | x ∈ s} := by
-    obtain ⟨n, hn, f, -, hf, hi⟩ := h
-    obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-    refine CohenSymmetry.finite_relation ((Set.finite_lt_nat n).image zfNat.{u})
-      (fun y x ↦ x ∈ s ∧ ZFSet.pair x y ∈ f) (fun y _ x x' h h' ↦ ?_) fun x hx ↦ ?_
-    · exact hi x h.1 x' h'.1 y (ZFSet.pair_mem_prod.mp (hf.1 h.2)).2 h.2 h'.2
-    · obtain ⟨y, hy, -⟩ := hf.2 x hx
-      have hyn := (ZFSet.pair_mem_prod.mp (hf.1 hy)).2
-      obtain ⟨k, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ hn hyn)
-      exact ⟨_, ⟨k, zfNat_mem_iff.mp hyn, rfl⟩, hx, hy⟩
-  have hex {x : ZFSet.{u}} (hx : x ∈ aleph1In V) {L : Set ZFSet.{u}} (hL : L.Finite)
-      {F : ZFSet.{u} → ZFSet.{u}} (hF : ∀ ξ ∈ L, In k x (F ξ)) :
-      ∃ E, In k x E ∧ ∀ ξ ∈ L, E ⊆ F ξ := by
-    induction L, hL using Set.Finite.induction_on with
-    | empty => exact ⟨_, S.in_omega hx, fun _ h ↦ h.elim⟩
-    | @insert y s _ _ ih =>
-      obtain ⟨E, hE, h⟩ := ih fun ξ hξ ↦ hF ξ (.inr hξ)
-      refine ⟨E ∩ F y, S.inter hE (hF y (.inl rfl)), fun ξ hξ z hz ↦ ?_⟩
-      obtain ⟨hz, hz'⟩ := ZFSet.mem_inter.mp hz
-      rcases hξ with rfl | hξ
-      exacts [hz', h ξ hξ hz]
-  have hp {F ξ : ZFSet.{u}} (hF : ZFSet.IsFunc (aleph1In V) (reals V) F) (hξ : ξ ∈ aleph1In V) :
-      ZFSet.pair ξ (apply F ξ) ∈ F :=
-    pair_apply_mem (isFunction_of_isFunc hF) ((dom_eq_of_isFunc hF).symm ▸ hξ)
-  refine ⟨hA, hB, fun ξ hξ a _ b _ ha hb ↦ ?_, fun η hη s _ t _ hs ht hsη htη ↦ ?_⟩
-  · rw [← apply_eq_of_mem (isFunction_of_isFunc hA) ha,
-      ← apply_eq_of_mem (isFunction_of_isFunc hB) hb]
-    exact hR ξ hξ
-  obtain ⟨x, hx, hxs⟩ := h η hη
-  obtain ⟨E, hE, hEs⟩ := hex hx (hfin hs.2) (F := apply B) fun ξ hξ ↦
-    (hxs ξ (hs.1 hξ)).1 (hsη ξ hξ)
-  obtain ⟨E', hE', hEt⟩ := hex hx (hfin ht.2) (F := apply A) fun ξ hξ ↦
-    (hxs ξ (ht.1 hξ)).2 (htη ξ hξ)
-  obtain ⟨n, hn⟩ := S.nonempty (S.inter hE hE')
-  have hnω := sub_omega (S.in_reals (S.inter hE hE')).2 hn
-  obtain ⟨hnE, hnE'⟩ := ZFSet.mem_inter.mp hn
-  exact ⟨n, hnω, fun ξ hξ ↦ ⟨_, apply_mem_codomain hB (hs.1 hξ), hp hB (hs.1 hξ), hEs ξ hξ hnE⟩,
-    fun ξ hξ ↦ ⟨_, apply_mem_codomain hA (ht.1 hξ), hp hA (ht.1 hξ), hEt ξ hξ hnE'⟩⟩
+    IsFreeSequenceOn L (aleph1In V) (reals V) ZFSet.omega R A B :=
+  isFreeSequenceOn_of_filters hA hB hR fun η hη ↦
+    let ⟨x, hx, h⟩ := h η hη
+    ⟨In k x, S.in_omega hx, S.inter, fun h ↦
+      let ⟨n, hn⟩ := S.nonempty h
+      ⟨n, sub_omega (S.in_reals h).2 hn, hn⟩, h⟩
 
 variable {N : CTM.{u}}
 

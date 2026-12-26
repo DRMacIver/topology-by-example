@@ -35,13 +35,13 @@ as in the definition of `Setting`. -/
 theorem ultraList (Q : Points V) : UltraList V (aleph1In V) Q.tab where
   filt_mem := Q.tab_mem
   filt_sub := ZFSet.sep_subset
-  infinite h := (mem_infs.mp (Q.infs_of_mem (Q.mem_tab.mp h).1 (Q.mem_tab.mp h).2)).2
+  infinite h := (mem_infs.mp (Q.family.infs_of_mem (Q.mem_tab.mp h).1 (Q.mem_tab.mp h).2)).2
   inter h h' :=
     have hx := (Q.mem_tab.mp h).1
     Q.mem_tab.mpr ⟨hx, (Q.k_ultra _ hx).inter _ (Q.mem_tab.mp h).2 _ (Q.mem_tab.mp h').2⟩
   up h hW hs :=
     have hx := (Q.mem_tab.mp h).1
-    Q.mem_tab.mpr ⟨hx, Q.mem_of_almost hx (Q.mem_tab.mp h).2 hW hs⟩
+    Q.mem_tab.mpr ⟨hx, Q.family.mem_of_almost hx (Q.mem_tab.mp h).2 hW hs⟩
   ultra hξ hW := ((Q.k_ultra _ hξ).ultra _ (mem_reals.mp hW).1 (sub_omega hW)).imp
     (fun h ↦ Q.mem_tab.mpr ⟨hξ, h⟩) fun h ↦ Q.mem_tab.mpr ⟨hξ, h⟩
   exists_in hW hi :=

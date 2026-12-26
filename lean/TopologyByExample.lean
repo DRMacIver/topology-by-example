@@ -2827,7 +2827,6 @@ public import TopologyByExample.Forcing.ProperTreeAxiom.Consequences
 public import TopologyByExample.Forcing.ProperTreeAxiom.Consistent
 public import TopologyByExample.Forcing.ProperTreeAxiom.CountableClosure
 public import TopologyByExample.Forcing.ProperTreeAxiom.DeepPoints
-public import TopologyByExample.Forcing.ProperTreeAxiom.FarPoints
 public import TopologyByExample.Forcing.ProperTreeAxiom.FreeConsequences
 public import TopologyByExample.Forcing.ProperTreeAxiom.FreeFilter
 public import TopologyByExample.Forcing.ProperTreeAxiom.FreeSequences
@@ -3108,6 +3107,7 @@ public import TopologyByExample.Forcing.SequentialModels.FreeIteration
 public import TopologyByExample.Forcing.SequentialModels.FreeModel
 public import TopologyByExample.Forcing.SequentialModels.FreeRow
 public import TopologyByExample.Forcing.SequentialModels.FreeSteps
+public import TopologyByExample.Forcing.SequentialModels.FreeCriterion
 public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
 public import TopologyByExample.Forcing.SequentialModels.GroundBound
 public import TopologyByExample.Forcing.SequentialModels.GuessedRelations
@@ -3307,6 +3307,7 @@ public import TopologyByExample.Forcing.SuppliedRates.TotallyProper
 public import TopologyByExample.Forcing.SymmetricSystems.Decide
 public import TopologyByExample.Forcing.SymmetricSystems.Far
 public import TopologyByExample.Forcing.SymmetricSystems.FarData
+public import TopologyByExample.Forcing.SymmetricSystems.FarLevels
 public import TopologyByExample.Forcing.SymmetricSystems.FreeSequence
 public import TopologyByExample.Forcing.SymmetricSystems.InfPoset
 public import TopologyByExample.Forcing.SymmetricSystems.Isomorphism

@@ -14,6 +14,7 @@ import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.NoNewReals.Chain
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.SequentialModels.FreeCriterion
 import TopologyByExample.Forcing.SequentialModels.FreeTransfer
 
 /-!
@@ -49,48 +50,21 @@ variable {A B C D H J R a b k y ξ : ZFSet.{u}}
 
 /-! ### Free sequences given by ultrafilters -/
 
-/-- A finite family of members of an ultrafilter of the list has a member of the ultrafilter below
-it. -/
-theorem UltraList.exists_finite (L : UltraList V J k) (hξ : ξ ∈ J) {s : Set ZFSet.{u}}
-    (hs : s.Finite) {F : ZFSet.{u} → ZFSet.{u}} (hF : ∀ x ∈ s, In k ξ (F x)) :
-    ∃ E, In k ξ E ∧ ∀ x ∈ s, E ⊆ F x := by
-  induction s, hs using Set.Finite.induction_on with
-  | empty =>
-    refine ⟨ZFSet.omega, (L.ultra hξ omega_reals).resolve_right fun h ↦ ?_, fun _ h ↦ h.elim⟩
-    obtain ⟨n, hn, -⟩ := (L.infinite h).2 _ ZFSet.omega_zero
-    exact (mem_co.mp hn).2 (mem_co.mp hn).1
-  | @insert a s _ _ ih =>
-    obtain ⟨E, hE, h⟩ := ih fun x hx ↦ hF x (.inr hx)
-    refine ⟨E ∩ F a, L.inter hE (hF a (.inl rfl)), fun x hx n hn ↦ ?_⟩
-    obtain ⟨hn, hn'⟩ := ZFSet.mem_inter.mp hn
-    rcases hx with rfl | hx
-    exacts [hn', h x hx hn]
-
 /-- **A criterion for free sequences.** -/
 theorem UltraList.isFreeSequenceOn (L : UltraList V J k) {T : Set ZFSet.{u}} {A B : ZFSet.{u}}
     (hA : ZFSet.IsFunc (aleph1In V) (reals V) A) (hB : ZFSet.IsFunc (aleph1In V) (reals V) B)
     (hR : ∀ ξ ∈ aleph1In V, ZFSet.pair (apply A ξ) (apply B ξ) ∈ R)
     (h : ∀ η ∈ aleph1In V, ∃ x ∈ J, ∀ ξ ∈ aleph1In V,
       (ξ ⊆ η → In k x (apply B ξ)) ∧ (η ∈ ξ → In k x (apply A ξ))) :
-    IsFreeSequenceOn T (aleph1In V) (reals V) ZFSet.omega R A B := by
-  have hp {F ξ : ZFSet.{u}} (hF : ZFSet.IsFunc (aleph1In V) (reals V) F) (hξ : ξ ∈ aleph1In V) :
-      ZFSet.pair ξ (apply F ξ) ∈ F :=
-    pair_apply_mem (isFunction_of_isFunc hF) ((dom_eq_of_isFunc hF).symm ▸ hξ)
-  refine ⟨hA, hB, fun ξ hξ a _ b _ ha hb ↦ ?_, fun η hη s _ t _ hs ht hsη htη ↦ ?_⟩
-  · rw [← apply_eq_of_mem (isFunction_of_isFunc hA) ha,
-      ← apply_eq_of_mem (isFunction_of_isFunc hB) hb]
-    exact hR ξ hξ
-  obtain ⟨x, hx, hxs⟩ := h η hη
-  obtain ⟨E, hE, hEs⟩ := L.exists_finite hx (FarRel.finite_of_part hs) (F := apply B) fun ξ hξ ↦
-    (hxs ξ (hs.1 hξ)).1 (hsη ξ hξ)
-  obtain ⟨E', hE', hEt⟩ := L.exists_finite hx (FarRel.finite_of_part ht) (F := apply A) fun ξ hξ ↦
-    (hxs ξ (ht.1 hξ)).2 (htη ξ hξ)
-  have hi := L.infinite (L.inter hE hE')
-  obtain ⟨n, hn, -⟩ := hi.2 _ ZFSet.omega_zero
-  obtain ⟨hnE, hnE'⟩ := ZFSet.mem_inter.mp hn
-  exact ⟨n, hi.1 hn, fun ξ hξ ↦ ⟨_, apply_mem_codomain hB (hs.1 hξ), hp hB (hs.1 hξ),
-    hEs ξ hξ hnE⟩, fun ξ hξ ↦ ⟨_, apply_mem_codomain hA (ht.1 hξ), hp hA (ht.1 hξ),
-      hEt ξ hξ hnE'⟩⟩
+    IsFreeSequenceOn T (aleph1In V) (reals V) ZFSet.omega R A B :=
+  isFreeSequenceOn_of_filters hA hB hR fun η hη ↦
+    let ⟨x, hx, h⟩ := h η hη
+    ⟨In k x, (L.ultra hx omega_reals).resolve_right fun h ↦
+      let ⟨_, hn, _⟩ := (L.infinite h).2 _ ZFSet.omega_zero
+      (mem_co.mp hn).2 (mem_co.mp hn).1, L.inter, fun h ↦
+        have hi := L.infinite h
+        let ⟨n, hn, _⟩ := hi.2 _ ZFSet.omega_zero
+        ⟨n, hi.1 hn, hn⟩, h⟩
 
 /-! ### The dense set -/
 
@@ -374,10 +348,10 @@ theorem exists_close_wide (S : FarRel M.carrier R) (L : UltraList M.carrier J k)
 theorem exists_close (Q : Points M.carrier) (hF : NoFree M.carrier Q.R)
     (hH : H ∈ (M.extend _ hU).carrier) (hHJ : H ⊆ aleph1In M.carrier)
     (h : ∀ b ∈ U, ∃ ξ ∈ H, In Q.tab ξ b) :
-    ∃ c ∈ M.carrier, c ⊆ H ∧ IsCountableIn M.carrier c ∧ ∃ b ∈ U, Q.InCl c b := by
+    ∃ c ∈ M.carrier, c ⊆ H ∧ IsCountableIn M.carrier c ∧ ∃ b ∈ U, Q.family.InCl c b := by
   obtain ⟨c, hc, hcH, hcc, b, hb, h'⟩ :=
     exists_close_wide M hU (farRel Q) (ultraList Q) aleph1In_mem hF hH hHJ h
-  exact ⟨c, hc, hcH, hcc, b, hb, (Q.inCl_iff (hcH.trans hHJ)).mpr
+  exact ⟨c, hc, hcH, hcc, b, hb, (Q.family.inCl_iff (hcH.trans hHJ)).mpr
     fun ⟨a, ha, hab, A, hA, hAa, hAc⟩ ↦ h' a ha hab A hA hAc hAa⟩
 
 omit hU in
@@ -519,7 +493,7 @@ theorem exists_setting (hCH : CHIn M.carrier) (Q : Points M.carrier) :
   refine ⟨_, T.toPointSetting, countablyClosed_preserves_chIn M _ infPoset_isCountablyClosed hU hCH,
     fun ξ hξ ↦ ?_, fun hF H hH hHs hHB ↦ ?_⟩
   · rw [h1] at hξ
-    obtain ⟨X, -, b, -, hXf, -, h⟩ := Q.exists_nbhds hU
+    obtain ⟨X, -, b, -, hXf, -, h⟩ := Q.family.exists_nbhds hU
     obtain ⟨⟨F, hF, h2⟩, hb, h4⟩ := h ξ hξ
     have hX : apply X ξ ∈ reals M.carrier := apply_mem_codomain hXf hξ
     obtain ⟨γ, hγ, h5⟩ := hBb _ hb
