@@ -4237,6 +4237,7 @@ public import TopologyByExample.Spaces.OpcArensSpace
 public import TopologyByExample.Spaces.OrdinalThresholdSeparation
 public import TopologyByExample.Spaces.OverlappingSequences
 public import TopologyByExample.Spaces.PairAlphaGapSeparation
+public import TopologyByExample.Spaces.GapFilterRetraction
 public import TopologyByExample.Spaces.EventuallyConstantGraph
 public import TopologyByExample.Spaces.GapSheetWebs
 public import TopologyByExample.Spaces.MixedOperatorSpaces

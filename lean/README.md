@@ -3955,6 +3955,8 @@ on filter members. It gives an anticompact ω-Rothberger space
 without groupable ω-subcovers under CH. `Spaces/PairAlphaGapExample`
 gives an anticompact ω-Menger example in ZFC, and `Spaces/PairAlphaGapSeparation`
 proves that it is T₁, uncountable, hyperconnected and nowhere locally compact.
+`Spaces/GapFilterRetraction` shows that both examples admit a proper dense
+retract and fail the Baire property.
 
 ## Spaces determined by one restrictive property
 
