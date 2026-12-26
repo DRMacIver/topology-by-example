@@ -619,3 +619,6 @@
 - [excluded-point-countable-plus-three-points, size, '=', '6', TopologyByExample.Cardinals.Unfloored.Examples.excludedPointCountablePlusThreePoints_size]
 - [particular-point-four-plus-point, size, '=', '5', TopologyByExample.Cardinals.Unfloored.Examples.particularPointFourPlusPoint_size]
 - [excluded-point-four, size, '=', '4', TopologyByExample.Cardinals.Unfloored.Examples.excludedPointFour_size]
+- [rationals, compactCofinality, '=', dominating, TopologyByExample.Cardinals.compactCofinality_rationals]
+- [baire-space, compactCofinality, '=', dominating, TopologyByExample.Cardinals.compactCofinality_baire]
+- [baire-space, compactCoveringNumber, '=', dominating, TopologyByExample.Cardinals.compactCoveringNumber_baire]

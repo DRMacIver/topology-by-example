@@ -264,6 +264,15 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   give selection results for small families of open and regular open sets.
   `SelectionCone` and `Spaces/SequenceSelectionExamples` treat the
   uniform cone and examples separating compactness conditions.
+  `Theorems/OrderGraphFundamental` computes the fundamental groupoids of
+  height-one orders. `SubmaximalFiniteImage`, `SubmaximalAspherical` and
+  `SubmaximalFree` use finite images to compute higher homotopy and
+  describe the fundamental groups of submaximal spaces.
+  `Cardinals/CompactAtInfinity` and `AlgebrasAtInfinity` treat the effect of
+  adjoining a point on weight, character, pseudocharacter, networks and
+  families of opens. `CompactExamples` treats the rationals and Baire space.
+  `OpenProducts` bounds the number of opens in a product. For infinite
+  powers see `Theorems/OpenFamilyPowers`.
   At cardinality ℵ₁, `Theorems/CompactlyGeneratedAlephOne` and `Theorems/PseudoradialKC`
   prove pseudoradiality from two compactness tests. `Theorems/CountableBoxes`,
   `Theorems/SemiHausdorffOrbits` and `Theorems/OrbitCcc` bound the size or density

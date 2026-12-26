@@ -501,6 +501,54 @@ def _refinement_laws():
     )
 
 
+def _infinity_laws():
+    for func, bound in (
+        ("weight", "compactCofinality"),
+        ("character", "compactCofinality"),
+        ("pseudocharacter", "compactCoveringNumber"),
+    ):
+        yield ConstructionCardinalLaw(
+            id=f"{func}-one-point-kc", operator="one-point-compactification",
+            left=_res_fn(func), op="=", right=_max_term(_arg_fn(0, func), _arg_fn(0, bound)),
+            guards=(("arg0", "kc-space", True),),
+            desc=f"{func}(OnePoint A) = max({func}(A), {bound}(A)) for KC spaces",
+            lean_lines=(
+                "haveI : TopologyByExample.KCSpace ({arg0}) := by first | infer_instance | tauto | grind",
+                f"have _cb := {NS}{func}_onePoint_eq ({{arg0}})",
+            ),
+            lean_module=NS + "CompactAtInfinity",
+        )
+    for func in ("networkWeight", "openSetCount", "regularOpenCount", "clopenCount"):
+        op, suffix = ("<=", "_le") if func == "clopenCount" else ("=", "")
+        yield ConstructionCardinalLaw(
+            id=f"{func}-one-point", operator="one-point-compactification",
+            left=_res_fn(func), op=op, right=_arg_fn(0, func),
+            desc=f"{func}(OnePoint A) {op} {func}(A)",
+            lean_lines=(f"have _cb := {NS}{func}_onePoint{suffix} ({{arg0}})",),
+            lean_module=NS + ("CompactAtInfinity" if func == "networkWeight" else "AlgebrasAtInfinity"),
+        )
+
+
+def _open_product_laws():
+    for first, second in ((0, 1), (1, 0)):
+        proof = f"{NS}openSetCount_prod_le_of_finite ({{arg{first}}}) ({{arg{second}}}) hfin"
+        if first == 1:
+            proof = (f"({NS}openSetCount_homeomorph (Homeomorph.prodComm ({{arg0}}) ({{arg1}}))).le.trans "
+                     f"({proof})")
+        yield ConstructionCardinalLaw(
+            id=f"openSetCount-prod-finite-{second}", operator="product",
+            left=_res_fn("openSetCount"), op="<=", right=_arg_fn(first, "openSetCount"),
+            guards=((f"arg{second}", "finitely-many-open-sets", True),),
+            desc=f"o(A × B) ≤ o({'AB'[first]}) when {'AB'[second]} has a finite topology",
+            lean_lines=(
+                f"have hfin : Finite (TopologicalSpace.Opens ({{arg{second}}})) := "
+                "by first | infer_instance | tauto | grind",
+                f"have _cb := {proof}",
+            ),
+            lean_module=NS + "OpenProducts",
+        )
+
+
 def _coordinate_laws():
     modules = {**dict.fromkeys((*_COVER_DEGREES, *_COMPACT_NUMBERS), "CoverRetractions"),
                **dict.fromkeys(_CLOSURE_DEGREES, "WeakCoverMaps"),
@@ -797,7 +845,8 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
         ),
         lean_module="TopologyByExample.Cardinals.TinyBundle008",
     ),
-    # One-point compactification `OnePoint A`
+    *_open_product_laws(),
+    *_infinity_laws(),
     ConstructionCardinalLaw(
         id="character-le-one-point",
         operator="one-point-compactification",

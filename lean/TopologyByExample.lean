@@ -43,13 +43,16 @@ public import TopologyByExample.Axioms.RothbergerTower
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.BooleanAlgebra.MinimalExtension
+public import TopologyByExample.Cardinals.AlgebrasAtInfinity
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.BranchCube
 public import TopologyByExample.Cardinals.BranchSums
 public import TopologyByExample.Cardinals.ClassicSix
 public import TopologyByExample.Cardinals.ClassicSixBucketWitnesses
 public import TopologyByExample.Cardinals.ClassicSixWitnesses
+public import TopologyByExample.Cardinals.CompactAtInfinity
 public import TopologyByExample.Cardinals.CompactCofinality
+public import TopologyByExample.Cardinals.CompactExamples
 public import TopologyByExample.Cardinals.CompactNumberMaps
 public import TopologyByExample.Cardinals.CompactNumbers
 public import TopologyByExample.Cardinals.CompactOpenCounts
@@ -112,6 +115,7 @@ public import TopologyByExample.Cardinals.NodecLindelof
 public import TopologyByExample.Cardinals.NodecSpaces
 public import TopologyByExample.Cardinals.OpenAlgebras
 public import TopologyByExample.Cardinals.OpenFamilySums
+public import TopologyByExample.Cardinals.OpenProducts
 public import TopologyByExample.Cardinals.OpenSetCount
 public import TopologyByExample.Cardinals.Operators
 public import TopologyByExample.Cardinals.RankedCubeWitness
@@ -1927,7 +1931,9 @@ public import TopologyByExample.Theorems.NodecOrder
 public import TopologyByExample.Theorems.NodecSequences
 public import TopologyByExample.Theorems.NodecUniqueLimits
 public import TopologyByExample.Theorems.OpenFamilyCriteria
+public import TopologyByExample.Theorems.OpenFamilyPowers
 public import TopologyByExample.Theorems.OpenFamilySums
+public import TopologyByExample.Theorems.OrderGraphFundamental
 public import TopologyByExample.Theorems.PairedMooreHurewicz
 public import TopologyByExample.Theorems.PairedMooreSquare
 public import TopologyByExample.Theorems.PairedPlaneCompact
@@ -3414,7 +3420,11 @@ public import TopologyByExample.Theorems.StrategicSelectionTree
 public import TopologyByExample.Theorems.StrongFrechetUrysohn
 public import TopologyByExample.Theorems.StrongZeroDimensionalRetracts
 public import TopologyByExample.Theorems.SubcontinuumMaps
+public import TopologyByExample.Theorems.SubmaximalAspherical
 public import TopologyByExample.Theorems.SubmaximalFiltered
+public import TopologyByExample.Theorems.SubmaximalFiniteImage
+public import TopologyByExample.Theorems.SubmaximalFree
+public import TopologyByExample.Theorems.SubmaximalFundamental
 public import TopologyByExample.Theorems.SubmaximalPaths
 public import TopologyByExample.Theorems.SubmaximalStars
 public import TopologyByExample.Theorems.SymmetricOrderTwoLifts

@@ -761,6 +761,28 @@ def test_open_family_queries(real_kb_engine: QueryEngine) -> None:
 
 
 @pytest.mark.integration
+def test_infinity_queries(real_kb_engine: QueryEngine) -> None:
+    for query in (
+        "forall(x, nw(one-point-compactification(x)) = nw(x))",
+        "forall(x, o(one-point-compactification(x)) = o(x))",
+        "forall(x, ro(one-point-compactification(x)) = ro(x))",
+        "forall(x, clop(one-point-compactification(x)) <= clop(x))",
+        "forall(x, kc-space(x) -> character(one-point-compactification(x)) = max(character(x), cofK(x)))",
+        "forall(x, kc-space(x) -> w(one-point-compactification(x)) = max(w(x), cofK(x)))",
+        "forall(x, t2(x) -> pseudocharacter(one-point-compactification(x)) = max(pseudocharacter(x), covK(x)))",
+        "forall(x, kc-space(x) & second-countable(one-point-compactification(x)) -> hemicompact(x))",
+        "forall(x, kc-space(x) & gdelta-points(one-point-compactification(x)) -> sigma-compact(x))",
+        "forall(x, y, finitely-many-open-sets(x) -> o(x * y) <= o(y))",
+        "forall(x, y, finitely-many-open-sets(y) -> o(x * y) <= o(x))",
+        "forall(x, y, finitely-many-open-sets(x) & o(y) = aleph0 -> o(x * y) = aleph0)",
+        "cofK(rationals) = dominating",
+        "covK(baire-space) = dominating",
+        "cofK(baire-space) = dominating",
+    ):
+        result = real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)
+        assert result["status"] == "yes", (query, result["status"])
+
+
 def test_open_transfers_queries(real_kb_engine: QueryEngine) -> None:
     for query in (
         "forall(x, ro(x) = aleph0 -> locally-connected(x) & projectively-gamma(x))",
