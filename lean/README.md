@@ -84,6 +84,15 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   counts, using the cardinal sequences of `PartitionLarge`. See the
   [full classification](../notes/partitions/README.md) for the replay.
 
+### Full binary trees
+
+* `Spaces.BinaryChevron` defines the chevron topology and a variant testing
+  individual bits. `BinaryChevronCompact` proves compactness and sequential
+  compactness for both. `BinaryChevronBranches` identifies the Cantor cube
+  on the top level in the second topology and embeds the ultrafilter space of
+  the natural numbers there. `BinaryChevronExamples` collects the six
+  [examples](../content/families/binary-chevron/index.md).
+
 ### Initial chains and countable tightness
 
 `Spaces.InitialChains` constructs a first countable nonseparable compact

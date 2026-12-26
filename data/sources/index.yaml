@@ -244,6 +244,16 @@
     #1118 and #2962); Willard's historical notes credit Cohen with the
     consistency of the negation of the continuum hypothesis.
 
+- id: nyikos-1997-tree-topologies
+  kind: reference
+  authors: [Peter J. Nyikos]
+  title: Various topologies on trees
+  year: 1997
+  publisher: World Scientific
+  pages: 167–198
+  url: https://arxiv.org/abs/math/0412554
+  notes: Proceedings of the Tennessee Topology Conference, edited by P. R. Misra and M. Rajagopalan.
+
 - id: nyikos-2007
   kind: reference
   authors:

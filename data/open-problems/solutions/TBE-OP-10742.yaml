@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10742
+resolution: proved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.binaryChevron10742
+points: 10
+notes: >-
+  On the full binary tree of height the initial ordinal of the continuum
+  plus one, retain the exclusion of strict extensions in a chevron
+  neighbourhood and prescribe finitely many bits. The top level then carries
+  the Cantor cube topology and contains βℕ. Stabilising the countably many
+  first differences of pairs of terms gives a convergent subsequence.
+  Induction on the coordinates makes each connected subset a singleton
+  or empty. The tree is also compact and has a sequence with two limits.
