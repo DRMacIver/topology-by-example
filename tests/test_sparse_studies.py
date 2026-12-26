@@ -381,6 +381,61 @@ def test_conditional_refutation_counts_are_deduplicated_and_formal(tmp_path, mon
     assert sparse.conditional_refutations(c, s) == {}
 
 
+def test_conditional_refutation_batch_replays_conflicts_and_falls_back(tmp_path, monkeypatch):
+    from pysat.solvers import Solver
+    from topology_by_example._query import Projector
+
+    _, c, _, _ = fixture(tmp_path, monkeypatch, conditional=True, allow_unresolved=True)
+    s = c.slices["toy"]
+    t = c.theorems["delta-implies-not-beta"]
+    # Delta is outside the study. With gamma => delta, the axiom rules out
+    # beta and gamma together, but no one clause sees both coordinates.
+    c.theorems["bridge"] = replace(t, id="bridge", axioms=(), hypotheses=(("gamma", True),),
+                                  conclusion=("delta", True))
+    calls = []
+    solve = Solver.solve
+
+    def count(self, *, assumptions):
+        calls.append(assumptions)
+        return solve(self, assumptions=assumptions)
+
+    monkeypatch.setattr(Solver, "solve", count)
+    monkeypatch.setattr(sparse, "_NATIVE_PROJECTOR", Projector)
+    refs = sparse.conditional_refutations(c, s)
+    assert set(refs) == {sparse.word("011"), sparse.word("111")}
+    assert len(calls) == 2
+    assert all([(r.theorem, r.axioms) for r in proofs] == [(t.id, t.axioms)]
+               for proofs in refs.values())
+
+    # Budget exhaustion, an older extension, or no extension at all: solve every pair.
+    monkeypatch.setattr(sparse, "_PROJECTION_BUDGET", 0)
+    for backend in (Projector, object, None):
+        calls.clear()
+        monkeypatch.setattr(sparse, "_NATIVE_PROJECTOR", backend)
+        assert sparse.conditional_refutations(c, s) == refs
+        assert len(calls) == len(s.sparse.candidates)
+
+
+def test_selector_union_is_only_a_model_filter(tmp_path, monkeypatch):
+    _, c, _, _ = fixture(tmp_path, monkeypatch, conditional=True, allow_unresolved=True)
+    s = c.slices["toy"]
+    t = c.theorems["delta-implies-not-beta"]
+    # The two implications together rule out gamma with beta. No consistent
+    # context activates both. No refutation may use the combined screen.
+    bridge = replace(t, id="bridge", axioms=("~toy-axiom",),
+                     hypotheses=(("gamma", True),), conclusion=("delta", True))
+    c.theorems["bridge"] = bridge
+    assert sparse.conditional_refutations(c, s) == {}
+    # Changing a selector set and changing the clauses in place must both
+    # invalidate the screen, even though the candidate rows stay the same.
+    c.theorems["bridge"] = replace(bridge, axioms=t.axioms)
+    refs = sparse.conditional_refutations(c, s)
+    assert set(refs) == {sparse.word("011"), sparse.word("111")}
+    assert all(proof.axioms == t.axioms for proofs in refs.values() for proof in proofs)
+    c.theorems["bridge"] = replace(bridge, axioms=t.axioms, conclusion=("delta", False))
+    assert sparse.conditional_refutations(c, s) == {}
+
+
 def test_conditional_refutation_specialises_only_true_ambient_literals(tmp_path, monkeypatch):
     from topology_by_example.slices import study_clause
 
@@ -576,7 +631,7 @@ def test_solution_witness_roundtrip_and_site(tmp_path, monkeypatch):
     facts = [('alpha', False), ('beta', False), ('gamma', True)]
     from types import SimpleNamespace
 
-    record = SimpleNamespace(resolution='proved', lean_declaration='Example.result')
+    record = SimpleNamespace(resolution='proved', side='proved', lean_declaration='Example.result')
     monkeypatch.setattr(reconstruction, 'catalogue_rows',
                         lambda c: ({'TBE-OP-0001': facts}, {'TBE-OP-0001': record}))
     monkeypatch.setattr(reconstruction, 'solution_module', lambda d: 'Example')
@@ -637,7 +692,8 @@ def test_solution_replay_reads_catalogue_once_per_batch(tmp_path, monkeypatch):
     def read_catalogue(content):
         reads.append(content)
         rows = {key: sparse.solution_literals(s.properties, pattern) for key, pattern in patterns.items()}
-        return rows, {key: SimpleNamespace(resolution="proved", lean_declaration="Example.result")
+        return rows, {key: SimpleNamespace(resolution="proved", side="proved",
+                                           lean_declaration="Example.result")
                       for key in patterns}
 
     monkeypatch.setattr(reconstruction, "catalogue_rows", read_catalogue)
@@ -664,7 +720,8 @@ def test_compose_proved_carriers_without_leaking_facts(tmp_path, monkeypatch):
     from topology_by_example.study_replay import replay
 
     root, c, _, _ = fixture(tmp_path, monkeypatch, allow_unresolved=True)
-    records = {key: SimpleNamespace(resolution="proved", lean_declaration="Example.result")
+    records = {key: SimpleNamespace(resolution="proved", side="proved",
+                                    lean_declaration="Example.result")
                for key in ["TBE-OP-0001", "TBE-OP-0002"]}
     rows = {"TBE-OP-0001": [("gamma", False)], "TBE-OP-0002": [("beta", False)]}
     monkeypatch.setattr(reconstruction, "catalogue_rows", lambda _: (rows, records))
@@ -683,12 +740,15 @@ def test_compose_proved_carriers_without_leaking_facts(tmp_path, monkeypatch):
     result = build_site(tmp_path / "site", root, SiteConfig(strict=True), with_sources=False)
     page = (result.out / "monographs/toy.html").read_text()
     assert all(key in page for key in records)
-    records["TBE-OP-0001"].resolution = "disproved"
+    # A known theorem that proves the statement is as good a witness as a new proof.
+    records["TBE-OP-0001"].resolution = "literature_resolution"
+    assert replay(c, s).unconditional == {0}
+    records["TBE-OP-0001"].side = "disproved"
     with pytest.raises(ValueError, match="not a proved single-carrier"):
         list(compound_rows(c))
     with pytest.raises(ValueError, match="not a proved single-carrier"):
         replay(c, s)
-    records["TBE-OP-0001"].resolution = "proved"
+    records["TBE-OP-0001"].side = "proved"
     rows["TBE-OP-0001"].clear()
     with pytest.raises(ValueError, match="unknown property"):
         replay(c, s)

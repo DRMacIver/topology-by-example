@@ -1,13 +1,16 @@
 problem_id: TBE-OP-11420
 resolution: proved
-date: '2026-12-26'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Resolved.rankedTriple0674
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UltrafilterPoint.op11420
 notes: >-
-  The single ultrafilter space with an open point over the limit is a
-  countable F-space, so has countable spread. Its cozero set of natural
-  numbers has no cozero complement, precluding basic disconnectedness.
+  The space consists of the natural numbers as isolated points, a further isolated point
+  s, and a point z whose neighbourhoods contain s and a member of a free ultrafilter.
+  Continuous real functions agree at z and s, and of two disjoint cozero sets one is
+  clopen, so the space is an F-space. The natural numbers form a cozero set whose closure
+  contains z and not s, so the space is not basically disconnected. It is countable and T₀
+  but not T₁.
 points: 10

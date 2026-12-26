@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4225
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GraphLadder.op4225
+notes: >-
+  No. The counterexample is a homeomorphism of the double sin(1/x) continuum that is the
+  identity on the limit segment and moves the points of one of the two rays slowly towards
+  it. Every forward orbit in this open ray accumulates at each point of half of the
+  segment, so a map to a finite graph that carries the homeomorphism to a self-map of the
+  graph is constant on that half. Hence no inverse sequence of finite graphs with a
+  commuting ladder of self-maps of its terms induces the homeomorphism. Ladders whose maps
+  go from one term to an earlier one are not considered. The question is due to J. Toledo.
+points: 60

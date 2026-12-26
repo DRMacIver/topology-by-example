@@ -13,4 +13,8 @@ cofinal at that limit, or prove that compact basic opens force
 continuity under the hypotheses. Check weaker versions separately
 if the strongest one is ruled out.
 
+Resolved. Such spaces exist. The open extension of two chains with a
+common top has every other property in the study and fails only to be
+a C-space, a B-space and Alexandrov.
+
 This brief was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

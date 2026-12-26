@@ -18,7 +18,7 @@ $$
 and a point $x \in U$ such that each $i(a)$ equals $x$ or lies above
 $p$ in the specialisation preorder of $X$, with equality allowed.
 Then every neighbourhood of $(p,b)$ in the
-[product](../operators/product.md) $X \times Y$ contains a
+[product](../operators/product.md) $X \times Y$ has a
 [retract](../glossary/homotopy-and-retract.md) homeomorphic to $A$.
 
 ## Proof

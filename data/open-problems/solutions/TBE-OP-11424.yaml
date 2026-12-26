@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11424
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LineFamily.op11424
+notes: >-
+  The underlying set is the disjoint union of the iterated power sets of the real line.
+  Almost disjoint countable sets are chosen against every self-map with countable fibres
+  that moves as many points as the set has, and they serve as the lines of the topology. As
+  a result the only continuous self-maps are the constants and the identity, so all retracts
+  are closed. The space is separable, extremally disconnected and hereditarily Lindelöf, and
+  it contains an injective path.
+points: 10

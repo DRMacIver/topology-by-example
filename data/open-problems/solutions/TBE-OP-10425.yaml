@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10425
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.AttachmentNotSober.op10425
+notes: >-
+  Yes. Let D be the sum of punctured Knaster–Kuratowski fans, one for each real number,
+  and one further totally disconnected space. Add the natural numbers with a free
+  ultrafilter: every neighbourhood of a natural number, of a point in the upper band of a
+  fan, or of a point of the further summand contains a member of the ultrafilter. The
+  space is biconnected. The function that multiplies the index of a fan by the depth below
+  its upper band, and is zero elsewhere, is continuous and unbounded. The natural numbers
+  form an irreducible set whose closure has no generic point, so the space is not sober.
+points: 10

@@ -9,7 +9,7 @@ phrase: "the crossed extension of {arg1}"
 
 Given a space $X$, form the [crossed columns](../spaces/crossed-columns/index.md)
 with a set of roots consisting of $o$ and a separate root $r_x$ for
-each $x\in X$. All roots have cap zero. Use the same branching and
+each $x\in X$. Put $c(r)=0$ for every root $r$. Use the same branching and
 crossing operations, allowing crossings between descendants of any
 two roots. Write $Z$ for the resulting Scott space and $m_x$ for the
 top of column $r_x$.

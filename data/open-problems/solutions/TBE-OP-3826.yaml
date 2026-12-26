@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3826
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TripledLine.op3826
+notes: >-
+  There is a counterexample in ZFC with n = 3. In the real line ℵ₁ points are replaced by
+  three consecutive points each; the resulting space has exact LΣ-degree 3. Its square is an
+  LΣ(7)-space, which follows from Sierpiński's cover of A × A, for a set A of size ℵ₁, by
+  countably many graphs. The question is Okunev's Problem 2 in Open Problems in Topology II,
+  Chapter 6.
+points: 60

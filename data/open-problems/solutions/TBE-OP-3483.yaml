@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3483
+resolution: independent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CountableMonotoneD.op3483
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  The statement is equivalent to the Continuum Hypothesis. Under CH one takes finite unions
+  of the kernels that are least in an enumeration of the subsets in type ω₁. If CH fails, a
+  countable space built from an almost disjoint family of size 𝔠, with a point at infinity
+  whose neighbourhoods omit finitely many members of the family, is not a countably
+  monotonically D-space.
+points: 60

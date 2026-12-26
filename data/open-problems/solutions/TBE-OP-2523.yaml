@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2523
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SquareSurjections.op2523
+notes: >-
+  Yes. Let U and V be continua of sine-curve type such that U × U does not map onto V and
+  V × V does not map onto U. Let Y = U × V, and let X be the union of U × U and V × V with
+  one common point. X retracts onto both parts, so X × X maps onto (U × U) × (V × V),
+  which is Y × Y. A map from X to Y misses some v in V on U × U and some u in U on V × V,
+  so it misses (u, v).
+points: 60

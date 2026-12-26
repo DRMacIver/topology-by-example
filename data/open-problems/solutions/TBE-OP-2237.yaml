@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2237
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ParentTrees.op2237
+notes: >-
+  Nodes are well-founded trees in which every node has a sequence of parents; the points are
+  the nodes whose ancestors of different kinds are different, and the infinite branches for
+  each kind of parent. Two nodes lie on common branches for at most one kind, which gives a
+  sharp base, and if the nodes are covered by countably many sets then the j-th set contains
+  a branch of kind j for some j, which excludes a uniform base. Question 3.13 in Chapter 63
+  of Open Problems in Topology II.
+points: 60

@@ -1,0 +1,25 @@
+problem_id: TBE-OP-11345
+resolution: consistent
+side: consistent
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.wideMenger
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Consistently yes. Under CH there is a set of ℵ₁ points in the Cantor cube {0,1}^P(ω₁)
+  which is Menger and has weight greater than the continuum. The points are built in ω₁
+  steps so that every countable family of finite conditions is decided by all but countably
+  many of them. This makes the space hereditarily Lindelöf. Being regular, it is then
+  perfectly normal, so closed sets are Gδ. A base of size at most 𝔠 would give 2^ℵ₁ ≤ 𝔠 =
+  ℵ₁, which is impossible. For the Menger property, the points are added in groups closed
+  under finitely many prescribed changes. Given a sequence of open covers, finitely many
+  members of each cover then suffice for all but countably many points, and one further
+  member from each cover takes care of the rest. Whether ZFC alone gives an example remains
+  open here. ZFC should not give a regular one. A Menger space with closed sets Gδ is
+  hereditarily Lindelöf, and Dow and Juhász (arXiv:2512.23544, Corollary 2.6) show, assuming
+  a weakly compact cardinal is consistent, that every regular hereditarily Lindelöf space
+  can have weight at most the continuum.

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11447
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RigidLines.op11447
+notes: >-
+  Start with the weak topology of a rigid system of almost disjoint lines, and coarsen it so
+  that the proper closed sets are covered by finitely many lines, a finite set and a
+  countable subset of finitely many translates of a transversal. The lines are remembered,
+  so the space is uniquely homogeneous. Maps of spheres into open sets are extended to discs
+  by means of a second transversal, which gives the property LC¹. The first transversal
+  defeats every strategy of the neighbourhood player in the W-space game.
+points: 10

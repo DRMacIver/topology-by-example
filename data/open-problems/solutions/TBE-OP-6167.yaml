@@ -1,0 +1,29 @@
+problem_id: TBE-OP-6167
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CoherentScottProfiles.not_6167
+points: 120
+notes: >-
+  No such space exists, by a proof in ZFC. The question asks for a dcpo (a partial order in
+  which every directed set has a supremum) whose Scott topology is locally compact and
+  coherent but not sober. Coherent means that two compact saturated sets have compact
+  intersection. Sober means that every irreducible closed set is the closure of exactly one
+  point.
+
+  Coherence and local compactness already force sobriety here. Let A be an irreducible
+  closed set. It is enough to find a directed subset D dense in A, since the supremum of D
+  then lies in A and has closure A.
+
+  Choose a maximal family of upper sets, closed under finite unions, such that removing any
+  member from A leaves a dense subset of A. Call the other upper sets essential. Let D be
+  the set of points d of A for which some countable intersection of essential sets lies
+  above d.
+
+  Local compactness and coherence show that D is dense in A, and that any countably many
+  essential sets have a common point in D. Applied to the essential sets chosen for two
+  points of D, this gives an upper bound of both in D. So D is directed. The requirement
+  that the space be Baire is not needed.

@@ -5,8 +5,8 @@ lean: TopologyByExample.UltrafilterColumns.prespectral
 lean_proof: TopologyByExample.UltrafilterColumns.prespectral false
 ---
 Each $\widehat A$ is compact. Indeed, if a cover of $\widehat A$ by
-basic sets $\widehat B$ had no finite subcover, then $A$ and all the
-sets $D\setminus B$ would have the finite intersection property.
+basic sets $\widehat E$ had no finite subcover, then $A$ and all the
+sets $D\setminus E$ would have the finite intersection property.
 An ultrafilter extending them would be missed by the cover.
 Since $X$ is open in $\beta D$, any open neighbourhood in $X$ contains one
 of these compact open neighbourhoods of its centre. $\blacksquare$

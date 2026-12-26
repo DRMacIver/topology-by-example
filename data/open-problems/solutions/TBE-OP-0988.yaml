@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0988
+resolution: literature_resolution
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HigsonCompacta.op0988_of_ma
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+notes: >-
+  Yes, under Martin's axiom for ℵ₁ dense sets; only ℵ₁ < 𝔭 is used. A nonempty compact
+  Hausdorff space K of weight at most ℵ₁ is a continuous image of ℕ*, by Parovičenko's
+  theorem. It is the Higson corona of the coarse structure formed by all finitary
+  entourages that respect the functions on ℕ that extend continuously to K. The result is
+  due to T. Banakh and I. Protasov (Constructing a coarse space with a given Higson or
+  binary corona); the question asks for a proof in ZFC, which is not given here.
+points: 30

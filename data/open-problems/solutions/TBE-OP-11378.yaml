@@ -1,14 +1,15 @@
 problem_id: TBE-OP-11378
 resolution: proved
-date: '2026-12-26'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Resolved.rankedTriple0554
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HalfLineFibre.op11378
 notes: >-
-  The space of real tracks is σ-connected since closed partitions descend
-  to the real line. Its value map is continuous and unbounded. At each
-  vertex the F-space condition follows by testing closures on a single
-  ultrafilter space.
+  The space consists of the points of the Stone-Čech compactification of ℕ × [0, ∞) that lie
+  over a fixed free ultrafilter on ℕ and have a finite coordinate. The coordinate is an
+  unbounded continuous function, so the space is not pseudocompact. It is a union of an
+  increasing sequence of continua, and it is σ-connected by Sierpiński's theorem. The
+  F-space property is shown directly, by extending truncated multiples of a function.
 points: 10

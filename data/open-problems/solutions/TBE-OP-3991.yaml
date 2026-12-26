@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3991
+resolution: literature_resolution
+side: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MonotoneHomogeneous.op3991
+notes: >-
+  No. Ważewski's universal dendrite X is homogeneous with respect to monotone surjections:
+  for points a and b, X contains two copies of itself which meet only in b, and a
+  retraction of X onto one of them is monotone and maps a to b. Every nondegenerate
+  monotone image of a dendrite has a cut point and also a point which is not a cut point,
+  so it is not homogeneous. The answer is known: J. J. Charatonik and W. J. Charatonik,
+  Comment. Math. Univ. Carolin. 38 (1997) 361-370.
+points: 60

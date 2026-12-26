@@ -25,6 +25,28 @@ order: 19
 sparse:
   witnesses: certificates/homology-and-networks/witnesses.json
 ---
+The first nine properties are
+[abelian](../properties/abelian-fundamental-group.md),
+[torsion-free](../properties/torsion-free-fundamental-group.md),
+[finite](../properties/finite-fundamental-group.md) and
+[finitely generated](../properties/finitely-generated-fundamental-group.md)
+fundamental groups, [asphericity](../properties/aspherical.md),
+[torsion-free homology](../properties/torsion-free-homology.md),
+[trivial first homology](../properties/trivial-first-homology.md),
+[finitely generated total homology](../properties/finitely-generated-homology.md)
+and [open components](../properties/open-components.md). The last eleven are
+[countable $\pi$-character](../properties/countable-pi-character.md),
+a [countable network](../properties/countable-network.md),
+a [countable $k$-network](../properties/countable-k-network.md),
+[countable tightness](../properties/countable-tightness.md),
+[countable spread](../properties/countable-spread.md),
+[countable extent](../properties/countable-extent.md),
+the [countable chain condition](../properties/countable-chain-condition.md),
+[countable fan tightness](../properties/countable-fan-tightness.md),
+[countable $\pi$-weight](../properties/countable-pi-weight.md) and being
+[hereditarily Lindelöf](../properties/hereditarily-lindelof.md) or
+[hereditarily separable](../properties/hereditarily-separable.md).
+
 Homology detects the number of path components. The zeroth homology
 group is free abelian on them, so
 [finitely generated total homology](../properties/finitely-generated-homology.md)

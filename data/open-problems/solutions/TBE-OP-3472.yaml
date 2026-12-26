@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3472
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CfQuasiBase.op3472
+notes: >-
+  The space is sequential, and the intersection of the members of the n-th CF family that
+  are neighbourhoods of a point x is a neighbourhood of x; this gives a transitive
+  neighbourhood base. The CF families are closure-preserving, which reduces the base to one
+  that satisfies the condition of Frink's metrization theorem. The question is Lin's
+  Question 13 in Chapter 68 of Open Problems in Topology II.
+points: 60

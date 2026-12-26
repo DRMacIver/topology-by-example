@@ -1,0 +1,33 @@
+problem_id: TBE-OP-4781
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.AlexandroffUniversal.op4781_of_gch
+    forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+    notes: >-
+      Yes, under the Generalized Continuum Hypothesis. An Alexandroff T₀-space is a partially
+      ordered set with the topology of upper sets, and its weight is its cardinality if this
+      is infinite. Adding a least element makes dim zero, so the question is about universal
+      partially ordered sets. Under the Generalized Continuum Hypothesis there are such sets
+      in every infinite cardinality.
+    points: 10
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.AlexandroffUniversal.not_op4781
+    forcing_declaration: TopologyByExample.Forcing.CohenEvade.consistent
+    notes: >-
+      No, in the model obtained by adding ℵ₂ Cohen reals. As dim vanishes for partially
+      ordered sets with a least element, a universal space for τ = ℵ₁ would be a partially
+      ordered set of size at most ℵ₁ containing all partially ordered sets of size ℵ₁ with a
+      least element. There is no such set in this model.
+    points: 10

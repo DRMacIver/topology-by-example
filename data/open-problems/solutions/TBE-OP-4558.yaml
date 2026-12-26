@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4558
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ParticularPointImage.op4558
+notes: >-
+  The statement here has no separation axiom. The space is the set of natural numbers in
+  which the nonempty open sets are those containing 0. The constant sequence 0 converges
+  to every point, so the boundary of the fibre over 0 meets every fibre and is not
+  compact. The space is not T₁. The question is Question 4.2 of the survey of Lin and
+  Zhang (arXiv:1512.08686), which assumes that all spaces are Hausdorff; the statement
+  here omits this assumption, so the question as asked in the survey is not settled.
+points: 20

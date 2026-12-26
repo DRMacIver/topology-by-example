@@ -1,0 +1,16 @@
+problem_id: TBE-OP-10335
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeHomogeneous.op10335
+notes: >-
+  Yes. Bing's Example H (R. H. Bing, 1951) is perfectly normal and not metacompact. Build
+  a tree of closed copies of it, called blocks: for each point a of Example H, every point
+  of the tree is the copy of a in exactly one block, and two blocks share at most one
+  point. With the finest topology for which all blocks are continuous images, the tree is
+  homogeneous and perfectly normal. It contains Example H as a closed subspace, so it is
+  not metacompact.
+points: 10
