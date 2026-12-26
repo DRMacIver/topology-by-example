@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11432
+resolution: proved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LevelRefinement.triple717
+points: 10
+notes: >-
+  Assign natural-number levels on βℕ so every infinite closed set
+  meets every level. Refine its topology by deleting sets finite on
+  each level whose points have point-finite open neighbourhoods.
+  The refinement is metacompact, σ-relatively compact and anticompact.
+  Finite tests therefore give a Markov k-Menger strategy. A continuous
+  surjection to a nontrivial interval rules out Rothberger selection
+  and hence k-Rothberger selection.
