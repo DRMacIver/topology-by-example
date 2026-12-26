@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2726
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpSquare.op2726
+notes: >-
+  Given a compatible metric, read differences of input values on pairs
+  of points chosen from locally finite covers at successively finer
+  scales. A continuous cutoff stops the search locally. To encode a
+  target pair on the nonisolated points, apply bounded Tietze extensions
+  at successive precisions, freezing the samples that determined earlier
+  readings. The corrections converge uniformly. A continuous curve onto
+  three-dimensional space with a right inverse continuous at zero recovers
+  the remaining values at isolated points. Neither completeness nor
+  separability is required.
+points: 60
