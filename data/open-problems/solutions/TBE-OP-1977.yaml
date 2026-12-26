@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1977
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.UrysohnSphereFixedPoint.proved
+side: proved
+points: 60
+notes: >-
+  Yes. The proof combines automatic continuity and extreme amenability
+  for the bounded Urysohn space. It proves a Steinhaus estimate using
+  countable dense subspaces and finite metric extension, then obtains
+  uniform control of the action near the identity. Concentration on powers
+  of finite isometry groups gives approximate fixed points. Compactness
+  supplies a common fixed point. Only the individual maps of the compactum
+  are assumed continuous.

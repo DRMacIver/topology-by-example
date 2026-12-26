@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2665
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.tbeOp2665
+points: 60
+notes: >-
+  The same projection as in TBE-OP-0613 already has the prescribed
+  form over a subspace of the interval. Compact covering holds and
+  every fiber is compact. No restriction is a closed surjection.

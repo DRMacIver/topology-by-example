@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2525
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.VerticalPairs.proved
+points: 60
+notes: >-
+  A connected subset of the plane meets each vertical line twice,
+  and every nondegenerate connected subset contains one of these pairs.
+  Garrett’s reported result is credited on the basis of the bibliographic
+  record and abstract, DOI 10.1090/S0002-9939-1991-0991696-9. The proof
+  here uses an independent construction with marked curves.

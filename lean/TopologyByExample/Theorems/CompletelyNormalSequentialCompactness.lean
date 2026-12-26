@@ -62,10 +62,14 @@ theorem seqCompactSpace_of_closedPoints (X : Type*) [TopologicalSpace X]
   filter_upwards [hlim'.eventually (hU.mem_nhds hz)] with n hn
   exact (specializes_iff_mem_closure.2 (hy (φ n))).mem_open hU hn
 
-/-- Under `PFA` and `𝔱 = 𝔠`, every completely normal compact space is sequentially compact. -/
-theorem seqCompactSpace_of_pfa_tower_completelyNormal {X : Type*} [TopologicalSpace X]
-    [CompletelyNormalSpace X] [CompactSpace X] (hp : SetTheory.PFA)
-    (ht : towerNumber = continuum) : SeqCompactSpace X := by
+universe u
+
+/-- For compact completely normal spaces, sequential compactness reduces to the
+Hausdorff case by considering the closed points of the Kolmogorov quotient. -/
+theorem seqCompactSpace_of_completelyNormal_t2 {X : Type u} [TopologicalSpace X]
+    [CompletelyNormalSpace X] [CompactSpace X]
+    (h : ∀ (Z : Type u) [TopologicalSpace Z] [CompactSpace Z] [T2Space Z]
+      [CompletelyNormalSpace Z], SeqCompactSpace Z) : SeqCompactSpace X := by
   let Y := SeparationQuotient X
   let Z := {y : Y | IsClosed ({y} : Set Y)}
   have : CompletelyNormalSpace Y := KolmogorovQuotient.completelyNormalSpace_iff.mpr ‹_›
@@ -75,9 +79,15 @@ theorem seqCompactSpace_of_pfa_tower_completelyNormal {X : Type*} [TopologicalSp
     ext w
     simp [Subtype.ext_iff]⟩
   have : CompletelyNormalSpace Z := IsEmbedding.subtypeVal.isInducing.completelyNormalSpace
-  have : SeqCompactSpace Z :=
-    CompactHausdorff.seqCompact_of_pfa_tower_coloring hp ht (SetTheory.ocaAleph1_of_pfa hp)
+  have : SeqCompactSpace Z := h Z
   exact KolmogorovQuotient.seqCompactSpace_iff.mp (seqCompactSpace_of_closedPoints Y)
+
+/-- Under `PFA` and `𝔱 = 𝔠`, every completely normal compact space is sequentially compact. -/
+theorem seqCompactSpace_of_pfa_tower_completelyNormal {X : Type*} [TopologicalSpace X]
+    [CompletelyNormalSpace X] [CompactSpace X] (hp : SetTheory.PFA)
+    (ht : towerNumber = continuum) : SeqCompactSpace X :=
+  seqCompactSpace_of_completelyNormal_t2 fun _ _ _ _ _ ↦
+    CompactHausdorff.seqCompact_of_pfa_tower_coloring hp ht (SetTheory.ocaAleph1_of_pfa hp)
 
 /-- Under `PFA` and `𝔱 = 𝔠`, compact subsets of a completely normal sequentially discrete space
 are finite. -/

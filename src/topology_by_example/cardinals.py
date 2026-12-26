@@ -68,19 +68,28 @@ SMALL = ("zero", "one", "2", "3", "4", "5", "6", "7", "8", "9", "10", "12", "13"
          "377", "676", "2197", "7056", "7224", "13202", "233289", "234255")
 CONSTANTS = {
     "zero": "0", "one": "1", **{k: k for k in SMALL[2:]},
-    "aleph0": "ℵ₀", "aleph1": "ℵ₁", "aleph2": "ℵ₂", "c": "𝔠", "succC": "𝔠⁺",
+    "aleph0": "ℵ₀", "aleph1": "ℵ₁", "aleph2": "ℵ₂", "alephOmega": "ℵω", "alephOmegaSucc": "ℵω⁺",
+    "c": "𝔠", "succC": "𝔠⁺",
     "powerOne": "2^ℵ₁", "power": "2^𝔠", "doublePowerOne": "2^(2^ℵ₁)", "doublePower": "2^(2^𝔠)",
     "cofContinuum": "cf(𝔠)", "logPower": "log(2^𝔠)", "sepCountable": "sepω(𝔠)",
     "dominatingReal": "cof(ℕ^𝔠, ≤)", "uniformWeight": "max(𝔠, χ(𝒱))",
-    "boundingStar": "𝔟*", "densityZeroCof": "cof(𝒵₀)", "ordinalFanCof": "cof(P)",
+    "tower": "𝔱", "bounding": "𝔟", "boundingStar": "𝔟*", "densityZeroCof": "cof(𝒵₀)", "ordinalFanCof": "cof(P)",
     "dominating": "𝔡", "dominatingOne": "𝔡(ω₁)", "hyperCharacter": "χ(𝒰)", "uniformCharacter": "χ(𝒱)",
 }
 STANDARD = NS + "Standard."
 CHARACTERISTICS = "TopologyByExample.CardinalCharacteristics."
-SUCCESSORS = (("aleph0", "aleph1"), ("aleph1", "aleph2"), ("c", "succC"))
+SUCCESSORS = (("aleph0", "aleph1"), ("aleph1", "aleph2"), ("alephOmega", "alephOmegaSucc"), ("c", "succC"))
+ALEPH_BOUNDS = (
+    ("aleph2", "alephOmega", NS + "aleph_two_lt_aleph_omega"),
+    ("alephOmega", "alephOmegaSucc", NS + "aleph_omega_lt_succ"),
+)
 # Relations on the constants. The catalogue verifier checks the indicated bounds on
 # each characteristic, including the two fixed choices of ultrafilter.
 INTERVALS = {
+    "tower": ("aleph1", "bounding", "TopologyByExample.aleph_one_le_towerNumber",
+              CHARACTERISTICS + "towerNumber_le_boundingNumber"),
+    "bounding": ("aleph1", "dominating", CHARACTERISTICS + "aleph_one_le_boundingNumber",
+                 CHARACTERISTICS + "boundingNumber_le_dominatingNumber"),
     "boundingStar": ("aleph1", "dominating", STANDARD + "aleph_one_le_boundingStar",
                      STANDARD + "boundingStar_le_dominatingNumber"),
     "densityZeroCof": ("dominating", "c", STANDARD + "dominating_le_densityZeroCof",
@@ -1200,8 +1209,10 @@ def _base_edges() -> list[tuple[str, str, Trail, bool]]:
     edges: list[tuple[str, str, Trail, bool]] = []
     for a, b in zip(SMALL, (*SMALL[1:], "aleph0")):
         edges.append((a, b, Trail(), True))
-    for a, b in SUCCESSORS:
-        edges.append((a, b, Trail(), True))
+    strict = dict.fromkeys(SUCCESSORS, Trail())
+    strict.update({(a, b): Trail(results=(proof,)) for a, b, proof in ALEPH_BOUNDS})
+    for (a, b), trail in strict.items():
+        edges.append((a, b, trail, True))
     for a, b in POWERS:
         edges.append((a, b, Trail(), True))
     for k, (lo, hi, lower, upper) in INTERVALS.items():
@@ -1896,9 +1907,14 @@ def _projections(a: str, op: str, b: str, name: str):
     if a == "piWeight" and b in ("c", "aleph1"):
         bound = f"{le}.trans Cardinal.aleph_one_le_continuum" if b == "aleph1" else le
         yield "density-at-most-c", True, f"({NS}density_le_piWeight _).trans ({bound})"
-    if a in ("weight", "density") and b in INTERVALS and INTERVALS[b][1] == "c":
-        upper = INTERVALS[b][3] + (" _" if b == "cofContinuum" else "")
-        yield a + "-at-most-c", True, f"{le}.trans ({upper})"
+    if a in ("weight", "density") and b in INTERVALS:
+        if INTERVALS[b][1] == "c":
+            upper = INTERVALS[b][3] + (" _" if b == "cofContinuum" else "")
+            yield a + "-at-most-c", True, f"{le}.trans ({upper})"
+        elif b in ("tower", "bounding"):
+            upper = ("TopologyByExample.towerNumber_le_continuum" if b == "tower"
+                     else CHARACTERISTICS + "boundingNumber_le_continuum")
+            yield a + "-at-most-c", True, f"{le}.trans {upper}"
     if a == "size" and op == "=" and b == "powerOne":
         yield "cardinality-aleph-one", False, f"ne_of_gt ((Cardinal.cantor _).trans_eq {name}.symm)"
     if a == "size" and op == "=" and b == "doublePowerOne":
@@ -1927,6 +1943,8 @@ def _projections(a: str, op: str, b: str, name: str):
     else:
         lt = {
             "aleph1": "Cardinal.aleph0_lt_aleph_one", "c": "Cardinal.aleph0_lt_continuum",
+            "alephOmega": NS + "aleph0_lt_aleph_omega",
+            "alephOmegaSucc": NS + "aleph0_lt_aleph_omega.trans " + NS + "aleph_omega_lt_succ",
             "power": "Cardinal.aleph0_lt_continuum.trans (Cardinal.cantor _)",
             "powerOne": "Cardinal.aleph0_lt_aleph_one.trans (Cardinal.cantor _)",
             "succC": "Cardinal.aleph0_lt_continuum.trans (Order.lt_succ _)",
@@ -1938,13 +1956,16 @@ def _projections(a: str, op: str, b: str, name: str):
 
 def direct_values(c) -> None:
     """Expose the qualitative form of each input, preserving its declaration."""
-    from .content import Value, inherited_values
+    from .content import Value, inherited_values, space_requirements
+    from .content_lean import required_axiom_name
 
     for sid, items in read_computations(c).items():
         sp = c.spaces[sid]
         family = inherited_values(c, sid)
+        hypotheses = " ".join(map(required_axiom_name, space_requirements(c, sid)))
         for a, op, b, name in items:
-            for pid, relation, proof in _projections(a, op, b, name):
+            term = f"({name} {hypotheses})" if hypotheses else name
+            for pid, relation, proof in _projections(a, op, b, term):
                 if pid not in c.properties or pid in sp.values:
                     continue
                 if pid in family and family[pid].status == "lean" and family[pid].value == relation:
