@@ -67,9 +67,9 @@ private theorem usesTaskSpec_withPoints (F : FarRelationRows.Book M)
     {D : BoundedQSet.Ground M.carrier} {b : ZFSet.{u}} {hb : b ∈ M.carrier}
     {A : CSIterSpec M (aleph2In M.carrier)} (hB : IsPointBook M b) (hU : UsesTaskSpec D hb A) :
     UsesTaskSpec D hb (withPoints F A) := fun β hβ ↦
-  let ⟨_, h₁, h₂, h₃⟩ := withPoints_of_isFree F A (hB.isFree_of_mem_tasks hβ)
-  let ⟨h₁', h₂', h₃'⟩ := hU β hβ
-  ⟨h₁.trans h₁', h₂.trans h₂', h₃.trans h₃'⟩
+  let h := withPoints_of_isFree F A (hB.isFree_of_mem_tasks hβ)
+  let ⟨h₁, h₂, h₃⟩ := hU β hβ
+  ⟨h.qp.trans h₁, h.qle.trans h₂, h.qone.trans h₃⟩
 
 /-- **Sequentially compact families with an uncountable `Q`-set and `𝔡 = non(ℳ) = ℵ₁`.** -/
 theorem exists_qSet_points : ∃ N : CTM.{u},

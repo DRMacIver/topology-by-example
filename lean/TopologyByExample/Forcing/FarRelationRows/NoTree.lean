@@ -136,17 +136,6 @@ def withTree : CSIterSpec M (aleph2In M.carrier) :=
 
 variable {B A}
 
-/-- Properties of both iterands are properties of the mixed iterand. -/
-theorem supplies_mix {κ S : ZFSet.{u}} {A B : CSIterSpec M κ} (hS : S ∈ M.carrier)
-    {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (hA : Supplies A Φ) (hB : Supplies B Φ) :
-    Supplies (mix A B hS) Φ := by
-  intro β hβ P ho Q h₁ h₂ h₃ K hK
-  by_cases hs : β ∈ S
-  · simp only [mix, ite_eq_left hs] at h₁ h₂ h₃
-    exact hA β hβ P ho Q h₁ h₂ h₃ K hK
-  · simp only [mix, ite_eq_right hs] at h₁ h₂ h₃
-    exact hB β hβ P ho Q h₁ h₂ h₃ K hK
-
 theorem supplies_withTree_isPicIn (hA : Supplies A fun N Q ↦ IsPicIn N.carrier Q) :
     Supplies (withTree B A) fun N Q ↦ IsPicIn N.carrier Q :=
   supplies_mix _ ((supplies_guess_isPicIn _ B).mono fun _ _ h ↦ h.1) hA

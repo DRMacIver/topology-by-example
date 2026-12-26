@@ -173,8 +173,7 @@ theorem mix_withPoints (F : FarRelationRows.Book M) {s : ZFSet.{u}} (hs : s ∈ 
 
 /-- At the free stages nothing is changed. -/
 theorem withPoints_of_isFree (F : FarRelationRows.Book M) (A : CSIterSpec M (aleph2In M.carrier))
-    {β : ZFSet.{u}} (h : IsFree M β) : FarQSetRows.SameStage (withPoints F A) A β := by
-  simp only [FarQSetRows.SameStage, withPoints, mix, ite_eq_right h.2.1, ite_eq_right h.2.2,
-    and_self]
+    {β : ZFSet.{u}} (h : IsFree M β) : SameStage (withPoints F A) A β :=
+  (SameStage.mix_right _ h.2.1).trans (.mix_right _ h.2.2)
 
 end TopologyByExample.Forcing.CompactPoints

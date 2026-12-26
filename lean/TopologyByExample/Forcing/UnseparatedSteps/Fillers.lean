@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
 public import TopologyByExample.Forcing.JointProfiles.QSets
 public import TopologyByExample.Forcing.UnseparatedSteps.FreeBook
 public import TopologyByExample.Forcing.UnseparatedSteps.TwoIterands
-public import TopologyByExample.Forcing.UnseparatedSteps.FreeStages
+public import TopologyByExample.Forcing.FarRelationRows.Uniformity
 import TopologyByExample.Forcing.CreatureModel.LocalTests
 import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
@@ -131,9 +131,7 @@ theorem cofinally (hb : b ∈ M.carrier) (F : FarRelationRows.Book M)
     have he := (hm hβ hx).mpr rfl
     have hst := sameStage_mix F (A := twoIterands hb A A') (C := C) hs
       (h β hβ _ hx (.inl rfl)) hfree.1 hfree.2.1
-    have hst' : SameStage (mix C (guessStages F (twoIterands hb A A')) hs) A β := by
-      simpa only [SameStage, twoIterands, mix, ite_eq_left he] using hst
-    exact ⟨β, hβ, hαβ, fun hβ K hK ↦ hst'.supplied hA hβ hK⟩
+    exact ⟨β, hβ, hαβ, fun hβ K hK ↦ (hst.trans (.mix_left _ he)).stage hA hβ hK⟩
   · obtain ⟨β, hβ, hαβ, hfree, hx⟩ :=
       hB.free.2 (ZFSet.pair ∅ ∅) (small_pair small_empty small_empty) α hα
     have ht : tag.{u} ∈ ZFSet.pair ∅ ∅ := ZFSet.mem_pair.mpr (.inl rfl)
@@ -141,9 +139,7 @@ theorem cofinally (hb : b ∈ M.carrier) (F : FarRelationRows.Book M)
       ZFSet.notMem_empty tag (((hm hβ hx).mp he).subset ht)
     have hst := sameStage_mix F (A := twoIterands hb A A') (C := C) hs
       (h β hβ _ hx (.inr ht)) hfree.1 hfree.2.1
-    have hst' : SameStage (mix C (guessStages F (twoIterands hb A A')) hs) A' β := by
-      simpa only [SameStage, twoIterands, mix, ite_eq_right he] using hst
-    exact ⟨β, hβ, hαβ, fun hβ K hK ↦ hst'.supplied hA hβ hK⟩
+    exact ⟨β, hβ, hαβ, fun hβ K hK ↦ (hst.trans (.mix_right _ he)).stage hA hβ hK⟩
 
 /-- The free values are no tasks. -/
 theorem notMem_tasks : ∀ β ∈ aleph2In M.carrier, ∀ x, ZFSet.pair β x ∈ b → x = ∅ ∨ tag ∈ x →

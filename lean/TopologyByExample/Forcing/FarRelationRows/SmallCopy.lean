@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.SequentialModels.LeastOrder
 public import TopologyByExample.Forcing.SymmetricSystems.InfPoset
 public import TopologyByExample.Forcing.ProperIteration.Alternate
 import TopologyByExample.Forcing.CoherentTree.Truth
+import TopologyByExample.Forcing.FarRelationRows.TotallyProper
 import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
@@ -335,6 +336,15 @@ theorem supplies_inf_isPicIn :
   rcases h with h | h
   · exact ((copyF_iff hX hr hor (infPoset _)).mp (inf_form_iff.mp h)).2.1 isPicIn_infPoset
   · exact isPicIn_trivial h
+
+/-- The iterand which adds a generic filter for the infinite sets is totally proper. -/
+theorem supplies_inf_totallyProper :
+    Supplies (infChoice M).orders.spec fun N Q ↦ TotallyProper N.carrier Q := by
+  refine supplies_of_form _ fun β hβ P ho G hG r hX hr hor h ↦ ?_
+  rcases h with h | h
+  · exact ((copyF_iff hX hr hor (infPoset _)).mp (inf_form_iff.mp h)).2.2
+      (totallyProper_of_isCountablyClosedIn infPoset_isCountablyClosed)
+  · exact totallyProper_trivial h
 
 variable {β : ZFSet.{u}} (hβ : β ∈ M.carrier) (P : ForcingPoset M.carrier)
   (ho : P.one = ∅) {G : Set ZFSet.{u}} (hG : IsGeneric P G)

@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 public import TopologyByExample.Forcing.CreatureModel.Iteration
 public import TopologyByExample.Forcing.FiniteNorm.Alternate
 public import TopologyByExample.Forcing.JointProfiles.QSets
+public import TopologyByExample.Forcing.ProperIteration.SameStage
 public import TopologyByExample.Forcing.SilverModels.Models
 public import TopologyByExample.Forcing.SilverModels.Described
 import TopologyByExample.Forcing.CreatureModel.LocalTests
@@ -44,42 +45,6 @@ open PartitionForcing hiding stagePoset
 open CreatureQSet hiding Avoiding
 
 variable {M : CTM.{u}} {b k : ZFSet.{u}}
-
-/-! ### Stages at which two iterations agree -/
-
-/-- The iterations `S` and `R` use the same names at the stage `β`. -/
-structure SameStage (S R : CSIterSpec M (aleph2In M.carrier)) (β : ZFSet.{u}) : Prop where
-  qp : S.stageQP β = R.stageQP β
-  qle : S.stageQle β = R.stageQle β
-  qone : S.stageQone β = R.stageQone β
-
-namespace SameStage
-
-variable {S R T : CSIterSpec M (aleph2In M.carrier)} {β : ZFSet.{u}}
-
-/-- Agreement of iterations at a stage is transitive. -/
-theorem trans (h : SameStage S R β) (h' : SameStage R T β) : SameStage S T β :=
-  ⟨h.qp.trans h'.qp, h.qle.trans h'.qle, h.qone.trans h'.qone⟩
-
-/-- The mixed iteration agrees with the first one on the set. -/
-theorem mix_left {s : ZFSet.{u}} (hs : s ∈ M.carrier) (h : β ∈ s) : SameStage (mix S R hs) S β := by
-  constructor <;> simp only [mix, ite_eq_left h]
-
-/-- The mixed iteration agrees with the second one outside the set. -/
-theorem mix_right {s : ZFSet.{u}} (hs : s ∈ M.carrier) (h : β ∉ s) :
-    SameStage (mix S R hs) R β := by
-  constructor <;> simp only [mix, ite_eq_right h]
-
-/-- What `R` supplies holds at the stages at which `S` agrees with `R`. -/
-theorem stage {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (h : SameStage S R β)
-    (hR : Supplies R Φ) (hβ : β ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
-    (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)) K) :
-    Φ (M.extend _ hK) ((csIterStageQ M S hβ).eval hK) :=
-  hR β hβ _ rfl _ ((csIterStageQ_QP _ hβ).trans (congrFun₂ h.qp _ _))
-    ((csIterStageQ_Qle _ hβ).trans (congrFun₂ h.qle _ _))
-    ((csIterStageQ_Qone _ hβ).trans (congrFun₂ h.qone _ _)) K hK
-
-end SameStage
 
 /-! ### Bookkeeping -/
 

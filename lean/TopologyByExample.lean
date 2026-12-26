@@ -2765,6 +2765,7 @@ public import TopologyByExample.Forcing.ProperIteration.Master
 public import TopologyByExample.Forcing.ProperIteration.Masters
 public import TopologyByExample.Forcing.ProperIteration.Names
 public import TopologyByExample.Forcing.ProperIteration.Pic
+public import TopologyByExample.Forcing.ProperIteration.SameStage
 public import TopologyByExample.Forcing.ProperIteration.Souslin
 public import TopologyByExample.Forcing.ProperIteration.Stages
 public import TopologyByExample.Forcing.ProperIteration.TwoStep
@@ -3286,7 +3287,6 @@ public import TopologyByExample.Forcing.SplittingCompacta.TreeModels
 public import TopologyByExample.Forcing.SplittingCompacta.UniverseModels
 public import TopologyByExample.Forcing.SplittingTrees.Branch
 public import TopologyByExample.Forcing.SplittingTrees.Catching
-public import TopologyByExample.Forcing.SplittingTrees.FreeSequences
 public import TopologyByExample.Forcing.SplittingTrees.Front
 public import TopologyByExample.Forcing.SplittingTrees.GuessBeside
 public import TopologyByExample.Forcing.SplittingTrees.Lines
@@ -3607,7 +3607,6 @@ public import TopologyByExample.Forcing.UnseparatedSteps.FarPoints
 public import TopologyByExample.Forcing.UnseparatedSteps.FillerRows
 public import TopologyByExample.Forcing.UnseparatedSteps.Fillers
 public import TopologyByExample.Forcing.UnseparatedSteps.FreeBook
-public import TopologyByExample.Forcing.UnseparatedSteps.FreeStages
 public import TopologyByExample.Forcing.UnseparatedSteps.FreeSteps
 public import TopologyByExample.Forcing.UnseparatedSteps.HechlerSteps
 public import TopologyByExample.Forcing.UnseparatedSteps.HitStep
