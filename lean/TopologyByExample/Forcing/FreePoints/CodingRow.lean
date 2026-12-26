@@ -56,7 +56,6 @@ theorem exists_qSet_coding_pointFamiliesFreeIn :
   obtain ⟨J, hJ⟩ := exists_isFreeing M
   obtain ⟨D⟩ := exists_codingGround M (hM.gch rfl)
   obtain ⟨b, hb, hB, hfree⟩ := exists_splitsFreeStages (hM.gch rfl)
-  have hf := isFunction_of_isFunc hB.1
   obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
   have hJD : D.Companion J :=
     ⟨hJ.pic, hJ.total.mono fun _ _ ↦ RandomGuess.steps_totallyProper D.ground, hJ.small⟩
@@ -69,30 +68,12 @@ theorem exists_qSet_coding_pointFamiliesFreeIn :
     (ForcingPoset.one_mem_P _)
   have hAll := hT.allPic D.ground hb
   have hS := not_existsBinarySouslinTreeIn_of_trees hb hk hkf hAll hCH
-      (hT.small_conditions D.ground hb hCH) (fun β hβ c hc h0 K hK ↦ by
-    have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hc).mp h).2 h0
-    have ht : β ∈ tagged M b := (mem_tagged hf hβ hc).mpr h0
-    refine (treeData M hk).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-    · exact (csIterStageQ_QP _ hβ).trans (by
-        simp only [RandomGuess.withCodes, withTrees, mix, ite_eq_right hs, ite_eq_left ht]
-        rfl)
-    · exact (csIterStageQ_Qle _ hβ).trans (by
-        simp only [RandomGuess.withCodes, withTrees, mix, ite_eq_right hs, ite_eq_left ht]
-        rfl)
-    · exact (csIterStageQ_Qone _ hβ).trans (by
-        simp only [RandomGuess.withCodes, withTrees, mix, ite_eq_right hs, ite_eq_left ht]
-        rfl)) hB.1 hB.2 hG
-  have hd := hAll.not_dominating hCH hG ((hfree.cofinally hcof).2 _ supplies_miller_addsUnbounded)
-  obtain ⟨hQ, hcov, hn, hbd, hs, hc, hp⟩ := RandomGuess.CodingGround.last_model hb hT (hM.gch rfl)
-    hB.1 hB.2 hG fun h ↦ hd (chIn_implies_dominatingNumberEqAleph1In h)
-  have h0 := continuumEqAleph2In_implies_not_chIn hc
-  have hBo := not_borelIn_of_boundingNumberEqAleph1In hbd
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  refine ⟨_, holds_withQSet ?_ (iff_of_true rfl hS) hQ
-    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hbd), hc,
-    hJ.pointFamiliesFreeIn hAll hCH (hT.small_conditions D.ground hb hCH) hfree
-      hcof hG⟩
-  constructor <;> simp [withQSet, withTree, *]
+      (hT.small_conditions D.ground hb hCH) (usesTrees_mix hb hk (isFunction_of_isFunc hB.1)) hB.1
+      hB.2 hG
+  obtain ⟨hc, h⟩ := RandomGuess.CodingGround.holds hb hT (hM.gch rfl) hB hG
+    ((hfree.cofinally hcof).2 _ supplies_miller_addsUnbounded) (iff_of_true rfl hS)
+  exact ⟨_, h, hc, hJ.pointFamiliesFreeIn hAll hCH (hT.small_conditions D.ground hb hCH) hfree
+    hcof hG⟩
 
 assert_standard_axioms exists_qSet_coding_pointFamiliesFreeIn
 

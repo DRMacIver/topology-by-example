@@ -72,6 +72,18 @@ theorem isPartner_trees (hb : b ∈ M.carrier) (hk : k ∈ M.carrier) :
     · simp only [withTrees, mix, ite_eq_right h]
       exact isPartner_miller.small γ P hcc hs
 
+/-- The iteration uses the trees at the tagged stages if the bookkeeping gives the empty set at even
+stages. -/
+theorem usesTrees_iter {D : Params M.carrier} (F : SplittingAlong D) (hb : b ∈ M.carrier)
+    (hk : k ∈ M.carrier) {R : CSIterSpec M (aleph2In M.carrier)} (hf : IsFunction b)
+    (hbe : ∀ β ∈ evens (aleph2In M.carrier), ∀ x, ZFSet.pair β x ∈ b → x = ∅) :
+    UsesTrees hb hk (F.iter hb (withTrees hb hk R)) :=
+  usesTrees_of_sameStage hb hk fun β hβ c hc h0 ↦
+    (SameStage.mix_right (evens_mem aleph2In_mem) fun he ↦
+        ZFSet.notMem_empty _ (hbe β he c hc ▸ h0)).trans
+      ((SameStage.mix_right _ fun h ↦ ((mem_tasks hf hβ hc).mp h).2 h0).trans
+        (.mix_left _ ((mem_tagged hf hβ hc).mpr h0)))
+
 end SplittingAlong
 
 open SplittingAlong
@@ -111,33 +123,15 @@ theorem exists_ctm_tower_noSouslin (hF : ∀ M : CTM.{u}, GCHIn M.carrier →
   obtain ⟨D, ⟨F⟩⟩ := hF M hGCH
   obtain ⟨b, hb, hbf, hbs, hbe⟩ := exists_oddBook_empty hGCH
   obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
-  have hf := isFunction_of_isFunc hbf
   have hT := isPartner_trees hb hk
   obtain ⟨G, hG, -⟩ := exists_generic M
     (csIterPoset M (F.iter hb (withTrees hb hk (millerIterSpec M))) (ZFSet.mem_insert _ _))
       (ForcingPoset.one_mem_P _)
   refine ⟨M.extend _ hG, not_existsBinarySouslinTreeIn_of_trees hb hk hkf (hT.allPic hb) hCH
-    (hT.small_conditions hb hCH) (fun β hβ c hc h0 K hK ↦ ?_) hbf (fun x hx α hα ↦ ?_) hG,
-    hT.last_model hb hGCH hbf hbs hG⟩
-  · have he : β ∉ evens (aleph2In M.carrier) := fun he ↦
-      ZFSet.notMem_empty _ (hbe β he c hc ▸ h0)
-    have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hc).mp h).2 h0
-    have ht : β ∈ tagged M b := (mem_tagged hf hβ hc).mpr h0
-    refine (treeData M hk).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-    · exact (csIterStageQ_QP _ hβ).trans (by
-        simp only [SplittingAlong.iter, towerIter, oddSpec, withTrees, mix, ite_eq_right he,
-          ite_eq_right hs, ite_eq_left ht]
-        rfl)
-    · exact (csIterStageQ_Qle _ hβ).trans (by
-        simp only [SplittingAlong.iter, towerIter, oddSpec, withTrees, mix, ite_eq_right he,
-          ite_eq_right hs, ite_eq_left ht]
-        rfl)
-    · exact (csIterStageQ_Qone _ hβ).trans (by
-        simp only [SplittingAlong.iter, towerIter, oddSpec, withTrees, mix, ite_eq_right he,
-          ite_eq_right hs, ite_eq_left ht]
-        rfl)
-  · obtain ⟨β, hβ, hαβ, -, h⟩ := hbs x hx α hα
-    exact ⟨β, hβ, hαβ, h⟩
+    (hT.small_conditions hb hCH) (F.usesTrees_iter hb hk (isFunction_of_isFunc hbf) hbe) hbf
+    (fun x hx α hα ↦ ?_) hG, hT.last_model hb hGCH hbf hbs hG⟩
+  obtain ⟨β, hβ, hαβ, -, h⟩ := hbs x hx α hα
+  exact ⟨β, hβ, hαβ, h⟩
 
 end CreatureTower
 

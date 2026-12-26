@@ -100,16 +100,11 @@ theorem exists_qSet_splitting_free :
       (h : Supplies (millerIterSpec M) Φ ∨ Supplies (smallTreeSpec M) Φ) :
       Cofinally (E.withSplitting hb T) Φ := hB.cofinally hb F (tasks_mem hb) hB.notMem_tasks h
   have htree := not_existsBinarySouslinTreeIn_of_smallTree hAll hCH (fun _ h ↦ hcof (.inr h)) hG
-  have hd := hAll.not_dominating hCH hG (hcof (.inl supplies_miller_addsUnbounded))
-  obtain ⟨hQ, hcov, hn, hbd, hs, hc, hp⟩ := hT.last_model hb hGCH hBk.1 hBk.2 hG
-  have h0 := continuumEqAleph2In_implies_not_chIn hc
-  have hBo := not_borelIn_of_boundingNumberEqAleph1In hbd
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  refine ⟨M.extend _ hG, holds_withQSet ?_ (iff_of_true rfl htree) hQ
-    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hbd), hc,
+  obtain ⟨hc, h⟩ := hT.holds hb hGCH hBk hG (hcof (.inl supplies_miller_addsUnbounded))
+    (iff_of_true rfl htree)
+  exact ⟨_, h, hc,
     (usesFree_mix F (tasks_mem hb) hB.tasks_free).splittingFarHasFreeSequenceIn hAll hGCH
       (hT.toIsLocalizing.small_conditions hb hCH) hG⟩
-  constructor <;> simp [withQSet, withTree, *]
 
 /-- **Free sequences with an uncountable `Q`-set and `𝔟 = cov(ℳ) = ℵ₁ < 𝔰`.** The model has no
 Souslin trees. -/
@@ -134,18 +129,11 @@ theorem exists_qSet_unsplit_free :
       (h : Supplies U.T Φ ∨ Supplies (smallTreeSpec M) Φ) :
       Cofinally (E.withSplitting hb T) Φ := hB.cofinally hb F (tasks_mem hb) hB.notMem_tasks h
   have htree := not_existsBinarySouslinTreeIn_of_smallTree hAll hCH (fun _ h ↦ hcof (.inr h)) hG
-  obtain ⟨hQ, hcov, hbd, hs, hc, hp⟩ := hT.last_model hb hGCH hBk.1 hBk.2
-    (hcof (.inl (U.supplies.mono fun _ _ h ↦ h.unsplit))) hG
-  have h0 := continuumEqAleph2In_implies_not_chIn hc
-  have hd := mt dominatingNumberEqAleph1In_implies_splittingNumberEqAleph1In hs
-  have hn := mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs
-  have hBo := not_borelIn_of_boundingNumberEqAleph1In hbd
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  refine ⟨M.extend _ hG, holds_withQSet ?_ (iff_of_true rfl htree) hQ
-    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hbd), hc,
+  obtain ⟨hc, h⟩ := hT.holds hb hGCH hBk hG
+    (hcof (.inl (U.supplies.mono fun _ _ h ↦ h.unsplit))) (iff_of_true rfl htree)
+  exact ⟨_, h, hc,
     (usesFree_mix F (tasks_mem hb) hB.tasks_free).splittingFarHasFreeSequenceIn hAll hGCH
       (hT.toIsLocalizing.small_conditions hb hCH) hG⟩
-  constructor <;> simp [withQSet, withTree, *]
 
 /-! ### Small dominating number -/
 

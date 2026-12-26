@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.BoundedQSet.Backdrop
+public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 public import TopologyByExample.Forcing.PartitionQSet.Codes
 public import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 import TopologyByExample.Forcing.BoundedQSet.Uniformity
 import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.PartitionQSet.Trees
@@ -43,12 +42,6 @@ open PartitionTight (Index)
 /-- The iterands of `T` have the slalom property. -/
 @[expose] def SuppliesSlalom {M : CTM.{u}} (T : CSIterSpec M (aleph2In M.carrier)) : Prop :=
   Supplies T fun N Q ↦ ∀ H (hH : IsGeneric Q H), Slalom N.carrier (N.extend Q hH).carrier
-
-/-- The bookkeeping `b` gives every small set at arbitrarily late stages. -/
-@[expose] def IsBookkeeping (M : CTM.{u}) (b : ZFSet.{u}) : Prop :=
-  ZFSet.IsFunc (aleph2In M.carrier) (PartitionForcing.Small M.carrier) b ∧
-    ∀ x ∈ PartitionForcing.Small M.carrier, ∀ α ∈ aleph2In M.carrier,
-      ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ ZFSet.pair β x ∈ b
 
 /-- The values of the invariants if `𝔡 = ℵ₁` determine the profile with an uncountable `Q`-set. -/
 private theorem holds_of_dominating (N : CTM.{u}) {n P sh : Bool}

@@ -60,17 +60,29 @@ theorem companion_miller : D.Companion (millerIterSpec M) where
   steps := supplies_miller.mono fun N _ h ↦ h ▸ steps_miller D.ground D.merges N
   small := fun _ _ hcc hs _ hτ ↦ small_niceName hcc hs hτ
 
-/-- Souslin trees and Miller forcing can be used together with coding posets. -/
-theorem companion_trees (hb : b ∈ M.carrier) (hk : k ∈ M.carrier) :
-    D.Companion (withTrees hb hk (millerIterSpec M)) where
-  pic := supplies_withTrees hb hk (supplies_tree_isPicIn M hk hb) (companion_miller D).pic
-  steps := supplies_withTrees hb hk (supplies_tree_steps D.ground hk hb) (companion_miller D).steps
+/-- Souslin trees can be used together with a companion of the coding posets. -/
+theorem companion_withTrees {D : CodingGround M} (hb : b ∈ M.carrier) (hk : k ∈ M.carrier)
+    {A : CSIterSpec M (aleph2In M.carrier)} (hA : D.Companion A) :
+    D.Companion (withTrees hb hk A) where
+  pic := supplies_withTrees hb hk (supplies_tree_isPicIn M hk hb) hA.pic
+  steps := supplies_withTrees hb hk (supplies_tree_steps D.ground hk hb) hA.steps
   small γ P hcc hs := by
     by_cases h : γ ∈ tagged M b
     · simp only [withTrees, mix, ite_eq_left h]
       exact treeSpec_small M hk hb γ P hcc hs
     · simp only [withTrees, mix, ite_eq_right h]
-      exact (companion_miller D).small γ P hcc hs
+      exact hA.small γ P hcc hs
+
+/-- Souslin trees and Miller forcing can be used together with coding posets. -/
+theorem companion_trees (hb : b ∈ M.carrier) (hk : k ∈ M.carrier) :
+    D.Companion (withTrees hb hk (millerIterSpec M)) :=
+  companion_withTrees hb hk (companion_miller D)
+
+/-- At a stage with the empty set as its value the coding posets are not used. -/
+theorem sameStage_withCodes {D : CodingGround M} (hb : b ∈ M.carrier)
+    {A : CSIterSpec M (aleph2In M.carrier)} (hB : IsBookkeeping M b) {β : ZFSet.{u}}
+    (hβ : β ∈ aleph2In M.carrier) (h : ZFSet.pair β ∅ ∈ b) : SameStage (D.spec hb A) A β :=
+  sameStage_tasks hb hB hβ h
 
 /-- If the coding posets have the one-step property over models of GCH, then there is a model with
 an uncountable `Q`-set and a Souslin tree in which `𝔰 = 𝔟 = cov(ℳ) = non(ℳ) = ℵ₁` and
@@ -124,7 +136,6 @@ theorem exists_ctm_coding_noSouslin
   obtain ⟨D⟩ := hF M hGCH
   obtain ⟨b, hb, hbf, hbs⟩ := PartitionForcing.exists_book hGCH
   obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
-  have hf := isFunction_of_isFunc hbf
   have hT := companion_trees D hb hk
   obtain ⟨G, hG, -⟩ := exists_generic M
     (csIterPoset M (D.spec hb (withTrees hb hk (millerIterSpec M)))
@@ -133,35 +144,12 @@ theorem exists_ctm_coding_noSouslin
   have hd : ¬DominatingNumberEqAleph1In (M.extend _ hG).carrier := by
     refine hAll.not_dominating hCH hG fun α hα ↦ ?_
     obtain ⟨β, hβ, hαβ, hβb⟩ := hbs ∅ PartitionForcing.small_empty α hα
-    refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
-    have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hβb).mp h).1 rfl
-    have ht : β ∉ tagged M b := fun h ↦ ZFSet.notMem_empty _ ((mem_tagged hf hβ hβb).mp h)
-    refine supplies_miller_addsUnbounded β hβ _ rfl _ ?_ ?_ ?_ K hK
-    · exact (csIterStageQ_QP _ hβ).trans (by
-        simp only [withCodes, withTrees, mix, ite_eq_right hs, ite_eq_right ht]
-        rfl)
-    · exact (csIterStageQ_Qle _ hβ).trans (by
-        simp only [withCodes, withTrees, mix, ite_eq_right hs, ite_eq_right ht]
-        rfl)
-    · exact (csIterStageQ_Qone _ hβ).trans (by
-        simp only [withCodes, withTrees, mix, ite_eq_right hs, ite_eq_right ht]
-        rfl)
-  refine ⟨M.extend _ hG, not_existsBinarySouslinTreeIn_of_trees hb hk hkf hAll hCH
-    (hT.small_conditions D.ground hb hCH) (fun β hβ c hc h0 K hK ↦ ?_) hbf hbs hG,
-    hd, CodingGround.last_model hb hT hGCH hbf hbs hG
-      fun h ↦ hd (chIn_implies_dominatingNumberEqAleph1In h)⟩
-  have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hc).mp h).2 h0
-  have ht : β ∈ tagged M b := (mem_tagged hf hβ hc).mpr h0
-  refine (treeData M hk).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by
-      simp only [withCodes, withTrees, mix, ite_eq_right hs, ite_eq_left ht]
-      rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by
-      simp only [withCodes, withTrees, mix, ite_eq_right hs, ite_eq_left ht]
-      rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by
-      simp only [withCodes, withTrees, mix, ite_eq_right hs, ite_eq_left ht]
-      rfl)
+    exact ⟨β, hβ, hαβ, fun hβ K hK ↦ ((sameStage_withCodes hb ⟨hbf, hbs⟩ hβ hβb).trans
+      (sameStage_withTrees hb hk ⟨hbf, hbs⟩ hβ hβb)).stage supplies_miller_addsUnbounded hβ hK⟩
+  exact ⟨M.extend _ hG, not_existsBinarySouslinTreeIn_of_trees hb hk hkf hAll hCH
+    (hT.small_conditions D.ground hb hCH) (usesTrees_mix hb hk (isFunction_of_isFunc hbf)) hbf hbs
+      hG, hd, CodingGround.last_model hb hT hGCH hbf hbs hG
+        fun h ↦ hd (chIn_implies_dominatingNumberEqAleph1In h)⟩
 
 end RandomGuess
 

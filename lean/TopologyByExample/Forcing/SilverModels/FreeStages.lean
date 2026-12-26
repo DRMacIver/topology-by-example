@@ -44,7 +44,7 @@ open CreatureModel ProperPreservation
 open PartitionForcing hiding stagePoset
 open CreatureQSet hiding Avoiding
 
-variable {M : CTM.{u}} {b k : ZFSet.{u}}
+variable {M : CTM.{u}} {b : ZFSet.{u}}
 
 /-! ### Bookkeeping -/
 
@@ -68,20 +68,7 @@ theorem exists_splitsFreeStages (hGCH : GCHIn M.carrier) :
 
 section Cofinally
 
-variable {F : SplittingPoset M} (hb : b ∈ M.carrier) (hk : k ∈ M.carrier)
-  {A B R : CSIterSpec M (aleph2In M.carrier)} {β : ZFSet.{u}}
-  {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
-
-/-- At a stage with the empty set as its value the iterands of `R` are used. -/
-theorem sameStage_withSplitting (hB : IsBookkeeping M b) (hβ : β ∈ aleph2In M.carrier)
-    (h : ZFSet.pair β ∅ ∈ b) : SameStage (F.withSplitting hb R) R β :=
-  .mix_right _ fun hs ↦ ((mem_tasks (isFunction_of_isFunc hB.1) hβ h).mp hs).1 rfl
-
-/-- At a stage with the empty set as its value the trees are not used. -/
-theorem sameStage_withTrees (hB : IsBookkeeping M b) (hβ : β ∈ aleph2In M.carrier)
-    (h : ZFSet.pair β ∅ ∈ b) : SameStage (withTrees hb hk R) R β :=
-  .mix_right _ fun hs ↦
-    ZFSet.notMem_empty _ ((mem_tagged (isFunction_of_isFunc hB.1) hβ h).mp hs)
+variable {A B : CSIterSpec M (aleph2In M.carrier)}
 
 /-- If `S` agrees with the alternating iteration at the stages without a task, then both iterands
 are used at arbitrarily late stages. -/
@@ -106,8 +93,7 @@ end Cofinally
 
 section Partners
 
-variable {F : SplittingPoset M} (hb : b ∈ M.carrier) (hk : k ∈ M.carrier)
-  {A B : CSIterSpec M (aleph2In M.carrier)}
+variable {F : SplittingPoset M} {A B : CSIterSpec M (aleph2In M.carrier)}
 
 /-- Two iterations can alternate at the stages without a task. -/
 theorem isLocalizing_alternate (hA : F.IsLocalizing A) (hB : F.IsLocalizing B) :
@@ -121,46 +107,17 @@ theorem isLocalizing_alternate (hA : F.IsLocalizing A) (hB : F.IsLocalizing B) :
     · simp only [alternate, mix, ite_eq_right h]
       exact hB.small γ P hcc hs
 
-/-- Souslin trees can be used together with an iteration at the stages without a task. -/
-theorem isLocalizing_withTrees (hA : F.IsLocalizing A) : F.IsLocalizing (withTrees hb hk A) where
-  pic := supplies_withTrees hb hk (supplies_tree_isPicIn M hk hb) hA.pic
-  localizes := supplies_withTrees hb hk (fun β hβ P ho Q h₁ h₂ h₃ K hK H hH ↦
-    localizesIn_of_slalom (V := (M.extend P hK).carrier) (subset_genericExtension P hK.one_mem)
-      (supplies_tree_slalom M hk hb β hβ P ho Q h₁ h₂ h₃ K hK H hH) _ _) hA.localizes
-  small γ P hcc hs := by
-    by_cases h : γ ∈ tagged M b
-    · simp only [withTrees, mix, ite_eq_left h]
-      exact treeSpec_small M hk hb γ P hcc hs
-    · simp only [withTrees, mix, ite_eq_right h]
-      exact hA.small γ P hcc hs
-
 /-- Two partners of the splitting posets can alternate. -/
 theorem isPartner_alternate (hA : F.IsPartner A) (hB : F.IsPartner B) :
     F.IsPartner (alternate A B) where
   toIsLocalizing := isLocalizing_alternate hA.toIsLocalizing hB.toIsLocalizing
   rows p hpM hp := CreatureTower.supplies_mix _ (hA.rows p hpM hp) (hB.rows p hpM hp)
 
-/-- Souslin trees can be used together with a partner of the splitting posets. -/
-theorem isPartner_withTrees (hA : F.IsPartner A) : F.IsPartner (withTrees hb hk A) where
-  toIsLocalizing := isLocalizing_withTrees hb hk hA.toIsLocalizing
-  rows p hpM hp := by
-    refine supplies_withTrees hb hk (fun β hβ P ho Q h₁ h₂ h₃ K hK ↦ ?_) (hA.rows p hpM hp)
-    exact rowPreservingOn_intervals (supplies_tree_isPicIn M hk hb β hβ P ho Q h₁ h₂ h₃ K hK).proper
-      (supplies_tree_givesBounding M hk hb β hβ P ho Q h₁ h₂ h₃ K hK)
-      (subset_genericExtension P hK.one_mem hpM) hp
-
 /-- Two companions of the splitting posets can alternate. -/
 theorem isCompanion_alternate (hA : FiniteNorm.IsCompanion F A)
     (hB : FiniteNorm.IsCompanion F B) : FiniteNorm.IsCompanion F (alternate A B) where
   toIsLocalizing := isLocalizing_alternate hA.toIsLocalizing hB.toIsLocalizing
   almostBounding := CreatureTower.supplies_mix _ hA.almostBounding hB.almostBounding
-
-/-- Souslin trees can be used together with a companion of the splitting posets. -/
-theorem isCompanion_withTrees (hA : FiniteNorm.IsCompanion F A) :
-    FiniteNorm.IsCompanion F (withTrees hb hk A) where
-  toIsLocalizing := isLocalizing_withTrees hb hk hA.toIsLocalizing
-  almostBounding := supplies_withTrees hb hk
-    ((supplies_tree_givesBounding M hk hb).mono fun _ _ ↦ .of_givesBounding) hA.almostBounding
 
 end Partners
 

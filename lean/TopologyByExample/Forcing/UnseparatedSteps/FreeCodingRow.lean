@@ -99,18 +99,12 @@ theorem exists_qSet_coding_freeSequences :
       (h : Supplies (millerIterSpec M) Φ ∨ Supplies (smallTreeSpec M) Φ) :
       Cofinally (D.spec hb T) Φ := hB.cofinally hb F (tasks_mem hb) hB.notMem_tasks h
   have htree := not_existsBinarySouslinTreeIn_of_smallTree hAll hCH (fun _ h ↦ hcof (.inr h)) hG
-  have hd := hAll.not_dominating hCH hG (hcof (.inl supplies_miller_addsUnbounded))
-  obtain ⟨hQ, hcov, hn, hbd, hs, hc, hpow⟩ := RandomGuess.CodingGround.last_model hb hT hGCH
-    hBk.1 hBk.2 hG fun h ↦ hd (chIn_implies_dominatingNumberEqAleph1In h)
-  have h0 := continuumEqAleph2In_implies_not_chIn hc
-  have hBo := not_borelIn_of_boundingNumberEqAleph1In hbd
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  refine ⟨M.extend _ hG, holds_withQSet ?_ (iff_of_true rfl htree) hQ
-    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hbd), hc,
+  obtain ⟨hc, h⟩ := RandomGuess.CodingGround.holds hb hT hGCH hBk hG
+    (hcof (.inl supplies_miller_addsUnbounded)) (iff_of_true rfl htree)
+  exact ⟨_, h, hc,
     (usesFree_mix F (tasks_mem hb) hB.tasks_free).splittingFarHasFreeSequenceIn hAll hGCH
       (hT.small_conditions D.ground hb hCH) hG,
     unseparatedStepsIn_finalModel hAll hCH hpM hp (atStages_pairs hb hp hrow) hG⟩
-  constructor <;> simp [withQSet, withTree, *]
 
 /-! ### The universe -/
 

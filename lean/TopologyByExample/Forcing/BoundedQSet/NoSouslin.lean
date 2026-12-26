@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.BoundedQSet.Tree
+public import TopologyByExample.Forcing.ProperIteration.SameStage
 public import TopologyByExample.Forcing.ProperIteration.Souslin
 import all TopologyByExample.Forcing.BoundedQSet.Tasks
 
@@ -222,19 +223,25 @@ theorem IsBackdrop.withTrees {R : CSIterSpec M (aleph2In M.carrier)} (hR : IsBac
     · simp only [BoundedQSet.withTrees, ProperIteration.mix, ite_eq_right h]
       exact hR.small γ P hcc hs
 
-/-- The iteration with tasks and trees uses the trees at the tagged stages. -/
-theorem usesTrees_withTasks (D : Ground M.carrier) (R : CSIterSpec M (aleph2In M.carrier))
-    (hf : IsFunction b) : UsesTrees hb hk (withTasks D hb (withTrees hb hk R)) := by
+/-- An iteration uses the decoded trees if it agrees with the iteration of these trees at the stages
+where the bookkeeping gives a set with the element `{∅}`. -/
+theorem usesTrees_of_sameStage {S : CSIterSpec M (aleph2In M.carrier)}
+    (h : ∀ β ∈ aleph2In M.carrier, ∀ c, ZFSet.pair β c ∈ b → tag ∈ c →
+      SameStage S (treeSpec M hk hb) β) : UsesTrees hb hk S := by
   intro β hβ c hc h0 K hK
-  have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hc).mp h).2 h0
-  have ht : β ∈ tagged M b := (mem_tagged hf hβ hc).mpr h0
-  refine (treeData M hk).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by
-      simp only [withTasks, withTrees, ProperIteration.mix, ite_eq_right hs, ite_eq_left ht]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by
-      simp only [withTasks, withTrees, ProperIteration.mix, ite_eq_right hs, ite_eq_left ht]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by
-      simp only [withTasks, withTrees, ProperIteration.mix, ite_eq_right hs, ite_eq_left ht]; rfl)
+  have h := h β hβ c hc h0
+  exact (treeData M hk).eval_eq hb (trans aleph2In_mem hβ) _ rfl _
+    ((csIterStageQ_QP _ hβ).trans (congrFun₂ h.qp _ _))
+    ((csIterStageQ_Qle _ hβ).trans (congrFun₂ h.qle _ _))
+    ((csIterStageQ_Qone _ hβ).trans (congrFun₂ h.qone _ _)) hK
+
+/-- An iteration with any iterands at the stages with a task, and with trees, uses the trees at the
+tagged stages. -/
+theorem usesTrees_mix {A R : CSIterSpec M (aleph2In M.carrier)} (hf : IsFunction b) :
+    UsesTrees hb hk (ProperIteration.mix A (withTrees hb hk R) (tasks_mem hb)) :=
+  usesTrees_of_sameStage hb hk fun _ hβ _ hc h0 ↦
+    (SameStage.mix_right _ fun h ↦ ((mem_tasks hf hβ hc).mp h).2 h0).trans
+      (.mix_left _ ((mem_tagged hf hβ hc).mpr h0))
 
 /-- There are no Souslin trees in the last model of the iteration with tasks and trees. -/
 theorem IsBackdrop.no_souslinTree (D : Ground M.carrier)
@@ -247,6 +254,40 @@ theorem IsBackdrop.no_souslinTree (D : Ground M.carrier)
       (ZFSet.mem_insert _ _)) G) : ¬ExistsBinarySouslinTreeIn (M.extend _ hG).carrier :=
   not_existsBinarySouslinTreeIn_of_trees hb hk hkf ((hR.withTrees hb hk).allPic D hb) hCH
     ((hR.withTrees hb hk).small_withTasks D hb hCH)
-    (usesTrees_withTasks hb hk D R (isFunction_of_isFunc hbf)) hbf hbs hG
+    (usesTrees_mix hb hk (isFunction_of_isFunc hbf)) hbf hbs hG
 
 end TopologyByExample.Forcing.BoundedQSet
+
+/-! ### Stages with the empty set as value -/
+
+namespace TopologyByExample.Forcing
+
+open TransitiveModel ProperIteration BoundedQSet
+open PartitionForcing hiding stagePoset
+
+variable {M : CTM.{u}} {b k β : ZFSet.{u}} {A R : CSIterSpec M (aleph2In M.carrier)}
+
+/-- The bookkeeping `b` gives every small set at arbitrarily late stages. -/
+def IsBookkeeping (M : CTM.{u}) (b : ZFSet.{u}) : Prop :=
+  ZFSet.IsFunc (aleph2In M.carrier) (PartitionForcing.Small M.carrier) b ∧
+    ∀ x ∈ PartitionForcing.Small M.carrier, ∀ α ∈ aleph2In M.carrier,
+      ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ ZFSet.pair β x ∈ b
+
+/-- The iteration `S` uses the iterands of `R` at the stages with the empty set as value. -/
+def UsesAtEmpty (b : ZFSet.{u}) (S R : CSIterSpec M (aleph2In M.carrier)) : Prop :=
+  ∀ β ∈ aleph2In M.carrier, ZFSet.pair β ∅ ∈ b → SameStage S R β
+
+/-- At a stage with the empty set as its value there is no task. -/
+theorem sameStage_tasks (hb : b ∈ M.carrier) (hB : IsBookkeeping M b)
+    (hβ : β ∈ aleph2In M.carrier) (h : ZFSet.pair β ∅ ∈ b) :
+    SameStage (mix A R (tasks_mem hb)) R β :=
+  .mix_right _ fun hs ↦ ((mem_tasks (isFunction_of_isFunc hB.1) hβ h).mp hs).1 rfl
+
+/-- At a stage with the empty set as its value the trees are not used. -/
+theorem sameStage_withTrees (hb : b ∈ M.carrier) (hk : k ∈ M.carrier) (hB : IsBookkeeping M b)
+    (hβ : β ∈ aleph2In M.carrier) (h : ZFSet.pair β ∅ ∈ b) :
+    SameStage (withTrees hb hk R) R β :=
+  .mix_right _ fun hs ↦
+    ZFSet.notMem_empty _ ((mem_tagged (isFunction_of_isFunc hB.1) hβ h).mp hs)
+
+end TopologyByExample.Forcing
