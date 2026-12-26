@@ -503,9 +503,9 @@ public import TopologyByExample.Forcing.CanjarQSet.Ultrafilter
 public import TopologyByExample.Forcing.CaptureAlignLimit.Last
 public import TopologyByExample.Forcing.CaptureBranch.Requests
 public import TopologyByExample.Forcing.CaptureBranch.Words
-public import TopologyByExample.Forcing.CaptureFibres.Fubini
+public import TopologyByExample.Forcing.CaptureFibres.Finite
 public import TopologyByExample.Forcing.CaptureFibres.Initial
-public import TopologyByExample.Forcing.CaptureFibres.Relations
+public import TopologyByExample.Forcing.CaptureFibres.Requests
 public import TopologyByExample.Forcing.CaptureFibres.SectionRules
 public import TopologyByExample.Forcing.CaptureJoint.Cuts
 public import TopologyByExample.Forcing.CaptureJoint.Decompose
