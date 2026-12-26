@@ -5,16 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Signed.ColouringStep
-import TopologyByExample.Forcing.JointProfiles.Profiles
-import TopologyByExample.Forcing.OpenColouringRow.ColourTrees
-import TopologyByExample.Forcing.RandomExtension.Borel
+public import TopologyByExample.Forcing.UniverseSpectrum.Signed.ColouringBase
+public import TopologyByExample.Forcing.OpenColouringRow.OpenColouringRow
 
 /-!
 # The joint colouring profile by two strict forcings
 
-Derive the profile as in `OpenColouringRow` by Claude (Anthropic's AI model)
-after composing the Cohen step with the iteration for the resulting pair.
+A Cohen real adds a colour pair, and the iteration of
+`UniverseProfile.exists_forces_noTree_openColouring` for this pair destroys CH, so it is strict.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -33,20 +31,7 @@ theorem builds_largeTowerNumber_noTree_openColouring :
       ContinuumEqAleph2In N.carrier ∧ OCAAleph1In N.carrier := by
   refine builds_colour_pair.step fun M h ↦ ?_
   obtain ⟨hg, D, hD⟩ := h
-  obtain ⟨P, hP⟩ := colour_step M hg hD
-  refine ⟨P, fun G hG ↦ ?_⟩
-  obtain ⟨hs, hD, hsc, hST, hCH, hc, hO⟩ := hP G hG
-  have ht : ¬ TowerNumberEqAleph1In (M.extend P hG).carrier := fun h ↦
-    not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hCH h
-      (pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn
-        (martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hsc))
-  exact ⟨hs, holds_largeTowerNumber ht
-    (martinAxiomSigmaCentredIn_implies_not_meagreCoveringEqAleph1In hsc hCH)
-      hD.not_martinAxiomAleph1In true (iff_of_true rfl hST), hc, hO⟩
-
-theorem realised_largeTowerNumber_noTree_openColouring :
-    CTM.ByRecipe fun N : CTM.{u} ↦ (largeTowerNumber true).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ OCAAleph1In N.carrier :=
-  byRecipe builds_largeTowerNumber_noTree_openColouring
+  obtain ⟨P, hP⟩ := exists_forces_noTree_openColouring M hg hD
+  exact .of_change M P (fun h ↦ (h.1.ch.not.mp Bool.false_ne_true) (gchIn_implies_chIn hg)) hP
 
 end TopologyByExample.Forcing.Signed

@@ -3456,7 +3456,6 @@ public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Tagged
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.Canjar
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.ColouringBase
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.ColouringModel
-public import TopologyByExample.Forcing.UniverseSpectrum.Signed.ColouringStep
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.Columns
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.FillingBook
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.FillingMartin

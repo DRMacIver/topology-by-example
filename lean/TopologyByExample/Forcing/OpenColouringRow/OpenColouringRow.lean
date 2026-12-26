@@ -7,12 +7,12 @@ module
 
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.Examples.OCADefs
+public import TopologyByExample.Forcing.OpenColouringRow.CohenColours
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.JointProfiles.Profiles
 import TopologyByExample.Forcing.MixedIteration.Axiom
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.RandomExtension.Borel
-import TopologyByExample.Forcing.OpenColouringRow.CohenColours
 import TopologyByExample.Forcing.OpenColouringRow.ColourTrees
 import TopologyByExample.Forcing.OpenColouringRow.OpenColouringStep
 import all TopologyByExample.Forcing.Examples.OCAModel
@@ -147,14 +147,22 @@ private theorem exists_homogeneous {N : Set ZFSet.{u}} [TransitiveModel N]
     obtain ⟨-, -, x', hx', y', hy', h1, h2, -, hop⟩ := mem_codedPairs.mp (hc ζ hζ ζ' hζ' hzz)
     rwa [hii.2 x hx x' hx' ζ hO h h1, hii.2 y hy y' hy' ζ' hO' h' h2]
 
-/-- The last model of the iteration. -/
-private theorem exists_model : ∃ (N : CTM.{u}) (D : Bool → ZFSet.{u}), IsColourPair N.carrier D ∧
-    MartinAxiomSigmaCentredIn N.carrier ∧ ¬ ExistsBinarySouslinTreeIn N.carrier ∧
-      ¬ CHIn N.carrier ∧ ContinuumEqAleph2In N.carrier ∧ OCAAleph1In N.carrier := by
-  obtain ⟨M, D, hGCH, hD⟩ := exists_ctm_isColourPair.{u}
+end TopologyByExample.Forcing.KeptPair
+
+namespace TopologyByExample.Forcing.UniverseProfile
+
+open TransitiveModel CoherentTree KeptPair
+
+/-- Over a model of GCH with a colour pair, one poset forces the open colouring axiom together with
+the profile of `𝔱 > ℵ₁`, `cov(ℳ) > ℵ₁` and Souslin's hypothesis without `MA(ℵ₁)`. -/
+theorem exists_forces_noTree_openColouring (M : CTM.{u}) (hGCH : GCHIn M.carrier)
+    {D : Bool → ZFSet.{u}} (hD : IsColourPair M.carrier D) :
+    ∃ P : ForcingPoset M.carrier, ∀ G (hG : IsGeneric P G), let N := M.extend P hG
+      (largeTowerNumber true).Holds N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
+        OCAAleph1In N.carrier := by
   obtain ⟨B, hB⟩ := exists_colour_book M hGCH hD
   let P := B.poset B.index_top
-  obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
+  refine ⟨P, fun G hG ↦ ?_⟩
   obtain ⟨hDN, hF, hclique⟩ := hB G hG
   let N := M.extend P hG
   have hccc : HasCCC M.carrier P := fsIter_hasCCC M B.mem B.func _ B.index_top
@@ -168,8 +176,16 @@ private theorem exists_model : ∃ (N : CTM.{u}) (D : Bool → ZFSet.{u}), IsCol
   have hc : ContinuumEqAleph2In N.carrier :=
     ⟨hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH,
       (ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2 hGCH hG).1⟩
-  refine ⟨N, D, hDN, b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc,
-    hDN.not_existsBinarySouslinTreeIn fun Q hQ hQp ↦ hF Q hQ fun _ ↦ hQp, hCH, hc, ?_⟩
+  have hp := martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn
+    (b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc)
+  have ht : ¬ TowerNumberEqAleph1In N.carrier := fun h ↦
+    not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hCH h
+      (pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn hp)
+  refine ⟨holds_largeTowerNumber ht
+    (martinAxiomSigmaCentredIn_implies_not_meagreCoveringEqAleph1In
+      (b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc) hCH)
+    hDN.not_martinAxiomAleph1In true (iff_of_true rfl
+      (hDN.not_existsBinarySouslinTreeIn fun Q hQ hQp ↦ hF Q hQ fun _ ↦ hQp)), hc, ?_⟩
   -- the open colouring axiom
   intro X hX hXs ⟨idx, hi, hii⟩ B₀ hB₀ hBs hsymm
   rw [or_iff_not_imp_right]
@@ -222,25 +238,15 @@ private theorem exists_model : ∃ (N : CTM.{u}) (D : Bool → ZFSet.{u}), IsCol
         codedPairs X B₀ idx (aleph1In N.carrier) by rw [h1K]] at h
   exact exists_homogeneous hX hi hii hH hHu hHc
 
-end TopologyByExample.Forcing.KeptPair
-
-namespace TopologyByExample.Forcing.UniverseProfile
-
-open KeptPair
-
 /-- There is a model with `𝔱 > ℵ₁`, `cov(ℳ) > ℵ₁` and `𝔠 = ℵ₂`, without Souslin trees, in which
 the open colouring axiom holds for sets of reals of size at most `ℵ₁` and `MA(ℵ₁)` fails. -/
 theorem realised_largeTowerNumber_noTree_openColouring : ∃ N : CTM.{u},
     (largeTowerNumber true).Holds N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
       OCAAleph1In N.carrier := by
-  obtain ⟨N, D, hD, hsc, hST, hCH, hc, hO⟩ := exists_model.{u}
-  have h𝔱 : ¬ TowerNumberEqAleph1In N.carrier := fun h ↦
-    not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hCH h
-      (pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn
-        (martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hsc))
-  exact ⟨N, holds_largeTowerNumber h𝔱
-    (martinAxiomSigmaCentredIn_implies_not_meagreCoveringEqAleph1In hsc hCH)
-      hD.not_martinAxiomAleph1In true (iff_of_true rfl hST), hc, hO⟩
+  obtain ⟨M, D, hGCH, hD⟩ := exists_ctm_isColourPair.{u}
+  obtain ⟨P, hP⟩ := exists_forces_noTree_openColouring M hGCH hD
+  obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
+  exact ⟨M.extend P hG, hP G hG⟩
 
 end TopologyByExample.Forcing.UniverseProfile
 
