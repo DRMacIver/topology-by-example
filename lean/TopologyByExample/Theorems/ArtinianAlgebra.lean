@@ -16,11 +16,13 @@ import TopologyByExample.Theorems.LeafBundle001
 import TopologyByExample.Theorems.WeakSphere
 
 /-!
-# Algebraic properties of a weakly equivalent retract
+# Algebraic properties under comparison maps
 
 Compare the groups at every point with those at its image and use surjectivity
 on points to transfer the universal statements in both directions. The module
-isomorphisms preserve the rational Betti numbers in all degrees.
+isomorphisms preserve the rational Betti numbers in all degrees. For quotient
+maps reflecting the existence of paths, path components and preconnectedness
+are controlled without local hypotheses.
 
 This file was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
@@ -75,16 +77,6 @@ open CWComplexes
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
 
-private theorem connected_iff [LocallyPathConnectedSpace X] :
-    PreconnectedSpace X ↔ IsEmpty X ∨ PathConnectedSpace X := by
-  constructor
-  · intro h
-    rcases isEmpty_or_nonempty X with he | hn
-    · exact Or.inl he
-    have : ConnectedSpace X := ⟨hn⟩
-    exact Or.inr PathConnectedSpace.of_locallyPathConnectedSpace
-  rintro (he | hp) <;> infer_instance
-
 private theorem simple_iff : SimplyConnectedSpace X ↔
     PathConnectedSpace X ∧ FiniteFundamentalGroupSpace X ∧ TorsionFreeFundamentalGroupSpace X :=
   ⟨fun _ ↦ ⟨inferInstance, simplyConnected_finiteFundamentalGroup,
@@ -108,20 +100,22 @@ private theorem abelian_of_equiv {G H : Type u} [Group G] [Group H] (e : G ≃* 
     (h : ∀ a b : H, a * b = b * a) : ∀ a b : G, a * b = b * a :=
   fun a b ↦ e.injective (by rw [map_mul, map_mul, h (e a) (e b)])
 
-/-- A retract preserving path components, homotopy groups and singular homology
-preserves and reflects the corresponding algebraic properties. -/
-theorem of_retraction [LocallyPathConnectedSpace X] [LocallyPathConnectedSpace Y]
-    (r : C(X, Y)) (i : C(Y, X)) (hr : ∀ y, r (i y) = y)
-    (hj : ∀ x, Joined x (i (r x)))
+/-- A continuous surjection reflecting preconnectedness and path connectedness
+gives algebraic agreement if it induces isomorphisms on positive homotopy groups
+and on integral and rational homology. -/
+theorem of_surjective (r : C(X, Y)) (hs : Function.Surjective r)
+    (hc : PreconnectedSpace Y → PreconnectedSpace X)
+    (hj : PathConnectedSpace Y → PathConnectedSpace X)
     (hp : ∀ x n, Function.Bijective (homotopyGroupMapHom (N := Fin (n + 1)) r x))
-    (hh : ∀ (R : Type) [CommRing R] n, IsIso (singularHomologyMap R r n)) :
+    (hz : ∀ n, IsIso (singularHomologyMap ℤ r n))
+    (hq : ∀ n, IsIso (singularHomologyMap ℚ r n)) :
     AlgebraicAgreement X Y := by
-  have hs : Function.Surjective r := fun y ↦ ⟨i y, hr y⟩
-  have he : IsEmpty X ↔ IsEmpty Y := ⟨fun _ ↦ Function.isEmpty i, fun _ ↦ Function.isEmpty r⟩
-  have hpath : PathConnectedSpace X ↔ PathConnectedSpace Y := by
-    refine ⟨fun _ ↦ hs.pathConnectedSpace r.continuous, fun h ↦ ?_⟩
-    exact ⟨Nonempty.map i h.nonempty, fun x y ↦
-      (hj x).trans (((h.joined (r x) (r y)).map i.continuous).trans (hj y).symm)⟩
+  have he : IsEmpty X ↔ IsEmpty Y :=
+    ⟨fun _ ↦ Function.isEmpty (Function.surjInv hs), fun _ ↦ Function.isEmpty r⟩
+  have hconn : PreconnectedSpace X ↔ PreconnectedSpace Y :=
+    ⟨fun _ ↦ hs.denseRange.preconnectedSpace r.continuous, hc⟩
+  have hpath : PathConnectedSpace X ↔ PathConnectedSpace Y :=
+    ⟨fun _ ↦ hs.pathConnectedSpace r.continuous, hj⟩
   let e (x : X) : FundamentalGroup X x ≃* FundamentalGroup Y (r x) :=
     HomotopyGroup.pi1MulEquivFundamentalGroup.symm.trans
       ((MulEquiv.ofBijective _ (hp x 0)).trans HomotopyGroup.pi1MulEquivFundamentalGroup)
@@ -150,10 +144,9 @@ theorem of_retraction [LocallyPathConnectedSpace X] [LocallyPathConnectedSpace Y
     obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show n ≠ 0 by omega)
     exact (Equiv.ofBijective _ (hp x n)).subsingleton_congr.mpr (h.out _ _ hn)
   have hsimple := simple_iff.trans ((and_congr hpath (and_congr hf ht)).trans simple_iff.symm)
-  let H (R : Type) [CommRing R] (n : ℕ) :=
-    have := hh R n
-    (asIso (singularHomologyMap R r n)).toLinearEquiv
-  refine ⟨he, connected_iff.trans ((or_congr he hpath).trans connected_iff.symm), hpath,
+  let Z (n : ℕ) := have := hz n; (asIso (singularHomologyMap ℤ r n)).toLinearEquiv
+  let Q (n : ℕ) := have := hq n; (asIso (singularHomologyMap ℚ r n)).toLinearEquiv
+  refine ⟨he, hconn, hpath,
     hsimple, ha, weak_iff.trans ((and_congr hsimple ha).trans weak_iff.symm),
     ?_, hf, ht, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · constructor
@@ -170,21 +163,58 @@ theorem of_retraction [LocallyPathConnectedSpace X] [LocallyPathConnectedSpace Y
     have := h.out (r x)
     exact Group.fg_of_surjective (f := (e x).symm.toMonoidHom) (e x).symm.surjective
   · exact ⟨fun h ↦ ⟨hpath.mp h.pathConnected,
-      fun n hn ↦ (H ℤ n).toEquiv.subsingleton_congr.mp (h.vanish n hn)⟩,
+      fun n hn ↦ (Z n).toEquiv.subsingleton_congr.mp (h.vanish n hn)⟩,
       fun h ↦ ⟨hpath.mpr h.pathConnected,
-      fun n hn ↦ (H ℤ n).toEquiv.subsingleton_congr.mpr (h.vanish n hn)⟩⟩
+      fun n hn ↦ (Z n).toEquiv.subsingleton_congr.mpr (h.vanish n hn)⟩⟩
   · exact ⟨fun h ↦ ⟨hpath.mp h.pathConnected,
-      fun n hn ↦ (H ℚ n).toEquiv.subsingleton_congr.mp (h.vanish n hn)⟩,
+      fun n hn ↦ (Q n).toEquiv.subsingleton_congr.mp (h.vanish n hn)⟩,
       fun h ↦ ⟨hpath.mpr h.pathConnected,
-      fun n hn ↦ (H ℚ n).toEquiv.subsingleton_congr.mpr (h.vanish n hn)⟩⟩
-  · have h := (H ℤ 1).toEquiv.subsingleton_congr
+      fun n hn ↦ (Q n).toEquiv.subsingleton_congr.mpr (h.vanish n hn)⟩⟩
+  · have h := (Z 1).toEquiv.subsingleton_congr
     exact ⟨fun t ↦ ⟨h.mp t.out⟩, fun t ↦ ⟨h.mpr t.out⟩⟩
-  · exact ⟨AcyclicFactor.torsionFree_of_equiv (fun n ↦ (H ℤ n).symm),
-      AcyclicFactor.torsionFree_of_equiv (H ℤ)⟩
-  · exact ⟨AcyclicFactor.finite_of_equiv (H ℤ),
-      AcyclicFactor.finite_of_equiv fun n ↦ (H ℤ n).symm⟩
-  · exact ⟨AcyclicFactor.euler_of_equiv (H ℚ),
-      AcyclicFactor.euler_of_equiv fun n ↦ (H ℚ n).symm⟩
+  · exact ⟨AcyclicFactor.torsionFree_of_equiv (fun n ↦ (Z n).symm),
+      AcyclicFactor.torsionFree_of_equiv Z⟩
+  · exact ⟨AcyclicFactor.finite_of_equiv Z,
+      AcyclicFactor.finite_of_equiv fun n ↦ (Z n).symm⟩
+  · exact ⟨AcyclicFactor.euler_of_equiv Q,
+      AcyclicFactor.euler_of_equiv fun n ↦ (Q n).symm⟩
+
+/-- For a quotient map reflecting the existence of paths between points, the
+comparison of groups suffices without local connectedness assumptions. -/
+theorem of_quotient (r : C(X, Y)) (hr : Topology.IsQuotientMap r)
+    (hj : ∀ x y, Joined (r x) (r y) → Joined x y)
+    (hp : ∀ x n, Function.Bijective (homotopyGroupMapHom (N := Fin (n + 1)) r x))
+    (hz : ∀ n, IsIso (singularHomologyMap ℤ r n))
+    (hq : ∀ n, IsIso (singularHomologyMap ℚ r n)) :
+    AlgebraicAgreement X Y := by
+  refine of_surjective r hr.surjective ?_ ?_ hp hz hq
+  · intro h
+    apply preconnectedSpace_of_forall_constant
+    intro g hg x y
+    let i := Function.surjInv hr.surjective
+    have he (z : X) : g (i (r z)) = g z := by
+      have hi : r (i (r z)) = r z := Function.surjInv_eq hr.surjective _
+      obtain ⟨p⟩ := hj (i (r z)) z (by rw [hi])
+      simpa using (hg.comp p.continuous).isConst_of_preconnectedSpace 0 1
+    have hc : Continuous (g ∘ i) := hr.continuous_iff.mpr (by
+      rw [show (g ∘ i) ∘ r = g from funext he]
+      exact hg)
+    exact (he x).symm.trans ((hc.isConst_of_preconnectedSpace (r x) (r y)).trans (he y))
+  intro h
+  exact ⟨h.nonempty.map (Function.surjInv hr.surjective),
+    fun x y ↦ hj x y (h.joined (r x) (r y))⟩
+
+/-- A retract preserving path components, homotopy groups and singular homology
+preserves and reflects the corresponding algebraic properties. -/
+theorem of_retraction [LocallyPathConnectedSpace X] [LocallyPathConnectedSpace Y]
+    (r : C(X, Y)) (i : C(Y, X)) (hr : ∀ y, r (i y) = y)
+    (hj : ∀ x, Joined x (i (r x)))
+    (hp : ∀ x n, Function.Bijective (homotopyGroupMapHom (N := Fin (n + 1)) r x))
+    (hh : ∀ (R : Type) [CommRing R] n, IsIso (singularHomologyMap R r n)) :
+    AlgebraicAgreement X Y :=
+  of_quotient r (.of_inverse i.continuous r.continuous hr)
+    (fun x y h ↦ (hj x).trans ((h.map i.continuous).trans (hj y).symm))
+    hp (hh ℤ) (hh ℚ)
 
 end AlgebraicAgreement
 
