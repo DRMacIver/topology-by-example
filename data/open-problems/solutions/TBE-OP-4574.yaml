@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4574
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 20
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PPCompletion.op4574
+notes: >-
+  Yes in ZFC. Arhangel'skii and Tkachenko, Topological Groups and Related
+  Structures (2008), Problem 6.9.2, second part, p. 395. Choose a point in
+  each prescribed nonempty open set. A cluster point of this sequence
+  witnesses the required accumulation of the open sets. This gives
+  pointwise pseudocompactness, so TBE-OP-4415 applies.
