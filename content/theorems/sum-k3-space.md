@@ -23,5 +23,5 @@ $A \cap X$ is closed in $X$. The same holds for $Y$, giving closedness of $A$.
 compact Hausdorff subspace of $X$ in a relatively closed set. For each compact
 Hausdorff subspace $K$ of the sum, $K \cap X$ is closed in $K$, hence compact
 Hausdorff. Thus $B \cap K$ is closed in $K \cap X$ and therefore in $K$.
-It follows that $B$ is closed in the sum and hence in $X$. This argument
-applies to either summand. $\blacksquare$
+It follows that $B$ is closed in the sum and hence in $X$. Exchanging the
+roles of $X$ and $Y$ gives the same for $Y$. $\blacksquare$

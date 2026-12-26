@@ -3,9 +3,9 @@ value: false
 status: lean
 lean: TopologyByExample.InjectiveMAD.not_kThree
 ---
-Let $X$ be the original space. We show that $X$ meets each compact
-Hausdorff subspace of its compactification in a relatively closed set,
-although [infinity lies in its closure](sequential.md).
+We show that $X$ meets each compact Hausdorff subspace of its compactification
+in a relatively closed set. Since [infinity lies in the closure of $X$](sequential.md),
+$X$ is not closed, so the compactification is not a $k_3$-space.
 
 *Compact sets in $X$.* Call a block a *supporting block* of $S \subseteq X$ if it meets $S$
 infinitely. A closed set contains the labels of all its supporting blocks.
@@ -15,8 +15,8 @@ supporting blocks are therefore at most countably many by injectivity of
 the labelling. In fact there are only finitely many. Otherwise list them
 as $A_0,A_1,\ldots$ and choose a point of the compact set in each $A_n$
 outside the earlier blocks. Almost disjointness permits these choices,
-but maximality gives a block meeting the chosen points infinitely often.
-It must be on the list, which is impossible.
+and the chosen points are distinct. Maximality gives a block containing
+infinitely many of them. It must be on the list, which is impossible.
 
 *Compact neighbourhoods.* Suppose $S$ is closed in $X$ and each point of $S$ has a compact
 neighbourhood in $S$. If $S$ had infinitely many supporting blocks,
