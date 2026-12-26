@@ -32,7 +32,6 @@ universe u
 namespace TopologyByExample.Forcing.SpacePromise
 
 open TransitiveModel TreePoset PPointLimit PartitionTight CohenSymmetry
-open IndependentSplitting (succ_mem_aleph1)
 open GoodnessModels (fins mem_fins fins_mem exists_maximal_finite)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {X Y U A : ZFSet.{u}}

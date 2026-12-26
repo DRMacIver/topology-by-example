@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.RandomTreeIteration.Labels
 public import TopologyByExample.Forcing.GenericLSpace.GroundModel
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Generic nodes catch with labels
@@ -247,21 +248,21 @@ theorem catchesLabelled_fitRows (hG : IsGeneric (treePoset M.carrier) G) (e : Le
         refine ⟨s, hsr.mem_left, hsr, O, hO, hOy, _, zfNat_mem_omega K, _, zfNat_mem_omega m, hsD,
           ⟨_, zfNat_mem_omega n, nodeIn_iff.mpr hn⟩, ball_lev.mpr fun x hx ↦
             hlev (Finset.mem_union_left _ ((hFf m).mem_toFinset.mpr hx)), fun x hx ↦ ?_,
-              ball_nat.mpr fun n hn ↦ ?_⟩
+              forall_mem_omega.mpr fun n hn ↦ ?_⟩
         · obtain ⟨x, rfl⟩ := exists_lev ((mem_finSets.mp haF).1 hx)
           exact hlev (Finset.mem_union_right _ ((hFa x).mpr hx))
         · obtain ⟨j, hj, h⟩ := hse n (nodeIn_iff.mp hn)
           exact ⟨_, zfNat_mem_iff.mpr hj, linkIn_iff.mpr h⟩
   have hlev {x : Lev M.carrier} (h : ∃ n ∈ ZFSet.omega.{u}, NodeIn s (lev x) n) :
       IsLevel (Rel (V := M.carrier) s) x := by
-    obtain ⟨n, hn⟩ := bex_nat.mp h
+    obtain ⟨n, hn⟩ := exists_mem_omega.mp h
     exact ⟨n, nodeIn_iff.mp hn⟩
   -- this condition shows that its pair fits the task
   refine hXm ((hDX _).mpr ⟨s, hsG, hsD⟩) hξ hOy ?_
   obtain ⟨N, hN⟩ := exists_bound (isTree (hG.subset hsG))
   rw [hr]
   refine mem_fitRows.mpr ⟨hξW, hK, hm, _, hd, a, ha, hpξ, _, zfNat_mem_omega N,
-    ball_nat.mpr fun n hn ↦ ?_⟩
+    forall_mem_omega.mpr fun n hn ↦ ?_⟩
   obtain ⟨j, hj, hjs, hnj⟩ := exists_same hG hsG (hlev hsd) ((tr_self hG).mp hn)
   obtain ⟨l, hl, hjl⟩ := hse _ (zfNat_mem_omega j) (nodeIn_iff.mpr hjs)
   obtain ⟨l, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive.mem_trans hl hK)
