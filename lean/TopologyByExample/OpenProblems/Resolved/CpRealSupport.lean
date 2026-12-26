@@ -32,7 +32,9 @@ namespace TopologyByExample.OpenProblems.Resolved.CpReal
 
 variable {X Y : Type} [TopologicalSpace Y] {J : X → Set ℝ}
 
-private theorem support_open {U : Set (∀ x, J x)} (hU : IsOpen U) :
+/-- Membership in an open set forces the whole fibre on countably many chosen coordinates
+  to lie in its closure. -/
+public theorem support_open {U : Set (∀ x, J x)} (hU : IsOpen U) :
     ∃ D : Set X, D.Countable ∧ ∀ z ∈ U, ∀ w, (∀ x ∈ D, z x = w x) → w ∈ closure U := by
   classical
   let H := ∀ x, J x

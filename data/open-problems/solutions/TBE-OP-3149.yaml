@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3149
+resolution: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpConnected.op3149
+notes: >-
+  No in ZFC. V. V. Tkachuk, Cp-theory in 2022, Questions and Answers in
+  General Topology 41 (2023), Problem 57, p. 113,
+  https://doi.org/10.82665/qagt.41.2_75. Take a matrix whose rows and
+  columns both realize every countable assignment of interval values.
+  Extend rows to the space Q of countably supported ultrafilters on the
+  column set. The space X of these rows is connected since it is dense
+  in the cube and has the same countable projections as the connected
+  space of restrictions of all continuous interval-valued functions on
+  the full ultrafilter space. Evaluation maps Q onto an omega-bounded
+  dense subspace of Cp(X,[0,1]). A nontrivial connected space cannot
+  condense onto a Tychonoff P-space.
