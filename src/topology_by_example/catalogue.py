@@ -162,8 +162,21 @@ def finite_sum_claims(c):
                     ["iff", c.properties[pid].lean, holds], "Iff.rfl")
     for name in ("realise_without_hfpp", "realise_with_hfpp",
                  "markedProfiles_eq_univ", "ncard_markedProfiles", "realise_marked_euler",
+                 "realise_euler_without_hfpp", "realise_unmarked_signed", "realise_marked_avoiding",
                  "realise_marked_signed", "realise_marked_euler_of_basis", "realise_group_profile"):
         yield declaration(namespace + name)
+    # The corrections in finite_sums._euler_cases are chosen by id.
+    carrier = {sid: f"({c.spaces[sid].lean['type']})"
+               for sid in ("one-point-space", "unit-interval", "sphere", "figure-eight")}
+    for label, space, value, name in (
+        ("one-point-space", carrier["one-point-space"], "1", "hasEuler_unit"),
+        ("unit-interval", carrier["unit-interval"], "1", "hasEuler_interval"),
+        ("figure-eight", carrier["figure-eight"], "(-1)", "hasEuler_figureEight"),
+        ("sphere-and-figure-eight", f"({carrier['sphere']} ⊕ {carrier['figure-eight']})", "1",
+         "hasEuler_sphere_figureEight"),
+    ):
+        yield claim(f"finite-sum/euler/{label}", [],
+                    f"{projection}HasEuler {space} {value}", projection + name)
     for pid, meaning in (
         ("empty-space-property", "IsEmpty X"),
         ("subsingleton", "Subsingleton X"),

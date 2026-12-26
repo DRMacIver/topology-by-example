@@ -1,12 +1,60 @@
 problem_id: TBE-OP-10161
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsCH.tbe_op_10161"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent_not under ch (proved via ch-cardinality-less-than-c-implies-countable, compact-countable-implies-sequentially-compact, countable-implies-lindelof)."
-points: 10
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsCH.tbe_op_10161"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent_not under ch (proved via ch-cardinality-less-than-c-implies-countable, compact-countable-implies-sequentially-compact, countable-implies-lindelof)."
+    points: 10
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op10161_of_random
+    forcing_declaration: TopologyByExample.Forcing.randomAleph2VanDouwenConsistentWithZFC
+    points: 10
+    notes: >-
+      Yes, it is consistent with ZFC that such a space exists. With the first award, which
+      excludes such spaces under CH, the statement is independent of ZFC.
+
+      A space is countably compact if every countable open cover has a finite subcover. It
+      is sequentially compact if every sequence has a convergent subsequence. The example
+      lives in the random-real model, where 𝔠 = ℵ₂ and the dominating number 𝔡 is ℵ₁. The
+      second equation gives functions f_α from ℕ to ℕ, for α < ω₁, such that every function
+      from ℕ to ℕ is eventually below some f_α.
+
+      Call a set A of naturals sparse for f if there is a bound k such that A has at most k
+      elements in each interval [n, f(n)]. The space is the disjoint union of ℕ and ω₁. A
+      set U is open if, whenever it contains an ordinal α, it contains every β ≤ α and the
+      set of naturals outside U is sparse for f_β for every β ≤ α. In particular each
+      natural is isolated. The space is not Hausdorff, since every open set containing 1 in
+      ω₁ also contains 0 in ω₁. It has ℵ₁ points, fewer than 𝔠.
+
+      A set A that is sparse for every f_α is finite. If A were infinite, list it in
+      increasing order as u(0), u(1), and so on, and choose α with u(2n) < f_α(n) for all
+      large n. Then [n, f_α(n)] contains u(n), …, u(2n), which is n + 1 elements of A, so no
+      bound works.
+
+      The space is countably compact. Given a countable open cover, some member U contains
+      every ordinal. Otherwise each member misses an ordinal, and these countably many
+      ordinals have an upper bound b in ω₁. The member containing b contains everything
+      below b, including the ordinal it was supposed to miss. The naturals outside U form a
+      set that is sparse for every f_α, so there are finitely many of them. Finitely many
+      further members cover them.
+
+      The sequence 0, 1, 2, … of naturals has no convergent subsequence. A subsequence
+      cannot converge to a natural, because naturals are isolated and the terms are
+      distinct. Suppose it converges to an ordinal α. There are only countably many β ≤ α.
+      Choose a further subsequence that grows so fast that, for each β ≤ α, all but finitely
+      many of its terms v are followed by a term larger than f_β(n) for every n ≤ v. Its
+      range is then sparse for each such f_β. So the ordinals up to α, with the naturals
+      outside this range, form an open set containing α. It misses infinitely many terms of
+      the convergent subsequence, a contradiction.

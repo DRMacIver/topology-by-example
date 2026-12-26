@@ -1,16 +1,53 @@
 problem_id: TBE-OP-3034
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.BorelCountableSelections.borelPowers
-forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
-points: 30
-notes: >-
-  Under Borel’s conjecture, thinning open ω-covers to countable ones makes the Borel
-  selection hypothesis imply countability via Rothberger’s property. Each finite power
-  is countable, so one can cover its points in turn. A countermodel still requires
-  failure of the conclusion for some finite power.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.BorelCountableSelections.borelPowers
+    forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+    points: 30
+    notes: >-
+      Under Borel’s conjecture, thinning open ω-covers to countable ones makes the Borel
+      selection hypothesis imply countability via Rothberger’s property. Each finite power
+      is countable, so one can cover its points in turn. A countermodel still requires
+      failure of the conclusion for some finite power.
+  - resolution: equivalent
+    equivalent_to: TBE-OP-2627
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.BorelPowers.ordinary_iff_omega_powers
+    points: 30
+    notes: >-
+      This question has the same answer as TBE-OP-2627, which asks whether every finite power
+      of X inherits S₁(B_Ω, B_Ω) itself. A counterexample to one is a counterexample to the
+      other, so what is left here is what is left there.
+
+      A Borel ω-cover is a countable family of Borel sets, none of them the whole space, such
+      that every finite set of points lies in one member. S₁(B_Ω, B_Ω) says that from any
+      sequence of Borel ω-covers one can pick one member of each so that the chosen sets
+      again form an ω-cover. S₁(B, B) says the same for ordinary countable Borel covers.
+
+      On any space the ω-version implies the ordinary one. Split a sequence of ordinary covers
+      into infinitely many infinite blocks. In each block, take all finite unions that use at
+      most one member of each cover. If one of these unions is the whole space, we are done.
+      Otherwise the unions form a Borel ω-cover for each block. Select one union per block and
+      use the sets that make it up. Applied to the finite powers, this shows that a positive
+      answer to TBE-OP-2627 gives one here.
+
+      Conversely, suppose every finite power of X has the ordinary property, and take a
+      sequence of ω-covers of one power Y. Split it into blocks numbered by the positive
+      integers m. In block m, replace each set U by its mth power, the set of m-tuples of
+      points of U. These form ordinary Borel covers of the mth power of Y, which is again a
+      finite power of X. A selection there covers every m-tuple, so the original sets put
+      every set of m points inside one chosen member. All blocks together give an ω-cover.
+
+      Scheepers and Tsaban proved the second direction in "The combinatorics of Borel covers"
+      (Theorem 18). Tsaban's survey "Selection principles in mathematics: A milestone of open
+      problems" (Section 8.2) records that the two questions translate into each other.

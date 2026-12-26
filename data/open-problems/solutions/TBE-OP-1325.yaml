@@ -1,0 +1,51 @@
+problem_id: TBE-OP-1325
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_op1325_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  No, not if CH holds. Under CH there is a compact Hausdorff space that satisfies the
+  selection principle although Player ONE has a winning strategy. So a negative answer is
+  consistent with ZFC. The example is due to Rodrigo R. Dias and Franklin D. Tall
+  (Indestructibility of compact spaces, arXiv:1211.1719v2, Theorem 1.9, Corollary 3.11 and
+  Proposition 3.14).
+
+  The selection principle says that, given open covers U_α for α < ω₁, one can choose one
+  member of each so that the chosen sets cover the space. In the game, at each stage α < ω₁
+  Player ONE plays an open cover, knowing all earlier replies, and Player TWO picks one
+  member of it. TWO wins if the sets picked cover the space.
+
+  The space X is the set of all binary strings of length ω₁, ordered lexicographically, with
+  the order topology. Every subset of X has a least upper bound and a greatest lower bound,
+  so X is compact.
+
+  Call a string eventually constant if it is constant from some stage on. The key lemma is
+  that a closed set K containing no eventually constant string is finite. Suppose K is
+  infinite and take a countably infinite subset S. Some countable stage a is so late that
+  any two members of S already differ before a. Each x in K lies strictly between the two
+  strings that agree with x before a and are constantly 0, or constantly 1, from a on. All
+  strings in that open interval agree with x before a, so the interval contains at most one
+  member of S. Finitely many such intervals cover the compact set K, so S is finite, a
+  contradiction.
+
+  Under CH there are only ℵ₁ eventually constant strings. Given ω₁ open covers, set
+  countably many of them aside. Use the others to cover the eventually constant strings, one
+  string for each cover. What is left is a closed set with no eventually constant string, so
+  it is finite, and the covers set aside deal with it. Hence X satisfies the selection
+  principle.
+
+  Player ONE wins by building a string x that TWO never covers. At stage a the bits of x
+  before a have been fixed by the earlier replies. ONE offers two open rays. The lower ray
+  consists of all strings up to the one that continues these bits with 0 and then only 1s.
+  The upper ray consists of all strings from the one that continues them with 1 and then
+  only 0s. These two strings are neighbours in the order, so the rays cover X. If TWO picks
+  the lower ray, the next bit of x is 1. If TWO picks the upper ray, it is 0. Either way x
+  is outside the set picked, so after ω₁ stages the sets picked do not cover x. This
+  strategy does not need CH. Dias and Tall instead show that ONE wins through a theorem of
+  Marion Scheepers and Tall on countably closed forcing.

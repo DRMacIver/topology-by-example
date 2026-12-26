@@ -105,3 +105,19 @@
 - countable-pi-weight
 - hereditarily-lindelof
 - hereditarily-separable
+# Covers and domains
+- subparacompact
+- submetacompact
+- meta-lindelof
+- strongly-paracompact
+- weakly-lindelof
+- baire
+- alexandrov
+- compact-open-basis
+- core-compact
+- c-space
+- b-space
+- quasi-sober
+- sober
+- well-filtered
+- scott
