@@ -30,7 +30,7 @@ open TransitiveModel Capture.Trace Language Walsh Germ TreePoset CaptureIteratio
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {S B f : ZFSet.{u}}
 
 /-- Read a graph known on every parameter and integer position. -/
-theorem Germ.array_of_graph {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
+theorem Germ.array_of_relation {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
     (a : Algebra S B) (hω : ZFSet.omega ∈ B) (hr : Listing S B R)
     (hf : ∀ u, u ∈ f ↔ u ∈ S ∧ ∃ t ∈ S, ∃ n ∈ ZFSet.omega, ∃ z ∈ S,
       u = ZFSet.pair (ZFSet.pair t n) z ∧ R t n z) :

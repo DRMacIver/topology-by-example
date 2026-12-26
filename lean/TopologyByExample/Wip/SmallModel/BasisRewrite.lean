@@ -63,7 +63,7 @@ theorem Computes.labels (h : a.Computes k w) (hw : Known w)
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hi
     have H z := (hr t ht _ hi z).symm.trans (h.label_iff hv ht e z r n)
     exact ⟨_, ⟨hv.seq_mem ht _, (H _).mpr rfl⟩, fun _ hz ↦ ((H _).mp hz.2).symm⟩
-  obtain ⟨hv', hout⟩ := Germ.array_of_graph (f := v') m.alg m.naturals hl fun u ↦ by
+  obtain ⟨hv', hout⟩ := Germ.array_of_relation (f := v') m.alg m.naturals hl fun u ↦ by
     rw [h', labels_iff]
     exact and_congr_right fun _ ↦ exists_congr fun t ↦ and_congr_right fun ht ↦
       exists_congr fun n ↦ and_congr_right fun hn ↦ exists_congr fun z ↦

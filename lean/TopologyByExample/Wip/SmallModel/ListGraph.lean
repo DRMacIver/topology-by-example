@@ -59,7 +59,7 @@ theorem ListGraph.array {v : ZFSet.{u} → P.ElementName T}
       have hp := a.pair ht (a.nat hn)
       have hz := hs ((v (ZFSet.pair t n)).mem y)
       exact ⟨_, ⟨hz, (he _ hp _ hz).mpr rfl⟩, fun z h ↦ ((he _ hp z h.1).mp h.2).symm⟩
-    obtain ⟨ha, h'⟩ := array_of_graph (f := eval S A y.val) a (b.lift hy).naturals hr fun u ↦ by
+    obtain ⟨ha, h'⟩ := array_of_relation (f := eval S A y.val) a (b.lift hy).naturals hr fun u ↦ by
       rw [eval, ZFSet.mem_sep]
       refine and_congr_right fun hu ↦ (h.iff y u hu).trans ?_
       exact exists_congr fun t ↦ and_congr_right fun ht ↦ exists_congr fun n ↦

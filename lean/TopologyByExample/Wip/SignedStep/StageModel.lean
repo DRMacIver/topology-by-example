@@ -90,11 +90,10 @@ The exam and its basis have codes in `N`; the parameter `t` is arbitrary. -/
 def RespectsSigns {V : CTM.{u}} (Q : ForcingPoset V.carrier) (D : Filter Q.Generics)
     (X S T T' L k N Z : ZFSet.{u}) : Prop :=
   ∀ {A F : ZFSet.{u}}, A ∈ N → F ∈ N → ∀ h : ExamCodes Q X S T A F,
-    ∀ {t : ZFSet.{u}} (ht : t ∈ S) (r d : ℕ) (C : ℝ),
-      (∀ x n, Weight (examRow Q S F t r x n) d C) → ∀ (u : ℕ ↪ ZFSet.{u}) (G : ℕ → Series ℕ),
-        Nonempty (GuidedProjection D T T' L k (h.list ht) (examRow Q S F t r) u G) →
-          ∀ (n : ℕ) (b : ℝ),
-            (∀ᶠ x in D, value (examRow Q S F t r x n) (assignment Z ∘ h.list ht x) ≤ b) →
-              value (G n) (assignment Z ∘ u) ≤ b
+    ∀ {t : ZFSet.{u}} (ht : t ∈ S) (r : ℕ) (u : ℕ ↪ ZFSet.{u}) (G : ℕ → Series ℕ),
+      Nonempty (GuidedProjection D T T' L k (h.list ht) (examRow Q S F t r) u G) →
+        ∀ (n d : ℕ) (C b : ℝ), (∀ᶠ x in D, Weight (examRow Q S F t r x n) d C) →
+          (∀ᶠ x in D, value (examRow Q S F t r x n) (assignment Z ∘ h.list ht x) ≤ b) →
+            value (G n) (assignment Z ∘ u) ≤ b
 
 end TopologyByExample.Forcing.CaptureWide
