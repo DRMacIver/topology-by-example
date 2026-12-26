@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3214
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ClosedSeparable.op3214
+notes: >-
+  If X is zero-dimensional and all closed subspaces of C_p(X) are separable, then
+  functionally separated sets in X are separated by clopen sets. So every pair of continuous
+  functions on X factors through the product of the natural numbers and the Cantor set,
+  which is a closed subspace of the real line. Hence the square of C_p(X) is a continuous
+  image of a closed subspace of C_p(X). The question is from V. V. Tkachuk's Cp-Theory
+  Problem Book.
+points: 60

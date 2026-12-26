@@ -46,6 +46,7 @@ import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 import TopologyByExample.Theorems.HomeomorphismGroupBoost
 import TopologyByExample.Theorems.HomeomorphismGroupExamples
 import TopologyByExample.Theorems.HomeomorphismGroupOperators
+import TopologyByExample.Theorems.TinyBundle013
 import TopologyByExample.Theorems.TinyBundle035
 import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishSpacesAtlasBase
@@ -712,50 +713,54 @@ public section
 /-- TBE-OP-8360. Fixed-point property, not torsion-free fundamental group, not well-filtered. -/
 theorem op8360 : Curated100Frontier8360 := by
   exact ⟨N, inferInstance, n_fixed,
-    not_torsionFree_prod CWManifolds.realProjectivePlane_not_torsionFreeFundamentalGroup,
+    not_torsionFreeFundamentalGroupSpace_prod_left
+      CWManifolds.realProjectivePlane_not_torsionFreeFundamentalGroup,
     n_not_filtered⟩
 
 /-- TBE-OP-8364. Fixed-point property, not aspherical, not well-filtered. -/
 theorem op8364 : Curated100Frontier8364 := by
   exact ⟨N, inferInstance, n_fixed,
-    not_aspherical_prod CWManifolds.realProjectivePlane_not_aspherical,
+    not_asphericalSpace_prod_left CWManifolds.realProjectivePlane_not_aspherical,
     n_not_filtered⟩
 
 /-- TBE-OP-8387. Fixed-point property, not sober, not torsion-free fundamental group. -/
 theorem op8387 : Curated100Frontier8387 := by
   exact ⟨N, inferInstance, n_fixed,
     n_not_sober,
-    not_torsionFree_prod CWManifolds.realProjectivePlane_not_torsionFreeFundamentalGroup⟩
+    not_torsionFreeFundamentalGroupSpace_prod_left
+      CWManifolds.realProjectivePlane_not_torsionFreeFundamentalGroup⟩
 
 /-- TBE-OP-8392. Fixed-point property, not aspherical, not sober. -/
 theorem op8392 : Curated100Frontier8392 := by
   exact ⟨N, inferInstance, n_fixed,
-    not_aspherical_prod CWManifolds.realProjectivePlane_not_aspherical,
+    not_asphericalSpace_prod_left CWManifolds.realProjectivePlane_not_aspherical,
     n_not_sober⟩
 
 /-- TBE-OP-8518. Fixed-point property, not aspherical, not $d$-space. -/
 theorem op8518 : Curated100Frontier8518 := by
   exact ⟨N, inferInstance, n_fixed,
-    not_aspherical_prod CWManifolds.realProjectivePlane_not_aspherical,
+    not_asphericalSpace_prod_left CWManifolds.realProjectivePlane_not_aspherical,
     n_not_d⟩
 
 /-- TBE-OP-8524. Fixed-point property, not $d$-space, not torsion-free fundamental group. -/
 theorem op8524 : Curated100Frontier8524 := by
   exact ⟨N, inferInstance, n_fixed,
     n_not_d,
-    not_torsionFree_prod CWManifolds.realProjectivePlane_not_torsionFreeFundamentalGroup⟩
+    not_torsionFreeFundamentalGroupSpace_prod_left
+      CWManifolds.realProjectivePlane_not_torsionFreeFundamentalGroup⟩
 
 /-- TBE-OP-8729. Fixed-point property, not aspherical, not coherent. -/
 theorem op8729 : Curated100Frontier8729 := by
   exact ⟨K, inferInstance, k_fixed,
-    not_aspherical_prod CWManifolds.realProjectivePlane_not_aspherical,
+    not_asphericalSpace_prod_left CWManifolds.realProjectivePlane_not_aspherical,
     k_not_coherent⟩
 
 /-- TBE-OP-8731. Fixed-point property, not coherent, not torsion-free fundamental group. -/
 theorem op8731 : Curated100Frontier8731 := by
   exact ⟨K, inferInstance, k_fixed,
     k_not_coherent,
-    not_torsionFree_prod CWManifolds.realProjectivePlane_not_torsionFreeFundamentalGroup⟩
+    not_torsionFreeFundamentalGroupSpace_prod_left
+      CWManifolds.realProjectivePlane_not_torsionFreeFundamentalGroup⟩
 
 end
 
@@ -1296,8 +1301,9 @@ private theorem product_space : ∃ (X : Type) (_ : TopologicalSpace X),
   have := RealProjectivePlane.pathPreconnectedSpace
   refine ⟨RealProjectivePlane × X, inferInstance,
     fixedPoint_prod PolishSpaces.realProjectivePlane_fixedPointProperty h.fixed, ?_,
-    not_torsionFree_prod CWManifolds.realProjectivePlane_not_torsionFreeFundamentalGroup,
-    not_aspherical_prod CWManifolds.realProjectivePlane_not_aspherical⟩
+    not_torsionFreeFundamentalGroupSpace_prod_left
+      CWManifolds.realProjectivePlane_not_torsionFreeFundamentalGroup,
+    not_asphericalSpace_prod_left CWManifolds.realProjectivePlane_not_aspherical⟩
   exact fun _ ↦ h.nonpseudo (pseudocompactSpace_of_prod_right (X := RealProjectivePlane))
 
 public section

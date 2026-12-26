@@ -1,6 +1,7 @@
 ---
 name: Locally Euclidean
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000122
 lean: TopologyByExample.LocalModels.Variable false X

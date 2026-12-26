@@ -902,8 +902,8 @@ def ComfortTrigosLcaHomeomorphicImpliesBohrHomeomorphic : Prop :=
 
 /-- Comfort's Question 2A.1: totally bounded abelian torsion group with no proper dense subgroup
 [van-mill-reed-1990-open-problems, Ch. 21, Question 2A.1, p. 326; Type A (ZFC)].
-Does there exist an infinite precompact (totally bounded) Hausdorff abelian torsion topological
-group whose weight equals its cardinality and which has no proper dense subgroup? -/
+For every infinite cardinal `κ`, does there exist a precompact Hausdorff abelian torsion topological
+group of cardinality and weight `κ` which has no proper dense subgroup? -/
 def ComfortPrecompactAbelianTorsionNoProperDenseSubgroup : Prop :=
   ∀ κ : Cardinal.{0}, ℵ₀ ≤ κ →
   ∃ (G : Type) (_ : CommGroup G) (_ : TopologicalSpace G),

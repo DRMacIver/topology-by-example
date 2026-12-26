@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2158
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MovingOff.op2158
+notes: >-
+  No. For the space X below, ONE has a winning strategy in the Banach-Mazur game on C_k(X)
+  but none in the moving-off game G₁(Ω*_∞, Γ*_∞). Let X be an infinite pseudocompact
+  Tychonoff space in which every countable set is closed and discrete; such spaces were
+  constructed by D. Shakhmatov (1986). The second player wins the moving-off game on X by
+  choosing pairwise disjoint sets, because compact subsets of X are finite. But the first
+  player wins the Banach-Mazur game on the continuous real functions on X with the
+  compact-open topology, by making the functions unbounded. The equivalences are theorems
+  of G. Gruenhage and D. K. Ma for locally compact spaces.
+points: 60

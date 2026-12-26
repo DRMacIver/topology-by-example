@@ -1,0 +1,13 @@
+problem_id: TBE-OP-7286
+resolution: proved
+date: '2026-12-23'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RecordedSpaceWitnesses.curated100Frontier7286
+notes: >-
+  The scattered rank space is perfectly normal and not realcompact. Its countable subsets are
+  closed, so its convergent sequences are eventually constant. The proof uses no hypothesis beyond
+  ZFC. The witness was already in the library. Not claimed as new.
+points: 30

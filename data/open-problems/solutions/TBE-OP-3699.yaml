@@ -1,0 +1,22 @@
+problem_id: TBE-OP-3699
+resolution: consistent
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DiamondLevels.op3699_of_diamond
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+notes: >-
+  Yes, under the diamond principle: there is a regular countably compact noncompact space
+  which is not orderable and is homeomorphic to each of its closed noncompact subspaces.
+  It is a separable, locally compact, scattered space on omega_1 x N in which the points
+  of rank alpha are those of {alpha} x N. The countable open sets of points of rank less
+  than alpha have partitions into compact open sets which are coherent modulo finite sets,
+  and diamond is used to make every closed noncompact set contain all points of rank at
+  least alpha for some alpha. The homeomorphisms are glued from homeomorphisms of compact
+  countable sets (Mazurkiewicz-Sierpinski) and the identity on the high ranks. This shows
+  that the statement is consistent with ZFC; whether ZFC alone proves it remains
+  unanswered here.
+points: 30

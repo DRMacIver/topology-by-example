@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3199
+resolution: consistent
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ClosedSeparablePFA.op3199
+forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+notes: >-
+  The Proper Forcing Axiom implies a positive answer, so a positive answer is consistent
+  relative to a supercompact cardinal. The axiom is used only through Todorčević's theorem
+  that regular spaces of countable spread are hereditarily Lindelöf. If all closed
+  subspaces of C_p(X) are separable, then C_p(X) has countable spread, and under the axiom
+  all finite powers of X are hereditarily Lindelöf. Hence C_p(C_p(X)), and with it L_p(X),
+  is hereditarily Lindelöf, so L_p(X) is perfectly normal. Positive answers under the
+  axiom SA were known to the source of the question. Whether a negative answer is
+  consistent is not settled here.
+points: 30

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-10725
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RigidSubset.op10725
+notes: >-
+  Yes. Let L be a rigid dense set of reals that contains the rationals and the range of a
+  strictly increasing left-continuous unbounded function with a jump at every rational
+  number, and take the final segments of L without a least element as open sets.
+  Homeomorphisms are order automorphisms, hence trivial. Two points are joined by an
+  injective path that runs through the range of the function, and L is directed without an
+  upper bound, so it is not a d-space. The space is T₀ but not T₁.
+points: 10

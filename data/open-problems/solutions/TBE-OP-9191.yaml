@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9191
+resolution: proved
+date: '2026-12-23'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RecordedSpaceWitnesses.curated100Frontier9191
+notes: >-
+  The scattered rank space with two fibres collapsed is perfectly normal, and its countable
+  subsets are closed, so its convergent sequences are eventually constant. It is T₁ and not
+  totally separated, so it is not zero-dimensional. The proof uses no hypothesis beyond ZFC. The
+  witness was already in the library. Not claimed as new.
+points: 10

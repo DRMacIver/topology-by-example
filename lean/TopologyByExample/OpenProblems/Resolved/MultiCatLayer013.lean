@@ -6,11 +6,9 @@ Authors: Lucas Wiman, David R. MacIver, Evgenii Pavlov, Deklan Webster
 -/
 module
 
-public import Mathlib.Order.FixedPoints
 public import Mathlib.Topology.Baire.BaireMeasurable
 public import Mathlib.Topology.ContinuousMap.T0Sierpinski
 public import Mathlib.Topology.Order
-public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import Mathlib.Topology.Separation.AlexandrovDiscrete
 import Mathlib.Topology.Algebra.Projectivization
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03
@@ -22,8 +20,10 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer025
 public import TopologyByExample.Theorems.EngelkingIntegration
+public import TopologyByExample.Theorems.FixedPointProducts
 public import TopologyByExample.Theorems.SparseTwin016
 public import TopologyByExample.Theorems.TightnessNetworkBounds
+import TopologyByExample.Theorems.TinyBundle013
 public import TopologyByExample.OpenProblems.Resolved.FrontierMinedNamedABC
 public import TopologyByExample.OpenProblems.Resolved.FrontierMinedNamedJKLM
 public import TopologyByExample.OpenProblems.Resolved.FrontierMinedNamedRS
@@ -109,21 +109,13 @@ section _Consolidated_002
 /-!
 # Fixed points on products with homotopy obstructions
 
-A retraction preserves asphericity and torsion freeness of the fundamental
-group. The arguments use the same homotopy constructions as the proofs for
-stick spaces in `Spaces.CWCompactLandmarks` and the retraction argument of
-`FiniteT0FullAsphericalCertRetract` in this library.
+The general results on the fixed point property and homogeneity of products are in
+`Theorems.FixedPointProducts`. A factor that is not aspherical, or has torsion in its
+fundamental group, gives a product with the same defect. For products with a power of
+the Sierpiński space a large index set gives the cardinality witnesses. Indexing by the
+open subsets of the ultrafilter space gives an embedding of βℕ.
 
-For products of two spaces with the fixed point property, it suffices for the
-second coordinate of a self-map to be constant on each copy of the first
-factor. This occurs for a path connected first factor and a totally path
-disconnected second factor. The corresponding argument for the Sierpiński
-factor uses specialization and the least fixed point of a monotone map. A
-large index set gives the cardinality witnesses. Indexing by the open subsets
-of the ultrafilter space gives an embedding of βℕ.
-
-The retraction proofs adapt arguments by Gemini and Claude under the direction of
-David R. MacIver. Codex (OpenAI GPT-6) wrote this file under the direction of
+Codex (OpenAI GPT-6) wrote this file under the direction of
 Evgenii Pavlov.
 -/
 
@@ -132,135 +124,6 @@ Evgenii Pavlov.
 open Set Topology
 
 namespace TopologyByExample.FixedPointProducts
-
-variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-
-/-- A retract of an aspherical space is aspherical. -/
-theorem aspherical_of_retract (s : C(X, Y)) (r : C(Y, X)) (h : ∀ x, r (s x) = x)
-    (ha : AsphericalSpace Y) : AsphericalSpace X := by
-  refine ⟨fun x n hn ↦ ⟨fun a b ↦ ?_⟩⟩
-  refine Quotient.inductionOn₂ a b fun p q ↦ ?_
-  let lift (g : GenLoop (Fin n) X x) : GenLoop (Fin n) Y (s x) :=
-    ⟨s.comp g.val, fun u hu ↦ congrArg s (g.property u hu)⟩
-  have he (g : GenLoop (Fin n) X x) : r.comp (lift g).val = g.val :=
-    ContinuousMap.ext fun t ↦ h (g t)
-  obtain ⟨H⟩ := Quotient.exact ((ha.out (s x) n hn).elim ⟦lift p⟧ ⟦lift q⟧)
-  exact Quotient.sound ⟨(H.compContinuousMap r).cast (he p) (he q)⟩
-
-/-- The maps induced by a section and its retraction split on each fundamental group. -/
-theorem fundamentalGroup_leftInverse (s : C(X, Y)) (r : C(Y, X))
-    (h : ∀ x, r (s x) = x) (x : X) :
-    Function.LeftInverse (FundamentalGroup.mapOfEq r (h x))
-      (FundamentalGroup.mapOfEq s (x := x) rfl) := by
-  intro g
-  rw [FundamentalGroup.mapOfEq_apply, FundamentalGroup.mapOfEq_apply]
-  rcases g with ⟨p⟩
-  refine Quotient.inductionOn p fun γ ↦ ?_
-  apply congrArg CategoryTheory.End.of
-  apply Quotient.sound
-  exact ⟨(Path.Homotopy.refl γ).cast (by ext t; exact (h (γ t)).symm) rfl⟩
-
-/-- Torsion freeness of the fundamental group passes to retracts. -/
-theorem torsionFree_of_retract (s : C(X, Y)) (r : C(Y, X)) (h : ∀ x, r (s x) = x)
-    (ht : TorsionFreeFundamentalGroupSpace Y) : TorsionFreeFundamentalGroupSpace X := by
-  refine ⟨fun x g n hn hg ↦ ?_⟩
-  apply (fundamentalGroup_leftInverse s r h x).injective
-  rw [map_one]
-  apply ht.out (s x) _ n hn
-  rw [← map_pow, hg, map_one]
-
-/-- Any nonaspherical first factor obstructs asphericity of the product. -/
-theorem not_aspherical_prod (h : ¬AsphericalSpace X) [Nonempty Y] :
-    ¬AsphericalSpace (X × Y) :=
-  let y := Classical.choice (inferInstance : Nonempty Y)
-  fun hp ↦ h (aspherical_of_retract ⟨fun x ↦ (x, y), continuous_id.prodMk continuous_const⟩
-    ⟨Prod.fst, continuous_fst⟩ (fun _ ↦ rfl) hp)
-
-/-- Fundamental group torsion in a factor persists in the product. -/
-theorem not_torsionFree_prod (h : ¬TorsionFreeFundamentalGroupSpace X) [Nonempty Y] :
-    ¬TorsionFreeFundamentalGroupSpace (X × Y) :=
-  let y := Classical.choice (inferInstance : Nonempty Y)
-  fun hp ↦ h (torsionFree_of_retract ⟨fun x ↦ (x, y), continuous_id.prodMk continuous_const⟩
-    ⟨Prod.fst, continuous_fst⟩ (fun _ ↦ rfl) hp)
-
-/-- In the product under consideration a continuous self-map descends to
-the space of path components by the second projection. -/
-theorem snd_eq [PathPreconnectedSpace X] [TotallyPathDisconnectedSpace Y]
-    {f : X × Y → X × Y} (hf : Continuous f) (x x' : X) (y : Y) :
-    (f (x, y)).2 = (f (x', y)).2 :=
-  TotallyPathDisconnectedSpace.eq_of_joined _ _
-    ((PathPreconnectedSpace.joined x x').map
-      (hf.snd.comp (continuous_id.prodMk continuous_const)))
-
-/-- Fix the second coordinate first, then restrict to its invariant fiber. -/
-theorem fixedPoint_prod [Nonempty X] [PathPreconnectedSpace X]
-    [TotallyPathDisconnectedSpace Y] (hx : FixedPointProperty X) (hy : FixedPointProperty Y) :
-    FixedPointProperty (X × Y) := by
-  refine ⟨fun f hf ↦ ?_⟩
-  let x₀ := Classical.choice (inferInstance : Nonempty X)
-  obtain ⟨y, hy'⟩ := hy.out (fun y ↦ (f (x₀, y)).2)
-    (hf.snd.comp (continuous_const.prodMk continuous_id))
-  obtain ⟨x, hx'⟩ := hx.out (fun x ↦ (f (x, y)).1)
-    (hf.fst.comp (continuous_id.prodMk continuous_const))
-  exact ⟨(x, y), Prod.ext hx' ((snd_eq hf x x₀ y).trans hy')⟩
-
-/-- Rigidity of the second factor forces every homeomorphism of the product
-to preserve its second coordinate. -/
-theorem snd_homeomorph [PathPreconnectedSpace X] [TotallyPathDisconnectedSpace Y]
-    (hr : RigidSpace Y) (e : X × Y ≃ₜ X × Y) (x : X) (y : Y) : (e (x, y)).2 = y := by
-  let g : Y ≃ₜ Y := {
-    toFun := fun z ↦ (e (x, z)).2
-    invFun := fun z ↦ (e.symm (x, z)).2
-    left_inv := fun z ↦ (snd_eq e.symm.continuous x (e (x, z)).1 (e (x, z)).2).trans
-      (congrArg Prod.snd (e.symm_apply_apply (x, z)))
-    right_inv := fun z ↦ (snd_eq e.continuous x (e.symm (x, z)).1 (e.symm (x, z)).2).trans
-      (congrArg Prod.snd (e.apply_symm_apply (x, z)))
-    continuous_toFun := e.continuous.snd.comp (continuous_const.prodMk continuous_id)
-    continuous_invFun := e.symm.continuous.snd.comp (continuous_const.prodMk continuous_id) }
-  exact DFunLike.congr_fun (hr.out g) y
-
-/-- Distinct path components of the product cannot be interchanged. -/
-theorem not_homogeneous_prod [Nonempty X] [PathPreconnectedSpace X] [Nontrivial Y]
-    [TotallyPathDisconnectedSpace Y] (hr : RigidSpace Y) : ¬HomogeneousSpace (X × Y) := by
-  intro h
-  let x := Classical.choice (inferInstance : Nonempty X)
-  obtain ⟨y, z, hyz⟩ := exists_pair_ne Y
-  obtain ⟨e, he⟩ := h.out (x, y) (x, z)
-  exact hyz ((snd_homeomorph hr e x y).symm.trans (congrArg Prod.snd he))
-
-/-- Specialization on a Sierpiński power is reverse pointwise implication. -/
-theorem power_specializes {ι : Type*} {u v : ι → Prop} : u ⤳ v ↔ v ≤ u :=
-  specializes_pi.trans (forall_congr' fun _ ↦ Topology.IsUpperSet.specializes_iff_le)
-
-/-- Every continuous map of a power of the Sierpiński space is monotone
-for the pointwise order, so its least fixed point supplies a witness. -/
-theorem fixedPoint_sierpinski (ι : Type*) : FixedPointProperty (ι → Prop) := by
-  refine ⟨fun f hf ↦ ?_⟩
-  let g : (ι → Prop) →o (ι → Prop) := ⟨f, fun _ _ hu ↦
-    power_specializes.mp ((power_specializes.mpr hu).map hf)⟩
-  exact ⟨g.lfp, g.map_lfp⟩
-
-/-- The top element specializes to every point of a Sierpiński power. The
-first coordinate of a self-map is constant on each such fiber when the
-first factor is T₁. -/
-theorem fixedPoint_prod_sierpinski [T1Space X] (ι : Type*) (h : FixedPointProperty X) :
-    FixedPointProperty (X × (ι → Prop)) := by
-  refine ⟨fun f hf ↦ ?_⟩
-  obtain ⟨x, hx⟩ := h.out (fun x ↦ (f (x, ⊤)).1)
-    (hf.fst.comp (continuous_id.prodMk continuous_const))
-  obtain ⟨z, hz⟩ := (fixedPoint_sierpinski ι).out (fun z ↦ (f (x, z)).2)
-    (hf.snd.comp (continuous_const.prodMk continuous_id))
-  have hs : ⊤ ⤳ z := power_specializes.mpr le_top
-  have he := hs.map (hf.fst.comp (continuous_const (y := x) |>.prodMk continuous_id))
-  exact ⟨(x, z), Prod.ext (he.eq.symm.trans hx) hz⟩
-
-/-- Distinct comparable points in one fiber disprove the T₁ property. -/
-theorem not_t1_prod_sierpinski [Nonempty X] (ι : Type*) [Nonempty ι] :
-    ¬T1Space (X × (ι → Prop)) := by
-  intro _
-  let x := Classical.choice (inferInstance : Nonempty X)
-  have hs : (⊤ : ι → Prop) ⤳ ⊥ := power_specializes.mpr le_top
-  exact top_ne_bot (congrArg Prod.snd ((specializes_refl x).prod hs).eq)
 
 open TopologicalSpace ColumnRefinement
 
@@ -306,6 +169,8 @@ private theorem column_factor :
     p.pseudocompactSpace p.anticompact p.meagre p.not_countablyTight p.not_semiregular
     p.not_weightAtMostContinuum p.not_lindelof p.not_countablyMetacompact p.not_ccc,
     p.fixedPointProperty, p.rigidSpace, not_locallyConnected p ht⟩
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 private theorem slice (x : X) [T1Space X] : IsClosedEmbedding (Prod.mk x : Y → X × Y) := by
   refine ⟨isEmbedding_prodMkRight x, ?_⟩
@@ -397,8 +262,8 @@ private theorem product_properties
   refine ⟨RealProjectivePlane × A, inferInstance, ?_⟩
   refine {
     fixed := fixedPoint_prod PolishSpaces.realProjectivePlane_fixedPointProperty fixed
-    asph := not_aspherical_prod ha
-    torsion := not_torsionFree_prod ht
+    asph := not_asphericalSpace_prod_left ha
+    torsion := not_torsionFreeFundamentalGroupSpace_prod_left ht
     hausdorff := inferInstance
     nonempty := inferInstance
     homogeneous := not_homogeneous_prod rigid
@@ -579,29 +444,32 @@ theorem op7994 : Curated100Frontier7994 := by
 
 /-- TBE-OP-8016. Fixed-point property, not KC, fundamental group with torsion. -/
 theorem op8016 : Curated100Frontier8016 := by
-  exact ⟨S, inferInstance, sierpinski_fixed, sierpinski_not_kc, not_torsionFree_prod ht⟩
+  exact ⟨S, inferInstance, sierpinski_fixed, sierpinski_not_kc,
+    not_torsionFreeFundamentalGroupSpace_prod_left ht⟩
 
 /-- TBE-OP-8020. Fixed-point property, not aspherical, not KC. -/
 theorem op8020 : Curated100Frontier8020 := by
-  exact ⟨S, inferInstance, sierpinski_fixed, not_aspherical_prod ha, sierpinski_not_kc⟩
+  exact ⟨S, inferInstance, sierpinski_fixed, not_asphericalSpace_prod_left ha, sierpinski_not_kc⟩
 
 /-- TBE-OP-8028. Fixed-point property, not KC square, fundamental group with torsion. -/
 theorem op8028 : Curated100Frontier8028 := by
-  exact ⟨S, inferInstance, sierpinski_fixed, sierpinski_not_square, not_torsionFree_prod ht⟩
+  exact ⟨S, inferInstance, sierpinski_fixed, sierpinski_not_square,
+    not_torsionFreeFundamentalGroupSpace_prod_left ht⟩
 
 /-- TBE-OP-8031. Fixed-point property, not aspherical, not KC square. -/
 theorem op8031 : Curated100Frontier8031 := by
-  exact ⟨S, inferInstance, sierpinski_fixed, not_aspherical_prod ha, sierpinski_not_square⟩
+  exact ⟨S, inferInstance, sierpinski_fixed,
+    not_asphericalSpace_prod_left ha, sierpinski_not_square⟩
 
 /-- TBE-OP-8037. Fixed-point property, not Hausdorff, fundamental group with torsion. -/
 theorem op8037 : Curated100Frontier8037 := by
   exact ⟨S, inferInstance, sierpinski_fixed,
-    fun _ ↦ sierpinski_not_t1 inferInstance, not_torsionFree_prod ht⟩
+    fun _ ↦ sierpinski_not_t1 inferInstance, not_torsionFreeFundamentalGroupSpace_prod_left ht⟩
 
 /-- TBE-OP-8040. Fixed-point property, not aspherical, not Hausdorff. -/
 theorem op8040 : Curated100Frontier8040 := by
   exact ⟨S, inferInstance, sierpinski_fixed,
-    not_aspherical_prod ha, fun _ ↦ sierpinski_not_t1 inferInstance⟩
+    not_asphericalSpace_prod_left ha, fun _ ↦ sierpinski_not_t1 inferInstance⟩
 
 /-- TBE-OP-8041. Fixed-point property, not aspherical, not completely regular. -/
 theorem op8041 : Curated100Frontier8041 := by
@@ -617,12 +485,12 @@ theorem op8045 : Curated100Frontier8045 := by
 /-- TBE-OP-8054. Fixed-point property, fundamental group with torsion, not Urysohn. -/
 theorem op8054 : Curated100Frontier8054 := by
   exact ⟨S, inferInstance, sierpinski_fixed,
-    not_torsionFree_prod ht, fun _ ↦ sierpinski_not_t1 inferInstance⟩
+    not_torsionFreeFundamentalGroupSpace_prod_left ht, fun _ ↦ sierpinski_not_t1 inferInstance⟩
 
 /-- TBE-OP-8058. Fixed-point property, not aspherical, not Urysohn. -/
 theorem op8058 : Curated100Frontier8058 := by
   exact ⟨S, inferInstance, sierpinski_fixed,
-    not_aspherical_prod ha, fun _ ↦ sierpinski_not_t1 inferInstance⟩
+    not_asphericalSpace_prod_left ha, fun _ ↦ sierpinski_not_t1 inferInstance⟩
 
 /-- TBE-OP-8091. Fixed-point property, not aspherical, not dyadic. -/
 theorem op8091 : Curated100Frontier8091 := by
@@ -668,39 +536,42 @@ theorem op8249 : Curated100Frontier8249 := by
 torsion. -/
 theorem op8255 : Curated100Frontier8255 := by
   exact ⟨S, inferInstance, sierpinski_fixed,
-    fun _ ↦ sierpinski_not_t1 inferInstance, not_torsionFree_prod ht⟩
+    fun _ ↦ sierpinski_not_t1 inferInstance, not_torsionFreeFundamentalGroupSpace_prod_left ht⟩
 
 /-- TBE-OP-8258. Fixed-point property, not aspherical, not functionally Hausdorff. -/
 theorem op8258 : Curated100Frontier8258 := by
   exact ⟨S, inferInstance, sierpinski_fixed,
-    not_aspherical_prod ha, fun _ ↦ sierpinski_not_t1 inferInstance⟩
+    not_asphericalSpace_prod_left ha, fun _ ↦ sierpinski_not_t1 inferInstance⟩
 
 /-- TBE-OP-8359. Fixed-point property, not T₁, fundamental group with torsion. -/
 theorem op8359 : Curated100Frontier8359 := by
-  exact ⟨S, inferInstance, sierpinski_fixed, sierpinski_not_t1, not_torsionFree_prod ht⟩
+  exact ⟨S, inferInstance, sierpinski_fixed, sierpinski_not_t1,
+    not_torsionFreeFundamentalGroupSpace_prod_left ht⟩
 
 /-- TBE-OP-8363. Fixed-point property, not aspherical, not T₁. -/
 theorem op8363 : Curated100Frontier8363 := by
-  exact ⟨S, inferInstance, sierpinski_fixed, not_aspherical_prod ha, sierpinski_not_t1⟩
+  exact ⟨S, inferInstance, sierpinski_fixed, not_asphericalSpace_prod_left ha, sierpinski_not_t1⟩
 
 /-- TBE-OP-8370. Fixed-point property, fundamental group with torsion, nonunique sequential
 limits. -/
 theorem op8370 : Curated100Frontier8370 := by
-  exact ⟨S, inferInstance, sierpinski_fixed, not_torsionFree_prod ht, sierpinski_not_unique⟩
+  exact ⟨S, inferInstance, sierpinski_fixed,
+    not_torsionFreeFundamentalGroupSpace_prod_left ht, sierpinski_not_unique⟩
 
 /-- TBE-OP-8372. Fixed-point property, not aspherical, nonunique sequential limits. -/
 theorem op8372 : Curated100Frontier8372 := by
-  exact ⟨S, inferInstance, sierpinski_fixed, not_aspherical_prod ha, sierpinski_not_unique⟩
+  exact ⟨S, inferInstance, sierpinski_fixed,
+    not_asphericalSpace_prod_left ha, sierpinski_not_unique⟩
 
 /-- TBE-OP-8574. Fixed-point property, not submetrizable, fundamental group with torsion. -/
 theorem op8574 : Curated100Frontier8574 := by
   exact ⟨S, inferInstance, sierpinski_fixed,
-    fun _ ↦ sierpinski_not_t1 inferInstance, not_torsionFree_prod ht⟩
+    fun _ ↦ sierpinski_not_t1 inferInstance, not_torsionFreeFundamentalGroupSpace_prod_left ht⟩
 
 /-- TBE-OP-8578. Fixed-point property, not aspherical, not submetrizable. -/
 theorem op8578 : Curated100Frontier8578 := by
   exact ⟨S, inferInstance, sierpinski_fixed,
-    not_aspherical_prod ha, fun _ ↦ sierpinski_not_t1 inferInstance⟩
+    not_asphericalSpace_prod_left ha, fun _ ↦ sierpinski_not_t1 inferInstance⟩
 
 /-- TBE-OP-8579. Fixed-point property, not aspherical, not compact. -/
 theorem op8579 : Curated100Frontier8579 := by
@@ -715,11 +586,12 @@ theorem op8583 : Curated100Frontier8583 := by
 /-- TBE-OP-8701. Contains a copy of $\beta\mathbb{N}$, fixed-point property, fundamental group
 with torsion. -/
 theorem op8701 : Curated100Frontier8701 := by
-  exact ⟨B, inferInstance, beta_contains, beta_fixed, not_torsionFree_prod ht⟩
+  exact ⟨B, inferInstance, beta_contains, beta_fixed,
+    not_torsionFreeFundamentalGroupSpace_prod_left ht⟩
 
 /-- TBE-OP-8704. Contains a copy of $\beta\mathbb{N}$, fixed-point property, not aspherical. -/
 theorem op8704 : Curated100Frontier8704 := by
-  exact ⟨B, inferInstance, beta_contains, beta_fixed, not_aspherical_prod ha⟩
+  exact ⟨B, inferInstance, beta_contains, beta_fixed, not_asphericalSpace_prod_left ha⟩
 
 /-- TBE-OP-8752. Fixed-point property, not aspherical, not countably paracompact. -/
 theorem op8752 : Curated100Frontier8752 := by
@@ -1093,7 +965,7 @@ theorem op10611 : Curated100Frontier10611 := by
 /-- TBE-OP-10612. Fixed-point property, not aspherical, cardinality above $2^{\mathfrak{c}}$.
 -/
 theorem op10612 : Curated100Frontier10612 := by
-  exact ⟨S, inferInstance, sierpinski_fixed, not_aspherical_prod ha, large⟩
+  exact ⟨S, inferInstance, sierpinski_fixed, not_asphericalSpace_prod_left ha, large⟩
 
 /-- TBE-OP-10613. Fixed-point property, not aspherical, not core-compact. -/
 theorem op10613 : Curated100Frontier10613 := by
@@ -1103,7 +975,8 @@ theorem op10613 : Curated100Frontier10613 := by
 /-- TBE-OP-10621. Fixed-point property, cardinality above $2^{\mathfrak{c}}$, fundamental group
 with torsion. -/
 theorem op10621 : Curated100Frontier10621 := by
-  exact ⟨S, inferInstance, sierpinski_fixed, large, not_torsionFree_prod ht⟩
+  exact ⟨S, inferInstance, sierpinski_fixed, large,
+    not_torsionFreeFundamentalGroupSpace_prod_left ht⟩
 
 /-- TBE-OP-10631. Fixed-point property, not core-compact, fundamental group with torsion. -/
 theorem op10631 : Curated100Frontier10631 := by
@@ -1123,12 +996,13 @@ theorem op10681 : Curated100Frontier10681 := by
 /-- TBE-OP-10768. Fixed-point property, not aspherical, cardinality different from
 $\mathfrak{c}$. -/
 theorem op10768 : Curated100Frontier10768 := by
-  exact ⟨S, inferInstance, sierpinski_fixed, not_aspherical_prod ha, not_continuum⟩
+  exact ⟨S, inferInstance, sierpinski_fixed, not_asphericalSpace_prod_left ha, not_continuum⟩
 
 /-- TBE-OP-10773. Fixed-point property, cardinality different from $\mathfrak{c}$, fundamental
 group with torsion. -/
 theorem op10773 : Curated100Frontier10773 := by
-  exact ⟨S, inferInstance, sierpinski_fixed, not_continuum, not_torsionFree_prod ht⟩
+  exact ⟨S, inferInstance, sierpinski_fixed, not_continuum,
+    not_torsionFreeFundamentalGroupSpace_prod_left ht⟩
 
 /-- TBE-OP-10851. Fixed-point property, fundamental group with torsion, weight above
 $\mathfrak{c}$. -/

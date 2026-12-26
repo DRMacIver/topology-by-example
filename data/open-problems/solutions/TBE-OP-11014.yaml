@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11014
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LineLimits.op11014
+notes: >-
+  Yes. The space is a Tychonoff space. It has the rational points of the plane as isolated
+  points, one further point on every horizontal line of irrational height, to which a
+  finite or infinite sequence of rational points converges, and two end points, whose
+  neighbourhoods contain all points far enough to the left and to the right, respectively.
+  The sequences are chosen such that every partition of the rational points which
+  separates the two ends splits one of the sequences into two infinite parts. So no clopen
+  set separates the two ends. The space maps injectively and continuously to the plane, so
+  it is realcompact.
+points: 10

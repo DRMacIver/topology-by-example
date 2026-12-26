@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11543
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OnePointGraphs.op11543
+notes: >-
+  The space is the one-point compactification of a connected, uniquely homogeneous graph
+  over the field with two elements whose homeomorphism group is Boolean and not a
+  topological group in the compact-open topology. It is a compact connected T₁ space. A
+  local compactness argument shows that no homeomorphism moves the point at infinity, so the
+  homeomorphisms are exactly the extensions of those of the graph.
+points: 10

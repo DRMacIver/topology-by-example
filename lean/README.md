@@ -4018,3 +4018,13 @@ construction or its results.
 - `Theorems/ScatteredClosedRetracts`: closed retracts in scattered locally compact spaces.
 - `Theorems/SectionCompactTests`: compact generation and extensions by isolated points.
 - `Theorems/SectionGames`: selection games and extensions by isolated points.
+
+General results extracted from solutions of open problems:
+
+- `Theorems/BoundedFunctionRFactorizable`: groups of bounded functions with the pointwise topology are ℝ-factorizable.
+- `Theorems/CdhMetrizable`: second countable, countable dense homogeneous spaces are metrizable.
+- `Theorems/FixedPointProducts`: the fixed point property and homogeneity of products.
+- `Theorems/FreeGroupCountableCompactness`: countable compactness is determined by the free topological group.
+- `Theorems/LineCircleSubgroups`: a Hausdorff group containing the line and the circle contains a closed square.
+- `Theorems/RaikovCompleteAbelian`: complete abelian topological groups are closed in every Hausdorff group.
+- `Theorems/StoneCechDimension`: the Stone–Čech compactification of a normal space keeps the covering dimension bound.

@@ -1664,7 +1664,7 @@ def _plan_remaining_waves(
                         if sw in rejoin_map:
                             cur_workers.append(sw)
                             cur_speeds.append(sw_sp)
-                        elif est_fin + 25.0 <= t_start:
+                        elif wi == 6 and est_fin + 25.0 <= t_start:
                             rejoin_map[sw] = wi
                             cur_workers.append(sw)
                             # Give a rejoining silo worker ~17% headroom on its first wave to

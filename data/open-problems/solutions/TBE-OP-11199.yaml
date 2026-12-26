@@ -1,0 +1,19 @@
+problem_id: TBE-OP-11199
+resolution: consistent
+side: consistent_not
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NovakPseudocharacter.not_op11199
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.NovakPseudocharacter.hypothesisConsistent
+notes: >-
+  Under the diamond principle there is a ladder system in which every uncountable subset of
+  ω₁ contains a whole ladder. Distinct ultrafilters that follow the ladders, and one
+  ultrafilter p in the closure of the points on every ladder, can be selected in Novák's
+  construction. If p were the intersection of countably many open sets, then one of their
+  complements would contain a whole ladder and hence p. So p is not a G_δ point of the
+  countable modification, and the statement fails. Whether the statement itself is
+  consistent is not decided here.
+points: 90

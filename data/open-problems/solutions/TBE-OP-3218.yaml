@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3218
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.KOmega.op3218
+notes: >-
+  There are two countable spaces, each with one point that is not isolated, whose function
+  spaces are uniformly homeomorphic. One of them is a sequential fan, which is a k_ω-space,
+  and the other one is not a k-space. The uniform homeomorphism is obtained by soft
+  thresholding of null sequences onto sparse vectors. The question is due to A. V.
+  Arhangel'skii.
+points: 60

@@ -1,6 +1,7 @@
 ---
 name: Embeddable in Euclidean space
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000184
 lean: TopologyByExample.EuclideanEmbeddable X

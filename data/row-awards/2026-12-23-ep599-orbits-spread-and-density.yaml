@@ -1,0 +1,18 @@
+id: 2026-12-23-ep599-orbits-spread-and-density
+date: "2026-12-23"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-23-1801-14122ecb9
+head_snapshot: 2026-12-23-1824-a92906766
+delta_bits_mature: 0.132578
+points: 397
+commit: a92906766
+notes: >-
+  Evgenii Pavlov directed the countable-spread bounds in #1736 and #1737, the
+  weight transfer and implication in #1738, and the orbit implications and
+  Kolmogorov quotient transfers in #1739. These supplied all changes to the
+  counting inputs between the two measurements. The other work in the interval
+  changed notes and tools only.

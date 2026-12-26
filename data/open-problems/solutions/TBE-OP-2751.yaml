@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2751
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ClosedSeparable.op2751
+notes: >-
+  If all closed subspaces of C_p(X) are separable, then every open subset of X is a
+  countable union of cozero sets, so X is normal. By Tietze's theorem C_p(Y) is then a
+  continuous image of C_p(X) for every closed subspace Y of X, and continuous images inherit
+  the property. The question is from V. V. Tkachuk's Cp-Theory Problem Book.
+points: 60

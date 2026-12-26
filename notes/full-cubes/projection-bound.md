@@ -1,4 +1,8 @@
-# The upper bound of 42 is exact for the recorded theorems
+# The upper bound of 42 is exact for the theorems at `fcbacb6c9`
+
+*Theorems added since then [rule out all thirteen saved 42-sets](lowering-the-bound.md).
+The search has not been rerun with them. The bound is still 42, but it is no longer known to be
+exact for the current theorems. "Present" and "recorded" below refer to `fcbacb6c9`.*
 
 **No further SAT calculation with the present theorems can lower the bound of 42.**
 There are sets of 42 properties on which every sign pattern is consistent

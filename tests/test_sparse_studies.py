@@ -576,7 +576,7 @@ def test_solution_witness_roundtrip_and_site(tmp_path, monkeypatch):
     facts = [('alpha', False), ('beta', False), ('gamma', True)]
     from types import SimpleNamespace
 
-    record = SimpleNamespace(resolution='proved', lean_declaration='Example.result')
+    record = SimpleNamespace(resolution='proved', side='proved', lean_declaration='Example.result')
     monkeypatch.setattr(reconstruction, 'catalogue_rows',
                         lambda c: ({'TBE-OP-0001': facts}, {'TBE-OP-0001': record}))
     monkeypatch.setattr(reconstruction, 'solution_module', lambda d: 'Example')
@@ -637,7 +637,8 @@ def test_solution_replay_reads_catalogue_once_per_batch(tmp_path, monkeypatch):
     def read_catalogue(content):
         reads.append(content)
         rows = {key: sparse.solution_literals(s.properties, pattern) for key, pattern in patterns.items()}
-        return rows, {key: SimpleNamespace(resolution="proved", lean_declaration="Example.result")
+        return rows, {key: SimpleNamespace(resolution="proved", side="proved",
+                                           lean_declaration="Example.result")
                       for key in patterns}
 
     monkeypatch.setattr(reconstruction, "catalogue_rows", read_catalogue)
@@ -664,7 +665,8 @@ def test_compose_proved_carriers_without_leaking_facts(tmp_path, monkeypatch):
     from topology_by_example.study_replay import replay
 
     root, c, _, _ = fixture(tmp_path, monkeypatch, allow_unresolved=True)
-    records = {key: SimpleNamespace(resolution="proved", lean_declaration="Example.result")
+    records = {key: SimpleNamespace(resolution="proved", side="proved",
+                                    lean_declaration="Example.result")
                for key in ["TBE-OP-0001", "TBE-OP-0002"]}
     rows = {"TBE-OP-0001": [("gamma", False)], "TBE-OP-0002": [("beta", False)]}
     monkeypatch.setattr(reconstruction, "catalogue_rows", lambda _: (rows, records))
@@ -683,12 +685,15 @@ def test_compose_proved_carriers_without_leaking_facts(tmp_path, monkeypatch):
     result = build_site(tmp_path / "site", root, SiteConfig(strict=True), with_sources=False)
     page = (result.out / "monographs/toy.html").read_text()
     assert all(key in page for key in records)
-    records["TBE-OP-0001"].resolution = "disproved"
+    # A known theorem that proves the statement is as good a witness as a new proof.
+    records["TBE-OP-0001"].resolution = "literature_resolution"
+    assert replay(c, s).unconditional == {0}
+    records["TBE-OP-0001"].side = "disproved"
     with pytest.raises(ValueError, match="not a proved single-carrier"):
         list(compound_rows(c))
     with pytest.raises(ValueError, match="not a proved single-carrier"):
         replay(c, s)
-    records["TBE-OP-0001"].resolution = "proved"
+    records["TBE-OP-0001"].side = "proved"
     rows["TBE-OP-0001"].clear()
     with pytest.raises(ValueError, match="unknown property"):
         replay(c, s)

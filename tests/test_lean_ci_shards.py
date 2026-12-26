@@ -115,19 +115,21 @@ def _run_live_rebalance(tmp_path: Path):
     return init_plan, speeds, out1_text, out2_text, p1, p3
 
 
-def _run_dual_silos(tmp_path: Path):
+_SILO_MIXED_SPEEDS = [
+    0.74, 0.76, 0.78, 0.80, 0.81, 0.82, 0.83, 0.84, 0.85, 0.86, 0.87, 0.88,
+    1.54, 1.56, 1.58, 1.60, 1.62,
+]
+# With only fast machines the HSFormal silo always finishes well before Wave 6.
+_SILO_FAST_SPEEDS = [0.85] * 17
+
+
+def _run_dual_silos(tmp_path: Path, speeds: list[float]):
     shards = _load_shards_module()
     lean_dir = REPO_ROOT / "lean"
     plan_path = tmp_path / "plan.json"
     init_plan = _live_plan(shards, lean_dir)
     plan_path.write_text(json.dumps(init_plan), encoding="utf-8")
 
-    # At the present size of the library the slow machines would finish the heavy silo too late,
-    # so it goes to a fast one, which finishes early and rejoins the waves.
-    speeds = [
-        0.74, 0.76, 0.78, 0.80, 0.81, 0.82, 0.83, 0.84, 0.85, 0.86, 0.87, 0.88,
-        1.88, 1.90, 1.92, 1.94, 1.96,
-    ]
     build_dir = tmp_path / "build"
     speeds_dir = build_dir / "_ci_speeds"
     speeds_dir.mkdir(parents=True)
@@ -157,6 +159,15 @@ def _run_dual_silos(tmp_path: Path):
     out2_b = tmp_path / "r2_b.json"
     p2_b = shards.rebalance_plan(out1, lean_dir, build_dir, out2_b, after_wave=2, _graph=live_graph)
     return init_plan, out0, p0, p1, out2, p2, p2_b
+
+
+def _run_both_silo_cases(tmp_path: Path):
+    runs = {}
+    for name, speeds in (("mixed", _SILO_MIXED_SPEEDS), ("fast", _SILO_FAST_SPEEDS)):
+        case_dir = tmp_path / name
+        case_dir.mkdir()
+        runs[name] = _run_dual_silos(case_dir, speeds)
+    return runs
 
 
 def _run_warm_rebuild(tmp_path: Path):
@@ -414,7 +425,7 @@ def _heavy_shard_runs(tmp_path_factory):
             _live_plan_17_workers()
             futs["plan19"] = pool.submit(shards.compute_plan, lean_dir, workers=19, max_waves=9)
             futs["rebal"] = pool.submit(_run_live_rebalance, dirs["rebal"])
-            futs["silos"] = pool.submit(_run_dual_silos, dirs["silos"])
+            futs["silos"] = pool.submit(_run_both_silo_cases, dirs["silos"])
             return {k: f.result() for k, f in futs.items()}
 
     # Launch the two live hash-seed subprocesses immediately (zero threads in parent -> fork-safe)
@@ -430,7 +441,7 @@ def _heavy_shard_runs(tmp_path_factory):
         with ThreadPoolExecutor(max_workers=2) as subpool:
             f_warm = subpool.submit(_run_warm_rebuild, dirs["warm"])
             f_syn = subpool.submit(_run_synthetic_hashseed, dirs["syn"])
-            silos = _run_dual_silos(dirs["silos"])
+            silos = _run_both_silo_cases(dirs["silos"])
             return silos, f_warm.result(), f_syn.result()
 
     forked = _fork_shard_tasks({
@@ -916,9 +927,10 @@ def test_pack_and_unpack_wave_roundtrip(tmp_path: Path):
     assert not dl_dir.exists()
 
 
-def test_dual_silos_persist_across_rebalances(_heavy_shard_runs, capsys):
+@pytest.mark.parametrize("case", ["mixed", "fast"])
+def test_dual_silos_persist_across_rebalances(_heavy_shard_runs, capsys, case):
     shards = _load_shards_module()
-    init_plan, out0, p0, p1, out2, p2, p2_b = _heavy_shard_runs["silos"]
+    init_plan, out0, p0, p1, out2, p2, p2_b = _heavy_shard_runs["silos"][case]
     assert len(init_plan["silos"]) == 2
     assert len(p0["silos"]) == 2
     silo_workers = [s["worker"] for s in p0["silos"]]
@@ -941,11 +953,22 @@ def test_dual_silos_persist_across_rebalances(_heavy_shard_runs, capsys):
     assert [s["shard_id"] for s in p1["silos"]] == silo_sids
     assert [set(p1["shards"][sid]["upload_modules"]) for sid in silo_sids] == silo_mod_sets
 
-    # Wave 2 rebalance schedules HSFormal to rejoin at wave >= 6 deterministically.
+    # HSFormal rejoins at Wave 6 exactly when its worker is expected to be done by then. Which
+    # machine gets the silo, and so whether that happens, depends on the size of the library when
+    # the speeds are mixed; with only fast machines it always happens. Vaught never rejoins.
     rejoined = {s["worker"]: s["rejoin_wave"] for s in p2["silos"] if s.get("rejoin_wave")}
-    assert set(rejoined) == {silo_workers[0]}
+    assert rejoined in ({}, {silo_workers[0]: 6})
+    wave6_start = sum(
+        max(p2["shards"][sid]["est_wall_s"] for sid in p2["waves"][wi]) + shards.SYNC_OVERHEAD_S
+        for wi in range(1, 6)
+    )
+    slack = wave6_start - (p2["silos"][0]["est_wall_s"] * 0.90 + 25.0)
+    if abs(slack) > 2.0:  # the plan's estimates are rounded
+        assert bool(rejoined) == (slack > 0)
+    if case == "fast":
+        assert rejoined == {silo_workers[0]: 6}
     for w, rw in rejoined.items():
-        assert 6 <= rw < p2["num_waves"]
+        assert rw == 6
         assert shards.main(["worker-rejoin-wave", "--plan", str(out2), "--worker", w]) == 0
         assert int(capsys.readouterr().out.strip()) == rw
         if rw < p2["num_waves"]:
