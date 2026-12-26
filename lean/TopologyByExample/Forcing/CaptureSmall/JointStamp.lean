@@ -49,6 +49,17 @@ def Stamped (V : Set ZFSet.{u}) (N : Device.{u}) (S B D Ω w q J U T : ZFSet.{u}
 def Signed (V : Set ZFSet.{u}) (N : Device.{u}) (S B D Ω w q J U : ZFSet.{u}) :=
   ∃ T ∈ V, Stamped V N S B D Ω w q J U T
 
+/-- The pool named in a row already belongs to the smaller model. Thus a
+certificate for the same tests and height still works in the larger model. -/
+theorem Signed.mono {W : Set ZFSet.{u}} (h : Signed V N S B D (aleph1In V) w q J U)
+    (hv : V ⊆ W) (hj : J ∈ V) : Signed W N S B D (aleph1In V) w q J U := by
+  obtain ⟨T, ht, A, ha, r, hr, s, hs, E, he, Q, hQ, c, hc, b, hb, e,
+    a, i, d, f, g, v, u, t, club, rows⟩ := h
+  refine ⟨T, hv ht, A, hv ha, r, hv hr, s, hv hs, E, hv he, Q, hv hQ, c, hv hc, b, hv hb,
+    e, a, i, d, f, g, v, u, t, club, ?_⟩
+  intro δ hδ k hk Z hz Y _ hY
+  exact rows δ hδ k hk Z hz Y (Levels.row_pool hj (club.1 hδ) hY) hY
+
 theorem joint_arrays {s t : ∀ (V : Set ZFSet.{u}) [TransitiveModel V],
     (ℕ → ZFSet.{u}) → ZFSet.{u}} (hs : Term s) (ht : Term t) :
     Term fun V _ ρ ↦ arraysOn (s V ρ) (t V ρ) (s V ρ) := by

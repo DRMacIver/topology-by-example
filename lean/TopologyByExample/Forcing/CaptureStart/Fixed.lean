@@ -48,6 +48,9 @@ theorem graph_countable (hi : I ∈ V) (hc : IsCountableIn V I) (hf : f ∈ V)
 
 namespace FixedCounts
 
+/-- No change of the underlying model. -/
+theorem refl (V : Set ZFSet.{u}) : FixedCounts V V := ⟨Set.Subset.rfl, fun _ _ _ h _ _ ↦ h⟩
+
 variable (h : FixedCounts V W)
 include h
 

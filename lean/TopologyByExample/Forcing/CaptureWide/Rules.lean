@@ -43,7 +43,25 @@ variable {M : CTM.{u}} {A : Requirement.{u}} {R : FanTask.{u}}
   (t : LocalizedSequence hg (isOrdinal_aleph2In.mem hi) (step A) (rows M)
     (parameters (domain M.carrier) d Z) X f)
 
-include s hc hd
+include s hd
+
+/-- In a smaller preparation the test refers to the slot of the calendar
+computed there. Unpack it before comparing with a larger preparation. -/
+theorem slot_test :
+    let V := (M.extend _ hg).carrier
+    let g := genericSet (prep (trans aleph2In_mem hi) true) G
+    let r := slot t.iter.poset (domain M.carrier) d i g
+    Name t.iter.poset r ∧ ∀ y,
+      (step A).test V y (parameters (domain M.carrier) d Z) f g ↔
+        PresentsRow A t.iter.poset Z i r y := by
+  have h := fixed_closed (chain_prep (trans aleph2In_mem hi)) hg
+  have hg' := genericSet_mem_genericExtension _ hg.toIsFilter
+  have ht := h.sub domain.mem
+  have hd' := h.sub hd
+  exact ⟨⟨slot_mem _ ht hd' t.iter.mem hg', slot_isName _ _ _ _ _⟩, fun _ ↦
+    step_iff A t.iter (dom_eq_of_isFunc t.fn) rfl rfl ht hd' (h.sub s.parameter) hg'⟩
+
+include hc
 
 /-- The two obligations at the actual cut where the test is evaluated. -/
 theorem atCut :
@@ -56,15 +74,7 @@ theorem atCut :
       ∀ y ∈ V, y ⊆ rows M → (step A).test V y z f g →
         VerifiedRow t.iter X y ∧ FanStage P i y r R ∧ Discharges P i y r (marker M.carrier) := by
   have h := fixed_closed (chain_prep (trans aleph2In_mem hi)) hg
-  let I := t.iter
-  let g := genericSet (prep (trans aleph2In_mem hi) true) G
-  have hg' : g ∈ (M.extend _ hg).carrier := genericSet_mem_genericExtension _ hg.toIsFilter
-  have ht := h.sub domain.mem
-  have hd' := h.sub hd
-  have hr : Name I.poset (slot I.poset (domain M.carrier) d i g) :=
-    ⟨slot_mem _ ht hd' I.mem hg', slot_isName _ _ _ _ _⟩
-  have he (y) := step_iff A (y := y) I (dom_eq_of_isFunc t.fn) rfl rfl ht hd'
-    (h.sub s.parameter) hg'
+  obtain ⟨hr, he⟩ := s.slot_test hd (hi := hi) t
   constructor
   · obtain ⟨y, hy, hu, hp⟩ := s.chooseRow h hc hi t.localizing hr
     have hs := triples_subset (C := widePlan hg (isOrdinal_aleph2In.mem hi)) (j := i)
