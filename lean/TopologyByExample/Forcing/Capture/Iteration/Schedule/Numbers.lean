@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Jobs
+import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
 # The bounding and splitting numbers are large
@@ -51,7 +52,7 @@ theorem Built.not_bounding (B : C.Built R Z d f C.κ)
   rintro ⟨A, hA, ha, hsub, hu⟩
   have hs : ∀ x ∈ A, x ⊆ speeds := fun _ h ↦ (mem_omegaFunsIn.mp (hsub h)).2.1
   obtain ⟨j, hj, hh⟩ := B.iter.appears_family hκ (B.iter.ccc hc) hG speeds_mem
-    (small_countable speeds_mem speeds_countable) hA hs ha
+    (small_of_countable speeds_mem speeds_countable) hA hs ha
   obtain ⟨g, hg, hd⟩ := B.dominates hG hj
   obtain ⟨x, hx, hn⟩ := hu _ hg
   exact hn (hd x (mem_omegaFunsIn.mpr ⟨hh x hx, (mem_omegaFunsIn.mp (hsub hx)).2⟩))

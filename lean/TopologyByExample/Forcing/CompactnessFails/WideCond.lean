@@ -266,30 +266,6 @@ section CTM
 variable {M : CTM.{u}} (I : Frame M.carrier) {book α β : ZFSet.{u}} {hb : book ∈ M.carrier}
   {hbf : ZFSet.IsFunc I.L I.names book}
 
-/-- If no set of size at most `κ` is cofinal in `α`, then at most `κ` members of `α` chosen
-definably have a common bound. -/
-private theorem exists_bound (hα : α ∈ M.carrier) {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier)
-    (hno : ∀ K ∈ M.carrier, HasInjectionIn M.carrier K κ → K ⊆ α → ∃ γ ∈ α, K ⊆ γ)
-    {I : ZFSet.{u}} (hI : I ∈ M.carrier) (hc : HasInjectionIn M.carrier I κ)
-    {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 M.carrier R)
-    (h : ∀ i ∈ I, ∃ γ ∈ α, R i γ) : ∃ δ ∈ α, ∀ i ∈ I, ∃ γ ∈ δ, R i γ := by
-  obtain ⟨f, hf, hfun, hfs⟩ := Singular.select_rel hI hα hR h
-  have hs : ran f ⊆ α := fun y hy ↦ by
-    obtain ⟨x, hx⟩ := mem_ran.mp hy
-    exact (ZFSet.pair_mem_prod.mp (hfun.1 hx)).2
-  have hrc : HasInjectionIn M.carrier (ran f) κ := by
-    refine hasInjectionIn_trans (ran_mem hf) hI hκ
-      (hasInjectionIn_of_hasSurjectionIn (ran_mem hf) hI ⟨f, hf, ⟨fun z hz ↦ ?_, hfun.2⟩,
-        fun y hy ↦ ?_⟩) hc
-    · obtain ⟨x, hx, y, -, rfl⟩ := ZFSet.mem_prod.mp (hfun.1 hz)
-      exact ZFSet.pair_mem_prod.mpr ⟨hx, mem_ran.mpr ⟨x, hz⟩⟩
-    · obtain ⟨x, hx⟩ := mem_ran.mp hy
-      exact ⟨x, (ZFSet.pair_mem_prod.mp (hfun.1 hx)).1, hx⟩
-  obtain ⟨δ, hδ, hb⟩ := hno _ (ran_mem hf) hrc hs
-  refine ⟨δ, hδ, fun i hi ↦ ?_⟩
-  obtain ⟨y, hy, -⟩ := hfun.2 i hi
-  exact ⟨y, hb (mem_ran.mpr ⟨i, hy⟩), hfs i y hy⟩
-
 /-- At a limit stage without a cofinal set of size at most `κ`, every subset of a ground-model set
 of size at most `κ` belongs to an earlier extension. -/
 theorem no_new_limit {G : Set ZFSet.{u}} (hα : α ∈ insert I.L I.L)
@@ -316,7 +292,7 @@ theorem no_new_limit {G : Set ZFSet.{u}} (hα : α ∈ insert I.L I.L)
     PureDelta0.ball_dom 0 (PureDelta0.mem 0 2)
   have h1 (i : ZFSet.{u}) (hi : i ∈ X) : ∃ γ ∈ α, ∀ p ∈ apply F i, dom p ⊆ γ := by
     obtain ⟨hAm, hA⟩ := (mem_antichainsIn _).mp (hFi i hi).1
-    obtain ⟨δ, hδ, h⟩ := exists_bound hαM hκ hno hAm
+    obtain ⟨δ, hδ, h⟩ := Book.exists_bound hαM hκ hno hAm
       (hasInjectionIn_trans hAm omega_mem hκ (hccc _ hAm hA)
         (hasInjectionIn_of_subset omega_mem hωκ))
       ((hdom.toDefinable2 (M := M.carrier) [] (by simp)).of_iff fun _ _ ↦ Iff.rfl) fun p hp ↦ by
@@ -332,7 +308,7 @@ theorem no_new_limit {G : Set ZFSet.{u}} (hα : α ∈ insert I.L I.L)
     ((PureDelta0.ball 2 ((PureDelta0.pair_mem 1 0 4).imp (PureDelta0.ball 0
       (PureDelta0.ball_dom 0 (PureDelta0.mem 0 4))))).toDefinable2 (M := M.carrier)
         [antichainsIn M.carrier (P), F] (by simp [hAM, hFM])).of_iff fun _ _ ↦ Iff.rfl
-  obtain ⟨β, hβ, h⟩ := exists_bound hαM hκ hno hI hc hR fun i hi ↦ by
+  obtain ⟨β, hβ, h⟩ := Book.exists_bound hαM hκ hno hI hc hR fun i hi ↦ by
     obtain ⟨γ, hγ, h⟩ := h1 i hi
     exact ⟨γ, hγ, fun A _ hiA p hp ↦ h p (hff.2 _ _ _ hiA (hFi i hi).2 ▸ hp)⟩
   have hβi := I.stage_of_mem hα hβ

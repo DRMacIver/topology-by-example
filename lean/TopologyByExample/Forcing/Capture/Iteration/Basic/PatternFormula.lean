@@ -51,9 +51,6 @@ theorem guide_term (ht : Term t) (hs : Term s) :
   have hh := h.substitute (.cons ht (.last hs))
   exact hh
 
-private theorem function : Uniform.{u} fun _ _ ρ ↦ IsFunction (ρ 0) :=
-  .bounded (pureDelta0_isFunction 0)
-
 private theorem finites (ht : Term t) :
     Term fun V _ ρ ↦ b3FinSubsetsIn V (t V ρ) := by
   have h : Term.{u} fun V _ ρ ↦ b3FinSubsetsIn V (ρ 0) := by
@@ -74,7 +71,7 @@ theorem uniform_patterns (wide : Bool) :
   have h : Uniform.{u} fun V _ ρ ↦ ρ 0 ⊆ ZFSet.prod (ρ 1) (letters V wide) ∧
       IsFunction (ρ 0) ∧ IsCountableIn V (dom (ρ 0)) ∧
       ∀ t ∈ ρ 2, CoherentIn V (ρ 1) (ρ 0) t := by
-    uform_auto [function, uniform_coherentIn, hl]
+    uform_auto [u_isFunction, uniform_coherentIn, hl]
   refine h.of_iff fun V _ ρ hρ ↦ ?_
   rw [patterns, ZFSet.mem_sep, mem_assignments (hρ 1), and_iff_right (hρ 0)]
   simp only [and_assoc]
@@ -88,7 +85,7 @@ theorem uniform_inPool : Uniform.{u} fun V _ ρ ↦ InPool V (ρ 0) (ρ 1) (ρ 2
   unfold InPool
   refine Uniform.and ?_ (Uniform.and ?_ (Uniform.and ?_ ?_))
   · exact sub (.var 2) (term_prod (.var 0) (entries_term true))
-  · exact function.reindex (fun _ ↦ 2)
+  · exact u_isFunction.reindex (fun _ ↦ 2)
   · exact sub (term_dom (.var 2)) (.var 0)
   · have hh := (uniform_patterns.{u} true).substitute
       (.cons (guide_term (.var 2) .aleph1) (.cons (.var 0) (.last (.var 1))))

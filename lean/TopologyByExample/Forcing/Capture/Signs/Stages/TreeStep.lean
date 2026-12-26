@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Capture.Signs.Stages.GoodStations
 public import TopologyByExample.Forcing.Capture.Signs.Stages.StationLimit
 public import TopologyByExample.Forcing.Capture.Signs.Stages.NameSteps
 public import TopologyByExample.Forcing.Capture.Signs.Stages.TreeLabels
+import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
 # A tree step of the iteration
@@ -81,7 +82,7 @@ theorem tendsto_node (A : Family V.carrier S B Ω π inhabited D)
   have L := H.levels
   refine tendsto_iff_eventually.mpr fun Q hQ ↦ ?_
   obtain ⟨Y, hY, hh⟩ := (roll_iff (A.ultra α hα) (q := fun l ↦ ∀ n, l = zfNat n → Q n)
-    fun n ↦ ⟨fun h m e ↦ PartitionForcing.zfNat_injective e ▸ h, fun h ↦ h n rfl⟩).mp hQ
+    fun n ↦ ⟨fun h m e ↦ zfNat_injective e ▸ h, fun h ↦ h n rfl⟩).mp hQ
   have hY' : Y ∈ V.carrier := trans (apply_mem A.mem (trans L.indices hα)) hY
   obtain ⟨k, hk, hkY⟩ := (A.ultra _ hα).witness _ hY
   have hp := generated L hα hY' hk hkY
@@ -266,7 +267,7 @@ theorem exists_node_tables {θ N A F : ZFSet.{u}} (h : Base V.carrier X S)
     have shape (w α f e : ℕ) : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
         ρ w = ZFSet.pair (ρ α) (ZFSet.pair (ρ f) (ρ e)) :=
       ((Shape.node (.var α) (.node (.var f) (.var e))).eq.reindex fun | 0 => w | i + 1 => i)
-    elem_witness [pure_left, pure_right, shape]
+    elem_witness [rnd_pureDelta0_pairPairMem, pure_right, shape]
     obtain ⟨α, hα, f, hf, e, he, h⟩ := hex
     have := hk'.toHThetaSize
     exact ⟨_, this.pair (hk'.down (hk'.member hΩ) hα) (this.pair (hk'.down (hk'.member hB) hf)

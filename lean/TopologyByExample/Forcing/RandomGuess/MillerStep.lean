@@ -49,10 +49,6 @@ private theorem dat_inj {c W D Z g c' W' D' Z' g' : ZFSet.{u}} :
     dat c W D Z g = dat c' W' D' Z' g' ↔ c = c' ∧ W = W' ∧ D = D' ∧ Z = Z' ∧ g = g' := by
   simp only [dat, ZFSet.pair_inj]
 
-private theorem state_inj {v C z v' C' z' : ZFSet.{u}} (h : state v C z = state v' C' z') :
-    v = v' ∧ C = C' ∧ z = z' := by
-  simpa only [state, ZFSet.pair_inj] using h
-
 private structure IsState (V : Set ZFSet.{u}) [TransitiveModel V] (T : TestSystem.{u})
     (N v C : ZFSet.{u}) (c : ℕ) (W D Z g : ZFSet.{u}) : Prop where
   C_mem : C ∈ N

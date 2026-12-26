@@ -134,7 +134,7 @@ theorem realised_mathias_cohen_noTree_compactDenseSystem_unpredictable (power : 
       (supplies_cohen_isPicIn M _ _) mathias_grouping hG),
     unpredictable_of_hasSwap hM.ch hA
       (invariant_limitMix (isDetermined_of_eq mathiasPoset supplies_mathias)
-        (isDetermined_cohenSpec M _ _) (isDetermined_treePoset _ _) ∅) hG ?_ hS hN⟩
+        (isDetermined_cohen _ _) (isDetermined_treePoset _ _) ∅) hG ?_ hS hN⟩
   have hc (N : CTM.{u}) :
       ZFSet.pair (finSeqs ZFSet.omega) ZFSet.omega ∈ N.carrier ∧ zeroCode ∈ N.carrier :=
     have := N.model

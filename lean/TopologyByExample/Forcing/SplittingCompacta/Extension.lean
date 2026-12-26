@@ -145,11 +145,6 @@ private theorem exists_closure_point {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR 
   exact ⟨_, hcl _ (zfNat_mem_omega 0) ξ hξ, hφR _ (ZFSet.pair_mem_prod.mpr
     ⟨zfNat_mem_omega 0, hξo⟩) _ (zfNat_mem_omega 0) ξ hξo rfl⟩
 
-private theorem countable_prod {A B : ZFSet.{u}} (hA : A ∈ V) (hB : B ∈ V)
-    (hAc : IsCountableIn V A) (hBc : IsCountableIn V B) : IsCountableIn V (ZFSet.prod A B) :=
-  hasInjectionIn_trans (prod_mem hA hB) (prod_mem omega_mem omega_mem) omega_mem
-    (hasInjectionIn_prod_map hA hB omega_mem omega_mem hAc hBc) hasInjectionIn_omega_prod_omega
-
 /-- Two countable ordinals have a common upper bound. -/
 private theorem exists_upper {ξ η : ZFSet.{u}} (hξ : ξ ∈ aleph1In V) (hη : η ∈ aleph1In V) :
     ∃ γ ∈ aleph1In V, ξ ∈ γ ∧ η ∈ γ := by
@@ -290,7 +285,7 @@ private theorem exists_stage (H : Supports M V P κ s g) (hκ : ∃ i, i ∈ κ)
       unfold Q
       zfdef
     obtain ⟨γ, hγ, h⟩ := exists_bound (V := M) hQM (prod_mem hξM hξM)
-      (countable_prod hξM hξM hξc hξc) fun e he ↦ by
+      (isCountableIn_prod hξM hξM hξc hξc) fun e he ↦ by
         obtain ⟨u, hu, v, hv, rfl⟩ := ZFSet.mem_prod.mp he
         exact hQe _ (ZFSet.pair_mem_prod.mpr ⟨htr hξ hu, htr hξ hv⟩)
     obtain ⟨γ₁, hγ₁, h₁, h₂⟩ := exists_upper hξ (apply_mem_codomain hff hξ)

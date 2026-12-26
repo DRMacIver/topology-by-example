@@ -46,7 +46,7 @@ theorem definable_settles (hS : S ∈ M) (hD : D ∈ M) : Definable2 M (Settles 
   unfold Settles
   zfdef
 
-private theorem definable_dom : Definable2 M (fun s γ : ZFSet.{u} ↦ dom s = γ) :=
+theorem definable_dom : Definable2 M (fun s γ : ZFSet.{u} ↦ dom s = γ) :=
   (pureDelta0_dom_eq 0 1).toDefinablePred.of_iff fun _ _ ↦ Iff.rfl
 
 /-- The nodes above some level decide all members of a given countable set. -/

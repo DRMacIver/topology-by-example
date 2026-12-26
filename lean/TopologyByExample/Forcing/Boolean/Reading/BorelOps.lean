@@ -31,11 +31,6 @@ open TransitiveModel FormulaMeta
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
-/-- Helper: `∅ ∈ finSeqs ZFSet.omega`. -/
-theorem empty_mem_finSeqs : (∅ : ZFSet.{u}) ∈ finSeqs ZFSet.omega.{u} :=
-  mem_finSeqs.mpr ⟨zfNat 0, zfNat_mem_omega 0,
-    fun _ h ↦ (ZFSet.notMem_empty _ h).elim, fun _ h ↦ by simp [zfNat] at h⟩
-
 /-- Helper: every evaluated node of `IsCodeEval` belongs to `finSeqs ω`. -/
 theorem dom_eval_sub_finSeqs {U l C E α r s : ZFSet.{u}}
     (hC : C ⊆ codeBase l) (he : IsCodeEval U l C E α r) (hs : s ∈ dom E) :
@@ -73,7 +68,7 @@ theorem hasEval_cylCode {U : ZFSet.{u}} {n i : ℕ} (hU : U ∈ V) (hi : i < n) 
   have hn (m : ℕ) : zfNat.{u} m ∈ V := trans omega_mem (zfNat_mem_omega m)
   have hsub : cylCode.{u} i j k ⊆ codeBase (zfNat n) := fun _ hz ↦ by
     obtain rfl := ZFSet.mem_singleton.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨empty_mem_finSeqs, ZFSet.mem_union.mpr (.inr
+    exact ZFSet.pair_mem_prod.mpr ⟨empty_mem_finSeqs_omega, ZFSet.mem_union.mpr (.inr
       (ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega 2,
           ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_iff.mpr hi,
             ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega j, zfNat_mem_omega k⟩⟩⟩,
@@ -240,7 +235,7 @@ theorem negCode_mem {C : ZFSet.{u}} (hC : C ∈ V) : negCode C ∈ V :=
 theorem negCode_sub_codeBase {C l : ZFSet.{u}} (hC : C ⊆ codeBase l) :
     negCode C ⊆ codeBase l := fun _ hz ↦
   (ZFSet.mem_insert_iff.mp hz).elim
-    (fun h ↦ h ▸ ZFSet.pair_mem_prod.mpr ⟨empty_mem_finSeqs,
+    (fun h ↦ h ▸ ZFSet.pair_mem_prod.mpr ⟨empty_mem_finSeqs_omega,
       ZFSet.mem_union.mpr (.inl (ZFSet.mem_insert _ _))⟩)
     (fun h ↦ shiftCode_sub_codeBase hC h)
 
@@ -340,7 +335,7 @@ def unionCode (n : ℕ) (F : ZFSet.{u}) : ZFSet.{u} :=
 theorem unionCode_sub_codeBase (n : ℕ) (F : ZFSet.{u}) :
     unionCode n F ⊆ codeBase (zfNat n) := fun _ hz ↦
   (ZFSet.mem_insert_iff.mp hz).elim
-    (fun h ↦ h ▸ ZFSet.pair_mem_prod.mpr ⟨empty_mem_finSeqs,
+    (fun h ↦ h ▸ ZFSet.pair_mem_prod.mpr ⟨empty_mem_finSeqs_omega,
       ZFSet.mem_union.mpr (.inl (ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl)))⟩)
     (fun h ↦ ZFSet.sep_subset h)
 

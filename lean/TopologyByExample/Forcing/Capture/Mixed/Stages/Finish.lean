@@ -24,6 +24,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureStages
 
 open TransitiveModel TreePoset CaptureFormula CaptureIteration
+open FormulaMeta (term_ran)
 
 open CaptureCanonical CaptureCuts CaptureThreads
 
@@ -46,7 +47,7 @@ def finish : Requirement.{u} where
   test V _ Z f i _ := ∃ D ∈ V, D = dom (ran f) ∧
     ∃ U ∈ V, U = triple (ZFSet.sUnion D) (ZFSet.sUnion (dom (ran (ran f)))) ∅ ∧
       (Short V i → Complete V Z U D i) ∧ (¬Short V i → Z = U)
-  uniform := by unfold triple; uform [rangeTerm, Term.domain, short, complete]
+  uniform := by unfold triple; uform [term_ran, Term.domain, short, complete]
 
 /-- Labelling persists to any larger index. -/
 theorem extend_labels (h : Labelled A i) (hj : j.IsOrdinal) (hi : i ∈ j) : Labelled A j := by

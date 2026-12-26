@@ -13,6 +13,7 @@ import TopologyByExample.Forcing.CreatureTower.Book
 import TopologyByExample.Forcing.SequentialModels.SizeBound
 import TopologyByExample.Forcing.SymmetricSystems.Size
 import all TopologyByExample.Forcing.PartitionForcing.Iterate
+import TopologyByExample.Forcing.Boolean.Extension
 
 /-!
 # The iteration which adds free sequences
@@ -152,7 +153,7 @@ theorem exists_step_eq {T : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u
     exact csIterP_mono T s.index_mem (csIter_mem_M T hi) s.lo_subset h.1
   obtain ⟨H, hH, h, -⟩ :=
     PartitionForcing.split_full s (PartitionForcing.generic_upTo hG hα) hk rfl
-  exact ⟨H, hH, ctm_ext h⟩
+  exact ⟨H, hH, CTM.eq_of_carrier_eq h⟩
 
 /-! ### The steps at a limit stage -/
 

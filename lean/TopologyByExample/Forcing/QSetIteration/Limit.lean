@@ -37,7 +37,7 @@ variable {M : CTM.{u}} {B : Book M} {α : ZFSet.{u}} {G : Set ZFSet.{u}}
 
 /-- If no set of size at most `κ` is cofinal in `α`, then at most `κ` members of `α` chosen
 definably have a common bound. -/
-private theorem exists_bound (hα : α ∈ M.carrier) {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier)
+theorem exists_bound (hα : α ∈ M.carrier) {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier)
     (hno : ∀ K ∈ M.carrier, HasInjectionIn M.carrier K κ → K ⊆ α → ∃ γ ∈ α, K ⊆ γ)
     {I : ZFSet.{u}} (hI : I ∈ M.carrier) (hc : HasInjectionIn M.carrier I κ)
     {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 M.carrier R)

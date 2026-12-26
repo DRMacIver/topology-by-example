@@ -184,7 +184,7 @@ theorem definablePred_fsRandomStageWith :
   have hN2M : fsRndTreeNames M (aleph2In M) ∈ M := fsRndTreeNames_mem h2M
   have h0M : (∅ : ZFSet.{u}) ∈ M := TransitiveModel.empty_mem M
   have hPairMem : DefinablePred M (fun ρ => ZFSet.pair (ρ 0) (ρ 1) ∈ ρ 2) :=
-    b3_pureDelta0_toDefinablePred (PureDelta0.pair_mem 0 1 2)
+    PureDelta0.toDefinablePred (PureDelta0.pair_mem 0 1 2)
   have hMemTN := definablePred_mem_fsRndTreeNames_raw (M := M)
   have hMemDom := definablePred_mem_fsDomain_raw (M := M)
   have hNameMem := definablePred_fsNameMem_raw (M := M)
@@ -216,7 +216,7 @@ theorem definablePred_fsRandomStageWith :
   have hRanSub : DefinablePred M (fun ρ =>
       ∀ τ ∈ ran (ρ 0), τ ∈ fsRndTreeNames M (aleph2In M) ∧
         ∀ s ∈ rndBinSeqs.{u}, ∀ S ∈ ran τ, ZFSet.pair s S ∈ τ → ∀ t ∈ S, dom t ⊆ ρ 1) :=
-    (((b3_pureDelta0_toDefinablePred (PureDelta0.mem_ran 0 1)).imp
+    (((PureDelta0.toDefinablePred (PureDelta0.mem_ran 0 1)).imp
       (hMemTN.reindex (fun | 0 => 0 | _ => 2))).all).of_iff fun ρ hρ => by
       simp only [envCons_zero]
       exact ⟨fun h τ hτ => h τ (TransitiveModel.trans (ran_mem (hρ 0)) hτ) hτ,
@@ -893,7 +893,7 @@ theorem exists_fsRandomStage_of_ch (M : CTM.{u}) (hCH : CHIn M.carrier) {book α
         |>.of_iff fun _ _ => by simp only [envCons_zero, envCons_succ]
     have hCheckPair : DefinablePred M.carrier (fun ρ =>
         ρ 0 = check Pα.one (ZFSet.pair (ρ 1) (ρ 2))) :=
-      ((b3_pureDelta0_toDefinablePred (PureDelta0.isPair 2 3 0)).and
+      ((PureDelta0.toDefinablePred (PureDelta0.isPair 2 3 0)).and
         (hCheckDef.reindex (fun | 0 => 0 | _ => 1))).ex.of_iff fun ρ hρ => by
           simp only [envCons_zero, envCons_succ]
           exact ⟨fun ⟨u, _, hu, hc⟩ => hu ▸ hc,
@@ -904,7 +904,7 @@ theorem exists_fsRandomStage_of_ch (M : CTM.{u}) (hCH : CHIn M.carrier) {book α
         (hSubFixed.reindex (fun | 0 => 2 | 1 => 1 | _ => 0)))).ex
     have hExXi := ((DefinablePred.mem_const h1M 0).and hExEta).ex
     have hExP := ((DefinablePred.mem_const Pα.P_mem 0).and
-      ((b3_pureDelta0_toDefinablePred (PureDelta0.isPair 1 0 2)).and hExXi)).ex
+      ((PureDelta0.toDefinablePred (PureDelta0.isPair 1 0 2)).and hExXi)).ex
     have hExC := ((DefinablePred.mem_const hCSetM 0).and hExP).ex
     refine TransitiveModel.sep_mem_of_definable (hExC.of_iff fun _ _ => ?_)
       (TransitiveModel.prod_mem hCSetM Pα.P_mem)
@@ -1282,7 +1282,7 @@ theorem fsRndEffTree_map_mem_ext {N : Set ZFSet.{u}} [TransitiveModel N]
     (ZFSet.prod A PowB)
   have hTmapN : Tmap ∈ N := by
     have hExT := ((DefinablePred.mem_const hPowBM 0).and
-      ((b3_pureDelta0_toDefinablePred (PureDelta0.isPair 1 0 2)).and
+      ((PureDelta0.toDefinablePred (PureDelta0.isPair 1 0 2)).and
         (((hGoodXi.reindex (fun _ => 1)).and (hEvalDef.reindex (fun | 0 => 0 | _ => 1))).or
          ((hGoodXi.reindex (fun _ => 1)).not.and (DefinablePred.eq_const hB 0))))).ex
     have hExXi := ((DefinablePred.mem_const hAN 0).and hExT).ex
@@ -1455,11 +1455,11 @@ theorem fsRnd_tree_antichain_countable {N : Set ZFSet.{u}} [TransitiveModel N]
       (((hHasKDef.reindex (fun | 0 => 1 | _ => 0)).spec (TransitiveModel.trans hW hk)).of_iff
         fun _ _ => by simp only [envCons_zero, envCons_succ, Function.comp_apply]) hAN
   have hFamM : Fam ∈ N := by
-    have hAllS := ((b3_pureDelta0_toDefinablePred (PureDelta0.mem 0 2)).imp
+    have hAllS := ((PureDelta0.toDefinablePred (PureDelta0.mem 0 2)).imp
       (hHasKDef.reindex (fun | 0 => 0 | _ => 1))).all
     have hAllA := ((DefinablePred.mem_const hAN 0).imp
       ((hHasKDef.reindex (fun | 0 => 0 | _ => 1)).imp
-        (b3_pureDelta0_toDefinablePred (PureDelta0.mem 0 2)))).all
+        (PureDelta0.toDefinablePred (PureDelta0.mem 0 2)))).all
     have hExK := ((DefinablePred.mem_const hW 0).and (hAllS.and hAllA)).ex
     refine TransitiveModel.sep_mem_of_definable (hExK.of_iff fun ρ hρ => ?_)
       (TransitiveModel.powersetIn_mem hAN)
@@ -1473,13 +1473,13 @@ theorem fsRnd_tree_antichain_countable {N : Set ZFSet.{u}} [TransitiveModel N]
     let sur := ZFSet.sep (fun pr => ∃ k ∈ ZFSet.omega.{u}, ∃ S ∈ Fam, pr = ZFSet.pair k S ∧
         (∀ ξ ∈ S, HasK ξ k) ∧ (∀ ξ ∈ A, HasK ξ k → ξ ∈ S)) (ZFSet.prod ZFSet.omega.{u} Fam)
     have hSurM : sur ∈ N := by
-      have hAllS := ((b3_pureDelta0_toDefinablePred (PureDelta0.mem 0 1)).imp
+      have hAllS := ((PureDelta0.toDefinablePred (PureDelta0.mem 0 1)).imp
         (hHasKDef.reindex (fun | 0 => 0 | _ => 2))).all
       have hAllA := ((DefinablePred.mem_const hAN 0).imp
         ((hHasKDef.reindex (fun | 0 => 0 | _ => 2)).imp
-          (b3_pureDelta0_toDefinablePred (PureDelta0.mem 0 1)))).all
+          (PureDelta0.toDefinablePred (PureDelta0.mem 0 1)))).all
       have hExS := ((DefinablePred.mem_const hFamM 0).and
-        ((b3_pureDelta0_toDefinablePred (PureDelta0.isPair 1 0 2)).and (hAllS.and hAllA))).ex
+        ((PureDelta0.toDefinablePred (PureDelta0.isPair 1 0 2)).and (hAllS.and hAllA))).ex
       have hExK := ((DefinablePred.mem_const hW 0).and hExS).ex
       refine TransitiveModel.sep_mem_of_definable (hExK.of_iff fun _ _ => ?_)
         (TransitiveModel.prod_mem hW hFamM)
@@ -1661,7 +1661,7 @@ theorem exists_fsRandomBook_of_ch (M : CTM.{u}) (hCH : CHIn M.carrier) :
     have hAllF' := ((DefinablePred.mem_const hNiceM 0).imp
       ((hPairW.reindex (fun | 0 => 1 | _ => 0)).imp
         (hSt.reindex (fun | 0 => 3 | 1 => 4 | _ => 0)).not)).all
-    have hAllXi' := ((b3_pureDelta0_toDefinablePred (PureDelta0.mem 0 1)).imp hAllF').all
+    have hAllXi' := ((PureDelta0.toDefinablePred (PureDelta0.mem 0 1)).imp hAllF').all
     have hExXi := ((DefinablePred.mem_const hγM 0).and
       ((hPairW.reindex (fun | 0 => 0 | _ => 3)).and hAllXi')).ex
     have hLeft := hSt.and hExXi
@@ -1788,11 +1788,11 @@ theorem exists_fsRandomEnumBook {book : ZFSet.{u}} (hBookM : book ∈ M)
     have hAllE' := ((DefinablePred.mem_const hEAllM 0).imp
       ((hPairW.reindex (fun | 0 => 1 | _ => 0)).imp
         (hGoodDef.reindex (fun | 0 => 4 | _ => 0)).not)).all
-    have hAllXi' := ((b3_pureDelta0_toDefinablePred (PureDelta0.mem 0 1)).imp hAllE').all
+    have hAllXi' := ((PureDelta0.toDefinablePred (PureDelta0.mem 0 1)).imp hAllE').all
     have hExXi := ((DefinablePred.mem_const hγM 0).and
       ((hPairW.reindex (fun | 0 => 0 | _ => 1)).and hAllXi')).ex
     have hExE := ((DefinablePred.mem_const hEAllM 0).and
-      ((b3_pureDelta0_toDefinablePred (PureDelta0.isPair 1 0 2)).and
+      ((PureDelta0.toDefinablePred (PureDelta0.isPair 1 0 2)).and
         ((hGoodDef.reindex (fun | 0 => 1 | _ => 0)).and hExXi))).ex
     have hExA := ((DefinablePred.mem_const h2M 0).and hExE).ex
     refine TransitiveModel.sep_mem_of_definable (hExA.of_iff fun _ _ => ?_)

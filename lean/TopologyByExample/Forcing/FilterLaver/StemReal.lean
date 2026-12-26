@@ -28,27 +28,12 @@ universe u
 namespace TopologyByExample.Forcing.RandomKept.Stem
 
 open TransitiveModel PartitionTight CreatureQSet RandomGuess MeasuredQSet Encodable Filter
+open RandomKept (Known True' ar_index ar_true exists_true known_unique prefix_iff)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {ℙ : ForcingPoset M}
   {St : ZFSet.{u} → ZFSet.{u} → Prop} {D C v : ZFSet.{u}} {X : ℕ → ZFSet.{u}}
   {d : ℕ → Str → ℝ} {d' : ℕ → ℕ → Str → ℝ} {ν : List ℕ} {σ : Vseq} {r : ℕ → ℕ}
   {𝒩 : Set (Set ℕ)} {a : ℕ → Bool} {S : ℕ → Set ℕ}
-
-private theorem caught_cap (h : Caught 𝒩 a S) (ε : ℕ) (R : ℕ → ℕ → List ℕ → Prop)
-    (hR : Ar (adjoin 𝒩 a) fun p : ℕ × ℕ × List ℕ ↦ R p.1 p.2.1 p.2.2)
-    (hRok : ∀ r q l, R r q l → Adm ε q l) (hu : ∀ r q l l', R r q l → R r q l' → l = l') :
-    ∃ N, ∀ r ≥ N, ∀ q ≥ r, ∀ l, R r q l → ∀ v ∈ l, v ∈ S q :=
-  Catches.adjoin h.arith h.random ((ar_adm h.arith).comp h.arith
-    (f := fun p : ℕ × List ℕ ↦ (ε, p)) (.pair (.const _) .id)) (finite_adm ε) (h.catches ε) hR
-      hRok hu
-
-private theorem ar_index {α : Type*} [Primcodable α] {𝒜 : Set (Set ℕ)} (h𝒜 : ArithClosed 𝒜)
-    (ha : Ar 𝒜 fun p : ℕ × Str ↦ seg a p.1 = p.2) {d : ℕ → ℕ → Str → ℝ}
-    (h : Ar 𝒜 fun p : ℕ × ℕ ↦ p.2 ∈ tab (d p.1)) {k : α → ℕ} (hk : Primrec k) {ν : α → List ℕ}
-    (hν : Primrec ν) {σ : α → Vseq} (hσ : Primrec σ) :
-    Ar 𝒜 fun x ↦ Below (d (k x) (encode (ν x, σ x))) a :=
-  (ar_below h𝒜 ha h).comp h𝒜 (f := fun x ↦ (k x, encode (ν x, σ x)))
-    (.pair hk (Primrec.encode.comp (.pair hν hσ)))
 
 /-- **The step.** -/
 theorem exists_goodState (hD : Rows ℙ r D) (hc : Caught 𝒩 a S)
@@ -97,7 +82,7 @@ theorem exists_goodState (hD : Rows ℙ r D) (hc : Caught 𝒩 a S)
           (.pair (.const _) .id))
         (fun w ↦ tendsto_succ (j := (ν ++ [n + 1], σ)) hr
         (Nat.le_succ _) hv.stemmed hg hX hXs hd' hl w) hσ i)
-    (caught_cap hc ε') hs.2 (max b ε')
+    (RandomKept.Caught.cap hc ε') hs.2 (max b ε')
   refine ⟨i, le_trans (le_max_left _ _) hi, ε', n, σ', h1, le_trans (le_max_left _ _) h2, h3,
     ?_, h4⟩
   refine extends_below hD (hd' i) (hn i) (by simp) (fun dec h5 h6 q hq w ↦ ?_)
@@ -110,45 +95,6 @@ theorem exists_goodState (hD : Rows ℙ r D) (hc : Caught 𝒩 a S)
 section Start
 
 variable {c : ℕ} {g : ℕ → ℕ → Test} {n : ℕ → ℕ} {t : ℕ → ZFSet.{u}}
-
-/-- The interpreted tests in the first rows. -/
-private def Known (c : ℕ) (g : ℕ → ℕ → Test) (e m : ℕ) (t : Test) : Prop := e < c ∧ t = g e m
-
-private theorem known_unique : Unique (Known c g) := fun _ _ _ _ h h' ↦ h.2.trans h'.2.symm
-
-/-- The values at the point. -/
-private def True' (a : ℕ → Bool) (dec : ℕ → ℕ → Test → Prop) (ν : List ℕ) (q : ℕ) : Set ℕ :=
-  {v | ∃ l, v ∈ Vals dec ν q (seg a l)}
-
-private theorem vals_mono {dec : ℕ → ℕ → Test → Prop} {q : ℕ} {w w' : Str} (h : w <+: w') :
-    Vals dec ν q w ⊆ Vals dec ν q w' := fun _ ⟨e, n, m, t, h1, h2, h3, h4, s, h5, h6⟩ ↦
-  ⟨e, n, m, t, h1, h2, h3, h4, s, h5, h6.trans h⟩
-
-private theorem exists_true {dec : ℕ → ℕ → Test → Prop} (q b : ℕ) :
-    ∃ l, ∀ v < b, v ∈ True' a dec ν q → v ∈ Vals dec ν q (seg a l) := by
-  induction b with
-  | zero => exact ⟨0, fun v hv ↦ by omega⟩
-  | succ b ih =>
-    obtain ⟨l, hl⟩ := ih
-    by_cases h : b ∈ True' a dec ν q
-    · obtain ⟨l', hl'⟩ := h
-      refine ⟨max l l', fun v hv hvt ↦ ?_⟩
-      rcases Nat.lt_succ_iff_lt_or_eq.mp hv with h1 | rfl
-      · exact vals_mono (seg_prefix a (le_max_left _ _)) (hl v h1 hvt)
-      · exact vals_mono (seg_prefix a (le_max_right _ _)) hl'
-    · refine ⟨l, fun v hv hvt ↦ ?_⟩
-      rcases Nat.lt_succ_iff_lt_or_eq.mp hv with h1 | rfl
-      · exact hl v h1 hvt
-      · exact (h hvt).elim
-
-private theorem prefix_iff {s : Str} {l : ℕ} :
-    s <+: seg a l ↔ s.length ≤ l ∧ s = seg a s.length := by
-  constructor
-  · intro h
-    have h1 : s.length ≤ l := by simpa using h.length_le
-    exact ⟨h1, List.IsPrefix.eq_of_length
-      (List.prefix_of_prefix_length_le h (seg_prefix a h1) (by simp)) (by simp)⟩
-  · exact fun ⟨h1, h2⟩ ↦ h2 ▸ seg_prefix a h1
 
 /-- **Comparison of the densities at the first states.** -/
 private theorem start_compare {κ i : ℕ} {Y y : ZFSet.{u}} (hD : Rows ℙ r D)
@@ -197,26 +143,6 @@ private theorem start_compare {κ i : ℕ} {Y y : ZFSet.{u}} (hD : Rows ℙ r D)
       obtain rfl := hdec he (by omega) h9
       exact ⟨l, e, k, m, _, h6, h7, h8, ⟨he, rfl⟩, s, h10, hshort ((hl₀ e he m (by omega)).2 _ h10)
         h11⟩
-
-private theorem ar_true {𝒜 : Set (Set ℕ)} (h𝒜 : ArithClosed 𝒜)
-    (ha : Ar 𝒜 fun p : ℕ × Str ↦ seg a p.1 = p.2)
-    (hgA : Ar 𝒜 fun p : (ℕ × ℕ) × Test ↦ g p.1.1 p.1.2 = p.2) (ν : List ℕ) :
-    Ar 𝒜 fun τ : Vseq ↦ ∀ q l, τ[q]? = some l → ∀ v, v ∈ l ↔ v ∈ True' a (Known c g) ν q := by
-  obtain ⟨A, hA, hAi⟩ : ∃ A : ℕ × Str → Prop, Ar 𝒜 A ∧ ∀ l w, seg a l = w ↔ A (l, w) :=
-    ⟨_, ha, fun _ _ ↦ Iff.rfl⟩
-  obtain ⟨P, hP, h⟩ : ∃ P : (ℕ × ℕ) × Test → Prop, Ar 𝒜 P ∧ ∀ i m t, g i m = t ↔ P ((i, m), t) :=
-    ⟨_, hgA, fun _ _ _ ↦ Iff.rfl⟩
-  have h1 : Ar 𝒜 fun p : ℕ × ℕ ↦ ∃ (l : ℕ) (w : Str), A (l, w) ∧ ∃ e n m : ℕ, ∃ t : Test,
-      ν[e]? = some (n + 1) ∧ n ≤ m ∧ m ≤ p.1 ∧ (e < c ∧ P ((e, m), t)) ∧
-        ∃ s : Str, (p.1, s, p.2) ∈ t.2 ∧ s <+: w := by arith h𝒜 [hA, hP]
-  obtain ⟨Q, hQ, hQi⟩ : ∃ Q : ℕ × ℕ → Prop, Ar 𝒜 Q ∧ ∀ q v, v ∈ True' a (Known c g) ν q ↔
-      Q (q, v) := by
-    refine ⟨_, h1, fun q v ↦ ?_⟩
-    simp only [← hAi, ← h, exists_eq_left']
-    exact exists_congr fun l ↦ exists_congr fun e ↦ exists_congr fun n ↦ exists_congr fun m ↦
-      exists_congr fun t ↦ by rw [Known, eq_comm (a := t)]; rfl
-  simp only [hQi, iff_def]
-  arith h𝒜 [hQ]
 
 /-- **The first state.** -/
 theorem exists_first_goodState (hD : Rows ℙ r D) (hc : Caught 𝒩 a S)
@@ -317,7 +243,7 @@ theorem exists_first_goodState (hD : Rows ℙ r D) (hc : Caught 𝒩 a S)
         (show τ.length ≤ k by omega) h
       exact ⟨k, le_max_left _ _, 1 / 2, by norm_num, l₀, fun l hl ↦
         (hl₀ l hl).trans ((hN k (by omega) l).trans_eq (by norm_num))⟩)
-    (caught_cap hc ε) hgood ε
+    (RandomKept.Caught.cap hc ε) hgood ε
   refine ⟨i, ε, σ', ?_, h4⟩
   refine extends_below hD (hd' i) (hn i) (by rw [hlen]; exact Nat.le_succ c)
     (fun dec h5 h6 q hq w ↦ hε dec h5 h6 _ hlen.le q hq w) h2 h𝒩 hc.random fun q ↦

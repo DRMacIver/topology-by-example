@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Signs.Stages.GoodStations
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ModelArithmetic
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Stamp
+import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
 # The signs are good for every cone station of the model
@@ -39,7 +40,7 @@ theorem CaptureSmall.column_mem {V : Set ZFSet.{u}} [TransitiveModel V] {θ N S 
   have hn' := hk.omega_sub hn
   have : ∃ h ∈ N, h ∈ B ∧ ∀ t ∈ S, ∀ z ∈ S,
       ZFSet.pair t z ∈ h ↔ ZFSet.pair (ZFSet.pair t n) z ∈ g := by
-    elem_witness [pure_left]
+    elem_witness [rnd_pureDelta0_pairPairMem]
     obtain ⟨h, hh, he⟩ := row_pull a (.pair .var (.const (a.nat hn))) hgB
     exact ⟨h, hk.down (hk.member hB) hh, hh, he⟩
   obtain ⟨h, hh, hhB, he⟩ := this

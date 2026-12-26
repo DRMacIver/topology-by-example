@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.CompletelyNormalTightness
 import Mathlib.Data.Set.Card.Arithmetic
+import TopologyByExample.Forcing.FillingAxiom.Axiom
 
 /-!
 # Inseparable steps of towers and countable tightness
@@ -33,6 +34,7 @@ open Set TopologicalSpace Topology
 namespace TopologyByExample
 
 open CompactHausdorff OrdinalCombinatorics GammaNSpace
+open TopologyByExample.FillingAxiom (exists_step)
 
 /-- Every increasing `ω₁`-tower `A` has *inseparable steps*: for some `g` with `α < g α`, no set of
 naturals almost contains `A (g α) \ A α` for uncountably many `α` and is almost disjoint from
@@ -68,28 +70,13 @@ private theorem finite_step_diff (hA : IsIncreasingOmega1Tower A) {U : Set (Gamm
   | bot => exact key hβ bot_le
   | coe δ => exact key (WithBot.coe_lt_coe.mp hδ) le_rfl
 
-/-- Uncountably many of the intervals `(α, g α]` are disjoint. -/
-private theorem exists_disjoint_intervals (g : OmegaOne → OmegaOne) :
-    ∃ c : OmegaOne → OmegaOne, ∀ ξ η, ξ < η → g (c ξ) ≤ c η := by
-  have h (ξ : OmegaOne) (f : ∀ η, η < ξ → OmegaOne) : ∃ β, ∀ η hη, g (f η hη) ≤ β := by
-    have : Countable (Iio ξ) := Cardinal.mk_le_aleph0_iff.mp <|
-      (OmegaOne.countable_Iio ξ).le_aleph0
-    obtain ⟨β, hβ⟩ := OmegaOne.bddAbove_of_countable
-      (countable_range fun η : Iio ξ ↦ g (f η η.property))
-    exact ⟨β, fun η hη ↦ hβ ⟨⟨η, hη⟩, rfl⟩⟩
-  choose F hF using h
-  let c := WellFoundedLT.fix F
-  refine ⟨c, fun ξ η hξ ↦ ?_⟩
-  have := hF η (fun η _ ↦ c η) ξ hξ
-  rwa [show c η = F η fun η _ ↦ c η from WellFoundedLT.fix_eq F η]
-
 /-- If a tower has inseparable steps, then the space `γ(A)` is not completely normal. -/
 theorem not_completelyNormalSpace_gammaN_of_steps (hA : IsIncreasingOmega1Tower A)
     {g : OmegaOne → OmegaOne} (hg : ∀ α, α < g α)
     (h : ∀ W : Set ℕ, {α | ((A (g α) \ A α) \ W).Finite}.Countable ∨
       {α | ((A (g α) \ A α) ∩ W).Finite}.Countable) : ¬CompletelyNormalSpace (GammaN A) := by
   intro hN
-  obtain ⟨c, hc⟩ := exists_disjoint_intervals g
+  obtain ⟨c, hc⟩ := exists_step g
   have hcm : StrictMono c := fun ξ η h ↦ (hg _).trans_le (hc ξ η h)
   obtain ⟨S, T, hu, hST, hcard⟩ :=
     Set.Infinite.exists_union_disjoint_cardinal_eq_of_infinite (infinite_univ (α := OmegaOne))

@@ -47,21 +47,6 @@ section Linked
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {S : ZFSet.{u}}
 
-/-- A sequence with one entry. -/
-private theorem single_mem {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) :
-    ({ZFSet.pair ∅ n} : ZFSet.{u}) ∈ Seqs := by
-  refine mem_finSeqs.mpr ⟨insert ∅ ∅, ZFSet.omega_succ ZFSet.omega_zero, fun z hz ↦ ?_,
-    fun i hi ↦ ⟨n, ?_, fun y hy ↦ ?_⟩⟩
-  · rw [ZFSet.mem_singleton.mp hz]
-    exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_insert _ _, hn⟩
-  · rw [(ZFSet.mem_insert_iff.mp hi).resolve_right (ZFSet.notMem_empty i)]
-    exact ZFSet.mem_singleton.mpr rfl
-  · exact (ZFSet.pair_inj.mp (ZFSet.mem_singleton.mp hy)).2
-
-private theorem mem_single {i k n : ZFSet.{u}} :
-    ZFSet.pair i k ∈ ({ZFSet.pair ∅ n} : ZFSet.{u}) ↔ i = ∅ ∧ k = n :=
-  ZFSet.mem_singleton.trans ZFSet.pair_inj
-
 /-- **Pairs in uncountable families.** If the system of sequences of nodes is tight, then an
 uncountable family of active nodes with finite sets has the two members required in a compact
 L-space. -/

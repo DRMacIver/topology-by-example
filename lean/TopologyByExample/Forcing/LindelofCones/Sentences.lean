@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.LindelofCones.SlalomIn
+public import TopologyByExample.Forcing.InternalForms.Alephs
 import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
@@ -135,10 +136,6 @@ private def ConesAt (T : Set ZFSet.{u}) (a w : ZFSet.{u}) : Prop :=
         s ⊆ y → (∀ b ∈ t, b ∉ y) →
           ∃ s' ∈ T, ∃ t' ∈ T, ZFSet.pair s' t' ∈ V ∧ s' ⊆ y ∧ ∀ b ∈ t', b ∉ y
 
-private theorem finitePart_def (s a w : ℕ) : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
-    ρ s ⊆ ρ a ∧ ∃ n ∈ ρ w, HasInjectionIn T (ρ s) n) :=
-  (subset s a).toPureFormula.and (PureFormula.bex w (PureFormula.hasInjectionIn (s + 1) 0))
-
 private theorem lindelof_def : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
     ∀ U ∈ T, (∀ x ∈ U, ∃ s ∈ T, ∃ t ∈ T, x = ZFSet.pair s t ∧
       (s ⊆ ρ 1 ∧ ∃ n ∈ ρ 2, HasInjectionIn T s n) ∧ t ⊆ ρ 1 ∧ ∃ n ∈ ρ 2, HasInjectionIn T t n) →
@@ -147,7 +144,7 @@ private theorem lindelof_def : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
           ∃ s' ∈ T, ∃ t' ∈ T, ZFSet.pair s' t' ∈ V ∧ s' ⊆ y ∧ ∀ b ∈ t', b ∉ y) :=
   PureFormula.all (.imp
     (PureFormula.ball 0 (PureFormula.ex (PureFormula.ex ((isPair 1 0 2).toPureFormula.and
-      ((finitePart_def 1 5 6).and (finitePart_def 0 5 6))))))
+      ((PureFormula.finitePart 1 5 6).and (PureFormula.finitePart 0 5 6))))))
     (PureFormula.ex ((subset 0 1).toPureFormula.and ((PureFormula.hasInjectionIn 0 4).and
       (PureFormula.ball 2 (PureFormula.all (PureFormula.all
         ((pair_mem 1 0 4).toPureFormula.imp ((subset 1 2).toPureFormula.imp
@@ -160,7 +157,7 @@ private theorem conesAt_def :
   PureFormula.ex
     ((PureFormula.ball 0 ((subset 0 2).toPureFormula.and (PureFormula.hasInjectionIn 0 3))).and
     ((PureFormula.all ((subset 0 2).toPureFormula.imp (.imp
-      (PureFormula.all ((finitePart_def 0 3 4).imp
+      (PureFormula.all ((PureFormula.finitePart 0 3 4).imp
         (bex 2 (ball 1 ((mem 0 1).iff (mem 0 3)))).toPureFormula)) (mem 0 1).toPureFormula))).and
     ((ball 1 (bex 1 (mem 1 0))).toPureFormula.and
     ((ball 1 (ball 2 ((eq 1 0).not.imp
@@ -173,15 +170,6 @@ theorem LindelofConesIn.exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
   exact ⟨φ, h, fun M _ ↦ hφ M⟩
 
 /-! ### Ladder uniformisation -/
-
-private def ClubAt (a C : ZFSet.{u}) : Prop :=
-  C ⊆ a ∧ (∀ α ∈ a, ∃ β ∈ C, α ∈ β) ∧
-    ∀ α ∈ a, α ≠ ∅ → (∀ β ∈ α, ∃ γ ∈ C, β ∈ γ ∧ γ ∈ α) → α ∈ C
-
-private theorem clubAt_def (a C : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ClubAt (ρ a) (ρ C)) :=
-  (subset C a).and ((ball a (bex (C + 1) (mem 1 0))).and
-    (ball a ((isEmpty 0).not.imp ((ball 0 (bex (C + 2) ((mem 1 0).and (mem 0 2)))).imp
-      (mem 0 (C + 1))))))
 
 private def LadderAt (T : Set ZFSet.{u}) (w d L : ZFSet.{u}) : Prop :=
   IsLimitOrdinal d ∧ ZFSet.IsFunc w d L ∧
@@ -221,7 +209,7 @@ private theorem agreeAt_def (w h F u d : ℕ) : PureFormula (fun T : Set ZFSet.{
             (PureFormula.isApply 1 4 0)))))))))))
 
 private def UniformAt (T : Set ZFSet.{u}) (a w : ZFSet.{u}) : Prop :=
-  ∃ E ∈ T, ∃ h ∈ T, (E ⊆ a ∧ ∀ C ∈ T, ClubAt a C → ∃ α ∈ E, α ∈ C) ∧
+  ∃ E ∈ T, ∃ h ∈ T, (E ⊆ a ∧ ∀ C ∈ T, PureDelta0.ClubAt a C → ∃ α ∈ E, α ∈ C) ∧
     (∀ d ∈ E, ∃ L ∈ T, L = apply h d ∧ LadderAt T w d L) ∧
     ∀ F ∈ T, (∀ d ∈ E, ∃ g ∈ T, g = apply F d ∧ ZFSet.IsFunc w w g) →
       ∃ u ∈ T, ZFSet.IsFunc a w u ∧ ∀ d ∈ E, AgreeAt T w h F u d
@@ -230,7 +218,7 @@ private theorem uniformAt_def :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ UniformAt T (ρ 0) (ρ 1)) :=
   PureFormula.ex (PureFormula.ex
     (((subset 1 2).toPureFormula.and
-      (PureFormula.all ((clubAt_def 3 0).imp (bex 2 (mem 0 1))).toPureFormula)).and
+      (PureFormula.all ((PureDelta0.clubAt 3 0).imp (bex 2 (mem 0 1))).toPureFormula)).and
     ((PureFormula.ball 1 (PureFormula.ex ((PureFormula.isApply 2 1 0).and
       (ladderAt_def 5 1 0)))).and
     (PureFormula.all (.imp (PureFormula.ball 2 (PureFormula.ex ((PureFormula.isApply 2 1 0).and

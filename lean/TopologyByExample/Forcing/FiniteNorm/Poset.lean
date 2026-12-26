@@ -32,6 +32,7 @@ open TransitiveModel
 open FilterMiller hiding par par_mem CondOn OrderOn condOn_iff orderOn_iff condOn_pure orderOn_pure
   IsStep stepGraph mem_stepGraph cond_top realP_top le_top definable_order mem_P_iff cd_mem_P
   realP_of_mem exists_cond le_iff env env_mem
+open FilterMiller (realP_top)
 
 variable {N : Set ZFSet.{u}} {p q r : Pre} {o s t : Finset ℕ} {x y : ZFSet.{u}}
 
@@ -356,9 +357,6 @@ theorem cond_top : FCond topPre ∅ where
   step s _ := by
     obtain ⟨m, hm⟩ := exists_bound s
     exact ⟨m, fun z hz hge ↦ ⟨z, subset_rfl, hz, below_of_forall_ge hm hge, trivial⟩⟩
-
-/-- The largest pair belongs to the model. -/
-theorem realP_top : RealP N topPre := FilterMiller.realP_top
 
 /-- Every condition is below the largest one. -/
 theorem le_top (h : FCond p o) : FLe p topPre :=

@@ -51,15 +51,13 @@ theorem finite_adm (e q : ℕ) : {l | Adm e q l}.Finite := by
   · simpa using Nat.lt_succ_of_le (narrowAt_iff.mp h3)
   · simp [List.map_pmap]
 
-private theorem primrec_pow₂ : Primrec₂ fun a b : ℕ ↦ a ^ b := Primrec₂.unpaired'.mp Nat.Primrec.pow
-
 /-- Being admissible is arithmetical. -/
 theorem ar_adm {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) :
     Ar 𝒩 fun p : ℕ × ℕ × List ℕ ↦ Adm p.1 p.2.1 p.2.2 := by
   have hP := Primrec.nat_iff.mpr Num.primrec_P
   have hk : Primrec Num.k := Num.primrec_k'
   simp only [Adm, NarrowAt]
-  arith h𝒩 [hP, hk, primrec_pow₂]
+  arith h𝒩 [hP, hk, CreatureQSet.Num.primrec_pow]
 
 /-- Being admissible is arithmetical, uniformly in two sets. -/
 theorem uar_adm (V : Set ZFSet.{u}) [TransitiveModel V] :
@@ -67,7 +65,7 @@ theorem uar_adm (V : Set ZFSet.{u}) [TransitiveModel V] :
   have hP := Primrec.nat_iff.mpr Num.primrec_P
   have hk : Primrec Num.k := Num.primrec_k'
   simp only [Adm, NarrowAt]
-  uarith [hP, hk, primrec_pow₂]
+  uarith [hP, hk, CreatureQSet.Num.primrec_pow]
 
 /-! ### The values of finitely many rows -/
 

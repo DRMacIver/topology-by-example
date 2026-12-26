@@ -77,12 +77,12 @@ theorem store (m : Language.{u}) [Codec m α] [Codec m β] [Codec m γ]
   · funext i
     apply get_of_eq
     change W (ZFSet.pair (zfNat 1) (m.write i)) = _
-    simp only [W, unpack_pair, PartitionForcing.zfNat_injective.eq_iff, one_ne_zero, ite_false,
+    simp only [W, unpack_pair, zfNat_injective.eq_iff, one_ne_zero, ite_false,
       ite_true, table_get, Function.comp_apply]
   · funext i
     apply get_of_eq
     change W (ZFSet.pair (zfNat 2) (m.write i)) = _
-    simp only [W, unpack_pair, PartitionForcing.zfNat_injective.eq_iff,
+    simp only [W, unpack_pair, zfNat_injective.eq_iff,
       show (2 : ℕ) ≠ 0 from by decide, show (2 : ℕ) ≠ 1 from by decide, ite_false,
       table_get, Function.comp_apply]
 

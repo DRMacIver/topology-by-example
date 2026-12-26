@@ -76,7 +76,7 @@ private theorem exists_real {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs) :
       (PureDelta0.pair_mem 0 1 2).or ((PureDelta0.mem_dom 0 2).not.and (PureDelta0.isEmpty 1))
     exact (h.toDefinable2 (M := M) [s] (by simp [hsM])).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨x, hx, hxf, hxs⟩ := exists_selector_of_definable (omega_mem (M := M))
-    (two_mem (M := M)) hP fun i _ ↦ by
+    (zfNat_two_mem (M := M)) hP fun i _ ↦ by
       by_cases h : i ∈ dom s
       · obtain ⟨b, hb⟩ := mem_dom.mp h
         exact ⟨b, (ZFSet.pair_mem_prod.mp (hf.1 hb)).2, .inl hb⟩
@@ -243,7 +243,7 @@ private theorem exists_forcing {G : Set ZFSet.{u}}
     · exact hυ
     · exact gDot_mem P
     · exact check_mem h1 hκ
-    · exact check_mem h1 two_mem
+    · exact check_mem h1 zfNat_two_mem
     · exact check_mem h1 omega_mem
     · exact check_mem h1 rndBinSeqs_mem
     · exact check_mem h1 he

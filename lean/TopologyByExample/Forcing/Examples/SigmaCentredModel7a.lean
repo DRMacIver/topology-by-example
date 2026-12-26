@@ -26,10 +26,10 @@ open ZFFormula
 
 section Part2CModel7a
 
-private def b3FBad (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
+def b3FBad (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
   ZFSet.prod (ZFSet.prod (aleph1In M) (aleph1In M)) {∅}
 
-private theorem b3FBad_mem_fsNicePreorders {M : Set ZFSet.{u}} [TransitiveModel M] :
+theorem b3FBad_mem_fsNicePreorders {M : Set ZFSet.{u}} [TransitiveModel M] :
     b3FBad M ∈ fsNicePreorders M := by
   have h1M : aleph1In M ∈ M := aleph1In_mem
   have h2M : aleph2In M ∈ M := aleph2In_mem
@@ -46,7 +46,7 @@ private theorem b3FBad_mem_fsNicePreorders {M : Set ZFSet.{u}} [TransitiveModel 
       fun x hx => ⟨∅, ZFSet.pair_mem_prod.mpr ⟨hx, ZFSet.mem_singleton.mpr rfl⟩,
         fun y hy => ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hy).2⟩⟩
 
-private theorem b3_not_fsIsPreorder_fBad {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem b3_not_fsIsPreorder_fBad {M : Set ZFSet.{u}} [TransitiveModel M]
     {α leα : ZFSet.{u}} (h0P : (∅ : ZFSet.{u}) ∈ fsDomain M α)
     (h0Le : ZFSet.pair ∅ ∅ ∈ leα) : ¬ FSIsPreorder M α leα (b3FBad M) := by
   intro hPre
@@ -60,7 +60,7 @@ private theorem b3_not_fsIsPreorder_fBad {M : Set ZFSet.{u}} [TransitiveModel M]
   exact ZFSet.notMem_empty t (hApp ▸ ht)
 
 /-- Helper for `b3_exists_sigmaCentred_book`: `Definable3 M` for `b3FSIsSigmaCentred`. -/
-private theorem b3_sigmaCentred_book_scDef {M : Set ZFSet.{u}} [TransitiveModel M] :
+theorem b3_sigmaCentred_book_scDef {M : Set ZFSet.{u}} [TransitiveModel M] :
     Definable3 M (fun α leα F =>
       α ∈ aleph2In M ∧ F ∈ fsNicePreorders M ∧ b3FSIsSigmaCentred M α leα F) := by
   have h1M : aleph1In M ∈ M := aleph1In_mem
@@ -301,7 +301,7 @@ private theorem b3_exists_sigmaCentred_book {M : Set ZFSet.{u}} [TransitiveModel
 
 /-- Helper for `b3_transfer_sigmaCentred_poset`: surjection `πs : ω₁ → poset.P` with `πs(∅) = one`.
 -/
-private theorem b3_transfer_sc_surj {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem b3_transfer_sc_surj {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M) (hQInj : HasInjectionIn M poset.P (aleph1In M)) :
     ∃ πs ∈ M, ZFSet.IsFunc (aleph1In M) poset.P πs ∧
       apply πs ∅ = poset.one ∧ ∀ p ∈ poset.P, ∃ ξ ∈ aleph1In M, apply πs ξ = p := by
@@ -430,7 +430,7 @@ private theorem b3_transfer_sc_surj {M : Set ZFSet.{u}} [TransitiveModel M]
   exact ⟨πs, hπsM, hπsFunc, hπs0, hπsSurj⟩
 
 /-- Helper for `b3_transfer_sigmaCentred_poset`: pull back `poset.le` along `πs`. -/
-private theorem b3_transfer_sc_pullback_le {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem b3_transfer_sc_pullback_le {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M) {πs : ZFSet.{u}} (hπsM : πs ∈ M)
     (hπsFunc : ZFSet.IsFunc (aleph1In M) poset.P πs) :
     ∃ le ∈ M, le ⊆ ZFSet.prod (aleph1In M) (aleph1In M) ∧
@@ -481,7 +481,7 @@ private theorem b3_transfer_sc_pullback_le {M : Set ZFSet.{u}} [TransitiveModel 
 /-- Transfer any `σ`-centred forcing poset `poset` of size `≤ ℵ₁` and nonempty family `𝒟` of
 `≤ ℵ₁`-many dense sets to `(ω₁^M, le, ∅)` with surjection `π : ω₁^M → poset.P`, relation
 `E ⊆ ω₁^M × ω₁^M` coding `𝒟`, and `σ`-centred colouring `c ⊆ ω₁^M × ω₁^M`. -/
-private theorem b3_transfer_sigmaCentred_poset {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem b3_transfer_sigmaCentred_poset {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M) (hSC : IsSigmaCentredIn M poset)
     (hQInj : HasInjectionIn M poset.P (aleph1In M))
     {𝒟 D₀ : ZFSet.{u}} (h𝒟M : 𝒟 ∈ M) (hD₀ : D₀ ∈ 𝒟)
@@ -663,7 +663,7 @@ private theorem b3_transfer_sigmaCentred_poset {M : Set ZFSet.{u}} [TransitiveMo
       exact (hNo ⟨D, hD𝒟, hDγ⟩).elim
 
 /-- Helper for `b3_fsIter_conditioned_sigmaCentred`: form `F'(z) = F_le(z) ∪ Anot`. -/
-private theorem b3_fsIter_cond_sc_fprime {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem b3_fsIter_cond_sc_fprime {M : Set ZFSet.{u}} [TransitiveModel M]
     {book F_le α₃ Anot : ZFSet.{u}} (hBookM : book ∈ M)
     (hBookFunc : ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) book)
     (hFN : F_le ∈ fsNicePreorders M) (hα₃2 : α₃ ∈ aleph2In M)
@@ -753,7 +753,7 @@ private theorem b3_fsIter_cond_sc_fprime {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- Helper for `b3_fsIter_conditioned_sigmaCentred`: `fsStagePoset` for `F'` is `σ`-centred in every
 `M[K]`. -/
-private theorem b3_fsIter_cond_sc_all (M : CTM.{u}) {book F_le h_c α₂ α₃ p₁ F' α : ZFSet.{u}}
+theorem b3_fsIter_cond_sc_all (M : CTM.{u}) {book F_le h_c α₂ α₃ p₁ F' α : ZFSet.{u}}
     (hBookM : book ∈ M.carrier)
     (hBookFunc : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
     (hhN : h_c ∈ fsNicePreorders M.carrier)
@@ -931,7 +931,7 @@ private theorem b3_fsIter_cond_sc_all (M : CTM.{u}) {book F_le h_c α₂ α₃ p
 `α₂ ⊆ α₃`) on `p₁ ∈ fsDomain M α₃` yields `F' ∈ fsNicePreorders M` such that at every stage
 `α ∈ ω₂^M` with `α₃ ⊆ α`, `FSIsPreorder`, `b3FSIsSigmaCentred`, and `FSStageGood` all hold, and
 whenever `p₁ ∈ K`, `fsEvalRel F' K = fsEvalRel F_le K`. -/
-private theorem b3_fsIter_conditioned_sigmaCentred
+theorem b3_fsIter_conditioned_sigmaCentred
     (M : CTM.{u}) {book F_le h_c α₂ α₃ p₁ : ZFSet.{u}}
     (hBookM : book ∈ M.carrier)
     (hBookFunc : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
@@ -1107,7 +1107,7 @@ private theorem b3_fsIter_conditioned_sigmaCentred
   exact ⟨hPre, hSC, ⟨hPre, hCCC⟩, fun K hK hp₁K => (hDich α hα2 h3α K hK).1 hp₁K⟩
 
 /-- Martin's Axiom at `ℵ₁` for `σ`-centred forcing posets of size `≤ ℵ₁` inside `M`. -/
-private def b3MAaleph1SigmaCentred (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
+def b3MAaleph1SigmaCentred (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
   ∀ (poset : ForcingPoset M), IsSigmaCentredIn M poset →
     HasInjectionIn M poset.P (aleph1In M) →
     ∀ 𝒟 ∈ M, HasInjectionIn M 𝒟 (aleph1In M) → (∀ D ∈ 𝒟, poset.IsDense D) →
@@ -1118,7 +1118,7 @@ private def b3MAaleph1SigmaCentred (M : Set ZFSet.{u}) [TransitiveModel M] : Pro
 
 /-- Helper: given nice names `F_le, h_c ∈ fsNicePreorders M` evaluating to a preorder and a
 `σ`-centred colouring in `M[G]`, there is `p₁ ∈ G` forcing both properties in `P₂`. -/
-private theorem b3_fsIter_condition_sigmaCentred (M : CTM.{u}) {book F_le h_c : ZFSet.{u}}
+theorem b3_fsIter_condition_sigmaCentred (M : CTM.{u}) {book F_le h_c : ZFSet.{u}}
     (hBookM : book ∈ M.carrier)
     (hBookFunc : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
     (hFN : F_le ∈ fsNicePreorders M.carrier) (hhN : h_c ∈ fsNicePreorders M.carrier)
@@ -1283,7 +1283,7 @@ private theorem b3_fsIter_condition_sigmaCentred (M : CTM.{u}) {book F_le h_c : 
 
 /-- Helper for `b3_fsIter_satisfies_MA_aleph1_sigmaCentred`: push generic `H'` forward along `π` to
 a filter `H` on `poset`. -/
-private theorem b3_fsIter_ma_sc_push_filter {MG : Set ZFSet.{u}} [TransitiveModel MG]
+theorem b3_fsIter_ma_sc_push_filter {MG : Set ZFSet.{u}} [TransitiveModel MG]
     (poset : ForcingPoset MG) {ω₁ le π E 𝒟 : ZFSet.{u}}
     (hπMG : π ∈ MG)
     (hπFunc : ZFSet.IsFunc ω₁ poset.P π)
@@ -1345,7 +1345,7 @@ private theorem b3_fsIter_ma_sc_push_filter {MG : Set ZFSet.{u}} [TransitiveMode
 
 /-- Any filtered `σ`-centred bookkeeping iteration (`b3_exists_sigmaCentred_book`) forces
 `b3MAaleph1SigmaCentred`. -/
-private theorem b3_fsIter_satisfies_MA_aleph1_sigmaCentred (M : CTM.{u}) {book : ZFSet.{u}}
+theorem b3_fsIter_satisfies_MA_aleph1_sigmaCentred (M : CTM.{u}) {book : ZFSet.{u}}
     (hBookM : book ∈ M.carrier)
     (hBookFunc : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
     (hBookHit : ∀ F ∈ fsNicePreorders M.carrier, ∀ α₀ ∈ aleph2In M.carrier,
@@ -1531,7 +1531,7 @@ private theorem b3_fsIter_satisfies_MA_aleph1_sigmaCentred (M : CTM.{u}) {book :
 
 /-- Helper for `b3_subposet_of_aleph1_sigmaCentred`: definability of the one-step closure operator.
 -/
-private theorem b3_subposet_step_def {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem b3_subposet_step_def {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M) {𝒟 θ W : ZFSet.{u}}
     (h𝒟M : 𝒟 ∈ M) (hθM : θ ∈ M) (hWM : W ∈ M) :
     let FinP := b3FinSubsetsIn M poset.P
@@ -1636,123 +1636,9 @@ private theorem b3_subposet_step_def {M : Set ZFSet.{u}} [TransitiveModel M]
         fun hz => let ⟨hzP, h⟩ := ZFSet.mem_sep.mp hz; hb z hzP h⟩
   exact ⟨hStepM, hStepDef⟩
 
-/-- Helper for `b3_subposet_of_aleph1_sigmaCentred`: dense-witness closure `W1` injects into `ω₁^M`.
--/
-private theorem b3_subposet_w1_inj {M : Set ZFSet.{u}} [TransitiveModel M]
-    (poset : ForcingPoset M) {𝒟 θ W Qk : ZFSet.{u}}
-    (h𝒟M : 𝒟 ∈ M) (h𝒟Inj1 : HasInjectionIn M 𝒟 (aleph1In M))
-    (h𝒟Dense : ∀ D ∈ 𝒟, poset.IsDense D)
-    (hθM : θ ∈ M) (hθOrd : ZFSet.IsOrdinal θ) (hWM : W ∈ M)
-    (hWFunc : ZFSet.IsFunc θ poset.P W)
-    (hWSurj : ∀ y ∈ poset.P, ∃ ξ ∈ θ, ZFSet.pair ξ y ∈ W)
-    (hQkM : Qk ∈ M) (hQkSub : Qk ⊆ poset.P) (ih : HasInjectionIn M Qk (aleph1In M)) :
-    let W1 := ZFSet.sep (fun z => ∃ p ∈ Qk, ∃ D ∈ 𝒟, z ∈ D ∧ poset.Le z p ∧
-      ∃ ξ ∈ θ, ZFSet.pair ξ z ∈ W ∧ ∀ η ∈ ξ, ∀ z' ∈ poset.P, ZFSet.pair η z' ∈ W →
-        ¬ (z' ∈ D ∧ poset.Le z' p)) poset.P
-    W1 ∈ M ∧ HasInjectionIn M W1 (aleph1In M) := by
-  have h1M : aleph1In M ∈ M := aleph1In_mem
-  let W1 := ZFSet.sep (fun z => ∃ p ∈ Qk, ∃ D ∈ 𝒟, z ∈ D ∧ poset.Le z p ∧
-      ∃ ξ ∈ θ, ZFSet.pair ξ z ∈ W ∧
-        ∀ η ∈ ξ, ∀ z' ∈ poset.P, ZFSet.pair η z' ∈ W → ¬ (z' ∈ D ∧ poset.Le z' p)) poset.P
-  have hW1M : W1 ∈ M := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ p ∈ ρ 1, ∃ D ∈ ρ 2, ρ 0 ∈ D ∧ ZFSet.pair (ρ 0) p ∈ ρ 4 ∧
-          ∃ ξ ∈ ρ 5, ZFSet.pair ξ (ρ 0) ∈ ρ 6 ∧
-            ∀ η ∈ ξ, ∀ z' ∈ ρ 3, ZFSet.pair η z' ∈ ρ 6 → ¬ (z' ∈ D ∧ ZFSet.pair z' p ∈ ρ 4)) :=
-      PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.mem 2 0).and
-        ((PureDelta0.pair_mem 2 1 6).and (PureDelta0.bex 7 ((PureDelta0.pair_mem 0 3 9).and
-          (PureDelta0.ball 0 (PureDelta0.ball 7 ((PureDelta0.pair_mem 1 0 11).imp
-            ((PureDelta0.mem 0 3).and (PureDelta0.pair_mem 0 4 9)).not))))))))
-    have hD1 := hRaw.toDefinable1 (M := M) [Qk, 𝒟, poset.P, poset.le, θ, W] (fun z hz => by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      rcases hz with rfl | rfl | rfl | rfl | rfl | rfl
-      · exact hQkM
-      · exact h𝒟M
-      · exact poset.P_mem
-      · exact poset.le_mem
-      · exact hθM
-      · exact hWM)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ,
-        ForcingPoset.Le]) poset.P_mem
-  have hW1Inj : HasInjectionIn M W1 (aleph1In M) := by
-    let g1 := ZFSet.sep (fun pr => ∃ p ∈ Qk, ∃ D ∈ 𝒟, ∃ z ∈ W1,
-        pr = ZFSet.pair (ZFSet.pair p D) z ∧ z ∈ D ∧ poset.Le z p ∧
-        ∃ ξ ∈ θ, ZFSet.pair ξ z ∈ W ∧
-          ∀ η ∈ ξ, ∀ z' ∈ poset.P, ZFSet.pair η z' ∈ W → ¬ (z' ∈ D ∧ poset.Le z' p))
-      (ZFSet.prod (ZFSet.prod Qk 𝒟) W1)
-    have hg1M : g1 ∈ M := by
-      have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-          ∃ pD ∈ ρ 8, ∃ p ∈ ρ 1, ∃ D ∈ ρ 2, pD = ZFSet.pair p D ∧ ∃ z ∈ ρ 3,
-            ρ 0 = ZFSet.pair pD z ∧ z ∈ D ∧ ZFSet.pair z p ∈ ρ 5 ∧
-            ∃ ξ ∈ ρ 6, ZFSet.pair ξ z ∈ ρ 7 ∧
-              ∀ η ∈ ξ, ∀ z' ∈ ρ 4, ZFSet.pair η z' ∈ ρ 7 → ¬ (z' ∈ D ∧ ZFSet.pair z' p ∈ ρ 5)) :=
-        PureDelta0.bex 8 (PureDelta0.bex 2 (PureDelta0.bex 4 ((PureDelta0.isPair 1 0 2).and
-          (PureDelta0.bex 6 ((PureDelta0.isPair 3 0 4).and ((PureDelta0.mem 0 1).and
-            ((PureDelta0.pair_mem 0 2 9).and (PureDelta0.bex 10 ((PureDelta0.pair_mem 0 1 12).and
-              (PureDelta0.ball 0 (PureDelta0.ball 10 ((PureDelta0.pair_mem 1 0 14).imp
-                ((PureDelta0.mem 0 4).and (PureDelta0.pair_mem 0 5 12)).not))))))))))))
-      have hD1 := hRaw.toDefinable1 (M := M) [Qk, 𝒟, W1, poset.P, poset.le, θ, W, ZFSet.prod Qk 𝒟]
-        (fun z hz => by
-          simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-          rcases hz with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-          · exact hQkM
-          · exact h𝒟M
-          · exact hW1M
-          · exact poset.P_mem
-          · exact poset.le_mem
-          · exact hθM
-          · exact hWM
-          · exact TransitiveModel.prod_mem hQkM h𝒟M)
-      exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-        simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero,
-          List.getD_cons_succ, ForcingPoset.Le]
-        exact ⟨fun ⟨_, _, p, hp, D, hD, hE, z, hz, hp2, h⟩ => ⟨p, hp, D, hD, z, hz, hE ▸ hp2, h⟩,
-          fun ⟨p, hp, D, hD, z, hz, hp2, h⟩ => ⟨ZFSet.pair p D, ZFSet.pair_mem_prod.mpr ⟨hp, hD⟩,
-            p, hp, D, hD, rfl, z, hz, hp2, h⟩⟩)
-        (TransitiveModel.prod_mem (TransitiveModel.prod_mem hQkM h𝒟M) hW1M)
-    have hSurj1 : HasSurjectionIn M (ZFSet.prod Qk 𝒟) W1 := by
-      refine ⟨g1, hg1M, ⟨ZFSet.sep_subset, fun pD hpD => ?_⟩, fun z hzW1 => ?_⟩
-      · obtain ⟨p, hpQ, D, hD𝒟, rfl⟩ := ZFSet.mem_prod.mp hpD
-        obtain ⟨z₀, hz₀D, hz₀p⟩ := h𝒟Dense D hD𝒟 p (hQkSub hpQ)
-        have hz₀P : z₀ ∈ poset.P := (ZFSet.pair_mem_prod.mp (poset.le_subset hz₀p)).1
-        obtain ⟨ξ₀, hξ₀θ, hξ₀z₀⟩ := hWSurj z₀ hz₀P
-        let S : Set Ordinal.{u} :=
-          { rk | ∃ ξ ∈ θ, rk = ξ.rank ∧ ∃ z ∈ poset.P, ZFSet.pair ξ z ∈ W ∧ z ∈ D ∧ poset.Le z p }
-        obtain ⟨ξ, hξθ, hξrk, z, hzP, hξz, hzD, hzp⟩ :=
-          WellFounded.min_mem (wellFounded_lt (α := Ordinal.{u})) S
-            ⟨ξ₀.rank, ξ₀, hξ₀θ, rfl, z₀, hz₀P, hξ₀z₀, hz₀D, hz₀p⟩
-        have hMin : ∀ η ∈ ξ, ∀ z' ∈ poset.P, ZFSet.pair η z' ∈ W → ¬ (z' ∈ D ∧ poset.Le z' p) :=
-          fun η hη z' hz' hηz' hG => WellFounded.not_lt_min (wellFounded_lt (α := Ordinal.{u})) S
-            ⟨η, hθOrd.isTransitive _ hξθ hη, rfl, z', hz', hηz', hG.1, hG.2⟩
-            (hξrk ▸ ZFSet.rank_lt_of_mem hη)
-        have hzW1 : z ∈ W1 := ZFSet.mem_sep.mpr ⟨hzP, p, hpQ, D, hD𝒟, hzD, hzp, ξ, hξθ, hξz, hMin⟩
-        refine ⟨z, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hpD, hzW1⟩, p, hpQ, D, hD𝒟, z, hzW1,
-          rfl, hzD, hzp, ξ, hξθ, hξz, hMin⟩, fun z' hz' => ?_⟩
-        obtain ⟨_, p', _, D', _, _, hz'W, hp, hz'D, hz'p, ξ', hξ'θ, hξ'z',
-          hMin'⟩ := ZFSet.mem_sep.mp hz'
-        obtain ⟨hpD', rfl⟩ := ZFSet.pair_inj.mp hp
-        obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hpD'
-        rcases ZFSet.IsOrdinal.mem_trichotomous (hθOrd.mem hξ'θ) (hθOrd.mem hξθ) with hlt | heq |
-          hgt
-        · exact (hMin ξ' hlt z' (ZFSet.sep_subset hz'W) hξ'z' ⟨hz'D, hz'p⟩).elim
-        · exact (isFunction_of_isFunc hWFunc).2 ξ z' z (heq ▸ hξ'z') hξz
-        · exact (hMin' ξ hgt z hzP hξz ⟨hzD, hzp⟩).elim
-      · obtain ⟨_, p, hpQ, D, hD𝒟, hzD, hzp, ξ, hξθ, hξz, hMin⟩ := ZFSet.mem_sep.mp hzW1
-        exact ⟨ZFSet.pair p D, ZFSet.pair_mem_prod.mpr ⟨hpQ, hD𝒟⟩, ZFSet.mem_sep.mpr
-          ⟨ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hpQ, hD𝒟⟩, hzW1⟩, p, hpQ, D, hD𝒟,
-            z, hzW1, rfl, hzD, hzp, ξ, hξθ, hξz, hMin⟩⟩
-    exact hasInjectionIn_trans hW1M (TransitiveModel.prod_mem hQkM h𝒟M) h1M
-      (hasInjectionIn_of_hasSurjectionIn hW1M (TransitiveModel.prod_mem hQkM h𝒟M) hSurj1)
-      (hasInjectionIn_trans (TransitiveModel.prod_mem hQkM h𝒟M)
-        (TransitiveModel.prod_mem h1M h1M) h1M
-        (hasInjectionIn_prod_map hQkM h𝒟M h1M h1M ih h𝒟Inj1)
-        (hasInjectionIn_card_prod_self h1M isCardinalIn_aleph1In omega_subset_aleph1In))
-  exact ⟨hW1M, hW1Inj⟩
-
 /-- Helper for `b3_subposet_of_aleph1_sigmaCentred`: finite-lower-bound closure `W2` injects into
 `ω₁^M`. -/
-private theorem b3_subposet_w2_inj {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem b3_subposet_w2_inj {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M) {θ W Qk : ZFSet.{u}}
     (hθM : θ ∈ M) (hθOrd : ZFSet.IsOrdinal θ) (hWM : W ∈ M)
     (hWFunc : ZFSet.IsFunc θ poset.P W)
@@ -1864,7 +1750,7 @@ private theorem b3_subposet_w2_inj {M : Set ZFSet.{u}} [TransitiveModel M]
 /-- Elementary subposet reduction for `σ`-centred posets: given ANY `σ`-centred `poset` in `M`
 and `𝒟 ∈ M` with `𝒟 ↪ ω₁^M` of dense subsets, there exists a `σ`-centred subposet `P' ⊆ poset.P`
 with `poset.one ∈ P'`, `P' ↪ ω₁^M`, and `D ∩ P'` dense in `P'` for all `D ∈ 𝒟`. -/
-private theorem b3_subposet_of_aleph1_sigmaCentred {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem b3_subposet_of_aleph1_sigmaCentred {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M)
     {𝒟 : ZFSet.{u}} (h𝒟M : 𝒟 ∈ M) (h𝒟Inj1 : HasInjectionIn M 𝒟 (aleph1In M))
     (h𝒟Dense : ∀ D ∈ 𝒟, poset.IsDense D) :
@@ -1937,7 +1823,7 @@ private theorem b3_subposet_of_aleph1_sigmaCentred {M : Set ZFSet.{u}} [Transiti
       let W1 := ZFSet.sep (fun z => ∃ p ∈ Qk, ∃ D ∈ 𝒟, z ∈ D ∧ poset.Le z p ∧
           ∃ ξ ∈ θ, ZFSet.pair ξ z ∈ W ∧ ∀ η ∈ ξ, ∀ z' ∈ poset.P, ZFSet.pair η z' ∈ W →
             ¬ (z' ∈ D ∧ poset.Le z' p)) poset.P
-      obtain ⟨hW1M, hW1Inj⟩ := b3_subposet_w1_inj poset h𝒟M h𝒟Inj1 h𝒟Dense hθM hθOrd hWM hWFunc
+      obtain ⟨hW1M, hW1Inj⟩ := b2_closure_W1_inj poset h𝒟M h𝒟Inj1 h𝒟Dense hθM hθOrd hWM hWFunc
         hWSurj hQkM hQkSub ih
       let FinQk := b3FinSubsetsIn M Qk
       let W2 := ZFSet.sep (fun z => ∃ A ∈ FinQk, (∀ x ∈ A, poset.Le z x) ∧
@@ -2027,7 +1913,7 @@ private theorem b3_subposet_of_aleph1_sigmaCentred {M : Set ZFSet.{u}} [Transiti
         (hξrk ▸ ZFSet.rank_lt_of_mem hη)⟩)⟩
 
 /-- `b3MAaleph1SigmaCentred ∧ 𝔠 = ℵ₂` implies full `MartinAxiomSigmaCentredIn`! -/
-private theorem b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn
+theorem b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn
     {M : Set ZFSet.{u}} [TransitiveModel M]
     (hMA : b3MAaleph1SigmaCentred M) (hC2 : ContinuumEqAleph2In M) :
     MartinAxiomSigmaCentredIn M := by

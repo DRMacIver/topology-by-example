@@ -36,7 +36,7 @@ def EscapeAt (b : Book M) (I : ZFSet.{u}) (d : ZFSet.{u} → ZFSet.{u} → ZFSet
   ∀ V ∈ M.carrier, Predense M.carrier b.order α V → Invariant b d α V →
     Hits M.carrier b.order α V (Zeros b I d α)
 
-private theorem invariant_proj (ha : Stage M α) (hg : γ ∈ α) (h : Invariant b d α U)
+theorem invariant_proj (ha : Stage M α) (hg : γ ∈ α) (h : Invariant b d α U)
     (he : ∀ m ∈ ZFSet.omega, ∀ k ∈ ZFSet.omega, ∀ v ∈ fsDomain M.carrier γ,
       ZFSet.pair (ZFSet.pair m k) v ∈ V ↔
         ∃ r ∈ fsDomain M.carrier α, ZFSet.pair (ZFSet.pair m k) r ∈ U ∧

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Mixed.Basic.Cofinality
 public import TopologyByExample.Forcing.TreePoset.Iso
 import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Boolean.Elementary.SkolemHull
 
 /-!
 # Isomorphic models with separated indices
@@ -29,6 +30,7 @@ namespace TopologyByExample.Forcing.CapturePairing
 
 open TransitiveModel PPointLimit TreePoset
 open CaptureCuts CaptureThreads CaptureMixed
+open Elementary (sUnion_insert_self)
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {M : CTM.{u}} {P Q R : ForcingPoset V}
@@ -113,7 +115,7 @@ theorem limit : Limit i := by
       (show k ∈ i by rw [he]; exact ZFSet.mem_insert _ _)
     have hki : k ∈ i := by rw [he]; exact ZFSet.mem_insert _ _
     have hkm : k ∈ K := by
-      rw [← CaptureStages.previous hk, ← he]
+      rw [← sUnion_insert_self hk, ← he]
       exact H₀.iso.model₁.sUnion_mem H₀.left
     have hv : apply h i = insert (apply h k) (apply h k) :=
       (H₀.iso.transfer_list (PureDelta0.isSucc 1 0) [i, k]

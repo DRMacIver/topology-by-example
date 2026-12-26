@@ -76,7 +76,7 @@ theorem reading_total (h : Base M.carrier X S) (ht : T ⊆ S)
   let Q : ForcingPoset (M.extend _ hg).carrier :=
     (C.sys.tail K.mem).lift (subset_genericExtension _ hg.one_mem)
   obtain ⟨H, hh, hyh⟩ := exists_generic _ Q (show y ∈ Q.P from hy)
-  have hH := generic_ground hh
+  have hH := IsGeneric.of_lift hh
   have hj := joint_generic hg hh
   let x : K.augmented.Generics := ⟨_, hj⟩
   have hz := ht ((v t).mem x)

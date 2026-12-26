@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Lift.Model
 import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
 # Dense sets of the tagged presentation
@@ -57,7 +58,7 @@ include h
 
 /-- The pullback belongs to the elementary model. -/
 theorem pull_mem (hd : D ∈ K) : pull t₀ D ∈ K :=
-  h.model.sep h.pairs (PureDelta0.bex 1 (CaptureMarks.pure_entry 3 1 0 4))
+  h.model.sep h.pairs (PureDelta0.bex 1 (rnd_pureDelta0_pairPairMem 3 1 0 4))
     [D, i, t₀.poset.le] (by simp [hd, h.label, h.relation]) fun _ _ ↦ Iff.rfl
 
 /-- Recover an original witness inside the model. -/

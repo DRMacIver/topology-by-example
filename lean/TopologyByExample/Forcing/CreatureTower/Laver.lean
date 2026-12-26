@@ -115,10 +115,10 @@ private theorem exists_low (hB : B ⊆ ZFSet.omega) (l : ℕ) (h : Node s B t) :
 /-! ### Deciding values -/
 
 /-- The value at `i` is decided to be `x` below `q`. -/
-private def Settles (P : ForcingPoset V) (D i x q : ZFSet.{u}) : Prop :=
+@[expose] def Settles (P : ForcingPoset V) (D i x q : ZFSet.{u}) : Prop :=
   ∀ r, P.Le r q → ∃ w, P.Le w r ∧ ZFSet.pair w (ZFSet.pair i x) ∈ D
 
-private theorem definable_settles (P : ForcingPoset V) (hD : D ∈ V) :
+theorem definable_settles (P : ForcingPoset V) (hD : D ∈ V) :
     Definable3 V (Settles P D) := by
   have hP := P.P_mem
   have hle := definable_le P
@@ -128,10 +128,10 @@ private theorem definable_settles (P : ForcingPoset V) (hD : D ∈ V) :
     ⟨w, hw⟩, fun h r _ hr ↦ let ⟨w, hw⟩ := h r hr
       ⟨w, hw.1.mem_left, hw⟩⟩
 
-private theorem Settles.below {P : ForcingPoset V} (h : Settles P D i x q) (hr : P.Le r q) :
+theorem Settles.below {P : ForcingPoset V} (h : Settles P D i x q) (hr : P.Le r q) :
     Settles P D i x r := fun w hw ↦ h w (hw.trans hr)
 
-private theorem Settles.unique {P : ForcingPoset V} (hD : Table P p Z D) (h : Settles P D i x q)
+theorem Settles.unique {P : ForcingPoset V} (hD : Table P p Z D) (h : Settles P D i x q)
     (h' : Settles P D i y q) (hq : q ∈ P.P) : x = y := by
   obtain ⟨w, hw, h1⟩ := h q (.refl hq)
   obtain ⟨w', hw', h2⟩ := h' w hw

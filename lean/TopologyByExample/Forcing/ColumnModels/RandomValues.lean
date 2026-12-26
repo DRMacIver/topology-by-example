@@ -184,7 +184,7 @@ theorem graph_mem : graph x W ∈ (model M hW hω hx).carrier := by
   obtain ⟨C, hC, hCp⟩ := hcoin
   have hCN := hs hC
   have hWN := hs hW
-  have h2 : zfNat.{u} 2 ∈ N := two_mem
+  have h2 : zfNat.{u} 2 ∈ N := zfNat_two_mem
   have h1 : zfNat.{u} 1 ∈ N := trans omega_mem (zfNat_mem_omega 1)
   have he : graph x W = ZFSet.pairSep (fun ξ b ↦ b = zfNat 1 ∧
       (∃ p ∈ genericSet P G, ZFSet.pair ξ p ∈ C) ∨
@@ -222,7 +222,7 @@ theorem exists_value {R : ZFSet.{u}} (hR : R ∈ (model M hW hω hx).carrier) :
   have hs : M.carrier ⊆ N := subset_genericExtension _ hx.one_mem
   have hB : rndBinSeqs.{u} ∈ M.carrier := rndBinSeqs_mem
   have hBN := hs hB
-  have h2 : zfNat.{u} 2 ∈ N := two_mem
+  have h2 : zfNat.{u} 2 ∈ N := zfNat_two_mem
   have h1 : zfNat.{u} 1 ∈ N := trans omega_mem (zfNat_mem_omega 1)
   -- The characteristic function of the set.
   obtain ⟨r, hr, hrf, hrs⟩ := exists_selector_of_definable (M := N) omega_mem h2

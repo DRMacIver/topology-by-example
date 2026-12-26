@@ -156,8 +156,6 @@ private theorem finite_fib (t : Test) (q : ℕ) (w : Str) : (fib t q w).Finite :
   rintro v ⟨s, h, -⟩
   exact ⟨_, h, rfl⟩
 
-private theorem primrec_pow₂ : Primrec₂ fun a b : ℕ ↦ a ^ b := Primrec₂.unpaired'.mp Nat.Primrec.pow
-
 /-- The bound for the weight of a list is arithmetical. -/
 theorem ar_weight_le {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) :
     Ar 𝒩 fun p : List Str × ℕ ↦ RandomGuess.weight {s | s ∈ p.1} ≤ 2⁻¹ ^ p.2 := by
@@ -166,7 +164,7 @@ theorem ar_weight_le {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) :
         ∀ i j : ℕ, i < j → j < L.length → ¬ L[i]? = L[j]? := by arith h𝒩
     exact this.of_iff fun L ↦ List.nodup_iff_getElem?_ne_getElem?.symm
   simp only [← le_iff, Le, Set.mem_ofPred_eq]
-  arith h𝒩 [hn, primrec_cost, Primrec.nat_mul, primrec_pow₂]
+  arith h𝒩 [hn, primrec_cost, Primrec.nat_mul, CreatureQSet.Num.primrec_pow]
 
 /-- **Being a small test is arithmetical.** -/
 theorem ar_small {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) :
@@ -186,7 +184,7 @@ theorem ar_small {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) :
       ∀ q : ℕ, p.1 ≤ q → ∀ w : Str, ∃ c L : ℕ, HasCard (fib p.2.2 q w) c ∧ c ≤ 2 ^ L ∧
         L ^ (p.1 + 1) ≤ Num.k q ^ p.1 := by
     simp only [hAi, hBi]
-    arith h𝒩 [hA, hB, hP, hk, primrec_pow₂]
+    arith h𝒩 [hA, hB, hP, hk, CreatureQSet.Num.primrec_pow]
   refine this.of_iff fun ⟨e, m, t⟩ ↦ ?_
   have key (q : ℕ) (w : Str) : (∃ c L : ℕ, HasCard (fib t q w) c ∧ c ≤ 2 ^ L ∧
       L ^ (e + 1) ≤ Num.k q ^ e) ↔ (fib t q w).encard ≤ width e q := by

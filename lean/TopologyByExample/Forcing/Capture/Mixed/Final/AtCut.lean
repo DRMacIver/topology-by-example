@@ -90,7 +90,7 @@ theorem isAtCut_uniform (Φ : Recipe.{u}) :
           Select V (Rule Φ V (ρ 1) (ρ 2) x s) (apply (ρ 0) x) :=
     (TreePoset.Uniform.ex hBody.not).not.of_iff fun _ _ _ _ ↦ by
       simp only [envCons_zero, envCons_succ, not_exists, not_and, not_not]
-  refine (TreePoset.Uniform.ex (CaptureCanonical.function.and
+  refine (TreePoset.Uniform.ex (u_isFunction.and
     (hTr.and (hIn.and (hAp.and hAll))))).of_iff
     fun V _ ρ _ ↦ exists_congr fun g ↦ and_congr_right fun hgV ↦
       and_congr_right fun _ ↦ and_congr_right fun _ ↦ and_congr_right fun _ ↦

@@ -12,6 +12,7 @@ import TopologyByExample.Forcing.PPoint.LimitReflect
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.PartitionTight.Uniform
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
+import TopologyByExample.Forcing.PartitionTight.Sets
 
 /-!
 # Tables for the one-sided coding
@@ -89,7 +90,7 @@ theorem exists_label (h : Tab C Ω (Cnd V B A e Y) T n r) (hr : r ∈ Cnd V B A 
       lt := fun x y ↦ Part x.val y.val ∧ ¬ Part y.val x.val
       le_refl := fun x ↦ .refl _
       le_trans := fun _ _ _ h h' ↦ h.trans h' }
-  obtain ⟨x₀, hx₀⟩ := exists_good_label C b m
+  obtain ⟨x₀, hx₀⟩ := exists_good C b m
   obtain ⟨x, -, t, ht, h1, h2, h3⟩ := exists_off S (σ := {x // Good C b m x})
     (Γ := fun x s ↦ ZFSet.pair s (nd (u ++ [x.val])) ∈ T) hr hf (fun x s hs hsr hsF ↦ by
       obtain ⟨s', hs', h1, y, hy, h2⟩ := h.ext s hs hsr u hn (hd s hs hsr hsF) b hb m

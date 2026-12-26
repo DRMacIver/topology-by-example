@@ -51,7 +51,7 @@ theorem mix_trees (ho : P.one = ∅) (hs : s ∈ finSeqs ZFSet.omega)
   let S (q a : ZFSet.{u}) := (∃ p ∈ A, P.Le q p ∧ R p a) ∨
     (∀ p ∈ A, P.Incompat q p) ∧ a = t
   have hI : Definable2 M.carrier P.Incompat := (P.delta0_incompat 0 1).toDefinable
-  have hS : Definable2 M.carrier S := by unfold S; zfdef [le_def P, hI, hR]
+  have hS : Definable2 M.carrier S := by unfold S; zfdef [definable_le P, hI, hR]
   obtain ⟨b, hb, hb'⟩ := mix (P := P) hS (fun q hq ↦ by
     by_cases hx : ∃ p ∈ A, P.Compat q p
     · obtain ⟨p, hp, r, -, hrq, hrp⟩ := hx

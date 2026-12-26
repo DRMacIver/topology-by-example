@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Recursion
+import TopologyByExample.Forcing.Boolean.Elementary.SkolemHull
 
 /-!
 # The equations at zero, successor and limit stages
@@ -24,6 +25,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureStages
 
 open TransitiveModel TreePoset CaptureFormula CaptureIteration
+open Elementary (sUnion_insert_self)
 
 open CaptureCanonical CaptureCuts CaptureThreads
 
@@ -61,7 +63,7 @@ theorem successor (hi : i ∈ V) (ho : i.IsOrdinal) (hp : apply E i = record P) 
   have h₁ : insert i i ≠ (∅ : ZFSet) :=
     fun h ↦ ZFSet.notMem_empty _ (show i ∈ (∅ : ZFSet) from h ▸ ZFSet.mem_insert _ _)
   have h₂ : i ∈ insert i i := ZFSet.mem_insert _ _
-  simp only [Rule, Limit, h₁, false_and, false_or, previous ho, h₂, not_true_eq_false,
+  simp only [Rule, Limit, h₁, false_and, false_or, sUnion_insert_self ho, h₂, not_true_eq_false,
     and_false, or_false]
   constructor
   · rintro ⟨_, -, rfl, h⟩

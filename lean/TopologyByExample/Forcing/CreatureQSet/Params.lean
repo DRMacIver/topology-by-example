@@ -16,6 +16,7 @@ import TopologyByExample.Forcing.MeasuredQSet.Instances
 import Mathlib.Computability.Primrec.List
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # The parameters in the ground model
@@ -90,7 +91,7 @@ theorem Bound.pow {b : ℕ → ℕ} (h : Bound M b) : Bound M fun n ↦ 2 ^ b n 
   have hω : ZFSet.omega.{u} ∈ M := omega_mem
   refine exists_width (R := fun n m ↦ ∃ a ∈ ZFSet.omega.{u}, ZFSet.pair n a ∈ φ ∧
     ZFSet.pair a m ∈ γ) (by zfdef) fun n m ↦ ?_
-  simp only [exists_nat, Width.pair_iff hφ, Width.pair_iff hγ]
+  simp only [exists_mem_omega, Width.pair_iff hφ, Width.pair_iff hγ]
   simp
 
 /-- The number of points is a bound. -/
@@ -166,7 +167,7 @@ def widths (M : Set ZFSet.{u}) [TransitiveModel M] : WidthClass M where
     obtain ⟨ρ, hρ⟩ := exists_width (V := M) (R := fun n m ↦ ∃ a ∈ ZFSet.omega.{u},
       ZFSet.pair n a ∈ γ ∧ ZFSet.pair a m ∈ φ) (by zfdef) (c := fun n ↦ (e n).sqrt.sqrt)
       fun n m ↦ by
-        simp only [exists_nat, Width.pair_iff hφ, Width.pair_iff hγ]
+        simp only [exists_mem_omega, Width.pair_iff hφ, Width.pair_iff hγ]
         simp
     have key (n : ℕ) : n.sqrt.sqrt ^ 4 ≤ n := by
       calc _ = (n.sqrt.sqrt * n.sqrt.sqrt) * (n.sqrt.sqrt * n.sqrt.sqrt) := by ring
@@ -283,7 +284,7 @@ private theorem exists_rich : ∃ ρ ∈ M, ∃ r : ℕ → ℕ → ℕ → Prop
   have hQ : Definable2 M Q := by unfold Q RichIn; zfdef [hi]
   have hQi (j : ℕ) (R : ZFSet.{u}) : Q (zfNat j) R ↔ RichOff (Num.P j)
       (fun d a ↦ ZFSet.pair (zfNat d) (zfNat a) ∈ R) (Num.m j + 1) ∅ {d | d < Num.N j} := by
-    simp only [Q, exists_nat, Width.pair_iff hν, Width.pair_iff hπ, Width.pair_iff hμ]
+    simp only [Q, exists_mem_omega, Width.pair_iff hν, Width.pair_iff hπ, Width.pair_iff hμ]
     rw [← nums_zfNat, ← richIn_iff (M := M) (X := ∅) (R := R)
       (fun z hz ↦ isOrdinal_omega.isTransitive.mem_trans hz (zfNat_mem_omega _))
       (fun a ↦ iff_of_false (ZFSet.notMem_empty _) (Finset.notMem_empty _))
@@ -364,7 +365,8 @@ private theorem exists_big {ρ : ZFSet.{u}} (hρ : ρ ∈ M) {r : ℕ → ℕ �
     q = ZFSet.pair n O ∧ T j n O) (by zfdef [hT]) hω (prod_mem hω hpw), fun j n O ↦ ?_⟩
   have key (hO : O ∈ M) : T (zfNat j) (zfNat n) O ↔
       O ⊆ zfNat (Num.N j) ∧ Big (Num.P j) (r j) (Num.C j) (Num.m j) n (nums O) := by
-    simp only [T, exists_nat, Width.pair_iff hν, Width.pair_iff hπ, Width.pair_iff hμ, hκi, hφi]
+    simp only [T, exists_mem_omega, Width.pair_iff hν, Width.pair_iff hπ, Width.pair_iff hμ, hκi,
+    hφi]
     have hF {X : ZFSet.{u}} (hOω : O ⊆ ZFSet.omega) (hX : F (zfNat j) O (zfNat (Num.P j)) X)
         (a : ℕ) : zfNat a ∈ X ↔ a ∈ fixed (Num.P j) (r j) (nums O) := by
       rw [hX _ (zfNat_mem_omega a), mem_fixed, zfNat_mem_iff]
@@ -462,7 +464,7 @@ theorem exists_params_of_family {x : ZFSet.{u}} (hx : IsFamily M Num.P x)
       (∃ n ∈ ZFSet.omega.{u}, ZFSet.pair (zfNat j) n ∈ ν ∧ zfNat d ∈ n) ∧
         ZFSet.pair (zfNat j) (ZFSet.pair (zfNat d) a) ∈ ρ) ↔
       ∃ a, ZFSet.pair l (ZFSet.pair (zfNat j) (zfNat a)) ∈ x ∧ d < N j ∧ r j d a := by
-    simp only [exists_nat, Width.pair_iff hν, hr, exists_eq_left, zfNat_mem_iff]
+    simp only [exists_mem_omega, Width.pair_iff hν, hr, exists_eq_left, zfNat_mem_iff]
   rw [← key, ZFSet.mem_pairSep]
   constructor
   · rintro ⟨_, -, _, -, he, _, -, _, -, he', h⟩

@@ -56,16 +56,6 @@ theorem mem_smallSubsetsIn {a x : ZFSet.{u}} (ha : a ∈ M) :
   unfold smallSubsetsIn
   rw [ZFSet.mem_sep, TransitiveModel.mem_powersetIn ha, and_assoc]
 
-private theorem definable2_rangeOf : Definable2 M (fun f S => S = ran f) := by
-  have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      (∀ z ∈ ρ 1, z ∈ ran (ρ 0)) ∧ (∀ z ∈ ran (ρ 0), z ∈ ρ 1)) :=
-    (PureDelta0.ball 1 (PureDelta0.mem_ran 0 1)).and
-      (PureDelta0.ball_ran 0 (PureDelta0.mem 0 2))
-  refine (hRaw.toDefinablePred (M := M)).of_iff fun _ _ => ?_
-  exact ⟨fun ⟨h, h'⟩ => ZFSet.ext fun z => ⟨h z, h' z⟩,
-    fun h => h ▸ ⟨fun _ hz => hz, fun _ hz => hz⟩⟩
-
-
 /-- If κ^ℵ₁ = κ then the set of small subsets of a set of size ≤ κ also has size ≤ κ. -/
 theorem hasInjectionIn_smallSubsetsIn {κ X : ZFSet.{u}}
     (hκM : κ ∈ M) (hκ : IsCardinalIn M κ) (hWκ : ZFSet.omega ⊆ κ)
@@ -74,9 +64,9 @@ theorem hasInjectionIn_smallSubsetsIn {κ X : ZFSet.{u}}
   have h1 : aleph1In M ∈ M := aleph1In_mem
   have hF := TransitiveModel.funsIn_mem h1 hX
   have hFκ := hasInjectionIn_trans hF (TransitiveModel.funsIn_mem h1 hκM) hκM
-    (hasInjectionIn_funsIn_right h1 hX hκM hXκ) hpow
+    (hasInjectionIn_funsIn_of_codomain h1 hX hκM hXκ) hpow
   obtain ⟨R, hRM, hFn, hDom, hApp⟩ := mkFuncIn_mem hF
-    (fun f hf => ran_mem (TransitiveModel.trans hF hf)) definable2_rangeOf
+    (fun f hf => ran_mem (TransitiveModel.trans hF hf)) definable2_rangeMap
   have hSurj : HasSurjectionIn M (TransitiveModel.funsIn M (aleph1In M) X) (ran R) := by
     rw [← hDom]
     refine ⟨R, hRM, hFn.isFunc_dom_ran, fun S hS => ?_⟩
@@ -113,7 +103,6 @@ theorem hasInjectionIn_smallSubsetsIn {κ X : ZFSet.{u}}
   exact hasInjectionIn_trans (smallSubsetsIn_mem hX) (TransitiveModel.union_mem hSing (ran_mem hRM))
     hκM (hasInjectionIn_of_subset (smallSubsetsIn_mem hX) hSub)
     (hasInjectionIn_union_of_card hκM hκ hWκ hSing (ran_mem hRM) hSingκ hRκ)
-
 
 /-- A definable collection of codes, one or more per element of A, yields
 an injection into the set B of possible codes if no code is shared. -/
@@ -373,7 +362,7 @@ private theorem sequences_on_countable {S : ZFSet.{u}} (hS : S ∈ M)
   have hF := TransitiveModel.funsIn_mem hW hW
   have hP := TransitiveModel.powersetIn_mem hW
   refine hasInjectionIn_trans (TransitiveModel.funsIn_mem hW hS) hF hP
-    (hasInjectionIn_funsIn_right hW hS hW hc) ?_
+    (hasInjectionIn_funsIn_of_codomain hW hS hW hc) ?_
   refine hasInjectionIn_trans hF (TransitiveModel.powersetIn_mem hWW) hP
     (hasInjectionIn_of_subset hF ?_)
     (hasInjectionIn_powersetIn_of_hasInjectionIn hWW hW hasInjectionIn_omega_prod_omega)

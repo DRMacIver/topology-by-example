@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CoherentTree.Iteration
 public import TopologyByExample.Forcing.CoherentTree.Poset
+public import TopologyByExample.Forcing.SmallSplitting.IterationData
 import all TopologyByExample.Forcing.CoherentTree.Twist
 import all TopologyByExample.Forcing.CoherentTree.Book
 import all TopologyByExample.Forcing.Iteration.FiniteSupport
@@ -34,11 +35,6 @@ universe u
 namespace TopologyByExample.Forcing.CoherentTree
 
 open TransitiveModel
-
-/-- `R` is a preorder on `W` with the largest element `∅` and has no uncountable antichain. -/
-private def GoodRel (N : Set ZFSet.{u}) (W R : ZFSet.{u}) : Prop :=
-  (∀ ξ ∈ W, ZFSet.pair ξ ξ ∈ R) ∧ (∀ ξ ∈ W, ZFSet.pair ξ ∅ ∈ R) ∧
-    (∀ ξ η ζ, ZFSet.pair ξ η ∈ R → ZFSet.pair η ζ ∈ R → ZFSet.pair ξ ζ ∈ R) ∧ RelThin N W R
 
 section Transfer
 
@@ -127,7 +123,7 @@ private theorem stageGood_of_forall {α F : ZFSet.{u}}
     (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
     (hF : F ∈ fsNicePreorders M.carrier)
     (h : ∀ K (hK : IsGeneric (fsIterPoset M.carrier book hB hf α hα) K),
-      GoodRel (M.extend _ hK).carrier (aleph1In M.carrier)
+      IsCccPreorder (M.extend _ hK).carrier (aleph1In M.carrier)
         (fsEvalRel M.carrier F (genericSet (fsIterPoset M.carrier book hB hf α hα) K))) :
     FSStageGood M.carrier α (fsIterLe M.carrier book α) F := by
   have hp : FSIsPreorder M.carrier α (fsIterLe M.carrier book α) F :=
@@ -160,12 +156,12 @@ private theorem relThin_descend {α R : ZFSet.{u}} (hα : α ∈ aleph2In M.carr
 private theorem exists_condition {F : ZFSet.{u}} (hF : F ∈ fsNicePreorders M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (fsIterPoset M.carrier book hB hf (aleph2In M.carrier)
       (ZFSet.mem_insert _ _)) G)
-    (h : GoodRel (M.extend _ hG).carrier (aleph1In M.carrier) (fsEvalRel M.carrier F
+    (h : IsCccPreorder (M.extend _ hG).carrier (aleph1In M.carrier) (fsEvalRel M.carrier F
       (genericSet (fsIterPoset M.carrier book hB hf (aleph2In M.carrier)
         (ZFSet.mem_insert _ _)) G))) :
     ∃ p ∈ G, ∀ H (hH : IsGeneric (fsIterPoset M.carrier book hB hf (aleph2In M.carrier)
       (ZFSet.mem_insert _ _)) H), p ∈ H →
-        GoodRel (M.extend _ hH).carrier (aleph1In M.carrier) (fsEvalRel M.carrier F
+        IsCccPreorder (M.extend _ hH).carrier (aleph1In M.carrier) (fsEvalRel M.carrier F
           (genericSet (fsIterPoset M.carrier book hB hf (aleph2In M.carrier)
             (ZFSet.mem_insert _ _)) H)) :=
   fsIter_condition_ccc_preorder M hB hf hF hG h.1 h.2.1 h.2.2.1 h.2.2.2
@@ -193,7 +189,7 @@ variable {T : ForcingPoset M.carrier} {θ Λ : ZFSet.{u}} {f g : ZFSet.{u} → Z
 
 /-- The full relation is a preorder without uncountable antichains. -/
 private theorem goodRel_prod {N : Set ZFSet.{u}} [TransitiveModel N] {W : ZFSet.{u}}
-    (h0 : ∅ ∈ W) : GoodRel N W (ZFSet.prod W W) := by
+    (h0 : ∅ ∈ W) : IsCccPreorder N W (ZFSet.prod W W) := by
   refine ⟨fun ξ hξ ↦ ZFSet.pair_mem_prod.mpr ⟨hξ, hξ⟩, fun ξ hξ ↦ ZFSet.pair_mem_prod.mpr ⟨hξ, h0⟩,
     fun ξ η ζ h h' ↦ ZFSet.pair_mem_prod.mpr
       ⟨(ZFSet.pair_mem_prod.mp h).1, (ZFSet.pair_mem_prod.mp h').2⟩, fun A hA hAs ha ↦ ?_⟩
@@ -216,8 +212,8 @@ private theorem exists_conditioned (hC : IsCode T θ Λ f g) (hT : HasCCC M.carr
     (h : ∀ H (hH : IsGeneric (fsIterPoset M.carrier book hB hf (aleph2In M.carrier)
       (ZFSet.mem_insert _ _)) H), p ∈ H → ∀ R, R = fsEvalRel M.carrier F (genericSet
         (fsIterPoset M.carrier book hB hf (aleph2In M.carrier) (ZFSet.mem_insert _ _)) H) →
-          GoodRel (M.extend _ hH).carrier (aleph1In M.carrier) R ∧
-          GoodRel (M.extend _ hH).carrier (aleph1In M.carrier)
+          IsCccPreorder (M.extend _ hH).carrier (aleph1In M.carrier) R ∧
+          IsCccPreorder (M.extend _ hH).carrier (aleph1In M.carrier)
             (twistRel (aleph1In M.carrier) Λ R)) :
     ∃ F' ∈ fsNicePreorders M.carrier, ∀ α (hα : α ∈ aleph2In M.carrier), α₃ ⊆ α →
       TwistGood M.carrier Λ α (fsIterLe M.carrier book α) F' ∧
@@ -238,9 +234,9 @@ private theorem exists_conditioned (hC : IsCode T θ Λ f g) (hT : HasCCC M.carr
   have hmono := fsDomain_mono hα₃M hαM hs₃
   let P := fsIterPoset M.carrier book hB hf α hαi
   have hmain (K) (hK : IsGeneric P K) :
-      GoodRel (M.extend P hK).carrier (aleph1In M.carrier)
+      IsCccPreorder (M.extend P hK).carrier (aleph1In M.carrier)
         (fsEvalRel M.carrier F' (genericSet P K)) ∧
-      GoodRel (M.extend P hK).carrier (aleph1In M.carrier)
+      IsCccPreorder (M.extend P hK).carrier (aleph1In M.carrier)
         (twistRel (aleph1In M.carrier) Λ (fsEvalRel M.carrier F' (genericSet P K))) := by
     by_cases hpK : p ∈ K
     · obtain ⟨K', hK', hpK', hi⟩ := fsIter_generic_extend M hB hf (ZFSet.mem_insert _ _) hαi hαs hK

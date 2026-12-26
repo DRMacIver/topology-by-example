@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.CoherentTree.Models
 public import TopologyByExample.Forcing.SouslinExtension.Cardinals
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.Iteration.Continuum
+import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.RandomExtension.Borel
 
@@ -48,7 +49,7 @@ theorem exists_ctm_martinAxiomFor_merging :
   let T := b3SouslinTreePoset S hS hT
   have hTc : HasCCC M.carrier T := b3SouslinTreePoset_hasCCC S hS hT
   obtain ⟨θ, Λ, f, g, hC⟩ := exists_isCode T (souslinTree_empty_and_inj hS hT).2
-  obtain ⟨b, hb, hbf, hgood, hhit⟩ := exists_restricted_book hGCH (definable3_twistGood hC.mem')
+  obtain ⟨b, hb, hbf, hgood, hhit⟩ := FilteredBook.exists_book hGCH (definable3_twistGood hC.mem')
   have hκ := ZFSet.mem_insert (aleph2In M.carrier) (aleph2In M.carrier)
   let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) hκ
   have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ hκ

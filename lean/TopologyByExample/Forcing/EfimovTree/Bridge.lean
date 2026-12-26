@@ -39,8 +39,6 @@ local notation "ov" => SplittingCompacta.val
 
 /-! ### Codes -/
 
-private theorem ov_mem (a : OmegaOne) : ov a ∈ aleph1In U := (mem_aleph1 _).mpr ⟨a, rfl⟩
-
 /-- The code of the restriction of a branch. -/
 private def node (x : Branch) (a : OmegaOne) : ZFSet.{0} := enc ov {ξ | ξ < a ∧ x ξ = true}
 
@@ -93,7 +91,7 @@ private theorem exists_index (h : IsSystem U ZFSet.omega (aleph1In U) I R C) (a 
     ∃ f : OmegaOne → ℕ, ∀ b < a, ∀ n, Tr I (ov a) (ov b) (zfNat n) ↔ f b = n := by
   have key (b : OmegaOne) : ∃ n, b < a → ∀ n', Tr I (ov a) (ov b) (zfNat n') ↔ n = n' := by
     by_cases hb : b < a
-    · obtain ⟨n, hn, h₁, h₂⟩ := h.index _ (ov_mem a) _ (val_mem_val.mpr hb)
+    · obtain ⟨n, hn, h₁, h₂⟩ := h.index _ (val_mem a) _ (val_mem_val.mpr hb)
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       exact ⟨n, fun _ n' ↦ ⟨fun h ↦ (zfNat_injective (h₂ _ (zfNat_mem_omega n') h)).symm,
         fun h ↦ h ▸ h₁⟩⟩
@@ -112,7 +110,7 @@ private theorem exists_codes (h : IsSystem U ZFSet.omega (aleph1In U) I R C) :
   choose f hf using exists_index h
   refine ⟨⟨f, fun a b hb b' hb' he ↦ val_injective ?_,
     fun a x n ↦ decide (Tr R (ov a) (node x a) (zfNat n)), fun h ↦ ?_⟩, hf, fun a x n ↦ ?_⟩
-  · exact h.injective _ (ov_mem a) _ (val_mem_val.mpr hb) _ (val_mem_val.mpr hb') _
+  · exact h.injective _ (val_mem a) _ (val_mem_val.mpr hb) _ (val_mem_val.mpr hb') _
       (zfNat_mem_omega (f a b)) ((hf a b hb _).mpr rfl) ((hf a b' hb' _).mpr he.symm)
   · simp only [node_congr h]
   · exact decide_eq_true_iff.symm
@@ -146,7 +144,7 @@ private theorem Codes.side {S : System} (hS : Codes I R C S)
       refine ⟨fun ⟨t, _, ht, hn⟩ ↦ ?_, fun hn ↦ ⟨_, mem_univ _, (hc _).mpr rfl, he.not.mpr hn⟩⟩
       obtain rfl := (hc t).mp ht
       exact he.not.mp hn
-    obtain ⟨n, hn, ⟨b', hb', hbn, hl, hmin⟩, hside⟩ := h.side _ (ov_mem a) _ (mem_univ _)
+    obtain ⟨n, hn, ⟨b', hb', hbn, hl, hmin⟩, hside⟩ := h.side _ (val_mem a) _ (mem_univ _)
       (node_subset x a) _ (val_mem_val.mpr hd)
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
     obtain ⟨b, hb, rfl⟩ := SplittingCompacta.mem_val.mp hb'
@@ -218,7 +216,7 @@ private theorem Codes.inHood {S : System} (hS : Codes I R C S)
     {F : OmegaOne → Finset OmegaOne}
     (hF : InHood U (aleph1In U) C (family F) (rows z) (rows w) (ov i) (ov j)) :
     w j ∈ hood S (z i) (F i) := fun a ha ↦
-  (hS.keepsAt h).mp (hF _ (ov_mem a) (mem_family.mpr ha))
+  (hS.keepsAt h).mp (hF _ (val_mem a) (mem_family.mpr ha))
 
 /-! ### The principle -/
 
@@ -235,16 +233,16 @@ theorem TreeSplittingIn.treeSplitting (h : TreeSplittingIn (Set.univ : Set ZFSet
         exact agree_iff.mpr (hzw i)) fun x _ ↦ by
           classical
           obtain ⟨b, hb⟩ := hw fun ξ ↦ decide (ov ξ ∈ x)
-          refine ⟨_, ov_mem b, fun j hj hjb ↦ ?_⟩
+          refine ⟨_, val_mem b, fun j hj hjb ↦ ?_⟩
           obtain ⟨j, rfl⟩ := (mem_aleph1 j).mp hj
           obtain ⟨ξ, hξ⟩ := Function.ne_iff.mp (hb j (not_lt.mp (val_mem_val.not.mp hjb)))
-          refine ⟨_, ov_mem ξ, fun he ↦ hξ ?_⟩
+          refine ⟨_, val_mem ξ, fun he ↦ hξ ?_⟩
           rw [Bool.eq_iff_iff, ← mem_rows, he, decide_eq_true_iff]
     obtain ⟨i, rfl⟩ := (mem_aleph1 i).mp hi
     obtain ⟨j, hlt, rfl⟩ := SplittingCompacta.mem_val.mp hj
     exact ⟨i, j, hlt, hS.inHood h hij⟩
   · obtain ⟨j, hj, i, hi, hij⟩ := hC.later (rows z) (mem_univ _) (family F) (mem_univ _)
-      (hasFiniteRows F) ⟨_, ov_mem d, fun i hi a ha hia ↦ by
+      (hasFiniteRows F) ⟨_, val_mem d, fun i hi a ha hia ↦ by
         obtain ⟨i, rfl⟩ := (mem_aleph1 i).mp hi
         obtain ⟨a, rfl⟩ := (mem_aleph1 a).mp ha
         exact val_mem_val.mpr (hd i a (mem_family.mp hia))⟩
@@ -257,10 +255,10 @@ theorem TreeSplittingIn.treeSplitting (h : TreeSplittingIn (Set.univ : Set ZFSet
       have hex : ∃ m, num m = num n := ⟨n, rfl⟩
       exact (dite_eq_left hex).trans (congrArg y (num_injective hex.choose_spec))
     obtain ⟨a, ha, hsep⟩ := hC.separate (rows fun _ ↦ x) (mem_univ _) (rows y') (mem_univ _)
-      _ (ov_mem (num 0)) fun n hn ↦ by
+      _ (val_mem (num 0)) fun n hn ↦ by
         obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
         obtain ⟨ξ, hξ⟩ := Function.ne_iff.mp (hy n)
-        refine ⟨_, ov_mem ξ, ?_⟩
+        refine ⟨_, val_mem ξ, ?_⟩
         rw [← val_num, sameAt_iff, hy']
         exact hξ.symm
     obtain ⟨a, rfl⟩ := (mem_aleph1 a).mp ha

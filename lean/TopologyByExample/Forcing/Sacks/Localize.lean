@@ -981,7 +981,7 @@ theorem sacksIter_slalom (M : CTM.{u}) {G : Set ZFSet.{u}}
   -- `Decides q n a`: `q` forces `(check n, check a) ∈ τ`.
   let Decides (q n a : ZFSet.{u}) : Prop :=
     ForcesMem P q (opairName P.one (check P.one n) (check P.one a)) τ
-  have hDecDef : Definable3 M.carrier Decides := definable3_forcesPairMem_public P hτM
+  have hDecDef : Definable3 M.carrier Decides := definable3_forcesPairMem P hτM
   -- `DenseInRan q n g`: conditions deciding `τ(n) = a` for some `a ∈ ran g` are dense below `q`.
   let DenseInRan (q n g : ZFSet.{u}) : Prop :=
     ∀ r ∈ P.P, P.Le r q → ∃ w ∈ P.P, P.Le w r ∧

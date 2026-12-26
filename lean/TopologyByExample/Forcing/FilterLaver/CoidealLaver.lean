@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FilterLaver.CoidealProper
 public import TopologyByExample.Forcing.ProperPreservation.OneStep
+public import TopologyByExample.Forcing.CreatureTower.Laver
 import all TopologyByExample.Forcing.PartitionForcing.OneStepSlalom
 import TopologyByExample.Forcing.Internal.DependentChoice
 import Mathlib.Data.Set.Finite.Lattice
@@ -37,29 +38,6 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V]
   {B C D F G R₀ X Y Z s t v f p q r i x y k l n μ : ZFSet.{u}}
 
 /-! ### Deciding values -/
-
-/-- The value at `i` is decided to be `x` below `q`. -/
-private def Settles (P : ForcingPoset V) (D i x q : ZFSet.{u}) : Prop :=
-  ∀ r, P.Le r q → ∃ w, P.Le w r ∧ ZFSet.pair w (ZFSet.pair i x) ∈ D
-
-private theorem definable_settles (P : ForcingPoset V) (hD : D ∈ V) :
-    Definable3 V (Settles P D) := by
-  have hP := P.P_mem
-  have hle := definable_le P
-  have h : Definable3 V (fun i x q ↦ ∀ r ∈ P.P, P.Le r q →
-      ∃ w ∈ P.P, P.Le w r ∧ ZFSet.pair w (ZFSet.pair i x) ∈ D) := by zfdef [hle]
-  exact h.of_iff fun ρ _ ↦ ⟨fun h r hr ↦ let ⟨w, _, hw⟩ := h r hr.mem_left hr
-    ⟨w, hw⟩, fun h r _ hr ↦ let ⟨w, hw⟩ := h r hr
-      ⟨w, hw.1.mem_left, hw⟩⟩
-
-private theorem Settles.below {P : ForcingPoset V} (h : Settles P D i x q) (hr : P.Le r q) :
-    Settles P D i x r := fun w hw ↦ h w (hw.trans hr)
-
-private theorem Settles.unique {P : ForcingPoset V} (hD : Table P p Z D) (h : Settles P D i x q)
-    (h' : Settles P D i y q) (hq : q ∈ P.P) : x = y := by
-  obtain ⟨w, hw, h1⟩ := h q (.refl hq)
-  obtain ⟨w', hw', h2⟩ := h' w hw
-  exact hD.uniq _ _ _ _ (hD.down _ _ _ _ h1 hw') h2
 
 variable (hC : Family V C)
 
@@ -646,7 +624,7 @@ theorem hasLaverProperty_poset : HasLaverProperty (poset hC) := by
       have he := Classical.epsilon_spec (p := fun x ↦ ∀ k ∈ sec (K t) t, ∀ l ∈ ZFSet.omega,
         ZFSet.pair k l ∈ μ t → zfNat (ρ i) ⊆ l →
           Settles P D (zfNat i) x (ZFSet.pair (snoc t k) (K t))) ⟨x', hx'⟩
-      exact Settles.unique hD (he k hk l hl hkl hal) hx ((hT.body t ht).mem_P hC
+      exact CreatureTower.Settles.unique hD (he k hk l hl hkl hal) hx ((hT.body t ht).mem_P hC
         (snoc_mem_finSeqs ht ((hT.body t ht).omega hk)))
     refine (Set.encard_le_encard hsub).trans ((Set.encard_image_le _ _).trans
       ((hT.low_le hs _).trans ?_))

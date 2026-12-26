@@ -89,32 +89,6 @@ theorem exists_ctm_model2_batch2_axioms :
     fun hMA => hNotPC (martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hMA),
     fun hMA => martinAxiomAleph1In_implies_not_splittingNumberEqAleph1In hMA hS1⟩
 
-/-- **Model 3 (`L[Add(ω, ℵ_ω)]`)** satisfies `𝔰 = ℵ₁`, `¬ (𝔭 = 𝔠)`, `¬ MA(σ-centred)`, and
-`¬ MA(ℵ₁)`. -/
-theorem exists_ctm_model3_batch2_axioms :
-    ∃ M : CTM.{u},
-      SplittingNumberEqAleph1In M.carrier ∧
-      ¬ PseudoIntersectionNumberEqContinuumIn M.carrier ∧
-      ¬ MartinAxiomSigmaCentredIn M.carrier ∧
-      ¬ MartinAxiomAleph1In M.carrier := by
-  obtain ⟨M₀, _, hGCH, _⟩ := exists_ctm_constructible.{u}
-  let poset := cohenPoset M₀.carrier (alephOmegaIn M₀.carrier) alephOmegaIn_mem
-  have hCH₀ : CHIn M₀.carrier := gchIn_implies_chIn hGCH
-  obtain ⟨T₀, hT₀M, hT₀⟩ := chIn_implies_towerNumberEqAleph1In hCH₀
-  obtain ⟨G, hG, _⟩ := exists_generic M₀ poset poset.one_mem_P
-  obtain ⟨hGeAω, _, _⟩ := cohenPoset_alephOmega_axioms M₀ hG
-  have hNotCH := continuumGeAlephOmegaIn_implies_not_chIn hGeAω
-  have hS1 := cohenPoset_preserves_splitting_aleph1 M₀ hCH₀ alephOmegaIn_mem hG
-  have hT1 : TowerNumberEqAleph1In (M₀.extend poset hG).carrier :=
-    ⟨T₀, subset_genericExtension poset hG.one_mem hT₀M,
-      cohenPoset_preserves_omega1_tower M₀ alephOmegaIn_mem hG hT₀M hT₀⟩
-  have hNotTC := not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hNotCH hT1
-  have hNotPC : ¬ PseudoIntersectionNumberEqContinuumIn (M₀.extend poset hG).carrier :=
-    fun hPC => hNotTC (pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn hPC)
-  exact ⟨M₀.extend poset hG, hS1, hNotPC,
-    fun hMA => hNotPC (martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hMA),
-    fun hMA => martinAxiomAleph1In_implies_not_splittingNumberEqAleph1In hMA hS1⟩
-
 /-- **Model 4 (Solovay–Tennenbaum `MA(ℵ₁)`)** satisfies `¬ (𝔰 = ℵ₁)`, `𝔭 = 𝔠`,
 `MA(σ-centred)`, and `MA(ℵ₁)`. -/
 theorem exists_ctm_model4_batch2_axioms :

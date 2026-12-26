@@ -34,6 +34,7 @@ namespace TopologyByExample.Forcing.RandomKept.Stem
 
 open TransitiveModel PartitionTight RandomGuess MeasuredQSet Encodable Filter
 open scoped ENNReal
+open RandomKept (replicate_get)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {ℙ : ForcingPoset M}
   {St : ZFSet.{u} → ZFSet.{u} → Prop} {D S X p q t : ZFSet.{u}}
@@ -213,16 +214,6 @@ theorem small_nil (hD : Rows ℙ r D) (hr : Reads ℙ St (nm ℙ D κ) S t d) (h
   intro s hs
   obtain ⟨s', hs', rfl⟩ := List.mem_map.mp hs
   exact hf s' hs'
-
-private theorem replicate_get {k n n' e : ℕ}
-    (h : (List.replicate k 0 ++ [n + 1])[e]? = some (n' + 1)) : n' = n := by
-  rcases Nat.lt_or_ge e k with he | he
-  · rw [List.getElem?_append_left (by simpa), List.getElem?_replicate_of_lt he] at h
-    simp at h
-  · rw [List.getElem?_append_right (by simpa)] at h
-    obtain ⟨_, h3⟩ := List.getElem?_eq_some_iff.mp h
-    simp only [List.getElem_singleton] at h3
-    omega
 
 /-- **A new row with a large threshold.** -/
 theorem below_new_row (hD : Rows ℙ r D) (hr : Reads ℙ St (nm ℙ D κ) S t d) (ht : IsNode ℙ St S t)

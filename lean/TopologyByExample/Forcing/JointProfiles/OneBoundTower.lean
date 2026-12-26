@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.JointProfiles.OneBoundModels
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.CreatureTower.Bounds
 import TopologyByExample.Forcing.CreatureTower.Decode
+import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Localisation below one bound along a tower
@@ -34,11 +35,7 @@ namespace TopologyByExample.Forcing.CreatureTower
 
 open TransitiveModel Mathias PPointLimit PartitionForcing ProperPreservation CreatureQSet
   ProperIteration
-
-private theorem pairSep_sub {p : ZFSet.{u} → ZFSet.{u} → Prop} {a b : ZFSet.{u}} :
-    ZFSet.pairSep p a b ⊆ ZFSet.prod a b := fun z hz ↦ by
-  obtain ⟨x, hx, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-  exact ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩
+open Filling (pairSep_subset)
 
 private theorem pairSep_iff {p : ZFSet.{u} → ZFSet.{u} → Prop} {a b x y : ZFSet.{u}} :
     ZFSet.pair x y ∈ ZFSet.pairSep p a b ↔ x ∈ a ∧ y ∈ b ∧ p x y := by
@@ -103,7 +100,7 @@ private theorem exists_sparse {N : Set ZFSet.{u}} [TransitiveModel N] {H X : ZFS
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       exact ⟨hn, hZ n, fun m _ ↦ ZFSet.mem_sep⟩
   have hff : ZFSet.IsFunc ZFSet.omega H f := by
-    refine ⟨pairSep_sub, fun n hn ↦ ⟨Z n, hfi.mpr ⟨hn, rfl⟩, fun Y hY ↦ (hfi.mp hY).2⟩⟩
+    refine ⟨pairSep_subset, fun n hn ↦ ⟨Z n, hfi.mpr ⟨hn, rfl⟩, fun Y hY ↦ (hfi.mp hY).2⟩⟩
   have hfa (n : ℕ) : apply f (zfNat n) = Z (zfNat n) :=
     apply_eq_of_mem (isFunction_of_isFunc hff) (hfi.mpr ⟨zfNat_mem_omega n, rfl⟩)
   obtain ⟨Y, hY, hY0, hd⟩ := hH.diag f hf hff fun n m hm ↦ by
@@ -208,7 +205,7 @@ theorem oneBoundLocalizationIn_of_capturesAlong {L W : Set ZFSet.{u}} [Transitiv
     obtain rfl := hεi ((hε.eq h1).symm.trans (hε.eq h1'))
     exact hgi.2 _ _ _ h2' h2
   have hff : ZFSet.IsFunc ZFSet.omega ZFSet.omega f := by
-    refine ⟨pairSep_sub, fun k hk ↦ ?_⟩
+    refine ⟨pairSep_subset, fun k hk ↦ ?_⟩
     by_cases h : ∃ v ∈ ZFSet.omega, Q k v
     · obtain ⟨v, hv, h⟩ := h
       refine ⟨v, pairSep_iff.mpr ⟨hk, hv, .inl h⟩, fun v' hv' ↦ ?_⟩
@@ -222,7 +219,7 @@ theorem oneBoundLocalizationIn_of_capturesAlong {L W : Set ZFSet.{u}} [Transitiv
   have hF : F ∈ V := by
     have he := empty_mem V
     exact pairSep_mem (by zfdef) hωV hωV
-  obtain ⟨S, hS, hfS⟩ := hcap F hF pairSep_sub (fun k v hkv ↦ by
+  obtain ⟨S, hS, hfS⟩ := hcap F hF pairSep_subset (fun k v hkv ↦ by
     obtain ⟨hk, -, rfl | ⟨n, hn, hnk, j, -, hj, hvj⟩⟩ := pairSep_iff.mp hkv
     · obtain ⟨j, hj⟩ := exists_next (towerSet_inf hG) hk
       exact ⟨j, hj, ZFSet.empty_subset _⟩
@@ -240,7 +237,7 @@ theorem oneBoundLocalizationIn_of_capturesAlong {L W : Set ZFSet.{u}} [Transitiv
     · exact .inl rfl
   have hSV := hS.mem
   refine ⟨ZFSet.pairSep (fun n v ↦ ∃ k ∈ ZFSet.omega, ZFSet.pair n k ∈ ε ∧ ZFSet.pair k v ∈ S)
-    ZFSet.omega ZFSet.omega, ⟨pairSep_mem (by zfdef) hωV hωV, pairSep_sub, fun n ↦ ?_⟩,
+    ZFSet.omega ZFSet.omega, ⟨pairSep_mem (by zfdef) hωV hωV, pairSep_subset, fun n ↦ ?_⟩,
     fun z hz ↦ ?_⟩
   · refine (Set.encard_le_encard fun v hv ↦ ?_).trans (hS.bound (ρ (n + m)))
     obtain ⟨-, -, k, -, hk, hkv⟩ := pairSep_iff.mp hv

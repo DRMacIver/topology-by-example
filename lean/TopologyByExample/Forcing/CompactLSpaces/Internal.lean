@@ -193,8 +193,6 @@ private theorem mem_enc_finset {a : Finset OmegaOne} {x : OmegaOne} :
     ov x ∈ en ov (a : Set OmegaOne) ↔ x ∈ a :=
   (code_mem_enc val_injective).trans Finset.mem_coe
 
-private theorem val_mem (a : OmegaOne) : ov a ∈ aleph1In U := (mem_aleph1 _).mpr ⟨a, rfl⟩
-
 private theorem mem_or_eq {x e : OmegaOne} : ov x ∈ ov e ∨ ov x = ov e ↔ x ≤ e := by
   rw [val_mem_val, val_injective.eq_iff, le_iff_lt_or_eq]
 

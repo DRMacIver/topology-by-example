@@ -17,6 +17,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
 import all TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.RandomGuess.Weight
 
 /-!
 # Eventually different functions refute Miller approximation
@@ -36,6 +37,7 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel PartitionTight Filter
+open RandomGuess (primrec_two_pow)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 

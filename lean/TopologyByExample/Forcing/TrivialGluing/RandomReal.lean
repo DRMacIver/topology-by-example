@@ -36,6 +36,7 @@ open Set
 namespace TopologyByExample.TrivialGluing
 
 open Forcing Forcing.TransitiveModel Forcing.FilterMiller MeasureTheory
+open TopologyByExample.Forcing (rndOfFinBool_mem_binSeqs rnd_bool_eq_of_zf)
 
 /-- Two finite sequences do not have different digits at one place. -/
 private def Cons (s t : ZFSet.{u}) : Prop :=
@@ -57,17 +58,12 @@ private theorem digit_mem (b : Bool) : (if b then zfNat.{u} 1 else ∅) ∈ zfNa
   split_ifs
   exacts [zfNat_mem_iff.mpr (by omega), zfNat_mem_iff.mpr (show 0 < 2 by omega)]
 
-private theorem digit_inj {a b : Bool}
-    (h : (if a then zfNat.{u} 1 else ∅) = if b then zfNat.{u} 1 else ∅) : a = b := by
-  have h1 : zfNat.{u} 1 ≠ ∅ := fun h ↦ absurd (zfNat_injective (a₁ := 1) (a₂ := 0) h) (by omega)
-  cases a <;> cases b <;> simp_all [h1.symm]
-
 private theorem cons_iff {n k : ℕ} {v : Fin n → Bool} {w : Fin k → Bool} :
     Cons (rndOfFinBool.{u} v) (rndOfFinBool w) ↔
       ∀ i (h : i < n) (h' : i < k), v ⟨i, h⟩ = w ⟨i, h'⟩ := by
   constructor
   · intro h i hi hi'
-    exact digit_inj (h _ (zfNat_mem_omega i) _ (digit_mem _) _ (digit_mem _)
+    exact rnd_bool_eq_of_zf (h _ (zfNat_mem_omega i) _ (digit_mem _) _ (digit_mem _)
       ((pair_mem_rndOfFinBool_iff _ _ _).mpr ⟨⟨i, hi⟩, rfl, rfl⟩)
       ((pair_mem_rndOfFinBool_iff _ _ _).mpr ⟨⟨i, hi'⟩, rfl, rfl⟩))
   · rintro h i - b - b' - h1 h2
@@ -85,13 +81,11 @@ private theorem exists_word {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs.{u}) :
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hm
   exact ⟨n, exists_rndOfFinBool hf⟩
 
-private theorem word_mem {n : ℕ} (v : Fin n → Bool) : rndOfFinBool.{u} v ∈ rndBinSeqs.{u} :=
-  mem_finSeqs.mpr ⟨_, zfNat_mem_omega n, rndOfFinBool_isFunc v⟩
-
 private theorem branches_cylTree {n : ℕ} (v : Fin n → Bool) :
     branches (place (idFunc ZFSet.omega.{u})) (cylTree (rndOfFinBool v)) = cyl v := by
   ext x
-  simp only [branches, place_id, cylTree, ZFSet.mem_sep, word_mem, true_and, cons_iff, cyl,
+  simp only [branches, place_id, cylTree, ZFSet.mem_sep, rndOfFinBool_mem_binSeqs, true_and,
+    cons_iff, cyl,
     mem_ofPred_eq, funext_iff]
   exact ⟨fun h i ↦ (h n i i.isLt i.isLt).symm, fun h k i hi _ ↦ (h ⟨i, hi⟩).symm⟩
 
@@ -106,7 +100,7 @@ private theorem cylTree_pruned {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs.{u}) :
     rw [dom_eq_of_isFunc (rndOfFinBool_isFunc w)] at hmt
     have hjk : j ≤ k := not_lt.mp fun h ↦
       ZFSet.mem_irrefl _ (hmt (zfNat_mem_iff.mpr h))
-    refine ZFSet.mem_sep.mpr ⟨rndOfFinBool_restrict hjk w ▸ word_mem _, ?_⟩
+    refine ZFSet.mem_sep.mpr ⟨rndOfFinBool_restrict hjk w ▸ rndOfFinBool_mem_binSeqs _, ?_⟩
     exact fun i hi b hb b' hb' h1 h2 ↦ hc i hi b hb b' hb' h1 (mem_restrict.mp h2).1
   · obtain ⟨htB, hc⟩ := ZFSet.mem_sep.mp ht
     obtain ⟨_, _, hf⟩ := mem_finSeqs.mp hs
@@ -309,11 +303,12 @@ theorem separable_randomPoset (W : CTM.{u}) :
         (randomSet_cond v ▸ randomSet_mono _ _ hrc)) (measure_ne_top _ _)
       linarith
     · intro h
-      have hc := cond_mem (W := W) (word_mem v)
+      have hc := cond_mem (W := W) (rndOfFinBool_mem_binSeqs v)
       obtain ⟨r, hrp, hrc, hr⟩ := randomSet_inter omega_mem hωs hp hc (by
         rw [randomSet_cond]
         exact lt_trans (by positivity) h)
-      refine ZFSet.mem_pairSep.mpr ⟨p, hp, _, word_mem v, rfl, _, hc, hCm.mpr ⟨word_mem v, rfl⟩,
+      refine ZFSet.mem_pairSep.mpr ⟨p, hp, _, rndOfFinBool_mem_binSeqs v, rfl, _, hc, hCm.mpr
+        ⟨rndOfFinBool_mem_binSeqs v, rfl⟩,
         r, hrp.mem_left, hrp, hrc, fun h1 ↦ ?_⟩
       have h1 := h1.2.2
       rw [hr, randomSet_cond, measure_cyl] at h1
@@ -332,8 +327,9 @@ theorem separable_randomPoset (W : CTM.{u}) :
     have h4 : x ∈ cyl v' := randomSet_cond v' ▸ randomSet_mono _ _ hrc' hx
     obtain ⟨i, hi, h5⟩ := (pair_mem_rndOfFinBool_iff _ _ _).mp h1
     obtain ⟨j, hj, h6⟩ := (pair_mem_rndOfFinBool_iff _ _ _).mp h2
-    have h7 : v i = true := (digit_inj (a := true) (b := v i) (by simpa using h5)).symm
-    have h8 : v' j = false := (digit_inj (a := false) (b := v' j) (by simpa using h6)).symm
+    have h7 : v i = true := (rnd_bool_eq_of_zf (b₁ := true) (b₂ := v i) (by simpa using h5)).symm
+    have h8 : v' j = false := (rnd_bool_eq_of_zf (b₁ := false) (b₂ := v' j)
+      (by simpa using h6)).symm
     have h9 := congrFun h3 i
     have h10 := congrFun h4 j
     beta_reduce at h9 h10
@@ -341,7 +337,7 @@ theorem separable_randomPoset (W : CTM.{u}) :
     rw [← hj, h8, h9] at h10
     exact absurd h10 (by simp)
   · obtain ⟨n, v, hv⟩ := exists_most hp
-    exact ⟨p, hp, .refl hp, _, word_mem v, (hLm hp).mpr hv⟩
+    exact ⟨p, hp, .refl hp, _, rndOfFinBool_mem_binSeqs v, (hLm hp).mpr hv⟩
   · obtain ⟨n, v, rfl⟩ := exists_word hs
     rw [hLm hp] at h
     rw [hLm hq] at h'
@@ -384,9 +380,9 @@ theorem separable_randomPoset (W : CTM.{u}) :
     obtain ⟨r, hrp, hrq, hr⟩ := randomSet_inter omega_mem hωs hp hq (hw.trans_le
       (measureReal_mono (fun y hy ↦ hy.1.1) (measure_ne_top _ _)))
     obtain ⟨r', hr', hrc, -⟩ := randomSet_inter omega_mem hωs hrp.mem_left
-      (cond_mem (W := W) (word_mem w)) (hw.trans_le (measureReal_mono (fun y hy ↦
+      (cond_mem (W := W) (rndOfFinBool_mem_binSeqs w)) (hw.trans_le (measureReal_mono (fun y hy ↦
         ⟨hr ▸ hy.1.1, (randomSet_cond w).symm ▸ hy.2⟩) (measure_ne_top _ _)))
-    refine ⟨r', _, _, hr'.trans hrp, hr'.trans hrq, hrc, hCm.mpr ⟨word_mem w, rfl⟩,
+    refine ⟨r', _, _, hr'.trans hrp, hr'.trans hrq, hrc, hCm.mpr ⟨rndOfFinBool_mem_binSeqs w, rfl⟩,
       (pair_mem_rndOfFinBool_iff _ _ _).mpr ⟨⟨l, by omega⟩, rfl, ?_⟩,
       (pair_mem_rndOfFinBool_iff _ _ _).mpr ⟨⟨l', by omega⟩, rfl, ?_⟩⟩
     · rw [← congrFun hxw ⟨l, by omega⟩]

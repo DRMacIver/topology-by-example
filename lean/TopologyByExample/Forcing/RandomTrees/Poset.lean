@@ -175,8 +175,8 @@ theorem idealConds_mem : idealConds V ∈ V := by
     fun hS ↦ and_congr_right fun _ ↦ and_congr Iff.rfl (key hS)
 
 theorem one_mem_idealConds : ZFSet.pair ∅ ∅ ∈ idealConds V :=
-  mem_idealConds.mpr ⟨⟨empty_mem V, ZFSet.empty_subset _, empty_countable⟩,
-    ⟨empty_mem V, ZFSet.empty_subset _, empty_countable⟩,
+  mem_idealConds.mpr ⟨⟨empty_mem V, ZFSet.empty_subset _, isCountableIn_empty⟩,
+    ⟨empty_mem V, ZFSet.empty_subset _, isCountableIn_empty⟩,
     fun _ hI ↦ ⟨∅, (mem_goods.mp hI).1.empty_mem, fun _ _ h ↦ (ZFSet.notMem_empty _ h).elim⟩,
     fun _ _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
 

@@ -44,6 +44,7 @@ import TopologyByExample.Forcing.OneSidedCoding.WideRows
 import TopologyByExample.Forcing.AutomorphismModels.Reaching.SilverCohen
 import TopologyByExample.Forcing.SplittingTrees.Lines
 import TopologyByExample.Forcing.TrivialGluing.SilverLines
+import TopologyByExample.Forcing.UnseparatedSteps.FillerRows
 
 /-!
 # Trivial automorphisms, `Q`-sets, free sequences and steps of towers in one model
@@ -81,6 +82,7 @@ open Forcing.PartitionForcing.SmallTrees (smallTreeSpec)
 open Forcing.FarRelationRows (UsesFree guessStages limits limits_mem nexts sameStage_limit
   sameStage_next)
 open Forcing.FarQSetRows (twoIterands emptyStages emptyStages_mem IsClearBook IsFiller pairRows)
+open TopologyByExample.Forcing.FarQSetRows (isFiller_smallTree)
 
 /-- The rows given by two injections with disjoint ranges have two elements. -/
 private theorem rowsOfTwo_digits {c₀ c₁ : ZFSet.{u}} (h : Digits c₀ c₁) : RowsOfTwo (c₀ ∪ c₁) := by
@@ -113,11 +115,6 @@ private theorem isGood_filler {n : Bool} {C B X : ZFSet.{u}}
     {R : CSIterSpec M (aleph2In M.carrier)} (h : IsFiller R) : IsGood n C B X R :=
   have hr := h.total.mono fun _ _ ↦ Forcing.RowHitting.TotallyProper.rowPreserving
   ⟨h.isBackdrop, h.preservesLines _ _ _ _, fun e _ ↦ hr.mono fun _ _ h ↦ h e, fun _ ↦ hr⟩
-
-private theorem isFiller_smallTree : IsFiller (smallTreeSpec M) :=
-  ⟨(PartitionForcing.SmallTrees.isBackdrop_smallTree M).pic,
-    PartitionForcing.SmallTrees.supplies_smallTree_totallyProper M,
-    PartitionForcing.SmallTrees.smallTree_small M⟩
 
 /-- There are a tower and a family of closed sets whose lines are preserved by splitting trees,
 Silver forcing and wide trees. -/

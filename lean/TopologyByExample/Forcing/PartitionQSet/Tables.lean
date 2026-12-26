@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.Extend
 public import TopologyByExample.Forcing.PartitionTight.Join
 import TopologyByExample.Forcing.PartitionTight.Uniform
+import TopologyByExample.Forcing.PartitionTight.Sets
 
 /-!
 # Tables for the coding forcing
@@ -80,10 +81,6 @@ theorem tab_shade (hle : ∀ a ∈ P, ∀ b ∈ P, ZFSet.pair a b ∈ le ↔ a �
 theorem Tab.below (h : Tab C Ω P T n p) (hr : r ⊆ p) : Tab C Ω P T n r :=
   ⟨fun s hs hsr ↦ h.down s hs fun _ hx ↦ hr (hsr hx), h.mono,
     fun s hs hsr ↦ h.ext s hs fun _ hx ↦ hr (hsr hx)⟩
-
-/-- For every requirement there is a good label. -/
-theorem exists_good_label (C b : ZFSet.{u}) (m : ℕ) : ∃ x, Good C b m x :=
-  ⟨label m [] 0, by simp, by simp⟩
 
 /-- Two good labels are parts of one good label. -/
 theorem exists_join {x y : ℕ} (hx : Good C b m x) (hy : Good C b m y) :
@@ -218,7 +215,7 @@ theorem Tab.exists_dcd (h : Tab C Ω (Cnd V B A e Y) T n r) (hr : r ∈ Cnd V B 
       lt := fun x y ↦ Part x.val y.val ∧ ¬ Part y.val x.val
       le_refl := fun x ↦ .refl _
       le_trans := fun _ _ _ h h' ↦ h.trans h' }
-  obtain ⟨x₀, hx₀⟩ := exists_good_label C b m
+  obtain ⟨x₀, hx₀⟩ := exists_good C b m
   obtain ⟨x, -, t, ht, h1, h2, h3⟩ := exists_off S (σ := {x // Good C b m x})
     (Γ := fun x s ↦ ZFSet.pair s (nd (u ++ [x.val])) ∈ T) hr hf (fun x s hs hsr hsF ↦ by
       obtain ⟨s', hs', h1, y, hy, h2⟩ := h.ext s hs hsr u hn (hd s hs hsr hsF) b hb m

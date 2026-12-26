@@ -11,6 +11,7 @@ import TopologyByExample.Forcing.CoherentTree.Skeleton
 import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!
 # A Souslin order from a Souslin tree
@@ -31,16 +32,9 @@ universe u
 namespace TopologyByExample.Forcing.PnRows
 
 open TransitiveModel
+open TreePoset (exists_max)
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {T : ZFSet.{u}}
-
-private theorem exists_max {a b : ZFSet.{u}} (ha : a ∈ aleph1In N) (hb : b ∈ aleph1In N) :
-    ∃ c ∈ aleph1In N, a ⊆ c ∧ b ⊆ c := by
-  have ho := isOrdinal_aleph1In (M := N)
-  rcases (ho.mem ha).mem_trichotomous (ho.mem hb) with h | rfl | h
-  · exact ⟨b, hb, (ho.mem hb).isTransitive _ h, fun _ h ↦ h⟩
-  · exact ⟨a, ha, fun _ h ↦ h, fun _ h ↦ h⟩
-  · exact ⟨a, ha, fun _ h ↦ h, (ho.mem ha).isTransitive _ h⟩
 
 /-- The elements with bounded sets of successors are bounded. -/
 private theorem exists_bound {R : ZFSet.{u}} (hR : R ∈ N)

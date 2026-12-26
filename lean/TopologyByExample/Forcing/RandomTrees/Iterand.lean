@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.RandomTrees.Stage
 public import TopologyByExample.Forcing.Miller.Stage
 public import TopologyByExample.Forcing.ProperIteration.Alternate
+public import TopologyByExample.Forcing.TreePoset.Iterand
 import TopologyByExample.Forcing.Boolean.Inclusion
 import all TopologyByExample.Forcing.Examples.LaverModel
 
@@ -387,26 +388,11 @@ theorem val_idealQle : val G (idealQle M.carrier P.P P.le) =
 
 end Eval
 
-/-- A name for the largest condition. -/
-def idealOne : ZFSet.{u} := opairName ∅ ∅ ∅
-
-/-- The name of the largest condition is in the model. -/
-theorem idealOne_mem {M : Set ZFSet.{u}} [TransitiveModel M] : idealOne.{u} ∈ M :=
-  opairName_mem (empty_mem M) (empty_mem M) (empty_mem M)
-
 /-- The name of the largest condition is in the pool. -/
 theorem idealOne_mem_idealPool {M : Set ZFSet.{u}} [TransitiveModel M] {P : ZFSet.{u}}
-    (hP : P ∈ M) : idealOne.{u} ∈ idealPool M P :=
+    (hP : P ∈ M) : stageOne.{u} ∈ idealPool M P :=
   mem_pairN.mpr ⟨∅, (mem_powN hP (pointN_mem hP)).mpr ⟨empty_mem M, ZFSet.empty_subset _⟩, ∅,
     (mem_powN hP (promiseN_mem hP)).mpr ⟨empty_mem M, ZFSet.empty_subset _⟩, rfl⟩
-
-/-- The value of the name of the largest condition. -/
-theorem val_idealOne {G : Set ZFSet.{u}} (h0 : ∅ ∈ G) :
-    val G idealOne.{u} = ZFSet.pair ∅ ∅ := by
-  have he : val G (∅ : ZFSet.{u}) = ∅ := (ZFSet.eq_empty _).mpr fun x hx ↦ by
-    obtain ⟨_, _, h, -⟩ := mem_val.mp hx
-    exact ZFSet.notMem_empty _ h
-  rw [idealOne, val_opairName h0, he]
 
 /-- **The iterand.** The poset for all good ideals of the extension by `P`, in the form
 needed in a countable support iteration. -/
@@ -415,11 +401,11 @@ def idealForced (M : CTM.{u}) (P : ForcingPoset M.carrier) (ho : P.one = ∅) :
   B := idealPool M.carrier P.P
   qP := idealQP M.carrier P.P P.le
   qLe := idealQle M.carrier P.P P.le
-  qOne := idealOne
+  qOne := stageOne
   B_mem := idealPool_mem P.P_mem
   Q_P_mem := idealQP_mem P.P_mem P.le_mem
   Q_le_mem := idealQle_mem P.P_mem P.le_mem
-  Q_one_mem := idealOne_mem
+  Q_one_mem := stageOne_mem
   B_names := fun _ ↦ isName_idealPool P.P_mem (ho ▸ P.one_mem_P)
   Q_P_name := isName_idealQP M P ho
   Q_le_name := isName_idealQle M P ho
@@ -427,7 +413,7 @@ def idealForced (M : CTM.{u}) (P : ForcingPoset M.carrier) (ho : P.one = ∅) :
   Q_one_mem_B := idealOne_mem_idealPool P.P_mem
   evalPoset := fun {_} hG ↦ ⟨idealOrderPoset (M.extend P hG).carrier (aleph1In M.carrier),
     (val_idealQP M P ho hG).symm, (val_idealQle M P ho hG).symm,
-    (val_idealOne (ho ▸ hG.one_mem)).symm⟩
+    (val_stageOne (ho ▸ hG.one_mem)).symm⟩
   B_full := by
     intro r hr σ hs hsn hf
     obtain ⟨τ, ht, hval⟩ := exists_idealPool M P ho hs hsn
@@ -441,7 +427,7 @@ def idealForced (M : CTM.{u}) (P : ForcingPoset M.carrier) (ho : P.one = ∅) :
 extension, provided that the extension has the same `ω₁`. -/
 theorem eval_eq_idealPoset {M : CTM.{u}} {P : ForcingPoset M.carrier} (ho : P.one = ∅)
     (Q : ForcedPosetData M P) (hQP : Q.qP = idealQP M.carrier P.P P.le)
-    (hQle : Q.qLe = idealQle M.carrier P.P P.le) (hQo : Q.qOne = idealOne)
+    (hQle : Q.qLe = idealQle M.carrier P.P P.le) (hQo : Q.qOne = stageOne)
     {G : Set ZFSet.{u}} (hG : IsGeneric P G)
     (h1 : aleph1In (M.extend P hG).carrier = aleph1In M.carrier) :
     Q.eval hG = idealPoset (M.extend P hG).carrier := by
@@ -449,7 +435,7 @@ theorem eval_eq_idealPoset {M : CTM.{u}} {P : ForcingPoset M.carrier} (ho : P.on
   refine ForcingPoset.eq_of_data ?_ ?_ ?_
   · rw [Q.eval_P hG, hQP, val_idealQP M P ho hG]
   · rw [Q.eval_le hG, hQle, val_idealQle M P ho hG]
-  · rw [Q.eval_one hG, hQo, val_idealOne (ho ▸ hG.one_mem)]
+  · rw [Q.eval_one hG, hQo, val_stageOne (ho ▸ hG.one_mem)]
     rfl
 
 /-- The countable support iteration of the poset for all good ideals, of any length in the model. An
@@ -461,11 +447,11 @@ def idealSpec (M : CTM.{u}) {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier) (ho : ZFSe
   stageB := fun _ P _ ↦ idealPool M.carrier P
   stageQP := fun _ ↦ idealQP M.carrier
   stageQle := fun _ ↦ idealQle M.carrier
-  stageQone := fun _ _ _ ↦ idealOne
+  stageQone := fun _ _ _ ↦ stageOne
   stageB_mem := fun _ _ _ _ hP _ ↦ idealPool_mem hP
   stageQP_mem := fun _ _ _ _ ↦ idealQP_mem
   stageQle_mem := fun _ _ _ _ ↦ idealQle_mem
-  stageQone_mem := fun _ _ _ _ _ _ ↦ idealOne_mem
+  stageQone_mem := fun _ _ _ _ _ _ ↦ stageOne_mem
   stageB_def := (definable_idealPool (M := M.carrier)).reindex (fun | 0 => 1 | _ => 3)
   stageQP_def := (definable_idealQP (M := M.carrier)).reindex (· + 1)
   stageQle_def := (definable_idealQle (M := M.carrier)).reindex (· + 1)

@@ -55,7 +55,7 @@ private theorem ord_union_eq_left_or_right {α β : ZFSet.{u}}
     refine ⟨?_, hsub⟩
     ext z; rw [ZFSet.mem_union]; exact ⟨fun h => h.elim id (fun hz => hsub hz), Or.inl⟩
 
-private theorem isOrdinal_union {α β : ZFSet.{u}}
+theorem isOrdinal_union {α β : ZFSet.{u}}
     (hα : ZFSet.IsOrdinal α) (hβ : ZFSet.IsOrdinal β) : ZFSet.IsOrdinal (α ∪ β) := by
   rcases ord_union_eq_left_or_right hα hβ with ⟨heq, _⟩ | ⟨heq, _⟩
   · rw [heq]; exact hα
@@ -636,7 +636,7 @@ def binSeqsIn (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
   ZFSet.sep (fun t => ∃ α ∈ aleph1In M, ZFSet.IsFunc α (zfNat.{u} 2) t)
     (TransitiveModel.powersetIn M (ZFSet.prod (aleph1In M) (zfNat.{u} 2)))
 
-private theorem delta0Pred_isFunc {c : ZFSet.{u}} (hcM : c ∈ M) :
+theorem delta0Pred_isFunc {c : ZFSet.{u}} (hcM : c ∈ M) :
     Delta0Pred M (fun ρ => ZFSet.IsFunc (ρ 0) c (ρ 1)) := by
   have hTrans := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)

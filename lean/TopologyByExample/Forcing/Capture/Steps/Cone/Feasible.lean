@@ -59,7 +59,7 @@ theorem Feasible.positive (h : Base V X S) (hs : Sections V X) (hf : FreshSectio
     ((p.support.and ((p.large _).mp ht)).mono fun _ h ↦ (he _ h.1).mpr h.2)
   have htst := hc _ (mem_templates.mpr ⟨⟨⟨hw, hg⟩, ha', hc'⟩, hh',
     zfNat_mem_omega d, zfNat_mem_omega n⟩)
-  simp only [Preserves, Suitable, Ready, scope, older, atoms, fields, bound, key,
+  simp only [Preserves, Suitable, Ready, scope, older, atoms, fields, CaptureSmall.Check.bound, key,
     unpack_pair] at htst
   have hp := htst ⟨hω, hv, hw'⟩ U g.mem ((PositiveCone.guiding_iff h hs g.mem).mpr g)
     t ht' ⟨ho', hu, hd, hx, hb', hf'⟩ Z hz (ha _ hw hω hy)

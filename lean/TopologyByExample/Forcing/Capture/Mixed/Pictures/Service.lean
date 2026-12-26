@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Cone
+import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
 # Coding a simultaneous reservation
@@ -43,20 +44,13 @@ def Serves (B L C A D δ e W q : ZFSet.{u}) : Prop :=
       ∃ b ∈ D, ZFSet.pair (ZFSet.pair σ ζ) b ∈ W ∧ ∃ s ∈ A, EvR e b s ∧ Clear p s ∧
         Covers B L Z δ s q
 
-/-- A table contains the indicated triple. -/
-theorem pure_entry (a b c W : ℕ) : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
-    ZFSet.pair (ZFSet.pair (ρ a) (ρ b)) (ρ c) ∈ ρ W :=
-  (PureDelta0.bex_pair_mem W ((PureDelta0.isPair (a + 2) (b + 2) 1).and
-    (PureDelta0.eq 0 (c + 2)))).of_iff fun ρ ↦ by
-      change (∃ i j, ZFSet.pair i j ∈ ρ W ∧ i = ZFSet.pair (ρ a) (ρ b) ∧ j = ρ c) ↔ _
-      exact ⟨fun ⟨_, _, h, rfl, rfl⟩ ↦ h, fun h ↦ ⟨_, _, h, rfl, rfl⟩⟩
-
 /-- The table test is bounded. -/
 theorem pure_serves (B L C A D δ e W q : ℕ) : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
     Serves (ρ B) (ρ L) (ρ C) (ρ A) (ρ D) (ρ δ) (ρ e) (ρ W) (ρ q) :=
   ((pureDelta0_isFunction W).and (.ball_pair_mem e (.ball_pair_mem (e + 2)
     ((PureDelta0.mem 2 (C + 4)).imp ((pure_holds 2 0).imp (.bex (D + 4)
-      ((pure_entry 4 2 0 (W + 5)).and (.bex (A + 5) ((pureDelta0_evR (e + 6) 1 0).and
+      ((rnd_pureDelta0_pairPairMem 4 2 0 (W + 5)).and (.bex (A + 5) ((pureDelta0_evR (e + 6) 1
+        0).and
         ((pure_clear 4 0).and (pure_covers (B + 6) (L + 6) 2 (δ + 6) 0 (q + 6)))))))))))).of_iff
           fun _ ↦ Iff.rfl
 

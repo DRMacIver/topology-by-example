@@ -45,7 +45,7 @@ def distinguished (hD : D ∈ V) : ForcingPoset V where
   le := ZFSet.pairSep (pairOrder hD true).Le (marked hD true) (marked hD true)
   one := (pairOrder hD true).one
   P_mem := marked_mem hD true
-  le_mem := pairSep_mem (le_def _) (marked_mem hD true) (marked_mem hD true)
+  le_mem := pairSep_mem (definable_le _) (marked_mem hD true) (marked_mem hD true)
   one_mem := (pairOrder hD true).one_mem
   one_mem_P := marked_one hD
   le_subset := Filling.pairSep_subset

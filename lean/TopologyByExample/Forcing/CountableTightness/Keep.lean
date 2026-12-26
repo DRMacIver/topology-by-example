@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.CountableTightness.Zones
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.SouslinFree.Catch
 import TopologyByExample.Forcing.TreePoset.Params
+import TopologyByExample.Forcing.Miller.Cardinals
 
 /-!
 # Zones inside uncountably many boxes of a promise
@@ -344,7 +345,7 @@ theorem exists_keep (hK : Model V θ K) (hXK : X ∈ K) (hUK : U ∈ K) (hAK : A
       obtain ⟨n₁, hn₁, h7⟩ := S.eventually_inside Z hv hN hNi hβV hβ hυ hq (hPs hpP) hqp hrun ho
         fun s hs hsl ↦ hop s (ZFSet.mem_sep.mpr ⟨hs, hsl⟩)
       obtain ⟨n₂, hn₂, h8⟩ := hrP o ho e he hoe
-      obtain ⟨n, hn, h9, h10⟩ := omega_max hn₁ hn₂
+      obtain ⟨n, hn, h9, h10⟩ := MillerApproximationIn.upper hn₁ hn₂
       obtain ⟨n', hn', h11⟩ : ∃ n' ∈ ZFSet.omega, n ∈ n' :=
         ⟨_, ZFSet.omega_succ hn, ZFSet.mem_insert _ _⟩
       refine ⟨n', hn', e, he, hze, fun k hk hnk b _ y _ hb hy ↦ ?_⟩
@@ -365,7 +366,7 @@ theorem exists_keep (hK : Model V θ K) (hXK : X ∈ K) (hUK : U ∈ K) (hAK : A
   have hN' : N' ∈ V := sep_mem_of_definable (by have := trans hω hn; zfdef) hN
   have hN'i : IsInfiniteSubOmega N' := by
     refine ⟨fun k hk ↦ hNi.1 (ZFSet.mem_sep.mp hk).1, fun m hm ↦ ?_⟩
-    obtain ⟨j, hj, h7, h8⟩ := omega_max hm hn
+    obtain ⟨j, hj, h7, h8⟩ := MillerApproximationIn.upper hm hn
     obtain ⟨k, hk, hjk⟩ := hNi.2 _ (ZFSet.omega_succ hj)
     have hjk' := omega_mem_trans (hNi.1 hk) (ZFSet.mem_insert _ _) hjk
     have hlt {m} (hm : m ∈ ZFSet.omega) (hmn : m ⊆ j) : m ∈ k := by

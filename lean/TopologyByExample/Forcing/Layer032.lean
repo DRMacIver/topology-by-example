@@ -76,7 +76,6 @@ theorem hasInjectionIn_addOmega1Poset_of_power {κ : ZFSet.{u}}
   obtain ⟨x, _, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hsub hz)
   exact ZFSet.pair_mem_prod.mpr ⟨mem_dom.mpr ⟨y, hz⟩, hy⟩
 
-
 /-- A bound for the number of subsets of the old ω₁, with no GCH assumption. -/
 theorem aleph2CC_powerset_aleph1_bound (M : CTM.{u}) (P : ForcingPoset M.carrier)
     (hcc : HasAleph2CC M.carrier P) {G : Set ZFSet.{u}} (hG : IsGeneric P G)
@@ -95,7 +94,7 @@ theorem aleph2CC_powerset_aleph1_bound (M : CTM.{u}) (P : ForcingPoset M.carrier
     exact (mem_smallSubsetsIn P.P_mem).mpr ⟨hAM, hA'.1, hcc A hAM hA'⟩
   have hNames := TransitiveModel.funsIn_mem h1 (antichainsIn_mem P)
   have hBound := hasInjectionIn_trans hNames (TransitiveModel.funsIn_mem h1 hκ) hκ
-    (hasInjectionIn_funsIn_right h1 (antichainsIn_mem P) hκ hAnti) hpow
+    (hasInjectionIn_funsIn_of_codomain h1 (antichainsIn_mem P) hκ hAnti) hpow
   have hMN : M.carrier ⊆ (M.extend P hG).carrier := subset_genericExtension P hG.one_mem
   exact hasInjectionIn_trans (TransitiveModel.powersetIn_mem (hMN h1)) (hMN hNames) (hMN hκ)
     (ccc_powersetIn_injects_funsIn_antichains M P hG h1) (hBound.in_larger_model hMN)

@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.PartitionTight.OneStep
 import TopologyByExample.Forcing.PartitionTight.Quotient
 import TopologyByExample.Forcing.PartitionTight.Switch
 import TopologyByExample.Forcing.ProperModels.TraceReflect
+import TopologyByExample.Forcing.Examples.OCADefs
 
 /-!
 # Forcings with fusion and forced tables
@@ -80,10 +81,6 @@ theorem ord_mem (A : ArithModel V θ N) (hl : Q.le ∈ N) (hL : L ∈ N) (n : �
   have hne := A.nonempty
   have hn : zfNat n ∈ N := A.nat n
   exact sep_mem_model A.model hl (by bdef hne)
-
-private theorem fst_mem {a b : ZFSet.{u}} (h : ZFSet.pair a b ∈ V) : a ∈ V := by
-  have h1 : ({a} : ZFSet.{u}) ∈ ZFSet.pair a b := by simp [ZFSet.pair]
-  exact trans (trans h h1) (ZFSet.mem_singleton.mpr rfl)
 
 /-- Nodes above `w₀` whose labels are parts of the labels of another node. -/
 def below (w₀ : Node) : ZFSet.{u} := nodeRel fun v u ↦ w₀ <+: v ∧ Under w₀.length v u
@@ -223,7 +220,7 @@ theorem strong_forced (h : Fusing V Q L K I) (hst : stepSet C Ω ∈ V) (hTV : T
         obtain ⟨x, hx⟩ := exists_good C b k
         have h2 : ZFSet.pair (ZFSet.pair b (zfNat k)) (ZFSet.pair (nd w) (nd (w ++ [x]))) ∈
             stepSet C Ω := mem_stepSet.mpr ⟨hb, x, hx, rfl⟩
-        exact fst_mem (trans hst h2)
+        exact oca_fst_mem_of_pair_mem (trans hst h2)
       have h2 : below.{u} w₀ ∈ V := nodeRel_mem (ar_below (arithClosed_reals (V := V)) w₀)
       exact sep_mem_of_definable (by zfdef) hP
     have hDi {d : ZFSet.{u}} : d ∈ D ↔ Q.Le d r ∧ ∃ v x, w₀ <+: v ∧ Under w₀.length v w ∧

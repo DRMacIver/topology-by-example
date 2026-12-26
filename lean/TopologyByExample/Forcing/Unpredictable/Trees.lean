@@ -11,6 +11,7 @@ import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperModels.TreeReals
+import TopologyByExample.Forcing.Examples.OCADefs
 
 /-!
 # The unpredictability principle in the models of Laver, Miller and Sacks forcing
@@ -44,10 +45,6 @@ theorem isImage_def : PureFormula fun V (ρ : ℕ → ZFSet.{u}) ↦ IsImage V (
     (PureFormula.all (PureDelta0.ball 1 ((PureDelta0.pair_mem 0 1 4).imp
       (PureDelta0.mem 1 3))).toPureFormula)
 
-private theorem snd_mem_of_pair {V : Set ZFSet.{u}} [TransitiveModel V] {a b : ZFSet.{u}}
-    (h : ZFSet.pair a b ∈ V) : b ∈ V :=
-  trans (trans h (y := {a, b}) (by simp [ZFSet.pair])) (by simp)
-
 /-- A symmetric poset of subsets of `B` has an involution, if some condition is moved to an
 incompatible one. -/
 theorem hasInvolution_of_symmetric {N : CTM.{u}} {Q : ForcingPoset N.carrier} {B Φ e : ZFSet.{u}}
@@ -61,7 +58,7 @@ theorem hasInvolution_of_symmetric {N : CTM.{u}} {Q : ForcingPoset N.carrier} {B
       ext t
       rw [h.mem_img]
       refine ⟨h1 t, fun ⟨s, hs, hst⟩ ↦ h2 t ?_ s hs hst⟩
-      exact snd_mem_of_pair (trans hΦ hst)
+      exact oca_snd_mem_of_pair_mem (trans hΦ hst)
     · rintro rfl
       exact ⟨fun t ht ↦ h.mem_img.mp ht, fun t _ s hs hst ↦ h.mem_img.mpr ⟨s, hs, hst⟩⟩
   · obtain ⟨h1, h2, h3⟩ := (hQ.le p q).mp hpq

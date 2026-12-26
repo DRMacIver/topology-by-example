@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Bridge.AgreementIn
+public import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Forcing.Layer007
 
 /-!
@@ -25,10 +26,12 @@ namespace TopologyByExample.Forcing.SparseAgreementIn
 
 open PureDelta0
 
-private def SmallAt (w x : ZFSet.{u}) : Prop :=
+/-- Below `w` the set `x` takes no value above its argument. -/
+@[expose] public def SmallAt (w x : ZFSet.{u}) : Prop :=
   ∀ i ∈ w, ∀ v ∈ w, ZFSet.pair i v ∈ x → v ⊆ i
 
-private def MatchAt (w x y i : ZFSet.{u}) : Prop :=
+/-- The values of `x` at `i` in `w` are values of `y`. -/
+@[expose] public def MatchAt (w x y i : ZFSet.{u}) : Prop :=
   ∀ v ∈ w, ZFSet.pair i v ∈ x → ZFSet.pair i v ∈ y
 
 private def DiffAt (w X x y : ZFSet.{u}) : Prop :=
@@ -39,11 +42,11 @@ private def AvoidAt (w x f g : ZFSet.{u}) : Prop :=
   ∃ N ∈ w, ∀ n ∈ w, N ⊆ n → ∀ i ∈ w, ZFSet.pair n i ∈ f →
     ∀ v ∈ w, ZFSet.pair i v ∈ x → ZFSet.pair n v ∉ g
 
-private theorem small_def (w x : ℕ) :
+public theorem small_def (w x : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ SmallAt (ρ w) (ρ x)) :=
   ball w (ball (w + 1) ((pair_mem 1 0 (x + 2)).imp (subset 0 1)))
 
-private theorem match_def (w x y i : ℕ) :
+public theorem match_def (w x y i : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ MatchAt (ρ w) (ρ x) (ρ y) (ρ i)) :=
   ball w ((pair_mem (i + 1) 0 (x + 1)).imp (pair_mem (i + 1) 0 (y + 1)))
 
@@ -59,22 +62,14 @@ private theorem avoid_def (w x f g : ℕ) :
     ((pair_mem 1 0 (f + 3)).imp (ball (w + 3)
       ((pair_mem 1 0 (x + 4)).imp (pair_mem 2 0 (g + 4)).not))))))
 
-private theorem injection_def (a b f : ℕ) :
+public theorem injection_def (a b f : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ IsInjection (ρ a) (ρ b) (ρ f)) :=
   (isFunc a b f).and (ball a (ball (a + 1) (ball (b + 2)
     ((pair_mem 2 0 (f + 3)).imp ((pair_mem 1 0 (f + 3)).imp (eq 2 1))))))
 
-private theorem hasInjection_def (a b : ℕ) :
+public theorem hasInjection_def (a b : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ HasInjectionIn T (ρ a) (ρ b)) :=
   PureFormula.ex (injection_def (a + 1) (b + 1) 0).toPureFormula
-
-private def AlephAt (T : Set ZFSet.{u}) (w a : ZFSet.{u}) : Prop :=
-  ZFSet.IsOrdinal a ∧ ¬ HasInjectionIn T a w ∧ ∀ b ∈ a, HasInjectionIn T b w
-
-private theorem aleph_def (w a : ℕ) :
-    PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ AlephAt T (ρ w) (ρ a)) :=
-  (isOrdinal a).toPureFormula.and ((hasInjection_def a w).not.and
-    (PureFormula.ball a (hasInjection_def 0 (w + 1))))
 
 private def FunsAt (T : Set ZFSet.{u}) (w W : ZFSet.{u}) : Prop :=
   ∀ f ∈ T, f ∈ W ↔ ZFSet.IsFunc w w f
@@ -106,12 +101,12 @@ private theorem body_def (w a W : ℕ) :
           (conclusion_def (w + 1) (W + 1) 0)))))
 
 private def Expanded (T : Set ZFSet.{u}) : Prop :=
-  ∃ w ∈ T, w = ZFSet.omega ∧ ∃ a ∈ T, AlephAt T w a ∧ ∃ W ∈ T,
+  ∃ w ∈ T, w = ZFSet.omega ∧ ∃ a ∈ T, PureFormula.AlephAt T w a ∧ ∃ W ∈ T,
     FunsAt T w W ∧ BodyAt T w a W
 
 private theorem expanded_def : PureFormula (fun T : Set ZFSet.{u} ↦ fun _ ↦ Expanded T) :=
   PureFormula.ex ((isOmega 0).toPureFormula.and
-    (PureFormula.ex ((aleph_def 1 0).and (PureFormula.ex ((funs_def 2 0).and
+    (PureFormula.ex ((PureFormula.alephAt 1 0).and (PureFormula.ex ((funs_def 2 0).and
       (body_def 2 1 0))))))
 
 private theorem output_iff {x i w : ZFSet.{u}} (hx : ZFSet.IsFunc w w x) (hi : i ∈ w)

@@ -105,10 +105,6 @@ theorem test_term_prod_pow_succ :
     Term.{u} fun V _ ρ ↦ ZFSet.prod (powersetIn V (ρ 0)) (cardSuccIn V (ρ 1)) := by
   uform_auto
 
-/-- `Uniform` for `IsFunction`. -/
-theorem test_u_isFunction : Uniform.{u} fun _ _ ρ ↦ IsFunction (ρ 0) := by
-  uform_auto
-
 /-- `Uniform` for `IsDetCode`-shaped uniqueness predicate. -/
 theorem test_u_isDetCode_shape :
     Uniform.{u} fun V _ ρ ↦

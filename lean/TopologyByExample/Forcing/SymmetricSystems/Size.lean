@@ -29,32 +29,9 @@ universe u
 namespace TopologyByExample.SymmetricSystems
 
 open Forcing TransitiveModel ProperIteration PartitionForcing Sys
+open TopologyByExample.Forcing (hasInjectionIn_powersetIn_of_hasInjectionIn)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ x : ZFSet.{u}}
-
-/-- A set has at most as many subsets as a set of at least the same size. -/
-theorem powersetIn_card_mono {X Y : ZFSet.{u}} (hX : X ∈ V) (hY : Y ∈ V)
-    (h : HasInjectionIn V X Y) : HasInjectionIn V (powersetIn V X) (powersetIn V Y) := by
-  obtain ⟨f, hf, hff, hfi⟩ := h
-  have hfn := isFunction_of_isFunc hff
-  have hPX := powersetIn_mem hX
-  obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable (P := fun A B ↦ ∀ y ∈ Y,
-    y ∈ B ↔ ∃ x ∈ A, ZFSet.pair x y ∈ f) hPX (powersetIn_mem hY) (by zfdef) fun A hA ↦ by
-      have hA := trans hPX hA
-      exact ⟨ZFSet.sep (fun y ↦ ∃ x ∈ A, ZFSet.pair x y ∈ f) Y, (mem_powersetIn hY).mpr
-        ⟨sep_mem_of_definable (by zfdef) hY, ZFSet.sep_subset⟩, fun y hy ↦
-          ⟨fun h ↦ (ZFSet.mem_sep.mp h).2, fun h ↦ ZFSet.mem_sep.mpr ⟨hy, h⟩⟩⟩
-  have key {A A' : ZFSet.{u}} (hA : A ∈ powersetIn V X) (hA' : A' ∈ powersetIn V X)
-      (he : apply F A = apply F A') : A ⊆ A' := fun x hx ↦ by
-    have hxX := ((mem_powersetIn hX).mp hA).2 hx
-    have hp := pair_apply_mem hfn ((dom_eq_of_isFunc hff).symm ▸ hxX)
-    have hy := apply_mem_codomain hff hxX
-    obtain ⟨x', hx', h⟩ := (hFs A' hA' _ hy).mp (he ▸ (hFs A hA _ hy).mpr ⟨x, hx, hp⟩)
-    exact hfi x hxX x' (((mem_powersetIn hX).mp hA').2 hx') _ hy hp h ▸ hx'
-  refine ⟨F, hF, hFf, fun A hA A' hA' c _ h h' ↦ ?_⟩
-  have hn := isFunction_of_isFunc hFf
-  have he := (apply_eq_of_mem hn h).trans (apply_eq_of_mem hn h').symm
-  exact (key hA hA' he).antisymm (key hA' hA he.symm)
 
 /-- If `2 ^ ℵ₁ = ℵ₂`, then `H(ℵ₂)` has at most `ℵ₂` elements. -/
 theorem hered_card (hP : HasInjectionIn V (powersetIn V (aleph1In V)) (aleph2In V)) :
@@ -101,7 +78,7 @@ theorem hered_card (hP : HasInjectionIn V (powersetIn V (aleph1In V)) (aleph2In 
   refine hasInjectionIn_trans small_mem (prod_mem hA hB) h2 hi
     (hasInjectionIn_trans (prod_mem hA hB) (prod_mem h2 h2) h2
       (hasInjectionIn_prod_map hA hB h2 h2 (hasInjectionIn_trans hA hB h2
-        (powersetIn_card_mono h11 h1 ?_) hP) hP) ?_)
+        (hasInjectionIn_powersetIn_of_hasInjectionIn h11 h1 ?_) hP) hP) ?_)
   · exact hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In (omega_subset_alephNatIn 1)
   · exact hasInjectionIn_card_prod_self h2 isCardinalIn_aleph2In (omega_subset_alephNatIn 2)
 

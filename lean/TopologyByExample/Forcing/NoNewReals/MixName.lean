@@ -36,15 +36,6 @@ private theorem envOfList_property {R : ZFSet.{u} → Prop} {l : List ZFSet.{u}}
   · simp only [List.getD, hi, getElem?_pos, Option.getD_some, hl _ (List.getElem_mem hi)]
   · simpa only [List.getD, List.getElem?_eq_none (Nat.le_of_not_lt hi), Option.getD_none] using h0
 
-private theorem val_envOfList (G : Set ZFSet.{u}) (l : List ZFSet.{u}) :
-    val G ∘ envOfList l = envOfList (l.map (val G)) := by
-  funext i
-  have h0 : val G (∅ : ZFSet.{u}) = ∅ := (ZFSet.eq_empty _).mpr fun x hx ↦ by
-    obtain ⟨_, _, h, -⟩ := mem_val.mp hx
-    exact ZFSet.notMem_empty _ h
-  simp only [Function.comp_apply, envOfList, List.getD, List.getElem?_map]
-  cases l[i]? <;> simp [h0]
-
 /-- **Mixing.** A name for an element of the iterand with a bounded property. -/
 theorem exists_mix_name (Q : ForcedPosetData M P) {R : (ℕ → ZFSet.{u}) → Prop}
     (hR : PureDelta0 R) (l : List ZFSet.{u}) (hl : ∀ x ∈ l, x ∈ M.carrier)
@@ -64,7 +55,7 @@ theorem exists_mix_name (Q : ForcedPosetData M P) {R : (ℕ → ZFSet.{u}) → P
     have h₂ (i) : IsName P.P (envCons σ (envOfList l) i) := by
       cases i <;> [exact hσn; exact hlN _]
     rw [← truth_lemma hG φ h₁ h₂, hφ (genericExtension M.carrier P.P G)
-      (M.extend P hG).model.trans (val G ∘ _) (fun i ↦ ⟨_, h₁ i, h₂ i, rfl⟩), ← val_envOfList]
+      (M.extend P hG).model.trans (val G ∘ _) (fun i ↦ ⟨_, h₁ i, h₂ i, rfl⟩), ← val_comp_envOfList]
     refine iff_of_eq (congrArg R ?_)
     funext i
     cases i <;> rfl

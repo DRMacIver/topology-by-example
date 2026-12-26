@@ -49,7 +49,7 @@ theorem mem_posts {P : ForcingPoset V} :
 /-- Internality of the decorated vertex set. -/
 theorem posts_mem {P : ForcingPoset V} (hy : Y ∈ V) (hp : p ∈ P.P) : posts P Y p ∈ V := by
   have hm := trans P.P_mem hp
-  exact prod_mem hy (sep_mem_of_definable (by zfdef [le_def P]) P.P_mem)
+  exact prod_mem hy (sep_mem_of_definable (by zfdef [definable_le P]) P.P_mem)
 
 /-- The underlying vertices differ, and no common extension witnesses adjacency. -/
 def Apart (P : ForcingPoset V) (Y E u v : ZFSet.{u}) : Prop :=
@@ -61,7 +61,7 @@ theorem apart_def (P : ForcingPoset V) (hy : Y ∈ V) (he : E ∈ V) :
     Definable2 V (Apart P Y E) := by
   have hP := P.P_mem
   unfold Apart At
-  zfdef [le_def P]
+  zfdef [definable_le P]
 
 /-- Sparsity of the event graph ensures thinness of the decorated ground relation. -/
 theorem ground_thin {P : ForcingPoset M.carrier} (hc : HasCCC M.carrier P) (hy : Y ∈ M.carrier)
@@ -75,7 +75,7 @@ theorem ground_thin {P : ForcingPoset M.carrier} (hc : HasCCC M.carrier P) (hy :
       (hn : ZFSet.pair x q ≠ ZFSet.pair y r) :=
     ha _ h _ h' hn x (hh h).1 q (hh h).2.mem_left y (hh h').1 r (hh h').2.mem_left rfl rfl
   let R (r x : ZFSet.{u}) := ∃ q ∈ P.P, ZFSet.pair x q ∈ A ∧ P.Le r q
-  have hR : Definable2 M.carrier R := by unfold R; zfdef [le_def P]
+  have hR : Definable2 M.carrier R := by unfold R; zfdef [definable_le P]
   obtain ⟨B, hB, -, hcnt, hsub⟩ := possible hc hy hR (by
     rintro r b h x ⟨q, hq, hx, hl⟩
     exact ⟨_, hq, hx, h.trans hl⟩) (by

@@ -162,53 +162,6 @@ private theorem sacks_pureDelta0_isRestrict (tIdx mIdx rIdx : ℕ) :
   · intro pr hpr; obtain ⟨hprt, a, ham, b, hEq⟩ := mem_restrict.mp hpr; exact ⟨hprt, a, b, hEq, ham⟩
   · intro pr hprt a b hEq ham; exact mem_restrict.mpr ⟨hprt, a, ham, b, hEq⟩
 
-private theorem sacks_pureDelta0_isOpairName0 (zIdx aIdx bIdx zeroIdx : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      ρ zIdx = opairName (ρ zeroIdx) (ρ aIdx) (ρ bIdx)) := by
-  have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      ∃ u₁ ∈ ρ zIdx, ∃ u₂ ∈ ρ zIdx, (∀ x ∈ ρ zIdx, x = u₁ ∨ x = u₂) ∧
-        ∃ s₁ ∈ dom (ρ zIdx), u₁ = ZFSet.pair s₁ (ρ zeroIdx) ∧
-          (∀ y ∈ s₁, y = ZFSet.pair (ρ aIdx) (ρ zeroIdx)) ∧
-          ZFSet.pair (ρ aIdx) (ρ zeroIdx) ∈ s₁ ∧
-        ∃ s₂ ∈ dom (ρ zIdx), u₂ = ZFSet.pair s₂ (ρ zeroIdx) ∧
-          (∀ y ∈ s₂, y = ZFSet.pair (ρ aIdx) (ρ zeroIdx) ∨ y = ZFSet.pair (ρ bIdx) (ρ zeroIdx)) ∧
-          ZFSet.pair (ρ aIdx) (ρ zeroIdx) ∈ s₂ ∧ ZFSet.pair (ρ bIdx) (ρ zeroIdx) ∈ s₂) :=
-    PureDelta0.bex zIdx (PureDelta0.bex (zIdx + 1)
-      ((PureDelta0.ball (zIdx + 2) ((PureDelta0.eq 0 2).or (PureDelta0.eq 0 1))).and
-        (PureDelta0.bex_dom (zIdx + 2)
-          ((PureDelta0.isPair 0 (zeroIdx + 3) 2).and
-            ((PureDelta0.ball 0 (PureDelta0.isPair (aIdx + 4) (zeroIdx + 4) 0)).and
-              ((PureDelta0.pair_mem (aIdx + 3) (zeroIdx + 3) 0).and
-                (PureDelta0.bex_dom (zIdx + 3)
-                  ((PureDelta0.isPair 0 (zeroIdx + 4) 2).and
-                    ((PureDelta0.ball 0 ((PureDelta0.isPair (aIdx + 5) (zeroIdx + 5) 0).or
-                        (PureDelta0.isPair (bIdx + 5) (zeroIdx + 5) 0))).and
-                      ((PureDelta0.pair_mem (aIdx + 4) (zeroIdx + 4) 0).and
-                        (PureDelta0.pair_mem (bIdx + 4) (zeroIdx + 4) 0)))))))))))
-  refine hRaw.of_iff fun ρ => ⟨?_, ?_⟩
-  · rintro ⟨u₁, hu₁, u₂, hu₂, hAll, s₁, _, rfl, hs₁All, hs₁a, s₂, _, rfl, hs₂All, hs₂a, hs₂b⟩
-    have hs₁Eq : s₁ = upairName (ρ zeroIdx) (ρ aIdx) (ρ aIdx) := ZFSet.ext fun y => by
-      rw [upairName, ZFSet.mem_pair]
-      exact ⟨fun hy => Or.inl (hs₁All y hy), fun h => h.elim (· ▸ hs₁a) (· ▸ hs₁a)⟩
-    have hs₂Eq : s₂ = upairName (ρ zeroIdx) (ρ aIdx) (ρ bIdx) := ZFSet.ext fun y => by
-      rw [upairName, ZFSet.mem_pair]
-      exact ⟨hs₂All y, fun h => h.elim (· ▸ hs₂a) (· ▸ hs₂b)⟩
-    ext x; rw [opairName, upairName, ZFSet.mem_pair, ← hs₁Eq, ← hs₂Eq]
-    exact ⟨hAll x, fun h => h.elim (· ▸ hu₁) (· ▸ hu₂)⟩
-  · intro hEq; rw [hEq]
-    let s₁ := upairName (ρ zeroIdx) (ρ aIdx) (ρ aIdx)
-    let s₂ := upairName (ρ zeroIdx) (ρ aIdx) (ρ bIdx)
-    have h1 : ZFSet.pair s₁ (ρ zeroIdx) ∈ opairName (ρ zeroIdx) (ρ aIdx) (ρ bIdx) :=
-      ZFSet.mem_pair.mpr (Or.inl rfl)
-    have h2 : ZFSet.pair s₂ (ρ zeroIdx) ∈ opairName (ρ zeroIdx) (ρ aIdx) (ρ bIdx) :=
-      ZFSet.mem_pair.mpr (Or.inr rfl)
-    refine ⟨_, h1, _, h2, fun x hx => ZFSet.mem_pair.mp hx,
-      s₁, mem_dom.mpr ⟨_, h1⟩, rfl,
-      fun y hy => (ZFSet.mem_pair.mp hy).elim id id, ZFSet.mem_pair.mpr (Or.inl rfl),
-      s₂, mem_dom.mpr ⟨_, h2⟩, rfl,
-      fun y hy => ZFSet.mem_pair.mp hy, ZFSet.mem_pair.mpr (Or.inl rfl),
-      ZFSet.mem_pair.mpr (Or.inr rfl)⟩
-
 /-- `PureDelta0` predicate stating that every node `t ∈ T` of length `> n` has bit `b` at `n`. -/
 private theorem pureDelta0_sacksForcesBit :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
@@ -227,7 +180,7 @@ private theorem exists_aleph2OmegaPairNames (M : CTM.{u}) :
   have hW : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have h2M : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
   have hCk := definable2_check (M := M.carrier) h0M
-  have hOp := ((sacks_pureDelta0_isOpairName0 0 1 2 3).toDefinablePred.reindex
+  have hOp := ((lm_pureDelta0_isOpairName0 0 1 2 3).toDefinablePred.reindex
     (fun | 0 => 1 | 1 => 2 | 2 => 3 | _ => 0)).spec h0M
   let R (pr y : ZFSet.{u}) : Prop :=
     ∃ α ∈ aleph2In M.carrier, ∃ n ∈ ZFSet.omega.{u}, pr = ZFSet.pair α n ∧
@@ -296,7 +249,7 @@ private theorem exists_sacksAllRealsName (M : CTM.{u}) :
         (fun | 0 => τ | 1 => check ∅ n | _ => check ∅ (zfNat.{u} 1))
   have hCondDef : Definable2 M.carrier Cond := by
     have hCk := definable2_check (M := M.carrier) h0M
-    have hOp := ((sacks_pureDelta0_isOpairName0 0 1 2 3).toDefinablePred.reindex
+    have hOp := ((lm_pureDelta0_isOpairName0 0 1 2 3).toDefinablePred.reindex
       (fun | 0 => 1 | 1 => 2 | 2 => 3 | _ => 0)).spec h0M
     have hRestr := (sacks_pureDelta0_isRestrict 0 1 2).toDefinablePred (M := M.carrier)
     have hUF := (DefinablePred.uniformForces (M := M.carrier) φ 1 2 5

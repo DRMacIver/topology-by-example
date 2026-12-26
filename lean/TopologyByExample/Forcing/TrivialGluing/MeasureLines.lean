@@ -13,6 +13,7 @@ import TopologyByExample.Forcing.PPoint.LimitPairs
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 import all TopologyByExample.Forcing.PartitionTight.Forced
 import all TopologyByExample.Forcing.PartitionTight.Fusion
+import TopologyByExample.Forcing.Examples.OCADefs
 
 /-!
 # Posets of sets of positive measure preserve that positive trees meet a line
@@ -245,7 +246,7 @@ private theorem forced_ext (hst : stepSet C Ω ∈ V) (hTV : T ∈ V)
       obtain ⟨x, hx⟩ := exists_good C b k
       have h2 : ZFSet.pair (ZFSet.pair b (zfNat k)) (ZFSet.pair (nd w) (nd (w ++ [x]))) ∈
           stepSet C Ω := mem_stepSet.mpr ⟨hb, x, hx, rfl⟩
-      exact fst_mem (trans hst h2)
+      exact oca_fst_mem_of_pair_mem (trans hst h2)
     have h2 : below.{u} w₀ ∈ V := nodeRel_mem (ar_below (arithClosed_reals (V := V)) w₀)
     exact sep_mem_of_definable (by zfdef) hP
   have hDi {d : ZFSet.{u}} : d ∈ D ↔ Q.Le d c ∧ ∃ v x, w₀ <+: v ∧ Under w₀.length v w ∧

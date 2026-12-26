@@ -74,7 +74,7 @@ theorem System.noNew {H : System M.carrier D B} {hE : E ∈ M.carrier}
     · rintro ⟨hy, p, hp, hl, hpy⟩
       exact (h y hy).mpr ⟨p, (htest p hp).mpr hl, hpy⟩
   rw [he]
-  exact sep_mem_of_definable (by zfdef [le_def (H.poset hE)]) hA
+  exact sep_mem_of_definable (by zfdef [definable_le (H.poset hE)]) hA
 
 /-- Each pattern order in the preparation extension adds no countable subsets
 of a ground set. -/

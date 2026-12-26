@@ -14,6 +14,7 @@ import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Layer028
 import Mathlib.Data.Fintype.Pi
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # A universe with a Souslin tree, large cardinal characteristics and large `2^ℵ₁`
@@ -53,7 +54,7 @@ private noncomputable def str (x : ℕ → Bool) (L : ℕ) : ZFSet.{u} :=
   rndOfFinBool fun i : Fin L ↦ x i
 
 /-- The bit `b` as a set. -/
-private noncomputable def bit (b : Bool) : ZFSet.{u} := zfNat (if b then 1 else 0)
+@[expose] noncomputable def bit (b : Bool) : ZFSet.{u} := zfNat (if b then 1 else 0)
 
 private theorem bit_injective {a b : Bool} (h : bit.{u} a = bit b) : a = b := by
   have := zfNat_injective h
@@ -263,7 +264,8 @@ private theorem not_meagreCoveringEqAleph1In_of_exists_predicts
       obtain ⟨a, ha, has⟩ := choose_fun hD fun m ↦
         let ⟨w, hw, h⟩ := exists_avoids (hFn T hT) m
         ⟨r w, w, hw, (hr w hw _).mpr rfl, h⟩
-      refine ⟨_, code_mem_iff.mpr ha, forall_omega.mpr fun m ↦ forall_omega.mpr fun k hk ↦ ?_⟩
+      refine ⟨_, code_mem_iff.mpr ha, forall_mem_omega.mpr fun m ↦ forall_mem_omega.mpr fun k hk ↦
+        ?_⟩
       exact pair_code.mp hk ▸ has m
   have hX : ran S ∈ M := ran_mem hS
   have hXs : ran S ⊆ omegaFunsIn M := fun x hx ↦
@@ -307,7 +309,7 @@ private theorem not_meagreCoveringEqAleph1In_of_exists_predicts
   obtain ⟨B, hBM, hBs⟩ := choose_fun hL fun m ↦ by
     obtain ⟨k, hk⟩ := hlen (b m)
     refine ⟨max k (m + 1), zfNat_mem_iff.mpr (by omega), fun w hw ↦ ?_⟩
-    simp only [forall_omega, pair_code, zfNat_subset_iff, zfNat_mem_iff, hr w hw]
+    simp only [forall_mem_omega, pair_code, zfNat_subset_iff, zfNat_mem_iff, hr w hw]
     rintro j l rfl rfl hjl i c - hi
     exact (hk w hw hjl i c hi).trans_le (le_max_left _ _)
   have hBlt (m : ℕ) : m < B m := zfNat_mem_iff.mp (hBs m).1
@@ -327,7 +329,7 @@ private theorem not_meagreCoveringEqAleph1In_of_exists_predicts
       ZFSet.pair m l ∈ code b ∧ ZFSet.pair w j ∈ e ∧ j ⊆ l ∧ m ⊆ i ∧ ZFSet.pair i (zfNat 1) ∈ w
   have hR (i : ℕ) : R (zfNat i) ↔ ∃ n, ∃ w ∈ rndBinSeqs.{u}, r w = g n ∧ g n ≤ b (ℓ n) ∧
       ℓ n ≤ i ∧ ZFSet.pair (zfNat i) (bit true) ∈ w := by
-    simp only [R, exists_omega, pair_code, zfNat_subset_iff]
+    simp only [R, exists_mem_omega, pair_code, zfNat_subset_iff]
     constructor
     · rintro ⟨n, _, _, _, w, hw, rfl, rfl, rfl, hwj, hjl, hmi, hi⟩
       exact ⟨n, w, hw, (hr w hw _).mp hwj, hjl, hmi, hi⟩
@@ -387,7 +389,7 @@ private theorem not_meagreCoveringEqAleph1In_of_exists_predicts
       exact (bit_injective (pair_mem_str.mp (hri _ hv _ hw (hvm.trans hwr.symm) ▸ hiv)).2).symm
     · intro h
       exact ⟨n, _, hw, hwr, hle, hin, pair_mem_str.mpr ⟨hi, h ▸ rfl⟩⟩
-  obtain ⟨t, ht, hty, htT⟩ := hwT _ (str_mem y L) (forall_omega.mpr fun i c _ hc ↦ by
+  obtain ⟨t, ht, hty, htT⟩ := hwT _ (str_mem y L) (forall_mem_omega.mpr fun i c _ hc ↦ by
     obtain ⟨hi, rfl⟩ := pair_mem_str.mp hc
     exact ⟨_, bit_mem _, pair_mem_str.mpr ⟨hi, rfl⟩, fun h ↦
       congrArg bit (hxy i hi (zfNat_subset_iff.mp h))⟩)

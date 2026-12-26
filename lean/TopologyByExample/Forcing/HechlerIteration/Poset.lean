@@ -117,7 +117,7 @@ private def Raw (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
         ∀ u ∈ ρ 2, ∀ k ∈ w, t ⊆ u → (∃ v ∈ ρ 2, v = snoc u k ∧ v ⊆ s) →
           ∀ a ∈ w, ZFSet.pair u a ∈ ψ → a ⊆ k)
 
-private theorem code (ξ s φ e : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+theorem code (ξ s φ e : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     ZFSet.pair (ρ ξ) (ZFSet.pair (ρ s) (ρ φ)) ∈ ρ e) :=
   (PureDelta0.bex e (PureDelta0.bex_pair 0 ((PureDelta0.eq 1 (ξ + 3)).and
     (PureDelta0.isPair (s + 3) (φ + 3) 0)))).of_iff fun ρ ↦ by
@@ -160,7 +160,7 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N]
 /-- The set of finite sequences belongs to every transitive model. -/
 theorem FS_mem : FS.{u} ∈ N := finSeqs_mem_of_mem omega_mem
 
-private theorem mem_iff_apply {A B f x y : ZFSet.{u}} (hf : ZFSet.IsFunc A B f) (hx : x ∈ A) :
+theorem mem_iff_apply {A B f x y : ZFSet.{u}} (hf : ZFSet.IsFunc A B f) (hx : x ∈ A) :
     ZFSet.pair x y ∈ f ↔ y = apply f x :=
   ⟨fun h ↦ (apply_eq_of_mem (isFunction_of_isFunc hf) h).symm, fun h ↦ h ▸
     pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hx)⟩

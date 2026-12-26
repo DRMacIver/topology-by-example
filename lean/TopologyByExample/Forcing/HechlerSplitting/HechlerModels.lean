@@ -45,7 +45,7 @@ open TopologyByExample.Forcing.SplittingCompacta
 /-- The set of triples of the codes is countable. -/
 private theorem isCountableIn_triples {N : Set ZFSet.{u}} [TransitiveModel N] :
     IsCountableIn N Triples.{u} :=
-  have h := isCountableIn_finSeqs_omega_in (M := N)
+  have h := isCountableIn_finSeqs_omega (M := N)
   isCountableIn_prod (prod_mem FS_mem FS_mem) omega_mem (isCountableIn_prod FS_mem FS_mem h h)
     (hasInjectionIn_of_subset omega_mem fun _ h ↦ h)
 

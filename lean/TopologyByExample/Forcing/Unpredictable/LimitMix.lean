@@ -83,10 +83,6 @@ end Mix
 
 /-! ### The models -/
 
-private theorem isDetermined_cohenSpec (M : CTM.{u}) {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier)
-    (ho : κ.IsOrdinal) : IsDetermined (cohenSpec M hκ ho) :=
-  isDetermined_spec _ _ _
-
 /-- **The unpredictability principle in the models which combine Mathias and Cohen forcing**,
 without Souslin trees, with `𝔰, 𝔟, cov(ℳ) > ℵ₁`, and with either value of `2^ℵ₁ > 𝔠`. -/
 theorem realised_noSouslin_mathias_cohen_unpredictable (power : Bool) : ∃ N : CTM.{u},
@@ -98,7 +94,7 @@ theorem realised_noSouslin_mathias_cohen_unpredictable (power : Bool) : ∃ N : 
     (fun M ↦ supplies_limitMix (supplies_mathias.mono fun _ _ h ↦ h ▸ addsReal_mathias _)
       (supplies_cohen_addsReal M _ _))
     (fun M ↦ invariant_limitMix (isDetermined_of_eq mathiasPoset supplies_mathias)
-      (isDetermined_cohenSpec M _ _) (isDetermined_treePoset _ _) ∅) fun M ↦ ?_
+      (isDetermined_cohen _ _) (isDetermined_treePoset _ _) ∅) fun M ↦ ?_
   have hc (N : CTM.{u}) :
       ZFSet.pair (finSeqs ZFSet.omega) ZFSet.omega ∈ N.carrier ∧ zeroCode ∈ N.carrier :=
     have := N.model
@@ -119,7 +115,7 @@ theorem realised_noSouslin_bigFamilies_cohen_unpredictable (power : Bool) : ∃ 
       (supplies_cohen_addsReal M _ _))
     (fun M ↦ invariant_limitMix
       (isDetermined_of_eq FilterMiller.fmPoset FilterMiller.supplies_fmPoset)
-      (isDetermined_cohenSpec M _ _) (isDetermined_treePoset _ _) ∅) fun M ↦ ?_
+      (isDetermined_cohen _ _) (isDetermined_treePoset _ _) ∅) fun M ↦ ?_
   exact ⟨T, c, e, hT, (hc _ M.model).1, (hc _ M.model).2, Supplies.atLimits_limitMix
     (FilterMiller.supplies_fmPoset.mono fun N _ h ↦ h ▸ hi N)⟩
 

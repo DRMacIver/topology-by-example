@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.EfimovTree.Refine
 import TopologyByExample.Forcing.MixedIteration.Basic
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # Families with constant level
@@ -50,7 +51,7 @@ theorem exists_club_blocks {N : Set ZFSet.{u}} [TransitiveModel N] (hd : IsBlock
       · exact ⟨∅, zero_mem_aleph1, fun b hb n hn h' ↦ (h ⟨b, hb, n, hn, h'⟩).elim⟩
   refine ⟨C, hC, hCc, fun x hx b hb n hn h ↦ ?_⟩
   obtain ⟨β, hβ, -, β', hβ', h'⟩ := (hCm x hx).2 _ h
-  exact h' b hb n hn ((hd.pair_iff hb (hn' hn)).mpr rfl) ▸ mem_trans_aleph1 (hCc.1 hx) hβ' hβ
+  exact h' b hb n hn ((hd.pair_iff hb (hn' hn)).mpr rfl) ▸ mem_aleph1In_trans (hCc.1 hx) hβ' hβ
 
 /-- The drops depend only on the part of the branch below a bound of the places. -/
 theorem drops_inter (hx : x ∈ aleph1In M.carrier) (hb : b ∈ aleph1In M.carrier)
@@ -61,9 +62,9 @@ theorem drops_inter (hx : x ∈ aleph1In M.carrier) (hb : b ∈ aleph1In M.carri
     ZFSet.mem_inter.trans (and_iff_left hz)
   have _ := hx
   refine or_congr (and_congr_right fun _ ↦ and_congr (iff_congr (hm hqb) Iff.rfl)
-    (forall₂_congr fun z hz ↦ iff_congr (hm (mem_trans_aleph1 hb hz hqb)) Iff.rfl))
+    (forall₂_congr fun z hz ↦ iff_congr (hm (mem_aleph1In_trans hb hz hqb)) Iff.rfl))
       (and_congr_right fun he ↦ and_congr_right fun hw ↦ forall₂_congr fun z hz ↦
-        iff_congr (hm (mem_trans_aleph1 hb (he ▸ hw z hz) hqb)) Iff.rfl)
+        iff_congr (hm (mem_aleph1In_trans hb (he ▸ hw z hz) hqb)) Iff.rfl)
 
 /-- A generic filter for finite partial functions contains the parts of its conditions. -/
 theorem mem_of_subset_cohen {N N' H : Set ZFSet.{u}} [TransitiveModel N]
@@ -328,14 +329,14 @@ theorem Reduct.exists_isRefinement_succ (hM : IsNodeModel hG I d c) (hκ : κ �
     obtain ⟨hjp, hjn⟩ := ZFSet.mem_sep.mp hr
     have hξK : ξ ∉ K₀ := fun h ↦ hjn (hagree hpH h hjp)
     obtain rfl := (hM.blocks.pair_iff hbO (hω hm')).mp hd
-    have hbx := hCm₃ x hx₃ b hbO m hm' (mem_trans_aleph1 hxO (hpv _ hξ j hj hjp) hv)
+    have hbx := hCm₃ x hx₃ b hbO m hm' (mem_aleph1In_trans hxO (hpv _ hξ j hj hjp) hv)
     rcases hthin with h | h
     · exact ZFSet.mem_irrefl _ (hab b hbx (h ▸ hT ▸ hbO))
     · have hbγ : b ⊆ γ := fun z hz ↦ h ((ZFSet.mem_insert_iff.mp hb).elim (· ▸ hz)
-        (mem_trans_aleph1 haO hz ·))
+        (mem_aleph1In_trans haO hz ·))
       have hbw : b ∈ w := by
         rcases lt_trichotomy_aleph1 hbO hγ with h' | h' | h'
-        · exact mem_trans_aleph1 hwO h' hγw
+        · exact mem_aleph1In_trans hwO h' hγw
         · exact h' ▸ hγw
         · exact (ZFSet.mem_irrefl _ (hbγ h')).elim
       exact hξK (hpt.2 _ ((hCm₁ w hwC m (hω hm')).2 b hbw) j hj hjp)

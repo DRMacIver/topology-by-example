@@ -28,11 +28,6 @@ open TransitiveModel
 
 /-! ### 1. `IsName` transfer -/
 
-private theorem rank_lt_of_pair_mem {τ p x : ZFSet.{u}} (h : ZFSet.pair τ p ∈ x) :
-    τ.rank < x.rank :=
-  lt_trans (ZFSet.rank_lt_of_mem (ZFSet.mem_pair.mpr (.inl rfl)))
-    (lt_trans (ZFSet.rank_lt_of_mem (ZFSet.mem_pair.mpr (.inr rfl))) (ZFSet.rank_lt_of_mem h))
-
 /-- `M`-independent `PureFormula` expressing `IsName (ρ 0) (ρ 1)` inside `H(θ)`. -/
 theorem pureFormula_isName :
     PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦ ∃ S ∈ T, ρ 1 ∈ S ∧
@@ -75,7 +70,7 @@ theorem isName_iff_pure {V : Set ZFSet.{u}} [TransitiveModel V] {θ P σ : ZFSet
       | h rk ih =>
         intro x hrk hxS; rw [isName_iff]
         intro z hz; obtain ⟨τ, p, rfl, hτS, hpP⟩ := hcl x hxS z hz
-        exact ⟨τ, p, rfl, hpP, ih τ.rank (hrk ▸ rank_lt_of_pair_mem hz) τ rfl hτS⟩
+        exact ⟨τ, p, rfl, hpP, ih τ.rank (hrk ▸ rank_lt_of_pair_mem_left hz) τ rfl hτS⟩
     exact hgo σ.rank σ rfl hσS
   · intro hN; exact ⟨_, nameClosure_spec s hPV hσH hN⟩
 

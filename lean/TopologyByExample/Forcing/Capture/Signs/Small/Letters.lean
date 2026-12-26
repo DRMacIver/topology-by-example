@@ -107,7 +107,7 @@ theorem inj_letter {j' : ℕ} {A' : Finset (Col j')} (he : letter L j A = letter
     j = j' := by
   have hh := h.pair A
   rw [he] at hh
-  exact PartitionForcing.zfNat_injective (h.eq A' hh).1
+  exact zfNat_injective (h.eq A' hh).1
 
 end Letters
 

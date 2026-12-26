@@ -23,8 +23,8 @@ namespace TopologyByExample.Forcing.MillerBridge
 
 open UniverseCode SelectionPrinciples TransitiveModel Set Cardinal
 
-private abbrev U := (univ : Set ZFSet.{0})
-private abbrev R := nat.pow
+public abbrev U := (univ : Set ZFSet.{0})
+public abbrev R := nat.pow
 private abbrev W := nat.maps nat
 private abbrev S := nat.maps R
 
@@ -42,7 +42,7 @@ private theorem infinite_iff {b : Set ℕ} :
   obtain ⟨i, hi, hk⟩ := h.exists_gt k
   exact ⟨_, nat.enc_mem.mpr hi, zfNat_mem_iff.mpr hk⟩
 
-private theorem subset_iff {b x : Set ℕ} : R.enc b ⊆ R.enc x ↔ b ⊆ x := by
+public theorem subset_iff {b x : Set ℕ} : R.enc b ⊆ R.enc x ↔ b ⊆ x := by
   constructor
   · exact fun h i hi ↦ nat.enc_mem.mp (h (nat.enc_mem.mpr hi))
   intro h i hi

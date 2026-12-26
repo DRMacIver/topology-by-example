@@ -69,10 +69,6 @@ def Closed (P : ForcingPoset V) (X : ZFSet.{u}) : Prop :=
 
 variable {P : ForcingPoset V}
 
-/-- The forcing order is definable. -/
-theorem le_def (P : ForcingPoset V) : Definable2 V P.Le :=
-  (P.delta0_le 0 1).toDefinable
-
 private def Fresh (P : ForcingPoset V) (X Y p : ZFSet.{u})
     (R : ZFSet.{u} → ZFSet.{u} → Prop) (α f z : ZFSet.{u}) : Prop :=
   ∃ x ∈ X, ∃ y ∈ Y, z = ZFSet.pair x y ∧ R x y ∧ P.Le x p ∧
@@ -150,7 +146,6 @@ private theorem fresh_step {R : ZFSet.{u} → ZFSet.{u} → Prop}
   exact ⟨hxq.trans (hlow _ (ZFSet.mem_insert_of_mem _ (mem_dom.mpr ⟨_, h'⟩))),
     fun he ↦ hnew (he.symm ▸ mem_ran.mpr ⟨_, h'⟩)⟩
 
-
 /-- Suppose distinct labels of comparable conditions are related by `S`, and
 all sets of pairwise related labels are countable. Below a stronger condition
 there are only countably many possible labels. -/
@@ -165,7 +160,7 @@ theorem exists_stable {R S : ZFSet.{u} → ZFSet.{u} → Prop}
   have hpm := trans hX hp
   have hd : Definable3 V (Fresh P X Y p R) := by
     unfold Fresh
-    zfdef [le_def P, hR]
+    zfdef [definable_le P, hR]
   obtain ⟨x, hx, -, y, hy, -, -⟩ := hn p hp (P.le_refl _ (hs hp)) ∅
     ((mem_ctbl hY).mpr ⟨empty_mem V, ZFSet.empty_subset _, isCountableIn_empty⟩)
   obtain ⟨f, hf, h⟩ := exists_ord_seq_of_step aleph1In_mem isOrdinal_aleph1In

@@ -129,7 +129,7 @@ private theorem split_of_cohen (hs : K ⊆ N) {H : ZFSet.{u}} (hH : H ∈ N)
     refine ⟨m, ZFSet.mem_sdiff.mpr ⟨hm, fun h ↦ ?_⟩, hnm⟩
     obtain ⟨-, q, hq, h₁⟩ := ZFSet.mem_sep.mp h
     obtain ⟨r, hr, hrp, hrq⟩ := hdir p hp q hq
-    exact zfNat_zero_ne_one (((mem_cohenPoset_P hw).mp (hP hr)).2.2.1.2 _ _ _
+    exact zfNat_zero_ne_zfNat_one (((mem_cohenPoset_P hw).mp (hP hr)).2.2.1.2 _ _ _
       (((cohenPoset_le_iff hw).mp hrp).2.2 h₀) (((cohenPoset_le_iff hw).mp hrq).2.2 h₁))
 
 /-- A single real splitting all the old infinite subsets of the integers. -/

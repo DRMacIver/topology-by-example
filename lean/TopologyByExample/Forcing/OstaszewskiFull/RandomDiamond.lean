@@ -88,7 +88,7 @@ private theorem exists_bound (hκ : κ ∈ M) (hπ : π ∈ M)
   have hS : ZFSet.sep (fun β ↦ ∃ k ∈ ZFSet.omega, ∃ i ∈ κ, ∃ n ∈ ZFSet.omega, ∃ x ∈ J,
       ZFSet.pair (ZFSet.pair β k) i ∈ ρ ∧ ZFSet.pair (ZFSet.pair i n) x ∈ π) (aleph1In M) ∈ M :=
     sep_mem_of_definable (by zfdef) hO
-  obtain ⟨γ, hγ, hb⟩ := oca_countable_subset_aleph1_bounded hS ZFSet.sep_subset
+  obtain ⟨γ, hγ, hb⟩ := exists_bound_of_isCountableIn_aleph1 hS ZFSet.sep_subset
     (hasInjectionIn_related (R := fun β x ↦ ∃ k ∈ ZFSet.omega, ∃ i ∈ κ, ∃ n ∈ ZFSet.omega,
       ZFSet.pair (ZFSet.pair β k) i ∈ ρ ∧ ZFSet.pair (ZFSet.pair i n) x ∈ π) hJ hω (by zfdef)
       (by

@@ -9,6 +9,7 @@ public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.InternalForms.NullCovering
 public import TopologyByExample.Forcing.InternalForms.NullCodes
+public import TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import Mathlib.Probability.Kernel.Representation
 import TopologyByExample.Forcing.FiniteSupportAlpha.SparseCodes
@@ -123,6 +124,7 @@ end Syntax
 section Universe
 
 open UniverseCode Cardinal
+open MillerBridge (R U)
 
 /-- In the universe of all sets the internal equation is `non(𝒩) = ℵ₁`. -/
 theorem nullUniformityEqAleph1In_univ_iff :

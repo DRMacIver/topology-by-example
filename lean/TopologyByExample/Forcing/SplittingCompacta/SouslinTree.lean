@@ -196,7 +196,7 @@ theorem SplittingOver.souslinTree (h : SplittingOver M V.carrier) (hMV : M ⊆ V
     have hic : IsCountableIn K (insert ξ ξ) :=
       isCountableIn_of_mem_aleph1In (hoe.symm ▸ isLimitOrdinal_aleph1In.2.2 ξ hξ)
     have hD := prod_mem hiK hiK
-    have hDc := countable_prod hiK hiK hic hic
+    have hDc := isCountableIn_prod hiK hiK hic hic
     have hDo {e : ZFSet.{u}} (he : e ∈ ZFSet.prod (insert ξ ξ) (insert ξ ξ)) :
         e ∈ ZFSet.prod (aleph1In M) (aleph1In M) := by
       obtain ⟨u, hu, v, hv, rfl⟩ := ZFSet.mem_prod.mp he

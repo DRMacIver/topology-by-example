@@ -297,7 +297,7 @@ theorem prod_le_of_tower {b : ℕ → ℕ} {a : ℕ}
 
 section Primrec
 
-private theorem primrec_pow : Primrec₂ fun a b : ℕ ↦ a ^ b := Primrec₂.unpaired'.mp Nat.Primrec.pow
+theorem primrec_pow : Primrec₂ fun a b : ℕ ↦ a ^ b := Primrec₂.unpaired'.mp Nat.Primrec.pow
 
 private theorem primrec_two_pow {α : Type*} [Primcodable α] {f : α → ℕ} (h : Primrec f) :
     Primrec fun a ↦ 2 ^ f a := primrec_pow.comp (.const 2) h

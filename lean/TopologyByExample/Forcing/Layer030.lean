@@ -86,7 +86,7 @@ theorem powerSet_absorbs_aleph1 {δ κ : ZFSet.{u}}
     (fun _ h ↦ h1δ (omega_subset_alephNatIn 1 h)) h1 hδ
     (hasInjectionIn_of_subset h1 h1δ) (hasInjectionIn_refl hδ)
   exact hasInjectionIn_trans (TransitiveModel.funsIn_mem h1 hκ)
-    (TransitiveModel.funsIn_mem h1 hP) hκ (hasInjectionIn_funsIn_right h1 hκ hP hL)
+    (TransitiveModel.funsIn_mem h1 hP) hκ (hasInjectionIn_funsIn_of_codomain h1 hκ hP hL)
     (hasInjectionIn_trans (TransitiveModel.funsIn_mem h1 hP)
       (TransitiveModel.powersetIn_mem hD) hκ (hasInjectionIn_funsIn_powersetIn h1 hδ)
       (hasInjectionIn_trans (TransitiveModel.powersetIn_mem hD) hP hκ

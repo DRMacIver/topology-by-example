@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Layer009
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
 import TopologyByExample.Axioms.Independence.Club
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesCoding
+import TopologyByExample.Forcing.InternalForms.Alephs
 import all TopologyByExample.Forcing.LindelofCones.Sentences
 
 /-!
@@ -84,9 +85,9 @@ private def WeakDiamondAt (T : Set ZFSet.{u}) (o _w : ZFSet.{u}) : Prop :=
 private theorem weakDiamondAt_def :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ WeakDiamondAt T (ρ 0) (ρ 1)) :=
   .all (.imp ((subset 0 1).toPureFormula.and
-      (PureFormula.all ((clubAt_def 2 0).imp (bex 1 (mem 0 1))).toPureFormula))
+      (PureFormula.all ((PureDelta0.clubAt 2 0).imp (bex 1 (mem 0 1))).toPureFormula))
     (.all (.ex ((subset 0 3).toPureFormula.and (.all ((isFunc 4 4 0).toPureFormula.imp
-      (.all ((clubAt_def 5 0).toPureFormula.imp (.bex 4 (.ex
+      (.all ((PureDelta0.clubAt 5 0).toPureFormula.imp (.bex 4 (.ex
         ((restrictAt_def 7 0 3 1).and ((mem 1 2).and
           ((mem 1 4).iff (mem 0 5)))).toPureFormula))))))))))
 

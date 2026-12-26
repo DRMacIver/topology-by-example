@@ -42,6 +42,7 @@ namespace TopologyByExample.TrivialGluing
 open OpenProblems.Solutions.OcaTrivial Forcing Forcing.TransitiveModel Forcing.FilterMiller
 open Forcing.Unpredictable Forcing.TrivialInPowerRows Forcing.PPointLimit Forcing.MillerReflect
 open TrivialAutomorphisms (ReflectsTo below pair_mem_below)
+open TopologyByExample.TrivialAutomorphisms (st_rd)
 
 /-- The name `f` for a lifted automorphism reflects to the stage `ξ`: the restriction of its value
 belongs to the model of this stage, and in all extensions by generic filters which agree with `G`

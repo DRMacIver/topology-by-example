@@ -32,10 +32,6 @@ variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P : Forc
   {a b c d e f g i j k l m n o p q r s t u v w x y z α β γ δ η θ ξ : ZFSet.{u}}
   {G : Set ZFSet.{u}}
 
-/-- The check-name operation is uniform in the top condition. -/
-theorem checked_any : Uniform.{u} fun _ _ ρ ↦ ρ 0 = check (ρ 1) (ρ 2) :=
-  CaptureFormula.uniform_check
-
 /-- The predicate of being a binary Souslin tree in the model of evaluation. -/
 def souslinTest : Requirement.{u} where
   test V _ T _ _ _ := IsBinarySouslinTreeIn V T

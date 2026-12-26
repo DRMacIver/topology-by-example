@@ -37,7 +37,7 @@ variable {i j f p q : ZFSet.{u}}
 theorem mem_of_compat (hG : IsGeneric P G) (hp : p ∈ P.P)
     (h : ∀ q ∈ G, P.Compat p q) : p ∈ G := by
   have hp' := trans P.P_mem hp
-  obtain ⟨q, hq, hl⟩ := generic_hit hG (R := fun q ↦ P.Le q p) (by zfdef [le_def P])
+  obtain ⟨q, hq, hl⟩ := generic_hit hG (R := fun q ↦ P.Le q p) (by zfdef [definable_le P])
     (fun q hq ↦ by
       obtain ⟨r, -, hrp, hrq⟩ := h q hq
       exact ⟨r, hrq, hrp⟩)
@@ -58,7 +58,7 @@ theorem quotient_dense (h : j ⊆ i) (hG : IsGeneric J.poset G)
   let R (u : ZFSet.{u}) := ∃ r ∈ D, I.poset.Le r p ∧ u = restrict r j
   have hpm := hp'.mem
   have hj := J.mem
-  have hR : Definable1 M.carrier R := by unfold R; zfdef [le_def I.poset]
+  have hR : Definable1 M.carrier R := by unfold R; zfdef [definable_le I.poset]
   obtain ⟨u, hu, ⟨r, hr, hl, he⟩, -⟩ := hG.meets_definable_denseBelow hpG hR (by
     intro v _ hv
     have hsplice := I.splice_le J h hp' hv

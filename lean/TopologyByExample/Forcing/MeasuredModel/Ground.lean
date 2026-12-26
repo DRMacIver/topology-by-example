@@ -17,6 +17,7 @@ import TopologyByExample.Forcing.RandomGuess.RealChoice
 import TopologyByExample.Forcing.RandomGuess.Submodel
 import TopologyByExample.Forcing.RandomGuess.TotallyProper
 import Mathlib.Analysis.SpecificLimits.Basic
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # The ground model for the measured poset
@@ -208,7 +209,7 @@ theorem avoiding (h : IsBase V ι r U) : Avoiding V Num.s (functions V U) := by
   have hT : T ∈ reals V := by
     refine mem_reals (P := fun n ↦ ∃ q ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u},
       ZFSet.pair (ZFSet.pair q v) n ∈ π ∧ ZFSet.pair q v ∈ S) (by zfdef) fun n ↦ ?_
-    simp only [exists_nat, hp]
+    simp only [exists_mem_omega, hp]
     exact Iff.rfl
   have hTs {q v : ℕ} : v ∈ slot T q ↔ ZFSet.pair (zfNat q) (zfNat v) ∈ S := by
     constructor
@@ -298,22 +299,6 @@ theorem exists_double_values (hm : ArithModel V θ N) {A : Set ℕ} {g : ZFSet.{
 
 private theorem tsum_two_pow : ∑' i : ℕ, (2⁻¹ : ℝ≥0∞) ^ i = 2 := by
   rw [ENNReal.tsum_geometric, ENNReal.one_sub_inv_two, inv_inv]
-
-/-- A union of light sets has finite weight. -/
-private theorem weight_triangle {F : ℕ → ℕ → Set Str} (h : ∀ i m, weight (F i m) ≤ 2⁻¹ ^ m) :
-    weight {s | ∃ i m : ℕ, i ≤ m ∧ s ∈ F i m} ≠ ∞ := by
-  have h1 : {s | ∃ i m : ℕ, i ≤ m ∧ s ∈ F i m} ⊆ ⋃ i, ⋃ k, F i (i + k) := by
-    rintro s ⟨i, m, him, hs⟩
-    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le him
-    exact Set.mem_iUnion.mpr ⟨i, Set.mem_iUnion.mpr ⟨k, hs⟩⟩
-  have h2 (i : ℕ) : weight (⋃ k, F i (i + k)) ≤ 2⁻¹ ^ i * 2 := by
-    refine (weight_iUnion_le _).trans ((tsum_le_tsum fun k ↦ h i (i + k)).trans ?_)
-    simp only [pow_add]
-    rw [ENNReal.tsum_mul_left, tsum_two_pow]
-  refine ne_top_of_le_ne_top ?_ ((weight_mono h1).trans
-    ((weight_iUnion_le _).trans (tsum_le_tsum h2)))
-  rw [ENNReal.tsum_mul_right, tsum_two_pow]
-  norm_num
 
 /-- The codes of all values which are given by the tests in the upper triangle. -/
 def codes (t : ℕ → ℕ → Test) : Set ℕ :=
@@ -437,7 +422,7 @@ theorem good (h : IsBase V ι r U) (hm : ArithModel V θ N) (hι : ι ∈ N) (h1
   have hs : strings (row G n) = E := by
     ext s
     simp [strings, hn, E]
-  obtain ⟨k, hk⟩ := hG.pass n (hs ▸ weight_triangle fun i m ↦ (hts i m).weight)
+  obtain ⟨k, hk⟩ := hG.pass n (hs ▸ weight_diagonal_ne_top fun i m ↦ (hts i m).weight)
   rw [hs] at hk
   -- the values together are narrow
   obtain ⟨n', hn'⟩ : ∃ n', row G n' = codes t := hrow hT

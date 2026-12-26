@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Capture.Models.Ready
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.Bridge.BorelIn
 public import TopologyByExample.Forcing.Layer007
+public import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!
@@ -41,6 +42,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureSymmetry
 
 open TransitiveModel PureDelta0 UniverseProfile CaptureStart
+open FormulaMeta (pf_isCardSucc)
 
 /-- The six-part cardinal profile of the horizontal model (which entails the full
 nine-property non-tree cell of `withoutTree true false true true false true false false`). -/
@@ -76,28 +78,6 @@ theorem HorProfile.cell {V : Set ZFSet.{u}} [TransitiveModel V] (h : HorProfile 
       h.not_borel, hP]
 
 /-! ### Universe-polymorphic `PureFormula` building blocks -/
-
-/-- Bounded definition of `IsInjection (ρ a) (ρ b) (ρ f)`. -/
-private theorem injD0 (a b f : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ IsInjection (ρ a) (ρ b) (ρ f)) := by
-  refine ((isFunc a b f).and (ball a (ball (a + 1) (ball (b + 2)
-    ((pair_mem 2 0 (f + 3)).imp ((pair_mem 1 0 (f + 3)).imp (eq 2 1))))))).of_iff fun _ ↦ ?_
-  simp only [envCons_zero, envCons_succ, IsInjection]
-
-/-- `PureFormula` definition of `HasInjectionIn T (ρ a) (ρ b)`. -/
-private theorem hasInjF (a b : ℕ) :
-    PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ HasInjectionIn T (ρ a) (ρ b)) := by
-  refine (PureFormula.ex (injD0 (a + 1) (b + 1) 0).toPureFormula).of_iff fun _ _ _ _ ↦ ?_
-  simp only [envCons_zero, envCons_succ, HasInjectionIn]
-
-/-- `ρ a` is the cardinal successor of `ρ w` in `T`. -/
-private theorem isCardSuccF (w a : ℕ) :
-    PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
-      ZFSet.IsOrdinal (ρ a) ∧ ¬ HasInjectionIn T (ρ a) (ρ w) ∧
-      ∀ b ∈ ρ a, HasInjectionIn T b (ρ w)) := by
-  refine ((isOrdinal a).toPureFormula.and
-    ((hasInjF a w).not.and (PureFormula.ball a (hasInjF 0 (w + 1))))).of_iff fun _ _ _ _ ↦ ?_
-  simp only [envCons_zero, envCons_succ]
 
 /-- `ρ P` equals `powersetIn T (ρ a)`. -/
 private theorem isPowF (a P : ℕ) :
@@ -140,7 +120,7 @@ private def CovAt (T : Set ZFSet.{u}) (a₁ C S : ZFSet.{u}) : Prop :=
 
 private theorem coveringF (a₁ C S : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ CovAt T (ρ a₁) (ρ C) (ρ S)) := by
-  refine (PureFormula.ex ((hasInjF 0 (a₁ + 1)).and
+  refine (PureFormula.ex ((SparseAgreementIn.hasInjection_def 0 (a₁ + 1)).and
     ((ball 0 (sparseD0 (S + 2) 0)).and
       (ball (C + 1) (bex 1 (branchD0 (S + 3) 1 0)))).toPureFormula)).of_iff fun _ _ _ _ ↦ ?_
   simp only [envCons_zero, envCons_succ, CovAt]
@@ -160,7 +140,7 @@ private def BoundAt (T : Set ZFSet.{u}) (w a₁ W : ZFSet.{u}) : Prop :=
 
 private theorem boundingF (w a₁ W : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ BoundAt T (ρ w) (ρ a₁) (ρ W)) := by
-  refine (PureFormula.ex ((hasInjF 0 (a₁ + 1)).and
+  refine (PureFormula.ex ((SparseAgreementIn.hasInjection_def 0 (a₁ + 1)).and
     (((subset 0 (W + 1)).and (ball (W + 1)
       (bex 1 (evLeD0 (w + 3) 0 1).not))).toPureFormula))).of_iff fun _ _ _ _ ↦ ?_
   simp only [envCons_zero, envCons_succ, BoundAt]
@@ -182,21 +162,16 @@ private def SplitAt (T : Set ZFSet.{u}) (w a₁ P₀ : ZFSet.{u}) : Prop :=
 private theorem splittingF (w a₁ P₀ : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ SplitAt T (ρ w) (ρ a₁) (ρ P₀)) := by
   refine (PureFormula.ex (((ball 0 (infD0 (w + 2) 0)).toPureFormula).and
-    ((hasInjF 0 (a₁ + 1)).and
+    ((SparseAgreementIn.hasInjection_def 0 (a₁ + 1)).and
       (ball (P₀ + 1) ((infD0 (w + 2) 0).imp (bex 1
         ((ball (w + 3) (bex 2 ((mem 1 0).and (mem 0 2)))).and
           (ball (w + 3) (bex 2 ((mem 1 0).and (mem 0 2).not))))))).toPureFormula))).of_iff
     fun _ _ _ _ ↦ ?_
   simp only [envCons_zero, envCons_succ, SplitAt]
 
-private def SmallAt (w x : ZFSet.{u}) : Prop :=
-  ∀ i ∈ w, ∀ v ∈ w, ZFSet.pair i v ∈ x → v ⊆ i
-
-private def MatchAt (w x y i : ZFSet.{u}) : Prop :=
-  ∀ v ∈ w, ZFSet.pair i v ∈ x → ZFSet.pair i v ∈ y
-
 private def NestedAt (w X : ZFSet.{u}) : Prop :=
-  ∀ x ∈ X, ∀ y ∈ X, ∀ i ∈ w, ∀ j ∈ w, i ⊆ j → MatchAt w x y j → MatchAt w x y i
+  ∀ x ∈ X, ∀ y ∈ X, ∀ i ∈ w, ∀ j ∈ w, i ⊆ j → SparseAgreementIn.MatchAt w x y j →
+    SparseAgreementIn.MatchAt w x y i
 
 private def HitAt (w x f g h n : ZFSet.{u}) : Prop :=
   ∀ i ∈ w, ZFSet.pair n i ∈ f → ∀ v ∈ w, ZFSet.pair i v ∈ x →
@@ -207,22 +182,13 @@ private def PredAt (w W X : ZFSet.{u}) : Prop :=
 
 private def BorelAt (T : Set ZFSet.{u}) (w a₁ W : ZFSet.{u}) : Prop :=
   ∀ X ∈ T, X ⊆ W → HasInjectionIn T X a₁ →
-    (∀ x ∈ X, SmallAt w x) → NestedAt w X → PredAt w W X → HasInjectionIn T X w
-
-private theorem smallD0 (w x : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ SmallAt (ρ w) (ρ x)) := by
-  refine (ball w (ball (w + 1) ((pair_mem 1 0 (x + 2)).imp (subset 0 1)))).of_iff fun _ ↦ ?_
-  simp only [envCons_zero, envCons_succ, SmallAt]
-
-private theorem matchD0 (w x y i : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ MatchAt (ρ w) (ρ x) (ρ y) (ρ i)) := by
-  refine (ball w ((pair_mem (i + 1) 0 (x + 1)).imp (pair_mem (i + 1) 0 (y + 1)))).of_iff fun _ ↦ ?_
-  simp only [envCons_zero, envCons_succ, MatchAt]
+    (∀ x ∈ X, SparseAgreementIn.SmallAt w x) → NestedAt w X → PredAt w W X → HasInjectionIn T X w
 
 private theorem nestedD0 (w X : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ NestedAt (ρ w) (ρ X)) := by
   refine (ball X (ball (X + 1) (ball (w + 2) (ball (w + 3) ((subset 1 0).imp
-    ((matchD0 (w + 4) 3 2 0).imp (matchD0 (w + 4) 3 2 1))))))).of_iff fun _ ↦ ?_
+    ((SparseAgreementIn.match_def (w + 4) 3 2 0).imp (SparseAgreementIn.match_def (w + 4) 3 2
+      1))))))).of_iff fun _ ↦ ?_
   simp only [envCons_zero, envCons_succ, NestedAt]
 
 private theorem hitD0 (w x f g h n : ℕ) :
@@ -241,11 +207,11 @@ private theorem predD0 (w W X : ℕ) :
 private theorem borelF (w a₁ W : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ BorelAt T (ρ w) (ρ a₁) (ρ W)) := by
   refine (PureFormula.all ((subset 0 (W + 1)).toPureFormula.imp
-    ((hasInjF 0 (a₁ + 1)).imp
-      ((ball 0 (smallD0 (w + 2) 0)).toPureFormula.imp
+    ((SparseAgreementIn.hasInjection_def 0 (a₁ + 1)).imp
+      ((ball 0 (SparseAgreementIn.small_def (w + 2) 0)).toPureFormula.imp
         ((nestedD0 (w + 1) 0).toPureFormula.imp
           ((predD0 (w + 1) (W + 1) 0).toPureFormula.imp
-            (hasInjF 0 (w + 1)))))))).of_iff fun _ _ _ _ ↦ ?_
+            (SparseAgreementIn.hasInjection_def 0 (w + 1)))))))).of_iff fun _ _ _ _ ↦ ?_
   simp only [envCons_zero, envCons_succ, BorelAt]
 
 /-- Helper: output equality equivalence for internal functions. -/
@@ -266,7 +232,8 @@ private def HorBody (T : Set ZFSet.{u}) (w a₁ a₂ a₃ P₀ P₁ W C S : ZFSe
 private theorem horBodyF : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
     HorBody T (ρ 9) (ρ 8) (ρ 7) (ρ 6) (ρ 4) (ρ 3) (ρ 2) (ρ 1) (ρ 0)) :=
   (borelF 9 8 2).not.and ((coveringF 8 1 0).and ((boundingF 9 8 2).not.and
-    ((splittingF 9 8 4).not.and ((hasInjF 7 4).and ((hasInjF 4 7).and (hasInjF 6 3))))))
+    ((splittingF 9 8 4).not.and ((SparseAgreementIn.hasInjection_def 7 4).and
+      ((SparseAgreementIn.hasInjection_def 4 7).and (SparseAgreementIn.hasInjection_def 6 3))))))
 
 /-- Expanded `PureFormula` binding all 10 canonical sets. -/
 private def HorExpanded (T : Set ZFSet.{u}) : Prop :=
@@ -297,9 +264,9 @@ private theorem horExpandedF :
   have hP₁ := (isPowF 5 0).and (PureFormula.ex hW)
   have hP₀ := (isPowF 5 0).and (PureFormula.ex hP₁)
   have hb := (isNat 2 0).toPureFormula.and (PureFormula.ex hP₀)
-  have ha₃ := (isCardSuccF 1 0).and (PureFormula.ex hb)
-  have ha₂ := (isCardSuccF 1 0).and (PureFormula.ex ha₃)
-  have ha₁ := (isCardSuccF 1 0).and (PureFormula.ex ha₂)
+  have ha₃ := (pf_isCardSucc 1 0).and (PureFormula.ex hb)
+  have ha₂ := (pf_isCardSucc 1 0).and (PureFormula.ex ha₃)
+  have ha₁ := (pf_isCardSucc 1 0).and (PureFormula.ex ha₂)
   refine (PureFormula.ex ((isOmega 0).toPureFormula.and (PureFormula.ex ha₁))).of_iff
     fun _ _ _ _ ↦ ?_
   simp only [envCons_zero, envCons_succ, HorExpanded]
@@ -316,8 +283,9 @@ private theorem horBody_iff {T : Set ZFSet.{u}} [TransitiveModel T] :
       exact out_iff (mem_omegaFunsIn.mp (hX hx)).2 hi (fun v ↦ v ⊆ i)
     · refine forall₂_congr fun x hx ↦ forall₂_congr fun y hy ↦ forall₂_congr fun i hi ↦
         forall₂_congr fun j hj ↦ imp_congr_right fun _ ↦ ?_
-      have hm {k} (hk : k ∈ ZFSet.omega) : MatchAt ZFSet.omega x y k ↔ apply x k = apply y k := by
-        rw [MatchAt, out_iff (mem_omegaFunsIn.mp (hX hx)).2 hk]
+      have hm {k} (hk : k ∈ ZFSet.omega) : SparseAgreementIn.MatchAt ZFSet.omega x y k ↔ apply x k
+        = apply y k := by
+        rw [SparseAgreementIn.MatchAt, out_iff (mem_omegaFunsIn.mp (hX hx)).2 hk]
         exact ⟨fun h ↦ (apply_eq_of_mem
             (isFunction_of_isFunc (mem_omegaFunsIn.mp (hX hy)).2) h).symm,
           fun he ↦ he ▸ pair_apply_mem (isFunction_of_isFunc (mem_omegaFunsIn.mp (hX hy)).2)

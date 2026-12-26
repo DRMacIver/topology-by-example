@@ -469,7 +469,7 @@ theorem cohenData_exists_join (hG : IsGeneric (addOne M) G) :
           exact hav _ (ZFSet.mem_sep.mpr ⟨h2, n, hU1 hn, .inr ⟨hn, h1⟩⟩)
             ((h _ h2).mpr ⟨n, hU1 hn, .inr ⟨hnz, h1⟩⟩)
       · rintro ⟨h1, h2⟩ k hk hkw
-        have h01 : (∅ : ZFSet.{u}) ≠ zfNat 1 := zfNat_zero_ne_one
+        have h01 : (∅ : ZFSet.{u}) ≠ zfNat 1 := zfNat_zero_ne_zfNat_one
         obtain ⟨hkω, n, hn, hnk⟩ := ZFSet.mem_sep.mp hk
         obtain ⟨m, hm, hmk⟩ := (h k hkω).mp hkw
         have hinj {a b : ZFSet.{u}} (ha : a ∈ ZFSet.omega) (hb : b ∈ ZFSet.omega)

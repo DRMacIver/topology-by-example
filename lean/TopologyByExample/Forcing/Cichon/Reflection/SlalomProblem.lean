@@ -77,15 +77,15 @@ theorem fits (n k : ℕ) : fitsWidth N (zfNat n) (value n k) := by
   · intro z hz
     obtain ⟨i, _, rfl⟩ := mem_finiteCodes.mp hz
     exact zfNat_mem_omega _
-  · rw [value, size_finiteCodes nat_injective]
+  · rw [value, size_finiteCodes zfNat_injective]
     exact_mod_cast (slalom n k).property
 
 theorem onto (n : ℕ) (z : ZFSet.{u}) (hz : z ∈ N) (h : fitsWidth N (zfNat n) z) :
     ∃ k, value n k = z := by
   obtain ⟨ha, hb⟩ := (fitsWidth_iff hz n).mp h
-  obtain ⟨a, rfl⟩ := finiteCodes_onto nat_injective (size_ne_top_of_le hb)
+  obtain ⟨a, rfl⟩ := finiteCodes_onto zfNat_injective (size_ne_top_of_le hb)
     fun i hi => (mem_omega_iff.mp (ha i hi)).imp fun _ h => h.symm
-  rw [size_finiteCodes nat_injective] at hb
+  rw [size_finiteCodes zfNat_injective] at hb
   obtain ⟨k, hk⟩ := slalom_onto n ⟨a, by exact_mod_cast hb⟩
   exact ⟨k, congrArg (fun s : SlalomPiece n => finiteCodes zfNat s.val) hk⟩
 
@@ -102,12 +102,12 @@ theorem captured_iff {f g s : ZFSet.{u}} {x y : ℕ → ℕ} (hx : ReadsReal f x
     obtain ⟨i, rfl⟩ := mem_omega_iff.mp hk
     obtain rfl := (hS.2 _ (zfNat_mem_omega n)).unique (hs.at_index hy n) hz
     rw [(hx n i).mp hf]
-    exact (mem_finiteCodes_iff nat_injective _).mp he
+    exact (mem_finiteCodes_iff zfNat_injective _).mp he
   · rintro ⟨m, h⟩
     refine ⟨_, zfNat_mem_omega m, fun n hn hmn => ?_⟩
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
     exact ⟨_, zfNat_mem_omega (x n), _, value_mem n (y n), (hx n _).mpr rfl,
-      hs.at_index hy n, (mem_finiteCodes_iff nat_injective _).mpr (h n (zfNat_subset_iff.mp hmn))⟩
+      hs.at_index hy n, (mem_finiteCodes_iff zfNat_injective _).mpr (h n (zfNat_subset_iff.mp hmn))⟩
 
 theorem certified (h : Sequence.table value ∈ N) :
     Certified N (relation 0) (slalomProblem N) :=

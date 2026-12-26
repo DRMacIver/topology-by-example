@@ -45,6 +45,7 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel
+open PartitionForcing (definable_hasInjectionIn)
 
 /-- The code of the fact that `A` and `B` are far. -/
 private noncomputable abbrev rel (A B : ZFSet.{u}) : ZFSet.{u} :=
@@ -220,7 +221,7 @@ private theorem good_def : Definable1 M (Good M) := by
   have h1 : aleph1In M ∈ M := aleph1In_mem
   have hP := sets_mem (M := M)
   have hF := funsIn_mem h1 hP
-  have hi := definable2_hasInjectionIn (N := M)
+  have hi := definable_hasInjectionIn (V := M)
   have n0 := nat_mem (M := M) 0
   unfold Good
   zfdef [hi]

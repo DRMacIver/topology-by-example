@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.RandomSouslin.Cross
 import TopologyByExample.Forcing.CreatureQSet.Thin
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Precaliber.Toolkit
+import TopologyByExample.Forcing.HechlerIteration.Poset
 
 /-!
 # The ideal of a forced Souslin relation has no uncountable orthogonal set
@@ -37,6 +38,7 @@ universe u v
 namespace TopologyByExample.Forcing.RandomTrees
 
 open TransitiveModel FilterMiller
+open Hechler (mem_iff_apply)
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {m : MeasureRep.{u, v} M.carrier P}
   {p₀ E S : ZFSet.{u}}
@@ -109,7 +111,7 @@ private theorem exists_caught (h₀ : IsForcedTransitive M P p₀ E) (hP : HasCC
     obtain ⟨s, hs, hsδ, h1, h2⟩ := h
     refine ⟨s, hs, hsδ, fun i hi he ↦ h1 _ (zfNat_mem_iff.mpr hi) (he ▸ hcp i), fun k hk ↦ ?_⟩
     have h := h2 _ (zfNat_mem_iff.mpr hk) _
-      (hγs (apply_mem_of_isFunc hcf (zfNat_mem_omega k))) (hcp k)
+      (hγs (apply_mem_codomain hcf (zfNat_mem_omega k))) (hcp k)
     have hn : de ℕ (zfNat.{u} n) = n := nt_zfNat n
     rwa [hn] at h
   -- a sequence of members of `S` whose union belongs to the ideal
@@ -138,8 +140,8 @@ private theorem exists_caught (h₀ : IsForcedTransitive M P p₀ E) (hP : HasCC
   choose s hs hsδ hsz hsi hss using fun n : ℕ ↦ hZR _ (zfNat_mem_omega n)
   have hy := mem_treeIdeal_of_small (m := m) h₀ hδ hγW hγ (c := fun k ↦ apply c (zfNat k)) hcs hZ
     (z := fun n ↦ apply Z (zfNat n))
-    (fun n ↦ ((mem_powersetIn hW).mp (apply_mem_of_isFunc hZf (zfNat_mem_omega n))).1)
-    (fun n w ↦ pair_mem_iff_apply hZf (zfNat_mem_omega n))
+    (fun n ↦ ((mem_powersetIn hW).mp (apply_mem_codomain hZf (zfNat_mem_omega n))).1)
+    (fun n w ↦ mem_iff_apply hZf (zfNat_mem_omega n))
     (fun n a ha ↦ by
       rw [hsz n, ZFSet.mem_singleton] at ha
       exact ha ▸ hsδ n)
@@ -150,25 +152,25 @@ private theorem exists_caught (h₀ : IsForcedTransitive M P p₀ E) (hP : HasCC
       · simp)
     (fun n k hk ↦ by
       have h := hss n _ (zfNat_mem_iff.mpr hk) _
-        (hγs (apply_mem_of_isFunc hcf (zfNat_mem_omega k))) (hcp k)
+        (hγs (apply_mem_codomain hcf (zfNat_mem_omega k))) (hcp k)
       have hn : de ℕ (zfNat.{u} n) = n := nt_zfNat n
       rwa [hn] at h)
     (y := ZFSet.sUnion (ran Z)) (sUnion_mem (ran_mem hZ)) (fun β hβ ↦ by
       obtain ⟨w, hw, hβ⟩ := ZFSet.mem_sUnion.mp hβ
       obtain ⟨n, hn⟩ := mem_ran.mp hw
       have hnω := (ZFSet.pair_mem_prod.mp (hZf.1 hn)).1
-      obtain rfl := (pair_mem_iff_apply hZf hnω).mp hn
+      obtain rfl := (mem_iff_apply hZf hnω).mp hn
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hnω
       exact ⟨n, hβ⟩)
   have hsy (n : ℕ) : s n ∈ ZFSet.sUnion (ran Z) := ZFSet.mem_sUnion.mpr
-    ⟨_, mem_ran.mpr ⟨_, (pair_mem_iff_apply hZf (zfNat_mem_omega n)).mpr rfl⟩, by
+    ⟨_, mem_ran.mpr ⟨_, (mem_iff_apply hZf (zfNat_mem_omega n)).mpr rfl⟩, by
       rw [hsz n]
       simp⟩
   have hyS : ZFSet.sUnion (ran Z) ⊆ S := fun β hβ ↦ by
     obtain ⟨w, hw, hβ⟩ := ZFSet.mem_sUnion.mp hβ
     obtain ⟨n, hn⟩ := mem_ran.mp hw
     have hnω := (ZFSet.pair_mem_prod.mp (hZf.1 hn)).1
-    obtain rfl := (pair_mem_iff_apply hZf hnω).mp hn
+    obtain rfl := (mem_iff_apply hZf hnω).mp hn
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hnω
     rw [hsz n, ZFSet.mem_singleton] at hβ
     exact hβ ▸ hs n
@@ -217,7 +219,7 @@ theorem exists_infinite_mem_treeIdeal (m : MeasureRep.{u, v} M.carrier P)
       zfdef [hcd]) hall
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
   have hCm (δ : ZFSet.{u}) (hδ : δ ∈ aleph1In M.carrier) :=
-    (mem_funsIn hω hW).mp (apply_mem_of_isFunc hCf hδ)
+    (mem_funsIn hω hW).mp (apply_mem_codomain hCf hδ)
   -- the `k`-th point for `δ`
   let g (k : ℕ) := ZFSet.pairSep (fun δ a ↦ ∃ c ∈ funsIn M.carrier ZFSet.omega (aleph1In M.carrier),
     ZFSet.pair δ c ∈ C ∧ ZFSet.pair (zfNat k) a ∈ c) (aleph1In M.carrier) (aleph1In M.carrier)
@@ -228,20 +230,20 @@ theorem exists_infinite_mem_treeIdeal (m : MeasureRep.{u, v} M.carrier P)
     zfdef
   have hgi (k : ℕ) {δ a : ZFSet.{u}} (hδ : δ ∈ aleph1In M.carrier) :
       ZFSet.pair δ a ∈ g k ↔ a = apply (apply C δ) (zfNat k) := by
-    rw [pair_mem_pairSep, ← pair_mem_iff_apply (hCm δ hδ).2 (zfNat_mem_omega k)]
+    rw [pair_mem_pairSep, ← mem_iff_apply (hCm δ hδ).2 (zfNat_mem_omega k)]
     constructor
     · rintro ⟨-, -, c, -, hδc, h⟩
-      exact (pair_mem_iff_apply hCf hδ).mp hδc ▸ h
+      exact (mem_iff_apply hCf hδ).mp hδc ▸ h
     · intro h
-      exact ⟨hδ, (ZFSet.pair_mem_prod.mp ((hCm δ hδ).2.1 h)).2, _, apply_mem_of_isFunc hCf hδ,
-        (pair_mem_iff_apply hCf hδ).mpr rfl, h⟩
+      exact ⟨hδ, (ZFSet.pair_mem_prod.mp ((hCm δ hδ).2.1 h)).2, _, apply_mem_codomain hCf hδ,
+        (mem_iff_apply hCf hδ).mpr rfl, h⟩
   have hgf (k : ℕ) : ZFSet.IsFunc (aleph1In M.carrier) (aleph1In M.carrier) (g k) := by
     refine ⟨fun x hx ↦ ?_, fun δ hδ ↦ ⟨_, (hgi k hδ).mpr rfl, fun a ha ↦ (hgi k hδ).mp ha⟩⟩
     obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hx
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
   have hga (k : ℕ) {δ : ZFSet.{u}} (hδ : δ ∈ aleph1In M.carrier) :
       apply (g k) δ = apply (apply C δ) (zfNat k) :=
-    (hgi k hδ).mp ((pair_mem_iff_apply (hgf k) hδ).mpr rfl)
+    (hgi k hδ).mp ((mem_iff_apply (hgf k) hδ).mpr rfl)
   obtain ⟨U, hU, -⟩ := exists_isUniformUltrafilterIn (isCofinalAleph1In_aleph1In (M := M.carrier))
     hW fun _ h ↦ h
   -- the ordinals for which `s` is the `i`-th point, or related to the `i`-th point
@@ -274,11 +276,11 @@ theorem exists_infinite_mem_treeIdeal (m : MeasureRep.{u, v} M.carrier P)
     · obtain ⟨i, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ hn hi)
       refine (ZFSet.mem_sdiff.mp (hδA (.inl ⟨i, zfNat_mem_iff.mp hi⟩) (Finset.mem_univ _))).2
         (ZFSet.mem_sep.mpr ⟨hδ, (hgi i hδ).mpr ?_⟩)
-      exact (pair_mem_iff_apply (hCm δ hδ).2 (zfNat_mem_omega i)).mp h1
+      exact (mem_iff_apply (hCm δ hδ).2 (zfNat_mem_omega i)).mp h1
     · obtain ⟨k, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ hn hk)
       refine (ZFSet.mem_sdiff.mp (hδA (.inr ⟨k, zfNat_mem_iff.mp hk⟩) (Finset.mem_univ _))).2
         (ZFSet.mem_sep.mpr ⟨hδ, a, ha, (hgi k hδ).mpr ?_, h2⟩)
-      exact (pair_mem_iff_apply (hCm δ hδ).2 (zfNat_mem_omega k)).mp h1
+      exact (mem_iff_apply (hCm δ hδ).2 (zfNat_mem_omega k)).mp h1
   obtain ⟨i, -, hi⟩ := hSu.exists_of_finite hSW Finset.univ
     (fun i ↦ ZFSet.sep (fun s ↦ A s i ∈ U) S) fun s hs ↦
       let ⟨i, hi⟩ := hsU s hs; ⟨i, Finset.mem_univ _, ZFSet.mem_sep.mpr ⟨hs, hi⟩⟩
@@ -313,7 +315,7 @@ theorem exists_infinite_mem_treeIdeal (m : MeasureRep.{u, v} M.carrier P)
       exact he ▸ sep_mem_of_definable h hS
     have hid (ξ : ZFSet.{u}) (hξ : ξ ∈ aleph1In M.carrier) :
         apply (idFunc (aleph1In M.carrier)) ξ = ξ :=
-      ((pair_mem_iff_apply (isBijection_idFunc _).1.1 hξ).mp
+      ((mem_iff_apply (isBijection_idFunc _).1.1 hξ).mp
         (pair_mem_idFunc.mpr ⟨hξ, rfl⟩)).symm
     refine h₀.toIsForcedRelation.false_of_large m hP (f := idFunc (aleph1In M.carrier))
       (idFunc_mem hW) (isBijection_idFunc _).1.1 (hgm k) (hgf k) hU hJ
@@ -323,7 +325,7 @@ theorem exists_infinite_mem_treeIdeal (m : MeasureRep.{u, v} M.carrier P)
     · obtain ⟨hξS, hξU⟩ := ZFSet.mem_sep.mp hξ
       refine ⟨_, hξU, fun η hη ↦ ?_⟩
       obtain ⟨hη, a, ha, hηa, h⟩ := ZFSet.mem_sep.mp hη
-      obtain rfl := (pair_mem_iff_apply (hgf k) hη).mp hηa
+      obtain rfl := (mem_iff_apply (hgf k) hη).mp hηa
       have hnn : de ℕ (zfNat.{u} n) = n := nt_zfNat n
       unfold Small at h
       push Not at h

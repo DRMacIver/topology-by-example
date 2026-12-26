@@ -33,18 +33,12 @@ namespace TopologyByExample.Forcing.DiamondModels
 
 open TransitiveModel PPointLimit LaverHitting.Successor Unpredictable
 open RandomGuess (Has prod_in)
+open PartitionForcing (stage_zero)
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ} {b c d γ θ N : ZFSet.{u}}
   {hb : b ∈ insert κ κ} {A A' K G : Set ZFSet.{u}}
 
 /-! ### Membership by coordinates -/
-
-/-- The only condition of the stage zero is the empty set. -/
-theorem eq_empty_of_zero (h0 : ∅ ∈ insert κ κ) {p : ZFSet.{u}} (hp : p ∈ (P S h0).P) : p = ∅ := by
-  have h := ((mem_csIterP S h0).mp hp).2
-  refine (ZFSet.eq_empty p).mpr fun z hz ↦ ?_
-  obtain ⟨a, v, rfl⟩ := h.1.1 z hz
-  exact ZFSet.notMem_empty a (h.2.1 (mem_dom.mpr ⟨v, hz⟩))
 
 /-- The value of a condition at a coordinate can be computed at each later stage. -/
 theorem val_apply_upTo {hc : c ∈ insert κ κ} (G : Set ZFSet.{u}) {p : ZFSet.{u}}
@@ -69,7 +63,7 @@ theorem mem_of_coord : ∀ c (hc : c ∈ insert κ κ), ∀ K, IsGeneric (P S hc
     exact h d hd
   refine PartitionForcing.stage_induction ?_ ?_ ?_ S
   · intro h0 K hK p hp _
-    rw [eq_empty_of_zero h0 hp, ← eq_empty_of_zero h0 (hK.subset hK.one_mem)]
+    rw [stage_zero (h := h0) hp, ← stage_zero (h := h0) (hK.subset hK.one_mem)]
     exact hK.one_mem
   · intro γ hγ hs ih K hK p hp h
     exact (mem_succ_iff hγ hK hp).mpr

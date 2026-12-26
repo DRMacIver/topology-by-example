@@ -66,7 +66,7 @@ theorem not_chIn (h : MillerApproximationIn M) : ¬ CHIn M := by
   obtain ⟨n, -, hn⟩ := ht d hd
   exact ZFSet.mem_irrefl _ hn
 
-private theorem upper {k z : ZFSet.{u}} (hk : k ∈ ZFSet.omega) (hz : z ∈ ZFSet.omega) :
+theorem upper {k z : ZFSet.{u}} (hk : k ∈ ZFSet.omega) (hz : z ∈ ZFSet.omega) :
     ∃ m ∈ ZFSet.omega, k ⊆ m ∧ z ⊆ m := by
   obtain ⟨i, rfl⟩ := mem_omega_iff.mp hk
   obtain ⟨j, rfl⟩ := mem_omega_iff.mp hz

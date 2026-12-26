@@ -114,7 +114,7 @@ theorem thin_predense (hccc : HasCCC M P) (hU : U ∈ M)
     obtain ⟨y, hy, r, hr, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.mem_inter.mp hx).2
     exact ZFSet.pair_mem_prod.mpr ⟨hy, hsub hr⟩
   · exact isCountableIn_of_subset hV hprod (fun _ hx ↦ (ZFSet.mem_inter.mp hx).2)
-      (countable_prod (prod_mem hω hω) hB hasInjectionIn_omega_prod_omega hc)
+      (isCountableIn_prod (prod_mem hω hω) hB hasInjectionIn_omega_prod_omega hc)
   · intro m hm p hp
     obtain ⟨r, hr, hpr, k, hk, hmem⟩ := hcov m hm p hp
     have hrB : r ∈ B := ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, graph hFf hm⟩, hr⟩

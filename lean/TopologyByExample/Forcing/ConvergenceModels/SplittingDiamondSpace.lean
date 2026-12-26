@@ -9,6 +9,7 @@ public import TopologyByExample.Theorems.SubOstaszewski.Space
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamond
 import TopologyByExample.Forcing.OstaszewskiModels.Rows
 import TopologyByExample.Theorems.SubOstaszewski.System
+import TopologyByExample.Forcing.OstaszewskiModels.Guess
 
 /-!
 # The splitting diamond gives a countably compact sub-Ostaszewski space
@@ -241,9 +242,6 @@ private theorem meets_local (he : ∀ i, lev (e i) < γ) (hN : Escaping N γ)
 end NeighbourhoodSystem
 
 open NeighbourhoodSystem
-
-private theorem mk_omegaOne : Cardinal.mk OmegaOne = Cardinal.aleph 1 := by
-  rw [OmegaOne, Cardinal.mk_toType, Ordinal.card_omega]
 
 /-- A system of neighbourhoods in which every set that is not covered by finitely many
 neighbourhoods accumulates at all points of a level gives a countably compact sub-Ostaszewski

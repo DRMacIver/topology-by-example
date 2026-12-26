@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Examples.MartinAxiom
 import all TopologyByExample.Forcing.Examples.MartinAxiom
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 
 /-!
 # A forcing axiom in the last model
@@ -265,47 +266,6 @@ private theorem exists_pullback {d : EscapeData.{u}} {Fn I : ZFSet.{u}} {s : Pro
 
 end Pullback
 
-/-- A poset of size at most `ℵ₁` is the image of `ω₁` by a function taking `∅` to the largest
-condition. -/
-private theorem exists_enumeration {N : Set ZFSet.{u}} [TransitiveModel N] (Q : ForcingPoset N)
-    (hQ : HasInjectionIn N Q.P (aleph1In N)) :
-    ∃ π ∈ N, ZFSet.IsFunc (aleph1In N) Q.P π ∧ apply π ∅ = Q.one ∧
-      ∀ p ∈ Q.P, ∃ ξ ∈ aleph1In N, apply π ξ = p := by
-  have hW := aleph1In_mem (M := N)
-  obtain ⟨e, he, ⟨hef, hinj⟩, he1⟩ := fsIter_swap_inj Q hQ
-  let R (ξ p : ZFSet.{u}) := ZFSet.pair p ξ ∈ e ∨ ((∀ q ∈ Q.P, ZFSet.pair q ξ ∉ e) ∧ p = Q.one)
-  have hR : Definable2 N R :=
-    (((PureDelta0.pair_mem 1 0 3).or ((PureDelta0.ball 2 (PureDelta0.pair_mem 0 1 4).not).and
-      (PureDelta0.eq 1 4))).toDefinable2 (M := N) [Q.P, e, Q.one]
-        (by simp [Q.P_mem, he, Q.one_mem])).of_iff fun _ _ ↦ Iff.rfl
-  have hm (ξ p : ZFSet.{u}) : ZFSet.pair ξ p ∈ ZFSet.pairSep R (aleph1In N) Q.P ↔
-      ξ ∈ aleph1In N ∧ p ∈ Q.P ∧ R ξ p := by
-    rw [ZFSet.mem_pairSep]
-    constructor
-    · rintro ⟨a, ha, b, hb, h, hab⟩
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
-      exact ⟨ha, hb, hab⟩
-    · exact fun ⟨h1, h2, h⟩ ↦ ⟨ξ, h1, p, h2, rfl, h⟩
-  have hf : ZFSet.IsFunc (aleph1In N) Q.P (ZFSet.pairSep R (aleph1In N) Q.P) := by
-    refine ⟨fun z hz ↦ ?_, fun ξ hξ ↦ ?_⟩
-    · obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-      exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-    · by_cases h : ∃ q ∈ Q.P, ZFSet.pair q ξ ∈ e
-      · obtain ⟨q, hq, hqe⟩ := h
-        refine ⟨q, (hm ξ q).mpr ⟨hξ, hq, .inl hqe⟩, fun p hp ↦ ?_⟩
-        obtain ⟨-, hp, h | h⟩ := (hm ξ p).mp hp
-        exacts [hinj p hp q hq ξ hξ h hqe, (h.1 q hq hqe).elim]
-      · push Not at h
-        refine ⟨Q.one, (hm ξ _).mpr ⟨hξ, Q.one_mem_P, .inr ⟨h, rfl⟩⟩, fun p hp ↦ ?_⟩
-        obtain ⟨-, hp, h' | h'⟩ := (hm ξ p).mp hp
-        exacts [(h p hp h').elim, h'.2]
-  have hff := isFunction_of_isFunc hf
-  refine ⟨_, pairSep_mem hR hW Q.P_mem, hf, apply_eq_of_mem hff ((hm _ _).mpr
-    ⟨(ZFSet.pair_mem_prod.mp (hef.1 he1)).2, Q.one_mem_P, .inl he1⟩), fun p hp ↦ ?_⟩
-  obtain ⟨ξ, hξ, -⟩ := hef.2 p hp
-  have hξ1 := (ZFSet.pair_mem_prod.mp (hef.1 hξ)).2
-  exact ⟨ξ, hξ1, apply_eq_of_mem hff ((hm _ _).mpr ⟨hξ1, hp, .inl hξ⟩)⟩
-
 /-- The image of a filter for the pulled-back relation generates a filter on the poset. -/
 private theorem exists_push {N : Set ZFSet.{u}} [TransitiveModel N] {Q : ForcingPoset N}
     {W R π H' : ZFSet.{u}} (hπ : π ∈ N) (hπf : ZFSet.IsFunc W Q.P π) (hπ0 : apply π ∅ = Q.one)
@@ -364,7 +324,7 @@ theorem Book.Ready.exists_filter {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}}
       A ⊆ d.W ∧ Set.Finite {x | x ∈ A} := by
     obtain ⟨-, hA, hf⟩ := (mem_b3FinSubsetsIn hW).mp hA
     exact ⟨hr.index ▸ hA, CohenSymmetry.finite_out hf⟩
-  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := exists_enumeration Q hQ1
+  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := b3_transfer_sc_surj Q hQ1
   have hWN : d.W = aleph1In (M.extend _ hG).carrier := hr.index.trans h1.symm
   rw [← hWN] at hπf hπs
   obtain ⟨R, hR, hRs, hRm, c, hc, hcs, e, he, hes, hnice⟩ :=
@@ -394,7 +354,7 @@ theorem Book.Ready.exists_filter {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}}
     (fun z hz ↦ by
       obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
       exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩) (prod_mem hr.data.W hr.data.W) hWW
-  obtain ⟨hH, hHW, hH0, -, hHd, -⟩ := b3_fsIter_stage_filter_basic M B.mem B.func hα hgood hG
+  obtain ⟨hH, hHW, hH0, -, hHd, -⟩ := fsIter_stage_filter_basic M B.mem B.func hα hgood hG
   change ∀ ξ ∈ _, ∀ η ∈ _, ∃ ζ ∈ _, ZFSet.pair ζ ξ ∈ B.rel hα (B.res G α) ∧
     ZFSet.pair ζ η ∈ B.rel hα (B.res G α) at hHd
   rw [hrel] at hHd

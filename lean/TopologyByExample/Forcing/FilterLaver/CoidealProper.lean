@@ -27,6 +27,7 @@ universe u
 namespace TopologyByExample.Forcing.CoidealTree
 
 open TransitiveModel Mathias CreatureTower PPointLimit
+open LaverHitting (definable2_predense)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
   {A C D F G K R S X Y s t u v x y k l p q r θ : ZFSet.{u}}
@@ -178,7 +179,7 @@ theorem poset_isProper : IsProperIn V (poset hC) := by
   have hF : finSeqs ZFSet.omega.{u} ∈ V := finSeqs_mem_of_mem omega_mem
   have hB : bodies V C ∈ V := bodies_mem hC.mem
   have hW : powersetIn V P.P ∈ V := powersetIn_mem hP
-  have hpre := definable_predense P
+  have hpre := definable2_predense P
   have hth := definable_thin (N := V)
   have hco := definable1_isCountableIn (M := V)
   obtain ⟨T₁, h₁, hT₁⟩ := code_sections (V := V) (domains := [powersetIn V P.P, bodies V C,

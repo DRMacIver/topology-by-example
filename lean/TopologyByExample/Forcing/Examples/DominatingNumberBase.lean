@@ -121,94 +121,6 @@ theorem dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In
   rw [hg'App N hNW] at h1
   exact ZFSet.mem_irrefl (apply g N) (h2 (h1 (ZFSet.mem_insert _ _)))
 
-/-- Parity function `par : ω → {0, 1}` inside `M` (`par(n) = 0` for even `n`, `1` for odd `n`). -/
-private theorem rnd_exists_omega_parity :
-    ∃ par ∈ M, IsFunction par ∧ dom par = ZFSet.omega ∧
-      ∀ n : ℕ, apply par (zfNat.{u} n) = if n % 2 = 0 then ∅ else zfNat.{u} 1 := by
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  let parStep : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} := fun n r =>
-    open Classical in
-    if ∃ k ∈ n, n = insert k k ∧ ZFSet.pair k ∅ ∈ r then zfNat.{u} 1 else ∅
-  have hParDef : Definable3 M (fun n r y => y = parStep n r) := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ((∃ k ∈ ρ 0, ρ 0 = insert k k ∧ ZFSet.pair k (ρ 3) ∈ ρ 1) ∧ ρ 2 = ρ 4) ∨
-        ((∀ k ∈ ρ 0, ¬ (ρ 0 = insert k k ∧ ZFSet.pair k (ρ 3) ∈ ρ 1)) ∧ ρ 2 = ρ 3)) :=
-      (((PureDelta0.bex 0 ((PureDelta0.isSucc 0 1).and (PureDelta0.pair_mem 0 4 2))).and
-        (PureDelta0.eq 2 4)).or
-       ((PureDelta0.ball 0 (((PureDelta0.isSucc 0 1).and (PureDelta0.pair_mem 0 4 2)).not)).and
-        (PureDelta0.eq 2 3)))
-    have hD := hRaw.toDefinable3 (M := M) [∅, zfNat.{u} 1] (fun z hz => by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      rcases hz with rfl | rfl
-      · exact TransitiveModel.empty_mem M
-      · exact TransitiveModel.trans hW (zfNat_mem_omega 1))
-    refine hD.of_iff fun ρ _ => ?_
-    simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ]
-    dsimp only [parStep]; split_ifs with h
-    · exact ⟨fun h' => h'.elim And.right (fun ⟨hno, _⟩ =>
-        let ⟨k, hk, h1, h2⟩ := h; (hno k hk ⟨h1, h2⟩).elim),
-        fun hEq => Or.inl ⟨h, hEq⟩⟩
-    · exact ⟨fun h' => h'.elim (fun ⟨hex, _⟩ => (h hex).elim) And.right,
-        fun hEq => Or.inr ⟨fun k hk ⟨h1, h2⟩ => h ⟨k, hk, h1, h2⟩, hEq⟩⟩
-  have hParMem : ∀ n ∈ M, ∀ r ∈ M, parStep n r ∈ M := fun _ _ _ _ => by
-    dsimp only [parStep]; split_ifs
-    · exact TransitiveModel.trans hW (zfNat_mem_omega 1)
-    · exact TransitiveModel.empty_mem M
-  let par := wfRecGraph parStep ZFSet.omega
-  have hParM : par ∈ M := wfRecGraph_mem hParMem hParDef hW
-  have hParFn : IsFunction par := by
-    refine ⟨fun p hp => ?_, fun a b₁ b₂ h1 h2 => ?_⟩
-    · obtain ⟨n, _, rfl⟩ := mem_wfRecGraph.mp hp; exact ⟨n, _, rfl⟩
-    · obtain ⟨n₁, _, h1⟩ := mem_wfRecGraph.mp h1
-      obtain ⟨n₂, _, h2⟩ := mem_wfRecGraph.mp h2
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h1
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h2; rfl
-  have hParDom : dom par = ZFSet.omega := by
-    ext n; rw [mem_dom]; constructor
-    · rintro ⟨y, hy⟩
-      obtain ⟨n', hn', hp⟩ := mem_wfRecGraph.mp hy
-      exact (ZFSet.pair_inj.mp hp).1 ▸ hn'
-    · intro hn; exact ⟨wfRec parStep n, mem_wfRecGraph.mpr ⟨n, hn, rfl⟩⟩
-  refine ⟨par, hParM, hParFn, hParDom, fun n => ?_⟩
-  induction n with
-  | zero =>
-    have hApp := apply_eq_of_mem hParFn (mem_wfRecGraph.mpr ⟨∅, ZFSet.omega_zero, rfl⟩)
-    change apply par ∅ = _
-    rw [hApp, wfRec_eq]; dsimp only [parStep]; simp
-  | succ n ih =>
-    have hApp := apply_eq_of_mem hParFn
-      (mem_wfRecGraph.mpr ⟨zfNat (n + 1), zfNat_mem_omega (n + 1), rfl⟩)
-    rw [hApp, wfRec_eq]; dsimp only [parStep]
-    have hIff : (∃ k ∈ zfNat.{u} (n + 1), zfNat.{u} (n + 1) = insert k k ∧
-        ZFSet.pair k ∅ ∈ wfRecGraph parStep (zfNat.{u} (n + 1))) ↔ n % 2 = 0 := by
-      constructor
-      · rintro ⟨k, hk, hEq, hMem⟩
-        obtain ⟨j, rfl⟩ := mem_omega_iff.mp
-          (isOrdinal_omega.isTransitive _ (zfNat_mem_omega (n + 1)) hk)
-        have hjn : j = n := Nat.succ.inj (zfNat_injective hEq.symm)
-        subst hjn
-        obtain ⟨_, _, hp⟩ := mem_wfRecGraph.mp hMem
-        obtain ⟨rfl, h0⟩ := ZFSet.pair_inj.mp hp
-        have hVal := (apply_eq_of_mem hParFn (mem_wfRecGraph.mpr
-          ⟨zfNat j, zfNat_mem_omega j, rfl⟩)).trans h0.symm
-        rw [ih] at hVal; split_ifs at hVal with hm
-        · exact hm
-        · exact (ZFSet.notMem_empty (zfNat.{u} 0)
-            (hVal ▸ zfNat_mem_iff.mpr (by omega : 0 < 1))).elim
-      · intro hm
-        refine ⟨zfNat n, ZFSet.mem_insert _ _, rfl, ?_⟩
-        have hVal : wfRec parStep (zfNat n) = ∅ := by
-          rw [← apply_eq_of_mem hParFn
-            (mem_wfRecGraph.mpr ⟨zfNat n, zfNat_mem_omega n, rfl⟩), ih]
-          simp [hm]
-        exact mem_wfRecGraph.mpr ⟨zfNat n, ZFSet.mem_insert _ _, hVal ▸ rfl⟩
-    have hModSucc : (n + 1) % 2 = 0 ↔ n % 2 ≠ 0 := by omega
-    split_ifs with h1 h2 h2
-    · exact (hModSucc.mp h2 (hIff.mp h1)).elim
-    · rfl
-    · rfl
-    · exact (h1 (hIff.mpr (Classical.not_not.mp (mt hModSucc.mpr h2)))).elim
-
 /-- Helper: finite-prefix specification of the strictly increasing iterate `iter(0) = 0`,
 `iter(i + 1) = max(iter(i), f(iter(i))) + 1` for `f ∈ omegaFunsIn M`. -/
 private def rndIterPrefix (f k s : ZFSet.{u}) : Prop :=
@@ -394,7 +306,7 @@ private theorem rnd_build_split_family {𝒟 : ZFSet.{u}} (h𝒟M : 𝒟 ∈ M)
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have hPW := TransitiveModel.powersetIn_mem hW
   have hFinW := finSeqs_mem_of_mem (M := M) hW
-  obtain ⟨par, hParM, hParFn, hParDom, hParVal⟩ := rnd_exists_omega_parity (M := M)
+  obtain ⟨par, hParM, hParFn, hParDom, hParVal⟩ := b2_exists_omega_parity (M := M)
   let InSplit (f x : ZFSet.{u}) : Prop :=
     ∃ k ∈ ZFSet.omega.{u}, ZFSet.pair k ∅ ∈ par ∧
     ∃ k1 ∈ ZFSet.omega.{u}, k1 = insert k k ∧
@@ -1312,7 +1224,6 @@ theorem dominatingNumberEqAleph1_independent_of_zfc :
   ⟨not_provable_zfc_dominatingNumberEqAleph1, not_provable_zfc_not_dominatingNumberEqAleph1⟩
 
 end DominatingNumber
-
 
 section BinaryFinSeqs
 

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.CichonInternal
+public import TopologyByExample.Forcing.LindelofCones.Syntax
 import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
@@ -31,7 +32,7 @@ open TransitiveModel
 namespace MeagreUniformitySyntax
 
 open PureDelta0
-open SparseAgreementIn (AlephAt aleph_def hasInjection_def)
+open SparseAgreementIn (hasInjection_def)
 
 private def UniformAt (M : Set ZFSet.{u}) (w κ b B : ZFSet.{u}) : Prop :=
   ∃ X ∈ M, HasInjectionIn M X κ ∧ (∀ x ∈ X, ZFSet.IsFunc w b x) ∧
@@ -51,12 +52,12 @@ private theorem uniform_def (w κ b B : ℕ) :
   exact PureFormula.ex ((hasInjection_def 0 (κ + 1)).and (reals.toPureFormula.and test))
 
 private def Expanded (M : Set ZFSet.{u}) : Prop :=
-  ∃ w ∈ M, w = ZFSet.omega ∧ ∃ κ ∈ M, AlephAt M w κ ∧
+  ∃ w ∈ M, w = ZFSet.omega ∧ ∃ κ ∈ M, PureFormula.AlephAt M w κ ∧
     ∃ b ∈ M, b = zfNat 2 ∧ ∃ B ∈ M, IsFinSeqs w b B ∧ UniformAt M w κ b B
 
 private theorem expanded_def : PureFormula (fun M : Set ZFSet.{u} ↦ fun _ ↦ Expanded M) :=
   PureFormula.ex ((isOmega 0).toPureFormula.and
-    (PureFormula.ex ((aleph_def 1 0).and
+    (PureFormula.ex ((PureFormula.alephAt 1 0).and
       (PureFormula.ex ((isNat 2 0).toPureFormula.and
         (PureFormula.ex ((pureDelta0_isFinSeqs 3 1 0).toPureFormula.and (uniform_def 3 2 1 0))))))))
 

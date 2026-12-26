@@ -393,7 +393,7 @@ private theorem pureDelta0_isRestrict (tIdx mIdx rIdx : ℕ) :
 
 /-- `PureDelta0` predicate for `u = snoc t k` when `dom t ∈ ρ wIdx`
 (indices `wIdx, tIdx, kIdx, uIdx`). -/
-private theorem pureDelta0_isSnoc (wIdx tIdx kIdx uIdx : ℕ) :
+theorem pureDelta0_isSnoc (wIdx tIdx kIdx uIdx : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       ∃ d ∈ ρ wIdx, (∀ a ∈ d, a ∈ dom (ρ tIdx)) ∧ (∀ a ∈ dom (ρ tIdx), a ∈ d) ∧
         (∀ x ∈ ρ uIdx, x = ZFSet.pair d (ρ kIdx) ∨ x ∈ ρ tIdx) ∧
@@ -406,7 +406,7 @@ private theorem pureDelta0_isSnoc (wIdx tIdx kIdx uIdx : ℕ) :
           ((PureDelta0.pair_mem 0 (kIdx + 1) (uIdx + 1)).and
             (PureDelta0.subset (tIdx + 1) (uIdx + 1))))))
 
-private theorem isSnoc_iff_pureDelta0 {t k u : ZFSet.{u}}
+theorem isSnoc_iff_pureDelta0 {t k u : ZFSet.{u}}
     (ht : t ∈ finSeqs ZFSet.omega.{u}) :
     (∃ d ∈ ZFSet.omega.{u}, (∀ a ∈ d, a ∈ dom t) ∧ (∀ a ∈ dom t, a ∈ d) ∧
       (∀ x ∈ u, x = ZFSet.pair d k ∨ x ∈ t) ∧ ZFSet.pair d k ∈ u ∧ t ⊆ u) ↔
@@ -423,7 +423,7 @@ private theorem isSnoc_iff_pureDelta0 {t k u : ZFSet.{u}}
 
 /-- `PureDelta0` predicate for `IsLaverStem (ρ tIdx) (ρ sIdx)` (given `ρ tIdx ⊆ finSeqs ω`,
 with `ρ wIdx = ω`). -/
-private theorem pureDelta0_isLaverStem (wIdx tIdx sIdx : ℕ) :
+theorem pureDelta0_isLaverStem (wIdx tIdx sIdx : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       ρ sIdx ∈ ρ tIdx ∧
       (∀ t ∈ ρ tIdx, t ⊆ ρ sIdx ∨ ρ sIdx ⊆ t) ∧
@@ -437,7 +437,7 @@ private theorem pureDelta0_isLaverStem (wIdx tIdx sIdx : ℕ) :
         (PureDelta0.ball (wIdx + 1) (PureDelta0.bex (wIdx + 2) ((PureDelta0.mem 1 0).and
           (PureDelta0.bex (tIdx + 3) (pureDelta0_isSnoc (wIdx + 4) 3 1 0))))))))
 
-private theorem isLaverStem_iff_pureDelta0 {T s : ZFSet.{u}}
+theorem isLaverStem_iff_pureDelta0 {T s : ZFSet.{u}}
     (hSub : T ⊆ finSeqs ZFSet.omega.{u}) :
     (s ∈ T ∧ (∀ t ∈ T, t ⊆ s ∨ s ⊆ t) ∧
       (∀ t ∈ T, s ⊆ t → ∀ N ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u}, N ∈ k ∧

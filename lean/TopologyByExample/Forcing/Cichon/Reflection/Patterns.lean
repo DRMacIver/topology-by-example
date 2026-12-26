@@ -42,7 +42,7 @@ theorem DiagramStep.forces_diagram (h : DiagramStep M P v e) :
     (fun _ => check_mem P.one_mem (TransitiveModel.empty_mem M.carrier))
     (fun _ => isName_check P.one_mem_P ∅)).mpr ?_
   intro G hg _
-  exact (realize_iff_satisfies_of_isSentence (diagram_closed e) _).mpr (h.satisfies G hg).2.2.2
+  exact (realize_of_isSentence (diagram_closed e) _).mpr (h.satisfies G hg).2.2.2
 
 theorem DiagramStep.forces_values (h : DiagramStep M P v e) :
     TopologyByExample.Forcing.Forces P valuesFormula.{u} P.one (check P.one ∘ v ∘ slot) := by

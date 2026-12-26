@@ -63,9 +63,9 @@ theorem Settles.imp (h : Settles I T E y) (he : Code I.augmented T E) (hT : T �
       ForcingPoset (M.extend _ hG).carrier) K)
     (h₁ : y ∈ H) (h₂ : y ∈ K) (ha : Happens E (joint G H) t) : Happens E (joint G K) t := by
   obtain ⟨_, ⟨p, hp, w, hw, rfl⟩, ha⟩ := ha
-  obtain ⟨z, hz, hw', hy'⟩ := (generic_ground hH).directed hw h₁
+  obtain ⟨z, hz, hw', hy'⟩ := (IsGeneric.of_lift hH).directed hw h₁
   have hv := hG.subset hp
-  have hh := h _ (generic_ground hH |>.subset hz) hy' _ hv _ ht
+  have hh := h _ (IsGeneric.of_lift hH |>.subset hz) hy' _ hv _ ht
     (he.down (prodPoset_le_iff.mpr ⟨.refl hv, hw'⟩) ha)
   exact hh.truth he.mem (trans hT ht) (joint_generic hG hK) (mem_joint.mpr ⟨hp, h₂⟩)
 
@@ -86,8 +86,8 @@ theorem settles_of_imp (he : Code I.augmented T E) (hy : y ∈ (C.sys.tail I.mem
   let Q : ForcingPoset N.carrier := (C.sys.tail I.mem).lift (subset_genericExtension _ hG.one_mem)
   obtain ⟨H, hH, hw'⟩ := exists_generic N Q hw
   obtain ⟨K, hK, hv'⟩ := exists_generic N Q hv
-  have hb := h _ ht _ hG _ _ hH hK ((generic_ground hH).upward hw' hy hwy)
-    ((generic_ground hK).upward hv' hy hvy) ⟨_, mem_joint.mpr
+  have hb := h _ ht _ hG _ _ hH hK ((IsGeneric.of_lift hH).upward hw' hy hwy)
+    ((IsGeneric.of_lift hK).upward hv' hy hvy) ⟨_, mem_joint.mpr
       ⟨hG.upward hq' hqp.mem_right hqp, hw'⟩, ha⟩
   have hk := joint_generic hG hK
   obtain ⟨u, hu, hul, hau⟩ := he.meet hk.toIsFilter (mem_joint.mpr ⟨hq', hv'⟩) hb

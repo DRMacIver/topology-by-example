@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.Capture.Signs.Small.Ranks
 public import TopologyByExample.Forcing.Capture.Signs.Letters.JointMove
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.Scores
 public import TopologyByExample.Forcing.Capture.Signs.Stages.SectionTests
+import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
 # Evaluating an exam of the model along a guide
@@ -198,7 +199,7 @@ theorem section_array (hf : f ∈ arraysOn S (sections N S B) S) (hL : arraysOn 
       refine (row_atLetter hg hq hz).mpr (hy'.2 _ (atLetter_mem hg hq hz) ?_)
       exact ((hh _ hq z hz).resolve_right fun h ↦ h.1 ⟨y, hy, hy'⟩).1
     generalize arraysOn S B S = L at *
-    elem_witness [pure_left, pure_entry]
+    elem_witness [rnd_pureDelta0_pairPairMem, pure_entry]
     obtain ⟨g, hg, hh⟩ := hw
     exact ⟨g, hk.down (hk.member hL) hg, hg, hh⟩
   obtain ⟨g, hg, hgL, he⟩ := hex
@@ -231,7 +232,7 @@ theorem lift_basis (hω : ZFSet.omega ∈ B) (hv : v ∈ N) (hb : Basis S B W v)
       have h₁ := (hb.at_iff (a.projections hq).2 hi).mp (hh q hq i hi)
       exact (hg.at_iff hq hi).trans (h₁ ▸ (hb.at_iff (a.projections hq).2 hi).symm)
     generalize ZFSet.prod S ZFSet.omega = D at *
-    elem_witness [pure_left]
+    elem_witness [rnd_pureDelta0_pairPairMem]
     obtain ⟨g, hg, hh⟩ := hw
     exact ⟨g, hk.down (hk.member hB) hg, hg, hh⟩
   obtain ⟨g, hg, hgB, hfun, hh⟩ := hex

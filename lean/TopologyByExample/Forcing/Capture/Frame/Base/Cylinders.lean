@@ -102,8 +102,8 @@ private theorem cylinders (F : Frame V S X B) (hs : Stored V S B) (hc : Recoding
     z = ZFSet.pair k (ZFSet.pair l s) ∧ inside X C e f k l s) H
   have hH : H ∈ V := prod_mem hω (prod_mem hω hw)
   have hD : D ∈ V := sep_mem_of_definable (by zfdef [hd]) hH
-  have hcnt := CohenSymmetry.countable_prod hω (prod_mem hω hw) isCountableIn_omega
-    (CohenSymmetry.countable_prod hω hw isCountableIn_omega isCountableIn_finSeqs_omega)
+  have hcnt := isCountableIn_prod hω (prod_mem hω hw) isCountableIn_omega
+    (isCountableIn_prod hω hw isCountableIn_omega isCountableIn_finSeqs_omega)
   refine ⟨D, hs.countable F.alg hD (isCountableIn_of_subset hD hH ZFSet.sep_subset hcnt) ?_, ?_⟩
   · intro z hz
     obtain ⟨_, k, hk, l, hl, s, hs, rfl, _⟩ := ZFSet.mem_sep.mp hz

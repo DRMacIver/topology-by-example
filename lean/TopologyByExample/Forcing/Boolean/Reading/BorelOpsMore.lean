@@ -543,7 +543,7 @@ def pairUnionCode (n : ℕ) (C₁ C₂ : ZFSet.{u}) : ZFSet.{u} :=
 theorem pairUnionCode_sub_codeBase (n : ℕ) (C₁ C₂ : ZFSet.{u}) :
     pairUnionCode n C₁ C₂ ⊆ codeBase (zfNat n) := fun _ hz ↦
   (ZFSet.mem_insert_iff.mp hz).elim
-    (fun h ↦ h ▸ ZFSet.pair_mem_prod.mpr ⟨empty_mem_finSeqs,
+    (fun h ↦ h ▸ ZFSet.pair_mem_prod.mpr ⟨empty_mem_finSeqs_omega,
       ZFSet.mem_union.mpr (.inl (ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl)))⟩)
     (fun h ↦ ZFSet.sep_subset h)
 

@@ -33,6 +33,7 @@ namespace TopologyByExample
 
 open MeasureTheory Set Filter Topology
 open scoped ENNReal
+open TopologyByExample.Forcing (zfNat_zero_ne_zfNat_one)
 
 namespace NullCodes
 
@@ -199,7 +200,7 @@ private theorem mem_lateTree {M : Set ZFSet.{u}} [TransitiveModel M] {F : ZFSet.
   refine h ⟨j, zfNat_mem_iff.mp hmj, hjn, ?_⟩
   have hY : supp (DyadicSteps.extend v) ∩ Iio j = Y := by
     ext i
-    have h01 : zfNat.{u} 1 ≠ ∅ := fun h ↦ zfNat_zero_ne_one h.symm
+    have h01 : zfNat.{u} 1 ≠ ∅ := fun h ↦ zfNat_zero_ne_zfNat_one h.symm
     have hv (hi : i < j) : ZFSet.pair (zfNat i) (zfNat.{u} 1) ∈ rndOfFinBool v ↔
         DyadicSteps.extend v i = true := by
       rw [pair_mem_rndOfFinBool_iff]

@@ -15,7 +15,7 @@ This file develops the large-cardinal foundation for Baumgartner's Proper Forcin
 consistency proof inside any transitive model `[TransitiveModel M]` of ZFC:
 
 1. **Ordinal Collapse & Bijection Infrastructure** (`ordCollapse`, `ordType`,
-   `exists_ordinal_hasBijectionIn`, `exists_mem_hasInjectionIn_of_not_hasInjectionIn`).
+   `exists_hasBijectionIn_ordinal`, `exists_mem_hasInjectionIn_of_not_hasInjectionIn`).
 2. **Internal Supercompactness & Strong Inaccessibility** (`pKappaLambdaIn`,
    `IsNormalFineKappaCompleteUltrafilterIn`, `IsSupercompactIn`,
    `isStronglyInaccessibleIn_of_isSupercompactIn`).
@@ -196,66 +196,12 @@ theorem ordCollapse_graph_mem {S : ZFSet.{u}} (hSM : S ∈ M)
     exact ⟨x, hxS, hfApp x hxS ▸ pair_apply_mem hfFn (hfDom.symm ▸ hxS)⟩
   exact ⟨hOTM, f, hfM, ⟨hfInj, hfSurj⟩, hfApp⟩
 
-/-- Every set `a ∈ M` is in bijection with some ordinal `γ ∈ M` inside `M`. -/
-theorem exists_ordinal_hasBijectionIn {a : ZFSet.{u}} (ha : a ∈ M) :
-    ∃ γ ∈ M, ZFSet.IsOrdinal γ ∧ HasBijectionIn M γ a := by
-  obtain ⟨α, hαM, hαOrd, f, hfM, hfFunc, hfSurj⟩ := TransitiveModel.choice ha
-  let S := ZFSet.sep (fun ξ =>
-    ∀ η ∈ ξ, ∀ y ∈ a, ZFSet.pair η y ∈ f → ZFSet.pair ξ y ∉ f) α
-  have hSM : S ∈ M := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∀ η ∈ ρ 0, ∀ y ∈ ρ 1, ZFSet.pair η y ∈ ρ 2 → ZFSet.pair (ρ 0) y ∉ ρ 2) :=
-      PureDelta0.ball 0 (PureDelta0.ball 2
-        ((PureDelta0.pair_mem 1 0 4).imp (PureDelta0.pair_mem 2 0 4).not))
-    have hD1 := hRaw.toDefinable1 (M := M) [a, f] (fun z hz => by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      rcases hz with rfl | rfl <;> assumption)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ])
-      hαM
-  have hSOrd : ∀ ξ ∈ S, ZFSet.IsOrdinal ξ := fun ξ hξ => hαOrd.mem (ZFSet.mem_sep.mp hξ).1
-  have hBijSa : HasBijectionIn M S a := by
-    let g := restrict f S
-    have hgM : g ∈ M := restrict_mem hfM hSM
-    have hgFunc : ZFSet.IsFunc S a g := by
-      refine ⟨fun p hp => ?_, fun ξ hξ => ?_⟩
-      · obtain ⟨hpf, ξ, hξS, y, rfl⟩ := mem_restrict.mp hp
-        exact ZFSet.pair_mem_prod.mpr ⟨hξS, (ZFSet.pair_mem_prod.mp (hfFunc.1 hpf)).2⟩
-      · have hξα : ξ ∈ α := (ZFSet.mem_sep.mp hξ).1
-        obtain ⟨y, hξy, hyu⟩ := hfFunc.2 ξ hξα
-        exact ⟨y, pair_mem_restrict.mpr ⟨hξy, hξ⟩,
-        fun y' hy' => hyu y' (pair_mem_restrict.mp hy').1⟩
-    have hgInj : IsInjection S a g := by
-      refine ⟨hgFunc, fun ξ₁ hξ₁ ξ₂ hξ₂ y hya h1 h2 => ?_⟩
-      have h1f := (pair_mem_restrict.mp h1).1
-      have h2f := (pair_mem_restrict.mp h2).1
-      rcases ZFSet.IsOrdinal.mem_trichotomous (hSOrd ξ₁ hξ₁) (hSOrd ξ₂ hξ₂) with hlt | heq | hgt
-      · exact ((ZFSet.mem_sep.mp hξ₂).2 ξ₁ hlt y hya h1f h2f).elim
-      · exact heq
-      · exact ((ZFSet.mem_sep.mp hξ₁).2 ξ₂ hgt y hya h2f h1f).elim
-    have hgSurj : IsSurjection S a g := by
-      refine ⟨hgFunc, fun y hya => ?_⟩
-      let E : Set Ordinal.{u} := { r | ∃ ξ ∈ α, r = ξ.rank ∧ ZFSet.pair ξ y ∈ f }
-      obtain ⟨ξ₀, hξ₀α, hξ₀y⟩ := hfSurj y hya
-      obtain ⟨ξ, hξα, hξr, hξy⟩ :=
-        WellFounded.min_mem (wellFounded_lt (α := Ordinal.{u})) E ⟨ξ₀.rank, ξ₀, hξ₀α, rfl, hξ₀y⟩
-      have hξS : ξ ∈ S := ZFSet.mem_sep.mpr ⟨hξα, fun η hη y' _ hηy' hξy' => by
-        have hyEq : y' = y := (isFunction_of_isFunc hfFunc).2 ξ y' y hξy' hξy
-        subst hyEq
-        exact WellFounded.not_lt_min (wellFounded_lt (α := Ordinal.{u})) E
-          ⟨η, hαOrd.isTransitive.mem_trans hη hξα, rfl, hηy'⟩ (hξr ▸ ZFSet.rank_lt_of_mem hη)⟩
-      exact ⟨ξ, hξS, pair_mem_restrict.mpr ⟨hξy, hξS⟩⟩
-    exact ⟨g, hgM, hgInj, hgSurj⟩
-  obtain ⟨hOTM, c, hcM, hcBij, _⟩ := ordCollapse_graph_mem (M := M) hSM hSOrd
-  exact ⟨ordType S, hOTM, isOrdinal_ordType hSOrd,
-    hasBijectionIn_trans hOTM hSM ha (hasBijectionIn_symm hSM hOTM ⟨c, hcM, hcBij⟩) hBijSa⟩
-
 /-- If an ordinal `κ ∈ M` does not inject into `a ∈ M`, then `a` injects into some `γ ∈ κ`. -/
 theorem exists_mem_hasInjectionIn_of_not_hasInjectionIn {κ a : ZFSet.{u}}
     (hκM : κ ∈ M) (hκOrd : ZFSet.IsOrdinal κ) (ha : a ∈ M)
     (hno : ¬ HasInjectionIn M κ a) :
     ∃ γ ∈ κ, HasInjectionIn M a γ := by
-  obtain ⟨γ, hγM, hγOrd, hbij⟩ := exists_ordinal_hasBijectionIn (M := M) ha
+  obtain ⟨γ, hγM, hγOrd, hbij⟩ := exists_hasBijectionIn_ordinal (M := M) ha
   have hγa : HasInjectionIn M γ a := ⟨hbij.choose, hbij.choose_spec.1, hbij.choose_spec.2.1⟩
   have haγ : HasInjectionIn M a γ :=
     let hsym := hasBijectionIn_symm hγM ha hbij
@@ -7057,19 +7003,6 @@ theorem realize_isLaverCounterexampleF {iα ir ilam ix : ℕ} {ρ : ℕ → ZFSe
           (by simpa using hαOrd) (by simpa using hlamM) hU.mem (by simpa using hUSub)
           (by simpa using hrM) (by simpa using hrFunc)).mpr hApp⟩
 
-/-- `IsCardinalIn M v_α`. -/
-def ZFFormula.isCardinalF (α : ℕ) : ZFFormula :=
-  .and (isOrdinal α) (ball α (.not (hasInjectionF (α + 1) 0)))
-
-theorem realize_isCardinalF {iα : ℕ} {ρ : ℕ → ZFSet.{u}} (hαM : ρ iα ∈ M) :
-    Realize M (isCardinalF iα) ρ ↔ IsCardinalIn M (ρ iα) := by
-  have hT := TransitiveModel.trans (M := M)
-  rw [isCardinalF, IsCardinalIn, realize_and, realize_isOrdinal hT hαM,
-    realize_ball_of_transitive hT hαM]
-  refine and_congr Iff.rfl (forall_congr' fun β => imp_congr_right fun hβ => ?_)
-  rw [realize_not, realize_hasInjectionF hT (by simpa only [envCons_succ] using hαM) (hT hαM hβ)]
-  simp only [envCons_zero, envCons_succ]
-
 /-- `v_r = restrict v_f v_α`. -/
 def ZFFormula.isRestrictF (f α r : ℕ) : ZFFormula :=
   all ((ZFFormula.mem 0 (r + 1)).iff (.and (.mem 0 (f + 1)) (bex (α + 1) (.ex (isPair 1 0 2)))))
@@ -7115,7 +7048,7 @@ def ZFFormula.isLaverSpecF (f κ : ℕ) : ZFFormula :=
     (.ex (.and (isVStageF (κ + 2) 0)
       (.and (isFunc (κ + 2) 0 (f + 2))
         (ball (κ + 2)
-          ((ZFFormula.and (.mem 2 0) (isCardinalF 0)).imp
+          ((ZFFormula.and (.mem 2 0) (ZFFormula.isCardInF 0)).imp
             (all ((isVStageF 1 0).imp
               (all ((isRestrictF (f + 5) 2 0).imp
                 ((isFunc 2 1 0).imp
@@ -7182,7 +7115,7 @@ theorem realize_isLaverSpecF {f κ : ZFSet.{u}}
     refine ⟨hfFunc, fun α hακ hWα hαCard hrFunc hEx => ?_⟩
     have hαM := hT hκM hακ
     have h1 := hall α hακ
-    rw [realize_imp, realize_and, realize_mem, realize_isCardinalF hαM, realize_all] at h1
+    rw [realize_imp, realize_and, realize_mem, realize_isCardInF hαM, realize_all] at h1
     have h2 := h1 ⟨hWα, hαCard⟩ (vStageIn M α) (vStageIn_mem hαM)
     rw [realize_imp, realize_isVStageF (by simpa using hαM) (by simpa using hαCard.1)
       (vStageIn_mem hαM), realize_all] at h2
@@ -7226,7 +7159,7 @@ theorem realize_isLaverSpecF {f κ : ZFSet.{u}}
     rw [realize_ball_of_transitive hT (by simpa only [Nat.reduceAdd, envCons_succ, ρ] using hκM)]
     intro α hακ
     have hαM := hT hκM hακ
-    rw [realize_imp, realize_and, realize_mem, realize_isCardinalF hαM, realize_all]
+    rw [realize_imp, realize_and, realize_mem, realize_isCardInF hαM, realize_all]
     rintro ⟨hWα, hαCard⟩ Vα hVαM
     rw [realize_imp, realize_isVStageF (by simpa using hαM) (by simpa using hαCard.1) hVαM,
       realize_all]
@@ -7376,7 +7309,7 @@ private theorem laverStep_spec {κ γ e α r : ZFSet.{u}}
 private def ZFFormula.isActiveLaverStageF : ZFFormula :=
   .and (.mem 0 3)
     (.and (.mem 1 0)
-      (.and (isCardinalF 0)
+      (.and (ZFFormula.isCardInF 0)
         (.ex (.and (isVStageF 1 0)
           (.and (isFunc 1 0 3)
             (bex 4 (.and (isOrdinal 0)
@@ -7420,7 +7353,7 @@ private theorem realize_isActiveLaverStageF {κ γ e : ZFSet.{u}}
   have h5 : interleave ρ σ 5 = vStageIn M κ := by simp only [interleave, Nat.reduceMod,
       one_ne_zero, ↓reduceIte, Nat.reduceDiv, σ]
   rw [ZFFormula.isActiveLaverStageF, IsActiveLaverStage, realize_and, realize_and, realize_and,
-    realize_mem, realize_mem, realize_isCardinalF (h0.symm ▸ hρ 0), realize_ex]
+    realize_mem, realize_mem, realize_isCardInF (h0.symm ▸ hρ 0), realize_ex]
   rw [h0, h1, h3]
   refine and_congr_right fun _ => and_congr_right fun hWα => and_congr_right fun hαCard => ?_
   constructor

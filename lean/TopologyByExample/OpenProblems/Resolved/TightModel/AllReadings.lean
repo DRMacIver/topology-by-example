@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.BadReading
+import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 
 /-!
 # Globally valid readings and the larger model test
@@ -47,7 +48,7 @@ theorem all_of_larger {N : CTM.{u}} (E : Reading M.carrier) (l : M.carrier ⊆ N
     (h : ∀ K, ∀ hk : IsGeneric (b3SouslinTreePoset E.T (l E.tree) hs) K,
       Good (M.extend _ (TreeTrace.restrict_generic l E.tree E.souslin hk)).carrier
         E.X (E.basis K)) : OnAll E := by
-  have h0 := b3_empty_mem_souslin_tree E.souslin
+  have h0 := b2_empty_mem_souslinTree E.souslin
   obtain ⟨σ, hm, hn, hv⟩ := basis_name E
   intro H hh
   have h' := Through.all_branches (F := fun V _ ↦ Good V) l E.tree E.souslin hs uniform
@@ -97,7 +98,7 @@ theorem reading (ht : T ∈ M.carrier) (hs : IsBinarySouslinTreeIn M.carrier T) 
       OnAll E ∧ ThinAt (M.extend _ hh).carrier ZFSet.omega E.X (E.basis H) := by
   obtain ⟨D, hT, hd, h⟩ := on_branch ht hs hh hp hn
   obtain ⟨σ, hσ, hn, he⟩ := basis_name D
-  have h0 := b3_empty_mem_souslin_tree D.souslin
+  have h0 := b2_empty_mem_souslinTree D.souslin
   obtain ⟨v, hv, hcone⟩ := Through.cone (F := fun V _ ↦ Good V) uniform
     (check_mem (empty_mem _) D.points)
     hσ (isName_check h0 _) hn hd (by

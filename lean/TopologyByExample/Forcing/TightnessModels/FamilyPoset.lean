@@ -13,6 +13,8 @@ import TopologyByExample.Forcing.CreatureQSet.Proper
 import TopologyByExample.Forcing.CreatureTower.Facts
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import all TopologyByExample.Forcing.CreatureQSet.Params
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.FilterLaver.CoidealTree
 
 /-!
 # Posets which code relations on the differences of a tower, given by a formula
@@ -37,6 +39,8 @@ open TransitiveModel PartitionForcing PartitionForcing.Different BoundedQSet Pro
 open CreatureTower hiding IndexOn MemOn
 open CreatureModel
 open CreatureQSet hiding Avoiding part part_mem
+open CoidealTree (pair_parts)
+open Hechler (code)
 
 variable {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N] {c g : ZFSet.{u}}
 
@@ -140,7 +144,7 @@ theorem pure_clubOn : PureFormula (ClubOn.{u}) := by
     | with_reducible exact h₂
     | with_reducible exact (PureDelta0.isFunc _ _ _).toPureFormula
     | with_reducible exact (PureDelta0.isPair _ _ _).toPureFormula
-    | with_reducible exact (delta0_triple_mem _ _ _ _).toPureFormula
+    | with_reducible exact (code _ _ _ _).toPureFormula
     | with_reducible refine pure_ex ?_
     | with_reducible refine pure_all ?_
     | with_reducible refine pure_bex _ ?_
@@ -166,10 +170,6 @@ private theorem fullOn_congr {W : Set ZFSet.{u}} {ρ ρ' : ℕ → ZFSet.{u}}
     h 8 (by omega) (by omega), h 9 (by omega) (by omega), h 10 (by omega) (by omega),
     h 11 (by omega) (by omega), h 12 (by omega) (by omega)]
 
-private theorem pair_right_mem {a b : ZFSet.{u}} (h : ZFSet.pair a b ∈ N) : a ∈ N ∧ b ∈ N := by
-  have h2 : ({a, b} : ZFSet.{u}) ∈ ZFSet.pair a b := by simp [ZFSet.pair]
-  exact ⟨trans (trans h h2) (by simp), trans (trans h h2) (by simp)⟩
-
 /-- The components of the constant which collects the data. -/
 private theorem constsOn_iff {U B f y σ o Z U' B' f' y' σ' o' Z' : ZFSet.{u}}
     (h : ZFSet.pair U (ZFSet.pair B (ZFSet.pair f (ZFSet.pair y (ZFSet.pair σ (ZFSet.pair o Z)))))
@@ -187,11 +187,11 @@ private theorem constsOn_iff {U B f y σ o Z U' B' f' y' σ' o' Z' : ZFSet.{u}}
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h₆
     exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   · rintro ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-    have h₁ := (pair_right_mem h).2
-    have h₂ := (pair_right_mem h₁).2
-    have h₃ := (pair_right_mem h₂).2
-    have h₄ := (pair_right_mem h₃).2
-    have h₅ := (pair_right_mem h₄).2
+    have h₁ := (pair_parts h).2
+    have h₂ := (pair_parts h₁).2
+    have h₃ := (pair_parts h₂).2
+    have h₄ := (pair_parts h₃).2
+    have h₅ := (pair_parts h₄).2
     exact ⟨_, h₁, rfl, _, h₂, rfl, _, h₃, rfl, _, h₄, rfl, _, h₅, rfl, rfl⟩
 
 /-- Two sets in the model with the same members in the model are equal. -/

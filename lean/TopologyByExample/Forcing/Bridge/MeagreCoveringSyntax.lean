@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.CichonInternal
+public import TopologyByExample.Forcing.LindelofCones.Syntax
 import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.Layer007
 
@@ -30,7 +31,7 @@ private abbrev Z := ZFSet.{0}
 private abbrev Body := Set Z → Z → Z → Z → Z → Prop
 
 private def Expanded (E : Body) (M : Set Z) : Prop :=
-  ∃ w ∈ M, w = ZFSet.omega ∧ ∃ κ ∈ M, AlephAt M w κ ∧ ∃ b ∈ M, b = zfNat 2 ∧
+  ∃ w ∈ M, w = ZFSet.omega ∧ ∃ κ ∈ M, PureFormula.AlephAt M w κ ∧ ∃ b ∈ M, b = zfNat 2 ∧
     ∃ C ∈ M, (∀ f ∈ M, f ∈ C ↔ ZFSet.IsFunc w b f) ∧
     ∃ S ∈ M, (∀ s ∈ M, s ∈ S ↔ ∃ n ∈ w, ZFSet.IsFunc n b s) ∧ E M w κ C S
 
@@ -44,7 +45,7 @@ private theorem expanded_def {E : Body} (hE : Expressible E) :
   have hC := (PureFormula.all ((mem 0 1).iff (isFunc 4 2 0)).toPureFormula).and (PureFormula.ex hS)
   have hb := (isNat 2 0).toPureFormula.and (PureFormula.ex hC)
   exact PureFormula.ex ((isOmega 0).toPureFormula.and
-    (PureFormula.ex ((aleph_def 1 0).and (PureFormula.ex hb))))
+    (PureFormula.ex ((PureFormula.alephAt 1 0).and (PureFormula.ex hb))))
 
 private theorem expanded_iff (E : Body) (M : Set Z) [TransitiveModel M] :
     Expanded E M ↔ E M ZFSet.omega (aleph1In M) (cantorRealsIn M) rndBinSeqs := by

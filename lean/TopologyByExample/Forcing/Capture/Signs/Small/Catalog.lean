@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Decode
 import TopologyByExample.Forcing.CreatureQSet.Primitive
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # A definable catalogue of finite certificates
@@ -73,7 +74,7 @@ theorem address_def : Definable3 V Address := by
     a = ZFSet.pair q d ∧ i = j ∧ x = layout N M q W T R Z
   have hd : Definable3 V L := by unfold L layout; zfdef
   refine hd.of_iff fun _ _ ↦ ?_
-  simp only [L, exists_nat, CreatureQSet.Width.pair_iff hπ, hg, hv, hr,
+  simp only [L, exists_mem_omega, CreatureQSet.Width.pair_iff hπ, hg, hv, hr,
     CreatureQSet.Width.pair_iff hζ, exists_eq_left]
   rfl
 
@@ -127,6 +128,6 @@ omit [TransitiveModel V] in
 theorem catalog_iff (q d j : ℕ) (t : ZFSet.{u}) :
     Catalog (ZFSet.pair (zfNat q) (zfNat d)) (zfNat j) t ↔
       ∃ u : Ticket q j, t = u.encode ∧ u.Valid d := by
-  simp [Catalog, ZFSet.pair_inj, PartitionForcing.zfNat_injective.eq_iff]
+  simp [Catalog, ZFSet.pair_inj, zfNat_injective.eq_iff]
 
 end TopologyByExample.Forcing.CaptureSmall

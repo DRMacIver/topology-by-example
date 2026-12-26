@@ -155,7 +155,7 @@ private theorem exists_heights (hS : S ∈ N.carrier) (hT : IsBinarySouslinTreeI
   have hgc := isCountableIn_of_mem_aleph1In hg
   refine hT.exists_level hS (by unfold Resolves Puts₄; zfdef) (fun s hs t ht hst h ↦ ?_)
     fun s hs ↦ ?_
-  · refine ⟨dom_mono hst h.1, h.2.1.imp (hm₀ s hs t ht hst _) fun h u hu htu ↦
+  · refine ⟨finSeqs_subset_dom_of_subset hst h.1, h.2.1.imp (hm₀ s hs t ht hst _) fun h u hu htu ↦
       h u hu fun _ hx ↦ htu (hst hx), fun a ha i hi j hj ↦ ?_⟩
     exact (h.2.2 a ha i hi j hj).imp (hm s hs t ht hst _) fun h u hu hsu ↦
       h u hu fun _ hx ↦ hsu (hst hx)
@@ -164,7 +164,8 @@ private theorem exists_heights (hS : S ∈ N.carrier) (hT : IsBinarySouslinTreeI
       (ZFSet.pair t g ∈ E₀ ∨ ∀ u ∈ S, t ⊆ u → ZFSet.pair u g ∉ E₀) := by
     by_cases h : ∃ t ∈ S, t₀ ⊆ t ∧ ZFSet.pair t g ∈ E₀
     · obtain ⟨t, ht, h₀, h⟩ := h
-      exact ⟨t, ht, fun _ h ↦ h₀ (hst₀ h), fun _ h ↦ dom_mono h₀ (hd₀ h), .inl h⟩
+      exact ⟨t, ht, fun _ h ↦ h₀ (hst₀ h), fun _ h ↦ finSeqs_subset_dom_of_subset h₀ (hd₀ h), .inl
+        h⟩
     · push Not at h
       exact ⟨t₀, ht₀, hst₀, hd₀, .inr h⟩
   have hI := prod_mem (prod_mem hgN hgN) hw
@@ -175,7 +176,8 @@ private theorem exists_heights (hS : S ∈ N.carrier) (hT : IsBinarySouslinTreeI
       Puts₄ E s g m a i) (by unfold Puts₄; zfdef)
     (fun x _ s hs t ht hst ⟨a, ha, i, hi, j, hj, he, h⟩ ↦
       ⟨a, ha, i, hi, j, hj, he, hm s hs t ht hst _ h⟩) ht
-  refine ⟨u, hu, fun _ hx ↦ htu (hst hx), dom_mono htu (hd (ZFSet.mem_insert _ _)),
+  refine ⟨u, hu, fun _ hx ↦ htu (hst hx), finSeqs_subset_dom_of_subset htu (hd (ZFSet.mem_insert _
+    _)),
     hdec.imp (hm₀ t ht u hu htu _) fun h v hv huv ↦ h v hv fun _ hx ↦ huv (htu hx),
     fun a ha i hi j hj ↦ ?_⟩
   rcases h _ (ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨ha, hi⟩, hj⟩) with
@@ -216,7 +218,7 @@ private theorem HasValue.mono (hm : ∀ s ∈ S, ∀ t ∈ S, s ⊆ t → ∀ x,
     ZFSet.pair t x ∈ E) (hs : s ∈ S) (ht : t ∈ S) (hst : s ⊆ t) {a : ZFSet.{u}}
     (h : HasValue E (dom s) a s) : HasValue E (dom t) a t :=
   let ⟨i, hi, h⟩ := h
-  ⟨i, dom_mono hst hi, hm s hs t ht hst _ h⟩
+  ⟨i, finSeqs_subset_dom_of_subset hst hi, hm s hs t ht hst _ h⟩
 
 /-- A function such that the nodes of length `e` above `c` decide the two functions below `e` if
 `e` is closed under it. -/
@@ -235,7 +237,7 @@ private theorem exists_bound (r₂ : Reading N hS hT (ZFSet.prod κ κ) E₂ R�
   have haN := trans hκ ha
   refine hT.exists_level hS (by unfold KnowsBoth HasValue; zfdef)
     (fun s hs t ht hst h ↦ ?_) fun s hs ↦ ?_
-  · refine ⟨dom_mono hst h.1, fun hct ↦ ?_⟩
+  · refine ⟨finSeqs_subset_dom_of_subset hst h.1, fun hct ↦ ?_⟩
     have hd := (isOrdinal_aleph1In.mem (hT.isOrdinal_dom hs)).isTransitive _ h.1
     have hcs := TreePoset.subset_of_dom (TreePoset.tree_isFunction hT ht) hct hst hd
     exact ⟨(h.2 hcs).1.mono r₂.mono hs ht hst, (h.2 hcs).2.mono r₃.mono hs ht hst⟩
@@ -244,7 +246,8 @@ private theorem exists_bound (r₂ : Reading N hS hT (ZFSet.prod κ κ) E₂ R�
   by_cases hcu : c ⊆ u
   · obtain ⟨v, hv, huv, h⟩ := exists_hasValue r₂ hf₂ hc hu hcu ha
     obtain ⟨x, hx, hvx, h'⟩ := exists_hasValue r₃ hf₃ hc hv (fun _ h ↦ huv (hcu h)) ha
-    exact ⟨x, hx, fun _ h ↦ hvx (huv (hsu h)), dom_mono hvx (dom_mono huv hcu'),
+    exact ⟨x, hx, fun _ h ↦ hvx (huv (hsu h)), finSeqs_subset_dom_of_subset hvx
+    (finSeqs_subset_dom_of_subset huv hcu'),
       fun _ ↦ ⟨h.mono r₂.mono hv hx hvx, h'⟩⟩
   · exact ⟨u, hu, hsu, hcu', fun h ↦ (hcu h).elim⟩
 
@@ -325,7 +328,7 @@ private theorem exists_refutes (hb : IsGeneric (b3SouslinTreePoset S hS hT) b)
     have hst : s ⊆ insert (ZFSet.pair ζ ε) s := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
     have hct : c ⊆ insert (ZFSet.pair ζ ε) s := fun _ h ↦ hst (hcs h)
     refine ⟨_, hs₁, hct, ZFSet.mem_insert _ _, r₀.mono s hs _ hs₁ hst _ hseE,
-      hzs e ζ heζ _ hs₁ (hds.symm.subset.trans (dom_mono hst)),
+      hzs e ζ heζ _ hs₁ (hds.symm.subset.trans (finSeqs_subset_dom_of_subset hst)),
       fun a ha ↦ ?_, fun a ha ↦ ?_, fun m hm ↦ ?_⟩
     · obtain ⟨i, hi, h⟩ := (hval ha).1
       exact ⟨i, hi, r₂.mono s hs _ hs₁ hst _ h⟩

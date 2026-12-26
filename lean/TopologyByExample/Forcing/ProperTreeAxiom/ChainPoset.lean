@@ -475,9 +475,6 @@ theorem mem_condSet : z ∈ ZFSet.prod E.conds {T} ↔
   · rintro ⟨p, hp, rfl⟩
     exact ZFSet.pair_mem_prod.mpr ⟨codes_mem_conds.mpr hp, ZFSet.mem_singleton.mpr rfl⟩
 
-theorem singleton_mem (hT : T ∈ V) : ({T} : ZFSet.{u}) ∈ V := by
-  simpa using insert_mem hT (empty_mem V)
-
 variable (E) in
 /-- The forcing with finite chains. The set `T` is a parameter, which is a component of every
 condition. -/
@@ -485,9 +482,9 @@ noncomputable def poset (hT : T ∈ V) : ForcingPoset V where
   P := ZFSet.prod E.conds {T}
   le := leSet E T
   one := ZFSet.pair (codes ∅) T
-  P_mem := prod_mem E.conds_mem (singleton_mem hT)
+  P_mem := prod_mem E.conds_mem (TopologyByExample.Forcing.TransitiveModel.singleton_mem hT)
   le_mem := by
-    have hP := prod_mem E.conds_mem (singleton_mem hT)
+    have hP := prod_mem E.conds_mem (TopologyByExample.Forcing.TransitiveModel.singleton_mem hT)
     have := E.order_mem
     exact sep_mem_of_definable (by zfdef) (prod_mem hP hP)
   one_mem := pair_mem (trans E.conds_mem (codes_mem_conds.mpr isCondition_empty)) hT

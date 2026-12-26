@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.PartitionTight.Arithmetic
 public import TopologyByExample.Forcing.PartitionTight.Labels
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.CreatureQSet.Primitive
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Uniformly arithmetical relations in transitive models
@@ -78,14 +79,14 @@ theorem arithClosed_reals : ArithClosed (reals V) := by
     obtain ⟨φ, hφ, h⟩ := exists_graph_of_primrec (V := V) (f := Nat.pair) Primrec₂.natPair
     refine mem_reals (P := fun x ↦ ∃ y ∈ ZFSet.omega.{u}, ∃ z ∈ ZFSet.omega.{u},
       ZFSet.pair (ZFSet.pair x y) z ∈ φ ∧ z ∈ natSet S) (by zfdef) fun n ↦ ?_
-    simp only [exists_nat, h, zfNat_mem_natSet]
+    simp only [exists_mem_omega, h, zfNat_mem_natSet]
     simp
   · have hS : natSet.{u} S ∈ V := hS
     obtain ⟨φ, hφ⟩ := exists_width_of_primrec (V := V) hf
     have hφV := hφ.mem
     refine mem_reals (P := fun x ↦ ∃ y ∈ ZFSet.omega.{u}, ZFSet.pair x y ∈ φ ∧ y ∈ natSet S)
       (by zfdef) fun n ↦ ?_
-    simp only [exists_nat, CreatureQSet.Width.pair_iff hφ, zfNat_mem_natSet]
+    simp only [exists_mem_omega, CreatureQSet.Width.pair_iff hφ, zfNat_mem_natSet]
     simp
 
 /-- A relation between two sets of natural numbers and an element of a countable type is
@@ -132,7 +133,7 @@ theorem comp {P : Set ℕ → Set ℕ → β → Prop} (h : UAr V P) {f : α →
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   refine ⟨fun g u x ↦ ∃ y ∈ ZFSet.omega.{u}, ZFSet.pair x (insert y y) ∈ φ ∧ P' g u y,
     by zfdef [hP'], fun G U hG hU n ↦ ?_⟩
-  simp only [exists_nat, h G U hG hU]
+  simp only [exists_mem_omega, h G U hG hU]
   have hs (k : ℕ) : ZFSet.pair (zfNat.{u} n) (insert (zfNat k) (zfNat k)) ∈ φ ↔
       k + 1 = ((decode n : Option α).map fun a ↦ encode (f a) + 1).getD 0 :=
     CreatureQSet.Width.pair_iff hφ (m := k + 1)
@@ -210,7 +211,7 @@ theorem ex {P : Set ℕ → Set ℕ → α → β → Prop}
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   refine ⟨fun g u x ↦ ∃ y ∈ ZFSet.omega.{u}, ∃ z ∈ ZFSet.omega.{u},
     ZFSet.pair (ZFSet.pair x y) z ∈ φ ∧ P' g u z, by zfdef [hP'], fun G U hG hU n ↦ ?_⟩
-  simp only [exists_nat, hp, h G U hG hU]
+  simp only [exists_mem_omega, hp, h G U hG hU]
   constructor
   · rintro ⟨k, _, rfl, ⟨a, b⟩, hd, hab⟩
     simp only [Encodable.decode_prod_val, Nat.unpair_pair] at hd

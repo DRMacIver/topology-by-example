@@ -877,7 +877,8 @@ private theorem rnd_decide_bit_dense {M : Set ZFSet.{u}} [TransitiveModel M]
         rw [Finset.mem_union, mem_rndLevelSet, mem_rndLevelSet]
         by_cases h1 : ZFSet.pair (zfNat.{u} iv) (zfNat.{u} 1) ∈ rndOfFinBool.{u} v
         · right; refine ZFSet.mem_sep.mpr ⟨mem_rndLevelSet.mp hv, fun h0 => ?_⟩
-          exact zfNat_zero_ne_one ((isFunction_of_isFunc (rndOfFinBool_isFunc v)).2 _ _ _ h0 h1)
+          exact zfNat_zero_ne_zfNat_one ((isFunction_of_isFunc (rndOfFinBool_isFunc v)).2 _ _ _ h0
+            h1)
         · left; exact ZFSet.mem_sep.mpr ⟨mem_rndLevelSet.mp hv, h1⟩
       have hCard : (rndLevelSet S N).card ≤ (rndLevelSet S0 N).card + (rndLevelSet S1 N).card :=
         le_trans (Finset.card_le_card hCov) (Finset.card_union_le _ _)
@@ -1104,10 +1105,10 @@ theorem rndReal_injective (M : CTM.{u}) {κ π α β : ZFSet.{u}}
   rcases hCase with h10 | h01
   · have h1 := hαInfo.2.1 e T i n xa hpG hiW hnW hpaπ hix fun s hs => (h10 s hs).1
     have h0 := hEq ▸ hβInfo.2.2 e T j n xb hpG hjW hnW hpbπ hjx fun s hs => (h10 s hs).2
-    exact zfNat_zero_ne_one (hαFn.2 n _ _ h0 h1)
+    exact zfNat_zero_ne_zfNat_one (hαFn.2 n _ _ h0 h1)
   · have h0 := hαInfo.2.2 e T i n xa hpG hiW hnW hpaπ hix fun s hs => (h01 s hs).1
     have h1 := hEq ▸ hβInfo.2.1 e T j n xb hpG hjW hnW hpbπ hjx fun s hs => (h01 s hs).2
-    exact zfNat_zero_ne_one (hαFn.2 n _ _ h0 h1)
+    exact zfNat_zero_ne_zfNat_one (hαFn.2 n _ _ h0 h1)
 
 /-- General coordinate-support cardinality bound for a nice antichain map
 `Φ : Dom → antichainsIn M (randomPoset M κ)`: if `Dom ↪ λ` for an infinite ordinal `λ ∈ M`, then
@@ -1609,9 +1610,9 @@ private theorem rnd_pullback_inter_cyl_density {κ e_I e R : ZFSet.{u}} {m L : �
         cases h1 : v ⟨idx r, hLt r⟩ <;> cases h2 : w r
         · rfl
         · simp only [h1, h2, Bool.false_eq_true, ↓reduceIte] at hb
-          exact (zfNat_zero_ne_one hb.symm).elim
+          exact (zfNat_zero_ne_zfNat_one hb.symm).elim
         · simp only [h1, h2, Bool.false_eq_true, ↓reduceIte] at hb
-          exact (zfNat_zero_ne_one hb).elim
+          exact (zfNat_zero_ne_zfNat_one hb).elim
         · rfl
       exact hEq.symm ▸ hwP
     · intro hvP

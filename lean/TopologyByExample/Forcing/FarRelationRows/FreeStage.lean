@@ -15,6 +15,7 @@ import TopologyByExample.Forcing.CompactPoints.FreeSequence
 import TopologyByExample.Forcing.CompactPoints.Small
 import TopologyByExample.Forcing.FarRelationRows.InfStage
 import TopologyByExample.Forcing.Proper.Basic
+import TopologyByExample.Forcing.Boolean.Extension
 
 /-!
 # The iterand which adds free sequences
@@ -119,13 +120,6 @@ end Stage
 
 /-! ### The existence of the poset -/
 
-/-- Models with the same members are equal. -/
-theorem ctm_ext {N N' : CTM.{u}} (h : N.carrier = N'.carrier) : N = N' := by
-  cases N
-  cases N'
-  cases h
-  rfl
-
 /-- **Existence of the poset.** The model `N'` arises from `N` by adding a generic filter for the
 infinite sets modulo finite sets. -/
 theorem exists_poset {N N' : CTM.{u}} (hCH : CHIn N.carrier) (hCH' : CHIn N'.carrier)
@@ -138,7 +132,7 @@ theorem exists_poset {N N' : CTM.{u}} (hCH : CHIn N.carrier) (hCH' : CHIn N'.car
         Q.P ⊆ PartitionForcing.Small N'.carrier ∧ IsPicIn N'.carrier Q ∧
           TotallyProper N'.carrier Q ∧ ∀ H (hH : IsGeneric Q H),
             HasFreeSequenceOver N'.carrier (N'.extend _ hH).carrier R) := by
-  obtain rfl := ctm_ext he
+  obtain rfl := CTM.eq_of_carrier_eq he
   have hr := reals_infStage N hU
   have h1 := aleph1In_infStage N hU
   refine ⟨⟨hr, h1⟩, ?_⟩

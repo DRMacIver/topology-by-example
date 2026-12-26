@@ -19,6 +19,7 @@ import all TopologyByExample.Forcing.RandomSouslin.QSet
 import all TopologyByExample.Forcing.RandomSouslin.Random
 import all TopologyByExample.Forcing.RandomSouslin.RandomMeasure
 import all TopologyByExample.Forcing.Universe.Partition
+import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
 # Homogeneity of random forcing
@@ -53,6 +54,7 @@ namespace TopologyByExample.RandomAutomorphisms
 
 open Forcing Forcing.TransitiveModel Forcing.RandomColumns Forcing.RandomPartition
 open Forcing.BorelIn MeasureTheory
+open TopologyByExample.Forcing (pair_apply zfNat_two_mem zfNat_zero_ne_zfNat_one)
 
 /-! ### Conditions and sequences -/
 
@@ -102,7 +104,7 @@ private theorem exists_eq_graph {g : ZFSet.{u}} (hg : ZFSet.IsFunc κ (zfNat 2) 
       b = bit (decide (ZFSet.pair ξ (zfNat 1) ∈ g)) := by
     rcases eq_zero_or_one_of_mem_two (ZFSet.pair_mem_prod.mp (hg.1 h)).2 with rfl | rfl
     · have : ZFSet.pair ξ (zfNat 1) ∉ g := fun h' ↦
-        zfNat_zero_ne_one ((isFunction_of_isFunc hg).2 _ _ _ h h')
+        zfNat_zero_ne_zfNat_one ((isFunction_of_isFunc hg).2 _ _ _ h h')
       simp only [this, decide_false, bit, Bool.false_eq_true, ite_false]
     · simp [h, bit]
   ext z
@@ -253,7 +255,7 @@ theorem isGeneric_of_quasiMeasurePreserving {Θ : (ZFSet.{u} → Bool) → ZFSet
       | 3 => exact trans P.P_mem hp'
       | 4 => exact hA
       | 5 => exact omega_mem
-      | 6 => exact two_mem
+      | 6 => exact zfNat_two_mem
       | n + 7 => exact hσ n
     -- The formula describing failure is false almost everywhere, hence at every generic.
     refine ((randomMeasureRep hκ hω).pureFormula_iff_ae (fails_def hΦ).not hσ').mpr ?_ _ hx ?_
@@ -298,10 +300,6 @@ theorem isGeneric_of_quasiMeasurePreserving {Θ : (ZFSet.{u} → Bool) → ZFSet
 
 /-! ### Permutations of the coordinates -/
 
-private theorem pair_apply_of_isFunc {A B f ξ : ZFSet.{u}} (hf : ZFSet.IsFunc A B f)
-    (hξ : ξ ∈ A) : ZFSet.pair ξ (apply f ξ) ∈ f :=
-  pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hξ)
-
 open scoped Classical in
 /-- The sequence with value `x (π ξ)` at `ξ ∈ κ`. -/
 noncomputable def permute (κ π : ZFSet.{u}) (x : ZFSet.{u} → Bool) (ξ : ZFSet.{u}) : Bool :=
@@ -324,7 +322,7 @@ private theorem measurePreserving_permute {π : ZFSet.{u}} (hπ : IsInjection κ
 private theorem graph_permute_mem {N : Set ZFSet.{u}} [TransitiveModel N] {π : ZFSet.{u}}
     (hπ : IsInjection κ κ π) (hκN : κ ∈ N) (hπN : π ∈ N) (h : graph x κ ∈ N) :
     graph (permute κ π x) κ ∈ N := by
-  have h2 : zfNat.{u} 2 ∈ N := two_mem
+  have h2 : zfNat.{u} 2 ∈ N := zfNat_two_mem
   have he : graph (permute κ π x) κ = ZFSet.pairSep (fun ξ b ↦ ∃ η ∈ κ, ZFSet.pair ξ η ∈ π ∧
       ZFSet.pair η b ∈ graph x κ) κ (zfNat 2) := by
     refine ZFSet.ext fun z ↦ ?_
@@ -333,7 +331,7 @@ private theorem graph_permute_mem {N : Set ZFSet.{u}} [TransitiveModel N] {π : 
       and_congr_right fun _ ↦ and_congr_right fun _ ↦ ?_
     rw [permute_apply hξ]
     constructor
-    · exact fun h ↦ ⟨_, apply_mem_codomain hπ.1 hξ, pair_apply_of_isFunc hπ.1 hξ,
+    · exact fun h ↦ ⟨_, apply_mem_codomain hπ.1 hξ, pair_apply hπ.1 hξ,
         pair_mem_graph.mpr ⟨apply_mem_codomain hπ.1 hξ, h⟩⟩
     · rintro ⟨η, -, h1, h2⟩
       rw [apply_eq_of_mem (isFunction_of_isFunc hπ.1) h1]
@@ -355,7 +353,7 @@ theorem isGeneric_permute {π : ZFSet.{u}} (hπM : π ∈ M.carrier) (hπ : IsIn
     (σ := fun | 0 => κ | 1 => zfNat 2 | _ => π) (fun n ↦ ?_) (fun x hx ↦ ?_) (fun x _ W ↦ ?_) hx
   · match n with
     | 0 => exact hκ
-    | 1 => exact two_mem
+    | 1 => exact zfNat_two_mem
     | n + 2 => exact hπM
   · have hs : M.carrier ⊆ (model M hκ hω hx).carrier := subset_genericExtension _ hx.one_mem
     exact graph_permute_mem hπ (hs hκ) (hs hπM) (graph_mem M hκ hω hx)
@@ -366,7 +364,7 @@ theorem isGeneric_permute {π : ZFSet.{u}} (hπM : π ∈ M.carrier) (hπ : IsIn
     · rintro ⟨hW, h⟩
       obtain ⟨y, rfl⟩ := exists_eq_graph hW
       refine graph_eq_iff.mpr fun ξ hξ ↦ ?_
-      have := (h ξ hξ _ (hm hξ) (pair_apply_of_isFunc hπ.1 hξ) _ (bit_mem (y ξ))).mp
+      have := (h ξ hξ _ (hm hξ) (pair_apply hπ.1 hξ) _ (bit_mem (y ξ))).mp
         (pair_mem_graph.mpr ⟨hξ, rfl⟩)
       rw [permute_apply hξ]
       exact bit_injective (pair_mem_graph.mp this).2
@@ -388,7 +386,7 @@ theorem model_permute {π : ZFSet.{u}} (hπM : π ∈ M.carrier) (hπ : IsBiject
   have hκN := hs' hκ
   have hπN := hs' hπM
   have hg := graph_mem M hκ hω hy
-  have h2 : zfNat.{u} 2 ∈ (model M hκ hω hy).carrier := two_mem
+  have h2 : zfNat.{u} 2 ∈ (model M hκ hω hy).carrier := zfNat_two_mem
   have he : graph x κ = ZFSet.pairSep (fun η b ↦ ∃ ξ ∈ κ, ZFSet.pair ξ η ∈ π ∧
       ZFSet.pair ξ b ∈ graph (permute κ π x) κ) κ (zfNat 2) := by
     refine ZFSet.ext fun z ↦ ?_
@@ -536,7 +534,7 @@ private theorem graph_translate_mem {N : Set ZFSet.{u}} [TransitiveModel N]
       and_congr_right fun hb ↦ and_congr_right fun _ ↦ ?_
     rw [pair_mem_graph_translate he hξ hb, ZFSet.mem_sep, and_iff_right hξ]
   rw [heq]
-  exact pairSep_mem (by zfdef) hκN two_mem
+  exact pairSep_mem (by zfdef) hκN zfNat_two_mem
 
 /-- **Translations give generic sequences.** Let `a` and `e` be injections from `ω` to `κ` in the
 ground model with disjoint ranges, and let `c` be a code in the ground model. Then adding the set
@@ -563,7 +561,7 @@ theorem isGeneric_translate (ha : a ∈ M.carrier) (heM : e ∈ M.carrier) (hc :
     (fun n ↦ ?_) (fun x hx ↦ ?_) (fun x _ W ↦ ?_) hx
   · match n with
     | 0 => exact hκ
-    | 1 => exact two_mem
+    | 1 => exact zfNat_two_mem
     | 2 => exact omega_mem
     | 3 => exact rndBinSeqs_mem
     | 4 => exact ha

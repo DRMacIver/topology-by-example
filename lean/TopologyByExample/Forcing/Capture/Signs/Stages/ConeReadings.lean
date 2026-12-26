@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.Capture.Signs.Letters.BasisMove
 public import TopologyByExample.Forcing.Capture.Signs.Letters.ExamLimit
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ModelArithmetic
 public import TopologyByExample.Forcing.Capture.Signs.Models.ExpandedCodes
+import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
 # Readings of names inside an elementary submodel
@@ -111,7 +112,7 @@ theorem exists_matches (hk : ForcingModel C.poset θ N) (hI : I ∈ N) (hS : S �
   have hk := hk.toElemModel
   unfold Matches at *
   generalize C.poset.P = P at *
-  elem_witness [pure_left, pure_right]
+  elem_witness [rnd_pureDelta0_pairPairMem, pure_right]
   obtain ⟨e, he, hh⟩ := hh
   exact ⟨e, hk.down (hk.member hL) he, he, hh⟩
 
@@ -232,7 +233,7 @@ theorem exists_basis (hT : T ∈ N) (hsub : T ⊆ S) (hω : ZFSet.omega ⊆ T) (
     generalize ZFSet.prod S ZFSet.omega = D at *
     generalize C.poset.P = P at *
     generalize tests M.carrier X S = K at *
-    elem_witness [pure_left, pure_entry]
+    elem_witness [rnd_pureDelta0_pairPairMem, pure_entry]
     obtain ⟨W, hW, hh⟩ := hw
     exact ⟨W, hk.down (hk.member hB) hW, hW, hh⟩
   obtain ⟨W, hWN, hW, hωW, hWT, hv⟩ := hex
@@ -242,7 +243,7 @@ theorem exists_basis (hT : T ∈ N) (hsub : T ⊆ S) (hω : ZFSet.omega ⊆ T) (
     generalize ZFSet.prod S ZFSet.omega = D at *
     generalize C.poset.P = P at *
     generalize tests M.carrier X S = K at *
-    elem_witness [pure_left, pure_entry]
+    elem_witness [rnd_pureDelta0_pairPairMem, pure_entry]
     obtain ⟨v, hv, hh⟩ := hv
     exact ⟨v, hk.down (hk.member hB) hv, hv, hh⟩
   obtain ⟨v, hvN, hvB, hfun, hinj, hpool, hnat, hl⟩ := hex
@@ -250,7 +251,7 @@ theorem exists_basis (hT : T ∈ N) (hsub : T ⊆ S) (hω : ZFSet.omega ⊆ T) (
   have hat t (ht : t ∈ S) (i : ℕ) : ZFSet.pair (ZFSet.pair t (zfNat i)) (seq v t i) ∈ v :=
     (hv.at_iff ht (zfNat_mem_omega i)).mpr rfl
   have hinj' ⦃t⦄ (ht : t ∈ S) : Function.Injective (seq v t) := fun i j he ↦
-    PartitionForcing.zfNat_injective (hinj t ht _ (zfNat_mem_omega i) _ (zfNat_mem_omega j) _
+    zfNat_injective (hinj t ht _ (zfNat_mem_omega i) _ (zfNat_mem_omega j) _
       (hv.seq_mem ht i) (hat t ht i) (he ▸ hat t ht j))
   have hfull : Full S (tests M.carrier X S) v := by
     refine ⟨⟨hv, hinj', fun t ht ↦ hv.seq_mem ht⟩, fun t ht n ↦ ?_⟩

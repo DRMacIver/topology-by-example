@@ -137,8 +137,8 @@ theorem totallyProper_souslinTree : TotallyProper V (b3SouslinTreePoset T hT hS)
   have hKV := hK.1
   have h1 : aleph1In V ∈ V := aleph1In_mem
   have ho : ZFSet.IsOrdinal (aleph1In V) := isOrdinal_aleph1In
-  obtain ⟨β, hβ, hb⟩ := exists_mem_aleph1In_forall_mem_of_isCountableIn
-    (S := K ∩ aleph1In V) (inter_mem hKV h1) (fun x hx ↦ (ZFSet.mem_inter.mp hx).2)
+  obtain ⟨β, hβ, hb⟩ := exists_bound_of_isCountableIn_aleph1
+    (A := K ∩ aleph1In V) (inter_mem hKV h1) (fun x hx ↦ (ZFSet.mem_inter.mp hx).2)
     (isCountableIn_of_subset (inter_mem hKV h1) hKV (fun x hx ↦ (ZFSet.mem_inter.mp hx).1) hK.2.1)
   obtain ⟨α, hα, hqf⟩ := hS.1 q hq
   have hqα := dom_eq_of_isFunc hqf

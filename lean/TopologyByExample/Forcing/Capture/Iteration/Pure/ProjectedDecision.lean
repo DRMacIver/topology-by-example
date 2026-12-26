@@ -96,7 +96,7 @@ theorem hit_span (hy : y ∈ (C.sys.tail I.mem).P) (hd : Spans (ran A) y)
   have ha := D.mem
   have hym := trans ht hy
   have h : Definable1 V (fun q ↦ ∃ u ∈ I.poset.P, ∃ w ∈ (C.sys.tail I.mem).P,
-      ZFSet.pair u w ∈ A ∧ w ⊆ y ∧ I.poset.Le q u) := by zfdef [le_def I.poset]
+      ZFSet.pair u w ∈ A ∧ w ⊆ y ∧ I.poset.Le q u) := by zfdef [definable_le I.poset]
   obtain ⟨q, hq, ⟨u, hu, w, -, haw, hw, hl⟩, -⟩ := hG.meets_definable_denseBelow hG.one_mem h
     (fun _ hp _ ↦ D.predense hy hd hp)
   exact ⟨u, hG.upward hq hu hl, w, haw, hw⟩

@@ -62,11 +62,6 @@ private theorem lev_iff (hT : IsBinarySouslinTreeIn N T) {s γ : ZFSet.{u}} (hs 
   · rintro rfl
     exact ⟨fun _ h ↦ h, ZFSet.mem_irrefl _⟩
 
-private theorem dom_mem_aleph1 (hT : IsBinarySouslinTreeIn N T) {s : ZFSet.{u}} (hs : s ∈ T) :
-    dom s ∈ aleph1In N := by
-  obtain ⟨α, hα, h⟩ := hT.1 s hs
-  exact dom_eq_of_isFunc h ▸ hα
-
 /-- Two nodes below a common node are comparable. -/
 private theorem below (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T) {s t x : ZFSet.{u}}
     (hs : s ∈ T) (ht : t ∈ T) (hx : x ∈ T) (hsx : s ⊆ x) (htx : t ⊆ x) : s ⊆ t ∨ t ⊆ s :=
@@ -131,7 +126,7 @@ private theorem chain_bounded (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T) {
             exact mem_dom.mpr ⟨w, h hw⟩
         exact ZFSet.mem_irrefl _ (h' hαβ)
   have hAc {s : ZFSet.{u}} (hs : s ∈ A) : dom s ∈ C ∧ apply f (dom s) = s := by
-    have hsd := dom_mem_aleph1 hT (hAT hs)
+    have hsd := IsBinarySouslinTreeIn.isOrdinal_dom hT (hAT hs)
     have hsC : dom s ∈ C := ZFSet.mem_sep.mpr ⟨hsd, s, hs, (lev_iff hT (hAT hs) hsd).mpr rfl⟩
     refine ⟨hsC, ?_⟩
     rcases hc _ (hCA hsC) _ hs with h | h
@@ -304,9 +299,9 @@ theorem exists_order_of_souslinTree (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn 
           by_cases h : ∃ t, At (zfNat j) t x
           · obtain ⟨t, h⟩ := h
             have ht := (hAtm h).2.1
-            refine ⟨dom t, dom_mem_aleph1 hT ht, fun t' ht' h' ↦ ?_⟩
+            refine ⟨dom t, IsBinarySouslinTreeIn.isOrdinal_dom hT ht, fun t' ht' h' ↦ ?_⟩
             obtain ⟨-, rfl⟩ := hAti h h'
-            exact (lev_iff hT ht (dom_mem_aleph1 hT ht)).mpr rfl
+            exact (lev_iff hT ht (IsBinarySouslinTreeIn.isOrdinal_dom hT ht)).mpr rfl
           · exact ⟨∅, omega_subset_aleph1In ZFSet.omega_zero, fun t _ h' ↦ (h ⟨t, h'⟩).elim⟩
       obtain ⟨t, ht, hd, -⟩ := hT.2.2.2.2.1 ∅ ((souslinTree_empty_and_inj hTN hT).1) α hα (by
         intro x hx

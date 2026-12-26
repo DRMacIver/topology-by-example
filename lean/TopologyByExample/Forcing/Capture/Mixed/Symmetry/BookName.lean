@@ -15,6 +15,7 @@ import TopologyByExample.Forcing.Capture.Iteration.Schedule.Continuum
 import TopologyByExample.Forcing.Capture.Frame.Start.Prepared
 import TopologyByExample.Forcing.Examples.KappaCCPreservation
 import TopologyByExample.Forcing.Constructible.Axioms
+import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
 # Constructing a good prediction book inside the symmetric preparation extension
@@ -90,7 +91,7 @@ theorem not_bounding_of_built_lift {M N : CTM.{u}} (hMN : FixedCounts M.carrier 
   have hs : ∀ x ∈ A, x ⊆ CaptureIteration.Plan.speeds :=
     fun _ h ↦ (mem_omegaFunsIn.mp (hsub h)).2.1
   obtain ⟨j, hj, hh⟩ := (B.iter.lift hMN).appears_family hκ hc hH speeds_mem
-    (small_countable speeds_mem speeds_countable) hA hs ha
+    (small_of_countable speeds_mem speeds_countable) hA hs ha
   obtain ⟨g, hg, hd⟩ := B.dominates hHM hj
   obtain ⟨x, hx, hn⟩ := hu g ((B.iter.lift_fixed hc hH hHM).omegaFuns ▸ hg)
   refine hn (hd x ?_)

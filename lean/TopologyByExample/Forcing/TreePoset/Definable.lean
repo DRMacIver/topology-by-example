@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.TreePoset.Poset
 public import TopologyByExample.Forcing.AxiomConsistency
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # A uniform definition of the poset
@@ -145,23 +146,18 @@ theorem uniform_nodes : Uniform.{u} fun V _ ρ ↦ ρ 0 = nodes V := by
   · rintro ⟨T, hT, x, hx, he⟩
     exact ⟨T, (mem_trees.mp hT).1, (mem_trees.mp hT).2, x, hx, he⟩
 
-private theorem pureDelta0_injection (a b f : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ IsInjection (ρ a) (ρ b) (ρ f)) :=
-  ((PureDelta0.isFunc a b f).and (PureDelta0.ball a (PureDelta0.ball (a + 1)
-    (PureDelta0.ball (b + 2) ((PureDelta0.pair_mem 2 0 (f + 3)).imp
-      ((PureDelta0.pair_mem 1 0 (f + 3)).imp (PureDelta0.eq 2 1))))))).of_iff fun _ ↦ Iff.rfl
-
 /-- Countability is uniformly definable. -/
 theorem uniform_countable : Uniform.{u} fun V _ ρ ↦ IsCountableIn V (ρ 0) :=
   (Uniform.subst (P := fun V _ ρ ↦ HasInjectionIn V (ρ 1) (ρ 0)) (fun _ ↦ omega_mem)
     (.bounded (PureDelta0.isOmega 0))
-    ((Uniform.bounded (pureDelta0_injection 2 1 0)).ex.of_iff fun _ _ _ _ ↦ Iff.rfl)).of_iff
+    ((Uniform.bounded (SparseAgreementIn.injection_def 2 1 0)).ex.of_iff fun _ _ _ _ ↦
+    Iff.rfl)).of_iff
       fun _ _ _ _ ↦ Iff.rfl
 
 /-- Finiteness is uniformly definable. -/
 theorem uniform_finite : Uniform.{u} fun V _ ρ ↦ IsFiniteIn V (ρ 0) := by
   have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ n ∈ ρ 1, IsBijection n (ρ 3) (ρ 2)) :=
-    .bex 1 (((pureDelta0_injection 0 4 3).and ((PureDelta0.isFunc 0 4 3).and
+    .bex 1 (((SparseAgreementIn.injection_def 0 4 3).and ((PureDelta0.isFunc 0 4 3).and
       (PureDelta0.ball 4 (PureDelta0.bex 1 (PureDelta0.pair_mem 0 1 5))))).of_iff fun _ ↦ Iff.rfl)
   have hw : Uniform.{u} fun _ _ ρ ↦ ρ 0 = ZFSet.omega := .bounded (PureDelta0.isOmega 0)
   refine ((hw.and (Uniform.bounded (h.reindex

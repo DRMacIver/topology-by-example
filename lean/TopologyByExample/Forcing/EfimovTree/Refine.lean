@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.EfimovTree.Reduce
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # Refinements of families
@@ -156,7 +157,8 @@ theorem Reduct.exists_isRefinement {hlam : lam ∈ aleph2In M.carrier}
     obtain ⟨β, hβ, -, t, ht, h⟩ := (hCm x hxC).2 w hwx
     obtain ⟨s₁, h₁, a₁, h₂, D₁, h₃, hm₁, hc, h₄⟩ := h hw
     obtain ⟨rfl, rfl, rfl⟩ := hφ.member_unique hm' hm₁
-    exact (hiff (hAA hx) hm).mpr ⟨w, hwx, t, mem_trans_aleph1 (hCc.1 hxC) ht hβ, h₄, s', h₁, a', h₂,
+    exact (hiff (hAA hx) hm).mpr ⟨w, hwx, t, mem_aleph1In_trans (hCc.1 hxC) ht hβ, h₄, s', h₁, a',
+    h₂,
       D', h₃, hc, (hmO (hAA hw) hm').2.2.2.1, hq⟩
   · have hx := (ZFSet.mem_inter.mp hx).1
     refine (hgood x hx s a D hm b hb hab).imp_right fun h ↦ ?_
@@ -219,16 +221,16 @@ theorem exists_club_triples {N : Set ZFSet.{u}} [TransitiveModel N]
     have h₃ := mem_aleph1_trans hβ hxO
     have h₄ := mem_aleph1_trans hβ' hxO
     rcases lt_trichotomy_aleph1 h₃ h₄ with h | h | h
-    · exact ⟨β', hβ', mem_trans_aleph1 h₄ h₁ h, h₂⟩
+    · exact ⟨β', hβ', mem_aleph1In_trans h₄ h₁ h, h₂⟩
     · exact ⟨β, hβ, h₁, h ▸ h₂⟩
-    · exact ⟨β, hβ, h₁, mem_trans_aleph1 h₃ h₂ h⟩
+    · exact ⟨β, hβ, h₁, mem_aleph1In_trans h₃ h₂ h⟩
   obtain ⟨β, hβ, h₁, h₂⟩ := hsup hw ht
   obtain ⟨γ, hγ, h₃, h₄⟩ := hsup hβ hz
   have hγO := mem_aleph1_trans hγ hxO
   obtain ⟨β₁, hβ₁, -, β₂, hβ₂, h₅⟩ := hcl γ hγ
   obtain ⟨v, hv, h₆⟩ := h₅ _ (ZFSet.pair_mem_prod.mpr ⟨mem_aleph1_trans hw hxO,
     ZFSet.pair_mem_prod.mpr ⟨mem_aleph1_trans ht hxO, mem_aleph1_trans hz hxO⟩⟩)
-      ⟨w, mem_trans_aleph1 hγO h₁ h₃, t, mem_trans_aleph1 hγO h₂ h₃, z, h₄, rfl⟩
-  exact ⟨v, mem_trans_aleph1 hxO (mem_trans_aleph1 (mem_aleph1_trans hβ₁ hxO) hv hβ₂) hβ₁, h₆⟩
+      ⟨w, mem_aleph1In_trans hγO h₁ h₃, t, mem_aleph1In_trans hγO h₂ h₃, z, h₄, rfl⟩
+  exact ⟨v, mem_aleph1In_trans hxO (mem_aleph1In_trans (mem_aleph1_trans hβ₁ hxO) hv hβ₂) hβ₁, h₆⟩
 
 end TopologyByExample.Forcing.EfimovTree

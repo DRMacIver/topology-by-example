@@ -42,6 +42,7 @@ namespace TopologyByExample.Forcing.Capturing
 
 open TransitiveModel Runs PartitionForcing
 open DiamondModels (IsCoded definable_settles)
+open DiamondModels (definable_dom)
 
 /-! ### The predicted relation -/
 
@@ -138,9 +139,6 @@ private theorem taskPart_countable (hVW : V ⊆ W) {δ : ZFSet.{u}} (hδ : δ �
     (prod_mem hw hF))) (isCountableIn_prod hw hδ hi h) (isCountableIn_prod hw (prod_mem
       (prod_mem hw hw) (prod_mem hw hF)) hi (isCountableIn_prod (prod_mem hw hw) (prod_mem hw hF)
         (isCountableIn_prod hw hw hi hi) (isCountableIn_prod hw hF hi hFi)))
-
-private theorem definable_dom : Definable2 W (fun s γ : ZFSet.{u} ↦ dom s = γ) :=
-  (pureDelta0_dom_eq 0 1).toDefinablePred.of_iff fun _ _ ↦ Iff.rfl
 
 /-- The histories. -/
 private noncomputable def histories (W : Set ZFSet.{u}) [TransitiveModel W] (o : ZFSet.{u}) :

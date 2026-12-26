@@ -109,7 +109,7 @@ theorem eligible_test (F : Frame V S X B) (hs : Stored V S B) (hL : Letters V L)
 theorem eligible_bounded (S L : ZFSet.{u}) (P : ZFSet.{u} → ZFSet.{u} → Prop) :
     Bounded S (eligible S L P) := by
   rintro z _ j t _ ⟨hq, ⟨q, d, k, he, hi, u, ht, hu⟩, _⟩
-  obtain rfl := PartitionForcing.zfNat_injective hi
+  obtain rfl := zfNat_injective hi
   rw [he, unpack_pair] at hq
   exact ⟨q, (zfNat_mem_iff.mp hq).le, d, u, ht, hu⟩
 
@@ -118,7 +118,6 @@ theorem eligible_pick (F : Frame V S X B) (hs : Stored V S B) (hL : Letters V L)
   refine pick F hs (eligible_test F hs hL hp) ?_
   rintro z _ i _ t _ ⟨_, ⟨q, d, j, _, _, u, rfl, _⟩, _⟩
   exact u.encode_mem (Core.domain F)
-
 
 /-- Uniformly in a family of conditions, all but countably many columns may be imposed
 on the required certificates. -/

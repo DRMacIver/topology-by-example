@@ -127,18 +127,10 @@ private theorem isOrdinal_of_omega {m : ZFSet.{u}} (hm : m ∈ ZFSet.omega.{u}) 
   exact isOrdinal_zfNat n
 
 /-- Helper: `a ≤ b → zfNat a ⊆ zfNat b`. -/
-private theorem zfNat_subset_of_le {a b : ℕ} (h : a ≤ b) : zfNat.{u} a ⊆ zfNat.{u} b := by
+theorem zfNat_subset_of_le {a b : ℕ} (h : a ≤ b) : zfNat.{u} a ⊆ zfNat.{u} b := by
   intro x hx
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega a) hx)
   exact zfNat_mem_iff.mpr (Nat.lt_of_lt_of_le (zfNat_mem_iff.mp hx) h)
-
-/-- Helper: `zfNat 0 ≠ zfNat 1`. -/
-private theorem zfNat_zero_ne_one : zfNat.{u} 0 ≠ zfNat.{u} 1 := by
-  change (∅ : ZFSet.{u}) ≠ insert ∅ ∅
-  intro h
-  have h1 : (∅ : ZFSet.{u}) ∈ insert (∅ : ZFSet.{u}) ∅ := ZFSet.mem_insert ∅ ∅
-  rw [← h] at h1
-  exact ZFSet.notMem_empty ∅ h1
 
 /-- Helper: `∅ ∈ zfNat 2`. -/
 private theorem zero_mem_two : (∅ : ZFSet.{u}) ∈ zfNat.{u} 2 :=
@@ -325,9 +317,9 @@ theorem hasInjectionIn_cantorRealsIn_powerset_omega :
       · constructor
         · intro h
           refine Or.inr ⟨rfl, fun h1 =>
-            zfNat_zero_ne_one (huniq (zfNat 0) h ▸ (huniq (zfNat 1) h1).symm)⟩
+            zfNat_zero_ne_zfNat_one (huniq (zfNat 0) h ▸ (huniq (zfNat 1) h1).symm)⟩
         · rintro (⟨h, _⟩ | ⟨_, hnot⟩)
-          · exact (zfNat_zero_ne_one h).elim
+          · exact (zfNat_zero_ne_zfNat_one h).elim
           · rcases eq_zero_or_one_of_mem_two hc2 with h0 | h1
             · exact h0 ▸ hnc
             · exact (hnot (h1 ▸ hnc)).elim
@@ -335,7 +327,7 @@ theorem hasInjectionIn_cantorRealsIn_powerset_omega :
         · intro h; exact Or.inl ⟨rfl, h⟩
         · rintro (⟨_, h⟩ | ⟨h, _⟩)
           · exact h
-          · exact (zfNat_zero_ne_one h.symm).elim
+          · exact (zfNat_zero_ne_zfNat_one h.symm).elim
     constructor
     · intro hpr
       obtain ⟨n, hn, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hF1.1 hpr)
@@ -535,7 +527,7 @@ private theorem leftmostSet_exists_level {T : ZFSet.{u}} (hPr : rndIsPrunedTree 
       rw [hdom_ins ∅ h02] at hk
       rcases ZFSet.mem_insert_iff.mp hk with rfl | hkn
       · rcases ZFSet.mem_insert_iff.mp h1 with hEq | h1s
-        · exact (zfNat_zero_ne_one (ZFSet.pair_inj.mp hEq).2.symm).elim
+        · exact (zfNat_zero_ne_zfNat_one (ZFSet.pair_inj.mp hEq).2.symm).elim
         · exact (ZFSet.mem_irrefl (dom s) (hdom ▸ mem_dom.mpr ⟨zfNat 1, h1s⟩)).elim
       · have hkdom : k ∈ dom s := hdom.symm ▸ hkn
         rcases ZFSet.mem_insert_iff.mp h1 with hEq | h1s
@@ -822,7 +814,7 @@ private theorem nextOneTree_isNowhereDense {f N : ZFSet.{u}}
     exact ZFSet.mem_irrefl (zfNat jN) h1
   have hj0 : ZFSet.pair j ∅ ∈ t := hFill j hjDom hjNotS
   have heq : (∅ : ZFSet.{u}) = zfNat.{u} 1 := (isFunction_of_isFunc htF).2 j ∅ (zfNat 1) hj0 hj1
-  exact zfNat_zero_ne_one heq
+  exact zfNat_zero_ne_zfNat_one heq
 
 /-- Helper: construct the function `Φ : X → ω^ω` sending each `x ∈ X` to its next-one gap
 function (`g(n)` = least `j ≥ n` with `x(j) = 1`, or `0` if none). -/

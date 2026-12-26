@@ -13,6 +13,7 @@ import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import all TopologyByExample.Forcing.FSRandom.Cichon
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Borel's conjecture after adding random reals
@@ -68,7 +69,7 @@ theorem not_borelIn_of_bounding {M N : Set ZFSet.{u}} [TransitiveModel M] [Trans
     refine ⟨_, code_mem_iff.mpr hg', _, code_mem_iff.mpr hk', fun x hx ↦ ?_⟩
     obtain ⟨a, rfl, -⟩ := exists_code_in (hXs hx)
     have hx' := hgk _ hx
-    simp only [forall_omega, exists_omega, apply_code, zfNat_subset_iff,
+    simp only [forall_mem_omega, exists_mem_omega, apply_code, zfNat_subset_iff,
       zfNat_injective.eq_iff] at hx' ⊢
     intro m
     obtain ⟨n, hmn, h⟩ := hx' (max m N₀)
@@ -169,7 +170,7 @@ private theorem exists_stem_fun {M : Set ZFSet.{u}} [TransitiveModel M] {e : ZFS
     exact (h.toDefinable2 (M := M) [finSeqs ZFSet.omega, S, ZFSet.prod S (aleph1In M), ∅, e]
       (by simp [hT, hS, hSO, empty_mem M, he])).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨c, hc, hcf, hcs⟩ := exists_selector_of_definable hW aleph1In_mem hP
-    (forall_omega.mpr fun k ↦ by
+    (forall_mem_omega.mpr fun k ↦ by
       have ht : ({ZFSet.pair ∅ (zfNat.{u} k)} : ZFSet.{u}) ∈ finSeqs ZFSet.omega := by
         refine mem_finSeqs.mpr ⟨zfNat 1, zfNat_mem_omega 1, fun z hz ↦ ?_, fun i hi ↦ ?_⟩
         · rw [ZFSet.mem_singleton.mp hz]
@@ -251,7 +252,7 @@ private theorem exists_guess (M : CTM.{u}) {book α s c : ZFSet.{u}} (hb : book 
         apply_eq_of_mem (isFunction_of_isFunc hcf) hkξ]
       exact hiξ
   have hrP : r ∈ fsDomain M.carrier (aleph2In M.carrier) := hG.subset hr
-  have hrα := (b3_fsIter_stage_filter_basic M hb hbf hα (hgood α hα) hG).2.2.2.2.2 r hr
+  have hrα := (fsIter_stage_filter_basic M hb hbf hα (hgood α hα) hG).2.2.2.2.2 r hr
   obtain ⟨L, hL⟩ := fsRandom_exists_bound_dom_seq hlt hrP
   let n := max N L
   have hz : ZFSet.pair (zfNat.{u} n) (zfNat (a n)) ∈ ZFSet.prod W W :=
@@ -327,7 +328,7 @@ private theorem book7b_exists_predicts (M : CTM.{u}) {book e : ZFSet.{u}} (hb : 
     have hγ := apply_mem_codomain hsf (zfNat_mem_omega n)
     have hGγ := fsIter_generic_restrict hb hbf hω2Ins (ZFSet.mem_insert_of_mem _ hγ)
       (isOrdinal_aleph2In.isTransitive _ hγ) hG
-    obtain ⟨-, hH1, -, -, hdir, -⟩ := b3_fsIter_stage_filter_basic M hb hbf hγ (hgood _ hγ).2 hG
+    obtain ⟨-, hH1, -, -, hdir, -⟩ := fsIter_stage_filter_basic M hb hbf hγ (hgood _ hγ).2 hG
     have hp := b3_all_generics_of_local7bGood M hb hbf hγ he (apply_mem_codomain hbf hγ)
       (hgood _ hγ).1 hGγ hGγ.one_mem
     have hH (i : ℕ) (hi : ∃ p ∈ G, ZFSet.pair (apply s (zfNat n)) (apply c (zfNat i)) ∈ p) :
@@ -384,12 +385,12 @@ private theorem book7b_exists_predicts (M : CTM.{u}) {book e : ZFSet.{u}} (hb : 
         apply_mem_codomain hcf (zfNat_mem_omega j), pair_apply_mem (isFunction_of_isFunc hcf)
           ((dom_eq_of_isFunc hcf).symm ▸ zfNat_mem_omega j), h⟩
   obtain ⟨g, hg, hgs⟩ := choose_fun hR fun n ↦ by
-    simp only [forall_omega, hread, zfNat_injective.eq_iff]
+    simp only [forall_mem_omega, hread, zfNat_injective.eq_iff]
     by_cases h : ∃ k : ℕ, ∃ p ∈ G, ZFSet.pair (apply s (zfNat n)) (apply c (zfNat k)) ∈ p
     · obtain ⟨k, hk⟩ := h
       exact ⟨k, fun j hj ↦ huniq n j k hj hk⟩
     · exact ⟨0, fun j hj ↦ (h ⟨j, hj⟩).elim⟩
-  simp only [forall_omega, hread, zfNat_injective.eq_iff] at hgs
+  simp only [forall_mem_omega, hread, zfNat_injective.eq_iff] at hgs
   refine ⟨g, hg, fun a ha N ↦ ?_⟩
   have haL : code a ∈ L := hXα _ (ZFSet.mem_union.mpr (Or.inl ha))
   have hcomp : BorelIn.code.{u} (fun n ↦ a (f n)) ∈ L := by
@@ -400,7 +401,7 @@ private theorem book7b_exists_predicts (M : CTM.{u}) {book e : ZFSet.{u}} (hb : 
           (by simp [omega_mem (M := L), hfL, haL])).of_iff fun _ _ ↦ Iff.rfl
     obtain ⟨b, hb, hbs⟩ := choose_fun hD fun n ↦
       ⟨a (f n), _, zfNat_mem_omega (f n), pair_code.mpr rfl, pair_code.mpr rfl⟩
-    simp only [exists_omega, pair_code] at hbs
+    simp only [exists_mem_omega, pair_code] at hbs
     have : b = fun n ↦ a (f n) := funext fun n ↦ by
       obtain ⟨m, h, h'⟩ := hbs n
       exact h'.symm.trans (congrArg a h.symm)

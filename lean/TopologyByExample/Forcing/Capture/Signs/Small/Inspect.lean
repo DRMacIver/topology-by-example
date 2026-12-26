@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Formula.Classes
 public import TopologyByExample.Forcing.Capture.Signs.Small.Big
 import TopologyByExample.Forcing.CreatureQSet.Primitive
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Reading certificates on the configuration domain
@@ -110,7 +111,8 @@ theorem has_iff (h : Domain S) (hL : Letters V L) :
 
 omit [TransitiveModel V] in
 theorem often_iff (h : Domain S) (hL : Letters V L) : Often S L R ↔ Big L R := by
-  simp only [Often, all_nat, exists_nat, zfNat_mem_iff, has_iff h hL, Big, frequently_atTop']
+  simp only [Often, forall_mem_omega, exists_mem_omega, zfNat_mem_iff, has_iff h hL, Big,
+    frequently_atTop']
 
 theorem big_test (F : Frame V S X B) (hs : Stored V S B) (hL : Letters V L)
     {G : ZFSet.{u} → ZFSet.{u} → Prop} (hg : Binary S B G) :

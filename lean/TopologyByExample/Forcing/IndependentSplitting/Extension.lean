@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.IndependentSplitting.Covering
 import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.SouslinExtension.Basic
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # Generic extensions given by tables, and finite supports
@@ -37,6 +38,7 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel CccPrecaliber
+open TopologyByExample.Forcing (mem_aleph1In_trans)
 
 variable {N N' : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel N']
   {P R σ Y S e h C x : ZFSet.{u}} {H : Set ZFSet.{u}}
@@ -412,8 +414,8 @@ theorem exists_spread (hs : HasSupports N P R σ) (hP : P ∈ N)
   have hδ := hS.1 (hTS h')
   have hpP := apply_mem_codomain hgf (hTS h)
   obtain ⟨β, hβ, -, β', hβ', hb⟩ := (hCm δ (ZFSet.mem_inter.mp h').2).2 γ hlt
-  exact mem_trans_aleph1 hδ (hb _ hpP (hgp h) η (hs.sub _ hpP η hη) hη)
-    (mem_trans_aleph1 hδ hβ' hβ)
+  exact mem_aleph1In_trans hδ (hb _ hpP (hgp h) η (hs.sub _ hpP η hη) hη)
+    (mem_aleph1In_trans hδ hβ' hβ)
 
 /-- A condition whose support ends below finitely many members of a spread has a common extension
 with the corresponding conditions. -/
@@ -482,11 +484,11 @@ theorem exists_late (hs : HasSupports N P R σ) (hX : IsGenExt N N' P R H)
       obtain ⟨γ, hγ, h⟩ := hf.stat.2 _ h1 h2
       have h := (ZFSet.mem_sep.mp h).2
       have hγ1 := hf.stat.1 hγ
-      have hαγ : α ∈ γ ∧ η ∈ γ := ⟨mem_trans_aleph1 hγ1 (hβb α (.inr rfl)) h,
-        mem_trans_aleph1 hγ1 (hβb η (.inl rfl)) h⟩
+      have hαγ : α ∈ γ ∧ η ∈ γ := ⟨mem_aleph1In_trans hγ1 (hβb α (.inr rfl)) h,
+        mem_aleph1In_trans hγ1 (hβb η (.inl rfl)) h⟩
       obtain ⟨r, hr, h3, h4⟩ := hs.exists_amalg hX hf hq (Set.finite_singleton γ)
         fun x hx ↦ (Set.mem_singleton_iff.mp hx).symm ▸
-          ⟨hγ, fun η hη ↦ mem_trans_aleph1 hγ1 (hb η hη) hαγ.1⟩
+          ⟨hγ, fun η hη ↦ mem_aleph1In_trans hγ1 (hb η hη) hαγ.1⟩
       exact ⟨r, hr, h3, γ, hγ, hαγ.2, _, hf.apply_mem γ hγ, (hf.pair_iff γ hγ _).mpr rfl, h4 γ rfl⟩
   exact ⟨γ, hγ, hηγ, (hf.pair_iff γ hγ p).mp h1 ▸ hX.upward q hq p hp h2⟩
 
@@ -542,7 +544,7 @@ theorem exists_works_of_supports (hX : IsGenExt N N' P R H) (hs : HasSupports N 
   obtain ⟨A, hA, hAT, h1⟩ := hw α hα β hβ
   have hAm {γ : ZFSet.{u}} (hγ : γ ∈ A) := ZFSet.mem_sep.mp (hAT hγ)
   obtain ⟨r, hr, h2, h3⟩ := hs.exists_amalg hX hf hq (finite_of_mem_fin hO hA) fun γ hγ ↦
-    ⟨(hAm hγ).1, fun η hη ↦ mem_trans_aleph1 (hf.stat.1 (hAm hγ).1) (hb η hη) (hAm hγ).2⟩
+    ⟨(hAm hγ).1, fun η hη ↦ mem_aleph1In_trans (hf.stat.1 (hAm hγ).1) (hb η hη) (hAm hγ).2⟩
   exact ⟨r, hr, h2, A, hA, fun γ hγ ↦ hT.mono _ (hf.apply_mem γ (hAm hγ).1) r hr γ (h3 γ hγ)
     (hd γ (hAm hγ).1), h1⟩
 

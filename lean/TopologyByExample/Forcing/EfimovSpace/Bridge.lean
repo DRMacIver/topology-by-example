@@ -65,7 +65,7 @@ private theorem mem_code {A : Set OmegaOne} : ov u ∈ enc ov A ↔ u ∈ A := c
 
 private theorem code_subset {A : Set OmegaOne} : enc ov A ⊆ aleph1In U := fun _ h ↦
   let ⟨a, _, h⟩ := mem_enc.mp h
-  h ▸ ov_mem a
+  h ▸ val_mem a
 
 private theorem exists_code {A : ZFSet.{0}} (hA : A ⊆ aleph1In U) : enc ov {u | ov u ∈ A} = A := by
   ext z
@@ -77,7 +77,7 @@ private theorem givesPlaces_graph (f : OmegaOne → OmegaOne) : GivesPlaces (ale
     (graph f) := by
   intro u hu
   obtain ⟨u, rfl⟩ := (mem_aleph1 u).mp hu
-  refine ⟨_, ov_mem (f u), mem_graph.mpr rfl, fun b hb h ↦ ?_⟩
+  refine ⟨_, val_mem (f u), mem_graph.mpr rfl, fun b hb h ↦ ?_⟩
   obtain ⟨b, rfl⟩ := (mem_aleph1 b).mp hb
   rw [mem_graph.mp h]
 
@@ -105,12 +105,12 @@ private theorem statAt_iff {A : Set OmegaOne} : StatAt U (aleph1In U) (enc ov A)
     exact ⟨δ, hδ, mem_code.mp hαC⟩
   · refine fun h ↦ ⟨code_subset, fun C _ ⟨hC, hun, hcl⟩ ↦ ?_⟩
     have hex (ξ : OmegaOne) : ∃ γ, ov γ ∈ C ∧ ξ < γ := by
-      obtain ⟨γ, hγ, hlt⟩ := hun _ (ov_mem ξ)
+      obtain ⟨γ, hγ, hlt⟩ := hun _ (val_mem ξ)
       obtain ⟨γ, rfl⟩ := (mem_aleph1 γ).mp (hC hγ)
       exact ⟨γ, hγ, val_mem_val.mp hlt⟩
     choose f hf hlt using hex
     obtain ⟨δ, hδ, ⟨ξ, hξ⟩, hδf⟩ := h f
-    refine ⟨ov δ, mem_code.mpr hδ, hcl _ (ov_mem δ) (fun h ↦ ?_) fun β hβ ↦ ?_⟩
+    refine ⟨ov δ, mem_code.mpr hδ, hcl _ (val_mem δ) (fun h ↦ ?_) fun β hβ ↦ ?_⟩
     · exact ZFSet.notMem_empty (ov ξ) (h ▸ val_mem_val.mpr hξ)
     · obtain ⟨β, hβδ, rfl⟩ := SplittingCompacta.mem_val.mp hβ
       exact ⟨_, hf β, val_mem_val.mpr (hlt β), val_mem_val.mpr (hδf β hβδ)⟩
@@ -172,7 +172,7 @@ private theorem isLevel_iff (hS : Codes I R C S) (h : IsSystem U ZFSet.omega (al
     IsLevel U I C (ov a) (node y a) (ov d) (zfNat n) ↔ S.level y a d = n := by
   refine ⟨level_of_isLevel hS h, ?_⟩
   rintro rfl
-  obtain ⟨m, hm, hl, -⟩ := h.side _ (ov_mem a) _ (mem_univ _) (node_subset y a) _
+  obtain ⟨m, hm, hl, -⟩ := h.side _ (val_mem a) _ (mem_univ _) (node_subset y a) _
     (val_mem_val.mpr hd)
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
   rwa [level_of_isLevel hS h hl]
@@ -218,7 +218,7 @@ private theorem goodOn_of_splitsAt (hS : Codes I R C S)
   have key := hs _ (mem_univ _) (rowCut_rows.mpr rfl) fun k hk ↦ by
     obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
     obtain ⟨_, ⟨q, hq, rfl⟩, hlt⟩ := hinf.exists_gt k
-    exact ⟨_, zfNat_mem_omega _, zfNat_mem_iff.mpr hlt, _, ov_mem q, hq,
+    exact ⟨_, zfNat_mem_omega _, zfNat_mem_iff.mpr hlt, _, val_mem q, hq,
       (isLevel_iff hS h (hH q hq)).mpr rfl⟩
   have hex (i : Bool) (k : ℕ) : ∃ q, ZFSet.pair (ov u) (ov q) ∈ H ∧ k < S.level (x u) b q ∧
       S.real b (x u) (S.level (x u) b q) = i := by
@@ -272,7 +272,7 @@ private theorem isRefined (hS : Codes I R C S) (h : IsSystem U ZFSet.omega (alep
     · refine .inr ?_
       have : enc ov (Iio d) = ov d := ZFSet.ext fun z ↦
         mem_enc.trans SplittingCompacta.mem_val.symm
-      exact this ▸ ov_mem d
+      exact this ▸ val_mem d
   have hmA {z : ZFSet.{0}} (hz : z ∈ enc ov A) : ∃ u ∈ A, ov u = z := mem_enc.mp hz
   have hF : IsFam U (aleph1In U) (enc ov Δ) (ov (Order.succ γ)) (enc ov A) (graph a) (graph D) := by
     refine ⟨statAt_iff.mpr hA, givesPlaces_graph a, givesPlaces_graph D,
@@ -291,7 +291,7 @@ private theorem isRefined (hS : Codes I R C S) (h : IsSystem U ZFSet.omega (alep
         obtain ⟨q, hq, rfl⟩ := SplittingCompacta.mem_val.mp hz
         exact val_mem_val.mpr ((hq.trans_le (h u huA)).trans (Order.lt_succ_of_not_isMax
           (not_isMax_iff.mpr (exists_gt' γ))))
-  obtain ⟨A₁, -, H, -, hR⟩ := hr.refine (enc ov Δ) (mem_univ _) hΔc _ (ov_mem (Order.succ γ)) _
+  obtain ⟨A₁, -, H, -, hR⟩ := hr.refine (enc ov Δ) (mem_univ _) hΔc _ (val_mem (Order.succ γ)) _
     (zfNat_mem_omega n) (bit i) (mem_univ _) (enc ov A) (mem_univ _) (rows x) (mem_univ _) (graph a)
       (mem_univ _) (graph D) (mem_univ _) hF fun u hu v hv hvu q hq hd c hc hac ↦ by
         obtain ⟨u, huA, rfl⟩ := hmA hu
@@ -305,16 +305,16 @@ private theorem isRefined (hS : Codes I R C S) (h : IsSystem U ZFSet.omega (alep
   have hAc := exists_code hR.stationary.1
   have hsub : {u | ov u ∈ A₁} ⊆ A := fun u hu ↦ mem_code.mp (hR.subset hu)
   have hbel (u) (hu : ov u ∈ A₁) (q) (hq : ZFSet.pair (ov u) (ov q) ∈ H) : q < u ∧ q ∈ Δ :=
-    (hR.below _ hu _ (ov_mem q) hq).imp val_mem_val.mp mem_code.mp
+    (hR.below _ hu _ (val_mem q) hq).imp val_mem_val.mp mem_code.mp
   refine ⟨{u | ov u ∈ A₁}, hsub, statAt_iff.mp (hAc.symm ▸ hR.stationary),
     fun u ↦ {q | ZFSet.pair (ov u) (ov q) ∈ H}, ?_, hbel, fun u hu q hq ↦ ?_,
       fun u hu b hb hlb ↦ ?_⟩
   · rintro u hu q ⟨⟨h₁, v, hv, hvu, h₃⟩, h₂⟩
-    exact hR.drops _ hu _ hv (val_mem_val.mpr hvu) _ (ov_mem q) (dropAt_iff.mpr ⟨h₁, h₂, h₃⟩)
+    exact hR.drops _ hu _ hv (val_mem_val.mpr hvu) _ (val_mem q) (dropAt_iff.mpr ⟨h₁, h₂, h₃⟩)
   · obtain ⟨h₁, h₂⟩ := hbel u hu q hq
     exact (avoidsAt_iff hS h (hlen u (hsub hu) q h₁ h₂)).mp
-      (hR.avoids _ hu _ (ov_mem (a u)) (mem_graph.mpr rfl) _ (ov_mem q) hq)
-  · refine (hR.good _ hu _ (ov_mem (a u)) (mem_graph.mpr rfl) _ (ov_mem b)
+      (hR.avoids _ hu _ (val_mem (a u)) (mem_graph.mpr rfl) _ (val_mem q) hq)
+  · refine (hR.good _ hu _ (val_mem (a u)) (mem_graph.mpr rfl) _ (val_mem b)
       (hb.eq_or_lt.imp (congrArg _) val_mem_val.mpr) fun q hq hqΔ ↦ ?_).imp ?_
         (goodOn_of_splitsAt hS h fun q hq ↦ hlb q (hbel u hu q hq).1 (hbel u hu q hq).2)
     · obtain ⟨q, hqu, rfl⟩ := SplittingCompacta.mem_val.mp hq
@@ -339,10 +339,10 @@ theorem RefinedSplittingIn.treeSplitting (h : RefinedSplittingIn (Set.univ : Set
     have hex : ∃ m, num m = num n := ⟨n, rfl⟩
     exact (dite_eq_left hex).trans (congrArg y (num_injective hex.choose_spec))
   obtain ⟨a, ha, hsep⟩ := hr.separate (rows fun _ ↦ x) (mem_univ _) (rows y') (mem_univ _)
-    _ (ov_mem (num 0)) fun n hn ↦ by
+    _ (val_mem (num 0)) fun n hn ↦ by
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       obtain ⟨ξ, hξ⟩ := Function.ne_iff.mp (hy n)
-      refine ⟨_, ov_mem ξ, ?_⟩
+      refine ⟨_, val_mem ξ, ?_⟩
       rw [← val_num, sameAt_iff, hy']
       exact hξ.symm
   obtain ⟨a, rfl⟩ := (mem_aleph1 a).mp ha

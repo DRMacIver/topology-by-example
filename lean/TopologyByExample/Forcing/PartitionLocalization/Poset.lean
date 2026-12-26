@@ -9,6 +9,8 @@ public import TopologyByExample.Forcing.PartitionLocalization.Order
 public import TopologyByExample.Forcing.PartitionLocalization.Decide
 public import TopologyByExample.Forcing.PartitionTight.Fusion
 import TopologyByExample.Forcing.ProperModels.TraceReflect
+import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Examples.OCADefs
 
 /-!
 # The poset of fat trees allows fusion
@@ -74,7 +76,7 @@ theorem mem_lenSet (ht : t ∈ D.full) : ZFSet.pair (zfNat n) t ∈ lenSet D ↔
 /-- The pairs of a node and an immediate successor. -/
 theorem mem_sucSet (ht : t ∈ D.full) (hv : v ∈ D.full) :
     ZFSet.pair t v ∈ sucSet D ↔ ∃ d : ℕ, v = snoc t (zfNat d) := by
-  refine Iff.trans ?_ (exists_nat (P := fun d ↦ v = snoc t d))
+  refine Iff.trans ?_ (exists_mem_omega (P := fun d ↦ v = snoc t d))
   rw [sucSet, ZFSet.mem_pairSep]
   constructor
   · rintro ⟨_, -, _, -, he, h⟩
@@ -130,7 +132,7 @@ theorem splF_iff (hT : T ⊆ D.full) (ht : t ∈ T) :
     have h : ZFSet.pair (dom t) (ZFSet.pair (zfNat n) O) ∈ D.β := by
       rw [dom_eq hts]
       exact (D.mem_β _ _ _).mpr ⟨ZFSet.sep_subset, by rw [hO]; exact hb⟩
-    have hOm : O ∈ M := snd_mem (snd_mem (trans D.β_mem h))
+    have hOm : O ∈ M := oca_snd_mem_of_pair_mem (oca_snd_mem_of_pair_mem (trans D.β_mem h))
     have hOi {d : ZFSet.{u}} (hd : d ∈ O) : snoc t d ∈ T := by
       obtain ⟨-, i, hi, rfl⟩ := ZFSet.mem_sep.mp hd
       exact mem_nums_lab.mp (hO' hi)

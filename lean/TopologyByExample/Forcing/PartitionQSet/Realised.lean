@@ -12,6 +12,7 @@ import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.BoundedQSet.Realised
 
 /-!
 # An uncountable `Q`-set and a partition with `𝔡 = non(ℳ) = ℵ₁`
@@ -53,13 +54,6 @@ private theorem exists_constant (M : CTM.{u}) :
         ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hy).2]⟩
   rw [entry_eq hf (ZFSet.pair_mem_prod.mpr ⟨hβ, ZFSet.mem_singleton.mpr rfl⟩)]
   exact ZFSet.mem_singleton.mpr rfl
-
-/-- The coding forcings can also be used at the other stages. -/
-private theorem isBackdrop_spec {M : CTM.{u}} (D : Ground M.carrier) {b : ZFSet.{u}}
-    (hb : b ∈ M.carrier) : IsBackdrop (spec M D hb) where
-  pic := supplies_task_isPicIn D hb
-  bounding := supplies_task_givesBounding D hb
-  small := fun _ _ ↦ mixData_small M D
 
 /-- The trees can be used at the stages without a code. -/
 private theorem isBackdrop_tree {M : CTM.{u}} {b k : ZFSet.{u}} (hb : b ∈ M.carrier)

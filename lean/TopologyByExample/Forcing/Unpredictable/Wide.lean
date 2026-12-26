@@ -198,11 +198,6 @@ end
 private theorem empty_full : (∅ : ZFSet.{u}) ∈ full :=
   ZFSet.mem_sep.mpr ⟨empty_mem_finSeqs_omega, fun _ _ _ _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
 
-private theorem lh_empty : lh (∅ : ZFSet.{u}) = 0 :=
-  lh_eq empty_mem_finSeqs_omega ((ZFSet.eq_empty _).mpr fun z hz ↦ by
-    obtain ⟨y, hy⟩ := mem_dom.mp hz
-    exact ZFSet.notMem_empty _ hy)
-
 /-- There is a node of length `2` which the involution moves. -/
 private theorem exists_node : ∃ s ∈ full.{u}, lh s = 2 ∧ σ s ≠ s := by
   obtain ⟨h1, -, hl1⟩ := (mem_succs (fun _ h ↦ h) (full_sub empty_full)).mp

@@ -49,22 +49,6 @@ variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ} {𝒲 : WidthClass
   {hl : l ∈ insert κ κ} {hd : d ∈ insert κ κ} {G : Set ZFSet.{u}} {c : ℕ → ℕ}
   {𝓑 : BoundName (P S hd)}
 
-private theorem exists_common {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
-    (hG : IsGeneric Q G) {R : ℕ → ZFSet.{u} → Prop} {g : ZFSet.{u}} (hg : g ∈ G) (m : ℕ)
-    (h : ∀ n < m, ∃ v ∈ G, R n v) :
-    ∃ w ∈ G, Q.Le w g ∧ ∀ n < m, ∃ v ∈ G, R n v ∧ Q.Le w v := by
-  induction m with
-  | zero => exact ⟨g, hg, .refl (hG.subset hg), fun _ h ↦ by omega⟩
-  | succ m ih =>
-    obtain ⟨w, hw, hwg, hh⟩ := ih fun n hn ↦ h n (by omega)
-    obtain ⟨v, hv, hR⟩ := h m (by omega)
-    obtain ⟨u, hu, huw, huv⟩ := hG.directed hw hv
-    refine ⟨u, hu, huw.trans hwg, fun n hn ↦ ?_⟩
-    rcases Nat.lt_succ_iff_lt_or_eq.mp hn with hn | rfl
-    · obtain ⟨v, hv, hR, hwv⟩ := hh n hn
-      exact ⟨v, hv, hR, huw.trans hwv⟩
-    · exact ⟨v, hv, hR, huv⟩
-
 /-- If the extension at stage `k` localizes functions over that at stage `d`,
 there are named approximations of the widths in the class. -/
 theorem Between.exists_app (hdk : d ⊆ k) (hb : k ⊆ β) (hD : Table (P S hβ) p X D)
@@ -117,45 +101,6 @@ theorem Between.exists_app (hdk : d ⊆ k) (hb : k ⊆ β) (hD : Table (P S hβ)
       exact ⟨t, ht, .refl ht, x, (hD.sub _ _ _ hx).2.2, hD.down _ _ _ _ hx (htc.trans hcq), v,
         hwv'.mem_right, hvZ, htc.trans (hcw.trans hwv')⟩)
   exact ⟨r, hr, hrG, Z, hZ, ha⟩
-
-/-- Use one name where the width is above `j` and the other elsewhere. -/
-private theorem exists_mixture {V : Set ZFSet.{u}} [TransitiveModel V]
-    {R : ForcingPoset V} {X B ρ j Z₁ Z₂ : ZFSet.{u}} (hX : X ∈ V) (hρ : ρ ∈ V) (hj : j ∈ V)
-    (h₁ : Named R X ρ B Z₁) (h₂ : Named R X ρ B Z₂) :
-    ∃ Z, Named R X ρ B Z ∧ ∀ n ∈ ZFSet.omega.{u}, ∀ a,
-      (Thr ρ j n → (ZFSet.pair n a ∈ Z ↔ ZFSet.pair n a ∈ Z₁)) ∧
-      (¬ Thr ρ j n → (ZFSet.pair n a ∈ Z ↔ ZFSet.pair n a ∈ Z₂)) := by
-  have hm₁ := h₁.1.mem
-  have hm₂ := h₂.1.mem
-  have ht := definable_thr hρ
-  let E n a := (Thr ρ j n ∧ ZFSet.pair n a ∈ Z₁) ∨ (¬ Thr ρ j n ∧ ZFSet.pair n a ∈ Z₂)
-  let Z := ZFSet.pairSep E ZFSet.omega (ZFSet.prod R.P X)
-  have hZ : Z ∈ V := pairSep_mem (by unfold E; zfdef [ht]) omega_mem (prod_mem R.P_mem hX)
-  have hi {n a} : ZFSet.pair n a ∈ Z ↔ E n a := by
-    constructor
-    · intro h
-      obtain ⟨_, -, _, -, heq, h⟩ := ZFSet.mem_pairSep.mp h
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
-      exact h
-    · intro h
-      have := ZFSet.pair_mem_prod.mp (h.elim (fun h ↦ h₁.1.sub h.2) fun h ↦ h₂.1.sub h.2)
-      exact ZFSet.mem_pairSep.mpr ⟨_, this.1, _, this.2, rfl, h⟩
-  have key : ∀ n ∈ ZFSet.omega.{u}, ∀ a,
-      (Thr ρ j n → (ZFSet.pair n a ∈ Z ↔ ZFSet.pair n a ∈ Z₁)) ∧
-      (¬ Thr ρ j n → (ZFSet.pair n a ∈ Z ↔ ZFSet.pair n a ∈ Z₂)) := fun n _ x ↦
-    ⟨fun h ↦ hi.trans ⟨fun h' ↦ h'.elim (·.2) fun h' ↦ (h'.1 h).elim, fun h' ↦ .inl ⟨h, h'⟩⟩,
-      fun h ↦ hi.trans ⟨fun h' ↦ h'.elim (fun h' ↦ (h h'.1).elim) (·.2), fun h' ↦ .inr ⟨h, h'⟩⟩⟩
-  refine ⟨Z, ⟨⟨hZ, fun z hz ↦ ?_, fun n hn v hv ↦ ?_⟩, fun n hn w hw x hx h ↦ ?_⟩, key⟩
-  · obtain ⟨n, hn, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hn, hy⟩
-  · by_cases h : Thr ρ j n
-    · obtain ⟨w, hw, hwv, y, hy, hA, hr⟩ := h₁.1.dec n hn v hv
-      exact ⟨w, hw, hwv, y, hy, hA, fun r hr' hrw u hu x hx hZ ↦
-        hr r hr' hrw u hu x hx (((key n hn _).1 h).mp hZ)⟩
-    · obtain ⟨w, hw, hwv, y, hy, hA, hr⟩ := h₂.1.dec n hn v hv
-      exact ⟨w, hw, hwv, y, hy, hA, fun r hr' hrw u hu x hx hZ ↦
-        hr r hr' hrw u hu x hx (((key n hn _).2 h).mp hZ)⟩
-  · exact (hi.mp h).elim (fun h ↦ h₁.2 n hn w hw x hx h.2) fun h ↦ h₂.2 n hn w hw x hx h.2
 
 /-- Candidates of every index occur in the generic extension. -/
 theorem exists_ncand (hdk : d ⊆ k) (hkl : k ⊆ l) (hlb : l ⊆ β) (hD : Table (P S hβ) p X D)

@@ -123,10 +123,10 @@ theorem exists_list (hE : Down M E) {f : Str → ℝ} (F : List Str)
       · exact h2.trans (dens_mono (fun s hs ↦ List.mem_append_right _ hs) _)
       · exact (h1 w hw).trans (dens_mono (fun s hs ↦ List.mem_append_left _ hs) _)
 
-private theorem exists_pow_lt {e : ℝ} (he : 0 < e) : ∃ n : ℕ, (2⁻¹ : ℝ) ^ n < e :=
+theorem exists_pow_lt {e : ℝ} (he : 0 < e) : ∃ n : ℕ, (2⁻¹ : ℝ) ^ n < e :=
   exists_pow_lt_of_lt_one he (by norm_num)
 
-private theorem le_of_pow {a b c : ℝ} (hc : 0 < c) (h : ∀ n : ℕ, a ≤ b + c * 2⁻¹ ^ n) : a ≤ b := by
+theorem le_of_pow {a b c : ℝ} (hc : 0 < c) (h : ∀ n : ℕ, a ≤ b + c * 2⁻¹ ^ n) : a ≤ b := by
   refine le_of_forall_pos_le_add fun e he ↦ ?_
   obtain ⟨n, hn⟩ := exists_pow_lt (div_pos he hc)
   have h1 := (lt_div_iff₀ hc).mp hn

@@ -73,7 +73,7 @@ theorem piece_at {q d j : ℕ} (ha : Domain S) (hL : Letters V L)
 theorem piece_bounded (S L e H : ZFSet.{u}) (K : ZFSet.{u} → ZFSet.{u} → Prop) :
     Bounded S (Piece S L e H K) := by
   rintro _ _ j t _ ⟨_, _, _, _, _, _, _, _, _, _, _, hq, ⟨⟨q, d, k, he, hi, u, ht, hu⟩, _⟩, _⟩
-  obtain rfl := PartitionForcing.zfNat_injective hi
+  obtain rfl := zfNat_injective hi
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
   exact ⟨q, (zfNat_mem_iff.mp hq).le, d, u, ht, hu⟩
 

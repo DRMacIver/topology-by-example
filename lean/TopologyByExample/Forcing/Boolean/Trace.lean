@@ -85,7 +85,7 @@ theorem exists_readRelation_of_name {X τ : ZFSet.{u}} (hX : X ∈ M) (hτ : τ 
     (ht : IsName P.P τ) :
     ∃ R ∈ M, ∀ G : Set ZFSet.{u}, IsGeneric P G → P.readRelation G X R = X ∩ val G τ := by
   let F (p x : ZFSet.{u}) := ForcesMem P p (check P.one x) τ
-  refine ⟨ZFSet.pairSep F P.P X, pairSep_mem (Singular.labelled_definable P hτ) P.P_mem hX,
+  refine ⟨ZFSet.pairSep F P.P X, pairSep_mem (b2_definable2_forcesCheckMem P hτ) P.P_mem hX,
     fun G hG ↦ ?_⟩
   ext x
   rw [mem_readRelation hG.subset, ZFSet.mem_inter]

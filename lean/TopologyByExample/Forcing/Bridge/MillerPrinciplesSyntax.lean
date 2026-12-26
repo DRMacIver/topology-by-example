@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Bridge.MillerPrinciples
+public import TopologyByExample.Forcing.LindelofCones.Syntax
 import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.Layer007
 
@@ -28,7 +29,7 @@ private abbrev Body :=
   Set ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop
 
 private def Expanded (E : Body.{u}) (T : Set ZFSet.{u}) : Prop :=
-  ∃ w ∈ T, w = ZFSet.omega ∧ ∃ κ ∈ T, AlephAt T w κ ∧
+  ∃ w ∈ T, w = ZFSet.omega ∧ ∃ κ ∈ T, PureFormula.AlephAt T w κ ∧
     ∃ P ∈ T, (∀ x ∈ T, x ∈ P ↔ x ⊆ w) ∧
     ∃ W ∈ T, (∀ f ∈ T, f ∈ W ↔ ZFSet.IsFunc w w f) ∧
     ∃ S ∈ T, (∀ a ∈ T, a ∈ S ↔ ZFSet.IsFunc w P a) ∧
@@ -45,7 +46,7 @@ private theorem expanded_def {E : Body.{u}} (hE : Expressible E) :
   have w := (funs_def 3 0).and (PureFormula.ex s)
   have p := (PureFormula.all ((mem 0 1).iff (subset 0 3)).toPureFormula).and (PureFormula.ex w)
   exact PureFormula.ex ((isOmega 0).toPureFormula.and
-    (PureFormula.ex ((aleph_def 1 0).and (PureFormula.ex p))))
+    (PureFormula.ex ((PureFormula.alephAt 1 0).and (PureFormula.ex p))))
 
 private theorem identify {T : Set ZFSet.{u}} [TransitiveModel T]
     {P : ZFSet.{u} → Prop} {A B : ZFSet.{u}} (ha : A ∈ T)

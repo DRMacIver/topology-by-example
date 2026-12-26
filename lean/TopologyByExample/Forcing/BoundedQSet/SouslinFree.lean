@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Universe.QSet
 public import TopologyByExample.Forcing.PartitionForcing.Different.Avoid
 public import TopologyByExample.Forcing.BoundedQSet.Backdrop
+public import TopologyByExample.Forcing.BoundedQSet.Tree
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BoundedQSet.Ground
 import TopologyByExample.Forcing.SouslinExtension.Models
@@ -38,7 +39,7 @@ namespace TopologyByExample.Forcing.BoundedQSet
 open TransitiveModel PartitionForcing ProperIteration PartitionForcing.Different
 
 /-- The trees can be used at the stages without a task. -/
-private theorem isBackdrop_tree {M : CTM.{u}} {b k : ZFSet.{u}} (hb : b ∈ M.carrier)
+theorem isBackdrop_tree {M : CTM.{u}} {b k : ZFSet.{u}} (hb : b ∈ M.carrier)
     (hk : k ∈ M.carrier) : IsBackdrop (treeSpec M hk hb) where
   pic := supplies_tree_isPicIn M hk hb
   bounding := supplies_tree_givesBounding M hk hb

@@ -142,7 +142,7 @@ private theorem exists_nullCode_eventually_const {A b : ZFSet.{u}} (hA : A ∈ M
   obtain ⟨j, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega (m + 2)) hj)
   obtain rfl := (isFunction_of_isFunc hπi.1).2 _ _ _ hja (hp m j)
   have hxb := hN' _ (hpA m j) (zfNat_mem_iff.mpr (hlate j))
-  have h01 : (∅ : ZFSet.{u}) ≠ zfNat 1 := zfNat_zero_ne_one
+  have h01 : (∅ : ZFSet.{u}) ≠ zfNat 1 := zfNat_zero_ne_zfNat_one
   rcases hdiff with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
   · have e1 := (isFunction_of_isFunc hxF).2 _ _ _ (mem_restrict.mp h1).1 hxb
     have e2 := ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp h2).2

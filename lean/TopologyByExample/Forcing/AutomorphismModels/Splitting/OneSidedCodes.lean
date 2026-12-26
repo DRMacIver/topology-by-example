@@ -111,13 +111,6 @@ theorem withOneSidedCodes_preservesLines {C Ω X : ZFSet.{u}} (hX : ∀ (W : Set
     exact preservesLines_stagePoset D hb hX _ (entry_eq hf hc.1 ▸ hc.2) hK
   · exact mix_of_notMem _ hT hγ hs hK
 
-/-- Equal posets have the same generic extensions. -/
-private theorem exists_generic_of_eq {N : CTM.{u}} {Q Q' : ForcingPoset N.carrier} (h : Q = Q')
-    {H : Set ZFSet.{u}} (hH : IsGeneric Q H) :
-    ∃ H', ∃ hH' : IsGeneric Q' H', (N.extend Q' hH').carrier ⊆ (N.extend Q hH).carrier := by
-  subst h
-  exact ⟨H, hH, fun _ h ↦ h⟩
-
 /-- All sets to be coded occur in the mixed iteration. -/
 theorem codesOccur_withOneSidedCodes
     (hbf : ZFSet.IsFunc (aleph2In M.carrier) (PartitionForcing.Small M.carrier) b)

@@ -50,7 +50,7 @@ theorem not_sacksHasSplitsOn_of_dom {T t : ZFSet.{u}} (hT : IsSacksTree M T)
       h1 (zfNat i.val) (zfNat_mem_iff.mpr i.isLt)
     have hdEq : d = dom u := ZFSet.ext fun a => ⟨hd1 a, hd2 a⟩
     have hlt : dom u ∈ dom t :=
-      (snoc_apply_subset_of_ssubset (hT.subset_finSeqs huT) (hT.subset_finSeqs ht) hut hne).1
+      (exists_snoc_subset_of_ssubset (hT.subset_finSeqs huT) (hT.subset_finSeqs ht) hut hne).1
     rw [hd] at hlt
     obtain ⟨m, hm, hdm⟩ := mem_zfNat_nat_iff.mp hlt
     exact ⟨⟨m, hm⟩, hdm ▸ hdEq ▸ hpair⟩
@@ -94,7 +94,7 @@ theorem not_sacksHasSplitsOn_snoc_minSplit {T t b : ZFSet.{u}} (hT : IsSacksTree
     have hdEq : d = dom v := ZFSet.ext fun a => ⟨hd1 a, hd2 a⟩
     have hvSp : SacksSplit T v := (sacksSplitOn_iff hT.2.1).mp hvSpOn
     have hdvLt : dom v ∈ dom (snoc u b) :=
-      (snoc_apply_subset_of_ssubset (hT.subset_finSeqs hvT) hsnF hvSn hvNe).1
+      (exists_snoc_subset_of_ssubset (hT.subset_finSeqs hvT) hsnF hvSn hvNe).1
     rw [hdomSn, ZFSet.mem_insert_iff] at hdvLt
     rcases hdvLt with hdvEq | hdvU
     · refine ⟨Fin.last k, ?_⟩
@@ -119,7 +119,7 @@ theorem not_sacksHasSplitsOn_snoc_minSplit {T t b : ZFSet.{u}} (hT : IsSacksTree
           have hdom := hu.2.2.2 v hvT h hvSp
           exact ZFSet.mem_irrefl (dom v) (hdom hdvU)
       have hdvT : dom v ∈ dom t :=
-        (snoc_apply_subset_of_ssubset (hT.subset_finSeqs hvT) (hT.subset_finSeqs ht)
+        (exists_snoc_subset_of_ssubset (hT.subset_finSeqs hvT) (hT.subset_finSeqs ht)
           hvt.1 hvt.2).1
       rw [hd] at hdvT
       obtain ⟨m, hm, hdm⟩ := mem_zfNat_nat_iff.mp hdvT

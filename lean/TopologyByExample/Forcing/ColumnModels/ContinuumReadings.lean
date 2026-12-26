@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.ColumnModels.RandomReadingsInternal
+public import TopologyByExample.Forcing.LindelofCones.Syntax
 import all TopologyByExample.Forcing.ColumnModels.RandomReadingsInternal
 import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
@@ -65,7 +66,7 @@ private theorem powerAt_iff {T : Set ZFSet.{u}} [TransitiveModel T] {w P : ZFSet
     rw [mem_powersetIn hw, and_iff_right hx]
 
 private theorem alephAt_iff {T : Set ZFSet.{u}} [TransitiveModel T] {w a : ZFSet.{u}} (hw : w ∈ T) :
-    AlephAt T w a ↔ a = cardSuccIn T w := by
+    PureFormula.AlephAt T w a ↔ a = cardSuccIn T w := by
   constructor
   · exact fun ⟨ho, hn, h⟩ ↦ eq_cardSuccIn_of_char hw ho hn h
   · rintro rfl
@@ -73,15 +74,17 @@ private theorem alephAt_iff {T : Set ZFSet.{u}} [TransitiveModel T] {w a : ZFSet
       fun _ hb ↦ hasInjectionIn_of_mem_cardSuccIn hw hb⟩
 
 private def ExpandedC (T : Set ZFSet.{u}) : Prop :=
-  ∃ w ∈ T, w = ZFSet.omega ∧ ∃ P ∈ T, PowerAt T w P ∧ ∃ a ∈ T, AlephAt T w a ∧
-    ∃ μ ∈ T, a ⊆ μ ∧ ∃ κ ∈ T, AlephAt T μ κ ∧ ∃ Q ∈ T, PowerAt T μ Q ∧ HasInjectionIn T κ P ∧
+  ∃ w ∈ T, w = ZFSet.omega ∧ ∃ P ∈ T, PowerAt T w P ∧ ∃ a ∈ T, PureFormula.AlephAt T w a ∧
+    ∃ μ ∈ T, a ⊆ μ ∧ ∃ κ ∈ T, PureFormula.AlephAt T μ κ ∧ ∃ Q ∈ T, PowerAt T μ Q ∧ HasInjectionIn T
+      κ P ∧
       HasInjectionIn T Q κ ∧
     ∃ S ∈ T, ∃ Θ ∈ T, ∃ O ∈ T, ∃ C ∈ T, ∃ D ∈ T, ∃ E ∈ T, ∃ Y ∈ T, ∃ L ∈ T, ∃ B ∈ T,
       IsReadings T w P μ κ S Θ O C D E Y L B
 
 private theorem expandedC_def : PureFormula fun (T : Set ZFSet.{u}) _ ↦ ExpandedC T :=
-  .ex ((isOmega 0).toPureFormula.and (.ex ((power_def 1 0).and (.ex ((aleph_def 2 0).and
-    (.ex ((subset 1 0).toPureFormula.and (.ex ((aleph_def 1 0).and (.ex ((power_def 2 0).and
+  .ex ((isOmega 0).toPureFormula.and (.ex ((power_def 1 0).and (.ex ((PureFormula.alephAt 2 0).and
+    (.ex ((subset 1 0).toPureFormula.and (.ex ((PureFormula.alephAt 1 0).and (.ex ((power_def 2
+      0).and
       ((hasInjection_def 1 4).and ((hasInjection_def 0 1).and
         (.ex (.ex (.ex (.ex (.ex (.ex (.ex (.ex (.ex (isReadings_def 14 13 11 10 8 7 6 5 4 3 2 1
           0)))))))))))))))))))))))

@@ -44,7 +44,7 @@ theorem ancestor (hb : β ∈ aleph1In V) (ha : α ∈ aleph1In V) (hl : l ∈ Z
     (hex : nameOf L α k = ZFSet.pair x n) (hxy : x ⊆ y) : down π β α l = k := by
   have hs : α ⊆ β := by
     rw [← H.dom_eq ha hk hex, ← H.dom_eq hb hl hey]
-    exact dom_subset_of_subset hxy
+    exact finSeqs_subset_dom_of_subset hxy
   obtain ⟨u, -, v, -, m, -, hu, hv, huv⟩ := (H.connects _ hb _ ha hs).2 _ hl
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (hv.symm.trans hey)
   have hh := H.down_mem hb ha hs hl
@@ -83,7 +83,7 @@ theorem compat (hp : p ∈ (order H.levels).P) (hq : q ∈ (order H.levels).P)
     (order H.levels).Compat p q := by
   have hs : α ⊆ β := by
     rw [← H.dom_eq ha hk hex, ← H.dom_eq hb hl hey]
-    exact dom_subset_of_subset hxy
+    exact finSeqs_subset_dom_of_subset hxy
   have hd := H.ancestor hb ha hl hk hy hey hex hxy
   have ht := mem_cones H.levels ha hk
   exact ⟨_, mem_cones H.levels hb hl,
@@ -91,6 +91,5 @@ theorem compat (hp : p ∈ (order H.levels).P) (hq : q ∈ (order H.levels).P)
     cone_le H.levels hq hl'⟩
 
 end Numbered
-
 
 end TopologyByExample.Forcing.CaptureBranch

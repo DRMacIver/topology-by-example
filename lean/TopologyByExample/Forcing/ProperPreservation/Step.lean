@@ -140,7 +140,7 @@ theorem exists_nclosed (hβ : β ∈ V) (hX : X ∈ V) (hD : D ∈ V) (hB : B �
   exact ⟨hT₁ θ N hm n₁, hT₂ θ N hm n₂, hT₃ θ N hm n₃, hT₄ θ N hm n₄⟩
 
 /-- Use one name where the width is above `j` and the other elsewhere. -/
-private theorem exists_mixture {j Z₁ Z₂ : ZFSet.{u}} (hX : X ∈ V) (hρ : ρ ∈ V) (hj : j ∈ V)
+theorem exists_mixture {j Z₁ Z₂ : ZFSet.{u}} (hX : X ∈ V) (hρ : ρ ∈ V) (hj : j ∈ V)
     (h₁ : Named R X ρ B Z₁) (h₂ : Named R X ρ B Z₂) :
     ∃ Z, Named R X ρ B Z ∧ ∀ n ∈ ZFSet.omega.{u}, ∀ a,
       (Thr ρ j n → (ZFSet.pair n a ∈ Z ↔ ZFSet.pair n a ∈ Z₁)) ∧

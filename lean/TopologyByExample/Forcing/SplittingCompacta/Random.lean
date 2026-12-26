@@ -113,7 +113,7 @@ private theorem exists_nullCode_const {A b : ZFSet.{u}} (hA : A ∈ M)
   obtain ⟨j, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega (m + 2)) hj)
   obtain rfl := (isFunction_of_isFunc hπi.1).2 _ _ _ hja (hp m j)
   have hxb := hN' _ (hpA m j) (zfNat_mem_iff.mpr (hlate j))
-  have h01 : (∅ : ZFSet.{u}) ≠ zfNat 1 := zfNat_zero_ne_one
+  have h01 : (∅ : ZFSet.{u}) ≠ zfNat 1 := zfNat_zero_ne_zfNat_one
   rcases hdiff with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
   · have e1 := (isFunction_of_isFunc hxF).2 _ _ _ (mem_restrict.mp h1).1 hxb
     have e2 := ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp h2).2
@@ -287,7 +287,7 @@ private theorem pair_one_mem_rndReal (hκ : κ ∈ M.carrier) (hωκ : ZFSet.ome
   · rintro ⟨_, n', _, ⟨h, h'⟩ | ⟨h, _⟩⟩
     · obtain ⟨rfl, _⟩ := ZFSet.pair_inj.mp h
       exact (ZFSet.mem_sep.mp h').2
-    · exact (zfNat_zero_ne_one (ZFSet.pair_inj.mp h).2.symm).elim
+    · exact (zfNat_zero_ne_zfNat_one (ZFSet.pair_inj.mp h).2.symm).elim
   · exact fun h ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨hn, zfNat_mem_iff.mpr (by omega)⟩, n, hn,
       .inl ⟨rfl, ZFSet.mem_sep.mpr ⟨hn, h⟩⟩⟩
 
@@ -414,7 +414,6 @@ theorem randomPoset_supportedSplittingIn (hκ : κ ∈ M.carrier) (hωκ : ZFSet
       (powersetIn (M.extend _ hG).carrier ZFSet.omega) κ) :
     SupportedSplittingIn (M.extend _ hG).carrier :=
   (randomPoset_splittingOver M hκ hωκ hπ hπi hπω hG hc).supportedSplittingIn
-
 
 /-- For an uncountable cardinal `κ` there are coordinates for the digits which avoid `ω`. -/
 private theorem exists_digits {M : Set ZFSet.{u}} [TransitiveModel M] {κ : ZFSet.{u}} (hκ : κ ∈ M)

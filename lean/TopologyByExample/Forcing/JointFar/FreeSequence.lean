@@ -44,14 +44,6 @@ open TransitiveModel TreePoset
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {E Z k B : ZFSet.{u}}
 variable {R p t z α β ξ : ZFSet.{u}}
 
-private theorem exists_common (hα : α ∈ aleph1In V) (hβ : β ∈ aleph1In V) :
-    ∃ γ ∈ aleph1In V, α ⊆ γ ∧ β ⊆ γ := by
-  have ho := isOrdinal_aleph1In (M := V)
-  rcases ZFSet.IsOrdinal.mem_trichotomous (ho.mem hα) (ho.mem hβ) with h | rfl | h
-  · exact ⟨β, hβ, (ho.mem hβ).isTransitive _ h, fun _ h ↦ h⟩
-  · exact ⟨α, hα, fun _ h ↦ h, fun _ h ↦ h⟩
-  · exact ⟨α, hα, fun _ h ↦ h, (ho.mem hα).isTransitive _ h⟩
-
 namespace Tame
 
 variable (T : Tame V E Z k B)
@@ -148,9 +140,9 @@ theorem exists_extend (hp : p ∈ jconds V E Z k B) (hβ : β ∈ aleph1In V) :
     rw [snd_pair]
     exact ⟨α, hα, W, hW, h2, (T.setting R hR).in_of_inside hW ⟨F, hF, (hzi F hF).mp hFz, hFW⟩, h3⟩
   obtain ⟨γ₀, hγ₀, hγs⟩ := T.exists_all_not_in h5 h6 h7
-  obtain ⟨β₁, hβ₁, hαβ, hpβ⟩ := exists_common hα h3
-  obtain ⟨β₂, hβ₂, h12, hββ⟩ := exists_common hβ₁ hβ
-  obtain ⟨β₃, hβ₃, h23, hγ3⟩ := exists_common hβ₂ hγ₀
+  obtain ⟨β₁, hβ₁, hαβ, hpβ⟩ := exists_max hα h3
+  obtain ⟨β₂, hβ₂, h12, hββ⟩ := exists_max hβ₁ hβ
+  obtain ⟨β₃, hβ₃, h23, hγ3⟩ := exists_max hβ₂ hγ₀
   obtain ⟨y, hy, hyB⟩ := S₀.exists_in (S₀.seq_reals hβ₃) (S₀.seq_infinite hβ₃)
   have hyl {γ} (hγ : γ ∈ aleph1In V) (h : γ ⊆ β₃) : In k y (apply B γ) :=
     T.up hyB (T.seq_reals hγ) (T.seq_le hβ₃ h hγ)
@@ -168,7 +160,7 @@ theorem exists_extend (hp : p ∈ jconds V E Z k B) (hβ : β ∈ aleph1In V) :
       obtain ⟨R, hR, t, -, z, -, rfl⟩ := exists_of_mem_marks (hM2 hm)
       obtain ⟨W, hW, hi, b, hb, hWb, γ, hγ, h⟩ := T.exists_apart_in hR hy
       exact ⟨γ, hγ, W, hW, b, hb, by rwa [fst_pair], hi, h⟩
-  obtain ⟨β₄, hβ₄, h34, hδ4⟩ := exists_common hβ₃ hδ
+  obtain ⟨β₄, hβ₄, h34, hδ4⟩ := exists_max hβ₃ hδ
   have hp4 : ht p ⊆ β₄ := fun _ h ↦ h34 (h23 (h12 (hpβ h)))
   -- the restricted promises
   have hres : Definable2 V fun g x ↦ x = ZFSet.pair (fst g)
@@ -253,7 +245,7 @@ theorem exists_mark (hR : R ∈ E) (hp : p ∈ jconds V E Z k B) :
     (M := {ZFSet.pair R (ZFSet.pair (sup p) z)}) (Φ := ∅) ((mem_ctbl T.marks_mem).mpr
       ⟨singleton_mem hmV, fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hm,
         isCountableIn_singleton hmV⟩) ((mem_ctbl T.jproms_mem).mpr
-          ⟨empty_mem V, ZFSet.empty_subset _, empty_countable⟩) fun m hm ↦ by
+          ⟨empty_mem V, ZFSet.empty_subset _, isCountableIn_empty⟩) fun m hm ↦ by
       obtain rfl := ZFSet.mem_singleton.mp hm
       rw [fst_pair, snd_pair, fst_pair]
       exact ⟨∅, mem_reals.mpr ⟨empty_mem V, ZFSet.empty_subset _⟩, _, omega_reals, S.far_empty,
@@ -361,8 +353,8 @@ theorem Tame.hasFreeSequenceOver {N : CTM.{u}} (T : Tame N.carrier E Z k B)
       (.eq' (.var 1) (defTerm_ht (defTerm_fst (defTerm_apply hrL (.var 0))))) fun v h ↦
         ⟨_, hω.symm ▸ hht (hgm.mp (hv h).1), rfl⟩
     rw [hω] at hβ'
-    obtain ⟨δ', hδ', hβδ', hpδ'⟩ := exists_common hβ' (hht hp)
-    obtain ⟨δ, hδ, hδδ, hγδ⟩ := exists_common hδ' hγ₀
+    obtain ⟨δ', hδ', hβδ', hpδ'⟩ := exists_max hβ' (hht hp)
+    obtain ⟨δ, hδ, hδδ, hγδ⟩ := exists_max hδ' hγ₀
     have hβδ := hβδ'.trans hδδ
     have hpδ := hpδ'.trans hδδ
     obtain ⟨q, hq, -, -, y, hy, hyB⟩ := hdense hδ

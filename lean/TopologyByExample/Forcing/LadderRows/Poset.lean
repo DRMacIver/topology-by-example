@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 public import TopologyByExample.Forcing.LadderRows.Extend
+import TopologyByExample.Forcing.Examples.OCADefs
 
 /-!
 # The forcing poset uniformising a ladder system
@@ -47,16 +48,6 @@ def conds : ZFSet.{u} := ZFSet.sep (Cond V x) (powersetIn V (cells V))
 
 variable {V x}
 
-/-- The first component of a pair in the model is in the model. -/
-theorem fst_mem_of_pair_mem {a b : ZFSet.{u}} (h : ZFSet.pair a b ∈ V) : a ∈ V :=
-  trans (trans h (by simp [ZFSet.pair] : ({a} : ZFSet.{u}) ∈ ZFSet.pair a b))
-    (ZFSet.mem_singleton.mpr rfl)
-
-/-- The second component of a pair in the model is in the model. -/
-theorem snd_mem_of_pair_mem {a b : ZFSet.{u}} (h : ZFSet.pair a b ∈ V) : b ∈ V :=
-  trans (trans h (by simp [ZFSet.pair] : ({a, b} : ZFSet.{u}) ∈ ZFSet.pair a b))
-    (ZFSet.mem_pair.mpr (.inr rfl))
-
 /-- A set is countable if its elements are determined by elements of a countable set. -/
 theorem countable_of_rel {I B : ZFSet.{u}} (hI : I ∈ V) (hc : IsCountableIn V I) (hB : B ∈ V)
     {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 V R) (h : ∀ b ∈ B, ∃ i ∈ I, R b i)
@@ -76,7 +67,7 @@ theorem Good.subset_cells {w : ZFSet.{u}} (h : Good (aleph1In V) w L p) (hp : p 
     p ⊆ cells V := fun t ht ↦ by
   obtain ⟨f, c, rfl, hf, y, hy, k, hk, rfl⟩ := h.sub t ht
   refine ZFSet.pair_mem_prod.mpr ⟨(mem_powersetIn (prod_mem (prod_mem aleph1In_mem omega_mem)
-    omega_mem)).mpr ⟨(fst_mem_of_pair_mem (trans hp ht)), fun z hz ↦ ?_⟩,
+    omega_mem)).mpr ⟨(oca_fst_mem_of_pair_mem (trans hp ht)), fun z hz ↦ ?_⟩,
       ZFSet.pair_mem_prod.mpr ⟨hy, hk⟩⟩
   obtain ⟨d, hd, n, hn, k, hk, rfl⟩ := hf.sub z hz
   exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hd, hn⟩, hk⟩
@@ -184,7 +175,7 @@ theorem System.mem_conds : p ∈ conds V (param (aleph1In V) E L) ↔
   · exact ⟨⟨fun t ht ↦ (ZFSet.notMem_empty _ ht).elim,
       fun _ _ _ _ _ _ _ h ↦ (ZFSet.notMem_empty _ h).elim,
       fun _ _ _ h ↦ (ZFSet.notMem_empty _ h).elim,
-      fun _ _ _ ⟨_, _, _, _, h⟩ ↦ (ZFSet.notMem_empty _ h).elim⟩, TreePoset.empty_countable⟩
+      fun _ _ _ ⟨_, _, _, _, h⟩ ↦ (ZFSet.notMem_empty _ h).elim⟩, isCountableIn_empty⟩
   · obtain ⟨-, he⟩ := ZFSet.pair_inj.mp he
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact ⟨h, hc⟩
@@ -195,7 +186,7 @@ theorem System.exists_cell (hp : p ∈ conds V (param (aleph1In V) E L)) {t : ZF
       k ∈ ZFSet.omega := by
   obtain ⟨hpV, hg, -⟩ := S.mem_conds.mp hp
   obtain ⟨f, c, rfl, hf, y, hy, k, hk, rfl⟩ := hg.sub t ht
-  exact ⟨f, y, k, rfl, fst_mem_of_pair_mem (trans hpV ht), hf, hy, hk⟩
+  exact ⟨f, y, k, rfl, oca_fst_mem_of_pair_mem (trans hpV ht), hf, hy, hk⟩
 
 /-- The functions of a condition are defined below one countable ordinal. -/
 theorem System.exists_height (hp : p ∈ conds V (param (aleph1In V) E L)) :
@@ -219,7 +210,7 @@ theorem System.exists_colours (hp : p ∈ conds V (param (aleph1In V) E L)) :
   have hdc : IsCountableIn V (dom p) := countable_of_rel hpV hc (dom_mem hpV) hR
     (fun f hf ↦ by
       obtain ⟨c, h⟩ := mem_dom.mp hf
-      exact ⟨_, h, c, snd_mem_of_pair_mem (trans hpV h), rfl⟩)
+      exact ⟨_, h, c, oca_snd_mem_of_pair_mem (trans hpV h), rfl⟩)
     fun f _ f' _ t _ ⟨_, _, h⟩ ⟨_, _, h'⟩ ↦ (ZFSet.pair_inj.mp (h.symm.trans h')).1
   refine ⟨dom p, dom_mem hpV, hdc, fun f hf ↦ ?_, fun f ↦ ?_⟩
   · obtain ⟨c, hc⟩ := mem_dom.mp hf

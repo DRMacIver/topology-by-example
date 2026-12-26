@@ -39,7 +39,7 @@ theorem Condition.record (h : Condition P A a F) (hz : Promise P A Z)
   obtain ⟨γ, hγ, hαγ, hβγ⟩ := exists_max hα hβ
   refine ⟨⟨h.within, h.apart, fun c hc ↦ ?_, γ, hγ, hl.raise hαγ, fun W hw ↦ ?_⟩,
     h.marks, h.nodes, h.small, insert_mem hz.mem h.family, fun W hw ↦ ?_,
-    insert_countable hz.mem h.family h.countable⟩
+    isCountableIn_insert hz.mem h.family h.countable⟩
   · obtain ⟨W, hw, hh⟩ := h.watches _ hc
     exact ⟨_, ZFSet.mem_insert_of_mem _ hw, hh⟩
   · rcases ZFSet.mem_insert_iff.mp hw with rfl | hw

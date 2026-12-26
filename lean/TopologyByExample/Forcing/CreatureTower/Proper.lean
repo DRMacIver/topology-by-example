@@ -27,6 +27,7 @@ universe u
 namespace TopologyByExample.Forcing.CreatureTower
 
 open TransitiveModel Mathias PPointLimit
+open LaverHitting (definable2_predense)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {H K s t v A B D X Y f p q r k m θ : ZFSet.{u}}
 
@@ -40,15 +41,6 @@ structure Closed (V : Set ZFSet.{u}) (H K : ZFSet.{u}) : Prop where
   beyond : ∀ X ∈ H, X ∈ K → ∀ n ∈ ZFSet.omega, beyond n X ∈ K
   /-- The infinite part of a condition in the submodel belongs to the submodel. -/
   part : ∀ s A, HCond V H s A → code s A ∈ K → A ∈ K
-
-/-- Predensity is a definable relation. -/
-theorem definable_predense (P : ForcingPoset V) : Definable2 V (IsPredenseBelow P) := by
-  have hP := P.P_mem
-  have hle := definable_le P
-  have h : Definable2 V (fun D q ↦ ∀ r ∈ P.P, P.Le r q →
-      ∃ a ∈ D, ∃ w ∈ P.P, P.Le w r ∧ P.Le w a) := by
-    zfdef [hle]
-  exact h.of_iff fun ρ _ ↦ ⟨fun h r hr ↦ h r hr.mem_left hr, fun h r _ hr ↦ h r hr⟩
 
 /-- Submodels with a suitable parameter are closed. -/
 theorem exists_closed (hH : Coideal V H) :
@@ -135,7 +127,7 @@ theorem towerPoset_isProper (hH : Coideal V H) : IsProperIn V (towerPoset hH) :=
   have hF : finSeqs ZFSet.omega.{u} ∈ V := finSeqs_mem_of_mem omega_mem
   have hHV := hH.mem
   have hW : powersetIn V P.P ∈ V := powersetIn_mem hP
-  have hpre := definable_predense P
+  have hpre := definable2_predense P
   have hco := definable1_isCountableIn (M := V)
   obtain ⟨c, hc, hclc⟩ := exists_closed hH
   obtain ⟨T₁, h₁, hT₁⟩ := code_sections (V := V) (domains := [powersetIn V P.P, H,

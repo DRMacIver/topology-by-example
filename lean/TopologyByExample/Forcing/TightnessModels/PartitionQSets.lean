@@ -17,6 +17,7 @@ import TopologyByExample.Forcing.PartitionTight.Wide
 import TopologyByExample.Forcing.TightnessModels.IterateLines
 import all TopologyByExample.Forcing.JointProfiles.QSets
 import all TopologyByExample.Forcing.PartitionQSet.Realised
+import TopologyByExample.Forcing.BoundedQSet.Realised
 
 /-!
 # Uniformising towers with an uncountable `Q`-set and a partition into closed sets
@@ -68,7 +69,7 @@ theorem exists_qSet_partition_uniformisingTower (n sh : Bool) : ∃ N : CTM.{u},
       (n = false → SuppliesSlalom W) ∧ (n = true → Supplies W MakesMeagre) := by
     cases n
     · obtain ⟨a, ha, ha0⟩ := PartitionQSet.exists_constant M
-      exact ⟨_, PartitionQSet.isBackdrop_spec D ha, supplies_task_preservesSouslin D ha,
+      exact ⟨_, isBackdrop_spec D ha, supplies_task_preservesSouslin D ha,
         PartitionQSet.supplies_codes_preservesLines D ha L.params ha0,
         fun _ ↦ supplies_task_slalom D ha, fun h ↦ (Bool.false_ne_true h).elim⟩
     · exact ⟨_, isBackdrop_wide M, supplies_wide_preservesSouslin M _ _,

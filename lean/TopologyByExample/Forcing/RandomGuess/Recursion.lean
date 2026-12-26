@@ -11,6 +11,7 @@ import TopologyByExample.Forcing.BoundedQSet.Ground
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Recursion on the countable ordinals for sets of natural numbers
@@ -57,11 +58,11 @@ private theorem isRowOf_iff {π : ZFSet.{u}} (hπ : ∀ a b c : ℕ,
   · intro h
     ext m
     have := h _ (zfNat_mem_omega m)
-    simp only [exists_nat, hπ, zfNat_mem_natSet, exists_eq_left] at this
+    simp only [exists_mem_omega, hπ, zfNat_mem_natSet, exists_eq_left] at this
     exact this.symm
   · rintro rfl m hm
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
-    simp only [exists_nat, hπ, zfNat_mem_natSet, exists_eq_left]
+    simp only [exists_mem_omega, hπ, zfNat_mem_natSet, exists_eq_left]
     exact Iff.rfl
 
 /-- There is a set which has all given sets among its rows. -/
@@ -101,7 +102,7 @@ private theorem exists_rows {P ι α r : ZFSet.{u}} (hP : P = powersetIn V ZFSet
       ((i = 0 ∧ ∃ u ∈ P, ZFSet.pair β u ∈ r ∧ zfNat m ∈ u) ∨
        (i = 1 ∧ ∃ u ∈ P, ZFSet.pair u β ∈ ι ∧ zfNat m ∈ u)) := by
     change E (zfNat (Nat.pair (Nat.pair i n) m)) ↔ _
-    simp only [E, exists_nat, CreatureQSet.Width.pair_iff h0, CreatureQSet.Width.pair_iff h1,
+    simp only [E, exists_mem_omega, CreatureQSet.Width.pair_iff h0, CreatureQSet.Width.pair_iff h1,
       CreatureQSet.Width.pair_iff h2, Nat.unpair_pair, exists_eq_left, exists_and_left,
       eq_comm (a := i)]
   refine ⟨G, mem_reals (P := E) (by unfold E; zfdef) fun n ↦ Iff.rfl, fun β hβ S hS ↦ ?_,

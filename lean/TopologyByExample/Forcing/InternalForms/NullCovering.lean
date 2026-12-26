@@ -36,6 +36,7 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel
+open MillerBridge (R U)
 
 /-- The set `F` is a sparse family in the model `M`, a code for a null set: it consists of pairs of
 a natural number and a set of natural numbers and, for each `m`, some set which contains all pairs
@@ -155,8 +156,6 @@ def UniverseCode.prod {α β : Type} {X Y : ZFSet.{0}} (c : UniverseCode α X)
     · rintro ⟨p, rfl⟩
       exact ⟨_, c.mem _, _, d.mem _, rfl⟩
 
-private abbrev U := (univ : Set ZFSet.{0})
-private abbrev R := nat.pow
 private abbrev C := nat.prod R
 
 private theorem inter_eq (y : Set ℕ) (n : ℕ) : R.enc y ∩ nat.enc n = R.enc (y ∩ Iio n) := by

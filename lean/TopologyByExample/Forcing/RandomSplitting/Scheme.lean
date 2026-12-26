@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.RandomSplitting.Cover
 import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Examples.HigherSouslinGCH
 
 /-!
 # Spreads from partitions into closed sets
@@ -33,9 +34,6 @@ namespace TopologyByExample.Forcing.PartitionForcing
 open TransitiveModel
 
 variable {K : Set ZFSet.{u}} [TransitiveModel K]
-
-private theorem snoc_mem_model {s k : ZFSet.{u}} (hs : s ∈ K) (hk : k ∈ K) : snoc s k ∈ K :=
-  insert_mem (pair_mem (dom_mem hs) hk) hs
 
 private theorem definable_snoc : Definable3 K fun y s k ↦ y = snoc s k :=
   ((PureDelta0.isSnoc.{u} 1 2 0).toDefinable3 (M := K) [] (by simp)).of_iff fun _ _ ↦ Iff.rfl
@@ -68,7 +66,7 @@ private theorem exists_tree_recursion {S a : ZFSet.{u}} (hS : S ∈ K) (ha : a �
   have hQ : Definable3 K Q := by
     dsimp only [Q]
     zfdef [hR, hsn]
-    exact fun _ ha _ hb ↦ snoc_mem_model ha hb
+    exact fun _ ha _ hb ↦ extBin_mem ha hb
   let f₀ := ZFSet.prod rndBinSeqs.{u} {a}
   have hf₀ : f₀ ∈ funsIn K rndBinSeqs.{u} S := by
     refine (mem_funsIn hB hS).mpr ⟨prod_mem hB (singleton_mem haK), fun z hz ↦ ?_, fun t ht ↦
@@ -212,7 +210,7 @@ private theorem node_induction {s t : ZFSet.{u}} (hs : s ∈ rndBinSeqs.{u})
         rintro rfl
         have := zfNat_injective (hm.symm.trans hn)
         omega
-      obtain ⟨-, h1⟩ := snoc_apply_subset_of_ssubset (node_fin hw) (node_fin ht) hwt hne
+      obtain ⟨-, h1⟩ := exists_snoc_subset_of_ssubset (node_fin hw) (node_fin ht) hwt hne
       have hb := (ZFSet.pair_mem_prod.mp (hnf.1 (h1 (mem_snoc.mpr (.inl rfl))))).2
       refine ih _ (snoc_mem_rndBinSeqs hw hb) (fun _ h ↦ subset_snoc _ _ (hsw h)) h1 (m + 1) ?_
         (by omega) (h w hw hsw _ hb h1 hQ)
@@ -238,7 +236,7 @@ theorem spikes_mem : spikes.{u} ∈ K := by
   have h1 : zfNat.{u} 1 ∈ K := trans omega_mem (zfNat_mem_omega 1)
   refine pairSep_mem ?_ hB hB
   zfdef [hsn]
-  exact fun _ ha _ hb ↦ snoc_mem_model ha hb
+  exact fun _ ha _ hb ↦ extBin_mem ha hb
 
 private theorem mem_spikes {s t : ZFSet.{u}} (h : ZFSet.pair s t ∈ spikes.{u}) :
     ∃ v ∈ rndBinSeqs.{u}, s ⊆ v ∧ t = snoc v (zfNat 1) ∧

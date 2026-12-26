@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.GchRegularBounds
 public import TopologyByExample.Forcing.Layer024
+import TopologyByExample.Forcing.Proper.Laver
 
 /-!
 # `TopologyByExample.Forcing.Layer025`
@@ -82,15 +83,6 @@ theorem hasInjectionIn_addOmega1Poset_of_gch_regular (hGCH : GCHIn M) {κ : ZFSe
   obtain ⟨x, _, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hsub hz)
   exact ZFSet.pair_mem_prod.mpr ⟨mem_dom.mpr ⟨y, hz⟩, hy⟩
 
-private theorem definable2_imageSet : Definable2 M (fun f S => S = ran f) := by
-  have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      (∀ z ∈ ρ 1, z ∈ ran (ρ 0)) ∧ (∀ z ∈ ran (ρ 0), z ∈ ρ 1)) :=
-    (PureDelta0.ball 1 (PureDelta0.mem_ran 0 1)).and
-      (PureDelta0.ball_ran 0 (PureDelta0.mem 0 2))
-  refine (hRaw.toDefinablePred (M := M)).of_iff fun _ _ => ?_
-  exact ⟨fun ⟨h, h'⟩ => ZFSet.ext fun z => ⟨h z, h' z⟩,
-    fun h => h ▸ ⟨fun _ hz => hz, fun _ hz => hz⟩⟩
-
 /-- Under GCH an ℵ₂-cc poset of size at most a regular cardinal κ greater
 than ℵ₁ has at most κ antichains. -/
 theorem hasInjectionIn_antichains_of_aleph2CC (hGCH : GCHIn M) {κ : ZFSet.{u}}
@@ -102,7 +94,7 @@ theorem hasInjectionIn_antichains_of_aleph2CC (hGCH : GCHIn M) {κ : ZFSet.{u}}
   have hF := TransitiveModel.funsIn_mem h1 P.P_mem
   have hFκ := hasInjectionIn_funsIn_of_gch_regular hGCH hκM hReg hωκ h₁κ P.P_mem hP
   obtain ⟨R, hRM, hFn, hDom, hApp⟩ := mkFuncIn_mem hF
-    (fun f hf => ran_mem (TransitiveModel.trans hF hf)) definable2_imageSet
+    (fun f hf => ran_mem (TransitiveModel.trans hF hf)) definable2_rangeMap
   have hSurj : HasSurjectionIn M (TransitiveModel.funsIn M (aleph1In M) P.P) (ran R) := by
     rw [← hDom]
     refine ⟨R, hRM, hFn.isFunc_dom_ran, fun S hS => ?_⟩
@@ -402,13 +394,9 @@ theorem apply_eq_of_subset {p q a : ZFSet.{u}} (hp : IsFunction p) (hq : IsFunct
     (hpq : p ⊆ q) (ha : a ∈ dom p) : apply q a = apply p a :=
   apply_eq_of_mem hq (hpq (pair_apply_mem hp ha))
 
-theorem dom_subset_of_subset {p q : ZFSet.{u}} (hpq : p ⊆ q) : dom p ⊆ dom q := fun a ha => by
-  obtain ⟨b, hb⟩ := mem_dom.mp ha
-  exact mem_dom.mpr ⟨b, hpq hb⟩
-
 theorem IsSqCond.top_subset_of_subset {p q : ZFSet.{u}} (hp : IsSqCond M p) (hq : IsSqCond M q)
     (hpq : p ⊆ q) : sqTop p ⊆ sqTop q := by
-  have h1 : sqTop p ∈ dom q := dom_subset_of_subset hpq (hp.mem_dom_iff.mpr (Or.inl rfl))
+  have h1 : sqTop p ∈ dom q := finSeqs_subset_dom_of_subset hpq (hp.mem_dom_iff.mpr (Or.inl rfl))
   rcases hq.mem_dom_iff.mp h1 with h | h
   · rw [h]
   · exact hq.isOrdinal_top.subset_of_mem h

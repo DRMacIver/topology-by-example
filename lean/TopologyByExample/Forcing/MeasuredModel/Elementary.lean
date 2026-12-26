@@ -41,10 +41,10 @@ theorem isNGenericIn_mono (h : IsNGenericIn M.carrier P N q) (hr : P.Le r q) :
   ⟨hr.mem_left, fun D hD hs hd v hv ↦ h.2 D hD hs hd v (hv.trans hr)⟩
 
 /-- The set `X` consists of `p` and the elements of `a`. -/
-private def IsInsert (p a X : ZFSet.{u}) : Prop :=
+@[expose] def IsInsert (p a X : ZFSet.{u}) : Prop :=
   p ∈ X ∧ (∀ y ∈ a, y ∈ X) ∧ ∀ y ∈ X, y = p ∨ y ∈ a
 
-private theorem isInsert_iff {p a X : ZFSet.{u}} : IsInsert p a X ↔ X = insert p a := by
+theorem isInsert_iff {p a X : ZFSet.{u}} : IsInsert p a X ↔ X = insert p a := by
   constructor
   · rintro ⟨h1, h2, h3⟩
     ext y

@@ -213,7 +213,7 @@ private theorem JointSetting.exists_family_model (S : JointSetting V E Z k B)
       (R := fun n O ↦ ZFSet.pair n O ∈ g) (by zfdef) fun n hn ↦ ?_
     rcases ZFSet.eq_empty_or_nonempty (ZFSet.sep (fun O ↦ ZFSet.pair n O ∈ g) (reals V)) with
       h | ⟨O, hO⟩
-    · exact h ▸ empty_countable
+    · exact h ▸ isCountableIn_empty
     · obtain ⟨hO, h⟩ := ZFSet.mem_sep.mp hO
       have hs := isCountableIn_singleton (trans hP hO)
       have he : ZFSet.sep (fun O ↦ ZFSet.pair n O ∈ g) (reals V) = {O} := by

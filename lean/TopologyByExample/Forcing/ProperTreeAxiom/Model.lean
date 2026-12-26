@@ -13,6 +13,7 @@ public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 import TopologyByExample.Forcing.Proper.Basic
 import TopologyByExample.Forcing.RandomExtension.Borel
 import all TopologyByExample.Forcing.Examples.SuslinNSVModel
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 
 /-!
 # The model of the proper forcing axiom for a coherent Souslin tree

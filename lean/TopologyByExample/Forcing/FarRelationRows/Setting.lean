@@ -137,16 +137,6 @@ theorem inter_infinite_mono (h : IsInfiniteSubOmega (A ∩ C)) (hs : A ⊆ A')
     let ⟨n, hn, h⟩ := h.2 N hN
     ⟨n, ZFSet.mem_inter.mpr ⟨hs (ZFSet.mem_inter.mp hn).1, (ZFSet.mem_inter.mp hn).2⟩, h⟩⟩
 
-/-- A common bound for two natural numbers. -/
-theorem omega_max {m n : ZFSet.{u}} (hm : m ∈ ZFSet.omega) (hn : n ∈ ZFSet.omega) :
-    ∃ N ∈ ZFSet.omega, ∀ x ∈ ZFSet.omega, N ∈ x → m ∈ x ∧ n ∈ x := by
-  have ht {x : ZFSet.{u}} (hx : x ∈ ZFSet.omega) := (isOrdinal_omega.mem hx).isTransitive
-  rcases ZFSet.IsOrdinal.mem_trichotomous (isOrdinal_omega.mem hm)
-    (isOrdinal_omega.mem hn) with h | rfl | h
-  · exact ⟨n, hn, fun x hx hnx ↦ ⟨ht hx _ hnx h, hnx⟩⟩
-  · exact ⟨m, hm, fun x _ h ↦ ⟨h, h⟩⟩
-  · exact ⟨m, hm, fun x hx hmx ↦ ⟨hmx, ht hx _ hmx h⟩⟩
-
 /-- If `A` is not almost contained in `W`, then `A \ W` is infinite. -/
 theorem infinite_of_not_almostSubset (hA : A ⊆ ZFSet.omega) (h : ¬ AlmostSubset A W) :
     IsInfiniteSubOmega (A ∩ co W) := by

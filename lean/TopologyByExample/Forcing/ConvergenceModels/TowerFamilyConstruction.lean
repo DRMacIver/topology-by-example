@@ -40,9 +40,6 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {κ : ZFSet.{u}}
 private theorem definable_infinite : Definable1 M IsInfiniteSubOmega := by
   unfold IsInfiniteSubOmega; zfdef
 
-private theorem definable_almostSubset : Definable2 M AlmostSubset := by
-  unfold AlmostSubset; zfdef
-
 /-- `y` is an infinite set almost included in all values in `P` of the function `r`. -/
 private def BelowAt (P r y : ZFSet.{u}) : Prop :=
   IsInfiniteSubOmega y ∧ ∀ β ∈ dom r, ∀ x ∈ P, ZFSet.pair β x ∈ r → AlmostSubset y x
@@ -78,7 +75,7 @@ private theorem exists_operators {I : ZFSet.{u}} (hI : I ∈ M) : ∃ Φ H K, Op
   obtain ⟨Φ, hΦ, hΦf, hΦ'⟩ := exists_selector_of_definable (M := M) hI hP
     (P := fun r y ↦ (∃ x ∈ powersetIn M ZFSet.omega, BelowAt (powersetIn M ZFSet.omega) r x) →
       BelowAt (powersetIn M ZFSet.omega) r y)
-    (by unfold BelowAt; zfdef [definable_infinite, definable_almostSubset]) fun r _ ↦ by
+    (by unfold BelowAt; zfdef [definable_infinite, definable2_almostSubset]) fun r _ ↦ by
       by_cases h : ∃ x ∈ powersetIn M ZFSet.omega, BelowAt (powersetIn M ZFSet.omega) r x
       · obtain ⟨x, hx, h⟩ := h
         exact ⟨x, hx, fun _ ↦ h⟩
@@ -126,16 +123,6 @@ private def Step (H K X α r y : ZFSet.{u}) : Prop :=
 /-- `z` is the sequence of halves along the branch `X`. -/
 private def Run (P H K κ X z : ZFSet.{u}) : Prop :=
   ZFSet.IsFunc κ P z ∧ ∀ α ∈ κ, ∃ y ∈ P, ZFSet.pair α y ∈ z ∧ Step H K X α (restrict z α) y
-
-private theorem restrict_restrict {f a b : ZFSet.{u}} (h : b ⊆ a) :
-    restrict (restrict f a) b = restrict f b := by
-  ext z
-  rw [mem_restrict, mem_restrict, mem_restrict]
-  constructor
-  · rintro ⟨⟨h₁, -⟩, h₂⟩
-    exact ⟨h₁, h₂⟩
-  · rintro ⟨h₁, x, hx, y, rfl⟩
-    exact ⟨⟨h₁, x, h hx, y, rfl⟩, x, hx, y, rfl⟩
 
 private theorem restrict_congr {A B f g a : ZFSet.{u}} (hf : ZFSet.IsFunc A B f)
     (hg : ZFSet.IsFunc A B g) (ha : a ⊆ A) (h : ∀ x ∈ a, apply f x = apply g x) :

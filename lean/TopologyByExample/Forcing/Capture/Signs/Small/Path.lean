@@ -165,7 +165,7 @@ theorem two (hd : Domain S) (k : ℕ) :
   have ha : k < f (a + 1) := Nat.find_spec h₀
   refine ⟨_, _, ha, ha.trans (h.follows (a + 1)).1, fun j hj he ↦ ?_⟩
   obtain ⟨n, hn⟩ := (h.keep_iff hd).mp he
-  obtain rfl := PartitionForcing.zfNat_injective hn
+  obtain rfl := zfNat_injective hn
   rcases (show a ≤ n from Nat.find_min' h₀ hj).eq_or_lt with he | hlt
   · exact .inl (congrArg (fun n ↦ f (n + 1)) he.symm)
   right

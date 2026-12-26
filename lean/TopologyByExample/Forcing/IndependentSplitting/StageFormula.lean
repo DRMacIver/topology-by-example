@@ -15,6 +15,7 @@ import all TopologyByExample.Forcing.HechlerIteration.Book
 import all TopologyByExample.Forcing.HechlerIteration.Poset
 import all TopologyByExample.Forcing.HechlerQSet.Poset
 import all TopologyByExample.Forcing.IndependentSplitting.Internal
+import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
 # The iterands of the iteration
@@ -37,6 +38,7 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel Forcing.Hechler CccPrecaliber
+open TopologyByExample.Forcing (rnd_pureDelta0_pairPairMem)
 
 variable {M : CTM.{u}} {N : Set ZFSet.{u}} [TransitiveModel N]
   {R g a s r h e d c U V α δ n : ZFSet.{u}}
@@ -146,7 +148,8 @@ private theorem eq_def (i j : ℕ) : PureFormula (fun (_ : Set ZFSet.{u}) ρ ↦
   (PureDelta0.eq i j).toPureFormula
 
 private theorem triple_def (i j k l : ℕ) : PureFormula (fun (_ : Set ZFSet.{u}) ρ ↦
-    ZFSet.pair (ZFSet.pair (ρ i) (ρ j)) (ρ k) ∈ ρ l) := (triple_mem i j k l).toPureFormula
+    ZFSet.pair (ZFSet.pair (ρ i) (ρ j)) (ρ k) ∈ ρ l) := (rnd_pureDelta0_pairPairMem i j k
+    l).toPureFormula
 
 /-- Prove that a formula built from the pieces is uniformly definable. -/
 local syntax "raw_terms" "[" term,* "]" : tactic

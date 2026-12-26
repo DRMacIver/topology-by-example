@@ -173,7 +173,7 @@ theorem exists_good_run (hA : A ∈ V) (hAc : A ⊆ conds V) (hδ : δ ∈ V) (h
   let T := insert ∅ (W ∪ 𝒴)
   have hU := union_mem hW h𝒴
   have hT : T ∈ V := insert_mem (empty_mem V) hU
-  have hTc := insert_countable (empty_mem V) hU (isCountableIn_union hW h𝒴 hWc h𝒴c)
+  have hTc := isCountableIn_insert (empty_mem V) hU (isCountableIn_union hW h𝒴 hWc h𝒴c)
   have hSd : Definable3 V (Step A W 𝒴 H) := by
     -- `C = 0`, `q = 1`, `B = 2`, `p = 3`, `w = 4`, `x = 5`, `y = 6`, `𝒴 = 7`
     have hR := PureDelta0.bex_pair 1 (.bex_pair 4 ((pureDelta0_condLe 1 3).and

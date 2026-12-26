@@ -115,14 +115,6 @@ private theorem empty_notMem_infs {V : Set ZFSet.{u}} [TransitiveModel V] : ∅ 
   fun h ↦ let ⟨n, hn, _⟩ := (mem_infs.mp h).2.2 _ ZFSet.omega_zero
     ZFSet.notMem_empty n hn
 
-private theorem isPicIn_infPoset {V : Set ZFSet.{u}} [TransitiveModel V] :
-    IsPicIn V (infPoset V) := by
-  refine isPicIn_of_countable (totallyProper_of_isCountablyClosedIn
-    infPoset_isCountablyClosed).isProperIn fun a ha ↦ ?_
-  have ha := infs_sub (show a ∈ infs V from ha)
-  exact subset_mem_heredCardLtIn_of_mem aleph1In_mem isCardinalIn_aleph1In (trans reals_mem ha)
-    (omega_mem_heredCardLtIn aleph1In_mem isCardinalIn_aleph1In omega_mem_aleph1In) (sub_omega ha)
-
 /-- **One poset for all relations of being far.** A model of the continuum hypothesis contains a
 totally proper poset with Shelah's isomorphism condition which adds free sequences of length `ω₁`
 for all splitting relations of being far. -/

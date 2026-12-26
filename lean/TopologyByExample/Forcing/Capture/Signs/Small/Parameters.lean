@@ -85,7 +85,7 @@ theorem basis_iff : BasisAt S B W v ↔ Basis S B W v := by
   · rintro ⟨h, he⟩
     refine ⟨mem_arrays.mp h, fun _ ht i j hij ↦ ?_,
       fun _ ht i ↦ (he _ ht).2 _ (zfNat_mem_omega i)⟩
-    exact PartitionForcing.zfNat_injective
+    exact zfNat_injective
       ((he _ ht).1 _ (zfNat_mem_omega i) _ (zfNat_mem_omega j) hij)
   intro h
   refine ⟨mem_arrays.mpr h.toArray, fun t ht ↦ ⟨?_, ?_⟩⟩

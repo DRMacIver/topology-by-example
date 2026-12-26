@@ -163,7 +163,7 @@ theorem IsBranch.isGeneric (hb : IsBranch K S b) : IsGeneric (b3SouslinTreePoset
   refine ⟨⟨hb.subset, ?_, fun p q hp hq h ↦ hb.down p hp q hq (hle.mp h).2.2, fun p q hp hq ↦ ?_⟩,
     fun D hD hd ↦ ?_⟩
   · obtain ⟨s, hs, -⟩ := hb.cofinal ∅ hz
-    exact hb.down s hs _ (b3_empty_mem_souslin_tree hT) (ZFSet.empty_subset s)
+    exact hb.down s hs _ (b2_empty_mem_souslinTree hT) (ZFSet.empty_subset s)
   · have hr {s} (h : s ∈ b) := (b3SouslinTreePoset S hS hT).le_refl s (hb.subset s h)
     rcases hb.chain p hp q hq with h | h
     · exact ⟨q, hq, hle.mpr ⟨hb.subset q hq, hb.subset p hp, h⟩, hr hq⟩

@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.IndependentSplitting.NewBranch
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.SouslinExtension.Basic
 import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # The covering property after a stage which adds new reals
@@ -33,6 +34,7 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel Forcing.Book CccPrecaliber
+open TopologyByExample.Forcing (mem_aleph1In_trans)
 
 variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
   {α β a s r d c e h h' δ n g : ZFSet.{u}}
@@ -275,7 +277,7 @@ theorem cohenStep_stationaryCoveringIn (hG : IsGeneric (B.poset B.index_top) G)
         have he {x : ZFSet.{u}} : (x ∩ δ) ∩ γ₀ = x ∩ γ₀ := by
           ext z
           simp only [ZFSet.mem_inter]
-          exact ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, mem_trans_aleph1 hδ h.2 hγδ⟩, h.2⟩⟩
+          exact ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, mem_aleph1In_trans hδ h.2 hγδ⟩, h.2⟩⟩
         rw [he, he] at hla
         exact hno a ((ZFSet.mem_insert_iff.mp ha).elim (· ▸ hb) (B.subset_of_mem hα' hb ·)) hla
       rw [isDataSet_dataSet δ hδ n hn, dataAt_iff hG B.index_top hα hlev, hbit d hd δ hδ n hn]

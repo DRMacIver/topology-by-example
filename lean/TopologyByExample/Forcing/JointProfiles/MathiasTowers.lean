@@ -13,6 +13,7 @@ import TopologyByExample.Forcing.Layer026
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PPoint.Chain
 import all TopologyByExample.Forcing.SouslinFree.Countable.Family
+import TopologyByExample.Forcing.Examples.HigherSouslinGCH
 
 /-!
 # Mathias forcing keeps towers
@@ -85,7 +86,7 @@ private theorem definable_into_successor (hτ : τ ∈ N) (hB : B ∈ N) (ht : t
   exact (definable_subst (g := fun ρ ↦ snoc t (ρ 0))
     (((PureDelta0.isSnoc 0 2 1).toDefinablePred.spec ht).of_iff fun _ _ ↦ by
       simp only [envCons_zero, envCons_succ])
-    (fun _ h ↦ snoc_mem' ht (h 0)) h1).of_iff fun _ _ ↦ Iff.rfl
+    (fun _ h ↦ extBin_mem ht (h 0)) h1).of_iff fun _ _ ↦ Iff.rfl
 
 /-- Below each condition with stem `t` and infinite part in `X`, arbitrarily large numbers outside
 `x` are put into the set named by `τ`. -/

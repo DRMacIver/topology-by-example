@@ -97,7 +97,7 @@ theorem exists_poset_approx_point (M : CTM.{u}) (poset : ForcingPoset M.carrier)
   have hNe := TransitiveModel.nonempty (M := M.carrier)
   have hxM := hTrans ha hx
   have hp₀M := hTrans poset.P_mem hp₀P
-  have hFPM := definable3_forcesPairMem_public poset hτM
+  have hFPM := definable3_forcesPairMem poset hτM
   have hFPMx : Definable2 M.carrier (fun q y =>
       ForcesMem poset q (opairName poset.one (check poset.one x) (check poset.one y)) τ) :=
     ((hFPM.reindex (fun | 0 => 1 | 1 => 0 | 2 => 2 | n => n)).spec hxM).of_iff fun _ _ => by
@@ -232,7 +232,7 @@ theorem exists_covering_lt_of_mem_heredCardLtIn (M : CTM.{u}) (poset : ForcingPo
   obtain ⟨p₀, hp₀G, hp₀F⟩ := (truth_lemma hG (ZFFormula.isFunc 0 1 2) hρM hρN).mp hReal
   have hp₀P : p₀ ∈ poset.P := hG.subset hp₀G
   have hp₀M : p₀ ∈ M.carrier := hTrans poset.P_mem hp₀P
-  have hFPM := definable3_forcesPairMem_public poset hτM
+  have hFPM := definable3_forcesPairMem poset hτM
   -- Define `S(x) = { y ∈ b | ∃ q ≤ p₀, q ⊩ (x̌, y̌) ∈ τ }` and collect `ℱ = { S(x) | x ∈ a } ∈ M`!
   let Sx (x : ZFSet.{u}) : ZFSet.{u} :=
     ZFSet.sep (fun y => ∃ q ∈ poset.P, poset.Le q p₀ ∧
@@ -13548,4 +13548,3 @@ theorem csIter_hasAleph2CC_of_ch {M : CTM.{u}} (spec : CSIterSpec M (aleph2In M.
 end ChainConditions
 
 end TopologyByExample.Forcing
-

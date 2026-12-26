@@ -3532,36 +3532,6 @@ end NSVGroundCombinatorics
 
 section NSVLemma22CCC
 
-/-- Definability of `q ⊩* (check x, check y) ∈ τ` in `M`. -/
-private theorem nsv_definable3_forcesPairMem {M : Set ZFSet.{u}} [TransitiveModel M]
-    (poset : ForcingPoset M) {τ : ZFSet.{u}} (hτM : τ ∈ M) :
-    Definable3 M (fun q x y =>
-      ForcesMem poset q (opairName poset.one (check poset.one x) (check poset.one y)) τ) := by
-  have hCk := definable2_check (M := M) poset.one_mem
-  have hOp := definable3_opairName (M := M) poset.one_mem
-  have hFM := definable3_forcesMem poset
-  have hFMτ : Definable2 M (fun q op => ForcesMem poset q op τ) := by
-    have h := (hFM.reindex (fun | 0 => 1 | 1 => 2 | 2 => 0 | n => n)).spec hτM
-    exact h.of_iff fun _ _ => by simp only [Function.comp_apply, envCons_zero, envCons_succ]
-  have hEx : DefinablePred M (fun ρ =>
-      ∃ cx ∈ M, cx = check poset.one (ρ 1) ∧
-      ∃ cy ∈ M, cy = check poset.one (ρ 2) ∧
-      ∃ op ∈ M, op = opairName poset.one cx cy ∧
-      ForcesMem poset (ρ 0) op τ) :=
-    (DefinablePred.ex
-      ((hCk.reindex (fun | 0 => 2 | 1 => 0 | n => n)).and
-        (DefinablePred.ex
-          ((hCk.reindex (fun | 0 => 4 | 1 => 0 | n => n)).and
-            (DefinablePred.ex
-              ((hOp.reindex (fun | 0 => 2 | 1 => 1 | 2 => 0 | n => n)).and
-                (hFMτ.reindex (fun | 0 => 3 | 1 => 0 | n => n)))))))).of_iff fun _ _ => by
-      simp only [Function.comp_apply, envCons_zero, envCons_succ]
-  refine hEx.of_iff fun ρ hρ => ⟨fun ⟨_, _, h1, _, _, h2, _, _, h3, hF⟩ => by
-      subst h1; subst h2; subst h3; exact hF, fun hF => ?_⟩
-  have hcxM := check_mem poset.one_mem (hρ 1)
-  have hcyM := check_mem poset.one_mem (hρ 2)
-  exact ⟨_, hcxM, rfl, _, hcyM, rfl, _, opairName_mem poset.one_mem hcxM hcyM, rfl, hF⟩
-
 /-- Formula asserting `∃ p ∈ v_gSet, ZFSet.pair (ZFSet.pair v_z0 v_n) v_one ∈ p`. -/
 private def ZFFormula.nsvInCohenF (gSet z0 one n : ℕ) : ZFFormula :=
   bex gSet (bex 0 (bex 0 (bex 0
@@ -3847,7 +3817,7 @@ private theorem nsv_extract_choiceF (M₀ : CTM.{u}) {p₀ τf : ZFSet.{u}}
   let Cands := ZFSet.prod poset.P (nsvProdRaw M₀.carrier)
   have hCandsM : Cands ∈ M₀.carrier := TransitiveModel.prod_mem poset.P_mem hRawM
   obtain ⟨θ, hθM, hθOrd, enum, henumM, henumFunc, henumSurj⟩ := TransitiveModel.choice hCandsM
-  have hFM3 := nsv_definable3_forcesPairMem poset hτM
+  have hFM3 := definable3_forcesPairMem poset hτM
   have hPairMem3 : DefinablePred M₀.carrier (fun ρ => ZFSet.pair (ρ 0) (ρ 1) ∈ ρ 2) :=
     (Delta0Pred.bex hT 2 (Delta0Pred.isPair hT hNe 1 2 0)).toDefinable.of_iff fun ρ _ => by
       simp only [envCons_zero, envCons_succ]

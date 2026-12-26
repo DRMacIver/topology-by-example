@@ -38,14 +38,6 @@ open scoped ENNReal
 
 /-! ### Few strings -/
 
-private theorem weight_level {k : ℕ} {T : Finset Str} (hT : ∀ z ∈ T, z.length = k) :
-    weight {z | z ∈ T} = T.card * 2⁻¹ ^ k := by
-  classical
-  unfold weight
-  refine (tsum_eq_sum (s := T) fun z hz ↦ Set.indicator_of_notMem hz _).trans ?_
-  rw [Finset.sum_congr rfl fun z hz ↦ (Set.indicator_of_mem (s := (T : Set Str)) hz _).trans
-    (by rw [hT z hz]), Finset.sum_const, nsmul_eq_mul]
-
 /-- **Few strings meet the first tests** above a node. -/
 theorem ReadsT.weight_new_le {O : List ℕ → Finset ℕ} {dec : List ℕ → ℕ → Test → Prop}
     {κ E c n n' e k : ℕ} (h : ReadsT O dec κ E) (hκ : κ ≤ 2 ^ c) (hn : c + 2 ≤ n) (hk : n ≤ k)
@@ -81,7 +73,7 @@ theorem ReadsT.weight_new_le {O : List ℕ → Finset ℕ} {dec : List ℕ → �
               ENNReal.one_sub_inv_two, inv_inv]
         _ ≤ _ := by gcongr; exact_mod_cast hκ
     have h4 : {z | z ∈ hf'.toFinset} = {z : Str | z.length = k ∧ New dec n n' z w} := by simp
-    rw [← h4, weight_level (k := k) fun z hz ↦ (hf'.mem_toFinset.mp hz).1] at h2
+    rw [← h4, weight_level_eq (k := k) fun z hz ↦ (hf'.mem_toFinset.mp hz).1] at h2
     rw [hf'.encard_eq_coe_toFinset_card, Nat.cast_le]
     have h5 : (hf'.toFinset.card : ℝ≥0∞) ≤ 2 ^ (k + c + 1 - n) := by
       have h6 := mul_le_mul_left h2 ((2 : ℝ≥0∞) ^ k)
@@ -113,7 +105,7 @@ theorem ReadsT.weight_new_le {O : List ℕ → Finset ℕ} {dec : List ℕ → �
   have h3 : {z : Str | z.length = k ∧ (1 : ℝ) ≤ 2 * mass O (New dec n n' z) e u} ⊆
       {z | z ∈ Z} := fun z hz ↦ Finset.mem_filter.mpr ⟨hf.mem_toFinset.mpr hz.1, hz.2⟩
   refine (weight_mono h3).trans ?_
-  rw [weight_level (k := k) fun z hz ↦ hf.mem_toFinset.mp (Finset.mem_filter.mp hz).1]
+  rw [weight_level_eq (k := k) fun z hz ↦ hf.mem_toFinset.mp (Finset.mem_filter.mp hz).1]
   calc (Z.card : ℝ≥0∞) * 2⁻¹ ^ k ≤ 2 ^ (k + c + 2 - n) * 2⁻¹ ^ k := by
         gcongr
         exact_mod_cast h2

@@ -131,7 +131,7 @@ theorem way (F : Frame V S X B) (he : Schedule S B (core F) e)
   refine reached_iff a ha rfl (fun i ↦ ?_) ?_ hy n
   · exact ⟨_, he.mem i, ⟨i, rfl, rfl⟩, by simpa using hg' i⟩
   rintro i z hz ⟨x, _, ⟨j, hj, rfl⟩, hG⟩
-  obtain rfl := PartitionForcing.zfNat_injective hj
+  obtain rfl := zfNat_injective hj
   simp only [unpack_pair] at hG
   exact hg.unique _ ht _ (hd _) _ hz _ (ha (i+1)) hG (hg' i)
 

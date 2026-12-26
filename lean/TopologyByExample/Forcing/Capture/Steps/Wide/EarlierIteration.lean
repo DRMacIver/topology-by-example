@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Wide.PrefixPool
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # Moving an iteration between preparations
@@ -80,7 +81,7 @@ theorem poset_eq_lift (I : (widePlan hg ho).Iter f E)
     I.poset = (d.earlierIter hg ho he I hf).poset.lift (d.over hg).fixed.sub := by
   rw [← I.poset_truncate]
   have hs : E ⊆ E := fun _ h ↦ h
-  exact poset_eq (d.pool_eq hg ho he hs) (d.rel_eq hg ho he hs) rfl
+  exact ForcingPoset.ext_fields (d.pool_eq hg ho he hs) (d.rel_eq hg ho he hs) rfl
 
 end CaptureWide.Division
 

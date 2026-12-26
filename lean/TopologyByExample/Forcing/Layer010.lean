@@ -956,7 +956,7 @@ private theorem definable3_towerBuildStep {e : ZFSet.{u}} (heM : e ∈ M)
       exact ⟨fun ξ _ hξG => h ⟨ξ, hξG⟩, heq⟩
 
 /-- Maximum of two natural numbers in `ZFSet.omega`. -/
-private theorem omega_max {N₀ N₁ : ZFSet.{u}} (hN₀ : N₀ ∈ ZFSet.omega) (hN₁ : N₁ ∈ ZFSet.omega) :
+theorem omega_max {N₀ N₁ : ZFSet.{u}} (hN₀ : N₀ ∈ ZFSet.omega) (hN₁ : N₁ ∈ ZFSet.omega) :
     ∃ N ∈ ZFSet.omega, (∀ x ∈ ZFSet.omega, N ∈ x → N₀ ∈ x ∧ N₁ ∈ x) := by
   rcases ZFSet.IsOrdinal.mem_trichotomous (isOrdinal_omega.mem hN₀)
       (isOrdinal_omega.mem hN₁) with hlt | rfl | hgt

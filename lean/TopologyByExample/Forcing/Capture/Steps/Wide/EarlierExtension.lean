@@ -37,7 +37,7 @@ theorem ClosedOver.after_eq {P : ForcingPoset M.carrier} {Q : ForcingPoset N.car
     (hc : HasCCC N.carrier Q) (hh : IsGeneric Q H) :
     ∃ hh' : IsGeneric P H, Accurate (M.extend _ hh').carrier (N.extend _ hh).carrier := by
   subst Q
-  exact ⟨generic_ground hh, h.after (down_ccc h.fixed hc) hh⟩
+  exact ⟨IsGeneric.of_lift hh, h.after (down_ccc h.fixed hc) hh⟩
 
 /-- The smaller iteration, the exact same filter, and the resulting accuracy. -/
 theorem Division.after (d : Division M.carrier D E F)

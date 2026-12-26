@@ -93,7 +93,7 @@ private theorem order_cases (h : ZFSet.pair x y ∈ order S κ E s₀) :
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-private theorem triple_def (hE : E ∈ M) (i j k : ℕ) :
+theorem triple_def (hE : E ∈ M) (i j k : ℕ) :
     DefinablePred M (fun ρ ↦ ZFSet.pair (ρ i) (ZFSet.pair (ρ j) (ρ k)) ∈ E) := by
   refine (DefinablePred.bex_const trans (ran_mem hE)
     ((Delta0Pred.isPair trans nonempty (j + 1) (k + 1) 0).toDefinable.and

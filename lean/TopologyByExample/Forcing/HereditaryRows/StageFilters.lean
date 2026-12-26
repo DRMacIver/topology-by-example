@@ -110,7 +110,7 @@ theorem exists_stage_filter (hG : IsGeneric (B.poset B.index_top) G) {α : ZFSet
         ZFSet.pair ζ η ∈ B.rel hα (B.res G α)) ∧
       ∀ D ∈ (M.extend _ hK).carrier, (∀ ζ ∈ aleph1In M.carrier, ∃ η ∈ D, η ∈ aleph1In M.carrier ∧
         ZFSet.pair η ζ ∈ B.rel hα (B.res G α)) → ∃ ξ ∈ H, ξ ∈ D := by
-  obtain ⟨hH, hHW, hH0, -, hHd, -⟩ := b3_fsIter_stage_filter_basic M B.mem B.func hα hgood hG
+  obtain ⟨hH, hHW, hH0, -, hHd, -⟩ := fsIter_stage_filter_basic M B.mem B.func hα hgood hG
   refine ⟨_, hH, hHW, hH0, hHd, fun D hD hdense ↦ ?_⟩
   have hα1 := B.index_succ hα
   have hs := B.index_subset hα1
@@ -141,7 +141,7 @@ theorem not_existsBinarySouslinTreeIn (hB : B.UsesAll I L)
   let d : EscapeData.{u} := ⟨aleph1In N, ZFSet.prod (aleph1In N) {∅}, {∅}, ∅, ∅⟩
   have hd : d.In N := ⟨hW, prod_mem hW singleton_empty_mem, singleton_empty_mem, empty_mem N,
     empty_mem N, isFunc_const _⟩
-  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := exists_enumeration Q (souslinTree_empty_and_inj hTN hT).2
+  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := b3_transfer_sc_surj Q (souslinTree_empty_and_inj hTN hT).2
   obtain ⟨R, hR, hRs, hRm, c, -, -, e, -, -, hn⟩ := exists_pullback (d := d) (Fn := ∅) (s := True)
     hd rfl (fun A hA ↦ (ZFSet.notMem_empty _ hA).elim) (hMN hI) Q
       (b3SouslinTreePoset_hasCCC T hTN hT) (.inr ⟨trivial, settlingPoset_souslinTree hTN hT (hMN hI)

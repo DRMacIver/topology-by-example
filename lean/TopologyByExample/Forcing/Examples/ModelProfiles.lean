@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.MartinAxiom
+import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 
 /-!
 # Complete Model Profiles and Extended `MA(ℵ₁)` / Cohen Consequences
@@ -2275,44 +2276,6 @@ private theorem cohenPoset_bounding_diag_exists {κ I F : ZFSet.{u}}
     exact ⟨k, hkf, hHitk⟩
   · exact (hNo k₀ hk₀W hHit₀).elim
 
-/-- Restricting a condition `q ∈ (Add(ω, κ)).P` to coordinates `I ⊆ κ` yields a condition in both
-`(Add(ω, I)).P` and `(Add(ω, κ)).P`. -/
-private theorem cohenPoset_restrict_coord_mem {κ I q : ZFSet.{u}}
-    (hκM : κ ∈ M) (hIM : I ∈ M) (hqP : q ∈ (cohenPoset M κ hκM).P) :
-    let r := ZFSet.sep (fun z => ∃ α' ∈ I, ∃ m ∈ ZFSet.omega.{u}, ∃ b ∈ zfNat.{u} 2,
-      z = ZFSet.pair (ZFSet.pair α' m) b) q
-    r ∈ (cohenPoset M I hIM).P ∧ r ∈ (cohenPoset M κ hκM).P := by
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have h2M : zfNat.{u} 2 ∈ M := TransitiveModel.trans hW (zfNat_mem_omega 2)
-  obtain ⟨hqM, hqSub, hqFn, hqFin⟩ := (mem_cohenPoset_P hκM).mp hqP
-  let r := ZFSet.sep (fun z => ∃ α' ∈ I, ∃ m ∈ ZFSet.omega.{u}, ∃ b ∈ zfNat.{u} 2,
-    z = ZFSet.pair (ZFSet.pair α' m) b) q
-  have hrM : r ∈ M := by
-    have hPP (a b c z : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ρ z = ZFSet.pair (ZFSet.pair (ρ a) (ρ b)) (ρ c)) :=
-      (PureDelta0.bex_pair z ((PureDelta0.isPair (a + 2) (b + 2) 1).and
-        (PureDelta0.eq 0 (c + 2)))).of_iff fun ρ =>
-          ⟨fun ⟨u, w, huw, hu, hw⟩ => by
-            simp only [envCons_zero, envCons_succ] at hu hw; rw [huw, hu, hw],
-           fun h => ⟨ZFSet.pair (ρ a) (ρ b), ρ c, h, rfl, rfl⟩⟩
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ α' ∈ ρ 1, ∃ m ∈ ρ 2, ∃ b ∈ ρ 3, ρ 0 = ZFSet.pair (ZFSet.pair α' m) b) :=
-      PureDelta0.bex 1 (PureDelta0.bex 3 (PureDelta0.bex 5 (hPP 2 1 0 3)))
-    have hD1 := hRaw.toDefinable1 (M := M) [I, ZFSet.omega, zfNat.{u} 2] (fun z hz => by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      rcases hz with rfl | rfl | rfl <;> assumption)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList,
-        List.getD_cons_zero, List.getD_cons_succ]) hqM
-  have hrFn : IsFunction r := ⟨fun z hz => hqFn.1 z (ZFSet.sep_subset hz),
-    fun x y₁ y₂ h1 h2 => hqFn.2 x y₁ y₂ (ZFSet.sep_subset h1) (ZFSet.sep_subset h2)⟩
-  have hrFin : IsFiniteIn M (dom r) := isFiniteIn_of_subset (dom_mem hrM) (dom_mem hqM)
-    (fun x hx => let ⟨y, hxy⟩ := mem_dom.mp hx; mem_dom.mpr ⟨y, ZFSet.sep_subset hxy⟩) hqFin
-  exact ⟨(mem_cohenPoset_P hIM).mpr ⟨hrM, fun z hz => by
-      obtain ⟨_, α', hα', m, hm, b, hb, rfl⟩ := ZFSet.mem_sep.mp hz
-      exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hα', hm⟩, hb⟩, hrFn, hrFin⟩,
-    (mem_cohenPoset_P hκM).mpr ⟨hrM, fun z hz => hqSub (ZFSet.sep_subset hz), hrFn, hrFin⟩⟩
-
 /-- **Cohen Preservation of `𝔟 = ℵ₁`**: over any `M ⊨ CH`, forcing with `Add(ω, κ)` (`κ ∈ M`)
 preserves `omegaFunsIn M` as an unbounded family of size `ℵ₁`, so `BoundingNumberEqAleph1In MG`. -/
 theorem cohenPoset_preserves_boundingNumberEqAleph1 (M : CTM.{u}) (hCH : CHIn M.carrier)
@@ -2430,7 +2393,7 @@ theorem cohenPoset_preserves_boundingNumberEqAleph1 (M : CTM.{u}) (hCH : CHIn M.
     obtain ⟨hqM, hqSub, hqFn, hqFin⟩ := (mem_cohenPoset_P hκM).mp hqP
     let r := ZFSet.sep (fun z => ∃ α' ∈ I, ∃ m ∈ ZFSet.omega.{u}, ∃ b ∈ zfNat.{u} 2,
       z = ZFSet.pair (ZFSet.pair α' m) b) q
-    obtain ⟨hrP, hrP'⟩ := cohenPoset_restrict_coord_mem hκM hIM hqP
+    obtain ⟨hrP, hrP'⟩ := b2_cohenPoset_restrict_coord_mem hκM hIM hqP
     obtain ⟨m₀, hm₀W, hm₀Spec⟩ := hfDiag r hrP
     -- Take `n = max(m₀, N) ∈ ω`.
     obtain ⟨k₁, rfl⟩ := mem_omega_iff.mp hm₀W
@@ -3079,33 +3042,6 @@ end TowerCofinality
 section MAClubGuessing
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
-
-/-- The set of finite subsets of `A` inside `M`. -/
-private def finSubsetsIn (M : Set ZFSet.{u}) [TransitiveModel M] (A : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun s => IsFiniteIn M s) (TransitiveModel.powersetIn M A)
-
-private theorem mem_finSubsetsIn {A s : ZFSet.{u}} (hAM : A ∈ M) :
-    s ∈ finSubsetsIn M A ↔ s ∈ M ∧ s ⊆ A ∧ IsFiniteIn M s := by
-  unfold finSubsetsIn
-  rw [ZFSet.mem_sep, TransitiveModel.mem_powersetIn hAM]
-  exact ⟨fun ⟨⟨h1, h2⟩, h3⟩ => ⟨h1, h2, h3⟩, fun ⟨h1, h2, h3⟩ => ⟨⟨h1, h2⟩, h3⟩⟩
-
-private theorem finSubsetsIn_mem {A : ZFSet.{u}} (hAM : A ∈ M) : finSubsetsIn M A ∈ M := by
-  have hTrans := TransitiveModel.trans (M := M)
-  have hNe := TransitiveModel.nonempty (M := M)
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have hDef : Definable1 M (fun s => IsFiniteIn M s) := by
-    have hD := DefinablePred.bex_const hTrans hW
-      (DefinablePred.ex (Delta0Pred.isBijection hTrans hNe 1 2 0).toDefinable)
-    refine hD.of_iff fun ρ _ => ?_
-    simp only [envCons_zero, envCons_succ, IsFiniteIn, HasBijectionIn]
-    constructor
-    · rintro ⟨n, hn, f, hfM, hfBij⟩
-      obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
-      exact ⟨k, f, hfM, hfBij⟩
-    · rintro ⟨k, f, hfM, hfBij⟩
-      exact ⟨zfNat k, zfNat_mem_omega k, f, hfM, hfBij⟩
-  exact TransitiveModel.sep_mem_of_definable hDef (TransitiveModel.powersetIn_mem hAM)
 
 /-- If `A ∈ M` injects into `ω₁^M`, then `finSubsetsIn M A` injects into `ω₁^M` (embedding
 `s ↦ { ((x, 0), 1) | x ∈ s } ∈ (Add(ω, A)).P`). -/

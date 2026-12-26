@@ -37,6 +37,7 @@ namespace TopologyByExample.Forcing.CaptureFinal
 
 open TransitiveModel Elementary CaptureSymmetry CaptureMixed CaptureStages
 open CaptureThreads CaptureCuts CaptureMarks CaptureEvents TreePoset FormulaMeta
+open CaptureFormula (uniform_check)
 
 variable {M : CTM.{u}}
 
@@ -323,7 +324,7 @@ theorem exists_unbounded_psiHor :
 /-- One formula expresses `ρ 0 = check (ρ 1) (ρ 2)` in every transitive model. -/
 theorem check_uniform : ∃ φ : ZFFormula, ∀ {V : Set ZFSet.{u}} [TransitiveModel V]
     (ρ : ℕ → ZFSet.{u}), (∀ i, ρ i ∈ V) → (Realize V φ ρ ↔ ρ 0 = check (ρ 1) (ρ 2)) :=
-  let ⟨φ, h⟩ := checked_any.{u}
+  let ⟨φ, h⟩ := uniform_check.{u}
   ⟨φ, fun {V} _ ρ hρ ↦ h V ρ hρ⟩
 
 /-- Any ordinal uniquely defined by `φ` in every `P`-generic extension of `V` from a single

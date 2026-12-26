@@ -31,16 +31,6 @@ namespace TopologyByExample.Forcing.FiniteNorm
 
 open CreatureQSet
 
-private theorem card_image_pi_le' {ι : Type*} [Fintype ι] [DecidableEq (ι → ℕ)]
-    (N : Finset (Finset ℕ)) {X : ℕ} (g : Finset ℕ → ι → ℕ) (hg : ∀ z i, g z i < X) :
-    (N.image g).card ≤ X ^ Fintype.card ι := by
-  classical
-  have hsub : N.image g ⊆ Fintype.piFinset fun _ : ι ↦ Finset.range X := by
-    intro x hx
-    obtain ⟨z, -, rfl⟩ := Finset.mem_image.mp hx
-    exact Fintype.mem_piFinset.mpr fun i ↦ Finset.mem_range.mpr (hg z i)
-  exact (Finset.card_le_card hsub).trans_eq (by simp [Fintype.card_piFinset])
-
 private theorem pow_le_tower {X Y e : ℕ} (hX : X ≤ Y) (he : e ≤ Y * Y * Y) :
     X ^ e ≤ tower 3 Y :=
   (Nat.pow_le_pow_left (hX.trans (Nat.le_succ Y)) e).trans (pow_le_tower_three he)
@@ -94,7 +84,7 @@ theorem Nor.few_values {m a e w b w' : ℕ} {N T : Finset (Finset ℕ)}
   have hTb : T.card ≤ 2 ^ b := hT.trans (Nat.pow_le_pow_right two_pos hwb)
   obtain ⟨N', hN', hnor, -, hφ, hF⟩ := h.test (fun _ ↦ 0) φ F
     (fun _ ↦ (Nat.zero_le b).trans_lt (lt_base n b)) (by
-      refine (card_image_pi_le' (X := base a b) N φ fun z i ↦ ?_).trans
+      refine (card_image_pi_le (X := base a b) N φ fun z i ↦ ?_).trans
         ((pow_le_tower (base_mono_left (Nat.le_succ a) b) ?_).trans ?_)
       · have hi := Finset.mem_range.mp (Finset.mem_product.mp i.property).2
         refine (hv _ _).trans_le (tower_mono_right a ?_)
@@ -108,7 +98,7 @@ theorem Nor.few_values {m a e w b w' : ℕ} {N T : Finset (Finset ℕ)}
         exact base_mono_left (by omega) b) (fun j hj ↦ by
       have hY : 2 ^ b ≤ tower (a + 1) (Num.k j) :=
         Nat.pow_le_pow_right two_pos (hj.trans ((lt_k j).le.trans (le_tower a _)))
-      refine (card_image_pi_le' N (F j) fun z t ↦ hv _ j).trans
+      refine (card_image_pi_le N (F j) fun z t ↦ hv _ j).trans
         ((pow_le_tower (tower_mono_left (Nat.le_succ a) _) ?_).trans ?_)
       · rw [Fintype.card_coe]
         have h1 := (Nat.one_le_two_pow (n := b)).trans hY

@@ -241,7 +241,7 @@ theorem not_separatesSteps {o S T F W : ZFSet.{u}} (hpN : p ∈ N) (hp : IsCodin
   obtain ⟨α, hα, β, hβ, γ, hγ, hS, hT, hBi⟩ := hF B hBF
   obtain ⟨k, hk, hk'⟩ := hin α hα β hβ hS
   obtain ⟨l, hl, hl'⟩ := hout β hβ γ hγ hT
-  obtain ⟨b, hb, hbn⟩ := exists_common_bound hk hl
+  obtain ⟨b, hb, hbn⟩ := omega_max hk hl
   -- modify `W` below a common bound
   let x := ZFSet.sep (fun z ↦ ∃ m ∈ ZFSet.omega.{u}, (z = ZFSet.pair m (zfNat.{u} 1) ∧
     ZFSet.pair β m ∈ A ∧ ZFSet.pair α m ∉ A) ∨ (z = ZFSet.pair m ∅ ∧

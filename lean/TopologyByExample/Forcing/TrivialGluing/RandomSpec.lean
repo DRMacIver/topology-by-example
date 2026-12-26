@@ -14,6 +14,8 @@ import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import all TopologyByExample.Forcing.Examples.RandomModel
 import all TopologyByExample.Forcing.TrivialGluing.RandomTrees
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.RandomExtension.PartitionReading
 
 /-!
 # Random forcing as an iterand
@@ -43,6 +45,8 @@ namespace TopologyByExample.TrivialGluing
 
 open Forcing Forcing.TransitiveModel Forcing.FilterMiller Forcing.ProperIteration
 open Forcing.TrivialInPowerRows Forcing.BoundedQSet
+open TopologyByExample.Forcing.Hechler (code)
+open TopologyByExample.Forcing.RandomPartition (restrict_mem)
 
 /-! ### The formula -/
 
@@ -59,7 +63,7 @@ private def OrderOn (_ : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
 private theorem pure_orderOn : PureFormula (OrderOn.{u}) := by
   unfold OrderOn TreeOn
   repeat' first
-    | with_reducible exact (CreatureTower.delta0_triple_mem _ _ _ _).toPureFormula
+    | with_reducible exact (code _ _ _ _).toPureFormula
     | with_reducible refine CanjarIteration.pure_bex _ ?_
     | with_reducible refine CanjarIteration.pure_ball _ ?_
     | with_reducible refine PureFormula.and ?_ ?_
@@ -107,10 +111,6 @@ private theorem largeSet_mem : largeSet M ∈ M := by
   exact .prod (CccPrecaliber.defTerm_insert (by zfdef) (by zfdef)) (by zfdef)
 
 variable {M}
-
-private theorem restrict_mem_bin {t m : ZFSet.{u}} (ht : t ∈ rndBinSeqs.{u})
-    (hm : m ∈ ZFSet.omega.{u}) (h : m ⊆ dom t) : restrict t m ∈ rndBinSeqs.{u} :=
-  rndBinSeqs_isPrunedTree.1.2 t ht m hm h
 
 private theorem pair_mem_largeSet {k n : ℕ} {A : ZFSet.{u}} :
     ZFSet.pair (zfNat k) (ZFSet.pair (zfNat n) A) ∈ largeSet M ↔ A ∈ M ∧ A ⊆ rndLevel (zfNat n) ∧
@@ -182,8 +182,8 @@ private theorem treeOn_iff (N : Set ZFSet.{u}) [TransitiveModel N] {ρ : ℕ →
   constructor
   · rintro ⟨h1, ⟨t, ht, -⟩, h2, h3, k, hk, h4⟩
     have hres : ∀ s ∈ T, ∀ m ∈ ZFSet.omega.{u}, m ⊆ dom s → restrict s m ∈ T := fun s hs m hm h ↦
-      h2 s hs _ (restrict_mem_bin (h1 s hs) hm h) (ZFSet.mem_pairSep.mpr
-        ⟨s, h1 s hs, _, restrict_mem_bin (h1 s hs) hm h, rfl, m, hm, h, rfl⟩)
+      h2 s hs _ (restrict_mem (h1 s hs) hm h) (ZFSet.mem_pairSep.mpr
+        ⟨s, h1 s hs, _, restrict_mem (h1 s hs) hm h, rfl, m, hm, h, rfl⟩)
     refine ⟨⟨⟨fun s hs ↦ h1 s hs, hres⟩, ?_, fun s hs ↦ ?_⟩, ?_⟩
     · have h := hres t ht ∅ ZFSet.omega_zero (ZFSet.empty_subset _)
       rwa [show restrict t ∅ = ∅ from (ZFSet.eq_empty _).mpr fun x hx ↦ by

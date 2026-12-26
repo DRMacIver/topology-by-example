@@ -35,6 +35,7 @@ universe u
 namespace TopologyByExample.Forcing.CompactLSpaces
 
 open TransitiveModel Runs SubOstaszewski Approximation PPointLimit TreePoset
+open PartitionForcing (definable_hasInjectionIn)
 
 local notation "Seqs" => finSeqs ZFSet.omega
 
@@ -212,7 +213,7 @@ private theorem definable_passes {X : ZFSet.{u}} (hX : X ∈ V) :
   have hs := seqs_mem (V := V)
   have hω := omega_mem (M := V)
   have hPX := powersetIn_mem hX
-  have hi := definable2_hasInjectionIn (N := V)
+  have hi := definable_hasInjectionIn (V := V)
   refine ⟨fun i e ↦ ∃ F ∈ powersetIn V X, ∃ β ∈ aleph1In V, ∃ t ∈ Seqs, ∃ N ∈ ZFSet.omega.{u},
     i = ZFSet.pair F (ZFSet.pair β (ZFSet.pair t N)) ∧ e ∈ F ∧ ∃ o ∈ objects V S b,
       ∃ ρ ∈ powersetIn V T, e = ZFSet.pair o ρ ∧ Tr (rights V S b) o β t ∧ ¬ HasInjectionIn V N ρ,

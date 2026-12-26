@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Constructible.Axioms
 public import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.Internal.FiniteBound
 import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # Closed unbounded and stationary sets in a transitive model
@@ -40,9 +41,6 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {S C I α β γ : ZFSet.{u}}
 theorem mem_aleph1_trans (hα : α ∈ β) (hβ : β ∈ aleph1In M) : α ∈ aleph1In M :=
   isOrdinal_aleph1In.isTransitive.mem_trans hα hβ
 
-theorem succ_mem_aleph1 (hα : α ∈ aleph1In M) : insert α α ∈ aleph1In M :=
-  isLimitOrdinal_aleph1In.2.2 α hα
-
 theorem zero_mem_aleph1 : (∅ : ZFSet.{u}) ∈ aleph1In M :=
   omega_subset_aleph1In ZFSet.omega_zero
 
@@ -58,10 +56,6 @@ theorem aleph1In_subset_of_subset {N N' : Set ZFSet.{u}} [TransitiveModel N] [Tr
   · exact (not_isCountableIn_aleph1In (h ▸ hc)).elim
   · exact (not_isCountableIn_aleph1In (isCountableIn_of_subset aleph1In_mem
       (h' (trans aleph1In_mem hα)) ((ho.mem hα).isTransitive _ h) hc)).elim
-
-/-- A countable ordinal is transitive. -/
-theorem mem_trans_aleph1 (hγ : γ ∈ aleph1In M) (hα : α ∈ β) (hβ : β ∈ γ) : α ∈ γ :=
-  (isOrdinal_aleph1In.mem hγ).isTransitive.mem_trans hα hβ
 
 theorem lt_trichotomy_aleph1 (hα : α ∈ aleph1In M) (hβ : β ∈ aleph1In M) :
     α ∈ β ∨ α = β ∨ β ∈ α :=
@@ -79,7 +73,7 @@ theorem isClubIn_above (hα : α ∈ aleph1In M) :
       by_contra! hno
       exact hne ((ZFSet.eq_empty δ).mpr hno)
     obtain ⟨γ, hγ, -, hγδ⟩ := h β hβ
-    exact mem_trans_aleph1 hδ (ZFSet.mem_sep.mp hγ).2 hγδ
+    exact mem_aleph1In_trans hδ (ZFSet.mem_sep.mp hγ).2 hγδ
 
 /-- The ordinals closed under a definable relation contain a closed unbounded set. -/
 theorem exists_club_closed (hR : Definable2 M R) (h : ∀ γ ∈ aleph1In M, ∃ β ∈ aleph1In M, R γ β) :
@@ -173,11 +167,11 @@ theorem IsStationaryIn.press (hS : IsStationaryIn M S)
   obtain ⟨β, hβ, -, β', hβ', hb⟩ := hcl μ hμ
   obtain ⟨c, hc, hμc, C, -, hfC, hcC⟩ := hb ξ hξμ
   rw [← apply_eq_of_mem (isFunction_of_isFunc hff) hfC] at hcC
-  have hcδ := mem_trans_aleph1 hδ1 hc (mem_trans_aleph1 hδ1 hβ' hβ)
+  have hcδ := mem_aleph1In_trans hδ1 hc (mem_aleph1In_trans hδ1 hβ' hβ)
   refine ⟨c, hcC, ?_, hcδ⟩
   rcases ZFSet.mem_insert_iff.mp hημ with rfl | h
   · exact hμc
-  · exact mem_trans_aleph1 (mem_aleph1_trans hcδ hδ1) h hμc
+  · exact mem_aleph1In_trans (mem_aleph1_trans hcδ hδ1) h hμc
 
 /-- A stationary set divided into countably many pieces has a stationary piece. -/
 theorem IsStationaryIn.press_countable
@@ -192,7 +186,7 @@ theorem IsStationaryIn.press_countable
     (by tvdef [hR]) fun γ hγ ↦ by
       obtain ⟨hγS, hγ⟩ := ZFSet.mem_sep.mp hγ
       obtain ⟨i, hi, hr⟩ := h γ hγS
-      exact ⟨_, mem_trans_aleph1 (hS.1 hγS) (apply_mem_codomain hef hi) hγ, i, hi,
+      exact ⟨_, mem_aleph1In_trans (hS.1 hγS) (apply_mem_codomain hef hi) hγ, i, hi,
         pair_apply_mem (isFunction_of_isFunc hef) ((dom_eq_of_isFunc hef).symm ▸ hi), hr⟩
   obtain ⟨γ, hγ, -⟩ := hs.2 _ (isClubIn_above zero_mem_aleph1).1 (isClubIn_above zero_mem_aleph1).2
   obtain ⟨-, i, hi, hp, -⟩ := ZFSet.mem_sep.mp hγ
@@ -245,7 +239,8 @@ theorem IsStationaryIn.press_finite (hS : IsStationaryIn M S)
         fun γ hγ ↦ let ⟨β, h1, h2, _⟩ := hcl γ hγ; ⟨β, h1, h2⟩
       obtain ⟨β, hβ, -, β', hβ', hb⟩ := hcl η hη
       obtain ⟨v, hv, hp⟩ := hb K hK hKη
-      exact ⟨v, mem_trans_aleph1 (hS.1 hγS) hv (mem_trans_aleph1 (hS.1 hγS) hβ' hβ), K, hK, hp, hr⟩
+      exact ⟨v, mem_aleph1In_trans (hS.1 hγS) hv (mem_aleph1In_trans (hS.1 hγS) hβ' hβ), K, hK, hp,
+        hr⟩
   obtain ⟨γ, hγ, -⟩ := hs.2 _ (isClubIn_above zero_mem_aleph1).1 (isClubIn_above zero_mem_aleph1).2
   obtain ⟨-, K, hK, hp, -⟩ := ZFSet.mem_sep.mp hγ
   refine ⟨K, hK, hs.mono (fun x hx ↦ ?_) fun x hx ↦ hS.1 (ZFSet.mem_sep.mp hx).1⟩

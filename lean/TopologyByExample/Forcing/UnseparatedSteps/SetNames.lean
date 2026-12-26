@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.SouslinFree.Countable.Iterand
 import TopologyByExample.Forcing.MeasuredQSet.Codes
 import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.TreePoset.Promise
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Names of sets which meet all rows of a relation
@@ -75,8 +76,8 @@ theorem exists_rels (hm : ArithModel W θ N) :
   obtain ⟨L, hL, hLm⟩ := MeasuredQSet.exists_rel_model hm (R := fun n t _ ↦ ∃ t' : Seq,
     encode t' = t ∧ n ≤ t'.length) (by arith hA)
   refine ⟨⟨C, hC, fun a c ↦ ?_⟩, L, hL, fun a c ↦ ?_⟩
-  · simp only [exists_nat, hCm, exists_const]
-  · simp only [exists_nat, hLm, exists_const]
+  · simp only [exists_mem_omega, hCm, exists_const]
+  · simp only [exists_mem_omega, hLm, exists_const]
 
 /-- The restriction of a condition to a node puts `i` into the named set. -/
 def PutsAt (P C D F t i : ZFSet.{u}) : Prop := ∃ a ∈ P, (∀ n ∈ F, (∃ o ∈ ZFSet.omega,

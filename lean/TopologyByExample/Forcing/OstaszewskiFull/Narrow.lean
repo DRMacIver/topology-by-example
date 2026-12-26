@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.OstaszewskiFull.Steps
 public import TopologyByExample.Forcing.ProperModels.NarrowPoset
 public import TopologyByExample.Forcing.OstaszewskiFull.Usable
@@ -16,6 +15,7 @@ import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import TopologyByExample.Forcing.TreePoset.Promise
 import all TopologyByExample.Forcing.ProperPreservation.NarrowTests
+import TopologyByExample.Forcing.Internal.FiniteBound
 
 /-!
 # The forcing with narrow sets keeps full systems of neighbourhoods
@@ -171,7 +171,7 @@ private theorem exists_serves (hL : L ∈ V) (he : e ∈ V)
         exact ⟨i, ZFSet.mem_insert_of_mem _ (ZFSet.mem_union.mpr (.inl hi)), hix⟩
   obtain ⟨m, hm, hGm⟩ := hbd {x | x ∈ G ∩ δ} (hGf.2.subset fun x hx ↦ (ZFSet.mem_inter.mp hx).1)
     fun x hx ↦ (ZFSet.mem_inter.mp hx).2
-  obtain ⟨b, hb, hbv⟩ := ProperPreservation.exists_bound (finite_ran_of_mem_finSeqs hv)
+  obtain ⟨b, hb, hbv⟩ := exists_omega_bound_finite (finite_ran_of_mem_finSeqs hv)
     fun i hi ↦ by
       obtain ⟨n, hn⟩ := mem_ran.mp hi
       exact (ZFSet.pair_mem_prod.mp ((finSeqs_isFunc_dom hv).1 hn)).2

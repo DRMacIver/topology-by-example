@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.RandomSplitting.Covering
 public import TopologyByExample.Forcing.RandomSplitting.Separate
 import TopologyByExample.Forcing.FSRandom.Cichon
@@ -16,6 +15,7 @@ import TopologyByExample.Forcing.Sacks.Tree
 import all TopologyByExample.Forcing.Examples.CichonInternal
 import all TopologyByExample.Forcing.HechlerQSet.Separate
 import all TopologyByExample.Forcing.QSetIteration.Ground
+import TopologyByExample.Forcing.FilledTowers.Book
 
 /-!
 # The reals of the iteration with coding
@@ -38,6 +38,7 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel Forcing.Book CccPrecaliber
+open TopologyByExample.Forcing.MixedTower (insert_inj)
 
 section Real
 
@@ -235,7 +236,7 @@ theorem existsQSetIn {x i fam s : ZFSet.{u}} (hs : IsCodingList V s)
       twist (aleph1In V) (codingRel V fam s) (codingSup V s) R := by
     rcases hB _ hα _ (res_gen hG (B.index_lt hα)) with ⟨hl, -⟩ | ⟨a', -, h1, F₁, hF₁, h2⟩
     · exact (not_isLim_succ hl).elim
-    obtain rfl := succ_inj h1
+    obtain rfl := insert_inj h1
     obtain rfl := (isFunction_of_isFunc S.raw_func).2 _ _ _ hF₁ haF
     refine h2.trans ?_
     rw [S.aleph1]

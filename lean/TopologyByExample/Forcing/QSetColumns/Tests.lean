@@ -38,7 +38,7 @@ namespace TopologyByExample.Forcing
 open TransitiveModel TopologyByExample.Forcing.SplittingColumns
 
 /-- A finite set does not contain large naturals. -/
-private theorem exists_bound {a : ZFSet.{u}} (ha : Set.Finite {m | m ∈ a}) :
+private theorem exists_bound_notMem {a : ZFSet.{u}} (ha : Set.Finite {m | m ∈ a}) :
     ∃ n ∈ ZFSet.omega.{u}, ∀ m ∈ ZFSet.omega.{u}, n ∈ m → m ∉ a := by
   have hf : Set.Finite {k : ℕ | zfNat.{u} k ∈ a} :=
     ha.preimage (f := zfNat) zfNat_injective.injOn
@@ -130,7 +130,7 @@ theorem Book.Ready.smallTestsIn {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}} 
       refine ⟨T, trans hK hT, hTi.1, hT, hTi, fun q hq z hz h ↦ ?_⟩
       obtain ⟨a, ha, hTa⟩ := hT₀s q z (ZFSet.mem_sep.mpr
         ⟨ZFSet.pair_mem_prod.mpr ⟨hq, hz⟩, q, hq, z, hz, rfl, h⟩)
-      obtain ⟨n, hn, hna⟩ := exists_bound ha
+      obtain ⟨n, hn, hna⟩ := exists_bound_notMem ha
       exact ⟨n, hn, fun m hm hnm ↦ hTa m (hTT hm) (hna m (hTi.1 hm) hnm)⟩
   have hMW : M.carrier ⊆ (M.extend _ hGγ).carrier := subset_genericExtension _ hGγ.one_mem
   have hγi := B.index_lt hγ

@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.FormulaMeta.ElemTactic
+import TopologyByExample.Forcing.Examples.CohenGaps
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Primitive recursive functions in an elementary submodel
@@ -62,11 +64,6 @@ theorem Shape.mem (s : Shape) (r : ℕ) :
     PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦ s.eval ρ ∈ ρ r :=
   (PureDelta0.bex r s.eq).of_iff fun _ ↦ ⟨fun ⟨_, h, he⟩ ↦ he ▸ h, fun h ↦ ⟨_, h, rfl⟩⟩
 
-/-- A pair with a pair in the first coordinate. -/
-theorem pure_left (a b c r : ℕ) : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
-    ZFSet.pair (ZFSet.pair (ρ a) (ρ b)) (ρ c) ∈ ρ r :=
-  (Shape.node (.node (.var a) (.var b)) (.var c)).mem r
-
 /-- A pair with a pair in the second coordinate. -/
 theorem pure_right (a b c r : ℕ) : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
     ZFSet.pair (ρ a) (ZFSet.pair (ρ b) (ρ c)) ∈ ρ r :=
@@ -97,7 +94,7 @@ theorem ElemModel.exists_graph {V : Set ZFSet.{u}} [TransitiveModel V] {θ K : Z
         ZFSet.pair (ZFSet.pair a b) c ∈ G ↔ ∃ n ∈ ZFSet.omega.{u},
           ZFSet.pair u (ZFSet.pair n a) ∈ T ∧ ZFSet.pair v (ZFSet.pair n b) ∈ T ∧
             ZFSet.pair w (ZFSet.pair n c) ∈ T := by
-    elem_witness [pure_left, pure_right]
+    elem_witness [rnd_pureDelta0_pairPairMem, pure_right]
     let R x := ∃ a ∈ ZFSet.omega.{u}, ∃ b ∈ ZFSet.omega.{u}, ∃ c ∈ ZFSet.omega.{u},
       x = ZFSet.pair (ZFSet.pair a b) c ∧ ∃ n ∈ ZFSet.omega.{u},
         ZFSet.pair u (ZFSet.pair n a) ∈ T ∧ ZFSet.pair v (ZFSet.pair n b) ∈ T ∧
@@ -121,7 +118,7 @@ theorem ElemModel.exists_graph {V : Set ZFSet.{u}} [TransitiveModel V] {θ K : Z
     (h.omega_sub (zfNat_mem_omega r)) (h.omega_sub (zfNat_mem_omega p))
   refine ⟨G, hG, fun a b c ↦ (he _ (zfNat_mem_omega a) _ (zfNat_mem_omega b) _
     (zfNat_mem_omega c)).trans ?_⟩
-  simp only [exists_nat, hl, hr, hp]
+  simp only [exists_mem_omega, hl, hr, hp]
   exact ⟨fun ⟨n, h₁, h₂, h₃⟩ ↦ by simpa [Nat.unpaired, ← h₁, ← h₂] using h₃,
     fun h ↦ ⟨Nat.pair a b, by simp [h]⟩⟩
 

@@ -36,7 +36,7 @@ open TransitiveModel CanjarIteration
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
-private theorem pair_apply {F ξ a b : ZFSet.{u}} (hF : ZFSet.IsFunc a b F) (hξ : ξ ∈ a) :
+theorem pair_apply {F ξ a b : ZFSet.{u}} (hF : ZFSet.IsFunc a b F) (hξ : ξ ∈ a) :
     ZFSet.pair ξ (apply F ξ) ∈ F := by
   obtain ⟨y, hy, -⟩ := hF.2 ξ hξ
   rwa [apply_eq_of_mem (isFunction_of_isFunc hF) hy]

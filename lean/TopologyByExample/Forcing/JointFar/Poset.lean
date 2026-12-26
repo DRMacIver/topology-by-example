@@ -241,7 +241,7 @@ theorem jle_one (hp : p ∈ jconds V E Z k B) : JLe k B p (jcond V k B ∅ ∅ �
 
 theorem one_mem : jcond V k B ∅ ∅ ∅ ∅ ∈ jconds V E Z k B := by
   have h0 {X : ZFSet.{u}} (hX : X ∈ V) : ∅ ∈ ctbl V X :=
-    (mem_ctbl hX).mpr ⟨empty_mem V, ZFSet.empty_subset _, empty_countable⟩
+    (mem_ctbl hX).mpr ⟨empty_mem V, ZFSet.empty_subset _, isCountableIn_empty⟩
   exact jcond_mem.mpr ⟨h0 aleph1In_mem, omega_subset_aleph1In ZFSet.omega_zero,
     h0 S.marks_mem, h0 S.jproms_mem, fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
 

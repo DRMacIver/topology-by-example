@@ -43,19 +43,6 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
         ZFSet.pair ξ (ZFSet.pair p η) ∈ W ∧ Val f ξ n v ∧ ZFSet.pair r p ∈ l ∧
           FSNameMem (fsDomain M α) l F r ζ η
 
-/-- An uncountable set of countable ordinals is unbounded. -/
-theorem exists_mem_of_not_countable {U : ZFSet.{u}} (hU : U ∈ M) (hs : U ⊆ aleph1In M)
-    (hu : ¬ IsCountableIn M U) {γ : ZFSet.{u}} (hγ : γ ∈ aleph1In M) : ∃ ξ ∈ U, γ ∈ ξ := by
-  by_contra! h
-  have hs1 : insert γ γ ∈ aleph1In M := isLimitOrdinal_aleph1In.2.2 γ hγ
-  refine hu (isCountableIn_of_subset hU (trans aleph1In_mem hs1) (fun ξ hξ ↦ ?_)
-    (isCountableIn_of_mem_aleph1In hs1))
-  rcases (isOrdinal_aleph1In.mem (hs hξ)).mem_trichotomous (isOrdinal_aleph1In.mem hγ) with
-    h1 | rfl | h1
-  · exact ZFSet.mem_insert_of_mem _ h1
-  · exact ZFSet.mem_insert _ _
-  · exact (h ξ hξ h1).elim
-
 variable {book α β f : ZFSet.{u}}
 
 section Amalgam
@@ -394,7 +381,7 @@ private theorem fillsRel_limit (hf : IsFunction f)
         (definable_eq_restrict hβM 4 0)))))).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨n, hn, hkn, r, hr, hv⟩ := ih β hβ _ (pairSep_mem hR h1 (fsDomain_mem hβM))
     pairSep_subset (fun γ hγ ↦ by
-      obtain ⟨δ, hδ, hγδ⟩ := exists_mem_of_not_countable hU hUs hUc hγ
+      obtain ⟨δ, hδ, hγδ⟩ := unbounded_of_uncountable_aleph1 hU hUs hUc _ hγ
       obtain ⟨x, hx, -⟩ := hgf.2 δ (hUs hδ)
       obtain ⟨ξ, hξ, p, hp, rfl, hδξ⟩ := hgs _ _ hx
       have hq := restrict_mem_fsDomain hαM hβM hβs hp

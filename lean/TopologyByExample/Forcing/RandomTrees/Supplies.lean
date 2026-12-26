@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.RandomTrees.Generic
 public import TopologyByExample.Forcing.RandomTrees.Iterand
 import TopologyByExample.Forcing.Boolean.Inclusion
+import TopologyByExample.Forcing.TreePoset.Iterand
 
 /-!
 # Properties of the iterand for all good ideals
@@ -28,6 +29,7 @@ universe u
 namespace TopologyByExample.Forcing.RandomTrees
 
 open TransitiveModel ProperIteration RowHitting
+open TreePoset (val_stageOne)
 
 section Order
 
@@ -76,7 +78,7 @@ theorem supplies_idealOrderPoset :
   refine ForcingPoset.eq_of_data ?_ ?_ ?_
   · exact (Q.eval_P hK).trans (h₁ ▸ val_idealQP M P ho hK)
   · exact (Q.eval_le hK).trans (h₂ ▸ val_idealQle M P ho hK)
-  · exact (Q.eval_one hK).trans (h₃ ▸ val_idealOne (ho ▸ hK.one_mem))
+  · exact (Q.eval_one hK).trans (h₃ ▸ val_stageOne (ho ▸ hK.one_mem))
 
 /-- **The iterand.** In each preceding extension with the same `ω₁` the iterand is the poset for all
 good ideals of that extension. -/

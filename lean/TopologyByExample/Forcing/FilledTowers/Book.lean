@@ -55,7 +55,7 @@ theorem exists_eq_of_notMem_limitStages {α : ZFSet.{u}} (hα : α ∈ aleph2In 
 theorem insert_notMem_limitStages (γ : ZFSet.{u}) : insert γ γ ∉ limitStages N :=
   fun h ↦ (ZFSet.mem_sep.mp h).2 ⟨γ, ZFSet.mem_insert _ _, rfl⟩
 
-private theorem insert_inj {γ δ : ZFSet.{u}} (h : insert γ γ = insert δ δ) : γ = δ := by
+theorem insert_inj {γ δ : ZFSet.{u}} (h : insert γ γ = insert δ δ) : γ = δ := by
   rcases ZFSet.mem_insert_iff.mp (h ▸ ZFSet.mem_insert γ γ : γ ∈ insert δ δ) with h1 | h1
   · exact h1
   rcases ZFSet.mem_insert_iff.mp (h ▸ ZFSet.mem_insert δ δ : δ ∈ insert γ γ) with h2 | h2

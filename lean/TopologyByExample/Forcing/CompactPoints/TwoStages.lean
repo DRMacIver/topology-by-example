@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.CompactPoints.Iterand
 import TopologyByExample.Forcing.FarRelationRows.Uniformity
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.CompactPoints.Preserve
+import TopologyByExample.Forcing.Boolean.Extension
 
 /-!
 # Free sequences from two consecutive stages
@@ -113,7 +114,8 @@ theorem ChosenAt.keepsRealsAt {S : CSIterSpec M (aleph2In M.carrier)} {β : ZFSe
   intro hβ K hK H hH
   obtain ⟨π, C⟩ := hE hβ K hK
   obtain ⟨H', hH', he⟩ := C.exists_extend hH
-  exact (congrArg (fun N : CTM.{u} ↦ powersetIn N.carrier ZFSet.omega) (ctm_ext he)).symm.trans
+  exact (congrArg (fun N : CTM.{u} ↦ powersetIn N.carrier ZFSet.omega) (CTM.eq_of_carrier_eq
+    he)).symm.trans
     (reals_extend (supplies_stagePoset ht hβ _ rfl hK) hH')
 
 section Iteration
@@ -129,7 +131,7 @@ theorem ChosenAt.exists_extend {β : ZFSet.{u}} {E : Choice M (Pairs M)} (hE : C
   obtain ⟨H, hH, he⟩ := exists_split_upTo hG hβ hs
   obtain ⟨π, C⟩ := hE hβ _ (generic_upTo hG hβ)
   obtain ⟨H', hH', he'⟩ := C.exists_extend hH
-  exact ⟨H', hH', ctm_ext (he.trans he'.symm)⟩
+  exact ⟨H', hH', CTM.eq_of_carrier_eq (he.trans he'.symm)⟩
 
 /-- If the iterand adds no sets of natural numbers, then the next model has the same ones. -/
 theorem KeepsRealsAt.reals_succ {β : ZFSet.{u}} (h : KeepsRealsAt S β)
@@ -137,7 +139,7 @@ theorem KeepsRealsAt.reals_succ {β : ZFSet.{u}} (h : KeepsRealsAt S β)
     powersetIn (stage hG hs).carrier ZFSet.omega =
       powersetIn (stage hG hβ).carrier ZFSet.omega := by
   obtain ⟨H, hH, he⟩ := exists_split_upTo hG hβ hs
-  rw [ctm_ext he]
+  rw [CTM.eq_of_carrier_eq he]
   exact h hβ _ (generic_upTo hG hβ) H hH
 
 variable {B : FarRelationRows.Book M} (hAll : AllPic S) (hGCH : GCHIn M.carrier)

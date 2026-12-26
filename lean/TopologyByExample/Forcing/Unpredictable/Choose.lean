@@ -31,20 +31,6 @@ open TransitiveModel PPointLimit
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ} {b c x : ZFSet.{u}}
 
-/-- The union of two countable sets is countable. -/
-theorem isCountableIn_union {V : Set ZFSet.{u}} [TransitiveModel V] {a b : ZFSet.{u}} (ha : a ∈ V)
-    (hb : b ∈ V) (hac : IsCountableIn V a) (hbc : IsCountableIn V b) : IsCountableIn V (a ∪ b) := by
-  have h : a ∪ b = ZFSet.sUnion ({a, b} : ZFSet.{u}) := by
-    ext z
-    simp only [ZFSet.mem_union, ZFSet.mem_sUnion, ZFSet.mem_pair, exists_eq_or_imp,
-      exists_eq_left]
-  have hs : ({b} : ZFSet.{u}) ∈ V := TransitiveModel.singleton_mem hb
-  rw [h]
-  refine isCountableIn_sUnion_of_isCountableIn (insert_mem ha hs)
-    (isCountableIn_insert ha hs (isCountableIn_singleton hb)) fun s hs ↦ ?_
-  rcases ZFSet.mem_pair.mp hs with rfl | rfl
-  exacts [hac, hbc]
-
 /-- A function whose restrictions force its values to be conditions is a condition. -/
 theorem mem_of_coords (hb : b ∈ insert κ κ) {w : ZFSet.{u}} (hw : w ∈ M.carrier)
     (hf : IsFunction w) (hd : dom w ⊆ b) (hc : IsCountableIn M.carrier (dom w))

@@ -59,10 +59,10 @@ theorem Settles.happens (h : Settles I T E y) (hT : T ∈ M.carrier)
     obtain ⟨-, ht, hf⟩ := at_freeze.mp ha
     exact hf.truth he.mem (trans hT ht) (joint_generic hG hH) (mem_joint.mpr ⟨hp, hy⟩)
   rintro ⟨_, ⟨p, hp, w, hw, rfl⟩, ha⟩
-  obtain ⟨z, hz, hw', hy'⟩ := (generic_ground hH).directed hw hy
+  obtain ⟨z, hz, hw', hy'⟩ := (IsGeneric.of_lift hH).directed hw hy
   have hp' := hG.subset hp
   have ht := (he.parts ha).2
-  exact ⟨p, hp, at_freeze.mpr ⟨hp', ht, h _ ((generic_ground hH).subset hz) hy' _ hp' _ ht
+  exact ⟨p, hp, at_freeze.mpr ⟨hp', ht, h _ ((IsGeneric.of_lift hH).subset hz) hy' _ hp' _ ht
     (he.down (prodPoset_le_iff.mpr ⟨.refl hp', hw'⟩) ha)⟩⟩
 
 /-- Forcing the frozen event is equivalent to support in any pattern extending the

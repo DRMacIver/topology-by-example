@@ -37,15 +37,6 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-private theorem pair_apply {a b f x : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (hx : x ∈ a) :
-    ZFSet.pair x (apply f x) ∈ f := by
-  obtain ⟨y, hy, -⟩ := hf.2 x hx
-  rwa [apply_eq_of_mem (isFunction_of_isFunc hf) hy]
-
-private theorem ran_subset {a b f : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) : ran f ⊆ b := fun _ hy ↦
-  have ⟨_, h⟩ := mem_ran.mp hy
-  (ZFSet.pair_mem_prod.mp (hf.1 h)).2
-
 /-- Some sets `a` and `b` in `M` of members of `E`, where all members of `a` and no members of `b`
 belong to `U`, ensure the property `Φ`: it holds for all pairs of sets which contain `a` and `b`. -/
 @[expose] def Ensured (M : Set ZFSet.{u}) [TransitiveModel M] (E U : ZFSet.{u})

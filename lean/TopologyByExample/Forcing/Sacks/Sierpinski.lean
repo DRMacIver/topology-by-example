@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import TopologyByExample.Forcing.Sacks.Luzin
+import TopologyByExample.Forcing.PartitionForcing.Width
 
 /-!
 # Sierpiński Set Preservation in Iterated Sacks Forcing
@@ -50,17 +51,13 @@ This file was written by Gemini (Google's AI model) working under the direction 
 namespace TopologyByExample.Forcing
 
 open TransitiveModel
+open PartitionForcing (definable_hasInjectionIn)
 
 universe u
 
 /-! ## Section 1: Finite Level Pairs, Scaling Sets, and `SmallPair` -/
 
 section SmallPairHelpers
-
-private theorem zfNat_subset_of_le' {a b : ℕ} (h : a ≤ b) : zfNat.{u} a ⊆ zfNat.{u} b := by
-  intro x hx
-  obtain ⟨k, hk, rfl⟩ := mem_zfNat_nat_iff.mp hx
-  exact zfNat_mem_iff.mpr (Nat.lt_of_lt_of_le hk h)
 
 /-- The ground-model set of pairs `(D, S)` with `D ∈ ω` and `S ⊆ rndLevel D`. -/
 noncomputable def finLevelPairs (N : Set ZFSet.{u}) [TransitiveModel N] : ZFSet.{u} :=
@@ -79,8 +76,8 @@ theorem definable2_rndLevel {N : Set ZFSet.{u}} [TransitiveModel N] :
       (∀ s ∈ ρ 1, s ∈ ρ 3 ∧ ZFSet.IsFunc (ρ 0) (ρ 4) s) ∧
       (∀ s ∈ ρ 3, ZFSet.IsFunc (ρ 0) (ρ 4) s → s ∈ ρ 1)) :=
     (PureDelta0.mem 0 2).and <|
-    (PureDelta0.ball 1 ((PureDelta0.mem 0 4).and (pureDelta0_isFunc 1 5 0))).and
-      (PureDelta0.ball 3 ((pureDelta0_isFunc 1 5 0).imp (PureDelta0.mem 0 2)))
+    (PureDelta0.ball 1 ((PureDelta0.mem 0 4).and (PureDelta0.isFunc 1 5 0))).and
+      (PureDelta0.ball 3 ((PureDelta0.isFunc 1 5 0).imp (PureDelta0.mem 0 2)))
   refine ((((hForm.toDefinablePred (M := N)).reindex
     (fun | 0 => 3 | 1 => 4 | 2 => 0 | 3 => 1 | _ => 2)).spec hW).spec hB).spec h2 |>.of_iff
     fun ρ _ => ?_
@@ -108,7 +105,7 @@ theorem finLevelPairs_mem {N : Set ZFSet.{u}} [TransitiveModel N] :
         ∀ s ∈ S, ZFSet.IsFunc D (ρ 3) s) :=
     PureDelta0.bex 1 <| PureDelta0.bex 3 <|
       (PureDelta0.isPair 1 0 2).and <|
-      PureDelta0.ball 0 (pureDelta0_isFunc 2 6 0)
+      PureDelta0.ball 0 (PureDelta0.isFunc 2 6 0)
   refine sep_mem_of_definable ((hForm.toDefinable1 (M := N)
     [ZFSet.omega.{u}, powersetIn N rndBinSeqs.{u}, zfNat.{u} 2] fun z hz => by
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
@@ -144,20 +141,6 @@ theorem finset_to_finLevelPairs {N : Set ZFSet.{u}} [TransitiveModel N] (D : ℕ
     (mem_powersetIn hB).mpr ⟨hSM, fun t ht => ZFSet.sep_subset (hSSubLev ht)⟩
   refine ⟨hSM, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega D, hSPow⟩,
     zfNat.{u} D, zfNat_mem_omega D, S, hSPow, rfl, hSSubLev⟩, hSMem⟩
-
-/-- Helper: `rndLevel d ∈ N` for every `d ∈ ω`. -/
-private theorem rndLevel_mem_of_omega {N : Set ZFSet.{u}} [TransitiveModel N] {d : ZFSet.{u}}
-    (hd : d ∈ ZFSet.omega.{u}) : rndLevel d ∈ N := by
-  obtain ⟨d', rfl⟩ := mem_omega_iff.mp hd
-  have hFin := finset_to_finLevelPairs (N := N) d' Finset.univ
-  have hEq : rndLevel (zfNat.{u} d') = ZFSet.sUnion (ZFSet.range
-      (fun f : (Finset.univ : Finset (Fin d' → Bool)) =>
-        ({binSeqOfFin.{u} d' f.val} : ZFSet.{u}))) := ZFSet.ext fun t => by
-    rw [hFin.2.2]
-    exact ⟨fun ht => let ⟨f, hf⟩ := exists_binSeqOfFin_of_mem_rndLevel ht
-        ⟨f, Finset.mem_univ f, hf⟩,
-      fun ⟨f, _, hf⟩ => hf ▸ binSeqOfFin_mem_rndLevel d' f⟩
-  exact hEq ▸ hFin.1
 
 /-- Scaling set `Scale(N, ι, k, j) = (4 × (k + 1)) × (2^j × sacksIndexSet N (ι(k, j)))` of exact
 cardinality `4 * (k + 1) * 2^j * 2^(ι(k, j)^3)`. -/
@@ -270,7 +253,7 @@ theorem definable3_sacksScale {N : Set ZFSet.{u}} [TransitiveModel N] {ι : ZFSe
       ZFSet.pair_mem_prod.mpr ⟨hkW, hjW⟩
     have hmW : apply ι (ZFSet.pair (ρ 0) (ρ 1)) ∈ ZFSet.omega.{u} := apply_mem_codomain hιF hkj
     have hIdxM := sacksIndexSet_mem (N := N) (hTrans hW hmW)
-    have hLjM := rndLevel_mem_of_omega (N := N) hjW
+    have hLjM := rndLevel_mem (M := N) hjW
     have hP1M := prod_mem h4 (hTrans hW (ZFSet.omega_succ hkW))
     have hP2M := prod_mem hLjM hIdxM
     refine ⟨insert (ρ 0) (ρ 0), hTrans hW (ZFSet.omega_succ hkW),
@@ -312,11 +295,11 @@ theorem definable3_smallPair {N : Set ZFSet.{u}} [TransitiveModel N] {ι : ZFSet
     (PureDelta0.mem 4 8).toDefinablePred.and <|
     (PureDelta0.mem 3 9).toDefinablePred.and <|
     (PureDelta0.isPair 4 3 7).toDefinablePred.and <|
-    (PureDelta0.ball 3 (pureDelta0_isFunc 5 11 0)).toDefinablePred.and <|
+    (PureDelta0.ball 3 (PureDelta0.isFunc 5 11 0)).toDefinablePred.and <|
     ((definable3_sacksScale hιN hιF).reindex (fun | 0 => 5 | 1 => 6 | _ => 2)).and <|
     (pureDelta0_isProd 2 3 1).toDefinablePred.and <|
     (definable2_rndLevel.reindex (fun | 0 => 4 | _ => 0)).and <|
-    (definable2_hasInjectionIn.reindex (fun | 0 => 1 | _ => 0))
+    (definable_hasInjectionIn.reindex (fun | 0 => 1 | _ => 0))
   have hEx := DefinablePred.ex <| DefinablePred.ex <| DefinablePred.ex <|
     DefinablePred.ex <| DefinablePred.ex hCore
   refine (((hEx.reindex (fun | 0 => 3 | 1 => 4 | 2 => 5 | 3 => 0 | 4 => 1 | _ => 2)).spec
@@ -332,11 +315,11 @@ theorem definable3_smallPair {N : Set ZFSet.{u}} [TransitiveModel N] {ι : ZFSet
     have hmW := apply_mem_codomain hιF hkj
     have hScM : sacksScale N ι (ρ 0) (ρ 1) ∈ N :=
       prod_mem (prod_mem (hTrans hW (zfNat_mem_omega 4)) (hTrans hW (ZFSet.omega_succ hkW)))
-        (prod_mem (rndLevel_mem_of_omega hjW) (sacksIndexSet_mem (hTrans hW hmW)))
+        (prod_mem (rndLevel_mem hjW) (sacksIndexSet_mem (hTrans hW hmW)))
     have hSM : S ∈ N := ((mem_powersetIn hB).mp hSP).1
     refine ⟨D, hTrans hW hDW, S, hSM, sacksScale N ι (ρ 0) (ρ 1), hScM,
       ZFSet.prod (sacksScale N ι (ρ 0) (ρ 1)) S, prod_mem hScM hSM, rndLevel D,
-      rndLevel_mem_of_omega hDW, hDW, hSP, hp, fun s hs => (mem_rndLevel hDW).mp (hSSub hs),
+      rndLevel_mem hDW, hDW, hSP, hp, fun s hs => (mem_rndLevel hDW).mp (hSSub hs),
       ⟨hkW, hjW, rfl⟩, rfl, ⟨hDW, rfl⟩, hInj⟩
 
 /-- External arithmetic equivalence for `SmallPair`: for `k, j, D : ℕ` and
@@ -421,7 +404,7 @@ theorem smallPair_iff_card {N : Set ZFSet.{u}} [TransitiveModel N] {ι : ZFSet.{
     have hScM : sacksScale N ι (zfNat.{u} k) (zfNat.{u} j) ∈ N :=
       prod_mem (prod_mem (TransitiveModel.trans hW (zfNat_mem_omega 4))
         (TransitiveModel.trans hW (zfNat_mem_omega (k + 1))))
-        (prod_mem (rndLevel_mem_of_omega (zfNat_mem_omega j))
+        (prod_mem (rndLevel_mem (zfNat_mem_omega j))
           (sacksIndexSet_mem (hn' ▸ TransitiveModel.trans hW (zfNat_mem_omega n'))))
     have hgM : g ∈ N := sUnion_mem (finite_range_mem fun ab =>
       singleton_mem (pair_mem
@@ -516,7 +499,7 @@ private theorem card_newMiss_eq {T : ZFSet.{u}} (hT : rndIsTree T) {m D : ℕ} (
             exact (pair_mem_binSeqOfFin_iff m (proj f) ⟨i, hi⟩ b).mpr hb
         rw [hSub]
         exact hT.2 _ hInD (zfNat.{u} m) (zfNat_mem_omega m)
-          (dom_binSeqOfFin D f ▸ zfNat_subset_of_le' hmD)
+          (dom_binSeqOfFin D f ▸ zfNat_subset_of_le hmD)
     · intro hNotD
       by_cases hM : binSeqOfFin.{u} m (proj f) ∈ T
       · exact Or.inl ⟨hNotD, hM⟩
@@ -621,7 +604,7 @@ private theorem exists_scale0_bound {N : Set ZFSet.{u}} [TransitiveModel N] {ι 
   have hRelDef : Definable2 N Rel :=
     (DefinablePred.ex <|
       (((definable3_sacksScale hιN hιF).reindex (fun | 0 => 1 | 1 => 3 | _ => 0)).and
-        (definable2_hasInjectionIn.reindex (fun | 0 => 0 | _ => 2)))).reindex
+        (definable_hasInjectionIn.reindex (fun | 0 => 0 | _ => 2)))).reindex
       (fun | 0 => 1 | 1 => 2 | _ => 0) |>.spec (empty_mem N) |>.of_iff fun _ _ => by
       simp only [Rel, Function.comp_apply, envCons_zero, envCons_succ]
   obtain ⟨μ, hμN, hμF, hμSpec⟩ := exists_selector_of_definable (M := N) hW hW hRelDef fun k hk => by
@@ -631,7 +614,7 @@ private theorem exists_scale0_bound {N : Set ZFSet.{u}} [TransitiveModel N] {ι 
     have hScM : sacksScale N ι (zfNat.{u} k') ∅ ∈ N :=
       prod_mem (prod_mem (TransitiveModel.trans hW (zfNat_mem_omega 4))
         (TransitiveModel.trans hW (zfNat_mem_omega (k' + 1))))
-        (prod_mem (rndLevel_mem_of_omega ZFSet.omega_zero)
+        (prod_mem (rndLevel_mem ZFSet.omega_zero)
           (sacksIndexSet_mem (hn ▸ TransitiveModel.trans hW (zfNat_mem_omega n))))
     let g := ZFSet.sUnion (ZFSet.range (fun i : Fin R =>
       ({ZFSet.pair (eSc i).val (zfNat.{u} i.val)} : ZFSet.{u})))
@@ -728,8 +711,8 @@ private theorem select_tailSmall_fn {N : Set ZFSet.{u}} [TransitiveModel N]
     have hInB : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
         ZFSet.IsFunc (ρ 4) (ρ 12) (ρ 0) ∧ ρ 0 ∉ ρ 5 ∧
         ∃ r ∈ ρ 11, ZFSet.IsFunc (ρ 8) (ρ 12) r ∧ r ⊆ ρ 0 ∧ r ∈ ρ 5) :=
-      (pureDelta0_isFunc 4 12 0).and <| (PureDelta0.mem 0 5).not.and <|
-      PureDelta0.bex 11 <| (pureDelta0_isFunc 9 13 0).and <|
+      (PureDelta0.isFunc 4 12 0).and <| (PureDelta0.mem 0 5).not.and <|
+      PureDelta0.bex 11 <| (PureDelta0.isFunc 9 13 0).and <|
         (PureDelta0.subset 0 1).and (PureDelta0.mem 0 6)
     have hInnerD : DefinablePred N (fun ρ =>
         ∃ S ∈ ρ 6, ∃ pDS ∈ N, pDS = ZFSet.pair (ρ 0) S ∧
@@ -829,7 +812,7 @@ private theorem select_tailSmall_fn {N : Set ZFSet.{u}} [TransitiveModel N]
     hmkEq ▸ (apply_eq_of_mem (isFunction_of_isFunc hcF) hpTk).symm
   subst hTkEq
   obtain ⟨S, hSP, h1, h2', hSm⟩ := hAllD (zfNat.{u} D) (zfNat_mem_omega D)
-    (hn ▸ zfNat_subset_of_le' hnD)
+    (hn ▸ zfNat_subset_of_le hnD)
   rw [hn] at h1 h2'
   exact ⟨S, ((mem_powersetIn hB).mp hSP).1,
     fun t ht => let ⟨hF, hnt, hr⟩ := h1 t ht
@@ -958,7 +941,7 @@ private theorem slice_satisfies_smallPair {N : Set ZFSet.{u}} [TransitiveModel N
           exact (pair_mem_binSeqOfFin_iff (nrawN k r) _ ⟨i, hi⟩ b).mpr hb
       rw [hEqR]
       exact (hc.2 μk).1.1.2 _ hpre (zfNat.{u} (nrawN k r)) (zfNat_mem_omega _)
-        (dom_binSeqOfFin d0 _ ▸ zfNat_subset_of_le' hnLeD0)
+        (dom_binSeqOfFin d0 _ ▸ zfNat_subset_of_le hnLeD0)
     exact (Nat.mul_le_mul_left _ (Finset.card_le_card hBSub)).trans hCardB'
 
 /-- Helper: definability of the monotone level relation `MkLevel Nraw k j m`. -/
@@ -1042,8 +1025,8 @@ private theorem definable2_slicingSpec {N : Set ZFSet.{u}} [TransitiveModel N]
   have hInS : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       ZFSet.IsFunc (ρ 2) (ρ 18) (ρ 0) ∧ ρ 0 ∉ ρ 5 ∧
       ∃ r ∈ ρ 17, ZFSet.IsFunc (ρ 4) (ρ 18) r ∧ r ⊆ ρ 0 ∧ r ∈ ρ 5) :=
-    (pureDelta0_isFunc 2 18 0).and <| (PureDelta0.mem 0 5).not.and <|
-    PureDelta0.bex 17 <| (pureDelta0_isFunc 5 19 0).and <|
+    (PureDelta0.isFunc 2 18 0).and <| (PureDelta0.mem 0 5).not.and <|
+    PureDelta0.bex 17 <| (PureDelta0.isFunc 5 19 0).and <|
       (PureDelta0.subset 0 1).and (PureDelta0.mem 0 6)
   have hBranch2 :=
     DefinablePred.bex hTrans 2 <| DefinablePred.bex hTrans 3 <| DefinablePred.ex <|
@@ -1136,7 +1119,7 @@ private theorem exists_nullCode_slicing_fn {M_cls N : Set ZFSet.{u}} [Transitive
     intro k j; rcases j with _ | r
     · exact Or.inl ⟨rfl, rfl⟩
     · refine Or.inr ⟨fun h => ZFSet.notMem_empty (zfNat.{u} r) (h ▸ ZFSet.mem_insert _ _),
-        fun x hx => ?_, fun x hx => zfNat_subset_of_le' (le_max_left _ _) hx,
+        fun x hx => ?_, fun x hx => zfNat_subset_of_le (le_max_left _ _) hx,
         fun i hi v _ hpv x hx => ?_⟩
       · obtain ⟨a, haLt, rfl⟩ := mem_zfNat_nat_iff.mp hx
         rcases lt_or_ge a (r + 1) with hlt | hge
@@ -1158,7 +1141,7 @@ private theorem exists_nullCode_slicing_fn {M_cls N : Set ZFSet.{u}} [Transitive
         have hvEq : v = zfNat.{u} (nrawN k i') :=
           (apply_eq_of_mem (isFunction_of_isFunc hNrawF) hpv).symm.trans (hnrawN k i')
         rw [hvEq] at hx
-        exact zfNat_subset_of_le'
+        exact zfNat_subset_of_le
           ((Finset.le_sup (f := fun i => nrawN k i) (Finset.mem_range.mpr hi'Lt)).trans
             (le_max_right _ _)) hx
   have hMkLevelUniq : ∀ k j m : ZFSet.{u}, MkLevel k j m → ∀ m' : ZFSet.{u}, MkLevel k j m' →
@@ -1259,7 +1242,7 @@ private theorem exists_nullCode_slicing_fn {M_cls N : Set ZFSet.{u}} [Transitive
         (restrict t (zfNat.{u} (Mseq k j))) :=
       ⟨fun pr hpr => let ⟨hprt, a, ha, b, hEq⟩ := mem_restrict.mp hpr
           hEq ▸ ZFSet.pair_mem_prod.mpr ⟨ha, (ZFSet.pair_mem_prod.mp (htF.1 (hEq ▸ hprt))).2⟩,
-       fun a ha => let ⟨b, hab, hu⟩ := htF.2 a (zfNat_subset_of_le' (hMseqMono k j) ha)
+       fun a ha => let ⟨b, hab, hu⟩ := htF.2 a (zfNat_subset_of_le (hMseqMono k j) ha)
           ⟨b, mem_restrict.mpr ⟨hab, a, ha, b, rfl⟩, fun b' hb' => hu b' (mem_restrict.mp hb').1⟩⟩
     exact hS2 t (ZFSet.sep_subset htLev) htF hnt
       ⟨restrict t (zfNat.{u} (Mseq k j)), mem_finSeqs.mpr ⟨_, zfNat_mem_omega _, hrF⟩,
@@ -1519,7 +1502,7 @@ private theorem pruned_and_dense_of_hit_bound {U : ZFSet.{u}} {k : ℕ}
     obtain ⟨ds1, rfl⟩ := mem_omega_iff.mp hdsW
     let D := max d1 ds1
     have hdsSubD : dom s ⊆ zfNat.{u} D :=
-      dom_eq_of_isFunc hsF ▸ zfNat_subset_of_le' (le_max_right _ _)
+      dom_eq_of_isFunc hsF ▸ zfNat_subset_of_le (le_max_right _ _)
     obtain ⟨t, htL, hst, htAv⟩ := (ZFSet.mem_sep.mp hs).2 (zfNat.{u} D) (zfNat_mem_omega D) hdsSubD
     obtain ⟨ft, rfl⟩ := exists_binSeqOfFin_of_mem_rndLevel htL
     let fs : Fin d1 → Bool := fun i => ft ⟨i.val, Nat.lt_of_lt_of_le i.isLt (le_max_left _ _)⟩
@@ -1587,7 +1570,7 @@ private theorem pruned_and_dense_of_hit_bound {U : ZFSet.{u}} {k : ℕ}
       hFail true (by rw [← hChildEq true]; exact hNone (zfNat.{u} 1) one_mem_zfNat_two)
     let D := max d0 d1
     have hSubD : dom (binSeqOfFin.{u} m' fs) ⊆ zfNat.{u} D :=
-      dom_binSeqOfFin m' fs ▸ zfNat_subset_of_le' (by omega)
+      dom_binSeqOfFin m' fs ▸ zfNat_subset_of_le (by omega)
     obtain ⟨t, htL, hst, htAv⟩ := (ZFSet.mem_sep.mp hs).2 (zfNat.{u} D) (zfNat_mem_omega D) hSubD
     obtain ⟨ft, rfl⟩ := exists_binSeqOfFin_of_mem_rndLevel htL
     cases hBit : ft ⟨m', by omega⟩
@@ -1748,7 +1731,7 @@ private theorem build_ground_nullCode_from_slalom (M : CTM.{u}) {ι Sl : ZFSet.{
       DefinablePred.ball hTrans 2 <|
       (PureDelta0.ball_dom 2 (PureDelta0.mem 0 1)).toDefinablePred.imp <|
       DefinablePred.bex hTrans 4 <|
-      (pureDelta0_isFunc 1 6 0).toDefinablePred.and <|
+      (PureDelta0.isFunc 1 6 0).toDefinablePred.and <|
       (PureDelta0.subset 3 0).toDefinablePred.and <|
       hAvoidU.reindex (fun | 0 => 0 | 1 => 1 | 2 => 2 | 3 => 3 | _ => 5)
     refine ((((hForm.reindex (fun | 0 => 3 | 1 => 4 | 2 => 0 | 3 => 1 | _ => 2)).spec
@@ -1819,14 +1802,14 @@ theorem sacksIter_nullCode_covered_by_ground (M : CTM.{u}) {G : Set ZFSet.{u}}
     have hEqR : restrict x (zfNat.{u} n0) =
         restrict (restrict x (zfNat.{u} (Mseq n0))) (zfNat.{u} n0) := by
       refine ZFSet.ext fun pr => ?_; rw [mem_restrict, mem_restrict, mem_restrict]
-      exact ⟨fun ⟨h1, a, ha, b, hEq⟩ => ⟨⟨h1, a, zfNat_subset_of_le' (hMGe n0) ha, b, hEq⟩,
+      exact ⟨fun ⟨h1, a, ha, b, hEq⟩ => ⟨⟨h1, a, zfNat_subset_of_le (hMGe n0) ha, b, hEq⟩,
           a, ha, b, hEq⟩, fun ⟨⟨h1, _⟩, a, ha, b, hEq⟩ => ⟨h1, a, ha, b, hEq⟩⟩
     have hDom : dom (restrict x (zfNat.{u} (Mseq n0))) = zfNat.{u} (Mseq n0) :=
       dom_eq_of_isFunc ((mem_rndLevel (zfNat_mem_omega (Mseq n0))).mp
         (restrict_mem_rndLevel_of_cantor hxF (Mseq n0)))
     rw [hEqR, hμk]
     exact (hc.2 μk).1.1.2 _ (hμk ▸ hIn) (zfNat.{u} n0) (zfNat_mem_omega n0)
-      (hDom.symm ▸ zfNat_subset_of_le' (hMGe n0))
+      (hDom.symm ▸ zfNat_subset_of_le (hMGe n0))
   classical
   have hEx : ∃ r, restrict x (zfNat.{u} (Mseq r)) ∉ apply c (apply μ (zfNat.{u} k)) := ⟨n0, hNotAt⟩
   let r := Nat.find hEx
@@ -1851,7 +1834,7 @@ theorem sacksIter_nullCode_covered_by_ground (M : CTM.{u}) {G : Set ZFSet.{u}}
     refine ZFSet.ext fun pr => ?_; rw [mem_restrict, mem_restrict, mem_restrict]
     exact ⟨fun ⟨⟨h1, _⟩, a, ha, b, hEq⟩ => ⟨h1, a, ha, b, hEq⟩,
       fun ⟨h1, a, ha, b, hEq⟩ =>
-        ⟨⟨h1, a, zfNat_subset_of_le' (hMMono j) ha, b, hEq⟩, a, ha, b, hEq⟩⟩
+        ⟨⟨h1, a, zfNat_subset_of_le (hMMono j) ha, b, hEq⟩, a, ha, b, hEq⟩⟩
   have huS : u ∈ S := hSInc u huLev hrNot (hResEq ▸ hjIn)
   have hkj := ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega k, zfNat_mem_omega j⟩
   obtain ⟨m, hm⟩ := mem_omega_iff.mp (apply_mem_codomain hιInj.1 hkj)

@@ -15,6 +15,7 @@ import TopologyByExample.Forcing.PartitionTight.Wide
 import TopologyByExample.Forcing.Universe.Borel
 import all TopologyByExample.Forcing.JointProfiles.QSets
 import all TopologyByExample.Forcing.PartitionQSet.Realised
+import TopologyByExample.Forcing.BoundedQSet.Realised
 
 /-!
 # Uncountable `Q`-sets and countably compact dense systems
@@ -140,7 +141,7 @@ theorem exists_qSet_partition_compact : ∃ N : CTM.{u}, ContinuumEqAleph2In N.c
   obtain ⟨C, B, A, e, X, L⟩ := PartitionQSet.exists_lines hCH
   let D : Ground M.carrier := ⟨B, A, e, L.setting.memB, L.setting.memA, L.setting.meme⟩
   obtain ⟨b', hb', hb0⟩ := PartitionQSet.exists_constant M
-  have hT := PartitionQSet.isBackdrop_spec D hb'
+  have hT := isBackdrop_spec D hb'
   have hTL : Supplies (spec M D hb') fun N Q ↦
       PartitionTight.PreservesLines N.carrier Q C (Index M.carrier) B X :=
     PartitionQSet.supplies_codes_preservesLines D hb' L.params hb0

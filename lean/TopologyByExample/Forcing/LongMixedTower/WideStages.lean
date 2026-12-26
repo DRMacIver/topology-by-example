@@ -73,7 +73,7 @@ private theorem family_mem {N : Set ZFSet.{u}} [TransitiveModel N] {O X F f : ZF
       ∃ x ∈ F, ZFSet.pair ξ x ∈ f ∧ b ∈ x) (ZFSet.prod O X) ∈ N :=
   sep_mem_of_definable (by zfdef) (prod_mem hO hX)
 
-private theorem row_mem {N : Set ZFSet.{u}} [TransitiveModel N] {X C ξ : ZFSet.{u}}
+theorem row_mem {N : Set ZFSet.{u}} [TransitiveModel N] {X C ξ : ZFSet.{u}}
     (hX : X ∈ N) (hC : C ∈ N) (hξ : ξ ∈ N) :
     ZFSet.sep (fun b ↦ ZFSet.pair ξ b ∈ C) X ∈ N :=
   sep_mem_of_definable (by zfdef) hX

@@ -73,7 +73,7 @@ theorem CountableTail.mask (h : CountableTail I T E)
   obtain ⟨hd', he'⟩ := (happens_mask (joint_generic hG hH).toIsFilter hd he).mp h
   exact (happens_mask (joint_generic hG hK).toIsFilter hd he).mpr
     ⟨hh' _ hy (fun _ h ↦ hys (ZFSet.mem_union.mpr (.inr h))) _ hG _ _
-      (generic_ground hH) (generic_ground hK) h₁ h₂ hd',
+      (IsGeneric.of_lift hH) (IsGeneric.of_lift hK) h₁ h₂ hd',
       (hh _ hy (fun _ h ↦ hys (ZFSet.mem_union.mpr (.inl h)))).imp he hT ht hG hH hK h₁ h₂ he'⟩
 
 /-- A single countable set of tail coordinates suffices for all parameters of a name. -/

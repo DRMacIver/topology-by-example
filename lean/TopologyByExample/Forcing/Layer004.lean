@@ -1331,7 +1331,7 @@ theorem transitiveModel_mostowskiCollapse_elementarySubstructure
 
 /-! ### Existence of a Countable Transitive Model of ZFC -/
 
-private theorem natToZF_injective : Function.Injective natToZF.{u} := by
+theorem natToZF_injective : Function.Injective natToZF.{u} := by
   intro m n h
   have hr : (natToZF.{u} m).rank = (natToZF.{u} n).rank := congrArg ZFSet.rank h
   have hrank : ∀ k : ℕ, (natToZF.{u} k).rank = (k : Ordinal.{u}) := by

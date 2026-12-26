@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Pool
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # Uniformly presented second iterands
@@ -53,19 +53,12 @@ structure Describes (F : Recipe.{u}) (Q : ForcingPoset V) (b c d : ZFSet.{u}) : 
   /-- The top element. -/
   top : Defines F.top V b c d Q.one
 
-/-- Equality of forcing orders with identical data. -/
-theorem poset_ext {Q : ForcingPoset V} (hp : P.P = Q.P) (hl : P.le = Q.le)
-    (ht : P.one = Q.one) : P = Q := by
-  cases P
-  cases Q
-  congr
-
 variable {F : Recipe.{u}}
 
 /-- If a recipe specifies an order then the order is unique. -/
 theorem Describes.unique {Q : ForcingPoset V} (h : Describes F P b c d) (g : Describes F Q b c d) :
     P = Q :=
-  poset_ext ((g.points _ P.P_mem).mp ((h.points _ P.P_mem).mpr rfl))
+  ForcingPoset.ext_fields ((g.points _ P.P_mem).mp ((h.points _ P.P_mem).mpr rfl))
     ((g.order _ P.le_mem).mp ((h.order _ P.le_mem).mpr rfl))
     ((g.top _ P.one_mem).mp ((h.top _ P.one_mem).mpr rfl))
 
@@ -139,7 +132,7 @@ theorem Ready.data (he : Ready F P b c d) (hb : Name P b) (hc : Name P c) (hd : 
       B_full := fun _ hp _ hx hn' hf ↦ full ⟨ha, hn⟩ ⟨ho, ht⟩ hp hx hn' hf }
   refine ⟨R, h₁, h₂, h₃, rfl, fun G hg ↦ ?_⟩
   obtain ⟨Q, hp, hl, ht, hq⟩ := hv _ hg
-  have eq : R.eval hg = Q := poset_ext ((R.eval_P hg).trans hp.symm)
+  have eq : R.eval hg = Q := ForcingPoset.ext_fields ((R.eval_P hg).trans hp.symm)
     ((R.eval_le hg).trans hl.symm) ((R.eval_one hg).trans ht.symm)
   rwa [eq]
 

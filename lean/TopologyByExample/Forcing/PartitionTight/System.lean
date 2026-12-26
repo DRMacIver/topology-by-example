@@ -13,6 +13,7 @@ import all TopologyByExample.Forcing.Examples.DominatingNumberBase
 import all TopologyByExample.Forcing.BoundedQSet.Ground
 import all TopologyByExample.Forcing.ShortIteration.Guess
 import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # The recursion for the partition and the tower
@@ -230,7 +231,7 @@ private theorem marksAt_iff {φ : ℕ → ZFSet.{u}} (hφ : ∀ i, Width V (part
     {y : ZFSet.{u}} : MarksAt φ (natSet U) y ↔ ∀ m : ℕ, zfNat m ∈ y ↔ m ∈ marks U := by
   have key (m : ℕ) : (∃ n ∈ ZFSet.omega.{u}, n ∈ natSet U ∧ ZFSet.pair n (zfNat 0) ∈ φ 0 ∧
       ZFSet.pair n (zfNat 0) ∉ φ 3 ∧ ZFSet.pair n (zfNat m) ∈ φ 5) ↔ m ∈ marks U := by
-    simp only [CreatureQSet.exists_nat, part_iff hφ, zfNat_mem_natSet, part]
+    simp only [exists_mem_omega, part_iff hφ, zfNat_mem_natSet, part]
     constructor
     · rintro ⟨n, hn, h0, h1, rfl⟩
       refine ⟨n.unpair.2.unpair.1 - 1, n.unpair.2.unpair.2, ?_, rfl⟩
@@ -337,7 +338,7 @@ private theorem codesAt_rows {P W E ι α r : ZFSet.{u}} {φ : ℕ → ZFSet.{u}
     ∀ n w : ℕ, InRow G 1 n w ↔ ∃ ξ ∈ W, ZFSet.pair α (ZFSet.pair (zfNat n) ξ) ∈ E ∧
       ∃ T ∈ P, ZFSet.pair T ξ ∈ ι ∧ zfNat w ∈ T := by
   have h (n : ℕ) := h _ (zfNat_mem_omega n)
-  simp only [CreatureQSet.exists_nat, part_iff hφ, zfNat_mem_natSet, part] at h
+  simp only [exists_mem_omega, part_iff hφ, zfNat_mem_natSet, part] at h
   refine ⟨fun j s ↦ (h _).trans ?_, fun n w ↦ (h _).trans ?_⟩
   · simp
   · simp

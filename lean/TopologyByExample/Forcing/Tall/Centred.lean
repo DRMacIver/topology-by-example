@@ -58,7 +58,7 @@ theorem centred_formula :
   have hc := PureDelta0.ball.{u} 6 ((pureDelta0_isInjection 2 0 1).imp
     (PureDelta0.ball 7 ((PureDelta0.ball 3 (PureDelta0.pair_mem 0 1 5)).imp
       (PureDelta0.bex 7 (PureDelta0.ball 4 (PureDelta0.pair_mem 1 0 8))))))
-  have hf := (pureDelta0_isFunc.{u} 3 4 0).toPureFormula.and
+  have hf := (PureDelta0.isFunc.{u} 3 4 0).toPureFormula.and
     ((PureDelta0.subset 0 4).toPureFormula.imp hc.toPureFormula.all).all
   exact hr.toPureFormula.and (ht.toPureFormula.and (hl.toPureFormula.and hf.ex))
 

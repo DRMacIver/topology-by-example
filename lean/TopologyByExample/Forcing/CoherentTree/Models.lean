@@ -15,6 +15,7 @@ import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
 import TopologyByExample.Forcing.SouslinExtension.QSet
+import TopologyByExample.Forcing.MixedIteration.Book
 
 /-!
 # Souslin's hypothesis without uncountable Q-sets and with large cardinal invariants
@@ -35,6 +36,7 @@ universe u
 namespace TopologyByExample.Forcing.CoherentTree
 
 open TransitiveModel
+open FilteredBook (exists_book)
 
 /-- **Martin's axiom for a coherent Souslin tree.** There is a model with a coherent Souslin tree in
 which `𝔠 = 2^ℵ₁ = ℵ₂` and Martin's axiom at ℵ₁ holds for the posets whose product with the tree is
@@ -48,7 +50,7 @@ theorem exists_ctm_martinAxiomFor_coherent :
   let T := b3SouslinTreePoset S hS hT
   have hTc : HasCCC M.carrier T := b3SouslinTreePoset_hasCCC S hS hT
   obtain ⟨θ, Λ, f, g, hC⟩ := exists_isCode T (souslinTree_empty_and_inj hS hT).2
-  obtain ⟨b, hb, hbf, hgood, hhit⟩ := exists_restricted_book hGCH (definable3_twistGood hC.mem')
+  obtain ⟨b, hb, hbf, hgood, hhit⟩ := exists_book hGCH (definable3_twistGood hC.mem')
   have hκ := ZFSet.mem_insert (aleph2In M.carrier) (aleph2In M.carrier)
   let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) hκ
   have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ hκ

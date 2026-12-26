@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SubOstaszewski.Internal
+public import TopologyByExample.Forcing.LindelofCones.Syntax
 import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
@@ -65,12 +66,12 @@ private theorem dense_def (w κ S : ℕ) :
         (delta0_nb (S + 5) 2 1 0)))))).toPureFormula))
 
 private def Expanded (T : Set ZFSet.{u}) : Prop :=
-  ∃ w ∈ T, w = ZFSet.omega ∧ ∃ κ ∈ T, AlephAt T w κ ∧ ∃ F ∈ T, FinAt T w κ F ∧
+  ∃ w ∈ T, w = ZFSet.omega ∧ ∃ κ ∈ T, PureFormula.AlephAt T w κ ∧ ∃ F ∈ T, FinAt T w κ F ∧
     ∃ E ∈ T, E = ∅ ∧ ∃ S ∈ T, (CodeAt w κ S ∧ StagesAt w κ E F S) ∧ DenseAt T w κ S
 
 private theorem expanded_def : PureFormula (fun T : Set ZFSet.{u} ↦ fun _ ↦ Expanded T) :=
   PureFormula.ex ((isOmega 0).toPureFormula.and
-    (PureFormula.ex ((aleph_def 1 0).and
+    (PureFormula.ex ((PureFormula.alephAt 1 0).and
       (PureFormula.ex ((fin_def 2 1 0).and
         (PureFormula.ex ((isEmpty 0).toPureFormula.and
           (PureFormula.ex (((code_def 4 3 0).and (stages_def 4 3 1 2 0)).toPureFormula.and

@@ -32,6 +32,7 @@ universe u
 namespace TopologyByExample.Forcing.EfimovTree
 
 open TransitiveModel Book CccPrecaliber IndependentSplitting Runs
+open Filling (pairSep_subset)
 
 variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
   {α a b c d e g i k n s t x ρ C C' H' I K : ZFSet.{u}}

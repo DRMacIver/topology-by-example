@@ -29,22 +29,7 @@ open ZFFormula
 
 section NiceNamePoolAndOCA
 
-
 /-! ### Part 2B: `collapsePoset` Preserves `¬ OCASigmaK1HomIn` -/
-
-/-- `finSeqs ω` is countable inside any transitive model `M`. -/
-private theorem isCountableIn_finSeqs_omega_in {M : Set ZFSet.{u}} [TransitiveModel M] :
-    IsCountableIn M (finSeqs ZFSet.omega.{u}) := by
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have h1Reg : IsRegularCardinalIn M (aleph1In M) := isRegularCardinalIn_aleph1In
-  have hW1 : ZFSet.omega.{u} ∈ aleph1In M := omega_mem_aleph1In
-  have hFS_H : finSeqs ZFSet.omega.{u} ∈ heredCardLtIn M (aleph1In M) :=
-    finSeqs_mem_heredCardLtIn aleph1In_mem h1Reg hW1
-      (omega_mem_heredCardLtIn aleph1In_mem h1Reg.1 hW1)
-  obtain ⟨κ, hκ1, hInj⟩ :=
-    exists_mem_hasInjectionIn_of_mem_heredCardLtIn aleph1In_mem h1Reg.1 hFS_H
-  exact isCountableIn_of_hasInjectionIn (finSeqs_mem_of_mem hW)
-    (TransitiveModel.trans aleph1In_mem hκ1) hInj (isCountableIn_of_mem_aleph1In hκ1)
 
 /-- For any `s ∈ finSeqs ω`, `s ⊆ x` implies `s ⊆ restrict x k` whenever `dom s ⊆ k`. -/
 private theorem finSeq_subset_restrict_of_subset {x s m : ZFSet.{u}}
@@ -179,7 +164,7 @@ private theorem sigmaClosed_prefixTrees_mem (M : CTM.{u})
   have hFSW_M : finSeqs ZFSet.omega.{u} ∈ M.carrier := finSeqs_mem_of_mem hW
   have hPowFSEq : TransitiveModel.powersetIn MG (finSeqs ZFSet.omega.{u}) =
       TransitiveModel.powersetIn M.carrier (finSeqs ZFSet.omega.{u}) :=
-    sigmaClosed_powersetIn_countable_eq M poset hclosed hG hFSW_M isCountableIn_finSeqs_omega_in
+    sigmaClosed_powersetIn_countable_eq M poset hclosed hG hFSW_M isCountableIn_finSeqs_omega
   have hPowFSM : TransitiveModel.powersetIn M.carrier (finSeqs ZFSet.omega.{u}) ∈ M.carrier :=
     TransitiveModel.powersetIn_mem hFSW_M
   have hFSW_MG : finSeqs ZFSet.omega.{u} ∈ MG := subset_genericExtension poset hG.one_mem hFSW_M
@@ -1356,7 +1341,7 @@ private theorem oca_shrink_W0_by_prefix {M : Set ZFSet.{u}} [TransitiveModel M]
         ∃ t ∈ Wm, ∀ i < m, u i ⊆ apply t (zfNat.{u} i) := by
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have hFSWSub : finSeqs ZFSet.omega.{u} ⊆ N :=
-    elemSubmodel_countable_subset hθM hθReg hWθ hEl hFSWN isCountableIn_finSeqs_omega_in
+    elemSubmodel_countable_subset hθM hθReg hWθ hEl hFSWN isCountableIn_finSeqs_omega
   have hNatInN : ∀ k : ℕ, zfNat.{u} k ∈ N := fun k =>
     elemSubmodel_omega_subset hθM hθReg hWθ hEl ⟨X, hXN⟩ (zfNat_mem_omega k)
   suffices hR : ∀ r ≤ m, ∃ Wr ∈ N, Wr ⊆ W₀ ∧
@@ -1447,7 +1432,7 @@ private theorem oca_find_compat_in_W0 {M : Set ZFSet.{u}} [TransitiveModel M]
   have hN0El := (hNProps (e 0) (he1 0 hmPos)).1.2.2
   have hFSWSubN0 : finSeqs ZFSet.omega.{u} ⊆ N (e 0) :=
     elemSubmodel_countable_subset hθM hθReg hWθ hN0El (hBaseIn (e 0) (he1 0 hmPos)).2.2.1
-      isCountableIn_finSeqs_omega_in
+      isCountableIn_finSeqs_omega
   have hNatInN : ∀ α ∈ aleph1In M, ∀ k : ℕ, zfNat.{u} k ∈ N α := fun α hα k =>
     elemSubmodel_omega_subset hθM hθReg hWθ (hNProps α hα).1.2.2 ⟨X, (hBaseIn α hα).1⟩
       (zfNat_mem_omega k)
@@ -2318,36 +2303,6 @@ private theorem oca_delta_to_sorted_tuples {M : Set ZFSet.{u}} [TransitiveModel 
     exact ⟨p, hpA₂, ZFSet.ext fun z => by
       rw [ZFSet.mem_sdiff]; exact ⟨h1 z, fun ⟨h3, h4⟩ => h2 z h3 h4⟩⟩
 
-/-- Helper: every countable subset of `aleph1In M` is bounded below `aleph1In M`. -/
-private theorem oca_countable_subset_aleph1_bounded {M : Set ZFSet.{u}} [TransitiveModel M]
-    {S : ZFSet.{u}} (hSM : S ∈ M) (hSSub : S ⊆ aleph1In M) (hSCnt : IsCountableIn M S) :
-    ∃ γ ∈ aleph1In M, ∀ α ∈ S, α ∈ γ := by
-  have h1M : aleph1In M ∈ M := aleph1In_mem
-  let u := ZFSet.sUnion S
-  have huM : u ∈ M := TransitiveModel.sUnion_mem hSM
-  have huOrd : ZFSet.IsOrdinal u :=
-    isOrdinal_sUnion fun α hα => isOrdinal_aleph1In.mem (hSSub hα)
-  have huCnt : IsCountableIn M u :=
-    isCountableIn_sUnion_of_isCountableIn hSM hSCnt
-      fun α hα => isCountableIn_of_mem_aleph1In (hSSub hα)
-  have hu1 : u ∈ aleph1In M := by
-    rcases ZFSet.IsOrdinal.mem_trichotomous huOrd (isOrdinal_aleph1In (M := M)) with
-        hlt | hEq | hgt
-    · exact hlt
-    · exact (not_isCountableIn_aleph1In (hEq ▸ huCnt)).elim
-    · exact (not_isCountableIn_aleph1In (isCountableIn_of_subset h1M huM
-        (fun _ hz => huOrd.isTransitive.mem_trans hz hgt) huCnt)).elim
-  have hSucc1 : insert u u ∈ aleph1In M := (isLimitOrdinal_aleph1In (M := M)).2.2 u hu1
-  have hSucc2 : insert (insert u u) (insert u u) ∈ aleph1In M :=
-    (isLimitOrdinal_aleph1In (M := M)).2.2 _ hSucc1
-  refine ⟨insert (insert u u) (insert u u), hSucc2, fun α hαS => ?_⟩
-  have hαLe : α ⊆ u := fun z hz => ZFSet.mem_sUnion.mpr ⟨α, hαS, hz⟩
-  rcases ZFSet.IsOrdinal.mem_trichotomous
-      ((isOrdinal_aleph1In (M := M)).mem (hSSub hαS)) huOrd with hlt | rfl | hgt
-  · exact ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert_of_mem _ hlt)
-  · exact ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert _ _)
-  · exact (ZFSet.mem_irrefl u (hαLe hgt)).elim
-
 /-- Helper: given countable `W₀` of `m`-tuples, ordinal `δ ∈ ω₁`, and uncountable `Δ`-system `A₂`
 with root `r`, find `δ' ∈ ω₁` bounding `δ` and all `seq`-indices of `⋃_{t ∈ W₀} ran t`, together
 with `p ∈ A₂` whose `p \ r` avoids `{ apply seq α | α ∈ δ' }`. -/
@@ -2458,7 +2413,7 @@ private theorem oca_bound_W0_and_pick_p {M : Set ZFSet.{u}} [TransitiveModel M]
     exact isCountableIn_of_subset hIdxM
       (TransitiveModel.insert_mem (hTrans h1M hδ1) (ran_mem hfMapM)) hSubU
       (isCountableIn_insert (hTrans h1M hδ1) (ran_mem hfMapM) hRanCnt)
-  obtain ⟨δ', hδ'1, hδ'Gt⟩ := oca_countable_subset_aleph1_bounded hIdxM ZFSet.sep_subset hIdxCnt
+  obtain ⟨δ', hδ'1, hδ'Gt⟩ := exists_bound_of_isCountableIn_aleph1 hIdxM ZFSet.sep_subset hIdxCnt
   have hδ'M : δ' ∈ M := hTrans h1M hδ'1
   let Hit := ZFSet.sep (fun p => ∃ α ∈ δ', ∃ y ∈ p, y ∉ r ∧ ZFSet.pair α y ∈ seq) A₂
   have hHitM : Hit ∈ M := by
@@ -2845,7 +2800,7 @@ theorem exists_thinOver_poset_of_ch {M : Set ZFSet.{u}} [TransitiveModel M]
          ⟨b, (ZFSet.pair_mem_prod.mp (hGSetFunc.1 hbγ)).1, hbγ⟩⟩
     exact isCountableIn_of_hasInjectionIn (ran_mem hGSetM) hAbadM
       (hasInjectionIn_of_hasSurjectionIn (ran_mem hGSetM) hAbadM hSurj) hAbadCnt
-  obtain ⟨αStar, hαStar1, hαStarGt⟩ := oca_countable_subset_aleph1_bounded (ran_mem hGSetM)
+  obtain ⟨αStar, hαStar1, hαStarGt⟩ := exists_bound_of_isCountableIn_aleph1 (ran_mem hGSetM)
     (fun γ hγ => let ⟨b, hbγ⟩ := mem_ran.mp hγ
       (ZFSet.pair_mem_prod.mp (hGSetFunc.1 hbγ)).2) hRanCnt
   let yStar := apply seq αStar
@@ -3151,7 +3106,6 @@ theorem ocaFinSubsetsIn_eq_of_extension (M : CTM.{u}) (poset : ForcingPoset M.ca
     exact ⟨hqM, hqX, hqFin⟩
   · rintro ⟨hqM, hqX, n, f, hfM, hfBij⟩
     exact ⟨hSub hqM, hqX, n, f, hSub hfM, hfBij⟩
-
 
 /-- First-order formula expressing that `(ρ 0, ρ 1, ρ 2)` is a proper forcing poset of finite
 `K₀`-homogeneous subsets of `X` (`⊆ ρ 3 = S`) ordered by `⊇`, with `K₀`-open basis `ρ 4 = B`,
@@ -4182,7 +4136,7 @@ theorem pfaIn_implies_ocaAleph1In (M : CTM.{u}) (hPFA : PFAIn M.carrier) :
               ⟨ZFSet.pair_mem_prod.mpr ⟨hxHX, hβ⟩, x, hxHX, β, hβ, rfl, hxβ⟩⟩
         exact isCountableIn_of_hasInjectionIn himgM hHXM
           (hasInjectionIn_of_hasSurjectionIn himgM hHXM hSurj) hHXCnt
-      obtain ⟨γ, hγ1, hγGt⟩ := oca_countable_subset_aleph1_bounded himgM ZFSet.sep_subset himgCnt
+      obtain ⟨γ, hγ1, hγGt⟩ := exists_bound_of_isCountableIn_aleph1 himgM ZFSet.sep_subset himgCnt
       obtain ⟨pr, hprH, hprE⟩ := hHMeets _ (hEIn𝒟 γ hγ1)
       obtain ⟨_, p, hpP, τ, hτB, hEq, x, hxX, hxF, hxNo⟩ := ZFSet.mem_sep.mp hprE
       have hxHX : x ∈ HX := ZFSet.mem_sep.mpr ⟨hxX, pr, hprH, p, hpP, τ, hτB, hEq, hxX, hxF⟩

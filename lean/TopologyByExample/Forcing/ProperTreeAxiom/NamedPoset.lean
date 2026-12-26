@@ -12,6 +12,7 @@ import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 import TopologyByExample.Forcing.Iteration.NamedPoset
 public import TopologyByExample.Forcing.Examples.PFAImpliesOCA
 public import TopologyByExample.Forcing.ProperTreeAxiom.ThinKeeps
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # Names for posets for open colourings which keep a Souslin tree
@@ -206,7 +207,7 @@ theorem collapsePoset_exists_keeping_poset (M : CTM.{u}) {X B W : ZFSet.{u}} (hX
   have hWG : W ∈ (M.extend P hG).carrier := subset_genericExtension P hG.one_mem hW
   refine ⟨⟨?_, e₁ ▸ hsub, e₁ ▸ ho, ?_, ?_, ht, hf⟩, fun H hH ↦ ?_⟩
   · convert hp using 1
-    exact forcingPoset_ext e₁ e₂ e₃
+    exact ForcingPoset.ext_fields e₁ e₂ e₃
   · unfold ForcingPoset.Le
     rw [e₁, e₂]
     exact hl

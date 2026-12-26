@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.PPoint.Limit
 public import TopologyByExample.Forcing.PPoint.LimitMaster
 public import TopologyByExample.Forcing.LaverHitting.Names
 import TopologyByExample.Forcing.NoNewReals.NameChain
+import TopologyByExample.Forcing.Examples.OCADefs
 
 /-!
 # Tables at the stages of an iteration
@@ -82,11 +83,6 @@ theorem quot_upward (hK : IsGeneric (P S hk) K) (hr : r ∈ quot S hβ k K)
   have h1 := csIter_le_restrict S hk hβ h
   exact mem_quot.mpr ⟨h.mem_right, hK.upward (mem_quot.mp hr).2 h1.mem_right h1⟩
 
-private theorem fst_mem {V : Set ZFSet.{u}} [TransitiveModel V] {a b : ZFSet.{u}}
-    (h : ZFSet.pair a b ∈ V) : a ∈ V := by
-  have h1 : ({a} : ZFSet.{u}) ∈ V := TransitiveModel.trans h (ZFSet.mem_pair.mpr (.inl rfl))
-  exact TransitiveModel.trans h1 (ZFSet.mem_singleton.mpr rfl)
-
 /-- Positive tables remain positive for the conditions with generic restriction. -/
 theorem PosTable.quot (h : PosTable C Ω (P S hβ).P (P S hβ).le T p w₀) (hkb : k ⊆ β)
     (hK : IsGeneric (P S hk) K) (hs : stepSet C Ω ∈ M.carrier) (hT : T ∈ M.carrier)
@@ -97,7 +93,7 @@ theorem PosTable.quot (h : PosTable C Ω (P S hβ).P (P S hβ).le T p w₀) (hkb
     obtain ⟨x, hx⟩ := exists_good C b m
     have : ZFSet.pair (ZFSet.pair b (zfNat m)) (ZFSet.pair (nd ([] : Node)) (nd ([] ++ [x]))) ∈
       stepSet C Ω := mem_stepSet.mpr ⟨hb, x, hx, rfl⟩
-    exact fst_mem (fst_mem (M.model.trans hs this))
+    exact oca_fst_mem_of_pair_mem (oca_fst_mem_of_pair_mem (M.model.trans hs this))
   have hzM : ZFSet.pair b (zfNat m) ∈ M.carrier := pair_mem hbM (nat_mem _)
   have hwM : nd w ∈ M.carrier := nat_mem _
   obtain ⟨r', hr', h1, u, hu, h2, h3⟩ := quot_dense hkb hK (R := fun r' ↦ ∃ u ∈ ZFSet.omega.{u},

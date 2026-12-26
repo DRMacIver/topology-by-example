@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.CanjarIteration.Ground
 import all TopologyByExample.Forcing.CanjarIteration.Ground
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PPoint.Recursion
+import TopologyByExample.Forcing.CompactnessFails.LongFamily
 
 /-!
 # Increasing unbounded families when `𝔟 = ℵ₁`
@@ -28,13 +29,9 @@ universe u
 namespace TopologyByExample.Forcing.CanjarIteration
 
 open TransitiveModel
+open CompactnessFails (pair_apply)
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
-
-private theorem pair_apply {F ξ a b : ZFSet.{u}} (hF : ZFSet.IsFunc a b F) (hξ : ξ ∈ a) :
-    ZFSet.pair ξ (apply F ξ) ∈ F := by
-  obtain ⟨y, hy, -⟩ := hF.2 ξ hξ
-  rwa [apply_eq_of_mem (isFunction_of_isFunc hF) hy]
 
 /-- If `𝔟 = ℵ₁`, there is an increasing sequence of length `ω₁` which no function bounds. -/
 private theorem exists_unbounded_sequence (hb : BoundingNumberEqAleph1In N) : ∃ T ∈ N,

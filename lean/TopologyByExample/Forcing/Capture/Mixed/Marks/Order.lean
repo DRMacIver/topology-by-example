@@ -91,8 +91,8 @@ theorem unpack (hp : p ∈ conditions P A) : ∃ a F, p = pack P A a F := by
 /-- The empty condition is valid. -/
 theorem initial (P : ForcingPoset V) (A : ZFSet.{u}) : Condition P A ∅ ∅ := by
   refine ⟨⟨?_, ?_, ?_, _, omega_mem_aleph1In, ?_, ?_⟩,
-    empty_mem _, ZFSet.empty_subset _, empty_countable,
-    empty_mem _, ZFSet.empty_subset _, empty_countable⟩ <;>
+    empty_mem _, ZFSet.empty_subset _, isCountableIn_empty,
+    empty_mem _, ZFSet.empty_subset _, isCountableIn_empty⟩ <;>
     exact fun _ h ↦ (ZFSet.notMem_empty _ h).elim
 
 /-- The two parts can only grow in a stronger condition. -/

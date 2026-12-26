@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.EfimovTree.Refine
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.SouslinExtension.Basic
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # Families with levels which are cofinal in a limit
@@ -254,8 +255,8 @@ theorem Reduct.exists_isRefinement_limit (hM : IsNodeModel hG I d c)
             ⟨(key₂ hw ht hqx).mpr ⟨hwt, s', hs', a', ha', D', hD', hc', hsa', h₁⟩,
               fun z hz ↦ h₁ ▸ h₂ z hz, fun z hz ↦ ?_⟩⟩
         · rw [hsb hqb, hX₁ hqx, h₂]
-        · rw [hsb (mem_trans_aleph1 hbO hz hqb), hX₁ (mem_trans_aleph1 hxO hz hqx), h₃ z hz]
-        · rw [hsb (mem_trans_aleph1 hbO (h₁ ▸ h₂ z hz) hqb), hX₁ (mem_trans_aleph1 hxO hz hw),
+        · rw [hsb (mem_aleph1In_trans hbO hz hqb), hX₁ (mem_aleph1In_trans hxO hz hqx), h₃ z hz]
+        · rw [hsb (mem_aleph1In_trans hbO (h₁ ▸ h₂ z hz) hqb), hX₁ (mem_aleph1In_trans hxO hz hw),
             h₃ z hz]
       · rintro ⟨hqx, hqδ, w, hw, t, ht, h, h'⟩
         obtain ⟨hwt, s', hs', a', ha', D', hD', hc', hsa', -⟩ := (key₃ hw ht hw).mp h
@@ -267,12 +268,13 @@ theorem Reduct.exists_isRefinement_limit (hM : IsNodeModel hG I d c)
           h'.imp (fun ⟨h₁, h₂, h₃⟩ ↦ ⟨h₁, ?_, fun z hz ↦ ?_⟩) fun ⟨h₁, h₂, h₃⟩ ↦ ?_⟩
         · rwa [hsb hqb, hX₁ hqx] at h₂
         · have := h₃ z hz
-          rwa [hsb (mem_trans_aleph1 hbO hz hqb), hX₁ (mem_trans_aleph1 hxO hz hqx)] at this
+          rwa [hsb (mem_aleph1In_trans hbO hz hqb), hX₁ (mem_aleph1In_trans hxO hz hqx)] at this
         · obtain ⟨-, s₂, -, a₂, -, D₂, -, hc₂, -, rfl⟩ := (key₂ hw ht hqx).mp h₁
           obtain ⟨-, -, rfl⟩ := hdec hc' hc₂
           refine ⟨rfl, h₂, fun z hz ↦ ?_⟩
           have := h₃ z hz
-          rwa [hsb (mem_trans_aleph1 hbO (h₂ z hz) hqb), hX₁ (mem_trans_aleph1 hxO hz hw)] at this
+          rwa [hsb (mem_aleph1In_trans hbO (h₂ z hz) hqb), hX₁ (mem_aleph1In_trans hxO hz hw)] at
+            this
     obtain ⟨H, hX, -, hbit⟩ := hM.cohen ρ hρ2 (hlρ.mem hG (inter_sub (hsO hm)) hi).1
     have h0 : (∅ : ZFSet.{u}) ∈ cohen (St hG hi) := mem_cohen.mpr ⟨by simp, ZFSet.empty_subset _,
       fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩

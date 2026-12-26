@@ -11,6 +11,7 @@ import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # Reflection of families to earlier stages
@@ -227,7 +228,7 @@ private theorem exists_club_supports (hs : HasSupports N P R σ) (hP : P ∈ N)
       refine ⟨β, hβ, fun w hw s hs' ↦ ?_⟩
       obtain ⟨β', hβ', h⟩ := h w hw
       obtain ⟨β'', hβ'', h⟩ := h s hs'
-      exact ⟨β'', mem_trans_aleph1 hβ hβ'' hβ', h⟩
+      exact ⟨β'', mem_aleph1In_trans hβ hβ'' hβ', h⟩
   refine ⟨C, hC, hCc, fun δ hδ w hw s hs' h ↦ ?_⟩
   have hδ1 := hCc.1 hδ
   obtain ⟨h0, hcl⟩ := hCm δ hδ
@@ -235,15 +236,15 @@ private theorem exists_club_supports (hs : HasSupports N P R σ) (hP : P ∈ N)
     obtain ⟨β, hβ, hwβ, -⟩ := hcl w hw
     obtain ⟨β', hβ', hsβ', -⟩ := hcl s hs'
     rcases lt_trichotomy_aleph1 (mem_aleph1_trans hβ hδ1) (mem_aleph1_trans hβ' hδ1) with h | h | h
-    · exact ⟨β', hβ', mem_trans_aleph1 (mem_aleph1_trans hβ' hδ1) hwβ h, hsβ'⟩
+    · exact ⟨β', hβ', mem_aleph1In_trans (mem_aleph1_trans hβ' hδ1) hwβ h, hsβ'⟩
     · exact ⟨β', hβ', h ▸ hwβ, hsβ'⟩
-    · exact ⟨β, hβ, hwβ, mem_trans_aleph1 (mem_aleph1_trans hβ hδ1) hsβ' h⟩
+    · exact ⟨β, hβ, hwβ, mem_aleph1In_trans (mem_aleph1_trans hβ hδ1) hsβ' h⟩
   obtain ⟨β, hβ, -, β', hβ', h₁⟩ := hcl γ hγ
   obtain ⟨β'', hβ'', h₂⟩ := h₁ w hwγ s hsγ
   obtain ⟨p, hp, h₃, h₄⟩ := h₂ h
-  exact ⟨p, hp, h₃, fun η hη ↦ mem_trans_aleph1 hδ1 (mem_trans_aleph1 (mem_aleph1_trans
-    (mem_trans_aleph1 hδ1 hβ' hβ) hδ1) (h₄ η (hs.sub p hp η hη) hη) hβ'')
-      (mem_trans_aleph1 hδ1 hβ' hβ)⟩
+  exact ⟨p, hp, h₃, fun η hη ↦ mem_aleph1In_trans hδ1 (mem_aleph1In_trans (mem_aleph1_trans
+    (mem_aleph1In_trans hδ1 hβ' hβ) hδ1) (h₄ η (hs.sub p hp η hη) hη) hβ'')
+      (mem_aleph1In_trans hδ1 hβ' hβ)⟩
 
 /-- Reflection for an extension by conditions with finite supports, if the members of the family
 are given by conditions with late supports. -/
@@ -283,8 +284,8 @@ theorem reflect_supports (hX : IsGenExt N N' P R H) (hs : HasSupports N P R σ)
     obtain ⟨p, hp, ⟨hpY, hps⟩, hpu⟩ := hCm u huC w hwu s hsu hex
     obtain ⟨r, hr, h₃, h₄, h₅⟩ := hs.amalg p hp q hq fun η h h' ↦ hqs η (hpu η h) h'
     obtain ⟨v, hv, h₆, h₇, -⟩ := hs.amalg p₀ hp₀P r hr fun η h h' ↦ by
-      have hη := mem_trans_aleph1 hw (hb₀ η h) hδw
-      exact (h₅ η h').elim (hps η hη) (hqs η (mem_trans_aleph1 hu hη hwu))
+      have hη := mem_aleph1In_trans hw (hb₀ η h) hδw
+      exact (h₅ η h').elim (hps η hη) (hqs η (mem_aleph1In_trans hu hη hwu))
     exact mem_of_base hT h₀ hp hq hv h₆ (hX.le_trans v hv r hr p hp h₇ h₃)
       (hX.le_trans v hv r hr q hq h₇ h₄) hw hs' hu ht hpY hqY hwu hsu
   · have hδT := hN hδ₀N

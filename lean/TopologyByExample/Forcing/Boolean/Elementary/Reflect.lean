@@ -98,10 +98,6 @@ theorem bridge_fix_sep_domain (b : PaneBridge V V θ K)
   have hXK := pane_mem_of_unique b.pane hXH hps' hdef
   exact ⟨hXK, bridge_fix_of_unique b hXK hps' hfix' hdef⟩
 
-/-- `Definable2` characterization of `a = y.rank.toZFSet` in any transitive model `V`. -/
-private theorem definable2_rank_eq : Definable2 V fun y a ↦ a = y.rank.toZFSet :=
-  definable2_rank (M := V)
-
 /-- Any `PaneBridge V V θ K` fixing an ordinal `α ∈ K` with `vStageIn V α ∈ HThetaSpace V θ`
 puts `vStageIn V α ∈ K` and fixes it. -/
 theorem bridge_fixes_vStageIn (b : PaneBridge V V θ K) {α : ZFSet.{u}}
@@ -134,7 +130,7 @@ theorem bridge_fixes_vStageIn (b : PaneBridge V V θ K) {α : ZFSet.{u}}
             ZFSet.mem_insert_of_mem _ ((ZFSet.mem_insert_iff.mp hy).elim
               (fun he ↦ subset_tc x (he ▸ hz))
               fun hy' ↦ isTransitive_tc x _ hy' hz),
-          f, b.source.toHThetaSize.subset (pairSep_mem definable2_rank_eq
+          f, b.source.toHThetaSize.subset (pairSep_mem definable2_rank
             (b.source.toHThetaSize.mem_V htH) (b.source.inside hαK))
             (b.source.toHThetaSize.prod htH (b.source.member hαK)) fun _ hp ↦
               let ⟨_, ha, _, hb, he, _⟩ := ZFSet.mem_pairSep.mp hp

@@ -52,7 +52,7 @@ def bits (c : ZFSet.{u}) (i : Fin n) := decide ((a i).val ∈ c)
 theorem decode (hn : N.Correct q)
     (h : Ready S N q (key W g A c H (zfNat d) (zfNat r)) t U) :
     Large U (row g t) ∧ (motive a b ha hb).Ready U t d := by
-  simp only [Ready, key, older, atoms, fields, bound, unpack_pair] at h
+  simp only [Ready, key, older, atoms, fields, CaptureSmall.Check.bound, unpack_pair] at h
   obtain ⟨h₀, hs, hi, hm, hw, hf⟩ := h
   refine ⟨h₀, ?_, ?_, ?_, ?_, ?_⟩
   · intro z hz i

@@ -32,6 +32,7 @@ universe u
 namespace TopologyByExample.Forcing.RandomKept.Stem
 
 open TransitiveModel PartitionTight Encodable
+open RandomKept (exists_pow_lt)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {ℙ : ForcingPoset M}
   {St : ZFSet.{u} → ZFSet.{u} → Prop} {E S T V X p q s t : ZFSet.{u}}
@@ -187,7 +188,6 @@ theorem exists_reads_of (ht : IsNode ℙ St S t) (h : ∀ j : ℕ, ∃ i b : ℕ
     exact ⟨q, hq, L, hL, by linarith⟩
   · linarith [h3.upper p hp L hL]
 
-
 /-- **Pure extensions with convergent relative measures.** -/
 theorem exists_reads (hS : Stemmed ℙ St) (hI : Correct ℙ St I) (hIM : I.In M) (hE : E ∈ M)
     (hEd : Down ℙ E) (hs : St T s) : ∃ S, ℙ.Le S T ∧ St S s ∧ ∃ d, Reads ℙ St E S s d := by
@@ -288,7 +288,7 @@ theorem lowF_iff (hI : Correct ℙ St I) (hS : Stemmed ℙ St) (ht : St X t)
       linarith
     obtain ⟨m, w, n, i, hc, -⟩ := h1 0
     refine ⟨m, w, n, i, hc, le_of_forall_pos_le_add fun e he ↦ ?_⟩
-    obtain ⟨k, hk⟩ := pow_small (half_pos he)
+    obtain ⟨k, hk⟩ := exists_pow_lt (half_pos he)
     obtain ⟨m', w', n', i', hc', h2⟩ := h1 k
     have h5 := encode_injective (hc'.trans hc.symm)
     simp only [Prod.mk.injEq] at h5

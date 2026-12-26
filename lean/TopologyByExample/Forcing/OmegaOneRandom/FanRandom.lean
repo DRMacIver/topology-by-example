@@ -15,6 +15,7 @@ import TopologyByExample.Forcing.PartitionTight.Switch
 import TopologyByExample.Forcing.RandomSouslin.Destroy
 import TopologyByExample.Forcing.RandomSouslin.Points
 import Mathlib.Algebra.Order.Field.GeomSum
+import TopologyByExample.Forcing.RandomGuess.Weight
 
 /-!
 # Random reals and partitions into closed sets
@@ -44,6 +45,7 @@ universe u v
 namespace TopologyByExample.Forcing
 
 open TransitiveModel MeasureTheory PartitionTight PartitionForcing Encodable
+open RandomGuess (primrec_two_pow)
 
 namespace MeasureRep
 
@@ -153,14 +155,6 @@ private theorem Puts.down {E R x q r : ZFSet.{u}} (h : Puts P E R x q) (hr : P.L
 private theorem Puts.sure {E R x q : ZFSet.{u}} (h : Puts P E R x q) (hq : q ∈ P.P) :
     Sure P E R x q :=
   ⟨hq, fun r hr hrq ↦ ⟨r, hr, P.le_refl r hr, h.down hrq⟩⟩
-
-private theorem primrec_two_pow : Primrec fun n : ℕ ↦ 2 ^ n := by
-  have h : Primrec (fun n : ℕ ↦ Nat.rec (motive := fun _ ↦ ℕ) 1 (fun _ x ↦ x + x) n) :=
-    Primrec.nat_rec₁ 1 (Primrec.nat_add.comp Primrec.snd Primrec.snd)
-  refine h.of_eq fun n ↦ ?_
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [pow_succ, mul_two, ← ih]
 
 /-- The pairs of codes of a level and a list, and of a part of the list at the same level. -/
 private def partRel : ZFSet.{u} :=

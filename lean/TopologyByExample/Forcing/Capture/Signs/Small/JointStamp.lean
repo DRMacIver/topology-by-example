@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.RuleStamp
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Answers
+import TopologyByExample.Forcing.FormulaMeta.Combinators
 
 /-!
 # Uniform certificates for signed guides
@@ -27,6 +28,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureSmall.JointCheck
 
 open TransitiveModel PartitionForcing Capture.Trace Germ Program TreePoset CaptureFormula
+open FormulaMeta (term_prod term_restrict)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
   {S X B D U l Ω r q w J T : ZFSet.{u}} {N : Device.{u}}
@@ -70,7 +72,7 @@ theorem joint_arrays {s t : ∀ (V : Set ZFSet.{u}) [TransitiveModel V],
   have h : Uniform.{u} fun _ _ ρ ↦ ρ 0 = arraysOn (ρ 1) (ρ 2) (ρ 1) := by
     refine by_members₂ (f := fun _ _ x y ↦ arraysOn x y x) hm ?_
     have h : Uniform.{u} fun _ _ ρ ↦ ρ 0 ∈ ρ 2 ∧
-        ZFSet.IsFunc (ZFSet.prod (ρ 1) (ρ 1)) (ρ 1) (ρ 0) := by uform [Rule.cross]
+        ZFSet.IsFunc (ZFSet.prod (ρ 1) (ρ 1)) (ρ 1) (ρ 0) := by uform [term_prod]
     exact h.of_iff fun _ _ _ _ ↦ ZFSet.mem_sep.symm
   exact ⟨fun V _ ρ h ↦ hm V _ (hs.mem V ρ h) _ (ht.mem V ρ h),
     app₃ (R := fun _ _ y x z ↦ y = arraysOn x z x) h (.var 0) hs.shift ht.shift⟩
@@ -79,7 +81,7 @@ theorem certified_formula (N : Device.{u}) (S B D Ω w q J U A r s E Q c b : ℕ
     Uniform.{u} fun V _ ρ ↦ Certified V N (ρ S) (ρ B) (ρ D) (ρ Ω) (ρ w) (ρ q) (ρ J)
       (ρ U) (ρ A) (ρ r) (ρ s) (ρ E) (ρ Q) (ρ c) (ρ b) := by
   unfold Certified Equal Principal same fixed Large row atLetter Rule.Club
-  uform [joint_arrays, injection, Rule.cut, Rule.cross, Term.value, Rule.standard,
+  uform [joint_arrays, injection, term_restrict, term_prod, Term.value, Rule.standard,
     at_row_formula N]
 
 theorem stamped_formula (N : Device.{u}) (S B D Ω w q J U T : ℕ) :

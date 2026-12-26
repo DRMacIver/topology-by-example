@@ -40,6 +40,7 @@ universe u
 namespace TopologyByExample.Forcing.CompactnessFails
 
 open TransitiveModel TowerFamily CoherentTree
+open FilteredBook (exists_book)
 
 /-- A model of `𝔱 = 𝔠 = 2^ℵ₁ = ℵ₂` with a coherent Souslin tree over a model of the continuum
 hypothesis. -/
@@ -52,7 +53,7 @@ theorem exists_coherent_tower : ∃ K M : CTM.{u}, K.carrier ⊆ M.carrier ∧ C
   let T := b3SouslinTreePoset S hS hT
   have hTc : HasCCC M.carrier T := b3SouslinTreePoset_hasCCC S hS hT
   obtain ⟨θ, Λ, f, g, hC⟩ := exists_isCode T (souslinTree_empty_and_inj hS hT).2
-  obtain ⟨b, hb, hbf, hgood, hhit⟩ := exists_restricted_book hGCH (definable3_twistGood hC.mem')
+  obtain ⟨b, hb, hbf, hgood, hhit⟩ := exists_book hGCH (definable3_twistGood hC.mem')
   have hκ := ZFSet.mem_insert (aleph2In M.carrier) (aleph2In M.carrier)
   let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) hκ
   have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ hκ

@@ -94,7 +94,7 @@ theorem Projected.and (h : m.Projected R) (h' : m.Projected Q) :
     have hb₀ : sectionAt b (zfNat 0) = g := by funext; simp [sectionAt, b]
     have hb₁ : sectionAt b (zfNat 1) = y := by
       funext
-      simp [sectionAt, b, PartitionForcing.zfNat_injective.ne (by decide : 1 ≠ 0)]
+      simp [sectionAt, b, zfNat_injective.ne (by decide : 1 ≠ 0)]
     have ht' := (safe_pull (m := m) (T := T) (t := t) (x := x) (f := f) (g := b) h₀).mpr
       (hb₀.symm ▸ hT)
     have hu' := (safe_pull (m := m) (T := U) (t := t) (x := x) (f := f) (g := b) h₁).mpr

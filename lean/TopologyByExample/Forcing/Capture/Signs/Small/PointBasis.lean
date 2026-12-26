@@ -54,7 +54,7 @@ theorem pointBasis (h : Base V X S) (hs : Sections V X)
   have hm (t) (ht : t ∈ S) (n : ℕ) : seq v t n ∈ A :=
     (ZFSet.pair_mem_prod.mp (hi'.1.1 (he _ ht _ (zfNat_mem_omega n)))).2
   refine ⟨_, ⟨hv, fun t ht i j hij ↦ ?_, fun t ht n ↦ hi.1 (hm t ht n)⟩, hm⟩
-  apply PartitionForcing.zfNat_injective
+  apply zfNat_injective
   apply hi'.2 _ (zfNat_mem_omega i) _ (zfNat_mem_omega j) _ (hm t ht i)
     (he _ ht _ (zfNat_mem_omega i))
   rw [hij]

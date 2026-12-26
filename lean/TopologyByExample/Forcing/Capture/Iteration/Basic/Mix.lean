@@ -52,7 +52,7 @@ theorem mix {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 M.carrier R)
         (ZFSet.mem_sep.mpr ⟨hq.mem_left, a, han.mem, han.isName, hra⟩)
       exact ⟨q, hq.mem_left, hq, a', ZFSet.mem_sep.mpr ⟨ha', hn'⟩, hr'⟩)
   refine ⟨b, ⟨hbm, hbn⟩, fun G hG ↦ ?_⟩
-  have hd : Definable1 M.carrier (fun u ↦ ∃ q ∈ A, P.Le u q) := by zfdef [le_def P]
+  have hd : Definable1 M.carrier (fun u ↦ ∃ q ∈ A, P.Le u q) := by zfdef [definable_le P]
   obtain ⟨u, hu, ⟨q, hq, hl⟩, -⟩ := hG.meets_definable_denseBelow hG.one_mem hd
     (fun p _ hp ↦ by
       obtain ⟨q, hq, u, hu, hup, huq⟩ := hpred p hp

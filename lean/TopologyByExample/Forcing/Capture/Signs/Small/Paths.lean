@@ -90,7 +90,7 @@ theorem path_exists (h : Base V X S) (F : Frame V S X (tests V X S))
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hi
   rw [hr n d hd]
   exact ⟨fun h ↦ ⟨n, rfl, h⟩, fun ⟨k, hk, hd⟩ ↦
-    PartitionForcing.zfNat_injective hk ▸ hd⟩
+    zfNat_injective hk ▸ hd⟩
 
 theorem Way.mono (h : Way H L e t u) {n k : ℕ} (hn : n ≤ k) : u n ⊆ u k := by
   induction hn with

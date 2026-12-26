@@ -11,6 +11,7 @@ import TopologyByExample.Forcing.CreatureQSet.Primitive
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Ring
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # The slaloms of fixed values
@@ -114,12 +115,12 @@ theorem mem_fixedValues {j : ℕ} {b : ZFSet.{u}} :
   · rintro ⟨_, -, b', -, he, hT, i, hi, t, ht, htj, hd, l, hl, hx, hf⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     obtain ⟨i, hi, rfl⟩ := mem_zfNat_nat_iff.mp (show i ∈ zfNat (j + 1) from hi)
-    exact ⟨hT, i, by omega, t, ht, lh_eq (full_sub ht) htj, exists_nat.mp hd, l, hl,
+    exact ⟨hT, i, by omega, t, ht, lh_eq (full_sub ht) htj, exists_mem_omega.mp hd, l, hl,
       (pair_mem_x hl).mp hx, (key i t l).mp hf⟩
   · rintro ⟨hT, i, hi, t, ht, htj, hd, l, hl, rfl, hf⟩
     exact ⟨_, zfNat_mem_omega j, _, zfNat_mem_omega _, rfl, hT, _,
       show zfNat i ∈ zfNat (j + 1) from zfNat_mem_iff.mpr (by omega), t, ht,
-      htj ▸ dom_eq (full_sub ht), exists_nat.mpr hd, l, hl, (pair_mem_x hl).mpr rfl,
+      htj ▸ dom_eq (full_sub ht), exists_mem_omega.mpr hd, l, hl, (pair_mem_x hl).mpr rfl,
       (key i t l).mpr hf⟩
 
 /-- The slalom of fixed values belongs to the model. -/

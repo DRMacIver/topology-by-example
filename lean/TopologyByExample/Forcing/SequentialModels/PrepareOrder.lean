@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.SymmetricSystems.FreeSequence
 import TopologyByExample.Forcing.SymmetricSystems.Size
 import TopologyByExample.Forcing.SequentialModels.SizeBound
 import TopologyByExample.Forcing.Examples.CountablyClosedForcing
+import TopologyByExample.Forcing.Boolean.Extension
 
 /-!
 # Preparing orders exist
@@ -130,17 +131,10 @@ theorem powersetIn_aleph1_le_of_small (N : CTM.{u}) (P : ForcingPoset N.carrier)
       (hasInjectionIn_prod_map h1 P.P_mem h1 h1 (hasInjectionIn_refl h1) hP)
         (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In (omega_subset_alephNatIn 1))
     exact hasInjectionIn_trans hF hB h2 hi (hasInjectionIn_trans hB (powersetIn_mem h1) h2
-      (powersetIn_card_mono h1P h1 hi1) hP2)
+      (hasInjectionIn_powersetIn_of_hasInjectionIn h1P h1 hi1) hP2)
   rw [e1, e2]
   exact hasInjectionIn_trans (powersetIn_mem (hsub h1)) (hsub hF) (hsub h2)
     (ccc_powersetIn_injects_funsIn_antichains N P hG h1) ⟨f, hsub hf, hfi⟩
-
-/-- Countable transitive models with the same sets are equal. -/
-theorem ctm_ext {N N' : CTM.{u}} (h : N.carrier = N'.carrier) : N = N' := by
-  cases N
-  cases N'
-  cases h
-  rfl
 
 /-- **Preparing orders exist.** -/
 theorem exists_isNext {N : CTM.{u}} (hCH : CHIn N.carrier)
@@ -167,7 +161,7 @@ theorem exists_isNext {N : CTM.{u}} (hCH : CHIn N.carrier)
       powersetIn W.carrier ZFSet.omega = powersetIn N.carrier ZFSet.omega) ∧
         ∃ s, ∃ (hX : pairs (aleph2In N.carrier) ∈ W.carrier) (hs : s ∈ W.carrier)
           (h' : IsOrderOn (pairs (aleph2In N.carrier)) s), IsFree W T R hX hs h' by
-    obtain ⟨h, s, _, hs, h', hf⟩ := h _ (ctm_ext he.symm)
+    obtain ⟨h, s, _, hs, h', hf⟩ := h _ (CTM.eq_of_carrier_eq he.symm)
     exact ⟨h, s, hs, h', hf⟩
   rintro _ rfl
   obtain ⟨e2, hP2'⟩ := powersetIn_aleph1_le_of_small N _ hP2 hsmall isPicIn_infPoset.proper hU
@@ -180,7 +174,7 @@ theorem exists_isNext {N : CTM.{u}} (hCH : CHIn N.carrier)
   rw [← e2]
   refine ⟨s, pairs_mem aleph2In_mem, hs, h', hpic' hE, fun K hK ↦ ?_⟩
   obtain ⟨K', hK', he'⟩ := hext' K hK
-  rw [← ctm_ext he']
+  rw [← CTM.eq_of_carrier_eq he']
   obtain ⟨h1, h2⟩ := hG K' hK'
   exact ⟨keepF_of_souslin h1, (hasFreeSequenceOver_infPoset hU).mpr h2⟩
 

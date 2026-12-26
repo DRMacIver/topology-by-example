@@ -33,6 +33,7 @@ universe u
 namespace TopologyByExample.Forcing.RandomKept.Stem
 
 open TransitiveModel PartitionTight Encodable Filter
+open RandomKept (le_of_pow)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {ℙ : ForcingPoset M}
   {St : ZFSet.{u} → ZFSet.{u} → Prop} {E S S' X p q s t : ZFSet.{u}}
@@ -117,15 +118,6 @@ theorem exists_list (hE : Down ℙ E) {f : Str → ℝ} (F : List Str)
     · rcases List.mem_cons.mp hw with rfl | hw
       · exact h2.trans (dens_mono (fun s hs ↦ List.mem_append_right _ hs) _)
       · exact (h1 w hw).trans (dens_mono (fun s hs ↦ List.mem_append_left _ hs) _)
-
-private theorem exists_pow_lt {e : ℝ} (he : 0 < e) : ∃ n : ℕ, (2⁻¹ : ℝ) ^ n < e :=
-  exists_pow_lt_of_lt_one he (by norm_num)
-
-private theorem le_of_pow {a b c : ℝ} (hc : 0 < c) (h : ∀ n : ℕ, a ≤ b + c * 2⁻¹ ^ n) : a ≤ b := by
-  refine le_of_forall_pos_le_add fun e he ↦ ?_
-  obtain ⟨n, hn⟩ := exists_pow_lt (div_pos he hc)
-  have h1 := (lt_div_iff₀ hc).mp hn
-  linarith [h n]
 
 /-- **The limits form densities.** -/
 theorem Reads.isDensity (h : Reads ℙ St E S t d) (ht : IsNode ℙ St S t) (hE : Down ℙ E) (m : ℕ) :

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Bridge.BorelIn
+public import TopologyByExample.Forcing.LindelofCones.Syntax
 import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.Layer007
 
@@ -64,12 +65,12 @@ private theorem main_def (w a W : ℕ) :
             (hasInjection_def 0 (w + 1)))))))
 
 private def Bound (T : Set ZFSet.{u}) : Prop :=
-  ∃ w ∈ T, w = ZFSet.omega ∧ ∃ a ∈ T, AlephAt T w a ∧ ∃ W ∈ T,
+  ∃ w ∈ T, w = ZFSet.omega ∧ ∃ a ∈ T, PureFormula.AlephAt T w a ∧ ∃ W ∈ T,
     FunsAt T w W ∧ MainAt T w a W
 
 private theorem bound_def : PureFormula (fun T : Set ZFSet.{u} => fun _ => Bound T) :=
   PureFormula.ex ((isOmega 0).toPureFormula.and
-    (PureFormula.ex ((aleph_def 1 0).and (PureFormula.ex ((funs_def 2 0).and
+    (PureFormula.ex ((PureFormula.alephAt 1 0).and (PureFormula.ex ((funs_def 2 0).and
       (main_def 2 1 0))))))
 
 private theorem hit_iff {w x f g h n : ZFSet.{u}} (hx : ZFSet.IsFunc w w x)

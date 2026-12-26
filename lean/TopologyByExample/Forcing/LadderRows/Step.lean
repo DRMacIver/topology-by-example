@@ -86,7 +86,7 @@ private theorem exists_bounds (S : System V E L) (hD : D ∈ V)
     obtain ⟨y, hy, k, hk, rfl⟩ := ZFSet.mem_prod.mp hc
     exact ZFSet.pair_mem_prod.mpr ⟨hf, ZFSet.pair_mem_prod.mpr ⟨hl _ _ hz _ _ rfl, hk⟩⟩, htf⟩)
   obtain ⟨q, hq, h₁, h₂, h₃⟩ := h' h
-  exact ⟨q, hq, h₁, h₂, fun f c h y k he ↦ mem_trans_aleph1 hβ (h₃ f c h y k he) hβ'⟩
+  exact ⟨q, hq, h₁, h₂, fun f c h y k he ↦ mem_aleph1In_trans hβ (h₃ f c h y k he) hβ'⟩
 
 /-- **One step of the construction of a generic condition.** -/
 theorem System.exists_step (S : System V E L) (hN : Model V θ N)

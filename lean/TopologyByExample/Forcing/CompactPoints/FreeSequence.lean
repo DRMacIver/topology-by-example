@@ -40,14 +40,6 @@ open FarRelationRows TransitiveModel TreePoset ProperIteration
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {R k I : ZFSet.{u}}
 variable {W b p α β ξ : ZFSet.{u}}
 
-private theorem exists_common (hα : α ∈ aleph1In V) (hβ : β ∈ aleph1In V) :
-    ∃ γ ∈ aleph1In V, α ⊆ γ ∧ β ⊆ γ := by
-  have ho := isOrdinal_aleph1In (M := V)
-  rcases ZFSet.IsOrdinal.mem_trichotomous (ho.mem hα) (ho.mem hβ) with h | rfl | h
-  · exact ⟨β, hβ, (ho.mem hβ).isTransitive _ h, fun _ h ↦ h⟩
-  · exact ⟨α, hα, fun _ h ↦ h, fun _ h ↦ h⟩
-  · exact ⟨α, hα, fun _ h ↦ h, (ho.mem hα).isTransitive _ h⟩
-
 namespace PointSetting
 
 /-- A point of a condition does not belong to the set of the sequence given by the condition. -/
@@ -75,15 +67,15 @@ theorem exists_extend (S : PointSetting V R k I) (hC : Close V R k I) (hP : Poin
   obtain ⟨α, hα, hαb⟩ := exists_countable_bound h8 h10 hd fun f hf ↦ by
     obtain ⟨hf, -, hfp⟩ := mem_proms.mp (h9 hf)
     exact S.exists_bound hC hf hfp
-  obtain ⟨β₁, hβ₁, hαβ, hpβ⟩ := exists_common hα h3
-  obtain ⟨β₂, hβ₂, h12, hββ⟩ := exists_common hβ₁ hβ
+  obtain ⟨β₁, hβ₁, hαβ, hpβ⟩ := exists_max hα h3
+  obtain ⟨β₂, hβ₂, h12, hββ⟩ := exists_max hβ₁ hβ
   obtain ⟨y, hy, hyB⟩ := S.exists_at hβ₂
   have hyl {γ} (hγ : γ ∈ aleph1In V) (h : γ ⊆ β₂) : At I y γ :=
     S.at_le h hγ hyB
   have hyp : At I y (ht p) := hyl h3 fun _ h ↦ h12 (hpβ h)
   have hyn : y ∉ sup p := fun h ↦ S.not_at_of_mem_sup hp h hyp
   obtain ⟨W', hW', hyi, b', hb', hWb', γ, hγ, hγb⟩ := hP y hy
-  obtain ⟨β₃, hβ₃, h23, hγ3⟩ := exists_common hβ₂ hγ
+  obtain ⟨β₃, hβ₃, h23, hγ3⟩ := exists_max hβ₂ hγ
   have hyV := trans h1 hy
   have hsV := insert_mem hyV h5
   -- the restricted promises
@@ -227,7 +219,7 @@ theorem hasFreeSequenceOver (S : PointSetting N.carrier R k I)
       (.eq' (.var 1) (defTerm_ht (defTerm_fst (defTerm_apply hrL (.var 0))))) fun v h ↦
         ⟨_, hω.symm ▸ hht (hgm.mp (hv h).1), rfl⟩
     rw [hω] at hβ'
-    obtain ⟨δ, hδ, hβδ, hpδ⟩ := exists_common hβ' (hht hp)
+    obtain ⟨δ, hδ, hβδ, hpδ⟩ := exists_max hβ' (hht hp)
     obtain ⟨q, hq, -, y, hy, hyB⟩ := hdense hδ
     refine ⟨ZFSet.pair p y, ZFSet.pair_mem_prod.mpr ⟨hc hp, hsup hq hy⟩, ?_, fun v h z _ hz ↦ ?_⟩
     · rw [fst_pair, snd_pair]

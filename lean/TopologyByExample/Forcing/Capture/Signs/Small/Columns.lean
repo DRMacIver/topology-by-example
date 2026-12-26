@@ -13,6 +13,7 @@ import all TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Proper.Laver
 import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Avoiding slaloms from a small meagre cover and a large bounding number
@@ -34,7 +35,6 @@ universe u
 namespace TopologyByExample.Forcing.CaptureSmall
 
 open TransitiveModel PartitionForcing CreatureQSet
-
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
@@ -194,7 +194,7 @@ private theorem exists_reader (hw : Width V s σ) (hS : Slim V ZFSet.omega s S)
         ∃ T ∈ finSeqs ZFSet.omega.{u}, ZFSet.pair T c ∈ C ∧ ZFSet.pair j v ∈ T
   have hRead : Definable2 V Read := by unfold Read; zfdef [hU]
   have hu (k : ℕ) {v v'} (h : Read (zfNat k) v) (h' : Read (zfNat k) v') : v = v' := by
-    simp only [Read, BorelIn.exists_omega, d.val] at h h'
+    simp only [Read, exists_mem_omega, d.val] at h h'
     obtain ⟨n, j, hj, i, t, ht, c, hc, T, hT, htc, hv⟩ := h
     obtain ⟨n', j', hj', i', t', ht', c', hc', T', hT', htc', hv'⟩ := h'
     obtain ⟨rfl, rfl⟩ := d.inj (hj.trans hj'.symm)
@@ -207,7 +207,7 @@ private theorem exists_reader (hw : Width V s σ) (hS : Slim V ZFSet.omega s S)
       by_cases h : ∃ v : ℕ, Read (zfNat k) (zfNat v)
       · obtain ⟨v, hv⟩ := h
         exact ⟨v, fun _ _ hv' ↦ hu k hv hv'⟩
-      · exact ⟨0, fun _ hv hv' ↦ (h (BorelIn.exists_omega.mp ⟨_, hv, hv'⟩)).elim⟩
+      · exact ⟨0, fun _ hv hv' ↦ (h (exists_mem_omega.mp ⟨_, hv, hv'⟩)).elim⟩
   refine ⟨g, hg, fun n T hT c hc htc hcs ↦ ?_⟩
   obtain ⟨t, ht, hu⟩ := hUs n c hcs
   refine ⟨t, ht, fun i v hv ↦ zfNat_injective.{u} (hgs _ _ (zfNat_mem_omega v) ?_)⟩

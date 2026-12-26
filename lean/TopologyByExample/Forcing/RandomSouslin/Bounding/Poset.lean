@@ -10,6 +10,7 @@ import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.Sacks.Luzin
 import all TopologyByExample.Forcing.RandomSouslin.Unbounded
+import TopologyByExample.Forcing.PartitionForcing.Width
 
 /-!
 # Finite sets of points with thresholds
@@ -33,6 +34,7 @@ universe u v
 namespace TopologyByExample.Forcing
 
 open TransitiveModel MeasureTheory CanjarIteration
+open PartitionForcing (definable_hasInjectionIn)
 
 section Fractions
 
@@ -136,7 +138,7 @@ def FracLt (N : Set ZFSet.{u}) (t t' : ZFSet.{u}) : Prop :=
 
 /-- The order of fractions is definable. -/
 theorem definable2_fracLt : Definable2 N (FracLt N) := by
-  have hi := definable2_hasInjectionIn (N := N)
+  have hi := definable_hasInjectionIn (V := N)
   refine Term.bex (Q := fun i ρ ↦ ∃ j ∈ ZFSet.omega, ∃ i' ∈ ZFSet.omega, ∃ j' ∈ ZFSet.omega,
     ρ 0 = ZFSet.pair i j ∧ ρ 1 = ZFSet.pair i' j' ∧
       ¬ HasInjectionIn N (ZFSet.prod i' j) (ZFSet.prod i j')) (.const omega_mem) ?_

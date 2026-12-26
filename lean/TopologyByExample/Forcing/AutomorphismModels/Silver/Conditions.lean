@@ -105,13 +105,6 @@ theorem graph_subset {D X D' X' : Set ℕ} :
   simp only [ones, mem_ofPred_eq, pair_mem_graph, eq_comm (b := digit.{u} X n), digit_eq_one,
     mem_inter_iff]
 
-private theorem eq_zero_or_one {b : ZFSet.{u}} (h : b ∈ zfNat.{u} 2) :
-    b = zfNat 0 ∨ b = zfNat 1 := by
-  obtain ⟨n, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2) h)
-  have hn : n < 2 := zfNat_mem_iff.mp h
-  rcases Nat.le_one_iff_eq_zero_or_eq_one.mp (Nat.le_of_lt_succ hn) with rfl | rfl
-  exacts [.inl rfl, .inr rfl]
-
 variable {f g r : ZFSet.{u}} {x : Set ℕ}
 
 /-- A condition is given by its places and by the set of its places with the value one. -/
@@ -129,7 +122,7 @@ theorem graph_places (hf : IsSilver f) : graph (places f) (ones f) = f := by
     obtain ⟨i, hi, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hz)
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hi
     rw [pair_mem_graph]
-    rcases eq_zero_or_one hb with rfl | rfl
+    rcases eq_of_mem_two hb with rfl | rfl
     · refine ⟨.inl hz, (digit_eq_zero.mpr fun h ↦ ?_).symm⟩
       exact zero_ne_one (zfNat_injective (hf.2.1 _ hi _ hb _ (zfNat_mem_iff.mpr one_lt_two) hz h))
     · exact ⟨.inr hz, (digit_eq_one.mpr hz).symm⟩

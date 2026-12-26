@@ -282,7 +282,7 @@ theorem exists_family (hF : NoFree V R) (hJV : J ∈ V) (hJ0 : ∅ ∈ J) (hz : 
   obtain ⟨f, hf, hstep⟩ := exists_ord_seq_of_step h1 ho
     (prod_mem (prod_mem hP hP) hE)
     (ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨h0P, h0P⟩,
-      (mem_ctbl hP).mpr ⟨empty_mem V, ZFSet.empty_subset _, empty_countable⟩⟩)
+      (mem_ctbl hP).mpr ⟨empty_mem V, ZFSet.empty_subset _, isCountableIn_empty⟩⟩)
     (S.definable_step hJV hz (trans hP hW) hE)
     fun α hα r hr hrf hprev ↦ S.exists_step hJV hz hzJ hzi hW hWp hno hα hr hrf hprev
   obtain ⟨hf, hff⟩ := (mem_funsIn h1 (prod_mem (prod_mem hP hP) hE)).mp hf

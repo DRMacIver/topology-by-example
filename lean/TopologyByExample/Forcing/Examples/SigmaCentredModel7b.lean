@@ -2004,7 +2004,7 @@ private theorem b3_omegaFunsIn_max {N : Set ZFSet.{u}} [TransitiveModel N]
   exact ⟨fun _ h => ZFSet.mem_union.mpr (Or.inl h), fun _ h => ZFSet.mem_union.mpr (Or.inr h)⟩
 
 /-- Every finite subset `s` of `ω` is bounded below some `N₀ ∈ ω`. -/
-private theorem b3_finSubset_omega_bounded {N : Set ZFSet.{u}} [TransitiveModel N]
+theorem b3_finSubset_omega_bounded {N : Set ZFSet.{u}} [TransitiveModel N]
     {s : ZFSet.{u}} (hs : s ∈ b3FinSubsetsIn N ZFSet.omega) :
     ∃ N₀ ∈ ZFSet.omega, ∀ m ∈ s, m ∈ N₀ := by
   have hW : ZFSet.omega.{u} ∈ N := TransitiveModel.omega_mem

@@ -58,7 +58,7 @@ theorem ClosedOver.accurate (h : ClosedOver M N) : Accurate M.carrier N.carrier 
 same countable subsets of sets of the smaller model. -/
 theorem ClosedOver.fixed_after (h : ClosedOver M N) (hc : HasCCC M.carrier P)
     (hG : IsGeneric (P.lift h.fixed.sub) G) :
-    FixedCounts (M.extend P (generic_ground hG)).carrier (N.extend _ hG).carrier := by
+    FixedCounts (M.extend P (IsGeneric.of_lift hG)).carrier (N.extend _ hG).carrier := by
   obtain ⟨Q, hQ, H, hH, rfl⟩ := h
   obtain ⟨hG', hH', he⟩ := Product.commute (Q := P) hH hG
   rw [he]
@@ -112,13 +112,13 @@ theorem thin_of_reindex {R : ZFSet.{u} → ZFSet.{u} → Prop}
 /-- The two properties after moving the ccc order. -/
 theorem ClosedOver.after (h : ClosedOver M N) (hc : HasCCC M.carrier P)
     (hG : IsGeneric (P.lift h.fixed.sub) G) :
-    Accurate (M.extend P (generic_ground hG)).carrier (N.extend _ hG).carrier := by
-  let W := M.extend P (generic_ground hG)
+    Accurate (M.extend P (IsGeneric.of_lift hG)).carrier (N.extend _ hG).carrier := by
+  let W := M.extend P (IsGeneric.of_lift hG)
   let L := N.extend _ hG
   have hfix := h.fixed_after hc hG
   refine ⟨hfix, fun Q hQ ↦ ?_⟩
   obtain ⟨α, ha, ho, f, hf, hi⟩ := exists_hasBijectionIn_ordinal Q.P_mem
-  have hα := (isOrdinal_mem_genericExtension_iff (generic_ground hG) ho).mp ha
+  have hα := (isOrdinal_mem_genericExtension_iff (IsGeneric.of_lift hG) ho).mp ha
   let E := ZFSet.pairSep (fun i j ↦ Q.Compat (apply f i) (apply f j)) α α
   have hd : Definable2 W.carrier Q.Compat := (Q.delta0_compat 0 1).toDefinable
   have he : E ∈ W.carrier := by

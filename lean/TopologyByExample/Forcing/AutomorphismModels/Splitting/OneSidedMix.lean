@@ -109,7 +109,7 @@ theorem withOneSided_eval (hf : IsFunction b) {β c : ZFSet.{u}} (hβ : β ∈ a
   · exact (csIterStageQ_Qone _ hβ).trans (by simp only [withOneSided, mix, ite_eq_left hs]; rfl)
 
 /-- Equal posets have the same generic extensions. -/
-private theorem exists_generic_of_eq {N : CTM.{u}} {Q Q' : ForcingPoset N.carrier} (h : Q = Q')
+theorem exists_generic_of_eq {N : CTM.{u}} {Q Q' : ForcingPoset N.carrier} (h : Q = Q')
     {H : Set ZFSet.{u}} (hH : IsGeneric Q H) :
     ∃ H', ∃ hH' : IsGeneric Q' H', (N.extend Q' hH').carrier ⊆ (N.extend Q hH).carrier := by
   subst h

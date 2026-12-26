@@ -12,6 +12,7 @@ import all TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.Sacks.Luzin
+import TopologyByExample.Forcing.PartitionForcing.Width
 
 /-!
 # Filling families and Martin's axiom
@@ -38,6 +39,7 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel
+open PartitionForcing (definable_hasInjectionIn)
 
 namespace Filling
 
@@ -285,7 +287,7 @@ private theorem missing_hasCCC (hf : f ∈ M) (hff : IsFunction f) :
   have hW : ZFSet.omega.{u} ∈ M := omega_mem
   -- uncountably many conditions have the same bound on their size
   obtain ⟨g, hg, hgf, hgR⟩ := Singular.select_rel hA hW
-    (definable2_hasInjectionIn (N := M)) fun F hF ↦
+    (definable_hasInjectionIn (V := M)) fun F hF ↦
       (isFiniteIn_iff_exists_hasInjectionIn_omega (mem_missing.mp (hAP hF)).1.1).mp
         (mem_missing.mp (hAP hF)).1.2.2
   obtain ⟨i, hi, hB⟩ := pigeonhole_uncountable_to_countable hA hW hg hAc

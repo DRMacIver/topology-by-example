@@ -43,15 +43,6 @@ open TransitiveModel HechlerSouslin
 
 namespace Frame
 
-private theorem below_mem {N : Set ZFSet.{u}} [TransitiveModel N] {o H R : ZFSet.{u}} (ho : o ∈ N)
-    (hH : H ∈ N) (hR : R ∈ N) :
-    ZFSet.sep (fun a ↦ ∃ ξ ∈ H, ZFSet.pair ξ a ∈ R) o ∈ N :=
-  sep_mem_of_definable (by zfdef) ho
-
-private theorem section_mem {N : Set ZFSet.{u}} [TransitiveModel N] {o E γ : ZFSet.{u}} (ho : o ∈ N)
-    (hE : E ∈ N) (hγ : γ ∈ N) : ZFSet.sep (fun ξ ↦ ZFSet.pair γ ξ ∈ E) o ∈ N :=
-  sep_mem_of_definable (by zfdef) ho
-
 namespace IsLabelled
 
 variable {M : CTM.{u}} {book : ZFSet.{u}} {hb : book ∈ M.carrier}
@@ -207,7 +198,7 @@ theorem exists_filter {Q : ForcingPoset (M.extend _ hG).carrier}
     exact and_congr_right fun _ ↦ and_iff_right (hoW ha)
   let H' := ZFSet.sep (fun a ↦ ∃ ξ ∈ H, ZFSet.pair ξ a ∈ pad (aleph1In M.carrier) l I.W)
     (aleph1In M.carrier)
-  have hH' : H' ∈ N := below_mem (hsN h1) hH (pad_mem (hsN h1) hl (hsN I.W_mem))
+  have hH' : H' ∈ N := Frame.below_mem (hsN h1) hH (pad_mem (hsN h1) hl (hsN I.W_mem))
   obtain ⟨ξ₀, hξ₀, -⟩ := hHm I.W (hsK I.W_mem) fun ξ hξ ↦ ⟨ξ, hξ, hξ, (pair_mem_pad h0).mpr
     ⟨hξ, hξ, hrefl _ (ret_mem h0)⟩⟩
   obtain ⟨H₁, hH₁, h3, h4, h5, h6, h7⟩ := b3_fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlπ hED hH'
@@ -221,7 +212,7 @@ theorem exists_filter {Q : ForcingPoset (M.extend _ hG).carrier}
           htrans _ hr _ (ret_mem h0) _ ha ((pair_mem_pad h0).mp h1).2.2 ((hpad ha).mp hξa).2,
           htrans _ hr _ (ret_mem h0) _ hb ((pair_mem_pad h0).mp h2).2.2 ((hpad hb).mp hηb).2⟩)
     fun γ hγ ↦ by
-      obtain ⟨η, hη, hηE⟩ := hHm _ (section_mem (hsK h1) hEK (hsK (trans h1 hγ))) fun ξ hξ ↦ by
+      obtain ⟨η, hη, hηE⟩ := hHm _ (Frame.row_mem (hsK h1) hEK (hsK (trans h1 hγ))) fun ξ hξ ↦ by
         obtain ⟨η, hη, h1, h2⟩ := hEd γ hγ _ (ret_mem (a := ξ) h0)
         exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, h1⟩, hoW hη, (pair_mem_pad h0).mpr
           ⟨hoW hη, hξ, by rwa [ret_of_mem hη]⟩⟩

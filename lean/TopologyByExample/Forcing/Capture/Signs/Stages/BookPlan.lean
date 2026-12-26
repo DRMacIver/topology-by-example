@@ -413,7 +413,7 @@ theorem Iter.germPair_def (K : C.Iter f δ) (hy : Y ∈ M.carrier) :
   have ho : ZFSet.pair ∅ ∅ ∈ M.carrier := pair_mem (empty_mem _) (empty_mem _)
   have hi : DefTerm M.carrier fun ρ : ℕ → ZFSet.{u} ↦ ρ 3 := .var 3
   have hs : DefTerm M.carrier fun ρ : ℕ → ZFSet.{u} ↦ insert (ρ 3) (ρ 3) :=
-    FormulaMeta.defTerm_insert hi hi
+    DefTerm.insert hi hi
   have ht : DefTerm M.carrier fun ρ : ℕ → ZFSet.{u} ↦ C.tails (insert (ρ 3) (ρ 3)) :=
     DefTerm.substitute (t := fun ρ ↦ C.tails (ρ 0))
       ⟨fun _ h ↦ C.tails_internal _ (h 0), C.tails_def.of_iff fun _ _ ↦ Iff.rfl⟩ (.last hs)
@@ -508,7 +508,7 @@ theorem Iter.exists_germ_table (K : C.Iter f δ) (hy : Y ∈ M.carrier) (hT : T 
       apply T i = ZFSet.pair W (ZFSet.pair R (ZFSet.pair Z X)) ∧ K.GermPair Y i W Z X A B
   have hD : DefinablePred M.carrier fun ρ ↦ D (ρ 0) (ρ 1) (ρ 2) := by
     have hg := graphAt_def (C := C) K.book hy
-    refine .and (hg.app (FormulaMeta.defTerm_insert (.var 0) (.var 0)) (.var 1))
+    refine .and (hg.app (DefTerm.insert (.var 0) (.var 0)) (.var 1))
       (.and (hg.app (.var 0) (.var 2)) (.ex' (.ex' (.ex' (.ex' (.and
         (.eq' (FormulaMeta.defTerm_apply (.const hT) (.var 4))
           (.pair (.var 3) (.pair (.var 2) (.pair (.var 1) (.var 0)))))
@@ -630,7 +630,7 @@ theorem params_term (he : e ∈ M.carrier) (n : ℕ) : DefTerm (M.extend _ hg).c
   | 8 => exact hi
   | 9 => exact .const (hN he)
   | 10 => exact .const (hN aleph1In_mem)
-  | 11 => exact hp (FormulaMeta.defTerm_insert hi hi)
+  | 11 => exact hp (DefTerm.insert hi hi)
   | 12 => exact hp hi
   | n + 13 => exact .const (empty_mem _)
 

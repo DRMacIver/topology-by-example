@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.PPoint.LimitReflect
+import TopologyByExample.Forcing.Boolean.Extension
 
 /-!
 # Adding a largest condition
@@ -212,13 +213,6 @@ theorem totallyProper_addTop (hQ : TotallyProper V Q) : TotallyProper V (addTop 
   obtain ⟨h3, h4⟩ := ZFSet.mem_sep.mp hdD
   exact ⟨d, h4, hdK, (addTop_le_iff h3).mpr hqd⟩
 
-/-- Two countable models with the same elements are equal. -/
-private theorem ctm_ext {M N : CTM.{u}} (h : M.carrier = N.carrier) : M = N := by
-  cases M
-  cases N
-  subst h
-  rfl
-
 /-- **The generic extensions are the same.** -/
 theorem exists_generic_of_addTop {N : CTM.{u}} {Q : ForcingPoset N.carrier} {h0 : ∅ ∉ Q.P}
     {G : Set ZFSet.{u}} (hG : IsGeneric (addTop Q h0) G) :
@@ -247,7 +241,7 @@ theorem exists_generic_of_addTop {N : CTM.{u}} {Q : ForcingPoset N.carrier} {h0 
       exact ⟨r, ⟨hr, hne hrp'.mem_left⟩, hrp', (addTop_le_iff (hm hq.1 hq.2)).mp hrq⟩
     · obtain ⟨p, hp, hpD, hpQ⟩ := hmeet hD hd
       exact ⟨p, ⟨hp, hne hpQ⟩, hpD⟩
-  refine ⟨_, hG', ctm_ext (Set.Subset.antisymm ?_ ?_)⟩
+  refine ⟨_, hG', CTM.eq_of_carrier_eq (Set.Subset.antisymm ?_ ?_)⟩
   · refine genericExtension_subset_of_mem _ hG.subset
       (subset_genericExtension _ hG'.one_mem) ?_
     have h := insert_mem (M := (N.extend _ hG').carrier) (empty_mem (N.extend _ hG').carrier)

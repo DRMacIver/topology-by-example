@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.RandomSouslin.Random
 import TopologyByExample.Forcing.RandomSouslin.Bounding.Tree
 import TopologyByExample.Forcing.Sacks.Luzin
 import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.HechlerIteration.Poset
 
 /-!
 # No Souslin tree after adding random reals to a model of the ideal principle
@@ -36,6 +37,7 @@ universe u v
 namespace TopologyByExample.Forcing.RandomTrees
 
 open TransitiveModel
+open Hechler (mem_iff_apply)
 
 /-- **A transitive Souslin relation has no uncountable set of points with finitely many
 predecessors in the set.** -/
@@ -60,9 +62,9 @@ theorem not_forall_finite {N : Set ZFSet.{u}} [TransitiveModel N]
         obtain ⟨i, hi, hia⟩ := hsurj a ha
         obtain ⟨i, rfl⟩ := mem_omega_iff.mp
           (isOrdinal_omega.isTransitive _ (zfNat_mem_omega n) hi)
-        exact ⟨i, by simpa using zfNat_mem_iff.mp hi, ((pair_mem_iff_apply hf hi).mp hia).symm⟩
+        exact ⟨i, by simpa using zfNat_mem_iff.mp hi, ((mem_iff_apply hf hi).mp hia).symm⟩
       · rintro ⟨i, hi, rfl⟩
-        exact apply_mem_of_isFunc hf (zfNat_mem_iff.mpr (by simpa using hi))
+        exact apply_mem_codomain hf (zfNat_mem_iff.mpr (by simpa using hi))
     refine ⟨he ▸ (Finset.finite_toSet _).image _, ?_⟩
     rw [he, Set.InjOn.ncard_image, Set.ncard_coe_finset, Finset.card_range]
     intro i hi j hj hij

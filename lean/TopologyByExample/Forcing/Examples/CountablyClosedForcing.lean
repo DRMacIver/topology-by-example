@@ -97,7 +97,7 @@ theorem countablyClosed_preserves_chIn (M : CTM.{u}) (poset : ForcingPoset M.car
 
 /-! ### Preservation of Normal Binary Souslin Trees under Countably Closed Forcing -/
 
-private theorem b2_definable2_forcesCheckMem (poset : ForcingPoset M) {τ : ZFSet.{u}}
+theorem b2_definable2_forcesCheckMem (poset : ForcingPoset M) {τ : ZFSet.{u}}
     (hτM : τ ∈ M) :
     Definable2 M (fun q y => ForcesMem poset q (check poset.one y) τ) := by
   have hCk := definable2_check (M := M) poset.one_mem
@@ -114,7 +114,7 @@ private theorem b2_definable2_forcesCheckMem (poset : ForcingPoset M) {τ : ZFSe
     ⟨fun ⟨_, _, hEq, hF⟩ => by dsimp only at hEq hF ⊢; rw [← hEq]; exact hF,
      fun hF => ⟨_, check_mem poset.one_mem (hρ 1), rfl, hF⟩⟩
 
-private theorem b2_empty_mem_souslinTree {T : ZFSet.{u}} (hT : IsBinarySouslinTreeIn M T) :
+theorem b2_empty_mem_souslinTree {T : ZFSet.{u}} (hT : IsBinarySouslinTreeIn M T) :
     (∅ : ZFSet.{u}) ∈ T := by
   have hex : ∃ t, t ∈ T := by
     by_contra hno; push Not at hno
@@ -1418,32 +1418,6 @@ end AddOmega1Defs
 
 section Aleph2CCPreservation
 
-private theorem b2_definable3_forcesPairMem {M : Set ZFSet.{u}} [TransitiveModel M]
-    (poset : ForcingPoset M) {τ : ZFSet.{u}} (hτM : τ ∈ M) :
-    Definable3 M (fun q x y =>
-      ForcesMem poset q (opairName poset.one (check poset.one x) (check poset.one y)) τ) := by
-  have hCk := definable2_check (M := M) poset.one_mem
-  have hOp := definable3_opairName (M := M) poset.one_mem
-  have hFM := definable3_forcesMem poset
-  have hFMτ : Definable2 M (fun q op => ForcesMem poset q op τ) := by
-    have h := (hFM.reindex (fun | 0 => 1 | 1 => 2 | 2 => 0 | n => n)).spec hτM
-    exact h.of_iff fun _ _ => by simp only [Function.comp_apply, envCons_zero, envCons_succ]
-  have hEx : DefinablePred M (fun ρ =>
-      ∃ cx ∈ M, cx = check poset.one (ρ 1) ∧
-      ∃ cy ∈ M, cy = check poset.one (ρ 2) ∧
-      ∃ op ∈ M, op = opairName poset.one cx cy ∧ ForcesMem poset (ρ 0) op τ) :=
-    (DefinablePred.ex ((hCk.reindex (fun | 0 => 2 | 1 => 0 | n => n)).and
-      (DefinablePred.ex ((hCk.reindex (fun | 0 => 4 | 1 => 0 | n => n)).and
-        (DefinablePred.ex ((hOp.reindex (fun | 0 => 2 | 1 => 1 | 2 => 0 | n => n)).and
-          (hFMτ.reindex (fun | 0 => 3 | 1 => 0 | n => n)))))))).of_iff fun _ _ => by
-      simp only [Function.comp_apply, envCons_zero, envCons_succ]
-  refine hEx.of_iff fun ρ hρ => ⟨fun ⟨_, _, h1, _, _, h2, _, _, h3, hF⟩ => by
-      dsimp only at h1 h2 h3 hF ⊢; rw [← h1, ← h2, ← h3]; exact hF,
-    fun hF => by
-      have hcxM := check_mem poset.one_mem (hρ 1)
-      have hcyM := check_mem poset.one_mem (hρ 2)
-      exact ⟨_, hcxM, rfl, _, hcyM, rfl, _, opairName_mem poset.one_mem hcxM hcyM, rfl, hF⟩⟩
-
 private theorem aleph2CC_approx_point (M : CTM.{u}) (poset : ForcingPoset M.carrier)
     (hcc : HasAleph2CC M.carrier poset)
     {a b τ p₀ x : ZFSet.{u}} (ha : a ∈ M.carrier) (hb : b ∈ M.carrier)
@@ -1460,7 +1434,7 @@ private theorem aleph2CC_approx_point (M : CTM.{u}) (poset : ForcingPoset M.carr
   have hNe := TransitiveModel.nonempty (M := M.carrier)
   have hxM := hTrans ha hx
   have hp₀M := hTrans poset.P_mem hp₀P
-  have hFPM := b2_definable3_forcesPairMem poset hτM
+  have hFPM := definable3_forcesPairMem poset hτM
   let S := ZFSet.sep (fun y => ∃ q ∈ poset.P, poset.Le q p₀ ∧
     ForcesMem poset q (opairName poset.one (check poset.one x) (check poset.one y)) τ) b
   have hFPMx : Definable2 M.carrier (fun q y =>
@@ -1616,7 +1590,7 @@ private theorem aleph2CC_approx (M : CTM.{u}) (poset : ForcingPoset M.carrier)
   have hp₀M : p₀ ∈ M.carrier := hTrans poset.P_mem hp₀P
   let R (x y : ZFSet.{u}) : Prop := ∃ q ∈ poset.P, poset.Le q p₀ ∧
     ForcesMem poset q (opairName poset.one (check poset.one x) (check poset.one y)) τ
-  have hFPM := b2_definable3_forcesPairMem poset hτM
+  have hFPM := definable3_forcesPairMem poset hτM
   have hRDef : Definable2 M.carrier R :=
     (DefinablePred.bex_const hTrans poset.P_mem
       (((poset.delta0_le 1 0).spec hp₀M).toDefinable.and hFPM)).of_iff fun _ _ => by

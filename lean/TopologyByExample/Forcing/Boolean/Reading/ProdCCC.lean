@@ -37,24 +37,6 @@ namespace TopologyByExample.Forcing.Boolean.Reading
 open TransitiveModel FormulaMeta
 open TreePoset (ctbl ctbl_mem mem_ctbl)
 
-/-- Exact unfolding of the ordering relation on `b3ProdPoset P Q`. -/
-theorem b3ProdPoset_le_iff {M : Set ZFSet.{u}} [TransitiveModel M]
-    {P Q : ForcingPoset M} {p₁ q₁ p₂ q₂ : ZFSet.{u}} :
-    (b3ProdPoset P Q).Le (ZFSet.pair p₁ q₁) (ZFSet.pair p₂ q₂) ↔
-      p₁ ∈ P.P ∧ q₁ ∈ Q.P ∧ p₂ ∈ P.P ∧ q₂ ∈ Q.P ∧ P.Le p₁ p₂ ∧ Q.Le q₁ q₂ := by
-  change ZFSet.pair (ZFSet.pair p₁ q₁) (ZFSet.pair p₂ q₂) ∈ (b3ProdPoset P Q).le ↔ _
-  rw [b3ProdPoset, ZFSet.mem_sep]
-  constructor
-  · rintro ⟨-, _, ha₁, _, hb₁, _, ha₂, _, hb₂, heq, h1, h2⟩
-    obtain ⟨he₁, he₂⟩ := ZFSet.pair_inj.mp heq
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he₁
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he₂
-    exact ⟨ha₁, hb₁, ha₂, hb₂, h1, h2⟩
-  · rintro ⟨h1, h2, h3, h4, hl1, hl2⟩
-    exact ⟨ZFSet.pair_mem_prod.mpr
-      ⟨ZFSet.pair_mem_prod.mpr ⟨h1, h2⟩, ZFSet.pair_mem_prod.mpr ⟨h3, h4⟩⟩,
-      p₁, h1, q₁, h2, p₂, h3, q₂, h4, rfl, hl1, hl2⟩
-
 /-- Symmetry of `HasCCC` for `b3ProdPoset`, via `HasCCC.of_relation`. -/
 theorem b3ProdPoset_ccc_symm {M : Set ZFSet.{u}} [TransitiveModel M]
     {P Q : ForcingPoset M} (h : HasCCC M (b3ProdPoset Q P)) :

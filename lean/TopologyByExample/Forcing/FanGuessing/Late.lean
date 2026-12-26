@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FanGuessing.Labels
 public import TopologyByExample.Forcing.FanGuessing.LateStages
+public import TopologyByExample.Forcing.FanGuessing.Internal
 import TopologyByExample.Forcing.DiamondModels.Moving
 import TopologyByExample.Forcing.DiamondModels.Category
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -46,9 +47,6 @@ open PPointLimit LaverHitting.Successor Unpredictable Runs PartitionForcing
 @[expose] def HistoryAt (w o Λ I g δ t : ZFSet.{u}) : Prop :=
   (∀ u ∈ t, ∃ d ∈ δ, ∃ ζ ∈ o, u = ZFSet.pair d ζ ∧ DecodesBy w o Λ I (Tr g d) ζ) ∧
     ∀ d ∈ δ, ∀ ζ ∈ o, DecodesBy w o Λ I (Tr g d) ζ → ZFSet.pair d ζ ∈ t
-
-/-- The set `a` is the part of `f` in `δ`. -/
-@[expose] def CutAt (f δ a : ZFSet.{u}) : Prop := a ⊆ δ ∧ ∀ ξ ∈ δ, ξ ∈ a ↔ ξ ∈ f
 
 /-- The set `q` consists of the members `y` of `Y` for which `t ∪ {(o, y)}` belongs to `F`. -/
 private def SectionAt (o Y F t q : ZFSet.{u}) : Prop :=
@@ -101,10 +99,6 @@ private theorem historyAt_def (w o Λ I g δ t : ℕ) : PureDelta0 (fun ρ : ℕ
   (ball δ (ball (o + 1) ((decodes_def (w + 2) (o + 2) (Λ + 2) (I + 2) (g + 2) 1 0).imp
     (pair_mem 1 0 (t + 2)))))
 
-private theorem cutAt_def (f δ a : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ CutAt (ρ f) (ρ δ) (ρ a)) :=
-  (subset a δ).and (ball δ ((mem 0 (a + 1)).iff (mem 0 (f + 1))))
-
 private theorem sectionAt_def (o Y F t q : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     SectionAt (ρ o) (ρ Y) (ρ F) (ρ t) (ρ q)) :=
   (subset q Y).and (ball Y ((mem 0 (q + 1)).iff (bex (F + 1)
@@ -131,7 +125,7 @@ abbrev Relation := Set ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Z
 private def Fails (K : Relation.{u}) (ps : ℕ → ZFSet.{u}) (T : Set ZFSet.{u})
     (w o Y Λ I F₁ F₂ g f x E : ZFSet.{u}) : Prop :=
   (∀ u ∈ F₁, u ∉ F₂) ∧ PureDelta0.ClubAt o E ∧ ∀ δ ∈ E, ∃ t ∈ T, ∃ q ∈ T, ∃ a ∈ T, ∃ b ∈ T,
-    ∃ ζ ∈ o, (HistoryAt w o Λ I g δ t ∧ SectionAt o Y F₁ t q ∧ CutAt f δ a ∧ CutAt x δ b ∧
+    ∃ ζ ∈ o, (HistoryAt w o Λ I g δ t ∧ SectionAt o Y F₁ t q ∧ PartAt f δ a ∧ PartAt x δ b ∧
       DecodesBy w o Λ I (Tr g δ) ζ) ∧ ¬ K T δ t q a b ζ ps
 
 private theorem fails_def {K : Relation.{u}} (hK : IsFirstOrder K)
@@ -139,8 +133,8 @@ private theorem fails_def {K : Relation.{u}} (hK : IsFirstOrder K)
       Fails K (fun i ↦ ρ (i + p)) T (ρ w) (ρ o) (ρ Y) (ρ Λ) (ρ I) (ρ F₁) (ρ F₂) (ρ g) (ρ f) (ρ x)
         (ρ E)) := by
   have h := (historyAt_def.{u} (w + 6) (o + 6) (Λ + 6) (I + 6) (g + 6) 5 4).and
-    ((sectionAt_def (o + 6) (Y + 6) (F₁ + 6) 4 3).and ((cutAt_def (f + 6) 5 2).and
-      ((cutAt_def (x + 6) 5 1).and
+    ((sectionAt_def (o + 6) (Y + 6) (F₁ + 6) 4 3).and ((partAt_def (f + 6) 5 2).and
+      ((partAt_def (x + 6) 5 1).and
         (decodes_def (w + 6) (o + 6) (Λ + 6) (I + 6) (g + 6) 5 0))))
   exact ((PureDelta0.ball F₁ (PureDelta0.mem 0 (F₂ + 1)).not).toPureFormula).and
     ((PureDelta0.clubAt o E).toPureFormula.and (.ball E (.ex (.ex (.ex (.ex (.bex (o + 5)
@@ -216,7 +210,7 @@ private theorem restrict_hist (hδ : δ ⊆ o) :
   obtain ⟨-, hζ, h⟩ := pair_mem_hist.mp hu
   exact ⟨d, hd, ζ, hζ, rfl, h⟩
 
-private theorem cutAt_iff {f a : ZFSet.{u}} : CutAt f δ a ↔ a = f ∩ δ := by
+private theorem cutAt_iff {f a : ZFSet.{u}} : PartAt f δ a ↔ a = f ∩ δ := by
   constructor
   · rintro ⟨h1, h2⟩
     ext ξ
@@ -575,7 +569,7 @@ theorem exists_predicting (hG : IsGeneric (full S) G) (hAll : AllPic S) (hCH : C
       have h' := ((key hy).2 ((hfam t htW hts y hy).2.mpr fun h' ↦ hno (ZFSet.mem_sep.mpr
         ⟨hy, h'⟩))).mem hG hG'.generic hZ hσ₂ hσ₂n hagree
       exact hdisj' _ ((hq2 y hy).mp h) h'
-  have hcut {τ a : ZFSet.{u}} (hτ : τ ∈ [σf, σx, σE]) (h : CutAt (val G' τ) δ a) :
+  have hcut {τ a : ZFSet.{u}} (hτ : τ ∈ [σf, σx, σE]) (h : PartAt (val G' τ) δ a) :
       val G τ ∩ δ = a := by
     rw [cutAt_iff.mp h]
     ext s

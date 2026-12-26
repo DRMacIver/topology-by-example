@@ -30,6 +30,7 @@ universe u
 namespace TopologyByExample.Forcing.SplittingColumns
 
 open TransitiveModel
+open MillerBridge (R U subset_iff)
 
 /-- The set `F` of infinite sets of naturals is a filter of the model `M` containing the cofinite
 sets. -/
@@ -62,16 +63,6 @@ members of `C` containing `B` belong to `F`. -/
 section Universe
 
 open UniverseCode Set Filter Cardinal
-
-private abbrev U := (univ : Set ZFSet.{0})
-private abbrev R := nat.pow
-
-private theorem subset_iff {A B : Set ℕ} : R.enc A ⊆ R.enc B ↔ A ⊆ B := by
-  constructor
-  · exact fun h _ hn ↦ nat.enc_mem.mp (h (nat.enc_mem.mpr hn))
-  · intro h x hx
-    obtain ⟨n, hn, rfl⟩ := nat.mem_subsetCode.mp hx
-    exact nat.enc_mem.mpr (h hn)
 
 private theorem infinite_inter_iff {T A : Set ℕ} :
     (∀ m ∈ ZFSet.omega, ∃ n ∈ R.enc T, m ∈ n ∧ n ∈ R.enc A) ↔ (T ∩ A).Infinite := by

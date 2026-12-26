@@ -129,20 +129,6 @@ private theorem mark_tail (ho : o ∈ zfNat 2) (h : Bits b I) (ha : Stage M α) 
   ∀ V ∈ M.carrier, Predense M.carrier b.order α V → Invariant b d α V →
     Hits M.carrier b.order α V (Marks b I o d α)
 
-private theorem invariant_projection (ha : Stage M α) (hg : γ ∈ α) (h : Invariant b d α U)
-    (he : ∀ m ∈ ZFSet.omega, ∀ k ∈ ZFSet.omega, ∀ v ∈ fsDomain M.carrier γ,
-      ZFSet.pair (ZFSet.pair m k) v ∈ V ↔
-        ∃ r ∈ fsDomain M.carrier α, ZFSet.pair (ZFSet.pair m k) r ∈ U ∧
-          ZFSet.pair v (restrict r γ) ∈ b.order) : Invariant b d γ V := by
-  intro n hn i hi hd c hb hc m hm k hk p hp q hl hpV
-  subst b
-  have hg' := ha.earlier hg
-  obtain ⟨r, hr, hrU, hpr⟩ := (he m hm k hk p hp).mp hpV
-  obtain ⟨r', hr', hl'⟩ := c.total ha r hr
-  exact (he m hm k hk q (hl.stage hg' hp)).mpr ⟨r', hr',
-    h n hn i hi (ha.ord.isTransitive _ hg hd) c rfl hc m hm k hk r hr r' hl' hrU,
-    c.le hl (hl'.restrict_to hg') hpr⟩
-
 private theorem marks_limit (ho : o ∈ zfNat 2) (h : Bits b I) (ha : Stage M α) (hne : α ≠ ∅)
     (hlim : ∀ γ ∈ α, insert γ γ ∈ α) (ih : ∀ γ ∈ α, MarksAt b I o d γ) : MarksAt b I o d α := by
   intro U hu hp hinv p hpα N hN
@@ -154,7 +140,7 @@ private theorem marks_limit (ho : o ∈ zfNat 2) (h : Bits b I) (ha : Stage M α
   have hpg := (mem_fsDomain_iff_dom_subset hg'.mem aleph2In_mem hg'.sub).mpr ⟨hp'.1, hs⟩
   obtain ⟨V, hv, hpred, he⟩ := exists_projection b ha hg hu hp
   obtain ⟨m, hm, hnm, k, hk, v, hvg, hvV, w, hw, hwp, hwv, hz⟩ :=
-    ih γ hg V hv hpred (invariant_projection ha hg hinv he) p hpg N hN
+    ih γ hg V hv hpred (invariant_proj ha hg hinv he) p hpg N hN
   obtain ⟨r, hr, hrU, hvr⟩ := (he m hm k hk v hvg).mp hvV
   have hwr := (mem_fsIterLe_iff_aleph2 hg'.sub hg'.mem hw
     (restrict_mem_fsDomain ha.mem hg'.mem hsub hr)).mpr (b.transitive hwv hvr)

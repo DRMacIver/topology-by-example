@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.SequentialModels.StageLists
 public import TopologyByExample.Forcing.SequentialModels.GuessedRelations
 public import TopologyByExample.Forcing.SequentialModels.FreeSteps
 public import TopologyByExample.Forcing.PartitionForcing.Avoid
+public import TopologyByExample.Forcing.FarRelationRows.Guess
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Unpredictable.Extend
 
@@ -32,6 +33,7 @@ universe u
 namespace TopologyByExample.Forcing.NamedOrder
 
 open TransitiveModel ProperIteration StageReflect MillerReflect
+open FarRelationRows (tripleNames tripleNames_mem)
 
 /-- The constants of the construction of guesses: a listing of conditions, a pairing function, an
 injective enumeration of the triples of ordinals, and a guessing sequence. -/
@@ -87,13 +89,6 @@ theorem definable_inG : DefinablePred M.carrier fun ρ ↦ D.InG (ρ 0) (ρ 1) (
   have hr := ran_mem hg
   unfold InG
   zfdef [hl, hc]
-
-/-- The set of the canonical names of the triples. -/
-def tripleNames (M : CTM.{u}) : ZFSet.{u} := dom (check ∅ (triples M.carrier))
-
-theorem tripleNames_mem : tripleNames M ∈ M.carrier :=
-  have hκ := aleph2In_mem (M := M.carrier)
-  dom_mem (check_mem (empty_mem _) (prod_mem hκ (prod_mem hκ hκ)))
 
 /-- The name of the guess at `α`, computed from `P`. -/
 def guess (α P : ZFSet.{u}) : ZFSet.{u} := ZFSet.pairSep (D.InG α P) (tripleNames M) P

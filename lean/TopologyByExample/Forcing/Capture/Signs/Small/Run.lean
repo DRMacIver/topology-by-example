@@ -30,7 +30,6 @@ open TransitiveModel PartitionForcing Capture.Trace
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 
-
 open CaptureFan CreatureQSet CreatureTower Filter
 
 variable {L x Y U g w i A l α : ZFSet.{u}} {F : CaptureFan.System V} {G : Set ZFSet.{u}}
@@ -99,7 +98,7 @@ theorem Run.good (h : Run L x Y w g) (hL : Letters V L)
     by_cases h : ∃ i : ℕ, ∃ A, ZFSet.pair (ZFSet.pair (zfNat i) A) (apply g (zfNat n)) ∈ L
     · obtain ⟨i, A, he⟩ := h
       exact (eventually_gt_atTop i).mono fun _ hj _ he' ↦
-        hj.ne (PartitionForcing.zfNat_injective (hL.place he he').1)
+        hj.ne (zfNat_injective (hL.place he he').1)
     exact .of_forall fun j A he ↦ h ⟨j, A, he⟩
   filter_upwards [hh] with j hj A hA
   obtain ⟨n, hn, l, -, hgl, hl⟩ := hA

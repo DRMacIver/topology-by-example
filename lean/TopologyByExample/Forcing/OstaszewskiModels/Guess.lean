@@ -129,7 +129,7 @@ end NeighbourhoodSystem
 
 open NeighbourhoodSystem
 
-private theorem mk_omegaOne : Cardinal.mk OmegaOne = Cardinal.aleph 1 := by
+theorem mk_omegaOne : Cardinal.mk OmegaOne = Cardinal.aleph 1 := by
   rw [OmegaOne, Cardinal.mk_toType, Ordinal.card_omega]
 
 /-- **A guess gives a countably compact sub-Ostaszewski space.** -/

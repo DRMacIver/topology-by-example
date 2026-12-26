@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.PartitionQSet.Formula
 import TopologyByExample.Forcing.PPoint.LimitReflect
 import TopologyByExample.Forcing.PPoint.LimitPairs
 import TopologyByExample.Forcing.ProperModels.TraceReflect
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # The sequence of stages
@@ -144,7 +145,7 @@ theorem exists_stageF (h : ArithModel V θ N) (hP : Params N P A e) (hℓ : IsLi
     .and (by zfdef) (.and (by zfdef [hE]) (.and (by unfold IsCond; zfdef) h1)), ?_⟩
   rintro p hp w U hU g hg H hH ρ rfl h2 rfl rfl rfl
   have hc : (∀ a ∈ ZFSet.omega.{u}, ∃ r ∈ P, IsCond (ρ 3) a r) ↔ ∀ a, cond (ρ 3) a ∈ P := by
-    refine forall_num.trans (forall_congr' fun a ↦ ⟨?_, fun h ↦
+    refine forall_mem_omega.trans (forall_congr' fun a ↦ ⟨?_, fun h ↦
       ⟨_, h, (isCond_iff (hP.sub _ h)).mpr rfl⟩⟩)
     rintro ⟨r, hr, h⟩
     exact (isCond_iff (hP.sub r hr)).mp h ▸ hr
@@ -186,7 +187,7 @@ theorem exists_marksF (hℓ : IsLine V C Ω B N ℓ) (hB : B ∈ V) (hN : N ∈ 
       (mem_nodeRel.mpr ⟨hwu, hon⟩)
     exact ⟨mem_nodeRel.mp h1, fun j hj hju ↦ (hEi _ _ _).mp h2 j _ hj hju rfl⟩
   · intro h
-    refine forall_node.mpr fun u ↦ forall_num.mpr fun a ↦ forall_node.mpr fun F' hu hO ↦ ?_
+    refine forall_node.mpr fun u ↦ forall_mem_omega.mpr fun a ↦ forall_node.mpr fun F' hu hO ↦ ?_
     obtain ⟨h1, h2⟩ := mem_nodeRel.mp hO
     obtain ⟨h3, h4⟩ := h u (a, F') hu h1 h2
     exact ⟨mem_nodeRel.mpr h3, (hEi _ _ _).mpr fun j k hj hju hk ↦ hk ▸ h4 j hj hju⟩

@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.PartitionForcing.Different.Nodes
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Miller.Definable
 import TopologyByExample.Forcing.FilterMiller.Coding
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # The poset of trees with big sets of labels
@@ -308,8 +309,8 @@ theorem condOn_iff (hMV : M ⊆ V) (hp : p ∈ V) {y : ZFSet.{u} → Prop}
   · rintro ⟨h1, h2, h3, h4, h5, h6⟩
     have hs {t} (ht : t ∈ p) := full_sub (h1 ht)
     refine ⟨h1, h2, fun t ht s hs' hst ↦ h3 t ht s (full_down (h1 ht) hs' hst) hst,
-      fun t ht ↦ exists_nat.mp (h4 t ht), fun n ↦ ?_, fun l hl ↦ ?_⟩
-    · obtain ⟨k, hk, h⟩ := exists_nat.mp (h5 _ (zfNat_mem_omega n)) |>.imp fun k h ↦
+      fun t ht ↦ exists_mem_omega.mp (h4 t ht), fun n ↦ ?_, fun l hl ↦ ?_⟩
+    · obtain ⟨k, hk, h⟩ := exists_mem_omega.mp (h5 _ (zfNat_mem_omega n)) |>.imp fun k h ↦
         And.intro trivial h
       refine ⟨k, fun t ht hkt hT ↦ ?_⟩
       obtain ⟨O, -, _, -, rfl, hO, hOω, hOi⟩ := (hsub (hs ht) (zfNat_mem_omega k)).mp (h t ht)
@@ -317,15 +318,15 @@ theorem condOn_iff (hMV : M ⊆ V) (hp : p ∈ V) {y : ZFSet.{u} → Prop}
       have he : nums (lab p t) = nums O :=
         Set.ext fun d ↦ mem_nums_lab.trans (hOi _ (zfNat_mem_omega d)).symm
       exact he ▸ ((D.mem_β _ _ _).mp hO).2
-    · obtain ⟨k, h⟩ := exists_nat.mp (h6 l hl)
+    · obtain ⟨k, h⟩ := exists_mem_omega.mp (h6 l hl)
       refine ⟨k, fun t ht hkt hT ↦ ?_⟩
-      obtain ⟨d, hd, _, -, rfl, h⟩ := exists_nat.mp
+      obtain ⟨d, hd, _, -, rfl, h⟩ := exists_mem_omega.mp
         ((hsub (hs ht) (zfNat_mem_omega k)).mp (h t ht) (zfNat_subset_iff.mpr hkt) hT)
       exact ⟨d, hd, h.trans (hy l hl)⟩
   · intro h
     have hs {t} (ht : t ∈ p) := full_sub (h.sub ht)
     refine ⟨h.sub, h.ne, fun t ht s hs hst ↦ h.down t ht s (full_sub hs) hst,
-      fun t ht ↦ exists_nat.mpr (h.next t ht), fun n hn ↦ ?_, fun l hl ↦ ?_⟩
+      fun t ht ↦ exists_mem_omega.mpr (h.next t ht), fun n hn ↦ ?_, fun l hl ↦ ?_⟩
     · obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       obtain ⟨k, hk⟩ := h.big n
       refine ⟨_, zfNat_mem_omega k, fun t ht ↦
@@ -396,7 +397,7 @@ theorem validOn_iff {σ : ZFSet.{u}} (hMV : M ⊆ V) (hσ : Width M Num.s' σ) :
         ZFSet.pair l (ZFSet.pair j a) ∈ D.x → ZFSet.pair j a ∉ S) ↔
       ∀ l ∈ aleph1In M, ξ ⊆ l → ∀ᶠ j : ℕ in Filter.atTop, Misses D.x l S (zfNat j) := by
     refine forall₃_congr fun l hl _ ↦ ?_
-    rw [exists_nat, Filter.eventually_atTop]
+    rw [exists_mem_omega, Filter.eventually_atTop]
     refine exists_congr fun k ↦ ⟨fun h j hj a ha ↦ ?_, fun h j hj hkj a _ ha ↦ ?_⟩
     · exact h _ (zfNat_mem_omega j) (zfNat_subset_iff.mpr hj) a
         (by rw [(pair_mem_x hl).mp ha]; exact zfNat_mem_omega _) ha

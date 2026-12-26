@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Schedule
 public import TopologyByExample.Forcing.CreatureQSet.Primitive
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # One recurring order per cutoff
@@ -45,7 +46,7 @@ def Repeats (S : ZFSet.{u}) (G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop)
   ∀ k ∈ ZFSet.omega, ∃ i ∈ ZFSet.omega, k ∈ i ∧ OpenAt S G y i
 
 theorem repeats_iff : Repeats S G y ↔ ∃ᶠ j in atTop, OpenAt S G y (zfNat j) := by
-  simp only [Repeats, all_nat, exists_nat, zfNat_mem_iff, frequently_atTop']
+  simp only [Repeats, forall_mem_omega, exists_mem_omega, zfNat_mem_iff, frequently_atTop']
 
 /-- The orders and roots suitable for a pair of finite configurations at a cutoff. -/
 def Options (S : ZFSet.{u}) (G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop)

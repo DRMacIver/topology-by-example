@@ -52,24 +52,24 @@ theorem copiesHave_sacks {N : CTM.{u}} : CopiesHave
   C.indexedRowPreserving (inSubmodels_sacks C)
     (IndexedRows.rowPreserving_of_meetsTraces PartitionTight.meetsTraces_sacks)
 
-private theorem passesToCopies_addsUnbounded : PassesToCopies.{u} AddsUnbounded := by
+theorem passesToCopies_addsUnbounded : PassesToCopies.{u} AddsUnbounded := by
   intro N R Q π C h H hH
   obtain ⟨H', hH', he⟩ := C.exists_extend hH
   obtain ⟨f, hf, h⟩ := h H' hH'
   obtain ⟨h1, h2⟩ := mem_omegaFunsIn.mp hf
   exact ⟨f, mem_omegaFunsIn.mpr ⟨he ▸ h1, h2⟩, h⟩
 
-private theorem finSeqs_small {V : Set ZFSet.{u}} [TransitiveModel V] :
+theorem finSeqs_small {V : Set ZFSet.{u}} [TransitiveModel V] :
     finSeqs ZFSet.omega ∈ PartitionForcing.Small V :=
   finSeqs_mem_heredCardLtIn aleph2In_mem PartitionForcing.aleph2_regular
     PartitionForcing.omega_mem_aleph2 PartitionForcing.omega_small
 
-private theorem miller_small {V : Set ZFSet.{u}} [TransitiveModel V] :
+theorem miller_small {V : Set ZFSet.{u}} [TransitiveModel V] :
     (millerPoset V).P ⊆ PartitionForcing.Small V := fun _ hT ↦
   subset_mem_heredCardLtIn_of_mem aleph2In_mem isCardinalIn_aleph2In (mem_millerP.mp hT).1
     finSeqs_small (mem_millerP.mp hT).2.1
 
-private theorem sacks_small {V : Set ZFSet.{u}} [TransitiveModel V] :
+theorem sacks_small {V : Set ZFSet.{u}} [TransitiveModel V] :
     (sacksPoset V).P ⊆ PartitionForcing.Small V := fun _ hT ↦
   subset_mem_heredCardLtIn_of_mem aleph2In_mem isCardinalIn_aleph2In (mem_sacksP.mp hT).1
     finSeqs_small fun _ h ↦ rndBinSeqs_subset_finSeqs ((mem_sacksP.mp hT).2.1 h)

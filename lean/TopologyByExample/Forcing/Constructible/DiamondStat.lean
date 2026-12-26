@@ -1233,35 +1233,6 @@ private theorem diamondStat_guess_exists (hProp : SatisfiesAxLProp M)
 
 /-! ## Section 5: Skolem-Hull Club `E ⊆ κ` for Regular Uncountable `κ` -/
 
-private theorem pureDelta0_skolemStep_elem_ds :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      ∃ c ∈ ρ 6, ∃ s ∈ ρ 3, (∀ p ∈ s, ∃ k v, p = ZFSet.pair k v ∧ v ∈ ρ 5) ∧
-        (∃ s' ∈ ρ 3, IsConsFinSeq (ρ 7) (ρ 1) (ρ 0) s s' ∧ ZFSet.pair c s' ∈ ρ 4) ∧
-        (∀ x' ∈ ρ 1, ZFSet.pair x' (ρ 0) ∈ ρ 2 →
-          ∀ s' ∈ ρ 3, IsConsFinSeq (ρ 7) (ρ 1) x' s s' → ZFSet.pair c s' ∉ ρ 4)) :=
-  PureDelta0.bex 6 (PureDelta0.bex 4
-    ((PureDelta0.ball 0 (PureDelta0.bex_pair 0 (PureDelta0.mem 0 10))).and
-      ((PureDelta0.bex 5 ((pureDelta0_isConsFinSeq 10 4 3 1 0).and (PureDelta0.pair_mem 2 0 7))).and
-       (PureDelta0.ball 3 ((PureDelta0.pair_mem 0 3 5).imp
-        (PureDelta0.ball 6 ((pureDelta0_isConsFinSeq 11 5 1 2 0).imp
-          (PureDelta0.pair_mem 3 0 8).not)))))))
-
-private theorem pureDelta0_skolemRecStep_ds :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      (ρ 1 = ∅ ∧ ρ 0 ∈ ρ 7) ∨
-      (∃ m ∈ ρ 1, ρ 1 = insert m m ∧ ∃ Y ∈ ran (ρ 2), ZFSet.pair m Y ∈ ρ 2 ∧
-        (ρ 0 ∈ Y ∨
-         (∃ c ∈ ρ 8, ∃ s ∈ ρ 5, (∀ p ∈ s, ∃ j v, p = ZFSet.pair j v ∧ v ∈ Y) ∧
-           (∃ s' ∈ ρ 5, IsConsFinSeq (ρ 9) (ρ 3) (ρ 0) s s' ∧ ZFSet.pair c s' ∈ ρ 6) ∧
-           (∀ x' ∈ ρ 3, ZFSet.pair x' (ρ 0) ∈ ρ 4 →
-             ∀ s' ∈ ρ 5, IsConsFinSeq (ρ 9) (ρ 3) x' s s' → ZFSet.pair c s' ∉ ρ 6))))) := by
-  let shift : ℕ → ℕ
-    | 0 => 2 | 1 => 5 | 2 => 6 | 3 => 7 | 4 => 8 | 5 => 0 | 6 => 10 | _ => 11
-  exact ((PureDelta0.isEmpty 1).and (PureDelta0.mem 0 7)).or
-    (PureDelta0.bex 1 ((PureDelta0.isSucc 0 2).and
-      (PureDelta0.bex_ran 3 ((PureDelta0.pair_mem 1 0 4).and
-        ((PureDelta0.mem 2 0).or (pureDelta0_skolemStep_elem_ds.reindex shift))))))
-
 /-- Definability of `skolemHull A R` as a binary relation `(Y, H)` in `M` for fixed `A, R ∈ M`. -/
 private theorem definable2_skolemHull_ds (hAx : SatisfiesAxLProp M) {A R : ZFSet.{u}}
     (hAM : A ∈ M) (hRM : R ∈ M) :
@@ -1302,10 +1273,10 @@ private theorem definable2_skolemHull_ds (hAx : SatisfiesAxLProp M) {A R : ZFSet
       | 0 => 0 | 1 => 7 | 2 => 8 | 3 => 9 | 4 => 10 | 5 => 2 | 6 => 11 | _ => 12
     have hStepEq :=
       (PureDelta0.ball 0 ((PureDelta0.mem 0 7).and
-        ((PureDelta0.mem 0 2).or (pureDelta0_skolemStep_elem_ds.reindex shStep)))).and
+        ((PureDelta0.mem 0 2).or (pureDelta0_skolemStep_elem.reindex shStep)))).and
       ((PureDelta0.ball 1 (PureDelta0.mem 0 1)).and
        (PureDelta0.ball 6
-         ((pureDelta0_skolemStep_elem_ds.reindex shStep).imp (PureDelta0.mem 0 1))))
+         ((pureDelta0_skolemStep_elem.reindex shStep).imp (PureDelta0.mem 0 1))))
     have hRec := PureDelta0.ball 8 (PureDelta0.ball_ran 1
       ((PureDelta0.pair_mem 1 0 2).imp (PureDelta0.ball_ran 2 (hPairSucc.imp hStepEq))))
     have hUnion := (PureDelta0.ball 2 (PureDelta0.bex_ran 1 (PureDelta0.mem 1 0))).and
@@ -1354,7 +1325,7 @@ private theorem definable2_skolemHull_ds (hAx : SatisfiesAxLProp M) {A R : ZFSet
       simp only [lRec, List.mem_cons, List.not_mem_nil, or_false] at hz
       rcases hz with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
         first | assumption | exact hρ 0
-    obtain ⟨hGM, hGDef⟩ := sep_wfRec_mem_and_def pureDelta0_skolemRecStep_ds hAM lRec hlRec
+    obtain ⟨hGM, hGDef⟩ := sep_wfRec_mem_and_def pureDelta0_skolemRecStep hAM lRec hlRec
     let seq := wfRecGraph (skolemRecStep A R (finSeqs A) (satRel A) (ρ 0)) ZFSet.omega.{u}
     have hSeqM : seq ∈ M := wfRecGraph_mem hGM hGDef hW
     have hFunc : ZFSet.IsFunc ZFSet.omega.{u} (TransitiveModel.powersetIn M A) seq := by
@@ -2803,4 +2774,3 @@ theorem exists_ctm_diamondStat :
     satisfies_diamondStatSentence_of_satisfies_axL hAx⟩
 
 end TopologyByExample.Forcing
-

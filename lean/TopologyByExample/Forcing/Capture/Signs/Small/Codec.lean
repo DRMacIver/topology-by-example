@@ -61,7 +61,7 @@ theorem encoded (m : Language.{u}) (α : Type*) [Codec m α] :
 
 instance nat (m : Language.{u}) : Codec m ℕ where
   encode := zfNat
-  inj := PartitionForcing.zfNat_injective
+  inj := zfNat_injective
   mem := fun n ↦ m.domain.nat (zfNat_mem_omega n)
   known := by
     refine Read.of_iff m.alg.toDomain (Read.pred m.alg m.naturals (.var 0)) fun _ _ ↦ ?_
@@ -79,7 +79,7 @@ instance bool (m : Language.{u}) : Codec m Bool where
   encode b := if b then zfNat 1 else zfNat 0
   inj := by
     intro a b h
-    have hn : zfNat.{u} 0 ≠ zfNat 1 := PartitionForcing.zfNat_injective.ne (by decide)
+    have hn : zfNat.{u} 0 ≠ zfNat 1 := zfNat_injective.ne (by decide)
     cases a <;> cases b <;> simp_all
   mem := by
     intro b

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.ProperTreeAxiom.Stages
 import TopologyByExample.Forcing.CoherentTree.Truth
 import all TopologyByExample.Forcing.Examples.PFAModelCore
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # Names for proper posets which keep a property
@@ -59,7 +60,7 @@ theorem exists_poset_of_good (P : ForcingPoset M.carrier) (h1 : P.one = ∅)
   have hn (i : ℕ) : IsName P.P (ρ i) := by
     rcases i with _ | _ | _ | i
     exacts [hA', hL', ho', isName_empty P.P]
-  have he : mkForcingPosetOfRaw hPM hLeM h0 hraw = P := forcingPoset_ext rfl rfl h1.symm
+  have he : mkForcingPosetOfRaw hPM hLeM h0 hraw = P := ForcingPoset.ext_fields rfl rfl h1.symm
   have hr := (truth_lemma hK (isProperPosetF 0 1 2) hm hn).mpr ⟨∅, h1 ▸ hK.one_mem, he ▸ hF⟩
   have hv (i : ℕ) : val K (ρ i) ∈ (M.extend P hK).carrier := ⟨ρ i, hm i, hn i, rfl⟩
   obtain ⟨hq, hp⟩ := (realize_isProperPosetF (M := (M.extend P hK).carrier) (iP := 0) (ile := 1)
@@ -107,7 +108,8 @@ theorem good_of_forall (P : ForcingPoset M.carrier) (h1 : P.one = ∅)
     exacts [hA', hL', ho', isName_empty P.P]
   have hraw : IsRawForcingPoset P.P P.le ∅ := ⟨h0P, P.le_subset, P.le_refl,
     fun _ _ _ _ _ _ h h' ↦ P.le_trans h h', h1 ▸ P.le_one⟩
-  have he : mkForcingPosetOfRaw P.P_mem P.le_mem h0 hraw = P := forcingPoset_ext rfl rfl h1.symm
+  have he : mkForcingPosetOfRaw P.P_mem P.le_mem h0 hraw = P := ForcingPoset.ext_fields rfl rfl
+    h1.symm
   refine ⟨P.P_mem, P.le_mem, hraw, hA', hL', ho', ?_⟩
   rw [he]
   refine (forces_iff_forall_generic M P (isProperPosetF 0 1 2) h0P hm hn).mpr fun K hK _ ↦ ?_
@@ -120,7 +122,7 @@ theorem good_of_forall (P : ForcingPoset M.carrier) (h1 : P.one = ∅)
   have hraw' : IsRawForcingPoset (val K A) (val K L) (val K o) := hP ▸ hle ▸ hone ▸ hraw
   refine ⟨hraw', ?_⟩
   rwa [show mkForcingPosetOfRaw (hv 0) (hv 1) (hv 2) hraw' = Q from
-    forcingPoset_ext hP.symm hle.symm hone.symm]
+    ForcingPoset.ext_fields hP.symm hle.symm hone.symm]
 
 /-- **Mixing.** A proper poset in `M[G]` which keeps a property has names which all conditions force
 to name a proper poset keeping the property. -/

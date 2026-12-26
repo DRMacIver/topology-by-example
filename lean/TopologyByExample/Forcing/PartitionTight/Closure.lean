@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.PartitionTight.Labels
 public import Mathlib.Computability.PartrecCode
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Closure of elementary submodels under bounded definitions
@@ -340,7 +341,7 @@ theorem primSet_mem : primSet.{u} ∈ V := by
   unfold primSet
   congr 1
   funext z
-  simp only [exists_nat, hpi]
+  simp only [exists_mem_omega, hpi]
   refine propext (exists_congr fun c ↦ exists_congr fun n ↦ exists_congr fun m ↦
     and_congr_right fun _ ↦ ?_)
   rw [Nat.Partrec.Code.evaln_complete]
@@ -397,7 +398,7 @@ theorem arithClosed (h : ArithModel V θ N) : ArithClosed (reals N) := by
     have hcN := h.nat c
     have := h.real (R := fun x ↦ ∃ y ∈ ZFSet.omega.{u}, y ∈ natSet S ∧
       ZFSet.pair (zfNat c) (ZFSet.pair x y) ∈ primSet) (by bdef hne)
-    simpa only [exists_nat, hc, zfNat_mem_natSet, exists_eq_right] using this
+    simpa only [exists_mem_omega, hc, zfNat_mem_natSet, exists_eq_right] using this
   refine ⟨?_, fun {S} hS ↦ ?_, fun {S T} hS hT ↦ ?_, fun {S} hS ↦ ?_, fun hS hf ↦ hcomap hS hf⟩
   · have := h.real (R := fun x ↦ ∀ y ∈ x, ¬ y = y) (by bdef hne)
     convert this using 1
@@ -423,7 +424,7 @@ theorem arithClosed (h : ArithModel V θ N) : ArithClosed (reals N) := by
     have hcN := h.nat c
     have := h.real (R := fun x ↦ ∃ y ∈ ZFSet.omega.{u}, y ∈ natSet S ∧
       ZFSet.pair (zfNat c) (ZFSet.pair y x) ∈ primSet) (by bdef hne)
-    simp only [exists_nat, hc, zfNat_mem_natSet] at this
+    simp only [exists_mem_omega, hc, zfNat_mem_natSet] at this
     convert this using 1
     ext n
     exact ⟨fun ⟨m, hm⟩ ↦ ⟨_, hm, by simp⟩, fun ⟨q, hq, hn⟩ ↦ ⟨q.unpair.2, by

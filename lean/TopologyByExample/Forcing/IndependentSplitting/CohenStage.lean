@@ -11,6 +11,7 @@ import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.QSetIteration.NoNew
 import TopologyByExample.Forcing.SouslinExtension.Basic
 import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # Stages which add new reals, and the level along a branch
@@ -35,6 +36,7 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel Forcing.Book CccPrecaliber
+open TopologyByExample.Forcing (mem_aleph1In_trans)
 
 variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
   {α β a b p q x y s r d c e h i δ n w w' : ZFSet.{u}}
@@ -223,12 +225,12 @@ theorem exists_level_club (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hi 
   have hup : ∀ ξ ∈ α, ∀ η ∈ δ, ZFSet.pair ξ η ∈ i → ξ ∈ a := fun ξ hξ η hη h ↦ by
     obtain ⟨β, hβ, -, β', hβ', h2, -⟩ := hcl η hη
     obtain ⟨ν, hν, h3⟩ := h2 ξ hξ h
-    have hνδ := mem_trans_aleph1 hδ1 hν (mem_trans_aleph1 hδ1 hβ' hβ)
+    have hνδ := mem_aleph1In_trans hδ1 hν (mem_aleph1In_trans hδ1 hβ' hβ)
     have hν1 := mem_aleph1_trans hνδ hδ1
     have he {x : ZFSet.{u}} : (x ∩ δ) ∩ ν = x ∩ ν := by
       ext z
       simp only [ZFSet.mem_inter]
-      exact ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, mem_trans_aleph1 hδ1 h.2 hνδ⟩, h.2⟩⟩
+      exact ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, mem_aleph1In_trans hδ1 h.2 hνδ⟩, h.2⟩⟩
     have hνN := ground_subset hG ha' (trans aleph1In_mem hν1)
     obtain ⟨b, hb, hba, hlb⟩ := exists_isLevel hG ha' hla'.1 (inter_sub hs) (inter_sub hr)
       (he ▸ inter_mem hla'.2.1 hνN) (he ▸ inter_mem hla'.2.2.1 hνN)
@@ -249,8 +251,8 @@ theorem exists_level_club (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hi 
   have hmem {ξ η : ZFSet.{u}} (hξ : ξ ∈ α) (hη : η ∈ δ) (h : ZFSet.pair ξ η ∈ i) : ξ ∈ μ := by
     obtain ⟨β, hβ, -, β', hβ', -, h2, -⟩ := hcl η hη
     obtain ⟨ξ', hξ', η', hη', h3, h4⟩ := h2 ξ hξ h
-    exact ZFSet.mem_sep.mpr ⟨hup ξ hξ η hη h, ξ', hξ', η', mem_trans_aleph1 hδ1 hη'
-      (mem_trans_aleph1 hδ1 hβ' hβ), h3, h4⟩
+    exact ZFSet.mem_sep.mpr ⟨hup ξ hξ η hη h, ξ', hξ', η', mem_aleph1In_trans hδ1 hη'
+      (mem_aleph1In_trans hδ1 hβ' hβ), h3, h4⟩
   have hμl : IsLim μ := fun ξ hξ ↦ by
     obtain ⟨hξa, ξ', hξ', η, hη, h2, h3⟩ := ZFSet.mem_sep.mp hξ
     have h4 := hmem hξ' hη h2
@@ -288,7 +290,7 @@ theorem exists_level_club (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hi 
     rw [he]
     exact sep_mem_of_definable (by tvdef) h3
   have hdown {η β β' : ZFSet.{u}} (hβ : β ∈ δ) (hβ' : β' ∈ β) (hη : η ∈ β') : η ∈ δ :=
-    mem_trans_aleph1 hδ1 hη (mem_trans_aleph1 hδ1 hβ' hβ)
+    mem_aleph1In_trans hδ1 hη (mem_aleph1In_trans hδ1 hβ' hβ)
   refine hla'.2.2.2 μ hμ hμl ⟨hstage hE₁ hs (hT₁ ∅) fun γ hγ hγs ↦ ?_,
     hstage hE₂ hr (hT₂ ∅) fun γ hγ hγr ↦ ?_⟩
   · obtain ⟨β, hβ, -, β', hβ', -, -, h2, -⟩ := hcl γ hγ

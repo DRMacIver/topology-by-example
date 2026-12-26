@@ -417,7 +417,7 @@ theorem exists_tree_name_below_cut {hP : PowerBase M} (sd : SourceData hP) {G : 
       (singleton_mem (TransitiveModel.trans (L₁.order hH_κ).P_mem hr₀_in)))
     (fun _ hr ↦ hord_eq_N.symm ▸ (ZFSet.mem_union.mp hr).elim (fun h ↦ hranSub h)
       (fun h ↦ (ZFSet.mem_singleton.mp h) ▸ hr₀_in))
-    (by convert union_size_aleph1 hranW
+    (by convert hasInjectionIn_union_aleph1 hranW
           (singleton_mem (TransitiveModel.trans (L₁.order hH_κ).P_mem hr₀_in))
           hranSz (singleton_size_aleph1 (TransitiveModel.trans (L₁.order hH_κ).P_mem hr₀_in)))
   have hi₁ : i₁ ∈ κ := h2_N ▸ hi₁_N

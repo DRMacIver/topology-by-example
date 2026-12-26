@@ -131,16 +131,6 @@ theorem Often.mono {Φ t : ZFSet.{u}} {L L' : ZFSet.{u} → ZFSet.{u} → Prop} 
   have ⟨n, hn, hmn, y, hy, z, hz, ht, h⟩ := h m hm
   ⟨n, hn, hmn, y, hy, z, hz, ht, hL y hy z hz h⟩
 
-theorem exists_max {m m' : ZFSet.{u}} (hm : m ∈ ZFSet.omega) (hm' : m' ∈ ZFSet.omega) :
-    ∃ k ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega.{u}, k ∈ n → m ∈ n ∧ m' ∈ n := by
-  obtain ⟨i, rfl⟩ := mem_omega_iff.mp hm
-  obtain ⟨j, rfl⟩ := mem_omega_iff.mp hm'
-  refine ⟨_, zfNat_mem_omega (max i j), fun n hn h ↦ ?_⟩
-  obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-  rw [zfNat_mem_zfNat_iff] at h ⊢
-  rw [zfNat_mem_zfNat_iff]
-  exact ⟨(le_max_left i j).trans_lt h, (le_max_right i j).trans_lt h⟩
-
 /-- A finite subset of `δ` is contained in `y` for the triples `(n, y, z)` with large `n`. -/
 theorem IsRun.exists_index {Φ δ t : ZFSet.{u}} (h : IsRun Φ δ t) {S : Set ZFSet.{u}}
     (hS : S.Finite) (hSδ : ∀ x ∈ S, x ∈ δ) : ∃ m ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, m ∈ n →
@@ -150,7 +140,7 @@ theorem IsRun.exists_index {Φ δ t : ZFSet.{u}} (h : IsRun Φ δ t) {S : Set ZF
   | @insert a S _ _ ih =>
     obtain ⟨m, hm, h₁⟩ := ih fun x hx ↦ hSδ x (.inr hx)
     obtain ⟨m', hm', h₂⟩ := h.cover (hSδ a (.inl rfl))
-    obtain ⟨k, hk, hkm⟩ := exists_max hm hm'
+    obtain ⟨k, hk, hkm⟩ := omega_max hm hm'
     refine ⟨k, hk, fun n hn hkn y hy z hz ht x hx ↦ ?_⟩
     obtain ⟨h₃, h₄⟩ := hkm n hn hkn
     rcases hx with rfl | hx
@@ -161,7 +151,7 @@ theorem Often.and_mem {Φ δ t : ZFSet.{u}} {L : ZFSet.{u} → ZFSet.{u} → Pro
     (hr : IsRun Φ δ t) {S : Set ZFSet.{u}} (hS : S.Finite) (hSδ : ∀ x ∈ S, x ∈ δ) :
     Often Φ t fun y z ↦ L y z ∧ z ⊆ δ ∧ ∀ x ∈ S, x ∈ y := fun m hm ↦ by
   obtain ⟨m', hm', h₁⟩ := hr.exists_index hS hSδ
-  obtain ⟨k, hk, hkm⟩ := exists_max hm hm'
+  obtain ⟨k, hk, hkm⟩ := omega_max hm hm'
   obtain ⟨n, hn, hkn, y, hy, z, hz, ht, h⟩ := h k hk
   obtain ⟨h₃, h₄⟩ := hkm n hn hkn
   exact ⟨n, hn, h₃, y, hy, z, hz, ht, h, hr.sub ht, h₁ n hn h₄ y hy z hz ht⟩

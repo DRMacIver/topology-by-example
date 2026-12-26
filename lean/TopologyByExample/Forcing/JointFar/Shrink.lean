@@ -49,7 +49,7 @@ theorem ParModel.exists_index (hK : ParModel V θ K E k B) (hE : ∃ R, R ∈ E)
     ∃ t, t ∈ indices V E K := by
   obtain ⟨R, hRK, hR⟩ := hK.pick hK.rels hE
   have h0 := hK.countable_subset (hK.omega_mem hRK) isCountableIn_omega ZFSet.omega_zero
-  exact ⟨_, mem_indices.mpr ⟨ZFSet.omega_zero, h0, hRK, empty_countable,
+  exact ⟨_, mem_indices.mpr ⟨ZFSet.omega_zero, h0, hRK, isCountableIn_empty,
     fun _ h ↦ (ZFSet.notMem_empty _ h).elim, hR⟩⟩
 
 /-- For `β < δ` there is an index all of whose ultrafilters contain the set with number `β`. -/

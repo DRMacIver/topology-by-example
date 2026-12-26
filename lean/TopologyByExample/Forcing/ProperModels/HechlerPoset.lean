@@ -47,11 +47,6 @@ def Reads (J x s φ : ZFSet.{u}) : Prop :=
       ∀ u ∈ FS.{u}, ∀ m ∈ ZFSet.omega.{u}, ZFSet.pair u m ∈ φ → ∀ l ∈ ZFSet.omega.{u},
         ∀ c ∈ ZFSet.omega.{u}, Codes J u l c → (c ∈ x ↔ l ∈ m)
 
-private theorem mem_iff_apply {A B f x y : ZFSet.{u}} (hf : ZFSet.IsFunc A B f) (hx : x ∈ A) :
-    ZFSet.pair x y ∈ f ↔ y = apply f x :=
-  ⟨fun h ↦ (apply_eq_of_mem (isFunction_of_isFunc hf) h).symm, fun h ↦ h ▸
-    pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hx)⟩
-
 /-- The codes in `x` are given by the values of `φ`. -/
 theorem Reads.code_mem_iff (h : Reads J x s φ) (hφ : ZFSet.IsFunc FS ZFSet.omega φ)
     {u l c : ZFSet.{u}} (hu : u ∈ FS.{u}) (hl : l ∈ ZFSet.omega.{u}) (hc : c ∈ ZFSet.omega.{u})

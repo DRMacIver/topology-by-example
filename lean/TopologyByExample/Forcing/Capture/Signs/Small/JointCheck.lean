@@ -70,9 +70,6 @@ theorem cases_template (hu : u ∈ templates B r δ) :
 /-- Pairs of a basis and a field table. -/
 def fields (u : ZFSet.{u}) := (unpack (unpack u).2).1
 
-/-- Common degree and weight bound. -/
-def bound (u : ZFSet.{u}) := (unpack (unpack (unpack u).2).2).1
-
 /-- Required level of accuracy. -/
 def tolerance (u : ZFSet.{u}) := (unpack (unpack (unpack u).2).2).2
 
@@ -90,7 +87,7 @@ def Ready (S : ZFSet.{u}) (N : Device.{u}) (q u t U : ZFSet.{u}) :=
     (Large U fun z ↦ ∀ a ∈ atoms u, ∀ b ∈ atoms u,
       atLetter (unpack a).1 t z = atLetter (unpack b).1 t z → a = b) ∧
     (∀ a ∈ atoms u, ∀ x ∈ S, Large U fun z ↦ atLetter (unpack a).1 t z ≠ x) ∧
-    (Large U fun z ↦ ∀ a ∈ fields u, N.bounded q (unpack a).2 t z (bound u)) ∧
+    (Large U fun z ↦ ∀ a ∈ fields u, N.bounded q (unpack a).2 t z (CaptureSmall.Check.bound u)) ∧
     ∀ k ∈ ZFSet.omega, Large U fun z ↦ ∀ a ∈ fields u, N.faint q (unpack a).2 t z k
 
 /-- All the requirements hold at the designated letter. -/
@@ -109,7 +106,8 @@ theorem suitable_def (hs : Stored V S B) : Definable1 V (Suitable S B) := by
 theorem ready_def (hs : S ∈ V) (N : Device.{u}) (hq : q ∈ V) :
     Definable3 V (Ready S N q) := by
   have hω := omega_mem (M := V)
-  unfold Ready Large older row atoms fields atLetter Device.bounded Device.faint bound input
+  unfold Ready Large older row atoms fields atLetter Device.bounded Device.faint
+    CaptureSmall.Check.bound input
   zfdef [N.first.defn (V := V), N.second.defn (V := V), def_app, app_mem,
     internal_left.mem, internal_left.defn, internal_right.mem, internal_right.defn]
 

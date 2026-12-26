@@ -48,10 +48,6 @@ theorem measurableSet_body (R : Set Str) : MeasurableSet (body R) := by
   rw [show body R = ⋂ n, {x | seg x n ∈ R} by ext; simp [body]]
   exact .iInter fun n ↦ measurableSet_seg n (· ∈ R)
 
-theorem seg_prefix (x : ℕ → Bool) {m n : ℕ} (h : m ≤ n) : seg x m <+: seg x n := by
-  rw [← take_seg h]
-  exact List.take_prefix _ _
-
 open Classical in
 /-- The number of strings of length `L` with the property `D`. -/
 noncomputable def count (D : Str → Prop) (L : ℕ) : ℕ :=

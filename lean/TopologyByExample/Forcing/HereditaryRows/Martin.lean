@@ -16,6 +16,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionPromise.Fusion
 import all TopologyByExample.Forcing.CoherentTree.Antichains
 import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.CoherentTree.Specialise
 
 /-!
 # Free and bounded sets after forcing with a coherent Souslin tree
@@ -109,14 +110,6 @@ private theorem order_cases (h : ZFSet.pair x y ∈ order S κ F E s₀) :
   exact ⟨s, β, s', β', h, h'⟩
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
-
-private theorem triple_def (hE : E ∈ M) (i j k : ℕ) :
-    DefinablePred M (fun ρ ↦ ZFSet.pair (ρ i) (ZFSet.pair (ρ j) (ρ k)) ∈ E) := by
-  refine (DefinablePred.bex_const trans (ran_mem hE)
-    ((Delta0Pred.isPair trans nonempty (j + 1) (k + 1) 0).toDefinable.and
-      (Delta0Pred.pair_mem_const trans nonempty hE (i + 1) 0).toDefinable)).of_iff fun ρ _ ↦
-        ⟨fun ⟨z, _, hz, h⟩ ↦ ?_, fun h ↦ ⟨_, mem_ran.mpr ⟨_, h⟩, rfl, h⟩⟩
-  exact (show z = ZFSet.pair (ρ j) (ρ k) from hz) ▸ h
 
 private theorem bounds_def (hκ : κ ∈ M) (hE : E ∈ M) : Definable2 M (Bounds κ E) :=
   (DefinablePred.bex_const trans hκ (DefinablePred.ball trans 2

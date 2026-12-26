@@ -66,7 +66,7 @@ theorem Certified.internal (h : Certified N r (P N)) (hp : ProblemSyntax P) :
         ((hp.test 1 0).definable N))).ex.ex
   refine ⟨_, TransitiveModel.pairSep_mem hq omegaFunsIn_mem omegaFunsIn_mem,
     fun f hf g hg x y hx hy => ?_⟩
-  rw [pair_sep_iff, and_iff_right hf, and_iff_right hg]
+  rw [in_pairSep, and_iff_right hf, and_iff_right hg]
   constructor
   · rintro ⟨a, ha, b, hb, hfa, hgb, hab⟩
     exact (he f hf g hg a ha b hb hfa hgb x y hx hy).mp hab

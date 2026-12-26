@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CreatureTower.Avoid
 public import TopologyByExample.Forcing.CreatureTower.Step
 public import TopologyByExample.Forcing.CreatureQSet.Class
+import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Localization along a generic set and sparse agreement
@@ -30,6 +31,7 @@ universe u
 namespace TopologyByExample.Forcing.CreatureTower
 
 open TransitiveModel Mathias PartitionForcing ProperPreservation CreatureQSet
+open Filling (pairSep_subset)
 
 /-- The set `j` is the least element of `T` after `k`. -/
 @[expose] def Next (T k j : ZFSet.{u}) : Prop := j ∈ T ∧ k ∈ j ∧ ∀ i ∈ T, k ∈ i → j ⊆ i
@@ -90,11 +92,6 @@ theorem CapturesAlong.of_localizes {L V W : Set ZFSet.{u}} [TransitiveModel L]
     (h.localizesIn _ _) hT hγ (fun k ↦ ⟨k, fun n hn ↦ by omega⟩) (fun n ↦ by omega) trivial
       fun _ _ ↦ trivial
 
-private theorem pairSep_sub {p : ZFSet.{u} → ZFSet.{u} → Prop} {a b : ZFSet.{u}} :
-    ZFSet.pairSep p a b ⊆ ZFSet.prod a b := fun z hz ↦ by
-  obtain ⟨x, hx, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-  exact ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩
-
 /-- A function on finite sequences which gives the width at the last term. -/
 private theorem exists_stemWidth {V : Set ZFSet.{u}} [TransitiveModel V] {c : ℕ → ℕ}
     {γ : ZFSet.{u}} (hγ : Width V c γ) :
@@ -130,7 +127,7 @@ private theorem exists_stemWidth {V : Set ZFSet.{u}} [TransitiveModel V] {c : �
     hUi.mpr ⟨ht, zfNat_mem_omega _, .inr ⟨_, zfNat_mem_omega i, hd, _, zfNat_mem_omega k, hk,
       hγ.val k⟩⟩
   have hUf : ZFSet.IsFunc (finSeqs ZFSet.omega) ZFSet.omega U := by
-    refine ⟨pairSep_sub, fun t ht ↦ ?_⟩
+    refine ⟨pairSep_subset, fun t ht ↦ ?_⟩
     rcases key ht with hn | ⟨n, k, hn, hk⟩
     · refine ⟨∅, hUi.mpr ⟨ht, ZFSet.omega_zero, .inl ⟨hn, rfl⟩⟩, fun b hb ↦ ?_⟩
       obtain ⟨-, -, ⟨-, h⟩ | ⟨i, -, hi, -⟩⟩ := hUi.mp hb
@@ -216,7 +213,7 @@ theorem exists_avoiding (hLN : L ⊆ N.carrier) (hNW : (N.extend _ hG).carrier �
     obtain rfl := hρm.injective (zfNat_injective (hi.symm.trans hi'))
     exact hgi.2 _ _ _ h.2.1 h'.2.1
   have hff : ZFSet.IsFunc ZFSet.omega ZFSet.omega f := by
-    refine ⟨pairSep_sub, fun k hk ↦ ?_⟩
+    refine ⟨pairSep_subset, fun k hk ↦ ?_⟩
     by_cases h : ∃ n ∈ ZFSet.omega, ∃ m' ∈ ZFSet.omega, Q n k m'
     · obtain ⟨n, hn, m, hm, h⟩ := h
       refine ⟨m, hfi.mpr ⟨hk, hm, .inl ⟨n, hn, h⟩⟩, fun m' hm' ↦ ?_⟩
@@ -233,7 +230,7 @@ theorem exists_avoiding (hLN : L ⊆ N.carrier) (hNW : (N.extend _ hG).carrier �
   have hF : F ∈ V := by
     have he := empty_mem V
     exact pairSep_mem (by zfdef) hωV hωV
-  obtain ⟨S, hS, hfS⟩ := hcap F hF pairSep_sub (fun k m hkm ↦ by
+  obtain ⟨S, hS, hfS⟩ := hcap F hF pairSep_subset (fun k m hkm ↦ by
     obtain ⟨_, hk, _, -, he, h⟩ := ZFSet.mem_pairSep.mp hkm
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     rcases h with rfl | ⟨n, -, hnk, j, -, hj, hmj⟩

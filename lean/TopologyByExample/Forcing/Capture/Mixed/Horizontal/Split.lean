@@ -304,13 +304,6 @@ private theorem rank_insert_self {α : ZFSet.{u}} :
     rw [Order.succ_eq_add_one]
     exact max_eq_left (le_of_lt (Order.lt_succ _)))
 
-private theorem rank_zfNat (n : ℕ) : (zfNat.{u} n).rank = (n : Ordinal.{u}) := by
-  induction n with
-  | zero => simp [zfNat]
-  | succ n ih =>
-    change (insert (zfNat.{u} n) (zfNat.{u} n)).rank = _
-    rw [rank_insert_self, ih, Nat.cast_succ]
-
 private theorem add_nat_right_cancel {a b : Ordinal.{u}} {n : ℕ}
     (h : a + (n : Ordinal.{u}) = b + (n : Ordinal.{u})) : a = b := by
   induction n with

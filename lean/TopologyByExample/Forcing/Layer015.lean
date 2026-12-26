@@ -93,7 +93,7 @@ theorem forcesMem_iff_forall_generic (M : CTM.{u}) (poset : ForcingPoset M.carri
 
 /-! ### Definability Helper for `q ⊩* (check x, check y) ∈ τ` -/
 
-private theorem definable3_forcesPairMem {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem definable3_forcesPairMem {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M) {τ : ZFSet.{u}} (hτM : τ ∈ M) :
     Definable3 M (fun q x y =>
       ForcesMem poset q (opairName poset.one (check poset.one x) (check poset.one y)) τ) := by

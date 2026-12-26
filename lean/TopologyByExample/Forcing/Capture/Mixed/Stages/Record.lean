@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Step
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # Coding an order and the canonical second-stage names
@@ -65,7 +66,7 @@ theorem record_lift_congr {W U : Set ZFSet.{u}} [TransitiveModel W] [TransitiveM
 /-- Equality of codes entails equality of the forcing orders. -/
 theorem record_inj (he : record P = record Q) : P = Q := by
   simp only [record, triple, ZFSet.pair_inj] at he
-  exact poset_ext he.1 he.2.1 he.2.2
+  exact ForcingPoset.ext_fields he.1 he.2.1 he.2.2
 
 /-- A poset is determined by its order and its largest element. -/
 theorem record_ext {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]

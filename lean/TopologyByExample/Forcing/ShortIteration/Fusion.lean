@@ -207,7 +207,7 @@ theorem sacksIter_bounding_strategy (M : CTM.{u}) {G : Set ZFSet.{u}}
     (hreal hH).mp ((truth_lemma hH φ hEnv hEnvN).mpr ⟨p, hpH, hpφ⟩)
   let Dec (w a b : ZFSet.{u}) : Prop :=
     ForcesMem P w (opairName P.one (check P.one a) (check P.one b)) τ
-  have hDec : Definable3 M.carrier Dec := definable3_forcesPairMem_public P hτ
+  have hDec : Definable3 M.carrier Dec := definable3_forcesPairMem P hτ
   let R₀ (n y b w : ZFSet.{u}) : Prop :=
     ∃ a ∈ ZFSet.omega, a ⊆ b ∧ ∃ z ∈ ZFSet.prod ZFSet.omega Y, z = ZFSet.pair n y ∧ Dec w z a
   have hR₀ : DefinablePred M.carrier (fun ρ ↦ R₀ (ρ 0) (ρ 1) (ρ 2) (ρ 3)) :=

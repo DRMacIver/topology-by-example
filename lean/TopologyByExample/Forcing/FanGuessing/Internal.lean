@@ -113,7 +113,7 @@ private theorem reads_def (w e δ f y : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSe
   (subset y w).and (ball w ((mem 0 (y + 1)).iff
     (bex (δ + 1) ((pair_mem 1 0 (e + 2)).and (mem 0 (f + 2))))))
 
-private theorem partAt_def (y n z : ℕ) :
+theorem partAt_def (y n z : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ PartAt (ρ y) (ρ n) (ρ z)) :=
   (subset z n).and (ball n ((mem 0 (z + 1)).iff (mem 0 (y + 1))))
 

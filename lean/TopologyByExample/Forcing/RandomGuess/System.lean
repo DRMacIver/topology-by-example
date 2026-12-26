@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.RandomGuess.Basic
 public import TopologyByExample.Forcing.RandomGuess.Stage
 import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # The system of tests given by a point and a set of strings
@@ -146,7 +147,7 @@ theorem isIn_tests (hy : {i | y i = true} ∈ reals V) (hS : Ar (reals V) fun s 
     obtain ⟨a, rfl⟩ := mem_omega_iff.mp ha
     have key : (∃ q ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair (zfNat a) (zfNat n)) q ∈ φ ∧
         P (natSet ∅) (natSet ∅) q) ↔ weight (listSet a) ≤ 2⁻¹ ^ n := by
-      simp only [exists_nat, hp, exists_eq_left, h _ _ h0 h0, ← le_iff]
+      simp only [exists_mem_omega, hp, exists_eq_left, h _ _ h0 h0, ← le_iff]
       constructor
       · rintro ⟨p, hp, hle⟩
         obtain rfl : p = (a, n) := by simpa [decode_prod_val, eq_comm] using hp

@@ -57,37 +57,6 @@ theorem realize_shift_one {M : Set ZFSet.{u}} (φ : ZFFormula) (x : ZFSet.{u})
   rw [realize_reindex]
   refine realize_congr fun i _ => rfl
 
-/-- `Realize M φ ρ` depends only on the values of `ρ` at indices `< φ.freeBound`. -/
-theorem realize_congr_freeBound {M : Set ZFSet.{u}} {φ : ZFFormula} {ρ₁ ρ₂ : ℕ → ZFSet.{u}}
-    (h : ∀ i < φ.freeBound, ρ₁ i = ρ₂ i) :
-    Realize M φ ρ₁ ↔ Realize M φ ρ₂ := by
-  induction φ generalizing ρ₁ ρ₂ with
-  | mem i j =>
-    have hi : i < max (i + 1) (j + 1) := lt_of_lt_of_le (Nat.lt_succ_self i) (le_max_left _ _)
-    have hj : j < max (i + 1) (j + 1) := lt_of_lt_of_le (Nat.lt_succ_self j) (le_max_right _ _)
-    simp only [realize_mem, h i hi, h j hj]
-  | eq i j =>
-    have hi : i < max (i + 1) (j + 1) := lt_of_lt_of_le (Nat.lt_succ_self i) (le_max_left _ _)
-    have hj : j < max (i + 1) (j + 1) := lt_of_lt_of_le (Nat.lt_succ_self j) (le_max_right _ _)
-    simp only [realize_eq, h i hi, h j hj]
-  | not φ ih =>
-    exact not_congr (ih h)
-  | and φ ψ ih₁ ih₂ =>
-    refine and_congr (ih₁ fun i hi => h i (lt_of_lt_of_le hi (le_max_left _ _)))
-      (ih₂ fun i hi => h i (lt_of_lt_of_le hi (le_max_right _ _)))
-  | ex φ ih =>
-    refine exists_congr fun x => and_congr_right fun _ => ih fun i hi => ?_
-    cases i with
-    | zero => rfl
-    | succ i =>
-      exact h i (by simp only [freeBound]; omega)
-
-/-- For a closed sentence `φ`, `Realize M φ ρ` is independent of the assignment `ρ`. -/
-theorem realize_iff_satisfies_of_isSentence {M : Set ZFSet.{u}} {φ : ZFFormula}
-    (h : φ.IsSentence) (ρ : ℕ → ZFSet.{u}) :
-    Realize M φ ρ ↔ Satisfies M φ :=
-  realize_congr_freeBound fun i hi => (Nat.not_lt_zero i (h ▸ hi)).elim
-
 theorem freeBound_reindex_le {φ : ZFFormula} {f : ℕ → ℕ} {m k : ℕ}
     (hφ : φ.freeBound ≤ m) (hf : ∀ i < m, f i < k) :
     (φ.reindex f).freeBound ≤ k := by
@@ -208,7 +177,7 @@ theorem Provable.satisfies_of_sentences {T : Set ZFFormula} {φ : ZFFormula} (h 
     {M : Set ZFSet.{u}} [TransitiveModel M]
     (hSent : ∀ ψ ∈ T, ψ.IsSentence) (hSat : ∀ ψ ∈ T, Satisfies M ψ) :
     Satisfies M φ :=
-  h.sound (fun ψ hψ ρ _ => (realize_iff_satisfies_of_isSentence (hSent ψ hψ) ρ).mpr (hSat ψ hψ))
+  h.sound (fun ψ hψ ρ _ => (realize_of_isSentence (hSent ψ hψ) ρ).mpr (hSat ψ hψ))
     (fun _ => ∅) (fun _ => TransitiveModel.empty_mem M)
 
 /-! ### The First-Order Axioms of ZFC -/

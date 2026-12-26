@@ -22,35 +22,6 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-private theorem definable3_forcesPairMem_pfa {M : Set ZFSet.{u}} [TransitiveModel M]
-    (poset : ForcingPoset M) {τ : ZFSet.{u}} (hτM : τ ∈ M) :
-    Definable3 M (fun q x y =>
-      ForcesMem poset q (opairName poset.one (check poset.one x) (check poset.one y)) τ) := by
-  have hCk := definable2_check (M := M) poset.one_mem
-  have hOp := definable3_opairName (M := M) poset.one_mem
-  have hFM := definable3_forcesMem poset
-  have hFMτ : Definable2 M (fun q op => ForcesMem poset q op τ) :=
-    ((hFM.reindex (fun | 0 => 1 | 1 => 2 | 2 => 0 | n => n)).spec hτM).of_iff fun _ _ => by
-      simp only [Function.comp_apply, envCons_zero, envCons_succ]
-  have hEx : DefinablePred M (fun ρ =>
-      ∃ cx ∈ M, cx = check poset.one (ρ 1) ∧
-      ∃ cy ∈ M, cy = check poset.one (ρ 2) ∧
-      ∃ op ∈ M, op = opairName poset.one cx cy ∧
-      ForcesMem poset (ρ 0) op τ) :=
-    (DefinablePred.ex
-      ((hCk.reindex (fun | 0 => 2 | 1 => 0 | n => n)).and
-        (DefinablePred.ex
-          ((hCk.reindex (fun | 0 => 4 | 1 => 0 | n => n)).and
-            (DefinablePred.ex
-              ((hOp.reindex (fun | 0 => 2 | 1 => 1 | 2 => 0 | n => n)).and
-                (hFMτ.reindex (fun | 0 => 3 | 1 => 0 | n => n)))))))).of_iff fun _ _ => by
-      simp only [Function.comp_apply, envCons_zero, envCons_succ]
-  refine hEx.of_iff fun ρ hρ =>
-    ⟨fun ⟨_, _, rfl, _, _, rfl, _, _, rfl, hF⟩ => hF, fun hF =>
-      ⟨_, check_mem poset.one_mem (hρ 1), rfl, _, check_mem poset.one_mem (hρ 2), rfl, _,
-       opairName_mem poset.one_mem (check_mem poset.one_mem (hρ 1))
-         (check_mem poset.one_mem (hρ 2)), rfl, hF⟩⟩
-
 private theorem hasKappaCC_approx_small (M : CTM.{u}) (poset : ForcingPoset M.carrier)
     {κ a b τ p₀ x : ZFSet.{u}} (hκM : κ ∈ M.carrier) (hKcc : HasKappaCC M.carrier poset κ)
     (ha : a ∈ M.carrier) (hb : b ∈ M.carrier) (hτM : τ ∈ M.carrier) (hτName : IsName poset.P τ)
@@ -66,7 +37,7 @@ private theorem hasKappaCC_approx_small (M : CTM.{u}) (poset : ForcingPoset M.ca
   have hNe := TransitiveModel.nonempty (M := M.carrier)
   have hxM := hTrans ha hx
   have hp₀M := hTrans poset.P_mem hp₀P
-  have hFPM := definable3_forcesPairMem_pfa poset hτM
+  have hFPM := definable3_forcesPairMem poset hτM
   have hFMx : Definable2 M.carrier (fun q y =>
       ForcesMem poset q (opairName poset.one (check poset.one x) (check poset.one y)) τ) :=
     ((hFPM.reindex (fun | 0 => 1 | 1 => 0 | 2 => 2 | n => n)).spec hxM).of_iff fun _ _ => by
@@ -237,7 +208,7 @@ theorem hasKappaCC_approx (M : CTM.{u}) (poset : ForcingPoset M.carrier)
   have hRDef : Definable2 M.carrier R :=
     (DefinablePred.bex_const hTrans poset.P_mem
       (((poset.delta0_le 1 0).spec hp₀M).toDefinable.and
-        (definable3_forcesPairMem_pfa poset hτM))).of_iff fun _ _ => by
+        (definable3_forcesPairMem poset hτM))).of_iff fun _ _ => by
       simp only [envCons_zero, envCons_succ]; exact Iff.rfl
   let Approx : ZFSet.{u} → ZFSet.{u} := fun x => ZFSet.sep (R x) b
   have hApproxMem : ∀ x ∈ a, Approx x ∈ M.carrier := fun x hx =>

@@ -9,6 +9,8 @@ public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.OstaszewskiModels.Ground
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamond
+public import TopologyByExample.Forcing.InternalForms.Alephs
+public import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Forcing.Internal.Naturals
 import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import all TopologyByExample.Forcing.FillingAxiom.Consistent
@@ -81,23 +83,23 @@ private theorem coloring_def (w W G : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.
 
 private def DiamondAt (T : Set ZFSet.{u}) (w W : ZFSet.{u}) : Prop :=
   ∃ Φ ∈ T, FinsAt W Φ ∧ ∀ C ∈ T, ∃ G ∈ T, IsColoring w W G ∧
-    ∀ A ∈ T, A ⊆ W → ∀ E ∈ T, ClubAt W E → ∃ δ ∈ E, SplitsAt w Φ C G A δ
+    ∀ A ∈ T, A ⊆ W → ∀ E ∈ T, PureDelta0.ClubAt W E → ∃ δ ∈ E, SplitsAt w Φ C G A δ
 
 private theorem diamondAt_def (w W : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ DiamondAt T (ρ w) (ρ W)) :=
   .ex ((fins_def (W + 1) 0).toPureFormula.and (.all (.ex
     ((coloring_def (w + 3) (W + 3) 0).toPureFormula.and (.all
       ((PureDelta0.subset 0 (W + 4)).toPureFormula.imp (.all
-        ((clubAt_def (W + 5) 0).imp (PureDelta0.bex 0
+        ((PureDelta0.clubAt (W + 5) 0).imp (PureDelta0.bex 0
           (splits_def (w + 6) 5 4 3 2 0))).toPureFormula)))))))
 
 private def DiamondSentence (T : Set ZFSet.{u}) : Prop :=
-  ∃ o ∈ T, o = ZFSet.omega ∧ ∃ w ∈ T, SparseAgreementIn.AlephAt T o w ∧ DiamondAt T o w
+  ∃ o ∈ T, o = ZFSet.omega ∧ ∃ w ∈ T, PureFormula.AlephAt T o w ∧ DiamondAt T o w
 
 private theorem diamondSentence_def :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun _ ↦ DiamondSentence T) :=
   PureFormula.ex ((PureDelta0.isOmega 0).toPureFormula.and (PureFormula.ex
-    ((SparseAgreementIn.aleph_def 1 0).and (diamondAt_def 1 0))))
+    ((PureFormula.alephAt 1 0).and (diamondAt_def 1 0))))
 
 private theorem diamondAt_iff (M : Set ZFSet.{u}) [TransitiveModel M] :
     DiamondAt M ZFSet.omega (aleph1In M) ↔ SplittingDiamondIn M := by

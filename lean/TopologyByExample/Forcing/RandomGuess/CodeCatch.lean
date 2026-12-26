@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.RandomGuess.Catching
 public import TopologyByExample.Forcing.RandomGuess.CodePoset
 public import TopologyByExample.Forcing.RandomGuess.CodeStep
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Catching the sequences of a submodel
@@ -70,7 +71,7 @@ theorem ar_definable {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 W R
       rwa [(hKr b hb S hwW c).mp h1]
     · exact fun h ↦ ⟨_, (mem_powersetIn hω).mpr ⟨hrow c, natSet_subset _⟩,
         (hKr b hb _ (hrow c) c).mpr rfl, h⟩
-  simp only [exists_nat, hpi, key]
+  simp only [exists_mem_omega, hpi, key]
   constructor
   · rintro ⟨a, c, rfl, h⟩
     exact ⟨(a, c), by simp, h⟩
@@ -97,7 +98,7 @@ theorem exists_rows_eq {X : ZFSet.{u}} (hX : X ∈ W) (hXω : ∀ w ∈ X, w ⊆
   have hrow (n : ℕ) (S : Set ℕ) (h : ZFSet.pair (zfNat n) (natSet S) ∈ f) : row b n = S := by
     have hS := (ZFSet.pair_mem_prod.mp (hff.1 h)).2
     ext m
-    simp only [row, b, Set.mem_ofPred_eq, exists_nat, hpi, Nat.pair_eq_pair]
+    simp only [row, b, Set.mem_ofPred_eq, exists_mem_omega, hpi, Nat.pair_eq_pair]
     constructor
     · rintro ⟨_, _, ⟨rfl, rfl⟩, w, -, hw, hm⟩
       exact zfNat_mem_natSet.mp (hfn.2 _ _ _ h hw ▸ hm)
@@ -293,7 +294,7 @@ theorem exists_low {A : ℕ → Set Str} (hA : Ar (reals N) fun p : ℕ × Str �
     rw [(h.real δ hδ).2] at hpt
     have h2 : (∃ i ∈ ZFSet.omega.{u}, K i (natSet (U δ))) ↔
         ∀ k : ℕ, ∃ i ≥ k, A i ⊆ setS (U δ) := by
-      simp only [exists_nat, hKp, hGm, exists_const]
+      simp only [exists_mem_omega, hKp, hGm, exists_const]
       rfl
     rw [← h2]
     constructor

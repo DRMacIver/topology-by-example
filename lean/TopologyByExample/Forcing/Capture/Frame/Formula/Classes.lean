@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Base.Localization
 public import TopologyByExample.Forcing.CreatureQSet.Primitive
 import all TopologyByExample.Forcing.CreatureQSet.Numbers
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Coding the ground classes of bounds and widths
@@ -27,20 +28,11 @@ namespace TopologyByExample.Forcing.CaptureFormula
 
 open TransitiveModel
 
-
-
 open PartitionForcing CreatureQSet Capture.Trace
 open Filter (atTop)
 
 variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
   {S B U A C K H E Y e f α β γ X : ZFSet.{u}} {b c : ℕ → ℕ}
-
-/-- The universal quantifier on the natural numbers in the model. -/
-theorem all_nat {P : ZFSet.{u} → Prop} :
-    (∀ x ∈ ZFSet.omega.{u}, P x) ↔ ∀ n : ℕ, P (zfNat n) :=
-  ⟨fun h n ↦ h _ (zfNat_mem_omega n), fun h x hx ↦ by
-    obtain ⟨n, rfl⟩ := mem_omega_iff.mp hx
-    exact h n⟩
 
 /-- A code for a class of functions on the natural numbers. -/
 structure ClassCode (M : Set ZFSet.{u}) (P : (ℕ → ℕ) → Prop) (C : ZFSet.{u}) : Prop where
@@ -75,7 +67,7 @@ theorem bounds (M : Set ZFSet.{u}) [TransitiveModel M] :
       ZFSet.pair (ZFSet.pair a n) l ∈ T ∧ k ⊆ l
   refine class_of_def (Q := Q) (by unfold Q; zfdef) fun b γ h ↦ ?_
   rw [Bound, and_iff_right (show ∃ φ, Width M b φ from ⟨γ, h⟩)]
-  simp only [Q, exists_nat, all_nat, zfNat_subset_iff, Width.pair_iff h, hT,
+  simp only [Q, exists_mem_omega, forall_mem_omega, zfNat_subset_iff, Width.pair_iff h, hT,
     Filter.eventually_atTop]
   simp
 
@@ -98,7 +90,7 @@ theorem budgets (M : Set ZFSet.{u}) [TransitiveModel M] :
   have hb : Budget M c ↔ Grows c ∧ (∀ n, 1 ≤ c n) ∧ Wide c :=
     ⟨fun h ↦ ⟨h.grows, h.one, h.wide⟩, fun hh ↦ ⟨⟨γ, h⟩, hh.1, hh.2.1, hh.2.2⟩⟩
   rw [hb]
-  simp only [Q, exists_nat, all_nat, zfNat_subset_iff, Width.pair_iff h,
+  simp only [Q, exists_mem_omega, forall_mem_omega, zfNat_subset_iff, Width.pair_iff h,
     Width.pair_iff hπ, hT, Grows, Wide, Filter.eventually_atTop]
   simp
 

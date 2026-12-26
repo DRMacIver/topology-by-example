@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.PPoint.LimitMaster
 import all TopologyByExample.Forcing.Examples.PFADefs
 import TopologyByExample.Forcing.Proper.CountableWitnesses
 public import TopologyByExample.Forcing.TreePoset.Promise
+import TopologyByExample.Forcing.Cichon.Renumber.Countable
 
 /-!
 # Towers of countable elementary submodels
@@ -29,6 +30,7 @@ universe u
 namespace TopologyByExample.Forcing.NoNewReals
 
 open TransitiveModel CSIter PPointLimit
+open Reflection (graph_countable)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ κ X K N N' n a b η ξ : ZFSet.{u}}
 
@@ -42,13 +44,6 @@ structure Tower (V : Set ZFSet.{u}) [TransitiveModel V] (θ κ X K n : ZFSet.{u}
   model : ∀ ξ N, ZFSet.pair ξ N ∈ n → Model V θ N
   sub : ∀ ξ N, ZFSet.pair ξ N ∈ n → X ⊆ N
   part : ∀ ξ N, ZFSet.pair ξ N ∈ n → restrict n ξ ∈ N
-
-private theorem countable_function (hf : n ∈ V) (hfn : IsFunction n)
-    (hc : IsCountableIn V (dom n)) : IsCountableIn V n := by
-  refine isCountableIn_of_subset hf (prod_mem (dom_mem hf) (ran_mem hf)) (fun p hp ↦ ?_)
-    (isCountableIn_prod (dom_mem hf) (ran_mem hf) hc (countable_ran_of_isFunction hf hfn hc))
-  obtain ⟨x, y, rfl⟩ := hfn.1 p hp
-  exact ZFSet.pair_mem_prod.mpr ⟨mem_dom.mpr ⟨_, hp⟩, mem_ran.mpr ⟨_, hp⟩⟩
 
 /-- **Existence of towers.** -/
 theorem exists_tower (hθ : θ ∈ V) (hr : IsRegularCardinalIn V θ) (h1 : aleph1In V ∈ θ)
@@ -98,7 +93,7 @@ theorem exists_tower (hθ : θ ∈ V) (hr : IsRegularCardinalIn V θ) (h1 : alep
   have hgf (ξ) : IsFunction (g ξ) := ⟨fun p hp ↦ hgp hp, fun x y z hy hz ↦ by
     rw [(hgm.mp hy).2.2, (hgm.mp hz).2.2]⟩
   have hgc {ξ} (hξ : ξ ∈ V) : IsCountableIn V (g ξ) := by
-    refine countable_function (hgV hξ) (hgf ξ) (isCountableIn_of_subset (dom_mem (hgV hξ)) hKV
+    refine graph_countable (hgV hξ) (hgf ξ) (isCountableIn_of_subset (dom_mem (hgV hξ)) hKV
       (fun x hx ↦ ?_) hKc)
     obtain ⟨y, hy⟩ := mem_dom.mp hx
     exact (hgm.mp hy).2.1

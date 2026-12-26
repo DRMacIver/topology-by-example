@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.TallTest
+import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 
 /-!
 # A single valid ideal reading from one branch
@@ -42,7 +43,7 @@ theorem valid_of_larger {N : CTM.{u}} (E : Data M.carrier) (l : M.carrier ⊆ N.
     (h : ∀ K, ∀ hk : IsGeneric (b3SouslinTreePoset E.T (l E.tree) hs) K,
       Tall (M.extend _ (restrict_generic l E.tree E.souslin hk)).carrier
         (E.domain K) (E.ideal K)) : E.Valid := by
-  have h0 := b3_empty_mem_souslin_tree E.souslin
+  have h0 := b2_empty_mem_souslinTree E.souslin
   intro H hh
   have h' := Through.all_branches (F := Tall) l E.tree E.souslin hs uniform
     (Through.name_mem E.tree aleph1In_mem E.points) (Through.name_mem E.tree pool_mem E.sets)
@@ -71,7 +72,7 @@ theorem reading (ht : T ∈ M.carrier) (hs : IsBinarySouslinTreeIn M.carrier T) 
     (fun _ hi ↦ hsub ((h.2.1.1 _ ha).1 hi))
   obtain ⟨X, hx, rfl⟩ := labels hh aleph1In_mem hS hsub
   obtain ⟨Y, hy, rfl⟩ := labels hh pool_mem hJ hj
-  have h0 := b3_empty_mem_souslin_tree hs
+  have h0 := b2_empty_mem_souslinTree hs
   obtain ⟨v, hv, hcone⟩ := Through.cone (F := Tall) uniform
     (Through.name_mem ht aleph1In_mem hx) (Through.name_mem ht pool_mem hy)
     (Through.named h0) (Through.named h0) hh (by

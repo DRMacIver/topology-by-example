@@ -79,7 +79,7 @@ theorem Meet.continuum (h : Meet N) : ContinuumGtAleph2In N := by
   rcases hh with ⟨hnX, h₀⟩ | ⟨hnX, h₁⟩
   · obtain ⟨-, q, hq, h₁⟩ := ZFSet.mem_sep.mp hnX
     obtain ⟨r, hr, hrp, hrq⟩ := hdir p hp q hq
-    exact zfNat_zero_ne_one (((mem_cohenPoset_P hW).mp (hs hr)).2.2.1.2 _ _ _
+    exact zfNat_zero_ne_zfNat_one (((mem_cohenPoset_P hW).mp (hs hr)).2.2.1.2 _ _ _
       (((cohenPoset_le_iff hW).mp hrp).2.2 h₀) (((cohenPoset_le_iff hW).mp hrq).2.2 h₁))
   exact hnX (ZFSet.mem_sep.mpr ⟨hn, p, hp, h₁⟩)
 
@@ -93,8 +93,8 @@ theorem MeetFor.pseudo {W : ZFSet.{u}} (h : MeetFor N W (IsSigmaCentredIn N))
   have hWW := prod_mem hW hW
   have hp := hasInjectionIn_card_prod_self hW hc hw2
   let Q := b2MathiasPrikryPoset N 𝓕 hf
-  have hF := b2FinSubsetsIn_mem hf
-  have hs := b2FinSubsetsIn_mem hw
+  have hF := finSubsetsIn_mem hf
+  have hs := finSubsetsIn_mem hw
   have hQ : HasInjectionIn N Q.P W :=
     hasInjectionIn_trans Q.P_mem hWW hW (hasInjectionIn_prod_map hs hF hW hW
       (b3_hasInjectionIn_finSubsetsIn hw hW hc hw2 hi)
@@ -102,22 +102,22 @@ theorem MeetFor.pseudo {W : ZFSet.{u}} (h : MeetFor N W (IsSigmaCentredIn N))
   have hA := prod_mem hf hw
   have hAi := hasInjectionIn_trans hA hWW hW (hasInjectionIn_prod_map hf hw hW hW hfi hi) hp
   let D (i p : ZFSet.{u}) := ∃ a ∈ 𝓕, ∃ n ∈ ZFSet.omega, i = ZFSet.pair a n ∧
-    ∃ s ∈ b2FinSubsetsIn N ZFSet.omega, ∃ F ∈ b2FinSubsetsIn N 𝓕,
+    ∃ s ∈ finSubsetsIn N ZFSet.omega, ∃ F ∈ finSubsetsIn N 𝓕,
       p = ZFSet.pair s F ∧ a ∈ F ∧ ∃ m ∈ s, n ∈ m
   have hd : Definable2 N D := by zfdef
   obtain ⟨H, hH, hHQ, hdir, hmeet⟩ := h Q (b2MathiasPrikryPoset_isSigmaCentred hf)
     hQ _ hA hAi D hd fun i hi p hp ↦ by
       obtain ⟨a, ha, n, hn, rfl⟩ := ZFSet.mem_prod.mp hi
       obtain ⟨s, hs, F, hF, rfl⟩ := ZFSet.mem_prod.mp hp
-      obtain ⟨hsN, hsw, hsf'⟩ := (mem_b2FinSubsetsIn hw).mp hs
-      obtain ⟨hFN, hFf, hFfin⟩ := (mem_b2FinSubsetsIn hf).mp hF
-      have hF' : insert a F ∈ b2FinSubsetsIn N 𝓕 := (mem_b2FinSubsetsIn hf).mpr
+      obtain ⟨hsN, hsw, hsf'⟩ := (mem_finSubsetsIn hw).mp hs
+      obtain ⟨hFN, hFf, hFfin⟩ := (mem_finSubsetsIn hf).mp hF
+      have hF' : insert a F ∈ finSubsetsIn N 𝓕 := (mem_finSubsetsIn hf).mpr
         ⟨insert_mem (trans hf ha) hFN, fun _ h ↦ (ZFSet.mem_insert_iff.mp h).elim (· ▸ ha)
           (fun h ↦ hFf h), isFiniteIn_insert (trans hf ha) hFN hFfin⟩
-      obtain ⟨hF'N, hF'f, hF'fin⟩ := (mem_b2FinSubsetsIn hf).mp hF'
+      obtain ⟨hF'N, hF'f, hF'fin⟩ := (mem_finSubsetsIn hf).mp hF'
       obtain ⟨m, hm, hnm, hmf⟩ := hsf.2.2 _ hF'N hF'f (fun he ↦
         ZFSet.notMem_empty a (he ▸ ZFSet.mem_insert a F)) hF'fin n hn
-      have hs' : insert m s ∈ b2FinSubsetsIn N ZFSet.omega := (mem_b2FinSubsetsIn hw).mpr
+      have hs' : insert m s ∈ finSubsetsIn N ZFSet.omega := (mem_finSubsetsIn hw).mpr
         ⟨insert_mem (trans hw hm) hsN, fun _ h ↦ (ZFSet.mem_insert_iff.mp h).elim (· ▸ hm)
           (fun h ↦ hsw h), isFiniteIn_insert (trans hw hm) hsN hsf'⟩
       refine ⟨_, ZFSet.pair_mem_prod.mpr ⟨hs', hF'⟩, ⟨a, ha, n, hn, rfl, _, hs', _, hF', rfl,
@@ -128,7 +128,7 @@ theorem MeetFor.pseudo {W : ZFSet.{u}} (h : MeetFor N W (IsSigmaCentredIn N))
       rcases ZFSet.mem_insert_iff.mp hb with rfl | hb
       · exact hmf x (ZFSet.mem_insert_of_mem _ hx)
       exact (hbs hb).elim
-  let X := ZFSet.sep (fun n ↦ ∃ s ∈ b2FinSubsetsIn N ZFSet.omega, ∃ F ∈ b2FinSubsetsIn N 𝓕,
+  let X := ZFSet.sep (fun n ↦ ∃ s ∈ finSubsetsIn N ZFSet.omega, ∃ F ∈ finSubsetsIn N 𝓕,
     ZFSet.pair s F ∈ H ∧ n ∈ s) ZFSet.omega
   have hX : X ∈ N := sep_mem_of_definable (by zfdef) hw
   refine ⟨X, (mem_powersetIn hw).mpr ⟨hX, ZFSet.sep_subset⟩,
@@ -137,12 +137,12 @@ theorem MeetFor.pseudo {W : ZFSet.{u}} (h : MeetFor N W (IsSigmaCentredIn N))
     obtain ⟨p, hp, a', -, n', -, he, s, hs, F, hF, rfl, -, m, hm, hnm⟩ :=
       hmeet _ (ZFSet.pair_mem_prod.mpr ⟨ha, hn⟩)
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact ⟨m, ZFSet.mem_sep.mpr ⟨((mem_b2FinSubsetsIn hw).mp hs).2.1 hm,
+    exact ⟨m, ZFSet.mem_sep.mpr ⟨((mem_finSubsetsIn hw).mp hs).2.1 hm,
       s, hs, F, hF, hp, hm⟩, hnm⟩
   · obtain ⟨p, hp, a', -, n', -, he, s, hs, F, -, rfl, haf, -⟩ :=
       hmeet _ (ZFSet.pair_mem_prod.mpr ⟨ha, ZFSet.omega_zero⟩)
     obtain ⟨rfl, -⟩ := ZFSet.pair_inj.mp he
-    refine ⟨_, b2_sUnion_finSubset_omega_mem hs, fun n hn hsn ↦ ?_⟩
+    refine ⟨_, sUnion_finSubset_omega_mem hs, fun n hn hsn ↦ ?_⟩
     obtain ⟨-, t, -, G, -, hq, hnt⟩ := ZFSet.mem_sep.mp hn
     obtain ⟨r, hr, hrp, hrq⟩ := hdir _ hp _ hq
     obtain ⟨u, -, B, -, rfl⟩ := ZFSet.mem_prod.mp (hHQ hr)

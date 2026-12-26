@@ -75,7 +75,7 @@ theorem gate_iff (h : Domain H) (hl : Letters V L) :
   · intro he U hu hd A ha
     have hh : ∀ p ∈ pack pos U, p ∈ zfNat (Num.P j) ∧ p ∉ pack zfNat E :=
       all_pack.mpr fun i hi ↦ ⟨pos_mem _, fun h ↦
-        hd i hi ((mem_pack_iff PartitionForcing.zfNat_injective).mp h)⟩
+        hd i hi ((mem_pack_iff zfNat_injective).mp h)⟩
     have hg := he _ (h₁ U) ((pack_le pos_inj (pack_pos_in _)).mpr hu)
       hh _ (h₁ A) (fun _ hp ↦ pack_mono pos ha hp)
     rw [h₂, has_iff h hl] at hg

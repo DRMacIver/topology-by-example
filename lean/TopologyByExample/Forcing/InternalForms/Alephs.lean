@@ -28,18 +28,10 @@ open TransitiveModel PureDelta0
 
 namespace PureFormula
 
-private def SuccAt (T : Set ZFSet.{u}) (k a : ZFSet.{u}) : Prop :=
-  ZFSet.IsOrdinal a ∧ ¬ HasInjectionIn T a k ∧ ∀ b ∈ a, HasInjectionIn T b k
-
-private theorem succAt (k a : ℕ) :
-    PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ SuccAt T (ρ k) (ρ a)) :=
-  (isOrdinal a).toPureFormula.and ((hasInjectionIn a k).not.and
-    (PureFormula.ball a (hasInjectionIn 0 (k + 1))))
-
 private def Expanded (P : Set ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop)
     (T : Set ZFSet.{u}) : Prop :=
   ∃ w ∈ T, w = ZFSet.omega ∧ ∃ p ∈ T, (∀ x ∈ T, x ∈ p ↔ x ⊆ w) ∧
-    ∃ a ∈ T, SuccAt T w a ∧ ∃ b ∈ T, SuccAt T a b ∧ P T b a p w
+    ∃ a ∈ T, PureFormula.AlephAt T w a ∧ ∃ b ∈ T, PureFormula.AlephAt T a b ∧ P T b a p w
 
 /-- A property of `ω₂`, `ω₁`, the power set of `ω` and `ω` given by a formula is expressed by a
 closed sentence. -/
@@ -50,8 +42,9 @@ theorem exists_sentence_aleph2
         P M (aleph2In M) (aleph1In M) (powersetIn M ZFSet.omega) ZFSet.omega := by
   have hE : PureFormula (fun T : Set ZFSet.{0} ↦ fun _ ↦ Expanded P T) :=
     .ex ((isOmega 0).toPureFormula.and (.ex
-      ((PureFormula.all ((mem 0 1).iff (subset 0 2)).toPureFormula).and (.ex ((succAt 2 0).and
-        (.ex ((succAt 1 0).and hP)))))))
+      ((PureFormula.all ((mem 0 1).iff (subset 0 2)).toPureFormula).and (.ex ((PureFormula.alephAt
+        2 0).and
+        (.ex ((PureFormula.alephAt 1 0).and hP)))))))
   obtain ⟨φ, hφ⟩ := hE.exists_formula
   refine ⟨_, isSentence_closeAll φ, fun M _ ↦ ?_⟩
   refine (realize_closeAll (nonempty (M := M)) φ.freeBound φ (Expanded P M)

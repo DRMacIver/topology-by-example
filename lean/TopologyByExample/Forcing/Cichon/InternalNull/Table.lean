@@ -24,6 +24,7 @@ universe u
 namespace TopologyByExample.Forcing.Reflection.NullTrees
 
 open ZFSet TransitiveModel
+open Reflection (in_pairSep)
 
 /-- An internal sequence of subsets of the finite binary words. -/
 def Family (N : Set ZFSet.{u}) [TransitiveModel N] (c : ZFSet.{u}) : Prop :=
@@ -51,7 +52,7 @@ theorem Family.flatten (h : Family N c) : ∃ d ∈ N, Records d c := by
   have hr : Definable2 N R := (Delta0Pred.bex_const ht (ran_mem hc)
     ((Delta0Pred.pair_mem_const ht hn hc 1 0).and (Delta0Pred.mem hn 2 0))).toDefinable
   refine ⟨_, pairSep_mem hr omega_mem rndBinSeqs_mem, fun k hk s hs => ?_⟩
-  rw [pair_sep_iff, and_iff_right hk, and_iff_right hs]
+  rw [in_pairSep, and_iff_right hk, and_iff_right hs]
   have hp := pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hk)
   refine ⟨fun h => ⟨_, mem_ran.mpr ⟨_, hp⟩, hp, h⟩, ?_⟩
   rintro ⟨U, _, he, h⟩

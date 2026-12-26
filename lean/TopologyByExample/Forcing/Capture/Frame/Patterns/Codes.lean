@@ -70,7 +70,7 @@ private theorem countable_witnesses (hc : HasCCC V P) (hG : IsGeneric P G)
   refine ⟨C, hC, hsub, hcc, ?_⟩
   rintro n hn ⟨p, hp, hr⟩
   have hnm := trans (omega_mem (M := V)) hn
-  have hd : Definable1 V (fun q ↦ ∃ t ∈ C, R n t ∧ P.Le q t) := by zfdef [hR, le_def P]
+  have hd : Definable1 V (fun q ↦ ∃ t ∈ C, R n t ∧ P.Le q t) := by zfdef [hR, definable_le P]
   obtain ⟨q, hq, ⟨t, ht, hrt, hqt⟩, -⟩ := hG.meets_definable_denseBelow hp hd (by
     intro r hs hl
     obtain ⟨t, ht, hrt, u, hu, hur, hut⟩ := h n hn r hs (hm n hn p r hl hr)
@@ -107,12 +107,12 @@ theorem countable_code {P : ForcingPoset M.carrier} (hc : HasCCC M.carrier P)
       ((hr h₁ hz).mpr ⟨p, hp, h'⟩))
   have hpm := trans P.P_mem (hG.subset hp₀)
   let R (n p : ZFSet.{u}) := P.Le p p₀ ∧ ∃ y ∈ A, F p n y
-  have hR : Definable2 M.carrier R := by unfold R; zfdef [hF, le_def P]
+  have hR : Definable2 M.carrier R := by unfold R; zfdef [hF, definable_le P]
   obtain ⟨C, hC, hs, hcc, hall⟩ := countable_witnesses hc hG hR
     (fun _ _ _ _ hl ⟨h, y, hy, hf⟩ ↦ ⟨hl.trans h, y, hy, ForcesMem.mono hf hl⟩)
   let L (p y : ZFSet.{u}) := P.Le p p₀ ∧ ∃ n ∈ ZFSet.omega, F p n y
   let B := ZFSet.pairSep L C A
-  have hB : B ∈ M.carrier := pairSep_mem (by unfold L; zfdef [le_def P, hF]) hC hA
+  have hB : B ∈ M.carrier := pairSep_mem (by unfold L; zfdef [definable_le P, hF]) hC hA
   refine ⟨B, hB, ?_, ?_, fun y hy ↦ ?_⟩
   · intro x hx
     obtain ⟨p, hp, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hx

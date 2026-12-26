@@ -14,6 +14,7 @@ import all TopologyByExample.Forcing.Examples.RandomModel
 import all TopologyByExample.Forcing.Examples.RandomCichonBase
 import all TopologyByExample.Forcing.Examples.CohenAndRandomTheory
 import all TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # The generic function of random forcing
@@ -78,7 +79,7 @@ private theorem exists_along (hg : g ∈ N) (he : e ∈ N) (hgf : ZFSet.IsFunc �
       PureDelta0.bex_ran 2 ((PureDelta0.pair_mem 1 0 3).and (PureDelta0.pair_mem 0 2 4))
     exact (h.toDefinable2 (M := N) [e, g] (by simp [hg, he])).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨y, hy, hyf, hys⟩ := exists_selector_of_definable (omega_mem (M := N))
-    (two_mem (M := N)) hP fun i hi ↦ by
+    (zfNat_two_mem (M := N)) hP fun i hi ↦ by
       obtain ⟨ξ, hξ, -⟩ := hef.2 i hi
       obtain ⟨b, hb, -⟩ := hgf.2 ξ (ZFSet.pair_mem_prod.mp (hef.1 hξ)).2
       exact ⟨b, (ZFSet.pair_mem_prod.mp (hgf.1 hb)).2, ξ, mem_ran.mpr ⟨i, hξ⟩, hξ, hb⟩
@@ -289,8 +290,8 @@ theorem exists_genericFun : ∃ g ∈ (M.extend (randomPoset M.carrier κ hκ h�
     have hf' := ((cond_iff hκ hω).mp (hG.subset (hGm.mp hp'))).2.1
     exact rnd_forces_bit_consistent hκ hω (hG.toIsFilter.compat (hGm.mp hp') (hGm.mp hp))
       (ZFSet.pair_mem_prod.mp (hf'.1.1 hi')).1 (ZFSet.pair_mem_prod.mp (hf.1.1 hi)).1 hi' hi
-      (fun s hs h0 ↦ zfNat_zero_ne_one (h' s hs _ (mem_ran.mpr ⟨_, h0⟩) h0))
-      (fun s hs h1 ↦ zfNat_zero_ne_one (h s hs _ (mem_ran.mpr ⟨_, h1⟩) h1).symm)
+      (fun s hs h0 ↦ zfNat_zero_ne_zfNat_one (h' s hs _ (mem_ran.mpr ⟨_, h0⟩) h0))
+      (fun s hs h1 ↦ zfNat_zero_ne_zfNat_one (h s hs _ (mem_ran.mpr ⟨_, h1⟩) h1).symm)
   have huniq {ξ b c : ZFSet.{u}} (hb : b ∈ zfNat 2) (hc : c ∈ zfNat 2) (h : Decides GS ξ b)
       (h' : Decides GS ξ c) : b = c := by
     rcases eq_zero_or_one_of_mem_two hb with rfl | rfl <;>
@@ -318,7 +319,7 @@ theorem exists_genericFun : ∃ g ∈ (M.extend (randomPoset M.carrier κ hκ h�
       rcases eq_zero_or_one_of_mem_two (h2 ht hc) with rfl | rfl
       · rfl
       · exact (h t ht hc).elim
-  obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable (hs hκ) (two_mem (M := N)) hP hex
+  obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable (hs hκ) (zfNat_two_mem (M := N)) hP hex
   have hgm {ξ b : ZFSet.{u}} (hξ : ξ ∈ κ) (hb : b ∈ zfNat 2) (h : Decides GS ξ b) :
       ZFSet.pair ξ b ∈ g := by
     rw [huniq hb (apply_mem_codomain hgf hξ) h (hgs ξ hξ)]
@@ -407,7 +408,7 @@ private theorem pos_of_branch
         ((rnd_pureDelta0_domEq 0 1).imp (rnd_pureDelta0_memPullback.reindex fun
           | 0 => 0 | 1 => 5 | 2 => 6 | 3 => 7 | 4 => 3 | _ => 8).not)))
     exact (h.toDefinable1 (M := M.carrier) [ZFSet.omega, S, e, zfNat 2]
-      (by simp [omega_mem (M := M.carrier), hS, he, two_mem (M := M.carrier)])).of_iff
+      (by simp [omega_mem (M := M.carrier), hS, he, zfNat_two_mem (M := M.carrier)])).of_iff
         fun _ _ ↦ Iff.rfl
   obtain ⟨q, hq, hqD⟩ := hG.meets_dense _
     (sep_mem_of_definable hQ (randomPoset M.carrier κ hκ hω).P_mem) fun p hp ↦ by
@@ -477,7 +478,8 @@ private theorem mem_of_branch
     refine pos_of_branch M hκ hω hG hg hdM hdi hy' (inter_mem hRM (rndPullbackTree_mem he hdM hTM))
       (rndIsTree_inter hR.1 (rndPullbackTree_isTree e d T)) fun n ↦ ZFSet.mem_inter.mpr
         ⟨str_mem_of_generic M hκ hω hG hg hr hy' n, ZFSet.mem_sep.mpr ⟨str_mem hy'.1 n,
-          forall_omega.mpr fun m ↦ ⟨str y m, h m, dom_str hy.1 m, fun j _ i hi x _ hjx hix b _ hjb ↦
+          forall_mem_omega.mpr fun m ↦ ⟨str y m, h m, dom_str hy.1 m, fun j _ i hi x _ hjx hix b _
+            hjb ↦
             pair_mem_restrict.mpr ⟨?_, hi⟩⟩⟩⟩
     exact hy.mem hg.1 (isOrdinal_omega.isTransitive _ (zfNat_mem_omega m) hi) hix
       ((hy'.follows n).apply hjx hjb)
@@ -524,7 +526,7 @@ private theorem mem_iff_pullback
   obtain ⟨hdM, hdi, -, hTM, hT, -⟩ := (cond_iff hκ hω).mp hp
   obtain ⟨z, hz⟩ := exists_along hgN (hs hdM) hg.1 hdi.1
   constructor
-  · refine fun h n ↦ ZFSet.mem_sep.mpr ⟨str_mem hy.1 n, forall_omega.mpr fun m ↦
+  · refine fun h n ↦ ZFSet.mem_sep.mpr ⟨str_mem hy.1 n, forall_mem_omega.mpr fun m ↦
       ⟨str z m, str_mem_of_generic M hκ hω hG hg h hz m, dom_str hz.1 m,
         fun j _ i hi x _ hjx hix b _ hjb ↦ pair_mem_restrict.mpr ⟨?_, hi⟩⟩⟩
     exact hz.mem hg.1 (isOrdinal_omega.isTransitive _ (zfNat_mem_omega m) hi) hix
@@ -557,7 +559,7 @@ theorem exists_read (hg : GenericFun κ (genericSet (randomPoset M.carrier κ h�
   have hW : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hWW := prod_mem hW hW
   have hB : rndBinSeqs.{u} ∈ M.carrier := rndBinSeqs_mem
-  have h2 : zfNat.{u} 2 ∈ M.carrier := two_mem
+  have h2 : zfNat.{u} 2 ∈ M.carrier := zfNat_two_mem
   have hA := antichainsIn_mem P
   obtain ⟨τ, hτ, hτn, hτv⟩ := (mem_cantorRealsIn.mp hx).1
   obtain ⟨F, hF, -, hFx⟩ := ccc_nice_antichain_map M P hWW hτ hτn

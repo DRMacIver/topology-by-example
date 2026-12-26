@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.PartitionTight.Switch
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Arithmetical relations between nodes in elementary submodels
@@ -42,7 +43,7 @@ theorem nd_injective : Function.Injective nd.{u} :=
 
 /-- Quantifying over the codes of nodes. -/
 theorem exists_node {P : ZFSet.{u} → Prop} : (∃ x ∈ ZFSet.omega.{u}, P x) ↔ ∃ w, P (nd w) := by
-  rw [exists_nat]
+  rw [exists_mem_omega]
   exact ⟨fun ⟨n, h⟩ ↦ by obtain ⟨w, rfl⟩ := exists_encode n; exact ⟨w, h⟩, fun ⟨w, h⟩ ↦ ⟨_, h⟩⟩
 
 /-- Quantifying over the codes of nodes. -/
@@ -90,7 +91,7 @@ theorem ArithModel.exists_rel (h : ArithModel V θ N) {E : Node → Node → Nod
       ZFSet.pair (zfNat c₄) (ZFSet.pair q d) ∈ primSet ∧
       ZFSet.pair (zfNat c₅) (ZFSet.pair q e) ∈ primSet, fun a b c d e ↦ ?_,
     fun t₁ t₂ t₃ t₄ t₅ ht₁ ht₂ ht₃ ht₄ ht₅ ↦ ?_⟩
-  · refine exists_nat.trans ?_
+  · refine exists_mem_omega.trans ?_
     constructor
     · rintro ⟨n, hn, e1, e2, e3, e4, e5⟩
       obtain ⟨p, hp, hE⟩ := zfNat_mem_natSet.mp hn

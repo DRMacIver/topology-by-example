@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.IndependentSplitting.CohenStage
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.SouslinExtension.Basic
 import all TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # The covering property along a branch of unbounded level
@@ -34,6 +35,7 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel Forcing.Book CccPrecaliber
+open TopologyByExample.Forcing (mem_aleph1In_trans)
 
 variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
   {α a b p q s r d c e h i δ n w j ξ F v ζ E : ZFSet.{u}}
@@ -407,7 +409,7 @@ theorem newBranch_stationaryCoveringIn (hG : IsGeneric (B.poset B.index_top) G)
     have hγδ := (ZFSet.mem_sep.mp hγδ).2
     obtain ⟨-, p, hp, hpr, -⟩ := ZFSet.mem_sep.mp hδ
     have hbδ {x : ZFSet.{u}} (hx : x ∈ insert β (insert (apply i ξ) (apply i '' {b | b ∈ dom q}))) :
-        x ∈ δ := mem_trans_aleph1 hδ1 (hb x hx) hγδ
+        x ∈ δ := mem_aleph1In_trans hδ1 (hb x hx) hγδ
     obtain ⟨q', hq', h3, h4⟩ := hpr.exists_catches hG hi hd hc hα' (fun a ha hal ↦
       hC a (B.index_subset hα' ha) ha hal) hξ ((B.index_ordinal hξ').isTransitive _ hζξ) hEm hv
         hq hp (h2 ▸ hδ1) (hbδ (.inl rfl)) (fun b hbq ↦ ⟨_, hbδ (.inr (.inr ⟨b, hbq, rfl⟩)),

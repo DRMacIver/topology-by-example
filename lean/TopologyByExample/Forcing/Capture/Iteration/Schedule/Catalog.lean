@@ -78,7 +78,7 @@ theorem Iter.catalog_code (I : C.Iter f C.κ) (hc : HasCCC V I.poset)
   have ht' := trans hT ht
   have hm := apply_mem ha ht'
   have hd' : Definable1 V (fun r ↦ ∃ q ∈ apply a t, I.poset.Le r q) := by
-    zfdef [le_def I.poset]
+    zfdef [definable_le I.poset]
   obtain ⟨r, hr, ⟨q, hq, hl⟩, -⟩ := hG.meets_definable_denseBelow hpg hd' (by
     intro v hv hvp
     obtain ⟨q, hq, r, hr, h₁, h₂⟩ := (hh t ht).2 v hv (hE.down hvp hpos)

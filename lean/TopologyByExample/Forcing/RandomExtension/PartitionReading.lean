@@ -12,6 +12,7 @@ import all TopologyByExample.Forcing.Universe.Partition
 import all TopologyByExample.Forcing.Examples.RandomModel
 import all TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # New reals and old closed sets in extensions without unbounded reals
@@ -86,7 +87,7 @@ private theorem eq_restrict {s t : ZFSet.{u}} (hs : s ∈ rndBinSeqs) (ht : t �
     obtain ⟨c, hc⟩ := mem_dom.mp hi
     rwa [(isFunction_of_isFunc hg).2 _ _ _ hp (h hc)]
 
-private theorem restrict_mem {t m : ZFSet.{u}} (ht : t ∈ rndBinSeqs) (hm : m ∈ ZFSet.omega)
+theorem restrict_mem {t m : ZFSet.{u}} (ht : t ∈ rndBinSeqs) (hm : m ∈ ZFSet.omega)
     (h : m ⊆ dom t) : restrict t m ∈ rndBinSeqs := rndBinSeqs_isPrunedTree.1.2 t ht m hm h
 
 private theorem down_iff {T : ZFSet.{u}} : Down T ↔ rndIsTree T := by
@@ -144,7 +145,7 @@ private theorem bounds_of_eventually
     exact (h.toDefinable2 (M := M) [zfNat c, ZFSet.omega, BorelIn.code b]
       (by simp [omega_mem (M := M), hb, hcM])).of_iff fun _ _ ↦ Iff.rfl
   have hPn (n m : ℕ) : P (zfNat n) (zfNat m) ↔ c ≤ m ∧ b n ≤ m := by
-    simp only [P, forall_omega, pair_code, zfNat_subset_iff]
+    simp only [P, forall_mem_omega, pair_code, zfNat_subset_iff]
     exact and_congr_right fun _ ↦ ⟨fun h ↦ h _ rfl, fun h _ he ↦ he ▸ h⟩
   obtain ⟨d, hd, hds⟩ := choose_fun hP fun n ↦
     ⟨max c (b n), (hPn _ _).mpr ⟨le_max_left _ _, le_max_right _ _⟩⟩
@@ -221,7 +222,7 @@ private theorem exists_reading (hs : M ⊆ N) (hb : Bounds M N) {x y Z : ZFSet.{
     ∃ H ∈ powersetIn M (ZFSet.prod rndBinSeqs rndBinSeqs), Reads H y x := by
   have hB : rndBinSeqs.{u} ∈ M := rndBinSeqs_mem
   have hW : ZFSet.omega.{u} ∈ M := omega_mem
-  have h2M : zfNat.{u} 2 ∈ M := two_mem
+  have h2M : zfNat.{u} 2 ∈ M := zfNat_two_mem
   have hxN := (mem_cantorRealsIn.mp hx).1
   have hyN := (mem_cantorRealsIn.mp hy).1
   have hxf := (mem_cantorRealsIn.mp hx).2
@@ -299,7 +300,7 @@ private theorem exists_reading (hs : M ⊆ N) (hb : Bounds M N) {x y Z : ZFSet.{
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact ⟨hs', ht', h⟩
   refine ⟨ZFSet.pairSep Q rndBinSeqs rndBinSeqs, (mem_powersetIn (prod_mem hB hB)).mpr
-    ⟨pairSep_mem hQ hB hB, fun p hp ↦ ?_⟩, forall_omega.mpr fun n ↦ ?_, ?_⟩
+    ⟨pairSep_mem hQ hB hB, fun p hp ↦ ?_⟩, forall_mem_omega.mpr fun n ↦ ?_, ?_⟩
   · obtain ⟨s, hsB, t, ht, rfl, -⟩ := ZFSet.mem_pairSep.mp hp
     exact ZFSet.pair_mem_prod.mpr ⟨hsB, ht⟩
   · let l := (Finset.range n).sup g'

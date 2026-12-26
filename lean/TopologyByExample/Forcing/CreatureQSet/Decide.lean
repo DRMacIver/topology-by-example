@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.CreatureQSet.Thin
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
 import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Pure decision
@@ -157,7 +158,7 @@ private theorem frontedOn_iff {r : ZFSet.{u}} (hr : D.IsTree r) (hs : s ∈ r) :
     rfl
   have h2 : (∃ L ∈ ZFSet.omega.{u}, dom s ⊆ L ∧ ∀ v ∈ r, dom v = L → cone r v ∈ 𝒟) ↔
       ∃ L ≥ lh s, ∀ v ∈ r, lh v = L → cone r v ∈ 𝒟 := by
-    rw [exists_nat]
+    rw [exists_mem_omega]
     refine exists_congr fun L ↦ and_congr ?_ (forall₂_congr fun v hv ↦ ?_)
     · rw [dom_eq (hr.seq hs), zfNat_subset_iff]
     · rw [dom_eq (hr.seq hv), zfNat_injective.eq_iff]

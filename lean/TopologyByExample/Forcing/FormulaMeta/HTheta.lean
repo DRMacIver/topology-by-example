@@ -42,7 +42,7 @@ open TransitiveModel TreePoset CaptureFormula
 /-- `(ρ 0).IsTransitive` is `Uniform`. -/
 @[zf_formula]
 theorem u_isTransitiveSet : Uniform.{u} fun _ _ ρ ↦ (ρ 0).IsTransitive :=
-  (pureDelta0_toUniform (d0_isTransitive 0)).of_iff fun _ _ _ _ ↦ Iff.rfl
+  (TreePoset.Uniform.bounded (d0_isTransitive 0)).of_iff fun _ _ _ _ ↦ Iff.rfl
 
 /-- `ρ 0 = tc (ρ 1)` is `Uniform`. -/
 @[zf_formula]
@@ -342,7 +342,7 @@ theorem d0_isDenseRel (p le d : ℕ) :
 @[zf_formula]
 theorem u_isDenseRel :
     Uniform.{u} fun _ _ ρ ↦ IsDenseRel (ρ 0) (ρ 1) (ρ 2) :=
-  pureDelta0_toUniform (d0_isDenseRel 0 1 2)
+  TreePoset.Uniform.bounded (d0_isDenseRel 0 1 2)
 
 /-- `IsAntichainRel (ρ p) (ρ le) (ρ a)` is `PureDelta0`. -/
 @[zf_formula]
@@ -360,7 +360,7 @@ theorem d0_isAntichainRel (p le a : ℕ) :
 @[zf_formula]
 theorem u_isAntichainRel :
     Uniform.{u} fun _ _ ρ ↦ IsAntichainRel (ρ 0) (ρ 1) (ρ 2) :=
-  pureDelta0_toUniform (d0_isAntichainRel 0 1 2)
+  TreePoset.Uniform.bounded (d0_isAntichainRel 0 1 2)
 
 /-- `IsMaxAntichainRel (ρ p) (ρ le) (ρ a)` is `PureDelta0`. -/
 @[zf_formula]
@@ -376,7 +376,7 @@ theorem d0_isMaxAntichainRel (p le a : ℕ) :
 @[zf_formula]
 theorem u_isMaxAntichainRel :
     Uniform.{u} fun _ _ ρ ↦ IsMaxAntichainRel (ρ 0) (ρ 1) (ρ 2) :=
-  pureDelta0_toUniform (d0_isMaxAntichainRel 0 1 2)
+  TreePoset.Uniform.bounded (d0_isMaxAntichainRel 0 1 2)
 
 /-- `HasCCCRel V (ρ 0) (ρ 1)` is `Uniform`. -/
 @[zf_formula]
@@ -400,7 +400,7 @@ theorem d0_isNameSet (p s : ℕ) :
 /-- `IsNameSet (ρ 0) (ρ 1)` is `Uniform`. -/
 @[zf_formula]
 theorem u_isNameSet : Uniform.{u} fun _ _ ρ ↦ IsNameSet (ρ 0) (ρ 1) :=
-  pureDelta0_toUniform (d0_isNameSet 0 1)
+  TreePoset.Uniform.bounded (d0_isNameSet 0 1)
 
 /-- `IsName (ρ 0) (ρ 1)` is `Uniform` (via the `Σ₁` witness `IsNameSet`). -/
 @[zf_formula]

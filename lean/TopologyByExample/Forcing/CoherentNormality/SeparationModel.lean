@@ -73,10 +73,6 @@ private theorem exists_long (hT : IsBinarySouslinTreeIn N.carrier S) (hs : s ∈
 private theorem succ_mem {α : ZFSet.{u}} (h : α ∈ κ) : insert α α ∈ κ :=
   isLimitOrdinal_aleph1In.2.2 α h
 
-private theorem dom_mono (h : s ⊆ t) : dom s ⊆ dom t := fun _ hx ↦
-  let ⟨y, hy⟩ := mem_dom.mp hx
-  mem_dom.mpr ⟨y, h hy⟩
-
 /-- A node of length greater than `g` which decides `E` between `g` and smaller ordinals. -/
 private def Settles (S E g s : ZFSet.{u}) : Prop :=
   g ∈ dom s ∧ ∀ a ∈ g, ∀ i ∈ w, ∀ j ∈ w, Puts₄ E s a i g j ∨ ∀ t ∈ S, s ⊆ t → ¬ Puts₄ E t a i g j
@@ -93,7 +89,7 @@ private theorem exists_levels (hS : S ∈ N.carrier) (hT : IsBinarySouslinTreeIn
   have hgN := trans hκ hg
   refine hT.exists_level hS (by unfold Settles Puts₄; zfdef) (fun s hs t ht hst h ↦ ?_)
     fun s hs ↦ ?_
-  · refine ⟨dom_mono hst h.1, fun a ha i hi j hj ↦ ?_⟩
+  · refine ⟨finSeqs_subset_dom_of_subset hst h.1, fun a ha i hi j hj ↦ ?_⟩
     exact (h.2 a ha i hi j hj).imp (hm s hs t ht hst _) fun h u hu hsu ↦
       h u hu fun _ hx ↦ hsu (hst hx)
   obtain ⟨t, ht, hst, hd⟩ := exists_long hT hs (succ_mem hg)
@@ -105,7 +101,8 @@ private theorem exists_levels (hS : S ∈ N.carrier) (hT : IsBinarySouslinTreeIn
       Puts₄ E s a i g j) (by unfold Puts₄; zfdef)
     (fun x _ s hs t ht hst ⟨a, ha, i, hi, j, hj, he, h⟩ ↦
       ⟨a, ha, i, hi, j, hj, he, hm s hs t ht hst _ h⟩) ht
-  refine ⟨u, hu, fun _ hx ↦ htu (hst hx), dom_mono htu (hd (ZFSet.mem_insert _ _)),
+  refine ⟨u, hu, fun _ hx ↦ htu (hst hx), finSeqs_subset_dom_of_subset htu (hd (ZFSet.mem_insert _
+    _)),
     fun a ha i hi j hj ↦ ?_⟩
   rcases h _ (ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨ha, hi⟩, hj⟩) with
     ⟨a', -, i', -, j', -, he, h⟩ | h
@@ -156,7 +153,8 @@ private theorem exists_closure (r : Reading N hS hT (ZFSet.prod κ w) E₂ R₂)
   refine Singular.select_rel hκ hκ (by unfold Knows; zfdef) fun a ha ↦ ?_
   have haN := trans hκ ha
   refine hT.exists_level hS (by unfold Knows; zfdef) (fun s hs t ht hst h ↦ ?_) fun s hs ↦ ?_
-  · refine ⟨dom_mono hst h.1, fun δ hδ h' ↦ dom_mono hst (h.2.1 δ hδ h'), fun hct ↦ ?_⟩
+  · refine ⟨finSeqs_subset_dom_of_subset hst h.1, fun δ hδ h' ↦ finSeqs_subset_dom_of_subset hst
+    (h.2.1 δ hδ h'), fun hct ↦ ?_⟩
     have hd := (isOrdinal_aleph1In.mem (hT.isOrdinal_dom hs)).isTransitive _ h.1
     have hcs := TreePoset.subset_of_dom (TreePoset.tree_isFunction hT ht) hct hst hd
     obtain ⟨i, hi, h⟩ := h.2.2 hcs
@@ -165,8 +163,9 @@ private theorem exists_closure (r : Reading N hS hT (ZFSet.prod κ w) E₂ R₂)
   obtain ⟨t, ht, hst, hd⟩ := exists_long hT hs (succ_mem (hT.isOrdinal_dom hc))
   obtain ⟨u, hu, htu, hd'⟩ := exists_long hT ht (succ_mem (ZFSet.pair_mem_prod.mp (hzf.1 hδ)).2)
   have key {v} (huv : u ⊆ v) : dom c ∈ dom v ∧ ∀ δ ∈ κ, ZFSet.pair a δ ∈ z → δ ∈ dom v :=
-    ⟨dom_mono huv (dom_mono htu (hd (ZFSet.mem_insert _ _))), fun δ' _ h ↦
-      hδu δ' h ▸ dom_mono huv (hd' (ZFSet.mem_insert _ _))⟩
+    ⟨finSeqs_subset_dom_of_subset huv (finSeqs_subset_dom_of_subset htu (hd (ZFSet.mem_insert _
+      _))), fun δ' _ h ↦
+      hδu δ' h ▸ finSeqs_subset_dom_of_subset huv (hd' (ZFSet.mem_insert _ _))⟩
   have hsu : s ⊆ u := fun _ h ↦ htu (hst h)
   by_cases hcu : c ⊆ u
   · obtain ⟨v, hv, huv, h⟩ := exists_value r hf hc hu hcu ha

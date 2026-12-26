@@ -22,6 +22,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureBranch
 
 open TransitiveModel
+open FormulaMeta (term_singleton)
 
 namespace Formula
 
@@ -39,23 +40,6 @@ theorem product (ht : Term t) (hs : Term s) :
     exact hd.of_iff fun _ _ _ _ ↦ ZFSet.mem_prod.symm
   exact ⟨fun V _ ρ h ↦ prod_mem (ht.mem V ρ h) (hs.mem V ρ h),
     app₃ (R := fun _ _ y x z ↦ y = ZFSet.prod x z) h (.var 0) ht.shift hs.shift⟩
-
-/-- Singleton of a term. -/
-theorem single (ht : Term t) : Term fun V _ ρ ↦ ({t V ρ} : ZFSet.{u}) := by
-  have h : Uniform.{u} fun _ _ ρ ↦ ρ 0 = ({ρ 1} : ZFSet.{u}) := by
-    exact by_members (f := fun _ _ x ↦ {x}) (fun _ _ _ h ↦ singleton_mem h)
-      ((eq (.var 0) (.var 1)).of_iff fun _ _ _ _ ↦ ZFSet.mem_singleton.symm)
-  exact ⟨fun V _ ρ h ↦ singleton_mem (ht.mem V ρ h),
-    app₂ (R := fun _ _ y x ↦ y = ({x} : ZFSet.{u})) h (.var 0) ht.shift⟩
-
-/-- Internal power set of a term. -/
-theorem power (ht : Term t) : Term fun V _ ρ ↦ powersetIn V (t V ρ) := by
-  have h : Uniform.{u} fun V _ ρ ↦ ρ 0 = powersetIn V (ρ 1) := by
-    exact by_members (f := fun V _ ↦ powersetIn V) (fun _ _ _ h ↦ powersetIn_mem h)
-      ((sub (.var 0) (.var 1)).of_iff fun _ _ _ h ↦
-        ((mem_powersetIn (h 1)).trans (and_iff_right (h 0))).symm)
-  exact ⟨fun V _ ρ h ↦ powersetIn_mem (ht.mem V ρ h),
-    app₂ (R := fun V _ y x ↦ y = powersetIn V x) h (.var 0) ht.shift⟩
 
 /-- Restrict a graph to a specified domain. -/
 theorem cut (ht : Term t) (hs : Term s) :
@@ -84,12 +68,11 @@ theorem identity : Term.{u} fun _ _ _ ↦ idFunc ZFSet.omega := by
 
 /-- The default system on the given height. -/
 theorem default_system (ht : Term t) : Term fun V _ ρ ↦ flat (t V ρ) :=
-  product (product ht ht) (single identity)
+  product (product ht ht) (term_singleton identity)
 
 /-- The fixed square of number pairs. -/
 theorem number_pairs : Term.{u} fun _ _ _ ↦ square := product .omega .omega
 
 end Formula
-
 
 end TopologyByExample.Forcing.CaptureBranch

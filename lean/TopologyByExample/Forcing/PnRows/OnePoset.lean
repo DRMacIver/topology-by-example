@@ -12,6 +12,7 @@ import TopologyByExample.Forcing.Iteration.ValuationGraph
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Truth
 import all TopologyByExample.Forcing.ProperTreeAxiom.NamedPoset
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # Two generic extensions are one
@@ -138,7 +139,7 @@ theorem exists_forcedPosetData {H : Set ZFSet.{u}} (hH : IsGeneric P H)
   have hraw : IsRawForcingPoset (val H A) (val H L) (val H o) := by
     rw [hAv, hLv, hov]
     exact ⟨Q.one_mem_P, Q.le_subset, Q.le_refl, fun _ _ _ _ _ _ h h' ↦ Q.le_trans h h', Q.le_one⟩
-  refine ⟨Qd, forcingPoset_ext ?_ ?_ ?_⟩
+  refine ⟨Qd, ForcingPoset.ext_fields ?_ ?_ ?_⟩
   · rw [Qd.eval_P, h1, (hAv' H hH).1 hraw, hAv]
   · rw [Qd.eval_le, h2, (hLv' H hH).1 hraw, hLv]
   · rw [Qd.eval_one, h3, (hov' H hH).1 hraw, hov]

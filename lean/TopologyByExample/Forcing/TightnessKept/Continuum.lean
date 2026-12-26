@@ -32,15 +32,6 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-/-- Two natural numbers are both less than all sufficiently large natural numbers. -/
-theorem exists_common_bound {k l : ZFSet.{u}} (hk : k ∈ ZFSet.omega) (hl : l ∈ ZFSet.omega) :
-    ∃ m ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, m ∈ n → k ∈ n ∧ l ∈ n := by
-  have ho (n : ZFSet.{u}) (hn : n ∈ ZFSet.omega) := isOrdinal_omega.mem hn
-  rcases (ho k hk).mem_trichotomous (ho l hl) with h | rfl | h
-  · exact ⟨l, hl, fun n hn hln ↦ ⟨(ho n hn).isTransitive _ hln h, hln⟩⟩
-  · exact ⟨k, hk, fun n _ h ↦ ⟨h, h⟩⟩
-  · exact ⟨k, hk, fun n hn hkn ↦ ⟨hkn, (ho n hn).isTransitive _ hkn h⟩⟩
-
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {A : ZFSet.{u}}
 
 /-- The set `W` has infinite intersection with `A β \ A α`. -/
@@ -60,8 +51,8 @@ private theorem Hit.mono {o W α β γ δ : ZFSet.{u}} (hA : IsIncreasingTowerOn
   intro k hk
   obtain ⟨k₁, hk₁, h₁⟩ := ha hγ hβγ
   obtain ⟨k₂, hk₂, h₂⟩ := ha hα hδα
-  obtain ⟨l, hl, hl'⟩ := exists_common_bound hk₁ hk₂
-  obtain ⟨m, hm, hm'⟩ := exists_common_bound hk hl
+  obtain ⟨l, hl, hl'⟩ := omega_max hk₁ hk₂
+  obtain ⟨m, hm, hm'⟩ := omega_max hk hl
   obtain ⟨n, hn, hmn, hW, hβ, hnα⟩ := h m hm
   obtain ⟨hkn, hln⟩ := hm' n hn hmn
   obtain ⟨hn₁, hn₂⟩ := hl' n hn hln
@@ -141,7 +132,7 @@ theorem inseparableStepsIn_of_chIn (hCH : CHIn N) : InseparableStepsIn N := by
     obtain ⟨β, hβ, -, hlt, hYβ⟩ := hval α hα
     refine hno β hβ (Hit.mono (α := α) (β := β) hT (fun l hl ↦ ?_) hα hβ (.inl rfl)
       (.inr (hlate hδ hα hn)))
-    obtain ⟨m, hm, hm'⟩ := exists_common_bound hk hl
+    obtain ⟨m, hm, hm'⟩ := omega_max hk hl
     obtain ⟨n, hn, hmn, h1, h2⟩ := (hT.2 β hβ α hlt).2 m hm
     obtain ⟨hkn, hln⟩ := hm' n hn hmn
     exact ⟨n, hn, hln, ZFSet.mem_sep.mpr ⟨hn, hin n hn hkn ((hYβ n hn).mpr ⟨h1, h2⟩)⟩, h1, h2⟩

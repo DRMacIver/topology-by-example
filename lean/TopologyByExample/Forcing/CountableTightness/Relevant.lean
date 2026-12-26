@@ -136,7 +136,7 @@ theorem cluster_at (hi : i ∈ X) (hN : N ∈ V) (hNi : IsInfiniteSubOmega N) (h
   · obtain ⟨N', -, hN'N, hN'i, x, hx, h1⟩ := C.subseq i hi hiI N hN hNi s hs hsf
     refine ⟨x, hx, fun γ hγ h n hn ↦ ?_⟩
     obtain ⟨m, hm, h2⟩ := h1 γ hγ h
-    obtain ⟨j, hj, h3⟩ := FarRelationRows.omega_max hm hn
+    obtain ⟨j, hj, h3⟩ := omega_max hm hn
     obtain ⟨k, hk, hjk⟩ := hN'i.2 j hj
     obtain ⟨h4, h5⟩ := h3 k (hN'i.1 hk) hjk
     exact ⟨k, hN'N hk, h5, h2 k hk h4⟩
@@ -477,7 +477,7 @@ theorem uniform (hv : v ∈ b3FinSubsetsIn V X) (hN : N ∈ V) (hNi : IsInfinite
         have hoi := tuple_apply_mem ho hi
         obtain ⟨m, hm, h4⟩ := h i hi _ hoi β hβ (hoe i (fin_sub hX hv hi) _ hoi β hβ
           ((pair_mem_tuple ho).mpr ⟨hi, rfl⟩) hp)
-        obtain ⟨n', hn', h5⟩ := FarRelationRows.omega_max hn hm
+        obtain ⟨n', hn', h5⟩ := omega_max hn hm
         refine ⟨n', hn', fun q hq j hj β' hβ' hqe k hk hnk ↦ ?_⟩
         obtain ⟨h6, h7⟩ := h5 k (hNi.1 hk) hnk
         rcases Set.mem_insert_iff.mp hq with rfl | hq

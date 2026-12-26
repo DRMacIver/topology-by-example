@@ -44,7 +44,7 @@ theorem pullAt_def : Definable3 V D.PullAt := by
   have hq := Q.P_mem
   have h : Definable3 V (fun E a t ↦ ∃ p ∈ P.P, At E p t ∧
       ∃ b ∈ Q.P, (p ∈ P.P ∧ b = π p) ∧ Q.Le a b) := by
-    zfdef [D.graph, le_def Q, def_at]
+    zfdef [D.graph, definable_le Q, def_at]
   refine h.of_iff fun _ _ ↦ ?_
   constructor
   · rintro ⟨p, hp, ha, b, -, ⟨-, rfl⟩, hl⟩

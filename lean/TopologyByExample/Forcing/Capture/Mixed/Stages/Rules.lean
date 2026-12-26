@@ -61,15 +61,6 @@ theorem start_stage : Stage (start V) ∅ where
 /-- A nonzero stage which is not a successor. -/
 def Limit (i : ZFSet.{u}) := ∅ ∈ i ∧ ZFSet.sUnion i ∉ i
 
-/-- The predecessor of a successor ordinal. -/
-theorem previous (ho : i.IsOrdinal) : ZFSet.sUnion (insert i i) = i := by
-  ext j
-  rw [ZFSet.mem_sUnion]
-  refine ⟨?_, fun h ↦ ⟨_, ZFSet.mem_insert_iff.mpr (Or.inl rfl), h⟩⟩
-  rintro ⟨k, hk, hj⟩
-  rcases ZFSet.mem_insert_iff.mp hk with rfl | hk
-  exacts [hj, ho.mem_trans hj hk]
-
 /-- A nonzero limit ordinal is closed under successors. -/
 theorem Limit.succ (h : Limit i) (ho : i.IsOrdinal) (hj : j ∈ i) : insert j j ∈ i := by
   have he : ZFSet.sUnion i = i :=

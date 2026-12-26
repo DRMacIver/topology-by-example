@@ -70,7 +70,7 @@ theorem codes_splitting (s sh : Bool) : (splitBD s false true).Codes.{u} sh := b
     cases sh with
     | true =>
       exact iff_of_true rfl (not_existsBinarySouslinTreeIn_of_trees hb hk hkf hAll hCH
-        (hT.small_conditions hb hCH) (usesTrees_mix hb hk (F.E.spec hb) R hf) hbf hbs hG)
+        (hT.small_conditions hb hCH) (usesTrees_mix hb hk hf) hbf hbs hG)
     | false =>
       have hr : Supplies R PreservesSouslin := by
         cases s

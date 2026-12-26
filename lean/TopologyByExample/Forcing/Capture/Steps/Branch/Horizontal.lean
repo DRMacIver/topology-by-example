@@ -23,6 +23,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureBranch
 
 open TransitiveModel
+open FormulaMeta (term_singleton)
 
 open CaptureGuides
 
@@ -101,9 +102,8 @@ theorem section_at (ht : Term t) (hs : Term s) :
 /-- The test for a horizontal slice. -/
 theorem horizontal : Uniform.{u} fun V _ ρ ↦ Horizontal (aleph1In V) (ρ 0) (ρ 1) (ρ 2) := by
   unfold Horizontal From
-  uform [lower, section_at, product, single]
+  uform [lower, section_at, product, term_singleton]
 
 end Formula
-
 
 end TopologyByExample.Forcing.CaptureBranch

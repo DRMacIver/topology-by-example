@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Signs.Small.Repeat
 import Mathlib.Order.Filter.Finite
 import Mathlib.Data.Fintype.Pi
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Finite projections of a family of answers
@@ -75,7 +76,7 @@ def Ample (S L e : ZFSet.{u}) (G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Pro
 theorem ample_iff :
     Ample S L e G y i j ↔
       ∃ᶠ n in atTop, OpenAt S G y (zfNat n) ∧ Same S L e G y i j (zfNat n) := by
-  simp only [Ample, all_nat, exists_nat, zfNat_mem_iff, frequently_atTop']
+  simp only [Ample, forall_mem_omega, exists_mem_omega, zfNat_mem_iff, frequently_atTop']
 
 /-- A possible step given the previous cutoff and the current place. -/
 def Follows (S L e : ZFSet.{u}) (G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop)

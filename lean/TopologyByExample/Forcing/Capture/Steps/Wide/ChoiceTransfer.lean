@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Start.FixedAfter
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Accurate
 public import TopologyByExample.Forcing.Capture.Frame.Start.Choice
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # Preserving a choice between a tree and a positive trace
@@ -47,7 +48,7 @@ theorem positiveOrder_eq (h : FixedCounts V W) (hx : X ∈ V) (hm : m ∈ ZFSet.
     (hp : Positive V X m (tuples V X m)) (hp' : Positive W X m (tuples W X m)) :
     positiveOrder (h.sub hx) (trans omega_mem hm) hp' =
       (positiveOrder hx (trans omega_mem hm) hp).lift h.sub := by
-  apply CaptureWide.poset_eq
+  apply ForcingPoset.ext_fields
   · exact h.positives_eq hx hm
   · change ZFSet.pairSep _ (positives W X m) (positives W X m) = _
     rw [h.positives_eq hx hm]

@@ -49,11 +49,11 @@ theorem traceCCC_between {L : CTM.{u}} (h : ClosedOver N M) (ht : ClosedOver N L
   subst Q
   intro G hG
   have hc' := down_ccc h.fixed hc
-  have hg : IsGeneric (P.lift h.fixed.sub) G := generic_ground hG
+  have hg : IsGeneric (P.lift h.fixed.sub) G := IsGeneric.of_lift hG
   have h₁ := h.fixed_after hc' hg
   have h₂ := ht.after hc' hG
-  have hx' : X ∈ (N.extend _ (generic_ground hg)).carrier :=
-    subset_genericExtension _ (generic_ground hg).one_mem hx
+  have hx' : X ∈ (N.extend _ (IsGeneric.of_lift hg)).carrier :=
+    subset_genericExtension _ (IsGeneric.of_lift hg).one_mem hx
   exact h₂.toFixedCounts.traceCCC hx' (CaptureTransport.ccc_down h₁ hx' (hp _ hg)) h₂.thin
 
 /-- A closed presentation of the prefix containing the vertex set suffices. -/

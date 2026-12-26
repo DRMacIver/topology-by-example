@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.PartitionForcing.Names
 public import TopologyByExample.Forcing.Miller.ChainCondition
 import TopologyByExample.Forcing.Boolean.Inclusion
 import all TopologyByExample.Forcing.Examples.LaverModel
+import TopologyByExample.Forcing.PartitionForcing.Spec
 
 /-!
 # Iterands given by a formula and a bookkeeping function
@@ -211,20 +212,6 @@ theorem mem_stageQle (hP : P ∈ M) (hl : le ∈ M) {z : ZFSet.{u}} :
   · rintro ⟨σ, hσ, τ, hτ, p, hp, rfl, h⟩
     exact ⟨_, opairName_mem_ambient (E.names_mem hP hl) hσ hτ, p, hp, rfl, σ, hσ, τ, hτ,
       rfl, h⟩
-
-/-- An operation with values in the model is definable if membership in its values is. -/
-private theorem eq_value {F : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u}}
-    (hm : ∀ β P le, β ∈ M → P ∈ M → le ∈ M → F β P le ∈ M)
-    (hd : DefinablePred M (fun ρ ↦ ρ 0 ∈ F (ρ 1) (ρ 2) (ρ 3))) :
-    DefinablePred M (fun ρ ↦ ρ 3 = F (ρ 0) (ρ 1) (ρ 2)) := by
-  refine (DefinablePred.all ((DefinablePred.mem nonempty 0 4).iff hd)).of_iff fun ρ hρ ↦ ?_
-  change (∀ x ∈ M, x ∈ ρ 3 ↔ x ∈ F (ρ 0) (ρ 1) (ρ 2)) ↔ _
-  constructor
-  · intro h
-    exact ZFSet.ext fun x ↦ ⟨fun hx ↦ (h x (trans (hρ 3) hx)).mp hx, fun hx ↦
-      (h x (trans (hm _ _ _ (hρ 0) (hρ 1) (hρ 2)) hx)).mpr hx⟩
-  · intro h x _
-    rw [h]
 
 /-- The name for the conditions is definable from the stage and its poset. -/
 theorem definable_stageQP (hb : b ∈ M) :

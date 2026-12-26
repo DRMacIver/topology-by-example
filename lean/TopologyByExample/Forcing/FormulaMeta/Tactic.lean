@@ -735,8 +735,9 @@ private def tryEqPairNested (solveSub : TacticM Unit) : TacticM Bool := do
     restoreState s
     return false
 
-/-- Try applying a 2-variable pair quantifier (`d0_ball_pair`/`d0_bex_pair`/`pf_ball_pair`/
-`pf_bex_pair`) with full symbolic `Nat` index support (`y ↦ ρ 0, x ↦ ρ 1`). -/
+/-- Try applying a 2-variable pair quantifier (`d0_ball_pair`, `PureDelta0.bex_pair_mem`,
+`PureFormula.ball_pair_mem`, `PureFormula.bex_pair_mem`) with full symbolic `Nat` index support
+(`y ↦ ρ 0, x ↦ ρ 1`). -/
 private def tryPairQuant (headConst : Name) (isForall : Bool) (hasT : Bool)
     (solveBody : TacticM Unit) : TacticM Bool := do
   let s ← saveState
@@ -1058,9 +1059,9 @@ private partial def solveD0Idx (fuel : Nat) (extraIdx : CandidateIndex)
         | some ``Exists => firstOk [
             do unless ← tryEqPairQuant recur do
                  throwError "not d0_bex_eq_pair",
-            do unless ← tryPairQuant ``d0_bex_pair false false recur do
-                 throwError "not d0_bex_pair",
-            do evalTactic (← `(tactic| with_reducible refine d0_bex_pair _ ?_)); recur,
+            do unless ← tryPairQuant ``PureDelta0.bex_pair_mem false false recur do
+                 throwError "not PureDelta0.bex_pair_mem",
+            do evalTactic (← `(tactic| with_reducible refine PureDelta0.bex_pair_mem _ ?_)); recur,
             do unless ← tryQuant1 ``PureDelta0.bex true false false recur do
                  throwError "not d0 bex",
             do evalTactic (← `(tactic| with_reducible refine PureDelta0.bex _ ?_)); recur
@@ -1376,9 +1377,11 @@ private partial def solvePFIdx (fuel : Nat) (extraIdx : CandidateIndex)
                 evalTactic (← `(tactic| with_reducible refine PureFormula.iff ?_ ?_))
                 recur
             | some ``Exists => firstOk [
-                do unless ← tryPairQuant ``pf_bex_pair false true recur do
-                     throwError "not pf_bex_pair",
-                do evalTactic (← `(tactic| with_reducible refine pf_bex_pair _ ?_)); recur,
+                do unless ← tryPairQuant ``PureFormula.bex_pair_mem false true recur do
+                     throwError "not PureFormula.bex_pair_mem",
+                do
+                  evalTactic (← `(tactic| with_reducible refine PureFormula.bex_pair_mem _ ?_))
+                  recur,
                 do unless ← tryQuant1 ``PureFormula.bex true false true recur do
                      throwError "not pf bex",
                 do unless ← tryQuant1 ``PureFormula.ex false false true recur do
@@ -1393,9 +1396,11 @@ private partial def solvePFIdx (fuel : Nat) (extraIdx : CandidateIndex)
                   recur
               else if body.isForall then
                 firstOk [
-                  do unless ← tryPairQuant ``pf_ball_pair true true recur do
-                       throwError "not pf_ball_pair",
-                  do evalTactic (← `(tactic| with_reducible refine pf_ball_pair _ ?_)); recur,
+                  do unless ← tryPairQuant ``PureFormula.ball_pair_mem true true recur do
+                       throwError "not PureFormula.ball_pair_mem",
+                  do
+                    evalTactic (← `(tactic| with_reducible refine PureFormula.ball_pair_mem _ ?_))
+                    recur,
                   do unless ← tryQuant1 ``PureFormula.ball true true true recur do
                        throwError "not pf ball",
                   do unless ← tryQuant1 ``PureFormula.all false true true recur do

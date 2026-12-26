@@ -68,14 +68,11 @@ theorem primrec_place : Primrec place := Primrec.option_getD.comp .decode (.cons
 /-- Decoding lists of strings is primitive recursive. -/
 theorem primrec_strList : Primrec strList := Primrec.option_getD.comp .decode (.const _)
 
-private theorem pow_small {e : ℝ} (he : 0 < e) : ∃ n : ℕ, (2⁻¹ : ℝ) ^ n < e :=
-  exists_pow_lt_of_lt_one he (by norm_num)
-
 /-- Comparison of real numbers by dyadic lower bounds. -/
 theorem le_of_dyadic (hx : 0 ≤ x) (h : ∀ n i : ℕ, (i : ℝ) / 2 ^ n ≤ x → (i : ℝ) / 2 ^ n ≤ y) :
     x ≤ y := by
   refine le_of_forall_pos_le_add fun e he ↦ ?_
-  obtain ⟨n, hn⟩ := pow_small he
+  obtain ⟨n, hn⟩ := exists_pow_lt he
   have h2 : (0 : ℝ) < 2 ^ n := by positivity
   have h1 := h n ⌊x * 2 ^ n⌋₊ (by
     rw [div_le_iff₀ h2]
@@ -90,7 +87,7 @@ theorem le_of_dyadic (hx : 0 ≤ x) (h : ∀ n i : ℕ, (i : ℝ) / 2 ^ n ≤ x 
 theorem le_of_dyadic' (hx : 0 ≤ x) (h : ∀ n i : ℕ, ¬ (i : ℝ) / 2 ^ n ≤ x → y ≤ (i : ℝ) / 2 ^ n) :
     y ≤ x := by
   refine le_of_forall_pos_le_add fun e he ↦ ?_
-  obtain ⟨n, hn⟩ := pow_small he
+  obtain ⟨n, hn⟩ := exists_pow_lt he
   have h2 : (0 : ℝ) < 2 ^ n := by positivity
   have h1 := h n (⌊x * 2 ^ n⌋₊ + 1) (by
     rw [div_le_iff₀ h2, not_le]
@@ -416,7 +413,6 @@ theorem exists_reads_of (ht : IsNode M S t) (h : ∀ j : ℕ, ∃ i b : ℕ, ∀
     exact ⟨q, hq, L, hL, by linarith⟩
   · linarith [h3.upper p hp L hL]
 
-
 /-- **Pure extensions with convergent relative measures.** -/
 theorem exists_reads (hI : I.Correct M) (hIM : I.In M) (hE : E ∈ M) (hEd : Down M E)
     (hT : IsLaverTree M T) (hs : IsLaverStem T s) : ∃ S, (laverPoset M).Le S T ∧
@@ -520,7 +516,7 @@ theorem lowF_iff (hI : I.Correct M) (hX : X ∈ laverP M) (ht : IsLaverStem X t)
       linarith
     obtain ⟨m, w, n, i, hc, -⟩ := h1 0
     refine ⟨m, w, n, i, hc, le_of_forall_pos_le_add fun e he ↦ ?_⟩
-    obtain ⟨k, hk⟩ := pow_small (half_pos he)
+    obtain ⟨k, hk⟩ := exists_pow_lt (half_pos he)
     obtain ⟨m', w', n', i', hc', h2⟩ := h1 k
     have h5 := encode_injective (hc'.trans hc.symm)
     simp only [Prod.mk.injEq] at h5

@@ -64,7 +64,7 @@ theorem eq_sacksMinSplit_empty_iff {N : Set ZFSet.{u}} {T u : ZFSet.{u}}
     · by_cases hEq : v = u
       · exact hEq ▸ fun _ hx => hx
       · exfalso
-        obtain ⟨hdlt, _⟩ := snoc_apply_subset_of_ssubset (hT.subset_finSeqs hvT)
+        obtain ⟨hdlt, _⟩ := exists_snoc_subset_of_ssubset (hT.subset_finSeqs hvT)
           (hT.subset_finSeqs huT) hvu hEq
         have hb2 : apply u (dom v) ∈ zfNat.{u} 2 := by
           obtain ⟨_, _, huF⟩ := mem_finSeqs.mp (hT.2.1 huT)

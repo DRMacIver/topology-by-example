@@ -11,6 +11,7 @@ import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.LaverHitting.Names
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import all TopologyByExample.Forcing.QSetIteration.Truth
+import TopologyByExample.Forcing.SymmetricSystems.Operations
 
 /-!
 # Small names for families of sets of nodes
@@ -32,6 +33,7 @@ namespace TopologyByExample.Forcing.PartitionPromise
 
 open TransitiveModel TreePoset PartitionForcing.Different
 open PartitionForcing hiding Small
+open SymmetricSystems (aleph1_mem_hered card_hered)
 
 section Small
 
@@ -126,18 +128,6 @@ theorem small_checkN {X : ZFSet.{u}} (hX : X ∈ PartitionForcing.Small V) :
     (by zfdef [hd]) (fun z hz ↦ mem_checkN.mp hz) fun z _ z' _ y h h' ↦ h.trans h'.symm
   obtain ⟨x, hx, rfl⟩ := mem_checkN.mp hz
   exact small_check (small_trans hX hx)
-
-/-- A small set has at most `ℵ₁` elements. -/
-theorem small_hasInjectionIn {X : ZFSet.{u}} (hX : X ∈ PartitionForcing.Small V) :
-    HasInjectionIn V X (aleph1In V) := by
-  have hXV := trans small_mem hX
-  obtain ⟨e, he, hei⟩ := small_size hX
-  exact hasInjectionIn_trans hXV (tc_mem hXV) aleph1In_mem
-    (hasInjectionIn_of_subset hXV (subset_tc X)) ⟨e, he, hei⟩
-
-/-- The set `ω₁` is small. -/
-theorem small_aleph1 : aleph1In V ∈ PartitionForcing.Small V :=
-  ordinal_mem_heredCardLtIn aleph2In_mem isCardinalIn_aleph2In aleph1In_mem_aleph2In
 
 /-- The binary tree is small. -/
 theorem small_nodes : rndBinSeqs.{u} ∈ PartitionForcing.Small V :=
@@ -432,7 +422,7 @@ theorem exists_small_condition (hcc : HasAleph2CC M.carrier P)
   obtain ⟨τ₁, hτ₁, hv₁⟩ := exists_niceN M P ho hB hσ₁M hσ₁n
   have hτ₁s := niceN_small_aleph1 hcc hs (checkN_mem hB)
     (fun _ ↦ small_trans (small_checkN small_nodes))
-      (small_hasInjectionIn (small_checkN small_nodes)) hτ₁
+      (card_hered (small_checkN small_nodes)) hτ₁
   -- The code of the family.
   let ν : ℕ → ZFSet.{u}
     | 0 => σ₂
@@ -485,9 +475,9 @@ theorem exists_small_condition (hcc : HasAleph2CC M.carrier P)
       (hasInjectionIn_prod_map hw hI hw hw (hasInjectionIn_of_subset hw fun _ h ↦ h) hI1)
       (hasInjectionIn_card_prod_self hw isCardinalIn_aleph1In hsub))
     obtain ⟨i, hi, t, ht, rfl⟩ := ZFSet.mem_prod.mp hz
-    exact small_pair (small_trans small_aleph1 hi) (hIs ht)
+    exact small_pair (small_trans aleph1_mem_hered hi) (hIs ht)
   have hκs := niceN_small_aleph1 hcc hs (checkN_mem hD)
-    (fun _ ↦ small_trans (small_checkN hDs)) (small_hasInjectionIn (small_checkN hDs)) hκ
+    (fun _ ↦ small_trans (small_checkN hDs)) (card_hered (small_checkN hDs)) hκ
   obtain ⟨τ₂, hτ₂, hτ₂n, hv₂⟩ := exists_small_family M P ho hs hw hκs (ZFSet.mem_sep.mp hκ).1
   refine ⟨_, small_opairName hτ₁s hτ₂, isName_opairName h0P
     (isName_powN hP (checkN_mem hB) (fun _ ↦ isName_checkN h0P) (ZFSet.mem_sep.mp hτ₁).1) hτ₂n,

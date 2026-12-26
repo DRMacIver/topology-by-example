@@ -38,7 +38,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-! ### Bridges from `PureDelta0` / `PureFormula` and `wfRecGraph` Closure -/
 
-private theorem envOfList_mem {l : List ZFSet.{u}} (hl : ∀ p ∈ l, p ∈ M) (i : ℕ) :
+theorem envOfList_mem {l : List ZFSet.{u}} (hl : ∀ p ∈ l, p ∈ M) (i : ℕ) :
     envOfList l i ∈ M := by
   unfold envOfList
   by_cases hi : i < l.length
@@ -1029,7 +1029,7 @@ def skolemStep (A R F S Y : ZFSet.{u}) : ZFSet.{u} :=
       (∀ x' ∈ A, ZFSet.pair x' x ∈ R →
         ∀ s' ∈ F, IsConsFinSeq ZFSet.omega A x' s s' → ZFSet.pair c s' ∉ S)) A
 
-private theorem pureDelta0_skolemStep_elem :
+theorem pureDelta0_skolemStep_elem :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       -- `0=x, 1=A, 2=R, 3=F, 4=S, 5=Y, 6=C, 7=w`
       ∃ c ∈ ρ 6, ∃ s ∈ ρ 3, (∀ p ∈ s, ∃ k v, p = ZFSet.pair k v ∧ v ∈ ρ 5) ∧
@@ -1073,7 +1073,7 @@ def skolemRecStep (A R F S X : ZFSet.{u}) (k r : ZFSet.{u}) : ZFSet.{u} :=
 def skolemHull (A R X : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sUnion (ran (wfRecGraph (skolemRecStep A R (finSeqs A) (satRel A) X) ZFSet.omega.{u}))
 
-private theorem pureDelta0_skolemRecStep :
+theorem pureDelta0_skolemRecStep :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       -- `0=x, 1=k, 2=r, 3=A, 4=R, 5=F, 6=S, 7=X, 8=C, 9=w`
       (ρ 1 = ∅ ∧ ρ 0 ∈ ρ 7) ∨
@@ -4012,7 +4012,7 @@ theorem diamondStarIn_of_satisfies_axL (hAx : Satisfies M axL.{u}) : DiamondStar
 /-! ### Section 4: `♢*` Implies `♢` in ZFC -/
 
 /-- The ordinal successor of any element of `ω₁^M` stays in `ω₁^M`. -/
-private theorem succ_mem_aleph1 {α₀ : ZFSet.{u}} (hα₀ : α₀ ∈ aleph1In M) :
+theorem succ_mem_aleph1 {α₀ : ZFSet.{u}} (hα₀ : α₀ ∈ aleph1In M) :
     insert α₀ α₀ ∈ aleph1In M := by
   have hω1M : aleph1In M ∈ M := aleph1In_mem
   have hω1Ord : ZFSet.IsOrdinal (aleph1In M) := isOrdinal_alephNatIn 1

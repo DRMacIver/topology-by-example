@@ -62,7 +62,7 @@ theorem codes_slaloms (sh : Bool) : (splitBD true false false).Codes.{u} sh := b
   cases sh with
   | true =>
     exact iff_of_true rfl (not_existsBinarySouslinTreeIn_of_trees hb hk hkf hAll hCH
-      (hT.small_conditions D.ground hb hCH) (usesTrees_mix hb hk A R hf) hbf hbs hG)
+      (hT.small_conditions D.ground hb hCH) (usesTrees_mix hb hk hf) hbf hbs hG)
   | false =>
     have hS := souslin_iteration_of_step hAll.proper (fun γ hγ K hK H hH hTK ↦ by
       have hcatch := CodingGround.catching hb hT (ZFSet.mem_insert_of_mem _ hγ) hK

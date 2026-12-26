@@ -52,7 +52,7 @@ theorem code_list (D : Frame V S X B) [Codec (language D) α] (d : α) :
     have hd := m.arg d
     trace_def m.alg [ht, m.encoded α]
   have ht' (n) x : T (zfNat n) x ↔ x = s n := by
-    simp [T, PartitionForcing.zfNat_injective.eq_iff]
+    simp [T, zfNat_injective.eq_iff]
   refine Arith.start hr ?_
   rintro _ _ ⟨n, a⟩
   rw [write_pair, unpack_pair]

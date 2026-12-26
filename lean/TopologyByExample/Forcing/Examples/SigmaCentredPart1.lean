@@ -2175,18 +2175,6 @@ end Part1APowersetAndCohen
 
 section Part1BDiamondAndModels56
 
-/-- Helper: convert any `PureDelta0` predicate directly into a parameter-free `DefinablePred M`. -/
-private theorem b3_pureDelta0_toDefinablePred {M : Set ZFSet.{u}} [TransitiveModel M]
-    {P : (ℕ → ZFSet.{u}) → Prop} (hP : PureDelta0 P) : DefinablePred M P := by
-  obtain ⟨φ, _, hφ⟩ := hP
-  refine ⟨φ.reindex (fun n => 2 * n), fun _ => ∅, fun _ => TransitiveModel.empty_mem M,
-    fun ρ hρ => ?_⟩
-  rw [realize_reindex]
-  have hcomp : interleave ρ (fun _ => ∅) ∘ (fun n => 2 * n) = ρ := by
-    ext i; simp [interleave]
-  rw [hcomp]
-  exact (hφ M TransitiveModel.trans ρ hρ).symm
-
 /-- Helper: in any forcing extension `M[G]` where `poset.P` injects into `κ` (`κ` an infinite
 cardinal in `M`), `𝒫^{M[G]}(κ)` injects into `𝒫^M(κ)`. -/
 theorem b3_powerset_le_ground_of_inj (M : CTM.{u}) (poset : ForcingPoset M.carrier)
@@ -2997,7 +2985,7 @@ private theorem b3_addOmega1_diamond_goodstep_mem {M : Set ZFSet.{u}} [Transitiv
               zξ = ZFSet.pair (∅ : ZFSet.{u}) ξ → zξ ∈ dom (ρ 3) → α'' ∈ ρ 0) := by
     -- Reindex `hBndRaw` so the 5 constant parameters sit at indices 0..4 and `α',q',α,q,z` at 5..9,
     -- then specialize 5 times!
-    have hRe := (b3_pureDelta0_toDefinablePred (M := M) hBndRaw).reindex
+    have hRe := (PureDelta0.toDefinablePred (M := M) hBndRaw).reindex
       (fun | 0 => 5 | 1 => 6 | 2 => 7 | 3 => 8 | 4 => 9
            | 5 => 0 | 6 => 1 | 7 => 2 | 8 => 3 | 9 => 4 | n => n)
     have hS := ((((hRe.spec h1M).spec hP11).spec hψM).spec h0W1).spec h0M

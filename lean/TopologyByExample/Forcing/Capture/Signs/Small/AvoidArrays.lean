@@ -95,10 +95,10 @@ theorem Data.avoid_arrays (h : Data V L x Y) (hmv : M ⊆ V)
       have he : entries S G z j ⊆ zfNat '' (A : Set ℕ) := by
         rintro y ⟨_, hy⟩
         obtain ⟨m, i, hm, rfl, _, hi⟩ := (hh z hz j y).mp hy
-        obtain rfl := PartitionForcing.zfNat_injective (hm.symm.trans hn)
+        obtain rfl := zfNat_injective (hm.symm.trans hn)
         exact ⟨_, hi, rfl⟩
       refine (Set.encard_le_encard he).trans ?_
-      rw [PartitionForcing.zfNat_injective.encard_image, Set.encard_coe_eq_coe_finsetCard]
+      rw [zfNat_injective.encard_image, Set.encard_coe_eq_coe_finsetCard]
       exact Nat.cast_le.mpr (ht n j).1
     rw [Set.not_nonempty_iff_eq_empty.mp h]
     simp

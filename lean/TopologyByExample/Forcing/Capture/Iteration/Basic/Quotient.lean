@@ -73,7 +73,7 @@ def quotient (hG : IsGeneric J.poset G) : ForcingPoset (M.extend _ hG).carrier w
   P_mem := I.remaining_mem J hG
   le_mem := by
     have h : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-    exact pairSep_mem (le_def (I.poset.lift h)) (I.remaining_mem J hG) (I.remaining_mem J hG)
+    exact pairSep_mem (definable_le (I.poset.lift h)) (I.remaining_mem J hG) (I.remaining_mem J hG)
   one_mem := empty_mem _
   one_mem_P := by
     refine (I.mem_remaining J hG).mpr ⟨C.empty_valid i, ?_⟩
@@ -134,7 +134,7 @@ theorem quotient_generic (h : j ⊆ i) (hH : IsGeneric I.poset H) :
   have hj := J.mem
   have hR : Definable1 M.carrier R := by
     unfold R
-    zfdef [le_def I.poset, forces_check_def J.poset hτ]
+    zfdef [definable_le I.poset, forces_check_def J.poset hτ]
   have hf (q : ZFSet.{u}) (hq : q ∈ I.poset.P) :
       q ∈ val (C.project j H) τ ↔ ∃ u ∈ C.project j H,
         ForcesMem J.poset u (check J.poset.one q) τ := by

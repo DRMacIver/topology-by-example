@@ -59,7 +59,7 @@ theorem rndLevel_mem {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega.{u}) : rndLevel n �
 
 /-- Canonical `ZFSet` encoding of a finite binary vector `v : Fin n → Bool` as a function
 `zfNat n → zfNat 2`. -/
-private def rndOfFinBool : {n : ℕ} → (Fin n → Bool) → ZFSet.{u}
+def rndOfFinBool : {n : ℕ} → (Fin n → Bool) → ZFSet.{u}
   | 0, _ => ∅
   | n + 1, v =>
     insert (ZFSet.pair (zfNat.{u} n) (if v ⟨n, Nat.lt_succ_self n⟩ then zfNat.{u} 1 else ∅))
@@ -5880,6 +5880,5 @@ theorem exists_ctm_model9_random_aleph2 :
     continuumEqAleph2In_implies_not_continuumGtAleph2In hC2,
     continuumEqAleph2In_implies_not_continuumGeAlephOmegaIn hC2,
     hNotPowGe, hP1, hD1, hB1, hS1, hT1, hNotTC, hNotPC, hNotMASig, hNotMA1, hNotDiam⟩
-
 
 end TopologyByExample.Forcing

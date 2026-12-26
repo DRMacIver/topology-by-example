@@ -111,11 +111,11 @@ theorem thin_closed {R : ZFSet.{u} → ZFSet.{u} → Prop}
   have hP := P.P_mem
   have hB := ctbl_mem hY
   have hd : Definable1 M.carrier (fun q ↦ ∃ B ∈ ctbl M.carrier Y,
-      ∀ x ∈ P.P, P.Le x q → ∀ y ∈ Y, F x y → y ∈ B) := by zfdef [hF, le_def P]
+      ∀ x ∈ P.P, P.Le x q → ∀ y ∈ Y, F x y → y ∈ B) := by zfdef [hF, definable_le P]
   obtain ⟨q, hq, ⟨B, hb, hh⟩, -⟩ := hG.meets_definable_denseBelow hp hd (by
     intro a ha hle
     let Bounded (x y : ZFSet.{u}) := P.Le x p ∧ F x y
-    have hR : Definable2 M.carrier Bounded := by unfold Bounded; zfdef [le_def P, hF]
+    have hR : Definable2 M.carrier Bounded := by unfold Bounded; zfdef [definable_le P, hF]
     obtain ⟨q, hq, hl, B, hB, hh⟩ := exists_stable hP (fun _ h ↦ h) hY ha hc hR
       (S := R) (fun B hB hs h ↦ hQ B hB hs h) (by
         rintro x hx x' hx' h y hy z hz ⟨h₁, h₂⟩ ⟨h₃, h₄⟩ hne

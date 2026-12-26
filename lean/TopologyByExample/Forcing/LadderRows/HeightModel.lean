@@ -11,6 +11,7 @@ import TopologyByExample.Forcing.Unpredictable.GoodModel
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import all TopologyByExample.Forcing.Unpredictable.GoodModel
 import all TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # Countable elementary submodels with height in a stationary set
@@ -93,7 +94,7 @@ theorem exists_hull_height (hθ : θ ∈ V) (hr : IsRegularCardinalIn V θ) (h1 
       refine ⟨β, hβ, fun Y _ hY α hα hαY ↦ ?_⟩
       obtain rfl := (hFm hγ).mp hY
       obtain ⟨c, hc, h⟩ := h α hαY
-      exact mem_trans_aleph1 hβ (h hα) hc
+      exact mem_aleph1In_trans hβ (h hα) hc
   obtain ⟨e, heT, heC⟩ := hT.2 C hC hCc
   have he := hCc.1 heC
   obtain ⟨h0, hcl⟩ := hcl e heC
@@ -116,8 +117,8 @@ theorem exists_hull_height (hθ : θ ∈ V) (hr : IsRegularCardinalIn V θ) (h1 
       ZFSet.mem_union.mpr ((ZFSet.mem_union.mp hz).imp (hrb ·) id)) hαs
     obtain ⟨c, hc, -, c', hc', hr⟩ := hcl b hb
     have hbA := mem_aleph1_trans hb he
-    exact mem_trans_aleph1 he (hr _ (hNmM hbA) ((hFm hbA).mpr rfl) α hα1 hαb)
-      (mem_trans_aleph1 he hc' hc)
+    exact mem_aleph1In_trans he (hr _ (hNmM hbA) ((hFm hbA).mpr rfl) α hα1 hαb)
+      (mem_aleph1In_trans he hc' hc)
   · exact fun h ↦ ZFSet.mem_inter.mpr
       ⟨hbase (hsub he) (ZFSet.mem_union.mpr (.inl h)), hsub he h⟩
 

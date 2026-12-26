@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.LindelofCones.Sentences
 public import TopologyByExample.OpenProblems.Resolved.LindelofCones.Basic
 import TopologyByExample.OpenProblems.Resolved.InternalForms.StrongCones
+import TopologyByExample.Forcing.InternalForms.Alephs
 import all TopologyByExample.Forcing.LindelofCones.Sentences
 import all TopologyByExample.OpenProblems.Resolved.LindelofCones.ConesUniv
 
@@ -73,7 +74,7 @@ private def SelectAt (T : Set ZFSet.{u}) (a w Y : ZFSet.{u}) : Prop :=
 private theorem selectAt_def (a w Y : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ SelectAt T (ρ a) (ρ w) (ρ Y)) :=
   .all (.ex ((subset 0 1).toPureFormula.and
-    ((PureFormula.ball (w + 2) (.ex ((finitePart_def 0 (a + 4) (w + 4)).and
+    ((PureFormula.ball (w + 2) (.ex ((PureFormula.finitePart 0 (a + 4) (w + 4)).and
       (ball (a + 4) ((pair_mem 2 0 3).imp (mem 0 1))).toPureFormula))).and
     (ball (a + 2) (bex (w + 3) (ball (w + 4) ((subset 1 0).imp ((pair_mem 0 2 4).imp
       (ball (Y + 5) ((mem 3 0).imp (bex 0 (pair_mem 2 0 5))))))))).toPureFormula)))
@@ -93,7 +94,7 @@ private theorem statement_def :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ Statement T (ρ 0) (ρ 1)) :=
   .ex (((PureFormula.ball 0 ((subset 0 2).toPureFormula.and (PureFormula.hasInjectionIn 0 3))).and
     ((PureFormula.all ((subset 0 2).toPureFormula.imp (.imp
-      (PureFormula.all ((finitePart_def 0 3 4).imp
+      (PureFormula.all ((PureFormula.finitePart 0 3 4).imp
         (bex 2 (ball 1 ((mem 0 1).iff (mem 0 3)))).toPureFormula)) (mem 0 1).toPureFormula))).and
     ((ball 1 (bex 1 (mem 1 0))).toPureFormula.and
     (ball 1 (ball 2 ((eq 1 0).not.imp

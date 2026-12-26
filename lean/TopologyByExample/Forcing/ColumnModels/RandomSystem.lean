@@ -82,7 +82,7 @@ private theorem exists_val_mem (he : IsInjection ZFSet.omega κ e) (heK : e ∈ 
     (hW : ran e ⊆ W) (hg : graph x W ∈ K) :
     ∃ R ∈ K, ∀ n : ℕ, zfNat n ∈ R ↔ n ∈ value c (along x e) := by
   have hB : rndBinSeqs.{u} ∈ K := rndBinSeqs_mem
-  have h2 : zfNat.{u} 2 ∈ K := two_mem
+  have h2 : zfNat.{u} 2 ∈ K := zfNat_two_mem
   refine ⟨ZFSet.sep (Val K (graph x W) e c) ZFSet.omega,
     sep_mem_of_definable (by unfold Val Fol; zfdef) omega_mem, fun n ↦ ?_⟩
   rw [ZFSet.mem_sep, and_iff_right (zfNat_mem_omega n), val_iff he heK hW]
@@ -368,7 +368,7 @@ private theorem exists_sys (hκ : κ ∈ M.carrier) (hs : M.carrier ⊆ N) (hg :
       ∃ L ∈ N, ∃ T ∈ N, Sys M N κ x ν V U O C₀ C₁ C₂ Y L T := by
   have hκN : κ ∈ N := hs hκ
   have hB : rndBinSeqs.{u} ∈ N := rndBinSeqs_mem
-  have h2 : zfNat.{u} 2 ∈ N := two_mem
+  have h2 : zfNat.{u} 2 ∈ N := zfNat_two_mem
   have hEM : E ∈ M.carrier := injs_mem hκ
   have hCM : Cc ∈ M.carrier := codes_mem
   have hE : E ∈ N := hs hEM

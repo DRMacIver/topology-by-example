@@ -31,16 +31,6 @@ def Internal (N : Set ZFSet.{u}) [TransitiveModel N]
   ∃ G ∈ N, ∀ f ∈ omegaFunsIn N, ∀ g ∈ omegaFunsIn N, ∀ x y,
     ReadsReal f x → ReadsReal g y → (pair f g ∈ G ↔ r x y)
 
-/-- A pair belongs to a separated product exactly when the bounded test succeeds. -/
-theorem pair_sep_iff {P : ZFSet.{u} → ZFSet.{u} → Prop} {a b X Y : ZFSet.{u}} :
-    pair a b ∈ pairSep P X Y ↔ a ∈ X ∧ b ∈ Y ∧ P a b := by
-  rw [mem_pairSep]
-  constructor
-  · rintro ⟨a', ha, b', hb, he, hp⟩
-    obtain ⟨rfl, rfl⟩ := pair_inj.mp he
-    exact ⟨ha, hb, hp⟩
-  · exact fun h => ⟨a, h.1, b, h.2.1, rfl, h.2.2⟩
-
 /-- A relation on indices pushed forward along an internal family. -/
 def pushRelation (K T U f g : ZFSet.{u}) : Prop :=
   ∃ i ∈ K, ∃ j ∈ K, pair i j ∈ U ∧ IsSection T i f ∧ IsSection T j g
@@ -64,7 +54,7 @@ theorem internal_of_cover (hK : K ∈ N) (hT : Family N K T) (hU : U ∈ N)
   have hw : omegaFunsIn N ∈ N := omegaFunsIn_mem
   refine ⟨_, TransitiveModel.pairSep_mem (pushRelation_definable hK hT.1 hU) hw hw,
     fun f hf g hg x y hx hy => ?_⟩
-  rw [pair_sep_iff, and_iff_right hf, and_iff_right hg]
+  rw [in_pairSep, and_iff_right hf, and_iff_right hg]
   constructor
   · rintro ⟨i, hi, j, hj, he, hif, hjg⟩
     obtain ⟨x', hx'⟩ := hT.reads hi

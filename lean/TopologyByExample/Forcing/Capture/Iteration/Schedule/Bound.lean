@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Catalog
+import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
 # Any name for a subset of a small domain uses only a bounded prefix
@@ -30,19 +31,13 @@ variable {i j k f p q r A B T E X Y F Z d e w y z t a b : ZFSet.{u}}
 open CapturePatterns CaptureEvents
 open TreePoset (ctbl ctbl_mem mem_ctbl)
 
-/-- Countable sets inject into the first uncountable ordinal. -/
-theorem small_countable (hX : X ∈ V) (hc : IsCountableIn V X) :
-    HasInjectionIn V X (aleph1In V) :=
-  hasInjectionIn_trans hX omega_mem aleph1In_mem hc
-    (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In)
-
 /-- A small family of conditions at full length is bounded in a proper prefix. -/
 theorem pool_bound (C : Plan V) (hκ : C.κ = aleph2In V)
     (hX : X ∈ V) (hsub : X ⊆ C.pool C.κ) (hcnt : HasInjectionIn V X (aleph1In V)) :
     ∃ i ∈ C.κ, ∀ j ∈ C.κ, i ⊆ j → X ⊆ C.pool j := by
   have hc : HasInjectionIn V (support X) (aleph1In V) :=
     hasInjectionIn_dom_sUnion aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In hX hcnt
-      fun _ h ↦ small_countable (dom_mem (trans hX h)) (mem_pool.mp (hsub h)).countable
+      fun _ h ↦ small_of_countable (dom_mem (trans hX h)) (mem_pool.mp (hsub h)).countable
   have hs : support X ⊆ C.κ := by
     intro k hk
     obtain ⟨p, hp, hk⟩ := mem_support.mp hk
@@ -64,7 +59,7 @@ theorem catalog_bound (C : Plan V) (hκ : C.κ = aleph2In V)
   have hc := hasInjectionIn_trans (ran_mem ha) hT aleph1In_mem
     (hasInjectionIn_ran_of_func hT ha hf) hcnt
   have h := hasInjectionIn_sUnion_of_aleph1 (ran_mem ha) hc
-    (fun _ h ↦ small_countable (he h).1 (he h).2.2)
+    (fun _ h ↦ small_of_countable (he h).1 (he h).2.2)
   have hs : ZFSet.sUnion (ran a) ⊆ C.pool C.κ := by
     intro p hp
     obtain ⟨A, hA, hp⟩ := ZFSet.mem_sUnion.mp hp

@@ -43,6 +43,7 @@ namespace TopologyByExample.TrivialGluing
 open OpenProblems.Solutions.OcaTrivial Forcing Forcing.TransitiveModel Forcing.FilterMiller
 open Forcing.Unpredictable Forcing.TrivialInPowerRows Forcing.PPointLimit
 open Forcing.LaverHitting.Successor (stage)
+open TopologyByExample.TrivialAutomorphisms (finite_iff)
 
 section Model
 
@@ -202,7 +203,7 @@ theorem exists_candidates_of_name (hproper : CSIterAllProper M S)
             | exact isName_of_subset (fun _ h ↦ mem_mono hα hξs h) hE'n) (by
       simp only [Function.comp_apply, ρ, hωv hG, hσv, hyv, hzv, hwv, hEv hGK]
       refine ⟨⟨fun n hn ↦ ?_, pair_mem hΦ (hxH hG hGK)⟩, pair_mem hΦ hCr,
-        (eventually_iff_almostEq (A := mapOf (val G f) C) (B := A) fun n ↦ ?_).mpr hCA⟩
+        (finite_iff (A := mapOf (val G f) C) (B := A) fun n ↦ ?_).mpr hCA⟩
       · obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
         refine (en_mem_st (a := n)).trans ⟨fun h ↦ ?_, fun ⟨T, hT, h⟩ ↦ ?_⟩
         · obtain ⟨T, hT, h⟩ := hE.truth _ (hC hG hGK) _ hn h
@@ -235,7 +236,7 @@ theorem exists_candidates_of_name (hproper : CSIterAllProper M S)
   refine ⟨finite_iff_of_inducesOn hΨ hΨL hXH hi (real_rd h11.1),
     finite_iff_of_inducesOn' hΨ hΨL hXH hi (real_rd h12.1) ?_⟩
   rw [← rd_eq_mapOf hΨ h12.2 h7]
-  exact (eventually_iff_almostEq fun n ↦ Iff.rfl).mp h8
+  exact (finite_iff fun n ↦ Iff.rfl).mp h8
 
 end Iteration
 

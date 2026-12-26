@@ -42,8 +42,6 @@ open TransitiveModel
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-private theorem two_mem : zfNat.{u} 2 ∈ M := TransitiveModel.trans omega_mem (zfNat_mem_omega 2)
-
 /-! ### Initial segments -/
 
 /-- The initial segment of `x` of length `n`. -/
@@ -131,7 +129,7 @@ private theorem hasInjectionIn_powerset_omega_cantorRealsIn :
     HasInjectionIn M (powersetIn M ZFSet.omega) (cantorRealsIn M) := by
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
   have h1 : zfNat.{u} 1 ∈ M := TransitiveModel.trans omega_mem (zfNat_mem_omega 1)
-  have h2 : zfNat.{u} 2 ∈ M := two_mem
+  have h2 : zfNat.{u} 2 ∈ M := zfNat_two_mem
   have h01 : (∅ : ZFSet.{u}) ≠ zfNat 1 := fun h ↦ zero_ne_one (zfNat_injective.{u} (a₁ := 0) h)
   let P (A x : ZFSet.{u}) := ∀ n ∈ ZFSet.omega, ZFSet.pair n (zfNat 1) ∈ x ↔ n ∈ A
   have hP : Definable2 M P := by
@@ -341,7 +339,7 @@ private theorem exists_step (h𝒦 : 𝒦 ∈ M)
       ∀ T ∈ 𝒦, ∃ g : ℕ, ∀ k : ℕ, ∀ x ∈ cantorRealsIn M,
         apply S (ZFSet.pair s (zfNat k)) ⊆ x → InTreeBody x T → k < g := by
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
-  have h2 : zfNat.{u} 2 ∈ M := two_mem
+  have h2 : zfNat.{u} 2 ∈ M := zfNat_two_mem
   have hL : cantorRealsIn M ∈ M := cantorRealsIn_mem
   have hB : rndBinSeqs.{u} ∈ M := rndBinSeqs_mem
   have hN := large_mem h𝒦

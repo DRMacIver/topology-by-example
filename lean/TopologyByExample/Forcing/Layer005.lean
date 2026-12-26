@@ -52,24 +52,11 @@ namespace TopologyByExample.Forcing
 open FirstOrder FirstOrder.Language ZFFormula
 open scoped Cardinal
 
-private theorem natToZF_injective' : Function.Injective natToZF.{u} := by
-  intro m n h
-  have hr : (natToZF.{u} m).rank = (natToZF.{u} n).rank := congrArg ZFSet.rank h
-  have hrank : ∀ k : ℕ, (natToZF.{u} k).rank = (k : Ordinal.{u}) := by
-    intro k
-    induction k with
-    | zero => simp [natToZF]
-    | succ k ih =>
-      simp only [natToZF, ZFSet.rank_insert, ih, Order.succ_eq_add_one, Nat.cast_add, Nat.cast_one]
-      exact max_eq_left le_self_add
-  rw [hrank m, hrank n] at hr
-  exact Nat.cast_injective hr
-
 /-- Downward Löwenheim–Skolem for `ZFSet.{u}` in the language `setLang`: there is a countable
 elementary substructure. -/
 theorem exists_countable_elementarySubstructure :
     ∃ S : setLang.ElementarySubstructure ZFSet.{u}, (S : Set ZFSet.{u}).Countable := by
-  have hinf : Infinite ZFSet.{u} := Infinite.of_injective natToZF.{u} natToZF_injective'
+  have hinf : Infinite ZFSet.{u} := Infinite.of_injective natToZF.{u} natToZF_injective
   have h1 : Cardinal.aleph0 ≤ (Cardinal.aleph0 : Cardinal.{0}) := le_rfl
   have h2 : Cardinal.lift.{0} #(∅ : Set ZFSet.{u}) ≤
       Cardinal.lift.{u + 1} (Cardinal.aleph0 : Cardinal.{0}) := by

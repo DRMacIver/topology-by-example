@@ -72,10 +72,10 @@ theorem isApply (f x v : ℕ) :
   · intro h z _
     rw [h, hm]
 
-private def AlephAt (T : Set ZFSet.{u}) (w a : ZFSet.{u}) : Prop :=
+@[expose] def AlephAt (T : Set ZFSet.{u}) (w a : ZFSet.{u}) : Prop :=
   ZFSet.IsOrdinal a ∧ ¬ HasInjectionIn T a w ∧ ∀ b ∈ a, HasInjectionIn T b w
 
-private theorem alephAt (w a : ℕ) :
+theorem alephAt (w a : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ AlephAt T (ρ w) (ρ a)) :=
   (isOrdinal a).toPureFormula.and ((hasInjectionIn a w).not.and
     (PureFormula.ball a (hasInjectionIn 0 (w + 1))))

@@ -17,6 +17,7 @@ import all TopologyByExample.Forcing.PartitionTight.Stage
 import all TopologyByExample.Forcing.PartitionTight.System
 import all TopologyByExample.Forcing.PartitionTight.Ground
 import all TopologyByExample.Forcing.BranchingTower.DenseTower
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Lines whose marks form a branching tower
@@ -245,7 +246,7 @@ private theorem exists_joint {K q E ι α r : ZFSet.{u}} {φ : ℕ → ZFSet.{u}
     refine ⟨{n | _}, mem_reals (P := fun n ↦ ∃ c ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u},
       ZFSet.pair n c ∈ ψ₀ ∧ ZFSet.pair n k ∈ ψ₁ ∧ k ∈ natSet Y ∧ ZFSet.pair c k ∈ K) (by zfdef)
       fun n ↦ Iff.rfl, fun j k ↦ ?_⟩
-    simp only [Set.mem_ofPred_eq, CreatureQSet.exists_nat, CreatureQSet.Width.pair_iff hψ₀,
+    simp only [Set.mem_ofPred_eq, exists_mem_omega, CreatureQSet.Width.pair_iff hψ₀,
       CreatureQSet.Width.pair_iff hψ₁, zfNat_mem_natSet]
     simp
   have hY (j m : ℕ) : ∃ k ∈ {k | Nat.pair j k ∈ Z}, m ≤ k := by

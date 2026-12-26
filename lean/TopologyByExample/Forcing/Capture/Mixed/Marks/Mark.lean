@@ -65,7 +65,7 @@ theorem Condition.insert (h : Condition P A a F) (hα : α ∈ aleph1In V)
   have hv := trans (nodes_mem (V := V)) hd
   refine ⟨⟨fun c hc ↦ ?_, fun c hc e he hce ↦ ?_, fun c hc ↦ ?_,
     α, hα, fun c hc ↦ ?_, fun Z hz ↦ (hr _ hz).insert (h.promise hz) hd hl⟩,
-    insert_mem hv h.marks, fun c hc ↦ ?_, insert_countable hv h.marks h.small,
+    insert_mem hv h.marks, fun c hc ↦ ?_, isCountableIn_insert hv h.marks h.small,
     h.family, h.promises, h.countable⟩
   · rcases ZFSet.mem_insert_iff.mp hc with rfl | hc
     exacts [ht _ (ZFSet.mem_singleton.mpr rfl), h.within _ hc]

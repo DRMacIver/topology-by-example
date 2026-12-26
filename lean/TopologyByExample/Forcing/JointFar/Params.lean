@@ -80,7 +80,7 @@ include S
 theorem jcond_mark (hR : R ∈ E) (hz : z ∈ Z) :
     jcond V k B ∅ ∅ {ZFSet.pair R (ZFSet.pair ∅ z)} ∅ ∈ jconds V E Z k B := by
   have h0 {X : ZFSet.{u}} (hX : X ∈ V) : ∅ ∈ ctbl V X :=
-    (mem_ctbl hX).mpr ⟨empty_mem V, ZFSet.empty_subset _, empty_countable⟩
+    (mem_ctbl hX).mpr ⟨empty_mem V, ZFSet.empty_subset _, isCountableIn_empty⟩
   have hm : ZFSet.pair R (ZFSet.pair ∅ z) ∈ marks V E Z := ZFSet.pair_mem_prod.mpr
     ⟨hR, ZFSet.pair_mem_prod.mpr ⟨h0 aleph1In_mem, hz⟩⟩
   have hmV := trans S.marks_mem hm

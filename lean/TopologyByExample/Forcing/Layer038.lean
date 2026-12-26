@@ -77,7 +77,7 @@ def IterBound (M : Set ZFSet.{u}) [TransitiveModel M] (n : ℕ) : Prop :=
 
 /-- Quantify over cardinals above the reals in slot zero, with ω in slot one. -/
 def aboveContinuumAtF (n : ℕ) : ZFFormula :=
-  .all (.imp (isCardinalF 0) (.imp (.mem 2 0) (.imp (hasInjectionF 1 0)
+  .all (.imp (ZFFormula.isCardInF 0) (.imp (.mem 2 0) (.imp (hasInjectionF 1 0)
     (.imp (.not (hasInjectionF 0 1)) (upperAtF n)))))
 
 private theorem realize_aboveContinuumAtF (n : ℕ) {ρ : ℕ → ZFSet.{u}}
@@ -88,7 +88,7 @@ private theorem realize_aboveContinuumAtF (n : ℕ) {ρ : ℕ → ZFSet.{u}}
   have hr : ρ 0 ∈ M := hR.symm ▸ TransitiveModel.powersetIn_mem TransitiveModel.omega_mem
   rw [aboveContinuumAtF, realize_all, IterBound]
   refine forall_congr' fun κ ↦ imp_congr_right fun hκ ↦ ?_
-  rw [realize_imp, realize_isCardinalF hκ, realize_imp, realize_mem, realize_imp,
+  rw [realize_imp, realize_isCardInF hκ, realize_imp, realize_mem, realize_imp,
     realize_hasInjectionF hT (by simpa using hr) hκ, realize_imp, realize_not,
     realize_hasInjectionF hT hκ (by simpa using hr), realize_upperAtF n hκ (by simpa using hw)]
   simp only [envCons_zero, envCons_succ, hω, hR]

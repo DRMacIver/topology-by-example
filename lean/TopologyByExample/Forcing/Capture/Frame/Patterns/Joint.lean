@@ -27,10 +27,4 @@ namespace TopologyByExample.Forcing.CapturePatterns
 
 export Product (joint mem_joint joint_filter joint_generic second_generic joint_extension)
 
-/-- Genericity over an intermediate extension implies genericity over the ground. -/
-theorem generic_ground {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-    {P : ForcingPoset V} {h : V ⊆ W} {G : Set ZFSet.{u}} (hG : IsGeneric (P.lift h) G) :
-    IsGeneric P G :=
-  hG.of_lift
-
 end TopologyByExample.Forcing.CapturePatterns

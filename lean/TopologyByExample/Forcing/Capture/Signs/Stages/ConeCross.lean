@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.Capture.Signs.Stages.StepColumn
 public import TopologyByExample.Forcing.Capture.Signs.Stages.GoodStations
 public import TopologyByExample.Forcing.Boolean.Elementary.Relations
 public import TopologyByExample.Forcing.NoNewReals.Eval
+import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
 # The signs pass a cone order
@@ -199,7 +200,7 @@ theorem readings_in_model (hk : ForcingModel C.poset θ N) (hN : IsCountableIn M
         (∀ t ∈ S, ∀ i ∈ ZFSet.omega, ∀ y ∈ S, ZFSet.pair (ZFSet.pair t i) y ∈ b → y ∈ T) ∧
         ∀ t ∈ S, ∀ i ∈ ZFSet.omega, ∀ y ∈ S, ZFSet.pair (ZFSet.pair t i) y ∈ v →
           ∃ p ∈ g, ∀ z ∈ p, ZFSet.pair (ZFSet.pair (ZFSet.pair t z) i) y ∈ b := by
-      elem_witness [pure_left, pure_twice]
+      elem_witness [rnd_pureDelta0_pairPairMem, pure_twice]
       refine ⟨d, hK.down (hK.member hBK) hb.mem, hb.mem, hD ▸ hb.func, ?_, ?_, ?_⟩
       · intro t ht i hi j hj y _ h₁ h₂
         obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
@@ -220,7 +221,7 @@ theorem readings_in_model (hk : ForcingModel C.poset θ N) (hN : IsCountableIn M
       (hbA.at_iff ht (zfNat_mem_omega i)).mpr rfl
     refine ⟨b, hdown hbK hb hB, ⟨hbA, fun t ht i j he ↦ ?_, fun t ht i ↦
       hpool t ht _ (zfNat_mem_omega i) _ (hbA.seq_mem ht i) (hat t ht i)⟩, fun t ht i ↦ ?_⟩
-    · exact PartitionForcing.zfNat_injective (hinj t ht _ (zfNat_mem_omega i) _
+    · exact zfNat_injective (hinj t ht _ (zfNat_mem_omega i) _
         (zfNat_mem_omega j) _ (hbA.seq_mem ht i) (hat t ht i) (he ▸ hat t ht j))
     have hh := hev.mpr (hread t ht _ (zfNat_mem_omega i) _ (hv.seq_mem ht i)
       ((hv.at_iff ht (zfNat_mem_omega i)).mpr rfl))
@@ -231,7 +232,7 @@ theorem readings_in_model (hk : ForcingModel C.poset θ N) (hN : IsCountableIn M
   have hex : ∃ e ∈ genericSubmodel C.poset N G, e ∈ tests M.carrier X S ∧
       ∀ t ∈ S, ∀ y ∈ S, ∃ p ∈ g, ∀ z ∈ p,
         (ZFSet.pair (ZFSet.pair t z) y ∈ e ↔ ZFSet.pair t y ∈ E) := by
-    elem_witness [pure_left]
+    elem_witness [rnd_pureDelta0_pairPairMem]
     exact ⟨d, hK.down (hK.member hBK) hd, hd, fun t ht y hy ↦ hev.mp (hr t ht y hy)⟩
   obtain ⟨e, heK, he, hr⟩ := hex
   exact ⟨e, hdown heK he hB, he, fun t ht y hy ↦ hev.mpr (hr t ht y hy)⟩

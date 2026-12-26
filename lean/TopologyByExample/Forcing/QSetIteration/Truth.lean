@@ -33,7 +33,7 @@ generic filter, the values of some names, and some ground-model parameters. -/
     (names consts : List ZFSet.{u}) : ℕ → ZFSet.{u} :=
   envCons z (envCons (ZFSet.sep (· ∈ G) P) (envOfList (names.map (val G) ++ consts)))
 
-private theorem val_comp_envOfList (G : Set ZFSet.{u}) (l : List ZFSet.{u}) :
+theorem val_comp_envOfList (G : Set ZFSet.{u}) (l : List ZFSet.{u}) :
     val G ∘ envOfList l = envOfList (l.map (val G)) := by
   induction l with
   | nil => funext i; exact val_empty G

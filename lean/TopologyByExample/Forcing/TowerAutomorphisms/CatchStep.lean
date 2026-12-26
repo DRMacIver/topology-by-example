@@ -67,19 +67,6 @@ private theorem exists_larger_aleph1 {M : Set ZFSet.{u}} [TransitiveModel M] {γ
       ZFSet.mem_singleton.mp hx))
   exact ⟨δ, hδ, h γ (ZFSet.mem_singleton.mpr rfl)⟩
 
-/-- An uncountable set of countable ordinals is unbounded. -/
-private theorem unbounded_of_uncountable {M : Set ZFSet.{u}} [TransitiveModel M] {A : ZFSet.{u}}
-    (hA : A ∈ M) (hAs : A ⊆ aleph1In M) (hAu : ¬ IsCountableIn M A) :
-    ∀ γ ∈ aleph1In M, ∃ δ ∈ A, γ ∈ δ := by
-  by_contra! h
-  obtain ⟨γ, hγ, h⟩ := h
-  have ho := isOrdinal_aleph1In (M := M)
-  obtain ⟨γ', hs, hγ'⟩ := exists_larger_aleph1 hγ
-  refine hAu (isCountableIn_of_subset hA (trans aleph1In_mem hs) (fun δ hδ ↦ ?_)
-    (isCountableIn_of_mem_aleph1In hs))
-  rcases (ho.mem (hAs hδ)).mem_trichotomous (ho.mem hγ) with h' | h' | h'
-  exacts [(ho.mem hs).isTransitive _ hγ' h', h' ▸ hγ', (h δ hδ h').elim]
-
 section
 
 variable (ok : D.Ok N.carrier) (hF : D.Full N.carrier) (ht : IsTower D B)
@@ -190,7 +177,7 @@ private theorem exists_covers_or_bounds (hT : T ∈ N.carrier)
       ∃ q ∈ A, ∃ y ∈ Z, ZFSet.pair q (ZFSet.pair ξ y) ∈ T := by
     have hS : ZFSet.sep (fun δ ↦ ∃ q ∈ A, ZFSet.pair δ q ∈ s) (aleph1In N.carrier) ∈ N.carrier :=
       sep_mem_of_definable (by zfdef) hW
-    obtain ⟨δ, hδ, hγδ⟩ := unbounded_of_uncountable hS ZFSet.sep_subset (fun hc ↦ hAu <|
+    obtain ⟨δ, hδ, hγδ⟩ := unbounded_of_uncountable_aleph1 hS ZFSet.sep_subset (fun hc ↦ hAu <|
       isCountableIn_of_injective (R := fun δ q ↦ ZFSet.pair δ q ∈ s) hA hS hc (by zfdef)
         (fun q hq ↦ by
           obtain ⟨δ, h⟩ := mem_ran.mp (hAs hq)

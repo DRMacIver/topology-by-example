@@ -27,7 +27,6 @@ universe u
 namespace TopologyByExample.Forcing.CaptureLocate
 
 open TransitiveModel CaptureVertices CaptureTraces CaptureEvents CaptureRank CaptureStart
-open CapturePatterns (generic_ground)
 
 variable {M : CTM.{u}} {P Q : ForcingPoset M.carrier} {H : Set ZFSet.{u}}
   {A T X m l μ f : ZFSet.{u}}
@@ -86,8 +85,8 @@ theorem possible_disjoint_portions {a : ZFSet.{u} → ZFSet.{u}} (hh : IsGeneric
       intro G hg α hα β hβ x htx
       rw [hs.aleph1] at hα hβ
       rw [tuples_ext hs.sub hx hm] at htx
-      rw [h _ hα, h _ hβ, heq _ hα, heq _ hβ, happens_portion (generic_ground hg).toIsFilter htx,
-        happens_portion (generic_ground hg).toIsFilter htx]
+      rw [h _ hα, h _ hβ, heq _ hα, heq _ hβ, happens_portion (IsGeneric.of_lift hg).toIsFilter htx,
+        happens_portion (IsGeneric.of_lift hg).toIsFilter htx]
       exact hj _ (swap_joint hh hg) _ hα _ hβ _ htx)
   refine ⟨_, hβ, fun α hα hle ↦ ?_⟩
   have ha := hthin _ hα hle

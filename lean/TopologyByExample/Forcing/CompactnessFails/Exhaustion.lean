@@ -13,6 +13,7 @@ import all TopologyByExample.Forcing.PartitionTight.Ground
 import all TopologyByExample.Forcing.PartitionTight.Stage
 import all TopologyByExample.Forcing.PartitionTight.System
 import all TopologyByExample.Forcing.BoundedQSet.Ground
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # A partition from an exhaustion of the reals
@@ -295,7 +296,7 @@ private theorem exists_stages (hL : IsExhaustion V L D h) :
       ∃ β ∈ α, ZFSet.pair α (ZFSet.pair (zfNat j.unpair.1) β) ∈ E ∧
         InRow (U β) 1 j.unpair.2 s := by
     have h := hc₀ α hα _ (zfNat_mem_omega (Nat.pair 0 (Nat.pair j s)))
-    simp only [CreatureQSet.exists_nat, comps_iff hφ, zfNat_mem_natSet, comps] at h
+    simp only [exists_mem_omega, comps_iff hφ, zfNat_mem_natSet, comps] at h
     refine h.trans ?_
     simp only [Nat.unpair_pair, true_and, exists_and_left, exists_eq_left]
     refine exists_congr fun β ↦ and_congr_right fun hβ ↦ and_congr_right fun _ ↦ ?_
@@ -308,14 +309,14 @@ private theorem exists_stages (hL : IsExhaustion V L D h) :
   have hrow₁ {α} (hα : α ∈ aleph1In V) (k j s : ℕ) : InRow (G α) k j s ↔
       InRow (G₀ α) k j s ∨ k = 1 ∧ s = h (γ α) j := by
     have h := hc α hα _ (zfNat_mem_omega (Nat.pair k (Nat.pair j s)))
-    simp only [CreatureQSet.exists_nat, comps_iff hφ, zfNat_mem_natSet, comps] at h
+    simp only [exists_mem_omega, comps_iff hφ, zfNat_mem_natSet, comps] at h
     refine h.trans (or_congr Iff.rfl ?_)
     simp only [Nat.unpair_pair, exists_eq_left, hL.graph _ (hγ α hα)]
     exact and_congr eq_comm Iff.rfl
   have hno₀ {α} (hα : α ∈ aleph1In V) (j s : ℕ) : ¬ InRow (G₀ α) 1 j s := by
     intro h'
     have h := hc₀ α hα _ (zfNat_mem_omega (Nat.pair 1 (Nat.pair j s)))
-    simp only [CreatureQSet.exists_nat, comps_iff hφ, zfNat_mem_natSet, comps] at h
+    simp only [exists_mem_omega, comps_iff hφ, zfNat_mem_natSet, comps] at h
     simpa using (h.mp h').1
   have hsets {α} (hα : α ∈ aleph1In V) : setsOf (G α) = setsOf (G₀ α) := by
     funext j

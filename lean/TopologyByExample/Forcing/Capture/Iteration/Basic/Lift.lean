@@ -113,7 +113,7 @@ variable {M N : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {f i j : ZFSet.
 /-- A generic filter over the larger model is one over the smaller model. -/
 theorem generic_of_lift (hG : IsGeneric (I.lift h).poset G) : IsGeneric I.poset G := by
   rw [I.poset_lift h] at hG
-  exact generic_ground hG
+  exact IsGeneric.of_lift hG
 
 variable (hc : HasCCC N.carrier (I.lift h).poset) (hG : IsGeneric (I.lift h).poset G)
   (hG' : IsGeneric I.poset G)

@@ -1755,7 +1755,7 @@ theorem cohenPoset_aleph2_cardinal_axioms (M : CTM.{u}) (hGCH : GCHIn M.carrier)
 /-! ### Section 4: Tower Preservation under `Add(ω, κ)` and `¬ (𝔱 = 𝔠)` -/
 
 /-- Helper: `cohenPoset M I hIM` is countable in `M` whenever `I ∈ M` is countable in `M`. -/
-private theorem isCountableIn_cohenPoset_of_isCountableIn {I : ZFSet.{u}}
+theorem isCountableIn_cohenPoset_of_isCountableIn {I : ZFSet.{u}}
     (hIM : I ∈ M) (hICnt : IsCountableIn M I) :
     IsCountableIn M (cohenPoset M I hIM).P := by
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
@@ -1950,7 +1950,7 @@ private theorem isCountableIn_cohenPoset_of_isCountableIn {I : ZFSet.{u}}
 /-- Helper: given a `poset`-name `τ` for an infinite subset of `ω` in `Add(ω, κ)`, the set of
 coordinates `I ⊆ κ` mentioned by a nice-antichain map `F : ω → antichainsIn M poset` is countable
 in `M`. -/
-private theorem cohenPoset_nice_support_countable {κ F : ZFSet.{u}} (hκM : κ ∈ M)
+theorem cohenPoset_nice_support_countable {κ F : ZFSet.{u}} (hκM : κ ∈ M)
     (hFFuns : F ∈ TransitiveModel.funsIn M ZFSet.omega.{u} (antichainsIn M (cohenPoset M κ hκM))) :
     let I := ZFSet.sep (fun α => ∃ n ∈ ZFSet.omega.{u}, ∃ p ∈ apply F n,
       ∃ m ∈ ZFSet.omega.{u}, ∃ b ∈ zfNat.{u} 2, ZFSet.pair (ZFSet.pair α m) b ∈ p) κ

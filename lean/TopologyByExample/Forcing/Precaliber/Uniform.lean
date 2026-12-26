@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Precaliber.Complex
 public import TopologyByExample.Forcing.Precaliber.Core
 import TopologyByExample.Forcing.Sacks.Luzin
 import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.PartitionForcing.Width
 
 /-!
 # Two applications of homogeneous sets in a transitive model
@@ -34,6 +35,7 @@ universe u
 namespace TopologyByExample.CccPrecaliber
 
 open Forcing Forcing.TransitiveModel Forcing.FilterMiller
+open TopologyByExample.Forcing.PartitionForcing (definable_hasInjectionIn)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -113,7 +115,7 @@ theorem exists_uniform (hM : ¬ ExistsCccComplexIn M) {E : ZFSet.{u}} (hE : E �
     (∀ n ∈ (ZFSet.omega : ZFSet.{u}), de ℕ n = i + 1 + 1 → HasInjectionIn M n S) ∧
     ∀ x ∈ S, ∀ y ∈ S, ¬ x = y → ∃ m, m < k ∧ ¬ (m ∈ R x ↔ m ∈ R y)) →
       ∃ v, Nat.pair i v < k ∧ ∀ β ∈ F, Nat.pair i v ∈ R β
-  have hGood : Definable1 M Good := by tvdef [hRm, definable2_hasInjectionIn]
+  have hGood : Definable1 M Good := by tvdef [hRm, definable_hasInjectionIn]
   have good_iff {F : ZFSet.{u}} (hF : F ∈ b3FinSubsetsIn M E) :
       Good F ↔ TraceGood R (fset F) := by
     have hFf := finite_of_mem_fin hE hF
@@ -143,7 +145,7 @@ theorem exists_uniform (hM : ¬ ExistsCccComplexIn M) {E : ZFSet.{u}} (hE : E �
     (∀ β ∈ F, ∃ t, t ∈ fs c ∧ ∀ m, m ∈ fs t ↔ m < n ∧ m ∈ R β) ∧
     ∀ t, t ∈ fs c → ∃ β ∈ F, ∀ m, m ∈ fs t ↔ m < n ∧ m ∈ R β
   have hQ : Definable2 M (fun F N ↦ Q F (de ℕ N)) := by
-    tvdef [hRm, definable2_hasInjectionIn]
+    tvdef [hRm, definable_hasInjectionIn]
   obtain ⟨X, hX, hXE, hXu, hXg⟩ := exists_homogeneous hM hE hEu hGood
     (fun F hF G hG hFG h ↦ (good_iff hF).mpr (((good_iff hG).mp h).mono fun x hx ↦
       (mem_fset_fin hE hG).mpr (hFG ((mem_fset_fin hE hF).mp hx))))

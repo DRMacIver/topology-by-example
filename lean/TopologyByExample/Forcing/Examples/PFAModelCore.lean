@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Examples.KappaCCPreservation
 public import TopologyByExample.Forcing.Examples.PFADefs
 import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 import TopologyByExample.Forcing.Examples.OCADefs
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # Laver-Guided Countable-Support Iteration and Ultrapower Reflection for `PFA`
@@ -1002,11 +1003,6 @@ theorem pfaStageQle_def {M : Set ZFSet.{u}} [TransitiveModel M]
         exact ⟨hR'.1, QP', ρ 3, Qone', hR'.2.1, hR'.2.2⟩
       · exact hEq
 
-theorem forcingPoset_ext {M : Set ZFSet.{u}} [TransitiveModel M]
-    {P Q : ForcingPoset M} (hP : P.P = Q.P) (hLe : P.le = Q.le) (hOne : P.one = Q.one) :
-    P = Q := by
-  cases P; cases Q; simp only at hP hLe hOne; subst hP; subst hLe; subst hOne; rfl
-
 /-- The Laver-guided countable-support iteration specification `pfaIterSpec M κ f : CSIterSpec M κ`,
 defined uniformly for ANY `CTM` `M`, ordinal `κ ∈ M`, and parameter `f ∈ M`. -/
 def pfaIterSpec (M : CTM.{u}) {κ f : ZFSet.{u}}
@@ -1057,7 +1053,7 @@ def pfaIterSpec (M : CTM.{u}) {κ f : ZFSet.{u}}
       obtain ⟨h1, h2, h3⟩ := triple_components_mem hfM hMem
       have hEqs := pfaStageGood_eq hfFn hMem ⟨P.P_mem, P.le_mem, hRaw, hN1, hN2, hN3, hF⟩
       have hPEq : mkForcingPosetOfRaw P.P_mem P.le_mem (TransitiveModel.empty_mem M.carrier) hRaw =
-          P := forcingPoset_ext rfl rfl hOne.symm
+          P := ForcingPoset.ext_fields rfl rfl hOne.symm
       have hF' : Forces P (ZFFormula.isProperPosetF 0 1 2) ∅
           (envCons QP (envCons Qle (envCons Qone (fun _ => ∅)))) := hPEq ▸ hF
       let Q : ForcedPosetData M P := {
@@ -1125,7 +1121,7 @@ theorem pfaIterSpec_allProper (M : CTM.{u}) {κ f : ZFSet.{u}}
     obtain ⟨h1, h2, h3⟩ := triple_components_mem hfM hMem
     have hEqs := pfaStageGood_eq hfFn hMem ⟨Pβ.P_mem, Pβ.le_mem, hRaw, hN1, hN2, hN3, hF⟩
     have hPEq : mkForcingPosetOfRaw Pβ.P_mem Pβ.le_mem (TransitiveModel.empty_mem M.carrier) hRaw =
-        Pβ := forcingPoset_ext rfl rfl rfl
+        Pβ := ForcingPoset.ext_fields rfl rfl rfl
     have hF' : Forces Pβ (ZFFormula.isProperPosetF 0 1 2) ∅
         (envCons QP (envCons Qle (envCons Qone (fun _ => ∅)))) := hPEq ▸ hF
     let ρN := envCons QP (envCons Qle (envCons Qone (fun _ => ∅)))
@@ -1147,7 +1143,7 @@ theorem pfaIterSpec_allProper (M : CTM.{u}) {κ f : ZFSet.{u}}
         rw [Q.eval_le hG, csIterStageQ_Qle]; exact congrArg (val G) hEqs.2.1
       have hO : (Q.eval hG).one = val G Qone := by
         rw [Q.eval_one hG, csIterStageQ_Qone]; exact congrArg (val G) hEqs.2.2.1
-      exact forcingPoset_ext hP hL hO
+      exact ForcingPoset.ext_fields hP hL hO
     rwa [hQEq]
   · have hEqs := pfaStageNotGood_eq hGood
     refine isProperIn_of_hasCCC (Q.eval hG) fun A hAM hAAnti => ?_
@@ -2625,7 +2621,7 @@ theorem mixProperPosetNames (M : CTM.{u}) (poset : ForcingPoset M.carrier)
     refine ⟨hRawQ, ?_⟩
     have hQEq : mkForcingPosetOfRaw (by simpa [ρ, hValP] using Q.P_mem)
         (by simpa [ρ, hValLe] using Q.le_mem) (by simpa [ρ, hValOne] using Q.one_mem) hRawQ = Q :=
-      forcingPoset_ext hValP hValLe hValOne
+      ForcingPoset.ext_fields hValP hValLe hValOne
     rw [hQEq]; exact hProper
   obtain ⟨p₀, hp₀G, hp₀F⟩ := (truth_lemma hG (ZFFormula.isProperPosetF 0 1 2) hρM hρN).mp hRealG
   have hp₀P : p₀ ∈ poset.P := hG.subset hp₀G
@@ -2644,7 +2640,7 @@ theorem mixProperPosetNames (M : CTM.{u}) (poset : ForcingPoset M.carrier)
     ⟨h0P, poset.le_subset, poset.le_refl, fun _ _ _ _ _ _ h1 h2 => poset.le_trans h1 h2,
      hOne ▸ poset.le_one⟩
   have hPEq : mkForcingPosetOfRaw poset.P_mem poset.le_mem (TransitiveModel.empty_mem M.carrier)
-      hRawP = poset := forcingPoset_ext rfl rfl hOne.symm
+      hRawP = poset := ForcingPoset.ext_fields rfl rfl hOne.symm
   refine ⟨QP', Qle', Qone', hQP'M, hQle'M, hQone'M,
     ⟨poset.P_mem, poset.le_mem, hRawP, hQP'N, hQle'N, hQone'N, ?_⟩,
     (val_mixTwo_of_mem poset hG hp₀G).trans hValP,
@@ -2703,7 +2699,7 @@ theorem mixProperPosetNames (M : CTM.{u}) (poset : ForcingPoset M.carrier)
 
 /-! #### Part 4B.3: Ultrapower Extension Closure (`H(λ^+)^{M[G']} ⊆ N_U[G']`) -/
 
-private theorem check_inj_pfa {one x y : ZFSet.{u}} (h : check one x = check one y) : x = y := by
+theorem check_inj_pfa {one x y : ZFSet.{u}} (h : check one x = check one y) : x = y := by
   have h1 := val_check (G := ({one} : Set ZFSet.{u})) (Set.mem_singleton one) x
   have h2 := val_check (G := ({one} : Set ZFSet.{u})) (Set.mem_singleton one) y
   rw [← h1, h, h2]
@@ -3020,19 +3016,6 @@ private theorem definable3_relCollapseStep {N : Set ZFSet.{u}} [TransitiveModel 
       fun ⟨a, haS, z, hzP, hE, h1, h2, h3⟩ =>
         ⟨hE ▸ ZFSet.pair_mem_prod.mpr ⟨haS, hzP⟩, a, haS, z, hzP, hE, h1, h2, h3⟩⟩
 
-theorem val_rank_le (G : Set ZFSet.{u}) : ∀ τ : ZFSet.{u}, (val G τ).rank ≤ τ.rank := by
-  intro τ
-  induction τ using (InvImage.wf ZFSet.rank wellFounded_lt).induction with
-  | h τ ih =>
-    rw [ZFSet.rank_le_iff]
-    intro y hy
-    obtain ⟨σ, p, hσp, _, rfl⟩ := mem_val.mp hy
-    have hστ : σ.rank < τ.rank :=
-      (ZFSet.rank_lt_of_mem (ZFSet.mem_singleton.mpr rfl : σ ∈ ({σ} : ZFSet.{u}))).trans
-        ((ZFSet.rank_lt_of_mem (ZFSet.mem_insert {σ} { {σ, p} } : {σ} ∈ ZFSet.pair σ p)).trans
-          (ZFSet.rank_lt_of_mem hσp))
-    exact lt_of_le_of_lt (ih σ hστ) hστ
-
 private theorem relCollapse_mem_of_iso {N : Set ZFSet.{u}} [TransitiveModel N]
     {T S₀ E ι lam : ZFSet.{u}} (hTTrans : T.IsTransitive)
     (hS₀N : S₀ ∈ N) (hEN : E ∈ N) (hιInj : IsInjection T lam ι) (hS₀Eq : S₀ = ran ι)
@@ -3267,7 +3250,7 @@ theorem mem_ultrapower_extension_of_hasInjectionIn_tc (M : CTM.{u})
   have hRkNG : ∀ y ∈ T, y.rank.toZFSet ∈ NG := fun y hyT => by
     obtain ⟨τy, hτyM, _, hValy⟩ := TransitiveModel.trans (M := MG) hTMG hyT
     have hyRkM : y.rank.toZFSet ∈ M.carrier := by
-      rcases lt_or_eq_of_le (hValy ▸ val_rank_le G' τy) with hlt | hEq
+      rcases lt_or_eq_of_le (hValy ▸ rank_val_le G' τy) with hlt | hEq
       · exact TransitiveModel.trans (rank_toZFSet_mem hτyM)
           (Ordinal.mem_toZFSet_iff.mpr ⟨y.rank, hlt, rfl⟩)
       · rw [hEq]; exact rank_toZFSet_mem hτyM
@@ -3387,33 +3370,6 @@ theorem hasInjectionIn_of_subset_val_image (M : CTM.{u}) (poset : ForcingPoset M
           σ, hσS, val G σ, hyY, rfl, Or.inl ((hevMem _).mpr ⟨σ, hσS, rfl⟩)⟩⟩
     exact hasInjectionIn_of_hasSurjectionIn hYMG hSMG hSurj
 
-private theorem tc_val_subset_image {P : ZFSet.{u}} (G : Set ZFSet.{u}) :
-    ∀ τ : ZFSet.{u}, IsName P τ →
-      ∀ y ∈ tc (val G τ), ∃ σ ∈ tc τ, IsName P σ ∧ val G σ = y := by
-  intro τ
-  induction τ using (InvImage.wf ZFSet.rank wellFounded_lt).induction with
-  | h τ ih =>
-    intro hτN y hy
-    have hSub : ∀ w ∈ tc (val G τ), ∃ σ ∈ tc τ, IsName P σ ∧ val G σ = w := by
-      let A := ZFSet.sep (fun w => ∃ σ ∈ tc τ, IsName P σ ∧ val G σ = w) (tc (val G τ))
-      have hSubA : val G τ ⊆ A := fun w hw => by
-        obtain ⟨σ, p, hσp, _, rfl⟩ := mem_val.mp hw
-        obtain ⟨σ', p', hEq, _, hσN⟩ := (isName_iff.mp hτN) _ hσp
-        obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq
-        have hσTc : σ ∈ tc τ :=
-          isTransitive_tc τ _ (isTransitive_tc τ _ (subset_tc τ hσp)
-            (ZFSet.mem_insert {σ} { {σ, p} })) (ZFSet.mem_singleton.mpr rfl)
-        exact ZFSet.mem_sep.mpr ⟨subset_tc _ hw, σ, hσTc, hσN, rfl⟩
-      have hATrans : A.IsTransitive := fun w hw u huw => by
-        obtain ⟨hwTc, σ, hσTc, hσN, rfl⟩ := ZFSet.mem_sep.mp hw
-        have huTc : u ∈ tc (val G σ) := subset_tc _ huw
-        obtain ⟨ρ, hρTc, hρN, rfl⟩ := ih σ (rank_lt_of_mem_tc hσTc) hσN u huTc
-        have hρTau : ρ ∈ tc τ := tc_subset_of_isTransitive (isTransitive_tc τ σ hσTc)
-          (isTransitive_tc τ) hρTc
-        exact ZFSet.mem_sep.mpr ⟨isTransitive_tc _ _ hwTc huw, ρ, hρTau, hρN, rfl⟩
-      exact fun w hw => (ZFSet.mem_sep.mp (tc_subset_of_isTransitive hSubA hATrans hw)).2
-    exact hSub y hy
-
 /-- **Full `H(λ^+)` Closure of the Ultrapower Extension**: if `poset` has `κ`-cc, `λ ≥ κ` is a
 cardinal in `M`, and `poset.P, poset.le ∈ H(λ^+)^M`, then
 `heredCardLtIn M[G'] (cardSuccIn M[G'] lam) ⊆ N_U[G']`! -/
@@ -3498,7 +3454,7 @@ theorem val_and_powerset_mem_heredCardLtIn (M : CTM.{u}) (poset : ForcingPoset M
   have hθMG := cardSuccIn_mem (M := MG) hlamMG
   obtain ⟨hθRegMG, hWθMG⟩ := isRegularCardinalIn_cardSuccIn hlamMG hlamCardMG hWlam
   have hlamθMG : lam ∈ cardSuccIn MG lam := mem_cardSuccIn_of_isOrdinal hlamMG hlamCardMG.1
-  -- 1. `val G' QP' ∈ H(λ^+)^{M[G']}` via `tc_val_subset_image` on `Stc`.
+  -- 1. `val G' QP' ∈ H(λ^+)^{M[G']}` via `mem_tc_val_exists_mem_tc` on `Stc`.
   let Stc := ZFSet.sep (IsName poset.P) (tc QP')
   have hStcM : Stc ∈ M.carrier := by
     have hD : Definable1 M.carrier (IsName poset.P) :=
@@ -3512,7 +3468,7 @@ theorem val_and_powerset_mem_heredCardLtIn (M : CTM.{u}) (poset : ForcingPoset M
     have h1 : HasInjectionIn MG (tc (val G' QP')) Stc :=
       hasInjectionIn_of_subset_val_image M poset hG' hStcM (fun σ hσ => (ZFSet.mem_sep.mp hσ).2)
         (tc_mem hValMG) (fun y hy =>
-          let ⟨σ, hσTc, hσN, hEq⟩ := tc_val_subset_image G' QP' hQP'N y hy
+          let ⟨σ, hσTc, hσN, hEq⟩ := mem_tc_val_exists_mem_tc hQP'N y hy
           ⟨σ, ZFSet.mem_sep.mpr ⟨hσTc, hσN⟩, hEq⟩)
     obtain ⟨f, hfM, hfI⟩ := hasInjectionIn_trans hStcM (tc_mem hQP'M) hlamM
       (hasInjectionIn_of_subset hStcM ZFSet.sep_subset) hTcQP'Lam
@@ -3647,7 +3603,7 @@ theorem isProperIn_ultrapower_transfer (M : CTM.{u}) (poset : ForcingPoset M.car
   intro G' hG'_N h0G'
   have hPosetN_eq : posetN = ⟨poset.P, poset.le, poset.one, hPN, hLeN,
       TransitiveModel.trans hPN poset.one_mem_P, poset.one_mem_P, poset.le_subset,
-      poset.le_refl, poset.le_trans, poset.le_one⟩ := forcingPoset_ext rfl rfl hOne.symm
+      poset.le_refl, poset.le_trans, poset.le_one⟩ := ForcingPoset.ext_fields rfl rfl hOne.symm
   have hG'_N' : IsGeneric
       (⟨poset.P, poset.le, poset.one, hPN, hLeN, TransitiveModel.trans hPN poset.one_mem_P,
         poset.one_mem_P, poset.le_subset, poset.le_refl, poset.le_trans, poset.le_one⟩ :
@@ -3663,7 +3619,7 @@ theorem isProperIn_ultrapower_transfer (M : CTM.{u}) (poset : ForcingPoset M.car
     exact ⟨τ, ultrapowerCarrier_subset hSC.1 hSC.2.1 hlamM hU hτN, hτName, hEq⟩
   -- Pull properness in `MG` from `hForcM`:
   have hPosetM_eq : mkForcingPosetOfRaw hPM hLeM (TransitiveModel.empty_mem M.carrier) hRawP =
-      poset := forcingPoset_ext rfl rfl hOne.symm
+      poset := ForcingPoset.ext_fields rfl rfl hOne.symm
   have hRealMG : Realize MG (ZFFormula.isProperPosetF 0 1 2) (val G' ∘ ρ) :=
     (truth_lemma hG'_M (ZFFormula.isProperPosetF 0 1 2) hρM hρName).mpr
       ⟨∅, h0G', hPosetM_eq ▸ hForcM⟩
@@ -5338,7 +5294,7 @@ theorem pfa_reflection_lemma (M : CTM.{u}) {κ f : ZFSet.{u}}
         TransitiveModel.trans (M := N_U.carrier)
           (heredCardLtIn_subset_ultrapower hκM hWκ hκReg.1 hlamM hlamCard.1 hU _ hPH) Pκ.one_mem_P,
         Pκ.one_mem_P, Pκ.le_subset, Pκ.le_refl, Pκ.le_trans, Pκ.le_one⟩ :=
-      forcingPoset_ext hStageκP hStageκLe rfl
+      ForcingPoset.ext_fields hStageκP hStageκLe rfl
     have hG_κN' : IsGeneric _ G_κ := hQN_eq_poset ▸ hG_κN
     have hSubNG : ∀ x ∈ heredCardLtIn MG (cardSuccIn MG lam),
         x ∈ (N_U.extend PκN hG_κN).carrier := fun x hxH => by

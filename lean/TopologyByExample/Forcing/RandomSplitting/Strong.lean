@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.IndependentSplitting.Extension
 import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.MixedIteration.Basic
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # A uniform covering property
@@ -35,6 +36,7 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel CccPrecaliber
+open TopologyByExample.Forcing (mem_aleph1In_trans)
 
 /-- The ordinals `γ` above `α` with a value of `r` in the set with number `k`. -/
 noncomputable def cell (O B r U k α : ZFSet.{u}) : ZFSet.{u} :=
@@ -185,7 +187,7 @@ theorem IsGenExt.uniformAt_of_supports (hX : IsGenExt N N' P R H) (hs : HasSuppo
     obtain ⟨δ, hδ, hαδ, ρ, hρ, h1, h2⟩ := huni hα
     obtain ⟨s, hs', h3, h4⟩ := hs.exists_amalg hX hf hq (Set.finite_singleton δ) fun γ hγ ↦
       (Set.mem_singleton_iff.mp hγ).symm ▸ ⟨hδ, fun η hη ↦
-        mem_trans_aleph1 (hf.stat.1 hδ) (hb η hη) hαδ⟩
+        mem_aleph1In_trans (hf.stat.1 hδ) (hb η hη) hαδ⟩
     exact ⟨s, hs', h3, δ, hδ, ρ, hρ, h1, hT.mono _ (hf.apply_mem δ hδ) s hs' _ (h4 δ rfl)
       (hgm h1).2.2, h2⟩
   have hS1 := hX.aleph1_eq
@@ -210,12 +212,12 @@ theorem IsGenExt.uniformAt_of_supports (hX : IsGenExt N N' P R H) (hs : HasSuppo
     have hAm {γ : ZFSet.{u}} (hγ : γ ∈ A) := mem_cell.mp (hAc hγ)
     obtain ⟨s, hs', h4, h5⟩ := hs.exists_amalg hX hf hq (finite_of_mem_fin hO hA) fun γ hγ ↦ by
       obtain ⟨h5, h6, ρ', -, -, h7⟩ := hAm hγ
-      exact ⟨(hgm h7).1, fun η hη ↦ mem_trans_aleph1 h5 (mem_trans_aleph1 hα₁ (hb η hη)
+      exact ⟨(hgm h7).1, fun η hη ↦ mem_aleph1In_trans h5 (mem_aleph1In_trans hα₁ (hb η hη)
         (hb₁ α' (.inr rfl))) h6⟩
     refine ⟨s, hs', h4, A, hA, fun γ hγ ↦ ?_, h3⟩
     obtain ⟨h6, h7, ρ', h8, h9, h10⟩ := hAm hγ
     obtain ⟨h11, -, h12⟩ := hgm h10
-    exact ⟨mem_trans_aleph1 h6 (hb₁ α (.inl rfl)) h7, ρ', h8, h9,
+    exact ⟨mem_aleph1In_trans h6 (hb₁ α (.inl rfl)) h7, ρ', h8, h9,
       hT.mono _ (hf.apply_mem γ h11) s hs' _ (h5 γ hγ) h12⟩
   · obtain ⟨h5, ρ', h6, h7, h8⟩ := h3 γ hγ
     have h9 := fin_subset hO hA hγ

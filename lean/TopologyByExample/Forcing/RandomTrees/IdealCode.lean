@@ -10,6 +10,7 @@ import TopologyByExample.Forcing.FanGuessing.GuessTable
 import TopologyByExample.Forcing.OCAZFC.Books
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SmallSplitting.Coherent
+import TopologyByExample.Forcing.IndependentSplitting.Cohen
 
 /-!
 # Codes for bounded subsets of `ω₁`
@@ -34,6 +35,7 @@ universe u
 namespace TopologyByExample.Forcing.RandomTrees
 
 open TransitiveModel FilterMiller
+open IndependentSplitting (zero_ne_one)
 
 /-- The relation `D` gives distinct subsets of `ω` for the members of `w`, and `E` gives
 injections of the members of `w` into `ω`. -/
@@ -108,9 +110,6 @@ theorem exists_isCoding (V : Set ZFSet.{u}) [TransitiveModel V] :
     ∃ n ∈ ZFSet.omega, p = ZFSet.pair {∅} n ∧ ∃ a ∈ x, ZFSet.pair (ZFSet.pair δ a) n ∈ E
 
 variable {w D E δ δ' x x' a n p t : ZFSet.{u}}
-
-private theorem zero_ne_one : (∅ : ZFSet.{u}) ≠ {∅} := fun h ↦
-  ZFSet.notMem_empty _ (h.symm.subset (ZFSet.mem_singleton.mpr rfl))
 
 theorem inCode_zero (hn : n ∈ ZFSet.omega) :
     InCode D E δ x (ZFSet.pair ∅ n) ↔ ZFSet.pair δ n ∈ D := by
@@ -211,26 +210,5 @@ theorem finite_of_bounded {P : ZFSet.{u} → Prop} {m : ZFSet.{u}} (hm : m ∈ Z
     · exact h'
     · exact (h n hn (fun _ h ↦ h) hp).elim
     · exact (h n hn ((isOrdinal_omega.mem hn).isTransitive _ h') hp).elim
-
-/-- A finite set of natural numbers is bounded. -/
-theorem exists_bound_of_finite {A : Set ZFSet.{u}} (hA : A.Finite) (hs : ∀ n ∈ A, n ∈ ZFSet.omega) :
-    ∃ m ∈ ZFSet.omega, ∀ n ∈ A, n ∈ m := by
-  induction A, hA using Set.Finite.induction_on with
-  | empty => exact ⟨∅, ZFSet.omega_zero, fun _ h ↦ h.elim⟩
-  | @insert a s _ _ ih =>
-    obtain ⟨m, hm, h⟩ := ih fun n hn ↦ hs n (Set.mem_insert_of_mem _ hn)
-    have ha := hs a (Set.mem_insert _ _)
-    have hao := isOrdinal_omega.mem ha
-    have hmo := isOrdinal_omega.mem hm
-    rcases hao.mem_trichotomous hmo with hl | rfl | hl
-    · refine ⟨m, hm, fun n hn ↦ ?_⟩
-      rcases hn with rfl | hn
-      exacts [hl, h n hn]
-    · refine ⟨_, ZFSet.omega_succ hm, fun n hn ↦ ?_⟩
-      rcases hn with rfl | hn
-      exacts [ZFSet.mem_insert _ _, ZFSet.mem_insert_of_mem _ (h n hn)]
-    · refine ⟨_, ZFSet.omega_succ ha, fun n hn ↦ ?_⟩
-      rcases hn with rfl | hn
-      exacts [ZFSet.mem_insert _ _, ZFSet.mem_insert_of_mem _ (hao.isTransitive _ hl (h n hn))]
 
 end TopologyByExample.Forcing.RandomTrees

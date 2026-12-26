@@ -82,7 +82,7 @@ homogeneous finite set. -/
 
 variable {R : OmegaOne → OmegaOne → Prop}
 
-private theorem exists_step (g : OmegaOne → OmegaOne) :
+theorem exists_step (g : OmegaOne → OmegaOne) :
     ∃ e : OmegaOne → OmegaOne, ∀ η ξ, η < ξ → g (e η) ≤ e ξ := by
   have h (ξ : OmegaOne) (e : ∀ η < ξ, OmegaOne) : ∃ b, ∀ η (hη : η < ξ), g (e η hη) ≤ b := by
     have := (OmegaOne.countable_Iio ξ).to_subtype

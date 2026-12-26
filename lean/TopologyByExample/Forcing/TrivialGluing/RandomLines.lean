@@ -94,9 +94,6 @@ private theorem definable_lvl : Definable3 M (fun X a b ↦ X = lvl a b) := by
   · rw [h]
     exact ⟨fun z hz ↦ ZFSet.mem_sep.mp hz, fun z hz hd ↦ ZFSet.mem_sep.mpr ⟨hz, hd⟩⟩
 
-private theorem definable_inj : Definable2 M (HasInjectionIn M) :=
-  DefinablePred.ex (Delta0Pred.isInjection trans nonempty 1 2 0).toDefinable
-
 theorem measureParams_mem : measureParams M ∈ M := by
   have h1 := pairs_mem (M := M)
   have h2 := finSets_mem (M := M)
@@ -104,7 +101,7 @@ theorem measureParams_mem : measureParams M ∈ M := by
   have hω : ZFSet.omega.{u} ∈ M := omega_mem
   have hp := definable_prod (M := M)
   have hl := definable_lvl (M := M)
-  have hi := definable_inj (M := M)
+  have hi := definable_hasInjectionIn (V := M)
   refine pair_mem (sep_mem_of_definable ?_ (prod_mem hω (prod_mem hω h1)))
     (pair_mem (sep_mem_of_definable ?_ (prod_mem h1 (prod_mem hω h2))) h2)
   · zfdef [hp, hi]

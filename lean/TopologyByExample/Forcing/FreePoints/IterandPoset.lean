@@ -15,6 +15,7 @@ import TopologyByExample.Forcing.TreePoset.Params
 import TopologyByExample.Forcing.FreePoints.Ideal
 import TopologyByExample.Forcing.CompactPoints.Small
 import all TopologyByExample.Forcing.FreePoints.Poset
+import TopologyByExample.Forcing.SymmetricSystems.Operations
 
 /-!
 # The poset for all point families
@@ -41,6 +42,7 @@ namespace TopologyByExample.Forcing.PointProduct.FreeCopy
 open TransitiveModel ProperIteration NamedOrder RowHitting TreePoset
 open PartitionForcing (small_of_subset small_pair small_empty small_trans small_mem)
 open FarRelationRows (fst snd fst_mem snd_mem fst_pair snd_pair definable_fst definable_snd)
+open SymmetricSystems (hered_prod)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {κ x ξ A B : ZFSet.{u}}
 
@@ -142,10 +144,6 @@ local notation "Sm" => PartitionForcing.Small V
 theorem small_subset (hA : A ∈ V) (hB : B ∈ Sm) (h : A ⊆ B) : A ∈ Sm :=
   subset_mem_heredCardLtIn_of_mem aleph2In_mem isCardinalIn_aleph2In hA hB h
 
-theorem small_prod (hA : A ∈ Sm) (hB : B ∈ Sm) : ZFSet.prod A B ∈ Sm :=
-  prod_mem_heredCardLtIn aleph2In_mem PartitionForcing.aleph2_regular
-    PartitionForcing.omega_mem_aleph2 hA hB
-
 theorem small_countable (hA : A ∈ V) (hc : IsCountableIn V A) (h : A ⊆ Sm) : A ∈ Sm :=
   small_of_subset hA h (hasInjectionIn_trans hA omega_mem aleph1In_mem hc
     (hasInjectionIn_of_subset omega_mem (omega_subset_alephNatIn 1)))
@@ -174,7 +172,7 @@ theorem small_rls : rls V ∈ Sm := CompactPoints.reals_small hCH
 theorem small_rlsq : rlsq V ∈ Sm := by
   have hω := omega_mem (M := V)
   have hs := sq_mem (V := V)
-  have hsS : sq ∈ Sm := small_prod PartitionForcing.omega_small PartitionForcing.omega_small
+  have hsS : sq ∈ Sm := hered_prod PartitionForcing.omega_small PartitionForcing.omega_small
   refine small_of_subset rlsq_mem (fun t ht ↦ ?_) (hasInjectionIn_trans rlsq_mem
     (powersetIn_mem hω) aleph1In_mem
       (hasInjectionIn_powersetIn_of_hasInjectionIn hs hω hasInjectionIn_omega_prod_omega) hCH)
@@ -190,7 +188,7 @@ theorem allFams_small : allFams V ⊆ Sm := fun ξ hξ ↦ by
 theorem fms_small {X : ZFSet.{u}} (hX : X ∈ V) (hXs : X ⊆ Sm) : fms V X ⊆ Sm := fun O hO ↦ by
   obtain ⟨hOV, hOb, u, hu, huX, huc, h⟩ := (mem_fms hX).mp hO
   have hus : u ∈ Sm := small_countable hu huc (huX.trans hXs)
-  refine small_subset hOV (small_fin (small_prod hus (small_rls hCH))) fun b hb ↦ ?_
+  refine small_subset hOV (small_fin (hered_prod hus (small_rls hCH))) fun b hb ↦ ?_
   obtain ⟨h1, h2⟩ := (mem_bxs hX).mp (hOb hb)
   refine (mem_finSubsetsIn_iff (prod_mem hu rls_mem)).mpr ⟨fun z hz ↦ ?_, h2⟩
   obtain ⟨ξ, hξ, A, hA, rfl⟩ := ZFSet.mem_prod.mp (h1 hz)

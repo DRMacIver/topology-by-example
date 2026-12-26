@@ -1465,7 +1465,7 @@ private theorem fsIter_conditioned_stageGood (M : CTM.{u}) {book F_le α₂ α�
         (fun ξ hξ => (hNe ξ hξ).elim) isCountableIn_empty
 
 /-- Helper: for any `α ∈ ω₂^M`, every `M`-generic `G` on `P₂` contains some `p` with `α ∈ dom p`. -/
-private theorem fsIter_exists_dom_mem (M : CTM.{u}) {book α : ZFSet.{u}}
+theorem fsIter_exists_dom_mem (M : CTM.{u}) {book α : ZFSet.{u}}
     (hBookM : book ∈ M.carrier)
     (hBookFunc : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
     (hα2 : α ∈ aleph2In M.carrier) (hαIns2 : insert α α ∈ aleph2In M.carrier)
@@ -1562,7 +1562,7 @@ private theorem fsIter_exists_dom_mem (M : CTM.{u}) {book α : ZFSet.{u}}
 
 /-- Helper: the stage-`α` filter `H := { apply p α | p ∈ G ∧ α ∈ dom p } ∈ M[G]` is a filter on
 `(ω₁^M, R_α, ∅)`. -/
-private theorem fsIter_stage_filter_basic (M : CTM.{u}) {book α : ZFSet.{u}}
+theorem fsIter_stage_filter_basic (M : CTM.{u}) {book α : ZFSet.{u}}
     (hBookM : book ∈ M.carrier)
     (hBookFunc : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
     (hα2 : α ∈ aleph2In M.carrier)
@@ -1746,7 +1746,7 @@ private theorem fsIter_stage_filter_basic (M : CTM.{u}) {book α : ZFSet.{u}}
   exact ⟨hHM, ZFSet.sep_subset, h0H, hUp, hDir, hRestrGα⟩
 
 /-- Helper: definability in `M` of the stage-`(α+1)` dense set `UD` deciding membership in `g`. -/
-private theorem fsIter_stage_ud_mem (M : CTM.{u}) {book α g : ZFSet.{u}}
+theorem fsIter_stage_ud_mem (M : CTM.{u}) {book α g : ZFSet.{u}}
     (hBookM : book ∈ M.carrier)
     (hBookFunc : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
     (hα2 : α ∈ aleph2In M.carrier)
@@ -2336,9 +2336,6 @@ theorem exists_ctm_not_existsBinarySouslinTree :
   obtain ⟨M, hMA⟩ := exists_ctm_martinAxiomAleph1.{u}
   exact ⟨M, martinAxiomAleph1In_implies_not_existsBinarySouslinTreeIn hMA⟩
 
-
 end Forcing
 
 end TopologyByExample
-
-

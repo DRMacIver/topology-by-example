@@ -100,7 +100,7 @@ theorem pack_mem (h : Domain S) (hf : ∀ a ∈ s, f a ∈ S) : pack f s ∈ S :
 def pos (a : Fin n) : ZFSet.{u} := zfNat a.val
 
 theorem pos_inj : Function.Injective (pos.{u} (n := n)) :=
-  fun _ _ h ↦ Fin.ext (PartitionForcing.zfNat_injective h)
+  fun _ _ h ↦ Fin.ext (zfNat_injective h)
 
 theorem pos_mem (a : Fin n) : pos.{u} a ∈ zfNat n := zfNat_mem_iff.mpr a.isLt
 

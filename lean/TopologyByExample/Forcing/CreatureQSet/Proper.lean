@@ -14,6 +14,7 @@ import TopologyByExample.Forcing.FilterMiller.Param
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # The poset is proper and bounding
@@ -72,7 +73,7 @@ theorem exists_dense_param_of (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (h
     exact .cone (.var _) (.var _)
   have hdec {d S' : ZFSet.{u}} (hS' : D.IsTree S') : (∃ L ∈ ZFSet.omega.{u}, ∀ v ∈ S', dom v = L →
       ∃ a ∈ d, cone S' v ⊆ a) ↔ Decided d S' := by
-    rw [exists_nat]
+    rw [exists_mem_omega]
     exact exists_congr fun L ↦ forall₂_congr fun v hv ↦ by
       rw [dom_eq (hS'.seq hv), zfNat_injective.eq_iff]
   obtain ⟨π, hπV, hπ⟩ := exists_fusion_param (D := D) hv hMV hT hY hC hΓ

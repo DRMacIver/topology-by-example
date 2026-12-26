@@ -102,13 +102,13 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {F : ZFSet.{u}}
 /-- The function on sets of natural numbers given by a function of a model. -/
 @[expose] noncomputable def ofFun (F : ZFSet.{u}) (A : Set ℕ) : Set ℕ := rd ℕ (apply F (st A))
 
-private theorem st_mem_pow {A : Set ℕ} (hA : FilterMiller.Real N A) :
+theorem st_mem_pow {A : Set ℕ} (hA : FilterMiller.Real N A) :
     st A ∈ powersetIn N ZFSet.omega := (mem_powersetIn omega_mem).mpr ⟨hA, st_subset A⟩
 
 private theorem zfNat_mem_st {A : Set ℕ} {n : ℕ} : zfNat.{u} n ∈ st A ↔ n ∈ A :=
   en_mem_st (a := n)
 
-private theorem finite_iff {P : ZFSet.{u} → Prop} {A B : Set ℕ}
+theorem finite_iff {P : ZFSet.{u} → Prop} {A B : Set ℕ}
     (h : ∀ n, P (zfNat n) ↔ (n ∈ A ↔ n ∈ B)) :
     (∃ k ∈ (ZFSet.omega : ZFSet.{u}), ∀ n ∈ (ZFSet.omega : ZFSet.{u}), k ∈ n → P n) ↔
       A =* B := by
@@ -122,7 +122,7 @@ private theorem finite_iff {P : ZFSet.{u} → Prop} {A B : Set ℕ}
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
     exact (h n).mpr (hk n (zfNat_mem_iff.mp hkn).le)
 
-private theorem st_rd {x : ZFSet.{u}} (h : x ⊆ ZFSet.omega) : st (rd ℕ x) = x := by
+theorem st_rd {x : ZFSet.{u}} (h : x ⊆ ZFSet.omega) : st (rd ℕ x) = x := by
   ext y
   rw [mem_st]
   constructor

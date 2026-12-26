@@ -33,19 +33,19 @@ section Consequences
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- The set of finite subsets of `A` inside `M`. -/
-private def finSubsetsIn (M : Set ZFSet.{u}) [TransitiveModel M] (A : ZFSet.{u}) : ZFSet.{u} :=
+def finSubsetsIn (M : Set ZFSet.{u}) [TransitiveModel M] (A : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun s => IsFiniteIn M s) (TransitiveModel.powersetIn M A)
 
-private theorem mem_finSubsetsIn {A s : ZFSet.{u}} (hA : A ∈ M) :
+theorem mem_finSubsetsIn {A s : ZFSet.{u}} (hA : A ∈ M) :
     s ∈ finSubsetsIn M A ↔ s ∈ M ∧ s ⊆ A ∧ IsFiniteIn M s := by
   unfold finSubsetsIn
   rw [ZFSet.mem_sep, TransitiveModel.mem_powersetIn hA]; tauto
 
-private theorem finSubsetsIn_mem {A : ZFSet.{u}} (hA : A ∈ M) : finSubsetsIn M A ∈ M :=
+theorem finSubsetsIn_mem {A : ZFSet.{u}} (hA : A ∈ M) : finSubsetsIn M A ∈ M :=
   TransitiveModel.sep_mem_of_definable definable1_isFiniteIn (TransitiveModel.powersetIn_mem hA)
 
 /-- The range of any finite sequence `s : zfNat k → A` in `M` is finite in `M`. -/
-private theorem isFiniteIn_ran_of_finSeq {A s : ZFSet.{u}} {k : ℕ} (hA : A ∈ M)
+theorem isFiniteIn_ran_of_finSeq {A s : ZFSet.{u}} {k : ℕ} (hA : A ∈ M)
     (hsM : s ∈ M) (hsF : ZFSet.IsFunc (zfNat.{u} k) A s) : IsFiniteIn M (ran s) := by
   induction k generalizing s with
   | zero =>
@@ -137,12 +137,12 @@ private theorem hasInjectionIn_finSubsetsIn {A κ : ZFSet.{u}} (hA : A ∈ M) (h
       (hasInjectionIn_finSeqs_map hA hκ hInj)
       (hasInjectionIn_finSeqs_card hκ hκCard hWκ (finSeqs_mem_of_mem hκ)))
 
-private theorem isCountableIn_finSubsetsIn_omega :
+theorem isCountableIn_finSubsetsIn_omega :
     IsCountableIn M (finSubsetsIn M ZFSet.omega) :=
   hasInjectionIn_finSubsetsIn TransitiveModel.omega_mem TransitiveModel.omega_mem
     (isCardinalIn_alephNatIn 0) (fun _ h => h) (hasInjectionIn_refl TransitiveModel.omega_mem)
 
-private theorem isCountableIn_finSeqs_omega : IsCountableIn M (finSeqs ZFSet.omega) :=
+theorem isCountableIn_finSeqs_omega : IsCountableIn M (finSeqs ZFSet.omega) :=
   hasInjectionIn_finSeqs_card TransitiveModel.omega_mem (isCardinalIn_alephNatIn 0)
     (fun _ h => h) (finSeqs_mem_of_mem TransitiveModel.omega_mem)
 
@@ -193,7 +193,7 @@ private theorem hasCCC_of_first_coord_compat (poset : ForcingPoset M) {C B : ZFS
 
 /-- Helper: removing the top image `f(k)` from a finite bijection `f : zfNat (k + 1) ↔ S` yields
 a bijection `restrict f (zfNat k) : zfNat k ↔ S \ {y₀}` in `M`. -/
-private theorem isBijection_sdiff_singleton {S f : ZFSet.{u}} {k : ℕ}
+theorem isBijection_sdiff_singleton {S f : ZFSet.{u}} {k : ℕ}
     (hSM : S ∈ M) (hfM : f ∈ M) (hfBij : IsBijection (zfNat.{u} (k + 1)) S f) :
     ∃ y₀ ∈ S, S \ {y₀} ∈ M ∧ restrict f (zfNat.{u} k) ∈ M ∧
       IsBijection (zfNat.{u} k) (S \ {y₀}) (restrict f (zfNat.{u} k)) := by
@@ -228,7 +228,7 @@ private theorem isBijection_sdiff_singleton {S f : ZFSet.{u}} {k : ℕ}
   · exact ⟨i, hik, mem_restrict.mpr ⟨hiy, i, hik, y, rfl⟩⟩
 
 /-- The union of a finite subset of `ω` is an element of `ω` (its maximum, or `∅`). -/
-private theorem sUnion_finSubset_omega_mem {S : ZFSet.{u}}
+theorem sUnion_finSubset_omega_mem {S : ZFSet.{u}}
     (hS : S ∈ finSubsetsIn M ZFSet.omega) : ZFSet.sUnion S ∈ ZFSet.omega := by
   obtain ⟨hSM, hSSub, n, f, hfM, hfBij⟩ := (mem_finSubsetsIn TransitiveModel.omega_mem).mp hS
   clear hS

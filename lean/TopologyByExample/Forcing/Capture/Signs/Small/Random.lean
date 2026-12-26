@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Signs.Small.Coins
 public import TopologyByExample.Forcing.Capture.Signs.Small.Dense
 import all TopologyByExample.Forcing.Capture.Signs.Small.Events
 public import TopologyByExample.Forcing.RandomSouslin.Random
+public import TopologyByExample.Forcing.Universe.AllLargePower
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import all TopologyByExample.Forcing.Examples.RandomModel
@@ -36,7 +37,6 @@ universe u
 namespace TopologyByExample.Forcing.CaptureSmall
 
 open TransitiveModel MeasureTheory Filter
-
 
 open PartitionForcing
 open scoped symmDiff Topology
@@ -136,17 +136,15 @@ private noncomputable def wordSpace (M : CTM.{u}) : ZFSet.{u} :=
 private theorem wordSpace_mem (M : CTM.{u}) : wordSpace M ∈ M.carrier :=
   nsvFinSubsetsIn_mem (prod_mem omega_mem omega_mem)
 
-private def bit (b : Bool) : ZFSet.{u} := zfNat (if b then 1 else 0)
+private theorem bit_mem (b : Bool) : Covering.bit.{u} b ∈ ZFSet.omega := zfNat_mem_omega _
 
-private theorem bit_mem (b : Bool) : bit.{u} b ∈ ZFSet.omega := zfNat_mem_omega _
-
-private theorem bit_inj : Function.Injective bit.{u} := by
+private theorem bit_inj : Function.Injective Covering.bit.{u} := by
   intro b b' h
   have he := zfNat_injective h
   cases b <;> cases b' <;> simp_all
 
 private def req (b : Bool) (w i : ZFSet.{u}) : Prop :=
-  i ∈ ZFSet.omega ∧ ZFSet.pair i (bit b) ∈ w
+  i ∈ ZFSet.omega ∧ ZFSet.pair i (Covering.bit b) ∈ w
 
 private def cylinder (M : CTM.{u}) (w : ZFSet.{u}) : Set (ZFSet.{u} → Bool) :=
   (pull M (fun i ↦ (headSet i)ᶜ) (req true) w)ᶜ ∩ (pull M headSet (req false) w)ᶜ
@@ -165,7 +163,8 @@ private theorem measurableSet_cylinder (M : CTM.{u}) (w : ZFSet.{u}) :
     (measurableSet_pull measurableSet_heads w).compl
 
 private theorem mem_cylinder {w : ZFSet.{u}} {r : ZFSet.{u} → Bool} :
-    r ∈ cylinder M w ↔ ∀ i ∈ ZFSet.omega.{u}, ∀ b : Bool, ZFSet.pair i (bit b) ∈ w → r i = b := by
+    r ∈ cylinder M w ↔ ∀ i ∈ ZFSet.omega.{u}, ∀ b : Bool, ZFSet.pair i (Covering.bit b) ∈ w → r i =
+    b := by
   constructor
   · intro h i hi b hb
     have hiM : i ∈ M.carrier := trans omega_mem hi
@@ -186,7 +185,7 @@ private theorem mem_cylinder {w : ZFSet.{u}} {r : ZFSet.{u} → Bool} :
 private theorem word_code (M : CTM.{u}) {n : ℕ} {a : Fin n → ZFSet.{u}}
     (h : ∀ i, a i ∈ ZFSet.omega) (v : Fin n → Bool) :
     ∃ w ∈ wordSpace M, cylinder M w = {r | (fun i ↦ r (a i)) = v} := by
-  let t (i : Fin n) := ZFSet.pair (a i) (bit (v i))
+  let t (i : Fin n) := ZFSet.pair (a i) (Covering.bit (v i))
   obtain ⟨w, hw, he⟩ := code_of_finite (M := M) (prod_mem omega_mem omega_mem)
     (Set.finite_range t) (by
       rintro _ ⟨i, rfl⟩

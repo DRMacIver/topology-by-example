@@ -744,24 +744,6 @@ namespace TopologyByExample.Forcing.Singular
 
 open ZFFormula
 
-theorem labelled_definable {M : Set ZFSet.{u}} [TransitiveModel M]
-    (Q : ForcingPoset M) {τ : ZFSet.{u}} (hτ : τ ∈ M) :
-    Definable2 M (fun q x ↦ ForcesMem Q q (check Q.one x) τ) := by
-  have hC := definable2_check (M := M) Q.one_mem
-  have hF := definable3_forcesMem Q
-  have hFτ : Definable2 M (fun q c ↦ ForcesMem Q q c τ) :=
-    ((hF.reindex (fun | 0 => 1 | 1 => 2 | 2 => 0 | n => n)).spec hτ).of_iff fun _ _ => by
-      simp only [Function.comp_apply, envCons_zero, envCons_succ]
-  have hEx : Definable2 M (fun q x ↦
-      ∃ c ∈ M, c = check Q.one x ∧ ForcesMem Q q c τ) :=
-    (DefinablePred.ex ((hC.reindex (fun | 0 => 2 | 1 => 0 | n => n)).and
-      (hFτ.reindex (fun | 0 => 1 | 1 => 0 | n => n)))).of_iff fun _ _ => by
-      simp only [Function.comp_apply, envCons_zero, envCons_succ]
-  refine hEx.of_iff fun ρ hρ ↦ ⟨?_, fun hf ↦ ⟨_, check_mem Q.one_mem (hρ 1), rfl, hf⟩⟩
-  rintro ⟨_, _, h1, hf⟩
-  rw [← h1]
-  exact hf
-
 /-- A bound on compatible labelled tuples gives a bound on tuples after forcing. -/
 theorem rich_of_richWith (M : CTM.{u}) (Q : ForcingPoset M.carrier)
     {G : Set ZFSet.{u}} (hg : IsGeneric Q G) {A H R C : ZFSet.{u}}
@@ -824,7 +806,7 @@ theorem rich_of_richWith (M : CTM.{u}) (Q : ForcingPoset M.carrier)
         Q.Le q p ∧ ForcesMem Q q (check Q.one x) τ) :=
       (DefinablePred.bex_const ht huM (DefinablePred.bex_const ht Q.P_mem
         ((Delta0Pred.isPair ht hne 1 0 2).toDefinable.and
-          (hl.and (labelled_definable Q hτM))))).of_iff fun _ _ ↦ by
+          (hl.and (b2_definable2_forcesCheckMem Q hτM))))).of_iff fun _ _ ↦ by
             simp only [envCons_succ, envCons_zero]
     exact TransitiveModel.sep_mem_of_definable hd (TransitiveModel.prod_mem huM Q.P_mem)
   have hread {x q : ZFSet.{u}} (hx : ZFSet.pair x q ∈ T)

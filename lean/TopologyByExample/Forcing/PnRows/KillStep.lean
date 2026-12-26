@@ -238,7 +238,7 @@ private def BranchPair (ρ : ℕ → ZFSet.{u}) : Prop := ∃ ξ ∈ ρ 4, ∃ �
 
 private theorem delta0_branchPair : PureDelta0.{u} BranchPair :=
   .bex 4 (.bex 5 ((PureDelta0.isPair 1 0 2).and ((PureDelta0.mem 4 3).imp
-    ((PureDelta0.isEmpty 0).or ((PureDelta0.eq 1 0).or (.bex 3 (delta0_triple 6 0 1 2)))))))
+    ((PureDelta0.isEmpty 0).or ((PureDelta0.eq 1 0).or (.bex 3 (Runs.delta0_tr 6 0 1 2)))))))
 
 /-- A finite set of countable ordinals has a greatest member. -/
 private theorem exists_greatest {ι : Type*} {F : Finset ι} (hF : F.Nonempty) (s : ι → ZFSet.{u})
@@ -371,10 +371,10 @@ private def FitsName (G O w U₀ V ρ ξ : ZFSet.{u}) : Prop :=
 
 private theorem delta0_fitsName (G O w U V r ξ : ℕ) : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
     FitsName (ρ G) (ρ O) (ρ w) (ρ U) (ρ V) (ρ r) (ρ ξ) :=
-  .ball O (.ball (w + 1) ((delta0_triple (r + 2) (ξ + 2) 1 0).imp
+  .ball O (.ball (w + 1) ((Runs.delta0_tr (r + 2) (ξ + 2) 1 0).imp
     ((PureDelta0.bex (G + 2) (.pair_mem 0 2 (V + 3))).and (.ball (O + 2)
-      ((delta0_triple (r + 3) (ξ + 3) 0 1).imp
-        (PureDelta0.bex (G + 3) (delta0_triple (U + 4) 0 3 1)).not)))))
+      ((Runs.delta0_tr (r + 3) (ξ + 3) 0 1).imp
+        (PureDelta0.bex (G + 3) (Runs.delta0_tr (U + 4) 0 3 1)).not)))))
 
 /-- The name of the order of the finite partial colourings. The parameters are `p₁`, the name of the
 tree, `ω₁`, `ω`, the listing, and the name of the set of nodes. -/
@@ -387,8 +387,8 @@ private def SpecialPair (ρ : ℕ → ZFSet.{u}) : Prop := ∃ ξ ∈ ρ 4, ∃ 
 private theorem delta0_specialPair : PureDelta0.{u} SpecialPair :=
   .bex 4 (.bex 5 ((PureDelta0.isPair 1 0 2).and ((PureDelta0.mem 4 3).imp
     ((delta0_fitsName 3 6 7 5 9 8 0).imp ((PureDelta0.ball 6 (.ball 8
-      (delta0_triple 10 2 1 0).not)).or ((delta0_fitsName 3 6 7 5 9 8 1).and
-        (.ball 6 (.ball 8 ((delta0_triple 10 2 1 0).imp (delta0_triple 10 3 1 0))))))))))
+      (Runs.delta0_tr 10 2 1 0).not)).or ((delta0_fitsName 3 6 7 5 9 8 1).and
+        (.ball 6 (.ball 8 ((Runs.delta0_tr 10 2 1 0).imp (Runs.delta0_tr 10 3 1 0))))))))))
 
 /-- The set of nodes `s i` for the indices `i ∈ I` with `f i` in the filter. -/
 private noncomputable def nodeSet (M : CTM.{u}) (f s I : ZFSet.{u}) (K : Set ZFSet.{u}) :

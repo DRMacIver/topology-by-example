@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.PPoint.LimitMaster
 import all TopologyByExample.Forcing.Iteration.CountableSupport
 public import TopologyByExample.Forcing.TreePoset.Promise
+import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!
 # Two generic filters which agree on a submodel
@@ -37,15 +38,6 @@ private theorem envOfList_property {R : ZFSet.{u} → Prop} {l : List ZFSet.{u}}
   · simp only [List.getD, hi, getElem?_pos, Option.getD_some, hl _ (List.getElem_mem hi)]
   · simpa only [List.getD, List.getElem?_eq_none (Nat.le_of_not_lt hi), Option.getD_none] using h0
 
-private theorem val_envOfList (G : Set ZFSet.{u}) (l : List ZFSet.{u}) :
-    val G ∘ envOfList l = envOfList (l.map (val G)) := by
-  funext i
-  have h0 : val G (∅ : ZFSet.{u}) = ∅ := (ZFSet.eq_empty _).mpr fun x hx ↦ by
-    obtain ⟨_, _, h, -⟩ := mem_val.mp hx
-    exact ZFSet.notMem_empty _ h
-  simp only [Function.comp_apply, envOfList, List.getD, List.getElem?_map]
-  cases l[i]? <;> simp [h0]
-
 /-- **Transfer.** Generic filters with a common element in each dense set of the submodel `K` give
 the names in `K` the same bounded properties. -/
 theorem transfer (h : Model M.carrier θ K) (hP : P.P ∈ K) (hle : P.le ∈ K)
@@ -64,14 +56,15 @@ theorem transfer (h : Model M.carrier θ K) (hP : P.P ∈ K) (hle : P.le ∈ K)
   have truth {G} (hG : IsGeneric P G) (φ : ZFFormula) :
       Realize {z | z ∈ heredCardLtIn (M.extend P hG).carrier θ} φ (envOfList (l.map (val G))) ↔
         ∃ p ∈ G, ForcesInHTheta P θ φ p (envOfList l) := by
-    rw [← truth_lemma_heredCardLtIn M P h.mem h.regular h.omega hpow hG φ hlH hlN, val_envOfList]
+    rw [← truth_lemma_heredCardLtIn M P h.mem h.regular h.omega hpow hG φ hlH hlN,
+    val_comp_envOfList]
   have key {G} (hG : IsGeneric P G) : R (envOfList (l.map (val G))) ↔
       Realize {z | z ∈ heredCardLtIn (M.extend P hG).carrier θ} φ (envOfList (l.map (val G))) := by
     have : TransitiveModel (genericExtension M.carrier P.P G) := (M.extend P hG).model
     have hr := isRegularCardinalIn_of_mem_heredCardLtIn M P h.mem h.regular h.omega hPH hG
     have ht := heredCardLtIn_isTransitive (subset_genericExtension P hG.one_mem h.mem) hr.1
     refine (hφ _ (fun _ _ hu hv ↦ ht _ hu hv) _ fun i ↦ ?_).symm
-    rw [← val_envOfList]
+    rw [← val_comp_envOfList]
     exact val_mem_heredCardLtIn M P h.mem h.regular h.omega hPH hG (hlH i) (hlN i)
   let D := ZFSet.sep (fun r ↦ ForcesInHTheta P θ φ r (envOfList l) ∨
     ForcesInHTheta P θ φ.not r (envOfList l)) P.P

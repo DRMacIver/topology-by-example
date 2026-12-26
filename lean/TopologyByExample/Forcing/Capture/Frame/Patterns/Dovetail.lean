@@ -39,7 +39,7 @@ private theorem chain {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
       (∀ n ∈ ZFSet.omega, ∃ x ∈ C, ∃ y ∈ C, R n x y) ∧
       ∀ x ∈ C, ∃ n ∈ ZFSet.omega, ∃ y ∈ C, R n x y := by
   obtain ⟨f, hf, h₀, hstep⟩ := exists_omega_chain_of_step hX hp
-    (Step := fun n x y ↦ P.Le y x ∧ R n x y) (by zfdef [le_def P, hR]) hs
+    (Step := fun n x y ↦ P.Le y x ∧ R n x y) (by zfdef [definable_le P, hR]) hs
   obtain ⟨hfm, hf⟩ := (mem_funsIn omega_mem hX).mp hf
   have hC : ran f ∈ ctbl V X := (mem_ctbl hX).mpr
     ⟨ran_mem hfm, fun x hx ↦ (ZFSet.pair_mem_prod.mp (hf.1 (mem_ran.mp hx).choose_spec)).2,
@@ -82,7 +82,7 @@ theorem meet_countable {S : ZFSet.{u} → ZFSet.{u} → Prop}
     obtain ⟨hgm, hg⟩ := (mem_funsIn omega_mem hU).mp hg
     let A := ZFSet.sep (fun x ↦ P.Le x p) X
     have hpm := trans hX hp
-    have hA : A ∈ V := sep_mem_of_definable (by zfdef [le_def P]) hX
+    have hA : A ∈ V := sep_mem_of_definable (by zfdef [definable_le P]) hX
     let R (n _ y : ZFSet.{u}) := ∀ u ∈ U, ZFSet.pair n u ∈ g → S y u
     have hs : ∀ n ∈ ZFSet.omega, ∀ x ∈ A, ∃ y ∈ A, P.Le y x ∧ R n x y := by
       intro n hn x hx

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.RandomGuess.CodeFusion
 import TopologyByExample.Forcing.MeasuredQSet.Codes
 import TopologyByExample.Forcing.TreePoset.Promise
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Continuous reading of names for the coding forcing
@@ -182,7 +183,7 @@ theorem TabledIn.reads (hm : ArithModel W θ N) (hP : IsCodes V W x Z P) (hPN : 
         s ∈ natSet S)) ↔ S = cut F t := by
     have h1 (n : ℕ) : (∃ o ∈ ZFSet.omega.{u}, ZFSet.pair (zfNat n) (ZFSet.pair (zfNat (encode t)) o)
         ∈ C) ↔ ∃ s : Seq, encode s = n ∧ (s <+: t ∨ t <+: s) := by
-      simp only [exists_nat, hCm]
+      simp only [exists_mem_omega, hCm]
       constructor
       · rintro ⟨-, s, t', rfl, he, h2⟩
         exact ⟨s, rfl, encode_injective he ▸ h2⟩
@@ -245,7 +246,7 @@ theorem ar_decided {A : ZFSet.{u}} (hAW : A ∈ W) (hA : ∀ F e m a, Dc F e m a
   refine (h1.comp hAr (f := fun p : (ℕ × ℕ × ℕ) × ℕ ↦
     (Nat.pair p.1.1 (Nat.pair p.1.2.1 p.1.2.2), p.2)) (by arith hAr [Primrec₂.natPair])).of_iff
     fun ⟨⟨e, m, a⟩, n⟩ ↦ ?_
-  simp only [exists_nat, hpi, ← hA]
+  simp only [exists_mem_omega, hpi, ← hA]
   constructor
   · rintro ⟨e', m', a', c, h1, h2, h⟩
     obtain ⟨rfl, h3⟩ := Nat.pair_eq_pair.mp h2

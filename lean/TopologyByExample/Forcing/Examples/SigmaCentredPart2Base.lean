@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
+import TopologyByExample.Forcing.Internal.HTheta
 
 /-!
 # Kunen VII Exercise H10 and Dynamic FS Bookkeeping
@@ -24,19 +26,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open ZFFormula
-
-/-- Helper: convert any `PureDelta0` predicate directly into a parameter-free `DefinablePred M`. -/
-private theorem b3_pureDelta0_toDefinablePred {M : Set ZFSet.{u}} [TransitiveModel M]
-    {P : (ℕ → ZFSet.{u}) → Prop} (hP : PureDelta0 P) : DefinablePred M P := by
-  obtain ⟨φ, _, hφ⟩ := hP
-  refine ⟨φ.reindex (fun n => 2 * n), fun _ => ∅, fun _ => TransitiveModel.empty_mem M,
-    fun ρ hρ => ?_⟩
-  rw [realize_reindex]
-  have hcomp : interleave ρ (fun _ => ∅) ∘ (fun n => 2 * n) = ρ := by
-    ext i; simp [interleave]
-  rw [hcomp]
-  exact (hφ M TransitiveModel.trans ρ hρ).symm
-
 
 /-! ## Part 2A: ZFC Implication `𝔭 = 𝔠 ∧ ¬ CH → 2^{ℵ₁} = 𝔠` -/
 
@@ -1142,7 +1131,7 @@ def b3ProdPoset {M : Set ZFSet.{u}} [TransitiveModel M]
       ⟨hx, ZFSet.pair_mem_prod.mpr ⟨P.one_mem_P, Q.one_mem_P⟩⟩,
       p, hp, q, hq, P.one, P.one_mem_P, Q.one, Q.one_mem_P, rfl, P.le_one p hp, Q.le_one q hq⟩
 
-private theorem b3ProdPoset_le_iff {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem b3ProdPoset_le_iff {M : Set ZFSet.{u}} [TransitiveModel M]
     {P Q : ForcingPoset M} {p₁ q₁ p₂ q₂ : ZFSet.{u}} :
     (b3ProdPoset P Q).Le (ZFSet.pair p₁ q₁) (ZFSet.pair p₂ q₂) ↔
       p₁ ∈ P.P ∧ q₁ ∈ Q.P ∧ p₂ ∈ P.P ∧ q₂ ∈ Q.P ∧ P.Le p₁ p₂ ∧ Q.Le q₁ q₂ := by
@@ -1373,38 +1362,6 @@ theorem b3_prod_hasCCC_of_sigmaCentred {M : Set ZFSet.{u}} [TransitiveModel M]
         (ZFSet.pair_mem_prod.mp (hProjInj.1.1 h1)).2 h1 h2⟩
   exact hFibUnc (isCountableIn_of_hasInjectionIn hFibM hBM hFibInjB (hTCCC B hBM hBAnti))
 
-/-- Helper: every normal binary Souslin tree `T` contains `∅`. -/
-theorem b3_empty_mem_souslin_tree {M : Set ZFSet.{u}} [TransitiveModel M]
-    {T : ZFSet.{u}} (hST : IsBinarySouslinTreeIn M T) : (∅ : ZFSet.{u}) ∈ T := by
-  obtain ⟨hLev, hNe, hInit, _, _, _⟩ := hST
-  have hEx : ∃ t, t ∈ T := by
-    by_contra hNo; push Not at hNo
-    exact hNe (ZFSet.ext fun x => ⟨fun hx => (hNo x hx).elim, fun h =>
-      (ZFSet.notMem_empty _ h).elim⟩)
-  obtain ⟨t, htT⟩ := hEx
-  obtain ⟨α, hα1, htFunc⟩ := hLev t htT
-  have hDom : dom t = α := dom_eq_of_isFunc htFunc
-  by_cases hα0 : α = ∅
-  · have ht0 : t = ∅ := ZFSet.ext fun z =>
-      ⟨fun hz => by
-        obtain ⟨γ, hγ, _, _, rfl⟩ := ZFSet.mem_prod.mp (htFunc.1 hz)
-        exact (ZFSet.notMem_empty _ (hα0 ▸ hγ)).elim,
-       fun h => (ZFSet.notMem_empty _ h).elim⟩
-    exact ht0 ▸ htT
-  · have h0α : (∅ : ZFSet.{u}) ∈ α := by
-      rcases ZFSet.IsOrdinal.mem_trichotomous (isOrdinal_omega.mem ZFSet.omega_zero)
-          (isOrdinal_aleph1In.mem hα1) with hlt | heq | hgt
-      · exact hlt
-      · exact (hα0 heq.symm).elim
-      · exact (ZFSet.notMem_empty _ hgt).elim
-    have hRes := hInit t htT ∅ (hDom.symm ▸ h0α)
-    have hRes0 : ZFSet.sep (fun p => ∃ γ ∈ (∅ : ZFSet.{u}), ∃ b ∈ zfNat.{u} 2,
-      p = ZFSet.pair γ b) t = ∅ :=
-      ZFSet.ext fun z => ⟨fun hz => by
-        obtain ⟨_, γ, hγ, _⟩ := ZFSet.mem_sep.mp hz; exact (ZFSet.notMem_empty _ hγ).elim,
-        fun h => (ZFSet.notMem_empty _ h).elim⟩
-    exact hRes0 ▸ hRes
-
 /-- The forcing poset associated with a normal binary Souslin tree `T` inside `M`, ordered by
 reverse inclusion (`s ≤ t ↔ t ⊆ s`) with top element `∅`. -/
 def b3SouslinTreePoset {M : Set ZFSet.{u}} [TransitiveModel M]
@@ -1424,7 +1381,7 @@ def b3SouslinTreePoset {M : Set ZFSet.{u}} [TransitiveModel M]
       simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero]; rfl)
       (TransitiveModel.prod_mem hTM hTM)
   one_mem := TransitiveModel.empty_mem M
-  one_mem_P := b3_empty_mem_souslin_tree hST
+  one_mem_P := b2_empty_mem_souslinTree hST
   le_subset := ZFSet.sep_subset
   le_refl := fun s hs => ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs, hs⟩, s, hs, s, hs, rfl,
     fun _ h => h⟩
@@ -1435,10 +1392,10 @@ def b3SouslinTreePoset {M : Set ZFSet.{u}} [TransitiveModel M]
     exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs', hu'⟩, s, hs', u, hu', rfl,
       fun x hx => hsub1 (hsub2 hx)⟩
   le_one := fun s hs => ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs,
-    b3_empty_mem_souslin_tree hST⟩,
-    s, hs, ∅, b3_empty_mem_souslin_tree hST, rfl, fun _ h => (ZFSet.notMem_empty _ h).elim⟩
+    b2_empty_mem_souslinTree hST⟩,
+    s, hs, ∅, b2_empty_mem_souslinTree hST, rfl, fun _ h => (ZFSet.notMem_empty _ h).elim⟩
 
-private theorem b3SouslinTreePoset_le_iff {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem b3SouslinTreePoset_le_iff {M : Set ZFSet.{u}} [TransitiveModel M]
     {T : ZFSet.{u}} (hTM : T ∈ M) (hST : IsBinarySouslinTreeIn M T) {s t : ZFSet.{u}} :
     (b3SouslinTreePoset T hTM hST).Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s := by
   change ZFSet.pair s t ∈ (b3SouslinTreePoset T hTM hST).le ↔ _
@@ -2879,7 +2836,6 @@ private theorem b3_fsIter_prod_succ_notgood {M : Set ZFSet.{u}} [TransitiveModel
     exact hNoComp x₁ hx₁ x₂ hx₂ hne y y h1 h2 ⟨y, hyP, Prodβ.le_refl y hyP, Prodβ.le_refl y hyP⟩
   exact hA₁Unc (isCountableIn_of_hasInjectionIn hA₁M hRM hProjInj (hIH R hRM hRAnti))
 
-
 /-- Successor step of Kunen VII Exercise H10: if `P_β × Tpos` is ccc in `M` and stage `β` is
 `σ`-centred in every `M[G_β]` (whenever `FSStageGood` holds), then `P_{β+1} × Tpos` is ccc in `M`!
 -/
@@ -3455,7 +3411,7 @@ theorem b3_finSubset_mem_ground {M N : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- Finite directedness of a filter `G` on `poset` over any finite index set
 `A ∈ b3FinSubsetsIn M X`. -/
-private theorem b3_filter_finite_lower_bound {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem b3_filter_finite_lower_bound {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M) {G : Set ZFSet.{u}} (hG : IsFilter poset G)
     {X A r : ZFSet.{u}} (hXM : X ∈ M) (hA : A ∈ b3FinSubsetsIn M X) (hrG : r ∈ G)
     {P : ZFSet.{u} → ZFSet.{u} → Prop} (hEach : ∀ x ∈ A, ∃ t ∈ G, P x t) :
@@ -4256,7 +4212,7 @@ theorem b3_fsIter_isSigmaCentred_iff (M : CTM.{u}) {book α F : ZFSet.{u}}
    fun hAll => b3_fsIter_isSigmaCentred_mpr M hBookM hBookFunc hα hFN hPre hAll⟩
 
 /-- Helper predicate for `b3_exists_dynamic_fsBook`: one-step FS order relation. -/
-private def b3DynamicLeStepPred (M : Set ZFSet.{u}) [TransitiveModel M]
+def b3DynamicLeStepPred (M : Set ZFSet.{u}) [TransitiveModel M]
     (α r pr : ZFSet.{u}) : Prop :=
   let P₂ := fsDomain M (aleph2In M)
   ∃ p q, pr = ZFSet.pair p q ∧ dom p ⊆ α ∧ dom q ⊆ α ∧
@@ -4321,7 +4277,7 @@ private def b3DynamicLeStepPred (M : Set ZFSet.{u}) [TransitiveModel M]
                   ∃ t ∈ S, t ∈ P₂ ∧ dom t ⊆ β ∧ ZFSet.pair r₀ t ∈ leβ
 
 /-- Helper for `b3_exists_dynamic_fsBook`: `PureDelta0` definability of `b3DynamicLeStepPred`. -/
-private theorem b3_dynamic_fsBook_leStep_raw (M : Set ZFSet.{u}) [TransitiveModel M] :
+theorem b3_dynamic_fsBook_leStep_raw (M : Set ZFSet.{u}) [TransitiveModel M] :
     ∃ φ : ZFFormula,
       ∀ α ∈ M, ∀ r ∈ M, ∀ pr ∈ M,
         Realize M φ (envCons pr (envCons α (envCons r
@@ -4430,7 +4386,7 @@ private theorem b3_dynamic_fsBook_leStep_raw (M : Set ZFSet.{u}) [TransitiveMode
 
 /-- Helper for `b3_exists_dynamic_fsBook`: forward direction of
 `leStep' γ (f ↾ γ) ⊆ fsIterLe book γ`. -/
-private theorem b3_dynamic_fsBook_leEq_fwd {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem b3_dynamic_fsBook_leEq_fwd {M : Set ZFSet.{u}} [TransitiveModel M]
     {book f γ : ZFSet.{u}} (hBookFunc : ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) book)
     (hfFn : IsFunction f) (hω2Dom : ∀ α ∈ aleph2In M, α ∈ dom f)
     (hγ2 : γ ∈ aleph2In M)
@@ -4548,7 +4504,7 @@ private theorem b3_dynamic_fsBook_leEq_fwd {M : Set ZFSet.{u}} [TransitiveModel 
 
 /-- Helper for `b3_exists_dynamic_fsBook`: reverse direction of
 `fsIterLe book γ ⊆ leStep' γ (f ↾ γ)`. -/
-private theorem b3_dynamic_fsBook_leEq_bwd {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem b3_dynamic_fsBook_leEq_bwd {M : Set ZFSet.{u}} [TransitiveModel M]
     {book f γ : ZFSet.{u}} (hBookM : book ∈ M)
     (hBookFunc : ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) book)
     (hfFn : IsFunction f) (hω2Dom : ∀ α ∈ aleph2In M, α ∈ dom f)
@@ -4756,7 +4712,7 @@ theorem b3_exists_dynamic_fsBook {M : Set ZFSet.{u}} [TransitiveModel M]
       DefinablePred.mem_const (i := 0) hP2ProdM
     have hPrIff : DefinablePred M (fun ρ =>
         (ρ 0 ∈ ρ 1 ↔ ρ 0 ∈ ZFSet.prod P₂ P₂ ∧ b3DynamicLeStepPred M (ρ 2) (ρ 3) (ρ 0))) :=
-      (b3_pureDelta0_toDefinablePred (PureDelta0.mem 0 1)).iff
+      (PureDelta0.toDefinablePred (PureDelta0.mem 0 1)).iff
         (hMemP2P2.and (hLePredDef.reindex (fun | 0 => 0 | 1 => 2 | _ => 3)))
     have hLeEqDef : DefinablePred M (fun ρ =>
         ∀ pr ∈ M, pr ∈ ρ 0 ↔ pr ∈ ZFSet.prod P₂ P₂ ∧ b3DynamicLeStepPred M (ρ 1) (ρ 2) pr) :=
@@ -4767,7 +4723,7 @@ theorem b3_exists_dynamic_fsBook {M : Set ZFSet.{u}} [TransitiveModel M]
       (hLeEqDef.reindex (fun | 0 => 1 | 1 => 2 | _ => 3)).and
         ((DefinablePred.mem_const (i := 0) hNiceM).and
           ((hChooseDef.reindex (fun | 0 => 2 | 1 => 1 | _ => 0)).and
-            (b3_pureDelta0_toDefinablePred (PureDelta0.isPair 1 0 4))))
+            (PureDelta0.toDefinablePred (PureDelta0.isPair 1 0 4))))
     -- Quantify `∃ F ∈ M` (index 0) and `∃ le ∈ M` (index 0 after first `ex`):
     -- free vars after `ex` twice: `0=α, 1=r, 2=y`!
     exact (hBody.ex.ex).of_iff fun ρ hρ => by
@@ -4869,437 +4825,6 @@ end Part2CDynamicFS
 
 section Part2CSharedHelpers
 
-/-- Helper: in any `fsIterPoset`, every stage `α ∈ ω₂^M` belongs to `dom p` for some `p ∈ G`. -/
-theorem b3_fsIter_exists_dom_mem (M : CTM.{u}) {book α : ZFSet.{u}}
-    (hBookM : book ∈ M.carrier)
-    (hBookFunc : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
-    (hα2 : α ∈ aleph2In M.carrier) (hαIns2 : insert α α ∈ aleph2In M.carrier)
-    {G : Set ZFSet.{u}}
-    (hG : IsGeneric (fsIterPoset M.carrier book hBookM hBookFunc (aleph2In M.carrier)
-      (ZFSet.mem_insert _ _)) G) :
-    ∃ p ∈ G, α ∈ dom p := by
-  let hω2Ins : aleph2In M.carrier ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
-    ZFSet.mem_insert _ _
-  let hαIns : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) := ZFSet.mem_insert_of_mem _ hα2
-  let hα1Ins : insert α α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
-    ZFSet.mem_insert_of_mem _ hαIns2
-  let P₂ := fsIterPoset M.carrier book hBookM hBookFunc (aleph2In M.carrier) hω2Ins
-  let Pα := fsIterPoset M.carrier book hBookM hBookFunc α hαIns
-  have hω2M : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
-  have h01 : (∅ : ZFSet.{u}) ∈ aleph1In M.carrier := omega_subset_alephNatIn 1 (zfNat_mem_omega 0)
-  have hαM : α ∈ M.carrier := TransitiveModel.trans hω2M hα2
-  have hαSub : α ⊆ aleph2In M.carrier := fun γ hγ => isOrdinal_aleph2In.isTransitive _ hα2 hγ
-  have hα1M : insert α α ∈ M.carrier := TransitiveModel.insert_mem hαM hαM
-  have hα1Sub : insert α α ⊆ aleph2In M.carrier :=
-    fun γ hγ => isOrdinal_aleph2In.isTransitive _ hαIns2 hγ
-  have hαSubα1 : α ⊆ insert α α := fun γ hγ => ZFSet.mem_insert_of_mem _ hγ
-  let D0 := ZFSet.sep (fun p => α ∈ dom p) P₂.P
-  have hD0M : D0 ∈ M.carrier := by
-    have hD1 := (PureDelta0.mem_dom 1 0).toDefinable1 (M := M.carrier) [α]
-      (fun z hz => by simp only [List.mem_singleton] at hz; exact hz ▸ hαM)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero]) P₂.P_mem
-  have hD0Dense : P₂.IsDense D0 := by
-    intro w hw
-    by_cases hαw : α ∈ dom w
-    · exact ⟨w, ZFSet.mem_sep.mpr ⟨hw, hαw⟩, P₂.le_refl w hw⟩
-    · have hwα : restrict w α ∈ fsDomain M.carrier α := restrict_mem_fsDomain hω2M hαM hαSub hw
-      obtain ⟨huM, huSub, huFn, huFin⟩ := (mem_fsDomain hαM).mp hwα
-      let q := insert (ZFSet.pair α ∅) (restrict w α)
-      have hqPα1 : q ∈ fsDomain M.carrier (insert α α) := by
-        refine (mem_fsDomain hα1M).mpr ⟨TransitiveModel.insert_mem
-          (TransitiveModel.pair_mem hαM (TransitiveModel.empty_mem M.carrier)) huM,
-          fun z hz => (ZFSet.mem_insert_iff.mp hz).elim
-            (fun h => h ▸ ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_insert _ _, h01⟩)
-            (fun h => let ⟨γ, hγ, ζ, hζ, hE⟩ := ZFSet.mem_prod.mp (huSub h)
-              hE ▸ ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_insert_of_mem _ hγ, hζ⟩),
-          ⟨fun z hz => (ZFSet.mem_insert_iff.mp hz).elim (fun h => ⟨α, ∅, h⟩) (huFn.1 z),
-           fun γ ζ₁ ζ₂ h1 h2 => by
-            rcases ZFSet.mem_insert_iff.mp h1 with h1' | h1u <;>
-              rcases ZFSet.mem_insert_iff.mp h2 with h2' | h2u
-            · exact (ZFSet.pair_inj.mp (h1'.trans h2'.symm)).2
-            · obtain ⟨rfl, _⟩ := ZFSet.pair_inj.mp h1'
-              exact (ZFSet.mem_irrefl γ (ZFSet.pair_mem_prod.mp (huSub h2u)).1).elim
-            · obtain ⟨rfl, _⟩ := ZFSet.pair_inj.mp h2'
-              exact (ZFSet.mem_irrefl γ (ZFSet.pair_mem_prod.mp (huSub h1u)).1).elim
-            · exact huFn.2 γ ζ₁ ζ₂ h1u h2u⟩, ?_⟩
-        have hdom : dom q = insert α (dom (restrict w α)) := by
-          ext γ; simp only [mem_dom, ZFSet.mem_insert_iff]
-          exact ⟨fun ⟨ζ, h⟩ => (ZFSet.mem_insert_iff.mp h).elim
-              (fun hE => Or.inl (ZFSet.pair_inj.mp hE).1) (fun h' => Or.inr ⟨ζ, h'⟩),
-            fun h => h.elim (fun hE => hE ▸ ⟨∅, ZFSet.mem_insert _ _⟩)
-              (fun ⟨ζ, h'⟩ => ⟨ζ, ZFSet.mem_insert_of_mem _ h'⟩)⟩
-        rw [hdom]; exact isFiniteIn_insert hαM (dom_mem huM) huFin
-      have hRestrEq : restrict w (insert α α) = restrict w α := by
-        ext z; simp only [mem_restrict]
-        refine ⟨fun ⟨hzw, γ, hγ1, ζ, hE⟩ => ?_,
-          fun ⟨hzw, γ, hγα, ζ, hE⟩ => ⟨hzw, γ, ZFSet.mem_insert_of_mem _ hγα, ζ, hE⟩⟩
-        rcases ZFSet.mem_insert_iff.mp hγ1 with rfl | hγα
-        · exact (hαw (mem_dom.mpr ⟨ζ, hE ▸ hzw⟩)).elim
-        · exact ⟨hzw, γ, hγα, ζ, hE⟩
-      have hqLe : ZFSet.pair q (restrict w (insert α α)) ∈
-          fsIterLe M.carrier book (insert α α) := by
-        rw [hRestrEq, mem_fsIterLe_iff hα1Sub hα1M]
-        have hqFn := ((mem_fsDomain hα1M).mp hqPα1).2.2.1
-        have hRestrQ : restrict q α = restrict w α := by
-          ext z; constructor
-          · intro hz; obtain ⟨hzq, γ, hγα, ζ, rfl⟩ := mem_restrict.mp hz
-            rcases ZFSet.mem_insert_iff.mp hzq with hE | hzu
-            · obtain ⟨rfl, _⟩ := ZFSet.pair_inj.mp hE; exact (ZFSet.mem_irrefl γ hγα).elim
-            · exact hzu
-          · intro hzu; obtain ⟨γ, hγα, ζ, _, rfl⟩ := ZFSet.mem_prod.mp (huSub hzu)
-            exact mem_restrict.mpr ⟨ZFSet.mem_insert_of_mem _ hzu, γ, hγα, ζ, rfl⟩
-        refine ⟨hqPα1, fsDomain_mono hαM hα1M hαSubα1 hwα,
-          fun γ hγ => let ⟨ζ, h⟩ := mem_dom.mp hγ
-            mem_dom.mpr ⟨ζ, ZFSet.mem_insert_of_mem _ h⟩, fun γ hγ hG' => ?_⟩
-        have hγα := (ZFSet.mem_inter.mp (dom_restrict ▸ hγ)).2
-        have hγSubα : γ ⊆ α := fun δ hδ => (isOrdinal_aleph2In.mem hα2).isTransitive _ hγα hδ
-        have hγq : γ ∈ dom q := let ⟨ζ, h⟩ := mem_dom.mp hγ
-          mem_dom.mpr ⟨ζ, ZFSet.mem_insert_of_mem _ h⟩
-        rw [← restrict_restrict_of_subset hγSubα, hRestrQ, ← apply_restrict hqFn hγq hγα, hRestrQ]
-        exact ((mem_fsIterLe_iff hαSub hαM).mp (Pα.le_refl _ hwα)).2.2.2 γ hγ hG'
-      obtain ⟨hrP₂, _, _, hrw⟩ :=
-        fsIter_compat_of_le_restrict hω2Ins hα1Ins hα1Sub hw hqPα1 hqLe
-      exact ⟨q ∪ (w \ restrict w (insert α α)), ZFSet.mem_sep.mpr ⟨hrP₂,
-        mem_dom.mpr ⟨∅, ZFSet.mem_union.mpr (Or.inl (ZFSet.mem_insert _ _))⟩⟩, hrw⟩
-  obtain ⟨p, hpG, hpD⟩ := hG.meets_dense D0 hD0M hD0Dense
-  exact ⟨p, hpG, (ZFSet.mem_sep.mp hpD).2⟩
-
-/-- Helper: stage-`α` filter `H := { apply p α | p ∈ G ∧ α ∈ dom p }` is a filter on
-`fsStagePoset` in `M[G]`. -/
-theorem b3_fsIter_stage_filter_basic (M : CTM.{u}) {book α : ZFSet.{u}}
-    (hBookM : book ∈ M.carrier)
-    (hBookFunc : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
-    (hα2 : α ∈ aleph2In M.carrier)
-    (hGood : FSStageGood M.carrier α (fsIterLe M.carrier book α) (apply book α))
-    {G : Set ZFSet.{u}}
-    (hG : IsGeneric (fsIterPoset M.carrier book hBookM hBookFunc (aleph2In M.carrier)
-      (ZFSet.mem_insert _ _)) G) :
-    let hω2Ins : aleph2In M.carrier ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
-      ZFSet.mem_insert _ _
-    let P₂ := fsIterPoset M.carrier book hBookM hBookFunc (aleph2In M.carrier) hω2Ins
-    let Pα := fsIterPoset M.carrier book hBookM hBookFunc α (ZFSet.mem_insert_of_mem _ hα2)
-    let Gα : Set ZFSet.{u} := { p | p ∈ G ∧ p ∈ fsDomain M.carrier α }
-    let Rα := fsEvalRel M.carrier (apply book α) (genericSet Pα Gα)
-    let H := ZFSet.sep (fun ξ => ∃ p ∈ genericSet P₂ G, ZFSet.pair α ξ ∈ p) (aleph1In M.carrier)
-    H ∈ (M.extend P₂ hG).carrier ∧ H ⊆ aleph1In M.carrier ∧ (∅ : ZFSet.{u}) ∈ H ∧
-      (∀ ξ ∈ H, ∀ η ∈ aleph1In M.carrier, ZFSet.pair ξ η ∈ Rα → η ∈ H) ∧
-      (∀ ξ ∈ H, ∀ η ∈ H, ∃ ζ ∈ H, ZFSet.pair ζ ξ ∈ Rα ∧ ZFSet.pair ζ η ∈ Rα) ∧
-      (∀ p ∈ G, restrict p α ∈ Gα) := by
-  let hω2Ins : aleph2In M.carrier ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
-    ZFSet.mem_insert _ _
-  let hαIns : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) := ZFSet.mem_insert_of_mem _ hα2
-  let P₂ := fsIterPoset M.carrier book hBookM hBookFunc (aleph2In M.carrier) hω2Ins
-  let Pα := fsIterPoset M.carrier book hBookM hBookFunc α hαIns
-  have hω1M : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
-  have hω2M : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
-  have h01 : (∅ : ZFSet.{u}) ∈ aleph1In M.carrier := omega_subset_alephNatIn 1 (zfNat_mem_omega 0)
-  have hαM : α ∈ M.carrier := TransitiveModel.trans hω2M hα2
-  have hαSub : α ⊆ aleph2In M.carrier := fun γ hγ => isOrdinal_aleph2In.isTransitive _ hα2 hγ
-  have hαIns2 : insert α α ∈ aleph2In M.carrier := by
-    have hLim := isSuccLimit_rank_of_isCardinalIn hω2M isCardinalIn_aleph2In
-      (omega_subset_alephNatIn 2)
-    have hLt : α.rank < (aleph2In M.carrier).rank := by
-      rw [← Ordinal.toZFSet_mem_toZFSet_iff, (isOrdinal_aleph2In.mem hα2).toZFSet_rank_eq,
-        isOrdinal_aleph2In.toZFSet_rank_eq]; exact hα2
-    rw [← isOrdinal_aleph2In.toZFSet_rank_eq, ← (isOrdinal_aleph2In.mem hα2).toZFSet_rank_eq,
-      ← toZFSet_succ]
-    exact Ordinal.toZFSet_mem_toZFSet_iff.mpr (hLim.succ_lt hLt)
-  have hα1M : insert α α ∈ M.carrier := TransitiveModel.insert_mem hαM hαM
-  have hα1Sub : insert α α ⊆ aleph2In M.carrier :=
-    fun γ hγ => isOrdinal_aleph2In.isTransitive _ hαIns2 hγ
-  let Gα : Set ZFSet.{u} := { p | p ∈ G ∧ p ∈ fsDomain M.carrier α }
-  have hGα : IsGeneric Pα Gα := fsIter_generic_restrict hBookM hBookFunc hω2Ins hαIns hαSub hG
-  have hFαN : apply book α ∈ fsNicePreorders M.carrier := apply_mem_codomain hBookFunc hα2
-  let MG := (M.extend P₂ hG).carrier
-  let GSet := genericSet P₂ G
-  let H := ZFSet.sep (fun ξ => ∃ p ∈ GSet, ZFSet.pair α ξ ∈ p) (aleph1In M.carrier)
-  have hHM : H ∈ MG := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} => ∃ p ∈ ρ 1, ZFSet.pair (ρ 2) (ρ 0) ∈ p) :=
-      PureDelta0.bex 1 (PureDelta0.pair_mem 3 1 0)
-    have hD1 := hRaw.toDefinable1 (M := MG) [GSet, α] (fun z hz => by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      rcases hz with rfl | rfl
-      · exact genericSet_mem_genericExtension P₂ hG.toIsFilter
-      · exact subset_genericExtension P₂ hG.toIsFilter.one_mem hαM)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ])
-      (subset_genericExtension P₂ hG.toIsFilter.one_mem hω1M)
-  have hMemH : ∀ ξ, ξ ∈ H ↔ ξ ∈ aleph1In M.carrier ∧ ∃ p ∈ G, ZFSet.pair α ξ ∈ p := fun ξ => by
-    simp only [H, ZFSet.mem_sep]
-    exact and_congr_right fun _ => exists_congr fun p =>
-      and_congr_left fun _ => mem_genericSet hG.toIsFilter.subset
-  have hRestrGα : ∀ p ∈ G, restrict p α ∈ Gα := by
-    intro p hpG
-    have hpP₂ := hG.toIsFilter.subset hpG
-    have hrα : restrict p α ∈ fsDomain M.carrier α := restrict_mem_fsDomain hω2M hαM hαSub hpP₂
-    have hple : P₂.Le p (restrict p α) := by
-      change ZFSet.pair p (restrict p α) ∈ fsIterLe M.carrier book (aleph2In M.carrier)
-      rw [mem_fsIterLe_iff (fun _ h => h) hω2M]
-      refine ⟨hpP₂, fsDomain_mono hαM hω2M hαSub hrα,
-        fun γ hγ => (ZFSet.mem_inter.mp (dom_restrict ▸ hγ)).1, fun γ hγ hG' => ?_⟩
-      obtain ⟨hγp, hγα⟩ := ZFSet.mem_inter.mp (dom_restrict ▸ hγ)
-      rw [apply_restrict ((mem_fsDomain hω2M).mp hpP₂).2.2.1 hγp hγα]
-      exact ((mem_fsIterLe_iff (fun _ h => h) hω2M).mp (P₂.le_refl p hpP₂)).2.2.2 γ hγp hG'
-    exact ⟨hG.toIsFilter.upward hpG (fsDomain_mono hαM hω2M hαSub hrα) hple, hrα⟩
-  have hUp : ∀ ξ ∈ H, ∀ η ∈ aleph1In M.carrier,
-      ZFSet.pair ξ η ∈ fsEvalRel M.carrier (apply book α) (genericSet Pα Gα) → η ∈ H := by
-    intro ξ hξH η hη1 hξη
-    obtain ⟨hξ1, p, hpG, hαξ⟩ := (hMemH ξ).mp hξH
-    obtain ⟨_, _, t, htF, htGα⟩ := mem_fsEvalRel.mp hξη
-    have htGα' : t ∈ Gα := (mem_genericSet hGα.toIsFilter.subset).mp htGα
-    obtain ⟨v, hvG, hvp, hvt⟩ := hG.toIsFilter.directed hpG htGα'.1
-    have hvP₂ := hG.toIsFilter.subset hvG
-    have hvα : restrict v α ∈ fsDomain M.carrier α := restrict_mem_fsDomain hω2M hαM hαSub hvP₂
-    have hvαt : Pα.Le (restrict v α) t := by
-      have h1 := fsIter_le_restrict hω2Ins hαIns hαSub hvt
-      rwa [restrict_eq_self_of_mem_fsDomain hαM htGα'.2] at h1
-    let q := insert (ZFSet.pair α η) (restrict v α)
-    have hqPα1 : q ∈ fsDomain M.carrier (insert α α) := by
-      obtain ⟨huM, huSub, huFn, huFin⟩ := (mem_fsDomain hαM).mp hvα
-      refine (mem_fsDomain hα1M).mpr ⟨TransitiveModel.insert_mem
-        (TransitiveModel.pair_mem hαM (TransitiveModel.trans hω1M hη1)) huM,
-        fun z hz => by
-          rcases ZFSet.mem_insert_iff.mp hz with rfl | hzu
-          · exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_insert _ _, hη1⟩
-          · obtain ⟨γ, hγ, ζ, hζ, rfl⟩ := ZFSet.mem_prod.mp (huSub hzu)
-            exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_insert_of_mem _ hγ, hζ⟩,
-        ⟨fun z hz => (ZFSet.mem_insert_iff.mp hz).elim (fun h => ⟨α, η, h⟩) (huFn.1 z),
-         fun γ ζ₁ ζ₂ h1 h2 => by
-          rcases ZFSet.mem_insert_iff.mp h1 with h1' | h1u <;>
-            rcases ZFSet.mem_insert_iff.mp h2 with h2' | h2u
-          · exact (ZFSet.pair_inj.mp (h1'.trans h2'.symm)).2
-          · obtain ⟨rfl, _⟩ := ZFSet.pair_inj.mp h1'
-            exact (ZFSet.mem_irrefl γ (ZFSet.pair_mem_prod.mp (huSub h2u)).1).elim
-          · obtain ⟨rfl, _⟩ := ZFSet.pair_inj.mp h2'
-            exact (ZFSet.mem_irrefl γ (ZFSet.pair_mem_prod.mp (huSub h1u)).1).elim
-          · exact huFn.2 γ ζ₁ ζ₂ h1u h2u⟩, ?_⟩
-      have hdomQ : dom q = insert α (dom (restrict v α)) := by
-        ext γ; simp only [mem_dom, ZFSet.mem_insert_iff]
-        exact ⟨fun ⟨ζ, h⟩ => (ZFSet.mem_insert_iff.mp h).elim
-            (fun hE => Or.inl (ZFSet.pair_inj.mp hE).1) (fun h' => Or.inr ⟨ζ, h'⟩),
-          fun h => h.elim (fun hE => hE ▸ ⟨η, ZFSet.mem_insert _ _⟩)
-            (fun ⟨ζ, h'⟩ => ⟨ζ, ZFSet.mem_insert_of_mem _ h'⟩)⟩
-      rw [hdomQ]; exact isFiniteIn_insert hαM (dom_mem huM) huFin
-    have hvq : P₂.Le v q := by
-      change ZFSet.pair v q ∈ fsIterLe M.carrier book (aleph2In M.carrier)
-      rw [mem_fsIterLe_iff (fun _ h => h) hω2M]
-      have hαp : α ∈ dom p := mem_dom.mpr ⟨ξ, hαξ⟩
-      have hvp' := (mem_fsIterLe_iff (fun _ h => h) hω2M).mp hvp
-      have hαv : α ∈ dom v := hvp'.2.2.1 hαp
-      have hvFn := ((mem_fsDomain hω2M).mp hvP₂).2.2.1
-      have hqFn := ((mem_fsDomain hα1M).mp hqPα1).2.2.1
-      refine ⟨hvP₂, fsDomain_mono hα1M hω2M hα1Sub hqPα1, fun γ hγ => ?_, fun γ hγ hG' => ?_⟩
-      · obtain ⟨ζ, hγζ⟩ := mem_dom.mp hγ
-        rcases ZFSet.mem_insert_iff.mp hγζ with hEq | hzu
-        · exact (ZFSet.pair_inj.mp hEq).1 ▸ hαv
-        · exact (ZFSet.mem_inter.mp (dom_restrict ▸ mem_dom.mpr ⟨ζ, hzu⟩)).1
-      · obtain ⟨ζ, hγζ⟩ := mem_dom.mp hγ
-        rcases ZFSet.mem_insert_iff.mp hγζ with hEq | hzu
-        · obtain ⟨rfl, _⟩ := ZFSet.pair_inj.mp hEq
-          rw [apply_eq_of_mem hqFn (ZFSet.mem_insert _ _)]
-          have h1 := hvp'.2.2.2 γ hαp hGood
-          rw [apply_eq_of_mem ((mem_fsDomain hω2M).mp (hG.toIsFilter.subset hpG)).2.2.1 hαξ] at h1
-          have hvζ1 : apply v γ ∈ aleph1In M.carrier := (ZFSet.pair_mem_prod.mp
-            (((mem_fsDomain hω2M).mp hvP₂).2.1 (pair_apply_mem hvFn hαv))).2
-          exact hGood.1.2.2 (restrict v γ) hvα (apply v γ) hvζ1 ξ hξ1 η hη1 h1
-            (fun w hw hwv => ⟨w, hw, Pα.le_refl w hw, t, htF, htGα'.2, Pα.le_trans hwv hvαt⟩)
-        · have hγv : γ ∈ dom v := (ZFSet.mem_inter.mp (dom_restrict ▸ mem_dom.mpr ⟨ζ, hzu⟩)).1
-          have hAppQ : apply q γ = apply v γ := by
-            rw [apply_eq_of_mem hqFn hγζ, apply_eq_of_mem hvFn (mem_restrict.mp hzu).1]
-          rw [hAppQ]
-          exact ((mem_fsIterLe_iff (fun _ h => h) hω2M).mp (P₂.le_refl v hvP₂)).2.2.2 γ hγv hG'
-    exact (hMemH η).mpr ⟨hη1, q,
-      hG.toIsFilter.upward hvG (fsDomain_mono hα1M hω2M hα1Sub hqPα1) hvq, ZFSet.mem_insert _ _⟩
-  have h0H : (∅ : ZFSet.{u}) ∈ H := by
-    obtain ⟨p, hpG, hαp⟩ := b3_fsIter_exists_dom_mem M hBookM hBookFunc hα2 hαIns2 hG
-    have hξp := pair_apply_mem ((mem_fsDomain hω2M).mp (hG.toIsFilter.subset hpG)).2.2.1 hαp
-    have hξ1 : apply p α ∈ aleph1In M.carrier :=
-      (ZFSet.pair_mem_prod.mp (((mem_fsDomain hω2M).mp (hG.toIsFilter.subset hpG)).2.1 hξp)).2
-    exact hUp (apply p α) ((hMemH _).mpr ⟨hξ1, p, hpG, hξp⟩) ∅ h01
-      ((fsNameMem_iff_forall_generic M hBookM hBookFunc hαIns hFαN Pα.one_mem_P hξ1 h01).mp
-        (hGood.1.2.1 (apply p α) hξ1) Gα hGα hGα.toIsFilter.one_mem)
-  have hDir : ∀ ξ ∈ H, ∀ η ∈ H, ∃ ζ ∈ H,
-      ZFSet.pair ζ ξ ∈ fsEvalRel M.carrier (apply book α) (genericSet Pα Gα) ∧
-      ZFSet.pair ζ η ∈ fsEvalRel M.carrier (apply book α) (genericSet Pα Gα) := by
-    intro ξ hξH η hηH
-    obtain ⟨hξ1, p₁, hp₁G, hαξ⟩ := (hMemH ξ).mp hξH
-    obtain ⟨hη1, p₂, hp₂G, hαη⟩ := (hMemH η).mp hηH
-    obtain ⟨r, hrG, hrp₁, hrp₂⟩ := hG.toIsFilter.directed hp₁G hp₂G
-    have hrP₂ := hG.toIsFilter.subset hrG
-    have hαp₁ : α ∈ dom p₁ := mem_dom.mpr ⟨ξ, hαξ⟩
-    have hαp₂ : α ∈ dom p₂ := mem_dom.mpr ⟨η, hαη⟩
-    have hαr : α ∈ dom r := ((mem_fsIterLe_iff (fun _ h => h) hω2M).mp hrp₁).2.2.1 hαp₁
-    have hζr := pair_apply_mem ((mem_fsDomain hω2M).mp hrP₂).2.2.1 hαr
-    have hζ1 : apply r α ∈ aleph1In M.carrier :=
-      (ZFSet.pair_mem_prod.mp (((mem_fsDomain hω2M).mp hrP₂).2.1 hζr)).2
-    have hrαG : restrict r α ∈ Gα := hRestrGα r hrG
-    have h1 := ((mem_fsIterLe_iff (fun _ h => h) hω2M).mp hrp₁).2.2.2 α hαp₁ hGood
-    rw [apply_eq_of_mem ((mem_fsDomain hω2M).mp (hG.toIsFilter.subset hp₁G)).2.2.1 hαξ] at h1
-    have h2 := ((mem_fsIterLe_iff (fun _ h => h) hω2M).mp hrp₂).2.2.2 α hαp₂ hGood
-    rw [apply_eq_of_mem ((mem_fsDomain hω2M).mp (hG.toIsFilter.subset hp₂G)).2.2.1 hαη] at h2
-    exact ⟨apply r α, (hMemH _).mpr ⟨hζ1, r, hrG, hζr⟩,
-      (fsNameMem_iff_forall_generic M hBookM hBookFunc hαIns hFαN hrαG.2 hζ1 hξ1).mp h1 Gα hGα hrαG,
-      (fsNameMem_iff_forall_generic M hBookM hBookFunc hαIns hFαN hrαG.2 hζ1 hη1).mp h2 Gα hGα hrαG⟩
-  exact ⟨hHM, ZFSet.sep_subset, h0H, hUp, hDir, hRestrGα⟩
-
-/-- Helper: definability in `M` of the stage-`(α+1)` dense set `UD` deciding membership in `g`. -/
-theorem b3_fsIter_stage_ud_mem (M : CTM.{u}) {book α g : ZFSet.{u}}
-    (hBookM : book ∈ M.carrier)
-    (hBookFunc : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
-    (hα2 : α ∈ aleph2In M.carrier)
-    (hαIns2 : insert α α ∈ aleph2In M.carrier)
-    (hgCnt : g ∈ fsCntFuns M.carrier) :
-    let Pα := fsIterPoset M.carrier book hBookM hBookFunc α (ZFSet.mem_insert_of_mem _ hα2)
-    let Pα1 := fsIterPoset M.carrier book hBookM hBookFunc (insert α α)
-      (ZFSet.mem_insert_of_mem _ hαIns2)
-    ZFSet.sep (fun q =>
-      (α ∈ dom q ∧ FSInA Pα.P Pα.le g (restrict q α) (apply q α)) ∨
-      (∃ ξ ∈ aleph1In M.carrier, ∀ r ∈ Pα.P, Pα.Le r (restrict q α) → ∀ η ∈ aleph1In M.carrier,
-        ¬ (FSNameMem Pα.P Pα.le (apply book α) r η ξ ∧ FSInA Pα.P Pα.le g r η))) Pα1.P
-      ∈ M.carrier := by
-  let hω2Ins : aleph2In M.carrier ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
-    ZFSet.mem_insert _ _
-  let P₂ := fsIterPoset M.carrier book hBookM hBookFunc (aleph2In M.carrier) hω2Ins
-  let Pα := fsIterPoset M.carrier book hBookM hBookFunc α (ZFSet.mem_insert_of_mem _ hα2)
-  let Pα1 := fsIterPoset M.carrier book hBookM hBookFunc (insert α α)
-    (ZFSet.mem_insert_of_mem _ hαIns2)
-  have hω1M : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
-  have hω2M : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
-  have hαM : α ∈ M.carrier := TransitiveModel.trans hω2M hα2
-  have hα1M : insert α α ∈ M.carrier := TransitiveModel.insert_mem hαM hαM
-  have hαSub : α ⊆ aleph2In M.carrier := fun γ hγ => isOrdinal_aleph2In.isTransitive _ hα2 hγ
-  have hαSubα1 : α ⊆ insert α α := fun γ hγ => ZFSet.mem_insert_of_mem _ hγ
-  have hFαN : apply book α ∈ fsNicePreorders M.carrier := apply_mem_codomain hBookFunc hα2
-  have hgM : g ∈ M.carrier := TransitiveModel.trans fsCntFuns_mem hgCnt
-  have hDomSub (a b : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} => dom (ρ a) ⊆ ρ b) :=
-    PureDelta0.ball_dom a (PureDelta0.mem 0 (b + 1))
-  have hRestrQ : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      (∀ z ∈ ρ 0, z ∈ ρ 1 ∧ ∃ γ ∈ ρ 2, ∃ η ∈ ρ 6, z = ZFSet.pair γ η) ∧
-      (∀ z ∈ ρ 1, (∃ γ ∈ ρ 2, ∃ η ∈ ρ 6, z = ZFSet.pair γ η) → z ∈ ρ 0)) :=
-    (PureDelta0.ball 0 ((PureDelta0.mem 0 2).and
-      (PureDelta0.bex 3 (PureDelta0.bex 8 (PureDelta0.isPair 1 0 2))))).and
-    (PureDelta0.ball 1 ((PureDelta0.bex 3 (PureDelta0.bex 8 (PureDelta0.isPair 1 0 2))).imp
-      (PureDelta0.mem 0 1)))
-  let inA1 : ℕ → ℕ | 0 => 3 | 1 => 4 | 2 => 6 | 3 => 1 | 4 => 0 | _ => 8
-  let inA2 : ℕ → ℕ | 0 => 5 | 1 => 6 | 2 => 8 | 3 => 1 | 4 => 0 | _ => 10
-  let memF2 : ℕ → ℕ | 0 => 5 | 1 => 6 | 2 => 7 | 3 => 1 | 4 => 0 | 5 => 2 | _ => 10
-  have hRaw : PureDelta0 _ :=
-    PureDelta0.bex 6 ((hDomSub 0 2).and (hRestrQ.and
-      ((PureDelta0.bex 6 ((PureDelta0.pair_mem 3 0 2).and (pureDelta0_fsInA.reindex inA1))).or
-       (PureDelta0.bex 6 (PureDelta0.ball 8 ((hDomSub 0 4).imp ((PureDelta0.pair_mem 0 2 5).imp
-         (PureDelta0.ball 8 (((pureDelta0_fsNameMem.reindex memF2).and
-           (pureDelta0_fsInA.reindex inA2)).not)))))))))
-  have hD1 := hRaw.toDefinable1 (M := M.carrier)
-    [α, Pα.le, apply book α, g, aleph1In M.carrier, P₂.P] (fun z hz => by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      rcases hz with rfl | rfl | rfl | rfl | rfl | rfl
-      · exact hαM
-      · exact Pα.le_mem
-      · exact TransitiveModel.trans fsNicePreorders_mem hFαN
-      · exact hgM
-      · exact hω1M
-      · exact P₂.P_mem)
-  have hFαFunc := ((TransitiveModel.mem_funsIn (TransitiveModel.prod_mem hω1M hω1M)
-    (cntSubsetsIn_mem P₂.P_mem)).mp hFαN).2
-  have hgFunc' := ((TransitiveModel.mem_funsIn hω1M (cntSubsetsIn_mem P₂.P_mem)).mp hgCnt).2
-  have hDomIff : ∀ x, x ∈ Pα.P ↔ x ∈ P₂.P ∧ dom x ⊆ α :=
-    fun x => mem_fsDomain_iff_dom_subset hαM hω2M hαSub
-  have hMemIff : ∀ p ξ η, ξ ∈ aleph1In M.carrier → η ∈ aleph1In M.carrier →
-      (FSNameMem Pα.P Pα.le (apply book α) p ξ η ↔
-        ∀ q ∈ P₂.P, dom q ⊆ α → ZFSet.pair q p ∈ Pα.le →
-          ∃ r ∈ P₂.P, dom r ⊆ α ∧ ZFSet.pair r q ∈ Pα.le ∧
-            ∃ S ∈ ran (apply book α), ZFSet.pair (ZFSet.pair ξ η) S ∈ apply book α ∧
-              ∃ t ∈ S, t ∈ P₂.P ∧ dom t ⊆ α ∧ ZFSet.pair r t ∈ Pα.le) := by
-    intro p ξ η hξ hη
-    have hFapp := pair_apply_mem (isFunction_of_isFunc hFαFunc)
-      ((dom_eq_of_isFunc hFαFunc).symm ▸ ZFSet.pair_mem_prod.mpr ⟨hξ, hη⟩)
-    simp only [FSNameMem, hDomIff, and_imp]
-    refine forall_congr' fun q => imp_congr_right fun _ => imp_congr_right fun _ =>
-      imp_congr_right fun _ => exists_congr fun r =>
-      ⟨fun ⟨⟨hrP, hrD⟩, hrq, t, ht, ⟨htP, htD⟩, hrt⟩ =>
-        ⟨hrP, hrD, hrq, apply (apply book α) (ZFSet.pair ξ η), mem_ran.mpr ⟨_, hFapp⟩, hFapp,
-          t, ht, htP, htD, hrt⟩,
-       fun ⟨hrP, hrD, hrq, S, _, hFS, t, ht, htP, htD, hrt⟩ =>
-        ⟨⟨hrP, hrD⟩, hrq, t, ((isFunction_of_isFunc hFαFunc).2 _ S _ hFS hFapp) ▸ ht,
-          ⟨htP, htD⟩, hrt⟩⟩
-  have hInAIff : ∀ p ξ, ξ ∈ aleph1In M.carrier →
-      (FSInA Pα.P Pα.le g p ξ ↔
-        ∀ q ∈ P₂.P, dom q ⊆ α → ZFSet.pair q p ∈ Pα.le →
-          ∃ r ∈ P₂.P, dom r ⊆ α ∧ ZFSet.pair r q ∈ Pα.le ∧
-            ∃ S ∈ ran g, ZFSet.pair ξ S ∈ g ∧
-              ∃ t ∈ S, t ∈ P₂.P ∧ dom t ⊆ α ∧ ZFSet.pair r t ∈ Pα.le) := by
-    intro p ξ hξ
-    have hgapp := pair_apply_mem (isFunction_of_isFunc hgFunc')
-      ((dom_eq_of_isFunc hgFunc').symm ▸ hξ)
-    simp only [FSInA, hDomIff, and_imp]
-    refine forall_congr' fun q => imp_congr_right fun _ => imp_congr_right fun _ =>
-      imp_congr_right fun _ => exists_congr fun r =>
-      ⟨fun ⟨⟨hrP, hrD⟩, hrq, t, ht, ⟨htP, htD⟩, hrt⟩ =>
-        ⟨hrP, hrD, hrq, apply g ξ, mem_ran.mpr ⟨_, hgapp⟩, hgapp, t, ht, htP, htD, hrt⟩,
-       fun ⟨hrP, hrD, hrq, S, _, hgS, t, ht, htP, htD, hrt⟩ =>
-        ⟨⟨hrP, hrD⟩, hrq, t, ((isFunction_of_isFunc hgFunc').2 _ S _ hgS hgapp) ▸ ht,
-          ⟨htP, htD⟩, hrt⟩⟩
-  have hEqUD : ZFSet.sep (fun q =>
-        (α ∈ dom q ∧ FSInA Pα.P Pα.le g (restrict q α) (apply q α)) ∨
-        (∃ ξ ∈ aleph1In M.carrier, ∀ r ∈ Pα.P, Pα.Le r (restrict q α) → ∀ η ∈ aleph1In M.carrier,
-          ¬ (FSNameMem Pα.P Pα.le (apply book α) r η ξ ∧ FSInA Pα.P Pα.le g r η))) Pα1.P =
-      ZFSet.sep (fun q =>
-        ∃ q' ∈ P₂.P, dom q' ⊆ α ∧
-          ((∀ z ∈ q', z ∈ q ∧ ∃ γ ∈ α, ∃ η ∈ aleph1In M.carrier, z = ZFSet.pair γ η) ∧
-           (∀ z ∈ q, (∃ γ ∈ α, ∃ η ∈ aleph1In M.carrier, z = ZFSet.pair γ η) → z ∈ q')) ∧
-          ((∃ ζ ∈ aleph1In M.carrier, ZFSet.pair α ζ ∈ q ∧ FSInA Pα.P Pα.le g q' ζ) ∨
-           (∃ ξ ∈ aleph1In M.carrier, ∀ r ∈ Pα.P, Pα.Le r q' → ∀ η ∈ aleph1In M.carrier,
-             ¬ (FSNameMem Pα.P Pα.le (apply book α) r η ξ ∧ FSInA Pα.P Pα.le g r η)))) Pα1.P := by
-    ext q; simp only [ZFSet.mem_sep]
-    refine and_congr_right fun hqP => ?_
-    have hRestrSpec : ∀ q',
-        ((∀ z ∈ q', z ∈ q ∧ ∃ γ ∈ α, ∃ η ∈ aleph1In M.carrier, z = ZFSet.pair γ η) ∧
-         (∀ z ∈ q, (∃ γ ∈ α, ∃ η ∈ aleph1In M.carrier, z = ZFSet.pair γ η) → z ∈ q')) ↔
-        q' = restrict q α := fun q' =>
-      ⟨fun ⟨h1, h2⟩ => ZFSet.ext fun z =>
-        ⟨fun hz => let ⟨hzq, γ, hγα, η, _, hzeq⟩ := h1 z hz
-          mem_restrict.mpr ⟨hzq, γ, hγα, η, hzeq⟩,
-         fun hz => let ⟨hzq, γ, hγα, η, hzeq⟩ := mem_restrict.mp hz
-          h2 _ hzq ⟨γ, hγα, η,
-            (ZFSet.pair_mem_prod.mp (((mem_fsDomain hα1M).mp hqP).2.1 (hzeq ▸ hzq))).2, hzeq⟩⟩,
-       fun h => h ▸ ⟨fun z hz => let ⟨hzq, γ, hγα, η, hzeq⟩ := mem_restrict.mp hz
-          ⟨hzq, γ, hγα, η,
-            (ZFSet.pair_mem_prod.mp (((mem_fsDomain hα1M).mp hqP).2.1 (hzeq ▸ hzq))).2, hzeq⟩,
-        fun z hzq ⟨γ, hγα, η, _, hzeq⟩ => mem_restrict.mpr ⟨hzq, γ, hγα, η, hzeq⟩⟩⟩
-    constructor
-    · intro h
-      have hrP₂ := (hDomIff _).mp (restrict_mem_fsDomain hα1M hαM hαSubα1 hqP)
-      refine ⟨restrict q α, hrP₂.1, hrP₂.2, (hRestrSpec _).mpr rfl, ?_⟩
-      rcases h with ⟨hαq, hInA⟩ | h2
-      · have hαζ := pair_apply_mem ((mem_fsDomain hα1M).mp hqP).2.2.1 hαq
-        exact Or.inl ⟨apply q α,
-          (ZFSet.pair_mem_prod.mp (((mem_fsDomain hα1M).mp hqP).2.1 hαζ)).2, hαζ, hInA⟩
-      · exact Or.inr h2
-    · rintro ⟨q', _, _, hR, ⟨ζ, _, hαζ, hInA⟩ | h2⟩
-      · rw [(hRestrSpec q').mp hR] at hInA
-        have hApp := apply_eq_of_mem ((mem_fsDomain hα1M).mp hqP).2.2.1 hαζ
-        exact Or.inl ⟨mem_dom.mpr ⟨ζ, hαζ⟩, hApp.symm ▸ hInA⟩
-      · rw [(hRestrSpec q').mp hR] at h2; exact Or.inr h2
-  change ZFSet.sep (fun q =>
-        (α ∈ dom q ∧ FSInA Pα.P Pα.le g (restrict q α) (apply q α)) ∨
-        (∃ ξ ∈ aleph1In M.carrier, ∀ r ∈ Pα.P, Pα.Le r (restrict q α) → ∀ η ∈ aleph1In M.carrier,
-          ¬ (FSNameMem Pα.P Pα.le (apply book α) r η ξ ∧ FSInA Pα.P Pα.le g r η))) Pα1.P
-      ∈ M.carrier
-  rw [hEqUD]
-  exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-    simp only [envCons_zero, envCons_succ, envOfList,
-      List.getD_cons_zero, List.getD_cons_succ, ForcingPoset.Le]
-    refine exists_congr fun q' => and_congr_right fun _ => and_congr_right fun _ =>
-      and_congr_right fun _ => or_congr
-        (exists_congr fun ζ => and_congr_right fun hζ => and_congr_right fun _ =>
-          (hInAIff q' ζ hζ).symm)
-        (exists_congr fun ξ => and_congr_right fun hξ => forall_congr' fun r => by
-          rw [hDomIff, and_imp]
-          exact imp_congr_right fun _ => imp_congr_right fun _ => imp_congr_right fun _ =>
-            forall_congr' fun η => imp_congr_right fun hη =>
-            not_congr (and_congr (hMemIff r η ξ hη hξ).symm (hInAIff r η hη).symm))) Pα1.P_mem
-
 /-- At any good stage `α ∈ ω₂^M`, the stage-`α` generic filter `H ∈ M[G]` meets every dense
 subset `D ∈ M[G_α]` of `fsStagePoset`. -/
 theorem b3_fsIter_stage_generic_filter (M : CTM.{u}) {book α : ZFSet.{u}}
@@ -5356,7 +4881,7 @@ theorem b3_fsIter_stage_generic_filter (M : CTM.{u}) {book α : ZFSet.{u}}
   have hCCCα : HasCCC M.carrier Pα := fsIter_hasCCC M hBookM hBookFunc α hαIns
   let H := ZFSet.sep (fun ξ => ∃ p ∈ genericSet P₂ G, ZFSet.pair α ξ ∈ p) (aleph1In M.carrier)
   obtain ⟨hHM, hHSub, h0H, hUp, hDir, hRestrGα⟩ :=
-    b3_fsIter_stage_filter_basic M hBookM hBookFunc hα2 hGood hG
+    fsIter_stage_filter_basic M hBookM hBookFunc hα2 hGood hG
   have hMemH : ∀ ξ, ξ ∈ H ↔ ξ ∈ aleph1In M.carrier ∧ ∃ p ∈ G, ZFSet.pair α ξ ∈ p := fun ξ => by
     simp only [H, ZFSet.mem_sep]
     exact and_congr_right fun _ => exists_congr fun p =>
@@ -5384,7 +4909,7 @@ theorem b3_fsIter_stage_generic_filter (M : CTM.{u}) {book α : ZFSet.{u}}
       (α ∈ dom q ∧ FSInA Pα.P Pα.le g (restrict q α) (apply q α)) ∨
       (∃ ξ ∈ aleph1In M.carrier, ∀ r ∈ Pα.P, Pα.Le r (restrict q α) → ∀ η ∈ aleph1In M.carrier,
         ¬ (FSNameMem Pα.P Pα.le (apply book α) r η ξ ∧ FSInA Pα.P Pα.le g r η))) Pα1.P
-  have hUDM : UD ∈ M.carrier := b3_fsIter_stage_ud_mem M hBookM hBookFunc hα2 hαIns2 hgCnt
+  have hUDM : UD ∈ M.carrier := fsIter_stage_ud_mem M hBookM hBookFunc hα2 hαIns2 hgCnt
   have hUDDense : Pα1.IsDense UD := by
     classical
     intro w hw
@@ -5488,7 +5013,6 @@ theorem b3_fsIter_stage_generic_filter (M : CTM.{u}) {book α : ZFSet.{u}}
        fun w hw hwr => ⟨w, hw, Pα.le_refl w hw, t₂, ht₂g, hGα.toIsFilter.subset ht₂Gα,
         Pα.le_trans hwr hrt₂⟩⟩).elim
 
-
 /-- Internal injection between `b3FinSubsetsIn` sets induced by an injection of bases. -/
 theorem b3_hasInjectionIn_finSubsetsIn {M : Set ZFSet.{u}} [TransitiveModel M]
     {A κ : ZFSet.{u}} (hA : A ∈ M) (hκ : κ ∈ M)
@@ -5571,7 +5095,6 @@ theorem b3_hasInjectionIn_finSubsetsIn {M : Set ZFSet.{u}} [TransitiveModel M]
     (hasInjectionIn_trans hFM (finSeqs_mem_of_mem hκ) hκ
       (hasInjectionIn_finSeqs_map hA hκ hInj)
       (hasInjectionIn_finSeqs_card hκ hκCard hWκ (finSeqs_mem_of_mem hκ)))
-
 
 end Part2CSharedHelpers
 

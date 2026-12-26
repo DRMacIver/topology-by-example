@@ -126,7 +126,7 @@ private theorem exists_function {d : EscapeData.{u}} (hd : d.In N) (hW : d.W = a
         obtain ⟨-, -, -, x', -, hx', m', hm', hvm', hnm', hmx', hmi'⟩ := mem_gaps.mp hv'
         obtain rfl := (isFunction_of_isFunc hd.func).2 _ _ _ hx hx'
         have hne {a : ZFSet.{u}} (h : ZFSet.pair a (zfNat 1) ∈ x) (h' : ZFSet.pair a ∅ ∈ x) :
-            False := zfNat_zero_ne_one ((hL x hxL).2 _ _ _ h' h)
+            False := zfNat_zero_ne_zfNat_one ((hL x hxL).2 _ _ _ h' h)
         rcases (isOrdinal_omega.mem hm).mem_trichotomous (isOrdinal_omega.mem hm') with h | rfl | h
         · exact (hne hmx (hmi' m h hnm)).elim
         · exact hvm'

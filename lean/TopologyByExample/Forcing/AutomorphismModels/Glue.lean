@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AutomorphismModels.Run
+public import TopologyByExample.Forcing.TrivialGluing.Core
 import TopologyByExample.Forcing.Internal.Selector
 
 /-!
@@ -40,12 +41,9 @@ open Set Filter
 namespace TopologyByExample.TrivialAutomorphisms
 
 open OpenProblems.Solutions.OcaTrivial Forcing Forcing.TransitiveModel Forcing.FilterMiller
+open TopologyByExample.TrivialGluing (PartialInj)
 
 /-! ### Partial functions -/
-
-/-- The graph `H` is that of a one-to-one partial function. -/
-@[expose] def PartialInj (H : Set (ℕ × ℕ)) : Prop :=
-  ∀ p ∈ H, ∀ q ∈ H, p.1 = q.1 ↔ p.2 = q.2
 
 /-- The image of a set under a relation. -/
 @[expose] def img (H : Set (ℕ × ℕ)) (Δ : Set ℕ) : Set ℕ := addMap (fun l ↦ {j | (l, j) ∈ H}) Δ
@@ -66,11 +64,9 @@ theorem mem_img {j : ℕ} : j ∈ img H Δ ↔ ∃ l ∈ Δ, (l, j) ∈ H := by
 theorem img_mono {Δ' : Set ℕ} (h : Δ ⊆ Δ') : img H Δ ⊆ img H Δ' := fun _ hj ↦
   let ⟨l, hl, h'⟩ := mem_img.mp hj; mem_img.mpr ⟨l, h hl, h'⟩
 
-theorem PartialInj.finite_rows (hH : PartialInj H) (l : ℕ) : {j | (l, j) ∈ H}.Finite :=
-  Set.Subsingleton.finite fun _ h _ h' ↦ (hH _ h _ h').mp rfl
-
 /-- An infinite part of a one-to-one partial function has members outside given finite sets. -/
-theorem PartialInj.exists_notMem (hH : PartialInj H) {C : Set (ℕ × ℕ)} (hC : C ⊆ H)
+theorem _root_.TopologyByExample.TrivialGluing.PartialInj.exists_notMem
+    (hH : PartialInj H) {C : Set (ℕ × ℕ)} (hC : C ⊆ H)
     (hi : C.Infinite) {A B : Set ℕ} (hA : A.Finite) (hB : B.Finite) :
     ∃ p ∈ C, p.1 ∉ A ∧ p.2 ∉ B := by
   by_contra! hno
@@ -342,7 +338,7 @@ theorem finite_ne (hN : N ⊆ N') (hx : CohenOver N x) (hxN : Real N' x) (hH : R
   obtain ⟨p, ⟨h1, -, j, hj, h2, h3⟩, h4, h5⟩ := hx.separates hP (fun p hp ↦ hp.2.1) fun n ↦ by
     obtain ⟨⟨l, j⟩, ⟨h1, h2, h3⟩, h4, h5⟩ := hi.exists_notMem (sep_subset _ _) hinf
       (Set.finite_Iio n) (B := Set.Iio m ∪ ⋃ l ∈ Set.Iio n, {j | (l, j) ∈ H'})
-      ((Set.finite_Iio m).union ((Set.finite_Iio n).biUnion fun l _ ↦ hi'.finite_rows l))
+      ((Set.finite_Iio m).union ((Set.finite_Iio n).biUnion fun l _ ↦ hi'.finite_row l))
     simp only [mem_union, mem_iUnion, mem_Iio, exists_prop, not_or, not_exists, not_and,
       not_lt, mem_ofPred_eq] at h4 h5
     by_cases hr : ∃ l', (l', j) ∈ H'
@@ -370,7 +366,7 @@ theorem induces_of_dense (hΦ : PartialAut Φ {A | Real N A}) (hm : ∀ A, Real 
     have hc' : Real N c' := STerm.real (.setOf (.and (Term.mem (.ofDef (.var 0)) (.const hc))
       (ex_coded (.and (Term.mem (.prodMk (.ofDef (.var 1)) (.ofDef (.var 0))) (.const hH))
         (.not (Term.mem (.ofDef (.var 0)) (.const (hm c hc))))))))
-    have hci : c'.Infinite := fun hf ↦ hinf ((hf.biUnion fun l _ ↦ hi.finite_rows l).subset
+    have hci : c'.Infinite := fun hf ↦ hinf ((hf.biUnion fun l _ ↦ hi.finite_row l).subset
       fun j ⟨h1, h2⟩ ↦ by
         obtain ⟨l, hl, h⟩ := mem_img.mp h1
         exact mem_biUnion (show l ∈ c' from ⟨hl, j, h, h2⟩) h)
@@ -679,7 +675,7 @@ theorem exists_global (hN : N ⊆ N') (hx : CohenOver N x) (hxN : Real N' x)
     (hind X hX _ (hN hd) inter_subset_left)⟩
   have h1 := hsub hX
   refine ((h1.image Prod.snd).union ((h1.image Prod.fst).biUnion fun l _ ↦
-    hHi.finite_rows l)).subset fun j hj ↦ ?_
+    hHi.finite_row l)).subset fun j hj ↦ ?_
   rcases hj with ⟨h2, h3⟩ | ⟨h2, h3⟩
   · obtain ⟨l, hl, h4⟩ := mem_img.mp h2
     obtain ⟨j', h5⟩ := hl.1

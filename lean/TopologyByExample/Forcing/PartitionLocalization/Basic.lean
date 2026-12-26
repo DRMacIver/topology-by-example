@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.CreatureQSet.Primitive
 public import TopologyByExample.Forcing.CreatureQSet.Thin
+import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Examples.OCADefs
 
 /-!
 # Fat trees
@@ -79,11 +81,6 @@ theorem nums_lab_mono (h : S ⊆ T) : nums (lab S t) ⊆ nums (lab T t) := fun _
 theorem Spl.enlarge (h : Spl D n S t) (hS : S ⊆ T) : Spl D n T t :=
   hasBig_mono h le_rfl (nums_lab_mono hS)
 
-/-- The second members of the pairs in a model belong to it. -/
-theorem snd_mem {a b : ZFSet.{u}} (h : ZFSet.pair a b ∈ M) : b ∈ M := by
-  have h1 : ({a, b} : ZFSet.{u}) ∈ ZFSet.pair a b := by simp [ZFSet.pair]
-  exact trans (trans h h1) (by simp)
-
 /-- Splitting in terms of the parameters of the model. -/
 theorem spl_iff (hMV : M ⊆ V) (hT : D.IsTree T) (ht : t ∈ T) : Spl D n T t ↔ ∃ O ∈ V,
     ZFSet.pair (dom t) (ZFSet.pair (zfNat n) O) ∈ D.β ∧ ∀ d ∈ O, snoc t d ∈ T := by
@@ -97,7 +94,7 @@ theorem spl_iff (hMV : M ⊆ V) (hT : D.IsTree T) (ht : t ∈ T) : Spl D n T t �
     have h : ZFSet.pair (zfNat (lh t)) (ZFSet.pair (zfNat n) O) ∈ D.β :=
       (D.mem_β _ _ _).mpr ⟨ZFSet.sep_subset, by rw [hO]; exact hb⟩
     refine ⟨O, ?_, h, fun d hd ↦ ?_⟩
-    · exact snd_mem (snd_mem (hMV (trans D.β_mem h)))
+    · exact oca_snd_mem_of_pair_mem (oca_snd_mem_of_pair_mem (hMV (trans D.β_mem h)))
     · obtain ⟨-, i, hi, rfl⟩ := ZFSet.mem_sep.mp hd
       exact mem_nums_lab.mp (hA hi)
   · rintro ⟨O, -, h, hO⟩
@@ -110,14 +107,14 @@ theorem isFat_iff (hMV : M ⊆ V) (hT : T ∈ V) : IsFat D V T ↔ T ⊆ D.full 
         ∃ O ∈ V, ZFSet.pair (dom t) (ZFSet.pair n O) ∈ D.β ∧ ∀ d ∈ O, snoc t d ∈ T := by
   constructor
   · intro h
-    refine ⟨h.tree.sub, h.tree.ne, h.tree.down, fun t ht ↦ exists_nat.mpr (h.tree.next t ht),
+    refine ⟨h.tree.sub, h.tree.ne, h.tree.down, fun t ht ↦ exists_mem_omega.mpr (h.tree.next t ht),
       fun n hn ↦ ?_⟩
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
     obtain ⟨k, hk⟩ := h.big n
     exact ⟨_, zfNat_mem_omega k, fun t ht hl ↦
       (spl_iff hMV h.tree ht).mp (hk t ht ((le_lh (h.seq ht)).mp hl))⟩
   · rintro ⟨h1, h2, h3, h4, h5⟩
-    have ht : D.IsTree T := ⟨h1, h2, h3, fun t ht ↦ exists_nat.mp (h4 t ht)⟩
+    have ht : D.IsTree T := ⟨h1, h2, h3, fun t ht ↦ exists_mem_omega.mp (h4 t ht)⟩
     refine ⟨hT, ht, fun n ↦ ?_⟩
     obtain ⟨k, hk, h⟩ := h5 _ (zfNat_mem_omega n)
     obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk

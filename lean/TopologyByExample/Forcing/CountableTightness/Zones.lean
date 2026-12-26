@@ -127,11 +127,6 @@ theorem exists_max_mem (hz : z ∈ aleph1In V) (hx : x ∈ z) (hy : y ∈ z) :
 theorem omega_mem_trans {n m : ZFSet.{u}} (hk : k ∈ ZFSet.omega) (hn : n ∈ m) (hm : m ∈ k) :
     n ∈ k := (isOrdinal_omega.mem hk).isTransitive.mem_trans hn hm
 
-theorem omega_max {m n : ZFSet.{u}} (hm : m ∈ ZFSet.omega) (hn : n ∈ ZFSet.omega) :
-    ∃ k ∈ ZFSet.omega, m ⊆ k ∧ n ⊆ k :=
-  ⟨m ∪ n, union_mem_of_isOrdinal isOrdinal_omega hm hn, fun _ h ↦ ZFSet.mem_union.mpr (.inl h),
-    fun _ h ↦ ZFSet.mem_union.mpr (.inr h)⟩
-
 namespace Tame
 
 variable (S : Tame V X U A)

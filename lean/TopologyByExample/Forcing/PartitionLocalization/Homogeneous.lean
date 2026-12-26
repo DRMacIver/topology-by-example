@@ -12,6 +12,7 @@ import TopologyByExample.Forcing.PartitionForcing.Slalom
 import TopologyByExample.Forcing.Internal.Selector
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
+import TopologyByExample.Forcing.Examples.OCADefs
 
 /-!
 # Homogeneous fat trees
@@ -50,7 +51,8 @@ theorem hasBig_iff (hMV : M ⊆ V) {A : Set ℕ} (hA : ∀ d ∈ A, d < D.N j) :
         ⟨zfNat_mem_iff.mpr (hA d (hB hd)), d, hd, rfl⟩⟩
     have h : ZFSet.pair (zfNat j) (ZFSet.pair (zfNat n) O) ∈ D.β :=
       (D.mem_β _ _ _).mpr ⟨ZFSet.sep_subset, by rw [hO]; exact hb⟩
-    exact ⟨O, snd_mem (snd_mem (hMV (trans D.β_mem h))), h, hO.subset.trans hB⟩
+    exact ⟨O, oca_snd_mem_of_pair_mem (oca_snd_mem_of_pair_mem (hMV (trans D.β_mem h))), h,
+    hO.subset.trans hB⟩
   · rintro ⟨O, -, h, hO⟩
     exact ⟨nums O, hO, ((D.mem_β _ _ _).mp h).2⟩
 

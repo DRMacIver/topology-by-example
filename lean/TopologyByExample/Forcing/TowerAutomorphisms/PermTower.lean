@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.TowerAutomorphisms.Principle
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Internal.Selector
 import Mathlib.Data.Set.Finite.Lattice
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Coherent towers of permutations and nontrivial automorphisms
@@ -212,15 +213,15 @@ theorem nontrivialAutomorphismIn (h : PermTower V T f W) : NontrivialAutomorphis
   have hRL (x x' : Set ℕ) : R (natSet x) (natSet x') ↔ Late T f x x' := by
     refine exists_congr fun ζ ↦ and_congr_right fun _ ↦ forall₂_congr fun ζ' hζ' ↦
       imp_congr_right fun _ ↦ ?_
-    rw [CreatureQSet.exists_nat]
+    rw [exists_mem_omega]
     refine exists_congr fun k ↦ ⟨fun h y hy ↦ ?_, fun h y hy hky ↦ ?_⟩
     · have := h _ (zfNat_mem_omega y) (zfNat_mem_iff.mpr hy)
-      simp only [zfNat_mem_natSet, CreatureQSet.exists_nat, hPf ζ' hζ'] at this
+      simp only [zfNat_mem_natSet, exists_mem_omega, hPf ζ' hζ'] at this
       rw [this]
       exact ⟨fun ⟨i, hi, hx⟩ ↦ by rwa [← hi, Equiv.symm_apply_apply],
         fun hx ↦ ⟨_, (f ζ').apply_symm_apply y, hx⟩⟩
     · obtain ⟨y, rfl⟩ := mem_omega_iff.mp hy
-      simp only [zfNat_mem_natSet, CreatureQSet.exists_nat, hPf ζ' hζ']
+      simp only [zfNat_mem_natSet, exists_mem_omega, hPf ζ' hζ']
       rw [h y (zfNat_mem_iff.mp hky)]
       exact ⟨fun hx ↦ ⟨_, (f ζ').apply_symm_apply y, hx⟩,
         fun ⟨i, hi, hx⟩ ↦ by rwa [← hi, Equiv.symm_apply_apply]⟩
@@ -240,7 +241,7 @@ theorem nontrivialAutomorphismIn (h : PermTower V T f W) : NontrivialAutomorphis
     exact ⟨x', hx', hz⟩
   have hev {A : ZFSet.{u} → Prop} : (∃ k ∈ ZFSet.omega.{u}, ∀ n ∈ ZFSet.omega.{u}, k ∈ n → A n) ↔
       ∃ k : ℕ, ∀ n : ℕ, k < n → A (zfNat n) := by
-    rw [CreatureQSet.exists_nat]
+    rw [exists_mem_omega]
     refine exists_congr fun k ↦ ⟨fun h n hn ↦ h _ (zfNat_mem_omega n) (zfNat_mem_iff.mpr hn),
       fun h n hn hkn ↦ ?_⟩
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
@@ -290,7 +291,7 @@ theorem nontrivialAutomorphismIn (h : PermTower V T f W) : NontrivialAutomorphis
         Primrec₂.natPair
       refine mem_reals (P := fun x ↦ ∃ i ∈ ZFSet.omega.{u}, ∃ j ∈ ZFSet.omega.{u},
         ZFSet.pair (ZFSet.pair i j) x ∈ φ ∧ ZFSet.pair i j ∈ g) (by zfdef) fun n ↦ ?_
-      simp only [CreatureQSet.exists_nat, hp, hg', Set.mem_ofPred_eq]
+      simp only [exists_mem_omega, hp, hg', Set.mem_ofPred_eq]
       constructor
       · rintro ⟨i, j, rfl, h⟩
         simpa using h

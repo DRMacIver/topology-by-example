@@ -19,6 +19,7 @@ import TopologyByExample.Forcing.RandomGuess.Uniformity
 import TopologyByExample.Forcing.Universe.Borel
 import all TopologyByExample.Forcing.RandomGuess.Uniformity
 import all TopologyByExample.Forcing.Universe.Borel
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Small families of sets of natural numbers in transitive models
@@ -90,7 +91,7 @@ private theorem code_mem {f : ℕ → ℕ} : BorelIn.code.{u} f ∈ V ↔ gr f �
   · intro h
     refine mem_reals (P := fun k ↦ ∃ i ∈ ZFSet.omega.{u}, ∃ j ∈ ZFSet.omega.{u},
       ZFSet.pair (ZFSet.pair i j) k ∈ φ ∧ ZFSet.pair i j ∈ BorelIn.code f) (by zfdef) fun k ↦ ?_
-    simp only [exists_nat, hp, BorelIn.pair_code]
+    simp only [exists_mem_omega, hp, BorelIn.pair_code]
     exact ⟨by rintro ⟨i, j, rfl, h⟩; exact pair_mem_gr.mpr h,
       fun h ↦ ⟨_, _, (Nat.pair_unpair k).symm, h⟩⟩
   · intro h

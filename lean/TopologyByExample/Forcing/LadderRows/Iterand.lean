@@ -304,12 +304,6 @@ end Eval
 theorem empty_mem_pool {M : Set ZFSet.{u}} [TransitiveModel M] {P : ZFSet.{u}} (hP : P ∈ M) :
     ∅ ∈ pool M P := (mem_powN hP (cellN_mem hP)).mpr ⟨empty_mem M, ZFSet.empty_subset _⟩
 
-/-- The value of the empty name. -/
-theorem val_empty {G : Set ZFSet.{u}} : val G (∅ : ZFSet.{u}) = ∅ :=
-  (ZFSet.eq_empty _).mpr fun x hx ↦ by
-    obtain ⟨_, _, h, -⟩ := mem_val.mp hx
-    exact ZFSet.notMem_empty _ h
-
 /-- **The iterand.** The poset of the extension by `P`, in the form needed in a countable support
 iteration. -/
 def ladderForced (M : CTM.{u}) (P : ForcingPoset M.carrier) (ho : P.one = ∅) {x : ZFSet.{u}}
@@ -329,7 +323,7 @@ def ladderForced (M : CTM.{u}) (P : ForcingPoset M.carrier) (ho : P.one = ∅) {
   Q_one_mem_B := empty_mem_pool P.P_mem
   evalPoset := fun {_} hG ↦ ⟨ladderPoset (M.extend P hG).carrier x,
     (val_stageQP M P ho hx hxp hG).symm, (val_stageQle M P ho hx hxp hG).symm,
-    val_empty.symm⟩
+    (val_empty _).symm⟩
   B_full := by
     intro r hr σ hs hsn hf
     obtain ⟨τ, ht, hval⟩ := exists_pool M P ho hs hsn hxp

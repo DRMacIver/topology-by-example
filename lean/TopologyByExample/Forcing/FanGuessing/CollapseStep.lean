@@ -105,16 +105,16 @@ private def Works (V W : Set ZFSet.{u}) [TransitiveModel V] [TransitiveModel W]
   ∀ f ∈ powersetIn W (aleph1In V), ∀ x ∈ powersetIn W (aleph1In V),
     ∀ E ∈ powersetIn W (aleph1In V), PureDelta0.ClubAt (aleph1In V) E → ∃ δ ∈ E, δ ≠ ∅ ∧
       ∃ ζ ∈ aleph1In V, ZFSet.pair δ ζ ∈ T ∧ ∀ q ∈ powersetIn W (codeSet V),
-        ZFSet.pair (restrict T δ) q ∈ K → ∃ a ∈ W, ∃ b ∈ W, CutAt f δ a ∧ CutAt x δ b ∧
+        ZFSet.pair (restrict T δ) q ∈ K → ∃ a ∈ W, ∃ b ∈ W, PartAt f δ a ∧ PartAt x δ b ∧
           TupleRel W [ZFSet.omega, aleph1In V, A, B] (ZFSet.pair δ (ZFSet.pair (restrict T δ)
             (ZFSet.pair q (ZFSet.pair a (ZFSet.pair b ζ)))))
 
-private theorem cut_eq {f δ a : ZFSet.{u}} (h : CutAt f δ a) : a = f ∩ δ := by
+private theorem cut_eq {f δ a : ZFSet.{u}} (h : PartAt f δ a) : a = f ∩ δ := by
   ext ξ
   rw [ZFSet.mem_inter]
   exact ⟨fun hξ ↦ ⟨(h.2 ξ (h.1 hξ)).mp hξ, h.1 hξ⟩, fun hξ ↦ (h.2 ξ hξ.2).mpr hξ.1⟩
 
-private theorem cutAt_inter {f δ : ZFSet.{u}} : CutAt f δ (f ∩ δ) :=
+private theorem cutAt_inter {f δ : ZFSet.{u}} : PartAt f δ (f ∩ δ) :=
   ⟨fun _ h ↦ (ZFSet.mem_inter.mp h).2, fun _ hξ ↦ ZFSet.mem_inter.trans (and_iff_left hξ)⟩
 
 private theorem restrict_mem_bounded {T δ : ZFSet.{u}} (ho : aleph1In V ∈ W) (hT : T ∈ W)
@@ -269,7 +269,7 @@ theorem PredictiveExtension.fanGuessingIn_collapse {V : Set ZFSet.{u}} [Transiti
     (prod_mem hI hP) (h.aleph1 ▸ bounded_small hc.2)
     (Φ := fun t z ↦ ∃ q ∈ powersetIn W.carrier (codeSet V), z = ZFSet.pair t q)
     (Ψ := fun K ↦ ∃ T ∈ W.carrier, Works V W.carrier A B K T) (by zfdef) (by
-      unfold Works CutAt PureDelta0.ClubAt
+      unfold Works PartAt PureDelta0.ClubAt
       zfdef [hrel]) hH hHZ hHΦ hrefl
   refine ⟨comp A T, comp_mem (hWN hAW) (hWN hTW), comp B T, comp_mem (hWN hBW) (hWN hTW),
     isGuess_comp hVN hAB hTf, fun f hf hfs x hx hxs g hg hgf ↦ ?_⟩

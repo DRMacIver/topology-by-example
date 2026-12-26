@@ -199,7 +199,7 @@ theorem Body.exists_glue (hF : Body N C F) (ht : t ∈ finSeqs ZFSet.omega) (hA 
       ⟨k, hk, hku, X, hXB, hX, h⟩)⟩⟩
     rcases h with ⟨rfl, _⟩ | ⟨k', _, h, X', _, hX', hl⟩ | h
     · exact (not_snoc_subset hku).elim
-    · obtain rfl := snoc_unique hu hku h
+    · obtain rfl := snoc_index_eq_of_subset hu hku h
       obtain rfl := (isFunction_of_isFunc hgf).2 _ _ _ hX hX'
       exact hl
     · exact (h.2.1 k hk hku).elim

@@ -416,11 +416,6 @@ theorem val_stageQle (hV : M.carrier ⊆ (M.extend P hG).carrier) :
 
 end Eval
 
-private theorem val_empty (G : Set ZFSet.{u}) : val G (∅ : ZFSet.{u}) = ∅ :=
-  (ZFSet.eq_empty _).mpr fun x hx ↦ by
-    obtain ⟨_, _, h, -⟩ := mem_val.mp hx
-    exact ZFSet.notMem_empty _ h
-
 /-- The empty set is a name for itself. -/
 theorem empty_mem_names {P : ZFSet.{u}} (hP : P ∈ M.carrier) :
     ∅ ∈ names M.carrier P :=

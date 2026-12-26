@@ -282,8 +282,6 @@ theorem two_pow_prev_mul_lt (j : ℕ) : 2 ^ Num.prev j * ((j + 1) * Num.s j) < N
 
 section Primrec
 
-private theorem primrec_pow : Primrec₂ fun a b : ℕ ↦ a ^ b := Primrec₂.unpaired'.mp Nat.Primrec.pow
-
 /-- The size of the controlled patterns is primitive recursive. -/
 theorem primrec_patt : Nat.Primrec patt := Primrec.nat_iff.mp <|
   Primrec.succ.comp (Primrec.nat_add.comp (Primrec.nat_mul.comp .id Num.primrec_C') .id)
@@ -292,9 +290,10 @@ theorem primrec_patt : Nat.Primrec patt := Primrec.nat_iff.mp <|
 theorem primrec_labels : Nat.Primrec labels := Primrec.nat_iff.mp <| by
   have hp := Primrec.nat_iff.mpr primrec_patt
   have h2 {f : ℕ → ℕ} (hf : Primrec f) (a : ℕ) : Primrec fun j ↦ a ^ f j :=
-    primrec_pow.comp (.const a) hf
+    CreatureQSet.Num.primrec_pow.comp (.const a) hf
   refine Primrec.nat_mul.comp Num.primrec_k' (h2 (h2 ?_ 16) 2)
-  exact Primrec.nat_mul.comp (Primrec.nat_mul.comp (h2 hp 2) (primrec_pow.comp hp (.const 2)))
+  exact Primrec.nat_mul.comp (Primrec.nat_mul.comp (h2 hp 2) (CreatureQSet.Num.primrec_pow.comp hp
+    (.const 2)))
     (h2 (Primrec.nat_add.comp .id (.const 6)) 2)
 
 end Primrec

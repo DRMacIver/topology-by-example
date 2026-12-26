@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CreatureTower.Coideal
 public import TopologyByExample.Forcing.Mathias.Decide
+import TopologyByExample.Forcing.Examples.HigherSouslinGCH
 
 /-!
 # Pure decisions relative to a selective coideal
@@ -63,7 +64,7 @@ theorem dt_tail (ha : DefTerm N a) (hb : DefTerm N b) : DefTerm N (fun ρ ↦ ta
 
 /-- One-term extensions of definable terms are definable terms. -/
 theorem dt_snoc (ha : DefTerm N a) (hb : DefTerm N b) : DefTerm N (fun ρ ↦ snoc (a ρ) (b ρ)) :=
-  .app2 definable_snoc3 (fun _ h _ h' ↦ snoc_mem' h h') ha hb
+  .app2 definable_snoc3 (fun _ h _ h' ↦ extBin_mem h h') ha hb
 
 end Terms
 

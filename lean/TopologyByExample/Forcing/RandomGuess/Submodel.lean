@@ -10,6 +10,7 @@ import Mathlib.Data.Set.Finite.List
 import Mathlib.Tactic.NormNum
 import TopologyByExample.Forcing.RandomGuess.Nonmeagre
 import TopologyByExample.Forcing.RandomGuess.TablesInModel
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Good submodels in terms of their sets of natural numbers
@@ -99,7 +100,7 @@ theorem ar_of_bdef (hm : ArithModel W θ N)
     have e5 : BDef N fun ρ ↦ R (ρ 7) (ρ 5) (ρ 3) (ρ 1) (ρ 0) :=
       bdef_reindex hR fun | 0 => 7 | 1 => 5 | 2 => 3 | 3 => 1 | _ => 0
     bdef hne [e1, e2, e3, e4, e5])
-  simp only [exists_nat, hEp] at h1
+  simp only [exists_mem_omega, hEp] at h1
   have hA := hm.arithClosed
   have h2 := (ar_mem h1).comp hA (f := code) (by unfold code; arith hA [Primrec₂.natPair])
   refine h2.of_iff fun p ↦ ⟨?_, fun h ↦ ⟨_, _, _, _, _, _, _, _, rfl, rfl, rfl, rfl, h⟩⟩
@@ -136,7 +137,7 @@ theorem exists_bdef (hm : ArithModel W θ N) {Q : ℕ × ℕ × ℕ × ℕ × �
     have e4 : BDef N fun ρ ↦ E (ρ 0) (ρ 7) (ρ 8) :=
       bdef_reindex hE fun | 0 => 0 | 1 => 7 | _ => 8
     bdef hne [e1, e2, e3, e4]
-  · simp only [exists_nat, hEp, zfNat_mem_natSet, ← hG]
+  · simp only [exists_mem_omega, hEp, zfNat_mem_natSet, ← hG]
     constructor
     · rintro ⟨_, _, _, _, rfl, rfl, rfl, rfl, s, hs, h⟩
       obtain rfl : s = (a, b, c, d, e) := encode_injective hs

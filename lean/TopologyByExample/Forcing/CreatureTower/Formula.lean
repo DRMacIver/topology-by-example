@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.BoundedQSet.Formula
 public import TopologyByExample.Forcing.Mathias.Pieces
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Examples.OCADefs
 
 /-!
 # The forcing of a stage which prolongs a tower
@@ -127,11 +128,6 @@ theorem pure_stageOn : PureFormula (StageOn.{u}) := by
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {E g ξ n A T H : ZFSet.{u}} {ρ : ℕ → ZFSet.{u}}
 
-private theorem right_mem {a b : ZFSet.{u}} (h : ZFSet.pair a b ∈ N) :
-    b ∈ N := by
-  have h2 : ({a, b} : ZFSet.{u}) ∈ ZFSet.pair a b := by simp [ZFSet.pair]
-  exact trans (trans h h2) (by simp)
-
 private theorem valueOn_iff (hg : g ∈ N) (h2 : ρ 2 = finSeqs ZFSet.omega) (h4 : ρ 4 = checkGraph)
     (h7 : ρ 7 = ZFSet.omega) (h10 : ρ 10 = g) : ValueOn N ρ ξ n ↔ Value g ξ n := by
   unfold ValueOn Value
@@ -151,7 +147,7 @@ private theorem valueOn_iff (hg : g ∈ N) (h2 : ρ 2 = finSeqs ZFSet.omega) (h4
   · rintro ⟨σ, -, h, h'⟩
     exact ⟨σ, h, (key σ).mp h'⟩
   · rintro ⟨σ, h, h'⟩
-    exact ⟨σ, right_mem (trans (trans hg hp) h), h, (key σ).mpr h'⟩
+    exact ⟨σ, oca_snd_mem_of_pair_mem (trans (trans hg hp) h), h, (key σ).mpr h'⟩
 
 private theorem towerOn_iff (hg : g ∈ N) (h2 : ρ 2 = finSeqs ZFSet.omega) (h3 : ρ 3 = E)
     (h4 : ρ 4 = checkGraph) (h7 : ρ 7 = ZFSet.omega) (h10 : ρ 10 = g) :
@@ -161,7 +157,7 @@ private theorem towerOn_iff (hg : g ∈ N) (h2 : ρ 2 = finSeqs ZFSet.omega) (h3
   rw [h3, h7, h10]
   refine or_congr Iff.rfl (exists_congr fun ξ ↦ and_congr_right fun _ ↦ and_congr ?_ ?_)
   · exact exists_congr fun p ↦ and_congr_right fun hp ↦ ⟨fun ⟨σ, _, h⟩ ↦ ⟨σ, h⟩, fun ⟨σ, h⟩ ↦
-      ⟨σ, right_mem (trans (trans hg hp) h), h⟩⟩
+      ⟨σ, oca_snd_mem_of_pair_mem (trans (trans hg hp) h), h⟩⟩
   · constructor
     · rintro ⟨h1, h2, h3⟩
       exact ZFSet.ext fun n ↦ ⟨fun hn ↦ ZFSet.mem_sep.mpr ⟨h1 hn, h2 n hn⟩, fun hn ↦

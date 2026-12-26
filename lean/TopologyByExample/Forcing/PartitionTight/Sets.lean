@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.PartitionTight.Join
 public import TopologyByExample.Forcing.PartitionTight.Uniform
 import TopologyByExample.Forcing.ProperModels.TraceReflect
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Positivity of tables by bounded formulas
@@ -87,7 +88,7 @@ theorem nodeRel_mem (hE : Ar (reals V) (fun p : Node × Node ↦ E p.1 p.2)) :
   have key (a b : Node) : (∃ q ∈ ZFSet.omega.{u}, q ∈ natSet {n | ∃ p : Node × Node,
       decode n = some p ∧ E p.1 p.2} ∧ ZFSet.pair (zfNat c₁) (ZFSet.pair q (nd a)) ∈ primSet ∧
       ZFSet.pair (zfNat c₂) (ZFSet.pair q (nd b)) ∈ primSet) ↔ E a b := by
-    rw [exists_nat]
+    rw [exists_mem_omega]
     constructor
     · rintro ⟨n, hn, e1, e2⟩
       obtain ⟨p, hp, hE⟩ := zfNat_mem_natSet.mp hn

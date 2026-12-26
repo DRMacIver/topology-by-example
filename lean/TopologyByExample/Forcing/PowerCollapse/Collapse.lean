@@ -93,10 +93,6 @@ private theorem poset_le_iff (hA : A ∈ M) : (collapseAleph2Poset M A hA).Le p 
 private theorem mem_poset (hA : A ∈ M) : p ∈ (collapseAleph2Poset M A hA).P ↔ p ∈ conds M A :=
   Iff.rfl
 
-private theorem pair_apply {a b f x : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (hx : x ∈ a) :
-    ZFSet.pair x (apply f x) ∈ f :=
-  pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hx)
-
 /-- Increasing sequences of conditions of length at most `ω₁` have upper bounds. -/
 private theorem exists_bound (hA : A ∈ M) (hδ : δ ∈ M) (ho : ZFSet.IsOrdinal δ)
     (h1 : δ ⊆ aleph1In M) (hc : c ∈ M) (hcf : ZFSet.IsFunc δ (conds M A) c) (hq : q ∈ conds M A)

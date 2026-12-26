@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PointKept.Formula
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # The meaning of the formulas for steps
@@ -103,13 +104,13 @@ theorem cond_iff (hp : p ∈ V) (hH : ∀ O ∈ V, O ⊆ ZFSet.omega → O ∈ H
     have hps : p ⊆ Seqs := fun _ h ↦ full_sub (hpf h)
     refine ⟨hpf, h2, fun t ht s hs hst ↦ h3 t ht s (full_down (hpf ht) hs hst) fun _ h ↦ hst h,
       fun t ht ↦ ?_, fun n ↦ ?_, fun α hα ↦ ?_⟩
-    · obtain ⟨d, h⟩ := exists_nat.mp (h4 t ht)
+    · obtain ⟨d, h⟩ := exists_mem_omega.mp (h4 t ht)
       exact ⟨d, (snoc_iff hps (hps ht)).mp h⟩
-    · obtain ⟨k, h⟩ := exists_nat.mp (h5 _ (zfNat_mem_omega n))
+    · obtain ⟨k, h⟩ := exists_mem_omega.mp (h5 _ (zfNat_mem_omega n))
       exact ⟨k, (bigFrom_iff hp hpf hH).mp h⟩
-    · obtain ⟨k, h⟩ := exists_nat.mp (h6 α hα)
+    · obtain ⟨k, h⟩ := exists_mem_omega.mp (h6 α hα)
       refine ⟨k, fun t ht hk hT ↦ ?_⟩
-      obtain ⟨d, h7, h8⟩ := exists_nat.mp
+      obtain ⟨d, h7, h8⟩ := exists_mem_omega.mp
         ((forall_length (hps ht)).mp (h t ht) (zfNat_subset_iff.mpr hk) hT)
       exact ⟨d, (snoc_iff hps (hps ht)).mp h7, (right_iff_right hα).mp h8⟩
   · intro h
@@ -164,7 +165,7 @@ theorem decAll_iff (hMV : M ⊆ V) (hv : D.Valid V) (hS : S ∈ D.conds V T Y) :
     (env D V T Y H).DecAll S G ↔ ∀ i j, ∃ m, DecidesAt S G i j m := by
   constructor
   · intro h i j
-    obtain ⟨m, hm⟩ := exists_nat.mp
+    obtain ⟨m, hm⟩ := exists_mem_omega.mp
       (h _ (ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega i, zfNat_mem_omega j⟩))
     exact ⟨m, (dec_iff hMV hv hS).mp hm⟩
   · intro h x hx

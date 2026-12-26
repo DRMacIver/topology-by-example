@@ -11,6 +11,7 @@ public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
 public import TopologyByExample.Forcing.FillingAxiom.Axiom
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.FillingBook
+public import TopologyByExample.Forcing.LindelofCones.Syntax
 import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
@@ -80,10 +81,10 @@ private theorem axiom_def (o w z : ℕ) :
         ((fillsRel_def (o + 2) (w + 2) 1 0).imp (filter_def (w + 2) 0))))))
 
 private def Expanded (T : Set ZFSet.{u}) : Prop :=
-  ∃ o ∈ T, o = ZFSet.omega ∧ ∃ w ∈ T, AlephAt T o w ∧ ∃ z ∈ T, z = ∅ ∧ AxiomAt T o w z
+  ∃ o ∈ T, o = ZFSet.omega ∧ ∃ w ∈ T, PureFormula.AlephAt T o w ∧ ∃ z ∈ T, z = ∅ ∧ AxiomAt T o w z
 
 private theorem expanded_def : PureFormula (fun T : Set ZFSet.{u} ↦ fun _ ↦ Expanded T) :=
-  PureFormula.ex ((isOmega 0).toPureFormula.and (PureFormula.ex ((aleph_def 1 0).and
+  PureFormula.ex ((isOmega 0).toPureFormula.and (PureFormula.ex ((PureFormula.alephAt 1 0).and
     (PureFormula.ex ((isEmpty 0).toPureFormula.and (axiom_def 2 1 0))))))
 
 private theorem expanded_iff (M : Set ZFSet.{u}) [TransitiveModel M] :

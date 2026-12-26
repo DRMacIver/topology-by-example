@@ -19,6 +19,7 @@ import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.BoundedQSet.SouslinFree
 
 /-!
 # A model with the slalom property and an uncountable `Q`-set, without Souslin trees
@@ -38,17 +39,11 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel PartitionForcing ProperIteration
+open BoundedQSet (isBackdrop_tree)
 
 namespace BoundedQSet
 
 open PartitionForcing.Different
-
-/-- The trees can be used at the stages without a task. -/
-private theorem isBackdrop_slalomTree {M : CTM.{u}} {b k : ZFSet.{u}} (hb : b ∈ M.carrier)
-    (hk : k ∈ M.carrier) : IsBackdrop (treeSpec M hk hb) where
-  pic := supplies_tree_isPicIn M hk hb
-  bounding := supplies_tree_givesBounding M hk hb
-  small := treeSpec_small M hk hb
 
 /-- A model of the slalom property with an uncountable `Q`-set and without Souslin trees in which
 point-countable families of closed sets omit points, with `𝔡 = non(ℳ) = ℵ₁` and
@@ -64,7 +59,7 @@ theorem exists_ctm_slalom_qSet_noSouslin :
   obtain ⟨B, A, e, C⟩ := exists_setting hCH
   obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
   let D : Ground M.carrier := ⟨B, A, e, C.memB, C.memA, C.meme⟩
-  have hR := isBackdrop_slalomTree hb hk
+  have hR := isBackdrop_tree hb hk
   have hT := hR.withTrees hb hk
   obtain ⟨G, hG, -⟩ := exists_generic M
     (csIterPoset M (withTasks D hb (withTrees hb hk (treeSpec M hk hb))) (ZFSet.mem_insert _ _))

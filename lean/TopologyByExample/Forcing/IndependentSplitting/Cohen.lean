@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.IndependentSplitting.Extension
 import TopologyByExample.Forcing.MixedIteration.Basic
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # The covering property after adding Cohen reals
@@ -29,6 +30,7 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel CccPrecaliber
+open TopologyByExample.Forcing (mem_aleph1In_trans)
 
 variable {N N' : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel N']
   {P R σ Y S e h d x r : ZFSet.{u}} {H : Set ZFSet.{u}}
@@ -308,8 +310,8 @@ theorem exists_root (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
     · rcases h with ⟨ξ, hξ, h⟩ | ⟨ξ, hξ, h⟩ <;> obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
       exacts [.inl ⟨hξ, rfl⟩, .inr ⟨hξ, rfl⟩]
     · rcases h with ⟨h, rfl⟩ | ⟨h, rfl⟩
-      · exact ⟨(h2 η (mem_trans_aleph1 hγ₁ (hb η (.inl h)) hα₀)).mpr h, .inl ⟨η, h, rfl⟩⟩
-      · exact ⟨(h3 η (mem_trans_aleph1 hγ₁ (hb η (.inr h)) hα₀)).mpr h, .inr ⟨η, h, rfl⟩⟩
+      · exact ⟨(h2 η (mem_aleph1In_trans hγ₁ (hb η (.inl h)) hα₀)).mpr h, .inl ⟨η, h, rfl⟩⟩
+      · exact ⟨(h3 η (mem_aleph1In_trans hγ₁ (hb η (.inr h)) hα₀)).mpr h, .inr ⟨η, h, rfl⟩⟩
   refine ⟨r, hX.upward p₀ hp₀ r hrP (pair_mem_cohenLe.mpr ⟨hp₀P, hrP, hrp⟩),
     isStationaryIn_down hX.subset_model hX.aleph1_eq hs (fun γ hγ ↦ ?_) ZFSet.sep_subset⟩
   have hγ1 := hs.1 hγ
@@ -320,8 +322,8 @@ theorem exists_root (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
     fun η hη hs ↦ ?_⟩
   · obtain ⟨η, -, i, -, rfl⟩ := ZFSet.mem_prod.mp ((mem_cohen.mp hrP).2.1 hz)
     rcases hrm.mp hz with ⟨h, rfl⟩ | ⟨h, rfl⟩
-    · exact (h4 η (mem_trans_aleph1 hγ1 (hb η (.inl h)) hαγ)).mpr h
-    · exact (h5 η (mem_trans_aleph1 hγ1 (hb η (.inr h)) hαγ)).mpr h
+    · exact (h4 η (mem_aleph1In_trans hγ1 (hb η (.inl h)) hαγ)).mpr h
+    · exact (h5 η (mem_aleph1In_trans hγ1 (hb η (.inr h)) hαγ)).mpr h
   · obtain ⟨-, -, i, hi, h6, h7⟩ := mem_cohenSupp.mp hs
     rcases mem_two.mp hi with rfl | rfl
     · exact h7 (hrm.mpr (.inl ⟨(h4 η hη).mp h6, rfl⟩))

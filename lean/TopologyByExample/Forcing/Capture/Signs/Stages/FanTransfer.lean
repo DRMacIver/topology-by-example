@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Signs.Small.Images
 public import TopologyByExample.Forcing.Capture.Signs.Letters.GuidedProjection
 public import TopologyByExample.Forcing.Capture.Signs.Stages.FanEstimate
 public import TopologyByExample.Forcing.Capture.Signs.Models.ExpandedCodes
+import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
 # Projections of exams at a stem respect the signs
@@ -62,7 +63,7 @@ theorem exists_numerals : ∃ W ∈ N, Germ.Array S (tests M.carrier X S) W ∧
     generalize ZFSet.prod S ZFSet.omega = D at h₄ hw ⊢
     generalize ZFSet.omega = O at h₃ hw ⊢
     generalize tests M.carrier X S = B at h₂ hw ⊢
-    elem_witness [pure_left]
+    elem_witness [rnd_pureDelta0_pairPairMem]
     exact hw
   have hW : Germ.Array S (tests M.carrier X S) W := ⟨hWB, hfun⟩
   exact ⟨W, hWN, hW, fun t ht j ↦ (hW.at_iff ht (zfNat_mem_omega j)).mp (hh t ht _

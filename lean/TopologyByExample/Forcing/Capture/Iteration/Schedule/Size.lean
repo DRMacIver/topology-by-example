@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Bound
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
 # Cardinal bounds for the scheduling domain and its codes
@@ -57,7 +58,7 @@ theorem catalog_size (C : Plan V) (hκ : C.κ = aleph2In V) (hCH : CHIn V)
 /-- CH suffices for a countable scheduling domain. -/
 theorem countable_room (C : Plan V) (hκ : C.κ = aleph2In V) (hCH : CHIn V)
     (hT : T ∈ V) (ht : IsCountableIn V T) : C.Room T :=
-  ⟨hT, small_countable hT ht, C.catalog_size hκ hCH hT omega_mem ht
+  ⟨hT, small_of_countable hT ht, C.catalog_size hκ hCH hT omega_mem ht
     (hasInjectionIn_funsIn_omega_alephNat_of_ch hCH 1)⟩
 
 /-- With the next power fixed as well we can schedule subsets of a larger domain. -/
@@ -85,7 +86,7 @@ def requests (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} := speeds ∪ a
 /-- This domain still has size at most the first uncountable cardinal. -/
 theorem requests_small : HasInjectionIn V (requests V) (aleph1In V) :=
   hasInjectionIn_union_aleph1 speeds_mem aleph1In_mem
-    (small_countable speeds_mem speeds_countable)
+    (small_of_countable speeds_mem speeds_countable)
     (hasInjectionIn_of_subset aleph1In_mem fun _ h ↦ h)
 
 /-- The enlarged domain includes the domain for function names. -/

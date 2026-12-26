@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.Transfer
 import all TopologyByExample.Forcing.Examples.PFAModelCore
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # Reflection for the filtered iteration
@@ -213,7 +214,7 @@ theorem reflection_of_hit (M : CTM.{u}) {κ f lam U QP' Qle' Qone' : ZFSet.{u}}
         TransitiveModel.trans (M := N_U.carrier)
           (heredCardLtIn_subset_ultrapower hκM hWκ hκReg.1 hlamM hlamCard.1 hU _ hPH) Pκ.one_mem_P,
         Pκ.one_mem_P, Pκ.le_subset, Pκ.le_refl, Pκ.le_trans, Pκ.le_one⟩ :=
-      forcingPoset_ext hStageκP hStageκLe rfl
+      ForcingPoset.ext_fields hStageκP hStageκLe rfl
     have hG_κN' : IsGeneric _ G_κ := hQN_eq_poset ▸ hG_κN
     have hSubNG : ∀ x ∈ heredCardLtIn MG (cardSuccIn MG lam),
         x ∈ (N_U.extend PκN hG_κN).carrier := fun x hxH => by

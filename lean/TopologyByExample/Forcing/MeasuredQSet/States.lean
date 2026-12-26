@@ -374,7 +374,7 @@ theorem IsNext.encard_le (h : ReadsT O dec κ E) {B : ℕ → ℕ → Finset ℕ
 def Meets (O : List ℕ → Finset ℕ) (dec : List ℕ → ℕ → Test → Prop) (e' i : ℕ) (z : Str) : Prop :=
   ∃ u, Full u ∧ u.length = i ∧ (1 : ℝ) ≤ 2 * gro i * mass O (New dec (bd i) (bd (i + 1)) z) e' u
 
-private theorem weight_level_eq {k : ℕ} {T : Finset Str} (hT : ∀ z ∈ T, z.length = k) :
+theorem weight_level_eq {k : ℕ} {T : Finset Str} (hT : ∀ z ∈ T, z.length = k) :
     weight {z | z ∈ T} = T.card * 2⁻¹ ^ k := by
   classical
   unfold weight

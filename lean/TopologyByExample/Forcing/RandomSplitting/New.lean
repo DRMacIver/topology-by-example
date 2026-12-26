@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.IndependentSplitting.NewData
 import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.MixedIteration.Basic
 import all TopologyByExample.Forcing.Internal.Club
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # The uniform covering property and new reals
@@ -33,6 +34,7 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel CccPrecaliber
+open TopologyByExample.Forcing (mem_aleph1In_trans)
 
 variable {M N N' : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N] [TransitiveModel N']
   {S T F e h d s r Y B K U r₀ : ZFSet.{u}} {H : Set ZFSet.{u}}
@@ -143,7 +145,7 @@ theorem IsGenExt.cohen_works (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
     have hαγ := (ZFSet.mem_sep.mp hαγ).2
     have hγ1 := hs5.1 hγ
     have hbγ {x : ZFSet.{u}} (hx : x ∈ insert β {ξ | ∃ i, ZFSet.pair ξ i ∈ q}) : x ∈ γ :=
-      mem_trans_aleph1 hγ1 (hαb x hx) hαγ
+      mem_aleph1In_trans hγ1 (hαb x hx) hαγ
     obtain ⟨hγ', hγ₀γ⟩ := ZFSet.mem_sep.mp hγ
     obtain ⟨hγ', hγC⟩ := ZFSet.mem_inter.mp hγ'
     obtain ⟨-, p, hp, ⟨hpY, hpF⟩, hps⟩ := ZFSet.mem_sep.mp hγ'

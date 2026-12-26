@@ -63,16 +63,6 @@ theorem exists_ord_cut_below {N : CTM.{u}} {L : Layout N}
   L.direct hH CapturePairing.limit_two
     (fun h ↦ CapturePairing.long_two (V := (L.world hH).carrier) (h2.symm ▸ h)) hr
 
-private theorem check_inj_local (one : ZFSet.{u}) {x y : ZFSet.{u}}
-    (h : check one x = check one y) : x = y := by
-  induction x using ZFSet.inductionOn generalizing y with
-  | h x ih =>
-    exact ZFSet.ext fun z ↦
-      ⟨fun hz ↦ let ⟨w, hwy, he⟩ := mem_check.mp (h ▸ mem_check.mpr ⟨z, hz, rfl⟩)
-          (ih z hz (ZFSet.pair_inj.mp he).1) ▸ hwy,
-       fun hz ↦ let ⟨w, hwx, he⟩ := mem_check.mp (h.symm ▸ mem_check.mpr ⟨z, hz, rfl⟩)
-          (ih w hwx (ZFSet.pair_inj.mp he).1.symm) ▸ hwx⟩
-
 /-- Nice `P`-name of size `≤ ℵ₁` for any subset `T ⊆ B` of size `≤ ℵ₁` in an `ℵ₂`-cc extension
 preserving `ℵ₁`. -/
 theorem exists_nice_name_of_small_subset (M : CTM.{u}) (P : ForcingPoset M.carrier)
@@ -264,7 +254,7 @@ theorem exists_nice_name_of_small_subset (M : CTM.{u}) (P : ForcingPoset M.carri
           fun _ hw ↦ by
             obtain ⟨_, _, rfl, he⟩ := (Filling.pair_mem_pairSep.mp hw).2.2
             obtain ⟨hc, rfl⟩ := ZFSet.pair_inj.mp he
-            exact congrArg (fun a ↦ ZFSet.pair a p) (check_inj_local P.one hc.symm)⟩⟩,
+            exact congrArg (fun a ↦ ZFSet.pair a p) (check_inj_pfa hc.symm)⟩⟩,
       fun _ _ _ _ _ _ h1 h2 ↦ by
         obtain ⟨_, _, rfl, rfl⟩ := (Filling.pair_mem_pairSep.mp h1).2.2
         obtain ⟨_, _, he, rfl⟩ := (Filling.pair_mem_pairSep.mp h2).2.2
@@ -505,14 +495,6 @@ theorem isName_nice_of_subset {Q one η : ZFSet.{u}} (ho : one ∈ Q)
     (hpair : ∀ z ∈ η, ∃ x, ∃ p ∈ Q, z = ZFSet.pair (check one x) p) : IsName Q η :=
   isName_iff.mpr fun z hz ↦ let ⟨x, p, hp, he⟩ := hpair z hz
     ⟨check one x, p, he, hp, isName_check ho x⟩
-
-/-- Union of two sets of size `≤ ℵ₁` has size `≤ ℵ₁`. -/
-theorem union_size_aleph1 {V : Set ZFSet.{u}} [TransitiveModel V] {A B : ZFSet.{u}}
-    (hAV : A ∈ V) (hBV : B ∈ V)
-    (hAsz : HasInjectionIn V A (aleph1In V)) (hBsz : HasInjectionIn V B (aleph1In V)) :
-    HasInjectionIn V (A ∪ B) (aleph1In V) :=
-  hasInjectionIn_union_of_card aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In
-    hAV hBV hAsz hBsz
 
 /-- Every singleton in `V` has size `≤ ℵ₁`. -/
 theorem singleton_size_aleph1 {V : Set ZFSet.{u}} [TransitiveModel V] {x : ZFSet.{u}}
@@ -877,9 +859,9 @@ theorem descend_nice_tree_name {hP : PowerBase M} (sd : SourceData hP) {G : Set 
       · exact hrS_sub hp
       · exact hrζ_sub hp
       · exact hrν_sub hp)
-    (union_size_aleph1 (union_mem (singleton_mem hp₀N) hrS_N) (union_mem hrζ_N hrν_N)
-      (union_size_aleph1 (singleton_mem hp₀N) hrS_N (singleton_size_aleph1 hp₀N) hrS_sz)
-      (union_size_aleph1 hrζ_N hrν_N hrζ_sz hrν_sz))
+    (hasInjectionIn_union_aleph1 (union_mem (singleton_mem hp₀N) hrS_N) (union_mem hrζ_N hrν_N)
+      (hasInjectionIn_union_aleph1 (singleton_mem hp₀N) hrS_N (singleton_size_aleph1 hp₀N) hrS_sz)
+      (hasInjectionIn_union_aleph1 hrζ_N hrν_N hrζ_sz hrν_sz))
   let i_star := i₁ ∪ j
   have hi_star : i_star ∈ κ := by
     have hjκ : j ∈ κ := hκ_eq ▸ hjd

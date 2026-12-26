@@ -226,7 +226,7 @@ theorem small_nil (hD : Rows M r D) (hr : Reads M (nm M D κ) S t d) (ht : IsNod
   obtain ⟨s', hs', rfl⟩ := List.mem_map.mp hs
   exact hf s' hs'
 
-private theorem replicate_get {k n n' e : ℕ}
+theorem replicate_get {k n n' e : ℕ}
     (h : (List.replicate k 0 ++ [n + 1])[e]? = some (n' + 1)) : n' = n := by
   rcases Nat.lt_or_ge e k with he | he
   · rw [List.getElem?_append_left (by simpa), List.getElem?_replicate_of_lt he] at h

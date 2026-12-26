@@ -54,9 +54,6 @@ private def Cand (N : Set ZFSet.{u}) [TransitiveModel N] (o v K V t E : ZFSet.{u
   ∀ C ∈ powersetIn N ZFSet.omega.{u},
     (∀ i ∈ ZFSet.omega.{u}, Often fun k ↦ k ∈ C ∧ ZFSet.pair i k ∈ E) → PositiveOn o v (· ∈ C)
 
-private theorem snoc_mem_model {s k : ZFSet.{u}} (hs : s ∈ N) (hk : k ∈ N) : snoc s k ∈ N :=
-  insert_mem (pair_mem (dom_mem hs) hk) hs
-
 private theorem definable_snoc : Definable3 N fun y s k ↦ y = snoc s k :=
   ((PureDelta0.isSnoc.{u} 1 2 0).toDefinable3 (M := N) [] (by simp)).of_iff fun _ _ ↦ Iff.rfl
 
@@ -76,7 +73,7 @@ private theorem exists_cand (hs : IsSequentialIn N o v) {K V t : ZFSet.{u}} (hK 
     refine pairSep_mem ?_ hw hw
     unfold Avoid.Gap
     zfdef [hsnoc]
-    exact fun _ ha _ hb ↦ snoc_mem_model ha hb
+    exact fun _ ha _ hb ↦ extBin_mem ha hb
   have hAm {n k : ZFSet.{u}} (hn : n ∈ ZFSet.omega.{u}) (hk : k ∈ ZFSet.omega.{u}) :
       ZFSet.pair n k ∈ A ↔ ZFSet.pair t k ∈ K ∧ ∀ j ∈ n, ¬ Gap V t k j :=
     pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨hn, hk, h⟩⟩
@@ -93,7 +90,7 @@ private theorem exists_cand (hs : IsSequentialIn N o v) {K V t : ZFSet.{u}} (hK 
         refine sep_mem_of_definable ?_ hw
         unfold Avoid.Gap
         zfdef [hsnoc]
-        exact fun _ ha _ hb ↦ snoc_mem_model ha hb
+        exact fun _ ha _ hb ↦ extBin_mem ha hb
       rcases hs.split _ (section_mem hnN hA) Y hY
         (ih.mono fun k hk h ↦ ZFSet.mem_sep.mpr ⟨hk, h⟩) with h | h
       · exact (hgap _ hn (h.mono fun k _ h ↦ (ZFSet.mem_sep.mp h.2).2)).elim
@@ -163,11 +160,11 @@ private theorem exists_gap_sets (hs : IsSequentialIn N o v) (hoN : o ∈ N) (hv 
         ⟨fun h ↦ h.2.2, fun h ↦ ⟨ht, hk, h⟩⟩⟩
     unfold Avoid.Gap
     zfdef [hsnoc]
-    exact fun _ ha _ hb ↦ snoc_mem_model ha hb
+    exact fun _ ha _ hb ↦ extBin_mem ha hb
   have hcand : Definable2 N (Cand N o v K V) := by
     unfold Cand Often PositiveOn Avoid.Gap
     zfdef [hsnoc]
-    exact fun _ ha _ hb ↦ snoc_mem_model ha hb
+    exact fun _ ha _ hb ↦ extBin_mem ha hb
   obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable (P := fun t E ↦
       (∃ E ∈ powersetIn N (ZFSet.prod ZFSet.omega ZFSet.omega), Cand N o v K V t E) →
         Cand N o v K V t E) hFS hQ (by zfdef [hcand]) fun t _ ↦ by
@@ -184,7 +181,7 @@ private theorem exists_gap_sets (hs : IsSequentialIn N o v) (hoN : o ∈ N) (hv 
     refine pairSep_mem ?_ hFS hw
     unfold Avoid.Gap
     zfdef [hsnoc]
-    all_goals exact fun _ ha _ hb ↦ snoc_mem_model ha hb
+    all_goals exact fun _ ha _ hb ↦ extBin_mem ha hb
   refine ⟨K, hK, hKm, ZFSet.pairSep (fun t k ↦ ZFSet.pair t k ∈ K ∧
     ¬ ∃ E ∈ powersetIn N (ZFSet.prod ZFSet.omega ZFSet.omega), Cand N o v K V t E) FS ZFSet.omega,
       mem_null.mpr ⟨pairSep_mem (by zfdef [hcand]) hFS hw, pairSep_subset, fun u hu hp ↦ ?_⟩,

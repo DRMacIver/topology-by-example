@@ -145,15 +145,6 @@ theorem defTerm_union {M : Set ZFSet.{u}} [TransitiveModel M]
     DefTerm M fun ρ ↦ t ρ ∪ s ρ :=
   defTerm_of_term2 (term_union (.var 0) (.var 1)) ht hs
 
-/-- `insert` preserves `DefTerm`. -/
-theorem defTerm_insert {M : Set ZFSet.{u}} [TransitiveModel M]
-    {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M t) (hs : DefTerm M s) :
-    DefTerm M fun ρ ↦ insert (t ρ) (s ρ) :=
-  let h := defTerm_union (defTerm_singleton ht) hs
-  ⟨fun ρ hρ ↦ insert_mem (ht.mem ρ hρ) (hs.mem ρ hρ),
-    h.graph.of_iff fun _ _ ↦ by
-      simp only [ZFSet.ext_iff, ZFSet.mem_union, ZFSet.mem_singleton, ZFSet.mem_insert_iff]⟩
-
 /-- `check` preserves `DefTerm` when `one ∈ M`. -/
 theorem defTerm_check {M : Set ZFSet.{u}} [TransitiveModel M]
     {one : ZFSet.{u}} {t : (ℕ → ZFSet.{u}) → ZFSet.{u}}

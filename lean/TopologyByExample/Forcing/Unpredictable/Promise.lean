@@ -52,12 +52,9 @@ private noncomputable def turnedAll (F : ZFSet.{u}) : ZFSet.{u} :=
 private theorem isInv : IsInvolution (finSeqs ZFSet.omega) exchanges.{u} :=
   turns_isInvolution exchange_isLevelwise
 
-private theorem bin_seq (ht : t ∈ rndBinSeqs.{u}) : t ∈ finSeqs ZFSet.omega :=
-  rndBinSeqs_subset_finSeqs ht
-
 private theorem turn_turn_bin (ht : t ∈ rndBinSeqs.{u}) :
     turn ZFSet.omega exchange (turn ZFSet.omega exchange t) = t :=
-  turn_turn exchange_isLevelwise (bin_seq ht)
+  turn_turn exchange_isLevelwise (node_fin ht)
 
 private theorem turned_mem (ha : a ∈ V) : turned a ∈ V := by
   have hF : finSeqs ZFSet.omega.{u} ∈ V := finSeqs_mem_of_mem omega_mem
@@ -66,14 +63,14 @@ private theorem turned_mem (ha : a ∈ V) : turned a ∈ V := by
 
 private theorem mem_turned (ht : t ∈ rndBinSeqs.{u}) :
     t ∈ turned a ↔ turn ZFSet.omega exchange t ∈ a :=
-  (mem_img_turns exchange_isLevelwise).trans (and_iff_right (bin_seq ht))
+  (mem_img_turns exchange_isLevelwise).trans (and_iff_right (node_fin ht))
 
 private theorem turned_sub (ha : a ⊆ rndBinSeqs.{u}) : turned a ⊆ rndBinSeqs := fun t ht ↦ by
   obtain ⟨h1, h2⟩ := (mem_img_turns exchange_isLevelwise).mp ht
   exact turn_turn exchange_isLevelwise h1 ▸ turn_bin (ha h2)
 
 private theorem turned_turned (ha : a ⊆ rndBinSeqs.{u}) : turned (turned a) = a :=
-  isInv.img_img fun _ ht ↦ bin_seq (ha ht)
+  isInv.img_img fun _ ht ↦ node_fin (ha ht)
 
 private theorem mem_turnedAll (hF : ∀ a ∈ F, a ⊆ rndBinSeqs.{u}) :
     b ∈ turnedAll F ↔ ∃ a ∈ F, b = turned a := by
@@ -165,7 +162,7 @@ private theorem branch_turned (h : Branch (turned a) x) :
   have h2 := h _ h1 fun z hz ↦ by
     obtain ⟨m, -, hf⟩ := mem_finSeqs.mp h1
     obtain ⟨n, -, i, -, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hz)
-    obtain ⟨j, hj, hji⟩ := (mem_turn hl (bin_seq ht)).mp hz
+    obtain ⟨j, hj, hji⟩ := (mem_turn hl (node_fin ht)).mp hz
     obtain ⟨-, -, i', -, hi', hij⟩ := RandomGuess.pair_mem_pairSep.mp (htx hj)
     exact hl.unique (hl.symm hij) hji ▸ hi'
   rw [mem_turned h1, turn_turn_bin ht] at h2
@@ -178,7 +175,7 @@ private theorem rows_turned (h : Rows V F) : Rows V (turnedAll F) where
     obtain ⟨a, ha, rfl⟩ := (mem_turnedAll h.sub).mp hb
     have htB := turned_sub (h.sub a ha) ht
     exact (mem_turned hs).mpr (h.pre a ha _ ((mem_turned htB).mp ht) _ (turn_bin hs)
-      (turn_mono exchange_isLevelwise (bin_seq hs) (bin_seq htB) hst))
+      (turn_mono exchange_isLevelwise (node_fin hs) (node_fin htB) hst))
   count x hx hxp := by
     obtain ⟨e, he, h1, h2⟩ := h.count _ (turnedPoint_mem hx) (turnedPoint_isPoint hxp)
     have hw : ZFSet.omega.{u} ∈ V := omega_mem
@@ -204,7 +201,7 @@ private theorem thin_turned (hF : ∀ a ∈ F, a ⊆ rndBinSeqs.{u}) (h : Thin V
   have htB := turned_sub h.1.2.1 ht
   obtain ⟨s, hs, hts, hsa⟩ := h.2 a ha _ ((mem_turned htB).mp ht)
   have hsB := h.1.2.1 hs
-  have h1 := turn_mono exchange_isLevelwise (bin_seq (turn_bin htB)) (bin_seq hsB) hts
+  have h1 := turn_mono exchange_isLevelwise (node_fin (turn_bin htB)) (node_fin hsB) hts
   rw [turn_turn_bin htB] at h1
   refine ⟨_, (mem_turned (turn_bin hsB)).mpr ((turn_turn_bin hsB).symm ▸ hs), h1, fun h2 ↦ hsa ?_⟩
   rw [mem_turned (turn_bin hsB), turn_turn_bin hsB] at h2

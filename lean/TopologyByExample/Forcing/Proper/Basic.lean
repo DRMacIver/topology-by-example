@@ -942,39 +942,6 @@ theorem exists_formula_forcesPairMem :
       · exact hopH
       · exact hρH 6).mpr hFM
 
-/-- Definability of `ForcesMem poset r (opairName one (check one n) (check one β)) τ`
-inside `M` as a 3-ary predicate on `(r, n, β)`. -/
-theorem definable3_forcesPairMem_public (poset : ForcingPoset M) {τ : ZFSet.{u}} (hτM : τ ∈ M) :
-    Definable3 M (fun r n β =>
-      ForcesMem poset r (opairName poset.one (check poset.one n) (check poset.one β)) τ) := by
-  have hCk := definable2_check (M := M) poset.one_mem
-  have hOp := definable3_opairName (M := M) poset.one_mem
-  have hFM := definable3_forcesMem poset
-  have hFMτ : Definable2 M (fun q op => ForcesMem poset q op τ) :=
-    ((hFM.reindex (fun | 0 => 1 | 1 => 2 | 2 => 0 | n => n)).spec hτM).of_iff fun _ _ => by
-      simp only [Function.comp_apply, envCons_zero, envCons_succ]
-  have hEx : DefinablePred M (fun ρ =>
-      ∃ cx ∈ M, cx = check poset.one (ρ 1) ∧
-      ∃ cy ∈ M, cy = check poset.one (ρ 2) ∧
-      ∃ op ∈ M, op = opairName poset.one cx cy ∧
-      ForcesMem poset (ρ 0) op τ) :=
-    (DefinablePred.ex
-      ((hCk.reindex (fun | 0 => 2 | 1 => 0 | n => n)).and
-        (DefinablePred.ex
-          ((hCk.reindex (fun | 0 => 4 | 1 => 0 | n => n)).and
-            (DefinablePred.ex
-              ((hOp.reindex (fun | 0 => 2 | 1 => 1 | 2 => 0 | n => n)).and
-                (hFMτ.reindex (fun | 0 => 3 | 1 => 0 | n => n)))))))).of_iff fun _ _ => by
-      simp only [Function.comp_apply, envCons_zero, envCons_succ]
-  refine hEx.of_iff fun ρ hρ => ?_
-  constructor
-  · rintro ⟨cx, _, rfl, cy, _, rfl, op, _, rfl, hF⟩; exact hF
-  · intro hF
-    have hcxM := check_mem poset.one_mem (hρ 1)
-    have hcyM := check_mem poset.one_mem (hρ 2)
-    have hopM := opairName_mem poset.one_mem hcxM hcyM
-    exact ⟨_, hcxM, rfl, _, hcyM, rfl, _, hopM, rfl, hF⟩
-
 /-- **Reflection of Function-Value Deciding Dense Set**: if `N ≺ H(θ)^M` contains
 `poset.P, poset.le, poset.one, p, τ` and `n ∈ ω`, then the set
 `D_n = {r ∈ poset.P | (∃ β ∈ ω₁^M, r ⊩* (ň, β̌) ∈ τ) ∨ poset.Incompat r p}` belongs to `N`. -/
@@ -1001,7 +968,7 @@ theorem elemSubmodel_decides_fun_value_mem {θ N : ZFSet.{u}} (hθM : θ ∈ M)
       ForcesMem poset r (opairName poset.one (check poset.one n) (check poset.one β)) τ) ∨
     poset.Incompat r p) poset.P
   have hDM : D ∈ M := by
-    have hFPM := definable3_forcesPairMem_public poset hτM
+    have hFPM := definable3_forcesPairMem poset hτM
     have hFPMn : Definable2 M (fun r β =>
         ForcesMem poset r (opairName poset.one (check poset.one n) (check poset.one β)) τ) :=
       ((hFPM.reindex (fun | 0 => 1 | 1 => 0 | 2 => 2 | n => n)).spec hnM).of_iff fun _ _ => by
@@ -2330,7 +2297,7 @@ theorem proper_preserves_aleph1 (M : CTM.{u}) (poset : ForcingPoset M.carrier)
         ForcesMem poset r (opairName poset.one (check poset.one n) (check poset.one α)) τ →
         α ∈ δ) poset.P
     have hEM : E ∈ M.carrier := by
-      have hFPM := definable3_forcesPairMem_public poset hτM
+      have hFPM := definable3_forcesPairMem poset hτM
       have hPred : Definable1 M.carrier (fun q => ∃ δ ∈ aleph1In M.carrier,
           ∀ r ∈ poset.P, poset.Le r q → ∀ n ∈ ZFSet.omega.{u}, ∀ α ∈ aleph1In M.carrier,
             ForcesMem poset r (opairName poset.one (check poset.one n) (check poset.one α)) τ →

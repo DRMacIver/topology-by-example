@@ -21,6 +21,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureBranch
 
 open TransitiveModel
+open FormulaMeta (term_powersetIn term_singleton)
 
 namespace Formula
 
@@ -37,7 +38,7 @@ theorem decoded (ht : Term t) (hs : Term s) :
       (fun _ _ _ hx _ hy ↦ decode_mem hx hy) ?_
     have hd : Uniform.{u} fun V _ ρ ↦ ∃ i ∈ ZFSet.prod (ρ 1) (ρ 1), ∃ g ∈ powersetIn V square,
         ρ 0 = ZFSet.pair i g ∧ ∀ z ∈ square, z ∈ g ↔ ZFSet.pair i z ∈ ρ 2 := by
-      uform [product, power, number_pairs]
+      uform [product, term_powersetIn, number_pairs]
     exact hd.of_iff fun _ _ _ _ ↦ ZFSet.mem_pairSep.symm
   exact ⟨fun V _ ρ h ↦ decode_mem (ht.mem V ρ h) (hs.mem V ρ h),
     app₃ (R := fun V _ y x z ↦ y = decode V x z) h (.var 0) ht.shift hs.shift⟩
@@ -78,10 +79,9 @@ theorem selects (ht : Term t) (hs : Term s) (hr : Term r)
     {d : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
     (hd : Term d) : Uniform fun V _ ρ ↦ Selects (t V ρ) (s V ρ) (r V ρ) (d V ρ) := by
   unfold Selects
-  uform [single, Term.value, ht, hs, hr, hd, ht.shift, hs.shift, hr.shift, hd.shift,
+  uform [term_singleton, Term.value, ht, hs, hr, hd, ht.shift, hs.shift, hr.shift, hd.shift,
     ht.shift.shift, hs.shift.shift, hr.shift.shift, hd.shift.shift]
 
 end Formula
-
 
 end TopologyByExample.Forcing.CaptureBranch

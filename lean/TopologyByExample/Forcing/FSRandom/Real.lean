@@ -160,9 +160,9 @@ private theorem mem_rndLevelSet_cyl_iff {m k : ℕ} (hmk : m ≤ k) (v : Fin m �
       cases hw : w ⟨j.val, lt_of_lt_of_le j.isLt hmk⟩ <;> cases hv : v j
       · rfl
       · rw [hw, hv] at hb; simp only [Bool.false_eq_true, ↓reduceIte] at hb
-        exact (zfNat_zero_ne_one hb).elim
+        exact (zfNat_zero_ne_zfNat_one hb).elim
       · rw [hw, hv] at hb; simp only [Bool.false_eq_true, ↓reduceIte] at hb
-        exact (zfNat_zero_ne_one hb.symm).elim
+        exact (zfNat_zero_ne_zfNat_one hb.symm).elim
       · rfl
     · have hMem : ZFSet.pair (zfNat.{u} i.val) (if v i then zfNat.{u} 1 else ∅) ∈
           rndOfFinBool.{u} w :=
@@ -173,9 +173,9 @@ private theorem mem_rndLevelSet_cyl_iff {m k : ℕ} (hmk : m ≤ k) (v : Fin m �
       cases hw : w ⟨i.val, lt_of_lt_of_le i.isLt hmk⟩ <;> cases hv : v i
       · rfl
       · rw [hw, hv] at hb; simp only [Bool.false_eq_true, ↓reduceIte] at hb
-        exact (zfNat_zero_ne_one hb.symm).elim
+        exact (zfNat_zero_ne_zfNat_one hb.symm).elim
       · rw [hw, hv] at hb; simp only [Bool.false_eq_true, ↓reduceIte] at hb
-        exact (zfNat_zero_ne_one hb).elim
+        exact (zfNat_zero_ne_zfNat_one hb).elim
       · rfl
   · intro hExt
     right; intro pr hpr
@@ -442,7 +442,7 @@ theorem fsRndMeas_fsRndBitTree (n : ℕ) {b : ZFSet.{u}} (hb2 : b ∈ zfNat.{u} 
   have hFlag : (if flag then zfNat.{u} 1 else ∅) = b := by
     rcases eq_zero_or_one_of_mem_two hb2 with rfl | rfl
     · simp [flag]
-    · have hne : zfNat.{u} 1 ≠ ∅ := zfNat_zero_ne_one.symm
+    · have hne : zfNat.{u} 1 ≠ ∅ := zfNat_zero_ne_zfNat_one.symm
       simp [flag, hne]
   have hTerm : ∀ v : Fin (n + 1) → Bool,
       fsRndMeas (fsRndBitTree (zfNat.{u} n) b ∩ fsRndCylTree (rndOfFinBool.{u} v)) =
@@ -487,8 +487,8 @@ theorem fsRndMeas_fsRndBitTree (n : ℕ) {b : ZFSet.{u}} (hb2 : b ∈ zfNat.{u} 
         cases hw0 : w ⟨n, Nat.lt_succ_self n⟩ <;> cases hf0 : flag <;>
           simp only [hw0, hf0, Bool.false_eq_true, Bool.true_eq_false, ↓reduceIte] at hbEq hv
         · exact (hv trivial).elim
-        · exact zfNat_zero_ne_one hbEq.symm
-        · exact zfNat_zero_ne_one hbEq
+        · exact zfNat_zero_ne_zfNat_one hbEq.symm
+        · exact zfNat_zero_ne_zfNat_one hbEq
         · exact (hv trivial).elim
       unfold rndDensity at hLe; rw [hEmp, Finset.card_empty] at hLe; simpa using hLe
   simp_rw [hTerm]
@@ -532,7 +532,7 @@ theorem fsRndMeas_fsRndBitTree_disjoint (n : ℕ) :
     rintro ⟨h0, h1⟩
     have hnDom : zfNat.{u} n ∈ dom (rndOfFinBool.{u} w) := by
       rw [dom_eq_of_isFunc (rndOfFinBool_isFunc w)]; exact zfNat_mem_iff.mpr (Nat.lt_succ_self n)
-    exact zfNat_zero_ne_one ((isFunction_of_isFunc (rndOfFinBool_isFunc w)).2 _ _ _
+    exact zfNat_zero_ne_zfNat_one ((isFunction_of_isFunc (rndOfFinBool_isFunc w)).2 _ _ _
       ((ZFSet.mem_sep.mp h0).2 hnDom) ((ZFSet.mem_sep.mp h1).2 hnDom))
   unfold rndDensity at hLe; rw [hEmp, Finset.card_empty] at hLe; simpa using hLe
 
@@ -1091,7 +1091,7 @@ theorem fsIter_stage_H_meets_dense (M : CTM.{u}) {book α : ZFSet.{u}}
   have hCCCα : HasCCC M.carrier Pα := fsIter_hasCCC M hBookM hBookFunc α hαIns
   let H := ZFSet.sep (fun ξ => ∃ p ∈ genericSet P₂ G, ZFSet.pair α ξ ∈ p) (aleph1In M.carrier)
   obtain ⟨_, _, _, _, _, hRestrGα⟩ :=
-    b3_fsIter_stage_filter_basic M hBookM hBookFunc hα2 hGood hG
+    fsIter_stage_filter_basic M hBookM hBookFunc hα2 hGood hG
   have hMemH : ∀ ξ, ξ ∈ H ↔ ξ ∈ aleph1In M.carrier ∧ ∃ p ∈ G, ZFSet.pair α ξ ∈ p := fun ξ => by
     simp only [H, ZFSet.mem_sep]
     exact and_congr_right fun _ => exists_congr fun p =>
@@ -1120,7 +1120,7 @@ theorem fsIter_stage_H_meets_dense (M : CTM.{u}) {book α : ZFSet.{u}}
       (α ∈ dom q ∧ FSInA Pα.P Pα.le g (restrict q α) (apply q α)) ∨
       (∃ ξ ∈ aleph1In M.carrier, ∀ r ∈ Pα.P, Pα.Le r (restrict q α) → ∀ η ∈ aleph1In M.carrier,
         ¬ (FSNameMem Pα.P Pα.le (apply book α) r η ξ ∧ FSInA Pα.P Pα.le g r η))) Pα1.P
-  have hUDM : UD ∈ M.carrier := b3_fsIter_stage_ud_mem M hBookM hBookFunc hα2 hαIns2 hgCnt
+  have hUDM : UD ∈ M.carrier := fsIter_stage_ud_mem M hBookM hBookFunc hα2 hαIns2 hgCnt
   have hUDDense : Pα1.IsDense UD := by
     classical
     intro w hw
@@ -1395,7 +1395,7 @@ theorem fsRndReal_mem_cantorRealsIn (M : CTM.{u}) {book eBook bitIdx α : ZFSet.
   have hRαMGα : Rα ∈ MGα := fsEvalRel_mem_ext hSubMGα (apply_mem_codomain hBookFunc hα2) hGαSet
   let H := ZFSet.sep (fun ξ => ∃ p ∈ genericSet P₂ G, ZFSet.pair α ξ ∈ p) (aleph1In M.carrier)
   obtain ⟨_, hHSub, _, hHUp, hHDir, _⟩ :=
-    b3_fsIter_stage_filter_basic M hBookM hBookFunc hα2 (hAllGood α hα2) hG
+    fsIter_stage_filter_basic M hBookM hBookFunc hα2 (hAllGood α hα2) hG
   have hHDense := fsIter_stage_H_meets_dense M hBookM hBookFunc hα2 (hAllGood α hα2) hG
   let r := fsRndReal bitIdx (genericSet P₂ G) α
   have hrMG : r ∈ MG := fsRndReal_mem_ext hSubMG hBitM hBitFunc hα2 hGSetMG

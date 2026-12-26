@@ -148,25 +148,6 @@ theorem mem_quotient_iff {j i p q : ZFSet.{u}} (hj : j ∈ d.δ) (hi : i ∈ d.�
   exact (residual_iff (d.hor_cut hj hi hs) hg (mem_product.mpr ⟨hrp, hrq⟩) hle hred).trans
     (hsplit _ hrp _ hrq)
 
-private theorem definable_restrict_eq_const {W : Set ZFSet.{u}} [TransitiveModel W]
-    {A : ZFSet.{u}} (hA : A ∈ W) :
-    Definable2 W (fun s t ↦ t = restrict s A) := by
-  have hr : Definable2 W (fun s t ↦ ∀ z ∈ W, z ∈ t ↔ z ∈ s ∧
-      ∃ x ∈ A, ∃ y ∈ W, z = ZFSet.pair x y) := by zfdef
-  refine hr.of_iff fun ρ hρ ↦ ?_
-  change _ ↔ ρ 1 = restrict (ρ 0) A
-  constructor
-  · intro heq; ext z
-    by_cases hz : z ∈ W
-    · rw [heq z hz, mem_restrict]
-      exact and_congr_right fun _ ↦ exists_congr fun x ↦ and_congr_right fun _ ↦
-        exists_congr fun y ↦ ⟨And.right, fun hp ↦ ⟨snd_pair x y ▸ snd_mem (hp ▸ hz), hp⟩⟩
-    · exact ⟨fun h ↦ (hz (TransitiveModel.trans (hρ 1) h)).elim,
-        fun h ↦ (hz (TransitiveModel.trans (restrict_mem (hρ 0) hA) h)).elim⟩
-  · intro heq z hz; rw [heq, mem_restrict]
-    exact and_congr_right fun _ ↦ exists_congr fun x ↦ and_congr_right fun _ ↦
-      exists_congr fun y ↦ ⟨fun hp ↦ ⟨snd_pair x y ▸ snd_mem (hp ▸ hz), hp⟩, And.right⟩
-
 /-- Compatibility reflection from the horizontal quotient to `S` on `usedSet i \ usedSet j`,
 valid in any further universe `W` containing `M[G]`. -/
 theorem quotient_reflects_lift {j i : ZFSet.{u}} (hj : j ∈ d.δ) (hi : i ∈ d.δ) (hs : j ⊆ i)
@@ -203,9 +184,9 @@ theorem quotient_reflects_lift {j i : ZFSet.{u}} (hj : j ∈ d.δ) (hi : i ∈ d
     have hd_od := hMW hdiff_od
     have hdef_rel := he_W.definable_relabel
     have hdef_res_ev : Definable2 W (fun s t ↦ t = restrict s (i \ j)) :=
-      definable_restrict_eq_const hd_ev
+      definable_restrict_eq hd_ev
     have hdef_res_od : Definable2 W (fun s t ↦ t = restrict s (oddSet (i \ j))) :=
-      definable_restrict_eq_const hd_od
+      definable_restrict_eq hd_od
     have hdef_R : Definable2 W (fun x y ↦ ∃ p ∈ (d.realIter hi).poset.P,
         ∃ q ∈ (d.discPoset hi).P, x = CaptureJoint.pack p q ∧
         ∃ g ∈ W, g = CaptureIteration.guide p d.C.indices ∧

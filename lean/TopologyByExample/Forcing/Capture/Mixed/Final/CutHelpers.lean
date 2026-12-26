@@ -40,6 +40,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureFinal
 
 open TransitiveModel Elementary TreePoset FormulaMeta
+open CaptureFormula (uniform_check)
 
 /-- A set of pairs `A ⊆ T × Q.P` whose distinct comparable tree nodes carry incompatible
 `Q`-conditions. -/
@@ -200,7 +201,7 @@ theorem exists_pair_antichain_of_not_target (U : CTM.{u}) (P : ForcingPoset U.ca
     have hFM : Definable2 U.carrier fun s x ↦ ForcesMem P s x τ :=
       ((definable3_forcesMem P).reindex fun | 0 => 1 | 1 => 2 | _ => 0).spec hτU
     have hChk : Definable2 U.carrier fun x c ↦ c = check P.one x :=
-      (((CaptureCanonical.definable (V := U.carrier) CaptureMarks.checked_any).reindex
+      (((CaptureCanonical.definable (V := U.carrier) uniform_check).reindex
         fun | 0 => 2 | 1 => 0 | _ => 1).spec P.one_mem).of_iff fun _ _ ↦ by
         simp only [Function.comp_apply, envCons_zero, envCons_succ]
     exact sep_mem_of_definable ((DefinablePred.bex_const trans hTU

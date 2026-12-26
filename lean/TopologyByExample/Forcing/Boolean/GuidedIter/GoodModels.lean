@@ -13,6 +13,7 @@ public import TopologyByExample.Forcing.Capture.Frame.Patterns.Restriction
 import TopologyByExample.Forcing.Boolean.Elementary.Relations
 import TopologyByExample.Forcing.Boolean.Elementary.CardHelpers
 import TopologyByExample.Forcing.Boolean.Elementary.SkolemHull
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Good countable elementary submodels with a generic pattern trace
@@ -114,7 +115,7 @@ theorem exists_goodModel_at (M : CTM.{u}) {D θ X S : ZFSet.{u}} (hD : D ∈ M.c
   let Dg := ZFSet.sep (fun a ↦ ∃ a₀ ∈ P.P, ∃ K₀ ∈ M.carrier, ∃ t ∈ a, Candidate a₀ K₀ ∧
     ZFSet.pair a t ∈ Q.P ∧ dom t = D ∩ K₀ ∧ IsNGenericIn M.carrier P K₀ a ∧ Met a K₀ t) P.P
   have hDgM : Dg ∈ M.carrier := by
-    have hSk := Elementary.definable2_skolemHull hθ.space_mem hRM
+    have hSk := definable2_skolemHull hθ.space_mem hRM
     have hCand : Definable2 M.carrier Candidate := by
       have hω := aleph1In_mem (M := M.carrier)
       unfold Candidate

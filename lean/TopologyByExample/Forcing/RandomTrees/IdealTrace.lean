@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomTrees.IdealCode
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Internal.FiniteBound
 
 /-!
 # The part of a directed ideal in a smaller model
@@ -220,7 +221,7 @@ theorem IsDirectedIdeal.exists_trace {K N : Set ZFSet.{u}} [TransitiveModel K] [
         fun n hn ↦ (zero_mem_code hn).trans (hrow n hn).symm, fun k hk ↦ by
           obtain ⟨x, hx, -⟩ := hff.2 k hk
           have hxC := (ZFSet.pair_mem_prod.mp (hff.1 hx)).2
-          obtain ⟨m, hm, hb⟩ := exists_bound_of_finite ((hyb x hxC).image g) (by
+          obtain ⟨m, hm, hb⟩ := exists_omega_bound_finite ((hyb x hxC).image g) (by
             rintro _ ⟨a, ha, rfl⟩
             exact hgω a (hCδ hxC ha.1))
           refine ⟨m, hm, fun n hn hmn hnc ↦ ?_⟩
@@ -278,7 +279,7 @@ theorem IsDirectedIdeal.exists_trace {K N : Set ZFSet.{u}} [TransitiveModel K] [
     · have hn := hg a (hzδ ha)
       have h' := hts _ (hgω a (hzδ ha)) ((hc.mem_code_iff hn).mpr ha)
       exact (ZFSet.mem_inter.mp ((hc.mem_code_iff hn).mp (hcm.mp h'))).1
-    · obtain ⟨m, hm, hb⟩ := exists_bound_of_finite (hf.image g) (by
+    · obtain ⟨m, hm, hb⟩ := exists_omega_bound_finite (hf.image g) (by
         rintro _ ⟨a, ha, rfl⟩
         exact hgω a (hzδ ha))
       obtain ⟨n, hn, hmn, hnt⟩ := hti m hm

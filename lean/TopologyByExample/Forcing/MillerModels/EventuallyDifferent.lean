@@ -16,6 +16,7 @@ import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
 import all TopologyByExample.Forcing.Examples.CichonCohen
 import all TopologyByExample.Forcing.Examples.CichonInternal
+import TopologyByExample.Forcing.RandomGuess.Weight
 
 /-!
 # Functions which are eventually different from `ℵ₁` given ones
@@ -37,6 +38,7 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel PartitionTight Filter
+open RandomGuess (primrec_two_pow)
 
 /-- The set selects at most one number below `2 ^ (n + 2)` for each `n`. -/
 @[expose] def Selects (S : Set ℕ) : Prop := ∀ n, ∀ v < 2 ^ (n + 2), ∀ w < 2 ^ (n + 2),
@@ -48,14 +50,6 @@ function with values below `2 ^ (n + 2)` is eventually different from them. -/
   ∀ D ∈ M, D ⊆ powersetIn M ZFSet.omega → HasInjectionIn M D (aleph1In M) →
     ∃ z : ℕ → ℕ, {k | z k.unpair.1 = k.unpair.2} ∈ reals M ∧ (∀ n, z n < 2 ^ (n + 2)) ∧
       ∀ S : Set ℕ, natSet S ∈ D → Selects S → ∀ᶠ n in atTop, Nat.pair n (z n) ∉ S
-
-/-- Powers of two form a primitive recursive function. -/
-theorem primrec_two_pow : Primrec fun n : ℕ ↦ 2 ^ n :=
-  (Primrec.nat_rec₁ (f := fun _ m ↦ 2 * m) 1
-    (Primrec.nat_mul.comp (Primrec.const 2) Primrec.snd)).of_eq fun n ↦ by
-      induction n with
-      | zero => rfl
-      | succ n ih => exact (congrArg (2 * ·) ih).trans (pow_succ' 2 n).symm
 
 section Hitting
 
@@ -146,13 +140,13 @@ private theorem exists_differs {r : ZFSet.{u}} (hr : ZFSet.IsFunc ZFSet.omega (z
     constructor
     · rintro ⟨_, -, ⟨h, h'⟩ | ⟨h, -⟩⟩
       · exact zfNat_mem_natSet.mp ((ZFSet.pair_inj.mp h).1 ▸ h')
-      · exact (zfNat_zero_ne_one (ZFSet.pair_inj.mp h).2.symm).elim
+      · exact (zfNat_zero_ne_zfNat_one (ZFSet.pair_inj.mp h).2.symm).elim
     · exact fun h ↦ ⟨_, zfNat_mem_omega n, .inl ⟨rfl, zfNat_mem_natSet.mpr h⟩⟩
   have hy0 (n : ℕ) : ZFSet.pair (zfNat n) (zfNat 0) ∈ y ↔ n ∉ Y := by
     rw [ZFSet.mem_sep, and_iff_right (ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega n, h02⟩)]
     constructor
     · rintro ⟨_, -, ⟨h, -⟩ | ⟨h, h'⟩⟩
-      · exact (zfNat_zero_ne_one (ZFSet.pair_inj.mp h).2).elim
+      · exact (zfNat_zero_ne_zfNat_one (ZFSet.pair_inj.mp h).2).elim
       · exact fun hn ↦ h' ((ZFSet.pair_inj.mp h).1 ▸ zfNat_mem_natSet.mpr hn)
     · exact fun h ↦ ⟨_, zfNat_mem_omega n, .inr ⟨rfl, fun h' ↦ h (zfNat_mem_natSet.mp h')⟩⟩
   have hyF : ZFSet.IsFunc ZFSet.omega (zfNat 2) y := by
@@ -195,7 +189,7 @@ private theorem exists_differs {r : ZFSet.{u}} (hr : ZFSet.IsFunc ZFSet.omega (z
   obtain ⟨a, rfl⟩ := mem_omega_iff.mp (ZFSet.pair_mem_prod.mp (ZFSet.sep_subset hja)).2
   obtain rfl := (hπm _ _ _).mp hja
   refine ⟨j, zfNat_mem_iff.mp hj, fun h ↦ ?_⟩
-  have h01 : (∅ : ZFSet.{u}) ≠ zfNat 1 := zfNat_zero_ne_one
+  have h01 : (∅ : ZFSet.{u}) ≠ zfNat 1 := zfNat_zero_ne_zfNat_one
   rcases hdiff with ⟨h3, h4⟩ | ⟨h3, h4⟩
   · have h5 := h.mpr (mem_restrict.mp h3).1
     exact (hy0 _).mp h4 h5

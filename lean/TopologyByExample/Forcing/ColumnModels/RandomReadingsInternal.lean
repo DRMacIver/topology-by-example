@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.JointProfiles.Keep
 public import TopologyByExample.Forcing.ColumnModels.RandomReadings
+public import TopologyByExample.Forcing.LindelofCones.Syntax
 import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Layer011
@@ -133,14 +134,16 @@ theorem isReadings_def (w P μ κ S Θ O C D E Y L B : ℕ) :
   pure_formula
 
 private def Expanded (T : Set ZFSet.{u}) : Prop :=
-  ∃ w ∈ T, w = ZFSet.omega ∧ ∃ P ∈ T, (∀ x ∈ T, x ∈ P ↔ x ⊆ w) ∧ ∃ μ ∈ T, AlephAt T w μ ∧
-    ∃ κ ∈ T, AlephAt T μ κ ∧
+  ∃ w ∈ T, w = ZFSet.omega ∧ ∃ P ∈ T, (∀ x ∈ T, x ∈ P ↔ x ⊆ w) ∧ ∃ μ ∈ T, PureFormula.AlephAt T w μ
+    ∧
+    ∃ κ ∈ T, PureFormula.AlephAt T μ κ ∧
     ∃ S ∈ T, ∃ Θ ∈ T, ∃ O ∈ T, ∃ C ∈ T, ∃ D ∈ T, ∃ E ∈ T, ∃ Y ∈ T, ∃ L ∈ T, ∃ B ∈ T,
       IsReadings T w P μ κ S Θ O C D E Y L B
 
 private theorem expanded_def : PureFormula fun (T : Set ZFSet.{u}) _ ↦ Expanded T :=
   .ex ((isOmega 0).toPureFormula.and (.ex (.and (PureFormula.all ((mem 0 1).iff
-    (subset 0 2)).toPureFormula) (.ex ((aleph_def 2 0).and (.ex ((aleph_def 1 0).and
+    (subset 0 2)).toPureFormula) (.ex ((PureFormula.alephAt 2 0).and (.ex ((PureFormula.alephAt 1
+      0).and
       (.ex (.ex (.ex (.ex (.ex (.ex (.ex (.ex (.ex (isReadings_def 12 11 10 9 8 7 6 5 4 3 2 1
         0)))))))))))))))))
 

@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.GradedFull.SmallSpec
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 public import TopologyByExample.Forcing.Universe.Realised
+public import TopologyByExample.Forcing.UnseparatedSteps.Fillers
 import TopologyByExample.Forcing.BoundedQSet.Ground
 import TopologyByExample.Forcing.BoundedQSet.Uniformity
 import TopologyByExample.Forcing.Constructible.DiamondStat
@@ -22,7 +24,6 @@ import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.UnseparatedSteps.Fillers
 import TopologyByExample.Forcing.HitSystems.SmallTree
 import all TopologyByExample.Forcing.CreatureModel.Model
 import all TopologyByExample.Forcing.CreatureQSet.Params
@@ -68,7 +69,7 @@ open PartitionTight (Index)
 variable {M : CTM.{u}}
 
 /-- The small poset which destroys Souslin trees is a filler. -/
-private theorem isFiller_smallTree : IsFiller (smallTreeSpec M) :=
+theorem isFiller_smallTree : IsFiller (smallTreeSpec M) :=
   ⟨(isBackdrop_smallTree M).pic, supplies_smallTree_totallyProper M, smallTree_small M⟩
 
 /-- The ground model, the guesses and the bookkeeping. -/

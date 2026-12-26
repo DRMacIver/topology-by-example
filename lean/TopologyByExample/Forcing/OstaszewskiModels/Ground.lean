@@ -18,6 +18,7 @@ import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.Proper.LaverDecision
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import all TopologyByExample.Forcing.Constructible.Axioms
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # The guessing principle for finite sets from diamond
@@ -126,7 +127,7 @@ private theorem exists_club {Φ h : ZFSet.{u}} (hΦ : Φ ∈ M) (hΦf : IsFins (
   obtain ⟨β, hβ, -, β', hβ', h⟩ := hs γ hγ
   obtain ⟨v, hv, hyv⟩ := h y hy hyγ
   rw [apply_eq_of_mem (isFunction_of_isFunc hhf) hyv]
-  exact mem_trans_aleph1 hδW (mem_trans_aleph1 (mem_aleph1_trans hβ hδW) hv hβ') hβ
+  exact mem_aleph1In_trans hδW (mem_aleph1In_trans (mem_aleph1_trans hβ hδW) hv hβ') hβ
 
 private theorem delta0_consec (w Φ s : ℕ) {L : (ℕ → ZFSet.{u}) → ZFSet.{u} → ZFSet.{u} → Prop}
     (hL : PureDelta0 fun ρ ↦ L (fun i ↦ ρ (i + 4)) (ρ 1) (ρ 0)) :

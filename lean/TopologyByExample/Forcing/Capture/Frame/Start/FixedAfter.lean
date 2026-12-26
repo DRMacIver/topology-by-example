@@ -38,13 +38,13 @@ variable {M N : CTM.{u}} {P Q : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
 has the countable chain condition in the larger model. -/
 theorem after_ccc (h : FixedCounts M.carrier N.carrier)
     (hc : HasCCC N.carrier (P.lift h.sub)) (hg : IsGeneric (P.lift h.sub) G) :
-    FixedCounts (M.extend P (generic_ground hg)).carrier (N.extend _ hg).carrier := by
-  have hs : (M.extend P (generic_ground hg)).carrier ⊆ (N.extend _ hg).carrier := by
+    FixedCounts (M.extend P (IsGeneric.of_lift hg)).carrier (N.extend _ hg).carrier := by
+  have hs : (M.extend P (IsGeneric.of_lift hg)).carrier ⊆ (N.extend _ hg).carrier := by
     rintro _ ⟨τ, ht, hn, rfl⟩
     exact ⟨τ, h.sub ht, hn, rfl⟩
   refine ⟨hs, fun _ hA _ hX hsub hcnt ↦ old_of_old_ordinals hs hA hX hsub hcnt ?_⟩
   intro α hα ho X hx hXα hcX
-  have ha := (isOrdinal_mem_genericExtension_iff (generic_ground hg) ho).mp hα
+  have ha := (isOrdinal_mem_genericExtension_iff (IsGeneric.of_lift hg) ho).mp hα
   obtain ⟨B, hb, hxb⟩ := read_countable_subset hc hg (h.sub ha) hx hXα hcX
   obtain ⟨hb, hs, hbc⟩ := (mem_ctbl (h.sub ha)).mp hb
   have hb' := h.old _ ha _ hb hs hbc

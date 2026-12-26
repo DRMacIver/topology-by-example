@@ -12,6 +12,7 @@ import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.PPoint.Recursion
 import all TopologyByExample.Forcing.PPoint.CH
 import all TopologyByExample.Forcing.TowerQSet.Ultrafilter
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # Ultrafilters which avoid given sets
@@ -33,6 +34,7 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel CccPrecaliber
+open TopologyByExample.Forcing (mem_aleph1In_trans)
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {E T K U e α : ZFSet.{u}}
 
@@ -239,7 +241,7 @@ theorem exists_ultraBase (hCH : CHIn N) (hE : E ∈ N) : ∃ U ∈ N, IsUltraBas
         (PPointConstruction.restrict_function hTf hsub) (fun β hβ ↦ ?_) fun γ hγ β hβ ↦ ?_)
       · rw [heq β hβ]
         exact (ih β hβ (hsub hβ)).1
-      · have hβ' := mem_trans_aleph1 hα hβ hγ
+      · have hβ' := mem_aleph1In_trans hα hβ hγ
         rw [heq γ hγ, heq β hβ']
         exact (ih γ hγ (hsub hγ)).2.1 β hβ _ (apply_mem_codomain hTf (hsub hβ'))
           (pair_mem_restrict.mpr ⟨hTp (hsub hβ'), hβ⟩)

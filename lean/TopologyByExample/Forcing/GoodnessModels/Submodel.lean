@@ -15,6 +15,7 @@ import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.NoNewReals.NameChain
 import all TopologyByExample.Forcing.SplittingCompacta.Extension
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # A numbered union of elementary submodels, and their extensions by ccc posets
@@ -46,6 +47,7 @@ universe u
 namespace TopologyByExample.GoodnessModels
 
 open Forcing Forcing.TransitiveModel Forcing.PPointLimit
+open TopologyByExample.Forcing (mem_aleph1In_trans)
 
 section Filtration
 
@@ -156,7 +158,7 @@ theorem exists_filtration (hX : X ∈ V) (hXc : IsCountableIn V X) :
   have hδO := hCc.1 hδ
   obtain ⟨h0, hcl⟩ := hCs δ hδ
   have htr {α β : ZFSet.{u}} (hα : α ∈ β) (hβ : β ∈ δ) : α ∈ δ :=
-    mem_trans_aleph1 hδO hα hβ
+    mem_aleph1In_trans hδO hα hβ
   have hδ' {ξ : ZFSet.{u}} (hξ : ξ ∈ δ) : ξ ∈ aleph1In V :=
     mem_aleph1_trans hξ hδO
   have hunion (x : ZFSet.{u}) : x ∈ hull δ ↔ ∃ ξ ∈ δ, x ∈ hull ξ := by
@@ -166,7 +168,7 @@ theorem exists_filtration (hX : X ∈ V) (hXc : IsCountableIn V X) :
         ⟨fun ⟨ξ, h⟩ ↦ ⟨ξ, ξ.property, h⟩, fun ⟨ξ, hξ, h⟩ ↦ ⟨⟨ξ, hξ⟩, h⟩⟩
     · have hle {ξ η : ZFSet.{u}} (hη : η ∈ δ) (h : ξ ∈ η) : X ∪ ξ ⊆ X ∪ η := fun x hx ↦
         ZFSet.mem_union.mpr ((ZFSet.mem_union.mp hx).imp_right fun h' ↦
-          mem_trans_aleph1 (hδ' hη) h' h)
+          mem_aleph1In_trans (hδ' hη) h' h)
       rcases lt_trichotomy_aleph1 (hδ' ξ.property) (hδ' η.property)
         with h | h | h
       · exact ⟨η, hle η.property h, fun _ h ↦ h⟩

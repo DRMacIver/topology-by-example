@@ -221,14 +221,15 @@ theorem conds_mem : conds V X τ φ J ∈ V := by
 
 omit S in
 theorem _root_.TopologyByExample.Forcing.PointProduct.small_empty : Small V X τ φ ∅ :=
-  fun _ _ ↦ ⟨∅, (mem_powersetIn rls_mem).mpr ⟨empty_mem V, ZFSet.empty_subset _⟩, empty_countable,
+  fun _ _ ↦ ⟨∅, (mem_powersetIn rls_mem).mpr ⟨empty_mem V, ZFSet.empty_subset _⟩,
+    isCountableIn_empty,
     fun _ h ↦ (ZFSet.notMem_empty _ h).elim, fun _ _ ↦ .inr ⟨∅, ZFSet.omega_zero,
       fun _ _ h ↦ (ZFSet.notMem_empty _ h).elim⟩⟩
 
 theorem one_mem : cond V X τ φ J ∅ ∅ ∈ conds V X τ φ J :=
   mk_mem.mpr ⟨(mem_ctbl S.fams.points_mem).mpr ⟨empty_mem V, ZFSet.empty_subset _,
-    empty_countable⟩, (mem_ctbl (proms_mem S.fams.index_mem S.ideal.mem)).mpr ⟨empty_mem V,
-      ZFSet.empty_subset _, empty_countable⟩, small_empty⟩
+    isCountableIn_empty⟩, (mem_ctbl (proms_mem S.fams.index_mem S.ideal.mem)).mpr ⟨empty_mem V,
+      ZFSet.empty_subset _, isCountableIn_empty⟩, small_empty⟩
 
 omit S in
 theorem condLe_one : CondLe V X p (cond V X τ φ J ∅ ∅) := by

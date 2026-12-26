@@ -133,7 +133,7 @@ theorem CondLe.trans (h : CondLe V X U A r q) (h' : CondLe V X U A q p) : CondLe
       exact h.2.2.2 _ (h'.2.2.2 f hf)⟩
 
 theorem empty_mem_ctbl (hx : x ∈ V) : ∅ ∈ ctbl V x :=
-  (mem_ctbl hx).mpr ⟨empty_mem V, ZFSet.empty_subset _, empty_countable⟩
+  (mem_ctbl hx).mpr ⟨empty_mem V, ZFSet.empty_subset _, isCountableIn_empty⟩
 
 namespace Spaces
 

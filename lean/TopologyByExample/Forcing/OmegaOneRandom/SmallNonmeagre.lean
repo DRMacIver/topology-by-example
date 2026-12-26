@@ -15,6 +15,7 @@ import TopologyByExample.Forcing.ProperPreservation.Decided
 import all TopologyByExample.Forcing.PartitionTight.Strings
 import all TopologyByExample.Forcing.RandomGuess.Uniformity
 import all TopologyByExample.Forcing.OmegaOneRandom.SmallFamily
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Small families which are not meagre
@@ -193,7 +194,7 @@ theorem exists_small_of_meagreUniformity (h : MeagreUniformityEqAleph1In V) :
     ZFSet.pair s j ∈ K ∧ ZFSet.pair (ZFSet.pair n j) m ∈ φ ∧ m ∈ natSet D
   have hQ : Definable2 V Q := by unfold Q; zfdef
   have hQs (n : ℕ) (s : Str) : Q (zfNat n) (toSet s) ↔ Nat.pair n (encode s) ∈ D := by
-    simp only [Q, exists_nat, hKs, hp, zfNat_mem_natSet]
+    simp only [Q, exists_mem_omega, hKs, hp, zfNat_mem_natSet]
     exact ⟨by rintro ⟨_, _, rfl, rfl, h⟩; exact h, fun h ↦ ⟨_, _, rfl, rfl, h⟩⟩
   obtain ⟨f, hf, hfn, hfQ⟩ := exists_selector_of_definable hω (powersetIn_mem hB)
     (P := fun n T ↦ ∀ t ∈ rndBinSeqs.{u}, t ∈ T ↔ ¬ Q n t) (by zfdef [hQ]) fun n hn ↦ by
@@ -269,7 +270,7 @@ theorem meagreUniformityEqAleph1In_of_small (h𝒜 : SmallIn V 𝒜)
     refine mem_reals (P := fun m ↦ ∃ k ∈ ZFSet.omega.{u}, ∃ j ∈ ZFSet.omega.{u},
       ZFSet.pair (ZFSet.pair k j) m ∈ φ ∧ ∃ s ∈ rndBinSeqs.{u}, ZFSet.pair s j ∈ K ∧
         ∀ T ∈ ℱ, ZFSet.pair T k ∈ g → s ∉ T) (by zfdef) fun m ↦ ?_
-    simp only [exists_nat, hp]
+    simp only [exists_mem_omega, hp]
     constructor
     · rintro ⟨k, j, rfl, _, hs, hsj, h⟩
       obtain ⟨s, rfl⟩ := exists_toSet hs

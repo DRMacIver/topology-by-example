@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Decode
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Size
 public import TopologyByExample.Forcing.Capture.Steps.Wide.GroundCalendar
+import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
 # A common calendar for functions, sets of indices and trees
@@ -74,7 +75,7 @@ theorem slots_small : SmallIn V (slots (aleph1In V)) := by
   have ho := aleph1In_mem (M := V)
   have hi := hasInjectionIn_refl ho
   exact size_product 1 (prod_mem ho ho) square_mem (size_product 1 ho ho hi hi)
-    (small_countable speeds_mem speeds_countable)
+    (small_of_countable speeds_mem speeds_countable)
 
 theorem marker.small : SmallIn V (marker V) :=
   hasInjectionIn_union_aleph1 (slots_mem aleph1In_mem) (union_mem speeds_mem aleph1In_mem)

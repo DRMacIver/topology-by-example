@@ -17,6 +17,7 @@ import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.TowerAutomorphisms.Follow
 import TopologyByExample.Forcing.TowerAutomorphisms.Names
 import TopologyByExample.Forcing.TowerAutomorphisms.Step
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # The tower of permutations in the last model
@@ -85,7 +86,7 @@ theorem tow_mem_reals (ok : D.Ok N.carrier) (hα : B.Index α) (hK : IsGeneric (
   have hζ' : ζ ∈ (N.extend _ hK).carrier := subset_genericExtension _ hK.one_mem hζ
   refine mem_reals (P := fun x ↦ ∃ i ∈ ZFSet.omega.{u}, ∃ j ∈ ZFSet.omega.{u},
     ZFSet.pair (ZFSet.pair i j) x ∈ φ ∧ P ζ i j) (by zfdef [hP]) fun n ↦ ?_
-  simp only [CreatureQSet.exists_nat, hp, h, Set.mem_ofPred_eq]
+  simp only [exists_mem_omega, hp, h, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨i, j, rfl, h⟩
     simpa using h

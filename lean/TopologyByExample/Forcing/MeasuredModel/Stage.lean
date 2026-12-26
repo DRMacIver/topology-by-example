@@ -103,8 +103,6 @@ structure IsStage (G U : Set ℕ) : Prop where
   avoid : ∀ j e : ℕ, (∀ q : ℕ, e ≤ q → Few (goals G (row U 1) j q) (Num.s q)) →
     ∃ m : ℕ, ∀ q : ℕ, m ≤ q → ∀ v : ℕ, v ∈ slot (row U 2) q → ¬ v ∈ goals G (row U 1) j q
 
-private theorem primrec_pow₂ : Primrec₂ fun a b : ℕ ↦ a ^ b := Primrec₂.unpaired'.mp Nat.Primrec.pow
-
 private theorem primrec_code : Primrec fun p : ℕ × Str × ℕ ↦ encode p := Primrec.encode
 
 /-- **The relation is definable in the model.** -/
@@ -156,7 +154,7 @@ theorem definable_isStage : ∃ P : ZFSet.{u} → ZFSet.{u} → Prop, Definable2
         ⟨_, h1, fun _ _ _ _ _ ↦ Iff.rfl⟩
     simp only [Slender, h]
     simp only [slot, row, Set.mem_ofPred_eq]
-    uarith [hQ, hp, hn, hk, primrec_pow₂]
+    uarith [hQ, hp, hn, hk, CreatureQSet.Num.primrec_pow]
   have h₄ : UAr V fun G U (_ : ℕ) ↦ ∀ q : ℕ, ∃ v : ℕ, v < Num.P q ∧
       ∀ w : ℕ, w ∈ slot (row U 2) q ↔ w = v := by
     simp only [slot, row, Set.mem_ofPred_eq]
@@ -210,7 +208,7 @@ private theorem exists_slot {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) {F
     obtain ⟨Q, hQ, h⟩ : ∃ Q : (ℕ × ℕ) × ℕ → Prop, Ar 𝒩 Q ∧ ∀ n q v, v ∈ F n q ↔ Q ((n, q), v) :=
       ⟨_, hF, fun _ _ _ ↦ Iff.rfl⟩
     simp only [B, H, h, Set.mem_ofPred_eq]
-    arith h𝒩 [hQ, hn, hk, primrec_pow₂]
+    arith h𝒩 [hQ, hn, hk, CreatureQSet.Num.primrec_pow]
   let S : Set ℕ := {n | ∃ m : ℕ, m ≤ n.unpair.1 ∧ Few (B m n.unpair.1) (Num.s n.unpair.1) ∧
     n.unpair.2 ∈ B m n.unpair.1}
   have hS : S ∈ 𝒩 := by

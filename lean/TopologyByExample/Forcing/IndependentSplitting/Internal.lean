@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Precaliber.Toolkit
 public import TopologyByExample.Theorems.IndependentSplitting.Traces
 import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
 # The independent splitting principle in a transitive model
@@ -39,6 +40,7 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel
+open TopologyByExample.Forcing (rnd_pureDelta0_pairPairMem)
 
 /-- The set `e` codes injections of the members of `O` into `ω`: the triple `((γ, η), n)` belongs
 to `e` if `n` is the number of `η ∈ γ`. -/
@@ -204,17 +206,6 @@ section Sentence
 
 open PureDelta0 MillerSyntax SparseAgreementIn
 
-private theorem triple_mem (a b c d : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
-    ZFSet.pair (ZFSet.pair (ρ a) (ρ b)) (ρ c) ∈ ρ d) := by
-  refine (bex d (bex 0 (bex 0 ((isPair (a + 3) (b + 3) 0).and
-    (isPair 0 (c + 3) 2))))).of_iff fun ρ ↦ ⟨?_, fun h ↦ ?_⟩
-  · rintro ⟨z, hz, t, -, x, -, h1, h2⟩
-    have h1 : x = ZFSet.pair (ρ a) (ρ b) := h1
-    have h2 : z = ZFSet.pair x (ρ c) := h2
-    exact h1 ▸ h2 ▸ hz
-  · exact ⟨_, h, {ZFSet.pair (ρ a) (ρ b)}, ZFSet.mem_pair.mpr (.inl rfl), _,
-      ZFSet.mem_singleton.mpr rfl, rfl, rfl⟩
-
 private def IndexAt (w O e : ZFSet.{u}) : Prop :=
   (∀ γ ∈ O, ∀ η ∈ γ, ∃ n ∈ w, ZFSet.pair (ZFSet.pair γ η) n ∈ e ∧
     ∀ m ∈ w, ZFSet.pair (ZFSet.pair γ η) m ∈ e → m = n) ∧
@@ -223,10 +214,11 @@ private def IndexAt (w O e : ZFSet.{u}) : Prop :=
 
 private theorem indexAt_def (w O e : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ IndexAt (ρ w) (ρ O) (ρ e)) :=
-  (ball O (ball 0 (bex (w + 2) ((triple_mem 2 1 0 (e + 3)).and
-    (ball (w + 3) ((triple_mem 3 2 0 (e + 4)).imp (eq 0 1))))))).and
+  (ball O (ball 0 (bex (w + 2) ((rnd_pureDelta0_pairPairMem 2 1 0 (e + 3)).and
+    (ball (w + 3) ((rnd_pureDelta0_pairPairMem 3 2 0 (e + 4)).imp (eq 0 1))))))).and
   (ball O (ball 0 (ball 1 (ball (w + 3)
-    ((triple_mem 3 2 0 (e + 4)).imp ((triple_mem 3 1 0 (e + 4)).imp (eq 2 1)))))))
+    ((rnd_pureDelta0_pairPairMem 3 2 0 (e + 4)).imp ((rnd_pureDelta0_pairPairMem 3 1 0 (e + 4)).imp
+      (eq 2 1)))))))
 
 private def IsMeet (a s γ : ZFSet.{u}) : Prop := (∀ x ∈ a, x ∈ s ∧ x ∈ γ) ∧ ∀ x ∈ s, x ∈ γ → x ∈ a
 
@@ -253,7 +245,7 @@ private theorem branchAt_def (w O g s r h : ℕ) : PureFormula (fun T : Set ZFSe
   PureFormula.ball O (.all ((isMeet_def 0 (s + 2) 1).toPureFormula.imp
     (.all ((isMeet_def 0 (r + 3) 2).toPureFormula.imp (.all ((isPair 2 1 0).imp
       (ball (w + 4) ((pair_mem 4 0 (h + 5)).iff
-        ((triple_mem 4 1 0 (g + 5)).iff (mem 4 (s + 5))).not))).toPureFormula)))))
+        ((rnd_pureDelta0_pairPairMem 4 1 0 (g + 5)).iff (mem 4 (s + 5))).not))).toPureFormula)))))
 
 private def StationaryAt (T : Set ZFSet.{u}) (O S : ZFSet.{u}) : Prop :=
   S ⊆ O ∧ ∀ C ∈ T, (C ⊆ O ∧ (∀ α ∈ O, ∃ β ∈ C, α ∈ β) ∧
@@ -297,9 +289,10 @@ private theorem finiteAt_iff {M : Set ZFSet.{u}} [TransitiveModel M] {O F : ZFSe
 
 private theorem hitsAt_def (w O e h K A γ : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     HitsAt (ρ w) (ρ O) (ρ e) (ρ h) (ρ K) (ρ A) (ρ γ)) :=
-  bex A ((mem 0 (γ + 1)).and (bex (w + 1) ((triple_mem (γ + 2) 1 0 (e + 2)).and
+  bex A ((mem 0 (γ + 1)).and (bex (w + 1) ((rnd_pureDelta0_pairPairMem (γ + 2) 1 0 (e + 2)).and
     ((pair_mem (γ + 2) 0 (h + 2)).and (ball (O + 2) ((mem 0 (γ + 3)).imp (ball 1
-      ((triple_mem (γ + 4) 1 0 (e + 4)).imp ((mem 1 (K + 4)).and (mem 1 (A + 4)).not)))))))))
+      ((rnd_pureDelta0_pairPairMem (γ + 4) 1 0 (e + 4)).imp ((mem 1 (K + 4)).and (mem 1 (A +
+        4)).not)))))))))
 
 private theorem certifies_def (w O e h F T β K : ℕ) :
     PureFormula (fun M : Set ZFSet.{u} ↦ fun ρ ↦

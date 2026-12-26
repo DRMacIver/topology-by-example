@@ -152,7 +152,8 @@ private theorem exists_heights₂ (r₁ : Reading N hS hT (ZFSet.prod κ κ) E�
   have hgN := trans hκ hg
   refine hT.exists_level hS (by unfold Settles₂; zfdef) (fun s hs t ht hst h ↦ ?_)
     fun s hs ↦ ?_
-  · refine ⟨dom_mono hst h.1, dom_mono hst h.2.1, fun hdt ↦ ?_⟩
+  · refine ⟨finSeqs_subset_dom_of_subset hst h.1, finSeqs_subset_dom_of_subset hst h.2.1, fun hdt ↦
+    ?_⟩
     have hds := TreePoset.subset_of_dom (TreePoset.tree_isFunction hT ht) hdt hst
       ((isOrdinal_aleph1In.mem (hT.isOrdinal_dom hs)).isTransitive _ h.2.1)
     obtain ⟨η, hη, ⟨δ, hδ, h₂⟩, h₁⟩ := h.2.2 hds
@@ -161,7 +162,7 @@ private theorem exists_heights₂ (r₁ : Reading N hS hT (ZFSet.prod κ κ) E�
         h u hu fun _ hx ↦ htu (hst hx)⟩
   obtain ⟨t, ht, hst, hgt⟩ := exists_long hT hs (succ_mem hg)
   obtain ⟨u, hu, htu, hdu⟩ := exists_long hT ht (succ_mem (hT.isOrdinal_dom hd))
-  have hgu := dom_mono htu (hgt (ZFSet.mem_insert _ _))
+  have hgu := finSeqs_subset_dom_of_subset htu (hgt (ZFSet.mem_insert _ _))
   have hdu := hdu (ZFSet.mem_insert _ _)
   by_cases h : d ⊆ u
   swap
@@ -181,8 +182,10 @@ private theorem exists_heights₂ (r₁ : Reading N hS hT (ZFSet.prod κ κ) E�
   obtain ⟨x, hx, hqx, h'⟩ := hT.exists_settling hS (prod_mem hηN hηN)
     (isCountableIn_prod hηN hηN hηc hηc) (P := fun x s ↦ ZFSet.pair s x ∈ E₁) (by zfdef)
     (fun x _ s hs t ht hst h ↦ r₁.mono s hs t ht hst _ h) hq
-  exact ⟨x, hx, fun _ h ↦ hqx (huq (htu (hst h))), dom_mono hqx (dom_mono huq hgu),
-    dom_mono hqx (dom_mono huq hdu), fun _ ↦ ⟨_, hη, ⟨δ, ZFSet.mem_insert _ _,
+  exact ⟨x, hx, fun _ h ↦ hqx (huq (htu (hst h))), finSeqs_subset_dom_of_subset hqx
+    (finSeqs_subset_dom_of_subset huq hgu),
+    finSeqs_subset_dom_of_subset hqx (finSeqs_subset_dom_of_subset huq hdu), fun _ ↦ ⟨_, hη, ⟨δ,
+    ZFSet.mem_insert _ _,
       r₂.mono p (hb.subset hp) x hx (fun _ h ↦ hqx (hpq h)) _ hpE⟩,
       fun a ha c hc ↦ h' _ (ZFSet.pair_mem_prod.mpr ⟨hc, ha⟩)⟩⟩
 

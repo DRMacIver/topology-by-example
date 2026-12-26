@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.Boolean.CheckTerm
 public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Truth
 import all TopologyByExample.Forcing.Layer005
@@ -28,6 +27,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureCanonical
 
 open TransitiveModel TreePoset CaptureFormula CaptureIteration
+open FormulaMeta (term_ran term_restrict u_isFunction)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}}
   {P : ForcingPoset V} {R : Requirement.{u}} {G : Set ZFSet.{u}}
@@ -39,17 +39,6 @@ theorem definable {F : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFS
     (h : Uniform F) : DefinablePred V (F V) :=
   FormulaMeta.uniform_toDefinablePred h V
 
-/-- Restriction to an initial part. -/
-theorem rest {t r : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
-    (ht : Term t) (hr : Term r) : Term fun V _ ρ ↦ restrict (t V ρ) (r V ρ) :=
-  ⟨fun V _ ρ hρ ↦ restrict_mem (ht.mem V ρ hρ) (hr.mem V ρ hρ),
-    app₃ (R := fun _ _ y f x ↦ y = restrict f x)
-      (.bounded (pureDelta0_isRestrict 0 1 2)) (.var 0) ht.shift hr.shift⟩
-
-/-- A function graph, with no prescribed domain or range. -/
-theorem function : Uniform.{u} fun _ _ ρ ↦ IsFunction (ρ 0) :=
-  .bounded (pureDelta0_isFunction 0)
-
 /-- A formula for the graph of well-founded recursion, given a formula for the step. -/
 theorem recursion {F : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}}
     (hm : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], ∀ x ∈ V, ∀ r ∈ V, F x r ∈ V)
@@ -57,24 +46,15 @@ theorem recursion {F : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}}
     Uniform fun _ _ ρ ↦ ρ 0 = wfRec F (ρ 1) := by
   have hv : Uniform fun _ _ ρ ↦ IsWfRecApprox F (ρ 0) := by
     unfold IsWfRecApprox ZFSet.IsTransitive
-    uform [function, Term.domain, Term.value]
+    uform [u_isFunction, Term.domain, Term.value]
     exact ⟨fun V _ ρ hρ ↦ hm V _ (hρ 0) _ (restrict_mem (hρ 1) (hρ 0)),
-      app₃ (R := fun _ _ x r y ↦ y = F x r) hd (.var 1) (rest (.var 2) (.var 1)) (.var 0)⟩
+      app₃ (R := fun _ _ x r y ↦ y = F x r) hd (.var 1) (term_restrict (.var 2) (.var 1)) (.var 0)⟩
   have he : Uniform fun V _ ρ ↦ ∃ f ∈ V, IsWfRecApprox F f ∧ ρ 1 ∈ dom f ∧ ρ 0 = apply f (ρ 1) := by
     uform [hv, Term.domain, Term.value]
   refine he.of_iff fun V _ ρ hρ ↦ ?_
   refine ⟨fun ⟨f, _, hf, ha, he⟩ ↦ he.trans (hf.apply_eq ha), fun h ↦ ?_⟩
   obtain ⟨f, hf, ha, hx⟩ := exists_wfRecApprox_mem (hm V) (definable hd) (hρ 1)
   exact ⟨_, hf, ha, hx, h.trans (ha.apply_eq hx).symm⟩
-
-/-- The range of a graph. -/
-theorem rangeTerm {t : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
-    (ht : Term t) : Term fun V _ ρ ↦ ran (t V ρ) := by
-  have h : Uniform.{u} fun _ _ ρ ↦ ρ 0 = ran (ρ 1) :=
-    by_members (f := fun _ _ ↦ ran) (fun _ _ _ hm ↦ ran_mem hm)
-      (.bounded (PureDelta0.mem_ran 0 1))
-  exact ⟨fun V _ ρ hρ ↦ ran_mem (ht.mem V ρ hρ),
-    app₂ (R := fun _ _ y f ↦ y = ran f) h (.var 0) ht.shift⟩
 
 /-- The ordinal coding the rank of an arbitrary set. -/
 theorem rank : Uniform.{u} fun _ _ ρ ↦ ρ 0 = (ρ 1).rank.toZFSet := by
@@ -85,8 +65,8 @@ theorem rank : Uniform.{u} fun _ _ ρ ↦ ρ 0 = (ρ 1).rank.toZFSet := by
       simp only [ZFSet.mem_union]
       uform
     unfold rankStep
-    exact app₃ (R := fun _ _ z x y ↦ z = x ∪ y) hu (.var 2) (Term.unions (rangeTerm (.var 1)))
-      (rangeTerm (.var 1))
+    exact app₃ (R := fun _ _ z x y ↦ z = x ∪ y) hu (.var 2) (Term.unions (term_ran (.var 1)))
+      (term_ran (.var 1))
   exact (recursion (F := rankStep)
     (fun _ _ _ _ _ hr ↦ union_mem (sUnion_mem (ran_mem hr)) (ran_mem hr))
     h).of_iff fun _ _ _ _ ↦ by rw [wfRec_rankStep_eq]

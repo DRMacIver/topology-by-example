@@ -180,7 +180,7 @@ private theorem xorRothTree_isPrunedTree {π y k : ZFSet.{u}}
       · have hb1 : b = zfNat.{u} 1 := by simp only [b, hy0, ↓reduceIte]
         rw [hb1]
         exact Or.inl ⟨hdomS ▸ ZFSet.mem_insert _ _, hy0 ▸ hnyb⟩
-      · have hne : zfNat.{u} 1 ≠ ∅ := zfNat_zero_ne_one.symm
+      · have hne : zfNat.{u} 1 ≠ ∅ := zfNat_zero_ne_zfNat_one.symm
         have hb0 : b = ∅ := by simp only [b, hy1, hne, ↓reduceIte]
         rw [hb0]
         exact Or.inr ⟨hdomS ▸ ZFSet.mem_insert _ _, hy1 ▸ hnyb⟩
@@ -326,9 +326,9 @@ private theorem xorRothTree_isNowhereDense {π y k : ZFSet.{u}}
   have haNotS : a ∉ dom s := fun haS => hrFresh ⟨jv, zfNat_mem_iff.mp hj⟩ a haS hπa
   rcases hDiff with ⟨h1t, h0y⟩ | ⟨h0t, h1y⟩
   · have h0t := hAgreeY a haDomT haNotS ∅ zero_mem_two h0y
-    exact zfNat_zero_ne_one ((isFunction_of_isFunc htF).2 a ∅ (zfNat 1) h0t h1t)
+    exact zfNat_zero_ne_zfNat_one ((isFunction_of_isFunc htF).2 a ∅ (zfNat 1) h0t h1t)
   · have h1t := hAgreeY a haDomT haNotS (zfNat 1) (zfNat_mem_iff.mpr (by omega)) h1y
-    exact zfNat_zero_ne_one ((isFunction_of_isFunc htF).2 a ∅ (zfNat 1) h0t h1t)
+    exact zfNat_zero_ne_zfNat_one ((isFunction_of_isFunc htF).2 a ∅ (zfNat 1) h0t h1t)
 
 /-- Helper: `∑ i ∈ range r, 2 ^ i < 2 ^ r`. -/
 private theorem sum_range_two_pow_le (r : ℕ) :
@@ -402,7 +402,7 @@ private theorem xorRothTree_density {π y : ZFSet.{u}}
     have hb2 := (ZFSet.pair_mem_prod.mp (hyF.1 hab)).2
     rcases eq_zero_or_one_of_mem_two hb2 with rfl | rfl
     · have hNot1 : ZFSet.pair (zfNat.{u} a.val) (zfNat.{u} 1) ∉ y := fun h1 =>
-        zfNat_zero_ne_one ((isFunction_of_isFunc hyF).2 _ _ _ hab h1)
+        zfNat_zero_ne_zfNat_one ((isFunction_of_isFunc hyF).2 _ _ _ hab h1)
       simp only [yBool, hNot1, decide_false, Bool.false_eq_true, ↓reduceIte]
       exact hab
     · simp only [yBool, hab, decide_true, ↓reduceIte]
@@ -844,56 +844,6 @@ theorem existsSierpinskiSetIn_implies_meagreCoveringEqAleph1In
 
 /-! ### Part 2: CH Constructions of Luzin and Sierpiński Sets -/
 
-/-- Helper: any countable set `B ⊆ aleph1In M` in `M` has a strict upper bound `α ∈ aleph1In M`. -/
-private theorem exists_upperBound_aleph1_of_countable {B : ZFSet.{u}}
-    (hBM : B ∈ M) (hBSub : B ⊆ aleph1In M) (hBCnt : IsCountableIn M B) :
-    ∃ α ∈ aleph1In M, ∀ β ∈ B, β ∈ α := by
-  have hUOrd : ZFSet.IsOrdinal (ZFSet.sUnion B) :=
-    isOrdinal_sUnion (fun β hβ => isOrdinal_aleph1In.mem (hBSub hβ))
-  have hUM : ZFSet.sUnion B ∈ M := TransitiveModel.sUnion_mem hBM
-  have hEachCnt : ∀ β ∈ B, IsCountableIn M β := fun β hβ =>
-    hasInjectionIn_of_mem_cardSuccIn TransitiveModel.omega_mem (hBSub hβ)
-  have hUCnt : IsCountableIn M (ZFSet.sUnion B) :=
-    isCountableIn_sUnion_of_isCountableIn hBM hBCnt hEachCnt
-  let α := insert (ZFSet.sUnion B) (ZFSet.sUnion B)
-  have hαM : α ∈ M := TransitiveModel.insert_mem hUM hUM
-  have hαOrd : ZFSet.IsOrdinal α := ZFSet.isOrdinal_succ hUOrd
-  have hαCnt : IsCountableIn M α := by
-    have hEq : α = ZFSet.sUnion B ∪ {ZFSet.sUnion B} := by
-      ext z; rw [ZFSet.mem_insert_iff, ZFSet.mem_union, ZFSet.mem_singleton]; tauto
-    rw [hEq]
-    refine isCountableIn_union hUM (TransitiveModel.singleton_mem hUM) hUCnt ?_
-    have h0W : (∅ : ZFSet.{u}) ∈ ZFSet.omega.{u} := ZFSet.omega_zero
-    let f : ZFSet.{u} := {ZFSet.pair (ZFSet.sUnion B) ∅}
-    have hfM : f ∈ M := TransitiveModel.singleton_mem
-      (TransitiveModel.pair_mem hUM (TransitiveModel.empty_mem M))
-    refine ⟨f, hfM, ⟨fun z hz => by
-      rw [ZFSet.mem_singleton.mp hz]
-      exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_singleton.mpr rfl, h0W⟩,
-      fun x hx => by
-        rw [ZFSet.mem_singleton.mp hx]
-        exact ⟨∅, ZFSet.mem_singleton.mpr rfl, fun y hy =>
-          (ZFSet.pair_inj.mp (ZFSet.mem_singleton.mp hy)).2⟩⟩,
-      fun x₁ hx₁ x₂ hx₂ _ _ _ _ => (ZFSet.mem_singleton.mp hx₁).trans
-        (ZFSet.mem_singleton.mp hx₂).symm⟩
-  have hαIn1 : α ∈ aleph1In M := by
-    rcases ZFSet.IsOrdinal.mem_trichotomous hαOrd (isOrdinal_aleph1In (M := M)) with
-      hlt | heq | hgt
-    · exact hlt
-    · exfalso
-      have hInj : HasInjectionIn M (aleph1In M) ZFSet.omega.{u} := heq ▸ hαCnt
-      exact not_hasInjectionIn_cardSuccIn (M := M) TransitiveModel.omega_mem hInj
-    · exact (not_hasInjectionIn_cardSuccIn (M := M) TransitiveModel.omega_mem
-        (hasInjectionIn_trans aleph1In_mem hαM TransitiveModel.omega_mem
-          (hasInjectionIn_of_subset aleph1In_mem (hαOrd.isTransitive _ hgt)) hαCnt)).elim
-  refine ⟨α, hαIn1, fun β hβ => ?_⟩
-  have hβSub : β ⊆ ZFSet.sUnion B := fun z hz => ZFSet.mem_sUnion.mpr ⟨β, hβ, hz⟩
-  rcases ZFSet.IsOrdinal.mem_trichotomous (isOrdinal_aleph1In.mem (hBSub hβ)) hUOrd with
-    hlt | heq | hgt
-  · exact ZFSet.mem_insert_iff.mpr (Or.inr hlt)
-  · exact heq ▸ ZFSet.mem_insert _ _
-  · exact (ZFSet.mem_irrefl _ (hβSub hgt)).elim
-
 /-- Baire category theorem in `2^ω` inside `M`: every countable family of nowhere-dense trees in
 `M` is avoided by some Cantor real `x ∈ cantorRealsIn M`. -/
 private theorem baire_avoid_countable_nwd {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M)
@@ -1022,46 +972,10 @@ private theorem singletonTree_isNowhereDense {y : ZFSet.{u}}
   have hEq : b = yb := (isFunction_of_isFunc hyF).2 n b yb hnbY hnyb
   rcases eq_zero_or_one_of_mem_two hyb2 with hy0 | hy1
   · have hb1 : b = zfNat.{u} 1 := by simp only [b, hy0, ↓reduceIte]
-    exact zfNat_zero_ne_one (hy0.symm.trans (hEq.symm.trans hb1))
-  · have hne : zfNat.{u} 1 ≠ ∅ := zfNat_zero_ne_one.symm
+    exact zfNat_zero_ne_zfNat_one (hy0.symm.trans (hEq.symm.trans hb1))
+  · have hne : zfNat.{u} 1 ≠ ∅ := zfNat_zero_ne_zfNat_one.symm
     have hb0 : b = ∅ := by simp only [b, hy1, hne, ↓reduceIte]
-    exact zfNat_zero_ne_one (hb0.symm.trans (hEq.trans hy1))
-
-/-- Helper: the ordinal successor of any element of `aleph1In M` belongs to `aleph1In M`. -/
-private theorem insert_self_mem_aleph1In {β₀ : ZFSet.{u}} (hβ₀1 : β₀ ∈ aleph1In M) :
-    insert β₀ β₀ ∈ aleph1In M := by
-  have hT := TransitiveModel.trans (M := M)
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have hω1M : aleph1In M ∈ M := aleph1In_mem
-  have hβ₁M : insert β₀ β₀ ∈ M := TransitiveModel.insert_mem (hT hω1M hβ₀1) (hT hω1M hβ₀1)
-  have hSingCnt : IsCountableIn M ({β₀} : ZFSet.{u}) :=
-    ⟨{ZFSet.pair β₀ ∅}, TransitiveModel.singleton_mem
-      (TransitiveModel.pair_mem (hT hω1M hβ₀1) (TransitiveModel.empty_mem M)),
-      ⟨fun z hz => by
-        rw [ZFSet.mem_singleton.mp hz]
-        exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_singleton.mpr rfl, ZFSet.omega_zero⟩,
-       fun x hx => by
-        rw [ZFSet.mem_singleton.mp hx]
-        exact ⟨∅, ZFSet.mem_singleton.mpr rfl,
-          fun y hy => (ZFSet.pair_inj.mp (ZFSet.mem_singleton.mp hy)).2⟩⟩,
-      fun x₁ hx₁ x₂ hx₂ _ _ _ _ =>
-        (ZFSet.mem_singleton.mp hx₁).trans (ZFSet.mem_singleton.mp hx₂).symm⟩
-  obtain ⟨α, hα1, hαGt⟩ := exists_upperBound_aleph1_of_countable
-    (TransitiveModel.singleton_mem (hT hω1M hβ₀1))
-    (fun z hz => ZFSet.mem_singleton.mp hz ▸ hβ₀1) hSingCnt
-  have hβ₀α := hαGt β₀ (ZFSet.mem_singleton.mpr rfl)
-  have hSub : insert β₀ β₀ ⊆ α := fun z hz => (ZFSet.mem_insert_iff.mp hz).elim (fun h => h ▸ hβ₀α)
-    (fun hz0 => (isOrdinal_aleph1In.mem hα1).isTransitive β₀ hβ₀α hz0)
-  have hCnt := hasInjectionIn_trans hβ₁M (hT hω1M hα1) hW (hasInjectionIn_of_subset hβ₁M hSub)
-    (hasInjectionIn_of_mem_cardSuccIn hW hα1)
-  have hβ₁Ord : ZFSet.IsOrdinal (insert β₀ β₀) := ZFSet.isOrdinal_succ (isOrdinal_aleph1In.mem hβ₀1)
-  rcases ZFSet.IsOrdinal.mem_trichotomous hβ₁Ord (isOrdinal_aleph1In (M := M)) with hlt | heq | hgt
-  · exact hlt
-  · exfalso
-    have hInj : HasInjectionIn M (aleph1In M) ZFSet.omega.{u} := heq ▸ hCnt
-    exact not_hasInjectionIn_cardSuccIn (M := M) hW hInj
-  · exact (not_hasInjectionIn_cardSuccIn (M := M) hW (hasInjectionIn_trans hω1M hβ₁M hW
-      (hasInjectionIn_of_subset hω1M (hβ₁Ord.isTransitive _ hgt)) hCnt)).elim
+    exact zfNat_zero_ne_zfNat_one (hb0.symm.trans (hEq.trans hy1))
 
 /-- Abstract CH diagonalization in `2^ω`: given a nonempty family `ℐ ∈ M` of size `≤ ℵ₁` and
 a `Definable2 M` avoidance relation `Avoid x I` such that every countable subfamily of `ℐ` is
@@ -1209,7 +1123,7 @@ private theorem chIn_exists_diagonal_set (hCH : CHIn M)
         exact ZFSet.pair_mem_prod.mpr ⟨hy, mem_ran.mpr ⟨y, hpr⟩⟩, hPickFunc.2⟩,
        fun β hβ => let ⟨y, hyβ⟩ := mem_ran.mp hβ
         ⟨y, (ZFSet.pair_mem_prod.mp (hPickFunc.1 hyβ)).1, hyβ⟩⟩ hLCnt
-    obtain ⟨α, hα1, hαGt⟩ := exists_upperBound_aleph1_of_countable hBM hBSub hBCnt
+    obtain ⟨α, hα1, hαGt⟩ := exists_bound_of_isCountableIn_aleph1 hBM hBSub hBCnt
     obtain ⟨x, hxL, hxWit, _⟩ := hExAt α hα1
     obtain ⟨β, hxβ, _⟩ := hPickFunc.2 x hxL
     obtain ⟨_, _, _, _, hp, ⟨I, hIℐ, hβI, hNotAv⟩, _⟩ := ZFSet.mem_pairSep.mp hxβ
@@ -1224,7 +1138,7 @@ private theorem chIn_exists_diagonal_set (hCH : CHIn M)
           fun _ _ => by simp only [Function.comp_apply, envCons_zero, envCons_succ]) hLM
     let β₁ := insert β₀ β₀
     have hβ₁M : β₁ ∈ M := TransitiveModel.insert_mem (hT hω1M hβ₀1) (hT hω1M hβ₀1)
-    have hβ₁In1 : β₁ ∈ aleph1In M := insert_self_mem_aleph1In hβ₀1
+    have hβ₁In1 : β₁ ∈ aleph1In M := succ_mem_aleph1 hβ₀1
     let eval := ZFSet.pairSep IsWitness β₁ L
     have hEvalM : eval ∈ M := TransitiveModel.pairSep_mem hWitDef hβ₁M hLM
     have hEvalFunc : ZFSet.IsFunc β₁ L eval := by
@@ -1387,7 +1301,7 @@ private theorem avoidPrefixTree_isPrunedTree {y k : ZFSet.{u}}
       rcases eq_zero_or_one_of_mem_two hyb2 with hy0 | hy1
       · have hb1 : b = zfNat.{u} 1 := by simp only [b, hy0, ↓reduceIte]
         rw [hb1]; exact Or.inl ⟨hdomS ▸ ZFSet.mem_insert _ _, hy0 ▸ hnyb⟩
-      · have hne : zfNat.{u} 1 ≠ ∅ := zfNat_zero_ne_one.symm
+      · have hne : zfNat.{u} 1 ≠ ∅ := zfNat_zero_ne_zfNat_one.symm
         have hb0 : b = ∅ := by simp only [b, hy1, hne, ↓reduceIte]
         rw [hb0]; exact Or.inr ⟨hdomS ▸ ZFSet.mem_insert _ _, hy1 ▸ hnyb⟩
     refine ⟨b, hb2, ZFSet.mem_sep.mpr ⟨extend_mem_rndBinSeqs hsB hb2, fun hAll => ?_⟩⟩
@@ -1427,7 +1341,7 @@ private theorem avoidPrefixTree_density {y : ZFSet.{u}}
     have hb2 := (ZFSet.pair_mem_prod.mp (hyF.1 hab)).2
     rcases eq_zero_or_one_of_mem_two hb2 with rfl | rfl
     · have hNot1 : ZFSet.pair (zfNat.{u} a.val) (zfNat.{u} 1) ∉ y := fun h1 =>
-        zfNat_zero_ne_one ((isFunction_of_isFunc hyF).2 _ _ _ hab h1)
+        zfNat_zero_ne_zfNat_one ((isFunction_of_isFunc hyF).2 _ _ _ hab h1)
       simp only [yBool, hNot1, decide_false, Bool.false_eq_true, ↓reduceIte]
       exact hab
     · simp only [yBool, hab, decide_true, ↓reduceIte]
@@ -1618,8 +1532,10 @@ private theorem exists_avoidPrefixCode {y : ZFSet.{u}} (hy : y ∈ cantorRealsIn
     exact mem_dom.mpr ⟨b, mem_restrict.mpr ⟨hib, i, hi, b, rfl⟩⟩
   obtain ⟨i, _, hDiff⟩ := (ZFSet.mem_sep.mp hResIn).2 hDomRes
   rcases hDiff with ⟨h1r, h0y⟩ | ⟨h0r, h1y⟩
-  · exact zfNat_zero_ne_one ((isFunction_of_isFunc hyF).2 i ∅ (zfNat 1) h0y (mem_restrict.mp h1r).1)
-  · exact zfNat_zero_ne_one ((isFunction_of_isFunc hyF).2 i ∅ (zfNat 1) (mem_restrict.mp h0r).1 h1y)
+  · exact zfNat_zero_ne_zfNat_one ((isFunction_of_isFunc hyF).2 i ∅ (zfNat 1) h0y (mem_restrict.mp
+    h1r).1)
+  · exact zfNat_zero_ne_zfNat_one ((isFunction_of_isFunc hyF).2 i ∅ (zfNat 1) (mem_restrict.mp
+    h0r).1 h1y)
 
 /-- Finite-level cardinality bridge for `k * 2 ^ n ≤ (k + 1) * |cantorLevelSet T n|`. -/
 private theorem hasRatioInj_iff {T : ZFSet.{u}} (hTM : T ∈ M) (k n : ℕ) :
@@ -2885,7 +2801,7 @@ private theorem cohenPoset_nwd_avoid_dense {M : Set ZFSet.{u}} [TransitiveModel 
       have hb12 := (ZFSet.pair_mem_prod.mp (hpSub h1p)).2
       rcases eq_zero_or_one_of_mem_two hb12 with rfl | rfl
       · have hNot1 : ZFSet.pair (ZFSet.pair ξ₀ (zfNat.{u} i.val)) (zfNat.{u} 1) ∉ p := fun h =>
-          zfNat_zero_ne_one (hpFn.2 _ _ _ h1p h)
+          zfNat_zero_ne_zfNat_one (hpFn.2 _ _ _ h1p h)
         simp only [v₀, hNot1, decide_false, Bool.false_eq_true, ↓reduceIte]
       · simp only [v₀, h1p, decide_true, ↓reduceIte]
     by_cases hCase : ∃ t ∈ rndBinSeqs.{u}, s₀ ⊆ t ∧ ∃ r ∈ poset.P, poset.Le r p ∧
@@ -3284,7 +3200,7 @@ theorem cohenPoset_existsLuzinSetIn (M : CTM.{u}) {κ : ZFSet.{u}}
         (hIff1 m hmW (zfNat 1) (zfNat_mem_iff.mpr (by omega))).mpr h1F
       have h1F2 : ZFSet.pair (ZFSet.pair ξ₂ m) (zfNat.{u} 1) ∈ F :=
         (hIff2 m hmW (zfNat 1) (zfNat_mem_iff.mpr (by omega))).mp h1x
-      exact zfNat_zero_ne_one (hFFn.2 _ ∅ (zfNat 1) h0F h1F2)
+      exact zfNat_zero_ne_zfNat_one (hFFn.2 _ ∅ (zfNat 1) h0F h1F2)
   have heApp : ∀ ξ ∈ aleph1In MG, apply e ξ = cohenReal M hκM G ξ := fun ξ hξ1 => by
     have hξκ : ξ ∈ κ := h1Sub (h1Eq ▸ hξ1)
     have hxC := (cohenReal_mem_cantorRealsIn M hκM hξκ hG).1

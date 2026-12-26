@@ -169,9 +169,6 @@ theorem randomPoset_cardinal_nullCoveringEqContinuumIn (M : CTM.{u}) {κ : ZFSet
 
 /-! ### The last step -/
 
-private theorem aleph1_mem (V : Set ZFSet.{u}) [TransitiveModel V] : aleph1In V ∈ aleph2In V :=
-  mem_cardSuccIn_of_isOrdinal aleph1In_mem isOrdinal_aleph1In
-
 /-- The last step keeps the existence of reals outside any `ℵ₁` null sets. -/
 theorem LastStep.avoidsSparseIn {W N : CTM.{u}} (h : LastStep W N) {K : ZFSet.{u}}
     (hK : K ∈ W.carrier) (hKc : IsCountableIn W.carrier K)
@@ -185,7 +182,7 @@ theorem LastStep.avoidsSparseIn {W N : CTM.{u}} (h : LastStep W N) {K : ZFSet.{u
     obtain ⟨C, hC, hC1, hCK, hDC⟩ := H D hD hDK (hasInjectionIn_trans hD
       (trans aleph2In_mem hμ) aleph1In_mem hDμ (hasInjectionIn_of_mem_cardSuccIn aleph1In_mem hμ))
     obtain ⟨x, hx, hxC⟩ := hW C hC (fun F hF ↦ ((mem_powersetIn hK).mp (hCK hF)).2) _
-      (aleph1_mem _) hC1
+      aleph1In_mem_aleph2In hC1
     obtain ⟨hxW, hxω⟩ := (mem_powersetIn omega_mem).mp hx
     exact ⟨x, (mem_powersetIn omega_mem).mpr ⟨hsub hxW, hxω⟩, fun F hF ↦ hxC F (hDC hF)⟩
   cases h with
@@ -216,7 +213,7 @@ theorem LastStep.nullCoveringEqContinuumIn_of_random {M N : CTM.{u}} {G : Set ZF
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have h2 := ccc_aleph2In_eq M _ (randomPoset_hasCCC aleph2In_mem (omega_subset_alephNatIn 2)) hG
   have hR := randomPoset_avoidsSparseIn M aleph2In_mem (omega_subset_alephNatIn 2)
-    isCardinalIn_aleph2In (isOrdinal_aleph2In.isTransitive _ (aleph1_mem _)
+    isCardinalIn_aleph2In (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In
       omega_mem_aleph1In) hK hKc hG
   have hR' : AvoidsSparseIn (M.extend _ hG).carrier (aleph2In (M.extend _ hG).carrier) K := by
     simpa only [h2] using hR

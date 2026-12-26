@@ -134,7 +134,7 @@ private theorem par_small' : PAr.{u} fun G U (_ : ℕ) ↦ weight (strings U) �
       rfl
   parith [hQ, primrec_len]
 
-private theorem lab_iff {U : Set ℕ} {v : Str} {j : ℕ} :
+theorem lab_iff {U : Set ℕ} {v : Str} {j : ℕ} :
     v = lab (ptX U) j ↔ Pre (row U 2) v ∧ v.length = len j := by
   rw [pre_iff]
   constructor

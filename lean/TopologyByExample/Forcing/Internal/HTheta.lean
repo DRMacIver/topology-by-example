@@ -59,22 +59,6 @@ theorem PureDelta0.toDefinablePred {P : (ℕ → ZFSet.{u}) → Prop} (h : PureD
   rw [hcomp]
   exact (hφ M TransitiveModel.trans ρ hρ).symm
 
-/-- The union of two ordinals is an ordinal. -/
-theorem isOrdinal_union {α β : ZFSet.{u}} (hα : ZFSet.IsOrdinal α) (hβ : ZFSet.IsOrdinal β) :
-    ZFSet.IsOrdinal (α ∪ β) := by
-  rcases ZFSet.IsOrdinal.mem_trichotomous hα hβ with hlt | rfl | hgt
-  · have : α ∪ β = β := ZFSet.ext fun z => by
-      rw [ZFSet.mem_union]
-      exact ⟨fun h => h.elim (fun hz => hβ.isTransitive _ hlt hz) id, Or.inr⟩
-    rw [this]; exact hβ
-  · have : α ∪ α = α := ZFSet.ext fun z => by
-      rw [ZFSet.mem_union]; exact ⟨fun h => h.elim id id, Or.inl⟩
-    rw [this]; exact hα
-  · have : α ∪ β = α := ZFSet.ext fun z => by
-      rw [ZFSet.mem_union]
-      exact ⟨fun h => h.elim id (fun hz => hα.isTransitive _ hgt hz), Or.inl⟩
-    rw [this]; exact hα
-
 /-- If `α, β ∈ θ` and `θ` is an ordinal, then `α ∪ β ∈ θ`. -/
 theorem union_mem_of_isOrdinal {θ α β : ZFSet.{u}} (hθ : ZFSet.IsOrdinal θ)
     (hα : α ∈ θ) (hβ : β ∈ θ) : α ∪ β ∈ θ := by

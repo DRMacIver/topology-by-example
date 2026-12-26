@@ -75,9 +75,6 @@ theorem Twin.symm (h : B.Twin C γ α G G') : B.Twin C γ α G' G :=
 theorem Twin.mono (h : B.Twin C γ α G G') (hs : γ ⊆ δ) : B.Twin C δ α G G' :=
   ⟨fun ε hε h' ↦ h.ext_eq ε hε (hs.trans h'), fun β hβ h' ↦ h.same β hβ (hs.trans h')⟩
 
-theorem res_top (hα : B.Index α) (hG : IsGeneric (B.poset hα) G) : B.res G α = G :=
-  res_self hα hG
-
 /-- Restrictions of filters have the same coordinates and the same relations. -/
 theorem sameAt_res (hα : B.Index α) (hδ : B.Index δ) (hs : δ ⊆ α)
     (hG : IsGeneric (B.poset hα) G) (hG' : IsGeneric (B.poset hα) G') (hβ : β ∈ δ) :
@@ -334,7 +331,7 @@ theorem twin_of_same (h : B.IsCoded C) (hα : B.Index α) (hγ : γ ⊆ α) (hγ
   refine ⟨fun δ hδ hγδ ↦ ?_, h2⟩
   rcases ZFSet.mem_insert_iff.mp hδ with rfl | hδ
   · by_cases hγα : γ ∈ δ
-    · rw [res_top hα hG, res_top hα hG']
+    · rw [Book.res_self hα hG, Book.res_self hα hG']
       exact (ext_sub_of_same h hα hγα hG' hG (fun δ hδ hs ↦ (h1 δ hδ hs).symm)
         fun β hβ hs ↦ (h2 β hβ hs).symm).antisymm (ext_sub_of_same h hα hγα hG hG' h1 h2)
     · obtain rfl : γ = δ := hγ.antisymm

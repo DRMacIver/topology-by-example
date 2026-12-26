@@ -195,10 +195,6 @@ structure Width (V : Set ZFSet.{u}) (c : ℕ → ℕ) (γ : ZFSet.{u}) : Prop wh
   func : ZFSet.IsFunc ZFSet.omega ZFSet.omega γ
   val : ∀ n, ZFSet.pair (zfNat n) (zfNat (c n)) ∈ γ
 
-/-- Different natural numbers are represented by different sets. -/
-theorem zfNat_injective : Function.Injective (zfNat.{u}) := fun _ _ h ↦
-  le_antisymm (zfNat_subset_iff.mp (h ▸ fun _ h ↦ h)) (zfNat_subset_iff.mp (h ▸ fun _ h ↦ h))
-
 omit [TransitiveModel V] in
 /-- The set representing a width has only the values of the function. -/
 theorem Width.eq {c : ℕ → ℕ} {γ z : ZFSet.{u}} (h : Width V c γ) {n : ℕ}

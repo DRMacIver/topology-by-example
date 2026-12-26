@@ -64,9 +64,6 @@ private structure IsGapTower (V : Set ZFSet.{u}) [TransitiveModel V] (B : ZFSet.
     ZFSet.pair i (zfNat x) ∈ B → ∀ y : ℕ, ZFSet.pair i (zfNat y) ∈ B → x < y →
       ∀ z ∈ ZFSet.omega.{u}, ZFSet.pair (zfNat x) z ∈ g → z ∈ zfNat y
 
-private theorem succ_mem {i : ZFSet.{u}} (hi : i ∈ aleph1In V) : insert i i ∈ aleph1In V :=
-  isLimitOrdinal_aleph1In.2.2 i hi
-
 /-- After a shift of the indices below `ω` the rows of a tower have infinite complements. -/
 private theorem exists_isGapTower {B₀ A₀ : ZFSet.{u}} (hB₀ : B₀ ∈ V)
     (hT : BoundedQSet.IsTower V (aleph1In V) B₀ A₀) : ∃ B, IsGapTower V B ∧
@@ -103,8 +100,8 @@ private theorem exists_isGapTower {B₀ A₀ : ZFSet.{u}} (hB₀ : B₀ ∈ V)
     rw [h']
     by_cases hω : i ∈ ZFSet.omega.{u} <;> simp [s, hω]
   have hsucc {i j} (hi : i ∈ aleph1In V) (hj : j ∈ i) : insert j j ∈ insert i i := by
-    rcases (ho.mem (succ_mem (ho.isTransitive _ hi hj))).mem_trichotomous
-      (ho.mem (succ_mem hi)) with h | h | h
+    rcases (ho.mem (succ_mem_aleph1 (ho.isTransitive _ hi hj))).mem_trichotomous
+      (ho.mem (succ_mem_aleph1 hi)) with h | h | h
     · exact h
     · exact (ZFSet.mem_irrefl _ (ZFSet.mem_insert_iff.mp (h ▸ ZFSet.mem_insert i i) |>.elim
         (fun h ↦ h ▸ hj) fun h ↦ (ZFSet.mem_asymm h hj).elim)).elim
@@ -115,7 +112,7 @@ private theorem exists_isGapTower {B₀ A₀ : ZFSet.{u}} (hB₀ : B₀ ∈ V)
   have hs1 {i} (hi : i ∈ aleph1In V) : s i ∈ aleph1In V := by
     unfold s
     split_ifs
-    exacts [succ_mem hi, hi]
+    exacts [succ_mem_aleph1 hi, hi]
   have hlt {i j} (hi : i ∈ aleph1In V) (hj : j ∈ i) : s j ∈ s i := by
     have hio := ho.mem hi
     by_cases hiω : i ∈ ZFSet.omega.{u}
@@ -151,7 +148,7 @@ private theorem exists_isGapTower {B₀ A₀ : ZFSet.{u}} (hB₀ : B₀ ∈ V)
         ZFSet.pair i (zfNat k) ∈ B₀ := by
       by_cases hiω : i ∈ ZFSet.omega.{u}
       · simp only [s, hiω, ite_true]
-        exact ev_iff.mp (hdec _ (succ_mem hi) i (ZFSet.mem_insert i i))
+        exact ev_iff.mp (hdec _ (succ_mem_aleph1 hi) i (ZFSet.mem_insert i i))
       · simp only [s, hiω, ite_false]
         exact .of_forall fun _ ↦ id
     obtain ⟨a, ha⟩ := eventually_atTop.mp hle
@@ -408,7 +405,7 @@ theorem existsUniformisingTowerIn_of_separatesAgreeing {B₀ A₀ : ZFSet.{u}}
       · exact hij
       · have hio : ZFSet.IsOrdinal i := by
           rcases hi with rfl | rfl
-          exacts [ho.mem (hC1 hγ'), ho.mem (succ_mem (hC1 hγ'))]
+          exacts [ho.mem (hC1 hγ'), ho.mem (succ_mem_aleph1 (hC1 hγ'))]
         exact hio.isTransitive _ hij (ZFSet.mem_insert γ γ)
     rcases hi with rfl | rfl
     · exact .inl hγi
@@ -460,7 +457,7 @@ theorem existsUniformisingTowerIn_of_separatesAgreeing {B₀ A₀ : ZFSet.{u}}
     obtain ⟨γ, hγ, hαγ⟩ := hCc.2.1 α hα
     rcases hC2 hγ with hi | hi
     · exact ⟨γ, ZFSet.mem_sep.mpr ⟨hC1 hγ, .inl ⟨hγ, hi⟩⟩, hαγ⟩
-    · exact ⟨_, ZFSet.mem_sep.mpr ⟨succ_mem (hC1 hγ), .inr ⟨γ, hγ, rfl, hi⟩⟩,
+    · exact ⟨_, ZFSet.mem_sep.mpr ⟨succ_mem_aleph1 (hC1 hγ), .inr ⟨γ, hγ, rfl, hi⟩⟩,
         ZFSet.mem_insert_of_mem _ hαγ⟩
   · obtain ⟨γ, hγ, hiγ⟩ := hbase hi
     have hj' : j = γ ∨ j ∈ γ := by
@@ -493,7 +490,7 @@ theorem existsUniformisingTowerIn_of_separatesAgreeing {B₀ A₀ : ZFSet.{u}}
     · exact (hInf.mp h).mono fun k ↦ (hR₂ hγ _).mpr
   · -- The enumeration has the same rows at all indices in a closed unbounded set.
     obtain ⟨E, hE, hEc, hEs⟩ := exists_club_first hC hCc ZFSet.sep_subset (fun d hd hdD ↦
-      ZFSet.mem_sep.mpr ⟨succ_mem (hC1 hd), .inr ⟨d, hd, rfl,
+      ZFSet.mem_sep.mpr ⟨succ_mem_aleph1 (hC1 hd), .inr ⟨d, hd, rfl,
         (hC2 hd).resolve_left (mt (hDC hd).mpr hdD)⟩⟩) he hef hei hes
     refine ⟨E, hE, hEc, fun d hd k ↦ ?_⟩
     obtain ⟨hdC, hdω, h⟩ := hEs d hd
@@ -513,7 +510,7 @@ theorem existsUniformisingTowerIn_of_separatesAgreeing {B₀ A₀ : ZFSet.{u}}
       · exact (not_frequently.mp (mt hInf.mpr hi)).mono fun k hk h ↦ (hk h).elim
     have h₂ : ∀ᶠ k : ℕ in atTop, Out γ (zfNat k) → zfNat k ∉ W := by
       by_cases hi : Inf Out γ
-      · exact (hWs _ (ZFSet.mem_sep.mpr ⟨succ_mem (hC1 hγ), .inr ⟨γ, hγ, rfl, hi⟩⟩)).mono
+      · exact (hWs _ (ZFSet.mem_sep.mpr ⟨succ_mem_aleph1 (hC1 hγ), .inr ⟨γ, hγ, rfl, hi⟩⟩)).mono
           fun k hk h ↦ mt (hk ((hR₂ hγ _).mpr h)).mp (hnotC hγ)
       · exact (not_frequently.mp (mt hInf.mpr hi)).mono fun k hk h ↦ (hk h).elim
     filter_upwards [h₁, h₂] with k h₁ h₂ hkδ hkγ

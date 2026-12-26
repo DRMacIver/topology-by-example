@@ -11,6 +11,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.TreePoset.Iso
 public import TopologyByExample.Forcing.TreePoset.Main
+import TopologyByExample.Forcing.SymmetricSystems.Operations
 
 /-!
 # Small conditions which destroy Souslin trees
@@ -31,6 +32,7 @@ universe u
 namespace TopologyByExample.Forcing.PartitionForcing.SmallTrees
 
 open TransitiveModel PPointLimit TreePoset
+open SymmetricSystems (hered_of_countable)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {T x c s a α X Z θ K F G p q : ZFSet.{u}}
@@ -42,12 +44,6 @@ theorem small_of_hered (hx : x ∈ heredCardLtIn V (aleph1In V)) : x ∈ Small V
   obtain ⟨hxV, κ, hκ, hi⟩ := (mem_heredCardLtIn h1 isCardinalIn_aleph1In).mp hx
   exact (mem_heredCardLtIn h2 isCardinalIn_aleph2In).mpr ⟨hxV, κ,
     isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In hκ, hi⟩
-
-/-- A countable set of small sets is small. -/
-theorem small_of_countable (ha : a ∈ V) (hs : a ⊆ Small V) (hc : IsCountableIn V a) :
-    a ∈ Small V :=
-  small_of_subset ha hs (hasInjectionIn_trans ha omega_mem aleph1In_mem hc
-    (hasInjectionIn_of_subset omega_mem (omega_subset_alephNatIn 1)))
 
 /-- A Souslin tree has at most `ℵ₁` nodes. -/
 theorem tree_size (hT : T ∈ trees V) : HasInjectionIn V T (aleph1In V) := by
@@ -100,8 +96,8 @@ theorem pair_mem_conds' : ZFSet.pair a F ∈ conds' V ↔
       rw [ZFSet.pair]; exact ZFSet.mem_pair.mpr (.inr rfl)
     exact small_trans (small_trans (small_trans hs h1) (ZFSet.mem_pair.mpr (.inr rfl))) hZ
   · obtain ⟨⟨ha, han, hac⟩, ⟨hF, -, hFc⟩, -⟩ := pair_mem_conds.mp h
-    exact small_pair (small_of_countable ha (fun _ h ↦ node_small (han h)) hac)
-      (small_of_countable hF hs hFc)
+    exact small_pair (hered_of_countable ha (fun _ h ↦ node_small (han h)) hac)
+      (hered_of_countable hF hs hFc)
 
 variable (V) in
 /-- **The small poset which destroys all Souslin trees.** -/

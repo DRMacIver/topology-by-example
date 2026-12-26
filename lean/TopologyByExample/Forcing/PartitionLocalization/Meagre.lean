@@ -102,12 +102,9 @@ theorem IsFat.exists_differs (hp : IsFat D V p) (hMV : M ⊆ V)
   refine ⟨_, hq, fun _ h ↦ prune_sub h, k, fun t ht hl d hd ↦ ?_⟩
   exact ((hHi (prune_sub ht)).mp ((mem_lab_prune hp.tree ht).mp hd).2).resolve_left (not_lt.mpr hl)
 
-/-- All nodes of `p` whose length is more than `n` take the value `i` at `n`. -/
-def Decides (p n i : ZFSet.{u}) : Prop := ∀ s ∈ p, n ∈ dom s → ZFSet.pair n i ∈ s
-
 /-- Every condition contains one which decides the label at a place. -/
 theorem IsFat.exists_decides (hp : IsFat D V p) (n : ℕ) :
-    ∃ q, IsFat D V q ∧ q ⊆ p ∧ ∃ i ∈ ZFSet.omega.{u}, Decides q (zfNat n) i := by
+    ∃ q, IsFat D V q ∧ q ⊆ p ∧ ∃ i ∈ ZFSet.omega.{u}, Different.Decides q (zfNat n) i := by
   have ht := hp.tree
   obtain ⟨s, hs, -, hl⟩ := ht.exists_above ht.ne (n := n + 1) (by rw [lh_empty]; omega)
   have hs' := ht.seq hs
@@ -125,7 +122,7 @@ theorem IsFat.exists_decides (hp : IsFat D V p) (n : ℕ) :
 /-! ### The generic sequence of labels -/
 
 /-- The label at `n` is decided to be `i` by the filter. -/
-def IsLabel (G : Set ZFSet.{u}) (n i : ZFSet.{u}) : Prop := ∃ p ∈ G, Decides p n i
+def IsLabel (G : Set ZFSet.{u}) (n i : ZFSet.{u}) : Prop := ∃ p ∈ G, Different.Decides p n i
 
 variable (hMV : M ⊆ V) (hG : IsGeneric (fatPoset D hMV) G)
 
@@ -165,7 +162,8 @@ theorem exists_isLabel (n : ℕ) : ∃ i < D.N n, IsLabel G (zfNat n) (zfNat i) 
   have hn : zfNat.{u} n ∈ V := nat_mem n
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   obtain ⟨q, hq, i, -, h⟩ := exists_mem hMV hG
-    (Q := fun q ↦ ∃ i ∈ ZFSet.omega.{u}, Decides q (zfNat n) i) (by unfold Decides; zfdef)
+    (Q := fun q ↦ ∃ i ∈ ZFSet.omega.{u}, Different.Decides q (zfNat n) i)
+    (by unfold Different.Decides; zfdef)
     fun p hp ↦ hp.exists_decides n
   have hl : IsLabel G (zfNat n) i := ⟨q, hq, h⟩
   obtain ⟨t, ht, hlt, d, hd, rfl⟩ := hl.exists_node hMV hG hq
@@ -207,8 +205,8 @@ theorem fatPoset_meagre {M N : CTM.{u}} {D : Params M.carrier} (hMN : M.carrier 
   let H := genericSet (fatPoset D hMN) G
   have hH : H ∈ (N.extend _ hG).carrier := genericSet_mem_genericExtension _ hG.toIsFilter
   have hHi {p} : p ∈ H ↔ p ∈ G := mem_genericSet hG.subset
-  let g := ZFSet.pairSep (fun n i ↦ ∃ p ∈ H, Decides p n i) ZFSet.omega ZFSet.omega
-  have hg : g ∈ (N.extend _ hG).carrier := pairSep_mem (by unfold Decides; zfdef) hω hω
+  let g := ZFSet.pairSep (fun n i ↦ ∃ p ∈ H, Different.Decides p n i) ZFSet.omega ZFSet.omega
+  have hg : g ∈ (N.extend _ hG).carrier := pairSep_mem (by unfold Different.Decides; zfdef) hω hω
   have hgi (n i) : ZFSet.pair n i ∈ g ↔
       n ∈ ZFSet.omega.{u} ∧ i ∈ ZFSet.omega.{u} ∧ IsLabel G n i := by
     refine ZFSet.mem_pairSep.trans ⟨?_, fun ⟨h₁, h₂, p, hp, h⟩ ↦

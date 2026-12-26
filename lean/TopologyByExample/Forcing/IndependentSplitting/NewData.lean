@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.IndependentSplitting.Cohen
 import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # The covering property for new data
@@ -29,6 +30,7 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel CccPrecaliber
+open TopologyByExample.Forcing (mem_aleph1In_trans)
 
 variable {N N' : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel N']
   {S O F e h d s r γ δ β : ZFSet.{u}} {H : Set ZFSet.{u}}
@@ -125,19 +127,19 @@ theorem exists_club (hd : IsBlocks N d) : ∃ C ∈ N, IsClubIn N C ∧
         fun x hx ↦ by rcases hx with rfl | rfl <;> assumption
       refine ⟨β, hβ, fun γ' _ n' _ h' ↦ ?_, fun n hn η _ h3 ↦ ?_⟩
       · exact (ZFSet.pair_inj.mp (hd.inj _ _ _ h' h)).1 ▸ hb γ (.inl rfl)
-      · exact (hd.pair_iff hξ hn).mp h3 ▸ mem_trans_aleph1 hβ (h2 n hn) (hb α (.inr rfl))
+      · exact (hd.pair_iff hξ hn).mp h3 ▸ mem_aleph1In_trans hβ (h2 n hn) (hb α (.inr rfl))
     · refine ⟨α, hα, fun γ hγ n hn h' ↦ (h ⟨γ, hγ, n, hn, h'⟩).elim, fun n hn η _ h3 ↦
         (hd.pair_iff hξ hn).mp h3 ▸ h2 n hn⟩
   refine ⟨C, hC, hCc, fun δ hδ n hn ↦ ⟨fun hp ↦ ?_, fun γ hγ ↦ ?_⟩⟩
   · have hδ1 := hCc.1 hδ
     obtain ⟨β, hβ, -, β', hβ', h, -⟩ := (hCm δ hδ).2 _ hp
-    exact ZFSet.mem_irrefl _ (mem_trans_aleph1 hδ1 (h δ hδ1 n hn ((hd.pair_iff hδ1 hn).mpr rfl))
-      (mem_trans_aleph1 hδ1 hβ' hβ))
+    exact ZFSet.mem_irrefl _ (mem_aleph1In_trans hδ1 (h δ hδ1 n hn ((hd.pair_iff hδ1 hn).mpr rfl))
+      (mem_aleph1In_trans hδ1 hβ' hβ))
   · have hδ1 := hCc.1 hδ
     have hγ1 := mem_aleph1_trans hγ hδ1
     obtain ⟨β, hβ, -, β', hβ', -, h⟩ := (hCm δ hδ).2 γ hγ
-    exact mem_trans_aleph1 hδ1 (h n hn _ (hd.place_mem hγ1 hn) ((hd.pair_iff hγ1 hn).mpr rfl))
-      (mem_trans_aleph1 hδ1 hβ' hβ)
+    exact mem_aleph1In_trans hδ1 (h n hn _ (hd.place_mem hγ1 hn) ((hd.pair_iff hγ1 hn).mpr rfl))
+      (mem_aleph1In_trans hδ1 hβ' hβ)
 
 end IsBlocks
 
@@ -256,7 +258,7 @@ theorem IsGenExt.cohen_new (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
     have hαγ := (ZFSet.mem_sep.mp hαγ).2
     have hγ1 := hs5.1 hγ
     have hbγ {x : ZFSet.{u}} (hx : x ∈ insert β {ξ | ∃ i, ZFSet.pair ξ i ∈ q}) : x ∈ γ :=
-      mem_trans_aleph1 hγ1 (hαb x hx) hαγ
+      mem_aleph1In_trans hγ1 (hαb x hx) hαγ
     obtain ⟨hγ', p, hp, hpY, hps, hpF⟩ := ZFSet.mem_sep.mp hγ
     obtain ⟨hγ', hγ₀γ⟩ := ZFSet.mem_sep.mp hγ'
     have hγC := (ZFSet.mem_inter.mp hγ').2

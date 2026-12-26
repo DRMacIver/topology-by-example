@@ -13,6 +13,7 @@ import TopologyByExample.Forcing.MeasuredQSet.InModel
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Posets of trees for families of larger models
@@ -94,7 +95,7 @@ theorem validOn_iff_avoiding {x σ : ZFSet.{u}} {s : ℕ → ℕ} (hMV : M ⊆ V
         ZFSet.pair l (ZFSet.pair j a) ∈ x → ZFSet.pair j a ∉ S) ↔
       ∀ l ∈ aleph1In M, ξ ⊆ l → ∀ᶠ j : ℕ in Filter.atTop, CreatureQSet.Misses x l S (zfNat j) := by
     refine forall₃_congr fun l _ _ ↦ ?_
-    rw [exists_nat, Filter.eventually_atTop]
+    rw [exists_mem_omega, Filter.eventually_atTop]
     refine exists_congr fun k ↦ ⟨fun h j hj a ha ↦ ?_, fun h j hj hkj a _ ha ↦ ?_⟩
     · exact h _ (zfNat_mem_omega j) (zfNat_subset_iff.mpr hj) a
         (hx _ _ _ ha) ha

@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.GradedFull.SmallPoset
 public import TopologyByExample.Forcing.TreePoset.Iso
 import TopologyByExample.Forcing.TreePoset.Promise
 import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.SymmetricSystems.Operations
 
 /-!
 # Isomorphisms of submodels and small conditions
@@ -27,6 +28,7 @@ universe u
 namespace TopologyByExample.Forcing.PartitionForcing.SmallTrees
 
 open TransitiveModel PPointLimit ProperIteration TreePoset
+open SymmetricSystems (hered_of_countable)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {θ K₁ K₂ h T S x c d a A B F p Z s : ZFSet.{u}}
@@ -166,7 +168,7 @@ theorem move_promise (hZ : Z ∈ proms V) (hZs : Z ∈ Small V) (hZK : Z ∈ K�
   refine small_pair (ordinal_mem_heredCardLtIn aleph2In_mem isCardinalIn_aleph2In
     (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In hβ)) ?_
   have hsV := trans fins_mem hs
-  exact small_of_countable hsV (fun c hc ↦ node_small ((mem_fins.mp hs).1 hc))
+  exact hered_of_countable hsV (fun c hc ↦ node_small ((mem_fins.mp hs).1 hc))
     (isCountableIn_of_isFiniteIn hsV (CohenSymmetry.finite_in hsV (mem_fins.mp hs).2))
 
 /-- The isomorphism maps small conditions to small conditions, component by component. -/

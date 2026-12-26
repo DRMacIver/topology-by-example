@@ -18,6 +18,7 @@ public import TopologyByExample.Forcing.Capture.Signs.Stages.ModelArithmetic
 public import TopologyByExample.Forcing.Capture.Signs.Stages.NameArithmetic
 public import TopologyByExample.Forcing.Capture.Signs.Stages.SectionTests
 public import TopologyByExample.Forcing.Capture.Signs.Models.ArrayCode
+import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
 # Labels at the children of a stem
@@ -107,7 +108,7 @@ theorem ChildLists.reflect {V : Set ZFSet.{u}} [TransitiveModel V]
     (h : ∃ f ∈ HThetaSpace V θ, ChildLists B S O D T' τ m s P A L L' f) :
     ∃ f ∈ N, ChildLists B S O D T' τ m s P A L L' f := by
   unfold ChildLists at h ⊢
-  elem_witness [PureDelta0.isSnoc, pure_right, pure_left]
+  elem_witness [PureDelta0.isSnoc, pure_right, rnd_pureDelta0_pairPairMem]
   exact h
 
 namespace Labelling

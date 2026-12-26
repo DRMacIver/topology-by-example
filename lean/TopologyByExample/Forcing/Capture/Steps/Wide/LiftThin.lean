@@ -56,7 +56,7 @@ theorem lift_thin (hG : IsGeneric P G) (hp : p ∈ G) (hy : Y ∈ M.carrier)
   obtain ⟨q, hq, hqp, hqr⟩ := hG.directed hp hr
   have hqm := trans hP (hG.subset hq)
   let R (x a : ZFSet.{u}) := P.Le a q ∧ At F a x
-  have hR : Definable2 M.carrier R := by unfold R At; zfdef [le_def P]
+  have hR : Definable2 M.carrier R := by unfold R At; zfdef [definable_le P]
   let X := ZFSet.sep (fun x ↦ ∃ a ∈ P.P, R x a) Y
   have hX : X ∈ M.carrier := sep_mem_of_definable (by zfdef [hR]) hy
   have hs : A ⊆ X := by
@@ -102,10 +102,10 @@ theorem ClosedOver.thin (h : ClosedOver M N) {R : ZFSet.{u} → ZFSet.{u} → Pr
 preserved when the closed extension has been taken first. -/
 theorem ClosedOver.sparse (h : ClosedOver M N) (hc : HasCCC M.carrier P)
     (hG : IsGeneric (P.lift h.fixed.sub) G) (hy : Y ∈ M.carrier)
-    (ha : A ∈ (M.extend P (generic_ground hG)).carrier)
-    (hs : Sparse (M.extend P (generic_ground hG)).carrier Y A) :
+    (ha : A ∈ (M.extend P (IsGeneric.of_lift hG)).carrier)
+    (hs : Sparse (M.extend P (IsGeneric.of_lift hG)).carrier Y A) :
     Sparse (N.extend _ hG).carrier Y A := by
-  have hG' := generic_ground hG
+  have hG' := IsGeneric.of_lift hG
   obtain ⟨E, he, hr, p, hp, hh⟩ := local_sparse hG' hy ha hs
   have ht := h.thin (posts_mem hy (hG'.subset hp)) (apart_def P hy he.mem)
     (ground_thin hc hy he hh)

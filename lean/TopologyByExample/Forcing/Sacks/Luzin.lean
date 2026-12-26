@@ -17,7 +17,7 @@ This module proves that the length-`ω₂` countable-support iteration of Sacks 
 `sacksIterPoset M` preserves ground-model Luzin sets:
 
 1. **Binary-sequence and definability utilities** (`binSeqOfFin`, `sacksIter_preserves_uncountable`,
-   `definable2_hasInjectionIn`, `definable2_hasBijectionIn`): reusable helpers shared with
+   `definable_hasInjectionIn`, `definable2_hasBijectionIn`): reusable helpers shared with
    `Sacks.Sierpinski`.
 2. **Ground-model covering of nowhere-dense trees** (`sacksIter_nwd_covered_by_ground`): every
    nowhere-dense tree `T ∈ M[G]` has its closed body `[T]` covered by a ground-model nowhere-dense
@@ -159,33 +159,10 @@ theorem sacksIter_preserves_uncountable (M : CTM.{u}) {G : Set ZFSet.{u}}
   exact not_isCountableIn_aleph1In (M := MG)
     (hasInjectionIn_trans aleph1In_mem (hSub hXM) omega_mem h1ToX hCnt)
 
-/-- `PureDelta0` predicate for `ZFSet.IsFunc (ρ a) (ρ b) (ρ f)`. -/
-theorem pureDelta0_isFunc (a b f : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} => ZFSet.IsFunc (ρ a) (ρ b) (ρ f)) := by
-  have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      (∀ z ∈ ρ f, ∃ x ∈ ρ a, ∃ y ∈ ρ b, z = ZFSet.pair x y) ∧
-      (∀ x ∈ ρ a, ∃ y ∈ ρ b, ZFSet.pair x y ∈ ρ f ∧
-        ∀ y' ∈ ρ b, ZFSet.pair x y' ∈ ρ f → y' = y)) :=
-    (PureDelta0.ball f (PureDelta0.bex (a + 1) (PureDelta0.bex (b + 2)
-      (PureDelta0.isPair 1 0 2)))).and
-    (PureDelta0.ball a (PureDelta0.bex (b + 1) ((PureDelta0.pair_mem 1 0 (f + 2)).and
-      (PureDelta0.ball (b + 2) ((PureDelta0.pair_mem 2 0 (f + 3)).imp (PureDelta0.eq 0 1))))))
-  refine h.of_iff fun ρ => ⟨fun ⟨hSub, hTot⟩ => ⟨fun z hz => ?_, fun x hx => ?_⟩, fun hF => ?_⟩
-  · obtain ⟨x, hx, y, hy, rfl⟩ := hSub z hz; exact ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩
-  · obtain ⟨y, _, hxy, hUniq⟩ := hTot x hx
-    refine ⟨y, hxy, fun y' hy' => ?_⟩
-    obtain ⟨_, _, _, hy'b, hEq⟩ := ZFSet.mem_prod.mp (by
-      obtain ⟨x', hx', y'', hy'', hE⟩ := hSub _ hy'; exact hE ▸ ZFSet.pair_mem_prod.mpr ⟨hx', hy''⟩)
-    exact hUniq y' ((ZFSet.pair_inj.mp hEq).2 ▸ hy'b) hy'
-  · refine ⟨fun z hz => let ⟨x, hx, y, hy, hEq⟩ := ZFSet.mem_prod.mp (hF.1 hz); ⟨x, hx, y, hy, hEq⟩,
-      fun x hx => ?_⟩
-    obtain ⟨y, hxy, hUniq⟩ := hF.2 x hx
-    exact ⟨y, (ZFSet.pair_mem_prod.mp (hF.1 hxy)).2, hxy, fun y' _ hy' => hUniq y' hy'⟩
-
 /-- `PureDelta0` predicate for `IsInjection (ρ a) (ρ b) (ρ f)`. -/
 theorem pureDelta0_isInjection (a b f : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} => IsInjection (ρ a) (ρ b) (ρ f)) :=
-  (pureDelta0_isFunc a b f).and
+  (PureDelta0.isFunc a b f).and
     (PureDelta0.ball a (PureDelta0.ball (a + 1) (PureDelta0.ball (b + 2)
       ((PureDelta0.pair_mem 2 0 (f + 3)).imp
         ((PureDelta0.pair_mem 1 0 (f + 3)).imp (PureDelta0.eq 2 1))))))
@@ -197,11 +174,6 @@ theorem pureDelta0_isBijection (a b f : ℕ) :
     (PureDelta0.ball b (PureDelta0.bex (a + 1) (PureDelta0.pair_mem 0 1 (f + 2))))).of_iff fun _ =>
     ⟨fun ⟨hInj, hSurj⟩ => ⟨hInj, hInj.1, hSurj⟩, fun ⟨hInj, _, hSurj⟩ => ⟨hInj, hSurj⟩⟩
 
-/-- `HasInjectionIn N A B` is definable in `(A, B)`. -/
-theorem definable2_hasInjectionIn {N : Set ZFSet.{u}} [TransitiveModel N] :
-    Definable2 N (HasInjectionIn N) :=
-  DefinablePred.ex (pureDelta0_isInjection 1 2 0).toDefinablePred
-
 /-- `HasBijectionIn N A B` is definable in `(A, B)`. -/
 theorem definable2_hasBijectionIn {N : Set ZFSet.{u}} [TransitiveModel N] :
     Definable2 N (HasBijectionIn N) :=
@@ -211,7 +183,7 @@ theorem definable2_hasBijectionIn {N : Set ZFSet.{u}} [TransitiveModel N] :
 `ρ t = zfNat 2` (with `ρ d ∈ ω`). -/
 theorem pureDelta0_mem_rndLevel (s d t : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} => ZFSet.IsFunc (ρ d) (ρ t) (ρ s)) :=
-  pureDelta0_isFunc d t s
+  PureDelta0.isFunc d t s
 
 /-- `PureDelta0` predicate for `ρ p = ZFSet.prod (ρ a) (ρ b)`. -/
 theorem pureDelta0_isProd (a b p : ℕ) :
@@ -243,7 +215,7 @@ theorem definable2_sacksIndexSet {N : Set ZFSet.{u}} [TransitiveModel N] :
   have hInIdx : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       ZFSet.IsFunc (ρ 1) (ρ 3) (ρ 0) ∧
         ∀ x ∈ ρ 1, ∀ s ∈ ρ 3, ZFSet.pair x s ∈ ρ 0 → dom s = ρ 2) :=
-    (pureDelta0_isFunc 1 3 0).and
+    (PureDelta0.isFunc 1 3 0).and
       (PureDelta0.ball 1 (PureDelta0.ball 4
         ((PureDelta0.pair_mem 1 0 2).imp (hDomEq.reindex (fun | 0 => 0 | _ => 4)))))
   have hInIdxD : DefinablePred N (fun ρ =>
@@ -550,9 +522,9 @@ private theorem exists_ground_avoiding_endpoints (M : CTM.{u}) {G : Set ZFSet.{u
           ∀ u ∈ ρ 2, ZFSet.IsFunc (ρ 1) (ρ 3) u →
             s ⊆ u → (∀ j ∈ ρ 1, j ∉ ρ 0 → ∀ c ∈ ρ 3, ZFSet.pair j c ∈ v → ZFSet.pair j c ∈ u) →
               u ∉ ρ 4) :=
-      (PureDelta0.mem 0 1).and (PureDelta0.bex 2 ((pureDelta0_isFunc 2 4 0).and
-        (PureDelta0.ball 3 ((pureDelta0_isFunc 2 5 0).imp
-          (PureDelta0.ball 4 ((pureDelta0_isFunc 4 6 0).imp
+      (PureDelta0.mem 0 1).and (PureDelta0.bex 2 ((PureDelta0.isFunc 2 4 0).and
+        (PureDelta0.ball 3 ((PureDelta0.isFunc 2 5 0).imp
+          (PureDelta0.ball 4 ((PureDelta0.isFunc 4 6 0).imp
             ((PureDelta0.subset 1 0).imp
               ((PureDelta0.ball 4 (((PureDelta0.mem 0 4).not).imp
                 (PureDelta0.ball 7 ((PureDelta0.pair_mem 1 0 4).imp
@@ -934,9 +906,9 @@ private theorem exists_ground_diagonal_seq (M : CTM.{u}) {e a Sl : ZFSet.{u}}
       PureDelta0.bex 3 <| (PureDelta0.isSucc 2 0).and <|
       PureDelta0.bex 4 <| (PureDelta0.pair_mem 1 0 6).and <|
       PureDelta0.bex 5 <| (PureDelta0.pair_mem 1 0 8).and <|
-      (pureDelta0_isFunc 0 9 5).and <|
+      (PureDelta0.isFunc 0 9 5).and <|
       PureDelta0.bex 10 <| (PureDelta0.pair_mem 5 0 12).and <|
-      PureDelta0.ball 0 <| (pureDelta0_isFunc 2 11 0).imp hInner
+      PureDelta0.ball 0 <| (PureDelta0.isFunc 2 11 0).imp hInner
     refine (((((((hForm.toDefinablePred.reindex
         (fun | 0 => 6 | 1 => 7 | 2 => 0 | 3 => 1 | 4 => 2 | 5 => 3 | 6 => 4 | _ => 5)).spec
         hW).spec haM).spec heM).spec h2M).spec (powersetIn_mem hBM)).spec hSlM).of_iff fun ρ _ => ?_
@@ -1271,9 +1243,9 @@ private theorem select_megablock_avoiding_fn {N : Set ZFSet.{u}} [TransitiveMode
         PureDelta0.bex 9 <|
         (PureDelta0.pair_mem 2 0 12).and <|
         PureDelta0.ball 14 <|
-        (pureDelta0_isFunc 2 14 0).imp <|
+        (PureDelta0.isFunc 2 14 0).imp <|
         PureDelta0.ball 15 <|
-        (pureDelta0_isFunc 2 15 0).imp <|
+        (PureDelta0.isFunc 2 15 0).imp <|
         (PureDelta0.subset 1 0).imp <|
         (PureDelta0.ball 2 <|
           (PureDelta0.mem 0 4).not.imp <|
@@ -1302,7 +1274,7 @@ private theorem select_megablock_avoiding_fn {N : Set ZFSet.{u}} [TransitiveMode
         (PureDelta0.pair_mem 1 0 6).and <|
         PureDelta0.bex 5 <|
         (PureDelta0.pair_mem 1 0 8).and <|
-        (pureDelta0_isFunc 0 9 5).and hInner
+        (PureDelta0.isFunc 0 9 5).and hInner
     refine ((((((((hForm.toDefinablePred (M := N)).reindex
         (fun | 0 => 6 | 1 => 7 | 2 => 0 | 3 => 1 | 4 => 2 | 5 => 3 | 6 => 4 | _ => 5)).spec
         hW).spec haN).spec heN).spec h2N).spec hBN).spec hT'N).of_iff fun ρ _ => ?_

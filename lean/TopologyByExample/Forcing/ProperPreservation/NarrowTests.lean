@@ -11,6 +11,7 @@ import TopologyByExample.Forcing.HechlerIteration.Step
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 import all TopologyByExample.Forcing.Examples.CichonInternal
+import TopologyByExample.Forcing.Internal.FiniteBound
 
 /-!
 # Narrow sets and reals which are constant on intervals
@@ -110,20 +111,6 @@ theorem exists_clusterPoint {T : ZFSet.{u}} (hT : T ∈ V) : ∃ Y ∈ V, Y ⊆ 
   rw [← h i (mem_dom.mpr ⟨y, mem_restrict.mpr ⟨hy, i, hi, y, rfl⟩⟩), ZFSet.mem_sep, mem_restrict]
   exact ⟨fun h ↦ ⟨h.2, i, hi, _, rfl⟩, fun h ↦ ⟨hiω, h.1⟩⟩
 
-/-- A finite set of natural numbers is bounded. -/
-private theorem exists_bound {A : Set ZFSet.{u}} (hA : A.Finite) (h : ∀ a ∈ A, a ∈ ZFSet.omega) :
-    ∃ k ∈ ZFSet.omega.{u}, ∀ a ∈ A, a ∈ k := by
-  induction A, hA using Set.Finite.induction_on with
-  | empty => exact ⟨∅, ZFSet.omega_zero, fun _ h ↦ h.elim⟩
-  | @insert a A _ _ ih =>
-    obtain ⟨k, hk, hA⟩ := ih fun b hb ↦ h b (.inr hb)
-    have ha := h a (.inl rfl)
-    refine ⟨insert (k ∪ a) (k ∪ a), ZFSet.omega_succ (omega_union hk ha), fun b hb ↦ ?_⟩
-    rcases hb with rfl | hb
-    · exact mem_of_subset_of_mem ha (ZFSet.omega_succ (omega_union hk ha))
-        (fun _ h ↦ ZFSet.mem_union.mpr (.inr h)) (ZFSet.mem_insert _ _)
-    · exact ZFSet.mem_insert_of_mem _ (ZFSet.mem_union.mpr (.inl (hA b hb)))
-
 /-- If the initial segments of `Y` agree with those of sets of width `w`, then `Y` has width
 `w`. -/
 private theorem thin_of_agree {L Y : ZFSet.{u}} {w : ℕ} (hYω : Y ⊆ ZFSet.omega)
@@ -134,7 +121,7 @@ private theorem thin_of_agree {L Y : ZFSet.{u}} {w : ℕ} (hYω : Y ⊆ ZFSet.om
   by_contra! hlt
   obtain ⟨A, hA, hAc⟩ := Set.exists_subset_encard_eq (Order.add_one_le_of_lt hlt)
   have hAf : A.Finite := Set.finite_of_encard_eq_coe (k := w + 1) (by simpa using hAc)
-  obtain ⟨k, hk, hAk⟩ := exists_bound hAf fun a ha ↦ hYω (hA ha).1
+  obtain ⟨k, hk, hAk⟩ := exists_omega_bound_finite hAf fun a ha ↦ hYω (hA ha).1
   obtain ⟨Z, hZω, hZ, hYZ⟩ := h k hk
   have := Set.encard_le_encard (show A ⊆ {i | i ∈ Z ∧ ZFSet.pair i n ∈ L} from fun a ha ↦
     ⟨hYZ a (hAk a ha) (hA ha).1, (hA ha).2⟩)
@@ -236,7 +223,7 @@ private theorem exists_interval (hL : L ∈ V) (he : e ∈ V) (hD : D ∈ V) (hp
   obtain ⟨l, hl, k, hk, hml, j, hj, hcj, t, ht, v, hv, W, hW, hW', htv, hle', a, ha, haj, hta⟩ :=
     hgood Y hY ⟨hYω, w, hw, hYw⟩ m hm
   -- One of the sets avoids the new terms of the sequence.
-  obtain ⟨b, hb, hbv⟩ := exists_bound (finite_ran_of_mem_finSeqs hv) fun i hi ↦ by
+  obtain ⟨b, hb, hbv⟩ := exists_omega_bound_finite (finite_ran_of_mem_finSeqs hv) fun i hi ↦ by
     obtain ⟨n, hn⟩ := mem_ran.mp hi
     exact (ZFSet.pair_mem_prod.mp ((finSeqs_isFunc_dom hv).1 hn)).2
   obtain ⟨n, hn, hkn, hag⟩ := hcl b hb k hk

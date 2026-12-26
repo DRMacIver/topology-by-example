@@ -67,7 +67,7 @@ theorem forces_push (J : C.Iter f (insert j j)) (hg : IsGeneric J.prev.poset G)
     have hp₀ : p₀ ∈ M.carrier := (h₀.push J.last_mem he).mem
     have he' := hE.mem
     have hd : Definable1 M.carrier fun p ↦ J.poset.Le p p₀ → ¬ Refutes J.poset E p t := by
-      zfdef [le_def J.poset, def_refutes J.poset]
+      zfdef [definable_le J.poset, def_refutes J.poset]
     obtain ⟨u, hu, hu'⟩ := J.reflect_quotient J.prev hg hd fun p hp hl hr ↦ by
       obtain ⟨K, hk, hpk⟩ := exists_generic (M.extend _ hg) Q (D.mem _ hp)
       have ha := J.from_quotient J.prev (sub_succ _) hg (D.inverse_generic hk)

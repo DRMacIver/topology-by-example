@@ -940,7 +940,7 @@ theorem definablePred_fsRndSuccCoversAt {le₂ eBook : ZFSet.{u}}
       ZFSet.pair (σ 11) (σ 0) ∈ le₂ ∧
       (ZFSet.pair (σ 6) (σ 3) ∈ σ 1 ∨
         ((∀ y ∈ σ 3, y ∉ σ 3) ∧ ∀ η ∈ aleph1In M, ZFSet.pair (σ 6) η ∉ σ 1))) := by
-    have hD0 := b3_pureDelta0_toDefinablePred (M := M) hInnerRaw
+    have hD0 := PureDelta0.toDefinablePred (M := M) hInnerRaw
     have hRe := hD0.reindex (fun
       | 0 => 3 | 1 => 4 | 2 => 5 | 3 => 6 | 4 => 7 | 5 => 8 | 6 => 9 | 7 => 10
       | 8 => 11 | 9 => 12 | 10 => 13 | 11 => 14 | 12 => 0 | 13 => 1 | _ => 2)
@@ -1036,7 +1036,6 @@ theorem definablePred_fsRndSuccCoversAt {le₂ eBook : ZFSet.{u}}
     · exact Or.inl hIn
     · exact Or.inr ⟨fun y hy => (ZFSet.notMem_empty _ hy).elim,
         fun η _ hη => hNotDom (mem_dom.mpr ⟨η, hη⟩)⟩
-
 
 /-- Subhelper: membership of `Fseq` in `MK`. -/
 private theorem fsRndSucc_Fseq_mem {M MK : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel MK]

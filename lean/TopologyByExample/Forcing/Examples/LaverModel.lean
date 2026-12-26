@@ -67,63 +67,6 @@ private theorem lm_pureDelta0_isRestrict (tIdx mIdx rIdx : ℕ) :
   · intro pr hpr; obtain ⟨hprt, a, ham, b, hEq⟩ := mem_restrict.mp hpr; exact ⟨hprt, a, b, hEq, ham⟩
   · intro pr hprt a b hEq ham; exact mem_restrict.mpr ⟨hprt, a, ham, b, hEq⟩
 
-/-- `PureDelta0` predicate for `u = snoc t k` when `dom t ∈ ρ wIdx`. -/
-private theorem lm_pureDelta0_isSnoc (wIdx tIdx kIdx uIdx : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      ∃ d ∈ ρ wIdx, (∀ a ∈ d, a ∈ dom (ρ tIdx)) ∧ (∀ a ∈ dom (ρ tIdx), a ∈ d) ∧
-        (∀ x ∈ ρ uIdx, x = ZFSet.pair d (ρ kIdx) ∨ x ∈ ρ tIdx) ∧
-        ZFSet.pair d (ρ kIdx) ∈ ρ uIdx ∧ ρ tIdx ⊆ ρ uIdx) :=
-  PureDelta0.bex wIdx
-    ((PureDelta0.ball 0 (PureDelta0.mem_dom 0 (tIdx + 2))).and
-      ((PureDelta0.ball_dom (tIdx + 1) (PureDelta0.mem 0 1)).and
-        ((PureDelta0.ball (uIdx + 1)
-            ((PureDelta0.isPair 1 (kIdx + 2) 0).or (PureDelta0.mem 0 (tIdx + 2)))).and
-          ((PureDelta0.pair_mem 0 (kIdx + 1) (uIdx + 1)).and
-            (PureDelta0.subset (tIdx + 1) (uIdx + 1))))))
-
-private theorem lm_isSnoc_iff {t k u : ZFSet.{u}} (ht : t ∈ finSeqs ZFSet.omega.{u}) :
-    (∃ d ∈ ZFSet.omega.{u}, (∀ a ∈ d, a ∈ dom t) ∧ (∀ a ∈ dom t, a ∈ d) ∧
-      (∀ x ∈ u, x = ZFSet.pair d k ∨ x ∈ t) ∧ ZFSet.pair d k ∈ u ∧ t ⊆ u) ↔
-    u = snoc t k := by
-  constructor
-  · rintro ⟨d, _, hd1, hd2, hu1, hu2, hu3⟩
-    have hd : d = dom t := ZFSet.ext fun a => ⟨hd1 a, hd2 a⟩
-    subst hd; ext x; rw [mem_snoc]
-    exact ⟨hu1 x, fun h => h.elim (fun heq => heq ▸ hu2) (fun hxt => hu3 hxt)⟩
-  · rintro rfl
-    exact ⟨dom t, finSeqs_dom_mem_omega ht, fun _ h => h, fun _ h => h,
-      fun _ hx => mem_snoc.mp hx, mem_snoc.mpr (Or.inl rfl), subset_snoc t k⟩
-
-/-- `PureDelta0` predicate for `IsLaverStem (ρ tIdx) (ρ sIdx)` (when `ρ tIdx ⊆ finSeqs ω`,
-`ρ wIdx = ω`). -/
-private theorem lm_pureDelta0_isLaverStem (wIdx tIdx sIdx : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      ρ sIdx ∈ ρ tIdx ∧
-      (∀ t ∈ ρ tIdx, t ⊆ ρ sIdx ∨ ρ sIdx ⊆ t) ∧
-      (∀ t ∈ ρ tIdx, ρ sIdx ⊆ t → ∀ N ∈ ρ wIdx, ∃ k ∈ ρ wIdx, N ∈ k ∧
-        ∃ u ∈ ρ tIdx, ∃ d ∈ ρ wIdx, (∀ a ∈ d, a ∈ dom t) ∧ (∀ a ∈ dom t, a ∈ d) ∧
-          (∀ x ∈ u, x = ZFSet.pair d k ∨ x ∈ t) ∧ ZFSet.pair d k ∈ u ∧ t ⊆ u)) :=
-  (PureDelta0.mem sIdx tIdx).and
-    ((PureDelta0.ball tIdx
-        ((PureDelta0.subset 0 (sIdx + 1)).or (PureDelta0.subset (sIdx + 1) 0))).and
-      (PureDelta0.ball tIdx ((PureDelta0.subset (sIdx + 1) 0).imp
-        (PureDelta0.ball (wIdx + 1) (PureDelta0.bex (wIdx + 2) ((PureDelta0.mem 1 0).and
-          (PureDelta0.bex (tIdx + 3) (lm_pureDelta0_isSnoc (wIdx + 4) 3 1 0))))))))
-
-private theorem lm_isLaverStem_iff {T s : ZFSet.{u}} (hSub : T ⊆ finSeqs ZFSet.omega.{u}) :
-    (s ∈ T ∧ (∀ t ∈ T, t ⊆ s ∨ s ⊆ t) ∧
-      (∀ t ∈ T, s ⊆ t → ∀ N ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u}, N ∈ k ∧
-        ∃ u ∈ T, ∃ d ∈ ZFSet.omega.{u}, (∀ a ∈ d, a ∈ dom t) ∧ (∀ a ∈ dom t, a ∈ d) ∧
-          (∀ x ∈ u, x = ZFSet.pair d k ∨ x ∈ t) ∧ ZFSet.pair d k ∈ u ∧ t ⊆ u)) ↔
-    IsLaverStem T s := by
-  unfold IsLaverStem
-  refine and_congr_right fun _ => and_congr_right fun _ =>
-    forall_congr' fun t => imp_congr_right fun htT => imp_congr_right fun _ =>
-    forall_congr' fun N => imp_congr_right fun _ => exists_congr fun k =>
-    and_congr_right fun _ => and_congr_right fun _ =>
-    ⟨fun ⟨u, huT, hsn⟩ => (lm_isSnoc_iff (hSub htT)).mp hsn ▸ huT,
-      fun hsnT => ⟨snoc t k, hsnT, (lm_isSnoc_iff (hSub htT)).mpr rfl⟩⟩
-
 /-- Helper: `opairName one (check one n) (check one k)` mapped over `ω × ω` inside `M`. -/
 theorem exists_omegaOpairNameMap {M : Set ZFSet.{u}} [TransitiveModel M]
     {one : ZFSet.{u}} (hone : one ∈ M) :
@@ -251,7 +194,7 @@ theorem laverRealName_mem (M : Set ZFSet.{u}) [TransitiveModel M] : laverRealNam
     PureDelta0.bex 1 (PureDelta0.bex 2 (PureDelta0.bex 4 (PureDelta0.bex 7
       ((PureDelta0.bex 9 ((PureDelta0.isPair 4 3 0).and (PureDelta0.pair_mem 0 1 8))).and
         ((PureDelta0.isPair 0 1 4).and
-          (PureDelta0.bex 1 ((lm_pureDelta0_isLaverStem 6 2 0).and
+          (PureDelta0.bex 1 ((pureDelta0_isLaverStem 6 2 0).and
             (PureDelta0.pair_mem 4 3 0))))))))
   have hD1 := hRaw2.toDefinable1 (M := M)
     [ZFSet.omega.{u}, laverP M, Φ, ran Φ, ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}]
@@ -275,11 +218,11 @@ theorem laverRealName_mem (M : Set ZFSet.{u}) [TransitiveModel M] : laverRealNam
     have hcEq : c = opairName (finSeqs ZFSet.omega.{u})
         (check (finSeqs ZFSet.omega.{u}) n) (check (finSeqs ZFSet.omega.{u}) k) :=
       (isFunction_of_isFunc hΦFunc).2 _ c _ hnk (hΦApp n hn k hk)
-    exact ⟨hcEq ▸ hpr, s, hsT, (lm_isLaverStem_iff hTSub).mp hSt, hMem⟩
+    exact ⟨hcEq ▸ hpr, s, hsT, (isLaverStem_iff_pureDelta0 hTSub).mp hSt, hMem⟩
   · rintro ⟨hpr, s, hsT, hSt, hMem⟩
     have hPair := hΦApp n hn k hk
     exact ⟨_, mem_ran.mpr ⟨_, hPair⟩, ⟨ZFSet.pair n k, ZFSet.pair_mem_prod.mpr ⟨hn, hk⟩,
-      rfl, hPair⟩, hpr, s, hsT, (lm_isLaverStem_iff hTSub).mpr hSt, hMem⟩
+      rfl, hPair⟩, hpr, s, hsT, (isLaverStem_iff_pureDelta0 hTSub).mpr hSt, hMem⟩
 
 theorem isName_laverRealName (M : Set ZFSet.{u}) [TransitiveModel M] :
     IsName (laverPoset M).P (laverRealName M) := by
@@ -378,7 +321,7 @@ theorem laverReal_mem_omegaFunsIn (M : CTM.{u}) {G : Set ZFSet.{u}}
                 (∀ x ∈ u, x = ZFSet.pair d m ∨ x ∈ t) ∧ ZFSet.pair d m ∈ u ∧ t ⊆ u)) ∧
             ρ 2 ∈ dom s) :=
         (PureDelta0.subset 0 3).and (PureDelta0.bex 0
-          ((lm_pureDelta0_isLaverStem 2 1 0).and (PureDelta0.mem_dom 3 0)))
+          ((pureDelta0_isLaverStem 2 1 0).and (PureDelta0.mem_dom 3 0)))
       have hD1' := hRaw'.toDefinable1 (M := M.carrier)
         [ZFSet.omega.{u}, n, finSeqs ZFSet.omega.{u}] fun z hz => by
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
@@ -395,7 +338,7 @@ theorem laverReal_mem_omegaFunsIn (M : CTM.{u}) {G : Set ZFSet.{u}}
         simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero,
           List.getD_cons_succ]
         exact and_congr_right fun hSub => exists_congr fun s => and_congr_right fun _ =>
-          and_congr (lm_isLaverStem_iff hSub) Iff.rfl) laverP_mem
+          and_congr (isLaverStem_iff_pureDelta0 hSub) Iff.rfl) laverP_mem
     have hDnDense : (laverPoset M.carrier).IsDense Dn := fun T hTP => by
       have hT := mem_laverP.mp hTP
       obtain ⟨s, hs⟩ := hT.2.2.2
@@ -450,7 +393,7 @@ theorem laverReal_dominates_ground (M : CTM.{u}) {G : Set ZFSet.{u}}
                 (∀ x ∈ u, x = ZFSet.pair d m ∨ x ∈ t) ∧ ZFSet.pair d m ∈ u ∧ t ⊆ u)) ∧
           ∀ t ∈ ρ 0, s ⊆ t → ∀ m ∈ dom t, (∀ a ∈ dom s, a ∈ m) →
             ∀ y ∈ ρ 1, ZFSet.pair m y ∈ ρ 3 → ∀ z ∈ ρ 1, ZFSet.pair m z ∈ t → y ⊆ z) :=
-      (PureDelta0.subset 0 2).and (PureDelta0.bex 0 ((lm_pureDelta0_isLaverStem 2 1 0).and
+      (PureDelta0.subset 0 2).and (PureDelta0.bex 0 ((pureDelta0_isLaverStem 2 1 0).and
         (PureDelta0.ball 1 ((PureDelta0.subset 1 0).imp (PureDelta0.ball_dom 0
           ((PureDelta0.ball_dom 2 (PureDelta0.mem 0 1)).imp
             (PureDelta0.ball 4 ((PureDelta0.pair_mem 1 0 7).imp
@@ -463,7 +406,7 @@ theorem laverReal_dominates_ground (M : CTM.{u}) {G : Set ZFSet.{u}}
       simp only [DomAbove, envCons_zero, envCons_succ, envOfList, List.getD_cons_zero,
         List.getD_cons_succ]
       exact and_congr_right fun hSub => exists_congr fun s => and_congr_right fun _ =>
-        and_congr (lm_isLaverStem_iff hSub) Iff.rfl) laverP_mem
+        and_congr (isLaverStem_iff_pureDelta0 hSub) Iff.rfl) laverP_mem
   have hDfDense : (laverPoset M.carrier).IsDense Df := fun T hTP => by
     have hT := mem_laverP.mp hTP
     obtain ⟨s, hs⟩ := hT.2.2.2
@@ -771,7 +714,7 @@ theorem finSeqsSnocCkMap_mem (M : Set ZFSet.{u}) [TransitiveModel M] :
             ZFSet.pair u c ∈ ρ 5) :=
     PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
       (PureDelta0.bex 5 (PureDelta0.bex 7 ((PureDelta0.isPair 1 0 3).and
-        (PureDelta0.bex 7 ((lm_pureDelta0_isSnoc 9 2 1 0).and (PureDelta0.pair_mem 0 3 10))))))))
+        (PureDelta0.bex 7 ((pureDelta0_isSnoc 9 2 1 0).and (PureDelta0.pair_mem 0 3 10))))))))
   have hD1 := hRaw.toDefinable1 (M := M) [ZFSet.prod (finSeqs ZFSet.omega.{u}) ZFSet.omega.{u},
     finSeqsCkImg M, finSeqs ZFSet.omega.{u}, ZFSet.omega.{u}, finSeqsCkMap M] fun z hz => by
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
@@ -788,7 +731,7 @@ theorem finSeqsSnocCkMap_mem (M : Set ZFSet.{u}) [TransitiveModel M] :
     and_congr_right fun _ => and_congr_right fun _ => exists_congr fun t =>
     and_congr_right fun ht => exists_congr fun k => and_congr_right fun _ =>
     and_congr_right fun _ => exists_congr fun u => and_congr_right fun _ =>
-    and_congr (lm_isSnoc_iff ht) Iff.rfl
+    and_congr (isSnoc_iff_pureDelta0 ht) Iff.rfl
 
 theorem pair_mem_finSeqsSnocCkMap {M : Set ZFSet.{u}} [TransitiveModel M]
     {t k c : ZFSet.{u}} :
@@ -1059,7 +1002,7 @@ private theorem definable_laverForcesSub (M : Set ZFSet.{u}) [TransitiveModel M]
     simp only [LaverForcesSub, envCons_zero, envCons_succ]
 
 /-- `PureDelta0` predicate for `z = opairName ∅ a b` (indices `zIdx, aIdx, bIdx, zeroIdx`). -/
-private theorem lm_pureDelta0_isOpairName0 (zIdx aIdx bIdx zeroIdx : ℕ) :
+theorem lm_pureDelta0_isOpairName0 (zIdx aIdx bIdx zeroIdx : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       ρ zIdx = opairName (ρ zeroIdx) (ρ aIdx) (ρ bIdx)) := by
   have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
@@ -1483,8 +1426,8 @@ private theorem laverForcesTree_iff_forall_generic {M : CTM.{u}} (P : ForcingPos
       obtain ⟨s, hSt⟩ := hTree.2.2.2
       have hsFS : s ∈ finSeqs ZFSet.omega.{u} := hTree.2.1 hSt.1
       have hsM := hTrans hFS hsFS
-      -- Use `truth_lemma` on `lm_pureDelta0_isLaverStem` to find `w ∈ G` forcing `IsLaverStem τ s`!
-      obtain ⟨φSt, _, hφSt⟩ := lm_pureDelta0_isLaverStem.{u} 0 1 2
+      -- Use `truth_lemma` on `pureDelta0_isLaverStem` to find `w ∈ G` forcing `IsLaverStem τ s`!
+      obtain ⟨φSt, _, hφSt⟩ := pureDelta0_isLaverStem.{u} 0 1 2
       let σs : ℕ → ZFSet.{u} := fun | 0 => check ∅ ZFSet.omega.{u} | 1 => τ | _ => check ∅ s
       have hσM : ∀ i, σs i ∈ M.carrier := fun i => by
         rcases i with _ | _ | _
@@ -1501,7 +1444,7 @@ private theorem laverForcesTree_iff_forall_generic {M : CTM.{u}} (P : ForcingPos
         rw [show val G ∘ σs = fun i => val G (σs i) from rfl,
           hφSt (M.extend P hG).carrier hMGTrans _ fun i => ⟨σs i, hσM i, hσName i, rfl⟩]
         simp only [σs, val_check (hOne ▸ hG.one_mem)]
-        exact (lm_isLaverStem_iff hTree.2.1).mpr hSt
+        exact (isLaverStem_iff_pureDelta0 hTree.2.1).mpr hSt
       obtain ⟨q₀, hq₀G, hq₀F⟩ := (truth_lemma hG φSt hσM hσName).mp hReal
       obtain ⟨w, hwG, hwr, hwq₀⟩ := hG.directed hrG hq₀G
       refine ⟨w, hG.subset hwG, hwr, s, hsFS,
@@ -1513,7 +1456,8 @@ private theorem laverForcesTree_iff_forall_generic {M : CTM.{u}} (P : ForcingPos
       rw [show val H ∘ σs = fun i => val H (σs i) from rfl,
         hφSt (M.extend P hH).carrier hHTrans _ fun i => ⟨σs i, hσM i, hσName i, rfl⟩] at hRealH
       simp only [σs, val_check (hOne ▸ hH.one_mem)] at hRealH
-      exact (lm_isLaverStem_iff fun _ hx => ((mem_val_laverNiceB P hOne hH hτB).mp hx).1).mp hRealH
+      exact (isLaverStem_iff_pureDelta0 fun _ hx => ((mem_val_laverNiceB P hOne hH hτB).mp
+        hx).1).mp hRealH
 
 /-- `LaverForcesSub` characterizes forcing `val G τ₁ ⊆ val G τ₂` for nice `τ₁, τ₂`. -/
 private theorem laverForcesSub_iff_forall_generic {M : CTM.{u}} (P : ForcingPoset M.carrier)
@@ -1652,7 +1596,7 @@ private theorem exists_niceName_laverForcesTree (M : CTM.{u}) (P : ForcingPoset 
   obtain ⟨φTr, _, hφTr⟩ := (PureDelta0.subset 0 1).and
     ((PureDelta0.ball 0 (PureDelta0.ball_dom 0
         (PureDelta0.bex 2 (lm_pureDelta0_isRestrict 2 1 0)))).and
-      (PureDelta0.bex 0 (lm_pureDelta0_isLaverStem 3 1 0)))
+      (PureDelta0.bex 0 (pureDelta0_isLaverStem 3 1 0)))
   let ρ : ℕ → ZFSet.{u} := fun
     | 0 => τ | 1 => check ∅ (finSeqs ZFSet.omega.{u}) | _ => check ∅ ZFSet.omega.{u}
   have hρM : ∀ i, ρ i ∈ M.carrier := fun i => by
@@ -1672,7 +1616,7 @@ private theorem exists_niceName_laverForcesTree (M : CTM.{u}) (P : ForcingPoset 
     simp only [ρ, envCons_zero, envCons_succ, val_check (hOne ▸ hG.one_mem), hτVal]
     obtain ⟨s, hSt⟩ := hT.2.2.2
     exact ⟨hT.2.1, fun t ht m hm => ⟨restrict t m, hT.2.2.1 t ht m hm, rfl⟩,
-      s, hSt.1, (lm_isLaverStem_iff hT.2.1).mpr hSt⟩
+      s, hSt.1, (isLaverStem_iff_pureDelta0 hT.2.1).mpr hSt⟩
   obtain ⟨p, hpG, hpF⟩ := (truth_lemma hG φTr hρM hρName).mp hRealG
   refine ⟨τ, hτB, p, hpG,
     (laverForcesTree_iff_forall_generic P hOne (hG.subset hpG) hτB).mpr fun H hH hpH => ?_, hτVal⟩
@@ -1683,7 +1627,7 @@ private theorem exists_niceName_laverForcesTree (M : CTM.{u}) (P : ForcingPoset 
   simp only [ρ, envCons_zero, envCons_succ, val_check (hOne ▸ hH.one_mem)] at hRealH
   obtain ⟨hSubH, hPrefH, s, _, hStH⟩ := hRealH
   exact ⟨⟨τ, hτM, hτName, rfl⟩, hSubH, fun t ht m hm =>
-    let ⟨r, hr, hEq⟩ := hPrefH t ht m hm; hEq ▸ hr, s, (lm_isLaverStem_iff hSubH).mp hStH⟩
+    let ⟨r, hr, hEq⟩ := hPrefH t ht m hm; hEq ▸ hr, s, (isLaverStem_iff_pureDelta0 hSubH).mp hStH⟩
 
 theorem val_laverStageQP (M : CTM.{u}) (P : ForcingPoset M.carrier) (hOne : P.one = ∅)
     {G : Set ZFSet.{u}} (hG : IsGeneric P G) :
@@ -3479,7 +3423,7 @@ theorem mem_val_laverAllRealsName (M : CTM.{u}) {G : Set ZFSet.{u}}
       have hs'FS : s' ∈ finSeqs ZFSet.omega.{u} := hT'Tree.2.1 hSt'.1
       have hs'M : s' ∈ M.carrier := hTrans (finSeqs_mem_of_mem TransitiveModel.omega_mem) hs'FS
       -- Force `IsLaverStem (apply p α) s'` by `r ∈ Gα` below `restrict p α`!
-      obtain ⟨φSt, _, hφSt⟩ := lm_pureDelta0_isLaverStem.{u} 0 1 2
+      obtain ⟨φSt, _, hφSt⟩ := pureDelta0_isLaverStem.{u} 0 1 2
       let σs : ℕ → ZFSet.{u} := fun
         | 0 => check ∅ ZFSet.omega.{u}
         | 1 => apply p α
@@ -3498,7 +3442,7 @@ theorem mem_val_laverAllRealsName (M : CTM.{u}) {G : Set ZFSet.{u}}
         rw [show val Gα ∘ σs = fun i => val Gα (σs i) from rfl,
           hφSt Mα (TransitiveModel.trans (M := Mα)) _ fun i => ⟨σs i, hσM i, hσName i, rfl⟩]
         simp only [σs, val_check (show (∅ : ZFSet.{u}) ∈ Gα from hGα.one_mem)]
-        exact (lm_isLaverStem_iff hT'Tree.2.1).mpr hSt'
+        exact (isLaverStem_iff_pureDelta0 hT'Tree.2.1).mpr hSt'
       obtain ⟨r₀, hr₀Gα, hr₀F⟩ := (truth_lemma hGα φSt hσM hσName).mp hReal
       obtain ⟨r, hrGα, hrr₀, hrpα⟩ := hGα.directed hr₀Gα hpαGα
       have hrLFS : LaverForcesStem M.carrier Pα.P Pα.le r (apply p α) s' :=
@@ -3510,7 +3454,7 @@ theorem mem_val_laverAllRealsName (M : CTM.{u}) {G : Set ZFSet.{u}}
               (TransitiveModel.trans (M := (M.extend Pα hH).carrier))
               _ fun i => ⟨σs i, hσM i, hσName i, rfl⟩] at hRH
             simp only [σs, val_check (show (∅ : ZFSet.{u}) ∈ H from hH.one_mem)] at hRH
-            exact (lm_isLaverStem_iff fun _ hx =>
+            exact (isLaverStem_iff_pureDelta0 fun _ hx =>
               ((mem_val_laverNiceB Pα rfl hH hτB).mp hx).1).mp hRH
       -- Build `q := insert (α, apply p α) r ∈ Gα1 ⊆ G`!
       have hrτ : ZFSet.pair r (apply p α) ∈ twoStepP M Pα (csIterStageQ M (laverIterSpec M) hα) :=

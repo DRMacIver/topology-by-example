@@ -422,7 +422,7 @@ theorem mem_restrictFamily : t ∈ restrictFamily a E ↔ ∃ s ∈ a, restrict 
   rw [ZFSet.mem_range]
   exact ⟨fun ⟨⟨s, hs⟩, he⟩ ↦ ⟨s, hs, he⟩, fun ⟨s, hs, he⟩ ↦ ⟨⟨s, hs⟩, he⟩⟩
 
-private theorem definable_restrict_eq (hE : E ∈ V) :
+theorem definable_restrict_eq (hE : E ∈ V) :
     Definable2 V (fun s t ↦ t = restrict s E) := by
   have hr : Definable2 V (fun s t ↦
       ∀ z ∈ V, z ∈ t ↔ z ∈ s ∧ ∃ x ∈ E, ∃ y ∈ V, z = ZFSet.pair x y) := by

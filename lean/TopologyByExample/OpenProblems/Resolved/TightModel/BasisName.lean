@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.ThinLabels
+import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 
 /-!
 # A tree name for the entire family of labelled open sets
@@ -89,7 +90,7 @@ theorem openName_value (hh : IsGeneric D.poset H) : val H (openName D i) = D.bas
 theorem basis_name : ∃ σ ∈ V, IsName D.T σ ∧ ∀ H, IsGeneric D.poset H → val H σ = D.basis H := by
   obtain ⟨B, hb, he⟩ := replacement_of_definable (openName_def D) D.opens fun i hi ↦
     ⟨_, ⟨openName_mem D (trans D.opens hi), rfl⟩, fun _ h ↦ h.2⟩
-  have h0 := b3_empty_mem_souslin_tree D.souslin
+  have h0 := b2_empty_mem_souslinTree D.souslin
   refine ⟨_, prod_mem hb (singleton_mem (empty_mem _)), isName_iff.mpr ?_, fun H hh ↦ ?_⟩
   · intro z hz
     obtain ⟨σ, hσ, t, ht, rfl⟩ := ZFSet.mem_prod.mp hz

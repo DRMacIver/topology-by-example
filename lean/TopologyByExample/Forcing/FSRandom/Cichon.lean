@@ -1294,7 +1294,7 @@ private theorem fsRandom_cohenReal_avoids_nwd (M : CTM.{u})
   -- Meet `D` with `G`, refute Disjunct (a), and extract `t ⊆ c ∧ t ∉ T` from Disjunct (b).
   obtain ⟨p, hpG, hpD⟩ := hG.meets_dense D hDM hDDense
   have hpR_Gα : restrict p α ∈ Gα :=
-    (b3_fsIter_stage_filter_basic M hBookM hBookFunc hα2 (hAllGood α hα2) hG).2.2.2.2.2 p hpG
+    (fsIter_stage_filter_basic M hBookM hBookFunc hα2 (hAllGood α hα2) hG).2.2.2.2.2 p hpG
   rcases (ZFSet.mem_sep.mp hpD).2 with ⟨s, hsB, hCaseA⟩ | ⟨t, htB, hB1, hB2⟩
   · -- Disjunct (a) contradicts `IsNowhereDenseTree T`.
     exfalso

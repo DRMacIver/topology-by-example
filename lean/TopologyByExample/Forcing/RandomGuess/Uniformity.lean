@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.RandomGuess.Nonmeagre
 import all TopologyByExample.Forcing.PartitionTight.Strings
 import Mathlib.Data.Set.Finite.List
 import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # The meagre ideal in extensions with good submodels
@@ -102,11 +103,11 @@ private theorem exists_single {τ : ℕ → Set ℕ} (hτ : Ar (reals W) fun p :
     · intro h
       ext v
       have := h _ (zfNat_mem_omega v)
-      simp only [exists_nat, hp, zfNat_mem_natSet, exists_eq_left, hGm] at this
+      simp only [exists_mem_omega, hp, zfNat_mem_natSet, exists_eq_left, hGm] at this
       exact this
     · rintro rfl v hv
       obtain ⟨v, rfl⟩ := mem_omega_iff.mp hv
-      simp only [exists_nat, hp, zfNat_mem_natSet, exists_eq_left, hGm]
+      simp only [exists_mem_omega, hp, zfNat_mem_natSet, exists_eq_left, hGm]
   have hf : ZFSet.IsFunc ZFSet.omega B (ZFSet.pairSep R ZFSet.omega B) := by
     refine ⟨fun z hz ↦ ?_, fun n hn ↦ ?_⟩
     · obtain ⟨x, hx, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
@@ -276,7 +277,7 @@ private theorem exists_treeSet {T : Set Str} (hT : Ar (reals V) fun s ↦ s ∈ 
     n ∈ natSet {n | ∃ s : Str, encode s = n ∧ s ∈ T}) rndBinSeqs,
     sep_mem_of_definable (by zfdef) rndBinSeqs_mem, ZFSet.sep_subset, fun s ↦ ?_⟩
   rw [ZFSet.mem_sep, and_iff_right (toSet_mem s)]
-  simp only [exists_nat, hKs, exists_eq_left', zfNat_mem_natSet]
+  simp only [exists_mem_omega, hKs, exists_eq_left', zfNat_mem_natSet]
   constructor
   · rintro ⟨s', he, hs⟩
     exact encode_injective he ▸ hs

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.HereditaryRows.FreeCopy
 public import TopologyByExample.Forcing.CanjarIteration.Definable
 import all TopologyByExample.Forcing.LindelofCones.Sentences
+import TopologyByExample.Forcing.InternalForms.Alephs
 
 /-!
 # The poset of finite free sets is given by a formula
@@ -65,7 +66,7 @@ private theorem pure_thinRaw : PureFormula.{u} fun T ρ ↦
       ((BoundedSetIn.pureFormula 2 3 1 0).imp (PureFormula.hasInjectionIn 0 3)))
   have h3 : PureFormula.{u} fun T ρ ↦ ∀ c ∈ T, (c ⊆ ρ 1 ∧ ∃ n ∈ ρ 2, HasInjectionIn T c n) →
       ∀ γ ∈ ρ 1, ∃ β ∈ ρ 1, γ ∈ β ∧ ∀ α ∈ c, ZFSet.pair α β ∉ ρ 0 :=
-    PureFormula.all ((finitePart_def 0 2 3).imp
+    PureFormula.all ((PureFormula.finitePart 0 2 3).imp
       (PureDelta0.ball 2 (PureDelta0.bex 3 ((PureDelta0.mem 1 0).and
         (PureDelta0.ball 2 (PureDelta0.pair_mem 0 1 4).not)))).toPureFormula)
   refine ((PureDelta0.isOmega 2).toPureFormula.imp (h1.and (h2.and h3))).of_iff
@@ -110,13 +111,13 @@ private theorem pure_copyRaw : PureFormula.{u} fun T ρ ↦
   -- the variables are `e, P, D, A, R, S, O, w`
   have h1 : PureFormula.{u} fun T ρ ↦ Lists T (ρ 3) (fun s ↦ (s ⊆ ρ 6 ∧
       ∃ n ∈ ρ 7, HasInjectionIn T s n) ∧ ∀ α ∈ s, ∀ β ∈ s, α ∈ β → ZFSet.pair α β ∉ ρ 5) :=
-    pure_lists ((finitePart_def 0 7 8).and (PureDelta0.ball 0 (PureDelta0.ball 1
+    pure_lists ((PureFormula.finitePart 0 7 8).and (PureDelta0.ball 0 (PureDelta0.ball 1
       ((PureDelta0.mem 1 0).imp (PureDelta0.pair_mem 1 0 8).not))).toPureFormula) 3
   have h2 : PureFormula.{u} fun T ρ ↦ Lists T (ρ 2) (fun x ↦ x ⊆ ρ 6 ∧
       (ρ 7 = ZFSet.omega → BoundedSetIn T (ρ 6) (ρ 5) x)) :=
     pure_lists ((PureDelta0.subset 0 7).toPureFormula.and (BoundedSetIn.pureFormula 7 8 6 0)) 2
   have h3 : PureFormula.{u} fun T ρ ↦ Lists T (ρ 1) (fun F ↦ F ⊆ ρ 2 ∧
-      ∃ n ∈ ρ 7, HasInjectionIn T F n) := pure_lists (finitePart_def 0 3 8) 1
+      ∃ n ∈ ρ 7, HasInjectionIn T F n) := pure_lists (PureFormula.finitePart 0 3 8) 1
   refine ((PureDelta0.isOmega 3).toPureFormula.imp
     (h1.and (h2.and (h3.and pure_isCopy))).ex.ex.ex.ex).of_iff
       fun T _ ρ _ ↦ imp_congr_right fun hw ↦ ?_

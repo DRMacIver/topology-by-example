@@ -151,16 +151,14 @@ private theorem near_def (i j : ℕ) : DefinablePred M (fun ρ ↦ Near (ρ i) (
   (PPointLimit.def_sdiff (V := M) (R := fun ρ ↦ IsFiniteIn M (ρ 0))
     definable1_isFiniteIn i j).of_iff fun _ hρ ↦ near_iff (hρ i) (hρ j)
 
-private theorem two_mem : zfNat.{u} 2 ∈ M := trans omega_mem (zfNat_mem_omega 2)
-
 private theorem bin_def (i j : ℕ) : DefinablePred M (fun ρ ↦ Bin (ρ i) (ρ j)) :=
-  ((delta0Pred_isFunc (two_mem (M := M))).toDefinable.reindex
+  ((delta0Pred_isFunc (zfNat_two_mem (M := M))).toDefinable.reindex
     (fun | 0 => i | _ => j)).of_iff fun _ _ ↦ Iff.rfl
 
 /-- Membership in the set of countable binary sequences. -/
 theorem mem_binSeqsIn : x ∈ binSeqsIn M ↔ x ∈ M ∧ ∃ α ∈ aleph1In M, Bin α x := by
   unfold binSeqsIn
-  rw [ZFSet.mem_sep, mem_powersetIn (prod_mem aleph1In_mem two_mem)]
+  rw [ZFSet.mem_sep, mem_powersetIn (prod_mem aleph1In_mem zfNat_two_mem)]
   refine ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun ⟨h, α, hα, hx⟩ ↦ ⟨⟨h, fun z hz ↦ ?_⟩, α, hα, hx⟩⟩
   obtain ⟨ξ, hξ, b, hb, rfl⟩ := hx.cases hz
   exact ZFSet.pair_mem_prod.mpr ⟨isOrdinal_aleph1In.isTransitive.mem_trans hξ hα, hb⟩
@@ -239,10 +237,10 @@ private theorem lower_countable {r : ZFSet.{u}} (hα : α ∈ aleph1In M) (hr : 
   have ht := TransitiveModel.trans (M := M)
   have hn := TransitiveModel.nonempty (M := M)
   have ha := ht aleph1In_mem hα
-  have hA := prod_mem ha (two_mem (M := M))
+  have hA := prod_mem ha (zfNat_two_mem (M := M))
   have hAc : IsCountableIn M (ZFSet.prod α (zfNat.{u} 2)) :=
-    isCountableIn_prod ha two_mem (isCountableIn_of_mem_aleph1In hα)
-      (hasInjectionIn_of_subset two_mem (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2)))
+    isCountableIn_prod ha zfNat_two_mem (isCountableIn_of_mem_aleph1In hα)
+      (hasInjectionIn_of_subset zfNat_two_mem (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2)))
   let F := nsvFinSubsetsIn M (ZFSet.prod α (zfNat.{u} 2))
   have hF : F ∈ M := nsvFinSubsetsIn_mem hA
   let R (x p : ZFSet.{u}) := ∃ β ∈ α, ∃ v ∈ binSeqsIn M, ∃ a ∈ F, p = ZFSet.pair β a ∧
@@ -324,7 +322,7 @@ private theorem exists_limit_branch {f : ZFSet.{u} → ZFSet.{u}} {P D : ZFSet.{
   obtain ⟨e, he, hes⟩ := exists_surjection_omega_of_isCountableIn hP hP (fun _ h ↦ h) hPc
     ⟨_, hfP h0⟩
   replace he := (mem_funsIn omega_mem hP).mp he
-  have h2 := two_mem (M := M)
+  have h2 := zfNat_two_mem (M := M)
   let R (k x y : ZFSet.{u}) : Prop := (∀ z ∈ x, z ∈ y) ∧ ∃ v ∈ P, ZFSet.pair k v ∈ e ∧
     ∃ β ∈ α, Bin β v ∧ ∃ γ ∈ α, Bin γ y ∧ (∀ ξ ∈ β, ξ ∈ γ) ∧ ∃ d ∈ D, ∀ z ∈ d, z ∈ v ∨
       (z ∈ y ∧ ¬ ∃ ξ ∈ β, ∃ b ∈ zfNat.{u} 2, z = ZFSet.pair ξ b)
@@ -501,22 +499,13 @@ private theorem guess_def (hD : D ∈ M) (he : e ∈ M) (i j k : ℕ) :
           ((Delta0Pred.pair_mem_const ht hn hD (i + 2) 0).toDefinable.and
             (DefinablePred.mem hn 1 0)))))).of_iff fun _ _ ↦ Iff.rfl
 
-private theorem limit_def (i : ℕ) : DefinablePred M (fun ρ ↦ IsLimitOrdinal (ρ i)) := by
-  have ht := TransitiveModel.trans (M := M)
-  have hn := TransitiveModel.nonempty (M := M)
-  refine ((Delta0Pred.isOrdinal ht hn i).and ((Delta0Pred.isEmpty ht hn i).not.and
-    (Delta0Pred.ball ht i (Delta0Pred.bex ht (i + 1)
-      (Delta0Pred.isSucc ht hn 1 0))))).toDefinable.of_iff fun ρ _ ↦ ?_
-  exact and_congr_right fun _ ↦ and_congr_right fun _ ↦ forall_congr' fun β ↦
-    imp_congr_right fun _ ↦ ⟨fun ⟨s, hs, h⟩ ↦ h ▸ hs, fun hs ↦ ⟨insert β β, hs, rfl⟩⟩
-
 private theorem good_def (hD : D ∈ M) (he : e ∈ M) : Definable3 M (Good M D e) := by
   have ht := TransitiveModel.trans (M := M)
   have hn := TransitiveModel.nonempty (M := M)
   have hb := binSeqsIn_mem (M := M)
   exact ((bin_def 0 2).and ((DefinablePred.ball ht 0 (DefinablePred.ball_const ht hb
     ((Delta0Pred.pair_mem ht hn 1 0 3).toDefinable.imp (near_def 0 4)))).and
-    ((limit_def 0).imp ((DefinablePred.ball_const ht hb
+    ((definablePred_isLimitOrdinal 0).imp ((DefinablePred.ball_const ht hb
       ((below_def.reindex (fun | 0 => 1 | 1 => 2 | _ => 0)).imp
         (DefinablePred.bex_const ht hb ((guess_def hD he 2 3 0).and
           ((DefinablePred.ball ht 0 (DefinablePred.mem hn 0 2)).or
@@ -782,7 +771,7 @@ theorem diamondIn_exists_merging_souslin (h : DiamondIn M) :
   · obtain ⟨htM, α, hα, hb', h⟩ := (hWm t).mp htW
     rw [hb'.dom_eq]
     have hs := isLimitOrdinal_aleph1In.2.2 α hα
-    refine (hWm _).mpr ⟨insert_mem (pair_mem (ht h1 hα) (ht two_mem hb)) htM, _, hs,
+    refine (hWm _).mpr ⟨insert_mem (pair_mem (ht h1 hα) (ht zfNat_two_mem hb)) htM, _, hs,
       insert_bin_isFunc (ho.mem hα) hb' hb, ?_⟩
     refine ((Set.finite_singleton (ZFSet.pair α b)).union
       (h.trans (hfn hs hα fun _ h ↦ ZFSet.mem_insert_of_mem _ h))).subset ?_

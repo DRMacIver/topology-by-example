@@ -137,7 +137,7 @@ theorem exists_appName_of_generic (hb : k ⊆ β) (hX : X ∈ M.carrier) (hD : D
   rw [he']
   exact hv.trans htu
 
-private theorem exists_common {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
+theorem exists_common {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
     (hG : IsGeneric Q G) {R : ℕ → ZFSet.{u} → Prop} {g : ZFSet.{u}} (hg : g ∈ G) (m : ℕ)
     (h : ∀ n < m, ∃ v ∈ G, R n v) :
     ∃ w ∈ G, Q.Le w g ∧ ∀ n < m, ∃ v ∈ G, R n v ∧ Q.Le w v := by

@@ -28,7 +28,8 @@ namespace TopologyByExample.Forcing.SplittingCompacta
 
 open TransitiveModel Set Cardinal OrdinalCombinatorics TopologyByExample.SplittingCompacta
 
-private abbrev U : Set ZFSet.{0} := Set.univ
+/-- The universe as a transitive model. -/
+abbrev U : Set ZFSet.{0} := Set.univ
 
 /-! ### Codes of subsets and functions -/
 
@@ -123,7 +124,8 @@ end Codes
 
 /-! ### Countable ordinals -/
 
-private def val (a : OmegaOne) : ZFSet.{0} := (toZFSetOrderIso _ a).val
+/-- The ordinal of the universe with the number `a`. -/
+def val (a : OmegaOne) : ZFSet.{0} := (toZFSetOrderIso _ a).val
 
 private theorem mem_aleph1 (x : ZFSet.{0}) : x ∈ aleph1In U ↔ ∃ a : OmegaOne, val a = x := by
   have he : aleph1In U = (Ordinal.omega (((0 : ℕ) : Ordinal.{0}) + 1)).toZFSet := by
@@ -132,6 +134,8 @@ private theorem mem_aleph1 (x : ZFSet.{0}) : x ∈ aleph1In U ↔ ∃ a : OmegaO
   refine ⟨fun hx ↦ exists_toZFSetOrderIso_eq hx, ?_⟩
   rintro ⟨a, rfl⟩
   exact (toZFSetOrderIso _ a).property
+
+theorem val_mem (a : OmegaOne) : val a ∈ aleph1In U := (mem_aleph1 _).mpr ⟨a, rfl⟩
 
 private theorem val_mem_val {a b : OmegaOne} : val a ∈ val b ↔ a < b := toZFSetOrderIso_mem_iff
 

@@ -44,7 +44,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 theorem definable3_lmaStageGood : Definable3 M (fun α leα F ↦
     α ∈ lmaLambda M ∧ F ∈ iterNames M (lmaLambda M) ∧ LMAStageGood M α leα F) := by
   have h2 := lmaLambda_mem (M := M)
-  have h := (((((b3_pureDelta0_toDefinablePred (M := M) pureDelta0_lmaStageGood.{u}).reindex
+  have h := (((((PureDelta0.toDefinablePred (M := M) pureDelta0_lmaStageGood.{u}).reindex
     (fun | 0 => 4 | 1 => 5 | 2 => 6 | 3 => 0 | 4 => 1 | 5 => 2 | _ => 3)).spec
       aleph1In_mem).spec (fsDomain_mem h2)).spec lmaCntFuns_mem).spec (empty_mem M)
   refine ((Delta0Pred.mem_const h2 0).toDefinable.and

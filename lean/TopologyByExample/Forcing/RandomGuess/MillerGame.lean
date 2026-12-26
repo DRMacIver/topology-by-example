@@ -63,7 +63,7 @@ private theorem state_mem (h : States V L Z) (hx : x ∈ L) : ∃ v ∈ finSeqs 
   obtain ⟨C, hC, z, hz, rfl⟩ := ZFSet.mem_prod.mp hw
   exact ⟨v, hv, C, hC, z, hz, rfl⟩
 
-private theorem state_inj {v' C' z' : ZFSet.{u}} (h : state v C z = state v' C' z') :
+theorem state_inj {v' C' z' : ZFSet.{u}} (h : state v C z = state v' C' z') :
     v = v' ∧ C = C' ∧ z = z' := by
   obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp h
   exact ⟨h1, ZFSet.pair_inj.mp h2⟩

@@ -1199,9 +1199,9 @@ private theorem rnd_avoid_nullCode_ptop_card {κ e_I Φ qa Rn : ZFSet.{u}} {k n 
         cases h1 : v j' <;> cases h2 : w j'
         · rfl
         · simp only [h1, h2, Bool.false_eq_true, ↓reduceIte] at hb
-          exact (zfNat_zero_ne_one hb.symm).elim
+          exact (zfNat_zero_ne_zfNat_one hb.symm).elim
         · simp only [h1, h2, Bool.false_eq_true, ↓reduceIte] at hb
-          exact (zfNat_zero_ne_one hb).elim
+          exact (zfNat_zero_ne_zfNat_one hb).elim
         · rfl
       exact hEq ▸ hwP
     · intro hvP; refine ⟨v, hvP, fun r => (pair_mem_rndOfFinBool_iff v _ _).mpr ⟨r, rfl, ?_⟩⟩
@@ -2499,13 +2499,13 @@ private theorem rndReal_exists_forcesSeq (M : CTM.{u}) {κ π α : ZFSet.{u}}
           · exfalso
             have h0Real := hRealSpec.2.2 ep Tp ip (zfNat m) x hpG hipW (zfNat_mem_omega m)
               hπx hipx hF1
-            exact zfNat_zero_ne_one
+            exact zfNat_zero_ne_zfNat_one
               ((isFunction_of_isFunc hRealF).2 _ (zfNat 0) (zfNat 1) h0Real (hb1 ▸ hrbReal))
         · rcases hForb with hF0 | hF1
           · exfalso
             have h1Real := hRealSpec.2.1 ep Tp ip (zfNat m) x hpG hipW (zfNat_mem_omega m)
               hπx hipx hF0
-            exact zfNat_zero_ne_one
+            exact zfNat_zero_ne_zfNat_one
               ((isFunction_of_isFunc hRealF).2 _ (zfNat 0) (zfNat 1) (hb0 ▸ hrbReal) h1Real)
           · exact hForbW (zfNat 1) (zfNat_mem_iff.mpr (by omega)) hF1
       · have hrDom1 : r ∈ dom (restrict s (zfNat.{u} m)) :=
@@ -2815,14 +2815,14 @@ private theorem rnd_exists_sierpinski_enum (M : CTM.{u}) {κ π : ZFSet.{u}}
             Or.inl ⟨rfl, ZFSet.mem_sep.mpr ⟨hn, h⟩⟩⟩
         · rintro ⟨_, n', _, ⟨hp', hOne⟩ | ⟨hp', _⟩⟩
           · obtain ⟨rfl, _⟩ := ZFSet.pair_inj.mp hp'; exact (ZFSet.mem_sep.mp hOne).2
-          · exact (zfNat_zero_ne_one (ZFSet.pair_inj.mp hp').2.symm).elim
+          · exact (zfNat_zero_ne_zfNat_one (ZFSet.pair_inj.mp hp').2.symm).elim
       ext pr; constructor <;> intro hpr
       · obtain ⟨n, hn, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hxF.1 hpr)
         rcases eq_zero_or_one_of_mem_two hb with rfl | rfl
         · obtain ⟨br, hbr⟩ := mem_dom.mp ((dom_eq_of_isFunc hrF).symm ▸ hn)
           rcases eq_zero_or_one_of_mem_two (ZFSet.pair_mem_prod.mp (hrF.1 hbr)).2 with rfl | rfl
           · exact hbr
-          · exfalso; exact zfNat_zero_ne_one
+          · exfalso; exact zfNat_zero_ne_zfNat_one
               ((isFunction_of_isFunc hxF).2 n ∅ (zfNat 1) hpr ((h1Iff n hn).mpr hbr))
         · exact (h1Iff n hn).mp hpr
       · obtain ⟨n, hn, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hrF.1 hpr)
@@ -2830,7 +2830,7 @@ private theorem rnd_exists_sierpinski_enum (M : CTM.{u}) {κ π : ZFSet.{u}}
         · obtain ⟨bx, hbx⟩ := mem_dom.mp ((dom_eq_of_isFunc hxF).symm ▸ hn)
           rcases eq_zero_or_one_of_mem_two (ZFSet.pair_mem_prod.mp (hxF.1 hbx)).2 with rfl | rfl
           · exact hbx
-          · exfalso; exact zfNat_zero_ne_one
+          · exfalso; exact zfNat_zero_ne_zfNat_one
               ((isFunction_of_isFunc hrF).2 n ∅ (zfNat 1) hpr ((h1Iff n hn).mp hbx))
         · exact (h1Iff n hn).mpr hpr
     · rintro rfl
@@ -2840,7 +2840,7 @@ private theorem rnd_exists_sierpinski_enum (M : CTM.{u}) {κ π : ZFSet.{u}}
       constructor
       · rintro ⟨_, _, _, ⟨hp', hOne⟩ | ⟨hp', _⟩⟩
         · obtain ⟨rfl, _⟩ := ZFSet.pair_inj.mp hp'; exact (ZFSet.mem_sep.mp hOne).2
-        · exact (zfNat_zero_ne_one (ZFSet.pair_inj.mp hp').2.symm).elim
+        · exact (zfNat_zero_ne_zfNat_one (ZFSet.pair_inj.mp hp').2.symm).elim
       · intro h
         exact ⟨ZFSet.pair_mem_prod.mpr ⟨hn, zfNat_mem_iff.mpr (by omega)⟩, n, hn,
           Or.inl ⟨rfl, ZFSet.mem_sep.mpr ⟨hn, h⟩⟩⟩
@@ -3193,8 +3193,8 @@ private theorem rnd_xorRoth_dec_agree (M : CTM.{u}) {κ π₀ Φx x k s p y : ZF
       have h1x : ZFSet.pair a (zfNat.{u} 1) ∈ x :=
         (hΦxRep a haW).mpr ⟨u, hAEq ▸ huA, hG.toIsFilter.upward hpG huP hpu⟩
       refine ⟨⟨fun _ => h1x, fun _ => h1y⟩, ⟨fun h0y => ?_, fun h0x => ?_⟩⟩
-      · exact (zfNat_zero_ne_one ((isFunction_of_isFunc hyF).2 a ∅ (zfNat 1) h0y h1y)).elim
-      · exact (zfNat_zero_ne_one ((isFunction_of_isFunc hxF).2 a ∅ (zfNat 1) h0x h1x)).elim
+      · exact (zfNat_zero_ne_zfNat_one ((isFunction_of_isFunc hyF).2 a ∅ (zfNat 1) h0y h1y)).elim
+      · exact (zfNat_zero_ne_zfNat_one ((isFunction_of_isFunc hxF).2 a ∅ (zfNat 1) h0x h1x)).elim
     · have hNot1x : ZFSet.pair a (zfNat.{u} 1) ∉ x := fun h1x => by
         obtain ⟨u, huΦ, huG⟩ := (hΦxRep a haW).mp h1x
         exact hInc _ (mem_ran.mpr ⟨a, hPairΦ⟩) hPairΦ u huΦ (hG.toIsFilter.compat hpG huG)
@@ -3204,7 +3204,7 @@ private theorem rnd_xorRoth_dec_agree (M : CTM.{u}) {κ π₀ Φx x k s p y : ZF
         · exact hab
         · exact (hNot1x hab).elim
       refine ⟨⟨fun h1y => ?_, fun h1x => (hNot1x h1x).elim⟩, ⟨fun _ => h0x, fun _ => h0y⟩⟩
-      exact (zfNat_zero_ne_one ((isFunction_of_isFunc hyF).2 a ∅ (zfNat 1) h0y h1y)).elim
+      exact (zfNat_zero_ne_zfNat_one ((isFunction_of_isFunc hyF).2 a ∅ (zfNat 1) h0y h1y)).elim
   unfold xorRothTree; rw [ZFSet.mem_sep, ZFSet.mem_sep]
   refine and_congr_right fun _ => forall_congr' fun m => imp_congr_right fun _ =>
     imp_congr_right fun _ => imp_congr_right fun _ =>
@@ -3516,10 +3516,10 @@ private theorem rnd_union_omega_inj_aleph1 {M : Set ZFSet.{u}} [TransitiveModel 
       exact hgIInj.2 _ hc1I _ hc2I η1 hη1 hc1η hc2η
     · obtain ⟨rfl, hy1⟩ := ZFSet.pair_inj.mp hp1
       obtain ⟨rfl, hy2⟩ := ZFSet.pair_inj.mp hp2
-      exact (zfNat_zero_ne_one (ZFSet.pair_inj.mp (hy1.symm.trans hy2)).2).elim
+      exact (zfNat_zero_ne_zfNat_one (ZFSet.pair_inj.mp (hy1.symm.trans hy2)).2).elim
     · obtain ⟨rfl, hy1⟩ := ZFSet.pair_inj.mp hp1
       obtain ⟨rfl, hy2⟩ := ZFSet.pair_inj.mp hp2
-      exact (zfNat_zero_ne_one (ZFSet.pair_inj.mp (hy1.symm.trans hy2)).2.symm).elim
+      exact (zfNat_zero_ne_zfNat_one (ZFSet.pair_inj.mp (hy1.symm.trans hy2)).2.symm).elim
     · obtain ⟨rfl, hy1⟩ := ZFSet.pair_inj.mp hp1
       obtain ⟨rfl, hy2⟩ := ZFSet.pair_inj.mp hp2
       exact (ZFSet.pair_inj.mp (hy1.symm.trans hy2)).1

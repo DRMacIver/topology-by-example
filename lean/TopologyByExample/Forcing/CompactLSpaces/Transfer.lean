@@ -92,7 +92,7 @@ private theorem reading (hVW : V ⊆ W) (h1 : aleph1In W = aleph1In V) (hb : Bou
     ⟨hxU, ZFSet.pair_mem_prod.mpr ⟨isOrdinal_omega.isTransitive.mem_trans hk hN, hx⟩⟩))⟩
 
 /-- A sequence with one entry. -/
-private theorem single_mem {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) :
+theorem single_mem {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) :
     ({ZFSet.pair ∅ n} : ZFSet.{u}) ∈ Seqs := by
   refine mem_finSeqs.mpr ⟨insert ∅ ∅, ZFSet.omega_succ ZFSet.omega_zero, fun z hz ↦ ?_,
     fun i hi ↦ ⟨n, ?_, fun y hy ↦ ?_⟩⟩
@@ -102,7 +102,7 @@ private theorem single_mem {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) :
     exact ZFSet.mem_singleton.mpr rfl
   · exact (ZFSet.pair_inj.mp (ZFSet.mem_singleton.mp hy)).2
 
-private theorem mem_single {i k n : ZFSet.{u}} :
+theorem mem_single {i k n : ZFSet.{u}} :
     ZFSet.pair i k ∈ ({ZFSet.pair ∅ n} : ZFSet.{u}) ↔ i = ∅ ∧ k = n :=
   ZFSet.mem_singleton.trans ZFSet.pair_inj
 

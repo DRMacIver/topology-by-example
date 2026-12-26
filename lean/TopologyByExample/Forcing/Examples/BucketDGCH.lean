@@ -1038,7 +1038,7 @@ private lemma hasInjectionIn_funsIn_w1w1_aleph2 {M : Set ZFSet.{u}} [TransitiveM
     hasInjectionIn_funsIn_cardSucc hGCH h1M h1Reg.1 (omega_subset_alephNatIn (M := M) 1)
   have hStep1 : HasInjectionIn M (TransitiveModel.funsIn M W11 A)
       (TransitiveModel.funsIn M W11 (aleph2In M)) :=
-    hasInjectionIn_funsIn_right hW11M hAM h2M hAInj2
+    hasInjectionIn_funsIn_of_codomain hW11M hAM h2M hAInj2
   obtain ⟨e, heM, heInj⟩ := hW11Inj1
   have h02 : (∅ : ZFSet.{u}) ∈ aleph2In M :=
     omega_subset_alephNatIn (M := M) 2 ZFSet.omega_zero
@@ -1726,7 +1726,8 @@ theorem countablyClosed_aleph2CC_small_preserves_gchIn (M : CTM.{u})
       hasInjectionIn_trans
         (TransitiveModel.powersetIn_mem (TransitiveModel.prod_mem poset.P_mem hκM))
         (TransitiveModel.powersetIn_mem hκM) (cardSuccIn_mem hκM)
-        (hasInjectionIn_powersetIn (TransitiveModel.prod_mem poset.P_mem hκM) hκM hPκInjκ)
+        (hasInjectionIn_powersetIn_of_hasInjectionIn (TransitiveModel.prod_mem poset.P_mem hκM) hκM
+          hPκInjκ)
         (hGCH κ hκM hκCardM hWκ)
     obtain ⟨f, hfM, hfInj⟩ := hPowM
     exact hasInjectionIn_trans (TransitiveModel.powersetIn_mem hκMG)
@@ -1754,7 +1755,8 @@ theorem countablyClosed_aleph2CC_small_preserves_gchIn (M : CTM.{u})
       hasInjectionIn_trans
         (TransitiveModel.powersetIn_mem (TransitiveModel.prod_mem poset.P_mem hκM))
         (TransitiveModel.powersetIn_mem hκM) (cardSuccIn_mem hκM)
-        (hasInjectionIn_powersetIn (TransitiveModel.prod_mem poset.P_mem hκM) hκM hPκInjκ)
+        (hasInjectionIn_powersetIn_of_hasInjectionIn (TransitiveModel.prod_mem poset.P_mem hκM) hκM
+          hPκInjκ)
         (hGCH κ hκM hκCardM hWκ)
     obtain ⟨f, hfM, hfInj⟩ := hPowM
     exact hasInjectionIn_trans (TransitiveModel.powersetIn_mem hκMG)
@@ -1962,9 +1964,6 @@ lemma hasInjectionIn_aleph2_limitOrdsOmega2 :
     obtain ⟨lam, hlamE, hδlam⟩ := exists_limitOrd_above hδ2
     exact ZFSet.mem_irrefl δ ((isOrdinal_aleph2In.mem hδ2).isTransitive _ (hδB hlamE) hδlam)
   exact hasInjectionIn_cardSuccIn_of_not_hasInjectionIn limitOrdsOmega2_mem aleph1In_mem hNotInj1
-
-/-! ### Countable Subsets and Size Bounds under `GCH` -/
-
 
 /-! ### Left-Separated Strictly Decreasing Clopen Bases and `bucketDPoset M` -/
 

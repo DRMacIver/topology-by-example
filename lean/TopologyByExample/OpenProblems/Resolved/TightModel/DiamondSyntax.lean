@@ -9,6 +9,7 @@ public import TopologyByExample.OpenProblems.Resolved.TightModel.Transfer
 import all TopologyByExample.Forcing.Constructible.DiamondStat
 import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # A sentence for higher diamond
@@ -26,7 +27,6 @@ Deklan Webster.
 universe u
 
 namespace TopologyByExample.Forcing.HighDiamond
-
 
 open PureDelta0 TransitiveModel SparseAgreementIn
 
@@ -82,8 +82,8 @@ private theorem restricted_def (w t : ℕ) :
 theorem sentence_exists : ∃ σ : ZFFormula, σ.IsSentence ∧
     ∀ V : Set ZFSet.{0}, ∀ [TransitiveModel V], Satisfies V σ ↔ HigherIn V := by
   refine MillerSyntax.closed (E := fun T w a _ _ _ _ ↦
-    ∃ b ∈ T, AlephAt T a b ∧ Restricted T w b)
-    (PureFormula.ex ((aleph_def 5 0).and (restricted_def 6 0))) HigherIn ?_
+    ∃ b ∈ T, PureFormula.AlephAt T a b ∧ Restricted T w b)
+    (PureFormula.ex ((PureFormula.alephAt 5 0).and (restricted_def 6 0))) HigherIn ?_
   intro V _
   constructor
   · rintro ⟨b, _, ⟨ho, hn, hm⟩, h⟩

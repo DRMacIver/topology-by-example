@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.FanGuessing.Guessing
 public import TopologyByExample.Forcing.FanGuessing.Internal
+public import TopologyByExample.Forcing.SplittingCompacta.Bridge
 import all TopologyByExample.Forcing.SplittingCompacta.Bridge
 import TopologyByExample.Forcing.Layer011
 import TopologyByExample.Forcing.Layer013
@@ -65,8 +66,6 @@ private def np (p : ℕ × ℕ) : ZFSet.{0} := ZFSet.pair (zfNat p.1) (zfNat p.2
 
 private theorem np_injective : Function.Injective np := fun _ _ h ↦
   Prod.ext (zfNat_injective (ZFSet.pair_inj.mp h).1) (zfNat_injective (ZFSet.pair_inj.mp h).2)
-
-private theorem val_mem (a : OmegaOne) : ov a ∈ aleph1In U := (mem_aleph1 _).mpr ⟨a, rfl⟩
 
 variable {T T' : OmegaOne → Guess} {a δ : OmegaOne}
 

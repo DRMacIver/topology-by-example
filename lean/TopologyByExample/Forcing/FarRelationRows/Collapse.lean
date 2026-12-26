@@ -47,6 +47,7 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel
+open PartitionForcing (definable_hasInjectionIn)
 
 /-- Pairs with different numbers as first members are different. -/
 theorem pair_zfNat_ne {m n : ℕ} (h : m ≠ n) {a b : ZFSet.{u}} :
@@ -258,7 +259,7 @@ private theorem good_def : Definable1 M (Good M) := by
   have h1 : aleph1In M ∈ M := aleph1In_mem
   have hP := sets_mem (M := M)
   have hF := funsIn_mem h1 hP
-  have hi := definable2_hasInjectionIn (N := M)
+  have hi := definable_hasInjectionIn (V := M)
   have n0 := nat_mem (M := M) 0
   have n1 := nat_mem (M := M) 1
   have n2 := nat_mem (M := M) 2

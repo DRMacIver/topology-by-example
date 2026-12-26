@@ -13,6 +13,7 @@ import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.LindelofCones.Syntax
 import all TopologyByExample.Forcing.LindelofCones.Sentences
 import all TopologyByExample.Forcing.SplittingCompacta.Bridge
+import TopologyByExample.Forcing.InternalForms.Alephs
 
 /-!
 # Free and bounded sets of countable ordinals in models of set theory
@@ -54,7 +55,8 @@ relation. -/
 theorem BoundedSetIn.pureFormula (a w R A : ℕ) :
     PureFormula (fun T (ρ : ℕ → ZFSet.{u}) ↦ ρ w = ZFSet.omega →
       BoundedSetIn T (ρ a) (ρ R) (ρ A)) := by
-  refine ((isOmega w).toPureFormula.imp (PureFormula.all ((finitePart_def 0 (A + 1) (w + 1)).imp
+  refine ((isOmega w).toPureFormula.imp (PureFormula.all ((PureFormula.finitePart 0 (A + 1) (w +
+    1)).imp
     (bex (a + 1) (ball 1 ((mem 0 1).and (pair_mem 0 1 (R + 3))))).toPureFormula))).of_iff
       fun T _ ρ _ ↦ imp_congr_right fun hw ↦ ?_
   simp only [envCons_zero, envCons_succ, hw]

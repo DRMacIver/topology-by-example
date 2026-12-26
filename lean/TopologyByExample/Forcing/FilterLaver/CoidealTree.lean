@@ -90,11 +90,6 @@ theorem exists_next (hs : s ∈ finSeqs ZFSet.omega) (ht : t ∈ finSeqs ZFSet.o
   obtain ⟨hd, h⟩ := exists_snoc_subset_of_ssubset hs ht hst hne
   exact ⟨_, finSeqs_apply_mem_omega ht hd, h⟩
 
-/-- Two extensions by one term which lie below the same sequence are equal. -/
-theorem snoc_unique (hu : u ∈ finSeqs ZFSet.omega) (h : snoc t k ⊆ u) (h' : snoc t l ⊆ u) :
-    k = l :=
-  (finSeqs_isFunction hu).2 _ _ _ (h (mem_snoc.mpr (.inl rfl))) (h' (mem_snoc.mpr (.inl rfl)))
-
 /-- Induction on the finite sequences extending a given one. -/
 theorem seq_induction (hs : s ∈ finSeqs ZFSet.omega) {P : ZFSet.{u} → Prop} (h0 : P s)
     (h1 : ∀ t ∈ finSeqs ZFSet.omega, s ⊆ t → ∀ k ∈ ZFSet.omega, P t → P (snoc t k))

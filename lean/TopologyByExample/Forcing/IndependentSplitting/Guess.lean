@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.IndependentSplitting.Limits
 import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # Guessing sequences with generic bits
@@ -30,6 +31,7 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel CccPrecaliber
+open TopologyByExample.Forcing (mem_aleph1In_trans)
 
 variable {N N' : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel N'] {d : ZFSet.{u}}
   {H : Set ZFSet.{u}}
@@ -166,7 +168,7 @@ theorem IsGenExt.exists_coinGuess (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
     · have hz := ZFSet.pair_mem_prod.mpr ⟨hi, mem_aleph1_trans hη hδ1⟩
       obtain ⟨β, hβ, -, β', hβ', h6⟩ := (hEm δ h5).2 η hη
       obtain ⟨p, hp, h7, ξ, hξ, h8⟩ := h6 i hi h
-      have hξδ := mem_trans_aleph1 hδ1 hξ (mem_trans_aleph1 hδ1 hβ' hβ)
+      have hξδ := mem_aleph1In_trans hδ1 hξ (mem_aleph1In_trans hδ1 hβ' hβ)
       have hB := apply_mem_codomain hDf hδ1
       refine ⟨hδ1, hz, p, hp, ξ, hξδ, h8, _, hB, (hDp hδ1).mpr rfl, ?_⟩
       rw [h2]

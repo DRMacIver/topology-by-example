@@ -13,6 +13,7 @@ import TopologyByExample.Forcing.NoNewReals.Base
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import all TopologyByExample.Forcing.PartitionTight.Stage
 import all TopologyByExample.Forcing.PartitionTight.Cover
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Models with an increasing sequence of submodels of length `ω₁`
@@ -51,8 +52,6 @@ structure IsLevels (N₀ N : Set ZFSet.{u}) [TransitiveModel N₀] [TransitiveMo
   level : ∀ A ∈ N₀, IsCountableIn N₀ A → ∃ S ∈ N, ∀ β ∈ aleph1In N, ∀ x, x ⊆ A →
     (ZFSet.pair β x ∈ S ↔ x ∈ V β)
   cover : ∀ A ∈ N₀, IsCountableIn N₀ A → ∀ x ∈ N, x ⊆ A → ∃ β ∈ aleph1In N, x ∈ V β
-
-private theorem isCountableIn_omega : IsCountableIn N₀ ZFSet.omega := hasInjectionIn_refl omega_mem
 
 private theorem isCountableIn_prod_omega :
     IsCountableIn N₀ (ZFSet.prod ZFSet.omega ZFSet.omega) :=
@@ -197,7 +196,7 @@ private theorem exists_width_of_ar {f : ℕ → ℕ}
   have hS' : natSet.{u} S ∈ N := hS
   refine exists_width (R := fun n m ↦ ∃ c ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair n m) c ∈ π ∧
     c ∈ natSet S) (by zfdef) fun n m ↦ ?_
-  simp only [CreatureQSet.exists_nat, hπi, zfNat_mem_natSet, exists_eq_left]
+  simp only [exists_mem_omega, hπi, zfNat_mem_natSet, exists_eq_left]
   exact (hSf (n, m)).trans eq_comm
 
 /-- The places at which a point of the model is seen to be outside given closed sets are given by a

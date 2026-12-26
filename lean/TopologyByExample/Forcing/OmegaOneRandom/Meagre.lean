@@ -29,6 +29,7 @@ import all TopologyByExample.Forcing.RandomExtension.PartitionReading
 import all TopologyByExample.Forcing.RandomSouslin.Random
 import all TopologyByExample.Forcing.Universe.Borel
 import all TopologyByExample.Forcing.OmegaOneRandom.SmallFamily
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Cardinal invariants after adding at most `ℵ₁` random reals
@@ -97,7 +98,7 @@ theorem exists_eq_pointFilter {G : Set ZFSet.{u}}
     have hf := isFunction_of_isFunc hg.1
     have key {ξ c : ZFSet.{u}} (h : ZFSet.pair ξ c ∈ g) : c = RandomColumns.bit (x ξ) := by
       rcases eq_zero_or_one_of_mem_two (ZFSet.pair_mem_prod.mp (hg.1.1 h)).2 with rfl | rfl
-      · have h1 : ZFSet.pair ξ (zfNat 1) ∉ g := fun h' ↦ zfNat_zero_ne_one (hf.2 _ _ _ h h')
+      · have h1 : ZFSet.pair ξ (zfNat 1) ∉ g := fun h' ↦ zfNat_zero_ne_zfNat_one (hf.2 _ _ _ h h')
         simp [x, h1, RandomColumns.bit]
       · simp [x, h, RandomColumns.bit]
     ext z
@@ -152,7 +153,7 @@ private theorem exists_reading {c : ZFSet.{u}} (hc : c ∈ M.carrier) (hcl : IsL
       refine mem_reals (P := fun k ↦ ∃ i ∈ ZFSet.omega.{u}, ∃ j ∈ ZFSet.omega.{u},
         ZFSet.pair (ZFSet.pair i j) k ∈ φ ∧ ∃ t ∈ rndBinSeqs.{u}, ZFSet.pair t j ∈ K ∧
           ZFSet.pair i t ∈ c) (by zfdef) fun k ↦ ?_
-      simp only [exists_nat, hp, Set.mem_ofPred_eq]
+      simp only [exists_mem_omega, hp, Set.mem_ofPred_eq]
       constructor
       · rintro ⟨i, j, rfl, _, ht, htj, htc⟩
         obtain ⟨t, rfl⟩ := exists_toSet ht
@@ -310,7 +311,7 @@ private theorem exists_family (hκ1 : HasInjectionIn M.carrier κ (aleph1In M.ca
     rintro ⟨ξ, -, h1, h2⟩ ⟨ξ', -, h1', h2'⟩
     obtain rfl := (isFunction_of_isFunc hei.1).2 _ _ _ h1 h1'
     exact (isFunction_of_isFunc hri.1).2 _ _ _ h2 h2'
-  obtain ⟨α, hα, hSα⟩ := exists_mem_aleph1In_forall_mem_of_isCountableIn hSM ZFSet.sep_subset hSi
+  obtain ⟨α, hα, hSα⟩ := exists_bound_of_isCountableIn_aleph1 hSM ZFSet.sep_subset hSi
   have hαM := trans h1M hα
   have hI := hJi α hα
   have hIM : apply J α ∈ M.carrier := trans hP (apply_mem_codomain hJf hα)

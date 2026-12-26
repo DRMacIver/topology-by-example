@@ -29,12 +29,6 @@ open TransitiveModel
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {A B F κ D i : ZFSet.{u}}
 
-/-- Countable ground products are countable in the model. -/
-theorem countable_prod (ha : A ∈ M) (hb : B ∈ M) (hca : IsCountableIn M A)
-    (hcb : IsCountableIn M B) : IsCountableIn M (ZFSet.prod A B) :=
-  isCountableIn_of_hasInjectionIn (prod_mem ha hb) (prod_mem omega_mem omega_mem)
-    (hasInjectionIn_prod_map ha hb omega_mem omega_mem hca hcb) hasInjectionIn_omega_prod_omega
-
 /-- A definable operation taking elements of the model to elements of the model. -/
 structure Internal (M : Set ZFSet.{u}) (f : ZFSet.{u} → ZFSet.{u}) : Prop where
   /-- Closure. -/
@@ -126,7 +120,7 @@ theorem row_countable (hk : κ ∈ M) (hd : D ∈ M) (hc : IsCountableIn M D)
   have hs := prod_mem (singleton_mem him) hd
   have ha := antichainsIn_mem (cohenPoset M κ hk)
   obtain ⟨hfm, hff⟩ := (mem_funsIn (prod_mem hk hd) ha).mp hf
-  refine nice_support hk hs (countable_prod (singleton_mem him) hd
+  refine nice_support hk hs (isCountableIn_prod (singleton_mem him) hd
     (isCountableIn_singleton him) hc) ((mem_funsIn hs ha).mpr
       ⟨restrict_mem hfm hs, restrict_func hff ?_⟩)
   intro z hz

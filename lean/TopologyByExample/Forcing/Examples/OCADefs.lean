@@ -149,7 +149,7 @@ theorem oca_sigmaK1HomIn_subset {X Y B : ZFSet.{u}} (hXM : X ∈ M) (hYM : Y ∈
 def ZFFormula.ocaIsFinSeqsOmegaF (w fs : ℕ) : ZFFormula :=
   all ((ZFFormula.mem 0 (fs + 1)).iff (bex (w + 1) (isFunc 0 (w + 2) 1)))
 
-private theorem realize_ocaIsFinSeqsOmegaF {w fs : ℕ} {ρ : ℕ → ZFSet.{u}}
+theorem realize_ocaIsFinSeqsOmegaF {w fs : ℕ} {ρ : ℕ → ZFSet.{u}}
     (hw : ρ w = ZFSet.omega.{u}) (hfs : ρ fs ∈ M) :
     Realize M (ocaIsFinSeqsOmegaF w fs) ρ ↔ ρ fs = finSeqs ZFSet.omega.{u} := by
   have hT := TransitiveModel.trans (M := M)
@@ -188,7 +188,7 @@ def ZFFormula.ocaOpenPairF (fs B x y : ℕ) : ZFFormula :=
     (.and (pairMemF 1 0 (B + 2))
       (.and (subset 1 (x + 2)) (subset 0 (y + 2)))))
 
-private theorem realize_ocaOpenPairF {fs B x y : ℕ} {ρ : ℕ → ZFSet.{u}}
+theorem realize_ocaOpenPairF {fs B x y : ℕ} {ρ : ℕ → ZFSet.{u}}
     (hfs : ρ fs = finSeqs ZFSet.omega.{u}) (hBM : ρ B ∈ M) :
     Realize M (ocaOpenPairF fs B x y) ρ ↔ OCAOpenPair (ρ B) (ρ x) (ρ y) := by
   have hT := TransitiveModel.trans (M := M)
@@ -484,74 +484,6 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-- If `a ↪ b` in `M`, then `𝒫^M(a) ↪ 𝒫^M(b)` in `M`. -/
-theorem oca_hasInjectionIn_powerset {a b : ZFSet.{u}} (haM : a ∈ M) (hbM : b ∈ M)
-    (hInj : HasInjectionIn M a b) :
-    HasInjectionIn M (TransitiveModel.powersetIn M a) (TransitiveModel.powersetIn M b) := by
-  obtain ⟨e, heM, heInj⟩ := hInj
-  have hPaM := TransitiveModel.powersetIn_mem (M := M) haM
-  have hPbM := TransitiveModel.powersetIn_mem (M := M) hbM
-  let Φ := ZFSet.sep (fun pr => ∃ s ∈ TransitiveModel.powersetIn M a,
-      ∃ t ∈ TransitiveModel.powersetIn M b, pr = ZFSet.pair s t ∧
-        (∀ y ∈ t, ∃ x ∈ s, ZFSet.pair x y ∈ e) ∧
-        (∀ x ∈ s, ∀ y ∈ b, ZFSet.pair x y ∈ e → y ∈ t))
-    (ZFSet.prod (TransitiveModel.powersetIn M a) (TransitiveModel.powersetIn M b))
-  have hΦM : Φ ∈ M := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ s ∈ ρ 1, ∃ t ∈ ρ 2, ρ 0 = ZFSet.pair s t ∧
-          (∀ y ∈ t, ∃ x ∈ s, ZFSet.pair x y ∈ ρ 3) ∧
-          (∀ x ∈ s, ∀ y ∈ ρ 4, ZFSet.pair x y ∈ ρ 3 → y ∈ t)) :=
-      PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-        ((PureDelta0.ball 0 (PureDelta0.bex 2 (PureDelta0.pair_mem 0 1 7))).and
-         (PureDelta0.ball 1 (PureDelta0.ball 7
-           ((PureDelta0.pair_mem 1 0 7).imp (PureDelta0.mem 0 2)))))))
-    have hD1 := hRaw.toDefinable1 (M := M)
-      [TransitiveModel.powersetIn M a, TransitiveModel.powersetIn M b, e, b] (fun z hz => by
-        simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-        rcases hz with rfl | rfl | rfl | rfl <;> assumption)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ])
-      (TransitiveModel.prod_mem hPaM hPbM)
-  refine ⟨Φ, hΦM, ⟨ZFSet.sep_subset, fun s hs => ?_⟩, fun s₁ hs₁ s₂ hs₂ t _ h1 h2 => ?_⟩
-  · obtain ⟨hsM, hsSub⟩ := (TransitiveModel.mem_powersetIn haM).mp hs
-    let t := ZFSet.sep (fun y => ∃ x ∈ s, ZFSet.pair x y ∈ e) b
-    have htM : t ∈ M := by
-      have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} => ∃ x ∈ ρ 1, ZFSet.pair x (ρ 0) ∈ ρ 2) :=
-        PureDelta0.bex 1 (PureDelta0.pair_mem 0 1 3)
-      have hD1 := hRaw.toDefinable1 (M := M) [s, e] (fun z hz => by
-        simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-        rcases hz with rfl | rfl <;> assumption)
-      exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-        simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ])
-        hbM
-    have htP : t ∈ TransitiveModel.powersetIn M b :=
-      (TransitiveModel.mem_powersetIn hbM).mpr ⟨htM, ZFSet.sep_subset⟩
-    refine ⟨t, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs, htP⟩, s, hs, t, htP, rfl,
-      fun y hy => (ZFSet.mem_sep.mp hy).2,
-      fun x hx y hy hxy => ZFSet.mem_sep.mpr ⟨hy, x, hx, hxy⟩⟩, fun t' ht' => ?_⟩
-    obtain ⟨_, _, _, _, ht'P, hEq, hA, hB⟩ := ZFSet.mem_sep.mp ht'
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq
-    have ht'Sub := ((TransitiveModel.mem_powersetIn hbM).mp ht'P).2
-    ext y; rw [ZFSet.mem_sep]
-    exact ⟨fun hy => ⟨ht'Sub hy, hA y hy⟩, fun ⟨hyb, x, hxs, hxy⟩ => hB x hxs y hyb hxy⟩
-  · obtain ⟨_, _, _, _, _, hEq1, h1A, h1B⟩ := ZFSet.mem_sep.mp h1
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq1
-    obtain ⟨_, _, _, _, _, hEq2, h2A, h2B⟩ := ZFSet.mem_sep.mp h2
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq2
-    have hs₁Sub := ((TransitiveModel.mem_powersetIn haM).mp hs₁).2
-    have hs₂Sub := ((TransitiveModel.mem_powersetIn haM).mp hs₂).2
-    ext x; constructor
-    · intro hx
-      obtain ⟨y, hxy, _⟩ := heInj.1.2 x (hs₁Sub hx)
-      have hyb := (ZFSet.pair_mem_prod.mp (heInj.1.1 hxy)).2
-      obtain ⟨x', hx', hx'y⟩ := h2A y (h1B x hx y hyb hxy)
-      exact heInj.2 x (hs₁Sub hx) x' (hs₂Sub hx') y hyb hxy hx'y ▸ hx'
-    · intro hx
-      obtain ⟨y, hxy, _⟩ := heInj.1.2 x (hs₂Sub hx)
-      have hyb := (ZFSet.pair_mem_prod.mp (heInj.1.1 hxy)).2
-      obtain ⟨x', hx', hx'y⟩ := h1A y (h2B x hx y hyb hxy)
-      exact heInj.2 x (hs₂Sub hx) x' (hs₁Sub hx') y hyb hxy hx'y ▸ hx'
-
 /-- Under `CHIn M`, `cntSubsetsIn M (aleph1In M)` injects into `aleph1In M`. -/
 theorem oca_ch_cntSubsets_aleph1_inj (hCH : CHIn M) :
     HasInjectionIn M (cntSubsetsIn M (aleph1In M)) (aleph1In M) := by
@@ -646,7 +578,8 @@ theorem oca_ch_cntSubsets_aleph1_inj (hCH : CHIn M) :
     obtain ⟨γ, hγ, rfl⟩ := (hMemS P).mp hP
     exact hasInjectionIn_trans (TransitiveModel.powersetIn_mem (hT h1M hγ))
       (TransitiveModel.powersetIn_mem hW) h1M
-      (oca_hasInjectionIn_powerset (hT h1M hγ) hW (isCountableIn_of_mem_aleph1In hγ)) hCH
+      (hasInjectionIn_powersetIn_of_hasInjectionIn (hT h1M hγ) hW (isCountableIn_of_mem_aleph1In
+        hγ)) hCH
   have hSub : cntSubsetsIn M (aleph1In M) ⊆ ZFSet.sUnion S := fun A hA => by
     obtain ⟨hAM, hA1, hACnt⟩ := (mem_cntSubsetsIn h1M).mp hA
     obtain ⟨γ, hγ1, hγB⟩ := exists_bound_of_isCountableIn_aleph1 hAM hA1 hACnt
@@ -665,8 +598,8 @@ theorem oca_ch_cntSubsets_inj (hCH : CHIn M) {A : ZFSet.{u}} (hAM : A ∈ M)
   have hCA := cntSubsetsIn_mem (M := M) hAM
   have hC1 := cntSubsetsIn_mem (M := M) h1M
   obtain ⟨e, heM, heInj⟩ := hInj
-  -- Map `S ∈ cntSubsetsIn M A` to `e '' S ∈ cntSubsetsIn M ω₁^M` via `oca_hasInjectionIn_powerset`!
-  obtain ⟨Φ, hΦM, hΦInj⟩ := oca_hasInjectionIn_powerset hAM h1M ⟨e, heM, heInj⟩
+  -- Map `S ∈ cntSubsetsIn M A` to `e '' S ∈ cntSubsetsIn M ω₁^M`.
+  obtain ⟨Φ, hΦM, hΦInj⟩ := hasInjectionIn_powersetIn_of_hasInjectionIn hAM h1M ⟨e, heM, heInj⟩
   -- Restrict `Φ` to `cntSubsetsIn M A`: its image lies in `cntSubsetsIn M ω₁^M`?
   -- Easier: use `hasInjectionIn_trans` via `powersetIn` directly on the image!
   have hSubCnt : HasInjectionIn M (cntSubsetsIn M A) (cntSubsetsIn M (aleph1In M)) := by
@@ -743,7 +676,6 @@ theorem oca_ch_cntSubsets_inj (hCH : CHIn M) {A : ZFSet.{u}} (hAM : A ∈ M)
         obtain ⟨x', hx', hx'y⟩ := h1A y (h2B x hx y hy1 hxy)
         exact heInj.2 x (h2Sub hx) x' (h1Sub hx') y hy1 hxy hx'y ▸ hx'
   exact hasInjectionIn_trans hCA hC1 h1M hSubCnt (oca_ch_cntSubsets_aleph1_inj hCH)
-
 
 end OCACountableSubsetInjections
 

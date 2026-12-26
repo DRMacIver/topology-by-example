@@ -10,6 +10,7 @@ import TopologyByExample.Forcing.Boolean.Elementary.SkolemHull
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.FormulaMeta.Tactic
 import TopologyByExample.Forcing.Layer012
+import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Existence of countable and `ℵ₁`-sized long-limit elementary submodels
@@ -123,7 +124,7 @@ private theorem paneStep_def {V : Set ZFSet.{u}} [TransitiveModel V] {H R Z₀ �
   have hsk := definable2_skolemHull hHM hRM
   have hSU : Definable2 V (fun A U ↦ U = ZFSet.sUnion A) := by
     have hB : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 ∈ ρ 2 ↔ ∃ s ∈ ρ 1, ρ 0 ∈ s := by pure_delta0
-    refine (DefinablePred.all (pureDelta0_toDef hB)).of_iff fun ρ hρ ↦ ?_
+    refine (DefinablePred.all (PureDelta0.toDefinablePred hB)).of_iff fun ρ hρ ↦ ?_
     change _ ↔ ρ 1 = ZFSet.sUnion (ρ 0)
     constructor
     · intro h; ext x; by_cases hx : x ∈ V
@@ -135,7 +136,7 @@ private theorem paneStep_def {V : Set ZFSet.{u}} [TransitiveModel V] {H R Z₀ �
   have hR : Definable2 V (fun g rg ↦ rg = ran g) := by
     have hB : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
         ρ 0 ∈ ρ 2 ↔ ∃ p ∈ ρ 1, ∃ a b, p = ZFSet.pair a b ∧ b = ρ 0 := by pure_delta0
-    refine (DefinablePred.all (pureDelta0_toDef hB)).of_iff fun ρ hρ ↦ ?_
+    refine (DefinablePred.all (PureDelta0.toDefinablePred hB)).of_iff fun ρ hρ ↦ ?_
     change _ ↔ ρ 1 = ran (ρ 0)
     constructor
     · intro h; ext y; by_cases hy : y ∈ V
@@ -151,7 +152,7 @@ private theorem paneStep_def {V : Set ZFSet.{u}} [TransitiveModel V] {H R Z₀ �
   have hApp : Definable3 V (fun g β y ↦ y = apply g β) := by
     have hB : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
         ρ 0 ∈ ρ 3 ↔ ∃ p ∈ ρ 1, ∃ a b, p = ZFSet.pair a b ∧ a = ρ 2 ∧ ρ 0 ∈ b := by pure_delta0
-    refine (DefinablePred.all (pureDelta0_toDef hB)).of_iff fun ρ hρ ↦ ?_
+    refine (DefinablePred.all (PureDelta0.toDefinablePred hB)).of_iff fun ρ hρ ↦ ?_
     change _ ↔ ρ 2 = apply (ρ 0) (ρ 1)
     constructor
     · intro h; ext z; by_cases hz : z ∈ V
@@ -168,10 +169,10 @@ private theorem paneStep_def {V : Set ZFSet.{u}} [TransitiveModel V] {H R Z₀ �
           ⟨b, ZFSet.mem_sep.mpr ⟨mem_ran.mpr ⟨_, e2 ▸ e1 ▸ hp⟩, e2 ▸ e1 ▸ hp⟩, hzb⟩⟩
   have hIsEmpty : Definable1 V (fun α ↦ α = ∅) := by
     have hB : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 = ∅ := by pure_delta0
-    exact pureDelta0_toDef hB
+    exact PureDelta0.toDefinablePred hB
   have hHasSU : Definable1 V (fun α ↦ ZFSet.sUnion α ∈ α) :=
     (DefinablePred.ex ((hSU.reindex fun | 0 => 1 | _ => 0).and
-      (pureDelta0_toDef (PureDelta0.mem 0 1)))).of_iff fun ρ hρ ↦ by
+      (PureDelta0.toDefinablePred (PureDelta0.mem 0 1)))).of_iff fun ρ hρ ↦ by
       simp only [Function.comp_apply, envCons_zero, envCons_succ]
       exact ⟨fun ⟨_, _, e, h⟩ ↦ e ▸ h, fun h ↦ ⟨_, sUnion_mem (hρ 0), rfl, h⟩⟩
   have hBranch1 : Definable3 V (fun _ _ y ↦ y = skolemHull H R Z₀) :=
@@ -190,7 +191,7 @@ private theorem paneStep_def {V : Set ZFSet.{u}} [TransitiveModel V] {H R Z₀ �
     have hIns : Definable3 V (fun γ U W ↦ ∀ x ∈ V, x ∈ W ↔ x = γ ∨ x ∈ U) := by
       have hB : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
           ρ 0 ∈ ρ 3 ↔ ρ 0 = ρ 1 ∨ ρ 0 ∈ ρ 2 := by pure_delta0
-      exact DefinablePred.all (pureDelta0_toDef hB)
+      exact DefinablePred.all (PureDelta0.toDefinablePred hB)
     exact (DefinablePred.ex ((hSU.reindex fun | 0 => 1 | _ => 0).and
       (DefinablePred.ex ((hApp.reindex fun | 0 => 3 | 1 => 1 | _ => 0).and
         (DefinablePred.ex ((hInt.reindex fun | 0 => 1 | _ => 0).and
@@ -453,7 +454,7 @@ private theorem paneChain_all {V : Set ZFSet.{u}} [TransitiveModel V]
             · exact hseq_base α' hα'a₁ h0Z₀
           have hcg (w) : Realize { z | z ∈ H } φ (envCons w ρ) ↔
               Realize { z | z ∈ H } φ (envCons w ρ') :=
-            realize_congr_freeBound fun i hi ↦ by
+            realize_congr fun i hi ↦ by
               cases i with
               | zero => rfl
               | succ k =>

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.AutomorphismModels.Glue
 public import TopologyByExample.Forcing.AutomorphismModels.Reflect
+public import TopologyByExample.Forcing.TrivialGluing.Core
 import TopologyByExample.Forcing.Internal.Selector
 
 /-!
@@ -43,6 +44,7 @@ namespace TopologyByExample.TrivialAutomorphisms
 open OpenProblems.Solutions.OcaTrivial Forcing Forcing.TransitiveModel Forcing.Book
   Forcing.MillerReflect Forcing.OCAZFC Forcing.PartitionForcing Forcing.FilterMiller
   IndependentSplitting
+open TopologyByExample.TrivialGluing (PartialInj)
 
 variable {N N' : Set ZFSet.{u}} {Φ : Set ℕ → Set ℕ} {a : Set ℕ} {g : Set (ℕ × ℕ)} {F : ZFSet.{u}}
 
@@ -70,16 +72,6 @@ section Definability
 
 variable [TransitiveModel N]
 
-private theorem st_rd' {x : ZFSet.{u}} (h : x ⊆ ZFSet.omega) : st (rd ℕ x) = x := by
-  ext y
-  rw [mem_st]
-  constructor
-  · rintro ⟨n, hn, rfl⟩
-    exact hn
-  · intro hy
-    obtain ⟨n, rfl⟩ := mem_omega_iff.mp (h hy)
-    exact ⟨n, hy, rfl⟩
-
 private theorem st_mem {α : Type} [Coded α] {A : Set α} (hA : FilterMiller.Real N A) :
     st A ∈ powersetIn N ZFSet.omega := (mem_powersetIn omega_mem).mpr ⟨hA, st_subset A⟩
 
@@ -105,7 +97,7 @@ theorem ofFun_sterm (hF : F ∈ N)
   constructor
   · rintro ⟨x, hx, y, -, hxy, he, hn⟩
     have h3 : st (T fun n ↦ ρ (n + 1)) = x := by
-      rw [← Set.ext he, st_rd' ((mem_powersetIn omega_mem).mp hx).2]
+      rw [← Set.ext he, st_rd ((mem_powersetIn omega_mem).mp hx).2]
     change de ℕ (ρ 0) ∈ ofFun F (T fun n ↦ ρ (n + 1))
     rw [ofFun, h3, ← (pair_mem_iff_apply hf hx).mp hxy]
     exact hn
@@ -312,8 +304,8 @@ theorem InducedOn.exists_inducesMap (hg : FilterMiller.Real N g)
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
     exact absurd (hb n (hm.mp h1)) (not_le.mpr (zfNat_mem_iff.mp hbn))
   · obtain ⟨hxN, hxs⟩ := (mem_powersetIn omega_mem).mp hx
-    have h1 := h.2 (rd ℕ x) (show st _ ∈ N from (st_rd' hxs).symm ▸ hxN) (subset_univ _)
-    rw [ofFun, st_rd' hxs, ← (pair_mem_iff_apply hf hx).mp hxx, almostEq_iff_eventually,
+    have h1 := h.2 (rd ℕ x) (show st _ ∈ N from (st_rd hxs).symm ▸ hxN) (subset_univ _)
+    rw [ofFun, st_rd hxs, ← (pair_mem_iff_apply hf hx).mp hxx, almostEq_iff_eventually,
       eventually_atTop] at h1
     obtain ⟨b, hb⟩ := h1
     refine ⟨_, zfNat_mem_omega b, fun n hn hbn ↦ ?_⟩
@@ -377,7 +369,7 @@ theorem exists_inducesMap (hN : N ⊆ N')
         img H Δ =* ofFun F Δ := hH' Δ (hN hΔ) (hs.trans hd)
     refine ⟨st H, ZFSet.mem_sep.mpr ⟨st_mem hH, ?_⟩, fun m ↦ ?_⟩
     · rw [rd_st, h.inducedOn_iff hF]
-      exact ⟨hHi, hHi.finite_rows, hsub⟩
+      exact ⟨hHi, hHi.finite_row, hsub⟩
     · obtain ⟨b, hb⟩ := finite_def.mp hfin
       obtain ⟨n, hn, h2⟩ := h1 (max m (b + 1))
       refine ⟨n, (le_max_left _ _).trans hn, fun l hl hlf ↦ ?_⟩
@@ -390,7 +382,7 @@ theorem exists_inducesMap (hN : N ⊆ N')
     (fun X hX ↦ (hWm hX).2.2.2) hlarge' hE
     fun X hX ↦ let ⟨h1, h2, h3⟩ := hWm hX; hmatch _ h1 h2 h3
   exact (hl.extend univ H (STerm.real (.setOf (.prop' True))) hH
-    ⟨hHi.finite_rows, fun Δ hΔ _ ↦ hH' Δ hΔ⟩).exists_inducesMap (hN hH) hf
+    ⟨hHi.finite_row, fun Δ hΔ _ ↦ hH' Δ hΔ⟩).exists_inducesMap (hN hH) hf
 
 end Last
 

@@ -109,24 +109,6 @@ theorem finSeqs_eq_of_subset_dom {s t : ZFSet.{u}} (hs : s ∈ finSeqs ZFSet.ome
     ⟨fun hx => let ⟨y, hy⟩ := mem_dom.mp hx; mem_dom.mpr ⟨y, hst hy⟩, fun hx => hd hx⟩
   rw [← h1, hds, finSeqs_restrict_self ht]
 
-/-- A strict prefix `s ⊂ t` of finite sequences extends to `snoc s (apply t (dom s)) ⊆ t`. -/
-theorem snoc_apply_subset_of_ssubset {s t : ZFSet.{u}} (hs : s ∈ finSeqs ZFSet.omega.{u})
-    (ht : t ∈ finSeqs ZFSet.omega.{u}) (hst : s ⊆ t) (hne : s ≠ t) :
-    dom s ∈ dom t ∧ snoc s (apply t (dom s)) ⊆ t := by
-  have hdsW := finSeqs_dom_mem_omega hs
-  have hdtW := finSeqs_dom_mem_omega ht
-  have hdm : dom s ∈ dom t := by
-    rcases (isOrdinal_omega.mem hdsW).mem_trichotomous (isOrdinal_omega.mem hdtW) with h | h | h
-    · exact h
-    · exact (hne (finSeqs_eq_of_subset_dom hs ht hst (h ▸ fun _ hx => hx))).elim
-    · have hsub : dom s ⊆ dom t := fun x hx =>
-        let ⟨y, hy⟩ := mem_dom.mp hx; mem_dom.mpr ⟨y, hst hy⟩
-      exact (ZFSet.mem_irrefl (dom t) (hsub h)).elim
-  refine ⟨hdm, fun pr hpr => ?_⟩
-  rcases mem_snoc.mp hpr with rfl | hps
-  · exact pair_apply_mem (finSeqs_isFunction ht) hdm
-  · exact hst hps
-
 /-- Two incomparable binary sequences diverge at a common prefix `w` whose two immediate binary
 extensions are prefixes of the two sequences. -/
 theorem exists_branch_of_incomparable {u v : ZFSet.{u}}
@@ -403,7 +385,7 @@ theorem IsSacksMinSplit.comparable {T t u v : ZFSet.{u}} (hT : IsSacksTree M T) 
     · by_cases hwtEq : w = t
       · exact hwtEq ▸ fun _ hx => hx
       · exfalso
-        obtain ⟨_, hsnoc⟩ := snoc_apply_subset_of_ssubset hwF (hT.subset_finSeqs ht) h hwtEq
+        obtain ⟨_, hsnoc⟩ := exists_snoc_subset_of_ssubset hwF (hT.subset_finSeqs ht) h hwtEq
         have hAtU : ZFSet.pair (dom w) (apply t (dom w)) ∈ u :=
           hu.2.1 (hsnoc (mem_snoc.mpr (Or.inl rfl)))
         have hAtV : ZFSet.pair (dom w) (apply t (dom w)) ∈ v :=
@@ -423,10 +405,10 @@ theorem IsSacksMinSplit.comparable {T t u v : ZFSet.{u}} (hT : IsSacksTree M T) 
           exact empty_ne_zfNat_one (h0.symm.trans (hEqV.trans (hEqU.symm.trans h1)))
   have hdwLt : dom w ∈ dom u := by
     rcases hBr with ⟨h0u, _⟩ | ⟨h1u, _⟩
-    · exact (snoc_apply_subset_of_ssubset hwF (hT.subset_finSeqs hu.1) hwu fun hEq => by
+    · exact (exists_snoc_subset_of_ssubset hwF (hT.subset_finSeqs hu.1) hwu fun hEq => by
         rw [← hEq] at h0u
         exact ZFSet.mem_irrefl (dom w) (mem_dom.mpr ⟨∅, h0u (mem_snoc.mpr (Or.inl rfl))⟩)).1
-    · exact (snoc_apply_subset_of_ssubset hwF (hT.subset_finSeqs hu.1) hwu fun hEq => by
+    · exact (exists_snoc_subset_of_ssubset hwF (hT.subset_finSeqs hu.1) hwu fun hEq => by
         rw [← hEq] at h1u
         exact ZFSet.mem_irrefl (dom w)
           (mem_dom.mpr ⟨zfNat 1, h1u (mem_snoc.mpr (Or.inl rfl))⟩)).1
@@ -475,7 +457,7 @@ theorem SacksSplit.subtree_extends {T t v : ZFSet.{u}} (hT : IsSacksTree M T) (h
   · by_cases hEq : v = t
     · exact hEq ▸ fun _ hx => hx
     · exfalso
-      obtain ⟨hdlt, _⟩ := snoc_apply_subset_of_ssubset (hT.subset_finSeqs hvT)
+      obtain ⟨hdlt, _⟩ := exists_snoc_subset_of_ssubset (hT.subset_finSeqs hvT)
         (hT.subset_finSeqs ht) hvt hEq
       have hb2 : apply t (dom v) ∈ zfNat.{u} 2 := by
         obtain ⟨_, _, htF⟩ := mem_finSeqs.mp (hT.2.1 ht)
@@ -662,7 +644,7 @@ theorem eq_sacksSplitAt_of_ssubset {T : ZFSet.{u}} (hT : IsSacksTree M T) :
           have hdom := hmin.2.2.2 b hbT (fun _ hx => hx) hsp
           exact hune (finSeqs_eq_of_subset_dom (hT.subset_finSeqs hbT)
             (hT.subset_finSeqs hmin.1) husub hdom)
-        have hdomLt := (snoc_apply_subset_of_ssubset (hT.subset_finSeqs huT)
+        have hdomLt := (exists_snoc_subset_of_ssubset (hT.subset_finSeqs huT)
           (hT.subset_finSeqs hbT) hub hneB).1
         have hdomB : dom b = insert (dom (sacksSplitAt T k w')) (dom (sacksSplitAt T k w')) := by
           change dom (snoc (sacksSplitAt T k w') (bitToZF (w (Fin.last k)))) = _
@@ -701,7 +683,7 @@ theorem sacksSplitAt_or_branch {T s : ZFSet.{u}} (hT : IsSacksTree M T) (hs : s 
       rcases hmin.comparable hT hT.2.2.1 hs (ZFSet.empty_subset s) with h | h
       · by_cases hEq : sacksSplitAt T 0 Fin.elim0 = s
         · exact Or.inl ⟨Fin.elim0, hEq ▸ fun _ hx => hx⟩
-        · obtain ⟨hdlt, hsnoc⟩ := snoc_apply_subset_of_ssubset (hT.subset_finSeqs hmin.1)
+        · obtain ⟨hdlt, hsnoc⟩ := exists_snoc_subset_of_ssubset (hT.subset_finSeqs hmin.1)
             (hT.subset_finSeqs hs) h hEq
           have hb2 : apply s (dom (sacksSplitAt T 0 Fin.elim0)) ∈ zfNat.{u} 2 := by
             obtain ⟨_, _, hsF⟩ := mem_finSeqs.mp (hT.2.1 hs)
@@ -727,7 +709,7 @@ theorem sacksSplitAt_or_branch {T s : ZFSet.{u}} (hT : IsSacksTree M T) (hs : s 
         rcases hmin.comparable hT (sacksBranch_mem hT (k + 1) w) hs hw with h | h
         · by_cases hEq : sacksSplitAt T (k + 1) w = s
           · exact Or.inl ⟨w, hEq ▸ fun _ hx => hx⟩
-          · obtain ⟨hdlt, hsnoc⟩ := snoc_apply_subset_of_ssubset (hT.subset_finSeqs hmin.1)
+          · obtain ⟨hdlt, hsnoc⟩ := exists_snoc_subset_of_ssubset (hT.subset_finSeqs hmin.1)
               (hT.subset_finSeqs hs) h hEq
             have hb2 : apply s (dom (sacksSplitAt T (k + 1) w)) ∈ zfNat.{u} 2 := by
               obtain ⟨_, _, hsF⟩ := mem_finSeqs.mp (hT.2.1 hs)

@@ -40,18 +40,6 @@ theorem ptX_iff {S : Set ℕ} {i : ℕ} : ptX S i = true ↔ Nat.pair 2 i ∈ S 
   simp only [ptX, pt, row, Set.mem_ofPred_eq]
   classical exact decide_eq_true_iff
 
-/-- The strings which are used at a level for the point of a stage. -/
-theorem eq_lab_iff {S : Set ℕ} {v : Str} {j : ℕ} :
-    v = lab (ptX S) j ↔ Pre (row S 2) v ∧ v.length = len j := by
-  rw [pre_iff]
-  constructor
-  · rintro rfl
-    rw [length_lab]
-    exact ⟨rfl, rfl⟩
-  · rintro ⟨h, h'⟩
-    rw [h, h']
-    rfl
-
 /-- Different countable ordinals give different points. -/
 theorem IsGround.injective (h : IsGround V ι r U) : Function.Injective (points V U) := by
   rintro ⟨a, ha⟩ ⟨b, hb⟩ he
@@ -192,7 +180,7 @@ theorem par_avoid : PAr.{u} fun G F (_ : ℕ) ↦
   refine PAr.of_iff (R := fun G F (_ : ℕ) ↦ ∃ m : ℕ, ∀ t : Seq, encode t ∈ F → ∀ i : ℕ, m ≤ i →
     ∀ v : Str, Q G F v ∧ v.length = len i → ¬ t[i]? = some v) ?_ fun G F _ ↦ ?_
   · parith [hQ, primrec_len]
-  · simp only [← h G F, ← eq_lab_iff, forall_eq]
+  · simp only [← h G F, ← lab_iff, forall_eq]
     exact exists_congr fun m ↦ forall₂_congr fun t ht ↦ (and_iff_right ht).symm
 
 /-- Each condition has a stronger condition which avoids a given point outside `Y`. -/

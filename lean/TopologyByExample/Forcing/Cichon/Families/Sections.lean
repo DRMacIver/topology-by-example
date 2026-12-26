@@ -28,7 +28,7 @@ open ZFSet
 
 variable {N : Set ZFSet.{u}} {K T i g : ZFSet.{u}} {x : ℕ → ℕ}
 
-private theorem in_pairSep {P : ZFSet.{u} → ZFSet.{u} → Prop} {a b s t : ZFSet.{u}} :
+theorem in_pairSep {P : ZFSet.{u} → ZFSet.{u} → Prop} {a b s t : ZFSet.{u}} :
     pair a b ∈ pairSep P s t ↔ a ∈ s ∧ b ∈ t ∧ P a b := by
   rw [mem_pairSep]
   constructor

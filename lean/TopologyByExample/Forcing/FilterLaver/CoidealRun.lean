@@ -233,7 +233,7 @@ private theorem exists_path {H : Set ZFSet.{u}} (hH : IsGeneric (poset hC) H)
         obtain ⟨w, hw, W, -, rfl, h7, -⟩ := of_le hC h5
         obtain ⟨w', -, W', -, h8, h9, -⟩ := of_le hC h6
         obtain ⟨rfl, -⟩ := ZFSet.pair_inj.mp h8
-        exact snoc_unique hw (htS m ▸ h9.1) fun _ h ↦ h7.1 (hku h)
+        exact snoc_index_eq_of_subset hw (htS m ▸ h9.1) fun _ h ↦ h7.1 (hku h)
       exact ih.of_le (htS m ▸ subset_snoc _ _) (by rwa [htS, hgk])
   obtain ⟨a, ha⟩ := mem_omega_iff.mp (finSeqs_dom_mem_omega (htF 0))
   have hdom (m : ℕ) : dom (t m) = zfNat (a + m) := by

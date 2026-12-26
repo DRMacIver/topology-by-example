@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Boolean.Extension
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Fixed
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Rectangle
 public import TopologyByExample.Forcing.Capture.Steps.Wide.PairModel
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # Models with the same preparation
@@ -38,23 +39,13 @@ variable {D E F X Y B a b c s t r p q j i f : ZFSet.{u}}
 open CaptureStart
 variable {N W : CTM.{u}}
 
-/-- Equality of the three sets gives equality of the posets. -/
-theorem poset_eq {V : Set ZFSet.{u}} [TransitiveModel V] {P Q : ForcingPoset V}
-    (hP : P.P = Q.P) (hl : P.le = Q.le) (ho : P.one = Q.one) : P = Q := by
-  cases P
-  cases Q
-  cases hP
-  cases hl
-  cases ho
-  rfl
-
 /-- Extensions and genericity are independent of how the base model and
 the order were presented. -/
 theorem transfer {P : ForcingPoset M.carrier} {Q : ForcingPoset N.carrier}
     (hMN : M.carrier = N.carrier) (hP : P.P = Q.P) (hl : P.le = Q.le) (ho : P.one = Q.one)
     (hG : IsGeneric P G) : ∃ h : IsGeneric Q G, M.extend P hG = N.extend Q h := by
   obtain rfl := CTM.eq_of_carrier_eq hMN
-  obtain rfl := poset_eq hP hl ho
+  obtain rfl := ForcingPoset.ext_fields hP hl ho
   exact ⟨hG, rfl⟩
 
 /-- A model obtained by forcing with an order closed under countable chains. -/
@@ -83,7 +74,7 @@ theorem same_prep (h : FixedCounts M.carrier N.carrier) (hD : D ∈ M.carrier) :
       have ha := h.old _ (assignments_mem hD) a hm hs hc
       exact ⟨ha, hs, h.down ha hc, hv⟩
     exact fun ⟨hm, hs, hc, hv⟩ ↦ ⟨h.sub hm, hs, h.up hc, hv⟩
-  refine poset_eq hp ?_ rfl
+  refine ForcingPoset.ext_fields hp ?_ rfl
   change ZFSet.pairSep (fun x y ↦ y ⊆ x) (prep (h.sub hD) true).P (prep (h.sub hD) true).P =
     ZFSet.pairSep (fun x y ↦ y ⊆ x) (prep hD true).P (prep hD true).P
   rw [hp]

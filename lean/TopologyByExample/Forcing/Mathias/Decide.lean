@@ -64,10 +64,6 @@ theorem definable_eq_tail (p s B : ℕ) : DefinablePred N (fun ρ ↦ ρ p = tai
     h.2 t (mem_tail.mp ht).1 (mem_tail.mp ht).2⟩, fun h ↦ h ▸
       ⟨fun t ht ↦ mem_tail.mp ht, fun t h1 h2 ↦ mem_tail.mpr ⟨h1, h2⟩⟩⟩
 
-/-- One-term extensions belong to the model. -/
-theorem snoc_mem' (hs : s ∈ N) (hk : k ∈ N) : snoc s k ∈ N :=
-  insert_mem (pair_mem (dom_mem hs) hk) hs
-
 /-- A definable property may be applied to the code of a condition. -/
 theorem definable_code {Q : ZFSet.{u} → Prop} (hQ : Definable1 N Q) (s A : ℕ) :
     DefinablePred N (fun ρ ↦ Q (code (ρ s) (ρ A))) :=

@@ -158,7 +158,7 @@ theorem exists_amalgam_family (ok : D.Ok N.carrier) (ht : IsTower D B) (hηT : �
       ∃ p ∈ fsDomain N.carrier (insert η η), ZFSet.pair ξ p ∈ F ∧ q = restrict p β := by zfdef
   refine ⟨β, hβ.index, hβ.subset, _, pairSep_mem hRβ hO (fsDomain_mem hβM), pairSep_subset,
     fun γ hγ ↦ ?_, fun m hm c q hne hcq r hrd hrq ↦ ?_⟩
-  · obtain ⟨ξ, hξ, hγξ⟩ := exists_mem_of_not_countable hU (fun _ h ↦ hIO (hUI h)) hUu hγ
+  · obtain ⟨ξ, hξ, hγξ⟩ := unbounded_of_uncountable_aleph1 hU (fun _ h ↦ hIO (hUI h)) hUu _ hγ
     have hq := Book.restrict_mem_domain hα hβ.index hβα (hFq (hUI hξ))
     exact ⟨ξ, hIO (hUI hξ), _, hq, hγξ, pair_mem_pairSep.mpr ⟨hIO (hUI hξ), hq, hξ, _,
       hFq (hUI hξ), hFp (hUI hξ), rfl⟩⟩

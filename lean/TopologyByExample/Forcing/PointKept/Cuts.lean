@@ -219,7 +219,7 @@ theorem ReadsSeq.ar_kept (h : ReadsSeq 𝒩 l Os Rs es ws) (h𝒩 : ArithClosed 
       ∀ a b : ℕ, M ((p.1.1, p.1.2.2), (a, b), v - (p.1.2.1.length + 1), app p.1.2.1 p.2) →
         M ((p.1.1, p.1.2.2), (a * 2 ^ (p.1.2.1.length + 1), b * (2 ^ (p.1.2.1.length + 1) + 1)),
           v - p.1.2.1.length, p.1.2.1) := by
-    arith h𝒩 [hE, hM, primrec_pow, hmul, happ]
+    arith h𝒩 [hE, hM, CreatureQSet.Num.primrec_pow, hmul, happ]
   refine this.of_iff fun p ↦ ?_
   simp only [← hl, ← hMm, exists_eq_left']
   rw [Kept, le_mul_iff mass_nonneg]

@@ -29,6 +29,7 @@ universe u
 namespace TopologyByExample.Forcing.EfimovTree
 
 open TransitiveModel IndependentSplitting Runs
+open Filling (pairSep_subset)
 
 variable {N N' : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel N'] {H : Set ZFSet.{u}}
   {I C K W s r r₀ d b i k p q : ZFSet.{u}}

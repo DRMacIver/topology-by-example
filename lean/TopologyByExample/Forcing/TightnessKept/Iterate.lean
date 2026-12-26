@@ -85,7 +85,7 @@ private theorem inseparable_iff_catches {N : Set ZFSet.{u}} [TransitiveModel N] 
         exact ⟨α, ZFSet.mem_sep.mpr ⟨(ZFSet.mem_sep.mp hα).1, h⟩, hβα⟩
     obtain ⟨-, β, hβ, hb⟩ := ZFSet.mem_sep.mp he
     obtain ⟨α, hα, ⟨l, hl, hC⟩, hαβ⟩ := hout β hβ
-    obtain ⟨m, hm, hm'⟩ := exists_common_bound hk hl
+    obtain ⟨m, hm, hm'⟩ := omega_max hk hl
     refine hαβ (hb α hα ⟨m, hm, fun n hn hmn hnY hne ↦ ?_⟩)
     obtain ⟨hkn, hln⟩ := hm' n hn hmn
     obtain ⟨ξ, hξ, hnξ⟩ := hcov n hne

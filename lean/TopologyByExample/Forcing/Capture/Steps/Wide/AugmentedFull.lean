@@ -40,9 +40,9 @@ theorem full_between (h : ClosedOver N M) (ht : ClosedOver N L) (hs : M.carrier 
     (hg : IsGeneric (Q.lift hs) G) : Full (L.extend _ hg).carrier X := by
   subst Q
   have hc' := down_ccc h.fixed hc
-  have hg' : IsGeneric (P.lift h.fixed.sub) G := generic_ground hg
-  have hx' : X ∈ (N.extend _ (generic_ground hg')).carrier :=
-    subset_genericExtension _ (generic_ground hg').one_mem hx
+  have hg' : IsGeneric (P.lift h.fixed.sub) G := IsGeneric.of_lift hg
+  have hx' : X ∈ (N.extend _ (IsGeneric.of_lift hg')).carrier :=
+    subset_genericExtension _ (IsGeneric.of_lift hg').one_mem hx
   exact ((ht.after hc' hg).full_iff hx').mpr (((h.after hc' hg').full_iff hx').mp (hp _ hg'))
 
 /-- Joint interpretation with the disjoint suffix keeps all trace properties. -/

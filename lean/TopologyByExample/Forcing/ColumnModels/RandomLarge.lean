@@ -86,7 +86,7 @@ variable {K : Set ZFSet.{u}} [TransitiveModel K]
 
 theorem definable3_half {g : ZFSet.{u}} (hg : g ∈ K) : Definable3 K (Half K g) := by
   have hB : rndBinSeqs.{u} ∈ K := rndBinSeqs_mem
-  have h2 : zfNat.{u} 2 ∈ K := two_mem
+  have h2 : zfNat.{u} 2 ∈ K := zfNat_two_mem
   unfold Half Accepts
   zfdef
 
@@ -150,7 +150,7 @@ theorem half_iff (hpK : p ∈ K) (hcK : c ∈ K) (hg : graph x W ∈ K)
     Half K (graph x W) (ZFSet.pair p c) (word y m) (zfNat n) ↔ n ∈ Large x p c y m := by
   classical
   have hB : rndBinSeqs.{u} ∈ K := rndBinSeqs_mem
-  have h2 : zfNat.{u} 2 ∈ K := two_mem
+  have h2 : zfNat.{u} 2 ∈ K := zfNat_two_mem
   have hv : word.{u} y m ∈ K := trans hB (word_mem y m)
   have hn : zfNat.{u} n ∈ K := trans omega_mem (zfNat_mem_omega n)
   let A := ZFSet.sep (Accepts K (graph x W) p c (word y m) (zfNat n)) rndBinSeqs.{u}

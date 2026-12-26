@@ -30,6 +30,7 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel
+open MillerBridge (R U)
 
 /-- A strong P-point of the model `M`: a nonprincipal ultrafilter such that every subfamily in `M`
 of size at most `ℵ₁` has a pseudointersection in the ultrafilter. -/
@@ -102,7 +103,6 @@ section Bridge
 open UniverseCode Set Cardinal CardinalCharacteristics
 
 private abbrev V := (univ : Set ZFSet.{0})
-private abbrev R := nat.pow
 
 private theorem almost_iff {A B : Set ℕ} :
     AlmostSubset (R.enc A) (R.enc B) ↔ (A \ B).Finite := by

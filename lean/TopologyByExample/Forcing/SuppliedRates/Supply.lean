@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.Successor
+public import TopologyByExample.Forcing.MeasuredModel.Elementary
 import TopologyByExample.Forcing.SuppliedRates.Hereditary
 import TopologyByExample.Forcing.RandomGuess.Names
 import TopologyByExample.Forcing.RandomGuess.Coordinate
@@ -47,6 +48,7 @@ namespace TopologyByExample.Forcing.SuppliedRates
 
 open TransitiveModel PPointLimit PartitionTight PartitionForcing RandomGuess
 open LaverHitting.Successor (stage steps)
+open MeasuredModel (IsInsert isInsert_iff)
 
 /-- Every element of the model belongs to a countable elementary submodel which contains the set `R`
 of rates and is good, for all these rates, for some system in the given class. -/
@@ -225,19 +227,6 @@ private theorem definable_hits {T₀ : TestSystem.{u}} {Ω A L : ZFSet.{u}} (hT 
   unfold Hits GoodAtR TableR
   dsimp only
   zfdef
-
-/-- The set `X` consists of `p` and the elements of `a`. -/
-private def IsInsert (p a X : ZFSet.{u}) : Prop :=
-  p ∈ X ∧ (∀ y ∈ a, y ∈ X) ∧ ∀ y ∈ X, y = p ∨ y ∈ a
-
-private theorem isInsert_iff {p a X : ZFSet.{u}} : IsInsert p a X ↔ X = insert p a := by
-  constructor
-  · rintro ⟨h1, h2, h3⟩
-    ext y
-    rw [ZFSet.mem_insert_iff]
-    exact ⟨h3 y, fun h ↦ h.elim (fun h ↦ h ▸ h1) (h2 y)⟩
-  · rintro rfl
-    exact ⟨ZFSet.mem_insert _ _, fun y ↦ ZFSet.mem_insert_of_mem _, fun y ↦ ZFSet.mem_insert_iff.mp⟩
 
 /-- If good conditions extend to the stage `β`, then the extension at this stage has good
 submodels. -/

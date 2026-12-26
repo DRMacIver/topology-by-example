@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedQSet.Backdrop
+public import TopologyByExample.Forcing.BoundedQSet.Ground
 public import TopologyByExample.Forcing.PartitionForcing.Avoid
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.BoundedQSet.Backdrop
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Borel
 
@@ -33,7 +33,7 @@ namespace TopologyByExample.Forcing.BoundedQSet
 open TransitiveModel PartitionForcing ProperIteration PartitionForcing.Different
 
 /-- The forcings for the tasks can also be used at the stages without a task. -/
-private theorem isBackdrop_spec {M : CTM.{u}} (D : Ground M.carrier) {b : ZFSet.{u}}
+theorem isBackdrop_spec {M : CTM.{u}} (D : Ground M.carrier) {b : ZFSet.{u}}
     (hb : b ∈ M.carrier) : IsBackdrop (spec M D hb) where
   pic := supplies_task_isPicIn D hb
   bounding := supplies_task_givesBounding D hb

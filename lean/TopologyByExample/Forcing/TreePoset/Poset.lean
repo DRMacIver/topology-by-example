@@ -157,14 +157,10 @@ theorem CondLe.trans (h : CondLe p q) (h' : CondLe q r) : CondLe p r := by
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
   exact condLe_pair.mpr ⟨fun _ h ↦ h₁ (h₃ h), fun _ h ↦ h₂ (h₄ h)⟩
 
-/-- The empty set is countable in the model. -/
-theorem empty_countable : IsCountableIn V (∅ : ZFSet.{u}) :=
-  isCountableIn_of_subset (empty_mem V) omega_mem (ZFSet.empty_subset _) isCountableIn_omega
-
 /-- The pair of empty sets is a condition. -/
 theorem one_mem_conds : ZFSet.pair ∅ ∅ ∈ conds V :=
-  pair_mem_conds.mpr ⟨⟨empty_mem V, ZFSet.empty_subset _, empty_countable⟩,
-    ⟨empty_mem V, ZFSet.empty_subset _, empty_countable⟩,
+  pair_mem_conds.mpr ⟨⟨empty_mem V, ZFSet.empty_subset _, isCountableIn_empty⟩,
+    ⟨empty_mem V, ZFSet.empty_subset _, isCountableIn_empty⟩,
     fun _ h ↦ (ZFSet.notMem_empty _ h).elim, fun _ h ↦ (ZFSet.notMem_empty _ h).elim,
     ZFSet.omega, omega_mem_aleph1In, fun _ h ↦ (ZFSet.notMem_empty _ h).elim,
     fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
@@ -241,10 +237,6 @@ theorem exists_max (hα : α ∈ aleph1In V) (hβ : β ∈ aleph1In V) :
   ⟨α ∪ β, union_mem_of_isOrdinal isOrdinal_aleph1In hα hβ, fun _ h ↦ ZFSet.mem_union.mpr (.inl h),
     fun _ h ↦ ZFSet.mem_union.mpr (.inr h)⟩
 
-/-- Adding one element preserves countability in the model. -/
-theorem insert_countable (hx : x ∈ V) (ha : a ∈ V) (hc : IsCountableIn V a) :
-    IsCountableIn V (insert x a) := isCountableIn_insert hx ha hc
-
 /-- A nonempty promise all of whose high members are free can be added to a condition. -/
 theorem insert_promise (hp : ZFSet.pair a F ∈ conds V) (hZ : Z ∈ proms V) (hne : ∃ z, z ∈ Z)
     (hα : α ∈ aleph1In V) (hf : ∀ β ∈ aleph1In V, α ⊆ β → ∀ s ∈ fins V, ZFSet.pair β s ∈ Z →
@@ -255,7 +247,7 @@ theorem insert_promise (hp : ZFSet.pair a F ∈ conds V) (hZ : Z ∈ proms V) (h
   obtain ⟨β, hβ, h13, h23⟩ := exists_max hα₁ hα₂
   obtain ⟨γ, hγ, hβγ, hαγ⟩ := exists_max hβ hα
   refine pair_mem_conds.mpr ⟨ha, ⟨insert_mem hZV hFV, fun Y hY ↦ ?_,
-    insert_countable hZV hFV hFc⟩, h₁, fun c hc ↦ ?_, γ, hγ, fun c hc ↦
+    isCountableIn_insert hZV hFV hFc⟩, h₁, fun c hc ↦ ?_, γ, hγ, fun c hc ↦
       (hl c hc).mono fun _ h ↦ hβγ (h13 h), fun Y hY ↦ ?_⟩
   · rcases ZFSet.mem_insert_iff.mp hY with rfl | hY
     exacts [hZ, hFp hY]
@@ -360,7 +352,8 @@ theorem exists_node (hp : p ∈ conds V) (hT : T ∈ trees V) (hβ : β ∈ alep
   have hdV := trans nodes_mem hdn
   set d := ZFSet.pair T x with hdd
   have hr : ZFSet.pair (insert d a) G ∈ conds V := by
-    refine pair_mem_conds.mpr ⟨⟨insert_mem hdV haV, fun c hc ↦ ?_, insert_countable hdV haV hac⟩,
+    refine pair_mem_conds.mpr ⟨⟨insert_mem hdV haV, fun c hc ↦ ?_, isCountableIn_insert hdV haV
+      hac⟩,
       hG, fun c hc e he hce ↦ ?_, fun c hc ↦ ?_, α, hα, fun c hc ↦ ?_, fun Y hY E hE ↦ ?_⟩
     · rcases ZFSet.mem_insert_iff.mp hc with rfl | hc
       exacts [hdn, han hc]

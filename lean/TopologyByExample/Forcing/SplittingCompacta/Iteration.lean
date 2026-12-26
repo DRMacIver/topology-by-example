@@ -228,7 +228,7 @@ theorem fsRandom_splittingOver (h : Bits b I) {G : Set ZFSet.{u}}
     exact ⟨n, hn, hmn, hd, (hrm ha hn).mpr ht⟩
   · obtain ⟨n, hn, hmn, hd, ht⟩ := key h0 hinf m hm
     refine ⟨n, hn, hmn, hd, fun hr ↦ ?_⟩
-    exact zfNat_zero_ne_one (h.tag_unique (apply_mem_codomain hi.1
+    exact zfNat_zero_ne_zfNat_one (h.tag_unique (apply_mem_codomain hi.1
       (ZFSet.pair_mem_prod.mpr ⟨ha, hn⟩)) hG h0 h1 ht ((hrm ha hn).mp hr))
 
 /-- The assumption on splitting reals with supports holds after the finite-support iteration of

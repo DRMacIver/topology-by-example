@@ -39,7 +39,7 @@ structure NoNewAleph1Sequences (M N : Set ZFSet.{u}) [TransitiveModel M] : Prop 
   subset : M ⊆ N
   mem : ∀ Z ∈ M, ∀ f ∈ N, ZFSet.IsFunc (aleph1In M) Z f → f ∈ M
 
-private theorem pair_apply {a b f x : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (hx : x ∈ a) :
+theorem pair_apply {a b f x : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (hx : x ∈ a) :
     ZFSet.pair x (apply f x) ∈ f :=
   pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hx)
 
@@ -86,7 +86,7 @@ private theorem exists_traces {N : Set ZFSet.{u}} [TransitiveModel N] {F : ZFSet
     ⟨_, (mem_powersetIn hB).mpr ⟨inter_mem (trans hF hT) hB,
       fun s hs ↦ (ZFSet.mem_inter.mp hs).2⟩, rfl⟩
 
-private theorem ran_subset {a b f : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) : ran f ⊆ b := fun _ hy ↦
+theorem ran_subset {a b f : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) : ran f ⊆ b := fun _ hy ↦
   let ⟨_, h⟩ := mem_ran.mp hy
   (ZFSet.pair_mem_prod.mp (hf.1 h)).2
 
@@ -98,7 +98,7 @@ private theorem surj_ran {N : Set ZFSet.{u}} {a b f : ZFSet.{u}} (hf : f ∈ N)
   · obtain ⟨x, h⟩ := mem_ran.mp hy
     exact ⟨x, (ZFSet.pair_mem_prod.mp (hfb.1 h)).1, h⟩
 
-private theorem small_of_countable {N : Set ZFSet.{u}} [TransitiveModel N] {a : ZFSet.{u}}
+theorem small_of_countable {N : Set ZFSet.{u}} [TransitiveModel N] {a : ZFSet.{u}}
     (ha : a ∈ N) (hc : IsCountableIn N a) :
     HasInjectionIn N a (aleph1In N) :=
   hasInjectionIn_trans ha omega_mem aleph1In_mem hc

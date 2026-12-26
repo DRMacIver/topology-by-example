@@ -17,6 +17,7 @@ import all TopologyByExample.Forcing.Examples.RandomModel
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Order.Interval.Finset.Nat
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Counterexamples to Borel's conjecture inside a transitive model
@@ -52,18 +53,6 @@ namespace TopologyByExample.Forcing.BorelIn
 open TransitiveModel
 
 /-! ### Functions on the natural numbers -/
-
-private theorem forall_omega {P : ZFSet.{u} → Prop} :
-    (∀ n ∈ ZFSet.omega, P n) ↔ ∀ n : ℕ, P (zfNat n) :=
-  ⟨fun h n ↦ h _ (zfNat_mem_omega n), fun h _ hn ↦ by
-    obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
-    exact h k⟩
-
-private theorem exists_omega {P : ZFSet.{u} → Prop} :
-    (∃ n ∈ ZFSet.omega, P n) ↔ ∃ n : ℕ, P (zfNat n) :=
-  ⟨fun ⟨_, hn, h⟩ ↦ by
-    obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
-    exact ⟨k, h⟩, fun ⟨n, h⟩ ↦ ⟨_, zfNat_mem_omega n, h⟩⟩
 
 /-- The graph of a function on the natural numbers. -/
 private noncomputable def code (a : ℕ → ℕ) : ZFSet.{u} :=
@@ -115,7 +104,7 @@ private theorem choose_fun {P : ZFSet.{u} → ZFSet.{u} → Prop} (hP : Definabl
     (h : ∀ i : ℕ, ∃ n : ℕ, P (zfNat i) (zfNat n)) :
     ∃ a : ℕ → ℕ, code.{u} a ∈ M ∧ ∀ i, P (zfNat i) (zfNat (a i)) := by
   obtain ⟨F, hF, hf, hs⟩ := exists_selector_of_definable (omega_mem (M := M)) omega_mem hP
-    (forall_omega.mpr fun i ↦ exists_omega.mpr (h i))
+    (forall_mem_omega.mpr fun i ↦ exists_mem_omega.mpr (h i))
   obtain ⟨a, rfl⟩ := exists_code hf
   exact ⟨a, hF, fun i ↦ apply_code a i ▸ hs _ (zfNat_mem_omega i)⟩
 
@@ -165,7 +154,7 @@ private theorem exists_repeating (M : Set ZFSet.{u}) [TransitiveModel M] :
     exact (h.toDefinable2 (M := M) [ZFSet.omega, ZFSet.prod ZFSet.omega ZFSet.omega, e]
       (by simp [hW, he, prod_mem hW hW])).of_iff fun _ _ ↦ Iff.rfl
   have hPn (m k : ℕ) : P (zfNat m) (zfNat k) ↔ ∀ i j, p i j = m → i = k := by
-    simp only [P, forall_omega, zfNat_injective.eq_iff]
+    simp only [P, forall_mem_omega, zfNat_injective.eq_iff]
     refine forall_congr' fun i ↦ forall_congr' fun j ↦ ⟨fun h hm ↦ ?_, fun h q _ hq hm ↦ ?_⟩
     · exact h _ (ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega i, zfNat_mem_omega j⟩) rfl
         ((hp i j m).mpr hm)
@@ -200,7 +189,7 @@ private theorem exists_bound_of_countable {D : ZFSet.{u}} (hD : D ∈ M) (hc : I
       (by simp [omega_mem (M := M), he, hD])).of_iff fun _ _ ↦ Iff.rfl
   have hPn (n k : ℕ) : P (zfNat n) (zfNat k) ↔
       ∀ a, code a ∈ D → r (code a) ≤ n → a n ≤ k := by
-    simp only [P, forall_omega, zfNat_subset_iff]
+    simp only [P, forall_mem_omega, zfNat_subset_iff]
     constructor
     · exact fun h a ha hn ↦ h _ ha _ hn ((hr _ ha _).mpr rfl) _ (pair_code.mpr rfl)
     · intro h x hx m hm hxm l hl
@@ -248,7 +237,7 @@ private theorem predict_at_slower {X : ZFSet.{u}} (hX : X ∈ M) (hs : X ⊆ ome
       (by simp [omega_mem (M := M), hX, hf, hf', hg])).of_iff fun _ _ ↦ Iff.rfl
   have hPn (n k : ℕ) : P (zfNat n) (zfNat k) ↔
       ∀ a, code a ∈ X → f n ≤ f' n → a (f' n) = g n → a (f n) = k := by
-    simp only [P, forall_omega, zfNat_subset_iff, pair_code]
+    simp only [P, forall_mem_omega, zfNat_subset_iff, pair_code]
     constructor
     · exact fun h a ha hle he ↦ pair_code.mp (h _ ha _ _ _ rfl rfl rfl hle (pair_code.mpr he))
     · rintro h x hx _ _ _ rfl rfl rfl hle he
@@ -518,7 +507,7 @@ private theorem exists_coding {F : ZFSet.{u}} (hF : F ∈ M) (hs : F ⊆ omegaFu
         (h _ (seg_mem a l) (seg_mono hl) _ (zfNat_mem_omega _) ((hEr a l _).mpr rfl))
     · intro h t ht hts
       obtain ⟨l, rfl⟩ := eq_seg ht (fun _ h ↦ seg_subset_code (hts h))
-      refine forall_omega.mpr fun n hn ↦ zfNat_subset_iff.mpr ?_
+      refine forall_mem_omega.mpr fun n hn ↦ zfNat_subset_iff.mpr ?_
       exact (hEr a l n).mp hn ▸ h l (subset_seg hts)
   have hst (a : ℕ → ℕ) (i n : ℕ) : SetStall e (code a) (zfNat i) (zfNat n) ↔
       (∃ k, Adm E a i k ∧ (∀ l, Adm E a i l → l ≤ k) ∧ n = E a k) ∨
@@ -546,7 +535,7 @@ private theorem exists_coding {F : ZFSet.{u}} (hF : F ∈ M) (hs : F ⊆ omegaFu
     exact (h.toDefinable2 (M := M) [ZFSet.omega, finSeqs ZFSet.omega, e]
       (by simp [hW, hS, he])).of_iff fun _ _ ↦ Iff.rfl
   have hRn (a x : ℕ → ℕ) : R (code a) (code x) ↔ IsStall E a x := by
-    simp only [R, forall_omega, pair_code, hst, IsStall, forall_eq']
+    simp only [R, forall_mem_omega, pair_code, hst, IsStall, forall_eq']
   obtain ⟨C, hC, hf, hCs⟩ := exists_selector_of_definable hF (omegaFunsIn_mem (M := M)) hR
     fun a ha ↦ by
       obtain ⟨a, rfl, haM⟩ := exists_code_in (hs ha)
@@ -605,7 +594,7 @@ private theorem exists_predicts_of_countable {D : ZFSet.{u}} (hD : D ∈ M)
       (by simp [omega_mem (M := M), hD, hv, hsM, hf])).of_iff fun _ _ ↦ Iff.rfl
   have hPn (n k : ℕ) : P (zfNat n) (zfNat k) ↔
       ∀ a, code a ∈ D → ZFSet.pair (zfNat (v n)) (code a) ∈ s → a (f n) = k := by
-    simp only [P, forall_omega, pair_code]
+    simp only [P, forall_mem_omega, pair_code]
     constructor
     · exact fun h a ha hp ↦ pair_code.mp (h _ _ _ ha rfl hp rfl)
     · rintro h _ _ x hx rfl hp rfl
@@ -632,7 +621,7 @@ private theorem not_borelIn_of_predicts {X : ZFSet.{u}} (hX : X ∈ M) (hs : X �
   intro hB
   refine hu (hB X hX hs hc (fun x hx ↦ ?_) hn fun f hf ↦ ?_)
   · obtain ⟨a, rfl, -⟩ := exists_code_in (hs hx)
-    refine forall_omega.mpr fun i ↦ ?_
+    refine forall_mem_omega.mpr fun i ↦ ?_
     rw [apply_code]
     exact zfNat_subset_iff.mpr (hb a hx i)
   obtain ⟨f, rfl, hfM⟩ := exists_code_in hf
@@ -641,15 +630,16 @@ private theorem not_borelIn_of_predicts {X : ZFSet.{u}} (hX : X ∈ M) (hs : X �
       (PureDelta0.subset 0 2)))).toDefinable2 (M := M) [ZFSet.omega, code f]
         (by simp [omega_mem (M := M), hfM]) |>.of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨f', hf', hs'⟩ := choose_fun hP fun n ↦ by
-    simp only [forall_omega, zfNat_subset_iff, pair_code]
+    simp only [forall_mem_omega, zfNat_subset_iff, pair_code]
     exact ⟨max n (f n), le_max_left _ _, fun i hi ↦ hi ▸ le_max_right _ _⟩
-  simp only [forall_omega, zfNat_subset_iff, pair_code] at hs'
+  simp only [forall_mem_omega, zfNat_subset_iff, pair_code] at hs'
   obtain ⟨g, h, hg, hh, hgh⟩ := hp f' hf' fun n ↦ (hs' n).1
   obtain ⟨g', hg', hgs⟩ := predict_at_slower hX hs hn hfM hf' hg
   obtain ⟨h', hh', hhs⟩ := predict_at_slower hX hs hn hfM hf' hh
   refine ⟨_, code_mem_iff.mpr hg', _, code_mem_iff.mpr hh', fun x hx ↦ ?_⟩
   obtain ⟨a, rfl, -⟩ := exists_code_in (hs hx)
-  simp only [forall_omega, exists_omega, apply_code, zfNat_subset_iff, zfNat_injective.eq_iff]
+  simp only [forall_mem_omega, exists_mem_omega, apply_code, zfNat_subset_iff,
+    zfNat_injective.eq_iff]
   intro N
   obtain ⟨n, hn', h⟩ := hgh a hx N
   exact ⟨n, hn', h.imp (hgs a hx n ((hs' n).2 _ rfl)) (hhs a hx n ((hs' n).2 _ rfl))⟩
@@ -686,7 +676,7 @@ private theorem exists_nested_family {F : ZFSet.{u}} (hF : F ∈ M) (hs : F ⊆ 
     obtain ⟨y, rfl, -⟩ := exists_code_in (hrs hy)
     obtain ⟨a, ha⟩ := hof x hx
     obtain ⟨b, hb⟩ := hof y hy
-    simp only [forall_omega, apply_code, zfNat_subset_iff, zfNat_injective.eq_iff]
+    simp only [forall_mem_omega, apply_code, zfNat_subset_iff, zfNat_injective.eq_iff]
     exact fun i j hij ↦ hE.nested ha hb hij
 
 /-! ### Small bounding number -/
@@ -700,7 +690,8 @@ private theorem Dominated.trans {a b c : ℕ → ℕ} : Dominated a b → Domina
 
 private theorem eventuallyLe_code {a b : ℕ → ℕ} :
     EventuallyLe (code.{u} a) (code b) ↔ Dominated a b := by
-  simp only [EventuallyLe, forall_omega, exists_omega, apply_code, zfNat_subset_iff, Dominated]
+  simp only [EventuallyLe, forall_mem_omega, exists_mem_omega, apply_code, zfNat_subset_iff,
+    Dominated]
 
 /-- If `𝔟 = ℵ₁`, some sequence of length `ω₁` is unbounded on every uncountable set of
 indices. Bound the first `δ` members of an unbounded family by the function with index `δ`. -/
@@ -726,7 +717,7 @@ private theorem exists_unbounded_sequence (hb : BoundingNumberEqAleph1In M) :
       (by simp [hW, hF, he])).of_iff fun _ _ ↦ Iff.rfl
   have hPn (δ) (b : ℕ → ℕ) : P δ (code b) ↔
       ∀ a, code a ∈ F → ∀ ξ ∈ δ, ZFSet.pair (code a) ξ ∈ e → Dominated a b := by
-    simp only [P, forall_omega, exists_omega, zfNat_subset_iff, pair_code]
+    simp only [P, forall_mem_omega, exists_mem_omega, zfNat_subset_iff, pair_code]
     constructor
     · intro h a ha ξ hξ hp
       obtain ⟨N, hN⟩ := h _ ha ξ hξ hp
@@ -816,7 +807,7 @@ theorem _root_.TopologyByExample.Forcing.not_borelIn_of_boundingNumberEqAleph1In
       (by simp [hW, hF, hO, hC, hf, hv])).of_iff fun _ _ ↦ Iff.rfl
   have hPn (k b : ℕ) : P (zfNat k) (zfNat b) ↔ ∀ a x, ZFSet.pair (code a) (code x) ∈ C →
       ∀ N, N ≤ k → (∀ n, N ≤ n → x (f n) ≠ v n) → a k ≤ b := by
-    simp only [P, forall_omega, zfNat_subset_iff, pair_code]
+    simp only [P, forall_mem_omega, zfNat_subset_iff, pair_code]
     constructor
     · intro h a x hax N hN hno
       obtain ⟨ha, hx⟩ := ZFSet.pair_mem_prod.mp (hCf.1 hax)
@@ -892,7 +883,7 @@ private theorem exists_predicts_of_covering (hcov : ¬ MeagreCoveringEqAleph1In 
   have hread (s : ZFSet.{u}) (n k : ℕ) : SetReads e s (zfNat n) (zfNat k) ↔
       (∀ j < k, ZFSet.pair (zfNat (p n j)) (zfNat 0) ∈ s) ∧
         ZFSet.pair (zfNat (p n k)) (zfNat 1) ∈ s := by
-    simp only [SetReads, forall_omega, zfNat_mem_iff, zfNat_injective.eq_iff]
+    simp only [SetReads, forall_mem_omega, zfNat_mem_iff, zfNat_injective.eq_iff]
     constructor
     · intro h
       have h' (j) := h j _ _ (ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega n, zfNat_mem_omega j⟩) rfl
@@ -905,7 +896,7 @@ private theorem exists_predicts_of_covering (hcov : ¬ MeagreCoveringEqAleph1In 
     N ⊆ n ∧ ZFSet.pair n m ∈ code f ∧ ZFSet.pair m k ∈ x ∧ SetReads e s n k
   have hHit (s : ZFSet.{u}) (a : ℕ → ℕ) (N : ℕ) : Hit s (code a) (zfNat N) ↔
       ∃ n, N ≤ n ∧ SetReads e s (zfNat n) (zfNat (a (f n))) := by
-    simp only [Hit, exists_omega, zfNat_subset_iff, pair_code]
+    simp only [Hit, exists_mem_omega, zfNat_subset_iff, pair_code]
     exact ⟨fun ⟨n, _, _, hn, hm, hk, h⟩ ↦ ⟨n, hn, hm ▸ hk ▸ h⟩,
       fun ⟨n, hn, h⟩ ↦ ⟨n, _, _, hn, rfl, rfl, h⟩⟩
   let P (i T : ZFSet.{u}) := ∀ x ∈ X, ∀ N ∈ ZFSet.omega, i = ZFSet.pair x N →
@@ -1011,12 +1002,12 @@ private theorem exists_predicts_of_covering (hcov : ¬ MeagreCoveringEqAleph1In 
     exact (h.toDefinable2 (M := M) [ZFSet.omega, ZFSet.prod ZFSet.omega ZFSet.omega, e, zfNat 0,
       zfNat 1, z] (by simp [hW, hWW, he, h0, h1, hzM])).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨g, hg, hgs⟩ := choose_fun hG fun n ↦ by
-    simp only [forall_omega, zfNat_injective.eq_iff]
+    simp only [forall_mem_omega, zfNat_injective.eq_iff]
     by_cases h : ∃ k : ℕ, SetReads e z (zfNat n) (zfNat k)
     · obtain ⟨k, hk⟩ := h
       exact ⟨k, fun j hj ↦ huniq hj hk⟩
     · exact ⟨0, fun j hj ↦ (h ⟨j, hj⟩).elim⟩
-  simp only [forall_omega, zfNat_injective.eq_iff] at hgs
+  simp only [forall_mem_omega, zfNat_injective.eq_iff] at hgs
   refine ⟨g, hg, fun a ha N ↦ ?_⟩
   have hi : ZFSet.pair (code a) (zfNat N) ∈ ZFSet.prod X ZFSet.omega :=
     ZFSet.pair_mem_prod.mpr ⟨ha, zfNat_mem_omega N⟩
@@ -1045,9 +1036,9 @@ private theorem not_borelIn_of_exists_predicts
       ((PureDelta0.ball 2 ((PureDelta0.pair_mem 1 0 4).imp (PureDelta0.mem 0 2))).toDefinable2
         (M := M) [ZFSet.omega, code b] (by simp [omega_mem (M := M), hb])).of_iff fun _ _ ↦ Iff.rfl
     obtain ⟨c, hc, hcs⟩ := choose_fun hP fun n ↦ by
-      simp only [forall_omega, zfNat_mem_iff, pair_code]
+      simp only [forall_mem_omega, zfNat_mem_iff, pair_code]
       exact ⟨b n + 1, fun i hi ↦ hi ▸ Nat.lt_succ_self _⟩
-    simp only [forall_omega, zfNat_mem_iff, pair_code] at hcs
+    simp only [forall_mem_omega, zfNat_mem_iff, pair_code] at hcs
     obtain ⟨N, hN⟩ := hbs c (code_mem_iff.mpr hc)
     exact (hcs N _ rfl).not_ge (hN N le_rfl)
   obtain ⟨j, hj, hji⟩ : HasInjectionIn M (aleph1In M) (omegaFunsIn M) :=

@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.ProperModels.TreeIterand
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.SymmetricSystems.Operations
 
 /-!
 # The poset of codes for small conditions
@@ -31,6 +32,7 @@ universe u
 namespace TopologyByExample.Forcing.PartitionForcing.SmallTrees
 
 open TransitiveModel PPointLimit ProperIteration TreePoset RowHitting
+open SymmetricSystems (hered_of_countable)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {θ K K₁ K₂ h x y z D E E' p : ZFSet.{u}}
@@ -252,7 +254,7 @@ private theorem mem_nodes_iff' {c : ZFSet.{u}} : c ∈ nodes V ↔ ∃ p ∈ con
       have hsf := (mem_fins.mp hs)
       have hsV := trans fins_mem hs
       exact small_pair (ordinal_mem_heredCardLtIn aleph2In_mem isCardinalIn_aleph2In
-        (ho.isTransitive _ aleph1In_mem_aleph2In hβ)) (small_of_countable hsV
+        (ho.isTransitive _ aleph1In_mem_aleph2In hβ)) (hered_of_countable hsV
           (fun c hc ↦ node_small (hsf.1 hc))
           (isCountableIn_of_isFiniteIn hsV (CohenSymmetry.finite_in hsV hsf.2)))
     · have hn := isFunction_of_isFunc hFf

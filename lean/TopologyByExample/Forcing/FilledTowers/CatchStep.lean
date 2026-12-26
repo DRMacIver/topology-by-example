@@ -162,7 +162,7 @@ private theorem exists_covers_or_bounds (hT : T ∈ N.carrier)
       ∃ q ∈ A, ∃ y ∈ Z, ZFSet.pair q (ZFSet.pair ξ y) ∈ T := by
     have hS : ZFSet.sep (fun δ ↦ ∃ q ∈ A, ZFSet.pair δ q ∈ s) (aleph1In N.carrier) ∈ N.carrier :=
       sep_mem_of_definable (by zfdef) hW
-    obtain ⟨δ, hδ, hγδ⟩ := unbounded_of_uncountable hS ZFSet.sep_subset (fun hc ↦ hAu <|
+    obtain ⟨δ, hδ, hγδ⟩ := unbounded_of_uncountable_aleph1 hS ZFSet.sep_subset (fun hc ↦ hAu <|
       isCountableIn_of_injective (R := fun δ q ↦ ZFSet.pair δ q ∈ s) hA hS hc (by zfdef)
         (fun q hq ↦ by
           obtain ⟨δ, h⟩ := mem_ran.mp (hAs hq)

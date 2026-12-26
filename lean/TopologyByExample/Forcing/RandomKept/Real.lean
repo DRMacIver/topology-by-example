@@ -39,7 +39,7 @@ structure Caught (𝒩 : Set (Set ℕ)) (a : ℕ → Bool) (S : ℕ → Set ℕ)
   random : RandomOver 𝒩 a
   catches : ∀ e, Catches 𝒩 a S (Adm e)
 
-private theorem Caught.cap (h : Caught 𝒩 a S) (ε : ℕ) (R : ℕ → ℕ → List ℕ → Prop)
+theorem Caught.cap (h : Caught 𝒩 a S) (ε : ℕ) (R : ℕ → ℕ → List ℕ → Prop)
     (hR : Ar (adjoin 𝒩 a) fun p : ℕ × ℕ × List ℕ ↦ R p.1 p.2.1 p.2.2)
     (hRok : ∀ r q l, R r q l → Adm ε q l) (hu : ∀ r q l l', R r q l → R r q l' → l = l') :
     ∃ N, ∀ r ≥ N, ∀ q ≥ r, ∀ l, R r q l → ∀ v ∈ l, v ∈ S q :=
@@ -47,7 +47,7 @@ private theorem Caught.cap (h : Caught 𝒩 a S) (ε : ℕ) (R : ℕ → ℕ →
     (f := fun p : ℕ × List ℕ ↦ (ε, p)) (.pair (.const _) .id)) (finite_adm ε) (h.catches ε) hR
       hRok hu
 
-private theorem ar_index {α : Type*} [Primcodable α] {𝒜 : Set (Set ℕ)} (h𝒜 : ArithClosed 𝒜)
+theorem ar_index {α : Type*} [Primcodable α] {𝒜 : Set (Set ℕ)} (h𝒜 : ArithClosed 𝒜)
     (ha : Ar 𝒜 fun p : ℕ × Str ↦ seg a p.1 = p.2) {d : ℕ → ℕ → Str → ℝ}
     (h : Ar 𝒜 fun p : ℕ × ℕ ↦ p.2 ∈ tab (d p.1)) {k : α → ℕ} (hk : Primrec k) {ν : α → List ℕ}
     (hν : Primrec ν) {σ : α → Vseq} (hσ : Primrec σ) :
@@ -116,9 +116,9 @@ section Start
 variable {c : ℕ} {g : ℕ → ℕ → Test} {n : ℕ → ℕ} {t : ℕ → ZFSet.{u}}
 
 /-- The interpreted tests in the first rows. -/
-private def Known (c : ℕ) (g : ℕ → ℕ → Test) (e m : ℕ) (t : Test) : Prop := e < c ∧ t = g e m
+def Known (c : ℕ) (g : ℕ → ℕ → Test) (e m : ℕ) (t : Test) : Prop := e < c ∧ t = g e m
 
-private theorem known_unique : Unique (Known c g) := fun _ _ _ _ h h' ↦ h.2.trans h'.2.symm
+theorem known_unique : Unique (Known c g) := fun _ _ _ _ h h' ↦ h.2.trans h'.2.symm
 
 /-- The thresholds of the first rows. -/
 def firstRows (c : ℕ) (n : ℕ → ℕ) : List ℕ := (List.range c).map fun e ↦ n e + 1
@@ -131,14 +131,14 @@ theorem firstRows_get {e k : ℕ} : (firstRows c n)[e]? = some (k + 1) ↔ e < c
   · simp [he]
 
 /-- The values at the point. -/
-private def True' (a : ℕ → Bool) (dec : ℕ → ℕ → Test → Prop) (ν : List ℕ) (q : ℕ) : Set ℕ :=
+def True' (a : ℕ → Bool) (dec : ℕ → ℕ → Test → Prop) (ν : List ℕ) (q : ℕ) : Set ℕ :=
   {v | ∃ l, v ∈ Vals dec ν q (seg a l)}
 
-private theorem vals_mono {dec : ℕ → ℕ → Test → Prop} {q : ℕ} {w w' : Str} (h : w <+: w') :
+theorem vals_mono {dec : ℕ → ℕ → Test → Prop} {q : ℕ} {w w' : Str} (h : w <+: w') :
     Vals dec ν q w ⊆ Vals dec ν q w' := fun _ ⟨e, n, m, t, h1, h2, h3, h4, s, h5, h6⟩ ↦
   ⟨e, n, m, t, h1, h2, h3, h4, s, h5, h6.trans h⟩
 
-private theorem exists_true {dec : ℕ → ℕ → Test → Prop} (q b : ℕ) :
+theorem exists_true {dec : ℕ → ℕ → Test → Prop} (q b : ℕ) :
     ∃ l, ∀ v < b, v ∈ True' a dec ν q → v ∈ Vals dec ν q (seg a l) := by
   induction b with
   | zero => exact ⟨0, fun v hv ↦ by omega⟩
@@ -155,7 +155,7 @@ private theorem exists_true {dec : ℕ → ℕ → Test → Prop} (q b : ℕ) :
       · exact hl v h1 hvt
       · exact (h hvt).elim
 
-private theorem prefix_iff {s : Str} {l : ℕ} :
+theorem prefix_iff {s : Str} {l : ℕ} :
     s <+: seg a l ↔ s.length ≤ l ∧ s = seg a s.length := by
   constructor
   · intro h
@@ -212,7 +212,7 @@ private theorem start_compare {κ i : ℕ} {Y y : ZFSet.{u}} (hD : Rows M r D)
       exact ⟨l, e, k, m, _, h6, h7, h8, ⟨he, rfl⟩, s, h10, hshort ((hl₀ e he m (by omega)).2 _ h10)
         h11⟩
 
-private theorem ar_true {𝒜 : Set (Set ℕ)} (h𝒜 : ArithClosed 𝒜)
+theorem ar_true {𝒜 : Set (Set ℕ)} (h𝒜 : ArithClosed 𝒜)
     (ha : Ar 𝒜 fun p : ℕ × Str ↦ seg a p.1 = p.2)
     (hgA : Ar 𝒜 fun p : (ℕ × ℕ) × Test ↦ g p.1.1 p.1.2 = p.2) (ν : List ℕ) :
     Ar 𝒜 fun τ : Vseq ↦ ∀ q l, τ[q]? = some l → ∀ v, v ∈ l ↔ v ∈ True' a (Known c g) ν q := by

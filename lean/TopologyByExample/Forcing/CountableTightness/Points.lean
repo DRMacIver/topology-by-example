@@ -72,7 +72,7 @@ private theorem exists_countable_image {C Y : ZFSet.{u}} (hC : C ∈ V) (hY : Y 
     exact ⟨h x hx, x, hx, rfl⟩
   refine ⟨D, (mem_ctbl hY).mpr ⟨hD, ZFSet.sep_subset, ?_⟩, fun _ ↦ hm⟩
   rcases ZFSet.eq_empty_or_nonempty D with he | ⟨y, hy⟩
-  · exact he ▸ empty_countable
+  · exact he ▸ isCountableIn_empty
   have hG : ZFSet.pairSep (fun x y ↦ y = F x) C D ∈ V := pairSep_mem hF hC hD
   refine isCountableIn_of_hasSurjectionIn hD hC ⟨_, hG, ⟨fun z hz ↦ ?_, fun x hx ↦ ?_⟩,
     fun y hy ↦ ?_⟩ hc

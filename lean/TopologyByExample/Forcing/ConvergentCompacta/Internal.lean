@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.IndependentSplitting.Internal
 import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import all TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 import all TopologyByExample.Forcing.IndependentSplitting.Internal
+import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
 # Node systems without convergent sequences in a transitive model
@@ -35,6 +36,7 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel
+open TopologyByExample.Forcing (rnd_pureDelta0_pairPairMem)
 
 /-- The term with number `j` of the sequence of subsets of `O` coded by `w`. -/
 def row (O w : ZFSet.{u}) (j : ℕ) : Set ZFSet.{u} := {x | x ∈ O ∧ ZFSet.pair (zfNat j) x ∈ w}
@@ -74,9 +76,10 @@ private def TraceAt (w O e h W j : ZFSet.{u}) : Prop :=
 
 private theorem traceAt_def (w O e h W j : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     TraceAt (ρ w) (ρ O) (ρ e) (ρ h) (ρ W) (ρ j)) :=
-  ball O (ball 0 ((pair_mem (j + 2) 0 (W + 2)).imp (ball (w + 2) ((triple_mem 2 1 0 (e + 3)).imp
+  ball O (ball 0 ((pair_mem (j + 2) 0 (W + 2)).imp (ball (w + 2) ((rnd_pureDelta0_pairPairMem 2 1 0
+    (e + 3)).imp
     ((pair_mem 2 0 (h + 3)).imp ((ball 2 ((pair_mem (j + 4) 0 (W + 4)).imp (ball 1
-      (triple_mem 4 1 0 (e + 5)).not))).imp (pair_mem (j + 3) 2 (W + 3))))))))
+      (rnd_pureDelta0_pairPairMem 4 1 0 (e + 5)).not))).imp (pair_mem (j + 3) 2 (W + 3))))))))
 
 private theorem traceAt_iff {M : Set ZFSet.{u}} [TransitiveModel M] {e h W : ZFSet.{u}}
     (he : IsIndexing (aleph1In M) e) (j : ℕ) :

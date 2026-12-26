@@ -52,7 +52,7 @@ theorem array_of_relation (h : Algebra S B) (hs : Stored V S B) (hg : Definable3
     t = ZFSet.pair l (ZFSet.pair j a) ∧ G l j a) P
   have hp : P ∈ V := prod_mem hω (prod_mem hω hω)
   have ht : T ∈ V := sep_mem_of_definable (by zfdef [hg]) hp
-  have hc := CohenSymmetry.countable_prod hω (prod_mem hω hω)
+  have hc := isCountableIn_prod hω (prod_mem hω hω)
     isCountableIn_omega hasInjectionIn_omega_prod_omega
   have ht' : T ∈ B := hs.countable h ht (isCountableIn_of_subset ht hp ZFSet.sep_subset hc) (by
     intro t he

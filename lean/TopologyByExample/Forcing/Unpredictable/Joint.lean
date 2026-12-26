@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.JointProfiles.Values
+public import TopologyByExample.Forcing.ProperModels.Cohen
 public import TopologyByExample.Forcing.ProperModels.TreeIterand
 public import TopologyByExample.Forcing.Unpredictable.Principle
 public import TopologyByExample.Forcing.Unpredictable.Swap
@@ -13,7 +14,6 @@ import TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperModels.Assembly
-import TopologyByExample.Forcing.ProperModels.Cohen
 import TopologyByExample.Forcing.ProperModels.LimitStages
 import TopologyByExample.Forcing.ProperPreservation.Model
 import TopologyByExample.Forcing.Universe.Borel
@@ -237,7 +237,7 @@ private theorem hasInvolution_cohen {N : CTM.{u}} (hN : M.carrier ⊆ N.carrier)
       (h2 (mem_flip.mpr (.inr (.inl ⟨rfl, ZFSet.mem_singleton.mpr rfl⟩)))))
 
 /-- The Cohen iterand is determined by the model, and even constant. -/
-private theorem isDetermined_cohen (hκ : κ ∈ M.carrier) (ho : κ.IsOrdinal) :
+theorem isDetermined_cohen (hκ : κ ∈ M.carrier) (ho : κ.IsOrdinal) :
     IsDetermined (cohenSpec M hκ ho) := by
   refine ⟨fun _ ↦ rndBinSeqs, fun _ ↦ ZFSet.pairSep (fun s t ↦ t ⊆ s) rndBinSeqs rndBinSeqs,
     (cohenBounded M).supplies hκ ho fun N hN ↦ ⟨cohenBounded_P hN, ?_⟩⟩

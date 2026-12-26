@@ -1053,113 +1053,10 @@ lemma zfSucc_mem_of_isCard {M : Set ZFSet.{u}} [TransitiveModel M] {κ α : ZFSe
       · exact hEq ▸ hα
       · exact hκCard.1.isTransitive _ hα hIn)).elim
 
-/-- Monotonicity of `powersetIn M` under injections in `M`. -/
-lemma hasInjectionIn_powersetIn {M : Set ZFSet.{u}} [TransitiveModel M]
-    {a b : ZFSet.{u}} (ha : a ∈ M) (hb : b ∈ M) (hinj : HasInjectionIn M a b) :
-    HasInjectionIn M (TransitiveModel.powersetIn M a) (TransitiveModel.powersetIn M b) := by
-  have hT := TransitiveModel.trans (M := M)
-  have hNe := TransitiveModel.nonempty (M := M)
-  obtain ⟨f, hfM, hfInj⟩ := hinj
-  have hPowA : TransitiveModel.powersetIn M a ∈ M := TransitiveModel.powersetIn_mem ha
-  have hPowB : TransitiveModel.powersetIn M b ∈ M := TransitiveModel.powersetIn_mem hb
-  let g := ZFSet.sep (fun z =>
-      ∃ s ∈ TransitiveModel.powersetIn M a, ∃ t ∈ TransitiveModel.powersetIn M b,
-        z = ZFSet.pair s t ∧
-        (∀ y ∈ t, ∃ x ∈ s, ZFSet.pair x y ∈ f) ∧
-        (∀ x ∈ s, ∀ y ∈ b, ZFSet.pair x y ∈ f → y ∈ t))
-    (ZFSet.prod (TransitiveModel.powersetIn M a) (TransitiveModel.powersetIn M b))
-  have hgM : g ∈ M := by
-    have hD : Definable1 M (fun z =>
-        ∃ s ∈ TransitiveModel.powersetIn M a, ∃ t ∈ TransitiveModel.powersetIn M b,
-          z = ZFSet.pair s t ∧
-          (∀ y ∈ t, ∃ x ∈ s, ZFSet.pair x y ∈ f) ∧
-          (∀ x ∈ s, ∀ y ∈ b, ZFSet.pair x y ∈ f → y ∈ t)) :=
-      (Delta0Pred.bex_const hT hPowA
-        (Delta0Pred.bex_const hT hPowB
-          ((Delta0Pred.isPair hT hNe 1 0 2).and
-            ((Delta0Pred.ball hT 0
-              (Delta0Pred.bex hT 2 (Delta0Pred.pair_mem_const hT hNe hfM 0 1))).and
-             (Delta0Pred.ball hT 1
-              (Delta0Pred.ball_const hT hb
-                ((Delta0Pred.pair_mem_const hT hNe hfM 1 0).imp
-                  (Delta0Pred.mem hNe 0 2)))))))).toDefinable.of_iff
-        fun _ _ => by simp only [envCons_zero, envCons_succ]
-    exact TransitiveModel.sep_mem_of_definable hD (TransitiveModel.prod_mem hPowA hPowB)
-  refine ⟨g, hgM, ⟨ZFSet.sep_subset, fun s hs => ?_⟩, fun s₁ hs₁ s₂ hs₂ t _ h1 h2 => ?_⟩
-  · obtain ⟨hsM, hsSub⟩ := (TransitiveModel.mem_powersetIn ha).mp hs
-    let t := ZFSet.sep (fun y => ∃ x ∈ s, ZFSet.pair x y ∈ f) b
-    have htM : t ∈ M := by
-      have hD : Definable1 M (fun y => ∃ x ∈ s, ZFSet.pair x y ∈ f) :=
-        (Delta0Pred.bex_const hT hsM (Delta0Pred.pair_mem_const hT hNe hfM 0 1)).toDefinable
-      exact TransitiveModel.sep_mem_of_definable hD hb
-    have htIn : t ∈ TransitiveModel.powersetIn M b :=
-      (TransitiveModel.mem_powersetIn hb).mpr ⟨htM, ZFSet.sep_subset⟩
-    refine ⟨t, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs, htIn⟩,
-      s, hs, t, htIn, rfl, fun y hy => (ZFSet.mem_sep.mp hy).2,
-      fun x hx y hy hxy => ZFSet.mem_sep.mpr ⟨hy, x, hx, hxy⟩⟩, fun t' ht' => ?_⟩
-    obtain ⟨_, _, _, _, ht'In, hp', h1', h2'⟩ := ZFSet.mem_sep.mp ht'
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp'
-    have ht'Sub := ((TransitiveModel.mem_powersetIn hb).mp ht'In).2
-    ext y; constructor
-    · intro hy; exact ZFSet.mem_sep.mpr ⟨ht'Sub hy, h1' y hy⟩
-    · intro hy
-      obtain ⟨hyb, x, hxs, hxy⟩ := ZFSet.mem_sep.mp hy
-      exact h2' x hxs y hyb hxy
-  · obtain ⟨_, _, _, _, _, hp1, h1a, h1b⟩ := ZFSet.mem_sep.mp h1
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp1
-    obtain ⟨_, _, _, _, _, hp2, h2a, h2b⟩ := ZFSet.mem_sep.mp h2
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp2
-    have hs₁Sub := ((TransitiveModel.mem_powersetIn ha).mp hs₁).2
-    have hs₂Sub := ((TransitiveModel.mem_powersetIn ha).mp hs₂).2
-    ext x; constructor
-    · intro hx
-      obtain ⟨y, hxy, _⟩ := hfInj.1.2 x (hs₁Sub hx)
-      have hyb : y ∈ b := (ZFSet.pair_mem_prod.mp (hfInj.1.1 hxy)).2
-      obtain ⟨x', hx', hx'y⟩ := h2a y (h1b x hx y hyb hxy)
-      exact (hfInj.2 x (hs₁Sub hx) x' (hs₂Sub hx') y hyb hxy hx'y) ▸ hx'
-    · intro hx
-      obtain ⟨y, hxy, _⟩ := hfInj.1.2 x (hs₂Sub hx)
-      have hyb : y ∈ b := (ZFSet.pair_mem_prod.mp (hfInj.1.1 hxy)).2
-      obtain ⟨x', hx', hx'y⟩ := h1a y (h2b x hx y hyb hxy)
-      exact (hfInj.2 x (hs₂Sub hx) x' (hs₁Sub hx') y hyb hxy hx'y) ▸ hx'
-
 /-- The set of all binary sequences `u : β → 2` with `β ∈ κp` inside `M`. -/
 def binSeqsLtIn (M : Set ZFSet.{u}) [TransitiveModel M] (κp : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun u => ∃ β ∈ κp, ZFSet.IsFunc β (zfNat.{u} 2) u)
     (TransitiveModel.powersetIn M (ZFSet.prod κp (zfNat.{u} 2)))
-
-lemma delta0Pred_isFunc_const {M : Set ZFSet.{u}} [TransitiveModel M]
-    {c : ZFSet.{u}} (hcM : c ∈ M) :
-    Delta0Pred M (fun ρ => ZFSet.IsFunc (ρ 0) c (ρ 1)) := by
-  have hT := TransitiveModel.trans (M := M)
-  have hNe := TransitiveModel.nonempty (M := M)
-  have hMain : Delta0Pred M (fun ρ =>
-      (∀ z ∈ ρ 1, ∃ x ∈ ρ 0, ∃ y ∈ c, z = ZFSet.pair x y) ∧
-      (∀ x ∈ ρ 0, ∃ y ∈ c, ZFSet.pair x y ∈ ρ 1 ∧
-        ∀ y' ∈ c, ZFSet.pair x y' ∈ ρ 1 → y' = y)) :=
-    (Delta0Pred.ball hT 1 (Delta0Pred.bex hT 1 (Delta0Pred.bex_const hT hcM
-      (Delta0Pred.isPair hT hNe 1 0 2)))).and
-    (Delta0Pred.ball hT 0 (Delta0Pred.bex_const hT hcM
-      ((Delta0Pred.pair_mem hT hNe 1 0 3).and
-        (Delta0Pred.ball_const hT hcM
-          ((Delta0Pred.pair_mem hT hNe 2 0 4).imp (Delta0Pred.eq hNe 0 1))))))
-  refine hMain.of_iff fun ρ _ => ?_
-  constructor
-  · rintro ⟨hsub, htot⟩
-    refine ⟨fun z hz => ?_, fun x hx => ?_⟩
-    · obtain ⟨x, hx, y, hy, rfl⟩ := hsub z hz
-      exact ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩
-    · obtain ⟨y, _, hxy, huniq⟩ := htot x hx
-      refine ⟨y, hxy, fun y' hxy' => ?_⟩
-      obtain ⟨x', _, y'', hy'', hp⟩ := hsub _ hxy'
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-      exact huniq y' hy'' hxy'
-  · rintro ⟨hsub, htot⟩
-    refine ⟨fun z hz => ?_, fun x hx => ?_⟩
-    · obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hsub hz)
-      exact ⟨x, hx, y, hy, rfl⟩
-    · obtain ⟨y, hxy, huniq⟩ := htot x hx
-      exact ⟨y, (ZFSet.pair_mem_prod.mp (hsub hxy)).2, hxy, fun y' _ hxy' => huniq y' hxy'⟩
 
 lemma delta0Pred_isFunc_var {M : Set ZFSet.{u}} [TransitiveModel M] :
     Delta0Pred M (fun ρ => ZFSet.IsFunc (ρ 0) (ρ 1) (ρ 2)) := by
@@ -1198,7 +1095,7 @@ lemma binSeqsLtIn_mem {M : Set ZFSet.{u}} [TransitiveModel M]
   have hT := TransitiveModel.trans (M := M)
   have h2M : zfNat.{u} 2 ∈ M := hT TransitiveModel.omega_mem (zfNat_mem_omega 2)
   have hP : Definable1 M (fun u => ∃ β ∈ κp, ZFSet.IsFunc β (zfNat.{u} 2) u) :=
-    (Delta0Pred.bex_const hT hκpM (delta0Pred_isFunc_const h2M)).toDefinable
+    (Delta0Pred.bex_const hT hκpM (delta0Pred_isFunc h2M)).toDefinable
   exact TransitiveModel.sep_mem_of_definable hP
     (TransitiveModel.powersetIn_mem (TransitiveModel.prod_mem hκpM h2M))
 
@@ -1245,7 +1142,7 @@ lemma hasInjectionIn_binSeqsLtIn {M : Set ZFSet.{u}} [TransitiveModel M]
           ((Delta0Pred.isPair hT hNe 1 0 2).and
             (Delta0Pred.ball_const hT (binSeqsLtIn_mem hκpM)
               ((Delta0Pred.mem hNe 0 1).iff
-                ((delta0Pred_isFunc_const h2M).reindex (fun | 0 => 2 | 1 => 0 | n => n))))))).of_iff
+                ((delta0Pred_isFunc h2M).reindex (fun | 0 => 2 | 1 => 0 | n => n))))))).of_iff
         (fun _ _ => by simp only [Function.comp_apply, envCons_zero, envCons_succ]) |>.toDefinable
     exact TransitiveModel.sep_mem_of_definable hD1 (TransitiveModel.prod_mem hκpM hPow2M)
   have hFFunc : ZFSet.IsFunc κp (TransitiveModel.powersetIn M (binSeqsLtIn M κp)) F := by
@@ -1314,7 +1211,7 @@ lemma hasInjectionIn_binSeqsLtIn {M : Set ZFSet.{u}} [TransitiveModel M]
       (hasInjectionIn_of_subset (TransitiveModel.funsIn_mem hβM h2M) hSubPow)
       (hasInjectionIn_trans (TransitiveModel.powersetIn_mem (TransitiveModel.prod_mem hβM h2M))
         (TransitiveModel.powersetIn_mem hκM) hκpM
-        (hasInjectionIn_powersetIn (TransitiveModel.prod_mem hβM h2M) hκM hβ2κ)
+        (hasInjectionIn_powersetIn_of_hasInjectionIn (TransitiveModel.prod_mem hβM h2M) hκM hβ2κ)
         (hGCH κ hκM hκCard hWκ))
   exact hasInjectionIn_trans (binSeqsLtIn_mem hκpM)
     (TransitiveModel.sUnion_mem (ran_mem hFM)) hκpM
@@ -1590,7 +1487,7 @@ lemma definable2_isHigherSouslinCond {M : Set ZFSet.{u}} [TransitiveModel M]
       ∃ f ∈ TransitiveModel.powersetIn M (ZFSet.prod (binSeqsLtIn M κp) κ),
         IsInjection (ρ 1) κ f) :=
     (Delta0Pred.bex_const hT hPowInjM
-      (((delta0Pred_isFunc_const hκM).reindex (fun | 0 => 2 | 1 => 0 | n => n)).and
+      (((delta0Pred_isFunc hκM).reindex (fun | 0 => 2 | 1 => 0 | n => n)).and
         (Delta0Pred.ball hT 2 (Delta0Pred.ball hT 3 (Delta0Pred.ball_const hT hκM
           ((Delta0Pred.pair_mem hT hNe 2 0 3).imp
             ((Delta0Pred.pair_mem hT hNe 1 0 3).imp (Delta0Pred.eq hNe 2 1)))))))).of_iff
@@ -2077,13 +1974,13 @@ lemma hasInjectionIn_funsIn_cardSucc {M : Set ZFSet.{u}} [TransitiveModel M]
       exact (TransitiveModel.mem_powersetIn (TransitiveModel.prod_mem hκM hκM)).mpr ⟨hfM, hfFunc.1⟩
     exact hasInjectionIn_trans (TransitiveModel.funsIn_mem hκM hγM)
       (TransitiveModel.funsIn_mem hκM hκM) hκpM
-      (hasInjectionIn_funsIn_right hκM hγM hκM hγκ)
+      (hasInjectionIn_funsIn_of_codomain hκM hγM hκM hγκ)
       (hasInjectionIn_trans (TransitiveModel.funsIn_mem hκM hκM)
         (TransitiveModel.powersetIn_mem (TransitiveModel.prod_mem hκM hκM)) hκpM
         (hasInjectionIn_of_subset (TransitiveModel.funsIn_mem hκM hκM) hFunsSub)
         (hasInjectionIn_trans (TransitiveModel.powersetIn_mem (TransitiveModel.prod_mem hκM hκM))
           (TransitiveModel.powersetIn_mem hκM) hκpM
-          (hasInjectionIn_powersetIn (TransitiveModel.prod_mem hκM hκM) hκM
+          (hasInjectionIn_powersetIn_of_hasInjectionIn (TransitiveModel.prod_mem hκM hκM) hκM
             (hasInjectionIn_card_prod_self hκM hκCard hWκ))
           (hGCH κ hκM hκCard hWκ)))
   exact hasInjectionIn_trans hFunsM (TransitiveModel.sUnion_mem (ran_mem hFM)) hκpM
@@ -2291,7 +2188,7 @@ lemma hasInjectionIn_higherSouslinPoset {M : Set ZFSet.{u}} [TransitiveModel M]
     hasInjectionIn_trans hDomM (TransitiveModel.prod_mem hκpM hκpM) hκpM
       (hasInjectionIn_prod_map hκpM hFκBM hκpM hκpM (hasInjectionIn_refl hκpM)
         (hasInjectionIn_trans hFκBM (TransitiveModel.funsIn_mem hκM hκpM) hκpM
-          (hasInjectionIn_funsIn_right hκM hBinM hκpM
+          (hasInjectionIn_funsIn_of_codomain hκM hBinM hκpM
             (hasInjectionIn_binSeqsLtIn hGCH hκM hκCard hWκ))
           (hasInjectionIn_funsIn_cardSucc hGCH hκM hκCard hWκ)))
       (hasInjectionIn_card_prod_self hκpM hκpCard hWκp)
@@ -4525,7 +4422,7 @@ theorem higherSouslinPoset_preserves_gchIn (M : CTM.{u})
         (TransitiveModel.prod_mem hlamM hlamM) hlamM
         (hasInjectionIn_prod_map poset.P_mem hlamM hlamM hlamM hPlam (hasInjectionIn_refl hlamM))
         (hasInjectionIn_card_prod_self hlamM hlamCardM hWlam)
-    obtain ⟨e1, he1M, he1Inj⟩ := hasInjectionIn_powersetIn
+    obtain ⟨e1, he1M, he1Inj⟩ := hasInjectionIn_powersetIn_of_hasInjectionIn
       (TransitiveModel.prod_mem poset.P_mem hlamM) hlamM hPProdLam
     obtain ⟨e2, he2M, he2Inj⟩ := hGCH lam hlamM hlamCardM hWlam
     exact hasInjectionIn_trans (TransitiveModel.powersetIn_mem (hSub hlamM))
@@ -6036,4 +5933,3 @@ theorem exists_ctm_satisfies_gch_and_higherSouslinTrees123 :
 end ThreeStepIteration
 
 end TopologyByExample.Forcing
-

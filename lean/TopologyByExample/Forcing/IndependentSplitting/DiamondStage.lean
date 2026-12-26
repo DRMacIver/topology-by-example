@@ -13,6 +13,7 @@ import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # The diamond principle at the stages of an iteration
@@ -33,6 +34,7 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel Forcing.Book CccPrecaliber
+open TopologyByExample.Forcing (mem_aleph1In_trans)
 
 variable {N N' : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel N'] {P g : ZFSet.{u}}
 
@@ -108,7 +110,7 @@ theorem diamondIn_up (hN : N ⊆ N') (h1 : aleph1In N' = aleph1In N) (hP : P ∈
   · intro h8
     obtain ⟨β, hβ, -, ξ, hξ, h9⟩ := (hEm δ h5).2 η hη
     obtain ⟨p, hp, h10, h11⟩ := h9 h8
-    have hξδ := mem_trans_aleph1 hδ hξ hβ
+    have hξδ := mem_aleph1In_trans hδ hξ hβ
     refine ⟨p, hp, ξ, hξδ, h11, _, apply_mem_codomain hDf hδ, (hDp hδ).mpr rfl, ?_⟩
     rw [h2]
     exact ZFSet.mem_inter.mpr ⟨ZFSet.mem_sep.mpr ⟨mem_aleph1_trans hξδ hδ, _,

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.Successor
 public import TopologyByExample.Forcing.RandomGuess.PowerName
+public import TopologyByExample.Forcing.MeasuredModel.Elementary
 import TopologyByExample.Forcing.RandomGuess.Names
 import TopologyByExample.Forcing.RandomGuess.Coordinate
 import TopologyByExample.Forcing.RandomGuess.TablesInModel
@@ -45,6 +46,7 @@ namespace TopologyByExample.Forcing.RandomGuess
 
 open TransitiveModel PPointLimit PartitionTight PartitionForcing
 open LaverHitting.Successor (stage steps)
+open MeasuredModel (IsInsert isInsert_iff)
 
 variable {M : CTM.{u}} {κ β θ N F O J g z₀ z C z₁ I W H o : ZFSet.{u}} {S : CSIterSpec M κ}
   {T : TestSystem.{u}} {𝒯 : Set TestSystem.{u}} {K G : Set ZFSet.{u}}
@@ -217,19 +219,6 @@ private theorem definable_hits {T₀ : TestSystem.{u}} {Ω A L : ZFSet.{u}} (hT 
   unfold Hits GoodAtR TableR
   dsimp only
   zfdef
-
-/-- The set `X` consists of `p` and the elements of `a`. -/
-private def IsInsert (p a X : ZFSet.{u}) : Prop :=
-  p ∈ X ∧ (∀ y ∈ a, y ∈ X) ∧ ∀ y ∈ X, y = p ∨ y ∈ a
-
-private theorem isInsert_iff {p a X : ZFSet.{u}} : IsInsert p a X ↔ X = insert p a := by
-  constructor
-  · rintro ⟨h1, h2, h3⟩
-    ext y
-    rw [ZFSet.mem_insert_iff]
-    exact ⟨h3 y, fun h ↦ h.elim (fun h ↦ h ▸ h1) (h2 y)⟩
-  · rintro rfl
-    exact ⟨ZFSet.mem_insert _ _, fun y ↦ ZFSet.mem_insert_of_mem _, fun y ↦ ZFSet.mem_insert_iff.mp⟩
 
 /-- If good conditions extend to the stage `β`, then the extension at this stage has good
 submodels. -/

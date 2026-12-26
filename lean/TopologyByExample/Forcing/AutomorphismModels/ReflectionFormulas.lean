@@ -44,6 +44,7 @@ open OpenProblems.Solutions.OcaTrivial Forcing Forcing.TransitiveModel Forcing.F
 open Forcing.Unpredictable Forcing.TrivialInPowerRows Forcing.PPointLimit Forcing.MillerReflect
 open Forcing.LaverHitting.Successor (stage)
 open TrivialAutomorphisms (ReflectsTo below pair_mem_below)
+open TopologyByExample.TrivialAutomorphisms (finite_iff st_rd)
 
 /-! ### The reflected relations -/
 
@@ -175,7 +176,7 @@ theorem good_iff {J Φ : ZFSet.{u}} (hJ : ∀ (l j : ℕ) (q : ZFSet.{u}),
   have h2 : (∃ k ∈ (ZFSet.omega : ZFSet.{u}), ∀ n ∈ (ZFSet.omega : ZFSet.{u}), k ∈ n →
       ((∃ l ∈ st c, ∃ q ∈ st X, ∃ t ∈ V, t = ZFSet.pair l n ∧ ZFSet.pair t q ∈ J) ↔
         n ∈ apply Φ (st c))) ↔ image X c =* mapOf Φ c := by
-    refine eventually_iff_almostEq fun n ↦ iff_congr ⟨?_, ?_⟩ Iff.rfl
+    refine finite_iff fun n ↦ iff_congr ⟨?_, ?_⟩ Iff.rfl
     · rintro ⟨l, hl, h⟩
       obtain ⟨l, hl', rfl⟩ := mem_st.mp hl
       exact ⟨l, hl', (hm l n).mp h⟩

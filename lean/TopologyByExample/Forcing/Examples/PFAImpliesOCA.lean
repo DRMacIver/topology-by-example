@@ -62,34 +62,6 @@ section PFAImpliesOCA
 
 /-! ### Auxiliary facts -/
 
-/-- Every countable subset of `aleph1In M` is bounded below `aleph1In M`. -/
-theorem exists_mem_aleph1In_forall_mem_of_isCountableIn {M : Set ZFSet.{u}} [TransitiveModel M]
-    {S : ZFSet.{u}} (hSM : S ∈ M) (hSSub : S ⊆ aleph1In M) (hSCnt : IsCountableIn M S) :
-    ∃ γ ∈ aleph1In M, ∀ α ∈ S, α ∈ γ := by
-  have h1M : aleph1In M ∈ M := aleph1In_mem
-  let u := ZFSet.sUnion S
-  have huM : u ∈ M := TransitiveModel.sUnion_mem hSM
-  have huOrd : ZFSet.IsOrdinal u :=
-    isOrdinal_sUnion fun α hα => isOrdinal_aleph1In.mem (hSSub hα)
-  have huCnt : IsCountableIn M u :=
-    isCountableIn_sUnion_of_isCountableIn hSM hSCnt
-      fun α hα => isCountableIn_of_mem_aleph1In (hSSub hα)
-  have hu1 : u ∈ aleph1In M := by
-    rcases ZFSet.IsOrdinal.mem_trichotomous huOrd (isOrdinal_aleph1In (M := M)) with
-        hlt | hEq | hgt
-    · exact hlt
-    · exact (not_isCountableIn_aleph1In (hEq ▸ huCnt)).elim
-    · exact (not_isCountableIn_aleph1In (isCountableIn_of_subset h1M huM
-        (fun _ hz => huOrd.isTransitive.mem_trans hz hgt) huCnt)).elim
-  have hSucc : insert u u ∈ aleph1In M := (isLimitOrdinal_aleph1In (M := M)).2.2 u hu1
-  refine ⟨insert u u, hSucc, fun α hαS => ?_⟩
-  have hαLe : α ⊆ u := fun z hz => ZFSet.mem_sUnion.mpr ⟨α, hαS, hz⟩
-  rcases ZFSet.IsOrdinal.mem_trichotomous
-      ((isOrdinal_aleph1In (M := M)).mem (hSSub hαS)) huOrd with hlt | rfl | hgt
-  · exact ZFSet.mem_insert_of_mem _ hlt
-  · exact ZFSet.mem_insert _ _
-  · exact (ZFSet.mem_irrefl u (hαLe hgt)).elim
-
 /-- Under `CH`, every subset of `ω^ω` in `M` injects into `ω₁` inside `M`. -/
 theorem hasInjectionIn_aleph1In_of_chIn {M : Set ZFSet.{u}} [TransitiveModel M] (hCH : CHIn M)
     {X : ZFSet.{u}} (hXM : X ∈ M)
@@ -1251,7 +1223,7 @@ theorem exists_homogeneous_of_hasFiltersIn (M : CTM.{u}) {X B E : ZFSet.{u}} (hX
     have himgCnt : IsCountableIn M.carrier img := isCountableIn_of_hasSurjectionIn himgM hDM hSurj
       (isCountableIn_of_subset hDM hHXM ZFSet.sep_subset hHXCnt)
     obtain ⟨γ, hγ1, hγGt⟩ :=
-      exists_mem_aleph1In_forall_mem_of_isCountableIn himgM ZFSet.sep_subset himgCnt
+      exists_bound_of_isCountableIn_aleph1 himgM ZFSet.sep_subset himgCnt
     obtain ⟨pr, hprH, hprE⟩ := hHMeets _ (hEIn𝒟 γ hγ1)
     obtain ⟨_, p, hpP, τ, hτB, hEq, x, hxX, hxF, δ, hδ1, hδγ, hpF⟩ := ZFSet.mem_sep.mp hprE
     have hxHX : x ∈ HX := ZFSet.mem_sep.mpr ⟨hxX, pr, hprH, p, hpP, τ, hτB, hEq, hxX, hxF⟩

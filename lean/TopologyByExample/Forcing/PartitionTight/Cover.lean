@@ -259,22 +259,4 @@ theorem hasInjectionIn_index : HasInjectionIn W (Index W) (aleph1In W) :=
     (hasInjectionIn_of_subset omega_mem
       fun _ h ↦ isOrdinal_aleph1In.isTransitive.mem_trans h omega_mem_aleph1In)
 
-/-- Under the continuum hypothesis the family constructed in the ground model is a partition of the
-Cantor space of the ground model. -/
-theorem closedPartitionIn_of_chIn (hCH : CHIn W) : ClosedPartitionIn W := by
-  obtain ⟨C, hC, B, A, e, hd, -, X, hX, h⟩ := exists_ground hCH
-  refine closedPartitionIn_of_meets hC (prod_mem aleph1In_mem omega_mem) hd hasInjectionIn_index
-    fun S hS hpos ↦ ?_
-  have hS' : natSet.{u} (encode '' S) ∈ W := ar_iff.mp hS
-  obtain ⟨θ, N, hm, hN⟩ := TreePoset.exists_model_list (V := W) [X, natSet (encode '' S)]
-    fun x hx ↦ by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
-      rcases hx with rfl | rfl
-      · exact hX
-      · exact hS'
-  obtain ⟨-, -, -, -, -, -, ℓ, hℓ, -⟩ := h θ N hm (hN _ (by simp))
-  obtain ⟨w₀, -, hw₀⟩ := hℓ.fast S
-    (hN (natSet (encode '' S)) (List.mem_cons_of_mem _ (List.mem_singleton.mpr rfl))) hpos
-  exact ⟨ℓ, w₀, hℓ.covers, hw₀⟩
-
 end TopologyByExample.Forcing.PartitionTight

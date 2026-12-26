@@ -59,7 +59,7 @@ private theorem mem_of_reads {S T : Set ZFSet.{u}} [TransitiveModel S] [Transiti
     {H y x : ZFSet.{u}} (hH : H ∈ S) (hy : y ∈ S) (hx : x ∈ cantorRealsIn T)
     (h : Reads H y x) : x ∈ S := by
   have hB := rndBinSeqs_mem (M := S)
-  have hP := prod_mem (omega_mem (M := S)) (two_mem (M := S))
+  have hP := prod_mem (omega_mem (M := S)) (zfNat_two_mem (M := S))
   have hxf := (mem_cantorRealsIn.mp hx).2
   convert (sep_mem_of_definable (by zfdef) hP : ZFSet.sep (fun z ↦ ∃ s ∈ rndBinSeqs.{u}, s ⊆ y ∧
     ∃ t ∈ rndBinSeqs.{u}, ZFSet.pair s t ∈ H ∧ z ∈ t) (ZFSet.prod ZFSet.omega (zfNat 2)) ∈ S)
@@ -231,7 +231,7 @@ private theorem exists_codes (hπ : π ∈ S) (hπi : IsInjection A ZFSet.omega 
   have h3 : zfNat.{u} 1 ∈ zfNat 2 := zfNat_mem_iff.mpr one_lt_two
   obtain ⟨c, hc, hcf, hcs⟩ := exists_selector_of_definable (M := S) (P := fun n b ↦
     (b = zfNat 1 ∧ ∃ a ∈ x, ZFSet.pair a n ∈ π) ∨ (b = zfNat 0 ∧ ¬ ∃ a ∈ x, ZFSet.pair a n ∈ π))
-    omega_mem two_mem (by zfdef) fun n _ ↦ by
+    omega_mem zfNat_two_mem (by zfdef) fun n _ ↦ by
       by_cases h : ∃ a ∈ x, ZFSet.pair a n ∈ π
       · exact ⟨_, h3, .inl ⟨rfl, h⟩⟩
       · exact ⟨_, h2, .inr ⟨rfl, h⟩⟩
@@ -243,7 +243,7 @@ private theorem exists_codes (hπ : π ∈ S) (hπi : IsInjection A ZFSet.omega 
   · obtain ⟨-, b, hb, hbn⟩ | ⟨h, -⟩ := hcs n hn
     · exact hπi.2 a ha b (hxA hb) n hn han hbn ▸ hb
     · rw [apply_eq_of_mem hfc hnc] at h
-      exact (zfNat_zero_ne_one h.symm).elim
+      exact (zfNat_zero_ne_zfNat_one h.symm).elim
 
 end Codes
 

@@ -14,6 +14,7 @@ public import TopologyByExample.Forcing.Boolean.Elementary.Relations
 public import TopologyByExample.Forcing.ProperModels.Stem
 public import TopologyByExample.Forcing.Capture.Signs.Stages.SectionTests
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.Scores
+import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
 # Limits of values at the signs of names
@@ -338,7 +339,7 @@ theorem exists_array (hω : ZFSet.omega ∈ B) (hf : Array S (sections N S B) f)
       exact hu _ (hg.name hr hi) this.1
     unfold R at *
     generalize ZFSet.prod S ZFSet.omega = D at *
-    elem_witness [pure_left, pure_entry]
+    elem_witness [rnd_pureDelta0_pairPairMem, pure_entry]
     exact hw.imp fun g ⟨h, h'⟩ ↦ ⟨hk.down (hk.member hB) h, h, h'⟩
   obtain ⟨g, hgN, hgB, hgf, hh⟩ := key
   have hg : Array S B g := ⟨hgB, hgf⟩
@@ -415,7 +416,7 @@ theorem exists_basis (hf : f ∈ N) (hfa : Array S B f) (hω : ZFSet.omega ⊆ T
   have hD := hk.prod_mem hS hωN
   have : ∃ W ∈ N, W ∈ B ∧ ∀ z ∈ S, z ∈ W ↔ z ∈ ZFSet.omega ∨ ∃ x ∈ S, ∃ i ∈ ZFSet.omega,
       ZFSet.pair (ZFSet.pair x i) z ∈ f := by
-    elem_witness [pure_left]
+    elem_witness [rnd_pureDelta0_pairPairMem]
     exact test_witness hk hB (by trace_def a)
   obtain ⟨W, hWN, hWB, hW⟩ := this
   have hW' z (hz : z ∈ W) : z ∈ ZFSet.omega ∨ ∃ x ∈ S, ∃ i, seq f x i = z := by
@@ -463,13 +464,13 @@ theorem exists_basis (hf : f ∈ N) (hfa : Array S B f) (hω : ZFSet.omega ⊆ T
         ZFSet.pair (ZFSet.pair (ZFSet.pair t j) i) y ∈ f →
           ∃ l ∈ ZFSet.omega, ZFSet.pair (ZFSet.pair (ZFSet.pair c t) l) y ∈ v := by
     generalize ZFSet.prod S ZFSet.omega = D at *
-    elem_witness [pure_left, pure_twice]
+    elem_witness [rnd_pureDelta0_pairPairMem, pure_twice]
     exact hw.imp fun v ⟨h, h'⟩ ↦ ⟨hk.down (hk.member hB) h, h, h'⟩
   obtain ⟨v, hvN, hvB, hfun, hinj, hpool, hlist⟩ := hex
   have hv : Array S B v := ⟨hvB, hfun⟩
   have hat t (ht : t ∈ S) (i : ℕ) : ZFSet.pair (ZFSet.pair t (zfNat i)) (seq v t i) ∈ v :=
     (hv.at_iff ht (zfNat_mem_omega i)).mpr rfl
-  refine ⟨W, v, hvN, ⟨hv, fun t ht i j he ↦ PartitionForcing.zfNat_injective ?_,
+  refine ⟨W, v, hvN, ⟨hv, fun t ht i j he ↦ zfNat_injective ?_,
     fun t ht i ↦ hpool t ht _ (zfNat_mem_omega i) _ (hv.seq_mem ht i) (hat t ht i)⟩,
     h.good W hWN hWB hωW hWT, hW', fun c hc t ht j i ↦ ?_⟩
   · exact hinj t ht _ (zfNat_mem_omega i) _ (zfNat_mem_omega j) _

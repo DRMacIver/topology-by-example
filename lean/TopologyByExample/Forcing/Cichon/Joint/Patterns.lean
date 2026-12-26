@@ -72,7 +72,7 @@ theorem inspect_holds (ht : HasTables M.carrier) (he : Gaps v e)
     have hp : PatternIn (M.extend P hg).carrier e := ⟨v, hm, he⟩
     have hb : Realize (M.extend P hg).carrier (diagramSentence.{u} d)
         (val G ∘ fun _ => check P.one ∅) ↔ e = d := by
-      rw [realize_iff_satisfies_of_isSentence (diagram_closed d) _, hc.satisfies_iff]
+      rw [realize_of_isSentence (diagram_closed d) _, hc.satisfies_iff]
       exact ⟨hp.unique, fun hd => hd ▸ hp⟩
     by_cases hd : e = d
     · simp only [Request.Holds, patternRequest, decide_eq_true hd, ↓reduceIte]

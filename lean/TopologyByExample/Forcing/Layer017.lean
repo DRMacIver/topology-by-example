@@ -364,7 +364,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-! ### The Cohen Forcing Poset -/
 
-private theorem zfNat_two_mem : zfNat.{u} 2 ∈ M :=
+theorem zfNat_two_mem : zfNat.{u} 2 ∈ M :=
   TransitiveModel.trans TransitiveModel.omega_mem (zfNat_mem_omega 2)
 
 private theorem zfNat_zero_mem_two : zfNat.{u} 0 ∈ zfNat.{u} 2 :=
@@ -372,9 +372,6 @@ private theorem zfNat_zero_mem_two : zfNat.{u} 0 ∈ zfNat.{u} 2 :=
 
 private theorem zfNat_one_mem_two : zfNat.{u} 1 ∈ zfNat.{u} 2 :=
   zfNat_mem_iff.mpr (by omega)
-
-private theorem zfNat_zero_ne_one : zfNat.{u} 0 ≠ zfNat.{u} 1 := fun h => by
-  have := zfNat_injective h; omega
 
 /-- The Cohen forcing poset `Add(ω, κ)` in `M`: finite partial functions `κ × ω ⇀ 2`, ordered
 by reverse inclusion (`p ≤ q ↔ q ⊆ p`) with top element `∅`. -/
@@ -1219,7 +1216,7 @@ theorem cohenPoset_not_CH (M : CTM.{u}) {G : Set ZFSet.{u}}
       have hnα : n ∈ realOf α := ZFSet.mem_sep.mpr ⟨hnw, h1F⟩
       rw [hrealEq] at hnα
       have h1Fβ : ZFSet.pair (ZFSet.pair β n) (zfNat.{u} 1) ∈ F := (ZFSet.mem_sep.mp hnα).2
-      exact zfNat_zero_ne_one (hFFn.2 (ZFSet.pair β n) (zfNat.{u} 0) (zfNat.{u} 1) h0F h1Fβ)
+      exact zfNat_zero_ne_zfNat_one (hFFn.2 (ZFSet.pair β n) (zfNat.{u} 0) (zfNat.{u} 1) h0F h1Fβ)
   -- CCC preserves `ω₁` and `ω₂`, so `CHIn MG` would give `ω₂^{M[G]} ↪ ω₁^{M[G]}`, contradiction!
   intro hCH
   have hccc := cohenPoset_hasCCC (M := M.carrier) (aleph2In_mem (M := M.carrier))

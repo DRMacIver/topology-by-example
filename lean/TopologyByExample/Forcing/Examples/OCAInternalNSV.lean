@@ -30,22 +30,13 @@ section Part2InternalNSV
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-private theorem oca_envOfList_mem {l : List ZFSet.{u}} (hl : ∀ p ∈ l, p ∈ M) (i : ℕ) :
-    envOfList l i ∈ M := by
-  induction l generalizing i with
-  | nil => exact TransitiveModel.empty_mem M
-  | cons a t ih =>
-    cases i with
-    | zero => exact hl a (List.mem_cons_self ..)
-    | succ n => exact ih (fun p hp => hl p (List.mem_cons_of_mem _ hp)) n
-
 private theorem oca_pureDelta0_ex_toDefinable3 {P : (ℕ → ZFSet.{u}) → Prop} (hP : PureDelta0 P)
     (l : List ZFSet.{u}) (hl : ∀ p ∈ l, p ∈ M) :
     Definable3 M (fun x y z =>
       ∃ B ∈ M, P (envCons B (envCons x (envCons y (envCons z (envOfList l)))))) := by
   obtain ⟨φ, _, hφ⟩ := hP
   refine ⟨(.ex (φ.reindex (fun | 0 => 0 | 1 => 1 | 2 => 3 | 3 => 5 | n + 4 => 2 * n + 2))),
-    envOfList l, oca_envOfList_mem hl, fun ρ hρ => ?_⟩
+    envOfList l, envOfList_mem hl, fun ρ hρ => ?_⟩
   rw [realize_ex]
   refine exists_congr fun B => and_congr_right fun hBM => ?_
   rw [realize_reindex]
@@ -61,7 +52,7 @@ private theorem oca_pureDelta0_ex_toDefinable3 {P : (ℕ → ZFSet.{u}) → Prop
   rw [hcomp]
   exact (hφ M TransitiveModel.trans _ fun i => by
     rcases i with _ | _ | _ | _ | n <;>
-      [exact hBM; exact hρ 0; exact hρ 1; exact hρ 2; exact oca_envOfList_mem hl n]).symm
+      [exact hBM; exact hρ 0; exact hρ 1; exact hρ 2; exact envOfList_mem hl n]).symm
 
 /-- The set of strictly increasing triples `((ξ, η), μ)` in `ω₁^M`. -/
 private def oca_tripleAll (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=

@@ -17,6 +17,7 @@ import TopologyByExample.Forcing.RandomGuess.Tree
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import Mathlib.Data.Nat.Nth
 import Mathlib.Data.Set.Finite.List
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # A splitting family from good submodels
@@ -174,7 +175,7 @@ private theorem exists_points (h : IsBase V ι r U) : ∃ f ∈ V, ZFSet.IsFunc 
     rw [(h.real δ hδ).2] at hpr
     have hv (n : ℕ) : (∃ q ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair (zfNat 0) (zfNat n)) q ∈ π ∧
         q ∈ natSet (U δ)) ↔ n ∈ row (U δ) 0 := by
-      simp [exists_nat, hpi, row]
+      simp [exists_mem_omega, hpi, row]
     constructor
     · rintro ⟨w, -, hw, hn⟩
       obtain rfl := hf.2 _ _ _ hw hpr

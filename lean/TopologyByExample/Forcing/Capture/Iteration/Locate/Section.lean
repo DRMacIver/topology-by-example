@@ -92,7 +92,7 @@ theorem portion_named (hh : IsGeneric Q H) (hb : Basis M.carrier T K)
   have eq : eval T (portion P H T E) G = eval T E (joint G H) := by
     ext t
     rw [eval, eval, ZFSet.mem_sep, ZFSet.mem_sep]
-    exact and_congr_right fun ht ↦ happens_portion (generic_ground hg).toIsFilter ht
+    exact and_congr_right fun ht ↦ happens_portion (IsGeneric.of_lift hg).toIsFilter ht
   rw [eq]
   have hs : (M.extend _ (swap_joint hh hg)).carrier ⊆
       ((M.extend _ hh).extend _ hg).carrier := (swap_extension hh hg).subset

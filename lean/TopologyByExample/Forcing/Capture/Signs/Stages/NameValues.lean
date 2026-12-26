@@ -16,6 +16,7 @@ public import TopologyByExample.Forcing.Capture.Signs.Models.ExamCodes
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.MasterPattern
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.Later
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.PatternGeneric
+import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
 # Values of names along a pattern of an elementary submodel
@@ -84,7 +85,7 @@ theorem exists_frozen (h : ElemModel M.carrier θ K) (hP : P.P ∈ K) (hPl : P.l
     generalize P.le = B at *
     generalize Q.P = A' at *
     generalize Q.le = B' at *
-    elem_sep_mem [pure_left]
+    elem_sep_mem [rnd_pureDelta0_pairPairMem]
   have hdense : Q.IsDense D := by
     intro q hq
     obtain ⟨y, hy, F, -, hF⟩ := hr q hq
@@ -104,7 +105,7 @@ theorem exists_frozen (h : ElemModel M.carrier θ K) (hP : P.P ∈ K) (hPl : P.l
     generalize P.le = B at *
     generalize Q.P = A' at *
     generalize Q.le = B' at *
-    elem_sep_mem [pure_left]
+    elem_sep_mem [rnd_pureDelta0_pairPairMem]
   obtain ⟨y₁, hy₁, F₁, hc, hF₁⟩ := hr y hyQ
   have hy₁Q := hy₁.mem_left
   have hiff {p z : ZFSet.{u}} (hp : p ∈ P.P) (hz : z ∈ S) :

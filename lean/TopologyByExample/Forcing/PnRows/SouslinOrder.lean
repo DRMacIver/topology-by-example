@@ -83,14 +83,6 @@ countable traces. The entries of `ρ` are the order, the relation and `ω₁`. -
   CountableTraces (ρ 2) (ρ 0) ∧ (IsSouslinOrder T (ρ 2) (ρ 1) →
     AddsBranch T (ρ 2) (ρ 0) (ρ 1) ∨ AddsColouring T (ρ 2) (ρ 0) (ρ 1))
 
-private theorem delta0_triple (i x p e : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
-    Tr (ρ i) (ρ x) (ρ p) (ρ e)) :=
-  (PureDelta0.bex_ran i ((PureDelta0.isPair (p + 1) (e + 1) 0).and
-    (PureDelta0.pair_mem (x + 1) 0 (i + 1)))).of_iff fun ρ ↦
-      ⟨fun ⟨q, _, he, h⟩ ↦ by
-        simp only [envCons_zero, envCons_succ] at he h
-        rwa [he] at h, fun h ↦ ⟨_, mem_ran.mpr ⟨_, h⟩, rfl, h⟩⟩
-
 private theorem delta0_unbounded (A O : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     ρ A ⊆ ρ O ∧ ∀ γ ∈ ρ O, ∃ x ∈ ρ A, γ ∈ x) :=
   (PureDelta0.subset A O).and (.ball O (.bex (A + 1) (.mem 1 0)))
@@ -127,9 +119,9 @@ theorem pureFormula_destroys : PureFormula.{u} Destroys := by
         ((PureDelta0.pair_mem 2 0 4).imp ((PureDelta0.mem 1 0).imp
           ((pureDelta0_meets 7 5 3 2).imp (PureDelta0.pair_mem 1 0 6)))))))))).toPureFormula).ex
   have hc := ((delta0_unbounded.{u} 1 4).and (.bex 4 ((PureDelta0.ball 2 (.ball 6 (.bex 7
-    ((PureDelta0.pair_mem 0 1 6).and (.bex 3 (delta0_triple 5 1 3 0)))))).and
-      (.ball 5 (.ball 6 (.ball 7 (.ball 8 (.ball 4 ((delta0_triple 6 4 2 0).imp
-        ((delta0_triple 6 3 1 0).imp ((pureDelta0_meets 10 8 4 3).imp
+    ((PureDelta0.pair_mem 0 1 6).and (.bex 3 (Runs.delta0_tr 5 1 3 0)))))).and
+      (.ball 5 (.ball 6 (.ball 7 (.ball 8 (.ball 4 ((Runs.delta0_tr 6 4 2 0).imp
+        ((Runs.delta0_tr 6 3 1 0).imp ((pureDelta0_meets 10 8 4 3).imp
           (PureDelta0.pair_mem 2 1 9).not)))))))))) ).toPureFormula.ex.ex
   exact ((pureDelta0_countableTraces 2 0).toPureFormula.and
     ((pureFormula_isSouslinOrder 2 1).imp (hb.or hc))).of_iff fun _ _ _ _ ↦ Iff.rfl

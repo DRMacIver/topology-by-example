@@ -28,16 +28,8 @@ namespace TopologyByExample.Forcing.PsiCohen
 
 open PureDelta0 TransitiveModel
 
-private def SuccessorAt (T : Set ZFSet.{u}) (a b : ZFSet.{u}) : Prop :=
-  b.IsOrdinal ∧ ¬HasInjectionIn T b a ∧ ∀ i ∈ b, HasInjectionIn T i a
-
-private theorem successor_def (a b : ℕ) :
-    PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ SuccessorAt T (ρ a) (ρ b)) :=
-  (isOrdinal b).toPureFormula.and ((PureFormula.hasInjectionIn b a).not.and
-    (PureFormula.ball b (PureFormula.hasInjectionIn 0 (a + 1))))
-
 private theorem successor_iff {T : Set ZFSet.{u}} [TransitiveModel T]
-    {a b : ZFSet.{u}} (ha : a ∈ T) : SuccessorAt T a b ↔ b = cardSuccIn T a := by
+    {a b : ZFSet.{u}} (ha : a ∈ T) : PureFormula.AlephAt T a b ↔ b = cardSuccIn T a := by
   constructor
   · rintro ⟨ho, hno, hi⟩
     rcases ZFSet.IsOrdinal.mem_trichotomous ho (isOrdinal_cardSuccIn ha) with h | he | h
@@ -61,13 +53,13 @@ private theorem obstruction_def (w I : ℕ) :
         (bex (I + 3) ((mem 0 2).not.and (many_def (w + 4) 3 1 0)))).toPureFormula)))))
 
 private def Expanded (T : Set ZFSet.{u}) : Prop :=
-  ∃ w ∈ T, w = ZFSet.omega ∧ ∃ a ∈ T, SuccessorAt T w a ∧
-    ∃ b ∈ T, SuccessorAt T a b ∧ NoPartitionAt T w b
+  ∃ w ∈ T, w = ZFSet.omega ∧ ∃ a ∈ T, PureFormula.AlephAt T w a ∧
+    ∃ b ∈ T, PureFormula.AlephAt T a b ∧ NoPartitionAt T w b
 
 private theorem expanded_def : PureFormula (fun T : Set ZFSet.{u} ↦ fun _ ↦ Expanded T) :=
   PureFormula.ex ((isOmega 0).toPureFormula.and (PureFormula.ex
-    ((successor_def 1 0).and (PureFormula.ex
-      ((successor_def 1 0).and (obstruction_def 2 0))))))
+    ((PureFormula.alephAt 1 0).and (PureFormula.ex
+      ((PureFormula.alephAt 1 0).and (obstruction_def 2 0))))))
 
 private theorem expanded_iff (T : Set ZFSet.{u}) [TransitiveModel T] :
     Expanded T ↔ NoPartitionIn T := by

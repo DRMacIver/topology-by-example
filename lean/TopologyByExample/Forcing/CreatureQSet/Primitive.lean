@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.PartitionForcing.Width
 public import Mathlib.Computability.Primrec.Basic
 import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Primitive recursive functions in transitive models
@@ -137,12 +138,6 @@ private theorem exists_pairing : ∃ π ∈ V, ∀ a b c : ℕ,
     exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega a, zfNat_mem_omega b⟩, _, zfNat_mem_omega c,
       rfl, _, zfNat_mem_omega a, _, zfNat_mem_omega b, rfl, h⟩
 
-/-- Quantifying over the set of natural numbers. -/
-theorem exists_nat {P : ZFSet.{u} → Prop} :
-    (∃ x ∈ ZFSet.omega.{u}, P x) ↔ ∃ n : ℕ, P (zfNat n) :=
-  ⟨fun ⟨x, hx, h⟩ ↦ by obtain ⟨n, rfl⟩ := mem_omega_iff.mp hx; exact ⟨n, h⟩,
-    fun ⟨n, h⟩ ↦ ⟨_, zfNat_mem_omega n, h⟩⟩
-
 omit [TransitiveModel V] in
 /-- The pairs in the set representing a function. -/
 theorem Width.pair_iff {f : ℕ → ℕ} {φ : ZFSet.{u}} (h : Width V f φ) {n m : ℕ} :
@@ -164,12 +159,12 @@ theorem exists_width_of_primrec {f : ℕ → ℕ} (hf : Nat.Primrec f) :
   | left =>
     refine exists_width (R := fun n m ↦ ∃ b ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair m b) n ∈ π)
       (by zfdef) fun n m ↦ ?_
-    simp only [exists_nat, hpi]
+    simp only [exists_mem_omega, hpi]
     exact ⟨fun ⟨b, h⟩ ↦ by simp [h], fun h ↦ ⟨n.unpair.2, by simp [h]⟩⟩
   | right =>
     refine exists_width (R := fun n m ↦ ∃ b ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair b m) n ∈ π)
       (by zfdef) fun n m ↦ ?_
-    simp only [exists_nat, hpi]
+    simp only [exists_mem_omega, hpi]
     exact ⟨fun ⟨b, h⟩ ↦ by simp [h], fun h ↦ ⟨n.unpair.1, by simp [h]⟩⟩
   | pair _ _ hf hg =>
     obtain ⟨φ, hφ⟩ := hf
@@ -179,7 +174,7 @@ theorem exists_width_of_primrec {f : ℕ → ℕ} (hf : Nat.Primrec f) :
     refine exists_width (R := fun n m ↦ ∃ a ∈ ZFSet.omega.{u}, ∃ b ∈ ZFSet.omega.{u},
       ZFSet.pair n a ∈ φ ∧ ZFSet.pair n b ∈ γ ∧ ZFSet.pair (ZFSet.pair a b) m ∈ π)
       (by zfdef) fun n m ↦ ?_
-    simp only [exists_nat, hpi, Width.pair_iff hφ, Width.pair_iff hγ]
+    simp only [exists_mem_omega, hpi, Width.pair_iff hφ, Width.pair_iff hγ]
     grind
   | comp _ _ hf hg =>
     obtain ⟨φ, hφ⟩ := hf
@@ -188,7 +183,7 @@ theorem exists_width_of_primrec {f : ℕ → ℕ} (hf : Nat.Primrec f) :
     have := hγ.mem
     refine exists_width (R := fun n m ↦ ∃ a ∈ ZFSet.omega.{u}, ZFSet.pair n a ∈ γ ∧
       ZFSet.pair a m ∈ φ) (by zfdef) fun n m ↦ ?_
-    simp only [exists_nat, Width.pair_iff hφ, Width.pair_iff hγ]
+    simp only [exists_mem_omega, Width.pair_iff hφ, Width.pair_iff hγ]
     grind
   | @prec f g _ _ hf hg =>
     obtain ⟨φ, hφ⟩ := hf
@@ -199,7 +194,7 @@ theorem exists_width_of_primrec {f : ℕ → ℕ} (hf : Nat.Primrec f) :
       ZFSet.pair (ZFSet.pair y i) a ∈ π ∧ ZFSet.pair (ZFSet.pair z a) b ∈ π ∧ ZFSet.pair b j ∈ γ
     have hT (z y i j : ℕ) : T (zfNat z) (zfNat y) (zfNat i) (zfNat j) ↔
         j = g (Nat.pair z (Nat.pair y i)) := by
-      simp only [T, exists_nat, hpi, Width.pair_iff hγ]
+      simp only [T, exists_mem_omega, hpi, Width.pair_iff hγ]
       grind
     let F (z s : ZFSet.{u}) := ZFSet.IsFunc ZFSet.omega ZFSet.omega s ∧
       (∃ v ∈ ZFSet.omega.{u}, ZFSet.pair (zfNat 0) v ∈ s ∧ ZFSet.pair z v ∈ φ) ∧
@@ -235,7 +230,7 @@ theorem exists_width_of_primrec {f : ℕ → ℕ} (hf : Nat.Primrec f) :
     refine exists_width (R := fun n m ↦ ∃ z ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u},
       ZFSet.pair (ZFSet.pair z k) n ∈ π ∧ ∃ s ∈ V, F z s ∧ ZFSet.pair k m ∈ s)
       (by zfdef [hFd]) fun n m ↦ ?_
-    simp only [exists_nat, hpi]
+    simp only [exists_mem_omega, hpi]
     change _ ↔ m = r n.unpair.1 n.unpair.2
     constructor
     · rintro ⟨z, k, rfl, s, -, hs, hm⟩
@@ -258,7 +253,7 @@ theorem exists_graph_of_primrec {f : ℕ → ℕ → ℕ} (hf : Primrec₂ f) :
     ZFSet.pair z c ∈ γ) (by zfdef) (prod_mem hω hω) hω, fun a b c ↦ ?_⟩
   have key : (∃ z ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair (zfNat a) (zfNat b)) z ∈ π ∧
       ZFSet.pair z (zfNat c) ∈ γ) ↔ c = f a b := by
-    simp only [exists_nat, hpi, Width.pair_iff hγ]
+    simp only [exists_mem_omega, hpi, Width.pair_iff hγ]
     simp
   rw [← key, ZFSet.mem_pairSep]
   exact ⟨fun ⟨q, _, c', _, he, h⟩ ↦ by obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he; exact h,

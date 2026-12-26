@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.OstaszewskiModels.Ground
 public import TopologyByExample.Forcing.OstaszewskiModels.Guess
+public import TopologyByExample.Forcing.LindelofCones.Syntax
 import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import all TopologyByExample.Forcing.FillingAxiom.Consistent
 
@@ -157,11 +158,11 @@ private theorem guess_def (w W : ℕ) :
         (escapes_def (w + 5) 4 3 2 0 1))).toPureFormula))))
 
 private def Expanded (T : Set ZFSet.{u}) : Prop :=
-  ∃ o ∈ T, o = ZFSet.omega ∧ ∃ w ∈ T, SparseAgreementIn.AlephAt T o w ∧ GuessAt T o w
+  ∃ o ∈ T, o = ZFSet.omega ∧ ∃ w ∈ T, PureFormula.AlephAt T o w ∧ GuessAt T o w
 
 private theorem expanded_def : PureFormula (fun T : Set ZFSet.{u} ↦ fun _ ↦ Expanded T) :=
   PureFormula.ex ((PureDelta0.isOmega 0).toPureFormula.and (PureFormula.ex
-    ((SparseAgreementIn.aleph_def 1 0).and (guess_def 1 0))))
+    ((PureFormula.alephAt 1 0).and (guess_def 1 0))))
 
 private theorem guessAt_iff (M : Set ZFSet.{u}) [TransitiveModel M] :
     GuessAt M ZFSet.omega (aleph1In M) ↔ ExistsGuessIn M := by

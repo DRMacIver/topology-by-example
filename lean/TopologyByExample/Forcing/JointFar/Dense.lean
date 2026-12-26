@@ -81,7 +81,7 @@ theorem JointSetting.exists_catch (S : JointSetting V E Z k B) (hR : R ∈ E)
     exact (mem_ctbl S.jproms_mem).mpr ⟨singleton_mem h, fun x hx ↦
       ZFSet.mem_singleton.mp hx ▸ hGp, isCountableIn_singleton h⟩
   obtain ⟨hp', hle'⟩ := S.extend hp hβ hpβ (M := ∅) ((mem_ctbl S.marks_mem).mpr
-    ⟨empty_mem V, ZFSet.empty_subset _, empty_countable⟩) hs
+    ⟨empty_mem V, ZFSet.empty_subset _, isCountableIn_empty⟩) hs
       fun _ h ↦ (ZFSet.notMem_empty _ h).elim
   obtain ⟨q, hq, hqp⟩ := hd _ hp'
   have hqp' := S.jle_trans hp hp' hqp hle'

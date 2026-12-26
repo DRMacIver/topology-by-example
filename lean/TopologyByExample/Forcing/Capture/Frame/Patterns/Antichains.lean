@@ -41,7 +41,7 @@ theorem eventually_below (hG : IsGeneric P G) {R : ZFSet.{u} → Prop}
     ∃ p ∈ G, ∀ a ∈ P.P, P.Le a p → R a := by
   have hP := P.P_mem
   have hd : Definable1 V (fun p ↦ ¬ R p ∨ ∀ a ∈ P.P, P.Le a p → R a) := by
-    zfdef [hR, le_def P]
+    zfdef [hR, definable_le P]
   obtain ⟨p, hp, h, -⟩ := hG.meets_definable_denseBelow hG.one_mem hd (by
     intro q hq _
     by_cases h : ∀ a ∈ P.P, P.Le a q → R a
@@ -72,7 +72,7 @@ private theorem seal_generic {hD : D ∈ V} (hG : IsGeneric (prep hD) G)
   have hd : Definable1 V (fun q ↦ ∃ B ∈ ctbl V (ZFSet.prod (assignments V D) Z),
       ∀ b ∈ (prep hD).P, (prep hD).Le b q → ∀ t ∈ b, ∀ z ∈ Z,
         F b (ZFSet.pair t z) → ZFSet.pair t z ∈ B) := by
-    zfdef [hF, le_def (prep hD)]
+    zfdef [hF, definable_le (prep hD)]
   obtain ⟨q, hq, ⟨B, hB, h⟩, -⟩ := hG.meets_definable_denseBelow hp hd
     (fun r hr hl ↦ seal_readings hr hZ hi hc hF (fun a ha h ↦ hs' a ha (h.trans hl)) hm)
   refine ⟨B, hB, ?_⟩

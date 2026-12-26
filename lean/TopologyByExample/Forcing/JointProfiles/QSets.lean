@@ -16,6 +16,7 @@ import TopologyByExample.Forcing.PartitionTight.Wide
 import TopologyByExample.Forcing.Universe.Borel
 import all TopologyByExample.Forcing.BoundedQSet.SouslinFree
 import all TopologyByExample.Forcing.PartitionQSet.Realised
+import TopologyByExample.Forcing.BoundedQSet.Realised
 
 /-!
 # Uncountable `Q`-sets with small dominating number and their profiles
@@ -189,7 +190,7 @@ theorem exists_qSet_partition :
       (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) := by
     cases sh
     · obtain ⟨b', hb', hb0⟩ := PartitionQSet.exists_constant M
-      have hT := PartitionQSet.isBackdrop_spec D hb'
+      have hT := isBackdrop_spec D hb'
       exact ⟨_, hT, supplies_task_slalom D hb', PartitionQSet.supplies_codes_preservesLines D hb'
         L.params hb0, fun G hG ↦ iff_of_false Bool.false_ne_true (not_not_intro
           (existsSouslinTree_of_stages hM (PartitionQSet.allPic_withCodes D hb hT)

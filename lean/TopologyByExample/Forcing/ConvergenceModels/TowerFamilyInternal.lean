@@ -30,6 +30,7 @@ universe u
 namespace TopologyByExample.Forcing.TowerFamily
 
 open TransitiveModel
+open MillerBridge (R U)
 
 /-- Only boundedly many natural numbers belong to both `a` and `b`. -/
 @[expose] def AlmostDisjoint (a b : ZFSet.{u}) : Prop :=
@@ -53,9 +54,6 @@ structure IsTowerFamilyIn (M : Set ZFSet.{u}) (A B : ZFSet.{u}) : Prop where
 section Universe
 
 open UniverseCode Set Filter Cardinal
-
-private abbrev U := (univ : Set ZFSet.{0})
-private abbrev R := nat.pow
 
 private theorem almostSubset_iff {A B : Set ℕ} :
     Forcing.AlmostSubset (R.enc A) (R.enc B) ↔ A ⊆* B := by

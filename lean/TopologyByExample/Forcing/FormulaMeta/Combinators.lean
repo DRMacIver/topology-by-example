@@ -44,11 +44,6 @@ open TransitiveModel TreePoset CaptureFormula
 
 /-! ### Bridges between definability layers -/
 
-/-- Lift a `PureDelta0` predicate to `TreePoset.Uniform`. -/
-theorem pureDelta0_toUniform {P : (ℕ → ZFSet.{u}) → Prop} (h : PureDelta0 P) :
-    Uniform fun _ _ ρ ↦ P ρ :=
-  Uniform.bounded h
-
 /-- Lift a `PureFormula` predicate to `TreePoset.Uniform`. -/
 theorem pureFormula_toUniform {P : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
     (h : PureFormula P) : Uniform fun V _ ρ ↦ P V ρ := by
@@ -253,65 +248,11 @@ private theorem pair_mem_witness {p x y : ZFSet.{u}} (he : p = ZFSet.pair x y) :
     {x, y}, ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl),
     ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl)⟩
 
-/-- Bounded existential quantifier over ordered pairs `ZFSet.pair x y ∈ ρ r`. -/
-theorem d0_bex_pair (r : ℕ) {P : (ℕ → ZFSet.{u}) → Prop} (hP : PureDelta0 P) :
-    PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
-      ∃ x y, ZFSet.pair x y ∈ ρ r ∧ P (envCons y (envCons x ρ)) := by
-  have h := PureDelta0.bex r (PureDelta0.bex 0 (PureDelta0.bex 0
-    (PureDelta0.bex 2 (PureDelta0.bex 0
-      ((PureDelta0.isPair 2 0 4).and
-        (hP.reindex fun | 0 => 0 | 1 => 2 | n + 2 => n + 5))))))
-  refine h.of_iff fun ρ ↦ ?_
-  constructor
-  · rintro ⟨p, hp, u, -, x, -, v, -, y, -, heq, hp'⟩
-    refine ⟨x, y, heq ▸ hp, ?_⟩
-    have : (envCons y (envCons v (envCons x (envCons u (envCons p ρ)))) ∘
-        fun | 0 => 0 | 1 => 2 | n + 2 => n + 5) = envCons y (envCons x ρ) :=
-      funext fun i ↦ by rcases i with _ | _ | i <;> rfl
-    exact this ▸ hp'
-  · rintro ⟨x, y, hp, hp'⟩
-    obtain ⟨u, hu, hx, v, hv, hy⟩ := pair_mem_witness (p := ZFSet.pair x y) rfl
-    refine ⟨ZFSet.pair x y, hp, u, hu, x, hx, v, hv, y, hy, rfl, ?_⟩
-    have : (envCons y (envCons v (envCons x (envCons u (envCons (ZFSet.pair x y) ρ)))) ∘
-        fun | 0 => 0 | 1 => 2 | n + 2 => n + 5) = envCons y (envCons x ρ) :=
-      funext fun i ↦ by rcases i with _ | _ | i <;> rfl
-    exact this ▸ hp'
-
 /-- Bounded universal quantifier over ordered pairs `ZFSet.pair x y ∈ ρ r`. -/
 theorem d0_ball_pair (r : ℕ) {P : (ℕ → ZFSet.{u}) → Prop} (hP : PureDelta0 P) :
     PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
       ∀ x y, ZFSet.pair x y ∈ ρ r → P (envCons y (envCons x ρ)) :=
-  (d0_bex_pair r hP.not).not.of_iff fun _ ↦ by push Not; rfl
-
-/-- Bounded existential quantifier over ordered pairs `ZFSet.pair x y ∈ ρ r` for `PureFormula`. -/
-theorem pf_bex_pair (r : ℕ) {P : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
-    (hP : PureFormula P) :
-    PureFormula fun T ρ ↦ ∃ x y, ZFSet.pair x y ∈ ρ r ∧ P T (envCons y (envCons x ρ)) := by
-  have h := PureFormula.bex r (PureFormula.bex 0 (PureFormula.bex 0
-    (PureFormula.bex 2 (PureFormula.bex 0
-      ((PureDelta0.isPair 2 0 4).toPureFormula.and
-        (hP.reindex fun | 0 => 0 | 1 => 2 | n + 2 => n + 5))))))
-  refine h.of_iff fun T _ ρ _ ↦ ?_
-  constructor
-  · rintro ⟨p, hp, u, -, x, -, v, -, y, -, heq, hp'⟩
-    refine ⟨x, y, heq ▸ hp, ?_⟩
-    have : (envCons y (envCons v (envCons x (envCons u (envCons p ρ)))) ∘
-        fun | 0 => 0 | 1 => 2 | n + 2 => n + 5) = envCons y (envCons x ρ) :=
-      funext fun i ↦ by rcases i with _ | _ | i <;> rfl
-    exact this ▸ hp'
-  · rintro ⟨x, y, hp, hp'⟩
-    obtain ⟨u, hu, hx, v, hv, hy⟩ := pair_mem_witness (p := ZFSet.pair x y) rfl
-    refine ⟨ZFSet.pair x y, hp, u, hu, x, hx, v, hv, y, hy, rfl, ?_⟩
-    have : (envCons y (envCons v (envCons x (envCons u (envCons (ZFSet.pair x y) ρ)))) ∘
-        fun | 0 => 0 | 1 => 2 | n + 2 => n + 5) = envCons y (envCons x ρ) :=
-      funext fun i ↦ by rcases i with _ | _ | i <;> rfl
-    exact this ▸ hp'
-
-/-- Bounded universal quantifier over ordered pairs `ZFSet.pair x y ∈ ρ r` for `PureFormula`. -/
-theorem pf_ball_pair (r : ℕ) {P : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
-    (hP : PureFormula P) :
-    PureFormula fun T ρ ↦ ∀ x y, ZFSet.pair x y ∈ ρ r → P T (envCons y (envCons x ρ)) :=
-  (pf_bex_pair r hP.not).not.of_iff fun _ _ _ _ ↦ by push Not; rfl
+  (PureDelta0.bex_pair_mem r hP.not).not.of_iff fun _ ↦ by push Not; rfl
 
 /-- Bounded existential quantifier over ordered pairs in a `Term` for `Uniform`. -/
 theorem u_bex_pair {t : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
@@ -748,11 +689,5 @@ theorem u_chIn : Uniform.{u} fun V _ _ ↦ CHIn V := by
       HasInjectionIn V (powersetIn V ZFSet.omega) (aleph1In V) :=
     app₂ has_injection (term_powersetIn Term.omega) Term.aleph1
   exact h.of_iff fun _ _ _ _ ↦ Iff.rfl
-
-/-- `ForcingPoset.Le` is `Uniform` when specialized to a fixed poset `Q` on `V`,
-or `Definable2 V Q.Le` directly. -/
-theorem definable_poset_le {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V) :
-    Definable2 V Q.Le :=
-  definable_le Q
 
 end TopologyByExample.Forcing.FormulaMeta

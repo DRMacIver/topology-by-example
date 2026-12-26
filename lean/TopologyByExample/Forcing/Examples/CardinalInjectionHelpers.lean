@@ -647,16 +647,6 @@ theorem hasInjectionIn_cohenPoset_of_hasInjectionIn {I J : ZFSet.{u}}
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h1'
       exact (heInj.2 α hα α' hα' β hβ hαβ hα'β') ▸ hp1z
 
-/-- If `I ∈ M` is countable, then `(Add(ω, I)).P` is countable in `M`. -/
-theorem isCountableIn_cohenPoset_of_isCountableIn {I : ZFSet.{u}}
-    (hIM : I ∈ M) (hICnt : IsCountableIn M I) :
-    IsCountableIn M (cohenPoset M I hIM).P :=
-  hasInjectionIn_trans (cohenPoset M I hIM).P_mem
-    (cohenPoset M ZFSet.omega TransitiveModel.omega_mem).P_mem TransitiveModel.omega_mem
-    (hasInjectionIn_cohenPoset_of_hasInjectionIn hIM TransitiveModel.omega_mem hICnt)
-    (hasInjectionIn_cohenPoset_card TransitiveModel.omega_mem (isCardinalIn_alephNatIn 0)
-      (fun _ h => h))
-
 /-- Generic definable transfinite recursion with choice inside `M`: given an ordinal `κ ∈ M`,
 a nonempty target set `A ∈ M` (`a₀ ∈ A`), and a `Definable3 M` step predicate `Step α r y`,
 if every valid partial sequence `r : α → A` admits some `y ∈ A` with `Step α r y`, then there

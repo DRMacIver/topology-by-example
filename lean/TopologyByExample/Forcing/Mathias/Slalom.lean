@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Laver.AgreementThin
 public import TopologyByExample.Forcing.Laver.AgreementSlalomFinite
 public import TopologyByExample.Forcing.Laver.AgreementSlalomRequirement
 public import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
+import TopologyByExample.Forcing.Examples.HigherSouslinGCH
 
 /-!
 # Avoidance of slaloms after one Mathias step
@@ -129,7 +130,7 @@ theorem definable_decided (hτ : τ ∈ N) (hB : B ∈ N) (t k a : ℕ) :
       (fun _ h ↦ tail_mem (h 0) hB) h3).of_iff fun _ _ ↦ Iff.rfl
   exact (definable_subst (g := fun ρ ↦ snoc (ρ t) (ρ k))
     (PureDelta0.isSnoc (t + 1) (k + 1) 0).toDefinablePred
-    (fun _ h ↦ snoc_mem' (h t) (h k)) h2).of_iff fun _ _ ↦ Iff.rfl
+    (fun _ h ↦ extBin_mem (h t) (h k)) h2).of_iff fun _ _ ↦ Iff.rfl
 
 /-- All coordinates in the stem have bounded lists which can be decided by refinement. -/
 def Refinable (N : Set ZFSet.{u}) [TransitiveModel N] (τ w U : ZFSet.{u}) : Prop :=

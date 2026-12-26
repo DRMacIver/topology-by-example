@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Bridge.AgreementIn
 public import TopologyByExample.Forcing.Layer011
 public import TopologyByExample.Theorems.BoundedLocalization.RemainderSlaloms
+public import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Forcing.Layer007
 import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Theorems.OrdinalCardinalities
@@ -84,11 +85,12 @@ private theorem body_def' (o a W : ℕ) :
         (ball (W + 3) ((below_def (o + 4) 0 2).imp (catch_def (o + 4) 1 0))).toPureFormula))))
 
 private def Expanded' (T : Set ZFSet.{u}) : Prop :=
-  ∃ w ∈ T, w = ZFSet.omega ∧ ∃ a ∈ T, AlephAt T w a ∧ ∃ W ∈ T, FunsAt T w W ∧ BodyAt' T w a W
+  ∃ w ∈ T, w = ZFSet.omega ∧ ∃ a ∈ T, PureFormula.AlephAt T w a ∧ ∃ W ∈ T, FunsAt T w W ∧ BodyAt' T
+    w a W
 
 private theorem expanded_def' : PureFormula (fun T : Set ZFSet.{u} ↦ fun _ ↦ Expanded' T) :=
   PureFormula.ex ((isOmega 0).toPureFormula.and
-    (PureFormula.ex ((aleph_def 1 0).and (PureFormula.ex ((funs_def 2 0).and
+    (PureFormula.ex ((PureFormula.alephAt 1 0).and (PureFormula.ex ((funs_def 2 0).and
       (body_def' 2 1 0))))))
 
 private theorem body_iff' (M : Set ZFSet.{u}) [TransitiveModel M] :

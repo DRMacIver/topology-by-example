@@ -86,13 +86,9 @@ theorem exists_stage_filter (hlim : ∀ β ∈ I.L, insert β β ∈ I.L) {β : 
 
 end
 
-private theorem below_mem {N : Set ZFSet.{u}} [TransitiveModel N] {o H R : ZFSet.{u}} (ho : o ∈ N)
+theorem below_mem {N : Set ZFSet.{u}} [TransitiveModel N] {o H R : ZFSet.{u}} (ho : o ∈ N)
     (hH : H ∈ N) (hR : R ∈ N) :
     ZFSet.sep (fun a ↦ ∃ ξ ∈ H, ZFSet.pair ξ a ∈ R) o ∈ N :=
-  sep_mem_of_definable (by zfdef) ho
-
-private theorem section_mem {N : Set ZFSet.{u}} [TransitiveModel N] {o E γ : ZFSet.{u}} (ho : o ∈ N)
-    (hE : E ∈ N) (hγ : γ ∈ N) : ZFSet.sep (fun ξ ↦ ZFSet.pair γ ξ ∈ E) o ∈ N :=
   sep_mem_of_definable (by zfdef) ho
 
 namespace IsMixed
@@ -295,7 +291,7 @@ theorem exists_filter {Q : ForcingPoset (M.extend _ hG).carrier}
           hA.trans _ hr _ (ret_mem h0) _ ha ((pair_mem_pad h0).mp h1).2.2 ((hpad ha).mp hξa).2,
           hA.trans _ hr _ (ret_mem h0) _ hb ((pair_mem_pad h0).mp h2).2.2 ((hpad hb).mp hηb).2⟩)
     fun γ hγ ↦ by
-      obtain ⟨η, hη, hηE⟩ := hHm _ (section_mem (hsK h1) hEK (hsK (trans h1 hγ))) fun ξ hξ ↦ by
+      obtain ⟨η, hη, hηE⟩ := hHm _ (Frame.row_mem (hsK h1) hEK (hsK (trans h1 hγ))) fun ξ hξ ↦ by
         obtain ⟨η, hη, h1, h2⟩ := hEd γ hγ _ (ret_mem (a := ξ) h0)
         exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, h1⟩, hoW hη, (pair_mem_pad h0).mpr
           ⟨hoW hη, hξ, by rwa [ret_of_mem hη]⟩⟩

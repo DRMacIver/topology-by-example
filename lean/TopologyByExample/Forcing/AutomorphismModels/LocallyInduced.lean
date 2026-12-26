@@ -36,6 +36,7 @@ open Set
 namespace TopologyByExample.TrivialGluing
 
 open OpenProblems.Solutions.OcaTrivial Forcing Forcing.TransitiveModel Forcing.FilterMiller
+open TopologyByExample.TrivialAutomorphisms (finite_iff st_mem_pow st_rd)
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {F : ZFSet.{u}}
 
@@ -55,20 +56,6 @@ subsets of densely many infinite sets. -/
     (∀ l, {j | (l, j) ∈ g}.Finite) ∧ ∀ d, Real W d → d ⊆ b →
       image g d =* mapOf (TrivialAutomorphisms.below W Φ) d
 
-/-- Reading a subset of `ω` and representing the result gives it back. -/
-theorem st_rd {x : ZFSet.{u}} (hx : x ⊆ ZFSet.omega) : st (rd ℕ x) = x := by
-  ext y
-  rw [mem_st]
-  constructor
-  · rintro ⟨a, ha, rfl⟩
-    exact ha
-  · intro hy
-    have h := en_de (α := ℕ) (hx hy)
-    exact ⟨de ℕ y, by rwa [rd, mem_ofPred_eq, h], h.symm⟩
-
-private theorem st_mem {c : Set ℕ} (hc : Real N c) : st c ∈ powersetIn N ZFSet.omega :=
-  (mem_powersetIn omega_mem).mpr ⟨hc, st_subset c⟩
-
 private theorem eventually_iff {P : ZFSet.{u} → Prop} :
     (∃ k ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, k ∈ n → P n) ↔ {n : ℕ | ¬ P (zfNat n)}.Finite := by
   constructor
@@ -82,14 +69,6 @@ private theorem eventually_iff {P : ZFSet.{u} → Prop} :
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
     exact by_contra fun h1 ↦ ((zfNat_mem_zfNat_iff b n).mp hbn).not_ge (hb h1)
 
-private theorem eventually_iff_almostEq {P : ZFSet.{u} → Prop} {A B : Set ℕ}
-    (h : ∀ n, P (zfNat n) ↔ (n ∈ A ↔ n ∈ B)) :
-    (∃ k ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, k ∈ n → P n) ↔ A =* B := by
-  rw [eventually_iff, AlmostEq]
-  refine Iff.of_eq (congrArg Set.Finite (Set.ext fun n ↦ ?_))
-  rw [mem_ofPred_eq, h, mem_symmDiff]
-  tauto
-
 private theorem zfNat_mem_iff {x : ZFSet.{u}} {n : ℕ} : zfNat n ∈ x ↔ n ∈ rd ℕ x := Iff.rfl
 
 section Function
@@ -99,7 +78,7 @@ variable (hF : ZFSet.IsFunc (powersetIn N ZFSet.omega) (powersetIn N ZFSet.omega
 include hF
 
 private theorem pair_mem {c : Set ℕ} (hc : Real N c) : ZFSet.pair (st c) (apply F (st c)) ∈ F :=
-  pair_apply_mem (isFunction_of_isFunc hF) ((dom_eq_of_isFunc hF).symm ▸ st_mem hc)
+  pair_apply_mem (isFunction_of_isFunc hF) ((dom_eq_of_isFunc hF).symm ▸ st_mem_pow hc)
 
 private theorem rd_eq_mapOf {x y : ZFSet.{u}} (hx : x ⊆ ZFSet.omega) (h : ZFSet.pair x y ∈ F) :
     rd ℕ y = mapOf F (rd ℕ x) := by
@@ -107,7 +86,7 @@ private theorem rd_eq_mapOf {x y : ZFSet.{u}} (hx : x ⊆ ZFSet.omega) (h : ZFSe
 
 private theorem apply_mem {c : Set ℕ} (hc : Real N c) :
     apply F (st c) ∈ powersetIn N ZFSet.omega :=
-  apply_mem_codomain hF (st_mem hc)
+  apply_mem_codomain hF (st_mem_pow hc)
 
 private theorem real_mapOf {c : Set ℕ} (hc : Real N c) : Real N (mapOf F c) :=
   real_rd ((mem_powersetIn omega_mem).mp (apply_mem hF hc)).1
@@ -147,7 +126,7 @@ private theorem exists_family (hFN : F ∈ N) : ∃ W ∈ N, ∀ X : Set (ℕ ×
   · rintro ⟨x, hx, rfl⟩
     obtain ⟨hx, h4, h5⟩ := ZFSet.mem_sep.mp hx
     refine ⟨real_rd ((mem_powersetIn omega_mem).mp hx).1, h4, fun c hc hcX ↦ hfin.mp ?_⟩
-    have h6 := h5 _ (st_mem hc) _ (apply_mem hF hc) (pair_mem hF hc)
+    have h6 := h5 _ (st_mem_pow hc) _ (apply_mem hF hc) (pair_mem hF hc)
     simp only [rd_st] at h6
     exact h6 hcX
   · rintro ⟨hX, h4, h5⟩
@@ -177,19 +156,19 @@ theorem mapOf_spec (hF : ZFSet.IsFunc (powersetIn N ZFSet.omega) (powersetIn N Z
     exact not_not
   refine ⟨fun A hA ↦ real_mapOf hF hA, fun A hA B hB ↦ ?_, fun A hA ↦ ?_, fun E hE ↦ ?_⟩
   · have hAB : Real N (A ∩ B) := STerm.real (.inter (.const hA) (.const hB))
-    refine (eventually_iff_almostEq fun n ↦ Iff.rfl).mp ((hL1 _ (st_mem hA) _ (st_mem hB) _
-      (st_mem hAB) _ (apply_mem hF hA) _ (apply_mem hF hB) _ (apply_mem hF hAB) (pair_mem hF hA)
+    refine (finite_iff fun n ↦ Iff.rfl).mp ((hL1 _ (st_mem_pow hA) _ (st_mem_pow hB) _
+      (st_mem_pow hAB) _ (apply_mem hF hA) _ (apply_mem hF hB) _ (apply_mem hF hAB) (pair_mem hF hA)
       (pair_mem hF hB) (pair_mem hF hAB)).2 fun n hn ↦ ?_)
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
     simp only [hr, mem_inter_iff]
-  · have h1 := hL3 _ (st_mem hA) _ (apply_mem hF hA) (pair_mem hF hA)
+  · have h1 := hL3 _ (st_mem_pow hA) _ (apply_mem hF hA) (pair_mem hF hA)
     rw [hfin, hfin, rd_st] at h1
     exact h1.symm
-  · obtain ⟨x, hx, x', -, hxx, h1⟩ := hL4 _ (st_mem hE)
+  · obtain ⟨x, hx, x', -, hxx, h1⟩ := hL4 _ (st_mem_pow hE)
     have hx' := (mem_powersetIn omega_mem).mp hx
     refine ⟨rd ℕ x, real_rd hx'.1, ?_⟩
     rw [← rd_eq_mapOf hF hx'.2 hxx]
-    exact (eventually_iff_almostEq fun n ↦ by rw [hr]; rfl).mp h1
+    exact (finite_iff fun n ↦ by rw [hr]; rfl).mp h1
 
 /-- **Locally induced automorphisms are induced.** Let the function `F` in `N` lift an automorphism
 of the sets of natural numbers in `N` modulo finite sets. Suppose that for each infinite set
@@ -231,7 +210,7 @@ theorem exists_inducesMap (hFN : F ∈ N)
   · obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
     exact eventually_iff.mpr (by simpa only [hGm, not_not] using hHf m)
   · have hx' := (mem_powersetIn omega_mem).mp hx
-    refine (eventually_iff_almostEq (A := image H (rd ℕ x)) (B := rd ℕ x') fun n ↦
+    refine (finite_iff (A := image H (rd ℕ x)) (B := rd ℕ x') fun n ↦
       iff_congr ⟨?_, ?_⟩ Iff.rfl).mpr ?_
     · rintro ⟨m, hm, h1⟩
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp (hx'.2 hm)

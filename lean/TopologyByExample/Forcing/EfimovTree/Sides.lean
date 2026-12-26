@@ -34,6 +34,7 @@ universe u
 namespace TopologyByExample.Forcing.EfimovTree
 
 open TransitiveModel IndependentSplitting Runs
+open Filling (pairSep_subset)
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {O I C C' s s' r r' a b c d n m : ZFSet.{u}}
 
@@ -183,11 +184,6 @@ theorem definable_levelAt (hI : I ∈ N) (hC : C ∈ N) (hs : s ∈ N) :
   unfold LevelAt Sep Tr
   tvdef
 
-theorem pairSep_subset {P : ZFSet.{u} → ZFSet.{u} → Prop} {A B : ZFSet.{u}} :
-    ZFSet.pairSep P A B ⊆ ZFSet.prod A B := fun z hz ↦ by
-  obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-  exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-
 /-- The sides along a branch form a set of the model. -/
 theorem exists_isSides (hIN : I ∈ N) (hs : s ∈ N) (hr : r ∈ N) :
     ∃ C ∈ N, C ⊆ ZFSet.prod (aleph1In N) (aleph1In N) ∧ IsSides (aleph1In N) I s r C := by
@@ -247,6 +243,5 @@ theorem exists_isSides (hIN : I ∈ N) (hs : s ∈ N) (hr : r ∈ N) :
     and_congr (hq c hc) ?_
   exact forall₂_congr fun m _ ↦ forall₂_congr fun c' hc' ↦ imp_congr_right fun _ ↦
     not_congr (hq c' hc')
-
 
 end TopologyByExample.Forcing.EfimovTree

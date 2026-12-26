@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Steps.Wide.FamilyRequest
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Task
 public import TopologyByExample.Forcing.Capture.Steps.Fan.Reals
+import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
 # Cardinal consequences of the ordinary requests
@@ -48,7 +49,7 @@ theorem not_bounding (h : FanRuns V W R) : ¬ BoundingNumberEqAleph1In W := by
   rintro ⟨A, hA, ha, hsub, hu⟩
   have hs : ∀ x ∈ A, x ⊆ speeds := fun _ h ↦ (mem_omegaFunsIn.mp (hsub h)).2.1
   obtain ⟨N, hn, F, -, G, hg, he⟩ := h.appears_family speeds_mem
-    (small_countable speeds_mem speeds_countable) hA hs ha
+    (small_of_countable speeds_mem speeds_countable) hA hs ha
   obtain ⟨g, hG, hd⟩ := F.addsDominating G hg
   obtain ⟨hm, hf⟩ := mem_omegaFunsIn.mp hG
   obtain ⟨x, hx, he'⟩ := hu _ (mem_omegaFunsIn.mpr ⟨he hm, hf⟩)

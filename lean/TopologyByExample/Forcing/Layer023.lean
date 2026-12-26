@@ -115,7 +115,7 @@ theorem hasInjectionIn_funsIn_omega_alephNat_of_ch (hCH : CHIn M) (n : ℕ) :
     exact hasInjectionIn_funsIn_omega_cardSucc (alephNatIn_mem (n + 1))
       (isCardinalIn_alephNatIn (n + 1)) (omega_subset_alephNatIn (n + 1)) ih
 
-private theorem definable2_rangeMap : Definable2 M (fun f S => S = ran f) := by
+theorem definable2_rangeMap : Definable2 M (fun f S => S = ran f) := by
   have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       (∀ z ∈ ρ 1, z ∈ ran (ρ 0)) ∧ (∀ z ∈ ran (ρ 0), z ∈ ρ 1)) :=
     (PureDelta0.ball 1 (PureDelta0.mem_ran 0 1)).and

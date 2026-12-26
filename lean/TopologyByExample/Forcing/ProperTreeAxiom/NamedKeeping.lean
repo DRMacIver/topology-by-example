@@ -13,6 +13,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import all TopologyByExample.Forcing.Examples.PFAModelCore
 import all TopologyByExample.Forcing.Iteration.MixName
 import all TopologyByExample.Forcing.QSetIteration.Truth
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # Names for posets with a property
@@ -99,7 +100,7 @@ theorem exists_forcedPosetData_keeping {φ : ZFFormula} {W : ZFSet.{u}} (hW : W 
     have hp : IsProperIn (M.extend P hG).carrier
         (mkForcingPosetOfRaw Q.P_mem Q.le_mem Q.one_mem hraw) := by
       rwa [show mkForcingPosetOfRaw Q.P_mem Q.le_mem Q.one_mem hraw = Q from
-        forcingPoset_ext rfl rfl rfl]
+        ForcingPoset.ext_fields rfl rfl rfl]
     rw [hv hG]
     exact ⟨Q.P, Q.P_mem, Q.le, Q.le_mem, Q.one, Q.one_mem,
       (realize_isProperPosetF (M := (M.extend P hG).carrier) (iP := 0) (ile := 1) (ione := 2)
@@ -121,7 +122,7 @@ theorem exists_forcedPosetData_keeping {φ : ZFFormula} {W : ZFSet.{u}} (hW : W 
   have e₃ : (Q.eval hG).one = val G o := by rw [Q.eval_one, hQ₃]; rfl
   refine ⟨?_, (keeps_of_forcesAt (Q.eval hG) (hWG hG) e₁ e₂ e₃).mp ?_⟩
   · convert hp using 1
-    exact forcingPoset_ext e₁ e₂ e₃
+    exact ForcingPoset.ext_fields e₁ e₂ e₃
   · have h := (ho G hG).2
     have e₄ : val G (check P.one W) = W := val_check hG.one_mem _
     change ForcesAt φ _ _ _ _ (val G (check P.one W)) (val G ∅) at h

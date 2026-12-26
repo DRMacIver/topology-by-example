@@ -73,7 +73,7 @@ private theorem exists_seq (m : ℕ) (F : Finset ℕ) : ∃ t ∈ rndBinSeqs.{u}
         rcases Nat.lt_succ_iff_lt_or_eq.mp h1 with h1 | rfl
         exacts [.inr ⟨h1, h2⟩, .inl ⟨rfl, h2⟩]
 
-private theorem eq_of_mem_two {y : ZFSet.{u}} (h : y ∈ zfNat.{u} 2) :
+theorem eq_of_mem_two {y : ZFSet.{u}} (h : y ∈ zfNat.{u} 2) :
     y = zfNat 0 ∨ y = zfNat 1 := by
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2) h)
   have hn : n < 2 := zfNat_mem_iff.mp h

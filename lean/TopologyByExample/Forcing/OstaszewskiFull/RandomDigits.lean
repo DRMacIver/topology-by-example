@@ -83,7 +83,7 @@ theorem one_mem_rndReal_iff (hκ : κ ∈ M.carrier) (hωκ : ZFSet.omega ⊆ κ
     obtain ⟨-, e, he, T, hT, rfl, j, hj, hjx, hb | hb⟩ := ZFSet.mem_sep.mp hpD
     · exact ZFSet.mem_sep.mpr ⟨hxW, _, (mem_genericSet hGW.subset).mpr hpG, e, he, T, hT, rfl, j,
         hj, hjx, hb⟩
-    · exact (zfNat_zero_ne_one ((isFunction_of_isFunc hrf).2 _ _ _
+    · exact (zfNat_zero_ne_zfNat_one ((isFunction_of_isFunc hrf).2 _ _ _
         (h0 e T j n x (hQ hpG) hj hn hx hjx hb) h)).elim
   · intro h
     obtain ⟨-, p, hp, e, -, T, -, rfl, j, hj, hjx, hb⟩ := ZFSet.mem_sep.mp h

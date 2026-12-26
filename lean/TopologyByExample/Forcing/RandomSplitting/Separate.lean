@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.RandomSplitting.Coding
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
@@ -31,20 +30,10 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel CccPrecaliber
+open TopologyByExample.Forcing (b3_finSubset_omega_bounded)
 
 variable {V N N' : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel N] [TransitiveModel N']
   {x i B s v a E ξ η σ : ZFSet.{u}} {H : Set ZFSet.{u}}
-
-/-- A finite set of numbers has an upper bound. -/
-theorem exists_bound_fin (ha : a ∈ b3FinSubsetsIn V ZFSet.omega) :
-    ∃ m ∈ ZFSet.omega.{u}, ∀ k ∈ a, k ∈ m := by
-  have hw := omega_mem (M := V)
-  have hf : {n : ℕ | zfNat.{u} n ∈ a}.Finite :=
-    (finite_of_mem_fin hw ha).preimage zfNat_injective.injOn
-  obtain ⟨n, hn⟩ := hf.bddAbove
-  refine ⟨_, zfNat_mem_omega (n + 1), fun k hk ↦ ?_⟩
-  obtain ⟨k, rfl⟩ := mem_omega_iff.mp (fin_subset hw ha hk)
-  exact zfNat_mem_iff.mpr (Nat.lt_succ_of_le (hn hk))
 
 /-- The parameters of the coding: `s` lists the conditions. -/
 structure IsCodingList (V : Set ZFSet.{u}) [TransitiveModel V] (s : ZFSet.{u}) : Prop where
@@ -192,7 +181,7 @@ theorem exists_separating (h : Avoid.Codes V x i B) (hN : V ⊆ N) (hv : v ∈ N
             obtain ⟨rfl, rfl⟩ := hs.unique h1 h3
             exact ⟨fun _ h ↦ h, fun y hy ↦ (hDm y).mpr (.inr hy), fun _ h h' ↦ (h' h).elim⟩
         exact ⟨σ, hσ, h5, h4, a, ha, D, hD, h3, (hDm ξ).mpr (.inl rfl)⟩
-    obtain ⟨m, hm, hb⟩ := exists_bound_fin ha
+    obtain ⟨m, hm, hb⟩ := b3_finSubset_omega_bounded ha
     obtain ⟨k, -, hmk, hkY, hkB⟩ := ho m hm
     obtain ⟨-, τ, hτ, hτo, b, hb', D, hD', h2, hkb⟩ := ZFSet.mem_sep.mp hkY
     obtain ⟨θ, hθ, h3, h4⟩ := hX.directed σ hσ τ ((hXH τ).mp hτ)

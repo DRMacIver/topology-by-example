@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.IndependentSplitting.Internal
 public import TopologyByExample.Forcing.Internal.Club
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # The covering property inside a transitive model
@@ -30,6 +31,7 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel CccPrecaliber
+open TopologyByExample.Forcing (mem_aleph1In_trans)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -195,14 +197,14 @@ theorem StationaryCoveringIn.exists_tail (hc : StationaryCoveringIn M e h)
     fun W hW hβW ↦ ?_⟩
   · rcases ZFSet.mem_union.mp hx with hx | hx
     · obtain ⟨h3, h4⟩ := hTS x hx
-      exact ZFSet.mem_sep.mpr ⟨h3, mem_trans_aleph1 (hS.1 h3) hαγ h4⟩
+      exact ZFSet.mem_sep.mpr ⟨h3, mem_aleph1In_trans (hS.1 h3) hαγ h4⟩
     · obtain ⟨hx, hxγ⟩ := ZFSet.mem_sep.mp hx
       have hxS := (hGG x hx).1
       refine ZFSet.mem_sep.mpr ⟨hxS, ?_⟩
       rcases lt_trichotomy_aleph1 (hS.1 hxS) hγ1 with h | h | h
       · exact (hxγ h).elim
       · exact h ▸ hαγ
-      · exact mem_trans_aleph1 (hS.1 hxS) hαγ h
+      · exact mem_aleph1In_trans (hS.1 hxS) hαγ h
   rcases coversBy_apply hTc hW hβW with ⟨η, hη, hηW⟩ | ⟨ζ, hζ, hh⟩
   · rcases coversBy_apply ((covIn_iff hi hO (fin_subset hO hG') (fin_subset hO hF hη)).mp
       (hGc η hη)) hW hηW with ⟨ζ, hζ, hζW⟩ | ⟨ζ, hζ, hh⟩
