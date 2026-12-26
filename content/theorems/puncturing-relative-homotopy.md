@@ -43,4 +43,4 @@ The empty set gives free homotopy classes. Taking a singleton zero
 set gives based classes. For a [homotopically unstable point](unstable-point-localization.md)
 of a metric space the hypothesis holds for
 [Menger sources](unstable-point-menger-cylinder.md) and for
-[sources mapping properly to spaces with property $C$](unstable-point-proper-cylinder.md).
+[sources mapping properly to normal paracompact spaces with property $C$](unstable-point-proper-cylinder.md).

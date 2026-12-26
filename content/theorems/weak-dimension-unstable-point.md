@@ -17,8 +17,8 @@ and missing $a$ at every positive time.
 
 ## Proof
 
-The metric space $K$ is normal and paracompact. Thus it
-[admits compatible indices](weak-dimension-proper-indices.md).
+The metric space $K$ is normal and paracompact. The given proper
+map therefore [supplies compatible indices](weak-dimension-proper-indices.md).
 If $a$ is homotopically unstable then it is
 [unstable in $K$](unstable-point-local-invariance.md). Apply
 [instantaneous avoidance](compatible-instantaneous-avoidance.md) to

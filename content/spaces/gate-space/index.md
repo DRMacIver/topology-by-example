@@ -45,8 +45,8 @@ All points of radius zero give one **apex** $o$. On the **trunk**
 $h=1$ only the radius remains. On the lower face $h=0$ at positive
 radius the labels disappear but $b$ is retained. The **tip** over
 $b$ is the point of that face with the largest allowed radius
-$1/(1+x_0)$. At any fixed positive radius only finitely many labels
-can be active.
+$1/(1+x_0)$. At intermediate heights and a fixed positive
+radius only finitely many labels can be active.
 
 Decreasing radius [contracts the space](contractible.md) to the apex.
 Every neighbourhood of $o$ supports a

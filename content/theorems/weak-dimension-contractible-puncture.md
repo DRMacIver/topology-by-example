@@ -16,8 +16,8 @@ then $P$ is contractible.
 
 ## Proof
 
-As a metric space $P$ is normal and paracompact, so it
-[admits compatible indices](weak-dimension-proper-indices.md).
+As a metric space $P$ is normal and paracompact. The given proper
+map therefore [supplies compatible indices](weak-dimension-proper-indices.md).
 Consequently inclusion induces a [bijection](compatible-cylinder-avoidance.md)
 $[P,P]\to[P,X]$ of free homotopy classes. Since $X$ is contractible,
 the identity of $P$ and a constant map have the same image. They are

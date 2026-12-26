@@ -11,7 +11,7 @@ lean: TopologyByExample.Dendroids.twoBranches_retraction
 Suppose a metric space $X$ has at least two points and for every
 $\delta>0$ admits a retraction onto a finite tree such that points
 in the same fibre are less than $\delta$ apart. For every
-$\varepsilon>0$ there is a continuous idempotent $f:X\to X$ moving
+$\varepsilon>0$ there is a nullhomotopic continuous idempotent $f:X\to X$ moving
 every point by less than $\varepsilon$ such that every point of
 $f(X)$ admits [two branches](two-branches-fixed-point.md) in $X$.
 
@@ -27,4 +27,5 @@ the choice of $\delta$.
 each point less than $\varepsilon/2$. Each value of $s$ lies in
 the interior of an arc of the tree, so the two branches of that
 arc also lie in $X$. The composite $sr$ has the desired distance
-bound and fixes its image. $\blacksquare$
+bound and fixes its image. It factors through the finite tree,
+which [contracts](no-circle-contraction.md), so it is nullhomotopic. $\blacksquare$
