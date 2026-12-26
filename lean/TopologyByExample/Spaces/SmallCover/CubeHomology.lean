@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.CubeSpace
-public import TopologyByExample.OpenProblems.Resolved.HomologySwap
+public import TopologyByExample.Spaces.SmallCover.CubeSpace
+public import TopologyByExample.Theorems.HomologySwap
 
 /-!
 # Isotypic rational homology of the cubical space of a graph
@@ -27,7 +27,7 @@ of Deklan Webster.
 
 open Set Topology CategoryTheory
 
-namespace TopologyByExample.OpenProblems.Resolved.CubeManifold
+namespace TopologyByExample.CubeManifold
 
 section Maps
 
@@ -384,4 +384,4 @@ theorem vanish_of_subsingleton (hT : T.Subsingleton) {n : ℕ} (hn : 1 ≤ n) :
   have := contractible_singularHomology_subsingleton (X := Cubes adj T) ℚ hn
   exact Subsingleton.elim _ _
 
-end TopologyByExample.OpenProblems.Resolved.CubeManifold
+end TopologyByExample.CubeManifold

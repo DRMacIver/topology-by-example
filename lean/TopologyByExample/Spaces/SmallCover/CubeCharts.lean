@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.CubeQuotient
+public import TopologyByExample.Spaces.SmallCover.CubeQuotient
 public import TopologyByExample.Theorems.EuclideanCharts
 import all TopologyByExample.Theorems.EuclideanCharts
 import TopologyByExample.Theorems.PiCharts
@@ -27,7 +27,7 @@ of Deklan Webster.
 
 open Set Topology
 
-namespace TopologyByExample.OpenProblems.Resolved.CubeManifold
+namespace TopologyByExample.CubeManifold
 
 variable {V : Type} (adj : V → V → Prop)
 
@@ -368,4 +368,4 @@ theorem base_manifold [Finite V] {G : Subgroup (V → ℤˣ)} (hf : Free adj G) 
 
 end Charts
 
-end TopologyByExample.OpenProblems.Resolved.CubeManifold
+end TopologyByExample.CubeManifold

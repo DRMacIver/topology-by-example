@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.CubeHomology
+public import TopologyByExample.Spaces.SmallCover.CubeHomology
 
 /-!
 # Isotypic parts of the homology of the cubical space
@@ -23,7 +23,7 @@ of Deklan Webster.
 
 open Set Topology
 
-namespace TopologyByExample.OpenProblems.Resolved.CubeManifold
+namespace TopologyByExample.CubeManifold
 
 variable {V : Type} {adj : V → V → Prop} {S T : Set V} [DecidableEq V] {n : ℕ}
 
@@ -410,4 +410,4 @@ theorem equiv_of_reduce (S T₀ : Finset V) (l : List (V × Option V)) :
 
 end Check
 
-end TopologyByExample.OpenProblems.Resolved.CubeManifold
+end TopologyByExample.CubeManifold

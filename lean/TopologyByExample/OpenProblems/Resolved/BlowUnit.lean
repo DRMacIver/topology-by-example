@@ -12,7 +12,7 @@ import TopologyByExample.Spaces.CWPowerParity
 import all TopologyByExample.Spaces.CWPowerParity
 public import TopologyByExample.Spaces.CWManifoldBase
 public import TopologyByExample.Theorems.Consolidated.LefschetzPart02
-public import TopologyByExample.OpenProblems.Resolved.OddLefschetz
+public import TopologyByExample.Theorems.OddLefschetz
 import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 
 /-!

@@ -5,8 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.CubeCharts
-public import TopologyByExample.OpenProblems.Resolved.CubeCore
+public import TopologyByExample.Spaces.SmallCover.CubeCharts
+public import TopologyByExample.Spaces.SmallCover.CubeCore
+import TopologyByExample.Spaces.SmallCover.CharacterSupports
+import TopologyByExample.Spaces.SmallCover.CliqueTest
 
 /-!
 # The join of two pentagons with four characters
@@ -22,13 +24,15 @@ of length four.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction
 of Deklan Webster.
+The finite character check was refactored by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
 
 open Set Topology
 
-namespace TopologyByExample.OpenProblems.Resolved.OddCube
+namespace TopologyByExample.OddCube
 
 open CubeManifold
 
@@ -196,7 +200,10 @@ def word (W : Finset Vert) (v : Vert) : ℤˣ := if v ∈ W then -1 else 1
 
 theorem word_mem : ∀ W ∈ {4, 8, 9} :: words, word W ∈ group := by
   change ∀ W ∈ {4, 8, 9} :: words, ∀ i, ∏ v, (if colour v i then word W v else 1) = 1
-  decide +kernel
+  have h : ({4, 8, 9} :: words).all (fun W ↦
+      decide (∀ i, ∏ v, (if colour v i then word W v else 1) = 1)) = true := by
+    decide +kernel
+  simpa only [List.all_eq_true, decide_eq_true_eq] using h
 
 /-- The supports of fourteen linear functionals, with a vertex which remains and an order of
 removal of the other ones. -/
@@ -266,24 +273,36 @@ def parts : List (Finset Vert × List (Vert × Option Vert)) :=
    ({0}, [(1, none), (6, some 0), (7, some 0)]),
    ({1}, [(0, none), (6, some 1), (7, some 1)])]
 
+private theorem of_empty_filter (B : Finset Vert) (P : Finset Vert → Prop) [DecidablePred P]
+    (h : B.powerset.filter (fun S ↦ ¬P S) = ∅) : ∀ S ∈ B.powerset, P S := by
+  intro S hs
+  by_contra hn
+  have hh : S ∈ B.powerset.filter (fun T ↦ ¬P T) := Finset.mem_filter.mpr ⟨hs, hn⟩
+  rw [h] at hh
+  exact Finset.notMem_empty _ hh
+
 theorem parts_check : ∀ S ∈ Finset.powerset {0, 1, 6, 7}, S ≠ {0, 1, 6, 7} →
     ∃ p ∈ parts, (p.1.card ≤ 1 ∨ p.1 = {0, 1} ∨ p.1 = {6, 7}) ∧
       reduce graph S p.1 p.2 {0, 1, 6, 7} = true := by
+  apply of_empty_filter
   decide +kernel
 
 theorem ring_parts_check : ∀ S ∈ Finset.powerset {4, 8}, S ≠ {4, 8} →
     ∃ p ∈ [({4}, [(8, none)]), ({8}, [(4, none)])],
       p.1.card ≤ 1 ∧ reduce graph S p.1 p.2 {4, 8} = true := by
+  apply of_empty_filter
   decide +kernel
 
 /-- Every other set of vertices is detected by the group or occurs in the table. -/
 theorem characters (s : Finset Vert) (h : s ≠ ring) (h' : s ≠ torus) :
     (∃ g ∈ group, ∏ v ∈ s, g v = -1) ∨ ∃ p ∈ table, p.1 = s := by
-  have key : ∀ s : Finset Vert, s ≠ ring → s ≠ torus →
-      (∃ W ∈ words, ∏ v ∈ s, word W v = -1) ∨ ∃ p ∈ table, p.1 = s := by
-    decide +kernel
-  exact (key s h h').imp_left fun ⟨W, hW, hp⟩ ↦
-    ⟨word W, word_mem W (List.mem_cons_of_mem _ hW), hp⟩
+  rcases detect_or_mem ({0, 1, 4, 6} : Finset Vert) words
+      (ring :: torus :: table.map Prod.fst) (by decide +kernel)
+      (by decide +kernel) (by decide +kernel) s with
+    ⟨W, hW, hp⟩ | hs
+  · exact Or.inl ⟨word W, word_mem W (List.mem_cons_of_mem _ hW), hp⟩
+  · simp only [List.mem_cons, h, h', false_or, List.mem_map] at hs
+    exact Or.inr hs
 
 theorem square : Square graph 0 1 6 7 := by
   refine ⟨by decide, by decide, by decide, ?_⟩
@@ -292,8 +311,9 @@ theorem square : Square graph 0 1 6 7 := by
 /-- The colours of the vertices of a clique are independent. -/
 theorem group_free : Free graph group := by
   have key : ∀ s : Finset Vert, (∀ u ∈ s, ∀ v ∈ s, u ≠ v → graph u v) →
-      (∀ i, Even {v ∈ s | colour v i = true}.card) → s = ∅ := by
-    decide +kernel
+      (∀ i, Even {v ∈ s | colour v i = true}.card) → s = ∅ :=
+    of_checkCliques graph (fun s ↦ (∀ i, Even {v ∈ s | colour v i = true}.card) → s = ∅)
+      (List.finRange 10) (by decide) (by decide +kernel)
   intro g hg hc
   have hs := key {v | g v ≠ 1} (fun u hu v hv huv ↦ hc u v huv (by simpa using hu)
     (by simpa using hv)) fun i ↦ ?_
@@ -334,4 +354,4 @@ theorem torus_trivial : ∀ g ∈ group, ∏ v ∈ torus, g v = 1 := by
 
 end Group
 
-end TopologyByExample.OpenProblems.Resolved.OddCube
+end TopologyByExample.OddCube

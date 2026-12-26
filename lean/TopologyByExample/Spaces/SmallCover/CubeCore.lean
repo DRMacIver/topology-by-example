@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.CubeIso
+public import TopologyByExample.Spaces.SmallCover.CubeIso
 
 /-!
 # Two small cubical spaces
@@ -24,7 +24,7 @@ of Deklan Webster.
 
 open Set Topology
 
-namespace TopologyByExample.OpenProblems.Resolved.CubeManifold
+namespace TopologyByExample.CubeManifold
 
 variable {V : Type} {adj : V → V → Prop} {S T T₁ T₂ : Set V}
 
@@ -394,4 +394,4 @@ theorem Square.vanish_one (h : Square adj a b c d) :
 
 end Homology
 
-end TopologyByExample.OpenProblems.Resolved.CubeManifold
+end TopologyByExample.CubeManifold

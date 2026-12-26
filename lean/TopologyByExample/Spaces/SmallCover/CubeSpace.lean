@@ -29,7 +29,7 @@ of Deklan Webster.
 open Set Topology
 open scoped unitInterval
 
-namespace TopologyByExample.OpenProblems.Resolved.CubeManifold
+namespace TopologyByExample.CubeManifold
 
 variable {V : Type} (adj : V → V → Prop)
 
@@ -191,4 +191,4 @@ theorem homotopic_push {X : Type*} [TopologicalSpace X] (f : C(X, Cubes adj S)) 
     simpa using h x hu'
   · simp [hv]
 
-end TopologyByExample.OpenProblems.Resolved.CubeManifold
+end TopologyByExample.CubeManifold

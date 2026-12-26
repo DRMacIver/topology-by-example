@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.CubeHomology
+public import TopologyByExample.Spaces.SmallCover.CubeHomology
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Spaces.CWDihedralRational
 public import Mathlib.Topology.Covering.Quotient
@@ -29,7 +29,7 @@ of Deklan Webster.
 
 open Set Topology CategoryTheory
 
-namespace TopologyByExample.OpenProblems.Resolved.CubeManifold
+namespace TopologyByExample.CubeManifold
 
 variable {V : Type} (adj : V → V → Prop)
 
@@ -342,4 +342,4 @@ theorem rationallyAcyclic [Finite V] (hf : Free adj G)
 
 end Homology
 
-end TopologyByExample.OpenProblems.Resolved.CubeManifold
+end TopologyByExample.CubeManifold

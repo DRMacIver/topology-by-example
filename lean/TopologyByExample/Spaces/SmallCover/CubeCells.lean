@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.CubeQuotient
+public import TopologyByExample.Spaces.SmallCover.CubeQuotient
 import all TopologyByExample.Spaces.CWDihedralCells
 
 /-!
@@ -24,7 +24,7 @@ of Deklan Webster.
 
 open Set Metric Topology
 
-namespace TopologyByExample.OpenProblems.Resolved.CubeManifold
+namespace TopologyByExample.CubeManifold
 
 variable {V : Type} {adj : V → V → Prop}
 
@@ -221,4 +221,4 @@ theorem cwComplexSpace [Finite V] (hf : Free adj G) : CWComplexSpace (Base adj G
     rw [i.out.map_val htc, Cell.fun, dite_eq_left (i.out.val.1.equivFin.symm k).property]
     simpa using hk
 
-end TopologyByExample.OpenProblems.Resolved.CubeManifold
+end TopologyByExample.CubeManifold

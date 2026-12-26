@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.CubeIso
-public import TopologyByExample.OpenProblems.Resolved.CubeQuotient
-import all TopologyByExample.OpenProblems.Resolved.CubeQuotient
+public import TopologyByExample.Spaces.SmallCover.CubeIso
+public import TopologyByExample.Spaces.SmallCover.CubeQuotient
+import all TopologyByExample.Spaces.SmallCover.CubeQuotient
 import all TopologyByExample.Theorems.CWHopf
 import all TopologyByExample.Spaces.CWDihedralRational
 
@@ -94,7 +94,7 @@ theorem sum_translates [Fintype G] (n : ℕ) (z : SingularHomology ℚ E n)
 
 end TopologyByExample.CWComplexes.CoverTransfer
 
-namespace TopologyByExample.OpenProblems.Resolved.CubeManifold
+namespace TopologyByExample.CubeManifold
 
 variable {V : Type} {adj : V → V → Prop} [DecidableEq V] {G : Subgroup (V → ℤˣ)} {n : ℕ}
 
@@ -242,4 +242,4 @@ theorem base_vanish [Finite V] (hf : Free adj G)
   · rw [ht] at h
     exact Or.inr h
 
-end TopologyByExample.OpenProblems.Resolved.CubeManifold
+end TopologyByExample.CubeManifold

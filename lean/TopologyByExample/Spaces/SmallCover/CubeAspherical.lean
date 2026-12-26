@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.CubeQuotient
+public import TopologyByExample.Spaces.SmallCover.CubeQuotient
 public import TopologyByExample.Theorems.DoubleAspherical
 public import TopologyByExample.Theorems.SparseTwin031
 import TopologyByExample.Theorems.CWCompact1D
@@ -33,7 +33,7 @@ of Deklan Webster.
 open Set Topology CategoryTheory
 open scoped unitInterval
 
-namespace TopologyByExample.OpenProblems.Resolved.CubeManifold
+namespace TopologyByExample.CubeManifold
 
 open AsphericalUnion Wedge Wedge.IsOpenWedge
 
@@ -501,4 +501,4 @@ theorem base_aspherical [Finite V] (hs : ∀ u w, adj u w → adj w u) {G : Subg
     exact (CWComplexes.coveringHomotopyGroupEquiv (covering hf).isCoveringMap e
       hn).symm.injective.subsingleton
 
-end TopologyByExample.OpenProblems.Resolved.CubeManifold
+end TopologyByExample.CubeManifold

@@ -27,7 +27,7 @@ public section
 
 open Set Topology
 
-namespace TopologyByExample.OpenProblems.Resolved.OddCube
+namespace TopologyByExample.OddCube
 
 /-- On a line the traces of two maps which are inverse to each other are inverse numbers. -/
 theorem trace_mul_trace {E : Type*} [AddCommGroup E] [Module ℚ E] (h : Module.finrank ℚ E = 1)
@@ -100,4 +100,4 @@ theorem homeomorph_fixed (h1 : Module.finrank ℚ (SingularHomology ℚ X 1) = 1
     subst e3
     nlinarith [sq_nonneg (2 * a - 1)]
 
-end TopologyByExample.OpenProblems.Resolved.OddCube
+end TopologyByExample.OddCube

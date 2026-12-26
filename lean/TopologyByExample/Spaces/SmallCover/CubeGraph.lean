@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.CubeCharts
-public import TopologyByExample.OpenProblems.Resolved.CubeHomology
+public import TopologyByExample.Spaces.SmallCover.CubeCharts
+public import TopologyByExample.Spaces.SmallCover.CubeHomology
 
 /-!
 # A flag triangulation of the three-sphere and four characters
@@ -21,13 +21,15 @@ starting from four pairs of opposite rays, subdivide three edges.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction
 of Deklan Webster.
+The finite sign test was refactored by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
 
 open Set Topology
 
-namespace TopologyByExample.OpenProblems.Resolved.CubeManifold
+namespace TopologyByExample.CubeManifold
 
 /-- The eleven vertices. -/
 abbrev Vert : Type := Fin 11
@@ -206,7 +208,10 @@ def word (W : Finset Vert) (v : Vert) : ℤˣ := if v ∈ W then -1 else 1
 
 theorem word_mem : ∀ W ∈ words, word W ∈ group := by
   change ∀ W ∈ words, ∀ i, ∏ v, (if colour v i then word W v else 1) = 1
-  decide +kernel
+  have h : words.all (fun W ↦
+      decide (∀ i, ∏ v, (if colour v i then word W v else 1) = 1)) = true := by
+    decide +kernel
+  simpa only [List.all_eq_true, decide_eq_true_eq] using h
 
 /-- The supports of the linear functionals, with an order of removal for the vertices. A
 vertex outside the support is removed without a reason, any other one is dominated by the
@@ -285,4 +290,4 @@ theorem table_check : ∀ p ∈ table, check p.1 p.2 Finset.univ = true := by
 
 end Group
 
-end TopologyByExample.OpenProblems.Resolved.CubeManifold
+end TopologyByExample.CubeManifold
