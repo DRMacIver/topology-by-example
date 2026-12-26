@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.Algebra.Group.Subgroup.Actions
 public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Order.Filter.Cofinite
+import Mathlib.Order.Filter.AtTopBot.Finite
 import Mathlib.LinearAlgebra.Transvection.Basic
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Tactic.Abel
@@ -18,10 +20,11 @@ import Mathlib.Basic.Countable.Basic
 /-!
 # Affine motions with finitely many basis displacements
 
-Use affine equivalences on the countable direct sum of copies of a field.
+Use affine equivalences on a direct sum of copies of a field.
 Only finitely many different displacement vectors are allowed on the standard
-basis, and all sufficiently late even directions must be fixed by the linear
-part. Transvections give double transitivity. Binary choices on the odd
+basis, and the linear part fixes a filter-large family of basis vectors.
+The countable case takes the filter of late even directions. Transvections give double transitivity.
+Binary choices on the odd
 directions give uncountably many transformations.
 
 This file was written by Codex (OpenAI's GPT-6 model) working under the direction
@@ -34,21 +37,37 @@ open Filter Set
 
 namespace TopologyByExample.OpenProblems.Resolved.Motion
 
-/-- The direct sum with one coordinate for each natural number. -/
-abbrev X (K : Type) [Field K] := ℕ →₀ K
+/-- The direct sum of the coordinate lines indexed by I. -/
+abbrev V (I K : Type) [Field K] := I →₀ K
+
+/-- The countable-dimensional coordinate space. -/
+abbrev X (K : Type) [Field K] := V ℕ K
+
+/-- The filter along the increasing sequence of even basis indices. -/
+def evens : Filter ℕ := map (fun n : ℕ ↦ 2 * n) atTop
+
+theorem evens_le : evens ≤ cofinite := by
+  intro U hu
+  exact (show ∀ᶠ n : ℕ in atTop, 2 * n ∈ U by
+    obtain ⟨m, hm⟩ := eventually_atTop.1 (show U ∈ (atTop : Filter ℕ)
+      from Nat.cofinite_eq_atTop ▸ hu)
+    filter_upwards [eventually_ge_atTop m] with n hn
+    exact hm _ (by omega))
+
+variable {I : Type} {p : Filter I}
 
 variable {K : Type} [Field K]
 
 /-- Standard coordinate vector. -/
-def basis (K : Type) [Field K] (i : ℕ) : X K := Finsupp.single i 1
+def basis (K : Type) [Field K] (i : I) : V I K := Finsupp.single i 1
 
-/-- An uncountable subgroup, containing the translations and the elementary shears. -/
-def action (K : Type) [Field K] : Subgroup (X K ≃ᵃ[K] X K) where
+/-- A subgroup, containing the translations and the elementary shears. -/
+def actionOn (p : Filter I) (K : Type) [Field K] : Subgroup (V I K ≃ᵃ[K] V I K) where
   carrier := {g | (range fun i ↦ g.linear (basis K i) - basis K i).Finite ∧
-    ∀ᶠ n in atTop, g.linear (basis K (2 * n)) = basis K (2 * n)}
+    ∀ᶠ n in p, g.linear (basis K n) = basis K n}
   one_mem' := by
     refine ⟨?_, Eventually.of_forall fun _ ↦ rfl⟩
-    refine (finite_singleton (0 : X K)).subset ?_
+    refine (finite_singleton (0 : V I K)).subset ?_
     rintro _ ⟨i, rfl⟩
     exact sub_self (basis K i)
   mul_mem' := by
@@ -76,50 +95,50 @@ def action (K : Type) [Field K] : Subgroup (X K ≃ᵃ[K] X K) where
     · filter_upwards [hg'] with n hn
       exact g.linear.symm_apply_eq.mpr hn.symm
 
-instance : MulAction (action K) (X K) where
+instance : MulAction (actionOn p K) (V I K) where
   smul g x := g.val x
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
 
-theorem faithful {g h : action K} (he : ∀ x : X K, g • x = h • x) : g = h :=
+theorem faithful {g h : actionOn p K} (he : ∀ x : V I K, g • x = h • x) : g = h :=
   Subtype.ext (AffineEquiv.ext he)
 
-/-- The linear part of the displacement of a motion. -/
-def delta (g : action K) : X K →ₗ[K] X K :=
+/-- The linear part of a motion minus the identity. -/
+def delta (g : actionOn p K) : V I K →ₗ[K] V I K :=
   g.val.linear.toLinearMap - LinearMap.id
 
-theorem delta_apply (g : action K) (x : X K) : delta g x = g.val.linear x - x := rfl
+theorem delta_apply (g : actionOn p K) (x : V I K) : delta g x = g.val.linear x - x := rfl
 
-theorem delta_finite (g : action K) : (range fun i ↦ delta g (basis K i)).Finite :=
+theorem delta_finite (g : actionOn p K) : (range fun i ↦ delta g (basis K i)).Finite :=
   g.property.1
 
-theorem motion (g : action K) (x : X K) :
-    g • x = x + delta g x + g • (0 : X K) := by
+theorem motion (g : actionOn p K) (x : V I K) :
+    g • x = x + delta g x + g • (0 : V I K) := by
   rw [delta_apply, show x + (g.val.linear x - x) = g.val.linear x by abel]
   have he : g.val (x + 0) = g.val.linear x + g.val 0 := g.val.map_vadd 0 x
   rw [add_zero] at he
   exact he
 
-theorem even (g : action K) :
-    ∀ᶠ n in atTop, ∀ x : X K, g • (x + basis K (2 * n)) = g • x + basis K (2 * n) := by
+theorem fixed_basis (g : actionOn p K) :
+    ∀ᶠ n in p, ∀ x : V I K, g • (x + basis K n) = g • x + basis K n := by
   filter_upwards [g.property.2] with n hn x
   rw [add_comm, add_comm (g • x)]
-  exact (g.val.map_vadd x (basis K (2 * n))).trans (congrArg (· + g.val x) hn)
+  exact (g.val.map_vadd x (basis K n)).trans (congrArg (· + g.val x) hn)
 
-/-- Translation by the given vector. -/
-def shift (v : X K) : action K :=
-  ⟨AffineEquiv.constVAdd K (X K) v, by
+/-- Translation by a vector, viewed as an allowed motion. -/
+def translation (p : Filter I) (v : V I K) : actionOn p K :=
+  ⟨AffineEquiv.constVAdd K (V I K) v, by
     refine ⟨?_, Eventually.of_forall fun _ ↦ rfl⟩
-    refine (finite_singleton (0 : X K)).subset ?_
+    refine (finite_singleton (0 : V I K)).subset ?_
     rintro _ ⟨i, rfl⟩
     exact sub_self (basis K i)⟩
 
-theorem shift_apply (v x : X K) : shift v • x = v + x := rfl
+theorem translation_apply (v x : V I K) : translation p v • x = v + x := rfl
 
-theorem shear (f : X K →ₗ[K] K) (v : X K) (h : f v = 0)
+theorem shear_on (f : V I K →ₗ[K] K) (v : V I K) (h : f v = 0)
     (hf : (range fun i ↦ f (basis K i)).Finite)
-    (he : ∀ᶠ n in atTop, f (basis K (2 * n)) = 0) :
-    ∃ g : action K, ∀ x : X K, g • x = x + f x • v := by
+    (he : ∀ᶠ n in p, f (basis K n) = 0) :
+    ∃ g : actionOn p K, ∀ x : V I K, g • x = x + f x • v := by
   refine ⟨⟨(LinearEquiv.transvection h).toAffineEquiv, ?_⟩, fun _ ↦ rfl⟩
   constructor
   · refine (hf.image fun a ↦ a • v).subset ?_
@@ -128,48 +147,79 @@ theorem shear (f : X K →ₗ[K] K) (v : X K) (h : f v = 0)
     change f (basis K i) • v = basis K i + f (basis K i) • v - basis K i
     abel
   · filter_upwards [he] with n hn
-    change basis K (2 * n) + f (basis K (2 * n)) • v = _
+    change basis K n + f (basis K n) • v = _
     rw [hn, zero_smul, add_zero]
 
-theorem coord_shear (i : ℕ) (v : X K) (hv : v i = 0) :
-    ∃ g : action K, ∀ x : X K, g • x = x + x i • v := by
-  refine shear (Finsupp.lapply i) v hv ?_ ?_
+theorem coord_shear_on (hp : p ≤ cofinite) (i : I) (v : V I K) (hv : v i = 0) :
+    ∃ g : actionOn p K, ∀ x : V I K, g • x = x + x i • v := by
+  refine shear_on (Finsupp.lapply i) v hv ?_ ?_
   · refine (finite_singleton (1 : K) |>.insert 0).subset ?_
     rintro _ ⟨j, rfl⟩
     by_cases e : j = i <;> simp [basis, e]
-  · filter_upwards [eventually_gt_atTop i] with n hn
-    exact Finsupp.single_eq_of_ne (by omega : i ≠ 2 * n)
+  · filter_upwards [hp (finite_singleton i).compl_mem_cofinite] with n hn
+    exact Finsupp.single_eq_of_ne (fun h ↦ hn h.symm : i ≠ n)
 
-theorem normalize (x : X K) (hx : x ≠ 0) (m : ℕ) (hm : x m = 0) :
-    ∃ g : action K, g • x = basis K m ∧ g • (0 : X K) = 0 := by
+theorem normalize_on (hp : p ≤ cofinite) (x : V I K) (hx : x ≠ 0) (m : I) (hm : x m = 0) :
+    ∃ g : actionOn p K, g • x = basis K m ∧ g • (0 : V I K) = 0 := by
   obtain ⟨i, hi⟩ : ∃ i, x i ≠ 0 := by
     by_contra! h
     exact hx (Finsupp.ext h)
   have hmi : m ≠ i := fun h ↦ hi (h ▸ hm)
-  obtain ⟨g, hg⟩ := coord_shear i ((x i)⁻¹ • basis K m)
+  obtain ⟨g, hg⟩ := coord_shear_on hp i ((x i)⁻¹ • basis K m)
     (by simp [basis, Finsupp.single_eq_of_ne hmi.symm])
-  obtain ⟨h, hh⟩ := coord_shear m (-x) (by simp [hm])
+  obtain ⟨h, hh⟩ := coord_shear_on hp m (-x) (by simp [hm])
   refine ⟨h * g, ?_, ?_⟩
   · rw [mul_smul, hg, smul_inv_smul₀ hi, hh]
     simp only [Finsupp.add_apply, hm, basis, Finsupp.single_eq_same, zero_add, one_smul]
     abel
   · simp only [mul_smul, hg, hh, Finsupp.zero_apply, zero_smul, add_zero]
 
-theorem two (x y u v : X K) (hxy : x ≠ y) (huv : u ≠ v) :
-    ∃ g : action K, g • x = u ∧ g • y = v := by
+theorem two_on [Infinite I] (hp : p ≤ cofinite) (x y u v : V I K) (hxy : x ≠ y) (huv : u ≠ v) :
+    ∃ g : actionOn p K, g • x = u ∧ g • y = v := by
+  classical
   obtain ⟨m, hm⟩ := ((y - x).support ∪ (v - u).support).finite_toSet.exists_notMem
   have hx : (y - x) m = 0 := Finsupp.notMem_support_iff.mp fun h ↦
     hm (Finset.mem_union_left _ h)
   have hu : (v - u) m = 0 := Finsupp.notMem_support_iff.mp fun h ↦
     hm (Finset.mem_union_right _ h)
-  obtain ⟨g, hg, hg'⟩ := normalize (y - x) (sub_ne_zero.mpr hxy.symm) m hx
-  obtain ⟨h, hh, hh'⟩ := normalize (v - u) (sub_ne_zero.mpr huv.symm) m hu
-  refine ⟨shift u * h⁻¹ * g * shift (-x), ?_, ?_⟩
-  · rw [mul_smul, mul_smul, mul_smul, shift_apply (-x), neg_add_cancel, hg', ← hh',
-      inv_smul_smul, shift_apply, add_zero]
-  · rw [mul_smul, mul_smul, mul_smul, shift_apply (-x), neg_add_eq_sub, hg, ← hh,
-      inv_smul_smul, shift_apply]
+  obtain ⟨g, hg, hg'⟩ := normalize_on hp (y - x) (sub_ne_zero.mpr hxy.symm) m hx
+  obtain ⟨h, hh, hh'⟩ := normalize_on hp (v - u) (sub_ne_zero.mpr huv.symm) m hu
+  refine ⟨translation p u * h⁻¹ * g * translation p (-x), ?_, ?_⟩
+  · rw [mul_smul, mul_smul, mul_smul, translation_apply (-x), neg_add_cancel, hg', ← hh',
+      inv_smul_smul, translation_apply, add_zero]
+  · rw [mul_smul, mul_smul, mul_smul, translation_apply (-x), neg_add_eq_sub, hg, ← hh,
+      inv_smul_smul, translation_apply]
     abel
+
+/-- Motions fixing all sufficiently late even directions. -/
+abbrev action (K : Type) [Field K] := actionOn evens K
+
+theorem even (g : action K) :
+    ∀ᶠ n in atTop, ∀ x : X K, g • (x + basis K (2 * n)) = g • x + basis K (2 * n) :=
+  fixed_basis g
+
+/-- Translation in the countable-dimensional space. -/
+abbrev shift (v : X K) := translation evens v
+
+theorem shift_apply (v x : X K) : shift v • x = v + x := rfl
+
+theorem shear (f : X K →ₗ[K] K) (v : X K) (h : f v = 0)
+    (hf : (range fun i ↦ f (basis K i)).Finite)
+    (he : ∀ᶠ n in atTop, f (basis K (2 * n)) = 0) :
+    ∃ g : action K, ∀ x : X K, g • x = x + f x • v :=
+  shear_on f v h hf he
+
+theorem coord_shear (i : ℕ) (v : X K) (hv : v i = 0) :
+    ∃ g : action K, ∀ x : X K, g • x = x + x i • v :=
+  coord_shear_on evens_le i v hv
+
+theorem normalize (x : X K) (hx : x ≠ 0) (m : ℕ) (hm : x m = 0) :
+    ∃ g : action K, g • x = basis K m ∧ g • (0 : X K) = 0 :=
+  normalize_on evens_le x hx m hm
+
+theorem two (x y u v : X K) (hxy : x ≠ y) (huv : u ≠ v) :
+    ∃ g : action K, g • x = u ∧ g • y = v :=
+  two_on evens_le x y u v hxy huv
 
 theorem uncountable_stabilizer (K : Type) [Field K] :
     ¬ Countable {g : action K // g • (0 : X K) = 0} := by

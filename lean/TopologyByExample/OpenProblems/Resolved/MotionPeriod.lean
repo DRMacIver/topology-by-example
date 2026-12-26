@@ -29,13 +29,15 @@ open TopologyByExample.OpenProblems.Resolved.TorsionAction
 
 namespace TopologyByExample.OpenProblems.Resolved.Motion
 
-public theorem expansion {K : Type} [Field K] (x : X K) :
+variable {I : Type} {p : Filter I}
+
+public theorem expansion {K : Type} [Field K] (x : V I K) :
     x = ∑ i ∈ x.support, x i • basis K i := by
   simpa only [basis, Finsupp.smul_single, smul_eq_mul, mul_one] using
     (show x = ∑ i ∈ x.support, Finsupp.single i (x i) from x.sum_single.symm)
 
-public theorem determined {K : Type} [Field K] {g h : action K}
-    (h0 : g • (0 : X K) = h • (0 : X K))
+public theorem determined {K : Type} [Field K] {g h : actionOn p K}
+    (h0 : g • (0 : V I K) = h • (0 : V I K))
     (hd : ∀ i, delta g (basis K i) = delta h (basis K i)) : g = h := by
   apply faithful
   intro x
@@ -44,15 +46,15 @@ public theorem determined {K : Type} [Field K] {g h : action K}
     exact Finset.sum_congr rfl fun i _ ↦ by rw [map_smul, map_smul, hd]
   rw [motion, motion h, h0, he]
 
-private theorem finite_invariant (g : action F) :
-    ∃ A : Set (X F), A.Finite ∧ (g • (0 : X F) ∈ A) ∧
+private theorem finite_invariant (g : actionOn p F) :
+    ∃ A : Set (V I F), A.Finite ∧ (g • (0 : V I F) ∈ A) ∧
       (∀ i, delta g (basis F i) ∈ A) ∧
       (∀ x ∈ A, ∀ y ∈ A, x + y ∈ A) ∧
-      (0 : X F) ∈ A ∧ ∀ x ∈ A, g.val.linear x ∈ A := by
+      (0 : V I F) ∈ A ∧ ∀ x ∈ A, g.val.linear x ∈ A := by
   classical
-  let B := insert (g • (0 : X F)) (range fun i ↦ delta g (basis F i))
+  let B := insert (g • (0 : V I F)) (range fun i ↦ delta g (basis F i))
   have hb : B.Finite := (delta_finite g).insert _
-  let s := ⋃ x : X F, ⋃ _ : x ∈ B, x '' (x.support : Set ℕ)
+  let s := ⋃ x : V I F, ⋃ _ : x ∈ B, x '' (x.support : Set I)
   have hs : s.Finite := hb.biUnion fun x _ ↦ x.support.finite_toSet.image _
   let R := Algebra.adjoin (ZMod 3) (hs.toFinset : Set F)
   have : Module.Finite (ZMod 3) R := by
@@ -64,7 +66,7 @@ private theorem finite_invariant (g : action F) :
   let W := Submodule.span R B
   have : Module.Finite R W := Module.Finite.span_of_finite R hb
   have : Finite W := Module.finite_of_finite R
-  have hv (i : ℕ) : delta g (basis F i) ∈ W :=
+  have hv (i : I) : delta g (basis F i) ∈ W :=
     Submodule.subset_span (mem_insert_of_mem _ (mem_range_self i))
   refine ⟨W, Set.toFinite _, Submodule.subset_span (mem_insert _ _), hv,
     fun _ hx _ hy ↦ W.add_mem hx hy, W.zero_mem, fun x hx ↦ ?_⟩
@@ -95,13 +97,13 @@ private theorem period_of_eq {G : Type} [Group G] {g : G} {m n : ℕ} (hlt : m <
   rw [← pow_add, Nat.add_sub_of_le hlt.le, mul_one, h]
 
 /-- Every motion is periodic, including those moving infinitely many basis vectors. -/
-public theorem period (g : action F) : ∃ n : ℕ, 0 < n ∧ g ^ n = 1 := by
+public theorem period (g : actionOn p F) : ∃ n : ℕ, 0 < n ∧ g ^ n = 1 := by
   classical
   obtain ⟨A, hf, h0, hd, ha, hz, hl⟩ := finite_invariant g
   have : Finite A := hf.to_subtype
   let s : ℕ → A → A := Nat.rec (motive := fun _ ↦ A → A) (fun _ ↦ ⟨0, hz⟩)
     (fun _ f x ↦ ⟨x.val + g.val.linear (f x).val, ha _ x.property _ (hl _ (f x).property)⟩)
-  have origin (n : ℕ) : (g ^ n) • (0 : X F) = (s n ⟨_, h0⟩).val := by
+  have origin (n : ℕ) : (g ^ n) • (0 : V I F) = (s n ⟨_, h0⟩).val := by
     induction n with
     | zero => rw [pow_zero, one_smul]; rfl
     | succ n ih =>
@@ -110,7 +112,7 @@ public theorem period (g : action F) : ∃ n : ℕ, 0 < n ∧ g ^ n = 1 := by
       change g.val x = g.val 0 + g.val.linear x
       have h : g.val (x + 0) = g.val.linear x + g.val 0 := g.val.map_vadd 0 x
       rwa [add_zero, add_comm] at h
-  have image (n i : ℕ) : delta (g ^ n) (basis F i) = (s n ⟨_, hd i⟩).val := by
+  have image (n : ℕ) (i : I) : delta (g ^ n) (basis F i) = (s n ⟨_, hd i⟩).val := by
     induction n with
     | zero =>
       rw [pow_zero, delta_apply]
