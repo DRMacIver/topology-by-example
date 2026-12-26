@@ -1,0 +1,21 @@
+problem_id: TBE-OP-1457
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactCpImages.op1457
+notes: >-
+  Yes in ZFC. V. V. Tkachuk, Condensations of Cp(X) onto σ-compact
+  spaces, Applied General Topology 10 (2009), Problem 4.1 (cosmic
+  part), p. 46, https://doi.org/10.4995/agt.2009.1786.
+  Generalize Deklan Webster's finite interpolation and Δ-system proof
+  for TBE-OP-0642 in CompactCpImages, in the spirit of the dyadicity
+  arguments in Tkachenko–Tkachuk (Topology Appl. 149, 2005).
+  Without a countable network on the range, the compact target contains
+  uncountably many pairs of disjoint closed sets realizing every binary
+  pattern. The points choosing the first side with finitely many
+  exceptions have a closure point choosing the second side everywhere.
+  No countable subset witnesses this.
