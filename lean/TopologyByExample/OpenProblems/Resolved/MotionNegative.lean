@@ -10,6 +10,7 @@ public import TopologyByExample.OpenProblems.Resolved.MotionProfile
 import TopologyByExample.OpenProblems.Resolved.MotionColor
 import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 import Mathlib.Topology.Separation.CompletelyRegular
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Mathlib.Data.Finsupp.Fintype
 import Mathlib.Data.Finsupp.Encodable
 
@@ -45,9 +46,9 @@ private def tr (t : A) : A ≃ₜ A where
   continuous_invFun := hc (-t)
 
 include hc in
-public theorem negative [Countable A] [Nontrivial A] [T1Space A] [PreconnectedSpace A]
-    (hfin : ∀ S : Set A, IsCompact S → S.Finite) : ¬ CompactOpenHomeoGroup A := by
-  intro h
+public theorem regular_of_translations [T1Space A]
+    (hfin : ∀ S : Set A, IsCompact S → S.Finite) (h : CompactOpenHomeoGroup A) :
+    T35Space A := by
   let : TopologicalSpace (A ≃ₜ A) := compactOpenHomeoTopology A
   have hs : Continuous (tr hc) := by
     refine continuous_induced_rng.mpr (ContinuousMap.continuous_compactOpen.mpr ?_)
@@ -79,6 +80,13 @@ public theorem negative [Countable A] [Nontrivial A] [T1Space A] [PreconnectedSp
   have : ContinuousNeg A := ⟨neg⟩
   have : IsTopologicalAddGroup A := ⟨⟩
   let : UniformSpace A := IsTopologicalAddGroup.rightUniformSpace A
+  exact @T35Space.mk _ _ inferInstance UniformSpace.toCompletelyRegularSpace
+
+include hc in
+public theorem negative [Countable A] [Nontrivial A] [T1Space A] [PreconnectedSpace A]
+    (hfin : ∀ S : Set A, IsCompact S → S.Finite) : ¬ CompactOpenHomeoGroup A := by
+  intro h
+  have : T35Space A := regular_of_translations hc hfin h
   have hn : (Set.univ : Set A).Subsingleton :=
     countable_univ.isTotallyDisconnected _ Subset.rfl isPreconnected_univ
   obtain ⟨x, y, hxy⟩ := exists_pair_ne A
@@ -86,12 +94,12 @@ public theorem negative [Countable A] [Nontrivial A] [T1Space A] [PreconnectedSp
 
 end Translations
 
-public theorem free {K : Type} [Field K] [TopologicalSpace (X K)]
-    (hc : ∀ g : action K, Continuous (fun x : X K ↦ g • x)) :
-    ¬ HomeomorphismFixedPointProperty (X K) := by
+public theorem free {I K : Type} [Field K] [Nonempty I] {p : Filter I}
+    [TopologicalSpace (V I K)] (hc : ∀ g : actionOn p K, Continuous (fun x : V I K ↦ g • x)) :
+    ¬ HomeomorphismFixedPointProperty (V I K) := by
   intro h
-  obtain ⟨a, ha⟩ := exists_ne (0 : X K)
-  obtain ⟨x, hx⟩ := h.out (tr (fun v ↦ hc (shift v)) a)
+  obtain ⟨a, ha⟩ := exists_ne (0 : V I K)
+  obtain ⟨x, hx⟩ := h.out (tr (fun v ↦ hc (translation p v)) a)
   exact ha (add_right_cancel ((show a + x = x from hx).trans (zero_add x).symm))
 
 /-- TBE-OP-6270. An uncountable periodic affine action with no compact-open group. -/
