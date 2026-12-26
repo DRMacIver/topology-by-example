@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2798
+resolution: equivalent
+equivalent_to: TBE-OP-2380
+negated: false
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CpGroupClosures.normal_iff
+notes: >-
+  Normality of the pointwise function space passes to a closed C-embedded subspace.
+  Deklan Webster's countable box lemma for dense subspaces of real powers supplies
+  countably many coordinates. Finite interpolation off the subspace lets us discard
+  the outside coordinates, leaving disjoint projected closures in a metrizable image.
+  Apply this to closures of countably generated subgroups using the extension theorem
+  from the Lindelöf reduction. The common problem remains open.

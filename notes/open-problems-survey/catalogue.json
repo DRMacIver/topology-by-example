@@ -32237,7 +32237,7 @@
       "source_id": "qagt-v28n2-p167-arhangel-skii",
       "locator": "Problem 1, p. 1",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open for every uncountable cardinal tau; for tau = omega the Cantor set serves as B(omega). Also listed in hart-van-mill-simon-2014-recent-progress-iii (Ch. 1 (Arhangel'skii-van Mill), Problem 4.1, p. 16).",
+      "status_notes": "Open for every uncountable cardinal tau; for tau = omega the Cantor set serves as B(omega). The question is equivalent to TBE-OP-0400, which remains open. Also listed in hart-van-mill-simon-2014-recent-progress-iii (Ch. 1 (Arhangel'skii-van Mill), Problem 4.1, p. 16).",
       "rank": 1022,
       "id": "TBE-OP-1022",
       "difficulty": "D3",
@@ -55410,7 +55410,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 14 (Martin-Mislove-Reed), Question in Section 3, p. 385",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; known for Polish spaces and continuous-dcpo models of complete metric spaces, while Scott-domain (continuous bounded-complete) models in general remain open. Formalization corrected on 2026-12-11 (issue #46). Scott-domain representability uses a bounded-complete continuous dcpo. Issue #46 reports that the continuous bounded-complete version may have been answered in the literature after 2002; the lead has not been identified or checked here.",
+      "status_notes": "Proved in Lean by Evgenii Pavlov (TBE-OP-1841 award). At the time of the source, known for Polish spaces and continuous-dcpo models of complete metric spaces. Formalization corrected on 2026-12-11 (issue #46). Scott-domain representability uses a bounded-complete continuous dcpo. The general result is attributed to Kopperman, Künzi and Waszkiewicz, Topology Appl. 139 (2004), 285–297; the paper itself has not been checked here.",
       "rank": 1841,
       "id": "TBE-OP-1841"
     },
@@ -135589,7 +135589,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 3 (Tall), Question D4, p. 27",
       "axioms_or_forcing_note": "CH implies the separation principle (by Tall 1981, Theorem D.1(a)); converse is open.",
-      "status_notes": "CH gives the conclusion directly. A countermodel requires the stated separation condition to hold while CH fails. Open in ZFC. Issue #46 reports that with the printed '< 2^ℵ₀', Tall's Theorem D.1(a) makes the separation assertion true when 𝔠 = ℵ₂, which would refute the implication, and that '≤' may have been meant. Not checked here; the Lean follows the printed wording.",
+      "status_notes": "CH gives the conclusion directly. With the printed '< 2^ℵ₀', the stated separation condition holds when 𝔠 = ℵ₂, by Tall's Theorem D.1(a), so the implication is independent of ZFC. Both sides are proved in Lean. Issue #46 observed this and suggested that '≤ 2^ℵ₀' may have been meant. That variant is a different question, and these results do not answer it.",
       "rank": 4693,
       "id": "TBE-OP-4718"
     },
