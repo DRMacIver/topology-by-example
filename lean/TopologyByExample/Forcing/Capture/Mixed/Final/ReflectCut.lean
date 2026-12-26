@@ -509,20 +509,8 @@ theorem cut_fits_and_binPairs {hP : PowerBase M} (sd : SourceData hP) {G : Set Z
   have hisub : i ⊆ κ := isOrdinal_aleph2In.subset_of_mem hi
   have hhor_cut := L.cut hiδ hκδ hisub
   have hhor_fits := fits_of_cut hhor_cut hhor_κ_fits
-  have hκ_lim : Limit κ :=
-    ⟨(ZFSet.isOrdinal_empty.subset_iff_eq_or_mem isLimitOrdinal_aleph2In.1).mp
-        (ZFSet.empty_subset _) |>.resolve_left (Ne.symm isLimitOrdinal_aleph2In.2.1),
-     fun h ↦ ZFSet.mem_irrefl _ (ZFSet.mem_sUnion.mpr
-       ⟨_, isLimitOrdinal_aleph2In.2.2 _ h, ZFSet.mem_insert _ _⟩)⟩
   have hord_cut_of {H_κ : Set ZFSet.{u}} (hH_κ : IsGeneric (L.hor hκδ) H_κ) :
-      Cut (L.old hH_κ hiδ hisub) (L.order hH_κ) := by
-    let s := L.earlier hH_κ fun _ _ ↦ L.valid _
-    rw [show L.old hH_κ hiδ hisub = s.order hi from record_inj
-      (((L.old_live hH_κ hiδ hisub).code.symm.trans (L.previous_value (L.empty hH_κ) hi).symm).trans
-        (s.code hi)),
-      show L.order hH_κ = s.result hκ_lim.1 (L.cut_mem hH_κ) from record_inj
-        ((L.live hH_κ).code.symm.trans (L.at_limit hH_κ hκ_lim fun _ _ ↦ L.valid _).code)]
-    exact s.toResult hκ_lim.1 (L.cut_mem hH_κ) hi
+      Cut (L.old hH_κ hiδ hisub) (L.order hH_κ) := old_cut_order hH_κ hiδ hisub
   have hcast_old {H_κ : Set ZFSet.{u}} (hH_κ : IsGeneric (L.hor hκδ) H_κ) {H : Set ZFSet.{u}}
       (hH : IsGeneric (L.hor hiδ) H) (he : part (L.hor hiδ) H_κ = H) :
       L.old hH_κ hiδ hisub = later (W := (L.world hH_κ).carrier) (L.order hH)

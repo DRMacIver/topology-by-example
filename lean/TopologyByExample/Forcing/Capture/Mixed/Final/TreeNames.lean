@@ -7,13 +7,14 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Final.ReflectCut
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+import TopologyByExample.Forcing.Capture.Mixed.Pairing.Crossing
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Bounding and naming binary Souslin trees below proper cuts
 
 Consolidates:
-- `bounded_below_aleph2_mem`, `not_short_aleph2`, `exists_hor_cut_below`, `exists_ord_cut_below`,
+- `exists_hor_cut_below`, `exists_ord_cut_below`,
 - `exists_nice_name_of_small_subset`, `exists_name_in_tc_of_mem_val`,
   `exists_cond_name_in_tc_of_record`, `exists_hor_cut_of_small_subset`,
   `exists_ord_cut_of_small_subset`,
@@ -36,53 +37,24 @@ open CaptureThreads CaptureCuts CaptureMarks CaptureEvents TreePoset FormulaMeta
 
 variable {M : CTM.{u}}
 
-/-- Any subset of `aleph2In V` in `V` of size at most `aleph1In V` is bounded below `aleph2In V`. -/
-theorem bounded_below_aleph2_mem {V : Set ZFSet.{u}} [TransitiveModel V] {S : ZFSet.{u}}
-    (hSM : S ∈ V) (hSsub : S ⊆ aleph2In V) (hSsz : HasInjectionIn V S (aleph1In V)) :
-    ∃ β ∈ aleph2In V, S ⊆ β := by
-  rcases ZFSet.eq_empty_or_nonempty S with rfl | ⟨x₀, hx₀⟩
-  · exact ⟨∅, isOrdinal_aleph2In.mem_trans omega_mem_aleph1In aleph1In_mem_aleph2In |>
-      isOrdinal_aleph2In.mem_trans ZFSet.omega_zero, ZFSet.empty_subset _⟩
-  · obtain ⟨h2reg, -⟩ := isRegularCardinalIn_cardSuccIn (M := V)
-      aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In
-    obtain ⟨g, hgV, hgf, hgs⟩ := hasSurjectionIn_of_hasInjectionIn hSM aleph1In_mem hx₀ hSsz
-    have hg2 : ZFSet.IsFunc (aleph1In V) (aleph2In V) g :=
-      ⟨fun _ hz ↦ let ⟨a, ha, b, hb, e⟩ := ZFSet.mem_prod.mp (hgf.1 hz)
-        e ▸ ZFSet.pair_mem_prod.mpr ⟨ha, hSsub hb⟩, hgf.2⟩
-    obtain ⟨β, hβ, hβub⟩ := h2reg.2.2 (aleph1In V) aleph1In_mem_aleph2In g hgV hg2
-    exact ⟨β, hβ, fun s hs ↦ let ⟨ξ, hξ, hξs⟩ := hgs s hs
-      (apply_eq_of_mem (isFunction_of_isFunc hg2) hξs).symm ▸ hβub ξ hξ⟩
-
-/-- `aleph2In V` is never of countable cofinality in `V`. -/
-theorem not_short_aleph2 {V : Set ZFSet.{u}} [TransitiveModel V] : ¬ Short V (aleph2In V) := by
-  rintro ⟨X, hXV, hXsub, hXcnt, hU⟩
-  obtain ⟨β, hβ, hXβ⟩ := bounded_below_aleph2_mem hXV hXsub
-    (hasInjectionIn_trans hXV omega_mem aleph1In_mem hXcnt
-      (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In))
-  obtain ⟨x, hxX, hβx⟩ := ZFSet.mem_sUnion.mp (hU ▸ hβ)
-  exact ZFSet.mem_irrefl β ((isOrdinal_aleph2In.mem hβ).mem_trans hβx (hXβ hxX))
-
 /-- Every condition in `d.horPoset hκδ` appears at some proper cut `j ∈ d.κ`. -/
 theorem exists_hor_cut_below {N : CTM.{u}} (d : CaptureHorizontal.ChainData N)
     (hκ : d.κ = aleph2In N.carrier) {p : ZFSet.{u}}
     (hp : p ∈ (d.horPoset (ZFSet.mem_insert d.κ d.κ)).P) :
     ∃ j, ∃ hj : j ∈ d.κ, p ∈ (d.horPoset (d.δ_ord.mem_trans hj (ZFSet.mem_insert d.κ d.κ))).P :=
   d.continuous d.κ (ZFSet.mem_insert d.κ d.κ)
-    ⟨(ZFSet.isOrdinal_empty.subset_iff_eq_or_mem d.κ_limit.1).mp (ZFSet.empty_subset _)
-        |>.resolve_left (Ne.symm d.κ_limit.2.1),
-      fun h ↦ ZFSet.mem_irrefl d.κ.sUnion (ZFSet.mem_sUnion.mpr
-        ⟨insert d.κ.sUnion d.κ.sUnion, d.κ_limit.2.2 _ h, ZFSet.mem_insert _ _⟩)⟩
-    (hκ ▸ not_short_aleph2) p hp
+    (hκ ▸ CapturePairing.limit_two) (hκ ▸ CapturePairing.long_two) p hp
 
 /-- Every condition in `L.order hH` at `κ` appears at some proper cut `j ∈ κ`. -/
 theorem exists_ord_cut_below {N : CTM.{u}} {L : Layout N}
-    (hκ : aleph2In N.carrier ∈ L.δ) (hκlim : Limit (aleph2In N.carrier))
+    (hκ : aleph2In N.carrier ∈ L.δ)
     {H : Set ZFSet.{u}} (hH : IsGeneric (L.hor hκ) H)
     (h2 : aleph2In (L.world hH).carrier = aleph2In N.carrier)
     {r : ZFSet.{u}} (hr : r ∈ (L.order hH).P) :
     ∃ j, ∃ hj : j ∈ aleph2In N.carrier,
       r ∈ (L.old hH (L.ord.mem_trans hj hκ) ((L.ord.mem hκ).subset_of_mem hj)).P :=
-  L.direct hH hκlim (fun h ↦ not_short_aleph2 (V := (L.world hH).carrier) (h2.symm ▸ h)) hr
+  L.direct hH CapturePairing.limit_two
+    (fun h ↦ CapturePairing.long_two (V := (L.world hH).carrier) (h2.symm ▸ h)) hr
 
 private theorem check_inj_local (one : ZFSet.{u}) {x y : ZFSet.{u}}
     (h : check one x = check one y) : x = y := by
@@ -349,7 +321,7 @@ theorem exists_hor_cut_of_small_subset {N : CTM.{u}} (d : CaptureHorizontal.Chai
     exact ⟨j, TransitiveModel.trans d.κ_mem hj, hj, record (d.horPoset hjδ),
       record_mem (d.horPoset hjδ), hE_iff.mpr ⟨hjδ, rfl⟩, _, _, rfl, hpj⟩
   obtain ⟨f, hfm, hff, hfr⟩ := exists_selector_of_definable hUN hBM hdef hBcov
-  obtain ⟨β, hβκ, hβsub⟩ := bounded_below_aleph2_mem (ran_mem hfm)
+  obtain ⟨β, hβκ, hβsub⟩ := exists_bound_of_hasInjectionIn_aleph1_aleph2 (ran_mem hfm)
     (fun _ hj ↦ let ⟨p, hp⟩ := mem_ran.mp hj
       hκ ▸ apply_eq_of_mem (isFunction_of_isFunc hff) hp ▸
         (hfr p (ZFSet.pair_mem_prod.mp (hff.1 hp)).1).1)
@@ -372,7 +344,7 @@ theorem exists_hor_cut_of_small_subset {N : CTM.{u}} (d : CaptureHorizontal.Chai
 /-- Every subset of `(L.order hH).P` at `κ` of size `≤ ℵ₁` sits inside `(L.order hH_j).P` for
 some proper cut `j ∈ κ`. -/
 theorem exists_ord_cut_of_small_subset {N : CTM.{u}} {L : Layout N}
-    (hκ : aleph2In N.carrier ∈ L.δ) (hκlim : Limit (aleph2In N.carrier))
+    (hκ : aleph2In N.carrier ∈ L.δ)
     {H : Set ZFSet.{u}} (hH : IsGeneric (L.hor hκ) H)
     (h2 : aleph2In (L.world hH).carrier = aleph2In N.carrier)
     {U : ZFSet.{u}} (hUW : U ∈ (L.world hH).carrier) (hUsub : U ⊆ (L.order hH).P)
@@ -398,12 +370,12 @@ theorem exists_ord_cut_of_small_subset {N : CTM.{u}} {L : Layout N}
                                 exact congrArg (ZFSet.pair j) (L.old_live hH _ _).code.symm⟩⟩
   have hdef := definable2_cut_mem hκW hTprevW
   obtain ⟨B, hBM, hBcov⟩ := collection_of_definable hdef hUW fun p hp ↦ by
-    obtain ⟨j, hj, hpj⟩ := exists_ord_cut_below hκ hκlim hH h2 (hUsub hp)
+    obtain ⟨j, hj, hpj⟩ := exists_ord_cut_below hκ hH h2 (hUsub hp)
     let Q := L.old hH (L.ord.mem_trans hj hκ) ((L.ord.mem hκ).subset_of_mem hj)
     exact ⟨j, TransitiveModel.trans hκW hj, hj, record Q, record_mem Q,
       hprev_iff.mpr ⟨hj, rfl⟩, _, _, rfl, hpj⟩
   obtain ⟨f, hfm, hff, hfr⟩ := exists_selector_of_definable hUW hBM hdef hBcov
-  obtain ⟨β, hβW, hβsub⟩ := bounded_below_aleph2_mem (ran_mem hfm)
+  obtain ⟨β, hβW, hβsub⟩ := exists_bound_of_hasInjectionIn_aleph1_aleph2 (ran_mem hfm)
     (fun _ hj ↦ let ⟨p, hp⟩ := mem_ran.mp hj
       h2.symm ▸ apply_eq_of_mem (isFunction_of_isFunc hff) hp ▸
         (hfr p (ZFSet.pair_mem_prod.mp (hff.1 hp)).1).1)

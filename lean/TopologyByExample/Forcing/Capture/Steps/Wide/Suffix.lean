@@ -82,7 +82,7 @@ theorem suffix_over {hF : F ∈ (M.extend _ hG).carrier}
   obtain ⟨h, he⟩ := transfer (congrArg CTM.carrier (d.extension hG))
     (d.suffix_eq hG hF) hl rfl hH
   exact ⟨_, distinguished_closed _, _, paired_generic (d.quotient hG) h,
-    he.trans (model_eq (paired_extension (d.quotient hG) h))⟩
+    he.trans (CTM.eq_of_carrier_eq (paired_extension (d.quotient hG) h))⟩
 
 /-- Forcing with a suffix adds no countable subsets of old sets. -/
 theorem suffix_noNew (hF : F ∈ (M.extend _ hG).carrier) :

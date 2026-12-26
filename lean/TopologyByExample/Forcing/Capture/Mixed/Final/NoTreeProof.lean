@@ -388,11 +388,6 @@ theorem exists_tree_name_below_cut {hP : PowerBase M} (sd : SourceData hP) {G : 
       binPairs_mem hTU (souslin_subset_binPairs_ground hord_nn hJ_κ h1_U hTU hT)
       (souslin_tree_size_aleph1 hT hTU)
   obtain ⟨hranW, hranSub, hranSz⟩ := ran_name_small hτW hτN hτsz
-  have hκ_lim : Limit (aleph2In N₁.carrier) := h2_N.symm ▸
-    ⟨(ZFSet.isOrdinal_empty.subset_iff_eq_or_mem isLimitOrdinal_aleph2In.1).mp
-        (ZFSet.empty_subset _) |>.resolve_left (Ne.symm isLimitOrdinal_aleph2In.2.1),
-     fun h ↦ ZFSet.mem_irrefl _ (ZFSet.mem_sUnion.mpr
-       ⟨_, isLimitOrdinal_aleph2In.2.2 _ h, ZFSet.mem_insert _ _⟩)⟩
   have hH_κ_N : IsGeneric (L₁.hor hκ_N) H_κ :=
     (show L₁.hor hκ_N = L₁.hor hκδ by
       change (sd.chainAt hg).horPoset _ = (sd.chainAt hg).horPoset _; congr 1).symm ▸ hH_κ
@@ -409,7 +404,7 @@ theorem exists_tree_name_below_cut {hP : PowerBase M} (sd : SourceData hP) {G : 
   have h2_W_N : aleph2In (L₁.world hH_κ_N).carrier = aleph2In N₁.carrier :=
     aleph2In_eq_of_aleph2CC _ (hasAleph2CC_of_hasCCC ((sd.chainAt hg).hor_ccc hκ_N)) hH_κ_N
       (ccc_aleph1In_eq _ _ ((sd.chainAt hg).hor_ccc hκ_N) hH_κ_N)
-  obtain ⟨i₁, hi₁_N, hU_ord_sub⟩ := exists_ord_cut_of_small_subset hκ_N hκ_lim hH_κ_N h2_W_N
+  obtain ⟨i₁, hi₁_N, hU_ord_sub⟩ := exists_ord_cut_of_small_subset hκ_N hH_κ_N h2_W_N
     (hW_eq_N.symm ▸ union_mem hranW
       (singleton_mem (TransitiveModel.trans (L₁.order hH_κ).P_mem hr₀_in)))
     (fun _ hr ↦ hord_eq_N.symm ▸ (ZFSet.mem_union.mp hr).elim (fun h ↦ hranSub h)
@@ -489,24 +484,11 @@ theorem case_marked_destroys {hP : PowerBase M} (sd : SourceData hP) {G : Set ZF
   let hH_a := (L₁.cut haδ hκδ ha_sub).generic hH_κ
   let hH_sa := (L₁.cut hsaδ hκδ hsa_sub).generic hH_κ
   have h1_Wa := ccc_aleph1In_eq _ _ ((sd.chainAt hg).hor_ccc haδ) hH_a
-  have hκ_lim : Limit κ :=
-    ⟨(ZFSet.isOrdinal_empty.subset_iff_eq_or_mem isLimitOrdinal_aleph2In.1).mp
-        (ZFSet.empty_subset _) |>.resolve_left (Ne.symm isLimitOrdinal_aleph2In.2.1),
-     fun h ↦ ZFSet.mem_irrefl _ (ZFSet.mem_sUnion.mpr
-       ⟨_, isLimitOrdinal_aleph2In.2.2 _ h, ZFSet.mem_insert _ _⟩)⟩
-  let s := L₁.earlier hH_κ fun _ _ ↦ L₁.valid _
-  have hc_sa : Cut (L₁.old hH_κ hsaδ hsa_sub) (L₁.order hH_κ) := by
-    rw [show L₁.old hH_κ hsaδ hsa_sub = s.order hsa from record_inj
-      (((L₁.old_live hH_κ _ _).code.symm.trans (L₁.previous_value (L₁.empty hH_κ) hsa).symm).trans
-        (s.code hsa)),
-      show L₁.order hH_κ = s.result hκ_lim.1 (L₁.cut_mem hH_κ) from record_inj
-        ((L₁.live hH_κ).code.symm.trans (L₁.at_limit hH_κ hκ_lim fun _ _ ↦ L₁.valid _).code)]
-    exact s.toResult hκ_lim.1 (L₁.cut_mem hH_κ) hsa
+  have hc_sa : Cut (L₁.old hH_κ hsaδ hsa_sub) (L₁.order hH_κ) := old_cut_order hH_κ hsaδ hsa_sub
   obtain ⟨R₁, hr₁⟩ := L₁.total.uses (P := L₁.order hH_a) (L₁.live hH_a).top (L₁.patternsAt hH_a)
   have ha_le_sa : a ⊆ insert a a := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
   have hpart_a : part (L₁.hor haδ) (part (L₁.hor hsaδ) H_κ) = part (L₁.hor haδ) H_κ :=
-    Set.ext fun x ↦ ⟨fun ⟨hx1, _, hx2⟩ ↦ ⟨hx1, hx2⟩,
-      fun ⟨hx1, hx2⟩ ↦ ⟨hx1, (L₁.cut haδ hsaδ ha_le_sa).sub hx1, hx2⟩⟩
+    (L₁.cut haδ hsaδ ha_le_sa).part_part H_κ
   let hH_a' := (L₁.cut haδ hsaδ ha_le_sa).generic hH_sa
   have hR₁_eq : ∀ {S₁ S₂ : Set ZFSet.{u}} (hS : S₁ = S₂)
       (g₁ : IsGeneric (L₁.hor haδ) S₁) (g₂ : IsGeneric (L₁.hor haδ) S₂)

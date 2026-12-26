@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Components
+public import TopologyByExample.Forcing.Capture.Mixed.Final.Comparison
 public import TopologyByExample.Forcing.Capture.Mixed.Final.Equiv
 public import TopologyByExample.Forcing.Capture.Mixed.Final.Transfer
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Symmetry
@@ -446,8 +447,7 @@ private theorem equiv_of_same_short_case {N₁ : CTM.{u}} {L₁ L₂ : Layout N�
       exact ⟨n, (s₁.chain hj (hf_mem n).1
         (((L₁.ord.mem hi₁).mem (hf_mem n).1).subset_of_mem hjn)
         (s₁.order hj) (Q n) (s₁.code hj) (s₁.code (hf_mem n).1)).sub (hR_eq ▸ hqR)⟩)
-    (fun n ↦ by
-      have hc := s₁.toResult hl.1 (L₁.cut_mem hH₁) (hf_mem n).1; rwa [← he₁] at hc)
+    (fun n ↦ hQ_old n ▸ old_cut_order hH₁ _ _)
     (fun n ↦ by
       have hj := (hf_mem n).1; have hjk := (hf_mem n).2
       have hja := (isOrdinal_aleph2In.mem d.ha).mem_trans hj hia
@@ -486,9 +486,7 @@ private theorem equiv_of_same_short_case {N₁ : CTM.{u}} {L₁ L₂ : Layout N�
           hQ_eq₂, hQeq]
       obtain ⟨hQP, hQL, _, hmQP, hmQL, _⟩ := bridge_fix_record_parts b_i' hrK hmr
       exact ⟨hQP, hQL, hmQP, hmQL⟩)
-    (fun n ↦ by
-      have hc := s₁.toResult hl.1 (L₁.cut_mem hH₁) (hf_mem n).1; rw [← he₁] at hc
-      exact hasAleph2CC_of_cut hc (d.hord_cc₁ i hia hi₁ H hH₁))
+    (fun n ↦ hasAleph2CC_of_cut (hQ_old n ▸ old_cut_order hH₁ _ _) (d.hord_cc₁ i hia hi₁ H hH₁))
     (fun n q hq hqK J' hJ' ↦ by
       have hj := (hf_mem n).1
       have hja := (isOrdinal_aleph2In.mem d.ha).mem_trans hj hia
@@ -644,10 +642,7 @@ theorem equiv_of_same_at_cut {N₁ : CTM.{u}} {L₁ L₂ : Layout N₁} {X₁ θ
       rw [hpag]
       have : TransitiveModel (L₁.world hHj₁).carrier := (L₁.world hHj₁).model
       exact hstep.2 J (CaptureMixed.generic_down _ (hnext_eq ▸ hJ))
-    · let s₁ := L₁.earlier hH₁ fun _ _ ↦ L₁.valid _
-      have he₁ : L₁.order hH₁ = s₁.result hl.1 (L₁.cut_mem hH₁) :=
-        record_inj ((L₁.live hH₁).code.symm.trans (L₁.at_limit hH₁ hl fun _ _ ↦ L₁.valid _).code)
-      obtain ⟨hprevK₁, hmprev₁⟩ := d.hprev_map i hia hiK
+    · obtain ⟨hprevK₁, hmprev₁⟩ := d.hprev_map i hia hiK
       have hprev_K : val H (L₁.previousNames i) ∈ genericSubmodel (L₁.hor hi₁) K₁ H :=
         (mem_genericSubmodel_iff (L₁.hor hi₁) hH₁.one_mem).mpr
           ⟨L₁.previousNames i, hprevK₁, (L₁.previous_name hi₁).isName, rfl⟩
@@ -685,11 +680,7 @@ theorem equiv_of_same_at_cut {N₁ : CTM.{u}} {L₁ L₂ : Layout N₁} {X₁ θ
         have ⟨hmp_j, hiff_j⟩ := hb_j_eq p hhpj hp_K_j
         have hcut_j : Cut (later (W := (L₁.world hH₁).carrier) (L₁.order hHj₁)
             ((L₁.cut hj₁ hi₁ hsub_j).extension H)) (L₁.order hH₁) := by
-          have h1 : s₁.order hj = L₁.old hH₁ hj₁ hsub_j :=
-            record_inj (((s₁.code hj).symm.trans (L₁.previous_value (L₁.empty hH₁) hj)).trans
-              (L₁.old_live hH₁ _ _).code)
-          have hc : Cut (L₁.old hH₁ hj₁ hsub_j) (L₁.order hH₁) := by
-            rw [← h1, he₁]; exact s₁.toResult hl.1 (L₁.cut_mem hH₁) hj
+          have hc := old_cut_order hH₁ hj₁ hsub_j
           rwa [L₁.old_eq hH₁ hj₁ hsub_j] at hc
         exact equiv_step_long b_i' hcut_j hhpj (hpag ▸ hmp_j) (fun J' hJ' ↦ by
           change p ∈ J' ↔ b_i.map p ∈ J'; rw [hpag]

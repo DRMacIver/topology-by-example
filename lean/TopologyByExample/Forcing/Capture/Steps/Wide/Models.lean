@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Extension
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Fixed
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Rectangle
 public import TopologyByExample.Forcing.Capture.Steps.Wide.PairModel
@@ -37,13 +38,6 @@ variable {D E F X Y B a b c s t r p q j i f : ZFSet.{u}}
 open CaptureStart
 variable {N W : CTM.{u}}
 
-/-- Equality of the underlying sets gives equality of the models. -/
-theorem model_eq (h : M.carrier = N.carrier) : M = N := by
-  cases M
-  cases N
-  cases h
-  rfl
-
 /-- Equality of the three sets gives equality of the posets. -/
 theorem poset_eq {V : Set ZFSet.{u}} [TransitiveModel V] {P Q : ForcingPoset V}
     (hP : P.P = Q.P) (hl : P.le = Q.le) (ho : P.one = Q.one) : P = Q := by
@@ -59,7 +53,7 @@ the order were presented. -/
 theorem transfer {P : ForcingPoset M.carrier} {Q : ForcingPoset N.carrier}
     (hMN : M.carrier = N.carrier) (hP : P.P = Q.P) (hl : P.le = Q.le) (ho : P.one = Q.one)
     (hG : IsGeneric P G) : ∃ h : IsGeneric Q G, M.extend P hG = N.extend Q h := by
-  obtain rfl := model_eq hMN
+  obtain rfl := CTM.eq_of_carrier_eq hMN
   obtain rfl := poset_eq hP hl ho
   exact ⟨hG, rfl⟩
 
@@ -116,7 +110,7 @@ theorem quotient :
 forcing with the preparation on the remaining coordinates. -/
 theorem extension : M.extend _ hG = (d.earlier hG).extend _ (d.quotient hG) := by
   have he := congrArg ForcingPoset.P (same_prep (d.earlier_fixed hG) d.right)
-  refine model_eq ((d.rectangle hG).trans ?_)
+  refine CTM.eq_of_carrier_eq ((d.rectangle hG).trans ?_)
   change genericExtension (d.earlier hG).carrier (prep d.right true).P
     (prep_project d.right G true) =
       genericExtension (d.earlier hG).carrier (prep ((d.earlier_fixed hG).sub d.right) true).P
