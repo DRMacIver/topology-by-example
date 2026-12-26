@@ -1,5 +1,6 @@
 problem_id: TBE-OP-0444
-resolution: disproved
+resolution: literature_resolution
+side: disproved
 contributor: Evgenii Pavlov
 github: ep599
 agent: Codex
@@ -15,4 +16,7 @@ notes: >-
   onto [0, ω₁) extends to a continuous surjection from Y = Z ⊕ 1 onto X
   by sending the isolated extra point to ω₁. Pullback embeds Cp(X) into
   Cp(Y), which is Lindelöf as a product of Cp(Z) and the real line.
-  At ω₁ the countable tightness conclusion fails.
+  At ω₁ the countable tightness conclusion fails. A simpler example of
+  the same kind is in V. V. Tkachuk, A Cp-Theory Problem Book:
+  Topological and Function Spaces (2011), Problems S.316 and S.318:
+  Cp(ω₁) is Lindelöf and Cp(ω₁ + 1) embeds in it.

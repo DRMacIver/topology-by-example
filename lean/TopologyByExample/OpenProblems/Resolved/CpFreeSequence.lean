@@ -21,6 +21,11 @@ uncountably many tests of the same size and precision. The proof
 compares a cluster point of the test tuples with the separation
 of initial and final segments of the free sequence.
 
+For compact spaces, O. Okunev, *Tightness of compact spaces is preserved by the
+t-equivalence relation*, Comment. Math. Univ. Carolin. 43 (2002), 335–342,
+proves by a different argument that tightness does not increase under
+such embeddings.
+
 This file was written by Codex (OpenAI's GPT-6 model) under the direction
 of Evgenii Pavlov.
 -/

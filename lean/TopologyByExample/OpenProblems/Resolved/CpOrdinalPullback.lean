@@ -22,6 +22,10 @@ An additional isolated point maps to the point at infinity. Pulling back
 functions gives the required embedding, although the compact target of
 the projection fails countable tightness.
 
+A simpler example of the same kind, embedding Cp(ω₁ + 1) in the Lindelöf space
+Cp(ω₁), is in V. V. Tkachuk, *A Cp-Theory Problem Book: Topological and Function
+Spaces*, Problems S.316 and S.318.
+
 This file was written by Codex (OpenAI's GPT-6 model) under the direction
 of Evgenii Pavlov.
 -/
