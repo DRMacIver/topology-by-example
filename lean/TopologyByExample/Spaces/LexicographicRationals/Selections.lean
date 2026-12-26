@@ -12,9 +12,10 @@ public import TopologyByExample.Theorems.SparseTwin006
 # Single choices in the lexicographic rational power
 
 A closed set missing the eventually zero strings has size at most the
-continuum. Each member is the least member in some countable prefix.
-Under CH we can first cover the eventually zero strings and then the
-remaining closed set, using just one member of each given cover.
+continuum, because each of its points is its least element in some cylinder
+and so is determined by a countable prefix. Under CH we can first cover the
+eventually zero strings and then the remaining closed set, using just one
+member of each given cover.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

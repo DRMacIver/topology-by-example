@@ -64667,8 +64667,8 @@
       ],
       "source_id": "qagt-v29n2-p91-tall",
       "locator": "Problem 5.4 (S_fin), p. 8",
-      "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "axioms_or_forcing_note": "ZFC; the answer is negative under CH",
+      "status_notes": "Under CH the answer is negative: the strings of nonnegative rationals of length omega_1, with the lexicographic order topology, form a regular T_1 Lindelof space that satisfies S_1^{omega_1}(O, O), and so S_{fin}^{omega_1}(O, O), although ONE has a winning strategy in G_{fin}^{omega_1}(O, O). The space is a variant of the compact example of Dias and Tall (Indestructibility of compact spaces, arXiv:1211.1719, Theorem 1.9) for the version with single selections, TBE-OP-1325. A compact space cannot serve here, because TWO wins the finite-selection game on it in one inning.",
       "rank": 2169,
       "id": "TBE-OP-2169"
     },

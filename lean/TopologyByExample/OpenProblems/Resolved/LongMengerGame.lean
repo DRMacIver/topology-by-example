@@ -16,6 +16,10 @@ import TopologyByExample.Spaces.LexicographicRationals.Selections
 Under CH the lexicographic power of the nonnegative rationals admits single
 selections at length ω₁, but ONE wins even against finite replies.
 
+The space is a variant of the compact binary example of Dias and Tall,
+*Indestructibility of compact spaces*, arXiv:1211.1719v2, Theorem 1.9, which
+concerns single replies. On a compact space TWO wins with finite replies.
+
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
 -/
