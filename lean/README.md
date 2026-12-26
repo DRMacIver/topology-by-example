@@ -727,6 +727,10 @@ at one corner to separate local arc connectedness from arc connectedness.
 `Spaces/CocompactOrdinal.lean` separates the compact map and compact subspace
 tests in a space with unique sequential limits.
 `Theorems/CutPointDensity.lean` bounds the size of a cut-point space using a dense set.
+`Theorems/SymmetrizableSize.lean` bounds the cardinality of symmetrizable spaces of weight at most ℵ₁.
+`Spaces/TailFan.lean` describes a fan of weight greater than the continuum with a Gδ diagonal.
+`Theorems/TailFanSelection.lean` uses the criterion of `Theorems/CountableExceptions.lean` to
+make this fan ω-Rothberger under CH.
 `Theorems/PCompactTests.lean` and `Theorems/PSpaceCovers.lean` analyse compact maps,
 cover selection and Markov strategies for P-spaces.
 `Theorems/ScottMinima.lean` partitions subparacompact Scott spaces and C-spaces into

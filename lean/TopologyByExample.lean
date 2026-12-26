@@ -3527,6 +3527,7 @@ public import TopologyByExample.Spaces.SequenceLinePreimageInBetaD
 public import TopologyByExample.Spaces.SequentialBernstein
 public import TopologyByExample.Spaces.SequentialBridgeTreeLabels
 public import TopologyByExample.Spaces.SequentialFan
+public import TopologyByExample.Theorems.TailFanSelection
 public import TopologyByExample.Spaces.SharedContraction
 public import TopologyByExample.Spaces.SharedFort
 public import TopologyByExample.Spaces.SharedInterval
@@ -3901,6 +3902,7 @@ public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CantorCubeSequences
 public import TopologyByExample.Theorems.CardinalBoundTransfers
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
+public import TopologyByExample.Theorems.SymmetrizableSize
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CdhPairs
 public import TopologyByExample.Theorems.CdhPairsComponents

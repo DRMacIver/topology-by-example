@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11381
+resolution: consistent
+side: consistent_not
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_op11381_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Every symmetrizable space with a basis of size at most ℵ₁ has cardinality at most the
+  continuum. Each point is determined by membership in countably many basic open sets,
+  since otherwise recursion along ω₁ contradicts the symmetric ball criterion. Under CH this rules out
+  the requested example. Its existence in another model remains open.
