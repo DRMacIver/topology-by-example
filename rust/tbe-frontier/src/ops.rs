@@ -522,17 +522,13 @@ impl OperatorBank {
                     if satisfied || two {
                         continue;
                     }
-                    match unassigned {
-                        None => return None,
-                        Some(lc) => {
-                            if scratch.out.has(lit_neg(lc) as usize) {
-                                return None;
-                            }
-                            scratch.out.set(lc as usize);
-                            scratch.queue.push(lc);
-                            changed = true;
-                        }
+                    let lc = unassigned?;
+                    if scratch.out.has(lit_neg(lc) as usize) {
+                        return None;
                     }
+                    scratch.out.set(lc as usize);
+                    scratch.queue.push(lc);
+                    changed = true;
                 }
                 if !changed {
                     break;

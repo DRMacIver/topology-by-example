@@ -143,7 +143,10 @@ pub fn compute_shadow_impact(
                     total_reserve_kills: 0,
                     sccs_killed: 0,
                     antichain_kills: 0,
-                    note: format!("CONTRADICTED by verified profile(s): {:?}", &rv.contradicting_profiles[..rv.contradicting_profiles.len().min(5)]),
+                    note: format!(
+                        "CONTRADICTED by verified profile(s): {:?}",
+                        &rv.contradicting_profiles[..rv.contradicting_profiles.len().min(5)]
+                    ),
                 };
             }
 
@@ -153,7 +156,10 @@ pub fn compute_shadow_impact(
                 .iter()
                 .map(|(p, pos)| Lit::from_signed(kb_index.prop_idx[p], !*pos))
                 .collect();
-            clause.push(Lit::from_signed(kb_index.prop_idx[&r.conclusion.0], r.conclusion.1));
+            clause.push(Lit::from_signed(
+                kb_index.prop_idx[&r.conclusion.0],
+                r.conclusion.1,
+            ));
             sat.add_clause(clause);
 
             let mut killed = vec![false; reserve.triples.len()];
@@ -221,7 +227,10 @@ pub fn compute_shadow_impact(
                     total_reserve_kills: 0,
                     sccs_killed: 0,
                     antichain_kills: 0,
-                    note: format!("INCONSISTENT with verified ZFC: {:?}", sv.verified_unsat_core),
+                    note: format!(
+                        "INCONSISTENT with verified ZFC: {:?}",
+                        sv.verified_unsat_core
+                    ),
                 };
             }
             if let Some(ref w) = sv.already_witnessed_by {
@@ -243,10 +252,11 @@ pub fn compute_shadow_impact(
             }
 
             let mut seed = Vec::new();
-            let iter = sp
-                .facts
-                .iter()
-                .chain(if include_extra { sp.extra.iter() } else { [].iter() });
+            let iter = sp.facts.iter().chain(if include_extra {
+                sp.extra.iter()
+            } else {
+                [].iter()
+            });
             for (p, pos) in iter {
                 seed.push(lit_code(kb_index.prop_idx[p], *pos));
             }

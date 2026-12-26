@@ -35,7 +35,7 @@ impl LitBits {
     #[inline]
     pub fn new(n_lits: usize) -> Self {
         Self {
-            words: vec![0u64; (n_lits + 63) / 64],
+            words: vec![0u64; n_lits.div_ceil(64)],
         }
     }
 
@@ -154,7 +154,7 @@ impl ProfileColumns {
     ) -> Self {
         let collected: Vec<&LitBits> = profiles.into_iter().collect();
         let n_profiles = collected.len();
-        let n_words = (n_profiles + 63) / 64;
+        let n_words = n_profiles.div_ceil(64);
         let mut cols = vec![0u64; n_lits * n_words];
         for (pi, bits) in collected.iter().enumerate() {
             let w = pi >> 6;

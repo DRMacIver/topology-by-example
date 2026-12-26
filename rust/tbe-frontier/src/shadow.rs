@@ -96,12 +96,12 @@ pub struct ShadowValidationReport {
     pub spaces: Vec<SpaceValidation>,
 }
 
+/// Signed premises and an optional conclusion. A missing conclusion denotes a contradiction.
+pub type IndexedRule = (Vec<(usize, bool)>, Option<(usize, bool)>);
+
 /// Build an unconditional ZFC `SatSolver` over `0..n_props` from `kb_index`, optionally
 /// appending shadow rules (for checking mutual consistency).
-pub fn build_zfc_prop_solver(
-    kb_index: &KbIndex,
-    extra_rules: &[(Vec<(usize, bool)>, Option<(usize, bool)>)],
-) -> SatSolver {
+pub fn build_zfc_prop_solver(kb_index: &KbIndex, extra_rules: &[IndexedRule]) -> SatSolver {
     let n_props = kb_index.kb.properties.len();
     let mut sat = SatSolver::new();
     sat.ensure_vars(n_props);
@@ -165,7 +165,7 @@ pub fn validate_overlay(
     let mut base_sat = build_zfc_prop_solver(kb_index, &[]);
 
     let mut rule_reports = Vec::with_capacity(overlay.rules.len());
-    let mut valid_extra_clauses: Vec<(Vec<(usize, bool)>, Option<(usize, bool)>)> = Vec::new();
+    let mut valid_extra_clauses: Vec<IndexedRule> = Vec::new();
 
     let mut rules_valid_new = 0usize;
     let mut rules_already_implied = 0usize;
@@ -220,7 +220,9 @@ pub fn validate_overlay(
             let hyps_hold = hyps_idx
                 .iter()
                 .all(|&(pi, pos)| prof.bits.has(Lit::from_signed(pi, pos).0 as usize));
-            let concl_false = prof.bits.has(Lit::from_signed(concl.0, !concl.1).0 as usize);
+            let concl_false = prof
+                .bits
+                .has(Lit::from_signed(concl.0, !concl.1).0 as usize);
             if hyps_hold && concl_false {
                 contradicting.push(prof.id.clone());
             }
@@ -258,10 +260,11 @@ pub fn validate_overlay(
         let mut unknown = Vec::new();
         let mut fact_lits = Vec::new();
         let mut seen = vec![None::<bool>; n_props];
-        let iter = sp
-            .facts
-            .iter()
-            .chain(if include_extra { sp.extra.iter() } else { [].iter() });
+        let iter = sp.facts.iter().chain(if include_extra {
+            sp.extra.iter()
+        } else {
+            [].iter()
+        });
         for (p, pos) in iter {
             match kb_index.prop_idx.get(p) {
                 Some(&pi) => {
@@ -313,11 +316,17 @@ pub fn validate_overlay(
 
         let (cons_v, core_v) = match base_sat.solve(&fact_lits) {
             SolveResult::Sat => (true, Vec::new()),
-            SolveResult::Unsat(core) => (false, core.into_iter().map(|l| fmt_lit(kb_index, l)).collect()),
+            SolveResult::Unsat(core) => (
+                false,
+                core.into_iter().map(|l| fmt_lit(kb_index, l)).collect(),
+            ),
         };
         let (cons_s, core_s) = match shadow_sat.solve(&fact_lits) {
             SolveResult::Sat => (true, Vec::new()),
-            SolveResult::Unsat(core) => (false, core.into_iter().map(|l| fmt_lit(kb_index, l)).collect()),
+            SolveResult::Unsat(core) => (
+                false,
+                core.into_iter().map(|l| fmt_lit(kb_index, l)).collect(),
+            ),
         };
         if !cons_v {
             spaces_inconsistent_verified += 1;
@@ -374,14 +383,19 @@ pub fn augment_kb(
         .collect();
 
     for r in &overlay.rules {
-        if r.hypotheses.iter().any(|(p, _)| !prop_idx.contains_key(p.as_str()))
+        if r.hypotheses
+            .iter()
+            .any(|(p, _)| !prop_idx.contains_key(p.as_str()))
             || !prop_idx.contains_key(r.conclusion.0.as_str())
         {
             continue;
         }
         out.implications.push(ImplicationDef {
             id: format!("shadow-rule-{}", r.id),
-            name: format!("[SHADOW] {}", if r.name.is_empty() { &r.id } else { &r.name }),
+            name: format!(
+                "[SHADOW] {}",
+                if r.name.is_empty() { &r.id } else { &r.name }
+            ),
             axioms: Vec::new(),
             conditions: Vec::new(),
             hypotheses: r.hypotheses.clone(),
@@ -398,10 +412,11 @@ pub fn augment_kb(
         let mut facts = Vec::new();
         let mut pos_props = Vec::new();
         let mut neg_props = Vec::new();
-        let iter = sp
-            .facts
-            .iter()
-            .chain(if include_extra { sp.extra.iter() } else { [].iter() });
+        let iter = sp.facts.iter().chain(if include_extra {
+            sp.extra.iter()
+        } else {
+            [].iter()
+        });
         let mut ok = true;
         for (p, val) in iter {
             let Some(&pi) = prop_idx.get(p.as_str()) else {
@@ -433,7 +448,10 @@ pub fn augment_kb(
         neg_props.dedup();
         out.spaces.push(SpaceDef {
             id: format!("shadow-space-{}", sp.id),
-            name: format!("[SHADOW] {}", if sp.name.is_empty() { &sp.id } else { &sp.name }),
+            name: format!(
+                "[SHADOW] {}",
+                if sp.name.is_empty() { &sp.id } else { &sp.name }
+            ),
             aliases: Vec::new(),
             subject: format!("[SHADOW] {}", sp.name),
             family: None,

@@ -174,8 +174,8 @@ fn mine_small(pool: &BuiltPool, max_arity: usize, filter: &MineFilter) -> MinedG
                 let b_start = (a | 1) + 1;
                 let nw = cols.n_words;
                 let mut pair_ok: Vec<u16> = Vec::new();
-                for b in b_start..n_lits {
-                    if !single_ok[b] || lit_prop(b as u16) == pa {
+                for (b, &ok) in single_ok.iter().enumerate().skip(b_start) {
+                    if !ok || lit_prop(b as u16) == pa {
                         continue;
                     }
                     let cb = cols.col(b);
@@ -206,13 +206,12 @@ fn mine_small(pool: &BuiltPool, max_arity: usize, filter: &MineFilter) -> MinedG
                 if max_arity < 3 {
                     return sh;
                 }
-                let pair_ok_len = pair_ok.len();
-                for bi in 0..pair_ok_len {
-                    let b = pair_ok[bi] as usize;
+                for (bi, &b) in pair_ok.iter().enumerate() {
+                    let b = b as usize;
                     let cb = cols.col(b);
                     let b_prop = lit_prop(b as u16);
-                    for ci in (bi + 1)..pair_ok_len {
-                        let c = pair_ok[ci] as usize;
+                    for &c in &pair_ok[bi + 1..] {
+                        let c = c as usize;
                         if lit_prop(c as u16) == b_prop || (c & !1) == (b & !1) {
                             continue;
                         }
@@ -398,10 +397,7 @@ impl CompiledMineFilter {
                 return false;
             }
         }
-        if self.no_any_1miss && cols_full.has_explicit_1miss_compat(q) {
-            return false;
-        }
-        true
+        !(self.no_any_1miss && cols_full.has_explicit_1miss_compat(q))
     }
 }
 
@@ -461,8 +457,8 @@ where
                 let cb = cols_sub.col(b);
                 let c_start = (b | 1) + 1;
                 let mut pair_ok: Vec<u16> = Vec::new();
-                for c in c_start..n_lits {
-                    if !single_ok[c] || lit_prop(c as u16) == pb {
+                for (c, &ok) in single_ok.iter().enumerate().skip(c_start) {
+                    if !ok || lit_prop(c as u16) == pb {
                         continue;
                     }
                     let cc = cols_sub.col(c);
@@ -477,14 +473,13 @@ where
                         pair_ok.push(c as u16);
                     }
                 }
-                let m = pair_ok.len();
                 let mut q = Vec::with_capacity(fixed_lits.len() + 3);
-                for ci in 0..m {
-                    let c = pair_ok[ci] as usize;
+                for (ci, &c) in pair_ok.iter().enumerate() {
+                    let c = c as usize;
                     let cc = cols_sub.col(c);
                     let pc = lit_prop(c as u16);
-                    for di in (ci + 1)..m {
-                        let d = pair_ok[di] as usize;
+                    for &d in &pair_ok[ci + 1..] {
+                        let d = d as usize;
                         if lit_prop(d as u16) == pc || (d & !1) == (c & !1) {
                             continue;
                         }
@@ -952,7 +947,7 @@ pub fn filter_mined(
             || solver_from_clauses(n_props, &pool.zfc_clauses),
             |sat, q| {
                 let d = done.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
-                if d % 250_000 == 0 {
+                if d.is_multiple_of(250_000) {
                     eprintln!(
                         "  [filter-mined] progress {d}/{input} ({:.1}s)",
                         t0.elapsed().as_secs_f64()

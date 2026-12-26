@@ -350,12 +350,14 @@ pub fn verify_antichain_certificate(
     Ok(())
 }
 
-/// Compute exact transitive reachability CSR on a condensation DAG.
-/// Returns `(topo_map_old_to_new, down_indptr, down_indices, up_indptr, up_indices)`.
+/// Row pointers and column indices of a compressed sparse row adjacency matrix.
+type Adjacency = (Vec<usize>, Vec<u32>);
+
+/// Compute the topological renumbering and the downstream and upstream closures.
 fn compute_reachability(
     n_sccs: usize,
     raw_edges: &[(u32, u32)],
-) -> (Vec<u32>, Vec<usize>, Vec<u32>, Vec<usize>, Vec<u32>) {
+) -> (Vec<u32>, Adjacency, Adjacency) {
     let mut g: Vec<Vec<u32>> = vec![Vec::new(); n_sccs];
     let mut indeg = vec![0usize; n_sccs];
     for &(u, v) in raw_edges {
@@ -373,8 +375,8 @@ fn compute_reachability(
 
     // Kahn topological sort: sources first, sinks last.
     let mut order = Vec::with_capacity(n_sccs);
-    for u in 0..n_sccs {
-        if indeg[u] == 0 {
+    for (u, &degree) in indeg.iter().enumerate() {
+        if degree == 0 {
             order.push(u as u32);
         }
     }
@@ -414,10 +416,10 @@ fn compute_reachability(
     let mut bfs = Vec::new();
     down_indptr.push(0usize);
 
-    for u in 0..n_sccs {
+    for (u, neighbours) in ng.iter().enumerate() {
         bfs.clear();
         let tag = u as u32;
-        for &v in &ng[u] {
+        for &v in neighbours {
             let vu = v as usize;
             if vis[vu] != tag {
                 vis[vu] = tag;
@@ -457,7 +459,11 @@ fn compute_reachability(
         }
     }
 
-    (old_to_new, down_indptr, down_indices, up_indptr, up_indices)
+    (
+        old_to_new,
+        (down_indptr, down_indices),
+        (up_indptr, up_indices),
+    )
 }
 
 /// Build the full operator-implication reachability DAG, propagate exclusions backward,
@@ -651,7 +657,7 @@ pub fn build_dag(
         }
     }
 
-    let (old_to_new, down_indptr, down_indices, up_indptr, up_indices) =
+    let (old_to_new, (down_indptr, down_indices), (up_indptr, up_indices)) =
         compute_reachability(n_sccs, &scc_edges);
 
     let comp_of: Vec<u32> = (0..n)
@@ -738,7 +744,7 @@ mod tests {
                 ce.push((comp[u as usize], comp[v as usize]));
             }
         }
-        let (_, dp, di, up, ui) = compute_reachability(ns, &ce);
+        let (_, (dp, di), (up, ui)) = compute_reachability(ns, &ce);
         let elig: Vec<u32> = (0..ns as u32).collect();
         let sink = maximum_antichain_induced(&elig, &dp, &di, true);
         let src = maximum_antichain_induced(&elig, &up, &ui, false);

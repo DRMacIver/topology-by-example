@@ -332,9 +332,11 @@ pub fn compute_minhash_buckets(
 ) -> Vec<[u32; 4]> {
     let n = reserve.triples.len();
     let mut out = vec![[0u32; 4]; n];
-    for band in 0..4usize {
-        let s1 = splitmix64(seed.wrapping_add((band as u64) * 2 + 11));
-        let s2 = splitmix64(seed.wrapping_add((band as u64) * 2 + 17));
+    // Use eight distinct salts so no two bands share a hash.
+    let salts = [(11, 19), (13, 21), (15, 23), (17, 25)];
+    for (band, (a, b)) in salts.into_iter().enumerate() {
+        let s1 = splitmix64(seed.wrapping_add(a));
+        let s2 = splitmix64(seed.wrapping_add(b));
         let h1: Vec<u32> = (0..n_profiles)
             .map(|i| splitmix64(s1 ^ (i as u64)) as u32)
             .collect();
@@ -344,8 +346,7 @@ pub fn compute_minhash_buckets(
         let mut dict: FxHashMap<u64, u32> = FxHashMap::default();
         for (ti, item) in reserve.triples.iter().enumerate() {
             if item.narrow_near.is_empty() {
-                // Zero-near-witness triples are the hardest cases; give each a unique bucket
-                // ID from the top of the u32 range so they never collide into a capped bucket.
+                // An empty set has no minimum. Give each such question its own bucket.
                 out[ti][band] = u32::MAX - (ti as u32);
                 continue;
             }
@@ -525,8 +526,7 @@ pub fn compute_metrics(
     dag: &ReachabilityDag,
     selected: &[usize],
     buckets: &[[u32; 4]],
-    eligible_triples: usize,
-    eligible_sccs: usize,
+    (eligible_triples, eligible_sccs): (usize, usize),
     antichain_width: usize,
     seed: u64,
 ) -> SelectionMetrics {
@@ -668,7 +668,7 @@ fn compute_tiered_antichains(
     tiers.push(cert0.antichain);
 
     // Tier 1: incomparable compat_named_1miss == 1.
-    if max_compat_named_1miss.map_or(true, |m| m >= 1) {
+    if max_compat_named_1miss.is_none_or(|m| m >= 1) {
         let m1: Vec<bool> = (0..n)
             .map(|i| {
                 mask[i]
@@ -683,7 +683,7 @@ fn compute_tiered_antichains(
     }
 
     // Tier 2: incomparable residual (>= 2) only if needed to reach target_n.
-    if total < target_n && max_compat_named_1miss.map_or(true, |m| m >= 2) {
+    if total < target_n && max_compat_named_1miss.is_none_or(|m| m >= 2) {
         let m2: Vec<bool> = (0..n)
             .map(|i| mask[i] && !forbidden[dag.comp_of[i] as usize])
             .collect();
@@ -1001,7 +1001,7 @@ pub fn select_portfolio(
                 }
             }
             let chosen = batch.swap_remove(best_pos);
-            deferred.extend(batch.drain(..));
+            deferred.append(&mut batch);
             commit(chosen, &mut near_w, &mut down_w, &mut up_w, &mut counts);
             selected.push(chosen);
         }
@@ -1031,8 +1031,7 @@ pub fn select_portfolio(
         dag,
         &selected,
         &buckets,
-        eligible_triples,
-        eligible_sccs,
+        (eligible_triples, eligible_sccs),
         antichain_width,
         cfg.seed,
     );
@@ -1097,7 +1096,7 @@ pub fn deep_verify_and_backfill(
         .map(|it| {
             let clean = query_triple_clean(&engine, &reserve.prop_ids, &it.lits, deep_budget).1;
             let count = counter.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
-            if count % 500 == 0 {
+            if count.is_multiple_of(500) {
                 eprintln!(
                     "  deep-verify {count}/{} ({:.1}s)",
                     portfolio.items.len(),
@@ -1237,8 +1236,7 @@ pub fn deep_verify_and_backfill(
         dag,
         &kept,
         &buckets,
-        eligible_triples,
-        eligible_sccs,
+        (eligible_triples, eligible_sccs),
         width,
         cfg.seed,
     );

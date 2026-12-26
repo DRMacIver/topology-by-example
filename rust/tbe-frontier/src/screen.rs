@@ -418,7 +418,7 @@ pub fn screen_triples(
             .map(|tri| {
                 let res = query_triple_clean(&engine, &pool.prop_ids, tri, budget);
                 let d = done.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
-                if d % 10_000 == 0 || d == total {
+                if d.is_multiple_of(10_000) || d == total {
                     let secs = t0.elapsed().as_secs_f64().max(0.001);
                     let rate = d as f64 / secs;
                     let eta = (total - d) as f64 / rate;
@@ -542,8 +542,8 @@ pub fn screen_triples(
                 OpProgram::BinaryLeftFixed(_, _) => 2,
                 _ => 1,
             };
-            let mut sig_cache: FxHashMap<(Vec<u64>, u64, u64), Result<(), Vec<u16>>> =
-                FxHashMap::default();
+            type Signature = (Vec<u64>, u64, u64);
+            let mut sig_cache: FxHashMap<Signature, Result<(), Vec<u16>>> = FxHashMap::default();
             let mut found = Vec::new();
 
             for (ri, &ti) in reps.iter().enumerate() {
@@ -1005,7 +1005,7 @@ mod tests {
             independent_cases: vec![],
             cardinals: vec![],
         };
-        let kb = KnowledgeBase {
+        KnowledgeBase {
             version: KB_VERSION,
             fingerprint: "op-contra-test".into(),
             properties: props,
@@ -1117,8 +1117,7 @@ mod tests {
             concrete_relations: vec![],
             open_problems: vec![],
             problem_links: vec![],
-        };
-        kb
+        }
     }
 
     #[test]

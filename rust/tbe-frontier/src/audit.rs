@@ -34,44 +34,38 @@ pub fn draw_blind_sample(
     per_arm: usize,
     seed: u64,
 ) -> AuditDraw {
-    let mut by_q: HashMap<String, (Vec<String>, usize, Vec<u16>, i16, u32)> = HashMap::new();
+    let mut by_q = BTreeMap::new();
     for (arm_idx, (arm_name, pf)) in portfolios.iter().enumerate() {
         let mut idxs: Vec<usize> = (0..pf.items.len()).collect();
         shuffle_indices(&mut idxs, seed.wrapping_add((arm_idx as u64) * 7919));
         for &pos in idxs.iter().take(per_arm) {
             let it = &pf.items[pos];
             let q = format_query(prop_ids, &it.lits);
-            let entry = by_q
-                .entry(q)
-                .or_insert_with(|| (Vec::new(), it.reserve_index, it.lits.clone(), it.max_compat_cov, it.compat_named_1miss));
-            if !entry.0.contains(arm_name) {
-                entry.0.push(arm_name.clone());
+            let (arms, _) = by_q.entry(q).or_insert_with(|| (Vec::new(), it));
+            if !arms.contains(arm_name) {
+                arms.push(arm_name.clone());
             }
         }
     }
-    let mut entries: Vec<(String, Vec<String>, usize, Vec<u16>, i16, u32)> = by_q
-        .into_iter()
-        .map(|(q, (arms, ri, lits, mc, m1))| (q, arms, ri, lits, mc, m1))
-        .collect();
-    entries.sort_by(|a, b| a.0.cmp(&b.0));
+    let entries: Vec<_> = by_q.into_iter().collect();
     let mut order: Vec<usize> = (0..entries.len()).collect();
     shuffle_indices(&mut order, seed ^ 0xabcdef012345);
 
     let mut blind_items = Vec::with_capacity(entries.len());
     let mut key = Vec::with_capacity(entries.len());
     for (bid, &ei) in order.iter().enumerate() {
-        let (ref q, ref arms, ri, ref lits, mc, m1) = entries[ei];
+        let (q, (arms, item)) = &entries[ei];
         blind_items.push(BlindItem {
             blind_id: bid + 1,
             query: q.clone(),
-            lits: lits.clone(),
+            lits: item.lits.clone(),
         });
         key.push(BlindKeyEntry {
             blind_id: bid + 1,
             arms: arms.clone(),
-            reserve_index: ri,
-            max_compat_cov: mc,
-            compat_named_1miss: m1,
+            reserve_index: item.reserve_index,
+            max_compat_cov: item.max_compat_cov,
+            compat_named_1miss: item.compat_named_1miss,
         });
     }
     AuditDraw { blind_items, key }
@@ -89,7 +83,10 @@ pub fn wilson_95(k: usize, n: usize) -> (f64, f64) {
     let denom = 1.0 + z2 / nf;
     let center = (p + z2 / (2.0 * nf)) / denom;
     let half = z * ((p * (1.0 - p) + z2 / (4.0 * nf)) / nf).sqrt() / denom;
-    ((center - half).max(0.0) * 100.0, (center + half).min(1.0) * 100.0)
+    (
+        (center - half).max(0.0) * 100.0,
+        (center + half).min(1.0) * 100.0,
+    )
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -115,7 +112,10 @@ pub struct ArmAuditSummary {
 }
 
 pub fn summarize_audit(key: &[BlindKeyEntry], ratings: &[AuditRating]) -> Vec<ArmAuditSummary> {
-    let rmap: HashMap<usize, &str> = ratings.iter().map(|r| (r.blind_id, r.rating.as_str())).collect();
+    let rmap: HashMap<usize, &str> = ratings
+        .iter()
+        .map(|r| (r.blind_id, r.rating.as_str()))
+        .collect();
     let mut arms_set: BTreeMap<String, Vec<&BlindKeyEntry>> = BTreeMap::new();
     for ke in key {
         for arm in &ke.arms {
