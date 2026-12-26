@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3085
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GutevSelections.op3085
+notes: >-
+  At noncompact values, upper semicontinuity gives one-sided
+  Hausdorff control. Well-order centers of balls and remove closures
+  of earlier hits to get point-finite approximations on these points.
+  The closed remainder has relatively compact values. Refinement
+  and uniform convergence give the selection, also answering
+  TBE-OP-3849 via its existing equivalence.
