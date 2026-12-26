@@ -1426,6 +1426,7 @@ public import TopologyByExample.Operators.SubsetRefinement
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.SumCompactCovers
 public import TopologyByExample.Operators.SumExtendedTransfers
+public import TopologyByExample.Operators.SumKThree
 public import TopologyByExample.Operators.SumReflection
 public import TopologyByExample.Operators.SumPreconnected
 public import TopologyByExample.Operators.SumRetractProperties
@@ -2220,6 +2221,7 @@ public import TopologyByExample.Spaces.IndependentPowerset
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.InfiniteCage
 public import TopologyByExample.Spaces.InjectiveMADCompact
+public import TopologyByExample.Spaces.InjectiveMADTests
 public import TopologyByExample.Spaces.IntegerBroom
 public import TopologyByExample.Spaces.IntegerGroup
 public import TopologyByExample.Spaces.InterlockingInterval
