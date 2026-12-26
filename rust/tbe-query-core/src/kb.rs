@@ -518,8 +518,12 @@ pub struct UniversalRelationLaw {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RelationalPropTransfer {
     pub id: String,
-    /// `"embeds"` (target -> source) or `"surjects"` (source -> target)
+    /// `"embeds"` or `"surjects"`. Surjections always transfer from source to target.
     pub relation: String,
+    /// For an embedding, pass a property from the subspace to the ambient space.
+    /// Older KBs contain only restrictions, which run from target to source.
+    #[serde(default)]
+    pub embedding_forward: bool,
     #[serde(default)]
     pub embed_quals: EmbedQuals,
     #[serde(default)]
@@ -531,6 +535,17 @@ pub struct RelationalPropTransfer {
     pub guards: Vec<(String, String, bool)>,
     pub lean_term: String,
     pub lean_module: String,
+}
+
+impl RelationalPropTransfer {
+    /// Return premise and conclusion endpoints. The map and guard roles never change direction.
+    pub fn endpoints<T>(&self, source: T, target: T) -> (T, T) {
+        if self.relation == "embeds" && !self.embedding_forward {
+            (target, source)
+        } else {
+            (source, target)
+        }
+    }
 }
 
 /// Concrete verified relation between two named spaces (or universal conditional map).

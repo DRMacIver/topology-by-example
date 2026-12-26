@@ -106,6 +106,7 @@ pub enum ClauseLabel {
         edge_embed_quals: EmbedQuals,
         edge_map_quals: MapQuals,
         req_embed_quals: EmbedQuals,
+        premise_on_source: bool,
         transfer_id: String,
         premise_prop: String,
         conclusion_prop: String,
@@ -2105,7 +2106,7 @@ impl DpllEnv {
                             continue;
                         };
                         let applies = if tr.relation == "embeds" {
-                            tr.embed_quals.is_bare()
+                            !tr.embedding_forward && tr.embed_quals.is_bare()
                         } else if tr.relation == "surjects" {
                             open_map.entails(tr.map_quals)
                         } else {
@@ -2483,14 +2484,14 @@ impl DpllEnv {
                     {
                         continue;
                     }
-                    // For embedding `source ↪ target`: premise holds on TARGET => conclusion holds on SOURCE!
+                    let (premise, conclusion) = tr.endpoints(e.source, e.target);
                     if let (Some(&pi), Some(&ci)) = (
                         kb.prop_idx.get(&tr.premise_prop),
                         kb.prop_idx.get(&tr.conclusion_prop),
                     ) {
                         let mut clause = vec![
-                            Lit::neg(self.prop_var(e.target, pi)),
-                            Lit::pos(self.prop_var(e.source, ci)),
+                            Lit::neg(self.prop_var(premise, pi)),
+                            Lit::pos(self.prop_var(conclusion, ci)),
                         ];
                         let guards = tr
                             .guards
@@ -2524,6 +2525,7 @@ impl DpllEnv {
                                     edge_embed_quals: e.quals_for(tr.embed_quals),
                                     edge_map_quals: MapQuals::CONTINUOUS,
                                     req_embed_quals: tr.embed_quals,
+                                    premise_on_source: tr.embedding_forward,
                                     transfer_id: tr.id.clone(),
                                     premise_prop: tr.premise_prop.clone(),
                                     conclusion_prop: tr.conclusion_prop.clone(),
@@ -2590,6 +2592,7 @@ impl DpllEnv {
                                     edge_embed_quals: EmbedQuals::BARE,
                                     edge_map_quals: e.quals_for(tr.map_quals),
                                     req_embed_quals: EmbedQuals::BARE,
+                                    premise_on_source: true,
                                     transfer_id: tr.id.clone(),
                                     premise_prop: tr.premise_prop.clone(),
                                     conclusion_prop: tr.conclusion_prop.clone(),

@@ -1108,6 +1108,7 @@ pub fn proof_from_contradiction(
                 edge_embed_quals,
                 edge_map_quals,
                 req_embed_quals,
+                premise_on_source,
                 transfer_id,
                 premise_prop,
                 conclusion_prop,
@@ -1156,7 +1157,7 @@ pub fn proof_from_contradiction(
                 let mut lean_lines =
                     derived_map_step(k, deriv, MapGoal::Map(shape), &c.space_exprs, kb, &mut imports);
                 let (premise_at, conclusion_at) =
-                    if relation == "embeds" { (&t_lean, &s_lean) } else { (&s_lean, &t_lean) };
+                    if *premise_on_source { (&s_lean, &t_lean) } else { (&t_lean, &s_lean) };
                 lean_lines.push(format!(
                     "have _rel{k} : (∃ f : ({s_lean}) → ({t_lean}), {}) → ({}) → {guard_sig}({}) := by",
                     shape.predicate(),

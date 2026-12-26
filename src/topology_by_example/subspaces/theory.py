@@ -42,15 +42,16 @@ def _signed(prop, positive):
 
 
 def embedding_rules(transfers):
-    """For embeds(Y,X), the target X supplies the premise and Y gets the conclusion."""
+    """For embeds(Y,X), keep guard roles fixed even when transferring from Y to X."""
     prefix = {'source': 'Y.', 'target': 'X.'}
     for rule in embeddings(transfers):
         if rule.get('embed_guard'):
             # Operand conditions are meaningful only for a specific constructor.
             continue
         guards = [_signed(prefix[role] + p, b) for role, p, b in rule.get('guards', ())]
-        yield (rule['id'], [*qualifiers(rule), *guards, 'X.' + rule['premise_prop']],
-               'Y.' + rule['conclusion_prop'])
+        src, dst = ('Y.', 'X.') if rule.get('embedding_forward') else ('X.', 'Y.')
+        yield (rule['id'], [*qualifiers(rule), *guards, src + rule['premise_prop']],
+               dst + rule['conclusion_prop'])
 
 
 def doubled(variables, rules, transfers=RELATIONAL_TRANSFERS):
@@ -79,10 +80,6 @@ def doubled(variables, rules, transfers=RELATIONAL_TRANSFERS):
         if not p.startswith('?'):
             implies(f'~proper X.{p}', f'Y.{p}', 'identity')
             implies(f'~proper Y.{p}', f'X.{p}', 'identity')
-    for p in ('nondegenerate at-least-three-points at-least-four-points '
-              'has-nontrivial-convergent-sequence contains-beta-nat').split():
-        implies('Y.' + p, 'X.' + p)
-
     # Equality, empty images and the topology of the range.
     implies('~proper', 'open closed dense')
     implies('closed dense', '~proper')
@@ -95,7 +92,6 @@ def doubled(variables, rules, transfers=RELATIONAL_TRANSFERS):
     implies('open nowhere-dense', 'Y.empty-space-property')
     implies('dense nowhere-dense', 'X.empty-space-property')
     implies('locally-closed ~nowhere-dense Y.subsingleton', 'open')
-    implies('locally-closed ~nowhere-dense Y.discrete', 'X.has-isolated-point')
     implies('closed X.connected proper Y.discrete', 'nowhere-dense')
     implies('X.t1 X.connected proper Y.discrete', 'nowhere-dense')
 
@@ -117,7 +113,6 @@ def doubled(variables, rules, transfers=RELATIONAL_TRANSFERS):
     implies('X.t-d Y.discrete', 'locally-closed')
     implies('X.t1 Y.finite', 'closed')
     implies('X.linearly-orderable', 'Y.go-space')
-    implies('dense X.semiregular Y.countable-pi-weight', 'X.countable-pi-weight')
 
     # Spaces where few different placements are possible.
     implies('X.discrete', 'open closed')
@@ -125,21 +120,6 @@ def doubled(variables, rules, transfers=RELATIONAL_TRANSFERS):
     implies('X.partition-topology open', 'closed')
     implies('X.partition-topology closed', 'open')
     implies('X.door ~open', 'closed')
-    implies('X.almost-discrete ~Y.discrete', 'Y.almost-discrete')
     implies('X.connected open closed proper', 'Y.empty-space-property')
     implies('X.hyperconnected ~nowhere-dense', 'dense')
-    implies('X.has-generic-point open ~Y.empty-space-property', 'Y.has-generic-point')
-    implies('X.has-focal-point closed ~Y.empty-space-property', 'Y.has-focal-point')
-
-    # Upward transfers, and the effect of density on isolated points.
-    implies('open Y.has-isolated-point', 'X.has-isolated-point')
-    implies('closed Y.has-closed-point', 'X.has-closed-point')
-    implies('closed Y.closed-discrete-continuum', 'X.closed-discrete-continuum')
-    implies('dense X.has-isolated-point', 'Y.has-isolated-point')
-    implies('dense X.t1 Y.has-isolated-point', 'X.has-isolated-point')
-    implies('~nowhere-dense X.scattered', 'Y.has-isolated-point')
-    for p in ('separable connected hyperconnected countable-chain-condition density-at-most-c '
-              'has-generic-point strongly-connected pseudocompact weakly-lindelof '
-              'baire second-category').split():
-        implies('dense Y.' + p, 'X.' + p)
     return Theory(ids, clauses)

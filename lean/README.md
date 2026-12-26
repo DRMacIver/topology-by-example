@@ -3639,6 +3639,8 @@ dense connected rigid open subspace of the complement.
   local homotopy conditions, the strong Choquet game and regular open sets.
   `Clopen` uses retractions for pseudocompactness, quasicomponents and zero sets.
   `Saturation` treats specialisation, coherence and well-filteredness for locally closed images.
+  `Core`, `Dense` and `Points` cover isolated points, discrete images and transfers from
+  a dense subspace to the ambient space.
   `Biconnected`, `Cuts`, `Dispersion` and `LocalOrder` treat connectedness, domain theory and
   homotopy. `CWDimension` concerns weak infinite dimension. `OrdinalCozero` and `OrdinalOrder`
   treat cozero complements and compatible orders on subspaces of ordinals.

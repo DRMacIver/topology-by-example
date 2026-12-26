@@ -4462,8 +4462,10 @@ public import TopologyByExample.Theorems.Subspaces.Clopen
 public import TopologyByExample.Theorems.Subspaces.Closed
 public import TopologyByExample.Theorems.Subspaces.CompactTests
 public import TopologyByExample.Theorems.Subspaces.Compacta
+public import TopologyByExample.Theorems.Subspaces.Core
 public import TopologyByExample.Theorems.Subspaces.CorsonKernel
 public import TopologyByExample.Theorems.Subspaces.Cuts
+public import TopologyByExample.Theorems.Subspaces.Dense
 public import TopologyByExample.Theorems.Subspaces.Dispersion
 public import TopologyByExample.Theorems.Subspaces.DoubleArrow
 public import TopologyByExample.Theorems.Subspaces.Dowker
@@ -4475,6 +4477,7 @@ public import TopologyByExample.Theorems.Subspaces.Ordinal
 public import TopologyByExample.Theorems.Subspaces.OrdinalCozero
 public import TopologyByExample.Theorems.Subspaces.OrdinalOrder
 public import TopologyByExample.Theorems.Subspaces.PiBases
+public import TopologyByExample.Theorems.Subspaces.Points
 public import TopologyByExample.Theorems.Subspaces.Rectangles
 public import TopologyByExample.Theorems.Subspaces.Refinements
 public import TopologyByExample.Theorems.Subspaces.Remainder

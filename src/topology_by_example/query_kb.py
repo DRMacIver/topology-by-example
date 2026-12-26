@@ -1443,6 +1443,7 @@ def _merge_discovered_relational_transfers(
         mq = tr.get("map_quals") or {}
         return (
             tr["relation"],
+            bool(tr.get("embedding_forward")),
             tuple(sorted(key for key, value in eq.items() if value)),
             bool(mq.get("open")),
             bool(mq.get("closed")),

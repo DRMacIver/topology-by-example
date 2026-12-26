@@ -89,6 +89,8 @@ def test_embedding_directions_and_hypotheses():
                 embed_quals=dict(open=False, closed=True, not_dense=True))
     assert list(embedding_rules([rule])) == [('r', ['closed', '~dense', '~Y.s', 'X.t', 'X.p'],
                                                'Y.q')]
+    assert list(embedding_rules([dict(rule, embedding_forward=True)])) == [
+        ('r', ['closed', '~dense', '~Y.s', 'X.t', 'Y.p'], 'X.q')]
     assert not list(embedding_rules([dict(rule, axioms=['ch']), dict(rule, relation='surjects'),
                                     dict(rule, embed_guard={'nonempty': 0})]))
     with pytest.raises(ValueError, match='qualifier'):

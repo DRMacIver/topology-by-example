@@ -861,6 +861,7 @@ mod tests {
                 RelationalPropTransfer {
                     id: "hereditary-metrizable".to_string(),
                     relation: "embeds".to_string(),
+                    embedding_forward: false,
                     embed_quals: EmbedQuals::BARE,
                     map_quals: MapQuals::CONTINUOUS,
                     premise_prop: "metrizable".to_string(),
@@ -872,6 +873,7 @@ mod tests {
                 RelationalPropTransfer {
                     id: "hereditary-suborderable".to_string(),
                     relation: "embeds".to_string(),
+                    embedding_forward: false,
                     embed_quals: EmbedQuals::BARE,
                     map_quals: MapQuals::CONTINUOUS,
                     premise_prop: "suborderable".to_string(),
@@ -948,6 +950,32 @@ mod tests {
             )
             .unwrap();
         assert!(matches!(res, QueryResult::No { .. }), "got {res:?}");
+    }
+
+    #[test]
+    fn dense_embeddings_propagate_in_the_declared_direction() {
+        let mut kb = sample_kb();
+        let mut rule = kb.relational_transfers[0].clone();
+        let mut legacy = serde_json::to_value(&rule).unwrap();
+        legacy.as_object_mut().unwrap().remove("embedding_forward");
+        let decoded: RelationalPropTransfer = serde_json::from_value(legacy).unwrap();
+        assert_eq!(decoded.endpoints("sub", "ambient"), ("ambient", "sub"));
+        rule.id = "dense-connected".into();
+        rule.embedding_forward = true;
+        rule.embed_quals = EmbedQuals::DENSE;
+        rule.premise_prop = "connected".into();
+        rule.conclusion_prop = "connected".into();
+        rule.lean_module = "Mathlib.Topology.Connected.Basic".into();
+        rule.lean_term = "hdense.preconnectedSpace hf.continuous".into();
+        kb.relational_transfers.push(rule);
+        let engine = QueryEngine::from_kb(kb);
+        let proves = |s| matches!(
+            engine.run(s, SearchBudget::default(), false).unwrap(),
+            QueryResult::Yes { .. }
+        );
+        assert!(proves("forall(x, y, (embeds(dense, x, y) & connected(x)) -> connected(y))"));
+        assert!(!proves("forall(x, y, (embeds(dense, x, y) & connected(y)) -> connected(x))"));
+        assert!(!proves("forall(x, y, (embeds(x, y) & connected(x)) -> connected(y))"));
     }
 
     #[test]
@@ -1034,6 +1062,7 @@ mod tests {
         kb.relational_transfers.push(RelationalPropTransfer {
             id: "hereditary-t2".to_string(),
             relation: "embeds".to_string(),
+            embedding_forward: false,
             embed_quals: EmbedQuals::BARE,
             map_quals: MapQuals::CONTINUOUS,
             premise_prop: "t2".to_string(),

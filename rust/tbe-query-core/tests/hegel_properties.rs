@@ -676,6 +676,7 @@ fn hegel_unsatisfiable_queries_refuted_and_lean_compiles(tc: TestCase) {
                     .max_value(simple_rels.len() - 1),
             )];
             let rel = &kb.relational_transfers[ri];
+            let (premise, conclusion) = rel.endpoints("x", "y");
             if rel.relation == "embeds" {
                 let q = rel.embed_quals.label();
                 let rel_atom = if q.is_empty() {
@@ -685,8 +686,8 @@ fn hegel_unsatisfiable_queries_refuted_and_lean_compiles(tc: TestCase) {
                 };
                 format!(
                     "exists(x, y, {rel_atom} & {} & {})",
-                    format_lit(&rel.premise_prop, true, "y"),
-                    format_lit(&rel.conclusion_prop, false, "x")
+                    format_lit(&rel.premise_prop, true, premise),
+                    format_lit(&rel.conclusion_prop, false, conclusion)
                 )
             } else {
                 let q = rel.map_quals.label();
@@ -1882,9 +1883,10 @@ fn every_subspace_transfer_compiles() {
         } else {
             quals + ", "
         };
+        let (premise, conclusion) = rule.endpoints("x", "y");
         let mut hypotheses = vec![
             format!("embeds({quals}x, y)"),
-            format_lit(&rule.premise_prop, true, "y"),
+            format_lit(&rule.premise_prop, true, premise),
         ];
         for (role, prop, positive) in &rule.guards {
             let space = match role.as_str() {
@@ -1895,7 +1897,7 @@ fn every_subspace_transfer_compiles() {
             hypotheses.push(format_lit(prop, *positive, space));
         }
         let given = hypotheses.join(" & ");
-        let goal = format_lit(&rule.conclusion_prop, true, "x");
+        let goal = format_lit(&rule.conclusion_prop, true, conclusion);
         let query = format!("forall(x, y, ({given}) -> {goal})");
         let proof = positive_proof(&engine, &query);
         assert!(proof.lean.contains(&rule.lean_term), "{query}");

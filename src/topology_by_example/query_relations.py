@@ -27,12 +27,16 @@ def _mq(
 
 
 def _embedding(premise: str, conclusion: str, module: str, term: str, *,
-               image: str = "", guards: tuple[tuple[str, str, bool], ...] = ()) -> dict[str, Any]:
+               image: str = "", guards: tuple[tuple[str, str, bool], ...] = (),
+               forward: bool = False) -> dict[str, Any]:
     """An implication on a single embedding. Guards are relative to its direction."""
-    qualifiers = {q.replace("-", "_"): True for q in image.split()}
-    name = "-".join(["subspace", *image.split(), premise, *(p for _, p, _ in guards), conclusion])
+    flags = [q.replace("~", "not-") for q in image.split()]
+    qualifiers = {q.replace("-", "_"): True for q in flags}
+    name = "-".join(["ambient" if forward else "subspace", *flags, premise,
+                     *(p for _, p, _ in guards), conclusion])
     return {
         "id": name, "relation": "embeds", "embed_quals": {**_eq(), **qualifiers},
+        "embedding_forward": forward,
         "premise_prop": premise, "conclusion_prop": conclusion, "guards": guards,
         "lean_module": module, "lean_term": term,
     }
@@ -382,12 +386,72 @@ def _subspace_transfers():
                      guards=(("source", "locally-connected", True),))
 
 
-# Property preservation rules under embeddings (`embeds`: target -> source)
-# and continuous surjections (`surjects`: source -> target).
+def _point_transfers():
+    """Existence of points and subsets, plus tests on a dense image."""
+    modules = "TopologyByExample.Theorems.Subspaces."
+    ns = "TopologyByExample.Subspaces."
+    for p, term in (
+        ("nondegenerate", "hf.injective.nontrivial"),
+        ("at-least-three-points", "hp.trans (Cardinal.mk_le_of_injective hf.injective)"),
+        ("at-least-four-points", "hp.trans (Cardinal.mk_le_of_injective hf.injective)"),
+    ):
+        yield _embedding(p, p, "", term, forward=True)
+    for p, image, term in (
+        ("has-nontrivial-convergent-sequence", "", "sequence_up hf"),
+        ("contains-beta-nat", "", "betaNat_up hf"),
+        ("has-isolated-point", "open", "isolated_open hf"),
+        ("has-closed-point", "closed", "closedPoint_closed hf"),
+        ("closed-discrete-continuum", "closed", "closedDiscrete hf hp"),
+    ):
+        yield _embedding(p, p, modules + "Points", ns + term, image=image, forward=True)
+    isolated = "has-isolated-point"
+    yield _embedding(isolated, isolated, modules + "Points", ns + "isolated_dense hf hdense",
+                     image="dense")
+    yield _embedding(isolated, isolated, modules + "Points", ns + "isolated_of_dense hf hdense",
+                     image="dense", guards=(("target", "t1", True),), forward=True)
+    yield _embedding("scattered", isolated, modules + "Points",
+                     ns + "isolated_of_scattered hf hnot_nowhere_dense", image="~nowhere-dense")
+    yield _embedding("discrete", isolated, modules + "Points",
+                     ns + "isolated_of_locallyClosed hf hlocally_closed hnot_nowhere_dense",
+                     image="locally-closed ~nowhere-dense", forward=True)
+    for p, image, term in (
+        ("has-generic-point", "open", "generic_open hf hg0"),
+        ("has-focal-point", "closed", "focal_closed hf hg0"),
+    ):
+        yield _embedding(p, p, modules + "Points", ns + term, image=image,
+                         guards=(("source", "empty-space-property", False),))
+    yield _embedding("almost-discrete", "almost-discrete", modules + "Points",
+                     ns + "almostDiscrete hf hg0", guards=(("source", "discrete", False),))
+    for p, module, term in (
+        ("separable", "Mathlib.Topology.Bases", "hdense.separableSpace hf.continuous"),
+        ("connected", "Mathlib.Topology.Connected.Basic", "hdense.preconnectedSpace hf.continuous"),
+        ("density-at-most-c", "TopologyByExample.Cardinals.MapMonotonicity",
+         "(TopologyByExample.Cardinals.density_le_of_denseRange hf.continuous hdense).trans hp"),
+    ):
+        yield _embedding(p, p, module, term, image="dense", forward=True)
+    for p, term in (
+        ("hyperconnected", "hyperconnected_of_dense hf.continuous hdense"),
+        ("countable-chain-condition", "ccc_of_dense hf.continuous hdense hp"),
+        ("has-generic-point", "generic_of_dense hf.continuous hdense"),
+        ("strongly-connected", "stronglyConnected_of_dense hf.continuous hdense"),
+        ("pseudocompact", "pseudocompact_of_dense hf.continuous hdense"),
+        ("weakly-lindelof", "weaklyLindelof_of_dense hf.continuous hdense"),
+        ("baire", "baire_of_dense hf hdense"),
+        ("second-category", "secondCategory_of_dense hf hdense hp"),
+    ):
+        yield _embedding(p, p, modules + "Dense", ns + term, image="dense", forward=True)
+    yield _embedding("countable-pi-weight", "countable-pi-weight", modules + "PiBases",
+                     ns + "piWeight_of_dense hf hdense", image="dense",
+                     guards=(("target", "semiregular", True),), forward=True)
+
+
+# Rules under embeddings (target to source unless embedding_forward)
+# and continuous surjections (source to target).
 # Only properties present in the loaded `Content` are emitted by the KB compiler.
 RELATIONAL_TRANSFERS: tuple[dict[str, Any], ...] = (
     *_subspace_transfers(),
     *_restriction_transfers(),
+    *_point_transfers(),
     # --- Hereditary (bare embedding X ↪ Y: P(Y) -> P(X)) ---
     {
         "id": "hereditary-t0",

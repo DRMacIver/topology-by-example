@@ -22,7 +22,7 @@ public section
 
 open Set Topology
 
-namespace TopologyByExample.SubspaceExperiment
+namespace TopologyByExample.Subspaces
 
 variable {X : Type*} [TopologicalSpace X] {s : Set X}
 
@@ -75,4 +75,4 @@ theorem nowhereDense_of_discrete [PreconnectedSpace X] (hd : IsDiscrete s)
   exact hp (eq_univ_of_univ_subset ((IsClopen.eq_univ ⟨hc, ho⟩
     (singleton_nonempty x)).symm.subset.trans (singleton_subset_iff.mpr hx)))
 
-end TopologyByExample.SubspaceExperiment
+end TopologyByExample.Subspaces

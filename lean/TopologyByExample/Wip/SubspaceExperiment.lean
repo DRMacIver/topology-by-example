@@ -11,8 +11,8 @@ public import Mathlib.Topology.ExtremallyDisconnected
 public import Mathlib.Topology.GDelta.Basic
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.Subspaces.Core
 public import TopologyByExample.Theorems.UniqueSequentialLimits
-public import TopologyByExample.Wip.Subspaces.Core
 public import TopologyByExample.Wip.Subspaces.Cubes
 public import TopologyByExample.Wip.Subspaces.CWArens
 public import TopologyByExample.Wip.Subspaces.Extensions

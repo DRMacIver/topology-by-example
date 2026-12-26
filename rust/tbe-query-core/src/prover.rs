@@ -4000,10 +4000,11 @@ pub(crate) fn evaluate_query_within(
                                     kb.prop_idx.get(&tr.premise_prop),
                                     kb.prop_idx.get(&tr.conclusion_prop),
                                 ) {
-                                    if (reqs[v].0[pi / 64] & (1u64 << (pi % 64))) != 0 {
+                                    let (premise, conclusion) = tr.endpoints(u, v);
+                                    if (reqs[premise].0[pi / 64] & (1u64 << (pi % 64))) != 0 {
                                         let bit = 1u64 << (ci % 64);
-                                        if (reqs[u].0[ci / 64] & bit) == 0 {
-                                            reqs[u].0[ci / 64] |= bit;
+                                        if (reqs[conclusion].0[ci / 64] & bit) == 0 {
+                                            reqs[conclusion].0[ci / 64] |= bit;
                                             changed = true;
                                         }
                                     }

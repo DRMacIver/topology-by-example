@@ -421,26 +421,24 @@ fn collect_var_bit_requirements(
             target,
             quals,
         }) => {
-            // If `var embeds in Named(t)`, pull hereditary properties of `t` directly from precomputed bitmasks!
-            if matches!(source, SpaceExpr::Var { name } if name == var) {
-                if let SpaceExpr::Named { id } = target {
-                    if let Some(&ti) = kb.space_idx.get(id) {
-                        let tpos = &kb.space_pos_bits[ti];
-                        for tr in &kb.kb.relational_transfers {
-                            if tr.relation == "embeds"
-                                && tr.guards.is_empty()
-                                && quals.entails(tr.embed_quals)
-                            {
-                                if let (Some(&ppi), Some(&cpi)) = (
-                                    kb.prop_idx.get(&tr.premise_prop),
-                                    kb.prop_idx.get(&tr.conclusion_prop),
-                                ) {
-                                    if (tpos[ppi / 64] & (1u64 << (ppi % 64))) != 0 {
-                                        pos[cpi / 64] |= 1u64 << (cpi % 64);
-                                    }
-                                }
-                            }
-                        }
+            // Propagate from a named space to the constrained variable in the rule's direction.
+            for tr in &kb.kb.relational_transfers {
+                if tr.relation != "embeds" || !tr.guards.is_empty() || !quals.entails(tr.embed_quals) {
+                    continue;
+                }
+                let (SpaceExpr::Named { id }, SpaceExpr::Var { name }) = tr.endpoints(source, target) else {
+                    continue;
+                };
+                if name != var {
+                    continue;
+                }
+                if let (Some(&si), Some(&ppi), Some(&cpi)) = (
+                    kb.space_idx.get(id),
+                    kb.prop_idx.get(&tr.premise_prop),
+                    kb.prop_idx.get(&tr.conclusion_prop),
+                ) {
+                    if (kb.space_pos_bits[si][ppi / 64] & (1u64 << (ppi % 64))) != 0 {
+                        pos[cpi / 64] |= 1u64 << (cpi % 64);
                     }
                 }
             }
@@ -925,6 +923,7 @@ pub fn generate_space_candidates(
                             let mut violated_props: Vec<usize> = Vec::new();
                             for tr in &kb.kb.relational_transfers {
                                 if tr.relation == "embeds"
+                                    && !tr.embedding_forward
                                     && quals.entails(tr.embed_quals)
                                     && tr.guards.is_empty()
                                 {
@@ -1121,6 +1120,7 @@ pub fn generate_space_candidates(
                 let mut violated_props: Vec<usize> = Vec::new();
                 for tr in &kb.kb.relational_transfers {
                     if tr.relation == "embeds"
+                        && !tr.embedding_forward
                         && tr.guards.is_empty()
                         && quals.entails(tr.embed_quals)
                     {
