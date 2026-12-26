@@ -28,7 +28,10 @@ clopen neighbourhood of $x$ in $X$ avoiding both $A$ and the support
 of $y$. Its original copy and the open set of points with support
 disjoint from it separate $x$ and $y$ within $F_A$.
 
-Consequently every compact connected subset of $F(X)$ is finite.
+Now let $K$ be a compact connected subset of $F(X)$, contained in $F_A$.
+If $K$ contains an original point outside $A$, it is a singleton.
+Otherwise its original points lie in $A$ and its vertices are indexed by
+subsets of $A$. In both cases $K$ is finite.
 Every continuous map from a positive-dimensional sphere has finite image by
 this observation, and the zero-sphere is finite already. All points
 of the image specialise to one vertex, indexed by the union of their

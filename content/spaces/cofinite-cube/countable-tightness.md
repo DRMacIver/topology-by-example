@@ -5,13 +5,13 @@ lean: TopologyByExample.CofiniteCube.not_countablyTight
 ---
 ## Proof
 
-Fix distinct colours $u,v\in C$. The constant function with value $v$
-lies in the closure of the set $A$ of finite modifications of the
-constant function with value $u$. Indeed, only finitely many coordinates
-need to be matched in a basic neighbourhood.
+The cube is a product of copies of $C$, which is a [T₁](../../properties/t1.md)
+space with more than one point. The index set $J$ is uncountable, since every
+test occurs once for each real number and $(\{0\},\{1\},\varnothing)$ is a test.
+The [tightness of such a product](../../theorems/tightness-of-arbitrary-products.md)
+is at least $|J|$, so it is uncountable.
 
-The index set is uncountable, since every test occurs once for each
-real number. Given a countable subset of $A$, some coordinate is
-unchanged throughout that subset. Excluding $u$ at that coordinate
-gives an open neighbourhood of the constant function with value $v$
-missing the entire subset. $\blacksquare$
+Explicitly, fix distinct $u,v\in C$. The constant function with value $v$
+lies in the closure of the set of finite modifications of the constant
+function with value $u$, but not in the closure of any countable subset
+of it. $\blacksquare$

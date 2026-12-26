@@ -30,6 +30,9 @@ back inside $U$.
 If $x=0$, exclude $q(d)$ in coordinate $d$ to omit $[b,1]$. In a
 coordinate for $(\{0\},\{1\},[0,b]\setminus U)$ exclude the value
 assigned to the third set. The intersection pulls back inside $U$.
-At $x=1$ use $p(d)$ and $[a,1]\setminus U$ instead. Thus every basic
+At $x=1$ use $p(d)$ and $[a,1]\setminus U$ instead.
+
+So $[0,1]$ carries the topology induced by $f$. Since $[0,1]$ is Hausdorff,
+$f$ is injective, and it is an embedding. Thus every basic
 open box is [arc connected](../../properties/arc-connected.md).
 The boxes form a neighbourhood basis at every point. $\blacksquare$
