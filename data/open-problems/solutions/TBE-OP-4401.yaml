@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4401
+resolution: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpMarkedApproximants.refute_monotone
+notes: >-
+  No in ZFC. Tkachuk, Volume 4, Problem 4.7.5, p. 663. For any countable set
+  of approximants, the individual markers in the union of their finite supports
+  supply a countable family of singletons forming an external network for
+  the closure. This assignment preserves inclusion and increasing countable
+  unions. In the full space the singleton spikes in a countable closure rule
+  out even an ordinary countable network there. For the related nonmonotone
+  result see Aguilar-Velázquez, Rojas-Hernández and Tkachuk (2023),
+  https://doi.org/10.1007/s40879-023-00713-1 and TBE-OP-3206.
