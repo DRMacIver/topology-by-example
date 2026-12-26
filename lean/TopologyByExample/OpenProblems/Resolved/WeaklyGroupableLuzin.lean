@@ -40,8 +40,8 @@ private theorem uFinite {X : Type} [TopologicalSpace X]
   · simpa only [Finite.coe_toFinset] using (hf n).2
   simpa only [Finite.coe_toFinset] using hc
 
-/-- Under CH the sum Luzin set separates ω-Rothberger selection from single
-selection with ω-groupable unions. -/
+/-- TBE-OP-2164 fails under the continuum hypothesis: the sum Luzin set satisfies
+`S₁(Ω, 𝒪_{ω-gp})` but not `S₁(Ω, Ω)`. -/
 theorem not_op2164_of_ch (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1) :
     ¬TsabanS1OmegaOmegaEqualsS1OmegaOmegaGroupable := by
   classical

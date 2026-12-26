@@ -23,7 +23,7 @@ open Set TopologicalSpace
 
 namespace TopologyByExample
 
-/-- Any countable dense set disperses a generalized ordered space. -/
+/-- Every separable generalized ordered space has a countable dispersion set. -/
 public theorem hasCountableDispersionSet_of_separable_goSpace {X : Type*} [TopologicalSpace X]
     [GeneralizedOrderedSpace X] [SeparableSpace X] : HasCountableDispersionSet X := by
   obtain ⟨o, h⟩ := GeneralizedOrderedSpace.out (X := X)

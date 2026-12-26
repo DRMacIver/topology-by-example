@@ -29,8 +29,8 @@ namespace TopologyByExample.SelectionPrinciples
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- Discarding a growing finite family of sets forces a Rothberger selection
-on each of infinitely many rows to cover each point infinitely often. -/
+/-- In a Rothberger space with countable ω-subcovers, one can select a member from each of a
+sequence of open ω-covers so that every point lies in infinitely many distinct selected sets. -/
 theorem Rothberger.exists_large_selection (hr : Rothberger X)
     (hl : CoverGames.CountableSubcover .omega X) (U : ℕ → Set (Set X))
     (hu : ∀ n, U n ∈ omegaCovers X) :
@@ -106,8 +106,9 @@ private theorem tail_bounds (h : UFinite (openCovers X) (omegaCovers X))
   exact mem_iUnion₂.mpr ⟨k n v, ⟨hk n v hv, Nat.lt_succ_of_le (Finset.le_sup hv)⟩,
     (he n v hv).symm ▸ hx⟩
 
-/-- Every countable large open cover of a space with `U_fin(𝒪, Ω)` has consecutive
-finite groups whose unions cover every finite subset arbitrarily late. -/
+/-- Let `u` be a sequence of proper open sets in which every point occurs infinitely often. In a
+space with `U_fin(𝒪, Ω)` the sequence has consecutive finite blocks such that every finite set is
+covered by the unions of arbitrarily late blocks. -/
 theorem UFinite.exists_large_intervals (h : UFinite (openCovers X) (omegaCovers X))
     (u : ℕ → Set X) (ho : ∀ i, IsOpen (u i)) (hp : ∀ i, u i ≠ univ)
     (ht : ∀ x m, ∃ i ≥ m, x ∈ u i) :

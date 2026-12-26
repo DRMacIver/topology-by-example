@@ -2148,8 +2148,8 @@ principle for subspaces of separable metrizable spaces.
 
 `Theorems/WeakGrouping.lean` selects large covers in Rothberger spaces
 with countable ω-subcovers and groups large covers into finite intervals
-using the selection principle U_fin(𝒪, Ω). The sum Luzin set under CH
-then separates ω-groupable single selections from ω-Rothberger selection.
+using the selection principle U_fin(𝒪, Ω). Under CH the sum Luzin set then
+satisfies S₁(Ω, 𝒪_{ω-gp}) but not S₁(Ω, Ω) (`OpenProblems/Resolved/WeaklyGroupableLuzin`).
 
 ## Proper forcing and the Laver model
 

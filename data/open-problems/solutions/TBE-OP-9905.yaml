@@ -22,7 +22,13 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
     points: 5
     notes: >-
-      Under MA(ℵ₁) every linearly orderable space with the countable chain condition is
-      separable. A countable dense set disperses any GO-space, in particular any linearly
-      orderable one. This gives the negative direction alongside the example from a binary
-      Souslin tree.
+      Independent of ZFC: this award shows that there is no such space under Martin's axiom
+      for ℵ₁ dense sets. The first award gives a Souslin line with no countable dispersion
+      set from a binary Souslin tree.
+
+      Under Martin's axiom for ℵ₁ dense sets every linearly orderable space with the
+      countable chain condition is separable, which is the classical argument that there are
+      no Souslin lines. A countable dense set D meets every nonempty open interval, and a
+      connected set with two points x < y contains every point between them, with at least
+      one such point. So no connected set missing D has two points, and D is a countable
+      dispersion set.

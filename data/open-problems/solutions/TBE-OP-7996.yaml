@@ -23,7 +23,11 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
     points: 5
     notes: >-
-      Under CH every sequentially discrete space of cardinality continuum is anticompact by
-      TBE-OP-7194. A filtered family of finite sets has a least member, so such spaces are
-      well-filtered. This supplies the negative consistency direction to complement the
-      existing positive one.
+      Independent of ZFC: this award shows that there is no such space under the Continuum
+      Hypothesis. The first award gives a space of the required kind when the splitting
+      number is ℵ₁ and 2^ℵ₁ is the continuum.
+
+      An infinite compact space with no nontrivial convergent sequence has at least 2^ℵ₁
+      points, which exceeds the continuum under CH. So every compact subset of a
+      sequentially discrete space of size continuum is finite. A filtered family of finite
+      sets has a least member, so such a space is well-filtered.

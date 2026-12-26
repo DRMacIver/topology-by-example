@@ -15,11 +15,16 @@ has a [countable dispersion set](../properties/has-countable-dispersion-set.md).
 
 Let $D$ be a countable dense set and choose an order for which each point
 has a base of convex neighbourhoods. Both strict rays at any point $a$
-are open. Indeed, each point on either side has a convex neighbourhood
-missing $a$, hence contained in that ray.
+are open. Indeed, let $x\ne a$. Since the space is $T_1$, $x$ has a convex
+neighbourhood missing $a$. By convexity this neighbourhood lies on the
+same side of $a$ as $x$.
 
-Suppose a connected subset of $X\setminus D$ contains two points $x<y$.
-The ray below $y$ and the ray above $x$ cover this subset and both meet
-it. By connectedness their intersection meets it too. Thus $(x,y)$ is
-nonempty and open, so it contains some $d\in D$. The two strict rays at
-$d$ now separate the subset, a contradiction. $\blacksquare$
+We show that a connected subset $C$ of $X\setminus D$ has at most one
+point. Suppose that it contains two points $x<y$. The ray below $y$
+contains $x$, the ray above $x$ contains $y$, and together the two rays
+cover $X$. Since $C$ is connected, their intersection $(x,y)$ meets $C$.
+Thus $(x,y)$ is nonempty and open, so it contains some $d\in D$. Since
+$d\notin C$, the two strict rays at $d$ cover $C$. They are disjoint and
+open, one contains $x$ and the other contains $y$, which contradicts the
+connectedness of $C$. Hence $X\setminus D$ is totally disconnected.
+$\blacksquare$
