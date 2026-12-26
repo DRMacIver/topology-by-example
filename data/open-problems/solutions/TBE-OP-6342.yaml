@@ -1,0 +1,19 @@
+problem_id: TBE-OP-6342
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Motion.Line.op6342
+notes: >-
+  Projectivize the linear stabilizer of the origin in the periodic affine
+  action. All motions fix sufficiently late even coordinate lines, and
+  elementary shears give transitivity on pairs of distinct lines. The
+  finite coloring patterns persist on lines because the last coefficient
+  of every late even shift is one.
+  Keep a convergent sequence of test lines at odd coordinate levels.
+  Their translated observations recover displacement tables because
+  their last coefficient is prescribed. A mark at the first successful
+  nonidentity test isolates the identity in the compact-open topology.
+points: 120

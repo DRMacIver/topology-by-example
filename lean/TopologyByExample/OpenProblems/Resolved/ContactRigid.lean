@@ -71,18 +71,56 @@ private theorem orbit (q : Ultrafilter X) (hq : q ∈ family G p S) (B : Set X) 
   have hur : u = r := by simpa [t, Function.comp_def] using he
   exact (Filter.compl_notMem (hur ▸ hd' : D ∈ r) (hlarge r rfl)).elim
 
+/-- An isolated family of free ultrafilters still kills all infinite compact sets,
+even if the family is uncountable. -/
+private theorem finite_of_isolated [TopologicalSpace X] {F : Set (Ultrafilter X)}
+    (free : ThinTopology.Free F)
+    (iso : ∀ q ∈ F, ∃ B ∈ q, ∀ v ∈ F, B ∈ v → v = q)
+    {K : Set X} (hk : @IsCompact X (ThinTopology.topology F) K) : K.Finite := by
+  by_contra hi
+  have thin : ∃ A ⊆ K, A.Infinite ∧ ThinTopology.Large F Aᶜ := by
+    by_cases h : ∃ q ∈ F, K ∈ q
+    · obtain ⟨q, hq, hK⟩ := h
+      obtain ⟨B, hb, hB⟩ := iso q hq
+      have hKB : (K ∩ B).Infinite :=
+        fun h ↦ Filter.compl_notMem (inter_mem hK hb) (free _ hq h.compl_mem_cofinite)
+      have hf : ThinTopology.Free {q} := by rintro _ (rfl : _ = q); exact free _ hq
+      obtain ⟨A, ha, hiA, ht⟩ := ThinTopology.thin {q} (countable_singleton _) hf hKB
+      refine ⟨A, ha.trans inter_subset_left, hiA, fun v hv ↦ ?_⟩
+      apply Ultrafilter.compl_mem_iff_notMem.mpr
+      intro hvA
+      obtain rfl := hB v hv (mem_of_superset hvA (ha.trans inter_subset_right))
+      exact Filter.compl_notMem hvA (ht _ rfl)
+    exact ⟨K, Subset.rfl, hi, fun q hq ↦ Ultrafilter.compl_mem_iff_notMem.mpr
+      fun he ↦ h ⟨q, hq, he⟩⟩
+  obtain ⟨A, ha, hinf, ht⟩ := thin
+  have ho {U : Set X} (hu : U ⊆ A) : @IsOpen X (ThinTopology.topology F) Uᶜ :=
+    (ThinTopology.isOpen_iff F).mpr fun x hx ↦ ⟨univ, Uᶜ, isOpen_univ, mem_univ x,
+      fun p hp ↦ mem_of_superset (ht p hp) (compl_subset_compl.mpr hu), hx, inter_subset_right⟩
+  let := ThinTopology.topology F
+  have hclosed : IsClosed A := isOpen_compl_iff.mp (ho Subset.rfl)
+  have hd : IsDiscrete A := by
+    refine isDiscrete_iff_forall_mem_exists_isOpen.mpr fun x hx ↦ ?_
+    refine ⟨(A \ {x})ᶜ, ho sdiff_subset, ?_⟩
+    ext y
+    exact ⟨fun hy ↦ by_contra fun hn ↦ hy.1 ⟨hy.2, hn⟩, by
+      rintro rfl
+      exact ⟨fun h ↦ h.2 rfl, hx⟩⟩
+  exact hinf ((show IsCompact A from (inter_eq_self_of_subset_right ha) ▸
+    hk.inter_right hclosed).finite hd)
+
 /-- The refinement realises the action, optionally retaining a prescribed
 convergent set whose translated points eventually carry second colour zero. -/
-public theorem decorated [Countable X] [Countable G] [Infinite X]
+public theorem decorated_coarse [Countable X] [Infinite X]
     {D : Set X} {c : X → Color} (r : Rich G c D) (sep : Separates G c)
     (trans : ∀ x y : X, ∃ g : G, g • x = y)
-    (fin : ∀ g : G, g ≠ 1 → {x ∈ D | g • x = x}.Finite)
     (x₀ : X) (S : Set X)
     (conv : ∀ U ∈ @nhds X (coarse G c) x₀, (S \ U).Finite)
     (avoid : ∀ g : G, (S \ {x | (c (g • x)).2 = 0}).Finite) :
-    ∃ (_ : TopologicalSpace X), T2Space X ∧ PreconnectedSpace X ∧
+    ∃ (t : TopologicalSpace X), t ≤ coarse G c ∧ T2Space X ∧ PreconnectedSpace X ∧
       (∀ g : G, Continuous (fun x : X ↦ g • x)) ∧
       (∀ e : X ≃ₜ X, ∃ g : G, ∀ x, e x = g • x) ∧
+      (∀ g : G, g ≠ 1 → Contact X {x | g • x ≠ x}) ∧
       Contact X D ∧ IsCompact (insert x₀ S) ∧ IsOpen {x | (c x).2 ≠ 2} ∧
       (S = ∅ → ∀ K : Set X, IsCompact K → K.Finite) := by
   let := coarse G c
@@ -131,12 +169,14 @@ public theorem decorated [Countable X] [Countable G] [Infinite X]
     exact mem_of_superset he fun x hx ↦ by
       change (c x).2 ≠ 2; rw [show (c x).2 = 0 from hx]; decide
   have contact := coarse_contact r
-  refine ⟨ThinTopology.topology F, ThinTopology.t2 F, connected_refinement contact hits,
+  refine ⟨ThinTopology.topology F, fun _ hu ↦ ThinTopology.isOpen F hu,
+    ThinTopology.t2 F, connected_refinement contact hits,
     fun g ↦ ThinTopology.continuous F (coarse_shift c g) (stable g),
-    rigidity (R := Eq) ⟨fun _ ↦ rfl, Eq.symm, Eq.trans⟩
+    rigidity_moved (R := Eq) ⟨fun _ ↦ rfl, Eq.symm, Eq.trans⟩
       (fun g _ _ h ↦ congrArg (fun x ↦ g • x) h) separation_eq
-      contact fin (coarse_shift c) free hits lim stable reach hp hl hcat ha iso
+      (coarse_moved r) (coarse_shift c) free hits lim stable reach hp hl hcat ha iso
       (fun q hq B hb hi _ ↦ orbit q hq B hb hi),
+    fun g hg ↦ contact_refinement (coarse_moved r g hg) hits,
     contact_refinement contact hits, ?_, ?_, ?_⟩
   · rw [@isCompact_iff_ultrafilter_le_nhds' X (ThinTopology.topology F)]
     intro q hq
@@ -150,12 +190,51 @@ public theorem decorated [Countable X] [Countable G] [Infinite X]
   · exact (ThinTopology.isOpen_iff F).mpr fun x hx ↦
       ⟨univ, _, isOpen_univ, mem_univ x, test, hx, inter_subset_right⟩
   intro he K hk
-  refine ThinTopology.finite F ?_ free hk
-  apply (countable_range (fun a : G ↦ p.map (fun x ↦ a • x))).mono
-  rintro _ ⟨a, q, h, rfl⟩
-  rcases h with rfl | ⟨_, hq⟩
-  · exact mem_range_self a
-  exact (Ultrafilter.nonempty_of_mem hq |>.ne_empty he).elim
+  have iso' (q : Ultrafilter X) (hq : q ∈ F) :
+      ∃ B ∈ q, ∀ v ∈ F, B ∈ v → v = q := by
+    obtain ⟨g, u, hu, rfl⟩ := hq
+    rcases hu with rfl | ⟨_, hu⟩
+    · let b (x : X) := g⁻¹ • x
+      refine ⟨b ⁻¹' {x | (c x).2 = 1}, Ultrafilter.mem_map.mpr ?_, fun v hv hb ↦ ?_⟩
+      · simpa [b] using ha
+      · have eq : v.map b = u := iso _ (stable g⁻¹ v hv) (Ultrafilter.mem_map.mpr hb)
+        rw [← eq, Ultrafilter.map_map]
+        simp [b, Function.comp_def]
+    exact (Ultrafilter.nonempty_of_mem hu |>.ne_empty he).elim
+  exact finite_of_isolated free iso' hk
+
+/-- The refinement realises the action, optionally retaining a prescribed
+convergent set whose translated points eventually carry second colour zero. -/
+public theorem decorated_rich [Countable X] [Infinite X]
+    {D : Set X} {c : X → Color} (r : Rich G c D) (sep : Separates G c)
+    (trans : ∀ x y : X, ∃ g : G, g • x = y)
+    (x₀ : X) (S : Set X)
+    (conv : ∀ U ∈ @nhds X (coarse G c) x₀, (S \ U).Finite)
+    (avoid : ∀ g : G, (S \ {x | (c (g • x)).2 = 0}).Finite) :
+    ∃ (_ : TopologicalSpace X), T2Space X ∧ PreconnectedSpace X ∧
+      (∀ g : G, Continuous (fun x : X ↦ g • x)) ∧
+      (∀ e : X ≃ₜ X, ∃ g : G, ∀ x, e x = g • x) ∧
+      (∀ g : G, g ≠ 1 → Contact X {x | g • x ≠ x}) ∧
+      Contact X D ∧ IsCompact (insert x₀ S) ∧ IsOpen {x | (c x).2 ≠ 2} ∧
+      (S = ∅ → ∀ K : Set X, IsCompact K → K.Finite) := by
+  obtain ⟨t, -, h⟩ := decorated_coarse r sep trans x₀ S conv avoid
+  exact ⟨t, h⟩
+
+/-- The finite fixed set version of the decorated action theorem. -/
+public theorem decorated [Countable X] [Infinite X]
+    {D : Set X} {c : X → Color} (r : Rich G c D) (sep : Separates G c)
+    (trans : ∀ x y : X, ∃ g : G, g • x = y)
+    (_fin : ∀ g : G, g ≠ 1 → {x ∈ D | g • x = x}.Finite)
+    (x₀ : X) (S : Set X)
+    (conv : ∀ U ∈ @nhds X (coarse G c) x₀, (S \ U).Finite)
+    (avoid : ∀ g : G, (S \ {x | (c (g • x)).2 = 0}).Finite) :
+    ∃ (_ : TopologicalSpace X), T2Space X ∧ PreconnectedSpace X ∧
+      (∀ g : G, Continuous (fun x : X ↦ g • x)) ∧
+      (∀ e : X ≃ₜ X, ∃ g : G, ∀ x, e x = g • x) ∧
+      Contact X D ∧ IsCompact (insert x₀ S) ∧ IsOpen {x | (c x).2 ≠ 2} ∧
+      (S = ∅ → ∀ K : Set X, IsCompact K → K.Finite) := by
+  obtain ⟨t, ht, h, hc, he, -, hs⟩ := decorated_rich r sep trans x₀ S conv avoid
+  exact ⟨t, ht, h, hc, he, hs⟩
 
 /-- Transitivity from double transitivity. -/
 public theorem of_two [Infinite X]
