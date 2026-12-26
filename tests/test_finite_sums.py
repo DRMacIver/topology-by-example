@@ -207,6 +207,55 @@ def test_euler_correction_needs_a_marker_distinct_from_the_figure_eight(monkeypa
     assert sums.count_projections(engine, target, rows, named=named)[0] == baseline
 
 
+def test_three_disjoint_euler_corrections(monkeypatch):
+    isolated = "has-isolated-point"
+    hspace = "h-space"
+    laws = {sums.FG: True, isolated: False, hspace: False, "a": False, "b": False, "c": False}
+    props = (*laws, sums.HFPP, sums.EULER, sums.EMPTY, "connected", "subsingleton")
+    theory = TheoryCNF(props, {p: i for i, p in enumerate(props, 1)}, (), {})
+    content = SimpleNamespace(properties={p: SimpleNamespace(lean_invariant="inv") for p in props})
+    engine = SimpleNamespace(content=content, theory=theory)
+    monkeypatch.setattr(sums, "sum_laws", lambda *args: laws)
+    neutral = laws | {sums.EMPTY: False, "connected": True, "subsingleton": False, sums.HFPP: False}
+    point = neutral | {isolated: True, hspace: True, "subsingleton": True, sums.HFPP: True}
+    eight = neutral | {"a": True}
+    interval = neutral | {hspace: True}
+    sphere = neutral | {"b": True}
+    marker = neutral | {"c": True, sums.HFPP: True}
+    named = [("one-point-space", True, point), ("figure-eight", True, eight),
+             ("unit-interval", True, interval), ("sphere", True, sphere)]
+
+    def counts(extra, names=named):
+        rows = [point, eight, interval, sphere, extra]
+        layout, cases = sums._sum_cases(engine, props, rows, named=names)
+        values = sums._count_cases(layout, cases)
+        total, info = sums.combine_sums(sums.SumLayout.from_json(layout.to_json()), values)
+        parts = [values[f"fixed:{i}"] for _, i in layout.euler]
+        assert sum(parts) == info["euler_refinement"]
+        assert total == sums.count_projections(engine, props, rows)[0] + sum(parts)
+        return parts
+
+    # The point and interval allow both b signs. The sphere forces b.
+    # The extra summand supplies c, which is mandatory for a marked sum.
+    assert counts(marker) == [4, 4, 2, 2, 2, 1]
+    # A correction cannot also be the unique distinguished component.
+    assert counts(interval | {sums.HFPP: True}) == [2, 2, 1, 2, 0, 0]
+    assert counts(sphere | {sums.HFPP: True}) == [2, 2, 1, 1, 1, 0]
+    # Unknown absence must not pass a negative test. A point can force
+    # the isolated-point sign, but neither of the other corrections can.
+    partial = {k: v for k, v in marker.items() if k != isolated}
+    assert counts(partial) == [4, 2, 1, 2, 0, 0]
+    assert counts(marker, named[:2]) == [4, 2]
+    assert counts(marker, named[:2] + [("unit-interval", False, interval)]) == [4, 2]
+
+    # With no observed isolated-point column the first two projections
+    # need not be disjoint. With neither separator only the point remains.
+    del laws[isolated]
+    assert counts(marker) == [4, 2, 2, 1]
+    del laws[hspace]
+    assert counts(marker) == [4, 2]
+
+
 @pytest.mark.parametrize("extras", [(), sums.GROUPS, sums.GROUPS + sums.GROUP_SIZES])
 def test_marked_euler_correction_requires_a_known_difference(monkeypatch, extras):
     props = (sums.FG, "a", "b", *extras, sums.HFPP, sums.EULER, sums.EMPTY,
