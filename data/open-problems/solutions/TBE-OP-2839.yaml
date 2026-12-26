@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2839
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.AsplundPrecompact.op2839
+notes: >-
+  In any nonprecompact group a uniformly separated family of finite
+  translates yields a bounded right uniformly continuous function
+  realising every finite binary pattern. For an Asplund coefficient,
+  weak-star compactness would then give all binary patterns on a
+  bounded sequence in a separable subspace. Diagonalisation contradicts
+  separability of its dual.
