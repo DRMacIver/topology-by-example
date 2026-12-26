@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11343
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Subparacompact.rothberger
+points: 10
+notes: >-
+  Three sheets over Moore's L-space give a Rothberger space with Gδ points.
+  The two outer sheets force double coverage on the middle sheet outside
+  a countable set in each open refinement of the two sides. No sequence
+  of these refinements attains order one at every point.

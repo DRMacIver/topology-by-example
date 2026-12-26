@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11353
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Subparacompact.paracompact
+points: 10
+notes: >-
+  Doubling the rational points of the Michael line preserves paracompactness
+  and the Gδ diagonal. Subparacompactness of the double would make the
+  rational points a Gδ subset of the Michael line, contradicting the Baire
+  category theorem on the ordinary real line.
