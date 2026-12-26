@@ -111,9 +111,6 @@ theorem finSeqs_restrict_subset {s t : ZFSet.{u}} (hs : s ∈ finSeqs ZFSet.omeg
     obtain ⟨a, b, rfl⟩ := hsF.1 pr hprs
     exact ⟨hst hprs, a, mem_dom.mpr ⟨b, hprs⟩, b, rfl⟩
 
-theorem finSeqs_subset_dom_of_subset {s t : ZFSet.{u}} (hst : s ⊆ t) : dom s ⊆ dom t :=
-  fun _ ha => let ⟨b, hab⟩ := mem_dom.mp ha; mem_dom.mpr ⟨b, hst hab⟩
-
 theorem finSeqs_eq_of_subset_dom_eq {s t : ZFSet.{u}} (hs : s ∈ finSeqs ZFSet.omega.{u})
     (ht : t ∈ finSeqs ZFSet.omega.{u}) (hst : s ⊆ t) (hdom : dom s = dom t) : s = t := by
   rw [← finSeqs_restrict_subset hs ht hst, hdom, finSeqs_restrict_self ht]

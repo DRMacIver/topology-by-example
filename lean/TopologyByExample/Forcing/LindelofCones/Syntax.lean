@@ -30,12 +30,6 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel PureDelta0
 
-/-- Injections are given by a formula with bounded quantifiers. -/
-theorem PureDelta0.isInjection (a b f : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ IsInjection (ρ a) (ρ b) (ρ f)) :=
-  (isFunc a b f).and (ball a (ball (a + 1) (ball (b + 2)
-    ((pair_mem 2 0 (f + 3)).imp ((pair_mem 1 0 (f + 3)).imp (eq 2 1))))))
-
 namespace PureFormula
 
 /-- The existence of an injection is given by a formula. -/

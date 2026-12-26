@@ -162,16 +162,6 @@ theorem isCountableIn_nsvFinSubsetsIn {A : ZFSet.{u}} (hA : A ∈ M) (hACnt : Is
   hasInjectionIn_nsvFinSubsetsIn hA TransitiveModel.omega_mem (isCardinalIn_alephNatIn 0)
     (fun _ h => h) hACnt
 
-/-- The product of two countable sets in `M` is countable in `M`. -/
-theorem isCountableIn_prod {a b : ZFSet.{u}} (ha : a ∈ M) (hb : b ∈ M)
-    (haC : IsCountableIn M a) (hbC : IsCountableIn M b) :
-    IsCountableIn M (ZFSet.prod a b) :=
-  hasInjectionIn_trans (TransitiveModel.prod_mem ha hb)
-    (TransitiveModel.prod_mem TransitiveModel.omega_mem TransitiveModel.omega_mem)
-    TransitiveModel.omega_mem
-    (hasInjectionIn_prod_map ha hb TransitiveModel.omega_mem TransitiveModel.omega_mem haC hbC)
-    hasInjectionIn_omega_prod_omega
-
 /-- If `R ∈ M` is finite and `C ∈ M` is countable, then `funsIn M R C` is countable in `M`. -/
 theorem isCountableIn_funsIn_of_isFiniteIn {R C : ZFSet.{u}} (hRM : R ∈ M) (hCM : C ∈ M)
     (hRFin : IsFiniteIn M R) (hCCnt : IsCountableIn M C) :

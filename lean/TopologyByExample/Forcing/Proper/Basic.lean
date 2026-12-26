@@ -147,25 +147,6 @@ theorem IsCheckApprox.apply_eq {one f : ZFSet.{u}} (hf : IsCheckApprox one f)
         (apply_eq_of_mem hf.1 hav).symm.trans (ih a hax (hf.2.1 x hx hax))
       exact hveq ▸ hvo
 
-theorem pureDelta0_isFunction (fIdx : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} => IsFunction (ρ fIdx)) := by
-  have h1 : PureDelta0 (fun ρ => ∀ p ∈ ρ fIdx, ∃ a b, p = ZFSet.pair a b ∧ b = b) :=
-    PureDelta0.ball fIdx (PureDelta0.bex_pair 0 (PureDelta0.eq 0 0))
-  have h2 : PureDelta0 (fun ρ => ∀ p₁ ∈ ρ fIdx, ∀ p₂ ∈ ρ fIdx,
-      ∀ a₁ b₁, p₁ = ZFSet.pair a₁ b₁ → ∀ a₂ b₂, p₂ = ZFSet.pair a₂ b₂ → a₁ = a₂ → b₁ = b₂) :=
-    PureDelta0.ball fIdx (PureDelta0.ball (fIdx + 1)
-      (PureDelta0.ball_pair 1 (PureDelta0.ball_pair 2
-        ((PureDelta0.eq 3 1).imp (PureDelta0.eq 2 0)))))
-  refine (h1.and h2).of_iff fun ρ => ?_
-  constructor
-  · rintro ⟨hp, hu⟩
-    refine ⟨fun p h => let ⟨a, b, hab, _⟩ := hp p h; ⟨a, b, hab⟩, fun a b₁ b₂ h1 h2 => ?_⟩
-    exact hu _ h1 _ h2 a b₁ rfl a b₂ rfl rfl
-  · rintro ⟨hp, hu⟩
-    refine ⟨fun p h => let ⟨a, b, hab⟩ := hp p h; ⟨a, b, hab, rfl⟩,
-      fun p₁ h1 p₂ h2 a₁ b₁ heq1 a₂ b₂ heq2 ha => ?_⟩
-    subst heq1; subst heq2; subst ha; exact hu a₁ b₁ b₂ h1 h2
-
 theorem pureDelta0_isCheckApprox (oneIdx fIdx : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} => IsCheckApprox (ρ oneIdx) (ρ fIdx)) := by
   have hDomTrans : PureDelta0 (fun ρ : ℕ → ZFSet.{u} => (dom (ρ fIdx)).IsTransitive) :=
