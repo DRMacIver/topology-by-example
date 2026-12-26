@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Theorems.QSetExtent
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
+import TopologyByExample.Forcing.Bridge.Witnessed
 import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperModels.TreeReals

@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Theorems.QSetExtent
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
+import TopologyByExample.Forcing.Bridge.Witnessed
 import TopologyByExample.Forcing.BoundedQSet.Avoid
 import TopologyByExample.Forcing.BoundedQSet.Ground
 import TopologyByExample.Forcing.Constructible.DiamondStat
@@ -94,21 +95,6 @@ theorem exists_qSet_freeSequences : ∃ N : CTM.{u},
     hfree, unseparatedStepsIn_finalModel (allPic_withFree F (supplies_withTree_isPicIn hA)) hCH hpM
       hp (fun γ hγ K hK ↦ hrow γ hγ K hK _) hG⟩
 
-/-- The number codes of pairs form a relation whose rows have two elements. -/
-private theorem rowsOfTwo_pairRows {p : ZFSet.{u}} (hp : FarQSetRows.IsCoding p) :
-    RowsOfTwo (pairRows p) := by
-  intro m hm
-  have h0 : (∅ : ZFSet.{u}) ∈ zfNat 2 := zfNat_mem_iff (m := 0).mpr (by omega)
-  have h1 : zfNat.{u} 1 ∈ zfNat 2 := zfNat_mem_iff.mpr (by omega)
-  obtain ⟨i, hi, hpi⟩ := hp.exists_code hm h0
-  obtain ⟨j, hj, hpj⟩ := hp.exists_code hm h1
-  refine ⟨i, hi, j, hj, Filling.pair_mem_pairSep.mpr ⟨hm, hi, _, h0, hpi⟩,
-    Filling.pair_mem_pairSep.mpr ⟨hm, hj, _, h1, hpj⟩, fun l hl h ↦ ?_⟩
-  obtain ⟨-, -, c, hc, hpl⟩ := Filling.pair_mem_pairSep.mp h
-  have hf := isFunction_of_isFunc hp.1
-  rcases mem_zfNat_two_iff.mp hc with rfl | rfl
-  exacts [.inl (hf.2 _ _ _ hpl hpi), .inr (hf.2 _ _ _ hpl hpj)]
-
 /-- **Free sequences with an uncountable `Q`-set and `𝔡 = ℵ₁ < non(ℳ)`.** There is a model with an
 uncountable `Q`-set and without Souslin trees, in which `𝔡 = ℵ₁ < non(ℳ)`, `𝔠 = 2^ℵ₁ = ℵ₂`, Cantor
 space has no partition into `ℵ₁` nonempty closed sets, every splitting relation of being far has a
@@ -182,24 +168,6 @@ together with `𝔠 = 2^ℵ₁ = ℵ₂` and `𝔡 = ℵ₁`. -/
 /-- The hypotheses `QSetFreeSequenceHypotheses` together with `non(ℳ) ≠ ℵ₁`. -/
 @[expose] def UniformityQSetFreeSequenceHypotheses : Prop :=
   QSetFreeSequenceHypotheses ∧ ¬ meagreUniformityNumber = ℵ₁
-
-/-- The model `M` satisfies the sentence of a certificate for `P`. -/
-private def Witnessed (M : CTM.{0}) (P : Prop) : Prop :=
-  ∃ h : ConsistentWithZFC P, Satisfies M.carrier h.sentence
-
-private theorem Witnessed.and {M : CTM.{0}} {P Q : Prop} (hp : Witnessed M P)
-    (hq : Witnessed M Q) : Witnessed M (P ∧ Q) := by
-  obtain ⟨p, h⟩ := hp
-  obtain ⟨q, k⟩ := hq
-  exact ⟨p.and q ⟨M, h, k⟩, h, k⟩
-
-private theorem Witnessed.of_sentence {M : CTM.{0}} {P : Prop}
-    {Q : (K : Set ZFSet.{0}) → [TransitiveModel K] → Prop}
-    (hQ : ∃ φ : ZFFormula, φ.IsSentence ∧
-      ∀ (K : Set ZFSet.{0}) [TransitiveModel K], Satisfies K φ ↔ Q K)
-    (hu : Q Set.univ ↔ P) (h : Q M.carrier) : Witnessed M P := by
-  obtain ⟨φ, hs, hφ⟩ := hQ
-  exact ⟨⟨φ, hs, (hφ _).trans hu, M, (hφ _).mpr h⟩, (hφ _).mpr h⟩
 
 private theorem witnessed_hypotheses {M : CTM.{0}} {n : Bool}
     (hM : (UniverseProfile.withQSet true false false false n false false true).Holds M.carrier)

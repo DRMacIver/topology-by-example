@@ -104,21 +104,6 @@ theorem exists_qSet_points : ∃ N : CTM.{u},
     unseparatedStepsIn_finalModel (allPic_points hA) hCH hpM hp (fun γ hγ K hK ↦ hrow γ hγ K hK _)
       hG⟩
 
-/-- The number codes of pairs form a relation whose rows have two elements. -/
-private theorem rowsOfTwo_pairRows {p : ZFSet.{u}} (hp : FarQSetRows.IsCoding p) :
-    RowsOfTwo (pairRows p) := by
-  intro m hm
-  have h0 : (∅ : ZFSet.{u}) ∈ zfNat 2 := zfNat_mem_iff (m := 0).mpr (by omega)
-  have h1 : zfNat.{u} 1 ∈ zfNat 2 := zfNat_mem_iff.mpr (by omega)
-  obtain ⟨i, hi, hpi⟩ := hp.exists_code hm h0
-  obtain ⟨j, hj, hpj⟩ := hp.exists_code hm h1
-  refine ⟨i, hi, j, hj, Filling.pair_mem_pairSep.mpr ⟨hm, hi, _, h0, hpi⟩,
-    Filling.pair_mem_pairSep.mpr ⟨hm, hj, _, h1, hpj⟩, fun l hl h ↦ ?_⟩
-  obtain ⟨-, -, c, hc, hpl⟩ := Filling.pair_mem_pairSep.mp h
-  have hf := isFunction_of_isFunc hp.1
-  rcases mem_zfNat_two_iff.mp hc with rfl | rfl
-  exacts [.inl (hf.2 _ _ _ hpl hpi), .inr (hf.2 _ _ _ hpl hpj)]
-
 /-- **Sequentially compact families with an uncountable `Q`-set and `𝔡 = ℵ₁ < non(ℳ)`.** -/
 theorem exists_qSet_points_uniformity : ∃ N : CTM.{u},
     (UniverseProfile.withQSet true false false false true false false true).Holds N.carrier ∧

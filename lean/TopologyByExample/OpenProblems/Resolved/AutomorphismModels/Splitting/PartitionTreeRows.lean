@@ -59,20 +59,6 @@ open Forcing.PartitionForcing Forcing.PartitionForcing.Different Forcing.RowHitt
 
 variable {M : CTM.{u}} {T : ZFSet.{u}}
 
-/-- The finite subsets of a set of a model are the same in all larger models. -/
-private theorem finSubsets_eq {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-    (h : V ⊆ W) {A : ZFSet.{u}} (hA : A ∈ V) : b3FinSubsetsIn W A = b3FinSubsetsIn V A := by
-  ext F
-  rw [mem_b3FinSubsetsIn hA, mem_b3FinSubsetsIn (h hA)]
-  constructor
-  · rintro ⟨-, hFA, hF⟩
-    have hfin : {x | x ∈ F}.Finite := hF.finite
-    obtain ⟨F', hF', he⟩ := finite_mem hfin fun x hx ↦ TransitiveModel.trans hA (hFA hx)
-    obtain rfl : F' = F := ZFSet.ext he
-    exact ⟨hF', hFA, isFiniteIn_of_finite hF' hfin⟩
-  · rintro ⟨hFV, hFA, hF⟩
-    exact ⟨h hFV, hFA, isFiniteIn_of_finite (h hFV) hF.finite⟩
-
 /-- The iteration of Silver forcing and forcing with splitting trees. The iterand `C` is used
 at the odd stages. -/
 private noncomputable abbrev splitPairMix (hT : T ∈ M.carrier)

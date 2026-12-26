@@ -339,6 +339,20 @@ private theorem fusing_silver :
           (mem_silver hV).mp (h s hs).1, fun z hz ↦ ?_⟩⟩
       exact ZFSet.mem_union.mpr ((ZFSet.mem_union.mp hz).imp_left (hqr ·))
 
+/-- The finite subsets of a set of a model are the same in all larger models. -/
+theorem finSubsets_eq {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
+    (h : V ⊆ W) {A : ZFSet.{u}} (hA : A ∈ V) : b3FinSubsetsIn W A = b3FinSubsetsIn V A := by
+  ext F
+  rw [mem_b3FinSubsetsIn hA, mem_b3FinSubsetsIn (h hA)]
+  constructor
+  · rintro ⟨-, hFA, hF⟩
+    have hfin : {x | x ∈ F}.Finite := hF.finite
+    obtain ⟨F', hF', he⟩ := finite_mem hfin fun x hx ↦ TransitiveModel.trans hA (hFA hx)
+    obtain rfl : F' = F := ZFSet.ext he
+    exact ⟨hF', hFA, PartitionPromise.isFiniteIn_of_finite hF' hfin⟩
+  · rintro ⟨hFV, hFA, hF⟩
+    exact ⟨h hFV, hFA, PartitionPromise.isFiniteIn_of_finite (h hFV) hF.finite⟩
+
 /-- **Silver forcing** has the one-step preservation property for lines, for each parameter `X`
 such that suitable submodels containing `X` contain the set of finite sets of cells. -/
 theorem preservesLines_silver {W : CTM.{u}} (hW : M.carrier ⊆ W.carrier)

@@ -477,6 +477,7 @@ public import TopologyByExample.Forcing.Bridge.MillerPrinciplesCoding
 public import TopologyByExample.Forcing.Bridge.MillerPrinciplesSentence
 public import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 public import TopologyByExample.Forcing.Bridge.BorelInSyntax
+public import TopologyByExample.Forcing.Bridge.Witnessed
 public import TopologyByExample.Forcing.CanjarIteration.Book
 public import TopologyByExample.Forcing.CanjarIteration.Bounding
 public import TopologyByExample.Forcing.CanjarIteration.Cardinals

@@ -9,6 +9,7 @@ public import TopologyByExample.Axioms.Independence.Cichon
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
 public import TopologyByExample.Theorems.TopologicalAlternatives
+import TopologyByExample.Forcing.Bridge.Witnessed
 import TopologyByExample.Forcing.Sacks.Model
 
 /-!
@@ -30,20 +31,6 @@ namespace TopologyByExample.Forcing
 
 open CardinalCharacteristics SetTheory TopologicalAlternatives
 open scoped Cardinal
-
-/- For conjunctions keep the witnessing model fixed until the last step. -/
-private def Witnessed (M : CTM.{0}) (P : Prop) : Prop :=
-  ∃ h : ConsistentWithZFC P, Satisfies M.carrier h.sentence
-
-private theorem Witnessed.and {M : CTM.{0}} {P Q : Prop}
-    (hp : Witnessed M P) (hq : Witnessed M Q) : Witnessed M (P ∧ Q) := by
-  obtain ⟨p, h⟩ := hp
-  obtain ⟨q, k⟩ := hq
-  exact ⟨p.and q ⟨M, h, k⟩, h, k⟩
-
-private theorem Witnessed.consistent {M : CTM.{0}} {P : Prop} (hp : Witnessed M P) :
-    Nonempty (ConsistentWithZFC P) :=
-  hp.elim fun h _ ↦ ⟨h⟩
 
 private theorem arithmetic {M : CTM.{0}} (hc : ContinuumEqAleph2In M.carrier)
     (hp : PowerAleph1EqContinuumIn M.carrier) :

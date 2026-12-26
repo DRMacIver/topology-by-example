@@ -80,41 +80,10 @@ open Forcing Forcing.TransitiveModel Forcing.ProperIteration Forcing.PartitionFo
 open Forcing.BoundedQSet Forcing.TrivialInPowerRows Forcing.MillerReflect Forcing.Silver
 open Forcing.OneSidedCoding Forcing.PartitionTight Forcing.PPointLimit TrivialGluing
 open Forcing.RowHitting (RowPreserving RowPreservingFor)
-open Forcing.PartitionForcing (finite_mem)
 open Forcing.PartitionForcing.SmallTrees (smallTreeSpec)
-open Forcing.PartitionPromise (isFiniteIn_of_finite)
 open Forcing.FarRelationRows (limits limits_mem nexts)
 open Forcing.FarQSetRows (guessStages twoIterands emptyStages emptyStages_mem IsClearBook IsFiller
   UsesFreeOn pairRows)
-
-/-- The finite subsets of a set of a model are the same in all larger models. -/
-private theorem finSubsets_eq {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-    (h : V ⊆ W) {A : ZFSet.{u}} (hA : A ∈ V) : b3FinSubsetsIn W A = b3FinSubsetsIn V A := by
-  ext F
-  rw [mem_b3FinSubsetsIn hA, mem_b3FinSubsetsIn (h hA)]
-  constructor
-  · rintro ⟨-, hFA, hF⟩
-    have hfin : {x | x ∈ F}.Finite := hF.finite
-    obtain ⟨F', hF', he⟩ := finite_mem hfin fun x hx ↦ TransitiveModel.trans hA (hFA hx)
-    obtain rfl : F' = F := ZFSet.ext he
-    exact ⟨hF', hFA, isFiniteIn_of_finite hF' hfin⟩
-  · rintro ⟨hFV, hFA, hF⟩
-    exact ⟨h hFV, hFA, isFiniteIn_of_finite (h hFV) hF.finite⟩
-
-/-- The number codes of pairs form a relation whose rows have two elements. -/
-private theorem rowsOfTwo_pairRows {p : ZFSet.{u}} (hp : FarQSetRows.IsCoding p) :
-    RowsOfTwo (pairRows p) := by
-  intro m hm
-  have h0 : (∅ : ZFSet.{u}) ∈ zfNat 2 := zfNat_mem_iff (m := 0).mpr (by omega)
-  have h1 : zfNat.{u} 1 ∈ zfNat 2 := zfNat_mem_iff.mpr (by omega)
-  obtain ⟨i, hi, hpi⟩ := hp.exists_code hm h0
-  obtain ⟨j, hj, hpj⟩ := hp.exists_code hm h1
-  refine ⟨i, hi, j, hj, Forcing.Filling.pair_mem_pairSep.mpr ⟨hm, hi, _, h0, hpi⟩,
-    Forcing.Filling.pair_mem_pairSep.mpr ⟨hm, hj, _, h1, hpj⟩, fun l hl h ↦ ?_⟩
-  obtain ⟨-, -, c, hc, hpl⟩ := Forcing.Filling.pair_mem_pairSep.mp h
-  have hf := isFunction_of_isFunc hp.1
-  rcases mem_zfNat_two_iff.mp hc with rfl | rfl
-  exacts [.inl (hf.2 _ _ _ hpl hpi), .inr (hf.2 _ _ _ hpl hpj)]
 
 /-- The rows given by two injections with disjoint ranges have two elements. -/
 private theorem rowsOfTwo_digits {c₀ c₁ : ZFSet.{u}} (h : Digits c₀ c₁) : RowsOfTwo (c₀ ∪ c₁) := by

@@ -10,6 +10,7 @@ public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 public import TopologyByExample.Axioms.Independence.Cichon
 public import TopologyByExample.Forcing.SequentialModels.FarRelation
 public import TopologyByExample.Theorems.QSetExtent
+import TopologyByExample.Forcing.Bridge.Witnessed
 import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 import TopologyByExample.Forcing.SequentialModels.FreeRow
 import TopologyByExample.Forcing.SequentialModels.QSetSentence
@@ -40,29 +41,6 @@ Souslin trees, together with cardinal arithmetic and large cardinal characterist
     ((𝔠 : Cardinal.{0}) = Cardinal.aleph 2 ∧ (2 : Cardinal.{0}) ^ ℵ₁ = 𝔠) ∧
     splittingNumber ≠ ℵ₁ ∧ boundingNumber ≠ ℵ₁ ∧ meagreCoveringNumber ≠ ℵ₁ ∧
     ¬ SuslinLine.ExistsBinarySouslinTree
-
-/-- The model `M` satisfies the sentence of a certificate for `P`. -/
-private def Witnessed (M : CTM.{0}) (P : Prop) : Prop :=
-  ∃ h : ConsistentWithZFC P, Satisfies M.carrier h.sentence
-
-private theorem Witnessed.and {M : CTM.{0}} {P Q : Prop} (hp : Witnessed M P)
-    (hq : Witnessed M Q) : Witnessed M (P ∧ Q) := by
-  obtain ⟨p, h⟩ := hp
-  obtain ⟨q, k⟩ := hq
-  exact ⟨p.and q ⟨M, h, k⟩, h, k⟩
-
-private theorem Witnessed.of_sentence {M : CTM.{0}} {P : Prop}
-    {Q : (K : Set ZFSet.{0}) → [TransitiveModel K] → Prop}
-    (hQ : ∃ φ : ZFFormula, φ.IsSentence ∧
-      ∀ (K : Set ZFSet.{0}) [TransitiveModel K], Satisfies K φ ↔ Q K)
-    (hu : Q Set.univ ↔ P) (h : Q M.carrier) : Witnessed M P := by
-  obtain ⟨φ, hs, hφ⟩ := hQ
-  exact ⟨⟨φ, hs, (hφ _).trans hu, M, (hφ _).mpr h⟩, (hφ _).mpr h⟩
-
-private theorem not_existsQSetIn_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
-    ∀ (K : Set ZFSet.{0}) [TransitiveModel K], Satisfies K φ ↔ ¬ ExistsQSetIn K := by
-  obtain ⟨φ, hs, hφ⟩ := ExistsQSetIn.exists_sentence
-  exact ⟨.not φ, hs, fun K _ ↦ not_congr (hφ K)⟩
 
 private theorem exists_witnessed : ∃ M : CTM.{0}, Witnessed M FreeSequenceHypotheses := by
   obtain ⟨M, hM, hc, hfree, -⟩ := UniverseProfile.exists_all_large_noTree_free.{0}
