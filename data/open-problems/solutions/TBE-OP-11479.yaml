@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11479
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11479
+points: 10
+notes: >-
+  Use the rational tree with levels indexed by the integers and finitely supported
+  rational labels. Level shifts and label translations act transitively, so the
+  homeomorphism orbits are open. Lowering the level below the support yields a
+  contraction. The rational coordinate at the current level prevents local
+  connectedness.
