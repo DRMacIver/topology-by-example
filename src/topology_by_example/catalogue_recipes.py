@@ -65,7 +65,7 @@ def substitute(content, recipe):
     return expr_str(visit(parse_expr(recipe)))
 
 
-def with_carriers(content, catalogue, problem_ids):
+def with_carriers(content, catalogue, problem_ids, *, key_for=_key):
     """Instantiate one abstract carrier for each proved single-space existence statement.
 
     Keep the original content and its caches untouched. Only the conjuncts of the
@@ -76,7 +76,7 @@ def with_carriers(content, catalogue, problem_ids):
 
     spaces = {}
     for pid in problem_ids:
-        key = _key(pid)
+        key = key_for(pid)
         if key in content.spaces:
             raise ValueError(f"catalogue witness name collision: {key}")
         facts, _ = _solution(content, pid, catalogue)
