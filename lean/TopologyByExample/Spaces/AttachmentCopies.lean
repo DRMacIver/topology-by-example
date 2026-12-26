@@ -23,7 +23,7 @@ of David R. MacIver.
 
 open Set Filter Topology TopologicalSpace
 
-namespace TopologyByExample.UltrafilterAttachment
+namespace TopologyByExample.RemainderAttachment
 
 open Point
 
@@ -95,4 +95,4 @@ theorem prespectralSpace_copies [CompactSpace F] [T2Space F] [TotallyDisconnecte
     exact hs hW
   exact prespectralSpace (hc.comp continuous_snd) (ho.comp isOpenMap_snd)
 
-end TopologyByExample.UltrafilterAttachment
+end TopologyByExample.RemainderAttachment

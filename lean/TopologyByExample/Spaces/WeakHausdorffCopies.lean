@@ -26,7 +26,7 @@ open Set Topology TopologicalSpace
 
 namespace TopologyByExample.WeakHausdorffCopies
 
-open UltrafilterAttachment
+open RemainderAttachment
 
 /-- A compact space mapping openly onto the remainder with no local sections. -/
 structure Presentation where
@@ -93,19 +93,19 @@ theorem weakHausdorff : WeakHausdorffSpace Space :=
 /-- The dense naturals pass all tests by maps from compact Hausdorff spaces. -/
 theorem not_kTwo : ¬ CompactlyGeneratedSpace Space := by
   have := nonempty_domain
-  exact UltrafilterAttachment.not_kTwo (chosen.continuous.comp continuous_snd)
+  exact RemainderAttachment.not_kTwo (chosen.continuous.comp continuous_snd)
     chosen.noSection.copies
 
 /-- Compact Hausdorff subspaces fail to detect the nonclosed set of naturals. -/
 theorem not_kThree : ¬ CompactTests.KThree Space := by
   have := nonempty_domain
-  exact UltrafilterAttachment.not_kThree (chosen.continuous.comp continuous_snd)
+  exact RemainderAttachment.not_kThree (chosen.continuous.comp continuous_snd)
     chosen.noSection.copies
 
 /-- Folding the copies onto one of them gives a nonclosed retract. -/
 theorem not_closedRetracts : ¬ ClosedRetracts Space := by
   have := nonempty_domain
-  exact UltrafilterAttachment.not_closedRetracts
+  exact RemainderAttachment.not_closedRetracts
 
 /-- No attached point has a neighbourhood with compact closure. -/
 theorem not_locallyRelativelyCompact : ¬ LocallyRelativelyCompactSpace Space := by

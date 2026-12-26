@@ -26,7 +26,7 @@ public section
 
 open Set Topology TopologicalSpace Filter
 
-namespace TopologyByExample.UltrafilterAttachment
+namespace TopologyByExample.RemainderAttachment
 
 open Point StoneCechRemainder
 
@@ -117,4 +117,4 @@ theorem not_kThree [Nonempty G] (hq : Continuous q) (hn : NoLocalSection q) :
   intro h
   exact not_kTwo hq hn CompactTests.three_two
 
-end TopologyByExample.UltrafilterAttachment
+end TopologyByExample.RemainderAttachment

@@ -29,7 +29,7 @@ of David R. MacIver.
 
 open Set Filter Topology TopologicalSpace
 
-namespace TopologyByExample.UltrafilterAttachment
+namespace TopologyByExample.RemainderAttachment
 
 open StoneCechRemainder
 
@@ -160,4 +160,4 @@ theorem prespectralSpace [PrespectralSpace G] (hq : Continuous q) (hop : IsOpenM
   · exact hn.2
   · exact hw h
 
-end TopologyByExample.UltrafilterAttachment
+end TopologyByExample.RemainderAttachment
