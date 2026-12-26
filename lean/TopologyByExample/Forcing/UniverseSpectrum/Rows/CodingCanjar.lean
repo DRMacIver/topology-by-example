@@ -48,10 +48,7 @@ theorem codes_canjar (sh : Bool) : (splitBD false true true).AfterCohen.{u} sh :
     (hasInjectionIn_card_prod_self hω (isCardinalIn_alephNatIn 0) fun _ h ↦ h)
   have hI := prod_mem (h.sub hωω) hd.F
   have h1 := aleph1In_mem (M := M.carrier)
-  have hF : IsCountableIn M.carrier d.F := by
-    rw [h.finite]
-    exact (b3_hasInjectionIn_finSubsetsIn hω hω (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
-      isCountableIn_omega).in_larger_model h.sub
+  have hF := h.countable_tests
   obtain ⟨A, hA, hAu, hinc, hdown, hmono, T, hT, hTf, hAT⟩ :=
     exists_labelled_family (gchIn_implies_chIn h.gch) hd hW (fun x hx ↦ by
       rw [h.points] at hx

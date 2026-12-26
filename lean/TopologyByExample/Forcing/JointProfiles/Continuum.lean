@@ -563,23 +563,15 @@ theorem realised_qset_noTree_continuum : ∃ N : CTM.{u},
 Souslin tree. -/
 theorem realised_qset_narrow_tree_continuum : ∃ N : CTM.{u},
     (withQSet true false true true true false false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier := by
-  obtain ⟨N, hc, -, hQ, hcov, hn, hb, hs, hT⟩ := exists_ctm_qset_smallBounding_souslinTree.{u}
-  exact exists_qSet_of_covering N hc hQ
-    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hb) hcov
-    (iff_of_true rfl hs) (iff_of_false Bool.false_ne_true (not_not_intro hb)) (iff_of_true rfl hn)
-    (iff_of_false Bool.false_ne_true (not_not_intro hT))
+      ContinuumEqAleph2In N.carrier :=
+  exists_qset_narrow false
 
 /-- `𝔰, 𝔟 = ℵ₁` and `𝔡, cov(ℳ), non(ℳ) > ℵ₁`, with `𝔠 = 2^ℵ₁ = ℵ₂`, an uncountable `Q`-set and no
 Souslin trees. -/
 theorem realised_qset_narrow_noTree_continuum : ∃ N : CTM.{u},
     (withQSet true false true true true false false true).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier := by
-  obtain ⟨N, hc, -, hQ, hcov, hn, hb, hs, hT⟩ := exists_ctm_qset_smallBounding_noSouslin.{u}
-  exact exists_qSet_of_covering N hc hQ
-    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hb) hcov
-    (iff_of_true rfl hs) (iff_of_false Bool.false_ne_true (not_not_intro hb)) (iff_of_true rfl hn)
-    (iff_of_true rfl hT)
+      ContinuumEqAleph2In N.carrier :=
+  exists_qset_narrow true
 
 /-- `𝔰, 𝔟, 𝔡, cov(ℳ), non(ℳ) > ℵ₁`, with `𝔠 = 2^ℵ₁ = ℵ₂`, an uncountable `Q`-set and a Souslin
 tree. -/
