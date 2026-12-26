@@ -11,8 +11,9 @@ forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
 points: 10
 notes: >-
   Under CH use a compact Hausdorff sequential space of exact order ω₁. Deklan Webster
-  formalized the construction for TBE-OP-0782 and TBE-OP-3035. For the existence theorem
-  see Chiara Baldovino, Sequential order under CH, arXiv:1001.0908v1, Theorem 6.9. Each
+  formalized the construction for TBE-OP-0782 and TBE-OP-3035. The
+  existence theorem goes back to A. Baškirov (1974) and V. Kannan (1979); see Chiara
+  Baldovino, Sequential order under CH, arXiv:1001.0908v1, Theorem 6.9. Each
   finite sequential closure is contained in the corresponding ordinal stage by
   induction. Exactness at ω₁ therefore excludes every finite bound. This space is
   regular and sequentially compact, so it answers the infinite-order existence question

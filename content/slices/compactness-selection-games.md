@@ -3113,9 +3113,9 @@ These statements are for nonempty $X$ and $N$.
 
 ## Status of the classification
 
-Of the 8,272 combinations allowed by the known implications, 4,301 are realised in ZFC by the
+Of the 8,272 combinations allowed by the known implications, 4,311 are realised in ZFC by the
 examples below, using individual spaces, [products](../operators/product.md),
-[disjoint sums](../operators/sum.md) and other constructions. A further 773 are realised under the
+[disjoint sums](../operators/sum.md) and other constructions. A further 793 are realised under the
 [continuum hypothesis](../axioms/ch.md), and another 664 under [diamond](../axioms/diamond.md). The remaining
 combinations have no example here.
 

@@ -60,4 +60,4 @@ cells:
 ---
 ## Statement
 
-Which covering, connectedness, injective path connectedness, and convergence properties hold for the $T_1$ core-compact non-locally-compact space, the scale dcpo, He's dcpo, the Hofmann–Lawson space, Chen's dcpo and the countable branch space?
+Which covering, connectedness, injective path connectedness, and convergence properties hold for the $T_1$ core-compact non-locally-compact space, the scale dcpo, He's dcpo, the Hofmann–Lawson space and Chen's dcpo?

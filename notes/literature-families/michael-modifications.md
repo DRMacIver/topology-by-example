@@ -42,8 +42,8 @@ maps continuously onto the non-Menger integer sequence space.
 
 The 90 original claims passed the compiled-library checks, and the
 47 records had a separate mathematical review. The generic example
-also addresses the CH direction of TBE-OP-11444, already claimed in
-pull request #1822. The related fan example for TBE-OP-11406 is
+also addresses the CH direction of TBE-OP-11444, already
+credited in its solution record. The related fan example for TBE-OP-11406 is
 treated in #1840. No further points are claimed here.
 
 This note was written by Codex (OpenAI’s AI model) working under the
