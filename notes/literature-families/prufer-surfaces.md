@@ -41,8 +41,17 @@ criterion for countable paracompactness.
 
 ## Checks and scope
 
-The scale gives an uncountable λ-set in ZFC. Its surface disproves
-TBE-OP-3676. Countable and non-λ sets supply two further examples.
+The only dependence on the Ψ-space study is the construction of the
+centres. Encode the graphs of a bounding scale by binary sequences.
+Separating each countable subfamily by a partitioner makes these
+codes a λ-set. The Cantor embedding in the real line preserves both
+the relative $G_\delta$ condition and the cardinality $\mathfrak b$,
+which is uncountable in ZFC. This is the content of
+`Pruefer.scaleCentres_profile` in `Spaces.PrueferScale`. No hypothesis
+about the size of the continuum enters the counterexample.
+
+Its surface disproves TBE-OP-3676. Countable and non-λ sets supply
+two further examples.
 The six supplementary facts for the full half-plane are instances of
 the same arguments. All 18 modules, 71 catalogue claims and the
 award were checked in the staged library. An independent mathematical
