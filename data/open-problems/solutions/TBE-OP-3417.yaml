@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3417
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    points: 30
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.SmallAdFamilies.square_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under CH the family is countable and its compactification has finite
+      Cantor–Bendixson rank. The space of continuous functions is isomorphic
+      to c₀ and hence to its square. This establishes the positive side of
+      the unconditional statement in the catalogue. The argument applies to
+      countable families and does not use the general result under Martin's axiom.
