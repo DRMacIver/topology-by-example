@@ -110,9 +110,10 @@ is true it supplies the exact image signs, otherwise only the required positive 
       p.Piece M s A ∧ p.Piece M t B ∧ ∀ i ∈ u, p.changed A i
 
 omit [Nontrivial M] in
-private theorem collect [DecidableEq ι] {s t u : Finset ι}
+private theorem collect {s t u : Finset ι}
     (seed : p.Pair M q true s t ∅)
     (extra : ∀ i ∈ u, p.Pair M q false s t {i}) : p.Pair M q true s t u := by
+  classical
   induction u using Finset.induction_on with
   | empty => exact seed
   | @insert i u _ ih =>

@@ -146,16 +146,13 @@ private theorem fst_lift {U : Set Ω} :
     Prod.fst ⁻¹' U ∈ liftPoint q p ↔ U ∈ p := by
   have he : {a | Prod.mk a ⁻¹' Prod.fst ⁻¹' U ∈ q} = U := by
     ext a
-    by_cases h : a ∈ U <;> simp [h, preimage]
-    exact univ_mem
+    exact eventually_const (f := (q : Filter Γ)) (p := a ∈ U)
   rw [mem_lift, he]
 
 private theorem snd_lift {V : Set Γ} :
     Prod.snd ⁻¹' V ∈ liftPoint q p ↔ V ∈ q := by
   rw [mem_lift]
-  change {_a : Ω | V ∈ q} ∈ p ↔ _
-  by_cases h : V ∈ q <;> simp [h]
-  exact univ_mem
+  exact eventually_const (f := (p : Filter Ω)) (p := V ∈ q)
 
 private theorem fst_graph {U : Set Ω} {g : Ω → Γ} :
     Prod.fst ⁻¹' U ∈ graph p g ↔ U ∈ p := Iff.rfl
