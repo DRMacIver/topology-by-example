@@ -13,8 +13,9 @@ import TopologyByExample.Theorems.LeafBundle021
 # First homology after adjoining a cofinite point
 
 An open path connected ordered chart with an interior point in a T₁ space gives
-nonzero first homology of the extension. Replacing that point by the new point preserves path connectedness
-and makes the intersection with the original chart nonconvex.
+nonzero first homology of the extension. Replacing that point by the new point
+preserves path connectedness and makes the intersection with the original chart
+nonconvex.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
