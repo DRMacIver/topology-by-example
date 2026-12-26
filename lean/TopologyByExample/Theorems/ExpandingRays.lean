@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ExpandingCurves
-public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import TopologyByExample.Theorems.LogarithmicRays
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Normed.Group.Bounded
@@ -31,15 +31,6 @@ open Set Metric Filter Topology
 namespace TopologyByExample
 
 variable {φ G : ℂ → ℂ} {d : ℕ} {z : ℂ} {t : ℝ}
-
-/-- Parametrise the image of a ray by the logarithm of the modulus. -/
-noncomputable def logarithmicRay (φ : ℂ → ℂ) (t : ℝ) (z : ℂ) : ℂ := φ (Real.exp t • z)
-
-private theorem one_lt_norm_exp_smul (ht : 0 < t) (hz : z ∈ sphere (0 : ℂ) 1) :
-    1 < ‖Real.exp t • z‖ := by
-  rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _),
-    mem_sphere_zero_iff_norm.mp hz, mul_one]
-  exact Real.one_lt_exp_iff.mpr ht
 
 /-- The speed vector along the logarithmic ray at time `t`. -/
 theorem hasDerivAt_logarithmicRay (hφ : DifferentiableOn ℂ φ {w | 1 < ‖w‖})
@@ -78,10 +69,7 @@ theorem isDilatedFamily_logarithmicRay (hφ : DifferentiableOn ℂ φ {w | 1 < �
     rw [mem_sphere_zero_iff_norm, norm_pow, mem_sphere_zero_iff_norm.mp hz, one_pow]
   diff := fun _ hz _ ht ↦ (hasDerivAt_logarithmicRay hφ ht hz).differentiableAt
   hol := fun _ _ _ _ ↦ hG _
-  eq := by
-    intro z hz t ht
-    unfold logarithmicRay
-    rw [he _ (one_lt_norm_exp_smul ht hz), Real.exp_natCast_mul, smul_pow]
+  eq := fun _ hz _ ht ↦ map_logarithmicRay he ht hz
 
 /-- Uniform expansion near the inner end implies uniform radial landing. -/
 theorem exists_tendstoUniformlyOn_of_expansion
@@ -97,18 +85,9 @@ theorem exists_tendstoUniformlyOn_of_expansion
   have he' (z) (hz : z ∈ sphere (0 : ℂ) 1) (t) (ht : t ∈ Ioc 0 R) :
       B ≤ ‖deriv G (logarithmicRay φ t z)‖ := by
     apply hexp _ (one_lt_norm_exp_smul ht.1 hz)
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _),
-      mem_sphere_zero_iff_norm.mp hz, mul_one, Real.log_exp]
+    rw [log_norm_exp_smul _ hz]
     exact ht.2
   obtain ⟨g, hg⟩ := h.exists_tendstoUniformlyOn hR hB he' hc
-  have hl : Tendsto Real.log (𝓝[>] 1) (𝓝[>] 0) := by
-    refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
-    · simpa using (Real.continuousAt_log one_ne_zero).continuousWithinAt
-        (s := Ioi (1 : ℝ)) |>.tendsto
-    · exact eventually_mem_nhdsWithin.mono fun _ hr ↦ Real.log_pos hr
-  refine ⟨g, Metric.tendstoUniformlyOn_iff.mpr fun ε hε ↦ ?_⟩
-  filter_upwards [hl.eventually (Metric.tendstoUniformlyOn_iff.mp hg ε hε),
-    self_mem_nhdsWithin] with r hr hr'
-  simpa only [logarithmicRay, Real.exp_log (zero_lt_one.trans hr')] using hr
+  exact ⟨g, tendstoUniformlyOn_radial_of_log hg⟩
 
 end TopologyByExample

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.BoundedOrbits
 public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Analysis.SpecificLimits.Basic
 
@@ -36,6 +37,23 @@ theorem notMem_boundedOrbitSet_of_tendsto {x : X}
   intro hx
   obtain ⟨n, hn⟩ := (h.eventually (isBounded_def.mp hx)).exists
   exact hn ⟨n, rfl⟩
+
+/-- A positive escape rate which grows geometrically along the orbit
+forces escape to infinity. Only continuity on compact sets is used. -/
+theorem tendsto_iterate_of_escape_rate {Y : Type*} [PseudoMetricSpace Y] [ProperSpace Y]
+    {g : Y → Y} {P : Y → ℝ} {y : Y} {D : ℝ} (hp : Continuous P) (hd : 1 < D)
+    (he : ∀ n : ℕ, P (g^[n] y) = D ^ n * P y) (hy : 0 < P y) :
+    Tendsto (fun n : ℕ ↦ g^[n] y) atTop (cobounded Y) := by
+  apply (Metric.tendsto_dist_right_atTop_iff y).mp
+  refine tendsto_atTop.2 fun r ↦ ?_
+  obtain ⟨M, hM⟩ := (isCompact_closedBall y r).bddAbove_image hp.continuousOn
+  have ht := (tendsto_pow_atTop_atTop_of_one_lt hd).const_mul_atTop hy
+  filter_upwards [ht.eventually_gt_atTop M] with n hn
+  apply le_of_not_gt
+  intro h
+  have hl := hM (mem_image_of_mem P (Metric.mem_closedBall.mpr h.le))
+  rw [he, mul_comm] at hl
+  exact hn.not_ge hl
 
 variable {𝕜 : Type*} [NormedField 𝕜] {w : 𝕜} {d : ℕ}
 
