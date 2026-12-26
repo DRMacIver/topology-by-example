@@ -19,3 +19,7 @@ notes: >-
   meeting the diagonal finitely yield open sets witnessing uncountable
   o-tightness in the product. Uses Okunev and Tamano, Lindelöf powers and
   products of function spaces, Proc. Amer. Math. Soc. 124 (1996), 2905–2916.
+  The pairing of the two families is close to O. Okunev, A remark on the
+  tightness of products, Comment. Math. Univ. Carolin. 37 (1996), 397–399,
+  Theorem 1, which shows that countable tightness can fail for a product
+  with a countable second factor.
