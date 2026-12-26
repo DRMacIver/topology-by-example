@@ -29,21 +29,21 @@ namespace TopologyByExample.Forcing.CaptureWide
 open TransitiveModel CapturePatterns CaptureIteration CaptureFrame CaptureSmall
 open CaptureSmall.Check Capture.Trace Elementary GuidedIter
 
-variable {M : CTM.{u}} {j B Z X S U r f A T w H : ZFSet.{u}} {α : Requirement.{u}}
+variable {M : CTM.{u}} {j B Z X S U r f A T w H e : ZFSet.{u}} {α : Requirement.{u}}
   {G L : Set ZFSet.{u}}
 
 /-- For each nonempty prefix transfer the grade inequality with a
-single numbering in the original model. The markers use that numbering
-on the entire model trace. -/
+fixed numbering in the original model. The markers use that numbering
+on the entire model trace, and the parameter `A` can depend on it. -/
 theorem LocalizedSequence.splitsAt_markers (hj : j ∈ aleph2In M.carrier)
     {hg : IsGeneric (prep (trans aleph2In_mem hj) true) G}
     (s : LocalizedSequence hg (isOrdinal_aleph2In.mem hj) α B Z X f)
     (hl : IsGeneric s.iter.poset L) (hCH : CHIn M.carrier)
     (b : Base M.carrier X S) (rows : Origin.Rows M.carrier S (tests M.carrier X S) r U)
     (hH : MarkerSchedule M.carrier S w U H)
+    (he : e ∈ M.carrier) (hi : IsInjection j (aleph1In M.carrier) e)
     (ha : A ∈ (M.extend _ hg).carrier) (ht : T ∈ ((M.extend _ hg).extend _ hl).carrier)
-    (transfer : ∀ e ∈ M.carrier, IsInjection j (aleph1In M.carrier) e →
-      ∀ θ, ∀ a : GoodModel M (trans aleph2In_mem hj) hg θ,
+    (transfer : ∀ θ, ∀ a : GoodModel M (trans aleph2In_mem hj) hg θ,
       e ∈ a.K₀ → ForcingModel s.iter.poset θ a.K → A ∈ a.K → r ∈ a.K →
       T ∈ genericSubmodel s.iter.poset a.K L →
       Markers S w U H e (a.K₀ ∩ j) a.height →
@@ -52,7 +52,6 @@ theorem LocalizedSequence.splitsAt_markers (hj : j ∈ aleph2In M.carrier)
       Graded S C (genericSubmodel s.iter.poset a.K L ∩ C)
         (stagePool S w e j) (apply U a.height)) :
     SplitsAt ((M.extend _ hg).extend _ hl).carrier U := by
-  obtain ⟨e, he, hi⟩ := hasInjectionIn_of_mem_cardSuccIn aleph1In_mem hj
   obtain ⟨x, hx, σ, hσ, hst, hc⟩ := hH.targets _ hj _ he hi
   have hxe := subset_genericExtension _ hg.one_mem (pair_mem hx he)
   refine s.splitsAt hj hl hCH b rows hσ hst (pair_mem hxe ha) ht ?_
@@ -61,6 +60,6 @@ theorem LocalizedSequence.splitsAt_markers (hj : j ∈ aleph2In M.carrier)
   obtain ⟨hx', he'⟩ := a.hK₀.unpair ((a.inter_ground _).mp ⟨hxe, pair_mem hx he⟩)
   have hm' := hc θ _ a.hK₀.toElemModel hx' he' hδ
   exact ⟨_, FreshPool.naturals (fun _ h ↦ b.domain.nat h),
-    transfer _ he hi θ a he' hm ha' hr ht' hm' hg'⟩
+    transfer θ a he' hm ha' hr ht' hm' hg'⟩
 
 end TopologyByExample.Forcing.CaptureWide
