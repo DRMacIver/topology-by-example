@@ -166,6 +166,9 @@ of the real product on ω₁. Its positive powers through n are L-spaces.
 Every higher finite power fails Lindelöfness, normality and metacompactness.
 `PengWuPowers.exists_group` states the existence theorem using only the
 ambient product and standard separation and covering properties.
+The powers embed in the Σ-product of real lines, so are Fréchet–Urysohn.
+Their density, network weight and weight are all ℵ₁ for positive exponents,
+and every point-finite family of nonempty open sets is countable.
 
 ### Cofinality spectra
 

@@ -2093,6 +2093,9 @@ public import TopologyByExample.Spaces.FilippovDisk
 public import TopologyByExample.Spaces.LSpaces.MooreRange
 public import TopologyByExample.Spaces.LSpaces.SphereCardinals
 public import TopologyByExample.Spaces.PengWuPowers.Threshold
+public import TopologyByExample.Spaces.PengWuPowers.ChainCondition
+public import TopologyByExample.Spaces.PengWuPowers.Sequences
+public import TopologyByExample.Spaces.PengWuPowers.Values
 public import TopologyByExample.Spaces.FilteredTranslates
 public import TopologyByExample.Spaces.FilterBoundary
 public import TopologyByExample.Spaces.FiniteBernsteinPower
