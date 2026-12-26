@@ -1,0 +1,62 @@
+problem_id: TBE-OP-8266
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op8266
+points: 10
+notes: >-
+  Yes, such a space exists in ZFC. It is not T₁, and no example with more than one point
+  is Hausdorff, because a locally compact Hausdorff biconnected space has at most one
+  point.
+
+  A dispersion point of a connected space is a point whose removal leaves a totally
+  disconnected space. A space is pseudocompact if every continuous real function on it
+  is bounded. Locally compact means that every point has arbitrarily small compact
+  neighbourhoods.
+
+  Start with the triple arrow A. This is [0,1] × {0,1,2} with the lexicographic order
+  topology, so each height t in [0,1] carries a chain of three points. A is compact, and
+  each middle point (t,1) is isolated. The open rays on either side of a middle point
+  are therefore clopen, and they separate the points of A.
+
+  Let Y be the set of triples (n,c,a) with n a natural number, c in Cantor space and a
+  in A. For fixed n and c these triples form a fibre, a copy of A. A subset of Y is open
+  if it is open in the product topology and, whenever it contains a point at height t of
+  the fibre of (n,c), it contains the middle point at height t of the fibre of (n,c′)
+  for all c′ ≠ c close enough to c. The fibres keep the topology of A, and n, c and t
+  still depend continuously on the point.
+
+  Y is totally disconnected. The pair (n,c) is constant on a connected set, which
+  therefore lies in one fibre, and A is totally disconnected.
+
+  A clopen subset of Y that meets a fibre contains all of it. The middle points at
+  height t of nearby fibres converge to all three points at height t of the given fibre,
+  so the clopen set contains all three or none. Its trace on the fibre is thus the
+  preimage of a set of heights. That set is clopen in [0,1], since the height map from A
+  to [0,1] is a quotient map, and [0,1] is connected.
+
+  Y is locally compact. Let a be a point at height t of the fibre of (n,c). Some clopen
+  set S in A contains a and no other point at height t, and contains the whole chain at
+  every other height it meets. Take compact neighbourhoods B of c and K of t, and form
+  the set of all (n,c′,s) with c′ in B and s in S at a height in K. Add the middle
+  points at height t of the fibres of (n,c′) with c′ ≠ c in B. The result is a
+  neighbourhood of the point, and it is as small as we like. It is compact, because the
+  first part is compact even in the product topology, and the added points together with
+  the given one form a continuous image of B.
+
+  Now let h be n times the height, a continuous function on Y, and let E be the open set
+  where h < 1. Add a point p whose smallest neighbourhood is {p} ∪ E, keeping Y as an
+  open subspace. The new space X is locally compact, because every open set containing p
+  contains {p} ∪ E, which makes that set compact.
+
+  X is connected. Suppose a nonempty clopen set misses p. It contains a whole fibre,
+  hence a point at height 0, which lies in E. But its complement is an open set
+  containing p, so it contains E, a contradiction. Removing p leaves Y, so p is a
+  dispersion point.
+
+  Define f to be 1 at p and max(1,h) on Y. It is continuous, since it equals 1 on {p} ∪
+  E. At height 1 in a fibre with n ≥ 1 its value is n, so f is unbounded and X is not
+  pseudocompact.

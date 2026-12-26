@@ -1717,6 +1717,11 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
 - `TopologyByExample/Axioms/TowerNumber.lean`: the tower number `𝔱` (`towerNumber`, with the
   ordinal `towerLength`): `ℵ₁ ≤ 𝔱 ≤ 𝔠`, `𝔱` is regular, and the continuum hypothesis implies
   `𝔱 = ℵ₁`. The axiom `𝔱 = ℵ₁` is stated as `towerNumber = Cardinal.aleph 1`.
+- `TopologyByExample/Theorems/SeparableCompressionSum.lean`: a submetrizable space has a separable
+  metrizable compression if it has density at most continuum, or if it has no closed discrete subset
+  of size continuum. A disjoint sum has one exactly when both summands do.
+  `TopologyByExample/Theorems/WeaklyLindelofCompression.lean` proves the same for weakly Lindelöf and
+  for pseudocompact submetrizable spaces.
 - Batch 3 of grid completion, `TopologyByExample/Theorems/`: `Submetrizable.lean` (submetrizable
   spaces are functionally Hausdorff), `ClosedDiscreteContinuum.lean` (Jones's lemma for a closed
   discrete set of cardinality `𝔠`), `Dowker.lean` (Ishikawa's characterisation; perfectly normal
@@ -2221,6 +2226,20 @@ arc connectedness of indiscrete locally arc-connected spaces.
 
 `Theorems/AlmostDisjointFamily.lean` proves the Zorn extension theorem and existence of an infinite maximal almost-disjoint family on the naturals. `Spaces/PsiSpace.lean` defines the associated topology and proves its basis, separation, local compactness, countability and scatteredness properties. `Spaces/PsiPseudocompact.lean` proves pseudocompactness from maximality. `Spaces/MADPsiSpace.lean` selects a maximal extension of the binary-branch family, proves continuum cardinality and the countable-compactness, normality, realcompactness and countable-paracompactness obstructions, and supplies the database's chosen Ψ-space.
 
+## Partitions, scales and closed discrete subspaces
+
+`Spaces.PsiPartitions` and `Spaces.PsiBranches` give the normality and
+pseudonormality tests for [Ψ-spaces](../content/families/psi-spaces/index.md).
+`Spaces.PsiExtraction` and `Spaces.PsiSpectrum` relate the possible sizes
+of closed discrete subspaces to λ-sets. The positive example uses
+`Spaces.PsiScale`. The `Forcing.PsiCohen` files disprove recognition
+of all countable sets by a matrix of size ℵ₂ in the Cohen extension.
+`Axioms.Independence.PsiCohenIndependence` gives the two consistent cases
+for the dominating number. `Spaces.PsiParacompact` and `Spaces.PsiDelta`
+give the countable paracompactness tests, `Spaces.PsiFullTree` treats the
+family of all branches, and `Spaces.PsiDevelopment` and `Spaces.PsiExamples`
+supply the remaining values and the three example spaces.
+
 ## Products of Menger spaces
 
 Under CH, `Spaces/WidePackets`, `Spaces/WideVariations` and
@@ -2710,6 +2729,20 @@ and `OpenProblems/Resolved/ColumnGapSolution` applies them to TBE-OP-1690.
 
 `Spaces/LambdaProfile.lean` collects the deleted-hull construction and complete profile. `Spaces/GillmanJerisonLambda.lean` defines Λ inside βℝ, its dense real subspace and closed discrete naturals. The `LambdaNaturalHull`, `LambdaCompactification`, `LambdaCompactHulls`, `LambdaPseudocompact` and `LambdaNaturalGDelta` modules prove the hull identification, compactification, pseudocompactness and extension/zero-set contrasts. `LambdaRemainder` and `LambdaRemainderDensity` prove local compactness and the remainder results. `LambdaLargeSubspace` embeds βℕ and proves the cardinality and first-countability obstructions. `LambdaConnectedness`, `LambdaConnectedIntervals`, `LambdaPaths` and `LambdaLocalConnectedness` prove the connectedness profile. `LambdaRemainderDiagonal` and `LambdaMetacompactness` give countable compactness of the retained remainder and countable metacompactness of Λ; `LambdaCovering` refutes countable paracompactness. General supporting results are in `Theorems/PseudocompactCovers.lean`, `Theorems/ClosedCountablyCompactCover.lean` and `Theorems/RealStoneCechSequences.lean`.
 
+## Sums of lines with two cofinite points
+
+`Operators.CofinitePointGames` gives a strategy for the ω-Rothberger
+game on a cofinite-point extension. `Spaces.CofiniteLineSums`
+uses two extensions of a sum of lines. `CofiniteLineHomology` and
+`CofiniteLineLoops` compute consequences of the two open charts, using
+`Theorems.TwoChartHolonomy` for the [countable group quotients](../content/families/cofinite-line-sums/results/countable-quotients.md).
+`Operators.CofinitePointPaths` treats injective paths and arcs,
+`CofinitePointCovers` countable networks and hereditary paracompactness,
+and `CofinitePointNeighborhoods` the neighbourhood game.
+`CofinitePointDouble` and `CofinitePointSymmetry` give the two open charts
+and the exchange of the added points. The remaining `Spaces.CofiniteLine*`
+modules prove the property values.
+
 ## Complete Erdős space
 
 `Spaces/CompleteErdos.lean` constructs the reciprocal-coordinate closed subspace of real ℓ² and proves completeness, total disconnectedness and separability. `ErdosClosure` identifies it with the original positive-reciprocal closure and proves absence of isolated points. `ErdosSquare` supplies the square homeomorphism through norm-bounded coordinate splitting and joining. `ErdosMonotone`, `ErdosBoundaryStep` and `ErdosBoundary` prove the recursive boundary obstruction to zero-dimensionality. `ErdosNormTopology` recovers norm convergence from coordinates and norms; `ErdosDimension` uses zero-dimensional spheres and ball frontiers to prove small inductive dimension one. `ErdosNonSigmaCompact` proves compact subsets have empty interior and rules out σ-compactness. `ErdosProfile` collects these modules, proves total separation and cardinality continuum, and supplies the complete property profile.
@@ -3195,6 +3228,17 @@ parts and compact countable open neighbourhoods.
   `InfiniteChainCompact` and `InfiniteChainPaths` detect compactness and path connectedness on the
   original space. `InfiniteChainCoSober` characterises co-sobriety and
   `InfiniteChainExamples` gives three [examples](../content/families/infinite-chain-extensions/index.md).
+
+### Triple arrows and a dispersion point
+
+* `Spaces.TripleArrow.Basic` describes the clopen subsets of the triple arrow,
+  the lexicographic product of the unit interval with a three-point chain.
+  `TripleArrow.Fibres` makes middle points of nearby copies converge to whole
+  chains, so that a clopen set contains every fibre it meets, and
+  `TripleArrow.LocalCompactness` finds compact neighbourhoods.
+* `Spaces.DispersionExtension` adds a point with a prescribed smallest
+  neighbourhood. `TripleArrow.Dispersion` combines the two in a locally compact
+  space with a dispersion point and an unbounded continuous real function.
 
 ### Subspaces of van Douwen’s space
 
@@ -4055,6 +4099,8 @@ on filter members. It gives an anticompact ω-Rothberger space
 without groupable ω-subcovers under CH. `Spaces/PairAlphaGapExample`
 gives an anticompact ω-Menger example in ZFC, and `Spaces/PairAlphaGapSeparation`
 proves that it is T₁, uncountable, hyperconnected and nowhere locally compact.
+`Spaces/GapFilterRetraction` shows that both examples admit a proper dense
+retract and fail the Baire property.
 
 ## Spaces determined by one restrictive property
 
@@ -4212,6 +4258,8 @@ General results extracted from solutions of open problems:
 
 ### Homology and networks
 
+- `Spaces/CircleTowerTD` exhibits each point of the two-sided tower of
+  circles as the difference of two open sets.
 - `Spaces/BooleanCharacterGroup` constructs the countable group of finite sums
   of coordinate projections and proves sequential discreteness for pointwise
   convergence of continuous additive maps from a compact group to a discrete group.

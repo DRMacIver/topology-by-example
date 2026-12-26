@@ -554,7 +554,7 @@
   title: Algebraic Topology
   year: 2002
   publisher: Cambridge University Press
-  url: https://pi.math.cornell.edu/~hatcher/AT/ATch3.pdf#page=52
+  url: https://pi.math.cornell.edu/~hatcher/AT/ATpage.html
 - id: hart-2023-modified-cocountable
   kind: reference
   authors: [K. P. Hart]
@@ -2924,6 +2924,41 @@
     barriers and proves in ZFC that k-cascade (respectively Schreier-cascade)
     countable compactness of a Hausdorff topological group G implies countable
     compactness of G^k (respectively G^ω).
+- id: rodrigues-ronchim-szeptycki-2021-special-sets
+  kind: reference
+  authors: [Vinicius de Oliveira Rodrigues, Victor dos Santos Ronchim, Paul Szeptycki]
+  title: Special sets of reals and weak forms of normality on Isbell–Mrówka spaces
+  year: 2021
+  publisher: arXiv
+  url: https://arxiv.org/abs/2112.09830v1
+  notes: >-
+    Published in Comment. Math. Univ. Carolin. 64(1) (2023), 109–126.
+    Preprint arXiv:2112.09830v1. Sections 2–4 relate partitioners of
+    almost disjoint families to normality, pseudonormality and special
+    subsets of the Cantor space. Section 5 recalls the Δ-set criterion
+    for countable paracompactness of a branch space.
+- id: corral-rojas-rodrigues-ronchim-2026-weak-lambda
+  kind: reference
+  authors: [César Ismael Corral Rojas, Vinicius de Oliveira Rodrigues, Victor dos Santos Ronchim]
+  title: Weak λ-sets and almost-normal Isbell–Mrówka spaces
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2611.11025v1
+  notes: >-
+    Preprint arXiv:2611.11025v1. Corollary 6.6 gives the upper bound ℵ₁
+    for weak λ-sets after adding ℵ₂ Cohen reals over a model of CH.
+- id: hernandez-hernandez-hrusak-2005-q-sets
+  kind: reference
+  authors: [Fernando Hernández-Hernández, Michael Hrušák]
+  title: Q-sets and normality of Ψ-spaces
+  year: 2005
+  publisher: Topology Proceedings 29(1), 155–165
+  url: https://www.matmor.unam.mx/~michael/reprints_files/Q-sets_and_normality.pdf
+  notes: >-
+    Pages 163–164 reduce Nyikos's question on a pseudonormal Ψ-space of
+    cardinality 𝔡 to the existence of a λ-set of that size, and cite
+    Miller's Theorem 22 for the bound ℵ₁ in the Cohen model.
+
 - id: rodrigues-2026-almost-disjointness-q-spaces
   kind: reference
   authors:
