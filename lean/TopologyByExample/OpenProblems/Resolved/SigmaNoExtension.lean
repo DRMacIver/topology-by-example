@@ -17,6 +17,10 @@ the countably supported factors are replaced by their full cubes.
 Indeed, the tube lemma then gives a single neighborhood of the identity
 controlling right translations along an entire compact cube.
 
+Theorem 6.20 of A. V. Arhangel'skii's chapter in *Recent Progress in General
+Topology II* also uses a function on a product with a sigma-product that does
+not extend over the full cube, for a product of two different groups.
+
 This file was written by Codex (OpenAI's GPT-6 model) under the direction
 of Evgenii Pavlov.
 -/

@@ -1,5 +1,6 @@
 problem_id: TBE-OP-4578
-resolution: disproved
+resolution: literature_resolution
+side: disproved
 contributor: Evgenii Pavlov
 github: ep599
 agent: Codex
@@ -16,5 +17,11 @@ notes: >-
   by the last two coordinates by the sigma-product part of the first.
   That part has compact closure in the Dieudonné completion, so an
   extension would give uniform control of these translations by the tube
-  lemma, contradicting the witness. This leaves open the version with
-  an additional PT hypothesis on the whole product.
+  lemma, contradicting the witness. The statement as catalogued already
+  has a published negative answer by a different example: Theorem 6.20
+  of the same chapter (p. 30), also Arhangel'skii and Tkachenko (2008),
+  Example 6.7.13 and Theorem 6.7.14, pp. 383-384. There a sigma-product and a
+  Moscow group of countable pseudocharacter have a product whose
+  Dieudonné completion is not the product of the completions. This
+  leaves open the version with an additional PT hypothesis on the whole
+  product, which is TBE-OP-3562.
