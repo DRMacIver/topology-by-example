@@ -82832,7 +82832,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 6, §6.9, Open Problem 6.9.4, p. 395",
       "axioms_or_forcing_note": "ZFC (topological groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Answered negatively in ZFC.",
       "rank": 2814,
       "id": "TBE-OP-2814"
     },
@@ -127797,7 +127797,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 6, §6.9, Open Problem 6.9.3 (second part), p. 395",
       "axioms_or_forcing_note": "ZFC (paratopological groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Answered positively in ZFC.",
       "rank": 4414,
       "id": "TBE-OP-4420"
     },
