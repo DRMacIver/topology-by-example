@@ -15,7 +15,8 @@ forms:
 
 A space $X$ is **countable-dimensional** if $X$ can be written as a countable
 union $X = \bigcup_{n \in \mathbb{N}} A_n$ of
-[zero-dimensional](zero-dimensional.md) subspaces $A_n$.
+[zero-dimensional](zero-dimensional.md) subspaces $A_n$, each with a base
+of sets that are both open and closed in $A_n$.
 
 ## Motivation
 

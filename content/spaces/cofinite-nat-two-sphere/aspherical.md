@@ -1,0 +1,6 @@
+---
+value: false
+status: lean
+lean: TopologyByExample.CofiniteNatTwoSphere.not_asphericalSpace
+---
+The inclusion $S^2 \hookrightarrow S^2 \sqcup \mathbb{N}$ is a topological embedding (the open sets of $S^2 \sqcup \mathbb{N}$ intersect $S^2$ in precisely the open sets of $S^2$). If $S^2 \sqcup \mathbb{N}$ were aspherical, then any two based maps $(I^n, \partial I^n) \to (S^2, x)$ ($n \ge 2$) would be connected by a homotopy $H : I \times I^n \to S^2 \sqcup \mathbb{N}$ relative to $\partial I^n$. Because $S^2$ and each singleton $\{k\} \subseteq \mathbb{N}$ are closed in $S^2 \sqcup \mathbb{N}$, this partitions the cube $I \times I^n$ into the countably many pairwise disjoint closed sets $F_0 = H^{-1}(S^2)$ and $F_{k+1} = H^{-1}(\{k\})$ ($k \in \mathbb{N}$), with $F_0$ nonempty. By Sierpiński's theorem (if the closed set $B = \bigl(\bigcup_k \operatorname{int}(F_k)\bigr)^c$ were empty, connectedness of $I \times I^n$ would force $F_0 = I \times I^n$; otherwise the Baire category theorem on $B$ gives a point $p \in B$ and an open ball around $p$ whose intersection with $B$ lies in some $F_m$, and connectedness of small closed balls forces a contradiction), $F_0$ must equal all of $I \times I^n$. Hence $H$ lifts continuously to a homotopy in $S^2$, making $S^2$ aspherical—a contradiction. $\blacksquare$

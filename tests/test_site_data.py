@@ -1007,6 +1007,12 @@ def _is_query_tool_page(rel: Path) -> bool:
     )
 
 
+def _is_evaluation_page(rel: Path) -> bool:
+    """True for versioned evaluation dataset pages under ``evaluations/``, which display archive
+    filenames, JSONL schema fields, canary GUIDs, SHA-256 checksums, and Lean 4 evaluation semantics."""
+    return bool(rel.parts) and rel.parts[0] == "evaluations"
+
+
 def _is_open_problems_desk_page(rel: Path) -> bool:
     """True for the formalized open-problems desk pages (index, leaderboard, resolved log, FAQ,
     domains, and TBE-OP-* problem pages), while leaving curated ``content/problems/*.md`` pages checked."""
@@ -1074,7 +1080,7 @@ def _check_no_lean_identifiers_chunk(built, pages: list[str], prepared, *, threa
     for rel, hit in zip(pages, found, strict=True):
         assert hit is not None, rel
         code, rule, words = hit
-        assert not code or _is_query_tool_page(Path(rel)), rel
+        assert not code or _is_query_tool_page(Path(rel)) or _is_evaluation_page(Path(rel)), rel
         assert rule is None, (rel, rule)
         assert not words, (rel, words)
 

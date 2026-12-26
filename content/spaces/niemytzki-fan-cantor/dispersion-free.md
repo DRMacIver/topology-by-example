@@ -1,0 +1,8 @@
+---
+value: false
+status: lean
+lean: TopologyByExample.NiemytzkiFanCantor.not_dispersionFree
+---
+Let $F_+$ be the positive-height part of the Knaster–Kuratowski fan $F$, written as $F_+ = \bigcup_{n \in \mathbb{N}} d_n(F)$ for the apex-centred affine dilations $d_n(x, y) = (\delta_n + s_n x,\, \delta_n + s_n y)$ with $\delta_n = \frac{1}{2(n + 2)}$ and $s_n = 1 - 2\delta_n$. Since $F$ is [connected](../knaster-kuratowski-fan/connected.md), each continuous image $d_n(F)$ is connected and contains the apex $p$, so $F_+$ is connected. Its continuous image in $X$ is dense in $X$ (as every tangent-disc neighbourhood at $(c, 0)$ meets the ray toward $(c, 0)$ in points of positive height), so $X$ is connected.
+
+Because the Niemytzki topology is [finer than the Euclidean topology](../niemytzki-plane/results/finer-than-euclidean.md), the radial projection from $p$ to the Cantor set $C$ and the height coordinate are continuous on $X \setminus \{p\}$. Since $C$ is totally disconnected, every connected subset $T \subseteq X \setminus \{p\}$ lies on a single ray toward some $c \in C$. By the intermediate value theorem on the height coordinate, if $T$ contained two points of distinct heights then it would contain points of both rational and irrational positive heights on the same ray, impossible since points of positive height on a single ray all have the same rationality type. Because ray and height together uniquely determine a point of $X \setminus \{p\}$, every connected subset $T$ is a singleton, so $p$ is a dispersion point of $X$. $\blacksquare$

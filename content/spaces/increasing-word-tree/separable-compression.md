@@ -1,0 +1,6 @@
+---
+value: true
+status: lean
+lean: TopologyByExample.Alpha.Tree.separableCompression
+---
+Because the set $T$ of finite subsets of $\mathbb{N}$ is countable, choose an injection $e : T \to \mathbb{N}$. Define $f : T \to \mathbb{R}$ by $f(\emptyset) = 0$ and $f(d) = (e(d) + 1)^{-1}$ for $d \neq \emptyset$. The map $f$ is injective because $(e(d) + 1)^{-1} > 0 = f(\emptyset)$ for all $d \neq \emptyset$, while both $e$ and $n \mapsto (n + 1)^{-1}$ are injective. To see that $f$ is continuous, let $U \subseteq \mathbb{R}$ be open. If $0 \notin U$, then $f^{-1}(U)$ omits the root $\emptyset$ and is therefore open (every non-root point is isolated). If $0 \in U$, pick $\varepsilon > 0$ with $(-\varepsilon, \varepsilon) \subseteq U$ and choose $N \in \mathbb{N}$ with $N > \varepsilon^{-1}$. Every $d \neq \emptyset$ with $e(d) \ge N$ satisfies $0 < f(d) \le (N + 1)^{-1} < \varepsilon$, so $f(d) \in U$. Thus $T \setminus f^{-1}(U)$ is finite, hence meets every set (and in particular every set meeting each branch in a finite set) in a finite set, so $f^{-1}(U)$ is open. Pulling back the Euclidean topology along the continuous injection $f$ yields a coarser topology on $T$ homeomorphic to the subspace $f(T) \subseteq \mathbb{R}$, which is separable and metrizable. $\blacksquare$

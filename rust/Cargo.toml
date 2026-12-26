@@ -7,6 +7,7 @@ members = [
     "tbe-query-core",
     "tbe-query-py",
     "tbe-query-wasm",
+    "tbe-frontier",
 ]
 
 [workspace.package]

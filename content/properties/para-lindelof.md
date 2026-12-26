@@ -14,7 +14,9 @@ forms:
 ---
 ## Definition
 
-Every open cover of $X$ has a locally countable open refinement, meaning that each point has a neighbourhood meeting at most countably many members of the refinement.
+Every open cover of $X$ is refined by a locally countable open cover of $X$,
+one in which each point has a neighbourhood meeting at most countably many
+members.
 
 ## Motivation
 

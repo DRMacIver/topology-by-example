@@ -14,7 +14,8 @@ forms:
 ---
 ## Definition
 
-Every open cover of $X$ has a star-finite open refinement, meaning that each member of the refinement meets only finitely many members of the refinement.
+Every open cover of $X$ is refined by a star-finite open cover of $X$,
+one in which each member meets only finitely many members.
 
 ## Motivation
 

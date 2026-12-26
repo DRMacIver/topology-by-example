@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Evaluations{% endblock %}
+{% block main %}
+<h1>Evaluations</h1>
+<p>These datasets pair topology questions with precise definitions and Lean 4 statements.
+Each download includes the questions as JSON Lines and CSV. The archives omit answers
+and difficulty ratings so that the questions can be used for blind evaluation.</p>
+
+<ol class="study-overview">
+{% for ds in site.evaluations_newest_first %}
+  <li class="study-card" id="eval-{{ ds.slug }}">
+    <h2><a href="{{ root }}{{ ds.page_href }}">{{ ds.short_title }}</a></h2>
+    <p>{{ ds.summary }}</p>
+    <p class="study-props">
+      Version {{ ds.version }} · {{ ds.date }}
+      {% if ds.tarball_href %} · <a href="{{ root }}{{ ds.tarball_href }}"><strong>Download .tar.gz</strong></a>{% endif %}
+      · <a href="{{ root }}{{ ds.bib_href }}">BibTeX</a>
+    </p>
+  </li>
+{% endfor %}
+</ol>
+{% endblock %}

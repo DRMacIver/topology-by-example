@@ -72,7 +72,10 @@ jobs:
 
       # The Lean library is not built here: the Lean job compiles the proofs that the query engine emits.
       - name: Rust unit tests
-        run: cargo test --manifest-path rust/Cargo.toml -p tbe-query-core -p tbe-kernels -p tbe-rows -p tbe-site
+        run: cargo test --manifest-path rust/Cargo.toml -p tbe-query-core -p tbe-kernels -p tbe-rows -p tbe-site -p tbe-frontier
+
+      - name: Build tbe-frontier CLI
+        run: cargo build --release --manifest-path rust/Cargo.toml -p tbe-frontier
 
       # The importer test reproduces the committed pi-Base snapshot from a clone at the snapshot's
       # commit (it skips without one). Only that commit is fetched; nothing in it is executed.
@@ -120,6 +123,16 @@ jobs:
           base=$(git cat-file -p HEAD | sed -n 's/^parent //p' | head -n 1)
           git fetch --no-tags --depth=1 origin "$base"
           uv run python journal/build.py --check-releases --base "$base"
+
+      - name: Validate evaluation manifests and release archives
+        run: uv run python -m topology_by_example.evaluations --check
+
+      - name: Check evaluation release immutability
+        if: github.event_name == 'pull_request'
+        run: |
+          base=$(git cat-file -p HEAD | sed -n 's/^parent //p' | head -n 1)
+          git fetch --no-tags --depth=1 origin "$base"
+          uv run python -m topology_by_example.evaluations --check-releases --base "$base"
 
   lean-plan:
     name: Lean plan
@@ -170,7 +183,7 @@ jobs:
           fi
           git fetch --no-tags --depth=1 origin "$base"
           changed=$(git diff --no-renames --name-only "$base" HEAD)
-          build_paths='^(lean/|tests/test_compiled_claims\.py$|content/|data/(open-problems|crosswalks|cardinal)|notes/open-problems-survey/catalogue\.json$|src/topology_by_example/[^/]+\.py$|tools/((prune_lean_cache|lean_solution_lint|lean_ci_shards|check_awards)\.py|(check_awards|check_catalogue|lint_modules|study_inputs|RankExport)\.lean)$|\.github/workflows/checks\.yml$|\.github/actions/restore-lean-deps/)'
+          build_paths='^(lean/|evaluations/[^/]+/releases/.*\.tar\.gz$|tests/test_compiled_claims\.py$|content/|data/(open-problems|crosswalks|cardinal)|notes/open-problems-survey/catalogue\.json$|src/topology_by_example/[^/]+\.py$|tools/((prune_lean_cache|lean_solution_lint|lean_ci_shards|check_awards)\.py|(check_awards|check_catalogue|lint_modules|study_inputs|RankExport)\.lean)$|\.github/workflows/checks\.yml$|\.github/actions/restore-lean-deps/)'
           not_build='^(lean/(Textbooks/|.*\.md$)|src/topology_by_example/(journal|monograph_bib|field_guides|textbook_import|export)\.py$)'
           library_paths='^(rust/(tbe-query-core/|Cargo\.)|content/|data/|notes/open-problems-survey/|src/topology_by_example/|tools/lean_env_export\.lean$|tests/test_mathlib_crosswalk_data\.py$|pyproject\.toml$|uv\.lock$)'
           not_library='^src/topology_by_example/(site/|(journal|monograph_bib|field_guides|textbook_import|export)\.py$)'
@@ -1740,6 +1753,16 @@ jobs:
 
           git diff --exit-code -- '*.lean'
           test -z "$(git ls-files --others --exclude-standard -- '*.lean')"
+
+      # A release is pinned to the library at publication. Later library edits
+      # need not preserve the spelling of an archived Lean statement.
+      - name: Check every statement in new evaluation releases
+        if: env.BUILD == 'true' && github.event_name == 'pull_request' && env.BASE != ''
+        run: |
+          git diff --no-renames --diff-filter=A --name-only "$BASE" HEAD -- 'evaluations/*/releases/*.tar.gz' \
+            | while IFS= read -r release; do
+                .venv/bin/python -m topology_by_example.frontier_dataset typecheck-lean --questions "$release"
+              done
 
       # The query engine's emitted proofs. The Python job runs the same tests without the library,
       # where they check the answers but compile nothing.
