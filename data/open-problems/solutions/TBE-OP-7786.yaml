@@ -1,15 +1,48 @@
 problem_id: TBE-OP-7786
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12B.curated100Frontier7786_not_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 10
-notes: >-
-  Half-award independence resolution (consistent_not) under CH (c = aleph_1): every dyadic space is
-  compact Hausdorff, and in ZFC every non-sequentially-compact compact Hausdorff space has
-  cardinality >= 2^{aleph_1} > c under CH.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12B.curated100Frontier7786_not_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 10
+    notes: >-
+      Half-award independence resolution (consistent_not) under CH (c = aleph_1): every dyadic space is
+      compact Hausdorff, and in ZFC every non-sequentially-compact compact Hausdorff space has
+      cardinality >= 2^{aleph_1} > c under CH.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op7786_of_small_splitting
+    forcing_declaration: TopologyByExample.Forcing.model9SplittingAleph1AndPowerAleph1ConsistentWithZFC
+    points: 10
+    notes: >-
+      Yes, it is consistent with ZFC that such a space exists. The example is the Cantor
+      cube {0,1}^ω₁. With the first award, which excludes such spaces under CH, the
+      statement is independent of ZFC.
+
+      A dyadic space is a compact Hausdorff space that is empty or a continuous image of a
+      Cantor cube, so the cube itself is dyadic. A set S of natural numbers splits an
+      infinite set B if both B ∩ S and B \ S are infinite. The splitting number 𝔰 is the
+      least size of a family of sets that splits every infinite set of natural numbers.
+
+      Suppose that 𝔰 = ℵ₁ and 2^ℵ₁ = 𝔠. Both hold in the model obtained by adding ℵ₂ random
+      reals to the constructible universe. The second equation says that the cube has
+      exactly 𝔠 points.
+
+      Index the coordinates by a splitting family of size ℵ₁, and let the n-th term of a
+      sequence have value 1 at the coordinate S exactly when n belongs to S. A subsequence
+      is given by an infinite set B of indices. Some S in the family splits B, so at the
+      coordinate S the subsequence takes both values infinitely often and does not converge.
+
+      This is the known fact that a Cantor cube with κ coordinates is sequentially compact
+      exactly when κ is less than 𝔰. Under CH the splitting number is also ℵ₁, but then the
+      cube has more than 𝔠 points.

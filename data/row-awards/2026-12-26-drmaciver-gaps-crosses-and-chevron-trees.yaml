@@ -1,0 +1,19 @@
+id: 2026-12-26-drmaciver-gaps-crosses-and-chevron-trees
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-26-0342-d0f6d113a
+head_snapshot: 2026-12-26-0358-aa4a98bfc
+delta_bits_mature: 0.057495
+points: 172
+commit: "aa4a98bfc"
+notes: >-
+  David R. MacIver directed the binary chevron trees of #1804 (Codex), the
+  subspaces of van Douwen's space of #1805 (Codex), the two-sided gap spaces of
+  #1806 and #1807 (Codex), the intervals with ultrafilter endpoints of #1808
+  (Codex) and the cofinite crosses of #1811 (Codex), merged together in #1827.
+  Their spaces and theorems are the only changes to the theory between the two
+  measurements and share one credit.

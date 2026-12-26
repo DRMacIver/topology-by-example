@@ -2787,6 +2787,8 @@ public import TopologyByExample.Theorems.CpGammaProduct
 public import TopologyByExample.Theorems.CpSum
 public import TopologyByExample.Theorems.GDeltaCoincidence
 public import TopologyByExample.Theorems.GDeltaDiagonalCompact
+public import TopologyByExample.Theorems.CompactNoSequences
+public import TopologyByExample.Theorems.SmallCompactTests
 public import TopologyByExample.Theorems.GapFilterCH
 public import TopologyByExample.Theorems.GapFilterIntervals
 public import TopologyByExample.Theorems.GapFilterMenger
@@ -3025,6 +3027,8 @@ public import TopologyByExample.Theorems.OrbitInteriors
 public import TopologyByExample.Theorems.OrbitRefinements
 public import TopologyByExample.Theorems.OrbitRegular
 public import TopologyByExample.Theorems.NetworkCompactTests
+public import TopologyByExample.Theorems.NetworkSubmetacompact
+public import TopologyByExample.Spaces.QSetCentreNetwork
 public import TopologyByExample.Theorems.NetworkExtent
 public import TopologyByExample.Theorems.NetworkRadial
 public import TopologyByExample.Theorems.NetworkSeparation
@@ -3065,6 +3069,8 @@ public import TopologyByExample.Theorems.AbelianCoinvariants
 public import TopologyByExample.Theorems.AbelianCoverHomology
 public import TopologyByExample.Theorems.AbelianCoverRanks
 public import TopologyByExample.Theorems.AdaptiveSelections
+public import TopologyByExample.Theorems.GroupableTupleSelections
+public import TopologyByExample.Theorems.LocalHausdorffRothberger
 public import TopologyByExample.Theorems.AdaptiveTargetCovers
 public import TopologyByExample.Theorems.AlephOneBases
 public import TopologyByExample.Theorems.AlephOneSequences
@@ -3955,6 +3961,7 @@ public import TopologyByExample.Theorems.CompactAbelian.PeterWeyl
 public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotient
 public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientOnto
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
+public import TopologyByExample.Theorems.CompactBlockers
 public import TopologyByExample.Theorems.CompactCharacterArc
 public import TopologyByExample.Theorems.CompactCharacterDuality
 public import TopologyByExample.Theorems.CompactCharacterGroups
@@ -4169,6 +4176,7 @@ public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CoreCompactCharts
 public import TopologyByExample.Theorems.CoreCompactClosedPoints
 public import TopologyByExample.Theorems.CoreCompactNetwork
+public import TopologyByExample.Theorems.CoreCompactKNetwork
 public import TopologyByExample.Theorems.CoreCompactBaire
 public import TopologyByExample.Theorems.FeeblyCompactBaire
 public import TopologyByExample.Theorems.SmallSpacePaths
@@ -5522,6 +5530,7 @@ public import TopologyByExample.Theorems.SmallFanTree
 public import TopologyByExample.Theorems.SmallHomotopy
 public import TopologyByExample.Theorems.SmallPBases
 public import TopologyByExample.Theorems.SmallPropertySets
+public import TopologyByExample.Theorems.SmallScott
 public import TopologyByExample.Theorems.SmallSpaceSymmetry
 public import TopologyByExample.Theorems.SmallSetTopology
 public import TopologyByExample.Theorems.SmallWeightPseudo
@@ -5968,3 +5977,5 @@ public import TopologyByExample.Spaces.CrossedExtensionCovers
 public import TopologyByExample.Theorems.ClosedRefinements
 public import TopologyByExample.Operators.CrossedExtension
 public import TopologyByExample.Spaces.CrossedIncidences
+public import TopologyByExample.Spaces.MichaelTail
+public import TopologyByExample.Spaces.SequenceFreeResolution
