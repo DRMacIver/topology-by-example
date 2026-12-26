@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2618
+resolution: equivalent
+equivalent_to: TBE-OP-0426
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ReflexiveSelections.op2618_iff_op0426
+notes: >-
+  Šmulian's nested intersection criterion is equivalent to surjectivity of
+  the canonical map into the bidual. Collectionwise normality and T₁ give
+  the Hausdorff condition in the other formulation. The selection question
+  remains open, with the Hilbert and ℓᵖ questions as special cases.
