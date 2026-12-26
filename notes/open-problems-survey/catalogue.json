@@ -127881,8 +127881,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 38 (Bouziad-Troallic), Question 6 (injective case), p. 362",
-      "axioms_or_forcing_note": "ZFC open; an injective FSIN group is automatically SIN, so an affirmative answer would force every injective group to be balanced.",
-      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by Dekui Peng, Li-Hong Xie, Jiang Yang, 'Uniform retractions onto a probability measure algebra and an application to topological groups', arXiv:2611.01802v1 [math.GN] (1 Nov 2026), Theorem A (p. 2), with Theorem B (p. 2), Prop. 5.2 and Prop. 5.3 (pp. 12-13); caveat: unrefereed preprint; not yet formalised here.",
+      "axioms_or_forcing_note": "Refuted in ZFC.",
+      "status_notes": "Peng, Xie and Yang, arXiv:2611.01802v1, Theorems A and B and Propositions 5.2–5.3, give an injective group which fails functional balancedness. The formalisation uses a direct extension argument and an independent sequence of threshold tests for uniform retraction. The bounded variant is treated separately in TBE-OP-4576.",
       "rank": 4417,
       "id": "TBE-OP-4423"
     },
