@@ -241,6 +241,8 @@ public import TopologyByExample.Forcing.AutomorphismModels.Splitting.QSetStepRow
 public import TopologyByExample.Forcing.AutomorphismModels.Splitting.SplitSilver
 public import TopologyByExample.Forcing.AutomorphismModels.Splitting.SplittingTreeRows
 public import TopologyByExample.Forcing.AutomorphismModels.Stage
+public import TopologyByExample.Forcing.Axioms.HechlerBounding
+public import TopologyByExample.Forcing.Axioms.SmallSubposets
 public import TopologyByExample.Forcing.Boolean
 public import TopologyByExample.Forcing.Boolean.Algebra.Adjunction
 public import TopologyByExample.Forcing.Boolean.Algebra.Ambient
@@ -1788,6 +1790,7 @@ public import TopologyByExample.Forcing.Iteration.CaptureFamilies
 public import TopologyByExample.Forcing.Iteration.Continuum
 public import TopologyByExample.Forcing.Iteration.CountableSupport
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 public import TopologyByExample.Forcing.Iteration.Listing
 public import TopologyByExample.Forcing.Iteration.Maximum
 public import TopologyByExample.Forcing.Iteration.Mix
