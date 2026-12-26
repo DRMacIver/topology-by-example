@@ -1,8 +1,8 @@
 ---
 name: Countable Hausdorff feebly compact spaces have dense isolated points
-kind: general
-concerns:
-  properties: [countable, t2, feebly-compact, has-isolated-point]
+kind: implication
+hypotheses: [countable, t2, feebly-compact]
+conclusion: dense-isolated-points
 status: lean
 lean: TopologyByExample.FeeblyCompactSpace.dense_isolated
 ---

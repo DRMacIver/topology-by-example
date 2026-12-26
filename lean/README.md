@@ -138,8 +138,13 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Theorems/DenseSets` treats resolvability, dense isolated points, submaximality,
   nodec spaces and the half separation axiom. `DenseSetStructure`, `Resolvability`,
   `NodecCompactSets`, `DenseSetAssignments` and `SubmaximalFiltered` give the
-  structural results. The `Operators/DenseSet*` modules treat sums, products,
-  countable powers, both extensions and the one-point compactification.
+  structural results. `SubmaximalPaths` gives semilocal simple connectivity
+  and criteria for Alexandrov spaces. `QuasiRegularIsolated` relates the
+  half separation axiom and density of isolated points to quasi-regularity.
+  The `Operators/DenseSet*` modules treat sums, products, countable powers,
+  both extensions and the one-point compactification. `IndiscreteDenseSets`
+  treats indiscrete fibres. `DenseSetExamples` and `SubmaximalStars` give
+  examples among almost disjoint families and finite stars.
   At cardinality ℵ₁, `Theorems/CompactlyGeneratedAlephOne` and `Theorems/PseudoradialKC`
   prove pseudoradiality from two compactness tests. `Theorems/CountableBoxes`,
   `Theorems/SemiHausdorffOrbits` and `Theorems/OrbitCcc` bound the size or density

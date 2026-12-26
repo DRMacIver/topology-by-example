@@ -1724,6 +1724,7 @@ public import TopologyByExample.Theorems.DenseGraphSizeLaws
 public import TopologyByExample.Theorems.DenseLayers
 public import TopologyByExample.Theorems.DenseProduct
 public import TopologyByExample.Theorems.DenseSetAssignments
+public import TopologyByExample.Theorems.DenseSetExamples
 public import TopologyByExample.Theorems.DenseSetStructure
 public import TopologyByExample.Theorems.DenseSets
 public import TopologyByExample.Theorems.DenseStrataCovers
@@ -1742,6 +1743,7 @@ public import TopologyByExample.Theorems.HurewiczGapFilters
 public import TopologyByExample.Theorems.HurewiczPowerCriterion
 public import TopologyByExample.Theorems.HurewiczPowers
 public import TopologyByExample.Theorems.HurewiczSelection
+public import TopologyByExample.Theorems.IndiscreteDenseSets
 public import TopologyByExample.Theorems.InducedClosureCovers
 public import TopologyByExample.Theorems.LayerBases
 public import TopologyByExample.Theorems.LayerOrders
@@ -2783,6 +2785,7 @@ public import TopologyByExample.Theorems.PseudoradialKC
 public import TopologyByExample.Theorems.CompactlyGeneratedAlephOne
 public import TopologyByExample.Theorems.QuasiHClosedProducts
 public import TopologyByExample.Theorems.QuasiRegular
+public import TopologyByExample.Theorems.QuasiRegularIsolated
 public import TopologyByExample.Theorems.Resolvability
 public import TopologyByExample.Theorems.RothbergerGamma
 public import TopologyByExample.Theorems.SelectionImages
@@ -3194,6 +3197,8 @@ public import TopologyByExample.Theorems.PerfectFundamentalGroups
 public import TopologyByExample.Theorems.PerfectPartialLifts
 public import TopologyByExample.Theorems.SubcontinuumMaps
 public import TopologyByExample.Theorems.SubmaximalFiltered
+public import TopologyByExample.Theorems.SubmaximalPaths
+public import TopologyByExample.Theorems.SubmaximalStars
 public import TopologyByExample.Theorems.SymmetricOrderTwoLifts
 public import TopologyByExample.Theorems.ExceptionalDimensionSheets
 public import TopologyByExample.Theorems.ExteriorNetworks
