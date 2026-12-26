@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.Successor
-public import TopologyByExample.Forcing.MeasuredModel.Elementary
+import TopologyByExample.Forcing.MeasuredModel.Elementary
 import TopologyByExample.Forcing.SuppliedRates.Hereditary
 import TopologyByExample.Forcing.RandomGuess.Names
 import TopologyByExample.Forcing.RandomGuess.Coordinate
@@ -18,9 +18,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperPreservation.Decided
 import TopologyByExample.Forcing.NoNewReals.NameChain
 import TopologyByExample.Forcing.FilterMiller.Param
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.TreePoset.Model
-import TopologyByExample.Forcing.Proper.CountableGeneric
+import TopologyByExample.Forcing.RandomGuess.PowerName
 import TopologyByExample.Forcing.LaverHitting.Successor
 import TopologyByExample.Forcing.Examples.PFADefs
 
@@ -48,7 +46,7 @@ namespace TopologyByExample.Forcing.SuppliedRates
 
 open TransitiveModel PPointLimit PartitionTight PartitionForcing RandomGuess
 open LaverHitting.Successor (stage steps)
-open MeasuredModel (IsInsert isInsert_iff)
+open MeasuredModel (exists_model_of_dense)
 
 /-- Every element of the model belongs to a countable elementary submodel which contains the set `R`
 of rates and is good, for all these rates, for some system in the given class. -/
@@ -238,95 +236,50 @@ private theorem supplied_of_extendsAt {T₀ : TestSystem.{u}} (hF : Family M �
   have hA₀ : ∀ T ∈ 𝒯, a₀ ∈ T.A := fun T hT ↦ by
     rw [hF.eq T hT]
     exact hF.test_mem
-  have hPM := (P S hβ).P_mem
-  have hLM := (P S hβ).le_mem
-  obtain ⟨a, ha, haf, hae⟩ := CohenSymmetry.realise_finite (M := M.carrier)
-    (s := {x | x ∈ [z₁, z, R, O, J, a₀, σ, (P S hβ).P, (P S hβ).le,
-      powersetIn M.carrier (P S hβ).P]}) (List.finite_toSet _) fun y hy ↦ by
-      simp only [Set.mem_ofPred_eq, List.mem_cons, List.not_mem_nil, or_false] at hy
-      rcases hy with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-      exacts [hF.param_mem, hz, hF.rates_mem, hF.up_mem, hF.index_mem,
-        trans hF.isIn'.A hF.test_mem, hσ, hPM, hLM, powersetIn_mem hPM]
-  obtain ⟨θ, hθ, hθr, hθ1, haH⟩ := exists_regular_uncountable_cardinal_with ha
-  let H := heredCardLtIn M.carrier θ
-  have hHM : H ∈ M.carrier := heredCardLtIn_mem hθ
-  have hHt : ZFSet.IsTransitive H := heredCardLtIn_isTransitive hθ hθr.1
-  obtain ⟨E, hE', hWO⟩ := exists_strictWellOrder_mem (M := M.carrier) hHM
-  let Nm (p : ZFSet.{u}) : ZFSet.{u} := skolemHull H E (insert p a)
-  have hin {y : ZFSet.{u}} (hy : y ∈ [z₁, z, R, O, J, a₀, σ, (P S hβ).P, (P S hβ).le,
-      powersetIn M.carrier (P S hβ).P]) : y ∈ a := (hae y).mpr hy
-  have hPH : (P S hβ).P ∈ H := hHt.mem_trans (hin (by simp)) haH
-  have hNm {p : ZFSet.{u}} (hp : p ∈ (P S hβ).P) :
-      Model M.carrier θ (Nm p) ∧ insert p a ⊆ Nm p := by
-    have hpM := trans hPM hp
-    have hX : insert p a ∈ M.carrier := insert_mem hpM ha
-    have hXH : insert p a ⊆ H := fun y hy ↦ by
-      rcases ZFSet.mem_insert_iff.mp hy with rfl | hy
-      exacts [hHt.mem_trans hp hPH, hHt.mem_trans hy haH]
-    have hXc : IsCountableIn M.carrier (insert p a) :=
-      isCountableIn_insert hpM ha (isCountableIn_of_isFiniteIn ha haf)
-    exact ⟨⟨hθ, hθr, hθ1, skolemHull_mem_general hHM hE' hX,
-      isCountableIn_skolemHull hHM hE' hX hXH hWO hXc,
-      skolemHull_subset_ambient, fun φ ρ hρ ↦ skolemHull_realize_iff hWO φ ρ hρ⟩,
-      skolemHull_subset_base hXH⟩
+  let xs := [z₁, z, R, O, J, a₀, σ]
+  have hxs : ∀ x ∈ xs, x ∈ M.carrier := fun x hx ↦ by
+    simp only [xs, List.mem_cons, List.not_mem_nil, or_false] at hx
+    rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    exacts [hF.param_mem, hz, hF.rates_mem, hF.up_mem, hF.index_mem, trans hF.isIn'.A hF.test_mem,
+      hσ]
   let Ω := wides M.carrier T₀.A R
-  have hΩ : Ω ∈ M.carrier := wides_mem hF.isIn'.A hF.rates_mem
-  have hdH := definable_hits hF.isIn' hF.set_mem hΩ hPM hLM
-  have hdS := definable2_skolemHull hHM hE'
+  have hdH := definable_hits hF.isIn' hF.set_mem (wides_mem hF.isIn'.A hF.rates_mem)
+    (P S hβ).P_mem (P S hβ).le_mem
   have hdN := definable2_isNGenericIn (P S hβ)
-  let D := ZFSet.sep (fun r ↦ ∃ p ∈ (P S hβ).P, ∃ X ∈ M.carrier, IsInsert p a X ∧
-    ∃ N ∈ M.carrier, N = skolemHull H E X ∧ IsNGenericIn M.carrier (P S hβ) N r ∧
-      Hits M T₀ F Ω (P S hβ).P (P S hβ).le N r) (P S hβ).P
-  have hD : D ∈ M.carrier := sep_mem_of_definable (by unfold IsInsert; zfdef [hdH, hdS, hdN]) hPM
-  obtain ⟨r, hrG, hr⟩ := hG.meets_dense D hD fun p hp ↦ by
-    obtain ⟨hm, hs⟩ := hNm hp
-    have hN {y} (hy : y ∈ [z₁, z, R, O, J, a₀, σ, (P S hβ).P, (P S hβ).le,
-      powersetIn M.carrier (P S hβ).P]) := hs (ZFSet.mem_insert_iff.mpr (.inr (hin hy)))
-    obtain ⟨T, hT, hTN, hTG⟩ := hF.good θ _ hm (hN (by simp))
-    have hC : Ctx S hβ T R O J z θ (Nm p) :=
-      { model := hm
-        power := hHt.mem_trans (hin (by simp)) haH
-        has := ⟨hN (by simp), hN (by simp)⟩
-        sys := hTN
-        rates := hN (by simp)
-        up := hN (by simp)
-        index := hN (by simp)
-        param := hN (by simp)
-        trace := hTG.trace }
-    obtain ⟨r, hr, hgen, hgood⟩ := exists_good hβ (hE T hT) hC (hA₀ T hT) (hN (by simp))
-      hF.test_small hTG hp (hs (ZFSet.mem_insert _ _))
-    have hI := hF.isIn T hT
-    refine ⟨r, ZFSet.mem_sep.mpr ⟨hr.mem_left, p, hp, _, insert_mem (trans hPM hp) ha,
-      isInsert_iff.mpr rfl, _, hm.elem.1, rfl, hgen, T.bad, hI.bad, T.hit, hI.hit, T.K, hI.K,
-      (hF.coded ..).mpr ⟨T, hT, rfl, rfl, rfl⟩, ?_, ?_⟩, hr⟩
-    · have h := hTG.trace
-      rw [hF.eq T hT] at h
-      exact h
-    · have h := (goodAtR_iff hI.A hF.rates_mem).mpr hgood
-      rw [hF.eq T hT] at h
-      exact h
-  obtain ⟨-, p, hp, X, -, hX, N, -, rfl, hgen, b, -, s, -, k, -, hc, htr, hgood⟩ :=
-    ZFSet.mem_sep.mp hr
-  obtain rfl := isInsert_iff.mp hX
+  obtain ⟨θ, N, hm, hN, hPN, hpow, r, hrG, hgen, b, -, s, -, k, -, hc, htr, hgood⟩ :=
+    exists_model_of_dense hG hxs (Φ := fun N r ↦ IsNGenericIn M.carrier (P S hβ) N r ∧
+      Hits M T₀ F Ω (P S hβ).P (P S hβ).le N r) (by zfdef [hdN, hdH])
+      fun θ N hm hN hPN hpow p hp hpN ↦ by
+        obtain ⟨T, hT, hTN, hTG⟩ := hF.good θ N hm (hN _ (by simp [xs])).1
+        obtain ⟨r, hr, hgen, hgood⟩ := exists_good hβ (hE T hT)
+          { model := hm
+            power := hpow
+            has := hPN
+            sys := hTN
+            rates := (hN _ (by simp [xs])).1
+            up := (hN _ (by simp [xs])).1
+            index := (hN _ (by simp [xs])).1
+            param := (hN _ (by simp [xs])).1
+            trace := hTG.trace } (hA₀ T hT) (hN _ (by simp [xs])).1 hF.test_small hTG hp hpN
+        have hI := hF.isIn T hT
+        have h := (goodAtR_iff hI.A hF.rates_mem).mpr hgood
+        have htr := hTG.trace
+        rw [hF.eq T hT] at h htr
+        exact ⟨r, hr, hgen, T.bad, hI.bad, T.hit, hI.hit, T.K, hI.K,
+          (hF.coded ..).mpr ⟨T, hT, rfl, rfl, rfl⟩, htr, h⟩
   obtain ⟨T, hT, rfl, rfl, rfl⟩ := (hF.coded ..).mp hc
   have hI := hF.isIn T hT
-  replace hgood : GoodAt T R (P S hβ) (Nm p) r := by
+  replace hgood : GoodAt T R (P S hβ) N r := by
     refine (goodAtR_iff hI.A hF.rates_mem).mp ?_
     rw [hF.eq T hT]
     exact hgood
-  replace htr : ∀ x ∈ T.X, x ∈ Nm p ↔ x ∈ T.K := by
+  replace htr : ∀ x ∈ T.X, x ∈ N ↔ x ∈ T.K := by
     rw [hF.eq T hT]
     exact htr
-  obtain ⟨hm, hs⟩ := hNm hp
-  have hN {y} (hy : y ∈ [z₁, z, R, O, J, a₀, σ, (P S hβ).P, (P S hβ).le,
-    powersetIn M.carrier (P S hβ).P]) := hs (ZFSet.mem_insert_iff.mpr (.inr (hin hy)))
-  have hPN : Has (Nm p) (P S hβ) := ⟨hN (by simp), hN (by simp)⟩
-  have ho : (P S hβ).one ∈ Nm p :=
+  have ho : (P S hβ).one ∈ N :=
     elemSubmodel_empty_mem hm.mem hm.regular hm.omega hm.elem.2.2 ⟨_, hPN.carrier⟩
-  have hpow : powersetIn M.carrier (P S hβ).P ∈ heredCardLtIn M.carrier θ :=
-    hHt.mem_trans (hin (by simp)) haH
-  obtain ⟨T', hT', hTN', -⟩ := hF.good θ _ hm (hN (by simp))
-  have hTN : T.Mem (Nm p) := by
+  obtain ⟨T', hT', hTN', -⟩ := hF.good θ N hm (hN _ (by simp [xs])).1
+  have hTN : T.Mem N := by
     obtain ⟨h1, h2, h3, h4, h5⟩ := hTN'
     rw [hF.eq T' hT'] at h1 h2 h3 h4 h5
     rw [hF.eq T hT]
@@ -334,31 +287,31 @@ private theorem supplied_of_extendsAt {T₀ : TestSystem.{u}} (hF : Family M �
   have hm' := NoNewReals.model_extend hG (proper_preserves_aleph1 M _
     (csIter_isProper_of_shelahIH S hβ (csIter_shelah_extension S hprop hβ)) hG) hm hPN.carrier
       hPN.order hpow hgen hrG
-  have hsub {y : ZFSet.{u}} (hy : y ∈ Nm p) := sub_extend hm ho hG.one_mem hG hy
+  have hsub {y : ZFSet.{u}} (hy : y ∈ N) := sub_extend hm ho hG.one_mem hG hy
+  have hRN : R ∈ N := (hN _ (by simp [xs])).1
   exact ⟨θ, hm'.mem, hm'.regular, hm'.large, _, hm'.elem,
-    (mem_genericSubmodel_iff _ hG.one_mem).mpr ⟨σ, hN (by simp), hσn, rfl⟩, T, hT,
-    ⟨hsub hTN.A, hsub hTN.W, hsub hTN.B, hsub hTN.U, hsub hTN.X⟩, hsub (hN (by simp)),
-    goodR_of_goodAt hm hpow hPN ho hTN hI (hN (by simp)) htr hgen hgood hG hrG⟩
+    (mem_genericSubmodel_iff _ hG.one_mem).mpr ⟨σ, (hN _ (by simp [xs])).1, hσn, rfl⟩, T, hT,
+    ⟨hsub hTN.A, hsub hTN.W, hsub hTN.B, hsub hTN.U, hsub hTN.X⟩, hsub hRN,
+    goodR_of_goodAt hm hpow hPN ho hTN hI hRN htr hgen hgood hG hrG⟩
 
 /-! ### All stages -/
 
 /-- **Good submodels at all stages.** We iterate proper posets with countable support. At each stage
-with good submodels, let the iterand have the one-step property for all systems of the family, where
-the parameter consists of a set `z₀` of the ground model and of the set `H(l)` in the sense of the
-stage, for a cardinal `l`. Then there are good submodels at all stages. -/
-theorem suppliedR_iterate {T₀ : TestSystem.{u}} (hF : Family M 𝒯 T₀ R F O J a₀ z₁)
-    (hprop : CSIterAllProper M S) (hz₀ : z₀ ∈ M.carrier) (hl : l ∈ M.carrier)
-    (hcard : ∀ γ (hγ : γ ∈ κ) K
-      (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem κ hγ)) K),
-        IsCardinalIn (M.extend _ hK).carrier l)
+with good submodels, let the iterand have the one-step property for all systems of the family and
+some parameter, which belongs to the extensions of all submodels which contain `z`. Then there are
+good submodels at all stages. -/
+theorem suppliedR_of_steps {T₀ : TestSystem.{u}} (hF : Family M 𝒯 T₀ R F O J a₀ z₁)
+    (hprop : CSIterAllProper M S) (hz : z ∈ M.carrier)
     (hstep : ∀ γ (hγ : γ ∈ κ) K
       (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem κ hγ)) K),
-      SuppliedR (M.extend _ hK).carrier 𝒯 R → ∀ T ∈ 𝒯,
-        OneStepR (M.extend _ hK) T R ((csIterStageQ M S hγ).eval hK)
-          (ZFSet.pair z₀ (heredCardLtIn (M.extend _ hK).carrier l)))
+      SuppliedR (M.extend _ hK).carrier 𝒯 R → ∀ T ∈ 𝒯, ∃ y,
+        OneStepR (M.extend _ hK) T R ((csIterStageQ M S hγ).eval hK) y ∧
+          ∀ θ N, Model M.carrier θ N → z ∈ N → Has N (P S (ZFSet.mem_insert_of_mem κ hγ)) →
+            Model (M.extend _ hK).carrier θ
+              (genericSubmodel (P S (ZFSet.mem_insert_of_mem κ hγ)) N K) →
+              y ∈ genericSubmodel (P S (ZFSet.mem_insert_of_mem κ hγ)) N K)
     (hβ : β ∈ insert κ κ) (hG : IsGeneric (csIterPoset M S hβ) G) :
     SuppliedR (M.extend _ hG).carrier 𝒯 R := by
-  obtain ⟨z, hz, hzN⟩ := exists_param_hered S hz₀ hl
   suffices h : ∀ α (hα : α ∈ insert κ κ), ∀ T ∈ 𝒯, ExtendsAt S T R O J z hα from
     supplied_of_extendsAt hF hprop hz hβ (h β hβ) hG
   intro α
@@ -389,7 +342,76 @@ theorem suppliedR_iterate {T₀ : TestSystem.{u}} (hF : Family M 𝒯 T₀ R F O
     refine extendsAt_succ hI hJ hprop hγ hα (fun {θ N} K hK A hγN hm' ↦ ?_) (hEγ T hT)
     have hS := supplied_of_extendsAt hF hprop hz hγ' hEγ hK
     have A' := A.stage hγ' (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hγN
-    exact ⟨_, hzN hγ' hK A.model A.param A'.has hm' (hcard γ hγ K hK),
-      hstep γ hγ K hK hS T hT⟩
+    obtain ⟨y, h1, h2⟩ := hstep γ hγ K hK hS T hT
+    exact ⟨y, h2 _ _ A.model A.param A'.has hm', h1⟩
+
+/-- **Good submodels at all stages**, where the parameter consists of a set `z₀` of the ground model
+and of the set `H(l)` in the sense of the stage, for a cardinal `l`. -/
+theorem suppliedR_iterate {T₀ : TestSystem.{u}} (hF : Family M 𝒯 T₀ R F O J a₀ z₁)
+    (hprop : CSIterAllProper M S) (hz₀ : z₀ ∈ M.carrier) (hl : l ∈ M.carrier)
+    (hcard : ∀ γ (hγ : γ ∈ κ) K
+      (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem κ hγ)) K),
+        IsCardinalIn (M.extend _ hK).carrier l)
+    (hstep : ∀ γ (hγ : γ ∈ κ) K
+      (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem κ hγ)) K),
+      SuppliedR (M.extend _ hK).carrier 𝒯 R → ∀ T ∈ 𝒯,
+        OneStepR (M.extend _ hK) T R ((csIterStageQ M S hγ).eval hK)
+          (ZFSet.pair z₀ (heredCardLtIn (M.extend _ hK).carrier l)))
+    (hβ : β ∈ insert κ κ) (hG : IsGeneric (csIterPoset M S hβ) G) :
+    SuppliedR (M.extend _ hG).carrier 𝒯 R := by
+  obtain ⟨z, hz, hzN⟩ := exists_param_hered S hz₀ hl
+  exact suppliedR_of_steps hF hprop hz (fun γ hγ K hK hs T hT ↦ ⟨_, hstep γ hγ K hK hs T hT,
+    fun _ _ hm h1 h2 h3 ↦ hzN _ hK hm h1 h2 h3 (hcard γ hγ K hK)⟩) hβ hG
+
+/-! ### One rate -/
+
+/-- For one rate the notions of a class with good submodels agree. -/
+theorem suppliedR_singleton {V : Set ZFSet.{u}} [TransitiveModel V] {W : ZFSet.{u}}
+    (hW : ∀ T ∈ 𝒯, T.W = W) : SuppliedR V 𝒯 {W} ↔ Supplied V 𝒯 := by
+  refine forall₂_congr fun x _ ↦ exists_congr fun θ ↦ and_congr_right fun hθ ↦
+    and_congr_right fun hr ↦ and_congr_right fun h1 ↦ exists_congr fun N ↦
+      and_congr_right fun he ↦ and_congr_right fun _ ↦ exists_congr fun T ↦
+        and_congr_right fun hT ↦ ?_
+  rw [← hW T hT, goodR_singleton]
+  refine ⟨fun h ↦ ⟨h.1, h.2.2⟩, fun h ↦ ⟨h.1, ?_, h.2⟩⟩
+  exact Model.finite_mem ⟨hθ, hr, h1, he⟩ h.1.W (Set.finite_singleton T.W |>.subset fun x hx ↦
+    ZFSet.mem_singleton.mp hx) fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ h.1.W
+
+/-- **Good submodels at all stages for one rate.** Here the parameter consists of a set `z₀` of the
+ground model and of the power set of another such set `C`. -/
+theorem supplied_iterate {T₀ : TestSystem.{u}} (hF : Family M 𝒯 T₀ {T₀.W} F O J a₀ z₁)
+    (hprop : CSIterAllProper M S) (hz₀ : z₀ ∈ M.carrier) (hC : C ∈ M.carrier)
+    (hstep : ∀ γ (hγ : γ ∈ κ) K
+      (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem κ hγ)) K),
+      Supplied (M.extend _ hK).carrier 𝒯 → ∀ T ∈ 𝒯,
+        OneStep (M.extend _ hK) T ((csIterStageQ M S hγ).eval hK)
+          (ZFSet.pair z₀ (powersetIn (M.extend _ hK).carrier C)))
+    (hβ : β ∈ insert κ κ) (hG : IsGeneric (csIterPoset M S hβ) G) :
+    Supplied (M.extend _ hG).carrier 𝒯 := by
+  have hκ := ZFSet.mem_insert κ κ
+  have h0 : (∅ : ZFSet.{u}) ∈ M.carrier := empty_mem M.carrier
+  have hE := checks_mem h0 hC
+  have hκP := (P S hκ).P_mem
+  have hW : ∀ T ∈ 𝒯, T.W = T₀.W := fun T hT ↦ by rw [hF.eq T hT]
+  refine (suppliedR_singleton hW).mp (suppliedR_of_steps hF hprop
+    (z := ZFSet.pair z₀ (ZFSet.pair (checks ∅ C)
+      (powersetIn M.carrier (ZFSet.prod (checks ∅ C) (P S hκ).P))))
+    (pair_mem hz₀ (pair_mem hE (powersetIn_mem (prod_mem hE hκP)))) (fun γ hγ K hK hs T hT ↦
+      ⟨ZFSet.pair z₀ (powersetIn (M.extend _ hK).carrier C), ?_, fun θ N hm hz hN hm' ↦ ?_⟩)
+        hβ hG)
+  · rw [← hW T hT]
+    exact OneStep.rates (hstep γ hγ K hK ((suppliedR_singleton hW).mp hs) T hT)
+  have hpar {x y : ZFSet.{u}} (h : ZFSet.pair x y ∈ N) :=
+    elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 h
+  obtain ⟨hz₀N, h⟩ := hpar hz
+  obtain ⟨hEN, hBN⟩ := hpar h
+  have h0N : (∅ : ZFSet.{u}) ∈ N :=
+    elemSubmodel_empty_mem hm.mem hm.regular hm.omega hm.elem.2.2 ⟨_, hz⟩
+  have hγ' := ZFSet.mem_insert_of_mem κ hγ
+  have hsub : (P S hγ').P ⊆ (P S hκ).P :=
+    csIterP_mono S (csIter_mem_M S hγ') (csIter_mem_M S hκ) (csIter_subset_kappa S hγ')
+  exact elemSubmodel_pair_mem hm'.mem hm'.regular hm'.omega hm'.elem.2.2
+    (sub_extend hm h0N hK.one_mem hK hz₀N) ((mem_genericSubmodel_iff _ hK.one_mem).mpr
+      ⟨_, powName_in hm h0N hEN hBN hκP hN.carrier hsub, isName_powName hC, val_powName hK hC⟩)
 
 end TopologyByExample.Forcing.SuppliedRates

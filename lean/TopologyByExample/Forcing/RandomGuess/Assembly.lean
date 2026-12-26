@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.BoundedQSet.Tree
 public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 public import TopologyByExample.Forcing.RandomGuess.CodeProper
 public import TopologyByExample.Forcing.RandomGuess.MillerStep
-public import TopologyByExample.Forcing.RandomGuess.Supply
+public import TopologyByExample.Forcing.TestSystems.Supply
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.RandomGuess.CodeQSet
@@ -44,6 +44,7 @@ namespace TopologyByExample.Forcing.RandomGuess
 
 open TransitiveModel PartitionForcing PartitionForcing.Different BoundedQSet ProperIteration
 open PartitionTight PPointLimit Encodable IsGround
+open SuppliedRates (Family supplied_iterate)
 open RowHitting (TotallyProper)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {ι r O J p₀ : ZFSet.{u}} {U : ZFSet.{u} → Set ℕ}
@@ -227,25 +228,28 @@ theorem supplied (hO : O ∈ M.carrier) (hJ : J ∈ M.carrier) (hp : p₀ ∈ M.
     Supplied (M.extend _ hG).carrier (systems M.carrier U) := by
   obtain ⟨z₀, hz₀, C, hC, hz⟩ := exists_suits h hO hJ hp
   obtain ⟨F, hF, hFc⟩ := h.exists_systemCodes
-  obtain ⟨g, hg, hgd⟩ := exists_double_systems M.carrier U
   obtain ⟨z₁, hz₁, hzg⟩ := h.exists_param ∅ (empty_mem _)
   have h0 : ∅ ∈ aleph1In M.carrier := isOrdinal_aleph1In.isTransitive.mem_trans ZFSet.omega_zero
     omega_mem_aleph1In
-  have hfam : Family M (systems M.carrier U) (sys M.carrier U ∅) F O J g z₁ :=
+  have hfam : Family M (systems M.carrier U) (sys M.carrier U ∅) {(sys M.carrier U ∅).W} F O J
+      (zfNat (encode ([] : List PartitionTight.Str))) z₁ :=
     { set_mem := hF
       coded := hFc
       eq := by rintro _ ⟨δ, hδ, rfl⟩; rfl
       isIn := fun _ hT ↦ h.isIn hT
       isIn' := h.isIn ⟨∅, h0, rfl⟩
+      rates_mem := singleton_mem (h.isIn ⟨∅, h0, rfl⟩).W
       up_mem := hO
       index_mem := hJ
-      merges := hm
-      double_mem := hg
-      double := hgd
+      merges := by
+        rintro _ ⟨δ, hδ, rfl⟩
+        exact hm _ ⟨δ, hδ, rfl⟩
+      test_mem := nil_mem_sys _ _ _
+      test_small := ⟨_, ZFSet.mem_singleton.mpr rfl, nil_light _ _ _⟩
       param_mem := hz₁
       good := fun θ N hN hzN ↦ by
         obtain ⟨-, -, -, -, h1, h2⟩ := hzg θ N hN hzN
-        exact ⟨_, ⟨_, hN.height_mem, rfl⟩, h1, h2⟩ }
+        exact ⟨_, ⟨_, hN.height_mem, rfl⟩, h1, goodR_singleton.mpr h2⟩ }
   refine supplied_iterate hfam (hT.allPic h hb).proper hz₀ hC (fun γ hγ K hK hs T' hT' ↦ ?_) hβ hG
   have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   have hsu := hz _ hsub

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SuppliedRates.Supply
+public import TopologyByExample.Forcing.TestSystems.Supply
 public import TopologyByExample.Forcing.MeasuredModel.Ground
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionTight.Uniform
