@@ -4053,3 +4053,5 @@ General results extracted from solutions of open problems:
   `ShortWordBoxes` thickens a finite alphabet inside a prescribed
   neighbourhood. `ShortWordGames` uses this to transfer eventual
   strategies, with applications in `ShortWordExamples`.
+- `Theorems/FSpaceRealBounds`, `FSpaceRealStrategy` and `FSpaceReal` bound the real images of
+  small F-spaces with winning covering strategies, via finite images on compact sets.

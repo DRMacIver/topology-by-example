@@ -5952,3 +5952,6 @@ public import TopologyByExample.Spaces.ShortWordCompact
 public import TopologyByExample.Spaces.ShortWordBoxes
 public import TopologyByExample.Spaces.ShortWordGames
 public import TopologyByExample.Spaces.ShortWordExamples
+public import TopologyByExample.Theorems.FSpaceRealBounds
+public import TopologyByExample.Theorems.FSpaceRealStrategy
+public import TopologyByExample.Theorems.FSpaceReal
