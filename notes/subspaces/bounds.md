@@ -164,6 +164,19 @@ nonempty ordinary examples, the same number of empty images in those
 examples, and the empty identity. Properness and emptiness separate these
 three families and the preceding table. Other signs can be left unspecified.
 
+As a check on the arithmetic, one can count models directly from the exported
+maps. Write $x_i$ and $y_i$ for changes on the two sides. Give each usable
+map $m$ a variable $u_m$ equivalent to the conjunction of its ambient
+prerequisites. For each coordinate $i$ impose
+
+$$
+y_i \Longrightarrow x_i \lor \bigvee_{m\text{ supplying }i} u_m .
+$$
+
+Every assignment of the $x_i$ fixes all the $u_m$, so ordinary model counting
+counts each admissible pair once. Counting these formulas with `pyganak`
+and multiplying by 16 reproduced each row of the table.
+
 ## Two upper bounds
 
 Both calculations in [bounds.py](../../src/topology_by_example/subspaces/bounds.py)
@@ -224,5 +237,12 @@ different assignments on the two sets of ordinary signs. Only the marginal
 counts and compatibility tests need to be exact to justify the calculation.
 The result is an upper bound on the Boolean projection and hence on the
 number of realizable profiles, subject to soundness of the input clauses.
+
+For a separate check, use MiniSat 2.2 on the exported clauses. Verify that
+the cells are satisfiable and pairwise disjoint, and that forbidding them all
+leaves no ordinary models. Testing all 128 image patterns gives 24 feasible
+ones, 21 of them proper. Summing compatible cell products separately for
+each of those 21 patterns and adding the identity term reproduced the upper
+estimate above. This check uses the same exported marginal sizes $n_i$.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

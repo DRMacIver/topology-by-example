@@ -154,16 +154,39 @@ to 262. This separates the marginal effect of search from later additions.
 | Extended engine | 271 | 35 | 30 | 207 |
 | Full survey | 310 | 167 | 30 | 36 |
 
-The final search gave 292 yes, 30 no, 63 unknown and 158 timeouts on
-the first pass. The second pass added 14 yes. Retrying all 207 unknowns
-at 7,500 milliseconds changed no answers. The [306 saved goals](query-recipes.tsv)
+At 220 milliseconds the final search gave 300 yes, 30 no, 123 unknown
+and 90 timeouts. Earlier runs had as many as 203 timeouts in this first
+pass. After retrying at 1,800 milliseconds the runs agreed on all 543
+answers, including the witnesses. Retrying the 207 remaining queries at
+7,500 milliseconds changed no answers. The [306 saved goals](query-recipes.tsv)
 use 85 pairs of operands. In 266 goals the expressions agree. Distinct
 expressions alone do not prove properness. The examples include the copy of
 modified Fort space in its closed extension and in its uniform cone.
 The survey uses a placement only after rebuilding the operands, checking
 their signs without the experimental inclusion rules and recovering a
 single applicable embedding. The proof terms of a search and the recipe
-replay are two separate checks.
+replay are two separate checks. Lean checked the original proof text for
+each of the 306 positive answers and the 30 refutations against its own
+imports. None required additional axioms. These checks certify the answers
+to the individual queries. They leave the extra constructions and the
+counting arguments to be checked separately.
+
+For example, a product law may give information in both orders of its two
+factors. To use the reverse order the proof applies the stated theorem with
+the arguments exchanged, then transports the result by the homeomorphism
+$X\times Y\cong Y\times X$. A condition on the first factor of the theorem
+must then be checked on $Y$. The same reasoning applies to sums and to
+wedges at closed points. Testing each of the 88 laws in isolation gave
+88 proofs that checked in Lean.
+
+The order in which the rules are tried also affects the length of a
+proof. For example, take the product of the Hawaiian earring with the
+discrete real line. It is neither semilocally simply connected nor weakly
+Lindelöf. The projection onto the second factor suffices for the second
+failure. A much longer proof via cardinal bounds had already finished
+before the search considered the projection. For large contradictions
+the engine now tries the same clauses with the map rules available
+earlier and keeps the shorter set of premises.
 
 ### Sources of evidence
 
