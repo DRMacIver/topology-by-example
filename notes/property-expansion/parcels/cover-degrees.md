@@ -1,0 +1,41 @@
+# Open covers of families of sets
+
+These are proposed proofs. Use the least infinite bound on the subfamilies
+needed to preserve the covering test. Ordinary covers test points, ω-covers
+test all finite sets and k-covers test compact sets. Allowing covers containing
+the whole space makes no difference since a single member then suffices.
+
+An open neighbourhood of the finite power of a compactum contains the same
+power of a single open neighbourhood. Induct on the exponent using the tube
+lemma on the first coordinate and the remaining product, then intersect
+the two neighbourhoods. Given an open cover of a finite power, apply this
+to the union of a finite subcover on each compact power. The resulting
+open neighbourhoods form a k-cover. Thinning it therefore bounds the
+Lindelöf degree of each finite power by the k-Lindelöf degree. Testing
+only finite compacta gives the same conclusion for the ω-Lindelöf degree.
+Conversely, the powers of members of an ω-cover cover each finite power.
+Take the union of the chosen subfamilies over the exponents. This gives
+the supremum formula for ω-covers. Taking coordinate projections and
+their finite union before applying the same tube lemma yields stability
+of both degrees under nonzero finite powers.
+
+A k-network has a family of finite unions that covers each compact set
+within any prescribed open neighbourhood. The family is small enough to
+select one member of a given k-cover above each eligible union. An ordinary
+network gives the same argument on finite sets. In locally compact spaces
+with a base of compact neighbourhoods the interiors of finite unions from
+a k-network form an open base. In anticompact spaces a network already
+serves as a k-network. Restrict networks by inverse images along embeddings,
+take unions on sums and use rectangular networks in regular products.
+
+For a continuous map pull a cover back, thin it, then return to the original
+members. For ω-covers lift finite sets through a surjection. For k-covers
+assume compact lifts. Closed subspaces use extensions of open sets
+containing the entire complement. For k-covers on a sum of two nonempty
+spaces use the compact rectangles in their product. For the converse the
+product is a retract of the square of the sum. Be careful with ω-covers,
+whose finite-set tests do not automatically extend to compact rectangles.
+Use the finite power formula instead.
+
+This note was written by Codex (OpenAI's AI model) working under the direction
+of David R. MacIver.

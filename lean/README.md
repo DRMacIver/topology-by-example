@@ -530,11 +530,15 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   joint-consistency regimes in `content/consistency.yaml`. The discovery tool extends the
   companion's 257/330 matrix with the two-column principle in Model 2. It has 258/345
   verified entries across 23 columns.
-- **`Cardinals/` (8 files, ~12.6k lines):** Fifteen classical topological cardinal functions under
+- **`Cardinals/`** covers topological cardinal functions under
   the $\aleph_0$-floor convention, their ZFC Hasse web, the exponential inequalities of Pospíšil,
   Arhangel'skiĭ, and Hajnal–Juhász, tropical operator laws, and the Classic Six classification
   (174 ZFC witnesses, 677 gap witnesses under $\aleph_\omega \le \mathfrak{c}$, and 677 strict
-  ZFC-independence pairs).
+  ZFC-independence pairs). `CompactNumbers` separates compact covers of points from
+  cofinal families of compact sets. `CoverDegrees`, `CoverPowers`, `CoverDegreeProducts`
+  and `MixedCoverProducts` relate the ω- and k-Lindelöf degrees to finite powers,
+  sums, products and compact covers. `KNetworkWeight` and `KNetworkMaps` compare
+  k-networks to networks and bases and give the corresponding map and product laws.
 - **`OpenProblems/` (669 files, ~183k lines):** Formalised Lean 4 statements for 4,830 open
   problems in pure topology across 10 domains, plus `OpenProblems/Resolved/` holding the
   kernel-verified resolutions (reusable results live in `Theorems/Consolidated/`) (discovered automatically via `lakefile.toml` globs).

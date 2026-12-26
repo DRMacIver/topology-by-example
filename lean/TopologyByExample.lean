@@ -49,9 +49,17 @@ public import TopologyByExample.Cardinals.BranchSums
 public import TopologyByExample.Cardinals.ClassicSix
 public import TopologyByExample.Cardinals.ClassicSixBucketWitnesses
 public import TopologyByExample.Cardinals.ClassicSixWitnesses
+public import TopologyByExample.Cardinals.CompactCofinality
+public import TopologyByExample.Cardinals.CompactNumberMaps
+public import TopologyByExample.Cardinals.CompactNumbers
 public import TopologyByExample.Cardinals.ConsolidatedPart13
 public import TopologyByExample.Cardinals.CoreCoverage
 public import TopologyByExample.Cardinals.CountableExtent
+public import TopologyByExample.Cardinals.CoverDegreeMaps
+public import TopologyByExample.Cardinals.CoverDegreeProducts
+public import TopologyByExample.Cardinals.CoverDegrees
+public import TopologyByExample.Cardinals.CoverPowers
+public import TopologyByExample.Cardinals.CoverReduction
 public import TopologyByExample.Cardinals.FaceDisc
 public import TopologyByExample.Cardinals.Finite
 public import TopologyByExample.Cardinals.FiniteProfile
@@ -66,6 +74,8 @@ public import TopologyByExample.Cardinals.GchConsistency
 public import TopologyByExample.Cardinals.GchSpaces
 public import TopologyByExample.Cardinals.HigmanProfile
 public import TopologyByExample.Cardinals.Inequalities
+public import TopologyByExample.Cardinals.KNetworkMaps
+public import TopologyByExample.Cardinals.KNetworkWeight
 public import TopologyByExample.Cardinals.LargeContinuumBernstein
 public import TopologyByExample.Cardinals.LargePowerBranchClassification
 public import TopologyByExample.Cardinals.LargePowerChain
@@ -87,6 +97,7 @@ public import TopologyByExample.Cardinals.LeafBundle001
 public import TopologyByExample.Cardinals.LeafBundle002
 public import TopologyByExample.Cardinals.LeafBundle003
 public import TopologyByExample.Cardinals.MapMonotonicity
+public import TopologyByExample.Cardinals.MixedCoverProducts
 public import TopologyByExample.Cardinals.Operators
 public import TopologyByExample.Cardinals.RankedCubeWitness
 public import TopologyByExample.Cardinals.SpacesAdvanced
