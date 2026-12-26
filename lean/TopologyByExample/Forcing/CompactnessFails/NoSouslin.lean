@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.CompactnessFails.Bookkeeping
+import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 import TopologyByExample.Forcing.CompactnessFails.QSet
 import TopologyByExample.Forcing.CompactnessFails.Rows
 import all TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels

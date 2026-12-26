@@ -13,7 +13,7 @@ import all TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.CompactnessFails.Bookkeeping
+import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 import all TopologyByExample.Forcing.Universe.Realised
 
 /-!

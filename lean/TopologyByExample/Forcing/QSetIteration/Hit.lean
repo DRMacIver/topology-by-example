@@ -230,15 +230,6 @@ private theorem exists_conditioned_name {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In 
     rw [← hval K hK a ha, hFτ a ha K hK]
     exact exists_congr fun t ↦ and_congr_right fun _ ↦ mem_genericSet hK.subset
 
-/-- The conclusion about the bookkeeping function in `Book.exists_nice`. -/
-@[expose] def Returns (B : Book M) (d : EscapeData.{u}) (Fn I : ZFSet.{u}) (s : Prop) : Prop :=
-  ∀ F ∈ fsNicePreorders M.carrier, ∀ γ ∈ aleph2In M.carrier,
-    (∀ α, ∀ hα : α ∈ aleph2In M.carrier, γ ∈ α → ∀ K,
-      ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K,
-        Nice d Fn I s (M.extend _ hK).carrier
-          (fsEvalRel M.carrier F (genericSet (B.poset (B.index_lt hα)) K))) →
-    ∃ α ∈ aleph2In M.carrier, γ ∈ α ∧ apply B.f α = F
-
 /-- Semantic bookkeeping. A returned name need only agree with the requested name
 in every generic extension of the chosen stage. -/
 @[expose] def ReturnsValues (B : Book M) (d : EscapeData.{u}) (Fn I : ZFSet.{u}) (s : Prop) :

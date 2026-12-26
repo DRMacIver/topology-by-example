@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.AlphaModels.LevelFamily
 public import TopologyByExample.Forcing.AlphaModels.LevelCCC
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import all TopologyByExample.Forcing.AlphaModels.FairModel
-import all TopologyByExample.Forcing.AlphaModels.FairIteration
+import all TopologyByExample.Forcing.AlphaModels.FairNames
 
 /-!
 # Finite measures as a sequence of relations

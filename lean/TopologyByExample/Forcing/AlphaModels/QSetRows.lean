@@ -17,7 +17,7 @@ import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.AlphaModels.CofinalReals
+import TopologyByExample.Forcing.AlphaModels.SummableReals
 import TopologyByExample.Forcing.AlphaModels.FairMixed
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b

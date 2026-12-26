@@ -19,7 +19,7 @@ import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.AlphaModels.FairGround
-import TopologyByExample.Forcing.AlphaModels.FairIteration
+import TopologyByExample.Forcing.AlphaModels.FairMixed
 import TopologyByExample.Forcing.AlphaModels.SummableReals
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
@@ -87,11 +87,16 @@ private theorem exists_string_extension (M : CTM.{u}) (hCH : CHIn M.carrier) :
   have hbook' (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier) :=
     let ⟨h1, h2⟩ := hbook β hβ
     (⟨h1, fun K hK ↦ (h2 K hK).2⟩ : _ ∧ _)
-  have h1 := fair_iteration M hb hbf hX hfX hbook' _ hκ G hG
-  have h2 := fair_iteration M hb hbf hY hfY hbook' _ hκ G hG
+  have hfair {X} (hX : X ∈ M.carrier) (hfX : Fair M.carrier X (aleph1In M.carrier)) :=
+    fair_mixed M hb hbf hX (empty_mem _) hfX
+      (fun β hβ ↦ ⟨(hbook' β hβ).1, fun K hK ↦ .inl ((hbook' β hβ).2 K hK)⟩) _ hκ G hG
+  have h1 := hfair hX hfX
+  have h2 := hfair hY hfY
   rw [← e1] at h1 h2 hc
   have hsplit := h1.eventuallySplits (hsub hX) h2 (hsub hY) hc
-  obtain ⟨hB, hC, hE⟩ := not_bounding_not_meagreCovering_escapes M hb hbf hbook' hG
+  obtain ⟨hB, hC, hE⟩ := 
+    not_bounding_not_meagreCovering_escapes_of_cofinal M hb hbf (fun α₀ hα₀ ↦
+      ⟨_, isLimitOrdinal_aleph2In.2.2 _ hα₀, ZFSet.mem_insert _ _, (hbook' _ _).2⟩) hG
   have hnCH : ¬ CHIn N := fun h ↦ hB (chIn_implies_boundingNumberEqAleph1In h)
   have hle : HasInjectionIn N (powersetIn N ZFSet.omega) (aleph2In N) := e2.symm ▸
     b3_ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
