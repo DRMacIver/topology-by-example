@@ -95,17 +95,7 @@ theorem ExpandsShortDistances.eventually_dist_end_lt_of_lifts
       ∀ x ∈ S, dist (F 0 s x) (F 0 t x) ≤ r)
     {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ n in atTop, ∀ x ∈ S, ∀ t ∈ Icc a b, dist (F n b x) (F n t x) < ε := by
-  obtain ⟨N, hN⟩ := exists_nat_gt ((b - a) / d)
-  let η := ε / (N + 1 : ℝ)
-  have hn : 0 < (N + 1 : ℝ) := add_pos_of_nonneg_of_pos (Nat.cast_nonneg _) one_pos
-  have hη : 0 < η := div_pos hε hn
-  have hη' : N * η < ε := by
-    have ht : η * (N + 1 : ℝ) = ε := div_mul_cancel₀ _ hn.ne'
-    linarith
-  filter_upwards [h.eventually_dist_lt_of_lifts hr hk hg hp F hc hm he hi hη] with n hn x hx t ht
-  rw [dist_comm]
-  exact lt_of_le_of_lt (dist_le_of_short_steps (fun s ↦ F n s x) hd
-    (fun s hs u hu hu' ↦ (hn s hs u hu hu' x hx).le) N ht
-      (by linarith [ht.1, (div_lt_iff₀ hd).mp hN])) hη'
+  exact eventually_dist_end_of_short_steps F hd
+    (fun _ ↦ h.eventually_dist_lt_of_lifts hr hk hg hp F hc hm he hi) hε
 
 end TopologyByExample

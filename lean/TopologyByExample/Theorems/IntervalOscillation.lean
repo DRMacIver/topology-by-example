@@ -51,6 +51,27 @@ theorem dist_le_of_short_steps {a b d ε : ℝ} (f : ℝ → Y) (hd : 0 < d)
     exact (dist_triangle _ (f y) _).trans (add_le_add (h x hx y hy hxy)
       (ih ⟨hx.1.trans hy.1, hy.2⟩ hn'))
 
+/-- For a family of curves on a common interval, uniform control of
+short steps gives uniform control relative to the endpoint. -/
+theorem eventually_dist_end_of_short_steps {ι : Type*} {l : Filter ι} {a b d : ℝ}
+    {S : Set X} (F : ι → ℝ → X → Y) (hd : 0 < d)
+    (h : ∀ η > (0 : ℝ), ∀ᶠ n in l, ∀ s ∈ Icc a b, ∀ t ∈ Icc s b, t - s ≤ d →
+      ∀ x ∈ S, dist (F n s x) (F n t x) < η)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ n in l, ∀ x ∈ S, ∀ t ∈ Icc a b, dist (F n b x) (F n t x) < ε := by
+  obtain ⟨N, hN⟩ := exists_nat_gt ((b - a) / d)
+  let η := ε / (N + 1 : ℝ)
+  have hn : 0 < (N + 1 : ℝ) := add_pos_of_nonneg_of_pos (Nat.cast_nonneg _) one_pos
+  have hη : 0 < η := div_pos hε hn
+  have hη' : N * η < ε := by
+    have ht : η * (N + 1 : ℝ) = ε := div_mul_cancel₀ _ hn.ne'
+    linarith
+  filter_upwards [h η hη] with n hn x hx t ht
+  rw [dist_comm]
+  exact lt_of_le_of_lt (dist_le_of_short_steps (fun s ↦ F n s x) hd
+    (fun s hs u hu hu' ↦ (hn s hs u hu hu' x hx).le) N ht
+      (by linarith [ht.1, (div_lt_iff₀ hd).mp hN])) hη'
+
 /-- If all sufficiently short initial segments lie close to a common
 reference value, uniformly in an index, then the curves land uniformly. -/
 theorem exists_tendstoUniformlyOn_of_small_initial_segments [CompleteSpace Y]
