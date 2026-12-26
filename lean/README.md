@@ -2014,7 +2014,7 @@ arc connectedness of indiscrete locally arc-connected spaces.
 - `Theorems/SeparableCompressionSum` gives a disjoint sum criterion for
   separable metrizable compressions and constructs them from bounds on
   density or closed discrete sets. `Theorems/WeaklyLindelofCompression`
-  treats weakly Lindelöf spaces.
+  treats weakly Lindelöf and pseudocompact spaces.
 - Compact connected CW-complexes: general results.
   - `TopologyByExample/Theorems/OrderRealizationCW.lean`: the geometric realization of a finite
     poset (`McCord.Realization`) is a finite CW-complex, one cell per chain.
