@@ -4222,6 +4222,7 @@ public import TopologyByExample.Spaces.CantorFanOrbits
 public import TopologyByExample.Spaces.CantorFanGroup
 public import TopologyByExample.Spaces.CantorFanExamples
 public import TopologyByExample.Spaces.CirclePowerCylinder
+public import TopologyByExample.Spaces.CircleTowerTD
 public import TopologyByExample.Spaces.UpperRationalRay
 public import TopologyByExample.Spaces.CountableActionsSpines
 public import TopologyByExample.Spaces.CountableActionsSpineGroups
@@ -4263,6 +4264,7 @@ public import TopologyByExample.Spaces.OpcArensSpace
 public import TopologyByExample.Spaces.OrdinalThresholdSeparation
 public import TopologyByExample.Spaces.OverlappingSequences
 public import TopologyByExample.Spaces.PairAlphaGapSeparation
+public import TopologyByExample.Spaces.GapFilterRetraction
 public import TopologyByExample.Spaces.EventuallyConstantGraph
 public import TopologyByExample.Spaces.GapSheetWebs
 public import TopologyByExample.Spaces.MixedOperatorSpaces
