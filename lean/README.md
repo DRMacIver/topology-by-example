@@ -2087,6 +2087,10 @@ arc connectedness of indiscrete locally arc-connected spaces.
 - `TopologyByExample/Theorems/CWSubmetrizable.lean`: every CW-complex is
   submetrizable, by a continuous injection into a normed space built by recursion
   on the dimension of the cells.
+- `Theorems/SeparableCompressionSum` gives a disjoint sum criterion for
+  separable metrizable compressions and constructs them from bounds on
+  density or closed discrete sets. `Theorems/WeaklyLindelofCompression`
+  treats weakly Lindelöf and pseudocompact spaces.
 - Compact connected CW-complexes: general results.
   - `TopologyByExample/Theorems/OrderRealizationCW.lean`: the geometric realization of a finite
     poset (`McCord.Realization`) is a finite CW-complex, one cell per chain.
