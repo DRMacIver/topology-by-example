@@ -2189,6 +2189,15 @@ arc connectedness of indiscrete locally arc-connected spaces.
 
 `Theorems/AlmostDisjointFamily.lean` proves the Zorn extension theorem and existence of an infinite maximal almost-disjoint family on the naturals. `Spaces/PsiSpace.lean` defines the associated topology and proves its basis, separation, local compactness, countability and scatteredness properties. `Spaces/PsiPseudocompact.lean` proves pseudocompactness from maximality. `Spaces/MADPsiSpace.lean` selects a maximal extension of the binary-branch family, proves continuum cardinality and the countable-compactness, normality, realcompactness and countable-paracompactness obstructions, and supplies the database's chosen Ψ-space.
 
+## Michael modifications
+
+`Spaces.MichaelModification` defines the [Michael topology](../content/families/michael-modifications/index.md)
+on the union of two subsets of an ambient space. `MichaelCovers`
+and `MichaelCompact` give criteria for the Lindelöf property and
+the size of compact subsets. `MichaelProfiles` brings together the Bernstein and
+Luzin examples and `MichaelProducts` treats the failure of the
+Menger property in a product of ω-Rothberger modifications.
+
 ## Products of Menger spaces
 
 Under CH, `Spaces/WidePackets`, `Spaces/WideVariations` and
