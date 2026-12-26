@@ -1,0 +1,15 @@
+problem_id: TBE-OP-6396
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FinitaryWords.op6396
+points: 120
+notes: >-
+  Use independent actions on the orbit of an infinite word under finitary permutations and on
+  a projective line. Every permutation fixes some word and every projective transformation
+  fixes some point. A pair of words displaying an oriented three-cycle cannot be exchanged.
+  Over the algebraic numbers, translation by one has infinite order. A compact convergent set
+  detects the identity, so the compact-open group is discrete.

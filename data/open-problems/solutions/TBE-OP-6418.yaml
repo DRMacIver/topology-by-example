@@ -1,0 +1,16 @@
+problem_id: TBE-OP-6418
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProjectiveMixed.op6418
+points: 120
+notes: >-
+  Realise the independent coordinate actions on a square of projective lines. Each projective
+  transformation fixes a point. The two coordinates allow points to be interchanged, but
+  agreement of first coordinates is an invariant of ordered pairs. Over the algebraic closure
+  of the field with three elements, all group elements are periodic. A sequence of
+  transformations converges to the identity along a free ultrafilter in the compact-open
+  topology, while its inverses move one chosen point outside a fixed neighbourhood.
