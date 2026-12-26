@@ -1500,6 +1500,7 @@ def _merge_discovered_relational_transfers(
         has_open_map = False
         has_closed_map = False
         has_closed_range = False
+        has_dense_range = False
         has_quot = False
         explicit_args: list[str] = []
         prop_binders: list[tuple[str, str, str]] = []  # (kind, prop_id, var_name)
@@ -1535,7 +1536,7 @@ def _merge_discovered_relational_transfers(
             # Map qualifier binders
             m_map_pred = re.match(
                 r"^(?:[A-Za-z0-9_]+\s*:\s*)?(?:Topology\.|Function\.)?"
-                r"(IsInducing|IsEmbedding|IsClosedEmbedding|IsOpenEmbedding|IsDenseEmbedding|IsDenseInducing|IsQuotientMap|Continuous|Surjective|IsOpenMap|IsClosedMap)\s+([A-Za-z0-9_]+)$",
+                r"(IsInducing|IsEmbedding|IsClosedEmbedding|IsOpenEmbedding|IsDenseEmbedding|IsDenseInducing|IsQuotientMap|Continuous|Surjective|IsOpenMap|IsClosedMap|DenseRange|IsProperMap)\s+([A-Za-z0-9_]+)$",
                 grp,
             )
             if m_map_pred:
@@ -1543,13 +1544,30 @@ def _merge_discovered_relational_transfers(
                 if map_var is not None and mv != map_var:
                     valid = False
                     break
-                if mp == "IsInducing":
+                if mp == "DenseRange":
+                    if map_var is None or kind != "(":
+                        valid = False
+                        break
+                    has_dense_range = True
+                    explicit_args.append("__DENSE__")
+                elif mp == "IsProperMap":
+                    # Proper preimages include closed subspaces. Surjectivity is
+                    # a distinct hypothesis and cannot be inferred here.
+                    if map_var is None or kind != "(" or rel_kind is not None:
+                        valid = False
+                        break
+                    rel_kind = mp
+                    explicit_args.append("hf.isProperMap")
+                elif mp == "IsInducing":
                     if rel_kind is not None or kind != "(":
                         valid = False
                         break
                     rel_kind = mp
                     explicit_args.append("__INDUCING__")
                 elif mp in ("IsEmbedding", "IsClosedEmbedding", "IsOpenEmbedding", "IsDenseEmbedding", "IsDenseInducing"):
+                    if rel_kind is not None:
+                        valid = False
+                        break
                     rel_kind = mp
                     if kind == "(":
                         if mp == "IsDenseInducing":
@@ -1598,8 +1616,12 @@ def _merge_discovered_relational_transfers(
         # Determine relation direction and qualifiers.
         if has_closed_range and rel_kind != "IsInducing":
             continue
+        if rel_kind is not None and (has_cont or has_open_map or has_closed_map or has_surj or has_quot):
+            continue
+        if rel_kind == "IsProperMap":
+            rel_kind = "IsClosedEmbedding"
         if rel_kind == "IsInducing":
-            if map_var is None or has_cont or has_open_map or has_closed_map or has_surj or has_quot:
+            if map_var is None:
                 continue
             rel_kind = "IsClosedEmbedding" if has_closed_range else "IsEmbedding"
             inducing = "hf.isEmbedding.isInducing" if has_closed_range else "hf.isInducing"
@@ -1611,8 +1633,9 @@ def _merge_discovered_relational_transfers(
             eq = {
                 "closed": rel_kind == "IsClosedEmbedding",
                 "open": rel_kind == "IsOpenEmbedding",
-                "dense": rel_kind in ("IsDenseEmbedding", "IsDenseInducing"),
+                "dense": has_dense_range or rel_kind in ("IsDenseEmbedding", "IsDenseInducing"),
             }
+            explicit_args = ["hdense" if arg == "__DENSE__" else arg for arg in explicit_args]
             mq: dict[str, bool] = {}
             # Embeddings transfer properties from target (`Y`) to source (`X`).
             if src_var is not None and concl_var != src_var:
@@ -1632,8 +1655,11 @@ def _merge_discovered_relational_transfers(
                     continue
                 role = "source" if vn == concl_var else "target"
                 guards.append([role, pid, True])
-        elif has_quot or (has_cont and has_surj):
+        elif has_quot or (has_cont and (has_surj or has_dense_range or has_open_map)):
+            # Surjections have dense range. Theorems about all continuous
+            # open maps in particular apply to the surjective ones.
             relation = "surjects"
+            explicit_args = ["hsurj.denseRange" if arg == "__DENSE__" else arg for arg in explicit_args]
             eq = {"closed": False, "open": False, "dense": False}
             mq = {
                 "open": has_open_map,

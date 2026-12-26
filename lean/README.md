@@ -157,7 +157,12 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Theorems/FunctionallyCountable*` studies countability of real images,
   its metrizable image criterion, selection principles and products.
   `Operators/FunctionallyCountable*` treats quotient maps, sums, powers
-  and indiscrete fibres. `Theorems/StrategicMengerHurewicz` obtains the
+  and indiscrete fibres, as well as retractions with isolated complement.
+  `Theorems/ProjectiveProperties`, `ProjectiveImplications`,
+  `ProjectiveLindelof` and `ProjectivePowers` study five covering properties
+  through separable metrizable images. `Spaces/LambdaPrimeFan*` separates
+  strict Fréchet–Urysohn selection from the W property.
+  `Theorems/StrategicMengerHurewicz` obtains the
   Hurewicz property from a winning strategy for the second player.
   `Theorems/SingletonSaturations` connects almost P-spaces with the
   interiors of singleton saturations. `Operators/CopiesDensity`,
@@ -215,6 +220,12 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Theorems/QuasiHClosedCutPoints` excludes cut-point spaces, and
   `Spaces/CantorTraceRemainder` describes the discrete complement and
   the failure of weak Volterra in the refined Cantor space.
+  `Operators/LindelofExtension*` adds a dispersion point.
+  `Spaces/CocountableRows`, `FortissimoRows` and `FiniteCosingletonScott`
+  contrast the Volterra properties with countability conditions.
+  `Theorems/VolterraPairCriteria` relates resolvability to category.
+  `LocalPiBaseCriteria` and `StrongZeroDimensionalRetracts` treat local
+  π-bases and extensions along retractions.
   At cardinality ℵ₁, `Theorems/CompactlyGeneratedAlephOne` and `Theorems/PseudoradialKC`
   prove pseudoradiality from two compactness tests. `Theorems/CountableBoxes`,
   `Theorems/SemiHausdorffOrbits` and `Theorems/OrbitCcc` bound the size or density

@@ -30,6 +30,25 @@ def _mq(
 # and continuous surjections (`surjects`: source -> target).
 # Only properties present in the loaded `Content` are emitted by the KB compiler.
 RELATIONAL_TRANSFERS: tuple[dict[str, Any], ...] = (
+    # The generic image theorem quantifies over the target property.
+    *(
+        {
+            "id": f"continuous-image-{prop}",
+            "relation": "surjects",
+            "map_quals": _mq(),
+            "premise_prop": prop,
+            "conclusion_prop": prop,
+            "lean_term": "TopologyByExample.Projectively.image hp hf hsurj",
+            "lean_module": "TopologyByExample.Theorems.ProjectiveProperties",
+        }
+        for prop in (
+            "projectively-sigma-compact",
+            "projectively-menger",
+            "projectively-rothberger",
+            "projectively-hurewicz",
+            "projectively-gamma",
+        )
+    ),
     # --- Hereditary (bare embedding X ↪ Y: P(Y) -> P(X)) ---
     {
         "id": "hereditary-t0",

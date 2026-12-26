@@ -713,6 +713,26 @@ def test_closure_degree_queries(real_kb_engine: QueryEngine) -> None:
 
 
 @pytest.mark.integration
+def test_projective_and_subspace_queries(real_kb_engine: QueryEngine) -> None:
+    for query in (
+        "forall(x, y, surjects(x, y) & projectively-menger(x) -> projectively-menger(y))",
+        "forall(x, y, surjects(x, y) & projectively-gamma(x) -> projectively-gamma(y))",
+        "forall(x, projectively-menger(countable-power(x)) -> pseudocompact(countable-power(x)))",
+        "forall(x, strongly-connected(x) -> projectively-rothberger(countable-power(x)))",
+        "forall(x, projectively-sigma-compact(x) & projectively-rothberger(x) -> functionally-countable(x))",
+        "forall(x, completely-regular(x) & lindelof(x) & projectively-hurewicz(x) -> hurewicz(x))",
+        "forall(x, y, embeds(closed, x, y) & countable-type(y) -> countable-type(x))",
+        "forall(x, y, embeds(closed, x, y) & pointwise-countable-type(y) -> pointwise-countable-type(x))",
+        "forall(x, y, embeds(dense, x, y) & sigma-locally-finite-pi-base(y) -> sigma-locally-finite-pi-base(x))",
+        "forall(x, y, surjects(open, x, y) & volterra(x) -> volterra(y))",
+        "forall(x, y, surjects(open, x, y) & weakly-volterra(x) -> weakly-volterra(y))",
+        "forall(x, y, surjects(open, x, y) & has-compact-set-of-countable-character(x) -> has-compact-set-of-countable-character(y))",
+    ):
+        result = real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)
+        assert result["status"] == "yes", (query, result["status"])
+
+
+@pytest.mark.integration
 def test_signed_and_functional_queries(real_kb_engine: QueryEngine) -> None:
     for query in (
         "forall(x, nodec(x) -> s(x) <= max(c(x), e(x)))",

@@ -231,6 +231,12 @@ TOPICS = [
         gamma-space delta-space omega-choose-groupable rothberger omega-rothberger functionally-countable
         strategically-rothberger countable
     """),
+    ("projective", "Separable metrizable images", """
+        countable functionally-countable strongly-connected pseudocompact
+        gamma-space projectively-gamma projectively-rothberger projectively-hurewicz
+        projectively-sigma-compact projectively-menger
+        sigma-compact hurewicz menger rothberger lindelof
+    """),
     ("selection-variants", "Selection principles for k-covers and ω-covers", """
         markov-k-rothberger markov-k-menger strategically-k-rothberger strategically-k-menger
         k-rothberger k-menger k-lindelof omega-rothberger omega-menger omega-lindelof

@@ -1428,6 +1428,8 @@ public import TopologyByExample.Operators.FrechetPointExtensions
 public import TopologyByExample.Operators.FrechetSelectionProducts
 public import TopologyByExample.Operators.FunctionallyCountable
 public import TopologyByExample.Operators.FunctionallyCountableFibres
+public import TopologyByExample.Operators.FunctionallyCountableLeaves
+public import TopologyByExample.Operators.FunctionallyCountablePrivate
 public import TopologyByExample.Operators.GapTransfers
 public import TopologyByExample.Operators.HClosedEnvelope
 public import TopologyByExample.Operators.HClosedEnvelopeCountableType
@@ -1441,6 +1443,8 @@ public import TopologyByExample.Operators.IsolatedLeafDensity
 public import TopologyByExample.Operators.JonesChain
 public import TopologyByExample.Operators.KolmogorovQuotient
 public import TopologyByExample.Operators.LeafBundle001
+public import TopologyByExample.Operators.LindelofExtension
+public import TopologyByExample.Operators.LindelofExtensionMaps
 public import TopologyByExample.Operators.LocallyCountableTransfers
 public import TopologyByExample.Operators.LocallyFinitePiExtensions
 public import TopologyByExample.Operators.LocallyFinitePiFibres
@@ -1638,6 +1642,7 @@ public import TopologyByExample.Spaces.CantorTraceCountability
 public import TopologyByExample.Spaces.CantorTraceRefinement
 public import TopologyByExample.Spaces.CantorTraceRemainder
 public import TopologyByExample.Spaces.Clouds
+public import TopologyByExample.Spaces.CocountableRows
 public import TopologyByExample.Spaces.CofiniteDescendingCircles
 public import TopologyByExample.Spaces.DiamondFanProperties
 public import TopologyByExample.Spaces.ColumnRefinementExamples
@@ -1664,7 +1669,9 @@ public import TopologyByExample.Spaces.EventuallyConstantGraphValues
 public import TopologyByExample.Spaces.Fedorchuk77NotLocallyConnected
 public import TopologyByExample.Spaces.FedorchukCardinalities
 public import TopologyByExample.Spaces.FedorchukNotLocallyConnected
+public import TopologyByExample.Spaces.FiniteCosingletonScott
 public import TopologyByExample.Spaces.FoldedLines
+public import TopologyByExample.Spaces.FortissimoRows
 public import TopologyByExample.Spaces.FragaRodriguesConnected
 public import TopologyByExample.Spaces.FranklinRajagopalanChainValues
 public import TopologyByExample.Spaces.FranklinRajagopalanGraphPaths
@@ -1678,7 +1685,12 @@ public import TopologyByExample.Spaces.HiddenValueSpaces
 public import TopologyByExample.Spaces.IteratedBingValues
 public import TopologyByExample.Spaces.IvanovNotLocallyConnected
 public import TopologyByExample.Spaces.JonesChainValues
+public import TopologyByExample.Spaces.KannanResolvable
 public import TopologyByExample.Spaces.KatetovBridgeTree
+public import TopologyByExample.Spaces.LambdaPrimeFan
+public import TopologyByExample.Spaces.LambdaPrimeFanCharacter
+public import TopologyByExample.Spaces.LambdaPrimeFanStrict
+public import TopologyByExample.Spaces.LambdaPrimeFanWitness
 public import TopologyByExample.Spaces.LargeSquareNetworks
 public import TopologyByExample.Spaces.LayeredMooreValues
 public import TopologyByExample.Spaces.LayeredSpaces
@@ -1698,6 +1710,7 @@ public import TopologyByExample.Cardinals.WeakCoverMaps
 public import TopologyByExample.Cardinals.WeakCoverProducts
 public import TopologyByExample.Spaces.OstaszewskiNotLocallyConnected
 public import TopologyByExample.Spaces.PLots
+public import TopologyByExample.Spaces.PixleyRoyDevelopment
 public import TopologyByExample.Spaces.PortBouquetHubs
 public import TopologyByExample.Spaces.PrimeIdealNodec
 public import TopologyByExample.Spaces.ProperSpecializations
@@ -1712,6 +1725,7 @@ public import TopologyByExample.Spaces.RigidPoset
 public import TopologyByExample.Spaces.RudinManifoldValues
 public import TopologyByExample.Spaces.ScatteredRankCountableSets
 public import TopologyByExample.Spaces.ScatteredRankValues
+public import TopologyByExample.Spaces.ScottChainAlmostP
 public import TopologyByExample.Spaces.SharpBouquetModels
 public import TopologyByExample.Spaces.SingleInfinity
 public import TopologyByExample.Spaces.SmallDenseCubeValues
@@ -1814,6 +1828,7 @@ public import TopologyByExample.Theorems.FunctionallyCountableMetric
 public import TopologyByExample.Theorems.FunctionallyCountablePSpace
 public import TopologyByExample.Theorems.FunctionallyCountableProducts
 public import TopologyByExample.Theorems.FunctionallyCountableRectangles
+public import TopologyByExample.Theorems.FunctionallyCountableRetractions
 public import TopologyByExample.Theorems.FunctionallyCountableRothberger
 public import TopologyByExample.Theorems.FunctionallyCountableScattered
 public import TopologyByExample.Theorems.GDeltaTransfers
@@ -1839,6 +1854,7 @@ public import TopologyByExample.Theorems.LocalCountabilityMetric
 public import TopologyByExample.Theorems.LocalCountabilityProducts
 public import TopologyByExample.Theorems.LocalCountabilitySums
 public import TopologyByExample.Theorems.LocalCountableType
+public import TopologyByExample.Theorems.LocalPiBaseCriteria
 public import TopologyByExample.Theorems.LocalPowerRetracts
 public import TopologyByExample.Theorems.LocalToGlobal
 public import TopologyByExample.Theorems.LocalVolterra
@@ -2878,6 +2894,10 @@ public import TopologyByExample.Theorems.PortBouquetTransfers
 public import TopologyByExample.Theorems.ProductCovering
 public import TopologyByExample.Theorems.ProductFactors
 public import TopologyByExample.Theorems.ProductFrechetUrysohn
+public import TopologyByExample.Theorems.ProjectiveImplications
+public import TopologyByExample.Theorems.ProjectiveLindelof
+public import TopologyByExample.Theorems.ProjectivePowers
+public import TopologyByExample.Theorems.ProjectiveProperties
 public import TopologyByExample.Theorems.PseudonormalClosedPoints
 public import TopologyByExample.Theorems.PaintedLeaves
 public import TopologyByExample.Theorems.DoorSymmetry
@@ -3300,6 +3320,7 @@ public import TopologyByExample.Theorems.PerfectFundamentalGroups
 public import TopologyByExample.Theorems.PerfectPartialLifts
 public import TopologyByExample.Theorems.StrategicMengerHurewicz
 public import TopologyByExample.Theorems.StrongFrechetUrysohn
+public import TopologyByExample.Theorems.StrongZeroDimensionalRetracts
 public import TopologyByExample.Theorems.SubcontinuumMaps
 public import TopologyByExample.Theorems.SubmaximalFiltered
 public import TopologyByExample.Theorems.SubmaximalPaths
@@ -4691,6 +4712,7 @@ public import TopologyByExample.Theorems.UnitCommutativity
 public import TopologyByExample.Theorems.VolterraCategory
 public import TopologyByExample.Theorems.VolterraInducing
 public import TopologyByExample.Theorems.VolterraNetworks
+public import TopologyByExample.Theorems.VolterraPairCriteria
 public import TopologyByExample.Theorems.VolterraSelections
 public import TopologyByExample.Theorems.VolterraSpaces
 public import TopologyByExample.Theorems.WCompactCovers
