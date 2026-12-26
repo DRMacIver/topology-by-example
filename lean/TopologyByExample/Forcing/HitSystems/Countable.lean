@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiFull.Late
-public import TopologyByExample.Forcing.HitSystems.Late
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 

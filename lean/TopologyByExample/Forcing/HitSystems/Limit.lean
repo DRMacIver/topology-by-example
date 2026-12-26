@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.PartitionForcing.LabelFusion
 public import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
 public import TopologyByExample.Forcing.OstaszewskiFull.Late
-public import TopologyByExample.Forcing.HitSystems.Late
 import TopologyByExample.Forcing.NoNewReals.Eval
 import TopologyByExample.Forcing.NoNewReals.NameChain
 import TopologyByExample.Forcing.NoNewReals.Successor

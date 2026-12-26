@@ -7,7 +7,7 @@ module
 
 
 public import TopologyByExample.Forcing.OstaszewskiFull.Late
-public import TopologyByExample.Forcing.OstaszewskiFull.Tree
+public import TopologyByExample.Forcing.HitSystems.Tree
 import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Width

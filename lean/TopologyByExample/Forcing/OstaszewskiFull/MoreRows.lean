@@ -13,7 +13,7 @@ public import TopologyByExample.Forcing.JointProfiles.SouslinFree
 public import TopologyByExample.Forcing.OstaszewskiFull.Steps
 import TopologyByExample.Forcing.ConvergenceModels.MoreIterationModels
 import TopologyByExample.Forcing.OstaszewskiFull.Ground
-import TopologyByExample.Forcing.OstaszewskiFull.Iterate
+import TopologyByExample.Forcing.HitSystems.Iterate
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
 import TopologyByExample.Forcing.PartitionPromise.Iterand

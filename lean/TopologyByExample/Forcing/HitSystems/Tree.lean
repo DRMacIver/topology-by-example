@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HitSystems.Late
-import TopologyByExample.Forcing.OstaszewskiFull.Tree
+public import TopologyByExample.Forcing.OstaszewskiFull.Late
 import TopologyByExample.Forcing.OstaszewskiTrees.Master
 import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
 import TopologyByExample.Forcing.PartitionForcing.Width
@@ -491,5 +490,11 @@ theorem isHitIn_treePoset {M : CTM.{u}} (hT : T ∈ M.carrier) (h : IsDenseSyste
       (.inl ⟨hw, β, hβ, fun F hF ↦ hAβ F (hYA hF)⟩) ((unbdd_congr h1).mp hYu))
   · exact hasLimits_extend hG h1 hT hA (fun D hD p hp hl ↦
       exists_settledFam hT h hf hA hAs hkw hAk hD hp hl) hY hYA hYu
+
+/-- The poset which destroys all Souslin trees keeps full systems of neighbourhoods. -/
+theorem isFullIn_treePoset {M : CTM.{u}} (hT : T ∈ M.carrier) (h : IsDenseSystemIn M.carrier T)
+    (hf : IsFullIn M.carrier T) {G : Set ZFSet.{u}} (hG : IsGeneric (treePoset M.carrier) G) :
+    IsFullIn (M.extend _ hG).carrier T :=
+  isHitIn_top.mp (isHitIn_treePoset hT h (isHitIn_top.mpr hf) hG)
 
 end TopologyByExample.Forcing.SubOstaszewski

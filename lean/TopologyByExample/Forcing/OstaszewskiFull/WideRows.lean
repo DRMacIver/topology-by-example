@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.JointProfiles.NoPartition
 public import TopologyByExample.Forcing.JointProfiles.SouslinFree
 public import TopologyByExample.Forcing.OstaszewskiFull.Steps
-import TopologyByExample.Forcing.OstaszewskiFull.Iterate
+import TopologyByExample.Forcing.HitSystems.Iterate
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
 import TopologyByExample.Forcing.PartitionPromise.Iterand
