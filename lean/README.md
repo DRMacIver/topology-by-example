@@ -2616,6 +2616,16 @@ the bounding number in the same extension.
 `OpenProblems/Resolved/AlphaImplicationsLaver` combines these results
 with the CH counterexample for the two universal implications.
 
+## Property D and pseudonormality in the Cohen model
+
+`Forcing.PropertyDCohenExtension` proves the countable test principle
+by matching the supports of nice names. `Axioms.Independence.PropertyDCohenConsistency`
+certifies its interpretation. `Theorems.PropertyDCohenSeparation`
+applies the principle to first countable regular spaces, and
+`Theorems.PropertyDCohenMooreCases` compares the two models for
+σ-discrete collectionwise Hausdorff Moore spaces. The negative side
+of TBE-OP-3672 is in `OpenProblems.Resolved.PropertyDCohenSolution`.
+
 ## Symmetries of Cohen names
 
 `Forcing/CohenSymmetry/` develops nice names for subsets of countable
