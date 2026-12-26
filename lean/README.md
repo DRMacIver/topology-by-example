@@ -4071,6 +4071,15 @@ connectivity on subspaces containing arbitrary compact sets.
 `Theorems/SphereProductHomology` uses the sphere splitting to transfer finite
 generation and compute Euler characteristics without a compactness assumption.
 
+## Row spaces of wide matrices
+
+`Spaces.PowerRowsProfiles` collects the countable and uncountable powers
+of row spaces in a Cantor cube on the power set of ω₁. Simultaneous
+decisions in the recursion give hereditary Lindelöfness in every countable
+power. Finite variations give a Menger row space with a non-Lindelöf
+finite power. `OpenProblems.Resolved.PowerRowsResolution` uses the former
+construction under CH for the positive consistency side of TBE-OP-11306.
+
 ## Sequences and selection games
 
 `Spaces/PairAlphaTree` gives a countable space satisfying α₃ and failing α₂.

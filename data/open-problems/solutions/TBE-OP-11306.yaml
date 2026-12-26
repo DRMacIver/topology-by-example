@@ -1,0 +1,24 @@
+problem_id: TBE-OP-11306
+resolution: consistent
+side: consistent
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PowerRows.triple200
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Under CH there is a subspace of the Cantor cube on P(ω₁) with every
+  finite power hereditarily Lindelöf and with weight greater than the
+  continuum. In the recursion for the rows, countable families of tuples
+  of finite conditions are projected to one slot after earlier rows have
+  been fixed in other slots. All sufficiently late tuples of distinct
+  indices then decide each countable family of patterns whose cones
+  have a common height. Reflecting the finite patterns excludes an
+  uncountable right-separated sequence in any finite power. Lindelöf
+  finite powers give countable ω-subcovers, and regular hereditary
+  Lindelöfness makes every closed subset a Gδ. The weight bound follows
+  from realization of all finite patterns in the cube. This proves
+  consistency of existence. The ZFC question remains open here.
