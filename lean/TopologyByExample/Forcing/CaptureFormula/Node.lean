@@ -33,7 +33,7 @@ open PartitionForcing CreatureQSet Capture.Trace
 open Filter (atTop)
 
 variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
-  {S B U A C K H E Y e f α β γ X : ZFSet.{u}} {b c : ℕ → ℕ}
+  {S B U A C K H E Y e f α β γ X D : ZFSet.{u}} {b c : ℕ → ℕ}
 
 open CaptureTraces
 
@@ -55,13 +55,14 @@ theorem scales (M : Set ZFSet.{u}) [TransitiveModel M] : ∃ C K, Scales M C K :
   exact ⟨C, K, hc, hc', hk, hk'⟩
 
 /-- List requirement for a filter, using the ground sets. -/
-def ListsFor (V : Set ZFSet.{u}) [TransitiveModel V] (U S B C K : ZFSet.{u}) : Prop :=
-  ∀ γ ∈ C, ∀ β ∈ K, ∀ E ∈ B, ArrayOn S β E →
+def ListsFor (V : Set ZFSet.{u}) [TransitiveModel V] (U S B C K : ZFSet.{u})
+    (D : ZFSet.{u} := ZFSet.omega) : Prop :=
+  ∀ γ ∈ C, ∀ β ∈ K, ∀ E ∈ B, ArrayOn S β E D →
     ∃ L ∈ V, Sized V γ L ∧ ∀ z ∈ S, Large U (Listed U E L z)
 
 /-- This is exactly the list requirement for the mathematical classes. -/
 theorem lists_iff (hmv : M ⊆ V) (hc : Scales M C K) :
-    ListsFor V U S B C K ↔ Lists M V S B U := by
+    ListsFor V U S B C K D ↔ Lists M V S B U D := by
   constructor
   · intro h c hw b hb E he
     obtain ⟨γ, hγ⟩ := hw.code
@@ -90,8 +91,8 @@ theorem Term.generated {s t : ∀ (V : Set ZFSet.{u}) [TransitiveModel V],
 
 /-- All three parts of the specification can be imposed by one forcing formula. -/
 theorem node : Uniform.{u} fun V _ ρ ↦ Node V (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) := by
-  unfold Node ListsFor Listed Fits Large entry row
-  uform [ultra, Term.generated, limits, sized, array]
+  unfold Node ListsFor ArrayOn Listed Fits Large entry row
+  uform [ultra, Term.generated, limits, sized]
 
 /-- Decode the common part in an intermediate model. -/
 theorem node_iff (hmv : M ⊆ V) (hs : S ∈ V) (ha : A ∈ V) (hc : Scales M C K)

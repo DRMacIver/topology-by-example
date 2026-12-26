@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Arrays
+public import TopologyByExample.Forcing.Capture.TestGuide
 
 /-!
 # Scheduling the list requirements
@@ -28,7 +29,7 @@ open TransitiveModel
 
 namespace Trace
 
-variable {S B A x y : ZFSet.{u}}
+variable {S B A x y D : ZFSet.{u}}
 
 open PartitionForcing CreatureQSet
 open Filter (atTop)
@@ -41,13 +42,17 @@ variable {g e d z i l u₀ j t s : ZFSet.{u}} {P : (ZFSet.{u} → Prop) → Prop
 variable {γ : ZFSet.{u}}
 
 /-- One list task on the schedule. -/
-def listTask (V : Set ZFSet.{u}) [TransitiveModel V] (S B i g : ZFSet.{u}) : Prop :=
+def listTaskOn (V : Set ZFSet.{u}) [TransitiveModel V] (S B D i g : ZFSet.{u}) : Prop :=
   ∃ γ ∈ B, ∃ e ∈ B, i = ZFSet.pair γ e ∧ ∃ L ∈ V, Sized V γ L ∧
-    ∀ z ∈ S, Requires S g (Fits e (fun y ↦ Requires S g (row e y)) L z)
+    ∀ z ∈ S, Requires S g (Fits e (fun y ↦ Requires S g (row e y) D) L z) D
+
+/-- A list task on the alphabet of natural numbers. -/
+abbrev listTask (V : Set ZFSet.{u}) [TransitiveModel V] (S B : ZFSet.{u}) :=
+  listTaskOn V S B ZFSet.omega
 
 /-- All list tasks fit in the schedule. -/
-theorem list_tasks (F : Frame V S X B) (hs : Stored V S B) :
-    Tasks V (ZFSet.prod B B) (listTask V S B) := by
+theorem list_tasksOn (F : Frame V S X B) (hs : Stored V S B) (hD : D ∈ V) :
+    Tasks V (ZFSet.prod B B) (listTaskOn V S B D) := by
   have ht := decision_tasks F hs
   refine ⟨ht.mem, ht.some, ht.size, ?_⟩
   have hB := hs.tests
@@ -56,15 +61,20 @@ theorem list_tasks (F : Frame V S X B) (hs : Stored V S B) :
   have hd : Definable2 V (Sized V) := by
     unfold Sized row
     zfdef [definable_hasInjectionIn (V := V)]
-  unfold listTask Fits Requires entry row
+  unfold listTaskOn Fits Requires entry row
   zfdef [hd]
+
+/-- Schedule list tasks for the natural numbers. -/
+theorem list_tasks (F : Frame V S X B) (hs : Stored V S B) :
+    Tasks V (ZFSet.prod B B) (listTask V S B) :=
+  list_tasksOn F hs omega_mem
 
 /-- Install a list request, retaining all the earlier requests, including
 the decisions identifying the limits. -/
 theorem list_dense (F : Frame V S X B) (hs : Stored V S B)
-    (hP : Positive S B P) (hi : Presents V P I) (hl : AddsLists M V S B P)
-    (hc : Budget M c) (hγ : Width V c γ) (hb : Bound M b) (he : Matrix S B b e) :
-    Dense S B P (listTask V S B (ZFSet.pair γ e)) := by
+    (hP : Positive S B P D) (hi : Presents V P I D) (hl : AddsLists M V S B P D)
+    (hc : Budget M c) (hγ : Width V c γ) (hb : Bound M b) (he : Matrix S B b e D) :
+    Dense S B P (listTaskOn V S B D (ZFSet.pair γ e)) D := by
   intro g _ hg
   obtain ⟨d, hv, hd, hdg, ht, hdec⟩ := decide_all F hs hP hi hg (binary_row F.alg he.test)
   obtain ⟨L, hL, hj⟩ := hl c hc b hb e he _ hd hv ht hdec
@@ -83,12 +93,11 @@ theorem list_dense (F : Frame V S X B) (hs : Stored V S B)
   exact .inr ⟨p, hp, fun _ h₁ h₂ ↦ (hp' _ h₁ h₂).mpr h⟩
 
 /-- A code whose every row is large transfers all its requirements to the filter. -/
-theorem Requires.large {R : ZFSet.{u} → Prop} (h : Requires S g R)
-    (hu : Narrow.IsUltra V U) (hg : ∀ z ∈ S, Large U (row g z)) : Large U R := by
+theorem Requires.large {R : ZFSet.{u} → Prop} (h : Requires S g R D)
+    (hu : ∀ A ∈ U, A ⊆ D) (hg : ∀ z ∈ S, Large U (row g z)) : Large U R := by
   obtain ⟨z, hz, he⟩ := h
   obtain ⟨A, ha, ha'⟩ := hg z hz
-  have haω := ((mem_powersetIn omega_mem).mp (hu.sub ha)).2
-  exact ⟨A, ha, fun l hl ↦ he l (haω hl) (ha' l hl)⟩
+  exact ⟨A, ha, fun l hl ↦ he l (hu A ha hl) (ha' l hl)⟩
 
 /-- All schemes implemented by a filter. -/
 def realized (S B U : ZFSet.{u}) : ZFSet.{u} :=
@@ -96,9 +105,10 @@ def realized (S B U : ZFSet.{u}) : ZFSet.{u} :=
 
 /-- Transfer list decisions to the chosen ultrafilter. -/
 theorem lists_of_meets (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
-    (hP : Positive S B P) (hi : Presents V P I) (hl : AddsLists M V S B P)
-    (hu : Narrow.IsUltra V U)
-    (hm : Meets S B P (realized S B U) (ZFSet.prod B B) (listTask V S B)) : Lists M V S B U := by
+    (hP : Positive S B P D) (hi : Presents V P I D) (hl : AddsLists M V S B P D)
+    (hu : ∀ A ∈ U, A ⊆ D)
+    (hm : Meets S B P (realized S B U) (ZFSet.prod B B) (listTaskOn V S B D) D) :
+    Lists M V S B U D := by
   intro c hc b hb e he
   obtain ⟨γ, hc'⟩ := hc.code
   have hγ := hc'.mono hmv
@@ -123,7 +133,19 @@ theorem guide_lists (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
     intro i hi hd
     obtain ⟨g, hg, hi, hh⟩ := hh i hi hd
     exact ⟨g, ZFSet.mem_sep.mpr ⟨hg, hh⟩, hi⟩)
-  exact ⟨U, hu, lists_of_meets hmv F hs hP hi hl hu.ultra h.1, h.2⟩
+  exact ⟨U, hu, lists_of_meets hmv F hs hP hi hl
+    (fun _ ha ↦ ((mem_powersetIn omega_mem).mp (hu.ultra.sub ha)).2) h.1, h.2⟩
+
+/-- A guide on a measurable alphabet meeting every list task. -/
+theorem testGuide_lists (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
+    (hP : Positive S B P D) (hi : Presents V P I D) (hl : AddsLists M V S B P D)
+    (hΓ : Scheme S B P Γ) :
+    ∃ U, TestGuide V S B D P Γ U ∧ Lists M V S B U D := by
+  obtain ⟨U, hu, hh⟩ := testGuide F hs hP hi hΓ (list_tasksOn F hs (trans hs.tests hP.letters))
+  refine ⟨U, hu, lists_of_meets hmv F hs hP hi hl hu.sub ?_⟩
+  intro i hi hd
+  obtain ⟨g, hg, hi, hh⟩ := hh i hi hd
+  exact ⟨g, ZFSet.mem_sep.mpr ⟨hg, hh⟩, hi⟩
 
 end Trace
 

@@ -26,7 +26,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureLists
 
 open TransitiveModel CaptureVertices CaptureTraces CaptureFrame
-open PartitionForcing CaptureEvents
+open PartitionForcing
 open Capture.Trace (Alphabet Budget Numbering Large)
 open Filter (atTop)
 
@@ -35,6 +35,8 @@ variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
   {R G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} {c w d : ℕ → ℕ}
 
 open Capture.Trace (Matrix entry)
+
+variable {D : ZFSet.{u}}
 
 /-- Rows of partial Borel words on the specified alphabet. -/
 structure Rows (V : Set ZFSet.{u}) [TransitiveModel V] (X m H : ZFSet.{u})
@@ -48,27 +50,52 @@ structure Rows (V : Set ZFSet.{u}) [TransitiveModel V] (X m H : ZFSet.{u})
     ZFSet.pair j x ∈ H → ZFSet.pair j y ∈ H →
     R l (ZFSet.pair j x) t → R l (ZFSet.pair j y) t → x = y
 
+/-- Countably many Borel rows give a joint test by taking a countable union. -/
+theorem Rows.joint (hr : Rows V X m H R) (h : Base V X S) (hs : Sections V X)
+    (hm : m ∈ ZFSet.omega) (hh : H ∈ V) : JointRows V X S m ZFSet.omega H R := by
+  refine ⟨omega_mem, h.domain.nat, hr.defn, ?_, hr.unique⟩
+  intro p hp
+  have ht := tuples_mem _ h.mem_X _ (trans omega_mem hm)
+  have hpv := trans hh hp
+  let Q l w := ∃ t ∈ tuples V X m, R l p t ∧ w = ZFSet.pair t l
+  have hd : Definable2 V Q := by unfold Q; zfdef [hr.defn]
+  have he : ZFSet.pairSep (fun t l ↦ R l p t) (tuples V X m) ZFSet.omega =
+      ZFSet.sep (fun w ↦ ∃ l ∈ ZFSet.omega, Q l w) S := by
+    ext w
+    rw [ZFSet.mem_pairSep, ZFSet.mem_sep]
+    constructor
+    · rintro ⟨t, ht, l, hl, rfl, hR⟩
+      exact ⟨h.domain.pair (h.tuples_sub hm ht) (h.domain.nat hl), l, hl, t, ht, hR, rfl⟩
+    rintro ⟨_, l, hl, t, ht, hR, hw⟩
+    exact ⟨t, ht, l, hl, hw, hR⟩
+  rw [he]
+  refine h.closed.indexed h.mem_S omega_mem isCountableIn_omega hd fun l hl ↦ ?_
+  have ha := h.algebra hs
+  have hls := h.domain.nat hl
+  have hq := h.lift_tuples hs hm (hr.test _ hl _ hp)
+  have hu : Capture.Trace.Unary S (tests V X S) fun w ↦ ∃ t ∈ S,
+      t ∈ ZFSet.sep (R l p) (tuples V X m) ∧ w = ZFSet.pair t l := by trace_def ha
+  refine hu.test.of_iff fun w _ ↦ ?_
+  exact ⟨fun ⟨t, _, ht, hw⟩ ↦ ⟨t, (ZFSet.mem_sep.mp ht).1, (ZFSet.mem_sep.mp ht).2, hw⟩,
+    fun ⟨t, ht, hr, hw⟩ ↦ ⟨t, h.tuples_sub hm ht, ZFSet.mem_sep.mpr ⟨ht, hr⟩, hw⟩⟩
+
 /-- A single matrix records the numbered letters for all tuples and all rows. -/
-theorem Rows.matrix (hr : Rows V X m H R) (h : Base V X S) (hs : Sections V X)
+theorem JointRows.matrix (hr : JointRows V X S m D H R) (h : Base V X S) (hs : Sections V X)
     (hm : m ∈ ZFSet.omega) (hy : Y ∈ V) (hh : H ∈ V) (hg : Numbering V Y H c G) :
-    ∃ e, Matrix S (tests V X S) c e ∧ ∀ t ∈ S, ∀ l ∈ ZFSet.omega,
+    ∃ e, Matrix S (tests V X S) c e D ∧ ∀ t ∈ S, ∀ l ∈ D,
       ∀ j ∈ ZFSet.omega, ∀ a ∈ ZFSet.omega, entry e t l j a ↔
         t ∈ tuples V X m ∧ ∃ y ∈ Y, ZFSet.pair j y ∈ H ∧ G j y a ∧ R l (ZFSet.pair j y) t := by
   have ht := tuples_mem _ h.mem_X _ (trans omega_mem hm)
-  let I := ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega ZFSet.omega.{u})
+  have hD := hr.mem
   have hω := omega_mem (M := V)
-  have hi : I ∈ V := prod_mem hω (prod_mem hω hω)
-  have hc : IsCountableIn V I := isCountableIn_prod hω (prod_mem hω hω)
-    isCountableIn_omega hasInjectionIn_omega_prod_omega
-  have hd : Definable2 V (cell (tuples V X m) Y H R G) := by
+  have hd : Definable2 V (cell (tuples V X m) D Y H R G) := by
     unfold cell
     zfdef [hr.defn, hg.defn]
-  have hb := h.closed.indexed h.mem_S hi hc hd (by
+  have hb := h.closed.indexed h.mem_S (prod_mem hω hω) hasInjectionIn_omega_prod_omega hd (by
     intro z hz
-    obtain ⟨l, hl, q, hq, rfl⟩ := ZFSet.mem_prod.mp hz
-    obtain ⟨j, hj, a, ha, rfl⟩ := ZFSet.mem_prod.mp hq
-    exact cell_test h hs hm hg hr.test hl hj ha)
-  suffices ∃ e ∈ tests V X S, ∀ t ∈ S, ∀ l ∈ ZFSet.omega,
+    obtain ⟨j, hj, a, ha, rfl⟩ := ZFSet.mem_prod.mp hz
+    exact cell_test h hs hm hg hr hj ha)
+  suffices ∃ e ∈ tests V X S, ∀ t ∈ S, ∀ l ∈ D,
       ∀ j ∈ ZFSet.omega, ∀ a ∈ ZFSet.omega, entry e t l j a ↔
         t ∈ tuples V X m ∧ ∃ y ∈ Y, ZFSet.pair j y ∈ H ∧ G j y a ∧ R l (ZFSet.pair j y) t by
     obtain ⟨e, he, eq⟩ := this
@@ -85,15 +112,23 @@ theorem Rows.matrix (hr : Rows V X m H R) (h : Base V X S) (hs : Sections V X)
   have hd := (h.algebra hs).toDomain
   unfold Capture.Trace.entry Capture.Trace.row
   rw [ZFSet.mem_sep, and_iff_right (hd.pair (hd.pair ht (hd.pair (hd.nat hj)
-    (hd.nat ha))) (hd.nat hl))]
+    (hd.nat ha))) (hr.sub hl))]
   constructor
-  · rintro ⟨z, -, l', -, j', -, a', -, -, y, hy, hh, hg, t', ht', hr', he⟩
+  · rintro ⟨z, -, j', -, a', -, rfl, y, hy, hh, hg, t', ht', l', -, hr', he⟩
     obtain ⟨e₁, rfl⟩ := ZFSet.pair_inj.mp he
     obtain ⟨rfl, e₂⟩ := ZFSet.pair_inj.mp e₁
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e₂
     exact ⟨ht', y, hy, hh, hg, hr'⟩
   rintro ⟨ht', y, hy, hh, hg, hr'⟩
-  exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨hl, ZFSet.pair_mem_prod.mpr ⟨hj, ha⟩⟩, l, hl, j, hj, a, ha,
-    rfl, y, hy, hh, hg, t, ht', hr', rfl⟩
+  exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨hj, ha⟩, j, hj, a, ha, rfl, y, hy, hh, hg, t, ht',
+    l, hl, hr', rfl⟩
+
+/-- Specialization to countably many Borel rows. -/
+theorem Rows.matrix (hr : Rows V X m H R) (h : Base V X S) (hs : Sections V X)
+    (hm : m ∈ ZFSet.omega) (hy : Y ∈ V) (hh : H ∈ V) (hg : Numbering V Y H c G) :
+    ∃ e, Matrix S (tests V X S) c e ∧ ∀ t ∈ S, ∀ l ∈ ZFSet.omega,
+      ∀ j ∈ ZFSet.omega, ∀ a ∈ ZFSet.omega, entry e t l j a ↔
+        t ∈ tuples V X m ∧ ∃ y ∈ Y, ZFSet.pair j y ∈ H ∧ G j y a ∧ R l (ZFSet.pair j y) t :=
+  (hr.joint h hs hm hh).matrix h hs hm hy hh hg
 
 end TopologyByExample.Forcing.CaptureLists

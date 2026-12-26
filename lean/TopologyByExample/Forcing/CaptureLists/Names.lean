@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CaptureLists.Lists
+public import TopologyByExample.Forcing.CaptureRank.Frame
 
 /-!
 # Names of Borel words on a finite power

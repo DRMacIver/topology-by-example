@@ -34,7 +34,7 @@ open PartitionForcing CreatureQSet Capture.Trace
 open Filter (atTop)
 
 variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
-  {S B U A C K H E Y e f α β γ X : ZFSet.{u}} {b c : ℕ → ℕ}
+  {S B U A C K H E Y e f α β γ X D : ZFSet.{u}} {b c : ℕ → ℕ}
 
 /-- The ultrafilter axioms are uniform. -/
 theorem ultra : Uniform.{u} fun V _ ρ ↦ Narrow.IsUltra V (ρ 0) := by
@@ -76,7 +76,7 @@ theorem limits : Uniform.{u} fun _ _ ρ ↦ Limits (ρ 0) (ρ 1) (ρ 2) := by
   uform
 
 /-- Reading arbitrary binary tests is equivalent to reading their codes. -/
-theorem limits_iff (h : Algebra S B) (hu : Narrow.IsUltra V U) :
+theorem limits_of_sub (h : Algebra S B) (hu : ∀ A ∈ U, A ⊆ S) :
     Limits S B U ↔ Measurable S B U := by
   constructor
   · intro hl G hg
@@ -85,17 +85,22 @@ theorem limits_iff (h : Algebra S B) (hu : Narrow.IsUltra V U) :
     rw [he _ (hρ 0)]
     have hh (A) (ha : A ∈ U) (l) (hl : l ∈ A) :
         row (code S G) (ρ 0) l ↔ G (ρ 0) l :=
-      row_code h.toDomain (hρ 0) (h.nat (((mem_powersetIn omega_mem).mp (hu.sub ha)).2 hl))
+      row_code h.toDomain (hρ 0) (hu _ ha hl)
     exact ⟨fun ⟨A, ha, ht⟩ ↦ ⟨A, ha, fun l hl ↦ (hh A ha l hl).mp (ht l hl)⟩,
       fun ⟨A, ha, ht⟩ ↦ ⟨A, ha, fun l hl ↦ (hh A ha l hl).mpr (ht l hl)⟩⟩
   · intro hm E he
     exact ⟨_, (hm _ (binary_row h he)).test, fun _ hz ↦ ZFSet.mem_sep.trans (and_iff_right hz)⟩
 
+/-- Decode the limits of an ultrafilter on the natural numbers. -/
+theorem limits_iff (h : Algebra S B) (hu : Narrow.IsUltra V U) :
+    Limits S B U ↔ Measurable S B U :=
+  limits_of_sub h fun _ ha _ hl ↦ h.nat (((mem_powersetIn omega_mem).mp (hu.sub ha)).2 hl)
+
 /-- Bound and functionality of an array given the code of its alphabet sizes. -/
-def ArrayOn (S β E : ZFSet.{u}) : Prop :=
-  (∀ z ∈ S, ∀ l ∈ ZFSet.omega, ∀ j ∈ ZFSet.omega, ∀ k ∈ ZFSet.omega, row β j k →
+def ArrayOn (S β E : ZFSet.{u}) (D : ZFSet.{u} := ZFSet.omega) : Prop :=
+  (∀ z ∈ S, ∀ l ∈ D, ∀ j ∈ ZFSet.omega, ∀ k ∈ ZFSet.omega, row β j k →
     ∀ x ∈ ZFSet.omega, entry E z l j x → x ∈ k) ∧
-  ∀ z ∈ S, ∀ l ∈ ZFSet.omega, ∀ j ∈ ZFSet.omega, ∀ x ∈ ZFSet.omega,
+  ∀ z ∈ S, ∀ l ∈ D, ∀ j ∈ ZFSet.omega, ∀ x ∈ ZFSet.omega,
     ∀ y ∈ ZFSet.omega, entry E z l j x → entry E z l j y → x = y
 
 /-- The array constraints are uniform. -/
@@ -106,7 +111,7 @@ theorem array : Uniform.{u} fun _ _ ρ ↦ ArrayOn (ρ 0) (ρ 1) (ρ 2) := by
 omit [TransitiveModel M] in
 /-- Decode the array constraints. -/
 theorem array_iff (hb : Width M b β) (he : E ∈ B) :
-    ArrayOn S β E ↔ Matrix S B b E := by
+    ArrayOn S β E D ↔ Matrix S B b E D := by
   refine ⟨fun h ↦ ⟨he, fun _ hz _ hl j ↦ h.1 _ hz _ hl _ (zfNat_mem_omega j) _
     (zfNat_mem_omega _) (hb.val j), h.2⟩, fun h ↦ ⟨?_, h.unique⟩⟩
   intro z hz l hl j hj k _ hk
