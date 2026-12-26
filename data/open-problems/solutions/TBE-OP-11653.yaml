@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11653
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11653
+points: 120
+notes: >-
+  On a countable set of rooted words, involutions interchanging pairs of vertices
+  generate a doubly transitive action. Assign to each vertex outside six anchors a
+  finite marker of a distinct size containing the anchors, the vertex and fresh roots.
+  Finite colourings give a Hausdorff topology in which maximal markers can be recognized
+  by common intersections of neighbourhood closures. The images of the six anchors
+  determine a homeomorphism, so there are only countably many. Transitivity on this
+  infinite set gives infinitely many.
