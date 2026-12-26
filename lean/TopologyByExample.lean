@@ -513,8 +513,12 @@ public import TopologyByExample.Forcing.CaptureJoint.Decompose
 public import TopologyByExample.Forcing.CaptureLocate.Successors
 public import TopologyByExample.Forcing.CaptureModels.PowerPlainNoTree
 public import TopologyByExample.Forcing.CaptureModels.Trees
+public import TopologyByExample.Forcing.CaptureProjection.Guide
 public import TopologyByExample.Forcing.CaptureProjection.Maps
+public import TopologyByExample.Forcing.CaptureProjection.ReplacementLimit
 public import TopologyByExample.Forcing.CaptureProjection.Step
+public import TopologyByExample.Forcing.CaptureProjection.TraceLimit
+public import TopologyByExample.Forcing.CaptureProjection.WitnessLimit
 public import TopologyByExample.Forcing.CaptureRank.FanTrace
 public import TopologyByExample.Forcing.CaptureSingle.Preservation
 public import TopologyByExample.Forcing.CaptureSmall.Intersections
