@@ -1962,6 +1962,9 @@ public import TopologyByExample.Spaces.CountableClosureInterval
 public import TopologyByExample.Spaces.CountableClosureRefinement
 public import TopologyByExample.Spaces.CountableComplementExtension
 public import TopologyByExample.Spaces.CountableCoreProfile
+public import TopologyByExample.Spaces.CountableBranchFrechet
+public import TopologyByExample.Spaces.HeightLines.Profile
+public import TopologyByExample.Spaces.SplitRationals
 public import TopologyByExample.Spaces.CountableDeletion
 public import TopologyByExample.Spaces.CountableDeletionApex
 public import TopologyByExample.Spaces.CountableExceptionHedgehog

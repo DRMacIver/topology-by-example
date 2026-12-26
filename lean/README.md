@@ -3943,6 +3943,10 @@ construction or its results.
 - `Spaces/CellLadders`: ladders through cells.
 - `Spaces/CondensedLuzin`: condensed Luzin sets.
 - `Spaces/CondensedLuzinDeletion`: condensed Luzin sets with countable deletions.
+- `Spaces/CountableBranchEscape` and `Spaces/CountableBranchFrechet` give
+  convergent sequences witnessing closure in the countable branch space.
+  `Theorems/InjectiveChoice` supplies their distinct representatives and
+  also serves the height lines and the Novák suffix construction.
 - `Spaces/CountableClosureGames`: games on the interval refined by deleting sets with countable closure.
 - `Spaces/CountableLadderTree`: the ladder tree with countable exceptional sets.
 - `Spaces/CountableLineFamily`: countable lines through every point.
@@ -3950,6 +3954,18 @@ construction or its results.
 - `Spaces/DiamondFanProperties`: isolated points and limits in ladder fans.
 - `Spaces/EscapingStripProfile`: separation, covering and category in the descending strip.
 - `Spaces/FibredLimitCopies`: copies of a compact space with a fibre over each point of the interval.
+- `Spaces/HeightLines` constructs the rational height lines in ZFC. The
+  modules `Basic`, `Selections`, `Family` and `Supports` construct the
+  family at each real cut. `Compact`, `Covers` and `Profile` give the
+  countability theorem for compacta and the selection properties.
+- `Spaces/SplitBranch`, `SplitBranchTopology`, `SplitBranchCore`,
+  `SplitBranchCompact`, `SplitBranchSelection` and `SplitBranchProfile`
+  give the common theory of the two kinds of branch deletions, including
+  core compactness and a strategy for single choices from ordinary covers.
+- `Spaces/SplitBranchStep`, `SplitBranchTransversal`, `SplitBranchCountable`
+  and `SplitBranchGames` build a family under CH. `Spaces/SplitRationals`
+  uses it to give a countable example failing compact generation and
+  the k-Lindelöf property.
 - `Spaces/IntervalLeaves`: an interval with uncountably many isolated points attached to each point.
 - `Spaces/IntervalTree`: a tree of countable ordinals with limits of the immediate successors.
 - `Spaces/IsolatedLimitCopies`: copies of a compact space with uncountably many isolated points.
