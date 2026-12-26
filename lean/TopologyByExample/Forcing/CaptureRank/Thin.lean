@@ -36,11 +36,13 @@ def EventuallyThin (V : Set ZFSet.{u}) [TransitiveModel V] (X m : ZFSet.{u})
     (R : ZFSet.{u} → ZFSet.{u} → Prop) : Prop :=
   ∃ β ∈ aleph1In V, ∀ α ∈ aleph1In V, β ⊆ α → Thin V X m (R α)
 
-/-- The positive members of a definable disjoint sequence of Borel tests
-are bounded in the first uncountable ordinal. -/
-theorem of_disjoint (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (hc : TraceCCC V X)
+/-- Even if a sequence is disjoint only modulo the ideal, its positive
+members are bounded in the first uncountable ordinal. -/
+theorem of_pairwise_thin (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (hc : TraceCCC V X)
     (hd : Definable2 V R) (hb : ∀ α ∈ aleph1In V, Test V X m (R α))
-    (hj : ∀ α ∈ aleph1In V, ∀ β ∈ aleph1In V, ∀ t ∈ tuples V X m, R α t → R β t → α = β) :
+    (hj : ∀ α ∈ aleph1In V, ∀ β ∈ aleph1In V,
+      Positive V X m (ZFSet.sep (R α) (tuples V X m) ∩ ZFSet.sep (R β) (tuples V X m)) →
+        α = β) :
     EventuallyThin V X m R := by
   have hmv := trans (omega_mem (M := V)) hm
   have h1 := aleph1In_mem (M := V)
@@ -61,20 +63,33 @@ theorem of_disjoint (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (hc : TraceCCC V X)
     refine hc _ hm _ hC sub pos fun A ha B hb hne hi ↦ ?_
     obtain ⟨α, hα, rfl⟩ := idx _ ha
     obtain ⟨β, hβ, rfl⟩ := idx _ hb
-    obtain ⟨t, ht, -, -, hu⟩ := hi _ (empty_mem V) (ZFSet.empty_subset _)
-      isCountableIn_empty
-    obtain ⟨ha, hb⟩ := ZFSet.mem_inter.mp hu
-    exact hne (congrArg _ (hj _ hα _ hβ _ ht ((hh _ hα _).mp ha).2 ((hh _ hβ _).mp hb).2))
+    rw [he _ hα, he _ hβ] at hi
+    exact hne (congrArg _ (hj _ hα _ hβ hi))
   have hi : Definable2 V fun A α ↦ apply F α = A := by zfdef [def_app, app_mem]
   obtain ⟨β, hβ, h⟩ := bound_requests hC hcnt hi idx
   refine ⟨_, hβ, fun α hα hba ↦ thin_iff.mpr fun hp ↦ ?_⟩
   rw [← he _ hα] at hp
   have ha : apply F α ∈ C := ZFSet.mem_sep.mpr ⟨mem_ran.mpr ⟨_, graph hff hα⟩, hp⟩
   obtain ⟨γ, hγ, e⟩ := h _ ha
-  obtain ⟨t, ht, -, -, hu⟩ := hp _ (empty_mem V) (ZFSet.empty_subset _) isCountableIn_empty
   have hγ' := smaller hβ hγ
-  have heq := hj _ hα _ hγ' _ ht ((hh _ hα _).mp hu).2 ((hh _ hγ' _).mp (e.symm ▸ hu)).2
+  have heq : α = γ := by
+    apply hj _ hα _ hγ'
+    rw [← he _ hα, ← he _ hγ', e]
+    intro D hd hs hc
+    obtain ⟨t, ht, dt, at', hu⟩ := hp D hd hs hc
+    exact ⟨_, ht, dt, at', ZFSet.mem_inter.mpr ⟨hu, hu⟩⟩
   exact ZFSet.mem_irrefl α (hba (heq.symm ▸ hγ))
+
+/-- The positive members of a definable disjoint sequence of Borel tests
+are bounded in the first uncountable ordinal. -/
+theorem of_disjoint (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (hc : TraceCCC V X)
+    (hd : Definable2 V R) (hb : ∀ α ∈ aleph1In V, Test V X m (R α))
+    (hj : ∀ α ∈ aleph1In V, ∀ β ∈ aleph1In V, ∀ t ∈ tuples V X m, R α t → R β t → α = β) :
+    EventuallyThin V X m R := by
+  refine of_pairwise_thin hx hm hc hd hb fun α hα β hβ hi ↦ ?_
+  obtain ⟨t, ht, -, -, hu⟩ := hi _ (empty_mem V) (ZFSet.empty_subset _) isCountableIn_empty
+  obtain ⟨ha, hb⟩ := ZFSet.mem_inter.mp hu
+  exact hj _ hα _ hβ _ ht (ZFSet.mem_sep.mp ha).2 (ZFSet.mem_sep.mp hb).2
 
 variable {P : ZFSet.{u} → ZFSet.{u} → Prop}
   {Q : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
