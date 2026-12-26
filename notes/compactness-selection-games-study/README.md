@@ -22,9 +22,9 @@ changed no count.
 | | |
 | --- | ---: |
 | Candidates allowed by the ZFC theorems | 8,272 |
-| Realised in ZFC, with a replayed recipe | 4,301 |
-| Without an example in ZFC | 3,971 |
-| of these, realised under CH | 773 |
+| Realised in ZFC, with a replayed recipe | 4,311 |
+| Without an example in ZFC | 3,961 |
+| of these, realised under CH | 793 |
 | realised under ◇ only | 664 |
 | failing under the Miller principles | 1,320 |
 | of these, realised under CH or ◇, hence independent | 763 |
@@ -33,13 +33,13 @@ changed no count.
 The recipes are sums, products and other constructions on named spaces. Repeated recipe search on fixed values
 soon gives nothing more. With the original 27 properties the count grew from 1,978 to 10,014 through new values and spaces, then through transfer laws for the
 isolated-point extensions and the Alexandroff duplicate, and lastly through two binary operators,
-`cocountable-extension` and `bernstein-extension`. `private-cocountable-extension` has laws but is not used in a recipe yet.
+`cocountable-extension` and `bernstein-extension`. The recipes now also use `private-cocountable-extension`.
 
 ## Obligations
 
 `obligations.py` lists short combinations that no recorded space or finite sum realises. Each asks for
 a theorem or an example, and nothing here says which. The first count excludes candidates covered by
-an earlier line, the second does not. The list below is for the 4,301 realised candidates on 26 December.
+an earlier line, the second does not. The list below is for the 4,311 realised candidates on 26 December.
 
 ```text
   1194   1194  k1-space, k-menger, not sigma-compact
@@ -47,16 +47,15 @@ an earlier line, the second does not. The list below is for the 4,301 realised c
    525    600  rothberger, omega-choose-groupable, not omega-rothberger
    360    480  menger, k-lindelof, not omega-menger
    288    288  core-compact, k-lindelof, not k1-space
-   216    216  lindelof, core-compact, not k-lindelof
-   148    292  closed-retracts, core-compact, not strongly-choquet
+   196    292  closed-retracts, core-compact, not strongly-choquet
    120    480  menger, omega-choose-groupable, not omega-menger
    112    432  core-compact, k-menger, not strategically-k-menger
+    84    108  sigma-compact, core-compact, not k-lindelof
     45    240  k-rothberger, not omega-choose-groupable
-    35    287  closed-retracts, core-compact, not k2-space
-    26    252  core-compact, rothberger, not sigma-compact
+    43    287  closed-retracts, core-compact, not k2-space
     18    240  closed-retracts, k-menger, not omega-choose-groupable
     10     15  well-filtered, locally-compact, not k2-space
-259 without any unrealised pair or triple left
+351 without any unrealised pair or triple left
 ```
 
 ## First batch of examples, formalised
@@ -176,19 +175,22 @@ Open directions, with the number of combinations that each space would settle to
 
 ## Core-compact Lindelöf spaces outside $k_1$
 
-There are 360 candidates that are core-compact and Lindelöf but not $k_1$, and none has an example. `lift-hull` has these three
-properties in ZFC. It is also neither σ-compact nor Rothberger. Its values for `closed-retracts` and `k-lindelof` are
-unknown. In a simulation, recording any choice of these two values realised 7 candidates, and recording only the
-σ-compact and Rothberger values realised none. So this space settles little of the group.
+Among 360 candidates, 10 have examples in ZFC, another 20 under CH and 330 still have no example.
+All three new spaces are hyperconnected $T_1$ spaces. In each, the origin is nonisolated but becomes
+isolated on every compact subspace containing it.
 
-- A σ-compact or Rothberger example has to be a different space. In `lift-hull` the hull of a
-  first-kind generator is closed and maps onto the Cantor space, so changing the maximal family does not help.
-- `countable-branch-space` is countable and core-compact. Its $k_1$ value is unknown, and may
-  depend on the choice of branches. A sequence of points at one height, with odd last coordinates, meets each branch in a finite set, so
-  it converges to every point above that height.
-- The proof that strategically k-Menger $k_1$-spaces are σ-compact does not directly give hemicompactness. With compact
-  sets $K_\alpha$ in place of the points $x_\alpha$, a compact set still contains only finitely many $K_\alpha$, but the $k_1$ property
-  no longer gives closed unions. The question of single selections under the strategic hypothesis is settled below for this study.
+- In ZFC, the [rational height lines](../../content/spaces/rational-height-lines/index.md)
+  have cardinality continuum and only countable compact sets. The second player can win the Rothberger
+  game, yet some $k$-cover has no countable $k$-subcover.
+- Under CH, [split branches](../../content/spaces/split-rationals/index.md) give this failure of the
+  $k$-Lindelöf property even on a countable space. By preserving countably many tests at each stage
+  one obtains [another topology on the rationals](../../content/spaces/serving-rationals/index.md)
+  in which single choices suffice for every sequence of $k$-covers.
+
+The earlier [countable branch space](../../content/spaces/countable-branch-space/index.md)
+is Fréchet–Urysohn for every admissible choice of branches, hence $k_1$.
+The space `lift-hull` is core-compact and Lindelöf, fails $k_1$ and is neither σ-compact nor
+Rothberger. Its values for `closed-retracts` and `k-lindelof` are unknown.
 
 ## Compact covers on $k_1$-spaces, 26 December 2026
 

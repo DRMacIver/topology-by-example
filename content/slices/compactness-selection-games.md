@@ -2908,6 +2908,46 @@ sparse:
     axioms: [diamond]
   - recipe: sum(bernstein-cell-fan, sum(sum(real-direct-sum, perfect-set-layers), sum(compact-coded-cylinder-line-extension, luzin-ladder-set)))
     axioms: [diamond]
+  - recipe: split-rationals
+    axioms: [ch]
+  - recipe: sum(split-rationals, plane)
+    axioms: [ch]
+  - recipe: sum(split-rationals, ray-tip)
+    axioms: [ch]
+  - recipe: closed-extension(split-rationals)
+    axioms: [ch]
+  - recipe: private-extension(split-rationals)
+    axioms: [ch]
+  - recipe: sum(split-rationals, wedge-cylinder)
+    axioms: [ch]
+  - recipe: alexandroff-duplicate(split-rationals)
+    axioms: [ch]
+  - recipe: sum(plane, closed-extension(split-rationals))
+    axioms: [ch]
+  - recipe: sum(plane, private-extension(split-rationals))
+    axioms: [ch]
+  - recipe: sum(plane, alexandroff-duplicate(split-rationals))
+    axioms: [ch]
+  - recipe: serving-rationals
+    axioms: [ch]
+  - recipe: sum(serving-rationals, plane)
+    axioms: [ch]
+  - recipe: sum(serving-rationals, ray-tip)
+    axioms: [ch]
+  - recipe: closed-extension(serving-rationals)
+    axioms: [ch]
+  - recipe: private-extension(serving-rationals)
+    axioms: [ch]
+  - recipe: sum(serving-rationals, wedge-cylinder)
+    axioms: [ch]
+  - recipe: alexandroff-duplicate(serving-rationals)
+    axioms: [ch]
+  - recipe: sum(plane, closed-extension(serving-rationals))
+    axioms: [ch]
+  - recipe: sum(plane, private-extension(serving-rationals))
+    axioms: [ch]
+  - recipe: sum(plane, alexandroff-duplicate(serving-rationals))
+    axioms: [ch]
 ---
 The Menger and Rothberger properties weaken compactness by choosing finitely many members, or a single
 member, from each of a sequence of open covers. This collection studies them for
