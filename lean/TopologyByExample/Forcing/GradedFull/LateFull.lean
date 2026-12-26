@@ -6,13 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.GradedFull.OneStep
-import TopologyByExample.Forcing.OstaszewskiFull.Usable
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.ProperModels.TraceReflect
+import TopologyByExample.Forcing.OstaszewskiFull.Unbounded
 import TopologyByExample.Forcing.RandomGuess.TotallyProper
-import TopologyByExample.Forcing.SouslinFree.Countable.Family
-import TopologyByExample.Forcing.TreePoset.Params
 
 /-!
 # Totally proper posets which keep full systems
@@ -46,77 +41,6 @@ theorem envOfList_mem {θ N d : ZFSet.{u}} (hm : Model V θ N) {l : List ZFSet.{
   · simp only [List.getD, hj, getElem?_pos, Option.getD_some, hl _ (List.getElem_mem hj)]
   simpa only [List.getD, List.getElem?_eq_none (Nat.le_of_not_gt hj), Option.getD_none]
     using elemSubmodel_empty_mem hm.mem hm.regular hm.omega hm.elem.2.2 ⟨d, hd⟩
-
-/-- **Families of unbounded size.** All late points are limits of each unbounded family. -/
-theorem _root_.TopologyByExample.Forcing.SubOstaszewski.IsFullIn.hasLimits (hf : IsFullIn V T)
-    (h : IsDenseSystemIn V T) (hT : T ∈ V) (hY : Y ∈ V) (hYs : Y ⊆ finSets V)
-    (hu : Unbdd V T Y) : HasLimits V T Y := by
-  have hω := omega_mem (M := V)
-  have hle : ∀ a ∈ aleph1In V, ∀ n ∈ ZFSet.omega.{u}, ∀ b, Nb T a n b → b = a ∨ b ∈ a :=
-    fun _ _ _ hn _ hb ↦ h.nb_le hn hb
-  -- the sizes of the members
-  let s := ZFSet.pairSep (fun G n ↦ HasInjectionIn V G n) Y ZFSet.omega
-  have hs : s ∈ V := pairSep_mem (by unfold HasInjectionIn IsInjection; zfdef) hY hω
-  have hsize {G : ZFSet.{u}} (hG : G ∈ Y) (k : ℕ) :
-      HasInjectionIn V G (zfNat k) ↔ {x | x ∈ G}.encard ≤ k := by
-    rw [PartitionForcing.hasInjectionIn_iff_size (trans hY hG) (trans hω (zfNat_mem_omega k))
-      (PartitionForcing.size_zfNat k ▸ ENat.natCast_ne_top k), PartitionForcing.size_zfNat,
-      PartitionForcing.size]
-  obtain ⟨θ, K, hK, hk⟩ := exists_model_list (V := V) [Y, T, codes V, finSets V, s]
-    (by simp [hY, hT, codes_mem, finSets_mem, hs])
-  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hk
-  obtain ⟨hYK, hTK, hCK, hSK, hsK⟩ := hk
-  have hδ := hK.height_mem
-  have hδV := trans aleph1In_mem hδ
-  -- the traces on the submodel
-  let W := ZFSet.sep (fun E ↦ ∃ F ∈ Y, (∀ x ∈ F, x ∈ E ↔ x ∈ Model.height V K) ∧ E ⊆ F)
-    (finSets V)
-  have hW : W ∈ V := sep_mem_of_definable (by zfdef) finSets_mem
-  have hWi {D : ZFSet.{u}} (hD : D ∈ W) : ∃ F ∈ Y, D = F ∩ Model.height V K := by
-    obtain ⟨-, F, hF, hx, hDF⟩ := ZFSet.mem_sep.mp hD
-    exact ⟨F, hF, ZFSet.ext fun x ↦ ⟨fun hxD ↦ ZFSet.mem_inter.mpr
-      ⟨hDF hxD, (hx x (hDF hxD)).mp hxD⟩, fun hxF ↦
-        (hx x (ZFSet.mem_inter.mp hxF).1).mpr (ZFSet.mem_inter.mp hxF).2⟩⟩
-  have hWm {F : ZFSet.{u}} (hF : F ∈ Y) : F ∩ Model.height V K ∈ W := by
-    have hFf := mem_finSets.mp (hYs hF)
-    have hs : F ∩ Model.height V K ⊆ F := fun x hx ↦ (ZFSet.mem_inter.mp hx).1
-    refine ZFSet.mem_sep.mpr ⟨mem_finSets.mpr ⟨fun x hx ↦ hFf.1 (hs hx), hFf.2.subset
-      fun x hx ↦ hs hx⟩, F, hF, fun x hx ↦ ?_, hs⟩
-    rw [ZFSet.mem_inter, and_iff_right hx]
-  obtain ⟨β, hβ, hl⟩ := hf W hW ZFSet.sep_subset (.inl ⟨_, hδ, fun D hD x hx ↦ by
-    obtain ⟨F, -, rfl⟩ := hWi hD
-    exact (ZFSet.mem_inter.mp hx).2⟩) fun c hc ↦ by
-      obtain ⟨F, hF, hm⟩ := hu c hc
-      exact ⟨_, hWm hF, fun x hx ↦ hm x (ZFSet.mem_inter.mp hx).1⟩
-  have ho := isOrdinal_aleph1In (M := V)
-  obtain ⟨γ, hγ, hβγ, hδγ⟩ : ∃ γ ∈ aleph1In V, (β = γ ∨ β ∈ γ) ∧
-      (Model.height V K = γ ∨ Model.height V K ∈ γ) := by
-    rcases (ho.mem hβ).mem_trichotomous (ho.mem hδ) with h | h | h
-    exacts [⟨_, hδ, .inr h, .inl rfl⟩, ⟨_, hδ, .inl h, .inl rfl⟩, ⟨_, hβ, .inl rfl, .inr h⟩]
-  refine ⟨γ, hγ, fun a ha hγa n hn ↦ ?_⟩
-  have hin {j : ZFSet.{u}} (hj : j = γ ∨ j ∈ γ) : j ∈ a := by
-    rcases hj with rfl | hj
-    exacts [hγa, (ho.mem ha).isTransitive.mem_trans hj hγa]
-  obtain ⟨D, hD, hDa⟩ := hl a ha (hin hβγ) n hn
-  obtain ⟨F, hF, rfl⟩ := hWi hD
-  obtain ⟨k, hk⟩ := (mem_finSets.mp (hYs hF)).2.exists_encard_eq_coe
-  -- the members with at most as many elements as `F`
-  let B := ZFSet.sep (fun G ↦ ZFSet.pair G (zfNat k) ∈ s) Y
-  have hkK : zfNat k ∈ K :=
-    hK.countable_subset (hK.omega_mem hTK) isCountableIn_omega (zfNat_mem_omega k)
-  have hB : B ∈ K := hK.sep hYK (PureDelta0.pair_mem 0 1 2) [zfNat k, s] (by simp [hkK, hsK])
-    fun _ _ ↦ Iff.rfl
-  have hBi {G : ZFSet.{u}} (hG : G ∈ Y) : G ∈ B ↔ {x | x ∈ G}.encard ≤ k := by
-    refine ZFSet.mem_sep.trans ((and_iff_right hG).trans (pair_mem_sep.trans ?_))
-    rw [and_iff_right hG, and_iff_right (zfNat_mem_omega k), hsize hG]
-  have hBY : B ⊆ Y := ZFSet.sep_subset
-  have hFB : F ∈ B := (hBi hF).mpr hk.le
-  obtain ⟨G, hG, -, hGa⟩ := (usable_cut hle hK hTK hB hCK (fun _ h ↦ hYs (hBY h)) hFB).reflect h hf
-    hK hTK hB hSK (fun _ h ↦ hYs (hBY h)) (.inr ⟨k, fun G hG ↦ (hBi (hBY hG)).mp hG⟩)
-    (hK.finite_mem hTK ((mem_finSets.mp (hYs hF)).2.subset fun x hx ↦ (ZFSet.mem_inter.mp hx).1)
-      fun x hx ↦ (ZFSet.mem_inter.mp (ZFSet.mem_inter.mp hx).2).1) hn ha
-    (fun h ↦ ZFSet.mem_asymm h (hin hδγ)) hDa
-  exact ⟨G, hBY hG, hGa⟩
 
 /-- The set `w` is a graded finite set with the finite set `E` and with a number including `m`. -/
 private def Of (m w E : ZFSet.{u}) : Prop :=
