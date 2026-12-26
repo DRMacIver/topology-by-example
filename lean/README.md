@@ -124,6 +124,11 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   11 topological constructions, and 2,005 canonical theorems spanning separation, covering,
   compactness, connectedness, compact Hausdorff / Banach-space compacta, Polish spaces,
   non-Hausdorff / domain theory, and homeomorphism groups.
+  `Theorems/HurewiczSelection`, `HurewiczPowers` and `HurewiczPowerCriterion`
+  characterise Hurewicz selection in all finite powers. `DeltaSelection`,
+  `DeltaRothberger`, `BorelGamma` and `RothbergerGamma` compare the
+  Gerlits–Nagy δ and γ properties with Rothberger selection. The transfers
+  include `Operators/CoverSelection`, `PSpaceSelection` and `SelectionReflection`.
   `Theorems/ClosureCovers` treats H-closed, quasi-H-closed and almost
   Lindelöf spaces. `FeebleCompactness`, `QuasiRegular`, `HClosedEmbeddings`,
   `AlmostLindelof` and `QuasiHClosedProducts` give the main implications

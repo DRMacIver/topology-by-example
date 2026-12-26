@@ -207,6 +207,11 @@ TOPICS = [
         strategically-rothberger menger rothberger lindelof finitely-many-open-sets has-focal-point
         noetherian omega-menger omega-rothberger
     """),
+    ("selection-powers", "Finite powers and the Gerlits–Nagy properties", """
+        sigma-compact hurewicz omega-hurewicz menger omega-menger omega-lindelof
+        gamma-space delta-space omega-choose-groupable rothberger omega-rothberger
+        strategically-rothberger countable
+    """),
     ("selection-variants", "Selection principles for k-covers and ω-covers", """
         markov-k-rothberger markov-k-menger strategically-k-rothberger strategically-k-menger
         k-rothberger k-menger k-lindelof omega-rothberger omega-menger omega-lindelof

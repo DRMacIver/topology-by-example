@@ -1,8 +1,8 @@
 ---
 name: γ-subcovers give groupable ω-subcovers
-kind: general
-concerns:
-  properties: [omega-choose-groupable]
+kind: implication
+hypotheses: [gamma-space]
+conclusion: omega-choose-groupable
 status: lean
 lean: TopologyByExample.SelectionPrinciples.OmegaChooseGroupable.of_omegaGamma
 ---

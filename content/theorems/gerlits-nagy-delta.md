@@ -1,7 +1,8 @@
 ---
 name: Gamma subcovers and the Gerlits–Nagy δ property
-kind: general
-concerns: {properties: [omega-lindelof]}
+kind: implication
+hypotheses: [gamma-space]
+conclusion: delta-space
 status: lean
 lean: TopologyByExample.SelectionPrinciples.OmegaGamma.delta
 ---

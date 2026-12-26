@@ -1392,6 +1392,7 @@ public import TopologyByExample.Operators.CorePowerTransfers
 public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.CoverRefinementRetracts
+public import TopologyByExample.Operators.CoverSelection
 public import TopologyByExample.Operators.DecoratedSuspension
 public import TopologyByExample.Operators.DecoratedSuspensionCDH
 public import TopologyByExample.Operators.DenseAttachment
@@ -1420,6 +1421,7 @@ public import TopologyByExample.Operators.KolmogorovQuotient
 public import TopologyByExample.Operators.LeafBundle001
 public import TopologyByExample.Operators.LocallyCountableTransfers
 public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.PSpaceSelection
 public import TopologyByExample.Operators.PairGluing
 public import TopologyByExample.Operators.PairSelection
 public import TopologyByExample.Operators.PathlessCircleCone
@@ -1440,6 +1442,7 @@ public import TopologyByExample.Operators.RigidAttachmentGeneral
 public import TopologyByExample.Operators.RigidAttachmentOp
 public import TopologyByExample.Operators.RuledFunctions
 public import TopologyByExample.Operators.RuledViews
+public import TopologyByExample.Operators.SelectionReflection
 public import TopologyByExample.Operators.SeparableProduct
 public import TopologyByExample.Operators.SmythPowerdomain
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
@@ -1693,6 +1696,7 @@ public import TopologyByExample.Theorems.BiconnectedNonT0Hyperconnected
 public import TopologyByExample.Theorems.BlockSumWords
 public import TopologyByExample.Theorems.BlockSums
 public import TopologyByExample.Theorems.BlockWordsConnected
+public import TopologyByExample.Theorems.BorelGamma
 public import TopologyByExample.Theorems.CantorFanProperties
 public import TopologyByExample.Theorems.CirclePowerSubspaces
 public import TopologyByExample.Theorems.ClosedCollapse
@@ -1710,6 +1714,8 @@ public import TopologyByExample.Theorems.ContractibleCurveFixedPoints
 public import TopologyByExample.Theorems.CountablyCompactGroupSubmonoid
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotNormal
 public import TopologyByExample.Theorems.CrownStrata
+public import TopologyByExample.Theorems.DeltaRothberger
+public import TopologyByExample.Theorems.DeltaSelection
 public import TopologyByExample.Theorems.DenseFilterCountable
 public import TopologyByExample.Theorems.DenseGraphLaws
 public import TopologyByExample.Theorems.DenseGraphPerfectlyNormal
@@ -1728,8 +1734,13 @@ public import TopologyByExample.Theorems.DuplicateLocallyConnected
 public import TopologyByExample.Theorems.FeebleCompactness
 public import TopologyByExample.Theorems.FeebleDenseSets
 public import TopologyByExample.Theorems.FreeTopologicalGroupValues
+public import TopologyByExample.Theorems.FunctionSpaceSelection
 public import TopologyByExample.Theorems.GDeltaTransfers
 public import TopologyByExample.Theorems.HClosedEmbeddings
+public import TopologyByExample.Theorems.HurewiczGapFilters
+public import TopologyByExample.Theorems.HurewiczPowerCriterion
+public import TopologyByExample.Theorems.HurewiczPowers
+public import TopologyByExample.Theorems.HurewiczSelection
 public import TopologyByExample.Theorems.InducedClosureCovers
 public import TopologyByExample.Theorems.LayerBases
 public import TopologyByExample.Theorems.LayerOrders
@@ -2772,6 +2783,8 @@ public import TopologyByExample.Theorems.CompactlyGeneratedAlephOne
 public import TopologyByExample.Theorems.QuasiHClosedProducts
 public import TopologyByExample.Theorems.QuasiRegular
 public import TopologyByExample.Theorems.Resolvability
+public import TopologyByExample.Theorems.RothbergerGamma
+public import TopologyByExample.Theorems.SelectionImages
 public import TopologyByExample.Theorems.SemiHausdorffOrbits
 public import TopologyByExample.Theorems.SemilocalProducts
 public import TopologyByExample.Theorems.CountableBoxes
@@ -4558,6 +4571,7 @@ public import TopologyByExample.Theorems.TwoPoleAsphericity
 public import TopologyByExample.Theorems.TychonoffCubeSymmetries
 public import TopologyByExample.Theorems.FibredHomeomorphismGroups
 public import TopologyByExample.Theorems.TwoShrinkings
+public import TopologyByExample.Theorems.UltraconnectedSelection
 public import TopologyByExample.Theorems.UniformBridgeSize
 public import TopologyByExample.Theorems.UniformUltrafilterDoubledExtra
 public import TopologyByExample.Theorems.UniformConeReflections

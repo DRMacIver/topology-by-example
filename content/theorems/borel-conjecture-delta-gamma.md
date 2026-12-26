@@ -1,10 +1,14 @@
 ---
 name: Borel’s conjecture makes every Tychonoff δ-space a γ-space
-kind: general
+kind: implication
+hypotheses: [tychonoff-space, delta-space]
+conclusion: gamma-space
+lean_proof: >-
+  letI : CompletelyRegularSpace X := h1.1;
+  TopologyByExample.SelectionPrinciples.GerlitsNagyDelta.gamma_of_borel a1 h2
 status: lean
 axioms: [borel-conjecture]
-lean: TopologyByExample.SelectionPrinciples.GerlitsNagyDelta.gerlitsNagy_of_borelConjecture
-concerns: {properties: [tychonoff-space, omega-lindelof]}
+lean: TopologyByExample.SelectionPrinciples.GerlitsNagyDelta.gamma_of_borel
 ---
 ## Statement
 

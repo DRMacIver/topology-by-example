@@ -1,7 +1,8 @@
 ---
 name: The Gerlits–Nagy δ property implies ω-Lindelöfness
-kind: general
-concerns: {properties: [omega-lindelof]}
+kind: implication
+hypotheses: [delta-space]
+conclusion: omega-lindelof
 status: lean
 lean: TopologyByExample.SelectionPrinciples.GerlitsNagyDelta.omegaLindelof
 ---
