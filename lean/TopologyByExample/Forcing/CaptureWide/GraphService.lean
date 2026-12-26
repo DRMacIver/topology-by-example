@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CaptureWide.GuideRowsLift
 public import TopologyByExample.Forcing.CaptureWide.JointTest
 public import TopologyByExample.Forcing.CaptureWide.Response
 

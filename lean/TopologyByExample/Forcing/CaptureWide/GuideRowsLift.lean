@@ -33,11 +33,6 @@ variable {M N V W : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
   [TransitiveModel V] [TransitiveModel W] {X S Ω U A m : ZFSet.{u}}
   {F : CaptureFan.System V} {J : CaptureFan.System W}
 
-omit [TransitiveModel V] [TransitiveModel W] in
-/-- A numbering of the finite sequences works in any larger model. -/
-theorem Numbering.mono (n : Numbering V m) (h : V ⊆ W) : Numbering W m :=
-  ⟨h n.mem, n.fn, n.onto⟩
-
 namespace GuideRows
 
 /-- The old table still recognizes exactly the conditions at each assigned stem. -/

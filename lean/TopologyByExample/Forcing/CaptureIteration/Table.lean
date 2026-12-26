@@ -36,6 +36,11 @@ structure Numbering (V : Set ZFSet.{u}) (m : ZFSet.{u}) : Prop where
   fn : ZFSet.IsFunc ZFSet.omega (finSeqs ZFSet.omega) m
   onto : ∀ s ∈ finSeqs ZFSet.omega, ∃ n ∈ ZFSet.omega, apply m n = s
 
+omit [TransitiveModel V] in
+/-- A numbering of the finite sequences works in any larger model. -/
+theorem Numbering.mono {W : Set ZFSet.{u}} (n : Numbering V m) (h : V ⊆ W) : Numbering W m :=
+  ⟨h n.mem, n.fn, n.onto⟩
+
 /-- The set of finite sequences admits a numbering. -/
 theorem exists_numbering (V : Set ZFSet.{u}) [TransitiveModel V] : ∃ m, Numbering V m := by
   have hS := finSeqs_mem_of_mem (omega_mem (M := V))
