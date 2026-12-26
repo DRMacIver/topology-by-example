@@ -17,3 +17,7 @@ notes: >-
   and Rojas-Hernández, On uniformly dense Lindelöf subspaces of function spaces,
   Topology and its Applications 302 (2021), 107833,
   https://doi.org/10.1016/j.topol.2021.107833 and TBE-OP-1100 and TBE-OP-1895.
+  The negative answer also appears to follow from their σ-compact example together
+  with a theorem of Baturov (1987) equating the Lindelöf number and the extent of
+  subspaces of Cₚ(X) for Lindelöf Σ-spaces X. That deduction was not checked against
+  the original papers. The proof here is direct.

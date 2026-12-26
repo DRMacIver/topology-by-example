@@ -19,6 +19,7 @@ continuum. The order of the continuum suffices even when it is singular.
 
 With the fibre dichotomy in CantorMatching, this colouring forces certain
 closed sets of parameters to be covered by countably many coordinate fibres.
+The recursion is set up as in Deklan Webster's MixedLines.
 
 This file was written by Codex (OpenAI's GPT-6 model) working under the direction
 of Evgenii Pavlov.
