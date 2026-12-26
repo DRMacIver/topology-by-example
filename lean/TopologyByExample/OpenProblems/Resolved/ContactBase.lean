@@ -25,9 +25,9 @@ open Set Filter Topology
 namespace TopologyByExample.OpenProblems.Resolved.ContactRigid
 
 /-- Closures of any two nonempty open sets have infinitely many common points. -/
-@[expose] public def Contact (X : Type) [TopologicalSpace X] : Prop :=
+@[expose] public def Contact (X : Type) [TopologicalSpace X] (D : Set X) : Prop :=
   ∀ U V : Set X, IsOpen U → IsOpen V → U.Nonempty → V.Nonempty →
-    (closure U ∩ closure V).Infinite
+    (D ∩ (closure U ∩ closure V)).Infinite
 
 variable {X G : Type} [Group G] [MulAction G X]
 
@@ -52,7 +52,7 @@ variable {X G : Type} [Group G] [MulAction G X]
     obtain ⟨s, hs⟩ := h U hu x hxu
     exact ⟨s, hs.trans (subset_sUnion_of_mem hu)⟩
 
-variable {c : X → Color}
+variable {c : X → Color} {D : Set X}
 
 public theorem coarse_open {U : Set X} :
     @IsOpen X (coarse G c) U ↔ ∀ x ∈ U, ∃ t : Finset G, box c x t ⊆ U :=
@@ -74,26 +74,22 @@ public theorem coarse_shift (c : X → Color) (g : G) :
   simpa only [mul_smul] using hy (a * g) (Finset.mem_image_of_mem _ ha)
 
 /-- Prescribe the colour at a single point. -/
-public theorem Rich.color (r : Rich G c) (i : Color) : ∃ x, c x = i := by
-  obtain ⟨x, _, hx⟩ := r {1} (fun _ ↦ i) ∅ finite_empty
+public theorem Rich.color (r : Rich G c D) (i : Color) : ∃ x, c x = i := by
+  obtain ⟨x, _, _, hx⟩ := r {1} (fun _ ↦ i) ∅ finite_empty
   exact ⟨x, by simpa using hx 1 (Finset.mem_singleton_self _)⟩
 
-public theorem coarse_t2 (r : Rich G c)
-    (trans : ∀ x y u v : X, x ≠ y → u ≠ v → ∃ g : G, g • x = u ∧ g • y = v) :
+public theorem coarse_t2 (sep : Separates G c) :
     @T2Space X (coarse G c) := by
-  obtain ⟨u, hu⟩ := r.color (0, 0)
-  obtain ⟨v, hv⟩ := r.color (1, 0)
-  have huv : u ≠ v := by rintro rfl; simp [hu] at hv
   refine @T2Space.mk X (coarse G c) fun x y hxy ↦ ?_
-  obtain ⟨g, hx, hy⟩ := trans x y u v hxy huv
+  obtain ⟨g, hu, hv⟩ := sep x y hxy
   refine ⟨_, _, open_box c x {g}, open_box c y {g}, fun _ _ _ ↦ rfl,
     fun _ _ _ ↦ rfl, Set.disjoint_left.mpr fun z hz hw ↦ ?_⟩
   have h := hz g (Finset.mem_singleton_self g)
   have h' := hw g (Finset.mem_singleton_self g)
-  simp [hx, hy, hu, hv] at h h'
+  simp [hu, hv] at h h'
   simp [h] at h'
 
-private theorem star (r : Rich G c) {x y : X} {t : Finset G}
+private theorem star (r : Rich G c D) {x y : X} {t : Finset G}
     (h : ∀ g ∈ t, (c (g • y)).1 = 2) :
     y ∈ @closure X (coarse G c) (box c x t) := by
   classical
@@ -101,21 +97,21 @@ private theorem star (r : Rich G c) {x y : X} {t : Finset G}
   intro U hu hy
   obtain ⟨s, hs⟩ := coarse_open.mp hu y hy
   let f (g : G) := if g ∈ t then c (g • x) else c (g • y)
-  obtain ⟨z, _, hz⟩ := r (s ∪ t) f ∅ finite_empty
+  obtain ⟨z, _, _, hz⟩ := r (s ∪ t) f ∅ finite_empty
   refine ⟨z, hs fun g hg hn ↦ ?_, fun g hg _ ↦ ?_⟩
   · have hgt : g ∉ t := fun ht ↦ hn (h g ht)
     rw [hz g (Finset.mem_union_left _ hg), show f g = _ from ite_eq_right hgt]
   · rw [hz g (Finset.mem_union_right _ hg), show f g = _ from ite_eq_left hg]
 
-public theorem coarse_contact (r : Rich G c) : @Contact X (coarse G c) := by
+public theorem coarse_contact (r : Rich G c D) : @Contact X (coarse G c) D := by
   classical
   rintro U V hu hv ⟨x, hx⟩ ⟨y, hy⟩ hfin
   obtain ⟨s, hs⟩ := coarse_open.mp hu x hx
   obtain ⟨t, ht⟩ := coarse_open.mp hv y hy
-  obtain ⟨z, hz, he⟩ := r (s ∪ t) (fun _ ↦ (2, 0)) _ hfin
+  obtain ⟨z, hzD, hz, he⟩ := r (s ∪ t) (fun _ ↦ (2, 0)) _ hfin
   let := coarse G c
   apply hz
-  exact ⟨closure_mono hs (star r fun g hg ↦
+  exact ⟨hzD, closure_mono hs (star r fun g hg ↦
     congrArg Prod.fst (he g (Finset.mem_union_left _ hg))),
     closure_mono ht (star r fun g hg ↦
       congrArg Prod.fst (he g (Finset.mem_union_right _ hg)))⟩

@@ -50,7 +50,7 @@ private theorem discrete_test [TopologicalSpace X] {K U : Set X} (hk : IsCompact
       continuous_induced_dom
   exact ⟨continuous_of_discreteTopology, continuous_of_discreteTopology⟩
 
-private theorem tests [Countable G] {c : X → Color} (r : Rich G c) (x₀ : X) :
+private theorem tests [Countable G] {D : Set X} {c : X → Color} (r : Rich G c D) (x₀ : X) :
     ∃ S : Set X,
       (∀ U ∈ @nhds X (coarse G c) x₀, (S \ U).Finite) ∧
       (∀ g : G, (S \ {x | (c (g • x)).2 = 0}).Finite) ∧
@@ -63,7 +63,7 @@ private theorem tests [Countable G] {c : X → Color} (r : Rich G c) (x₀ : X) 
       ∀ h : G, i h < i g → (c (h • y)).1 = (c (h • x₀)).1 ∧ (c (h • y)).2 = 0 := by
     let f (h : G) : Color :=
       ((c (h • x₀)).1, if h = g ∧ g ≠ 1 then 2 else 0)
-    obtain ⟨y, _, hy⟩ := r (insert 1 (small (i g)).toFinset) f ∅ finite_empty
+    obtain ⟨y, _, _, hy⟩ := r (insert 1 (small (i g)).toFinset) f ∅ finite_empty
     refine ⟨y, ?_, ?_, fun h hh ↦ ?_⟩
     · have he := congrArg Prod.snd (hy 1 (Finset.mem_insert_self _ _))
       by_cases hg : g = 1
@@ -91,19 +91,18 @@ private theorem tests [Countable G] {c : X → Color} (r : Rich G c) (x₀ : X) 
   · rintro _ ⟨g, rfl⟩
     exact (hy g).1
 
-/-- A realisation whose compact-open topology on homeomorphisms is discrete. -/
-public theorem marked_action (G X : Type) [Group G] [Countable G] [Countable X] [Infinite X]
-    [MulAction G X]
-    (trans : ∀ x y u v : X, x ≠ y → u ≠ v → ∃ g : G, g • x = u ∧ g • y = v)
-    (fin : ∀ g : G, g ≠ 1 → {x : X | g • x = x}.Finite) :
+/-- Retain a sequence detecting all nonidentity elements in the compact-open topology. -/
+public theorem marked_on [Countable G] [Countable X] [Infinite X] {D : Set X} (hd : D.Infinite)
+    (trans : ∀ x y : X, ∃ g : G, g • x = y)
+    (fin : ∀ g : G, g ≠ 1 → {x ∈ D | g • x = x}.Finite) :
     ∃ (_ : TopologicalSpace X), T2Space X ∧ PreconnectedSpace X ∧
       (∀ g : G, Continuous (fun x : X ↦ g • x)) ∧
       (∀ e : X ≃ₜ X, ∃ g : G, ∀ x, e x = g • x) ∧
       CompactOpenHomeoGroup X := by
-  obtain ⟨c, r⟩ := rich_exists G X fin
+  obtain ⟨c, r, sep⟩ := rich_exists G X hd trans fin
   obtain ⟨x, hx⟩ := r.color (0, 0)
   obtain ⟨S, conv, avoid, hs, ht⟩ := tests r x
-  obtain ⟨t, ht2, hp, hc, he, hk, hu, _⟩ := decorated r trans fin x S conv avoid
+  obtain ⟨t, ht2, hp, hc, he, _, hk, hu, _⟩ := decorated r sep trans fin x S conv avoid
   refine ⟨t, ht2, hp, hc, he, discrete_test hk hu ?_ ?_⟩
   · rintro y (rfl | hy)
     · change (c y).2 ≠ 2
@@ -120,5 +119,17 @@ public theorem marked_action (G X : Type) [Group G] [Countable G] [Countable X] 
   have hn : (c (e y)).2 ≠ 2 := hm (.inr hy)
   rw [hg] at hn
   exact (hn h2).elim
+
+/-- A realisation whose compact-open topology on homeomorphisms is discrete. -/
+public theorem marked_action (G X : Type) [Group G] [Countable G] [Countable X] [Infinite X]
+    [MulAction G X]
+    (trans : ∀ x y u v : X, x ≠ y → u ≠ v → ∃ g : G, g • x = u ∧ g • y = v)
+    (fin : ∀ g : G, g ≠ 1 → {x : X | g • x = x}.Finite) :
+    ∃ (_ : TopologicalSpace X), T2Space X ∧ PreconnectedSpace X ∧
+      (∀ g : G, Continuous (fun x : X ↦ g • x)) ∧
+      (∀ e : X ≃ₜ X, ∃ g : G, ∀ x, e x = g • x) ∧
+      CompactOpenHomeoGroup X := by
+  have h := of_two trans
+  exact marked_on infinite_univ h fun g hg ↦ (fin g hg).subset fun _ hx ↦ hx.2
 
 end TopologyByExample.OpenProblems.Resolved.ContactRigid

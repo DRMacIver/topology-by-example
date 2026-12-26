@@ -129,14 +129,24 @@ private theorem closed_agreement [T2Space X] (hits : ThinTopology.Hits F)
     hcl _ (continuous_def.mp hc V (ThinTopology.isOpen F hv)) hfy
   exact Set.disjoint_left.mp hd (hsub hzs) hz
 
-/-- The double closures still meet after the refinement. -/
-public theorem connected_refinement (h : Contact X) (hits : ThinTopology.Hits F) :
+/-- The double closures still meet D after the refinement. -/
+public theorem contact_refinement {D : Set X} (h : Contact X D) (hits : ThinTopology.Hits F) :
+    @Contact X (ThinTopology.topology F) D := by
+  rintro U V hu hv ⟨x, hx⟩ ⟨y, hy⟩
+  obtain ⟨A, S, ha, hxa, hs, _, hi⟩ := (ThinTopology.isOpen_iff F).mp hu x hx
+  obtain ⟨B, T, hb, hyb, ht, _, hj⟩ := (ThinTopology.isOpen_iff F).mp hv y hy
+  have hmeet := h A B ha hb ⟨x, hxa⟩ ⟨y, hyb⟩
+  rw [← ThinTopology.closure_eq F hits ha hs, ← ThinTopology.closure_eq F hits hb ht] at hmeet
+  let := ThinTopology.topology F
+  exact hmeet.mono (inter_subset_inter Subset.rfl
+    (inter_subset_inter (closure_mono hi) (closure_mono hj)))
+
+public theorem connected_refinement {D : Set X} (h : Contact X D) (hits : ThinTopology.Hits F) :
     @PreconnectedSpace X (ThinTopology.topology F) := by
   rw [@preconnectedSpace_iff_univ X (ThinTopology.topology F)]
   rintro U V hu hv hc ⟨x, _, hx⟩ ⟨y, _, hy⟩
-  have k := (ThinTopology.touch_iff F hits x y).mp
-    (fun A B ha hb hxa hyb ↦ (h A B ha hb ⟨x, hxa⟩ ⟨y, hyb⟩).nonempty)
-  obtain ⟨z, hz, hw⟩ := k U V hu hv hx hy
+  obtain ⟨z, _, hz, hw⟩ :=
+    (contact_refinement h hits U V hu hv ⟨x, hx⟩ ⟨y, hy⟩).nonempty
   let := ThinTopology.topology F
   rcases hc (mem_univ z) with hzu | hzv
   · obtain ⟨a, ha⟩ := mem_closure_iff.mp hw U hu hzu
@@ -158,8 +168,8 @@ private def shiftHomeo (a : G)
 selected ultrafilter is recognisable from the topology, and agreement on an open
 piece determines the group element. -/
 public theorem rigidity [Countable X] [Nonempty X] [T2Space X]
-    (contact : Contact X)
-    (fin : ∀ g : G, g ≠ 1 → {x : X | g • x = x}.Finite)
+    {D : Set X} (contact : Contact X D)
+    (fin : ∀ g : G, g ≠ 1 → {x ∈ D | g • x = x}.Finite)
     (hc : ∀ g : G, Continuous (fun x : X ↦ g • x))
     (free : ThinTopology.Free F) (hits : ThinTopology.Hits F)
     (lim : ∀ q ∈ F, ∃ x, (q : Filter X) ≤ 𝓝 x)
@@ -169,6 +179,7 @@ public theorem rigidity [Countable X] [Nonempty X] [T2Space X]
     (cat : ∀ S ∈ p, IsClosed S → (interior S).Nonempty)
     {A : Set X} (ha : A ∈ p) (iso : ∀ q ∈ F, A ∈ q → q = p)
     (orbit : ∀ q ∈ F, ∀ B ∈ q, (∀ r ∈ F, B ∈ r → r = q) →
+      (∃ f : X → X, q = p.map f) →
       ∃ g : G, q = p.map (fun x ↦ g • x))
     (e : @Homeomorph X X (ThinTopology.topology F) (ThinTopology.topology F)) :
     ∃ g : G, ∀ x, e x = g • x := by
@@ -184,7 +195,7 @@ public theorem rigidity [Countable X] [Nonempty X] [T2Space X]
       (ThinTopology.topology F) (ThinTopology.topology F) d e
     obtain ⟨hk, hi⟩ := isolated_image free lim hp ha iso k
     obtain ⟨b, hb⟩ := orbit _ hk (k '' A)
-      (Ultrafilter.mem_map.mpr (mem_of_superset ha (subset_preimage_image k A))) hi
+      (Ultrafilter.mem_map.mpr (mem_of_superset ha (subset_preimage_image k A))) hi ⟨k, rfl⟩
     let g := b * a⁻¹
     let W := (fun y : X ↦ a • y) ⁻¹' E g
     have hw : IsClosed W := (closed g).preimage (hc a)
@@ -218,7 +229,8 @@ public theorem rigidity [Countable X] [Nonempty X] [T2Space X]
     have hf := fin (g⁻¹ * b) (fun he ↦ h (inv_mul_eq_one.mp he).symm)
     apply contact _ _ isOpen_interior isOpen_interior hb hg
     apply hf.subset
-    rintro y ⟨hy, hz⟩
+    rintro y ⟨hyD, hy, hz⟩
+    refine ⟨hyD, ?_⟩
     have h1 : e y = b • y := closure_minimal interior_subset (closed b) hy
     have h2 : e y = g • y := closure_minimal interior_subset (closed g) hz
     change (g⁻¹ * b) • y = y
