@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.ChainCondition
+public import TopologyByExample.Forcing.Boolean.Lift
 public import TopologyByExample.Forcing.Boolean.Reading.NameReading
 public import TopologyByExample.Forcing.FormulaMeta.HTheta
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
@@ -14,7 +15,7 @@ public import TopologyByExample.Forcing.Layer028
 /-!
 # Product-ccc dichotomy
 
-Native, zero-`Tools/` API built on `NameReading.lean`, `HasCCC.of_relation`,
+Uses the common ground order lift, `NameReading.lean`, `HasCCC.of_relation`,
 and `FormulaMeta.u_hasCCCRel`:
 
 - `b3ProdPoset_le_iff` and `b3ProdPoset_ccc_symm`.
@@ -34,14 +35,6 @@ namespace TopologyByExample.Forcing.Boolean.Reading
 
 open TransitiveModel FormulaMeta
 open TreePoset (ctbl ctbl_mem mem_ctbl)
-
-/-- Lift a forcing poset into any transitive supermodel `W ⊇ M`. -/
-def posetLift {M W : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel W]
-    (Q : ForcingPoset M) (hMW : M ⊆ W) : ForcingPoset W where
-  P := Q.P; le := Q.le; one := Q.one
-  P_mem := hMW Q.P_mem; le_mem := hMW Q.le_mem; one_mem := hMW Q.one_mem
-  one_mem_P := Q.one_mem_P; le_subset := Q.le_subset
-  le_refl := Q.le_refl; le_trans := Q.le_trans; le_one := Q.le_one
 
 /-- Exact unfolding of the ordering relation on `b3ProdPoset P Q`. -/
 theorem b3ProdPoset_le_iff {M : Set ZFSet.{u}} [TransitiveModel M]
@@ -185,7 +178,7 @@ theorem possible_of_ccc {M : CTM.{u}} {P : ForcingPoset M.carrier}
 theorem b3ProdPoset_ccc_of_all_generic {M : CTM.{u}} {P Q : ForcingPoset M.carrier}
     (hP : HasCCC M.carrier P)
     (hall : ∀ G, ∀ hG : IsGeneric P G,
-      HasCCC (M.extend P hG).carrier (posetLift Q (subset_genericExtension P hG.one_mem))) :
+      HasCCC (M.extend P hG).carrier (Q.lift (subset_genericExtension P hG.one_mem))) :
     HasCCC M.carrier (b3ProdPoset P Q) := by
   intro A hA hanti
   have hT := TransitiveModel.trans (M := M.carrier)
@@ -206,7 +199,7 @@ theorem b3ProdPoset_ccc_of_all_generic {M : CTM.{u}} {P Q : ForcingPoset M.carri
           (Delta0Pred.pair_mem_const TransitiveModel.trans TransitiveModel.nonempty
             (hMW hA) 0 1)).toDefinable.of_iff fun _ _ ↦ by
               simp only [envCons_zero, envCons_succ]) (hMW Q.P_mem)
-      have hAG_anti : (posetLift Q hMW).IsAntichain AG :=
+      have hAG_anti : (Q.lift hMW).IsAntichain AG :=
         ⟨ZFSet.sep_subset, fun _ hq₁ _ hq₂ hne ⟨r, hr, h1, h2⟩ ↦ by
         obtain ⟨hq₁Q, a₁, ha₁, ha₁A⟩ := ZFSet.mem_sep.mp hq₁
         obtain ⟨hq₂Q, a₂, ha₂, ha₂A⟩ := ZFSet.mem_sep.mp hq₂
@@ -288,9 +281,9 @@ theorem b3ProdPoset_ccc_of_all_generic {M : CTM.{u}} {P Q : ForcingPoset M.carri
 theorem exists_cond_forcing_not_ccc {M : CTM.{u}} {P Q : ForcingPoset M.carrier}
     (hP : HasCCC M.carrier P) (hnot : ¬ HasCCC M.carrier (b3ProdPoset P Q)) :
     ∃ B ∈ P.P, ∀ G, ∀ hG : IsGeneric P G, B ∈ G →
-      ¬ HasCCC (M.extend P hG).carrier (posetLift Q (subset_genericExtension P hG.one_mem)) := by
+      ¬ HasCCC (M.extend P hG).carrier (Q.lift (subset_genericExtension P hG.one_mem)) := by
   have ⟨G, hG, hbad⟩ : ∃ G, ∃ hG : IsGeneric P G,
-      ¬ HasCCC (M.extend P hG).carrier (posetLift Q (subset_genericExtension P hG.one_mem)) := by
+      ¬ HasCCC (M.extend P hG).carrier (Q.lift (subset_genericExtension P hG.one_mem)) := by
     by_contra! hall; exact hnot (b3ProdPoset_ccc_of_all_generic hP hall)
   let ρ : ℕ → ZFSet.{u} := fun i ↦ if i = 0 then check P.one Q.P else check P.one Q.le
   have hv (i) : ρ i ∈ M.carrier := by
@@ -299,11 +292,11 @@ theorem exists_cond_forcing_not_ccc {M : CTM.{u}} {P Q : ForcingPoset M.carrier}
   obtain ⟨φ, hφ⟩ := FormulaMeta.u_hasCCCRel.{u}
   have hr {H} (hH : IsGeneric P H) :
       Realize (genericExtension M.carrier P.P H) φ (val H ∘ ρ) ↔
-        HasCCC (M.extend P hH).carrier (posetLift Q (subset_genericExtension P hH.one_mem)) := by
+        HasCCC (M.extend P hH).carrier (Q.lift (subset_genericExtension P hH.one_mem)) := by
     let := transitiveModel_genericExtension hH
     refine (hφ (M.extend P hH).carrier _ fun i ↦ ⟨_, hv i, hn i, rfl⟩).trans ?_
     simp only [ρ, ite_true, Nat.one_ne_zero, ite_false, val_check hH.one_mem]
-    exact FormulaMeta.hasCCCRel_iff_hasCCC (posetLift Q (subset_genericExtension P hH.one_mem))
+    exact FormulaMeta.hasCCCRel_iff_hasCCC (Q.lift (subset_genericExtension P hH.one_mem))
   obtain ⟨B, hBG, hBforce⟩ := (truth_lemma hG (ZFFormula.not φ) hv hn).mp (mt (hr hG).mp hbad)
   exact ⟨B, hG.subset hBG, fun H hH hBH hccc ↦
     ((truth_lemma hH (ZFFormula.not φ) hv hn).mpr ⟨B, hBH, hBforce⟩) ((hr hH).mpr hccc)⟩
@@ -312,7 +305,7 @@ theorem exists_cond_forcing_not_ccc {M : CTM.{u}} {P Q : ForcingPoset M.carrier}
 theorem exists_cond_forcing_not_ccc_of_prod {M : CTM.{u}} {P Q : ForcingPoset M.carrier}
     (hQ : HasCCC M.carrier Q) (hnot : ¬ HasCCC M.carrier (b3ProdPoset P Q)) :
     ∃ B ∈ Q.P, ∀ G, ∀ hG : IsGeneric Q G, B ∈ G →
-      ¬ HasCCC (M.extend Q hG).carrier (posetLift P (subset_genericExtension Q hG.one_mem)) :=
+      ¬ HasCCC (M.extend Q hG).carrier (P.lift (subset_genericExtension Q hG.one_mem)) :=
   exists_cond_forcing_not_ccc hQ (mt b3ProdPoset_ccc_symm hnot)
 
 end TopologyByExample.Forcing.Boolean.Reading

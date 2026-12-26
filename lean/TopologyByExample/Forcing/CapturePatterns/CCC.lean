@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CapturePatterns.Antichains
-public import TopologyByExample.Forcing.CoherentTree.Twist
+public import TopologyByExample.Forcing.Boolean.Lift
 
 /-!
 # The countable chain condition for the pattern posets

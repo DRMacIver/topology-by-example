@@ -7,6 +7,7 @@ module
 
 
 public import TopologyByExample.Forcing.Boolean.Choice
+public import TopologyByExample.Forcing.Boolean.Preservation
 public import TopologyByExample.Forcing.Boolean.Quotient.Quantifiers
 public import TopologyByExample.Forcing.Boolean.Reading.NiceName
 public import TopologyByExample.Forcing.Boolean.SetOrder

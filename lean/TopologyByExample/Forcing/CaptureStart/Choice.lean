@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Reading.ProdCCC
 public import TopologyByExample.Forcing.CaptureStart.Positive
-public import TopologyByExample.Forcing.CoherentTree.Twist
 
 /-!
 # Choosing between a tree forcing and a positive Borel cone
