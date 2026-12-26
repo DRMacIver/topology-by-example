@@ -3,72 +3,55 @@
 # CN (cof(N) = aleph_1) is declared in values-perfect-normality.yaml; LC, LP and UL in notes/forcing/universe-principles.yaml.
 rules:
 - rule: DS => Fp
-  kind: paper
-  checked: true
+  kind: lean
   source: normality.md section 2, Theorem 3
 - rule: Fp => F
-  kind: paper
-  checked: true
+  kind: lean
   source: normality.md section 2
 - rule: Fp => Hp
-  kind: paper
-  checked: true
+  kind: lean
   source: normality.md section 3, Corollary 2 (uses Gruenhage-Koszmider, Fund. Math. 149 (1996) 275-285, Main Result (a))
 - rule: UL => ~F
-  kind: paper
-  checked: true
+  kind: lean
   source: normality.md section 5
 - rule: ~O => LC
-  kind: paper
-  checked: true
+  kind: lean
   source: normality.md sections 5 and 7 (layer of Theorem E)
 - rule: CN => LC
-  kind: paper
-  checked: true
+  kind: lean
   source: normality.md section 7, Theorem 13; Kunen and van Mill, Fund. Math. 147 (1995), Theorem 1.2
 - rule: LC, UL => ~Hp
-  kind: paper
-  checked: true
+  kind: lean
   source: normality.md section 7, Theorem 12 (i)
 - rule: LC, ~E, Hu => ~Hp
-  kind: paper
-  checked: true
+  kind: lean
   source: normality.md section 7, Theorem 12 (ii)
 - rule: CN, ~E => ~Hp
-  kind: paper
-  checked: true
+  kind: lean
   source: normality.md section 7, Theorem 13
 - rule: LC => ~Co
-  kind: paper
-  checked: true
+  kind: lean
   source: normality.md section 8
 - rule: LC => ~L
-  kind: paper
-  checked: true
+  kind: lean
   source: normality.md section 8
 - rule: BN => CN
-  kind: paper
-  checked: true
+  kind: lean
   source: normality.md section 8 (standard)
 - rule: CN => ~Me
-  kind: paper
-  checked: true
+  kind: lean
   source: normality.md section 8 (Cichon diagram, d <= cof(N))
 - rule: ~Hp => UC
-  kind: paper
-  checked: true
+  kind: lean
   source: normality-2.md section 2, Theorem 4 (i)
 - rule: UL => UC
-  kind: paper
-  checked: true
+  kind: lean
   source: normality-2.md section 2, Theorem 4 (ii)
 - rule: ~E => UC
-  kind: paper
-  checked: true
+  kind: lean
   source: normality-2.md section 2, Theorem 4 (iii)
 - rule: WS => ~UC
-  kind: paper
-  checked: true
+  kind: lean
   source: normality-2.md section 2, Theorem 4 (iv)
 - rule: LP => LC
   kind: lean
@@ -80,16 +63,13 @@ rules:
   kind: lean
   source: ConeSpaces.StrongLindelofCones.exists_corsonCompactum
 - rule: ~O => LP
-  kind: paper
-  checked: true
+  kind: lean
   source: normality.md sections 5 and 8 (selections in the proof of Theorem E; normality-check-4.md section 6.2)
 - rule: CN => LP
-  kind: paper
-  checked: true
+  kind: lean
   source: 'normality.md sections 7 and 8, Theorem 13 (Lean: NullCofinalityAlephOne.slalomProperty, SlalomProperty.strongLindelofCones)'
 - rule: CN => ~M
-  kind: paper
-  checked: true
+  kind: lean
   source: normality.md section 8 (Cichon diagram, non(M) <= cof(N))
 # Theorem S of normality-check-8.md, confirmed with repairs in normality-check-9.md.
 recorded:

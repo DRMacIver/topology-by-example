@@ -3,25 +3,25 @@
 # reader has confirmed the proof ([2R] in the note). Leads are left out.
 # This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
 rules:
-- {rule: '~Hu => ~Al', kind: paper, checked: true, source: 'section 4.3 (b = aleph1 gives an unbounded tower)'}
-- {rule: '~Me => ~Mp', kind: paper, checked: true, source: 'section 3.1 (d <= r; Szewczak-Tsaban, arXiv 1603.03361, read)'}
-- {rule: '~Me => ~MG', kind: paper, checked: true, source: 'section 2.3'}
-- {rule: '~Me => ~MB', kind: paper, checked: true, source: 'section 2.6'}
-- {rule: 'Mp => ~Al', kind: paper, checked: true, source: 'section 4.8'}
+- {rule: '~Hu => ~Al', kind: lean, source: 'section 4.3 (b = aleph1 gives an unbounded tower)'}
+- {rule: '~Me => ~Mp', kind: lean, source: 'section 3.1 (d <= r; Szewczak-Tsaban, arXiv 1603.03361, read)'}
+- {rule: '~Me => ~MG', kind: lean, source: 'section 2.3'}
+- {rule: '~Me => ~MB', kind: lean, source: 'section 2.6'}
+- {rule: 'Mp => ~Al', kind: lean, source: 'section 4.8'}
 - {rule: 'SH, Hu => Al', kind: lean, source: 'one_of_two_of_smallHitting; section 4.6'}
-- {rule: 'SH => D', kind: paper, checked: true, source: 'section 2.12'}
-- {rule: 'BN => SH', kind: paper, checked: true, source: 'section 2.12'}
-- {rule: 'BN => MR', kind: paper, checked: true, source: 'section 2.1'}
-- {rule: 'MR => ~Hu', kind: paper, checked: true, source: 'section 2.1'}
-- {rule: 'MR => ~R', kind: paper, checked: true, source: 'section 2.1'}
-- {rule: 'C => MG', kind: paper, checked: true, source: 'section 2.11 (t <= h <= g)'}
+- {rule: 'SH => D', kind: lean, source: 'section 2.12'}
+- {rule: 'BN => SH', kind: lean, source: 'section 2.12'}
+- {rule: 'BN => MR', kind: lean, source: 'section 2.1'}
+- {rule: 'MR => ~Hu', kind: lean, source: 'section 2.1'}
+- {rule: 'MR => ~R', kind: lean, source: 'section 2.1'}
+- {rule: 'C => MG', kind: lean, source: 'section 2.11 (t <= h <= g)'}
 - {rule: 'MR, MG, MB => Mp', kind: lean, source: 'menger_product_of_miller'}
-- {rule: 'MR, MG => C2', kind: paper, checked: true, source: 'section 2.5'}
-- {rule: '~D, C2 => ~Al', kind: paper, checked: true, source: 'section 4.5 (s >= b)'}
-- {rule: 'Hu, C2 => ~Mp', kind: paper, checked: true, source: 'sections 3.1, 5 (b = d = c <= r)'}
-- {rule: 'R, C2 => ~Mp', kind: paper, checked: true, source: 'sections 3.1, 5 (cov(M) = d = c <= r)'}
-- {rule: 'Mp, C2 => MR', kind: paper, checked: true, source: 'sections 3.1, 5 (r = c >= d otherwise)'}
-- {rule: 'Co, C2 => ~MB', kind: paper, checked: true, source: 'section 2.7 (cov(N) > aleph1)'}
+- {rule: 'MR, MG => C2', kind: lean, source: 'section 2.5'}
+- {rule: '~D, C2 => ~Al', kind: lean, source: 'section 4.5 (s >= b)'}
+- {rule: 'Hu, C2 => ~Mp', kind: lean, source: 'sections 3.1, 5 (b = d = c <= r)'}
+- {rule: 'R, C2 => ~Mp', kind: lean, source: 'sections 3.1, 5 (cov(M) = d = c <= r)'}
+- {rule: 'Mp, C2 => MR', kind: lean, source: 'sections 3.1, 5 (r = c >= d otherwise)'}
+- {rule: 'Co, C2 => ~MB', kind: lean, source: 'section 2.7 (cov(N) > aleph1)'}
 recorded:
 - {property: Mp, holds: ['13', '13a'], kind: lean, source: 'menger_product_of_miller, millerPrinciplesIn_miller'}
 - {property: Mp, fails: ['1', '5a', '2', '5b', '3', '4', '8', '12', '6', '6b', '7a', '7b', '9', '9a', '9b', '9c', '9d', '9e', '10', '11', '11a', 'A', 'A1', 'B', 'B1'], kind: paper, checked: true, source: 'section 1 with 3.1'}

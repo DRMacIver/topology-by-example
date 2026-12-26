@@ -1,10 +1,12 @@
 # Every ledger entry with a one-sided or two-sided consistency result and no ZFC decision,
 # sorted into classes. Read with notes/forcing/universe-properties.md; checked by
-# tools/universe_properties.py. Numbers abbreviate TBE-OP identifiers.
+# `python -m topology_by_example.universes check`. Numbers abbreviate TBE-OP identifiers.
+# field: for an exact property, its field in TopologyByExample.Forcing.UniverseProfile.
 classes:
 - id: dyadic-beta-nat
   code: BN
   tier: exact
+  field: ch
   statement: 'Every nonmetrizable dyadic compactum contains a copy of βℕ.'
   reduction: 'CH'
   equivalent: >-
@@ -15,6 +17,7 @@ classes:
 - id: extremally-disconnected-ccc
   code: X
   tier: exact
+  field: largePower
   statement: 'Every extremally disconnected closed subspace of a separable compact Hausdorff space is ccc.'
   reduction: '2^ℵ₁ > 𝔠'
   negation: >-
@@ -24,6 +27,7 @@ classes:
 - id: dyadic-metrizable
   code: D
   tier: exact
+  field: smallSplitting
   statement: 'Every sequentially compact dyadic compactum is metrizable.'
   reduction: '𝔰 = ℵ₁'
   negation: >-
@@ -31,6 +35,7 @@ classes:
 - id: small-normal-compact
   code: C
   tier: exact
+  field: largeTower
   statement: 'Every countably compact, separable, first countable, locally compact, normal Hausdorff space of size at most ℵ₁ is compact.'
   reduction: '𝔱 > ℵ₁'
   negation: >-
@@ -38,11 +43,13 @@ classes:
 - id: small-lindelof-hurewicz
   code: Hu
   tier: exact
+  field: largeBounding
   statement: 'Every Lindelöf space of size at most ℵ₁ is Hurewicz.'
   reduction: '𝔟 > ℵ₁'
 - id: small-lindelof-menger
   code: Me
   tier: exact
+  field: largeDominating
   statement: 'Every Lindelöf space of size at most ℵ₁ is Menger.'
   reduction: '𝔡 > ℵ₁'
   negation: >-
@@ -50,21 +57,25 @@ classes:
 - id: small-lindelof-rothberger
   code: R
   tier: exact
+  field: largeCovering
   statement: 'Every Lindelöf space of size at most ℵ₁ is Rothberger.'
   reduction: 'cov(M) > ℵ₁'
 - id: small-crowded-meagre
   code: M
   tier: exact
+  field: largeUniformity
   statement: 'Every crowded separable metrizable space of size at most ℵ₁ is meagre in itself.'
   reduction: 'non(M) > ℵ₁'
 - id: small-normal-extent
   code: E
   tier: exact
+  field: noQSet
   statement: 'Every separable, first countable, locally compact, normal Hausdorff space of size at most ℵ₁ has countable extent.'
   reduction: 'no uncountable Q-set'
 - id: rothberger-countable
   code: Z
   tier: exact
+  field: borel
   statement: 'Every metrizable Rothberger space is countable.'
   reduction: 'Borel''s conjecture'
   related: >-
@@ -73,6 +84,7 @@ classes:
 - id: corson-ccc-metrizable
   code: Co
   tier: exact
+  field: martin
   statement: 'Every ccc Corson compactum is metrizable.'
   reduction: 'every ccc poset of size at most ℵ₁ has precaliber ℵ₁, equivalently MA(ℵ₁)'
   negation: >-
@@ -82,6 +94,7 @@ classes:
 - id: ordered-separable
   code: O
   tier: exact
+  field: souslinHypothesis
   statement: 'Every linearly ordered ccc space is separable.'
   reduction: 'Souslin''s hypothesis'
   negation: >-
@@ -92,6 +105,7 @@ classes:
 - id: cofinite-path
   code: Pa
   tier: exact
+  field: closedPartition
   statement: 'Every uncountable space with the cofinite topology has a nonconstant path.'
   reduction: '[0,1] is a union of ℵ₁ disjoint nonempty closed sets'
 - id: perfect-compacta-separable
@@ -144,7 +158,7 @@ classes:
   negation: >-
     1343 4870
   related: >-
-    0405 0788 1341 1352 4815 5795 5796 5797 5805 5806 5807 7853 7879 8073 8693 9572 10163 10737
+    0405 0788 1341 1352 4815 5795 5796 5797 5805 5806 5807 8073 8693 9572 10163 10737
     10833
 - id: separable-completely-normal-tight
   code: J
@@ -239,7 +253,7 @@ classes:
   negation: >-
     1775 4523
   related: >-
-    0107 0289 0595 1008 1339 1701 3039 5003 7112 7214 7242 7258 7862 7876 8153 8159 8721
+    0107 0289 0595 1008 1701 3039 5003 7112 7214 7242 7258 7862 7876 8153 8159 8721
 - id: s-spaces
   tier: reserve
   statement: 'Every regular hereditarily separable space is Lindelöf.'
@@ -409,7 +423,7 @@ classes:
   related: >-
     0143 0258 0352 0356 0389 0396 0397 0518 0519 0525 0571 0576 0762 0915 0949 1010 1021 1266 1284
     1285 1733 1753 1758 1820 2134 2166 2174 2183 2194 2223 2225 2623 2633 2672 2946 3024 3395 3726
-    3736 3855 4058 4059 4062 4063 4245 4278 4292 4810 11191 11268 11290 11294 11298 11303 11342
+    3736 3855 4058 4059 4062 4063 4245 4278 4292 4810 11191 11268 11290 11294 11298 11303
     11366 11471
 - id: combinatorics
   tier: set-aside
@@ -422,10 +436,29 @@ classes:
     2992 2998 3015 3282 3374 3396 3397 3399 3400 3401 3403 3416 3578 3649 3669 3675 3729 3730 3844
     3845 4045 4252 4258 4620 4749 11265
 
+# Ledger entries which nobody has read for this classification, by the date on which they were
+# listed. `python -m topology_by_example.universes check` reports them. To classify an entry, move
+# its number to a class above. An entry merged into another by an equivalence belongs to the same
+# class as that one.
+unclassified:
+- date: 2026-12-26
+  entries: >-
+    0064 0183 0267 0395 0550 0566 0567 0577 0594 0655 0661 0693 0782 0812 0813 0818 0842 0859 0867
+    0988 1020 1096 1271 1291 1325 1400 1437 1523 1690 1725 1752 1754 1755 1783 1784 1856 1950 2068
+    2169 2192 2243 2244 2273 2301 2420 2443 2461 2563 2566 2575 2577 2587 2588 2602 2606 2609 2634
+    2695 2766 2822 2871 2971 2994 2999 3004 3005 3006 3007 3019 3025 3035 3047 3083 3084 3177 3198
+    3199 3211 3287 3305 3413 3414 3420 3428 3437 3448 3483 3484 3485 3537 3543 3544 3573 3612 3670
+    3672 3674 3681 3683 3699 3732 3754 3764 3766 3789 3814 3847 3859 3903 3929 4067 4073 4084 4096
+    4135 4186 4187 4274 4275 4371 4458 4459 4503 4556 4579 4580 4618 4619 4630 4724 4781 4782 4783
+    4784 4786 4787 4788 4830 4881 4886 5219 6657 6721 6722 6774 6911 7074 7083 7085 7167 7172 7173
+    7175 7181 7186 7190 7281 7284 7316 7389 7477 7485 7488 7503 7505 7508 7612 7614 7628 7644 7761
+    7918 8083 8183 8268 8942 9177 9178 9213 10095 10638 10749 10826 11194 11196 11199 11242 11243
+    11293 11309 11320 11345 11355 11381 11406 11408 11444 11462 11589 11672 11676
+
 # Rules used for the truth table. Lower-case hyphenated names are axioms of
 # forcing_discovery.py, short codes are the properties above, ~ negates.
-# Kind lean: the implication is proved in Lean. Kind ordinary: a published
-# result or an argument in the note.
+# Kind lean: the implication follows from the theorems named in universe-theorems.yaml. Kind
+# ordinary: a published result or an argument in the note.
 rules:
 - {rule: 'ch => ~L', kind: lean}
 - {rule: 'ch => ~Co', kind: lean}
@@ -434,11 +467,11 @@ rules:
 - {rule: 'D, ~BN => ~I', kind: lean}
 - {rule: 'BN => ~L', kind: lean}
 - {rule: 'martins-axiom-sigma-centred, ~ch => ~Pa', kind: lean}
-- {rule: 'dominating-number-aleph-one => ~Mp', kind: ordinary}
-- {rule: 'tower-number-continuum => ~Mp', kind: ordinary}
-- {rule: '~bounding-number-aleph-one, continuum-aleph-two => ~Mp', kind: ordinary}
-- {rule: '~meagre-covering-aleph-one, continuum-aleph-two => ~Mp', kind: ordinary}
-- {rule: '~Me => ~Mp', kind: ordinary}
+- {rule: 'dominating-number-aleph-one => ~Mp', kind: lean}
+- {rule: 'tower-number-continuum => ~Mp', kind: lean}
+- {rule: '~bounding-number-aleph-one, continuum-aleph-two => ~Mp', kind: lean}
+- {rule: '~meagre-covering-aleph-one, continuum-aleph-two => ~Mp', kind: lean}
+- {rule: '~Me => ~Mp', kind: lean}
 - {rule: 'ch => BN', kind: lean}
 - {rule: '~ch => ~BN', kind: lean}
 - {rule: 'continuum-power-aleph-one => ~X', kind: lean}
@@ -457,7 +490,7 @@ rules:
 - {rule: '~meagre-uniformity-aleph-one => M', kind: lean}
 - {rule: 'borel-conjecture => Z', kind: lean}
 - {rule: 'martins-axiom-aleph-one => Co', kind: lean}
-- {rule: '~martins-axiom-aleph-one => ~Co', kind: ordinary}
+- {rule: '~martins-axiom-aleph-one => ~Co', kind: lean}
 - {rule: 'binary-souslin-tree => ~O', kind: lean}
 - {rule: 'martins-axiom-aleph-one => O', kind: lean}
 - {rule: 'ch => Pa', kind: lean}
@@ -514,14 +547,14 @@ rules:
 - {rule: 'R => ~Z', kind: lean}
 - {rule: 'Z => Hu', kind: lean}
 - {rule: 'K => Hu', kind: lean}
-- {rule: 'Co => C', kind: ordinary}
-- {rule: 'Co => O', kind: ordinary}
-- {rule: 'Co => L', kind: ordinary}
-- {rule: 'Co => N', kind: ordinary}
-- {rule: 'Co => K', kind: ordinary}
-- {rule: 'L => O', kind: ordinary}
-- {rule: 'Pa => ~Me', kind: ordinary}
-- {rule: 'F => E', kind: ordinary}
+- {rule: 'Co => C', kind: lean}
+- {rule: 'Co => O', kind: lean}
+- {rule: 'Co => L', kind: lean}
+- {rule: 'Co => N', kind: lean}
+- {rule: 'Co => K', kind: lean}
+- {rule: 'L => O', kind: lean}
+- {rule: 'Pa => ~Me', kind: lean}
+- {rule: 'F => E', kind: lean}
 
 # Values read from the table in notes/forcing/topological-extremes.md (ordinary arguments there),
 # or, for N and Pa, from the source named.

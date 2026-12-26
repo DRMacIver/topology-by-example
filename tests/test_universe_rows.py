@@ -1,61 +1,107 @@
-"""Tests for the combinations of properties of ZFC universes."""
+"""Tests for the combinations of properties of ZFC universes (``topology_by_example.universes``)."""
 
-import importlib.util
+import csv
 import itertools
+import random
 import re
-import sys
-from pathlib import Path
+from collections import Counter
+from dataclasses import replace
 
 import pytest
+from pysat.solvers import Solver
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
-spec = importlib.util.spec_from_file_location("universe_rows", ROOT / "tools/universe_rows.py")
-tool = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(tool)
+from topology_by_example import REPO_ROOT
+from topology_by_example import universes as tool
+from topology_by_example.lean_index import parse_lean_file
+from topology_by_example.universes import Equation, Search, Tables, Universe, negate
 
-DATA = {
-    "classes": [
+LEAN = REPO_ROOT / "lean" / "TopologyByExample"
+
+TABLES = Tables(
+    classes=[
         {"code": "P", "tier": "exact"},
         {"code": "Q", "tier": "exact"},
         {"code": "S", "tier": "further"},
         {"tier": "uncoded"},
     ],
-    "rules": [
-        {"rule": "hypothesis => Q", "kind": "lean"},
+    principles=[{"code": "U"}, {"code": "W"}],
+    aliases={"hypothesis": "~P"},
+    bundles={"both": "U, W"},
+    theorems=[{"rule": "hypothesis => Q", "theorem": "first"}],
+    rules=[
+        {"rule": "~P => Q", "kind": "lean"},
         {"rule": "~S => ~Q", "kind": "ordinary"},
+        {"rule": "both => ~S", "kind": "paper"},
     ],
-    "recorded": [],
-}
-EXTRA = {
-    "principles": [{"code": "U"}, {"code": "W"}],
-    "aliases": {"hypothesis": "~P"},
-    "bundles": {"both": "U, W"},
-    "rules": [{"rule": "both => ~S", "kind": "paper"}],
-}
+)
+
+
+def special(**profiles):
+    """Models from one theorem each, given by their values of the exact properties."""
+    return {"special": [{"lean": f"Name.{name}", "values": values} for name, values in profiles.items()]}
 
 
 def holds(clause, point):
     return any(point[name] is value for name, value in clause)
 
 
+def allowed(universe):
+    """Every assignment obeying the clauses, by brute force."""
+    points = (dict(zip(universe.names, values, strict=True))
+              for values in itertools.product((False, True), repeat=len(universe.names)))
+    return [point for point in points if all(holds(clause, point) for clause in universe.clauses)]
+
+
+def restrictions(points, names):
+    return {tuple(point[name] for name in names) for point in points}
+
+
 @pytest.mark.parametrize("level, clauses", [("lean", 1), ("ordinary", 2), ("paper", 3)])
 def test_counts_agree_with_enumeration(level, clauses):
-    universe = tool.Universe(level, DATA, EXTRA)
+    universe = Universe(level, TABLES)
     assert len(universe.clauses) == clauses
-    points = [
-        point
-        for values in itertools.product((False, True), repeat=5)
-        for point in [dict(zip(universe.names, values, strict=True))]
-        if all(holds(clause, point) for clause in universe.clauses)
-    ]
+    points = allowed(universe)
     assert universe.count() == len(points)
-    assert universe.count(names=["P", "Q", "S"]) == len({(p["P"], p["Q"], p["S"]) for p in points})
-    assert universe.rows == [{"P": False, "Q": True}, {"P": True, "Q": False}, {"P": True, "Q": True}]
+    assert universe.count(names="PQS") == len(restrictions(points, "PQS"))
+    assert universe.count(names="PQ") == 3
+
+
+@pytest.mark.parametrize("seed", range(30))
+def test_solver_agrees_with_enumeration(seed):
+    """Random clauses in seven variables: each use of the solver and the counter against a full list."""
+    rng = random.Random(seed)
+
+    def pattern(size):
+        return ", ".join(rng.choice(("", "~")) + name for name in rng.sample("PQRSTUV", size))
+
+    universe = Universe("lean", Tables(
+        classes=[{"code": c, "tier": "exact" if c in "PQR" else "further"} for c in "PQRST"],
+        principles=[{"code": "U"}, {"code": "V"}],
+        theorems=[{"rule": f"{pattern(rng.randint(1, 2))} => {pattern(1)}"} for _ in range(rng.randint(3, 9))],
+    ))
+    points = allowed(universe)
+    names = universe.properties
+    assert universe.count() == len(points)
+    assert universe.count(names=names) == len(restrictions(points, names))
+    for name in "STUV":
+        both = [{p[:3] for p in restrictions(points, ["P", "Q", "R", name]) if p[3] is value} for value in (True, False)]
+        assert universe.undetermined(name) == len(both[0] & both[1])
+    for size in (0, 1, 3):
+        for found, number in tool.pattern_counts(universe, names, size).items():
+            inside = [p for p in points if all(p[name] is value for name, value in found)]
+            assert number == len(restrictions(inside, names))
+    for known in ({}, {"P": True}, {"Q": False, "U": True}, {"R": True, "S": False}):
+        inside = [p for p in points if p.items() >= known.items()]
+        assert universe.allows(known.items()) is bool(inside)
+        if inside:
+            assert universe.close(known) == dict(set.intersection(*(set(p.items()) for p in inside)))
+        else:
+            with pytest.raises(ValueError, match="contradict"):
+                universe.close(known)
 
 
 def test_closure_and_names():
-    universe = tool.Universe("paper", DATA, EXTRA)
+    universe = Universe("paper", TABLES)
     assert universe.close({"P": False, "U": True}) == {
         "P": False, "Q": True, "S": True, "U": True, "W": False,
     }
@@ -64,22 +110,59 @@ def test_closure_and_names():
     with pytest.raises(ValueError, match="unknown property"):
         universe.literals("nothing")
     assert tool.implication(frozenset({("P", False), ("Q", True)})) == "P => Q"
+    assert universe.assignment({"P": False}) == {"P": False, "Q": True}
+    with pytest.raises(ValueError, match="leaves Q open"):
+        universe.assignment({"P": True})
+
+
+def test_undecided():
+    """The four numbers for each variable, against the same question asked of each combination."""
+    models = special(one={"P": True, "Q": True, "S": True}, two={"P": True, "Q": True, "S": False},
+                     three={"P": True, "Q": False, "U": True}, four={"Q": True, "U": False})
+    universe = Universe("lean", replace(TABLES, combinations=models))
+    points = allowed(universe)
+    for name, numbers in tool.undecided(universe).items():
+        expected = [0, 0, 0, 0]
+        for row in restrictions(points, "PQ"):
+            values = {p[name] for p in points if (p["P"], p["Q"]) == row}
+            seen = {m[name] for m in universe.realised.values() if name in m and (m.get("P"), m.get("Q")) == row}
+            expected[0 if len(values) == 1 else 3 - len(seen)] += 1
+        assert list(numbers) == expected
+
+
+def test_labels():
+    """A rule is labelled as proved in Lean exactly if it follows from the named theorems."""
+    assert tool.mislabelled(TABLES) == []
+    wrong = [{"rule": "~Q => P", "kind": "paper"}, {"rule": "Q => S", "kind": "lean"}]
+    assert tool.mislabelled(replace(TABLES, rules=wrong)) == [
+        "~Q => P is labelled paper, but the named theorems prove it",
+        "Q => S is labelled lean, but the named theorems do not prove it",
+    ]
+
+
+def test_classification():
+    classes = [{"id": "a", "equivalent": "0001 0002"}, {"id": "b", "related": "0003", "negation": "0001"}]
+    tables = replace(TABLES, classes=classes, unclassified=[{"date": "2026-12-26", "entries": "0004 0002"}])
+    errors, summary = tool.classification(tables, {f"TBE-OP-{n}" for n in ("0001", "0002", "0004", "0005")})
+    assert errors == [
+        "TBE-OP-0001 is in both a and b",
+        "TBE-OP-0002 is in both a and the unclassified entries of 2026-12-26",
+        "TBE-OP-0005 is missing",
+        "TBE-OP-0003 is no longer covered (b)",
+    ]
+    assert summary == ["3 entries in 2 classes",
+                       "2 entries of 2026-12-26 wait for a class: TBE-OP-0004 TBE-OP-0002"]
 
 
 def remaining(capsys, questions, variants=()):
-    universe = tool.Universe("paper", DATA, EXTRA | {"open": questions, "variants": list(variants)})
-    # Leave the library's models out: only the variants count here.
-    universe.data = DATA
-    with pytest.MonkeyPatch.context() as patch:
-        patch.setattr("topology_by_example.forcing_discovery.FORCING_MODELS", ())
-        patch.setattr(tool.properties, "lean_theorems", dict)
-        assert tool.remaining(universe, None) == 0
+    tables = replace(TABLES, open=questions, variants=list(variants))
+    assert tool.main(["remaining"], tables) == 0
     return int(capsys.readouterr().out.splitlines()[1].split()[0])
 
 
 def test_open_questions(capsys):
     question = {"values": "P, S", "realise": 30, "exclude": 40, "log": "notes", "stops": "a lemma"}
-    total = tool.Universe("paper", DATA, EXTRA).count(names=["P", "Q", "S"])
+    total = Universe("paper", TABLES).count(names=["P", "Q", "S"])
     assert remaining(capsys, []) == total
     assert remaining(capsys, [question]) == total - 2
     variant = {"id": "v", "values": "~P, S", "kind": "paper"}
@@ -92,131 +175,197 @@ def test_open_questions(capsys):
         remaining(capsys, [question], [variant | {"values": "P, Q, S"}])
 
 
-@pytest.mark.integration
-def test_named_theorems_exist():
-    """Each rule counted as proved in Lean names a declaration of the library."""
-    import yaml
-
-    table = yaml.safe_load(tool.THEOREMS.read_text())
-    names = {item["theorem"] for item in table["rules"] + table["joint"] + table["translations"]}
-    source = "\n".join(
-        path.read_text()
-        for folder in ("Axioms", "Theorems", "OpenProblems/Resolved", "Forcing")
-        for path in (ROOT / "lean/TopologyByExample" / folder).rglob("*.lean")
-    )
-    declared = set(re.findall(r"theorem (?:[\w.]+\.)?(\w+)", source))
-    assert {name for name in names if name.split(".")[-1] not in declared} == set()
-
-
-@pytest.mark.integration
-def test_recorded_data():
-    ordinary, paper = tool.Universe("ordinary"), tool.Universe("paper")
-    _, exact = tool.properties.allowed_assignments(ordinary.data)
-    # The rules on the further properties exclude no assignment to the exact ones.
-    for universe in (ordinary, paper):
-        assert {tuple(row.values()) for row in universe.rows} == set(exact)
-        # Every model satisfies the rules.
-        assert universe.models
-    assert paper.count(names=paper.properties) <= ordinary.count(names=paper.properties)
-
-
-def test_signed_implications(monkeypatch, capsys):
-    import csv
-
-    import universe_implications as audit
-
-    monkeypatch.setattr("topology_by_example.forcing_discovery.FORCING_MODELS", ())
-    monkeypatch.setattr(tool.properties, "lean_theorems", dict)
-    extra = EXTRA | {
-        "variants": [
+def test_signed_implications(capsys):
+    tables = replace(
+        TABLES,
+        variants=[
             {"id": "one", "kind": "lean", "values": "P, ~Q"},
             {"id": "two", "kind": "lean", "values": "P, S"},
             {"id": "three", "kind": "paper", "checked": True, "values": "~P, S"},
         ],
-        "recorded": [{"property": "S", "holds": ["one"], "kind": "lean"}],
-    }
-    lean = tool.Universe("lean", DATA, extra)
-    pairs, _ = audit.audit(lean)
+        recorded=[{"property": "S", "holds": ["one"], "kind": "lean"}],
+    )
+    lean = Universe("lean", tables)
+    pairs, _ = tool.audit(lean)
     assert len(pairs) == 12
     # Neither the unknown S of the first model nor the unknown Q of the second
     # may be filled in using a separate theorem, even one with a matching name.
     assert pairs[tuple(lean.literals("~Q, S"))].status == "undetermined"
     assert pairs[tuple(lean.literals("~P, ~Q"))].status == "implied"
     assert pairs[tuple(lean.literals("P, ~Q"))] == ("refuted", "lean", "one")
-    paper, _ = audit.audit(tool.Universe("paper", DATA, extra))
+    paper, _ = tool.audit(Universe("paper", tables))
     assert paper[tuple(lean.literals("~Q, S"))] == ("refuted", "ordinary", "one")
     assert paper[tuple(lean.literals("~P, S"))] == ("refuted", "checked", "three")
     assert paper[tuple(lean.literals("~P, ~S"))].level == "ordinary"
-    audit.write_pairs(paper)
+    tool.write_pairs(paper)
     result = list(csv.DictReader(capsys.readouterr().out.splitlines()))
     assert len(result) == 24
     directions = {(r["premise"], r["conclusion"]): r["rules_or_model"] for r in result}
     assert directions["~P", "S"] == directions["~S", "P"] == "~P => Q | Q => S"
 
 
-def test_minimal_triples(monkeypatch):
-    import universe_implications as audit
-
-    monkeypatch.setattr("topology_by_example.forcing_discovery.FORCING_MODELS", ())
-    monkeypatch.setattr(tool.properties, "lean_theorems", dict)
-    u = tool.Universe("lean", DATA, EXTRA | {"theorems": [
-        {"rule": "P, Q => U"}, {"rule": "U => S"},
-    ]})
-    _, triples = audit.audit(u, triples=True)
+def test_minimal_triples():
+    u = Universe("lean", replace(TABLES, theorems=[{"rule": "P, Q => U"}, {"rule": "U => S"}]))
+    _, triples = tool.audit(u, triples=True)
     assert list(triples) == [tuple(u.literals("P, Q, ~S"))]
 
 
-def test_triple_gaps(monkeypatch, capsys):
-    import csv
-
-    import universe_implications as audit
-
-    monkeypatch.setattr("topology_by_example.forcing_discovery.FORCING_MODELS", ())
-    monkeypatch.setattr(tool.properties, "lean_theorems", dict)
-    extra = EXTRA | {"variants": [
+def test_triple_gaps(capsys):
+    tables = replace(TABLES, variants=[
         {"id": "first", "kind": "lean", "values": "P, Q"},
         {"id": "second", "kind": "lean", "values": "P, S"},
         {"id": "third", "kind": "lean", "values": "Q, S"},
         {"id": "full", "kind": "paper", "values": "P, Q, S"},
-    ]}
-    u = tool.Universe("lean", DATA, extra)
-    table = audit.triple_table(u)
+    ])
+    u = Universe("lean", tables)
+    table = tool.triple_table(u)
     assert len(table) == 8
     # U and W have no effect on these counts. In particular S is free at this level.
     assert sum(t.count for t in table) == 6
     assert all(t.count == int(dict(t.pattern)["P"] or dict(t.pattern)["Q"]) for t in table)
-    audit.write_triples(table, gaps=True)
+    tool.write_triples(table, gaps=True)
     rows = list(csv.DictReader(capsys.readouterr().out.splitlines()))
     assert len(rows) == 6
     row = next(r for r in rows if (r["a"], r["b"], r["c"]) == ("P", "Q", "S"))
     assert [row[p] for p in ("ab_model", "ac_model", "bc_model")] == ["first", "second", "third"]
     assert row["status"] == "undetermined"
-    assert audit.triple_table(u, further=True) == []
+    assert tool.triple_table(u, further=True) == []
     # At ordinary level Q implies S, so the first record now witnesses the whole triple.
-    later = audit.triple_table(tool.Universe("paper", DATA, extra))
+    later = tool.triple_table(Universe("paper", tables))
     full = next(t for t in later if t.pattern == tuple(u.literals("P, Q, S")))
     assert full.witness == ("witnessed", "ordinary", "first")
 
 
-def test_conditional_count(monkeypatch, capsys):
-    u = tool.Universe("lean", DATA, EXTRA)
-    monkeypatch.setattr(tool, "Universe", lambda _: u)
-    assert tool.main(["count", "--assume", "~P"]) == 0
+def test_commands(capsys):
+    assert tool.main(["count", "--level", "lean", "--assume", "~P"], TABLES) == 0
     result = capsys.readouterr().out
     assert "1 assignments to the 2 exact properties" in result
     assert "2 assignments to the 3 topological properties" in result
     with pytest.raises(SystemExit):
-        tool.main(["targets", "--assume", "~P"])
+        tool.main(["targets", "--assume", "~P"], TABLES)
+    assert tool.main(["unproved", "--level", "ordinary"], TABLES) == 0
+    assert capsys.readouterr().out == "Q => S\n"
+
+
+def test_functions_preserve_auxiliary_constraints():
+    """The fifth record forces P = Q without fixing either one, so it refutes XOR."""
+    rows = {
+        "00": {"P": False, "Q": False, "S": False},
+        "01": {"P": False, "Q": True, "S": True},
+        "10": {"P": True, "Q": False, "S": True},
+    }
+    theorems = [{"rule": "U, P => Q"}, {"rule": "U, Q => P"}]
+
+    def search():
+        return Search(Universe("lean", replace(TABLES, theorems=theorems, combinations=special(**rows))))
+
+    xor = Equation("S", ("P", "Q"), "0110")
+    partial = search()
+    assert xor not in partial.equations(2)
+    assert xor in partial.equations(2, partial=True)
+    assert list(partial.evidence(xor))[-1] == ("?", "", 1)
+    rows["11"] = {"P": True, "Q": True, "S": False}
+    assert xor in search().equations(2)
+    rows["fifth"] = {"U": True, "S": True}
+    assert xor not in search().equations(2, partial=True)
+    assert not search().fits([xor], "fifth")
+    assert tool.essential("01-0")
+    assert not tool.essential("0--1")
+    assert not tool.essential("0011")
+
+
+# --- the recorded data --------------------------------------------------------------------------
+
+
+@pytest.fixture(scope="module")
+def tables():
+    return tool.load_tables()
 
 
 @pytest.mark.integration
-def test_signed_universe_table():
-    from collections import Counter
+def test_recorded_labels(tables):
+    assert tool.mislabelled(tables) == []
 
-    import universe_implications as audit
 
-    u = tool.Universe("paper")
-    pairs, triples = audit.audit(u, triples=True)
+@pytest.mark.integration
+def test_exact_combinations(tables):
+    """The 101 allowed combinations of the exact properties are realised, each by one named theorem.
+
+    This follows the tables; ``topology_by_example.catalogue universe-profiles`` compares each
+    combination with the statement of its theorem in the compiled library."""
+    assert tool.coverage(tables)[:2] == [
+        "101 of 101 allowed assignments are listed as realised",
+        "101 are proved in Lean, 0 rest on informal arguments only",
+    ]
+    listed = tables.combinations["realised"]
+    for change, message in (
+        ({"realised": [*listed, listed[0]]}, "listed twice"),
+        ({"realised": [listed[0] | {"by": []}, *listed[1:]]}, "without an assignment"),
+        ({"special": tables.combinations["special"][1:]}, "do not list every allowed"),
+    ):
+        with pytest.raises(ValueError, match=message):
+            tool.coverage(replace(tables, combinations=tables.combinations | change))
+
+
+@pytest.mark.integration
+def test_profile_theorems(tables):
+    """The named profile theorems are declared under their full names, as statements ``….Realised``."""
+    claims = {claim["proof"]: claim["target"] for claim in tool.profile_claims()}
+    assert len(claims) == len(set(claims.values())) == 101
+    structure = (LEAN / "Forcing/Universe/Properties.lean").read_text()
+    fields = re.findall(r"^  (\w+) : Bool$", structure, re.MULTILINE)
+    assert [item["field"] for item in tables.classes if item.get("tier") == "exact"] == fields
+    assert claims["TopologyByExample.Forcing.UniverseProfile.realised_martinAxiom"] == (
+        "TopologyByExample.Forcing.UniverseProfile.Realised { ch := false, largePower := false, "
+        "smallSplitting := false, largeTower := true, largeBounding := true, largeDominating := true, "
+        "largeCovering := true, largeUniformity := true, noQSet := false, borel := false, martin := true, "
+        "souslinHypothesis := true, closedPartition := false }")
+    found = {
+        decl.name: decl.signature
+        for path in (LEAN / "Forcing").rglob("*.lean") if "realised_" in path.read_text()
+        for decl in parse_lean_file(path).decls
+    }
+    assert [name for name in claims if ".Realised" not in found.get(name, "")] == []
+
+
+@pytest.mark.integration
+def test_named_theorems_exist(tables):
+    """Each theorem named for a rule, a model or a translation is declared in the library."""
+    names = {item["theorem"] for item in tables.theorems + tables.joint + tables.translations}
+    source = "\n".join(
+        path.read_text()
+        for folder in ("Axioms", "Theorems", "OpenProblems/Resolved", "Forcing")
+        for path in (LEAN / folder).rglob("*.lean")
+    )
+    declared = set(re.findall(r"theorem (?:[\w.]+\.)?(\w+)", source))
+    assert {name for name in names if name.split(".")[-1] not in declared} == set()
+    codes = Universe("lean", tables).index
+    assert {item["property"] for item in tables.translations} <= codes.keys()
+
+
+@pytest.mark.integration
+def test_recorded_levels(tables):
+    """The rules without a Lean proof exclude no further combination of the exact properties."""
+    counts = [Universe(level, tables).count(names=None) for level in tool.LEVELS]
+    assert counts == sorted(counts, reverse=True)
+    for level in tool.LEVELS:
+        universe = Universe(level, tables)
+        assert universe.count(names=universe.exact) == 101
+        # Every model satisfies the rules.
+        assert universe.realised
+
+
+@pytest.mark.integration
+def test_classification_has_no_overlaps(tables):
+    """The comparison with the ledger is a command, not a test: a new award may not fail the suite."""
+    errors, _ = tool.classification(tables, set())
+    assert [error for error in errors if "is in both" in error] == []
+
+
+@pytest.mark.integration
+def test_signed_universe_table(tables):
+    u = Universe("paper", tables)
+    pairs, triples = tool.audit(u, triples=True)
     assert len(pairs) == 1404
     assert Counter((f.status, f.level) for f in pairs.values()) == {
         ("implied", "lean"): 84, ("refuted", "lean"): 1216,
@@ -225,14 +374,14 @@ def test_signed_universe_table():
     }
     assert len(triples) == 83
     assert all(f.level == "lean" for f in triples.values())
-    assert {tool.implication(audit.negate(p)) for p in triples
+    assert {tool.implication(negate(p)) for p in triples
             if all(n not in u.exact for n, _ in p)} == {
                 "A, F => B", "A, J => B", "Al, T => ~V", "Mp, T => ~V",
             }
     assert pairs[tuple(u.literals("~Co, K"))].level == "lean"
     assert pairs[tuple(u.literals("K, ~Tr"))].level == "lean"
     assert pairs[tuple(u.literals("~A, Tr"))].level == "lean"
-    lean = tool.Universe("lean", u.data, u.extra)
+    lean = Universe("lean", tables)
     assert lean.count(names=lean.properties) == 55216
     assert lean.count(lean.literals("S2"), lean.properties) == 43688
     assert lean.count(lean.literals("~P2"), lean.properties) == 51190
@@ -244,7 +393,7 @@ def test_signed_universe_table():
     model10, = [m for name, m in lean.realised.items() if "exists_ctm_model10_splitting_power" in name]
     assert all(model10[p] for p in ("S2", "P2", "C", "Co", "K"))
     assert model10["T"] is False
-    table = audit.triple_table(u)
+    table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
         "lean": 15390, "ordinary": 12, "checked": 1546, "paper": 153,
         "excluded": 3629, "undetermined": 2670,
@@ -278,9 +427,9 @@ def test_signed_universe_table():
 
 
 @pytest.mark.integration
-def test_former_draft_witnesses_hold_jointly():
+def test_former_draft_witnesses_hold_jointly(tables):
     """Require all the old signs from one theorem, even for models with the same profile."""
-    lean = tool.Universe("lean")
+    lean = Universe("lean", tables)
     martin = "~BN, ~X, ~D, C, Hu, Me, R, M, ~E, ~Z, Co, O, ~Pa, ~C2, ~TC, L, N, K, V, ~T, SL, ~I, ~Mp"
     tree = "~D, Hu, R, WB, S2, P2, SL, ~Mp, V, SE, ~UC"
     for theorem, signs in {
@@ -298,43 +447,10 @@ def test_former_draft_witnesses_hold_jointly():
         assert all(row[p] is value for p, value in lean.literals(signs)), theorem
 
 
-def test_functions_preserve_auxiliary_constraints(monkeypatch):
-    """The fifth record forces P = Q without fixing either one, so it refutes XOR."""
-    from universe_functions import Equation, Search, essential
-
-    monkeypatch.setattr("topology_by_example.forcing_discovery.FORCING_MODELS", ())
-    rows = {
-        "00": {"P": False, "Q": False, "S": False},
-        "01": {"P": False, "Q": True, "S": True},
-        "10": {"P": True, "Q": False, "S": True},
-    }
-    monkeypatch.setattr(tool.properties, "lean_theorems", lambda: rows)
-    rules = [{"rule": rule, "kind": "lean"} for rule in ("U, P => Q", "U, Q => P")]
-
-    def search():
-        return Search(tool.Universe("lean", DATA | {"rules": []}, EXTRA | {"rules": rules}))
-
-    xor = Equation("S", ("P", "Q"), "0110")
-    partial = search()
-    assert xor not in partial.equations(2)
-    assert xor in partial.equations(2, partial=True)
-    assert list(partial.evidence(xor))[-1] == ("?", "", 1)
-    rows["11"] = {"P": True, "Q": True, "S": False}
-    assert xor in search().equations(2)
-    rows["fifth"] = {"U": True, "S": True}
-    assert xor not in search().equations(2, partial=True)
-    assert essential("01-0")
-    assert not essential("0--1")
-    assert not essential("0011")
-
-
 @pytest.mark.integration
-def test_universe_functions():
-    from collections import Counter
-
-    from universe_functions import Equation, Search
-
-    search = Search(tool.Universe("paper"))
+def test_universe_functions(tables):
+    u = Universe("paper", tables)
+    search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
     assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 27, 3: 960}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
@@ -346,40 +462,36 @@ def test_universe_functions():
     assert [n for _, _, n in search.evidence(law)] == [0] * 6 + [11592, 11592]
     rival = Equation("K", ("N", "Hp"), "0001")
     assert rival in full
-    both = law.mask(search.masks) & rival.mask(search.masks)
-    assert not both & search.completions["gently-qset-narrow-notree"]
+    assert not search.fits([law, rival], "gently-qset-narrow-notree")
     guarded = Equation("K", ("Hu", "N", "Hp"), "00000001")
     other = Equation("K", ("Hu", "L", "N"), "00000001")
     assert guarded in partial and other in full
     assert list(search.evidence(guarded))[3] == ("?", "", 0)
-    together = law.mask(search.masks) & guarded.mask(search.masks)
-    assert together == law.mask(search.masks) & other.mask(search.masks)
-    assert together.bit_count() == 22232
-    together &= Equation("N", ("C", "A"), "0111").mask(search.masks)
-    assert together.bit_count() == 12512
-    assert all(together & c for c in search.completions.values())
+
+    def together(*equations):
+        return u.count(names=u.properties, also=[clause for eq in equations for clause in eq.clauses()])
+
+    assert together(law, guarded) == together(law, other) == together(law, guarded, other) == 22232
+    third = Equation("N", ("C", "A"), "0111")
+    assert together(law, guarded, third) == 12512
+    assert search.compatible([law, guarded, third])
     groups = search.largest([eq for eq in full if eq.output != "BN"])
     assert [len(g) for g in groups] == [8] * 3
     assert all(rival in g and law not in g for g in groups)
 
     # A certificate for arbitrary arity. Except for BN each bit can flip
     # alone. Determining BN needs I and at least one of D, Pa, Me and M.
-    masks = search.masks
-    size = (masks["BN", True] | masks["BN", False]).bit_count()
-    columns = [masks[p, True].to_bytes((size + 7) // 8, "little") for p in search.properties]
-    points = {
-        sum(((col[i // 8] >> (i % 8)) & 1) << j for j, col in enumerate(columns))
-        for i in range(size)
-    }
-
     def can_flip(*names):
-        delta = sum(1 << search.properties.index(p) for p in names)
-        return any(point ^ delta in points for point in points)
+        clauses, other = u.paired(p for p in u.properties if p not in names)
+        flips = [(sign * u.index[p], sign * other(p)) for p in names for sign in (1, -1)]
+        with Solver(name="g4", bootstrap_with=clauses + flips) as solver:
+            return solver.solve()
 
-    assert all(can_flip(p) for p in search.properties if p != "BN")
+    assert all(can_flip(p) for p in u.properties if p != "BN")
+    assert not can_flip("BN")
     assert can_flip("BN", "I")
     assert can_flip("BN", "D", "Pa", "Me", "M")
-    assert {eq for eq in partial if eq.mask(masks).bit_count() == size} == {
+    assert {eq for eq in partial if not any(u.allows(negate(clause)) for clause in eq.clauses())} == {
         Equation("BN", (p, "I"), table)
         for p, table in [("D", "0001"), ("Pa", "0001"), ("Me", "0100"), ("M", "0100")]
     }

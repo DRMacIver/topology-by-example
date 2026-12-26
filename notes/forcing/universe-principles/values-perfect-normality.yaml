@@ -1,17 +1,17 @@
 # L, N and K: results of perfect-normality.md. Leads are left out.
 # checked: true means that a second reader has confirmed the proof. Sections 7, 8, 9 and 12 were read in perfect-normality-check-3.md.
 rules:
-- {rule: 'C => N', kind: lean, checked: true, source: 'section 1'}
-- {rule: 'Co => L, N, K', kind: lean, checked: true, source: 'PerfectNormal.independent4829 and the values table'}
-- {rule: '~O => ~L', kind: lean, checked: true, source: 'section 14'}
-- {rule: 'BN => ~L', kind: lean, checked: true, source: 'section 14'}
-- {rule: 'Dia => ~N', kind: lean, checked: true, source: 'section 14'}
-- {rule: '~Hu => ~K', kind: lean, checked: true, source: 'not_perfectlyNormal_of_boundingNumber_eq'}
-- {rule: '~O => ~K', kind: paper, checked: true, source: 'section 7, theorem S(a)'}
-- {rule: 'BN, ~O => ~N', kind: paper, checked: true, source: 'section 7, theorem S(b)'}
-- {rule: '~M => ~L', kind: paper, checked: true, source: 'perfect-normality-6.md, theorem 2.1; confirmed in perfect-normality-check-8.md'}
-- {rule: 'X, ~O => ~N', kind: paper, checked: true, source: 'perfect-normality-10.md, theorem 2.1; confirmed in perfect-normality-check-10.md'}
-- {rule: '~WB, Hu => ~E', kind: paper, checked: true, source: 'perfect-normality-24.md, theorem E (6.12); confirmed in perfect-normality-check-34.md'}
+- {rule: 'C => N', kind: lean, source: 'section 1'}
+- {rule: 'Co => L, N, K', kind: lean, source: 'PerfectNormal.independent4829 and the values table'}
+- {rule: '~O => ~L', kind: lean, source: 'section 14'}
+- {rule: 'BN => ~L', kind: lean, source: 'section 14'}
+- {rule: 'Dia => ~N', kind: lean, source: 'section 14'}
+- {rule: '~Hu => ~K', kind: lean, source: 'not_perfectlyNormal_of_boundingNumber_eq'}
+- {rule: '~O => ~K', kind: lean, source: 'section 7, theorem S(a)'}
+- {rule: 'BN, ~O => ~N', kind: lean, source: 'section 7, theorem S(b)'}
+- {rule: '~M => ~L', kind: lean, source: 'perfect-normality-6.md, theorem 2.1; confirmed in perfect-normality-check-8.md'}
+- {rule: 'X, ~O => ~N', kind: lean, source: 'perfect-normality-10.md, theorem 2.1; confirmed in perfect-normality-check-10.md'}
+- {rule: '~WB, Hu => ~E', kind: lean, source: 'perfect-normality-24.md, theorem E (6.12); confirmed in perfect-normality-check-34.md'}
 recorded:
 - {property: N, fails: ['2', '3', 5b, '9', 9a, 9b, 9c, 9d, 9e, '13', 13a, B1], kind: paper, checked: true, source: 'section 2'}
 - {property: N, fails: ['11', 11a], kind: paper, checked: true, source: 'section 5'}
@@ -166,24 +166,23 @@ variants:
 - {id: gently-miller-wide-notree-power, values: '~BN, X, D, ~C, ~Hu, Me, ~R, M, E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-11.md, theorem 4.1, confirmed in perfect-normality-check-14.md, section A5, cell 9 power S'}
 - {id: gently-miller-wide-notree, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, M, E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-11.md, theorem 4.1, confirmed in perfect-normality-check-14.md, section A5, cell 9 plain S'}
 - {id: precaliber-martin-compact-l-space, values: '~BN, C, TC, ~Co, ~O, ~L', kind: paper, checked: true, source: 'perfect-normality-14.md 1.1 to 1.5 as repaired in perfect-normality-check-15.md: finite-support iteration over CH of posets of precaliber aleph1; ~L also follows from ~O'}
-# models with a hit system (last section of ostaszewski-lean-notebook.md), confirmed with the repairs of ostaszewski-check-2.md.
-# The values N, K were already recorded in these 16 rows; this is a second proof, by countable supports only.
-- {id: hit-mathias-cohen-tree-power, values: '~BN, X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 1 power T'}
-- {id: hit-mathias-cohen-tree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 1 plain T'}
-- {id: hit-mathias-cohen-notree-power, values: '~BN, X, ~D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 1 power S'}
-- {id: hit-mathias-cohen-notree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 1 plain S'}
-- {id: hit-mathias-tree-power, values: '~BN, X, ~D, ~C, Hu, Me, ~R, M, E, Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 2B power T'}
-- {id: hit-mathias-tree, values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, E, Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 2B plain T'}
-- {id: hit-mathias-notree-power, values: '~BN, X, ~D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 2B power S'}
-- {id: hit-mathias-notree, values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 2B plain S'}
-- {id: hit-hechler-tree-power, values: '~BN, X, D, ~C, Hu, Me, R, M, E, ~Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 5 power T'}
-- {id: hit-hechler-tree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, E, ~Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 5 plain T'}
-- {id: hit-hechler-notree-power, values: '~BN, X, D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 5 power S'}
-- {id: hit-hechler-notree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 5 plain S'}
-- {id: hit-laver-tree-power, values: '~BN, X, D, ~C, Hu, Me, ~R, M, E, Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 6B power T'}
-- {id: hit-laver-tree, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, E, Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 6B plain T'}
-- {id: hit-laver-notree-power, values: '~BN, X, D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 6B power S'}
-- {id: hit-laver-notree, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 6B plain S'}
+# models with a compact dense system (CD), by countable supports only; CD => ~K and CD => ~N are in universe-theorems.yaml.
+- {id: hit-mathias-cohen-tree-power, values: '~BN, X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'realised_mathias_cohen_tree_compactDenseSystem (Forcing/HitSystems/MathiasRows.lean), cell 1 power T'}
+- {id: hit-mathias-cohen-tree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'realised_mathias_cohen_tree_compactDenseSystem (Forcing/HitSystems/MathiasRows.lean), cell 1 plain T'}
+- {id: hit-mathias-cohen-notree-power, values: '~BN, X, ~D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'realised_mathias_cohen_noTree_compactDenseSystem (Forcing/HitSystems/MathiasRows.lean), cell 1 power S'}
+- {id: hit-mathias-cohen-notree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'realised_mathias_cohen_noTree_compactDenseSystem (Forcing/HitSystems/MathiasRows.lean), cell 1 plain S'}
+- {id: hit-mathias-tree-power, values: '~BN, X, ~D, ~C, Hu, Me, ~R, M, E, Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'realised_mathias_tree_compactDenseSystem (Forcing/HitSystems/MathiasRows.lean), cell 2B power T'}
+- {id: hit-mathias-tree, values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, E, Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'realised_mathias_tree_compactDenseSystem (Forcing/HitSystems/MathiasRows.lean), cell 2B plain T'}
+- {id: hit-mathias-notree-power, values: '~BN, X, ~D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'realised_mathias_noTree_compactDenseSystem (Forcing/HitSystems/MathiasRows.lean), cell 2B power S'}
+- {id: hit-mathias-notree, values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'realised_mathias_noTree_compactDenseSystem (Forcing/HitSystems/MathiasRows.lean), cell 2B plain S'}
+- {id: hit-hechler-tree-power, values: '~BN, X, D, ~C, Hu, Me, R, M, E, ~Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'realised_hechler_tree_compactDenseSystem (Forcing/HitSystems/HechlerRows.lean), cell 5 power T'}
+- {id: hit-hechler-tree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, E, ~Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'realised_hechler_tree_compactDenseSystem (Forcing/HitSystems/HechlerRows.lean), cell 5 plain T'}
+- {id: hit-hechler-notree-power, values: '~BN, X, D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'realised_hechler_noTree_compactDenseSystem (Forcing/HitSystems/HechlerRows.lean), cell 5 power S'}
+- {id: hit-hechler-notree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'realised_hechler_noTree_compactDenseSystem (Forcing/HitSystems/HechlerRows.lean), cell 5 plain S'}
+- {id: hit-laver-tree-power, values: '~BN, X, D, ~C, Hu, Me, ~R, M, E, Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'realised_laver_tree_compactDenseSystem (Forcing/HitSystems/Rows.lean), cell 6B power T'}
+- {id: hit-laver-tree, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, E, Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'realised_laver_tree_compactDenseSystem (Forcing/HitSystems/Rows.lean), cell 6B plain T'}
+- {id: hit-laver-notree-power, values: '~BN, X, D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'realised_laver_noTree_compactDenseSystem (Forcing/HitSystems/Rows.lean), cell 6B power S'}
+- {id: hit-laver-notree, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'realised_laver_noTree_compactDenseSystem (Forcing/HitSystems/Rows.lean), cell 6B plain S'}
 # weak-diamond-more.md, theorem 2.3
 - {id: pi-character-qset-borel-nosouslin, values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, ~E, Z, O, ~Pa, ~Co, N, K', kind: paper, checked: true, source: 'weak-diamond-more.md, theorem 2.3, confirmed in perfect-normality-check-14.md, section B3, cell 2B Q S'}
 - {id: pi-character-qset-measured-nosouslin, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, ~E, Z, O, ~Pa, ~Co, N, K', kind: paper, checked: true, source: 'weak-diamond-more.md, theorem 2.3, confirmed in perfect-normality-check-14.md, section B3, cell 6B Q S'}

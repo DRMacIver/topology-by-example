@@ -5,7 +5,7 @@
 # the corrected rule is below.
 principles: []
 rules:
-- {rule: 'C2, SU => ~NB', kind: paper, checked: true, source: 'compact-convergence-check-4.md E1 (replaces SU => ~NB); j-and-t-check.md'}
+- {rule: 'C2, SU => ~NB', kind: lean, source: 'compact-convergence-check-4.md E1 (replaces SU => ~NB); j-and-t-check.md'}
 recorded:
 - {property: J, holds: [realised_qset_tree, realised_qset_noTree, realised_hechler_qset_tree, realised_hechler_qset_noTree, realised_tower_qset_tree, realised_tower_qset_noTree, realised_qset_narrow_tree, realised_qset_narrow_noTree], kind: paper, checked: true, source: 'j-and-t.md section 1 (Theorem 1); j-and-t-check.md'}
 variants:

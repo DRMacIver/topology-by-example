@@ -12,29 +12,29 @@ principles:
 - {code: SU, name: selective P_aleph2-point, definition: 'there is a selective nonprincipal ultrafilter on omega in which every aleph1 members have a pseudointersection belonging to it (compact-convergence-2.md 3.1)'}
 - {code: NM, name: Martin axiom for restricted NSV posets, definition: 'there is a sigma-centred NSV tower A such that MA for aleph1 dense sets holds for every poset Q(A,C,S0,S1) of conditions of nsvPoset A C with triples from S0, S1'}
 rules:
-- {rule: '~X, ~Hu => ~T', kind: paper, checked: true, source: 'section 2.2'}
-- {rule: 'NB, C2, ~X => ~T', kind: paper, checked: true, source: 'section 2.6'}
+- {rule: '~X, ~Hu => ~T', kind: lean, source: 'section 2.2'}
+- {rule: 'NB, C2, ~X => ~T', kind: lean, source: 'section 2.6'}
 - {rule: 'E => J', kind: lean, source: 'E_imp_J (OpenProblems/Resolved/UniverseProperties/Rules.lean); paper proof section 5.2'}
 - {rule: 'O1 => J', kind: lean, source: 'O1_imp_J (OpenProblems/Resolved/UniverseProperties/PrincipleRules.lean); paper proof section 5.3'}
-- {rule: 'NM => ~J', kind: paper, checked: true, source: 'section 5.5 (from completelyNormalSpace_gammaN_of_maSigmaCentred)'}
+- {rule: 'NM => ~J', kind: lean, source: 'section 5.5 (from completelyNormalSpace_gammaN_of_maSigmaCentred)'}
 - {rule: 'A, J => B', kind: lean, source: 'compact_t2_completelyNormal_sequentiallyCompact_of_tightness_and_mooreMrowka'}
 - {rule: 'X => ~V', kind: lean, source: 'X_imp_not_V (OpenProblems/Resolved/UniverseProperties/Rules.lean)'}
 - {rule: 'TC => ~V', kind: lean, source: 'TC_imp_not_V (OpenProblems/Resolved/UniverseProperties/Rules.lean)'}
-- {rule: 'SC => V', kind: paper, checked: true, source: 'section 3.3'}
-- {rule: 'DP => ~A', kind: paper, checked: true, source: 'section 4.1'}
-- {rule: 'DP => ~N', kind: paper, checked: true, source: 'section 4.1'}
-- {rule: 'LS => ~A', kind: paper, checked: true, source: 'section 4.2'}
-- {rule: 'LS => ~B', kind: paper, checked: true, source: 'section 4.2'}
-- {rule: 'LS => D', kind: paper, checked: true, source: 'section 4.3'}
-- {rule: 'NM => NS', kind: ordinary, source: 'definition'}
-- {rule: 'NS, C => NM', kind: ordinary, source: 'martinsAxiomSigmaCentred_of_lt_pseudoIntersectionNumber'}
-- {rule: 'Co, NT => NM', kind: ordinary, source: 'Co, NT => NS and the previous rule'}
-- {rule: 'DP => D', kind: ordinary, source: 'a diamond sequence evaluates the invariant by aleph1'}
+- {rule: 'SC => V', kind: lean, source: 'section 3.3'}
+- {rule: 'DP => ~A', kind: lean, source: 'section 4.1'}
+- {rule: 'DP => ~N', kind: lean, source: 'section 4.1'}
+- {rule: 'LS => ~A', kind: lean, source: 'section 4.2'}
+- {rule: 'LS => ~B', kind: lean, source: 'section 4.2'}
+- {rule: 'LS => D', kind: lean, source: 'section 4.3'}
+- {rule: 'NM => NS', kind: lean, source: 'definition'}
+- {rule: 'NS, C => NM', kind: lean, source: 'martinsAxiomSigmaCentred_of_lt_pseudoIntersectionNumber'}
+- {rule: 'Co, NT => NM', kind: lean, source: 'Co, NT => NS and the previous rule'}
+- {rule: 'DP => D', kind: lean, source: 'a diamond sequence evaluates the invariant by aleph1'}
 - {rule: 'C2, ~X, T => SU', kind: paper, source: 'compact-convergence-2.md 3.1 (Balcar-Pelant-Simon 3.7 with compact-convergence.md 2.2)'}
-- {rule: 'C2, SU => ~NB', kind: paper, source: 'compact-convergence-2.md 3.1, corrected in compact-convergence-check-4.md E1'}
+- {rule: 'C2, SU => ~NB', kind: lean, source: 'compact-convergence-2.md 3.1, corrected in compact-convergence-check-4.md E1'}
 - {rule: '~NT => J', kind: paper, source: 'compact-convergence-2.md 2.1 (a completely normal gamma(A) makes every P(A,C) ccc)'}
-- {rule: 'MA, NT => ~J', kind: ordinary, source: 'completelyNormalSpace_gammaN_of_maAlephOne_ccc with compact-convergence.md 5.1'}
-- {rule: 'TT => ~V', kind: paper, source: 'compact-convergence-2.md 1.1'}
+- {rule: 'MA, NT => ~J', kind: lean, source: 'completelyNormalSpace_gammaN_of_maAlephOne_ccc with compact-convergence.md 5.1'}
+- {rule: 'TT => ~V', kind: lean, source: 'compact-convergence-2.md 1.1'}
 recorded:
 - {property: T, holds: ['8a', realised_all_large, realised_all_large_noTree, realised_largeTowerNumber_tree, 7a], kind: paper, checked: true, source: 'sections 1, 2.3'}
 - {property: T, fails: ['10'], kind: paper, checked: true, source: 'section 2.4'}

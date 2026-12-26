@@ -11,41 +11,41 @@ principles:
 - {code: BE, name: 'b = c', definition: 'the bounding number equals the continuum'}
 - {code: NE, name: 'cov(N) = c', definition: 'the covering number of the null ideal equals the continuum'}
 rules:
-- {rule: 'O1 => Hu', kind: paper, checked: true, source: 'axioms.md 2.8'}
-- {rule: 'MF => ~O1', kind: paper, checked: true, source: 'axioms.md 2.9 (a)'}
-- {rule: 'BN => MF', kind: paper, checked: true, source: 'axioms.md 2.9 (b)'}
-- {rule: 'BN => ~O1', kind: ordinary, checked: true, source: 'axioms.md 2.10: ocaBaire_iff_oca, trivial_autohomeo_of_oca and RemainderNontrivialUnderCH'}
+- {rule: 'O1 => Hu', kind: lean, source: 'axioms.md 2.8'}
+- {rule: 'MF => ~O1', kind: lean, source: 'axioms.md 2.9 (a)'}
+- {rule: 'BN => MF', kind: lean, source: 'axioms.md 2.9 (b)'}
+- {rule: 'BN => ~O1', kind: lean, source: 'axioms.md 2.10: ocaBaire_iff_oca, trivial_autohomeo_of_oca and RemainderNontrivialUnderCH'}
 - {rule: 'OC => O1', kind: lean, source: 'ocaIn_implies_ocaAleph1In'}
 - {rule: 'OC => Tr', kind: lean, source: 'trivial_autohomeo_of_oca'}
-- {rule: 'OC => Hu', kind: paper, checked: true, source: 'axioms.md 2.8 with OC => O1; also Todorcevic (published)'}
+- {rule: 'OC => Hu', kind: lean, source: 'axioms.md 2.8 with OC => O1; also Todorcevic (published)'}
 - {rule: 'BN => ~Tr', kind: lean, source: 'RemainderNontrivialUnderCH'}
 - {rule: 'Dia => BN', kind: lean, source: 'ch_of_diamond'}
-- {rule: 'DS => Dia', kind: ordinary, source: 'axioms.md 1'}
-- {rule: 'BN => TC', kind: ordinary, source: 'axioms.md 5'}
-- {rule: 'BN => ~C2', kind: ordinary, source: 'axioms.md 5'}
-- {rule: 'C2, C => TC', kind: ordinary, source: 'axioms.md 5'}
-- {rule: 'TC, ~BN => C', kind: ordinary, source: 'axioms.md 5'}
+- {rule: 'DS => Dia', kind: lean, source: 'axioms.md 1'}
+- {rule: 'BN => TC', kind: lean, source: 'axioms.md 5'}
+- {rule: 'BN => ~C2', kind: lean, source: 'axioms.md 5'}
+- {rule: 'C2, C => TC', kind: lean, source: 'axioms.md 5'}
+- {rule: 'TC, ~BN => C', kind: lean, source: 'axioms.md 5'}
 - {rule: 'PF => OC', kind: lean, source: 'oca_of_pfa'}
 - {rule: 'PF => Co', kind: lean, source: 'martinsAxiomKappa_alephOne_of_pfa'}
 - {rule: 'PF => ~NT', kind: lean, source: 'not_existsNSVTower_of_pfa'}
 - {rule: 'PF => C2', kind: ordinary, source: 'published (Todorcevic, Velickovic), not read'}
 - {rule: 'Co, O1 => ~NT', kind: lean, source: 'ocaAleph1In_and_maAleph1In_implies_not_existsNSVTowerIn'}
-- {rule: 'C, O1 => ~NT', kind: paper, checked: true, source: 'axioms.md 2.3 (Lean proofs read; uses Bell)'}
-- {rule: 'O1, NT => NS', kind: paper, checked: true, source: 'axioms.md 2.3'}
-- {rule: 'Co, NT => NS', kind: ordinary, source: 'axioms.md 2.3'}
-- {rule: 'NS => NT', kind: ordinary, source: 'axioms.md 2.0'}
-- {rule: 'BN => NT', kind: paper, checked: true, source: 'axioms.md 2.1'}
-- {rule: 'BN => ~NS', kind: paper, checked: true, source: 'axioms.md 2.4'}
-- {rule: 'NS => DL', kind: paper, checked: true, source: 'axioms.md 2.4'}
-- {rule: 'BN => ~DL', kind: paper, checked: true, source: 'axioms.md 2.4 (d_cl(omega1) >= aleph2)'}
-- {rule: 'X, ~BN => ~CT', kind: paper, checked: true, source: 'axioms.md 2.7'}
-- {rule: 'BN => ~CT', kind: paper, checked: true, source: 'axioms.md 2.7'}
-- {rule: 'BE => ~CT', kind: paper, checked: true, source: 'axioms.md 2.7'}
-- {rule: 'NE => ~CT', kind: paper, checked: true, source: 'axioms.md 2.7'}
-- {rule: 'Hu, C2 => BE', kind: ordinary, source: 'aleph1 < b <= c = aleph2'}
-- {rule: 'TC => BE', kind: ordinary, source: 't <= b <= c'}
-- {rule: 'BN => BE', kind: ordinary, source: 'CH'}
-- {rule: 'BN => NE', kind: ordinary, source: 'CH'}
+- {rule: 'C, O1 => ~NT', kind: lean, source: 'axioms.md 2.3 (Lean proofs read; uses Bell)'}
+- {rule: 'O1, NT => NS', kind: lean, source: 'axioms.md 2.3'}
+- {rule: 'Co, NT => NS', kind: lean, source: 'axioms.md 2.3'}
+- {rule: 'NS => NT', kind: lean, source: 'axioms.md 2.0'}
+- {rule: 'BN => NT', kind: lean, source: 'axioms.md 2.1'}
+- {rule: 'BN => ~NS', kind: lean, source: 'axioms.md 2.4'}
+- {rule: 'NS => DL', kind: lean, source: 'axioms.md 2.4'}
+- {rule: 'BN => ~DL', kind: lean, source: 'axioms.md 2.4 (d_cl(omega1) >= aleph2)'}
+- {rule: 'X, ~BN => ~CT', kind: lean, source: 'axioms.md 2.7'}
+- {rule: 'BN => ~CT', kind: lean, source: 'axioms.md 2.7'}
+- {rule: 'BE => ~CT', kind: lean, source: 'axioms.md 2.7'}
+- {rule: 'NE => ~CT', kind: lean, source: 'axioms.md 2.7'}
+- {rule: 'Hu, C2 => BE', kind: lean, source: 'aleph1 < b <= c = aleph2'}
+- {rule: 'TC => BE', kind: lean, source: 't <= b <= c'}
+- {rule: 'BN => BE', kind: lean, source: 'CH'}
+- {rule: 'BN => NE', kind: lean, source: 'CH'}
 recorded:
 # Tr
 - {property: Tr, holds: ['8a', '12'], kind: lean, source: 'axioms.md 1: OCA in the model and trivial_autohomeo_of_oca'}

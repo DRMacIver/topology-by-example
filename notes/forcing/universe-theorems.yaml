@@ -1,6 +1,6 @@
 # The Lean theorem behind each implication between properties of universes, read by
-# tools/universe_rows.py. A rule of universe-properties.yaml, universe-principles.yaml or a file
-# values-*.yaml counts as proved in Lean only if it follows from the rules listed here.
+# topology_by_example.universes. A rule of universe-properties.yaml, universe-principles.yaml or a
+# file values-*.yaml counts as proved in Lean only if it follows from the rules listed here.
 #
 # Written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model)
 # working under the direction of David R. MacIver.
@@ -321,7 +321,6 @@ rules:
 - {rule: 'GK => Hp', theorem: TopologyByExample.CoherentNormality.ColouringPrinciple.hp}
 - {rule: 'SE => F', theorem: TopologyByExample.CoherentNormality.SeparationPrinciple.f}
 - {rule: 'LS => ~MG', theorem: TopologyByExample.SplittingCompacta.SupportedSplitting.not_millerGrouping}
-# The equivalence of each exact property with its set-theoretic form.
 # Theorems which give one countable transitive model with the full profile of a named theorem and
 # further principles.
 joint:
@@ -1172,10 +1171,10 @@ joint:
 - {theorem: TopologyByExample.Forcing.exists_hechler_ladder, profile: realised_hechler_noTree_power, also: 'C2, UL'}
 - {theorem: TopologyByExample.Forcing.exists_narrow_ladder, profile: realised_noSouslin_narrow, also: 'C2, UL'}
 - {theorem: TopologyByExample.Forcing.exists_narrow_ladder, profile: realised_narrow_noTree_power, also: 'C2, UL'}
-- {theorem: TopologyByExample.Forcing.ConvergenceRows3.realised_hechler_qset_tree_towerFamily, profile: realised_hechler_qset_tree, also: 'C2, TF'}
-- {theorem: TopologyByExample.Forcing.ConvergenceRows3.realised_hechler_qset_noTree_towerFamily, profile: realised_hechler_qset_noTree, also: 'C2, TF'}
-- {theorem: TopologyByExample.Forcing.ConvergenceRows3.realised_hechler_noTree_towerFamily, profile: realised_hechler_noTree, also: 'C2, TF'}
-- {theorem: TopologyByExample.Forcing.ConvergenceRows3.realised_hechler_towerFamily, profile: realised_hechler, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.LongMixedTower.realised_hechler_qset_tree_towerFamily, profile: realised_hechler_qset_tree, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.LongMixedTower.realised_hechler_qset_noTree_towerFamily, profile: realised_hechler_qset_noTree, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.LongMixedTower.realised_hechler_noTree_towerFamily, profile: realised_hechler_noTree, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.LongMixedTower.realised_hechler_towerFamily, profile: realised_hechler, also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_measured_pointFamiliesFreeIn, profile: realised_qSet_measured_noSouslin, also: 'C2, PP'}
 - {theorem: TopologyByExample.Forcing.exists_promise_pointFamiliesFreeIn, profile: realised_noPartition_noTree, also: 'C2, PP'}
 - {theorem: TopologyByExample.Forcing.exists_promise_pointFamiliesFreeIn, profile: realised_noPartition_noTree_power, also: 'C2, PP'}
@@ -1211,6 +1210,11 @@ joint:
 - {theorem: TopologyByExample.Forcing.exists_mathias_cohen_pointFamiliesFreeIn, profile: realised_all_large_noTree, also: 'C2, PP'}
 - {theorem: TopologyByExample.Forcing.exists_mathias_cohen_pointFamiliesFreeIn, profile: realised_mathias_cohen_noTree_power, also: 'C2, PP'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_laver_readings, profile: realised_laver, also: '~C2, NE, NU, CR'}
+# What connects the codes with the statements about models. For an exact property: its equivalence
+# with a set-theoretic statement. For a principle: the statement about a model of ZFC (`model` in
+# universe-principles.yaml), read in the universe of all sets, is the ordinary statement. For SL and
+# SO that statement is stronger than the principle in the rules. For UC it is the negation, and for
+# OC the statement for Baire space, which is equivalent by SetTheory.ocaBaire_iff_oca.
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
 - {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}
@@ -1225,3 +1229,71 @@ translations:
 - {property: Co, theorem: TopologyByExample.UniverseProperty.Co_iff}
 - {property: O, theorem: TopologyByExample.UniverseProperty.O_iff}
 - {property: Pa, theorem: TopologyByExample.UniverseProperty.Pa_iff}
+- {property: MA, theorem: TopologyByExample.Forcing.martinAxiomAleph1In_univ_iff}
+- {property: FM, theorem: TopologyByExample.Forcing.fillingMartinAxiomIn_univ_iff}
+- {property: LS, theorem: TopologyByExample.Forcing.SplittingCompacta.supportedSplittingIn_univ}
+- {property: LC, theorem: TopologyByExample.Forcing.lindelofConesIn_univ_iff}
+- {property: LP, theorem: TopologyByExample.Forcing.strongLindelofConesIn_univ_iff}
+- {property: SP, theorem: TopologyByExample.Forcing.slalomPropertyIn_univ_iff}
+- {property: UL, theorem: TopologyByExample.Forcing.ladderUniformisationIn_univ_iff}
+- {property: BL, theorem: TopologyByExample.Forcing.BoundedLocalizationIn.univ_iff}
+- {property: LB, theorem: TopologyByExample.Forcing.OneBoundLocalizationIn.univ_iff}
+- {property: EG, theorem: TopologyByExample.Forcing.Runs.existsGuessIn_univ_iff}
+- {property: NP, theorem: TopologyByExample.Forcing.NoStrongPPointIn.univ_iff}
+- {property: TF, theorem: TopologyByExample.Forcing.TowerFamily.largeTowerFamilyIn_univ}
+- {property: TT, theorem: TopologyByExample.Forcing.existsTowerTreeIn_univ_iff}
+- {property: NM, theorem: TopologyByExample.Forcing.existsMartinNSVTowerIn_univ_iff}
+- {property: DP, theorem: TopologyByExample.Forcing.splittingDiamondIn_univ_iff}
+- {property: CD, theorem: TopologyByExample.Forcing.SubOstaszewski.existsCompactDenseSystemIn_univ_iff}
+- {property: HS, theorem: TopologyByExample.Forcing.SmallHittingSubfamiliesIn.univ_iff}
+- {property: IP, theorem: TopologyByExample.Forcing.InseparableStepsIn.univ_iff}
+- {property: UT, theorem: TopologyByExample.Forcing.existsUniformisingTowerIn_univ_iff}
+- {property: NU, theorem: TopologyByExample.Forcing.nullUniformityEqAleph1In_univ_iff}
+- {property: PT, theorem: TopologyByExample.Forcing.UltrafilterTowerIn.univ_iff}
+- {property: SF, theorem: TopologyByExample.Forcing.SequentialFamiliesFilledIn.univ_iff}
+- {property: SL, theorem: TopologyByExample.Forcing.splittingNumberSmallIn_univ_iff}
+- {property: S2, theorem: TopologyByExample.Forcing.splittingNumberLeAleph2In_univ_iff}
+- {property: D2, theorem: TopologyByExample.Forcing.dominatingNumberLeAleph2In_univ_iff}
+- {property: RC, theorem: TopologyByExample.Forcing.reapingNumberEqContinuumIn_univ_iff}
+- {property: P2, theorem: TopologyByExample.Forcing.powerAleph2LeContinuumIn_univ_iff}
+- {property: Dia, theorem: TopologyByExample.Forcing.diamondIn_univ_iff}
+- {property: DS, theorem: TopologyByExample.Forcing.diamondStatIn_univ_iff}
+- {property: TC, theorem: TopologyByExample.Forcing.towerNumberEqContinuumIn_univ_iff}
+- {property: C2, theorem: TopologyByExample.Forcing.continuumEqAleph2In_univ_iff}
+- {property: PW, theorem: TopologyByExample.Forcing.properTreePrincipleIn_univ_iff}
+- {property: OC, theorem: TopologyByExample.Forcing.ocaIn_univ_iff}
+- {property: O1, theorem: TopologyByExample.Forcing.ocaAleph1In_univ_iff}
+- {property: PF, theorem: TopologyByExample.Forcing.pfaIn_univ_iff}
+- {property: NT, theorem: TopologyByExample.Forcing.existsNSVTowerIn_univ_iff}
+- {property: NS, theorem: TopologyByExample.Forcing.existsSigmaCentredNSVTowerIn_univ_iff}
+- {property: CT, theorem: TopologyByExample.Forcing.twoColumnPrincipleIn_univ_iff}
+- {property: MR, theorem: TopologyByExample.Forcing.MillerReapingIn.univ_iff}
+- {property: MG, theorem: TopologyByExample.Forcing.MillerGroupingIn.univ_iff}
+- {property: MB, theorem: TopologyByExample.Forcing.MillerApproximationIn.univ_iff}
+- {property: SH, theorem: TopologyByExample.Forcing.SmallHittingIn.univ_iff}
+- {property: MF, theorem: TopologyByExample.Forcing.monotoneFreeInjectionIn_univ_iff}
+- {property: DL, theorem: TopologyByExample.Forcing.clubDominatingContinuumIn_univ_iff}
+- {property: BE, theorem: TopologyByExample.Forcing.boundingNumberEqContinuumIn_univ_iff}
+- {property: FQ, theorem: TopologyByExample.Forcing.PointFamiliesFreeIn.univ_iff}
+- {property: NE, theorem: TopologyByExample.Forcing.nullCoveringEqContinuumIn_univ_iff}
+- {property: NB, theorem: TopologyByExample.Forcing.noTowerOfLengthOmegaTwoIn_univ_iff}
+- {property: SC, theorem: TopologyByExample.Forcing.SplittingColumns.splittingColumnsIn_univ}
+- {property: UC, theorem: TopologyByExample.Forcing.CoherentNormality.unpredictabilityPrincipleIn_univ}
+- {property: WS, theorem: TopologyByExample.Forcing.weakDiamondStationaryIn_univ_iff}
+- {property: SU, theorem: TopologyByExample.Forcing.selectivePseudointersectionsIn_univ_iff}
+- {property: CN, theorem: TopologyByExample.Forcing.nullCofinalityAlephOneIn_univ_iff}
+- {property: SO, theorem: TopologyByExample.Forcing.SubOstaszewski.existsDenseSystemIn_univ_iff}
+- {property: WB, theorem: TopologyByExample.Forcing.borelGuessesMissedIn_univ_iff}
+- {property: SN, theorem: TopologyByExample.IndependentSplitting.SequenceFreeNodesIn.univ_iff}
+- {property: FT, theorem: TopologyByExample.Forcing.TracedFiltrationIn.univ_iff}
+- {property: FP, theorem: TopologyByExample.Forcing.splittingFarHasFreeSequenceIn_univ_iff}
+- {property: AI, theorem: TopologyByExample.Forcing.automorphismsInducedIn_univ_iff}
+- {property: CP, theorem: TopologyByExample.Forcing.CompactFamiliesPointedIn.univ_iff}
+- {property: UF, theorem: TopologyByExample.Forcing.UncoveredFamiliesSeparatedIn.univ_iff}
+- {property: IS, theorem: TopologyByExample.IndependentSplitting.independentSplittingIn_univ}
+- {property: GK, theorem: TopologyByExample.Forcing.CoherentNormality.colouringPrincipleIn_univ}
+- {property: SE, theorem: TopologyByExample.Forcing.CoherentNormality.separationPrincipleIn_univ}
+- {property: US, theorem: TopologyByExample.Forcing.UnseparatedStepsIn.univ_iff}
+- {property: NA, theorem: TopologyByExample.Forcing.NontrivialAutomorphismIn.univ_iff}
+- {property: SQ, theorem: TopologyByExample.Forcing.seqCompactPointsFullIn_univ_iff}
+- {property: PP, theorem: TopologyByExample.Forcing.PointFamiliesFreeIn.univ_iff}

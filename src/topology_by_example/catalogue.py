@@ -14,7 +14,7 @@ import subprocess
 from pathlib import Path
 import tempfile
 
-from . import cardinals as cf, compact_profiles, reuse_evidence
+from . import cardinals as cf, compact_profiles, reuse_evidence, universes
 from .finite_profiles import finite_t0_claims
 from .content import load_content, space_requirements
 from .content_lean import (
@@ -766,6 +766,7 @@ def main():
         "finite-sum": finite_sum_claims,
         "finite-t0": finite_t0_claims,
         "compact-inputs": compact_profiles.claims,
+        "universe-profiles": universes.profile_claims,
         "crosswalk": crosswalk,
     }
     parser.add_argument("sections", nargs="*")
