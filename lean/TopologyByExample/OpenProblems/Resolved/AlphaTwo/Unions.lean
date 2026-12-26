@@ -90,7 +90,7 @@ private theorem countable_union (A : ℕ → Set ℝ) (h : ∀ i, Select (zero (
   rw [hk n, ← hm]
   exact hg m
 
-/-- For bounding number ℵ₁ the union in the question is countable. -/
+/-- For bounding number ℵ₁ the family of subspaces in the question is countable. -/
 public theorem cp_union_of_bounding_eq_aleph_one
     (hb : CardinalCharacteristics.boundingNumber = ℵ₁) : CpUnionBelowBPreservesS1Gamma0Gamma0 := by
   intro F hf h

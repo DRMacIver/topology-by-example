@@ -10,8 +10,8 @@ lean_declaration: TopologyByExample.OpenProblems.Resolved.AlphaTwo.cp_union_of_b
 forcing_declaration: TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC
 points: 30
 notes: >-
-  When 𝔟 equals ℵ₁, the union is countable. The family and sequence formulations of the
-  selection principle agree by discarding growing finite initial segments of an
+  When 𝔟 equals ℵ₁, the family of subspaces is countable. The family and sequence
+  formulations of the selection principle agree by discarding growing initial segments of an
   enumeration. Repeat each row infinitely often with longer and longer initial segments
   omitted. A convergent diagonal on one subspace gives a refinement in which every
   diagonal converges there. Iterate over the subspaces and take the nth choice after the
