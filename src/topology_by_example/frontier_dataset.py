@@ -81,7 +81,6 @@ def export_property_metadata(content: Content) -> dict[str, dict[str, Any]]:
             "lean_modules": ["TopologyByExample"],
             "phrase_pos": _STANDALONE_PHRASES.get(prop.forms.predicate, prop.forms.predicate),
             "phrase_neg": _STANDALONE_PHRASES.get(prop.forms.negation, prop.forms.negation),
-            "role": prop.role,
         }
     return meta
 

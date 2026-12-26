@@ -42,7 +42,9 @@ pub struct PropertyExportMeta {
     pub phrase_pos: String,
     #[serde(default)]
     pub phrase_neg: String,
-    #[serde(default)]
+    // Accept earlier input files, but leave the site's main/secondary
+    // classification out of the mathematical glossary.
+    #[serde(default, skip_serializing)]
     pub role: String,
 }
 

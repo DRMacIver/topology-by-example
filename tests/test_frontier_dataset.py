@@ -76,6 +76,8 @@ def test_complete_definition_and_signed_predicates():
     meta = export_property_metadata(SimpleNamespace(properties={"p": p}))["p"]
     assert meta["definition_prose"] == "One.\n\nTwo.\n\nThree."
     assert meta["lean_neg"] == "¬((P X) ∧ (Q X))"
+    p.role = "secondary"
+    assert export_property_metadata(SimpleNamespace(properties={"p": p}))["p"] == meta
     p.forms = SimpleNamespace(predicate="has open components", negation="does not have open components")
     standalone = export_property_metadata(SimpleNamespace(properties={"p": p}))["p"]
     assert standalone["phrase_pos"] == "has all its connected components open"
@@ -348,6 +350,7 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     pack_deterministic_tarball(exp_dir, archive, root)
     manifest, files = read_bundle(archive)
     assert manifest["dataset_id"] == "TBE-EVAL-FQ"
+    assert all("role" not in prop for prop in json.loads(files["properties.json"]))
     assert files["CANARY.txt"].startswith(b"tbe-eval-frontier-questions-canary:")
     assert manifest["question_count"] == 2
 
