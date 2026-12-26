@@ -11,7 +11,7 @@ import pytest
 
 from topology_by_example.pair_coverage import Theory
 from topology_by_example.subspaces import REL, bounds, paired_sums, search
-from topology_by_example.subspaces.examples import Inclusion, structural, witnesses
+from topology_by_example.subspaces.examples import Inclusion, clopen_sum, structural, witnesses
 from topology_by_example.subspaces.survey import survey, write_cells, write_refutations, write_rules
 from topology_by_example.subspaces.theory import applies, doubled, embedding_rules, qualifiers
 
@@ -129,6 +129,18 @@ def test_distinct_placements_stay_separate():
     assert search.structural_embedding('point', 'point', kb) == ('identity', ('~proper',))
     with pytest.raises(ValueError, match='unconditional'):
         search.structural_embedding('point', 'sierpinski', kb)
+
+
+def test_clopen_obstructions_require_the_same_nonempty_summand():
+    profiles = {'a': {('p', False), ('empty-space-property', False)},
+                'b': {('p', False), ('q', False)}}
+    for z in profiles:
+        with pytest.raises(ValueError, match='Missing summand evidence'):
+            clopen_sum(profiles, 'y', z, 'p', 'q')
+    profiles['a'].add(('q', False))
+    inc = clopen_sum(profiles, 'y', 'a', 'p', 'q')
+    assert inc.subspace == 'y' and inc.ambient is None
+    assert set(inc.signs.split()) == {'proper', 'open', 'closed', '~X.p', '~X.q'}
 
 
 def test_search_and_recipe_filtering():

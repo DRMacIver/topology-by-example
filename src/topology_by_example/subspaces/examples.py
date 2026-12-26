@@ -169,6 +169,19 @@ NAMED = (
 )
 
 
+def clopen_sum(profiles, y, z, *failures):
+    """Use the first summand as the image and the second for the obstructions.
+
+    Each listed property passes to clopen subspaces. A witness to failure
+    must be present on the *same* nonempty second summand for all of them.
+    """
+    missing = {NONEMPTY, *((p, False) for p in failures)} - profiles[z]
+    if missing:
+        raise ValueError(f'Missing summand evidence on {z}: {sorted(missing)}')
+    signs = ' '.join([*(f'~X.{p}' for p in failures), 'proper open closed'])
+    return Inclusion(None, y, signs, f'clopen summand with {z}')
+
+
 def templates(profiles):
     """Constructions whose endpoints need not have names in the inventory."""
     def reps(*props):
@@ -235,10 +248,9 @@ def templates(profiles):
         z = next(reps('~' + p, '~' + EMPTY))
         yield Inclusion(None, 'rationals', f'~X.{p} {signs}', f'rationalsSummand/{z}')
     yield Inclusion(None, 'rationals', 'X.dowker ' + signs, 'dowkerSum/balogh-dowker')
-    yield Inclusion(None, 'real-line', '~X.connected-quasicomponents open closed proper',
-                    'clopen summand with modified-fort')
-    yield Inclusion(None, 'balogh-dowker', '~X.coherent ~X.quasi-sober ~X.well-filtered '
-                    'proper open closed', 'clopen summand with alexandroff-duplicate-cofinite-naturals')
+    yield clopen_sum(profiles, 'real-line', 'modified-fort', 'connected-quasicomponents')
+    yield clopen_sum(profiles, 'balogh-dowker', 'alexandroff-duplicate-cofinite-naturals',
+                     'coherent', 'quasi-sober', 'well-filtered')
 
 
 def examples(content, profiles, kb, named, replays):
