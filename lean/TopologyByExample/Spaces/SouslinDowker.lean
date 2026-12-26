@@ -36,6 +36,9 @@ namespace Point
 
 variable {T : Tree}
 
+instance : Infinite (Point T) :=
+  Cardinal.aleph0_le_mk_iff.mp (by rw [cardinality]; exact Cardinal.aleph0_le_aleph 1)
+
 instance : LocallyCountableSpace (Point T) where
   out p := by
     obtain ⟨u, hu, hp, hc⟩ := locally_countable p
