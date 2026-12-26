@@ -4469,6 +4469,7 @@ public import TopologyByExample.Theorems.Subspaces.Dense
 public import TopologyByExample.Theorems.Subspaces.Dispersion
 public import TopologyByExample.Theorems.Subspaces.DoubleArrow
 public import TopologyByExample.Theorems.Subspaces.Dowker
+public import TopologyByExample.Theorems.Subspaces.Images
 public import TopologyByExample.Theorems.Subspaces.LocalOrder
 public import TopologyByExample.Theorems.Subspaces.LocallyClosed
 public import TopologyByExample.Theorems.Subspaces.Neighbourhoods

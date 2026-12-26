@@ -1726,13 +1726,7 @@ impl DpllEnv {
             }
         }
         let mut rels = self.rels.clone();
-        if rels.close_with_bits(
-            &m_true,
-            &m_false,
-            kb.prop_idx.get("empty-space-property").copied(),
-            kb.prop_compact,
-            kb.prop_t2,
-        ) {
+        if rels.close_with_bits(&m_true, &m_false, |p| kb.prop_idx.get(p).copied()) {
             return None;
         }
         let mut cards = self.cards.clone();
@@ -1934,13 +1928,7 @@ impl DpllEnv {
 
             // 3. Close relation upgrades (compact + t2 => closed, closed + dense => homeo) & transitivity.
             //    Also wire product structural embeddings when other factor is known nonempty!
-            if self.rels.close_with_bits(
-                &known_true,
-                &known_false,
-                kb.prop_idx.get("empty-space-property").copied(),
-                kb.prop_compact,
-                kb.prop_t2,
-            ) {
+            if self.rels.close_with_bits(&known_true, &known_false, |p| kb.prop_idx.get(p).copied()) {
                 changed = true;
             }
             // Some structural embeddings have additional image properties only under

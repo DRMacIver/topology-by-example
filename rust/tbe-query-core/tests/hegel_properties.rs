@@ -855,6 +855,37 @@ fn signed_image_placements() {
 }
 
 #[test]
+fn signed_image_endpoint_hypotheses() {
+    let proofs = [
+        ("embeds(y,x) & discrete(x)", "clopen"),
+        ("embeds(y,x) & t1(x) & finite(y)", "closed"),
+        ("embeds(y,x) & countable-sets-closed(x) & countable(y)", "closed"),
+        ("embeds(y,x) & compact(y) & kc-space(x)", "closed"),
+        ("embeds(y,x) & countably-compact(y) & strongly-kc(x)", "closed"),
+        ("embeds(y,x) & compact(y) & t2(y) & weak-hausdorff(x)", "closed"),
+        ("embeds(y,x) & compact(y) & r1(x)", "compact-closure"),
+        ("embeds(y,x) & discrete(y) & t-d(x)", "locally-closed"),
+        ("embeds(y,x) & discrete(y) & t1(x)", "locally-closed"),
+        ("embeds(y,x) & weakly-locally-compact(y) & kc-space(x)", "locally-closed"),
+        ("embeds(proper,y,x) & discrete(y) & connected(x) & t1(x)", "nowhere-dense"),
+        ("embeds(clopen,y,x) & ~empty-space-property(y) & connected(x)", "~proper"),
+        ("embeds(y,x) & ~empty-space-property(y) & indiscrete(x)", "dense"),
+        ("embeds(~nowhere-dense,y,x) & hyperconnected(x)", "dense"),
+        ("embeds(open,y,x) & partition-topology(x)", "closed"),
+        ("embeds(closed,y,x) & partition-topology(x)", "open"),
+        ("embeds(~open,y,x) & door(x)", "closed"),
+        ("embeds(~closed,y,x) & door(x)", "open"),
+        ("embeds(y,x) & door(x)", "locally-closed"),
+        ("embeds(y,x) & ~empty-space-property(y) & subsingleton(x)", "~proper"),
+        ("embeds(proper closed,y,x) & discrete(y) & connected(x)", "nowhere-dense"),
+        ("embeds(locally-closed ~open,y,x) & subsingleton(y)", "nowhere-dense"),
+        ("embeds(locally-closed ~nowhere-dense,y,x) & subsingleton(y)", "open"),
+    ]
+    .map(|(given, goal)| yes_proof(&format!("forall(x,y, ({given}) -> embeds({goal},y,x))")));
+    verify_batch(&proofs);
+}
+
+#[test]
 fn signed_image_classical_subspaces() {
     let proofs = [
         "embeds(dense proper ~open ~closed ~locally-closed ~compact-closure, rationals, real-line)",

@@ -12,6 +12,7 @@ public import Mathlib.Topology.GDelta.Basic
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.Subspaces.Core
+public import TopologyByExample.Theorems.Subspaces.Images
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Wip.Subspaces.Cubes
 public import TopologyByExample.Wip.Subspaces.CWArens
@@ -81,23 +82,13 @@ theorem locallyCompact [LocallyCompactSpace X] (h : IsLocallyClosed Y) :
 
 /-- Discrete subspaces are locally closed as soon as singletons are locally closed. -/
 theorem locallyClosed_of_discrete [TDSpace X] (h : IsDiscrete Y) :
-    IsLocallyClosed Y := by
-  refine isLocallyClosed_iff_isLocallyClosedAt.mpr fun x hx ↦ ?_
-  apply ((TDSpace.isLocallyClosed_singleton x).isLocallyClosedAt (mem_singleton x)).congr
-  rw [← nhdsWithin_eq_iff_eventuallyEqSet, h.nhdsWithin x hx, nhdsWithin_singleton]
+    IsLocallyClosed Y :=
+  Subspaces.locallyClosed_of_discrete h
 
 /-- Compact neighbourhoods in a subspace of a KC space are closed in the ambient space. -/
 theorem locallyClosed_of_weaklyLocallyCompact [KCSpace X] [WeaklyLocallyCompactSpace Y] :
-    IsLocallyClosed Y := by
-  refine isLocallyClosed_iff_isLocallyClosedAt.mpr fun x hx ↦ ?_
-  obtain ⟨K, hc, hk⟩ := exists_compact_mem_nhds (⟨x, hx⟩ : Y)
-  rw [IsInducing.subtypeVal.nhds_eq_comap, Filter.mem_comap] at hk
-  obtain ⟨U, hu, h⟩ := hk
-  refine ⟨U, hu, Subtype.val '' K,
-    KCSpace.isClosed_of_isCompact _ (hc.image continuous_subtypeVal), ?_⟩
-  ext z
-  exact ⟨fun ⟨hz, hy⟩ ↦ ⟨hz, ⟨z, hy⟩, h hz, rfl⟩,
-    fun ⟨hz, t, _, eq⟩ ↦ ⟨hz, eq ▸ t.property⟩⟩
+    IsLocallyClosed Y :=
+  Subspaces.locallyClosed_of_weaklyLocallyCompact
 
 /-- With compact closure in a Hausdorff space, local closedness gives local compactness. -/
 theorem locallyCompact_of_compactClosure [T2Space X] (h : IsLocallyClosed Y)

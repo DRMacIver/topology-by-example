@@ -325,7 +325,11 @@ impl RelationGraph {
         compact_pi: Option<usize>,
         t2_pi: Option<usize>,
     ) -> bool {
-        self.close_with_bits(known_props, &[], None, compact_pi, t2_pi)
+        self.close_with_bits(known_props, &[], |name| match name {
+            "compact" => compact_pi,
+            "t2" => t2_pi,
+            _ => None,
+        })
     }
 
     /// Bitset variant of `close`, including negative properties of the endpoints.
@@ -333,19 +337,11 @@ impl RelationGraph {
         &mut self,
         known_true: &[Vec<u64>],
         known_false: &[Vec<u64>],
-        empty: Option<usize>,
-        compact: Option<usize>,
-        hausdorff: Option<usize>,
+        property_idx: impl Fn(&str) -> Option<usize>,
     ) -> bool {
         self.close_with(|g| {
-            let pi = match g.name {
-                "empty-space-property" => empty,
-                "compact" => compact,
-                "t2" => hausdorff,
-                _ => None,
-            };
             let bits = if g.positive { known_true } else { known_false };
-            pi.is_some_and(|pi| {
+            property_idx(g.name).is_some_and(|pi| {
                 bits.get(g.space)
                     .is_some_and(|b| (b[pi / 64] >> (pi % 64)) & 1 != 0)
             })

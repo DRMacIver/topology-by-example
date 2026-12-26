@@ -7,6 +7,8 @@ use serde::{Deserialize, Serialize};
 
 pub(crate) const MODULE: &str = "TopologyByExample.Theorems.SubspaceMaps";
 pub(crate) const LEMMAS: &str = "TopologyByExample.SubspaceMaps";
+pub(crate) const IMAGES_MODULE: &str = "TopologyByExample.Theorems.Subspaces.Images";
+pub(crate) const SUBSPACES: &str = "TopologyByExample.Subspaces";
 
 // Keep the boolean fields of the serialized KB, including closed/open/dense from older KBs,
 // and give the parser and the proof rules a common way to iterate over signed predicates.
@@ -200,24 +202,19 @@ impl EmbedQuals {
     pub(crate) fn with_guards(
         self,
         known: impl Fn(ImageGuard) -> bool,
-        mut record: impl FnMut(ImageGuard),
+        mut record: impl FnMut(usize),
     ) -> Self {
         let mut q = self.close();
         loop {
             let before = q;
-            for guard in ImageGuard::ALL {
-                if !known(guard) {
-                    continue;
-                }
-                let old = q;
-                for &(out, required, g, _) in GUARDED {
-                    if g == guard && q.has(required) {
-                        q.insert(out);
-                    }
-                }
-                if old != q {
+            for (i, &(out, required, guards, _)) in GUARDED.iter().enumerate() {
+                if !q.has(out)
+                    && required.iter().all(|&r| q.has(r))
+                    && guards.iter().all(|&g| known(g))
+                {
+                    q.insert(out);
                     q = q.close();
-                    record(guard);
+                    record(i);
                 }
             }
             if q == before {
@@ -374,20 +371,11 @@ pub enum ImageGuard {
     CompactTarget,
     NoncompactSource,
     NoncompactTarget,
+    Source(&'static str),
+    Target(&'static str),
 }
 
 impl ImageGuard {
-    pub(crate) const ALL: [Self; 8] = [
-        Self::EmptySource,
-        Self::EmptyTarget,
-        Self::NonemptySource,
-        Self::NonemptyTarget,
-        Self::CompactSource,
-        Self::CompactTarget,
-        Self::NoncompactSource,
-        Self::NoncompactTarget,
-    ];
-
     pub(crate) fn property(self, source: usize, target: usize) -> (usize, &'static str, bool) {
         match self {
             Self::EmptySource => (source, "empty-space-property", true),
@@ -398,63 +386,213 @@ impl ImageGuard {
             Self::CompactTarget => (target, "compact", true),
             Self::NoncompactSource => (source, "compact", false),
             Self::NoncompactTarget => (target, "compact", false),
+            Self::Source(p) => (source, p, true),
+            Self::Target(p) => (target, p, true),
         }
     }
 }
 
 use ImageGuard::*;
 
-/// Result, requirement on the embedding, guard, proof from the requirement and guard.
-pub(crate) type GuardedRule = (Image, Image, ImageGuard, fn(&str, &str, &str) -> String);
+/// Result, requirements on one map, endpoint guards, and a Lean term built from
+/// the image proofs, the space proofs and the underlying embedding, in that order.
+pub(crate) type GuardedRule = (
+    Image,
+    &'static [Image],
+    &'static [ImageGuard],
+    fn(&str, &str, &str) -> String,
+);
 
 pub(crate) const GUARDED: &[GuardedRule] = &[
-    (Closed, Embedding, EmptySource, |e, _, _| {
+    (Closed, &[Embedding], &[EmptySource], |e, _, _| {
         format!("⟨{e}, by rw [Set.range_eq_empty]; exact isClosed_empty⟩")
     }),
-    (Open, Embedding, EmptySource, |_, _, _| {
+    (Open, &[Embedding], &[EmptySource], |_, _, _| {
         "Topology.IsOpenEmbedding.of_isEmpty _".to_string()
     }),
-    (NowhereDense, Embedding, EmptySource, |_, _, _| {
+    (NowhereDense, &[Embedding], &[EmptySource], |_, _, _| {
         "by rw [Set.range_eq_empty]; exact isNowhereDense_empty".to_string()
     }),
-    (CompactClosure, Embedding, EmptySource, |_, _, _| {
+    (CompactClosure, &[Embedding], &[EmptySource], |_, _, _| {
         "by rw [Set.range_eq_empty, closure_empty]; exact isCompact_empty".to_string()
     }),
-    (Onto, Embedding, EmptyTarget, |_, _, _| {
+    (Onto, &[Embedding], &[EmptyTarget], |_, _, _| {
         "fun y => isEmptyElim y".to_string()
     }),
-    (NotNowhereDense, Open, NonemptySource, |o, h, _| {
+    (NotNowhereDense, &[Open], &[NonemptySource], |o, h, _| {
         format!("fun hn => {h} ({LEMMAS}.isEmpty_of_open_nowhereDense {o} hn)")
     }),
-    (NotOpen, NowhereDense, NonemptySource, |n, h, e| {
+    (NotOpen, &[NowhereDense], &[NonemptySource], |n, h, e| {
         format!("fun ho => {h} ({LEMMAS}.isEmpty_of_open_nowhereDense ⟨{e}, ho⟩ {n})")
     }),
-    (NotNowhereDense, Dense, NonemptyTarget, |d, h, _| {
+    (NotNowhereDense, &[Dense], &[NonemptyTarget], |d, h, _| {
         format!("fun hn => {h} ({LEMMAS}.isEmpty_of_dense_nowhereDense {d} hn)")
     }),
-    (NotDense, NowhereDense, NonemptyTarget, |n, h, _| {
+    (NotDense, &[NowhereDense], &[NonemptyTarget], |n, h, _| {
         format!("fun hd => {h} ({LEMMAS}.isEmpty_of_dense_nowhereDense hd {n})")
     }),
-    (CompactClosure, Closed, CompactSource, |c, h, _| {
+    (CompactClosure, &[Closed], &[CompactSource], |c, h, _| {
         format!("({LEMMAS}.compactClosure_iff_closed {c}).mpr {h}")
     }),
-    (CompactClosure, Embedding, CompactTarget, |_, _, _| {
+    (CompactClosure, &[Embedding], &[CompactTarget], |_, _, _| {
         "isClosed_closure.isCompact".to_string()
     }),
-    (NotCompactClosure, Closed, NoncompactSource, |c, h, _| {
-        format!("mt ({LEMMAS}.compactClosure_iff_closed {c}).mp {h}")
+    (
+        NotCompactClosure,
+        &[Closed],
+        &[NoncompactSource],
+        |c, h, _| format!("mt ({LEMMAS}.compactClosure_iff_closed {c}).mp {h}"),
+    ),
+    (
+        NotCompactClosure,
+        &[Dense],
+        &[NoncompactTarget],
+        |d, h, _| format!("mt ({LEMMAS}.compactClosure_iff_dense {d}).mp {h}"),
+    ),
+    (
+        NotClosed,
+        &[CompactClosure],
+        &[NoncompactSource],
+        |k, h, e| format!("fun hc => {h} (({LEMMAS}.compactClosure_iff_closed ⟨{e}, hc⟩).mp {k})"),
+    ),
+    (
+        NotClosed,
+        &[NotCompactClosure],
+        &[CompactSource],
+        |k, h, e| format!("fun hc => {k} (({LEMMAS}.compactClosure_iff_closed ⟨{e}, hc⟩).mpr {h})"),
+    ),
+    (
+        NotDense,
+        &[CompactClosure],
+        &[NoncompactTarget],
+        |k, h, _| format!("fun hd => {h} (({LEMMAS}.compactClosure_iff_dense hd).mp {k})"),
+    ),
+    (Open, &[Embedding], &[Target("discrete")], |e, _, _| {
+        format!("⟨{e}, isOpen_discrete _⟩")
     }),
-    (NotCompactClosure, Dense, NoncompactTarget, |d, h, _| {
-        format!("mt ({LEMMAS}.compactClosure_iff_dense {d}).mp {h}")
+    (Closed, &[Embedding], &[Target("discrete")], |e, _, _| {
+        format!("⟨{e}, isClosed_discrete _⟩")
     }),
-    (NotClosed, CompactClosure, NoncompactSource, |k, h, e| {
-        format!("fun hc => {h} (({LEMMAS}.compactClosure_iff_closed ⟨{e}, hc⟩).mp {k})")
+    (
+        Closed,
+        &[Embedding],
+        &[Source("finite"), Target("t1")],
+        |e, _, _| format!("⟨{e}, (Set.finite_range _).isClosed⟩"),
+    ),
+    (
+        Closed,
+        &[Embedding],
+        &[Source("countable"), Target("countable-sets-closed")],
+        |e, _, _| {
+            format!("⟨{e}, TopologyByExample.CountableSetsClosed.out _ (Set.countable_range _)⟩")
+        },
+    ),
+    (
+        Closed,
+        &[Embedding],
+        &[CompactSource, Target("kc-space")],
+        |e, h, _| format!("{SUBSPACES}.Images.compactKC {e} {h}"),
+    ),
+    (
+        Closed,
+        &[Embedding],
+        &[Source("countably-compact"), Target("strongly-kc")],
+        |e, h, _| format!("{SUBSPACES}.Images.countablyCompact {e} {h}"),
+    ),
+    (
+        Closed,
+        &[Embedding],
+        &[CompactSource, Source("t2"), Target("weak-hausdorff")],
+        |e, h, _| format!("{SUBSPACES}.Images.compactWeakHausdorff {e} {h}"),
+    ),
+    (
+        CompactClosure,
+        &[Embedding],
+        &[CompactSource, Target("r1")],
+        |e, h, _| format!("{SUBSPACES}.Images.compactClosure {e} {h}"),
+    ),
+    (
+        LocallyClosed,
+        &[Embedding],
+        &[Source("discrete"), Target("t-d")],
+        |e, h, _| format!("{SUBSPACES}.Images.discrete {e} {h}"),
+    ),
+    (
+        LocallyClosed,
+        &[Embedding],
+        &[Source("weakly-locally-compact"), Target("kc-space")],
+        |e, h, _| format!("{SUBSPACES}.Images.weaklyLocallyCompact {e} {h}"),
+    ),
+    (
+        NowhereDense,
+        &[Proper],
+        &[Source("discrete"), Target("connected"), Target("t1")],
+        |p, h, e| format!("{SUBSPACES}.Images.properDiscrete {e} {p} {h}"),
+    ),
+    (
+        Onto,
+        &[Open, Closed],
+        &[NonemptySource, Target("connected")],
+        |oc, h, _| format!("{SUBSPACES}.Images.clopen {oc} {h}"),
+    ),
+    (
+        Onto,
+        &[Embedding],
+        &[NonemptySource, Target("subsingleton")],
+        |_, h, _| format!("{SUBSPACES}.Images.onto {h}"),
+    ),
+    (
+        NowhereDense,
+        &[Closed, Proper],
+        &[Source("discrete"), Target("connected")],
+        |cp, h, _| format!("{SUBSPACES}.Images.closedDiscrete {cp} {h}"),
+    ),
+    (
+        NowhereDense,
+        &[LocallyClosed, NotOpen],
+        &[Source("subsingleton")],
+        |lo, h, _| format!("{SUBSPACES}.Images.singleNowhere {lo} {h}"),
+    ),
+    (
+        Open,
+        &[LocallyClosed, NotNowhereDense],
+        &[Source("subsingleton")],
+        |ln, h, e| format!("{SUBSPACES}.Images.singleOpen {e} {ln} {h}"),
+    ),
+    (
+        Dense,
+        &[Embedding],
+        &[NonemptySource, Target("indiscrete")],
+        |_, h, _| format!("{SUBSPACES}.Images.indiscrete {h}"),
+    ),
+    (
+        Dense,
+        &[NotNowhereDense],
+        &[Target("hyperconnected")],
+        |n, _, _| format!("{SUBSPACES}.dense_of_somewhereDense {n}"),
+    ),
+    (
+        Closed,
+        &[Open],
+        &[Target("partition-topology")],
+        |o, _, e| {
+            format!("⟨{e}, TopologyByExample.PartitionTopologySpace.closed _ {o}.isOpen_range⟩")
+        },
+    ),
+    (
+        Open,
+        &[Closed],
+        &[Target("partition-topology")],
+        |c, _, e| format!("⟨{e}, {SUBSPACES}.open_of_partition {c}.isClosed_range⟩"),
+    ),
+    (Closed, &[NotOpen], &[Target("door")], |o, _, e| {
+        format!("⟨{e}, (TopologyByExample.DoorSpace.out _).resolve_left {o}⟩")
     }),
-    (NotClosed, NotCompactClosure, CompactSource, |k, h, e| {
-        format!("fun hc => {k} (({LEMMAS}.compactClosure_iff_closed ⟨{e}, hc⟩).mpr {h})")
+    (Open, &[NotClosed], &[Target("door")], |c, _, e| {
+        format!("⟨{e}, (TopologyByExample.DoorSpace.out _).resolve_right {c}⟩")
     }),
-    (NotDense, CompactClosure, NoncompactTarget, |k, h, _| {
-        format!("fun hd => {h} (({LEMMAS}.compactClosure_iff_dense hd).mp {k})")
+    (LocallyClosed, &[Embedding], &[Target("door")], |_, _, _| {
+        "Or.elim (TopologyByExample.DoorSpace.out _) IsOpen.isLocallyClosed IsClosed.isLocallyClosed".into()
     }),
 ];
 
@@ -537,6 +675,14 @@ mod tests {
                 for b in (0..8).filter(|&b| b & !c == 0) {
                     for a in (0..8).filter(|&a| a & !b == 0) {
                         let q = image_of(a, b, &up);
+                        let subsets =
+                            || (0..8).filter(|&s| s & !b == 0).map(|s| image_of(s, b, &up));
+                        let discrete = |s: u8| {
+                            (0..3).all(|i| {
+                                let x = 1 << i;
+                                s & x == 0 || up[i] & s == x
+                            })
+                        };
                         let known = |guard| match guard {
                             EmptySource => a == 0,
                             EmptyTarget => b == 0,
@@ -544,6 +690,39 @@ mod tests {
                             NonemptyTarget => b != 0,
                             CompactSource | CompactTarget => true,
                             NoncompactSource | NoncompactTarget => false,
+                            Source(
+                                "countable"
+                                | "finite"
+                                | "countably-compact"
+                                | "weakly-locally-compact",
+                            ) => true,
+                            Source("discrete" | "t2") => discrete(a),
+                            Source("subsingleton") => a.count_ones() <= 1,
+                            Target("subsingleton") => b.count_ones() <= 1,
+                            Target(
+                                "discrete"
+                                | "t1"
+                                | "countable-sets-closed"
+                                | "kc-space"
+                                | "strongly-kc"
+                                | "weak-hausdorff",
+                            ) => discrete(b),
+                            Target("t-d") => {
+                                (0..3).all(|i| image_of(b & (1 << i), b, &up).locally_closed)
+                            }
+                            Target("partition-topology" | "r1") => {
+                                subsets().all(|s| !s.open || s.closed)
+                            }
+                            Target("indiscrete") => {
+                                subsets().all(|s| !s.open || !s.proper || s.nowhere_dense)
+                            }
+                            Target("door") => subsets().all(|s| s.open || s.closed),
+                            Target("hyperconnected") => {
+                                subsets().all(|s| !s.open || s.dense || s.nowhere_dense)
+                            }
+                            Target("connected") => subsets()
+                                .all(|s| !s.open || !s.closed || !s.proper || s.nowhere_dense),
+                            _ => panic!("unhandled finite guard {guard:?}"),
                         };
                         assert_eq!(q.with_guards(known, |_| ()), q);
                         let comp = q.then(image_of(b, c, &up));

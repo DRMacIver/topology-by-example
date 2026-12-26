@@ -47,7 +47,8 @@ theorem isolated_open [h : HasIsolatedPoint Y] (hf : IsOpenEmbedding f) : HasIso
   exact ⟨f y, by simpa only [image_singleton] using hf.isOpenMap _ hy⟩
 
 /-- Closed points of a closed subspace are closed in the ambient space. -/
-theorem closedPoint_closed [h : HasClosedPoint Y] (hf : IsClosedEmbedding f) : HasClosedPoint X := by
+theorem closedPoint_closed [h : HasClosedPoint Y] (hf : IsClosedEmbedding f) :
+    HasClosedPoint X := by
   obtain ⟨y, hy⟩ := h.exists_isClosed
   exact ⟨f y, by simpa only [image_singleton] using hf.isClosedMap _ hy⟩
 

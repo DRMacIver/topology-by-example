@@ -75,7 +75,8 @@ public theorem weakLocalContractible (ho : IsOpenEmbedding f) (hc : IsClosedEmbe
 public theorem weakLocalSimple (ho : IsOpenEmbedding f) (hc : IsClosedEmbedding f)
     (h : WeakLocalSimple X) : WeakLocalSimple Y :=
   pull_around ho hc h (fun _ _ ↦ isPreconnected_iff_preconnectedSpace.mpr inferInstance)
-    fun _ hs ↦ (ho.isEmbedding.homeomorphOfSubsetRange hs).toHomotopyEquiv.simplyConnectedSpace_iff.mpr
+    fun _ hs ↦
+      (ho.isEmbedding.homeomorphOfSubsetRange hs).toHomotopyEquiv.simplyConnectedSpace_iff.mpr
 
 /-- Clopen subspaces preserve the existence of connected neighbourhoods. -/
 public theorem openComponents (ho : IsOpenEmbedding f) (hc : IsClosedEmbedding f)

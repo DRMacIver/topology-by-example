@@ -42,7 +42,8 @@ public theorem ultraconnected [UltraconnectedSpace X] (hf : IsClosedEmbedding f)
   exact ⟨u, hu, hf.injective he ▸ hv⟩
 
 /-- A clopen separator of the images restricts to one for the given closed pair. -/
-public theorem ultranormal [UltranormalSpace X] (hf : IsClosedEmbedding f) : UltranormalSpace Y := by
+public theorem ultranormal [UltranormalSpace X] (hf : IsClosedEmbedding f) :
+    UltranormalSpace Y := by
   constructor
   intro A B ha hb hd
   obtain ⟨U, hu, ha', hb'⟩ := UltranormalSpace.out _ _ (hf.isClosedMap A ha)

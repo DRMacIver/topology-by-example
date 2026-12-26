@@ -70,8 +70,8 @@ pub enum MapDeriv {
     ClosedDense { embedding: Arc<MapDeriv>, inverse: bool },
     /// The same map, which is closed since its source is compact and its target Hausdorff.
     CompactToT2(Arc<MapDeriv>),
-    /// A property of one endpoint gives additional facts about this particular embedding.
-    ImageVia { embedding: Arc<MapDeriv>, guard: ImageGuard },
+    /// An image rule whose endpoint hypotheses hold for this particular embedding.
+    ImageVia { embedding: Arc<MapDeriv>, rule: usize },
     /// The first map followed by the second.
     Comp(Arc<MapDeriv>, Arc<MapDeriv>),
 }
@@ -157,10 +157,10 @@ impl MapDeriv {
         let mut deriv = self.clone();
         let q = quals.with_guards(
             |guard| known(self.image_guard(guard)),
-            |guard| {
+            |rule| {
                 deriv = Arc::new(Self::ImageVia {
                     embedding: deriv.clone(),
-                    guard,
+                    rule,
                 })
             },
         );
@@ -181,9 +181,11 @@ impl MapDeriv {
                 MapDeriv::Given { .. } | MapDeriv::Homeo { .. } | MapDeriv::Unproved { .. } => {}
                 MapDeriv::Known { proof, .. } => add(&proof.guards, out),
                 MapDeriv::ClosedDense { embedding, .. } => walk(embedding, out),
-                MapDeriv::ImageVia { embedding, guard } => {
+                MapDeriv::ImageVia { embedding, rule } => {
                     walk(embedding, out);
-                    add(&[d.image_guard(*guard)], out);
+                    for guard in image::GUARDED[*rule].2 {
+                        add(&[d.image_guard(*guard)], out);
+                    }
                 }
                 MapDeriv::CompactToT2(inner) => {
                     walk(inner, out);
@@ -668,16 +670,17 @@ impl Replay<'_> {
                 Some(Facts::of_homeo(&self.homeo_term(d)?))
             }
             MapDeriv::Unproved { .. } => None,
-            MapDeriv::ImageVia { embedding, guard } => {
+            MapDeriv::ImageVia { embedding, rule } => {
                 let mut facts = self.facts(embedding)?;
-                let i = self.guards.iter().position(|g| g == &d.image_guard(*guard))?;
-                for &(out, required, g, term) in image::GUARDED {
-                    if g != *guard || facts.get(Field::Image(out)).is_some() {
-                        continue;
-                    }
-                    let Some(h) = facts.get(Field::Image(required)) else { continue };
+                let (out, required, guards, term) = image::GUARDED[*rule];
+                if facts.get(Field::Image(out)).is_none() {
+                    let images: Option<Vec<_>> = required.iter().map(|&r| facts.get(Field::Image(r))).collect();
+                    let props: Option<Vec<_>> = guards.iter().map(|&g| {
+                        let i = self.guards.iter().position(|p| p == &d.image_guard(g))?;
+                        Some(format!("hg{i}"))
+                    }).collect();
                     let e = facts.get(Field::Image(Image::Embedding))?;
-                    let proof = term(h, &format!("hg{i}"), e);
+                    let proof = term(&images?.join(" "), &props?.join(" "), e);
                     let statement = out.statement(&facts.function);
                     facts.set(Field::Image(out), Some(format!("(show {statement} from {proof})")));
                 }
@@ -790,6 +793,9 @@ impl MapDeriv {
         tactics.push(proof);
         if tactics.iter().any(|t| t.contains(image::LEMMAS)) {
             modules.push(image::MODULE.to_string());
+        }
+        if tactics.iter().any(|t| t.contains(image::SUBSPACES)) {
+            modules.push(image::IMAGES_MODULE.to_string());
         }
         if tactics.iter().any(|t| t.contains(FIBRES)) {
             modules.push(FIBRES_MODULE.to_string());

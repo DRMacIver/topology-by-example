@@ -3639,7 +3639,7 @@ dense connected rigid open subspace of the complement.
   local homotopy conditions, the strong Choquet game and regular open sets.
   `Clopen` uses retractions for pseudocompactness, quasicomponents and zero sets.
   `Saturation` treats specialisation, coherence and well-filteredness for locally closed images.
-  `Core`, `Dense` and `Points` cover isolated points, discrete images and transfers from
+  `Core`, `Dense`, `Images` and `Points` cover isolated points, discrete images and transfers from
   a dense subspace to the ambient space.
   `Sums` treats all seven image conditions under binary disjoint sums.
   `Biconnected`, `Cuts`, `Dispersion` and `LocalOrder` treat connectedness, domain theory and

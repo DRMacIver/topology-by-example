@@ -87,7 +87,8 @@ public theorem locallyContractible (hf : IsOpenEmbedding f) (h : LocalContractib
   pull_basis hf h fun _ hs ↦ (hf.isEmbedding.homeomorphOfSubsetRange hs).contractibleSpace_iff.mpr
 
 /-- A basis of simply connected open neighbourhoods restricts to an open subspace. -/
-public theorem locallySimplyConnected (hf : IsOpenEmbedding f) (h : LocalSimple X) : LocalSimple Y :=
+public theorem locallySimplyConnected (hf : IsOpenEmbedding f) (h : LocalSimple X) :
+    LocalSimple Y :=
   pull_basis hf h fun _ hs ↦
     (hf.isEmbedding.homeomorphOfSubsetRange hs).toHomotopyEquiv.simplyConnectedSpace_iff.mpr
 

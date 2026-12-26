@@ -63,7 +63,8 @@ public theorem compactOpenBasis [PrespectralSpace X] (hf : IsEmbedding f)
   exact hg.prespectralSpace
 
 /-- Sequentiality restricts through the closure. -/
-public theorem sequential [SequentialSpace X] (hf : IsEmbedding f) (hl : IsLocallyClosed (range f)) :
+public theorem sequential [SequentialSpace X] (hf : IsEmbedding f)
+    (hl : IsLocallyClosed (range f)) :
     SequentialSpace Y := by
   obtain ⟨_, hg⟩ := into_closure hf hl
   have := PointExtension.sequential_closed
@@ -127,7 +128,8 @@ public theorem pseudoradial [h : Pseudo X] (hf : IsEmbedding f)
     intro S _ _ _ hs x ht
     refine ⟨isClosed_closure.mem_of_tendsto ht (Eventually.of_forall fun i ↦ (hs i.property).1), ?_⟩
     rintro ⟨y, hy, rfl⟩
-    have ht' := ht.eventually (hl.isOpen_coborder.eventually_mem (subset_coborder (mem_range_self y)))
+    have ht' := ht.eventually
+      (hl.isOpen_coborder.eventually_mem (subset_coborder (mem_range_self y)))
     obtain ⟨a, htail⟩ := eventually_atTop.1 ht'
     have mem (i : S) : (max a i).val ∈ range f :=
       mem_coborder_iff_imp.mp (htail _ (le_max_left a i)) (hs (max a i).property).1
