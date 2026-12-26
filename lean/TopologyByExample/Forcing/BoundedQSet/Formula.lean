@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.PartitionForcing.Different.Nice
 public import TopologyByExample.Forcing.PartitionForcing.Names
 public import TopologyByExample.Forcing.Miller.ChainCondition
+import TopologyByExample.Forcing.Boolean.Inclusion
 import all TopologyByExample.Forcing.Examples.LaverModel
 
 /-!
@@ -455,15 +456,7 @@ theorem eval_eq {β : ZFSet.{u}} (hβ : β ∈ M.carrier) (P : ForcingPoset M.ca
   have h1 : (Q.eval hK).one = (E.stagePoset P hK hb hβ).one :=
     ((Q.eval_one hK).trans ((congrArg (val K) h₃).trans (val_check (ho ▸ hK.one_mem) _))).trans
       (E.poset_one _ _ _ _).symm
-  revert hp hl h1
-  generalize Q.eval hK = A
-  generalize E.stagePoset P hK hb hβ = B
-  intro hp hl h1
-  cases A
-  cases B
-  simp only at hp hl h1
-  subst hp hl h1
-  rfl
+  exact ForcingPoset.eq_of_data hp hl h1
 
 /-- A property of the posets in all models which contain `M` is supplied by the iterands. -/
 theorem supplies_spec {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}

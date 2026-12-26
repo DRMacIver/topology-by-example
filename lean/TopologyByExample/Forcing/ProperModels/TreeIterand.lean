@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 public import TopologyByExample.Forcing.TreePoset.Iterand
 import TopologyByExample.Forcing.TreePoset.Generic
 import TopologyByExample.Forcing.TreePoset.Properness
+import TopologyByExample.Forcing.Boolean.Inclusion
 
 /-!
 # The tree poset as an iterand
@@ -42,18 +43,11 @@ theorem totallyProper_treePoset {V : Set ZFSet.{u}} [TransitiveModel V] :
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ)
 
-private theorem poset_ext {V : Set ZFSet.{u}} [TransitiveModel V] {Q Q' : ForcingPoset V}
-    (h₁ : Q.P = Q'.P) (h₂ : Q.le = Q'.le) (h₃ : Q.one = Q'.one) : Q = Q' := by
-  cases Q; cases Q'
-  simp only at h₁ h₂ h₃
-  subst h₁ h₂ h₃
-  rfl
-
 /-- The iterand is the tree poset, or a poset with one condition if `ω₁` is not preserved. -/
 theorem supplies_treePoset :
     Supplies (iterSpec M hκ ho) fun N Q ↦ Q = orderPoset N.carrier (aleph1In M.carrier) := by
   intro β _ P ho Q h₁ h₂ h₃ K hK
-  refine poset_ext ?_ ?_ ?_
+  refine ForcingPoset.eq_of_data ?_ ?_ ?_
   · exact (Q.eval_P hK).trans (h₁ ▸ val_stageQP M P ho hK)
   · exact (Q.eval_le hK).trans (h₂ ▸ val_stageQle M P ho hK)
   · exact (Q.eval_one hK).trans (h₃ ▸ val_stageOne (ho ▸ hK.one_mem))

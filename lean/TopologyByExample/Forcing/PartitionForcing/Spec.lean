@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.PartitionForcing.Names
 public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 public import TopologyByExample.Forcing.Miller.ChainCondition
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Boolean.Inclusion
 import all TopologyByExample.Forcing.Examples.LaverModel
 
 /-!
@@ -333,15 +334,7 @@ theorem stage_eval {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier) {K : Set Z
   have ho' : (stagePoset M P hK hb hγM).one = rndBinSeqs.{u} := rfl
   rw [← ho'] at ho
   change Q.eval hK = stagePoset M P hK hb hγM
-  revert hp hl ho
-  generalize Q.eval hK = A
-  generalize stagePoset M P hK hb hγM = B
-  intro hp hl ho
-  cases A
-  cases B
-  simp only at hp hl ho
-  subst hp hl ho
-  rfl
+  exact ForcingPoset.eq_of_data hp hl ho
 
 /-- All iterands are finitely decisive. -/
 theorem spec_finitelyDecisive (γ) (hγ : γ ∈ aleph2In M.carrier) (K)

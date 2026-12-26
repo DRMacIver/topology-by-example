@@ -13,6 +13,7 @@ public import TopologyByExample.Forcing.PartitionForcing.Poset
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionPromise.Decisive
 import TopologyByExample.Forcing.Miller.Stage
+import TopologyByExample.Forcing.Boolean.Inclusion
 import all TopologyByExample.Forcing.TreePoset.Stage
 import all TopologyByExample.Forcing.QSetIteration.Truth
 import all TopologyByExample.Forcing.Examples.LaverModel
@@ -354,21 +355,13 @@ def promiseSpec : CSIterSpec M κ where
   stageQle_def := (definable_stageQle (M := M.carrier)).reindex (· + 1)
   stage_forced := fun _ _ P ho ↦ ⟨promiseForced M P ho, rfl, rfl, rfl, rfl⟩
 
-private theorem poset_ext {V : Set ZFSet.{u}} [TransitiveModel V] {A B : ForcingPoset V}
-    (hP : A.P = B.P) (hl : A.le = B.le) (ho : A.one = B.one) : A = B := by
-  cases A
-  cases B
-  simp only at hP hl ho
-  subst hP hl ho
-  rfl
-
 open ProperIteration
 
 /-- The iterand is the forcing with promises of the model reached. -/
 theorem supplies_promise :
     Supplies (promiseSpec M hκ ho) fun N Q ↦ Q = promisePoset N.carrier := by
   intro β _ P ho Q h₁ h₂ h₃ K hK
-  refine poset_ext ?_ ?_ ?_
+  refine ForcingPoset.eq_of_data ?_ ?_ ?_
   · exact (Q.eval_P hK).trans (h₁ ▸ val_stageQP M P ho hK)
   · exact (Q.eval_le hK).trans (h₂ ▸ val_stageQle M P ho hK)
   · exact (Q.eval_one hK).trans (h₃ ▸ val_stageOne (ho ▸ hK.one_mem))

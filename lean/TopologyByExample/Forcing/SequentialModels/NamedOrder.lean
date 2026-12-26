@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.PartitionForcing.Different.Nice
 public import TopologyByExample.Forcing.PartitionForcing.Names
 public import TopologyByExample.Forcing.Miller.ChainCondition
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Boolean.Inclusion
 import all TopologyByExample.Forcing.Examples.LaverModel
 
 /-!
@@ -565,15 +566,7 @@ theorem eval_eq (hβ : β ∈ M.carrier) (P : ForcingPoset M.carrier)
     rw [mem_val]
     exact ⟨fun ⟨_, _, h, _⟩ ↦ (ZFSet.notMem_empty _ h).elim,
       fun h ↦ (ZFSet.notMem_empty _ h).elim⟩
-  revert hp hl h1
-  generalize Q.eval hK = A
-  generalize E.stagePoset P ho hK hβ = B
-  intro hp hl h1
-  cases A
-  cases B
-  simp only at hp hl h1
-  subst hp hl h1
-  rfl
+  exact ForcingPoset.eq_of_data hp hl h1
 
 /-- The names of the conditions are small. -/
 theorem names_small (P : ForcingPoset M.carrier) :

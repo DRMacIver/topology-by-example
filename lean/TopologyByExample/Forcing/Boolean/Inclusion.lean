@@ -13,7 +13,7 @@ public import TopologyByExample.Forcing.Layer006
 Use `ForcingPoset.ofRelation` for an arbitrary preordering on an internal
 carrier with a specified weakest condition. For sets ordered by inclusion
 and partial functions ordered by extension only the bound is needed. We also restrict an order to a
-set of its conditions.
+set of its conditions. `ForcingPoset.eq_of_data` proves that two posets are equal.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -27,7 +27,6 @@ namespace TopologyByExample.Forcing.ForcingPoset
 
 open TransitiveModel
 
-
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {A o p q : ZFSet.{u}}
   {R : ZFSet.{u} → ZFSet.{u} → Prop}
 
@@ -38,6 +37,15 @@ theorem mem_relation :
   rintro ⟨a, ha, b, hb, e, h⟩
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e
   exact ⟨ha, hb, h⟩
+
+/-- Two posets with the same conditions, order and weakest condition are equal. -/
+theorem eq_of_data {Q Q' : ForcingPoset V} (hP : Q.P = Q'.P) (hl : Q.le = Q'.le)
+    (ho : Q.one = Q'.one) : Q = Q' := by
+  cases Q
+  cases Q'
+  simp only at hP hl ho
+  subst hP hl ho
+  rfl
 
 /-- Package a definable preorder, with stronger conditions on the left. -/
 def ofRelation (ha : A ∈ V) (ho : o ∈ A) (hr : Definable2 V R)

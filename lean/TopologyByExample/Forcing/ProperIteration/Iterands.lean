@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.Miller.Proper
 public import TopologyByExample.Forcing.Sacks.Spec
 import TopologyByExample.Forcing.Mathias.Real
 import TopologyByExample.Forcing.Miller.Real
+import TopologyByExample.Forcing.Boolean.Inclusion
 import all TopologyByExample.Forcing.Sacks.Cardinals
 
 /-!
@@ -73,32 +74,24 @@ theorem addsReal_of_function {N : CTM.{u}} {Q : ForcingPoset N.carrier}
   exact sep_mem_of_definable (((PureDelta0.bex 1 (PureDelta0.pair_mem 1 0 3)).toDefinable1
     (M := N.carrier) [x, c] (by simp [hx, hc])).of_iff fun _ _ ↦ Iff.rfl) hww
 
-/-- Posets with the same conditions, order and greatest element are equal. -/
-private theorem poset_ext {V : Set ZFSet.{u}} [TransitiveModel V] {Q Q' : ForcingPoset V}
-    (h₁ : Q.P = Q'.P) (h₂ : Q.le = Q'.le) (h₃ : Q.one = Q'.one) : Q = Q' := by
-  cases Q; cases Q'
-  simp only at h₁ h₂ h₃
-  subst h₁ h₂ h₃
-  rfl
-
 /-- The Laver iterand is Laver forcing. -/
 theorem supplies_laver : Supplies (laverIterSpec M) fun N Q ↦ Q = laverPoset N.carrier := by
   intro β _ P ho Q h₁ h₂ h₃ K hK
-  exact poset_ext ((Q.eval_P hK).trans (h₁ ▸ val_laverStageQP M P ho hK))
+  exact ForcingPoset.eq_of_data ((Q.eval_P hK).trans (h₁ ▸ val_laverStageQP M P ho hK))
     ((Q.eval_le hK).trans (h₂ ▸ val_laverStageQle M P ho hK))
     ((Q.eval_one hK).trans (h₃ ▸ val_check (ho ▸ hK.one_mem) _))
 
 /-- The Miller iterand is Miller forcing. -/
 theorem supplies_miller : Supplies (millerIterSpec M) fun N Q ↦ Q = millerPoset N.carrier := by
   intro β _ P ho Q h₁ h₂ h₃ K hK
-  exact poset_ext ((Q.eval_P hK).trans (h₁ ▸ val_millerStageQP M P ho hK))
+  exact ForcingPoset.eq_of_data ((Q.eval_P hK).trans (h₁ ▸ val_millerStageQP M P ho hK))
     ((Q.eval_le hK).trans (h₂ ▸ val_millerStageQle M P ho hK))
     ((Q.eval_one hK).trans (h₃ ▸ val_check (ho ▸ hK.one_mem) _))
 
 /-- The Sacks iterand is Sacks forcing. -/
 theorem supplies_sacks : Supplies (sacksIterSpec M) fun N Q ↦ Q = sacksPoset N.carrier := by
   intro β _ P ho Q h₁ h₂ h₃ K hK
-  exact poset_ext ((Q.eval_P hK).trans (h₁ ▸ val_sacksStageQP M P ho hK))
+  exact ForcingPoset.eq_of_data ((Q.eval_P hK).trans (h₁ ▸ val_sacksStageQP M P ho hK))
     ((Q.eval_le hK).trans (h₂ ▸ val_sacksStageQle M P ho hK))
     ((Q.eval_one hK).trans (h₃ ▸ val_check (ho ▸ hK.one_mem) _))
 
@@ -106,7 +99,7 @@ theorem supplies_sacks : Supplies (sacksIterSpec M) fun N Q ↦ Q = sacksPoset N
 theorem supplies_mathias :
     Supplies (mathiasIterSpec M) fun N Q ↦ Q = mathiasPoset N.carrier := by
   intro β _ P ho Q h₁ h₂ h₃ K hK
-  exact poset_ext ((Q.eval_P hK).trans (h₁ ▸ val_mathiasStageQP M P ho hK))
+  exact ForcingPoset.eq_of_data ((Q.eval_P hK).trans (h₁ ▸ val_mathiasStageQP M P ho hK))
     ((Q.eval_le hK).trans (h₂ ▸ val_mathiasStageQle M P ho hK))
     ((Q.eval_one hK).trans (h₃ ▸ val_check (ho ▸ hK.one_mem) _))
 

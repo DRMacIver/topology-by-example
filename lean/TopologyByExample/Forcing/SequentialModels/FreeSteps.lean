@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.SequentialModels.FreeFormula
 public import TopologyByExample.Forcing.SequentialModels.CodedOrder
 public import TopologyByExample.Forcing.SequentialModels.MartinIterand
+import TopologyByExample.Forcing.Boolean.Inclusion
 import all TopologyByExample.Forcing.SequentialModels.MartinIterand
 
 /-!
@@ -224,15 +225,7 @@ theorem stepF_iff (h0 : ∅ ∈ X) (hX : X ∈ N.carrier) (hr : r ∈ N.carrier)
 
 theorem orderPoset_trivial (hX : X ∈ N.carrier) (hr : r ∈ N.carrier) (h : IsOrderOn X r)
     (hr' : r = trivialOrder) : orderPoset hX hr h = onePoset N.carrier := by
-  have key (Q Q' : ForcingPoset N.carrier) (h1 : Q.P = Q'.P) (h2 : Q.le = Q'.le)
-      (h3 : Q.one = Q'.one) : Q = Q' := by
-    cases Q
-    cases Q'
-    cases h1
-    cases h2
-    cases h3
-    rfl
-  refine key _ _ (ZFSet.ext fun x ↦ ?_) hr' rfl
+  refine ForcingPoset.eq_of_data (ZFSet.ext fun x ↦ ?_) hr' rfl
   subst hr'
   rw [mem_orderPoset, and_iff_right_of_imp fun h' ↦ (ZFSet.pair_mem_prod.mp (h.1 h')).1]
   refine ZFSet.mem_singleton.trans (ZFSet.pair_inj.trans ?_)

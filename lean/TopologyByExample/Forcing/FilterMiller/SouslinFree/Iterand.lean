@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.FilterMiller.Spec
 public import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 import TopologyByExample.Forcing.FilterMiller.Real
 import TopologyByExample.Forcing.ProperIteration.Iterands
+import TopologyByExample.Forcing.Boolean.Inclusion
 import all TopologyByExample.Forcing.Examples.CountablyClosedPart1
 
 /-!
@@ -70,17 +71,10 @@ theorem _root_.TopologyByExample.Forcing.ProperIteration.AddsUnsplit.addsReal
 theorem preservesPPoints_fmPoset : PreservesPPoints N (fmPoset N.carrier) :=
   fun _ hu _ hH ↦ generates_of_decisions hu (fun _ _ h _ hx ↦ decisions hu h hx) hH
 
-private theorem poset_ext {V : Set ZFSet.{u}} [TransitiveModel V] {Q Q' : ForcingPoset V}
-    (h₁ : Q.P = Q'.P) (h₂ : Q.le = Q'.le) (h₃ : Q.one = Q'.one) : Q = Q' := by
-  cases Q; cases Q'
-  simp only at h₁ h₂ h₃
-  subst h₁ h₂ h₃
-  rfl
-
 /-- The iterand is the forcing with big families. -/
 theorem supplies_fmPoset : Supplies (iterSpec M) fun N Q ↦ Q = fmPoset N.carrier := by
   intro β _ P ho Q h₁ h₂ h₃ K hK
-  exact poset_ext ((Q.eval_P hK).trans (h₁ ▸ val_stageQP M P ho hK))
+  exact ForcingPoset.eq_of_data ((Q.eval_P hK).trans (h₁ ▸ val_stageQP M P ho hK))
     ((Q.eval_le hK).trans (h₂ ▸ val_stageQle M P ho hK))
     ((Q.eval_one hK).trans (h₃ ▸ val_check (ho ▸ hK.one_mem) _))
 
