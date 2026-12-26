@@ -4058,3 +4058,5 @@ General results extracted from solutions of open problems:
 - `Spaces/IntervalTracks`, `IntervalTrackFunctions`, `IntervalTrackSeparation`,
   `IntervalTrackDimension` and `IntervalTrackSequences` give a connected F-space
   with the real functions of the interval and no separation by zero sets.
+- `Theorems/AlephOneCozero` separates cozero sets by clopen sets below the
+  power of the first uncountable cardinal in a zero-set F-space.
