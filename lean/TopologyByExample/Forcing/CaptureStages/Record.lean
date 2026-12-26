@@ -68,8 +68,7 @@ theorem read_record (P : ForcingPoset V) {S : ZFSet.{u} → ZFSet.{u} → ZFSet.
 /-- A check name can be used as a term in a uniform formula. -/
 theorem checkTerm {f : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
     (hf : Term f) : Term fun V _ ρ ↦ check ∅ (f V ρ) :=
-  ⟨fun V _ ρ hρ ↦ check_mem (empty_mem _) (hf.mem V ρ hρ),
-    app₂ (R := fun _ _ y x ↦ y = check ∅ x) checked (.var 0) hf.shift⟩
+  Term.checkName .empty hf
 
 /-- Codes of the three names chosen from the recipe, applied to the check
 names of the three components of a ground-model order. -/

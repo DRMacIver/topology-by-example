@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 
+public import TopologyByExample.Forcing.Boolean.CheckTerm
 public import TopologyByExample.Forcing.CaptureCanonical.Truth
 import all TopologyByExample.Forcing.Layer005
 
@@ -35,12 +36,8 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}}
 /-- A single formula valid throughout the construction can be used as
 a definition in any particular universe. -/
 theorem definable {F : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → Prop}
-    (h : Uniform F) : DefinablePred V (F V) := by
-  obtain ⟨φ, hv⟩ := h
-  refine ⟨φ.reindex (fun n ↦ 2 * n), fun _ ↦ ∅, fun _ ↦ empty_mem V, fun ρ hρ ↦ ?_⟩
-  rw [realize_reindex, show interleave ρ (fun _ ↦ ∅) ∘ (fun n ↦ 2 * n) = ρ from
-    funext fun n ↦ interleave_even _ _ n]
-  exact (hv V ρ hρ).symm
+    (h : Uniform F) : DefinablePred V (F V) :=
+  FormulaMeta.uniform_toDefinablePred h V
 
 /-- Restriction to an initial part. -/
 theorem rest {t r : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
@@ -95,15 +92,7 @@ theorem rank : Uniform.{u} fun _ _ ρ ↦ ρ 0 = (ρ 1).rank.toZFSet := by
     h).of_iff fun _ _ _ _ ↦ by rw [wfRec_rankStep_eq]
 
 /-- Check names for an order with empty top. -/
-theorem checked : Uniform.{u} fun _ _ ρ ↦ ρ 0 = check ∅ (ρ 1) := by
-  refine recursion (F := checkStep ∅)
-    (fun _ _ _ _ _ hr ↦ prod_mem (ran_mem hr) (singleton_mem (empty_mem _))) ?_
-  have hu : Uniform.{u} fun _ _ ρ ↦ ρ 0 = ZFSet.prod (ρ 1) {∅} := by
-    refine by_members (f := fun _ _ a ↦ ZFSet.prod a {∅})
-      (fun _ _ _ ha ↦ prod_mem ha (singleton_mem (empty_mem _))) ?_
-    simp only [ZFSet.mem_prod, ZFSet.mem_singleton, exists_eq_left]
-    uform
-  unfold checkStep
-  exact app₂ (R := fun _ _ z x ↦ z = ZFSet.prod x {∅}) hu (.var 2) (rangeTerm (.var 1))
+theorem checked : Uniform.{u} fun _ _ ρ ↦ ρ 0 = check ∅ (ρ 1) :=
+  (Term.checkName .empty (.var 0)).graph
 
 end TopologyByExample.Forcing.CaptureCanonical

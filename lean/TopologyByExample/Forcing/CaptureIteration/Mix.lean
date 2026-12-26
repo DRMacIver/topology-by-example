@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Language
 public import TopologyByExample.Forcing.CaptureIteration.Nice
 
 /-!
@@ -64,7 +65,18 @@ theorem mix {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 M.carrier R)
 
 namespace Requirement
 
-variable (R : Requirement.{u}) (hb : Name P b) (hc : Name P c) (hd : Name P d)
+variable (R : Requirement.{u})
+
+/-- One name meets a four-place requirement with three named parameters. -/
+theorem witness (β γ δ : P.Name)
+    (h : ∀ G (hg : IsGeneric P G), ∃ x ∈ (M.extend _ hg).carrier,
+      R.test (M.extend _ hg).carrier x (β.eval hg) (γ.eval hg) (δ.eval hg)) :
+    ∃ σ : P.Name, ∀ G (hg : IsGeneric P G),
+      R.test (M.extend _ hg).carrier (σ.eval hg) (β.eval hg) (γ.eval hg) (δ.eval hg) :=
+  P.witness (ForcingPoset.Name.env [β, γ, δ])
+    (fun V _ x ρ ↦ R.test V x (ρ 0) (ρ 1) (ρ 2)) R.uniform h
+
+variable (hb : Name P b) (hc : Name P c) (hd : Name P d)
 include hb hc hd
 
 /-- If the first argument can be supplied in every extension, one name works uniformly. -/
@@ -72,23 +84,9 @@ theorem maximum (h : ∀ G, ∀ hG : IsGeneric P G, ∃ x ∈ (M.extend _ hG).ca
     R.test (M.extend _ hG).carrier x (val G b) (val G c) (val G d)) :
     ∃ a, Name P a ∧ ∀ G, ∀ hG : IsGeneric P G,
       R.test (M.extend _ hG).carrier (val G a) (val G b) (val G c) (val G d) := by
-  have hR : Definable2 M.carrier
-      (fun q a ↦ R.Forced M.carrier P.P P.le q a b c d) :=
-    R.forced_term (.const P.P_mem) (.const P.le_mem) (.var 0) (.var 1)
-      (.const hb.mem) (.const hc.mem) (.const hd.mem)
-  obtain ⟨a, ha, he⟩ := mix (P := P) hR (fun p hp ↦ by
-    obtain ⟨G, hG, hpg⟩ := exists_generic M P hp
-    obtain ⟨_, ⟨a, hma, hna, rfl⟩, htest⟩ := h G hG
-    have hname : Name P a := ⟨hma, hna⟩
-    obtain ⟨q, hq, hf⟩ := (R.truth hname hb hc hd hG).mp htest
-    obtain ⟨r, hr, hrp, hrq⟩ := hG.directed hpg hq
-    refine ⟨r, hrp, a, hname, (R.forced_iff hname hb hc hd (hG.subset hr)).mpr ?_⟩
-    exact fun G hG hr' ↦ (R.forced_iff hname hb hc hd hrq.mem_right).mp hf G hG
-      (hG.upward hr' hrq.mem_right hrq))
-  refine ⟨a, ha, fun G hG ↦ ?_⟩
-  obtain ⟨q, hq, a', ha', hf, hv⟩ := he G hG
-  rw [hv]
-  exact (R.truth ha' hb hc hd hG).mpr ⟨q, hq, hf⟩
+  obtain ⟨σ, hσ⟩ := R.witness (P := P) ⟨b, hb.mem, hb.isName⟩ ⟨c, hc.mem, hc.isName⟩
+    ⟨d, hd.mem, hd.isName⟩ h
+  exact ⟨σ.code, ⟨σ.mem, σ.isName⟩, hσ⟩
 
 end Requirement
 

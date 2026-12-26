@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FormulaMeta.Apply
 public import TopologyByExample.Forcing.FormulaMeta.Combinators
 public meta import Lean.Elab.Tactic
 public meta import TopologyByExample.Forcing.FormulaMeta.Attr
@@ -26,7 +27,8 @@ and handle optional extra lemma lists `[h₁, h₂, ...]`:
 - `zf_sentence`: synthesizes closed `ZFFormula.IsSentence` existence proofs
   via `uniform_toSentence` or `pureFormula_toSentence` and `closeAll`.
 
-This file was written by Gemini (Google's AI model) working under the direction of
+This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
+working under the direction of
 David R. MacIver.
 -/
 
@@ -320,6 +322,9 @@ private def tryApplyUniformCandidate (c : TSyntax `term) (solveSub : TacticM Uni
     fun c ↦ do evalTactic (← `(tactic| with_reducible exact $c)),
     fun c ↦ do evalTactic (← `(tactic| with_reducible refine $c)),
     fun c ↦ do
+      evalTactic (← `(tactic| uapp $c))
+      solveSub,
+    fun c ↦ do
       evalTactic (← `(tactic| with_reducible apply CaptureFormula.app₁ $c))
       solveSub,
     fun c ↦ do
@@ -351,7 +356,11 @@ private def tryApplyTermCandidate (info : CandidateInfo) (solveSub : TacticM Uni
   let c := info.stx
   let attempts : List (TacticM Unit) :=
     match info.arity with
-    | 0 => [do evalTactic (← `(tactic| with_reducible exact $c))]
+    | 0 => [
+        do evalTactic (← `(tactic| with_reducible exact $c)),
+        do
+          evalTactic (← `(tactic| uapp $c))
+          solveSub]
     | 1 => [do
         evalTactic (← `(tactic| with_reducible refine $c ?_))
         solveSub]
@@ -1430,7 +1439,7 @@ syntax (name := pureDelta0Tac) "pure_delta0" ("[" term,* "]")? : tactic
 syntax (name := pureFormulaTac) "pure_formula" ("[" term,* "]")? : tactic
 
 /-- Synthesize a `TreePoset.Uniform` or `CaptureFormula.Term` proof using
-structural rules, automatic `.shift`, arbitrary arity `app₁..app₆`, and
+structural rules, automatic `.shift`, substitution at arbitrary arity by `uapp`, and
 `@[zf_formula]` / `@[zf_term]`. -/
 syntax (name := uformAutoTac) "uform_auto" ("[" term,* "]")? : tactic
 
