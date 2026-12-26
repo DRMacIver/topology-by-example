@@ -69,22 +69,14 @@ W of the earlier note is the negation of D, so it is dropped. Hu, Me and R
 form a natural scale, and with C, D and M they test six of the
 classical cardinals at $\aleph_1$.
 
-**What is proved where.** The equivalences for BN, D, C, R, M and E are in Lean
-([5000](../../data/open-problems/solutions/TBE-OP-5000.yaml),
-[the ten statements](../../lean/TopologyByExample/Theorems/TopologicalAlternatives.lean),
-[C](../../content/theorems/small-normal-compactness.md),
-[E](../../content/theorems/small-normal-extent.md)).
-For Hu and Me both directions are in Lean as
-[separate theorems](../../lean/TopologyByExample/Theorems/CohenAndRandomTopology.lean),
-using an unbounded or dominating family of size $\aleph_1$ as the bad space.
-For O, use the [Souslin line](../../content/spaces/suslin-line/index.md) in one
-direction and the classical passage from a nonseparable ccc order to a Souslin tree
-in the other. The rest need a word.
-
-*Co.* The [equivalence with a precaliber statement](../../data/open-problems/solutions/TBE-OP-7198.yaml)
-is in Lean. It says that every ccc poset of size at most $\aleph_1$ has precaliber
-$\aleph_1$. That this gives $\mathrm{MA}(\aleph_1)$ is a published theorem of
-Todorčević and Veličković, which is not in the library.
+**What is proved where.** All thirteen equivalences are
+[proved in Lean](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/Translations.lean),
+with one difference in the last. For Pa the forcing library speaks about closed partitions of Cantor
+space, not of $[0,1]$. A partition of $[0,1]$ pulls back to Cantor space along the binary expansion. The
+converse is a [theorem of Miller](../../content/axioms/interval-aleph-one-closed-partition.md), which is
+cited and not proved in Lean. For Co the step from ccc posets of size $\aleph_1$ having precaliber
+$\aleph_1$ to $\mathrm{MA}(\aleph_1)$ is the theorem of Todorčević and Veličković. The arguments for X, Pa
+and Z are these.
 
 *X.* The library's [translation](../../data/open-problems/solutions/TBE-OP-5007.yaml)
 concerns extremally disconnected compacta of weight at most $\mathfrak c$. A
@@ -93,14 +85,15 @@ a separable compact Hausdorff space. Indeed it then embeds in $[0,1]^{\mathfrak 
 which is separable, and a separable regular space has weight at most $\mathfrak c$
 since its regular open sets are determined by their traces on a countable dense set.
 
-*Pa.* [One direction](../../content/theorems/interval-partition-cofinite-uncountable-implies-nonconstant-path.md)
-is in Lean. For the other, take a nonconstant path into $\omega_1$ with the
+*Pa.* A partition of $[0,1]$
+[gives the paths](../../content/theorems/interval-partition-cofinite-uncountable-implies-nonconstant-path.md).
+Conversely, take a nonconstant path into $\omega_1$ with the
 cofinite topology. Its nonempty fibres are closed, disjoint and at least two in number.
 By [Sierpiński's theorem](../../content/theorems/sierpinski-theorem.md) there are
 uncountably many, so exactly $\aleph_1$.
 
-*Z.* [Borel's conjecture gives Z](../../content/theorems/borel-conjecture-rothberger-images.md)
-in Lean. Conversely suppose Z holds and some uncountable set of reals has strong measure zero.
+*Z.* [Borel's conjecture gives Z](../../content/theorems/borel-conjecture-rothberger-images.md).
+Conversely suppose Z holds and some uncountable set of reals has strong measure zero.
 Take a subset $X$ of size $\aleph_1$. If $\mathfrak b=\aleph_1$, a
 [bounding scale](../../content/theorems/bounding-scale-rothberger.md) contradicts Z.
 So $\mathfrak b>\aleph_1$, and we show that $X$ is Rothberger. Let $(\mathcal U_n)$ be open
@@ -164,9 +157,8 @@ That is eleven patterns. The Dow–Tall and Judah–Shelah models of
 the earlier note give at most two more. The library models vary O very little.
 It holds in them only together with $\mathrm{MA}(\aleph_1)$.
 
-The [next note](universe-combinations.md) gives models for all 101
-assignments, with Lean proofs for 93 and
-[informal forcing constructions](eight-models/README.md), not verified by Lean, for eight.
+The [next note](universe-combinations.md) gives a model for each of the 101
+assignments, proved in Lean.
 
 ## Fourteen properties without a known translation
 
@@ -223,9 +215,9 @@ Further implications link these to the first group.
   [branch space](../../content/theorems/small-normal-extent.md) with an uncountable
   closed discrete set.
 
-The earlier note also states that K implies O, through a compact S-space built from a Souslin
-tree. I did not find a source for the compact version, so it is not used here. This leaves K
-blank in some models with a Souslin tree.
+K implies O: a Souslin tree gives a hereditarily separable compact Hausdorff space which is not
+perfectly normal. This is [proved in Lean](universe-theorems.yaml), and the table below does not yet use it, so K
+is blank there in some models with a Souslin tree.
 
 Without D, only I has an exact reformulation in the library, and it is still about spaces. It says that
 if a compact Hausdorff space without nontrivial convergent sequences has a closed subspace
@@ -328,16 +320,12 @@ entry says nothing about its conclusion, so it is only ever listed as related.
 
 ## What to do next
 
-1. Formalise the [eight constructions](eight-models/README.md) for
-   cells 2 and 6 of the [table of 101 patterns](universe-combinations.md).
-2. Find translations for T, K, N and L, where the present hypotheses on the two sides are
+1. Find translations for T, K, N and L, where the present hypotheses on the two sides are
    closest. For T we know that $\mathfrak c<2^{\mathfrak t}$ suffices and
    $\mathfrak c<2^{\mathfrak s}$ is necessary.
-3. Fill the blank columns at the existing models. Al and Tr at the Cohen, random and Sacks
+2. Fill the blank columns at the existing models. Al and Tr at the Cohen, random and Sacks
    models are good places to begin, after a literature check.
-4. Formalise the ordinary arguments used here. These are the converses for Z and Pa,
-   the equivalence of closed partitions of $[0,1]$ and of Cantor space, and the theorem of Todorčević
-   and Veličković.
+3. Prove in Lean that a partition of Cantor space into $\aleph_1$ closed sets gives one of $[0,1]$.
 
 `uv run tools/universe_properties.py check` compares the classification with the ledger.
 With `table` and `count` it reproduces the table and the number 101, and `coverage` checks the
@@ -370,8 +358,7 @@ each stopped.
 ### The state of the calculation
 
 The implications proved in Lean allow 55216 combinations of the 27 properties. They leave 101
-assignments to the thirteen exact properties; 93 of these are realised by models in Lean, and the
-other eight have only [constructions on paper](eight-models/README.md).
+assignments to the thirteen exact properties, and each of these is realised by a model in Lean.
 
 The table counts, for each of the other fourteen properties, the 101 assignments by what is proved in
 Lean: both values occur; only one value is possible; one value occurs and the other is not settled;
