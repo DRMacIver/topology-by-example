@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.TreeNormality.Unpredictable
 public import TopologyByExample.Forcing.TreeNormality.UnpredictableModel
+import TopologyByExample.Forcing.Internal.Naturals
 import all TopologyByExample.Forcing.CoherentNormality.Bridge
 import all TopologyByExample.Forcing.SplittingCompacta.Bridge
 
@@ -54,8 +55,8 @@ private theorem failsBelow_iff {Q : ZFSet.{0}} {E A : Set OmegaOne} {r h : Omega
       (graphCode cod cod h) ↔ ∃ e ∈ E, (∃ b, b < e) ∧ (∀ b < e, h b < e) ∧
       ((e ∈ A ∧ ∀ n : ℕ, ∃ m, n < m ∧ ¬ ∃ a < e, decQ Q e m a (r a)) ∨
         (e ∉ A ∧ ∀ n : ℕ, ∃ m, n < m ∧ ∃ a < e, decQ Q e m a (r a))) := by
-  simp only [FailsBelow, Mispredicts, exists_W, forall_w, exists_w, closedUnder_iff,
-    code_mem_enc val_injective, zfNat_mem_iff, answers_iff, and_assoc]
+  simp only [FailsBelow, Mispredicts, exists_W, forall_mem_omega, exists_mem_omega,
+    closedUnder_iff, code_mem_enc val_injective, zfNat_mem_iff, answers_iff, and_assoc]
 
 private theorem forall_fun' {P : ZFSet.{0} → Prop} :
     (∀ p ∈ U, ZFSet.IsFunc W W p → P p) ↔

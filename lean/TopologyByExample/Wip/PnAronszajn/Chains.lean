@@ -35,7 +35,7 @@ universe u
 
 namespace TopologyByExample.Forcing.PnRows
 
-open TransitiveModel Runs IndependentSplitting
+open TransitiveModel Runs
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {S X K C : ZFSet.{u}}
 

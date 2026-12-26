@@ -228,7 +228,7 @@ theorem not_bounding_and_not_meagreCovering (hCH : CHIn M.carrier) (hfam : fam �
   obtain ⟨E, hEM, hE, hE'⟩ : ∃ E ∈ M.carrier, Often (· ∈ E) ∧ Often (· ∉ E) := by
     obtain ⟨ξ, hξ, h⟩ := hs _ hw fun m hm ↦
       ⟨_, ZFSet.omega_succ hm, ZFSet.mem_insert _ _, ZFSet.omega_succ hm⟩
-    have hη := succ_mem_aleph1 hξ
+    have hη := Forcing.succ_mem_aleph1 hξ
     obtain ⟨h1, h2⟩ := h _ hη (ZFSet.mem_insert _ _)
     exact ⟨_, Hechler.sec_mem hA hw (TransitiveModel.trans aleph1In_mem hη),
       h1.mono fun j hj h ↦ ZFSet.mem_sep.mpr ⟨hj, h.1⟩,

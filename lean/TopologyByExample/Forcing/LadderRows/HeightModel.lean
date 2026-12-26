@@ -28,7 +28,7 @@ universe u
 
 namespace TopologyByExample.Forcing.PPointLimit
 
-open TransitiveModel IndependentSplitting
+open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ S T : ZFSet.{u}}
 

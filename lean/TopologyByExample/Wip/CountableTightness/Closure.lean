@@ -29,7 +29,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel IndependentSplitting
+open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {B : ZFSet.{u}}
 

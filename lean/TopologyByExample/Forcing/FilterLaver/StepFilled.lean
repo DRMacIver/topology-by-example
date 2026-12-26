@@ -35,20 +35,6 @@ namespace TopologyByExample.Forcing.FilterLaver.Iteration
 open TransitiveModel MillerReflect ProperIteration StageReflect TrivialAutomorphisms OCAZFC
 open PartitionForcing PPointLimit CoidealTree
 
-/-- A stage whose countable subsets are bounded is a limit. -/
-theorem isLimitOrdinal_of_countablyBounded {M : Set ZFSet.{u}} [TransitiveModel M] {α : ZFSet.{u}}
-    (hα : ZFSet.IsOrdinal α) (hαM : α ∈ M) (h : CountablyBounded M α) : IsLimitOrdinal α := by
-  rcases ordinal_cases hα with rfl | ⟨c, rfl⟩ | hl
-  · obtain ⟨β, hβ⟩ := countablyBounded_nonempty h
-    exact (ZFSet.notMem_empty _ hβ).elim
-  · have hc : c ∈ zfSucc c := ZFSet.mem_insert _ _
-    obtain ⟨β, hβ, hs⟩ := h {c} (singleton_mem (trans hαM hc))
-      (fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hc) (isCountableIn_singleton (trans hαM hc))
-    have hcβ := hs (ZFSet.mem_singleton.mpr rfl)
-    rcases ZFSet.mem_insert_iff.mp hβ with rfl | hβ
-    exacts [(ZFSet.mem_irrefl _ hcβ).elim, (ZFSet.mem_asymm hcβ hβ).elim]
-  · exact hl
-
 /-- **Bookkeeping on stationary sets.** One function gives each small set at some stage of
 uncountable cofinality which is closed under any given test, and gives the empty set at the
 successor stages. -/

@@ -25,8 +25,8 @@ extension. It has the same part before `e(δ)`, and the values of the three name
 members below `δ`.
 
 For this we take a countable elementary submodel `N` which contains the data, such that the filter
-meets in `N` the dense sets of `N`, and let `δ` be its set of countable ordinals. The argument is
-the one of `DiamondModels.exists_splitting`.
+meets in `N` the dense sets of `N`, and let `δ` be its set of countable ordinals. The coordinate
+`e(δ)` does not belong to `N`, so the new filter contains the same conditions of `N`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -36,9 +36,9 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.Capturing
+namespace TopologyByExample.Forcing.DiamondModels
 
-open TransitiveModel PPointLimit LaverHitting.Successor Unpredictable Runs DiamondModels
+open TransitiveModel PPointLimit LaverHitting.Successor Unpredictable Runs
 open RandomGuess (Has)
 open PartitionTight (sep_mem_model)
 
@@ -195,4 +195,4 @@ theorem exists_moved (hI : Invariant S ∅) (hlim : ∀ γ ∈ κ, insert γ γ 
     refine ⟨(hsym _ hK).img T hTP, ?_⟩
     rwa [hinv.img_img ((hsym _ hK).sub T hTP)]
 
-end TopologyByExample.Forcing.Capturing
+end TopologyByExample.Forcing.DiamondModels

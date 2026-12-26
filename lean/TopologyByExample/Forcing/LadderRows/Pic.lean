@@ -29,7 +29,7 @@ universe u
 
 namespace TopologyByExample.Forcing.LadderPoset
 
-open TransitiveModel PPointLimit IndependentSplitting ProperIteration
+open TransitiveModel PPointLimit ProperIteration
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {E L p θ K₁ K₂ h f g y k : ZFSet.{u}}
 

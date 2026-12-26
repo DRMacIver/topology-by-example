@@ -89,32 +89,19 @@ open Set UniverseCode
 private noncomputable abbrev W : UniverseCode OmegaOne (aleph1In (univ : Set ZFSet.{0})) :=
   UniverseCode.ord aleph1In_univ
 
-private theorem almost_iff {P Q : ZFSet.{0} → Prop} :
-    (∃ k ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, k ∈ n → P n → Q n) ↔
-      ({n : ℕ | P (nat.enc n)} \ {n | Q (nat.enc n)}).Finite := by
-  refine nat.ex_iff.trans (Iff.trans ?_
-    (exists_forall_lt_iff (P := fun n ↦ P (nat.enc n) ∧ ¬ Q (nat.enc n))))
-  refine exists_congr fun k ↦ nat.all_iff.trans (forall_congr' fun n ↦ imp_congr nat_mem_nat ?_)
-  rw [not_and_not_right]
-
-private theorem often_iff {P : ZFSet.{0} → Prop} :
-    (∀ k ∈ ZFSet.omega, ∃ n ∈ ZFSet.omega, k ∈ n ∧ P n) ↔ {n : ℕ | P (nat.enc n)}.Infinite :=
-  Iff.trans (nat.all_iff.trans (forall_congr' fun _ ↦ nat.ex_iff.trans (exists_congr fun _ ↦
-    and_congr_left' nat_mem_nat))) forall_exists_lt_iff
-
 private theorem rows_iff {A : ZFSet.{0}} :
     IsDecreasingRows ZFSet.omega (aleph1In (univ : Set ZFSet.{0})) A ↔
       (∀ ξ, (W.rel nat A ξ).Infinite) ∧
         ∀ ξ η, ξ < η → (W.rel nat A η \ W.rel nat A ξ).Finite :=
-  and_congr (W.all_iff.trans (forall_congr' fun _ ↦ often_iff))
+  and_congr (W.all_iff.trans (forall_congr' fun _ ↦ nat_often_iff))
     ((W.all_iff.trans (forall_congr' fun _ ↦ all_mem_ord.trans (forall₂_congr fun _ _ ↦
-      almost_iff))).trans forall_comm)
+      nat_almost_imp_iff))).trans forall_comm)
 
 private theorem decided_iff {A X : ZFSet.{0}} :
     DecidedByRow ZFSet.omega (aleph1In (univ : Set ZFSet.{0})) A X ↔
       ∃ ξ, (W.rel nat A ξ ∩ nat.preim X).Finite ∨ (W.rel nat A ξ \ nat.preim X).Finite := by
-  refine W.ex_iff.trans (exists_congr fun ξ ↦ or_congr ?_ almost_iff)
-  refine almost_iff.trans (iff_of_eq (congrArg Set.Finite (Set.ext fun n ↦ ?_)))
+  refine W.ex_iff.trans (exists_congr fun ξ ↦ or_congr ?_ nat_almost_imp_iff)
+  refine nat_almost_imp_iff.trans (iff_of_eq (congrArg Set.Finite (Set.ext fun n ↦ ?_)))
   exact and_congr_right fun _ ↦ not_not
 
 /-- In the universe of all sets the internal statement says that some nonprincipal ultrafilter on

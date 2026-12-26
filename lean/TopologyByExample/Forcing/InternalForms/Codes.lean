@@ -238,6 +238,25 @@ theorem all_mem_nat {P : ZFSet.{0} → Prop} {n : ℕ} :
   obtain ⟨m, hm, rfl⟩ := mem_zfNat_nat_iff.mp hx
   exact H m hm
 
+/-- A statement about all large natural numbers. -/
+theorem nat_almost_iff {P : ZFSet.{0} → Prop} :
+    (∃ k ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, k ∈ n → P n) ↔ {n : ℕ | ¬ P (nat.enc n)}.Finite := by
+  refine nat.ex_iff.trans (Iff.trans ?_ (exists_forall_lt_iff (P := fun n ↦ ¬ P (nat.enc n))))
+  refine exists_congr fun k ↦ nat.all_iff.trans (forall_congr' fun n ↦ imp_congr nat_mem_nat ?_)
+  exact not_not.symm
+
+/-- Inclusion modulo finite sets. -/
+theorem nat_almost_imp_iff {P Q : ZFSet.{0} → Prop} :
+    (∃ k ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, k ∈ n → P n → Q n) ↔
+      ({n : ℕ | P (nat.enc n)} \ {n | Q (nat.enc n)}).Finite :=
+  nat_almost_iff.trans (by simp only [Classical.not_imp]; rfl)
+
+/-- A statement about infinitely many natural numbers. -/
+theorem nat_often_iff {P : ZFSet.{0} → Prop} :
+    (∀ k ∈ ZFSet.omega, ∃ n ∈ ZFSet.omega, k ∈ n ∧ P n) ↔ {n : ℕ | P (nat.enc n)}.Infinite :=
+  Iff.trans (nat.all_iff.trans (forall_congr' fun _ ↦ nat.ex_iff.trans (exists_congr fun _ ↦
+    and_congr_left' nat_mem_nat))) forall_exists_lt_iff
+
 /-! ### All types and all sets -/
 
 /-- Each type is coded by some set. -/

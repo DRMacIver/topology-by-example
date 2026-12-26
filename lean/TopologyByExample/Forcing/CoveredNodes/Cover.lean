@@ -39,7 +39,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CompactLSpaces
 
-open TransitiveModel Runs SubOstaszewski IndependentSplitting
+open TransitiveModel Runs SubOstaszewski
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {S I Y Z W Q e d n k a b c i p q ξ η : ZFSet.{u}}
   {f g : ZFSet.{u} → Prop}

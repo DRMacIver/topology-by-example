@@ -47,6 +47,22 @@ theorem CountablyBounded.bound (hc : CountablyBounded N κ) (hk : κ ∈ N)
   exact ⟨β, hb, fun x hx ↦ ⟨_, hβ (mem_ran.mpr ⟨x, pair_apply_mem (isFunction_of_isFunc hff)
     ((dom_eq_of_isFunc hff).symm ▸ hx)⟩), hsel x hx⟩⟩
 
+/-- An ordinal whose countable subsets are bounded is a limit ordinal. -/
+theorem isLimitOrdinal_of_countablyBounded {N : Set ZFSet.{u}} [TransitiveModel N] {α : ZFSet.{u}}
+    (ho : α.IsOrdinal) (hα : α ∈ N) (h : CountablyBounded N α) : IsLimitOrdinal α := by
+  refine ⟨ho, ?_, fun β hβ ↦ ?_⟩
+  · rintro rfl
+    obtain ⟨β, hβ, -⟩ := h ∅ (empty_mem N) (ZFSet.empty_subset _)
+      (hasInjectionIn_of_subset (empty_mem N) (ZFSet.empty_subset _))
+    exact ZFSet.notMem_empty _ hβ
+  · have hβN := trans hα hβ
+    obtain ⟨γ, hγ, hs⟩ := h {β} (singleton_mem hβN)
+      (fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hβ) (isCountableIn_singleton hβN)
+    have hβγ := hs (ZFSet.mem_singleton.mpr rfl)
+    refine (ZFSet.isOrdinal_succ (ho.mem hβ)).mem_of_subset_of_mem ho (fun x hx ↦ ?_) hγ
+    rcases ZFSet.mem_insert_iff.mp hx with rfl | hx
+    exacts [hβγ, (ho.mem hγ).isTransitive _ hβγ hx]
+
 /-- A regular cardinal greater than ω has no countable cofinal subset. -/
 theorem countablyBounded_of_regular (hk : κ ∈ N) (hr : IsRegularCardinalIn N κ)
     (hw : ZFSet.omega.{u} ∈ κ) : CountablyBounded N κ := by

@@ -165,7 +165,7 @@ theorem same_of_gen (hG : IsGeneric (treePoset M.carrier) G) (h : Gen G (d, n) (
 theorem coherent (hG : IsGeneric (treePoset M.carrier) G) : ∀ d ∈ aleph1In M.carrier, ∀ e ∈ d,
     ∀ n ∈ ZFSet.omega, ∃ k ∈ ZFSet.omega.{u}, ∀ x ∈ aleph1In M.carrier, x ∈ e ∨ x = e →
       Same (genericNodes M.carrier G) d n e k x := by
-  refine ball_lev.mpr fun d ↦ ball_below.mpr fun e he ↦ ball_nat.mpr fun n ↦ ?_
+  refine ball_lev.mpr fun d ↦ ball_below.mpr fun e he ↦ forall_mem_omega.mpr fun n ↦ ?_
   obtain ⟨k, hk⟩ := gen_total hG n he.le
   refine ⟨_, zfNat_mem_omega k, ball_lev.mpr fun x hx ↦ same_of_gen hG hk ?_⟩
   exact hx.elim (fun h ↦ (lev_mem_lev.mp h).le) fun h ↦ (lev_inj.mp h).le
@@ -175,7 +175,7 @@ theorem exists_twin (hG : IsGeneric (treePoset M.carrier) G) : ∀ d ∈ aleph1I
     ∀ n ∈ ZFSet.omega, Tr (genericNodes M.carrier G) d n d → ∃ k ∈ ZFSet.omega.{u},
       ¬ Tr (genericNodes M.carrier G) d k d ∧
         ∀ x ∈ d, Same (genericNodes M.carrier G) d n d k x := by
-  refine ball_lev.mpr fun d ↦ ball_nat.mpr fun n hn ↦ ?_
+  refine ball_lev.mpr fun d ↦ forall_mem_omega.mpr fun n hn ↦ ?_
   have hn := (tr_self hG).mp hn
   have hr : rep n = rep (n - 1) := by
     unfold rep
@@ -222,7 +222,7 @@ theorem exists_extend (hG : IsGeneric (treePoset M.carrier) G) (hed : e < d) (n 
       obtain ⟨k, hk⟩ := htn d hsd hed
       obtain ⟨t, h, rfl⟩ := exists_le hs.mem_left ht hts
       exact ⟨t, h.mem_left, h.trans hs, _, zfNat_mem_omega k, linkIn_iff.mpr hk⟩
-  obtain ⟨k, hk⟩ := bex_nat.mp h
+  obtain ⟨k, hk⟩ := exists_mem_omega.mp h
   exact ⟨k, q, hq, linkIn_iff.mp hk⟩
 
 /-- **Splitting.** For each `e` there is `e' > e` such that for each node above `e'` and each finite
@@ -281,7 +281,8 @@ theorem exists_split (hG : IsGeneric (treePoset M.carrier) G) (e : Lev M.carrier
       obtain ⟨j, hj, hij⟩ := hk2 _ _ hi
       exact ⟨_, zfNat_mem_omega i, _, zfNat_mem_omega j, linkIn_iff.mpr (hts.sub hi),
         linkIn_iff.mpr hj, by rwa [zfNat_mem_acts, zfNat_mem_acts]⟩
-  obtain ⟨k, ⟨j, hj1, hj2⟩, h1, x, hx, i, i', hi, hi', hii⟩ := by simpa only [bex_nat] using hQ
+  obtain ⟨k, ⟨j, hj1, hj2⟩, h1, x, hx, i, i', hi, hi', hii⟩ := by
+    simpa only [exists_mem_omega] using hQ
   obtain ⟨x, rfl⟩ := exists_lev ((isOrdinal_aleph1In (M := M.carrier)).isTransitive.mem_trans hx
     (lev_mem δ))
   simp only [linkIn_iff, zfNat_mem_acts] at hj1 hj2 hi hi' hii
@@ -393,15 +394,15 @@ theorem isTight (hG : IsGeneric (treePoset M.carrier) G) {b : ZFSet.{u}}
         have ha' := (ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp
           (ZFSet.pair_mem_prod.mp (hD.sub hsD)).2).2).2
         exact ⟨s, hsr.mem_left, hsr, _, lev_mem_lev.mpr hd', f', hf', a', ha', hsD, hff,
-          ball_nat.mpr fun i ↦ ball_nat.mpr fun n ↦ ball_nat.mpr fun n' hi hi' ↦
-            linkIn_iff.mpr (h i n n' hi hi')⟩
+          forall_mem_omega.mpr fun i ↦ forall_mem_omega.mpr fun n ↦ forall_mem_omega.mpr
+            fun n' hi hi' ↦ linkIn_iff.mpr (h i n n' hi hi')⟩
   obtain ⟨d', rfl⟩ := exists_lev ((isOrdinal_aleph1In (M := M.carrier)).isTransitive.mem_trans hd'
     (lev_mem δ))
   have ho' := (hDE _).mpr ⟨s, hs, hsD⟩
   have hdδ := lev_mem_lev.mp hd'
   obtain ⟨-, -, -, -, had, -⟩ := mem_objects.mp (hEO ho')
   refine ⟨_, ho', (tr_lefts (hEO ho')).mpr ⟨h1 ▸ lev_mem δ, ht, hd', fun i hi ↦
-    (hff i hi).symm.trans (hft i hi), fun i hi ↦ ball_nat.mpr fun n' ↦ ball_nat.mpr
+    (hff i hi).symm.trans (hft i hi), fun i hi ↦ forall_mem_omega.mpr fun n' ↦ forall_mem_omega.mpr
       fun k hn' hk x hx ↦ ?_⟩⟩
   obtain ⟨n, hn, hin⟩ := (hff i hi).mpr ⟨_, zfNat_mem_omega n', hn'⟩
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn

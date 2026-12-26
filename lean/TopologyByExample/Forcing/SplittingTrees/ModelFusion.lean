@@ -178,17 +178,17 @@ private theorem next_iff {P D c c' F : ZFSet.{u}} {n : ℕ} (hc : c ⊆ ZFSet.om
     · intro h t ht hl ht'
       exact ht (h _ (en_mem_omega t) _ (zfNat_mem_omega _) (pair_mem_len.mpr rfl)
         (zfNat_subset_iff.mpr hl) ht')
-    · refine fun h ↦ forall_omega.mpr fun t ↦ forall_nat.mpr fun k hk hkn ht ↦ ?_
+    · refine fun h ↦ forall_omega.mpr fun t ↦ forall_mem_omega.mpr fun k hk hkn ht ↦ ?_
       by_contra htc
       exact h t htc ((pair_mem_len.mp hk).trans_le (zfNat_subset_iff.mp hkn)) ht
   · constructor
     · intro h s hs K hK k hk
       exact srv_iff.mp (h _ (en_mem_omega s) _ (zfNat_mem_omega _) (pair_mem_len.mpr rfl)
-        (zfNat_subset_iff.mpr hs) _ (zfNat_mem_omega K) (forall_nat.mpr fun l hl ↦
+        (zfNat_subset_iff.mpr hs) _ (zfNat_mem_omega K) (forall_mem_omega.mpr fun l hl ↦
           srv_iff.mpr (hK l (zfNat_subset_iff.mp hl))) _ (zfNat_mem_omega k)
             (zfNat_subset_iff.mpr hk))
-    · refine fun h ↦ forall_omega.mpr fun s ↦ forall_nat.mpr fun m hm hmn ↦
-        forall_nat.mpr fun K hK ↦ forall_nat.mpr fun k hk ↦ srv_iff.mpr ?_
+    · refine fun h ↦ forall_omega.mpr fun s ↦ forall_mem_omega.mpr fun m hm hmn ↦
+        forall_mem_omega.mpr fun K hK ↦ forall_mem_omega.mpr fun k hk ↦ srv_iff.mpr ?_
       exact h s ((pair_mem_len.mp hm).trans_le (zfNat_subset_iff.mp hmn)) K
         (fun l hl ↦ srv_iff.mp (hK _ (zfNat_mem_omega l) (zfNat_subset_iff.mpr hl))) k
           (zfNat_subset_iff.mp hk)

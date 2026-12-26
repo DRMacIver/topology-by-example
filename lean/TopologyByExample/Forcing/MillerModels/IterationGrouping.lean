@@ -38,22 +38,6 @@ open TransitiveModel MillerReflect StageReflect MillerGrouping
 
 variable {M : CTM.{u}} {A B C S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
 
-/-- An ordinal whose countable subsets are bounded is a limit ordinal. -/
-theorem isLimitOrdinal_of_countablyBounded {N : Set ZFSet.{u}} [TransitiveModel N] {α : ZFSet.{u}}
-    (ho : α.IsOrdinal) (hα : α ∈ N) (h : CountablyBounded N α) : IsLimitOrdinal α := by
-  refine ⟨ho, ?_, fun β hβ ↦ ?_⟩
-  · rintro rfl
-    obtain ⟨β, hβ, -⟩ := h ∅ (empty_mem N) (ZFSet.empty_subset _)
-      (hasInjectionIn_of_subset (empty_mem N) (ZFSet.empty_subset _))
-    exact ZFSet.notMem_empty _ hβ
-  · have hβN := trans hα hβ
-    obtain ⟨γ, hγ, hs⟩ := h {β} (singleton_mem hβN)
-      (fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hβ) (isCountableIn_singleton hβN)
-    have hβγ := hs (ZFSet.mem_singleton.mpr rfl)
-    refine (ZFSet.isOrdinal_succ (ho.mem hβ)).mem_of_subset_of_mem ho (fun x hx ↦ ?_) hγ
-    rcases ZFSet.mem_insert_iff.mp hx with rfl | hx
-    exacts [hβγ, (ho.mem hγ).isTransitive _ hβγ hx]
-
 /-- The iterands of the iteration at limit stages satisfy `Φ`. -/
 @[expose] def AtLimits (S : CSIterSpec M (aleph2In M.carrier))
     (Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop) : Prop :=

@@ -23,6 +23,7 @@ import TopologyByExample.Forcing.CompactPoints.Books
 import TopologyByExample.Forcing.CompactPoints.ModelPoints
 import TopologyByExample.Forcing.OneSidedCoding.FreeTasks
 import TopologyByExample.Forcing.OneSidedCoding.WideRows
+import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
 
 /-!
 # Sequentially compact families with an uncountable `Q`-set and small `𝔡`
@@ -85,7 +86,7 @@ theorem exists_qSet_points : ∃ N : CTM.{u},
   obtain ⟨hfree, hT, hQ, ha, hc, hd⟩ :=
     (usesTaskSpec_withPoints F hbk (usesTaskSpec_taskSpec D hb)).last_model F hGCH
       (supplies_withPoints_isPicIn hA) (supplies_withPoints_small (supplies_task_small D hb))
-      (supplies_withPoints (fun _ _ _ h _ ↦ givesBounding_of_totallyProper h)
+      (supplies_withPoints (fun _ _ _ h _ ↦ PartitionPromise.givesBounding_of_totallyProper h)
         (supplies_task_givesBounding D hb)) hbk.isClearBook.free C hG
   have hrow := atStages_points F (Φ := fun N Q ↦ RowPreserving N.carrier Q)
     (fun _ _ h ↦ h.rowPreserving)
@@ -150,7 +151,7 @@ theorem exists_qSet_points_uniformity : ∃ N : CTM.{u},
     (ForcingPoset.one_mem_P _)
   obtain ⟨hfree, hT, hQ, ha, hc, hd⟩ := (usesTaskSpec_withPoints F hbk hU).last_model F hGCH
     (supplies_withPoints_isPicIn hA) (supplies_withPoints_small hs)
-    (supplies_withPoints (fun _ _ _ h _ ↦ givesBounding_of_totallyProper h) hbd)
+    (supplies_withPoints (fun _ _ _ h _ ↦ PartitionPromise.givesBounding_of_totallyProper h) hbd)
       hbk.isClearBook.free C hG
   have hrow := atStages_points F (Φ := fun N Q ↦ RowPreservingFor N.carrier Q (pairRows p))
     (fun _ _ h ↦ h.rowPreserving _) (hr.mono fun _ _ ↦ copiesHave_rowPreservingFor)

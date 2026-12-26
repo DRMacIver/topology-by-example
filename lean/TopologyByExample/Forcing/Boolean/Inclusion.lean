@@ -12,7 +12,8 @@ public import TopologyByExample.Forcing.Layer006
 
 Use `ForcingPoset.ofRelation` for an arbitrary preordering on an internal
 carrier with a specified weakest condition. For sets ordered by inclusion
-and partial functions ordered by extension only the bound is needed.
+and partial functions ordered by extension only the bound is needed. We also restrict an order to a
+set of its conditions.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -81,5 +82,31 @@ def ofExtension (ha : A ∈ V) (ho : ∅ ∈ A) : ForcingPoset V :=
 theorem ofExtension_le {ha : A ∈ V} {ho : ∅ ∈ A} :
     (ofExtension ha ho).Le p q ↔ p ∈ A ∧ q ∈ A ∧ q ⊆ p :=
   mem_relation
+
+/-- The restriction of the order of a poset to a set of conditions. -/
+def restrictTo (Q : ForcingPoset V) (S : ZFSet.{u}) (hS : S ∈ V)
+    (hSP : S ⊆ Q.P) (h1 : Q.one ∈ S) : ForcingPoset V where
+  P := S
+  le := ZFSet.sep (· ∈ Q.le) (ZFSet.prod S S)
+  one := Q.one
+  P_mem := hS
+  le_mem := sep_mem_of_definable (DefinablePred.mem_const Q.le_mem 0) (prod_mem hS hS)
+  one_mem := Q.one_mem
+  one_mem_P := h1
+  le_subset := ZFSet.sep_subset
+  le_refl p hp := ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hp, hp⟩, Q.le_refl p (hSP hp)⟩
+  le_trans p q r hpq hqr := by
+    obtain ⟨h1, h2⟩ := ZFSet.mem_sep.mp hpq
+    obtain ⟨h3, h4⟩ := ZFSet.mem_sep.mp hqr
+    exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨(ZFSet.pair_mem_prod.mp h1).1,
+      (ZFSet.pair_mem_prod.mp h3).2⟩, Q.le_trans h2 h4⟩
+  le_one p hp := ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hp, h1⟩, Q.le_one p (hSP hp)⟩
+
+theorem restrictTo_le_iff {Q : ForcingPoset V} {S : ZFSet.{u}} {hS : S ∈ V}
+    {hSP : S ⊆ Q.P} {h1 : Q.one ∈ S} :
+    (Q.restrictTo S hS hSP h1).Le p q ↔ p ∈ S ∧ q ∈ S ∧ Q.Le p q := by
+  change ZFSet.pair p q ∈ ZFSet.sep (· ∈ Q.le) (ZFSet.prod S S) ↔ _
+  rw [ZFSet.mem_sep, ZFSet.pair_mem_prod, and_assoc]
+  rfl
 
 end TopologyByExample.Forcing.ForcingPoset

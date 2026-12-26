@@ -28,7 +28,7 @@ universe u
 
 namespace TopologyByExample.Forcing.LadderPoset
 
-open TransitiveModel IndependentSplitting
+open TransitiveModel
 
 variable {V N : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel N] {E L h : ZFSet.{u}}
 

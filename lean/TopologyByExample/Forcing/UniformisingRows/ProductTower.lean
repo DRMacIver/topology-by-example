@@ -178,10 +178,10 @@ theorem martinForRestrictedNSVIn (h : ProductMartin V N T I s) {C₀ C : ZFSet.{
   have hP {F₀ F₁ : ZFSet.{u}} := mem_restrictedP (S₀ := S₀) (S₁ := S₁) (F₀ := F₀) (F₁ := F₁) hAN hC
   have hle {F₀ F₁ H₀ H₁ : ZFSet.{u}} (hF : IsRestrictedNSVIn N A C S₀ S₁ F₀ F₁)
       (hH : IsRestrictedNSVIn N A C S₀ S₁ H₀ H₁) :
-      (subPoset (nsvPoset N A C hAN hC) _ (restrictedP_mem hAN hC h₀ h₁)
+      ((nsvPoset N A C hAN hC).restrictTo _ (restrictedP_mem hAN hC h₀ h₁)
         (restrictedP_subset hAN hC) ho).Le (ZFSet.pair F₀ F₁) (ZFSet.pair H₀ H₁) ↔
           H₀ ⊆ F₀ ∧ H₁ ⊆ F₁ := by
-    rw [subPoset_le_iff, hP, hP, and_iff_right hF, and_iff_right hH,
+    rw [ForcingPoset.restrictTo_le_iff, hP, hP, and_iff_right hF, and_iff_right hH,
       nsvPoset_le_iff hAN hC hF.1 hH.1]
   have hR : Definable2 N (fun ξ p ↦ ∃ F₀ ∈ nsvFinSubsetsIn N (nsvTriplesIn N C),
       ∃ F₁ ∈ nsvFinSubsetsIn N (nsvTriplesIn N C), p = ZFSet.pair F₀ F₁ ∧

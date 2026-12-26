@@ -126,8 +126,8 @@ theorem UnseparatedStepsIn.univ_iff :
       ¬((∀ α β, β ∈ W.rel W S α → ((W.rel nat A β \ W.rel nat A α) \ Z).Finite) ∧
         ∀ α β, β ∈ W.rel W T α → ((W.rel nat A β \ W.rel nat A α) ∩ Z).Finite) := by
     refine nat.all_preim_iff fun Z ↦ not_congr (and_congr ?_ ?_)
-    · exact hall.trans (forall₂_congr fun α β ↦ imp_congr_right fun _ ↦ almost_iff)
-    · refine hall.trans (forall₂_congr fun α β ↦ imp_congr_right fun _ ↦ almost_iff.trans
+    · exact hall.trans (forall₂_congr fun α β ↦ imp_congr_right fun _ ↦ nat_almost_imp_iff)
+    · refine hall.trans (forall₂_congr fun α β ↦ imp_congr_right fun _ ↦ nat_almost_imp_iff.trans
         (iff_of_eq (congrArg Set.Finite (Set.ext fun n ↦ ?_))))
       exact and_congr_right fun _ ↦ not_not
   exact (and_congr (and_congr hlt (and_congr hlt hd)) hw).trans (by simp only [and_assoc])

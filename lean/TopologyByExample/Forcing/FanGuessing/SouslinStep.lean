@@ -40,7 +40,7 @@ universe u
 
 namespace TopologyByExample.Forcing.Capturing
 
-open TransitiveModel Runs PartitionForcing IndependentSplitting
+open TransitiveModel Runs PartitionForcing
 open DiamondModels (IsCoded definable_settles)
 
 /-! ### The predicted relation -/

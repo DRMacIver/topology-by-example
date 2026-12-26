@@ -107,7 +107,7 @@ theorem AllPic.millerApproximationIn_of_pPoints (hAll : AllPic S)
   intro F hF hFunc hsmall
   obtain ⟨U, hu⟩ := exists_pPoint_of_ch hCH
   obtain ⟨α, hα, hcb, href⟩ := reflect_approximation hG hAll hCH hF hFunc hsmall
-  have hl := isLimitOrdinal_of_countablyBounded (isOrdinal_aleph2In.mem hα)
+  have hl := MillerReflect.isLimitOrdinal_of_countablyBounded (isOrdinal_aleph2In.mem hα)
     (ground_subset hG (trans aleph2In_mem hα)) hcb
   have hsα : insert α α ∈ aleph2In M.carrier := isLimitOrdinal_aleph2In.2.2 _ hα
   have hd := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hsα

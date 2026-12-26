@@ -112,23 +112,17 @@ private noncomputable abbrev R := nat.pow
 
 private theorem mem_R {n : ℕ} {x : Set ℕ} : nat.enc n ∈ R.enc x ↔ n ∈ x := nat.enc_mem
 
-private theorem almost_iff {P : ZFSet.{0} → Prop} :
-    (∃ k ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, k ∈ n → P n) ↔ {n : ℕ | ¬ P (nat.enc n)}.Finite := by
-  refine nat.ex_iff.trans (Iff.trans ?_ (exists_forall_lt_iff (P := fun n ↦ ¬ P (nat.enc n))))
-  refine exists_congr fun k ↦ nat.all_iff.trans (forall_congr' fun n ↦ imp_congr nat_mem_nat ?_)
-  exact not_not.symm
-
 private theorem lifts_iff {Φ : Set ℕ → Set ℕ} :
     LiftsOrderAut ZFSet.omega (powersetIn univ ZFSet.omega) (R.graph R Φ) ↔
       SetTheory.LiftsOrderAut Φ := by
   have hle (x y : Set ℕ) : (∃ k ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, k ∈ n → n ∈ R.enc x →
       n ∈ R.enc y) ↔ (x \ y).Finite := by
-    rw [almost_iff]
+    rw [nat_almost_iff]
     refine iff_of_eq (congrArg Set.Finite (Set.ext fun n ↦ ?_))
     simp only [mem_ofPred_eq, mem_R, Classical.not_imp, Set.mem_sdiff]
   have heq (x y : Set ℕ) : (∃ k ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, k ∈ n → (n ∈ R.enc x ↔
       n ∈ R.enc y)) ↔ {n | ¬ (n ∈ x ↔ n ∈ y)}.Finite := by
-    rw [almost_iff]
+    rw [nat_almost_iff]
     simp only [mem_R]
   rw [LiftsOrderAut]
   simp only [R.all_iff, R.ex_iff, R.pair_mem_graph R, hle, heq]
@@ -145,7 +139,7 @@ private theorem given_iff {Φ : Set ℕ → Set ℕ} {g : ℕ → ℕ} :
     simp only [nat.pair_mem_graph nat]
     exact ⟨fun ⟨_, h, he⟩ ↦ he ▸ h, fun h ↦ ⟨_, h, rfl⟩⟩
   rw [GivenByMap]
-  simp only [R.all_iff, R.pair_mem_graph R, almost_iff, mem_R, h]
+  simp only [R.all_iff, R.pair_mem_graph R, nat_almost_iff, mem_R, h]
   exact ⟨fun h X ↦ h X _ rfl, fun h X _ h' ↦ h' ▸ h X⟩
 
 /-- In the universe of all sets the internal statement says that some automorphism of the sets of

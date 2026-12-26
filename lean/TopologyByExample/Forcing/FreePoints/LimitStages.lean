@@ -45,27 +45,6 @@ variable {M : CTM.{u}}
     (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)) K),
       Φ (M.extend _ hK) ((csIterStageQ M S hβ).eval hK)
 
-/-- Ordinals whose countable subsets are bounded are limit ordinals. -/
-private theorem isLimitOrdinal_of_countablyBounded {N : Set ZFSet.{u}} [TransitiveModel N]
-    {α : ZFSet.{u}} (ho : α.IsOrdinal) (hα : α ∈ N) (h : CountablyBounded N α) :
-    IsLimitOrdinal α := by
-  refine ⟨ho, ?_, fun x hx ↦ ?_⟩
-  · rintro rfl
-    obtain ⟨β, hβ, -⟩ := h ∅ (empty_mem _) (ZFSet.empty_subset _)
-      (hasInjectionIn_of_subset (empty_mem _) (ZFSet.empty_subset _))
-    exact ZFSet.notMem_empty _ hβ
-  · have hxN := trans hα hx
-    obtain ⟨β, hβ, hb⟩ := h {x} (singleton_mem hxN) (fun y hy ↦ ZFSet.mem_singleton.mp hy ▸ hx)
-      (isCountableIn_singleton hxN)
-    have hxβ := hb (ZFSet.mem_singleton.mpr rfl)
-    have hβo := ho.mem hβ
-    have hs : insert x x ⊆ β := fun y hy ↦ by
-      rcases ZFSet.mem_insert_iff.mp hy with rfl | hy
-      exacts [hxβ, hβo.isTransitive _ hxβ hy]
-    rcases ((ZFSet.isOrdinal_succ (ho.mem hx)).subset_iff_eq_or_mem hβo).mp hs with he | he
-    · exact he ▸ hβ
-    · exact ho.isTransitive _ hβ he
-
 variable {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
 
 /-- **Point families after an iteration.** If the iterand at each limit stage adds an uncountable

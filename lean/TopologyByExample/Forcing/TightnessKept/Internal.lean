@@ -128,24 +128,11 @@ private noncomputable abbrev W : UniverseCode OmegaOne (aleph1In (univ : Set ZFS
 
 private noncomputable abbrev V := (univ : Set ZFSet.{0})
 
-private theorem almost_iff {P Q : ZFSet.{0} → Prop} :
-    (∃ k ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, k ∈ n → P n → Q n) ↔
-      ({n : ℕ | P (nat.enc n)} \ {n | Q (nat.enc n)}).Finite := by
-  refine nat.ex_iff.trans (Iff.trans ?_
-    (exists_forall_lt_iff (P := fun n ↦ P (nat.enc n) ∧ ¬ Q (nat.enc n))))
-  refine exists_congr fun k ↦ nat.all_iff.trans (forall_congr' fun n ↦ imp_congr nat_mem_nat ?_)
-  rw [not_and_not_right]
-
-private theorem often_iff {P : ZFSet.{0} → Prop} :
-    (∀ k ∈ ZFSet.omega, ∃ n ∈ ZFSet.omega, k ∈ n ∧ P n) ↔ {n : ℕ | P (nat.enc n)}.Infinite :=
-  Iff.trans (nat.all_iff.trans (forall_congr' fun _ ↦ nat.ex_iff.trans (exists_congr fun _ ↦
-    and_congr_left' nat_mem_nat))) forall_exists_lt_iff
-
 private theorem tower_iff {A : ZFSet.{0}} :
     IsIncreasingTowerOn (aleph1In V) A ↔ IsIncreasingOmega1Tower (W.rel nat A) :=
-  and_congr (W.all_iff.trans (forall_congr' fun _ ↦ often_iff))
+  and_congr (W.all_iff.trans (forall_congr' fun _ ↦ nat_often_iff))
     (((W.all_iff.trans (forall_congr' fun _ ↦ all_mem_ord.trans (forall₂_congr fun _ _ ↦
-      and_congr almost_iff often_iff)))).trans forall_comm)
+      and_congr nat_almost_imp_iff nat_often_iff)))).trans forall_comm)
 
 private theorem countable_iff_bounded {P : ZFSet.{0} → Prop} :
     (∃ β ∈ aleph1In V, ∀ α ∈ aleph1In V, P α → α ∈ β) ↔ {α | P (W.enc α)}.Countable := by
@@ -162,9 +149,9 @@ private theorem inseparable_iff {Y : ZFSet.{0}} : Inseparable V (aleph1In V) Y �
       {α | (W.rel nat Y α ∩ S).Finite}.Countable := by
   refine nat.all_preim_iff fun S ↦ or_congr ?_ ?_
   · refine countable_iff_bounded.trans (iff_of_eq (congrArg Set.Countable (Set.ext fun α ↦ ?_)))
-    exact almost_iff
+    exact nat_almost_imp_iff
   · refine countable_iff_bounded.trans (iff_of_eq (congrArg Set.Countable (Set.ext fun α ↦ ?_)))
-    refine almost_iff.trans (iff_of_eq (congrArg Set.Finite (Set.ext fun n ↦ ?_)))
+    refine nat_almost_imp_iff.trans (iff_of_eq (congrArg Set.Finite (Set.ext fun n ↦ ?_)))
     exact and_congr_right fun _ ↦ not_not
 
 /-- In the universe of all sets the internal statement says that increasing `ω₁`-towers have

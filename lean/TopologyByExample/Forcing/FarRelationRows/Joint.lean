@@ -110,22 +110,6 @@ theorem agreesAtLimits_alternate (B : CSIterSpec M (aleph2In M.carrier)) :
   (SameStage.mix_left _ (mem_evens_of_isLimitOrdinal hβ hl)).trans
     (.mix_left _ (ZFSet.mem_sep.mpr ⟨hβ, hl⟩))
 
-/-- A stage whose countable subsets are bounded is a limit ordinal. -/
-theorem isLimitOrdinal_of_countablyBounded {N : Set ZFSet.{u}} [TransitiveModel N] {α : ZFSet.{u}}
-    (ho : ZFSet.IsOrdinal α) (hαN : α ∈ N) (h : CountablyBounded N α) : IsLimitOrdinal α := by
-  obtain ⟨γ, hγ⟩ := OCAZFC.countablyBounded_nonempty h
-  refine ⟨ho, fun he ↦ ZFSet.notMem_empty _ (he ▸ hγ), fun y hy ↦ ?_⟩
-  have hyN := trans hαN hy
-  obtain ⟨β, hβ, h⟩ := h _ (singleton_mem hyN) (fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hy)
-    (isCountableIn_singleton hyN)
-  have hyβ := h (ZFSet.mem_singleton.mpr rfl)
-  rcases (ZFSet.isOrdinal_succ (ho.mem hy)).mem_trichotomous ho with h | h | h
-  · exact h
-  · rcases ZFSet.mem_insert_iff.mp (h.symm.subset hβ) with rfl | h'
-    exacts [(ZFSet.mem_irrefl _ hyβ).elim, (ZFSet.mem_asymm hyβ h').elim]
-  · rcases ZFSet.mem_insert_iff.mp h with rfl | h
-    exacts [(ZFSet.mem_irrefl _ hy).elim, (ZFSet.mem_asymm hy h).elim]
-
 /-- **Free sequences from the joint iterand.** Let `J` be totally proper and satisfy the isomorphism
 condition, and suppose that it adds free sequences for all splitting relations of being far of the
 model before. If an iteration uses `J` at the limit stages, then each splitting relation of being

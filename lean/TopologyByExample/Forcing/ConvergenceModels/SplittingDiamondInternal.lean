@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.OstaszewskiModels.Ground
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamond
+import TopologyByExample.Forcing.Internal.Naturals
 import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import all TopologyByExample.Forcing.FillingAxiom.Consistent
 import all TopologyByExample.Forcing.LindelofCones.Sentences
@@ -220,8 +221,8 @@ private theorem splitsAt_iff {C G : ZFSet.{0}} {D : OmegaOne → ℕ → Set (Fi
     · rintro ⟨s, hs, h⟩
       obtain ⟨h₁, h₂⟩ := subset_inter_iff.mp h
       exact ⟨_, fs_mem isFins s, (hC _ _ _).mpr hs, fs_subset_code.mpr h₁, fs_subset_pt.mpr h₂⟩
-  simp only [SplitsAt, SplitsAll, forall_omega, exists_omega, zfNat_mem_iff, h, hG, infinite_iff,
-    mem_ofPred_eq, and_comm]
+  simp only [SplitsAt, SplitsAll, forall_mem_omega, exists_mem_omega, zfNat_mem_iff, h, hG,
+    infinite_iff, mem_ofPred_eq, and_comm]
 
 /-- Every relation is coded by a set of triples. -/
 private theorem exists_triples {α β γ : Type} {X Y Z : ZFSet.{0}} {a : α → ZFSet.{0}}

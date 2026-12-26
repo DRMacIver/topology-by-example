@@ -34,7 +34,7 @@ universe u
 
 namespace TopologyByExample.Forcing.DiamondModels
 
-open TransitiveModel Runs IndependentSplitting
+open TransitiveModel Runs
 
 /-- The node `s` decides `z`: either `D` holds at `s` and `z`, or at no node above `s`. -/
 @[expose] def Settles (S D s z : ZFSet.{u}) : Prop :=

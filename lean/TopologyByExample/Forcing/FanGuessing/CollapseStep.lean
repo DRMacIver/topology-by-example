@@ -39,7 +39,7 @@ universe u
 
 namespace TopologyByExample.Forcing.Capturing
 
-open TransitiveModel Runs PartitionForcing IndependentSplitting
+open TransitiveModel Runs PartitionForcing
 
 section Ground
 

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+import TopologyByExample.Forcing.Internal.Naturals
 public import TopologyByExample.Axioms.Independence.BinarySouslinTree
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
@@ -138,16 +139,6 @@ private theorem exists_aleph1 {p : ZFSet.{0} → Prop} :
     (∃ z ∈ aleph1In (Set.univ : Set ZFSet.{0}), p z) ↔ ∃ a, p (pt a) := by
   simp only [mem_aleph1, exists_exists_eq_and]
 
-private theorem forall_omega {p : ZFSet.{0} → Prop} :
-    (∀ z ∈ ZFSet.omega.{0}, p z) ↔ ∀ n : ℕ, p (zfNat n) := by
-  simp only [mem_omega_iff]
-  exact ⟨fun h n ↦ h _ ⟨n, rfl⟩, fun h z ⟨n, hn⟩ ↦ hn ▸ h n⟩
-
-private theorem exists_omega {p : ZFSet.{0} → Prop} :
-    (∃ z ∈ ZFSet.omega.{0}, p z) ↔ ∃ n : ℕ, p (zfNat n) := by
-  simp only [mem_omega_iff]
-  exact ⟨fun ⟨z, ⟨n, hn⟩, h⟩ ↦ ⟨n, hn ▸ h⟩, fun ⟨n, h⟩ ↦ ⟨_, ⟨n, rfl⟩, h⟩⟩
-
 private theorem forall_zfNat {n : ℕ} {p : ZFSet.{0} → Prop} :
     (∀ v ∈ zfNat n, p v) ↔ ∀ m < n, p (zfNat m) := by
   constructor
@@ -207,15 +198,15 @@ private theorem fills_iff (hF : ∀ ξ n v, Val F (pt ξ) (zfNat n) (zfNat v) �
     FillsAt Set.univ ZFSet.omega (aleph1In Set.univ) F ↔
     FillingAxiom.Fills f := by
   rw [FillingAxiom.Fills, surjective_set.forall]
-  simp only [FillsAt, mem_univ, true_imp_iff, forall_aleph1, exists_aleph1, forall_omega,
-    exists_omega, forall_zfNat, pt_mem_pt, zfNat_mem_iff, hF, mem_ofPred_eq]
+  simp only [FillsAt, mem_univ, true_imp_iff, forall_aleph1, exists_aleph1, forall_mem_omega,
+    exists_mem_omega, forall_zfNat, pt_mem_pt, zfNat_mem_iff, hF, mem_ofPred_eq]
 
 private theorem fillsRel_iff (hF : ∀ ξ n v, Val F (pt ξ) (zfNat n) (zfNat v) ↔ f ξ n = v) :
     FillsRelAt Set.univ ZFSet.omega (aleph1In Set.univ) F X ↔
     FillingAxiom.FillsRel f (rel X) := by
   rw [FillingAxiom.FillsRel, surjective_rel.forall]
-  simp only [FillsRelAt, mem_univ, true_imp_iff, forall_aleph1, exists_aleph1, forall_omega,
-    exists_omega, forall_zfNat, pt_mem_pt, zfNat_mem_iff, hF, mem_ofPred_eq, rel]
+  simp only [FillsRelAt, mem_univ, true_imp_iff, forall_aleph1, exists_aleph1, forall_mem_omega,
+    exists_mem_omega, forall_zfNat, pt_mem_pt, zfNat_mem_iff, hF, mem_ofPred_eq, rel]
 
 private theorem preorder_iff : PreorderAt (aleph1In Set.univ) ∅ X ↔
     FillingAxiom.IsPoset (rel X) := by
@@ -261,7 +252,7 @@ theorem fillingMartinAxiomIn_univ_iff :
     simp only [mem_univ, true_imp_iff, preorder_iff, fillsRel_iff hF, filter_iff]
   constructor
   · rintro ⟨F, -, hF, hfill, hM⟩
-    simp only [forall_aleph1, forall_omega, exists_omega] at hF
+    simp only [forall_aleph1, forall_mem_omega, exists_mem_omega] at hF
     choose f hf hu using hF
     have hF (ξ : OmegaOne) (n v : ℕ) : Val F (pt ξ) (zfNat n) (zfNat v) ↔ f ξ n = v :=
       ⟨fun h ↦ (zfNat_injective (hu ξ n v h)).symm, fun h ↦ h ▸ hf ξ n⟩
@@ -269,7 +260,7 @@ theorem fillingMartinAxiomIn_univ_iff :
   · rintro ⟨f, hfill, hM⟩
     obtain ⟨F, hF⟩ := exists_code f
     refine ⟨F, mem_univ _, ?_, (fills_iff hF).mpr hfill, (key hF).mpr hM⟩
-    simp only [forall_aleph1, forall_omega, exists_omega, hF]
+    simp only [forall_aleph1, forall_mem_omega, exists_mem_omega, hF]
     exact fun ξ n ↦ ⟨f ξ n, rfl, fun v hv ↦ hv ▸ rfl⟩
 
 /-- A closed sentence expressing Martin's axiom for filling posets. -/

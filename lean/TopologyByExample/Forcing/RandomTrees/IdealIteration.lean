@@ -49,25 +49,6 @@ set, the poset adds an uncountable set all of whose countable subsets belong to 
 
 variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
 
-/-- A set of ordinals which contains its countable subsets as bounded sets and is a member of `ω₂`
-is a limit ordinal. -/
-theorem isLimitOrdinal_of_countablyBounded {N : Set ZFSet.{u}} [TransitiveModel N] {α : ZFSet.{u}}
-    (ho : ZFSet.IsOrdinal α) (hα : α ∈ N) (h : CountablyBounded N α) : IsLimitOrdinal α := by
-  obtain ⟨β, hβ⟩ := OCAZFC.countablyBounded_nonempty h
-  refine ⟨ho, fun he ↦ ZFSet.notMem_empty _ (he ▸ hβ), fun x hx ↦ ?_⟩
-  have hxN := trans hα hx
-  obtain ⟨γ, hγ, hs⟩ := h {x} (singleton_mem hxN) (fun y hy ↦ ZFSet.mem_singleton.mp hy ▸ hx)
-    (CccPrecaliber.isCountableIn_of_finite (singleton_mem hxN)
-      ((Set.finite_singleton x).subset fun y hy ↦ ZFSet.mem_singleton.mp hy))
-  have hxγ : x ∈ γ := hs (ZFSet.mem_singleton.mpr rfl)
-  have hγo := ho.mem hγ
-  have hso := ZFSet.isOrdinal_succ (hγo.mem hxγ)
-  have hsub : insert x x ⊆ γ := fun y hy ↦ by
-    rcases ZFSet.mem_insert_iff.mp hy with rfl | hy
-    exacts [hxγ, hγo.isTransitive _ hxγ hy]
-  rcases (hso.subset_iff_eq_or_mem hγo).mp hsub with he | he
-  exacts [he ▸ hγ, ho.isTransitive _ hγ he]
-
 /-- **The principle for directed ideals after an iteration.** -/
 theorem idealPrincipleIn_of_limits (hAll : AllPic S) (hCH : CHIn M.carrier)
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G)

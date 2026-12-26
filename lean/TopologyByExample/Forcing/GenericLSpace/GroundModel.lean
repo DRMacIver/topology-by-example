@@ -264,21 +264,21 @@ theorem catches_fitRows (hG : IsGeneric (treePoset M.carrier) G) (e : Lev M.carr
         refine ⟨s, hsr.mem_left, hsr, _, zfNat_mem_omega K, _, zfNat_mem_omega m, hsD,
           ⟨_, zfNat_mem_omega n, nodeIn_iff.mpr hn⟩, ball_lev.mpr fun x hx ↦
             hlev (Finset.mem_union_left _ ((hFf m).mem_toFinset.mpr hx)), fun x hx ↦ ?_,
-              ball_nat.mpr fun n hn ↦ ?_⟩
+              forall_mem_omega.mpr fun n hn ↦ ?_⟩
         · obtain ⟨x, rfl⟩ := exists_lev ((mem_finSets.mp haF).1 hx)
           exact hlev (Finset.mem_union_right _ ((hFa x).mpr hx))
         · obtain ⟨j, hj, h⟩ := hse n (nodeIn_iff.mp hn)
           exact ⟨_, zfNat_mem_iff.mpr hj, linkIn_iff.mpr h⟩
   have hlev {x : Lev M.carrier} (h : ∃ n ∈ ZFSet.omega.{u}, NodeIn s (lev x) n) :
       IsLevel (Rel (V := M.carrier) s) x := by
-    obtain ⟨n, hn⟩ := bex_nat.mp h
+    obtain ⟨n, hn⟩ := exists_mem_omega.mp h
     exact ⟨n, nodeIn_iff.mp hn⟩
   -- this condition shows that its pair fits the task
   refine (ZFSet.mem_sep.mp ((hDX _).mpr ⟨s, hsG, hsD⟩)).2 ξ hξ ?_
   obtain ⟨N, hN⟩ := exists_bound (isTree (hG.subset hsG))
   rw [hr]
   refine mem_fitRows.mpr ⟨hYs hξ, hK, hm, _, hd, a, ha, hpξ, _, zfNat_mem_omega N,
-    ball_nat.mpr fun n hn ↦ ?_⟩
+    forall_mem_omega.mpr fun n hn ↦ ?_⟩
   obtain ⟨j, hj, hjs, hnj⟩ := exists_same hG hsG (hlev hsd) ((tr_self hG).mp hn)
   obtain ⟨l, hl, hjl⟩ := hse _ (zfNat_mem_omega j) (nodeIn_iff.mpr hjs)
   obtain ⟨l, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive.mem_trans hl hK)
@@ -303,13 +303,13 @@ theorem isSplittingNodes (hG : IsGeneric (treePoset M.carrier) G) :
     h.elim (fun h ↦ (lev_mem_lev.mp h).le) fun h ↦ (lev_inj.mp h).le
   refine ⟨genericNodes_mem hG, h1 ▸ coherent hG, ?_, ?_⟩
   · rw [h1]
-    refine ball_lev.mpr fun d ↦ ball_below.mpr fun e he ↦ ball_nat.mpr fun n ↦ ?_
+    refine ball_lev.mpr fun d ↦ ball_below.mpr fun e he ↦ forall_mem_omega.mpr fun n ↦ ?_
     obtain ⟨k, hk⟩ := exists_extend hG he n
     exact ⟨_, zfNat_mem_omega k, ball_lev.mpr fun x hx ↦ same_of_gen hG hk (hle hx)⟩
   · rw [h1, finSets_congr h1]
     refine ball_lev.mpr fun e ↦ ?_
     obtain ⟨e', he, h⟩ := exists_split hG e
-    refine ⟨_, lev_mem e', lev_mem_lev.mpr he, ball_lev.mpr fun d hd ↦ ball_nat.mpr
+    refine ⟨_, lev_mem e', lev_mem_lev.mpr he, ball_lev.mpr fun d hd ↦ forall_mem_omega.mpr
       fun n a ha ↦ ?_⟩
     obtain ⟨k, h2, h3, x, hx, h4⟩ := h d (lev_mem_lev.mp hd) n a ha
     refine ⟨_, zfNat_mem_omega k, ball_lev.mpr fun x hx ↦ h2 x (hle hx), fun x hx hxd ↦ ?_,

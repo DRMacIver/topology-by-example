@@ -174,22 +174,9 @@ private noncomputable abbrev W : UniverseCode OmegaOne (aleph1In (univ : Set ZFS
 
 private noncomputable abbrev V := (univ : Set ZFSet.{0})
 
-private theorem often_iff {P : ZFSet.{0} → Prop} :
-    (∀ k ∈ ZFSet.omega, ∃ n ∈ ZFSet.omega, k ∈ n ∧ P n) ↔ {n : ℕ | P (nat.enc n)}.Infinite :=
-  Iff.trans (nat.all_iff.trans (forall_congr' fun _ ↦ nat.ex_iff.trans (exists_congr fun _ ↦
-    and_congr_left' nat_mem_nat))) forall_exists_lt_iff
-
-private theorem almost_iff {P Q : ZFSet.{0} → Prop} :
-    (∃ k ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, k ∈ n → P n → Q n) ↔
-      ({n : ℕ | P (nat.enc n)} \ {n | Q (nat.enc n)}).Finite := by
-  refine nat.ex_iff.trans (Iff.trans ?_
-    (exists_forall_lt_iff (P := fun n ↦ P (nat.enc n) ∧ ¬ Q (nat.enc n))))
-  refine exists_congr fun k ↦ nat.all_iff.trans (forall_congr' fun n ↦ imp_congr nat_mem_nat ?_)
-  rw [not_and_not_right]
-
 private theorem positive_iff {v : ZFSet.{0}} {P : ZFSet.{0} → Prop} :
     PositiveOn (aleph1In V) v P ↔ IsPositive (W.rel nat v) {n | P (nat.enc n)} :=
-  W.all_iff.trans (forall_congr' fun _ ↦ often_iff)
+  W.all_iff.trans (forall_congr' fun _ ↦ nat_often_iff)
 
 private theorem subset_iff {P Q : ZFSet.{0} → Prop} :
     (∀ n ∈ ZFSet.omega, P n → Q n) ↔ {n : ℕ | P (nat.enc n)} ⊆ {n | Q (nat.enc n)} :=
@@ -221,7 +208,7 @@ private theorem sequential_iff {v : ZFSet.{0}} :
       ∃ B, IsPositive (W.rel nat v) B ∧ ∀ n, (B \ A n).Finite) fun A ↦
     imp_congr antitone_iff (imp_congr (nat.all_iff.trans (forall_congr' fun _ ↦ positive_iff))
       (nat.ex_preim_iff fun B ↦ and_congr positive_iff
-        (nat.all_iff.trans (forall_congr' fun _ ↦ almost_iff))))
+        (nat.all_iff.trans (forall_congr' fun _ ↦ nat_almost_imp_iff))))
   have h4 := nat.all_preim_iff (P := fun B ↦ PositiveOn (aleph1In V) v (· ∈ B) → ∃ E ∈ V,
       (∀ i ∈ ZFSet.omega, (∀ n ∈ ZFSet.omega, ZFSet.pair i n ∈ E → n ∈ B) ∧
         ∀ k ∈ ZFSet.omega, ∃ n ∈ ZFSet.omega, k ∈ n ∧ ZFSet.pair i n ∈ E) ∧
@@ -232,9 +219,9 @@ private theorem sequential_iff {v : ZFSet.{0}} :
       (∀ i, E i ⊆ B ∧ (E i).Infinite) ∧
         ∀ C ⊆ B, (∀ i, (C ∩ E i).Infinite) → IsPositive (W.rel nat v) C) fun B ↦
     imp_congr positive_iff (nat.ex_rel_iff nat fun E ↦ and_congr
-      (nat.all_iff.trans (forall_congr' fun _ ↦ and_congr subset_iff often_iff))
+      (nat.all_iff.trans (forall_congr' fun _ ↦ and_congr subset_iff nat_often_iff))
       (nat.all_preim_iff fun C ↦ imp_congr subset_iff (imp_congr
-        (nat.all_iff.trans (forall_congr' fun _ ↦ often_iff)) positive_iff)))
+        (nat.all_iff.trans (forall_congr' fun _ ↦ nat_often_iff)) positive_iff)))
   exact ⟨fun ⟨a, b, c, d⟩ ↦ ⟨h1.mp a, h2.mp b, h3.mp c, h4.mp d⟩,
     fun ⟨a, b, c, d⟩ ↦ ⟨h1.mpr a, h2.mpr b, h3.mpr c, h4.mpr d⟩⟩
 
@@ -243,7 +230,7 @@ pseudo-intersections. -/
 theorem SequentialFamiliesFilledIn.univ_iff :
     SequentialFamiliesFilledIn (Set.univ : Set ZFSet.{0}) ↔ SequentialFamiliesFilled :=
   W.all_rel_iff nat fun _ ↦ imp_congr sequential_iff (nat.ex_preim_iff fun _ ↦
-    and_congr often_iff (W.all_iff.trans (forall_congr' fun _ ↦ almost_iff)))
+    and_congr nat_often_iff (W.all_iff.trans (forall_congr' fun _ ↦ nat_almost_imp_iff)))
 
 /-- If a countable transitive model of ZFC satisfies the internal statement, then the filling
 principle is consistent with ZFC. -/

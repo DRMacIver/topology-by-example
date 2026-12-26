@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CoherentNormality.Finite
 public import TopologyByExample.Forcing.CoherentNormality.Principles
+import TopologyByExample.Forcing.Internal.Naturals
 import TopologyByExample.Forcing.Layer011
 import TopologyByExample.Forcing.Layer013
 import TopologyByExample.Forcing.Layer014
@@ -49,15 +50,6 @@ private theorem exists_W {P : ZFSet.{0} → Prop} : (∃ x ∈ W, P x) ↔ ∃ a
   ⟨fun ⟨x, hx, h⟩ ↦ let ⟨a, ha⟩ := (mem_aleph1 x).mp hx; ⟨a, ha ▸ h⟩,
     fun ⟨a, h⟩ ↦ ⟨_, val_mem a, h⟩⟩
 
-private theorem forall_w {P : ZFSet.{0} → Prop} :
-    (∀ x ∈ ZFSet.omega, P x) ↔ ∀ n : ℕ, P (zfNat n) :=
-  ⟨fun h n ↦ h _ (zfNat_mem_omega n), fun h x hx ↦ let ⟨n, hn⟩ := (mem_omega x).mp hx; hn ▸ h n⟩
-
-private theorem exists_w {P : ZFSet.{0} → Prop} :
-    (∃ x ∈ ZFSet.omega, P x) ↔ ∃ n : ℕ, P (zfNat n) :=
-  ⟨fun ⟨x, hx, h⟩ ↦ let ⟨n, hn⟩ := (mem_omega x).mp hx; ⟨n, hn ▸ h⟩,
-    fun ⟨n, h⟩ ↦ ⟨_, zfNat_mem_omega n, h⟩⟩
-
 private theorem forall_val {P : ZFSet.{0} → Prop} {d : OmegaOne} :
     (∀ x ∈ cod d, P x) ↔ ∀ b < d, P (cod b) :=
   ⟨fun h _ hb ↦ h _ (val_mem_val.mpr hb),
@@ -97,7 +89,8 @@ private theorem centred_iff {R : ZFSet.{0}} {A : Set OmegaOne} :
       ∀ H : Finset OmegaOne, (∀ b ∈ H, b ∈ A) → ∃ a m, ∀ b ∈ H, dec R a m b := by
   have key (H : Set OmegaOne) : (∃ a ∈ W, ∃ m ∈ ZFSet.omega, ∀ b ∈ enc cod H, Rel R a m b) ↔
       ∃ a m, ∀ b ∈ H, dec R a m b := by
-    refine exists_W.trans (exists_congr fun a ↦ exists_w.trans (exists_congr fun m ↦ forall_enc))
+    refine exists_W.trans (exists_congr fun a ↦ exists_mem_omega.trans
+      (exists_congr fun m ↦ forall_enc))
   constructor
   · intro h H hH
     exact (key H).mp (h _ (mem_univ _) (enc_subset_enc.mpr hH) (small_enc.mpr H.finite_toSet))
@@ -119,7 +112,7 @@ private theorem hypotheses_iff {R : ZFSet.{0}} : ColouringHypotheses U W ZFSet.o
   refine forall_W.trans (forall_congr' fun a ↦ forall_sub.trans ?_)
   have key (H : Set OmegaOne) (k : ℕ) : (∃ m ∈ ZFSet.omega, zfNat k ∈ m ∧
       ∀ b ∈ enc cod H, ¬ Rel R (cod a) m b) ↔ ∃ m, k < m ∧ ∀ b ∈ H, ¬ dec R a m b :=
-    exists_w.trans (exists_congr fun m ↦ and_congr zfNat_mem_iff forall_enc)
+    exists_mem_omega.trans (exists_congr fun m ↦ and_congr zfNat_mem_iff forall_enc)
   constructor
   · intro h H ha k
     obtain ⟨m, hk, hm⟩ := (key H k).mp (h H (small_enc.mpr H.finite_toSet)
@@ -127,7 +120,7 @@ private theorem hypotheses_iff {R : ZFSet.{0}} : ColouringHypotheses U W ZFSet.o
     exact ⟨m, hk.le, hm⟩
   · intro h H hH ha
     have hf := small_enc.mp hH
-    refine forall_w.mpr fun k ↦ (key H k).mpr ?_
+    refine forall_mem_omega.mpr fun k ↦ (key H k).mpr ?_
     obtain ⟨m, hk, hm⟩ := h hf.toFinset (fun h' ↦ ha
       ((code_mem_enc val_injective).mpr (hf.mem_toFinset.mp h'))) (k + 1)
     exact ⟨m, hk, fun b hb ↦ hm b (hf.mem_toFinset.mpr hb)⟩
@@ -175,13 +168,13 @@ private theorem exists_fun' {P : ZFSet.{0} → Prop} : (∃ c ∈ U, ZFSet.IsFun
 private theorem colouring_iff {R : ZFSet.{0}} : HasColouring U W ZFSet.omega R ↔
     ∃ c : OmegaOne → ℕ, ∀ a, ∀ k : ℕ, ∃ m, k ≤ m ∧ ∀ b, b ≠ a → c b = c a → ¬ dec R a m b := by
   refine exists_fun.trans (exists_congr fun c ↦ forall_W.trans (forall_congr' fun a ↦
-    forall_w.trans ?_))
+    forall_mem_omega.trans ?_))
   have key (k : ℕ) : (∃ m ∈ ZFSet.omega, zfNat k ∈ m ∧ ∀ b ∈ W, b ≠ cod a →
       (∃ n ∈ ZFSet.omega, ZFSet.pair (cod a) n ∈ graphCode cod zfNat c ∧
         ZFSet.pair b n ∈ graphCode cod zfNat c) → ¬ Rel R (cod a) m b) ↔
       ∃ m, k < m ∧ ∀ b, b ≠ a → c b = c a → ¬ dec R a m b := by
-    refine exists_w.trans (exists_congr fun m ↦ and_congr zfNat_mem_iff (forall_W.trans
-      (forall_congr' fun b ↦ imp_congr val_injective.ne_iff (imp_congr (exists_w.trans ?_)
+    refine exists_mem_omega.trans (exists_congr fun m ↦ and_congr zfNat_mem_iff (forall_W.trans
+      (forall_congr' fun b ↦ imp_congr val_injective.ne_iff (imp_congr (exists_mem_omega.trans ?_)
         Iff.rfl))))
     simp only [mem_graphCode val_injective zfNat_injective]
     exact ⟨fun ⟨n, h₁, h₂⟩ ↦ h₂.trans h₁.symm, fun h ↦ ⟨_, rfl, h⟩⟩
@@ -221,12 +214,12 @@ private def dec₄ (E : ZFSet.{0}) (a : OmegaOne) (i : ℕ) (b : OmegaOne) (j : 
 
 private theorem monotone_iff {E : ZFSet.{0}} : Monotone₄ W ZFSet.omega E ↔
     ∀ a i b j i' j', i' ≤ i → j' ≤ j → dec₄ E a i b j → dec₄ E a i' b j' := by
-  simp only [Monotone₄, forall_W, forall_w, zfNat_subset_iff, dec₄]
+  simp only [Monotone₄, forall_W, forall_mem_omega, zfNat_subset_iff, dec₄]
 
 private theorem normalises_iff {E : ZFSet.{0}} {A : Set OmegaOne} {p : OmegaOne → ℕ} :
     Normalises W ZFSet.omega E (enc cod A) (graphCode cod zfNat p) ↔
       ∀ a ∈ A, ∀ b ∉ A, ¬ dec₄ E a (p a) b (p b) ∧ ¬ dec₄ E b (p b) a (p a) := by
-  simp only [Normalises, forall_enc, forall_W, forall_w, code_mem_enc val_injective,
+  simp only [Normalises, forall_enc, forall_W, forall_mem_omega, code_mem_enc val_injective,
     mem_graphCode val_injective zfNat_injective, dec₄]
   refine forall₂_congr fun a _ ↦ forall₂_congr fun b _ ↦ ⟨fun h ↦ h _ _ rfl rfl, ?_⟩
   rintro h _ _ rfl rfl
@@ -235,7 +228,7 @@ private theorem normalises_iff {E : ZFSet.{0}} {A : Set OmegaOne} {p : OmegaOne 
 private theorem cuts_iff {E : ZFSet.{0}} {p : OmegaOne → ℕ} {h : OmegaOne → OmegaOne} :
     Cuts W ZFSet.omega E (graphCode cod zfNat p) (graphCode cod cod h) ↔
       ∀ d, (∀ b < d, h b < d) → ∀ g, d ≤ g → ∃ j, ∀ b < d, ¬ dec₄ E b (p b) g j := by
-  simp only [Cuts, forall_W, forall_w, exists_w, forall_val, val_mem_val,
+  simp only [Cuts, forall_W, forall_mem_omega, exists_mem_omega, forall_val, val_mem_val,
     mem_graphCode val_injective zfNat_injective, mem_graphCode val_injective val_injective,
     dec₄, not_lt, forall_eq']
 

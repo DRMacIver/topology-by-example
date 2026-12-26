@@ -43,7 +43,7 @@ universe u
 
 namespace TopologyByExample.Forcing.DiamondModels
 
-open TransitiveModel Runs IndependentSplitting
+open TransitiveModel Runs
 
 variable {S Φ o k σ c D DA A A' C C' H H' δ p s : ZFSet.{u}}
 

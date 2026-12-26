@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Inclusion
 public import TopologyByExample.Forcing.UniformisingRows.ProductMartin
 import TopologyByExample.Forcing.InternalForms.Alephs
 import TopologyByExample.Forcing.Internal.Selector
@@ -19,7 +20,6 @@ the chain condition for a product `U × Q` implies the one for `S × (U × Q)`, 
 closed parts `S` of `Q`. If in addition some copy of `p` is compatible with `q` for all `p` and `q`,
 then the forcing axiom `ProductMartin` for `U × Q` makes all parts of size `ℵ₁` `σ`-centred.
 
-* `restrictTo`: the restriction of a poset to a set of conditions.
 * `Copies`, `IsPart`: the assumptions on `e` and `S`.
 * `Copies.hasCCC_prod`: the chain condition.
 * `Copies.isSigmaCentredIn`: the parts are `σ`-centred.
@@ -53,38 +53,6 @@ theorem exists_mem_filter_forall {N : Set ZFSet.{u}} [TransitiveModel N] {Q : Fo
     rcases Set.mem_insert_iff.mp hp with rfl | hp
     exacts [hK _ _ _ hqK htq, hK _ _ _ (hrK p hp) htr]
 
-section Sub
-
-variable {N : Set ZFSet.{u}} [TransitiveModel N]
-
-/-- The restriction of the order of a poset to a set of conditions. -/
-@[expose] noncomputable def restrictTo (Q : ForcingPoset N) (S : ZFSet.{u}) (hS : S ∈ N)
-    (hSP : S ⊆ Q.P) (h1 : Q.one ∈ S) : ForcingPoset N where
-  P := S
-  le := ZFSet.sep (· ∈ Q.le) (ZFSet.prod S S)
-  one := Q.one
-  P_mem := hS
-  le_mem := sep_mem_of_definable (DefinablePred.mem_const Q.le_mem 0) (prod_mem hS hS)
-  one_mem := Q.one_mem
-  one_mem_P := h1
-  le_subset := ZFSet.sep_subset
-  le_refl p hp := ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hp, hp⟩, Q.le_refl p (hSP hp)⟩
-  le_trans p q r hpq hqr := by
-    obtain ⟨h1, h2⟩ := ZFSet.mem_sep.mp hpq
-    obtain ⟨h3, h4⟩ := ZFSet.mem_sep.mp hqr
-    exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨(ZFSet.pair_mem_prod.mp h1).1,
-      (ZFSet.pair_mem_prod.mp h3).2⟩, Q.le_trans h2 h4⟩
-  le_one p hp := ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hp, h1⟩, Q.le_one p (hSP hp)⟩
-
-theorem restrictTo_le_iff {Q : ForcingPoset N} {S p q : ZFSet.{u}} {hS : S ∈ N}
-    {hSP : S ⊆ Q.P} {h1 : Q.one ∈ S} :
-    (restrictTo Q S hS hSP h1).Le p q ↔ p ∈ S ∧ q ∈ S ∧ Q.Le p q := by
-  change ZFSet.pair p q ∈ ZFSet.sep (· ∈ Q.le) (ZFSet.prod S S) ↔ _
-  rw [ZFSet.mem_sep, ZFSet.pair_mem_prod, and_assoc]
-  rfl
-
-end Sub
-
 variable {V N : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel N]
 
 /-- The set `e` consists of triples `((m, p), r)` such that `r` is stronger than the `m`-th copy of
@@ -112,10 +80,10 @@ variable {Q U : ForcingPoset V} {e S : ZFSet.{u}}
 
 /-- The poset of the conditions in a part. -/
 @[expose] noncomputable def IsPart.poset (h : IsPart Q e S) : ForcingPoset V :=
-  restrictTo Q S h.mem h.subset h.one
+  Q.restrictTo S h.mem h.subset h.one
 
 theorem IsPart.le_iff (h : IsPart Q e S) {p q : ZFSet.{u}} :
-    h.poset.Le p q ↔ p ∈ S ∧ q ∈ S ∧ Q.Le p q := restrictTo_le_iff
+    h.poset.Le p q ↔ p ∈ S ∧ q ∈ S ∧ Q.Le p q := ForcingPoset.restrictTo_le_iff
 
 /-- Two conditions of a part which are compatible in `Q` are compatible in the part. -/
 theorem IsPart.compat (h : IsPart Q e S) {p q : ZFSet.{u}} (hp : p ∈ S) (hq : q ∈ S)

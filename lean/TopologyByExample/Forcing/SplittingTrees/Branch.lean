@@ -154,7 +154,7 @@ theorem exists_untied_split : ∃ x F, Untied (split h) x F := by
       c ∈ (split h).P ∧ ∀ k ≥ n, Serves (tree c) [] k := by
     have h5 : (∀ k ∈ ZFSet.omega.{u}, zfNat n ⊆ k → Srv c (en ([] : List Bool)) k) ↔
         ∀ k ≥ n, Serves (tree c) [] k := by
-      simp only [forall_nat, srv_iff, zfNat_subset_iff, ge_iff_le]
+      simp only [forall_mem_omega, srv_iff, zfNat_subset_iff, ge_iff_le]
     constructor
     · intro h6
       obtain ⟨_, hc, _, -, he, h7⟩ := ZFSet.mem_pairSep.mp h6

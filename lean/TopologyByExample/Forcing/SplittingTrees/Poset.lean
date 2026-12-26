@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.SplittingTrees.Split
 public import TopologyByExample.Forcing.FilterMiller.Calculus
 public import TopologyByExample.Forcing.ProperModels.Bounded
 public import Mathlib.Computability.Primrec.List
+public import TopologyByExample.Forcing.Internal.Naturals
 import TopologyByExample.Forcing.FiniteNorm.Definable
 
 /-!
@@ -188,16 +189,6 @@ theorem exists_omega {P : ZFSet.{u} → Prop} :
   ⟨fun ⟨_, hx, h⟩ ↦ ⟨de _ _, (en_de (α := List Bool) hx).symm ▸ h⟩,
     fun ⟨s, h⟩ ↦ ⟨_, en_mem_omega s, h⟩⟩
 
-theorem forall_nat {P : ZFSet.{u} → Prop} : (∀ x ∈ ZFSet.omega, P x) ↔ ∀ k : ℕ, P (zfNat k) :=
-  ⟨fun h k ↦ h _ (zfNat_mem_omega k), fun h x hx ↦ by
-    obtain ⟨k, rfl⟩ := mem_omega_iff.mp hx
-    exact h k⟩
-
-theorem exists_nat {P : ZFSet.{u} → Prop} : (∃ x ∈ ZFSet.omega, P x) ↔ ∃ k : ℕ, P (zfNat k) :=
-  ⟨fun ⟨x, hx, h⟩ ↦ by
-    obtain ⟨k, rfl⟩ := mem_omega_iff.mp hx
-    exact ⟨k, h⟩, fun ⟨k, h⟩ ↦ ⟨_, zfNat_mem_omega k, h⟩⟩
-
 /-- The tree represented by a set: the sequences whose numbers do not belong to the set. -/
 @[expose] def tree (c : ZFSet.{u}) : Set (List Bool) := {s | en s ∉ c}
 
@@ -260,11 +251,11 @@ theorem isCode_iff : IsCode c ↔ c ⊆ ZFSet.omega ∧ en ([] : List Bool) ∉ 
     · by_contra ht
       exact h.down t ht s (pair_mem_pre.mp hst) hs
     · obtain ⟨K, hK⟩ := h.serves s hs
-      exact ⟨_, zfNat_mem_omega K, forall_nat.mpr fun k hk ↦
+      exact ⟨_, zfNat_mem_omega K, forall_mem_omega.mpr fun k hk ↦
         srv_iff.mpr (hK k (zfNat_subset_iff.mp hk))⟩
   · refine fun ⟨h1, h2, h3⟩ ↦ ⟨h1, fun t ht s hst hs ↦
       ht (h2 _ (en_mem_omega s) _ (en_mem_omega t) (pair_mem_pre.mpr hst) hs), fun s hs ↦ ?_⟩
-    obtain ⟨K, h4⟩ := exists_nat.mp ((h3 _ (en_mem_omega s)).resolve_left hs)
+    obtain ⟨K, h4⟩ := exists_mem_omega.mp ((h3 _ (en_mem_omega s)).resolve_left hs)
     exact ⟨K, fun k hk ↦ srv_iff.mp (h4 _ (zfNat_mem_omega k) (zfNat_subset_iff.mpr hk))⟩
 
 /-- The full binary tree is a splitting tree. -/

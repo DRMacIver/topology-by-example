@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.OstaszewskiFull.Basic
 public import TopologyByExample.Forcing.GenericLSpace.FiniteTrees
+public import TopologyByExample.Forcing.Internal.Naturals
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import TopologyByExample.Forcing.SubOstaszewski.Internal
@@ -78,16 +79,6 @@ theorem bex_lev {φ : ZFSet.{u} → Prop} :
   refine ⟨fun ⟨x, hx, h⟩ ↦ ?_, fun ⟨d, h⟩ ↦ ⟨_, lev_mem d, h⟩⟩
   obtain ⟨d, rfl⟩ := exists_lev hx
   exact ⟨d, h⟩
-
-theorem ball_nat {φ : ZFSet.{u} → Prop} : (∀ x ∈ ZFSet.omega, φ x) ↔ ∀ n : ℕ, φ (zfNat n) := by
-  refine ⟨fun h n ↦ h _ (zfNat_mem_omega n), fun h x hx ↦ ?_⟩
-  obtain ⟨n, rfl⟩ := mem_omega_iff.mp hx
-  exact h n
-
-theorem bex_nat {φ : ZFSet.{u} → Prop} : (∃ x ∈ ZFSet.omega, φ x) ↔ ∃ n : ℕ, φ (zfNat n) := by
-  refine ⟨fun ⟨x, hx, h⟩ ↦ ?_, fun ⟨n, h⟩ ↦ ⟨_, zfNat_mem_omega n, h⟩⟩
-  obtain ⟨n, rfl⟩ := mem_omega_iff.mp hx
-  exact ⟨n, h⟩
 
 /-- The set given by a node. -/
 noncomputable def code (u : Lev V × ℕ) : ZFSet.{u} := ZFSet.pair (lev u.1) (zfNat u.2)
@@ -280,8 +271,8 @@ theorem ball_below {d : Lev V} {φ : ZFSet.{u} → Prop} :
 
 private theorem treeIn_iff {x : ZFSet.{u}} (hx : x ∈ finRels V) :
     TreeIn V x ↔ IsTree (Rel (V := V) x) := by
-  simp only [TreeIn, ball_lev, ball_nat, bex_nat, bex_acts, ball_below, linkIn_iff, nodeIn_iff,
-    lev_mem_lev, lev_inj, mem_twins, zfNat_injective.eq_iff]
+  simp only [TreeIn, ball_lev, forall_mem_omega, exists_mem_omega, bex_acts, ball_below,
+    linkIn_iff, nodeIn_iff, lev_mem_lev, lev_inj, mem_twins, zfNat_injective.eq_iff]
   constructor
   · rintro ⟨h, h'⟩
     refine ⟨finite_rel hx, fun h1 ↦ (h _ _ _ _ h1).1, fun h1 ↦ (h _ _ _ _ h1).2.1,
@@ -310,8 +301,8 @@ private theorem definable_extIn : Definable2 V (ExtIn V) := by
 
 private theorem extIn_iff {x y : ZFSet.{u}} (hx : x ∈ finRels V) :
     ExtIn V y x ↔ Ext (Rel (V := V) y) (Rel x) := by
-  simp only [ExtIn, ball_lev, ball_nat, bex_nat, bex_acts, ball_acts, ball_below, linkIn_iff,
-    nodeIn_iff, zfNat_mem_acts, rel_subset (mem_finRels.mp hx).1]
+  simp only [ExtIn, ball_lev, forall_mem_omega, exists_mem_omega, bex_acts, ball_acts,
+    ball_below, linkIn_iff, nodeIn_iff, zfNat_mem_acts, rel_subset (mem_finRels.mp hx).1]
   constructor
   · rintro ⟨h, h'⟩
     refine ⟨h, fun h1 h2 h3 ↦ ?_⟩

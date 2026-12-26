@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Inclusion
 public import TopologyByExample.Forcing.Examples.SuslinNSVModel
 public import TopologyByExample.Forcing.InternalForms.MartinTowerIn
 public import TopologyByExample.Forcing.UniformisingRows.CodedMartin
@@ -36,32 +37,6 @@ namespace TopologyByExample.Forcing
 open TransitiveModel
 
 variable {V N : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel N] {I : ZFSet.{u}} {s : Prop}
-
-/-- The restriction of the order of a poset to a set of conditions. -/
-private noncomputable def subPoset (Q : ForcingPoset N) (S : ZFSet.{u}) (hS : S ∈ N)
-    (hSP : S ⊆ Q.P) (h1 : Q.one ∈ S) : ForcingPoset N where
-  P := S
-  le := ZFSet.sep (· ∈ Q.le) (ZFSet.prod S S)
-  one := Q.one
-  P_mem := hS
-  le_mem := sep_mem_of_definable (DefinablePred.mem_const Q.le_mem 0) (prod_mem hS hS)
-  one_mem := Q.one_mem
-  one_mem_P := h1
-  le_subset := ZFSet.sep_subset
-  le_refl p hp := ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hp, hp⟩, Q.le_refl p (hSP hp)⟩
-  le_trans p q r hpq hqr := by
-    obtain ⟨h1, h2⟩ := ZFSet.mem_sep.mp hpq
-    obtain ⟨h3, h4⟩ := ZFSet.mem_sep.mp hqr
-    exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨(ZFSet.pair_mem_prod.mp h1).1,
-      (ZFSet.pair_mem_prod.mp h3).2⟩, Q.le_trans h2 h4⟩
-  le_one p hp := ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hp, h1⟩, Q.le_one p (hSP hp)⟩
-
-private theorem subPoset_le_iff {Q : ForcingPoset N} {S p q : ZFSet.{u}} {hS : S ∈ N}
-    {hSP : S ⊆ Q.P} {h1 : Q.one ∈ S} :
-    (subPoset Q S hS hSP h1).Le p q ↔ p ∈ S ∧ q ∈ S ∧ Q.Le p q := by
-  change ZFSet.pair p q ∈ ZFSet.sep (· ∈ Q.le) (ZFSet.prod S S) ↔ _
-  rw [ZFSet.mem_sep, ZFSet.pair_mem_prod, and_assoc]
-  rfl
 
 /-- The conditions of a restricted poset. -/
 private noncomputable def restrictedP (N : Set ZFSet.{u}) [TransitiveModel N]
@@ -104,14 +79,14 @@ private theorem exists_of_mem_restrictedP {A C S₀ S₁ p : ZFSet.{u}} (hA : A 
 private theorem isReduct_restricted (hVN : V ⊆ N) (h1 : aleph1In N = aleph1In V)
     {A C₀ C S₀ S₁ : ZFSet.{u}} (hA : A ∈ V) (hC₀ : C₀ ∈ V) (hAN : A ∈ N) (hC : C ∈ N)
     (hCC : C₀ ⊆ C) (h₀ : S₀ ∈ N) (h₁ : S₁ ∈ N) (ho) :
-    IsReduct (nsvPoset V A C₀ hA hC₀) (subPoset (nsvPoset N A C hAN hC)
+    IsReduct (nsvPoset V A C₀ hA hC₀) ((nsvPoset N A C hAN hC).restrictTo
       (restrictedP N A C S₀ S₁) (restrictedP_mem hAN hC h₀ h₁) (restrictedP_subset hAN hC) ho) := by
   have hT := nsvTriplesIn_mem hC
   have hP : nsvPosetP N A C ⊆ nsvPosetP V A C₀ :=
     nsvPosetP_eq_of_aleph1_eq hVN h1 hC₀ ▸ nsvPosetP_anti hAN hC (hVN hC₀) hCC
   have hsub : restrictedP N A C S₀ S₁ ⊆ nsvPosetP V A C₀ := fun p hp ↦ hP (ZFSet.mem_sep.mp hp).1
   refine ⟨hsub, fun p q hpq ↦ ?_, fun r hr ↦ ?_⟩
-  · obtain ⟨hp, hq, h⟩ := subPoset_le_iff.mp hpq
+  · obtain ⟨hp, hq, h⟩ := ForcingPoset.restrictTo_le_iff.mp hpq
     obtain ⟨F₀, -, F₁, -, rfl, -⟩ := exists_of_mem_restrictedP hAN hC hp
     obtain ⟨H₀, -, H₁, -, rfl, -⟩ := exists_of_mem_restrictedP hAN hC hq
     exact (nsvPoset_le_iff hA hC₀ (hsub hp) (hsub hq)).mpr ((nsvPoset_le_iff hAN hC
@@ -129,7 +104,7 @@ private theorem isReduct_restricted (hVN : V ⊆ N) (h1 : aleph1In N = aleph1In 
       ⟨(mem_nsvPoset_P hAN hC).mpr ⟨_, hF hF₀ h₀, _, hF hF₁ h₁, rfl, fun t₀ ht₀ t₁ ht₁ ↦
         hd t₀ (ZFSet.mem_sep.mp ht₀).1 t₁ (ZFSet.mem_sep.mp ht₁).1⟩,
           fun t ht ↦ (ZFSet.mem_sep.mp ht).2.1, fun t ht ↦ (ZFSet.mem_sep.mp ht).2.1⟩
-    refine ⟨_, hr', fun p hp hrp ↦ subPoset_le_iff.mpr ⟨hr', hp, ?_⟩⟩
+    refine ⟨_, hr', fun p hp hrp ↦ ForcingPoset.restrictTo_le_iff.mpr ⟨hr', hp, ?_⟩⟩
     have hp : p ∈ restrictedP N A C S₀ S₁ := hp
     obtain ⟨H₀, hH₀, H₁, hH₁, rfl, -, hS₀, hS₁⟩ := exists_of_mem_restrictedP hAN hC hp
     obtain ⟨h2, h3⟩ := (nsvPoset_le_iff hA hC₀ hr (hsub hp)).mp hrp
@@ -173,10 +148,10 @@ theorem CodedMartin.martinForRestrictedNSVIn (h : CodedMartin V N I s) {A C₀ C
   have hP {F₀ F₁ : ZFSet.{u}} := mem_restrictedP (S₀ := S₀) (S₁ := S₁) (F₀ := F₀) (F₁ := F₁) hAN hC
   have hle {F₀ F₁ H₀ H₁ : ZFSet.{u}} (hF : IsRestrictedNSVIn N A C S₀ S₁ F₀ F₁)
       (hH : IsRestrictedNSVIn N A C S₀ S₁ H₀ H₁) :
-      (subPoset (nsvPoset N A C hAN hC) _ (restrictedP_mem hAN hC h₀ h₁)
+      ((nsvPoset N A C hAN hC).restrictTo _ (restrictedP_mem hAN hC h₀ h₁)
         (restrictedP_subset hAN hC) ho).Le (ZFSet.pair F₀ F₁) (ZFSet.pair H₀ H₁) ↔
           H₀ ⊆ F₀ ∧ H₁ ⊆ F₁ := by
-    rw [subPoset_le_iff, hP, hP, and_iff_right hF, and_iff_right hH,
+    rw [ForcingPoset.restrictTo_le_iff, hP, hP, and_iff_right hF, and_iff_right hH,
       nsvPoset_le_iff hAN hC hF.1 hH.1]
   have hR : Definable2 N (fun ξ p ↦ ∃ F₀ ∈ nsvFinSubsetsIn N (nsvTriplesIn N C),
       ∃ F₁ ∈ nsvFinSubsetsIn N (nsvTriplesIn N C), p = ZFSet.pair F₀ F₁ ∧

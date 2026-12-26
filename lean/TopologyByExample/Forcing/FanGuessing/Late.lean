@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FanGuessing.Labels
 public import TopologyByExample.Forcing.FanGuessing.LateStages
-import TopologyByExample.Forcing.FanGuessing.Moving
+import TopologyByExample.Forcing.DiamondModels.Moving
 import TopologyByExample.Forcing.DiamondModels.Category
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Truth

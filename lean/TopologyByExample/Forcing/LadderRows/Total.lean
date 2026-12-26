@@ -28,7 +28,7 @@ universe u
 
 namespace TopologyByExample.Forcing.LadderPoset
 
-open TransitiveModel PPointLimit IndependentSplitting
+open TransitiveModel PPointLimit
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {E L p q F D θ N : ZFSet.{u}}
 

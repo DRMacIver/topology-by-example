@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.OneSidedCoding.Copies
 public import TopologyByExample.Forcing.OneSidedCoding.LastModel
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
 import TopologyByExample.Forcing.PartitionTight.TotallyProper
 import TopologyByExample.Forcing.ProperPreservation.TotallyProper
 import TopologyByExample.Forcing.SequentialModels.SizeBound
@@ -37,31 +38,12 @@ universe u
 
 namespace TopologyByExample.Forcing.OneSidedCoding
 
-open TransitiveModel ProperIteration StageReflect FarRelationRows
+open TransitiveModel ProperIteration StageReflect FarRelationRows PartitionPromise
 open PartitionForcing hiding stagePoset
 open PartitionForcing.Different
 open BoundedQSet (Ground tasks mem_tasks)
 open FarQSetRows (IsFreeBook)
 open RowHitting (TotallyProper)
-
-/-- A totally proper poset gives bounding extensions. -/
-theorem givesBounding_of_totallyProper {N : CTM.{u}} {Q : ForcingPoset N.carrier}
-    (h : TotallyProper N.carrier Q) : GivesBounding N Q := by
-  refine fun H hH ↦ bounding_of_hit hH fun X p D hD hp ↦ ?_
-  obtain ⟨q, hq, hd⟩ := ProperPreservation.exists_decides h hD hp
-  have hDm := hD.mem
-  have hqV : q ∈ N.carrier := trans Q.P_mem hq.mem_left
-  let S := ZFSet.pairSep (fun n x ↦ ZFSet.pair q (ZFSet.pair n x) ∈ D) ZFSet.omega X
-  have hi {n x} : ZFSet.pair n x ∈ S ↔ ZFSet.pair q (ZFSet.pair n x) ∈ D :=
-    Filling.pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦
-      ⟨(hD.sub _ _ _ h).2.1, (hD.sub _ _ _ h).2.2, h⟩⟩
-  refine ⟨q, hq, S, ⟨pairSep_mem (by zfdef) omega_mem hD.set, fun z hz ↦ ?_, fun n ↦ ?_⟩,
-    fun n hn s hs ↦ ?_⟩
-  · obtain ⟨n, hn, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hn, hy⟩
-  · exact Set.Subsingleton.finite fun x hx y hy ↦ hD.uniq _ _ _ _ (hi.mp hx) (hi.mp hy)
-  · obtain ⟨x, hx⟩ := hd n hn
-    exact ⟨s, .refl hs.mem_left, x, hD.down _ _ _ _ hx hs, hi.mpr hx⟩
 
 variable {M : CTM.{u}} (F : FarRelationRows.Book M) (D : Ground M.carrier) {b : ZFSet.{u}}
   (hb : b ∈ M.carrier) {A : CSIterSpec M (aleph2In M.carrier)}

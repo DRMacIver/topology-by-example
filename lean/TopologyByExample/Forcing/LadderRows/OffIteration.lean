@@ -36,7 +36,7 @@ universe u
 
 namespace TopologyByExample.Forcing.ProperIteration
 
-open TransitiveModel CSIterCH IndependentSplitting
+open TransitiveModel CSIterCH
 
 variable {M : CTM.{u}} {spec : CSIterSpec M (aleph2In M.carrier)} {T x : ZFSet.{u}}
 

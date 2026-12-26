@@ -1251,6 +1251,7 @@ public import TopologyByExample.Forcing.EfimovSpace.Separate
 public import TopologyByExample.Forcing.EfimovSpace.Space
 public import TopologyByExample.Forcing.EfimovTree.Bridge
 public import TopologyByExample.Forcing.EfimovTree.Codes
+public import TopologyByExample.Forcing.EfimovTree.Cohesive
 public import TopologyByExample.Forcing.EfimovTree.Compactum
 public import TopologyByExample.Forcing.EfimovTree.Descend
 public import TopologyByExample.Forcing.EfimovTree.Generic
@@ -1318,7 +1319,7 @@ public import TopologyByExample.Forcing.FanGuessing.Late
 public import TopologyByExample.Forcing.FanGuessing.LateStages
 public import TopologyByExample.Forcing.FanGuessing.MillerModels
 public import TopologyByExample.Forcing.FanGuessing.MillerRows
-public import TopologyByExample.Forcing.FanGuessing.Moving
+public import TopologyByExample.Forcing.DiamondModels.Moving
 public import TopologyByExample.Forcing.FanGuessing.Predictive
 public import TopologyByExample.Forcing.FanGuessing.SacksReading
 public import TopologyByExample.Forcing.FanGuessing.SacksRows
@@ -1742,6 +1743,7 @@ public import TopologyByExample.Forcing.Internal.DependentChoice
 public import TopologyByExample.Forcing.Internal.ElementarySeparation
 public import TopologyByExample.Forcing.Internal.FiniteBound
 public import TopologyByExample.Forcing.Internal.HTheta
+public import TopologyByExample.Forcing.Internal.Naturals
 public import TopologyByExample.Forcing.Internal.PairSelector
 public import TopologyByExample.Forcing.Internal.Reachability
 public import TopologyByExample.Forcing.Internal.Selector

@@ -33,7 +33,7 @@ universe u
 
 namespace TopologyByExample.Forcing.ProperIteration
 
-open TransitiveModel PPointLimit IndependentSplitting
+open TransitiveModel PPointLimit
 
 /-- A function which chooses, for each `ξ` below `ω₂`, a submodel of `H(θ)` which contains `ξ` and
 given parameters, with height in a stationary set. -/
