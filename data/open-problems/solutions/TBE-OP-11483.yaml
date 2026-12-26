@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11483
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Subparacompact.hereditary
+points: 10
+notes: >-
+  Every hereditarily paracompact space with Gδ points is subparacompact.
+  A neighbourhood can be shrunk so that the part of its closure outside
+  the original neighbourhood is compact and countable, hence Gδ.
+  Removing these sets gives locally finite families of closed sets that
+  together refine the cover.
