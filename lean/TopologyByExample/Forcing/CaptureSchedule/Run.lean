@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CaptureSchedule.Covering
-public import TopologyByExample.Forcing.CaptureFrame.Seeds
-import TopologyByExample.Forcing.CaptureFrame.Frame
+public import TopologyByExample.Forcing.CaptureFrame.Parameters
 
 /-!
 # Choosing the data for a scheduled iteration
@@ -44,13 +43,8 @@ abbrev Parameters (S : ZFSet.{u}) :=
 
 /-- There is a configuration space and a choice of all needed parameters. -/
 theorem data :
-    ∃ S, Base s.middle.carrier s.X S ∧ Nonempty (s.Parameters S) := by
-  have h := s.prepared
-  obtain ⟨S, hb⟩ := exists_base h.mem h.reals
-  obtain ⟨f, hf, -, hs⟩ := h.indexed
-  have hi := hasInjectionIn_of_hasSurjectionIn h.mem aleph1In_mem ⟨f, hf, hs⟩
-  obtain ⟨r, hr⟩ := Capture.exists_recoding h.mem h.reals hi h.uncountable
-  exact ⟨S, hb, CaptureFormula.data hb.mem_S hb.seeds_mem hr⟩
+    ∃ S, Base s.middle.carrier s.X S ∧ Nonempty (s.Parameters S) :=
+  s.prepared.parameters
 
 /-- The two preservation inputs for the iteration construction and the final covering. -/
 structure Runs (L : Auxiliary.{u}) (Z d : ZFSet.{u}) : Prop where
