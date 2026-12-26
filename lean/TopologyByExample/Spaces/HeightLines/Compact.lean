@@ -107,7 +107,7 @@ theorem compact_countable (hk : IsCompact K) : K.Countable := by
     apply hf _ (sub_lt_self _ (show 0 < 1 / (n + 1 : ℝ) by positivity))
     exact (h.countable.union hd).mono fun _ hx ↦
       or_iff_not_imp_right.mpr fun hh ↦ ⟨hx, hh⟩
-  obtain ⟨f, hi, hm⟩ := exists_injective_choice A ha
+  obtain ⟨f, hi, hm⟩ := exists_injective_choice_of_countable A ha
   have htend : Approaches t (range f) := by
     apply approaches_range
     intro a h b hb

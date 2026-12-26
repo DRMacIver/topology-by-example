@@ -537,7 +537,7 @@ instance : Nonempty allMarks.ι := ⟨(codeOf_surjective (⟨univ, infinite_univ
 /-- Points can be chosen from countably many infinite sets without repetition. -/
 theorem exists_injective_choice {ι X : Type*} [Countable ι] (A : ι → Set X)
     (hA : ∀ i, (A i).Infinite) : ∃ f : ι → X, Function.Injective f ∧ ∀ i, f i ∈ A i :=
-  TopologyByExample.exists_injective_choice A hA
+  TopologyByExample.exists_injective_choice_of_countable A hA
 
 /-- A map from the free ultrafilters onto the interval. -/
 theorem exists_surjective_interval : ∃ φ : Ultrafilter ℕ → unitInterval, Continuous φ ∧

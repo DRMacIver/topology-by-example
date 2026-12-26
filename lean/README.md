@@ -3960,12 +3960,18 @@ construction or its results.
   countability theorem for compacta and the selection properties.
 - `Spaces/SplitBranch`, `SplitBranchTopology`, `SplitBranchCore`,
   `SplitBranchCompact`, `SplitBranchSelection` and `SplitBranchProfile`
-  give the common theory of the two kinds of branch deletions, including
+  give the theory of the split branch topology, including
   core compactness and a strategy for single choices from ordinary covers.
 - `Spaces/SplitBranchStep`, `SplitBranchTransversal`, `SplitBranchCountable`
   and `SplitBranchGames` build a family under CH. `Spaces/SplitRationals`
   uses it to give a countable example failing compact generation and
   the k-Lindelöf property.
+- `Spaces/ServingBranchCut`, `ServingBranchPairs` and `ServingBranchChoose`
+  construct branches for another countable example under CH.
+  `ServingBranchRequirements`, `ServingBranchControl` and
+  `ServingBranchRecursion` preserve countable families of open sets.
+  `ServingBranchTopology`, `ServingBranchGame` and `ServingRationals`
+  characterise compact sets and establish the k-Rothberger property.
 - `Spaces/IntervalLeaves`: an interval with uncountably many isolated points attached to each point.
 - `Spaces/IntervalTree`: a tree of countable ordinals with limits of the immediate successors.
 - `Spaces/IsolatedLimitCopies`: copies of a compact space with uncountably many isolated points.

@@ -77,7 +77,7 @@ theorem escaping_branches {S : Set Index} {t : ℝ}
   have hb : Tendsto b atTop (𝓝 t) := by
     simpa [b] using (tendsto_const_nhds (x := t)).add
       (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
-  obtain ⟨k, hi, hk⟩ := exists_injective_choice (fun i ↦ {k ∈ S | cut k < b i})
+  obtain ⟨k, hi, hk⟩ := exists_injective_choice_of_countable (fun i ↦ {k ∈ S | cut k < b i})
     fun i ↦ h (b i) (lt_add_of_pos_right _ (by positivity))
   obtain ⟨f, p, hf, hp⟩ := code_separation hi
   refine ⟨k ∘ f, p, fun i ↦ (hk (f i)).1, fun a ha ↦ ?_, fun l ↦ ?_⟩

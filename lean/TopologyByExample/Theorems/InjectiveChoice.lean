@@ -26,7 +26,7 @@ open Set
 namespace TopologyByExample
 
 /-- Points can be chosen from countably many infinite sets without repetition. -/
-theorem exists_injective_choice {ι X : Type*} [Countable ι] (A : ι → Set X)
+theorem exists_injective_choice_of_countable {ι X : Type*} [Countable ι] (A : ι → Set X)
     (hA : ∀ i, (A i).Infinite) : ∃ f : ι → X, Function.Injective f ∧ ∀ i, f i ∈ A i := by
   obtain ⟨e, he⟩ := exists_injective_nat ι
   have h (i : ι) (g : ∀ j, e j < e i → X) : ∃ x ∈ A i, ∀ j hj, x ≠ g j hj := by
