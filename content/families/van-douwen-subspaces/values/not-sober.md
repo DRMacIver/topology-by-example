@@ -5,8 +5,7 @@ when: [dense]
 status: lean
 lean: TopologyByExample.VanDouwen.not_sober_of_dense
 ---
-Since $S$ is [nonempty](nonempty.md) and
-[hyperconnected](hyperconnected.md), the whole space is an irreducible
-closed set. Each point has singleton closure by the [$T_1$ axiom](t1.md),
-and $S$ is [infinite](infinite.md). Thus the whole space has no generic
-point. $\blacksquare$
+The space $S$ is [hyperconnected](hyperconnected.md), [$T_1$](t1.md) and
+[infinite](infinite.md), whereas a
+[hyperconnected sober $T_1$ space has at most one point](../../../theorems/hyperconnected-t1-sober-implies-subsingleton.md).
+$\blacksquare$

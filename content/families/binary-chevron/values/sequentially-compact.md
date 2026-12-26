@@ -10,8 +10,9 @@ We find a subsequence converging even with prefix tests.
 record the first coordinate where they differ, counting a blank as a
 third possible value. The set $J$ of recorded coordinates is countable.
 Pass to a subsequence eventually constant at each coordinate in $J$.
-This is possible by sequential compactness of the countable product
-of finite discrete spaces indexed by $J$.
+This is possible since
+[countable products of sequentially compact spaces are sequentially compact](../../../theorems/countable-product-sequentially-compact.md),
+applied to finite discrete spaces indexed by $J$.
 
 *A limit node.* Call $i$ settled if the terms of this subsequence
 eventually have the same defined prefix through $i$. These coordinates

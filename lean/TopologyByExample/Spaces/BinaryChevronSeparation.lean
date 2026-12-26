@@ -12,7 +12,7 @@ public import TopologyByExample.Spaces.BinaryChevronProperties
 
 In the ordinary chevron topology every choice of basic neighbourhoods meets
 the criterion for monotone normality in Nyikos, *Various topologies on trees*,
-Theorem 4.2. The effect of retaining only finitely many bits is already
+Definition 4.1, as in his Theorem 4.2. The effect of retaining only finitely many bits is already
 visible in the isolated points after the first limit level.
 
 This file was written by Codex (OpenAI's AI model) working under the direction

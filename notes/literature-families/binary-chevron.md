@@ -3,7 +3,9 @@
 [Nyikos, *Various topologies on trees*](https://arxiv.org/abs/math/0412554)
 describes the full tree and the chevron topology in Definition 1.5 and §2,
 Example 3. See also the compactness discussion in §3 and the related wedge
-topologies in Theorem 3.7. We compare two ways to specify a neighbourhood
+topologies in Theorem 3.7. For the full trees used here the chevron
+topology coincides with his hybrid wedge topology, so its compactness and
+sequential compactness are his. We compare two ways to specify a neighbourhood
 on the [full binary tree](../../content/families/binary-chevron/index.md).
 In both cases omit the strict extensions of the node. In the first case a
 test at a coordinate prescribes the whole prefix through that coordinate.
