@@ -15,11 +15,7 @@ public import TopologyByExample.Forcing.CoveredNodes.CentredBook
 public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Splitting
 import all TopologyByExample.Forcing.CanjarIteration.Cardinals
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import all TopologyByExample.Forcing.QSetIteration.Model
 import all TopologyByExample.Forcing.Universe.Realised
 
@@ -69,11 +65,7 @@ theorem nodes_canjar : CTM.Builds Ground fun N : CTM.{u} =>
   rintro M₁ ⟨M₀, d, h⟩
   obtain ⟨j, hj, hJ⟩ := h.join
   have hd := h.data
-  have hω := omega_mem (M := M₀.carrier)
-  have hFc : IsCountableIn M₁.carrier d.F := by
-    rw [h.finite]
-    exact (b3_hasInjectionIn_finSubsetsIn hω hω (isCardinalIn_alephNatIn 0)
-      (fun _ h => h) isCountableIn_omega).in_larger_model h.sub
+  have hFc := h.isCountableIn_finite
   obtain ⟨A, hA, hAu, hinc, hdown, hmono, T, hT, hTf, hAT⟩ :=
     exists_labelled_family (gchIn_implies_chIn h.gch) hd h.index (fun x hx => by
       rw [h.points] at hx
@@ -94,7 +86,7 @@ theorem nodes_canjar : CTM.Builds Ground fun N : CTM.{u} =>
   have hS := isGroundNodes hH
   obtain ⟨B, hB, hP⟩ := t.exists_book hS hg
     (isThinning_nodeClass hS (isSplittingNodes hH) (catchesTasks hH))
-  have h10 := h1.trans h.one
+  have h10 := h1.trans h.aleph1
   have hr := hB.ready t h10 h.ch
   have hunb := hB.unbounded t (hsub hj) hJ hr.zero_finite (hFc.in_larger_model hsub) hu
   refine CTM.Next.recipe (CTM.Next.of_change M (B.poset B.index_top)
@@ -117,7 +109,7 @@ theorem nodes_canjar : CTM.Builds Ground fun N : CTM.{u} =>
       (hasInjectionIn_trans aleph1In_mem (hMN (t.sub hX₀)) omega_mem hinj hh)
   · refine hr.isQSetIn hG t.sub h.labels h.finite hX₀ (fun _ h => h) ?_
     rw [h10]
-    exact (hasInjectionIn_trans hX₀ (powersetIn_mem hω) aleph1In_mem
+    exact (hasInjectionIn_trans hX₀ (powersetIn_mem omega_mem) aleph1In_mem
       hasInjectionIn_cantorRealsIn_powerset_omega h.ch).in_larger_model t.sub
 
 /-- There is a model of covered nodes with no Souslin trees, an uncountable `Q`-set,

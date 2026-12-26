@@ -8,20 +8,11 @@ module
 public import TopologyByExample.Forcing.HereditaryRows.Principle
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.CanjarQSet.Coding
-import TopologyByExample.Forcing.CanjarQSet.Ground
 import TopologyByExample.Forcing.JointProfiles.Profiles
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.SouslinFree.Ground
-import TopologyByExample.Forcing.HereditaryRows.QSetStart
 import TopologyByExample.Forcing.HereditaryRows.RuleFilters
 import TopologyByExample.Forcing.HereditaryRows.UnboundedBook
-import all TopologyByExample.Forcing.CanjarIteration.Cardinals
 import all TopologyByExample.Forcing.CanjarQSet.Model
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.QSetIteration.Model
 
 /-!
 # A `Q`-set, a small bounding number and a large splitting number with free or bounded sets
@@ -172,37 +163,11 @@ private theorem exists_iteration {M₀ M : CTM.{u}} {d : EscapeData.{u}} (h : Co
     have hs := ((hiff hα hK _).mp h (hunb _ (B.index_lt hα) K hK)).stage
     rw [← B.aleph1_stage (B.index_lt hα) hK] at hs
     exact isCountablePreorder_of_stage hs
-  refine ⟨B, h.ready hB.returns, hunb, fun γ hγ ↦ ?_, fun G hG ↦ hB.freeOrBoundedIn hr hgood hG⟩
+  refine ⟨B, h.ready h.questions_mem hB.returns, hunb, fun γ hγ ↦ ?_,
+    fun G hG ↦ hB.freeOrBoundedIn hr hgood hG⟩
   obtain ⟨α, hα, hγα, h⟩ := hB.late_default hr hγ
   exact ⟨α, hα, hγα, fun K hK ↦
     ((hiff hα hK _).mp (h K hK) (hunb _ (B.index_lt hα) K hK)).stage⟩
-
-/-- A family which is unbounded with labels is unbounded. -/
-private theorem exists_section_of_labelledUnbounded {N : Set ZFSet.{u}} [TransitiveModel N]
-    {O A Z F : ZFSet.{u}} (h : LabelledUnbounded N O A Z F) (hZ : ∅ ∈ Z) (hF : ∅ ∈ F) :
-    ∀ D ∈ N, (∀ n ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u}, ZFSet.pair n v ∈ D) →
-      ∃ ρ ∈ O, ∀ m ∈ ZFSet.omega.{u}, ∃ n ∈ ZFSet.omega.{u}, m ⊆ n ∧ ∃ v ∈ ZFSet.omega.{u},
-        ZFSet.pair n v ∈ D ∧ ZFSet.pair ρ (ZFSet.pair n v) ∈ A := by
-  intro D hD htot
-  have hω : ZFSet.omega.{u} ∈ N := omega_mem
-  have h0 := empty_mem N
-  have hF0 : ({∅} : ZFSet.{u}) ∈ N := singleton_mem h0
-  have hD' : ZFSet.sep (fun x ↦ ∃ n ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u},
-      x = ZFSet.pair n (ZFSet.pair v ∅) ∧ ZFSet.pair n v ∈ D)
-        (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega {∅})) ∈ N :=
-    sep_mem_of_definable (by zfdef) (prod_mem hω (prod_mem hω hF0))
-  obtain ⟨ρ, hρ, h⟩ := h _ hD'
-  refine ⟨ρ, hρ, fun m hm ↦ ?_⟩
-  obtain ⟨n, hn, hmn, v, hv, ⟨O, -, -, hO⟩, hA⟩ := h ∅ hZ (fun n hn ↦ by
-    obtain ⟨v, hv, h⟩ := htot n hn
-    exact ⟨v, hv, ∅, hF, fun _ h ↦ (ZFSet.notMem_empty _ h).elim,
-      ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hn, ZFSet.pair_mem_prod.mpr
-        ⟨hv, ZFSet.mem_singleton.mpr rfl⟩⟩, n, hn, v, hv, rfl, h⟩⟩) m hm
-  obtain ⟨-, n', -, v', -, he, h⟩ := ZFSet.mem_sep.mp hO
-  obtain ⟨h2, he⟩ := ZFSet.pair_inj.mp he
-  obtain ⟨h3, -⟩ := ZFSet.pair_inj.mp he
-  subst h2 h3
-  exact ⟨n, hn, hmn, v, hv, h, hA⟩
 
 /-- **An uncountable `Q`-set, a small bounding number and a large splitting number, without Souslin
 trees and with free or bounded sets.** The number `𝔟` is `ℵ₁`, the numbers `𝔰`, `𝔡`, `cov(ℳ)` and
@@ -211,7 +176,8 @@ which is free or all of whose finite subsets have upper bounds. -/
 theorem exists_largeSplitting_qset_freeOrBounded :
     ∃ N : CTM.{u}, (withQSet false false true true true false false true).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ FreeOrBoundedIn N.carrier := by
-  obtain ⟨M₀, M, d, h⟩ := exists_cohenStart.{u}
+  obtain ⟨M₀, hg, -⟩ := exists_ctm_gch_souslinPair.{u}
+  obtain ⟨M, d, h, -⟩ := exists_cohenStart M₀ hg
   obtain ⟨A, hA, hAu, hinc, hdown, hmono, T, hT, hTf, hAT⟩ := exists_labelled_family
     (gchIn_implies_chIn h.gch) h.data h.index (fun x hx ↦ by
       rw [h.points] at hx
@@ -224,8 +190,8 @@ theorem exists_largeSplitting_qset_freeOrBounded :
   have hcov := hr.not_meagreCoveringEqAleph1In hG
   have hST := hr.not_existsBinarySouslinTreeIn trivial h.isCountableIn_questions hG
   have hQ := h.existsQSetIn hr hG
-  have hb := boundingNumberEqAleph1In hMN h1N (exists_section_of_labelledUnbounded
-    (hunb _ B.index_top G hG) h.zero_label h.zero_finite) hT hTf hAT
+  have hb := boundingNumberEqAleph1In hMN h1N
+    ((hunb _ B.index_top G hG).unbounded h.zero_label h.zero_finite) hT hTf hAT
   have hs := not_splitting hlate hG
   have h0 := continuumEqAleph2In_implies_not_chIn hc
   have hn := mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs

@@ -8,10 +8,7 @@ module
 public import TopologyByExample.Forcing.CanjarIteration.Bounding
 public import TopologyByExample.Forcing.RandomTreeIteration.Labels
 public import TopologyByExample.Forcing.RandomTreeIteration.Runs
-import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.SouslinFree.Catch
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # Unbounded families with labels
@@ -154,5 +151,31 @@ theorem LabelledUnbounded.of_catches {N₀ : Set ZFSet.{u}} [TransitiveModel N�
   obtain ⟨v, hv, U, hU, hUy, hUD⟩ := ht n hn
   obtain ⟨ξ, y', h3, h4, h5⟩ := hc U hU hUy _ (h2 v hv)
   exact (Filling.pair_mem_pairSep.mp h3).2.2.2 n hn hkn v hv ⟨U, hU, h5, hUD⟩ h4
+
+/-- Keeping the empty label suffices for ordinary unboundedness. -/
+theorem LabelledUnbounded.unbounded {N : Set ZFSet.{u}} [TransitiveModel N]
+    {O B Z F : ZFSet.{u}} (h : LabelledUnbounded N O B Z F)
+    (hZ : ∅ ∈ Z) (hF : ∅ ∈ F) : Unbounded N O B := by
+  intro D hD htot
+  have hw : ZFSet.omega.{u} ∈ N := omega_mem
+  have hF0 : ({∅} : ZFSet.{u}) ∈ N := singleton_mem (empty_mem _)
+  have hD' : ZFSet.sep (fun x ↦ ∃ n ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u},
+      x = ZFSet.pair n (ZFSet.pair v ∅) ∧ ZFSet.pair n v ∈ D)
+        (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega {∅})) ∈ N := by
+    have h0 := empty_mem N
+    refine sep_mem' (prod_mem hw (prod_mem hw hF0)) ?_
+    definable_terms
+  obtain ⟨ρ, hρ, h⟩ := h _ hD'
+  refine ⟨ρ, hρ, fun m hm ↦ ?_⟩
+  obtain ⟨n, hn, hmn, v, hv, ⟨U, -, -, hU⟩, hB⟩ := h ∅ hZ (fun n hn ↦ by
+    obtain ⟨v, hv, h⟩ := htot n hn
+    exact ⟨v, hv, ∅, hF, fun _ h ↦ (ZFSet.notMem_empty _ h).elim,
+      ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hn, ZFSet.pair_mem_prod.mpr
+        ⟨hv, ZFSet.mem_singleton.mpr rfl⟩⟩, n, hn, v, hv, rfl, h⟩⟩) m hm
+  obtain ⟨-, n', -, v', -, he, h⟩ := ZFSet.mem_sep.mp hU
+  obtain ⟨h2, he⟩ := ZFSet.pair_inj.mp he
+  obtain ⟨h3, -⟩ := ZFSet.pair_inj.mp he
+  subst h2 h3
+  exact ⟨n, hn, hmn, v, hv, h, hB⟩
 
 end TopologyByExample.Forcing.CanjarQSet

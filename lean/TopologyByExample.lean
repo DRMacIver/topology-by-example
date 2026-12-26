@@ -1721,7 +1721,6 @@ public import TopologyByExample.Forcing.HereditaryRows.NarrowRow
 public import TopologyByExample.Forcing.HereditaryRows.Principle
 public import TopologyByExample.Forcing.HereditaryRows.QSetNarrowRow
 public import TopologyByExample.Forcing.HereditaryRows.QSetSplittingRow
-public import TopologyByExample.Forcing.HereditaryRows.QSetStart
 public import TopologyByExample.Forcing.HereditaryRows.RuleFilters
 public import TopologyByExample.Forcing.HereditaryRows.StageFilters
 public import TopologyByExample.Forcing.HereditaryRows.StageRule
@@ -2832,6 +2831,7 @@ public import TopologyByExample.Forcing.QSetIteration.NoNew
 public import TopologyByExample.Forcing.QSetIteration.Preserve
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 public import TopologyByExample.Forcing.QSetIteration.Stage
+public import TopologyByExample.Forcing.QSetIteration.Start
 public import TopologyByExample.Forcing.QSetIteration.Step
 public import TopologyByExample.Forcing.QSetIteration.Truth
 public import TopologyByExample.Forcing.RandomAutomorphisms.ApproximateHom

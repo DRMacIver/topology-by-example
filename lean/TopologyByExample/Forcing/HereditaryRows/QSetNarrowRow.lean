@@ -8,17 +8,8 @@ module
 public import TopologyByExample.Forcing.HereditaryRows.Principle
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.JointProfiles.Profiles
-import TopologyByExample.Forcing.RandomTreeIteration.Reals
-import TopologyByExample.Forcing.RandomTreeIteration.Runs
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.SouslinFree.Ground
 import TopologyByExample.Forcing.HereditaryRows.CopyLabels
-import TopologyByExample.Forcing.HereditaryRows.QSetStart
 import TopologyByExample.Forcing.HereditaryRows.RuleFilters
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.QSetIteration.Model
 import all TopologyByExample.Forcing.RandomTreeIteration.QSet
 
 /-!
@@ -99,7 +90,7 @@ private theorem exists_iteration {M₀ M : CTM.{u}} {d : EscapeData.{u}} (h : Co
     obtain ⟨e, he, h⟩ := hcopy hα hK h
     rw [← B.aleph1_stage (B.index_lt hα) hK] at h
     exact isCountablePreorder_of_narrow (subset_genericExtension _ hK.one_mem hL) he h
-  refine ⟨B, h.ready hB.returns, fun b hb k β hβ hgoodβ K hK ↦ ?_, fun G hG ↦ ?_⟩
+  refine ⟨B, h.ready h.questions_mem hB.returns, fun b hb k β hβ hgoodβ K hK ↦ ?_, fun G hG ↦ ?_⟩
   · have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
     have h1K := B.aleph1_stage (B.index_lt hβ) hK
     have hR : B.rel hβ K ∈ (M.extend _ hK).carrier :=
@@ -140,7 +131,8 @@ there is an uncountable set which is free or all of whose finite subsets have up
 theorem exists_smallBounding_qset_freeOrBounded :
     ∃ N : CTM.{u}, (withQSet true false true true true false false true).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ FreeOrBoundedIn N.carrier := by
-  obtain ⟨M₀, M, d, h⟩ := exists_cohenStart.{u}
+  obtain ⟨M₀, hg, -⟩ := exists_ctm_gch_souslinPair.{u}
+  obtain ⟨M, d, h, -⟩ := exists_cohenStart M₀ hg
   have hd := h.data
   have hW := h.index
   obtain ⟨B, hr, hkept, hlast⟩ := exists_iteration h
