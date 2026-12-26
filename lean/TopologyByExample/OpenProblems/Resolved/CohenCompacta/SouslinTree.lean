@@ -52,7 +52,7 @@ private theorem model_with_tree :
 
 /-- The splitting hypothesis and the existence of a normal binary Souslin
 tree hold in the same model of ZFC. -/
-public noncomputable def consistent_with_tree : ConsistentWithZFC CohenTreeHypothesis :=
+public noncomputable def consistentWithTree : ConsistentWithZFC CohenTreeHypothesis :=
   Classical.choice <| by
     obtain ⟨φ, hφ, h⟩ := exists_sentence
     obtain ⟨N, ⟨hp, hs⟩, ht, hc⟩ := model_with_tree

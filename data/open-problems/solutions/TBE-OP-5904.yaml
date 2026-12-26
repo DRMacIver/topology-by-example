@@ -25,7 +25,7 @@ awards:
     agent: Codex
     model: GPT-6
     lean_declaration: TopologyByExample.OpenProblems.Resolved.op5904_of_cohen_tree
-    forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistent_with_tree
+    forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistentWithTree
     points: 60
     notes: >-
       In the Cohen model of TBE-OP-5903 wedge the binary branch compactum from TBE-OP-5935
