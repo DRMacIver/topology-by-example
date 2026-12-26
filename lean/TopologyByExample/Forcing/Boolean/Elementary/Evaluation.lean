@@ -48,35 +48,50 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {P : ForcingPoset V}
 
 include hG hK hP hl
 
+/-- Membership of the family in the model lets us reflect compatibility with
+every condition of an elementary generic to an actual hit. -/
+theorem meets_of_compatible {D : ZFSet.{u}} (hD : D ∈ K)
+    (hc : ∀ q ∈ G, ∃ d ∈ D, P.Compat q d) : ∃ p ∈ G, p ∈ D := by
+  let E := ZFSet.sep (fun q ↦ (∃ d ∈ D, P.Le q d) ∨ ∀ d ∈ D, ¬ P.Compat q d) P.P
+  have hE : E ∈ K := by
+    unfold E ForcingPoset.Compat ForcingPoset.Le
+    elem_sep_mem
+  have hd : P.IsDense E := by
+    intro q hq
+    by_cases h : ∃ d ∈ D, P.Compat q d
+    · obtain ⟨d, hd, r, hr, hrq, hrd⟩ := h
+      exact ⟨r, ZFSet.mem_sep.mpr ⟨hr, .inl ⟨d, hd, hrd⟩⟩, hrq⟩
+    · exact ⟨q, ZFSet.mem_sep.mpr ⟨hq, .inr fun d hd hc ↦ h ⟨d, hd, hc⟩⟩,
+        P.le_refl _ hq⟩
+  obtain ⟨q, hq, hqE⟩ := hG.meets_dense E hE hd
+  rcases (ZFSet.mem_sep.mp hqE).2 with ⟨d, hd, hqd⟩ | hn
+  · have hqK := hG.subset_K hq
+    have he : ∃ y ∈ K, y ∈ D ∧ ZFSet.pair q y ∈ P.le := by
+      elem_witness
+      exact ⟨d, hK.down (hK.member hD) hd, hd, hqd⟩
+    obtain ⟨y, hy, hyd, hqy⟩ := he
+    have h : P.Le q y := hqy
+    exact ⟨y, hG.upward hq h.mem_right hy h, hyd⟩
+  · obtain ⟨d, hd, hqd⟩ := hc q hq
+    exact (hn d hd hqd).elim
+
+/-- A family in the model hit by a generic is already hit in the model
+whenever the restriction of the generic is elementary generic. -/
+theorem meets_in_model {H : Set ZFSet.{u}} (hh : IsGeneric P H) (hsub : G ⊆ H)
+    {D : ZFSet.{u}} (hD : D ∈ K) (hit : ∃ p ∈ H, p ∈ D) : ∃ p ∈ G, p ∈ D := by
+  obtain ⟨p, hp, hd⟩ := hit
+  exact hG.meets_of_compatible hK hP hl hD fun _ hq ↦ ⟨p, hd, hh.compat (hsub hq) hp⟩
+
 theorem hits_generated {D : ZFSet.{u}} (hD : D ∈ K) :
     P.hits G (P.generatedValue D) ↔ ∃ p ∈ G, p ∈ D := by
   unfold hits
   rw [openCode_generatedValue]
   constructor
   · rintro ⟨p, hp, hm⟩
-    let E := ZFSet.sep (fun q ↦ (∃ d ∈ D, P.Le q d) ∨ ∀ d ∈ D, ¬ P.Compat q d) P.P
-    have hE : E ∈ K := by
-      unfold E ForcingPoset.Compat ForcingPoset.Le
-      elem_sep_mem
-    have hd : P.IsDense E := by
-      intro q hq
-      by_cases h : ∃ d ∈ D, P.Compat q d
-      · obtain ⟨d, hd, r, hr, hrq, hrd⟩ := h
-        exact ⟨r, ZFSet.mem_sep.mpr ⟨hr, .inl ⟨d, hd, hrd⟩⟩, hrq⟩
-      · exact ⟨q, ZFSet.mem_sep.mpr ⟨hq, .inr fun d hd hc ↦ h ⟨d, hd, hc⟩⟩,
-          P.le_refl _ hq⟩
-    obtain ⟨q, hq, hqE⟩ := hG.meets_dense E hE hd
-    rcases (ZFSet.mem_sep.mp hqE).2 with ⟨d, hd, hqd⟩ | hn
-    · have hqK := hG.subset_K hq
-      have he : ∃ y ∈ K, y ∈ D ∧ ZFSet.pair q y ∈ P.le := by
-        elem_witness
-        exact ⟨d, hK.down (hK.member hD) hd, hd, hqd⟩
-      obtain ⟨y, hy, hyd, hqy⟩ := he
-      have h : P.Le q y := hqy
-      exact ⟨y, hG.upward hq h.mem_right hy h, hyd⟩
-    · obtain ⟨r, hr, hrp, hrq⟩ := hG.directed hp hq
-      obtain ⟨d, hd, s, hs, hsr, hsd⟩ := (mem_hull.mp hm).2 r (hG.subset_P hr) hrp
-      exact (hn d hd ⟨s, hs, hsr.trans hrq, hsd⟩).elim
+    refine hG.meets_of_compatible hK hP hl hD fun q hq ↦ ?_
+    obtain ⟨r, hr, hrp, hrq⟩ := hG.directed hp hq
+    obtain ⟨d, hd, s, hs, hsr, hsd⟩ := (mem_hull.mp hm).2 r (hG.subset_P hr) hrp
+    exact ⟨d, hd, s, hs, hsr.trans hrq, hsd⟩
   · rintro ⟨p, hp, hd⟩
     exact ⟨p, hp, mem_hull.mpr ⟨hG.subset_P hp, fun _ _ h ↦ ⟨p, hd, .of_le h⟩⟩⟩
 

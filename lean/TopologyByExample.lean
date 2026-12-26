@@ -224,6 +224,7 @@ public import TopologyByExample.Forcing.Boolean.DenseUnion
 public import TopologyByExample.Forcing.Boolean.Elementary.Bridge
 public import TopologyByExample.Forcing.Boolean.Elementary.BridgeForces
 public import TopologyByExample.Forcing.Boolean.Elementary.CardHelpers
+public import TopologyByExample.Forcing.Boolean.Elementary.Components
 public import TopologyByExample.Forcing.Boolean.Elementary.Evaluation
 public import TopologyByExample.Forcing.Boolean.Elementary.Generic
 public import TopologyByExample.Forcing.Boolean.Elementary.GenericLift
