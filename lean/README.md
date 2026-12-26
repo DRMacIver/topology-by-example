@@ -151,6 +151,15 @@ set with no intermediate σ-compact set.
   `SphereSubsets` and `SphereCardinals` give the topology and exact
   cardinal invariants.
 
+### Ostaszewski’s perfectly normal space
+
+`Spaces.OstaszewskiSpace` treats the locally countable space under diamond
+before adding the point at infinity. It shows that a countable part of
+any uncountable subset has closure containing a tail. A closed set is
+either countable and compact or cocountable. The contrast between countable
+π-weight and uncountable network weight is part of the calculation in
+`Spaces.OstaszewskiCardinals`.
+
 ### Universal hereditarily indecomposable continuum
 
 `Spaces.UniversalHI.Space` constructs a compact connected metric space by
