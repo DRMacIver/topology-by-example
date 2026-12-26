@@ -38,6 +38,7 @@ variable {M : CTM.{u}} {F : System M.carrier} {S X T : ZFSet.{u}}
 
 variable (r : Parameters p A v l)
 
+/-- `H` is the chain of ranks of the decided sequences above the parameters in `S`. -/
 abbrev Ranks (F : System M.carrier) (S T A H : ZFSet.{u}) :=
   Chain M.carrier (finSeqs ZFSet.omega) S (CaptureRank.Add F (Decided F T A)) H
 

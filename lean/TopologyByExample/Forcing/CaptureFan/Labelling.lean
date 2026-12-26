@@ -50,9 +50,10 @@ structure Labelling {M : CTM.{u}} (F : System M.carrier) (S X B T : ZFSet.{u}) w
   guides : W ∈ M.carrier
   rows : GuideRows (aleph1In M.carrier) W fun d u ↦
     u ∈ F.poset.P ∧ F.Stem u (apply m d)
-  /-- The vertex numbering and the vertex of this stage. -/
+  /-- The vertex numbering. -/
   w : ZFSet.{u}
   vertices : w ∈ M.carrier
+  /-- The vertex of this stage. -/
   b : ZFSet.{u}
   vertex : b ∈ M.carrier
   /-- All tags for this stage are fresh in the incoming alphabet. -/

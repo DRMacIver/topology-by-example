@@ -44,6 +44,7 @@ namespace TopologyByExample.Forcing.FormulaMeta
 
 open Lean
 
+/-- The name of a variable together with its value. -/
 syntax forcingArg := ident " := " term
 
 private def bindNames (args : TSyntaxArray ``forcingArg) (reserved : Array Ident) (body : Term)

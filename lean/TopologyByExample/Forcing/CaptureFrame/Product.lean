@@ -49,7 +49,9 @@ theorem select (hx : X ∈ V) (g : Fin k → Fin l) :
 
 /-- Borel substitutions for both blocks of a tuple, with their coordinate laws. -/
 structure TupleSplit (V : Set ZFSet.{u}) [TransitiveModel V] (X : ZFSet.{u}) (k l : ℕ) where
+  /-- The projection to the first block. -/
   fst : ZFSet.{u}
+  /-- The projection to the second block. -/
   snd : ZFSet.{u}
   left : Substitution V X (zfNat k) (zfNat (k + l)) fst
   right : Substitution V X (zfNat l) (zfNat (k + l)) snd
