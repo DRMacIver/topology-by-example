@@ -16,10 +16,18 @@ import TopologyByExample.Forcing.Examples.KappaCCPreservation
 import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
-# Helpers for eliminating binary Souslin trees at the final cut
+# Antichains of pairs of a tree node and a condition
 
-Provides `IsPairAntichain`, `exists_ground_cover_of_aleph2CC`,
-`exists_pair_antichain_of_not_target` and `exists_tail_uncountable_antichain`.
+Let `T` be a binary Souslin tree and `Q` a ccc poset. A pair antichain is a set of pairs of a node
+of `T` and a condition of `Q` in which distinct comparable nodes come with incompatible
+conditions.
+
+* `exists_pair_antichain_of_not_target`: if some generic extension by `Q` makes `T` lose the Souslin
+  property, then there is a pair antichain with uncountably many nodes.
+* `exists_tail_uncountable_antichain`: conversely, such a pair antichain gives an uncountable
+  antichain of `T` in some generic extension by `Q`.
+* `exists_ground_cover_of_aleph2CC`: a set of size at most `ℵ₁` in an extension with the `ℵ₂`-chain
+  condition is covered by a ground set of size at most `ℵ₁`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.

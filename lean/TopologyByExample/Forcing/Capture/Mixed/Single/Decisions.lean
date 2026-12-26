@@ -9,7 +9,12 @@ public import TopologyByExample.Forcing.Capture.Mixed.Marks.Thin
 public import TopologyByExample.Forcing.Capture.Iteration.Cuts.Values
 
 /-!
-# Deciding the pattern trace of a single model
+# Deciding the trace of a pattern filter on a model
+
+Let `K` be countable. A condition `p` decides the trace of the generic filter on `K` if each
+condition of `K` which is compatible with `p` is compatible with all stronger conditions
+(`Decides`). If the poset has the countable chain condition and adds no countable sets, then the
+ground model has a countable predense family of deciding conditions (`decisions`).
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

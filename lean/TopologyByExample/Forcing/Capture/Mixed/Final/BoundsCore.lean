@@ -237,8 +237,7 @@ fit in `H(θ)`, in the ground model and the first two extensions respectively, a
 of the binary relations on `ω₁` in the last extension are in `H(θ)`. -/
 theorem three_step_bounds {hP : PowerBase M} (sd : SourceData hP)
     {B γ_hor γ_ord θ : ZFSet.{u}} (hB : B ∈ M.carrier) (h2 : aleph2In M.carrier ⊆ B)
-    (hR : HasInjectionIn M.carrier (tc (symPrep M.carrier (aleph2In M.carrier)
-      aleph2In_mem).P) B)
+    (hR : HasInjectionIn M.carrier (tc (fullPrep M).P) B)
     (hγ_horM : γ_hor ∈ M.carrier) (hγ_ordM : γ_ord ∈ M.carrier)
     (hγ_hor_O : γ_hor.IsOrdinal) (hγ_ord_O : γ_ord.IsOrdinal)
     (hγ_hor_B : HasInjectionIn M.carrier γ_hor B) (hγ_ord_B : HasInjectionIn M.carrier γ_ord B)

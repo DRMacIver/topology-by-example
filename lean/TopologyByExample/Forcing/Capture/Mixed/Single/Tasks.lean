@@ -8,7 +8,15 @@ module
 public import TopologyByExample.Forcing.Capture.Mixed.Single.Duties
 
 /-!
-# Solving the product tasks at successive rungs
+# Solving the tasks at successive cuts
+
+* `Walk.request`: a condition solves a task `(Z, t)` if it forms a pair in `Z` with a pattern
+  compatible with `t`.
+* `Walk.request_internal`: the sequence of these requirements belongs to the universe at the
+  supremum of the cuts.
+* `Walk.earlier_joint`: a master condition at an earlier cut is also one for the product with the
+  pattern order, by the induction hypothesis.
+* `Walk.progress_requests`: hence the tasks can be solved one after the other along the cuts.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

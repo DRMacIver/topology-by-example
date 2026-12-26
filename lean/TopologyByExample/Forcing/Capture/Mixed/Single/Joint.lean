@@ -8,7 +8,14 @@ module
 public import TopologyByExample.Forcing.Capture.Mixed.Single.Tasks
 
 /-!
-# A joint master at the limit
+# Joint master conditions at a limit
+
+* `Walk.result`: if the solutions of each task are predense below a vertical condition at the
+  limit, then this is a master condition for the product with the pattern order.
+* `Walk.single`, `History.single`: if a condition `p` at an earlier cut is generic over one model
+  `K` and a reduction of a condition `y ∈ K` at the limit, then such a master condition over `K`
+  exists below both `p` and `y`.
+* `History.tower_limit`: hence the interval law for towers of models holds at limit cuts.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

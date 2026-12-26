@@ -14,15 +14,18 @@ import TopologyByExample.Forcing.Capture.Mixed.Stages.Finish
 import TopologyByExample.Forcing.Capture.Mixed.Transfer.Commute
 
 /-!
-# Forcing equivalence of bridged conditions at cuts under `CaptureSymmetry.Same`
+# Steps for the comparison of the vertical orders
 
-Proves the step lemmas used to establish that a lifted `Elementary.PaneBridge` along a
-`CaptureSymmetry.Same` pair `(G, G')` maps every condition `p ∈ (order_i).P ∩ K_i`
-to a generically equivalent condition at every cut `i ⊆ a`:
-- `marking_generic_iff_of_bridge`
-- `equiv_step_present`
-- `equiv_step_short`
-- `equiv_step_long`
+Let `b` be an elementary map between submodels of two extensions in which the horizontal and the
+pattern orders agree. We say that `b` respects a vertical order if each condition `p` in the
+submodel and its image `b p` belong to the same generic filters. This property passes along the
+recursion of the vertical orders.
+
+* `bridge_simple`: `b` fixes the simple codes.
+* `marking_generic_iff_of_bridge`: `b` respects the order which marks the surviving trees.
+* `equiv_step_present`: the successor step.
+* `equiv_step_short`: the step at a limit of countable cofinality.
+* `equiv_step_long`: the step at a limit of uncountable cofinality.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.

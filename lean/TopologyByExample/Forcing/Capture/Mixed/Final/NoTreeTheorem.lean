@@ -11,10 +11,37 @@ import TopologyByExample.Forcing.MeasuredModel.EarlyNames
 import TopologyByExample.Forcing.Boolean.Product.Extension
 
 /-!
-# Elimination of binary Souslin trees in the final large-power model
+# No binary Souslin tree in the last extension
 
-Assembles `no_binary_souslin_tree_final` natively on `Elementary.PaneBridge` and
-`CaptureFinal.SameAtCutData`.
+Let `G` be generic for the preparation, let `H` and `J` be generic for the horizontal order and
+the vertical order at the cut `ω₂`, and let `U = M[G][H][J]`. We show in
+`no_binary_souslin_tree_final` that `U` has no binary Souslin tree.
+
+Suppose that `T` is one.
+
+1. By the chain conditions, `T` has a name below some cut `i₁ < ω₂`, and a condition `p₀` below
+   the same cut forces that this name is a binary Souslin tree (`locate_tree_data`).
+2. Take an elementary submodel `K` of size `ℵ₁` which contains all these names and whose trace
+   `a = K ∩ ω₂` is an ordinal below `ω₂`, a limit of uncountable cofinality, and closed under the
+   function bounding the supports of the horizontal names (`exists_pane_and_bounds`).
+3. If all extensions by the patterns not used before `a` keep `T` a Souslin tree, then the next
+   vertical order marks `T`, and the marking destroys it (`case_marked_destroys`).
+4. Otherwise the model at the cut `a` has an uncountable set of pairs of a node of `T` and a
+   pattern, in which patterns of distinct comparable nodes are incompatible
+   (`exists_pair_antichain_of_not_target`). After thinning, one set `C ⊆ ω₂ \ a` of size at most
+   `ℵ₁` contains the supports of all these patterns (`cover_pair_antichain_supports`).
+5. The symmetry of the preparation gives a second generic filter `G'` with `M[G'] = M[G]` and with
+   the same orders up to `a`, for which the patterns supported in `C` are part of the horizontal
+   order between `a` and `ω₂`. Hence there are `H'` and `J'`, equal to `H` and `J` up to the cut
+   `a`, such that `T` has an uncountable antichain in `U' = M[G'][H'][J']`
+   (`push_commute_and_extend`).
+6. The filters `G` and `G'` agree on the conditions in `K`. So the identity on `K` lifts to an
+   elementary map on `K[G]`, which sends the value at `G` of a name in `K` to its value at `G'`
+   (`lift_identity_bridge`). It fixes `p₀` and maps the orders of `M[G]` to those of `M[G']`
+   (`bridge_codes_at_a`), and the image of the name of `T` still has the value `T`
+   (`equiv_cut_fixes_tree`).
+7. Therefore `p₀`, which belongs to `H'`, forces that `T` is a Souslin tree in `U'`, against
+   step 5 (`final_eval_refute`).
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.
@@ -31,6 +58,8 @@ open CaptureThreads CaptureCuts CaptureMarks CaptureEvents TreePoset FormulaMeta
 
 variable {M : CTM.{u}}
 
+/-- Step 4: an uncountable pair antichain has an uncountable subset whose patterns are all
+supported in one set `C` of the ground model of size at most `ℵ₁`. -/
 private theorem cover_pair_antichain_supports {hP : PowerBase M} (sd : SourceData hP)
     {G : Set ZFSet.{u}} (hg : IsGeneric (fullPrep M) G)
     {X₁ : ZFSet.{u}} (hX₁ : (sd.toSource.layout hg).Guided X₁) {a : ZFSet.{u}}
@@ -120,7 +149,10 @@ private theorem cover_pair_antichain_supports {hP : PowerBase M} (sd : SourceDat
           ⟨apply_mem hFU (TransitiveModel.trans P_a.P_mem ht), x, hxS, by rw [hgt]⟩,
           by rw [hgt]⟩⟩, hα⟩)⟩
 
-/-- Helper: Step 1 data locating a putative final binary Souslin tree `T` at a cut `i₁ < κ`. -/
+/-- Step 1: a binary Souslin tree `T` of the last model has a name `τ_T` at a cut `i₁ < ω₂`, and
+below the same cut there are `p₀ ∈ H` and `r₀ ∈ J` such that `p₀` forces that `r₀` forces `τ_T` to
+be a binary Souslin tree. The names `η_T`, `η_r₀` in the first extension and `ρ_T`, `ρ_r₀`, `ρ_p₀`
+in the ground model evaluate to `τ_T`, `r₀` and `p₀`. -/
 private theorem locate_tree_data {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
     (hg : IsGeneric (fullPrep M) G)
     {X₁ : ZFSet.{u}} (hX₁ : (sd.toSource.layout hg).Guided X₁) {H_κ : Set ZFSet.{u}}
@@ -246,8 +278,9 @@ private theorem locate_tree_data {hP : PowerBase M} (sd : SourceData hP) {G : Se
       ((congrArg (fun S ↦ val S η_r₀) hpart_s_1).trans hηr_vs), hηr_nκ, hηr_vκ,
     hρT_M, hρT_N, hρT_v, hρr_M, hρr_N, hρr_v, hρp_M, hρp_N, hρp_v, hF_unb⟩
 
-/-- Helper: push `A₁` into quotient tail `Q_a`, extract uncountable antichain `B ⊆ T`, commute
-past `J_a`, and extend to `(H_κ', J_κ')` over `N₂`. -/
+/-- Step 5: if the patterns supported in `C` embed in the horizontal order between `a` and `ω₂`
+of `G'`, then the filters `H_a`, `J_a` at the cut `a` extend to filters at the cut `ω₂` of `G'`
+such that `T` has an uncountable antichain in `M[G'][H'][J']`. -/
 private theorem push_commute_and_extend {hP : PowerBase M} (sd : SourceData hP)
     {G G' : Set ZFSet.{u}}
     (hg : IsGeneric (fullPrep M) G)
@@ -382,7 +415,9 @@ private theorem push_commute_and_extend {hP : PowerBase M} (sd : SourceData hP)
   exact not_hasInjectionIn_cardSuccIn omega_mem
     (hasInjectionIn_trans aleph1In_mem (hsub_Ut_Uκ' hBUt) omega_mem hB_inj hcnt)
 
-/-- Helper: lift `L₁.code κ`, `L₁.code i`, and `L₁.previousNames i` across `b₁` below `a`. -/
+/-- The bridge between the two first extensions maps the code of the vertical order at the cut
+`ω₂`, and at every cut below `a` in the submodel, to the corresponding code for `G'`. The same holds
+for the names of the earlier orders. -/
 private theorem bridge_codes_at_a {hP : PowerBase M} (sd : SourceData hP)
     {G G' : Set ZFSet.{u}}
     (hg : IsGeneric (fullPrep M) G)
@@ -482,7 +517,8 @@ private theorem bridge_codes_at_a {hP : PowerBase M} (sd : SourceData hP)
   exact haux hN_eq (sd.toSource.layout hg') ((sd.recipe_eq hg).trans (sd.recipe_eq hg').symm)
     hmapE hmapT
 
-/-- Helper: evaluate `hF_psi₂` in `U_κ'` to contradict the uncountable antichain `B ⊆ T`. -/
+/-- Step 7: if `p₀` forces the image of the name of `T` to be a binary Souslin tree, and this
+image has the value `T` in `M[G'][H'][J']`, then `T` has no uncountable antichain there. -/
 private theorem final_eval_refute {hP : PowerBase M} (sd : SourceData hP)
     {G G' : Set ZFSet.{u}}
     (hg : IsGeneric (fullPrep M) G)
@@ -625,7 +661,9 @@ private theorem final_eval_refute {hP : PowerBase M} (sd : SourceData hP)
     hT_sub_bp').mp hRU'
   exact hBunc' (hT_bst'.2.2.2.2.2 B hBU' hBT hBanti)
 
-/-- Helper: run `equiv_of_same_at_cut` at a cut `i₁ < a` below `a`. -/
+/-- The bridge between the first extensions lifts to the horizontal extensions at a cut `i₁ < a`.
+The lift maps each vertical condition in the submodel to one which belongs to the same generic
+filters. -/
 private theorem equiv_bridge_at_cut {hP : PowerBase M} (sd : SourceData hP)
     {G G' : Set ZFSet.{u}}
     (hg : IsGeneric (fullPrep M) G)
@@ -740,8 +778,8 @@ private theorem equiv_bridge_at_cut {hP : PowerBase M} (sd : SourceData hP)
       (sd.recipe_eq hg) (sd.recipe_eq hg') hi h1 h2 g1 g2)
     (fun hi ↦ (sd.chainAt hg').hor_ccc hi) hmapE hmapT hprev_c hprev_p hL₂_hor_fits hi₁δ' hH_i₁_gen₂
 
-/-- Helper: run `equiv_of_same_at_cut` at `i₁ < a`, lift across `J_{i₁}` to fix `T`, and return
-the transferred tree-name facts in `U_κ'`. -/
+/-- Step 6: the image of the name of `T` under the bridge has the value `T` in `M[G'][H'][J']`, and
+the image of `r₀` belongs to `J'`. -/
 private theorem equiv_cut_fixes_tree {hP : PowerBase M} (sd : SourceData hP)
     {G G' : Set ZFSet.{u}}
     (hg : IsGeneric (fullPrep M) G)
@@ -935,7 +973,7 @@ private theorem equiv_cut_fixes_tree {hP : PowerBase M} (sd : SourceData hP)
        e ▸ ZFSet.pair_mem_prod.mpr
          ⟨isOrdinal_aleph1In.mem_trans hx (h1U'.symm ▸ h1_i₁_M ▸ hα'), hb'⟩⟩
 
-/-- Final Souslin-tree elimination in `U_final = N₁[H_κ][J_κ]`: no binary Souslin tree exists. -/
+/-- The last model of the mixed iteration has no binary Souslin tree. -/
 theorem no_binary_souslin_tree_final {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
     (hg : IsGeneric (fullPrep M) G)
     {H_κ : Set ZFSet.{u}} (hH_κ : IsGeneric ((sd.toSource.layout hg).hor (sd.toSource.last hg)) H_κ)

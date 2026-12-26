@@ -13,13 +13,17 @@ import TopologyByExample.Forcing.Miller.Uniform
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
-# Uniform tree formula and ground cardinality bounds
+# Formulas for Souslin trees and bounds for the orders at the last cut
 
-Consolidates:
-- `phiTree`, `realize_phiTree_iff`, `realize_phiTree_space_iff`,
-- `pure_isRecord`, `exists_psiHor`, `exists_unbounded_psiHor`,
-- `check_uniform`, `exists_ground_ord_sup_of_formula`,
-- `exists_ground_hor_tc_bound`, `exists_ground_order_tc_bound`.
+* `phiTree`: a formula which expresses that `T` is a binary Souslin tree, in a transitive model
+  (`realize_phiTree_iff`) and in `H(θ)` for large `θ` (`realize_phiTree_space_iff`).
+* `exists_psiHor`, `exists_unbounded_psiHor`: the statement that a condition forces a name to be a
+  binary Souslin tree is itself given by a formula with the code of the poset as a parameter, both
+  in `H(θ)` and in the whole model.
+* `exists_ground_ord_sup_of_formula`: an ordinal which is defined by one formula in every generic
+  extension is bounded in the ground model.
+* `exists_ground_hor_tc_bound`, `exists_ground_order_tc_bound`: hence the sizes of the horizontal
+  and the vertical order at the last cut have bounds in the ground model.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.
@@ -94,7 +98,7 @@ theorem pfTree : PureFormula.{u} fun U ρ ↦
   exact ((h1.and (h2.and (h3.and (h4.and h5)))).toPureFormula.and h6).of_iff fun _ _ _ _ ↦ by
     simp only [and_assoc]
 
-/-- Existential form of `pfTree` for choosing a canonical formula `phiTree`. -/
+/-- Some formula expresses the conjunction in `pfTree` in every transitive class. -/
 theorem exists_phiTree : ∃ φ : ZFFormula, ∀ (T : Set ZFSet.{u}), IsTransitiveClass T →
     ∀ (ρ : ℕ → ZFSet.{u}), (∀ i, ρ i ∈ T) →
       (Realize T φ ρ ↔

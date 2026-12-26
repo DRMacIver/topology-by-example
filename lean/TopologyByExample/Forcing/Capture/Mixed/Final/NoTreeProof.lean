@@ -13,13 +13,19 @@ import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
-# Final Souslin-tree elimination helpers
+# Names for a Souslin tree of the last extension
 
-Consolidates:
-- `hasCCC_fst_of_prod`, `exists_subset_aleph1_of_not_countable`, `lift_identity_bridge`,
-- `exists_unbounded_tree_forcing`, `exists_hor_forcing_unbounded`,
-  `forcesInHTheta_psiHor_of_unbounded`,
-- `exists_tree_name_below_cut`, `case_marked_destroys`.
+Let `T` be a binary Souslin tree in the last model of the mixed iteration.
+
+* `exists_tree_name_below_cut`: `T` has a name at some cut below `ω₂`.
+* `exists_unbounded_tree_forcing`, `exists_hor_forcing_unbounded`: a vertical condition forces that
+  this name is a binary Souslin tree, and a horizontal condition forces this statement.
+* `forcesInHTheta_psiHor_of_unbounded`: the statement is also forced with all quantifiers bounded by
+  `H(θ)`, if `θ` is large enough.
+* `lift_identity_bridge`: if two generic filters of the preparation agree on the conditions in an
+  elementary submodel `K`, then the identity on `K` lifts to a map between the extensions.
+* `case_marked_destroys`: at no cut `a < ω₂` do the unused patterns keep `T` a Souslin tree in
+  every extension, since otherwise the next vertical order destroys `T`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.
@@ -76,7 +82,8 @@ theorem lift_identity_bridge {hP : PowerBase M} (sd : SourceData hP) {G G' : Set
       ZFSet.mem_inter.mpr ⟨hPane.small (hPane.lookup hDK hpK) (hD_sz p hp).2 hx, (hD_sz p hp).1 hx⟩)
     (sd.toSource.first hg) (sd.toSource.first hg')
 
-/-- Derive unbounded forcing of `phiTree` from a generic Souslin tree `T`. -/
+/-- If the vertical name `τ_T` evaluates to a binary Souslin tree, then a condition in the vertical
+filter forces that it does. -/
 theorem exists_unbounded_tree_forcing {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
     (hg : IsGeneric (fullPrep M) G)
     {X₁ : ZFSet.{u}} (hX₁ : (sd.toSource.layout hg).Guided X₁) {H_κ : Set ZFSet.{u}}
@@ -355,7 +362,8 @@ theorem forcesInHTheta_psiHor_of_unbounded {hP : PowerBase M} (sd : SourceData h
   obtain ⟨p'', hp''H, hle1, hle2⟩ := hH.directed hqH hp'H
   exact ⟨p'', hH.subset hp''H, hle1, hFp'.mono hle2⟩
 
-/-- Bound a putative final binary Souslin tree `T` below a proper cut `i_* < κ`. -/
+/-- A binary Souslin tree `T` of the last model has a name at some cut `i_* < ω₂`. The cut can be
+chosen above a given vertical and a given horizontal condition. -/
 theorem exists_tree_name_below_cut {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
     (hg : IsGeneric (fullPrep M) G)
     {X₁ : ZFSet.{u}} (hX₁ : (sd.toSource.layout hg).Guided X₁) {H_κ : Set ZFSet.{u}}
@@ -450,8 +458,9 @@ theorem exists_tree_name_below_cut {hP : PowerBase M} (sd : SourceData hP) {G : 
       have h := hU_ord_sub (ZFSet.mem_union.mpr (.inr (ZFSet.mem_singleton.mpr rfl))); convert h),
     hp₀_star⟩
 
-/-- Case 1 of final Souslin-tree elimination: if `T ∈ CaptureMarks.targets P_a`, marking at
-`insert a a` destroys `T`. -/
+/-- Suppose that at a cut `a < ω₂` every extension by the unused patterns keeps `T` a binary
+Souslin tree. Then the vertical order at the next cut destroys `T`, so `T` is not a Souslin tree
+in the last model. -/
 theorem case_marked_destroys {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
     (hg : IsGeneric (fullPrep M) G)
     {X₁ : ZFSet.{u}} (hX₁ : (sd.toSource.layout hg).Guided X₁) {H_κ : Set ZFSet.{u}}

@@ -16,16 +16,20 @@ public import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
-# Transfer and cut-equivalence across `CaptureSymmetry.SourceData`
+# Comparison of the vertical orders of two generic filters
 
-Connects `CaptureSymmetry.SourceData` to `CaptureFinal.Models` natively on
-`Elementary.PaneBridge`:
-- `hasAleph2CC_of_kappaCC`, `hasAleph2CC_of_hasCCC`, `hasAleph2CC_of_cut`, `noNew_of_quiet`,
-- `source_small`, `layout_order_aleph2CC`, `aleph2In_eq_of_aleph2CC`,
-- `world_eq_of_hor_eq`, `lift_bridge_cut_agree`, `bridge_fix_order_record`,
-  `bridge_fix_hor_pat`, `bridgeCastRight`,
-- `pane_old_values`, `pane_earlier`, `short_cofinal_in_pane`,
-- `equiv_of_same_at_cut`.
+Let `L₁` and `L₂` be the systems of orders given by two generic filters of the preparation which
+agree through a cut `a < ω₂`, and let `b` be an elementary map between submodels of the first
+extensions which maps the tables of `L₁` to those of `L₂`.
+
+* `equiv_of_same_at_cut`: for every cut `i < a` in the submodel, the lift of `b` to the horizontal
+  extensions maps each vertical condition at `i` in the submodel to one which belongs to the same
+  generic filters. The proof is by induction on `i`; the steps are in `Final/Equiv`.
+* `pane_earlier`: at a limit of uncountable cofinality each vertical condition in the submodel
+  belongs to an earlier cut in the submodel.
+* `short_cofinal_in_pane`: a short limit in the submodel has a countable cofinal sequence of cuts
+  in the submodel.
+* `layout_order_aleph2CC`: the vertical orders have the `ℵ₂`-chain condition.
 
 This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
 working under the direction of David R. MacIver.

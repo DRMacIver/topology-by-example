@@ -11,16 +11,23 @@ import TopologyByExample.Forcing.Capture.Mixed.Pairing.Crossing
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
-# Bounding and naming binary Souslin trees below proper cuts
+# Names and sets below proper cuts
 
-Consolidates:
-- `exists_hor_cut_below`, `exists_ord_cut_below`,
-- `exists_nice_name_of_small_subset`, `exists_name_in_tc_of_mem_val`,
-  `exists_cond_name_in_tc_of_record`, `exists_hor_cut_of_small_subset`,
-  `exists_ord_cut_of_small_subset`,
-- `ground_cover_three_step`, `exists_nice_hor_names`, `push_pair_antichain`,
-- `ran_name_small`, `isName_nice_of_subset`, `union_size_aleph1`, `singleton_size_aleph1`,
-  `func_on_aleph1_size`, `souslin_subset_binPairs_ground`, `descend_nice_tree_name`.
+A set of size at most `ℵ₁` in the last extensions of the mixed iteration appears at a cut below
+`ω₂`, and so does its name.
+
+* `exists_hor_cut_below`, `exists_ord_cut_below`, `exists_hor_cut_of_small_subset`,
+  `exists_ord_cut_of_small_subset`: a condition, or a set of at most `ℵ₁` conditions, of the
+  horizontal or the vertical order at `ω₂` belongs to the order at a proper cut.
+* `exists_nice_name_of_small_subset`: a subset of size at most `ℵ₁` of a ground set has a name of
+  size at most `ℵ₁`, if the forcing has the `ℵ₂`-chain condition and preserves `ℵ₁`.
+* `ground_cover_three_step`: such a set in the last of the three extensions is covered by a set of
+  size at most `ℵ₁` in the ground model.
+* `souslin_subset_binPairs_ground`: the nodes of a binary Souslin tree in an extension without new
+  countable subsets of ground sets belong to the ground model.
+* `descend_nice_tree_name`: a name of size at most `ℵ₁` for a tree belongs to the horizontal
+  extension at a proper cut.
+* `push_pair_antichain`: a map which reflects incompatibility preserves pair antichains.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.

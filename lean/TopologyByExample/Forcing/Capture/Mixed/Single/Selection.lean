@@ -10,7 +10,16 @@ public import TopologyByExample.Forcing.Capture.Mixed.Single.Decisions
 public import TopologyByExample.Forcing.Capture.Mixed.Walk.Move
 
 /-!
-# Meeting a product task within the foremost model
+# Meeting one task inside the model
+
+Let `P` be the order at an earlier cut, `Q` the order at a later one and `U` the pattern order.
+
+* `product_pick`: let `p` be a master condition over `K` for the product of `P` and `U`, and a
+  reduction of some `x ∈ K`. For each dense subset of the product of `Q` and `U` in `K` there is
+  `y ≤ x` in `K` which meets it with a pattern compatible with a given one, and some `r ≤ p` is a
+  reduction of `y`.
+* `product_basic`: a condition which is generic over `K` for the product with the weakest pattern is
+  generic over `K`.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
