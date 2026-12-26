@@ -26,22 +26,17 @@ open Set Topology
 
 namespace TopologyByExample
 
-/-- An open embedding of a sphere of dimension at least two into a
-T₁ space obstructs asphericity. -/
-theorem not_aspherical_of_open_sphere {Y : Type*} [TopologicalSpace Y] [T1Space Y]
-    {n : ℕ} (hn : 2 ≤ n) {j : EuclSphere n → Y} (hj : IsOpenEmbedding j) :
-    ¬ AsphericalSpace Y := by
-  intro h
-  let p := CWManifolds.euclSphereSouthPole n
-  have : ContractibleSpace ({p}ᶜ : Set (EuclSphere n)) := CWGMV.punctured p
-  exact CWManifolds.euclSphere_not_aspherical n hn
-    (ContractibleAttachment.aspherical_of_puncture (j := ⟨j, hj.continuous⟩) hj p)
-
 /-- Adjoining a cofinite point to a sphere of dimension at least two
 preserves the obstruction to asphericity. -/
 theorem CofinitePoint.not_aspherical_euclSphere (n : ℕ) (hn : 2 ≤ n) :
     ¬ AsphericalSpace (CofinitePoint (EuclSphere n)) := by
   have : T1Space (CofinitePoint (EuclSphere n)) := CofinitePoint.t1Space_iff.mpr inferInstance
-  exact not_aspherical_of_open_sphere hn CofinitePoint.openEmbedding
+  intro h
+  let p := CWManifolds.euclSphereSouthPole n
+  have : ContractibleSpace ({p}ᶜ : Set (EuclSphere n)) := CWGMV.punctured p
+  exact CWManifolds.euclSphere_not_aspherical n hn
+    (ContractibleAttachment.aspherical_of_puncture
+      (j := ⟨CofinitePoint.base, CofinitePoint.openEmbedding.continuous⟩)
+      CofinitePoint.openEmbedding p)
 
 end TopologyByExample

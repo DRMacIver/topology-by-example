@@ -5,17 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CofinitePointDimension
+public import TopologyByExample.Operators.CofinitePointDimension
+public import TopologyByExample.Operators.CofinitePointTests
 import Mathlib.Tactic.FinCases
 
 /-!
 # Two criteria for the cofinite-point extension
 
 For a T₁ base, covering dimension at most one of the extension detects
-Hausdorffness of the base. For Hausdorff bases the compact Hausdorff
-subspace test holds precisely when compact subspaces detect closedness
-in the base. The latter proof uses inheritance of the compact Hausdorff
-test by open subspaces.
+Hausdorffness of the base. The compact Hausdorff subspace test is
+hereditary to open subspaces.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -28,48 +27,13 @@ namespace TopologyByExample
 
 universe u
 
-variable {X : Type u} {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+variable {X : Type u} [TopologicalSpace X]
 
 namespace CompactTests
 
 /-- The compact Hausdorff subspace test is hereditary to open subspaces. -/
-theorem KThree.of_isOpen [h : KThree X] {U : Set X} (ho : IsOpen U) : KThree U := by
-  constructor
-  intro A ha
-  have htest {Z : Type u} [TopologicalSpace Z] [T2Space Z] [CompactlyCoherentSpace Z]
-      {f : Z → U} (hf : IsEmbedding f) : IsOpen (f ⁻¹' Aᶜ) := by
-    rw [preimage_compl, isOpen_compl_iff, CompactlyCoherentSpace.isClosed_iff]
-    intro K hk
-    exact (ha _ (hk.image hf.continuous) (hf.homeomorphImage K).t2Space).preimage
-      (hf.homeomorphImage K).continuous
-  have ht : IsClosed (Subtype.val '' Aᶜ : Set X)ᶜ := by
-    apply h.out
-    intro K hk hK
-    rw [preimage_compl, isClosed_compl_iff]
-    let R := (Subtype.val : K → X) ⁻¹' U
-    have hr : IsOpen R := ho.preimage continuous_subtypeVal
-    have : CompactSpace K := isCompact_iff_compactSpace.mp hk
-    have : LocallyCompactSpace R := hr.isOpenEmbedding_subtypeVal.locallyCompactSpace
-    let g (z : R) : U := ⟨z.val.val, z.property⟩
-    have hg : IsEmbedding g := (IsEmbedding.of_comp_iff IsEmbedding.subtypeVal).mp
-      ((IsEmbedding.subtypeVal (p := fun x ↦ x ∈ K)).comp hr.isOpenEmbedding_subtypeVal.isEmbedding)
-    have he : (Subtype.val : K → X) ⁻¹' (Subtype.val '' Aᶜ) = Subtype.val '' (g ⁻¹' Aᶜ) := by
-      ext z
-      constructor
-      · rintro ⟨a, ha, haz⟩
-        have hz : z ∈ R := show z.val ∈ U from haz ▸ a.property
-        exact ⟨⟨z, hz⟩, show g ⟨z, hz⟩ ∈ Aᶜ from (Subtype.ext haz : a = g ⟨z, hz⟩) ▸ ha, rfl⟩
-      rintro ⟨a, ha, rfl⟩
-      exact ⟨g a, ha, rfl⟩
-    rw [he]
-    exact hr.isOpenEmbedding_subtypeVal.isOpenMap _ (htest hg)
-  simpa only [preimage_compl, preimage_image_eq _ Subtype.val_injective, compl_compl] using
-    ht.preimage (continuous_subtypeVal (p := fun x ↦ x ∈ U))
-
-/-- Open embeddings reflect the compact Hausdorff subspace test. -/
-theorem KThree.of_isOpenEmbedding [KThree Y] {f : X → Y} (hf : IsOpenEmbedding f) :
-    KThree X :=
-  (three_iff hf.isEmbedding.toHomeomorph).mpr (KThree.of_isOpen hf.isOpen_range)
+theorem KThree.of_isOpen [KThree X] {U : Set X} (ho : IsOpen U) : KThree U :=
+  KThree.of_isOpenEmbedding ho.isOpenEmbedding_subtypeVal
 
 end CompactTests
 
@@ -121,15 +85,6 @@ is equivalent to Hausdorffness of the base. -/
 theorem dimAtMostOne_iff [T1Space X] :
     DimAtMostOneSpace (CofinitePoint X) ↔ T2Space X :=
   ⟨fun _ ↦ t2_of_dimAtMostOne, fun _ ↦ dimAtMostOne⟩
-
-/-- A Hausdorff space passes the compact subspace test precisely when
-its cofinite-point extension passes the compact Hausdorff subspace test. -/
-theorem kThree_iff [T2Space X] :
-    CompactTests.KThree (CofinitePoint X) ↔ CompactlyCoherentSpace X := by
-  refine ⟨fun _ ↦ ?_, fun _ ↦ kThree⟩
-  have : CompactTests.KThree X := CompactTests.KThree.of_isOpenEmbedding openEmbedding
-  have : CompactlyGeneratedSpace X := CompactTests.three_two
-  infer_instance
 
 end CofinitePoint
 
