@@ -30,7 +30,7 @@ $X\cup\{\infty\}$.
 
 The rank restriction on the [injective labelling](../compact-injective-mad/index.md)
 makes the compactification [scattered](scattered.md). Every
-[compact subset is closed](kc-space.md). Yet $X$ itself is
-[closed on each compact Hausdorff subspace](k3-space.md) without being
+[compact subset is closed](kc-space.md). Yet $X$
+[meets each compact Hausdorff subspace in a relatively closed set](k3-space.md) without being
 closed in the compactification. Its adherence at $\infty$ can be
 [witnessed by a countable subset](countable-tightness.md).
