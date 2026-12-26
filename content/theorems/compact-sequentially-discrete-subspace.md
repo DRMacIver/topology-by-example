@@ -15,11 +15,12 @@ then it has an infinite compact
 
 ## Proof
 
-Let $K$ be an infinite compact subspace, $Z$ its Kolmogorov quotient and
-$Y$ the set of closed points of $Z$. Each point $z\in Z$ has a closed
+Let $K$ be an infinite compact subspace, $Z$ its
+[Kolmogorov quotient](../glossary/t0-quotient.md) and $Y$ the set of closed
+points of $Z$. Each point $z\in Z$ has a closed
 point in its closure. Indeed, compactness and Zorn's lemma give a minimal
 nonempty closed subset of $\overline{\{z\}}$. All its points have the same
-closure, so it is a singleton since $Z$ is $T_0$.
+closure, so it is a singleton since $Z$ is [$T_0$](../properties/t0.md).
 
 Consequently any open set in $Z$ containing $Y$ contains all of $Z$.
 Thus a cover of $Y$ by opens of $Z$ has a finite subcover, so $Y$ is
@@ -32,7 +33,8 @@ term choose a closed point in the closure of its image. Some closed point
 would be chosen infinitely often. The corresponding subsequence would
 converge to its representative, a contradiction.
 
-Finally $Y$ is $T_1$ and has no injective convergent sequence. A sequence
-with infinite range has an injective subsequence, and a convergent sequence
-of finite range in a $T_1$ space is eventually equal to its limit. Hence
-$Y$ is sequentially discrete. $\blacksquare$
+Finally, the points of $Y$ are closed, so $Y$ is [$T_1$](../properties/t1.md).
+It embeds in the original space, so it has no nontrivial convergent sequence.
+Hence $Y$ is sequentially discrete, since
+[$T_1$ spaces with no nontrivial convergent sequence are sequentially discrete](not-has-nontrivial-convergent-sequence-t1-implies-sequentially-discrete.md).
+$\blacksquare$

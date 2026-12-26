@@ -21,8 +21,14 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.op7214_iff_op7112
     points: 15
     notes: >-
-      In an infinite compact subspace with no injective convergent sequence, choose
-      representatives of the closed points of its Kolmogorov quotient. They form an infinite
-      compact T₁ subspace, hence a sequentially discrete one. Absence of βℕ passes to
-      subspaces. Conversely, sequential discreteness excludes injective convergent
-      sequences. Existence remains open as TBE-OP-7112.
+      Equivalent to TBE-OP-7112, which asks for sequential discreteness instead of the
+      absence of an injective convergent sequence. A space is sequentially discrete if every
+      convergent sequence is eventually equal to its limit. This excludes injective
+      convergent sequences, so a witness there is a witness here.
+
+      Conversely, a space that is not anticompact has an infinite compact subspace K.
+      Identify points of K with the same open neighbourhoods and choose one representative
+      of each closed point of the quotient. The representatives form a compact T₁ subspace.
+      It is infinite, since otherwise every sequence in K would have a convergent
+      subsequence. A T₁ space without injective convergent sequences is sequentially
+      discrete, and a subspace of a space without a copy of βℕ has none either.
