@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1447
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpProjective.op1447
+notes: >-
+  Yes in ZFC. V. V. Tkachuk, A Cp-Theory Problem Book, vol. 1,
+  Problem 4.2.7, p. 448, after A. V. Arhangel'skii. By the projective
+  completeness characterization proved here, arbitrary real data on
+  countably many points extend continuously over the space. Assigning
+  value n to the nth member of an injective sequence contradicts
+  boundedness on a compact domain.
