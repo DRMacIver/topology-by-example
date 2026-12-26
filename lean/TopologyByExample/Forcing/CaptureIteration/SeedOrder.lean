@@ -34,19 +34,25 @@ def read (j p : ZFSet.{u}) : ZFSet.{u} := by
   classical
   exact if j ∈ dom p then apply S.index (apply (guide p (letters V wide)) j) else P.one
 
-/-- Definability of the reading operation. -/
-theorem read_def (hj : j ∈ V) : Definable2 V (fun p q ↦ q = S.read j p) := by
-  have hi := S.mem
-  have ho := P.one_mem
-  have hl := letters_mem (V := V) (wide := wide)
-  have hd : Definable2 V (fun p q ↦
+/-- The same ground reading is definable in every larger model. -/
+theorem read_def_of_subset {W : Set ZFSet.{u}} [TransitiveModel W] (hv : V ⊆ W) (hj : j ∈ V) :
+    Definable2 W (fun p q ↦ q = S.read j p) := by
+  have hi := hv S.mem
+  have ho := hv P.one_mem
+  have hl := hv (letters_mem (V := V) (wide := wide))
+  have hj' := hv hj
+  have hd : Definable2 W (fun p q ↦
       (j ∈ dom p → q = apply S.index (apply (guide p (letters V wide)) j)) ∧
       (j ∉ dom p → q = P.one)) := by
-    zfdef [guideOn_def hl, guideOn_internal hl, apply_def (V := V), apply_internal (V := V)]
+    zfdef [guideOn_def hl, guideOn_internal hl, apply_def (V := W), apply_internal (V := W)]
   refine hd.of_iff fun ρ _ ↦ ?_
   change _ ↔ ρ 1 = S.read j (ρ 0)
   by_cases h : j ∈ dom (ρ 0) <;> simp only [read, h, ↓reduceIte, not_true_eq_false,
     true_implies, false_implies, not_false_eq_true, and_true, true_and]
+
+/-- Definability of the reading operation. -/
+theorem read_def (hj : j ∈ V) : Definable2 V (fun p q ↦ q = S.read j p) :=
+  S.read_def_of_subset (Set.Subset.refl _) hj
 
 /-- An absent coordinate contributes the weakest condition. -/
 theorem read_of_notMem (hj : j ∉ dom p) : S.read j p = P.one := by

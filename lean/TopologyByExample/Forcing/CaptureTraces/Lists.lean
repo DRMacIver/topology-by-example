@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CaptureTraces.WordTable
+public import TopologyByExample.Forcing.CaptureTraces.Compress
 
 /-!
 # Countably many slaloms for all tuples
@@ -85,29 +86,9 @@ theorem Words.compressed_lists (h : Words V c.X m Y H F)
       ∀ u ∈ tuples V c.X n, ∃ S ∈ K, apply G u ⊆ S) :
     ∃ L ∈ V, L ⊆ slaloms V Y w ∧ IsCountableIn V L ∧ ∀ σ ∈ patterns m n D,
       ∃ f ∈ V, Acts V c.X m n σ f ∧
-        ∀ u ∈ tuples V c.X n, ∃ S ∈ L, apply F (apply f u) ⊆ S := by
-  have hnv := trans (omega_mem (M := V)) hn
-  have hmv := trans (omega_mem (M := V)) hm
-  have ht := tuples_mem _ c.mem_X _ hnv
-  have hf := h.mem
-  let R (σ K : ZFSet.{u}) := ∃ f ∈ V, Acts V c.X m n σ f ∧
-    ∀ u ∈ tuples V c.X n, ∃ S ∈ K, apply F (apply f u) ⊆ S
-  have hr : Definable2 V R := by
-    unfold R
-    zfdef [def_acts c.mem_X hmv hnv, def_app, app_mem]
-  obtain ⟨L, hl, hs', hc', h⟩ := witness_union (patterns_mem hm hn hd)
-    (patterns_count hm hn hd hc) (slaloms_mem hy hw) hr fun σ hσ ↦ by
-      obtain ⟨f, hf, he⟩ := acts_exists c.mem_X hm hn hd hs hσ
-      obtain ⟨G, hg, hge⟩ := h.pull c.mem_X hmv hnv hy hσ hf he
-      obtain ⟨K, hk, hks, hkc, h⟩ := ih _ hg
-      refine ⟨_, hk, hks, hkc, _, hf, he, fun _ hu ↦ ?_⟩
-      rw [← hge _ hu]
-      exact h _ hu
-  refine ⟨_, hl, hs', hc', fun _ hσ ↦ ?_⟩
-  obtain ⟨K, -, hsub, f, hf, he, h⟩ := h _ hσ
-  refine ⟨_, hf, he, fun _ hu ↦ ?_⟩
-  obtain ⟨S, hs, h⟩ := h _ hu
-  exact ⟨_, hsub hs, h⟩
+        ∀ u ∈ tuples V c.X n, ∃ S ∈ L, apply F (apply f u) ⊆ S :=
+  h.compressed_cover c.mem_X hm hn hd hs hc hy (slaloms_mem hy hw)
+    (R := fun W S ↦ W ⊆ S) (by zfdef) ih
 
 /-- Countably many slaloms cover every word in every position. -/
 theorem all_lists (c : Construction V) (hm : m ∈ ZFSet.omega)
@@ -115,30 +96,11 @@ theorem all_lists (c : Construction V) (hm : m ∈ ZFSet.omega)
     (hg : Grows w) (h₁ : ∀ n, 1 ≤ w n) :
     ∀ F, Words V c.X m Y H F → ∃ L ∈ V, L ⊆ slaloms V Y w ∧ IsCountableIn V L ∧
       ∀ t ∈ tuples V c.X m, ∃ S ∈ L, apply F t ⊆ S := by
-  obtain ⟨l, rfl⟩ := mem_omega_iff.mp hm
-  clear hm
-  induction l with
-  | zero =>
-    intro F h
-    obtain ⟨L, hl, hs, hc, β, -, h⟩ := h.late_lists (zfNat_mem_omega 0) hH hw hg h₁
-    exact ⟨_, hl, hs, hc, fun _ ht ↦ h _ ⟨ht,
-      (fun _ he ↦ (ZFSet.notMem_empty _ he).elim), fun _ he ↦ (ZFSet.notMem_empty _ he).elim⟩⟩
-  | succ l ih =>
-    intro F h
-    have hm := zfNat_mem_omega.{u} (l + 1)
-    have hn := zfNat_mem_omega.{u} l
-    obtain ⟨L, hl, hs, hc, β, hβ, h₀⟩ := h.late_lists hm hH hw hg h₁
-    obtain ⟨K, hk, hs', hc', h'⟩ := h.compressed_lists hm hn (c.mem_old hβ)
-      (c.old_sub hβ) (c.count_old hβ) hH.values hw ih
-    refine ⟨_, union_mem hl hk, fun _ he ↦ (ZFSet.mem_union.mp he).elim (fun h ↦ hs h)
-      (fun h ↦ hs' h), isCountableIn_union hl hk hc hc', fun t ht ↦ ?_⟩
-    by_cases hgood : Distinct (zfNat (l + 1)) t ∧ Avoids (zfNat (l + 1)) t (c.old β)
-    · obtain ⟨S, hs, h⟩ := h₀ t ⟨ht, hgood⟩
-      exact ⟨_, ZFSet.mem_union.mpr (.inl hs), h⟩
-    obtain ⟨σ, hσ, u, hu, he, -⟩ := compress c.mem_X hn ht hgood
-    obtain ⟨f, -, hp, hh⟩ := h' σ hσ
-    obtain ⟨S, hs, hS⟩ := hh _ hu
-    rw [hp.eq c.mem_X hm hu ht he] at hS
-    exact ⟨_, ZFSet.mem_union.mpr (.inr hs), hS⟩
+  refine cover_of_late c.mem_X hH.values (slaloms_mem hH.values hw)
+    (R := fun W S ↦ W ⊆ S) (by zfdef) ?_ hm
+  intro m hm F h
+  obtain ⟨L, hl, hs, hc, β, hβ, h₀⟩ := h.late_lists hm hH hw hg h₁
+  exact ⟨_, hl, hs, hc, _, c.mem_old hβ, c.old_sub hβ, c.count_old hβ,
+    fun _ ht he ha ↦ h₀ _ ⟨ht, he, ha⟩⟩
 
 end TopologyByExample.Forcing.CaptureTraces

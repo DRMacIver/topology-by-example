@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CaptureCone.Word
-public import TopologyByExample.Forcing.CaptureCone.Eventual
+public import TopologyByExample.Forcing.CaptureTraces.Eventual
 public import TopologyByExample.Forcing.CaptureRead.Names
 
 /-!
@@ -38,15 +38,8 @@ variable {M : CTM.{u}} {X Y m n H L W F : ZFSet.{u}} {G : Set ZFSet.{u}}
 /-- Membership of a word's letter in a given list is a Borel test. -/
 theorem test_letter (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega)
     (ha : Alphabet M.carrier Y H) (hw : Words M.carrier X m Y H W) (i : ℕ) (L : ZFSet.{u}) :
-    Test M.carrier X m fun v ↦ ZFSet.pair (zfNat i) (apply (apply W v) (zfNat i)) ∈ L := by
-  have hv := trans (omega_mem (M := M.carrier)) hm
-  have hi := zfNat_mem_omega.{u} i
-  have hb (y) (hy : y ∈ slice H i) :=
-    (hw.fibres _ hi y (ZFSet.pair_mem_prod.mp (ha.sub hy)).2).and
-      (Test.const hx hv (ZFSet.pair (zfNat i) y ∈ L)) hx hv
-  refine (finite_ex hx hv (ha.finite i) hb).of_iff fun v ht ↦ ?_
-  exact ⟨fun ⟨_, _, e, h⟩ ↦ e.symm ▸ h,
-    fun h ↦ ⟨_, hw.allowed _ ht (graph (hw.value ha.values ht) hi), rfl, h⟩⟩
+    Test M.carrier X m fun v ↦ ZFSet.pair (zfNat i) (apply (apply W v) (zfNat i)) ∈ L :=
+  hw.test_letter hx hm (Set.Subset.refl _) ha i L
 
 /-- A list catching the joint word catches its generic interpretation. -/
 theorem tracks (C : PositiveCone M.carrier X (zfNat l))

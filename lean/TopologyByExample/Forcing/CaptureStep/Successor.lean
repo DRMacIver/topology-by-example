@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CaptureStep.Match
-public import TopologyByExample.Forcing.CaptureStep.Finite
+public import TopologyByExample.Forcing.CaptureStep.Present
+public import TopologyByExample.Forcing.CaptureStep.GuideTrees
 public import TopologyByExample.Forcing.CaptureBranch.Answers
-public import TopologyByExample.Forcing.CaptureBranch.Words
 public import TopologyByExample.Forcing.CaptureFrame.Frame
 
 /-!
@@ -30,15 +29,11 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureStep
 
-open TransitiveModel CaptureTraces CaptureFrame CaptureBorel CaptureLists
-open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureSucc
-open PartitionForcing
-open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem graph)
+open TransitiveModel CaptureTraces CaptureFrame CaptureBorel
+open CaptureIteration CaptureIteration.Plan CapturePatterns
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
-  {X Y H S A B U Z L E D F T m n p q r z t x y a b i j k l s u v w d f : ZFSet.{u}}
-  {G K W : Set ZFSet.{u}} {I : C.Iter f i} {J : C.Iter f (insert j j)} {c : ℕ → ℕ}
+  {X S A U Z n j d f : ZFSet.{u}} {J : C.Iter f (insert j j)}
 
 /-- Fan stages supply the required slalom from the node filters at
 each stem, for either choice of guide width. -/
@@ -48,36 +43,15 @@ theorem fan (link : Link J n U A) (base : Base M.carrier X S)
       Capture.Trace.NodeFilter M.carrier (M.extend _ hG).carrier S
         (tests (M.extend _ hG).carrier X S) ((link.system hG).fan s)) :
     LocalEstimate J X := by
-  intro G hG m hm c hc Y H ha E he s hs
-  have hx := base.mem_X
-  have hT := tuples_mem _ hx _ (trans omega_mem hm)
+  refine LocalEstimate.of_guides base.mem_X fun G hG ↦ ⟨_, _, link.dense hG, fun k hk ↦ ?_⟩
   have hv : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have ht := traces _ hG
-  have hbase := base.lift hv
-  have hl : CaptureRank.Limits (link.system hG) X m :=
-    CaptureRank.limits hbase ht.sections hm fun _ hs ↦ (nodes _ hG _ hs).limits
-  obtain ⟨P, hp, hp'⟩ := pull_names hG (link.dense hG) (sub_succ _) hx hm ha.mem he
-  obtain ⟨L, hl, hh⟩ := hp.pure hv hbase ht.sections hm ht.ccc hl
-    (fun _ hs ↦ (nodes _ hG _ hs).lists) hc ha
-  refine ⟨L, hl, fun t ht' D hd hfin F hf ↦ ?_⟩
-  obtain ⟨k, hk, hsk⟩ := hs.value J.last_mem (ZFSet.mem_irrefl _)
-  have ht'' : t ∈ tuples (M.extend _ hG).carrier X m := by
-    rw [tuples_ext hv hx hm]
-    exact ht'
-  obtain ⟨p, hpm, hps, he'⟩ := hh _ (link.table.numbering.stem_at k) _ ht''
-  obtain ⟨q, hqm, hqs, hq⟩ := replace_list (fun _ h ↦ (hp.borel _ h).toCode)
-    (hv (trans hT ht')) hpm hps (fun K hK hk a ha' ↦ by
-      obtain ⟨i, hi, y, -, rfl⟩ := ZFSet.mem_prod.mp (ha.sub ha')
-      exact he' _ hK hk _ hi _ ha') hfin
-  obtain ⟨ξ, hξ, eq⟩ := link.table.tag hG hk hqm hqs
-  have h₀ := J.prev.mem_iff.mp J.prev.poset.one_mem_P
+  refine ⟨_, GuideEstimate.fan (link.system hG) hv (base.lift hv) ht.ccc ht.sections
+    (nodes _ hG) (link.table.numbering.stem_at k), fun p hp hs ↦ ?_⟩
+  obtain ⟨ξ, hξ, eq⟩ := link.table.tag hG hk hp hs
   have hent := (mem_entries (V := M.carrier) (wide := wide)).mpr ⟨hk, hξ⟩
-  refine matching hG (link.dense hG) hx hm ht' ha.mem hd he hf hk hsk hξ
-    ((lastTree_push h₀ J.last_mem hent).trans eq) hp' ?_
-  intro K hK hqK a ha' had hat
-  have h := hq _ hK hqK _ ha' had hat
-  rw [hp' _ ha'] at h
-  exact (link.value_iff hG hs.fn hk hsk hT ht' (he.borel _ ha').toCode).mp h
+  exact ⟨_, hξ, fun u hu ↦
+    (lastTree_push (J.prev.mem_iff.mp (hG.subset hu)) J.last_mem hent).trans eq⟩
 
 /-- Marked regions use the same comparison with a tag. The intrinsic
 word estimate comes from the family of guides on the tree. -/
@@ -91,28 +65,14 @@ theorem tree {C : Plan M.carrier true} {J : C.Iter f (insert j j)}
       CaptureBranch.AllLists M.carrier (M.extend _ hG).carrier (aleph1In M.carrier) S
         (tests (M.extend _ hG).carrier X S) (val G U)) :
     LocalEstimate J X := by
-  intro G hG m hm c hc Y H ha E he s hs
-  have hx := base.mem_X
-  have hT := tuples_mem _ hx _ (trans omega_mem hm)
+  refine LocalEstimate.of_guides base.mem_X fun G hG ↦ ⟨_, _, link.dense hG, fun k hk ↦ ?_⟩
   have hv : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  obtain ⟨P, hp, hp'⟩ := pull_names hG (link.dense hG) (sub_succ _) hx hm ha.mem he
-  obtain ⟨L, hl, hh⟩ := (link.system hG).words (panel _ hG) hp hv (base.lift hv)
-    (sections _ hG) hm (lists _ hG) hc ha
-  refine ⟨L, hl, fun t ht D hd hfin F hf ↦ ?_⟩
-  obtain ⟨k, hk, hsk⟩ := hs.value J.last_mem (ZFSet.mem_irrefl _)
-  have ht' : t ∈ tuples (M.extend _ hG).carrier X m := by
-    rw [tuples_ext hv hx hm]
-    exact ht
-  obtain ⟨p, hp, hpm, h⟩ := hh _ hk _ ht' D hfin
-  obtain ⟨ξ, hξ, eq⟩ := link.table.tag hG hk hp hpm
-  have h₀ := J.prev.mem_iff.mp J.prev.poset.one_mem_P
+  refine ⟨_, GuideEstimate.tree (link.system hG) hv (base.lift hv) (sections _ hG)
+    (panel _ hG) (lists _ hG) hk, fun p hp hs ↦ ?_⟩
+  obtain ⟨ξ, hξ, eq⟩ := link.table.tag hG hk hp hs
   have hent := (mem_entries (V := M.carrier) (wide := true)).mpr ⟨hk, hξ⟩
-  refine matching hG (link.dense hG) hx hm ht ha.mem hd he hf hk hsk hξ
-    ((CaptureBranch.last_push h₀ J.last_mem hent).trans eq) hp' ?_
-  intro K hK hpK a ha' had hat
-  have h' := h _ hK hpK _ ha' had hat
-  rw [hp' _ ha'] at h'
-  exact (link.value_iff hG hs.fn hk hsk hT ht (he.borel _ ha').toCode).mp h'
+  exact ⟨_, hξ, fun u hu ↦
+    (CaptureBranch.last_push (J.prev.mem_iff.mp (hG.subset hu)) J.last_mem hent).trans eq⟩
 
 /-- The estimate for a scheduled fan step. -/
 theorem successor {C : Plan M.carrier} {R : Requirement.{u}}

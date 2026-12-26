@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CaptureGlobal.Localizes
 public import TopologyByExample.Forcing.CaptureGlobal.Eventual
+public import TopologyByExample.Forcing.CaptureLists.Interpret
 
 /-!
 # Ground lists at a single tuple
@@ -43,19 +44,11 @@ theorem CaptureLists.Names.word_at {P : ForcingPoset M.carrier} (he : Names P X 
     (ht : t ∈ tuples M.carrier X m) (hg : IsGeneric P G) :
     ∃ F ∈ (M.extend _ hg).carrier, ZFSet.IsFunc ZFSet.omega Y F ∧ F ⊆ H ∧
       ∀ a ∈ H, Happens (apply E a) G t → a ∈ F := by
-  let V := (M.extend _ hg).carrier
-  have hv : M.carrier ⊆ V := subset_genericExtension _ hg.one_mem
-  have htv := hv (trans (tuples_mem _ hx _ (trans omega_mem hm)) ht)
-  have hev := hv he.mem
-  have hgv : genericSet P G ∈ V := genericSet_mem_genericExtension P hg.toIsFilter
-  have hd : Definable1 V (fun a ↦ Happens (apply E a) G t) := by
-    have h : Definable1 V (fun a ↦ ∃ p ∈ genericSet P G, At (apply E a) p t) := by
-      zfdef [def_at, def_app, app_mem]
-    exact h.of_iff fun _ _ ↦ by simp only [mem_genericSet hg.subset, Happens]
-  refine ⟨_, sep_mem_of_definable hd (hv ha.mem), ⟨fun _ h ↦ ha.sub (ZFSet.mem_sep.mp h).1,
-    ?_⟩, ZFSet.sep_subset, fun _ h h' ↦ ZFSet.mem_sep.mpr ⟨h, h'⟩⟩
-  intro j hj
-  exact (existsUnique_congr fun _ ↦ ZFSet.mem_sep).mpr (he.reads _ hg _ ht _ hj)
+  have hv : M.carrier ⊆ (M.extend _ hg).carrier := subset_genericExtension _ hg.one_mem
+  obtain ⟨F, hf, hh⟩ := he.words hx hm ha hg
+  have ht' : t ∈ tuples (M.extend _ hg).carrier X m := by rwa [tuples_ext hv hx hm]
+  exact ⟨_, apply_mem hf.mem (hv (trans (tuples_mem _ hx _ (trans omega_mem hm)) ht)),
+    hf.value (hv ha.values) ht', hf.allowed _ ht', fun _ ha ↦ (hh _ ha _ ht).mp⟩
 
 namespace CaptureWords
 
