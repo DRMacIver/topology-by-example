@@ -16,7 +16,7 @@ import TopologyByExample.Theorems.TinyBundle023
 # Removing a finite set from a sequentially discrete compact space
 
 An infinite sequentially discrete compact space has a chain of closed infinite
-sets with finite intersection. Remove this intersection, giving the remainder
+sets whose total intersection is finite. Remove it, giving the remainder
 the topology in which every nonempty open set comes from an open neighbourhood
 of the removed set. The remaining parts of the chain are compact, and witness
 failure of well-filteredness.
@@ -244,8 +244,8 @@ public theorem containsBetaNat [T1Space X] (he : E.Finite)
     (continuous_collapse (f (pure 0))) ?_⟩⟩
   simpa only [Function.comp_def, collapse_val] using hg
 
-/-- Puncturing at a finite intersection of a chain produces a failure of
-well-filteredness. -/
+/-- Delete the total intersection of a chain of infinite closed sets chosen
+so that this intersection is finite. The resulting space fails well-filteredness. -/
 public theorem exists_not_wellFiltered [Infinite X] [CompactSpace X] [SequentiallyDiscreteSpace X] :
     ∃ E : Set X, E.Finite ∧ ¬ WellFilteredSpace (Puncture E) := by
   obtain ⟨C, hn, hc, hk, he⟩ := exists_chain (X := X)

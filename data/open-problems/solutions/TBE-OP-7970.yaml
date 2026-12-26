@@ -28,8 +28,9 @@ awards:
     points: 5
     notes: >-
       TBE-OP-8039 allows failure of KC in place of failure of coherence. KC implies
-      well-filteredness. From a sequentially discrete space failing KC take an infinite
-      compact subspace. Delete a finite intersection of a chain of infinite closed sets and
-      retain the open neighbourhoods of the deleted set. This gives a continuous image which
-      is hereditarily separable and sequentially discrete but fails well-filteredness.
-      Existence remains open as TBE-OP-7821.
+      well-filteredness. From a hereditarily separable sequentially discrete space failing
+      KC take an infinite compact subspace. Choose a chain of infinite closed sets whose
+      total intersection E is finite. Delete E and retain the open neighbourhoods of the
+      deleted set. This gives a continuous image which is hereditarily separable and
+      sequentially discrete but fails well-filteredness. Existence remains open as
+      TBE-OP-7821.

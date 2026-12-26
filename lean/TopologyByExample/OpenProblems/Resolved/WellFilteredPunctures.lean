@@ -18,9 +18,9 @@ import TopologyByExample.Spaces.FinitePuncture
 /-!
 # Sequentially discrete spaces failing well-filteredness
 
-Pass to an infinite compact subspace and remove the finite intersection of a
-chain of infinite closed sets. This produces witnesses failing well-filteredness
-with several possible extra requirements.
+In an infinite compact subspace choose a chain of infinite closed sets whose
+total intersection is finite. Removing that intersection gives witnesses
+failing well-filteredness with several possible extra requirements.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
