@@ -1,0 +1,228 @@
+/-
+Copyright (c) 2026 Evgenii Pavlov. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Evgenii Pavlov
+-/
+module
+
+public import TopologyByExample.OpenProblems.Resolved.ContactBase
+import TopologyByExample.Theorems.SparseTwin006
+
+/-!
+# Recognising a group action by its isolated ultrafilters
+
+In the thin refinement every member of any convergent free ultrafilter belongs
+to a selected ultrafilter. Hence a homeomorphism takes an isolated selected
+ultrafilter to another one, provided the selected ultrafilters all converge.
+
+The fixed-ultrafilter theorem then gives agreement with a group element on a
+set in the distinguished ultrafilter. Agreement is closed even in the original
+topology. Thus agreement with some group element has nonempty interior, and the
+large intersections of closures force uniqueness.
+
+This file was written by Codex (OpenAI's GPT-6 model) working under the direction
+of Evgenii Pavlov.
+-/
+
+open Set Filter Topology
+open TopologyByExample.Spaces
+
+namespace TopologyByExample.OpenProblems.Resolved.ContactRigid
+
+variable {X G : Type} [Group G] [MulAction G X]
+
+private theorem fixed [Countable X] [Nonempty X] {p : Ultrafilter X} {f : X → X}
+    (h : p.map f = p) : {x | f x = x} ∈ p := by
+  obtain ⟨e, he⟩ := Countable.exists_injective_nat X
+  let m := e ∘ f ∘ Function.invFun e
+  have hm : m ∘ e = e ∘ f := by ext x; simp [m, Function.leftInverse_invFun he x]
+  have heq : (p.map e).map m = p.map e := by
+    rw [Ultrafilter.map_map, hm, ← Ultrafilter.map_map, h]
+  have hfix := Ultrafilter.mem_map.mp (KatetovUltrafilter.fixed_mem heq)
+  refine mem_of_superset hfix fun x hx ↦ he ?_
+  exact ((congrFun hm x).symm.trans hx)
+
+variable [TopologicalSpace X] {F : Set (Ultrafilter X)}
+
+private theorem meets {q : Ultrafilter X} (hq : (q : Filter X) ≤ cofinite)
+    {x : X} (hl : (q : Filter X) ≤ @nhds X (ThinTopology.topology F) x)
+    {B : Set X} (hb : B ∈ q) : ∃ r ∈ F, B ∈ r := by
+  by_contra! hn
+  let U := insert x Bᶜ
+  have hu : ThinTopology.Large F U := fun r hr ↦
+    mem_of_superset (Ultrafilter.compl_mem_iff_notMem.mpr (hn r hr)) (subset_insert _ _)
+  have ho : @IsOpen X (ThinTopology.topology F) U :=
+    (ThinTopology.isOpen_iff F).mpr fun y hy ↦
+      ⟨univ, U, isOpen_univ, mem_univ y, hu, hy, inter_subset_right⟩
+  have hm : U ∈ q := hl (by
+    let := ThinTopology.topology F
+    exact ho.mem_nhds (mem_insert _ _))
+  have hn' : ({x} : Set X)ᶜ ∈ q := hq (finite_singleton x).compl_mem_cofinite
+  obtain ⟨z, hz, hnz, hzm⟩ := Ultrafilter.nonempty_of_mem
+    (inter_mem hb (inter_mem hn' hm))
+  exact hzm.elim (fun e ↦ hnz e) (fun h ↦ h hz)
+
+private theorem isolated_image (free : ThinTopology.Free F)
+    (lim : ∀ q ∈ F, ∃ x, (q : Filter X) ≤ 𝓝 x)
+    {p : Ultrafilter X} (hp : p ∈ F) {A : Set X}
+    (ha : A ∈ p) (iso : ∀ q ∈ F, A ∈ q → q = p)
+    (e : @Homeomorph X X (ThinTopology.topology F) (ThinTopology.topology F)) :
+    p.map e ∈ F ∧ ∀ q ∈ F, e '' A ∈ q → q = p.map e := by
+  let j := @Homeomorph.toEquiv X X (ThinTopology.topology F) (ThinTopology.topology F) e
+  have hc : @Continuous X X (ThinTopology.topology F) (ThinTopology.topology F) e :=
+    @Homeomorph.continuous_toFun X X (ThinTopology.topology F) (ThinTopology.topology F) e
+  have hc' : @Continuous X X (ThinTopology.topology F) (ThinTopology.topology F) j.symm :=
+    @Homeomorph.continuous_invFun X X (ThinTopology.topology F) (ThinTopology.topology F) e
+  have key (q : Ultrafilter X) (hq : q ∈ F) (hb : e '' A ∈ q) : q = p.map e := by
+    have hf : (q.map j.symm : Filter X) ≤ cofinite :=
+      j.symm.injective.tendsto_cofinite.mono_left (free _ hq)
+    obtain ⟨y, hy⟩ := lim _ hq
+    have hl : (q.map j.symm : Filter X) ≤
+        @nhds X (ThinTopology.topology F) (j.symm y) :=
+      Tendsto.mono_left
+        (@Continuous.tendsto X X (ThinTopology.topology F) (ThinTopology.topology F) _ hc' y)
+        (ThinTopology.le_nhds F hq hy)
+    have ha' : A ∈ q.map j.symm := by
+      apply Ultrafilter.mem_map.mpr
+      refine mem_of_superset hb ?_
+      rintro _ ⟨a, ha, rfl⟩
+      exact (show j.symm (j a) ∈ A by simpa)
+    have he : q.map j.symm = p := by
+      apply Eq.symm
+      apply Ultrafilter.eq_of_le
+      intro S hs
+      obtain ⟨r, hr, har⟩ := meets hf hl (inter_mem ha' hs)
+      have h := iso r hr (mem_of_superset har inter_subset_left)
+      rw [← h]
+      exact mem_of_superset har inter_subset_right
+    rw [← he, Ultrafilter.map_map]
+    change q = q.map (j ∘ j.symm)
+    simp [Function.comp_def]
+  obtain ⟨x, hx⟩ := lim _ hp
+  have hf : (p.map e : Filter X) ≤ cofinite :=
+    j.injective.tendsto_cofinite.mono_left (free _ hp)
+  have hl : (p.map e : Filter X) ≤ @nhds X (ThinTopology.topology F) (e x) :=
+    (@Continuous.tendsto X X (ThinTopology.topology F) (ThinTopology.topology F) _ hc x).mono_left
+        (ThinTopology.le_nhds F hp hx)
+  have hb : e '' A ∈ p.map e := Ultrafilter.mem_map.mpr
+    (mem_of_superset ha (subset_preimage_image e A))
+  obtain ⟨r, hr, hrb⟩ := meets hf hl hb
+  exact ⟨key r hr hrb ▸ hr, key⟩
+
+/-- The agreement set is closed already in the original topology. -/
+private theorem closed_agreement [T2Space X] (hits : ThinTopology.Hits F)
+    {f g : X → X}
+    (hc : @Continuous X X (ThinTopology.topology F) (ThinTopology.topology F) f)
+    (hg : Continuous g) : IsClosed {x | f x = g x} := by
+  rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]
+  intro x hx
+  obtain ⟨U, V, hu, hv, hxu, hxv, hd⟩ := t2_separation (show f x ≠ g x from hx)
+  have ho := continuous_def.mp hc U (ThinTopology.isOpen F hu)
+  obtain ⟨W, S, hw, hxw, hs, _, hsub⟩ := (ThinTopology.isOpen_iff F).mp ho x hxu
+  refine ⟨W ∩ g ⁻¹' V, ?_, hw.inter (hv.preimage hg), hxw, hxv⟩
+  rintro y ⟨hy, hyv⟩ (he : f y = g y)
+  have hcl : y ∈ @closure X (ThinTopology.topology F) (W ∩ S) := by
+    rw [ThinTopology.closure_eq F hits hw hs]
+    exact subset_closure hy
+  have hfy : f y ∈ V := he.symm ▸ (show g y ∈ V from hyv)
+  obtain ⟨z, hz, hzs⟩ := (@mem_closure_iff X (ThinTopology.topology F) _ _).mp
+    hcl _ (continuous_def.mp hc V (ThinTopology.isOpen F hv)) hfy
+  exact Set.disjoint_left.mp hd (hsub hzs) hz
+
+/-- The double closures still meet after the refinement. -/
+public theorem connected_refinement (h : Contact X) (hits : ThinTopology.Hits F) :
+    @PreconnectedSpace X (ThinTopology.topology F) := by
+  rw [@preconnectedSpace_iff_univ X (ThinTopology.topology F)]
+  rintro U V hu hv hc ⟨x, _, hx⟩ ⟨y, _, hy⟩
+  have k := (ThinTopology.touch_iff F hits x y).mp
+    (fun A B ha hb hxa hyb ↦ (h A B ha hb ⟨x, hxa⟩ ⟨y, hyb⟩).nonempty)
+  obtain ⟨z, hz, hw⟩ := k U V hu hv hx hy
+  let := ThinTopology.topology F
+  rcases hc (mem_univ z) with hzu | hzv
+  · obtain ⟨a, ha⟩ := mem_closure_iff.mp hw U hu hzu
+    exact ⟨a, mem_univ _, ha⟩
+  · obtain ⟨a, h1, h2⟩ := mem_closure_iff.mp hz V hv hzv
+    exact ⟨a, mem_univ _, h2, h1⟩
+
+
+private def shiftHomeo (a : G)
+    (hc : ∀ g : G, Continuous (fun x : X ↦ g • x)) : X ≃ₜ X where
+  toFun x := a • x
+  invFun x := a⁻¹ • x
+  left_inv := inv_smul_smul a
+  right_inv := smul_inv_smul a
+  continuous_toFun := hc a
+  continuous_invFun := hc a⁻¹
+
+/-- Each homeomorphism of the thin refinement comes from the action. An isolated
+selected ultrafilter is recognisable from the topology, and agreement on an open
+piece determines the group element. -/
+public theorem rigidity [Countable X] [Nonempty X] [T2Space X]
+    (contact : Contact X)
+    (fin : ∀ g : G, g ≠ 1 → {x : X | g • x = x}.Finite)
+    (hc : ∀ g : G, Continuous (fun x : X ↦ g • x))
+    (free : ThinTopology.Free F) (hits : ThinTopology.Hits F)
+    (lim : ∀ q ∈ F, ∃ x, (q : Filter X) ≤ 𝓝 x)
+    (stable : ∀ g : G, ∀ q ∈ F, q.map (fun x ↦ g • x) ∈ F)
+    {x₀ : X} (reach : ∀ x : X, ∃ a : G, a • x₀ = x)
+    {p : Ultrafilter X} (hp : p ∈ F) (conv : (p : Filter X) ≤ 𝓝 x₀)
+    (cat : ∀ S ∈ p, IsClosed S → (interior S).Nonempty)
+    {A : Set X} (ha : A ∈ p) (iso : ∀ q ∈ F, A ∈ q → q = p)
+    (orbit : ∀ q ∈ F, ∀ B ∈ q, (∀ r ∈ F, B ∈ r → r = q) →
+      ∃ g : G, q = p.map (fun x ↦ g • x))
+    (e : @Homeomorph X X (ThinTopology.topology F) (ThinTopology.topology F)) :
+    ∃ g : G, ∀ x, e x = g • x := by
+  let E (g : G) := {x : X | e x = g • x}
+  have closed (g : G) : IsClosed (E g) :=
+    closed_agreement hits (@Homeomorph.continuous_toFun X X
+      (ThinTopology.topology F) (ThinTopology.topology F) e) (hc g)
+  have local_agree (x : X) : ∃ g : G, x ∈ E g ∧ (interior (E g)).Nonempty := by
+    obtain ⟨a, rfl⟩ := reach x
+    let d := @shiftHomeo X G _ _ (ThinTopology.topology F) a
+      (fun g ↦ ThinTopology.continuous F (hc g) (stable g))
+    let k := @Homeomorph.trans X X X (ThinTopology.topology F)
+      (ThinTopology.topology F) (ThinTopology.topology F) d e
+    obtain ⟨hk, hi⟩ := isolated_image free lim hp ha iso k
+    obtain ⟨b, hb⟩ := orbit _ hk (k '' A)
+      (Ultrafilter.mem_map.mpr (mem_of_superset ha (subset_preimage_image k A))) hi
+    let g := b * a⁻¹
+    let W := (fun y : X ↦ a • y) ⁻¹' E g
+    have hw : IsClosed W := (closed g).preimage (hc a)
+    have fixp : p.map (fun y : X ↦ b⁻¹ • k y) = p := by
+      change p.map ((fun z ↦ b⁻¹ • z) ∘ k) = p
+      rw [← Ultrafilter.map_map, hb, Ultrafilter.map_map]
+      simp [Function.comp_def]
+    have hpw : W ∈ p := by
+      refine mem_of_superset (fixed fixp) fun y hy ↦ ?_
+      change e (a • y) = (b * a⁻¹) • a • y
+      rw [mul_smul, inv_smul_smul]
+      have h := congrArg (fun z : X ↦ b • z) (show b⁻¹ • k y = y from hy)
+      change k y = b • y
+      simpa only [smul_inv_smul] using h
+    have hx : x₀ ∈ W := by
+      by_contra h
+      exact Filter.compl_notMem hpw (conv (hw.compl_mem_nhds h))
+    obtain ⟨y, hy⟩ := cat W hpw hw
+    refine ⟨g, hx, a • y, mem_interior_iff_mem_nhds.mpr ?_⟩
+    have h : a⁻¹ • a • y ∈ interior W := by simpa
+    refine mem_of_superset ((hc a⁻¹).continuousAt (isOpen_interior.mem_nhds h)) ?_
+    intro z hz
+    have hz' : a⁻¹ • z ∈ W := interior_subset (show a⁻¹ • z ∈ interior W from hz)
+    change a • a⁻¹ • z ∈ E g at hz'
+    simpa using hz'
+  obtain ⟨g, _, hg⟩ := local_agree x₀
+  refine ⟨g, fun x ↦ ?_⟩
+  obtain ⟨b, hx, hb⟩ := local_agree x
+  have hbg : b = g := by
+    by_contra h
+    have hf := fin (g⁻¹ * b) (fun he ↦ h (inv_mul_eq_one.mp he).symm)
+    apply contact _ _ isOpen_interior isOpen_interior hb hg
+    apply hf.subset
+    rintro y ⟨hy, hz⟩
+    have h1 : e y = b • y := closure_minimal interior_subset (closed b) hy
+    have h2 : e y = g • y := closure_minimal interior_subset (closed g) hz
+    change (g⁻¹ * b) • y = y
+    rw [mul_smul, ← h1, h2, inv_smul_smul]
+  exact hbg ▸ (show e x = b • x from hx)
+
+end TopologyByExample.OpenProblems.Resolved.ContactRigid
