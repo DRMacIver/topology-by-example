@@ -1,5 +1,5 @@
 ---
-name: 'A $G_\delta$ diagonal and the absence of nontrivial convergent sequences'
+name: 'Spaces with a $G_\delta$ diagonal and no nontrivial convergent sequence are anticompact'
 kind: implication
 hypotheses: [gdelta-diagonal, ~has-nontrivial-convergent-sequence]
 conclusion: anticompact
@@ -16,5 +16,6 @@ is [anticompact](../properties/anticompact.md).
 
 Each compact subspace is
 [sequentially compact](compact-subspace-diagonal-sequences.md).
-An infinite one would contain a sequence of distinct points, and any
-convergent subsequence would contradict the hypothesis. $\blacksquare$
+An infinite one would contain a sequence of distinct points. Some
+subsequence would converge, giving a nontrivial convergent sequence in the
+whole space, a contradiction. $\blacksquare$

@@ -1,5 +1,5 @@
 ---
-name: 'Compact sets in $k_1$-Hausdorff spaces with $G_\delta$ points'
+name: '$k_1$-Hausdorff spaces with $G_\delta$ points and no nontrivial convergent sequence are anticompact'
 kind: implication
 hypotheses: [k1-hausdorff, gdelta-points, ~has-nontrivial-convergent-sequence]
 conclusion: anticompact
@@ -15,10 +15,13 @@ is [anticompact](../properties/anticompact.md).
 
 ## Proof
 
-Let $K$ be a compact subspace. Being compact Hausdorff, $K$ is regular.
-Each singleton in $K$ is still a $G_\delta$. Thus $K$ is
+Let $K$ be a compact subspace. It is compact and Hausdorff, hence regular
+and [countably compact](compact-implies-countably-compact.md), and each of
+its points is a $G_\delta$ in $K$. Thus $K$ is
 [first countable](countably-compact-regular-gdelta-points-implies-first-countable.md).
-If $K$ were infinite, choose a sequence of distinct points in $K$.
-Compactness gives a cluster point and a decreasing countable neighbourhood
-base there gives a subsequence converging to it, a contradiction.
-$\blacksquare$
+A nontrivial convergent sequence in $K$ would be one in the whole space, so
+$K$ has none. Hence $K$ is
+[anticompact](first-countable-not-has-nontrivial-convergent-sequence-implies-anticompact.md),
+and being compact it is finite. $\blacksquare$
+
+Conversely, [anticompact spaces with $G_\delta$ points are $k_1$-Hausdorff](anticompact-gdelta-points-implies-k1-hausdorff.md).

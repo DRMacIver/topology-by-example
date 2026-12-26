@@ -1,5 +1,5 @@
 ---
-name: 'Anticompactness at cardinality $\aleph_1$'
+name: 'Spaces of cardinality $\aleph_1$ without nontrivial convergent sequences are anticompact'
 kind: implication
 hypotheses: [cardinality-aleph-one, ~has-nontrivial-convergent-sequence]
 conclusion: anticompact
@@ -14,28 +14,12 @@ is [anticompact](../properties/anticompact.md).
 
 ## Proof
 
-Suppose $K$ is an infinite compact subspace. Given an infinite subset
-$A$ of $K$ and a point $p\in K$, some neighbourhood of $p$ misses
-infinitely many points of $A$. Otherwise every sequence of distinct
-points in $A$ would converge to $p$. Iterating, we can thin $A$ to an
-infinite subset whose closure in $K$ misses any prescribed finite set.
-
-A decreasing sequence of infinite closed subsets of $K$ has infinite
-intersection. Indeed, take a fresh point from each set in turn. If the
-intersection were finite we could thin these points to an infinite set
-whose closure misses it. This closure still meets every set in the
-sequence, contradicting compactness.
-
-Also, every infinite closed $F\subseteq K$ contains two disjoint infinite
-closed sets. Otherwise any two infinite closed subsets of $F$ would have
-infinite intersection, since a finite intersection could be avoided by
-thinning the first. By induction these sets would have the finite
-intersection property and hence a common point. Thinning $F$ to avoid
-that point gives a contradiction.
-
-Starting with $K$, split at each successor stage into two disjoint
-infinite closed subsets. At each countable limit stage take intersections
-along the branches, which remain infinite by the decreasing sequence
-argument. Compactness gives a point on each branch of length $\omega_1$.
-Distinct branches give distinct points, so $K$ has at least $2^{\aleph_1}$
-points, a contradiction. $\blacksquare$
+Let $K$ be a compact subspace. It has at most $\aleph_1$ points, so it is
+either countable or of cardinality $\aleph_1$. In both cases it is
+sequentially compact, since
+[countable compact spaces are sequentially compact](compact-countable-implies-sequentially-compact.md)
+and so are
+[compact spaces of size $\aleph_1$](compact-aleph-one-sequentially-compact.md).
+If $K$ were infinite, it would contain a sequence of distinct points. A
+convergent subsequence would be a nontrivial convergent sequence in the
+whole space, a contradiction. $\blacksquare$

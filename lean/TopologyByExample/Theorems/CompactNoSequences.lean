@@ -40,8 +40,8 @@ public theorem anticompact_of_compact_seqCompact_of_no_sequence
   exact hn ⟨⟨Subtype.val ∘ f, p.val, Subtype.val_injective.comp hi,
     (continuous_subtypeVal.tendsto p).comp ht⟩⟩
 
-/-- In a k₁-Hausdorff space with Gδ points, every infinite compact set
-contains an injective convergent sequence. -/
+/-- A k₁-Hausdorff space with Gδ points and no injective convergent sequence
+is anticompact. -/
 public theorem anticompact_of_k1Hausdorff_of_gdeltaPoints_of_no_sequence
     [CompactTests.KOneHausdorff X] (hp : ∀ x : X, IsGδ ({x} : Set X))
     (hn : ¬ HasNontrivialConvergentSequence X) : AnticompactSpace X := by
