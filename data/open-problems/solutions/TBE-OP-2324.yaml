@@ -14,3 +14,6 @@ notes: >-
   space countable pseudocharacter, contradicting his theorem. The new
   declaration applies his result to the formulation in V. V. Tkachuk,
   A Cp-Theory Problem Book, vol. 4, Problem 4.7.10, p. 664.
+  Webster's catalogue note for TBE-OP-0831 (2026-12-11) already stated
+  that the space there is nonseparable; the Lean proof of this
+  formulation is what is added here.
