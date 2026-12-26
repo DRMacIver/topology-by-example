@@ -102,6 +102,16 @@ adjoins a point to the product of a nonseparable space with the cofinite
 naturals. The new point has uncountable tightness, and the construction
 preserves compactness, T₁ and the Gδ property.
 
+### Towers of clopen sets
+
+`Theorems.ClopenAvoidance` uses CH to build ω₁-sequences of clopen sets,
+decreasing modulo finitely many coordinates, which avoid each countable subset
+of a nonseparable zero-dimensional hereditarily Lindelöf space.
+`Spaces.ClopenTowerPoint` uses such a tower to attach a point of uncountable
+tightness to countably many copies of a compact space. The result is σ-compact
+and perfectly normal. `OpenProblems.Resolved.CountableAvoidance` applies this
+to the Suslin double arrow for TBE-OP-8609.
+
 ### Scott spaces of trees
 
 * `Spaces.SupportScottTree` defines labels and nested supports.
@@ -127,6 +137,16 @@ preserves compactness, T₁ and the Gδ property.
   that closed subspaces inherit the Scott topology of a dcpo.
   `OpenProblems.Resolved.FirstScottEquivalence` uses both results to show
   that TBE-OP-6121 and TBE-OP-6120 are equivalent.
+
+### Finite approximation in Scott spaces
+
+`Theorems.CompactBlockers` proves that a family of closed sets has a finite
+transversal inside a compact set of cardinality less than the continuum, provided
+every sequence from the family has a point of that compact set in infinitely many
+terms.
+`Theorems.SmallScott` applies it to principal lower sets, proving sobriety
+for locally compact Scott dcpos of this size and more generally for
+Scott dcpos with neighbourhood bases of upward closures of such compact sets.
 
 ### Compact tests and homeomorphism actions
 
@@ -1379,6 +1399,8 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
 - `TopologyByExample/Theorems/CountableKernels.lean` constructs closed discrete kernels in countable submetacompact T₀ spaces.
 - `TopologyByExample/Theorems/NormalLocalBase.lean` gives principal neighbourhoods and countable local bases under complete normality.
 - `TopologyByExample/Theorems/CountableCompactScattered.lean` proves scatteredness for countable totally disconnected spaces with compact neighbourhoods.
+- `TopologyByExample/Theorems/PointFiniteClopens.lean` proves that a compact space is scattered if a point-finite family of clopen sets separates its points.
+- `TopologyByExample/Theorems/WedgeSequences.lean` transfers nontrivial convergent sequences from a summand to a wedge sum.
 - `TopologyByExample/Theorems/LocalExtremal.lean` and `PseudoExtremal.lean` give two criteria for local connectedness of extremally disconnected spaces.
 - `TopologyByExample/Spaces/KhalimskyLine.lean`: the Khalimsky (digital) line.
 - `TopologyByExample/Spaces/LongRay.lean`, `TopologyByExample/Spaces/LongLine.lean`: the long ray,
@@ -3051,9 +3073,8 @@ and `ClosedPPointCopies.lean` construct a closed copy of the remainder making
 any prescribed point a P-point under CH. Its actual carrier is the closure of
 one point from each separated clopen piece, with the selected points removed.
 
-`Theorems/ClopenAvoidance.lean`, `AvoidingFibreRecursion.lean` and
-`ThinFibreSurjection.lean` construct a surjection to the closed ordinal square
-with nowhere dense corner fibre. `WeightConstructions.lean`,
+`Theorems/LeafBundle033.lean` constructs a surjection to the closed ordinal square
+with nowhere dense corner fibre, by clopen avoidance and a recursion on fibres. `WeightConstructions.lean`,
 `OrdinalSquareCorner.lean` and `PSets.lean` establish its hypotheses.
 `ClosedSetCollapse.lean`, `CollapseClopens.lean`, `CollapseParovicenko.lean`
 and `CollapseOnePoint.lean` identify the actual one-point model with the
@@ -4049,6 +4070,7 @@ construction or its results.
 - `Spaces/LuzinLadders`: ladders on a Luzin set.
 - `Spaces/MadCofinite`: a maximal almost disjoint family with cofinite neighbourhoods.
 - `Spaces/MengerFilterBernsteinExtensions`: Bernstein extensions of a Menger filter with isolated points.
+- `Spaces/MichaelTail`: under CH, an uncountable set of reals containing the rationals in which covers of the finite sets of rationals cover all finite sets off a countable set.
 - `Spaces/OpcArensSpace`: one-point compactification of Arens space.
 - `Spaces/OverlappingSequences`: overlapping convergent sequences.
 - `Spaces/PairedMooreCategory`: convergence and category in the paired Moore space.
@@ -4058,6 +4080,7 @@ construction or its results.
 - `Spaces/PrefixTreeEnd`: a new limit of sequences in the space of binary words.
 - `Spaces/RigidLineRows`: two isolated sequences at every point of a Noetherian space.
 - `Spaces/RigidLineSpace`: a Noetherian T₁ space whose nonconstant retractions are the identity.
+- `Spaces/SequenceFreeResolution`: replacing the points of a first-countable compact space by copies of a compact space without convergent sequences.
 - `Spaces/SharedRay`: two arcs sharing a ray.
 - `Spaces/SpikedHurewiczSet`: Menger sets with countably many points added off a line.
 - `Spaces/SumLuzin`: a Luzin set with prescribed sums.
