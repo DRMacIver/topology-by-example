@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Axioms.Independence.NSVTower
 public import TopologyByExample.Forcing.Examples.SuslinNSVModel
+public import TopologyByExample.Forcing.PreorderFilters
 public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import Mathlib.Tactic.TypeStar
@@ -196,134 +197,16 @@ theorem martinAxiomSigmaCentredIn_univ_iff :
   · intro hMA κ hκ
     rw [martinsAxiomSigmaCentred_iff_cofinal]
     intro P _ hPne hPsc D hD hDκ
-    obtain ⟨p₀⟩ := hPne
-    by_cases hDempty : D = ∅
-    · refine ⟨{q | q ≤ p₀}, ⟨⟨p₀, le_rfl⟩, fun a ha b hb => ⟨p₀, le_rfl, ha, hb⟩,
-        fun a b hba ha => hba.trans ha⟩, fun d hd => (hDempty ▸ hd).elim⟩
-    · let D' : Set (Set (WithBot P)) := (fun d : Set P => ((↑) : P → WithBot P) '' d) '' D
-      have hD'cof : ∀ d' ∈ D', IsCofinal d' := by
-        rintro _ ⟨d, hdD, rfl⟩ x
-        cases x with
-        | bot =>
-          obtain ⟨q, hqd, _⟩ := hD d hdD p₀
-          exact ⟨(q : WithBot P), ⟨q, hqd, rfl⟩, bot_le⟩
-        | coe a =>
-          obtain ⟨q, hqd, haq⟩ := hD d hdD a
-          exact ⟨(q : WithBot P), ⟨q, hqd, rfl⟩, WithBot.coe_le_coe.mpr haq⟩
-      have hD'lt : #D' < Cardinal.continuum.{0} :=
-        (Cardinal.mk_image_le.trans hDκ).trans_lt hκ
-      have hSC : IsSigmaCentredIn (Set.univ : Set ZFSet.{0}) (univPosetOfPreorder (WithBot P)) :=
-        isSigmaCentredIn_univPosetOfPreorder (isSigmaCentred_withBot hPsc)
-      have hNoInj : ¬ HasInjectionIn (Set.univ : Set ZFSet.{0})
-          (TransitiveModel.powersetIn (Set.univ : Set ZFSet.{0}) ZFSet.omega) (codeFamily D') := by
-        rw [hasInjectionIn_univ_iff, powersetIn_univ, card_powerset_omega, not_le]
-        exact (card_codeFamily_le D').trans_lt hD'lt
-      have hDense : ∀ X ∈ codeFamily D', (univPosetOfPreorder (WithBot P)).IsDense X := by
-        intro X hX
-        obtain ⟨d', hd', rfl⟩ := mem_codeFamily.mp hX
-        exact isDense_codeSet (hD'cof d' hd')
-      obtain ⟨H, -, hHP, _, hup, hdir, hmeet⟩ :=
-        hMA (univPosetOfPreorder (WithBot P)) hSC (codeFamily D') (Set.mem_univ _) hNoInj hDense
-      let G : Set P := {a | preorderCode (a : WithBot P) ∈ H}
-      refine ⟨G, ⟨?_, ?_, ?_⟩, fun d hdD => ?_⟩
-      · obtain ⟨d₀, hd₀D⟩ := Set.ne_empty_iff_nonempty.mp hDempty
-        obtain ⟨x, hxH, hxd₀⟩ :=
-          hmeet _ (mem_codeFamily.mpr ⟨_, ⟨d₀, hd₀D, rfl⟩, rfl⟩)
-        obtain ⟨y, ⟨a, _, rfl⟩, rfl⟩ := mem_codeSet.mp hxd₀
-        exact ⟨a, hxH⟩
-      · intro a ha b hb
-        obtain ⟨r, hrH, hra, hrb⟩ :=
-          hdir (preorderCode (a : WithBot P)) ha (preorderCode (b : WithBot P)) hb
-        obtain ⟨z, rfl⟩ := mem_preorderConditions.mp (hHP hrH)
-        cases z with
-        | bot =>
-          have hbot := univPosetOfPreorder_le_iff.mp hra
-          exact (WithBot.not_coe_le_bot a hbot).elim
-        | coe c =>
-          exact ⟨c, hrH, WithBot.coe_le_coe.mp (univPosetOfPreorder_le_iff.mp hra),
-            WithBot.coe_le_coe.mp (univPosetOfPreorder_le_iff.mp hrb)⟩
-      · intro a b hba ha
-        exact hup _ ha _ (preorderCode_mem_preorderConditions (b : WithBot P))
-          (univPosetOfPreorder_le_iff.mpr (WithBot.coe_le_coe.mpr hba))
-      · obtain ⟨x, hxH, hxd⟩ := hmeet _ (mem_codeFamily.mpr ⟨_, ⟨d, hdD, rfl⟩, rfl⟩)
-        obtain ⟨_, ⟨a, had, rfl⟩, rfl⟩ := mem_codeSet.mp hxd
-        exact ⟨a, hxH, had⟩
+    refine exists_isGenericFilter_of_univ hD fun 𝒟 hc ↦ hMA _
+      (isSigmaCentredIn_univPosetOfPreorder (isSigmaCentred_withBot hPsc)) 𝒟 (Set.mem_univ _) ?_
+    rw [hasInjectionIn_univ_iff, powersetIn_univ, card_powerset_omega, not_le]
+    exact (hc.trans hDκ).trans_lt hκ
   · intro hMA poset hSC 𝒟 _ hNoInj hDense
     rw [hasInjectionIn_univ_iff, powersetIn_univ, card_powerset_omega, not_le] at hNoInj
-    have hPsc : IsSigmaCentred poset.Conditions :=
-      isSigmaCentred_conditions_of_isSigmaCentredIn_univ hSC
-    let e : poset.Conditions ≃ Shrink.{0} poset.Conditions := equivShrink poset.Conditions
-    let : Preorder (Shrink.{0} poset.Conditions) := Preorder.lift e.symm
-    let eIso : poset.Conditions ≃o Shrink.{0} poset.Conditions :=
-      { toEquiv := e
-        map_rel_iff' := by
-          intro a b
-          change e.symm (e a) ≤ e.symm (e b) ↔ a ≤ b
-          rw [e.symm_apply_apply, e.symm_apply_apply] }
-    let mkC (x : ZFSet.{0}) (hx : x ∈ poset.P) : poset.Conditions := ⟨x, hx⟩
-    have : Nonempty (Shrink.{0} poset.Conditions) := ⟨e (mkC poset.one poset.one_mem_P)⟩
-    have hShrinkSC : IsSigmaCentred (Shrink.{0} poset.Conditions) :=
-      isSigmaCentred_of_orderIso eIso hPsc
-    let toSet (X : ZFSet.{0}) : Set (Shrink.{0} poset.Conditions) :=
-      {x | (e.symm x).val ∈ X}
-    let D : Set (Set (Shrink.{0} poset.Conditions)) := toSet '' (𝒟 : Set ZFSet.{0})
-    have hD_cof : ∀ d ∈ D, IsCofinal d := by
-      rintro _ ⟨X, hX𝒟, rfl⟩ x
-      obtain ⟨q, hqX, hqLe⟩ := hDense X hX𝒟 (e.symm x).val (e.symm x).property
-      refine ⟨e (mkC q hqLe.mem_left), ?_, ?_⟩
-      · change (e.symm (e (mkC q hqLe.mem_left))).val ∈ X
-        rw [e.symm_apply_apply]
-        exact hqX
-      · change e.symm x ≤ e.symm (e (mkC q hqLe.mem_left))
-        rw [e.symm_apply_apply]
-        exact hqLe
-    have hD_card : #D ≤ ZFSet.card 𝒟 := by
-      have hle : Cardinal.lift.{1, 0} #D ≤ #((𝒟 : Set ZFSet.{0})) := by
-        simpa [D] using Cardinal.mk_image_le_lift (f := toSet) (s := (𝒟 : Set ZFSet.{0}))
-      have hcard : #((𝒟 : Set ZFSet.{0})) = Cardinal.lift.{1, 0} (ZFSet.card 𝒟) :=
-        ZFSet.cardinalMk_coe_sort
-      exact Cardinal.lift_le.mp (hle.trans_eq hcard)
-    have hMAκ :=
-      (martinsAxiomSigmaCentred_iff_cofinal (ZFSet.card 𝒟)).mp (hMA (ZFSet.card 𝒟) hNoInj)
-    obtain ⟨G, ⟨⟨g, hg⟩, hdir, hlow⟩, hmeet⟩ := hMAκ (Shrink.{0} poset.Conditions) hShrinkSC D
-      hD_cof hD_card
-    have hone : e (mkC poset.one poset.one_mem_P) ∈ G := by
-      have hle : e (mkC poset.one poset.one_mem_P) ≤ g := by
-        change e.symm (e (mkC poset.one poset.one_mem_P)) ≤ e.symm g
-        rw [e.symm_apply_apply]
-        exact poset.le_one (e.symm g).val (e.symm g).property
-      exact hlow hle hg
-    refine ⟨ZFSet.sep (fun x => ∃ hx : x ∈ poset.P, e (mkC x hx) ∈ G) poset.P,
-      Set.mem_univ _, ZFSet.sep_subset, ZFSet.mem_sep.mpr ⟨poset.one_mem_P, _, hone⟩, ?_, ?_, ?_⟩
-    · intro p hp q hq hpq
-      obtain ⟨-, hpP, hpG⟩ := ZFSet.mem_sep.mp hp
-      have hle : e (mkC q hq) ≤ e (mkC p hpP) := by
-        change e.symm (e (mkC q hq)) ≤ e.symm (e (mkC p hpP))
-        rw [e.symm_apply_apply, e.symm_apply_apply]
-        exact hpq
-      exact ZFSet.mem_sep.mpr ⟨hq, hq, hlow hle hpG⟩
-    · intro p hp q hq
-      obtain ⟨-, hpP, hpG⟩ := ZFSet.mem_sep.mp hp
-      obtain ⟨-, hqP, hqG⟩ := ZFSet.mem_sep.mp hq
-      obtain ⟨z, hzG, hpz, hqz⟩ := hdir _ hpG _ hqG
-      refine ⟨(e.symm z).val, ZFSet.mem_sep.mpr ⟨(e.symm z).property, (e.symm z).property, ?_⟩,
-        ?_, ?_⟩
-      · have hmk : mkC (e.symm z).val (e.symm z).property = e.symm z := rfl
-        rw [hmk, e.apply_symm_apply]
-        exact hzG
-      · have h1 : e.symm (e (mkC p hpP)) ≤ e.symm z := hpz
-        rw [e.symm_apply_apply] at h1
-        exact h1
-      · have h2 : e.symm (e (mkC q hqP)) ≤ e.symm z := hqz
-        rw [e.symm_apply_apply] at h2
-        exact h2
-    · intro X hX
-      obtain ⟨x, hxG, hxX⟩ := hmeet (toSet X) ⟨X, hX, rfl⟩
-      have hmk : mkC (e.symm x).val (e.symm x).property = e.symm x := rfl
-      refine ⟨(e.symm x).val,
-        ZFSet.mem_sep.mpr ⟨(e.symm x).property, (e.symm x).property, ?_⟩, hxX⟩
-      rw [hmk, e.apply_symm_apply]
-      exact hxG
+    obtain ⟨S, _, _, ⟨E⟩⟩ := exists_small_orderIso poset
+    exact exists_filter_univ_of_orderIso E hDense
+      ((martinsAxiomSigmaCentred_iff_cofinal _).mp (hMA _ hNoInj) S
+        (isSigmaCentred_of_orderIso E (isSigmaCentred_conditions_of_isSigmaCentredIn_univ hSC)))
 
 /-- The sentence `martinAxiomSigmaCentredSentence`, read in the universe `ZFSet.{0}`, says
 `SetTheory.MartinsAxiomSigmaCentredFull`. -/

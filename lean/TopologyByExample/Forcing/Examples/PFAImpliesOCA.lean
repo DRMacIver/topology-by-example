@@ -1137,34 +1137,38 @@ theorem oca_twoStep_named_dense_family (M : CTM.{u})
   exact ⟨ZFSet.pair p' τ', ZFSet.mem_sep.mpr ⟨hp'τ'R, p', hp'P, τ', hτ'B, rfl,
     x, hxX, hxInτ', δ, hδ1, hδγ, hp'3⟩, twoStepPoset_le_iff.mpr ⟨hp'τ'R, hpr, hp'p, hτ'Le⟩⟩
 
-/-- **`PFA` implies the full Open Coloring Axiom** inside any countable transitive model `M`.
-If `X ⊆ ω^ω` is not `σ`-`K₁`-homogeneous, the two-step proper iteration of `collapsePoset M`
-with the forced ccc poset of `collapsePoset_oca_namedForcedPosetData` adds an uncountable
-`K₀`-homogeneous subset of `X`; applying `PFAIn M` to the `ℵ₁` dense sets of
-`oca_twoStep_named_dense_family` gives one inside `M`. -/
-theorem pfaIn_implies_ocaIn (M : CTM.{u}) (hPFA : PFAIn M.carrier) :
-    OCAIn M.carrier := by
+/-- Filters for the two-step iteration give an uncountable homogeneous set. -/
+theorem exists_homogeneous_of_hasFiltersIn (M : CTM.{u}) {X B E : ZFSet.{u}} (hXM : X ∈ M.carrier)
+    (hEM : E ∈ M.carrier) (hEN : IsName (collapsePoset M.carrier).P E)
+    (Q : ForcedPosetData M (collapsePoset M.carrier))
+    (hQProps : ∀ (G : Set ZFSet.{u}) (hG : IsGeneric (collapsePoset M.carrier) G),
+        IsProperIn (M.extend (collapsePoset M.carrier) hG).carrier (Q.eval hG) ∧
+        (Q.eval hG).P ⊆ ocaFinSubsetsIn M.carrier X ∧
+        (∀ q ∈ (Q.eval hG).P, ∀ x ∈ q, ∀ y ∈ q, x ≠ y → OCAOpenPair B x y) ∧
+        (∀ q₁ ∈ (Q.eval hG).P, ∀ q₂ ∈ (Q.eval hG).P, (Q.eval hG).Le q₁ q₂ ↔ q₂ ⊆ q₁) ∧
+        (∀ γ ∈ aleph1In M.carrier, ∀ p ∈ (Q.eval hG).P,
+          ∃ q ∈ (Q.eval hG).P, (Q.eval hG).Le q p ∧
+            ∃ x ∈ q, ∀ β ∈ γ, ZFSet.pair x β ∉ val G E) ∧
+        (∀ q ∈ ocaFinSubsetsIn M.carrier X, ∀ x ∈ q,
+          ∃ δ ∈ aleph1In M.carrier, ZFSet.pair x δ ∈ val G E) ∧
+        (∀ q ∈ ocaFinSubsetsIn M.carrier X, ∀ x ∈ q, ∀ δ₁ ∈ aleph1In M.carrier,
+          ∀ δ₂ ∈ aleph1In M.carrier,
+            ZFSet.pair x δ₁ ∈ val G E → ZFSet.pair x δ₂ ∈ val G E → δ₁ = δ₂))
+    (hF : HasFiltersIn M.carrier (twoStepPoset M (collapsePoset M.carrier) Q)) :
+    ∃ HX ∈ M.carrier, HX ⊆ X ∧ ¬ IsCountableIn M.carrier HX ∧
+      ∀ x ∈ HX, ∀ y ∈ HX, x ≠ y → OCAOpenPair B x y := by
   have : TransitiveModel M.carrier := M.model
   have hTrans := TransitiveModel.trans (M := M.carrier)
   have hNe := TransitiveModel.nonempty (M := M.carrier)
-  intro X hXM hXSub B hBM _ hBSymm
-  by_cases hSig : OCASigmaK1HomIn M.carrier X B
-  · exact Or.inr hSig
-  left
   let P := collapsePoset M.carrier
   have h1M : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
-  obtain ⟨Q, E, hEM, hEN, hQProps⟩ :=
-    collapsePoset_oca_namedForcedPosetData M hXM hXSub hBM hBSymm hSig
   let R := twoStepPoset M P Q
-  have hRProp : IsProperIn M.carrier R :=
-    twoStep_isProper M P Q (isProperIn_of_isSigmaClosed P collapsePoset_isSigmaClosed)
-      fun G hG => (hQProps G hG).1
   obtain ⟨𝒟, h𝒟M, h𝒟Inj, hEIn𝒟, h𝒟Dense⟩ :=
     oca_twoStep_named_dense_family M hXM hEM hEN Q fun G hG =>
       ⟨(hQProps G hG).2.1, (hQProps G hG).2.2.2.2.1, (hQProps G hG).2.2.2.2.2.1⟩
   have hFMemCheckDef := definable3_forcesMem_check M P hXM
   have hFPairDef := definable3_forcesMem_check_pair M P hXM hEM
-  obtain ⟨H, hHM, hHSub, _, _, hHDir, hHMeets⟩ := hPFA R hRProp 𝒟 h𝒟M h𝒟Inj h𝒟Dense
+  obtain ⟨H, hHM, hHSub, _, _, hHDir, hHMeets⟩ := hF 𝒟 h𝒟M h𝒟Inj h𝒟Dense
   let HX := ZFSet.sep (fun x => ∃ pr ∈ H, ∃ p ∈ P.P, ∃ τ ∈ Q.B,
       pr = ZFSet.pair p τ ∧ x ∈ X ∧ ForcesMem P p (check P.one x) τ) X
   have hHXM : HX ∈ M.carrier := TransitiveModel.sep_mem_of_definable
@@ -1287,6 +1291,22 @@ theorem pfaIn_implies_ocaIn (M : CTM.{u}) (hPFA : PFAIn M.carrier) :
         (isName_check P.one_mem_P y) (Q.B_names τ₂ hτ₂B)).mpr ⟨p₂, hp₂G, hyF⟩
       rwa [val_check hG.one_mem] at this
     exact hOpen (val G σ) hσValP x (hSub₁ hxτ₁) y (hSub₂ hyτ₂) hxy
+
+/-- **`PFA` implies the full Open Coloring Axiom** inside any countable transitive model `M`.
+If `X ⊆ ω^ω` is not `σ`-`K₁`-homogeneous, the two-step proper iteration of `collapsePoset M`
+with the forced ccc poset of `collapsePoset_oca_namedForcedPosetData` adds an uncountable
+`K₀`-homogeneous subset of `X`; applying `PFAIn M` to the `ℵ₁` dense sets of
+`oca_twoStep_named_dense_family` gives one inside `M`. -/
+theorem pfaIn_implies_ocaIn (M : CTM.{u}) (hPFA : PFAIn M.carrier) :
+    OCAIn M.carrier := by
+  intro X hXM hXSub B hBM _ hBSymm
+  by_cases hSig : OCASigmaK1HomIn M.carrier X B
+  · exact Or.inr hSig
+  obtain ⟨Q, E, hEM, hEN, hQ⟩ :=
+    collapsePoset_oca_namedForcedPosetData M hXM hXSub hBM hBSymm hSig
+  exact Or.inl (exists_homogeneous_of_hasFiltersIn M hXM hEM hEN Q hQ (hPFA _
+    (twoStep_isProper M _ Q (isProperIn_of_isSigmaClosed _ collapsePoset_isSigmaClosed)
+      fun G hG => (hQ G hG).1)))
 
 end PFAImpliesOCA
 

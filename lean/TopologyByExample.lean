@@ -1055,6 +1055,7 @@ public import TopologyByExample.Forcing.CoherentTree.Poset
 public import TopologyByExample.Forcing.CoherentTree.ProductChain
 public import TopologyByExample.Forcing.CoherentTree.Skeleton
 public import TopologyByExample.Forcing.CoherentTree.Specialise
+public import TopologyByExample.Forcing.CoherentTree.Thin
 public import TopologyByExample.Forcing.CoherentTree.Truth
 public import TopologyByExample.Forcing.CoherentTree.Twist
 public import TopologyByExample.Forcing.Collapse.Closed
@@ -2738,6 +2739,7 @@ public import TopologyByExample.Forcing.Precaliber.SigmaCentred
 public import TopologyByExample.Forcing.Precaliber.Toolkit
 public import TopologyByExample.Forcing.Precaliber.Uniform
 public import TopologyByExample.Forcing.Precaliber.Universe
+public import TopologyByExample.Forcing.PreorderFilters
 public import TopologyByExample.Forcing.Proper.Basic
 public import TopologyByExample.Forcing.Proper.CountableCover
 public import TopologyByExample.Forcing.Proper.CountableGeneric
@@ -2838,7 +2840,6 @@ public import TopologyByExample.Forcing.ProperTreeAxiom.Model
 public import TopologyByExample.Forcing.ProperTreeAxiom.NamedKeeping
 public import TopologyByExample.Forcing.ProperTreeAxiom.NamedPoset
 public import TopologyByExample.Forcing.ProperTreeAxiom.Names
-public import TopologyByExample.Forcing.ProperTreeAxiom.OpenColouring
 public import TopologyByExample.Forcing.ProperTreeAxiom.OpenColouringAxiom
 public import TopologyByExample.Forcing.ProperTreeAxiom.PointChain
 public import TopologyByExample.Forcing.ProperTreeAxiom.PointSequence
@@ -2852,7 +2853,6 @@ public import TopologyByExample.Forcing.ProperTreeAxiom.Souslin
 public import TopologyByExample.Forcing.ProperTreeAxiom.Stages
 public import TopologyByExample.Forcing.ProperTreeAxiom.ThinKeeps
 public import TopologyByExample.Forcing.ProperTreeAxiom.Transfer
-public import TopologyByExample.Forcing.ProperTreeAxiom.TreeCode
 public import TopologyByExample.Forcing.ProperTreeAxiom.TreeFusion
 public import TopologyByExample.Forcing.ProperTreeAxiom.TreeGround
 public import TopologyByExample.Forcing.ProperTreeAxiom.TwoStep

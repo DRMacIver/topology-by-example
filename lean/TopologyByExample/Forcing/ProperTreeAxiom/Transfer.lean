@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.ProperTreeAxiom.Names
 import TopologyByExample.Forcing.AxiomConsistency
 import TopologyByExample.Forcing.Internal.Club
-import all TopologyByExample.Forcing.Examples.PFAModelCore
+import TopologyByExample.Forcing.Examples.PFAModelCore
 
 /-!
 # Kept properties in ultrapowers
@@ -49,11 +49,6 @@ theorem ultrapowerEmb_eq_self (hSC : IsSupercompactIn M.carrier κ) (hlam : lam 
     ultrapowerEmb M.carrier hSC.1 hSC.2.1 hlam hU x = x :=
   j_U_eq_self_of_mem_vStageIn hSC.1 hSC.2.1 hSC.2.2.1.1.1
     (fun _ hα ↦ exists_lt_hasInjectionIn_vStageIn_of_isSupercompactIn hSC hα) hlam hU hx
-
-/-- Elements of `κ` belong to `V_κ`. -/
-theorem mem_vStageIn_of_mem (hSC : IsSupercompactIn M.carrier κ) {x : ZFSet.{u}} (hx : x ∈ κ) :
-    x ∈ vStageIn M.carrier κ :=
-  (mem_vStageIn_iff hSC.1 hSC.2.2.1.1.1).mpr ⟨trans hSC.1 hx, ZFSet.rank_lt_of_mem hx⟩
 
 /-- The ultrapower has the same first uncountable cardinal. -/
 theorem aleph1In_ultrapower (hSC : IsSupercompactIn M.carrier κ) (hlam : lam ∈ M.carrier)
