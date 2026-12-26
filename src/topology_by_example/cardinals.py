@@ -1956,13 +1956,16 @@ def _projections(a: str, op: str, b: str, name: str):
 
 def direct_values(c) -> None:
     """Expose the qualitative form of each input, preserving its declaration."""
-    from .content import Value, inherited_values
+    from .content import Value, inherited_values, space_requirements
+    from .content_lean import required_axiom_name
 
     for sid, items in read_computations(c).items():
         sp = c.spaces[sid]
         family = inherited_values(c, sid)
+        hypotheses = " ".join(map(required_axiom_name, space_requirements(c, sid)))
         for a, op, b, name in items:
-            for pid, relation, proof in _projections(a, op, b, name):
+            term = f"({name} {hypotheses})" if hypotheses else name
+            for pid, relation, proof in _projections(a, op, b, term):
                 if pid not in c.properties or pid in sp.values:
                     continue
                 if pid in family and family[pid].status == "lean" and family[pid].value == relation:

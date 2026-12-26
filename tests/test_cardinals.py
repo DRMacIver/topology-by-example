@@ -75,6 +75,34 @@ def test_bad_computation(tmp_path):
         read_computations(Content(tmp_path))
 
 
+def test_conditional_computation_passes_space_hypotheses(tmp_path):
+    from topology_by_example import catalogue
+    from topology_by_example.cardinals import direct_values
+    from topology_by_example.content import Axiom, Property, Space
+
+    c = Content(tmp_path)
+    for key in ["ch", "tree-hyp"]:
+        c.axioms[key] = Axiom(key, key, None, "", "", tmp_path, lean="P")
+    c.spaces["base"] = Space("base", "B", (), {}, None, (), ("ch",), None, "", tmp_path)
+    c.spaces["sub"] = Space("sub", "S", (), {}, "op", ("base",), ("~tree-hyp",),
+                            {"type": "Example.S"}, "", tmp_path)
+    for pid in ["second-countable", "weight-at-most-c"]:
+        c.properties[pid] = Property(pid, pid, (), {}, "Q", "", tmp_path)
+    (tmp_path / "cardinals.yaml").write_text("- [sub, weight, '=', c, Example.weight]")
+    direct_values(c)
+    args = ["required_pos_ch", "required_neg_tree_2d_hyp"]
+    value = c.spaces["sub"].values
+    assert value["second-countable"].lean == "Example.weight"
+    term = f"(Example.weight {' '.join(args)})"
+    assert term + ".ge" in value["second-countable"].lean_proof
+    assert term + ".le" in value["weight-at-most-c"].lean_proof
+    claim = next(catalogue.computation_claims(c))
+    assert claim["label"] == "sub/weight/c"
+    assert claim["proof"] == "Example.weight"
+    assert claim["args"] == args
+    assert [v[1] for v in claim["vars"]] == args
+
+
 def test_successor_ceilings_and_unflooring():
     p = deduce(frozenset(), (("networkWeight", "=", "c", "Example.nw"),))
     assert p.values["size"].lower.term == "c"

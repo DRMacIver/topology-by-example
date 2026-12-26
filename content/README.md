@@ -1197,8 +1197,11 @@ cardinal), `alephOmegaSucc` (its successor), `tower` (the tower number),
 and `power` (two to the continuum). Write each numeral as a quoted string.
 The relations are `=`, `≤` and `<`. A family member denotes its chosen example.
 Only use pseudocharacter with verified T₁. Give the fully qualified name of
-a theorem proving the statement at the space's Lean type. Put its module under
-`Cardinals/` to include it in import discovery. For a new symbolic constant,
+a theorem proving the statement at the space's Lean type. For a conditional
+space the theorem takes one explicit proof of each required literal, in
+the sorted order of `space_requirements`, including inherited requirements.
+The same arguments are used for binary consequences. Put its module under
+`Cardinals/` or import it in the library index. For a new symbolic constant,
 supply its expression in `catalogue.py` and its proven bounds in
 `cardinals.py`. The catalogue verifier checks these bounds.
 

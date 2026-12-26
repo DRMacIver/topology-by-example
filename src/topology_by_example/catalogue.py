@@ -579,14 +579,21 @@ def order(c):
             upper,
             ["_"] if k == "cofContinuum" else [],
         )
+    yield from computation_claims(c)
+
+
+def computation_claims(c):
+    """Check the direct cardinal computations in each space's hypothesis context."""
     for sid, items in cf.read_computations(c).items():
         ty = c.spaces[sid].lean["type"]
+        assumptions = required(c, sid)
         for a, op, b, proof in items:
             yield claim(
                 f"{sid}/{a}/{b}",
-                required(c, sid),
+                assumptions,
                 [op, endpoint(a, ty), endpoint(b, ty)],
                 proof,
+                [v[1] for v in assumptions],
             )
     for sid, entry in cf.finite_profiles(c).items():
         goal = ["apply", cf.NS + "Unfloored.Profile", c.spaces[sid].lean["type"]]
