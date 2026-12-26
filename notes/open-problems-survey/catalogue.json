@@ -90538,7 +90538,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 27, p. 35",
       "axioms_or_forcing_note": "ZFC. Holds for finite-dimensional and strongly countable-dimensional X.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Affirmative in ZFC. A continuous selection of the ambient closures can be perturbed to one in the convex Gδ. This also proves TBE-OP-4057.",
       "rank": 3087,
       "id": "TBE-OP-3087"
     },
@@ -117554,8 +117554,8 @@
       ],
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 28, p. 35",
-      "axioms_or_forcing_note": "ZFC. True if X is also countably paracompact (hence paracompact, Theorem 6.11); open for Dowker CWN C-spaces.",
-      "status_notes": "Open as of 2026.",
+      "axioms_or_forcing_note": "ZFC. The conclusion also holds for Dowker collectionwise normal C-spaces.",
+      "status_notes": "Affirmative by TBE-OP-3087 for every collectionwise normal domain, without the C-space hypothesis.",
       "rank": 4051,
       "id": "TBE-OP-4057"
     },
