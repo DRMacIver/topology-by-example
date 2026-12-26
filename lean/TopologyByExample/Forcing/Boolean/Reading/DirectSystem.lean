@@ -110,12 +110,8 @@ def carrier : ZFSet.{u} :=
     (ZFSet.prod δ S.pool)
 
 /-- `S.carrier ∈ M.carrier`. -/
-theorem carrier_mem : S.carrier ∈ M.carrier := by
-  have hu : TreePoset.Uniform.{u} fun _ _ ρ ↦
-      ∃ i ∈ ρ 1, ∃ p ∈ apply (ρ 2) i, ρ 0 = ZFSet.pair i p := by uform_auto
-  exact sep_mem_of_definable
-    (def1_spec3 (Q := fun _ _ z d f ↦ ∃ i ∈ d, ∃ p ∈ apply f i, z = ZFSet.pair i p)
-      hu S.δ_mem S.P_fn_mem)
+theorem carrier_mem : S.carrier ∈ M.carrier :=
+  sep_mem_of_definable (by zfparams [S.δ_mem, S.P_fn_mem])
     (prod_mem S.δ_mem (sUnion_mem (ran_mem S.P_fn_mem)))
 
 /-- Membership in `S.carrier`. -/
@@ -139,16 +135,15 @@ def leRel (a b : ZFSet.{u}) : Prop :=
 
 /-- `S.leRel` is definable in `M.carrier`. -/
 theorem def_leRel : Definable2 M.carrier S.leRel := by
-  have hu : TreePoset.Uniform.{u} fun _ _ ρ ↦
-      ∃ i ∈ ρ 2, ∃ p ∈ apply (ρ 3) i, ∃ j ∈ ρ 2, ∃ q ∈ apply (ρ 3) j,
-        ρ 0 = ZFSet.pair i p ∧ ρ 1 = ZFSet.pair j q ∧
-        ∃ k ∈ ρ 2, i ⊆ k ∧ j ⊆ k ∧
-          ZFSet.pair (apply (apply (ρ 5) (ZFSet.pair i k)) p)
-            (apply (apply (ρ 5) (ZFSet.pair j k)) q) ∈ apply (ρ 4) k := by uform_auto
-  refine (((((uniform_toDefinablePred hu M.carrier).reindex
-      fun | 0 => 4 | 1 => 5 | 2 => 3 | 3 => 2 | 4 => 1 | _ => 0).spec S.emb_fn_mem).spec
-      S.le_fn_mem).spec S.P_fn_mem |>.spec S.δ_mem).of_iff fun _ _ ↦ by
-    simp only [Function.comp_def, envCons_zero, envCons_succ, leRel]
+  have hd : Definable2 M.carrier fun a b ↦
+      ∃ i ∈ δ, ∃ p ∈ apply S.P_fn i, ∃ j ∈ δ, ∃ q ∈ apply S.P_fn j,
+        a = ZFSet.pair i p ∧ b = ZFSet.pair j q ∧
+        ∃ k ∈ δ, i ⊆ k ∧ j ⊆ k ∧
+          ZFSet.pair (apply (apply S.emb_fn (ZFSet.pair i k)) p)
+            (apply (apply S.emb_fn (ZFSet.pair j k)) q) ∈ apply S.le_fn k := by
+    zfparams [S.δ_mem, S.P_fn_mem, S.emb_fn_mem, S.le_fn_mem]
+  refine hd.of_iff fun _ _ ↦ by
+    simp only [leRel]
     constructor
     · rintro ⟨i, hi, p, hp, j, hj, q, hq, ha, hb, k, hk, hik, hjk, hle⟩
       rw [S.apply_P i hi] at hp; rw [S.apply_P j hj] at hq
@@ -253,16 +248,11 @@ theorem compat_iff_at {i j k p q : ZFSet.{u}}
 /-- Canonical complete embedding of `stage i hi` into `S.poset`. -/
 def stageEmbed (i : ZFSet.{u}) (hi : i ∈ δ) : CompleteEmbedding (S.stage i hi) S.poset := by
   let P := S.stage i hi
-  have hu : TreePoset.Uniform.{u} fun _ _ ρ ↦
-      (ρ 0 = ρ 2 ∧ ρ 1 = ρ 3) ∨ (ρ 0 ≠ ρ 2 ∧ ρ 1 = ZFSet.pair (ρ 4) (ρ 0)) := by uform_auto
   let fn := ZFSet.pairSep
     (fun p z ↦ (p = P.one ∧ z = S.poset.one) ∨ (p ≠ P.one ∧ z = ZFSet.pair i p))
     P.P S.carrier
   have hfn_mem : fn ∈ M.carrier := pairSep_mem
-    (((((uniform_toDefinablePred hu M.carrier).reindex
-      fun | 0 => 3 | 1 => 4 | 2 => 2 | 3 => 1 | _ => 0).spec
-      (TransitiveModel.trans S.δ_mem hi)).spec S.poset.one_mem).spec P.one_mem |>.of_iff
-      fun _ _ ↦ by simp only [Function.comp_def, envCons_zero, envCons_succ])
+    (by zfparams [P.one_mem, S.poset.one_mem, TransitiveModel.trans S.δ_mem hi])
     P.P_mem S.carrier_mem
   have hfn_func : ZFSet.IsFunc P.P S.carrier fn := ⟨fun _ h ↦ by
       obtain ⟨_, ha, _, hb, he, -⟩ := ZFSet.mem_pairSep.mp h

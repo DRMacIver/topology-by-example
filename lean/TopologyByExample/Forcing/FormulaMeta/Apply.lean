@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CaptureFormula.Terms
+public import TopologyByExample.Forcing.FormulaMeta.Combinators
 public import TopologyByExample.Forcing.FormulaMeta.Substitution
 public meta import Lean.Elab.Tactic
 
@@ -18,6 +19,8 @@ arguments to definability of the individual terms. The hypothesis
 fixed arguments allowed among the varying ones. The usual
 `Definable1`, `Definable2` and similar abbreviations also work.
 Each goal is a `DefTerm` and can be solved by `zfdef` or by hand.
+A uniform theorem can also be used directly with `zfapp`. The target
+supplies its model.
 
 `uapp h` does the same for `TreePoset.Uniform` with the model and
 its instance bound in the relation. Its goals are `CaptureFormula.Term`s.
@@ -27,6 +30,24 @@ The same tactics also work when the theorem itself proves `DefTerm` or
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
 -/
+
+public section
+
+namespace TopologyByExample.Forcing
+
+universe u
+
+/-- A uniformly defined function specializes to a term with parameters in any model. -/
+theorem CaptureFormula.Term.defTerm
+    {t : ∀ (V : Set ZFSet.{u}) [TransitiveModel V],
+      (ℕ → ZFSet.{u}) → ZFSet.{u}} (h : CaptureFormula.Term t)
+    (V : Set ZFSet.{u}) [TransitiveModel V] :
+    DefTerm V (t V) :=
+  ⟨h.mem V, FormulaMeta.uniform_toDefinablePred h.graph V⟩
+
+end TopologyByExample.Forcing
+
+end
 
 public meta section
 
@@ -63,8 +84,15 @@ private def applyRelation (uniform : Bool) (proof : Expr) (goal : MVarId) :
   let rel := if isTerm then term else predicate
   let some target ← whnfUntil ty rel
     | throwError "expected a {rel} goal"
+  let model := target.getAppArgs[0]!
+  let proof ← if uniform then pure proof else do
+    let globalRel := if isTerm then ``CaptureFormula.Term else ``TreePoset.Uniform
+    if (← whnfUntil (← inferType proof) globalRel).isSome then
+      let specialize := if isTerm then ``CaptureFormula.Term.defTerm else ``uniform_toDefinablePred
+      mkAppOptM specialize #[none, some proof, some model, none]
+    else pure proof
   let some src ← whnfUntil (← inferType proof) rel
-    | throwError "the supplied theorem must prove {rel}"
+    | throwError "expected {rel}, got {← inferType proof}"
   let target ← instantiateMVars target
   let src ← instantiateMVars src
   let binders := if uniform then 3 else 1
@@ -73,7 +101,6 @@ private def applyRelation (uniform : Bool) (proof : Expr) (goal : MVarId) :
   let args := body.getAppArgs
   let vars := pat.getAppArgs
   unless args.size == vars.size do throwError "different numbers of arguments"
-  let model := target.getAppArgs[0]!
   if uniform then
     unless ← isDefEq src.getAppFn target.getAppFn do
       throwError "the supplied theorem concerns a different universe"

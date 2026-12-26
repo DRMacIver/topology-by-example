@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Boolean.Reading.NiceName
 public import TopologyByExample.Forcing.Boolean.Internal
 public import TopologyByExample.Forcing.Proper.CountableCover
 public import TopologyByExample.Forcing.TreePoset.Poset
-public import TopologyByExample.Forcing.FormulaMeta.Tactic
+public import TopologyByExample.Forcing.FormulaMeta.Parameters
 public import TopologyByExample.Forcing.FormulaMeta.Lib
 
 /-!
@@ -57,8 +57,9 @@ theorem def1_spec3 {Q : ∀ (V : Set ZFSet.{u}) [TransitiveModel V],
     ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
     (h : TreePoset.Uniform.{u} fun V _ ρ ↦ Q V (ρ 0) (ρ 1) (ρ 2))
     {V : Set ZFSet.{u}} [TransitiveModel V] {b c : ZFSet.{u}} (hb : b ∈ V) (hc : c ∈ V) :
-    Definable1 V fun x ↦ Q V x b c :=
-  (((uniform_toDefinablePred h V).reindex fun | 0 => 2 | 1 => 0 | _ => 1).spec hb).spec hc
+    Definable1 V fun x ↦ Q V x b c := by
+  zfapp h
+  exacts [.var 0, .const hb, .const hc]
 
 /-- Represent a subset of an old set in one extension by a ground antichain table.
 For a name valid across extensions, use `ForcingPoset.Name.exists_nice`. -/
@@ -133,9 +134,7 @@ def realValue (P : ForcingPoset M.carrier) (R n k : ZFSet.{u}) : P.Values :=
 theorem realValue_mem_completion {R n k : ZFSet.{u}}
     (hR : R ∈ M.carrier) (hn : n ∈ M.carrier) (hk : k ∈ M.carrier) :
     realValue P R n k ∈ P.completion :=
-  P.generatedValue_mem (sep_mem_of_definable
-    (def1_spec3 (Q := fun _ _ p x r ↦ ZFSet.pair p x ∈ r) (by uform_auto) (pair_mem hn hk) hR)
-    P.P_mem)
+  P.generatedValue_mem (sep_mem_of_definable (by zfparams [hR, hn, hk]) P.P_mem)
 
 /-- A condition in fiber `R_{n,k}` lies in `realValue P R n k`. -/
 theorem mem_realValue_of_mem {R n k p : ZFSet.{u}} (hp : p ∈ P.P)

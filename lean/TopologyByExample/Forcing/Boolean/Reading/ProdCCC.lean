@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Boolean.ChainCondition
 public import TopologyByExample.Forcing.Boolean.Lift
 public import TopologyByExample.Forcing.Boolean.Reading.NameReading
 public import TopologyByExample.Forcing.FormulaMeta.HTheta
+public import TopologyByExample.Forcing.FormulaMeta.Parameters
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.Layer028
 
@@ -58,13 +59,9 @@ theorem b3ProdPoset_le_iff {M : Set ZFSet.{u}} [TransitiveModel M]
 theorem b3ProdPoset_ccc_symm {M : Set ZFSet.{u}} [TransitiveModel M]
     {P Q : ForcingPoset M} (h : HasCCC M (b3ProdPoset Q P)) :
     HasCCC M (b3ProdPoset P Q) := by
-  have hu : TreePoset.Uniform.{u} fun _ _ ρ ↦
-      ∃ p ∈ ρ 2, ∃ q ∈ ρ 3, ρ 0 = ZFSet.pair p q ∧ ρ 1 = ZFSet.pair q p := by uform_auto
   have hR : Definable2 M fun a b ↦
-      ∃ p ∈ P.P, ∃ q ∈ Q.P, a = ZFSet.pair p q ∧ b = ZFSet.pair q p :=
-    ((((uniform_toDefinablePred hu M).reindex fun | 0 => 2 | 1 => 3 | 2 => 1 | _ => 0).spec
-      Q.P_mem).spec P.P_mem).of_iff fun _ _ ↦ by
-        simp only [Function.comp_def, envCons_zero, envCons_succ]
+      ∃ p ∈ P.P, ∃ q ∈ Q.P, a = ZFSet.pair p q ∧ b = ZFSet.pair q p := by
+    zfparams [P.P_mem, Q.P_mem]
   refine h.of_relation hR
     (fun _ ha ↦ by
       obtain ⟨p, hp, q, hq, rfl⟩ := ZFSet.mem_prod.mp ha
@@ -147,12 +144,8 @@ theorem possible_of_ccc {M : CTM.{u}} {P : ForcingPoset M.carrier}
   have hm {B : ZFSet.{u}} (hB : B ∈ ran f) : B ∈ ctbl M.carrier X :=
     (ZFSet.pair_mem_prod.mp (hff.1 (mem_ran.mp hB).choose_spec)).2
   have hrc : IsCountableIn M.carrier (ran f) := by
-    have hu : TreePoset.Uniform.{u} fun _ _ ρ ↦ ρ 1 ∈ ρ 2 ∧ ZFSet.pair (ρ 1) (ρ 0) ∈ ρ 3 := by
-      uform_auto
-    have hdef : Definable2 M.carrier fun B p ↦ p ∈ D ∧ ZFSet.pair p B ∈ f :=
-      ((((uniform_toDefinablePred hu M.carrier).reindex
-        fun | 0 => 2 | 1 => 3 | 2 => 0 | _ => 1).spec hDm).spec hfm).of_iff fun _ _ ↦ by
-        simp only [Function.comp_def, envCons_zero, envCons_succ]
+    have hdef : Definable2 M.carrier fun B p ↦ p ∈ D ∧ ZFSet.pair p B ∈ f := by
+      zfparams [hDm, hfm]
     obtain ⟨s, hsm, hsf, hsR⟩ := exists_selector_of_definable (ran_mem hfm) hDm hdef
       fun B hB ↦ let ⟨p, hp⟩ := mem_ran.mp hB
         ⟨p, (ZFSet.pair_mem_prod.mp (hff.1 hp)).1, (ZFSet.pair_mem_prod.mp (hff.1 hp)).1, hp⟩
@@ -215,19 +208,17 @@ theorem b3ProdPoset_ccc_of_all_generic {M : CTM.{u}} {P Q : ForcingPoset M.carri
           ⟨hq, a, (mem_genericSet hG.subset).mpr (hG.upward hp ha hpa), hax⟩⟩
   have hfib_m (q : ZFSet.{u}) (hq : q ∈ M.carrier) :
       ZFSet.sep (fun a ↦ ZFSet.pair a q ∈ A) P.P ∈ M.carrier :=
-    sep_mem_of_definable
-      (def1_spec3 (Q := fun _ _ a q' A' ↦ ZFSet.pair a q' ∈ A') (by uform_auto) hq hA) P.P_mem
-  have huS : TreePoset.Uniform.{u} fun _ _ ρ ↦
-      (∀ z ∈ ρ 0, ∃ a ∈ ρ 2, ZFSet.pair a (ρ 1) ∈ ρ 3 ∧ z = ZFSet.pair a (ρ 1)) ∧
-      (∀ a ∈ ρ 2, ZFSet.pair a (ρ 1) ∈ ρ 3 → ZFSet.pair a (ρ 1) ∈ ρ 0) := by uform_auto
+    sep_mem_of_definable (by zfparams [hq, hA]) P.P_mem
   have hS_def : Definable2 M.carrier fun T q ↦
-      ∀ z, z ∈ T ↔ ∃ a ∈ P.P, ZFSet.pair a q ∈ A ∧ z = ZFSet.pair a q :=
-    (((uniform_toDefinablePred huS M.carrier).reindex fun | 0 => 2 | 1 => 3 | 2 => 1 | _ => 0).spec
-      hA).spec P.P_mem |>.of_iff fun ρ _ ↦ by
-      simp only [Function.comp_def, envCons_zero, envCons_succ]
-      constructor
-      · rintro ⟨h1, h2⟩ z; exact ⟨h1 z, fun ⟨a, ha, hA', hz⟩ ↦ hz ▸ h2 a ha hA'⟩
-      · intro h; exact ⟨fun z hz ↦ (h z).mp hz, fun a ha hA' ↦ (h _).mpr ⟨a, ha, hA', rfl⟩⟩
+      ∀ z, z ∈ T ↔ ∃ a ∈ P.P, ZFSet.pair a q ∈ A ∧ z = ZFSet.pair a q := by
+    have hd : Definable2 M.carrier fun T q ↦
+        (∀ z ∈ T, ∃ a ∈ P.P, ZFSet.pair a q ∈ A ∧ z = ZFSet.pair a q) ∧
+        (∀ a ∈ P.P, ZFSet.pair a q ∈ A → ZFSet.pair a q ∈ T) := by
+      zfparams [P.P_mem, hA]
+    refine hd.of_iff fun _ _ ↦ ?_
+    constructor
+    · rintro ⟨h1, h2⟩ z; exact ⟨h1 z, fun ⟨a, ha, hA', hz⟩ ↦ hz ▸ h2 a ha hA'⟩
+    · intro h; exact ⟨fun z hz ↦ (h z).mp hz, fun a ha hA' ↦ (h _).mpr ⟨a, ha, hA', rfl⟩⟩
   let S := ZFSet.sep (fun T ↦ ∃ q ∈ E,
     ∀ z, z ∈ T ↔ ∃ a ∈ P.P, ZFSet.pair a q ∈ A ∧ z = ZFSet.pair a q) (powersetIn M.carrier A)
   have hSM : S ∈ M.carrier := sep_mem_of_definable

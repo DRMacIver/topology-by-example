@@ -58,17 +58,12 @@ theorem ccc_of_omega2 (hδ : δ = aleph2In M.carrier)
         fun b hb ↦ let ⟨α, hα⟩ := mem_ran.mp hb
           ⟨α, (ZFSet.pair_mem_prod.mp (hinj.1.1 hα)).1, hα⟩⟩
   let Idx := ZFSet.sep (fun i ↦ ∃ p ∈ S.pool, ZFSet.pair i p ∈ B) δ
-  have hpool : S.pool ∈ M.carrier := sUnion_mem (ran_mem S.P_fn_mem)
+  have hpool := sUnion_mem (ran_mem S.P_fn_mem)
   have hIdxM : Idx ∈ M.carrier := sep_mem_of_definable
-    (def1_spec3 (Q := fun _ _ i pl b ↦ ∃ p ∈ pl, ZFSet.pair i p ∈ b)
-      (by uform_auto) hpool hBm) S.δ_mem
+    (by zfparams [hpool, hBm]) S.δ_mem
   have hIdxSmall : HasInjectionIn M.carrier Idx (aleph1In M.carrier) := by
-    have hu : TreePoset.Uniform.{u} fun _ _ ρ ↦
-        ρ 1 ∈ ρ 2 ∧ ∃ p ∈ ρ 3, ρ 1 = ZFSet.pair (ρ 0) p := by uform_auto
-    have hdef : Definable2 M.carrier fun i z ↦ z ∈ B ∧ ∃ p ∈ S.pool, z = ZFSet.pair i p :=
-      ((((uniform_toDefinablePred hu M.carrier).reindex
-        fun | 0 => 2 | 1 => 3 | 2 => 1 | _ => 0).spec hpool).spec hBm).of_iff fun _ _ ↦ by
-        simp only [Function.comp_def, envCons_zero, envCons_succ]
+    have hdef : Definable2 M.carrier fun i z ↦ z ∈ B ∧ ∃ p ∈ S.pool, z = ZFSet.pair i p := by
+      zfparams [hpool, hBm]
     obtain ⟨sel, hselM, hselF, hselR⟩ := exists_selector_of_definable hIdxM hBm hdef
       fun i hi ↦ let ⟨_, p, hp, hm⟩ := ZFSet.mem_sep.mp hi; ⟨ZFSet.pair i p, hm, hm, p, hp, rfl⟩
     refine hasInjectionIn_trans hIdxM hBm aleph1In_mem ⟨sel, hselM,
@@ -79,16 +74,11 @@ theorem ccc_of_omega2 (hδ : δ = aleph2In M.carrier)
     exists_bound_of_hasInjectionIn_aleph1_aleph2 hIdxM (hδ ▸ ZFSet.sep_subset) hIdxSmall
   have hγδ : γ ∈ δ := hδ.symm ▸ hγ
   have hle_γ : ∀ i ∈ Idx, i ⊆ γ := fun i hi ↦ (isOrdinal_aleph2In.mem hγ).isTransitive i (hbound hi)
-  have huR : TreePoset.Uniform.{u} fun _ _ ρ ↦
-      ∃ i ∈ ρ 2, ∃ p ∈ apply (ρ 3) i, i ⊆ ρ 5 ∧ ρ 0 = ZFSet.pair i p ∧
-        ρ 1 = apply (apply (ρ 4) (ZFSet.pair i (ρ 5))) p := by uform_auto
   let R (z q : ZFSet.{u}) := ∃ i ∈ δ, ∃ p ∈ apply S.P_fn i, i ⊆ γ ∧ z = ZFSet.pair i p ∧
     q = apply (apply S.emb_fn (ZFSet.pair i γ)) p
-  have hRdef : Definable2 M.carrier R :=
-    (((((uniform_toDefinablePred huR M.carrier).reindex
-      fun | 0 => 4 | 1 => 5 | 2 => 3 | 3 => 2 | 4 => 1 | _ => 0).spec (hT S.δ_mem hγδ)).spec
-      S.emb_fn_mem).spec S.P_fn_mem |>.spec S.δ_mem).of_iff fun _ _ ↦ by
-      simp only [Function.comp_def, envCons_zero, envCons_succ, R]
+  have hRdef : Definable2 M.carrier R := by
+    unfold R
+    zfparams [S.δ_mem, S.P_fn_mem, S.emb_fn_mem, hT S.δ_mem hγδ]
   obtain ⟨f, hfm, hff, hfR⟩ := exists_selector_of_definable hBm (S.stage γ hγδ).P_mem hRdef
     fun z hz ↦ by
       obtain ⟨i, hi, p, hp, rfl⟩ := S.mem_carrier.mp (hBanti.1 hz)
@@ -161,16 +151,11 @@ theorem subset_at_stage (hδ : δ = aleph2In M.carrier)
   have hsupm := sUnion_mem (ran_mem ham)
   let Idx := ZFSet.sep (fun i ↦ ∃ p ∈ S.pool, ZFSet.pair i p ∈ ZFSet.sUnion (ran a)) δ
   have hIdxM : Idx ∈ M.carrier := sep_mem_of_definable
-    (def1_spec3 (Q := fun _ _ i pl b ↦ ∃ p ∈ pl, ZFSet.pair i p ∈ b)
-      (by uform_auto) hpool hsupm) S.δ_mem
+    (by zfparams [hpool, hsupm]) S.δ_mem
   have hIdxSmall : HasInjectionIn M.carrier Idx (aleph1In M.carrier) := by
-    have hu : TreePoset.Uniform.{u} fun _ _ ρ ↦
-        ρ 1 ∈ ρ 2 ∧ ∃ p ∈ ρ 3, ρ 1 = ZFSet.pair (ρ 0) p := by uform_auto
     have hdef : Definable2 M.carrier fun i z ↦
-        z ∈ ZFSet.sUnion (ran a) ∧ ∃ p ∈ S.pool, z = ZFSet.pair i p :=
-      ((((uniform_toDefinablePred hu M.carrier).reindex
-        fun | 0 => 2 | 1 => 3 | 2 => 1 | _ => 0).spec hpool).spec hsupm).of_iff fun _ _ ↦ by
-        simp only [Function.comp_def, envCons_zero, envCons_succ, pool]
+        z ∈ ZFSet.sUnion (ran a) ∧ ∃ p ∈ S.pool, z = ZFSet.pair i p := by
+      zfparams [hpool, hsupm]
     obtain ⟨sel, hselM, hselF, hselR⟩ := exists_selector_of_definable hIdxM hsupm hdef
       fun i hi ↦ let ⟨_, p, hp, hm⟩ := ZFSet.mem_sep.mp hi; ⟨ZFSet.pair i p, hm, hm, p, hp, rfl⟩
     refine hasInjectionIn_trans hIdxM hsupm aleph1In_mem ⟨sel, hselM,
@@ -222,16 +207,10 @@ theorem subset_at_stage (hδ : δ = aleph2In M.carrier)
         exact ⟨hp, (mem_genericSet (S.stage_generic γ hγδ hG).subset).mp hqG⟩
       exact ⟨ZFSet.pair i p, (S.mem_stageFilter_iff i hi hG hp).mp hpi, hza⟩
   rw [heq]
-  have hu : TreePoset.Uniform.{u} fun _ _ ρ ↦
-      ∃ i ∈ ρ 1, ∃ p ∈ apply (ρ 2) i, ZFSet.pair i p ∈ apply (ρ 3) (ρ 0) ∧
-        ∃ q ∈ ρ 4, ZFSet.pair p q ∈ apply (ρ 5) (ZFSet.pair i (ρ 6)) := by uform_auto
   let := transitiveModel_genericExtension (S.stage_generic γ hγδ hG)
   exact sep_mem_of_definable (M := Wγ)
-    ((((((((uniform_toDefinablePred hu Wγ).reindex
-      fun | 0 => 6 | 1 => 5 | 2 => 4 | 3 => 3 | 4 => 2 | 5 => 1 | _ => 0).spec
-      (hsubγ (TransitiveModel.trans S.δ_mem hγδ))).spec (hsubγ S.emb_fn_mem)).spec hGγm).spec
-      (hsubγ ham)).spec (hsubγ S.P_fn_mem)).spec (hsubγ S.δ_mem) |>.of_iff fun _ _ ↦ by
-        simp only [Function.comp_def, envCons_zero, envCons_succ]) (hsubγ hT)
+    (by zfparams [hsubγ S.δ_mem, hsubγ S.P_fn_mem, hsubγ ham, hGγm, hsubγ S.emb_fn_mem,
+      hsubγ (TransitiveModel.trans S.δ_mem hγδ)]) (hsubγ hT)
 
 /-- Every function `f : ω → ω` in `M[G]` belongs to some earlier stage `M[G_γ]`. -/
 theorem omega_fun_at_stage (hδ : δ = aleph2In M.carrier)
@@ -299,14 +278,8 @@ theorem appears_family_omega2 (hδ : δ = aleph2In M.carrier)
   obtain ⟨f, hfm, hfinj⟩ := ha
   let E := ZFSet.sep (fun z ↦ ∃ j ∈ aleph1In M.carrier, ∃ t ∈ T, ∃ x ∈ A,
       z = ZFSet.pair j t ∧ ZFSet.pair x j ∈ f ∧ t ∈ x) (ZFSet.prod (aleph1In M.carrier) T)
-  have huE : TreePoset.Uniform.{u} fun _ _ ρ ↦ ∃ j ∈ ρ 1, ∃ t ∈ ρ 2, ∃ x ∈ ρ 3,
-      ρ 0 = ZFSet.pair j t ∧ ZFSet.pair x j ∈ ρ 4 ∧ t ∈ x := by uform_auto
   have hEm : E ∈ W := sep_mem_of_definable (M := W)
-    (((((uniform_toDefinablePred huE W).reindex
-      fun | 0 => 4 | 1 => 3 | 2 => 2 | 3 => 1 | _ => 0).spec hfm).spec hA).spec
-      (hg hT) |>.spec (hg aleph1In_mem) |>.of_iff fun _ _ ↦ by
-        simp only [Function.comp_def, envCons_zero, envCons_succ])
-    (prod_mem (hg aleph1In_mem) (hg hT))
+    (by zfparams [hg aleph1In_mem, hg hT, hA, hfm]) (prod_mem (hg aleph1In_mem) (hg hT))
   have hp := hasInjectionIn_trans (prod_mem aleph1In_mem hT) (prod_mem aleph1In_mem aleph1In_mem)
     aleph1In_mem (hasInjectionIn_prod_map aleph1In_mem hT aleph1In_mem aleph1In_mem
       (hasInjectionIn_of_subset aleph1In_mem fun _ h ↦ h) hTsmall)
@@ -330,8 +303,7 @@ theorem appears_family_omega2 (hδ : δ = aleph2In M.carrier)
         rwa [← hfinj.apply_inj hx' hx (apply_eq_of_mem (isFunction_of_isFunc hfinj.1) hfx')]⟩
   rw [hxeq]
   exact sep_mem_of_definable (M := Wγ)
-    (def1_spec3 (Q := fun _ _ t j' e ↦ ZFSet.pair j' t ∈ e) (by uform_auto)
-      (hsubγ (trans aleph1In_mem hj)) hEγ) (hsubγ hT)
+    (by zfparams [hsubγ (trans aleph1In_mem hj), hEγ]) (hsubγ hT)
 
 /-- If every stage `γ ∈ ω₂` is followed by a dominating real, then `𝔟 > ℵ₁`. -/
 theorem not_bounding_omega2 (hδ : δ = aleph2In M.carrier)

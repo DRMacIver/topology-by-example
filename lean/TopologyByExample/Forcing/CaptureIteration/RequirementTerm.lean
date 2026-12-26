@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Uniform
 public import TopologyByExample.Forcing.CaptureIteration.Formula
-public import TopologyByExample.Forcing.FormulaMeta.Combinators
+public import TopologyByExample.Forcing.FormulaMeta.Apply
 
 /-!
 # Uniform requirements in ground and extension formulas
@@ -35,9 +35,8 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] (R : Requirement.{u})
 /-- Definability of the test on arbitrary ground terms. -/
 theorem test_def {a b c d : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ha : DefTerm V a)
     (hb : DefTerm V b) (hc : DefTerm V c) (hd : DefTerm V d) :
-    DefinablePred V fun ρ ↦ R.test V (a ρ) (b ρ) (c ρ) (d ρ) :=
-  (uniform_toDefinablePred R.uniform V).substitute
-    (.cons ha (.cons hb (.cons hc (.last hd))))
+    DefinablePred V fun ρ ↦ R.test V (a ρ) (b ρ) (c ρ) (d ρ) := by
+  zfapp R.uniform <;> assumption
 
 /-- Definability of forcing the test across all transitive models. -/
 theorem uniform_forced : Uniform.{u} fun V _ ρ ↦

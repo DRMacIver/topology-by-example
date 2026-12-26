@@ -97,8 +97,7 @@ theorem niceCodeName_countable {l a : ZFSet.{u}} (hc : HasCCC M.carrier P)
     intro c hc'
     let A := ZFSet.sep (fun p ↦ ZFSet.pair c p ∈ a) P.P
     have hm : A ∈ M.carrier := sep_mem_of_definable
-      (def1_spec3 (Q := fun _ _ p c' a' ↦ ZFSet.pair c' p ∈ a') (by uform_auto) (hT hC hc') ham)
-      P.P_mem
+      (by zfparams [hT hC hc', ham]) P.P_mem
     refine ⟨A, (mem_antichainsIn P).mpr ⟨hm, ZFSet.sep_subset, fun p hp q hq hne hcomp ↦
       hanti c hc' p (ZFSet.sep_subset hp) q (ZFSet.sep_subset hq)
         (ZFSet.mem_sep.mp hp).2 (ZFSet.mem_sep.mp hq).2 hne hcomp⟩,
@@ -165,15 +164,13 @@ def cylindersOn (V : Set ZFSet.{u}) [TransitiveModel V] (X l : ZFSet.{u}) : ZFSe
 theorem cylindersOn_mem {X l : ZFSet.{u}} (hX : X ∈ V) (hl : l ∈ V) :
     cylindersOn V X l ∈ V := by
   have hU := funsIn_mem hl hX
-  have hu : TreePoset.Uniform.{u} fun _ _ ρ ↦ ∃ i ∈ ρ 1, ∃ j ∈ ZFSet.omega.{u},
-      ∃ k ∈ ZFSet.omega.{u},
-        (∀ t ∈ ρ 0, t ∈ ρ 2 ∧ apply (apply t i) j = k) ∧
-        (∀ t ∈ ρ 2, apply (apply t i) j = k → t ∈ ρ 0) := by uform_auto
+  have hc : Definable1 V fun A ↦ ∃ i ∈ l, ∃ j ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u},
+      (∀ t ∈ A, t ∈ funsIn V l X ∧ apply (apply t i) j = k) ∧
+      (∀ t ∈ funsIn V l X, apply (apply t i) j = k → t ∈ A) := by
+    zfparams [hl, hU]
   have hd : Definable1 V fun A ↦ ∃ i ∈ l, ∃ j ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u},
       A = cylSetOn (funsIn V l X) i j k :=
-    (def1_spec3 (Q := fun _ _ A l' U' ↦ ∃ i ∈ l', ∃ j ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u},
-        (∀ t ∈ A, t ∈ U' ∧ apply (apply t i) j = k) ∧
-        (∀ t ∈ U', apply (apply t i) j = k → t ∈ A)) hu hl hU).of_iff fun _ _ ↦
+    hc.of_iff fun _ _ ↦
       exists_congr fun _ ↦ and_congr_right fun _ ↦ exists_congr fun _ ↦ and_congr_right fun _ ↦
       exists_congr fun _ ↦ and_congr_right fun _ ↦
         ⟨fun ⟨h1, h2⟩ ↦ ZFSet.ext fun t ↦ by
