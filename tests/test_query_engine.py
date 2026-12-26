@@ -811,6 +811,21 @@ def test_open_family_queries(real_kb_engine: QueryEngine) -> None:
 @pytest.mark.integration
 def test_star_queries(real_kb_engine: QueryEngine) -> None:
     for query in (
+        "forall(x, e(private-extension(x)) = e(x))",
+        "forall(x, e(private-star(x)) = e(x))",
+        "forall(x, e(shared-extension(x)) = e(x))",
+        "forall(x, we(kolmogorov-quotient(x)) = we(x))",
+        "forall(x, we(single-point-super-blowup(x)) = we(x))",
+        "forall(x, stL(indiscrete-double(x)) = stL(x))",
+        "forall(x, stL(indiscrete-continuum-prod(x)) = stL(x))",
+        "forall(x, star-lindelof(x) -> star-lindelof(indiscrete-countable-prod(x)))",
+        "forall(x, strongly-star-compact(single-point-blowup(x)) -> strongly-star-compact(x))",
+        "we(successor-edge-plank) = aleph1",
+        "stL(successor-edge-plank) = aleph1",
+        "e(successor-edge-plank) = aleph1",
+        "we(sigma-cantor-trace) = c",
+        "d(sigma-cantor-trace) = c",
+        "e(sigma-cantor-trace) = power",
         "forall(x, we(x) <= d(x))",
         "forall(x, we(x) <= s(x))",
         "forall(x, we(x) <= l(x))",
@@ -851,6 +866,13 @@ def test_star_queries(real_kb_engine: QueryEngine) -> None:
 @pytest.mark.integration
 def test_lindelof_and_bases_queries(real_kb_engine: QueryEngine) -> None:
     for query in (
+        "forall(x, sigma-closed-discrete(x) -> every-subset-gdelta(x))",
+        "forall(x, gdelta-diagonal(x) -> small-diagonal(x))",
+        "forall(x, sigma-closed-discrete(x) & countable-extent(x) -> countable(x))",
+        "forall(x, sigma-discrete(x) & countable-spread(x) -> countable(x))",
+        "forall(x, lindelof-deleted-square(x) & functionally-hausdorff(x) -> separable-compression(x))",
+        "forall(x, gdelta-diagonal(x) -> gdelta-diagonal(countable-power(x)))",
+        "forall(x, y, gdelta-diagonal(x) & gdelta-diagonal(y) -> gdelta-diagonal(x * y))",
         "forall(x, point-countable-base(x) -> w(x) = d(x))",
         "forall(x, sigma-disjoint-base(x) -> w(x) = c(x))",
         "forall(x, sigma-locally-countable-base(x) -> w(x) = wL(x))",

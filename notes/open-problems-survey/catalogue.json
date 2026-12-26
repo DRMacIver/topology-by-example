@@ -31404,9 +31404,9 @@
       "logical_type": "Type A (ZFC)",
       "importance_score": 85,
       "tier": "B",
-      "statement_prose": "Is every Q-set linearly orderable?",
+      "statement_prose": "Is every metrizable space in which every subset is a G_δ linearly orderable?",
       "standing_assumptions": [
-        "Q-set (uncountable separable metrizable space with all subsets G_delta)"
+        "Metrizable space with every subset G_delta"
       ],
       "origin_authors": [
         "T. Przymusiński"

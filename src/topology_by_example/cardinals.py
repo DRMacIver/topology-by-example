@@ -516,6 +516,42 @@ def _network_laws():
         )
 
 
+def _marked_extent_laws():
+    for op, space in (("private-extension", "PrivateExtension"), ("private-star", "PrivateStar"),
+                      ("shared-extension", "SharedExtension")):
+        yield ConstructionCardinalLaw(
+            id=f"extent-{op}", operator=op, left=_res_fn("extent"), op="=",
+            right=_arg_fn(0, "extent"), desc=f"e({op}(X)) = e(X)",
+            lean_lines=(f"have _cb := TopologyByExample.{space}.extent_eq ({{arg0}})",),
+            lean_module=NS + "MarkedExtent",
+        )
+
+
+def _star_duplication_laws():
+    """Both star covering degrees are invariant under inducing surjections."""
+    copies = {
+        "countable": "IndiscreteNat", "continuum": "IndiscreteReal",
+        "power": "IndiscretePowerReal", "super": "IndiscreteSuperReal",
+    }
+    operations = {
+        "kolmogorov-quotient": ("quotient", None),
+        "indiscrete-double": ("indiscrete_prod", "IndiscreteBool"),
+        "single-point-blowup": ("single", None),
+    }
+    for size, fibre in copies.items():
+        operations[f"indiscrete-{size}-prod"] = ("indiscrete_prod", fibre)
+        operations[f"single-point-{size}-blowup"] = ("single_by", fibre)
+    for op, (suffix, fibre) in operations.items():
+        index = f" (I := TopologyByExample.{fibre})" if fibre else ""
+        for func in ("weakExtent", "starLindelofDegree"):
+            yield ConstructionCardinalLaw(
+                id=f"{func}-{op}", operator=op, left=_res_fn(func), op="=",
+                right=_arg_fn(0, func), desc=f"{func}({op}(X)) = {func}(X)",
+                lean_lines=(f"have _cb := {NS}{func}_{suffix} ({{arg0}}){index}",),
+                lean_module=NS + "StarDuplications",
+            )
+
+
 def _refinement_laws():
     """Cardinal invariants of the α-topology, including the actual finite size."""
     namespace = "TopologyByExample.NowhereDenseRefinement."
@@ -703,6 +739,8 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
         )
     ),
     *_refinement_laws(),
+    *_marked_extent_laws(),
+    *_star_duplication_laws(),
     *_mixed_product_laws(),
     *_quasi_h_closed_laws(),
     *_coordinate_laws(),
