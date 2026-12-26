@@ -4055,3 +4055,6 @@ General results extracted from solutions of open problems:
   strategies, with applications in `ShortWordExamples`.
 - `Theorems/FSpaceRealBounds`, `FSpaceRealStrategy` and `FSpaceReal` bound the real images of
   small F-spaces with winning covering strategies, via finite images on compact sets.
+- `Spaces/IntervalTracks`, `IntervalTrackFunctions`, `IntervalTrackSeparation`,
+  `IntervalTrackDimension` and `IntervalTrackSequences` give a connected F-space
+  with the real functions of the interval and no separation by zero sets.

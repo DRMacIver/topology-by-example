@@ -5955,3 +5955,8 @@ public import TopologyByExample.Spaces.ShortWordExamples
 public import TopologyByExample.Theorems.FSpaceRealBounds
 public import TopologyByExample.Theorems.FSpaceRealStrategy
 public import TopologyByExample.Theorems.FSpaceReal
+public import TopologyByExample.Spaces.IntervalTracks
+public import TopologyByExample.Spaces.IntervalTrackFunctions
+public import TopologyByExample.Spaces.IntervalTrackSeparation
+public import TopologyByExample.Spaces.IntervalTrackDimension
+public import TopologyByExample.Spaces.IntervalTrackSequences
