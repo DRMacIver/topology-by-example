@@ -65,6 +65,14 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 
 ## Library architecture and major results
 
+### Cross topologies
+
+* `Spaces.CrossTopology` defines openness by coordinate sections.
+  `CrossSymmetric` studies symmetrization. `CofiniteCrossCompact` gives the
+  finite-line description of compact subsets, and `CofiniteCrosses` collects
+  three [crosses of cofinite spaces](../content/families/cofinite-crosses/index.md)
+  and their covering and convergence properties.
+
 ### Partition topologies
 
 * In `Theorems/`, `PartitionSingletons`, `PartitionLocal` and `PartitionActions`
@@ -75,6 +83,15 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   examples. `PartitionPatterns` prescribes their local properties and orbit
   counts, using the cardinal sequences of `PartitionLarge`. See the
   [full classification](../notes/partitions/README.md) for the replay.
+
+### Full binary trees
+
+* `Spaces.BinaryChevron` defines the chevron topology and a variant testing
+  individual bits. `BinaryChevronCompact` proves compactness and sequential
+  compactness for both. `BinaryChevronBranches` identifies the Cantor cube
+  on the top level in the second topology and embeds the ultrafilter space of
+  the natural numbers there. `BinaryChevronExamples` collects the six
+  [examples](../content/families/binary-chevron/index.md).
 
 ### Initial chains and countable tightness
 
@@ -2562,6 +2579,28 @@ functions agree at two points), `CantorPairs`, `FamilyLimits`, `FilterTree`, `Si
 
 `Theorems/StoneCechClosedCopies.lean` proves that every infinite closed subset of βℕ contains a closed copy of βℕ, using disjoint supports and an ultrafilter-map left inverse. It also records the absence of convergent injective sequences and a closed subspace that is not extremally disconnected.
 
+## Two-sided gaps
+
+`Spaces.TwoSidedGap` defines [two ordinal sides over a common countable
+set](../content/families/two-sided-gaps/index.md). `TwoSidedGapProperties`
+proves nonnormality and shows that countable compactness, pseudocompactness
+and capture coincide. `TwoSidedGapConstruction` partitions prescribed sets,
+in particular the complements of a tower, into the layers of a gap.
+`TwoSidedGapRemainder` characterises when the Stone–Čech remainder is a
+singleton. `TwoSidedGapExamples` proves the remaining local properties and
+the equivalences with 𝔱 = ℵ₁.
+
+## Column limits of two-sided gaps
+
+`Spaces.ColumnGap` adds [limits of columns](../content/families/column-gaps/index.md)
+to a two-sided gap. `ColumnGapStructure` proves countable extent and the
+failure of countable compactness and normality. `ColumnGapConstruction`
+partitions the regions below the first ω₁ terms of a scale.
+`ColumnGapCoverage` characterises pseudocompactness. `ColumnGapSeparation`
+shows that pseudonormality and countable paracompactness are both equivalent
+to a common cutoff. `ColumnGapExamples` relates these conditions to 𝔟 = ℵ₁,
+and `OpenProblems/Resolved/ColumnGapSolution` applies them to TBE-OP-1690.
+
 ## Misra’s separation examples
 
 `Spaces/MisraE0.lean` constructs the two-sheet Hausdorff semiregular P-space that is not Urysohn. `Spaces/MisraSubspace.lean` defines its closed deleted-sheet subspace, which is totally separated but not semiregular. `Spaces/MisraCardinality.lean` proves both carriers have cardinality aleph one. `Spaces/MisraCountableParacompactness.lean` proves their countable-paracompactness obstructions, and `Spaces/MisraProperties.lean` supplies scatteredness, metacompactness, isolated-point obstructions and the subspace’s failure of extremal disconnectedness.
@@ -2747,6 +2786,14 @@ the finite real-line and metric illustrations. `RealLineIllustrations.lean`
 collects their published statements. `OrderTopologyIllustrations.lean`
 supplies convex components, connected-order necessary conditions and
 punctured-order disconnection, reusing the existing order theory.
+
+### Intervals with ultrafilter endpoints
+
+* `Spaces.UltrafilterIntervals` augments the real line by two copies of the
+  free ultrafilters at each point. `UltrafilterIntervalRegions` restricts
+  the construction to [open sets](../content/families/ultrafilter-intervals/index.md).
+  `UltrafilterIntervalExamples` compares intervals and disconnected sets,
+  keeping a basis of compact open sets and unique sequential limits.
 
 ### Hausdorff paths and arcs
 
@@ -3052,6 +3099,13 @@ limits and the full property profile. `Spaces/VaughanLocalCountability.lean`
 enriches the existing Vaughan construction with countability of bounded-rank
 parts and compact countable open neighbourhoods.
 
+
+### Subspaces of van Douwen’s space
+
+* `Spaces.VanDouwenSubspaces` proves the KC square property of every
+  [proper subspace](../content/families/van-douwen-subspaces/index.md).
+  `VanDouwenDensity` and `VanDouwenAlpha` study density and convergence,
+  including the complement of a singleton.
 
 ### Todorčević's strong S-space
 
