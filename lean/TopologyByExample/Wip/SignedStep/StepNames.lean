@@ -62,10 +62,11 @@ structure LabelBook (c : ColumnSetup M) (e : ZFSet.{u}) {D : ZFSet.{u}} {hd : D 
   steps : plan.BorelSteps c.X c.S
   /-- The alphabet at a cut has no tags of earlier stages. -/
   alphabet : ∀ i, i ⊆ j → i ∈ insert j j → apply Y i = stagePool c.S c.spec.w e i
-  /-- The table stores the names of each step. -/
+  /-- The table stores the names of each step and the names of the entries. -/
   names : ∀ i ∈ j, ∀ J : (widePlan hg ho).Iter f (insert i i), ∀ hj : insert i i ⊆ j,
-    ∃ W R Z : J.prev.poset.Name, apply T i = ZFSet.pair W.code (ZFSet.pair R.code Z.code) ∧
-      StepNames c e J W R Z ∧ ∃ X, ∃ B : GuideLink J W X,
+    ∃ W R Z : J.prev.poset.Name, ∃ X, apply T i =
+        ZFSet.pair W.code (ZFSet.pair R.code (ZFSet.pair Z.code X)) ∧
+      StepNames c e J W R Z ∧ ∃ B : GuideLink J W X,
         B.Selects Z (plan.one J (ZFSet.empty_subset _) hj)
   /-- The table of projected exams. -/
   books : ZFSet.{u}
