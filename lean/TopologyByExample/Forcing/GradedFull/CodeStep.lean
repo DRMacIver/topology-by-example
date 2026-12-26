@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.GradedFull.Tuples
-public import TopologyByExample.Forcing.GradedFull.Fusion
+public import TopologyByExample.Forcing.BoundedQSet.Fusion
 public import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.TreePoset.Params
 import TopologyByExample.Forcing.ProperModels.TraceReflect

@@ -67,7 +67,7 @@ Their two generic sequences, taken with lengths from f on the even and on the od
 
 ## 4. (H) through countable supports, and from (H) to SH
 
-- Successor steps: apply (H) in V[G_gamma] to N[G_gamma]. Limit steps: the usual fusion along a cofinal omega-sequence. `LaverHitting.extension_limit` and `extension_of_succ` (LEAN, statements read) are for any countable-support specification `CSIterSpec`. Correct.
+- Successor steps: apply (H) in V[G_gamma] to N[G_gamma]. Limit steps: the usual fusion along a cofinal omega-sequence. `IndexedRows.extension_limit` and `extension_of_succ` (LEAN, statements read) are for any countable-support specification `CSIterSpec`. Correct.
 - *E5 (menger-alpha.md 2.12).* The text reflects H to H n V_alpha, "not necessarily a member of V_alpha". For tame posets this is enough. For (H) it is not: one needs that the set of q forcing some B in H n V_alpha to hit E' is met by the generic, so this set must be in V_alpha.
   Repair: with CH at the stages and the aleph2-chain condition, H n V_alpha is in V_alpha for club many alpha of cofinality omega1. This is the reflection lemma of 2.11. L_A has aleph1 conditions under CH and is proper, so it has the aleph2-isomorphism condition (`isPicIn_of_finSeqs`, LEAN, statement read, for proper posets of sets of finite sequences).
 

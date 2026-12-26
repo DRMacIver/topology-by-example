@@ -50,8 +50,8 @@ theorem _root_.TopologyByExample.Forcing.RowHitting.TotallyProper.keepsTowers {N
   obtain ⟨E, hE, hmono, hAE⟩ := exists_decisions N Q hH hA omega_mem
   have hQ := Q.P_mem
   have hle := Q.le_mem
-  obtain ⟨S, hSH, hS, -⟩ := hH.meets_definable_denseBelow hH.one_mem (Q := Settles Q E)
-    (by unfold Settles; unfold ForcingPoset.Le; zfdef) fun q hq _ ↦ by
+  obtain ⟨S, hSH, hS, -⟩ := hH.meets_definable_denseBelow hH.one_mem (Q := RowHitting.Settles Q E)
+    (by unfold RowHitting.Settles; unfold ForcingPoset.Le; zfdef) fun q hq _ ↦ by
       obtain ⟨S, hS, hs⟩ := h.exists_settles hE hq
       exact ⟨S, hS.mem_left, hS, hs⟩
   have hSN : S ∈ N.carrier := trans hQ (hH.subset hSH)

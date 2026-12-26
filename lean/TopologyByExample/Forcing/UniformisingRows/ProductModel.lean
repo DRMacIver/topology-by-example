@@ -10,11 +10,12 @@ public import TopologyByExample.Forcing.UniformisingRows.ProductMartin
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Examples.ModelProfiles
 import TopologyByExample.Forcing.Examples.NSVGammaNModel
+import TopologyByExample.Forcing.GenericLSpace.MixedBook
 import TopologyByExample.Forcing.QSetIteration.Ground
 import TopologyByExample.Forcing.RandomTreeIteration.QSet
 import TopologyByExample.Forcing.SouslinExtension.Sequences
 import TopologyByExample.Forcing.UniformisingRows.CodedCatch
-import TopologyByExample.Forcing.UniformisingRows.DefaultBook
+import TopologyByExample.Forcing.UniformisingRows.NamedBook
 import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import all TopologyByExample.Forcing.QSetIteration.Model
 import all TopologyByExample.Forcing.RandomTreeIteration.Model
@@ -118,11 +119,9 @@ private theorem exists_product_book (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.car
     simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     exact ⟨rndBinSeqs_mem, hJ⟩
   obtain ⟨Θ, hΘ, hspec⟩ := Narrow.exists_property.{u}
-  obtain ⟨B, hB, hhit, hlate⟩ := FSBook.exists_book_or M hGCH (Φ := FSBook.Witnessed Ψ) (.ex hΨ) hΘ
+  obtain ⟨B, hB, hhit, hlate⟩ := Book.exists_mixed M hGCH (Ψ := FSBook.Witnessed Ψ) (.ex hΨ) hΘ
     hp (q := ZFSet.pair ZFSet.omega (ZFSet.pair FS (levels J)))
-    (pair_mem omega_mem (pair_mem FS_mem hL)) (fun N R ⟨e, _, h⟩ ↦ by
-      rw [h1M] at h ⊢
-      exact ((hΨi _ _ _).mp h).1) fun B α hα K hK ↦ by
+    (pair_mem omega_mem (pair_mem FS_mem hL)) fun B α hα K hK ↦ by
       have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
       obtain ⟨R, hR, hRs, h⟩ := exists_isCopy (B.chIn_stage hCH hα hK) (hMK hL)
       rw [ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hα)) hK] at hRs h
@@ -153,7 +152,7 @@ private theorem exists_product_book (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.car
       refine (productThin_iff (hQP.trans h1.symm)).mp ?_
       rw [h1, h1M, hQl]
       exact h
-    · obtain ⟨c, hc, hcl, hcc⟩ := (good_of_isCopy hCH hL hβ (hcopy hβ h)).2 K hK
+    · obtain ⟨c, hc, hcl, hcc⟩ := (good_of_isCopy hL hβ (hcopy hβ h)).2 K hK
       refine b3_prod_hasCCC_of_sigmaCentred Q _ (isSigmaCentredIn_of_colours (M := M.carrier) Q
         (hQP ▸ hW) hc (hQP ▸ hcl.func) fun n _ A hA hAn ↦ ?_) (lift_hasCCC_of_prod hccc hP hK)
       rw [hQP] at hA ⊢
@@ -161,9 +160,9 @@ private theorem exists_product_book (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.car
       exact hcc {ξ | ξ ∈ A} ((mem_finSubsetsIn_iff hW).mp hA).2 n hAn
   · rcases hB β hβ with h | h
     · exact .inr (hnice hβ h K hK)
-    · obtain ⟨c, hc, hcl, -⟩ := (good_of_isCopy hCH hL hβ (hcopy hβ h)).2 K hK
+    · obtain ⟨c, hc, hcl, -⟩ := (good_of_isCopy hL hβ (hcopy hβ h)).2 K hK
       exact .inl ⟨c, hc, hcl⟩
-  · refine not_meagreUniformity_and_not_meagreCovering hCH hJ hJi hL (fun γ hγ ↦ ?_) hG
+  · refine not_meagreUniformity_and_not_meagreCovering hJ hJi hL (fun γ hγ ↦ ?_) hG
     obtain ⟨α, hα, hγα, h⟩ := hlate γ hγ
     exact ⟨α, hα, hγα, hcopy hα h⟩
 

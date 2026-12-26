@@ -17,7 +17,7 @@ import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.AlphaModels.CofinalReals
+import TopologyByExample.Forcing.AlphaModels.SummableReals
 import TopologyByExample.Forcing.AlphaModels.FairMixed
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
@@ -60,9 +60,7 @@ theorem exists_ctm_qset_not_hitting (s : Prop) :
   obtain ⟨X, hX, Y, hY, hfX, hfY, hc⟩ := exists_fair hCH
   obtain ⟨x, i, B, hB⟩ := exists_codes (N := M.carrier)
   obtain ⟨b, hb, hbf, hbook, hhit, hcof, hsep⟩ := exists_real_book summablePoset M hGCH hCH
-    (pureFormula_slimIf s) (empty_mem M.carrier) (fun T O h ↦ by
-      obtain ⟨ξ, -, h⟩ := h.2.nonempty
-      exact ZFSet.notMem_empty _ h) hB.B_mem
+    (pureFormula_slimIf s) (empty_mem M.carrier) hB.B_mem
   have hκ := ZFSet.mem_insert (aleph2In M.carrier) (aleph2In M.carrier)
   let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) hκ
   have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ hκ

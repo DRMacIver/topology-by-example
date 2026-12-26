@@ -64,12 +64,12 @@ private theorem exists_iteration (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
     simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     exact ⟨rndBinSeqs_mem, hJ⟩
   obtain ⟨B, hB, hBl⟩ := Book.exists_companion_book M hGCH questions_mem hL
-  refine ⟨_, B, hBl, fun α hα ↦ ?_, Book.kept_of_companions hCH hL questions_mem
+  refine ⟨_, B, hBl, fun α hα ↦ ?_, Book.kept_of_companions hL questions_mem
     isCountableIn_questions hB, fun G hG ↦ ?_⟩
   · obtain ⟨F, -, h⟩ := hB α hα
-    exact h.good hCH hL
+    exact h.good hL
   · obtain ⟨F, hF, he⟩ := Book.exists_listed_empty M
-    refine not_meagreUniformity_and_not_meagreCovering hCH hJ hJi hL (fun γ hγ ↦ ?_) hG
+    refine not_meagreUniformity_and_not_meagreCovering hJ hJi hL (fun γ hγ ↦ ?_) hG
     obtain ⟨α, hα, hγα, h⟩ := hBl F hF γ hγ
     refine ⟨α, hα, hγα, fun K hK ↦ ?_⟩
     have := h K hK

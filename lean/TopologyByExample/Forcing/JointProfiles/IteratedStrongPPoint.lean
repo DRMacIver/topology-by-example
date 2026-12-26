@@ -329,7 +329,7 @@ theorem noStrongPPointIn_of_freeIn (hG : IsGeneric (full S) G) (hAll : AllPic S)
 /-- **The Mathias model has no strong P-point.** -/
 theorem Mathias.noStrongPPointIn (hG : IsGeneric (mathiasIterPoset M) G) (hCH : CHIn M.carrier) :
     NoStrongPPointIn (M.extend _ hG).carrier :=
-  noStrongPPointIn_of_freeIn (S := mathiasIterSpec M) hG allPic_mathias hCH
+  noStrongPPointIn_of_freeIn (S := mathiasIterSpec M) hG ProperIteration.allPic_mathias hCH
     fun _ hα _ hT h hf ↦ freeIn_mathiasIter hG hα hT h hf
 
 end TopologyByExample.Forcing

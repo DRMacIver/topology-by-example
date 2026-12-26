@@ -391,7 +391,7 @@ variable {M : CTM.{u}} {B : Book M} {J : ZFSet.{u}}
 
 /-- A stage which uses a copy of the poset is good, and its relation has a clustered colouring such
 that finitely many conditions of one colour have a common lower bound. -/
-theorem good_of_isCopy (hCH : CHIn M.carrier) (hL : L ∈ M.carrier) {β : ZFSet.{u}}
+theorem good_of_isCopy (hL : L ∈ M.carrier) {β : ZFSet.{u}}
     (hβ : β ∈ aleph2In M.carrier)
     (h : ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K, ∃ e ∈ (M.extend _ hK).carrier,
       IsCopy (M.extend _ hK).carrier ZFSet.omega FS L (B.rel hβ K) (aleph1In M.carrier) e) :
@@ -413,14 +413,14 @@ theorem good_of_isCopy (hCH : CHIn M.carrier) (hL : L ∈ M.carrier) {β : ZFSet
   all_goals
     obtain ⟨e, he, hc⟩ := h K hK
     have hs : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-    obtain ⟨c, hc, h1, h2, h3⟩ := hc.exists_clustered (B.chIn_stage hCH hβ hK) (hs hL)
+    obtain ⟨c, hc, h1, h2, h3⟩ := hc.exists_clustered (hs hL)
       (hs aleph1In_mem) he
   · exact hasCCC_of_colouring hc h1.func h2
   · exact ⟨c, hc, h1, h3⟩
 
 /-- If copies of the poset are used at arbitrarily late stages, then `non(ℳ)` and `cov(ℳ)` are
 larger than `ℵ₁` in the last model. -/
-theorem not_meagreUniformity_and_not_meagreCovering (hCH : CHIn M.carrier) (hJM : J ∈ M.carrier)
+theorem not_meagreUniformity_and_not_meagreCovering (hJM : J ∈ M.carrier)
     (hJ : IsInjection rndBinSeqs ZFSet.omega J) (hL : levels J ∈ M.carrier)
     (hlate : ∀ γ ∈ aleph2In M.carrier, ∃ β, ∃ hβ : β ∈ aleph2In M.carrier, γ ∈ β ∧
       ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K, ∃ e ∈ (M.extend _ hK).carrier,
@@ -450,7 +450,7 @@ theorem not_meagreUniformity_and_not_meagreCovering (hCH : CHIn M.carrier) (hJM 
     have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
     have hKG := Book.extend_mono B.index_top (B.index_lt hβ) (hord hβ) hG hK
     obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ := b3_fsIter_stage_generic_filter M B.mem B.func hβ
-      (good_of_isCopy hCH hL hβ hcopy).1 hG
+      (good_of_isCopy hL hβ hcopy).1 hG
     obtain ⟨e, he, hc⟩ := hcopy _ hK
     obtain ⟨S, hS, h⟩ := exists_stems hc (hMK hL) (hMK aleph1In_mem) he hKG hH hHO hdir hgen
     exact ⟨_, (M.extend _ hK).model, hMK, hKG, fun X hX ↦ Book.extend_res_mono B.index_top

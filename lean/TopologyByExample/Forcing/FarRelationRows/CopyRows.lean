@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ConvergenceModels.Rows.Requirements
+public import TopologyByExample.Forcing.ProperModels.TreeIterand
 public import TopologyByExample.Forcing.FarRelationRows.Uniformity
 public import TopologyByExample.Forcing.FarRelationRows.NoQSet
 import TopologyByExample.Forcing.CoherentTree.Truth

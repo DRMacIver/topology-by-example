@@ -130,7 +130,7 @@ $2^{\aleph_2}=\mathfrak c=\kappa$ by counting names.
 
 The final step [eliminates uncountable $Q$-sets](../../../lean/TopologyByExample/Forcing/SouslinExtension/QSet.lean),
 so $\mathfrak t$ falls to $\aleph_1$. We use the
-[bound on tests](../../../lean/TopologyByExample/Forcing/NarrowColumns/Preservation.lean)
+[bound on tests](../../../lean/TopologyByExample/Forcing/ConvergenceModels/Small.lean)
 already obtained in $W$. Suppose a condition forces that $\dot F$ is
 a free filter and $\dot K$ a dense family. For each stronger condition
 $s$, take the sets forced by $s$ into $\dot F$ and the sets which

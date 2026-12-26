@@ -90,12 +90,6 @@ theorem pureFormula_inClass : PureFormula (InClass.{u}) := by
             let ⟨a, b, c, d, e, f, g⟩ := h' J hJ Y hY he
             ⟨a, b, c, d, e, f, g⟩⟩⟩
 
-/-- The empty relation does not belong to the class. -/
-theorem not_inClass_empty {T : Set ZFSet.{u}} {O p : ZFSet.{u}} :
-    ¬ InClass T (FSBook.env ∅ O p) := by
-  rintro ⟨⟨ξ, -, h⟩, -⟩
-  exact ZFSet.notMem_empty _ h
-
 /-- The class passes to smaller models. -/
 theorem KeepingOrder.anti {T T' : Set ZFSet.{u}} (hs : T ⊆ T') {J Y O R : ZFSet.{u}}
     (h : KeepingOrder T' J Y O R) : KeepingOrder T J Y O R :=

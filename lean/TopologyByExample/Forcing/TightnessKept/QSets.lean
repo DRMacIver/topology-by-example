@@ -112,19 +112,13 @@ theorem Book.Tame.keepsSteps {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}} {I 
 /-- In the last model of the iteration increasing `ω₁`-towers have inseparable steps. -/
 private theorem inseparableStepsIn_of_ready {M₀ M : CTM.{u}} {d : EscapeData.{u}} {B : Book M}
     {s : Prop} {G : Set ZFSet.{u}} {hG : IsGeneric (B.poset B.index_top) G}
-    (h : M₀.carrier ⊆ M.carrier ∧ GCHIn M.carrier ∧ d.Z = powersetIn M₀.carrier ZFSet.omega ∧
-      d.F = b3FinSubsetsIn M₀.carrier ZFSet.omega ∧ (∃ j ∈ M.carrier, IsJoin d j) ∧
-      B.Ready d (ZFSet.prod rndBinSeqs d.F) s ∧ B.Tame d (ZFSet.prod rndBinSeqs d.F)) :
-    InseparableStepsIn (M.extend _ hG).carrier := by
-  obtain ⟨hsub, hGCH, -, hF, -, hr, hTame⟩ := h
-  have hω₀ : ZFSet.omega.{u} ∈ M₀.carrier := omega_mem
-  have hFc : IsCountableIn M₀.carrier (b3FinSubsetsIn M₀.carrier ZFSet.omega) :=
-    b3_hasInjectionIn_finSubsetsIn hω₀ hω₀ (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
-      isCountableIn_omega
-  refine (hTame.keepsSteps hr.data hr.index (hF ▸ hFc.in_larger_model hsub)).inseparableStepsIn
-    hr.questions ?_ (gchIn_implies_chIn hGCH) hG
-  rw [hF]
-  exact omega_injects_neighbourhoods.in_larger_model hsub
+    (h : CohenStart M₀ M d ∧ B.Ready d (ZFSet.prod rndBinSeqs d.F) s ∧
+      B.Tame d (ZFSet.prod rndBinSeqs d.F)) : InseparableStepsIn (M.extend _ hG).carrier := by
+  obtain ⟨h, hr, hTame⟩ := h
+  refine (hTame.keepsSteps hr.data hr.index h.isCountableIn_finite).inseparableStepsIn
+    hr.questions ?_ (gchIn_implies_chIn h.gch) hG
+  rw [h.finite]
+  exact omega_injects_neighbourhoods.in_larger_model h.sub
 
 /-- The profile of a model with an uncountable `Q`-set in which `cov(ℳ) > ℵ₁ = non(ℳ)`. -/
 private theorem holds {N : CTM.{u}} {sh : Bool} (hc : ContinuumEqAleph2In N.carrier)
@@ -150,7 +144,7 @@ theorem realised_qset_tree_inseparableSteps : ∃ N : CTM.{u},
   obtain ⟨M₀, hGCH, T, hT, hST, -⟩ := exists_ctm_gch_souslinPair.{u}
   obtain ⟨M, d, B, G, hG, hd, hc, -, hQ, hcov, hn, -, h⟩ := exists_qset_iteration False M₀ hGCH
   exact ⟨_, holds hc hQ hcov hn (iff_of_false Bool.false_ne_true (not_not_intro
-    ⟨T, subset_genericExtension _ hG.one_mem (hd.1 hT), h id T hT hST⟩)), hc,
+    ⟨T, subset_genericExtension _ hG.one_mem (hd.1.sub hT), h id T hT hST⟩)), hc,
     inseparableStepsIn_of_ready hd⟩
 
 /-- **An uncountable `Q`-set without Souslin trees with inseparable steps.** In one model

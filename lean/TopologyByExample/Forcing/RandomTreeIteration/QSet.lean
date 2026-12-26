@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.RandomTreeIteration.Labels
 public import TopologyByExample.Forcing.TightnessKept.Steps
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.CohenGround
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import all TopologyByExample.Forcing.QSetIteration.Model
 import all TopologyByExample.Forcing.RandomTreeIteration.Model
 import all TopologyByExample.Forcing.RandomTreeIteration.Runs
@@ -86,11 +84,8 @@ theorem exists_narrow_book {M₀ M : CTM.{u}} {d : EscapeData.{u}} (h : Pattern.
   obtain ⟨j, hj, hJ⟩ := h.join
   have hd := h.data
   have hW := h.index
-  have hω := omega_mem (M := M₀.carrier)
-  have hωω := prod_mem hω hω
-  have hFc := h.countable hωω
-    (hasInjectionIn_card_prod_self hω (isCardinalIn_alephNatIn 0) fun _ h ↦ h)
-  have hI := prod_mem (h.sub hωω) hd.F
+  have hFc := h.isCountableIn_questions
+  have hI := h.questions_mem
   have h1 := aleph1In_mem (M := M.carrier)
   obtain ⟨B, hRet, hB, hm⟩ := exists_nice_or_narrow M h.gch hd hW hI sh
   have hr := h.ready hI hRet
@@ -108,28 +103,13 @@ theorem exists_narrow_book {M₀ M : CTM.{u}} {d : EscapeData.{u}} (h : Pattern.
     fun k hk b hb ↦ by
       have hbM : b ∈ M.carrier :=
         TransitiveModel.trans (TransitiveModel.trans omega_mem (zfNat_mem_omega 2)) hb
-      have hc := Book.catchesLabelled_extend hd hW hj hJ (fun O hO ↦ ?_)
-        (fun y hy k hk ↦ ?_) (h.sub hωω) hFc hTemp (runs_mem hd.W hd.l hbM) (starts_mem hk)
-        (fun e he ↦ subset_of_mem_starts he) (hW ▸ spined_runs (N := M.carrier) (W := d.W))
+      have hc := Book.catchesLabelled_extend hd hW hj hJ (fun _ ↦ h.exists_bound)
+        (fun y _ _ hk ↦ h.sdiff_mem hk y) (prod_mem omega_mem omega_mem) hFc hTemp
+        (runs_mem hd.W hd.l hbM) (starts_mem hk) (fun e he ↦ subset_of_mem_starts he)
+        (hW ▸ spined_runs (N := M.carrier) (W := d.W))
         (hW ▸ h.escapes.catchesLabelled_runs hd hk hb) _ B.index_top G hG
-      · rw [h1N, ← hW] at *
-        exact hc.catches hr.zero_label hr.zero_finite
-      · rw [h.finite, mem_finSubsetsIn_iff hω] at hO
-        obtain ⟨hOω, hOf⟩ := hO
-        obtain ⟨m, hm⟩ := (hOf.preimage (f := zfNat.{u})
-          (fun _ _ _ _ h ↦ zfNat_injective h)).bddAbove
-        refine ⟨zfNat (m + 1), zfNat_mem_omega _, fun i hi ↦ ?_⟩
-        obtain ⟨i, rfl⟩ := mem_omega_iff.mp (hOω hi)
-        exact zfNat_mem_iff.mpr (Nat.lt_succ_of_le (hm hi))
-      · rw [h.labels] at hy
-        rw [h.finite, mem_finSubsetsIn_iff hω]
-        refine ⟨fun i hi ↦ isOrdinal_omega.isTransitive _ hk (ZFSet.mem_sdiff.mp hi).1, ?_⟩
-        obtain ⟨m, rfl⟩ := mem_omega_iff.mp hk
-        refine ((Finset.range m).finite_toSet.image zfNat.{u}).subset fun i hi ↦ ?_
-        have hi := (ZFSet.mem_sdiff.mp hi).1
-        obtain ⟨i, rfl⟩ := mem_omega_iff.mp
-          (isOrdinal_omega.isTransitive _ (zfNat_mem_omega m) hi)
-        exact ⟨i, by simpa using zfNat_mem_iff.mp hi, rfl⟩
+      rw [h1N, ← hW] at *
+      exact hc.catches h.zero_label h.zero_finite
   have hlf : ZFSet.IsFunc (aleph1In (M.extend _ hG).carrier)
       (cantorRealsIn (M.extend _ hG).carrier) d.l := by
     rw [h1N, ← hW]

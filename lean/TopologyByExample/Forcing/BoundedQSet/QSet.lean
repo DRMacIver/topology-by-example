@@ -14,9 +14,12 @@ import TopologyByExample.Forcing.Internal.Selector
 /-!
 # A `Q`-set from an almost disjoint family
 
-Suppose that for every set `Y` of countable ordinals there is a set of natural numbers which almost
-contains the rows of `A` with index in `Y` and is almost disjoint from the other rows. Then the
-characteristic functions of the rows of `A` form an uncountable `Q`-set.
+Let `A` be a sequence of `ω₁` sets of natural numbers. A set `P` codes a set `Z` of indices if it
+almost contains exactly those rows of `A` whose index belongs to `Z`. If the rows are different
+and every set of indices is coded, then the characteristic functions of the rows form an uncountable
+`Q`-set (`existsQSetIn_of_rows`). Infinite almost disjoint rows are different, and a set which
+almost contains the rows with index in `Z` and is almost disjoint from the others codes `Z`
+(`IsAlmostDisjoint.codes`).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -53,17 +56,9 @@ theorem IsRow.unique {x y i : ZFSet.{u}} (hx : IsPoint x) (hy : IsPoint y) (h : 
     · exact (h' k hk).mpr ((h k hk).mp hz)
   exact ZFSet.ext fun _ ↦ ⟨fun hz ↦ key hx hy h h' hz, fun hz ↦ key hy hx h' h hz⟩
 
-namespace Setting
-
-variable (S : Setting V B A e Y)
-
-include S
-
 /-- The characteristic functions of the rows of `A`. -/
-private theorem exists_row_point {i : ZFSet.{u}} (hi : i ∈ aleph1In V) :
+theorem exists_row_point {i : ZFSet.{u}} (hA : A ∈ V) (hiV : i ∈ V) :
     ∃ x ∈ cantorRealsIn V, IsRow A x i := by
-  have hA := S.memA
-  have hiV := trans aleph1In_mem hi
   have h1 : zfNat.{u} 1 ∈ V := trans omega_mem (zfNat_mem_omega 1)
   have h2 : zfNat.{u} 2 ∈ V := trans omega_mem (zfNat_mem_omega 2)
   have h0 : (∅ : ZFSet.{u}) ∈ V := empty_mem V
@@ -90,22 +85,22 @@ private theorem exists_row_point {i : ZFSet.{u}} (hi : i ∈ aleph1In V) :
     · exact h.1
     · exact (one_ne_empty h.2).elim
 
-/-- Different rows of `A` have different characteristic functions. -/
-private theorem index_unique {x i j : ZFSet.{u}} (hi : i ∈ aleph1In V) (hj : j ∈ aleph1In V)
-    (h : IsRow A x i) (h' : IsRow A x j) : i = j := by
-  by_contra hne
-  obtain ⟨a, ha⟩ := Filter.eventually_atTop.mp (S.disjoint hi hj hne)
-  obtain ⟨k, hk, hak, hkA⟩ := S.tower.2.2.2.1 i hi _ (zfNat_mem_omega a)
-  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
-  exact ha k (zfNat_subset_iff.mp hak) hkA ((h' _ hk).mp ((h _ hk).mpr hkA))
+/-- The set `P` almost contains exactly those rows with index in `I` whose index belongs to `Y`. -/
+def Codes (I A Y P : ZFSet.{u}) : Prop :=
+  ∀ i ∈ I, i ∈ Y ↔ ∀ᶠ k : ℕ in Filter.atTop, ZFSet.pair i (zfNat k) ∈ A → zfNat k ∈ P
 
-/-- If all sets of indices can be separated, then there is an uncountable `Q`-set. -/
-theorem existsQSetIn (hsep : ∀ Z ∈ V, Z ⊆ aleph1In V → ∃ P ∈ V, ∀ i ∈ aleph1In V,
-      ∀ᶠ k : ℕ in Filter.atTop, ZFSet.pair i (zfNat k) ∈ A → (zfNat k ∈ P ↔ i ∈ Z)) :
-    ExistsQSetIn V := by
+/-- The set `P` almost contains the rows with index in `Y` and is almost disjoint from the other
+rows with index in `I`. -/
+def Separates (I A Y P : ZFSet.{u}) : Prop :=
+  ∀ i ∈ I, ∀ᶠ k : ℕ in Filter.atTop, ZFSet.pair i (zfNat k) ∈ A → (zfNat k ∈ P ↔ i ∈ Y)
+
+/-- **A `Q`-set from codes of rows.** If the rows of `A` are different from each other and all sets
+of indices are coded, then their characteristic functions form an uncountable `Q`-set. -/
+theorem existsQSetIn_of_rows (hA : A ∈ V)
+    (hindex : ∀ x, ∀ i ∈ aleph1In V, ∀ j ∈ aleph1In V, IsRow A x i → IsRow A x j → i = j)
+    (hsep : ∀ Z ∈ V, Z ⊆ aleph1In V → ∃ P ∈ V, Codes (aleph1In V) A Z P) : ExistsQSetIn V := by
   have hω := omega_mem (M := V)
   have h1 := aleph1In_mem (M := V)
-  have hA := S.memA
   have hR := cantorRealsIn_mem (M := V)
   have hn1 : zfNat.{u} 1 ∈ V := trans hω (zfNat_mem_omega 1)
   have hrow : Definable2 V (IsRow A) := by unfold IsRow; zfdef
@@ -115,7 +110,7 @@ theorem existsQSetIn (hsep : ∀ Z ∈ V, Z ⊆ aleph1In V → ∃ P ∈ V, ∀ 
   refine ⟨X, hX, fun hc ↦ ?_, ZFSet.sep_subset, fun Z hZ hZX ↦ ?_⟩
   · obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable (P := fun i x ↦ IsRow A x i) h1 hX
       (by zfdef [hrow]) fun i hi ↦ by
-        obtain ⟨x, hx, h⟩ := S.exists_row_point hi
+        obtain ⟨x, hx, h⟩ := exists_row_point hA (trans h1 hi)
         exact ⟨x, ZFSet.mem_sep.mpr ⟨hx, i, hi, h⟩, h⟩
     refine not_isCountableIn_aleph1In (hasInjectionIn_trans h1 hX hω
       ⟨g, hg, hgf, fun i hi j hj x _ hix hjx ↦ ?_⟩ hc)
@@ -123,12 +118,13 @@ theorem existsQSetIn (hsep : ∀ Z ∈ V, Z ⊆ aleph1In V → ∃ P ∈ V, ∀ 
     have h₂ := hgs j hj
     rw [apply_eq_of_mem (isFunction_of_isFunc hgf) hix] at h₁
     rw [apply_eq_of_mem (isFunction_of_isFunc hgf) hjx] at h₂
-    exact S.index_unique hi hj h₁ h₂
+    exact hindex _ i hi j hj h₁ h₂
   let I := ZFSet.sep (fun i ↦ ∃ x ∈ Z, IsRow A x i) (aleph1In V)
   have hI : I ∈ V := sep_mem_of_definable (by zfdef [hrow]) h1
   obtain ⟨P, hP, hPs⟩ := hsep I hI ZFSet.sep_subset
   have hB := rndBinSeqs_mem (M := V)
   have hPB := powersetIn_mem hB
+  -- The branches of the `m`-th tree have their ones beyond `m` in `P`.
   let In (m s : ZFSet.{u}) := ∀ k ∈ ZFSet.omega.{u}, m ⊆ k → ZFSet.pair k (zfNat 1) ∈ s → k ∈ P
   have hIn : Definable2 V In := by unfold In; zfdef
   let Eq (m T : ZFSet.{u}) := ∀ s ∈ rndBinSeqs.{u}, s ∈ T ↔ In m s
@@ -148,31 +144,68 @@ theorem existsQSetIn (hsep : ∀ Z ∈ V, Z ⊆ aleph1In V → ∃ P ∈ V, ∀ 
   · obtain ⟨m, hm⟩ := mem_ran.mp hT
     exact ⟨m, (ZFSet.pair_mem_prod.mp (hgf.1 hm)).1, hm⟩
   obtain ⟨i, hi, hxi⟩ := (ZFSet.mem_sep.mp hx).2
-  obtain ⟨a, ha⟩ := Filter.eventually_atTop.mp (hPs i hi)
   constructor
   · intro hxZ
-    have hiI : i ∈ I := ZFSet.mem_sep.mpr ⟨hi, x, hxZ, hxi⟩
+    obtain ⟨a, ha⟩ := Filter.eventually_atTop.mp
+      ((hPs i hi).mp (ZFSet.mem_sep.mpr ⟨hi, x, hxZ, hxi⟩))
     refine ⟨_, mem_ran.mpr ⟨_, hgm (zfNat_mem_omega a)⟩, fun s hs hsx ↦ ?_⟩
     refine (hgs _ (zfNat_mem_omega a) s hs).mpr fun k hk hak hks ↦ ?_
     obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
-    exact (ha k (zfNat_subset_iff.mp hak) ((hxi _ hk).mp (hsx hks))).mpr hiI
+    exact ha k (zfNat_subset_iff.mp hak) ((hxi _ hk).mp (hsx hks))
   · rintro ⟨T, hT, hxT⟩
     obtain ⟨m, hm⟩ := mem_ran.mp hT
     have hmω := (ZFSet.pair_mem_prod.mp (hgf.1 hm)).1
     have hT' := hgs m hmω
     rw [apply_eq_of_mem (isFunction_of_isFunc hgf) hm] at hT'
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp hmω
-    obtain ⟨k, hk, hak, hkA⟩ := S.tower.2.2.2.1 i hi _ (zfNat_mem_omega (max a m))
-    obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
-    have hak := zfNat_subset_iff.mp hak
-    have hkx := (hxi _ hk).mpr hkA
-    obtain ⟨s, hs, hsx, hks, -⟩ := exists_node_above (hXp hx) empty_mem_rndBinSeqs (k+1)
-    obtain ⟨c, hc⟩ := mem_dom.mp (hks (zfNat_mem_iff.mpr (Nat.lt_succ_self k)))
-    obtain rfl := (isFunction_of_isFunc (hXp hx)).2 _ _ _ (hsx hc) hkx
-    have hkP := (hT' s hs).mp (hxT s hs hsx) _ hk (zfNat_subset_iff.mpr (by omega)) hc
-    obtain ⟨-, y, hy, hyi⟩ := ZFSet.mem_sep.mp ((ha k (by omega) hkA).mp hkP)
+    have hiI : i ∈ I := (hPs i hi).mpr (Filter.eventually_atTop.mpr ⟨m, fun k hmk hkA ↦ by
+      have hk := zfNat_mem_omega.{u} k
+      have hkx := (hxi _ hk).mpr hkA
+      obtain ⟨s, hs, hsx, hks, -⟩ := exists_node_above (hXp hx) empty_mem_rndBinSeqs (k + 1)
+      obtain ⟨c, hc⟩ := mem_dom.mp (hks (zfNat_mem_iff.mpr (Nat.lt_succ_self k)))
+      obtain rfl := (isFunction_of_isFunc (hXp hx)).2 _ _ _ (hsx hc) hkx
+      exact (hT' s hs).mp (hxT s hs hsx) _ hk (zfNat_subset_iff.mpr hmk) hc⟩)
+    obtain ⟨-, y, hy, hyi⟩ := ZFSet.mem_sep.mp hiI
     exact hxi.unique (hXp hx) (hXp (hZX hy)) hyi ▸ hy
 
-end Setting
+/-- The sections of `A` with index in `ω₁` are infinite and almost disjoint. -/
+structure IsAlmostDisjoint (V : Set ZFSet.{u}) [TransitiveModel V] (A : ZFSet.{u}) : Prop where
+  mem : A ∈ V
+  inf : ∀ i ∈ aleph1In V, ∀ n : ℕ, ∃ k, n ≤ k ∧ ZFSet.pair i (zfNat k) ∈ A
+  disjoint : ∀ i ∈ aleph1In V, ∀ j ∈ aleph1In V, i ≠ j → ∀ᶠ k : ℕ in Filter.atTop,
+    ZFSet.pair i (zfNat k) ∈ A → ZFSet.pair j (zfNat k) ∉ A
+
+namespace IsAlmostDisjoint
+
+variable (S : IsAlmostDisjoint V A)
+
+include S
+
+/-- **A `Q`-set from an almost disjoint family.** If all sets of indices are coded, then there is an
+uncountable `Q`-set. -/
+theorem existsQSetIn_of_codes
+    (hsep : ∀ Z ∈ V, Z ⊆ aleph1In V → ∃ P ∈ V, Codes (aleph1In V) A Z P) : ExistsQSetIn V := by
+  refine existsQSetIn_of_rows S.mem (fun x i hi j hj h h' ↦ ?_) hsep
+  by_contra hne
+  obtain ⟨a, ha⟩ := Filter.eventually_atTop.mp (S.disjoint i hi j hj hne)
+  obtain ⟨k, hak, hkA⟩ := S.inf i hi a
+  have hk := zfNat_mem_omega.{u} k
+  exact ha k hak hkA ((h' _ hk).mp ((h _ hk).mpr hkA))
+
+/-- A set which separates `Y` from its complement codes `Y`, since the rows are infinite. -/
+theorem codes {P : ZFSet.{u}} (h : Separates (aleph1In V) A Y P) : Codes (aleph1In V) A Y P := by
+  refine fun i hi ↦ ⟨fun hiY ↦ (h i hi).mono fun k hk hkA ↦ (hk hkA).mpr hiY, fun h' ↦ ?_⟩
+  obtain ⟨a, ha⟩ := Filter.eventually_atTop.mp ((h i hi).and h')
+  obtain ⟨k, hk, hkA⟩ := S.inf i hi a
+  exact ((ha k hk).1 hkA).mp ((ha k hk).2 hkA)
+
+end IsAlmostDisjoint
+
+/-- The rows of the almost disjoint family below a tower are infinite and almost disjoint. -/
+theorem Setting.isAlmostDisjoint (S : Setting V B A e Y) : IsAlmostDisjoint V A := by
+  refine ⟨S.memA, fun i hi n ↦ ?_, fun i hi j hj ↦ S.disjoint hi hj⟩
+  obtain ⟨k, hk, hnk, hkA⟩ := S.tower.2.2.2.1 i hi _ (zfNat_mem_omega n)
+  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
+  exact ⟨k, zfNat_subset_iff.mp hnk, hkA⟩
 
 end TopologyByExample.Forcing.BoundedQSet

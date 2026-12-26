@@ -52,6 +52,13 @@ theorem Supplies.mono {A : CSIterSpec M κ} {Φ Ψ : ∀ N : CTM.{u}, ForcingPos
     (h : Supplies A Φ) (hi : ∀ N Q, Φ N Q → Ψ N Q) : Supplies A Ψ :=
   fun β hβ P ho Q h₁ h₂ h₃ K hK ↦ hi _ _ (h β hβ P ho Q h₁ h₂ h₃ K hK)
 
+/-- What an iterand supplies holds at each stage of the iteration. -/
+theorem Supplies.stage {A : CSIterSpec M κ} {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
+    (h : Supplies A Φ) (γ : ZFSet.{u}) (hγ : γ ∈ κ) (K : Set ZFSet.{u})
+    (hK : IsGeneric (csIterPoset M A (ZFSet.mem_insert_of_mem _ hγ)) K) :
+    Φ (M.extend _ hK) ((csIterStageQ M A hγ).eval hK) :=
+  h γ hγ _ rfl _ (csIterStageQ_QP _ hγ) (csIterStageQ_Qle _ hγ) (csIterStageQ_Qone _ hγ) K hK
+
 section Mix
 
 variable (A B : CSIterSpec M κ) {S : ZFSet.{u}} (hS : S ∈ M.carrier)

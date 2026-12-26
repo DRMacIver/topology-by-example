@@ -40,14 +40,6 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-/-- What an iterand supplies holds at each stage of the iteration. -/
-theorem ProperIteration.Supplies.stage {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
-    {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (h : Supplies S Φ) (γ : ZFSet.{u})
-    (hγ : γ ∈ κ) (K : Set ZFSet.{u})
-    (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hγ)) K) :
-    Φ (M.extend _ hK) ((csIterStageQ M S hγ).eval hK) :=
-  h γ hγ _ rfl _ (csIterStageQ_QP _ hγ) (csIterStageQ_Qle _ hγ) (csIterStageQ_Qone _ hγ) K hK
-
 /-- The model `N` is `W`, or an extension of `W` by a Souslin tree, or the extension of `W` by the
 collapse of the power set of `ω₁` to `ω₂`. -/
 inductive LastStep (W : CTM.{u}) : CTM.{u} → Prop

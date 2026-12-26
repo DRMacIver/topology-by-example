@@ -12,8 +12,6 @@ public import TopologyByExample.Forcing.PartitionForcing.Poset
 public import TopologyByExample.Forcing.PartitionPromise.Iterand
 public import TopologyByExample.Forcing.ProperModels.Cohen
 public import TopologyByExample.Forcing.SouslinFree.Countable.Requirements
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.ConvergenceModels.Rows.Requirements
 import TopologyByExample.Forcing.JointProfiles.NoPartition
 import TopologyByExample.Forcing.JointProfiles.SmallInvariants
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
@@ -41,27 +39,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel ProperIteration PartitionForcing PartitionPromise ProperPreservation
-
-/-- **Finitely decisive posets meet countably many traces.** -/
-theorem PartitionPromise.meetsTraces_of_finitelyDecisive {V : Set ZFSet.{u}} [TransitiveModel V]
-    {Q : ForcingPoset V} (hQ : FinitelyDecisive V Q) : RowHitting.MeetsTraces V Q := by
-  intro θ N A T hθ hr hw hn hP hl hA hc hd hT hTP
-  by_cases h1 : aleph1In V ∈ θ
-  · exact exists_meets hQ ⟨hθ, hr, h1, hn⟩ hP hl hA hc hd hT hTP
-  -- If `θ` is at most `ℵ₁` then the poset is countable, so it is contained in the submodel.
-  obtain ⟨κ, hκ, hi⟩ :=
-    exists_mem_hasInjectionIn_of_mem_heredCardLtIn hθ hr.1 (hn.2.2.1 hP)
-  have hκ1 : κ ∈ aleph1In V := by
-    rcases hr.1.1.mem_trichotomous (isOrdinal_aleph1In (M := V)) with h | h | h
-    · exact (isOrdinal_aleph1In (M := V)).isTransitive.mem_trans hκ h
-    · exact h ▸ hκ
-    · exact (h1 h).elim
-  have hPc : IsCountableIn V Q.P := hasInjectionIn_trans Q.P_mem (trans hθ hκ) omega_mem hi
-    (isCountableIn_of_mem_aleph1In hκ1)
-  have hsub := elemSubmodel_countable_subset hθ hr hw hn.2.2 hP hPc
-  refine ⟨T, .refl hTP, fun E hE r hr ↦ ?_⟩
-  obtain ⟨X, -, hXE, hXr⟩ := hd E hE r (hsub hr.mem_left) hr.mem_left
-  exact ⟨X, hXE, X, hXr.mem_left, hXr, .refl hXr.mem_left⟩
 
 namespace SplittingColumns
 

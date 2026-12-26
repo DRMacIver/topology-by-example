@@ -2668,16 +2668,20 @@ and a bound on its cutoff functions suffice to amalgamate the original
 rows. Passing to their countable union with the limit point makes
 the result independent of the size of the space.
 
-In `Forcing/LaverHitting`, `Reflect` finds an earlier stage at which
-a trace of the given family is already ω-hitting. The single-step proof
-in `Master` combines pure decisions with fusion on supported trees.
-`Successor` passes the tests to the quotient at the last coordinate.
-`Limit` mixes the extensions for countably many labels and takes the
-union of the resulting coherent prefixes. The comparison at a coordinate
-uses `Forcing/PPoint/LimitFollow` and `LimitCompare`. The extension theorem
-then gives preservation of ω-hitting families from each initial stage.
-`Model` combines reflection and preservation with the calculation of
-the bounding number in the same extension.
+In `Forcing/ConvergenceModels/OmegaHitting`, a trace of the given family
+is ω-hitting at an earlier stage of the iteration. The single-step proof in
+`Forcing/LaverHitting/Master` combines pure decisions with fusion on
+supported trees.
+
+The preservation theorem is in `Forcing/SouslinFree/Countable`, for all
+countable support iterations and for tests indexed by any set. `Successor`
+passes the tests to the quotient at the last coordinate. `Limit` mixes the
+extensions for countably many labels and takes the union of the resulting
+coherent prefixes. The comparison at a coordinate uses
+`Forcing/PPoint/LimitFollow` and `LimitCompare`. `Preserved` concludes that
+ω-hitting families stay ω-hitting from each initial stage.
+`Forcing/LaverHitting/Model` combines reflection and preservation with the
+calculation of the bounding number in the same extension.
 
 `Forcing/Bridge/LaverPrinciplesSentence` gives the joint sentence and
 `Axioms/Independence/LaverPrinciples` certifies both it and its negation.

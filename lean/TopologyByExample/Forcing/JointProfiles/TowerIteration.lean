@@ -8,13 +8,9 @@ module
 public import TopologyByExample.Forcing.ProperPreservation.FixedSuccessor
 public import TopologyByExample.Forcing.JointProfiles.TowerRows
 import all TopologyByExample.Forcing.LaverHitting.Successor
-import all TopologyByExample.Forcing.Iteration.CountableSupport
 import all TopologyByExample.Forcing.SouslinFree.Countable.Family
-import all TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Iterations keep towers
@@ -44,6 +40,7 @@ namespace TopologyByExample.Forcing
 
 namespace RowHitting.At
 
+open IndexedRows
 open ProperPreservation (RowPreservingAt)
 
 section Coordinate
@@ -61,8 +58,9 @@ private theorem coordinate_name (h : Model M.carrier θ N)
     (hpN : P.P ∈ N) (hlN : P.le ∈ N) (hoN : P.one ∈ N) (hcN : c ∈ N) (hcn : IsName P.P c)
     (hq : IsNGenericIn M.carrier P N q)
     (hh : H ∈ M.carrier) (hhn : IsName P.P H) (ho : P.one = ∅)
-    (hE : E ∈ N) (hfull : Full P E)
-    (hsub : ∀ c m i, ZFSet.pair c (ZFSet.pair m i) ∈ E → c ∈ P.P) (hit : HitAt M P N E H q)
+    (hE : E ∈ N) (hfull : Full ZFSet.omega P E)
+    (hsub : ∀ c m i, ZFSet.pair c (ZFSet.pair m i) ∈ E → c ∈ P.P)
+    (hit : HitAt ZFSet.omega M P N E H q)
     (ht : T ∈ N) (htn : IsName P.P T) (hproper : IsProperIn M.carrier P)
     (heval : ∀ G (hg : IsGeneric P G) e, Evaluates G E e →
       RowPreservingAt (M.extend P hg).carrier (Q.eval hg) e (val G c) (val G H)) :
@@ -71,8 +69,10 @@ private theorem coordinate_name (h : Model M.carrier θ N)
       ∃ S, ZFSet.pair q S ∈ twoStepP M P Q ∧
       IsNGenericIn M.carrier (twoStepPoset M P Q) N (ZFSet.pair q S) ∧
       ∀ G (hg : IsGeneric P G), q ∈ G →
-        Good (Q.eval hg) (genericSubmodel P N G) (val G S) (val G T) (val G H) (val G ε) := by
-  obtain ⟨ε, hεN, hεn, hv⟩ := row_name h hpN ho hE hsub
+        Good ZFSet.omega (Q.eval hg) (genericSubmodel P N G) (val G S) (val G T) (val G H)
+          (val G ε) := by
+  have hω := elemSubmodel_omega_mem h.mem h.regular h.omega h.elem.2.2 ⟨_, hE⟩
+  obtain ⟨ε, hεN, hεn, hv⟩ := row_name h hpN ho hω hE hsub
   have hε (G) (hg : IsGeneric P G) := (hv G hg).2
   obtain ⟨A, haM, han, hinj, -, haN, hmem, hav⟩ :=
     twoStep_canonical_QP_name M P Q h.mem h.regular h.omega h.elem ha
@@ -82,7 +82,8 @@ private theorem coordinate_name (h : Model M.carrier θ N)
   have hpH := h.elem.2.2.1 hpN
   have hpow := twoStep_powerset_P_mem_heredCardLtIn M P Q h.mem h.regular h.omega hpH hp
   have hs (G) (hg : IsGeneric P G) (hqg : q ∈ G) :
-      ∃ y, Good (Q.eval hg) (genericSubmodel P N G) y (val G T) (val G H) (val G ε) := by
+      ∃ y, Good ZFSet.omega (Q.eval hg) (genericSubmodel P N G) y (val G T) (val G H)
+        (val G ε) := by
     let V := (M.extend P hg).carrier
     have : TransitiveModel V := (M.extend P hg).model
     have he := elemSubmodel_generic_extension M P h.mem h.regular h.omega hpow h.elem
@@ -105,7 +106,7 @@ private theorem coordinate_name (h : Model M.carrier θ N)
       (mem_genericSubmodel_iff P hg.one_mem).mpr ⟨_, hcN, hcn, rfl⟩
     have hrows : MeetsSet (val G ε) ZFSet.omega := by
       refine ⟨fun _ hx ↦ hx, fun m hm ↦ ?_⟩
-      obtain ⟨i, hi, hc'⟩ := hfull.meets (h.trans hE) hg hm
+      obtain ⟨i, hi, hc'⟩ := hfull.meets omega_mem (h.trans hE) hg hm
       exact ⟨i, hi, (hε G hg m hm i hi).mpr hc'⟩
     have hhg (W) (hW : W ∈ genericSubmodel P N G) (hm : MeetsSet (val G ε) W) :
         ∃ i ∈ W, i ∈ val G H := by
@@ -125,7 +126,7 @@ private theorem coordinate_name (h : Model M.carrier θ N)
       ⟨(Q.eval hg).one, htr _ (he.2.2.1 hc) (Q.eval hg).one_mem_P, (Q.eval hg).one_mem_P⟩
     obtain ⟨y, -, hygen, hyhit⟩ := main htN htQ
     exact ⟨y, hygen, fun e ↦ (hv e).elim, hyhit⟩
-  obtain ⟨S, hS, hf, hg⟩ := mix M P Q h.elem.1 (h.trans ht) htn hh hhn (h.trans hεN) hεn
+  obtain ⟨S, hS, hf, hg⟩ := mix M P Q omega_mem h.elem.1 (h.trans ht) htn hh hhn (h.trans hεN) hεn
     hq.1 hs
   have hpair : ZFSet.pair q S ∈ twoStepP M P Q := mem_twoStepP.mpr ⟨hq.1, hS, hf⟩
   exact ⟨ε, hε, S, hpair, twoStep_isNGeneric_of_forced M P Q h.mem h.regular h.omega hp h.elem
@@ -185,7 +186,7 @@ private theorem extension_succ_name {M : CTM.{u}} {κ γ : ZFSet.{u}} (spec : CS
     hb' ha hl ho hcN (hc hn') hm.2.1 hh hn' rfl hE'.mem hE'.full hE'.sub hhit' ht htn
     (csIter_isProper_of_shelahIH spec hi (csIter_shelah_extension spec hproper hi)) hrow
   exact ⟨_, master spec hγ hs h hgn hb hβ hbg hp hm hte hpair hgen hgood,
-    hit spec hγ hs h hpow hgn hA hL hb hh hn' hE' ha hl hε hpair hgood⟩
+    hit spec hγ hs h hpow hgn hA hL hb hh hn' hE' hε hpair hgood⟩
 
 /-- Master conditions extend up to a stage if they do so at all successor stages below it. -/
 private theorem extension_below {M : CTM.{u}} {κ E c τ δ : ZFSet.{u}} (S : CSIterSpec M κ)
@@ -409,7 +410,7 @@ theorem freeIn_iterate (hproper : CSIterAllProper M S) (hlim : ∀ γ ∈ κ, in
   have hgood {K} (hK : IsGeneric P K) (hp : p₀ ∈ K) :=
     (freeTower_iff (fun _ hu _ hv ↦ (M.extend _ hK).model.trans hu hv)
       ⟨σ, hσ, hnσ, rfl⟩).mp (hgood K hK hp)
-  rw [prefix_val hnσ]
+  rw [IndexedRows.prefix_val hnσ]
   rintro _ ⟨δ, hδ, hnδ, rfl⟩ hinf
   by_contra! hno
   have hnσ' : IsName Q.P σ := name_later (S := S) (hk := hb) (hl := hα) hbα hnσ
@@ -463,7 +464,7 @@ theorem freeIn_iterate (hproper : CSIterAllProper M S) (hlim : ∀ γ ∈ κ, in
   have hgoodq {K} (hK : IsGeneric P K) (hqK : q ∈ K) :=
     hgood hK (hK.upward hqK hp₀.1 (hqp.trans hres))
   -- The complement meets all infinite sets of the generic submodel.
-  have hit : HitAt M P N (constTable e) τ q := by
+  have hit : IndexedRows.HitAt ZFSet.omega M P N (constTable e) τ q := by
     intro K hK hqK W hW hWm
     have hWi := meetsSet_tailRows.mp ((meetsRows_constTable hK.one_mem).mp hWm)
     obtain ⟨y, hy, he⟩ := hvτ hK hqK
@@ -493,18 +494,15 @@ theorem freeIn_iterate (hproper : CSIterAllProper M S) (hlim : ∀ γ ∈ κ, in
     · exact (csIter_isOrdinal S hγ).isTransitive.mem_trans hx haγ
   have hinfω : IsInfiniteSubOmega ZFSet.omega.{u} :=
     ⟨fun _ h ↦ h, fun n hn ↦ ⟨_, ZFSet.omega_succ hn, ZFSet.mem_insert _ _⟩⟩
+  have hωN := elemSubmodel_omega_mem h.mem h.regular hw h.elem.2.2 ⟨_, hσN⟩
   have hτne : ∃ s r, ZFSet.pair s r ∈ τ := by
-    have hWm : MeetsRows L (constTable e) ZFSet.omega :=
+    have hWm : IndexedRows.MeetsRows ZFSet.omega L (constTable e) ZFSet.omega :=
       (meetsRows_constTable hL.one_mem).mpr (meetsSet_tailRows.mpr hinfω)
-    have hωN := elemSubmodel_omega_mem h.mem h.regular hw h.elem.2.2 ⟨_, hσN⟩
     obtain ⟨i, -, hi⟩ := hit L hL hqL' ZFSet.omega ((mem_genericSubmodel_iff P hL.one_mem).mpr
       ⟨_, hm.check_mem hoN hωN, isName_check P.one_mem_P _, val_check hL.one_mem _⟩) hWm
     obtain ⟨s, r, hsr, -⟩ := mem_val.mp hi
     exact ⟨s, r, hsr⟩
-  have hrows : Rows S hb N (constTable e) := by
-    refine ⟨hEN, fun c m i hc ↦ (pair_constTable.mp hc).1 ▸ P.one_mem_P, fun R hR m hm ↦ ?_⟩
-    obtain ⟨i, hi, hie⟩ := nonemptyRows_tailRows.2 m hm
-    exact ⟨i, hi, R, .refl hR, _, P.one_mem_P, P.le_one R hR, pair_constTable.mpr ⟨rfl, hie⟩⟩
+  have hrows := rows_constTable S hb nonemptyRows_tailRows hωN hEN
   have hext : At.ExtendsAt M S (constTable e) σ τ hα := by
     refine At.extension_below S hlim (δ := α) (fun γ hγ hγα ↦
       At.extension_succ_name S hproper hγ (hlim γ hγ) (fun hn ↦ ?_)
@@ -524,8 +522,8 @@ theorem freeIn_iterate (hproper : CSIterAllProper M S) (hlim : ∀ γ ∈ κ, in
       obtain ⟨y, hy, he⟩ := hvτ hKb hqKb
       have hfr' := ih γ.rank (hrk ▸ ZFSet.rank_lt_of_mem hγα) rfl hi hbγ hK
         ⟨σ, hσ, hnσ, rfl⟩ htow hfr
-      rw [prefix_val hnσ] at htow hfr' hy
-      rw [prefix_val hnτ] at he
+      rw [IndexedRows.prefix_val hnσ] at htow hfr' hy
+      rw [IndexedRows.prefix_val hnτ] at he
       rw [he]
       have h1 := proper_preserves_aleph1 M _ (hprop hi) hK
       rw [← h1] at htow
@@ -554,8 +552,8 @@ theorem freeIn_iterate (hproper : CSIterAllProper M S) (hlim : ∀ γ ∈ κ, in
   have hqKb : q ∈ {p | p ∈ (csIterPoset M S hb).P ∧ p ∈ K} :=
     ⟨hgen.1, hK.upward hrK hrr.mem_right hrr⟩
   obtain ⟨y, hy, he⟩ := hvτ hKb hqKb
-  rw [prefix_val hnσ] at hy
-  rw [prefix_val hnτ] at he
+  rw [IndexedRows.prefix_val hnσ] at hy
+  rw [IndexedRows.prefix_val hnτ] at he
   have hσK : val K σ ∈ (M.extend Q hK).carrier := ⟨σ, hσ, hnσ', rfl⟩
   obtain ⟨hAi, hA⟩ := hbad K hK (hK.upward hrK (hG.subset hp₁) (hrp.trans hp1))
   have hyK := mem_of_pair (fun _ hu _ hv ↦ (M.extend Q hK).model.trans hu hv) hσK hy

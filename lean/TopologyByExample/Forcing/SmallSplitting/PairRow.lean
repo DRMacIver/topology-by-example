@@ -50,25 +50,9 @@ theorem exists_ctm_souslinPair_splitting : ∃ N : CTM.{u},
     SouslinPairIn N.carrier ∧ ¬ TowerNumberEqAleph1In N.carrier ∧
       ¬ MeagreCoveringEqAleph1In N.carrier ∧ SplittingNumberLeAleph2In N.carrier ∧
         ContinuumGeAlephOmegaIn N.carrier := by
-  obtain ⟨M₀, _, hGCH, _, _⟩ := exists_ctm_constructible.{u}
-  obtain ⟨book, hB, hF, hH⟩ := lma_exists_bookkeeping_of_gch (M := M₀.carrier) hGCH
-  let P := lmaIterPoset M₀.carrier book hB hF (lmaLambda M₀.carrier) (ZFSet.mem_insert _ _)
-  obtain ⟨G, hG, _⟩ := exists_generic M₀ P P.one_mem_P
-  have hMA : MartinAxiomAleph1In (M₀.extend P hG).carrier :=
-    lmaIter_satisfies_MA_aleph1 M₀ hB hF hH hG
-  have hω : alephOmegaIn (M₀.extend P hG).carrier = alephOmegaIn M₀.carrier :=
-    ccc_alephOmegaIn_eq M₀ P (lmaIter_hasCCC M₀ hB hF _ _) hG
-  have hc : ContinuumGeAlephOmegaIn (M₀.extend P hG).carrier :=
-    hasInjectionIn_trans alephOmegaIn_mem (subset_genericExtension P hG.one_mem lmaLambda_mem)
-      (powersetIn_mem omega_mem)
-      (hasInjectionIn_of_subset alephOmegaIn_mem fun x hx ↦
-        isOrdinal_lmaLambda.isTransitive _ alephOmegaIn_mem_lmaLambda (hω ▸ hx))
-      (lmaIter_adds_lambda_reals M₀ hB hF hH hG)
-  have hS : ManySplitIn (M₀.extend P hG).carrier :=
-    LargeMASplitting.manySplitIn M₀ hB hF hH hG
+  obtain ⟨M, hMA, hc, hS⟩ := exists_ctm_martin_manySplit.{u}
   have hD := diagonalIn_of_not_existsCccComplexIn
     (martinAxiomAleph1In_iff_not_existsCccComplexIn.mp hMA)
-  generalize M₀.extend P hG = M at hMA hc hS hD
   -- add one Cohen real
   obtain ⟨H, hH, _⟩ := exists_generic M (realPoset M.carrier) (realPoset M.carrier).one_mem_P
   have hD' := hD.extend M hH

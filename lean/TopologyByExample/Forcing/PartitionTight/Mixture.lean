@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.PartitionTight.Extension
 public import TopologyByExample.Forcing.PPoint.LimitSetup
 import TopologyByExample.Forcing.Iteration.Mix
 import TopologyByExample.Forcing.PPoint.LimitMixture
-import TopologyByExample.Forcing.LaverHitting.Labels
+import TopologyByExample.Forcing.LaverHitting.LimitFusion
 
 /-!
 # Mixing master conditions with tables

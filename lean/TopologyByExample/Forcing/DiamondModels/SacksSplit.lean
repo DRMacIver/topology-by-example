@@ -13,6 +13,7 @@ import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.DiamondModels.Category
 import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.DiamondModels.SacksSwap
 
 /-!
@@ -282,8 +283,8 @@ theorem canSplit_sacks (hπ : π ∈ M.carrier) (hπa : ∀ a b c : ℕ,
 theorem splittingDiamondIn_sacks (hCH : CHIn M.carrier) (hG : IsGeneric (sacksIterPoset M) G) :
     SplittingDiamondIn (M.extend _ hG).carrier := by
   obtain ⟨π, hπ, hπa⟩ := CreatureQSet.exists_graph_of_primrec (V := M.carrier) Primrec₂.natPair
-  exact splittingDiamondIn_iteration hG allPic_sacks hCH invariant_sacks subsetsOf_sacks
-    rndBinSeqs_mem isCountableIn_rndBinSeqs (showsBlock_mem hπ)
+  exact splittingDiamondIn_iteration hG ProperIteration.allPic_sacks hCH invariant_sacks
+    subsetsOf_sacks rndBinSeqs_mem isCountableIn_rndBinSeqs (showsBlock_mem hπ)
     (reads_sacks_coord (isReading_showsBlock hπa) (showsBlock_mem hπ) hG) (canSplit_sacks hπ hπa hG)
 
 end TopologyByExample.Forcing.DiamondModels

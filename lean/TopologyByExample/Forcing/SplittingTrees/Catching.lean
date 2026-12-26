@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TrivialGluing.Separable
-public import TopologyByExample.Forcing.PartitionForcing.Poset
+public import TopologyByExample.Forcing.PartitionPromise.Rows
 import TopologyByExample.Forcing.PartitionForcing.Slalom
 
 /-!
@@ -85,24 +85,6 @@ theorem Separable.catching (hS : Separable W Q) : Catching W Q := by
 theorem supplies_cohen_catching (M : CTM.{u}) {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier)
     (ho : ZFSet.IsOrdinal κ) : Supplies (cohenSpec M hκ ho) Catching :=
   (supplies_cohen_separable M hκ ho).mono fun _ _ h ↦ h.catching
-
-/-- Countably many sets which are dense in a countable elementary submodel are predense below some
-condition. The sequence of these sets need not belong to the submodel. -/
-@[expose] def Meeting (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V) : Prop :=
-  ∀ θ N, Model V θ N → Q.P ∈ N → Q.le ∈ N → ∀ D ∈ V,
-    (∀ n a, ZFSet.pair n a ∈ D → a ∈ N ∧ a ∈ Q.P) →
-    (∀ n ∈ ZFSet.omega, ∀ r ∈ N, r ∈ Q.P → ∃ a, ZFSet.pair n a ∈ D ∧ Q.Le a r) →
-    ∀ p ∈ N, p ∈ Q.P → ∃ q, Q.Le q p ∧
-      ∀ n : ℕ, ∀ r, Q.Le r q → ∃ a, ZFSet.pair (zfNat n) a ∈ D ∧ Q.Compat r a
-
-/-- Finitely decisive posets have the property. -/
-theorem _root_.TopologyByExample.Forcing.PartitionForcing.FinitelyDecisive.meeting
-    {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V} (hQ : FinitelyDecisive V Q) :
-    Meeting V Q := fun θ N hm hP hl D hD hDN hd p hpN hp ↦ by
-  obtain ⟨q, hq, A, -, hA, h⟩ := hQ θ N hm hP hl D hD hDN hd p hpN hp
-  refine ⟨q, hq, fun n r hr ↦ ?_⟩
-  obtain ⟨a, ha, h1⟩ := (h n).2 r hr
-  exact ⟨a, hA ha, h1⟩
 
 /-- The set `F` in the model relates conditions to numbers. Densely many conditions are related to
 some number. If `p` is related to `n`, then `p` does not force the values of the real named by `x`

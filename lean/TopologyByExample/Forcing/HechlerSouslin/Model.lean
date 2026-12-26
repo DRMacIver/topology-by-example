@@ -121,9 +121,6 @@ private theorem exists_ctm_martinAxiomTraces :
   obtain ⟨S, hS, hT, hm⟩ := SouslinPair.diamondIn_exists_merging_souslin hD
   obtain ⟨A, hA, hs⟩ := exists_eventuallySplits hCH
   obtain ⟨b, hb, hbf, hbook, hhit, hcof⟩ := exists_mixed_book M hGCH hCH pureFormula_adm hS
-    fun T O h ↦ by
-      obtain ⟨ξ, -, h⟩ := Admissible.nonempty h
-      exact ZFSet.notMem_empty _ h
   have hκ := ZFSet.mem_insert (aleph2In M.carrier) (aleph2In M.carrier)
   let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) hκ
   have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ hκ

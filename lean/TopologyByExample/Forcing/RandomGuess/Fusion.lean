@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.PPoint.LimitSetup
 import all TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Iteration.Mix
-import TopologyByExample.Forcing.LaverHitting.Labels
+import TopologyByExample.Forcing.LaverHitting.LimitFusion
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PPoint.LimitCompare
 import TopologyByExample.Forcing.PPoint.LimitFollow

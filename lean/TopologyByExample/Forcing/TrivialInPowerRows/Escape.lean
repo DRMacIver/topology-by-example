@@ -9,8 +9,6 @@ public import TopologyByExample.Forcing.Unpredictable.Extend
 public import TopologyByExample.Forcing.SouslinFree.Countable.Family
 public import TopologyByExample.Forcing.SouslinFree.Countable.Successor
 import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.Layer006
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Partial functions which are not guessed by a countable model
@@ -291,22 +289,18 @@ theorem exists_generic_escapes (hproper : CSIterAllProper M S)
   have hq₂P := hK.subset hq₂
   have hg₂ : IsNGenericIn M.carrier (P S hβ) N q₂ :=
     ⟨hq₂P, fun D hD hs hd v hv ↦ hq.2 D hD hs hd v (hv.trans hq₂q)⟩
-  have hhit : HitAt M (P S hβ) N (constTable (c₀ ∪ c₁)) τ q₂ := by
+  have hhit : IndexedRows.HitAt ZFSet.omega M (P S hβ) N (constTable (c₀ ∪ c₁)) τ q₂ := by
     intro L hL hqL W hW hmW
     have := hf L hL (hL.upward hqL (hK.subset hq₁) hq₂q₁)
     simp only [Function.comp_apply, ρ, hvc hL] at this
     exact this W hW ((meetsRows_constTable hL.one_mem).mp hmW)
-  have hrows : Rows S hβ N (constTable (c₀ ∪ c₁)) := by
-    refine ⟨hc.mem_table, fun c m i hc ↦ by
-      rw [(pair_constTable.mp hc).1]; exact (P S hβ).one_mem_P, fun R hR m hm ↦ ?_⟩
-    obtain ⟨i, hi, hie⟩ := hne.2 m hm
-    exact ⟨i, hi, R, .refl hR, _, (P S hβ).one_mem_P, (P S hβ).le_one R hR,
-      pair_constTable.mpr ⟨rfl, hie⟩⟩
+  have hrows := rows_constTable S hβ hne
+    (elemSubmodel_omega_mem hm.mem hm.regular hw hm.elem.2.2 ⟨_, hc.mem_table⟩) hc.mem_table
   -- Extend the master condition.
-  have hext : ConditionalExtension M S (constTable (c₀ ∪ c₁)) hα :=
-    conditionalExtension_of_rows S hproper hlim (fun γ hγ L hL e' hev ↦ by
+  have hext : IndexedRows.ConditionalExtension ZFSet.omega M S (constTable (c₀ ∪ c₁)) hα :=
+    IndexedRows.conditionalExtension_of_rows S hproper hlim (fun γ hγ L hL e' hev ↦ by
       rw [evaluates_constTable hne hL.one_mem hev]
-      exact hrow γ hγ L hL _ _ hc.toDigits) hα
+      exact rowPreservingFor_iff.mp (hrow γ hγ L hL _ _ hc.toDigits)) hα
   obtain ⟨r, ⟨hrq, hrg, hrp⟩, hrh⟩ := hext hm.mem hm.regular hm.large hpow hm.elem hPN hLN hβ
     hβα hβN hrows hq₂P hg₂ hτ hτn hhit hpN hp
   obtain ⟨G, hG, hrG, hGK⟩ := Unpredictable.exists_generic_extending hβα hK hrg.1 (hrq ▸ hq₂)

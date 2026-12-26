@@ -6,9 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionTight.Force
-import all TopologyByExample.Forcing.QSetIteration.Truth
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.LaverHitting.Mix
+import TopologyByExample.Forcing.LaverHitting.Read
+import TopologyByExample.Forcing.PPoint.LimitGeneric
+import TopologyByExample.Forcing.PPoint.LimitMixture
+import all TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!
 # Names for master conditions which force that trees meet a line

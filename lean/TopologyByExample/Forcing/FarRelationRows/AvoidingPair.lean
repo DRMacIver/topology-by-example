@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ConvergenceModels.Rows.Preserved
+public import TopologyByExample.Forcing.SouslinFree.Countable.Preserved
 public import TopologyByExample.Forcing.Universe.Properties
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers

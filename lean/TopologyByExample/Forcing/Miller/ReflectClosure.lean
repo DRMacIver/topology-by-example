@@ -9,7 +9,14 @@ public import TopologyByExample.Forcing.Miller.ReflectBound
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
-# Closure stages of uncountable cofinality
+# Closure stages of prescribed regular cofinality
+
+Let `κ` be a regular cardinal of a model, and let `P` be a definable relation on `κ` which is
+unbounded and increasing in its second argument. For each regular `μ < κ` there is a limit
+`α < κ` of cofinality `μ` such that each `β < α` lies below some `γ < α` with `P γ α`.
+
+* `MillerReflect.exists_regular_closure`: the statement for `μ`;
+* `MillerReflect.exists_closure`: the case `μ = ω₁`.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -23,7 +30,7 @@ namespace TopologyByExample.Forcing.MillerReflect
 
 open TransitiveModel
 
-variable {N : Set ZFSet.{u}} [TransitiveModel N] {κ A : ZFSet.{u}}
+variable {N : Set ZFSet.{u}} [TransitiveModel N] {κ μ θ A : ZFSet.{u}}
 
 /-- For cofinality above ω one can bound definable witnesses on any
 internally countable domain. -/
@@ -84,13 +91,13 @@ private theorem step_def (hk : κ ∈ N) {P : ZFSet.{u} → ZFSet.{u} → Prop}
       ((PureDelta0.mem 0 4).toDefinablePred.and (hd.reindex (fun | 0 => 0 | _ => 4)))))
 
 private theorem build (hk : κ ∈ N) (hr : IsRegularCardinalIn N κ)
-    (hμ : aleph1In N ∈ κ) {P : ZFSet.{u} → ZFSet.{u} → Prop}
+    (ha : μ ∈ N) (hol : IsLimitOrdinal μ) (hμ : μ ∈ κ)
+    {P : ZFSet.{u} → ZFSet.{u} → Prop}
     (hd : Definable2 N P) (h : ∀ x ∈ κ, ∃ y ∈ κ, x ∈ y ∧ P x y)
     (hm : ∀ x ∈ κ, ∀ y ∈ κ, ∀ z ∈ κ, y ∈ z → P x y → P x z) :
-    ∃ f ∈ N, ZFSet.IsFunc (aleph1In N) κ f ∧
-      ∀ i ∈ aleph1In N, ∀ j ∈ i, apply f j ∈ apply f i ∧ P (apply f j) (apply f i) := by
-  have ha : aleph1In N ∈ N := aleph1In_mem
-  have hex (ξ) (hξ : ξ ∈ aleph1In N) (r) (hrm : r ∈ N)
+    ∃ f ∈ N, ZFSet.IsFunc μ κ f ∧
+      ∀ i ∈ μ, ∀ j ∈ i, apply f j ∈ apply f i ∧ P (apply f j) (apply f i) := by
+  have hex (ξ) (hξ : ξ ∈ μ) (r) (hrm : r ∈ N)
       (hf : ZFSet.IsFunc ξ κ r) : ∃ y ∈ κ, Step κ P ξ r y := by
     let R (j y : ZFSet.{u}) := ∀ x ∈ κ, ZFSet.pair j x ∈ r → x ∈ y ∧ P x y
     have hR : Definable2 N R := DefinablePred.ball_const trans hk
@@ -106,27 +113,30 @@ private theorem build (hk : κ ∈ N) (hr : IsRegularCardinalIn N κ)
     obtain ⟨hxv, hp⟩ := hR' x hx he
     exact ⟨(hr.1.1.mem hy).isTransitive _ hv hxv, hm x hx v
       (hr.1.1.isTransitive _ hy hv) y hy hv hp⟩
-  obtain ⟨f, hf, hh⟩ := exists_ord_seq_of_step ha isOrdinal_aleph1In hk hμ (step_def hk hd)
+  obtain ⟨f, hf, hh⟩ := exists_ord_seq_of_step ha hol.1 hk hμ (step_def hk hd)
     (fun ξ hξ r hr hf _ ↦ hex ξ hξ r hr hf)
   obtain ⟨hfN, hff⟩ := (mem_funsIn ha hk).mp hf
   refine ⟨f, hfN, hff, fun i hi j hj ↦ ?_⟩
-  have hj' := isOrdinal_aleph1In.isTransitive _ hi hj
+  have hj' := hol.1.isTransitive _ hi hj
   exact hh i hi j hj _ (apply_mem_codomain hff hj') (mem_restrict.mpr
     ⟨pair_apply_mem (isFunction_of_isFunc hff) ((dom_eq_of_isFunc hff).symm ▸ hj'),
       j, hj, _, rfl⟩)
 
-
 /-- Close an increasing family of tests below a regular cardinal at
-a stage of uncountable cofinality. -/
-theorem exists_closure (hk : κ ∈ N) (hr : IsRegularCardinalIn N κ)
-    (hμ : aleph1In N ∈ κ) {P : ZFSet.{u} → ZFSet.{u} → Prop}
+a limit stage with no cofinal subset of size at most `θ`. -/
+theorem exists_regular_closure (hrμ : IsRegularCardinalIn N μ) (hθ : θ ∈ μ)
+    (hk : κ ∈ N) (hr : IsRegularCardinalIn N κ)
+    (ha : μ ∈ N) (hol : IsLimitOrdinal μ) (hμ : μ ∈ κ)
+    {P : ZFSet.{u} → ZFSet.{u} → Prop}
     (hd : Definable2 N P) (h : ∀ x ∈ κ, ∃ y ∈ κ, x ∈ y ∧ P x y)
     (hm : ∀ x ∈ κ, ∀ y ∈ κ, ∀ z ∈ κ, y ∈ z → P x y → P x z) :
-    ∃ α ∈ κ, CountablyBounded N α ∧ ∀ β ∈ α, ∃ γ ∈ α, β ∈ γ ∧ P γ α := by
-  obtain ⟨f, hf, hff, hpair⟩ := build hk hr hμ hd h hm
+    ∃ α ∈ κ, IsLimitOrdinal α ∧
+      (∀ S ∈ N, HasInjectionIn N S θ → S ⊆ α → ∃ δ ∈ α, S ⊆ δ) ∧
+      ∀ β ∈ α, ∃ γ ∈ α, β ∈ γ ∧ P γ α := by
+  obtain ⟨f, hf, hff, hpair⟩ := build hk hr ha hol hμ hd h hm
   let α := ZFSet.sUnion (ran f)
   have hfun := isFunction_of_isFunc hff
-  have hmem (y) (hy : y ∈ ran f) : ∃ i ∈ aleph1In N, apply f i = y := by
+  have hmem (y) (hy : y ∈ ran f) : ∃ i ∈ μ, apply f i = y := by
     obtain ⟨i, hi⟩ := mem_ran.mp hy
     exact ⟨i, (ZFSet.pair_mem_prod.mp (hff.1 hi)).1, apply_eq_of_mem hfun hi⟩
   have hα : ZFSet.IsOrdinal α := isOrdinal_sUnion fun y hy ↦ by
@@ -142,25 +152,38 @@ theorem exists_closure (hk : κ ∈ N) (hr : IsRegularCardinalIn N κ)
     · exact hr.1.1.isTransitive _ hδ hl
     · exact he.symm ▸ hδ
     · exact (ZFSet.mem_irrefl δ (ha hg)).elim
-  have hsucc (i) (hi : i ∈ aleph1In N) := isLimitOrdinal_aleph1In.2.2 i hi
-  have hfa (i) (hi : i ∈ aleph1In N) : apply f i ∈ α :=
+  have hsucc (i) (hi : i ∈ μ) := hol.2.2 i hi
+  have hfa (i) (hi : i ∈ μ) : apply f i ∈ α :=
     ZFSet.mem_sUnion.mpr ⟨apply f (insert i i),
       mem_ran.mpr ⟨_, pair_apply_mem hfun ((dom_eq_of_isFunc hff).symm ▸ hsucc i hi)⟩,
       (hpair _ (hsucc i hi) i (ZFSet.mem_insert _ _)).1⟩
-  refine ⟨α, hακ, ?_, fun β hβ ↦ ?_⟩
-  · intro S hs hsub hc
+  refine ⟨α, hακ, ⟨hα, ?_, ?_⟩, ?_, fun β hβ ↦ ?_⟩
+  · intro he
+    exact ZFSet.notMem_empty _ (he ▸ hfa _ hθ)
+  · intro β hβ
+    obtain ⟨y, hy, hβy⟩ := ZFSet.mem_sUnion.mp hβ
+    obtain ⟨i, hi, rfl⟩ := hmem y hy
+    have hγ := hα.mem (hfa i hi)
+    have hs : insert β β ⊆ apply f i := by
+      intro z hz
+      exact (ZFSet.mem_insert_iff.mp hz).elim (fun e ↦ e.symm ▸ hβy)
+        (fun hz ↦ hγ.isTransitive _ hβy hz)
+    rcases ZFSet.IsOrdinal.mem_trichotomous (ZFSet.isOrdinal_succ (hα.mem hβ)) hγ with hl | he | hg
+    · exact hα.isTransitive _ (hfa i hi) hl
+    · exact he.symm ▸ hfa i hi
+    · exact (ZFSet.mem_irrefl _ (hs hg)).elim
+  · intro S hs hc hsub
     let R z i := ∃ y ∈ κ, ZFSet.pair i y ∈ f ∧ z ∈ y
     have hR : Definable2 N R :=
       DefinablePred.bex_const trans hk
         ((Delta0Pred.pair_mem_const trans nonempty hf 2 0).toDefinable.and
           (PureDelta0.mem 1 0).toDefinablePred)
-    have hh (z) (hz : z ∈ S) : ∃ i ∈ aleph1In N, R z i := by
+    have hh (z) (hz : z ∈ S) : ∃ i ∈ μ, R z i := by
       obtain ⟨y, hy, hzy⟩ := ZFSet.mem_sUnion.mp (hsub hz)
       obtain ⟨i, hi⟩ := mem_ran.mp hy
       exact ⟨i, (ZFSet.pair_mem_prod.mp (hff.1 hi)).1, _,
         (ZFSet.pair_mem_prod.mp (hff.1 hi)).2, hi, hzy⟩
-    obtain ⟨δ, hδ, hbound⟩ := regular_bound aleph1In_mem isRegularCardinalIn_aleph1In
-      omega_mem_aleph1In hs hc hR hh
+    obtain ⟨δ, hδ, hbound⟩ := regular_bound ha hrμ hθ hs hc hR hh
     refine ⟨_, hfa δ hδ, fun z hz ↦ ?_⟩
     obtain ⟨i, hi, y, -, he, hz⟩ := hbound z hz
     rw [← apply_eq_of_mem hfun he] at hz
@@ -170,5 +193,16 @@ theorem exists_closure (hk : κ ∈ N) (hr : IsRegularCardinalIn N κ)
     exact ⟨_, hfa i hi, hβy, hm _ (apply_mem_codomain hff hi) _
       (apply_mem_codomain hff (hsucc i hi)) α hακ (hfa _ (hsucc i hi))
       (hpair _ (hsucc i hi) i (ZFSet.mem_insert _ _)).2⟩
+
+/-- Close an increasing family of tests below a regular cardinal at
+a stage of uncountable cofinality. -/
+theorem exists_closure (hk : κ ∈ N) (hr : IsRegularCardinalIn N κ)
+    (hμ : aleph1In N ∈ κ) {P : ZFSet.{u} → ZFSet.{u} → Prop}
+    (hd : Definable2 N P) (h : ∀ x ∈ κ, ∃ y ∈ κ, x ∈ y ∧ P x y)
+    (hm : ∀ x ∈ κ, ∀ y ∈ κ, ∀ z ∈ κ, y ∈ z → P x y → P x z) :
+    ∃ α ∈ κ, CountablyBounded N α ∧ ∀ β ∈ α, ∃ γ ∈ α, β ∈ γ ∧ P γ α := by
+  obtain ⟨α, hα, -, hc, hs⟩ := exists_regular_closure isRegularCardinalIn_aleph1In
+    omega_mem_aleph1In hk hr aleph1In_mem isLimitOrdinal_aleph1In hμ hd h hm
+  exact ⟨α, hα, fun S hS hsub hS' ↦ hc S hS hS' hsub, hs⟩
 
 end TopologyByExample.Forcing.MillerReflect

@@ -11,7 +11,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import all TopologyByExample.Forcing.HechlerIteration.Preserve
 import all TopologyByExample.Forcing.AlphaModels.Catching
-import all TopologyByExample.Forcing.AlphaModels.FairIteration
+import all TopologyByExample.Forcing.AlphaModels.FairNames
 
 /-!
 # Fair sequences in finite support iterations with several kinds of iterands

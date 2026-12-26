@@ -7,14 +7,9 @@ module
 
 public import TopologyByExample.Forcing.CanjarNodes.Book
 public import TopologyByExample.Forcing.CanjarNodes.Traces
-import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.CanjarQSet.Iteration
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.PnRows.RowSouslin
 import TopologyByExample.Forcing.PnRows.QSet
-import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import all TopologyByExample.Forcing.CanjarQSet.Model
-import all TopologyByExample.Forcing.QSetIteration.Model
 
 /-!
 # The cardinal invariants of the mixed Canjar iteration
@@ -117,31 +112,5 @@ theorem TaskBook.ready (h : TaskBook B d A) (t : Input M₀ M d A)
   · intro F hF γ hγ hn
     obtain ⟨α, hα, hγα, h⟩ := h.late F hF γ hγ
     exact ⟨α, hα, hγα, fun K hK ↦ (h K hK).use (hn α hα hγα K hK)⟩
-
-/-- Keeping the empty label suffices for ordinary unboundedness. -/
-theorem LabelledUnbounded.unbounded {N : Set ZFSet.{u}} [TransitiveModel N]
-    {W Z F : ZFSet.{u}} (h : LabelledUnbounded N W A Z F)
-    (hZ : ∅ ∈ Z) (hF : ∅ ∈ F) : Unbounded N W A := by
-  intro D hD htot
-  have hw : ZFSet.omega.{u} ∈ N := omega_mem
-  have hF0 : ({∅} : ZFSet.{u}) ∈ N := singleton_mem (empty_mem _)
-  have hD' : ZFSet.sep (fun x ↦ ∃ n ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u},
-      x = ZFSet.pair n (ZFSet.pair v ∅) ∧ ZFSet.pair n v ∈ D)
-        (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega {∅})) ∈ N := by
-    have h0 := empty_mem N
-    refine sep_mem' (prod_mem hw (prod_mem hw hF0)) ?_
-    definable_terms
-  obtain ⟨ρ, hρ, h⟩ := h _ hD'
-  refine ⟨ρ, hρ, fun m hm ↦ ?_⟩
-  obtain ⟨n, hn, hmn, v, hv, ⟨O, -, -, hO⟩, hA⟩ := h ∅ hZ (fun n hn ↦ by
-    obtain ⟨v, hv, h⟩ := htot n hn
-    exact ⟨v, hv, ∅, hF, fun _ h ↦ (ZFSet.notMem_empty _ h).elim,
-      ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hn, ZFSet.pair_mem_prod.mpr
-        ⟨hv, ZFSet.mem_singleton.mpr rfl⟩⟩, n, hn, v, hv, rfl, h⟩⟩) m hm
-  obtain ⟨-, n', -, v', -, he, h⟩ := ZFSet.mem_sep.mp hO
-  obtain ⟨h2, he⟩ := ZFSet.pair_inj.mp he
-  obtain ⟨h3, -⟩ := ZFSet.pair_inj.mp he
-  subst h2 h3
-  exact ⟨n, hn, hmn, v, hv, h, hA⟩
 
 end TopologyByExample.Forcing.CanjarQSet

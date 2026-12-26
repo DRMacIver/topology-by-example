@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.NarrowColumns.Witness
-public import TopologyByExample.Forcing.NarrowColumns.Preservation
+public import TopologyByExample.Forcing.ConvergenceModels.Small
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!

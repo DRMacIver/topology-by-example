@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.UniverseSpectrum.Joint.Prepared
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.CodingCohen
 public import TopologyByExample.Forcing.ConvergenceModels.Internal
 public import TopologyByExample.Forcing.TightnessKept.Iterate
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetColumns.Tests
 import all TopologyByExample.Forcing.TightnessKept.QSets
 
@@ -61,15 +60,15 @@ private theorem hasInjectionIn_omega_prod {M₀ M : Set ZFSet.{u}} [TransitiveMo
 /-- The last model of the iteration satisfies the splitting columns condition. -/
 private theorem splittingColumnsIn_of_ready {M₀ M : CTM.{u}} {d : EscapeData.{u}} {B : Book M}
     {s : Prop} {G : Set ZFSet.{u}} {hG : IsGeneric (B.poset B.index_top) G}
-    (h : M₀.carrier ⊆ M.carrier ∧ GCHIn M.carrier ∧ d.Z = powersetIn M₀.carrier ZFSet.omega ∧
-      d.F = b3FinSubsetsIn M₀.carrier ZFSet.omega ∧ (∃ j ∈ M.carrier, IsJoin d j) ∧
-      B.Ready d (ZFSet.prod rndBinSeqs d.F) s ∧ B.Tame d (ZFSet.prod rndBinSeqs d.F))
+    (h : CohenStart M₀ M d) (hr : B.Ready d (ZFSet.prod rndBinSeqs d.F) s)
+    (hTame : B.Tame d (ZFSet.prod rndBinSeqs d.F))
     (hc : ContinuumEqAleph2In (M.extend _ hG).carrier)
     (hp : PowerAleph1EqContinuumIn (M.extend _ hG).carrier) :
     SplittingColumnsIn (M.extend _ hG).carrier := by
-  obtain ⟨hsub, hGCH, hZ, hF, ⟨j, hj, hJ⟩, hr, hTame⟩ := h
-  exact (splittingColumnsIn_iff hc).mpr ⟨hp, hr.smallTestsIn hGCH hTame
-    (hasInjectionIn_omega_prod omega_mem hF hsub hr.questions) hj hJ hG hsub hZ hF⟩
+  obtain ⟨j, hj, hJ⟩ := h.join
+  exact (splittingColumnsIn_iff hc).mpr ⟨hp, hr.smallTestsIn h.gch hTame
+    (hasInjectionIn_omega_prod omega_mem h.finite h.sub hr.questions) hj hJ hG h.sub h.labels
+      h.finite⟩
 
 /-- Both choices of tree bookkeeping, with the whole joint conclusion. -/
 theorem qset_columns (sh : Bool) : CTM.Builds Ground fun N : CTM.{u} =>
@@ -84,10 +83,8 @@ theorem qset_columns (sh : Bool) : CTM.Builds Ground fun N : CTM.{u} =>
   intro G hG
   obtain ⟨hT, hQ, htow, hfit⟩ := hcode G hG
   obtain ⟨hc, hp⟩ := hr.cardinals h.gch hG
-  have hd := And.intro h.sub (And.intro h.gch (And.intro h.labels
-    (And.intro h.finite (And.intro h.join (And.intro hr ht)))))
-  exact ⟨hfit.coding hT hQ htow, hc, splittingColumnsIn_of_ready hd hc hp,
-    inseparableStepsIn_of_ready hd⟩
+  exact ⟨hfit.coding hT hQ htow, hc, splittingColumnsIn_of_ready h.toCohenStart hr ht hc hp,
+    inseparableStepsIn_of_ready ⟨h.toCohenStart, hr, ht⟩⟩
 
 end Signed
 

@@ -204,7 +204,7 @@ MA* in 13, 13a: LEAN (`millerPrinciplesIn_miller`).
 * **Property (H).** P has (H) if for N countable elementary, B hitting every infinite subset of omega in N, and p in N, some N-generic q <= p forces B to hit every infinite subset of
   omega in N[G]. PROVED HERE: tame ccc posets have it (every condition is N-generic; the family E of a name in N can be taken in N); posets adding no reals have it (N[G] cap V = N for
   N-generic G); Sacks and Miller forcing have it (in the fusion, each new node r in N is extended inside N to force some k in B cap {k : some r' <= r puts k in A} into A).
-  Laver forcing: LEAN (`laver_extension`). Countable supports preserve (H): the limit step is LEAN in general (`LaverHitting.extension_limit`, any countable-support specification);
+  Laver forcing: LEAN (`supplies_laver_rowPreservingFor`). Countable supports preserve (H): the limit step is LEAN in general (`IndexedRows.extension_limit`, any countable-support specification);
   the successor step is the one-step property in the intermediate model.
 * **Hence SH holds**, over CH (or a ground with CH and large 2^aleph1), in every finite-support length-omega2 iteration of tame posets, in every countable-support length-omega2
   iteration of posets with (H), and after a following forcing that adds no countable sequences: reflect an omega-hitting H to a stage alpha of cofinality omega1 at which H cap V_alpha

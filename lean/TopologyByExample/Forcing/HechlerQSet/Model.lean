@@ -10,14 +10,7 @@ public import TopologyByExample.Forcing.SouslinExtension.Profile
 public import TopologyByExample.Forcing.TightnessKept.Stems
 import TopologyByExample.Forcing.HechlerQSet.Preserve
 import TopologyByExample.Forcing.HechlerQSet.Slim
-import TopologyByExample.Forcing.HechlerSouslin.Model
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.SouslinExtension.Models
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerIteration.Ground
 import all TopologyByExample.Forcing.HechlerSouslin.Model
 
 /-!
@@ -57,9 +50,7 @@ theorem exists_stems_extension (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.carrier)
   obtain ⟨A, hA, hs⟩ := exists_eventuallySplits hCH
   obtain ⟨x, i, B, hB⟩ := exists_codes (N := M.carrier)
   obtain ⟨b, hb, hbf, hbook, hhit, hcof, hsep⟩ := exists_mixed_book M hGCH hCH
-    (pureFormula_slimIf s) (empty_mem M.carrier) (fun T O h ↦ by
-      obtain ⟨ξ, -, h⟩ := h.2.nonempty
-      exact ZFSet.notMem_empty _ h) hB.B_mem
+    (pureFormula_slimIf s) (empty_mem M.carrier) hB.B_mem
   have hκ := ZFSet.mem_insert (aleph2In M.carrier) (aleph2In M.carrier)
   let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) hκ
   have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ hκ

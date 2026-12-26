@@ -127,6 +127,26 @@ theorem isPicIn_mathias : IsPicIn V (mathiasPoset V) :=
 
 end Pic
 
+/-- The iterands of the Laver iteration satisfy the isomorphism condition. -/
+theorem allPic_laver : AllPic (laverIterSpec M) :=
+  (supplies_laver.mono (Φ := fun N Q ↦ Q = laverPoset N.carrier)
+    (Ψ := fun N Q ↦ IsPicIn N.carrier Q) fun _ _ h ↦ h ▸ isPicIn_laver).stage
+
+/-- The iterands of the Mathias iteration satisfy the isomorphism condition. -/
+theorem allPic_mathias : AllPic (mathiasIterSpec M) :=
+  (supplies_mathias.mono (Φ := fun N Q ↦ Q = mathiasPoset N.carrier)
+    (Ψ := fun N Q ↦ IsPicIn N.carrier Q) fun _ _ h ↦ h ▸ isPicIn_mathias).stage
+
+/-- The iterands of the Miller iteration satisfy the isomorphism condition. -/
+theorem allPic_miller : AllPic (millerIterSpec M) :=
+  (supplies_miller.mono (Φ := fun N Q ↦ Q = millerPoset N.carrier)
+    (Ψ := fun N Q ↦ IsPicIn N.carrier Q) fun _ _ h ↦ h ▸ isPicIn_miller).stage
+
+/-- The iterands of the Sacks iteration satisfy the isomorphism condition. -/
+theorem allPic_sacks : AllPic (sacksIterSpec M) :=
+  (supplies_sacks.mono (Φ := fun N Q ↦ Q = sacksPoset N.carrier)
+    (Ψ := fun N Q ↦ IsPicIn N.carrier Q) fun _ _ h ↦ h ▸ isPicIn_sacks).stage
+
 variable (N : CTM.{u})
 
 /-- Laver forcing adds a real. -/

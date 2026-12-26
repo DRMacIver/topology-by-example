@@ -9,7 +9,6 @@ import all TopologyByExample.Forcing.LaverHitting.Successor
 public import TopologyByExample.Forcing.SouslinFree.Countable.Limit
 public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorContext
 public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorLift
-import all TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Row preservation at successor stages
@@ -34,7 +33,7 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.RowHitting
+namespace TopologyByExample.Forcing.IndexedRows
 
 open TransitiveModel PPointLimit Successor
 open LaverHitting (name_later predecessor prescribed)
@@ -45,10 +44,10 @@ row preserving, with conditional comparison for the continuation. -/
 theorem extension_succ {M : CTM.{u}} {κ γ : ZFSet.{u}} (spec : CSIterSpec M κ)
     (hproper : CSIterAllProper M spec) (hγ : γ ∈ κ)
     (hγ1 : insert γ γ ∈ κ)
-    {E : ZFSet.{u}} (hrow : ∀ K (hK : IsGeneric (stage spec hγ) K) e, Evaluates K E e →
-      RowPreservingFor (M.extend _ hK).carrier ((csIterStageQ M spec hγ).eval hK) e)
-    (ih : ConditionalExtension M spec E (ZFSet.mem_insert_of_mem _ hγ)) :
-    ConditionalExtension M spec E (ZFSet.mem_insert_of_mem _ hγ1) := by
+    {J E : ZFSet.{u}} (hrow : ∀ K (hK : IsGeneric (stage spec hγ) K) e, Evaluates J K E e →
+      RowPreservingFor J (M.extend _ hK).carrier ((csIterStageQ M spec hγ).eval hK) e)
+    (ih : ConditionalExtension J M spec E (ZFSet.mem_insert_of_mem _ hγ)) :
+    ConditionalExtension J M spec E (ZFSet.mem_insert_of_mem _ hγ1) := by
   intro θ N β q H p hθ hr hw hpow hel hA hL hβ hsub hbn hE hq hqg hh hn hhit hpn hp
   have hi := ZFSet.mem_insert_of_mem κ hγ
   have hs := ZFSet.mem_insert_of_mem κ hγ1
@@ -80,27 +79,18 @@ theorem extension_succ {M : CTM.{u}} {κ γ : ZFSet.{u}} (spec : CSIterSpec M κ
   have hn' : IsName (stage spec hγ).P H := name_later hbg hn
   have hE' := hE.later hi hbg
   obtain ⟨ε, hε, S, hpair, hgen, hgood⟩ := coordinate (csIterStageQ M spec hγ) h hw'' hb hc ha hl ho
-    hm.2.1 hh hn' rfl hE'.mem hE'.full hE'.sub hhit' ht htn
+    hm.2.1 hh hn' rfl hE'.index hE'.mem hE'.full hE'.sub hhit' ht htn
     (csIter_isProper_of_shelahIH spec hi (csIter_shelah_extension spec hproper hi)) hrow
   exact ⟨_, master spec hγ hs h hgn hb hβ hbg hp hm hte hpair hgen hgood,
-    hit spec hγ hs h hpow hgn hA hL hb hh hn' hE' ha hl hε hpair hgood⟩
+    hit spec hγ hs h hpow hgn hA hL hb hh hn' hE' hε hpair hgood⟩
 
 /-- In an iteration of limit length whose iterands preserve the rows named by E, master
 conditions extend between any two stages. -/
 theorem conditionalExtension_of_rows {M : CTM.{u}} {κ : ZFSet.{u}} (S : CSIterSpec M κ)
-    (hproper : CSIterAllProper M S) (hlim : ∀ γ ∈ κ, insert γ γ ∈ κ) {E : ZFSet.{u}}
-    (hrow : ∀ γ (hγ : γ ∈ κ) K (hK : IsGeneric (stage S hγ) K) e, Evaluates K E e →
-      RowPreservingFor (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK) e)
-    {α : ZFSet.{u}} (hα : α ∈ insert κ κ) : ConditionalExtension M S E hα :=
+    (hproper : CSIterAllProper M S) (hlim : ∀ γ ∈ κ, insert γ γ ∈ κ) {J E : ZFSet.{u}}
+    (hrow : ∀ γ (hγ : γ ∈ κ) K (hK : IsGeneric (stage S hγ) K) e, Evaluates J K E e →
+      RowPreservingFor J (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK) e)
+    {α : ZFSet.{u}} (hα : α ∈ insert κ κ) : ConditionalExtension J M S E hα :=
   extension_of_succ S hlim (fun γ hγ ↦ extension_succ S hproper hγ (hlim γ hγ) (hrow γ hγ)) hα
 
-/-- In an iteration of limit length with row preserving iterands, master conditions extend
-between any two stages. -/
-theorem conditionalExtension {M : CTM.{u}} {κ : ZFSet.{u}} (S : CSIterSpec M κ)
-    (hproper : CSIterAllProper M S) (hlim : ∀ γ ∈ κ, insert γ γ ∈ κ)
-    (hrow : ∀ γ (hγ : γ ∈ κ) K (hK : IsGeneric (stage S hγ) K),
-      RowPreserving (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK))
-    {α : ZFSet.{u}} (hα : α ∈ insert κ κ) (E : ZFSet.{u}) : ConditionalExtension M S E hα :=
-  conditionalExtension_of_rows S hproper hlim (fun γ hγ K hK e _ ↦ hrow γ hγ K hK e) hα
-
-end TopologyByExample.Forcing.RowHitting
+end TopologyByExample.Forcing.IndexedRows

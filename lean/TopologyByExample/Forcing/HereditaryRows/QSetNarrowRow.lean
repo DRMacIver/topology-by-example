@@ -8,17 +8,8 @@ module
 public import TopologyByExample.Forcing.HereditaryRows.Principle
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.JointProfiles.Profiles
-import TopologyByExample.Forcing.RandomTreeIteration.Reals
-import TopologyByExample.Forcing.RandomTreeIteration.Runs
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.SouslinFree.Ground
 import TopologyByExample.Forcing.HereditaryRows.CopyLabels
-import TopologyByExample.Forcing.HereditaryRows.QSetStart
 import TopologyByExample.Forcing.HereditaryRows.RuleFilters
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.QSetIteration.Model
 import all TopologyByExample.Forcing.RandomTreeIteration.QSet
 
 /-!
@@ -50,13 +41,13 @@ open TransitiveModel Hechler FreePoset Narrow
 /-- The copies of the poset of sequences that avoid narrow sets are preorders with countable
 antichains. -/
 private theorem isCountablePreorder_of_narrow {N : Set ZFSet.{u}} [TransitiveModel N]
-    {L R e : ZFSet.{u}} (hCH : CHIn N) (hL : L ∈ N) (he : e ∈ N)
+    {L R e : ZFSet.{u}} (hL : L ∈ N) (he : e ∈ N)
     (h : Narrow.IsCopy N ZFSet.omega FS L R (aleph1In N) e) :
     StageRule.IsCountablePreorder N R := by
   have hc : Companion N ∅ L R ∅ := .inr (.inr ⟨⟨fun hs ↦ ZFSet.notMem_empty _
     (hs.1.refl ∅ (omega_subset_aleph1In ZFSet.omega_zero)), fun h ↦ h.1 rfl⟩, e, he, h⟩)
   obtain ⟨h1, h2, h3⟩ := hc.preorder
-  exact ⟨h1, h2, h3, fun _ hA hAW ↦ hc.countable_antichain hCH hL hA hAW⟩
+  exact ⟨h1, h2, h3, fun _ hA hAW ↦ hc.countable_antichain hL hA hAW⟩
 
 /-- The iteration. Each stage keeps catching with labels, for the runs of the Cohen reals. -/
 private theorem exists_iteration {M₀ M : CTM.{u}} {d : EscapeData.{u}} (h : CohenStart M₀ M d) :
@@ -98,9 +89,8 @@ private theorem exists_iteration {M₀ M : CTM.{u}} {d : EscapeData.{u}} (h : Co
   have hgood := hB.good hr fun α hα K hK h ↦ by
     obtain ⟨e, he, h⟩ := hcopy hα hK h
     rw [← B.aleph1_stage (B.index_lt hα) hK] at h
-    exact isCountablePreorder_of_narrow (B.chIn_stage hCH hα hK)
-      (subset_genericExtension _ hK.one_mem hL) he h
-  refine ⟨B, h.ready hB.returns, fun b hb k β hβ hgoodβ K hK ↦ ?_, fun G hG ↦ ?_⟩
+    exact isCountablePreorder_of_narrow (subset_genericExtension _ hK.one_mem hL) he h
+  refine ⟨B, h.ready h.questions_mem hB.returns, fun b hb k β hβ hgoodβ K hK ↦ ?_, fun G hG ↦ ?_⟩
   · have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
     have h1K := B.aleph1_stage (B.index_lt hβ) hK
     have hR : B.rel hβ K ∈ (M.extend _ hK).carrier :=
@@ -125,10 +115,10 @@ private theorem exists_iteration {M₀ M : CTM.{u}} {d : EscapeData.{u}} (h : Co
         (h.isCountableIn_questions.in_larger_model hMK) (fun _ ↦ h.exists_bound)
         (fun y _ _ hk ↦ h.sdiff_mem hk y) (fun _ he ↦ subset_of_mem_starts he) hrun hsp hcat
     · obtain ⟨e, he, hN⟩ := hcopy hβ hK hN
-      obtain ⟨c, hc, hcl, -⟩ := hN.exists_clustered (B.chIn_stage hCH hβ hK) (hMK hL) (hMK h1) he
+      obtain ⟨c, hc, hcl, -⟩ := hN.exists_clustered (hMK hL) (hMK h1) he
       exact .inl fun hcat ↦ hcl.keepsLabels h1K.symm (hMK hd.Z) hrun hR hc (fun _ ↦ h.exists_bound)
         (fun y _ _ hk ↦ h.sdiff_mem hk y) hrefl htr hsp hcat
-  · obtain ⟨h2, h3⟩ := Narrow.not_meagreUniformity_and_not_meagreCovering hCH hJ hJi hL
+  · obtain ⟨h2, h3⟩ := Narrow.not_meagreUniformity_and_not_meagreCovering hJ hJi hL
       (fun γ hγ ↦ by
         obtain ⟨α, hα, hγα, h⟩ := hB.late_default hr hγ
         exact ⟨α, hα, hγα, fun K hK ↦ hcopy hα hK (h K hK)⟩) hG
@@ -141,7 +131,8 @@ there is an uncountable set which is free or all of whose finite subsets have up
 theorem exists_smallBounding_qset_freeOrBounded :
     ∃ N : CTM.{u}, (withQSet true false true true true false false true).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ FreeOrBoundedIn N.carrier := by
-  obtain ⟨M₀, M, d, h⟩ := exists_cohenStart.{u}
+  obtain ⟨M₀, hg, -⟩ := exists_ctm_gch_souslinPair.{u}
+  obtain ⟨M, d, h, -⟩ := exists_cohenStart M₀ hg
   have hd := h.data
   have hW := h.index
   obtain ⟨B, hr, hkept, hlast⟩ := exists_iteration h

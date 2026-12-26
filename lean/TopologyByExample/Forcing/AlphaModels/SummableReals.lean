@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.AlphaModels.ThinSets
 public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.HechlerIteration.Preserve
 public import TopologyByExample.Forcing.AlphaModels.Catching
+public import TopologyByExample.Forcing.AlphaModels.RealBook
 public import TopologyByExample.Forcing.AlphaModels.SummableStems
 import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -20,8 +21,9 @@ import all TopologyByExample.Forcing.RandomGuess.Uniformity
 /-!
 # The reals added by the iteration of the poset of strings
 
-In a finite support iteration of length `ω₂` whose iterands are copies of the poset of strings,
-each family of `ℵ₁` reals belongs to an earlier stage. So no family of `ℵ₁` functions is unbounded,
+In a finite support iteration of length `ω₂` which uses the poset of strings cofinally often, each
+family of `ℵ₁` reals belongs to a stage at which this poset is used. So no family of `ℵ₁` functions
+is unbounded,
 no `ℵ₁` nowhere dense trees cover the Cantor space, and there is an `ω`-hitting family without a
 hitting subfamily of size `ℵ₁`. This family consists of the infinite sets of strings with at most
 one string of each length. For any `ℵ₁` of them the range of a generic sequence of strings is
@@ -344,15 +346,12 @@ private theorem ar_toSet {N : Set ZFSet.{u}} [TransitiveModel N] {T : ZFSet.{u}}
   refine (h2.comp arithClosed_reals (f := fun s : Str ↦ encode s) .encode).of_iff fun s ↦ ?_
   exact ⟨fun ⟨t, h, ht⟩ ↦ encode_injective h ▸ ht, fun h ↦ ⟨s, rfl, h⟩⟩
 
-/-- In the iteration of length `ω₂` neither the bounding number nor the covering number of the
-meagre ideal is `ℵ₁`, and any `ℵ₁` thin sets of strings can be escaped. -/
-theorem not_bounding_not_meagreCovering_escapes
-    (hbook : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier),
-      FSStageGood M.carrier β (fsIterLe M.carrier book β) (apply book β) ∧
-      ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (FSBook.before M hb hbf hβ) K),
-        ∃ e ∈ (M.extend _ hK).carrier, IsRealCopy summablePoset (M.extend _ hK).carrier
-          (fsEvalRel M.carrier (apply book β) (genericSet (FSBook.before M hb hbf hβ) K))
-          (aleph1In M.carrier) e)
+/-- If an iteration of length `ω₂` uses the poset of strings cofinally often, then in the final
+model neither the bounding number nor the covering number of the meagre ideal is `ℵ₁`, and any `ℵ₁`
+thin sets of strings can be escaped. -/
+theorem not_bounding_not_meagreCovering_escapes_of_cofinal
+    (hcof : ∀ α₀ ∈ aleph2In M.carrier, ∃ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α ∧
+      Avoid.AlwaysRealCopy summablePoset M hb hbf (apply book α) hα)
     {G : Set ZFSet.{u}} (hG : IsGeneric (fsIterPoset M.carrier book hb hbf (aleph2In M.carrier)
       (ZFSet.mem_insert _ _)) G) :
     ¬ BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
@@ -368,14 +367,28 @@ theorem not_bounding_not_meagreCovering_escapes
       IsGeneric (FSBook.before M hb hbf hβ) (FSCond.res M.carrier G β) :=
     fsIter_generic_restrict hb hbf (ZFSet.mem_insert _ _) (ZFSet.mem_insert_of_mem _ hβ)
       (fun _ h ↦ isOrdinal_aleph2In.isTransitive _ hβ h) hG
+  -- a later stage at which the poset of strings is used
+  have hlate {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) :
+      ∃ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier),
+        (M.extend _ (hres hβ)).carrier ⊆ (M.extend _ (hres hα)).carrier ∧
+        Avoid.AlwaysRealCopy summablePoset M hb hbf (apply book α) hα := by
+    obtain ⟨α, hα, hβα, hc⟩ := hcof β hβ
+    have hs := (isOrdinal_aleph2In.mem hα).isTransitive _ hβα
+    refine ⟨α, hα, fsIter_extend_subset hb hbf (ZFSet.mem_insert_of_mem _ hα)
+      (ZFSet.mem_insert_of_mem _ hβ) hs (hres hβ) (hres hα) (Set.ext fun p ↦
+        ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, ?_⟩, h.2⟩⟩), hc⟩
+    exact fsDomain_mono (TransitiveModel.trans aleph2In_mem hβ)
+      (TransitiveModel.trans aleph2In_mem hα) hs h.2
   refine ⟨?_, ?_, ?_⟩
   · rintro ⟨F, hF, hFi, hFs, hFu⟩
     have hww := prod_mem hw hw
-    obtain ⟨β, hβ, hFβ⟩ := fsIter_aleph1_subset_stage M hb hbf hww (hwi hww
+    obtain ⟨β₀, hβ₀, hFβ⟩ := fsIter_aleph1_subset_stage M hb hbf hww (hwi hww
       (hasInjectionIn_card_prod_self hw (isCardinalIn_alephNatIn 0) fun _ h ↦ h)) hG hF
       (fun f hf ↦ (mem_powersetIn (hsub hww)).mpr ⟨(mem_omegaFunsIn.mp (hFs hf)).1,
         (mem_omegaFunsIn.mp (hFs hf)).2.1⟩) hFi
-    obtain ⟨g, hg, S, hS, hSg⟩ := exists_generic M hb hbf hβ (hbook β hβ).1 (hbook β hβ).2 hG
+    obtain ⟨β, hβ, hββ, hcp⟩ := hlate hβ₀
+    obtain ⟨g, hg, S, hS, hSg⟩ := exists_generic M hb hbf hβ
+      (hcp.stageGood _ M hb hbf (apply_mem_codomain hbf hβ)).1 hcp hG
       (hres hβ)
     obtain ⟨h, hh, hhg⟩ := exists_omegaFun (f := fun n ↦ (g n).length) (by
       obtain ⟨Q, hQ, hQi⟩ : ∃ Q : ℕ × Str → Prop, Ar (reals (M.extend _ hG).carrier) Q ∧
@@ -385,7 +398,7 @@ theorem not_bounding_not_meagreCovering_escapes
       simp only [← hQi] at this
       exact this.of_iff fun p ↦ by simp)
     obtain ⟨f, hf, hn⟩ := hFu h hh
-    have hfβ := hFβ f hf
+    have hfβ := hββ (hFβ f hf)
     obtain ⟨f', hfa, hf'⟩ := exists_fun_of_mem hfβ (mem_omegaFunsIn.mp (hFs hf)).2
     obtain ⟨m, hm⟩ := hS.dominates arithClosed_reals hSg hfa
     refine hn ⟨zfNat m, zfNat_mem_omega m, fun n hn hmn ↦ ?_⟩
@@ -396,11 +409,13 @@ theorem not_bounding_not_meagreCovering_escapes
     rw [hhg, hf']
     exact (isOrdinal_omega.mem (zfNat_mem_omega _)).isTransitive _ (zfNat_mem_iff.mpr (hm n hmn))
   · rintro ⟨F, hF, hFi, hFn, hFc⟩
-    obtain ⟨β, hβ, hFβ⟩ := fsIter_aleph1_subset_stage M hb hbf rndBinSeqs_mem
+    obtain ⟨β₀, hβ₀, hFβ⟩ := fsIter_aleph1_subset_stage M hb hbf rndBinSeqs_mem
       (hwi rndBinSeqs_mem isCountableIn_rndBinSeqs) hG hF
       (fun T hT ↦ (mem_powersetIn rndBinSeqs_mem).mpr ⟨TransitiveModel.trans hF hT,
         (hFn T hT).1⟩) hFi
-    obtain ⟨g, hg, S, hS, hSg⟩ := exists_generic M hb hbf hβ (hbook β hβ).1 (hbook β hβ).2 hG
+    obtain ⟨β, hβ, hββ, hcp⟩ := hlate hβ₀
+    obtain ⟨g, hg, S, hS, hSg⟩ := exists_generic M hb hbf hβ
+      (hcp.stageGood _ M hb hbf (apply_mem_codomain hbf hβ)).1 hcp hG
       (hres hβ)
     obtain ⟨c, hc, hcs⟩ := exists_point (V := (M.extend _ hG).carrier)
       (x := fun i ↦ hd (g i)) (by
@@ -411,7 +426,7 @@ theorem not_bounding_not_meagreCovering_escapes
         simp only [← hQi] at this
         exact this.of_iff fun p ↦ by simp)
     obtain ⟨T, hT, hcT⟩ := hFc c hc
-    have hTβ := hFβ T hT
+    have hTβ := hββ (hFβ T hT)
     obtain ⟨-, hTn⟩ := hFn T hT
     obtain ⟨n, hn⟩ := hS.exists_seg_notMem arithClosed_reals hSg (T := {s | toSet s ∈ T})
       (ar_toSet hTβ) fun s ↦ by
@@ -420,9 +435,11 @@ theorem not_bounding_not_meagreCovering_escapes
       exact ⟨t, toSet_subset.mp hst, htT⟩
     exact hn (hcT _ (toSet_mem _) ((hcs _).mpr (by simp)))
   · intro D hD hDω hD1
-    obtain ⟨β, hβ, hDβ⟩ := fsIter_aleph1_subset_stage M hb hbf hw (hwi hw isCountableIn_omega)
+    obtain ⟨β₀, hβ₀, hDβ⟩ := fsIter_aleph1_subset_stage M hb hbf hw (hwi hw isCountableIn_omega)
       hG hD (fun x hx ↦ hDω hx) hD1
-    obtain ⟨g, hg, S, hS, hSg⟩ := exists_generic M hb hbf hβ (hbook β hβ).1 (hbook β hβ).2 hG
+    obtain ⟨β, hβ, hββ, hcp⟩ := hlate hβ₀
+    obtain ⟨g, hg, S, hS, hSg⟩ := exists_generic M hb hbf hβ
+      (hcp.stageGood _ M hb hbf (apply_mem_codomain hbf hβ)).1 hcp hG
       (hres hβ)
     refine ⟨{n | ∃ i : ℕ, n = encode (g i)}, ?_, ?_, fun T hT hTu ↦ ?_⟩
     · obtain ⟨Q, hQ, hQi⟩ : ∃ Q : ℕ × Str → Prop, Ar (reals (M.extend _ hG).carrier) Q ∧
@@ -439,7 +456,7 @@ theorem not_bounding_not_meagreCovering_escapes
       have h1 := hm (max m B) (le_max_left _ _)
       have h2 := hB ⟨g (max m B), ⟨_, rfl⟩, rfl⟩
       exact absurd (h1.trans_le h2) (le_max_right _ _).not_gt
-    · have hTβ : T ∈ reals (M.extend _ (hres hβ)).carrier := hDβ _ hT
+    · have hTβ : T ∈ reals (M.extend _ (hres hβ)).carrier := hββ (hDβ _ hT)
       obtain ⟨m, hm⟩ := hS.eventually_avoids arithClosed_reals hSg (T := {s | encode s ∈ T}) (by
         have h1 : Ar (reals (M.extend _ (hres hβ)).carrier) fun n : ℕ ↦ n ∈ T := by
           simpa [Ar] using hTβ

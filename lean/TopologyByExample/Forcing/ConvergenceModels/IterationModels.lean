@@ -8,15 +8,9 @@ module
 public import TopologyByExample.Forcing.ConvergenceModels.Iterations
 public import TopologyByExample.Forcing.ConvergenceModels.LastStep
 public import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.ConvergenceModels.Rows.Requirements
 import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 import TopologyByExample.Forcing.PartitionTight.SacksRows
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.BoundedLocalization.Models
-import TopologyByExample.Forcing.Miller.Model
 import all TopologyByExample.Forcing.JointProfiles.IterationPower
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.SouslinExtension.Models
 
 /-!
 # The splitting columns condition in the Miller and Sacks models

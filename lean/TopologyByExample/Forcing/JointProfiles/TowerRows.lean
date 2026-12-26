@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ProperPreservation.Splitting
 public import TopologyByExample.Forcing.ProperPreservation.Tests
 public import TopologyByExample.Forcing.SouslinFree.Countable.Family
 public import TopologyByExample.Forcing.JointProfiles.MathiasTowers
@@ -58,29 +59,6 @@ theorem freeIn_iff {V : Set ZFSet.{u}} : FreeIn V T ↔ NoPseudointersection V (
   forall₃_congr fun _ _ _ ↦ ⟨fun ⟨ξ, x, h, h'⟩ ↦ ⟨x, mem_ran.mpr ⟨ξ, h⟩, h'⟩, fun ⟨x, hx, h'⟩ ↦
     have ⟨ξ, h⟩ := mem_ran.mp hx
     ⟨ξ, x, h, h'⟩⟩
-
-/-- The rows of this relation are the final segments of the natural numbers. -/
-noncomputable def tailRows : ZFSet.{u} :=
-  ZFSet.pairSep (fun m i ↦ m ∈ i) ZFSet.omega ZFSet.omega
-
-theorem pair_mem_tailRows {m : ZFSet.{u}} :
-    ZFSet.pair m i ∈ tailRows ↔ m ∈ ZFSet.omega ∧ i ∈ ZFSet.omega ∧ m ∈ i :=
-  Filling.pair_mem_pairSep
-
-theorem tailRows_mem {V : Set ZFSet.{u}} [TransitiveModel V] : tailRows ∈ V :=
-  pairSep_mem (by zfdef) omega_mem omega_mem
-
-/-- The sets which meet all final segments are the infinite sets. -/
-theorem meetsSet_tailRows : MeetsSet tailRows W ↔ IsInfiniteSubOmega W :=
-  and_congr_right fun hW ↦ forall₂_congr fun _ hm ↦ exists_congr fun _ ↦
-    and_congr_right fun hi ↦ pair_mem_tailRows.trans
-      ⟨fun h ↦ h.2.2, fun h ↦ ⟨hm, hW hi, h⟩⟩
-
-theorem nonemptyRows_tailRows : NonemptyRows (tailRows.{u}) := by
-  refine ⟨fun z hz ↦ ?_, fun m hm ↦ ⟨_, ZFSet.omega_succ hm, pair_mem_tailRows.mpr
-    ⟨hm, ZFSet.omega_succ hm, ZFSet.mem_insert _ _⟩⟩⟩
-  obtain ⟨m, hm, i, hi, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-  exact ZFSet.pair_mem_prod.mpr ⟨hm, hi⟩
 
 /-- A final segment of an infinite set is infinite. -/
 theorem IsInfiniteSubOmega.segment {n : ZFSet.{u}} (h : IsInfiniteSubOmega W)
@@ -186,7 +164,7 @@ private theorem dense_escapes (hT : T ∈ M.carrier)
     have hZ : Z ∈ M.carrier := sep_mem_of_definable (by zfdef) Q.P_mem
     obtain ⟨a, haG, haZ⟩ := hG.meets_dense Z hZ fun r hr ↦ by
       obtain ⟨i, hi, hmi, a, ha, har, hai⟩ := ht r hr m hm
-      exact ⟨a, ZFSet.mem_sep.mpr ⟨ha, i, hi, (pair_mem_tailRows.mp hmi).2.2, hai⟩, har⟩
+      exact ⟨a, ZFSet.mem_sep.mpr ⟨ha, i, hi, (mem_tailRows.mp hmi).2.2, hai⟩, har⟩
     obtain ⟨-, i, hi, hmi, hai⟩ := ZFSet.mem_sep.mp haZ
     exact ⟨i, hWm.mpr ⟨hi, a, haG, hai⟩, hmi⟩
   obtain ⟨ξ, x, hx, hWx⟩ := hf G hG W hWV hWi

@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.NoNewReals.Induct
 public import TopologyByExample.Forcing.RandomGuess.Basic
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Slalom
 
 /-!
@@ -157,7 +155,7 @@ private theorem exists_complete (h : TotallyProper M.carrier Q) (hT : T.A ∈ M.
   obtain ⟨d, hd, -, hsd⟩ := hd
     (ZFSet.sep (fun t ↦ ∃ a ∈ T.A, ZFSet.pair t (ZFSet.pair x a) ∈ D) Q.P)
     (hm.sep hP (R := fun ρ ↦ ∃ a ∈ ρ 1, ZFSet.pair (ρ 0) (ZFSet.pair (ρ 2) a) ∈ ρ 3)
-      (.bex 1 (pureDelta0_triple 1 3 0 4))
+      (.bex 1 (IndexedRows.pureDelta0_triple 1 3 0 4))
       [T.A, x, D] (by simp [hA, hxN, hDN]) fun _ _ ↦ Iff.rfl) ZFSet.sep_subset fun q hq ↦ by
       obtain ⟨e, he, m, hm', rfl⟩ := ZFSet.mem_prod.mp hx
       obtain ⟨e, rfl⟩ := mem_omega_iff.mp he

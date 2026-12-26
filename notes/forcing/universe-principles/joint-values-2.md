@@ -55,7 +55,7 @@ QED for the two entries.
 the last four as in WD 6.4. Lemma 1.1 for the last three factors: this is the order of WD 6.4, confirmed in `perfect-normality-check-16.md`, section 3, where V1 is any extension of V_a with the same countable sets; the ultrafilters U_a are chosen along the iteration and nothing about them has to be preserved. That Q * P and T_a come before them changes nothing, as they are totally proper.
 * *Exact values, power row:* ~BN X D ~C Hu Me ~R M E Z ~Co O ~Pa, by `perfect-normality-check-16.md`, section 5. The proof of Borel's conjecture there uses of the other iterands only the aleph2-chain condition and the Laver property of the tail; both hold here.
 * FP, SA, A, J, B as in 1.2. N and K by WD 6.4 (b = aleph2).
-* *SH:* Laver forcing has (H) (LEAN, `laver_extension`), as do posets without new reals; limits LEAN. *Al* by SH and Hu (LEAN). *~Mp* by Hu and C2, or by Mp => ~Al.
+* *SH:* Laver forcing has (H) (LEAN, `supplies_laver_rowPreservingFor`), as do posets without new reals; limits LEAN. *Al* by SH and Hu (LEAN). *~Mp* by Hu and C2, or by Mp => ~Al.
 * *BL, so ~Tr:* by the Laver property over V each h below a given b of V_a is caught by a slalom of V_a of a fixed width; b of the last model lies in some V_a, where there are aleph1 slaloms.
 * *Plain row:* the collapse as in 1.3; N, K, Z by `perfect-normality-check-16.md`, section 5; SH, Al by MA 2.14 (b'); BL speaks about reals and aleph1 slaloms, which are old. V is not known there (PV 1.6), and is left out.
 

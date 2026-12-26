@@ -10,7 +10,7 @@ import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Constructible.Condensation
 import TopologyByExample.Forcing.Layer007
 import TopologyByExample.Forcing.MixedIteration.Book
-import TopologyByExample.Forcing.OstaszewskiModels.TaskBook
+import TopologyByExample.Forcing.HereditaryRows.ListedBook
 import TopologyByExample.Forcing.QSetIteration.Hit
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import all TopologyByExample.Forcing.HechlerIteration.Poset
@@ -187,8 +187,8 @@ theorem exists_keep_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) (hT : T ∈ M.ca
   have h1K {B : Book M} {α : ZFSet.{u}} (hα : B.Index α) {K : Set ZFSet.{u}}
       (hK : IsGeneric (B.poset hα) K) : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=
     ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ hα) hK
-  obtain ⟨B, hB, hlate⟩ := Book.exists_task_book M hGCH hΘ (pair_mem hT omega_mem)
-    fun B α hα K hK S hS ↦ by
+  obtain ⟨B, hB, hlate⟩ := Book.exists_companions M hGCH hΘ (pair_mem hT omega_mem)
+    fun B α hα K hK S hS _ ↦ by
       have hWK := hsK hα hK h1
       by_cases hA : Allowed (M.extend _ hK).carrier T S (aleph1In M.carrier)
       · exact ⟨S, hS, hA.1, (hspec _ _ _ _ _ h0).mpr (.inl ⟨hA, rfl⟩)⟩
@@ -246,8 +246,7 @@ theorem exists_keep_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) (hT : T ∈ M.ca
   have hKT : TransitiveModel (M.extend _ hK).carrier := (M.extend _ hK).model
   have hKN : (M.extend _ hK).carrier ⊆ N :=
     Book.extend_mono B.index_top (B.index_lt hα) (h2o.isTransitive _ hα) hG hK
-  have hval : fsEvalRel M.carrier F (genericSet (B.poset (B.index_lt hα))
-      {p | p ∈ G ∧ p ∈ fsDomain M.carrier α}) = val G σ :=
+  have hval : B.listed (B.index_lt hα) F {p | p ∈ G ∧ p ∈ fsDomain M.carrier α} = val G σ :=
     (FilteredBook.evalRel_eq B.mem B.func hα hα₀ (fun _ h ↦ hsub (h01 h)) hFs hG hK rfl).trans
       (hFσ G hG hls)
   have hvalE : fsEvalRel M.carrier FE (genericSet (B.poset (B.index_lt hα))

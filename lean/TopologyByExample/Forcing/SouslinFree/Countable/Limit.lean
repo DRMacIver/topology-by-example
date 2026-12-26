@@ -26,18 +26,18 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.RowHitting
+namespace TopologyByExample.Forcing.IndexedRows
 
 open PPointLimit PPointLimit.Setup TransitiveModel
 open LaverHitting (positive positive_mem name_later reads_later)
 
-variable {M : CTM.{u}} {κ β E : ZFSet.{u}} {S : CSIterSpec M κ}
+variable {M : CTM.{u}} {J κ β E : ZFSet.{u}} {S : CSIterSpec M κ}
   {hβ : β ∈ insert κ κ}
 
 /-- The limit step, including the empty iteration. -/
 theorem extension_limit (hlim : ∀ γ ∈ β, insert γ γ ∈ β)
-    (ih : ∀ l (hl : l ∈ insert κ κ), l ∈ β → ConditionalExtension M S E hl) :
-    ConditionalExtension M S E hβ := by
+    (ih : ∀ l (hl : l ∈ insert κ κ), l ∈ β → ConditionalExtension J M S E hl) :
+    ConditionalExtension J M S E hβ := by
   intro θ N k q τ p hθ hr h1 hpow hel hP hL hk hkb hkn hE hq hg ht hn hhit hpn hp
   have hm : Model M.carrier θ N := ⟨hθ, hr, h1, hel⟩
   have hb := csIter_isOrdinal S hβ
@@ -49,14 +49,15 @@ theorem extension_limit (hlim : ∀ γ ∈ β, insert γ γ ∈ β)
     subst k
     let X := positive (P S hk) τ
     have hx : X ∈ M.carrier := positive_mem _ ht
-    have H : Plan S hβ θ N w e τ E X :=
+    have H : Plan J S hβ θ N w e τ E X :=
       ⟨hm, hpow, hP, hL, hw, hwf, hi, hc, he, hen, ht, hx,
         fun _ _ h ↦ name_later h hn, fun _ hl h ↦ hE.later hl h,
         fun _ _ h ↦ reads_later h ht hn, ih⟩
     obtain ⟨hK, -, -⟩ := csIter_reflect_stage S hθ hr hβ hpow hel hP hL hk hkb hkn
-    have hguard := hhit.guard hm hK rfl (hm.trans hE.mem) (H.reads _ hk (fun _ h ↦ h))
+    have hguard := hhit.guard hm hK rfl (hm.trans hE.index) (hm.trans hE.mem) (H.reads _ hk
+      (fun _ h ↦ h))
     obtain ⟨r, Q, F, hrun⟩ := H.run hp hpn hg hguard
-    exact ⟨r, hrun.master hp, hrun.guard.hitAt hm hpow hP hL rfl hE.mem
+    exact ⟨r, hrun.master hp, hrun.guard.hitAt hm hpow hP hL rfl hE.index hE.mem
       (hE.later hβ hkb).full (hE.later hβ hkb).sub hx (H.reads _ hβ hkb)⟩
   · refine ⟨q, ⟨res_self hq, hg, fun v _ _ hv ↦ ?_⟩, hhit⟩
     rwa [res_self hp] at hv
@@ -66,15 +67,15 @@ theorem extension_limit (hlim : ∀ γ ∈ β, insert γ γ ∈ β)
 step of conditional extension. -/
 theorem extension_of_succ (S : CSIterSpec M κ) (hlim : ∀ γ ∈ κ, insert γ γ ∈ κ)
     (hsucc : ∀ γ (hγ : γ ∈ κ),
-      ConditionalExtension M S E (ZFSet.mem_insert_of_mem _ hγ) →
-      ConditionalExtension M S E (ZFSet.mem_insert_of_mem _ (hlim γ hγ))) :
-    ∀ {α : ZFSet.{u}} (hα : α ∈ insert κ κ), ConditionalExtension M S E hα := by
+      ConditionalExtension J M S E (ZFSet.mem_insert_of_mem _ hγ) →
+      ConditionalExtension J M S E (ZFSet.mem_insert_of_mem _ (hlim γ hγ))) :
+    ∀ {α : ZFSet.{u}} (hα : α ∈ insert κ κ), ConditionalExtension J M S E hα := by
   intro α
   induction hrk : α.rank using WellFoundedLT.induction generalizing α with
   | ind rk ih =>
     intro hα
     have ha := csIter_isOrdinal S hα
-    change ConditionalExtension M S E hα
+    change ConditionalExtension J M S E hα
     rcases Classical.em (∀ γ ∈ α, insert γ γ ∈ α) with h | h
     · refine extension_limit (S := S) (hβ := hα) h (fun δ hδ hd ↦ ?_)
       exact ih δ.rank (hrk ▸ ZFSet.rank_lt_of_mem hd) rfl hδ
@@ -89,8 +90,8 @@ theorem extension_of_succ (S : CSIterSpec M κ) (hlim : ∀ γ ∈ κ, insert γ
       exact (ZFSet.mem_irrefl α (ha.isTransitive.mem_trans hlt hg)).elim
     subst α
     have hγ := csIter_subset_kappa S hα hg
-    change ConditionalExtension M S E (ZFSet.mem_insert_of_mem _ (hlim γ hγ))
+    change ConditionalExtension J M S E (ZFSet.mem_insert_of_mem _ (hlim γ hγ))
     exact hsucc γ hγ (ih γ.rank (hrk ▸ ZFSet.rank_lt_of_mem hg) rfl
       (ZFSet.mem_insert_of_mem _ hγ))
 
-end TopologyByExample.Forcing.RowHitting
+end TopologyByExample.Forcing.IndexedRows

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
-public import TopologyByExample.Forcing.LargeMASplitting.Splitting
+public import TopologyByExample.Forcing.SmallSplitting.CohenStages
 import all TopologyByExample.Axioms.Independence.CardinalCharacteristics
 import all TopologyByExample.Forcing.Examples.LargeMAModel
 
@@ -20,6 +20,7 @@ at `ℵ₁` together with `ℵ_ω ≤ 𝔠` has a splitting family of size `ℵ�
 (`LargeMASplitting.splittingNumberLeAleph2In`). Since Martin's axiom at `ℵ₁` gives `𝔰 ≠ ℵ₁`, the
 splitting number is `ℵ₂` there.
 
+* `exists_ctm_martin_manySplit`: the model.
 * `exists_ctm_model10_splitting`: the model, with the properties proved in
   `exists_ctm_model10_ma_aleph1_large_continuum` and `𝔰 ≤ ℵ₂`.
 * `splittingNumberLeAleph2Sentence`: the sentence saying `𝔰 ≤ ℵ₂`, and its faithfulness.
@@ -27,7 +28,7 @@ splitting number is `ℵ₂` there.
 * `martinAxiomSplittingAleph2ConsistentWithZFC`: the certificate for Martin's axiom at `ℵ₁`,
   `𝔰 = ℵ₂` and `ℵ_ω ≤ 𝔠` together.
 
-The proof of `exists_ctm_model10_splitting` follows that of
+The proof of `exists_ctm_martin_manySplit` follows that of
 `exists_ctm_model10_ma_aleph1_large_continuum`, which was written by Gemini (Google's AI model).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
@@ -44,6 +45,27 @@ open TopologyByExample.CardinalCharacteristics TopologyByExample.SetTheory
 namespace TopologyByExample.Forcing
 
 open TransitiveModel ZFFormula
+
+/-- **Martin's axiom and a small splitting family.** Some countable transitive model of ZFC
+satisfies Martin's axiom at `ℵ₁` and `ℵ_ω ≤ 𝔠`, and has a family of `ℵ₂` sets of natural numbers
+such that each infinite set is split by all but at most `ℵ₁` of them. -/
+theorem exists_ctm_martin_manySplit : ∃ M : CTM.{u},
+    MartinAxiomAleph1In M.carrier ∧ ContinuumGeAlephOmegaIn M.carrier ∧ ManySplitIn M.carrier := by
+  obtain ⟨M₀, _, hGCH, _, _⟩ := exists_ctm_constructible.{u}
+  obtain ⟨book, hB, hF, hH⟩ := lma_exists_bookkeeping_of_gch (M := M₀.carrier) hGCH
+  let P := lmaIterPoset M₀.carrier book hB hF (lmaLambda M₀.carrier) (ZFSet.mem_insert _ _)
+  obtain ⟨G, hG, _⟩ := exists_generic M₀ P P.one_mem_P
+  have hMA : MartinAxiomAleph1In (M₀.extend P hG).carrier :=
+    lmaIter_satisfies_MA_aleph1 M₀ hB hF hH hG
+  have hω : alephOmegaIn (M₀.extend P hG).carrier = alephOmegaIn M₀.carrier :=
+    ccc_alephOmegaIn_eq M₀ P (lmaIter_hasCCC M₀ hB hF _ _) hG
+  have hc : ContinuumGeAlephOmegaIn (M₀.extend P hG).carrier :=
+    hasInjectionIn_trans alephOmegaIn_mem (subset_genericExtension P hG.one_mem lmaLambda_mem)
+      (powersetIn_mem omega_mem)
+      (hasInjectionIn_of_subset alephOmegaIn_mem fun x hx ↦
+        isOrdinal_lmaLambda.isTransitive _ alephOmegaIn_mem_lmaLambda (hω ▸ hx))
+      (lmaIter_adds_lambda_reals M₀ hB hF hH hG)
+  exact ⟨M₀.extend P hG, hMA, hc, LargeMASplitting.manySplitIn M₀ hB hF hH hG⟩
 
 /-- **Model 10 with its splitting number.** Some countable transitive model of ZFC satisfies
 Martin's axiom at `ℵ₁`, `ℵ_ω ≤ 𝔠` and `𝔰 = ℵ₂`: it has a splitting family of size at most `ℵ₂`, but
@@ -64,23 +86,10 @@ theorem exists_ctm_model10_splitting :
       ¬ ExistsBinarySouslinTreeIn M.carrier ∧
       ¬ ClubGuessingStarIn M.carrier ∧
       ¬ DiamondIn M.carrier := by
-  obtain ⟨M₀, _, hGCH, _, _⟩ := exists_ctm_constructible.{u}
-  obtain ⟨book, hB, hF, hH⟩ := lma_exists_bookkeeping_of_gch (M := M₀.carrier) hGCH
-  let P := lmaIterPoset M₀.carrier book hB hF (lmaLambda M₀.carrier) (ZFSet.mem_insert _ _)
-  obtain ⟨G, hG, _⟩ := exists_generic M₀ P P.one_mem_P
-  have hMA : MartinAxiomAleph1In (M₀.extend P hG).carrier :=
-    lmaIter_satisfies_MA_aleph1 M₀ hB hF hH hG
-  have hω : alephOmegaIn (M₀.extend P hG).carrier = alephOmegaIn M₀.carrier :=
-    ccc_alephOmegaIn_eq M₀ P (lmaIter_hasCCC M₀ hB hF _ _) hG
-  have hc : ContinuumGeAlephOmegaIn (M₀.extend P hG).carrier :=
-    hasInjectionIn_trans alephOmegaIn_mem (subset_genericExtension P hG.one_mem lmaLambda_mem)
-      (powersetIn_mem omega_mem)
-      (hasInjectionIn_of_subset alephOmegaIn_mem fun x hx ↦
-        isOrdinal_lmaLambda.isTransitive _ alephOmegaIn_mem_lmaLambda (hω ▸ hx))
-      (lmaIter_adds_lambda_reals M₀ hB hF hH hG)
+  obtain ⟨M, hMA, hc, hs⟩ := exists_ctm_martin_manySplit.{u}
   have hCH := continuumGeAlephOmegaIn_implies_not_chIn hc
   have ht := martinAxiomAleph1In_implies_not_towerNumberEqAleph1In hMA
-  exact ⟨M₀.extend P hG, LargeMASplitting.splittingNumberLeAleph2In M₀ hB hF hH hG,
+  exact ⟨M, hs.splittingNumberLeAleph2In,
     fun h ↦ ht (splittingNumberEqAleph1In_implies_towerNumberEqAleph1In h),
     continuumGeAlephOmegaIn_implies_continuumGtAleph2In hc, hMA, hc,
     continuumGeAlephOmegaIn_implies_powerContinuumGeAlephOmegaIn hc,

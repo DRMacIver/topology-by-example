@@ -16,8 +16,8 @@ import TopologyByExample.Forcing.CoherentTree.ProductChain
 import TopologyByExample.Forcing.HechlerQSet.Poset
 import TopologyByExample.Forcing.Layer024
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import TopologyByExample.Forcing.CompactnessFails.NarrowCopy
 import TopologyByExample.Forcing.LongMixedTower.WideParam
+import TopologyByExample.Forcing.MixedIteration.Basic
 import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import all TopologyByExample.Forcing.IndependentSplitting.StageFormula
 import all TopologyByExample.Forcing.QSetIteration.Model
@@ -167,7 +167,7 @@ private theorem isSigmaCentredIn_pad {N M : Set ZFSet.{u}} [TransitiveModel N] [
       (PureDelta0.pair_mem 4 1 3))).toDefinable2 (M := N) [o, c, ∅]
         (by simp [ho, hc, h0N])).of_iff fun _ _ ↦ Iff.rfl) hO omega_mem
   have hm {ξ n : ZFSet.{u}} (hξ : ξ ∈ O) : ZFSet.pair ξ n ∈ c' ↔ ZFSet.pair (ret o ξ) n ∈ c := by
-    refine pair_mem_pairSep.trans ⟨fun ⟨_, _, h⟩ ↦ ?_, fun h ↦ ⟨hξ,
+    refine Filling.pair_mem_pairSep.trans ⟨fun ⟨_, _, h⟩ ↦ ?_, fun h ↦ ⟨hξ,
       (ZFSet.pair_mem_prod.mp (hcf.1 h)).2, ?_⟩⟩
     · rcases h with ⟨h, h'⟩ | ⟨h, h'⟩
       · rwa [ret_of_mem h]
@@ -225,7 +225,7 @@ private theorem linked_or_centred {M : Set ZFSet.{u}} [TransitiveModel M]
     rw [hW] at h2 h3
     exact .inr (isSigmaCentredIn_pad hoM (omega_subset_aleph1In ZFSet.omega_zero) hoO aleph1In_mem
       hOM hQP (hQl.trans hR) hc h3 h2)
-  · obtain ⟨c, hcN, h1, -, h3⟩ := hc.exists_clustered_of_mem hL (hQP ▸ Q.P_mem) he
+  · obtain ⟨c, hcN, h1, -, h3⟩ := hc.exists_clustered hL (hQP ▸ Q.P_mem) he
     subst hQP hQl
     exact .inr (isSigmaCentredIn_of_colours (M := M) Q hOM hcN h1.func fun n _ A hA hAn ↦
       h3 {ξ | ξ ∈ A} ((mem_finSubsetsIn_iff hOM).mp hA).2 n hAn)

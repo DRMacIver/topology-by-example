@@ -6,9 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomTreeIteration.Reals
-public import TopologyByExample.Forcing.OstaszewskiModels.TaskBook
+public import TopologyByExample.Forcing.QSetIteration.Stage
 public import TopologyByExample.Forcing.OstaszewskiModels.TreeTame
 import Mathlib.Data.Set.Finite.Lattice
+import TopologyByExample.Forcing.HereditaryRows.ListedBook
 import TopologyByExample.Forcing.MixedIteration.Souslin
 import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.SouslinFree.Ground
@@ -285,7 +286,7 @@ theorem exists_tree_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
         fun h ↦ ⟨mt h₁.mp h.1, h₃.mpr h.2⟩⟩
   have hpq : ZFSet.pair p q ∈ M.carrier := pair_mem (pair_mem hw (pair_mem hΦM hEM))
     (pair_mem hw (pair_mem FS_mem hL))
-  obtain ⟨B, hB, hlate⟩ := Book.exists_task_book M hGCH hΘ hpq fun B α hα K hK S hS ↦ by
+  obtain ⟨B, hB, hlate⟩ := Book.exists_companions M hGCH hΘ hpq fun B α hα K hK S hS _ ↦ by
     have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
     have h1 := ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hα)) hK
     simp only [hiff hMK]
@@ -322,7 +323,7 @@ theorem exists_tree_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
         hc.tame hCHK hS hT (hMK hEM) hE (hMK hΦM) hΦ he P hP hR⟩
     · refine ⟨fun ξ hξ ↦ hc.refl hξ, fun ξ hξ ↦ hc.le_zero h0 hξ,
         fun ξ hξ η hη ζ hζ ↦ hc.trans hξ hη hζ, fun P hP hR ↦ ?_⟩
-      obtain ⟨c, hcN, h₁, h₂, -⟩ := hc.exists_clustered hCHK (hMK hL) (hMK hW) he
+      obtain ⟨c, hcN, h₁, h₂, -⟩ := hc.exists_clustered (hMK hL) (hMK hW) he
       have hccc : HasCCC (M.extend _ hK).carrier P :=
         hasCCC_of_colouring hcN (hP.symm ▸ h₁.func) (by rw [hP, hR]; exact h₂)
       rw [← h1] at h₁ hΦ hP ⊢
@@ -343,7 +344,7 @@ theorem exists_tree_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
     have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
     have hKG := Book.extend_mono B.index_top (B.index_lt hα)
       (isOrdinal_aleph2In.isTransitive _ hα) hG hK
-    have hFS : fsEvalRel M.carrier F (genericSet (B.poset (B.index_lt hα)) (B.res G α)) = S :=
+    have hFS : B.listed (B.index_lt hα) F (B.res G α) = S :=
       (FilteredBook.evalRel_eq B.mem B.func hα hβ hβα hFs hG hK rfl).trans
         ((hFτ G hG (hτS ▸ hSs)).trans hτS)
     have hSK : S ∈ (M.extend _ hK).carrier := hFS ▸ fsEvalRel_mem_ext
@@ -358,12 +359,12 @@ theorem exists_tree_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
     obtain ⟨x, hx, hγx⟩ := hXu γ hγ
     exact ZFSet.mem_asymm hγx (hXγ hx)
   · obtain ⟨F, hF, hFp⟩ := exists_prod_name M
-    refine not_meagreUniformity_and_not_meagreCovering hCH hJ hJi hL (fun γ hγ ↦ ?_) hG
+    refine not_meagreUniformity_and_not_meagreCovering hJ hJi hL (fun γ hγ ↦ ?_) hG
     obtain ⟨α, hα, hγα, h⟩ := hlate F hF γ hγ
     refine ⟨α, hα, hγα, fun K hK ↦ ?_⟩
     have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
     have h := (hiff hMK _ _).mp (h K hK)
-    rw [hFp B rfl α hα K hK] at h
+    rw [show B.listed (B.index_lt hα) F K = _ from hFp B rfl α hα K hK] at h
     exact (h.resolve_left fun h ↦ not_isTree_prod (hMK hW) h.1).2
 
 end TopologyByExample.Forcing.Runs

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AlphaModels.FairGround
-import TopologyByExample.Forcing.AlphaModels.FairIteration
+import TopologyByExample.Forcing.AlphaModels.FairNames
 import TopologyByExample.Forcing.Internal.Club
 import all TopologyByExample.Forcing.AlphaModels.FairModel
 

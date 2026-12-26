@@ -8,15 +8,17 @@ module
 public import TopologyByExample.Forcing.QSetIteration.Class
 import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.Miller.Uniform
+import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 
 /-!
 # Bookkeeping for a class of relations given by a formula
 
-Under the generalised continuum hypothesis there is a bookkeeping function whose stages use only
+If `ω₁` has at most `ℵ₂` subsets, then there is a bookkeeping function whose stages use only
 relations of the class `Nice`, and which returns cofinally often to every name that is forced to
-belong to the class at all late stages.
+belong to the class at all late stages (`Book.exists_nice_of_pow`). This holds under the generalised
+continuum hypothesis (`Book.exists_nice`). The continuum hypothesis may fail.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -305,27 +307,33 @@ private theorem test_iff {M : CTM.{u}} (B : Book M)
     exact (hT (M.extend _ hK).carrier F _ hF (subset_genericExtension _ hK.one_mem)
       (genericSet_mem_genericExtension _ hK.toIsFilter)).mpr (h hK)
 
-/-- Under the generalised continuum hypothesis there is a bookkeeping function whose stages use only
+/-- The bookkeeping function takes cofinally often each name which is forced to belong to the class
+at all late stages. -/
+@[expose] def Returns {M : CTM.{u}} (B : Book M) (d : EscapeData.{u}) (Fn I : ZFSet.{u})
+    (s : Prop) : Prop :=
+  ∀ F ∈ fsNicePreorders M.carrier, ∀ γ ∈ aleph2In M.carrier,
+    (∀ α, ∀ hα : α ∈ aleph2In M.carrier, γ ∈ α → ∀ K,
+      ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K,
+        Nice d Fn I s (M.extend _ hK).carrier
+          (fsEvalRel M.carrier F (genericSet (B.poset (B.index_lt hα)) K))) →
+    ∃ α ∈ aleph2In M.carrier, γ ∈ α ∧ apply B.f α = F
+
+/-- If `ω₁` has at most `ℵ₂` subsets, then there is a bookkeeping function whose stages use only
 relations of the class, and which returns to every name that is forced to be in the class at all
 late stages. -/
-theorem exists_nice (M : CTM.{u}) (hGCH : GCHIn M.carrier) (s : Prop)
+theorem exists_nice_of_pow (M : CTM.{u}) (hpow : HasInjectionIn M.carrier
+    (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier)) (s : Prop)
     (hl : ∀ x ∈ niceParams d Fn I, x ∈ M.carrier) :
     ∃ B : Book M,
       (∀ β, ∀ hβ : β ∈ aleph2In M.carrier, B.Good β → ∀ K,
         ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
-          Nice d Fn I s (M.extend _ hK).carrier (B.rel hβ K)) ∧
-      ∀ F ∈ fsNicePreorders M.carrier, ∀ γ ∈ aleph2In M.carrier,
-        (∀ α, ∀ hα : α ∈ aleph2In M.carrier, γ ∈ α → ∀ K,
-          ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K,
-            Nice d Fn I s (M.extend _ hK).carrier
-              (fsEvalRel M.carrier F (genericSet (B.poset (B.index_lt hα)) K))) →
-        ∃ α ∈ aleph2In M.carrier, γ ∈ α ∧ apply B.f α = F := by
+          Nice d Fn I s (M.extend _ hK).carrier (B.rel hβ K)) ∧ B.Returns d Fn I s := by
   obtain ⟨T, ⟨φ, hφ⟩, hT⟩ := exists_test_formula.{u} s
   replace hl : ∀ x ∈ testParams M.carrier d Fn I, x ∈ M.carrier := by
     intro x hx
     rcases List.mem_cons.mp hx with rfl | hx
     exacts [prod_mem aleph1In_mem aleph1In_mem, hl x hx]
-  obtain ⟨raw, hraw, hrawf, hhit⟩ := exists_fsBookkeeping_of_gch hGCH
+  obtain ⟨raw, hraw, hrawf, hhit⟩ := exists_fsBookkeeping_of_pow1To2 hpow
   have hrf := isFunction_of_isFunc hrawf
   have hbad := b3FBad_mem_fsNicePreorders (M := M.carrier)
   have hNM := fsNicePreorders_mem (M := M.carrier)
@@ -367,6 +375,17 @@ theorem exists_nice (M : CTM.{u}) (hGCH : GCHIn M.carrier) (s : Prop)
     · exact hrf.2 _ _ _ h.1 hp
     · exact (h ⟨F, trans hNM hF, hp, hα,
         (htest (B.index_lt hα) hF).mpr (hall α hα hγα)⟩).elim
+
+/-- Under the generalised continuum hypothesis there is a bookkeeping function whose stages use only
+relations of the class, and which returns to every name that is forced to be in the class at all
+late stages. -/
+theorem exists_nice (M : CTM.{u}) (hGCH : GCHIn M.carrier) (s : Prop)
+    (hl : ∀ x ∈ niceParams d Fn I, x ∈ M.carrier) :
+    ∃ B : Book M,
+      (∀ β, ∀ hβ : β ∈ aleph2In M.carrier, B.Good β → ∀ K,
+        ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
+          Nice d Fn I s (M.extend _ hK).carrier (B.rel hβ K)) ∧ B.Returns d Fn I s :=
+  exists_nice_of_pow M (hGCH _ aleph1In_mem isCardinalIn_aleph1In (omega_subset_alephNatIn 1)) s hl
 
 end Book
 

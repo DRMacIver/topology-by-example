@@ -13,9 +13,11 @@ import Mathlib.Order.Filter.Finite
 /-!
 # Fusion of coding conditions
 
-Given countably many requirements on coding conditions, each of which can be met inside a countable
-elementary submodel `N` by the extension step, there is a condition `q` such that the `n`-th
-requirement is met by every extension of `q` which is defined on a certain set of `n` numbers.
+Given countably many requirements on coding conditions, each of which can be met by an extension
+step inside a countable elementary submodel `N`, there is a condition `q` such that the `n`-th
+requirement is met by every extension of `q` which is defined on a certain set of `n` numbers. The
+extension step is a hypothesis (`fusion_of_steps`). It is known for a requirement which is met by
+all conditions of some set of `N` that can be decided (`fusion`).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -35,6 +37,17 @@ def Meets (V : Set ZFSet.{u}) [TransitiveModel V] (N C e R n p F : ZFSet.{u}) : 
   ∃ D ∈ N, D ⊆ C ∧ (∀ r ∈ D, ZFSet.pair n r ∈ R) ∧
     ∀ m : ℕ, ∀ w ∈ powersetIn V ZFSet.omega.{u}, w ⊆ zfNat m →
       ∃ r ∈ C, Reaches C e p F D (zfNat m) w r
+
+/-- The conclusion of the extension step for the requirement `n` below the condition `p`, which is
+free on `F`: beyond some number the condition can be extended in the submodel `N` without values on
+the row of the tower at the height of `N`, whatever values are prescribed on that row, so that all
+extensions defined on `F` meet the requirement. -/
+def StepAt (V : Set ZFSet.{u}) [TransitiveModel V] (N C A B e R n p F : ZFSet.{u}) : Prop :=
+  ∀ l ∈ aleph1In V, l ∈ N → ∃ m : ℕ, ∀ t ∈ V, ∃ r ∈ N, r ∈ C ∧ r ⊆ p ∧ (∀ k ∈ F, Free e r k) ∧
+    (∀ s ∈ C, s ⊆ r → (∀ k ∈ F, ¬Free e s k) → ZFSet.pair n s ∈ R) ∧
+    (∀ᶠ k : ℕ in Filter.atTop, ZFSet.pair l (zfNat k) ∈ A → ¬Free e r (zfNat k)) ∧
+    ∀ k : ℕ, ZFSet.pair (Model.height V N) (zfNat k) ∈ B → ¬Free e r (zfNat k) →
+      k < m ∧ (Free e p (zfNat k) → Follows e r t (zfNat k))
 
 /-- The condition `r` can follow `p` at stage `n` of the construction. -/
 def Next (V : Set ZFSet.{u}) [TransitiveModel V] (C A B e R ν δ n p F t M r : ZFSet.{u}) : Prop :=
@@ -138,15 +151,14 @@ theorem exists_guess {j : ZFSet.{u}} (hj : j ∈ aleph1In V) :
     obtain rfl := huniq hn hn'
     exact hk i hi a ha hia hiA hkA
 
+omit S in
 /-- The extension step gives the next condition, for all sets of values at once. -/
-private theorem exists_next (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A e Y) A B e)
-    (hν : IsSurjection ZFSet.omega N ν) (hp : p ∈ Cnd V B A e Y) (hpN : p ∈ N) (hF : F ∈ V)
-    {m₀ : ℕ} (hFm : F ⊆ zfNat m₀) (n : ℕ)
-    (h : Meets V N (Cnd V B A e Y) e R (zfNat n) p F) :
+private theorem exists_next (hm : Model V θ N)
+    (hν : IsSurjection ZFSet.omega N ν) (hpN : p ∈ N) (n : ℕ)
+    (h : StepAt V N (Cnd V B A e Y) A B e R (zfNat n) p F) :
     ∀ᶠ M : ℕ in Filter.atTop, ∀ t ∈ powersetIn V ZFSet.omega.{u}, ∃ r ∈ Cnd V B A e Y,
       Next V (Cnd V B A e Y) A B e R ν (Model.height V N) (zfNat n) p F t (zfNat M) r := by
   have hω := omega_mem (M := V)
-  obtain ⟨D, hDN, hD, hDR, h⟩ := h
   obtain ⟨l, hl, hlN, hln⟩ : ∃ l ∈ aleph1In V, l ∈ N ∧
       ∀ l' ∈ aleph1In V, ZFSet.pair (zfNat n) l' ∈ ν → l' = l := by
     by_cases hex : ∃ l ∈ aleph1In V, ZFSet.pair (zfNat n) l ∈ ν
@@ -156,7 +168,7 @@ private theorem exists_next (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A
     · exact ⟨∅, omega_subset_alephNatIn 1 ZFSet.omega_zero, elemSubmodel_omega_subset hm.mem
         hm.regular hm.omega hm.elem.2.2 ⟨p, hpN⟩ ZFSet.omega_zero,
         fun l' hl' h ↦ (hex ⟨l', hl', h⟩).elim⟩
-  obtain ⟨m, hstep⟩ := S.exists_step hm hcl hp hpN hD hDN hl hlN hF hFm h
+  obtain ⟨m, hstep⟩ := h l hl hlN
   have hmV : zfNat.{u} m ∈ V := trans hω (zfNat_mem_omega m)
   have key := uniform_nat (V := V) (m := m) (R := fun w M ↦ ∃ r ∈ Cnd V B A e Y,
     Next V (Cnd V B A e Y) A B e R ν (Model.height V N) (zfNat n) p F w (zfNat M) r ∧
@@ -166,7 +178,7 @@ private theorem exists_next (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A
       obtain ⟨c, hc, hcr⟩ := hν.2 r hrN
       obtain ⟨c, rfl⟩ := mem_omega_iff.mp hc
       filter_upwards [Filter.eventually_ge_atTop m, Filter.eventually_gt_atTop c] with M hM hcM
-      refine ⟨r, hr, ⟨⟨hrp, hrF, fun s hs hsr hsF ↦ hDR _ (hrD s hs hsr hsF)⟩, fun l' hl' h ↦ ?_,
+      refine ⟨r, hr, ⟨⟨hrp, hrF, hrD⟩, fun l' hl' h ↦ ?_,
         fun k hk hkB hkr ↦ ?_, _, zfNat_mem_iff.mpr hcM, hcr⟩, fun k hk hkB hkr ↦ ?_⟩
       · exact hln l' hl' h ▸ ev_iff.mpr hrl
       · obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
@@ -184,11 +196,12 @@ private theorem exists_next (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A
   exact ⟨fun h ↦ h₆ (ZFSet.mem_inter.mpr ⟨h, hkm⟩),
     fun h ↦ h₇ fun h' ↦ h (ZFSet.mem_inter.mp h').1⟩
 
+omit S in
 /-- There is a bound for the next conditions for all stages up to a given number. -/
-private theorem exists_bound (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A e Y) A B e)
+private theorem exists_bound (hm : Model V θ N)
     (hν : IsSurjection ZFSet.omega N ν)
     (h : ∀ n : ℕ, ∀ p ∈ N, p ∈ Cnd V B A e Y → p ⊆ p₀ → ∀ F ∈ V, ∀ m : ℕ, F ⊆ zfNat m →
-      (∀ k ∈ F, Free e p k) → Meets V N (Cnd V B A e Y) e R (zfNat n) p F) (x : ℕ) :
+      (∀ k ∈ F, Free e p k) → StepAt V N (Cnd V B A e Y) A B e R (zfNat n) p F) (x : ℕ) :
     ∃ M : ℕ, MoveBound V (Cnd V B A e Y) A B e R ν (Model.height V N) p₀ (zfNat x) (zfNat M) := by
   have hω := omega_mem (M := V)
   have hxV : zfNat.{u} (x+1) ∈ V := trans hω (zfNat_mem_omega _)
@@ -202,7 +215,7 @@ private theorem exists_bound (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B 
     by_cases hex : ∃ p ∈ Cnd V B A e Y, ZFSet.pair (zfNat c) p ∈ ν ∧ p ⊆ p₀ ∧ ∀ k ∈ F, Free e p k
     · obtain ⟨p, hp, hcp, hpp, hpF⟩ := hex
       have hpN := (ZFSet.pair_mem_prod.mp (hν.1.1 hcp)).2
-      filter_upwards [S.exists_next hm hcl hν hp hpN hFV hFx (n+1)
+      filter_upwards [exists_next hm hν hpN (n+1)
         (h _ p hpN hp hpp F hFV _ hFx hpF)] with M hM p' _ hcp' _ _
       obtain rfl := (isFunction_of_isFunc hν.1).2 _ _ _ hcp hcp'
       exact hM
@@ -284,10 +297,10 @@ theorem segment_mem {j : ZFSet.{u}} (hB : B ∈ V) (hj : j ∈ V) (a b : ℕ) :
   exact (mem_powersetIn hω).mpr ⟨sep_mem_of_definable (by zfdef) hω, ZFSet.sep_subset⟩
 
 /-- The sequence of conditions of the construction. -/
-private theorem exists_run (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A e Y) A B e)
+private theorem exists_run (hm : Model V θ N)
     (hν : IsSurjection ZFSet.omega N ν) (hνV : ν ∈ V) (hR : R ∈ V)
     (h : ∀ n : ℕ, ∀ p ∈ N, p ∈ Cnd V B A e Y → p ⊆ p₀ → ∀ F ∈ V, ∀ m : ℕ, F ⊆ zfNat m →
-      (∀ k ∈ F, Free e p k) → Meets V N (Cnd V B A e Y) e R (zfNat n) p F)
+      (∀ k ∈ F, Free e p k) → StepAt V N (Cnd V B A e Y) A B e R (zfNat n) p F)
     (hp₀ : p₀ ∈ V) (hp : p ∈ Cnd V B A e Y) (hpN : p ∈ N) (hpp : p ⊆ p₀) {m : ℕ}
     (hpm : ∀ k ∈ ZFSet.omega, ZFSet.pair (Model.height V N) k ∈ B → ¬Free e p k → k ∈ zfNat m) :
     ∃ j ∈ aleph1In V, (Model.height V N = j ∨ Model.height V N ∈ j) ∧
@@ -315,7 +328,7 @@ private theorem exists_run (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A 
   obtain ⟨j, hj, hδj, hjδ, hgap⟩ := S.exists_row (δ := Model.height V N)
     (P := MoveBound V (Cnd V B A e Y) A B e R ν (Model.height V N) p₀)
     (by unfold MoveBound Next Follows Ev; zfdef [hh, hfr])
-    (S.exists_bound hm hcl hν h) hδ
+    (exists_bound hm hν h) hδ
   obtain ⟨t, ht, htj⟩ := S.exists_guess hj
   have htV := trans hPω ht
   have hjV := trans h1 hj
@@ -518,10 +531,10 @@ private theorem limit_mem {j t q : ZFSet.{u}} (hj : j ∈ aleph1In V) (hδ : δ 
 single condition `q`: for each `n` there are a set `F` of at most `n` numbers and a condition `r`
 of the submodel, weaker than `q`, such that every extension of `r` defined on `F` meets the `n`-th
 requirement. -/
-theorem fusion (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A e Y) A B e) (hR : R ∈ V)
+theorem fusion_of_steps (hm : Model V θ N) (hR : R ∈ V)
     (hp : p ∈ Cnd V B A e Y) (hpN : p ∈ N)
     (h : ∀ n : ℕ, ∀ r ∈ N, r ∈ Cnd V B A e Y → r ⊆ p → ∀ F ∈ V, ∀ m : ℕ, F ⊆ zfNat m →
-      (∀ k ∈ F, Free e r k) → Meets V N (Cnd V B A e Y) e R (zfNat n) r F) :
+      (∀ k ∈ F, Free e r k) → StepAt V N (Cnd V B A e Y) A B e R (zfNat n) r F) :
     ∃ q ∈ Cnd V B A e Y, q ⊆ p ∧ ∀ n : ℕ, ∃ F ∈ V, ∃ m : ℕ, F ⊆ zfNat m ∧ size F ≤ n ∧
       ∃ r ∈ N, r ∈ Cnd V B A e Y ∧ q ⊆ r ∧ (∀ k ∈ F, Free e r k) ∧
         ∀ s ∈ Cnd V B A e Y, s ⊆ r → (∀ k ∈ F, ¬Free e s k) → ZFSet.pair (zfNat n) s ∈ R := by
@@ -534,12 +547,12 @@ theorem fusion (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A e Y) A B e) 
   have hE' {P : ZFSet.{u} → Prop} : ∀ k ∈ (∅ : ZFSet.{u}), P k :=
     fun k hk ↦ (ZFSet.notMem_empty k hk).elim
   have hE0 : (∅ : ZFSet.{u}) ⊆ zfNat 0 := fun k hk ↦ (ZFSet.notMem_empty k hk).elim
-  obtain ⟨m, hstart⟩ := (S.exists_next hm hcl hν hp hpN hE hE0 0
+  obtain ⟨m, hstart⟩ := (exists_next hm hν hpN 0
     (h 0 p hpN hp (fun _ h ↦ h) ∅ hE 0 hE0 hE')).exists
   obtain ⟨p₁, hp₁, ⟨hp₁p, -, hp₁R⟩, hp₁l, hp₁m, c, -, hc⟩ := hstart ∅
     ((mem_powersetIn hω).mpr ⟨hE, hE'⟩)
   have hνN {c x} (h : ZFSet.pair c x ∈ ν) : x ∈ N := (ZFSet.pair_mem_prod.mp (hν.1.1 h)).2
-  obtain ⟨j, hj, -, t, -, htj, f, hf, a, b, ha0, hb, haf, hrow, hrun⟩ := S.exists_run hm hcl hν
+  obtain ⟨j, hj, -, t, -, htj, f, hf, a, b, ha0, hb, haf, hrow, hrun⟩ := S.exists_run hm hν
     hνV hR h hpV hp₁ (hνN hc) hp₁p fun k hk hkB hkp ↦ (hp₁m k hk hkB hkp).1
   have hanti : Antitone a := antitone_nat_of_succ_le fun i ↦ (hrun i).2.2.1.1
   let P s := ∀ i ∈ ZFSet.omega.{u}, ∀ x ∈ Cnd V B A e Y, ∀ y ∈ ZFSet.omega.{u},
@@ -576,6 +589,22 @@ theorem fusion (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A e Y) A B e) 
     obtain ⟨-, hsize, ⟨-, hf, hR'⟩, -, -, c', -, hc'⟩ := hrun i
     exact ⟨_, trans (powersetIn_mem hω) (segment_mem S.memB (trans aleph1In_mem hj) _ _),
       _, segment_subset, hsize, _, hνN hc', (hrun (i+1)).1, hqa _, hf, hR'⟩
+
+/-- **Fusion for dense sets.** The fusion theorem applies to requirements which are met inside the
+submodel by the conditions of a set which can be decided. -/
+theorem fusion (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A e Y) A B e) (hR : R ∈ V)
+    (hp : p ∈ Cnd V B A e Y) (hpN : p ∈ N)
+    (h : ∀ n : ℕ, ∀ r ∈ N, r ∈ Cnd V B A e Y → r ⊆ p → ∀ F ∈ V, ∀ m : ℕ, F ⊆ zfNat m →
+      (∀ k ∈ F, Free e r k) → Meets V N (Cnd V B A e Y) e R (zfNat n) r F) :
+    ∃ q ∈ Cnd V B A e Y, q ⊆ p ∧ ∀ n : ℕ, ∃ F ∈ V, ∃ m : ℕ, F ⊆ zfNat m ∧ size F ≤ n ∧
+      ∃ r ∈ N, r ∈ Cnd V B A e Y ∧ q ⊆ r ∧ (∀ k ∈ F, Free e r k) ∧
+        ∀ s ∈ Cnd V B A e Y, s ⊆ r → (∀ k ∈ F, ¬Free e s k) → ZFSet.pair (zfNat n) s ∈ R :=
+  S.fusion_of_steps hm hR hp hpN fun n r hrN hr hrp F hF m hFm hfr l hl hlN ↦ by
+    obtain ⟨D, hDN, hD, hDR, h'⟩ := h n r hrN hr hrp F hF m hFm hfr
+    obtain ⟨m, hs⟩ := S.exists_step hm hcl hr hrN hD hDN hl hlN hF hFm h'
+    refine ⟨m, fun t ht ↦ ?_⟩
+    obtain ⟨s, hsN, hs, hsr, hsF, hsD, h₁, h₂⟩ := hs t ht
+    exact ⟨s, hsN, hs, hsr, hsF, fun x hx hxs hxF ↦ hDR _ (hsD x hx hxs hxF), h₁, h₂⟩
 
 end Setting
 

@@ -150,8 +150,8 @@ private theorem exists_nice_or_narrow (M : CTM.{u}) (hGCH : GCHIn M.carrier) {d 
     exact ⟨hc.exists_locallyCompatible (hMK hL) (hMK hW) (fsEvalRel_mem_ext
       (N := (M.extend _ hK).carrier) hMK (apply_mem_codomain B.func hβ)
         (genericSet_mem_genericExtension _ hK.toIsFilter)) he,
-      (good_of_isCopy hCH hL hβ (hcopy hβ h)).2 K hK⟩
-  · refine not_meagreUniformity_and_not_meagreCovering hCH hJ hJi hL (fun γ hγ ↦ ?_) hG
+      (good_of_isCopy hL hβ (hcopy hβ h)).2 K hK⟩
+  · refine not_meagreUniformity_and_not_meagreCovering hJ hJi hL (fun γ hγ ↦ ?_) hG
     obtain ⟨α, hα, hγα, h⟩ := hBl γ hγ
     exact ⟨α, hα, hγα, hcopy hα h⟩
 

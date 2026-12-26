@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.Ground
-public import TopologyByExample.Forcing.SmallSplitting.ManySplit
+public import TopologyByExample.Forcing.SmallSplitting.CohenStages
 public import TopologyByExample.Forcing.SmallSplitting.Power
 import TopologyByExample.Forcing.Layer023
 import all TopologyByExample.Forcing.SmallSplitting.Power

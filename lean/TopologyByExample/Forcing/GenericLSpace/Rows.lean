@@ -7,21 +7,9 @@ module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Internal
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.Examples.CichonCohen
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Layer025
-import TopologyByExample.Forcing.QSetIteration.Apply
-import TopologyByExample.Forcing.RandomTreeIteration.Book
 import all TopologyByExample.Forcing.RandomTreeIteration.Model
-import TopologyByExample.Forcing.RandomTreeIteration.Reals
-import TopologyByExample.Forcing.RandomTreeIteration.Runs
-import TopologyByExample.Forcing.SouslinFree.Ground
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
 import all TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.GenericLSpace.Iterate
-import TopologyByExample.Forcing.GenericLSpace.MixedBook
 import TopologyByExample.Forcing.GenericLSpace.NodeSystems
 
 /-!
@@ -76,7 +64,7 @@ private theorem exists_keeping (M : CTM.{u}) (hGCH : GCHIn M.carrier) {J Y : ZFS
   obtain ⟨Φ, hΦ, hspec⟩ := Narrow.exists_property.{u}
   obtain ⟨B, hB, hhit, hBl⟩ := Book.exists_mixed M hGCH pureFormula_inClass hΦ (pair_mem hJ hY)
     (q := ZFSet.pair ZFSet.omega (ZFSet.pair FS (levels j)))
-    (pair_mem omega_mem (pair_mem FS_mem hL)) (fun _ _ ↦ not_inClass_empty) fun B α hα K hK ↦ by
+    (pair_mem omega_mem (pair_mem FS_mem hL)) fun B α hα K hK ↦ by
       have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
       obtain ⟨R, hR, hRs, h⟩ := exists_isCopy (B.chIn_stage hCH hα hK) (hMK hL)
       rw [ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hα)) hK] at hRs h
@@ -89,7 +77,7 @@ private theorem exists_keeping (M : CTM.{u}) (hGCH : GCHIn M.carrier) {J Y : ZFS
     (hspec (M.extend _ hK).carrier _ _ _ (subset_genericExtension _ hK.one_mem hL)).mp (h K hK)
   refine ⟨B, fun β hβ K hK ↦ (hB β hβ).imp (fun h ↦ h.keepingOrder hJ hY hK) fun h ↦ ?_,
     fun I β hβ _ K hK ↦ ?_, hhit, fun G hG ↦ ?_⟩
-  · obtain ⟨c, hc, hcl, hf⟩ := (good_of_isCopy hCH hL hβ (hcopy hβ h)).2 K hK
+  · obtain ⟨c, hc, hcl, hf⟩ := (good_of_isCopy hL hβ (hcopy hβ h)).2 K hK
     refine ⟨c, hc, hcl.func, fun n _ ξ _ η _ h1 h2 ↦ ?_⟩
     obtain ⟨ρ, hρ, h⟩ := hf {ξ, η} (Set.toFinite _) n (by
       rintro _ (rfl | rfl)
@@ -97,9 +85,9 @@ private theorem exists_keeping (M : CTM.{u}) (hGCH : GCHIn M.carrier) {J Y : ZFS
     exact ⟨ρ, hρ, h ξ (.inl rfl), h η (.inr rfl)⟩
   · rcases hB β hβ with h | h
     · exact .inr (.inl (h.keepingOrder hJ hY hK).traces)
-    · obtain ⟨c, hc, hcl, -⟩ := (good_of_isCopy hCH hL hβ (hcopy hβ h)).2 K hK
+    · obtain ⟨c, hc, hcl, -⟩ := (good_of_isCopy hL hβ (hcopy hβ h)).2 K hK
       exact .inl ⟨c, hc, hcl⟩
-  · refine not_meagreUniformity_and_not_meagreCovering hCH hj hji hL (fun γ hγ ↦ ?_) hG
+  · refine not_meagreUniformity_and_not_meagreCovering hj hji hL (fun γ hγ ↦ ?_) hG
     obtain ⟨α, hα, hγα, h⟩ := hBl γ hγ
     exact ⟨α, hα, hγα, hcopy hα h⟩
 
