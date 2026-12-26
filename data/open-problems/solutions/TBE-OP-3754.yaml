@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3754
+resolution: consistent
+side: consistent
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op3754_of_not_boundingNumber_eq_aleph_one
+forcing_declaration: TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC
+points: 30
+notes: >-
+  When 𝔟 exceeds ℵ₁, take the discrete space of cardinality ℵ₁. It is perfectly normal,
+  and the singleton cover rules out the Menger property. For countable open covers, a
+  common eventual bound on the first-hit functions gives finite initial segments whose
+  unions form a γ-cover. If one cover admits a finite subcover, that already gives the
+  finite alternative. This establishes the positive consistency direction.
