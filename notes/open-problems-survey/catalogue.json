@@ -3,23 +3,23 @@
   "generated": "2026-12-22",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11690,
-  "total_modules": 76,
+  "total_problems": 11691,
+  "total_modules": 77,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
-      "A": 968,
+      "A": 969,
       "B": 5554,
       "C": 5072
     },
     "by_logical_type": {
       "Type C (Consistency)": 892,
-      "Type A (ZFC)": 10683,
+      "Type A (ZFC)": 10684,
       "Type B (Conditional)": 115
     },
     "by_provenance": {
-      "literature": 4849,
+      "literature": 4850,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -27,7 +27,7 @@
     "by_wave": {
       "Core": 7477,
       "Wave 4 (Recent Progress/EGT/HSTT)": 631,
-      "Wave 1 (OPIT I & II)": 1173,
+      "Wave 1 (OPIT I & II)": 1174,
       "Wave 3 (Monographs)": 1026,
       "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1383
     },
@@ -50,7 +50,7 @@
       },
       "topological-groups": {
         "label": "Topological Groups & Topological Algebra",
-        "count": 1677
+        "count": 1678
       },
       "cardinal-invariants-partitions": {
         "label": "Cardinal Invariants, Scattered Spaces & Partitions",
@@ -453,6 +453,11 @@
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.PointFinitePartitions",
         "count": 1
+      },
+      "HjorthDistortion": {
+        "wave": "Wave 1 (OPIT I & II)",
+        "lean_module": "TopologyByExample.OpenProblems.HjorthDistortion",
+        "count": 1
       }
     }
   },
@@ -831,9 +836,9 @@
     {
       "source_id": "pearl-2007-open-problems-ii",
       "title": "Open Problems in Topology II",
-      "problems_cited": 1105,
+      "problems_cited": 1106,
       "status": "mined-cited",
-      "note": "1105 open problem(s) directly formalized and cited from this source."
+      "note": "1106 catalogue statements refer to this source, including the orbit formulation of Chapter 44, Question 26."
     },
     {
       "source_id": "peng-wu-2018-lindelof-group",
@@ -28098,7 +28103,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 44 (Pestov), Question 26, p. 445",
       "axioms_or_forcing_note": "ZFC open; Odell and Schlumprecht established distortion for the Hilbert sphere S_{l^2}, and Hjorth established distortion for every nontrivial Polish group acting on itself.",
-      "status_notes": "Open in ZFC. Issue #46 reports that the Lean encodes the failure of finite oscillation stability (one finite set for all isometries). For real ℓ², the orthogonal group is extremely amenable (Gromov–Milman), which gives finite oscillation stability of the sphere, so the statement as encoded would be false; in Pestov's sense the sphere of ℓ² is distorted (Odell–Schlumprecht). Both theorems are recalled and not formalised. The statement should be re-encoded with Pestov's definition once it has been checked against the source.",
+      "status_notes": "As reported in issue #46, the formal statement asks for a single finite configuration witnessing oscillation for every surjective linear isometry. This is false on the real Hilbert sphere. For every bounded uniformly continuous function and every prescribed compact configuration a rotation makes the oscillation arbitrarily small. Distortion in the source concerns right ideals of the left completion. See TBE-OP-11741 for the homogeneous orbit formulation.",
       "rank": 875,
       "id": "TBE-OP-0875"
     },
@@ -335583,6 +335588,40 @@
       "difficulty": "D3",
       "difficulty_reason": "The prescribed map selects wherever zero fails, and the constant zero map selects on the complementary set. Continuity across their common boundary is the obstacle. The general closed convex values need not be compact, so the compact-valued selection theorem in §2.3 does not suffice.",
       "bounty": 60
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.Opit2Ch38To55.HjorthSphereOrbitDistortion",
+      "lean_module": "TopologyByExample.OpenProblems.HjorthDistortion",
+      "lean_file": "lean/TopologyByExample/OpenProblems/HjorthDistortion.lean",
+      "lean_line": 32,
+      "wave": "Wave 1 (OPIT I & II)",
+      "title": "Distortion of a sphere orbit in the strong left completion",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 86,
+      "tier": "A",
+      "statement_prose": "In every infinite-dimensional separable real Banach space E, is there a unit vector x such that the homogeneous space Iso(E)/Stab(x) has distortion? That is, is there a bounded left uniformly continuous real function on Iso(E) factoring through evaluation at x whose extension has oscillation bounded away from zero on every nonempty right ideal of the left completion?",
+      "standing_assumptions": [
+        "Infinite-dimensional separable real Banach space E",
+        "Strong operator topology on the group of surjective linear isometries",
+        "Orbit given the homogeneous space formulation of distortion"
+      ],
+      "origin_authors": [
+        "G. Hjorth"
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 44 (Pestov), definition preceding Question 25 and Question 26, p. 445",
+      "axioms_or_forcing_note": "A ZFC question about the strong isometry group.",
+      "status_notes": "Pestov gives the definition for homogeneous spaces. The unit sphere need not be homogeneous under the linear isometry group, so the question here asks for at least one orbit with distortion. In a Hilbert space the orbit is the whole sphere and the completion contains every linear isometric embedding. Odell and Schlumprecht’s theorem gives distortion in this case. The finite result for TBE-OP-0875 does not decide the orbit question.",
+      "rank": 11694,
+      "id": "TBE-OP-11741",
+      "follow_up_to": "TBE-OP-0875",
+      "literature_search": "I checked Pestov, Forty-plus annotated questions about large topological groups, arXiv:math/0512564v3, pp. 7–8, and Kechris, Pestov and Todorcevic, Fraïssé limits, Ramsey theory, and topological dynamics of automorphism groups, arXiv:math/0305241, §11(D–E). I also checked Melleray’s account of Hjorth’s two-point theorem, arXiv:0907.0402, Theorem 1, and searched arXiv for oscillation stability and Hjorth. I found no resolution for general Banach sphere orbits in these sources.",
+      "difficulty": "D4",
+      "difficulty_reason": "Concentration settles finite configurations. The orbit question involves whole copies simultaneously, and the proof of Hilbert sphere distortion does not apply directly to a general Banach isometry group.",
+      "bounty": 180
     }
   ],
   "legacy_points": {
