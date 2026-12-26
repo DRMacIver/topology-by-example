@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11412
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeakCompactTests.compactTests
+points: 10
+notes: >-
+  The repeated ultrafilter attachment is locally compact and weak
+  Hausdorff, hence k₂-Hausdorff. It fails the k₃ test since compact
+  Hausdorff subspaces meet the dense set of isolated natural numbers
+  in only finitely many points.
