@@ -88,10 +88,15 @@ theorem disjoint_refinement_often (h : HasPropertyC X) (U : ℕ → ℕ → Set 
   obtain ⟨n, i, hx⟩ := hcov m x
   exact ⟨_, Nat.left_le_pair m n, i, by simpa only [Nat.unpair_pair] using hx⟩
 
-private structure Row (X : Type*) [TopologicalSpace X] where
+/-- A locally finite open cover indexed by the natural numbers. -/
+structure Row (X : Type*) [TopologicalSpace X] where
+  /-- The sets in the cover. -/
   U : ℕ → Set X
+  /-- Each member is open. -/
   opened : ∀ i, IsOpen (U i)
+  /-- Their union is the whole space. -/
   cover : ⋃ i, U i = univ
+  /-- Each point has a neighbourhood meeting only finitely many members. -/
   finite : LocallyFinite U
 
 variable [ParacompactSpace X]
@@ -122,7 +127,9 @@ private theorem next_row {E : ℕ → ℕ → Set X}
   obtain ⟨W, hw, hw', hf, hs⟩ := precise_refinement V hv hv'
   exact ⟨⟨W, hw, hw', hf⟩, fun _ i j hi hj ↦ hs j hj i (subset_closure hi)⟩
 
-private theorem rows {E : ℕ → ℕ → Set X}
+/-- Arrange a sequence of locally finite covers such that overlapping
+members in different rows have strictly increasing, compatible indices. -/
+theorem rows {E : ℕ → ℕ → Set X}
     (ho : ∀ i j, IsOpen (E i j)) (hc : ∀ i x, ∃ j, x ∈ E i j)
     (hm : ∀ i, Monotone (E i)) :
     ∃ A : ℕ → Row X, (∀ n i x, x ∈ (A n).U i → n ≤ i) ∧
@@ -179,7 +186,9 @@ theorem compatible_opens (h : HasPropertyC X) {E : ℕ → ℕ → Set X}
 
 variable [NormalSpace X]
 
-private theorem shrink_often {V : ℕ → Set X} (ho : ∀ i, IsOpen (V i))
+/-- Shrink an open cover to a closed cover while retaining infinitely
+many occurrences of every point. -/
+theorem shrink_often {V : ℕ → Set X} (ho : ∀ i, IsOpen (V i))
     (hc : ∀ x m, ∃ i ≥ m, x ∈ V i) :
     ∃ K : ℕ → Set X, (∀ i, IsClosed (K i)) ∧ (∀ i, K i ⊆ V i) ∧
       ∀ x m, ∃ i ≥ m, x ∈ K i := by
