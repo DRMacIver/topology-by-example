@@ -1,0 +1,15 @@
+problem_id: TBE-OP-9275
+resolution: proved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.homogeneous_contractible_not_locallyConnected
+points: 10
+notes: >-
+  The tree of finitely supported rational histories at integer levels is
+  countable, T₀ and homogeneous. The identity and a constant specialise to
+  a common continuous ancestor map. A fixed label is continuous on a
+  neighbourhood but nonconstant on every smaller neighbourhood, precluding
+  local connectedness.
