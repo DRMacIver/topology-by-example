@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.FreeCodingRow
+public import TopologyByExample.Forcing.UnseparatedSteps.FreeCodingRow
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.UnseparatedStepsRule
 import TopologyByExample.OpenProblems.Resolved.UniverseProperties.FarRelationRules
 

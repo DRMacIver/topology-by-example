@@ -13,7 +13,7 @@ import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.PPoint.LimitMaster
 import TopologyByExample.Forcing.Unpredictable.Relation
 import TopologyByExample.Forcing.Unpredictable.Values
-import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Silver.Names
+import TopologyByExample.Forcing.AutomorphismModels.Silver.Names
 
 /-!
 # Candidates from the real added by one iterand
