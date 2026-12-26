@@ -336,20 +336,21 @@ impl DpllEnv {
     }
 
     #[inline]
-    pub fn label_for(&self, lit: Lit) -> Option<ClauseLabel> {
+    fn stored_label_for(&self, lit: Lit) -> Option<&StoredLabel> {
         let v = lit.var();
         let idx = *self.sel_var_to_idx.get(v)?;
-        if idx == u32::MAX {
-            None
-        } else {
-            self.selector_labels.get(idx as usize).map(|stored| match stored {
-                StoredLabel::Implication { space, imp_idx } => ClauseLabel::Implication {
-                    space: *space,
-                    imp_idx: *imp_idx,
-                },
-                StoredLabel::Other(arc) => (**arc).clone(),
-            })
-        }
+        self.selector_labels.get(idx as usize)
+    }
+
+    #[inline]
+    pub fn label_for(&self, lit: Lit) -> Option<ClauseLabel> {
+        self.stored_label_for(lit).map(|stored| match stored {
+            StoredLabel::Implication { space, imp_idx } => ClauseLabel::Implication {
+                space: *space,
+                imp_idx: *imp_idx,
+            },
+            StoredLabel::Other(arc) => (**arc).clone(),
+        })
     }
 
     /// The labels of a core, with the cardinal bridges last and in the order they were derived:
@@ -1894,6 +1895,7 @@ impl DpllEnv {
             match self.sat.unit_propagate_under(&self.selectors) {
                 Err(()) => {
                     if let SolveResult::Unsat(core) = self.sat.solve(&self.selectors) {
+                        let core = self.try_transfer_shortcut(core);
                         let min_core = self.minimize_core_preferring_facts(core);
                         let labels = self.core_labels(&min_core);
                         let summary =
@@ -2389,6 +2391,24 @@ impl DpllEnv {
             out.push(set);
         }
         Ok(out)
+    }
+
+    /// In space order, a product proof can finish before the projection rule is enabled.
+    /// Deleting steps from its core cannot find that shortcut. For large conflicts try
+    /// the same selectors with transfers and givens before one-space implications.
+    fn try_transfer_shortcut(&mut self, core: Vec<Lit>) -> Vec<Lit> {
+        // Spare short proofs the cost of another solve.
+        if core.len() <= 24 || self.spaces.len() == 1 {
+            return core;
+        }
+        let mut ordered = self.selectors.clone();
+        ordered.sort_by_key(|sel| {
+            matches!(self.stored_label_for(*sel), Some(StoredLabel::Implication { .. }))
+        });
+        match self.sat.solve(&ordered) {
+            SolveResult::Unsat(other) if other.len() < core.len() => other,
+            _ => core,
+        }
     }
 
     /// Minimize an UNSAT core while preferring to drop implications/transfers before direct space facts.

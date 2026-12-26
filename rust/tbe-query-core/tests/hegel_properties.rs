@@ -855,6 +855,20 @@ fn signed_image_placements() {
 }
 
 #[test]
+fn weak_lindelof_product_witness_uses_projection() {
+    // Without the projection shortcut a long derivation via cardinality, weight
+    // and paracompactness exhausts Lean's heartbeat budget on this witness.
+    let query = "~weakly-lindelof(product(hawaiian-earring,discrete-reals))";
+    let proof = positive_proof(load_engine(), query);
+    assert!(
+        proof.cited_theorems.iter().any(|t| t == "weakly-lindelof-product-factors"),
+        "{}",
+        proof.english
+    );
+    verify_lean(&proof.lean, query);
+}
+
+#[test]
 fn signed_image_endpoint_hypotheses() {
     let proofs = [
         ("embeds(y,x) & discrete(x)", "clopen"),
