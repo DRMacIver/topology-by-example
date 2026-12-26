@@ -1,0 +1,19 @@
+problem_id: TBE-OP-11406
+resolution: consistent
+side: consistent
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11406_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Under CH choose column functions that eventually dominate each given function outside
+  countably many columns. In the resulting fan the countably many nodes and the tip
+  allow a Gδ diagonal, while the independent choices of tails at the tip force weight
+  above the continuum. For ω-covers one can cover every finite set outside countably
+  many exceptional columns by a single selected member. Repeating the construction takes
+  care of the exceptions and gives the stronger ω-Rothberger property. The ZFC question
+  remains open.
