@@ -42,64 +42,17 @@ open LaverHitting.Successor (stage)
 open PartitionTight (Index)
 open PartitionForcing hiding stagePoset
 
-/-- In extensions with the same `ω₁`, the forcing `Q` has guarded generic conditions for all
-submodels which contain the parameters of the coding forcings and the parameter `w`. -/
-@[expose] def KeepsFrom {M : CTM.{u}} (D : Ground M.carrier) (w : ZFSet.{u}) (W : CTM.{u})
-    (Q : ForcingPoset W.carrier) : Prop :=
-  aleph1In W.carrier = aleph1In M.carrier → ∀ T ∈ W.carrier, ∀ θ N L, D.A ∈ N → D.B ∈ N →
-    D.e ∈ N → rndBinSeqs ∈ N → w ∈ N →
-      OneStep W.carrier Q θ N (graded W.carrier) (rows W.carrier) (rel W.carrier T)
-        (hitSet W.carrier T D.B N (Model.height W.carrier N) L)
-
 section Stages
 
-variable {M : CTM.{u}} (D : Ground M.carrier) {b w : ZFSet.{u}} (hb : b ∈ M.carrier)
-
-/-- Guarded generic conditions for all submodels suffice. -/
-theorem KeepsGuesses.keepsFrom {W : CTM.{u}} {Q : ForcingPoset W.carrier}
-    (h : KeepsGuesses D W Q) : KeepsFrom D w W Q :=
-  fun _ T hT θ N L hA hB he hs _ ↦ h T hT θ N L hA hB he hs
-
-/-- The forcings for the tasks have guarded generic conditions. -/
-theorem supplies_task_keepsFrom : Supplies (spec M D hb) (KeepsFrom D w) :=
-  (supplies_task_keepsGuesses D hb).mono fun _ _ ↦ KeepsGuesses.keepsFrom D
+variable {M : CTM.{u}} (D : Ground M.carrier)
 
 /-- **Wide trees have guarded generic conditions**, for submodels which contain the enumeration of
 the nodes. -/
-theorem supplies_wide_keepsFrom {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ)
+theorem supplies_wide_keepsLists {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ)
     (ht : IsTower M.carrier (aleph1In M.carrier) D.B D.A) :
-    Supplies (wideSpec M hκ ho) (KeepsFrom D (nodeCode M)) :=
-  supplies_niceSpec _ hκ ho fun _ hW h1 _ hT _ _ _ _ hB _ _ hw ↦
-    oneStep_code_wide (isInjection_nodeCode M) (nodeCode_mem M) hW hT (h1 ▸ ht.1) hB hw
-
-/-- **Iterations over a model of `♢*`.** If all iterands of a proper iteration of length `ω₂` have
-guarded generic conditions for submodels containing a fixed parameter, then the last model has a
-countably compact dense system. -/
-theorem existsCompactDenseSystemIn_of_stages_param (hdia : DiamondStarIn M.carrier)
-    (ht : IsTower M.carrier (aleph1In M.carrier) D.B D.A) (hw : w ∈ M.carrier)
-    {S : CSIterSpec M (aleph2In M.carrier)} (hproper : CSIterAllProper M S)
-    (h : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K
-      (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hγ)) K),
-      KeepsFrom D w (M.extend _ hK) ((csIterStageQ M S hγ).eval hK)) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
-    ExistsCompactDenseSystemIn (M.extend _ hG).carrier := by
-  obtain ⟨T, hT, hTd, hg⟩ := exists_guesses hdia D.memB ht
-  let v := ZFSet.pair w (ZFSet.pair (ZFSet.pair D.A D.B) (ZFSet.pair D.e rndBinSeqs))
-  have hv : v ∈ M.carrier :=
-    pair_mem hw (pair_mem (pair_mem D.memA D.memB) (pair_mem D.meme rndBinSeqs_mem))
-  refine existsCompactDenseSystemIn_of_full (subset_genericExtension _ hG.one_mem)
-    (ProperIteration.iter_aleph1 hproper (ZFSet.mem_insert _ _) hG) hT hTd
-    (isFullIn_iteration S hproper (isLimitOrdinal_aleph2In).2.2 hT D.memB hTd hg hv ?_ hG)
-  intro θ N hm hvN L hL γ hγ hγN hP hle ho K hK _
-  obtain ⟨hwN, h0⟩ := hm.unpair hvN
-  obtain ⟨h1, h2⟩ := hm.unpair h0
-  obtain ⟨hA, hB⟩ := hm.unpair h1
-  obtain ⟨he, hs⟩ := hm.unpair h2
-  have sub {x : ZFSet.{u}} (hx : x ∈ N) : x ∈ genericSubmodel (stage S hγ) N K :=
-    (mem_genericSubmodel_iff _ hK.one_mem).mpr ⟨_, hm.check_mem ho hx,
-      isName_check (stage S hγ).one_mem_P x, val_check hK.one_mem x⟩
-  exact h γ hγ K hK (ProperIteration.iter_aleph1 hproper (ZFSet.mem_insert_of_mem _ hγ) hK) T
-    (subset_genericExtension _ hK.one_mem hT) θ _ L (sub hA) (sub hB) (sub he) (sub hs) (sub hwN)
+    Supplies (wideSpec M hκ ho) (KeepsLists D (nodeCode M)) :=
+  supplies_niceSpec _ hκ ho fun _ hW h1 hsub _ hT _ _ _ _ _ hB _ _ hw _ _ ↦
+    oneStep_code_wide (isInjection_nodeCode M) (nodeCode_mem M) hW (hsub hT) (h1 ▸ ht.1) hB hw
 
 end Stages
 
@@ -132,9 +85,9 @@ theorem exists_qSet_noPartition_uniformity_compact : ∃ N : CTM.{u}, ContinuumE
     (iff_of_true rfl (hAll.not_meagreUniformity hCH hG hm))
     (iff_of_false Bool.false_ne_true (not_closedPartitionIn_of_avoiding ha))
     (iff_of_false Bool.false_ne_true (not_not_intro htree)),
-    existsCompactDenseSystemIn_of_stages_param D hstar C.tower (nodeCode_mem M) hAll.proper
-      (fun γ hγ K hK ↦ withTasks_stage D hb (supplies_task_keepsFrom D hb)
-        (supplies_wide_keepsFrom D _ _ C.tower) hγ hK) hG⟩
+    existsCompactDenseSystemIn_of_stages D hstar C.tower (nodeCode_mem M) hAll.proper
+      (fun γ hγ K hK ↦ withTasks_stage D hb (supplies_task_keepsLists D hb)
+        (supplies_wide_keepsLists D _ _ C.tower) hγ hK) hG⟩
 
 /-- **An uncountable `Q`-set with `𝔡 = ℵ₁ < non(ℳ)`, with partitions, and with a countably compact
 dense system.** The model also has a Souslin tree and satisfies `𝔠 = ℵ₂`. -/
@@ -170,8 +123,8 @@ theorem exists_qSet_partition_uniformity_compact : ∃ N : CTM.{u}, ContinuumEqA
   exact ⟨M.extend _ hG, hc, holds_of_dominating _ hc hQ hd
     (iff_of_true rfl (hAll.not_meagreUniformity hCH hG hm)) (iff_of_true rfl hP)
     (iff_of_false Bool.false_ne_true (not_not_intro htree)),
-    existsCompactDenseSystemIn_of_stages_param D hstar L.setting.tower (nodeCode_mem M) hAll.proper
-      (fun γ hγ K hK ↦ PartitionQSet.withCodes_stage D hb (supplies_task_keepsFrom D hb)
-        (supplies_wide_keepsFrom D _ _ L.setting.tower) hγ hK) hG⟩
+    existsCompactDenseSystemIn_of_stages D hstar L.setting.tower (nodeCode_mem M) hAll.proper
+      (fun γ hγ K hK ↦ PartitionQSet.withCodes_stage D hb (supplies_task_keepsLists D hb)
+        (supplies_wide_keepsLists D _ _ L.setting.tower) hγ hK) hG⟩
 
 end TopologyByExample.Forcing.GradedFull

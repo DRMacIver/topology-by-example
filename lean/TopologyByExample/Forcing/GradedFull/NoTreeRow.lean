@@ -71,9 +71,9 @@ theorem exists_qSet_noPartition_noTree_compact : ∃ N : CTM.{u}, ContinuumEqAle
     (iff_of_false Bool.false_ne_true (not_not_intro hn))
     (iff_of_false Bool.false_ne_true (not_closedPartitionIn_of_avoiding ha))
     (iff_of_true rfl htree),
-    existsCompactDenseSystemIn_of_stages_list D hstar C.tower (empty_mem M.carrier) hAll.proper
+    existsCompactDenseSystemIn_of_stages D hstar C.tower (empty_mem M.carrier) hAll.proper
       (fun γ hγ K hK ↦ withTasks_stage D hb
-        ((supplies_task_keepsFrom D hb).mono fun _ _ h ↦ h.keepsLists)
+        (supplies_task_keepsLists D hb)
         (supplies_smallTree_keepsLists D) hγ hK) hG⟩
 
 end TopologyByExample.Forcing.GradedFull

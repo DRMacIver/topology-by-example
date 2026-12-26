@@ -81,7 +81,7 @@ the nodes. -/
 theorem supplies_wideOrSmall_keepsLists (D : Ground M.carrier)
     (ht : IsTower M.carrier (aleph1In M.carrier) D.B D.A) :
     Supplies (wideOrSmall hb) (KeepsLists D (nodeCode M)) :=
-  supplies_wideOrSmall hb ((supplies_wide_keepsFrom D _ _ ht).mono fun _ _ h ↦ h.keepsLists)
+  supplies_wideOrSmall hb (supplies_wide_keepsLists D _ _ ht)
     (supplies_smallTree_keepsLists D)
 
 variable {S : ZFSet.{u}} {A : CSIterSpec M (aleph2In M.carrier)} (hS : S ∈ M.carrier)
@@ -160,9 +160,9 @@ theorem exists_qSet_noPartition_uniformity_noTree_compact : ∃ N : CTM.{u},
     (iff_of_true rfl (hAll.not_meagreUniformity hCH hG hm))
     (iff_of_false Bool.false_ne_true (not_closedPartitionIn_of_avoiding ha))
     (iff_of_true rfl htree),
-    existsCompactDenseSystemIn_of_stages_list D hstar C.tower (nodeCode_mem M) hAll.proper
+    existsCompactDenseSystemIn_of_stages D hstar C.tower (nodeCode_mem M) hAll.proper
       (fun γ hγ K hK ↦ withTasks_stage D hb
-        ((supplies_task_keepsFrom D hb).mono fun _ _ h ↦ h.keepsLists)
+        (supplies_task_keepsLists D hb)
         (supplies_wideOrSmall_keepsLists hb D C.tower) hγ hK) hG⟩
 
 /-- **An uncountable `Q`-set with `𝔡 = ℵ₁ < non(ℳ)`, with partitions, without Souslin trees, and
@@ -200,9 +200,9 @@ theorem exists_qSet_partition_uniformity_noTree_compact : ∃ N : CTM.{u},
   exact ⟨M.extend _ hG, hc, holds_of_dominating _ hc hQ hd
     (iff_of_true rfl (hAll.not_meagreUniformity hCH hG hm)) (iff_of_true rfl hP)
     (iff_of_true rfl htree),
-    existsCompactDenseSystemIn_of_stages_list D hstar L.setting.tower (nodeCode_mem M) hAll.proper
+    existsCompactDenseSystemIn_of_stages D hstar L.setting.tower (nodeCode_mem M) hAll.proper
       (fun γ hγ K hK ↦ PartitionQSet.withCodes_stage D hb
-        ((supplies_task_keepsFrom D hb).mono fun _ _ h ↦ h.keepsLists)
+        (supplies_task_keepsLists D hb)
         (supplies_wideOrSmall_keepsLists hb D L.setting.tower) hγ hK) hG⟩
 
 end TopologyByExample.Forcing.GradedFull
