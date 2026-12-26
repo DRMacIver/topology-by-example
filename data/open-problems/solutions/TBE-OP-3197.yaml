@@ -17,3 +17,5 @@ notes: >-
   there detect only finitely many successes for each binary function.
   Gate each row by its own principal point to obtain an open continuous
   surjection onto the non-Baire finite-support binary sequences.
+  That corollary already shows that the function space itself is not
+  Baire. The open map onto a second-countable space is the further step.
