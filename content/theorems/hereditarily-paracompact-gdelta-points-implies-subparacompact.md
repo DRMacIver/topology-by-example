@@ -14,15 +14,14 @@ space with [$G_\delta$ points](../properties/gdelta-points.md) is
 
 ## Proof
 
-First, every compact subset $E$ with at most countably many points is $G_\delta$.
-For each point of $E$ choose countably many open neighbourhoods whose
-intersection is that singleton. From the combined list take all finite
-unions that cover $E$. There are only countably many. Given $y\notin E$,
-each point of $E$ has a neighbourhood on the list missing $y$. Finitely
-many of these cover $E$ by compactness, so the intersection of the chosen
-unions is precisely $E$.
+*Every countable compact subset $E$ is a $G_\delta$ set.* For each point
+of $E$ choose countably many open neighbourhoods whose intersection is that
+singleton. There are only countably many finite unions of the chosen sets, so
+only countably many that contain $E$. We show that their intersection is $E$.
+Let $y\notin E$. Each point of $E$ has a chosen neighbourhood missing $y$. By
+compactness finitely many of these cover $E$, and their union misses $y$.
 
-Let $(U_i)_{i\in I}$ be an open cover. For each $x$ choose $i(x)$ with
+*The space is subparacompact.* Let $(U_i)_{i\in I}$ be an open cover. For each $x$ choose $i(x)$ with
 $x\in U_{i(x)}$. By [shrinking the neighbourhood](hereditarily-paracompact-shrinking.md)
 we obtain an open $V_x$ containing $x$ such that
 $$
@@ -34,16 +33,22 @@ Thus $E_x$ is compact and [countable](noetherian-gdelta-points-countable.md),
 as it inherits $G_\delta$ points. Write $E_x=\bigcap_n H_{xn}$ with
 $H_{xn}$ open in the ambient space.
 
-Take a locally finite open refinement $\mathcal W$ of the cover by the
-$V_x$, and for each $W\in\mathcal W$ choose $x$ with $W\subseteq V_x$.
-The closed sets
+The whole space is paracompact, so the cover by the sets $V_x$ has a locally
+finite open refinement $\mathcal W$. For each $W\in\mathcal W$ choose a point
+$x_W$ with $W\subseteq V_{x_W}$, and write $i_W=i(x_W)$. Consider the closed sets
 $$
-F_{Wn}=\overline W\setminus H_{xn}
+F_{Wn}=\overline W\setminus H_{x_W n}.
 $$
-lie in $U_{i(x)}$ and together cover $W$. For fixed $n$ they form a
-locally finite family, since an open set meeting $\overline W$ meets $W$.
-Group them by the index $i(x)$, taking the union within each group.
-These unions are closed by local finiteness and still form a locally
-finite family. Together the families cover the space, so the
+A point of $\overline W$ outside $U_{i_W}$ lies in
+$\overline{V_{x_W}}\setminus U_{i_W}=E_{x_W}\subseteq H_{x_W n}$. Hence
+$F_{Wn}\subseteq U_{i_W}$. A point of $W$ lies in $V_{x_W}\subseteq U_{i_W}$,
+so it is not in $E_{x_W}$ and is missed by some $H_{x_W n}$. Hence the sets
+$F_{Wn}$ with $n\in\mathbb N$ cover $W$.
+
+For fixed $n$ the sets $F_{Wn}$ form a locally finite family, since an open set
+meeting $\overline W$ meets $W$. For $i\in I$ let $F_{ni}$ be the union of the
+sets $F_{Wn}$ with $i_W=i$. By local finiteness $F_{ni}$ is closed. It is
+contained in $U_i$, and for fixed $n$ the family $(F_{ni})_{i\in I}$ is again
+locally finite. All these families together cover the space, so the
 [criterion for locally finite families of closed sets](locally-finite-closed-layers-imply-subparacompact.md)
 gives subparacompactness. $\blacksquare$

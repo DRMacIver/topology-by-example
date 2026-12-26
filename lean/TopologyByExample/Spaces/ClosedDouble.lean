@@ -104,7 +104,8 @@ theorem isOpen_sheet (hB : IsClosed B) (b : Bool) : IsOpen (sheet B b) := by
     ext
     simp [chart_mem_sheet_iff, h]
 
-/-- Points with the same projection are equal exactly when they share a sheet. -/
+/-- The double of a closed set has a Gδ diagonal if the original space does. Points with the
+same projection are equal exactly when they share a sheet. -/
 theorem isGδ_diagonal (hB : IsClosed B) (hY : IsGδ (diagonal Y)) :
     IsGδ (diagonal (Point B)) := by
   have he : diagonal (Point B) = Prod.map Point.base Point.base ⁻¹' diagonal Y ∩
