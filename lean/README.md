@@ -1182,6 +1182,9 @@ and have a non-Menger square.
 - `TopologyByExample/Spaces/PinchedCylinders.lean` joins successive marked lines
   of a cylinder at integer heights. It classifies the path components over a totally
   separated space and characterises normality of the quotient.
+  `PinchedCylinderActions.lean` studies the action of height changes.
+  `PinchedCylinderCuts.lean` and `PinchedCylinderComponents.lean` relate isolated
+  points and unmarked lines to cut points, homogeneity and zeroth homology.
   `PinchedCylinderExamples.lean` applies the construction to the natural numbers,
   the rationals, the Cantor set and the first `ω₁` levels of the Franklin–Rajagopalan
   space. The last example gives the ZFC witness in

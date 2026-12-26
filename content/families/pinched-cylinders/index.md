@@ -13,6 +13,9 @@ conditions:
   - {id: uncountable, statement: '$X$ is uncountable', lean: 'Uncountable X'}
   - {id: totally-separated, statement: '$X$ is totally separated', lean: 'TotallySeparatedSpace X', implies: [totally-disconnected]}
   - {id: totally-disconnected, statement: '$X$ is totally disconnected', lean: 'TotallyDisconnectedSpace X'}
+  - {id: isolated-point, statement: '$X$ has an isolated point', lean: '(∃ x : X, IsOpen ({x} : Set X))'}
+  - {id: no-isolated-points, statement: '$X$ has no isolated points', lean: 'PerfectSpace X'}
+  - {id: nowhere-locally-compact, statement: '$X$ is nowhere locally compact', lean: 'TopologyByExample.NowhereLocallyCompactSpace X'}
   - {id: first-countable, statement: '$X$ is first countable', lean: 'FirstCountableTopology X'}
   - {id: second-countable, statement: '$X$ is second countable', lean: 'SecondCountableTopology X', implies: [first-countable]}
   - {id: regular, statement: '$X$ is regular', lean: 'RegularSpace X'}
@@ -51,6 +54,10 @@ The **pinched cylinder** $P(d)$ is the resulting quotient with the quotient topo
 ## Description
 
 Each marked line meets the next one. If $d$ has dense range, these lines give a [connected](values/connected.md), [separable](values/separable.md) space. If $d$ enumerates $X$, they give a [path connected](values/path-connected.md) space. When $X$ is totally separated, [the marked lines form one path component](results/path-components.md) and every unmarked line is a path component in its own right.
+
+A dense sequence also gives [$\sigma$-connectedness](values/sigma-connected.md). Under this hypothesis, [a cut point exists exactly when the base has an isolated point](results/cut-points.md). For instance, the [cylinder over the rationals](../../spaces/pinched-cylinder-rationals/index.md) has no cut points, while the [cylinder over a discrete space](../../spaces/pinched-cylinder-discrete/index.md) has one.
+
+[Changes of height](results/change-of-height.md) give [uncountably many homeomorphisms](values/countable-homeomorphism-group.md), including [two that do not commute](values/abelian-homeomorphism-group.md).
 
 The [projection is closed](results/closed-projection.md) and has [finite fibres](results/finite-fibres.md). This allows [weak local compactness](values/weakly-locally-compact.md) and [first countability](values/first-countable.md) to pass to the quotient. The [levels of negative height](results/open-part.md) retain the product topology. In particular the [level at $-1$](results/levels.md) is a closed copy of $X$.
 
