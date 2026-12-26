@@ -790,6 +790,8 @@ the space modules `CountableFenceFan`, `MADRationalCylinder`, `CocountableHedgeh
 `Operators/ClosedExtensionK.lean` transfers the k-Lindelöf property across a closed
 extension. `Theorems/LocalCompactStars.lean` gives strong paracompactness from local
 relative compactness and para-Lindelöfness.
+`Theorems/AttachedLinesCovers.lean` shows that attaching a line at each point
+preserves and reflects meta-Lindelöfness.
 `Theorems/KThreeSequential.lean` and `Theorems/KThreeTight.lean` test closures on
 compact Hausdorff subsets. `Theorems/KThreeSobriety.lean` proves that Noetherian
 subspaces of k₃-spaces are finite and derives sobriety for hereditarily
