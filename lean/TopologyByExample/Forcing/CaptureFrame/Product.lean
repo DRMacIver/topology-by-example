@@ -47,24 +47,31 @@ theorem select (hx : X ∈ V) (g : Fin k → Fin l) :
   obtain ⟨f, hf, hff, hr, he⟩ := Variable.tuple hx (trans omega_mem hm) v
   exact ⟨_, ⟨hf, hff, hr⟩, fun _ ht i ↦ (he _ ht i).trans (hv i _ ht)⟩
 
-/-- The two components of the split, and the existence of a common input. -/
-theorem split_inputs (hx : X ∈ V) (k l : ℕ) :
-    ∃ f g, Substitution V X (zfNat k) (zfNat (k+l)) f ∧
-      Substitution V X (zfNat l) (zfNat (k+l)) g ∧
-      (∀ t ∈ tuples V X (zfNat (k+l)), Same (zfNat k) (apply f t) t) ∧
-      ∀ t ∈ tuples V X (zfNat k), ∀ u ∈ tuples V X (zfNat l),
-        ∃ v ∈ tuples V X (zfNat (k+l)), apply f v = t ∧ apply g v = u := by
+/-- Borel substitutions for both blocks of a tuple, with their coordinate laws. -/
+structure TupleSplit (V : Set ZFSet.{u}) [TransitiveModel V] (X : ZFSet.{u}) (k l : ℕ) where
+  fst : ZFSet.{u}
+  snd : ZFSet.{u}
+  left : Substitution V X (zfNat k) (zfNat (k + l)) fst
+  right : Substitution V X (zfNat l) (zfNat (k + l)) snd
+  initial : ∀ t ∈ tuples V X (zfNat (k + l)), Same (zfNat k) (apply fst t) t
+  final : ∀ t ∈ tuples V X (zfNat (k + l)), ∀ i : Fin l,
+    apply (apply snd t) (zfNat i.val) = apply t (zfNat (k + i.val))
+  join : ∀ t ∈ tuples V X (zfNat k), ∀ u ∈ tuples V X (zfNat l),
+    ∃ v ∈ tuples V X (zfNat (k + l)), apply fst v = t ∧ apply snd v = u
+
+/-- Every pair of lengths admits a split, including empty blocks. -/
+theorem exists_tupleSplit (hx : X ∈ V) (k l : ℕ) : Nonempty (TupleSplit V X k l) := by
   obtain ⟨f, hf, he⟩ := select hx (Fin.castAdd l : Fin k → _)
   obtain ⟨g, hg, he'⟩ := select hx (Fin.natAdd k : Fin l → _)
-  refine ⟨f, g, hf, hg, fun t ht i hi ↦ ?_, fun t ht u hu ↦ ?_⟩
+  refine ⟨⟨f, g, hf, hg, fun t ht i hi ↦ ?_, he', fun t ht u hu ↦ ?_⟩⟩
   · obtain ⟨i, rfl⟩ := index_cases hi
     exact he _ ht i
   have hk := zfNat_mem_omega.{u} k
   have hl := zfNat_mem_omega.{u} l
-  have hm := zfNat_mem_omega.{u} (k+l)
+  have hm := zfNat_mem_omega.{u} (k + l)
   obtain ⟨a, ha, rfl⟩ := tuple_cases ((mem_tuples hx hk).mp ht)
   obtain ⟨b, hb, rfl⟩ := tuple_cases ((mem_tuples hx hl).mp hu)
-  have hv : zfFinSeq (k+l) (Fin.append a b) ∈ tuples V X (zfNat (k+l)) := by
+  have hv : zfFinSeq (k + l) (Fin.append a b) ∈ tuples V X (zfNat (k + l)) := by
     refine (mem_tuples hx hm).mpr (tuple_func ?_)
     intro i
     cases i using Fin.addCases with
@@ -80,17 +87,37 @@ theorem split_inputs (hx : X ∈ V) (k l : ℕ) :
   obtain ⟨i, rfl⟩ := index_cases hi
   rw [he' _ hv, tuple_apply, tuple_apply, Fin.append_right]
 
+/-- The two components of the split, and the existence of a common input. -/
+theorem split_inputs (hx : X ∈ V) (k l : ℕ) :
+    ∃ f g, Substitution V X (zfNat k) (zfNat (k + l)) f ∧
+      Substitution V X (zfNat l) (zfNat (k + l)) g ∧
+      (∀ t ∈ tuples V X (zfNat (k + l)), Same (zfNat k) (apply f t) t) ∧
+      ∀ t ∈ tuples V X (zfNat k), ∀ u ∈ tuples V X (zfNat l),
+        ∃ v ∈ tuples V X (zfNat (k + l)), apply f v = t ∧ apply g v = u := by
+  obtain ⟨s⟩ := exists_tupleSplit hx k l
+  exact ⟨_, _, s.left, s.right, s.initial, s.join⟩
+
+/-- A relation on two finite powers is Borel under joint substitutions. -/
+def BorelPair (V : Set ZFSet.{u}) [TransitiveModel V] (X m n : ZFSet.{u})
+    (R : ZFSet.{u} → ZFSet.{u} → Prop) : Prop :=
+  ∀ a ∈ ZFSet.omega.{u}, ∀ f g, Substitution V X m a f → Substitution V X n a g →
+    Test V X a fun t ↦ R (apply f t) (apply g t)
+
+/-- Interchanging the two blocks preserves joint Borelness. -/
+theorem BorelPair.swap {R : ZFSet.{u} → ZFSet.{u} → Prop} (h : BorelPair V X m n R) :
+    BorelPair V X n m fun y x ↦ R x y :=
+  fun a ha f g hf hg ↦ h a ha g f hg hf
+
 /-- Eliminate a tuple of witnesses from a Borel relation. -/
 theorem project_product (hx : X ∈ V) (hsec : Sections V X)
     (hm : m ∈ ZFSet.omega) (hn : n ∈ ZFSet.omega) {R : ZFSet.{u} → ZFSet.{u} → Prop}
-    (h : ∀ a ∈ ZFSet.omega.{u}, ∀ f g, Substitution V X m a f → Substitution V X n a g →
-      Test V X a fun t ↦ R (apply f t) (apply g t)) :
+    (h : BorelPair V X m n R) :
     Test V X m fun t ↦ ∃ u ∈ tuples V X n, R t u := by
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hm
   obtain ⟨l, rfl⟩ := mem_omega_iff.mp hn
   obtain ⟨f, g, hf, hg, he, hj⟩ := split_inputs hx k l
   refine (project hx hsec (Nat.le_add_right k l)
-    (h _ (zfNat_mem_omega (k+l)) f g hf hg)).of_iff fun t ht ↦ ?_
+    (h _ (zfNat_mem_omega (k + l)) f g hf hg)).of_iff fun t ht ↦ ?_
   constructor
   · rintro ⟨v, hv, hs, h⟩
     have eq := func_ext ((mem_tuples hx hm).mp ht)
