@@ -4,9 +4,14 @@
 
 These notes give forcing constructions for the eight assignments
 in [the table of universes](../universe-combinations.md) left over
-after the first 93. They are informal mathematical proofs. The first
-93 assignments have Lean proofs. These eight have not been verified in
-Lean, so everything asserted below rests on the written arguments alone.
+after the first 93. The four assignments with a Souslin tree now have
+[Lean proofs](../../../lean/TopologyByExample/Forcing/CaptureModels/Trees.lean),
+bringing the total to 97. For 6 $Q$ T the formal proof uses one random
+real. The four assignments with Souslin's hypothesis still rely on the
+written arguments. The Lean statements concern the thirteen Boolean
+properties. The exact cardinal values below give further information
+about the constructions. See the [formalisation notes](lean.md) for
+what has been checked and what remains.
 
 ## Result
 

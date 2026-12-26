@@ -26,6 +26,11 @@ derived from them (`docs/agents/design.md`).
   arbiter. A source layer under `data/sources/` records only its own source, mistakes included, and is **never
   patched from another source** or "corrected"; suspected errors go in the layer's README errata, and differences
   between our content and a source are pinned with a note in `data/crosswalks/content--sources/differences.yaml`.
+- **A request to prove something always requires a Lean proof.** This includes constructing a
+  model, proving impossibility and resolving a question or a row. Include a compiled proof of
+  the full requested statement in the goal and its completion criteria from the outset.
+  An informal argument is an intermediate step. Keep working until Lean checks the proof
+  without holes or extra assumptions, and verify any requested coverage against those proofs.
 - **Results are proved in Lean before they are listed.** The published site shows only Lean-verified results;
   nothing is marked `proved` without a complete proof. A stored value may also be derivable when it carries its own
   checked proof (`docs/agents/content.md`).
