@@ -831,6 +831,8 @@ cover selection and Markov strategies for P-spaces.
 compact clopen sets.
 `Theorems/DiagonalExtent.lean` and `Theorems/ChoquetSobriety.lean` apply Gδ
 hypotheses to cardinal bounds and generic points.
+`Theorems/NetworkSize.lean` bounds density, cardinality and weight by counting the
+neighbourhood filters determined by a σ-locally finite network.
 `Theorems/CoherentKThree.lean` proves closedness of compact sets by testing
 on compact Hausdorff subspaces.
 `Theorems/LocalGDelta.lean` obtains countable pseudocharacter from Hausdorff charts.
