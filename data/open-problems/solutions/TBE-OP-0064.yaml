@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0064
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SequentialBounds.not_op0064_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 270
+notes: >-
+  Under CH use a compact Hausdorff sequential space of exact order ω₁. Deklan Webster
+  formalized the construction for TBE-OP-0782 and TBE-OP-3035. For the existence theorem
+  see Chiara Baldovino, Sequential order under CH, arXiv:1001.0908v1, Theorem 6.9. Each
+  finite sequential closure is contained in the corresponding ordinal stage by
+  induction. Exactness at ω₁ therefore excludes every finite bound. This single space
+  refutes a uniform finite bound. The consistency of such a bound remains open.
