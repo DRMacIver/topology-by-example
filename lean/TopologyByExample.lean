@@ -2263,6 +2263,7 @@ public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
 public import TopologyByExample.Spaces.KnasterRudinBouquet
 public import TopologyByExample.Spaces.KnasterTychonoffCorkscrewBouquet
 public import TopologyByExample.Spaces.KnasterTychonoffPlankBouquet
+public import TopologyByExample.Spaces.KojmanShelah
 public import TopologyByExample.Spaces.LabelledOmegaOne
 public import TopologyByExample.Spaces.LadderFan
 public import TopologyByExample.Spaces.LambdaProfile
@@ -3578,6 +3579,7 @@ public import TopologyByExample.Spaces.SolomonVariant
 public import TopologyByExample.Spaces.SolomonVariantDouble
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
+public import TopologyByExample.Spaces.SouslinDowker
 public import TopologyByExample.Spaces.SparseGapGrid
 public import TopologyByExample.Spaces.SparseSpikes
 public import TopologyByExample.Spaces.SparseTwin001

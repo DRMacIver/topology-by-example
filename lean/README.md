@@ -2870,6 +2870,15 @@ profile and the closed-tail obstruction. `Theorems/DiscreteFamilies.lean` is
 the reusable indexed-family interface; `FullNormalCountableParacompact.lean`
 proves countable paracompactness from point-star refinements.
 
+`Theorems/KojmanShelah/Scale` constructs a cofinal scale on an infinite
+subproduct of the finite alephs using club guessing and exact upper bounds.
+`Spaces/KojmanShelah.lean` uses it to construct a collectionwise normal
+Dowker P-space of cardinality ℵ_(ω+1) in ZFC with character and tightness ℵ_ω.
+
+`Spaces/SouslinDowker.lean` builds a first-countable locally compact Dowker
+space of size ℵ₁ from a binary Souslin tree. It has a nonnormal square and
+is collectionwise normal and hereditarily realcompact.
+
 `Theorems/IndecomposableInverseLimits.lean` provides compact projection and
 indecomposability criteria. `IndecomposableContinua.lean` and `Composants.lean`
 prove the general local-connectedness and path obstructions, while
