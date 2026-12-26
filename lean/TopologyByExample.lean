@@ -506,6 +506,7 @@ public import TopologyByExample.Forcing.CanjarQSet.Stage
 public import TopologyByExample.Forcing.CanjarQSet.Ultrafilter
 public import TopologyByExample.Forcing.Capture.TestGuide
 public import TopologyByExample.Forcing.CaptureAlignLimit.Last
+public import TopologyByExample.Forcing.CaptureBranch.Alternative
 public import TopologyByExample.Forcing.CaptureBranch.Requests
 public import TopologyByExample.Forcing.CaptureBranch.Words
 public import TopologyByExample.Forcing.CaptureCone.Array

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CaptureBranch.Destruction
 public import TopologyByExample.Forcing.CaptureBranch.Decode
+public import TopologyByExample.Forcing.Boolean.Preservation
 
 /-!
 # Coding requests that destroy a Souslin tree
@@ -26,7 +27,7 @@ open TransitiveModel
 open CaptureGuides
 open CaptureVertices (def_app app_mem graph)
 
-variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
+variable {V W U : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] [TransitiveModel U]
 variable {Ω π α β γ η ξ k l a b n B D E X Y R S T p q x y z f m t L A g d u v e : ZFSet.{u}}
 
 /-- Encode a projection system by a subset of a fixed space of slots. -/
@@ -60,6 +61,21 @@ theorem Numbered.decoded (H : Numbered V S L π) :
   rw [he]
   exact h
 
+/-- When the larger model still has the tree chain condition, old regions
+alone have it there as well. Newly available regions cannot create
+compatibility between old ones. -/
+theorem Tall.lift_ccc (H : Tall W Ω π) (J : Levels V Ω π) (hs : V ⊆ W) :
+    HasCCC W ((order J).lift hs) := by
+  intro A ha hA
+  have hu : (order J).P ⊆ H.poset.P := by
+    intro p h
+    obtain ⟨hm, hh⟩ := (mem_order J).mp h
+    exact (mem_order H.levels).mpr ⟨hs hm, hh⟩
+  refine H.ccc _ ha ⟨fun _ h ↦ hu (hA.1 h), ?_⟩
+  intro p hp q hq hne h
+  exact hA.2 p hp q hq hne ((compatible J (hA.1 hp) (hA.1 hq)).mpr
+      ((compatible H.levels (hu (hA.1 hp)) (hu (hA.1 hq))).mp h))
+
 /-- Tallness descends to any earlier model with the same first uncountable
 ordinal. Compatibility is absolute, even though new regions can appear. -/
 theorem Tall.descend (H : Tall W Ω π) (hs : V ⊆ W) (ho : aleph1In W = aleph1In V)
@@ -67,22 +83,7 @@ theorem Tall.descend (H : Tall W Ω π) (hs : V ⊆ W) (ho : aleph1In W = aleph1
   have he := H.height.trans ho
   have J : Levels V Ω π := ⟨.inl he, hp, H.levels.func, H.levels.onto, H.levels.refl,
     H.levels.comp⟩
-  refine ⟨J, he, ?_⟩
-  intro A ha hA
-  have hu : (order J).P ⊆ H.poset.P := by
-    intro p h
-    obtain ⟨hm, hh⟩ := (mem_order J).mp h
-    exact (mem_order H.levels).mpr ⟨hs hm, hh⟩
-  have hc : IsCountableIn W A := by
-    refine H.ccc _ (hs ha) ⟨fun _ h ↦ hu (hA.1 h), ?_⟩
-    intro p hp q hq hne h
-    exact hA.2 p hp q hq hne ((compatible J (hA.1 hp) (hA.1 hq)).mpr
-      ((compatible H.levels (hu (hA.1 hp)) (hu (hA.1 hq))).mp h))
-  by_contra hn
-  obtain ⟨i, hi, hii⟩ := hasInjectionIn_aleph1_of_not_isCountableIn ha hn
-  refine not_isCountableIn_aleph1In (M := W) ?_
-  rw [ho]
-  exact hasInjectionIn_trans (hs aleph1In_mem) (hs ha) omega_mem ⟨i, hs hi, hii⟩ hc
+  exact ⟨J, he, (H.lift_ccc J hs).of_lift ho⟩
 
 /-- A slot has been served in an earlier model when the later model
 contains a filter generic for its effective tree. -/
@@ -90,10 +91,21 @@ def Used (V W : Set ZFSet.{u}) [TransitiveModel V] (X : ZFSet.{u}) : Prop :=
   let P := (effective_tall (V := V) (X := X) rfl).poset
   ∃ G, IsGeneric P G ∧ genericSet P G ∈ W
 
-/-- Serving every slot in some earlier model prevents all Souslin trees. -/
-theorem no_tree (hit : ∀ X ∈ W, X ⊆ slots (aleph1In W) →
+/-- A request can be discharged by adding a branch or by destroying the
+chain condition of the old regions. -/
+def Resolved (V W : Set ZFSet.{u}) [TransitiveModel V] [TransitiveModel W] (X : ZFSet.{u}) : Prop :=
+  Used V W X ∨ (effective_tall (V := V) (X := X) rfl).poset.FailsCCCIn W
+
+theorem Resolved.mono (h : Resolved V W X) (hs : W ⊆ U) (ho : aleph1In U = aleph1In W) :
+    Resolved V U X := by
+  rcases h with ⟨G, hg, he⟩ | hn
+  · exact .inl ⟨G, hg, hs he⟩
+  exact .inr (hn.mono hs ho)
+
+/-- Discharging every request prevents all Souslin trees. -/
+theorem no_tree_of_resolved (hit : ∀ X ∈ W, X ⊆ slots (aleph1In W) →
     ∃ V : Set ZFSet.{u}, ∃ _ : TransitiveModel V, V ⊆ W ∧ aleph1In W = aleph1In V ∧
-      X ∈ V ∧ Used V W X) : ¬ ExistsBinarySouslinTreeIn W := by
+      X ∈ V ∧ Resolved V W X) : ¬ ExistsBinarySouslinTreeIn W := by
   rintro ⟨S, hs, ht⟩
   obtain ⟨L, hL⟩ := exists_level_labels hs ht
   obtain ⟨π, H⟩ := hL.numbered
@@ -111,8 +123,22 @@ theorem no_tree (hit : ∀ X ∈ W, X ⊆ slots (aleph1In W) →
       (hg' : genericSet (order P) G ∈ W) : False := by
     subst Ω τ
     exact hd.destroys hg hg'
-  obtain ⟨G, hg, hg'⟩ := used
-  exact hfail _ ho.symm he _ hg hg'
+  rcases used with ⟨G, hg, hg'⟩ | hn
+  · exact hfail _ ho.symm he _ hg hg'
+  apply (ForcingPoset.failsCCCIn_iff h).mp hn
+  have ht : Tall W (aleph1In V) (effective V (aleph1In V) X) := by
+    rw [he, ← ho]
+    exact hd.tall
+  exact ht.lift_ccc _ h
+
+/-- Serving every slot in some earlier model prevents all Souslin trees. -/
+theorem no_tree (hit : ∀ X ∈ W, X ⊆ slots (aleph1In W) →
+    ∃ V : Set ZFSet.{u}, ∃ _ : TransitiveModel V, V ⊆ W ∧ aleph1In W = aleph1In V ∧
+      X ∈ V ∧ Used V W X) : ¬ ExistsBinarySouslinTreeIn W := by
+  apply no_tree_of_resolved
+  intro X hx hs
+  obtain ⟨V, _, h, ho, hv, hu⟩ := hit X hx hs
+  exact ⟨V, inferInstance, h, ho, hv, .inl hu⟩
 
 
 end TopologyByExample.Forcing.CaptureBranch
