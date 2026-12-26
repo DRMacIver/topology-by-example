@@ -27,6 +27,15 @@ open TransitiveModel CaptureEvents
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {P : ForcingPoset V}
   {t T E : ZFSet.{u}} {G : Set ZFSet.{u}}
 
+/-- A region gives a code independent of its argument. -/
+theorem CaptureEvents.Region.code {D : ZFSet.{u}} (hD : Region P D) (hT : T ∈ V) :
+    Code P T (ZFSet.prod D T) := by
+  refine ⟨prod_mem hD.mem hT, ?_, fun p q t hl h ↦ ?_⟩
+  · intro z hz
+    obtain ⟨p, hp, t, ht, rfl⟩ := ZFSet.mem_prod.mp hz
+    exact ZFSet.pair_mem_prod.mpr ⟨hD.sub hp, ht⟩
+  exact ZFSet.pair_mem_prod.mpr ((ZFSet.pair_mem_prod.mp h).imp_left (hD.down hl))
+
 /-- The regular open of a ground Boolean value is an internal region. -/
 theorem ForcingPoset.openRegion (P : ForcingPoset V) (a : P.completion) :
     Region P (P.openCode a.val) :=

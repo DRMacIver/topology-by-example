@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CaptureEvents.Region
 public import TopologyByExample.Forcing.CapturePure.Boolean
 
 /-!
@@ -31,12 +32,7 @@ open CaptureEvents CapturePatterns
 
 /-- A region gives a code independent of its argument. -/
 theorem region_code {P : ForcingPoset M.carrier} (hT : T ∈ M.carrier) (hD : Region P D) :
-    Code P T (ZFSet.prod D T) := by
-  refine ⟨prod_mem hD.mem hT, ?_, fun p q t hl h ↦ ?_⟩
-  · intro z hz
-    obtain ⟨p, hp, t, ht, rfl⟩ := ZFSet.mem_prod.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hD.sub hp, ht⟩
-  exact ZFSet.pair_mem_prod.mpr ((ZFSet.pair_mem_prod.mp h).imp_left (hD.down hl))
+    Code P T (ZFSet.prod D T) := hD.code hT
 
 /-- A one-point code for pure truth of a region. -/
 def region (C : Plan M.carrier wide) (f i j D : ZFSet.{u}) :=
