@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1325
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_op1325_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Formalize the CH example of Rodrigo R. Dias and Franklin D. Tall, Indestructibility of
+  compact spaces, arXiv:1211.1719v2, Theorem 1.9, Corollary 3.11 and Proposition 3.14.
+  In the lexicographic order topology on binary sequences of length ω₁, a closed set
+  avoiding the eventually constant sequences is finite. Under CH cover those sequences
+  individually and reserve countably many moves for the remainder. ONE nevertheless wins
+  by successively choosing cuts determined by earlier replies. This supplies the
+  negative consistency side. It does not decide the assertion in ZFC.
