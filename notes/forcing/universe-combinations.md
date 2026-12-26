@@ -6,11 +6,9 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**Lean proves that 97 of the 101 occur.** Among the [eight capture
-constructions](eight-models/README.md), the four with a Souslin tree have
-Lean proofs. The other four still rely on informal forcing arguments.
-They are the three assignments of cell 2 with Souslin's hypothesis and
-the assignment of cell 6 with both Souslin's hypothesis and an uncountable $Q$-set.
+**Lean proves that 100 of the 101 occur.** The one assignment that still
+rests on an [informal argument](eight-models/README.md) is in cell 6.
+It combines Souslin's hypothesis with an uncountable $Q$-set.
 
 Nine of the library models were added for this note. Models 9a to 9e add
 [random reals](#adding-many-random-reals), and 11a, 13a, A1 and B1
@@ -64,7 +62,7 @@ An entry names a model. A dagger marks an [informal construction](eight-models/R
 | Cell | $\mathfrak s$ | $\mathfrak b$ | $\mathfrak d$ | cov | non | | power T | power S | plain T | plain S | $Q$ T | $Q$ S |
 |---|:-:|:-:|:-:|:-:|:-:|---|---|---|---|---|---|---|
 | 1 | > | > | > | > | > | | 7b | Mathias, Cohen/$R$ | tree | coherent tree | avoiding, Laver–Prikry | the same, trees |
-| 2 | > | > | > | 1 | > | not Borel | capture | capture, mixed † | collapse of power T | collapse of power S † | capture, coding | capture, coding, trees † |
+| 2 | > | > | > | 1 | > | not Borel | capture | capture, mixed | collapse of power T | collapse of power S | capture, coding | capture, coding, trees |
 | 2B | > | > | > | 1 | > | Borel | Mathias | Mathias/$R$ | Mathias | Mathias/$R$ | creature, tower | the same, trees |
 | 3 | > | 1 | > | > | > | | FS | big, Cohen/$R$ | FS, tree | big, Cohen/$R$ | $Q$/Canjar | $Q$/Canjar, trees |
 | 4 | > | 1 | > | 1 | > | | big | big/$R$ | big | big/$R$ | creature, good | the same, trees |
@@ -698,9 +696,10 @@ old reals become meagre and $\mathfrak d$ is still $\aleph_1$. This gives **cell
 
 ## Eight models for cells 2 and 6
 
-The [four Lean theorems](../../lean/TopologyByExample/Forcing/CaptureModels/Trees.lean)
-cover 2 power T, 2 plain T, 2 $Q$ T and 6 $Q$ T.
-The [formalisation notes](eight-models/lean.md) detail the remaining work for S.
+The Lean proofs cover the [four models with a Souslin tree](../../lean/TopologyByExample/Forcing/CaptureModels/Trees.lean),
+[2 power S and 2 plain S](../../lean/TopologyByExample/Forcing/CaptureModels/PowerPlainNoTree.lean)
+and [2 $Q$ S](../../lean/TopologyByExample/Forcing/CaptureModels/QSetNoTree.lean).
+The [formalisation notes](eight-models/lean.md) describe the work on 6 $Q$ S.
 The [constructions and arguments](eight-models/README.md) give an uncountable
 strong measure zero set $U$ with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak b$.
 One can have an uncountable $Q$-set at the same time, even with

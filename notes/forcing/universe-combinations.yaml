@@ -50,7 +50,7 @@ realised:
 - {cell: '2', row: plain, souslin: true, by: [Collapse of 2 power T], lean: realised_capture_plain}
 - {cell: '2', row: plain, souslin: false, by: [Collapse of 2 power S], lean: realised_capture_plain_noTree}
 - {cell: '2', row: qset, souslin: true, by: [Capture and coding], lean: realised_capture_qset}
-- {cell: '2', row: qset, souslin: false, by: ['Capture, coding and tree steps'], argument: eight-models/README.md}
+- {cell: '2', row: qset, souslin: false, by: ['Capture, coding and tree steps'], lean: realised_capture_qset_noTree}
 - {cell: '2B', row: power, souslin: true, by: [Mathias], lean: realised_mathias_power}
 - {cell: '2B', row: plain, souslin: true, by: [Mathias], lean: realised_mathias}
 - {cell: '2B', row: power, souslin: false, by: [Mathias reals alternating with the tree poset], lean: realised_mathias_noTree_power}
