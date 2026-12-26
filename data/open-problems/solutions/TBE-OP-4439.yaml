@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4439
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwoCombs.op4439
+notes: >-
+  Yes. The range is a comb over [0,1] whose teeth, of height 1/n at the points 1/n,
+  accumulate at one end, and the domain consists of two such combs in a row. They are not
+  homeomorphic, since the teeth accumulate at one point in the first and at two points in
+  the second. The map that shrinks one of the two combs to a point is a limit of monotone
+  maps with small fibres. This answers a question of E. E. Grace, Problem 137 of the
+  Houston Problem Book.
+points: 60

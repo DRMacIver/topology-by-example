@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11550
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RationalLines.op11550
+notes: >-
+  On the rational affine plane a set is open if it contains all but finitely many points of
+  every line that it meets. This is a strongly 2-homogeneous T₁ space that is neither
+  compact nor Hausdorff, and all its homeomorphisms map lines onto lines. For every line
+  there is a closed set that is disjoint from it and meets all other lines, and it follows
+  that the compact-open topology on the homeomorphism group is discrete.
+points: 10

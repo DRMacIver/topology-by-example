@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4073
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderPoints.not_op4073_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  No, if there is a P-point in ℕ*, in particular under the Continuum Hypothesis: a P-point
+  contains a set of density zero, and homeomorphisms of ℕ* map P-points to P-points. Hart
+  and van Mill (Problems on βℕ, arXiv:2205.11204, Question 35) record that under CH ℕ* is
+  not covered by nowhere dense closed P-sets, by a theorem of Kunen, van Mill and Mills.
+  They ask for which nowhere dense sets the images do not cover ℕ*; this does not settle
+  whether the images of the set A can consistently cover ℕ*. The same question is asked as
+  TBE-OP-2602.
+points: 30

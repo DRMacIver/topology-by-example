@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4494
+resolution: literature_resolution
+side: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Triangle.op4494
+notes: >-
+  No. Let K be the complex of the proper faces of a triangle, whose realization is a
+  circle. The space is the square with products of convergent sequences and the square
+  attached to it. Its large inductive dimension modulo K is at most 1, while the dimension
+  modulo the realization is greater than 1, and the same holds for the transfinite
+  dimensions. The result is published: J. Krzempek, Topology Appl. 159 (2012),
+  arXiv:1203.4581, Corollary 5.5; the space here is a variant of the one in that paper.
+points: 60

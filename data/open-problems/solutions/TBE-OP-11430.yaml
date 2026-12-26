@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11430
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SequenceTops.op11430
+notes: >-
+  The points are the finite sequences of natural numbers together with one further point
+  tip(u) for each such sequence u, ordered so that tip(u) is the supremum of the one-term
+  extensions of u, with the Scott topology. No nonempty open set is compact, because one can
+  follow the smallest one-term extensions in such a set. Every subspace is paracompact.
+points: 10

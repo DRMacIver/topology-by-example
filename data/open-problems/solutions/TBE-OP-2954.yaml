@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2954
+resolution: literature_resolution
+side: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CliqueCellularity.op2954
+notes: >-
+  In ZFC there is a space X of cellularity μ, for a singular strong limit cardinal μ of
+  countable cofinality, for which μ⁺ is not a precaliber. A scale of length μ⁺ gives a graph
+  on μ⁺ in which every family of μ⁺ disjoint finite sets has two completely joined members
+  although no set of size μ⁺ is a clique. The space consists of the finite cliques, ordered
+  by inclusion and with the up-sets as open sets, together with μ isolated points. The space
+  is T₀ but not T₁, since the statement assumes no separation axiom. The method is S.
+  Shelah's (Colouring and non-productivity of ℵ₂-c.c., Ann. Pure Appl. Logic 84 (1997)),
+  whose colouring theorems give such examples at other cardinals as well; the question was
+  asked by A. V. Arhangel'skii as one about consistency.
+points: 60

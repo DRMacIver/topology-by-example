@@ -1,0 +1,22 @@
+problem_id: TBE-OP-4135
+resolution: consistent
+side: consistent_not
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CosmicCovers.op4135_of_ma
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+notes: >-
+  No, under Martin's axiom for ℵ₁ dense sets, for the catalogue's statement, in which
+  cosmic spaces are regular. Under the axiom there is a regular sequential space with a
+  point-countable cs*-network of cosmic subspaces that is not a quotient s-image of a
+  locally separable metric space. Its points are ℵ₁ branches, which are sequences in the
+  Cantor set, and their finite initial segments. The axiom is used only to make the space
+  regular, by a σ-centred forcing argument. The survey of Lin and Zhang (arXiv:1512.08686,
+  Question 4.8) defines a cosmic space as a space with a countable network and assumes
+  only that spaces are Hausdorff. For that definition the same construction is a
+  counterexample in ZFC, which is not part of the Lean theorem recorded here. The
+  statement with regular members is not decided in ZFC here.
+points: 30

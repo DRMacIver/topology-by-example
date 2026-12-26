@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3936
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PsiFree.op3936
+notes: >-
+  The group is the free topological group on the space of an infinite maximal almost
+  disjoint family. This space is a countable union of closed discrete subspaces, and its
+  singletons form a σ-discrete network. By the maximality of the family the identity of the
+  free topological group is not a G_δ point, whereas points of a regular T₁ space with a
+  σ-discrete network, or of a countable union of closed metrizable subspaces, are G_δ sets.
+points: 60

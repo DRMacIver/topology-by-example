@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1947
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeParacompact.op1947
+notes: >-
+  For a metrizable space X and a compact Hausdorff space Y the projection of X × Y to X is
+  perfect. The elements of the free topological group on X × Y are words with letters over
+  the points of X, and the words of bounded length with letters over a finite set form a
+  compact set. A paracompactness criterion for spaces of words over a metric space then
+  applies.
+points: 60

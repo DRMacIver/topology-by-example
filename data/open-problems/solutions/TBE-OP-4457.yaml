@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4457
+resolution: literature_resolution
+side: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PointedHyperspace.op4457
+notes: >-
+  Yes, already for the circle. Let G be the circle and X the suspension of a minimal
+  subshift, which is indecomposable and so not a circle. For every point the space of
+  subcontinua through it is a disc, for G as well as for X, so the two continua have the
+  same family of such spaces, also when points are counted with multiplicity. This case is
+  known: P. Pellicer-Covarrubias (Topology Proc. 27 (2003) 259-285, Corollary 5.24 and p.
+  279) characterises the continua X for which all these spaces are discs, and names the
+  solenoids as examples. The question there (p. 284) is aimed at other finite graphs,
+  which this example does not settle; for the simple triod see TBE-OP-4592.
+points: 60

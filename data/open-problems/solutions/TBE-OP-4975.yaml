@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4975
+resolution: literature_resolution
+side: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SevenSphere.op4975
+notes: >-
+  The space is the seven-sphere. It is homogeneous by reflections and an H-space by the
+  multiplication of octonions of norm one. If it had a topological group structure, then by
+  the Peter–Weyl theorem it would have a quotient whose Lie algebra has dimension 7. The
+  centre of this Lie algebra is trivial, because a compact simply connected group has no
+  nontrivial characters. So the Killing form is nondegenerate, and a count of roots excludes
+  dimension 7. That the seven-sphere carries no group structure is classical.
+points: 240

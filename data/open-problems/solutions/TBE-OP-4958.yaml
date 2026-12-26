@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4958
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OrdinalCube.op4958
+notes: >-
+  Yes. The space is a Tychonoff scattered space. Over each element i of a large ordinal it
+  has countably many isolated points, lying over a countable dense subset of the square,
+  and one further point (i, c(i)), where the point c(i) of the square depends on the
+  cofinality of i. A neighbourhood of (i, c(i)) contains all points of the space over (b,
+  i) × O for some b < i and some neighbourhood O of c(i). The space has a well-order in
+  which every set {y : y ≤ x} is clopen. So the least element of a nonempty closed set is
+  a continuous selection. Changing it at the sets that contain a given isolated point
+  makes that point the value at the whole space, and the isolated points are dense. The
+  small inductive dimension is at least 2, so the space is not zero-dimensional.
+points: 60

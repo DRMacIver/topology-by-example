@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11281
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RayEnds.op11281
+notes: >-
+  Take countably many digital rays with a common open first point, replace each closed point
+  by a copy of the real line in which the lower sets are open, and add an end point to each
+  ray. Every continuous real function is constant. The end points form an infinite set
+  without accumulation points. A countable closed set consists of end points only, and it is
+  separated from any disjoint closed set by the closures of short tails. The space is not
+  T₁.
+points: 10

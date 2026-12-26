@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11555
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PrimeSums.op11555
+notes: >-
+  The space is the topological sum, over all primes p, of uniquely homogeneous graphs of
+  exponent p. The pieces are connected and pairwise not homeomorphic, so the homeomorphism
+  group is the product of the groups of the pieces; it is abelian and not periodic, and the
+  orbits are the pieces. The sum is not countable dense homogeneous because the pieces are
+  not.
+points: 10

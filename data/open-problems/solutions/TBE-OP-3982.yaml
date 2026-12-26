@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3982
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeLinearParacompact.op3982
+notes: >-
+  The points of the metrizable space X are a linear basis of the free topological linear
+  space, so its elements are words with letters over the points of X. The coefficients of a
+  word are read off by the linear functional that is 1 on X, which is continuous for the
+  discrete topology of the reals. A paracompactness criterion for spaces of words over a
+  metric space then applies.
+points: 60

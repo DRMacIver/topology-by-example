@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11545
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ReflectedSums.op11545
+notes: >-
+  The space is the topological sum of uniquely homogeneous graphs over the field with three
+  elements, with n reflected coordinates for each natural number n. All their homeomorphism
+  groups have exponent six. The pieces are connected, and they are pairwise not homeomorphic
+  because the relation (g f⁻¹)³ = 1 on their homeomorphism groups has different numbers of
+  classes. So the homeomorphism group of the sum has exponent six, and the orbits are the
+  pieces.
+points: 10

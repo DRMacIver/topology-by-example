@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9202
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RigidSubset.op9202
+notes: >-
+  The space is a rigid dense subspace of the real line, built by a transfinite choice
+  against all partial homeomorphisms. It has the cardinality of the continuum, and its
+  topology is the order topology of the usual order.
+points: 10

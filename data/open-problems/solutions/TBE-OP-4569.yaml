@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4569
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TreeBoolean.op4569
+notes: >-
+  The Boolean group on a space whose limit points are the sequences of natural numbers; the
+  isolated points are sets of sequences that branch at one level. The clopen neighbourhoods
+  are even paracompact.
+points: 20

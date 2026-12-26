@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3548
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RealEquivalence.op3548
+notes: >-
+  The space X is the disjoint sum of the real line and a countable space that has one point
+  that is not isolated and is not a k-space. The function space of the real line is
+  uniformly homeomorphic to its product with the function space of the countable space, so X
+  is u-equivalent to the real line, but X is not a k-space. The question is due to A. V.
+  Arhangel'skii.
+points: 60

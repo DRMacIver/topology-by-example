@@ -22,7 +22,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 import study_update
 from study_inventory import minimal_frontier
 from topology_by_example.construction_knowledge import lean_only_content
-from topology_by_example.construction_queries import parse_recipe
+from topology_by_example.construction_queries import (
+    fresh_catalogue, parse_recipe, study_values, with_solution_seeds,
+)
 from topology_by_example.content import evaluate, established_conditions, expr_str, load_content
 from topology_by_example.frontier import Theory
 from topology_by_example.mathlib_crosswalk import LEAN_DIR
@@ -149,7 +151,7 @@ def _validate_bounds(frontier_size, max_missing_facts, top):
 def rank_opportunities(properties, patterns, witnessed_patterns, partials, *, study,
                        assumptions=(), consistent=None, frontier_size=3,
                        max_missing_facts=3, top=50, query=(), task=None,
-                       conditional_patterns=()):
+                       conditional_patterns=(), ambient=()):
     """Pure reporting core; ``consistent`` tests a tuple of signed full-state facts.
 
     Each partial is {recipe, values: {property: bool}, conditions: [condition id]}.
@@ -174,6 +176,7 @@ def rank_opportunities(properties, patterns, witnessed_patterns, partials, *, st
         raise ValueError("witnessed pattern outside canonical candidates")
     row_ids = [study + ":" + pattern for pattern in patterns]
     coordinates = {p: i for i, p in enumerate(properties)}
+    background = tuple((p, True) for p in ambient if p not in coordinates)
     supports = {(p, v): 0 for p in properties for v in (False, True)}
     for index, pattern in enumerate(patterns):
         for p, bit in zip(properties, pattern):
@@ -223,7 +226,8 @@ def rank_opportunities(properties, patterns, witnessed_patterns, partials, *, st
     witness_rows = {tuple((p, bit == "1") for p, bit in zip(properties, pattern))
                     for pattern in witnessed | conditional}
     for partial in partials:
-        witness_rows.add(tuple((p, partial["values"][p]) for p in properties if p in partial["values"]))
+        if all(partial["values"].get(p) for p in ambient):
+            witness_rows.add(tuple((p, partial["values"][p]) for p in properties if p in partial["values"]))
     combinations = minimal_frontier(
         properties, [tuple(bit == "1" for bit in p) for p in patterns],
         [dict(row) for row in sorted(witness_rows)], frontier_size,
@@ -235,6 +239,8 @@ def rank_opportunities(properties, patterns, witnessed_patterns, partials, *, st
         if not mask:
             continue
         statement = {"assumptions": list(assumptions), "forbidden_combination": combo}
+        if ambient:
+            statement["ambient"] = list(ambient)
         obstruction_tasks.append({"id": _id("obstruction", statement), "kind": "obstruction",
                                   "status": "hypothetical", "statement": statement,
                                   "obstruction_clause": [_literal(p, not v) for p, v in literals],
@@ -248,8 +254,11 @@ def rank_opportunities(properties, patterns, witnessed_patterns, partials, *, st
     by_size = {}
     for partial in partials:
         values, name = partial["values"], partial["recipe"]
+        if any(values.get(p) is False for p in ambient):
+            continue
         known = tuple((p, values[p]) for p in properties if p in values)
         missing = [p for p in properties if p not in values]
+        missing.extend(p for p, _ in background if p not in values)
         if not missing:
             raise ValueError("partial recipe unexpectedly has a complete study row")
         compatible = selected & support(known)
@@ -264,7 +273,7 @@ def rank_opportunities(properties, patterns, witnessed_patterns, partials, *, st
         admitted = 0
         for index in _indices(compatible):
             pattern = patterns[index]
-            target = tuple((p, pattern[i] == "1") for p, i in coordinates.items())
+            target = tuple((p, pattern[i] == "1") for p, i in coordinates.items()) + background
             key = (base, target)
             if key not in cache:
                 cache[key] = consistent(base + target) if consistent is not None else None
@@ -272,7 +281,7 @@ def rank_opportunities(properties, patterns, witnessed_patterns, partials, *, st
             if cache[key] is False:
                 rejected += 1
                 continue
-            missing_literals = [(p, pattern[coordinates[p]] == "1") for p in missing]
+            missing_literals = [(p, v) for p, v in target if p not in values]
             statement = {"recipe": name, "assumptions": list(assumptions),
                          "all_required_facts": [_literal(p, v) for p, v in missing_literals]}
             bundle_id = _id("bundle", statement)
@@ -343,6 +352,7 @@ def rank_opportunities(properties, patterns, witnessed_patterns, partials, *, st
         item.update(missing_fact_count=size, row_ids=ids(mask), distinct_row_count=mask.bit_count())
     return {
         "study": study, "properties": properties, "assumptions": list(assumptions),
+        "ambient": list(ambient),
         "query": [_literal(p, v) for p, v in query],
         "bounds": {"frontier_size": frontier_size, "max_missing_facts": max_missing_facts, "top": top},
         "counts": {"candidate_patterns": len(patterns), "witnessed_patterns": len(witnessed),
@@ -385,21 +395,27 @@ def _conditional_coverage(directory, run_dir, run, inventory, content, lean_dir)
         study_conditional._managed(directory)
         saved = study_conditional._load(directory / 'run.json', study_conditional.FORMAT)
         props = inventory['properties']
+        ambient = inventory.get('ambient', [])
+        identity = {'study': inventory['study'], 'properties': props}
+        if ambient:
+            identity['ambient'] = ambient
         patterns = [r['pattern'] for r in inventory['rows']]
         zfc = {r['pattern'] for r in inventory['rows'] if r['verified_witnesses']}
         if run['status'] != 'checked':
             raise ValueError('conditional priority requires a checked ZFC study baseline')
         if (saved is None or saved.get('status') != 'complete'
-                or saved.get('context') != {'study': inventory['study'], 'properties': props}
+                or saved.get('context') != identity
                 or saved.get('candidate_patterns') != patterns):
             raise ValueError('conditional run must be complete with the same study and candidates')
         evidence = saved.get('zfc_evidence') or {}
         if (evidence.get('path') != str(run_dir) or evidence.get('sha256') != study_update._sha(run_dir / 'run.json')):
             raise ValueError('conditional run has a different or stale ZFC baseline')
         old_inputs = saved['inputs']
+        solutions = old_inputs.get('solutions', ())
+        catalogue = fresh_catalogue(content) if solutions else None
         current = study_update._inputs([Path(p) for p in old_inputs['files']],
             Path(old_inputs['content_root']), content if 'provided_content_sha256' in old_inputs else None,
-            Path(lean_dir).resolve())
+            Path(lean_dir).resolve(), solutions=solutions, catalogue=catalogue)
         current['conditional_runner_sha256'] = study_update._sha(Path(study_conditional.__file__))
         current['canonical_input_sha256'] = input_digest(content)
         if current != old_inputs:
@@ -408,9 +424,9 @@ def _conditional_coverage(directory, run_dir, run, inventory, content, lean_dir)
         if (not isinstance(baseline, list) or baseline != sorted(set(baseline))
                 or not zfc <= set(baseline) <= set(patterns)):
             raise ValueError('conditional replay baseline differs from the current study')
-        view = lean_only_content(content)
+        view = lean_only_content(with_solution_seeds(content, solutions, catalogue=catalogue))
         contexts = {cid: study_conditional._retained_context(directory, cid, entry,
-            view, props, patterns, set(baseline), current, Path(lean_dir).resolve())
+            view, props, patterns, set(baseline), current, Path(lean_dir).resolve(), ambient)
             for cid, entry in saved.get('contexts', {}).items()}
         for cid, entry in contexts.items():
             if entry['checked_patterns']:
@@ -450,8 +466,12 @@ def _validated_run(run_dir, *, content=None, lean_dir=LEAN_DIR):
         raise ValueError("provided content has a different root")
     if "provided_content_sha256" in inputs and content is None:
         raise ValueError("this run requires the same supplied content object")
+    original = content if content is not None else load_content(content_dir)
+    solutions = inputs.get("solutions", ())
+    catalogue = fresh_catalogue(original) if solutions else None
     current = study_update._inputs([Path(p) for p in inputs["files"]], content_dir,
-        content if "provided_content_sha256" in inputs else None, Path(lean_dir).resolve())
+        content if "provided_content_sha256" in inputs else None, Path(lean_dir).resolve(),
+        solutions=solutions, catalogue=catalogue)
     if inputs != current or run.get("input_sha256") != json_digest(current):
         raise ValueError("study run inputs are stale; run study_update before reporting")
     required = {"candidates": "candidates.json", "inventory": "inventory.json", "recipes": "recipes.json", "search": "search.json"}
@@ -465,6 +485,8 @@ def _validated_run(run_dir, *, content=None, lean_dir=LEAN_DIR):
     recipes = study_update._read(run_dir / "recipes.json")
     patterns = candidates.get("patterns")
     if (candidates.get("properties") != properties or inventory.get("properties") != properties
+            or inventory.get("ambient", []) != context.get("ambient", [])
+            or candidates.get("ambient", []) != context.get("ambient", [])
             or inventory.get("study") != context["study"] or inventory.get("assumptions") != []
             or inventory.get("input_sha256") != run["input_sha256"] or recipes.get("context") != context
             or not isinstance(patterns, list) or patterns != sorted(set(patterns))
@@ -483,10 +505,9 @@ def _validated_run(run_dir, *, content=None, lean_dir=LEAN_DIR):
             or inventory.get("verified_patterns") != len(witnessed)):
         raise ValueError("saved run counts disagree with its inventory")
     if run["status"] == "checked":
-        current_content = content if content is not None else load_content(content_dir)
-        if study_update.verify_inventory(current_content, inventory) != counts.get("checked_patterns"):
+        if study_update.verify_inventory(original, inventory, catalogue=catalogue) != counts.get("checked_patterns"):
             raise ValueError("saved checked count disagrees with recipe replay")
-    return run, inventory, recipes
+    return run, inventory, recipes, original, catalogue
 
 
 def report(run_dir, *, content=None, lean_dir=LEAN_DIR, frontier_size=3,
@@ -497,14 +518,17 @@ def report(run_dir, *, content=None, lean_dir=LEAN_DIR, frontier_size=3,
     _validate_bounds(frontier_size, max_missing_facts, top)
     run_dir = Path(run_dir).resolve()
     with _read_lock(run_dir):
-        run, inventory, recipe_data = _validated_run(run_dir, content=content, lean_dir=lean_dir)
+        run, inventory, recipe_data, original, catalogue = _validated_run(
+            run_dir, content=content, lean_dir=lean_dir)
         timings = {"validation": time.monotonic() - started}
         moment = time.monotonic()
-        original = content if content is not None else load_content(Path(run["inputs"]["content_root"]))
         if original.problems or input_digest(original) != run["canonical_input_sha256"]:
             raise ValueError("canonical content differs from the saved mathematical input")
-        view = lean_only_content(original)
+        view = lean_only_content(with_solution_seeds(original, run["inputs"].get("solutions", ()),
+                                                     catalogue=catalogue))
         props = inventory["properties"]
+        ambient = inventory.get("ambient", [])
+        required = props + [p for p in ambient if p not in props]
         conditional = (_conditional_coverage(conditional_run, run_dir, run, inventory, original, lean_dir)
                        if conditional_run else None)
         query_literals = parse_query(props, query)
@@ -521,9 +545,9 @@ def report(run_dir, *, content=None, lean_dir=LEAN_DIR, frontier_size=3,
             row = evaluate(view, expression, ())
             if row.contradictions:
                 raise ValueError(f"contradictory partial recipe: {name}")
-            values = {p: d.value for p, d in row.derivations.items() if d.status == "lean"}
-            missing = [p for p in props if p not in values]
-            if missing != incomplete[name] or not missing:
+            values = study_values(view, expression, row, required)
+            missing = [p for p in required if p not in values]
+            if missing != incomplete[name] or not missing or any(values.get(p) is False for p in ambient):
                 raise ValueError(f"partial recipe differs from saved inventory: {name}")
             partials.append({"recipe": name, "values": values,
                              "conditions": [cid for cid, status in established_conditions(view, name).items() if status == "lean"]})
@@ -533,7 +557,7 @@ def report(run_dir, *, content=None, lean_dir=LEAN_DIR, frontier_size=3,
         try:
             result = rank_opportunities(props, [r["pattern"] for r in inventory["rows"]],
                 [r["pattern"] for r in inventory["rows"] if r["verified_witnesses"]], partials,
-                study=inventory["study"], consistent=theory.consistent, frontier_size=frontier_size,
+                study=inventory["study"], ambient=ambient, consistent=theory.consistent, frontier_size=frontier_size,
                 max_missing_facts=max_missing_facts, top=top, query=query_literals, task=task,
                 conditional_patterns=conditional['checked_patterns'] if conditional else ())
             if include_auxiliary or auxiliary_properties is not None:
@@ -545,8 +569,10 @@ def report(run_dir, *, content=None, lean_dir=LEAN_DIR, frontier_size=3,
                     if unknown:
                         raise ValueError(f"unknown auxiliary properties: {unknown}")
                 selected_patterns = [rid.split(":", 1)[1] for rid in result["selected_row_ids"]]
+                background = tuple((p, True) for p in ambient)
                 result["auxiliary_constraints"] = forced_auxiliary_properties(
-                    theory.consistent, props, selected_patterns, aux_list, study=inventory["study"],
+                    lambda literals: theory.consistent(background + literals),
+                    props, selected_patterns, aux_list, study=inventory["study"],
                 )
         finally:
             theory.close()

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0792
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Retractions.op0792
+notes: >-
+  Yes. A compact Hausdorff space is weakly Eberlein compact if every real function on it
+  is in the pointwise closure of a σ-compact set of continuous functions. The same
+  conclusion holds for compact spaces that split over the Eberlein compacta. A weakly
+  Eberlein compact space splits over the Eberlein compacta by the theorem of Amir and
+  Lindenstrauss, and a compact space with this property is Eberlein compact. The second
+  step uses ranks below ω₁ along a chain of retractions and an ultrafilter argument. The
+  result was known under V = L (D. Jardón and V. V. Tkachuk, Splittability over some
+  classes of Corson compact spaces).
+points: 180

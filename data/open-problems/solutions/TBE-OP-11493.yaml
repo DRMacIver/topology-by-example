@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11493
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DoubledRemainder.op11493
+notes: >-
+  Every point x of K = βℕ ∖ ℕ is given a twin, whose neighbourhoods contain the twin and U ∖
+  {x} for a neighbourhood U of x in K, and K is open. The space has a base of compact open
+  sets. The closure of an infinite open subset of K contains infinitely many twins, which
+  form a closed discrete set, so it is not compact. Sequential limits are unique because
+  convergent sequences in K are eventually constant.
+points: 10

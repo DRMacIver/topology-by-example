@@ -1,0 +1,20 @@
+problem_id: TBE-OP-1211
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DrilledSeparators.op1211
+notes: >-
+  No, not for n = 2. There is a hereditarily indecomposable metric continuum X of covering
+  dimension two such that every map from X to the two-dimensional sphere is homotopic to a
+  constant map. X lies in a separator between the bottom and the top of the
+  three-dimensional cube. The separator is an intersection of zero-set neighbourhoods
+  which are bent more and more, so that of two subcontinua which meet one contains the
+  other, and which are changed at every step so that no bounded component of the
+  complement survives. So the complement of X in the space is connected. A map to the
+  sphere extends to a map of the space with finitely many zeros outside X, and the zeros
+  can be moved out of a ball containing X in the complement of X, so the map is homotopic
+  to a constant map.
+points: 60

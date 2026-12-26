@@ -1,0 +1,19 @@
+problem_id: TBE-OP-7899
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RigidIrreducible.op7899
+notes: >-
+  Yes. Take a set C of irrational numbers with 𝔠 points in every interval such that each
+  closed relation of the plane moves fewer than 𝔠 points of C one-to-one to other points
+  of C. Let 𝒟 be a maximal filter of subsets of C with 𝔠 points in every interval, and F a
+  suitable ultrafilter containing 𝒟 and all sets of the points of C above a given number.
+  A nonempty set U is open if it belongs to F and each x in U has a neighbourhood V in the
+  line with V ∩ D ⊆ U for some D in 𝒟. The space is T₁, and any two nonempty open sets
+  meet, so it is not Hausdorff and not sober. Connected sets with two points belong to F,
+  so the space is biconnected. Every autohomeomorphism is a homeomorphism for the topology
+  of the line, hence the identity.
+points: 10

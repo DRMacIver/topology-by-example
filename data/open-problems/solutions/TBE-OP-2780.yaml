@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2780
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FixedPoint.op2780
+notes: >-
+  The group consists of the pairs of functions a, b to the integers for which s ↦ a(s) +
+  b(s)s is a contraction of the 2-adic integers. It is a closed subgroup of a product of
+  countable discrete groups, so it is Raikov complete and ω-narrow. The fixed point is
+  locally constant and gives a partition into continuum many open sets. This is Open Problem
+  3.6.2 of Arhangel'skii and Tkachenko.
+points: 60

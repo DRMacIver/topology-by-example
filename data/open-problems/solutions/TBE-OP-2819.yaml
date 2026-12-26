@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2819
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SigmaDiscreteDim.op2819
+notes: >-
+  Let X be the union of the plane and a countable set S of isolated points, where a
+  neighbourhood of a point of the plane contains almost all members of a sequence in S that
+  converges to it. The sequences are chosen injectively against all subsets of S so that no
+  clopen set separates two half planes. The free abelian topological group on X is a
+  countable union of closed discrete subspaces, and it is not strongly zero-dimensional.
+points: 60

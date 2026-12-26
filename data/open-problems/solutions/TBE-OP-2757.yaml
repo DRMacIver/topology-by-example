@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2757
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpDenseSubspaces.op2757
+notes: >-
+  A space that is not hereditarily Lindelöf has a dense subspace that is not Lindelöf. Every
+  dense subspace of C_p(X) satisfies the countable chain condition, and a para-Lindelöf or
+  screenable regular space with this condition is Lindelöf. So if all subspaces of C_p(X)
+  are para-Lindelöf, or all are screenable, then C_p(X) is hereditarily Lindelöf. The
+  question is from V. V. Tkachuk's Cp-Theory Problem Book.
+points: 60

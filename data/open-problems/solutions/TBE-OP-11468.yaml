@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11468
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Columns.op11468
+notes: >-
+  The space consists of countably many convergent sequences with their limits, where a
+  neighbourhood of any limit contains all but finitely many of the sequences. It has a
+  base of compact open sets and is semi-Hausdorff. In the strong Choquet game the first
+  player removes one sequence at each move, so the intersection is empty.
+points: 10

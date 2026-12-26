@@ -1,0 +1,35 @@
+problem_id: TBE-OP-3177
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ExpSeparableCH.op3177
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under the Continuum Hypothesis every Tychonoff P-space of countable extent is
+      exponentially separable. For a countable family of closed sets the subfamilies are listed
+      in type ω₁, and a point is chosen in each nonempty intersection. If no countable set were
+      strongly dense, a recursion would give uncountably many further points, and an
+      accumulation point of these, which exists because the extent is countable, leads to a
+      contradiction. The question is due to V. V. Tkachuk.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ExpSeparableMA.op3177
+    forcing_declaration: TopologyByExample.Forcing.maContinuumEqAleph2ConsistentWithZFC
+    notes: >-
+      Under Martin's Axiom for ℵ₁ and 𝔠 = ℵ₂, a recursion with ladders gives a zero-dimensional
+      Hausdorff P-space on the ordinal ω₂ in which every sequence of length ω₁ has an
+      accumulation point, so that the extent is countable. It has a map onto the set of
+      functions from ℕ to ℕ from which one obtains a countable family of closed sets without a
+      countable strongly dense set. The question is due to V. V. Tkachuk.
+    points: 30

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1363
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Retractions.op1363
+notes: >-
+  Yes. A weakly Eberlein compact space splits over the Eberlein compacta by the theorem of
+  Amir and Lindenstrauss, and hence it splits over the Corson compacta. A compact
+  Hausdorff space that splits over the Corson compacta is Corson compact, by induction on
+  its density. The question is from the survey of V. V. Tkachuk in Q&A in General Topology
+  35 (2017).
+points: 60

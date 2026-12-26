@@ -1,0 +1,15 @@
+problem_id: TBE-OP-10594
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OwnedSequences.op10594
+notes: >-
+  Yes. The space has two points over each real number, limits of sequences attached to
+  ordered pairs of real numbers, and isolated points. It is totally separated and hence
+  functionally Hausdorff. The base splits into countably many locally finite families, and
+  a continuous map to a metric space cannot separate all pairs of points over the same
+  real number.
+points: 10

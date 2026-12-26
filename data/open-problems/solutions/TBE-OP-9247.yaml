@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9247
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Coarsening.op9247
+notes: >-
+  Yes. The proper closed sets are the closed sigma-compact subsets of the Hilbert space
+  l2. Two points outside such a set are joined outside it by two segments; compact subsets
+  of the coarse space are norm compact, which gives the KC square; the space is
+  irreducible without a dense point. The space is T₁ but not Hausdorff.
+points: 10

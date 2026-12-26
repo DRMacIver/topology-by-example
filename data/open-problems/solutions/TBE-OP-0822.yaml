@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0822
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeakEquivalence.op0822
+notes: >-
+  We may assume that Y is a closed subset of X and that φ is an embedding of X into Y. Let E
+  be the space of continuous functions on X that vanish on Y. The sequences in E that
+  converge uniformly to zero form a retract of C_p(Y) by continuous linear maps, because the
+  compact shells of X have pairwise disjoint copies in Y that converge to the intersection
+  of the ranges of the iterates of φ. By Dugundji's extension theorem C_p(X) is the product
+  of E and C_p(Y), and Pełczyński's decomposition method shows that C_p(X) and C_p(Y) are
+  linearly homeomorphic. The question is due to A. V. Arhangel'skii (Open Problems in
+  Topology, 1990).
+points: 180

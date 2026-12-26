@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11520
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniqueConsequences.op11520
+notes: >-
+  The space is a uniquely homogeneous metrizable space over the field of rational numbers, a
+  graph obtained by a transfinite recursion. Every homeomorphism is a translation of the
+  domain, so the homeomorphism group is abelian and has elements of infinite order. There is
+  only one orbit, so the orbits are open and finite in number. The method follows J. van
+  Mill, Trans. Amer. Math. Soc. 280 (1983), 491-498.
+points: 10

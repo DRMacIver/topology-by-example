@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2422
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DugundjiCosets.op2422
+notes: >-
+  Let a compact group H act by right translations on a compact set K with a Dugundji orbit
+  space; then K is a Dugundji compactum. This is applied to the preimage of a Dugundji
+  compactum under the quotient map by a compact normal subgroup. Continuous functions on K
+  give open metric coordinates over the orbit space, and liftings from zero-dimensional
+  compacta are extended one coordinate at a time by Zorn's lemma and Michael's selection
+  theorem for zero-dimensional spaces.
+points: 60

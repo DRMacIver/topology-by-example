@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4549
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactFibreQuotient.op4549
+notes: >-
+  A quotient map from a locally compact Hausdorff space onto a compact Hausdorff space whose
+  fibres are compact G_δ sets is hereditarily quotient, so there is no such map. If the
+  conclusion failed at a point, this point would be isolated in a closed G_δ set, and hence
+  it would have a countable neighbourhood base; this leads to a contradiction.
+points: 20

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2419
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Mobius.op2419
+notes: >-
+  The group G is the product of the plane and countably many copies of the multiplicative
+  group of the quaternions, and H is the compact group of all sequences of signs. The
+  inverse image of F in G is a copy of the set of points of an iterated function system on
+  the square, whose maps glue sixteen rectangles to a Möbius band. The inverse image has
+  covering dimension at most one, since it has maps with small fibres to unions of arcs,
+  while a Sperner count modulo two shows that F has dimension greater than one. The
+  construction is a variant of Pontryagin's compacta. The question is due to A. V.
+  Arhangel'skii.
+points: 60

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2304
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OpenImages.op2304
+notes: >-
+  The space X has one point that is not isolated. Its isolated points are the injective
+  sequences in a set of cardinality 2^𝔠, and each neighbourhood of the further point
+  contains all sequences on which a certain real function on that set is constant. There is
+  an explicit continuous open surjection from a power of the real line onto C_p(X), although
+  X is not discrete. The question is from V. V. Tkachuk's Cp-Theory Problem Book.
+points: 60

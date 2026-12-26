@@ -1,0 +1,32 @@
+problem_id: TBE-OP-11320
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallLoops.op11320_of_partition
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.SmallLoops.hypothesisConsistent
+    notes: >-
+      Suppose that the unit interval is a union of ℵ₁ disjoint nonempty closed sets and that the
+      Continuum Hypothesis fails, which is consistent with ZFC. Then the cofinite space Y of
+      cardinality ℵ₁ is contractible. Fix two points a and b of Y. The set of all pairs in Y × Y
+      with some coordinate in {a, b} is a path connected T₁ space of cardinality less than the
+      continuum, and by the Mayer-Vietoris sequence its first homology group is infinite cyclic.
+    points: 5
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallLoops.not_op11320
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under the Continuum Hypothesis an R₀ space with fewer than continuum many points is
+      countable. Its paths stay in classes of indistinguishable points, so its first homology
+      groups are trivial.
+    points: 5

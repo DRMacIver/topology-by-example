@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3320
+resolution: literature_resolution
+side: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CrispMaps.op3320
+notes: >-
+  Yes. Suppose that a k-crisp map of metric continua is not locally injective at some
+  point. By boundary bumping and a limit argument, the image of the set of such points is
+  the whole range. By the Baire category theorem, however, the map is locally injective
+  over some nonempty open set. So the map is locally injective, and hence a k-fold
+  covering map. The theorem is reported to be due to L. R. Griffus (Exactly k-to-1 maps
+  between metric continua, dissertation, Auburn, 1996), which was not consulted; the proof
+  here is independent.
+points: 60

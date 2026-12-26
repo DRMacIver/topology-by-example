@@ -1,0 +1,15 @@
+problem_id: TBE-OP-8531
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CWFixedBaire.op8531
+notes: >-
+  No such space exists: every CW-complex with the fixed-point property is a Baire space.
+  If a CW-complex is not a Baire space, then it has cells of increasing dimension that
+  lead to a path to infinity with closed tails. A partition of unity turns this path into
+  a continuous self-map without a fixed point. A nonempty Baire space is of second
+  category.
+points: 10

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11530
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactifiedNetworks.op11530
+notes: >-
+  The space is the Stone-Čech compactification of a connected separable metrizable network
+  whose homeomorphism group has two elements. For a metrizable X the points of X are exactly
+  the points of countable character in βX, so βX has the same homeomorphisms as X. A
+  countable dense subset of X and the same set with one point of the remainder added are not
+  equivalent, so βX is not countable dense homogeneous.
+points: 10

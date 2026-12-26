@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10843
+resolution: literature_resolution
+side: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DualNotPathConnected.op10843
+notes: >-
+  The space is the dual group of the discrete group of all integer sequences. It is dyadic
+  and connected because the group is torsion-free, and locally connected because every
+  finite subset lies in a finitely generated subgroup with torsion-free quotient. It is not
+  path connected, since some character does not lift to a homomorphism into the real line,
+  and hence it is not locally path connected. These are classical facts (Pontryagin,
+  Dixmier), for which an elementary proof is given.
+points: 10

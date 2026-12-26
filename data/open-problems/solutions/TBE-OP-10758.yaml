@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10758
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeHomogeneous.op10758
+notes: >-
+  Yes. In the one-point compactification A of the rational numbers all compact sets are
+  closed, but A is not Hausdorff, so the diagonal of its square is compact and not closed.
+  Build a tree of closed copies of A, called blocks: for each point a of A, every point of
+  the tree is the copy of a in exactly one block, and two blocks share at most one point.
+  With the finest topology for which all blocks are continuous images, the tree is
+  homogeneous and all its compact sets are closed. Its square contains the square of a
+  block, so it is not KC.
+points: 10

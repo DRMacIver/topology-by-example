@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2823
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ThreeSpace.op2823
+notes: >-
+  A maximal family of sets of natural numbers that are pairwise almost disjoint or
+  comparable modulo finite sets gives a compactification of the natural numbers. The
+  remainder is sequentially compact, because a sequence of paths of a tree has a convergent
+  subsequence, but the compactification is not, because the family splits all infinite sets.
+  In the free abelian topological group of the compactification the elements of sum zero
+  supported by the remainder form a closed subgroup with countable quotient, and its compact
+  subsets are images of closed subsets of finite powers of the remainder.
+points: 60

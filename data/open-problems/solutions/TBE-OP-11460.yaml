@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11460
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Columns.op11460
+notes: >-
+  The space is the disjoint union of the one-point compactification of an uncountable
+  discrete set and a countable set, with a coarser topology in which every nonempty open
+  set contains all but finitely many points of the countable set. This gives a countable
+  π-base. The neighbourhood player wins at each point by excluding the points already
+  played. The point at infinity has no countable weak base. The space is T₁ and not
+  Hausdorff.
+points: 10

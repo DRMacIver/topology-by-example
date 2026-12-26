@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0348
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Walls.op0348
+notes: >-
+  Yes. There is a compact Hausdorff space X with Ind X ≤ 2 for which Dind X ≤ 2 fails.
+  Compact towers, each made of an arc, walls over convergent sequences in the arc, and
+  isolated points of three kinds, are attached to the square along convergent sequences.
+  For a suitable cover by three open sets, the complement of any disjoint open refinement
+  contains a square or the arc and walls of a tower, and so has large inductive dimension
+  at least 2. Covers with three members suffice, so the same space answers TBE-OP-3663.
+  The proof gives no upper bound for Dind X.
+points: 180

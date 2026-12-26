@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11445
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderCocountable.op11445
+notes: >-
+  The space is the product of βℕ ∖ ℕ with the real line in the co-countable topology. A
+  continuous real function depends only on the first coordinate, so the product is an
+  F-space. It is not cozero complemented, because βℕ ∖ ℕ has a cozero set whose closure is
+  not open. Compact subsets of the second factor are finite, so compact subsets of the
+  product have empty interior.
+points: 10

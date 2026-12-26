@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2425
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LeadingTerm.op2425
+notes: >-
+  On the group of finitely supported integer sequences, a basic neighbourhood of zero
+  consists of zero and the sequences with a positive leading coefficient at an index in a
+  member of the neighbourhood filter of the sequential fan. This is a countable
+  Fréchet-Urysohn paratopological group with a base of clopen sets, and it is not an
+  α₄-space.
+points: 60

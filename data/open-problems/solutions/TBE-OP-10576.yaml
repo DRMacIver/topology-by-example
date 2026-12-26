@@ -1,0 +1,16 @@
+problem_id: TBE-OP-10576
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CoreCompactRefutations.op10576
+notes: >-
+  No such space exists; no separation axiom is assumed. In a core-compact P-space, if V is
+  way below U then some finite subset F of U has the property that every open set
+  containing F contains V. This is proved by induction along a well-order of V, with
+  limits along an ultrafilter and the P-space property for countable sets. The
+  intersection of the open sets containing F is then a compact neighbourhood inside U, so
+  the space is locally compact. Locally compact spaces are weakly locally compact.
+points: 10

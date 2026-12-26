@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4589
+resolution: literature_resolution
+side: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BlownUpComb.op4589
+notes: >-
+  No. Let Y be a comb whose teeth accumulate at one point from both sides, and let X be a
+  comb whose teeth accumulate at two different points. Shrinking the segment between these
+  points gives a monotone map of X onto Y, which is in particular semi-confluent, but X
+  contains no copy of Y. Such an example for monotone maps is due to E. P. Wright,
+  Topology Appl. 156 (2009) 663-668.
+points: 20

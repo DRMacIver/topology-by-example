@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11639
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OddCube.op11639
+notes: >-
+  The space is a closed connected manifold of dimension four, a small cover of the product
+  of two pentagons, whose rational Betti numbers are 1, 1, 1, 0, 0. If a homeomorphism had
+  no fixed point, the Lefschetz theorem for it and for its inverse would give a rational
+  number a with a² − a + 1 = 0, which does not exist. On the other hand, a map to a circle
+  followed by a quarter turn and a map back into the manifold is a self-map without fixed
+  points.
+points: 240

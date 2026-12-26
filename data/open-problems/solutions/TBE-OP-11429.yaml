@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11429
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ConeComplements.op11429
+notes: >-
+  Take a well-ordered set Y of binary sequences whose order type is the successor of the
+  continuum and whose initial parts determine at most continuum many cones. A neighbourhood
+  of y contains the points z ≤ y outside finitely many cones that do not contain y. The
+  space is hereditarily separable, by an induction on the number of branching levels of a
+  sequence, and its initial segments force a weight above the continuum. A countable set of
+  isolated points and an independent family of its subsets make it semi-Hausdorff.
+points: 10

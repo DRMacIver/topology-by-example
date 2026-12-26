@@ -1,0 +1,17 @@
+problem_id: TBE-OP-6285
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PeriodicDenseOpen.op6285
+notes: >-
+  Yes. Start with a dense Boolean subgroup of a power of the two-element group in which
+  all countable coordinate patterns occur and all homeomorphisms are periodic, remove two
+  points, and take the empty set and the dense open sets as a new topology. A function
+  with two values that is continuous on all closed nowhere dense sets is continuous, so
+  the coarser topology has the same homeomorphisms. A translation exchanges the two
+  removed points and has no fixed point. The new topology is T₁, and any two nonempty open
+  sets meet, so it is not Hausdorff.
+points: 60

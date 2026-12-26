@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11606
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TreePolishGroup.op11606
+notes: >-
+  Start with a totally disconnected Polish group that has topological generators, one for
+  each node of a tree, and an element q that clopen sets do not separate from 0. Take the
+  l^1 sum of copies of this group indexed by the finite sequences of nodes, modulo the
+  discrete subgroup that identifies each generator with the element q of the next copy. The
+  quotient is connected because clopen sets do not separate the generators from 0. Paths
+  lift to the totally disconnected sum, so they are constant.
+points: 240

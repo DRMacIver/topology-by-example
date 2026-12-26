@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11624
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CubeLine.op11624
+notes: >-
+  The example is the product of the Hilbert cube and the line, which is homogeneous by
+  Keller's theorem. If it were a topological group, integrating truncated displacements
+  against Haar measure would give a homomorphism to the reals with compact sublevel sets.
+  The fixed-point property of a slab, which is a Hilbert cube, makes this homomorphism
+  injective, which is impossible.
+points: 240

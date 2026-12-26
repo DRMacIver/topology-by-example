@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3390
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MetrizabilityDegree.op3390
+notes: >-
+  No. The example is a Tychonoff space on a tree of sequences. It has a base that is a
+  union of at most continuum many discrete families of open sets, but the open set of all
+  points beyond the empty sequence is not a union of continuum many cozero sets. So the
+  metrizability degree is smaller than the uniform weight.
+points: 60

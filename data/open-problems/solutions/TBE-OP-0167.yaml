@@ -1,0 +1,22 @@
+problem_id: TBE-OP-0167
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CosetDimension.op0167
+notes: >-
+  There is a first countable homogeneous compact Hausdorff space Y with dim Y ≤ 1 and ind Y
+  > 1. It is built from the product of the Cantor set and the circle by inserting, over each
+  point s of the Cantor set, countably many clopen copies of the whole space, each attached
+  to the circle over s by a map that collapses an arc. The collapsed arcs range over the
+  whole circle, so the boundary of every sufficiently small open neighbourhood of a point of
+  the product contains an arc, which gives ind Y > 1. The collapsing maps are uniform limits
+  of homeomorphisms, and an argument in the style of M. Brown's theorem on inverse limits of
+  near-homeomorphisms gives the homogeneity. Moreover, points of Y close to each other are
+  carried to each other by homeomorphisms close to the identity, so Y is the coset space of
+  its homeomorphism group, with the compact-open topology, by the stabilizer of a point. So
+  dim and ind can differ for an algebraically homogeneous compact space, and the three
+  dimensions need not coincide.
+points: 180

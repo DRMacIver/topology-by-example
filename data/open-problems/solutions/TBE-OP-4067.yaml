@@ -1,0 +1,34 @@
+problem_id: TBE-OP-4067
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.IsometricallyUniversal.op4067_of_gch
+    forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+    notes: >-
+      Yes, under the Generalized Continuum Hypothesis: there is an isometrically universal
+      metric space of every infinite weight, which is classical. For uncountable weights the
+      space is the completion of a tree of pseudometrics on initial segments of a well-order.
+      For countable weight it is the space of continuous functions on the Cantor set.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.IsometricallyUniversal.not_op4067
+    forcing_declaration: TopologyByExample.Forcing.CohenEvade.consistent
+    notes: >-
+      Consistently no. After adding ℵ₂ Cohen reals there is no isometrically universal metric
+      space of weight ℵ₁. In a metric space with a dense set of size ℵ₁ consider the relation
+      "the distance exceeds 3/2" on the dense set. Some graph with ℵ₁ vertices is not induced
+      by this relation, and the metric space with distance 2 for adjacent and 1 for other
+      distinct vertices does not embed isometrically. This is a metric version of Shelah's
+      theorem that there may be no universal graph with ℵ₁ vertices.
+    points: 30

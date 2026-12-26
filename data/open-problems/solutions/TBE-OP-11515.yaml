@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11515
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.JoinedGraphs.op11515
+notes: >-
+  Two uniquely homogeneous graphs, of exponents 2 and 3, are joined at a point at infinity.
+  The new point is fixed by every homeomorphism because it is the only cut point. So the
+  connected metrizable space has three orbits, and its homeomorphism group is the product of
+  those of the two graphs, an uncountable abelian group of exponent six.
+points: 10

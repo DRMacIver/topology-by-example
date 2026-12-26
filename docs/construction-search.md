@@ -129,6 +129,15 @@ partial witness leaves its row in the query batch unless another replayed recipe
 establishes every requested value. A fully covered inventory is a successful
 empty batch.
 
+An inventory's `ambient` properties must also hold for every witness. Missing
+or negative evidence leaves the corresponding requirement in the query.
+Ingredients of a construction need not satisfy it. The loader recognises
+[`solution(…)` recipes](study-update.md) in inventories and explicit seeds.
+Search checkpoints remember the proof identifiers and replay them against
+the current catalogue, even when the seed file is omitted on resume. Adding
+a new `solution(…)` recipe to an existing checkpoint changes its fingerprint,
+so the search must be restarted with `--refresh`.
+
 Seeds include every validated recipe from saved `witness_recipes`, witness
 lists and `incomplete_witnesses`. Recipes with the same study pattern can differ
 on properties useful to later constructions, so inventory loading does not

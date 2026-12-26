@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2383
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ThreeSpace.op2383
+notes: >-
+  An infinite maximal almost disjoint family gives a compactification of the natural numbers
+  that is not Fréchet-Urysohn, while the finite powers of its remainder are. In the free
+  abelian topological group of the compactification the elements of sum zero supported by
+  the remainder form a closed subgroup with countable quotient. Compact subsets of this
+  subgroup are images of closed subsets of finite powers of the remainder, hence
+  Fréchet-Urysohn.
+points: 60

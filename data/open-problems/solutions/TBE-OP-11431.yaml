@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11431
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OrderSpaces.op11431
+notes: >-
+  The space is a well-ordered set of the order type of the successor of the continuum. A
+  set is open if it contains all but countably many of the points above each of its
+  points. A dense set is unbounded, so the density exceeds the continuum. The space is
+  hereditarily Lindelöf. Countable sets are closed, so compact sets are finite and the
+  space is well-filtered. It is T₁ and not Hausdorff.
+points: 10

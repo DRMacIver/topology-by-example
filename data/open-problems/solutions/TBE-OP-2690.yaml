@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2690
+resolution: literature_resolution
+side: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CountablyCompactExtension.op2690
+notes: >-
+  The space is first countable, regular and T₁. It has isolated points (s,j), points a_n
+  whose neighbourhoods contain all pairs (s,j) with s of length n and j large, and points
+  b_x that are limits of the pairs (x|n, x(n)). In a countably compact first-countable
+  Hausdorff extension an accumulation point of the a_n would be some b_x, which is
+  impossible. The result is published: Bardyla, Nyikos and Zdomskyy, Countably compact
+  extensions and cardinal characteristics of the continuum (arXiv:2404.09004), Proposition
+  5.1, with a Mrówka space; the space here is different.
+points: 60

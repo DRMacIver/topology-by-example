@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11533
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LongRayLower.op11533
+notes: >-
+  The example is the open long ray with the topology of lower sets. Its homeomorphisms are
+  the order automorphisms, which act transitively, and each of them fixes an unbounded set
+  of points; so no homeomorphism exchanges two points. A set is dense exactly when it is
+  coinitial; one countable coinitial set has a greatest element and another has none, so the
+  space is not countable dense homogeneous.
+points: 10

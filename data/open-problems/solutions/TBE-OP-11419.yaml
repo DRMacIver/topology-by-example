@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11419
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ForwardGraph.op11419
+notes: >-
+  Take the oriented graph with vertices x, y_j and p_{n,m}, with edges from x to y_j and
+  from y_j to p_{n,m} for n < j ≤ m; an open set contains almost all outgoing edges at each
+  of its vertices. The space is weakly first countable and locally arc connected. Each
+  sequence p_{n,·} converges to x, but every set that contains almost all points of each of
+  these sequences contains a closed set with one point from each, so the property α₁ fails.
+points: 10

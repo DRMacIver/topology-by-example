@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4217
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FourDims.op4217
+notes: >-
+  Yes. There is a compact Hausdorff space with dim = 1, Dg = 2, ind = 3 and finite Ind >
+  3. It is the disjoint sum of two spaces. The first is the interval with plane grids
+  attached along convergent sequences; it has dim 1 and Dg 2. The second is obtained from
+  a compact space with ind at most 2 and large finite Ind, containing two closed sets all
+  of whose mutual partitions have large Ind, by collapsing one of the two sets to a point;
+  it has Dg 1, ind 3 and finite Ind greater than 3. Continua with prescribed dim ≤ Dg ≤
+  ind = Ind were constructed by M. G. Charalambous and J. Krzempek, Fund. Math. 209 (2010)
+  243-265.
+points: 60

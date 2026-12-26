@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3929
+resolution: consistent
+side: consistent_not
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MeasurableGroup.op3929_not_of_supercompact
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.SupercompactMeasurable.supercompactConsistent
+notes: >-
+  A supercompact cardinal gives a normal ultrafilter on a well-ordered set I. In the Boolean
+  group G with basis I the sets of vectors supported in members of the ultrafilter are a
+  base at zero; G is an extremally disconnected P-space. Its square is not a Moscow space,
+  as one sees by comparing the least elements of the supports of the two coordinates. The
+  group is due to Sipacheva (arXiv:2104.11822). The consistency is relative to that of a
+  supercompact cardinal, and the consistency of a positive answer is not treated here.
+points: 30

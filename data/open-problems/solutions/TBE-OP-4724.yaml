@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4724
+resolution: consistent
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OpenClosedWeakBases.op4724_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the Continuum Hypothesis every compact Hausdorff sequential space has a G_δ-point: a
+  lemma of Juhász gives a closed G_δ set in the closure of a countable set, and the theorem
+  of Čech and Pospíšil applies to it. If the fibres have G_δ-points, then the images of the
+  weak neighbourhoods of these points form a weak base. The question is Problem 10 of the
+  chapter of Liu and Tanaka in Open Problems in Topology II; it is not decided here in ZFC
+  alone.
+points: 10

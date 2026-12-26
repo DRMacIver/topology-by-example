@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3939
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FactorizableDim.op3939
+notes: >-
+  Every continuous real function on such a group is continuous for some coarser
+  second-countable paratopological group topology. Each of these topologies is contained in
+  another one for which every neighbourhood of the identity contains a smaller open one that
+  is clopen in the group. By the Lindelöf property, finite covers by cozero sets then have
+  disjoint refinements by clopen sets.
+points: 60

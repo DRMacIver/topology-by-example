@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3637
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LargeRank.op3637
+notes: >-
+  No. A compact Hausdorff space with ind at most m, where m ≥ 1, has trInd at most ω^m:
+  disjoint closed sets are separated by a finite union of closed sets of smaller ind, and
+  a sum formula bounds the rank of a finite closed union. So ω^m + 1 is not a value of
+  trInd for spaces with ind = m, whatever m is. This does not settle which ordinals up to
+  ω^m occur.
+points: 60

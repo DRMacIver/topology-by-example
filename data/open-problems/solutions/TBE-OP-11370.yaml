@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11370
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwoGenericPoints.op11370
+notes: >-
+  Take a discrete uncountable set with one limit point whose neighbourhoods have countable
+  complement, and add two open points that lie in every open set meeting the old space. This
+  is a separable P-space. The pseudocircle is a retract of every open neighbourhood of the
+  limit point, so no such neighbourhood is contractible.
+points: 10

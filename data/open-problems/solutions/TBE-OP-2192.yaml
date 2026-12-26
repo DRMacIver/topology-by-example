@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2192
+resolution: consistent
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BetaNatOperators.op2192_of_eq
+forcing_declaration: TopologyByExample.Forcing.pseudoIntersectionNumberEqContinuumIndependentOfZFC
+notes: >-
+  Yes, if 𝔭 = 𝔠. If 𝔭 = 𝔠, then the cardinals gr and vhs are both equal to 𝔭. The space of
+  ultrafilters on the natural numbers has weight 𝔠 and both the Grothendieck and the
+  Nikodym property, and an infinite compact space without nontrivial convergent sequences
+  has weight at least the splitting number, which is at least 𝔭. This is immediate from
+  the known bounds 𝔭 ≤ gr ≤ vhs ≤ 𝔠. It does not settle whether the two cardinals can
+  differ.
+points: 30

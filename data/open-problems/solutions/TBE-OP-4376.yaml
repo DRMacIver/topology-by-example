@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4376
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NowhereRegular.op4376
+notes: >-
+  No, for the catalogue's statement, in which ℵ₀-spaces are regular. The points of rank n
+  are the real numbers q + n√2 with q rational, and a neighbourhood of a point contains
+  only the nearby points of at least the same rank. This is a countable second-countable
+  Hausdorff space, hence a compact-covering image of a separable metric space. No nonempty
+  open set is covered by finitely many regular subspaces, so there is no point-countable
+  cs*-cover by regular ℵ₀-subspaces. The space is not regular. The survey of Lin and Zhang
+  (arXiv:1512.08686, Question 4.9(1)) defines an ℵ₀-space as a space with a countable
+  k-network and assumes only that spaces are Hausdorff. With that definition the space is
+  itself an ℵ₀-space and is not a counterexample. So the question with the survey's
+  definition, and the question for regular images, are not settled here.
+points: 60

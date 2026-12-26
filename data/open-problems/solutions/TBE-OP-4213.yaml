@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4213
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OpenMean.op4213
+notes: >-
+  Yes. The example is the infinite ternary tree with its ends, whose points are given by
+  words over ℤ/3 and heights. The mean of the points (w, s) and (w', t) is (-(w + w'),
+  min(s, t)); it is symmetric and idempotent since -(a + a) = a in ℤ/3, and it is open.
+  The question is listed by A. Illanes (Open Problems in Topology II, Ch. 32, Problem 16)
+  and credited to J. J. Charatonik, A. Illanes and S. Macías.
+points: 60

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3798
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Retractions.op3798
+notes: >-
+  Yes. A weakly Eberlein compact space is Eberlein compact (TBE-OP-0792), Hausdorff
+  continuous images of Eberlein compact spaces are Eberlein compact by a theorem of Y.
+  Benyamini, M. E. Rudin and M. Wage (Continuous images of weakly compact subsets of
+  Banach spaces, Pacific J. Math. 70 (1977)), and Eberlein compact spaces are weakly
+  Eberlein compact. The proof of the second step uses chains of retractions of the domain
+  that map fibres of the given map into fibres, and it builds a coloured family of
+  functions that are constant on the fibres.
+points: 60

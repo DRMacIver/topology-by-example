@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1175
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LargeIndAll.op1175
+notes: >-
+  Yes. For each n ≥ 5 the space is a closed subset of a space obtained by iterating one
+  construction. Each step attaches long products of the previous space to a compact
+  metrizable curve so that every partition between two fixed closed sets contains a copy
+  of the previous space. The small inductive dimension stays at most 2, and the space
+  stays a finite union of closed sets of large inductive dimension at most 1.
+points: 60

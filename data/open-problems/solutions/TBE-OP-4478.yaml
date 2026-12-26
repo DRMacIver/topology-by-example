@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4478
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RealCompactifications.op4478
+notes: >-
+  No, not always. The example is the closure of a sine curve whose ray begins at the
+  middle point of the limit bar. It is a compactification of the real line whose remainder
+  is the bar; one end remainder is the middle point of the bar and the other is the whole
+  bar. Every continuum with a homeomorphic hyperspace of subcontinua is homeomorphic to
+  this one. The question requires only the whole remainder to be nondegenerate, and the
+  example uses this: one end remainder is a single point. The example does not settle the
+  case in which both end remainders are nondegenerate, nor the question of which of these
+  compactifications have a unique hyperspace. The question is due to G. Acosta.
+points: 60

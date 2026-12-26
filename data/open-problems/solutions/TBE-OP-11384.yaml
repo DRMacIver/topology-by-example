@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11384
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallRefutations.op11384
+notes: >-
+  No such space exists. A locally compact space with a sigma-locally finite k-network is
+  first countable, because only countably many members of the network meet a compact
+  neighbourhood. No separation axiom is used.
+points: 10

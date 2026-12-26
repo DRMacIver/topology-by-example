@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10608
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RigidArrow.op10608
+notes: >-
+  Attach a dense open copy of the countable rigid tree of finite sequences to the double
+  arrow space. The result is rigid; it is normal because it is zero-dimensional and
+  σ-compact, and its closed sets are G_δ. The double arrow space is compact and not
+  metrizable, so it has no coarser metrizable topology, and neither has the larger space.
+points: 10

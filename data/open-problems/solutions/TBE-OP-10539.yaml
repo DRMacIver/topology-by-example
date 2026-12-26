@@ -1,0 +1,16 @@
+problem_id: TBE-OP-10539
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PseudocompactGroup.op10539
+notes: >-
+  A zero-dimensional Hausdorff space X is embedded by the characters of its clopen sets in a
+  power K of the two-element group, and it is closed in the subgroup G that it generates.
+  The functions from the real line to K that have a constant value in G off a countable set
+  form a pseudocompact group with a closed copy of X. This is applied to a zero-dimensional
+  space, made of isolated real numbers and limits of convergent sequences along an
+  ultrafilter, that is not countably metacompact and has an infinite closed discrete subset.
+points: 10

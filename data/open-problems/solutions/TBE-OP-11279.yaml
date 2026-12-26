@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11279
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwoTopologies.op11279
+notes: >-
+  Let j be an injection of the countable ordinals into the real line. On ω₁ + 1 call a set
+  open if it is open in the order topology and its trace on ω₁ is the preimage under j of an
+  open set of reals. The preimages of rational intervals together with the last point form a
+  countable network, and the space is compactly generated. No sequence of countable ordinals
+  converges to the last point, so the space is not sequential.
+points: 10

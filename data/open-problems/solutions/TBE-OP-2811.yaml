@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2811
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OTightness.op2811
+notes: >-
+  The space is the product of a discrete space of size ℵ₁ and the Cantor set. For pairs of
+  countable ordinals α < β, open sets in the free topological group are defined by the
+  values of two continuous homomorphisms to the real line. The identity is in the closure of
+  the union of these open sets, but not in the closure of the union of countably many of
+  them.
+points: 60

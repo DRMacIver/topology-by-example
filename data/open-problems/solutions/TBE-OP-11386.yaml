@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11386
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeakBase.op11386
+notes: >-
+  Take an uncountable well-ordered set with countable initial segments. The basic sets at a
+  point are determined by enumerations of the predecessors of each point, used
+  symmetrically, which makes the space symmetrizable. Initial segments are closed, so the
+  space is not separable, and every infinite set has an accumulation point.
+points: 10

@@ -1,0 +1,31 @@
+problem_id: TBE-OP-3428
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.PointOpenType.op3428_of_borelConjecture
+    forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+    notes: >-
+      Yes, under Borel's conjecture, which is consistent with ZFC: every Rothberger set of
+      reals is then countable, so the point-open type of an infinite set of reals is ω or ω₁,
+      a limit ordinal.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.PointOpenType.not_op3428_of_diamond
+    forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+    notes: >-
+      No, under the diamond principle: there is an infinite set of reals of point-open type ω²
+      + 1, which is not a limit ordinal. It is constructed from a tree of closed sets, with
+      points on the branches of a ladder system that guesses. With the first award, both
+      answers are consistent with ZFC.
+    points: 30

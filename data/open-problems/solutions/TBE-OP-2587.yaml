@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2587
+resolution: literature_resolution
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniversalUltrametric.op2587_of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+notes: >-
+  Under the Generalized Continuum Hypothesis there is, for every cardinal κ above the
+  continuum, an ultrametric space of weight κ that contains isometric copies of all
+  ultrametric spaces with κ points. It consists of the pseudo-ultrametrics on the bounded
+  initial segments of κ, two of them being at the distance forced by their largest common
+  part. A positive answer under a hypothesis implied by GCH is attributed to J. E. Vaughan
+  (Topology Proc. 24, 1999); the construction here is independent. Whether the answer can be
+  negative is not treated here.
+points: 30

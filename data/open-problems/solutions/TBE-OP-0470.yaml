@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0470
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProductMinimal.op0470
+notes: >-
+  There is, in ZFC, a sequence of locally compact minimal groups whose product is not
+  minimal. The groups are semidirect products of Cantor cubes and discrete quotients of a
+  free group on a set of cardinality 𝔟, and the quotients are defined with a strong
+  colouring of the pairs of elements of this set.
+points: 180

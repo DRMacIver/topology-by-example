@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2824
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PsiCompletion.op2824
+notes: >-
+  The group is the free abelian group on the space of an infinite maximal almost disjoint
+  family, with a zero-dimensional paratopological group topology in which points are G_δ
+  sets, so it is a Moscow space. It is not Dieudonné complete, because the space of the
+  family is a closed subspace that is pseudocompact and not compact. A compatible group
+  structure on the Dieudonné completion would make the group an open dense subgroup, hence
+  equal to the completion, a contradiction.
+points: 60

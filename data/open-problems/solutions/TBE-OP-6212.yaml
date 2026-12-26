@@ -1,0 +1,22 @@
+problem_id: TBE-OP-6212
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniquelyHomogeneousGraphs.op6212
+notes: >-
+  Yes. The space is the graph of the sum of a discontinuous quadratic function, whose
+  polar form is separately continuous, and an additive function obtained by a transfinite
+  recursion of length continuum; the domain is a dense subspace of a nonseparable path
+  connected vector space over the field of rational numbers. Every homeomorphism comes
+  from a translation of the domain, so the homeomorphism group is abelian. The quadratic
+  function is chosen so that the homeomorphism group is a topological group in the
+  compact-open topology. The method follows J. van Mill, Trans. Amer. Math. Soc. 280
+  (1983), 491-498. The space is not separable, so countable dense homogeneity holds only
+  vacuously: there is no countable dense set. A separable metrizable uniquely homogeneous
+  space whose homeomorphism group is abelian and torsion-free was constructed by A. V.
+  Arhangel'skii and J. van Mill (On uniquely homogeneous spaces, II, Houston J. Math. 40
+  (2014)).
+points: 120

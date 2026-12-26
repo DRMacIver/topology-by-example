@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3340
+resolution: literature_resolution
+side: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SpherePairs.op3340
+notes: >-
+  Yes. The space X is the two-sphere. Its second symmetric product is the complex
+  projective plane, which has the fixed-point property by the Lefschetz theorem, while its
+  first symmetric product is the sphere itself, on which the antipodal map has no fixed
+  point. The question is reported as answered by Higuera and Illanes (Topology Appl. 159
+  (2012)) with a continuum of this kind.
+points: 60

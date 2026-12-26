@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11282
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CoreCompactGame.op11282
+notes: >-
+  No such space exists. The second player answers with an open set way below the last
+  move. A minimal closed set meeting all moves (Zorn) carries a sequence converging to
+  each of its points, so unique sequential limits make it a single point common to all
+  moves. No separation axiom is assumed.
+points: 10

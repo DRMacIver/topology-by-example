@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4231
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.JonesFunction.op4231
+notes: >-
+  No. Let Y be the suspension of a convergent sequence, which is not T-symmetric. It is an
+  open image of a metric continuum X, the limit of a tower of double covers of Y, in which
+  every subcontinuum with interior points is all of X. So T(A) = X for every nonempty A,
+  and X is T-symmetric. The covers are given by square roots of circle-valued maps.
+points: 60

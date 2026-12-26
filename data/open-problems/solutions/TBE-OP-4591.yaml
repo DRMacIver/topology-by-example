@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4591
+resolution: literature_resolution
+side: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IntervalPairs.op4591
+notes: >-
+  Yes. The arc is an example with n = 4: its fourth symmetric product is homeomorphic to
+  the product of the arc with the space of sets of at most four points of [0,1] that
+  contain 0, by an explicit homeomorphism. That symmetric products of an arc are products
+  is known from R. M. Schori (Hyperspaces and symmetric products of topological spaces,
+  Fund. Math. 63 (1968), 77-88). This does not settle which other finite graphs have this
+  property.
+points: 20

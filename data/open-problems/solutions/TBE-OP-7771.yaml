@@ -1,0 +1,17 @@
+problem_id: TBE-OP-7771
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RefinedLine.op7771
+notes: >-
+  Yes. The space consists of countably many copies of a countably paracompact refinement
+  of the real line, whose points are coloured by natural numbers, together with one more
+  point, whose neighbourhoods contain the points of large colour in almost all copies. The
+  points of colour 0 form a closed set that no continuous function separates from this
+  point. The space is not realcompact only because realcompact spaces are completely
+  regular and this one is not. A completely regular submetrizable space with at most 2^𝔠
+  points is realcompact, so an example of that kind would have to be larger.
+points: 10

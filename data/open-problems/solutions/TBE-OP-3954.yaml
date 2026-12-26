@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3954
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ClosureGDelta.op3954
+notes: >-
+  The example is a Boolean Fréchet-Urysohn subgroup of a power of ℤ/2 whose elements have
+  countable supports. A set of elements defined by a condition on two copies of ω₁ is closed
+  and a union of G_δ sets. The elements of the group are coded, by an injective choice, so
+  that every G_δ set containing this set contains a further point, so it is not a G_δ set.
+points: 60

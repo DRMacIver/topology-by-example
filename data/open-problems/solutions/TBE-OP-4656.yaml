@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4656
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ClosedOntoFan.op4656
+notes: >-
+  There is a closed sequence-covering map from a countable first-countable Hausdorff space
+  onto the sequential fan. The domain has a σ-point-discrete sn-network, and the fan has
+  none. The domain is not regular; the statement assumes no regularity. The question is
+  Question 5.6 of the survey of Lin and Zhang (arXiv:1512.08686).
+points: 20

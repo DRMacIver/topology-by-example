@@ -16,9 +16,13 @@ sys.path.insert(0, str(ROOT / 'tools'))
 
 from study_inventory import canonical_patterns
 from study_update import _atomic, _artifact, _inputs, _locked, _matches, _read, _safe_paths, _sha, _validate_spec
+from topology_by_example.catalogue_recipes import solution_ids, substitute, with_carriers
 from topology_by_example.construct import ConstructionSearch, _defer_sigint, fingerprint
 from topology_by_example.construction_knowledge import lean_only_content
-from topology_by_example.construction_queries import _load_study_inventory, load_recipe_file, parse_recipe
+from topology_by_example.construction_queries import (
+    _load_study_inventory, fresh_catalogue, load_recipe_file, parse_recipe,
+    requested_solutions, study_values, with_solution_seeds,
+)
 from topology_by_example.content import (
     CONTENT_DIR, Row, _asserted_facts, axiom_closure, consistency_covered,
     established_conditions, evaluate, expr_str, literal_consistency_cited,
@@ -118,12 +122,18 @@ def recorded_contexts(content):
 def verify_witnesses(content, inventory, expected):
     """Re-evaluate the claimed signed combinations in their exact axiom context."""
     from topology_by_example.sparse_studies import recipe_pattern, word
+    ids = {pid for pattern in expected for name in inventory['witnesses'][pattern]
+           for pid in solution_ids(name)}
+    if ids:
+        carriers = with_carriers(content, fresh_catalogue(content), ids)
     for pattern in expected:
         names = inventory['witnesses'][pattern]
         if not names:
             raise ValueError(f'no witness for {pattern}')
         for name in names:
-            value, _ = recipe_pattern(content, inventory['properties'], name, tuple(inventory['assumptions']))
+            view, recipe = (carriers, substitute(content, name)) if solution_ids(name) else (content, name)
+            value, _ = recipe_pattern(view, inventory['properties'], recipe, tuple(inventory['assumptions']),
+                                      ambient=inventory.get('ambient', ()))
             if value != word(pattern):
                 raise ValueError(f'wrong pattern for {name} under {inventory["assumptions"]}')
     return {'status': 'checked', 'inventory_sha256': json_digest(inventory)}
@@ -138,7 +148,8 @@ def _recipe_requests(content, properties, recipe_paths, inventory_path, assumpti
 
     canonical_origin = 'canonical-space:' + input_digest(content)
     for sid in sorted(content.spaces):
-        add(sid, canonical_origin)
+        if not solution_ids(sid):  # carriers of proved statements keep the origin that asked for them
+            add(sid, canonical_origin)
     if inventory_path:
         loaded = _load_study_inventory(content, inventory_path, assume=assumptions)
         if loaded.properties != tuple(properties):
@@ -161,21 +172,27 @@ def _recipe_requests(content, properties, recipe_paths, inventory_path, assumpti
     for recipe, origins in requests.items():
         try:
             validate_recipe(content, parse_recipe(recipe), assumptions)
-        except ConditionalRecipe as exc:
+        except ValueError as exc:
+            if not isinstance(exc, ConditionalRecipe) and not solution_ids(recipe):
+                raise
             skipped.append({'recipe': recipe, 'reason': str(exc)})
             continue
         valid[recipe] = origins
     return valid, skipped
 
 
-def _patterns(content, properties, requests, assumptions, candidates):
+def _patterns(content, properties, requests, assumptions, candidates, ambient=()):
     witnesses, partial = {}, {}
+    required = [*properties, *(p for p in ambient if p not in properties)]
     for recipe in sorted(requests):
-        row = evaluate(content, parse_recipe(recipe), assumptions)
+        expression = parse_recipe(recipe)
+        row = evaluate(content, expression, assumptions)
         if row.contradictions:
             raise ValueError(f'contradictory recipe in context {assumptions}: {recipe}')
-        values = {p: d.value for p, d in row.derivations.items() if d.status == 'lean'}
-        missing = [p for p in properties if p not in values]
+        values = study_values(content, expression, row, required, assumptions)
+        if any(values.get(p) is False for p in ambient):
+            continue
+        missing = [p for p in required if p not in values]
         if missing:
             partial[recipe] = missing
             continue
@@ -222,8 +239,8 @@ def _prime_rows(search, baseline):
 
     New guarded rules conservatively disable this optimization. Existing family
     facts, conditions, case identities and transitive named dependencies all
-    participate; unknown coordinates are preserved. Proof export still cold
-    reconstructs in its own content view with explicit axiom binders.
+    participate; unknown coordinates are preserved. Verification still replays
+    each recipe in its own content view.
     """
     started = time.monotonic()
     result = {'eligible_rows': 0, 'primed_rows': 0, 'changed_named_spaces': [], 'status': 'disabled'}
@@ -348,7 +365,7 @@ def _advance_priority(search, requests, jobs, state, *, max_evaluations, max_sta
     return {'stopped': stopped, 'evaluations': used, 'seconds': time.monotonic() - started}
 
 
-def _cached_context(directory, run, context, properties, candidates, baseline):
+def _cached_context(directory, run, context, properties, candidates, baseline, ambient=()):
     """Bind reusable counts to the exact generated queries, never a status label."""
     required = {'search': 'search.json', 'recipes': 'recipes.json', 'inventory': 'inventory.json'}
     artifacts = run.get('artifacts', {})
@@ -361,6 +378,7 @@ def _cached_context(directory, run, context, properties, candidates, baseline):
             or recipes.get('assumptions') != context['assumptions']
             or inventory.get('assumptions') != context['assumptions']
             or inventory.get('properties') != properties
+            or tuple(inventory.get('ambient', ())) != tuple(ambient)
             or recipes.get('input_sha256') != run['input_sha256']
             or inventory.get('input_sha256') != run['input_sha256']):
         raise ValueError('mixed cached context or recipe provenance')
@@ -382,11 +400,12 @@ def _context_key(inputs, context, candidates, baseline):
                         'candidates': candidates, 'baseline': sorted(baseline)})
 
 
-def _retained_context(output, cid, previous, content, properties, candidates, baseline, inputs, lean_dir):
+def _retained_context(output, cid, previous, content, properties, candidates, baseline, inputs,
+                      lean_dir, ambient=()):
     """Expose unselected history and count only independently current evidence.
 
-    This path never expands, renders or invokes Lean. It validates the same exact
-    proof artifacts as the read-only ZFC baseline validator. Old or damaged
+    This path never expands, renders or invokes Lean. It validates the same recipe
+    evidence as the read-only ZFC baseline validator. Old or damaged
     records remain visible with no current checked-row credit.
     """
     entry = dict(previous, selected=False, status='historical', evidence_state='stale',
@@ -419,7 +438,7 @@ def _retained_context(output, cid, previous, content, properties, candidates, ba
                 'replayed', 'checked', 'no-additional-witnesses'}:
             entry['reason'] = 'context has no completed current checkpoint'
             return entry
-        _cached_context(directory, saved, current_context, properties, candidates, baseline)
+        _cached_context(directory, saved, current_context, properties, candidates, baseline, ambient)
         entry.update(status='replayed' if saved['discovered_patterns'] else 'no-additional-witnesses',
             recorded_status=saved['status'], evidence_state='current-unchecked',
             assumptions=current_context['assumptions'], closure=current_context['closure'],
@@ -441,7 +460,7 @@ def _retained_context(output, cid, previous, content, properties, candidates, ba
 
 def _context_run(content, properties, candidates, baseline, context, directory, inputs,
                  recipe_paths, inventory_path, *, search_steps, max_evaluations, max_states,
-                 seconds, verify, lean_dir, progress, baseline_rows=None):
+                 seconds, verify, lean_dir, progress, baseline_rows=None, ambient=()):
     directory.mkdir(parents=True, exist_ok=True)
     _managed(directory)
     previous = _load(directory / 'run.json', CONTEXT_FORMAT)
@@ -474,7 +493,7 @@ def _context_run(content, properties, candidates, baseline, context, directory, 
         unchanged = (previous and previous.get('input_sha256') == key and previous.get('phase') == 'complete'
                      and previous.get('status') in {'replayed', 'checked', 'no-additional-witnesses'})
         if unchanged:
-            _cached_context(directory, previous, context, properties, candidates, baseline)
+            _cached_context(directory, previous, context, properties, candidates, baseline, ambient)
         if unchanged and search_steps == 0:
             run = dict(previous, status='replayed', checked_patterns=[], reused=True)
             run['verification'] = {'status': 'not-requested'}
@@ -524,7 +543,9 @@ def _context_run(content, properties, candidates, baseline, context, directory, 
         for recipe in requests:
             search.add_seed(recipe)
         run['timings']['seed_admission'] = time.monotonic() - phase_started
-        queries = [tuple(zip(properties, (b == '1' for b in row))) for row in candidates if row not in baseline]
+        background = tuple((p, True) for p in ambient if p not in properties)
+        queries = [background + tuple(zip(properties, (b == '1' for b in row)))
+                   for row in candidates if row not in baseline]
         before = search.evaluations + (priority['evaluations'] if priority is not None else 0)
         stopped = 'not-requested'
         run['phase'] = 'searching'
@@ -561,13 +582,13 @@ def _context_run(content, properties, candidates, baseline, context, directory, 
         run['phase'] = 'materializing'
         checkpoint()
         phase_started = time.monotonic()
-        witnesses, partial = _patterns(search.content, properties, requests, assumptions, candidates)
+        witnesses, partial = _patterns(search.content, properties, requests, assumptions, candidates, ambient)
         extra = sorted(set(witnesses) - baseline)
         refuted = []
         for index, pattern in enumerate(candidates):
             if pattern in baseline:
                 continue
-            assignment = tuple(zip(properties, (b == '1' for b in pattern)))
+            assignment = background + tuple(zip(properties, (b == '1' for b in pattern)))
             refutation = search.refutations.refute(assignment)
             if refutation:
                 if pattern in witnesses:
@@ -578,6 +599,7 @@ def _context_run(content, properties, candidates, baseline, context, directory, 
         provenance = {'assumptions': list(assumptions), 'input_sha256': key,
             'recipes': [{'recipe': r, 'origins': sorted(o)} for r, o in sorted(requests.items())], 'skipped': skipped}
         inventory = {'properties': properties, 'assumptions': list(assumptions), 'input_sha256': key,
+            'ambient': list(ambient),
             'witnesses': witnesses, 'additional_patterns': extra, 'incomplete_witnesses': partial,
             'refutations': refuted, 'evidence': 'canonical replay only; verification results are in run.json'}
         _atomic(directory / 'recipes.json', provenance)
@@ -661,48 +683,65 @@ def update(spec_path, output_dir, *, assumptions=None, inventory_path=None, reci
         raise ValueError('conditional output must be separate from the ZFC run')
     _managed(output)
     identity = {'study': spec['id'], 'properties': properties}
+    ambient = spec.get('ambient', [])
+    if ambient:
+        identity['ambient'] = ambient
     with _locked(output):
         previous = _load(output / 'run.json', FORMAT)
         if previous is None and any(p.name != '.lock' for p in output.iterdir()):
             raise ValueError('refusing to overwrite unmanaged conditional output')
         if previous and previous.get('context') != identity:
             raise ValueError('study or ordered properties changed; use a separate output directory')
-        inputs = _inputs(input_paths, content_dir, content, lean_dir)
-        inputs['conditional_runner_sha256'] = _sha(Path(__file__))
-        inputs['canonical_input_sha256'] = input_digest(original)
-        candidates = [''.join('1' if b else '0' for b in row) for row in canonical_patterns(view, properties, limit)]
-        requests, _ = _recipe_requests(view, properties, recipe_paths, inventory_path, ())
-        baseline, _ = _patterns(view, properties, requests, (), candidates)
+        candidates = [''.join('1' if b else '0' for b in row)
+                      for row in canonical_patterns(view, properties, limit, ambient=ambient)]
+        seeds = [r for path in recipe_paths for r in load_recipe_file(path)]
+        seeds.extend(r.recipe for study in view.slices.values() if study.sparse
+                     for r in study.sparse.conditional_recipes)
+        solutions = set(requested_solutions(seeds, inventory_path))
+        if previous:
+            solutions.update(previous['inputs'].get('solutions', ()))
         checked_zfc = set()
         zfc_evidence = None
         if zfc_run:
             from study_opportunities import _read_lock, _validated_run
             with _read_lock(zfc_run):
-                saved, inv, provenance = _validated_run(zfc_run, content=content, lean_dir=lean_dir)
-                if saved['context']['study'] != spec['id'] or saved['context']['properties'] != properties:
+                saved, inv, provenance, _, _ = _validated_run(zfc_run, content=original, lean_dir=lean_dir)
+                if any(saved['context'].get(k) != v for k, v in identity.items()) or (
+                        saved['context'].get('ambient', []) != ambient):
                     raise ValueError('ZFC run has a different study context')
                 if [r['pattern'] for r in inv['rows']] != candidates:
                     raise ValueError('ZFC run candidate projection differs')
-                for entry in provenance['recipes']:
-                    requests.setdefault(entry['recipe'], set()).update(entry['origins'])
-                baseline, _ = _patterns(view, properties, requests, (), candidates)
+                solutions.update(saved['inputs'].get('solutions', ()))
                 if saved['status'] == 'checked':
                     checked_zfc = {r['pattern'] for r in inv['rows'] if r['verified_witnesses']}
                 zfc_evidence = {'path': str(zfc_run), 'sha256': _sha(zfc_run / 'run.json'),
                                 'status': saved['status'], 'checked_patterns': sorted(checked_zfc)}
+        catalogue = fresh_catalogue(original) if solutions else None
+        inputs = _inputs(input_paths, content_dir, content, lean_dir,
+                         solutions=sorted(solutions), catalogue=catalogue)
+        inputs['conditional_runner_sha256'] = _sha(Path(__file__))
+        inputs['canonical_input_sha256'] = input_digest(original)
+        if solutions:
+            original = with_solution_seeds(original, sorted(solutions), catalogue=catalogue)
+            view = lean_only_content(original)
+        requests, _ = _recipe_requests(view, properties, recipe_paths, inventory_path, ())
+        if zfc_run:
+            for entry in provenance['recipes']:
+                requests.setdefault(entry['recipe'], set()).update(entry['origins'])
             # Replay the same richer recipe set in every conditional context.
             inventory_path = zfc_run / 'inventory.json' if inventory_path is None else inventory_path
             # Multiple input inventories are combined as recipe seeds, preserving origin.
             seed_path = output / 'zfc-recipes.txt'
             _atomic(seed_path, '\n'.join(sorted(requests)) + '\n')
             recipe_paths.append(seed_path)
+        baseline, _ = _patterns(view, properties, requests, (), candidates, ambient)
         baseline_rows = _baseline_rows(view, requests)
         selected = {_context_id(context) for context in contexts}
         retained = {}
         if previous:
             for cid, item in previous.get('contexts', {}).items():
                 retained[cid] = _retained_context(output, cid, item, view, properties,
-                    candidates, set(baseline), inputs, lean_dir)
+                    candidates, set(baseline), inputs, lean_dir, ambient)
                 retained[cid]['selected'] = cid in selected
                 retained[cid]['pending'] = cid in selected
             for sources in previous.get('context_sources', []):
@@ -763,7 +802,8 @@ def update(spec_path, output_dir, *, assumptions=None, inventory_path=None, reci
                 result = _context_run(original, properties, candidates, set(baseline), context,
                     output / cid, inputs, recipe_paths, inventory_path, search_steps=search_steps,
                     max_evaluations=max_evaluations, max_states=max_states, seconds=seconds,
-                    verify=verify, lean_dir=lean_dir, progress=progress, baseline_rows=baseline_rows)
+                    verify=verify, lean_dir=lean_dir, progress=progress, baseline_rows=baseline_rows,
+                    ambient=ambient)
                 run['contexts'][cid] = {'path': cid + '/run.json', 'sha256': _sha(output / cid / 'run.json'),
                     'assumptions': context['assumptions'], 'closure': context['closure'],
                     'status': result['status'], 'selected': True, 'pending': False,

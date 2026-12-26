@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11077
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UltrafilterChain.op11077
+notes: >-
+  Well-order the nonprincipal ultrafilters on the natural numbers and take the shortest
+  initial segment J for which some infinite set A has every infinite subset in a member of
+  J. The space is A (isolated) together with J, where neighbourhoods of j contain all i
+  below j and large subsets of A for each of them. The example is T0, not T1.
+points: 20

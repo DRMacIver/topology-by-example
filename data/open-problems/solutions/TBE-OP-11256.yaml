@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11256
+resolution: literature_resolution
+side: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DoubleCompactness.op11256
+notes: >-
+  The answer is negative. Let X be a convergent sequence with its limit and Y the disjoint
+  sum of X and an infinite countable discrete space; X is compact and Y is not. C_p(X) and
+  C_p(Y) are metrizable and each contains a closed copy of the product of ℕ with the
+  other, so Dugundji's extension theorem and the decomposition method show that
+  C_p(C_p(X)) and C_p(C_p(Y)) are homeomorphic. The negative answer also follows from the
+  theorem of Dobrowolski, Gul'ko and Mogilski (Topology Appl. 34 (1990) 153-160), which is
+  not used in the proof.
+points: 120

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4377
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RelatedSequences.op4377
+notes: >-
+  Two points of the set of all sequences of natural numbers are related if one of them has
+  the value 0 at the first place where they differ, and the neighbourhoods of a point
+  consist of related points. The space is zero-dimensional, first countable and Hausdorff,
+  and it is a quotient π-image of a locally separable metric space. A Baire category
+  argument excludes a pseudo-sequence-covering π-map from any metric space. This is
+  Question 4.11 of the survey of Lin and Zhang (arXiv:1512.08686).
+points: 60

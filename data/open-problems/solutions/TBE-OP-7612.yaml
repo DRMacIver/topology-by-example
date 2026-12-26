@@ -1,0 +1,37 @@
+problem_id: TBE-OP-7612
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CHLine.op7612_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Yes, under the Continuum Hypothesis. Juhász, Kunen and Rudin (Two more hereditarily
+      separable non-Lindelöf spaces, Canad. J. Math. 28 (1976), 998-1005) constructed a
+      hereditarily separable realcompact Dowker space under this axiom, and a normal space
+      that is not countably paracompact is not countably metacompact either. The proof here
+      uses a variant of their refinement of the topology of the real line. The points are
+      coloured by the natural numbers so that every colour sees all smaller colours, which
+      makes the space not countably metacompact. It is completely regular and submetrizable
+      and has 𝔠 points, hence it is realcompact.
+    points: 15
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.NoSSpaces.op7612_not
+    forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+    notes: >-
+      No such space exists under the Proper Forcing Axiom. Realcompact spaces are regular. By
+      a theorem of Todorčević, under this axiom every regular space of countable spread is
+      hereditarily Lindelöf, and a regular Lindelöf space is countably paracompact, hence
+      countably metacompact. The consistency of the axiom is relative to a supercompact
+      cardinal.
+    points: 15

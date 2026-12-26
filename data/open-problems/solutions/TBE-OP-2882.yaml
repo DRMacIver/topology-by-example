@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2882
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PointRemainder.op2882
+notes: >-
+  No, for the statement as formulated here, which does not require manifolds to be
+  metrizable. The example is a nonmetrizable surface, a twisted long plane, on which every
+  continuous real function is constant outside a compact set. So it has no Hausdorff
+  two-point compactification, and its Stone-Čech remainder is a single point. A continuum
+  is required here to have more than one point, so the remainder is not an aposyndetic
+  continuum; if one-point continua were allowed, this example would not refute the
+  statement. For metrizable manifolds, which the source probably means, the example does
+  not settle the question.
+points: 60

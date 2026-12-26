@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4622
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniformClosures.op4622
+notes: >-
+  No. Take a maximal disjoint family of countable sets whose star lies in the clopen set;
+  if one new point p appears in the closure then the family is uncountable, and splitting
+  each member into two infinite halves gives a second new point.
+points: 20

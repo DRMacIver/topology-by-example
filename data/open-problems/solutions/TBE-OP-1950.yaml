@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1950
+resolution: consistent
+side: consistent_not
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.QSetAction.op1950_of_ma
+forcing_declaration: TopologyByExample.Forcing.maContinuumEqAleph2ConsistentWithZFC
+notes: >-
+  Under Martin's axiom for ℵ₁ dense sets there is an uncountable Q-set A. A subgroup of a
+  power of a countable discrete group, hence an ω-narrow group, acts on a closed subset X of
+  the product of a convergent sequence and the Cantor cube with exponent A. The orbit space
+  is the convergent sequence, but X is not a continuous image of a Cantor cube. The question
+  is Open Problem 10.3.3 of Arhangel'skii and Tkachenko; the consistency of a positive
+  answer is not treated here.
+points: 30

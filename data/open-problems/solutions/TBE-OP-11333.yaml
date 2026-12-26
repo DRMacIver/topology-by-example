@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11333
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PuncturedCones.op11333
+notes: >-
+  Give the integer-valued functions on ω₁ the topology in which a basic set consists of all
+  functions that agree with a given one below a countable ordinal, multiply by the
+  rationals, and remove the origin. The space is strongly locally homogeneous, and its
+  covering dimension is at most one. The countable closed set of points with vanishing first
+  coordinate cannot be separated from the closed set of points with vanishing second
+  coordinate, so the space is not pseudonormal.
+points: 10

@@ -1,0 +1,22 @@
+problem_id: TBE-OP-8523
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LimitPoints.op8523
+notes: >-
+  Yes. Let D be a Bernstein-type set of 𝔠 real numbers. For each sequence in D with
+  uncountable closure and each natural number n choose a point with label n outside D in
+  the closure, different points for different pairs, and an injective sequence of terms
+  that converges to it. Let Y consist of the points of D, which are isolated, and the
+  chosen points, whose neighbourhoods contain the terms of their sequence along a fixed
+  free ultrafilter. Y is Tychonoff, extremally disconnected and realcompact, its topology
+  is finer than that of the line, and its compact sets are finite. It is not countably
+  metacompact: the closed sets of the chosen points with label at least n decrease to the
+  empty set, but open sets containing them cannot. Take one copy of the complete Erdős
+  space with its connecting point p for each point of Y and join the copies at p. This
+  space is realcompact, p is a dispersion point, and it contains Y as a closed subspace.
+  So it is not countably metacompact.
+points: 10

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2306
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PerfectSquare.op2306
+notes: >-
+  The space X is the disjoint sum of a discrete space and a countable space Y that is not
+  discrete. As Y is countable, C_p(Y) is homeomorphic to a closed subspace of a power of the
+  real line. There is a perfect map of ℝ × ℝ × ℝ to the plane whose restriction to ℝ × ℝ ×
+  {0} is already onto, and a power of this map gives a perfect map of C_p(X) onto a power of
+  the real line. The question is from V. V. Tkachuk's Cp-Theory Problem Book.
+points: 60

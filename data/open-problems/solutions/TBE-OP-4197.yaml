@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4197
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MixingSquare.op4197
+notes: >-
+  Yes. Let X be the suspension of a rank-one subshift, a variant of Chacon's, whose
+  product with its inverse is transitive; X is an indecomposable metric continuum (and
+  hereditarily unicoherent). The pairs of points of X whose phases have a sum in a given
+  arc of the circle form a continuum. Two complementary arcs give two subcontinua which
+  cover the second symmetric product of X and whose intersection is not connected.
+points: 60
