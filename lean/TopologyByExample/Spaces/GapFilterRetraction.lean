@@ -11,8 +11,9 @@ public import TopologyByExample.Theorems.ClosedRetracts
 /-!
 # Dense proper retracts in the countable-deletion spaces of filter members
 
-Adding one integer continuously retracts onto a coordinate open set. These
-open sets are dense, and their intersection is the unique full support.
+Adding zero to each filter member gives a continuous retraction onto a coordinate
+open set. The coordinate open sets are dense, and the full set of integers is the
+only point in all of them.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

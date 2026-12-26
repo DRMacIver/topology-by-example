@@ -15,6 +15,9 @@ Lift countable Borel ω-covers to ordinary covers on larger powers.
 Single choices among finite initial unions give a finite selection in
 each original cover. Tail intersections give the converse.
 
+The passage from powers to finite ω-selections is Theorem 20 of Scheepers and
+Tsaban, *The combinatorics of Borel covers*.
+
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
 -/
