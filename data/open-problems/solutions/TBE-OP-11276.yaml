@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11276
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_op11276
+points: 10
+notes: >-
+  A σ-locally finite network in a countably paracompact space yields submetacompactness.
+  For each point the closures of its successive finite network intersections eventually
+  admit a finite subcover from any given open cover. Use those finite lists to label
+  refinements that have finite order at each point for a suitable pair of levels.
