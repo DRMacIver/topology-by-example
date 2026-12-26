@@ -2696,6 +2696,14 @@ collects their published statements. `OrderTopologyIllustrations.lean`
 supplies convex components, connected-order necessary conditions and
 punctured-order disconnection, reusing the existing order theory.
 
+### Intervals with ultrafilter endpoints
+
+* `Spaces.UltrafilterIntervals` augments the real line by two copies of the
+  free ultrafilters at each point. `UltrafilterIntervalRegions` restricts
+  the construction to [open sets](../content/families/ultrafilter-intervals/index.md).
+  `UltrafilterIntervalExamples` compares intervals and disconnected sets,
+  keeping a basis of compact open sets and unique sequential limits.
+
 ### Hausdorff paths and arcs
 
 `Theorems/HausdorffPathImage.lean` proves compactness and metrizability of path

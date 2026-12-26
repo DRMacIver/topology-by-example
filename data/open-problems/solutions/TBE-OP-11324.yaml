@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11324
+resolution: proved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ultrafilterInterval11324
+points: 10
+notes: >-
+  Use the line with left and right free-ultrafilter fibres over each
+  coordinate. Overlapping bands give compact open neighbourhoods, and
+  restriction to one residue class of bands forces sequences converging
+  to an ultrafilter point to be eventually constant there. The region
+  over the open unit interval inherits both the compact open basis and
+  unique sequential limits, and contains a copy of the interval itself.
