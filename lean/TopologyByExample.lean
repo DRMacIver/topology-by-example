@@ -5751,10 +5751,9 @@ public import TopologyByExample.Theorems.TriageBatch4Theorems
 public import TopologyByExample.Theorems.TriageBatch7Theorems
 public import TopologyByExample.Theorems.TripleCW
 public import TopologyByExample.Theorems.TrivialStabilizers
-public import TopologyByExample.Theorems.TsabanSelection.BorelCardinals
 public import TopologyByExample.Theorems.TsabanSelection.BorelCounterexample
-public import TopologyByExample.Theorems.TsabanSelection.BorelImages
-public import TopologyByExample.Theorems.TsabanSelection.BorelReductions
+public import TopologyByExample.Theorems.TsabanSelection.CriticalTable
+public import TopologyByExample.Theorems.TsabanSelection.Equivalences
 public import TopologyByExample.Theorems.TsabanSelection.DirectMenger
 public import TopologyByExample.Theorems.TsabanSelection.GammaExamples
 public import TopologyByExample.Theorems.TsabanSelection.Hulls
