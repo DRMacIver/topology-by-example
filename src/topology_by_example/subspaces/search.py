@@ -17,7 +17,7 @@ from ..content import expr_str
 from ..construction_queries import parse_recipe
 from ..pair_coverage import constructions
 from ..recipe_validation import validate_unconditional_recipe
-from .examples import universal
+from .examples import product_slices, universal
 from .theory import applies, embeddings, qualifiers
 
 RECIPES = REPO_ROOT / 'notes/subspaces/query-recipes.tsv'
@@ -129,17 +129,26 @@ def load_recipes(stream):
         yield Recipe(r['ambient'], r['subspace'], goals)
 
 
-def structural_embedding(x, y, kb, source_facts=None):
+def _arguments(term):
+    return tuple(expr_str(a).replace(' ', '') for a in term[1]) if isinstance(term, tuple) else ()
+
+
+def structural_embedding(x, y, kb, source_facts=None, *, operands=None):
     """Recover one embedding, never taking the union of two sets of qualifiers."""
     ambient, subspace = parse_recipe(x), parse_recipe(y)
     if ambient == subspace:
         return 'identity', ('~proper',)
     if isinstance(ambient, tuple):
         op, args = ambient
+        names = _arguments(ambient)
         for rule in embeddings(kb['operator_relations']):
-            if (rule['operator'] == op and applies(rule, (), {})
+            if (rule['operator'] == op and applies(rule, names, operands or {})
                     and args[rule['arg_index']] == subspace):
                 return rule['id'], tuple(qualifiers(rule))
+        if op == 'product' and operands is not None:
+            for inc in product_slices(x, names, operands):
+                if inc.subspace == y:
+                    return inc.reference, tuple(inc.signs.split())
     for rule in embeddings(kb['concrete_relations']):
         if rule['target'] == x and rule['source'] == y and applies(rule, (), {}):
             return rule['id'], tuple(qualifiers(rule))
@@ -154,11 +163,17 @@ def replay_recipes(content, ordinary, profiles, kb, recipes):
     """Re-evaluate the expressions on the ordinary theory, before the inclusion step."""
     recipes = tuple(recipes)
     operands = {v for r in recipes for v in (r.ambient, r.subspace)}
+    # The other summand or factor can determine existence or the image signs.
+    # Check its own profile, even when it appears nowhere else in the report.
+    for r in recipes:
+        if r.ambient != r.subspace:
+            operands.update(_arguments(parse_recipe(r.ambient)))
     for op in sorted(operands):
         validate_unconditional_recipe(content, parse_recipe(op))
     rows = constructions(content, ordinary, profiles, operands)
     for r in recipes:
-        name, signs = structural_embedding(r.ambient, r.subspace, kb, rows[r.subspace])
+        name, signs = structural_embedding(r.ambient, r.subspace, kb, rows[r.subspace],
+                                           operands=rows)
         for pair in r.goals:
             for signed, key in zip(pair, (r.ambient, r.subspace), strict=True):
                 fact = signed.removeprefix('~')[2:], not signed.startswith('~')

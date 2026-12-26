@@ -221,6 +221,31 @@ def test_recipe_replay_checks_both_operands_and_goals(monkeypatch):
             list(search.replay_recipes(None, None, {**facts, k: set()}, kb, [recipe]))
 
 
+def test_guarded_replay_uses_the_other_operand(monkeypatch):
+    monkeypatch.setattr(search, 'validate_unconditional_recipe', lambda *_: None)
+    monkeypatch.setattr(search, 'constructions', lambda _, __, profiles, keys: {
+        k: profiles[k] for k in keys})
+    kb = {'concrete_relations': [], 'universal_relations': [], 'operator_relations': [
+        dict(id='proper-right', relation='embeds', operator='sum', arg_index=1,
+             embed_guard={'nonempty': 0}, embed_quals={'proper': True})]}
+    nonempty = ('empty-space-property', False)
+    for ambient, rule, qualifiers in [
+        ('sum(z,a)', 'proper-right', ('proper',)),
+        ('product(z,a)', 'slice/isolated', ('closed', 'open')),
+    ]:
+        facts = {'a': {('p', True), nonempty}, ambient: {('q', True)}}
+        r = search.Recipe(ambient, 'a', (('X.q', 'Y.p'),))
+
+        def replay(z):
+            return list(search.replay_recipes(None, None, {**facts, 'z': z}, kb, [r]))
+
+        for z in (set(), {('empty-space-property', True)}):
+            with pytest.raises(ValueError, match='unconditional'):
+                replay(z)
+        result, = replay({nonempty, ('t1', True), ('has-isolated-point', True)})
+        assert result[1:3] == (rule, qualifiers)
+
+
 def test_binary_block_count_against_enumeration():
     rng = random.Random(395)
     for n in range(9):

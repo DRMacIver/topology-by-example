@@ -41,7 +41,8 @@ def representatives(profiles, required=()):
             yield key
 
 
-def _products(x, args, profiles):
+def product_slices(x, args, profiles):
+    """Fix a point of the other factor, recording only signs of that slice."""
     for y, z in (args, args[::-1]):
         if y not in profiles or z not in profiles or NONEMPTY not in profiles[z]:
             continue
@@ -75,7 +76,7 @@ def structural(content, profiles, kb):
         else:
             continue
         if op == 'product':
-            yield from _products(x, args, profiles)
+            yield from product_slices(x, args, profiles)
         for rule in operators[op]:
             index = rule['arg_index']
             y = args[index]
