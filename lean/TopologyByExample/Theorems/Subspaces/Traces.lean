@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.SeparationMore
 
@@ -23,6 +24,20 @@ public section
 open Set Topology TopologicalSpace
 
 namespace TopologyByExample.Subspaces
+
+open Cardinals
+
+universe u
+
+/-- The trace of a dense set gives the same upper bound on density in an open subspace. -/
+theorem density_open {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] {f : Y → X}
+    (hf : IsOpenEmbedding f) : density Y ≤ density X := by
+  rw [density_le_iff (aleph0_le_density X)]
+  obtain ⟨D, hd, hc⟩ := exists_dense_mk_le_density X
+  let g : ↥(f ⁻¹' D) → D := fun y ↦ ⟨f y, y.property⟩
+  have hi : Function.Injective g :=
+    fun _ _ he ↦ Subtype.ext (hf.injective (congrArg Subtype.val he))
+  exact ⟨_, hd.preimage hf.isOpenMap, (Cardinal.mk_le_of_injective hi).trans hc⟩
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : Y → X}
 

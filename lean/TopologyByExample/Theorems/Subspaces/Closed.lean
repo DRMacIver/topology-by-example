@@ -21,6 +21,14 @@ open Set Topology
 
 namespace TopologyByExample.Subspaces
 
+/-- In a closed subspace the ambient closure of a countable set is still in the image. -/
+public theorem omegaBounded {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : Y → X}
+    (hf : IsClosedEmbedding f) (h : ∀ s : Set X, s.Countable → IsCompact (closure s)) :
+    ∀ s : Set Y, s.Countable → IsCompact (closure s) := by
+  intro s hs
+  rw [hf.isEmbedding.closure_eq_preimage_closure_image]
+  exact hf.isInducing.isCompact_preimage hf.isClosed_range (h _ (hs.image f))
+
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : Y → X}
 
 /-- In a closed subspace of an ultraconnected space, any two point closures still meet. -/

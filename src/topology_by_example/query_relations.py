@@ -178,6 +178,15 @@ def _restriction_transfers():
     ):
         yield _embedding(p, p, base + "Subspaces.LocallyClosed", ns + name + " hf hlocally_closed",
                          image="locally-closed")
+    for p, name in (("core-compact", "coreCompact"), ("coherent", "coherent"),
+                    ("d-space", "dSpace"), ("well-filtered", "wellFiltered")):
+        yield _embedding(p, p, base + "Subspaces.Saturation", ns + name + " hf hlocally_closed",
+                         image="locally-closed")
+    yield _embedding("omega-bounded", "omega-bounded", base + "Subspaces.Closed",
+                     ns + "omegaBounded hf hp", image="closed")
+    for p, name in (("dim-at-most-one", "dimAtMostOneSpace"), ("finite-dimensional", "finiteDimensionalSpace")):
+        yield _embedding(p, p, base + "PolishSpacesBrouwerDim",
+                         f"TopologyByExample.PolishSpaces.{name}_of_isClosedEmbedding hf", image="closed")
 
     for p, module, method in (
         ("countably-compact", "Compactness", "countablyCompactSpace"),
@@ -214,6 +223,9 @@ def _restriction_transfers():
         ("semiregular", base + "SeparationVariants", "TopologyByExample.SemiregularSpace.of_isOpenEmbedding hf"),
         ("extremally-disconnected", base + "Disconnectedness",
          "TopologyByExample.ExtremallyDisconnected.of_isOpenEmbedding hf"),
+        ("locally-injectively-path-connected", base + "TinyBundle028",
+         "TopologyByExample.locallyInjectivelyPathConnectedSpace_of_isOpenEmbedding hf"),
+        ("density-at-most-c", base + "Subspaces.Traces", "(" + ns + "density_open hf).trans hp"),
     ):
         yield _embedding(p, p, module, term, image="open")
     for p, term in (
@@ -256,6 +268,18 @@ def _restriction_transfers():
         ("f-space", "fSpace"),
     ):
         yield _embedding(p, p, base + "Subspaces.Clopen", ns + name + " hf_o hf", image="closed open")
+    for p, name in (("lc", "lc"), ("lc-one", "lcOne")):
+        yield _embedding(p, p, base + "Subspaces.Neighbourhoods", ns + name + " hf hp", image="open")
+    for p, term in (
+        ("weakly-locally-contractible", "weakLocalContractible hf_o hf hp"),
+        ("weakly-locally-simply-connected", "weakLocalSimple hf_o hf hp"),
+        ("semilocally-contractible", "semiContractible hf_o hf hp"),
+        ("semilocally-simply-connected", "semiSimple hf_o hf hp"),
+        ("open-components", "openComponents hf_o hf hp"),
+        ("open-path-components", "openPathComponents hf_o hf hp"),
+        ("closed-retracts", "closedRetracts hf_o hf"),
+    ):
+        yield _embedding(p, p, base + "Subspaces.Neighbourhoods", ns + term, image="closed open")
 
     selection = base + "Subspaces.Selection"
     games = "TopologyByExample.CoverGames."

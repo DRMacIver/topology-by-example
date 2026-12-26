@@ -3635,9 +3635,10 @@ dense connected rigid open subspace of the complement.
   `Symmetric` and `PiBases` treat covering properties, metrizability and π-character.
   `Closed`, `CompactTests`, `LocallyClosed`, `Refinements`, `Selection` and `Separation` give
   restriction theorems for compact generation, weak bases, open covers and separation.
-  `Charts`, `Open` and `Traces` treat open and dense subspaces, including chart restrictions,
+  `Charts`, `Neighbourhoods`, `Open` and `Traces` treat subspaces, including chart restrictions,
   local homotopy conditions, the strong Choquet game and regular open sets.
   `Clopen` uses retractions for pseudocompactness, quasicomponents and zero sets.
+  `Saturation` treats specialisation, coherence and well-filteredness for locally closed images.
   `Biconnected`, `Cuts`, `Dispersion` and `LocalOrder` treat connectedness, domain theory and
   homotopy. `CWDimension` concerns weak infinite dimension. `OrdinalCozero` and `OrdinalOrder`
   treat cozero complements and compatible orders on subspaces of ordinals.
