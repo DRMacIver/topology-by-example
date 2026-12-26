@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0637
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 180
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RosenthalRepresentations.op0637
+notes: >-
+  The Polish semidirect product of real continuous functions on
+  Cantor space by its homeomorphism group has no faithful isometric
+  Rosenthal representation. Rearranging finite clopen partitions and
+  testing all sign patterns forces every constant translation to act
+  trivially. Thus TBE-OP-0836 is also negative by the equivalence.
+  In fact every such representation of the Hilbert cube group is
+  trivial.
