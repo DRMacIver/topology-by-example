@@ -118,11 +118,6 @@ theorem push_dom : j ∈ dom (push j p e) := mem_dom.mpr ⟨_, push_pair⟩
 theorem push_apply (hp : C.Valid j p) (hj : j ∈ C.κ) (he : e ∈ entries V wide) :
     apply (push j p e) j = e := apply_eq_of_mem (hp.push hj he).fn push_pair
 
-/-- The guide value at the final coordinate. -/
-theorem push_guide {A : ZFSet.{u}} (hn : n ∈ A) :
-    ZFSet.pair j n ∈ guide (push j p (ZFSet.pair n ξ)) A :=
-  pair_mem_guide.mpr ⟨hn, ξ, push_pair⟩
-
 end Plan
 
 end TopologyByExample.Forcing.CaptureIteration

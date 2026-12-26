@@ -263,12 +263,6 @@ theorem TowerIn.real_dom (ht : TowerIn N t) (k : ℕ) : Real N (t k).1 := by
   have : Real N {n | n ∈ (t k).1} := STerm.real (by adef [h1])
   exact this
 
-theorem TowerIn.real_val (ht : TowerIn N t) (k : ℕ) : Real N (t k).2 := by
-  have h1 {a b : (ℕ → ZFSet.{u}) → ℕ} :=
-    rel_real (P := fun k n ↦ n ∈ (t k).2) ht.val (a := a) (b := b)
-  have : Real N {n | n ∈ (t k).2} := STerm.real (by adef [h1])
-  exact this
-
 theorem real_inter {A B : Set ℕ} (hA : Real N A) (hB : Real N B) : Real N (A ∩ B) :=
   STerm.real (.inter (.const hA) (.const hB))
 

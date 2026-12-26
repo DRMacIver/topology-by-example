@@ -66,13 +66,6 @@ theorem LocalTo.exists_iff (h : LocalTo N N' Φ) (hN : N ⊆ N') (ha : FilterMil
   ⟨fun ⟨g, hg, h1⟩ ↦ ⟨g, hN hg, h.extend a g ha hg h1⟩, fun h1 ↦
     let ⟨g, hg, h2⟩ := h.exists_mem a ha h1; ⟨g, hg, h2.mono hN Subset.rfl⟩⟩
 
-/-- **Reflection of "not induced on `a`"**, in the form used by `ReflectsTo.exists_killing`. -/
-theorem LocalTo.not_induced (h : LocalTo N N' Φ) (hN : N ⊆ N') (ha : FilterMiller.Real N a)
-    (hn : ¬ ∃ g, FilterMiller.Real N' g ∧ InducedOn N' Φ a g) :
-    ¬ ∃ g : ℕ → Set ℕ, FilterMiller.Real N {p : ℕ × ℕ | p.2 ∈ g p.1} ∧ (∀ i, (g i).Finite) ∧
-      ∀ Δ, FilterMiller.Real N Δ → Δ ⊆ a → addMap g Δ =* Φ Δ :=
-  fun ⟨_, h1, h2, h3⟩ ↦ hn ((h.exists_iff hN ha).mp ⟨_, h1, h2, h3⟩)
-
 section Definability
 
 variable [TransitiveModel N]

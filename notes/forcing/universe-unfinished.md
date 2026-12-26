@@ -134,10 +134,11 @@ Hechler reals, [axioms-7](universe-principles/axioms-7.md)).
 
 ### Trivial automorphisms with a Q-set
 
-*By towers, for cell 8.* The iteration in
-[`AutomorphismModels/TowerBook`](../../lean/TopologyByExample/Forcing/AutomorphismModels/TowerBook)
-has, for each lifted automorphism which is not induced, a closed stage whose iterand is the poset of its tower
-(`IsTowerBook.exists_tower_stage`). Unfilled towers stay unfilled (`splitsStages`). It remains to do the following.
+*By towers, for cell 8.* There is an iteration which has, for each lifted automorphism which is not induced, a closed
+stage whose iterand is the poset of its tower (`IsTowerBook.exists_tower_stage`), and unfilled towers stay unfilled in
+it (`splitsStages`). These two steps were proved in Lean and then removed from the library, since the argument was not
+finished. The files are in the history of the repository, at commit `b44d3cecc`, in the directories `TowerBook` and
+`Splitting` of `lean/TopologyByExample/OpenProblems/Resolved/AutomorphismModels`. It remains to do the following.
 
 1. The cardinal characteristics, the chain condition, the size of the continuum and the $Q$-set for this
    bookkeeping. The library lemmas on `Book` use only `Returns`, which `exists_nice_towerBook` provides, but the
