@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomBorel.RandomHits
+import TopologyByExample.Forcing.Boolean.Joint.Names
 import TopologyByExample.Forcing.FiniteNorm.Decide
 import TopologyByExample.Forcing.SouslinExtension.Basic
 import all TopologyByExample.Forcing.Constructible.Axioms
@@ -52,7 +53,7 @@ theorem exists_ae_of_pureDelta0 (hG : IsGeneric (randomPoset M.carrier κ hκ h�
           (pointFilter (randomPoset M.carrier κ hκ hω).P x) ∧
         φ (envCons (genericSet (randomPoset M.carrier κ hκ hω)
           (pointFilter (randomPoset M.carrier κ hκ hω).P x)) fun i ↦ l.getD i ∅) := by
-  obtain ⟨p, hp, hf⟩ := exists_forces_delta0 hG hφ l hl h
+  obtain ⟨p, hp, hf⟩ := hφ.exists_condition hG hl h
   refine ⟨p, hp, ?_⟩
   filter_upwards [ae_generic hκ hω] with x hx hxp
   exact ⟨hx, hf _ hx ⟨hG.subset hp, hxp⟩⟩

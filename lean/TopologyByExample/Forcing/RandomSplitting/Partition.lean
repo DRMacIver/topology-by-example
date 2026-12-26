@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomSplitting.Scheme
 public import TopologyByExample.Forcing.RandomSouslin.QSet
+import TopologyByExample.Forcing.Boolean.Joint.Names
 import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.Iteration.FiniteSupport
 import all TopologyByExample.Forcing.RandomSouslin.QSet
@@ -104,8 +105,8 @@ theorem MeasureRep.not_closedPartitionIn_of_avoiding {M : CTM.{u}} {P : ForcingP
       exact ⟨h2, fun y hy ↦ h3 y (hsub hy), fun y hy ↦ h4 y (hsub hy), h5⟩
     exact hY'.congr fun i hi t ht ↦ (hYE _ (ZFSet.pair_mem_prod.mpr ⟨hi, ht⟩)).trans
       (hrow G hG.subset hi ht).symm
-  obtain ⟨p₀, hp₀, hforce⟩ := exists_forces_delta0 hG pureDelta0_spreadOn
-    [aleph1In M.carrier, rndBinSeqs, cantorRealsIn M.carrier, ZFSet.omega, spikes, Z, E]
+  obtain ⟨p₀, hp₀, hforce⟩ := pureDelta0_spreadOn.exists_condition hG
+    (l := [aleph1In M.carrier, rndBinSeqs, cantorRealsIn M.carrier, ZFSet.omega, spikes, Z, E])
     (by simp [hW, hB, hC, omega_mem (M := M.carrier), hL, hZ, hE]) (spreadOn_iff.mpr hS)
   exact m.not_forces_isSpread hA hE (fun p q z ↦ hmono p q z) (hG.subset hp₀)
     (fun s hs N hN ↦ exists_spike hs hN) fun G' hG' hp ↦
