@@ -3,7 +3,6 @@
 import argparse
 from collections import Counter
 from datetime import date
-from itertools import combinations, product
 from pathlib import Path
 import sys
 
@@ -11,9 +10,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from topology_by_example.content import chain_resolvent, load_content
+from topology_by_example.content import load_content
+from topology_by_example.monograph_atlas import checked_atlas
 from topology_by_example.monograph_bib import cited_entries
-from topology_by_example.sparse_studies import recipe_pattern
 from topology_by_example.yaml_load import safe_load_yaml
 
 LOCAL = "ABCDEFGHIJKL"
@@ -56,67 +55,15 @@ ARROWS = {
     "A": "BCE", "B": "DG", "C": "DF", "D": "HJ", "E": "FG", "F": "HL",
     "G": "HL", "J": "IL", "K": "J", "M": "RS", "O": "T", "NQR": "S",
 }
-CHAINS = {
-    "O": ("first-countable-implies-frechet-urysohn", "frechet-urysohn-implies-sequential"),
-    "NQR": (
+PROOFS = {
+    ("O", "T"): ("first-countable-implies-frechet-urysohn", "frechet-urysohn-implies-sequential"),
+    ("NQR", "S"): (
         "separable-implies-countable-chain-condition",
         "paracompact-countable-chain-condition-implies-lindelof",
         "lindelof-weakly-locally-compact-implies-sigma-compact",
         "locally-compact-implies-weakly-locally-compact",
     ),
 }
-
-
-def check_laws(content):
-    """Identify each printed restriction and each use of conjunction with a catalogue law."""
-    def theorem(tid):
-        t = content.theorems[tid]
-        if t.status != "lean" or t.axioms or t.conditions:
-            raise ValueError(f"Expected an unconditional law: {tid}")
-        return t
-
-    for p in KEY.values():
-        t = theorem("sum-" + p)
-        if (t.operator, t.rule, t.rule_property) != ("sum", "iff-all", p):
-            raise ValueError(f"Disjoint sums must take conjunction for {p}")
-    for lhs, rhs in ARROWS.items():
-        for y in rhs:
-            if lhs in CHAINS:
-                for tid in CHAINS[lhs]:
-                    theorem(tid)
-                forbidden = chain_resolvent(content, CHAINS[lhs])
-            else:
-                forbidden = theorem(f"{KEY[lhs]}-implies-{KEY[y]}").forbidden()
-            if set(forbidden) != {(KEY[x], True) for x in lhs} | {(KEY[y], False)}:
-                raise ValueError(f"Wrong implication for {lhs} -> {y}")
-
-
-def subsets(values):
-    for n in range(len(values) + 1):
-        yield from combinations(values, n)
-
-
-def atlas(letters, examples):
-    """Generate both bounds independently, representing a profile by the properties it fails."""
-    rules = [(set(lhs), y) for lhs, rhs in ARROWS.items() for y in rhs if y in letters]
-    allowed = {frozenset(f) for f in subsets(letters)
-               if all(y not in f or not xs.isdisjoint(f) for xs, y in rules)}
-    generators = {k: f for k, f in examples.items() if k[0] in letters}
-    for x in letters:
-        minimal = {f for f in allowed if x in f and not any(x in g and g < f for g in allowed)}
-        actual = {f for k, f in generators.items() if k[0] == x}
-        if actual != minimal:
-            raise ValueError(f"Wrong maximal examples omitting {x}: {actual} vs {minimal}")
-
-    # Enumerate by increasing length. Taking disjoint sums unions the failures.
-    shortest = {}
-    for indices in subsets(generators):
-        failures = frozenset().union(*(generators[k] for k in indices))
-        shortest.setdefault(failures, indices)
-    if shortest.keys() != allowed:
-        raise ValueError(f"The sums and the implications disagree on {letters}")
-    return {"".join("0" if x in f else "1" for x in letters): indices
-            for f, indices in shortest.items()}
 
 
 def label(index):
@@ -154,20 +101,12 @@ def build_all():
     meta = safe_load_yaml((HERE / "monograph.yaml").read_text())
     content = load_content()
     study = content.slices[meta["slice"]]
-    if tuple(KEY.values()) != tuple(study.properties) or study.ambient:
-        raise ValueError("Update the key for this study")
-    check_laws(content)
-    failures = {}
-    for k, (recipe, _) in EXAMPLES.items():
-        mask, _ = recipe_pattern(content, study.properties, recipe)
-        failures[k] = frozenset(x for i, x in enumerate(KEY) if not mask & (1 << i))
-    local, other = atlas(LOCAL, failures), atlas(OTHER, failures)
-    pairs = {a + b for a, b in product(local, other)}
-    manifest = study.sparse.manifest
-    if len(local) != 56 or len(other) != 114 or pairs != set(manifest["candidate_patterns"]):
-        raise ValueError("The 22 implications must give exactly the projected candidates")
-    if pairs != {w["pattern"] for w in manifest["witnesses"]}:
-        raise ValueError("The study must witness every pair unconditionally")
+    failures, local, other = checked_atlas(
+        content, study, KEY, len(LOCAL), ARROWS, PROOFS, EXAMPLES
+    )
+    if len(local) != 56 or len(other) != 114:
+        raise ValueError("Update the counts in the text")
+    size = len(local) * len(other)
 
     lengths = Counter(max(1, len(a) + len(b)) for a in local.values() for b in other.values())
     if max(lengths) != 9 or lengths[9] != 12:
@@ -181,8 +120,8 @@ def build_all():
         "MonographVersion": meta["version"],
         "MonographDate": stamp.strftime("%d %B %Y"),
         "MonographYear": stamp.year,
-        "TotalProfiles": f"{len(pairs):,}",
-        "Impossible": f"{2 ** len(KEY) - len(pairs):,}",
+        "TotalProfiles": f"{size:,}",
+        "Impossible": f"{2 ** len(KEY) - size:,}",
     }
     outputs = {
         "meta.tex": "".join(rf"\newcommand{{\{k}}}{{{v}}}" + "\n" for k, v in macros.items()),
