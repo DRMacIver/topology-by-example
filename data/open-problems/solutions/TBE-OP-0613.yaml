@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0613
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.tbeOp0613
+points: 180
+notes: >-
+  The compact-covering projection over a Bernstein base has compact
+  fibers but no closed restriction onto the base. This disproves the
+  unrestricted catalogue claim in ZFC. No definability of the domain
+  or base is asserted.

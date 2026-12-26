@@ -20661,8 +20661,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 17, Question 1.1(b) (?392), p. 273",
-      "axioms_or_forcing_note": "Sensitive to descriptive set-theoretic axioms: Debs and Saint Raymond (1996) established independence for Borel domains (affirmative under analytic determinacy, counterexamples in L); ZFC status for general separable metrizable spaces with compact fibers remains delicate.",
-      "status_notes": "Open in general / independent for Borel classes (Debs-Saint Raymond 1996). Affirmative when X is Polish or Y is countable. Literature check 2026-12-09: reported resolved (yes, in ZFC) by W. Just and H. Wicke, Some conditions under which tri-quotient or compact-covering maps are inductively perfect, Topology Appl. 55 (1994), 289-305, DOI 10.1016/0166-8641(94)90043-4, Theorem 2.4; caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here. The notes conflict (reported in issue #46): the axioms note reports independence for Borel domains with counterexamples in L, which would rule out a ZFC proof of this statement if those counterexamples have compact fibres, while the literature check reports a ZFC positive answer by Just and Wicke. Neither paper has been checked here.",
+      "axioms_or_forcing_note": "ZFC for the stated unrestricted question. Additional definability assumptions lead to different problems.",
+      "status_notes": "No. Restricting an explicit projection to a Bernstein base gives compact fibers and compact lifts of compact sets but no closed surjective restriction. This refutes the unrestricted statement. A secondary report of an affirmative result attributed to Just and Wicke cannot apply as stated here. Their exact hypotheses were not checked. The construction gives no answer with a prescribed Borel domain.",
       "rank": 613,
       "id": "TBE-OP-0613"
     },
@@ -78655,8 +78655,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 17, Remark 1.3 (?392), p. 273",
-      "axioms_or_forcing_note": "Concrete planar test case of Michael's Question 1.1(b), sensitive to determinacy and constructibility axioms.",
-      "status_notes": "Open in ZFC as a concrete planar formulation of Michael's Question 1.1(b).",
+      "axioms_or_forcing_note": "ZFC. The target does not impose Borel hypotheses.",
+      "status_notes": "No. A projection onto a Bernstein subspace of the interval has compact fibers and lifts every compact subset to a compact set, yet no restriction is closed and onto. The same example answers TBE-OP-0613.",
       "rank": 2665,
       "id": "TBE-OP-2665"
     },
