@@ -708,6 +708,10 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 countable pseudocharacter are countable. It follows that every path in the space is constant.
 `Theorems/PseudoradialCompact.lean` proves that every σ-compact pseudoradial space is
 compactly coherent.
+`Theorems/CompactNoSequences.lean` and `Theorems/SmallCompactTests.lean` give
+three conditions under which every infinite compact subspace contains an
+injective convergent sequence. They apply to spaces of cardinality ℵ₁, spaces
+with a Gδ diagonal, and k₁-Hausdorff spaces with Gδ points.
 
 The [ranked triples](../notes/triple-priorities/investigation.md) also use
 `Theorems/PseudoradialGDelta.lean`, `Theorems/CompactTestsR1.lean` and
