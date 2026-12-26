@@ -116,4 +116,26 @@ public theorem coarse_contact (r : Rich G c D) : @Contact X (coarse G c) D := by
     closure_mono ht (star r fun g hg ↦
       congrArg Prod.fst (he g (Finset.mem_union_right _ hg)))⟩
 
+/-- Contact can be witnessed outside the fixed set of any nonidentity element.
+Two unequal marker colours force movement without changing the first colours. -/
+public theorem coarse_moved (r : Rich G c D) (g : G) (hg : g ≠ 1) :
+    @Contact X (coarse G c) {x | g • x ≠ x} := by
+  classical
+  rintro U V hu hv ⟨x, hx⟩ ⟨y, hy⟩ hfin
+  obtain ⟨s, hs⟩ := coarse_open.mp hu x hx
+  obtain ⟨t, ht⟩ := coarse_open.mp hv y hy
+  let f (a : G) : Color := (2, if a = 1 then 0 else 1)
+  obtain ⟨z, _, hz, he⟩ := r (insert g (insert 1 (s ∪ t))) f _ hfin
+  let := coarse G c
+  apply hz
+  have h (a : G) (ha : a ∈ s ∪ t) : (c (a • z)).1 = 2 :=
+    congrArg Prod.fst (he a (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem ha)))
+  refine ⟨?_, closure_mono hs (star r fun a ha ↦ h a (Finset.mem_union_left _ ha)),
+    closure_mono ht (star r fun a ha ↦ h a (Finset.mem_union_right _ ha))⟩
+  intro e
+  have h1 := he 1 (Finset.mem_insert_of_mem (Finset.mem_insert_self _ _))
+  have h2 := he g (Finset.mem_insert_self _ _)
+  rw [e, ← one_smul G z, h1] at h2
+  simp [f, hg] at h2
+
 end TopologyByExample.OpenProblems.Resolved.ContactRigid

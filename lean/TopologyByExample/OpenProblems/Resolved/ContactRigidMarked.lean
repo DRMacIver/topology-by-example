@@ -26,7 +26,7 @@ namespace TopologyByExample.OpenProblems.Resolved.ContactRigid
 
 variable {X G : Type} [Group G] [MulAction G X]
 
-private theorem discrete_test [TopologicalSpace X] {K U : Set X} (hk : IsCompact K)
+public theorem discrete_test [TopologicalSpace X] {K U : Set X} (hk : IsCompact K)
     (hu : IsOpen U) (hs : K ⊆ U)
     (detect : ∀ f : X ≃ₜ X, MapsTo f K U → ∀ x, f x = x) :
     CompactOpenHomeoGroup X := by
