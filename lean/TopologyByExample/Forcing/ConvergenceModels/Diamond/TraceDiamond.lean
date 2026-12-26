@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.Diamond.TraceSplit
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.MeasuredModel.Elementary
+import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.RandomGuess.TablesInModel
 import TopologyByExample.Forcing.DiamondModels.Flip

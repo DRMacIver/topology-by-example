@@ -7,16 +7,14 @@ module
 
 public import TopologyByExample.Forcing.MeasuredModel.Reflect
 public import TopologyByExample.Forcing.PointKept.Cover
-import TopologyByExample.Forcing.MeasuredModel.Elementary
+import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.MeasuredModel.Family
-import TopologyByExample.Forcing.MeasuredModel.Largest
 import TopologyByExample.Forcing.MeasuredModel.Param
 import TopologyByExample.Forcing.PartitionForcing.Avoid
 import TopologyByExample.Forcing.RandomGuess.Coordinate
 import TopologyByExample.Forcing.RandomGuess.Mix
 import TopologyByExample.Forcing.RandomGuess.Translate
 import TopologyByExample.Forcing.NoNewReals.NameChain
-import TopologyByExample.Forcing.RandomGuess.TotallyProper
 import TopologyByExample.Forcing.LaverHitting.Successor
 
 /-!

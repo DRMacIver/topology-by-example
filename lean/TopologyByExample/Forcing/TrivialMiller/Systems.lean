@@ -11,7 +11,7 @@ import TopologyByExample.Forcing.RandomGuess.Fatou
 import TopologyByExample.Forcing.RandomGuess.MergeTests
 import TopologyByExample.Forcing.RandomGuess.MillerStep
 import TopologyByExample.Forcing.RandomGuess.SystemCodes
-import TopologyByExample.Forcing.RandomGuess.TotallyProperParam
+import TopologyByExample.Forcing.TestSystems.TotallyProper
 import TopologyByExample.Forcing.SilverModels.DecisiveStep
 import TopologyByExample.Forcing.TestSystems.Supply
 
@@ -139,7 +139,7 @@ theorem pointSteps_finitelyDecisive (hm : ∀ T ∈ pointSystems V U, T.Merges O
 theorem pointSteps_totallyProper {N : CTM.{u}} {Q : ForcingPoset N.carrier}
     (hQ : TotallyProper N.carrier Q) : PointSteps V U O J N Q := by
   intro hVN T hT z hz
-  refine oneStep_of_powersets hQ (isIn_of_subset (isIn_points h hT) hVN) fun θ K hK hzK _ ↦ ?_
+  refine oneStepR_of_powersets hQ (isIn_of_subset (isIn_points h hT) hVN) fun θ K hK hzK _ ↦ ?_
   obtain ⟨-, h1, h2⟩ := hz θ K hK hzK
   obtain ⟨δ, hδ, rfl⟩ := hT
   exact ⟨h1, h2⟩
@@ -201,7 +201,7 @@ theorem exists_family {M : CTM.{u}} (h : IsGround M.carrier ι r U) (hO : O ∈ 
         (mem_powersetIn hR).mpr ⟨hi.hit, hs⟩, (hFc _ _ _).mpr ⟨_, ⟨k, hδ, rfl⟩, rfl, rfl, rfl⟩⟩
   · obtain ⟨-, -, -, -, h1, h2⟩ := hzg θ N hN hzN
     exact ⟨_, ⟨_, hN.height_mem, rfl⟩, ⟨h1.A, h1.W, h1.B, h1.U, h1.X⟩,
-      goodR_singleton.mpr (good_univ h2)⟩
+      good_univ h2⟩
 
 /-- **Some point of the ground model stays random over suitable submodels.** In a countable support
 iteration whose iterands are proper and have the one-step property, each element of the extension

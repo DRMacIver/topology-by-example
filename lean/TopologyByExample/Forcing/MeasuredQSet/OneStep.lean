@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Limit
-import TopologyByExample.Forcing.MeasuredModel.Largest
+import TopologyByExample.Forcing.RandomGuess.Names
 import TopologyByExample.Forcing.RandomGuess.Merge
 
 /-!
@@ -76,7 +76,7 @@ theorem exists_keepsAtR (h : Setting D V.carrier T Y H θ N l) (hfix : ∀ i, D.
     · obtain ⟨_, _, -, h⟩ := ht.dense u hu.mem_left _ (zfNat_mem_omega 0)
       exact (ZFSet.notMem_empty _ (ht.small h)).elim
   refine ⟨q, hsP.trans (hsr.trans (hi.below j)), hq, fun G hG hqG ↦
-    ⟨MeasuredModel.goodR_of_goodAt' h.model.model hpow hPN hTN hT hRN hg.trace hq hgood hG hqG,
+    ⟨goodR_of_goodAt h.model.model hpow hPN hTN hT hRN hg.trace hq hgood hG hqG,
       fun e he m hmn p hpG a ha ↦ ?_⟩⟩
   obtain ⟨t, -, htp, htq⟩ := hG.directed hpG hqG
   rcases Nat.lt_or_ge m j with hmj | hmj

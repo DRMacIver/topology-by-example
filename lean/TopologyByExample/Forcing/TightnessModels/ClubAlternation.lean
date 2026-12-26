@@ -15,7 +15,7 @@ import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.SilverModels.FreeStages
 import TopologyByExample.Forcing.SuppliedRates.Base
 import TopologyByExample.Forcing.SuppliedRates.Splitting
-import TopologyByExample.Forcing.SuppliedRates.TotallyProper
+import TopologyByExample.Forcing.TestSystems.TotallyProper
 import TopologyByExample.Forcing.MeasuredModel.Rows
 import TopologyByExample.Forcing.SuppliedRates.Large
 import TopologyByExample.Forcing.MeasuredModel.Param

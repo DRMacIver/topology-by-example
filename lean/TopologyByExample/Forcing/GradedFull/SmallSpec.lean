@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.JointProfiles.QSets
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.ProperModels.TreeIterand
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
-import TopologyByExample.Forcing.RandomGuess.TotallyProper
+import TopologyByExample.Forcing.TestSystems.TotallyProper
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!

@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.AutomorphismModels.Silver.Names
 public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 public import TopologyByExample.Forcing.AutomorphismModels.LocallyInduced
 import TopologyByExample.Forcing.TrivialGluing.Tail
-import TopologyByExample.Forcing.MeasuredModel.Elementary
+import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.PPoint.LimitMaster
 import TopologyByExample.Forcing.Unpredictable.Relation
 

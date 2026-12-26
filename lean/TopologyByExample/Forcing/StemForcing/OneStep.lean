@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.Rates
+public import TopologyByExample.Forcing.TestSystems.Basic
 public import TopologyByExample.Forcing.StemForcing.Construct
 import TopologyByExample.Forcing.StemForcing.Listing
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -14,7 +14,7 @@ import TopologyByExample.Forcing.RandomGuess.Names
 import TopologyByExample.Forcing.RandomGuess.TablesInModel
 import TopologyByExample.Forcing.RandomGuess.Translate
 import TopologyByExample.Forcing.MeasuredModel.Ground
-import TopologyByExample.Forcing.MeasuredModel.Largest
+import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.RandomGuess.Thread
 
 /-!
@@ -173,7 +173,7 @@ theorem oneStepR_stemmed (hS : Stemmed ℙ St) {st : ZFSet.{u}}
       exact ht.not_bad hS hDM hRows hGg hk hm hw ((hL _ _ _ _).mpr hb) (mem_valueTests_bad.mp hbad)
     · obtain ⟨w, b, -, hb⟩ := hKt.dense q hq.mem_left _ (zfNat_mem_omega 0)
       exact (ZFSet.notMem_empty _ (hKt.mem hb).2.2).elim
-  refine ⟨q, hq.trans hC₀, hgen, fun G hGg hqG ↦ ⟨MeasuredModel.goodR_of_goodAt' hm hpow hQN
+  refine ⟨q, hq.trans hC₀, hgen, fun G hGg hqG ↦ ⟨goodR_of_goodAt hm hpow hQN
     hT hTI hR hG.trace hgen hgood hGg hqG, fun e he m hm p hp b hb hbad ↦ ?_⟩⟩
   obtain ⟨v, C, x, d', hx, ht⟩ := hrun G hGg hqG
   obtain ⟨t, rfl⟩ := mem_tests.mp (hTab.mem hb).2.2

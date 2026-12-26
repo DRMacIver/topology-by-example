@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.Join
 public import TopologyByExample.Forcing.RandomGuess.Names
+public import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.NoNewReals.NameChain
 import TopologyByExample.Forcing.NoNewReals.Eval
 
@@ -47,26 +48,6 @@ structure Works {V : Set ZFSet.{u}} [TransitiveModel V] (P : ForcingPoset V) (T 
 section Submodel
 
 variable {P : ForcingPoset M.carrier} {hG : IsGeneric P G}
-
-/-- The submodel is contained in its generic extension. -/
-theorem sub_extend (hm : Model M.carrier θ N) {o : ZFSet.{u}} (h0 : o ∈ N) (ho : o ∈ G)
-    (hG : IsGeneric P G) (hx : x ∈ N) : x ∈ genericSubmodel P N G :=
-  (mem_genericSubmodel_iff _ hG.one_mem).mpr ⟨_, hm.check_mem h0 hx,
-    isName_check (hG.subset ho) x, val_check ho x⟩
-
-/-- The generic set belongs to the generic extension of the submodel. -/
-theorem genericSet_extend (hm : Model M.carrier θ N) {o : ZFSet.{u}} (h0 : o ∈ N) (ho : o ∈ G)
-    (hP : P.P ∈ N) (hG : IsGeneric P G) : genericSet P G ∈ genericSubmodel P N G := by
-  refine (mem_genericSubmodel_iff _ hG.one_mem).mpr ⟨_, NoNewReals.gDot_mem_model hm h0 hP,
-    isName_gDot (hG.subset ho), ?_⟩
-  ext x
-  rw [mem_genericSet hG.subset, mem_val]
-  constructor
-  · rintro ⟨τ, p, h, hp, rfl⟩
-    obtain ⟨p', -, he⟩ := mem_gDot.mp h
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    rwa [val_check ho]
-  · exact fun hx ↦ ⟨_, x, mem_gDot.mpr ⟨x, hG.subset hx, rfl⟩, hx, val_check ho x⟩
 
 /-- Single sequences are avoided by good submodels. -/
 theorem GoodR.single {V : Set ZFSet.{u}} [TransitiveModel V] {f ρ : ZFSet.{u}} (h : GoodR T R N)
@@ -121,7 +102,7 @@ theorem Relative.goodR_of_goodAt {bad : ZFSet.{u} → ZFSet.{u} → Prop} {q C :
   have hAM := hTI.A
   have h0 : (∅ : ZFSet.{u}) ∈ M.carrier := trans (omega_mem (M := M.carrier)) (zfNat_mem_omega 0)
   -- The other parts do not mention bad tests.
-  have h := RandomGuess.goodR_of_goodAt (T := { T with bad := ∅ }) hm hpow hPN ho
+  have h := RandomGuess.goodR_of_goodAt (T := { T with bad := ∅ }) hm hpow hPN
     ⟨hT.A, hT.W, hT.B, hT.U, hT.X⟩ { hTI with bad := h0 } hR htr hq
     ⟨fun _ _ _ _ _ u hu ↦ ⟨u, .refl hu.mem_left, 0, fun _ _ _ _ _ _ _ _ ↦ ZFSet.notMem_empty _⟩,
       hgood.catch_⟩ hG hqG

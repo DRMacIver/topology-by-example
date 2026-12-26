@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.PointKept.Rows
 import TopologyByExample.Forcing.FilterMiller.Coding
 import TopologyByExample.Forcing.MeasuredModel.Family
 import TopologyByExample.Forcing.ProperModels.TraceReflect
+import TopologyByExample.Forcing.TestSystems.TotallyProper
 import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
@@ -238,7 +239,8 @@ theorem exists_oneStepR (hl : D.N = MeasuredQSet.labels) (hthin : D.sys.Thins)
   intro W hMW ha κ hκ hκr hκ1 Y hY hpow l x hx
   by_cases hv : D.Valid W.carrier
   swap
-  · exact oneStepR_of_trivial (fun p hp ↦ eq_full_of_not_valid hMW hv hp) hx _
+  · exact oneStepR_of_trivial (fun p hp ↦ eq_full_of_not_valid hMW hv hp)
+      (isIn_pointSystem hx) _
   refine oneStepR_points_of_settings hx (fun θ N hm hz ↦ mem_of_pack_mem hm
     (elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 hz).1 _ (.head _))
     fun θ N hA hPc hz hRN ↦ ?_

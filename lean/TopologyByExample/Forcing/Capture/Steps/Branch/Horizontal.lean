@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Effective
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Request
-public import TopologyByExample.Forcing.RandomGuess.PowerName
+public import TopologyByExample.Forcing.TestSystems.Submodels
 
 /-!
 # A region is coded by the nodes on its first level

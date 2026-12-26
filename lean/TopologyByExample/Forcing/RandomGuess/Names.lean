@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.Rates
+public import TopologyByExample.Forcing.TestSystems.Basic
 public import TopologyByExample.Forcing.RandomGuess.Selection
+import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -270,8 +271,9 @@ theorem exists_rate (hm : Model M.carrier θ N)
   exact hσ v' (hG.subset hv') h1 _ (zfNat_mem_omega i) _ (zfNat_mem_omega m) _ hx rfl _ hap
     ((hEm _ _).mpr ⟨hG.subset hv', hxa, hF.mono h2⟩)
 
-/-- **Good conditions make the extension of the submodel good.** -/
-theorem goodR_of_goodAt (hm : Model M.carrier θ N)
+/-- Good conditions make the extension of a submodel good which contains the given largest
+condition. -/
+private theorem goodR_of_goodAt_one (hm : Model M.carrier θ N)
     (hpow : powersetIn M.carrier P.P ∈ heredCardLtIn M.carrier θ) (hPN : Has N P) (ho : P.one ∈ N)
     (hT : T.Mem N) (hTI : T.IsIn M.carrier) (hR : R ∈ N) (htr : ∀ x ∈ T.X, x ∈ N ↔ x ∈ T.K)
     (hq : IsNGenericIn M.carrier P N q) (hgood : GoodAt T R P N q) (hG : IsGeneric P G)
@@ -338,13 +340,19 @@ theorem goodR_of_goodAt (hm : Model M.carrier θ N)
     obtain ⟨w, hw, h1⟩ := hDv _ hn
     obtain ⟨v, -, h2, h3⟩ := hG.directed huG hw
     exact hDt.unique (hDt.down h2 hu) (hDt.down h3 h1) ▸ hb
-  · rw [← htr x hx]
-    constructor
-    · intro hxN
-      obtain ⟨τ, hτ, hn, rfl⟩ := (mem_genericSubmodel_iff P hG.one_mem).mp hxN
-      exact genericSubmodel_val_mem_ground M P hm.mem hm.regular hm.omega hpow hm.elem hPN.carrier
-        hPN.order ho hT.X hτ hn hq hG hqG hx
-    · exact fun hxN ↦ (mem_genericSubmodel_iff P hG.one_mem).mpr
-        ⟨_, hm.check_mem ho hxN, isName_check P.one_mem_P _, val_check hG.one_mem x⟩
+  · rw [← htr x hx, mem_genericSubmodel_iff_mem hm hpow hPN hq hG hqG hT.X hx]
+
+/-- **Good conditions make the extension of the submodel good.** -/
+theorem goodR_of_goodAt (hm : Model M.carrier θ N)
+    (hpow : powersetIn M.carrier P.P ∈ heredCardLtIn M.carrier θ) (hPN : Has N P) (hT : T.Mem N)
+    (hTI : T.IsIn M.carrier) (hR : R ∈ N) (htr : ∀ x ∈ T.X, x ∈ N ↔ x ∈ T.K)
+    (hq : IsNGenericIn M.carrier P N q) (hgood : GoodAt T R P N q) (hG : IsGeneric P G)
+    (hqG : q ∈ G) : GoodR T R (genericSubmodel P N G) := by
+  obtain ⟨o, h1, h2, h3⟩ := exists_largest hm hPN
+  rw [← genericSubmodel_posetWithOne (ho := h2) (h := h3) hG]
+  exact goodR_of_goodAt_one hm hpow ⟨hPN.carrier, hPN.order⟩ h1 hT hTI hR htr hq
+    ⟨fun ρ hρ H hH h ↦ hgood.avoid ρ hρ H hH ⟨h.sub, h.down, h.unique, h.small, h.dense⟩,
+      fun t ht h ↦ hgood.catch_ t ht ⟨h.sub, h.down, h.unique, h.small, h.dense⟩⟩
+    (isGeneric_posetWithOne hG) hqG
 
 end TopologyByExample.Forcing.RandomGuess

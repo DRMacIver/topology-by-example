@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.LaverAlternation.Iteration
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.PPoint.LimitMaster
-import TopologyByExample.Forcing.RandomGuess.PowerName
+import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.RandomGuess.System
 
 /-!

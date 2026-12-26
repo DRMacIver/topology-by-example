@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.Successor
-import TopologyByExample.Forcing.MeasuredModel.Elementary
-import TopologyByExample.Forcing.SuppliedRates.Hereditary
+import TopologyByExample.Forcing.TestSystems.TotallyProper
+import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.RandomGuess.Names
 import TopologyByExample.Forcing.RandomGuess.Coordinate
 import TopologyByExample.Forcing.RandomGuess.TablesInModel
@@ -18,7 +18,6 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperPreservation.Decided
 import TopologyByExample.Forcing.NoNewReals.NameChain
 import TopologyByExample.Forcing.FilterMiller.Param
-import TopologyByExample.Forcing.RandomGuess.PowerName
 import TopologyByExample.Forcing.LaverHitting.Successor
 import TopologyByExample.Forcing.Examples.PFADefs
 
@@ -59,57 +58,9 @@ of rates and is good, for all these rates, for some system in the given class. -
 variable {M : CTM.{u}} {κ β θ N F O J R a₀ z₀ z l C z₁ I W H o : ZFSet.{u}} {S : CSIterSpec M κ}
   {T : TestSystem.{u}} {𝒯 : Set TestSystem.{u}} {K G : Set ZFSet.{u}}
 
-/-! ### The trivial poset -/
-
-section Trivial
-
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {P : ForcingPoset V}
-
-/-- A table for a trivial poset is a function. -/
-private theorem exists_func (hm : Model V θ N) (hP : ∀ p ∈ P.P, p = P.one) (ho : P.one ∈ N)
-    (hI : I ∈ N) (hC : C ∈ N) (hH : H ∈ N) (hT : Table P I C W H) :
-    ∃ f ∈ N, ZFSet.IsFunc I C f ∧
-      ∀ x ∈ I, ∀ a, ZFSet.pair P.one (ZFSet.pair x a) ∈ H ↔ a = apply f x := by
-  have hne : ∃ a, a ∈ N := ⟨_, ho⟩
-  let f := ZFSet.sep (fun y ↦ ZFSet.pair P.one y ∈ H) (ZFSet.prod I C)
-  have hf {x a : ZFSet.{u}} : ZFSet.pair x a ∈ f ↔ ZFSet.pair P.one (ZFSet.pair x a) ∈ H := by
-    rw [ZFSet.mem_sep, and_iff_right_iff_imp]
-    exact fun h ↦ ZFSet.pair_mem_prod.mpr (hT.mem h).2
-  have hfun : ZFSet.IsFunc I C f := by
-    refine ⟨ZFSet.sep_subset, fun x hx ↦ ?_⟩
-    obtain ⟨q, a, hq, ha⟩ := hT.dense _ P.one_mem_P x hx
-    obtain rfl := hP q hq.mem_left
-    exact ⟨a, hf.mpr ha, fun b hb ↦ hT.unique (hf.mp hb) ha⟩
-  refine ⟨f, sep_mem_model hm (prod_in hm hI hC) (by bdef hne), hfun, fun x hx a ↦ ?_⟩
-  rw [← hf]
-  have hfn := isFunction_of_isFunc hfun
-  refine ⟨fun h ↦ (apply_eq_of_mem hfn h).symm, ?_⟩
-  rintro rfl
-  exact pair_apply_mem hfn ((dom_eq_of_isFunc hfun).symm ▸ hx)
-
-/-- For a trivial poset the condition is good if the submodel is good. -/
-private theorem goodAt_trivial (hm : Model V θ N) (hP : ∀ p ∈ P.P, p = P.one) (hPN : Has N P)
-    (ho : P.one ∈ N) (hT : T.Mem N) (hG : GoodR T R N) : GoodAt T R P N P.one := by
-  have hω := omega_in hm hPN
-  have hg := grid_in hm hPN
-  refine ⟨fun ρ hρ H hH ht u hu ↦ ?_, fun t ht hT' u hu k ↦ ?_⟩
-  · obtain ⟨f, hf, hfun, hv⟩ := exists_func hm hP ho hg hT.A hH ht
-    have hp (i m : ℕ) : ZFSet.pair (zfNat.{u} i) (zfNat m) ∈ grid :=
-      ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega i, zfNat_mem_omega m⟩
-    obtain ⟨k, hk⟩ := hG.avoid ρ hρ f hf hfun fun i m ↦
-      (mem_wide.mp (ht.small ((hv _ (hp i m) _).mpr rfl))).2.2.2
-    refine ⟨u, .refl hu.mem_left, k, fun i hi m hm w hw a ha ↦ ?_⟩
-    obtain rfl := hP w hw.mem_left
-    obtain rfl := (hv _ (hp i m) _).mp ha
-    exact hk i hi m hm
-  · obtain ⟨f, hf, hfun, hv⟩ := exists_func hm hP ho hω hT.B ht hT'
-    obtain ⟨n, hn, h⟩ := hG.catch_ f hf ⟨hfun, fun n ↦
-      hT'.small ((hv _ (zfNat_mem_omega n) _).mpr rfl)⟩ k
-    obtain rfl := hP u hu.mem_left
-    exact ⟨_, .refl hu.mem_left, n, hn, _, h, (hv _ (zfNat_mem_omega n) _).mpr rfl⟩
-
 /-- The table with one value. -/
-private theorem table_const (ha : a₀ ∈ T.A) (P : ForcingPoset V) :
+private theorem table_const {V : Set ZFSet.{u}} [TransitiveModel V] (ha : a₀ ∈ T.A)
+    (P : ForcingPoset V) :
     Table P grid T.A (ZFSet.prod grid {a₀}) (ZFSet.prod P.P (ZFSet.prod grid {a₀})) := by
   refine ⟨fun z hz ↦ ?_, fun h hx ↦ ?_, fun h h' ↦ ?_, fun {p x a} h ↦ ?_, fun p hp x hx ↦
     ⟨p, a₀, .refl hp, ZFSet.pair_mem_prod.mpr ⟨hp, ZFSet.pair_mem_prod.mpr ⟨hx,
@@ -123,8 +74,6 @@ private theorem table_const (ha : a₀ ∈ T.A) (P : ForcingPoset V) :
     exact h1.trans (ZFSet.mem_singleton.mp
       (ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp h').2).2).symm
   · exact (ZFSet.pair_mem_prod.mp h).2
-
-end Trivial
 
 /-! ### From good conditions to good submodels -/
 
@@ -292,7 +241,7 @@ private theorem supplied_of_extendsAt {T₀ : TestSystem.{u}} (hF : Family M �
   exact ⟨θ, hm'.mem, hm'.regular, hm'.large, _, hm'.elem,
     (mem_genericSubmodel_iff _ hG.one_mem).mpr ⟨σ, (hN _ (by simp [xs])).1, hσn, rfl⟩, T, hT,
     ⟨hsub hTN.A, hsub hTN.W, hsub hTN.B, hsub hTN.U, hsub hTN.X⟩, hsub hRN,
-    goodR_of_goodAt hm hpow hPN ho hTN hI hRN htr hgen hgood hG hrG⟩
+    goodR_of_goodAt hm hpow hPN hTN hI hRN htr hgen hgood hG hrG⟩
 
 /-! ### All stages -/
 
@@ -372,7 +321,7 @@ theorem suppliedR_singleton {V : Set ZFSet.{u}} [TransitiveModel V] {W : ZFSet.{
     and_congr_right fun hr ↦ and_congr_right fun h1 ↦ exists_congr fun N ↦
       and_congr_right fun he ↦ and_congr_right fun _ ↦ exists_congr fun T ↦
         and_congr_right fun hT ↦ ?_
-  rw [← hW T hT, goodR_singleton]
+  rw [← hW T hT]
   refine ⟨fun h ↦ ⟨h.1, h.2.2⟩, fun h ↦ ⟨h.1, ?_, h.2⟩⟩
   exact Model.finite_mem ⟨hθ, hr, h1, he⟩ h.1.W (Set.finite_singleton T.W |>.subset fun x hx ↦
     ZFSet.mem_singleton.mp hx) fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ h.1.W
@@ -400,7 +349,7 @@ theorem supplied_iterate {T₀ : TestSystem.{u}} (hF : Family M 𝒯 T₀ {T₀.
       ⟨ZFSet.pair z₀ (powersetIn (M.extend _ hK).carrier C), ?_, fun θ N hm hz hN hm' ↦ ?_⟩)
         hβ hG)
   · rw [← hW T hT]
-    exact OneStep.rates (hstep γ hγ K hK ((suppliedR_singleton hW).mp hs) T hT)
+    exact hstep γ hγ K hK ((suppliedR_singleton hW).mp hs) T hT
   have hpar {x y : ZFSet.{u}} (h : ZFSet.pair x y ∈ N) :=
     elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 h
   obtain ⟨hz₀N, h⟩ := hpar hz

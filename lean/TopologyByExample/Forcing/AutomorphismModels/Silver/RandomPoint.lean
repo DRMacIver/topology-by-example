@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.MeasuredModel.Coded
 public import TopologyByExample.Forcing.PointKept.OneStep
 public import TopologyByExample.Forcing.TrivialInPowerRows.Ground
 public import TopologyByExample.Forcing.TrivialMiller.Generic
-import TopologyByExample.Forcing.MeasuredModel.Largest
+import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.PPoint.LimitReflect
 import TopologyByExample.Forcing.RandomGuess.Merge
 import TopologyByExample.Forcing.RandomGuess.Names
@@ -237,7 +237,7 @@ theorem oneStepR_randomTrees (hy : {i | y i = true} ∈ reals W.carrier)
     have hAN := hm₀.countable_subset hA (hccc A (hm₀.trans hA) hAm.1)
     obtain ⟨a, ha, hc⟩ := hAm.2 s hs.mem_left
     exact ⟨a, ZFSet.mem_inter.mpr ⟨hAX ha, hAN ha⟩, hc⟩
-  refine ⟨q, hq.trans (hint.below i), hgen, fun G hGg hqG ↦ ⟨goodR_of_goodAt' hm₀ hpow hPN hTN hI
+  refine ⟨q, hq.trans (hint.below i), hgen, fun G hGg hqG ↦ ⟨goodR_of_goodAt hm₀ hpow hPN hTN hI
     hRN hG.trace hgen (goodAt hm hPN hTN hI hRN hO hJN hG q) hGg hqG,
       fun e he m hmn p hp a ha hab ↦ ?_⟩⟩
   obtain ⟨w, -, hwp, hwq⟩ := hGg.directed hp hqG

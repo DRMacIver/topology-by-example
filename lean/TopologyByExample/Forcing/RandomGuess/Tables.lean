@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.Basic
+public import TopologyByExample.Forcing.TestSystems.Basic
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.Internal.Selector
@@ -38,25 +38,6 @@ open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {P P' Q : ForcingPoset V}
   {I C W D E E' F k k' p r r' s s' t v w x a b i j : ZFSet.{u}}
-
-/-- The set `D` of triples `(p, (x, a))` is a table of names of a function from `I` to `C` whose
-graph is contained in `W`: `p` decides that the value at `x` is `a`. -/
-structure Table (Q : ForcingPoset V) (I C W D : ZFSet.{u}) : Prop where
-  sub : D ⊆ ZFSet.prod Q.P (ZFSet.prod I C)
-  down : ∀ {p q x}, Q.Le q p → ZFSet.pair p x ∈ D → ZFSet.pair q x ∈ D
-  unique : ∀ {p x a b}, ZFSet.pair p (ZFSet.pair x a) ∈ D → ZFSet.pair p (ZFSet.pair x b) ∈ D →
-    a = b
-  small : ∀ {p x a}, ZFSet.pair p (ZFSet.pair x a) ∈ D → ZFSet.pair x a ∈ W
-  dense : ∀ p ∈ Q.P, ∀ x ∈ I, ∃ q a, Q.Le q p ∧ ZFSet.pair q (ZFSet.pair x a) ∈ D
-
-/-- The components of the elements of a table. -/
-theorem Table.mem (h : Table Q I C W D) (hx : ZFSet.pair p (ZFSet.pair x a) ∈ D) :
-    p ∈ Q.P ∧ x ∈ I ∧ a ∈ C := by
-  obtain ⟨h1, h2⟩ := ZFSet.pair_mem_prod.mp (h.sub hx)
-  exact ⟨h1, ZFSet.pair_mem_prod.mp h2⟩
-
-/-- The pairs of natural numbers. -/
-abbrev grid : ZFSet.{u} := ZFSet.prod ZFSet.omega ZFSet.omega
 
 /-- The restriction of conditions to `k` is a projection from `Q` to `P`. -/
 structure Proj (P Q : ForcingPoset V) (k : ZFSet.{u}) : Prop where

@@ -17,7 +17,7 @@ import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.ProperPreservation.TotallyProper
 import TopologyByExample.Forcing.SuppliedRates.Base
 import TopologyByExample.Forcing.SuppliedRates.Splitting
-import TopologyByExample.Forcing.SuppliedRates.TotallyProper
+import TopologyByExample.Forcing.TestSystems.TotallyProper
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.FreePoints.Iterand
 import TopologyByExample.Forcing.FreePoints.LargeStages

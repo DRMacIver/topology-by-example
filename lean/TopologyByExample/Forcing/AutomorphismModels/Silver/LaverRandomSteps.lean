@@ -74,7 +74,7 @@ theorem exists_groundSteps_laver (h : RandomGuess.IsGround V ι r U) (O J : ZFSe
   have hy : {i | ptY (U δ) i = true} = row (U δ) 0 := by
     ext i
     simp [ptY, pt]
-  intro θ K D r g c n
+  intro θ K W D r g c n
   exact hs N hVN h1 (ptY (U δ)) δ z (hy ▸ hVN hU) fun θ K hm hzK ↦ (hz θ K hm hzK).1.2.2.2
 
 /-- **The splitting number.** -/
@@ -90,10 +90,11 @@ theorem splittingNumber_of_steps {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.car
   obtain ⟨z₀, hz₀, C, hC, hz⟩ := exists_suits (p₀ := p) h hO hJ hp
   obtain ⟨F, g, z₁, hF⟩ := exists_family h hO hJ hm
   refine splittingNumber_of_points h (subset_genericExtension _ hG.one_mem)
-    (supplied_iterate hF hprop hz₀ hC (fun γ hγ K hK _ T hT ↦ ?_) (ZFSet.mem_insert _ _) hG)
+    (SuppliedRates.supplied_iterate hF hprop hz₀ hC (fun γ hγ K hK _ T hT ↦ ?_)
+      (ZFSet.mem_insert _ _) hG)
     (ProperIteration.iter_aleph1 hprop (ZFSet.mem_insert _ _) hG).symm
   have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-  intro θ N D r g c n
+  intro θ N W D r g c n
   exact hstep γ hγ K hK hsub (ProperIteration.iter_aleph1 hprop _ hK) T hT _ (hz _ hsub)
 
 /-! ### All points -/

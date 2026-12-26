@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.Rates
+public import TopologyByExample.Forcing.TestSystems.Basic
 public import TopologyByExample.Forcing.RandomGuess.Plans
 
 /-!
@@ -34,25 +34,6 @@ open TransitiveModel PPointLimit PartitionTight
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {P Q : ForcingPoset V} {T : TestSystem.{u}}
   {θ N R A W ρ D D' E F H X Z k p q r s u v w x y z a b : ZFSet.{u}}
-
-/-- The pairs of a pair `(e, m)` and a test which is small of order `m` for the rate `ρ`. -/
-noncomputable def wide (A ρ : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun z ↦ ∃ e ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ a ∈ A, ∃ x ∈ grid,
-    x = ZFSet.pair e m ∧ z = ZFSet.pair x a ∧ ZFSet.pair m a ∈ ρ) (ZFSet.prod grid A)
-
-/-- Elements of this set. -/
-theorem mem_wide {e m : ZFSet.{u}} : ZFSet.pair (ZFSet.pair e m) a ∈ wide A ρ ↔
-    e ∈ ZFSet.omega ∧ m ∈ ZFSet.omega ∧ a ∈ A ∧ ZFSet.pair m a ∈ ρ := by
-  constructor
-  · intro h
-    obtain ⟨-, e', he, m', hm, a', ha, x, -, rfl, h1, h⟩ := ZFSet.mem_sep.mp h
-    obtain ⟨h2, rfl⟩ := ZFSet.pair_inj.mp h1
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h2
-    exact ⟨he, hm, ha, h⟩
-  · rintro ⟨he, hm, ha, h⟩
-    have hy := ZFSet.pair_mem_prod.mpr ⟨he, hm⟩
-    exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hy, ha⟩, e, he, m, hm, a, ha, _, hy, rfl, rfl,
-      h⟩
 
 /-- Below `u` no value of the table at a place in `Z` is bad. -/
 def FreeOn (P : ForcingPoset V) (bad E Z u : ZFSet.{u}) : Prop :=

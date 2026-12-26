@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Internal.NameSubset
 public import TopologyByExample.Forcing.MeasuredModel.CodeName
 public import TopologyByExample.Forcing.MeasuredModel.Family
 public import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.MeasuredModel.Elementary
+import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.PartitionForcing.Avoid
 import TopologyByExample.Forcing.RandomGuess.Mix
 import TopologyByExample.Forcing.RandomGuess.Names

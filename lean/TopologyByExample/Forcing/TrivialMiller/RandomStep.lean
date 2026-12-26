@@ -133,7 +133,8 @@ theorem merges_univ {S : Set Str} (h : (tests V y S d).Merges O J) :
 /-- A submodel which is good for a system of tests is good for the system in which all strings may
 be caught. -/
 theorem good_univ {S : Set Str} (h : (tests V y S d).Good N) : (tests V y Set.univ d).Good N := by
-  refine ⟨fun g hg hd ↦ h.avoid g hg ⟨hd.func, hd.small⟩, fun t _ ht k ↦ ⟨k, le_rfl, ?_⟩, h.trace⟩
+  refine .of_double (fun g hg hd ↦ h.avoid g hg ⟨hd.func, hd.small⟩)
+    (fun t _ ht k ↦ ⟨k, le_rfl, ?_⟩) h.trace
   obtain ⟨hbV, hbω⟩ := (mem_powersetIn omega_mem).mp
     (apply_mem_codomain ht.func (zfNat_mem_omega k))
   obtain ⟨B, hB⟩ := exists_natSet hbω
@@ -244,7 +245,8 @@ theorem mem_row {P A e p m a : ZFSet.{u}}
       rfl, rfl, rfl, h⟩
 
 private theorem table_row {T : TestSystem.{u}} {Q : ForcingPoset W.carrier}
-    (hD : NameTable T Q D) (e : ℕ) : Table Q ZFSet.omega T.A T.W (row Q.P T.A D (zfNat e)) := by
+    (hD : Table Q grid T.A (wide T.A T.W) D) (e : ℕ) :
+    Table Q ZFSet.omega T.A T.W (row Q.P T.A D (zfNat e)) := by
   have hm {p m a : ZFSet.{u}} := mem_row (p := p) (m := m) (a := a) (e := zfNat e) hD.sub
   refine ⟨ZFSet.sep_subset, fun {p q x} hq h ↦ ?_, fun {p x a b} h h' ↦ ?_, fun {p x a} h ↦ ?_,
     fun p hp x hx ↦ ?_⟩
@@ -254,9 +256,10 @@ private theorem table_row {T : TestSystem.{u}} {Q : ForcingPoset W.carrier}
   · exact hD.unique (hm.mp h) (hm.mp h')
   · obtain ⟨-, h1⟩ := ZFSet.pair_mem_prod.mp (ZFSet.sep_subset h)
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp (ZFSet.pair_mem_prod.mp h1).1
-    exact hD.small (hm.mp h)
+    exact (mem_wide.mp (hD.small (hm.mp h))).2.2.2
   · obtain ⟨m, rfl⟩ := mem_omega_iff.mp hx
-    obtain ⟨q, a, h1, h2⟩ := hD.dense p hp e m
+    obtain ⟨q, a, h1, h2⟩ := hD.dense p hp _ (ZFSet.pair_mem_prod.mpr
+      ⟨zfNat_mem_omega e, zfNat_mem_omega m⟩)
     exact ⟨q, a, h1, hm.mpr h2⟩
 
 /-- **Random forcing for one real has the one-step property** for the systems of tests of a point
@@ -266,7 +269,8 @@ theorem oneStep_randomTrees (hI : (tests V y Set.univ d).IsIn W.carrier)
     (hJ : (tests V y Set.univ d).Merges O J)
     (hz : ∀ {θ N : ZFSet.{u}}, Model W.carrier θ N → z ∈ N → O ∈ N ∧ J ∈ N ∧ primSet ∈ N) :
     OneStep W (tests V y Set.univ d) (randomTrees W.carrier) z := by
-  intro θ N D r g c n hθ hθr hθ1 hpow hNe hP hl hzN hTN hG hDN hD hrN hgN hint hfree
+  intro θ N W₀ D r g c n hθ hθr hθ1 hpow hNe hP hl hzN hTN hRN hG hDN _ hD₀ hW₀ hrN hgN hint hfree
+  have hD := hD₀.widen hW₀
   have hm₀ : Model W.carrier θ N := ⟨hθ, hθr, hθ1, hNe⟩
   obtain ⟨hO, hJN, hprim⟩ := hz hm₀ hzN
   have hm : ArithModel W.carrier θ N := ⟨hm₀, hprim⟩
@@ -326,22 +330,9 @@ theorem oneStep_randomTrees (hI : (tests V y Set.univ d).IsIn W.carrier)
     have hAN := hm₀.countable_subset hA (hccc A (hm₀.trans hA) hAm.1)
     obtain ⟨a, ha, hc⟩ := hAm.2 s hs.mem_left
     exact ⟨a, ZFSet.mem_inter.mpr ⟨hAX ha, hAN ha⟩, hc⟩
-  have hone : (randomTrees W.carrier).one ∈ N := by
-    have h1 := sep_mem_model hm₀ hP
-      (R := fun T ↦ ∀ S ∈ (randomTrees W.carrier).P, ∀ t ∈ S, t ∈ T) (by bdef hne)
-    have h2 := (randomTrees W.carrier).one_mem_P
-    have h3 {S : ZFSet.{u}} (hS : S ∈ (randomTrees W.carrier).P) :
-        S ⊆ (randomTrees W.carrier).one :=
-      ((randomTrees_le W.carrier).mp ((randomTrees W.carrier).le_one S hS)).2.2
-    obtain ⟨T, hTN, hT⟩ := hm₀.pick h1 ⟨_, ZFSet.mem_sep.mpr ⟨h2, fun S hS t ht ↦ h3 hS ht⟩⟩
-    obtain ⟨hT, h⟩ := ZFSet.mem_sep.mp hT
-    exact (h3 hT).antisymm (fun t ht ↦ h _ h2 t ht) ▸ hTN
-  have hRN : ({(tests V y Set.univ d).W} : ZFSet.{u}) ∈ N := by
-    have := elemSubmodel_upair_mem hm₀.mem hm₀.regular hm₀.omega hm₀.elem.2.2 hTN.W hTN.W
-    simpa using this
-  refine ⟨q, hq.trans (hint.below i), hgen, fun G hGg hqG ↦ ⟨goodR_singleton.mp
-    (goodR_of_goodAt hm₀ hpow hPN hone hTN hI hRN hG.trace hgen
-      (goodAt hm hPN hTN hI hO hJN hJ hG q) hGg hqG), fun e he m hmn p hp a ha hab ↦ ?_⟩⟩
+  refine ⟨q, hq.trans (hint.below i), hgen, fun G hGg hqG ↦ ⟨goodR_of_goodAt hm₀ hpow hPN hTN
+    hI hRN hG.trace hgen (goodAt hm hPN hTN hI hO hJN hJ hG q) hGg hqG,
+      fun e he m hmn p hp a ha hab ↦ ?_⟩⟩
   obtain ⟨w, -, hwp, hwq⟩ := hGg.directed hp hqG
   have hwa := hD.down hwp ha
   rcases Nat.lt_or_ge m i with hmi | hmi

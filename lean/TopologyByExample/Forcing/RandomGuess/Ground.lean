@@ -190,7 +190,7 @@ theorem good (h : IsGround V ι r U) (hm : ArithModel V θ N) (hι : ι ∈ N)
   have hA := hm.arithClosed
   have hne := hm.nonempty
   have hω := hm.omega
-  refine ⟨fun g hg hD ↦ ?_, fun t ht hS k ↦ ?_, fun x hx ↦ ?_⟩
+  refine .of_double (fun g hg hD ↦ ?_) (fun t ht hS k ↦ ?_) fun x hx ↦ ?_
   · -- all lists after the diagonal together have finite weight
     have hval (i m : ℕ) : ∃ a : ℕ, apply g (ZFSet.pair (zfNat i) (zfNat m)) = zfNat a ∧
         (∃ l : List Str, encode l = a) ∧ weight (listSet a) ≤ 2⁻¹ ^ m := by

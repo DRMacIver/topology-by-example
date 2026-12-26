@@ -17,7 +17,7 @@ import TopologyByExample.Forcing.RandomGuess.CodeQSet
 import TopologyByExample.Forcing.RandomGuess.Fatou
 import TopologyByExample.Forcing.RandomGuess.MergeTests
 import TopologyByExample.Forcing.RandomGuess.SystemCodes
-import TopologyByExample.Forcing.RandomGuess.TotallyProperParam
+import TopologyByExample.Forcing.TestSystems.TotallyProper
 import TopologyByExample.Forcing.RandomGuess.Uniformity
 import TopologyByExample.Forcing.BoundedQSet.Tasks
 
@@ -127,7 +127,7 @@ theorem steps_miller (h : IsGround V ι r U) (hm : ∀ T ∈ systems V U, T.Merg
 theorem steps_totallyProper (h : IsGround V ι r U) {N : CTM.{u}} {Q : ForcingPoset N.carrier}
     (hQ : TotallyProper N.carrier Q) : SystemSteps V U O J p₀ N Q := by
   intro hVN T hT z hz
-  refine oneStep_of_powersets hQ (isIn_of_subset (h.isIn hT) hVN) fun θ K hK hzK _ ↦ ?_
+  refine oneStepR_of_powersets hQ (isIn_of_subset (h.isIn hT) hVN) fun θ K hK hzK _ ↦ ?_
   obtain ⟨-, h1, h2⟩ := hz θ K hK hzK
   obtain ⟨δ, hδ, rfl⟩ := hT
   exact ⟨h1, h2⟩
@@ -249,7 +249,7 @@ theorem supplied (hO : O ∈ M.carrier) (hJ : J ∈ M.carrier) (hp : p₀ ∈ M.
       param_mem := hz₁
       good := fun θ N hN hzN ↦ by
         obtain ⟨-, -, -, -, h1, h2⟩ := hzg θ N hN hzN
-        exact ⟨_, ⟨_, hN.height_mem, rfl⟩, h1, goodR_singleton.mpr h2⟩ }
+        exact ⟨_, ⟨_, hN.height_mem, rfl⟩, h1, h2⟩ }
   refine supplied_iterate hfam (hT.allPic h hb).proper hz₀ hC (fun γ hγ K hK hs T' hT' ↦ ?_) hβ hG
   have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   have hsu := hz _ hsub
