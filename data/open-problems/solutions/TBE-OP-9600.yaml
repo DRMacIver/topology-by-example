@@ -1,13 +1,46 @@
 problem_id: TBE-OP-9600
-resolution: literature_resolution
-side: consistent_not
-date: '2026-12-15'
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesCountableCH.not_op9600_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 5
-notes: >-
-  Half-award CH refutation: under CH (c = aleph_1), |X| < c forces X countable, and every countable topological group is regular and hence paracompact and metacompact.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: '2026-12-15'
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesCountableCH.not_op9600_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 5
+    notes: >-
+      Half-award CH refutation: under CH (c = aleph_1), |X| < c forces X countable, and every countable topological group is regular and hence paracompact and metacompact.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op9600_of_two_gaps
+    forcing_declaration: TopologyByExample.Forcing.twoGapsConsistentWithZFC
+    points: 5
+    notes: >-
+      Yes, it is consistent with ZFC that such a space exists. With the first award, which
+      excludes such spaces under CH, the statement is independent of ZFC.
+
+      A space is metacompact if every open cover has an open refinement in which each point
+      lies in only finitely many sets. It is countably metacompact if this holds for
+      countable open covers. The group G of TBE-OP-8698 fails the weaker property, so it is
+      an example.
+
+      To describe G, start with the space X of Rodrigo Rey Carvalho and Vinicius de Oliveira
+      Rodrigues (A Dowker P-space of cardinality ℵ₂ in ZFC, arXiv:2612.09821, Theorem D). It
+      is normal and T₁, has ℵ₂ points and is not countably metacompact. Let Y be the product
+      of X with a convergent sequence and its limit. Then G is Markov's free topological
+      group on Y, the free group on the points of Y with the finest group topology that
+      makes the inclusion of Y continuous.
+
+      Since Y is completely regular and Hausdorff, it is a closed subspace of G. The points
+      of Y over the limit form a closed copy of X. Countable metacompactness passes to
+      closed subspaces, so G is not countably metacompact, and hence not metacompact.
+
+      The group has ℵ₂ elements, which is below the continuum in the model used here, where
+      𝔠 = ℵ₇. The model is obtained by adding ℵ₇ Cohen reals to a model of CH.

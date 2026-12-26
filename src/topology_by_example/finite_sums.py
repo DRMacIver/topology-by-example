@@ -26,11 +26,11 @@ many clopens. Each step counts the refined outputs and subtracts their
 immediate projections on the same restricted inputs. See the proofs in
 Theorems/ProjectionGroups.lean and Theorems/ProjectionGroupSizes.lean.
 
-Positive numbers of figure-eights and isolated points give the same
-disjunctive changes for all multiplicities. They adjust Euler characteristic
-by any integer, either before doubling the sum or while preserving a marker
-distinguished from the figure-eight. See Theorems/EulerCorrection.lean and
-SumCoordinates.realise_marked_avoiding in Theorems/MarkedEuler.lean.
+Adjust the Euler characteristic by repeating summands of characteristic
+one and minus one. A point, an interval or a two-sphere together with a
+figure-eight supplies the positive unit. Use a figure-eight for the negative
+unit. See Theorems/EulerSuppliers.lean and the realisation theorems
+SumCoordinates.realise_unmarked_signed and SumCoordinates.realise_marked_avoiding.
 
 Finally, connected_images counts projections copied to connected spaces
 and deducts a bound on possible overlaps with the marker-only outputs.
@@ -533,50 +533,79 @@ def _finite_clopens(row):
             or row.get("noetherian") or (row.get("pseudocompact") and row.get("open-components")))
 
 
-def _euler_rows(theory, named, laws, extras, rows, *, marked=False):
-    """Project the FG suppliers after requiring both correction spaces.
+def _euler_cases(theory, named, laws, extras, rows, *, marked=False):
+    """Disjoint projections with the figure-eight and a positive correction.
 
-    The fixed columns already supplied by either space can be deleted. All
-    other columns must be certified by the remaining summands. FG implies
-    finitely many clopens, so even a supplier with some unknown group signs
-    is eligible. Only the *output* must have all its group signs certified.
+    A point supplies an isolated point and an H-space structure. An interval
+    supplies only the latter, so exclude isolated points from every summand.
+    The sphere and figure-eight together have Euler characteristic 1 and
+    allow sums with no H-space structure. Check the separating signs even
+    when the available laws vary.
 
-    A nontrivial connected marker cannot occur in a point. Require a known
-    disagreement with the connected figure-eight before accepting a marker.
-    Other rows can still supply changes missing on the chosen marker.
+    FG implies finitely many clopens, so even a supplier with some unknown
+    group signs is eligible. Only the output needs all signs certified.
     """
     columns = (*laws, *extras)
     code = RowCode(laws, extras)
-    corrections = []
-    for name in ("figure-eight", "one-point-space"):
+
+    def signature(name):
         row = next((v for sid, zfc, v in named if zfc and sid == name), None)
         if row is None:
-            return set()
+            return None
         values = next(forced_rows(theory, [row]))
         if not values.get(FG) or values.get(EMPTY) is not False:
-            return set()
+            return None
         bits = next(iter(code.matrices(code.encode([values]), columns, False)[0]))
         if "?" in bits:
-            return set()
+            return None
         if marked:
-            if name == "figure-eight" and not values.get("connected"):
-                return set()
+            if name != "one-point-space" and not values.get("connected"):
+                return None
             if bits + "0" not in rows and bits + "1" not in rows:
-                return set()
+                return None
         elif bits not in rows:
-            return set()
-        corrections.append(bits)
-    # FG itself remains, so even the constant projection has positive width.
-    keep = [i for i, pair in enumerate(zip(*corrections)) if pair == ("0", "0")]
+            return None
+        return bits
 
+    eight = signature("figure-eight")
+    if eight is None:
+        return
+    previous = []
+    for name, absent in (("one-point-space", None), ("unit-interval", "has-isolated-point"),
+                         ("sphere", "h-space")):
+        if absent is not None and laws.get(absent) is not False:
+            continue
+        other = signature(name)
+        if other is None:
+            continue
+        changed = {i for i, pair in enumerate(zip(eight, other, strict=True)) if "1" in pair}
+        inputs = rows
+        if absent is not None:
+            i = code.index[absent]
+            if i in changed or any(i not in earlier for earlier in previous):
+                continue
+            # No summand may change this coordinate, even inadvertently.
+            inputs = (row for row in rows if row[i] == "0")
+        previous.append(changed)
+        # FG guarantees positive width even for a constant projection.
+        keep = [j for j in range(len(columns)) if j not in changed]
+        # A nontrivial marker automatically avoids a singleton. For the
+        # sphere correction it must avoid both connected components.
+        avoid = (eight,) if name == "one-point-space" else (eight, other)
+        yield _project_euler(inputs, keep, marked, avoid)
+
+
+def _project_euler(rows, keep, marked, avoid):
+    """Retain a marker only with a known difference from each correction."""
     def project(row):
         bits = "".join(row[i] for i in keep)
         if not marked:
             return bits
         # Test before projection, since the distinguishing bit may be one
         # of the changes made compulsory by the corrections.
-        distinct = row[-1] == "1" and any(
-            x != "?" and x != y for x, y in zip(row[:-1], corrections[0], strict=True)
+        distinct = row[-1] == "1" and all(
+            any(x != "?" and x != y for x, y in zip(row[:-1], correction, strict=True))
+            for correction in avoid
         )
         return bits + ("1" if distinct else "0")
 
@@ -761,8 +790,7 @@ def _sum_cases(engine, target, rows, *, partners=(), extra_keep_sets=(), trial_r
     euler = []
     for branch, matrix in enumerate(suppliers):
         marker = bool(branch)
-        correction = _euler_rows(engine.theory, named, laws, extras, matrix, marked=marker)
-        if correction:
+        for correction in _euler_cases(engine.theory, named, laws, extras, matrix, marked=marker):
             euler.append((branch, len(cases)))
             cases.append((correction, marker))
     sizes = [len(rows) for rows, _ in cases]
@@ -859,10 +887,14 @@ def combine_sums(layout, counts):
             # absent from the finest restricted group count. Both Euler signs
             # occur on disconnected sums, so at least one is additional and
             # neither can collide with a connected image.
+            # The counts of one branch are of disjoint sets, by the
+            # separating signs in _euler_cases, so they can be added.
+            by_branch = [0] * branches
             for branch, refined in layout.euler:
-                if not 0 <= counts[refined] <= counts[branch] << layout.group_width:
+                by_branch[branch] += counts[refined]
+                if counts[refined] < 0 or by_branch[branch] > counts[branch] << layout.group_width:
                     raise ValueError("inconsistent Euler refinement count")
-                euler += counts[refined]
+            euler = sum(by_branch)
         total = counts[i] + positive + sum(refinements) + euler
         if keep == layout.full and contexts:
             # Each ZFC refinement remains valid in the first context.
