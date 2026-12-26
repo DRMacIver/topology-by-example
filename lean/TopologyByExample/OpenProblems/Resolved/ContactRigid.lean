@@ -111,13 +111,13 @@ private theorem finite_of_isolated [TopologicalSpace X] {F : Set (Ultrafilter X)
 
 /-- The refinement realises the action, optionally retaining a prescribed
 convergent set whose translated points eventually carry second colour zero. -/
-public theorem decorated_rich [Countable X] [Infinite X]
+public theorem decorated_coarse [Countable X] [Infinite X]
     {D : Set X} {c : X → Color} (r : Rich G c D) (sep : Separates G c)
     (trans : ∀ x y : X, ∃ g : G, g • x = y)
     (x₀ : X) (S : Set X)
     (conv : ∀ U ∈ @nhds X (coarse G c) x₀, (S \ U).Finite)
     (avoid : ∀ g : G, (S \ {x | (c (g • x)).2 = 0}).Finite) :
-    ∃ (_ : TopologicalSpace X), T2Space X ∧ PreconnectedSpace X ∧
+    ∃ (t : TopologicalSpace X), t ≤ coarse G c ∧ T2Space X ∧ PreconnectedSpace X ∧
       (∀ g : G, Continuous (fun x : X ↦ g • x)) ∧
       (∀ e : X ≃ₜ X, ∃ g : G, ∀ x, e x = g • x) ∧
       (∀ g : G, g ≠ 1 → Contact X {x | g • x ≠ x}) ∧
@@ -169,7 +169,8 @@ public theorem decorated_rich [Countable X] [Infinite X]
     exact mem_of_superset he fun x hx ↦ by
       change (c x).2 ≠ 2; rw [show (c x).2 = 0 from hx]; decide
   have contact := coarse_contact r
-  refine ⟨ThinTopology.topology F, ThinTopology.t2 F, connected_refinement contact hits,
+  refine ⟨ThinTopology.topology F, fun _ hu ↦ ThinTopology.isOpen F hu,
+    ThinTopology.t2 F, connected_refinement contact hits,
     fun g ↦ ThinTopology.continuous F (coarse_shift c g) (stable g),
     rigidity_moved (R := Eq) ⟨fun _ ↦ rfl, Eq.symm, Eq.trans⟩
       (fun g _ _ h ↦ congrArg (fun x ↦ g • x) h) separation_eq
@@ -201,6 +202,23 @@ public theorem decorated_rich [Countable X] [Infinite X]
         simp [b, Function.comp_def]
     exact (Ultrafilter.nonempty_of_mem hu |>.ne_empty he).elim
   exact finite_of_isolated free iso' hk
+
+/-- The refinement realises the action, optionally retaining a prescribed
+convergent set whose translated points eventually carry second colour zero. -/
+public theorem decorated_rich [Countable X] [Infinite X]
+    {D : Set X} {c : X → Color} (r : Rich G c D) (sep : Separates G c)
+    (trans : ∀ x y : X, ∃ g : G, g • x = y)
+    (x₀ : X) (S : Set X)
+    (conv : ∀ U ∈ @nhds X (coarse G c) x₀, (S \ U).Finite)
+    (avoid : ∀ g : G, (S \ {x | (c (g • x)).2 = 0}).Finite) :
+    ∃ (_ : TopologicalSpace X), T2Space X ∧ PreconnectedSpace X ∧
+      (∀ g : G, Continuous (fun x : X ↦ g • x)) ∧
+      (∀ e : X ≃ₜ X, ∃ g : G, ∀ x, e x = g • x) ∧
+      (∀ g : G, g ≠ 1 → Contact X {x | g • x ≠ x}) ∧
+      Contact X D ∧ IsCompact (insert x₀ S) ∧ IsOpen {x | (c x).2 ≠ 2} ∧
+      (S = ∅ → ∀ K : Set X, IsCompact K → K.Finite) := by
+  obtain ⟨t, -, h⟩ := decorated_coarse r sep trans x₀ S conv avoid
+  exact ⟨t, h⟩
 
 /-- The finite fixed set version of the decorated action theorem. -/
 public theorem decorated [Countable X] [Countable G] [Infinite X]
