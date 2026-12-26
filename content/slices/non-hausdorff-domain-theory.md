@@ -116,6 +116,7 @@ remaining combinations all ask for a counterexample. They differ only
 in compactness and the Baire property. Any counterexample must fail
 [well-filteredness](../theorems/well-filtered-locally-compact-t0-implies-sober.md)
 and have a [decreasing sequence bounded below but lacking an infimum](../theorems/descending-infima-scott-sober.md).
+It must also have [at least $\mathfrak{c}$ points](../theorems/small-locally-compact-scott-d-space-implies-sober.md).
 
 One counterexample would give all four combinations. By the
 [Baire criterion for sobriety](../theorems/first-countable-d-space-sobriety-baire.md),

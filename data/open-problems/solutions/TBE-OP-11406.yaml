@@ -1,0 +1,50 @@
+problem_id: TBE-OP-11406
+resolution: consistent
+side: consistent
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11406_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Yes under the continuum hypothesis (CH), so it is consistent with ZFC that such a space
+  exists. The example, called the tail fan, even has the stronger ω-Rothberger property.
+
+  A space has a Gδ-diagonal if the diagonal is a countable intersection of open subsets of
+  the square. An ω-cover is a family of proper open sets such that every finite set of
+  points lies in one member. A space is ω-Menger if from each sequence of ω-covers one can
+  choose finitely many members of each cover so that the chosen sets form an ω-cover. It is
+  ω-Rothberger if one member of each cover is enough.
+
+  The tail fan has an isolated point (k, b), called a leaf, for each natural number k and
+  each infinite binary string b. The leaves with a fixed b form a column and those with a
+  fixed k form a row. There is one further point, the tip, whose neighbourhoods contain all
+  but finitely many leaves of each column. Each row also has a node for each finite binary
+  string s. If s has length r, a neighbourhood of the node contains the leaves of its row
+  for which b extends s and w_b(r) is at least a chosen threshold.
+
+  Here each w_b is a function from the natural numbers to themselves. Under CH these can be
+  chosen so that every function is eventually bounded by all but countably many of them.
+
+  The weight is greater than 𝔠. Given at most 𝔠 basic neighbourhoods of the tip, assign them
+  different columns and remove from each column one leaf of the corresponding neighbourhood.
+  The tip and the remaining leaves form an open set that contains none of the given
+  neighbourhoods.
+
+  For the Gδ-diagonal, use at stage n the single leaves, the tip with the leaves in rows
+  from n on, and the nodes with threshold n. Two distinct points lie together in one of
+  these sets at only finitely many stages, because two different strings have only finitely
+  many common initial segments.
+
+  For the ω-Rothberger property, choose from the n-th cover a member that contains all nodes
+  of length n in the first n rows. Finitely many thresholds are involved, and their maximum
+  is a function of n. It is eventually bounded by all but countably many w_b, so every leaf
+  outside countably many columns lies in all sufficiently late choices.
+
+  The choices can also be made to contain any prescribed countable set of points from some
+  stage on. Split the sequence of covers into infinitely many infinite parts, and in each
+  part prescribe the exceptional points of all the earlier parts. Every finite set then lies
+  in one of the chosen sets.

@@ -1,0 +1,39 @@
+problem_id: TBE-OP-11467
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11467
+points: 10
+notes: >-
+  Yes, such a space exists in ZFC. It is obtained from a hereditarily Lindelöf space that is
+  not a D-space by taking a cone and then attaching a line at every point.
+
+  A cut-point space is a connected space that becomes disconnected when any one point is
+  removed. A space is meta-Lindelöf if every open cover has an open refinement in which each
+  point lies in only countably many members. It is a D-space if, whenever each point x is
+  given an open neighbourhood N(x), there is a closed discrete set D such that the sets N(d)
+  with d in D cover the space.
+
+  Start with the space X of oscillating supports, a zero-dimensional Hausdorff space built
+  from Moore's L-space. It is hereditarily Lindelöf but not a D-space.
+
+  The cone over X consists of an apex and the product of X with (0,1]. The points of height
+  less than ε, for ε > 0, form the basic neighbourhoods of the apex. The cone is connected
+  and T₁. It is Lindelöf, because one member of an open cover contains all points of small
+  height, and the rest is the product of X with a compact interval.
+
+  Now attach a copy of the real line at its origin to each point of the cone. A set is open
+  if its trace on the cone and its trace on each line are open. Removing a point of a line
+  cuts off an open ray, so every point is a cut point.
+
+  The new space is meta-Lindelöf. Given an open cover, take a point-countable refinement on
+  the cone and extend each of its members along the lines, inside a member of the cover.
+  This covers the cone. On each line, countably many members of the cover suffice, and they
+  can be restricted to that line without its origin. A point of a line then lies in only
+  countably many of the chosen sets.
+
+  Closed subspaces of D-spaces are D-spaces. The space X is closed in the cone, at height 1,
+  and the cone is closed in the new space. So the new space is not a D-space.

@@ -1,0 +1,41 @@
+problem_id: TBE-OP-11309
+resolution: consistent
+side: consistent
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11309_of_maAlephOne
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+points: 5
+notes: >-
+  Yes, it is consistent with ZFC that such a space exists. Martin's axiom at ℵ₁ gives one.
+
+  A k-network is a family of sets such that whenever a compact set K lies in an open set U,
+  finitely many members cover K and lie in U. It is σ-locally finite if it is a countable
+  union of locally finite families. A space is submetacompact if every open cover has a
+  sequence of open refinements such that each point lies in only finitely many members of at
+  least one of them.
+
+  Take a subset Q of Cantor space of cardinality ℵ₁. Under Martin's axiom at ℵ₁ it is a
+  Q-set, meaning that each of its subsets is a relative Gδ set. The space has a base point
+  bᵢ and a centre cᵢ for each i in Q. A set is open if the indices of its base points form
+  an open subset of Q and it contains bᵢ whenever it contains cᵢ.
+
+  Sending bᵢ and cᵢ to i is a continuous map onto Q with two-point fibres. Given decreasing
+  closed sets with empty intersection, their images in Q also have empty intersection. Each
+  image is a Gδ set, and pulling back the open sets involved gives open sets around the
+  original closed sets, again with empty intersection. This makes the space countably
+  metacompact.
+
+  A countable base for the base points, together with the singletons of the centres, is a
+  σ-locally finite k-network. Every point has arbitrarily small open neighbourhoods
+  consisting of a basic set of base points and at most one centre, so finitely many members
+  suffice for a compact set.
+
+  The space is not submetacompact. Consider the cover by the sets consisting of all base
+  points and one centre. In an open refinement, different centres lie in different members,
+  and the member containing cᵢ also contains a basic set around bᵢ. There are only countably
+  many basic sets, so only countably many base points lie in finitely many members. A
+  sequence of refinements therefore handles only countably many of the ℵ₁ base points.
