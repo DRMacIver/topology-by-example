@@ -27,7 +27,7 @@ awards:
     agent: Codex
     model: GPT-6
     lean_declaration: TopologyByExample.OpenProblems.Resolved.op5885_of_cohen_tree
-    forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistent_with_tree
+    forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistentWithTree
     points: 120
     notes: >-
       Multiply the nonseparable ccc Suslin–Fedorchuk compactum by the connected branch
