@@ -1968,6 +1968,21 @@ def _universal_relations(content: Content) -> list[dict[str, Any]]:
     raw = [
         # --- Universal embeddings into named spaces (prefer simpler named spaces before powers!) ---
         {
+            "id": "universal-real-line",
+            "relation": "embeds",
+            "embed_quals": {},
+            "map_quals": {},
+            "universal_space": {"kind": "named", "id": "real-line"},
+            "required_props": ["embeddable-in-real-line"],
+            "required_conds": [],
+            "card_func": None,
+            "card_bound": None,
+            "lean_term": "TopologyByExample.EmbeddableInRealLine.out (X := {target})",
+            "lean_module": "TopologyByExample.Theorems.PolishSpacesProperties",
+            "theorem_id": None,
+            "desc": "the defining embedding into the real line",
+        },
+        {
             "id": "universal-hilbert-cube",
             "relation": "embeds",
             "embed_quals": {"closed": False, "open": False, "dense": False},

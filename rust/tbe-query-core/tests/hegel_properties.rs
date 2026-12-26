@@ -994,6 +994,7 @@ fn signed_image_consequences() {
 #[test]
 fn signed_image_universality() {
     let proofs = [
+        "forall(x, (embeddable-in-real-line(x) & compact(x)) -> embeds(closed compact-closure, x, real-line))",
         "forall(x, (zero-dimensional(x) & t0(x) & second-countable(x)) -> embeds(compact-closure, x, cantor-set))",
         "forall(x, (zero-dimensional(x) & t0(x) & second-countable(x) & ~compact(x)) -> embeds(compact-closure ~closed proper, x, cantor-set))",
         "forall(x, (completely-regular(x) & t0(x) & second-countable(x) & compact(x)) -> embeds(closed locally-closed compact-closure, x, hilbert-cube))",

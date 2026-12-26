@@ -4456,11 +4456,16 @@ public import TopologyByExample.Theorems.SubparacompactPairs
 public import TopologyByExample.Theorems.SubspaceMaps
 public import TopologyByExample.Theorems.Subspaces.Arens
 public import TopologyByExample.Theorems.Subspaces.Biconnected
+public import TopologyByExample.Theorems.Subspaces.CWDimension
 public import TopologyByExample.Theorems.Subspaces.Compacta
 public import TopologyByExample.Theorems.Subspaces.CorsonKernel
+public import TopologyByExample.Theorems.Subspaces.Cuts
 public import TopologyByExample.Theorems.Subspaces.Dispersion
 public import TopologyByExample.Theorems.Subspaces.DoubleArrow
+public import TopologyByExample.Theorems.Subspaces.Dowker
 public import TopologyByExample.Theorems.Subspaces.LocalOrder
+public import TopologyByExample.Theorems.Subspaces.Ordinal
+public import TopologyByExample.Theorems.Subspaces.OrdinalCozero
 public import TopologyByExample.Theorems.Subspaces.PiBases
 public import TopologyByExample.Theorems.Subspaces.Rectangles
 public import TopologyByExample.Theorems.Subspaces.Remainder

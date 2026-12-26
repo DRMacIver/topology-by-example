@@ -82,6 +82,10 @@ def _subspace_transfers():
         ("symmetrizable", "van-douwen-d-space", "Symmetric", "dSpace_of_symmetrizable hf"),
         ("biconnected", "well-filtered", "Dispersion", "wellFiltered_of_biconnected hf"),
         ("has-dispersion-point", "quasi-sober", "Dispersion", "quasiSober_of_dispersion hf"),
+        ("cut-point-space", "d-space", "Cuts", "dSpace_of_cutPoint hf"),
+        ("cw-complex", "weakly-infinite-dimensional", "CWDimension",
+         "weaklyInfiniteDimensional_of_cw hf"),
+        ("ordinal-space", "cozero-complemented", "OrdinalCozero", "cozeroComplemented_of_ordinal hf"),
     ):
         yield _embedding(premise, conclusion, modules + module, ns + term)
     for p, stem, guard, term in (
@@ -539,6 +543,23 @@ def _subspace_examples():
         f"⟨{ns}arens, {ns}arens_embedding, {ns}arens_dense, {ns}arens_not_open⟩",
         "Keep the grid and apex of Arens space and omit all column limits.",
         dense=True, not_open=True)
+    yield inclusion(
+        "rudin-in-dow-van-mill", "rudin-dowker-space",
+        "dow-van-mill-extremally-disconnected-dowker", "Dowker", ns + "rudin_in_dowVanMill",
+        "Rudin's space is the nonprincipal part of the Dow–van Mill space.",
+        closed=True, nowhere_dense=True)
+    yield inclusion(
+        "isolated-ordinals-and-endpoint", "fortissimo-aleph-one", "omega-one-plus-one", "Ordinal",
+        f"by obtain ⟨f, hf, hd, ho, hc⟩ := {ns}fortissimo_aleph_one_omega_one_plus_one; "
+        "exact ⟨f, hf, hd, hc, ho⟩",
+        "Keep the isolated countable ordinals and the endpoint.",
+        dense=True, not_open=True, not_closed=True)
+    yield inclusion(
+        "isolated-ordinals-continuum", "discrete-reals", "closed-ordinal-continuum", "Ordinal",
+        f"by obtain ⟨f, hf, hd, hp⟩ := {ns}discrete_reals_closed_ordinal; "
+        "exact ⟨f, hf, hd, fun hs ↦ hp hs.range_eq⟩",
+        "The isolated points form a proper open dense set of cardinality continuum.",
+        open=True, dense=True, proper=True)
     for source, target, lemma, proof, note in (
         ("single-ultrafilter", "stone-cech-naturals", "single_ultrafilter",
          "⟨_, h.1, h.2.1, h.2.2⟩", "Keep the principal points and one free ultrafilter."),
@@ -586,6 +607,19 @@ def _subspace_examples():
 # Notable concrete verified embeddings and surjections between named canonical spaces.
 CONCRETE_RELATIONS: tuple[dict[str, Any], ...] = (
     *_subspace_examples(),
+    {
+        "id": "earring-in-plane",
+        "relation": "embeds",
+        "source": "hawaiian-earring",
+        "target": "plane",
+        "embed_quals": _eq(closed=True),
+        "lean_proof": (
+            "⟨Subtype.val, TopologyByExample.Earring.isCompact_earring.isClosed."
+            "isClosedEmbedding_subtypeVal⟩"
+        ),
+        "lean_module": "TopologyByExample.Spaces.SparseTwin018",
+        "note": "The shrinking circles form a compact subset of the plane.",
+    },
     {
         "id": "rationals-dense-in-reals",
         "relation": "embeds",
