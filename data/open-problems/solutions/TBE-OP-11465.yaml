@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11465
+resolution: proved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CofinitePower.op11465
+points: 10
+notes: >-
+  In the continuum power of the cofinite real line, two distinct points
+  of an open box lie on an embedded arc in the box. One coordinate
+  separates the endpoints, and countably many others recover the interval
+  topology. Compact open boxes give prespectrality and uncountably many
+  coordinates preclude countable tightness.
