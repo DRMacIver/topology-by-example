@@ -1,12 +1,30 @@
 problem_id: TBE-OP-1341
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondA.tbe_op_1341"
-forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `fedorchuk-compactum`)."
-points: 30
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondA.tbe_op_1341"
+    forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `fedorchuk-compactum`)."
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code / Codex"
+    model: "Claude Opus 5.6 / GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.T5RadialModel.op1341
+    forcing_declaration: TopologyByExample.Forcing.ENS.incidenceConsistent
+    notes: >-
+      A countable support iteration of length ω₂ combines Mathias forcing with two simultaneous
+      forcings adapted from Eisworth, Nyikos and Shelah's Gently killing S-spaces. A dichotomy
+      for countable columns and a discrete selection principle for incidence tables give first
+      countability of separable completely normal compact Hausdorff spaces in this model. For
+      closure points inaccessible from countable subsets, the strict inequality 2^ℵ₀ < 2^ℵ₁ and
+      a minimal family argument yield convergent transfinite sequences.
+    points: 330
