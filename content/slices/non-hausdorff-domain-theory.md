@@ -109,7 +109,9 @@ adjoin a least point by the [open extension](../operators/open-extension.md).
 
 ## One question for four combinations
 
-Must a first-countable locally compact Scott dcpo be sober? The four
+Consider a [directed-complete partial order](../glossary/dcpo.md) whose
+[Scott topology](../glossary/scott-topology.md) is first countable and locally
+compact. Must it be sober? The four
 remaining combinations all ask for a counterexample. They differ only
 in compactness and the Baire property. Any counterexample must fail
 [well-filteredness](../theorems/well-filtered-locally-compact-t0-implies-sober.md)

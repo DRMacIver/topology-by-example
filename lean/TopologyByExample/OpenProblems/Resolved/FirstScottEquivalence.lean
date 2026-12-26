@@ -68,8 +68,8 @@ theorem of_not_sober {X : Type} [TopologicalSpace X] [DSpace X] [ScottTopologySp
       (IsClosedEmbedding.inr (X := A)).compactSpace
   · exact fun _ ↦ hb (IsOpenEmbedding.inl (Y := ℕ)).baireSpace
 
-/-- TBE-OP-6121 and TBE-OP-6120 are equivalent. This leaves the existence
-of a first-countable locally compact nonsober Scott dcpo undecided. -/
+/-- TBE-OP-6121 and TBE-OP-6120 are equivalent. Each holds exactly when some
+first-countable locally compact Scott dcpo fails to be sober. -/
 theorem op6121_iff_op6120 :
     DomainProfile00001000100101000000101 ↔ DomainProfile00001000100101000000100 := by
   refine ⟨?_, ScottComparisons.baireFirstCountable⟩
