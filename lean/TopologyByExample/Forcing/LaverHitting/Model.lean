@@ -5,15 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LaverHitting.Preservation
-public import TopologyByExample.Forcing.LaverHitting.Reflect
-import TopologyByExample.Forcing.LaverHitting.Extension
+public import TopologyByExample.Forcing.Bridge.SmallHitting
+public import TopologyByExample.Forcing.Examples.LaverModel
+import TopologyByExample.Forcing.ConvergenceModels.OmegaHitting
+import TopologyByExample.Forcing.ProperIteration.Iterands
 
 /-!
-# Reflection and preservation in the Laver model
+# Small ω-hitting subfamilies and dominating reals in the Laver model
 
-Reflect the tests to an early stage. CH there bounds the size of the family,
-and the extension property preserves its effect on arbitrary new tests.
+Laver forcing preserves the sets which meet all infinite sets of a countable elementary submodel.
+So every ω-hitting family of the Laver model has an ω-hitting subfamily of size at most ℵ₁. The
+Laver reals show that the bounding number is greater than ℵ₁.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -25,26 +27,13 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel LaverReflect LaverHitting
+open TransitiveModel ProperIteration ProperPreservation
 
-/-- Reflect to a stage satisfying CH, then use preservation to
-produce small ω-hitting subfamilies. -/
+/-- In the Laver model every ω-hitting family has an ω-hitting subfamily of size at most ℵ₁. -/
 theorem smallHittingIn_laver (M : CTM.{u}) (hCH : CHIn M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (laverIterPoset M) G) :
-    SmallHittingIn (M.extend _ hG).carrier := by
-  intro H hm hi hh
-  obtain ⟨α, ha, E, hmE, hs, ht⟩ := laverReflect_hitting M hCH hG hm hi hh
-  let A := (laverReflectStage M hG ha).carrier
-  have hE := stage_subset M hG ha hmE
-  have hsub : E ⊆ powersetIn A ZFSet.omega := fun b hb ↦
-    (mem_powersetIn omega_mem).mpr ⟨trans hmE hb, (hi b (hs hb)).1⟩
-  have hP := stage_subset M hG ha (powersetIn_mem omega_mem)
-  refine ⟨E, hE, hs, hasInjectionIn_trans hE hP aleph1In_mem
-    (hasInjectionIn_of_subset hE hsub) (small M hG hCH ha omega_mem isCountableIn_omega), ?_⟩
-  exact Extension.preserves (S := laverIterSpec M) (hα := ZFSet.mem_insert _ _)
-    (laver_extension M) (laverIterSpec_allProper M)
-    (ZFSet.mem_insert_of_mem _ ha)
-    (isOrdinal_aleph2In.isTransitive _ ha) hG hmE ht
+    SmallHittingIn (M.extend _ hG).carrier :=
+  allPic_laver.smallHittingIn hCH supplies_laver_rowPreservingFor.stage hG
 
 /-- Every family of at most ℵ₁ functions is bounded by a later Laver real. -/
 theorem not_boundingNumberEqAleph1In_laver (M : CTM.{u}) (hCH : CHIn M.carrier)
@@ -52,7 +41,7 @@ theorem not_boundingNumberEqAleph1In_laver (M : CTM.{u}) (hCH : CHIn M.carrier)
     ¬ BoundingNumberEqAleph1In (M.extend _ hG).carrier := by
   rintro ⟨F, hm, hc, hf, hu⟩
   obtain ⟨α, ha, he⟩ := laverIter_catch_aleph1_family M hCH hG hm hf hc
-  let A := laverReflectStage M hG ha
+  let A := StageReflect.stage hG ha
   have hk := stageLaverFilter_isGeneric M ha hG
   let f := stageLaverReal M ha hG
   have hfn : ZFSet.IsFunc ZFSet.omega ZFSet.omega f :=
@@ -60,7 +49,7 @@ theorem not_boundingNumberEqAleph1In_laver (M : CTM.{u}) (hCH : CHIn M.carrier)
   let R := val G (laverAllRealsName M)
   have hR : R ∈ (M.extend _ hG).carrier :=
     ⟨_, laverAllRealsName_mem M, isName_laverAllRealsName M, rfl⟩
-  have hα := ground_subset M hG (trans aleph2In_mem ha)
+  have hα := StageReflect.ground_subset hG (trans aleph2In_mem ha)
   have hd : Definable1 (M.extend _ hG).carrier (fun z ↦ ZFSet.pair α z ∈ R) :=
     ((Delta0Pred.pair_mem_const trans nonempty hR 0 1).spec hα).toDefinable
   have hfm : f ∈ (M.extend _ hG).carrier := by

@@ -7,13 +7,12 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.Rows.Successor
 public import TopologyByExample.Forcing.SouslinFree.Countable.Family
-import all TopologyByExample.Forcing.LaverHitting.Rows
-import all TopologyByExample.Forcing.PPoint.LimitMaster
-import all TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.Iteration.Splice
-import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
+import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.Iteration.Splice
+import TopologyByExample.Forcing.PartitionForcing.Definability
+import all TopologyByExample.Forcing.Iteration.CountableSupport
+import all TopologyByExample.Forcing.PPoint.LimitMaster
 
 /-!
 # Families which catch the rows of a relation with many rows

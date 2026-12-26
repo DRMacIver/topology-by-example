@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LaverHitting.Rows
+public import TopologyByExample.Forcing.LaverHitting.Tests
+public import TopologyByExample.Forcing.PPoint.LimitMaster
 
 /-!
-# Choosing a witness below a prefix master condition
+# Common parameters for two stages
 
-First put both posets, the conditions and a test name into one elementary
-submodel. Properness supplies the first master condition. Strengthen it
-to select a member of the named family hitting the generic submodel.
+To extend a condition of an earlier stage to a later stage, put both posets, the conditions and a
+test name into one countable elementary submodel.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -26,7 +26,7 @@ namespace TopologyByExample.Forcing.LaverHitting
 
 open TransitiveModel
 
-variable {M : CTM.{u}} {P Q : ForcingPoset M.carrier} {N p r q τ σ δ β θ : ZFSet.{u}}
+variable {M : CTM.{u}} {P Q : ForcingPoset M.carrier} {N p δ β θ : ZFSet.{u}}
 
 /-- Parameters in a common elementary submodel for the two stages. -/
 structure Parameters (M : CTM.{u}) (P Q : ForcingPoset M.carrier)
@@ -73,42 +73,5 @@ theorem exists_parameters (M : CTM.{u}) (P Q : ForcingPoset M.carrier)
   obtain ⟨hβ, hc⟩ := elemSubmodel_pair_proj_mem ht hr he.2.2 b₁
   obtain ⟨hf, hδ⟩ := elemSubmodel_pair_proj_mem ht hr he.2.2 b₂
   exact ⟨θ, N, ht, hr, hl, he, hw, hz, hP, hL, hQ, hR, hβ, hc, hf, hδ⟩
-
-/-- Strengthen the restricted condition and choose a name meeting all tests
-in the prefix submodel. -/
-theorem Parameters.witness (h : Parameters M P Q β p δ θ N)
-    (hP : IsProperIn M.carrier P) (hp : restrict p β ∈ P.P)
-    (hs : σ ∈ M.carrier) (hn : IsName P.P σ)
-    (hh : ∀ K, ∀ hK : IsGeneric P K, restrict p β ∈ K →
-      OmegaHittingIn (M.extend P hK).carrier (val K σ)) :
-    ∃ τ ∈ M.carrier, IsName P.P τ ∧ ∃ q, P.Le q (restrict p β) ∧
-      IsNGenericIn M.carrier P N q ∧ HitAt M P N τ q ∧
-      ∀ K, IsGeneric P K → q ∈ K → val K τ ∈ val K σ := by
-  obtain ⟨r, hr, hrp, hg⟩ := hP θ h.mem h.regular h.large h.prefixPower N h.elem
-    h.prefixSet h.prefixOrder _ hp h.restriction
-  obtain ⟨G, hG, hrG⟩ := exists_generic M P hr
-  obtain ⟨τ, ht, hnt, t, htG, hval, hit⟩ :=
-    local_witness hG hs hn h.elem.1 h.elem.2.1 (hh _ hG (hG.upward hrG hp hrp))
-  obtain ⟨q, hq, hqr, hqt⟩ := hG.directed hrG htG
-  refine ⟨τ, ht, hnt, q, hqr.trans hrp, ⟨hG.subset hq, ?_⟩, ?_, ?_⟩
-  · exact fun D hD hd he s hsq ↦ hg.2 D hD hd he s (hsq.trans hqr)
-  · exact fun K hK hk ↦ hit K hK (hK.upward hk (hG.subset htG) hqt)
-  exact fun K hK hk ↦ hval K hK (hK.upward hk (hG.subset htG) hqt)
-
-/-- A master condition preserving the hitting property handles every row
-of the named array in every generic extension containing it. -/
-theorem Parameters.meets (h : Parameters M P Q β p δ θ N) (hd : IsName Q.P δ)
-    (hg : IsNGenericIn M.carrier Q N r) (hit : HitAt M Q N τ r)
-    {G : Set ZFSet.{u}} (hG : IsGeneric Q G) (hr : r ∈ G)
-    (ha : Tests ZFSet.omega (val G δ)) :
-    Meets ZFSet.omega (val G δ) (val G τ) := by
-  have hw := h.regular.1.1.isTransitive.mem_trans omega_mem_aleph1In h.large
-  have he := elemSubmodel_generic_extension M Q h.mem h.regular hw h.power h.elem
-    h.fullSet h.fullOrder hg hG hr
-  have ht := subset_genericExtension Q hG.one_mem h.mem
-  have hreg := isRegularCardinalIn_of_mem_heredCardLtIn M Q h.mem h.regular hw
-    (h.elem.2.2.1 h.fullSet) hG
-  exact meets_of_elem (V := (M.extend Q hG).carrier) ht hreg hw he.2.2
-    ((mem_genericSubmodel_iff Q hG.one_mem).mpr ⟨_, h.name, hd, rfl⟩) ha (hit G hG hr)
 
 end TopologyByExample.Forcing.LaverHitting

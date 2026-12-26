@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.SouslinFree.Countable.Projection
 public import TopologyByExample.Forcing.PPoint.LimitSetup
-public import TopologyByExample.Forcing.LaverHitting.Labels
+public import TopologyByExample.Forcing.LaverHitting.LimitFusion
 
 /-!
 # Recording labels with their hitting witnesses

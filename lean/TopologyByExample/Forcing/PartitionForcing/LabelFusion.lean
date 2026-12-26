@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LaverHitting.Track
+public import TopologyByExample.Forcing.LaverHitting.LimitFusion
+public import TopologyByExample.Forcing.PPoint.LimitCompare
 import TopologyByExample.Forcing.PPoint.LimitPairs
 import all TopologyByExample.Forcing.Iteration.CountableSupport
 

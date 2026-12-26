@@ -5,13 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Countable.Successor
 public import TopologyByExample.Forcing.LaverHitting.Witness
-import all TopologyByExample.Forcing.LaverHitting.Rows
-import all TopologyByExample.Forcing.PPoint.LimitMaster
-import all TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.Iteration.Splice
+public import TopologyByExample.Forcing.SouslinFree.Countable.Successor
 import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.Iteration.Splice
+import all TopologyByExample.Forcing.Iteration.CountableSupport
+import all TopologyByExample.Forcing.PPoint.LimitMaster
 
 /-!
 # Families preserved by countable support iterations with row preserving iterands
