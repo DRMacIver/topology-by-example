@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4052
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Fans.op4052
+notes: >-
+  Yes. If X is a fan and Y is a metric continuum whose second or third symmetric product
+  is homeomorphic to that of X, then Y is homeomorphic to X. For n = 2 the vertex v of the
+  fan is recovered from the centres of two-dimensional books, the products of a simple
+  triod and an arc: the closure of the set of these centres consists of all sets {v, x}, a
+  copy of X. For n = 3 one also uses the centres of three-dimensional books. The case n =
+  2 is contained in a theorem of J. G. Anaya, E. Castañeda-Alvarado and A. Illanes
+  (Continua with unique symmetric product, 2013). The question is due to A. Illanes.
+points: 60

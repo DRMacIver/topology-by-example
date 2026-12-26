@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2710
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OrdinalCube.op2710
+notes: >-
+  Yes. The space is a Tychonoff scattered space. Over each element i of a large ordinal it
+  has countably many isolated points, lying over a countable dense subset of the square,
+  and one further point (i, c(i)), where the point c(i) of the square depends on the
+  cofinality of i. A neighbourhood of (i, c(i)) contains all points of the space over (b,
+  i) × O for some b < i and some neighbourhood O of c(i). The space has a well-order in
+  which every set {y : y ≤ x} is clopen. So the minimum of two points is a continuous weak
+  selection. The small inductive dimension is at least 2, because the square has small
+  inductive dimension 2.
+points: 60

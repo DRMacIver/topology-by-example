@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11536
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitTorus.op11536
+notes: >-
+  The space is the 2-torus in which every point is split into two sides along a linear
+  foliation of transcendental slope. A homeomorphism acts affinely on the leaves, with
+  factor 1 if it maps upper sides to upper sides, so in general two points cannot be
+  interchanged. The space is homogeneous, compact and Hausdorff, but not metrizable; the
+  statement does not ask for metrizability. The answer was already known: K. Kuperberg's
+  homogeneous continuum that is not bihomogeneous (Trans. Amer. Math. Soc. 321 (1990),
+  129-143) is a metrizable example. The space here is a different one, and her
+  construction is not used.
+points: 90

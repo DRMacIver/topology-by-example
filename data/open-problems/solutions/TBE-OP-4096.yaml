@@ -1,0 +1,38 @@
+problem_id: TBE-OP-4096
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.BetaNatOperators.op4096_of_eq
+    forcing_declaration: TopologyByExample.Forcing.pseudoIntersectionNumberEqContinuumIndependentOfZFC
+    notes: >-
+      Yes, if 𝔭 = 𝔠. If 𝔭 = 𝔠, then gr = 𝔭. The space of ultrafilters on the natural numbers
+      has weight 𝔠 and the Grothendieck property, by a classical theorem of Grothendieck. On
+      the other hand, an infinite compact space without nontrivial convergent sequences has
+      weight at least the splitting number, which is at least 𝔭. This is immediate from the
+      known bounds 𝔭 ≤ gr ≤ 𝔠.
+    points: 30
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SequenceWeights.not_op4096
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.SequenceWeights.hypothesisConsistent
+    notes: >-
+      No, if 𝔭 = ℵ₁ < 𝔰, which is consistent with ZFC. A compact space with a nontrivial
+      convergent sequence does not have the Grothendieck property, as one sees by restricting
+      functions to the sequence. Compact spaces of weight below the splitting number 𝔰 are
+      sequentially compact, so the least weight gr of an infinite compact space with the
+      property is at least 𝔰. Hence gr ≠ 𝔭 in a model of 𝔭 = ℵ₁ < 𝔰. That it is consistent
+      that no Boolean algebra of size 𝔭 has the Grothendieck property is due to A. Avilés, F.
+      Cabello Sánchez, J. M. F. Castillo, M. González and Y. Moreno (Separably Injective
+      Banach Spaces, LNM 2132, Proposition 6.18), as reported by D. Głodkowski and A. Widz
+      (arXiv:2401.13145).
+    points: 30

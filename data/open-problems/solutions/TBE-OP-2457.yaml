@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2457
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ClosedUnions.op2457
+notes: >-
+  No, for every n ≥ 4. A normal space covered by 2^j closed sets of large inductive
+  dimension at most one has large inductive dimension at most j + 1. So a union of four
+  such sets has dimension at most 3, and in general a union of n ≥ 4 such sets has
+  dimension less than n. The formal refutation uses n = 4.
+points: 60

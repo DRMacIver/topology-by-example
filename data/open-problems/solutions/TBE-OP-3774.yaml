@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3774
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderPoints.op3774
+notes: >-
+  No. The counterexample is κ = 𝔠 and the remainder ℕ* of the natural numbers. Every
+  infinite closed subset of ℕ* has 2^𝔠 points, but ℕ* itself has only 2^𝔠 points, which is
+  less than 2^(2^𝔠). The conclusion with 2^(2^κ) is what fails here; the version with 2^κ
+  is not addressed.
+points: 60

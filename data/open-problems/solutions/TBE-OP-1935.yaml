@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1935
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DugundjiCosets.op1935
+notes: >-
+  The stabilizer of a compact G_δ subset K of the paratopological group is a compact group H
+  that acts on K by translations with a metrizable orbit space. Continuous functions on K
+  give open metric coordinates over the orbit space, and liftings from zero-dimensional
+  compacta are extended one coordinate at a time by Zorn's lemma and Michael's selection
+  theorem for zero-dimensional spaces. So K is a Dugundji compactum. The Peter-Weyl theorem
+  is not used.
+points: 60

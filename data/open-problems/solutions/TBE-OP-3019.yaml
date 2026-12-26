@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3019
+resolution: consistent
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LongSpectrum.op3019_of_diamond
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+notes: >-
+  Yes, under the diamond principle: there is a space whose Rothberger subspaces have
+  exactly the types 0, 1, ..., omega_1 in the game where ONE plays open covers and TWO
+  picks one member of each. It is the union of countably many copies of a tree of height
+  nu for every countable ordinal nu, built from ladders with coherent restrictions which
+  guess clubs, and one point whose neighbourhoods contain almost all of the trees; n
+  copies of the tree of height nu have type omega*nu + n. This shows that the statement is
+  consistent with ZFC; whether ZFC alone proves it remains unanswered here.
+points: 30

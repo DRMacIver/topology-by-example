@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2385
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PsiCompletion.op2385
+notes: >-
+  The group is the free abelian group on the space of an infinite maximal almost disjoint
+  family, with a zero-dimensional paratopological group topology in which points are G_δ
+  sets. The space of the family is a closed subspace of the group that is pseudocompact and
+  not compact. So the group is not Dieudonné complete.
+points: 60

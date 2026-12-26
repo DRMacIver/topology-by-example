@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3641
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PseudoCircleRetract.op3641
+notes: >-
+  Yes: every pseudo-circle is a retract of every hereditarily indecomposable metric
+  continuum containing it. The hypothesis that the containing continuum has dimension one
+  is not needed. The maps of the pseudo-circle onto the circle with small fibres are
+  homotopic to each other up to a reflection of the circle, because a plane continuum with
+  an essential map to the circle has one which is not a proper power. One of these maps
+  extends to the whole continuum, and it is lifted step by step through maps of degree
+  one, which are factored into simple folds; for a fold the covers of Krasinkiewicz and
+  Minc are used.
+points: 60

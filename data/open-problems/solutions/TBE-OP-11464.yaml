@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11464
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GraphLines.op11464
+notes: >-
+  Between two copies of the least ordinal of cardinality 𝔠 take a rigid comparability graph,
+  and code it by a symmetrized cofinite topology on lines. The space is symmetrizable, and
+  its points are not G_δ sets. All homeomorphisms are commuting involutions, so the
+  homeomorphism group is an abelian torsion group.
+points: 10

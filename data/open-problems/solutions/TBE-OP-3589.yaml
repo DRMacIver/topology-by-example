@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3589
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DivisibleCone.op3589
+notes: >-
+  Take the free abelian group on a set whose cardinality is the successor of the continuum,
+  where a basic neighbourhood of zero consists of the non-negative vectors whose coordinates
+  on a finite set are divisible by 2^n. This Hausdorff paratopological group has countable
+  cellularity by a delta-system argument. If the translates of the cone of non-negative
+  vectors by a set A cover the group, then every coordinate belongs to the support of a
+  member of A, so the index of narrowness is larger than 2^ω.
+points: 60

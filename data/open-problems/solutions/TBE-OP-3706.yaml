@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3706
+resolution: literature_resolution
+side: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DowPorter.not_op3706
+notes: >-
+  No, because there may be no such topology at all. There is an R-closed space, due to A.
+  Dow and J. Porter (Embeddings in R-closed spaces, Topology Appl. 15 (1983), 45-58), such
+  that every coarser regular T₁ topology on it has a strictly coarser regular T₁ topology.
+  So it has no coarser minimal regular topology. The survey of L. Friedler, M. Girou, D.
+  Pettey and J. Porter (Topology Proc. 17 (1992), Question 17) records this example and
+  leaves open whether the coarser minimal regular topology is unique when one exists. The
+  example does not settle that question.
+points: 60

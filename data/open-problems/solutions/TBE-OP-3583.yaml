@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3583
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.AffineOrdered.op3583
+notes: >-
+  The example is the affine group over the hyperreal numbers, or any ordered field in which
+  each sequence of positive elements has a positive lower bound. The affine group of an
+  ordered field is a minimal Hausdorff group. Here all G_δ sets are open, but the pairs with
+  positive and with negative translation part are disjoint open sets with a common limit, so
+  the group is not a Moscow space.
+points: 60
