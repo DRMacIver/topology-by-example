@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.BoundedOrbits
+public import TopologyByExample.Theorems.CompactOrbitTraps
 public import Mathlib.Topology.MetricSpace.Contracting
 import Mathlib.Topology.Constructions.SumProd
 import Mathlib.Tactic.Linarith
@@ -38,13 +38,7 @@ theorem mem_boundedOrbitSet_of_tendsto_iterate {f : X → X} {x y : X} {p : ℕ}
     x ∈ boundedOrbitSet f := by
   let S := insert y (range (fun n : ℕ ↦ (f^[p])^[n] x))
   have hs : IsCompact S := ht.isCompact_insert_range
-  have hb : IsBounded (⋃ i ∈ Iio p, f^[i] '' S) :=
-    (isBounded_biUnion (finite_Iio p)).mpr fun i _ ↦ (hs.image (hf.iterate i)).isBounded
-  apply hb.subset
-  rintro _ ⟨n, rfl⟩
-  refine mem_iUnion₂.mpr ⟨n % p, Nat.mod_lt n hp, _, Or.inr ⟨n / p, rfl⟩, ?_⟩
-  dsimp only
-  rw [← iterate_mul, ← iterate_add_apply, Nat.mod_add_div]
+  exact mem_boundedOrbitSet_of_compact_returns hf hp hs fun n ↦ Or.inr ⟨n, rfl⟩
 
 /-- A uniform contraction estimate close to a fixed point persists on a common
 invariant closed ball for all sufficiently close parameters. -/
