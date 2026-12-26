@@ -1,0 +1,20 @@
+problem_id: TBE-OP-1890
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpOrdinalCover.op1890
+notes: >-
+  Yes in ZFC. Tkachuk, A Cp-Theory Problem Book, vol. 1, Problem 4.5.8,
+  p. 454. Use finite rational thresholds avoiding the range and choose
+  the first truncation whose assigned open neighbourhood covers the
+  function. At each jump the pattern on the preceding compact countable
+  interval, and the truncation position up to that jump, are countable
+  data. Separability of the corresponding power of the naturals yields
+  countably many colours recording these data at common jumps. At a
+  limit point of one colour, its last jump forces the earlier pattern to
+  persist and the assigned truncation to stabilize. The closures therefore
+  form discrete families refining the given cover.
