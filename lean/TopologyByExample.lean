@@ -5898,3 +5898,5 @@ public import TopologyByExample.Theorems.LocalProductPaths
 public import TopologyByExample.Theorems.NeighbourhoodRetracts
 public import TopologyByExample.Spaces.DescendingSpheres
 public import TopologyByExample.Spaces.DescendingSpheresLC
+public import TopologyByExample.Spaces.DescendingSpheresModel
+public import TopologyByExample.Spaces.DescendingSpheresProperties

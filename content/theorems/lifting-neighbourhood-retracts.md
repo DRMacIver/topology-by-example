@@ -9,7 +9,7 @@ lean: TopologyByExample.retract_nhds_prod
 ---
 ## Statement
 
-Let $p \in X$ and let $b$ be a least point of $Y$ in the
+Fix a space $A$. Let $p \in X$ and let $b$ be a least point of $Y$ in the
 [specialisation preorder](../glossary/specialisation-preorder.md).
 Suppose that every neighbourhood $U$ of $p$ admits continuous maps
 $$
@@ -17,8 +17,9 @@ A \xrightarrow{i} U \xrightarrow{q} A,\qquad q i = \mathrm{id}_A,
 $$
 and a point $x \in U$ such that each $i(a)$ equals $x$ or lies above
 $p$ in the specialisation preorder of $X$, with equality allowed.
-Then $A$ is a retract of every neighbourhood of $(p,b)$ in the
-[product](../operators/product.md) $X \times Y$.
+Then every neighbourhood of $(p,b)$ in the
+[product](../operators/product.md) $X \times Y$ contains a
+[retract](../glossary/homotopy-and-retract.md) homeomorphic to $A$.
 
 ## Proof
 

@@ -3976,3 +3976,7 @@ General results extracted from solutions of open problems:
   countable compact open basis of the descending two-spheres.
 - `Spaces/DescendingSpheresLC` contracts the next basic neighbourhood
   inside the current one.
+- `Spaces/DescendingSpheresModel` gives the basic tails the homotopy type of
+  McCord's six-point two-sphere and exhibits a retract in every neighbourhood.
+- `Spaces/DescendingSpheresProperties` proves local simple connectedness and the
+  obstruction to weak local contractibility, also in the product with the right order interval.
