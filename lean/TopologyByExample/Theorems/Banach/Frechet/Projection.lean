@@ -33,47 +33,68 @@ def IsNearHomeomorphism {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 namespace Frechet.Control
 
-variable {U : Set (Lines × Lines)} (c : Control U)
+variable {A : Type*} [MetricSpace A] {U : Set ((A × Lines) × A × Lines)} (c : Control U)
+
+/-- Interleave the two streams while keeping the metric parameter fixed. -/
+def paramPath (n : ℕ) (t : ℝ) : (A × Lines) × Lines ≃ₜ A × Lines :=
+  (Homeomorph.prodAssoc ..).trans ((Homeomorph.refl _).prodCongr (path n t))
+
+theorem paramPath_end (n : ℕ) : paramPath (A := A) n 1 = paramPath (n + 1) 0 := by
+  simp only [paramPath, path_end]
+
+theorem continuous_paramPath (n : ℕ) :
+    Continuous fun p : ℝ × (A × Lines) × Lines ↦ paramPath n p.1 p.2 :=
+  (continuous_fst.comp (continuous_fst.comp continuous_snd)).prodMk
+    ((continuous_path n).comp (continuous_fst.prodMk
+      ((continuous_snd.comp (continuous_fst.comp continuous_snd)).prodMk
+        (continuous_snd.comp continuous_snd))))
+
+theorem continuous_paramPath_symm (n : ℕ) :
+    Continuous fun p : ℝ × A × Lines ↦ (paramPath n p.1).symm p.2 := by
+  have hc : Continuous fun p : ℝ × A × Lines ↦ (path n p.1).symm p.2.2 :=
+    (continuous_path_symm n).comp (continuous_fst.prodMk (continuous_snd.comp continuous_snd))
+  exact ((continuous_fst.comp continuous_snd).prodMk hc.fst).prodMk hc.snd
 
 /-- The homeomorphism selected by the leading coordinates of the point. -/
-def chosen (x : Lines) : Lines × Lines ≃ₜ Lines :=
-  path (c.stage x) (c.param (c.stage x) x)
+def chosen (x : A × Lines) : (A × Lines) × Lines ≃ₜ A × Lines :=
+  paramPath (c.stage x) (c.param (c.stage x) x)
 
-theorem chosen_eq {x y : Lines} (h : prefixOf (c.stage x) y = prefixOf (c.stage x) x) :
+theorem chosen_eq {x y : A × Lines} (h : prefixOf (c.stage x) y = prefixOf (c.stage x) x) :
     c.chosen y = c.chosen x := by
   obtain ⟨hs, hp⟩ := c.stage_of_prefix_eq h
   rw [chosen, chosen, hs, hp]
 
 theorem continuous_chosen :
-    Continuous fun u : Lines × Lines ↦ c.chosen u.1 u := by
+    Continuous fun u : (A × Lines) × Lines ↦ c.chosen u.1 u := by
   refine (c.locallyFinite_piece.preimage_continuous continuous_fst).continuous
     (by rw [← preimage_iUnion, pieces_cover, preimage_univ])
     (fun i ↦ (c.isClosed_piece i).preimage continuous_fst) fun n ↦ ?_
-  refine ((continuous_path n).comp
+  refine ((continuous_paramPath n).comp
     (((c.continuous_param n).comp continuous_fst).prodMk continuous_id)).continuousOn.congr ?_
   intro u hu
-  exact congrArg (fun e : Lines × Lines ≃ₜ Lines ↦ e u)
-    (c.glue path path_end (show u.1 ∈ c.piece n from hu))
+  exact congrArg (fun e : (A × Lines) × Lines ≃ₜ A × Lines ↦ e u)
+    (c.glue paramPath paramPath_end (show u.1 ∈ c.piece n from hu))
 
 theorem continuous_chosen_symm :
-    Continuous fun x : Lines ↦ (c.chosen x).symm x := by
+    Continuous fun x : A × Lines ↦ (c.chosen x).symm x := by
   refine c.locallyFinite_piece.continuous c.pieces_cover c.isClosed_piece fun n ↦ ?_
-  refine ((continuous_path_symm n).comp
+  refine ((continuous_paramPath_symm n).comp
     ((c.continuous_param n).prodMk continuous_id)).continuousOn.congr ?_
   intro x hx
-  exact congrArg (fun e : Lines × Lines ≃ₜ Lines ↦ e.symm x) (c.glue path path_end hx)
+  exact congrArg (fun e : (A × Lines) × Lines ≃ₜ A × Lines ↦ e.symm x)
+    (c.glue paramPath paramPath_end hx)
 
-theorem prefix_chosen (u : Lines × Lines) :
+theorem prefix_chosen (u : (A × Lines) × Lines) :
     prefixOf (c.stage u.1) (c.chosen u.1 u) = prefixOf (c.stage u.1) u.1 :=
-  funext fun i ↦ path_prefix _ _ u i.isLt
+  Prod.ext rfl <| funext fun i ↦ path_prefix _ _ (u.1.2, u.2) i.isLt
 
-theorem prefix_chosen_symm (x : Lines) :
+theorem prefix_chosen_symm (x : A × Lines) :
     prefixOf (c.stage x) ((c.chosen x).symm x).1 = prefixOf (c.stage x) x :=
-  funext fun i ↦ path_symm_prefix _ _ x i.isLt
+  Prod.ext rfl <| funext fun i ↦ path_symm_prefix _ _ x.2 i.isLt
 
 /-- A controlled approximation to the first projection. The same rule
 selects the inverse, since the path preserves the controlling prefix. -/
-def approximation : Lines × Lines ≃ₜ Lines where
+def approximation : (A × Lines) × Lines ≃ₜ A × Lines where
   toFun u := c.chosen u.1 u
   invFun x := (c.chosen x).symm x
   left_inv u := by
@@ -85,30 +106,42 @@ def approximation : Lines × Lines ≃ₜ Lines where
   continuous_toFun := c.continuous_chosen
   continuous_invFun := c.continuous_chosen_symm
 
-theorem close_approximation (u : Lines × Lines) : (u.1, c.approximation u) ∈ U :=
+theorem close_approximation (u : (A × Lines) × Lines) : (u.1, c.approximation u) ∈ U :=
   c.close _ _ _ (zero_lt_one.trans_le (c.stage_le u.1)) (c.prefix_chosen u)
 
 end Frechet.Control
 
 open Frechet
 
-/-- The projection of a product of two copies of the countable real power
-is a near-homeomorphism. -/
-theorem isNearHomeomorphism_fst_lines : IsNearHomeomorphism (@Prod.fst Lines Lines) := by
+/-- The approximation of the projection may depend on a metric parameter. -/
+theorem isNearHomeomorphism_fst_param (A : Type*) [MetricSpace A] :
+    IsNearHomeomorphism (@Prod.fst (A × Lines) Lines) := by
   intro U ho hd
   obtain ⟨c⟩ := Control.nonempty ho hd
   exact ⟨c.approximation, c.close_approximation⟩
 
-/-- Project along a factor homeomorphic to the countable real power. -/
-theorem isNearHomeomorphism_fst {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    (e : X ≃ₜ Lines) (f : Y ≃ₜ Lines) : IsNearHomeomorphism (@Prod.fst X Y) := by
+/-- Project away a copy of the countable real power when another such
+factor remains. -/
+theorem isNearHomeomorphism_fst_factor {A X Y : Type*} [MetricSpace A]
+    [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ A × Lines) (f : Y ≃ₜ Lines) :
+    IsNearHomeomorphism (@Prod.fst X Y) := by
   intro U ho hd
-  let g : Lines × Lines → X × X := fun p ↦ (e.symm p.1, e.symm p.2)
-  obtain ⟨h, hh⟩ := isNearHomeomorphism_fst_lines (g ⁻¹' U)
+  let g : (A × Lines) × A × Lines → X × X := fun p ↦ (e.symm p.1, e.symm p.2)
+  obtain ⟨h, hh⟩ := isNearHomeomorphism_fst_param A (g ⁻¹' U)
     (ho.preimage (by unfold g; fun_prop)) (fun y ↦ hd (e.symm y))
   refine ⟨((e.prodCongr f).trans h).trans e.symm, fun x ↦ ?_⟩
   have hx : (e.symm (e x.1), e.symm (h (e x.1, f x.2))) ∈ U := hh (e x.1, f x.2)
   rw [Homeomorph.symm_apply_apply] at hx
   exact hx
+
+/-- Project along a factor homeomorphic to the countable real power. -/
+theorem isNearHomeomorphism_fst {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : X ≃ₜ Lines) (f : Y ≃ₜ Lines) : IsNearHomeomorphism (@Prod.fst X Y) :=
+  isNearHomeomorphism_fst_factor (e.trans (Homeomorph.uniqueProd Unit Lines).symm) f
+
+/-- The projection of a product of two copies of the countable real power
+is a near-homeomorphism. -/
+theorem isNearHomeomorphism_fst_lines : IsNearHomeomorphism (@Prod.fst Lines Lines) :=
+  isNearHomeomorphism_fst (.refl _) (.refl _)
 
 end TopologyByExample.Banach

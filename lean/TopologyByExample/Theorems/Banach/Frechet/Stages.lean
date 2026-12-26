@@ -27,34 +27,36 @@ noncomputable section
 
 namespace TopologyByExample.Banach.Frechet.Control
 
-variable {U : Set (Lines × Lines)} (c : Control U)
+variable {A : Type*} [MetricSpace A]
 
-theorem exists_le (x : Lines) : ∃ n, 1 ≤ c.w n x := by
+variable {U : Set ((A × Lines) × A × Lines)} (c : Control U)
+
+theorem exists_le (x : A × Lines) : ∃ n, 1 ≤ c.w n x := by
   obtain ⟨n, hn⟩ := c.large x
   exact ⟨n, hn.le⟩
 
 /-- The first stage where the score reaches the threshold. -/
-def stage (x : Lines) : ℕ := Nat.find (c.exists_le x)
+def stage (x : A × Lines) : ℕ := Nat.find (c.exists_le x)
 
-theorem stage_le (x : Lines) : 1 ≤ c.w (c.stage x) x :=
+theorem stage_le (x : A × Lines) : 1 ≤ c.w (c.stage x) x :=
   Nat.find_spec (c.exists_le x)
 
-theorem before_stage {x : Lines} {i : ℕ} (h : i < c.stage x) : c.w i x < 1 :=
+theorem before_stage {x : A × Lines} {i : ℕ} (h : i < c.stage x) : c.w i x < 1 :=
   lt_of_not_ge (Nat.find_min (c.exists_le x) h)
 
 /-- The closed set where stage n can be used. -/
-def piece (n : ℕ) : Set Lines :=
+def piece (n : ℕ) : Set (A × Lines) :=
   {x | 1 ≤ c.w n x} ∩ ⋂ i : Fin n, {x | c.w i x ≤ 1}
 
 theorem isClosed_piece (n : ℕ) : IsClosed (c.piece n) :=
   (isClosed_le continuous_const (c.cont n)).inter <| isClosed_iInter fun i ↦
     isClosed_le (c.cont i) continuous_const
 
-theorem piece_bound {x : Lines} {n : ℕ} (h : x ∈ c.piece n) {i : ℕ} (hi : i < n) :
+theorem piece_bound {x : A × Lines} {n : ℕ} (h : x ∈ c.piece n) {i : ℕ} (hi : i < n) :
     c.w i x ≤ 1 :=
   mem_iInter.mp h.2 ⟨i, hi⟩
 
-theorem mem_piece (x : Lines) : x ∈ c.piece (c.stage x) :=
+theorem mem_piece (x : A × Lines) : x ∈ c.piece (c.stage x) :=
   ⟨c.stage_le x, mem_iInter.mpr fun i ↦ (c.before_stage i.isLt).le⟩
 
 theorem pieces_cover : ⋃ n, c.piece n = univ :=
@@ -69,13 +71,13 @@ theorem locallyFinite_piece : LocallyFinite c.piece := by
   exact le_of_not_gt fun hm ↦ (not_lt_of_ge (c.piece_bound hy hm)) h
 
 /-- Position on the stage path. At the upper boundary of a piece it is zero. -/
-def param (n : ℕ) (x : Lines) : ℝ := max 0 (2 - c.w n x)
+def param (n : ℕ) (x : A × Lines) : ℝ := max 0 (2 - c.w n x)
 
 theorem continuous_param (n : ℕ) : Continuous (c.param n) :=
   continuous_const.max (continuous_const.sub (c.cont n))
 
 theorem glue {Y : Type*} (g : ℕ → ℝ → Y) (hend : ∀ n, g n 1 = g (n + 1) 0)
-    {m : ℕ} {x : Lines} (h : x ∈ c.piece m) :
+    {m : ℕ} {x : A × Lines} (h : x ∈ c.piece m) :
     g (c.stage x) (c.param (c.stage x) x) = g m (c.param m x) := by
   have hle : c.stage x ≤ m := Nat.find_min' (c.exists_le x) h.1
   rcases hle.eq_or_lt with he | hlt
@@ -88,7 +90,7 @@ theorem glue {Y : Type*} (g : ℕ → ℝ → Y) (hend : ∀ n, g n 1 = g (n + 1
   norm_num
   exact hend _
 
-theorem stage_of_prefix_eq {x y : Lines}
+theorem stage_of_prefix_eq {x y : A × Lines}
     (h : prefixOf (c.stage x) y = prefixOf (c.stage x) x) :
     c.stage y = c.stage x ∧ c.param (c.stage x) y = c.param (c.stage x) x := by
   have hw := c.agree _ x y h

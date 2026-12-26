@@ -28,10 +28,12 @@ open Set Topology
 
 namespace TopologyByExample.Banach.Frechet
 
+variable {A : Type*} [MetricSpace A]
+
 /-- A continuous family of scores for the accuracy required at each point. -/
-structure Control (U : Set (Lines × Lines)) where
-  /-- Score depending only on the initial n coordinates. -/
-  w : ℕ → Lines → ℝ
+structure Control (U : Set ((A × Lines) × A × Lines)) where
+  /-- Score depending on the parameter and the initial n coordinates. -/
+  w : ℕ → A × Lines → ℝ
   cont : ∀ n, Continuous (w n)
   nonneg : ∀ n x, 0 ≤ w n x
   double : ∀ n x, 2 * w n x ≤ w (n + 1) x
@@ -39,18 +41,21 @@ structure Control (U : Set (Lines × Lines)) where
   agree : ∀ n x y, prefixOf n y = prefixOf n x → w n y = w n x
   close : ∀ n x y, 0 < w n x → prefixOf n y = prefixOf n x → (x, y) ∈ U
 
-theorem prefixOf_eq_of_le {x y : Lines} {i n : ℕ} (hi : i ≤ n)
+omit [MetricSpace A] in
+theorem prefixOf_eq_of_le {x y : A × Lines} {i n : ℕ} (hi : i ≤ n)
     (he : prefixOf n y = prefixOf n x) : prefixOf i y = prefixOf i x :=
-  funext fun j ↦ congrFun he ⟨j.val, j.isLt.trans_le hi⟩
+  have he₁ := congrArg Prod.fst he
+  Prod.ext he₁ <| funext fun j ↦
+    congrFun (congrArg Prod.snd he) ⟨j.val, j.isLt.trans_le hi⟩
 
 namespace Control
 
-variable {U : Set (Lines × Lines)}
+variable {U : Set ((A × Lines) × A × Lines)}
 
 /-- A neighbourhood of the diagonal admits control by finite prefixes. -/
 theorem nonempty (ho : IsOpen U) (hd : ∀ x, (x, x) ∈ U) : Nonempty (Control U) := by
   obtain ⟨f, hf, hn, hp, hm⟩ := exists_prefix_tests ho hd
-  let s (n : ℕ) (x : Lines) := ∑ i ∈ Finset.range (n + 1), f i (prefixOf i x)
+  let s (n : ℕ) (x : A × Lines) := ∑ i ∈ Finset.range (n + 1), f i (prefixOf i x)
   have hs (n x) : 0 ≤ s n x := Finset.sum_nonneg fun _ _ ↦ hn _ _
   have hle (n x) : s n x ≤ s (n + 1) x := by
     unfold s
@@ -84,7 +89,7 @@ theorem nonempty (ho : IsOpen U) (hd : ∀ x, (x, x) ∈ U) : Nonempty (Control 
       exact prefixOf_eq_of_le (Nat.le_of_lt_succ (Finset.mem_range.mp hi)) he
     simp [hz] at h
 
-theorem mono (c : Control U) (x : Lines) : Monotone fun n ↦ c.w n x :=
+theorem mono (c : Control U) (x : A × Lines) : Monotone fun n ↦ c.w n x :=
   monotone_nat_of_le_succ fun n ↦ (by linarith [c.double n x, c.nonneg n x])
 
 end Control

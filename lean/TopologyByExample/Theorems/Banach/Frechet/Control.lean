@@ -15,7 +15,8 @@ import Mathlib.Tactic.Linarith
 
 For each open neighbourhood of the diagonal in the square of real sequence
 space, choose a continuous nonnegative test on each space of finite prefixes.
-A positive score means that all continuations are close. Each real sequence
+A positive score means that all continuations are close. Each pair consisting
+of a metric parameter and a sequence
 eventually passes such a test.
 
 This file was written by Codex (OpenAI's AI model) working under the direction
@@ -28,18 +29,22 @@ open Set Topology Filter Metric
 
 namespace TopologyByExample.Banach.Frechet
 
-/-- The first n terms of a real sequence. -/
-def prefixOf (n : ℕ) (x : Lines) : Fin n → ℝ := fun i ↦ x i
+variable {A : Type*} [MetricSpace A]
 
-theorem continuous_prefixOf (n : ℕ) : Continuous (prefixOf n) :=
-  continuous_pi fun i ↦ continuous_apply i.val
+/-- The parameter and the first n terms of a real sequence. -/
+def prefixOf (n : ℕ) (x : A × Lines) : A × (Fin n → ℝ) := (x.1, fun i ↦ x.2 i)
 
-private theorem exists_good_prefix {U : Set (Lines × Lines)}
-    (ho : IsOpen U) (x : Lines) (hx : (x, x) ∈ U) :
+theorem continuous_prefixOf (n : ℕ) : Continuous (prefixOf (A := A) n) :=
+  continuous_fst.prodMk (continuous_pi fun i ↦ (continuous_apply i.val).comp continuous_snd)
+
+private theorem exists_good_prefix {U : Set ((A × Lines) × A × Lines)}
+    (ho : IsOpen U) (x : A × Lines) (hx : (x, x) ∈ U) :
     ∃ n : ℕ, prefixOf n x ∈ interior
-      {s | ∀ y z : Lines, prefixOf n y = s → prefixOf n z = s → (y, z) ∈ U} := by
+      {s | ∀ y z : A × Lines, prefixOf n y = s → prefixOf n z = s → (y, z) ∈ U} := by
   obtain ⟨V, W, hv, hw, hxv, hxw, hu⟩ := isOpen_prod_iff.mp ho x x hx
-  obtain ⟨D, u, hd, hs⟩ := isOpen_pi_iff.mp (hv.inter hw) x ⟨hxv, hxw⟩
+  obtain ⟨P, Q, hp, hq, hx, hq', hsub⟩ :=
+    isOpen_prod_iff.mp (hv.inter hw) x.1 x.2 ⟨hxv, hxw⟩
+  obtain ⟨D, u, hd, hs⟩ := isOpen_pi_iff.mp hq x.2 hq'
   let n := D.sup id + 1
   have hi (i : ℕ) (h : i ∈ D) : i < n := Nat.lt_succ_of_le (Finset.le_sup (f := id) h)
   let S := {s : Fin n → ℝ | ∀ i : D, s ⟨i, hi i i.property⟩ ∈ u i}
@@ -48,13 +53,15 @@ private theorem exists_good_prefix {U : Set (Lines × Lines)}
     simp only [ofPred_forall]
     exact isOpen_iInter_of_finite fun i ↦
       (hd i i.property).1.preimage (continuous_apply (⟨i, hi i i.property⟩ : Fin n))
-  have hm (s : Fin n → ℝ) (h : s ∈ S) (y : Lines) (he : prefixOf n y = s) : y ∈ V ∩ W := by
-    apply hs
+  have hm (s : A × (Fin n → ℝ)) (h : s ∈ P ×ˢ S) (y : A × Lines)
+      (he : prefixOf n y = s) : y ∈ V ∩ W := by
+    subst s
+    refine hsub ⟨h.1, hs ?_⟩
     intro i hi'
-    rw [show y i = _ from congrFun he ⟨i, hi i hi'⟩]
-    exact h ⟨i, hi'⟩
+    exact h.2 ⟨i, hi'⟩
+  have hmem : prefixOf n x ∈ P ×ˢ S := ⟨hx, fun i ↦ (hd i i.property).2⟩
   exact ⟨n, mem_interior_iff_mem_nhds.mpr
-    (mem_of_superset (hso.mem_nhds (show prefixOf n x ∈ S from fun i ↦ (hd i i.property).2))
+    (mem_of_superset ((hp.prod hso).mem_nhds hmem)
       (fun s h y z hy hz ↦ hu ⟨(hm s h y hy).1, (hm s h z hz).2⟩))⟩
 
 /-- A continuous scalar test for membership in an open set in a metric space. -/
@@ -68,12 +75,12 @@ theorem exists_positive_test {X : Type*} [MetricSpace X] {s : Set X} (hs : IsOpe
 
 /-- A family of continuous tests determining when preserving the prefix is
 enough to meet a prescribed error. -/
-theorem exists_prefix_tests {U : Set (Lines × Lines)} (ho : IsOpen U)
+theorem exists_prefix_tests {U : Set ((A × Lines) × A × Lines)} (ho : IsOpen U)
     (hd : ∀ x, (x, x) ∈ U) :
-    ∃ f : (n : ℕ) → (Fin n → ℝ) → ℝ, (∀ n, Continuous (f n)) ∧
+    ∃ f : (n : ℕ) → A × (Fin n → ℝ) → ℝ, (∀ n, Continuous (f n)) ∧
       (∀ n s, 0 ≤ f n s) ∧ (∀ x, ∃ n, 0 < f n (prefixOf n x)) ∧
       ∀ n x y, 0 < f n (prefixOf n x) → prefixOf n y = prefixOf n x → (x, y) ∈ U := by
-  let S (n : ℕ) := {s | ∀ y z : Lines, prefixOf n y = s → prefixOf n z = s → (y, z) ∈ U}
+  let S (n : ℕ) := {s | ∀ y z : A × Lines, prefixOf n y = s → prefixOf n z = s → (y, z) ∈ U}
   choose f hc hn hp using fun n ↦ exists_positive_test (isOpen_interior (s := S n))
   refine ⟨f, hc, hn, fun x ↦ ?_, fun n x y h he ↦ ?_⟩
   · obtain ⟨n, hn⟩ := exists_good_prefix ho x (hd x)
