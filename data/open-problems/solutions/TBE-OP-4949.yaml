@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4949
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 180
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4949.disproved
+notes: >-
+  Complete the periodic real sequences in the fourth-power mean norm.
+  The result is separable and uniformly convex, hence reflexive. Splitting
+  residue classes and weighting the pieces gives the constant unit vector
+  e a dense orbit under the full linear isometry group. On the unit sphere
+  the function x ↦ ‖e + x‖ is bounded and right uniformly continuous.
+  A weakly null sequence of asymmetric mean-zero patterns and its negative
+  give two different constant values, so there is no continuous extension
+  to the weak closed unit ball.
