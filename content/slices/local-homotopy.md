@@ -49,6 +49,27 @@ while leaving the original space [open](../theorems/open-extension-open-subspace
 This separates the existence of one good neighbourhood from the existence
 of a basis of them.
 
+The first twelve properties are
+[locally contractible](../properties/locally-contractible.md),
+[$LC$](../properties/lc.md),
+[locally simply connected](../properties/locally-simply-connected.md),
+[$LC^1$](../properties/lc-one.md),
+[weakly locally contractible](../properties/weakly-locally-contractible.md),
+[weakly locally simply connected](../properties/weakly-locally-simply-connected.md),
+[semilocally contractible](../properties/semilocally-contractible.md),
+[semilocally simply connected](../properties/semilocally-simply-connected.md),
+[locally connected](../properties/locally-connected.md),
+[locally path connected](../properties/locally-path-connected.md),
+[locally injectively path connected](../properties/locally-injectively-path-connected.md)
+and having [open path components](../properties/open-path-components.md).
+The last eight are [compact](../properties/compact.md),
+[locally compact](../properties/locally-compact.md),
+[first countable](../properties/first-countable.md),
+[$T_0$](../properties/t0.md), [separable](../properties/separable.md),
+[paracompact](../properties/paracompact.md),
+[σ-compact](../properties/sigma-compact.md) and
+[sequential](../properties/sequential.md).
+
 There are 56 possible combinations of the first twelve properties and
 114 of the last eight. Every pair occurs, giving $56\cdot114=6{,}384$
 possibilities in all. The key is that each of the twenty properties holds
