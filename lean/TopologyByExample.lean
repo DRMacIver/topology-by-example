@@ -5937,3 +5937,8 @@ public import TopologyByExample.Spaces.UltrafilterColumns
 public import TopologyByExample.Theorems.ScottParacompact
 public import TopologyByExample.Theorems.ScottCountable
 public import TopologyByExample.Spaces.UltrafilterFenceFan
+public import TopologyByExample.Spaces.CrossedExtensionCoherent
+public import TopologyByExample.Spaces.CrossedExtensionCovers
+public import TopologyByExample.Theorems.ClosedRefinements
+public import TopologyByExample.Operators.CrossedExtension
+public import TopologyByExample.Spaces.CrossedIncidences

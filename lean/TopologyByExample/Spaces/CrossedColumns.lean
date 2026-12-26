@@ -37,13 +37,13 @@ open Set Topology
 namespace TopologyByExample
 
 /-- Labels for the columns. A branch has one parent and a crossing has two. -/
-inductive CrossedColumns.Label (R : Type)
+inductive CrossedColumns.Label (R : Type*)
   | root (i : Option R)
   | branch (p : Label R) (a : OmegaOne) (f : OmegaOne → OmegaOne)
   | crossing (p q : Label R)
 
 /-- A point of the crossed columns, given by its column and its level. -/
-@[ext] structure CrossedColumns (R : Type) where
+@[ext] structure CrossedColumns (R : Type*) where
   /-- Column label. -/
   label : CrossedColumns.Label R
   /-- Ordinal level within the column, possibly the top. -/
@@ -53,7 +53,7 @@ namespace CrossedColumns
 
 open Label
 
-variable {R : Type}
+variable {R : Type*}
 namespace Label
 
 /-- Depth in the tree of subexpressions. -/
@@ -393,7 +393,7 @@ private theorem saturated_upper {K : Set (CrossedColumns R)} (hK : IsSaturated K
 /-! ## Coherence -/
 
 private theorem cover_below {K : Set (CrossedColumns R)} (hK : (cols K).Finite)
-    {ι : Type} (U : ι → Set (CrossedColumns R)) (ho : ∀ i, IsOpen (U i)) (hc : K ⊆ ⋃ i, U i) :
+    {ι : Type*} (U : ι → Set (CrossedColumns R)) (ho : ∀ i, IsOpen (U i)) (hc : K ⊆ ⋃ i, U i) :
     ∃ s : Finset ι, ∀ (p : Label R) (a : OmegaOne), mk p a ∈ K → mk p a ∈ ⋃ i ∈ s, U i := by
   have : Finite (cols K) := hK
   have hmin (p : cols K) :
@@ -445,7 +445,7 @@ theorem coherentSpace : CoherentSpace (CrossedColumns R) where
 
 /-- Decreasing the sets within a filtered family preserves a common choice
 from a finite list if the choices stay nonempty and decrease by inclusion. -/
-private theorem common {α : Type} {𝒦 : Set (Set (CrossedColumns R))}
+private theorem common {α : Type*} {𝒦 : Set (Set (CrossedColumns R))}
     (hd : DirectedOn (· ⊇ ·) 𝒦) (B : Set (CrossedColumns R) → Set α) (hmono : Monotone B)
     (hne : ∀ K ∈ 𝒦, (B K).Nonempty) {A : Set α} (hf : A.Finite)
     (hsub : ∃ K ∈ 𝒦, B K ⊆ A) : ∃ x, ∀ K ∈ 𝒦, x ∈ B K := by

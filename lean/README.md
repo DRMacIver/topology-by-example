@@ -4032,3 +4032,9 @@ General results extracted from solutions of open problems:
   argument uses countable sets of closed points in the Kolmogorov quotient.
 - `Spaces/UltrafilterFenceFan` separates paracompactness from strong
   paracompactness in a countable scattered space with closed compact sets.
+- `Spaces/CrossedExtensionCoherent` uses compact open neighbourhoods
+  to control common roots. `CrossedExtensionCovers` lifts refinements
+  using finitely many ancestors. `Operators/CrossedExtension` applies
+  the closed-heredity results of `Theorems/ClosedRefinements`.
+- `Spaces/CrossedIncidences` shows that crossed extensions of the
+  incidence spaces remain submetacompact.

@@ -28,7 +28,7 @@ namespace TopologyByExample
 
 namespace CrossedColumns
 
-variable {R : Type}
+variable {R : Type*}
 
 open Label
 
@@ -76,7 +76,7 @@ theorem isOpen_cone (p : Label R) : IsOpen (cone p) := by
 end CrossedColumns
 
 /-- A space with crossed columns attached to it at their root tops. -/
-inductive CrossedExtension (X : Type)
+inductive CrossedExtension (X : Type*)
   | base (x : X)
   | col (z : CrossedColumns X)
 
@@ -84,7 +84,7 @@ namespace CrossedExtension
 
 open CrossedColumns
 
-variable {X : Type} [TopologicalSpace X]
+variable {X : Type*} [TopologicalSpace X]
 
 instance : Nonempty (CrossedExtension X) := ⟨col (Classical.arbitrary _)⟩
 

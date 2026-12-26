@@ -92,23 +92,38 @@ private theorem test_order (f : I → ℕ) (t : T) :
   ext
   simp [branch, arm]
 
-/-- Eventually a test belongs only to the root neighbourhood. -/
-theorem submetacompact : SubmetacompactSpace (Point P) := by
-  constructor
+/-- Eventually a test belongs only to the root neighbourhood, and at every
+other point the order is finite from the start. -/
+theorem eventually_finite :
+    ∀ U : Set (Set (Point P)), (∀ u ∈ U, IsOpen u) → ⋃₀ U = univ →
+      ∃ V : ℕ → Set (Set (Point P)), (∀ n, OpenRefinement U (V n)) ∧
+        ∀ x, ∃ N, ∀ n ≥ N, {v ∈ V n | x ∈ v}.Finite := by
   intro U ho hc
   obtain ⟨f, hf⟩ := P.thresholds ho hc
   let g (n : ℕ) (i : I) := max (f i) n
   refine ⟨fun n ↦ P.family (g n), fun n ↦ hf _ (fun i ↦ le_max_left _ _), fun x ↦ ?_⟩
   by_cases hx : x ∈ range test
   · obtain ⟨t, rfl⟩ := hx
-    obtain ⟨n, hn⟩ := P.bounded t
+    obtain ⟨N, hn⟩ := P.bounded t
+    refine ⟨N, fun n hN ↦ ?_⟩
     have he : {i | test t ∈ P.branch i (g n i)} = ∅ := by
       rw [P.test_order]
-      exact eq_empty_of_forall_notMem fun i hi ↦ hn i (P.antitone i (le_max_right _ _) hi)
-    refine ⟨n, Set.Finite.subset ?_ (P.family_order (g n) (test t))⟩
+      exact eq_empty_of_forall_notMem fun i hi ↦
+        hn i (P.antitone i (hN.trans (le_max_right _ _)) hi)
+    refine Set.Finite.subset ?_ (P.family_order (g n) (test t))
     rw [he]
     simp
-  exact ⟨0, (((P.finite_away (g 0) x hx).image _).insert _).subset (P.family_order _ _)⟩
+  exact ⟨0, fun n _ ↦
+    (((P.finite_away (g n) x hx).image _).insert _).subset (P.family_order _ _)⟩
+
+/-- Finite order at some stage follows from eventual finite order. -/
+theorem submetacompact : SubmetacompactSpace (Point P) := by
+  constructor
+  intro U ho hc
+  obtain ⟨V, hv, hf⟩ := P.eventually_finite U ho hc
+  refine ⟨V, hv, fun x ↦ ?_⟩
+  obtain ⟨N, hn⟩ := hf x
+  exact ⟨N, hn N le_rfl⟩
 
 private theorem choose_branches {V : Set (Set (Point P))}
     (h : OpenRefinement (P.family 0) V) :

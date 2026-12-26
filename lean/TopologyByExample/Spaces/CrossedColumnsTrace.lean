@@ -25,7 +25,7 @@ open Set Topology
 
 namespace TopologyByExample.CrossedColumns
 
-variable {R : Type}
+variable {R : Type*}
 
 open Label
 

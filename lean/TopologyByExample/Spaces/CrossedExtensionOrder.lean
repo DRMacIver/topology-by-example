@@ -24,7 +24,7 @@ open Set Topology TopologicalSpace
 
 namespace TopologyByExample
 
-variable {X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
 private theorem trace_saturated {f : X → Y} (hf : Continuous f) {K : Set Y}
     (h : IsSaturated K) : IsSaturated (f ⁻¹' K) :=
