@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2464
+resolution: disproved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_bellamyUniformlyPathConnected
+points: 60
+notes: >-
+  The spoked circle is a metric continuum admitting a continuous surjection
+  from the Cantor fan and uniformly pathwise connected. The projection of
+  any surjective continuous self-map onto its circle coordinate cannot lift
+  to the real line, whereas a null-homotopy would give such a lift. This
+  also disproves TBE-OP-4031. The proof was developed independently of
+  the literature result reported in the catalogue for TBE-OP-2464.
