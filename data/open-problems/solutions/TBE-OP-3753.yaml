@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3753
+resolution: equivalent
+equivalent_to: TBE-OP-3442
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BorelPowers.finite_omega_iff_gamma_powers
+points: 60
+notes: >-
+  Take tail intersections in injective enumerations of γ-covers. Finite selections from
+  the resulting ω-covers are dominated by single original members. Conversely, group
+  ω-covers on a power into blocks indexed by positive m and take mth powers in block m.
+  Finite initial unions in each lifted cover form a Borel γ-cover unless one already
+  covers the entire power. Single selections from these covers give finite choices
+  covering every m-point set together.
