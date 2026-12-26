@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.OstaszewskiFull.TreeRows
 import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
 import TopologyByExample.Forcing.HittingRows.Iteration
 import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.HitSystems.Hechler
+import TopologyByExample.Forcing.HitSystems.StemKeeps
 
 /-!
 # The Hechler model has a countably compact dense system

@@ -1714,7 +1714,6 @@ public import TopologyByExample.Forcing.HereditaryRows.RuleFilters
 public import TopologyByExample.Forcing.HereditaryRows.StageFilters
 public import TopologyByExample.Forcing.HereditaryRows.StageRule
 public import TopologyByExample.Forcing.HereditaryRows.UnboundedBook
-public import TopologyByExample.Forcing.HitSystems.Avoid
 public import TopologyByExample.Forcing.HitSystems.Basic
 public import TopologyByExample.Forcing.HitSystems.BigFull
 public import TopologyByExample.Forcing.HitSystems.BigLinks
@@ -1730,7 +1729,6 @@ public import TopologyByExample.Forcing.HitSystems.Generic
 public import TopologyByExample.Forcing.HitSystems.GoodFamilies
 public import TopologyByExample.Forcing.HitSystems.GoodRows
 public import TopologyByExample.Forcing.HitSystems.GoodSteps
-public import TopologyByExample.Forcing.HitSystems.Hechler
 public import TopologyByExample.Forcing.HitSystems.HechlerRows
 public import TopologyByExample.Forcing.HitSystems.Iterate
 public import TopologyByExample.Forcing.HitSystems.JoinedRows
@@ -1747,6 +1745,7 @@ public import TopologyByExample.Forcing.HitSystems.QSetRow
 public import TopologyByExample.Forcing.HitSystems.Rows
 public import TopologyByExample.Forcing.HitSystems.SmallTree
 public import TopologyByExample.Forcing.HitSystems.StemIteration
+public import TopologyByExample.Forcing.HitSystems.StemKeeps
 public import TopologyByExample.Forcing.HitSystems.StemPosets
 public import TopologyByExample.Forcing.HitSystems.Steps
 public import TopologyByExample.Forcing.HitSystems.Tree

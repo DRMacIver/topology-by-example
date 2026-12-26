@@ -8,14 +8,15 @@ module
 public import TopologyByExample.Forcing.IndependentSplitting.Covering
 import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.MixedIteration.Basic
+import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!
 # Generic extensions given by tables, and finite supports
 
 `IsGenExt N N' P R H` says that `H` is a filter on the preorder `R` of `P` which meets the dense
 sets of the model `N`, and that each subset of a set of `N` in the larger model `N'` is given by a
-table in `N`. Both the successor steps of an iteration and the quotients by an earlier stage have
-this form.
+table in `N`. Generic extensions, the successor steps of an iteration and the quotients by an
+earlier stage have this form.
 
 `HasSupports N P R σ` says that the conditions have finite supports in `ω₁`, and that conditions
 with disjoint supports have a common extension.
@@ -85,6 +86,28 @@ theorem fin_down (hN : N ⊆ N') {O A : ZFSet.{u}} (hO : O ∈ N) (hA : A ∈ b3
   fin_of_subset hO (finite_of_mem_fin (hN hO) hA) (fin_subset (hN hO) hA)
 
 namespace IsGenExt
+
+/-- Generic extensions by a poset with the same `ω₁`. -/
+theorem of_isGeneric {M : CTM.{u}} {Q : ForcingPoset M.carrier} (hG : IsGeneric Q H)
+    (h1 : aleph1In (M.extend Q hG).carrier = aleph1In M.carrier) :
+    IsGenExt M.carrier (M.extend Q hG).carrier Q.P Q.le H where
+  subset_model := subset_genericExtension _ hG.one_mem
+  aleph1_eq := h1
+  P_mem := Q.P_mem
+  R_mem := Q.le_mem
+  le_refl := Q.le_refl
+  le_trans _ _ _ _ _ _ h h' := Q.le_trans h h'
+  subset _ h := hG.subset h
+  nonempty := ⟨_, hG.one_mem⟩
+  upward _ hp _ hq h := hG.upward hp hq h
+  directed _ hp _ hq := hG.directed hp hq
+  meets D hD h := by
+    obtain ⟨p, hp, hpD, -⟩ := hG.meets_definable_denseBelow hG.one_mem (Q := (· ∈ D)) (by tvdef)
+      fun q hq _ ↦ let ⟨r, hr, hrP, hrq⟩ := h q hq; ⟨r, hrP, hrq, hr⟩
+    exact ⟨p, hp, hpD⟩
+  table C hC := by
+    obtain ⟨E, hE, hm, h⟩ := exists_decisions M Q hG hC aleph1In_mem
+    exact ⟨E, hE, fun p _ q _ i ↦ hm p q i, h⟩
 
 theorem exists_table (hX : IsGenExt N N' P R H) {C : ZFSet.{u}} (hC : C ∈ N') :
     ∃ Y ∈ N, IsTable P R H (aleph1In N) C Y :=
