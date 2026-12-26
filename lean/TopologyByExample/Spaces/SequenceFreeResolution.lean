@@ -137,9 +137,12 @@ private theorem resolution_countablyTight [T1Space Z] [FirstCountableTopology Z]
   rw [he n i]
   exact hdv
 
-/-- Resolve a first-countable compactum by a sequentially discrete compactum
-of countable tightness. A minimal closed subspace mapping onto the base
-is ccc and nonseparable whenever the base is. -/
+/-- Let Z be a nonseparable ccc compactum that is first countable and
+zero-dimensional, and F an infinite zero-dimensional compactum of countable
+tightness without nontrivial convergent sequences, both of size at most 𝔠.
+A minimal closed subspace of a resolution of Z by F, mapping onto Z, is a
+nonseparable ccc zero-dimensional compactum of size at most 𝔠. It has countable
+tightness and no nontrivial convergent sequence. -/
 public theorem exists_countablyTight_resolution [CompactSpace Z] [T2Space Z]
     [FirstCountableTopology Z] [ZeroDimensionalSpace Z]
     [CompactSpace F] [T2Space F] [CountablyTightSpace F] [ZeroDimensionalSpace F] [Infinite F]

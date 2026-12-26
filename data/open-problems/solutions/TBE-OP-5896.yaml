@@ -28,5 +28,17 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistentWithTree
     points: 120
     notes: >-
-      Adjoin an isolated point to the example from TBE-OP-5897. Its connected summand rules
-      out zero-dimensionality. This supplies existence opposite the earlier exclusion.
+      Yes, it is consistent with ZFC that such a space exists. With the first award, which
+      excludes such spaces under MA(ℵ₁), the statement is independent of ZFC.
+
+      The example is the space Y of TBE-OP-5897 with one isolated point added. It exists in
+      the model obtained by adding ℵ₂ Cohen reals to a model of V = L. The space Y is a
+      connected compact Hausdorff space with at most 𝔠 points. It satisfies the countable
+      chain condition, meaning that every family of disjoint nonempty open sets is
+      countable. It has countable tightness, meaning that every point in the closure of a
+      set A is in the closure of a countable subset of A. It is not separable, is not
+      completely normal and has no convergent sequence of distinct points.
+
+      One extra isolated point changes none of these properties except connectedness. The
+      new space is disconnected. It is not zero-dimensional, because it contains Y, and a
+      zero-dimensional Hausdorff space has no connected subspace with more than one point.

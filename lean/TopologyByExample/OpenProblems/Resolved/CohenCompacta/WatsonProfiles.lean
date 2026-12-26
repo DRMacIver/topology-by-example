@@ -23,6 +23,9 @@ satisfies the countable chain condition. Multiplying by a second copy of
 the branch compactum destroys complete normality. A cone with the connected
 branch compactum as height space gives the connected version.
 
+Both branch compacta are Deklan Webster's, from `CohenCompacta.Profiles` and
+`IntervalBranches.Profiles`.
+
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 

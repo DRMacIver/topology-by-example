@@ -26,6 +26,10 @@ of X. This preserves the tightness and separability distinctions while
 providing connected examples. Adjoining an isolated point then gives
 disconnected examples of positive dimension.
 
+The connected branch compactum is Deklan Webster's, from
+`IntervalBranches.Profiles`. Evgenii Pavlov used the same cone, with a
+connected component as height space, for TBE-OP-5862 and TBE-OP-5863.
+
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
@@ -36,7 +40,8 @@ namespace TopologyByExample.OpenProblems.Resolved
 open CompactHausdorff CompactProfiles Forcing.SmallSplitting
 
 /-- A connected example with the same separability and countable tightness
-as its base. The height space comes from TBE-OP-5934. -/
+as its base. The height space is the
+connected branch compactum of `IntervalSplitting.op5934`. -/
 public theorem connected_branch_cone (h : CohenHypothesis) {X : Type} [TopologicalSpace X]
     [CompactSpace X] [T2Space X] (hc : #X ≤ 𝔠)
     (hw : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →

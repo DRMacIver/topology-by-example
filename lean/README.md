@@ -4080,6 +4080,7 @@ construction or its results.
 - `Spaces/PrefixTreeEnd`: a new limit of sequences in the space of binary words.
 - `Spaces/RigidLineRows`: two isolated sequences at every point of a Noetherian space.
 - `Spaces/RigidLineSpace`: a Noetherian T₁ space whose nonconstant retractions are the identity.
+- `Spaces/SequenceFreeResolution`: replacing the points of a first-countable compact space by copies of a compact space without convergent sequences.
 - `Spaces/SharedRay`: two arcs sharing a ray.
 - `Spaces/SpikedHurewiczSet`: Menger sets with countably many points added off a line.
 - `Spaces/SumLuzin`: a Luzin set with prescribed sums.
