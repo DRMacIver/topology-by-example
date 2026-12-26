@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3624
+resolution: disproved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_pellicerCovarrubiasDeformationRetractInF2ImpliesContractible
+points: 60
+notes: >-
+  The circle is a noncontractible metric continuum. Parametrize it by
+  the unit interval with endpoints identified. Given a pair with ordered
+  parameters u ≤ v, put d = min(u, 1 − v). At time t move the parameters
+  to u − td and v + td. This is independent of representatives, fixes
+  pairs containing the distinguished point, and at time one reaches such
+  a pair. The quotient map from the parameter square times the interval
+  proves continuity in the Vietoris topology.
