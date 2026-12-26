@@ -2623,6 +2623,16 @@ shows that pseudonormality and countable paracompactness are both equivalent
 to a common cutoff. `ColumnGapExamples` relates these conditions to 𝔟 = ℵ₁,
 and `OpenProblems/Resolved/ColumnGapSolution` applies them to TBE-OP-1690.
 
+## Column sequence spaces
+
+`Spaces.ColumnSequenceExamples` collects the [column sequence spaces](../content/families/column-sequences/index.md).
+The columns are countable compact zero-dimensional spaces. A common
+eventual bound on the heights characterizes pseudonormality and
+metrizability. Avoidance of bands over finite selections instead
+characterizes collectionwise Hausdorffness and property D.
+`Spaces.ColumnSequenceNormalMoore` proves metrizability for normal
+σ-discrete collectionwise Hausdorff Moore spaces.
+
 ## Misra’s separation examples
 
 `Spaces/MisraE0.lean` constructs the two-sheet Hausdorff semiregular P-space that is not Urysohn. `Spaces/MisraSubspace.lean` defines its closed deleted-sheet subspace, which is totally separated but not semiregular. `Spaces/MisraCardinality.lean` proves both carriers have cardinality aleph one. `Spaces/MisraCountableParacompactness.lean` proves their countable-paracompactness obstructions, and `Spaces/MisraProperties.lean` supplies scatteredness, metacompactness, isolated-point obstructions and the subspace’s failure of extremal disconnectedness.
