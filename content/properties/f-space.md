@@ -1,7 +1,7 @@
 ---
 name: F-space
 aliases: []
-role: secondary
+role: main
 cross_ids:
   pi-base: P000249
 lean: TopologyByExample.FSpace X

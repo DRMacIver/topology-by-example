@@ -1,6 +1,6 @@
 ---
 name: Has density at most continuum
-role: secondary
+role: main
 cross_ids:
   pi-base: P000209
 lean: TopologyByExample.Cardinals.density X ≤ Cardinal.continuum

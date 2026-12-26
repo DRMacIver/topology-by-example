@@ -4291,3 +4291,34 @@ General results extracted from solutions of open problems:
   the closed-heredity results of `Theorems/ClosedRefinements`.
 - `Spaces/CrossedIncidences` shows that crossed extensions of the
   incidence spaces remain submetacompact.
+
+### Sequences and compact covers
+
+- `Operators/OpenExtensionAlpha` and `ClosedExtensionAlpha` compare
+  the five sequence amalgamation properties across one-point extensions.
+- `Theorems/EventualFiniteCovers` describes strategies catching any
+  fixed finite set at all sufficiently late rounds. `Spaces/IntegerLevelInterval`
+  constructs a space with discrete levels mapping onto the interval.
+  `Spaces/EventualCoverExamples` gives strategies on this space and
+  on Fortissimo spaces.
+- `Spaces/ShortWords` and `ShortWordCompact` give the topology,
+  compact sets and discrete pieces of spaces of words.
+  `ShortWordBoxes` thickens a finite alphabet inside a prescribed
+  neighbourhood. `ShortWordGames` uses this to transfer eventual
+  strategies, with applications in `ShortWordExamples`.
+- `Theorems/FSpaceRealBounds`, `FSpaceRealStrategy` and `FSpaceReal` bound the real images of
+  small F-spaces with winning covering strategies, via finite images on compact sets.
+- `Spaces/IntervalTracks`, `IntervalTrackFunctions`, `IntervalTrackSeparation`,
+  `IntervalTrackDimension` and `IntervalTrackSequences` give a connected F-space
+  with the real functions of the interval and no separation by zero sets.
+- `Theorems/AlephOneCozero` separates cozero sets by clopen sets below the
+  power of the first uncountable cardinal in a zero-set F-space.
+- `Theorems/StoneCechCountableDimension` covers compactifications of Euclidean
+  subspaces by zero-dimensional sets. The `Spaces/HalfCylinder` modules give the exact
+  dimensions of remainders over cubes, including a sum of unbounded dimension.
+  `Spaces/BetaHalfLineDimension` and `BetaHalfLineCountableDimension` specialise to the half-line.
+- `Spaces/MarkedAttachment`, `MarkedDimension` and `MarkedCozero` study an open point
+  attached along a marked subset. `MarkedUltrafilter`, `MarkedUltrafilterValues` and
+  `TwoHalfLineRemainders` distinguish the two F-space conditions and cozero complementation.
+- `Spaces/RealTracksBasic` and `RealTracks` realise the continuous real functions
+  of the line on a locally countable, sigma-connected F-space.

@@ -38,6 +38,7 @@ class Implication:
     source: str
     target: str
     redundant: bool  # follows from the other implications drawn (it is listed beneath, not drawn)
+    equivalent: bool = False  # one direction of an equivalence within a single box
 
     @property
     def key(self) -> str:
@@ -60,7 +61,11 @@ class Hierarchy:
 
     @property
     def drawn(self) -> list[Implication]:
-        return [x for x in self.implications if not x.redundant]
+        return [x for x in self.implications if not x.redundant and not x.equivalent]
+
+    @property
+    def equivalences(self) -> list[Implication]:
+        return [x for x in self.implications if x.equivalent]
 
     @property
     def redundant(self) -> list[Implication]:
@@ -100,18 +105,25 @@ def study_hierarchy(site: Site, sid: str, root: str) -> Hierarchy:
             imps.append((x, e))
     # a single theorem is preferred over a chain for the same pair: put chains last for the reduction
     ordered = sorted(imps, key=lambda t: len(t[0].theorems) > 1)
-    kept, _ = transitive_reduction(props, [e for _, e in ordered])
-    kept_keys = set()
-    remaining = list(kept)
-    for x, e in ordered:
-        if e in remaining:
-            remaining.remove(e)
-            kept_keys.add(x.key)
-    implications = [Implication(x, e[0], e[1], x.key not in kept_keys) for x, e in imps]
+    outgoing = {p: set() for p in props}
+    for _, (a, b) in ordered:
+        outgoing[a].add(b)
+    rep = _representatives(outgoing)
+    classes = list(dict.fromkeys(rep.values()))
+    pairs = [(rep[a], rep[b]) for _, (a, b) in ordered if rep[a] != rep[b]]
+    kept, _ = transitive_reduction(classes, pairs)
+    remaining = set(kept)
+    by_key = {}
+    for x, (a, b) in ordered:
+        pair = rep[a], rep[b]
+        equivalent = rep[a] == rep[b]
+        by_key[x.key] = Implication(x, a, b, not equivalent and pair not in remaining, equivalent)
+        remaining.discard(pair)
+    implications = [by_key[x.key] for x, _ in imps]
     h = Hierarchy(sid, props, implications, results)
-    used = {p for x in h.drawn for p in (x.source, x.target)}
+    used = {p for x in implications for p in (x.source, x.target)}
     h.isolated = [p for p in props if p not in used]
-    if not h.drawn:
+    if not implications:
         return h
 
     edges = []
@@ -128,23 +140,31 @@ def study_hierarchy(site: Site, sid: str, root: str) -> Hierarchy:
             title = (site.plain("theorem", t) if t in site.c.theorems
                      else f"{site.plain('property', x.source)} implies {site.plain('property', x.target)}")
             href = root + site.href("theorem", t) if listed else f"#x-{sid}-{x.key}"
-        edges.append(EdgeInfo(x.source, x.target, href, title, chain=x.chain, pending=not v.verified))
-    h.layout, h.svg = draw(site, props, edges, root, f"dag-{sid}",
+        edges.append(EdgeInfo(rep[x.source], rep[x.target], href, title, chain=x.chain, pending=not v.verified))
+    h.layout, h.svg = draw(site, rep, edges, root, f"dag-{sid}",
                            f"{site.plain('slice', sid)}: the implications between single properties")
     return h
 
 
-def draw(site: Site, props: list[str], edges: list[EdgeInfo], root: str, svg_id: str,
+def draw(site: Site, rep: dict[str, str], edges: list[EdgeInfo], root: str, svg_id: str,
          title: str) -> tuple[Layout, Markup]:
-    """Lay out and draw the implications ``edges`` between ``props``, each node linking to its
-    property's page."""
-    labels = {p: site.plain("property", p) for p in props}
-    nodes = {p: NodeInfo(labels[p], root + site.href("property", p) if site.listed("property", p) else None,
-                         labels[p]) for p in props}
-    lay = layout(props, [(e.source, e.target) for e in edges], labels)
+    """Draw one box per equivalence class, with a link for each property."""
+    groups = {r: [] for r in rep.values()}
+    for p, r in rep.items():
+        name = site.plain("property", p)
+        href = root + site.href("property", p) if site.listed("property", p) else None
+        groups[r].append(NodeInfo(name, href, name))
+    nodes = {}
+    for r, group in groups.items():
+        if len(group) == 1:
+            nodes[r] = group[0]
+        else:
+            label = "\n⇔ ".join(x.label for x in group)
+            nodes[r] = NodeInfo(label, None, label.replace("\n", " "), tuple(group))
+    lay = layout(list(nodes), [(e.source, e.target) for e in edges], {n: v.label for n, v in nodes.items()})
     k = len(edges)
     where = "top" if lay.direction == "down" else "left"
-    desc = (f"{len(props)} properties and {k} arrow{'s' if k != 1 else ''}, the strongest properties at the "
+    desc = (f"{len(rep)} properties and {k} arrow{'s' if k != 1 else ''}, the strongest properties at the "
             f"{where}. An arrow from one property to another means that every space with the first has the "
             "second; the same implications are listed beneath the diagram.")
     return lay, Markup(render_svg(lay, nodes, edges, svg_id, title, desc))
@@ -180,6 +200,12 @@ def _reachable(start: str, neighbours: dict[str, set[str]]) -> set[str]:
     return seen
 
 
+def _representatives(outgoing: dict[str, set[str]]) -> dict[str, str]:
+    """Mutual implication gives one class, including cycles of length greater than two."""
+    reach = {p: _reachable(p, outgoing) for p in outgoing}
+    return {p: min(q for q in reach[p] if p in reach[q]) for p in outgoing}
+
+
 def property_overview(site: Site, root: str) -> Overview:
     """Contract mutually implying properties before reducing the order, including
     supporting properties and implications across study boundaries."""
@@ -200,8 +226,7 @@ def property_overview(site: Site, root: str) -> Overview:
         neighbours[a].add(b)
         neighbours[b].add(a)
 
-    reach = {p: _reachable(p, outgoing) for p in props}
-    rep = {p: min(q for q in reach[p] if p in reach[q]) for p in props}
+    rep = _representatives(outgoing)
     # Reduce once, before selecting topics. An arrow omitted because its proof
     # goes through another topic must not reappear as a cover in this one.
     classes = list(dict.fromkeys(rep.values()))
