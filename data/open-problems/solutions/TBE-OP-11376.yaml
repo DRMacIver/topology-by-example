@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11376
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11376
+points: 10
+notes: >-
+  Adjoin a cofinite point to the real line. The extension retains the k₃ property and
+  the line still contains a nonconstant path. In the Rothberger game, covering the extra
+  point in the first inning leaves only finitely many points to cover.

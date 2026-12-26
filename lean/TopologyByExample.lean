@@ -1356,9 +1356,11 @@ public import TopologyByExample.Operators.CocountableExtensionGames
 public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofinitePointCompactTests
+public import TopologyByExample.Operators.CofinitePointDimension
 public import TopologyByExample.Operators.CofinitePointEscape
 public import TopologyByExample.Operators.CofinitePointHomeoTransfers
 public import TopologyByExample.Operators.CofinitePointHomeoTransfers.Records
+public import TopologyByExample.Operators.CofinitePointTests
 public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CoherentRetract
 public import TopologyByExample.Operators.ConnectorCore
@@ -2702,6 +2704,7 @@ public import TopologyByExample.Theorems.ArtinianTwinMotion
 public import TopologyByExample.Theorems.ArtinianUnit
 public import TopologyByExample.Theorems.ArtinianUnitEuler
 public import TopologyByExample.Theorems.ArtinianUnitFixed
+public import TopologyByExample.Theorems.CofinitePointHomology
 public import TopologyByExample.Theorems.CofiniteProfiles
 public import TopologyByExample.Theorems.CompactOpenShifts
 public import TopologyByExample.Theorems.ContactWeight
@@ -3172,6 +3175,7 @@ public import TopologyByExample.Theorems.MixedPowersJoinSpectrum
 public import TopologyByExample.Theorems.NetworkHemicompact
 public import TopologyByExample.Theorems.NormalDisjointExtent
 public import TopologyByExample.Theorems.OpenExpansions
+public import TopologyByExample.Theorems.OpenSphere
 public import TopologyByExample.Theorems.OpenOrbitCellularity
 public import TopologyByExample.Theorems.OpenOrbitCompactGames
 public import TopologyByExample.Theorems.OpenOrbitStrategies

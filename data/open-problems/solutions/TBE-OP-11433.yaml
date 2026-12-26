@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11433
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11433
+points: 10
+notes: >-
+  The cofinite-point extension of the two-sphere is a k₃-space. Cover the new point and
+  separate the remaining finitely many points to get covering dimension at most one. The
+  open sphere embeds injectively on second homology by Mayer–Vietoris, so its inclusion
+  cannot be nullhomotopic.

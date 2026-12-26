@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11481
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11481
+points: 10
+notes: >-
+  The cofinite-point extension of the real line is a Rothberger k₃-space. Replacing zero
+  by the added point gives a path connected subset whose intersection with the open real
+  chart is the punctured line. Trivial first homology would force that intersection to
+  be convex.

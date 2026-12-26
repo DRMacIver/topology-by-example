@@ -3591,6 +3591,11 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
 - `Theorems/HomeomorphismGroupSums.lean`: a preconnected summand lacking a clopen-hereditary
   property of the other summand is invariant under every homeomorphism of the sum, so the group
   splits; `Theorems/HomeomorphismGroupSums/Records.lean` states the resulting transfers.
+- `Operators/CofinitePointTests.lean` and `Operators/CofinitePointDimension.lean`
+  treat k₃, the Rothberger game and covering dimension in cofinite-point extensions.
+  `Theorems/CofinitePointHomology.lean` detects nonzero first homology using an
+  ordered chart. `Theorems/OpenSphere.lean` shows that a T₁ space containing
+  an open sphere of dimension at least two cannot be aspherical.
 - `Operators/CofinitePointHomeoTransfers.lean`: in the cofinite-point extension of an infinite
   Hausdorff space without isolated points, the added point is fixed, so the homeomorphism groups
   agree; `…/Records.lean` states the transfers.
