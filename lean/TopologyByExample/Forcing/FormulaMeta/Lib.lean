@@ -14,9 +14,8 @@ public meta import TopologyByExample.Forcing.FormulaMeta.Attr
 Registers the core `PureDelta0`, `PureFormula`, `TreePoset.Uniform`, and
 `CaptureFormula.Term` lemmas from `FormulaMeta.Combinators` and
 `CaptureFormula` into the persistent `@[zf_formula]` and `@[zf_term]`
-environment extensions. Importing this module in another file also
-serves as a direct cross-module persistence check for Lean 4.28's module
-system.
+environment extensions. The tests import this module, which checks that the
+extensions persist across modules.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.

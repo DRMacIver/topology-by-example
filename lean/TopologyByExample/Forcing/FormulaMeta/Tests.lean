@@ -5,22 +5,20 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FormulaMeta.HTheta
 public import TopologyByExample.Forcing.FormulaMeta.Tactic
 public import TopologyByExample.Forcing.FormulaMeta.Lib
 
 /-!
-# Regression and dogfooding tests for `FormulaMeta`
+# Tests for `FormulaMeta`
 
-Demonstrates 1–3 line automated proofs for predicates modeled on:
-- `CaptureSymmetry/IterFormula.lean` (`IsInjection`, `HasInjectionIn`,
-  `cardSuccIn`, `ZFSet.prod`, `dom`, `restrict`, `IsFunction`),
-- deterministic Borel code evaluation predicates (`IsOrdinal`, `IsDetCode`,
-  `tuples`/`funsIn`, `snocSeq`),
-- `CaptureSymmetry/ProfileFormula.lean` (closed `ZFFormula.IsSentence`
-  synthesis for `CHIn`, `GCHIn`, `DiamondIn`, `ExistsBinarySouslinTreeIn`,
-  and cardinal/function-space sentences),
-and verifies cross-module persistence of `@[zf_formula]` and `@[zf_term]`
-from `FormulaMeta.Lib` inside Lean 4.28's module system.
+Short automated proofs for the following predicates:
+- injections, products, domains, restrictions and cardinal successors,
+- the evaluation of Borel codes (`IsOrdinal`, `IsDetCode`, `tuples`/`funsIn`, `snocSeq`),
+- closed sentences for `CHIn`, `GCHIn`, `DiamondIn`, `ExistsBinarySouslinTreeIn` and for cardinals
+  and function spaces,
+- regular cardinals, `H(θ)` and the countable chain condition.
+The tests also check that the attributes `@[zf_formula]` and `@[zf_term]` persist across modules.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.
@@ -34,7 +32,7 @@ namespace TopologyByExample.Forcing.FormulaMeta.Tests
 
 open TransitiveModel TreePoset CaptureFormula FormulaMeta
 
-/-! ### 1. `PureDelta0` tests (modeled on `IterFormula.lean` & `UniformEval.lean`) -/
+/-! ### `PureDelta0` tests -/
 
 /-- Cross-module `@[zf_formula]` lookup for `IsInjection`. -/
 theorem test_d0_isInjection :
@@ -65,7 +63,7 @@ theorem test_d0_set_ops :
       (∀ x ∈ ρ 0, ∀ y ∈ x, y ∈ ρ 0) ∧ ρ 1 = ρ 2 ∩ ρ 3 ∧ ρ 4 = ρ 2 \ ρ 3) := by
   pure_delta0
 
-/-! ### 2. `PureFormula` tests (modeled on `IterFormula.lean`) -/
+/-! ### `PureFormula` tests -/
 
 /-- Cross-module `@[zf_formula]` lookup for `HasInjectionIn`. -/
 theorem test_pf_hasInjection :
@@ -85,19 +83,19 @@ theorem test_pf_unbounded_combo :
       ∃ f ∈ T, IsInjection (ρ 0) (ρ 1) f ∧ HasInjectionIn T (ρ 1) (ρ 2)) := by
   pure_formula
 
-/-! ### 3. `Uniform` & `Term` tests (modeled on `IterFormula.lean` & `UniformEval.lean`) -/
+/-! ### `Uniform` & `Term` tests -/
 
 /-- Composite `Term` for `restrict (dom (apply f x)) a` using cross-module `@[zf_term]`. -/
 theorem test_term_nested :
     Term.{u} fun _ _ ρ ↦ restrict (dom (apply (ρ 0) (ρ 1))) (ρ 2) := by
   uform_auto
 
-/-- `Term` for `snocSeq s k = insert (ZFSet.pair (dom s) k) s` (as in `UniformEval.lean`). -/
+/-- `Term` for `snocSeq s k = insert (ZFSet.pair (dom s) k) s`. -/
 theorem test_term_snocSeq :
     Term.{u} fun _ _ ρ ↦ insert (ZFSet.pair (dom (ρ 0)) (ρ 1)) (ρ 0) := by
   uform_auto
 
-/-- `Term` for `funsIn V X l` (mirrors `tuples` in `UniformEval.lean`). -/
+/-- `Term` for `funsIn V X l`. -/
 theorem test_term_funsIn :
     Term.{u} fun V _ ρ ↦ funsIn V (ρ 0) (ρ 1) := by
   uform_auto
@@ -107,11 +105,11 @@ theorem test_term_prod_pow_succ :
     Term.{u} fun V _ ρ ↦ ZFSet.prod (powersetIn V (ρ 0)) (cardSuccIn V (ρ 1)) := by
   uform_auto
 
-/-- `Uniform` for `IsFunction` (modeled on `UniformEval.lean`). -/
+/-- `Uniform` for `IsFunction`. -/
 theorem test_u_isFunction : Uniform.{u} fun _ _ ρ ↦ IsFunction (ρ 0) := by
   uform_auto
 
-/-- `Uniform` for `IsDetCode`-shaped uniqueness predicate (modeled on `UniformEval.lean`). -/
+/-- `Uniform` for `IsDetCode`-shaped uniqueness predicate. -/
 theorem test_u_isDetCode_shape :
     Uniform.{u} fun V _ ρ ↦
       ∀ s ∈ V, ∀ l₁ ∈ V, ∀ l₂ ∈ V,
@@ -131,7 +129,7 @@ theorem test_u_mixed_combo :
         apply (ρ 1) (ρ 0) ∈ powersetIn V (ρ 2) := by
   uform_auto
 
-/-! ### 4. Closed `ZFFormula.IsSentence` tests (modeled on `ProfileFormula.lean`) -/
+/-! ### Closed `ZFFormula.IsSentence` tests -/
 
 /-- Closed sentence for `CHIn`. -/
 theorem test_sentence_CH :
@@ -162,7 +160,7 @@ theorem test_sentence_SH_and_CH :
   zf_sentence
 
 /-- Closed sentence for `HasInjectionIn V (cardSuccIn V (aleph2In V)) (powersetIn V (aleph1In V))`
-(the `2^ℵ₁ ≥ ℵ₃` clause of `ProfileFormula.lean`). -/
+(the clause `2^ℵ₁ ≥ ℵ₃`). -/
 theorem test_sentence_large_power :
     ∃ φ : ZFFormula, φ.IsSentence ∧
       ∀ (V : Set ZFSet.{u}) [TransitiveModel V] (ρ : ℕ → ZFSet.{u}),
@@ -171,7 +169,7 @@ theorem test_sentence_large_power :
             HasInjectionIn V (cardSuccIn V (aleph2In V)) (powersetIn V (aleph1In V))) := by
   zf_sentence
 
-/-! ### 5. Symbolic `Nat` index & deep-disjunction regression tests -/
+/-! ### Symbolic `Nat` index & deep-disjunction regression tests -/
 
 /-- Symbolic `Nat` indices (`ρ s`, `ρ a`, `ρ b`) in `pure_delta0` without `.reindex`. -/
 theorem test_d0_symbolic_indices (s a b : ℕ) :
@@ -199,8 +197,8 @@ theorem test_u_symbolic_indices (a b : ℕ) :
       ∀ x ∈ ρ a, ∃ y ∈ ρ (b + 1), ZFSet.pair x y ∈ ρ a ∧ ZFSet.IsOrdinal y := by
   uform_auto
 
-/-- Deep 4-way disjunction inside nested bounded quantifiers in default 200k heartbeats
-(modeled on deterministic Borel code evaluation). -/
+/-- Deep 4-way disjunction inside nested bounded quantifiers within the default heartbeats,
+as in the evaluation of Borel codes. -/
 theorem test_u_deep_disjunction (a b : ℕ) :
     Uniform.{u} fun V _ ρ ↦
       (ZFSet.IsOrdinal (ρ a) ∧ IsFunction (ρ b) ∧ dom (ρ b) = ρ a) ∧
@@ -215,5 +213,46 @@ theorem test_u_deep_disjunction (a b : ℕ) :
         (ZFSet.pair s (zfNat 3) ∈ ρ b ∧
           ∃ j ∈ ZFSet.omega.{u}, apply (ρ b) j = zfNat 3) := by
   uform_auto
+
+/-! ### Regular cardinals, `H(θ)` and the countable chain condition -/
+
+/-- `PureFormula` synthesizes `IsRegularCardinalIn` in one line. -/
+theorem test_pf_isRegularCardinalIn :
+    PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ IsRegularCardinalIn T (ρ 0)) := by
+  pure_formula
+
+/-- `uform_auto` synthesizes `Term` composition of `cardIn`, `heredCardLtIn`, and `tc`
+in one line via cross-module `@[zf_term]` lookup. -/
+theorem test_term_cardIn_hered_tc :
+    Term.{u} fun V _ ρ ↦ cardIn V (heredCardLtIn V (tc (ρ 0))) := by
+  uform_auto
+
+/-- `uform_auto` synthesizes `IsRegularCardinalIn` and `mem_heredCardLtIn` in one line. -/
+theorem test_u_regular_hered :
+    Uniform.{u} fun V _ ρ ↦
+      IsRegularCardinalIn V (ρ 1) ∧ ρ 0 ∈ heredCardLtIn V (ρ 1) := by
+  uform_auto
+
+/-- `uform_auto` synthesizes `IsRegularCardinalIn` and `HasCCCRel` in one line. -/
+theorem test_u_regular_and_ccc :
+    Uniform.{u} fun V _ ρ ↦ IsRegularCardinalIn V (ρ 0) ∧ HasCCCRel V (ρ 1) (ρ 2) := by
+  uform_auto
+
+/-- `uform_auto` synthesizes `HasCCCRel` and `IsName` together in one line. -/
+theorem test_u_ccc_and_name :
+    Uniform.{u} fun V _ ρ ↦ HasCCCRel V (ρ 0) (ρ 1) ∧ IsName (ρ 0) (ρ 2) := by
+  uform_auto
+
+/-- `zf_sentence` synthesizes a closed sentence mentioning `CHIn`, `IsRegularCardinalIn`,
+`heredCardLtIn`, `tc`, and `HasCCCRel` in one line. -/
+theorem test_sentence_regular_ccc :
+    ∃ φ : ZFFormula, φ.IsSentence ∧
+      ∀ (V : Set ZFSet.{u}) [TransitiveModel V] (ρ : ℕ → ZFSet.{u}),
+        (∀ i, ρ i ∈ V) →
+        (Realize V φ ρ ↔
+          CHIn V ∧ ∃ θ ∈ V, IsRegularCardinalIn V θ ∧
+            ∃ x ∈ heredCardLtIn V θ, x = tc x ∧
+            ∃ P ∈ V, ∃ le ∈ V, HasCCCRel V P le) := by
+  zf_sentence
 
 end TopologyByExample.Forcing.FormulaMeta.Tests
