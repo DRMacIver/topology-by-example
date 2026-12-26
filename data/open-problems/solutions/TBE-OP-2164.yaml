@@ -1,16 +1,33 @@
 problem_id: TBE-OP-2164
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.CountableSelectionPowers.groupable
-forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
-points: 30
-notes: >-
-  An ω-cover selection has the required grouping into singletons. Conversely, the
-  groupable selection implies Rothberger’s property by grouping the input into blocks.
-  Borel’s conjecture then gives countability and selections of ω-covers. The opposite
-  side requires an example separating the principles.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CountableSelectionPowers.groupable
+    forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+    points: 30
+    notes: >-
+      An ω-cover selection has the required grouping into singletons. Conversely, the
+      groupable selection implies Rothberger’s property by grouping the input into blocks.
+      Borel’s conjecture then gives countability and selections of ω-covers. The opposite
+      side requires an example separating the principles.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SumLuzinSelections.not_op2164_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Under CH the sum Luzin set is Rothberger and ω-Menger but fails ω-Rothberger. From a
+      sequence of ω-covers select a large cover, then group it into finite blocks whose
+      unions cover each finite set arbitrarily late. Regrouping gives the selection with
+      ω-groupable unions in the catalogue statement. This refutes the equality under CH and
+      complements the proof under Borel's conjecture, giving independence.
