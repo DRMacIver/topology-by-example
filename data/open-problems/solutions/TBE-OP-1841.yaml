@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1841
+resolution: literature_resolution
+side: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SorgenfreyCuts.completely_metrizable
+points: 60
+notes: >-
+  The complete metric space theorem is due to R. Kopperman, H.-P. A. Künzi
+  and P. Waszkiewicz, Bounded complete models of topological spaces, Topology
+  and its Applications 139 (2004), 285–297, doi:10.1016/j.topol.2003.12.001.
+  This direct proof builds a base of open sets interpolated between closed
+  cores and open enlargements. A rounded family in a proper filter either
+  uses arbitrarily small sets, in which case completeness supplies the limit,
+  or has only finitely many underlying regions, in which case the interpolation
+  preserves enough finite intersections to give a common point.
