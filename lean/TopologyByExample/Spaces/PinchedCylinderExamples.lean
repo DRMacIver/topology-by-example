@@ -36,7 +36,7 @@ def rationals : ℕ → ℚ := (exists_surjective_nat ℚ).choose
 /-- Every vertical line is marked in the rational example. -/
 theorem surjective_rationals : Surjective rationals := (exists_surjective_nat ℚ).choose_spec
 
-/-- A totally disconnected locally connected space would be discrete. -/
+/-- The rationals are not locally connected, since they are totally disconnected and not discrete. -/
 theorem not_locallyConnectedSpace_rat : ¬LocallyConnectedSpace ℚ :=
   not_locallyConnectedSpace_of_not_discreteTopology
     fun _ ↦ Rationals.not_weaklyLocallyCompactSpace inferInstance
