@@ -12952,8 +12952,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 34 (Lewis), Question 7, p. 305",
-      "axioms_or_forcing_note": "ZFC (Minc proved the simplicial-bonding-map case; general case open)",
-      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (no, in ZFC) by L. C. Hoehn, A non-chainable plane continuum with span zero, Fund. Math. 211 (2011), no. 2, 149-174, DOI 10.4064/fm211-2-3; full text audited; not yet formalised here.",
+      "axioms_or_forcing_note": "Refuted in ZFC.",
+      "status_notes": "Hoehn's negative answer to Mohler's question (Fund. Math. 211 (2011), 149–174, p. 150, doi 10.4064/fm211-2-3) is formalised using a five-arm variant. The inverse limit is weakly chainable, atriodic and tree-like, yet every map to the interval has a fibre of uniformly positive diameter.",
       "rank": 342,
       "id": "TBE-OP-0342"
     },
