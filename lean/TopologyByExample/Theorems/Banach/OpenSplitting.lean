@@ -26,7 +26,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 David R. MacIver.
 -/
 
-public section
+@[expose] public noncomputable section
 
 open Set Function Topology TopologicalSpace
 
@@ -37,14 +37,17 @@ section
 variable {E F : Type*} [AddCommGroup E] [Module ℝ E]
   [TopologicalSpace F] [AddCommGroup F] [Module ℝ F] {S : Submodule ℝ E}
 
-/-- Split a continuous linear map using any continuous section which preserves zero. -/
-theorem exists_prodHomeomorph_of_section [TopologicalSpace E] [IsTopologicalAddGroup E]
-    (q : E →L[ℝ] F) (hk : S = q.ker) {s : F → E} (hs : Continuous s)
-    (hr : RightInverse s q) (hzero : s 0 = 0) :
-    ∃ e : E ≃ₜ S × F, (∀ x, (e x).2 = q x) ∧ ∀ x : S, e x.val = (x, 0) := by
+section
+
+variable [TopologicalSpace E] [IsTopologicalAddGroup E]
+  (q : E →L[ℝ] F) (hk : S = q.ker) {s : F → E} (hs : Continuous s)
+  (hr : RightInverse s q)
+
+/-- Split a continuous linear map by subtracting a continuous section over its image. -/
+def sectionProdHomeomorph : E ≃ₜ S × F := by
   have h (x : E) : x ∈ S ↔ q x = 0 := by rw [hk]; rfl
   have mem (x : E) : x - s (q x) ∈ S := (h _).mpr (by rw [map_sub, hr, sub_self])
-  let e : E ≃ₜ S × F :=
+  exact
     { toFun x := (⟨x - s (q x), mem x⟩, q x)
       invFun y := y.1.val + s y.2
       left_inv x := sub_add_cancel _ _
@@ -56,9 +59,45 @@ theorem exists_prodHomeomorph_of_section [TopologicalSpace E] [IsTopologicalAddG
         q.continuous
       continuous_invFun := (continuous_subtypeVal.comp continuous_fst).add
         (hs.comp continuous_snd) }
-  refine ⟨e, fun _ ↦ rfl, fun x ↦ Prod.ext (Subtype.ext ?_) ((h _).mp x.property)⟩
+
+/-- The kernel coordinate is the residual after subtraction. -/
+@[simp]
+theorem sectionProdHomeomorph_fst (x : E) :
+    (sectionProdHomeomorph q hk hs hr x).1.val = x - s (q x) := rfl
+
+/-- The splitting is over the target of the original map. -/
+@[simp]
+theorem sectionProdHomeomorph_snd (x : E) :
+    (sectionProdHomeomorph q hk hs hr x).2 = q x := rfl
+
+/-- The inverse adds the section back in. -/
+@[simp]
+theorem sectionProdHomeomorph_symm (y : S × F) :
+    (sectionProdHomeomorph q hk hs hr).symm y = y.1.val + s y.2 := rfl
+
+/-- If the section preserves scalar multiplication then so does the splitting. -/
+theorem sectionProdHomeomorph_smul (hm : ∀ (r : ℝ) (y : F), s (r • y) = r • s y)
+    (r : ℝ) (x : E) :
+    sectionProdHomeomorph q hk hs hr (r • x) = r • sectionProdHomeomorph q hk hs hr x := by
+  refine Prod.ext (Subtype.ext ?_) (map_smul q r x)
+  change r • x - s (q (r • x)) = r • (x - s (q x))
+  rw [map_smul, hm, smul_sub]
+
+/-- A section preserving zero gives the identity on the kernel. -/
+theorem sectionProdHomeomorph_apply_submodule (hzero : s 0 = 0) (x : S) :
+    sectionProdHomeomorph q hk hs hr x.val = (x, 0) := by
+  have he : q x.val = 0 := show x.val ∈ q.ker from hk ▸ x.property
+  refine Prod.ext (Subtype.ext ?_) he
   change x.val - s (q x.val) = x.val
-  rw [(h _).mp x.property, hzero, sub_zero]
+  rw [he, hzero, sub_zero]
+
+include hk hs hr in
+/-- Split a continuous linear map using any continuous section which preserves zero. -/
+theorem exists_prodHomeomorph_of_section (hzero : s 0 = 0) :
+    ∃ e : E ≃ₜ S × F, (∀ x, (e x).2 = q x) ∧ ∀ x : S, e x.val = (x, 0) :=
+  ⟨_, sectionProdHomeomorph_snd q hk hs hr, sectionProdHomeomorph_apply_submodule q hk hs hr hzero⟩
+
+end
 
 variable [UniformSpace E] [IsUniformAddGroup E] [ContinuousSMul ℝ E]
   [LocallyConvexSpace ℝ E] [FirstCountableTopology E] [CompleteSpace E]
