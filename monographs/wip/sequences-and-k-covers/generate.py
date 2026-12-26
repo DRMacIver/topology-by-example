@@ -1,4 +1,4 @@
-"""Verify the two classifications by exact implication checks and shortest sums."""
+"""Verify the three classifications by exact implication checks and shortest sums."""
 
 import argparse
 from collections import Counter
@@ -30,6 +30,14 @@ BASIC = {
 }
 ARROWS = BASIC | {"NT": "K", "OR": "T", "PQ": "T", "ST": "PQ"}
 PROOFS = {
+    ("ENO", "T"): (
+        "strategically-menger-small-f-space-strongly-zero-dimensional",
+        "at-most-c-implies-less-than-2-to-c",
+        "strategically-k-menger-implies-strategically-menger",
+    ),
+    ("NP", "T"): (
+        "continuum-power-zero-set-f-space-cardinality-at-most-c-implies-strongly-zero-dimensional",
+    ),
     ("G", "F"): (
         "markov-k-rothberger-implies-strategically-k-rothberger",
         "hemicompact-implies-markov-k-rothberger",
@@ -233,6 +241,56 @@ def examples(records, failures, prefix="g"):
     return "\n".join(rows) + "\n"
 
 
+def failures_of(content, key, recipe, axioms=()):
+    bits, _ = recipe_pattern(content, tuple(key.values()), recipe, axioms)
+    return frozenset(x for i, x in enumerate(key) if not bits & (1 << i))
+
+
+def extend_by_tracks(patterns, key, expected, content):
+    """Add the sign-separated tracks to each previously realised sum."""
+    missing = failures_of(content, key, "sign-limit-tracks", ("continuum-power-aleph-one",))
+    if missing != set(expected):
+        raise ValueError(f"Recheck the properties of the tracks: {missing}")
+    return {
+        "".join("0" if x in missing else b for x, b in zip(key, pattern, strict=True))
+        for pattern in patterns
+    } - patterns.keys()
+
+
+def sign_variant(content, original):
+    """Replace weak infinite dimensionality by the bound at the continuum."""
+    key = KEY | {"N": "cardinality-at-most-c"}
+    upper = {a: b for a, b in ARROWS.items() if "N" not in a}
+    upper.update({"N": "HI", "ENO": "T"})
+    extra = {"NP": "T"}
+    check_laws(content, key, upper, PROOFS)
+    check_laws(content, key, extra, PROOFS, axioms=("~continuum-power-aleph-one",))
+
+    pool = {k: v for k, v in EXAMPLES.items() if k not in {"K2", "K3", "L2", "L3"}}
+    pool.update({
+        "N": ("indiscrete-blocks-countably-many-power-set-reals",
+              r"Countably many indiscrete blocks of size $2^{\mathfrak c}$"),
+        "P3": ("interval-tracks", "Ultrafilter tracks over the interval"),
+        "S": ("single-ultrafilter", "Single ultrafilter space"),
+    })
+    failures = {k: failures_of(content, key, r) for k, (r, _) in pool.items()}
+
+    if tuple(content.slices["sign-separation-and-cardinality"].properties) != tuple(key.values()):
+        raise ValueError("Recheck the sign-separation key")
+    if failures_of(content, key, "one-point-space"):
+        raise ValueError("Check the neutral element")
+    realised = shortest_sums("".join(key), upper | extra, failures)
+    possible = set(enumerate_candidates(content, tuple(key.values())))
+    added = extend_by_tracks(realised, key, "DEFGQRT", content)
+    if added != possible - realised.keys() or len(added) != 96 or len(realised) != 15648:
+        raise ValueError("Recheck the independent combinations")
+    all_sums = shortest_sums("".join(key), upper, failures | {"T": frozenset("DEFGQRT")})
+    if all_sums.keys() != possible:
+        raise ValueError("Recheck the sign-separation implications")
+    changed = {k: v for k, v in pool.items() if original.get(k) != failures[k] or k in {"N", "S"}}
+    return examples(changed, failures, prefix="s")
+
+
 def cardinal_variant(content, original):
     """Change T to the continuum bound and verify both sides of the count."""
     key = KEY | {"T": "cardinality-at-most-c"}
@@ -266,6 +324,10 @@ def cardinal_variant(content, original):
     changed = {k: v for k, v in pool.items() if original.get(k) != failures[k]}
     if changed.keys() != {"H", "I", "K2", "L2", "O1", "Q1", "P3", "S1", "T"}:
         raise ValueError("Check the replacements in the cardinal table")
+    added = extend_by_tracks(realised, key, "DEFGNQR", content)
+    remaining = possible - realised.keys() - added
+    if not added <= possible or len(remaining) != 80 or any(p[13] == "0" for p in remaining):
+        raise ValueError("Check the remaining normal combinations")
     return examples(changed, failures, prefix="c")
 
 
@@ -298,6 +360,7 @@ def build_all():
         "first.tex": examples({k: v for k, v in EXAMPLES.items() if k[0] <= "J"}, failures),
         "second.tex": examples({k: v for k, v in EXAMPLES.items() if k[0] > "J"}, failures),
         "cardinal.tex": cardinal_variant(content, failures),
+        "sign.tex": sign_variant(content, failures),
     }
     entries = cited_entries(HERE.name, HERE, ROOT / "monographs" / "preamble.tex", outputs,
                             safe_load_yaml((ROOT / "data/sources/index.yaml").read_text()))

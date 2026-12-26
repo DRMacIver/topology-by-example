@@ -67,4 +67,32 @@ a nonconstant real function, and the zero-set F-space condition.
 The tree argument for strong zero-dimensionality below
 $2^{\aleph_1}$ gives the opposite cardinal inequality.
 
+## Verification
+
+All the constructions above are now verified. The
+[sharp bound](../../content/theorems/small-connected-zero-set-f-space.md)
+is attained in ZFC. The example is
+[not normal](../../content/spaces/sign-limit-tracks/normal.md).
+
+The original cardinality projection gains exactly 48 combinations
+from adjoining this space when $2^{\aleph_1}=\mathfrak c$, giving
+bounds of 20,512 and 20,592 in that case. All 80 remaining combinations
+require weak infinite dimensionality, hence normality. Under the strict
+inequality the count remains exactly 20,464.
+
+The [companion study](../../content/slices/sign-separation-and-cardinality.md)
+is complete. Before adjoining the new example the row engine at the
+parent checkpoint found 13,259 unconditional and 6 conditional witnesses,
+with 2,479 other possibilities. Finite disjoint sums now give 15,648
+unconditional examples. All 96 remaining combinations hold under the
+equality of powers and fail under the strict inequality. The sparse
+study replay confirms the 96 independence results. These cases leave
+four choices for the three sequence properties, three for the two
+covering-dimension bounds, and independent choices of countable
+dimensionality, the Baire property and openness of components.
+
+[Appendix C](../../monographs/wip/sequences-and-k-covers/chapters/signs.tex)
+gives the proof. The accompanying generator compares both projections
+with the implication theory and separately enumerates the sums.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
