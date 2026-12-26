@@ -62328,8 +62328,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Rudin's Lecture Notes, Problem G8, p. 115",
-      "axioms_or_forcing_note": "ZFC (must necessarily be infinite-dimensional if it exists)",
-      "status_notes": "Open in ZFC as of 2026. Asks for a universal hereditarily indecomposable metric continuum containing copies of all others. Literature check 2026-12-09: reported resolved (yes, in ZFC) by T. Maćkowiak, A universal hereditarily indecomposable continuum, Proc. Amer. Math. Soc. 94 (1985) 167-172, DOI 10.1090/S0002-9939-1985-0781076-0 (not read: bot-check block); full text audited; not yet formalised here.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Answered affirmatively by T. Maćkowiak, A universal hereditarily indecomposable continuum, Proc. Amer. Math. Soc. 94 (1985), 167–172, DOI 10.1090/S0002-9939-1985-0781076-0. The published abstract confirms the universal embedding property. The formal proof builds a countable inverse limit with an exact lifting property for maps from hereditarily indecomposable continua.",
       "rank": 2086,
       "id": "TBE-OP-2086"
     },

@@ -1658,6 +1658,7 @@ public import TopologyByExample.Spaces.WindowCone.NotCountablyParacompact
 public import TopologyByExample.Spaces.WinningPointGraphs
 public import TopologyByExample.Spaces.WidelyConnected.Complete
 public import TopologyByExample.Spaces.WidelyConnected.Large
+public import TopologyByExample.Spaces.UniversalHI.Space
 public import TopologyByExample.Spaces.WordSpaceValues
 public import TopologyByExample.Theorems.ArensBridge
 public import TopologyByExample.Theorems.ArensBridgeTree

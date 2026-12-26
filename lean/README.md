@@ -146,6 +146,14 @@ set with no intermediate σ-compact set.
   `SphereSubsets` and `SphereCardinals` give the topology and exact
   cardinal invariants.
 
+### Universal hereditarily indecomposable continuum
+
+`Spaces.UniversalHI.Space` constructs a compact connected metric space by
+folding the Hilbert cube along a countable family of real-valued tests.
+Intersecting subcontinua are nested, and every hereditarily indecomposable
+metric continuum embeds by successively lifting a map into the cube.
+`OpenProblems.Resolved.CookUniversal` proves TBE-OP-2086.
+
 ### The pseudointersection and tower numbers
 
 * `Axioms/PseudoIntersectionTower` proves the Malliaris–Shelah equality
