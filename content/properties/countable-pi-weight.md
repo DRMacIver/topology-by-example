@@ -1,6 +1,6 @@
 ---
 name: Has countable $\pi$-weight
-role: secondary
+role: main
 cross_ids:
   pi-base: P000243
 lean: TopologyByExample.CountablePiWeight X

@@ -1,7 +1,7 @@
 ---
 name: Finitely generated fundamental group
 aliases: [has finitely generated fundamental group]
-role: secondary
+role: main
 lean: TopologyByExample.FinitelyGeneratedFundamentalGroupSpace X
 lean_invariant: TopologyByExample.Homeomorph.finitelyGeneratedFundamentalGroupSpace_iff
 forms:

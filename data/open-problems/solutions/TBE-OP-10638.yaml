@@ -1,0 +1,22 @@
+problem_id: TBE-OP-10638
+resolution: equivalent
+equivalent_to: TBE-OP-10095
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op10638_iff_op10095
+points: 10
+notes: >-
+  Equivalent to TBE-OP-10095, which asks for failure of total disconnectedness instead of
+  the absence of a countable dispersion set. A dispersion set is a set whose complement is
+  totally disconnected.
+
+  In a totally disconnected space the empty set is a countable dispersion set, so a witness
+  here is a witness there.
+
+  Conversely, take uncountably many disjoint copies of a witness for TBE-OP-10095. The sum
+  is still hereditarily paracompact and sequentially discrete. A countable set misses some
+  copy entirely, and that copy is not totally disconnected, so the sum has no countable
+  dispersion set.

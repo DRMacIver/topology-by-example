@@ -1,0 +1,25 @@
+problem_id: TBE-OP-11449
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11449
+points: 10
+notes: >-
+  Yes. Take the product of the space X that answers TBE-OP-11323 with a countably infinite
+  set Y carrying the cofinite topology.
+
+  The points of X are the countable ordinals, each represented by a function in a coherent
+  family of finite-to-one functions. Neighbourhoods restrict the small values of these
+  functions on countable initial segments. X is uncountable, has Gδ points and is
+  ω-Rothberger.
+
+  Points of Y are Gδ because Y is countable and T₁, so points of the product are Gδ. The
+  product is ω-Rothberger because Y is countable: give each finite subset B of Y its own
+  infinite block of innings, and in that block use the ω-Rothberger property of X to cover A
+  × B for every finite subset A of X.
+
+  Each fibre {x} × Y is connected and infinite. A countable set misses some fibre entirely,
+  because there are uncountably many, so its complement is not totally disconnected.

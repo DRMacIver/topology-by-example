@@ -1,0 +1,180 @@
+\chapter{Twenty questions}
+\label{questions}
+
+A countable space has a countable network. Just take all the
+singletons. If its compact subsets are finite, the singletons can
+even cover any compact subset in finitely many steps. Could it still
+be impossible to find a countable family of nonempty open sets
+refining the neighbourhoods of one point?
+
+In \cref{characters} we shall see this happen in a group of
+functions on the Cantor set. The gap between countable $k$-networks
+and countable local $\pi$-bases persists even among contractible
+spaces. It also occurs in spaces with a finite nonabelian perfect
+fundamental group at some basepoint. How much choice is there?
+
+\begin{theorem}\label{main}
+On arbitrary topological spaces, the nine conditions $A$ through $I$
+below admit exactly $147$ combinations and the eleven conditions
+$J$ through $T$ admit exactly $64$. Every pair occurs. Thus there
+are $\TotalProfiles$ combinations in all, and the implications of
+this chapter exclude the other $\Impossible$.
+\end{theorem}
+
+We take all homology with integer coefficients. Each condition on
+homotopy groups is required at \emph{every} basepoint. We make no
+separation or connectedness assumptions.
+
+\section{The algebraic conditions and components}\label{algebra}
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+$A$ \quad Abelian $\pi_1$ & $F$ \quad Torsion-free homology\\
+$B$ \quad Torsion-free $\pi_1$ & $G$ \quad $H_1=0$\\
+$C$ \quad Finite $\pi_1$ & $H$ \quad Finitely generated total homology\\
+$D$ \quad Finitely generated $\pi_1$ & $I$ \quad Open connected components\\
+$E$ \quad Aspherical &\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Condition $E$ means $\pi_n=0$ for all $n\geq 2$. In $F$ we ask
+for torsion-freeness in every degree. In $H$ we require the direct
+sum $\bigoplus_{n\geq 0}H_n$ to be finitely generated. In particular
+only finitely many degrees may contribute.
+
+\clearpage
+\subsection*{Thirteen implications}
+
+Juxtaposition means conjunction on either side of an arrow.
+\[
+\begin{array}{llll}
+ C\Rightarrow D & H\Rightarrow I & AF\Rightarrow B & AG\Rightarrow BC\\
+ AH\Rightarrow D & BC\Rightarrow AG & CF\Rightarrow G\\[3pt]
+ ABE\Rightarrow F & AEH\Rightarrow B & CEF\Rightarrow B & CEH\Rightarrow B
+\end{array}
+\]
+
+A finite group is finitely generated. A finite torsion-free group
+is trivial, so it is abelian and its abelianisation is zero.
+To apply these observations to $G$, recall the two decompositions
+\[
+ H_0(X)\cong\bigoplus_{P}\Z,\qquad
+ H_1(X)\cong\bigoplus_P\pi_1(X,x_P)_{\mathrm{ab}},
+\]
+where $P$ runs through the path components and $x_P\in P$.
+
+Under $H$ there are only finitely many path components and hence
+only finitely many connected components. Each of the latter is
+closed, so its complement is closed as well. Under $A$ the fundamental
+groups themselves occur as summands of $H_1$. This gives all three
+of $AF\Rightarrow B$, $AG\Rightarrow BC$ and $AH\Rightarrow D$.
+For $CF\Rightarrow G$, each summand is both finite and torsion-free.
+
+\subsection*{Where asphericity enters}
+
+We use three results about aspherical spaces from the catalogue
+\cite{catalogue}. The links give the detailed arguments.
+
+\begin{enumerate}
+\item With \law{aspherical-torsion-free-abelian-homology}{torsion-free
+abelian fundamental groups} all integral homology groups are
+torsion-free. This is $ABE\Rightarrow F$.
+\item A finitely generated abelian fundamental group with torsion
+forces \law{aspherical-odd-homology-detects-torsion}{nonvanishing
+in every positive odd degree}. Under $AEH$ we have $D$, and
+eventual vanishing rules this out.
+\item A nontrivial finite fundamental group at any point forces
+\law{aspherical-finite-group-unbounded-homology}{nonvanishing in
+arbitrarily high degrees}. This proves $CEH\Rightarrow B$. Under
+$CE$, \law{aspherical-finite-pi1-positive-rational-homology}{positive-degree
+rational homology vanishes}. Clearing denominators, each integral
+class in positive degree is torsion. Thus $F$ would force vanishing
+in every positive degree, giving $CEF\Rightarrow B$ as well.
+\end{enumerate}
+
+\clearpage
+\section{Eleven countability conditions}\label{networks}
+
+Here and below countable includes finite. A family of nonempty open
+sets is a \emph{local $\pi$-base} at $x$ if each neighbourhood of
+$x$ contains a member. A \emph{$\pi$-base} works at every point.
+A member used at $x$ need not contain $x$.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+$J$ \quad Countable $\pi$-character & $P$ \quad Countable chain condition\\
+$K$ \quad Countable network & $Q$ \quad Countable fan tightness\\
+$L$ \quad Countable $k$-network & $R$ \quad Countable $\pi$-weight\\
+$M$ \quad Countable tightness & $S$ \quad Hereditarily Lindel\"of\\
+$N$ \quad Countable spread & $T$ \quad Hereditarily separable\\
+$O$ \quad Countable extent &\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Condition $J$ asks for a countable local $\pi$-base at each point,
+and $R$ for one countable $\pi$-base for the whole space. Compare
+these with the following two tests on a countable family $\mathcal N$
+of arbitrary subsets.
+
+\begin{description}
+\item[Network.] For $x\in U$ with $U$ open, some $V\in\mathcal N$
+has $x\in V\subseteq U$.
+\item[$k$-network.] For $K_0\subseteq U$ with $K_0$ compact and $U$
+open, some finite $\mathcal F\subseteq\mathcal N$ has
+$K_0\subseteq\bigcup\mathcal F\subseteq U$.
+\end{description}
+
+In $M$, whenever $x\in\cl{A_0}$, some countable $B_0\subseteq A_0$
+has $x\in\cl{B_0}$. In $Q$, whenever $x\in\cl{A_n}$ for every
+$n\in\N$, one can choose finite $B_n\subseteq A_n$ so that
+$x\in\cl{\bigcup_n B_n}$.
+
+Conditions $N$ and $O$ ask for countability of every discrete
+subspace and every closed discrete subspace, respectively. In $P$
+we require countability of every disjoint family of nonempty
+open sets. Finally, $S$ means every subspace is Lindel\"of, and $T$
+means every subspace has a countable dense subset.
+
+\clearpage
+\subsection*{Twelve implications}
+
+\[
+\begin{array}{llll}
+ K\Rightarrow ST & L\Rightarrow K & N\Rightarrow OP & Q\Rightarrow M\\
+ R\Rightarrow JP & S\Rightarrow N & T\Rightarrow MN & JT\Rightarrow R
+\end{array}
+\]
+
+Apply the $k$-network condition to singletons to get a network.
+A countable network restricts to one on each subspace. Choosing
+a point of each nonempty member gives a countable dense set.
+Given an open cover, select one covering set for each network
+member contained in a covering set. These selections cover the
+subspace.
+
+A discrete Lindel\"of or separable space is countable. Choosing one
+point in each of a family of disjoint nonempty open sets produces
+a discrete subspace. Together with the definition of extent this
+accounts for all the arrows involving $N$.
+
+For $T\Rightarrow M$, take a countable dense subset of $A_0$.
+For $Q\Rightarrow M$, use the constant sequence $A_n=A_0$. A
+$\pi$-base works locally, and distinct members of a disjoint family
+of nonempty open sets must contain distinct members of the
+$\pi$-base. Finally, use $T$ to choose a countable dense set $D_0$.
+The union of countable local $\pi$-bases at its points is a
+$\pi$-base, since every nonempty open set meets $D_0$.
+
+\subsection*{Counting the possibilities}
+
+For each list, start with all binary words of the indicated length.
+For each arrow, strike out a word if all the letters on the left
+have value $1$ while some letter on the right has value $0$.
+The resulting lists are printed in \cref{atlas}. This takes
+$2^9+2^{11}$ words and leaves $147$ and $64$ respectively.
+To see why we may combine them freely, we need examples that make
+one side vary while keeping the other side entirely positive.

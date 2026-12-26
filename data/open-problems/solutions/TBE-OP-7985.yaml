@@ -1,13 +1,34 @@
 problem_id: TBE-OP-7985
-resolution: consistent
-side: consistent
-date: "2026-12-18"
-contributor: "Evgenii Pavlov"
-github: "ep599"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.CompactComplementProfiles.op7985"
-forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
-points: 5
-notes: >-
-  Use the same compact-complement space under diamond as for TBE-OP-7821. Sequential discreteness rules out every injective convergent sequence.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-18"
+    contributor: "Evgenii Pavlov"
+    github: "ep599"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.CompactComplementProfiles.op7985"
+    forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+    points: 5
+    notes: >-
+      Use the same compact-complement space under diamond as for TBE-OP-7821. Sequential discreteness rules out every injective convergent sequence.
+  - resolution: equivalent
+    equivalent_to: TBE-OP-7821
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op7985_iff_op7821
+    points: 5
+    notes: >-
+      Equivalent to TBE-OP-7821, which asks for sequential discreteness instead of the
+      absence of an injective convergent sequence. Sequential discreteness means that every
+      convergent sequence is eventually equal to its limit, so a witness there is a witness
+      here.
+
+      Conversely, a space that is not well-filtered has an infinite compact subset.
+      Representatives of the closed points of its Kolmogorov quotient form an infinite
+      compact sequentially discrete subspace. Deleting a suitable finite set and coarsening
+      the topology, as for TBE-OP-7970, makes well-filteredness fail and keeps sequential
+      discreteness and hereditary separability.

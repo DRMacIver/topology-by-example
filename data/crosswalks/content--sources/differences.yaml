@@ -2464,3 +2464,11 @@
     ambient properties (nondegenerate and dispersion-free) have no pi-Base cross-id
     recorded here, so a full column-by-column comparison against pi-Base is not defined
     for this slice.
+- slice: homology-and-networks
+  source: pi-base
+  kind: columns
+  subject: homology-and-networks
+  ours: all properties
+  theirs: some property has no pi-base cross-id
+  note: The eight homotopy and homology conditions and countable fan tightness
+    have no recorded pi-Base cross-id, so only part of this study can be compared.

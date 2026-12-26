@@ -1,6 +1,6 @@
 ---
 name: Locally contractible
-role: secondary
+role: main
 cross_ids:
   pi-base: P000223
 lean: TopologyByExample.LocalHomotopy.LocalContractible (X)

@@ -1,20 +1,50 @@
 problem_id: TBE-OP-5865
-resolution: consistent
-side: consistent_not
-date: "2026-12-14"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Claude Code"
-model: "Claude Fable 5.2 / Claude Opus"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5865"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-points: 0
-points_waived: true
-notes: >-
-  From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
-  already follows from a library theorem under a certified axiom. Under CH, the theorem
-  TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
-  gives such a space sequential compactness; with
-  TopologyByExample.CompactHausdorff.finite_of_seqCompact_not_hasNontrivialConvergentSequence (or
-  directly) this contradicts the listed properties, so the nonexistence is consistent (half award);
-  whether such a space can exist is still open.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5865"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
+      already follows from a library theorem under a certified axiom. Under CH, the theorem
+      TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
+      gives such a space sequential compactness; with
+      TopologyByExample.CompactHausdorff.finite_of_seqCompact_not_hasNontrivialConvergentSequence (or
+      directly) this contradicts the listed properties, so the nonexistence is consistent (half award);
+      whether such a space can exist is still open.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op5865_of_cohen
+    forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistent
+    points: 120
+    notes: >-
+      Yes: such a space exists in the Cohen model, obtained by adding ℵ₂ Cohen reals to a
+      model of GCH. CH rules it out, so the question is independent of ZFC.
+
+      Start with the space X of TBE-OP-5933, a hereditarily separable, completely normal
+      compactum of size at most 𝔠 that is not zero-dimensional and has no nontrivial
+      convergent sequence. The example is its Alexandroff duplicate, which adds an isolated
+      copy of each point of X.
+
+      X is uncountable, because a countable compactum is sequentially compact. The isolated
+      points therefore form an uncountable family of disjoint open sets, so the countable
+      chain condition fails. They also make the space disconnected.
+
+      The duplicate stays compact, completely normal and countably tight. It contains X, so
+      it is not zero-dimensional. The projection to X is two-to-one, so a nontrivial
+      convergent sequence in the duplicate would give one in X.
+
+      The disjoint sum of the examples for TBE-OP-5867 and TBE-OP-5934 also has these
+      properties.

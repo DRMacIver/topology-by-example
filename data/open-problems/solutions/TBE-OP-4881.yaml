@@ -1,0 +1,22 @@
+problem_id: TBE-OP-4881
+resolution: literature_resolution
+side: consistent
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.realBoxProductCountablyMetacompact_of_dominatingNumber
+forcing_declaration: TopologyByExample.Forcing.dominatingNumberEqAleph1IndependentOfZFC
+points: 10
+notes: >-
+  Yes, if 𝔡 = ℵ₁, which is consistent with ZFC. Whether countable metacompactness holds in
+  ZFC, or can consistently fail, remains open.
+
+  If 𝔡 = ℵ₁ then 𝔟 = 𝔡, so there is a family of functions from ℕ to ℕ that is dominating and
+  increasing modulo finite sets. Grouping sequences by eventual boundedness of their
+  weighted coordinate distances gives successively finer clopen partitions of the box power.
+  For a given open cover, stop at each point at the first class with a countable subcover,
+  and refine on the resulting disjoint classes. The box power is therefore paracompact, and
+  in particular every countable open cover has a point-finite open refinement.
+  Paracompactness under 𝔟 = 𝔡 is known.

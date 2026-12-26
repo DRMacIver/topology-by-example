@@ -1,7 +1,7 @@
 ---
 name: Torsion-free fundamental group
 aliases: [has torsion-free fundamental group]
-role: secondary
+role: main
 lean: TopologyByExample.TorsionFreeFundamentalGroupSpace X
 lean_invariant: TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff
 forms:

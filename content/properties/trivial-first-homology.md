@@ -1,7 +1,7 @@
 ---
 name: Trivial first homology
 aliases: [has trivial first homology]
-role: secondary
+role: main
 lean: TopologyByExample.TrivialFirstHomologySpace X
 lean_invariant: TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff
 forms:

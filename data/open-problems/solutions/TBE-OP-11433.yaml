@@ -1,0 +1,28 @@
+problem_id: TBE-OP-11433
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11433
+points: 10
+notes: >-
+  Yes. Add one point p to the two-sphere. The open sets are the open subsets of the sphere,
+  together with the sets containing p whose trace on the sphere is open and whose complement
+  is finite. This is a k₃-space by the argument given for TBE-OP-11376, which applies to any
+  k₃-space in place of the line.
+
+  The dimension is at most one. Given a finite open cover, keep one member containing p. It
+  misses only finitely many points. These have pairwise disjoint open neighbourhoods in the
+  sphere, each of which can be taken inside a chosen member of the cover. So the cover has
+  an open shrinking in which every point lies in at most two members.
+
+  The space is not aspherical. The sphere and the complement of one of its points are open
+  and cover the space. They meet in a sphere without a point, which is contractible. By
+  Mayer–Vietoris the second homology of the sphere, which is infinite cyclic, embeds in that
+  of the space. If the second homotopy groups were trivial, the inclusion of the sphere
+  would be nullhomotopic and would induce zero on second homology.
+
+  The space is not Hausdorff. No Hausdorff example exists, since every Hausdorff space of
+  dimension at most one is aspherical.

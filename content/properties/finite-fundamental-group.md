@@ -1,7 +1,7 @@
 ---
 name: Finite fundamental group
 aliases: [has finite fundamental group]
-role: secondary
+role: main
 lean: TopologyByExample.FiniteFundamentalGroupSpace X
 lean_invariant: TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff
 forms:

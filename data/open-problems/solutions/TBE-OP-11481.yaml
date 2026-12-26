@@ -1,0 +1,25 @@
+problem_id: TBE-OP-11481
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11481
+points: 10
+notes: >-
+  Yes. Add one point p to the real line. The open sets are the open subsets of the line,
+  together with the sets containing p whose trace on the line is open and whose complement
+  is finite. This is the space used for TBE-OP-11376, where it is shown to be a k₃-space and
+  strategically Rothberger, hence Rothberger.
+
+  Its first homology is nonzero. Replacing 0 by p in the line gives a continuous image of
+  the line, so the nonzero reals together with p form a path connected set. Thus −1 and 1
+  are joined by a path avoiding 0, and they are also joined by a path in the line. The line
+  and the complement of 0 are open and cover the space, and they meet in the punctured line,
+  where −1 and 1 lie in different components. If the first homology vanished, Mayer–Vietoris
+  would make −1 and 1 represent the same class in degree zero of the punctured line, which
+  is false.
+
+  The space is not Hausdorff. No Hausdorff example exists, since a Hausdorff Rothberger
+  space is totally path disconnected and so has trivial first homology.

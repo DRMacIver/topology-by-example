@@ -1,6 +1,6 @@
 ---
 name: Open components
-role: secondary
+role: main
 cross_ids:
   pi-base: P000234
 lean: TopologyByExample.LocalHomotopy.OpenComponents (X)

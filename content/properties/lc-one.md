@@ -1,6 +1,6 @@
 ---
 name: $LC^1$
-role: secondary
+role: main
 cross_ids:
   pi-base: P000232
 lean: TopologyByExample.LocalHomotopy.LCOne (X)

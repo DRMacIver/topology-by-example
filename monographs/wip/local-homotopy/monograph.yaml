@@ -1,0 +1,14 @@
+id: local-homotopy
+series: Topology by Example
+status: wip
+title: Local Homotopy and Paths
+subtitle: What can contract in a larger neighbourhood?
+version: "0.1.0"
+date: "2026-12-26"
+slice: local-homotopy
+summary: >-
+  At one point of a countable compact space, every neighbourhood contains
+  a smaller one that contracts inside it. The point has a basis of simply
+  connected open sets, yet no contractible neighbourhood. Two descending
+  families of finite spaces help separate twenty properties of arbitrary
+  spaces. All 6,384 possible combinations have examples in ZFC.

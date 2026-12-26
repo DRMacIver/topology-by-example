@@ -1,12 +1,32 @@
 problem_id: TBE-OP-10084
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsSouslin.tbe_op_10084"
-forcing_declaration: "TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under binary-souslin-tree (witnessed by `suslin-line`)."
-points: 10
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsSouslin.tbe_op_10084"
+    forcing_declaration: "TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under binary-souslin-tree (witnessed by `suslin-line`)."
+    points: 10
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.not_op10084_of_ma
+    forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+    points: 10
+    notes: >-
+      Independent of ZFC: this award shows that there is no such space under Martin's axiom
+      for ℵ₁ dense sets. The first award gives a Souslin line from a binary Souslin tree.
+
+      A nonseparable linearly orderable space with the countable chain condition yields a
+      tree of ℵ₁ open convex sets ordered by inclusion. After pruning, the axiom gives an
+      uncountable chain in this tree. The chosen points of the chain contain a strictly
+      monotone ω₁-sequence, and this gives uncountably many disjoint open intervals, a
+      contradiction. This is the classical argument that there are no Souslin lines.

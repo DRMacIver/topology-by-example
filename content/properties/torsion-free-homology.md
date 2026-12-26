@@ -1,7 +1,7 @@
 ---
 name: Torsion-free homology
 aliases: [has torsion-free homology]
-role: secondary
+role: main
 lean: TopologyByExample.TorsionFreeHomologySpace X
 lean_invariant: TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff
 forms:

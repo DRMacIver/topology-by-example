@@ -1,0 +1,17 @@
+id: 2026-12-26-drmaciver-pinched-cylinders-initial-chains
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-26-0229-411e89210
+head_snapshot: 2026-12-26-0246-bf4c6e67e
+delta_bits_mature: 0.002067
+points: 6
+commit: "bf4c6e67e"
+notes: >-
+  David R. MacIver directed the family of pinched cylinders of #1785 (Codex) and
+  the two spaces of initial chains of #1791 (Codex), merged together in #1795.
+  They are the only changes to the theory between the two measurements and share
+  one credit.

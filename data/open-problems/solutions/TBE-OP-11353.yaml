@@ -1,0 +1,29 @@
+problem_id: TBE-OP-11353
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Subparacompact.paracompact
+points: 10
+notes: >-
+  Yes. The Michael line is the real line with every irrational point made isolated, while
+  rational points keep their usual neighbourhoods. Take two copies of it and identify the
+  two copies of each irrational. Each rational then gives two points, and the two copies of
+  the Michael line are open subsets of the new space.
+
+  The Michael line is paracompact. Locally finite refinements on the two copies together
+  give one for the whole space, so the new space is paracompact. Two points are equal
+  exactly when they have the same projection to the Michael line and lie in a common copy.
+  The Michael line has a Gδ diagonal, since its topology is finer than the usual one, so the
+  new space has a Gδ diagonal.
+
+  Suppose the space were subparacompact, and apply this to the open cover by the two copies.
+  For each of the resulting refinements, let G be the set of reals x such that, for each of
+  the two copies, the point over x in that copy lies in a member not contained in the other
+  copy. Then G is open in the Michael line and contains every rational. At an irrational x
+  some refinement has only one member containing the point over x. That member lies in one
+  of the copies, so x is not in the corresponding G. Hence the rationals would be a Gδ set
+  in the Michael line, and therefore also in the usual topology of the real line,
+  contradicting the Baire category theorem.

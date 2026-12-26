@@ -1,6 +1,6 @@
 ---
 name: Locally simply connected
-role: secondary
+role: main
 cross_ids:
   pi-base: P000230
 lean: TopologyByExample.LocalHomotopy.LocalSimple (X)

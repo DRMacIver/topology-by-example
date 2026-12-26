@@ -170,7 +170,11 @@ both a point and a figure eight. After fixing all signs forced by these
 summands, positive multiplicities can adjust the Euler characteristic
 by any integer. Doubling forces failure of the homeomorphism fixed-point
 property and preserves vanishing or nonvanishing. Thus each eligible
-finest projection gains one further distinction. See
+finest projection gains one further distinction. Since #1812 the same
+correction also applies to sums that keep a fixed-point marker known to
+differ from the figure eight, and every summand with finitely generated
+homology can take part, even with some group signs unknown. The counts
+below predate that change. See
 [the correction theorem](../../lean/TopologyByExample/Theorems/EulerCorrection.lean)
 and [the finite clopen tests](../../lean/TopologyByExample/Theorems/FiniteClopenTests.lean).
 For the conditional lower count the construction keeps incompatible

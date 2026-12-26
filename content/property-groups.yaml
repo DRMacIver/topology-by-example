@@ -12,12 +12,12 @@
 - id: further-countability
   diagram: countability-and-compactness
   name: Further countability properties
-  properties: [countable-chain-condition, countable, sigma-locally-finite-base]
+  properties: [countable, sigma-locally-finite-base]
 - id: further-compactness
   diagram: countability-and-compactness
   name: Further compactness and covering properties
   properties: [limit-point-compact, pseudocompact, locally-relatively-compact, sigma-locally-compact,
-               paracompact, countably-paracompact, metacompact, countably-metacompact]
+               countably-paracompact, metacompact, countably-metacompact]
 - id: category-and-completeness
   diagram: countability-and-compactness
   name: Category and completeness
@@ -25,7 +25,7 @@
 - id: injective-path-connectedness
   diagram: connectedness
   name: Injective path connectedness
-  properties: [injectively-path-connected, locally-injectively-path-connected]
+  properties: [injectively-path-connected]
 - id: extreme-connectedness
   diagram: connectedness
   name: Extreme connectedness and disconnectedness

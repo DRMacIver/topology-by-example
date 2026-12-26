@@ -55,10 +55,13 @@ from .content import (
     evaluate,
     induced_implications,
     load_content,
+    no_collection,
     parse_expr,
+    prefetch_rows,
     space_requirements,
     space_row,
 )
+from .profile_seeds import verified_values
 from .slices import (
     Independent,
     Refuted,
@@ -378,9 +381,10 @@ def _compile_theory(c: Content) -> dict[str, Any]:
     def pack_row(name: str, row_obj) -> tuple[str, list[int], list[int]]:
         pos: list[int] = []
         neg: list[int] = []
-        for p, deriv in row_obj.derivations.items():
-            if deriv.status == "lean" and p in prop_idx:
-                (pos if deriv.value else neg).append(prop_idx[p])
+        # Read the signs directly so compound witnesses can keep their proofs lazy.
+        for p, value in verified_values(row_obj).items():
+            if p in prop_idx:
+                (pos if value else neg).append(prop_idx[p])
         pos.sort()
         neg.sort()
         return (name, pos, neg)
@@ -390,6 +394,7 @@ def _compile_theory(c: Content) -> dict[str, Any]:
     seen_zfc_names: set[str] = set()
     seen_cond_keys: set[tuple[int, str]] = set()
 
+    prefetch_rows(c, ((sid, ()) for sid in c.spaces if not space_requirements(c, sid)))
     for sid in sorted(c.spaces):
         reqs = space_requirements(c, sid)
         if not reqs:
@@ -410,12 +415,21 @@ def _compile_theory(c: Content) -> dict[str, Any]:
     for s in c.slices.values():
         if s.sparse is None or s.sparse.manifest is None:
             continue
+        # Derive shared subexpressions in batches, retaining the scalar fallback
+        # below for unsupported expressions and builds without native propagation.
+        recipes = {}
         for w in s.sparse.manifest["witnesses"]:
             rec = w["recipe"]
             if rec in seen_zfc_names or rec.startswith("solution("):
                 continue
             try:
-                r = evaluate(c, parse_expr(rec))
+                recipes[rec] = parse_expr(rec)
+            except ValueError:
+                continue
+        prefetch_rows(c, ((expr, ()) for expr in recipes.values()))
+        for rec, expr in recipes.items():
+            try:
+                r = evaluate(c, expr)
             except (ValueError, KeyError):
                 continue
             if not r.contradictions:
@@ -497,7 +511,8 @@ def _compile_content(c: Content, fingerprint: str) -> _rows_rs.RsEngine:
         for s in sorted(c.slices.values(), key=lambda sl: (sl.order if sl.order is not None else 999, sl.id))
     ]
     _mark_pending(c, studies_payload)
-    theory_payload = _compile_theory(c)
+    with no_collection():
+        theory_payload = _compile_theory(c)
     return _rows_rs.RsEngine.build(fingerprint, studies_payload, theory_payload)
 
 

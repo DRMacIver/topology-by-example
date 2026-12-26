@@ -1,7 +1,7 @@
 ---
 name: Countable spread
 aliases: []
-role: secondary
+role: main
 cross_ids:
   pi-base: P000197
 lean: TopologyByExample.CountableSpread X

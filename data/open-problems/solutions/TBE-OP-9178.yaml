@@ -1,0 +1,18 @@
+problem_id: TBE-OP-9178
+resolution: equivalent
+equivalent_to: TBE-OP-9177
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op9178_iff_op9177
+points: 10
+notes: >-
+  Equivalent to TBE-OP-9177, which remains open. Suppose a fully normal anticompact space
+  has a point x and an open neighbourhood U of x containing no clopen neighbourhood of x.
+  Collapse the complement of U to a point. No clopen set separates x from the collapsed
+  point, so the quotient is not totally separated. It is still fully normal. It is also
+  anticompact, since the part of a compact set away from the collapsed point lifts to a set
+  with compact, hence finite, closure. Conversely, a zero-dimensional T₁ space is totally
+  separated, so a space answering TBE-OP-9177 also answers this question.

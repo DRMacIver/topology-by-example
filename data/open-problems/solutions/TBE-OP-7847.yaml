@@ -1,12 +1,31 @@
 problem_id: TBE-OP-7847
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_7847"
-forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `todorcevic-strong-s-space`)."
-points: 5
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_7847"
+    forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `todorcevic-strong-s-space`)."
+    points: 5
+  - resolution: equivalent
+    equivalent_to: TBE-OP-7156
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallSSpaces.op7847_iff_op7156
+    points: 5
+    notes: >-
+      Equivalent to TBE-OP-7086. Such a space exists if 𝔟 = ℵ₁. The proof passes through
+      TBE-OP-7156, which asks for a regular hereditarily separable space that is not
+      Lindelöf.
+
+      Zero-dimensional spaces are regular. Conversely, a regular hereditarily separable
+      space that is not Lindelöf contains an uncountable subspace in which every point has a
+      countable neighbourhood. A regular space with countable neighbourhoods is
+      zero-dimensional, and an uncountable one is not Lindelöf.

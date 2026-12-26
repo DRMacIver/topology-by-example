@@ -1,6 +1,6 @@
 ---
 name: $LC$
-role: secondary
+role: main
 cross_ids:
   pi-base: P000225
 lean: LocallyContractibleSpace (X)

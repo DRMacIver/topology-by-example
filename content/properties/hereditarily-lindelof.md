@@ -1,7 +1,7 @@
 ---
 name: Hereditarily Lindelöf
 aliases: []
-role: secondary
+role: main
 cross_ids:
   pi-base: P000131
   mathlib: HereditarilyLindelofSpace

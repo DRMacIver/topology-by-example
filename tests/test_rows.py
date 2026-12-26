@@ -96,6 +96,33 @@ def _build_synthetic_sparse_content(tmp_path: Path, monkeypatch):
     return root, load_content(root)
 
 
+def test_snapshot_packs_only_checked_signs_on_shared_sum_recipes(tmp_path, monkeypatch):
+    from topology_by_example import content, rows
+
+    root, _ = _build_synthetic_sparse_content(tmp_path, monkeypatch)
+    (root / "spaces/s110/delta.md").write_text("---\nvalue: true\nstatus: proved\n---\nToy.\n")
+    expr = "sum(sum(s110, top), s011)"
+    sparse.write_witnesses_config(root / "certificates/toy.json", {
+        "format": sparse.WITNESSES_FORMAT,
+        "witnesses": [
+            {"pattern": "110", "recipe": "sum(s110, top)"},
+            {"pattern": "010", "recipe": expr},
+        ],
+    })
+    packed = rows._compile_theory(load_content(root))
+    signs = {name: (pos, neg) for name, pos, neg in packed["zfc_spaces"]}
+    idx = packed["properties"].index
+    assert signs[expr] == ([idx("beta")], [idx("alpha"), idx("gamma")])
+    assert idx("delta") not in signs["s110"][0]
+    # Only beta on s001 is conditional. It must stay out of both ZFC sign lists.
+    assert all(idx("beta") not in side for side in signs["s001"])
+    assert any(name == "s001" and idx("beta") in neg for _, name, _, neg in packed["cond_spaces"])
+
+    monkeypatch.setattr(content, "BATCH_ROWS", False)
+    monkeypatch.setattr(content, "LAZY_ROWS", False)
+    assert rows._compile_theory(load_content(root)) == packed
+
+
 def test_six_way_status_partition_and_presets(tmp_path, monkeypatch):
     _, c = _build_synthetic_sparse_content(tmp_path, monkeypatch)
     eng = RowEngine.from_content(c)

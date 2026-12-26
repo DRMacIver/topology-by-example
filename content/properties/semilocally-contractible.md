@@ -1,6 +1,6 @@
 ---
 name: Semilocally contractible
-role: secondary
+role: main
 cross_ids:
   pi-base: P000239
 lean: TopologyByExample.LocalHomotopy.SemiContractible (X)
