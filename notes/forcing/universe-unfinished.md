@@ -1,20 +1,24 @@
 # Universe properties: unfinished Lean work
 
 All 101 assignments to the thirteen exact [properties of a universe](universe-properties.md) are realised in
-Lean. This note is about the fourteen further properties. It lists the Lean files which stop before a theorem
-about a row of the table, and the constructions which are planned but not begun.
+Lean. This note is about the fourteen further properties. It lists the constructions which were begun in Lean and
+stop before a theorem about a row of the table, and those which are planned but not begun.
 
-The unfinished files are in `lean/TopologyByExample/Wip/`. Each builds without `sorry`, but **none of them settles
-a value, and no value in the tables rests on them**. The arguments behind them are drafts in
+The unfinished files are not in the library. They are in the history of the repository, at commit `9d249e11a`
+([pull request 1776](https://github.com/DRMacIver/topology-by-example/pull/1776)), in
+`lean/TopologyByExample/Wip/`. To take up one of them, restore its directory with
+`git checkout 9d249e11a -- lean/TopologyByExample/Wip/<directory>`, and then follow the changes of the library since.
+At that commit each file builds without `sorry`, but **none of them settles a value, and no value in the tables
+rests on them**. The arguments behind them are drafts in
 [universe-principles](universe-principles/README.md). The letters are those of
 [universe-properties.md](universe-properties.md). A *cell* is a pattern of cardinal characteristics as in
 [universe-combinations.md](universe-combinations.md), and the letters after its number give the *row*: T or S says
 that there is a Souslin tree or none, "power" that $2^{\aleph_1}>\mathfrak c$, Q that there is an uncountable
 $Q$-set, and "plain" that neither holds.
 
-## Files in `Wip`
+## Constructions begun in Lean
 
-Names of directories are relative to `lean/TopologyByExample/Wip/`. Where the finished part of the same
+Names of directories are relative to `lean/TopologyByExample/Wip/` at that commit. Where the finished part of the same
 construction is in the library, it is linked.
 
 | Aim | Directory | Proved | Missing |

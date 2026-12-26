@@ -44,6 +44,9 @@ later, since it leads to the argument and the manuscripts refer to it. A model w
 in [`universe-theorems.yaml`](../universe-theorems.yaml). The tables are read by
 `uv run python -m topology_by_example.universes`, whose options say which evidence is to be used.
 
+*Unfinished Lean files.* Paths which begin with `Wip/` lead to files which are no longer in the library.
+[Unfinished Lean work](../universe-unfinished.md) says what they prove, what is missing, and at which commit they are.
+
 ## The manuscripts
 
 ### F and Hp
