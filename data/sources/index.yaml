@@ -3115,14 +3115,17 @@
 - id: karlova-mykhaylyuk-2016-cross
   kind: reference
   authors: [Olena Karlova, Volodymyr Mykhaylyuk]
-  title: Cross-topology and Lebesgue triples
-  year: 2016
-  publisher: arXiv
+  title: Cross topology and Lebesgue triples
+  year: 2013
+  journal: Ukrainian Mathematical Journal
+  volume: 65
+  pages: 799–805
+  doi: 10.1007/s11253-013-0817-3
   url: https://arxiv.org/abs/1601.05897
   notes: >-
-    Preprint arXiv:1601.05897v1. Section 2 introduces the topology through
-    its coordinate sections and treats closed discrete matchings and compact
-    sets. Corollary 3.2 concerns connectedness after finite deletions.
+    Locators refer to the preprint arXiv:1601.05897v1 (2016). Section 2 introduces the topology by
+    neighbourhoods along the two coordinate lines and treats closed discrete matchings and compact
+    sets. Corollary 3.2 concerns connectedness after finite deletions in the product topology.
 
 - id: caruvana-clontz-holshouser-2024-selection
   kind: reference

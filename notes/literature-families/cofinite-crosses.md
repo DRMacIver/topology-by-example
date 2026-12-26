@@ -1,8 +1,10 @@
 # Cross topologies on two cofinite spaces
 
 Karlova and Mykhaylyuk, [*Cross-topology and Lebesgue triples*](https://arxiv.org/abs/1601.05897),
-§2 and Corollary 3.2, give the coordinate description and compact-set
-arguments. Proposition 2.4 states the finite-line bound explicitly.
+§2, give the coordinate description and the compact-set arguments.
+Proposition 2.4 states the finite-line bound explicitly. Corollary 3.2
+proves connectedness after finite deletions for the product topology, by
+an argument that also works here.
 The [three examples](../../content/families/cofinite-crosses/index.md)
 also use the covering games in Caruvana, Clontz and Holshouser,
 [preprint](https://arxiv.org/abs/2403.19789), §§2–3.
