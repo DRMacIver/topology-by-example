@@ -1026,6 +1026,10 @@ fn signed_image_consequences() {
 #[test]
 fn signed_image_universality() {
     let proofs = [
+        // The concrete closed inclusions in this KB must not displace
+        // constructions depending on an arbitrary parameter.
+        "forall(x, exists(y, embeds(clopen, x, y) & |y| > |x|))",
+        "forall(x, exists(y, contractible(y) & embeds(closed, x, y)))",
         "forall(x, (embeddable-in-real-line(x) & compact(x)) -> embeds(closed compact-closure, x, real-line))",
         "forall(x, (zero-dimensional(x) & t0(x) & second-countable(x)) -> embeds(compact-closure, x, cantor-set))",
         "forall(x, (zero-dimensional(x) & t0(x) & second-countable(x) & ~compact(x)) -> embeds(compact-closure ~closed proper, x, cantor-set))",

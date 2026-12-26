@@ -791,11 +791,17 @@ pub fn generate_space_candidates(
 
     // 1. Relational / structural parametric candidates first!
     for hint in &rel_hints {
-        // For a qualified image, try the relevant endpoint of one recorded map, even
-        // when the other endpoint has not been assigned yet. Recheck the full atom
-        // after instantiation. A different embedding may still have other qualifiers.
+        // A recorded map can match a name or suggest an assignment to an
+        // uninstantiated variable. It cannot match an arbitrary universal
+        // parameter. In that case leave the limited candidate slots for
+        // constructions depending on the parameter.
         if let RelHint::EmbedsIn(other, q) | RelHint::Contains(other, q) = hint {
-            if !q.is_bare() {
+            let can_match = match other {
+                SpaceExpr::Named { .. } => true,
+                SpaceExpr::Var { name } => !bound_space_vars.contains(name),
+                _ => false,
+            };
+            if can_match && !q.is_bare() {
                 for cr in &kb.kb.concrete_relations {
                     let Some((s, t)) = cr.embedding_endpoints(kb, &env.axioms) else {
                         continue;
