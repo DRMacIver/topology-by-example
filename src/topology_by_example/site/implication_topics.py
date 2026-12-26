@@ -49,7 +49,8 @@ TOPICS = [
     """),
     ("sequence-compactness", "Sequences and choices from open sets", """
         compact omega-bounded sequentially-compact totally-countably-compact
-        countably-compact countably-pracompact selectively-sequentially-pseudocompact
+        compact-bounded weakly-compact-bounded countably-compact countably-pracompact
+        selectively-sequentially-pseudocompact
         selectively-pseudocompact sequentially-pseudocompact feebly-compact pseudocompact
         k1-space
     """),

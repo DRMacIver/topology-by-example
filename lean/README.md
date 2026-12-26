@@ -240,7 +240,19 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `FiniteCellularity*` characterize spaces with countably many regular
   open sets via irreducible components. `OpenFamilyCriteria` and
   `NoInfiniteDiscreteSubspace` connect these families to countability
-  and separation.
+  and separation. `OpenFamilySums` and `IrreducibleCoverProducts` cover
+  their behaviour under sums and products.
+  `Theorems/CompactBounded*` treats compact sets meeting sequences of
+  open sets and products with weakly compact-bounded spaces.
+  `PracompactClosedSets` gives a finiteness criterion. `FortissimoRowsLocal`
+  rules out Lindelöf neighbourhoods at the nonisolated point.
+  `Theorems/IsolatedComplement*` gives covering and separation results
+  for retractions with isolated complement. `Operators/DiscreteTailExtension*`
+  applies these and computes six cardinal functions.
+  `Theorems/StrategicSelection*`, `SelectionRefinement`,
+  `SelectionProductsFromSums` and `HurewiczStrategicProduct` compare games,
+  finite sums and products. `Operators/CocountableSelectionTest`,
+  `CocountableGamma` and `CocountableHurewicz` treat co-countable extensions.
   At cardinality ℵ₁, `Theorems/CompactlyGeneratedAlephOne` and `Theorems/PseudoradialKC`
   prove pseudoradiality from two compactness tests. `Theorems/CountableBoxes`,
   `Theorems/SemiHausdorffOrbits` and `Theorems/OrbitCcc` bound the size or density

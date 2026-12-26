@@ -1,5 +1,6 @@
 almost-lindelof
 almost-p-space
+compact-bounded
 countable-type
 countably-many-clopen-sets
 countably-many-open-sets
@@ -42,4 +43,5 @@ submaximal
 t-half
 totally-countably-compact
 volterra
+weakly-compact-bounded
 weakly-volterra

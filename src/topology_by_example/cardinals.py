@@ -550,6 +550,22 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
         )
         for func in _COVER_DEGREES
     ),
+    *(
+        ConstructionCardinalLaw(
+            id=f"{func}-discrete-tail-extension", operator="discrete-tail-extension",
+            left=_res_fn(func), op="=", right=right,
+            desc=f"{func}(Dω(X)) = {formula}" if func != "card" else "max(ℵ₀, |Dω(X)|) = max(ℵ₀, |X|)",
+            lean_lines=(
+                f"have _cb := TopologyByExample.DiscreteTailExtension.{func}_eq (X := ({{arg0}}))",
+            ),
+            lean_module="TopologyByExample.Operators.DiscreteTailExtensionCardinals",
+        )
+        for func, right, formula in (
+            *((fn, _arg_fn(0, "card"), "max(ℵ₀, |X|)") for fn in ("card", "cellularity", "extent")),
+            *((fn, _arg_fn(0, fn), f"{fn}(X)") for fn in ("character", "tightness")),
+            ("weight", _max_term(_arg_fn(0, "card"), _arg_fn(0, "character")), "max(|X|, character(X))"),
+        )
+    ),
     *_mixed_product_laws(),
     *_quasi_h_closed_laws(),
     *_coordinate_laws(),

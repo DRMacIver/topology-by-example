@@ -1382,7 +1382,10 @@ public import TopologyByExample.Operators.CocountableCoarsening
 public import TopologyByExample.Operators.CocountableDensity
 public import TopologyByExample.Operators.CocountableExtension
 public import TopologyByExample.Operators.CocountableExtensionGames
+public import TopologyByExample.Operators.CocountableGamma
+public import TopologyByExample.Operators.CocountableHurewicz
 public import TopologyByExample.Operators.CocountableRefinement
+public import TopologyByExample.Operators.CocountableSelectionTest
 public import TopologyByExample.Operators.CofiniteLayerDensity
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofinitePointCompactTests
@@ -1421,6 +1424,12 @@ public import TopologyByExample.Operators.DenseSetPowers
 public import TopologyByExample.Operators.DenseSetProducts
 public import TopologyByExample.Operators.DiscreteProductTransfers
 public import TopologyByExample.Operators.DiscreteProductTransfers.Records
+public import TopologyByExample.Operators.DiscreteTailExtension
+public import TopologyByExample.Operators.DiscreteTailExtensionCardinals
+public import TopologyByExample.Operators.DiscreteTailExtensionCompact
+public import TopologyByExample.Operators.DiscreteTailExtensionCovers
+public import TopologyByExample.Operators.DiscreteTailExtensionDensity
+public import TopologyByExample.Operators.DiscreteTailExtensionSeparation
 public import TopologyByExample.Operators.DuplicateClosureCovers
 public import TopologyByExample.Operators.DuplicateFrechetSelection
 public import TopologyByExample.Operators.DuplicateTransfers
@@ -1773,6 +1782,12 @@ public import TopologyByExample.Theorems.ClosedExtensionStabilizers
 public import TopologyByExample.Theorems.ClosureCoverImages
 public import TopologyByExample.Theorems.ClosureCoverShrinkings
 public import TopologyByExample.Theorems.ClosureCovers
+public import TopologyByExample.Theorems.CompactBounded
+public import TopologyByExample.Theorems.CompactBoundedBaire
+public import TopologyByExample.Theorems.CompactBoundedCriteria
+public import TopologyByExample.Theorems.CompactBoundedMaps
+public import TopologyByExample.Theorems.CompactBoundedMixed
+public import TopologyByExample.Theorems.CompactBoundedProducts
 public import TopologyByExample.Theorems.CompactCharacterCoherence
 public import TopologyByExample.Theorems.CompactCharacterDevelopments
 public import TopologyByExample.Theorems.CompactCharacterLift
@@ -1824,6 +1839,8 @@ public import TopologyByExample.Theorems.FeebleDenseSets
 public import TopologyByExample.Theorems.FeebleNormal
 public import TopologyByExample.Theorems.FiniteCellularity
 public import TopologyByExample.Theorems.FiniteCellularityCriteria
+public import TopologyByExample.Theorems.FiniteCellularityImages
+public import TopologyByExample.Theorems.FortissimoRowsLocal
 public import TopologyByExample.Theorems.FrechetAlpha
 public import TopologyByExample.Theorems.FrechetCompact
 public import TopologyByExample.Theorems.FrechetFiniteExtensions
@@ -1848,9 +1865,13 @@ public import TopologyByExample.Theorems.HurewiczGapFilters
 public import TopologyByExample.Theorems.HurewiczPowerCriterion
 public import TopologyByExample.Theorems.HurewiczPowers
 public import TopologyByExample.Theorems.HurewiczSelection
+public import TopologyByExample.Theorems.HurewiczStrategicProduct
 public import TopologyByExample.Theorems.IndiscreteDenseSets
 public import TopologyByExample.Theorems.InducedClosureCovers
+public import TopologyByExample.Theorems.IrreducibleCoverProducts
 public import TopologyByExample.Theorems.IsolatedComplement
+public import TopologyByExample.Theorems.IsolatedComplementCovers
+public import TopologyByExample.Theorems.IsolatedComplementNormal
 public import TopologyByExample.Theorems.KOneHausdorff
 public import TopologyByExample.Theorems.LayerBases
 public import TopologyByExample.Theorems.LayerOrders
@@ -1879,6 +1900,7 @@ public import TopologyByExample.Theorems.NodecOrder
 public import TopologyByExample.Theorems.NodecSequences
 public import TopologyByExample.Theorems.NodecUniqueLimits
 public import TopologyByExample.Theorems.OpenFamilyCriteria
+public import TopologyByExample.Theorems.OpenFamilySums
 public import TopologyByExample.Theorems.PairedMooreHurewicz
 public import TopologyByExample.Theorems.PairedMooreSquare
 public import TopologyByExample.Theorems.PairedPlaneCompact
@@ -2905,6 +2927,7 @@ public import TopologyByExample.Theorems.PointwiseTypeCriteria
 public import TopologyByExample.Theorems.PortBouquetDispersion
 public import TopologyByExample.Theorems.PortBouquetLaws
 public import TopologyByExample.Theorems.PortBouquetTransfers
+public import TopologyByExample.Theorems.PracompactClosedSets
 public import TopologyByExample.Theorems.Pracompactness
 public import TopologyByExample.Theorems.PracompactnessMaps
 public import TopologyByExample.Theorems.PracompactnessProducts
@@ -2935,6 +2958,8 @@ public import TopologyByExample.Theorems.RegularOpenFiniteness
 public import TopologyByExample.Theorems.Resolvability
 public import TopologyByExample.Theorems.RothbergerGamma
 public import TopologyByExample.Theorems.SelectionImages
+public import TopologyByExample.Theorems.SelectionProductsFromSums
+public import TopologyByExample.Theorems.SelectionRefinement
 public import TopologyByExample.Theorems.SemiHausdorffOrbits
 public import TopologyByExample.Theorems.SemilocalProducts
 public import TopologyByExample.Theorems.CountableBoxes
@@ -3344,6 +3369,9 @@ public import TopologyByExample.Theorems.PathDevelopmentTrans
 public import TopologyByExample.Theorems.PerfectFundamentalGroups
 public import TopologyByExample.Theorems.PerfectPartialLifts
 public import TopologyByExample.Theorems.StrategicMengerHurewicz
+public import TopologyByExample.Theorems.StrategicSelectionSums
+public import TopologyByExample.Theorems.StrategicSelectionTests
+public import TopologyByExample.Theorems.StrategicSelectionTree
 public import TopologyByExample.Theorems.StrongFrechetUrysohn
 public import TopologyByExample.Theorems.StrongZeroDimensionalRetracts
 public import TopologyByExample.Theorems.SubcontinuumMaps

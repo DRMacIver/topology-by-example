@@ -761,6 +761,39 @@ def test_open_family_queries(real_kb_engine: QueryEngine) -> None:
 
 
 @pytest.mark.integration
+def test_open_transfers_queries(real_kb_engine: QueryEngine) -> None:
+    for query in (
+        "forall(x, ro(x) = aleph0 -> locally-connected(x) & projectively-gamma(x))",
+        "forall(x, no-infinite-discrete-subspace(x) -> limit-point-compact(x))",
+        "forall(x, y, ro(x) = aleph0 & ro(y) = aleph0 -> ro(x * y) = aleph0)",
+        "forall(x, y, clop(x + y) = aleph0 -> clop(x) = aleph0)",
+        "forall(x, countably-pracompact(x) & countable-sets-closed(x) -> finite(x))",
+        "forall(x, y, compact-bounded(x) & compact-bounded(y) -> compact-bounded(x * y))",
+        "forall(x, y, surjects(x, y) & compact-bounded(x) -> compact-bounded(y))",
+        "forall(x, baire(x) & ro(x) = aleph0 -> compact-bounded(x))",
+        "forall(x, y, feebly-compact(x) & weakly-compact-bounded(y) -> feebly-compact(x * y))",
+        "forall(x, y, strategically-menger(x) & hurewicz(y) -> hurewicz(x * y))",
+        "forall(x, y, gamma-space(x) & strategically-rothberger(y) -> gamma-space(x * y))",
+        "forall(x, w(discrete-tail-extension(x)) = max(card(x), character(x)))",
+        "forall(x, t(discrete-tail-extension(x)) = t(x))",
+        "forall(x, character(discrete-tail-extension(x)) = character(x))",
+        "forall(x, e(discrete-tail-extension(x)) = max(aleph0, |x|))",
+        "forall(x, c(discrete-tail-extension(x)) = max(aleph0, |x|))",
+        "forall(x, max(aleph0, |discrete-tail-extension(x)|) = max(aleph0, |x|))",
+    ):
+        result = real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)
+        assert result["status"] == "yes", (query, result["status"])
+
+
+@pytest.mark.integration
+def test_discrete_tail_countable_floor(real_kb_engine: QueryEngine) -> None:
+    result = real_kb_engine.run(
+        "forall(x, e(discrete-tail-extension(x)) = |x|)", sweep_axioms=False, timeout_ms=5000
+    )
+    assert result["status"] == "no"
+
+
+@pytest.mark.integration
 def test_sequence_compactness_queries(real_kb_engine: QueryEngine) -> None:
     for query in (
         "forall(x, countably-compact(x) & k1-space(x) -> totally-countably-compact(x))",
