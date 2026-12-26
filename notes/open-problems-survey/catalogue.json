@@ -3,23 +3,23 @@
   "generated": "2026-12-22",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11689,
-  "total_modules": 75,
+  "total_problems": 11690,
+  "total_modules": 76,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 968,
-      "B": 5553,
+      "B": 5554,
       "C": 5072
     },
     "by_logical_type": {
       "Type C (Consistency)": 892,
-      "Type A (ZFC)": 10682,
+      "Type A (ZFC)": 10683,
       "Type B (Conditional)": 115
     },
     "by_provenance": {
-      "literature": 4848,
+      "literature": 4849,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -29,7 +29,7 @@
       "Wave 4 (Recent Progress/EGT/HSTT)": 631,
       "Wave 1 (OPIT I & II)": 1173,
       "Wave 3 (Monographs)": 1026,
-      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1382
+      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1383
     },
     "by_domain": {
       "set-theoretic-topology": {
@@ -62,7 +62,7 @@
       },
       "general-ordered-topology": {
         "label": "General, Ordered & Generalized Metric Spaces",
-        "count": 1378
+        "count": 1379
       },
       "compacta-homogeneity": {
         "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
@@ -447,6 +447,11 @@
       "IdealPreservation": {
         "wave": "Wave 3 (Monographs)",
         "lean_module": "TopologyByExample.OpenProblems.IdealPreservation",
+        "count": 1
+      },
+      "PointFinitePartitions": {
+        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+        "lean_module": "TopologyByExample.OpenProblems.PointFinitePartitions",
         "count": 1
       }
     }
@@ -1127,9 +1132,9 @@
     {
       "source_id": "qagt-v38n1-p1-gutev",
       "title": "Selections and higher separation axioms",
-      "problems_cited": 25,
+      "problems_cited": 26,
       "status": "mined-cited",
-      "note": "25 open problem(s) directly formalized and cited from this source."
+      "note": "26 catalogue statements refer to this source, including the corrected PF-normality formulation of Question 4."
     },
     {
       "source_id": "qagt-v38n2-p87-i-l-reilly",
@@ -15379,7 +15384,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 15 (reflexive Banach), p. 19",
       "axioms_or_forcing_note": "ZFC. Solved affirmatively for Hilbert spaces by Shishkov (2005, Theorem 4.13) and for GO-spaces (Theorem 4.6); general reflexive Banach spaces remain open.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "The selection theorem holds for all real reflexive Banach targets. Its proof uses a total biorthogonal system with dense span, weak compactness of bounded closed convex sets, and uniform approximation of selections. The equivalent bidual formulation TBE-OP-2618 is therefore affirmative as well.",
       "rank": 426,
       "id": "TBE-OP-0426"
     },
@@ -33230,7 +33235,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 17, p. 23",
       "axioms_or_forcing_note": "ZFC. Key concrete case of Question 15; p = 2 is solved by Shishkov (Theorem 4.13).",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "The result follows from the reflexive selection theorem TBE-OP-0426 for any index set and every real exponent strictly between one and infinity.",
       "rank": 1057,
       "id": "TBE-OP-1057"
     },
@@ -43062,7 +43067,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 16 (Repovs-Semenov), Problems 4.1 and 5.3, pp. 444 and 452",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; confirmed for GO-spaces (Choban-Nedev) and sigma-products of metric spaces (Shishkov), open for general collectionwise normal countably paracompact spaces. Literature check 2026-12-08: reported resolved (yes: a T1 space is countably paracompact and collectionwise normal if and only if every lower semicontinuous map into a Hilbert space with nonempty closed convex values has a continuous selection) by I. Shishkov, Topology Appl. 155 (2008) 889-897; not yet formalised here.",
+      "status_notes": "The Hilbert space case of the reflexive selection theorem TBE-OP-0426. This selection direction of I. Shishkov’s result is stated in V. Gutev, Selections and higher separation axioms, Theorem 4.13.",
       "rank": 1404,
       "id": "TBE-OP-1404"
     },
@@ -77332,7 +77337,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Repovš–Semenov, Continuous Selections of Multivalued Mappings, Sec. 4 (after Theorem 4.12), p. 724",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Known for compact convex values (Nedev–Valov) and for Hilbert-space-like settings, but open for arbitrary closed convex values in reflexive Banach spaces.",
+      "status_notes": "This formulation is equivalent to TBE-OP-0426. The general selection theorem proved there gives an affirmative answer, including for unbounded closed convex values.",
       "rank": 2618,
       "id": "TBE-OP-2618",
       "difficulty": "D3",
@@ -111748,7 +111753,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 4, p. 6",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "The Lean predicate IsPfNormal asks for locally finite open refinements of point-finite open covers. The deleted ordinal square satisfies this condition by countable compactness and fails normality. A real interval selection would imply normality. In §2.3 of the source, PF-normality requires every point-finite open cover to be normal. TBE-OP-11740 retains the question with this stronger covering hypothesis.",
       "rank": 3844,
       "id": "TBE-OP-3850"
     },
@@ -335545,6 +335550,39 @@
       "difficulty": "D2",
       "difficulty_reason": "The literature gives the forcing argument. The remaining work includes verifying definability of a concrete example and translating the preservation and destruction arguments to the Borel tests.",
       "bounty": 30
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.PointFinitePartitions.GutevPointFinitePartitionsBanachLscGlobalMapOffZeroSelection",
+      "lean_module": "TopologyByExample.OpenProblems.PointFinitePartitions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/PointFinitePartitions.lean",
+      "lean_line": 41,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Selection off zero when point-finite open covers admit partitions of unity",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 78,
+      "tier": "B",
+      "statement_prose": "Let X be a Hausdorff space on which every point-finite open cover admits a subordinate partition of unity. Let Φ be a lower semicontinuous map assigning to each point of X a nonempty closed convex subset of a real Banach space E. Suppose a continuous h from X to E satisfies h(x) ∈ Φ(x) whenever 0 ∉ Φ(x). Must there be a continuous selection on all of X?",
+      "standing_assumptions": [
+        "Hausdorff PF-normal domain X, with normal point-finite open covers",
+        "Real Banach space E"
+      ],
+      "origin_authors": [
+        "Valentin Gutev"
+      ],
+      "source_id": "qagt-v38n1-p1-gutev",
+      "locator": "§2.3, p. 4, and Question 4, p. 6",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The partition hypothesis yields normality of the space and locally finite open refinements. The counterexample for TBE-OP-3850 fails this stronger hypothesis.",
+      "rank": 11693,
+      "id": "TBE-OP-11740",
+      "follow_up_to": "TBE-OP-3850",
+      "literature_search": "I checked the statement of Question 4 and the definition in §2.3 of V. Gutev, Selections and higher separation axioms (2020), https://doi.org/10.82665/qagt.38.1_1, and compared the related selection problems in this catalogue. I did not conduct a systematic search of subsequent publications.",
+      "difficulty": "D3",
+      "difficulty_reason": "The prescribed map selects wherever zero fails, and the constant zero map selects on the complementary set. Continuity across their common boundary is the obstacle. The general closed convex values need not be compact, so the compact-valued selection theorem in §2.3 does not suffice.",
+      "bounty": 60
     }
   ],
   "legacy_points": {

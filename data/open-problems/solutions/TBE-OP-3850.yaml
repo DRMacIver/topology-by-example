@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3850
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PointFiniteSelections.op3850
+notes: >-
+  The deleted ordinal square satisfies the point-finite refinement
+  condition in the catalogue by countable compactness. A real interval
+  selection would imply normality. Gutev’s PF-normality requires normal
+  covers. TBE-OP-11740 asks that question with the stronger hypothesis.
