@@ -81,6 +81,12 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   carrying the prescribed symmetries. `Shortcuts` excludes short walks
   undercutting an edge, and `PathMetric` constructs the bounded metric.
 
+* `Theorems/UrysohnSphere/FixedPoint` proves Pestov’s fixed point statement
+  for every discrete action of the isometry group of the Urysohn sphere on
+  a nonempty compact metrizable space by homeomorphisms. `Continuity/Steinhaus`
+  proves the exponent 32 estimate, `SmallAction` the action bound and
+  `Ramsey` the approximation by concentration on finite powers.
+
 ### Partition topologies
 
 * In `Theorems/`, `PartitionSingletons`, `PartitionLocal` and `PartitionActions`
