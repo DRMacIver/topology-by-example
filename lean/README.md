@@ -76,7 +76,16 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   counts, using the cardinal sequences of `PartitionLarge`. See the
   [full classification](../notes/partitions/README.md) for the replay.
 
-### Scott spaces
+### Scott spaces of trees
+
+* `Spaces.SupportScottTree` defines labels and nested supports.
+  `Spaces.SupportScottCodes` proves compactness for finite observations, and
+  `Spaces.SupportScottTopology` proves coherence and failure of well-filteredness.
+  `Spaces.SupportScott` identifies the topology as the Scott topology of a dcpo
+  and uses `Spaces.SupportScottProfiles` to vary compactness, second countability
+  and the Baire property independently.
+
+### Sobriety of Scott spaces
 
 * `Theorems.CoherentLocalScottGrid` makes simultaneous choices from finite
   sets of representatives. `CoherentLocalScottBounds` obtains these sets in
@@ -92,12 +101,6 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   that closed subspaces inherit the Scott topology of a dcpo.
   `OpenProblems.Resolved.FirstScottEquivalence` uses both results to show
   that TBE-OP-6121 and TBE-OP-6120 are equivalent.
-* `Spaces.SupportScottTree` defines labels and nested supports.
-  `Spaces.SupportScottCodes` proves compactness for finite observations, and
-  `Spaces.SupportScottTopology` proves coherence and failure of well-filteredness.
-  `Spaces.SupportScott` identifies the topology as the Scott topology of a dcpo
-  and uses `Spaces.SupportScottProfiles` to vary compactness, second countability
-  and the Baire property independently.
 
 ### Compact tests and homeomorphism actions
 
