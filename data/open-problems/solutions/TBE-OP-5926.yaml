@@ -1,20 +1,38 @@
 problem_id: TBE-OP-5926
-resolution: consistent
-side: consistent_not
-date: "2026-12-14"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Claude Code"
-model: "Claude Fable 5.2 / Claude Opus"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5926"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-points: 0
-points_waived: true
-notes: >-
-  From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
-  already follows from a library theorem under a certified axiom. Under CH, the theorem
-  TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
-  gives such a space sequential compactness; with
-  TopologyByExample.CompactHausdorff.finite_of_seqCompact_not_hasNontrivialConvergentSequence (or
-  directly) this contradicts the listed properties, so the nonexistence is consistent (half award);
-  whether such a space can exist is still open.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5926"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
+      already follows from a library theorem under a certified axiom. Under CH, the theorem
+      TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
+      gives such a space sequential compactness; with
+      TopologyByExample.CompactHausdorff.finite_of_seqCompact_not_hasNontrivialConvergentSequence (or
+      directly) this contradicts the listed properties, so the nonexistence is consistent (half award);
+      whether such a space can exist is still open.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op5926_of_cohen
+    forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistent
+    points: 120
+    notes: >-
+      In the Cohen model map the binary branch compactum of TBE-OP-5935 onto the interval
+      square. Lift a countable dense set in the double arrow square to the pullback and take
+      the closure. This compactum is separable and maps onto the double arrow square, so it
+      has uncountable spread. Its projection to the branch space has finite fibres,
+      excluding new injective convergent sequences. Square it to destroy complete normality.
+      This supplies existence opposite the earlier exclusion.
