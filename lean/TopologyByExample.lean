@@ -5905,3 +5905,17 @@ public import TopologyByExample.Spaces.BooleanCharacterGroup
 public import TopologyByExample.Spaces.BooleanCharacterFan
 public import TopologyByExample.Theorems.OpenExtensionFan
 public import TopologyByExample.Theorems.SumPiWeight
+public import TopologyByExample.Theorems.BaireComponents
+public import TopologyByExample.Theorems.CSpaceRefinements
+public import TopologyByExample.Theorems.GenericComponentBaire
+public import TopologyByExample.Theorems.ScottRefinements
+public import TopologyByExample.Theorems.WellFilteredScott
+public import TopologyByExample.Spaces.CrossedColumns
+public import TopologyByExample.Spaces.StoneCechPairs
+public import TopologyByExample.Spaces.ScottIncidenceBasic
+public import TopologyByExample.Spaces.ScottIncidenceOrder
+public import TopologyByExample.Spaces.ScottIncidenceCovers
+public import TopologyByExample.Spaces.ScottIncidence
+public import TopologyByExample.Spaces.ScottCliqueOrder
+public import TopologyByExample.Spaces.ScottCliqueTests
+public import TopologyByExample.Spaces.ScottCliqueIncidence

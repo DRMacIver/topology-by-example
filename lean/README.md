@@ -3993,3 +3993,25 @@ General results extracted from solutions of open problems:
 - `Theorems/OpenExtensionFan` transports both fan tightness conditions across
   an open extension.
 - `Theorems/SumPiWeight` characterizes countable π-weight of a topological sum.
+
+### Covers and domains
+
+- `Theorems/WellFilteredScott` proves that a well-filtered C-space has
+  the Scott topology, without a separation hypothesis.
+- `Theorems/GenericComponentBaire` and `Theorems/BaireComponents` use
+  open connected components in extremally disconnected spaces to obtain
+  the Baire property and to strengthen covering properties.
+- `Theorems/CSpaceRefinements` studies metacompactness in C-spaces.
+  `Theorems/ScottRefinements` uses the closed points of the Kolmogorov
+  quotient to obtain star-finite refinements in locally relatively compact Scott spaces.
+- `Spaces/CrossedColumns` gives a coherent well-filtered Scott space
+  which is hyperconnected and fails the Baire property.
+- `Spaces/StoneCechPairs` puts a new point below each principal
+  ultrafilter to separate metacompactness from countable paracompactness.
+- `Spaces/ScottIncidenceBasic`, `ScottIncidenceOrder` and
+  `ScottIncidenceCovers` build Scott spaces from chains and a family
+  of open sets in a space of tests. `ScottIncidence` uses finite binary
+  words to separate submetacompactness from the meta-Lindelöf property.
+- `Spaces/ScottCliqueOrder`, `ScottCliqueTests` and `ScottCliqueIncidence`
+  refine the word tests by countable cliques to separate the meta-Lindelöf
+  property from metacompactness.
