@@ -5,18 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.TopologicalPrinciples
-import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Rules
-import TopologyByExample.Theorems.TowerPerfectlyNormal
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
+import TopologyByExample.OpenProblems.Resolved.UniverseProperties.TranslatedPropertyRules
 import TopologyByExample.Theorems.SequentialB.CountableSpread
 import TopologyByExample.Theorems.SequentialB.Szentmiklossy
+import TopologyByExample.Theorems.TowerPerfectlyNormal
 
 /-!
 # Topological properties of universes: sequential compactness of completely normal compacta
 
 Rules which give the property `B`: every completely normal compact Hausdorff space is sequentially
-compact. A theorem is named after its rule. The principle `SA` is defined here: every countably
-tight compact Hausdorff space is sequentially compact.
+compact. A theorem is named after its rule. The principle `SA` says that every countably tight
+compact Hausdorff space is sequentially compact.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -29,11 +29,6 @@ open Cardinal Set TopologicalSpace Topology
 namespace TopologyByExample.UniversePrinciple
 
 open UniverseProperty
-
-/-- Every countably tight compact Hausdorff space is sequentially compact. -/
-@[expose] def SA : Prop :=
-  ∀ (X : Type) [TopologicalSpace X], CompactSpace X → T2Space X → CountablyTightSpace X →
-    SeqCompactSpace X
 
 /-- Martin's axiom at `ℵ₁` implies `SZ`, by a theorem of Szentmiklóssy. -/
 theorem MA1_imp_SZ (h : MA1) : SZ := fun _ _ _ _ _ _ ↦

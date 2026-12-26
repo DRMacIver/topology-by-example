@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Definitions
 public import TopologyByExample.Forcing.ProperTreeAxiom.Consequences
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
 
 /-!
 # The proper forcing axiom for a Souslin tree: rules

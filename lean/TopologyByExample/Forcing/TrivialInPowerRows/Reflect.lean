@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperIteration.Stages
+public import TopologyByExample.Forcing.ReachingStages
 public import TopologyByExample.Forcing.TrivialAutomorphisms.RealNames
 public import TopologyByExample.Forcing.TrivialInPowerRows.Reads
 import TopologyByExample.Forcing.Iteration.Continuum
@@ -26,7 +27,7 @@ numbers in `M[G]` there is a set `b` of natural numbers with `T i a b F`. Then t
 large stages `α < ω₂` of uncountable cofinality such that for each `a` in the model of the stage `α`
 there is such a `b` in this model, and moreover `T i a b F` holds in *all* generic extensions by the
 iteration whose generic filter agrees with `G` below `α`. The pairs `(a, b)` can be chosen from a
-relation in the model of the stage `α`.
+relation in the model of the stage `α`, and the stage `α` in any given reaching set.
 
 The stage `α` is found in `M[G]`, where `ω₂` is still regular. It is closed under a test which
 bounds the domains of the conditions in `G` which force `T i a b F`.
@@ -42,6 +43,7 @@ universe u
 namespace TopologyByExample.Forcing.TrivialInPowerRows
 
 open TransitiveModel Unpredictable PPointLimit MillerReflect TrivialAutomorphisms PartitionForcing
+  TrivialGluing
 
 /-! ### Closure tests -/
 
@@ -272,20 +274,21 @@ theorem exists_early_read {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier)
           ⟨hnp, hd.trans ((hαo.mem hβ).isTransitive _ hy)⟩⟩
 
 include hAll hCH in
-/-- **Reflection.** Let `F` be a name and let `T i` be finitely many first-order relations such that
-in the last model each set `a` of natural numbers is related by each `T i` to some set `b`. Then
-there are arbitrarily large stages `α < ω₂` of uncountable cofinality with the following property.
-The model of the stage `α` contains relations `R i` which relate each set `a` of natural numbers in
-this model to some set `b`. If `R i` relates `a` to `b`, then `T i` relates `a` to `b` in all
-extensions by generic filters which agree with `G` below `α`. -/
-theorem exists_reflecting_stage {F : ZFSet.{u}} {d : ι → ZFSet.{u}} (hF : F ∈ M.carrier)
+/-- **Reflection to a stage in a reaching set.** Let `F` be a name and let `T i` be finitely many
+first-order relations such that in the last model each set `a` of natural numbers is related by each
+`T i` to some set `b`. Then there are arbitrarily large stages `α` of uncountable cofinality in the
+reaching set `U` whose models contain relations `R i` with the following properties: `R i` relates
+each set of natural numbers in the model to some set, and if `R i` relates `a` to `b`, then `T i`
+relates `a` to `b` in all extensions by generic filters which agree with `G` below `α`. -/
+theorem exists_reflecting_stage {U : ZFSet.{u}} (hU : letI := (M.extend _ hG).model
+    Reaching (M.extend _ hG).carrier U) {F : ZFSet.{u}} {d : ι → ZFSet.{u}} (hF : F ∈ M.carrier)
     (hFn : IsName (last S).P F) (hd : ∀ i, d i ∈ M.carrier)
     (hT : ∀ i, PureFormula fun V ρ ↦ T i V (ρ 0) (ρ 1) (ρ 2) (ρ 3))
     (h : ∀ i, ∀ a ∈ (M.extend _ hG).carrier, a ⊆ ZFSet.omega →
       ∃ b ∈ (M.extend _ hG).carrier, b ⊆ ZFSet.omega ∧
         T i (M.extend _ hG).carrier a b (val G F) (d i))
     {β₀ : ZFSet.{u}} (hβ₀ : β₀ ∈ aleph2In M.carrier) :
-    ∃ α, ∃ hα : α ∈ aleph2In M.carrier, β₀ ∈ α ∧
+    ∃ α, ∃ hα : α ∈ aleph2In M.carrier, α ∈ U ∧ β₀ ∈ α ∧
       CountablyBounded (M.extend _ hG).carrier α ∧ ∀ i, ∃ R ∈ (At hα hG).carrier,
         (∀ a ∈ (At hα hG).carrier, a ⊆ ZFSet.omega → ∃ b, ZFSet.pair a b ∈ R) ∧
         ∀ a b, ZFSet.pair a b ∈ R →
@@ -305,10 +308,10 @@ theorem exists_reflecting_stage {F : ZFSet.{u}} {d : ι → ZFSet.{u}} (hF : F �
     refine ⟨b, hb, hbω, fun σ hσ τ hτ h1 h2 ↦ hE2 i G hG σ hσ τ hτ ?_⟩
     rw [h1, h2]
     exact hab
-  obtain ⟨α, hα, hβα, hb, hc⟩ := hcl.exists_closed (β := β₀) (e2.symm ▸ hβ₀)
+  obtain ⟨α, hα, hαU, hβα, hb, hc⟩ := hU.exists_above hcl (β := β₀) (e2.symm ▸ hβ₀)
   rw [e2] at hα
   have hαs := hκo.isTransitive _ hα
-  refine ⟨α, hα, hβα, hb, fun i ↦ ?_⟩
+  refine ⟨α, hα, hαU, hβα, hb, fun i ↦ ?_⟩
   have hK := part_generic hα hG
   let V := (At hα hG).carrier
   have hV : TransitiveModel V := (At hα hG).model

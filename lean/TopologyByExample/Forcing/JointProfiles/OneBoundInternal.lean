@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.BoundedLocalization.Internal
 public import TopologyByExample.Forcing.JointProfiles.Keep
-public import TopologyByExample.Forcing.JointProfiles.OneBound
+public import TopologyByExample.Theorems.BoundedLocalization.OneBound
 import TopologyByExample.Forcing.Layer007
 import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Theorems.OrdinalCardinalities

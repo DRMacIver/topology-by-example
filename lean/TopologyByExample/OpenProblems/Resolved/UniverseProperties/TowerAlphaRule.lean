@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.MoreRules
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Definitions
 import TopologyByExample.Forcing.AlphaModels.TowerHitting
+import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Translations
 
 /-!
 # Topological properties of universes: small normal compact spaces and `α`-spaces

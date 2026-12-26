@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.LindelofCones.Basic
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Rules
-public import TopologyByExample.Theorems.CompactLSpaces.Principle
 public import TopologyByExample.Forcing.CoveredNodes.Principle
+public import TopologyByExample.OpenProblems.Resolved.LindelofCones.Basic
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Definitions
+public import TopologyByExample.Theorems.CompactLSpaces.Principle
+import TopologyByExample.OpenProblems.Resolved.UniverseProperties.TranslatedPropertyRules
 import TopologyByExample.Theorems.CorsonPerfectlyNormal
 import TopologyByExample.Theorems.Separation
 import Mathlib.Topology.InductiveDimension.Classes

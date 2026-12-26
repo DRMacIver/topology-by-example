@@ -71,6 +71,23 @@ theorem promiseStages_limitMix (B C : CSIterSpec M (aleph2In M.carrier)) :
     have he := mem_evens_of_isLimitOrdinal hβ' hl
     simp only [alternate, limitMix, mix, ite_eq_left hβ, ite_eq_left he, and_self]
 
+/-- When the forcing with promises is used at the even stages which are not limits, all promises are
+met. -/
+theorem promiseStages_nonlimit (A C : CSIterSpec M (aleph2In M.carrier)) :
+    PromiseStages (alternate (limitMix A (promiseSpec M hκ ho)) C)
+      (evens (aleph2In M.carrier) \ limits (aleph2In M.carrier)) := by
+  refine .of_eq (sdiff_mem (evens_mem hκ) (limits_mem hκ)) (fun α hα ↦ ?_) hκ ho fun β hβ ↦ ?_
+  · obtain ⟨γ, hγ, hαγ, hl⟩ := exists_limit_stage hα
+    have hsucc := (isLimitOrdinal_aleph2In (M := M.carrier)).2.2
+    have h1 := hsucc γ hγ
+    have h2 := hsucc _ h1
+    refine ⟨_, h2, ZFSet.mem_sdiff.mpr ⟨(succ_mem_evens h1 h2).mpr fun h ↦
+      (succ_mem_evens hγ h1).mp h (mem_evens_of_isLimitOrdinal hγ hl), fun h ↦
+        ZFSet.mem_irrefl _ ((ZFSet.mem_sep.mp h).2.2.2 _ (ZFSet.mem_insert _ _))⟩,
+      fun x hx ↦ ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert_of_mem _ (hαγ hx))⟩
+  · obtain ⟨he, hl⟩ := ZFSet.mem_sdiff.mp hβ
+    simp only [alternate, limitMix, mix, ite_eq_right hl, ite_eq_left he, and_self]
+
 /-- A model with a Souslin tree in which `𝔡 = ℵ₁ < non(ℳ)`, `𝔠 = ℵ₂ < 2^ℵ₁`, and Cantor space has no
 partition into `ℵ₁` closed sets. -/
 theorem exists_ctm_noPartition_uniformity_large_power :

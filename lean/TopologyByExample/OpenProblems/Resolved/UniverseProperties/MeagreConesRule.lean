@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.PrincipleRulesMore
-import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Translations
 public import TopologyByExample.OpenProblems.Resolved.LindelofCones.Simultaneous
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
+import TopologyByExample.OpenProblems.Resolved.UniverseProperties.PerfectNormalityRules
+import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Translations
 
 /-!
 # Topological properties of universes: small nonmeagre sets and Lindelöf cones

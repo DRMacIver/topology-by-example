@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.SouslinFree.Countable.Iterand
 public import TopologyByExample.Forcing.OneSidedCoding.Copies
+public import TopologyByExample.Forcing.UnseparatedSteps.StepFamily
 import TopologyByExample.Forcing.CoherentTree.Branches
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.Internal.ElementarySeparation
@@ -53,6 +54,21 @@ def RowsOfTwo (e : ZFSet.{u}) : Prop :=
 /-- The rows of such a relation are not empty. -/
 theorem RowsOfTwo.meetsSet (h : RowsOfTwo e) : MeetsSet e ZFSet.omega :=
   ⟨fun _ h ↦ h, fun m hm ↦ let ⟨i, hi, _, _, hie, _⟩ := h m hm; ⟨i, hi, hie⟩⟩
+
+/-- The number codes of pairs form a relation whose rows have two elements. -/
+theorem rowsOfTwo_pairRows {p : ZFSet.{u}} (hp : FarQSetRows.IsCoding p) :
+    RowsOfTwo (FarQSetRows.pairRows p) := by
+  intro m hm
+  have h0 : (∅ : ZFSet.{u}) ∈ zfNat 2 := zfNat_mem_iff (m := 0).mpr (by omega)
+  have h1 : zfNat.{u} 1 ∈ zfNat 2 := zfNat_mem_iff.mpr (by omega)
+  obtain ⟨i, hi, hpi⟩ := hp.exists_code hm h0
+  obtain ⟨j, hj, hpj⟩ := hp.exists_code hm h1
+  refine ⟨i, hi, j, hj, Filling.pair_mem_pairSep.mpr ⟨hm, hi, _, h0, hpi⟩,
+    Filling.pair_mem_pairSep.mpr ⟨hm, hj, _, h1, hpj⟩, fun l hl h ↦ ?_⟩
+  obtain ⟨-, -, c, hc, hpl⟩ := Filling.pair_mem_pairSep.mp h
+  have hf := isFunction_of_isFunc hp.1
+  rcases mem_zfNat_two_iff.mp hc with rfl | rfl
+  exacts [.inl (hf.2 _ _ _ hpl hpi), .inr (hf.2 _ _ _ hpl hpj)]
 
 /-- The wide trees which put an element of `F` into the set named by `X`. -/
 private noncomputable def into (V : Set ZFSet.{u}) [TransitiveModel V] (X F : ZFSet.{u}) :

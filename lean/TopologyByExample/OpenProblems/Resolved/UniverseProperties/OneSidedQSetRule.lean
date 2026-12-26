@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.UnseparatedStepsRule
-public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Splitting.OneSidedCodingRow
+public import TopologyByExample.Forcing.AutomorphismModels.Splitting.OneSidedCodingRow
 import TopologyByExample.OpenProblems.Resolved.UniverseProperties.FarRelationRules
 
 /-!

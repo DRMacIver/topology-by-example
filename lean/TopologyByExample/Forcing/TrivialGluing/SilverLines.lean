@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionQSet.Partition
 public import TopologyByExample.Forcing.PartitionTight.Fusion
 public import TopologyByExample.Forcing.SilverModels.Poset
 import TopologyByExample.Forcing.Internal.ElementarySeparation
@@ -22,7 +23,9 @@ Let `q ≤ₙ p` for Silver conditions if `q` extends `p` and leaves the followi
 free: those below `n` and the first one which is not below `n`. These orders allow fusion. If `D`
 is dense, then some `q ≤ₙ p` has the property that `q ∪ s` lies in `D` for each function `s` from
 the finite set of kept places to `2`. So Silver forcing has fusion with finitely many pieces, and it
-has the one-step preservation property for lines.
+has the one-step preservation property for lines (`preservesLines_silver`). Under the continuum
+hypothesis there is a partition of Cantor space into closed sets with a tower whose lines are
+preserved by Silver forcing over all larger models (`exists_lines_silver`).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -339,6 +342,20 @@ private theorem fusing_silver :
           (mem_silver hV).mp (h s hs).1, fun z hz ↦ ?_⟩⟩
       exact ZFSet.mem_union.mpr ((ZFSet.mem_union.mp hz).imp_left (hqr ·))
 
+/-- The finite subsets of a set of a model are the same in all larger models. -/
+private theorem finSubsets_eq {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
+    (h : V ⊆ W) {A : ZFSet.{u}} (hA : A ∈ V) : b3FinSubsetsIn W A = b3FinSubsetsIn V A := by
+  ext F
+  rw [mem_b3FinSubsetsIn hA, mem_b3FinSubsetsIn (h hA)]
+  constructor
+  · rintro ⟨-, hFA, hF⟩
+    have hfin : {x | x ∈ F}.Finite := hF.finite
+    obtain ⟨F', hF', he⟩ := finite_mem hfin fun x hx ↦ TransitiveModel.trans hA (hFA hx)
+    obtain rfl : F' = F := ZFSet.ext he
+    exact ⟨hF', hFA, PartitionPromise.isFiniteIn_of_finite hF' hfin⟩
+  · rintro ⟨hFV, hFA, hF⟩
+    exact ⟨h hFV, hFA, PartitionPromise.isFiniteIn_of_finite (h hFV) hF.finite⟩
+
 /-- **Silver forcing** has the one-step preservation property for lines, for each parameter `X`
 such that suitable submodels containing `X` contain the set of finite sets of cells. -/
 theorem preservesLines_silver {W : CTM.{u}} (hW : M.carrier ⊆ W.carrier)
@@ -359,5 +376,24 @@ theorem preservesLines_silver {W : CTM.{u}} (hW : M.carrier ⊆ W.carrier)
   have hωs := elemSubmodel_omega_subset hm.mem hm.regular hm.omega hm.elem.2.2 hne
   exact elemSubmodel_pair_mem hm.mem hm.regular hm.omega hm.elem.2.2 (hωs hi)
     (hωs (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2) hb))
+
+/-- Under the continuum hypothesis there are a tower and a family of closed sets whose lines are
+preserved by Silver forcing over all larger models. The parameter can be chosen such that suitable
+submodels which contain it also contain a given set `Y`. -/
+theorem exists_lines_silver (hCH : CHIn M.carrier) {Y : ZFSet.{u}} (hY : Y ∈ M.carrier) :
+    ∃ C B A e X : ZFSet.{u}, PartitionQSet.Lines M.carrier C B A e X ∧
+      (∀ {W : CTM.{u}} (hW : M.carrier ⊆ W.carrier),
+        PreservesLines W.carrier (silver hW) C (Index M.carrier) B X) ∧
+      ∀ (W : Set ZFSet.{u}) [TransitiveModel W] (θ N : ZFSet.{u}),
+        ArithModel W θ N → X ∈ N → Y ∈ N := by
+  obtain ⟨C, B, A, e, _, L⟩ := PartitionQSet.exists_lines hCH
+  obtain ⟨X, L, hX⟩ := L.withParam (pair_mem (b3FinSubsetsIn_mem (cells_mem (V := M.carrier))) hY)
+  have hp (W : Set ZFSet.{u}) [TransitiveModel W] (θ N : ZFSet.{u}) (hm : ArithModel W θ N)
+      (hN : X ∈ N) := elemSubmodel_pair_proj_mem hm.model.mem hm.model.regular hm.model.elem.2.2
+        (hX W θ N hm hN)
+  refine ⟨C, B, A, e, X, L, fun {W} hW ↦ preservesLines_silver hW fun θ N hm hN ↦ ?_,
+    fun W _ θ N hm hN ↦ (hp W θ N hm hN).2⟩
+  rw [finSubsets_eq hW cells_mem]
+  exact (hp W.carrier θ N hm hN).1
 
 end TopologyByExample.Forcing.PartitionTight

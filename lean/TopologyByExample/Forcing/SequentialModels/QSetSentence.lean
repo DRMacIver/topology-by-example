@@ -149,6 +149,12 @@ private theorem isQSetIn_iff {Q : Set (ℕ → Bool)} :
         obtain ⟨n, rfl⟩ := ZFSet.mem_range.mp hT
         exact ⟨n, (body_tree (hF n)).subset hx'⟩
 
+/-- A sentence says that there is no uncountable `Q`-set. -/
+theorem not_existsQSetIn_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
+    ∀ (K : Set ZFSet.{0}) [TransitiveModel K], Satisfies K φ ↔ ¬ ExistsQSetIn K := by
+  obtain ⟨φ, hs, hφ⟩ := ExistsQSetIn.exists_sentence
+  exact ⟨.not φ, hs, fun K _ ↦ not_congr (hφ K)⟩
+
 /-- In the universe of all sets the internal statement says that Cantor space has an uncountable
 `Q`-set. -/
 theorem existsQSetIn_univ_iff : ExistsQSetIn (univ : Set ZFSet.{0}) ↔

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.CichonDiagram
-public import TopologyByExample.Forcing.JointProfiles.OneBound
+public import TopologyByExample.Theorems.BoundedLocalization.OneBound
 public import TopologyByExample.Forcing.Universe.OpenCells
 import Mathlib.Probability.Distributions.Uniform
 import Mathlib.Probability.ProductMeasure

@@ -10,14 +10,18 @@ public import TopologyByExample.Forcing.SmallSplitting.Power
 public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 public import TopologyByExample.OpenProblems.Resolved.EfimovSplitting.FreeTower
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.BorelGuessesRule
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.MoreRules
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
 import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondSpace
 import all TopologyByExample.OpenProblems.Conditional.EfimovSplittingAleph
+import TopologyByExample.OpenProblems.Resolved.UniverseProperties.MengerAlphaRules
+import TopologyByExample.OpenProblems.Resolved.UniverseProperties.SequentialCompactnessRules
+import TopologyByExample.OpenProblems.Resolved.UniverseProperties.TightnessRules
+import TopologyByExample.OpenProblems.Resolved.UniverseProperties.TranslatedPropertyRules
 import TopologyByExample.Theorems.BorelGuesses.Space
 import TopologyByExample.Theorems.CantorCubeSequences
 import TopologyByExample.Theorems.CompactHausdorffCore
-import TopologyByExample.Theorems.Separation
 import all TopologyByExample.Theorems.CompactUltrafilterSelection
+import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SparseTwin009
 import TopologyByExample.Theorems.UniverseProperties.AlphaSplittingNumber
 import TopologyByExample.Theorems.UniverseProperties.MaskedMatrix
@@ -75,10 +79,9 @@ theorem D_imp_S2 (hd : D) : splittingNumber ≤ ℵ_ 2 := by
 
 /-- A large tower number and the cardinal bound on separable sequentially compact compacta
 force as few subsets of ω₂ as reals. -/
-theorem C_and_V_imp_P2 (hc : C) (hv : V) : (2 : Cardinal.{0}) ^ ℵ_ 2 ≤ 𝔠 := by
-  refine (power_le_power_left two_ne_zero ?_).trans (V_iff_library.mp hv).two_pow_towerNumber.le
-  rw [← one_add_one_eq_two, ← succ_aleph]
-  exact Order.succ_le_of_lt (C_iff.mp hc)
+theorem C_and_V_imp_P2 (hc : C) (hv : V) : (2 : Cardinal.{0}) ^ ℵ_ 2 ≤ 𝔠 :=
+  (power_le_power_left two_ne_zero (aleph_two_le (C_iff.mp hc))).trans
+    (V_iff_library.mp hv).two_pow_towerNumber.le
 
 /-- When the splitting number exceeds ℵ₂, the Cantor cube of weight ℵ₂ is sequentially compact. -/
 theorem not_S2_and_V_imp_P2 (hs : ¬splittingNumber ≤ ℵ_ 2) (hv : V) :
@@ -89,10 +92,7 @@ theorem not_S2_and_V_imp_P2 (hs : ¬splittingNumber ≤ ℵ_ 2) (hv : V) :
 theorem S2_and_not_BN_and_I_imp_C2 (hs : splittingNumber ≤ ℵ_ 2) (hb : ¬BN) (hi : I) :
     UniversePrinciple.C2 := by
   have h : ℵ₁ < 𝔠 := aleph_one_le_continuum.lt_of_ne' fun he ↦ hb (BN_iff.mpr he)
-  have h₂ : (ℵ_ 2 : Cardinal.{0}) ≤ 𝔠 := by
-    rw [← one_add_one_eq_two, ← succ_aleph]
-    exact Order.succ_le_of_lt h
-  exact h₂.eq_or_lt.resolve_right (fun hl ↦ EfimovSplitting.not_trilemma hs
+  exact (aleph_two_le h).eq_or_lt.resolve_right (fun hl ↦ EfimovSplitting.not_trilemma hs
     (by exact_mod_cast EfimovSplitting.cofinalCountable_aleph 2) hl hi) |>.symm
 
 /-- The cardinal restrictions imposed by the two assertions on sequential compactness. -/
