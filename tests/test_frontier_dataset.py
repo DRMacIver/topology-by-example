@@ -236,6 +236,16 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
 
     graph = ["--pool", pool_p, "--reserve", res_p, "--dag", dag_p]
     run("verify-portfolio", *graph, "--portfolio", sel_p)
+    # Both survive the deeper check. The default seed still swaps these two
+    # rows, keeping selection order out of the released prefixes.
+    deep = tmp_path / "deep.json"
+    assert "replaced=0" in run(
+        "deep-verify", *graph, "--kb", kb_p, "--portfolio", sel_p, "--out", deep,
+    )
+    checked = json.loads(deep.read_text())["items"]
+    assert [r["order_rank"] for r in checked] == [1, 2]
+    assert [r["lits"] for r in checked] == [r["lits"] for r in reversed(sel["items"])]
+    run("verify-portfolio", *graph, "--portfolio", deep)
     assert "require --model-json" in run(
         "select", *graph, "--out", sel_p, "--min-p-unsolved", "0.5", fail=True,
     )

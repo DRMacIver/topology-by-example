@@ -1126,9 +1126,6 @@ pub fn deep_verify_and_backfill(
         }
     }
     let replaced_count = bad_indices.len();
-    if replaced_count == 0 {
-        return Ok(0);
-    }
 
     let (p_strict_unsol, p_ver_unres) = load_scores_for_cfg(reserve, cfg)?;
     let (mask, eligible_triples, eligible_sccs) =
@@ -1238,7 +1235,9 @@ pub fn deep_verify_and_backfill(
         }
     }
 
-    // Disperse replacement rows throughout the deterministic release order.
+    // Even without replacements the tournament and score-sorted second pass
+    // have different distributions. Shuffle before assigning release ranks so
+    // that prefixes sample the whole portfolio.
     shuffle_indices(&mut kept, cfg.seed.wrapping_add(314159));
 
     let mut metrics = compute_metrics(
