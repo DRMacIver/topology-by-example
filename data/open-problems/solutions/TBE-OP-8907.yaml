@@ -23,7 +23,21 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.ClosedPartition.partitionNotChConsistent
     points: 10
     notes: >-
-      In the closed partition model the unit interval splits into ℵ₁ nonempty closed sets
-      and ℵ₁ is smaller than the continuum. Sending each part to its index gives a
-      nonconstant continuous map to the countable ordinals in the cofinite topology. This
-      supplies existence opposite the CH exclusion.
+      Yes, it is consistent with ZFC that such a space exists. With the first award, which
+      excludes such spaces under the continuum hypothesis, the statement is independent of
+      ZFC.
+
+      A space is totally path disconnected if every path in it is constant. In a T₁ space a
+      path splits the unit interval into disjoint closed sets, one for each point it visits.
+      So a nonconstant path in a small space needs a partition of the interval into fewer
+      than continuum many closed sets, and more than one.
+
+      There is a model of ZFC in which the interval is a union of ℵ₁ disjoint nonempty closed
+      sets while ℵ₁ is smaller than the continuum. In that model take the set of countable
+      ordinals with the cofinite topology, whose closed sets are the finite sets and the whole
+      space. It is T₁ and has cardinality ℵ₁.
+
+      Give each piece of the partition its own countable ordinal, and send every point of the
+      interval to the ordinal of its piece. The preimage of a finite set is a finite union of
+      pieces, so it is closed, and the map is continuous. It takes more than one value, so it
+      is a nonconstant path.
