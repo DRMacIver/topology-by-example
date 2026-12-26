@@ -16,7 +16,7 @@ Tier-2 textbook lemma pool.
 | Canonical properties | **313**, of which **273** are counted in the bounds (the others, K-analytic and the 39 dropped in December 2026, are marked `counted: false`) |
 | Canonical theorems | **10,043** |
 | Operators / axioms / consistency regimes | **106** operators / **27** set-theoretic axioms / **17** recorded joint-consistency regimes |
-| Monographs & Journal | **13** monographs (4 numbered volumes, 1 companion work, 8 WIP monographs) + **104** papers in `journal/`, including the [December series](journal-december/README.md) and [papers 95–104](compact-tests-and-actions/README.md) |
+| Monographs & Journal | **15** monographs (4 numbered volumes, 1 companion work, 10 WIP monographs) + **104** papers in `journal/`, including the [December series](journal-december/README.md) and [papers 95–104](compact-tests-and-actions/README.md) |
 | Interactive query engine | Browser/WASM & CLI first-order engine (`rust/tbe-query-core/`, `find.html`) over the verified library |
 | Open problems desk | **11,517** entries. The ledger has **6,579** solved, **230** merged, **493** with one side settled and **4,215** open without a partial award. |
 | Lean 4 library (`TopologyByExample`) | **5,311** files outside `Wip/`, about **2.95M** lines |
@@ -61,6 +61,8 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
    - ***[Weak Separation and Compact Subsets](../monographs/wip/weak-separation/)*** (`weak-separation`, `v0.2.0`) covers all 249 candidate profiles of 15 properties under diamond. There are 218 ZFC constructions and 10 opposite outcomes under diamond versus PFA with $\mathfrak t=\mathfrak c$ (relative to a supercompact on the latter side). The 21 remaining conditional profiles [reduce to four by finite sums](weak-separation-overnight.md).
    - ***Compact Connected CW-Complexes*** (`compact-connected-cw-complexes`, `v0.9.0`): 19 algebraic, dimensional, and symmetry properties under the ambient compact connected CW-complex hypothesis (**443** candidates, **320** ZFC witnesses, top homology of homogeneous complexes, Hurewicz and Mayer–Vietoris homology obstructions, and 1-dimensional finite connected graph classification).
    - ***Other Properties*** (`other-properties`, `v0.11.0`): 26-property merge of the six earlier smaller studies (**4,074** ZFC, **101** independent and **216** conditional out of **5,220** candidates).
+   - ***Local Homotopy and Paths*** (`local-homotopy`, `v0.1.0`): 20 properties, **6,384** candidates, all with unconditional examples ([notes](local-homotopy-study/research.md)).
+   - ***Homology and Networks*** (`homology-and-networks`, `v0.1.0`): 20 properties, **9,408** candidates, all with unconditional examples ([notes](homology-and-networks/research.md)).
    - ***Compactness and Selection Games*** (`compactness-selection-games`, `ambient: [t0]`, no monograph yet): a draft study of 25 properties with **3,819** ZFC witnesses and **1,446** conditional ones among **8,278** candidates. It is `in_progress` until it has a monograph draft, so neither the published site nor the bounds snapshots include it. See the [working note](compactness-selection-games-study/README.md) for the projections and the ranked obligations.
 
 ### Artinian spaces

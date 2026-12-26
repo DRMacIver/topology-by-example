@@ -87,6 +87,10 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 
 ### Compact tests and homeomorphism actions
 
+* `Operators.SumKThree` proves that the compact Hausdorff subspace test
+  passes to closed subspaces and is preserved by disjoint sums.
+  `Spaces.InjectiveMADTests` shows that the compactification of the
+  injectively labelled family fails this test and is strategically Rothberger.
 * `Theorems.FiniteLowerCore` relates the core compactness of a space to
   that of its finite lower Vietoris space. `Spaces.QueryCylinderWords`
   constructs a countable base space using closed subsets of the binary
@@ -3959,3 +3963,37 @@ General results extracted from solutions of open problems:
 - `Theorems/LineCircleSubgroups`: a Hausdorff group containing the line and the circle contains a closed square.
 - `Theorems/RaikovCompleteAbelian`: complete abelian topological groups are closed in every Hausdorff group.
 - `Theorems/StoneCechDimension`: the Stone–Čech compactification of a normal space keeps the covering dimension bound.
+
+### Local homotopy and paths
+
+- `Theorems/LocalHomotopySum` gives the disjoint sum laws for the two open basis
+  conditions, $LC$ and $LC^1$.
+- `Theorems/LocalHomotopyExtension` shows that a contractible open basis passes
+  in both directions across an open extension.
+- `Theorems/LocalHomotopyProduct` proves the product laws for the two bases and $LC$,
+  including preservation of $LC$ by retracts.
+- `Theorems/LocalProductPaths` obtains injective paths locally in a product from
+  one factor without isolated points.
+- `Theorems/NeighbourhoodRetracts` lifts a retract to a product by choosing
+  a common second coordinate for the whole section.
+- `Spaces/DescendingSpheres` describes the specialisation order and the
+  countable compact open basis of the descending two-spheres.
+- `Spaces/DescendingSpheresLC` contracts the next basic neighbourhood
+  inside the current one.
+- `Spaces/DescendingSpheresModel` gives the basic tails the homotopy type of
+  McCord's six-point two-sphere and exhibits a retract in every neighbourhood.
+- `Spaces/DescendingSpheresProperties` proves local simple connectedness and the
+  obstruction to weak local contractibility, also in the product with the right order interval.
+- `Spaces/DescendingCirclesProduct` gives a countable compact open basis and paths
+  in the descending circles and lifts the four-point retract to the product.
+
+### Homology and networks
+
+- `Spaces/BooleanCharacterGroup` constructs the countable group of finite sums
+  of coordinate projections and proves sequential discreteness for pointwise
+  convergence of continuous additive maps from a compact group to a discrete group.
+- `Spaces/BooleanCharacterFan` distinguishes the two countable fan tightness
+  properties on this group by using disjoint infinite blocks of coordinates.
+- `Theorems/OpenExtensionFan` transports both fan tightness conditions across
+  an open extension.
+- `Theorems/SumPiWeight` characterizes countable π-weight of a topological sum.
