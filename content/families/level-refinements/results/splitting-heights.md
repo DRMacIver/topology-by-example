@@ -28,5 +28,6 @@ prescribed heights and assign any heights to the remaining free points.
 
 Every infinite $S$ contains a countably infinite $B$. The choice at
 $(B,m)$ belongs to the ordinary closure of $S$ and has the required
-height. In particular, every infinite closed set meets every level.
+height. In particular, every infinite closed set meets every level,
+so $h_f$ is splitting.
 $\blacksquare$

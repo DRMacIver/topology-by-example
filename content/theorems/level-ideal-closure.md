@@ -7,7 +7,7 @@ status: lean
 lean: TopologyByExample.LevelRefinement.closure_iff
 references:
   - source: njamcul-pavlovic-2023-ideal-expansion
-    locator: '§2, p. 2'
+    locator: 'Preprint, §2, p. 2'
     note: 'Closure in the topology associated with an ideal.'
 ---
 ## Statement

@@ -29,6 +29,11 @@ free ultrafilter at level zero.
 The free ultrafilters form an
 [open subspace](../../families/level-refinements/results/open-remainder.md)
 with their [ordinary compact topology](../../families/level-refinements/results/compact-remainder.md).
-The rest are [isolated points](../../families/level-refinements/results/isolated.md).
-Thus every point has a [compact neighbourhood](../../families/level-refinements/values/weakly-locally-compact.md),
+This subspace is also closed, since the space is
+[Hausdorff](../../families/level-refinements/values/t2.md).
+The other points are [isolated](../../families/level-refinements/results/isolated.md).
+Thus $X_h$ is the disjoint sum of the
+[Stone–Čech remainder](../stone-cech-remainder/index.md) and a countably
+infinite discrete space. Every point has a
+[compact neighbourhood](../../families/level-refinements/values/weakly-locally-compact.md),
 although the whole space is [not compact](../../families/level-refinements/values/not-compact.md).

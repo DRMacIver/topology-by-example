@@ -321,12 +321,17 @@
   kind: reference
   authors: [Anika Njamcul, Aleksandar Pavlović]
   title: On topology expansion using ideals
-  year: 2023
-  publisher: arXiv
+  year: 2025
+  journal: Topology and its Applications
+  volume: '374'
+  pages: '109255'
+  doi: 10.1016/j.topol.2025.109255
   url: https://arxiv.org/abs/2312.03197
   notes: >-
-    Preprint arXiv:2312.03197v1. Section 2, page 2 describes the closure
-    operator and a base of open differences for the ideal expansion.
+    Preprint arXiv:2312.03197v1 (2023). Its Section 2, page 2 describes the
+    standard closure operator and base of open differences for the topology
+    given by an ideal. The introduction traces this topology to
+    Vaidyanathaswamy (1944) and names the 1990 survey by Janković and Hamlett.
 
 - id: nyikos-soukup-velickovic-1995
   kind: reference

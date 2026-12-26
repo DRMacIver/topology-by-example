@@ -31,8 +31,8 @@ lean:
   module: TopologyByExample.Spaces.LevelRefinements
 references:
   - source: njamcul-pavlovic-2023-ideal-expansion
-    locator: '§2, p. 2'
-    note: 'The general construction by deleting members of an ideal from open sets.'
+    locator: 'Preprint, §2, p. 2'
+    note: 'The standard topology given by an ideal, whose basic sets are open sets minus members of the ideal.'
   - source: caruvana-clontz-holshouser-2024-selection
     locator: 'Preprint, Definitions 4.9, 4.33 and 4.34, and §6, Questions 2, 5 and 6'
     note: 'Relative compactness and its relation to selection games on compact covers.'
