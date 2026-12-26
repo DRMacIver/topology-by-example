@@ -1,7 +1,8 @@
-//! Parallel dynamic-width bitset minimal-gap miner (arity 2, 3, and anchored exact 4/5).
+//! Parallel bitset minimal-gap miner (arities 2, 3, and anchored 4–6).
 
 use crate::bitset::{lit_neg, lit_prop, LitBits, ProfileColumns};
 use crate::pool::{exact_closure, solver_from_clauses, unit_closure, BuiltPool};
+use crate::score::CompiledScorer;
 use rayon::prelude::*;
 use rustc_hash::{FxHashMap, FxHashSet};
 use serde::{Deserialize, Serialize};
@@ -62,17 +63,92 @@ fn check_sat_cached(
     }
 }
 
+/// Recover candidate literals from old reserves, never their old outcomes or
+/// closures. Recheck minimality, SAT and catalogue membership on the target pool.
+pub fn remine_reserves(
+    pool: &BuiltPool,
+    reserves: &[crate::screen::ScreenedReserve],
+) -> Result<MinedGaps, String> {
+    let n = pool.prop_ids.len();
+    let indices: FxHashMap<_, _> = pool
+        .prop_ids
+        .iter()
+        .enumerate()
+        .map(|(i, id)| (id, i))
+        .collect();
+    let mut queries = Vec::new();
+    for reserve in reserves {
+        if pool.zero_shadow && !reserve.zero_shadow {
+            return Err("cannot promote shadow candidates into a zero-shadow pool".into());
+        }
+        for t in &reserve.triples {
+            let mut q = Vec::with_capacity(t.lits.len());
+            for &l in &t.lits {
+                let id = reserve
+                    .prop_ids
+                    .get(lit_prop(l))
+                    .ok_or("invalid reserve literal")?;
+                let new = indices
+                    .get(id)
+                    .ok_or_else(|| format!("retired property {id}"))?;
+                q.push(crate::bitset::lit_code(*new, l & 1 == 0));
+            }
+            q.sort_unstable();
+            queries.push(q);
+        }
+    }
+    queries.sort_unstable();
+    queries.dedup();
+    let cols = ProfileColumns::from_bitsets(2 * n, pool.profiles.iter().map(|p| &p.bits));
+    let mut sat = solver_from_clauses(n, &pool.zfc_clauses);
+    let mut models = Vec::new();
+    let mut by_arity = BTreeMap::<usize, ArityStats>::new();
+    queries.retain(|q| {
+        let stats = by_arity.entry(q.len()).or_default();
+        if !cols.is_minimal_gap(q) {
+            return false;
+        }
+        stats.raw_minimal += 1;
+        stats.passed_zero_compat += 1;
+        if !check_sat_cached(&mut sat, &mut models, n, q) {
+            return false;
+        }
+        stats.sat += 1;
+        if pool.excluded_queries.binary_search(q).is_ok() {
+            return false;
+        }
+        stats.after_excl += 1;
+        true
+    });
+    Ok(MinedGaps {
+        kb_fingerprint: pool.kb_fingerprint.clone(),
+        zero_shadow: pool.zero_shadow,
+        n_props: n,
+        n_profiles: pool.profiles.len(),
+        by_arity,
+        queries,
+    })
+}
+
 /// Enumerate all minimal SAT-consistent gaps of arity 2 (and arity 3 when `max_arity >= 3`).
 pub fn mine_minimal_gaps(pool: &BuiltPool, max_arity: usize) -> MinedGaps {
+    mine_small(pool, max_arity, &MineFilter::default())
+}
+
+fn mine_small(pool: &BuiltPool, max_arity: usize, filter: &MineFilter) -> MinedGaps {
     let n_props = pool.prop_ids.len();
     let n_lits = 2 * n_props;
     let cols = ProfileColumns::from_bitsets(n_lits, pool.profiles.iter().map(|p| &p.bits));
+    let compiled = CompiledMineFilter::compile(pool, filter);
     let excl: FxHashSet<Vec<u16>> = pool.excluded_queries.iter().cloned().collect();
     let single_ok: Vec<bool> = (0..n_lits).map(|l| cols.any_match1(l)).collect();
 
+    #[derive(Default)]
     struct Shard {
         raw2: usize,
         raw3: usize,
+        filtered2: usize,
+        filtered3: usize,
         sat2: usize,
         sat3: usize,
         pairs: Vec<Vec<u16>>,
@@ -82,16 +158,14 @@ pub fn mine_minimal_gaps(pool: &BuiltPool, max_arity: usize) -> MinedGaps {
     let shards: Vec<Shard> = (0..n_lits)
         .into_par_iter()
         .map_init(
-            || (solver_from_clauses(n_props, &pool.zfc_clauses), Vec::<LitBits>::new()),
+            || {
+                (
+                    solver_from_clauses(n_props, &pool.zfc_clauses),
+                    Vec::<LitBits>::new(),
+                )
+            },
             |(sat, models), a| {
-                let mut sh = Shard {
-                    raw2: 0,
-                    raw3: 0,
-                    sat2: 0,
-                    sat3: 0,
-                    pairs: Vec::new(),
-                    triples: Vec::new(),
-                };
+                let mut sh = Shard::default();
                 if !single_ok[a] {
                     return sh;
                 }
@@ -115,6 +189,10 @@ pub fn mine_minimal_gaps(pool: &BuiltPool, max_arity: usize) -> MinedGaps {
                     if !ab_hit {
                         sh.raw2 += 1;
                         let p = vec![a as u16, b as u16];
+                        if !compiled.passes(&cols, &p) {
+                            continue;
+                        }
+                        sh.filtered2 += 1;
                         if check_sat_cached(sat, models, n_props, &p) {
                             sh.sat2 += 1;
                             if !excl.contains(&p) {
@@ -154,6 +232,10 @@ pub fn mine_minimal_gaps(pool: &BuiltPool, max_arity: usize) -> MinedGaps {
                         if bc_hit && !abc_hit {
                             sh.raw3 += 1;
                             let t = vec![a as u16, b as u16, c as u16];
+                            if !compiled.passes(&cols, &t) {
+                                continue;
+                            }
+                            sh.filtered3 += 1;
                             if check_sat_cached(sat, models, n_props, &t) {
                                 sh.sat3 += 1;
                                 if !excl.contains(&t) {
@@ -174,15 +256,15 @@ pub fn mine_minimal_gaps(pool: &BuiltPool, max_arity: usize) -> MinedGaps {
     let mut triples = Vec::new();
     for sh in shards {
         s2.raw_minimal += sh.raw2;
+        s2.passed_zero_compat += sh.filtered2;
         s2.sat += sh.sat2;
         s3.raw_minimal += sh.raw3;
+        s3.passed_zero_compat += sh.filtered3;
         s3.sat += sh.sat3;
         pairs.extend(sh.pairs);
         triples.extend(sh.triples);
     }
-    s2.passed_zero_compat = s2.raw_minimal;
     s2.after_excl = pairs.len();
-    s3.passed_zero_compat = s3.raw_minimal;
     s3.after_excl = triples.len();
 
     let mut by_arity = BTreeMap::new();
@@ -359,7 +441,12 @@ where
     let shards: Vec<Shard> = (0..n_lits)
         .into_par_iter()
         .map_init(
-            || (solver_from_clauses(n_props, &pool.zfc_clauses), Vec::<LitBits>::new()),
+            || {
+                (
+                    solver_from_clauses(n_props, &pool.zfc_clauses),
+                    Vec::<LitBits>::new(),
+                )
+            },
             |(sat, models), b| {
                 let mut sh = Shard {
                     raw: 0,
@@ -566,9 +653,7 @@ pub fn mine_anchored_minimal_5(
         let p_a12: Vec<&LitBits> = pool
             .profiles
             .iter()
-            .filter_map(|p| {
-                (p.bits.has(a1 as usize) && p.bits.has(a2 as usize)).then_some(&p.bits)
-            })
+            .filter_map(|p| (p.bits.has(a1 as usize) && p.bits.has(a2 as usize)).then_some(&p.bits))
             .collect();
         if p_a12.is_empty() {
             continue;
@@ -729,24 +814,18 @@ pub fn mine_combined(
     filter: &MineFilter,
 ) -> MinedGaps {
     let n_props = pool.prop_ids.len();
-    let n_lits = 2 * n_props;
-    let cols_full = ProfileColumns::from_bitsets(n_lits, pool.profiles.iter().map(|p| &p.bits));
-    let compiled = CompiledMineFilter::compile(pool, filter);
     let mut by_arity = BTreeMap::new();
     let mut queries = Vec::new();
 
     if min_arity <= 3 {
-        let m23 = mine_minimal_gaps(pool, max_arity.min(3));
+        let m23 = mine_small(pool, max_arity.min(3), filter);
         for (k, st) in m23.by_arity {
             if k >= min_arity && k <= max_arity {
                 by_arity.insert(k, st);
             }
         }
         for q in m23.queries {
-            if q.len() >= min_arity
-                && q.len() <= max_arity
-                && (filter.is_empty() || compiled.passes(&cols_full, &q))
-            {
+            if (min_arity..=max_arity).contains(&q.len()) {
                 queries.push(q);
             }
         }
@@ -806,10 +885,13 @@ fn neg_count(q: &[u16]) -> usize {
 
 /// Filter mined queries by exact ZFC closure (with sound unit-propagation + single-literal SAT
 /// pre-checks) and optionally deduplicate identical exact closures to one canonical representative.
+/// For a limited screening budget, rank before deduplication so the strongest representative
+/// of each closure competes for a place. The output is still in canonical literal order.
 pub fn filter_mined(
     pool: &BuiltPool,
     mined: &MinedGaps,
     filter: &ClosureFilter,
+    ranking: Option<(&CompiledScorer, usize)>,
 ) -> (FilterMinedStats, MinedGaps) {
     let n_props = pool.prop_ids.len();
     let input = mined.queries.len();
@@ -894,7 +976,7 @@ pub fn filter_mined(
 
     let mut after_fast = 0usize;
     let mut after_exact = 0usize;
-    let mut kept: Vec<(Vec<u16>, LitBits)> = Vec::new();
+    let mut kept = Vec::new();
     for out in outcomes {
         match out {
             Outcome::RejectedFast => {}
@@ -902,32 +984,24 @@ pub fn filter_mined(
             Outcome::Kept(q, cl) => {
                 after_fast += 1;
                 after_exact += 1;
-                kept.push((q, cl));
+                let score = ranking.map_or(0., |(model, _)| model.p_unsolved(&q, &cl));
+                kept.push((score, q, cl));
             }
         }
     }
 
-    let mut queries: Vec<Vec<u16>> = if filter.dedup_closures {
-        let mut best: FxHashMap<Vec<u64>, Vec<u16>> = FxHashMap::default();
-        for (q, cl) in kept {
-            let key = cl.words;
-            match best.get_mut(&key) {
-                Some(cur) => {
-                    if (q.len(), neg_count(&q), &q) < (cur.len(), neg_count(cur), &*cur) {
-                        *cur = q;
-                    }
-                }
-                None => {
-                    best.insert(key, q);
-                }
-            }
-        }
-        best.into_values().collect()
-    } else {
-        kept.into_iter().map(|(q, _)| q).collect()
-    };
+    kept.sort_unstable_by(|(s, q, _), (t, r, _)| {
+        t.total_cmp(s)
+            .then_with(|| (q.len(), neg_count(q), q).cmp(&(r.len(), neg_count(r), r)))
+    });
+    kept.dedup_by(|a, b| a.1 == b.1);
+    let mut seen = FxHashSet::default();
+    let mut queries: Vec<_> = kept
+        .into_iter()
+        .filter_map(|(_, q, cl)| (!filter.dedup_closures || seen.insert(cl.words)).then_some(q))
+        .take(ranking.map_or(usize::MAX, |(_, limit)| limit))
+        .collect();
     queries.sort_unstable();
-    queries.dedup();
 
     let stats = FilterMinedStats {
         input,
@@ -945,7 +1019,7 @@ pub fn filter_mined(
     }
     let out = MinedGaps {
         kb_fingerprint: mined.kb_fingerprint.clone(),
-        zero_shadow: mined.zero_shadow,
+        zero_shadow: mined.zero_shadow && pool.zero_shadow,
         n_props: mined.n_props,
         n_profiles: mined.n_profiles,
         by_arity,
@@ -959,7 +1033,9 @@ mod tests {
     use super::*;
     use crate::bitset::lit_code;
     use crate::pool::build_pool;
-    use tbe_query_core::kb::{ImplicationDef, KnowledgeBase, PropForms, PropertyDef, SpaceDef, KB_VERSION};
+    use tbe_query_core::kb::{
+        ImplicationDef, KnowledgeBase, PropForms, PropertyDef, SpaceDef, KB_VERSION,
+    };
 
     fn make_prop(i: usize) -> PropertyDef {
         PropertyDef {
@@ -1356,12 +1432,7 @@ mod tests {
             n_props: 6,
             n_profiles: 0,
             by_arity: BTreeMap::new(),
-            queries: vec![
-                q_missing_req,
-                q_short.clone(),
-                q_equiv_long,
-                q_excluded,
-            ],
+            queries: vec![q_missing_req, q_short.clone(), q_equiv_long, q_excluded],
         };
         let filter = ClosureFilter {
             require_closure_all: vec![lit_code(3, true)],
@@ -1369,10 +1440,24 @@ mod tests {
             exclude_closure_any: vec![lit_code(5, true)],
             dedup_closures: true,
         };
-        let (stats, out) = filter_mined(&pool, &mined, &filter);
+        let (stats, out) = filter_mined(&pool, &mined, &filter, None);
         assert_eq!(stats.input, 4);
         assert_eq!(stats.after_exact, 2);
         assert_eq!(stats.output, 1);
         assert_eq!(out.queries, vec![q_short]);
+
+        // The raw +p1 distinguishes the longer query, despite identical exact closures.
+        let model =
+            serde_json::from_str(r#"{"strict_solve":{"intercept":0,"weights":{"r:+p1":-1}}}"#)
+                .unwrap();
+        let scorer = CompiledScorer::compile(&model, &pool.prop_ids).unwrap();
+        let (_, ranked) = filter_mined(&pool, &mined, &filter, Some((&scorer, 1)));
+        assert_eq!(ranked.queries, vec![mined.queries[2].clone()]);
+        let (_, limited) =
+            filter_mined(&pool, &mined, &ClosureFilter::default(), Some((&scorer, 2)));
+        assert_eq!(
+            limited.queries,
+            vec![mined.queries[0].clone(), mined.queries[2].clone()]
+        );
     }
 }

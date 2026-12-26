@@ -1,0 +1,278 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["numpy>=1.26", "scikit-learn>=1.4"]
+# ///
+"""Fit the frontier selector on blinded attempts, or assess it on a fresh draw.
+
+Input items and ratings are JSON arrays keyed by blind_id. Each rating has an
+answer (YES, NO, INDEPENDENT or UNSOLVED). A separate verified boolean records
+whether a proposed resolution passed Lean. The two outcomes are never inferred
+from one another. Only the selection model, without individual labels, is
+needed to run the selector again.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import json
+import math
+import random
+from pathlib import Path
+import subprocess
+import tempfile
+
+NUMERIC = ["n:ar", "n:cs", "n:cp", "n:cn"]
+QUINTILES = 5
+READERS = 3
+PER_READER_PER_QUINTILE = 8
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def draw(args, portfolio):
+    """Stratify the frozen release, then mask scores, ranks and diagnostics."""
+    rows = portfolio["items"]
+    if (len(rows) != 10_000 or len({frozenset(r["lits"]) for r in rows}) != len(rows)
+            or not portfolio["zero_shadow"] or portfolio["metrics"]["comparable_pairs"]):
+        raise ValueError("expected the frozen zero-shadow 10,000-question antichain")
+    if not all(0 < row["p_strict_unsolved"] < 1 for row in rows):
+        raise ValueError("expected a score on every item")
+    kb = read(args.kb)
+    if kb["fingerprint"] != portfolio["kb_fingerprint"]:
+        raise ValueError("input fingerprint mismatch")
+    prop_ids = [p["id"] for p in kb["properties"]]
+    for row in rows:
+        lits = row["lits"]
+        if (not 2 <= len(lits) <= 6 or len({lit // 2 for lit in lits}) != len(lits)
+                or any(lit < 0 or lit >= 2 * len(prop_ids) for lit in lits)):
+            raise ValueError("invalid property codes in portfolio")
+    meta = read(args.metadata)
+    ordered = sorted(rows, key=lambda r: r["p_strict_unsolved"])
+    rng = random.Random(args.seed)
+    sample = []
+    size = len(rows) // QUINTILES
+    for s in range(QUINTILES):
+        stratum = ordered[s * size:(s + 1) * size]
+        for j, row in enumerate(rng.sample(stratum, READERS * PER_READER_PER_QUINTILE)):
+            sample.append((s, j % READERS, row))
+    rng.shuffle(sample)
+    key = []
+    batches = [[] for _ in range(READERS)]
+    for bid, (s, reader, row) in enumerate(sample, 1):
+        lits = [("~" if lit % 2 else "") + prop_ids[lit // 2] for lit in row["lits"]]
+        key.append(dict(blind_id=bid, stratum=s, reader=reader + 1, **row))
+        batches[reader].append(dict(blind_id=bid, literals=lits))
+    args.out.mkdir(parents=True, exist_ok=False)
+    for i, batch in enumerate(batches, 1):
+        folder = args.out / f"reader-{i}"
+        folder.mkdir()
+        used = {lit.removeprefix("~") for row in batch for lit in row["literals"]}
+        glossary = {pid: {k: meta[pid][k] for k in ("name", "definition_prose", "lean_expr")}
+                    for pid in sorted(used)}
+        (folder / "definitions.json").write_text(json.dumps(glossary, indent=2, ensure_ascii=False) + "\n")
+        (folder / "items.jsonl").write_text("".join(json.dumps(r) + "\n" for r in batch))
+    (args.out / "key.json").write_text(json.dumps(key, indent=2) + "\n")
+
+
+def outcomes(items, ratings):
+    by_id = {r["blind_id"]: r for r in ratings}
+    if (len(set(row["blind_id"] for row in items)) != len(items)
+            or len(by_id) != len(ratings) or set(by_id) != {row["blind_id"] for row in items}):
+        raise ValueError("expected exactly one rating for each blind ID")
+    rows = [by_id[item["blind_id"]] for item in items]
+    if any(r["answer"] not in {"YES", "NO", "INDEPENDENT", "UNSOLVED"} for r in rows):
+        raise ValueError("unknown answer")
+    labels = {"strict_solve": [r["answer"] != "UNSOLVED" for r in rows]}
+    if any("verified" in r for r in rows):
+        if any(type(r.get("verified")) is not bool for r in rows):
+            raise ValueError("verified must be supplied as a boolean for every rating or omitted")
+        labels["verified_solve"] = [r["verified"] for r in rows]
+        if any(r["verified"] and r["answer"] == "UNSOLVED" for r in rows):
+            raise ValueError("an unsolved item cannot have a verified answer")
+    return labels
+
+
+def features(prop_ids, queries, closures):
+    """Use exactly the literal encoding and closure counters of score.rs."""
+    import numpy as np
+
+    n = 2 * len(prop_ids)
+    names = [f"{kind}:{sign}{p}" for kind in ("r", "c") for p in prop_ids for sign in "+-"]
+    x = np.zeros((len(queries), 2 * n + len(NUMERIC)))
+    for i, (raw, closed) in enumerate(zip(queries, closures, strict=True)):
+        if (closed is None or not set(raw) <= set(closed)
+                or any(l < 0 or l >= n for l in closed)
+                or len({l // 2 for l in raw}) != len(raw)
+                or len({l // 2 for l in closed}) != len(closed)):
+            raise ValueError(f"inconsistent training item {i}")
+        x[i, raw] = 1
+        x[i, [n + l for l in closed]] = 1
+        neg = sum(l % 2 for l in closed)
+        x[i, -4:] = len(raw), len(closed), len(closed) - neg, neg
+    return names + NUMERIC, x
+
+
+def standardize(x):
+    mean = x[:, -4:].mean(axis=0)
+    std = x[:, -4:].std(axis=0)
+    std[std < 1e-12] = 1
+    return mean, std
+
+
+def scaled(x, stats):
+    mean, std = stats
+    out = x.copy()
+    out[:, -4:] = (out[:, -4:] - mean) / std
+    return out
+
+
+def platt(logits, labels):
+    from sklearn.linear_model import LogisticRegression
+
+    # A positive slope preserves the order. A reversed or flat calibration is
+    # evidence against using this predictor to prioritise questions.
+    model = LogisticRegression(C=1.0).fit(logits[:, None], labels)
+    return float(model.coef_[0, 0]), float(model.intercept_[0])
+
+
+def fit_head(names, x, y, seed):
+    import numpy as np
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.metrics import roc_auc_score
+    from sklearn.model_selection import StratifiedKFold
+
+    y = np.asarray(y)
+    if min(y.sum(), (~y).sum()) < 5:
+        raise ValueError("need at least five observations of each outcome")
+    logits = np.empty(len(y))
+    fit = LogisticRegression(C=0.1, max_iter=1000, tol=1e-8)
+    for train, test in StratifiedKFold(5, shuffle=True, random_state=seed).split(x, y):
+        stats = standardize(x[train])
+        fit.fit(scaled(x[train], stats), y[train])
+        logits[test] = fit.decision_function(scaled(x[test], stats))
+    slope, bias = platt(logits, y)
+    if slope <= 0:
+        raise ValueError("no positive calibration slope in held-out folds")
+    fit.fit(scaled(x, standardize(x)), y)
+    weights = {name: float(w * slope) for name, w in zip(names, fit.coef_[0], strict=True) if w}
+    return {
+        "intercept": float(bias + slope * fit.intercept_[0]),
+        "weights": weights,
+        "oof_auc": float(roc_auc_score(y, logits)),
+        "platt_slope": slope,
+        "platt_intercept": bias,
+    }
+
+
+def fit_model(args, items, labels):
+    kb = read(args.kb)
+    prop_ids = [p["id"] for p in kb["properties"]]
+    queries = [row["lits"] for row in items]
+    if len(set(map(frozenset, queries))) != len(queries):
+        raise ValueError("duplicate training questions")
+    with tempfile.TemporaryDirectory() as tmp:
+        q, c = Path(tmp) / "queries.json", Path(tmp) / "closures.json"
+        q.write_text(json.dumps(queries))
+        subprocess.run([args.binary, "dump-closures", "--pool", args.pool,
+                        "--queries", q, "--out", c, "--fingerprint", kb["fingerprint"]], check=True)
+        names, x = features(prop_ids, queries, read(c))
+    means, stds = standardize(x)
+    return {
+        "kb_fingerprint": kb["fingerprint"],
+        "sample_size": len(items),
+        "seed": args.seed,
+        "numeric_features": NUMERIC,
+        "numeric_means": means.tolist(),
+        "numeric_stds": stds.tolist(),
+        **{name: fit_head(names, x, y, args.seed) for name, y in labels.items()},
+    }
+
+
+def wilson(successes, n):
+    """A descriptive pooled binomial interval. It ignores reader effects."""
+    z = 1.959963984540054
+    p = successes / n
+    center = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n**2)) / (1 + z * z / n)
+    return [max(0.0, center - half), min(1.0, center + half)]
+
+
+def assess(items, labels):
+    """Audit equal allocations to equal-sized score strata on the frozen portfolio."""
+    import numpy as np
+    from sklearn.metrics import brier_score_loss, log_loss, roc_auc_score
+
+    if "verified_solve" not in labels:
+        raise ValueError("audit requires an explicit verified boolean for every rating")
+    y = np.asarray(labels["strict_solve"])
+    verified = np.asarray(labels["verified_solve"])
+    pred = np.array([1 - row["p_strict_unsolved"] for row in items])
+    if not np.all((0 < pred) & (pred < 1)):
+        raise ValueError("expected finite probabilities strictly between 0 and 1")
+    strata = np.array([row["stratum"] for row in items])
+    expected = {(s, r): PER_READER_PER_QUINTILE
+                for s in range(QUINTILES) for r in range(1, READERS + 1)}
+    if (Counter((r["stratum"], r["reader"]) for r in items) != expected
+            or len({frozenset(r["lits"]) for r in items}) != len(items)):
+        raise ValueError("expected a complete, balanced validation draw")
+
+    def summary(mask):
+        return {
+            "n": int(mask.sum()),
+            "mean_predicted_unsolved": float(1 - pred[mask].mean()),
+            "unsolved": int((~y[mask]).sum()),
+            "verified": int(verified[mask].sum()),
+        }
+
+    # Resubstitution diagnostics only. Do not use the validation draw to reselect.
+    if len(set(y)) == 2:
+        slope, intercept = platt(np.log(pred / (1 - pred)), y)
+        auc = float(roc_auc_score(y, pred))
+    else:
+        slope = intercept = auc = None
+    total = summary(np.ones(len(y), dtype=bool))
+    return {
+        **total,
+        "unsolved_wilson95": wilson(total["unsolved"], len(y)),
+        "without_verified_resolution_wilson95": wilson(len(y) - total["verified"], len(y)),
+        "strata": [summary(strata == v) for v in range(QUINTILES)],
+        "brier": float(brier_score_loss(y, pred)),
+        "log_loss": float(log_loss(y, pred, labels=[False, True])),
+        "auc": auc,
+        "platt_slope": slope,
+        "platt_intercept": intercept,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--items", type=Path, required=True)
+    parser.add_argument("--ratings", type=Path)
+    parser.add_argument("--out", type=Path, required=True)
+    modes = parser.add_subparsers(dest="mode", required=True)
+    fit = modes.add_parser("fit")
+    fit.add_argument("--kb", type=Path, required=True)
+    fit.add_argument("--pool", type=Path, required=True)
+    fit.add_argument("--binary", type=Path, default=Path("rust/target/release/tbe-frontier"))
+    fit.add_argument("--seed", type=int, default=1773)
+    sample = modes.add_parser("draw")
+    sample.add_argument("--kb", type=Path, required=True)
+    sample.add_argument("--metadata", type=Path, required=True)
+    sample.add_argument("--seed", type=int, default=17732601)
+    modes.add_parser("audit")
+    args = parser.parse_args()
+    items = read(args.items)
+    if args.mode == "draw":
+        draw(args, items)
+        return
+    if not args.ratings:
+        parser.error("--ratings is required for fit and audit")
+    labels = outcomes(items, read(args.ratings))
+    result = fit_model(args, items, labels) if args.mode == "fit" else assess(items, labels)
+    args.out.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+
+
+if __name__ == "__main__":
+    main()

@@ -5,9 +5,10 @@
 //!   README.md, LICENSE, CITATION.bib, CANARY.txt, manifest.json,
 //!   properties.json, questions.jsonl, questions.csv
 
-use crate::screen::{format_lit, format_query};
+use crate::screen::format_lit;
 use crate::select::SelectedPortfolio;
 use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
@@ -19,6 +20,7 @@ pub fn canary_for_slug(slug: &str) -> String {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct PropertyExportMeta {
     pub id: String,
     pub name: String,
@@ -51,7 +53,8 @@ pub struct ExportConfig {
     pub require_zero_shadow: bool,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
 pub struct QuestionRow {
     pub id: String,
     pub order_rank: usize,
@@ -64,6 +67,7 @@ pub struct QuestionRow {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct ReleaseManifest {
     pub dataset_id: String,
     pub slug: String,
@@ -98,70 +102,104 @@ fn join_and(parts: &[String]) -> String {
     }
 }
 
-fn sha256_bytes(bytes: &[u8]) -> String {
-    // Use blake3? No, manifest field is named files_sha256, so compute SHA-256 cleanly in pure Rust!
-    // Actually we want zero extra deps, so use a clean tiny pure-Rust SHA-256 implementation right here.
-    sha256_hex(bytes)
-}
+const PAYLOAD: [&str; 7] = [
+    "CANARY.txt",
+    "CITATION.bib",
+    "LICENSE",
+    "README.md",
+    "properties.json",
+    "questions.csv",
+    "questions.jsonl",
+];
+const CSV_HEADER: &str = "id,order_rank,query,statement_prose\n";
 
-/// Pure-Rust FIPS 180-4 SHA-256 (zero external dependencies).
 pub fn sha256_hex(data: &[u8]) -> String {
-    const K: [u32; 64] = [
-        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
-    ];
-    let mut h: [u32; 8] = [
-        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
-        0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
-    ];
-    let bit_len = (data.len() as u64) * 8;
-    let mut msg = data.to_vec();
-    msg.push(0x80);
-    while (msg.len() % 64) != 56 {
-        msg.push(0);
-    }
-    msg.extend_from_slice(&bit_len.to_be_bytes());
-    for chunk in msg.chunks_exact(64) {
-        let mut w = [0u32; 64];
-        for i in 0..16 {
-            w[i] = u32::from_be_bytes([chunk[4 * i], chunk[4 * i + 1], chunk[4 * i + 2], chunk[4 * i + 3]]);
-        }
-        for i in 16..64 {
-            let s0 = w[i - 15].rotate_right(7) ^ w[i - 15].rotate_right(18) ^ (w[i - 15] >> 3);
-            let s1 = w[i - 2].rotate_right(17) ^ w[i - 2].rotate_right(19) ^ (w[i - 2] >> 10);
-            w[i] = w[i - 16].wrapping_add(s0).wrapping_add(w[i - 7]).wrapping_add(s1);
-        }
-        let [mut a, mut b, mut c, mut d, mut e, mut f, mut g, mut hh] = h;
-        for i in 0..64 {
-            let s1 = e.rotate_right(6) ^ e.rotate_right(11) ^ e.rotate_right(25);
-            let ch = (e & f) ^ ((!e) & g);
-            let t1 = hh.wrapping_add(s1).wrapping_add(ch).wrapping_add(K[i]).wrapping_add(w[i]);
-            let s0 = a.rotate_right(2) ^ a.rotate_right(13) ^ a.rotate_right(22);
-            let maj = (a & b) ^ (a & c) ^ (b & c);
-            let t2 = s0.wrapping_add(maj);
-            hh = g; g = f; f = e; e = d.wrapping_add(t1);
-            d = c; c = b; b = a; a = t1.wrapping_add(t2);
-        }
-        h[0] = h[0].wrapping_add(a); h[1] = h[1].wrapping_add(b);
-        h[2] = h[2].wrapping_add(c); h[3] = h[3].wrapping_add(d);
-        h[4] = h[4].wrapping_add(e); h[5] = h[5].wrapping_add(f);
-        h[6] = h[6].wrapping_add(g); h[7] = h[7].wrapping_add(hh);
-    }
-    let mut out = String::with_capacity(64);
-    for word in h {
-        use std::fmt::Write;
-        let _ = write!(&mut out, "{word:08x}");
-    }
-    out
+    Sha256::digest(data)
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect()
 }
 
-/// Export the clean published bundle to `out_dir`.
+fn render_question(
+    dataset_id: &str,
+    size: usize,
+    rank: usize,
+    literals: Vec<String>,
+    props: &BTreeMap<String, PropertyExportMeta>,
+) -> Result<QuestionRow, String> {
+    if !(2..=6).contains(&literals.len()) {
+        return Err(format!("invalid arity at row {rank}"));
+    }
+    let mut ids = BTreeSet::new();
+    let mut phrases = Vec::new();
+    let mut terms = Vec::new();
+    let mut imports = BTreeSet::new();
+    for lit in &literals {
+        let id = lit.strip_prefix('~').unwrap_or(lit);
+        let pm = props
+            .get(id)
+            .ok_or_else(|| format!("no metadata for {id}"))?;
+        if !ids.insert(id)
+            || pm.id != id
+            || pm.lean_modules.is_empty()
+            || [
+                &pm.name,
+                &pm.definition_prose,
+                &pm.lean_expr,
+                &pm.lean_pos,
+                &pm.lean_neg,
+                &pm.phrase_pos,
+                &pm.phrase_neg,
+            ]
+            .iter()
+            .any(|v| v.trim().is_empty())
+        {
+            return Err(format!("invalid property {id} at row {rank}"));
+        }
+        let neg = lit.starts_with('~');
+        phrases.push(if neg { &pm.phrase_neg } else { &pm.phrase_pos }.clone());
+        terms.push(if neg { &pm.lean_neg } else { &pm.lean_pos }.as_str());
+        imports.extend(pm.lean_modules.iter().cloned());
+    }
+    let width = size.to_string().len().max(4);
+    let body = literals
+        .iter()
+        .map(|s| format!("{s}(x)"))
+        .collect::<Vec<_>>()
+        .join(" & ");
+    Ok(QuestionRow {
+        id: format!("{dataset_id}-{rank:0width$}"),
+        order_rank: rank,
+        literals,
+        query: format!("exists(x, {body})"),
+        statement_prose: format!(
+            "Does there exist a topological space that {}?",
+            join_and(&phrases)
+        ),
+        lean_statement: format!(
+            "∃ (X : Type) (_ : TopologicalSpace X), {}",
+            terms.join(" ∧ ")
+        ),
+        lean_imports: imports.into_iter().collect(),
+        topics: vec![],
+    })
+}
+
+fn csv_line(row: &QuestionRow) -> String {
+    format!(
+        "{},{},{},{}\n",
+        csv_escape(&row.id),
+        row.order_rank,
+        csv_escape(&row.query),
+        csv_escape(&row.statement_prose)
+    )
+}
+
+fn full_revision(s: &str) -> bool {
+    s.len() == 40 && s.bytes().all(|b| b.is_ascii_hexdigit())
+}
+
+/// Export to a fresh directory. Never delete existing data to prepare an export.
 pub fn export_bundle(
     portfolio: &SelectedPortfolio,
     prop_ids: &[String],
@@ -170,75 +208,48 @@ pub fn export_bundle(
     out_dir: &Path,
 ) -> Result<ReleaseManifest, String> {
     if cfg.require_zero_shadow && !portfolio.zero_shadow {
-        return Err("Refusing strict export: portfolio was built with a shadow overlay!".to_string());
-    }
-    if out_dir.exists() {
-        fs::remove_dir_all(out_dir).map_err(|e| e.to_string())?;
-    }
-    fs::create_dir_all(out_dir).map_err(|e| e.to_string())?;
-
-    let mut used_props = BTreeSet::new();
-    let mut q_jsonl = String::new();
-    let mut q_csv = String::from("id,order_rank,query,statement_prose\n");
-
-    let width = if portfolio.items.len() >= 10_000 { 5 } else { 4 };
-    for item in &portfolio.items {
-        let mut lits = Vec::with_capacity(3);
-        let mut phrases = Vec::with_capacity(3);
-        let mut lean_terms = Vec::with_capacity(3);
-        let mut imports = BTreeSet::new();
-        for &lc in &item.lits {
-            let pid = &prop_ids[(lc >> 1) as usize];
-            let pos = (lc & 1) == 0;
-            used_props.insert(pid.clone());
-            lits.push(format_lit(prop_ids, lc));
-            if let Some(pm) = prop_meta.get(pid) {
-                let ph = if pos { &pm.phrase_pos } else { &pm.phrase_neg };
-                phrases.push(if ph.is_empty() {
-                    if pos { format!("is {pid}") } else { format!("is not {pid}") }
-                } else {
-                    ph.clone()
-                });
-                let lt = if pos { &pm.lean_pos } else { &pm.lean_neg };
-                lean_terms.push(if lt.is_empty() {
-                    format!("TODO_{pid}")
-                } else {
-                    lt.clone()
-                });
-                for m in &pm.lean_modules {
-                    imports.insert(m.clone());
-                }
-            } else {
-                phrases.push(if pos { format!("is {pid}") } else { format!("is not {pid}") });
-                lean_terms.push(format!("TODO_{pid}"));
-            }
-        }
-        let qid = format!("{}-{:0width$}", cfg.dataset_id, item.order_rank, width = width);
-        let query = format_query(prop_ids, &item.lits);
-        let prose = format!("Does there exist a topological space that {}?", join_and(&phrases));
-        let lean_stmt = format!(
-            "∃ (X : Type) (_ : TopologicalSpace X), {}",
-            lean_terms.join(" ∧ ")
+        return Err(
+            "Refusing strict export: portfolio was built with a shadow overlay!".to_string(),
         );
-        let row = QuestionRow {
-            id: qid.clone(),
-            order_rank: item.order_rank,
-            literals: lits,
-            query: query.clone(),
-            statement_prose: prose.clone(),
-            lean_statement: lean_stmt,
-            lean_imports: imports.into_iter().collect(),
-            topics: Vec::new(),
-        };
+    }
+    if !full_revision(&cfg.git_commit) || !full_revision(&cfg.mathlib_rev) {
+        return Err("export requires full --git-commit and --mathlib-rev revisions".into());
+    }
+    if out_dir.is_symlink()
+        || (out_dir.exists()
+            && fs::read_dir(out_dir)
+                .map_err(|e| e.to_string())?
+                .next()
+                .is_some())
+    {
+        return Err("export requires a new or empty directory".into());
+    }
+    let size = portfolio.items.len();
+    if size == 0
+        || size != portfolio.config.target_n
+        || portfolio.metrics.selected != size
+        || portfolio.metrics.comparable_pairs != 0
+    {
+        return Err("incomplete or comparable portfolio".into());
+    }
+    let mut used_props = BTreeSet::new();
+    let mut seen = BTreeSet::new();
+    let mut q_jsonl = String::new();
+    let mut q_csv = String::from(CSV_HEADER);
+    for (i, item) in portfolio.items.iter().enumerate() {
+        if item.order_rank != i + 1
+            || item.lits.iter().any(|&l| l as usize >= 2 * prop_ids.len())
+            || item.lits.windows(2).any(|w| w[0] >= w[1])
+            || !seen.insert(&item.lits)
+        {
+            return Err(format!("invalid or duplicate row {}", i + 1));
+        }
+        let literals = item.lits.iter().map(|&l| format_lit(prop_ids, l)).collect();
+        let row = render_question(&cfg.dataset_id, size, i + 1, literals, prop_meta)?;
+        used_props.extend(item.lits.iter().map(|&l| prop_ids[l as usize >> 1].clone()));
         q_jsonl.push_str(&serde_json::to_string(&row).map_err(|e| e.to_string())?);
         q_jsonl.push('\n');
-        q_csv.push_str(&format!(
-            "{},{},{},{}\n",
-            csv_escape(&qid),
-            item.order_rank,
-            csv_escape(&query),
-            csv_escape(&prose)
-        ));
+        q_csv.push_str(&csv_line(&row));
     }
 
     let props_out: Vec<&PropertyExportMeta> = used_props
@@ -248,30 +259,53 @@ pub fn export_bundle(
     let props_json = serde_json::to_string_pretty(&props_out).map_err(|e| e.to_string())? + "\n";
 
     let readme = format!(
-        "# {title} ({id} v{ver})\n\n\
-         A curated, zero-shadow evaluation set of {n} minimal unresolved property-combination\n\
-         existence questions from *Topology by Example*, pinned to commit `{commit}`.\n\n\
-         ## Files\n\n\
-         - `questions.jsonl`: {n} questions with exact prose, query, and Lean 4 statements.\n\
-         - `questions.csv`: compact tabular view (`id`, `order_rank`, `query`, `statement_prose`).\n\
-         - `properties.json`: self-contained glossary of all {np} referenced properties.\n\
-         - `manifest.json`: provenance metadata and SHA-256 checksums for every file.\n\
-         - `CITATION.bib`, `LICENSE`, `CANARY.txt`: citation, licence, and benchmark canary.\n\n\
-         ## Evaluation Semantics\n\n\
-         Each question asks whether there exists a topological space (in `Type 0` with\n\
-         a `TopologicalSpace` instance) satisfying all listed signed properties simultaneously.\n\
-         A complete resolution is one of:\n\n\
-         1. **YES** — a ZFC construction of a witnessing space.\n\
-         2. **NO** — a ZFC proof that no such space exists.\n\
-         3. **INDEPENDENT** — a proof of ZFC independence (consistent both ways).\n\n\
-         Rows are ordered deterministically by `order_rank` so prefixes (100, 500, 1,000, ...)\n\
-         provide standardized nested subsets.\n",
+        r#"# {title} ({id} v{ver})
+
+Does a topological space exist with all the listed properties at once?
+Each of the {size} questions concerns a space in Lean's `Type 0`. A tilde
+negates a property. The empty space is allowed, and no separation axiom
+is assumed unless the conditions imply it.
+
+## Using the questions
+
+Read one object per line in `questions.jsonl`. Use `literals` with the
+{np} definitions in `properties.json`, or read the same questions in
+`questions.csv`. Use `order_rank` for reproducible prefixes of the set.
+For Lean 4, import the modules in `lean_imports` at the repository
+revision below, open `Cardinal Topology Filter Set`, and use
+`lean_statement` as the target proposition.
+
+A YES answer requires a construction in ZFC with proofs of all the
+conditions. A NO answer requires a contradiction in ZFC. An INDEPENDENT
+answer requires relative consistency in both directions. Record UNSOLVED
+when an attempt yields no such argument. The archive contains no answer key.
+
+## Scope
+
+These are gaps in a particular library and bounded search. Other arguments
+may already settle them. Minimality means that the pool has a witness
+after any one condition is dropped. Incomparability refers only to the
+computed graph of implications and space constructions. Checking the type
+of a proposition does not resolve it.
+
+* Repository revision [{commit}](https://github.com/DRMacIver/topology-by-example/tree/{commit})
+* Mathlib revision `{mathlib}`
+* Shadow overlay used — {shadow}
+
+`manifest.json` records provenance and SHA-256 checksums for the seven
+other files. See `LICENSE` and `CITATION.bib` for reuse. Keep `CANARY.txt`
+with the dataset to help detect training contamination.
+
+Gemini (Google) and Codex (OpenAI) contributed to this dataset under the
+direction of David R. MacIver.
+"#,
         title = cfg.title,
         id = cfg.dataset_id,
         ver = cfg.version,
-        n = portfolio.items.len(),
         np = props_out.len(),
         commit = cfg.git_commit,
+        mathlib = cfg.mathlib_rev,
+        shadow = if portfolio.zero_shadow { "no" } else { "yes" },
     );
 
     let license = "Data and prose: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).\n\
@@ -279,7 +313,7 @@ pub fn export_bundle(
                    Copyright (c) 2026 David R. MacIver.\n";
 
     let citation = format!(
-        "@misc{{{id}-v{ver},\n  title = {{{title} (v{ver})}},\n  author = {{MacIver, David R. and {{Topology by Example}}}},\n  year = {{2026}},\n  note = {{Pinned to commit {commit}; generated with zero shadow theory.}}\n}}\n",
+        "@misc{{{id}-v{ver},\n  title = {{{title} (v{ver})}},\n  author = {{MacIver, David R. and {{Topology by Example}}}},\n  year = {{2026}},\n  note = {{Repository revision {commit}.}}\n}}\n",
         id = cfg.dataset_id,
         ver = cfg.version,
         title = cfg.title,
@@ -297,10 +331,11 @@ pub fn export_bundle(
         ("questions.jsonl", q_jsonl.into_bytes()),
     ];
 
+    fs::create_dir_all(out_dir).map_err(|e| e.to_string())?;
     let mut files_sha256 = BTreeMap::new();
     for (name, bytes) in &files {
         fs::write(out_dir.join(name), bytes).map_err(|e| e.to_string())?;
-        files_sha256.insert((*name).to_string(), sha256_bytes(bytes));
+        files_sha256.insert((*name).to_string(), sha256_hex(bytes));
     }
 
     let manifest = ReleaseManifest {
@@ -323,6 +358,23 @@ pub fn export_bundle(
 
 /// Verify an exported bundle directory: check manifest checksums, uniqueness, and zero-shadow flag.
 pub fn verify_bundle(dir: &Path, require_zero_shadow: bool) -> Result<ReleaseManifest, String> {
+    let expected: BTreeSet<_> = PAYLOAD.into_iter().chain(["manifest.json"]).collect();
+    let mut names = BTreeSet::new();
+    for entry in fs::read_dir(dir).map_err(|e| e.to_string())? {
+        let entry = entry.map_err(|e| e.to_string())?;
+        if !entry.file_type().map_err(|e| e.to_string())?.is_file() {
+            return Err("bundle must contain only regular files".into());
+        }
+        names.insert(
+            entry
+                .file_name()
+                .into_string()
+                .map_err(|_| "invalid file name")?,
+        );
+    }
+    if !names.iter().map(String::as_str).eq(expected) {
+        return Err("expected exactly the eight release files".into());
+    }
     let man_text = fs::read_to_string(dir.join("manifest.json"))
         .map_err(|e| format!("missing manifest.json: {e}"))?;
     let man: ReleaseManifest =
@@ -330,36 +382,57 @@ pub fn verify_bundle(dir: &Path, require_zero_shadow: bool) -> Result<ReleaseMan
     if require_zero_shadow && !man.zero_shadow {
         return Err("manifest.zero_shadow is false".to_string());
     }
+    if !man.files_sha256.keys().map(String::as_str).eq(PAYLOAD)
+        || !full_revision(&man.git_commit)
+        || !full_revision(&man.mathlib_rev)
+    {
+        return Err("invalid manifest file list or source revisions".into());
+    }
     for (name, expected) in &man.files_sha256 {
         let bytes = fs::read(dir.join(name)).map_err(|e| format!("missing {name}: {e}"))?;
-        let got = sha256_hex(&bytes);
-        if &got != expected {
-            return Err(format!("checksum mismatch for {name}: got {got}, expected {expected}"));
+        if sha256_hex(&bytes) != *expected {
+            return Err(format!("checksum mismatch for {name}"));
         }
     }
-    // Check questions.jsonl rows and uniqueness.
-    let qtext = fs::read_to_string(dir.join("questions.jsonl")).map_err(|e| e.to_string())?;
-    let mut seen_ids = BTreeSet::new();
-    let mut seen_q = BTreeSet::new();
-    let mut count = 0usize;
-    for line in qtext.lines() {
-        if line.trim().is_empty() {
-            continue;
-        }
+    let read = |name: &str| fs::read_to_string(dir.join(name)).map_err(|e| e.to_string());
+    if read("CANARY.txt")? != canary_for_slug(&man.slug) {
+        return Err("canary does not match dataset".into());
+    }
+    let meta: Vec<PropertyExportMeta> = serde_json::from_str(&read("properties.json")?)
+        .map_err(|e| format!("invalid properties: {e}"))?;
+    if meta.len() != man.property_count {
+        return Err("property count mismatch".into());
+    }
+    let props: BTreeMap<_, _> = meta.into_iter().map(|p| (p.id.clone(), p)).collect();
+    let mut used = BTreeSet::new();
+    let mut queries = BTreeSet::new();
+    let mut csv = String::from(CSV_HEADER);
+    for (i, line) in read("questions.jsonl")?.lines().enumerate() {
         let row: QuestionRow = serde_json::from_str(line).map_err(|e| format!("bad JSONL: {e}"))?;
-        if !seen_ids.insert(row.id.clone()) {
-            return Err(format!("duplicate id {}", row.id));
+        let expected = render_question(
+            &man.dataset_id,
+            man.question_count,
+            i + 1,
+            row.literals.clone(),
+            &props,
+        )?;
+        let mut key = row.literals.clone();
+        key.sort_unstable();
+        if row != expected || !queries.insert(key) {
+            return Err(format!("invalid or duplicate question at row {}", i + 1));
         }
-        if !seen_q.insert(row.query.clone()) {
-            return Err(format!("duplicate query {}", row.query));
-        }
-        if row.order_rank != count + 1 {
-            return Err(format!("non-contiguous order_rank {} at row {}", row.order_rank, count + 1));
-        }
-        count += 1;
+        used.extend(
+            row.literals
+                .iter()
+                .map(|lit| lit.trim_start_matches('~').to_string()),
+        );
+        csv.push_str(&csv_line(&row));
     }
-    if count != man.question_count {
-        return Err(format!("question_count mismatch: {count} vs {}", man.question_count));
+    if queries.is_empty() || queries.len() != man.question_count || read("questions.csv")? != csv {
+        return Err("question count or CSV mismatch".into());
+    }
+    if props.len() != man.property_count || used.len() != props.len() {
+        return Err("property count mismatch".into());
     }
     Ok(man)
 }

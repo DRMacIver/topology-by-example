@@ -12,5 +12,6 @@ rayon = "1"
 rustc-hash = "2"
 serde.workspace = true
 serde_json.workspace = true
+sha2 = { version = "0.11", default-features = false }
 tbe-query-core = { path = "../tbe-query-core" }
 thiserror.workspace = true

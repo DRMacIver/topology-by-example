@@ -1,8 +1,9 @@
 //! Diversity-aware portfolio selection, 4x MinHash bucket caps, cone/near cosine scoring,
 //! pairwise edge verification, and parameter sweeps.
 
+use crate::bitset::ProfileColumns;
 use crate::dag::{antichain_for_mask, ReachabilityDag};
-use crate::pool::BuiltPool;
+use crate::pool::{exact_closure, solver_from_clauses, BuiltPool};
 use crate::score::CompiledScorer;
 use crate::screen::{query_triple_clean, ScreenedReserve};
 use rayon::prelude::*;
@@ -72,6 +73,9 @@ pub struct SelectConfig {
     /// Optional greedy tournament priority weight for `P(strict_unsolved)` (higher = harder first).
     #[serde(default)]
     pub w_p_unsolved: f64,
+    /// Withhold whole equivalence classes used to train the selector, including during backfill.
+    #[serde(default)]
+    pub held_out_components: Vec<u32>,
     pub seed: u64,
 }
 
@@ -101,6 +105,7 @@ impl Default for SelectConfig {
             model_json: None,
             min_p_unsolved: None,
             w_p_unsolved: 0.0,
+            held_out_components: Vec::new(),
             seed: 42,
         }
     }
@@ -159,6 +164,128 @@ pub struct SelectedPortfolio {
     pub config: SelectConfig,
     pub metrics: SelectionMetrics,
     pub items: Vec<PortfolioItem>,
+}
+
+/// Withhold each pilot's entire exact closure and the other members of its SCC.
+pub fn hold_out(
+    pool: &BuiltPool,
+    reserve: &ScreenedReserve,
+    dag: &ReachabilityDag,
+    queries: &[Vec<u16>],
+) -> Result<Vec<u32>, String> {
+    let n = pool.prop_ids.len();
+    let mut solver = solver_from_clauses(n, &pool.zfc_clauses);
+    let mut pilot = FxHashSet::default();
+    for q in queries {
+        if q.is_empty() || q.iter().any(|&l| l as usize >= 2 * n) {
+            return Err("invalid pilot literal".into());
+        }
+        pilot.insert(exact_closure(&mut solver, n, q).ok_or("inconsistent pilot question")?);
+    }
+    let mut components: Vec<_> = reserve
+        .triples
+        .iter()
+        .zip(&dag.comp_of)
+        .filter_map(|(t, &c)| pilot.contains(&t.closure).then_some(c))
+        .collect();
+    components.sort_unstable();
+    components.dedup();
+    Ok(components)
+}
+
+/// Check the selected rows themselves. Stored metrics are descriptive and cannot
+/// stand in for the pool, graph, or the actual questions after backfill.
+pub fn verify_portfolio(
+    pool: &BuiltPool,
+    reserve: &ScreenedReserve,
+    dag: &ReachabilityDag,
+    pf: &SelectedPortfolio,
+) -> Result<(), String> {
+    check_inputs(pool, reserve, dag)?;
+    let cfg = &pf.config;
+    if pf.kb_fingerprint != pool.kb_fingerprint || pf.zero_shadow != dag.zero_shadow {
+        return Err("portfolio provenance mismatch".into());
+    }
+    if pf.items.is_empty() || pf.items.len() != cfg.target_n {
+        return Err(format!(
+            "expected {} questions, got {}",
+            cfg.target_n,
+            pf.items.len()
+        ));
+    }
+    let n = pool.prop_ids.len();
+    let cols = ProfileColumns::from_bitsets(2 * n, pool.profiles.iter().map(|p| &p.bits));
+    let (scores, _) = load_scores_for_cfg(reserve, cfg)?;
+    let (mask, _, _) = build_eligible_mask_with_scores(reserve, dag, cfg, scores.as_deref());
+    let buckets = compute_minhash_buckets(reserve, pool.profiles.len(), cfg.seed);
+    let mut occupancy = FxHashMap::default();
+    let mut components = Vec::with_capacity(pf.items.len());
+    for (rank, item) in pf.items.iter().enumerate() {
+        let i = item.reserve_index;
+        let t = reserve.triples.get(i).ok_or("invalid reserve index")?;
+        if item.order_rank != rank + 1
+            || !mask[i]
+            || item.lits != t.lits
+            || item.component != dag.comp_of[i]
+            || item.max_compat_cov != t.max_compat_cov
+            || item.max_compat_named_cov != t.max_compat_named_cov
+            || item.compat_named_1miss != t.compat_named_1miss
+            || item.compat_any_1miss != t.compat_any_1miss
+            || item.compat_named_2miss != t.compat_named_2miss
+            || item.buckets != buckets[i]
+            || t.op_contradiction
+        {
+            return Err(format!(
+                "ineligible or mismatched item at rank {}",
+                rank + 1
+            ));
+        }
+        if item.p_strict_unsolved.is_some() != scores.is_some() {
+            return Err(format!(
+                "model score missing or unexpected at rank {}",
+                rank + 1
+            ));
+        }
+        if let Some(ps) = &scores {
+            if item
+                .p_strict_unsolved
+                .is_none_or(|p| (ps[i] - p).abs() > 1e-12)
+            {
+                return Err(format!("model score mismatch at rank {}", rank + 1));
+            }
+        }
+        for (band, &bucket) in buckets[i].iter().enumerate() {
+            let count = occupancy.entry((band, bucket)).or_insert(0usize);
+            *count += 1;
+            if cfg.bucket_cap > 0 && *count > cfg.bucket_cap {
+                return Err(format!("bucket cap exceeded at rank {}", rank + 1));
+            }
+        }
+        components.push(item.component);
+    }
+    if count_comparable_pairs(dag, &components) != 0 {
+        return Err("portfolio contains comparable questions".into());
+    }
+    pf.items.par_iter().try_for_each_init(
+        || solver_from_clauses(n, &pool.zfc_clauses),
+        |sat, item| {
+            let q = &item.lits;
+            if !(2..=6).contains(&q.len())
+                || q.iter().any(|&l| l as usize >= 2 * n)
+                || q.windows(2).any(|w| w[0] / 2 >= w[1] / 2)
+                || pool.excluded_queries.binary_search(q).is_ok()
+                || !cols.is_minimal_gap(q)
+                || exact_closure(sat, n, q).as_ref()
+                    != Some(&reserve.triples[item.reserve_index].closure)
+            {
+                return Err(format!(
+                    "failed gap or closure check at rank {}",
+                    item.order_rank
+                ));
+            }
+            Ok(())
+        },
+    )
 }
 
 #[inline]
@@ -301,18 +428,57 @@ fn score_metrics(
     (mean_s, min_s, mean_v)
 }
 
-fn load_scores_for_cfg(
+fn check_inputs(
+    pool: &BuiltPool,
     reserve: &ScreenedReserve,
-    cfg: &SelectConfig,
-) -> (Option<Vec<f64>>, Option<Vec<f64>>) {
+    dag: &ReachabilityDag,
+) -> Result<(), String> {
+    if reserve.prop_ids != pool.prop_ids
+        || reserve.kb_fingerprint != pool.kb_fingerprint
+        || dag.kb_fingerprint != pool.kb_fingerprint
+        || dag.n_triples != reserve.triples.len()
+        || dag.reserve_digest != reserve.digest()
+        || dag.zero_shadow != (pool.zero_shadow && reserve.zero_shadow)
+    {
+        return Err("pool, reserve and graph do not match".into());
+    }
+    Ok(())
+}
+
+type Scores = (Option<Vec<f64>>, Option<Vec<f64>>);
+
+fn load_scores_for_cfg(reserve: &ScreenedReserve, cfg: &SelectConfig) -> Result<Scores, String> {
+    if cfg
+        .min_p_unsolved
+        .is_some_and(|p| !(0.0..=1.0).contains(&p))
+        || !cfg.w_p_unsolved.is_finite()
+        || cfg.w_p_unsolved < 0.0
+    {
+        return Err("invalid probability threshold or priority weight".into());
+    }
+    for list in [
+        &cfg.require_closure_all,
+        &cfg.require_closure_any,
+        &cfg.exclude_closure_any,
+    ] {
+        if parse_lit_codes(&reserve.prop_ids, list).len() != list.len() {
+            return Err(format!("unknown property in closure filter {list:?}"));
+        }
+    }
     match cfg.model_json.as_deref() {
         Some(p) => {
-            let scorer = CompiledScorer::from_json_file(Path::new(p), &reserve.prop_ids)
-                .unwrap_or_else(|e| panic!("{e}"));
+            let scorer = CompiledScorer::from_json_file(
+                Path::new(p),
+                &reserve.prop_ids,
+                &reserve.kb_fingerprint,
+            )?;
             let (ps, pv) = scorer.score_all(&reserve.triples);
-            (Some(ps), pv)
+            Ok((Some(ps), pv))
         }
-        None => (None, None),
+        None if cfg.min_p_unsolved.is_some() || cfg.w_p_unsolved > 0.0 => {
+            Err("probability filtering and scoring require --model-json".into())
+        }
+        None => Ok((None, None)),
     }
 }
 
@@ -524,9 +690,14 @@ pub fn build_eligible_mask(
     reserve: &ScreenedReserve,
     dag: &ReachabilityDag,
     cfg: &SelectConfig,
-) -> (Vec<bool>, usize, usize) {
-    let (ps, _) = load_scores_for_cfg(reserve, cfg);
-    build_eligible_mask_with_scores(reserve, dag, cfg, ps.as_deref())
+) -> Result<(Vec<bool>, usize, usize), String> {
+    let (ps, _) = load_scores_for_cfg(reserve, cfg)?;
+    Ok(build_eligible_mask_with_scores(
+        reserve,
+        dag,
+        cfg,
+        ps.as_deref(),
+    ))
 }
 
 fn build_eligible_mask_with_scores(
@@ -543,8 +714,9 @@ fn build_eligible_mask_with_scores(
     let mut mask = vec![false; n];
     let mut eligible_triples = 0usize;
     let mut scc_seen = vec![false; dag.n_sccs];
+    let held_out: FxHashSet<u32> = cfg.held_out_components.iter().copied().collect();
     for (i, t) in reserve.triples.iter().enumerate() {
-        if dag.excluded[i] {
+        if dag.excluded[i] || held_out.contains(&dag.comp_of[i]) {
             continue;
         }
         if let Some(min_p) = cfg.min_p_unsolved {
@@ -603,6 +775,27 @@ fn build_eligible_mask_with_scores(
     (mask, eligible_triples, eligible_sccs)
 }
 
+/// Keep the shuffled order of components, breaking ties within a component by
+/// the calibrated score when requested. This is shared by ordinary and tiered selection.
+fn representatives(
+    dag: &ReachabilityDag,
+    order: impl IntoIterator<Item = usize>,
+    scores: Option<&[f64]>,
+) -> Vec<usize> {
+    let mut positions = FxHashMap::default();
+    let mut picked = Vec::new();
+    for idx in order {
+        let pos = positions.entry(dag.comp_of[idx]).or_insert_with(|| {
+            picked.push(idx);
+            picked.len() - 1
+        });
+        if scores.is_some_and(|ps| ps[idx] > ps[picked[*pos]]) {
+            picked[*pos] = idx;
+        }
+    }
+    picked
+}
+
 /// Select a diverse portfolio using an optional Dilworth maximum antichain,
 /// narrow near-witness cosine, upstream/downstream cone cosine, 1-miss/2-miss penalties, and 4x MinHash caps.
 pub fn select_portfolio(
@@ -610,13 +803,15 @@ pub fn select_portfolio(
     reserve: &ScreenedReserve,
     dag: &ReachabilityDag,
     cfg: &SelectConfig,
-) -> SelectedPortfolio {
+) -> Result<SelectedPortfolio, String> {
+    check_inputs(pool, reserve, dag)?;
     let n = reserve.triples.len();
     let buckets = compute_minhash_buckets(reserve, pool.profiles.len(), cfg.seed);
-    let (p_strict_unsol, p_ver_unres) = load_scores_for_cfg(reserve, cfg);
+    let (p_strict_unsol, p_ver_unres) = load_scores_for_cfg(reserve, cfg)?;
     let (mask, eligible_triples, eligible_sccs) =
         build_eligible_mask_with_scores(reserve, dag, cfg, p_strict_unsol.as_deref());
 
+    let preference = p_strict_unsol.as_deref().filter(|_| cfg.w_p_unsolved > 0.0);
     let (tier_candidates, antichain_width): (Vec<Vec<usize>>, usize) = match cfg.antichain_mode {
         AntichainMode::None => {
             let mut order: Vec<usize> = (0..n).filter(|&i| mask[i]).collect();
@@ -650,42 +845,7 @@ pub fn select_portfolio(
                         })
                         .collect();
                     shuffle_indices(&mut order, cfg.seed.wrapping_add((ti as u64) * 7919));
-                    let cands = if cfg.w_p_unsolved > 0.0 {
-                        if let Some(ps) = p_strict_unsol.as_deref() {
-                            let mut best_pos: FxHashMap<u32, usize> = FxHashMap::default();
-                            let mut picked = Vec::with_capacity(sccs.len());
-                            for idx in order {
-                                let c = dag.comp_of[idx];
-                                if let Some(&pos) = best_pos.get(&c) {
-                                    if ps[idx] > ps[picked[pos]] {
-                                        picked[pos] = idx;
-                                    }
-                                } else {
-                                    best_pos.insert(c, picked.len());
-                                    picked.push(idx);
-                                }
-                            }
-                            picked
-                        } else {
-                            let mut used_scc: FxHashSet<u32> = FxHashSet::default();
-                            let mut picked = Vec::with_capacity(sccs.len());
-                            for idx in order {
-                                if used_scc.insert(dag.comp_of[idx]) {
-                                    picked.push(idx);
-                                }
-                            }
-                            picked
-                        }
-                    } else {
-                        let mut used_scc: FxHashSet<u32> = FxHashSet::default();
-                        let mut picked = Vec::with_capacity(sccs.len());
-                        for idx in order {
-                            if used_scc.insert(dag.comp_of[idx]) {
-                                picked.push(idx);
-                            }
-                        }
-                        picked
-                    };
+                    let cands = representatives(dag, order, preference);
                     tcands.push(cands);
                 }
                 (tcands, width)
@@ -695,49 +855,10 @@ pub fn select_portfolio(
                 let allow: FxHashSet<u32> = cert.antichain.into_iter().collect();
                 let mut order: Vec<usize> = (0..n).filter(|&i| mask[i]).collect();
                 shuffle_indices(&mut order, cfg.seed);
-                let cands = if cfg.w_p_unsolved > 0.0 {
-                    if let Some(ps) = p_strict_unsol.as_deref() {
-                        let mut best_pos: FxHashMap<u32, usize> = FxHashMap::default();
-                        let mut picked = Vec::with_capacity(w);
-                        for idx in order {
-                            let c = dag.comp_of[idx];
-                            if !allow.contains(&c) {
-                                continue;
-                            }
-                            if let Some(&pos) = best_pos.get(&c) {
-                                if ps[idx] > ps[picked[pos]] {
-                                    picked[pos] = idx;
-                                }
-                            } else {
-                                best_pos.insert(c, picked.len());
-                                picked.push(idx);
-                            }
-                        }
-                        picked
-                    } else {
-                        let mut picked = Vec::with_capacity(w);
-                        let mut used_scc_cand = vec![false; dag.n_sccs];
-                        for idx in order {
-                            let c = dag.comp_of[idx];
-                            if allow.contains(&c) && !used_scc_cand[c as usize] {
-                                used_scc_cand[c as usize] = true;
-                                picked.push(idx);
-                            }
-                        }
-                        picked
-                    }
-                } else {
-                    let mut picked = Vec::with_capacity(w);
-                    let mut used_scc_cand = vec![false; dag.n_sccs];
-                    for idx in order {
-                        let c = dag.comp_of[idx];
-                        if allow.contains(&c) && !used_scc_cand[c as usize] {
-                            used_scc_cand[c as usize] = true;
-                            picked.push(idx);
-                        }
-                    }
-                    picked
-                };
+                let allowed = order
+                    .into_iter()
+                    .filter(|&idx| allow.contains(&dag.comp_of[idx]));
+                let cands = representatives(dag, allowed, preference);
                 (vec![cands], w)
             }
         }
@@ -936,13 +1057,13 @@ pub fn select_portfolio(
         })
         .collect();
 
-    SelectedPortfolio {
+    Ok(SelectedPortfolio {
         kb_fingerprint: pool.kb_fingerprint.clone(),
-        zero_shadow: pool.zero_shadow,
+        zero_shadow: pool.zero_shadow && reserve.zero_shadow && dag.zero_shadow,
         config: cfg.clone(),
         metrics,
         items,
-    }
+    })
 }
 
 /// Deep-verify every item in `portfolio` using `QueryEngine` at deep budget, replacing any
@@ -954,15 +1075,32 @@ pub fn deep_verify_and_backfill(
     dag: &ReachabilityDag,
     portfolio: &mut SelectedPortfolio,
     deep_budget: SearchBudget,
-) -> usize {
+) -> Result<usize, String> {
+    if kb.fingerprint != pool.kb_fingerprint {
+        return Err("knowledge base does not match pool".into());
+    }
+    verify_portfolio(pool, reserve, dag, portfolio)?;
     let engine = QueryEngine::from_kb(kb.clone());
     let cfg = &portfolio.config;
     let buckets = compute_minhash_buckets(reserve, pool.profiles.len(), cfg.seed);
 
+    let start = std::time::Instant::now();
+    let counter = std::sync::atomic::AtomicUsize::new(0);
     let verdicts: Vec<bool> = portfolio
         .items
         .par_iter()
-        .map(|it| query_triple_clean(&engine, &reserve.prop_ids, &it.lits, deep_budget).1)
+        .map(|it| {
+            let clean = query_triple_clean(&engine, &reserve.prop_ids, &it.lits, deep_budget).1;
+            let count = counter.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
+            if count % 500 == 0 {
+                eprintln!(
+                    "  deep-verify {count}/{} ({:.1}s)",
+                    portfolio.items.len(),
+                    start.elapsed().as_secs_f64()
+                );
+            }
+            clean
+        })
         .collect();
 
     let mut bad_indices: FxHashSet<usize> = FxHashSet::default();
@@ -976,10 +1114,10 @@ pub fn deep_verify_and_backfill(
     }
     let replaced_count = bad_indices.len();
     if replaced_count == 0 {
-        return 0;
+        return Ok(0);
     }
 
-    let (p_strict_unsol, p_ver_unres) = load_scores_for_cfg(reserve, cfg);
+    let (p_strict_unsol, p_ver_unres) = load_scores_for_cfg(reserve, cfg)?;
     let (mask, eligible_triples, eligible_sccs) =
         build_eligible_mask_with_scores(reserve, dag, cfg, p_strict_unsol.as_deref());
     let (tier_allows, width): (Option<Vec<FxHashSet<u32>>>, usize) = match cfg.antichain_mode {
@@ -1052,14 +1190,20 @@ pub fn deep_verify_and_backfill(
                     .collect();
                 shuffle_indices(
                     &mut order,
-                    cfg.seed.wrapping_add(99991).wrapping_add((ti as u64) * 7919),
+                    cfg.seed
+                        .wrapping_add(99991)
+                        .wrapping_add((ti as u64) * 7919),
                 );
                 order
             })
             .collect(),
     };
 
-    for order in backfill_orders {
+    eprintln!("  deep-verify replacing {replaced_count} items");
+    for mut order in backfill_orders {
+        if let Some(ps) = p_strict_unsol.as_deref().filter(|_| cfg.w_p_unsolved > 0.0) {
+            order.sort_by(|&a, &b| ps[b].total_cmp(&ps[a]));
+        }
         for idx in order {
             if kept.len() >= cfg.target_n {
                 break;
@@ -1069,11 +1213,20 @@ pub fn deep_verify_and_backfill(
                 continue;
             }
             if cfg.bucket_cap > 0
-                && (0..4).any(|b| bcounts[b].get(&buckets[idx][b]).copied().unwrap_or(0) >= cfg.bucket_cap)
+                && (0..4).any(|b| {
+                    bcounts[b].get(&buckets[idx][b]).copied().unwrap_or(0) >= cfg.bucket_cap
+                })
             {
                 continue;
             }
-            if !query_triple_clean(&engine, &reserve.prop_ids, &reserve.triples[idx].lits, deep_budget).1 {
+            if !query_triple_clean(
+                &engine,
+                &reserve.prop_ids,
+                &reserve.triples[idx].lits,
+                deep_budget,
+            )
+            .1
+            {
                 bad_indices.insert(idx);
                 continue;
             }
@@ -1085,7 +1238,7 @@ pub fn deep_verify_and_backfill(
         }
     }
 
-    // Re-shuffle final ordering deterministically so nested prefixes (100/500/1000/10k) are unbiased!
+    // Disperse replacement rows throughout the deterministic release order.
     shuffle_indices(&mut kept, cfg.seed.wrapping_add(314159));
 
     let mut metrics = compute_metrics(
@@ -1124,7 +1277,8 @@ pub fn deep_verify_and_backfill(
             }
         })
         .collect();
-    replaced_count
+    verify_portfolio(pool, reserve, dag, portfolio)?;
+    Ok(replaced_count)
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -1152,12 +1306,12 @@ pub fn run_sweep(
     reserve: &ScreenedReserve,
     dag: &ReachabilityDag,
     configs: &[(String, SelectConfig)],
-) -> Vec<SweepRow> {
+) -> Result<Vec<SweepRow>, String> {
     configs
         .par_iter()
         .map(|(label, cfg)| {
-            let sel = select_portfolio(pool, reserve, dag, cfg);
-            SweepRow {
+            let sel = select_portfolio(pool, reserve, dag, cfg)?;
+            Ok(SweepRow {
                 label: label.clone(),
                 antichain_mode: cfg.antichain_mode,
                 cov_threshold_pct: cfg.cov_threshold_pct,
@@ -1170,7 +1324,7 @@ pub fn run_sweep(
                 tiered_1miss: cfg.tiered_1miss,
                 seed: cfg.seed,
                 metrics: sel.metrics,
-            }
+            })
         })
         .collect()
 }
@@ -1256,6 +1410,7 @@ mod tests {
             sink_oriented: true,
         };
         let dag = ReachabilityDag {
+            reserve_digest: reserve.digest(),
             kb_fingerprint: "test".into(),
             zero_shadow: true,
             n_triples: n,
@@ -1276,6 +1431,45 @@ mod tests {
     }
 
     #[test]
+    fn mistakes_in_model_and_graph_inputs_are_rejected() {
+        let (pool, mut reserve, dag) = dummy_pool_reserve_dag(2, &[0, 1], &[]);
+        let cfg = SelectConfig {
+            min_p_unsolved: Some(0.25),
+            ..Default::default()
+        };
+        assert!(select_portfolio(&pool, &reserve, &dag, &cfg).is_err());
+        let cfg = SelectConfig {
+            require_closure_all: vec!["typo".into()],
+            ..Default::default()
+        };
+        assert!(select_portfolio(&pool, &reserve, &dag, &cfg).is_err());
+        reserve.triples.swap(0, 1);
+        assert!(select_portfolio(&pool, &reserve, &dag, &SelectConfig::default()).is_err());
+    }
+
+    #[test]
+    fn holdout_excludes_equivalent_literals_and_their_whole_component() {
+        let (mut pool, mut reserve, mut dag) = dummy_pool_reserve_dag(3, &[0, 0, 0], &[]);
+        // p0 and p1 are equivalent, so p0 & p2 and p1 & p2 have the same closure.
+        pool.zfc_clauses = vec![vec![1, 2], vec![0, 3]];
+        let mut sat = solver_from_clauses(6, &pool.zfc_clauses);
+        reserve.triples[0].lits = vec![2, 4];
+        reserve.triples[0].closure = exact_closure(&mut sat, 6, &[2, 4]).unwrap();
+        dag.reserve_digest = reserve.digest();
+        dag.comp_of = vec![0, 0, 1];
+        let hold = hold_out(&pool, &reserve, &dag, &[vec![0, 4]]).unwrap();
+        assert_eq!(hold, vec![0]);
+        let cfg = SelectConfig {
+            held_out_components: hold,
+            ..Default::default()
+        };
+        let (mask, n, _) = build_eligible_mask(&reserve, &dag, &cfg).unwrap();
+        assert_eq!(mask, vec![false, false, true]);
+        assert_eq!(n, 1);
+        assert!(hold_out(&pool, &reserve, &dag, &[vec![0, 3]]).is_err());
+    }
+
+    #[test]
     fn empty_narrow_near_never_collides_in_bucket_cap() {
         let one_miss = vec![0u32; 25];
         let (pool, reserve, dag) = dummy_pool_reserve_dag(25, &one_miss, &[]);
@@ -1285,7 +1479,7 @@ mod tests {
             bucket_cap: 10,
             ..Default::default()
         };
-        let sel = select_portfolio(&pool, &reserve, &dag, &cfg);
+        let sel = select_portfolio(&pool, &reserve, &dag, &cfg).unwrap();
         assert_eq!(sel.items.len(), 25);
         assert_eq!(sel.metrics.max_bucket, 1);
     }
@@ -1304,7 +1498,7 @@ mod tests {
             bucket_cap: 10,
             ..Default::default()
         };
-        let sel = select_portfolio(&pool, &reserve, &dag, &cfg);
+        let sel = select_portfolio(&pool, &reserve, &dag, &cfg).unwrap();
         let mut chosen: Vec<usize> = sel.items.iter().map(|it| it.reserve_index).collect();
         chosen.sort_unstable();
         assert_eq!(chosen, vec![0, 1, 4, 5]);
@@ -1315,10 +1509,11 @@ mod tests {
     #[test]
     fn exclude_closure_any_filters_derived_literals() {
         let one_miss = vec![0u32; 4];
-        let (pool, mut reserve, dag) = dummy_pool_reserve_dag(4, &one_miss, &[]);
+        let (pool, mut reserve, mut dag) = dummy_pool_reserve_dag(4, &one_miss, &[]);
         // Force literal 0 (p0) into closures of indices 1 and 3 only.
         reserve.triples[1].closure.set(0);
         reserve.triples[3].closure.set(0);
+        dag.reserve_digest = reserve.digest();
         let cfg = SelectConfig {
             target_n: 4,
             antichain_mode: AntichainMode::None,
@@ -1326,7 +1521,7 @@ mod tests {
             bucket_cap: 10,
             ..Default::default()
         };
-        let sel = select_portfolio(&pool, &reserve, &dag, &cfg);
+        let sel = select_portfolio(&pool, &reserve, &dag, &cfg).unwrap();
         let mut chosen: Vec<usize> = sel.items.iter().map(|it| it.reserve_index).collect();
         chosen.sort_unstable();
         assert_eq!(chosen, vec![0, 2]);
@@ -1353,6 +1548,7 @@ mod tests {
         reserve.triples[2].closure.set(4); // p2: easiest (p_unsol ~ 0.12) — filtered out by min_p=0.4
         reserve.triples[3].closure.set(0); // p0: medium-hard (0.5)
 
+        dag.reserve_digest = reserve.digest();
         let tmp_model = std::env::temp_dir().join(format!(
             "tbe_frontier_test_model_{}.json",
             std::process::id()
@@ -1381,7 +1577,7 @@ mod tests {
             seed: 7,
             ..Default::default()
         };
-        let sel = select_portfolio(&pool, &reserve, &dag, &cfg);
+        let sel = select_portfolio(&pool, &reserve, &dag, &cfg).unwrap();
         let _ = std::fs::remove_file(&tmp_model);
 
         let mut chosen: Vec<usize> = sel.items.iter().map(|it| it.reserve_index).collect();

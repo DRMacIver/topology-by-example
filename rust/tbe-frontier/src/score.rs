@@ -1,6 +1,6 @@
 //! Sparse L2 logistic-regression solve-probability scorer over exact ZFC-closure binary tags.
 //!
-//! Matches the exported JSON schema produced by the blinded Neon calibration study:
+//! JSON schema produced by tools/frontier_calibration.py:
 //!   - `numeric_features`: `["n:ar", "n:cs", "n:cp", "n:cn"]`
 //!   - `numeric_means` / `numeric_stds`: standardization parameters
 //!   - `strict_solve`: `{ intercept, weights }` with keys `r:+p`, `r:-p`, `c:+p`, `c:-p`, `n:*`
@@ -21,6 +21,8 @@ pub struct LinearHead {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SolveProbabilityModel {
+    #[serde(default)]
+    pub kb_fingerprint: Option<String>,
     #[serde(default)]
     pub numeric_features: Vec<String>,
     #[serde(default)]
@@ -86,7 +88,7 @@ fn compile_head(
     head: &LinearHead,
     prop_idx: &HashMap<&str, usize>,
     n_lits: usize,
-) -> CompiledHead {
+) -> Result<CompiledHead, String> {
     let mut raw_w = vec![0.0f64; n_lits];
     let mut cl_w = vec![0.0f64; n_lits];
     let mut w_ar = 0.0f64;
@@ -95,38 +97,30 @@ fn compile_head(
     let mut w_cn = 0.0f64;
 
     for (k, &w) in &head.weights {
-        if let Some(rest) = k.strip_prefix("r:") {
-            if let Some(name) = rest.strip_prefix('+') {
-                if let Some(&pi) = prop_idx.get(name) {
-                    raw_w[lit_code(pi, true) as usize] += w;
-                }
-            } else if let Some(name) = rest.strip_prefix('-') {
-                if let Some(&pi) = prop_idx.get(name) {
-                    raw_w[lit_code(pi, false) as usize] += w;
-                }
+        match k.as_str() {
+            "n:ar" => w_ar = w,
+            "n:cs" => w_cs = w,
+            "n:cp" => w_cp = w,
+            "n:cn" => w_cn = w,
+            _ => {
+                let (target, rest) = if let Some(t) = k.strip_prefix("r:") {
+                    (&mut raw_w, t)
+                } else if let Some(t) = k.strip_prefix("c:") {
+                    (&mut cl_w, t)
+                } else {
+                    return Err(format!("unknown model feature {k}"));
+                };
+                let name = rest
+                    .strip_prefix(['+', '-'])
+                    .ok_or_else(|| format!("unsigned feature {k}"))?;
+                let &pi = prop_idx
+                    .get(name)
+                    .ok_or_else(|| format!("unknown model property {name}"))?;
+                target[lit_code(pi, rest.starts_with('+')) as usize] = w;
             }
-        } else if let Some(rest) = k.strip_prefix("c:") {
-            if let Some(name) = rest.strip_prefix('+') {
-                if let Some(&pi) = prop_idx.get(name) {
-                    cl_w[lit_code(pi, true) as usize] += w;
-                }
-            } else if let Some(name) = rest.strip_prefix('-') {
-                if let Some(&pi) = prop_idx.get(name) {
-                    cl_w[lit_code(pi, false) as usize] += w;
-                }
-            }
-        } else if k == "n:ar" {
-            w_ar += w;
-        } else if k == "n:cs" {
-            w_cs += w;
-        } else if k == "n:cp" {
-            w_cp += w;
-        } else if k == "n:cn" {
-            w_cn += w;
         }
     }
-
-    CompiledHead {
+    Ok(CompiledHead {
         intercept: head.intercept,
         raw_w,
         cl_w,
@@ -134,19 +128,39 @@ fn compile_head(
         w_cs,
         w_cp,
         w_cn,
-    }
+    })
 }
 
 impl CompiledScorer {
-    pub fn from_json_file(path: &Path, prop_ids: &[String]) -> Result<Self, String> {
+    pub fn from_json_file(
+        path: &Path,
+        prop_ids: &[String],
+        fingerprint: &str,
+    ) -> Result<Self, String> {
         let text = fs::read_to_string(path)
             .map_err(|e| format!("failed to read model json {}: {e}", path.display()))?;
         let model: SolveProbabilityModel = serde_json::from_str(&text)
             .map_err(|e| format!("failed to parse model json {}: {e}", path.display()))?;
-        Ok(Self::compile(&model, prop_ids))
+        if model
+            .kb_fingerprint
+            .as_deref()
+            .is_some_and(|fp| fp != fingerprint)
+        {
+            return Err("model was trained on a different knowledge base".into());
+        }
+        Self::compile(&model, prop_ids)
     }
 
-    pub fn compile(model: &SolveProbabilityModel, prop_ids: &[String]) -> Self {
+    pub fn compile(model: &SolveProbabilityModel, prop_ids: &[String]) -> Result<Self, String> {
+        if model.numeric_features.len() != model.numeric_means.len()
+            || model.numeric_features.len() != model.numeric_stds.len()
+            || model
+                .numeric_stds
+                .iter()
+                .any(|&s| !s.is_finite() || s <= 0.0)
+        {
+            return Err("invalid numeric standardization in model".into());
+        }
         let prop_idx: HashMap<&str, usize> = prop_ids
             .iter()
             .enumerate()
@@ -164,9 +178,11 @@ impl CompiledScorer {
         let mut std_cn = 1.0;
 
         for (i, name) in model.numeric_features.iter().enumerate() {
-            let m = model.numeric_means.get(i).copied().unwrap_or(0.0);
-            let s = model.numeric_stds.get(i).copied().unwrap_or(1.0);
-            let s = if s.abs() < 1e-12 { 1.0 } else { s };
+            if model.numeric_features[..i].contains(name) {
+                return Err(format!("duplicate numeric feature {name}"));
+            }
+            let m = model.numeric_means[i];
+            let s = model.numeric_stds[i];
             match name.as_str() {
                 "n:ar" => {
                     mean_ar = m;
@@ -184,17 +200,18 @@ impl CompiledScorer {
                     mean_cn = m;
                     std_cn = s;
                 }
-                _ => {}
+                _ => return Err(format!("unknown numeric feature {name}")),
             }
         }
 
-        let strict = compile_head(&model.strict_solve, &prop_idx, n_lits);
+        let strict = compile_head(&model.strict_solve, &prop_idx, n_lits)?;
         let verified = model
             .verified_solve
             .as_ref()
-            .map(|h| compile_head(h, &prop_idx, n_lits));
+            .map(|h| compile_head(h, &prop_idx, n_lits))
+            .transpose()?;
 
-        Self {
+        Ok(Self {
             mean_ar,
             std_ar,
             mean_cs,
@@ -205,24 +222,24 @@ impl CompiledScorer {
             std_cn,
             strict,
             verified,
-        }
+        })
     }
 
     #[inline]
-    fn eval_head(&self, head: &CompiledHead, t: &ScreenedTriple) -> f64 {
+    fn eval_head(&self, head: &CompiledHead, lits: &[u16], closure: &LitBits) -> f64 {
         let mut z = head.intercept;
-        for &lc in &t.lits {
+        for &lc in lits {
             if let Some(&w) = head.raw_w.get(lc as usize) {
                 z += w;
             }
         }
-        for lit in t.closure.iter_ones() {
+        for lit in closure.iter_ones() {
             if let Some(&w) = head.cl_w.get(lit) {
                 z += w;
             }
         }
-        let ar = t.lits.len() as f64;
-        let (cp_u, cn_u) = count_pos_neg(&t.closure);
+        let ar = lits.len() as f64;
+        let (cp_u, cn_u) = count_pos_neg(closure);
         let cp = cp_u as f64;
         let cn = cn_u as f64;
         let cs = cp + cn;
@@ -235,7 +252,12 @@ impl CompiledScorer {
 
     #[inline]
     pub fn p_strict_solve(&self, t: &ScreenedTriple) -> f64 {
-        self.eval_head(&self.strict, t)
+        self.eval_head(&self.strict, &t.lits, &t.closure)
+    }
+
+    /// Rank a mined gap before running the operator and query screens.
+    pub fn p_unsolved(&self, lits: &[u16], closure: &LitBits) -> f64 {
+        1.0 - self.eval_head(&self.strict, lits, closure)
     }
 
     #[inline]
@@ -245,7 +267,9 @@ impl CompiledScorer {
 
     #[inline]
     pub fn p_ver_unres(&self, t: &ScreenedTriple) -> Option<f64> {
-        self.verified.as_ref().map(|h| 1.0 - self.eval_head(h, t))
+        self.verified
+            .as_ref()
+            .map(|h| 1.0 - self.eval_head(h, &t.lits, &t.closure))
     }
 
     pub fn score_all(&self, triples: &[ScreenedTriple]) -> (Vec<f64>, Option<Vec<f64>>) {
@@ -279,7 +303,8 @@ mod tests {
         weights.insert("n:cs".to_string(), 0.2);
         weights.insert("n:cp".to_string(), -0.1);
         weights.insert("n:cn".to_string(), 0.3);
-        let model = SolveProbabilityModel {
+        let mut model = SolveProbabilityModel {
+            kb_fingerprint: None,
             numeric_features: vec![
                 "n:ar".to_string(),
                 "n:cs".to_string(),
@@ -294,7 +319,10 @@ mod tests {
             },
             verified_solve: None,
         };
-        let scorer = CompiledScorer::compile(&model, &prop_ids);
+        let scorer = CompiledScorer::compile(&model, &prop_ids).unwrap();
+        assert!(CompiledScorer::compile(&model, &prop_ids[..2]).is_err());
+        model.numeric_stds.pop();
+        assert!(CompiledScorer::compile(&model, &prop_ids).is_err());
         let mut closure = LitBits::new(6);
         closure.set(lit_code(0, true) as usize); // +a
         closure.set(lit_code(1, false) as usize); // -b

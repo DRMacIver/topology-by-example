@@ -147,6 +147,16 @@ pub struct ScreenedReserve {
     pub theorem_opportunities: Vec<TheoremOpportunity>,
 }
 
+impl ScreenedReserve {
+    /// The graph uses positional indices. Two reserves from the same KB can
+    /// have the same length and still have entirely different edges.
+    pub fn digest(&self) -> [u8; 32] {
+        let mut hash = blake3::Hasher::new();
+        bincode::serialize_into(&mut hash, &self.triples).expect("hashing an in-memory reserve");
+        *hash.finalize().as_bytes()
+    }
+}
+
 pub fn format_lit(prop_ids: &[String], lit: u16) -> String {
     let p = &prop_ids[(lit >> 1) as usize];
     if (lit & 1) == 0 {
@@ -314,10 +324,14 @@ pub fn screen_triples(
                     .copied()
                     .filter(|&l| prof.bits.has(l as usize))
                     .collect();
-                if reps1.len() < per_side_cap && sigs1.insert((proj.clone(), prof.cond_bits & op.cond_masks[1])) {
+                if reps1.len() < per_side_cap
+                    && sigs1.insert((proj.clone(), prof.cond_bits & op.cond_masks[1]))
+                {
                     reps1.push(pi);
                 }
-                if reps2.len() < per_side_cap && sigs2.insert((proj, prof.cond_bits & op.cond_masks[2])) {
+                if reps2.len() < per_side_cap
+                    && sigs2.insert((proj, prof.cond_bits & op.cond_masks[2]))
+                {
                     reps2.push(pi);
                 }
                 if reps1.len() >= per_side_cap && reps2.len() >= per_side_cap {
@@ -568,12 +582,14 @@ pub fn screen_triples(
                         OpProgram::BinarySelf(_) => {
                             OperatorBank::check_image_sat_with_solver(sat, n_props, cl, Some(cl))
                         }
-                        OpProgram::BinaryRightFixed(_, bi) => OperatorBank::check_image_sat_with_solver(
-                            sat,
-                            n_props,
-                            cl,
-                            Some(&pool.profiles[bi].bits),
-                        ),
+                        OpProgram::BinaryRightFixed(_, bi) => {
+                            OperatorBank::check_image_sat_with_solver(
+                                sat,
+                                n_props,
+                                cl,
+                                Some(&pool.profiles[bi].bits),
+                            )
+                        }
                         OpProgram::BinaryLeftFixed(_, bi) => {
                             // Note: arg1 is fixed base, arg2 is x -> report full core if UNSAT.
                             let mut assump = Vec::new();
@@ -581,7 +597,8 @@ pub fn screen_triples(
                                 assump.push(Lit::from_signed((lc >> 1) + n_props, (lc & 1) == 0));
                             }
                             for lc in cl.iter_ones() {
-                                assump.push(Lit::from_signed((lc >> 1) + 2 * n_props, (lc & 1) == 0));
+                                assump
+                                    .push(Lit::from_signed((lc >> 1) + 2 * n_props, (lc & 1) == 0));
                             }
                             match sat.solve(&assump) {
                                 SolveResult::Sat => Ok(()),
@@ -589,7 +606,12 @@ pub fn screen_triples(
                                     let mut clits: Vec<u16> = core
                                         .into_iter()
                                         .filter(|l| l.var() >= 2 * n_props && l.var() < 3 * n_props)
-                                        .map(|l| crate::bitset::lit_code(l.var() - 2 * n_props, l.is_pos()))
+                                        .map(|l| {
+                                            crate::bitset::lit_code(
+                                                l.var() - 2 * n_props,
+                                                l.is_pos(),
+                                            )
+                                        })
                                         .collect();
                                     clits.sort_unstable();
                                     clits.dedup();
@@ -791,12 +813,17 @@ pub fn screen_triples(
 
     let mut theorem_opportunities: Vec<TheoremOpportunity> = opp_map
         .into_iter()
-        .map(|((op_id, core), (count, sample_triples))| TheoremOpportunity {
-            op_id,
-            core_lits: core.into_iter().map(|l| format_lit(&pool.prop_ids, l)).collect(),
-            count,
-            sample_triples,
-        })
+        .map(
+            |((op_id, core), (count, sample_triples))| TheoremOpportunity {
+                op_id,
+                core_lits: core
+                    .into_iter()
+                    .map(|l| format_lit(&pool.prop_ids, l))
+                    .collect(),
+                count,
+                sample_triples,
+            },
+        )
         .collect();
     theorem_opportunities.sort_by(|a, b| b.count.cmp(&a.count).then_with(|| a.op_id.cmp(&b.op_id)));
     summary.distinct_theorem_opportunities = theorem_opportunities.len();
@@ -804,7 +831,7 @@ pub fn screen_triples(
 
     ScreenedReserve {
         kb_fingerprint: pool.kb_fingerprint.clone(),
-        zero_shadow: pool.zero_shadow,
+        zero_shadow: pool.zero_shadow && mined.zero_shadow && pool.kb_fingerprint == kb.fingerprint,
         prop_ids: pool.prop_ids.clone(),
         summary,
         triples,
@@ -887,19 +914,24 @@ pub fn merge_reserves(reserves: &[ScreenedReserve]) -> Result<ScreenedReserve, S
     }
 
     summary.op_contradictions = triples.iter().filter(|t| t.op_contradiction).count();
-    summary.zero_compat_named = triples.iter().filter(|t| t.max_compat_named_cov < 0).count();
+    summary.zero_compat_named = triples
+        .iter()
+        .filter(|t| t.max_compat_named_cov < 0)
+        .count();
     summary.zero_compat_any = triples.iter().filter(|t| t.max_compat_cov < 0).count();
     summary.one_miss_named_zero = triples.iter().filter(|t| t.compat_named_1miss == 0).count();
     summary.surviving_triples = triples.len();
 
     let mut theorem_opportunities: Vec<TheoremOpportunity> = opps
         .into_iter()
-        .map(|((op_id, core_lits), (count, sample_triples))| TheoremOpportunity {
-            op_id,
-            core_lits,
-            count,
-            sample_triples,
-        })
+        .map(
+            |((op_id, core_lits), (count, sample_triples))| TheoremOpportunity {
+                op_id,
+                core_lits,
+                count,
+                sample_triples,
+            },
+        )
         .collect();
     theorem_opportunities.sort_by(|a, b| {
         b.count
@@ -1014,8 +1046,16 @@ mod tests {
                     conditions: vec![],
                     clauses: vec![TransferClause {
                         literals: vec![
-                            TransferLit { role: "arg1".into(), property: "a".into(), positive: false },
-                            TransferLit { role: "result".into(), property: "c".into(), positive: true },
+                            TransferLit {
+                                role: "arg1".into(),
+                                property: "a".into(),
+                                positive: false,
+                            },
+                            TransferLit {
+                                role: "result".into(),
+                                property: "c".into(),
+                                positive: true,
+                            },
                         ],
                         conditions: vec![],
                         lean: None,
@@ -1037,8 +1077,16 @@ mod tests {
                     conditions: vec![],
                     clauses: vec![TransferClause {
                         literals: vec![
-                            TransferLit { role: "arg1".into(), property: "b".into(), positive: false },
-                            TransferLit { role: "result".into(), property: "d".into(), positive: true },
+                            TransferLit {
+                                role: "arg1".into(),
+                                property: "b".into(),
+                                positive: false,
+                            },
+                            TransferLit {
+                                role: "result".into(),
+                                property: "d".into(),
+                                positive: true,
+                            },
                         ],
                         conditions: vec![],
                         lean: None,
@@ -1065,19 +1113,26 @@ mod tests {
         };
         let pool = build_pool(&kb, None, None, false).unwrap();
         let mut by_arity = std::collections::BTreeMap::new();
-        by_arity.insert(3, crate::mine::ArityStats {
-            raw_minimal: 1,
-            passed_zero_compat: 1,
-            sat: 1,
-            after_excl: 1,
-        });
+        by_arity.insert(
+            3,
+            crate::mine::ArityStats {
+                raw_minimal: 1,
+                passed_zero_compat: 1,
+                sat: 1,
+                after_excl: 1,
+            },
+        );
         let mined = MinedGaps {
             kb_fingerprint: pool.kb_fingerprint.clone(),
             zero_shadow: true,
             n_props: 4,
             n_profiles: pool.profiles.len(),
             by_arity,
-            queries: vec![vec![lit_code(0, true), lit_code(1, true), lit_code(2, true)]],
+            queries: vec![vec![
+                lit_code(0, true),
+                lit_code(1, true),
+                lit_code(2, true),
+            ]],
         };
         let cfg = ScreenConfig {
             run_operator_sweep: false,
@@ -1113,7 +1168,10 @@ mod tests {
             zero_shadow: true,
             prop_ids: vec!["a".into(), "b".into()],
             summary: ScreenSummary::default(),
-            triples: vec![mk_triple(vec![2, 0], false, -1), mk_triple(vec![0, 1], false, 5)],
+            triples: vec![
+                mk_triple(vec![2, 0], false, -1),
+                mk_triple(vec![0, 1], false, 5),
+            ],
             theorem_opportunities: vec![TheoremOpportunity {
                 op_id: "op".into(),
                 core_lits: vec!["a".into()],
@@ -1126,7 +1184,10 @@ mod tests {
             zero_shadow: true,
             prop_ids: vec!["a".into(), "b".into()],
             summary: ScreenSummary::default(),
-            triples: vec![mk_triple(vec![0, 2], true, -1), mk_triple(vec![2, 3], false, -1)],
+            triples: vec![
+                mk_triple(vec![0, 2], true, -1),
+                mk_triple(vec![2, 3], false, -1),
+            ],
             theorem_opportunities: vec![TheoremOpportunity {
                 op_id: "op".into(),
                 core_lits: vec!["a".into()],
@@ -1141,7 +1202,10 @@ mod tests {
         assert_eq!(merged.summary.one_miss_named_zero, 3);
         assert_eq!(merged.theorem_opportunities.len(), 1);
         assert_eq!(merged.theorem_opportunities[0].count, 5);
-        assert_eq!(merged.theorem_opportunities[0].sample_triples, vec!["t1", "t2"]);
+        assert_eq!(
+            merged.theorem_opportunities[0].sample_triples,
+            vec!["t1", "t2"]
+        );
         let mut r_bad = merged.clone();
         r_bad.zero_shadow = false;
         assert!(merge_reserves(&[merged, r_bad]).is_err());

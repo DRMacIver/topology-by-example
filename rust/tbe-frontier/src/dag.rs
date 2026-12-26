@@ -25,6 +25,7 @@ pub struct AntichainCertificate {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ReachabilityDag {
     pub kb_fingerprint: String,
+    pub reserve_digest: [u8; 32],
     pub zero_shadow: bool,
     pub n_triples: usize,
     pub n_sccs: usize,
@@ -252,40 +253,10 @@ pub fn maximum_antichain_induced(
         }
     }
 
-    // Maximum independent set in bipartite graph = (vis_l) U (R \ vis_r).
-    // By Dilworth on a transitive strict DAG, Z = vis_l \ vis_r is a maximum antichain of size m - |M|.
-    // Wait: double-check exact orientation! For a strict transitive DAG edge u -> v:
-    // If u in vis_l and v in R \ vis_r, impossible because u -> v puts v in vis_r.
-    // If u, v in vis_l \ vis_r and u -> v, then u in vis_l forces v in vis_r, contradiction!
-    // Hence vis_l \ vis_r is an antichain. What is its size?
-    // Every matched pair (u, v) has either (u in vis_l <=> v in vis_r), because unmatched L starts vis_l,
-    // reaching R marks vis_r, and matching edges go R -> L only. So |vis_l| = |unmatched_L| + |vis_r|.
-    // Wait: is vis_r subset of vis_l? NO, vis_l and vis_r are indices in L and R (same vertex universe V)!
-    // By König's theorem, min vertex cover C = (L \ vis_l) U vis_r has size |M|.
-    // So |L \ vis_l| + |vis_r| = |M|, hence |vis_l| - |vis_r| = m - |M|!
-    // For a transitive poset, wait: if v in vis_r, could v NOT be in vis_l?
-    // If v in vis_r and v not in vis_l, then since C covers all edges, for any w in vis_l and v in vis_r,
-    // we need |vis_l \ vis_r| = m - |M|. Let's check: does vis_r ⊆ vis_l hold on a transitive DAG?
-    // Not automatically for one-sided König! The standard Dilworth proof takes:
-    // A = {x in V : x in vis_l AND x not in vis_r} (Wait: in the bipartite split graph,
-    // matching edges correspond to vertex-disjoint chains covering V; a chain cover has size m - |M|).
-    // Actually on a transitive DAG, König gives a min vertex cover (L\vis_l) U vis_r of size |M|.
-    // Let's verify using the exact fixpoint of width.py:
-    //   L = (pair < 0)
-    //   R = b @ L (here b = adj.T, i.e. predecessors of L, OR adj for successors)
-    //   L = (pair < 0) | R[pair]
-    //   keep = L & ~R
-    // Here in width.py, `pair[v] = u` is `maximum_bipartite_matching(a, perm_type='column')`,
-    // meaning `u -> v` is matched, `pair[v] = u`, and `R = {x in L : exists y in L, x -> y}` (in adj.T).
-    // In our code, `match_l[u] = v` matches `u -> v`. Every element in `vis_l` can reach `vis_r` via edges,
-    // AND wait: in `keep = vis_l & ~vis_r`, if `x in vis_l` and `x in vis_r`, then in a transitive DAG
-    // `x` is unmatched? No, every unmatched `u` starts in `vis_l`; if `x` is reached via `u -> x` and
-    // `x` is unmatched in R, wait — if `u -> x` and `x` were unmatched in R, we'd have an augmenting path!
-    // So every `x in vis_r` is matched in R (`match_r[x] != -1`). Wait: does `keep = vis_l & ~vis_r` always
-    // have size `m - |M|`? By Dilworth's proof (Fulkerson 1956), the set of elements whose L-copy is NOT in C
-    // AND whose R-copy is NOT in C is `V \ ((L \ vis_l) U vis_r) = vis_l \ vis_r`, and since |C| = |M|,
-    // `|vis_l \ vis_r| >= |V| - |C| = m - |M|` always! And since it's an antichain, it cannot exceed
-    // the chain cover size `m - |M|`, so `|vis_l \ vis_r| == m - |M|` ALWAYS holds!
+    // König's minimum vertex cover consists of the unvisited left copies
+    // and visited right copies. Removing every element with either copy
+    // covered leaves an antichain of at least m - |matching| elements.
+    // The matching covers the poset by that many chains, giving equality.
     let mut antichain = Vec::new();
     for u in 0..m {
         if vis_l[u] && !vis_r[u] {
@@ -316,6 +287,13 @@ pub fn verify_antichain_certificate(
     let m = cert.components.len();
     if cert.next_index.len() != m {
         return Err("next_index length mismatch".to_string());
+    }
+    if cert
+        .components
+        .iter()
+        .any(|&u| u as usize + 1 >= indptr.len())
+    {
+        return Err("component outside graph".into());
     }
     // Check eligible sorted unique.
     for w in cert.components.windows(2) {
@@ -676,7 +654,9 @@ pub fn build_dag(
     let (old_to_new, down_indptr, down_indices, up_indptr, up_indices) =
         compute_reachability(n_sccs, &scc_edges);
 
-    let comp_of: Vec<u32> = (0..n).map(|i| old_to_new[rep_comp[rep_of[i]] as usize]).collect();
+    let comp_of: Vec<u32> = (0..n)
+        .map(|i| old_to_new[rep_comp[rep_of[i]] as usize])
+        .collect();
     let mut scc_sizes = vec![0usize; n_sccs];
     let mut scc_ok = vec![false; n_sccs];
     for i in 0..n {
@@ -693,11 +673,17 @@ pub fn build_dag(
 
     let full_sink_cert = maximum_antichain_induced(&eligible, &down_indptr, &down_indices, true);
     let full_source_cert = maximum_antichain_induced(&eligible, &up_indptr, &up_indices, false);
-    assert_eq!(full_sink_cert.antichain.len(), full_source_cert.antichain.len());
+    assert_eq!(
+        full_sink_cert.antichain.len(),
+        full_source_cert.antichain.len()
+    );
 
     ReachabilityDag {
         kb_fingerprint: pool.kb_fingerprint.clone(),
-        zero_shadow: pool.zero_shadow,
+        reserve_digest: reserve.digest(),
+        zero_shadow: pool.zero_shadow
+            && reserve.zero_shadow
+            && pool.kb_fingerprint == kb.fingerprint,
         n_triples: n,
         n_sccs,
         max_scc_size,
