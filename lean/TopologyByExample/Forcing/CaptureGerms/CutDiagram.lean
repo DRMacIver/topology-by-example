@@ -44,7 +44,8 @@ def diagram : GermDiagram J.augmented (apply Y j) (Proper o j) where
   poset i := (J.stage _ i.property.2).augmented
   pool i := apply Y i.val
   mem i := L.alphabet (J.stage _ i.property.2)
-  sub i := L.shrink _ _ i.property.1 (J.ord.isTransitive _ i.property.2) hj
+  sub i := L.shrink (J.stage _ i.property.2) J i.property.1
+    (J.ord.isTransitive _ i.property.2) hj
   upper i := L.hom (J.stage _ i.property.2) J i.property.1
     (J.ord.isTransitive _ i.property.2) hj
   route {i k} h := L.hom (J.stage _ i.property.2) (J.stage _ k.property.2) i.property.1 h

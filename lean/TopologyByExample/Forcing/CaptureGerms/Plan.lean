@@ -39,7 +39,7 @@ structure LabelPlan (K : C.Iter f δ) (o Y E : ZFSet.{u}) where
   /-- The ground sequence of alphabets. -/
   alphabets : Y ∈ M.carrier
   /-- All labels of a later alphabet are available earlier. -/
-  shrink : ∀ i j, o ⊆ i → i ⊆ j → j ⊆ δ → apply Y j ⊆ apply Y i
+  shrink : ∀ {i j}, C.Iter f i → C.Iter f j → o ⊆ i → i ⊆ j → j ⊆ δ → apply Y j ⊆ apply Y i
   /-- The ground sequence of one-step tables. -/
   tables : E ∈ M.carrier
   /-- Conditions can be mixed at each coordinate. -/

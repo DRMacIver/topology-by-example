@@ -48,7 +48,7 @@ theorem terminal (ho : o ⊆ i) (h : i ⊆ j) (hj : j ⊆ δ) (ha : a.Realizes A
   obtain ⟨y, hy⟩ := he.exists
   have ht : t ∈ apply Y j := hy ▸ a.mem y
   obtain ⟨p, hp, hpt⟩ := (L.eventually_constant ho h hj ha x ht).mp he
-  exact L.add h hj ha x hp (L.shrink _ _ ho h hj ht)
+  exact L.add h hj ha x hp (L.shrink I J ho h hj ht)
     (.inl ⟨ht, (Filling.pair_mem_pairSep.mp hpt).2.2⟩)
 
 /-- Every one-step label occurs in the generated graph. -/
