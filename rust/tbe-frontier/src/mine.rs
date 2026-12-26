@@ -858,6 +858,42 @@ pub fn mine_combined(
     }
 }
 
+/// Count unsigned properties and pairs at both selection stages. A change
+/// of sign should not let a frequent mining anchor bypass the limit.
+#[derive(Default)]
+pub(crate) struct PropertyCounts {
+    pub(crate) properties: FxHashMap<u16, usize>,
+    pub(crate) pairs: FxHashMap<(u16, u16), usize>,
+}
+
+fn property_pairs(lits: &[u16]) -> impl Iterator<Item = (u16, u16)> + '_ {
+    // Mined queries are in increasing property order.
+    lits.iter()
+        .enumerate()
+        .flat_map(|(i, &a)| lits[i + 1..].iter().map(move |&b| (a / 2, b / 2)))
+}
+
+impl PropertyCounts {
+    pub(crate) fn fits(&self, lits: &[u16], property_cap: usize, pair_cap: usize) -> bool {
+        (property_cap == 0
+            || lits
+                .iter()
+                .all(|&l| self.properties.get(&(l / 2)).copied().unwrap_or(0) < property_cap))
+            && (pair_cap == 0
+                || property_pairs(lits)
+                    .all(|p| self.pairs.get(&p).copied().unwrap_or(0) < pair_cap))
+    }
+
+    pub(crate) fn add(&mut self, lits: &[u16]) {
+        for &l in lits {
+            *self.properties.entry(l / 2).or_default() += 1;
+        }
+        for pair in property_pairs(lits) {
+            *self.pairs.entry(pair).or_default() += 1;
+        }
+    }
+}
+
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ClosureFilter {
     /// Every listed literal must lie in the query's exact ZFC closure.
@@ -868,6 +904,11 @@ pub struct ClosureFilter {
     pub exclude_closure_any: Vec<u16>,
     /// Collapse ZFC-equivalent queries with identical exact closure to one canonical representative.
     pub dedup_closures: bool,
+    /// Limits applied before the expensive search. Zero disables a limit.
+    #[serde(default)]
+    pub property_cap: usize,
+    #[serde(default)]
+    pub pair_cap: usize,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -999,9 +1040,22 @@ pub fn filter_mined(
     });
     kept.dedup_by(|a, b| a.1 == b.1);
     let mut seen = FxHashSet::default();
+    let mut counts = PropertyCounts::default();
     let mut queries: Vec<_> = kept
         .into_iter()
-        .filter_map(|(_, q, cl)| (!filter.dedup_closures || seen.insert(cl.words)).then_some(q))
+        .filter_map(|(_, q, cl)| {
+            // A lower-ranked representative of the same closure can still
+            // fit when this one exceeds a cap. Only mark accepted closures.
+            if !counts.fits(&q, filter.property_cap, filter.pair_cap)
+                || (filter.dedup_closures && !seen.insert(cl.words))
+            {
+                return None;
+            }
+            if filter.property_cap != 0 || filter.pair_cap != 0 {
+                counts.add(&q);
+            }
+            Some(q)
+        })
         .take(ranking.map_or(usize::MAX, |(_, limit)| limit))
         .collect();
     queries.sort_unstable();
@@ -1442,6 +1496,7 @@ mod tests {
             require_closure_any: vec![lit_code(1, true)],
             exclude_closure_any: vec![lit_code(5, true)],
             dedup_closures: true,
+            ..Default::default()
         };
         let (stats, out) = filter_mined(&pool, &mined, &filter, None);
         assert_eq!(stats.input, 4);
@@ -1462,5 +1517,31 @@ mod tests {
             limited.queries,
             vec![mined.queries[0].clone(), mined.queries[2].clone()]
         );
+
+        // A different query takes the p1 slot. The equivalent, shorter
+        // representative without p1 is still eligible for the second slot.
+        let unrelated = vec![lit_code(1, true), lit_code(5, true)];
+        let batch = MinedGaps {
+            queries: vec![
+                unrelated.clone(),
+                mined.queries[1].clone(),
+                mined.queries[2].clone(),
+            ],
+            ..mined.clone()
+        };
+        let caps = ClosureFilter {
+            property_cap: 1,
+            dedup_closures: true,
+            ..Default::default()
+        };
+        let (_, out) = filter_mined(&pool, &batch, &caps, Some((&scorer, 2)));
+        assert_eq!(out.queries, vec![mined.queries[1].clone(), unrelated]);
+
+        let caps = ClosureFilter {
+            pair_cap: 1,
+            ..Default::default()
+        };
+        let (_, filtered) = filter_mined(&pool, &mined, &caps, Some((&scorer, 4)));
+        assert_eq!(filtered.queries, limited.queries);
     }
 }

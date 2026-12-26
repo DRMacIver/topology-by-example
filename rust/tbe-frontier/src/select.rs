@@ -3,6 +3,7 @@
 
 use crate::bitset::ProfileColumns;
 use crate::dag::{antichain_for_mask, ReachabilityDag};
+use crate::mine::PropertyCounts;
 use crate::pool::{exact_closure, solver_from_clauses, BuiltPool};
 use crate::score::CompiledScorer;
 use crate::screen::{query_triple_clean, ScreenedReserve, ScreenedTriple};
@@ -206,15 +207,7 @@ pub fn hold_out(
 #[derive(Default)]
 struct Occupancy {
     bands: [FxHashMap<u32, usize>; 4],
-    properties: FxHashMap<u16, usize>,
-    pairs: FxHashMap<(u16, u16), usize>,
-}
-
-fn property_pairs(lits: &[u16]) -> impl Iterator<Item = (u16, u16)> + '_ {
-    // Mined queries are in increasing property order.
-    lits.iter()
-        .enumerate()
-        .flat_map(|(i, &a)| lits[i + 1..].iter().map(move |&b| (a / 2, b / 2)))
+    anchors: PropertyCounts,
 }
 
 impl Occupancy {
@@ -225,25 +218,14 @@ impl Occupancy {
                 .iter()
                 .zip(buckets)
                 .all(|(counts, b)| counts.get(b).copied().unwrap_or(0) < cfg.bucket_cap))
-            && (cfg.property_cap == 0
-                || t.lits.iter().all(|&l| {
-                    self.properties.get(&(l / 2)).copied().unwrap_or(0) < cfg.property_cap
-                }))
-            && (cfg.pair_cap == 0
-                || property_pairs(&t.lits)
-                    .all(|p| self.pairs.get(&p).copied().unwrap_or(0) < cfg.pair_cap))
+            && self.anchors.fits(&t.lits, cfg.property_cap, cfg.pair_cap)
     }
 
     fn add(&mut self, t: &ScreenedTriple, buckets: &[u32; 4]) {
         for (counts, &b) in self.bands.iter_mut().zip(buckets) {
             *counts.entry(b).or_default() += 1;
         }
-        for &l in &t.lits {
-            *self.properties.entry(l / 2).or_default() += 1;
-        }
-        for pair in property_pairs(&t.lits) {
-            *self.pairs.entry(pair).or_default() += 1;
-        }
+        self.anchors.add(&t.lits);
     }
 }
 
@@ -572,7 +554,7 @@ pub fn compute_metrics(
             ge98 += 1;
         }
     }
-    let prop_coverage = counts.properties.len();
+    let prop_coverage = counts.anchors.properties.len();
     let max_bucket = counts
         .bands
         .iter()
@@ -580,8 +562,14 @@ pub fn compute_metrics(
         .copied()
         .max()
         .unwrap_or(0);
-    let max_prop_freq = counts.properties.values().copied().max().unwrap_or(0);
-    let max_pair_freq = counts.pairs.values().copied().max().unwrap_or(0);
+    let max_prop_freq = counts
+        .anchors
+        .properties
+        .values()
+        .copied()
+        .max()
+        .unwrap_or(0);
+    let max_pair_freq = counts.anchors.pairs.values().copied().max().unwrap_or(0);
 
     // Sample up to 25,000 random pairs for near-witness Jaccard distribution.
     let mut jacc = Vec::new();

@@ -27,6 +27,12 @@ fn get_arg(args: &[String], flag: &str) -> Option<String> {
     args.windows(2).find(|w| w[0] == flag).map(|w| w[1].clone())
 }
 
+fn cap(args: &[String], flag: &str) -> Result<usize, String> {
+    get_arg(args, flag).map_or(Ok(0), |value| {
+        value.parse().map_err(|_| format!("invalid {flag}"))
+    })
+}
+
 fn has_flag(args: &[String], flag: &str) -> bool {
     args.iter().any(|a| a == flag)
 }
@@ -303,6 +309,8 @@ fn run() -> Result<(), String> {
                 require_closure_any: parse_list("--require-closure-any")?,
                 exclude_closure_any: parse_list("--exclude-closure-any")?,
                 dedup_closures: has_flag(rest, "--dedup-closures"),
+                property_cap: cap(rest, "--property-cap")?,
+                pair_cap: cap(rest, "--pair-cap")?,
             };
             let t0 = std::time::Instant::now();
             let (stats, out) = filter_mined(&pool, &mined, &filter, ranking);
@@ -576,12 +584,8 @@ fn run() -> Result<(), String> {
             if let Some(value) = get_arg(rest, "--bucket-cap") {
                 cfg.bucket_cap = value.parse().map_err(|_| "invalid --bucket-cap")?;
             }
-            if let Some(value) = get_arg(rest, "--property-cap") {
-                cfg.property_cap = value.parse().map_err(|_| "invalid --property-cap")?;
-            }
-            if let Some(value) = get_arg(rest, "--pair-cap") {
-                cfg.pair_cap = value.parse().map_err(|_| "invalid --pair-cap")?;
-            }
+            cfg.property_cap = cap(rest, "--property-cap")?;
+            cfg.pair_cap = cap(rest, "--pair-cap")?;
             if let Some(value) = get_arg(rest, "--tournament-k") {
                 cfg.tournament_k = value.parse().map_err(|_| "invalid --tournament-k")?;
             }

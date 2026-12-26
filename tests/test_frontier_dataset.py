@@ -290,7 +290,9 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     limited = tmp_path / "limited.bin"
     rank = ["filter-mined", "--pool", pool_p, "--mined", remine, "--model-json", model,
             "--limit", "1", "--dedup-closures"]
-    run(*rank, "--out", limited)
+    for option in ("--property-cap", "--pair-cap"):
+        assert f"invalid {option}" in run(*rank, option, "-1", "--out", limited, fail=True)
+    run(*rank, "--property-cap", "1", "--pair-cap", "1", "--out", limited)
     holdout = tmp_path / "holdout.json"
     run("sample-mined", "--mined", limited, "--per-file", "1", "--out", sample,
         "--queries-out", holdout)
