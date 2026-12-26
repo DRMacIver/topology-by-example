@@ -102,7 +102,7 @@ theorem exists_family_of_boundingNumberEqAleph1In (hb : BoundingNumberEqAleph1In
     (ZFSet.prod (aleph1In N) (ZFSet.prod ZFSet.omega ZFSet.omega))
   have hB : B ∈ N := by
     refine sep_mem' (prod_mem h1 (prod_mem hω hω)) ?_
-    definable_terms
+    zfdef
   have hBm {ξ n v : ZFSet.{u}} : ZFSet.pair ξ (ZFSet.pair n v) ∈ B ↔ ξ ∈ aleph1In N ∧
       n ∈ ZFSet.omega.{u} ∧ v ∈ apply (apply T ξ) n := by
     refine ZFSet.mem_sep.trans ⟨?_, fun ⟨hξ, hn, hv⟩ ↦ ?_⟩
@@ -122,7 +122,7 @@ theorem exists_family_of_boundingNumberEqAleph1In (hb : BoundingNumberEqAleph1In
   · obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable (I := ZFSet.omega) (B := ZFSet.omega)
       (P := fun n v ↦ ZFSet.pair n v ∈ D) hω hω (by
         unfold Definable2
-        definable_terms) htot
+        zfdef) htot
     obtain ⟨η, hη, h⟩ := hTd g (mem_omegaFunsIn.mpr ⟨hg, hgf⟩)
     refine ⟨η, hη, fun m hm ↦ ?_⟩
     obtain ⟨n, hn, hmn, h⟩ := h m hm

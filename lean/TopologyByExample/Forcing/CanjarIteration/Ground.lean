@@ -66,7 +66,7 @@ theorem exists_above {I W : ZFSet.{u}} (hI : I ∈ N) (hc : IsCountableIn N I) (
     (P := fun n v ↦ ∀ k ∈ n, ∀ i ∈ I, ZFSet.pair i k ∈ e → ∀ a ∈ ZFSet.omega.{u},
         ZFSet.pair i (ZFSet.pair n a) ∈ W → a ∈ v) hω hω (by
       unfold Definable2
-      definable_terms) fun n hn ↦ by
+      zfdef) fun n hn ↦ by
         obtain ⟨j, rfl⟩ := mem_omega_iff.mp hn
         exact hb _ hn j
   refine ⟨g, (mem_funsIn hω hω).mpr ⟨hg, hgf⟩, fun i hi ↦ ?_⟩
@@ -90,11 +90,11 @@ theorem definable_step {F f : ZFSet.{u}} (hF : F ∈ N) (hf : f ∈ N) :
     Definable3 N (Step F f) := by
   have hb (i j : ℕ) : DefinablePred N (fun ρ ↦ Below (ρ i) (ρ j)) := by
     unfold Below
-    definable_terms
+    zfdef
   unfold Definable3 Step
-  refine definable_and (Term.ball (Term.var _) (Term.ball (Term.const hF) (definable_imp ?_
-    (hb 0 4)))) (Term.ball (Term.const hF) (definable_imp ?_ (hb 0 3)))
-  all_goals definable_terms
+  refine DefinablePred.and (.ball' (DefTerm.var _) (.ball' (DefTerm.const hF) (.imp ?_
+    (hb 0 4)))) (DefinablePred.ball' (DefTerm.const hF) (DefinablePred.imp ?_ (hb 0 3)))
+  all_goals zfdef
 
 /-- The step of the recursion. -/
 theorem exists_next {η T f : ZFSet.{u}} (hη : η ∈ aleph1In N) (hT : T ∈ N)
@@ -115,7 +115,7 @@ theorem exists_next {η T f : ZFSet.{u}} (hη : η ∈ aleph1In N) (hT : T ∈ N
   have hiN := insert_mem hηN hηN
   have hW : W ∈ N := by
     refine sep_mem' (prod_mem hiN (prod_mem hω hω)) ?_
-    definable_terms
+    zfdef
   have hWm {ξ n a : ZFSet.{u}} : ZFSet.pair ξ (ZFSet.pair n a) ∈ W ↔ ξ ∈ insert η η ∧
       n ∈ ZFSet.omega.{u} ∧ a ∈ ZFSet.omega.{u} ∧ ∃ g ∈ omegaFunsIn N,
         ((ξ ∈ η ∧ ZFSet.pair ξ g ∈ T) ∨ (ξ = η ∧ ZFSet.pair ξ g ∈ f)) ∧ ZFSet.pair n a ∈ g := by
@@ -207,7 +207,7 @@ theorem exists_family (hCH : CHIn N) : ∃ B ∈ N, Unbounded N (aleph1In N) B �
     (ZFSet.prod (aleph1In N) (ZFSet.prod ZFSet.omega ZFSet.omega))
   have hB : B ∈ N := by
     refine sep_mem' (prod_mem h1 (prod_mem hω hω)) ?_
-    definable_terms
+    zfdef
   have hBm {ξ n v : ZFSet.{u}} : ZFSet.pair ξ (ZFSet.pair n v) ∈ B ↔ ξ ∈ aleph1In N ∧
       n ∈ ZFSet.omega.{u} ∧ v ∈ apply (apply T ξ) n := by
     refine ZFSet.mem_sep.trans ⟨?_, fun ⟨hξ, hn, hv⟩ ↦ ?_⟩
@@ -227,7 +227,7 @@ theorem exists_family (hCH : CHIn N) : ∃ B ∈ N, Unbounded N (aleph1In N) B �
   · obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable (I := ZFSet.omega) (B := ZFSet.omega)
       (P := fun n v ↦ ZFSet.pair n v ∈ D) hω hω (by
         unfold Definable2
-        definable_terms) htot
+        zfdef) htot
     obtain ⟨η, hη, k, hk, hkg⟩ := hTd g ((mem_funsIn hω hω).mpr ⟨hg, hgf⟩)
     refine ⟨η, hη, fun m hm ↦ ?_⟩
     obtain ⟨a, rfl⟩ := mem_omega_iff.mp hm

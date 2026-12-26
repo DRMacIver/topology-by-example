@@ -290,7 +290,7 @@ private theorem Late.hasFilters (hL : Late B D) {G : Set ZFSet.{u}}
       have hγK := hsK hα hK (trans h1 hγ)
       have h1M := hsK hα hK h1
       have hEγ : ZFSet.sep (fun ξ ↦ ZFSet.pair γ ξ ∈ val G τ) (aleph1In M.carrier) ∈
-          (M.extend _ hK).carrier := sep_mem' h1M (by definable_terms)
+          (M.extend _ hK).carrier := sep_mem' h1M (by zfdef)
       obtain ⟨η, hη, hηE⟩ := hHm _ hEγ fun ξ hξ ↦ by
         obtain ⟨η, hη, h1, h2⟩ := hEd γ hγ ξ hξ
         exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, h1⟩, hη, h2⟩
@@ -362,14 +362,16 @@ private theorem Late.exists_clique (hL : Late B D) (hCH : CHIn M.carrier) {G : S
   have hWN := subset_genericExtension (B.poset B.index_top) hG.one_mem h1
   have hWK := hsK h1
   let X := ZFSet.sep (fun ζ ↦ ∃ ξ ∈ H, ZFSet.pair ξ ζ ∈ e) (aleph1In M.carrier)
-  have hX : X ∈ (M.extend _ hG).carrier := sep_mem' hWN (by definable_terms)
+  have hX : X ∈ (M.extend _ hG).carrier := sep_mem' hWN (by zfdef)
   refine ⟨X, hX, h1N.symm ▸ ZFSet.sep_subset, fun hXc ↦ ?_, fun ζ hζ ζ' hζ' hne ↦ ?_⟩
   · obtain ⟨γ, hγ, hXγ⟩ := exists_bound_of_isCountableIn_aleph1 hX
       (h1N.symm ▸ ZFSet.sep_subset) hXc
     rw [h1N] at hγ
     have hγK := trans hWK hγ
     obtain ⟨η, hη, hηD⟩ := hHm (ZFSet.sep (fun η ↦ ∃ ζ ∈ aleph1In M.carrier, γ ∈ ζ ∧
-      ZFSet.pair η ζ ∈ e) (aleph1In M.carrier)) (sep_mem' hWK (by definable_terms)) fun ξ hξ ↦ by
+      ZFSet.pair η ζ ∈ e) (aleph1In M.carrier)) (sep_mem' hWK (by
+        zfdef
+        all_goals exact .const (by assumption))) fun ξ hξ ↦ by
         obtain ⟨η, hη, h2, h3⟩ := hem.dense ξ hξ γ hγ
         exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, h3⟩, hη, h2⟩
     obtain ⟨-, ζ, hζ, hγζ, h⟩ := ZFSet.mem_sep.mp hηD

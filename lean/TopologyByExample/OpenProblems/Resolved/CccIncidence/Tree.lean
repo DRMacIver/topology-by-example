@@ -137,7 +137,7 @@ private theorem def_wins {D} (hS : S ∈ V) (hE : E ∈ V) (hD : D ∈ V)
   have h1 : zfNat.{u} 1 ∈ V := trans omega_mem (zfNat_mem_omega 1)
   have h2 : zfNat.{u} 2 ∈ V := trans omega_mem (zfNat_mem_omega 2)
   unfold Definable1 Wins Label Settled Test
-  definable_terms
+  zfdef
 
 private theorem chosen_mem {D B} (hw : w ∈ V) (hS : S ∈ V) (hB : B ∈ V)
     (hD : D ∈ V) (hd : d ∈ V) :
@@ -146,7 +146,7 @@ private theorem chosen_mem {D B} (hw : w ∈ V) (hS : S ∈ V) (hB : B ∈ V)
   have h2 : zfNat.{u} 2 ∈ V := trans omega_mem (zfNat_mem_omega 2)
   refine pairSep_mem ?_ hw omega_mem
   unfold Definable2 Chosen Label
-  definable_terms
+  zfdef
 
 private theorem same_node {a x y} (hx : Bin a x) (hy : Bin a y) (ht : t ∈ S)
     (hT : IsBinarySouslinTreeIn V S) (hxt : x ⊆ t) (hyt : y ⊆ t) : x = y := by

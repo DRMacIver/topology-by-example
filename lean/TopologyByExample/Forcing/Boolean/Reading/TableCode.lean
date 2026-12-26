@@ -72,7 +72,7 @@ theorem tableCode_def (ho : o ∈ V) :
     DefinablePred V fun ρ ↦ TableCode V o (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) := by
   have hn : Definable2 V IsName := DefinablePred.isName 0 1
   have ha : Definable3 V fun y f i ↦ y = apply f i :=
-    DefinablePred.eq' (.var 0) (FormulaMeta.defTerm_apply (.var 1) (.var 2))
+    DefinablePred.eq' (.var 0) (DefTerm.apply (.var 1) (.var 2))
   have hm : ∀ f ∈ V, ∀ i ∈ V, apply f i ∈ V := fun _ h _ hi ↦ apply_mem h hi
   unfold TableCode
   zfdef [hn, ha, hm]

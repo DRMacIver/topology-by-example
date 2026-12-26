@@ -52,7 +52,7 @@ theorem Runs.Tame.keepsCatching {N : Set ZFSet.{u}} [TransitiveModel N] {I r E R
   have hηN := trans hW hη
   let A := ZFSet.sep (fun ξ ↦ ∃ z ∈ aleph1In N, ZFSet.pair z η ∈ R ∧ ZFSet.pair z ξ ∈ T)
     (aleph1In N)
-  have hA : A ∈ N := sep_mem' hW (by definable_terms)
+  have hA : A ∈ N := sep_mem' hW (by zfdef)
   by_cases hu : ∀ β ∈ aleph1In N, ∃ ξ ∈ A, β ∈ ξ
   swap
   · push Not at hu
@@ -63,14 +63,14 @@ theorem Runs.Tame.keepsCatching {N : Set ZFSet.{u}} [TransitiveModel N] {I r E R
   obtain ⟨D, hD, hDf, htame⟩ := htame
   obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable (M := N)
     (P := fun ξ z ↦ ZFSet.pair z η ∈ R ∧ ZFSet.pair z ξ ∈ T) hA hW (by
-      unfold Definable2; definable_terms) fun ξ hξ ↦ (ZFSet.mem_sep.mp hξ).2
+      unfold Definable2; zfdef) fun ξ hξ ↦ (ZFSet.mem_sep.mp hξ).2
   have hgi := isFunction_of_isFunc hgf
   have hgp {ξ : ZFSet.{u}} (hξ : ξ ∈ A) : ZFSet.pair ξ (apply g ξ) ∈ g :=
     pair_apply_mem hgi ((dom_eq_of_isFunc hgf).symm ▸ hξ)
   -- the finite sets of the chosen conditions
   let D' := ZFSet.pairSep (fun ξ x ↦ ∃ z ∈ aleph1In N, ZFSet.pair ξ z ∈ g ∧ ZFSet.pair z x ∈ D)
     (aleph1In N) (aleph1In N)
-  have hD' : D' ∈ N := pairSep_mem (by unfold Definable2; definable_terms) hW hW
+  have hD' : D' ∈ N := pairSep_mem (by unfold Definable2; zfdef) hW hW
   have hDm {ξ x : ZFSet.{u}} (hξ : ξ ∈ A) (hx : x ∈ aleph1In N) :
       ZFSet.pair ξ x ∈ D' ↔ ZFSet.pair (apply g ξ) x ∈ D := by
     refine pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨ZFSet.sep_subset hξ, hx, _,
@@ -84,12 +84,12 @@ theorem Runs.Tame.keepsCatching {N : Set ZFSet.{u}} [TransitiveModel N] {I r E R
   -- a member of `E` which is covered by the rows of late indices
   let Bad (i γ : ZFSet.{u}) := ∀ ξ ∈ J, ZFSet.pair ξ i ∈ r → γ ∉ ξ
   let I₀ := ZFSet.sep (fun i ↦ ∃ γ ∈ aleph1In N, Bad i γ) I
-  have hI₀ : I₀ ∈ N := sep_mem' hI (by definable_terms)
+  have hI₀ : I₀ ∈ N := sep_mem' hI (by zfdef)
   obtain ⟨α, hα, hαb⟩ := exists_countable_bound (N := N) hI₀
     (isCountableIn_of_subset hI₀ hI ZFSet.sep_subset hIc) (R := Bad) (by
-      unfold Definable2; definable_terms) fun i hi ↦ (ZFSet.mem_sep.mp hi).2
+      unfold Definable2; zfdef) fun i hi ↦ (ZFSet.mem_sep.mp hi).2
   have hαN := trans hW hα
-  obtain ⟨e, he, hcov⟩ := h (ZFSet.sep (fun ξ ↦ α ∈ ξ) J) (sep_mem' hJ (by definable_terms))
+  obtain ⟨e, he, hcov⟩ := h (ZFSet.sep (fun ξ ↦ α ∈ ξ) J) (sep_mem' hJ (by zfdef))
     (fun ξ hξ ↦ ZFSet.sep_subset (hJA (ZFSet.sep_subset hξ))) fun β hβ ↦ by
       obtain ⟨γ, hγ, h₁, h₂⟩ : ∃ γ ∈ aleph1In N, α ⊆ γ ∧ β ⊆ γ := by
         rcases (hWo.mem hα).mem_trichotomous (hWo.mem hβ) with h | rfl | h
@@ -111,7 +111,7 @@ theorem Runs.Tame.keepsCatching {N : Set ZFSet.{u}} [TransitiveModel N] {I r E R
   let Miss (q i : ZFSet.{u}) := ∀ ρ ∈ aleph1In N, ZFSet.pair ρ q ∈ R → ∀ ξ ∈ aleph1In N,
     ZFSet.pair ρ ξ ∈ T → ZFSet.pair ξ i ∉ r
   let Q := ZFSet.sep (fun q ↦ (∃ i ∈ e, Miss q i) ∨ ¬ Meet (aleph1In N) R q η) (aleph1In N)
-  have hQ : Q ∈ N := sep_mem' hW (by unfold Meet; definable_terms)
+  have hQ : Q ∈ N := sep_mem' hW (by unfold Meet; zfdef)
   obtain ⟨u, huΦ, huQ, β, hβ, hu'⟩ := htame Q hQ ZFSet.sep_subset (fun ζ hζ ↦ by
     by_cases hc : Meet (aleph1In N) R ζ η
     · obtain ⟨c, hc, h₁, h₂⟩ := hc

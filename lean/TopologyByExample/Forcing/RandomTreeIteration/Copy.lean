@@ -173,7 +173,7 @@ theorem exists_isCopy_of_power {O : ZFSet.{u}} (h1 : O ∈ N) (hωO : ZFSet.omeg
   have hFM : F ∈ N := by
     refine sep_mem' (powersetIn_mem hW) ?_
     unfold IsNarrow
-    definable_terms
+    zfdef
   have hF {Y : ZFSet.{u}} : Y ∈ F ↔ Y ∈ N ∧ IsNarrow ZFSet.omega FS L Y :=
     ZFSet.mem_sep.trans ⟨fun h ↦ ⟨((mem_powersetIn hW).mp h.1).1, h.2⟩, fun h ↦
       ⟨(mem_powersetIn hW).mpr ⟨h.1, h.2.1⟩, h.2⟩⟩
@@ -197,7 +197,7 @@ theorem exists_isCopy_of_power {O : ZFSet.{u}} (h1 : O ∈ N) (hωO : ZFSet.omeg
   have hR : R ∈ N := by
     refine sep_mem' (prod_mem h1 h1) ?_
     unfold NLe
-    definable_terms
+    zfdef
   refine ⟨R, hR, ZFSet.sep_subset, e, he, ⟨fun ξ hξ ↦ ?_, fun s hs Y hY hY' ↦ ?_, ?_, ?_⟩⟩
   · obtain ⟨c, hc, -⟩ := hef.2 ξ hξ
     obtain ⟨s, hs, Y, hY, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp (hef.1 hc)).2
@@ -303,7 +303,7 @@ theorem exists_clustered (hL : L ∈ N) (hO : O ∈ N) (he : e ∈ N) :
       (hasInjectionIn_card_prod_self hW (isCardinalIn_alephNatIn 0) fun _ h ↦ h)
   obtain ⟨c, hc, hcf, hcs⟩ := exists_selector_of_definable (P := Col N L e J) hO hW (by
       unfold Definable2 Col Thin
-      definable_terms) fun ξ hξ ↦ by
+      zfdef) fun ξ hξ ↦ by
     obtain ⟨s, hs, Y, hY, hY', h1⟩ := h.total ξ hξ
     obtain ⟨k, hk, hYk⟩ := hY'.2
     obtain ⟨n, hn, -⟩ := hJi.1.2 _ (ZFSet.pair_mem_prod.mpr ⟨hs, hk⟩)
@@ -367,7 +367,7 @@ theorem exists_clustered (hL : L ∈ N) (hO : O ∈ N) (he : e ∈ N) :
   have hkN : k ∈ N := TransitiveModel.trans hW hk
   have hT : T ∈ N := pairSep_mem (by
     unfold Definable2 Thin
-    definable_terms) hW hW
+    zfdef) hW hW
   have hTm {j Y i : ZFSet.{u}} (hj : j ∈ ZFSet.omega.{u}) (hY : Y ∈ N) (hYω : Y ⊆ ZFSet.omega)
       (hYk : Thin L k Y) (h1 : ZFSet.pair (apply z j) (ZFSet.pair s Y) ∈ e) :
       ZFSet.pair j i ∈ T ↔ i ∈ Y := by
@@ -379,7 +379,7 @@ theorem exists_clustered (hL : L ∈ N) (hO : O ∈ N) (he : e ∈ N) :
   obtain ⟨U, hU, hu⟩ := exists_isUltra (N := N)
   have hU1 := hu.sub
   have hhits (i : ZFSet.{u}) (hi : i ∈ N) : hits T i ∈ powersetIn N ZFSet.omega :=
-    (mem_powersetIn hW).mpr ⟨sep_mem' hW (by definable_terms), ZFSet.sep_subset⟩
+    (mem_powersetIn hW).mpr ⟨sep_mem' hW (by zfdef), ZFSet.sep_subset⟩
   have hlim : lim U T ∈ N := by
     have : lim U T = ZFSet.sep (fun i ↦ ∃ X ∈ U, ∀ j ∈ ZFSet.omega.{u}, j ∈ X ↔
         ZFSet.pair j i ∈ T) ZFSet.omega := by
@@ -392,7 +392,7 @@ theorem exists_clustered (hL : L ∈ N) (hO : O ∈ N) (he : e ∈ N) :
         ⟨fun h ↦ (hXj j h.1).mpr h.2, fun h ↦ ⟨hXω h, (hXj j (hXω h)).mp h⟩⟩
       exact this ▸ hX
     rw [this]
-    exact sep_mem' hW (by definable_terms)
+    exact sep_mem' hW (by zfdef)
   have hlimk : Thin L k (lim U T) := by
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp hk
     refine hu.thin_lim fun j hj ↦ ?_
@@ -438,7 +438,7 @@ theorem hasCCC_of_colouring {Q : ForcingPoset N} {c : ZFSet.{u}} (hc : c ∈ N)
     HasCCC N Q := by
   intro A hA hanti
   have hS : ZFSet.sep (fun z ↦ ∃ p ∈ A, ∃ n ∈ ZFSet.omega, z = ZFSet.pair p n) c ∈ N :=
-    sep_mem' hc (by definable_terms)
+    sep_mem' hc (by zfdef)
   refine ⟨_, hS, ⟨fun z hz ↦ ?_, fun p hp ↦ ?_⟩, fun p hp q hq n hn h1 h2 ↦ ?_⟩
   · obtain ⟨-, p, hp, n, hn, rfl⟩ := ZFSet.mem_sep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hp, hn⟩

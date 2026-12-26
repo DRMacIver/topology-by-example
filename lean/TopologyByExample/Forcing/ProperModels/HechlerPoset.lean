@@ -96,7 +96,7 @@ theorem readFun_mem {V : Set ZFSet.{u}} [TransitiveModel V] (hJ : J ∈ V) (hx :
   have hF : FS.{u} ∈ V := FS_mem
   exact pairSep_mem (by
     unfold Definable2 Codes
-    definable_terms) hF omega_mem
+    zfdef) hF omega_mem
 
 section Coding
 
@@ -170,7 +170,7 @@ theorem exists_reads {V : Set ZFSet.{u}} [TransitiveModel V] (hJV : J ∈ V) (hs
     ∃ m ∈ ZFSet.omega.{u}, ZFSet.pair u m ∈ φ ∧ l ∈ m) ZFSet.omega
   have hY : Y ∈ V := sep_mem' omega_mem (by
     unfold Codes
-    definable_terms)
+    zfdef)
   have hYw : Y ⊆ ZFSet.omega := ZFSet.sep_subset
   have hc {c : ZFSet.{u}} (hc : c ∈ ZFSet.omega.{u}) : c ∈ s ∪ Y ↔ c ∈ Y :=
     ZFSet.mem_union.trans (or_iff_right fun h ↦ notMem_omega_of_mem hs h hc)
@@ -290,7 +290,7 @@ theorem exists_isCopy_hechler : ∃ e ∈ V, Hechler.IsCopy V
     q = ZFSet.pair s φ ∧ Reads J x s φ) Q.P (ZFSet.prod FS (funsIn V FS ZFSet.omega))
   have he : e ∈ V := pairSep_mem (by
     unfold Definable2 Reads HasStem Codes
-    definable_terms) hP (prod_mem hF hf)
+    zfdef) hP (prod_mem hF hf)
   have hm {x s φ : ZFSet.{u}} : ZFSet.pair x (ZFSet.pair s φ) ∈ e ↔
       x ∈ Q.P ∧ s ∈ FS.{u} ∧ φ ∈ funsIn V FS.{u} ZFSet.omega.{u} ∧ Reads J x s φ := by
     refine pair_mem_pairSep.trans (and_congr_right fun _ ↦ ⟨?_, ?_⟩)

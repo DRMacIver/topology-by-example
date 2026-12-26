@@ -238,7 +238,7 @@ theorem IsDenseSystemIn.exists_escape (h : IsDenseSystemIn N T) (hTN : T ∈ N) 
       ∃ s ∈ b3FinSubsetsIn N (ZFSet.prod (aleph1In N) ZFSet.omega),
         (∀ α ∈ aleph1In N, (α ∈ z ∨ α = z) → α ∉ γ → ∀ x ∈ aleph1In N, ZFSet.pair α x ∈ f →
           Cov N T s x) ∧ ¬ Cov N T s a) hW hW
-      (by unfold Definable2 Cov Nb; definable_terms) fun z hz ↦ by
+      (by unfold Definable2 Cov Nb; zfdef) fun z hz ↦ by
     obtain ⟨s, hsE, hsz⟩ := hno _ (hs hz)
     obtain ⟨b, hb, hbs⟩ := exists_finite_bound (N := N) (F := insert z {a | ∃ n ∈ ZFSet.omega.{u},
         a ∈ aleph1In N ∧ ZFSet.pair a n ∈ s}) (.insert _ (by
@@ -264,7 +264,7 @@ theorem IsDenseSystemIn.exists_escape (h : IsDenseSystemIn N T) (hTN : T ∈ N) 
   -- a sequence whose members are above the values of `g` at earlier members
   obtain ⟨e, he, hef, hes⟩ := exists_recursion_of_definable (M := N) (R := fun ξ r y ↦ y ∉ γ ∧
       y ∉ ξ ∧ ∀ η ∈ ξ, ∀ z ∈ aleph1In N, ZFSet.pair η z ∈ r → ∀ a ∈ aleph1In N,
-        ZFSet.pair z a ∈ g → a ∈ y) hW hWo hW hγ (by unfold Definable3; definable_terms)
+        ZFSet.pair z a ∈ g → a ∈ y) hW hWo hW hγ (by unfold Definable3; zfdef)
   have hei := isFunction_of_isFunc hef
   have hem {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) : apply e ξ ∈ aleph1In N :=
     apply_mem_codomain hef hξ
@@ -276,7 +276,7 @@ theorem IsDenseSystemIn.exists_escape (h : IsDenseSystemIn N T) (hTN : T ∈ N) 
     obtain ⟨h₁, h₂, h₃⟩ := hes ξ hξ (by
       obtain ⟨b, hb, hbη⟩ := exists_countable_bound hξN (isCountableIn_of_mem_aleph1In hξ)
         (R := fun η y ↦ ∃ z ∈ aleph1In N, ZFSet.pair η z ∈ e ∧ ZFSet.pair z y ∈ g)
-        (by unfold Definable2; definable_terms) fun η hη ↦ by
+        (by unfold Definable2; zfdef) fun η hη ↦ by
           have hη := hem (hWo.isTransitive.mem_trans hη hξ)
           exact ⟨_, apply_mem_codomain hgf hη, _, hη, hep (hWo.isTransitive.mem_trans ‹_› hξ),
             hgp hη⟩
@@ -295,7 +295,7 @@ theorem IsDenseSystemIn.exists_escape (h : IsDenseSystemIn N T) (hTN : T ∈ N) 
       (apply_mem_codomain hgf (hem hηW)) (hgp (hem hηW))
   let Y := ZFSet.sep (fun x ↦ ∃ ξ ∈ aleph1In N, ∃ z ∈ aleph1In N, ZFSet.pair ξ z ∈ e ∧
     ZFSet.pair z x ∈ f) (aleph1In N)
-  have hY : Y ∈ N := sep_mem' hW (by definable_terms)
+  have hY : Y ∈ N := sep_mem' hW (by zfdef)
   have hYu : ¬ IsCountableIn N Y := fun hYc ↦ by
     obtain ⟨b, hb, hYb⟩ := exists_bound_of_isCountableIn_aleph1 hY ZFSet.sep_subset hYc
     have hx := apply_mem_codomain hff (hem hb)

@@ -82,7 +82,7 @@ private theorem Order.labelledStage {e R : ZFSet.{u}} (h : Order N S U e R)
       ∃ s ∈ S, ∃ A ∈ U, ZFSet.pair ξ (ZFSet.pair s A) ∈ e ∧ ZFSet.pair s k ∈ j)
       (ZFSet.prod (aleph1In N) ZFSet.omega), ?_, fun ξ hξ ↦ ?_, fun k hk ξ hξ η hη h h' ↦ ?_⟩
     · refine sep_mem' (prod_mem h1 hωN) ?_
-      definable_terms
+      zfdef
     · obtain ⟨s, hs, A, hA, h⟩ := hget ξ hξ
       obtain ⟨k, hk, -⟩ := hjf.2 s hs
       have hkω := (ZFSet.pair_mem_prod.mp (hjf.1 hk)).2
@@ -116,7 +116,7 @@ private theorem Order.labelledStage {e R : ZFSet.{u}} (h : Order N S U e R)
           ha, rfl, s, (hO h).2.1, A, (hO h).2.2, h, he⟩
     refine ⟨f, ?_, ?_, ?_, ?_⟩
     · refine sep_mem' (prod_mem h1 hωN) ?_
-      definable_terms
+      zfdef
     · intro ξ hξ η hη h a ha hξa
       obtain ⟨s, hs, A, hA, hs'⟩ := hget ξ hξ
       obtain ⟨t, ht, A', hA', ht'⟩ := hget η hη
@@ -186,7 +186,7 @@ private theorem Order.locallyCompatible {e R : ZFSet.{u}} (h : Order N S U e R)
     rwa [e1, e2, e3]
   refine ⟨V, ?_, fun ζ hζ η hη hζη ↦ ?_⟩
   · refine sep_mem' (prod_mem h1 (prod_mem hS hS)) ?_
-    definable_terms
+    zfdef
   obtain ⟨s, hs, A, hA, hζe⟩ := h.get ζ hζ
   obtain ⟨t, ht, A', hA', hηe⟩ := h.get η hη
   obtain ⟨hts, hsA, -⟩ := (h.iff _ _ _ _ _ _ hζe hηe).mp hζη

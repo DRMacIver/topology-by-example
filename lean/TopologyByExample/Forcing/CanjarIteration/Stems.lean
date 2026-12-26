@@ -47,13 +47,13 @@ private theorem exists_stems : ∃ S L E r K : ZFSet.{u}, K ∈ N ∧ Stems N S 
     (ZFSet.prod S rndBinSeqs)
   have hLN : L ∈ N := by
     refine sep_mem' (prod_mem hS hS) ?_
-    definable_terms
+    zfdef
   have hEN : E ∈ N := by
     refine sep_mem' (prod_mem hS (prod_mem hS hωN)) ?_
-    definable_terms
+    zfdef
   have hKN : K ∈ N := by
     refine sep_mem' (prod_mem hS hQ) ?_
-    definable_terms
+    zfdef
   have hSm {a c} : ZFSet.pair a c ∈ S ↔ a ∈ F ∧ c ∈ rndBinSeqs := ZFSet.pair_mem_prod
   have hL {a c a' c'} (h : ZFSet.pair a c ∈ S) (h' : ZFSet.pair a' c' ∈ S) :
       ZFSet.pair (ZFSet.pair a c) (ZFSet.pair a' c') ∈ L ↔ a ⊆ a' ∧ c ⊆ c' := by

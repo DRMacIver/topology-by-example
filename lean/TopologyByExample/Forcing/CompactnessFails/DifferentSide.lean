@@ -68,7 +68,7 @@ theorem exists_side_of_function {f : ZFSet.{u}} (hf : f ∈ N)
     (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega ZFSet.omega))
   have hH : H ∈ N := by
     refine sep_mem' (prod_mem hω (prod_mem hω hω)) ?_
-    definable_terms
+    zfdef
   have hHm {i a k : ZFSet.{u}} : ZFSet.pair i (ZFSet.pair a k) ∈ H ↔
       i = ∅ ∧ a ∈ ZFSet.omega.{u} ∧ k ∈ ZFSet.omega.{u} ∧ ZFSet.pair a k ∈ f := by
     refine ZFSet.mem_sep.trans ⟨?_, ?_⟩
@@ -107,7 +107,7 @@ theorem Side.exists_join (h : Side m H) (h' : Side m' H') (hm : m ∈ ZFSet.omeg
     (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega ZFSet.omega))
   have hJ : J ∈ N := by
     refine sep_mem' (prod_mem hω (prod_mem hω hω)) ?_
-    definable_terms
+    zfdef
   have hJm {a k : ZFSet.{u}} (ha : a ∈ ZFSet.omega.{u}) (hk : k ∈ ZFSet.omega.{u}) (j : ℕ) :
       ZFSet.pair (zfNat j) (ZFSet.pair a k) ∈ J ↔
       ∃ i : ℕ, (j = 2 * i ∧ ZFSet.pair (zfNat i) (ZFSet.pair a k) ∈ H) ∨
@@ -232,7 +232,7 @@ theorem exists_limit_side {S : ZFSet.{u}} (hS : S ∈ N) (hm : m ∈ ZFSet.omega
     (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega ZFSet.omega))
   have hJ : J ∈ N := by
     refine sep_mem' (prod_mem hω (prod_mem hω hω)) ?_
-    definable_terms
+    zfdef
   let 𝒰 := toFilter hU
   have hev {X : ℕ → Prop} : (∀ᶠ v in 𝒰, X v) ↔ ∃ A ∈ U, ∀ v : ℕ, zfNat v ∈ A → X v := Iff.rfl
   have hbot : 𝒰.NeBot := ⟨fun he ↦ by
@@ -254,7 +254,7 @@ theorem exists_limit_side {S : ZFSet.{u}} (hS : S ∈ N) (hm : m ∈ ZFSet.omega
     let A := ZFSet.sep (fun v ↦ ZFSet.pair v z ∈ S) ZFSet.omega
     have hA : A ∈ N := by
       refine sep_mem' hω ?_
-      definable_terms
+      zfdef
     constructor
     · intro h
       obtain ⟨-, A, hA, h⟩ := ZFSet.mem_sep.mp h

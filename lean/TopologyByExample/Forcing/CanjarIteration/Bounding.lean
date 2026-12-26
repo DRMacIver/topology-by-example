@@ -57,7 +57,7 @@ theorem exists_pairCode {α D : ZFSet.{u}}
     ZFSet.pair n v ∈ D ∧ ZFSet.pair (ZFSet.pair n v) k ∈ F) ZFSet.omega
   have hx : x ∈ (M.extend _ hG).carrier := by
     refine sep_mem' omega_mem ?_
-    definable_terms
+    zfdef
   obtain ⟨Γ₀, hΓ₀, hx₀, S, hS, hSc, hΓS⟩ := Hechler.exists_code_of_subset_omega M hb hbf hα hG hx
   have hΓm := hΓ₀.mem
   let Γ := ZFSet.sep (fun z ↦ ∃ n ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u},
@@ -66,7 +66,7 @@ theorem exists_pairCode {α D : ZFSet.{u}}
     (ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) (fsDomain M.carrier α))
   have hΓM : Γ ∈ M.carrier := by
     refine sep_mem' (prod_mem hωω hP) ?_
-    definable_terms
+    zfdef
   have hΓ {n v q : ZFSet.{u}} : ZFSet.pair (ZFSet.pair n v) q ∈ Γ ↔ n ∈ ZFSet.omega.{u} ∧
       v ∈ ZFSet.omega.{u} ∧ q ∈ fsDomain M.carrier α ∧ ∃ k ∈ ZFSet.omega.{u},
         ZFSet.pair (ZFSet.pair n v) k ∈ F ∧ ZFSet.pair k q ∈ Γ₀ := by
@@ -184,7 +184,7 @@ theorem limit {B α : ZFSet.{u}} (hB : B ∈ M.carrier)
       (ZFSet.prod ZFSet.omega ZFSet.omega)
     have hX : X ∈ M.carrier := by
       refine sep_mem' (prod_mem hw hw) ?_
-      definable_terms
+      zfdef
     exact h0 X hX fun n hn ↦ by
       obtain ⟨v, hv, q, hq, hjq⟩ := htot' n hn
       exact ⟨v, hv, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hn, hv⟩, q, hG.subset hq, hjq⟩⟩
@@ -217,7 +217,7 @@ theorem limit {B α : ZFSet.{u}} (hB : B ∈ M.carrier)
         (ZFSet.prod ZFSet.omega ZFSet.omega)
     have hY : Y ∈ (M.extend _ hK).carrier := by
       refine sep_mem' (hsubK (prod_mem hw hw)) ?_
-      definable_terms
+      zfdef
     obtain ⟨ξ, hξ, hc⟩ := h γ hγα hδ _ hK Y hY fun n hn ↦ by
       obtain ⟨v, hv, q, hq, hjq⟩ := htot' n hn
       exact ⟨v, hv, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hn, hv⟩, q, hG.subset hq, hjq,
@@ -239,7 +239,7 @@ theorem limit {B α : ZFSet.{u}} (hB : B ∈ M.carrier)
     (ZFSet.prod S' (ZFSet.prod ZFSet.omega ZFSet.omega))
   have hW : W ∈ (M.extend _ hG).carrier := by
     refine sep_mem' (prod_mem hSx (prod_mem hwx hwx)) ?_
-    definable_terms
+    zfdef
   have hWm {γ n v : ZFSet.{u}} (hγ : γ ∈ S') (hn : n ∈ ZFSet.omega.{u})
       (hv : v ∈ ZFSet.omega.{u}) : ZFSet.pair γ (ZFSet.pair n v) ∈ W ↔
         Row Γ (insert γ γ) G n v := by
@@ -370,7 +370,7 @@ private theorem step {B β : ZFSet.{u}} (hB : B ∈ M.carrier) (hβ : β ∈ ale
       have hpM := trans hPM hp
       have hnM := trans hw hn
       refine sep_mem' (FSBook.before M hb hbf hβ).P_mem ?_
-      definable_terms
+      zfdef
     obtain ⟨v, hv, hvE, -⟩ := hK.meets_denseBelow hpK hE fun v hv hvp ↦ by
       obtain ⟨hr, hrv, -, hrp⟩ := fsIter_compat_of_le_restrict hα hβ' hββ hp hv hvp
       obtain ⟨j, hj, q, hjq, s, hs, hsr, hsq⟩ := htotal n hn _ hr

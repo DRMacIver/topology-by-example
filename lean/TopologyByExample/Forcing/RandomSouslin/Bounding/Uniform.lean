@@ -41,11 +41,12 @@ private def Clear (P : ForcingPoset M.carrier) (E t₀ : ZFSet.{u}) (f : ℕ →
 private theorem definable_clear (hE : E ∈ M.carrier) {t₀ : ZFSet.{u}} (ht₀ : t₀ ∈ M.carrier)
     {f : ℕ → ZFSet.{u}} (hf : ∀ i, f i ∈ M.carrier) (n i : ℕ) :
     Definable2 M.carrier (Clear P E t₀ f n i) := by
-  refine definable_and (definable2_under.app_term (.const ht₀) (.var 1))
+  refine DefinablePred.and (definable2_under.app (.const ht₀) (.var 1))
     (definable_finset_all _ fun j _ ↦ ?_)
   have h := definable_perp (P := P)
     (S := fun ρ p ↦ Rel E (apply (f j) (ρ 0)) (apply (f i) (ρ 0)) p)
-    (definable_rel hE (termApply (.const (hf j)) (.var 1)) (termApply (.const (hf i)) (.var 1))
+    (definable_rel hE (DefTerm.apply (.const (hf j)) (.var 1)) (DefTerm.apply (.const (hf i))
+      (.var 1))
       (.var 0))
   exact (h.reindex (fun | 0 => 1 | _ => 0)).of_iff fun _ _ ↦ Iff.rfl
 
@@ -105,12 +106,14 @@ private theorem exists_points_bound {C : ZFSet.{u}} (hC : C ∈ M.carrier)
   have hww : ZFSet.prod ZFSet.omega ZFSet.omega ∈ M.carrier := prod_mem omega_mem omega_mem
   have hd : Definable2 M.carrier (fun z γ ↦ ∀ x ∈ ran z, ∀ a ∈ aleph1In M.carrier,
       ∀ t ∈ ZFSet.prod ZFSet.omega ZFSet.omega, x = ZFSet.pair a t → a ∈ γ) := by
-    refine definable_ballRan (Q := fun x ρ ↦ ∀ a ∈ aleph1In M.carrier,
-      ∀ t ∈ ZFSet.prod ZFSet.omega ZFSet.omega, x = ZFSet.pair a t → a ∈ ρ 1) (.var 0) ?_
-    refine Term.ball (Q := fun a ρ ↦ ∀ t ∈ ZFSet.prod ZFSet.omega ZFSet.omega,
+    refine DefinablePred.ball' (P := fun x ρ ↦ ∀ a ∈ aleph1In M.carrier,
+      ∀ t ∈ ZFSet.prod ZFSet.omega ZFSet.omega, x = ZFSet.pair a t → a ∈ ρ 1)
+      (DefTerm.ran (.var 0)) ?_
+    refine DefinablePred.ball' (P := fun a ρ ↦ ∀ t ∈ ZFSet.prod ZFSet.omega ZFSet.omega,
       ρ 0 = ZFSet.pair a t → a ∈ ρ 2) (.const hW) ?_
-    refine Term.ball (Q := fun t ρ ↦ ρ 1 = ZFSet.pair (ρ 0) t → ρ 0 ∈ ρ 3) (.const hww) ?_
-    exact definable_imp (Term.eq (.var 2) (.pair (.var 1) (.var 0))) (Term.in_ (.var 1) (.var 4))
+    refine DefinablePred.ball' (P := fun t ρ ↦ ρ 1 = ZFSet.pair (ρ 0) t → ρ 0 ∈ ρ 3) (.const hww) ?_
+    exact DefinablePred.imp (DefinablePred.eq' (.var 2) (.pair (.var 1) (.var 0)))
+      (.mem' (.var 1) (.var 4))
   obtain ⟨F, hF, hFf, h⟩ := exists_selector_of_definable hC hW hd fun z hz ↦ by
     have hpW (a : ZFSet.{u}) (ha : a ∈ pts z) : a ∈ aleph1In M.carrier := by
       obtain ⟨t, ht⟩ := (mem_pts (hCs z hz)).mp ha
@@ -240,8 +243,9 @@ private theorem exists_tail {f : ℕ → ZFSet.{u}} {J γ : ZFSet.{u}} (hJ : J �
     · exact ⟨γ, hγ, fun h ↦ (hi h).elim⟩
   choose g hg h using hex
   obtain ⟨δ, hδ, hb⟩ := exists_bound_finset (M := M.carrier) I g fun i _ ↦ hg i
-  refine ⟨ZFSet.sep (fun ξ ↦ δ ∈ ξ) J, sep_mem' hJ (Term.in_ (.const (trans aleph1In_mem hδ))
-    (.var 0)), ZFSet.sep_subset, fun α hα ↦ ?_, fun i hi ξ hξ ↦ ?_⟩
+  refine ⟨ZFSet.sep (fun ξ ↦ δ ∈ ξ) J, sep_mem' hJ
+    (DefinablePred.mem' (.const (trans aleph1In_mem hδ)) (.var 0)), ZFSet.sep_subset,
+    fun α hα ↦ ?_, fun i hi ξ hξ ↦ ?_⟩
   · obtain ⟨β, hβ, h⟩ := exists_bound_finset (M := M.carrier) (Finset.univ : Finset Bool)
       (fun b ↦ if b then δ else α) fun b _ ↦ by cases b <;> simpa
     obtain ⟨ξ, hξ, hβξ⟩ := hJu β hβ

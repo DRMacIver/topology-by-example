@@ -110,7 +110,7 @@ theorem exists_common_bound {P : ℕ → ℕ → Prop} (hP : ∀ i b c, b ≤ c 
 theorem fibre_mem {h j : ZFSet.{u}} (hh : h ∈ N) (hj : j ∈ N) :
     ZFSet.sep (fun x ↦ ZFSet.pair x j ∈ h) ZFSet.omega ∈ N := by
   refine sep_mem' omega_mem ?_
-  definable_terms
+  zfdef
 
 /-- Finitely many failing sets have a partition of their union in the model. -/
 private theorem exists_partition (T : Finset ZFSet.{u})

@@ -111,11 +111,11 @@ theorem Stage.isSigmaCentredIn {N : Set ZFSet.{u}} [TransitiveModel N] {O R Q B 
     (powersetIn N P.P)
   have h𝒞 : 𝒞 ∈ N := by
     refine sep_mem' hPP ?_
-    definable_terms
+    zfdef
   obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable (I := 𝒞) (B := ZFSet.omega)
     (P := fun X k ↦ ∀ ξ ∈ P.P, ξ ∈ X ↔ ZFSet.pair ξ k ∈ c) h𝒞 hωN (by
       unfold Definable2
-      definable_terms) (fun X hX ↦ (ZFSet.mem_sep.mp hX).2)
+      zfdef) (fun X hX ↦ (ZFSet.mem_sep.mp hX).2)
   refine ⟨𝒞, h𝒞, ⟨F, hF, isInjection_of_apply_inj hFf fun X hX Y hY he ↦ ?_⟩, fun X hX ↦ ?_,
     fun ξ hξ ↦ ?_⟩
   · have hXP := ((mem_powersetIn hP).mp (ZFSet.mem_sep.mp hX).1).2
@@ -166,7 +166,7 @@ theorem Stage.isSigmaCentredIn {N : Set ZFSet.{u}} [TransitiveModel N] {O R Q B 
       ⟨(mem_powersetIn hP).mpr ⟨?_, ZFSet.sep_subset⟩, k, hk, fun ξ hξ ↦
         ZFSet.mem_sep.trans (and_iff_right hξ)⟩, ZFSet.mem_sep.mpr ⟨hξ, hξk⟩⟩
     refine sep_mem' hP ?_
-    definable_terms
+    zfdef
 
 /-- The iteration has the stage property wherever the family is still unbounded. -/
 theorem exists_book (M : CTM.{u}) (hch : CHIn M.carrier) {B : ZFSet.{u}} (hB : B ∈ M.carrier)

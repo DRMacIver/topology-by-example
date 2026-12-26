@@ -42,7 +42,7 @@ private theorem agrees_def (P : ForcingPoset M.carrier) (ht : T ∈ M.carrier)
   unfold Agrees At
   zfdef
   exact (definable3_forcesEq P).app (.var 1)
-    (FormulaMeta.defTerm_apply (.const hr) (.var 2)) (FormulaMeta.defTerm_check ho (.var 0))
+    (DefTerm.apply (.const hr) (.var 2)) (FormulaMeta.defTerm_check ho (.var 0))
 
 private theorem agrees_iff (ht : T ∈ M.carrier) (hr : R ∈ M.carrier) (ha : A ∈ M.carrier)
     (hn : IsName P.P (apply R A)) {b : P.ElementName T} (hb : b.Realizes B) :

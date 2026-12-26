@@ -33,39 +33,10 @@ open TransitiveModel FilterMiller CccPrecaliber
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {hκ : κ ∈ M.carrier} {hω : ZFSet.omega ⊆ κ}
   {E p₀ ee a ξ η : ZFSet.{u}} {ev : ZFSet.{u} → ZFSet.{u} → ℕ} {n k m d : ℕ}
 
-private theorem definable3_apply {N : Set ZFSet.{u}} [TransitiveModel N] :
-    Definable3 N (fun y f x : ZFSet.{u} ↦ y = apply f x) := by
-  have h : DefinablePred N (fun ρ ↦ ∀ z ∈ N, z ∈ ρ 0 ↔ ∃ y ∈ N, ZFSet.pair (ρ 2) y ∈ ρ 1 ∧
-      z ∈ y) := by zfdef
-  refine h.of_iff fun ρ hρ ↦ ?_
-  have ha (z : ZFSet.{u}) : z ∈ apply (ρ 1) (ρ 2) ↔ ∃ y ∈ N, ZFSet.pair (ρ 2) y ∈ ρ 1 ∧ z ∈ y := by
-    rw [apply, ZFSet.mem_sUnion]
-    constructor
-    · rintro ⟨y, hy, hz⟩
-      obtain ⟨h1, h2⟩ := ZFSet.mem_sep.mp hy
-      exact ⟨y, trans (ran_mem (hρ 1)) h1, h2, hz⟩
-    · rintro ⟨y, -, h, hz⟩
-      exact ⟨y, ZFSet.mem_sep.mpr ⟨mem_ran.mpr ⟨_, h⟩, h⟩, hz⟩
-  constructor
-  · intro h
-    ext z
-    rw [ha]
-    refine ⟨fun hz ↦ (h z (trans (hρ 0) hz)).mp hz, fun hz ↦ ?_⟩
-    obtain ⟨y, hy, h1, hzy⟩ := hz
-    exact (h z (trans hy hzy)).mpr ⟨y, hy, h1, hzy⟩
-  · intro h z _
-    rw [show ρ 0 = _ from h, ha]
-
-/-- Values of definable functions at definable arguments are definable. -/
-theorem defTerm_apply {N : Set ZFSet.{u}} [TransitiveModel N]
-    {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm N t) (hs : DefTerm N s) :
-    DefTerm N (fun ρ ↦ apply (t ρ) (s ρ)) :=
-  .app2 definable3_apply (fun _ ha _ hb ↦ apply_mem ha hb) ht hs
-
 theorem defTerm_coin {N : Set ZFSet.{u}} [TransitiveModel N]
     {t : (ℕ → ZFSet.{u}) → ZFSet.{u}} {b : (ℕ → ZFSet.{u}) → ℕ} (ht : DefTerm N t)
     (hb : FilterMiller.Term N b) : DefTerm N (fun ρ ↦ coin (t ρ) (b ρ)) :=
-  defTerm_apply ht (.en hb)
+  DefTerm.apply ht (.en hb)
 
 /-- The coin `y` belongs to one of the enumerations with an index in `a`. -/
 @[expose] def Old (ee a y : ZFSet.{u}) : Prop := ∃ ζ ∈ a, ∃ l : ℕ, coin (apply ee ζ) l = y
@@ -97,14 +68,14 @@ variable {t s r : (ℕ → ZFSet.{u}) → ZFSet.{u}} {b c : (ℕ → ZFSet.{u}) 
 theorem definable_old (hee : ee ∈ M.carrier) (ht : DefTerm M.carrier t)
     (hs : DefTerm M.carrier s) : DefinablePred M.carrier (fun ρ ↦ Old ee (t ρ) (s ρ)) := by
   unfold Old
-  tvdef [ht, hs, defTerm_coin, defTerm_apply]
+  tvdef [ht, hs, defTerm_coin, DefTerm.apply]
 
 private theorem term_mark (hee : ee ∈ M.carrier)
     (hev : Definable3 M.carrier (fun n x y ↦ de ℕ n = ev x y)) (ht : DefTerm M.carrier t)
     (hs : DefTerm M.carrier s) : FilterMiller.Term M.carrier (fun ρ ↦ mark ev ee (t ρ) (s ρ)) := by
   unfold mark
   exact term_sInf (V := fun ρ c ↦ ∃ ζ ∈ t ρ, ∃ l : ℕ, c = Nat.pair (ev (t ρ) ζ) l + 1 ∧
-    coin (apply ee ζ) l = s ρ) (by tvdef [ht, hs, natFun₂ hev, defTerm_coin, defTerm_apply])
+    coin (apply ee ζ) l = s ρ) (by tvdef [ht, hs, natFun₂ hev, defTerm_coin, DefTerm.apply])
 
 private theorem term_tableCode (hE : E ∈ M.carrier) (hp : p₀ ∈ M.carrier) (hee : ee ∈ M.carrier)
     (ht : DefTerm M.carrier t) (hb : FilterMiller.Term M.carrier b)
@@ -113,7 +84,7 @@ private theorem term_tableCode (hE : E ∈ M.carrier) (hp : p₀ ∈ M.carrier) 
   unfold tableCode
   exact term_sInf (V := fun ρ v ↦ ∃ m d, v = Nat.pair m d ∧
     IsApprox hκ hω E p₀ (t ρ) (apply ee (t ρ)) (b ρ) (c ρ) m d)
-    (by tvdef [ht, hb, hc, definable_isApprox hE hp, defTerm_apply])
+    (by tvdef [ht, hb, hc, definable_isApprox hE hp, DefTerm.apply])
 
 private theorem term_marks (hee : ee ∈ M.carrier)
     (hev : Definable3 M.carrier (fun n x y ↦ de ℕ n = ev x y)) (ht : DefTerm M.carrier t)
@@ -123,7 +94,7 @@ private theorem term_marks (hee : ee ∈ M.carrier)
   have h : DefinablePred M.carrier (fun ρ ↦ ∃ i : ℕ, i < b (fun n ↦ ρ (n + 1)) ∧
       de ℕ (ρ 0) = Nat.pair i (mark ev ee (t fun n ↦ ρ (n + 1))
         (coin (apply ee (s fun n ↦ ρ (n + 1))) i))) := by
-    tvdef [ht, hs, hb, term_mark hee hev, defTerm_coin, defTerm_apply]
+    tvdef [ht, hs, hb, term_mark hee hev, defTerm_coin, DefTerm.apply]
   exact h.of_iff fun ρ _ ↦ by simp [marks, eq_comm]
 
 theorem term_typeCode (hE : E ∈ M.carrier) (hp : p₀ ∈ M.carrier) (hee : ee ∈ M.carrier)

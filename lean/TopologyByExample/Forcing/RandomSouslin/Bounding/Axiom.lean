@@ -49,7 +49,7 @@ theorem keepingOrder_full (hO : O ∈ N) (h0 : ∅ ∈ O) (hu : Unbounded N O B)
     let X := ZFSet.sep (fun x ↦ ∃ η ∈ O, ZFSet.pair η x ∈ D) (ZFSet.prod ZFSet.omega ZFSet.omega)
     have hX : X ∈ N := by
       refine sep_mem' (prod_mem hω hω) ?_
-      definable_terms
+      zfdef
     obtain ⟨ρ, hρ, h⟩ := hu X hX fun n hn ↦ by
       obtain ⟨η, hη, -, v, hv, h⟩ := htot ∅ h0 n hn
       exact ⟨v, hv, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hn, hv⟩, η, hη, h⟩⟩
@@ -94,14 +94,14 @@ theorem keepingOrder_pullback {Q : ForcingPoset N} (hccc : HasCCC N Q) (hk : Kee
       · exact h
       · exact (hno η (hmA hη).2 ξ (hmA hξ).2 (hmA hη).1 (hmA hξ).1 h ζ hζ h2 h1).elim
     let S := ZFSet.sep (fun p ↦ ∃ ξ ∈ A', apply π ξ = p) Q.P
-    have hS : S ∈ N := sep_mem' hP (Term.bex (Q := fun ξ ρ ↦ apply π ξ = ρ 0) (.const hA')
-      (Term.eq (termApply (.const hπ) (.var 0)) (.var 1)))
+    have hS : S ∈ N := sep_mem' hP (DefinablePred.bex' (P := fun ξ ρ ↦ apply π ξ = ρ 0) (.const hA')
+      (DefinablePred.eq' (DefTerm.apply (.const hπ) (.var 0)) (.var 1)))
     have hSc : IsCountableIn N S := hccc S hS ⟨ZFSet.sep_subset, fun p hp q hq hne hc ↦ by
       obtain ⟨-, ξ, hξ, rfl⟩ := ZFSet.mem_sep.mp hp
       obtain ⟨-, η, hη, rfl⟩ := ZFSet.mem_sep.mp hq
       exact hne (congrArg _ (hinc hξ hη hc))⟩
     obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable (M := N) hA' hS
-      (P := fun ξ p ↦ apply π ξ = p) (Term.eq (termApply (.const hπ) (.var 0)) (.var 1))
+      (P := fun ξ p ↦ apply π ξ = p) (.eq' (DefTerm.apply (.const hπ) (.var 0)) (.var 1))
       fun ξ hξ ↦ ⟨_, ZFSet.mem_sep.mpr ⟨hπP (hmA hξ).2, ξ, hξ, rfl⟩, rfl⟩
     have hAc : IsCountableIn N A' := by
       refine hasInjectionIn_trans hA' hS hω ⟨F, hF, hFf, fun ξ hξ η hη p _ h1 h2 ↦ ?_⟩ hSc
@@ -119,15 +119,15 @@ theorem keepingOrder_pullback {Q : ForcingPoset N} (hccc : HasCCC N Q) (hk : Kee
     have hωω := prod_mem hω hω
     have hD' : D' ∈ N := by
       refine sep_mem' (prod_mem hP hωω) ?_
-      refine Term.bex (Q := fun p ρ ↦ ∃ y ∈ ZFSet.prod ZFSet.omega.{u} ZFSet.omega,
+      refine DefinablePred.bex' (P := fun p ρ ↦ ∃ y ∈ ZFSet.prod ZFSet.omega.{u} ZFSet.omega,
         ρ 0 = ZFSet.pair p y ∧ ∃ η ∈ aleph1In N, apply π η = p ∧ ZFSet.pair η y ∈ D)
           (.const hP) ?_
-      refine Term.bex (Q := fun y ρ ↦ ρ 1 = ZFSet.pair (ρ 0) y ∧
+      refine DefinablePred.bex' (P := fun y ρ ↦ ρ 1 = ZFSet.pair (ρ 0) y ∧
         ∃ η ∈ aleph1In N, apply π η = ρ 0 ∧ ZFSet.pair η y ∈ D) (.const hωω) ?_
-      refine definable_and (Term.eq (.var 2) (.pair (.var 1) (.var 0))) ?_
-      exact Term.bex (Q := fun η ρ ↦ apply π η = ρ 1 ∧ ZFSet.pair η (ρ 0) ∈ D) (.const hO)
-        (definable_and (Term.eq (termApply (.const hπ) (.var 0)) (.var 2))
-          (Term.in_ (.pair (.var 0) (.var 1)) (.const hD)))
+      refine DefinablePred.and (DefinablePred.eq' (.var 2) (.pair (.var 1) (.var 0))) ?_
+      exact DefinablePred.bex' (P := fun η ρ ↦ apply π η = ρ 1 ∧ ZFSet.pair η (ρ 0) ∈ D) (.const hO)
+        (DefinablePred.and (DefinablePred.eq' (DefTerm.apply (.const hπ) (.var 0)) (.var 2))
+          (DefinablePred.mem' (.pair (.var 0) (.var 1)) (.const hD)))
     have hDm {p y : ZFSet.{u}} (h : ZFSet.pair p y ∈ D') :
         ∃ η ∈ aleph1In N, apply π η = p ∧ ZFSet.pair η y ∈ D := by
       obtain ⟨-, p', -, y', -, he, h⟩ := ZFSet.mem_sep.mp h
@@ -236,8 +236,8 @@ private theorem exists_book_default {M : Set ZFSet.{u}} [TransitiveModel M]
   have hri := isFunction_of_isFunc hrf
   let Good (α l F : ZFSet.{u}) : Prop := ZFSet.pair α F ∈ raw ∧ F ∈ fsNicePreorders M ∧ A α l F
   have hG : Definable3 M Good :=
-    definable_and (Term.in_ (.pair (.var 0) (.var 2)) (.const hr))
-      (definable_and (Term.in_ (.var 2) (.const hN)) hA)
+    DefinablePred.and (DefinablePred.mem' (.pair (.var 0) (.var 2)) (.const hr))
+      (DefinablePred.and (DefinablePred.mem' (.var 2) (.const hN)) hA)
   have hE : DefinablePred M (fun ρ ↦ ∃ F ∈ M, Good (ρ 0) (ρ 1) F) :=
     (DefinablePred.reindex hG (fun | 0 => 1 | 1 => 2 | _ => 0)).ex
   let Choose (α l F : ZFSet.{u}) : Prop := Good α l F ∨ (¬ ∃ F' ∈ M, Good α l F') ∧ F = F₀

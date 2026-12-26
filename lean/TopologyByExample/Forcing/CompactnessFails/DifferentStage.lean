@@ -175,11 +175,11 @@ private theorem isSigmaCentredIn_of_hasColours {N : Set ZFSet.{u}} [TransitiveMo
     (powersetIn N P.P)
   have h𝒞 : 𝒞 ∈ N := by
     refine sep_mem' hPP ?_
-    definable_terms
+    zfdef
   obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable (I := 𝒞) (B := ZFSet.omega)
     (P := fun X k ↦ ∀ ξ ∈ P.P, ξ ∈ X ↔ ZFSet.pair ξ k ∈ c) h𝒞 hωN (by
       unfold Definable2
-      definable_terms) (fun X hX ↦ (ZFSet.mem_sep.mp hX).2)
+      zfdef) (fun X hX ↦ (ZFSet.mem_sep.mp hX).2)
   refine ⟨𝒞, h𝒞, ⟨F, hF, isInjection_of_apply_inj hFf fun X hX Y hY he ↦ ?_⟩, fun X hX ↦ ?_,
     fun ξ hξ ↦ ?_⟩
   · have hXP := ((mem_powersetIn hP).mp (ZFSet.mem_sep.mp hX).1).2
@@ -230,7 +230,7 @@ private theorem isSigmaCentredIn_of_hasColours {N : Set ZFSet.{u}} [TransitiveMo
       ⟨(mem_powersetIn hP).mpr ⟨?_, ZFSet.sep_subset⟩, k, hk, fun ξ hξ ↦
         ZFSet.mem_sep.trans (and_iff_right hξ)⟩, ZFSet.mem_sep.mpr ⟨hξ, hξk⟩⟩
     refine sep_mem' hP ?_
-    definable_terms
+    zfdef
 
 namespace Frame
 
@@ -367,13 +367,13 @@ theorem DifferentStage.exists_different (h : DifferentStage N O ZFSet.omega Q B 
   let x := ZFSet.sep (fun z ↦ ∃ ξ ∈ H, ZFSet.pair ξ z ∈ e) (ZFSet.prod ZFSet.omega ZFSet.omega)
   have hx : x ∈ K := by
     refine sep_mem' (prod_mem hωK hωK) ?_
-    definable_terms
+    zfdef
   refine ⟨x, hx, ZFSet.sep_subset, fun L hL hLr ↦ ?_, fun f hf hff ↦ ?_⟩
   · let D := ZFSet.sep (fun η ↦ ∃ a ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u},
       ZFSet.pair a k ∈ L ∧ ZFSet.pair η (ZFSet.pair a k) ∈ e) O
     have hD : D ∈ N := by
       refine sep_mem' hO ?_
-      definable_terms
+      zfdef
     obtain ⟨ξ, hξ, hξD⟩ := hH.gen D hD fun ξ hξ ↦ by
       obtain ⟨η, hη, hle, h⟩ := hinf L hL hLr ξ hξ
       exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, h⟩, hη, hle⟩
@@ -384,7 +384,7 @@ theorem DifferentStage.exists_different (h : DifferentStage N O ZFSet.omega Q B 
         ¬ ZFSet.pair a k ∈ f) O
     have hD : D ∈ N := by
       refine sep_mem' hO ?_
-      definable_terms
+      zfdef
     obtain ⟨η, hη, hηD⟩ := hH.gen D hD fun ξ hξ ↦ by
       obtain ⟨η, hη, hle, h⟩ := hdec f hf hff ξ hξ
       exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, h⟩, hη, hle⟩
@@ -408,12 +408,12 @@ theorem DifferentStage.exists_cohen (h : DifferentStage N O ZFSet.omega rndBinSe
   let S := ZFSet.sep (fun s ↦ ∃ ξ ∈ H, ZFSet.pair ξ s ∈ c) rndBinSeqs
   have hS : S ∈ K := by
     refine sep_mem' hQK ?_
-    definable_terms
+    zfdef
   have hmeets (T : ZFSet.{u}) (hT : T ∈ N) (hTn : IsNowhereDenseTree T) : ∃ t ∈ S, t ∉ T := by
     let D := ZFSet.sep (fun η ↦ ∃ t ∈ rndBinSeqs.{u}, ZFSet.pair η t ∈ c ∧ ¬ t ∈ T) O
     have hD : D ∈ N := by
       refine sep_mem' hO ?_
-      definable_terms
+      zfdef
     obtain ⟨η, hη, hηD⟩ := hH.gen D hD fun ξ hξ ↦ by
       obtain ⟨η, hη, hle, h⟩ := hmeet T hT hTn.2 ξ hξ
       exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, h⟩, hη, hle⟩
@@ -428,7 +428,7 @@ theorem DifferentStage.exists_cohen (h : DifferentStage N O ZFSet.omega rndBinSe
       ¬ ∃ θ ∈ O, ZFSet.pair θ η ∈ R ∧ ZFSet.pair θ ζ ∈ R) O
     have hD : D ∈ N := by
       refine sep_mem' hO ?_
-      definable_terms
+      zfdef
     obtain ⟨η, hη, hηD⟩ := hH.gen D hD fun ξ hξ ↦ by
       by_cases hcomp : ∃ θ ∈ O, ZFSet.pair θ ξ ∈ R ∧ ZFSet.pair θ ζ ∈ R
       · obtain ⟨θ, hθ, h1, h2⟩ := hcomp
@@ -463,7 +463,7 @@ theorem DifferentStage.exists_cohen (h : DifferentStage N O ZFSet.omega rndBinSe
       let T := ZFSet.sep (fun s ↦ ¬ n ∈ dom s) rndBinSeqs
       have hT : T ∈ N := by
         refine sep_mem' hQ ?_
-        definable_terms
+        zfdef
       obtain ⟨s, hs, hsT⟩ := hmeets T hT ⟨ZFSet.sep_subset, fun r hr ↦ by
         obtain ⟨m, rfl⟩ := mem_omega_iff.mp hn
         obtain ⟨t, ht, hrt, hm, -⟩ := extend_const_mem_rndBinSeqs hr empty_mem_zfNat_two (m + 1)

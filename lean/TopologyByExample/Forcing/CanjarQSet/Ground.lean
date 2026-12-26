@@ -65,7 +65,7 @@ private theorem gaps_mem {d : EscapeData.{u}} (hd : d.In N) : gaps d ∈ N := by
   have h1 : zfNat.{u} 1 ∈ N := trans omega_mem (zfNat_mem_omega 1)
   refine sep_mem' (prod_mem hW (prod_mem omega_mem omega_mem)) ?_
   unfold Gap
-  definable_terms
+  zfdef
 
 /-- The gaps catch the rows, with labels. -/
 private theorem catches_gaps {d : EscapeData.{u}} (hd : d.In N) (h : d.Escapes N) {k : ZFSet.{u}}
@@ -120,7 +120,7 @@ private theorem exists_function {d : EscapeData.{u}} (hd : d.In N) (hW : d.W = a
     (P := fun n b ↦ ∀ v ∈ ZFSet.omega.{u}, ZFSet.pair ρ (ZFSet.pair n v) ∈ gaps d → v ∈ b) hω hω
     (by
       unfold Definable2
-      definable_terms) fun n hn ↦ by
+      zfdef) fun n hn ↦ by
       by_cases hv : ∃ v, ZFSet.pair ρ (ZFSet.pair n v) ∈ gaps d
       · obtain ⟨v, hv⟩ := hv
         obtain ⟨-, -, -, x, hxL, hx, m, hm, -, hnm, hmx, hmi⟩ := mem_gaps.mp hv
@@ -155,7 +155,7 @@ private theorem exists_mono {h : ZFSet.{u}} (hh : h ∈ omegaFunsIn N) : ∃ h' 
       ∀ x ∈ b, ∃ i ∈ insert n n, ∃ a ∈ ZFSet.omega.{u}, ZFSet.pair i a ∈ h ∧ x ∈ a) hω hω
     (by
       unfold Definable2
-      definable_terms) fun n hn ↦ by
+      zfdef) fun n hn ↦ by
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       induction n with
       | zero =>
@@ -205,9 +205,9 @@ private theorem exists_scale_above {f : ZFSet.{u}} (hf : f ∈ N)
     pair_apply_mem (isFunction_of_isFunc hFf) ((dom_eq_of_isFunc hFf).symm ▸ hξ)
   obtain ⟨T, hT, hTf, hTs⟩ := exists_recursion_of_definable
     (R := fun η r h ↦ Step (omegaFunsIn N) f η r h ∧ Mono h) h1 isOrdinal_aleph1In hF
-    (apply_mem_codomain hff h01) (definable_and (definable_step hF hf) (by
+    (apply_mem_codomain hff h01) (DefinablePred.and (definable_step hF hf) (by
       unfold Mono
-      definable_terms))
+      zfdef))
   have key (η : ZFSet.{u}) (hη : η ∈ aleph1In N) : Step (omegaFunsIn N) f η (restrict T η)
       (apply T η) ∧ Mono (apply T η) := by
     obtain ⟨h, hh, h2, h3⟩ := exists_next hη hT hTf hf hff
@@ -255,13 +255,13 @@ theorem exists_labelled_family (hCH : CHIn N) {d : EscapeData.{u}} (hd : d.In N)
         (∃ O ∈ d.F, (∀ k ∈ O, k ∉ y) ∧ ZFSet.pair α (ZFSet.pair n (ZFSet.pair v O)) ∈ C) ∧
           ∃ b ∈ ZFSet.omega.{u}, ZFSet.pair n b ∈ g ∧ v ∈ b) h1 hF (by
       unfold Definable2
-      definable_terms) fun α hα ↦ by
+      zfdef) fun α hα ↦ by
       have hαN := trans h1 hα
       let D := ZFSet.sep (fun x ↦ ZFSet.pair α x ∈ C)
         (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega d.F))
       have hD : D ∈ N := by
         refine sep_mem' hX ?_
-        definable_terms
+        zfdef
       have hAt {y n v : ZFSet.{u}} (hn : n ∈ ZFSet.omega.{u}) (hv : v ∈ ZFSet.omega.{u}) :
           At d.F D y n v ↔ ∃ O ∈ d.F, (∀ k ∈ O, k ∉ y) ∧
             ZFSet.pair α (ZFSet.pair n (ZFSet.pair v O)) ∈ C :=
@@ -285,7 +285,7 @@ theorem exists_labelled_family (hCH : CHIn N) {d : EscapeData.{u}} (hd : d.In N)
     (ZFSet.prod (aleph1In N) (ZFSet.prod ZFSet.omega ZFSet.omega))
   have hB : B ∈ N := by
     refine sep_mem' (prod_mem h1 (prod_mem hω hω)) ?_
-    definable_terms
+    zfdef
   have hBm {ξ n v : ZFSet.{u}} : ZFSet.pair ξ (ZFSet.pair n v) ∈ B ↔ ξ ∈ aleph1In N ∧
       n ∈ ZFSet.omega.{u} ∧ v ∈ apply (apply T ξ) n := by
     refine ZFSet.mem_sep.trans ⟨?_, fun ⟨hξ, hn, hv⟩ ↦ ?_⟩

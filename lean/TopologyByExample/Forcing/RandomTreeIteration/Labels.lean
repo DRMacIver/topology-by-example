@@ -76,7 +76,7 @@ theorem code_mem {Y : ZFSet.{u}} (hW : W ∈ N) (hZ : Z ∈ N) (hF : F ∈ N) (h
     (hr : r ∈ N) (hY : Y ∈ N) : labelCode W Z F I r Y ∈ N :=
   pairSep_mem (by
     unfold Definable2
-    definable_terms) hI hF
+    zfdef) hI hF
 
 /-- If the countable set `code` belongs to a model in which `E` is caught, then `E` is caught by the
 given set, which need not be in the model. -/
@@ -94,7 +94,7 @@ theorem CatchesLabelled.of_code (h : CatchesLabelled W Z F r E N) (hW : W ∈ N)
     ZFSet.pair i O ∈ U) ∧ ¬ ∃ e ∈ E, ∀ O ∈ F, (∀ n ∈ O, n ∉ y) → ∀ i ∈ e, ZFSet.pair i O ∈ U) W Z
   have hY' : Y' ∈ N := pairSep_mem (by
     unfold Definable2
-    definable_terms) hW hZ
+    zfdef) hW hZ
   obtain ⟨η, y, hy, e, he, hc⟩ := h Y' hY' (fun z hz ↦ by
     obtain ⟨ξ, hξ, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hξ, hy⟩) fun β hβ ↦ by
@@ -146,11 +146,11 @@ private theorem exists_colour (hW : W = aleph1In N) (hZ : Z ∈ N) (hR : R ∈ N
   have hηN := trans hWN hη
   let A := ZFSet.sep (fun ξ ↦ ∃ y ∈ Z, ∃ z ∈ W, ZFSet.pair z η ∈ R ∧
     ZFSet.pair z (ZFSet.pair ξ y) ∈ T) W
-  have hA : A ∈ N := sep_mem' hWN (by definable_terms)
+  have hA : A ∈ N := sep_mem' hWN (by zfdef)
   have hRn : Definable2 N (fun n ξ ↦ ∃ y ∈ Z, ∃ z ∈ W, ZFSet.pair z n ∈ c ∧ ZFSet.pair z η ∈ R ∧
       ZFSet.pair z (ZFSet.pair ξ y) ∈ T) := by
     unfold Definable2
-    definable_terms
+    zfdef
   obtain ⟨n, hn, h⟩ := exists_unbounded_piece (N := N) omega_mem isCountableIn_omega hA hRn
     (fun β hβ ↦ by
       by_contra! hb
@@ -185,7 +185,7 @@ theorem Clustered.exists_covers_or_bounds (hW : W = aleph1In N) (hZ : Z ∈ N) (
     ZFSet.pair z (ZFSet.pair ξ y) ∈ T) W Z
   have hA : A ∈ N := pairSep_mem (by
     unfold Definable2
-    definable_terms) hWN hZ
+    zfdef) hWN hZ
   obtain ⟨η, y, hηy, e, he, hcov⟩ := h A hA (fun z hz ↦ by
     obtain ⟨ξ, hξ, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hξ, hy⟩) fun β hβ ↦ by
@@ -202,7 +202,7 @@ theorem Clustered.exists_covers_or_bounds (hW : W = aleph1In N) (hZ : Z ∈ N) (
       ZFSet.pair z (ZFSet.pair ξ y') ∈ T ∧ (∃ i ∈ ran σ, ZFSet.pair j i ∈ σ ∧ ZFSet.pair ξ i ∈ r) ∧
         ∀ m ∈ j, m ∉ y → m ∉ y') := by
     unfold Definable2
-    definable_terms
+    zfdef
   obtain ⟨z, hz, hzf, hzs⟩ := exists_selector_of_definable hω hWN hP fun j hj ↦ by
     obtain ⟨ξ, y', h1, h2, h3⟩ := hcov _ (hFs y hy j hj) (fun m hm ↦ (ZFSet.mem_sdiff.mp hm).2) _
       (hσe j hj)
@@ -246,7 +246,7 @@ theorem Linked.exists_covers_or_bounds {d : EscapeData.{u}} (hd : d.In N)
       ZFSet.pair (ZFSet.pair y v) w ∈ j) d.W d.Z
   have hA : A ∈ N := pairSep_mem (by
     unfold Definable2
-    definable_terms) hWN hZN
+    zfdef) hWN hZN
   obtain ⟨η, w, hηw, e, he, hcov⟩ := h A hA (fun z hz ↦ by
     obtain ⟨ξ, hξ, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hξ, hy⟩) fun β hβ ↦ by
@@ -318,7 +318,7 @@ theorem catchesLabelled_succ (hZ : Z ∈ M.carrier) (hF : F ∈ M.carrier)
       LabelCoversAt (aleph1In M.carrier) Z F r E R T q ∨ LabelBoundsAt (aleph1In M.carrier) Z R T q)
         (aleph1In M.carrier)) (sep_mem' hWN (by
       unfold LabelCoversAt LabelBoundsAt
-      definable_terms)) fun η hη ↦ by
+      zfdef)) fun η hη ↦ by
     obtain ⟨q, hq, hqη, h⟩ := h η hη
     exact ⟨q, ZFSet.mem_sep.mpr ⟨hq, h⟩, hq, hRe ▸ hqη⟩
   obtain ⟨hqW, hq | ⟨γ, hγ, hq⟩⟩ := ZFSet.mem_sep.mp hqD
@@ -338,7 +338,7 @@ theorem catchesLabelled_succ (hZ : Z ∈ M.carrier) (hF : F ∈ M.carrier)
       (∃ ξ ∈ aleph1In M.carrier, ∃ y' ∈ Z, ZFSet.pair θ (ZFSet.pair ξ y') ∈ T ∧
         ZFSet.pair ξ i ∈ r ∧ ∀ n ∈ O, n ∉ y') ∨
       ¬ ∃ ρ ∈ aleph1In M.carrier, ZFSet.pair ρ θ ∈ R ∧ ZFSet.pair ρ (apply q β) ∈ R)
-        (aleph1In M.carrier)) (sep_mem' hWN (by definable_terms)) fun ζ hζ ↦ by
+        (aleph1In M.carrier)) (sep_mem' hWN (by zfdef)) fun ζ hζ ↦ by
     rw [← hRe]
     by_cases hcomp : ∃ ρ ∈ aleph1In M.carrier, ZFSet.pair ρ ζ ∈ R ∧ ZFSet.pair ρ (apply q β) ∈ R
     · obtain ⟨ρ, hρ, hρζ, hρq⟩ := hcomp
@@ -377,9 +377,9 @@ theorem catchesLabelled_limit {α K : ZFSet.{u}} (hZ : Z ∈ M.carrier) (hα : B
       (∀ x ∈ α, ∀ ζ ∈ aleph1In M.carrier, ZFSet.pair x ζ ∈ p → x ∈ β) ∧
         ∃ y ∈ Z, ZFSet.pair p (ZFSet.pair ξ y) ∈ D) := by
     unfold Definable2
-    definable_terms
+    zfdef
   have hA : ZFSet.sep (fun ξ ↦ ∃ y ∈ Z, ZFSet.pair ξ y ∈ Y) (aleph1In M.carrier) ∈
-      (M.extend _ hG).carrier := sep_mem' hWG (by definable_terms)
+      (M.extend _ hG).carrier := sep_mem' hWG (by zfdef)
   obtain ⟨β, hβK, hβu⟩ := exists_unbounded_piece (N := (M.extend _ hG).carrier) (hMG hK)
     (hKc.in_larger_model hMG) hA hR (fun β hβ ↦ by
       obtain ⟨ξ, y, hξy, hβξ⟩ := hu β (h1 ▸ hβ)
@@ -414,7 +414,7 @@ theorem catchesLabelled_limit {α K : ZFSet.{u}} (hZ : Z ∈ M.carrier) (hα : B
     (aleph1In M.carrier) Z
   have hA : A ∈ (M.extend _ hKβ).carrier := pairSep_mem (by
     unfold Definable2
-    definable_terms) hWK hZK
+    zfdef) hWK hZK
   have hAY {ξ y : ZFSet.{u}} (h : ZFSet.pair ξ y ∈ A) : ZFSet.pair ξ y ∈ Y := by
     obtain ⟨hξ, hy, p, hp, hpD⟩ := pair_mem_pairSep.mp h
     exact (hYD _ (ZFSet.pair_mem_prod.mpr ⟨hξ, hy⟩)).mpr ⟨p, (hkm.mp hp).1, hpD⟩

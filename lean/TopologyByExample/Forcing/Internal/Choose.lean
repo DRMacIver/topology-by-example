@@ -46,7 +46,7 @@ theorem HasInjectionIn.cover (h : HasInjectionIn V A I) (ha : A ∈ V) (hi : I �
   have he : Definable2 V (fun a b ↦ a = b) := DefinablePred.eq nonempty 0 1
   obtain ⟨g, hg, hf, hs⟩ := h.select ha hi ha hne he
   have hd : Definable2 V (fun i b ↦ R (apply g i) b) :=
-    hr.app (FormulaMeta.defTerm_apply (.const hg) (.var 0)) (.var 1)
+    hr.app (DefTerm.apply (.const hg) (.var 0)) (.var 1)
   obtain ⟨f, hm, _, _, _, hv⟩ :=
     exists_selector_in_model hi hd fun _ hi ↦ hw _ (apply_mem_codomain hf hi)
   refine ⟨f, hm, fun i hi ↦ ⟨_, apply_mem_codomain hf hi, hv i hi⟩, ?_⟩

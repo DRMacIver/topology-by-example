@@ -217,7 +217,7 @@ theorem readsGerm_iff : ReadsGerm (M.extend _ hx).carrier
   rintro ⟨z, hz, hb, hs⟩
   obtain ⟨F, -, D, hD, hF, hF'⟩ := exists_selector_in_model (entries_mem wide)
     (show Definable2 M.carrier fun a y ↦ y = apply X a from
-      DefinablePred.eq' (.var 1) (FormulaMeta.defTerm_apply (.const hX) (.var 0)))
+      DefinablePred.eq' (.var 1) (DefTerm.apply (.const hX) (.var 0)))
     fun a ha ↦ ⟨_, apply_mem hX (trans (entries_mem wide) ha), rfl⟩
   let U := insert W.code (insert Z.code D)
   obtain ⟨v, hvm, hv, hd⟩ := I.prev.poset.exists_evaluates (T := tc U)
@@ -340,7 +340,7 @@ theorem Iter.exists_step_table (K : C.Iter f δ) (hΦ : Uniform Φ) {π : ℕ �
     refine (hname 3).and ((hname 2).and ((hname 1).and (.and ?_ (.and ?_ ?_))))
     · exact (tableCode_def h0).substitute (.cons hP (.cons hL (.cons (.var 3)
         (.cons (.const hΩ) (.cons (.const hΩ) (.last (.var 0)))))))
-    · exact .eq' (FormulaMeta.defTerm_apply (.const K.book) (.var 4))
+    · exact .eq' (DefTerm.apply (.const K.book) (.var 4))
         (((row_term true).defTerm _).substitute (.cons hP (.cons hL (.last (.var 0)))))
     refine hΨ.forced_def hP hL (.const h0) (.cons (.var 2) (.cons (.var 1) (.cons (.var 3)
       (.cons (.const (check_mem h0 hΩ)) fun n ↦ FormulaMeta.defTerm_check h0
@@ -433,8 +433,8 @@ theorem Iter.germPair_def (K : C.Iter f δ) (hy : Y ∈ M.carrier) :
   | 8 => exact pool_term hs
   | 9 => exact rel_term K.book hs
   | 10 => exact ht
-  | 11 => exact FormulaMeta.defTerm_apply (.const hy) hs
-  | 12 => exact FormulaMeta.defTerm_apply (.const hy) hi
+  | 11 => exact DefTerm.apply (.const hy) hs
+  | 12 => exact DefTerm.apply (.const hy) hi
   | n + 13 => exact .const (empty_mem _)
 
 /-- The relation on graphs has its intended meaning at every generic. -/
@@ -510,7 +510,7 @@ theorem Iter.exists_germ_table (K : C.Iter f δ) (hy : Y ∈ M.carrier) (hT : T 
     have hg := graphAt_def (C := C) K.book hy
     refine .and (hg.app (DefTerm.insert (.var 0) (.var 0)) (.var 1))
       (.and (hg.app (.var 0) (.var 2)) (.ex' (.ex' (.ex' (.ex' (.and
-        (.eq' (FormulaMeta.defTerm_apply (.const hT) (.var 4))
+        (.eq' (DefTerm.apply (.const hT) (.var 4))
           (.pair (.var 3) (.pair (.var 2) (.pair (.var 1) (.var 0)))))
         ((K.germPair_def hy).substitute (.cons (.var 4) (.cons (.var 3) (.cons (.var 1)
           (.cons (.var 0) (.cons (.var 5) (.last (.var 6))))))))))))))

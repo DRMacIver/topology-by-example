@@ -59,7 +59,7 @@ private theorem discs_mem (hT : T ∈ N) : discs N T ∈ N := by
   have hTr := ran_mem hT
   refine sep_mem' (b3FinSubsetsIn_mem (prod_mem hW hw)) ?_
   unfold Disc Nb
-  definable_terms
+  zfdef
 
 private theorem empty_mem_discs : ∅ ∈ discs N T :=
   mem_discs.mpr ⟨ZFSet.empty_subset _, by simp,
@@ -71,7 +71,7 @@ private noncomputable def discPoset (hT : T ∈ N) : ForcingPoset N where
   le := ZFSet.pairSep (fun a b ↦ b ⊆ a) (discs N T) (discs N T)
   one := ∅
   P_mem := discs_mem hT
-  le_mem := pairSep_mem (by unfold Definable2; definable_terms) (discs_mem hT) (discs_mem hT)
+  le_mem := pairSep_mem (by unfold Definable2; zfdef) (discs_mem hT) (discs_mem hT)
   one_mem := empty_mem N
   one_mem_P := empty_mem_discs
   le_subset := Filling.pairSep_subset
@@ -133,7 +133,7 @@ private theorem hasCCC (hT : T ∈ N) (h : IsDenseSystemIn N T) : HasCCC N (disc
     pair_apply_mem hin ((dom_eq_of_isFunc hif).symm ▸ hc)
   let D := ZFSet.pairSep (fun c x ↦ ∃ F ∈ discs N T, ZFSet.pair c F ∈ i ∧ ∃ n ∈ ZFSet.omega.{u},
     ZFSet.pair x n ∈ F) (aleph1In N) (aleph1In N)
-  have hD : D ∈ N := pairSep_mem (by unfold Definable2; definable_terms) hW hW
+  have hD : D ∈ N := pairSep_mem (by unfold Definable2; zfdef) hW hW
   have hDm {c x : ZFSet.{u}} (hc : c ∈ aleph1In N) :
       ZFSet.pair c x ∈ D ↔ ∃ n, ZFSet.pair x n ∈ apply i c := by
     refine pair_mem_pairSep.trans ⟨?_, fun ⟨n, hn⟩ ↦ ?_⟩
@@ -152,7 +152,7 @@ private theorem hasCCC (hT : T ∈ N) (h : IsDenseSystemIn N T) : HasCCC N (disc
   obtain ⟨k, hk, hku⟩ := exists_unbounded_piece (N := N) hw isCountableIn_omega hW
     (R := fun k c ↦ ∃ G ∈ b3FinSubsetsIn N (aleph1In N), (∀ x ∈ aleph1In N, ZFSet.pair c x ∈ D →
       x ∈ G) ∧ Fits (b3FinSubsetsIn N (ZFSet.prod ZFSet.omega (aleph1In N))) k G) (by
-        unfold Definable2 Fits; definable_terms) hu subset_rfl fun c hc ↦ by
+        unfold Definable2 Fits; zfdef) hu subset_rfl fun c hc ↦ by
       obtain ⟨G, hG, hGm⟩ := hDf hc
       obtain ⟨k, hk⟩ := ((hΦ G).mp hG).2.exists_encard_eq_coe
       exact ⟨_, zfNat_mem_omega k, G, hG, fun x _ hx ↦ (hGm x).mpr hx,
@@ -162,7 +162,7 @@ private theorem hasCCC (hT : T ∈ N) (h : IsDenseSystemIn N T) : HasCCC N (disc
   let J₁ := ZFSet.sep (fun c ↦ ∃ G ∈ b3FinSubsetsIn N (aleph1In N), (∀ x ∈ aleph1In N,
     ZFSet.pair c x ∈ D → x ∈ G) ∧ Fits (b3FinSubsetsIn N (ZFSet.prod ZFSet.omega (aleph1In N)))
       (zfNat.{u} k) G) (aleph1In N)
-  have hJ₁ : J₁ ∈ N := sep_mem' hW (by unfold Fits; definable_terms)
+  have hJ₁ : J₁ ∈ N := sep_mem' hW (by unfold Fits; zfdef)
   obtain ⟨J, hJ, hJJ, hJu, r, hr, hrJ, hrt⟩ := exists_root hD hJ₁ ZFSet.sep_subset
     (fun β hβ ↦ by
       obtain ⟨c, hc, h, hβc⟩ := hku β hβ
@@ -173,7 +173,7 @@ private theorem hasCCC (hT : T ∈ N) (h : IsDenseSystemIn N T) : HasCCC N (disc
   obtain ⟨hrW, hrf⟩ := (hΦ r).mp hr
   have hrN := trans hΦN hr
   obtain ⟨j, hj, hjf, hjs⟩ := exists_selector_of_definable (M := N) (P := fun β c ↦ β ∈ c) hW hJ
-    (by unfold Definable2; definable_terms) hJu
+    (by unfold Definable2; zfdef) hJu
   have hjn := isFunction_of_isFunc hjf
   have hjJ {β : ZFSet.{u}} (hβ : β ∈ aleph1In N) : apply j β ∈ J := apply_mem_codomain hjf hβ
   have hjp {β : ZFSet.{u}} (hβ : β ∈ aleph1In N) : ZFSet.pair β (apply j β) ∈ j :=
@@ -181,7 +181,7 @@ private theorem hasCCC (hT : T ∈ N) (h : IsDenseSystemIn N T) : HasCCC N (disc
   let V := ZFSet.pairSep (fun β x ↦ ∃ c ∈ J, ZFSet.pair β c ∈ j ∧ ∃ F ∈ discs N T,
     ZFSet.pair c F ∈ i ∧ ∃ y ∈ aleph1In N, y ∉ r ∧ ∃ m ∈ ZFSet.omega.{u}, ZFSet.pair y m ∈ F ∧
       Nb T y m x) (aleph1In N) (aleph1In N)
-  have hV : V ∈ N := pairSep_mem (by unfold Definable2 Nb; definable_terms) hW hW
+  have hV : V ∈ N := pairSep_mem (by unfold Definable2 Nb; zfdef) hW hW
   have hVm {β x : ZFSet.{u}} (hβ : β ∈ aleph1In N) : ZFSet.pair β x ∈ V ↔ ∃ y ∈ aleph1In N,
       y ∉ r ∧ ∃ m ∈ ZFSet.omega.{u}, ZFSet.pair y m ∈ apply i (apply j β) ∧ Nb T y m x := by
     refine pair_mem_pairSep.trans ⟨?_, fun ⟨y, hy, hyr, m, hm, hym, hx⟩ ↦ ?_⟩
@@ -282,12 +282,12 @@ private theorem exists_disjoint {Z : ZFSet.{u}} (hZ : Z ∈ N) (hZu : ¬ IsCount
     ZFSet.pair (ZFSet.pair c (zfNat.{u} k)) ξ ∈ ι ∧ ZFSet.pair ξ z ∈ i) Z
   have hQ (k : ℕ) : Q k ∈ N := by
     have hk : zfNat.{u} k ∈ N := trans hw (zfNat_mem_omega k)
-    exact sep_mem' hZ (by definable_terms)
+    exact sep_mem' hZ (by zfdef)
   have hQu (k : ℕ) : ¬ IsCountableIn N (Q k) := fun hc ↦ by
     have hk : zfNat.{u} k ∈ N := trans hw (zfNat_mem_omega k)
     obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable (M := N) (P := fun c z ↦
       ∃ ξ ∈ aleph1In N, ZFSet.pair (ZFSet.pair c (zfNat.{u} k)) ξ ∈ ι ∧ ZFSet.pair ξ z ∈ i) hW
-        (hQ k) (by unfold Definable2; definable_terms) fun c hc ↦ by
+        (hQ k) (by unfold Definable2; zfdef) fun c hc ↦ by
           have hck := ZFSet.pair_mem_prod.mpr ⟨hc, zfNat_mem_omega k⟩
           have h₁ := pair_apply_mem (isFunction_of_isFunc hιf) ((dom_eq_of_isFunc hιf).symm ▸ hck)
           have h₂ := apply_mem_codomain hιf hck
@@ -323,7 +323,7 @@ theorem not_existsDenseSystemIn_of_martinAxiomAleph1In (hMA : MartinAxiomAleph1I
   have hE := isFins_b3FinSubsetsIn (prod_mem hW hw)
   obtain ⟨𝒟, h𝒟, h𝒟i, h𝒟d, hm⟩ := Filling.exists_dense_family (discPoset hT)
     (R := fun γ F ↦ ∃ x ∈ aleph1In N, γ ∈ x ∧ ∃ n ∈ ZFSet.omega.{u}, ZFSet.pair x n ∈ F)
-    (by unfold Definable2; definable_terms) fun γ hγ F hF ↦ by
+    (by unfold Definable2; zfdef) fun γ hγ F hF ↦ by
       obtain ⟨hFs, hFf, hFd⟩ := mem_discs.mp hF
       have hK := finite_points hFf
       have hKW : ∀ x ∈ {x | ∃ n, ZFSet.pair x n ∈ F}, x ∈ aleph1In N := fun x ⟨n, hn⟩ ↦
@@ -360,7 +360,7 @@ theorem not_existsDenseSystemIn_of_martinAxiomAleph1In (hMA : MartinAxiomAleph1I
             (hasInjectionIn_refl hW) (hasInjectionIn_of_subset hw omega_subset_aleph1In))))
     𝒟 h𝒟 h𝒟i h𝒟d
   let Z := ZFSet.sep (fun x ↦ ∃ F ∈ H, ∃ n ∈ ZFSet.omega.{u}, ZFSet.pair x n ∈ F) (aleph1In N)
-  have hZ : Z ∈ N := sep_mem' hW (by definable_terms)
+  have hZ : Z ∈ N := sep_mem' hW (by zfdef)
   have hZu : ¬ IsCountableIn N Z := fun hc ↦ by
     obtain ⟨b, hb, hZb⟩ := exists_bound_of_isCountableIn_aleph1 hZ ZFSet.sep_subset hc
     obtain ⟨F, hF, hFD⟩ := hHD _ (hm b hb)

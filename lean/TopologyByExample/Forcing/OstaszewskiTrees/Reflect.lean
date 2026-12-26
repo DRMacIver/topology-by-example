@@ -83,7 +83,7 @@ theorem exists_height (hT : T ∈ N) (hY : Y ∈ N) (hYs : Y ⊆ aleph1In N)
   -- late points of `Y` with neighbourhoods missing the earlier points
   obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable (M := N)
     (P := fun β y ↦ y ∈ Y ∧ y ∉ β ∧ ∃ k ∈ ZFSet.omega.{u}, ∀ z ∈ Y, z ∈ β → ¬ Nb T y k z)
-    hW hW (by unfold Definable2 Nb; definable_terms) fun β hβ ↦ by
+    hW hW (by unfold Definable2 Nb; zfdef) fun β hβ ↦ by
       obtain ⟨β', hβ', hββ, hcβ⟩ : ∃ β' ∈ aleph1In N, β ⊆ β' ∧ c ∈ β' := by
         rcases (hWo.mem hβ).mem_trichotomous (hWo.mem (hs hc)) with h' | h' | h'
         · exact ⟨_, hs hc, (hWo.mem (hs hc)).isTransitive _ h', ZFSet.mem_insert _ _⟩
@@ -107,7 +107,7 @@ theorem exists_height (hT : T ∈ N) (hY : Y ∈ N) (hYs : Y ⊆ aleph1In N)
   let C := ZFSet.sep (fun β ↦ ∀ γ ∈ β, ∀ v ∈ aleph1In N, ZFSet.pair γ v ∈ g →
     ∀ s ∈ aleph1In N, v ∈ s → (∀ z ∈ s, z ∈ v ∨ z = v) → ∀ a ∈ aleph1In N, ZFSet.pair s a ∈ g →
       a ∈ β) (aleph1In N)
-  have hC : C ∈ N := sep_mem' hW (by definable_terms)
+  have hC : C ∈ N := sep_mem' hW (by zfdef)
   have hCm {β γ : ZFSet.{u}} (hβ : β ∈ C) (hγ : γ ∈ β) :
       apply g (insert (apply g γ) (apply g γ)) ∈ β := by
     obtain ⟨hβW, h'⟩ := ZFSet.mem_sep.mp hβ
@@ -116,7 +116,7 @@ theorem exists_height (hT : T ∈ N) (hY : Y ∈ N) (hYs : Y ⊆ aleph1In N)
     exact h' γ hγ _ (hgW hγW) (hgp hγW) _ hv (ZFSet.mem_insert _ _)
       (fun z hz ↦ (ZFSet.mem_insert_iff.mp hz).symm) _ (hgW hv) (hgp hv)
   let Z := ZFSet.sep (fun z ↦ ∃ β ∈ C, ZFSet.pair β z ∈ g) (aleph1In N)
-  have hZ : Z ∈ N := sep_mem' hW (by definable_terms)
+  have hZ : Z ∈ N := sep_mem' hW (by zfdef)
   have hZm {β : ZFSet.{u}} (hβ : β ∈ C) : apply g β ∈ Z :=
     ZFSet.mem_sep.mpr ⟨hgW (ZFSet.sep_subset hβ), β, hβ, hgp (ZFSet.sep_subset hβ)⟩
   have hnot {x y : ZFSet.{u}} (hx : x ∈ aleph1In N) (hy : y ∈ aleph1In N) (hxy : x ∉ y) :

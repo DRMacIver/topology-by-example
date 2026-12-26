@@ -78,7 +78,7 @@ theorem LabelledUnbounded.catches {N₀ : Set ZFSet.{u}} [TransitiveModel N₀]
         (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega F))
   have hD : D ∈ N := by
     refine sep_mem' (prod_mem hω (prod_mem hω hF)) ?_
-    definable_terms
+    zfdef
   obtain ⟨ρ, hρ, hD'⟩ := h D hD
   obtain ⟨η, y, hηy, hρη⟩ := hu ρ hρ
   obtain ⟨hη, hy⟩ := ZFSet.pair_mem_prod.mp (hYs hηy)
@@ -124,7 +124,7 @@ theorem LabelledUnbounded.of_catches {N₀ : Set ZFSet.{u}} [TransitiveModel N�
       ∀ n ∈ ZFSet.omega.{u}, k ⊆ n → ∀ v ∈ ZFSet.omega.{u}, At F D y n v →
         ZFSet.pair ξ (ZFSet.pair n v) ∉ B) := by
     unfold Definable2 At
-    definable_terms
+    zfdef
   obtain ⟨k, hk, hu⟩ := exists_unbounded_piece hω isCountableIn_omega h1 hR
     (fun β hβ ↦ ⟨insert β β, isLimitOrdinal_aleph1In.2.2 β hβ, ZFSet.mem_insert _ _⟩) (fun _ h ↦ h)
     fun ξ hξ ↦ by
@@ -140,7 +140,7 @@ theorem LabelledUnbounded.of_catches {N₀ : Set ZFSet.{u}} [TransitiveModel N�
         ZFSet.pair ξ (ZFSet.pair n v) ∉ B) (aleph1In N) Z
   have hY : Y ∈ N := pairSep_mem (by
     unfold Definable2 At
-    definable_terms) h1 hZ
+    zfdef) h1 hZ
   obtain ⟨η, y, hηy, e, he, hc⟩ := h k hk Y hY (fun z hz ↦ by
     obtain ⟨ξ, hξ, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hξ, hy⟩) fun β hβ ↦ by
@@ -164,7 +164,7 @@ theorem LabelledUnbounded.unbounded {N : Set ZFSet.{u}} [TransitiveModel N]
         (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega {∅})) ∈ N := by
     have h0 := empty_mem N
     refine sep_mem' (prod_mem hw (prod_mem hw hF0)) ?_
-    definable_terms
+    zfdef
   obtain ⟨ρ, hρ, h⟩ := h _ hD'
   refine ⟨ρ, hρ, fun m hm ↦ ?_⟩
   obtain ⟨n, hn, hmn, v, hv, ⟨U, -, -, hU⟩, hB⟩ := h ∅ hZ (fun n hn ↦ by

@@ -58,7 +58,7 @@ private theorem lookExam_term {V : Set ZFSet.{u}} [TransitiveModel V] {S t k k' 
     {T : Fin 6 → ZFSet.{u}} (hs : S ∈ V) (he : Program.entries S ∈ V) (ht : t ∈ V) (hk : k ∈ V)
     (hk' : k' ∈ V) (hT : ∀ i, T i ∈ V) :
     DefTerm V fun ρ ↦ lookExam S t k k' T (ρ 3) (ρ 2) (ρ 1) (ρ 0) := by
-  have look {a b} (ha : DefTerm V a) (hb : DefTerm V b) := FormulaMeta.defTerm_apply ha hb
+  have look {a b} (ha : DefTerm V a) (hb : DefTerm V b) := DefTerm.apply ha hb
   have hx := changeAt_term hk hs he (look (.const ht) (.var 2)) (look (.const ht) (.var 1))
     (.var 0)
   have hz (i i') := look (.const (hT i))
@@ -82,7 +82,7 @@ theorem BorelSteps.exists_exam_table (B : BorelSteps L X S)
   obtain ⟨t, ht, W, hW, htW, hconst⟩ := exists_selector_in_model hE
     (R := fun A a ↦ ∀ i ∈ insert δ δ, apply a i = A) (by
       zfdef
-      exact FormulaMeta.defTerm_apply (.var 2) (.var 0))
+      exact DefTerm.apply (.var 2) (.var 0))
     fun A hA ↦ by
       have hA' := trans hE hA
       obtain ⟨a, ha, -, h⟩ := CaptureVertices.collect_sets hI hA'

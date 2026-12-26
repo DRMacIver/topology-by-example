@@ -89,7 +89,7 @@ theorem unbounded_succ (hZ : Z ∈ M.carrier) (hF : F ∈ M.carrier) (hA : A ∈
       ∃ n ∈ ZFSet.omega.{u}, ∀ θ ∈ aleph1In M.carrier, ZFSet.pair θ ξ ∈ R →
         ¬ ∃ v ∈ ZFSet.omega.{u}, ∃ U ∈ F, (∀ k ∈ U, k ∉ y) ∧
           ZFSet.pair θ (ZFSet.pair n (ZFSet.pair v U)) ∈ T) (aleph1In M.carrier))
-      (sep_mem' hWN (by definable_terms)) fun ζ hζ ↦ by
+      (sep_mem' hWN (by zfdef)) fun ζ hζ ↦ by
     rw [← hRe]
     by_cases hc : ∀ η ∈ aleph1In M.carrier, ZFSet.pair η ζ ∈ R → ∀ n ∈ ZFSet.omega.{u},
         ∃ θ ∈ aleph1In M.carrier, ZFSet.pair θ η ∈ R ∧ ∃ v ∈ ZFSet.omega.{u}, ∃ U ∈ F,
@@ -112,7 +112,7 @@ theorem unbounded_succ (hZ : Z ∈ M.carrier) (hF : F ∈ M.carrier) (hA : A ∈
       (∃ n ∈ ZFSet.omega.{u}, m ⊆ n ∧ ∃ v ∈ ZFSet.omega.{u}, (∃ U ∈ F, (∀ k ∈ U, k ∉ y) ∧
         ZFSet.pair θ (ZFSet.pair n (ZFSet.pair v U)) ∈ T) ∧ ZFSet.pair ρ (ZFSet.pair n v) ∈ A) ∨
       ¬ ∃ σ ∈ aleph1In M.carrier, ZFSet.pair σ θ ∈ R ∧ ZFSet.pair σ (apply p β) ∈ R)
-        (aleph1In M.carrier)) (sep_mem' hWN (by definable_terms)) fun ζ hζ ↦ by
+        (aleph1In M.carrier)) (sep_mem' hWN (by zfdef)) fun ζ hζ ↦ by
     rw [← hRe]
     by_cases hcomp : ∃ σ ∈ aleph1In M.carrier, ZFSet.pair σ ζ ∈ R ∧ ZFSet.pair σ (apply p β) ∈ R
     · obtain ⟨σ, hσ, hσζ, hσp⟩ := hcomp

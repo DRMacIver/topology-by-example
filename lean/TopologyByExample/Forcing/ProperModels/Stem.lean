@@ -102,7 +102,7 @@ theorem hasCCC_of_stems {Q : ForcingPoset V}
     pair_mem_pairSep
   have hc : c ∈ V := pairSep_mem (by
     unfold Definable2 HasStem
-    definable_terms) hP omega_mem
+    zfdef) hP omega_mem
   refine Narrow.hasCCC_of_colouring hc ⟨fun z hz ↦ ?_, fun x hx ↦ ?_⟩ fun x _ y _ n hx hy ↦ ?_
   · obtain ⟨x, hx, n, hn, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hx, hn⟩

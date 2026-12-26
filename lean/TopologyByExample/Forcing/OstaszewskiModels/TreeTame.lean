@@ -64,11 +64,11 @@ private theorem exists_countable_predense {W : ZFSet.{u}} (P : ForcingPoset N) (
   have hPN := P.P_mem
   have hlN := P.le_mem
   let D := ZFSet.sep (fun p ↦ ∃ q ∈ Q, ZFSet.pair p q ∈ P.le) P.P
-  have hD : D ∈ N := sep_mem' hPN (by definable_terms)
+  have hD : D ∈ N := sep_mem' hPN (by zfdef)
   obtain ⟨A, hA, hAD, hAm⟩ := exists_max_antichain_in_subset P hD ZFSet.sep_subset
   obtain ⟨hAN, hAa⟩ := (mem_antichainsIn P).mp hA
   obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable (M := N)
-    (P := fun p q ↦ ZFSet.pair p q ∈ P.le) hAN hQ (by unfold Definable2; definable_terms)
+    (P := fun p q ↦ ZFSet.pair p q ∈ P.le) hAN hQ (by unfold Definable2; zfdef)
       fun p hp ↦ (ZFSet.mem_sep.mp (hAD hp)).2
   have hfi := isFunction_of_isFunc hff
   have hfr {p : ZFSet.{u}} (hp : p ∈ A) : apply f p ∈ ran f :=
@@ -115,7 +115,7 @@ private theorem exists_bad_sequence (hΦ : IsFins (aleph1In N) Φ) (hR : R ∈ N
   have hgi := isFunction_of_isFunc hgf
   obtain ⟨z, hz, hzf, hzs⟩ := exists_selector_of_definable (M := N)
     (P := fun j ζ ↦ ζ ∈ C ∧ ∀ m ∈ j, ∀ q ∈ Q, ZFSet.pair m q ∈ g → ¬ Meet (aleph1In N) R ζ q)
-    hw hW (by unfold Definable2 Meet; definable_terms) fun j hj ↦ by
+    hw hW (by unfold Definable2 Meet; zfdef) fun j hj ↦ by
       obtain ⟨j, rfl⟩ := mem_omega_iff.mp hj
       obtain ⟨u, hu, huS⟩ := hΦ.exists_eq (S := {q | ∃ m < j, ZFSet.pair (zfNat.{u} m) q ∈ g})
         (((Finset.range j).finite_toSet.image fun m : ℕ ↦ apply g (zfNat.{u} m)).subset (by
@@ -156,7 +156,7 @@ theorem tame_of_clustered (hΦ : IsFins (aleph1In N) Φ) (P : ForcingPoset N)
     have hnN := trans hw hn
     obtain ⟨z, hz, hzf, hzC, hzq⟩ := exists_bad_sequence hΦ hRN hQ hQW hQc hp
       (C := ZFSet.sep (fun ζ ↦ ZFSet.pair ζ n ∈ c) (aleph1In N))
-      (sep_mem' hW (by definable_terms)) fun u hu huQ ↦ by
+      (sep_mem' hW (by zfdef)) fun u hu huQ ↦ by
         obtain ⟨ζ, hζ, h₁, h₂⟩ := hno u hu huQ
         exact ⟨ζ, hζ, ZFSet.mem_sep.mpr ⟨hζ, h₁⟩, h₂⟩
     obtain ⟨h0, h0c⟩ := ZFSet.mem_sep.mp (hzC ∅ ZFSet.omega_zero)
@@ -201,11 +201,11 @@ theorem exists_tables (hS : S ∈ N) (hEN : E ∈ N) (hΦN : Φ ∈ N) (he : e �
   refine ⟨ZFSet.pairSep (fun ζ x ↦ ∃ a ∈ Φ, ∃ U ∈ N, TreeCond ZFSet.omega (aleph1In N) E Φ S a U ∧
       ZFSet.pair ζ (ZFSet.pair a U) ∈ e ∧ x ∈ a) (aleph1In N) (aleph1In N), pairSep_mem (by
         unfold Definable2 TreeCond Width Fits Comp
-        definable_terms) hW hW,
+        zfdef) hW hW,
     ZFSet.pairSep (fun ζ x ↦ ∃ a ∈ Φ, ∃ U ∈ N, TreeCond ZFSet.omega (aleph1In N) E Φ S a U ∧
       ZFSet.pair ζ (ZFSet.pair a U) ∈ e ∧ x ∈ U) (aleph1In N) (aleph1In N), pairSep_mem (by
         unfold Definable2 TreeCond Width Fits Comp
-        definable_terms) hW hW, fun ζ hζ a ha U hU hc hζe x hx ↦ ⟨?_, ?_⟩⟩
+        zfdef) hW hW, fun ζ hζ a ha U hU hc hζe x hx ↦ ⟨?_, ?_⟩⟩
   · refine pair_mem_pairSep.trans ⟨?_, fun hxa ↦ ⟨hζ, hx, a, ha, U, hU, hc, hζe, hxa⟩⟩
     rintro ⟨-, -, b, hb, V, hV, hc', h', hxb⟩
     exact (h.unique hζ ha hb hU hV hc hc' hζe h').1 ▸ hxb
@@ -237,7 +237,7 @@ theorem hasCCC (hS : S ∈ N) (hT : IsTree N (aleph1In N) S) (hEN : E ∈ N)
     (R := fun k ζ ↦ ∃ a ∈ Φ, ∃ U ∈ N, TreeCond ZFSet.omega (aleph1In N) E Φ S a U ∧
       ZFSet.pair ζ (ZFSet.pair a U) ∈ e ∧ Width E Φ S k U) (by
         unfold Definable2 TreeCond Width Fits Comp
-        definable_terms) hu hAW fun ζ hζ ↦ by
+        zfdef) hu hAW fun ζ hζ ↦ by
       obtain ⟨a, ha, U, hU, hc, h'⟩ := h.total ζ (hAW hζ)
       obtain ⟨k, hk, hkU⟩ := hc.2.1
       exact ⟨k, hk, a, ha, U, hU, hc, h', hkU⟩
@@ -247,7 +247,7 @@ theorem hasCCC (hS : S ∈ N) (hT : IsTree N (aleph1In N) S) (hEN : E ∈ N)
   have hJ₁ : J₁ ∈ N := by
     refine sep_mem' hA ?_
     unfold TreeCond Width Fits Comp
-    definable_terms
+    zfdef
   obtain ⟨J, hJ, hJJ, hJu, y, hy, hyJ, hyt⟩ := exists_root hT₁ hJ₁
     (ZFSet.sep_subset.trans hAW) (fun β hβ ↦ by
       obtain ⟨ζ, hζ, h', hβζ⟩ := hku β hβ
@@ -261,7 +261,7 @@ theorem hasCCC (hS : S ∈ N) (hT : IsTree N (aleph1In N) S) (hEN : E ∈ N)
   let s (x : ZFSet.{u}) := ZFSet.sep (fun ζ ↦ ZFSet.pair ζ x ∈ T₂) (aleph1In N)
   have hsN {x : ZFSet.{u}} (hx : x ∈ aleph1In N) : s x ∈ N := by
     have := TransitiveModel.trans hW hx
-    exact sep_mem' hW (by definable_terms)
+    exact sep_mem' hW (by zfdef)
   let L := ZFSet.sep (fun x ↦ s x ∈ 𝒱) (aleph1In N)
   have hL : L ∈ N := by
     have h𝒱N := h𝒱.mem
@@ -275,7 +275,7 @@ theorem hasCCC (hS : S ∈ N) (hT : IsTree N (aleph1In N) S) (hEN : E ∈ N)
         ⟨fun h ↦ (hXj j h.1).mpr h.2, fun h ↦ ⟨h𝒱.subset X hX h, (hXj j (h𝒱.subset X hX h)).mp h⟩⟩
       exact this ▸ hX
     rw [this]
-    exact sep_mem' hW (by definable_terms)
+    exact sep_mem' hW (by zfdef)
   have hdata {ζ : ZFSet.{u}} (hζ : ζ ∈ J) : ∃ a ∈ Φ, ∃ U ∈ N,
       TreeCond ZFSet.omega (aleph1In N) E Φ S a U ∧ ZFSet.pair ζ (ZFSet.pair a U) ∈ e ∧
         Width E Φ S k U := (ZFSet.mem_sep.mp (hJJ hζ)).2
@@ -343,7 +343,7 @@ theorem tame (hCH : CHIn N) (hS : S ∈ N) (hT : IsTree N (aleph1In N) S) (hEN :
     ∃ a ∈ Φ, ∃ U ∈ N, TreeCond ZFSet.omega (aleph1In N) E Φ S a U ∧
       ZFSet.pair ζ (ZFSet.pair a U) ∈ e ∧ Width E Φ S k U) hW hw (by
         unfold Definable2 TreeCond Width Fits Comp
-        definable_terms) fun ζ hζ ↦ by
+        zfdef) fun ζ hζ ↦ by
       obtain ⟨a, ha, U, hU, hc, h'⟩ := h.total ζ hζ
       obtain ⟨k, hk, hkU⟩ := hc.2.1
       exact ⟨k, hk, a, ha, U, hU, hc, h', hkU⟩
@@ -352,7 +352,7 @@ theorem tame (hCH : CHIn N) (hS : S ∈ N) (hT : IsTree N (aleph1In N) S) (hEN :
     pair_apply_mem hfi ((dom_eq_of_isFunc hff).symm ▸ hζ)
   let A := ZFSet.pairSep (fun ζ x ↦ ZFSet.pair ζ x ∈ T₁ ∨ ZFSet.pair ζ x ∈ f) (aleph1In N)
     (aleph1In N)
-  have hA : A ∈ N := pairSep_mem (by unfold Definable2; definable_terms) hW hW
+  have hA : A ∈ N := pairSep_mem (by unfold Definable2; zfdef) hW hW
   have hAm {ζ x : ZFSet.{u}} (hζ : ζ ∈ aleph1In N) (hx : x ∈ aleph1In N) :
       ZFSet.pair ζ x ∈ A ↔ ZFSet.pair ζ x ∈ T₁ ∨ ZFSet.pair ζ x ∈ f :=
     pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨hζ, hx, h⟩⟩
@@ -368,7 +368,7 @@ theorem tame (hCH : CHIn N) (hS : S ∈ N) (hT : IsTree N (aleph1In N) S) (hEN :
   obtain ⟨hyW, hyf⟩ := (hΦ y).mp hy
   -- a bound for the second coordinates
   obtain ⟨α, hα, hαb⟩ := exists_countable_bound (N := N) hQ hQc (R := fun q γ ↦
-    ∀ x ∈ aleph1In N, ZFSet.pair q x ∈ T₂ → x ∈ γ) (by unfold Definable2; definable_terms)
+    ∀ x ∈ aleph1In N, ZFSet.pair q x ∈ T₂ → x ∈ γ) (by unfold Definable2; zfdef)
       fun q hq ↦ by
         obtain ⟨a, ha, U, hU, hc, hqe⟩ := h.total q (hQW hq)
         obtain ⟨k, hk, hkU⟩ := hc.2.1
@@ -384,7 +384,7 @@ theorem tame (hCH : CHIn N) (hS : S ∈ N) (hT : IsTree N (aleph1In N) S) (hEN :
   have hyN := TransitiveModel.trans hΦN hy
   obtain ⟨z, hz, hzf, hzC, hzq⟩ := exists_bad_sequence hΦ hRN hQ hQW hQc hp
     (C := ZFSet.sep (fun ζ ↦ Small (aleph1In N) A β y ζ) (aleph1In N))
-    (sep_mem' hW (by unfold Small; definable_terms)) fun u hu huQ ↦ by
+    (sep_mem' hW (by unfold Small; zfdef)) fun u hu huQ ↦ by
       obtain ⟨ζ, hζ, h₁, h₂⟩ := hno u hu huQ β hβ
       exact ⟨ζ, hζ, ZFSet.mem_sep.mpr ⟨hζ, h₁⟩, h₂⟩
   have hzi := isFunction_of_isFunc hzf
@@ -401,7 +401,7 @@ theorem tame (hCH : CHIn N) (hS : S ∈ N) (hT : IsTree N (aleph1In N) S) (hEN :
     rintro ⟨ζ, -, h1, h2⟩
     rwa [apply_eq_of_mem hzi h1]
   have hsN {T x : ZFSet.{u}} (hT : T ∈ N) (hx : x ∈ N) : s T x ∈ powersetIn N ZFSet.omega :=
-    (mem_powersetIn hw).mpr ⟨sep_mem' hw (by definable_terms), ZFSet.sep_subset⟩
+    (mem_powersetIn hw).mpr ⟨sep_mem' hw (by zfdef), ZFSet.sep_subset⟩
   have hco {T x : ZFSet.{u}} (hT : T ∈ N) (hx : x ∈ N) (h : s T x ∉ 𝒰) :
       ZFSet.omega \ s T x ∈ 𝒰 := (hU5 _ (hsN hT hx)).resolve_left h
   let L := ZFSet.sep (fun x ↦ s T₂ x ∈ 𝒰) (aleph1In N)
@@ -417,7 +417,7 @@ theorem tame (hCH : CHIn N) (hS : S ∈ N) (hT : IsTree N (aleph1In N) S) (hEN :
         ⟨fun h ↦ (hXj j h.1).mpr h.2, fun h ↦ ⟨hXω h, (hXj j (hXω h)).mp h⟩⟩
       exact this ▸ hX
     rw [this]
-    exact sep_mem' hW (by definable_terms)
+    exact sep_mem' hW (by zfdef)
   obtain ⟨r, hr, hrS⟩ := hΦ.exists_eq (S := {x | x ∈ y ∧ s T₁ x ∈ 𝒰}) (hyf.subset fun x h ↦ h.1)
     fun x hx ↦ hyW hx.1
   obtain ⟨K, hK⟩ : ∃ K : ℕ, ∀ n : ℕ, zfNat.{u} n ∈ y → n ≤ K := by
@@ -501,7 +501,7 @@ theorem exists_extend (hS : S ∈ N) (hT : IsTree N (aleph1In N) S)
   have hW := aleph1In_mem (M := N)
   have hxN := TransitiveModel.trans hW hx
   let V := ZFSet.sep (fun t ↦ ZFSet.pair t x ∈ S) (aleph1In N)
-  have hV : V ∈ N := sep_mem' hW (by definable_terms)
+  have hV : V ∈ N := sep_mem' hW (by zfdef)
   obtain ⟨b, hb, hbx⟩ := hΦ.exists_eq (Set.finite_singleton x) (by rintro _ rfl; exact hx)
   have hc' : TreeCond ZFSet.omega (aleph1In N) E Φ S b V := by
     refine ⟨ZFSet.sep_subset, ⟨_, zfNat_mem_omega 1, .of_chain hE hΦ ZFSet.sep_subset

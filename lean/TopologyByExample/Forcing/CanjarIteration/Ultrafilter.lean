@@ -67,7 +67,7 @@ theorem exists_enumeration (hch : CHIn N) {X : ZFSet.{u}} (hX : X ∈ N)
   refine ⟨ZFSet.sep (fun p ↦ ∃ α ∈ aleph1In N, ∃ x ∈ X, p = ZFSet.pair α x ∧
     ∃ D ∈ powersetIn N X, ZFSet.pair α D ∈ e ∧ x ∈ D) (ZFSet.prod (aleph1In N) X), ?_, ?_⟩
   · refine sep_mem' (prod_mem h1 hX) ?_
-    definable_terms
+    zfdef
   intro D hD hDX
   obtain ⟨α, hα, hαD⟩ := hes D ((mem_powersetIn hX).mpr ⟨hD, hDX⟩)
   refine ⟨α, hα, fun x ↦ ⟨fun h ↦ ?_, fun h ↦ ?_⟩⟩
@@ -110,7 +110,7 @@ private theorem exists_choices (hO : O ∈ N) (ho : ZFSet.IsOrdinal O) (hS : S �
   obtain ⟨T, hT, hTf, h⟩ := exists_recursion_of_definable (R := Choice N O S L E B C) hO ho
     (insert_mem hO hO) (ZFSet.mem_insert O O) (by
       unfold Definable3 Choice Consistent Fails Keeps Reach
-      definable_terms)
+      zfdef)
   refine ⟨T, hT, hTf, fun α hα ↦ h α hα ?_⟩
   by_cases hex : ∃ η ∈ O, Consistent N O S L E B C (insert (ZFSet.pair α η) (restrict T α))
   · obtain ⟨η, hη, h⟩ := hex
@@ -240,7 +240,7 @@ theorem exists_preserving (hch : CHIn N) (hst : Stems N S L E r) (hB : B ∈ N)
   have hrN := trans hS hst.root
   have hUN : U ∈ N := by
     refine sep_mem' (powersetIn_mem hωN) ?_
-    definable_terms
+    zfdef
   have hU {A} : A ∈ U ↔ A ∈ N ∧ A ⊆ ZFSet.omega ∧ {x | x ∈ A} ∈ W := by
     refine ZFSet.mem_sep.trans ?_
     rw [mem_powersetIn hωN, and_assoc]
@@ -260,7 +260,7 @@ theorem exists_preserving (hch : CHIn N) (hst : Stems N S L E r) (hB : B ∈ N)
         (ZFSet.prod S (ZFSet.prod ZFSet.omega ZFSet.omega))
       have hD : D ∈ N := by
         refine sep_mem' hX ?_
-        definable_terms
+        zfdef
       obtain ⟨α, hα, hαD⟩ := henum D hD fun _ h ↦ (ZFSet.mem_sep.mp h).1
       have hp := hprom α hα fun A' _ hA'ω hA'W s hs n hn ↦ by
         obtain ⟨k, hk, hk'⟩ := W.nonempty_of_mem (W.toFilter.inter_mem hAW hA'W)

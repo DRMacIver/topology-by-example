@@ -51,7 +51,7 @@ private theorem exists_strict_bound (hb : ¬ BoundingNumberEqAleph1In N) {E : ZF
   obtain ⟨k, hk, hkf, hks⟩ := exists_selector_of_definable (I := ZFSet.omega) (B := ZFSet.omega)
     (P := fun n v ↦ ∀ b ∈ ZFSet.omega.{u}, ZFSet.pair n b ∈ h → b ∈ v) hω hω (by
       unfold Definable2
-      definable_terms) fun n hn ↦ ⟨_, ZFSet.omega_succ (apply_mem_codomain hhf hn), fun b _ hb ↦ by
+      zfdef) fun n hn ↦ ⟨_, ZFSet.omega_succ (apply_mem_codomain hhf hn), fun b _ hb ↦ by
         rw [apply_eq_of_mem (isFunction_of_isFunc hhf) hb]
         exact ZFSet.mem_insert _ _⟩
   refine ⟨k, mem_omegaFunsIn.mpr ⟨hk, hkf⟩, fun g hg ↦ ?_⟩
@@ -86,7 +86,7 @@ private theorem exists_next_long (hb : ¬ BoundingNumberEqAleph1In N) {η T f : 
     (ZFSet.prod (insert η η) (omegaFunsIn N))
   have hU : U ∈ N := by
     refine sep_mem' (prod_mem hiN hF) ?_
-    definable_terms
+    zfdef
   have hUm {ξ g : ZFSet.{u}} : ZFSet.pair ξ g ∈ U ↔ g ∈ omegaFunsIn N ∧
       ((ξ ∈ η ∧ ZFSet.pair ξ g ∈ T) ∨ (ξ = η ∧ ZFSet.pair ξ g ∈ f)) := by
     refine ZFSet.mem_sep.trans ⟨?_, fun ⟨hg, h⟩ ↦ ?_⟩
@@ -172,7 +172,7 @@ theorem exists_long_family (hb : ¬ BoundingNumberEqAleph1In N)
     (ZFSet.prod (aleph2In N) (ZFSet.prod ZFSet.omega ZFSet.omega))
   have hB : B ∈ N := by
     refine sep_mem' (prod_mem h1 (prod_mem hω hω)) ?_
-    definable_terms
+    zfdef
   have hBm {ξ n v : ZFSet.{u}} : ZFSet.pair ξ (ZFSet.pair n v) ∈ B ↔ ξ ∈ aleph2In N ∧
       n ∈ ZFSet.omega.{u} ∧ v ∈ apply (apply T ξ) n := by
     refine ZFSet.mem_sep.trans ⟨?_, fun ⟨hξ, hn, hv⟩ ↦ ?_⟩
@@ -192,7 +192,7 @@ theorem exists_long_family (hb : ¬ BoundingNumberEqAleph1In N)
   · obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable (I := ZFSet.omega) (B := ZFSet.omega)
       (P := fun n v ↦ ZFSet.pair n v ∈ D) hω hω (by
         unfold Definable2
-        definable_terms) htot
+        zfdef) htot
     obtain ⟨η, hη, k, hk, hkg⟩ := hTd g (mem_omegaFunsIn.mpr ⟨hg, hgf⟩)
     refine ⟨η, hη, fun m hm ↦ ?_⟩
     obtain ⟨a, rfl⟩ := mem_omega_iff.mp hm
@@ -225,7 +225,7 @@ theorem not_dominatingNumberEqAleph1In_of_family {B T : ZFSet.{u}} (hB : B ∈ N
     (P := fun g ξ ↦ ∀ m ∈ ZFSet.omega.{u}, ∃ n ∈ ZFSet.omega.{u}, m ⊆ n ∧ ∃ v ∈ ZFSet.omega.{u},
       ZFSet.pair n v ∈ g ∧ ZFSet.pair ξ (ZFSet.pair n v) ∈ B) hE h2 (by
       unfold Definable2
-      definable_terms) fun g hg ↦ by
+      zfdef) fun g hg ↦ by
         obtain ⟨hgN, hgf⟩ := mem_omegaFunsIn.mp (hEF hg)
         exact hu g hgN fun n hn ↦ ⟨_, apply_mem_codomain hgf hn, pair_apply hgf hn⟩
   have hr := ran_mem hs

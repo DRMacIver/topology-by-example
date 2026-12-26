@@ -39,30 +39,6 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel MeasureTheory CanjarIteration
 
-/-- The value of a function at a term is a term. -/
-theorem termApply {N : Set ZFSet.{u}} [TransitiveModel N] {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}}
-    (ht : Term N t) (hs : Term N s) : Term N (fun ρ ↦ apply (t ρ) (s ρ)) := by
-  refine Term.map₂ (f := apply) ?_ (fun x hx y hy ↦ apply_mem hx hy) ht hs
-  have h : DefinablePred N (fun ρ ↦ ∀ w ∈ N, w ∈ ρ 0 ↔
-      ∃ b ∈ N, ZFSet.pair (ρ 2) b ∈ ρ 1 ∧ w ∈ b) := by
-    definable_terms
-  refine h.of_iff fun ρ hρ ↦ ?_
-  have hm (w : ZFSet.{u}) (hw : w ∈ N) : (∃ b ∈ N, ZFSet.pair (ρ 2) b ∈ ρ 1 ∧ w ∈ b) ↔
-      w ∈ apply (ρ 1) (ρ 2) := by
-    simp only [apply, ZFSet.mem_sUnion, ZFSet.mem_sep]
-    constructor
-    · exact fun ⟨b, _, h1, h2⟩ ↦ ⟨b, ⟨mem_ran.mpr ⟨_, h1⟩, h1⟩, h2⟩
-    · exact fun ⟨b, ⟨h, h1⟩, h2⟩ ↦ ⟨b, trans (ran_mem (hρ 1)) h, h1, h2⟩
-  constructor
-  · intro h
-    refine ZFSet.ext fun w ↦ ⟨fun hw ↦ ?_, fun hw ↦ ?_⟩
-    · have hwN := trans (hρ 0) hw
-      exact (hm w hwN).mp ((h w hwN).mp hw)
-    · have hwN := trans (apply_mem (hρ 1) (hρ 2)) hw
-      exact (h w hwN).mpr ((hm w hwN).mpr hw)
-  · intro h w hw
-    rw [hm w hw, h]
-
 /-- The condition `p` forces that `a` is related to `b`. -/
 @[expose] def Rel (E a b p : ZFSet.{u}) : Prop := ZFSet.pair p (ZFSet.pair a b) ∈ E
 
@@ -84,21 +60,21 @@ section Same
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {P : ForcingPoset M} {E γ : ZFSet.{u}}
 
 /-- Forcing the relation between terms is definable. -/
-theorem definable_rel (hE : E ∈ M) {t s r : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : Term M t)
-    (hs : Term M s) (hr : Term M r) : DefinablePred M (fun ρ ↦ Rel E (t ρ) (s ρ) (r ρ)) :=
-  Term.in_ (hr.pair (ht.pair hs)) (.const hE)
+theorem definable_rel (hE : E ∈ M) {t s r : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M t)
+    (hs : DefTerm M s) (hr : DefTerm M r) : DefinablePred M (fun ρ ↦ Rel E (t ρ) (s ρ) (r ρ)) :=
+  DefinablePred.mem' (hr.pair (ht.pair hs)) (.const hE)
 
 /-- Forcing the same predecessors is definable. -/
 theorem definable_same (hE : E ∈ M) (hγ : γ ∈ M) {t s r : (ℕ → ZFSet.{u}) → ZFSet.{u}}
-    (ht : Term M t) (hs : Term M s) (hr : Term M r) :
+    (ht : DefTerm M t) (hs : DefTerm M s) (hr : DefTerm M r) :
     DefinablePred M (fun ρ ↦ Same P E γ (t ρ) (s ρ) (r ρ)) := by
   have hP := P.P_mem
   have hle : Definable2 M P.Le := (P.delta0_le 0 1).toDefinable
-  refine definable_and (Term.in_ hr (.const hP)) (Term.ball (Q := fun q ρ ↦ P.Le q (r ρ) → ∀ a ∈ γ,
-    (Rel E a (t ρ) q ↔ Rel E a (s ρ) q)) (.const hP) (definable_imp
-      (hle.app_term (.var 0) (hr.lift 1))
-      (Term.ball (Q := fun a ρ ↦ Rel E a (t (fun i ↦ ρ (i + 1))) (ρ 0) ↔
-        Rel E a (s (fun i ↦ ρ (i + 1))) (ρ 0)) (.const hγ) (definable_iff
+  refine DefinablePred.and (.mem' hr (.const hP)) (.ball' (P := fun q ρ ↦ P.Le q (r ρ) → ∀ a ∈ γ,
+    (Rel E a (t ρ) q ↔ Rel E a (s ρ) q)) (.const hP) (DefinablePred.imp
+      (hle.app (.var 0) (hr.lift 1))
+      (DefinablePred.ball' (P := fun a ρ ↦ Rel E a (t (fun i ↦ ρ (i + 1))) (ρ 0) ↔
+        Rel E a (s (fun i ↦ ρ (i + 1))) (ρ 0)) (.const hγ) (DefinablePred.iff
           (definable_rel hE (.var 0) (ht.lift 2) (.var 1))
           (definable_rel hE (.var 0) (hs.lift 2) (.var 1))))))
 
@@ -167,12 +143,12 @@ theorem IsForcedTransitive.exists_types (h₀ : IsForcedTransitive M P p₀ E)
     let R (b p : ZFSet.{u}) := γ ∈ b ∧ P.Le p p₀ ∧
       ∀ i ∈ b, γ ⊆ i → ∀ q ∈ P.P, P.Le q p → ¬ Same P E γ i b q
     have hR : Definable2 M.carrier R := by
-      refine definable_and (Term.in_ (.const hγM) (.var 0)) (definable_and
-        (hle.app_term (.var 1) (.const hp₀M)) (Term.ball (Q := fun i ρ ↦ γ ⊆ i → ∀ q ∈ P.P,
-          P.Le q (ρ 1) → ¬ Same P E γ i (ρ 0) q) (.var 0) (definable_imp
-            (Term.subset (.const hγM) (.var 0)) (Term.ball (Q := fun q ρ ↦ P.Le q (ρ 2) →
-              ¬ Same P E γ (ρ 0) (ρ 1) q) (.const hPP) (definable_imp
-                (hle.app_term (.var 0) (.var 3))
+      refine DefinablePred.and (DefinablePred.mem' (.const hγM) (.var 0)) (DefinablePred.and
+        (hle.app (.var 1) (.const hp₀M)) (DefinablePred.ball' (P := fun i ρ ↦ γ ⊆ i → ∀ q ∈ P.P,
+          P.Le q (ρ 1) → ¬ Same P E γ i (ρ 0) q) (.var 0) (DefinablePred.imp
+            (.subset' (.const hγM) (.var 0)) (.ball' (P := fun q ρ ↦ P.Le q (ρ 2) →
+              ¬ Same P E γ (ρ 0) (ρ 1) q) (.const hPP) (DefinablePred.imp
+                (hle.app (.var 0) (.var 3))
                 (definable_same hE hγM (.var 1) (.var 2) (.var 0)).not)))))
     let Z := ZFSet.pairSep R W P.P
     have hZ : Z ∈ M.carrier := pairSep_mem hR hW hPP
@@ -199,7 +175,7 @@ theorem IsForcedTransitive.exists_types (h₀ : IsForcedTransitive M P p₀ E)
     have hY : Y ∈ N := by
       have hZN := hsub hZ
       refine sep_mem' (hsub hW) ?_
-      definable_terms
+      zfdef
     have hYm {b : ZFSet.{u}} : b ∈ Y ↔ ∃ p ∈ G, ZFSet.pair b p ∈ Z := by
       simp only [Y, ZFSet.mem_sep, mem_genericSet hG.subset]
       exact and_iff_right_of_imp fun ⟨p, _, h⟩ ↦ (hmem.mp h).1

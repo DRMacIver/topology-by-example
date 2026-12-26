@@ -114,7 +114,7 @@ private theorem exists_finite_types (h₀ : IsForcedTransitive M P p₀ E) (hP :
   have hn0 : (0 : ℝ) < n := (by positivity : 0 < 1 / ε).trans hn
   let F (ξ i : ZFSet.{u}) := Same P E γ i (apply h ξ)
   have hFd (ξ : ZFSet.{u}) (hξ : ξ ∈ M.carrier) : Definable2 M.carrier (F ξ) :=
-    definable_same hE hγM (.var 0) (termApply (.const hh) (.const hξ)) (.var 1)
+    definable_same hE hγM (.var 0) (DefTerm.apply (.const hh) (.const hξ)) (.var 1)
   have hFr (ξ : ZFSet.{u}) (hξ : ξ ∈ M.carrier) (i : ZFSet.{u}) (hi : i ∈ M.carrier) :
       IsRegularSet P (F ξ i) := isRegularSet_same hE h₀.regular hγM hi (apply_mem hh hξ)
   let T (ξ t p : ZFSet.{u}) := L ξ p ∧ ∀ i ∈ ran t, Perp P (F ξ i) p
@@ -127,22 +127,22 @@ private theorem exists_finite_types (h₀ : IsForcedTransitive M P p₀ E) (hP :
     simp [T]
   have hd : Definable2 M.carrier (fun ξ t ↦ m.bin n (T ξ t) ≤ 1) := by
     refine m.definable_bins (ι := Unit) n (fun _ ρ ↦ T (ρ 0) (ρ 1)) (fun _ ρ hρ ↦
-      (hLr _ (hρ 0)).avoid (hFd _ (hρ 0)) (hFr _ (hρ 0)) (hρ 1)) (fun _ ↦ definable_and
-        (hL.app_term (.var 1) (.var 0)) (definable_ballRan (Q := fun i ρ ↦
-          Perp P (F (ρ 1) i) (ρ 0)) (.var 2) ?_)) fun v ↦ v () ≤ 1
+      (hLr _ (hρ 0)).avoid (hFd _ (hρ 0)) (hFr _ (hρ 0)) (hρ 1)) (fun _ ↦ DefinablePred.and
+        (hL.app (.var 1) (.var 0)) (DefinablePred.ball' (P := fun i ρ ↦
+          Perp P (F (ρ 1) i) (ρ 0)) (DefTerm.ran (.var 2)) ?_)) fun v ↦ v () ≤ 1
     have h1 : Definable3 M.carrier (fun ξ i p ↦ Perp P (F ξ i) p) :=
       ((definable_perp (P := P) (S := fun ρ p ↦ F (ρ 0) (ρ 1) p) (definable_same hE hγM (.var 2)
-        (termApply (.const hh) (.var 1)) (.var 0))).reindex
+        (DefTerm.apply (.const hh) (.var 1)) (.var 0))).reindex
           (fun | 0 => 2 | 1 => 0 | _ => 1)).of_iff fun _ _ ↦ Iff.rfl
-    exact h1.app_term (.var 2) (.var 0) (.var 1)
+    exact h1.app (.var 2) (.var 0) (.var 1)
   obtain ⟨t, ht, hu⟩ := hJu.exists_fibre hJ hJs hfI hfIc hd fun ξ hξ ↦ by
     have hξM := M.model.trans hJ hξ
     have hp₀M := M.model.trans P.P_mem h₀.mem_P
     have hc : Definable2 M.carrier P.Compat := (P.delta0_compat 0 1).toDefinable
     let D (p : ZFSet.{u}) := (∃ i ∈ I, F ξ i p) ∨ ¬ P.Compat p p₀
     have hD : Definable1 M.carrier D :=
-      definable_or (Term.bex (Q := fun i ρ ↦ F ξ i (ρ 0)) (.const hI)
-        ((hFd ξ hξM).app_term (.var 0) (.var 1))) (hc.app_term (.var 0) (.const hp₀M)).not
+      DefinablePred.or (DefinablePred.bex' (P := fun i ρ ↦ F ξ i (ρ 0)) (.const hI)
+        ((hFd ξ hξM).app (.var 0) (.var 1))) (hc.app (.var 0) (.const hp₀M)).not
     obtain ⟨Q, hQ, -, hQε⟩ := m.exhaust_dense hD (fun p hp ↦ by
       by_cases hpc : P.Compat p p₀
       · obtain ⟨r, -, hrp, hr₀⟩ := hpc
@@ -186,7 +186,7 @@ private theorem exists_finite_types (h₀ : IsForcedTransitive M P p₀ E) (hP :
       _ = _ := by rw [mul_one_div_cancel hn0.ne', Nat.cast_one]
   have htM := trans hfI ht
   refine ⟨(finite_ran_of_mem_finSeqs ht).toFinset, fun i hi ↦ ?_, _,
-    sep_mem' hJ (hd.app_term (.var 0) (.const htM)), ZFSet.sep_subset, hu, fun ξ hξ ↦ ?_⟩
+    sep_mem' hJ (hd.app (.var 0) (.const htM)), ZFSet.sep_subset, hu, fun ξ hξ ↦ ?_⟩
   · obtain ⟨_, -, hf⟩ := mem_finSeqs.mp ht
     obtain ⟨k, hk⟩ := mem_ran.mp (show i ∈ ran t by simpa using hi)
     exact hIs (ZFSet.pair_mem_prod.mp (hf.1 hk)).2
@@ -220,10 +220,10 @@ theorem IsForcedTransitive.exists_homogeneous_residual (h₀ : IsForcedTransitiv
   have hTr (ξ : ZFSet.{u}) (hξ : ξ ∈ M.carrier) (i : ZFSet.{u}) (hi : i ∈ M.carrier) :
       IsRegularSet P (T ξ i) := isRegularSet_same hE h₀.regular hγM hi (apply_mem hh hξ)
   have hTd (ξ : ZFSet.{u}) (hξ : ξ ∈ M.carrier) : Definable2 M.carrier (T ξ) :=
-    definable_same hE hγM (.var 0) (termApply (.const hh) (.const hξ)) (.var 1)
+    definable_same hE hγM (.var 0) (DefTerm.apply (.const hh) (.const hξ)) (.var 1)
   have hTd3 : Definable3 M.carrier (fun ξ i p ↦ Perp P (T ξ i) p) :=
     ((definable_perp (P := P) (S := fun ρ p ↦ T (ρ 0) (ρ 1) p) (definable_same hE hγM (.var 2)
-      (termApply (.const hh) (.var 1)) (.var 0))).reindex
+      (DefTerm.apply (.const hh) (.var 1)) (.var 0))).reindex
         (fun | 0 => 2 | 1 => 0 | _ => 1)).of_iff fun _ _ ↦ Iff.rfl
   let B (ξ i : ZFSet.{u}) : Set m.X := (m.event (L ξ) ∩ m.event (T ξ i)) \
     ⋃ j ∈ I.filter fun j ↦ (j, i).1 ∈ (j, i).2, m.event (T ξ j)
@@ -246,10 +246,10 @@ theorem IsForcedTransitive.exists_homogeneous_residual (h₀ : IsForcedTransitiv
       have hsM := trans (finSeqs_mem_of_mem aleph1In_mem) hs
       let S (ξ p : ZFSet.{u}) := (L ξ p ∧ T ξ i p) ∧ ∀ j ∈ ran s, Perp P (T ξ j) p
       have hSd : Definable2 M.carrier S :=
-        definable_and (definable_and hL (definable_same hE hγM (.const hiM)
-          (termApply (.const hh) (.var 0)) (.var 1)))
-          (definable_ballRan (Q := fun j ρ ↦ Perp P (T (ρ 0) j) (ρ 1)) (.const hsM)
-            (hTd3.app_term (.var 1) (.var 0) (.var 2)))
+        DefinablePred.and (DefinablePred.and hL (definable_same hE hγM (.const hiM)
+          (DefTerm.apply (.const hh) (.var 0)) (.var 1)))
+          (DefinablePred.ball' (P := fun j ρ ↦ Perp P (T (ρ 0) j) (ρ 1)) (DefTerm.ran (.const hsM))
+            (hTd3.app (.var 1) (.var 0) (.var 2)))
       have hSr (ξ : ZFSet.{u}) (hξ : ξ ∈ M.carrier) : IsRegularSet P (S ξ) :=
         ((hLr ξ hξ).and (hTr ξ hξ i hiM)).avoid (hTd ξ hξ) (hTr ξ hξ) hsM
       have hSB (ξ : ZFSet.{u}) (hξ : ξ ∈ M.carrier) : m.event (S ξ) =ᵐ[m.μ] B ξ i := by

@@ -55,7 +55,7 @@ private theorem exists_maximal (hS : S ∈ N) {β : ZFSet.{u}} (hβ : β ∈ ale
   obtain ⟨T, hT, hTf, hTs⟩ := exists_recursion_of_definable (M := N)
     (R := fun α r y ↦ (G α r → y = zfNat.{u} 1) ∧ (y = zfNat.{u} 1 → G α r)) hW hWo h2 h02 (by
       unfold Definable3 G Comp
-      definable_terms)
+      zfdef)
   have hTi := isFunction_of_isFunc hTf
   have hmem {α : ZFSet.{u}} (hα : α ∈ aleph1In N) : ZFSet.pair α (zfNat 1) ∈ T ↔
       α ∉ β ∧ (∃ y ∈ aleph1In N, ZFSet.pair α y ∈ S) ∧
@@ -74,7 +74,7 @@ private theorem exists_maximal (hS : S ∈ N) {β : ZFSet.{u}} (hβ : β ∈ ale
   let L := ZFSet.sep (fun t ↦ ZFSet.pair t (zfNat.{u} 1) ∈ T) (aleph1In N)
   have hlt {t t' : ZFSet.{u}} (ht : t ∈ L) (ht' : t' ∈ L) (h : t ∈ t') : ¬ Comp S t t' :=
     ((hmem (ZFSet.mem_sep.mp ht').1).mp (ZFSet.mem_sep.mp ht').2).2.2 t h (ZFSet.mem_sep.mp ht).2
-  refine ⟨L, sep_mem' hW (by definable_terms), ZFSet.sep_subset, fun t ht ↦ ?_,
+  refine ⟨L, sep_mem' hW (by zfdef), ZFSet.sep_subset, fun t ht ↦ ?_,
     fun t ht t' ht' h ↦ ?_, fun x hx hxβ hxy ↦ ?_⟩
   · obtain ⟨ht, h⟩ := ZFSet.mem_sep.mp ht
     exact ⟨((hmem ht).mp h).1, ((hmem ht).mp h).2.1⟩
@@ -107,7 +107,7 @@ theorem exists_cut (hS : S ∈ N) (hT : IsTree N (aleph1In N) S) (hSi : ∀ x, Z
   have hLc := isCountableIn_of_subset hL (trans hW hδ) hLδ (isCountableIn_of_mem_aleph1In hδ)
   obtain ⟨ε, hε, h⟩ := exists_countable_bound hL hLc
       (R := fun t γ ↦ ∀ x ∈ aleph1In N, ZFSet.pair x t ∈ S → x ∈ γ) (by
-        unfold Definable2; definable_terms) fun t ht ↦ hT.bdd t (hLW ht)
+        unfold Definable2; zfdef) fun t ht ↦ hT.bdd t (hLW ht)
   have hmax {a b : ZFSet.{u}} (ha : a ∈ aleph1In N) (hb : b ∈ aleph1In N) :
       ∃ c ∈ aleph1In N, a ⊆ c ∧ b ⊆ c := by
     rcases (hWo.mem ha).mem_trichotomous (hWo.mem hb) with h | rfl | h

@@ -58,7 +58,7 @@ theorem HechlerSouslin.Admissible.relCCC {N : Set ZFSet.{u}} [TransitiveModel N]
     (ZFSet.pair η ∅) ∧ ZFSet.pair ξ η ∈ i) (ZFSet.prod (aleph1In N) (ZFSet.prod (aleph1In N) S))
   have hW : W ∈ N := by
     have hN := empty_mem N
-    exact sep_mem' (prod_mem ho (prod_mem ho hS)) (by definable_terms)
+    exact sep_mem' (prod_mem ho (prod_mem ho hS)) (by zfdef)
   have hWm {ξ η s : ZFSet.{u}} (h : ZFSet.pair ξ (ZFSet.pair η s) ∈ W) : ZFSet.pair ξ η ∈ i := by
     obtain ⟨-, ξ', -, η', -, he, h⟩ := ZFSet.mem_sep.mp h
     obtain ⟨rfl, he'⟩ := ZFSet.pair_inj.mp he
@@ -192,9 +192,9 @@ private theorem catchesLabelled_limit {Z F r E α K : ZFSet.{u}} (hZ : Z ∈ M.c
       (∀ x ∈ α, ∀ ζ ∈ I.W, ZFSet.pair x ζ ∈ p → x ∈ β) ∧
         ∃ y ∈ Z, ZFSet.pair p (ZFSet.pair ξ y) ∈ D) := by
     unfold Definable2
-    definable_terms
+    zfdef
   have hA : ZFSet.sep (fun ξ ↦ ∃ y ∈ Z, ZFSet.pair ξ y ∈ Y) (aleph1In M.carrier) ∈
-      (M.extend _ hG).carrier := sep_mem' hWG (by definable_terms)
+      (M.extend _ hG).carrier := sep_mem' hWG (by zfdef)
   obtain ⟨β, hβK, hβu⟩ := exists_unbounded_piece (N := (M.extend _ hG).carrier) (hMG hK)
     (hKc.in_larger_model hMG) hA hR (fun β hβ ↦ by
       obtain ⟨ξ, y, hξy, hβξ⟩ := hu β (h1 ▸ hβ)
@@ -229,7 +229,7 @@ private theorem catchesLabelled_limit {Z F r E α K : ZFSet.{u}} (hZ : Z ∈ M.c
     (aleph1In M.carrier) Z
   have hA : A ∈ (M.extend _ hKβ).carrier := pairSep_mem (by
     unfold Definable2
-    definable_terms) hWK hZK
+    zfdef) hWK hZK
   have hAY {ξ y : ZFSet.{u}} (h : ZFSet.pair ξ y ∈ A) : ZFSet.pair ξ y ∈ Y := by
     obtain ⟨hξ, hy, p, hp, hpD⟩ := pair_mem_pairSep.mp h
     exact (hYD _ (ZFSet.pair_mem_prod.mpr ⟨hξ, hy⟩)).mpr ⟨p, (hkm.mp hp).1, hpD⟩

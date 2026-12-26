@@ -60,7 +60,7 @@ private theorem exists_index (hee : ee ∈ M.carrier) {e : ZFSet.{u}}
   obtain ⟨F, hF, hFf, hFR⟩ := Singular.select_rel omega_mem hW
     (R := fun i ζ ↦ ∀ y ∈ M.carrier, ZFSet.pair i y ∈ e → Old ee (aleph1In M.carrier) y →
       ∃ l : ℕ, coin (apply ee ζ) l = y)
-    (by tvdef [definable_old hee, defTerm_coin, defTerm_apply]) fun i hi ↦ by
+    (by tvdef [definable_old hee, defTerm_coin, DefTerm.apply]) fun i hi ↦ by
       obtain ⟨y, hy, hyu⟩ := hef.2 i hi
       by_cases h : Old ee (aleph1In M.carrier) y
       · obtain ⟨ζ, hζ, h⟩ := h
@@ -279,7 +279,7 @@ theorem borelIn_randomPoset (hP : HitAvoidanceIn M.carrier)
   have hea {ξ : ZFSet.{u}} (hξ : ξ ∈ W) : apply e ξ ∈ X := apply_mem_codomain hei.1 hξ
   have heN : e ∈ N := he
   let Y := ZFSet.pairSep (fun ξ y ↦ y ∈ apply e ξ) W (ZFSet.prod ZFSet.omega ZFSet.omega)
-  have hY : Y ∈ N := pairSep_mem (by tvdef [defTerm_apply]) hWN (prod_mem omega_mem omega_mem)
+  have hY : Y ∈ N := pairSep_mem (by tvdef [DefTerm.apply]) hWN (prod_mem omega_mem omega_mem)
   have hval {x : ZFSet.{u}} (hx : x ∈ X) (n : ℕ) : apply x (zfNat n) = zfNat (val x n) :=
     apply_eq_val (hXf hx) n
   obtain ⟨F, hF, h⟩ := exists_sparse hP hb hG hY (fun ξ ↦ val (apply e ξ)) (fun ξ hξ k j ↦ by

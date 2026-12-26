@@ -199,7 +199,7 @@ theorem IsTree.exists_bound (hS : S ∈ N) (h : IsTree N (aleph1In N) S)
       have hV : ZFSet.sep (fun y ↦ ¬ Comp S x y) U ∈ N := by
         refine sep_mem' hU ?_
         unfold Comp
-        definable_terms
+        zfdef
       obtain ⟨β, hβ, h'⟩ := ih _ hV (ZFSet.sep_subset.trans hUW) (by
         rw [width_iff hE hΦ hUW] at hw
         rw [width_iff hE hΦ (ZFSet.sep_subset.trans hUW)]
@@ -277,7 +277,7 @@ theorem exists_root {A J : ZFSet.{u}} (hA : A ∈ N) (hJ : J ∈ N) (hJW : J ⊆
   let R (n ζ : ZFSet.{u}) := ∃ y ∈ Φ, (∀ x ∈ aleph1In N, ZFSet.pair ζ x ∈ A → x ∈ y) ∧ Fits E n y
   have hR : Definable2 N R := by
     unfold Definable2 R Fits
-    definable_terms
+    zfdef
   obtain ⟨n, hn, hnu⟩ := exists_unbounded_piece hw isCountableIn_omega hJ hR hu hJW fun ζ hζ ↦ by
     obtain ⟨y, hy, h⟩ := hrow ζ hζ
     obtain ⟨hyW, hyf⟩ := (hΦ y).mp hy
@@ -310,7 +310,7 @@ theorem exists_root {A J : ZFSet.{u}} (hA : A ∈ N) (hJ : J ∈ N) (hJW : J ⊆
   have hJ' : J' ∈ N := by
     refine sep_mem' hJ ?_
     unfold R Fits
-    definable_terms
+    zfdef
   refine ⟨J', hJ', ZFSet.sep_subset, fun β hβ ↦ ?_, y, hy, fun ζ hζ ↦ (ZFSet.mem_sep.mp hζ).2.2,
     fun β hβ ↦ ?_⟩
   · obtain ⟨ζ, hζ, h, hβζ, h'⟩ := hyb β hβ
@@ -320,10 +320,10 @@ theorem exists_root {A J : ZFSet.{u}} (hA : A ∈ N) (hJ : J ∈ N) (hJW : J ⊆
   let J₁ := ZFSet.sep (fun ζ ↦ ∃ x ∈ β, x ∉ y ∧ ZFSet.pair ζ x ∈ A) J'
   have hJ₁ : J₁ ∈ N := by
     refine sep_mem' hJ' ?_
-    definable_terms
+    zfdef
   have hR' : Definable2 N (fun x ζ ↦ x ∉ y ∧ ZFSet.pair ζ x ∈ A) := by
     unfold Definable2
-    definable_terms
+    zfdef
   obtain ⟨x, hx, hxu⟩ := exists_unbounded_piece hβN (isCountableIn_of_mem_aleph1In hβ) hJ₁ hR'
     (fun γ hγ ↦ by
       obtain ⟨ζ, hζ, hγζ, x, hx, h1, h2⟩ := hno γ hγ

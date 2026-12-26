@@ -190,7 +190,7 @@ private theorem keepingStep {B β : ZFSet.{u}} (hB : B ∈ M.carrier) (hβ : β 
       have hpM := trans hPM hp
       have hnM := trans hw hn
       refine sep_mem' (FSBook.before M hb hbf hβ).P_mem ?_
-      definable_terms
+      zfdef
     obtain ⟨v, hv, hvE, -⟩ := hK.meets_denseBelow hpK hE fun v hv hvp ↦ by
       obtain ⟨hr, hrv, -, hrp⟩ := fsIter_compat_of_le_restrict hα hβ' hββ hp hv hvp
       obtain ⟨j, hj, q, hjq, s, hs, hsr, hsq⟩ := htotal n hn _ hr

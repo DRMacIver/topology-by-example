@@ -135,14 +135,14 @@ theorem exists_stems {R O e H : ZFSet.{u}} (h : IsCopy N ZFSet.omega FS L R O e)
   have hFM : F ∈ N := by
     refine sep_mem' (powersetIn_mem hW) ?_
     unfold IsNarrow
-    definable_terms
+    zfdef
   have hF {Y : ZFSet.{u}} : Y ∈ F ↔ Y ∈ N ∧ IsNarrow ZFSet.omega FS L Y :=
     ZFSet.mem_sep.trans ⟨fun h ↦ ⟨((mem_powersetIn hW).mp h.1).1, h.2⟩, fun h ↦
       ⟨(mem_powersetIn hW).mpr ⟨h.1, h.2.1⟩, h.2⟩⟩
   have hFK := hNK hFM
   have heK := hNK he
   let S := ZFSet.sep (fun s ↦ ∃ ξ ∈ H, ∃ Y ∈ F, ZFSet.pair ξ (ZFSet.pair s Y) ∈ e) FS
-  have hS : S ∈ K := sep_mem' (hNK hFS) (by definable_terms)
+  have hS : S ∈ K := sep_mem' (hNK hFS) (by zfdef)
   refine ⟨S, hS, ZFSet.sep_subset, fun s hs t ht ↦ ?_, fun D hD hd ↦ ?_, fun Y hY hY' ↦ ?_⟩
   · obtain ⟨hsF, ξ, hξ, Y, hY, hξs⟩ := ZFSet.mem_sep.mp hs
     obtain ⟨htF, η, hη, Z, hZ, hηt⟩ := ZFSet.mem_sep.mp ht
@@ -154,7 +154,7 @@ theorem exists_stems {R O e H : ZFSet.{u}} (h : IsCopy N ZFSet.omega FS L R O e)
       ((h.le_iff ζ (hHO hζ) η (hHO hη) r hr t htF X hX Z hZ.1 hX' hZ.2 hζr hηt).mp h2).1⟩
   · let D' := ZFSet.sep (fun ξ ↦ ∃ s ∈ FS.{u}, ∃ Y ∈ F,
       ZFSet.pair ξ (ZFSet.pair s Y) ∈ e ∧ s ∈ D) O
-    have hD' : D' ∈ N := sep_mem' hO (by definable_terms)
+    have hD' : D' ∈ N := sep_mem' hO (by zfdef)
     obtain ⟨ξ, hξ, hξD⟩ := hgen D' hD' fun ξ hξ ↦ by
       obtain ⟨s, hs, Y, hY, hY', hξs⟩ := h.total ξ hξ
       obtain ⟨t, htD, ht, hts⟩ := hd s hs Y hY hY'
@@ -164,7 +164,7 @@ theorem exists_stems {R O e H : ZFSet.{u}} (h : IsCopy N ZFSet.omega FS L R O e)
     obtain ⟨-, s, hs, Y, hY, hξs, hsD⟩ := ZFSet.mem_sep.mp hξD
     exact ⟨s, ZFSet.mem_sep.mpr ⟨hs, ξ, hξ, Y, hY, hξs⟩, hsD⟩
   · let D' := ZFSet.sep (fun ξ ↦ ∃ s ∈ FS.{u}, ∃ Z ∈ F, ZFSet.pair ξ (ZFSet.pair s Z) ∈ e ∧ Y ⊆ Z) O
-    have hD' : D' ∈ N := sep_mem' hO (by definable_terms)
+    have hD' : D' ∈ N := sep_mem' hO (by zfdef)
     obtain ⟨ξ, hξ, hξD⟩ := hgen D' hD' fun ξ hξ ↦ by
       obtain ⟨s, hs, Z, hZ, hZ', hξs⟩ := h.total ξ hξ
       have hU := union_mem hY hZ
@@ -193,7 +193,7 @@ private theorem IsStems.isFunc {S : ZFSet.{u}} (h : IsStems N L S) (hT : Rich N 
     obtain ⟨i, hi, k, hk, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hz)
     exact ZFSet.pair_mem_prod.mpr ⟨isOrdinal_omega.isTransitive _ hn hi, hk⟩
   · have hnN : n ∈ N := TransitiveModel.trans omega_mem hn
-    have hD : ZFSet.sep (fun s ↦ n ∈ dom s) FS ∈ N := sep_mem' FS_mem (by definable_terms)
+    have hD : ZFSet.sep (fun s ↦ n ∈ dom s) FS ∈ N := sep_mem' FS_mem (by zfdef)
     obtain ⟨s, hs, hsD⟩ := h.meets _ hD fun s hs Y hY hY' ↦ by
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hn
       obtain ⟨t, ht, hle, hm⟩ := exists_longer hT hY hY' hs (m + 1)
@@ -221,7 +221,7 @@ theorem IsStems.exists_cohen {S E : ZFSet.{u}} (h : IsStems N L S) (hEN : E ∈ 
     (b = ∅ ↔ k ∈ E)) ZFSet.omega (zfNat 2)
   have hcK : c ∈ K := pairSep_mem (by
     unfold Definable2
-    definable_terms) omega_mem h2K
+    zfdef) omega_mem h2K
   have hcm {i b : ZFSet.{u}} : ZFSet.pair i b ∈ c ↔ i ∈ ZFSet.omega.{u} ∧ b ∈ zfNat.{u} 2 ∧
       ∃ k ∈ ZFSet.omega.{u}, ZFSet.pair i k ∈ ZFSet.sUnion S ∧ (b = ∅ ↔ k ∈ E) :=
     pair_mem_pairSep
@@ -246,7 +246,7 @@ theorem IsStems.exists_cohen {S E : ZFSet.{u}} (h : IsStems N L S) (hEN : E ∈ 
   let D := ZFSet.sep (fun s ↦ ∃ t ∈ rndBinSeqs.{u}, (∀ i ∈ ZFSet.omega.{u},
     (i ∈ dom s ↔ i ∈ dom t) ∧ ∀ k ∈ ZFSet.omega.{u}, ZFSet.pair i k ∈ s →
       (ZFSet.pair i ∅ ∈ t ↔ k ∈ E)) ∧ t ∉ T) FS
-  have hD : D ∈ N := sep_mem' FS_mem (by definable_terms)
+  have hD : D ∈ N := sep_mem' FS_mem (by zfdef)
   obtain ⟨s, hs, hsD⟩ := h.meets D hD fun s hs Y hY hY' ↦ by
     obtain ⟨r, hr, hsr⟩ := exists_par E hs
     obtain ⟨t, ht, hrt, htT⟩ := hTn.2 r hr
@@ -314,7 +314,7 @@ theorem IsStems.exists_trees {S : ZFSet.{u}} (hJN : J ∈ N) (h : IsStems N (lev
     change DefinablePred K fun ρ ↦ ∀ v ∈ rndBinSeqs.{u}, v ∈ ρ 0 ↔ ∀ i ∈ ZFSet.omega.{u},
       ρ 1 ⊆ i → ∀ t ∈ rndBinSeqs.{u}, ∀ c ∈ ZFSet.omega.{u}, ZFSet.pair i c ∈ ZFSet.sUnion S →
         ZFSet.pair t c ∈ J → ¬ t ⊆ v
-    definable_terms
+    zfdef
   let ℱ := ZFSet.sep (fun T ↦ ∃ k ∈ ZFSet.omega.{u}, Q T k) (powersetIn K rndBinSeqs)
   have hℱ : ℱ ∈ K := sep_mem' (powersetIn_mem hBK)
     ((DefinablePred.bex_const TransitiveModel.trans hwK
@@ -331,7 +331,7 @@ theorem IsStems.exists_trees {S : ZFSet.{u}} (hJN : J ∈ N) (h : IsStems N (lev
     have hsN : s ∈ N := TransitiveModel.trans hBN hs
     let D := ZFSet.sep (fun r ↦ ∃ i ∈ ZFSet.omega.{u}, k ⊆ i ∧ ∃ t ∈ rndBinSeqs.{u},
       ∃ c ∈ ZFSet.omega.{u}, ZFSet.pair i c ∈ r ∧ ZFSet.pair t c ∈ J ∧ s ⊆ t) FS
-    have hD : D ∈ N := sep_mem' FS_mem (by definable_terms)
+    have hD : D ∈ N := sep_mem' FS_mem (by zfdef)
     have hrich := rich_extensions (N := N) hJ hs
     obtain ⟨r, hr, hrD⟩ := h.meets D hD fun r hr Y hY hY' ↦ by
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hk
@@ -344,7 +344,7 @@ theorem IsStems.exists_trees {S : ZFSet.{u}} (hJN : J ∈ N) (h : IsStems N (lev
     exact ⟨t, ht, hst, fun htT ↦ (hTk t ht).mp htT i hi hki t ht c hc
       (ZFSet.mem_sUnion.mpr ⟨r, hr, hic⟩) htc fun _ h ↦ h⟩
   · obtain ⟨hxN, hxf⟩ := mem_cantorRealsIn.mp hx
-    obtain ⟨r, hr, hrb⟩ := h.bound _ (sep_mem' omega_mem (by definable_terms))
+    obtain ⟨r, hr, hrb⟩ := h.bound _ (sep_mem' omega_mem (by zfdef))
       (isNarrow_segments hJ hxf)
     have hk := finSeqs_dom_mem_omega (h.sub hr)
     have hkK : dom r ∈ K := TransitiveModel.trans hwK hk
@@ -353,7 +353,7 @@ theorem IsStems.exists_trees {S : ZFSet.{u}} (hJN : J ∈ N) (h : IsStems N (lev
       change DefinablePred K fun ρ ↦ ∀ i ∈ ZFSet.omega.{u},
         dom r ⊆ i → ∀ t ∈ rndBinSeqs.{u}, ∀ c ∈ ZFSet.omega.{u},
           ZFSet.pair i c ∈ ZFSet.sUnion S → ZFSet.pair t c ∈ J → ¬ t ⊆ ρ 0
-      definable_terms)
+      zfdef)
     refine ⟨T, ZFSet.mem_sep.mpr ⟨(mem_powersetIn hBK).mpr ⟨hT, ZFSet.sep_subset⟩, _, hk,
       fun v hv ↦ ZFSet.mem_sep.trans (and_iff_right hv)⟩, fun v hv hvx ↦ ZFSet.mem_sep.mpr ⟨hv,
         fun i hi hki t ht c hc hic htc htv ↦ ?_⟩⟩
@@ -371,7 +371,7 @@ theorem exists_digit (hJN : J ∈ N) : ∃ E ∈ N, Rich N (levels J) (· ∈ E)
       exact ZFSet.notMem_empty _ hy]))
   let E := ZFSet.sep (fun k ↦ ∃ t ∈ rndBinSeqs.{u}, ZFSet.pair t k ∈ J ∧ ZFSet.pair ∅ ∅ ∈ t)
     ZFSet.omega
-  refine ⟨E, sep_mem' omega_mem (by definable_terms), ?_, ?_⟩
+  refine ⟨E, sep_mem' omega_mem (by zfdef), ?_, ?_⟩
   · refine (rich_extensions hJ (snoc_mem_rndBinSeqs empty_mem_rndBinSeqs
       empty_mem_zfNat_two)).mono fun k hk ⟨t, ht, hst, htk⟩ ↦ ?_
     exact ZFSet.mem_sep.mpr ⟨hk, t, ht, htk, hst (hd ∅)⟩
