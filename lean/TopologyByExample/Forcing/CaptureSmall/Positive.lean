@@ -136,6 +136,7 @@ include h in
 /-- Positivity of sign requests has the uniformity needed for guide construction. -/
 theorem positive (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
     (hl : Localizes M V S B) : Positive S B (PositiveFor V L x Y) where
+  letters := F.naturals
   witness _ hp := hp.witness h.letters
   mono _ _ hp := hp.mono h.letters
   cover _ _ _ hp := hp.cover h.letters

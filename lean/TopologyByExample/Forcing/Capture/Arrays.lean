@@ -45,14 +45,15 @@ variable {g e d z i l u₀ j t s : ZFSet.{u}} {P : (ZFSet.{u} → Prop) → Prop
 def entry (e z l j x : ZFSet.{u}) : Prop := row e (ZFSet.pair z (ZFSet.pair j x)) l
 
 /-- A measurable family of arrays on a bounded alphabet, allowing missing entries. -/
-structure Matrix (S B : ZFSet.{u}) (b : ℕ → ℕ) (e : ZFSet.{u}) : Prop where
+structure Matrix (S B : ZFSet.{u}) (b : ℕ → ℕ) (e : ZFSet.{u})
+    (D : ZFSet.{u} := ZFSet.omega) : Prop where
   /-- The array is given by one test. -/
   test : e ∈ B
   /-- Every entry belongs to the prescribed finite set. -/
-  bound : ∀ z ∈ S, ∀ l ∈ ZFSet.omega, ∀ n : ℕ, ∀ x ∈ ZFSet.omega,
+  bound : ∀ z ∈ S, ∀ l ∈ D, ∀ n : ℕ, ∀ x ∈ ZFSet.omega,
     entry e z l (zfNat n) x → x ∈ zfNat (b n)
   /-- Entries are single-valued. -/
-  unique : ∀ z ∈ S, ∀ l ∈ ZFSet.omega, ∀ j ∈ ZFSet.omega, ∀ x ∈ ZFSet.omega,
+  unique : ∀ z ∈ S, ∀ l ∈ D, ∀ j ∈ ZFSet.omega, ∀ x ∈ ZFSet.omega,
     ∀ y ∈ ZFSet.omega, entry e z l j x → entry e z l j y → x = y
 
 /-- All differences from the assigned values are on the list. -/
@@ -66,17 +67,17 @@ def Listed (U e L z l : ZFSet.{u}) : Prop :=
 
 /-- Each configuration has a filter set on which all departures from the limits are
 covered by one common list. -/
-def Lists (M : Set ZFSet.{u}) [TransitiveModel M] (V : Set ZFSet.{u}) (S B U : ZFSet.{u}) :
-    Prop :=
-  ∀ c, Budget M c → ∀ b, Bound M b → ∀ e, Matrix S B b e →
+def Lists (M : Set ZFSet.{u}) [TransitiveModel M] (V : Set ZFSet.{u}) (S B U : ZFSet.{u})
+    (D : ZFSet.{u} := ZFSet.omega) : Prop :=
+  ∀ c, Budget M c → ∀ b, Bound M b → ∀ e, Matrix S B b e D →
     ∃ L, Slim V ZFSet.omega c L ∧ ∀ z ∈ S, Large U (Listed U e L z)
 
 /-- The extension property used to add a uniform list requirement. The individual
 answers already follow from the given scheme. -/
 def AddsLists (M : Set ZFSet.{u}) [TransitiveModel M] (V : Set ZFSet.{u}) (S B : ZFSet.{u})
-    (P : (ZFSet.{u} → Prop) → Prop) : Prop :=
-  ∀ c, Budget M c → ∀ b, Bound M b → ∀ e, Matrix S B b e →
-    ∀ Γ, Scheme S B P Γ → ∀ v, Unary S B v → Refines S Γ (fun z l ↦ row e z l ↔ v z) →
+    (P : (ZFSet.{u} → Prop) → Prop) (D : ZFSet.{u} := ZFSet.omega) : Prop :=
+  ∀ c, Budget M c → ∀ b, Bound M b → ∀ e, Matrix S B b e D →
+    ∀ Γ, Scheme S B P Γ → ∀ v, Unary S B v → Refines S Γ (fun z l ↦ row e z l ↔ v z) D →
       ∃ L, Slim V ZFSet.omega c L ∧ ∀ t s, Small S t → Small S s →
         P fun l ↦ (∀ u ∈ t, Γ u l) ∧ ∀ u ∈ s, Fits e v L u l
 

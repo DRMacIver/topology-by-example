@@ -28,20 +28,23 @@ open TransitiveModel
 
 namespace Trace
 
-variable {S B A x y : ZFSet.{u}}
+variable {S B A x y Y : ZFSet.{u}}
 
 variable {V : Set ZFSet.{u}} {X p q t a z : ZFSet.{u}}
 variable {P : (ZFSet.{u} → Prop) → Prop} {Γ Δ E : ZFSet.{u} → ZFSet.{u} → Prop}
 
-/-- Positivity on sets of natural numbers. The ideal laws are imposed on arbitrary sets
+/-- Positivity on subsets of an alphabet. The ideal laws are imposed on arbitrary sets
 of letters, including those outside the model. -/
-structure Positive (S B : ZFSet.{u}) (P : (ZFSet.{u} → Prop) → Prop) : Prop where
+structure Positive (S B : ZFSet.{u}) (P : (ZFSet.{u} → Prop) → Prop)
+    (Y : ZFSet.{u} := ZFSet.omega) : Prop where
+  /-- The alphabet is itself a test. -/
+  letters : Y ∈ B
   /-- A positive set has a member. -/
-  witness : ∀ ⦃R⦄, P R → ∃ l ∈ ZFSet.omega, R l
+  witness : ∀ ⦃R⦄, P R → ∃ l ∈ Y, R l
   /-- Positivity passes to supersets. -/
-  mono : ∀ ⦃R T⦄, P R → (∀ l ∈ ZFSet.omega, R l → T l) → P T
+  mono : ∀ ⦃R T⦄, P R → (∀ l ∈ Y, R l → T l) → P T
   /-- A positive set covered by two sets makes one of the two positive. -/
-  cover : ∀ ⦃R T U⦄, P R → (∀ l ∈ ZFSet.omega, R l → T l ∨ U l) → P T ∨ P U
+  cover : ∀ ⦃R T U⦄, P R → (∀ l ∈ Y, R l → T l ∨ U l) → P T ∨ P U
   /-- Positivity can be tested uniformly in the parameters. -/
   test : ∀ ⦃G⦄, Binary S B G → Unary S B fun u ↦ P (G u)
 
@@ -54,12 +57,13 @@ structure Scheme (S B : ZFSet.{u}) (P : (ZFSet.{u} → Prop) → Prop)
   joint : ∀ t, Small S t → P (fun l ↦ ∀ u ∈ t, Γ u l)
 
 /-- Every old request follows from an individual new request. -/
-def Refines (S : ZFSet.{u}) (Δ Γ : ZFSet.{u} → ZFSet.{u} → Prop) : Prop :=
-  ∀ u ∈ S, ∃ z ∈ S, ∀ l ∈ ZFSet.omega, Δ z l → Γ u l
+def Refines (S : ZFSet.{u}) (Δ Γ : ZFSet.{u} → ZFSet.{u} → Prop)
+    (Y : ZFSet.{u} := ZFSet.omega) : Prop :=
+  ∀ u ∈ S, ∃ z ∈ S, ∀ l ∈ Y, Δ z l → Γ u l
 
 /-- Requests are inherited along a chain. -/
 theorem Refines.trans {Θ : ZFSet.{u} → ZFSet.{u} → Prop}
-    (h : Refines S Θ Δ) (h' : Refines S Δ Γ) : Refines S Θ Γ := by
+    (h : Refines S Θ Δ Y) (h' : Refines S Δ Γ Y) : Refines S Θ Γ Y := by
   intro u hu
   obtain ⟨z, hz, hz'⟩ := h' u hu
   obtain ⟨w, hw, hw'⟩ := h z hz
@@ -78,7 +82,7 @@ def Accepts (S : ZFSet.{u}) (P : (ZFSet.{u} → Prop) → Prop)
   ∀ t, Small S t → P (meet Γ E t p q)
 
 /-- Simultaneous acceptance is a test. -/
-theorem accepts_test (F : Frame V S X B) (hP : Positive S B P) (hΓ : Scheme S B P Γ)
+theorem accepts_test (F : Frame V S X B) (hP : Positive S B P Y) (hΓ : Scheme S B P Γ)
     (hE : Binary S B E) : Ternary S B (Accepts S P Γ E) := by
   have h := F.alg
   have hg : Binary S B (fun z ↦ meet Γ E (unpack z).1 (unpack (unpack z).2).1
@@ -95,7 +99,7 @@ theorem accepts_test (F : Frame V S X B) (hP : Positive S B P) (hΓ : Scheme S B
   exact ⟨fun he t ht ↦ he t (ht.mem h.toDomain) ht, fun he t _ ht ↦ he t ht⟩
 
 /-- The ideal law gives the extension axiom for binary decisions. -/
-theorem accepts_rule (F : Frame V S X B) (hP : Positive S B P) (hΓ : Scheme S B P Γ)
+theorem accepts_rule (F : Frame V S X B) (hP : Positive S B P Y) (hΓ : Scheme S B P Γ)
     (hE : Binary S B E) : Rule S B (Accepts S P Γ E) where
   test := accepts_test F hP hΓ hE
   start _ _ t ht := hP.mono (hΓ.joint t ht) fun l _ he ↦ ⟨he, by simp⟩

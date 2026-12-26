@@ -45,6 +45,7 @@ def inhabited (R : ZFSet.{u} → Prop) : Prop := ∃ l ∈ ZFSet.omega, R l
 omit [TransitiveModel V] in
 /-- Nonempty positivity can be tested by projecting out one natural number. -/
 theorem positive_inhabited (F : Frame V S X B) : Positive S B inhabited where
+  letters := F.naturals
   witness _ h := h
   mono _ _ h he := by
     obtain ⟨l, hl, h⟩ := h

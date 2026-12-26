@@ -27,7 +27,7 @@ open TransitiveModel
 
 namespace Trace
 
-variable {S B A x y : ZFSet.{u}}
+variable {S B A x y Y : ZFSet.{u}}
 
 variable {V : Set ZFSet.{u}} {X p q t a z : ZFSet.{u}}
 variable {P : (ZFSet.{u} → Prop) → Prop} {Γ Δ E : ZFSet.{u} → ZFSet.{u} → Prop}
@@ -78,11 +78,11 @@ end Frame
 namespace Scheme
 
 /-- Combine two schemes whose requests are jointly consistent. -/
-theorem combine (h : Algebra S B) (hP : Positive S B P) (hΓ : Binary S B Γ)
+theorem combine (h : Algebra S B) (hP : Positive S B P Y) (hΓ : Binary S B Γ)
     (hE : Binary S B E)
     (hj : ∀ t s, Small S t → Small S s →
       P fun l ↦ (∀ u ∈ t, Γ u l) ∧ ∀ u ∈ s, E u l) :
-    ∃ Δ, Scheme S B P Δ ∧ Refines S Δ Γ ∧ Refines S Δ E := by
+    ∃ Δ, Scheme S B P Δ ∧ Refines S Δ Γ Y ∧ Refines S Δ E Y := by
   let Δ := fun z l ↦ Γ (unpack z).1 l ∧ E (unpack z).2 l
   have hd : Binary S B Δ := by unfold Δ; trace_def h [hΓ, hE]
   refine ⟨Δ, ⟨hd, ?_⟩, ?_, ?_⟩
@@ -97,10 +97,10 @@ theorem combine (h : Algebra S B) (hP : Positive S B P) (hΓ : Binary S B Γ)
   · exact fun u hu ↦ ⟨_, h.pair h.empty hu, fun l _ he ↦ by simpa using he.2⟩
 
 /-- Decide a family of binary tests for all configurations of bounded arity. -/
-theorem decide [TransitiveModel V] (F : Frame V S X B) (hP : Positive S B P)
+theorem decide [TransitiveModel V] (F : Frame V S X B) (hP : Positive S B P Y)
     (hΓ : Scheme S B P Γ) (hE : Binary S B E) (m : ℕ) :
-    ∃ v Δ, Unary S B v ∧ Scheme S B P Δ ∧ Refines S Δ Γ ∧
-      Refines S Δ (fun u l ↦ F.Arity m u → (E u l ↔ v u)) := by
+    ∃ v Δ, Unary S B v ∧ Scheme S B P Δ ∧ Refines S Δ Γ Y ∧
+      Refines S Δ (fun u l ↦ F.Arity m u → (E u l ↔ v u)) Y := by
   have h := F.alg
   obtain ⟨v, hv, hs⟩ := F.choose_bounded m F.no_constants (accepts_rule F hP hΓ hE)
   have hv' : Unary S B (v ∅) := hv.app (.const h.empty) (.var 0)

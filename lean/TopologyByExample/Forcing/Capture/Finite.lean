@@ -28,7 +28,7 @@ open TransitiveModel
 
 namespace Trace
 
-variable {S B A x y : ZFSet.{u}}
+variable {S B A x y L₀ : ZFSet.{u}}
 
 open PartitionForcing CreatureQSet
 open Filter (atTop)
@@ -41,28 +41,31 @@ variable {g e d z i l u₀ j t s : ZFSet.{u}} {P : (ZFSet.{u} → Prop) → Prop
 variable {R T : ZFSet.{u} → Prop}
 
 /-- A finite list of instances of a scheme entails a property. -/
-def Entails (S : ZFSet.{u}) (Γ : ZFSet.{u} → ZFSet.{u} → Prop) (R : ZFSet.{u} → Prop) :
-    Prop := ∃ t, Small S t ∧ ∀ l ∈ ZFSet.omega, (∀ u ∈ t, Γ u l) → R l
+def Entails (S : ZFSet.{u}) (Γ : ZFSet.{u} → ZFSet.{u} → Prop) (R : ZFSet.{u} → Prop)
+    (D : ZFSet.{u} := ZFSet.omega) : Prop :=
+  ∃ t, Small S t ∧ ∀ l ∈ D, (∀ u ∈ t, Γ u l) → R l
 
 namespace Entails
 
 /-- A single instance suffices. -/
-theorem of_one (h : ∃ u ∈ S, ∀ l ∈ ZFSet.omega, Γ u l → R l) : Entails S Γ R := by
+theorem of_one (h : ∃ u ∈ S, ∀ l ∈ L₀, Γ u l → R l) : Entails S Γ R L₀ := by
   obtain ⟨u, hu, hh⟩ := h
   exact ⟨_, Small.empty.insert hu, fun l hl ht ↦ hh l hl (ht _ (ZFSet.mem_insert _ _))⟩
 
 /-- Entailment is monotone in the target. -/
-theorem mono (h : Entails S Γ R) (he : ∀ l ∈ ZFSet.omega, R l → T l) : Entails S Γ T := by
+theorem mono (h : Entails S Γ R L₀) (he : ∀ l ∈ L₀, R l → T l) : Entails S Γ T L₀ := by
   obtain ⟨t, ht, hh⟩ := h
   exact ⟨_, ht, fun l hl h ↦ he l hl (hh l hl h)⟩
 
 /-- Any entailed request is positive. -/
-theorem positive (h : Entails S Γ R) (hP : Positive S B P) (hΓ : Scheme S B P Γ) : P R := by
+theorem positive (h : Entails S Γ R L₀) (hP : Positive S B P L₀) (hΓ : Scheme S B P Γ) :
+    P R := by
   obtain ⟨t, ht, hh⟩ := h
   exact hP.mono (hΓ.joint t ht) hh
 
 /-- Combining two finite lists gives the conjunction. -/
-theorem and (hr : Entails S Γ R) (ht : Entails S Γ T) : Entails S Γ fun l ↦ R l ∧ T l := by
+theorem and (hr : Entails S Γ R L₀) (ht : Entails S Γ T L₀) :
+    Entails S Γ (fun l ↦ R l ∧ T l) L₀ := by
   obtain ⟨s, hs, he⟩ := hr
   obtain ⟨t, ht, hf⟩ := ht
   exact ⟨_, hs.union ht, fun l hl h ↦ ⟨he l hl (fun u hu ↦ h u (ZFSet.mem_union.mpr (.inl hu))),
@@ -70,7 +73,7 @@ theorem and (hr : Entails S Γ R) (ht : Entails S Γ T) : Entails S Γ fun l ↦
 
 /-- Finitely many entailed properties can be required together. -/
 theorem all {ι : Type*} {D : Set ι} (hd : D.Finite) {A : ι → ZFSet.{u} → Prop}
-    (h : ∀ i ∈ D, Entails S Γ (A i)) : Entails S Γ fun l ↦ ∀ i ∈ D, A i l := by
+    (h : ∀ i ∈ D, Entails S Γ (A i) L₀) : Entails S Γ (fun l ↦ ∀ i ∈ D, A i l) L₀ := by
   induction D, hd using Set.Finite.induction_on with
   | empty => exact ⟨_, .empty, by simp⟩
   | @insert i D _ _ ih =>
@@ -91,8 +94,8 @@ theorem nat_finite {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) : {x | x ∈ n}.Fini
   exact Set.encard_ne_top_iff.mp (ne_top_of_le_ne_top (ENat.natCast_ne_top n) (size_zfNat n).le)
 
 /-- The finite initial agreement requirements are positive. -/
-theorem initial_positive (h : Domain S) (hP : Positive S B P) (he : Matrix S B b e)
-    (hΓ : Scheme S B P Γ) (hv : Refines S Γ (fun z l ↦ row e z l ↔ v z))
+theorem initial_positive (h : Domain S) (hP : Positive S B P L₀) (he : Matrix S B b e L₀)
+    (hΓ : Scheme S B P Γ) (hv : Refines S Γ (fun z l ↦ row e z l ↔ v z) L₀)
     (ht : Small S t) (hs : Small S s) {q : ZFSet.{u}} (hq : q ∈ ZFSet.omega) :
     P (Initial Γ e v t s q) := by
   refine Entails.positive (Γ := Γ) ?_ hP hΓ
@@ -104,7 +107,7 @@ theorem initial_positive (h : Domain S) (hP : Positive S B P) (he : Matrix S B b
   intro j hj
   have hj' := isOrdinal_omega.isTransitive _ hq hj
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hj'
-  have hh := Entails.all (Γ := Γ) (S := S) (nat_finite (zfNat_mem_omega (b n)))
+  have hh := Entails.all (Γ := Γ) (S := S) (L₀ := L₀) (nat_finite (zfNat_mem_omega (b n)))
     (A := fun x l ↦ entry e u l (zfNat n) x ↔ v (ZFSet.pair u (ZFSet.pair (zfNat n) x))) (by
       intro x hx
       have hx' := isOrdinal_omega.isTransitive _ (zfNat_mem_omega _) hx

@@ -28,43 +28,46 @@ open TransitiveModel
 
 namespace Trace
 
-variable {S B A x y : ZFSet.{u}}
+variable {S B A x y Y : ZFSet.{u}}
 
 variable {V : Set ZFSet.{u}} {X p q t a z : ZFSet.{u}}
 variable {P : (ZFSet.{u} → Prop) → Prop} {Γ Δ E : ZFSet.{u} → ZFSet.{u} → Prop}
 variable {C g b : ZFSet.{u}}
 
 /-- A single instance of a request implies the predicate on letters. -/
-def Requires (S g : ZFSet.{u}) (R : ZFSet.{u} → Prop) : Prop :=
-  ∃ u ∈ S, ∀ l ∈ ZFSet.omega, row g u l → R l
+def Requires (S g : ZFSet.{u}) (R : ZFSet.{u} → Prop)
+    (Y : ZFSet.{u} := ZFSet.omega) : Prop :=
+  ∃ u ∈ S, ∀ l ∈ Y, row g u l → R l
 
 /-- A refinement inherits individual requirements. -/
-theorem Requires.refine {R : ZFSet.{u} → Prop} (h : Requires S g R)
-    (he : Refines S (row b) (row g)) : Requires S b R := by
+theorem Requires.refine {R : ZFSet.{u} → Prop} (h : Requires S g R Y)
+    (he : Refines S (row b) (row g) Y) : Requires S b R Y := by
   obtain ⟨u, hu, hr⟩ := h
   obtain ⟨v, hv, he⟩ := he u hu
   exact ⟨_, hv, fun l hl hy ↦ hr l hl (he l hl hy)⟩
 
 /-- On codes of schemes we use the order of refinement. -/
-def Stronger (S b g : ZFSet.{u}) : Prop := Refines S (row b) (row g)
+def Stronger (S b g : ZFSet.{u}) (Y : ZFSet.{u} := ZFSet.omega) : Prop :=
+  Refines S (row b) (row g) Y
 
 /-- A chain of schemes, including a starting scheme. -/
-structure Chain (S B : ZFSet.{u}) (P : (ZFSet.{u} → Prop) → Prop) (C : ZFSet.{u}) : Prop where
+structure Chain (S B : ZFSet.{u}) (P : (ZFSet.{u} → Prop) → Prop) (C : ZFSet.{u})
+    (Y : ZFSet.{u} := ZFSet.omega) : Prop where
   /-- All codes in the chain are tests. -/
   sub : C ⊆ B
   /-- Every scheme on the chain has positive finite intersections. -/
   valid : ∀ g ∈ C, Scheme S B P (row g)
   /-- The schemes are pairwise comparable. -/
-  comp : Comparable (Stronger S) C
+  comp : Comparable (fun b g ↦ Stronger S b g Y) C
   /-- The chain has a member. -/
   exists_mem : ∃ g, g ∈ C
 
 namespace Chain
 
 /-- Finitely many requests along the chain can all be made at the same stage. -/
-theorem common (h : Chain S B P C) {t : Set ZFSet.{u}} (ht : t.Finite)
-    (he : ∀ z ∈ t, ∃ g ∈ C, Requires S g (E z)) :
-    ∃ g ∈ C, ∀ z ∈ t, Requires S g (E z) := by
+theorem common (h : Chain S B P C Y) {t : Set ZFSet.{u}} (ht : t.Finite)
+    (he : ∀ z ∈ t, ∃ g ∈ C, Requires S g (E z) Y) :
+    ∃ g ∈ C, ∀ z ∈ t, Requires S g (E z) Y := by
   induction t, ht using Set.Finite.induction_on with
   | empty =>
     obtain ⟨g, hg⟩ := h.exists_mem
@@ -83,8 +86,8 @@ theorem common (h : Chain S B P C) {t : Set ZFSet.{u}} (ht : t.Finite)
       · exact hb' z hz
 
 /-- All instances of a new family drawn from the chain respect the intersection law. -/
-theorem joint (h : Chain S B P C) (hP : Positive S B P) (ht : Small S t)
-    (he : ∀ z ∈ t, ∃ g ∈ C, Requires S g (E z)) : P (fun l ↦ ∀ z ∈ t, E z l) := by
+theorem joint (h : Chain S B P C Y) (hP : Positive S B P Y) (ht : Small S t)
+    (he : ∀ z ∈ t, ∃ g ∈ C, Requires S g (E z) Y) : P (fun l ↦ ∀ z ∈ t, E z l) := by
   obtain ⟨g, hg, hh⟩ := h.common ht.1 he
   unfold Requires at hh
   choose! u hu hu' using hh
@@ -93,20 +96,20 @@ theorem joint (h : Chain S B P C) (hP : Positive S B P) (ht : Small S t)
     hu' z hz l hl (ha _ ((hsu _).mpr ⟨_, hz, rfl⟩))
 
 /-- A uniform family implied by members of a chain gives another scheme. -/
-theorem scheme (h : Chain S B P C) (hP : Positive S B P) (hE : Binary S B E)
-    (he : ∀ z ∈ S, ∃ g ∈ C, Requires S g (E z)) : Scheme S B P E :=
+theorem scheme (h : Chain S B P C Y) (hP : Positive S B P Y) (hE : Binary S B E)
+    (he : ∀ z ∈ S, ∃ g ∈ C, Requires S g (E z) Y) : Scheme S B P E :=
   ⟨hE, fun _ ht ↦ h.joint hP ht fun z hz ↦ he z (ht.2 hz)⟩
 
 end Chain
 
 /-- Coding a scheme preserves the intersection law and gives equivalent requests. -/
-theorem Scheme.code (h : Algebra S B) (hP : Positive S B P) (hΓ : Scheme S B P Γ) :
-    Scheme S B P (row (Trace.code S Γ)) ∧ Refines S (row (Trace.code S Γ)) Γ ∧
-      Refines S Γ (row (Trace.code S Γ)) :=
+theorem Scheme.code (h : Algebra S B) (hP : Positive S B P Y) (hΓ : Scheme S B P Γ) :
+    Scheme S B P (row (Trace.code S Γ)) ∧ Refines S (row (Trace.code S Γ)) Γ Y ∧
+      Refines S Γ (row (Trace.code S Γ)) Y :=
   ⟨⟨binary_row h hΓ.test.test, fun t ht ↦ hP.mono (hΓ.joint t ht) fun _ hl he u hu ↦
-    (row_code h.toDomain (ht.2 hu) (h.nat hl)).mpr (he u hu)⟩,
-    fun u hu ↦ ⟨u, hu, fun _ hl ↦ (row_code h.toDomain hu (h.nat hl)).mp⟩,
-    fun u hu ↦ ⟨u, hu, fun _ hl ↦ (row_code h.toDomain hu (h.nat hl)).mpr⟩⟩
+    (row_code h.toDomain (ht.2 hu) (h.sub hP.letters hl)).mpr (he u hu)⟩,
+    fun u hu ↦ ⟨u, hu, fun _ hl ↦ (row_code h.toDomain hu (h.sub hP.letters hl)).mp⟩,
+    fun u hu ↦ ⟨u, hu, fun _ hl ↦ (row_code h.toDomain hu (h.sub hP.letters hl)).mpr⟩⟩
 
 end Trace
 

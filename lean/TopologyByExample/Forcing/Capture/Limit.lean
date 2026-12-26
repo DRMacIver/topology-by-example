@@ -28,7 +28,7 @@ open TransitiveModel
 
 namespace Trace
 
-variable {S B A x y : ZFSet.{u}}
+variable {S B A x y Y : ZFSet.{u}}
 
 variable {V : Set ZFSet.{u}} {X p q t a z : ZFSet.{u}}
 variable {P : (ZFSet.{u} → Prop) → Prop} {Γ Δ E : ZFSet.{u} → ZFSet.{u} → Prop}
@@ -53,9 +53,10 @@ private theorem bad_test (h : Algebra S B) (hg : g ∈ B) (hc : g ∈ C)
   exact hu j hj ▸ h'
 
 /-- A countable chain has a lower bound for the refinement order. -/
-theorem limit (h : Algebra S B) (hs : Stored V S B) (hP : Positive S B P)
-    (hc : Chain S B P C) (hC : C ∈ V) (hc' : IsCountableIn V C) :
-    ∃ b ∈ B, Scheme S B P (row b) ∧ ∀ g ∈ C, Stronger S b g := by
+theorem limit (h : Algebra S B) (hs : Stored V S B) (hP : Positive S B P Y)
+    (hc : Chain S B P C Y) (hC : C ∈ V) (hc' : IsCountableIn V C) :
+    ∃ b ∈ B, Scheme S B P (row b) ∧ ∀ g ∈ C, Stronger S b g Y := by
+  have hY := h.sub hP.letters
   obtain ⟨e, he, hef, hei⟩ := hc'
   have hd : Definable2 V (bad S e) := by
     have hS := hs.domain
@@ -81,15 +82,15 @@ theorem limit (h : Algebra S B) (hs : Stored V S B) (hP : Positive S B P)
   · intro z hz
     by_cases hv : ∃ g ∈ C, ∃ i ∈ ZFSet.omega, ZFSet.pair g i ∈ e ∧ ∃ u ∈ S, z = ZFSet.pair i u
     · obtain ⟨g, hg, i, -, hi, u, hu, rfl⟩ := hv
-      exact ⟨g, hg, u, hu, fun _ hl ↦ (hrow hg hi hu (h.nat hl)).mpr⟩
+      exact ⟨g, hg, u, hu, fun _ hl ↦ (hrow hg hi hu (hY hl)).mpr⟩
     obtain ⟨g, hg⟩ := hc.exists_mem
-    refine ⟨g, hg, ∅, h.empty, fun l hl _ ↦ ZFSet.mem_sep.mpr ⟨h.pair hz (h.nat hl), ?_⟩⟩
+    refine ⟨g, hg, ∅, h.empty, fun l hl _ ↦ ZFSet.mem_sep.mpr ⟨h.pair hz (hY hl), ?_⟩⟩
     rintro ⟨g, hg, i, hi, he', u, hu, _, _, hx, _⟩
     exact hv ⟨g, hg, i, hi, he', u, hu, (ZFSet.pair_inj.mp hx).1⟩
   · intro g hg u hu
     obtain ⟨i, hi, -⟩ := hef.2 _ hg
     exact ⟨_, h.pair (h.nat (ZFSet.pair_mem_prod.mp (hef.1 hi)).2) hu,
-      fun _ hl ↦ (hrow hg hi hu (h.nat hl)).mp⟩
+      fun _ hl ↦ (hrow hg hi hu (hY hl)).mp⟩
 
 end Chain
 

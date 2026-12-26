@@ -28,18 +28,19 @@ open TransitiveModel
 
 namespace Trace
 
-variable {S B A x y : ZFSet.{u}}
+variable {S B A x y Y : ZFSet.{u}}
 
 variable {V : Set ZFSet.{u}} {X p q t a z : ZFSet.{u}}
 variable {P : (ZFSet.{u} → Prop) → Prop} {Γ Δ E : ZFSet.{u} → ZFSet.{u} → Prop}
 variable {C g b U e d J I : ZFSet.{u}} [TransitiveModel V]
 
 /-- Collect decisions for a single test on all arities into one scheme. -/
-theorem decisions_together (F : Frame V S X B) (hs : Stored V S B) (hP : Positive S B P)
-    (hi : Presents V P I) (hΓ : Scheme S B P Γ) (he : e ∈ B) :
-    ∃ b ∈ B, Scheme S B P (row b) ∧ Refines S (row b) Γ ∧
-      ∀ z ∈ S, Requires S b (row e z) ∨ Requires S b (fun l ↦ ¬ row e z l) := by
-  have ht := decision_tasks F hs
+theorem decisions_together (F : Frame V S X B) (hs : Stored V S B) (hP : Positive S B P Y)
+    (hi : Presents V P I Y) (hΓ : Scheme S B P Γ) (he : e ∈ B) :
+    ∃ b ∈ B, Scheme S B P (row b) ∧ Refines S (row b) Γ Y ∧
+      ∀ z ∈ S, Requires S b (row e z) Y ∨ Requires S b (fun l ↦ ¬ row e z l) Y := by
+  have hY := trans hs.tests hP.letters
+  have ht := decision_tasksOn F hs hY
   obtain ⟨C, hc, hchain, hinit, hh⟩ := recursion F hs hP hi hΓ ht.mem ht.size ht.defn
   have hd := deciding_of_meets F hP hh
   have hω := omega_mem (M := V)
@@ -47,7 +48,7 @@ theorem decisions_together (F : Frame V S X B) (hs : Stored V S B) (hP : Positiv
   have hB := hs.tests
   have heV := trans hB he
   let R (i g : ZFSet.{u}) := ∃ v ∈ B, ∀ z ∈ S, F.AtMost i z →
-    Requires S g fun l ↦ row e z l ↔ z ∈ v
+    Requires S g (fun l ↦ row e z l ↔ z ∈ v) Y
   have hr : Definable2 V R := by
     unfold R Requires row
     zfdef [F.atMost_def hs]
@@ -64,7 +65,7 @@ theorem decisions_together (F : Frame V S X B) (hs : Stored V S B) (hP : Positiv
     obtain ⟨i, he⟩ := mem_ran.mp hg
     exact (ZFSet.pair_mem_prod.mp (hff.1 he)).2
   have hne := hm _ ZFSet.omega_zero
-  have hr' : Chain S B P (ran f) :=
+  have hr' : Chain S B P (ran f) Y :=
     ⟨fun _ h ↦ hchain.sub (hsub h), fun _ h ↦ hchain.valid _ (hsub h),
       fun _ h _ h' ↦ hchain.comp _ (hsub h) _ (hsub h'), _, hne⟩
   obtain ⟨b, hb, hb', hb''⟩ := hr'.limit F.alg hs hP (ran_mem hf)
@@ -80,26 +81,27 @@ theorem decisions_together (F : Frame V S X B) (hs : Stored V S B) (hP : Positiv
   · exact .inr ⟨u, hu, fun l hl hr he ↦ h ((hh l hl hr).mp he)⟩
 
 /-- Install all limits, one request per configuration, with measurable answers. -/
-theorem decide_all (F : Frame V S X B) (hs : Stored V S B) (hP : Positive S B P)
-    (hi : Presents V P I) (hΓ : Scheme S B P Γ) (he : Binary S B E) :
-    ∃ b v, Scheme S B P (row b) ∧ Refines S (row b) Γ ∧ Unary S B v ∧
-      Refines S (row b) (fun z l ↦ E z l ↔ v z) := by
+theorem decide_all (F : Frame V S X B) (hs : Stored V S B) (hP : Positive S B P Y)
+    (hi : Presents V P I Y) (hΓ : Scheme S B P Γ) (he : Binary S B E) :
+    ∃ b v, Scheme S B P (row b) ∧ Refines S (row b) Γ Y ∧ Unary S B v ∧
+      Refines S (row b) (fun z l ↦ E z l ↔ v z) Y := by
   have h := F.alg
   obtain ⟨b, hb, hb', hh, hd⟩ := decisions_together F hs hP hi hΓ he.test
-  let v := fun z ↦ Requires S b (E z)
-  have hω := F.naturals
+  let v := fun z ↦ Requires S b (E z) Y
+  have hY := hP.letters
   have hv : Unary S B v := by
     unfold v Requires
     trace_def h [hb'.test, he]
   refine ⟨b, v, hb', hh, hv, ?_⟩
   intro z hz
   by_cases hvz : v z
-  · obtain ⟨u, hu, hh⟩ := show Requires S b (E z) from hvz
+  · obtain ⟨u, hu, hh⟩ := show Requires S b (E z) Y from hvz
     exact ⟨u, hu, fun l hl ha ↦ iff_of_true (hh l hl ha) hvz⟩
   rcases hd z hz with ⟨u, hu, hh⟩ | ⟨u, hu, hh⟩
-  · exact (hvz ⟨u, hu, fun l hl ha ↦ (row_code h.toDomain hz (h.nat hl)).mp (hh l hl ha)⟩).elim
+  · exact (hvz ⟨u, hu, fun l hl ha ↦
+      (row_code h.toDomain hz (h.sub hY hl)).mp (hh l hl ha)⟩).elim
   exact ⟨u, hu, fun l hl ha ↦ iff_of_false
-    (fun he' ↦ hh l hl ha ((row_code h.toDomain hz (h.nat hl)).mpr he')) hvz⟩
+    (fun he' ↦ hh l hl ha ((row_code h.toDomain hz (h.sub hY hl)).mpr he')) hvz⟩
 
 end Trace
 

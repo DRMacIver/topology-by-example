@@ -28,20 +28,21 @@ open TransitiveModel
 
 namespace Trace
 
-variable {S B A x y : ZFSet.{u}}
+variable {S B A x y Y : ZFSet.{u}}
 
 variable {V : Set ZFSet.{u}} {X p q t a z : ZFSet.{u}}
 variable {P : (ZFSet.{u} → Prop) → Prop} {Γ Δ E : ZFSet.{u} → ZFSet.{u} → Prop}
 variable {C g b U e d J K I i₀ j₀ : ZFSet.{u}} [TransitiveModel V]
 
 /-- The task can be fulfilled below any scheme. -/
-def Dense (S B : ZFSet.{u}) (P : (ZFSet.{u} → Prop) → Prop) (R : ZFSet.{u} → Prop) : Prop :=
-  ∀ g ∈ B, Scheme S B P (row g) → ∃ b ∈ B, Scheme S B P (row b) ∧ Stronger S b g ∧ R b
+def Dense (S B : ZFSet.{u}) (P : (ZFSet.{u} → Prop) → Prop) (R : ZFSet.{u} → Prop)
+    (Y : ZFSet.{u} := ZFSet.omega) : Prop :=
+  ∀ g ∈ B, Scheme S B P (row g) → ∃ b ∈ B, Scheme S B P (row b) ∧ Stronger S b g Y ∧ R b
 
 /-- The chain meets every dense task in the family. -/
 def Meets (S B : ZFSet.{u}) (P : (ZFSet.{u} → Prop) → Prop) (C J : ZFSet.{u})
-    (Δ : ZFSet.{u} → ZFSet.{u} → Prop) : Prop :=
-  ∀ j ∈ J, Dense S B P (Δ j) → ∃ b ∈ C, Δ j b
+    (Δ : ZFSet.{u} → ZFSet.{u} → Prop) (Y : ZFSet.{u} := ZFSet.omega) : Prop :=
+  ∀ j ∈ J, Dense S B P (Δ j) Y → ∃ b ∈ C, Δ j b
 
 /-- A family which can be scheduled in ℵ₁ steps. -/
 structure Tasks (V : Set ZFSet.{u}) [TransitiveModel V] (J : ZFSet.{u})
@@ -93,8 +94,8 @@ private theorem either_pair {n j k : ZFSet.{u}} (hn : n ∈ ZFSet.omega) (hj : j
 
 /-- Meeting the combined schedule meets both of its constituents. -/
 theorem split (hj : Tasks V J Γ) (hk : Tasks V K Δ)
-    (h : Meets S B P C (indices J K) (either J K Γ Δ)) :
-    Meets S B P C J Γ ∧ Meets S B P C K Δ := by
+    (h : Meets S B P C (indices J K) (either J K Γ Δ) Y) :
+    Meets S B P C J Γ Y ∧ Meets S B P C K Δ Y := by
   obtain ⟨j₀, hj₀⟩ := hj.some
   obtain ⟨k₀, hk₀⟩ := hk.some
   constructor
