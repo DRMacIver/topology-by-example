@@ -1,12 +1,28 @@
 problem_id: TBE-OP-1339
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondA.tbe_op_1339"
-forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `ivanov-zd-square`)."
-points: 30
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondA.tbe_op_1339"
+    forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `ivanov-zd-square`)."
+    points: 30
+  - resolution: literature_resolution
+    side: proved
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code / Codex"
+    model: "Claude Opus 5.6 / GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.Laminar.op1339
+    notes: >-
+      Petr Simon's compactification (Divergent sequences in bicompacta, 1978) uses a family of
+      sets of natural numbers which is laminar modulo finite sets and splits every infinite set.
+      The sequence of integers has no convergent subsequence, but the remainder is sequentially
+      compact. A copy of βℕ would place its remainder, which is not sequentially compact, inside
+      it as a closed subspace. The construction is the one formalised for TBE-OP-2823.
+    points: 330
