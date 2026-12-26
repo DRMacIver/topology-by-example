@@ -157,26 +157,23 @@ theorem exists_entries (hs : Stored V.carrier S B) (hB : Algebra S B)
   rw [val hB.empty hn]
   exact ⟨apply_mem_codomain hgf hn, hh n hn⟩
 
-/-- One level reads all members of a Borel family of names. -/
-theorem exists_family_reads (h : Base V.carrier X S) (hs : Sections V.carrier X)
-    (hCH : CHIn V.carrier) (hsub : T ⊆ S) {v : ZFSet.{u} → H.poset.ElementName T}
-    (hv : VariableFamily S v) (hb : BorelGraph X S v) :
-    ∃ α ∈ Ω, ∃ f, ∀ t ∈ S, Reads H S (tests V.carrier X S) (v t) α f t := by
+/-- The values of a name of a test are recorded by one test at every high level. -/
+theorem exists_level_test (h : Base V.carrier X S) (hs : Sections V.carrier X)
+    (hCH : CHIn V.carrier) {E : ZFSet.{u}} (he : Named H.poset S (tests V.carrier X S) E) :
+    ∃ α ∈ Ω, ∀ β ∈ Ω, α ⊆ β → ∃ g ∈ tests V.carrier X S, ∀ t ∈ S, ∀ n ∈ ZFSet.omega, ∀ y ∈ S,
+      ∀ G : H.poset.Generics, cone Ω π β n ∈ G.val →
+        (ZFSet.pair (ZFSet.pair t n) y ∈ g ↔ ZFSet.pair t y ∈ eval S E G.val) := by
   have hB := h.algebra hs
   have hst := h.stored hCH
-  obtain ⟨E, he⟩ := hv.events h.mem_S h.domain
   have hd {G} (hg : IsGeneric H.poset G) : eval S E G ∈ tests V.carrier X S := by
-    have ht := ((configuration_iff h hs).mp (he.named hb h hs)).2 G hg
+    have ht := ((configuration_iff h hs).mp he).2 G hg
     unfold Check Capture.Trace.Test at ht
     rwa [(H.fixed hg).tests_eq h hs] at ht
   obtain ⟨α, hα, hh⟩ := H.values h.mem_S he.toCode hst.tests (fun _ hy ↦ hB.sub hy) fun _ ↦ hd
-  obtain ⟨g, hg, hgf, hr⟩ := hh α hα fun _ h ↦ h
+  refine ⟨α, hα, fun β hβ hαβ ↦ ?_⟩
+  obtain ⟨g, hg, hgf, hr⟩ := hh β hβ hαβ
   have gB {n} (hn : n ∈ ZFSet.omega) : apply g n ∈ tests V.carrier X S :=
     apply_mem_codomain hgf hn
-  have val {t n y} (ht : t ∈ S) (hn : n ∈ ZFSet.omega) (hy : y ∈ S) (G : H.poset.Generics)
-      (hG : cone Ω π α n ∈ G.val) : ZFSet.pair t y ∈ apply g n ↔ (v t).eval G = y := by
-    rw [← hr n hn _ G.property hG, eval, ZFSet.mem_sep, and_iff_right (h.domain.pair ht hy)]
-    exact he.pair h.domain G ht hy
   let Γ n z := ∃ t ∈ S, ∃ y ∈ S, z = ZFSet.pair (ZFSet.pair t n) y ∧ ZFSet.pair t y ∈ apply g n
   have hS := h.mem_S
   have hU := hst.union omega_mem isCountableIn_omega (Γ := Γ)
@@ -186,28 +183,39 @@ theorem exists_family_reads (h : Base V.carrier X S) (hs : Sections V.carrier X)
       have := gB hn
       have hh : Unary S (tests V.carrier X S) (Γ n) := by unfold Γ; trace_def hB
       exact hh.test)
-  have hU' {t n y} (ht : t ∈ S) (hn : n ∈ ZFSet.omega) (hy : y ∈ S) :
-      ZFSet.pair (ZFSet.pair t n) y ∈ ZFSet.sep (fun z ↦ ∃ n ∈ ZFSet.omega, Γ n z) S ↔
-        ZFSet.pair t y ∈ apply g n := by
-    rw [ZFSet.mem_sep, and_iff_right (h.domain.pair (h.domain.pair ht (hB.nat hn)) hy)]
-    refine ⟨?_, fun e ↦ ⟨n, hn, t, ht, y, hy, rfl, e⟩⟩
-    rintro ⟨n', -, t', -, y', -, e, hh⟩
-    obtain ⟨e', rfl⟩ := ZFSet.pair_inj.mp e
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e'
-    exact hh
-  have hl : Listing S (tests V.carrier X S) fun t n y ↦
-      ZFSet.pair (ZFSet.pair t n) y ∈ ZFSet.sep (fun z ↦ ∃ n ∈ ZFSet.omega, Γ n z) S := by
-    refine ⟨Capture.Trace.Read.pred hB hU (.pair (.pair (.var 0) (.var 1)) (.var 2)),
+  refine ⟨_, hU, fun t ht n hn y hy G hG ↦ ?_⟩
+  rw [hr n hn _ G.property hG, ZFSet.mem_sep,
+    and_iff_right (h.domain.pair (h.domain.pair ht (hB.nat hn)) hy)]
+  refine ⟨?_, fun e ↦ ⟨n, hn, t, ht, y, hy, rfl, e⟩⟩
+  rintro ⟨n', -, t', -, y', -, e, hh⟩
+  obtain ⟨e', rfl⟩ := ZFSet.pair_inj.mp e
+  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e'
+  exact hh
+
+/-- One level reads all members of a Borel family of names. -/
+theorem exists_family_reads (h : Base V.carrier X S) (hs : Sections V.carrier X)
+    (hCH : CHIn V.carrier) (hsub : T ⊆ S) {v : ZFSet.{u} → H.poset.ElementName T}
+    (hv : VariableFamily S v) (hb : BorelGraph X S v) :
+    ∃ α ∈ Ω, ∃ f, ∀ t ∈ S, Reads H S (tests V.carrier X S) (v t) α f t := by
+  have hB := h.algebra hs
+  obtain ⟨E, he⟩ := hv.events h.mem_S h.domain
+  obtain ⟨α, hα, hh⟩ := exists_level_test (H := H) h hs hCH (he.named hb h hs)
+  obtain ⟨g, hg, hh⟩ := hh α hα fun _ h ↦ h
+  have val {t n y} (ht : t ∈ S) (hn : n ∈ ZFSet.omega) (hy : y ∈ S) (G : H.poset.Generics)
+      (hG : cone Ω π α n ∈ G.val) :
+      ZFSet.pair (ZFSet.pair t n) y ∈ g ↔ (v t).eval G = y := by
+    rw [hh t ht n hn y hy G hG, eval, ZFSet.mem_sep, and_iff_right (h.domain.pair ht hy)]
+    exact he.pair h.domain G ht hy
+  have hl : Listing S (tests V.carrier X S) fun t n y ↦ ZFSet.pair (ZFSet.pair t n) y ∈ g := by
+    refine ⟨Capture.Trace.Read.pred hB hg (.pair (.pair (.var 0) (.var 1)) (.var 2)),
       fun t ht n hn ↦ ?_⟩
     obtain ⟨G, hG, hc⟩ := exists_generic V H.poset (mem_cones H.levels hα hn)
     have hm := hsub ((v t).mem ⟨G, hG⟩)
-    refine ⟨_, ⟨hm, (hU' ht hn hm).mpr ((val ht hn hm ⟨G, hG⟩ hc).mpr rfl)⟩, ?_⟩
-    rintro y ⟨hy, e⟩
-    exact ((val ht hn hy ⟨G, hG⟩ hc).mp ((hU' ht hn hy).mp e)).symm
+    exact ⟨_, ⟨hm, (val ht hn hm ⟨G, hG⟩ hc).mpr rfl⟩, fun y ⟨hy, e⟩ ↦
+      ((val ht hn hy ⟨G, hG⟩ hc).mp e).symm⟩
   obtain ⟨f, hf, hh⟩ := array_of_listing hB (h.frame hs).naturals hl
   refine ⟨α, hα, f, fun t ht ↦ ⟨hα, hf, ht, fun n hn G hG ↦ ?_⟩⟩
-  have hm := hf.name ht hn
-  exact (val ht hn hm G hG).mp ((hU' ht hn hm).mp (hh t ht n hn))
+  exact (val ht hn (hf.name ht hn) G hG).mp (hh t ht n hn)
 
 /-- A label computed by the tables of a guide from the readings at some level. -/
 def TreeLabel (S B Ω P T A E Q s w c k F y : ZFSet.{u}) : Prop :=

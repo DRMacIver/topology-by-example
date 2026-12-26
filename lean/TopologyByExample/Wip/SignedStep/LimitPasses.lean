@@ -372,7 +372,7 @@ theorem BookModel.limit {Ξ : ZFSet.{u}} (b : BookModel hj s L a)
 
 /-- One set of the extension gives a good model both the table that repairs codes of exams
 and the table of sequences of cuts. -/
-theorem exists_tables (L : LabelBook c e s.iter T) :
+theorem exists_repair_tables (L : LabelBook c e s.iter T) :
     ∃ U ∈ (M.extend _ hg).carrier, ∀ θ, ∀ a : GoodModel M (trans aleph2In_mem hj) hg θ, U ∈ a.K →
       (∃ U₁ ∈ a.K, ExamTable s.iter.augmentedFamily c.X c.S L.Y U₁) ∧
         ∃ Ξ ∈ a.K, CaptureProjection.CutTable s.iter c.S Ξ := by

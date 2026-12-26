@@ -165,7 +165,7 @@ theorem exists_carriesSigns (hj : j ∈ aleph2In M.carrier)
     (L : LabelBook c e s.iter T) : ∃ U ∈ (M.extend _ hg).carrier, ∀ θ,
       ∀ a : GoodModel M (trans aleph2In_mem hj) hg θ,
         BookModel hj s L a → U ∈ a.K → CarriesSigns hj s L a := by
-  obtain ⟨U, hU, h⟩ := exists_tables (hj := hj) (s := s) L
+  obtain ⟨U, hU, h⟩ := exists_repair_tables (hj := hj) (s := s) L
   refine ⟨U, hU, fun θ a b hUK ↦ ?_⟩
   obtain ⟨⟨U₁, hU₁, h₁⟩, Ξ, hΞ, h₂⟩ := h θ a hUK
   exact {

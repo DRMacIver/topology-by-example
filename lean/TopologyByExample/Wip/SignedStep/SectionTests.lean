@@ -71,6 +71,7 @@ theorem test_witness (h : Unary S B P) :
 
 include hk hS hB a
 
+/-- Sections are closed under complements. -/
 private theorem section_neg (h : Test S (sections N S B) P) :
     Test S (sections N S B) fun z ↦ ¬ P z := by
   obtain ⟨E, hE, hEB, c, hc, hh⟩ := test_section h
@@ -81,6 +82,8 @@ private theorem section_neg (h : Test S (sections N S B) P) :
   exact section_test a hE' hB' hc fun z hz ↦
     (not_congr (hh z hz)).trans (he _ (a.pair hc hz)).symm
 
+/-- Sections with different constants have a common pair of constants, so they are closed under
+intersections. -/
 private theorem section_conj (h : Test S (sections N S B) P) (h' : Test S (sections N S B) Q) :
     Test S (sections N S B) fun z ↦ P z ∧ Q z := by
   obtain ⟨E, hE, hEB, c, hc, hh⟩ := test_section h
@@ -99,6 +102,7 @@ private theorem section_conj (h : Test S (sections N S B) P) (h' : Test S (secti
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
   exact ⟨h₁, h₂⟩
 
+/-- Sections are closed under projections. -/
 private theorem section_proj (h : Test S (sections N S B) P) :
     Test S (sections N S B) fun z ↦ ∃ y ∈ S, P (ZFSet.pair y z) := by
   obtain ⟨E, hE, hEB, c, hc, hh⟩ := test_section h
@@ -135,6 +139,7 @@ private def Graph (N S B : ZFSet.{u}) (f : ZFSet.{u} → ZFSet.{u}) : Prop :=
   ∃ G ∈ N, G ∈ B ∧ ∀ z ∈ S, ∀ y ∈ S, ZFSet.pair z y ∈ G ↔ f z = y
 
 omit [TransitiveModel V] hk hS hB in
+/-- A test of the submodel for the graph of a function on the space is its graph. -/
 private theorem graph_of {R : ZFSet.{u} → ZFSet.{u} → Prop} (h : ∀ z ∈ S, ∀ y ∈ S, R z y ↔ f z = y)
     (hh : ∃ G ∈ N, G ∈ B ∧ ∀ w ∈ S, w ∈ G ↔ ∃ z ∈ S, ∃ y ∈ S, w = ZFSet.pair z y ∧ R z y) :
     Graph N S B f := by
@@ -144,6 +149,7 @@ private theorem graph_of {R : ZFSet.{u} → ZFSet.{u} → Prop} (h : ∀ z ∈ S
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
   exact hh
 
+/-- Graphs in the submodel are closed under composition. -/
 private theorem graph_comp (hf : ∀ z ∈ S, f z ∈ S) (h : Graph N S B f) (h' : Graph N S B g) :
     Graph N S B fun z ↦ g (f z) := by
   obtain ⟨E, hE, hEB, he⟩ := h
@@ -156,6 +162,7 @@ private theorem graph_comp (hf : ∀ z ∈ S, f z ∈ S) (h : Graph N S B f) (h'
   elem_witness
   exact test_witness hk hB (by trace_def a)
 
+/-- The graph of the first projection belongs to the submodel. -/
 private theorem graph_left : Graph N S B fun z ↦ (unpack z).1 := by
   refine graph_of a (R := fun z y ↦ (∃ v ∈ S, z = ZFSet.pair y v) ∨
     (∀ u ∈ S, ∀ v ∈ S, ¬ z = ZFSet.pair u v) ∧ y = ∅) (fun z hz y hy ↦ ⟨?_, ?_⟩) ?_
@@ -172,6 +179,7 @@ private theorem graph_left : Graph N S B fun z ↦ (unpack z).1 := by
   elem_witness
   exact test_witness hk hB (by trace_def a)
 
+/-- The graph of the second projection belongs to the submodel. -/
 private theorem graph_right : Graph N S B fun z ↦ (unpack z).2 := by
   refine graph_of a (R := fun z y ↦ (∃ u ∈ S, z = ZFSet.pair u y) ∨
     (∀ u ∈ S, ∀ v ∈ S, ¬ z = ZFSet.pair u v) ∧ y = ∅) (fun z hz y hy ↦ ⟨?_, ?_⟩) ?_
@@ -188,6 +196,7 @@ private theorem graph_right : Graph N S B fun z ↦ (unpack z).2 := by
   elem_witness
   exact test_witness hk hB (by trace_def a)
 
+/-- The graph of an expression without constants belongs to the submodel. -/
 private theorem graph_expr (hf : Expr ∅ f) : Expr S f ∧ Graph N S B f := by
   induction hf with
   | var =>
