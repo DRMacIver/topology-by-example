@@ -43031,7 +43031,7 @@
       "source_id": "qagt-v44n2-p63-arhangel-skii",
       "locator": "Questions 2.4 & 2.6, pp. 4–5",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; posed in QAGT 44(2) (2026).",
+      "status_notes": "Posed in QAGT 44(2) (2026). Answered positively in ZFC.",
       "rank": 1403,
       "id": "TBE-OP-1403"
     },
@@ -55353,7 +55353,7 @@
       "source_id": "qagt-v44n2-p63-arhangel-skii",
       "locator": "Question 2.6 (ind = 0), p. 5",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; posed in QAGT 44(2) (2026).",
+      "status_notes": "Posed in QAGT 44(2) (2026). Answered negatively in ZFC.",
       "rank": 1839,
       "id": "TBE-OP-1839"
     },
@@ -320246,7 +320246,7 @@
       "source_id": "Topology by Example",
       "locator": "the countable tightness modification of Novák’s space",
       "axioms_or_forcing_note": "",
-      "status_notes": "For the specified example w(T) = max(2^𝔠, χ(T)), so this bound would give the exact weight. Doubling the designated point leaves both character and weight unchanged.",
+      "status_notes": "For the specified example w(T) = max(2^𝔠, χ(T)), so this bound would give the exact weight. The bound fails for every selection, so w(T) = χ(T) > 2^𝔠. Doubling the designated point leaves both character and weight unchanged.",
       "rank": 11151,
       "id": "TBE-OP-11198",
       "difficulty": "D3",
