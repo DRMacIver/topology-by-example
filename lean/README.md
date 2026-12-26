@@ -76,6 +76,15 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   counts, using the cardinal sequences of `PartitionLarge`. See the
   [full classification](../notes/partitions/README.md) for the replay.
 
+### Initial chains and countable tightness
+
+`Spaces.InitialChains` constructs a first countable nonseparable compact
+Gδ space from the initial chains of the walk tree. A neighbourhood can
+require a chain to reach a level or omit a node. `Spaces.CompactGDeltaTightness`
+adjoins a point to the product of a nonseparable space with the cofinite
+naturals. The new point has uncountable tightness, and the construction
+preserves compactness, T₁ and the Gδ property.
+
 ### Scott spaces of trees
 
 * `Spaces.SupportScottTree` defines labels and nested supports.
@@ -1183,6 +1192,17 @@ and have a non-Menger square.
   Franklin–Rajagopalan space, in ZFC a separable, first countable, normal, zero-dimensional space
   that is not Lindelöf; countably (and sequentially) compact iff `𝔱 = ℵ₁`; not completely normal
   when `𝔠 < 2 ^ ℵ₁`. Its sum with `ℕ` is in `FranklinRajagopalanSums.lean`.
+- `TopologyByExample/Spaces/PinchedCylinders.lean` joins successive marked lines
+  of a cylinder at integer heights. It classifies the path components over a totally
+  separated space and characterises normality of the quotient.
+  `PinchedCylinderActions.lean` studies the action of height changes.
+  `PinchedCylinderCuts.lean` and `PinchedCylinderComponents.lean` relate isolated
+  points and unmarked lines to cut points, homogeneity and zeroth homology.
+  `PinchedCylinderDimension.lean` bounds covering dimension using two closed pieces.
+  `PinchedCylinderExamples.lean` applies the construction to the natural numbers,
+  the rationals, the Cantor set and the first `ω₁` levels of the Franklin–Rajagopalan
+  space. The last example gives the ZFC witness in
+  `OpenProblems/Resolved/PinchedCylinderSolution.lean` for TBE-OP-11693.
 - `TopologyByExample/Spaces/FranklinRajagopalanPoint.lean`: the Franklin–Rajagopalan space with a
   point at infinity on the integers: separable, sequentially compact, totally separated (so
   Urysohn), not regular, not compact, not first countable.
@@ -2093,6 +2113,13 @@ arc connectedness of indiscrete locally arc-connected spaces.
 `Theorems/AlmostDisjointFamily.lean` proves the Zorn extension theorem and existence of an infinite maximal almost-disjoint family on the naturals. `Spaces/PsiSpace.lean` defines the associated topology and proves its basis, separation, local compactness, countability and scatteredness properties. `Spaces/PsiPseudocompact.lean` proves pseudocompactness from maximality. `Spaces/MADPsiSpace.lean` selects a maximal extension of the binary-branch family, proves continuum cardinality and the countable-compactness, normality, realcompactness and countable-paracompactness obstructions, and supplies the database's chosen Ψ-space.
 
 ## Products of Menger spaces
+
+Under CH, `Spaces/WidePackets`, `Spaces/WideVariations` and
+`Spaces/WideMenger` construct a Menger space of weight greater than
+the continuum, as a subspace of a Cantor cube. Permutations of columns allow
+simultaneous finite changes to a row on a countable projection. These
+changes give finite selections from a sequence of open covers which
+miss only countably many rows.
 
 `Theorems/MillerProductPrinciples` states three combinatorial hypotheses.
 Reaping and grouping give a family of at most ℵ₁ pointwise bounds for
