@@ -65997,8 +65997,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 17, Remark 1.3 (?392), p. 273",
-      "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Concrete planar test case of Michael's Question 1.1(a).",
+      "axioms_or_forcing_note": "ZFC",
+      "status_notes": "No. In a subspace of the unit square the first projection can have compact fibers and lift every countable compact subset of the interval to a compact set without admitting any compact lift of the interval. The same projection answers TBE-OP-2662.",
       "rank": 2216,
       "id": "TBE-OP-2216"
     },
@@ -78570,8 +78570,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 17 (Michael), Question 1.1, p. 273",
-      "axioms_or_forcing_note": "Open in ZFC for general (non-analytic / non-Polish) separable metrizable domains.",
-      "status_notes": "Open in full generality. Positive results exist for Polish/analytic domains via descriptive set theory (Christensen, Saint Raymond, Debs). Literature check 2026-12-09: reported resolved (no, in ZFC) by G. Debs and J. Saint Raymond, Compact-covering-properties of finite-to-one mappings, Topology Appl. 81 (1997) 55-84, DOI 10.1016/S0166-8641(97)00021-7, Zbl 0883.54017 (counterexample; not read); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "axioms_or_forcing_note": "ZFC",
+      "status_notes": "No. The proof constructs a counterexample inside the unit square, also settling TBE-OP-2216. J. Saint Raymond, Topology Appl. 154 (2007), 1714–1725, introduction, reports earlier counterexamples with compact and even finite fibers by Debs and Saint Raymond (1996, 1997). Those earlier papers were not consulted directly. The square example used here has compact fibers.",
       "rank": 2662,
       "id": "TBE-OP-2662"
     },
