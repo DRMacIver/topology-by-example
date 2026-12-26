@@ -1,15 +1,34 @@
 problem_id: TBE-OP-8609
-resolution: consistent
-side: consistent_not
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.FullyNormalQueryResolutions.tbe_op_8609"
-forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
-points: 10
-notes: >-
-  Surfaced by the Topological Space Query Engine: under MA(ℵ₁), every perfectly
-  normal σ-compact space is hereditarily separable and therefore has countable
-  tightness.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.FullyNormalQueryResolutions.tbe_op_8609"
+    forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
+    points: 10
+    notes: >-
+      Surfaced by the Topological Space Query Engine: under MA(ℵ₁), every perfectly
+      normal σ-compact space is hereditarily separable and therefore has countable
+      tightness.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op8609_of_diamond
+    forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+    points: 10
+    notes: >-
+      Under diamond take countably many copies of the Suslin double arrow. CH permits a
+      tower of sequences of nonempty clopen sets avoiding each countable subset in turn and
+      decreasing modulo finitely many coordinates. Adjoin a point whose basic neighbourhoods
+      are formed from tails of those sequences. Its tightness is uncountable. Clopen
+      neighbourhoods give regularity and the copies give hereditary Lindelöfness and
+      σ-compactness, hence perfect normality. This supplies existence opposite the earlier
+      exclusion.
