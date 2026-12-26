@@ -4064,3 +4064,6 @@ General results extracted from solutions of open problems:
   subspaces by zero-dimensional sets. The `Spaces/HalfCylinder` modules give the exact
   dimensions of remainders over cubes, including a sum of unbounded dimension.
   `Spaces/BetaHalfLineDimension` and `BetaHalfLineCountableDimension` specialise to the half-line.
+- `Spaces/MarkedAttachment`, `MarkedDimension` and `MarkedCozero` study an open point
+  attached along a marked subset. `MarkedUltrafilter`, `MarkedUltrafilterValues` and
+  `TwoHalfLineRemainders` distinguish the two F-space conditions and cozero complementation.

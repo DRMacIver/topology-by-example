@@ -5972,3 +5972,9 @@ public import TopologyByExample.Spaces.HalfCylinderExact
 public import TopologyByExample.Spaces.HalfCylinderSum
 public import TopologyByExample.Spaces.BetaHalfLineDimension
 public import TopologyByExample.Spaces.BetaHalfLineCountableDimension
+public import TopologyByExample.Spaces.MarkedCozero
+public import TopologyByExample.Spaces.MarkedDimension
+public import TopologyByExample.Spaces.MarkedAttachment
+public import TopologyByExample.Spaces.MarkedUltrafilter
+public import TopologyByExample.Spaces.MarkedUltrafilterValues
+public import TopologyByExample.Spaces.TwoHalfLineRemainders
