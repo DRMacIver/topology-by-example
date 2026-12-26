@@ -24,6 +24,12 @@ infinite set meeting each column and each layer only finitely often
 would yield an eventual bound for the scale. This gives the positive
 consistency half of TBE-OP-1690 via the existing bounding-number
 certificate. The ZFC question for arbitrary spaces remains open here.
+Earlier examples of first countable pseudocompact spaces with countable
+extent that are not countably compact are due to Nyikos under
+$\mathfrak b=\aleph_1$ and van Douwen under $\mathfrak b=\mathfrak c$.
+They are reported by Juhász, Soukup and Szentmiklóssy,
+[preprint](https://arxiv.org/abs/2401.01631), p. 4. We have not compared
+the constructions.
 
 A common cutoff for the increments characterises both pseudonormality
 and countable paracompactness. One implication uses a separate general

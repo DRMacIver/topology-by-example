@@ -2584,17 +2584,21 @@ in particular the complements of a tower, into the layers of a gap.
 singleton. `TwoSidedGapExamples` proves the remaining local properties and
 the equivalences with 𝔱 = ℵ₁.
 
+## Column limits of two-sided gaps
+
+`Spaces.ColumnGap` adds [limits of columns](../content/families/column-gaps/index.md)
+to a two-sided gap. `ColumnGapStructure` proves countable extent and the
+failure of countable compactness and normality. `ColumnGapConstruction`
+partitions the regions below the first ω₁ terms of a scale.
+`ColumnGapCoverage` characterises pseudocompactness. `ColumnGapSeparation`
+shows that pseudonormality and countable paracompactness are both equivalent
+to a common cutoff. `ColumnGapExamples` relates these conditions to 𝔟 = ℵ₁,
+and `OpenProblems/Resolved/ColumnGapSolution` applies them to TBE-OP-1690.
+
 ## Misra’s separation examples
 
 `Spaces/MisraE0.lean` constructs the two-sheet Hausdorff semiregular P-space that is not Urysohn. `Spaces/MisraSubspace.lean` defines its closed deleted-sheet subspace, which is totally separated but not semiregular. `Spaces/MisraCardinality.lean` proves both carriers have cardinality aleph one. `Spaces/MisraCountableParacompactness.lean` proves their countable-paracompactness obstructions, and `Spaces/MisraProperties.lean` supplies scatteredness, metacompactness, isolated-point obstructions and the subspace’s failure of extremal disconnectedness.
 
-
-## Column limits of two-sided gaps
-
-`Spaces.ColumnGap` adds [limits of columns](../content/families/column-gaps/index.md)
-to a two-sided gap. `ColumnGapConstruction` uses a scale below the
-bounding number. `ColumnGapCoverage` detects pseudocompactness and
-`ColumnGapSeparation` relates common bounds to pseudonormality.
 
 ## The all-pairs Misra limit
 

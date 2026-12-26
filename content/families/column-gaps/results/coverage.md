@@ -26,6 +26,7 @@ applies.
 subset $D$ of the array meets each column and each increment in a finite
 set. A tail at any $t_n$ misses $D$. At a positive ordinal point, remove
 the finitely many points of $D$ in its block $K_s(\alpha)$ to obtain a
-neighbourhood missing $D$. Thus $D$ is closed. All its points are isolated.
-An unbounded function on $D$, extended by zero elsewhere, is continuous,
-contradicting pseudocompactness. $\blacksquare$
+neighbourhood missing $D$. All other points outside $D$ are isolated. Thus
+$D$ is an infinite closed set of isolated points, and
+[a space with such a set is not pseudocompact](../../../theorems/closed-discrete-isolated-not-pseudocompact.md).
+$\blacksquare$

@@ -89,8 +89,8 @@ theorem compact_intersections (h : C.Covers) (E : Set C.Space)
   rintro _ ⟨k, ⟨hk, hk', hk0⟩, rfl⟩
   exact ⟨mem_image_of_mem _ (C.gap.pt_mem_block.mpr ⟨hk', hk0, Finset.notMem_empty _⟩), hk⟩
 
-/-- A set missed by all columns and old increments is closed and consists
-entirely of isolated points. -/
+/-- Pseudocompactness implies coverage. An infinite set missed modulo finite sets by all columns
+and increments would be closed and consist of isolated points. -/
 theorem covers_of_pseudocompactSpace (hp : PseudocompactSpace C.Space) : C.Covers := by
   intro D hi
   by_contra h

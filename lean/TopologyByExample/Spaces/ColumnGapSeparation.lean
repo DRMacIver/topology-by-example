@@ -169,8 +169,8 @@ theorem countablyParacompactSpace_iff : CountablyParacompactSpace C.Space ↔ C.
   ⟨fun _ ↦ C.bounded_of_pseudonormalSpace PseudonormalSpace.of_regular_countablyParacompact,
     C.countablyParacompactSpace_of_bounded⟩
 
-/-- A graph at the common cutoff misses each column and each increment
-modulo finite sets. -/
+/-- A common cutoff rules out coverage, since its graph meets each column and each increment in a
+finite set. -/
 theorem not_covers_of_bounded (h : C.Bounded) : ¬ C.Covers := by
   obtain ⟨g, hg⟩ := h
   let f (n : ℕ) := Nat.pair n (g n)

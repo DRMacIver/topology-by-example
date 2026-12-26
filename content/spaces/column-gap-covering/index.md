@@ -8,7 +8,7 @@ witness:
   C: '(TopologyByExample.ColumnGap.exists_covers_iff.mpr required_pos_bounding_2d_number_2d_aleph_2d_one).choose'
 witness_proofs:
   covers: '(TopologyByExample.ColumnGap.exists_covers_iff.mpr required_pos_bounding_2d_number_2d_aleph_2d_one).choose_spec'
-example: 'the array supplied by the scale partition with empty initial layers'
+example: 'an array supplied by the existence theorem using the scale partition with empty initial layers'
 example_name: the pseudocompact space obtained by adjoining column limits
 construction: base
 lean:

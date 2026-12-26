@@ -51141,7 +51141,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 3, Question 12.6, p. 155",
       "axioms_or_forcing_note": "Open in ZFC; consistent examples exist (e.g., under b = c), while a ZFC example remains open.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Such a space exists when 𝔟 = ℵ₁. Nyikos (𝔟 = ℵ₁) and van Douwen (𝔟 = 𝔠) had constructed first countable pseudocompact spaces with countable extent that are not countably compact; see arXiv:2401.01631, p. 4, which leaves the ZFC question open. Existence in ZFC remains open, and the opposite direction requires a model with no such space.",
       "rank": 1690,
       "id": "TBE-OP-1690"
     },

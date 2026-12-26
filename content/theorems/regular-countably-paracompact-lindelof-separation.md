@@ -20,8 +20,9 @@ $X\setminus A$ and take a locally finite open refinement of the resulting
 countable cover of $X$.
 
 Keep all members of the refinement whose closures miss $B$. Every
-point of $A$ still lies in some member, since no set containing such
-a point can refine $X\setminus A$. The union of the retained members is
+point of $A$ still lies in some member, since a set containing such
+a point is not contained in $X\setminus A$ and so lies in one of the chosen
+neighbourhoods. The union of the retained members is
 therefore an open neighbourhood of $A$. Their closures form a locally
 finite family of closed sets, so their union is closed. Its complement
 is the required open neighbourhood of $B$. $\blacksquare$
