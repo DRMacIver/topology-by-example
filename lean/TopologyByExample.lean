@@ -5940,6 +5940,9 @@ public import TopologyByExample.Spaces.BooleanCharacterGroup
 public import TopologyByExample.Spaces.BooleanCharacterFan
 public import TopologyByExample.Theorems.OpenExtensionFan
 public import TopologyByExample.Theorems.SumPiWeight
+public import TopologyByExample.Theorems.SeparationSums
+public import TopologyByExample.Theorems.SymmetrizableSum
+public import TopologyByExample.Theorems.HereditarilyRealcompactSum
 public import TopologyByExample.Theorems.BaireComponents
 public import TopologyByExample.Theorems.CSpaceRefinements
 public import TopologyByExample.Theorems.GenericComponentBaire

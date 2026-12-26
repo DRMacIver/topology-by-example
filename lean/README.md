@@ -2055,6 +2055,10 @@ arc connectedness of indiscrete locally arc-connected spaces.
 
 - `TopologyByExample/Theorems/SumCountablyMetacompact.lean`: countable metacompactness
   of a disjoint sum if and only if both summands are countably metacompact.
+- `Theorems/SeparationSums.lean`, `Theorems/SymmetrizableSum.lean` and
+  `Theorems/HereditarilyRealcompactSum.lean` give the sum rules for
+  monotone normality, symmetrizability and hereditary
+  realcompactness.
 
 - `TopologyByExample/Theorems/NormalCountablyMetacompact.lean`: normal countably
   metacompact spaces are countably paracompact, by shrinking open supersets of
