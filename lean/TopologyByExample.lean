@@ -4345,6 +4345,7 @@ public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPointCharacterisations
 public import TopologyByExample.Theorems.CutPointExamples
+public import TopologyByExample.Theorems.AttachedLinesCovers
 public import TopologyByExample.Theorems.CutPointOrbits
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.CutGroupRecognition

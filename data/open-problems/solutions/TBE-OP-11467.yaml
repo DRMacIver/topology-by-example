@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11467
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11467
+points: 10
+notes: >-
+  Form the uniform cone on the space of oscillating supports, then attach a line at each
+  point. The cone is Lindelöf and hence meta-Lindelöf. Attaching lines preserves this
+  property and makes every point a cut point. The original non-D-space remains a closed
+  subspace, so the result cannot be a D-space.
