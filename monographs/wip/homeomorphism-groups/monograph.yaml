@@ -3,8 +3,8 @@ series: Topology by Example
 status: wip
 title: Homeomorphism Groups
 subtitle: A Work-in-Progress Partial Classification of Twenty-Three Properties of Homeomorphism Groups of T0 Spaces
-version: "0.27.0"
-date: "2026-12-22"
+version: "0.28.0"
+date: "2026-12-26"
 slice: homeomorphism-groups
 summary: >-
   An unnumbered work-in-progress monograph classifying twenty-three properties
@@ -21,9 +21,9 @@ summary: >-
   connected compact-open group theorems, Ford's strong local homogeneity
   theorem, the separable T1 CDH-torsion discreteness theorem, strong 2-homogeneity of connected compact metrizable CDH spaces,
   orbit and stabiliser bounds, clopen localisation, and subsingleton collapses---restrict all T0 spaces from
-  8,388,608 truth assignments to 2,960 candidate profiles, while 2,098 verified ZFC
+  8,388,608 truth assignments to 2,954 candidate profiles, while 2,098 verified ZFC
   witnesses spanning finite posets, right-order topologies, the finite-history ray, cofinite and
   cocountable spaces, manifolds, solenoids, zero-dimensional metric spaces, van Mill’s Boolean group and
   rigid dendrite sums and metric bouquets realise every study property both positively and
-  negatively and leave 862 unresolved candidates. Each entails at least one of 74
+  negatively and leave 856 unresolved candidates. Each entails at least one of 74
   inclusion-minimal existence questions. All 34 rigid profiles are realised.
