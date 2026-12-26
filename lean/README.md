@@ -3970,3 +3970,9 @@ General results extracted from solutions of open problems:
   including preservation of $LC$ by retracts.
 - `Theorems/LocalProductPaths` obtains injective paths locally in a product from
   one factor without isolated points.
+- `Theorems/NeighbourhoodRetracts` lifts a retract to a product by choosing
+  a common second coordinate for the whole section.
+- `Spaces/DescendingSpheres` describes the specialisation order and the
+  countable compact open basis of the descending two-spheres.
+- `Spaces/DescendingSpheresLC` contracts the next basic neighbourhood
+  inside the current one.

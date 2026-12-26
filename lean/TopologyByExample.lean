@@ -5895,3 +5895,6 @@ public import TopologyByExample.Theorems.LocalHomotopySum
 public import TopologyByExample.Theorems.LocalHomotopyExtension
 public import TopologyByExample.Theorems.LocalHomotopyProduct
 public import TopologyByExample.Theorems.LocalProductPaths
+public import TopologyByExample.Theorems.NeighbourhoodRetracts
+public import TopologyByExample.Spaces.DescendingSpheres
+public import TopologyByExample.Spaces.DescendingSpheresLC
