@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FarRelationRows.Poset
+public import TopologyByExample.Forcing.FarRelationRows.Components
+public import TopologyByExample.Forcing.FarRelationRows.GoodSets
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Internal.Selector

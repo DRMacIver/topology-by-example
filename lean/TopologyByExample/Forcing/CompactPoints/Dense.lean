@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TreePoset.Model
-public import TopologyByExample.Forcing.FarRelationRows.Dense
 public import TopologyByExample.Forcing.CompactPoints.Poset
 import TopologyByExample.Forcing.Examples.OCADefs
 import TopologyByExample.Forcing.PartitionTight.Closure

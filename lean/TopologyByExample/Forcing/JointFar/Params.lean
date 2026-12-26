@@ -84,13 +84,14 @@ theorem jcond_mark (hR : R ∈ E) (hz : z ∈ Z) :
   have hm : ZFSet.pair R (ZFSet.pair ∅ z) ∈ marks V E Z := ZFSet.pair_mem_prod.mpr
     ⟨hR, ZFSet.pair_mem_prod.mpr ⟨h0 aleph1In_mem, hz⟩⟩
   have hmV := trans S.marks_mem hm
-  refine jcond_mem.mpr ⟨h0 aleph1In_mem, Setting.zero_mem, (mem_ctbl S.marks_mem).mpr
-    ⟨singleton_mem hmV, fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hm, isCountableIn_singleton hmV⟩,
+  refine jcond_mem.mpr ⟨h0 aleph1In_mem, omega_subset_aleph1In ZFSet.omega_zero,
+    (mem_ctbl S.marks_mem).mpr ⟨singleton_mem hmV, fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hm,
+      isCountableIn_singleton hmV⟩,
       h0 S.jproms_mem, fun x hx ↦ ?_⟩
   obtain rfl := ZFSet.mem_singleton.mp hx
   refine ⟨∅, mem_reals.mpr ⟨empty_mem V, ZFSet.empty_subset _⟩, _, omega_reals, ?_,
     fun ξ hξ ↦ (ZFSet.notMem_empty _ hξ).elim, .of_subset (sub_omega (S.seq_reals
-      Setting.zero_mem))⟩
+      (omega_subset_aleph1In ZFSet.omega_zero)))⟩
   rw [fst_pair]
   exact (S.setting R hR).far_empty
 

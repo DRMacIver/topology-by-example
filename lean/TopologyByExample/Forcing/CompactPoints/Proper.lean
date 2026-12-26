@@ -270,7 +270,7 @@ theorem exists_master (hCH : CHIn V) (hC : Close V R k I) (hF : NoFree V R)
   have h1 := aleph1In_mem (M := V)
   have h0 : ∅ ∈ Model.height V K₁ := ZFSet.mem_inter.mpr
     ⟨elemSubmodel_empty_mem hK.mem hK.regular hK.omega hK.elem.2.2 ⟨p, hpK⟩,
-      FarRelationRows.Setting.zero_mem⟩
+      omega_subset_aleph1In ZFSet.omega_zero⟩
   have hδ1 := hK.height_mem
   set δ := Model.height V K₁ with hδ
   have hδV := trans h1 hδ1

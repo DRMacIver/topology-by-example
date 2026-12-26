@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FreePoints.Boxes
-public import TopologyByExample.Forcing.FarRelationRows.Poset
+public import TopologyByExample.Forcing.FarRelationRows.Components
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

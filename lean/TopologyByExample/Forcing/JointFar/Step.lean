@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.JointFar.Params
 public import TopologyByExample.Forcing.JointFar.Shrink
 import TopologyByExample.Forcing.PartitionTight.Closure
-import TopologyByExample.Forcing.FarRelationRows.Dense
 import TopologyByExample.Forcing.JointFar.Dense
 
 /-!

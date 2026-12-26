@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.JointFar.Fusion
 public import TopologyByExample.Forcing.JointFar.Wide
 public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.FarRelationRows.FreeSequence
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.NoNewReals.Chain
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -341,7 +340,7 @@ theorem Tame.hasFreeSequenceOver {N : CTM.{u}} (T : Tame N.carrier E Z k B)
         (.and (.mem' (defTerm_snd (.var 0)) (defTerm_sup (defTerm_fst (.var 4))))
           (.mem' (.pair (defTerm_snd (.var 4)) ha) (.const hk))))))
   have hz₀ : ZFSet.pair (jcond N.carrier k B ∅ ∅ ∅ ∅) ∅ ∈ Y :=
-    ZFSet.pair_mem_prod.mpr ⟨T.one_mem, Setting.zero_mem⟩
+    ZFSet.pair_mem_prod.mpr ⟨T.one_mem, omega_subset_aleph1In ZFSet.omega_zero⟩
   obtain ⟨f, hf, hstep⟩ := exists_ord_seq_of_step h1 hO hY hz₀ hSt fun α hα r hrL hrf hprev ↦ by
     have hrF := isFunction_of_isFunc hrf
     have hαc : IsCountableIn (N.extend _ hG).carrier α := isCountableIn_of_mem_aleph1In (hω ▸ hα)

@@ -239,7 +239,7 @@ theorem hasFreeSequenceOver (S : PointSetting N.carrier R k I)
         (.and (.mem' (defTerm_snd (.var 0)) (defTerm_sup (defTerm_fst (.var 4))))
           (.mem' (.pair (defTerm_snd (.var 4)) ha) (.const hB))))))
   have hz₀ : ZFSet.pair (cond N.carrier R k I ∅ ∅ ∅) ∅ ∈ Z :=
-    ZFSet.pair_mem_prod.mpr ⟨S.one_mem, FarRelationRows.Setting.zero_mem⟩
+    ZFSet.pair_mem_prod.mpr ⟨S.one_mem, omega_subset_aleph1In ZFSet.omega_zero⟩
   obtain ⟨f, hf, hstep⟩ := exists_ord_seq_of_step h1 hO hZ hz₀ hSt fun α hα r hrL hrf hprev ↦ by
     have hrF := isFunction_of_isFunc hrf
     have hαc : IsCountableIn (N.extend _ hG).carrier α := isCountableIn_of_mem_aleph1In (hω ▸ hα)

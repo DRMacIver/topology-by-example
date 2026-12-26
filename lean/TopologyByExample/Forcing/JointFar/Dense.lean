@@ -90,7 +90,7 @@ theorem JointSetting.exists_catch (S : JointSetting V E Z k B) (hR : R ∈ E)
     exact ZFSet.mem_union.mpr (.inr (ZFSet.mem_singleton.mpr rfl)))
   rw [sup_jcond, fst_pair, snd_pair] at hkeep
   obtain ⟨-, -, -, -, hoft⟩ := mem_jproms.mp ((S.mem_prm (hDs hq)).2.1 hkeep)
-  obtain ⟨α, hα, W, hW, h, -, -⟩ := hoft ∅ Setting.zero_mem
+  obtain ⟨α, hα, W, hW, h, -, -⟩ := hoft ∅ (omega_subset_aleph1In ZFSet.omega_zero)
   obtain ⟨hαW, h⟩ := pair_mem_restr.mp h
   refine (hGs α hα).2 (apply_eq_of_mem hGF hαW ▸ ⟨q, hq, hqp', fun η hη hηp ↦
     ⟨h η hη hηp, ?_⟩⟩)

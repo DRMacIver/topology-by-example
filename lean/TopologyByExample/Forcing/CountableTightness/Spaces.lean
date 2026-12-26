@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-public import TopologyByExample.Forcing.FarRelationRows.Poset
+public import TopologyByExample.Forcing.FarRelationRows.Components
 import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!

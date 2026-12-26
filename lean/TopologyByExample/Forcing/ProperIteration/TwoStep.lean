@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.ProperIteration.Pic
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 import TopologyByExample.Forcing.ProperIteration.AddTop
 import TopologyByExample.Forcing.DiamondModels.SamePart
-import TopologyByExample.Forcing.FarRelationRows.Poset
+import TopologyByExample.Forcing.FarRelationRows.Components
 import TopologyByExample.Forcing.ProperIteration.Coordinate
 import TopologyByExample.Forcing.ProperTreeAxiom.TwoStep
 import TopologyByExample.Forcing.Iteration.ValuationGraph
