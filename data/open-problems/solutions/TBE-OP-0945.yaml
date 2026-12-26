@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0945
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 180
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GutevSelections.op0945
+notes: >-
+  Use a single convex Gδ target in a c₀ space with coordinates
+  indexed by a basis and a countable set of levels. A continuous
+  selection supplies disjoint open refinements of the original
+  covers by examining the leading coordinates. This proves the
+  necessary condition without separation or covering hypotheses
+  and settles the equivalent formulations TBE-OP-1671,
+  TBE-OP-2092 and TBE-OP-2621.

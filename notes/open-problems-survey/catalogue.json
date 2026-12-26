@@ -30072,7 +30072,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 26, p. 34",
       "axioms_or_forcing_note": "ZFC. Converse holds (Theorem 6.11); for compact X this implies weak infinite-dimensionality (Karassev, Theorem 6.13).",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Affirmative in ZFC. A single convex Gδ in a c₀ space with coordinates indexed by levels and a basis suffices to test for property C. This proves the necessary condition without covering or separation assumptions.",
       "rank": 945,
       "id": "TBE-OP-0945"
     },
@@ -50601,7 +50601,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 16 (Repovs-Semenov), Problems 1.6 and 5.2, pp. 430 and 452",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; Gutev-Valov proved sufficiency of property C, while necessity would refute Michael's Problem 5.1 on non-C paracompact spaces.",
+      "status_notes": "The necessary direction is proved in TBE-OP-0945. Together with the known sufficiency theorem of Gutev and Valov this gives the characterization.",
       "rank": 1671,
       "id": "TBE-OP-1671"
     },
@@ -62511,7 +62511,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 8 (Dydak-Koyama), Sec. 6.1, pp. 379-380",
       "axioms_or_forcing_note": "ZFC conjecture; Gutev-Valov proved the converse (C-space implies selection), and Karassev proved the hypothesis implies weak infinite-dimensionality for compacta.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Affirmative by the selection test of TBE-OP-0945.",
       "rank": 2092,
       "id": "TBE-OP-2092"
     },
@@ -77423,7 +77423,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Repovš–Semenov, Continuous Selections of Multivalued Mappings, Problem 2.6 (paracompact case), p. 713",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Converse to the Uspenskij–Gutev–Valov theorem that every paracompact C-space satisfies this G_delta-subset selection property.",
+      "status_notes": "Affirmative by TBE-OP-0945, the converse to the selection theorem for paracompact C-spaces.",
       "rank": 2621,
       "id": "TBE-OP-2621"
     },
