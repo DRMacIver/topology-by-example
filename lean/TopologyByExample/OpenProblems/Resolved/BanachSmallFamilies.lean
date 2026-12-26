@@ -25,7 +25,8 @@ namespace TopologyByExample.OpenProblems.Solutions.SmallAdFamilies
 
 open Set TopologicalSpace Cardinal RecentProgress3Part2 BanachCK
 
-private theorem boundedLinearCK {K L : Type*} [TopologicalSpace K] [TopologicalSpace L]
+/-- The catalogue form of the boundedness test for an operator. -/
+public theorem boundedLinearCK {K L : Type*} [TopologicalSpace K] [TopologicalSpace L]
     [CompactSpace K] [CompactSpace L] (T : C(K, ℝ) →L[ℝ] C(L, ℝ)) :
     IsBoundedLinearCK T := by
   refine ⟨fun f g y ↦ DFunLike.congr_fun (map_add T f g) y,
@@ -48,7 +49,9 @@ section
 
 variable {K L : Type*} [TopologicalSpace K] [TopologicalSpace L] [CompactSpace K] [CompactSpace L]
 
-private noncomputable def continuousLinearMap {T : C(K, ℝ) → C(L, ℝ)} (hT : IsBoundedLinearCK T) :
+/-- Bundle a map satisfying the boundedness test as a continuous linear map. -/
+@[expose] public noncomputable def continuousLinearMap {T : C(K, ℝ) → C(L, ℝ)}
+    (hT : IsBoundedLinearCK T) :
     C(K, ℝ) →L[ℝ] C(L, ℝ) :=
   LinearMap.mkContinuous
     { toFun := T

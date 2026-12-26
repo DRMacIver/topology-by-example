@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.RecentProgress3Part2
 public import TopologyByExample.Axioms.SetTheoryFoundation
-import TopologyByExample.OpenProblems.Resolved.BanachAdFamilies
+public import TopologyByExample.OpenProblems.Resolved.BanachAdFamilies
 import TopologyByExample.Theorems.BanachCK.PsiMartin
 
 /-!
@@ -25,7 +25,8 @@ namespace TopologyByExample.OpenProblems.Solutions.SmallAdFamilies
 
 open Set TopologicalSpace Cardinal RecentProgress3Part2 BanachCK PsiSpace
 
-private theorem homeo_compactification {A : Set (Set ℕ)}
+/-- Identify the one-point compactification in the catalogue hypotheses. -/
+public theorem homeo_compactification {A : Set (Set ℕ)}
     {K : Type} [TopologicalSpace K] [T2Space K] [CompactSpace K] {p : K}
     (h : Nonempty (@Homeomorph (ℕ ⊕ A) {x : K // x ≠ p} (psiTopology A) _)) :
     Nonempty (OnePoint (PsiSpace A) ≃ₜ K) := by
