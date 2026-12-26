@@ -1236,6 +1236,9 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
 - `TopologyByExample/Spaces/OmegaOnePower.lean`: its countable power `ℕ → OmegaOne`: ω-bounded,
   countably and sequentially compact, first countable, Hausdorff, not compact, not weakly
   locally compact, not Lindelöf, not separable; normal but not completely normal.
+- `TopologyByExample/Spaces/CofiniteCube.lean` uses the paths in
+  `Theorems/CofinitePathTests.lean` to give a locally arc connected compact space of
+  uncountable tightness.
 - `TopologyByExample/Spaces/BabelCube.lean`: the Babel cube, the product of one copy of every
   nonempty finite space, and the connected Babel cube, the product of the connected ones.
   Companion files: `BabelCubeSelfSimilar.lean` (normal forms; `B ≃ₜ B^ℕ`, absorption of countable

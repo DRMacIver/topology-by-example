@@ -3244,6 +3244,7 @@ public import TopologyByExample.Spaces.NovakNotNormal
 public import TopologyByExample.Spaces.NovakTightness
 public import TopologyByExample.Spaces.CantorPairs
 public import TopologyByExample.Spaces.CofiniteRowsOmegaOne
+public import TopologyByExample.Spaces.CofiniteCube
 public import TopologyByExample.Spaces.CorkscrewSequences
 public import TopologyByExample.Spaces.FamilyLimits
 public import TopologyByExample.Spaces.FilterTree
