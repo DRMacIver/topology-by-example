@@ -174,9 +174,9 @@ Scott dcpos with neighbourhood bases of upward closures of such compact sets.
   subsets. The six `Spaces.BernsteinCell*` modules construct compact
   cells and a sequential KC fan with a winning strategy for finite
   choices from compact covers but no single selections.
-* `Theorems.HausdorffKMenger.Selections` proves the opposite conclusion
-  under Hausdorff separation and the compact subspace test. The
-  supporting modules turn finite game responses into closed relations
+* `Theorems.HausdorffKMenger.Selections` shows that on a Hausdorff
+  k₁-space a winning strategy for finite choices does give one for
+  single choices. The supporting modules turn finite game responses into closed relations
   on tuples, obtain local bounds on compact parameter spaces of
   countable π-weight, and give cofinal compact bounds for any countable
   family of intersection tests.
