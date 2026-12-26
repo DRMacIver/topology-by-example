@@ -844,6 +844,11 @@ maximal points of the specialisation preorder in well-filtered spaces.
 locally countable spaces.
 `Theorems/NetworkGDelta.lean` gives subparacompactness by intersecting network
 closures with closed pieces of open sets.
+`Theorems/HemicompactNetwork.lean` uses compact R₁ subspaces with a countable
+network to obtain a countable k-network or a countable base.
+`Theorems/NetworkProduct.lean` gives product rules for countable and
+σ-locally finite k-networks when one factor is R₁ or has Hausdorff compact
+subspaces. The latter condition also suffices in the hemicompact case.
 `Theorems/CompactPieceSelection.lean` gives a strategy for the cross fan using
 compact pieces with countably many exceptions. The homotopy lifts in
 `Spaces/CofiniteDescendingCircles.lean` give a T₁ example separating the local
