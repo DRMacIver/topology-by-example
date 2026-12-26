@@ -47099,7 +47099,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 7.4, p. 432",
       "axioms_or_forcing_note": "ZFC open; holds for trivial G (Benyamini-Rudin-Wage) and for compact metrizable G-spaces.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Disproved in ZFC. A continuous equivariant image of a Hilbert-representable compact space need not even admit an Asplund representation. The example uses a nonseparable Hilbert space and a discrete acting group.",
       "rank": 1546,
       "id": "TBE-OP-1546",
       "difficulty": "D4",
@@ -71331,7 +71331,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 7.6, p. 433",
       "axioms_or_forcing_note": "ZFC open; unlike Eberlein and RN G-spaces, stability under factors is open even in the metrizable case.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Disproved in ZFC. Collapse the ball of radius 9/25 inside a weak Hilbert ball. Involutions on the compact metrizable factor have a nonconstant pointwise limit with constant square, which is incompatible with a Hilbert model.",
       "rank": 2406,
       "id": "TBE-OP-2406"
     },
