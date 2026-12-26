@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Stages.SuccessorModel
-public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.GoodBook
+public import TopologyByExample.Forcing.Iteration.PowerExtension
 public import TopologyByExample.Forcing.Layer029
 
 /-!
@@ -148,8 +148,8 @@ theorem forcingModel (h : ForcingModel I.poset θ K) (h' : ForcingModel I.prev.p
     rw [h₁, h₂]
   have hpow := h.toHThetaSize.powerset_of_injection
     (h.member ((h.toElemModel).prod_mem hN h'.points)) I.poset.P_mem hpush h.power
-  have hext := CaptureSymmetry.powerset_mem_heredCardLtIn_ext M I.prev.poset h.mem h.regular
-    h.omega (h.member hN) h'.power hpow hg
+  have hext := powersetIn_mem_heredCardLtIn_extension M I.prev.poset h.mem h.regular h.omega
+    (h.member hN) h'.power hpow hg
   refine el.toHThetaSize.powerset_of_injection (el.member hP) (el.inside (up hN)) ?_ hext
   have hXV := el.inside (up hX)
   have hYV := el.inside hYN

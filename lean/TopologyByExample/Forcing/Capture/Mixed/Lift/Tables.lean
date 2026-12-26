@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Lift.Step
+import TopologyByExample.Forcing.Internal.InfiniteSets
 import all TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
@@ -58,27 +59,15 @@ the cardinal of an infinite alphabet. -/
 theorem packets_size (ha : A ∈ V) (hi : HasInjectionIn V ZFSet.omega A)
     (hk : K ∈ V) (hc : IsCountableIn V K) :
     HasInjectionIn V (ZFSet.prod K (b3FinSubsetsIn V (ZFSet.prod K A))) A := by
-  have hκ := cardIn_mem ha
-  have hcard := isCardinalIn_cardIn ha
-  have hi' := hasInjectionIn_cardIn ha
-  have hw := hasInjectionIn_trans omega_mem ha hκ hi hi'
-  have hs : ZFSet.omega ⊆ cardIn V A := by
-    rcases isOrdinal_omega.mem_trichotomous hcard.1 with h | h | h
-    · exact hcard.1.isTransitive _ h
-    · exact h.subset
-    · exact ((isCardinalIn_alephNatIn (M := V) 0).2 _ h hw).elim
-  have hinv : HasInjectionIn V (cardIn V A) A := by
-    by_contra h
-    obtain ⟨a, ha', h⟩ := exists_mem_hasInjectionIn_of_not_hasInjectionIn hκ hcard.1 ha h
-    exact ZFSet.mem_irrefl _ (cardIn_le_of_hasInjectionIn ha (trans hκ ha')
-      (hcard.1.mem ha') h ha')
-  have hsmall := hasInjectionIn_trans hk omega_mem hκ hc hw
   have hp := prod_mem hk ha
-  have hf := b3FinSubsetsIn_mem hp
-  have he := hasInjectionIn_prod_of_bounds hκ hcard hs hk ha hsmall hi'
-  exact hasInjectionIn_trans (prod_mem hk hf) hκ ha
-    (hasInjectionIn_prod_of_bounds hκ hcard hs hk hf hsmall
-      (b3_hasInjectionIn_finSubsetsIn hp hκ hcard hs he)) hinv
+  have hki := hasInjectionIn_trans hk omega_mem ha hc hi
+  have hpi := hasInjectionIn_prod_of_infinite ha hi hk ha hki (hasInjectionIn_refl ha)
+  have hκ := cardIn_mem ha
+  refine hasInjectionIn_prod_of_infinite ha hi hk (b3FinSubsetsIn_mem hp) hki ?_
+  exact hasInjectionIn_trans (b3FinSubsetsIn_mem hp) hκ ha
+    (b3_hasInjectionIn_finSubsetsIn hp hκ (isCardinalIn_cardIn ha) (omega_subset_cardIn ha hi)
+      (hasInjectionIn_trans hp ha hκ hpi (hasInjectionIn_cardIn ha)))
+    (hasInjectionIn_cardIn_rev ha)
 
 /-- The table set used by the uniform marking argument belongs to
 the outer model. -/
