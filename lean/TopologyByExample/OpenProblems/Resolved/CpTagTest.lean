@@ -136,7 +136,8 @@ private theorem detects {D : Set (CpSpace X)} (h : topPseudocharacter (closure D
       hg0 y (mem_iUnion.mpr ⟨⟨V, hV⟩, hy⟩)
   exact congrArg (fun t : closure D ↦ t.val.val x) (mem_singleton_iff.mp heq)
 
-private theorem of_separable (hs : SeparableSpace X) : topPseudocharacter (CpSpace X) ≤ ℵ₀ := by
+/-- Evaluations on a countable dense set distinguish functions and isolate them by Gδ sets. -/
+public theorem of_separable (hs : SeparableSpace X) : topPseudocharacter (CpSpace X) ≤ ℵ₀ := by
   obtain ⟨s, hc, hd⟩ := hs
   apply small
   intro f
