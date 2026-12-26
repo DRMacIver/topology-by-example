@@ -1130,6 +1130,8 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
   (so not compact), not sequential, not first countable; perfectly normal; its compact sets are
   finite.
 - `TopologyByExample/Spaces/Rationals.lean`: the rationals `ℚ` are not weakly locally compact.
+- `TopologyByExample/Spaces/RationalTree.lean` defines a countable homogeneous contractible
+  space with no connected neighbourhood basis.
 - `TopologyByExample/Spaces/StoneCechNaturals.lean`: the Stone–Čech compactification of `ℕ`,
   `Ultrafilter ℕ`: separable, not sequentially compact (the principal ultrafilters have no
   convergent subsequence); a discrete subspace of cardinality `𝔠`, so not completely normal.

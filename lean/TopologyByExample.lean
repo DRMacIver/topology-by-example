@@ -1636,6 +1636,7 @@ public import TopologyByExample.Spaces.PseudocompactNonCountablyMetacompact
 public import TopologyByExample.Spaces.PuncturedContinuumCubeValues
 public import TopologyByExample.Spaces.QPlusNatChain
 public import TopologyByExample.Spaces.RationalRealScattered
+public import TopologyByExample.Spaces.RationalTree
 public import TopologyByExample.Spaces.RationalUpperSets
 public import TopologyByExample.Spaces.Rectangles
 public import TopologyByExample.Spaces.RigidPoset
