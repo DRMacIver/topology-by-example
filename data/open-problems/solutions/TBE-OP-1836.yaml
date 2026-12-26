@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1836
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TailSelections.op1836
+notes: >-
+  On ω₁ use decreasing closed convex subsets of ℝ × ℓ¹(ω₁).
+  The vector coordinate vanishes below the current ordinal and its
+  coordinate sum must be positive, with a compensating real coordinate.
+  Constant maps give arbitrarily accurate approximate selections.
+  An exact continuous selection would be eventually constant, forcing
+  the vector coordinate to vanish on a tail.
