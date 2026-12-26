@@ -15,10 +15,8 @@ public import TopologyByExample.Forcing.CaptureIteration.GuideTable
 The iteration uses three kinds of orders. This structure lists everything the
 iteration needs to know about the order at one stage: labels for the variables
 at each guide, and two facts about a countable model where the signs pass. At a
-guide of the model, projection respects bounds on scores, and the signs still
-pass in the generic extension.
-
-A step book stores the projections of one row of an exam at all the guides.
+guide of the model, projection respects bounds on scores. Moreover either the signs
+still pass in the generic extension, or the guides of the model cover the order.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -77,27 +75,10 @@ structure StepColumn (c : ColumnSetup M) (V : CTM.{u}) (e i W R Z : ZFSet.{u})
   /-- Projection at a guide of the model respects the signs. -/
   respects : ∀ {θ N j δ : ZFSet.{u}}, ReadyModel c V e i W R Z Q θ N j δ →
     ∀ k ∈ aleph1In M.carrier, k ∈ N → RespectsAt c e i W Z Q N δ k
-  /-- The signs pass at the next stage. -/
+  /-- The signs pass at the next stage, or the guides of the model cover the order. -/
   crosses : ∀ {θ N j δ : ZFSet.{u}}, ReadyModel c V e i W R Z Q θ N j δ →
-    ∀ G, ∀ hg : IsGeneric Q G,
-      c.Passing (V.extend _ hg) (genericSubmodel Q N G) e (insert i i) δ
-
-open Walsh Program Germ Language in
-/-- Internal tables of the projections of the row `r` of an exam at all guides. -/
-structure StepBook {V : CTM.{u}} (Q : ForcingPoset V.carrier) (Ω X S T T' W Z : ZFSet.{u})
-    {A F : ZFSet.{u}} (h : ExamCodes Q X S T A F) (r : ℕ) (U G : ZFSet.{u}) : Prop where
-  /-- The table of bases is internal. -/
-  bases : U ∈ V.carrier
-  /-- The table of exams is internal. -/
-  exams : G ∈ V.carrier
-  /-- The projected lists form a basis on the smaller pool. -/
-  basis : ∀ k ∈ Ω, Basis S (tests V.carrier X S) T' (apply U k)
-  /-- The projected exam is a test. -/
-  test : ∀ k ∈ Ω, apply G k ∈ tests V.carrier X S
-  /-- The tables compute a projection wherever the weights are bounded. -/
-  projects : ∀ k, ∀ hk : k ∈ Ω, ∀ D : Q.ConeBasis (apply W k).toSet, ∀ t, ∀ ht : t ∈ S,
-    ∀ (d : ℕ) (C : ℝ), (∀ n, ∀ᶠ x in D.filter, Weight (examRow Q S F t r x n) d C) →
-      Nonempty (GuidedProjection D.filter T T' Z k (h.list ht) (examRow Q S F t r)
-        ⟨seq (apply U k) t, (basis k hk).inj ht⟩ (matrix (exam (apply G k) t) r))
+    (∀ G, ∀ hg : IsGeneric Q G,
+      c.Passing (V.extend _ hg) (genericSubmodel Q N G) e (insert i i) δ) ∨
+    ∀ p ∈ Q.P, ∃ k ∈ N, k ∈ aleph1In M.carrier ∧ p ∈ apply W k
 
 end TopologyByExample.Forcing.CaptureWide

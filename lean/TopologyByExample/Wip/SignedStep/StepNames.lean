@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.SignedStep.StepColumn
+public import TopologyByExample.Wip.SmallModel.ExamBook
 public import TopologyByExample.Forcing.CaptureWide.LocalizedSequence
 public import TopologyByExample.Forcing.CaptureGerms.BorelSteps
 public import TopologyByExample.Forcing.CapturePure.SuccessorGerms
@@ -16,7 +17,9 @@ public import TopologyByExample.Forcing.Boolean.GuidedIter.GoodParameters
 
 At every stage below the cut there are names for the guides, the certificates and
 the labels of the next order. A label book collects these names in one internal
-table together with the resulting projections between all pairs of cuts.
+table together with the resulting projections between all pairs of cuts. A second
+internal table stores the projections of every exam, so that a countable elementary
+model containing both tables contains the projections of its own exams.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -64,6 +67,15 @@ structure LabelBook (c : ColumnSetup M) (e : ZFSet.{u}) {D : ZFSet.{u}} {hd : D 
     ∃ W R Z : J.prev.poset.Name, apply T i = ZFSet.pair W.code (ZFSet.pair R.code Z.code) ∧
       StepNames c e J W R Z ∧ ∃ X, ∃ B : GuideLink J W X,
         B.Selects Z (plan.one J (ZFSet.empty_subset _) hj)
+  /-- The table of projected exams. -/
+  books : ZFSet.{u}
+  /-- The table of projected exams is internal. -/
+  books_mem : books ∈ (M.extend _ hg).carrier
+  /-- The second table stores the projections of every row of every exam. -/
+  exams : ∀ i, ∀ J : (widePlan hg ho).Iter f i, ∀ hj : i ⊆ j, ∀ A F,
+    ∀ h : ExamCodes J.augmented c.X c.S (apply Y i) A F, ∀ r : ℕ,
+      ∃ B : plan.ExamBook hj h r, apply books (ZFSet.pair i (ZFSet.pair A
+        (ZFSet.pair F (zfNat r)))) = ZFSet.pair B.bases B.exams
 
 /-- The signs at the height of a good model pass in every extension by the prefix. -/
 def PassesAt (c : ColumnSetup M) (e : ZFSet.{u}) {D θ : ZFSet.{u}} {hd : D ∈ M.carrier}
