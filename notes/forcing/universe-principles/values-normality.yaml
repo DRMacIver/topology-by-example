@@ -1,0 +1,1057 @@
+# F and Hp: rules and values from normality.md, in the form of BRIEF.md.
+# checked: true means a second reader (normality-check, -2, -3, -4) confirmed the proof. Leads are left out.
+# CN (cof(N) = aleph_1) is declared in values-perfect-normality.yaml; LC, LP and UL in notes/forcing/universe-principles.yaml.
+rules:
+- rule: DS => Fp
+  kind: paper
+  checked: true
+  source: normality.md section 2, Theorem 3
+- rule: Fp => F
+  kind: paper
+  checked: true
+  source: normality.md section 2
+- rule: Fp => Hp
+  kind: paper
+  checked: true
+  source: normality.md section 3, Corollary 2 (uses Gruenhage-Koszmider, Fund. Math. 149 (1996) 275-285, Main Result (a))
+- rule: UL => ~F
+  kind: paper
+  checked: true
+  source: normality.md section 5
+- rule: ~O => LC
+  kind: paper
+  checked: true
+  source: normality.md sections 5 and 7 (layer of Theorem E)
+- rule: CN => LC
+  kind: paper
+  checked: true
+  source: normality.md section 7, Theorem 13; Kunen and van Mill, Fund. Math. 147 (1995), Theorem 1.2
+- rule: LC, UL => ~Hp
+  kind: paper
+  checked: true
+  source: normality.md section 7, Theorem 12 (i)
+- rule: LC, ~E, Hu => ~Hp
+  kind: paper
+  checked: true
+  source: normality.md section 7, Theorem 12 (ii)
+- rule: CN, ~E => ~Hp
+  kind: paper
+  checked: true
+  source: normality.md section 7, Theorem 13
+- rule: LC => ~Co
+  kind: paper
+  checked: true
+  source: normality.md section 8
+- rule: LC => ~L
+  kind: paper
+  checked: true
+  source: normality.md section 8
+- rule: BN => CN
+  kind: paper
+  checked: true
+  source: normality.md section 8 (standard)
+- rule: CN => ~Me
+  kind: paper
+  checked: true
+  source: normality.md section 8 (Cichon diagram, d <= cof(N))
+- rule: ~Hp => UC
+  kind: paper
+  checked: true
+  source: normality-2.md section 2, Theorem 4 (i)
+- rule: UL => UC
+  kind: paper
+  checked: true
+  source: normality-2.md section 2, Theorem 4 (ii)
+- rule: ~E => UC
+  kind: paper
+  checked: true
+  source: normality-2.md section 2, Theorem 4 (iii)
+- rule: WS => ~UC
+  kind: paper
+  checked: true
+  source: normality-2.md section 2, Theorem 4 (iv)
+- rule: LP => LC
+  kind: lean
+  source: ConeSpaces.StrongLindelofCones.lindelofCones
+- rule: LC, Hu => LP
+  kind: lean
+  source: ConeSpaces.LindelofCones.strong
+- rule: LP, ~E => ~Hp
+  kind: lean
+  source: ConeSpaces.StrongLindelofCones.exists_corsonCompactum
+- rule: ~O => LP
+  kind: paper
+  checked: true
+  source: normality.md sections 5 and 8 (selections in the proof of Theorem E; normality-check-4.md section 6.2)
+- rule: CN => LP
+  kind: paper
+  checked: true
+  source: 'normality.md sections 7 and 8, Theorem 13 (Lean: NullCofinalityAlephOne.slalomProperty, SlalomProperty.strongLindelofCones)'
+- rule: CN => ~M
+  kind: paper
+  checked: true
+  source: normality.md section 8 (Cichon diagram, non(M) <= cof(N))
+# Theorem S of normality-check-8.md, confirmed with repairs in normality-check-9.md.
+recorded:
+- {property: UC, fails: [realised_bigFamilies_cohen_noTree, realised_bigFamilies_cohen_noTree_power, realised_filterMiller_noTree, realised_filterMiller_noTree_power, realised_hechler_noTree_power, realised_laver_noTree, realised_laver_noTree_power, realised_mathias_cohen_noTree_power, realised_mathias_noTree, realised_mathias_noTree_power, realised_miller_noTree, realised_miller_noTree_power, realised_narrow_noTree_power, realised_noPartition_noTree, realised_noPartition_noTree_power, realised_noPartition_uniformity_noTree, realised_noPartition_uniformity_noTree_power, realised_partition_uniformity_noTree, realised_partition_uniformity_noTree_power, realised_sacks_noTree, realised_sacks_noTree_power], kind: paper, checked: true, source: 'normality-check-8.md, Theorem S, with the repairs of normality-check-9.md'}
+- property: F
+  holds:
+  - '1'
+  - '2'
+  - '3'
+  - 5b
+  - '9'
+  - 9a
+  - 9b
+  - 9c
+  - 9d
+  - 9e
+  - A
+  - '11'
+  - '13'
+  - B
+  - A1
+  - 11a
+  - 13a
+  - B1
+  - 5a
+  - 7b
+  fails:
+  - '4'
+  - '6'
+  - '8'
+  - '10'
+  - '12'
+  - 6b
+  - 7a
+  kind: paper
+  checked: true
+  source: normality.md section 1
+- property: Hp
+  holds:
+  - '1'
+  - '2'
+  - '3'
+  - 5b
+  - '9'
+  - 9a
+  - 9b
+  - 9c
+  - 9d
+  - 9e
+  - A
+  - '11'
+  - '13'
+  - B
+  - A1
+  - 11a
+  - 13a
+  - B1
+  - 5a
+  - 7b
+  - '4'
+  - '6'
+  - '8'
+  - '10'
+  - '12'
+  fails:
+  - 6b
+  - 7a
+  kind: paper
+  checked: true
+  source: normality.md section 1
+- property: Fp
+  holds:
+  - '1'
+  - '2'
+  - '3'
+  - 5b
+  - '9'
+  - 9a
+  - 9b
+  - 9c
+  - 9d
+  - 9e
+  - A
+  - '11'
+  - '13'
+  - B
+  - A1
+  - 11a
+  - 13a
+  - B1
+  - 5a
+  - 7b
+  kind: paper
+  checked: true
+  source: normality.md section 1
+- property: Hp
+  holds:
+  - realised_largeTowerNumber_noTree
+  kind: paper
+  checked: true
+  source: normality.md section 6, Theorem G
+- property: Hp
+  fails:
+  - realised_qSet_noPartition_noSouslin
+  - realised_qSet_partition_noSouslin
+  kind: paper
+  checked: true
+  source: normality.md section 7, Theorem 14 (c)
+- property: F
+  holds:
+  - realised_all_large_noTree
+  - realised_hechler_noTree
+  - realised_all_large
+  - realised_random_bounding
+  - realised_random_cohen
+  - realised_cohen
+  - realised_fsRandom
+  - realised_laver
+  - realised_miller
+  - realised_sacks
+  - realised_random
+  - realised_hechler
+  - realised_mathias
+  - realised_canjar
+  - realised_noPartition
+  - realised_noPartition_uniformity
+  kind: paper
+  checked: true
+  source: normality.md section 4, Theorem C (the last step is forcing with a Souslin tree; list in normality-check-4.md section 6.1)
+- property: Hp
+  holds:
+  - realised_all_large_noTree
+  kind: paper
+  checked: true
+  source: normality.md section 6, Theorem H
+- property: Hp
+  holds:
+  - realised_hechler_noTree
+  - realised_all_large
+  - realised_random_bounding
+  - realised_random_cohen
+  - realised_cohen
+  - realised_fsRandom
+  - realised_laver
+  - realised_miller
+  - realised_sacks
+  - realised_random
+  - realised_hechler
+  - realised_mathias
+  - realised_canjar
+  - realised_noPartition
+  - realised_noPartition_uniformity
+  kind: paper
+  checked: true
+  source: normality-2.md section 1, Theorem 1
+- property: LC
+  holds:
+  - realised_noSouslin_cohen
+  - realised_qset_noTree
+  kind: paper
+  checked: true
+  source: normality-2.md section 3, Theorem 9 and Corollary 10
+- property: CN
+  holds:
+  - realised_qSet_noPartition_noSouslin
+  - realised_qSet_partition_noSouslin
+  - realised_qSet_noPartition
+  - realised_qSet_partition
+  kind: paper
+  checked: true
+  source: normality.md section 7, Theorem 14 (c) (slalom property of the iterands)
+variants:
+- id: fplus-1-power-T
+  values: ~D, Hu, R, M, X, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-1-plain-T
+  values: ~D, Hu, R, M, ~X, E, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-2B-power-T
+  values: ~D, Hu, ~R, M, Z, X, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-2B-plain-T
+  values: ~D, Hu, ~R, M, Z, ~X, E, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-3-power-T
+  values: ~D, ~Hu, Me, R, M, X, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-3-plain-T
+  values: ~D, ~Hu, Me, R, M, ~X, E, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-4-power-T
+  values: ~D, ~Hu, Me, ~R, M, X, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-4-plain-T
+  values: ~D, ~Hu, Me, ~R, M, ~X, E, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-5-power-T
+  values: D, Hu, R, M, X, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-5-plain-T
+  values: D, Hu, R, M, ~X, E, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-6-power-T
+  values: D, Hu, ~R, M, ~Z, X, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-6-plain-T
+  values: D, Hu, ~R, M, ~Z, ~X, E, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-6B-power-T
+  values: D, Hu, ~R, M, Z, X, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-6B-plain-T
+  values: D, Hu, ~R, M, Z, ~X, E, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-7-power-T
+  values: D, ~Hu, Me, R, M, X, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-7-plain-T
+  values: D, ~Hu, Me, R, M, ~X, E, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-8-power-T
+  values: D, ~Hu, Me, R, ~M, X, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-8-plain-T
+  values: D, ~Hu, Me, R, ~M, ~X, E, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-9-power-T
+  values: D, ~Hu, Me, ~R, M, X, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-9-plain-T
+  values: D, ~Hu, Me, ~R, M, ~X, E, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-10-power-T
+  values: D, ~Hu, Me, ~R, ~M, X, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-10-plain-T
+  values: D, ~Hu, Me, ~R, ~M, ~X, E, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-11P-power-T
+  values: D, ~Me, M, Pa, X, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-11P-plain-T
+  values: D, ~Me, M, Pa, ~X, E, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-12P-power-T
+  values: D, ~Me, ~M, Pa, X, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-12P-plain-T
+  values: D, ~Me, ~M, Pa, ~X, E, ~BN, ~Co, ~C, ~O, Fp, F, Hp, LC
+  kind: paper
+  source: normality.md sections 3, 4, 9 (F+ by Theorems A, B, D)
+  checked: true
+- id: fplus-6-power-S
+  values: D, Hu, ~R, M, ~Z, X, ~BN, ~Co, ~C, O, Fp, F, Hp
+  kind: paper
+  source: normality.md sections 3, 4 (random reals, Theorem A(1))
+  checked: true
+- id: fplus-6-plain-S
+  values: D, Hu, ~R, M, ~Z, ~X, E, ~BN, ~Co, ~C, O, Fp, F, Hp
+  kind: paper
+  source: normality.md sections 3, 4 (random reals, Theorem A(1))
+  checked: true
+- id: fplus-9-power-S
+  values: D, ~Hu, Me, ~R, M, X, ~BN, ~Co, ~C, O, Fp, F, Hp
+  kind: paper
+  source: normality.md sections 3, 4 (random reals, Theorem A(1))
+  checked: true
+- id: fplus-9-plain-S
+  values: D, ~Hu, Me, ~R, M, ~X, E, ~BN, ~Co, ~C, O, Fp, F, Hp
+  kind: paper
+  source: normality.md sections 3, 4 (random reals, Theorem A(1))
+  checked: true
+- id: branch-11-plain-T
+  values: D, ~Me, M, ~Pa, ~X, E, ~BN, ~Co, ~C, ~O, F, LC
+  kind: paper
+  source: normality.md section 4, Theorem C
+  checked: true
+- id: branch-12-plain-T
+  values: D, ~Me, ~M, ~Pa, ~X, E, ~BN, ~Co, ~C, ~O, F, LC
+  kind: paper
+  source: normality.md section 4, Theorem C
+  checked: true
+- id: branch-11-power-T
+  values: D, ~Me, M, ~Pa, X, ~BN, ~Co, ~C, ~O, F, LC
+  kind: paper
+  source: normality.md section 4, Corollary 9
+  checked: true
+- id: branch-12-power-T
+  values: D, ~Me, ~M, ~Pa, X, ~BN, ~Co, ~C, ~O, F, LC
+  kind: paper
+  source: normality.md section 4, Corollary 9
+  checked: true
+- id: branch-1-plain-S
+  values: ~D, Hu, R, M, ~X, E, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem C
+  checked: true
+- id: branch-5-plain-S
+  values: D, Hu, R, M, ~X, E, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem C
+  checked: true
+- id: coherent-1-plain-S
+  values: ~D, Hu, R, M, ~X, E, ~BN, ~Co, ~C, O, F, Hp
+  kind: paper
+  source: normality.md sections 4 and 6, Theorems C and H (the model realised_all_large_noTree)
+  checked: true
+- id: after-tree-11-plain-T
+  values: D, ~Me, M, ~Pa, ~X, E, ~BN, ~Co, ~C, ~O, F, Hp, ~UC, LC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-12-plain-T
+  values: D, ~Me, ~M, ~Pa, ~X, E, ~BN, ~Co, ~C, ~O, F, Hp, ~UC, LC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-11-power-T
+  values: D, ~Me, M, ~Pa, X, ~BN, ~Co, ~C, ~O, F, Hp, ~UC, LC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-12-power-T
+  values: D, ~Me, ~M, ~Pa, X, ~BN, ~Co, ~C, ~O, F, Hp, ~UC, LC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-5-plain-S
+  values: D, Hu, R, M, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-1-power-S
+  values: ~D, Hu, R, M, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-2B-power-S
+  values: ~D, Hu, ~R, M, Z, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-2B-plain-S
+  values: ~D, Hu, ~R, M, Z, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-3-power-S
+  values: ~D, ~Hu, Me, R, M, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-3-plain-S
+  values: ~D, ~Hu, Me, R, M, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-4-power-S
+  values: ~D, ~Hu, Me, ~R, M, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-4-plain-S
+  values: ~D, ~Hu, Me, ~R, M, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-5-power-S
+  values: D, Hu, R, M, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-6B-power-S
+  values: D, Hu, ~R, M, Z, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-6B-plain-S
+  values: D, Hu, ~R, M, Z, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-7-power-S
+  values: D, ~Hu, Me, R, M, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-7-plain-S
+  values: D, ~Hu, Me, R, M, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-8-power-S
+  values: D, ~Hu, Me, R, ~M, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-8-plain-S
+  values: D, ~Hu, Me, R, ~M, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-10-power-S
+  values: D, ~Hu, Me, ~R, ~M, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-10-plain-S
+  values: D, ~Hu, Me, ~R, ~M, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-11-power-S
+  values: D, ~Me, M, ~Pa, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-11-plain-S
+  values: D, ~Me, M, ~Pa, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-11P-power-S
+  values: D, ~Me, M, Pa, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-11P-plain-S
+  values: D, ~Me, M, Pa, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-12-power-S
+  values: D, ~Me, ~M, ~Pa, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-12-plain-S
+  values: D, ~Me, ~M, ~Pa, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-12P-power-S
+  values: D, ~Me, ~M, Pa, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: after-tree-12P-plain-S
+  values: D, ~Me, ~M, Pa, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
+- id: rs-branch-1-power-S
+  values: ~D, Hu, R, M, X, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7
+  checked: true
+- id: rs-branch-2B-power-S
+  values: ~D, Hu, ~R, M, Z, X, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7
+  checked: true
+- id: rs-branch-2B-plain-S
+  values: ~D, Hu, ~R, M, Z, ~X, E, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7 and Theorem D
+  checked: true
+- id: rs-branch-3-power-S
+  values: ~D, ~Hu, Me, R, M, X, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7
+  checked: true
+- id: rs-branch-3-plain-S
+  values: ~D, ~Hu, Me, R, M, ~X, E, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7 and Theorem D
+  checked: true
+- id: rs-branch-4-power-S
+  values: ~D, ~Hu, Me, ~R, M, X, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7
+  checked: true
+- id: rs-branch-4-plain-S
+  values: ~D, ~Hu, Me, ~R, M, ~X, E, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7 and Theorem D
+  checked: true
+- id: rs-branch-5-power-S
+  values: D, Hu, R, M, X, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7
+  checked: true
+- id: rs-branch-6B-power-S
+  values: D, Hu, ~R, M, Z, X, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7
+  checked: true
+- id: rs-branch-6B-plain-S
+  values: D, Hu, ~R, M, Z, ~X, E, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7 and Theorem D
+  checked: true
+- id: rs-branch-7-power-S
+  values: D, ~Hu, Me, R, M, X, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7
+  checked: true
+- id: rs-branch-7-plain-S
+  values: D, ~Hu, Me, R, M, ~X, E, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7 and Theorem D
+  checked: true
+- id: rs-branch-8-power-S
+  values: D, ~Hu, Me, R, ~M, X, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7
+  checked: true
+- id: rs-branch-8-plain-S
+  values: D, ~Hu, Me, R, ~M, ~X, E, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7 and Theorem D
+  checked: true
+- id: rs-branch-10-power-S
+  values: D, ~Hu, Me, ~R, ~M, X, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7
+  checked: true
+- id: rs-branch-10-plain-S
+  values: D, ~Hu, Me, ~R, ~M, ~X, E, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7 and Theorem D
+  checked: true
+- id: rs-branch-11-power-S
+  values: D, ~Me, M, ~Pa, X, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7
+  checked: true
+- id: rs-branch-11-plain-S
+  values: D, ~Me, M, ~Pa, ~X, E, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7 and Theorem D
+  checked: true
+- id: rs-branch-11P-power-S
+  values: D, ~Me, M, Pa, X, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7
+  checked: true
+- id: rs-branch-11P-plain-S
+  values: D, ~Me, M, Pa, ~X, E, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7 and Theorem D
+  checked: true
+- id: rs-branch-12-power-S
+  values: D, ~Me, ~M, ~Pa, X, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7
+  checked: true
+- id: rs-branch-12-plain-S
+  values: D, ~Me, ~M, ~Pa, ~X, E, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7 and Theorem D
+  checked: true
+- id: rs-branch-12P-power-S
+  values: D, ~Me, ~M, Pa, X, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7
+  checked: true
+- id: rs-branch-12P-plain-S
+  values: D, ~Me, ~M, Pa, ~X, E, ~BN, ~Co, ~C, O, F
+  kind: paper
+  source: normality.md section 4, Theorem 7 and Theorem D
+  checked: true
+- id: ladder-1-power-T
+  values: ~D, Hu, R, M, X, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-1-power-S
+  values: ~D, Hu, R, M, X, ~BN, ~Co, ~C, O, UL, ~F, ~Fp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-1-plain-T
+  values: ~D, Hu, R, M, ~X, E, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-1-plain-S
+  values: ~D, Hu, R, M, ~X, E, ~BN, ~Co, ~C, O, UL, ~F, ~Fp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-2B-power-T
+  values: ~D, Hu, ~R, M, Z, X, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-2B-power-S
+  values: ~D, Hu, ~R, M, Z, X, ~BN, ~Co, ~C, O, UL, ~F, ~Fp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-2B-plain-T
+  values: ~D, Hu, ~R, M, Z, ~X, E, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-2B-plain-S
+  values: ~D, Hu, ~R, M, Z, ~X, E, ~BN, ~Co, ~C, O, UL, ~F, ~Fp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-3-power-T
+  values: ~D, ~Hu, Me, R, M, X, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-3-power-S
+  values: ~D, ~Hu, Me, R, M, X, ~BN, ~Co, ~C, O, UL, ~F, ~Fp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-3-plain-T
+  values: ~D, ~Hu, Me, R, M, ~X, E, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-3-plain-S
+  values: ~D, ~Hu, Me, R, M, ~X, E, ~BN, ~Co, ~C, O, UL, ~F, ~Fp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-4-power-T
+  values: ~D, ~Hu, Me, ~R, M, X, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-4-power-S
+  values: ~D, ~Hu, Me, ~R, M, X, ~BN, ~Co, ~C, O, UL, ~F, ~Fp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-4-plain-T
+  values: ~D, ~Hu, Me, ~R, M, ~X, E, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-4-plain-S
+  values: ~D, ~Hu, Me, ~R, M, ~X, E, ~BN, ~Co, ~C, O, UL, ~F, ~Fp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-5-power-T
+  values: D, Hu, R, M, X, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-5-power-S
+  values: D, Hu, R, M, X, ~BN, ~Co, ~C, O, UL, ~F, ~Fp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-5-plain-T
+  values: D, Hu, R, M, ~X, E, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-5-plain-S
+  values: D, Hu, R, M, ~X, E, ~BN, ~Co, ~C, O, UL, ~F, ~Fp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-6B-power-T
+  values: D, Hu, ~R, M, Z, X, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-6B-power-S
+  values: D, Hu, ~R, M, Z, X, ~BN, ~Co, ~C, O, UL, ~F, ~Fp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-6B-plain-T
+  values: D, Hu, ~R, M, Z, ~X, E, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-6B-plain-S
+  values: D, Hu, ~R, M, Z, ~X, E, ~BN, ~Co, ~C, O, UL, ~F, ~Fp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-7-power-T
+  values: D, ~Hu, Me, R, M, X, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-7-power-S
+  values: D, ~Hu, Me, R, M, X, ~BN, ~Co, ~C, O, UL, ~F, ~Fp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-7-plain-T
+  values: D, ~Hu, Me, R, M, ~X, E, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-7-plain-S
+  values: D, ~Hu, Me, R, M, ~X, E, ~BN, ~Co, ~C, O, UL, ~F, ~Fp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-8-power-T
+  values: D, ~Hu, Me, R, ~M, X, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-8-power-S
+  values: D, ~Hu, Me, R, ~M, X, ~BN, ~Co, ~C, O, UL, ~F, ~Fp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-8-plain-T
+  values: D, ~Hu, Me, R, ~M, ~X, E, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-8-plain-S
+  values: D, ~Hu, Me, R, ~M, ~X, E, ~BN, ~Co, ~C, O, UL, ~F, ~Fp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-10-power-T
+  values: D, ~Hu, Me, ~R, ~M, X, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-10-power-S
+  values: D, ~Hu, Me, ~R, ~M, X, ~BN, ~Co, ~C, O, UL, ~F, ~Fp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-10-plain-T
+  values: D, ~Hu, Me, ~R, ~M, ~X, E, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-10-plain-S
+  values: D, ~Hu, Me, ~R, ~M, ~X, E, ~BN, ~Co, ~C, O, UL, ~F, ~Fp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-11-power-T
+  values: D, ~Me, M, ~Pa, X, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-11-power-S
+  values: D, ~Me, M, ~Pa, X, ~BN, ~Co, ~C, O, UL, ~F, ~Fp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-11-plain-T
+  values: D, ~Me, M, ~Pa, ~X, E, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-11-plain-S
+  values: D, ~Me, M, ~Pa, ~X, E, ~BN, ~Co, ~C, O, UL, ~F, ~Fp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-11P-power-T
+  values: D, ~Me, M, Pa, X, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-11P-power-S
+  values: D, ~Me, M, Pa, X, ~BN, ~Co, ~C, O, UL, ~F, ~Fp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-11P-plain-T
+  values: D, ~Me, M, Pa, ~X, E, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-11P-plain-S
+  values: D, ~Me, M, Pa, ~X, E, ~BN, ~Co, ~C, O, UL, ~F, ~Fp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-12-power-T
+  values: D, ~Me, ~M, ~Pa, X, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp, CN
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-12-power-S
+  values: D, ~Me, ~M, ~Pa, X, ~BN, ~Co, ~C, O, UL, ~F, ~Fp, CN, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-12-plain-T
+  values: D, ~Me, ~M, ~Pa, ~X, E, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp, CN
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-12-plain-S
+  values: D, ~Me, ~M, ~Pa, ~X, E, ~BN, ~Co, ~C, O, UL, ~F, ~Fp, CN, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-12P-power-T
+  values: D, ~Me, ~M, Pa, X, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp, CN
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-12P-power-S
+  values: D, ~Me, ~M, Pa, X, ~BN, ~Co, ~C, O, UL, ~F, ~Fp, CN, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-12P-plain-T
+  values: D, ~Me, ~M, Pa, ~X, E, ~BN, ~Co, ~C, ~O, UL, ~F, ~Fp, LC, ~Hp, CN
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: ladder-12P-plain-S
+  values: D, ~Me, ~M, Pa, ~X, E, ~BN, ~Co, ~C, O, UL, ~F, ~Fp, CN, LC, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
+  checked: true
+- id: uniform-trees-8-plain-S
+  values: D, ~Hu, Me, R, ~M, ~X, E, ~BN, ~Co, ~C, O, UL, LC, ~F, ~Hp
+  kind: paper
+  source: normality-2.md section 3, Lemma 11 and Theorem 12
+  checked: true
+- id: uniform-trees-8-qset-S
+  values: D, ~Hu, Me, R, ~M, ~E, ~BN, ~Co, ~C, O, UL, LC, ~F, ~Hp
+  kind: paper
+  source: normality-2.md section 3, Lemma 11 and Theorem 12
+  checked: true
+- id: varying-CH-T
+  values: BN, ~O, ~F, ~Fp, LC, Hp, ~UC, ~UL
+  kind: paper
+  source: normality-3.md section 1, Theorem 1 (Hp without F); Hp by normality-5.md section 2.2, Proposition 4 (weak diamond on every stationary set)
+- id: rs-CH-S
+  values: BN, O, F, Hp, ~UC
+  kind: paper
+  source: normality-5.md section 2.1, Proposition 3 (R_S, then forcing with S)
+- id: varying-8-power-T
+  values: D, ~Hu, Me, R, ~M, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
+  kind: paper
+  source: normality-3.md section 1, Theorem 1 (Hp without F)
+- id: varying-8-plain-T
+  values: D, ~Hu, Me, R, ~M, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
+  kind: paper
+  source: normality-3.md section 1, Theorem 1 (Hp without F)
+- id: varying-10-power-T
+  values: D, ~Hu, Me, ~R, ~M, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
+  kind: paper
+  source: normality-3.md section 1, Theorem 1 (Hp without F)
+- id: varying-10-plain-T
+  values: D, ~Hu, Me, ~R, ~M, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
+  kind: paper
+  source: normality-3.md section 1, Theorem 1 (Hp without F)
+- id: varying-12P-power-T
+  values: D, ~Me, ~M, Pa, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
+  kind: paper
+  source: normality-3.md section 1, Theorem 1 (Hp without F)
+- id: varying-12P-plain-T
+  values: D, ~Me, ~M, Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
+  kind: paper
+  source: normality-3.md section 1, Theorem 1 (Hp without F)
+- id: varying-11-power-T
+  values: D, ~Me, M, ~Pa, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
+  kind: paper
+  source: normality-4.md section 1, Theorem 1 (Hp without F)
+- id: varying-11-plain-T
+  values: D, ~Me, M, ~Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
+  kind: paper
+  source: normality-4.md section 1, Theorem 1 (Hp without F)
+- id: varying-11P-power-T
+  values: D, ~Me, M, Pa, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
+  kind: paper
+  source: normality-4.md section 1, Theorem 1 (Hp without F)
+- id: varying-11P-plain-T
+  values: D, ~Me, M, Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
+  kind: paper
+  source: normality-4.md section 1, Theorem 1 (Hp without F)
+- id: varying-12-power-T
+  values: D, ~Me, ~M, ~Pa, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
+  kind: paper
+  source: normality-4.md section 1, Theorem 1 (Hp without F)
+- id: varying-12-plain-T
+  values: D, ~Me, ~M, ~Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
+  kind: paper
+  source: normality-4.md section 1, Theorem 1 (Hp without F)
+- id: ladder-CH-T
+  values: BN, ~O, UL, ~F, ~Fp, LC, CN, ~Hp
+  kind: paper
+  source: normality.md section 7, Theorem 11 (U_E alone over CH and diamond), Theorem 14 (a)
+  checked: true
+principles:
+- code: UC
+  name: uniformisation of countable codes
+  definition: 'there are a stationary E0 below omega_1 and, for e in E0 and m < omega, c(e,m) < e and Z(e,m) contained in e such that for each A contained in E0 some r : omega_1 -> omega_1 satisfies, for
+    club many e in E0: r(c(e,m)) is in Z(e,m) for almost all m if e is in A, and is not in Z(e,m) for almost all m otherwise'
+- code: WS
+  name: weak diamond on every stationary set
+  definition: 'for every stationary S below omega_1 and every F from the functions with countable ordinal domain and values in omega_1 to 2 there is A : S -> 2 such that for each r : omega_1 -> omega_1
+    the set of e in S with A(e) = F(r|e) is stationary'
+- code: Fp
+  name: F+
+  definition: every normal T1 space in which every point has character at most aleph_1 is aleph_1-collectionwise Hausdorff

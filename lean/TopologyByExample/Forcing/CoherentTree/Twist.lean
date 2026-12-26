@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Lift
 public import TopologyByExample.Forcing.CoherentTree.ProductChain
 public import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
@@ -31,21 +32,6 @@ universe u
 namespace TopologyByExample.Forcing.CoherentTree
 
 open TransitiveModel
-
-/-- A poset of a model, considered in a larger model. -/
-@[expose] def _root_.TopologyByExample.Forcing.ForcingPoset.lift {M N : Set ZFSet.{u}}
-    [TransitiveModel M] [TransitiveModel N] (T : ForcingPoset M) (h : M ⊆ N) : ForcingPoset N where
-  P := T.P
-  le := T.le
-  one := T.one
-  P_mem := h T.P_mem
-  le_mem := h T.le_mem
-  one_mem := h T.one_mem
-  one_mem_P := T.one_mem_P
-  le_subset := T.le_subset
-  le_refl := T.le_refl
-  le_trans := T.le_trans
-  le_one := T.le_one
 
 /-- The relation `R` on `W` has no uncountable antichain in `N`. -/
 @[expose] def RelThin (N : Set ZFSet.{u}) (W R : ZFSet.{u}) : Prop :=

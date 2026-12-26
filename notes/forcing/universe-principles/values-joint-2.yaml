@@ -1,0 +1,18 @@
+# Joint values of Mp, Al and V with the exact properties and with Tr, A, B, N, L, K.
+# Arguments: joint-values-2.md. Variants confirmed in joint-values-check-2.md; the rule C => ~Al has no second reader yet.
+# "pic": the iteration theorem for the aleph_2-properness isomorphism condition, as in values-B-proof.yaml.
+principles: []
+rules: []
+recorded: []
+variants:
+- {id: joint-miller-noTree-power, values: '~BN, X, D, ~C, ~Hu, Me, ~R, ~M, E, ~Z, ~Co, O, ~Pa, C2, FP, SA, A, B, J, N, ~K, MR, MG, MB, SH, Mp, ~Al, PT, ~Tr, ~V', kind: paper, checked: true, source: 'joint-values-2.md, section 1, cell 10 power S; relative to pic'}
+- {id: joint-miller-noTree, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, ~M, E, ~Z, ~Co, O, ~Pa, C2, FP, SA, A, B, J, N, ~K, V, MR, MG, MB, SH, Mp, ~Al, PT, ~Tr', kind: paper, checked: true, source: 'joint-values-2.md, section 1, cell 10 plain S; relative to pic'}
+- {id: joint-laver-noTree-power, values: '~BN, X, D, ~C, Hu, Me, ~R, M, E, Z, ~Co, O, ~Pa, C2, FP, SA, A, B, J, N, K, SH, Al, ~Mp, BL, ~Tr, ~V', kind: paper, checked: true, source: 'joint-values-2.md, section 2, cell 6B power S; relative to pic'}
+- {id: joint-laver-noTree, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, E, Z, ~Co, O, ~Pa, C2, FP, SA, A, B, J, N, K, SH, Al, ~Mp, BL, ~Tr', kind: paper, checked: true, source: 'joint-values-2.md, section 2, cell 6B plain S; relative to pic'}
+- {id: joint-random-tr-noTree, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, E, ~Z, ~Co, O, ~Pa, ~C2, ~TC, NE, NU, Tr, V, L, ~N, ~K, LS, ~A, ~B, ~Mp, ~Al', kind: paper, checked: true, source: 'joint-values-2.md, section 3; the model of tr-random-cell6-plain-souslin, cell 6 plain S'}
+- {id: joint-random-tr-tree, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, E, ~Z, ~Co, ~O, ~Pa, ~C2, ~TC, NE, NU, Tr, V, ~L, ~N, ~K, LS, ~A, ~B, ~Mp, ~Al', kind: paper, checked: true, source: 'joint-values-2.md, section 3; the model of tr-random-cell6-plain-tree, cell 6 plain T'}
+- {id: joint-random-over-laver, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, E, Z, ~Co, ~O, ~Pa, ~C2, NE, NU, V, ~L, ~N, ~K, LS, ~A, ~B, ~Mp, ~Al', kind: paper, checked: true, source: 'joint-values-2.md, section 3, cell 6B plain T: aleph3 random reals over the Laver model over L; relative to Judah, Shelah, Woodin, Theorem 3.9'}
+- {id: joint-tr-hechler-tree-power, values: '~BN, X, D, ~C, Hu, Me, R, M, E, ~Z, ~Co, ~O, ~Pa, C2, ~TC, BE, Tr, SH, Al, ~Mp', kind: paper, checked: true, source: 'joint-values-2.md, section 4; the model of tr-cell5-power-tree as built in axioms-check-8.md 3-4, cell 5 power T'}
+- {id: joint-tr-hechler-noTree-power, values: '~BN, X, D, ~C, Hu, Me, R, M, E, ~Z, ~Co, O, ~Pa, C2, ~TC, BE, Tr, SH, Al, ~Mp', kind: paper, checked: true, source: 'joint-values-2.md, section 4; the model of tr-cell5-power-souslin, cell 5 power S'}
+- {id: joint-tr-hechler-tree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, E, ~Z, ~Co, ~O, ~Pa, C2, ~TC, BE, Tr, SH, Al, ~Mp', kind: paper, checked: true, source: 'joint-values-2.md, section 4; collapse of the power row, cell 5 plain T'}
+- {id: joint-tr-hechler-noTree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, E, ~Z, ~Co, O, ~Pa, C2, ~TC, BE, Tr, SH, Al, ~Mp', kind: paper, checked: true, source: 'joint-values-2.md, section 4; collapse of the power row, cell 5 plain S'}

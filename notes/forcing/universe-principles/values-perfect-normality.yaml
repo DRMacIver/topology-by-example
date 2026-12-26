@@ -1,0 +1,240 @@
+# L, N and K: results of perfect-normality.md. Leads are left out.
+# checked: true means that a second reader has confirmed the proof. Sections 7, 8, 9 and 12 were read in perfect-normality-check-3.md.
+rules:
+- {rule: 'C => N', kind: lean, checked: true, source: 'section 1'}
+- {rule: 'Co => L, N, K', kind: lean, checked: true, source: 'PerfectNormal.independent4829 and the values table'}
+- {rule: '~O => ~L', kind: lean, checked: true, source: 'section 14'}
+- {rule: 'BN => ~L', kind: lean, checked: true, source: 'section 14'}
+- {rule: 'Dia => ~N', kind: lean, checked: true, source: 'section 14'}
+- {rule: '~Hu => ~K', kind: lean, checked: true, source: 'not_perfectlyNormal_of_boundingNumber_eq'}
+- {rule: '~O => ~K', kind: paper, checked: true, source: 'section 7, theorem S(a)'}
+- {rule: 'BN, ~O => ~N', kind: paper, checked: true, source: 'section 7, theorem S(b)'}
+- {rule: '~M => ~L', kind: paper, checked: true, source: 'perfect-normality-6.md, theorem 2.1; confirmed in perfect-normality-check-8.md'}
+- {rule: 'X, ~O => ~N', kind: paper, checked: true, source: 'perfect-normality-10.md, theorem 2.1; confirmed in perfect-normality-check-10.md'}
+- {rule: '~WB, Hu => ~E', kind: paper, checked: true, source: 'perfect-normality-24.md, theorem E (6.12); confirmed in perfect-normality-check-34.md'}
+recorded:
+- {property: N, fails: ['2', '3', 5b, '9', 9a, 9b, 9c, 9d, 9e, '13', 13a, B1], kind: paper, checked: true, source: 'section 2'}
+- {property: N, fails: ['11', 11a], kind: paper, checked: true, source: 'section 5'}
+- {property: N, fails: [7b, A, A1], kind: paper, checked: true, source: 'section 6'}
+- {property: K, fails: [6b, 7a, 7b], kind: paper, checked: true, source: 'sections 4 and 6'}
+- {property: K, fails: ['11', 11a, 9d, 9e], kind: paper, checked: true, source: 'sections 2 and 5'}
+- {property: L, holds: [realised_largeTowerNumber_noTree], kind: paper, checked: true, source: 'theorem 8.2'}
+- {property: K, holds: [realised_largeTowerNumber_noTree], kind: paper, checked: true, source: 'theorem 8.2'}
+- {property: L, holds: [realised_all_large_noTree], kind: paper, checked: true, source: 'theorem 9.1'}
+- {property: L, holds: [realised_random_martin, realised_random_martin_power], kind: paper, checked: true, source: 'theorem 9.2'}
+- {property: N, fails: [realised_random_martin, realised_random_martin_power, realised_random_keeping, realised_random_keeping_power], kind: paper, checked: true, source: 'section 9 (MHD 6.1, Moore 5.2)'}
+- {property: K, fails: [realised_random_martin, realised_random_martin_power], kind: paper, checked: true, source: 'section 9 (Moore 5.2)'}
+- {property: L, fails: [realised_noSouslin_cohen, realised_qset_noTree], kind: paper, checked: true, source: 'section 10'}
+- {property: L, fails: [realised_noPartition_noTree, realised_noPartition_noTree_power, realised_qSet_noPartition_noSouslin, realised_sacks_noTree, realised_sacks_noTree_power, realised_qSet_partition_noSouslin], kind: paper, checked: true, source: 'section 10, cof(N) = aleph_1, given the Sacks property stated in the notes'}
+- {property: N, fails: [realised_mathias_power], kind: paper, checked: true, source: 'section 11'}
+- {property: N, fails: [realised_canjar_power, realised_hechler_power, realised_qset_tree], kind: paper, checked: true, source: 'section 11'}
+- {property: N, fails: [realised_filterMiller_power, realised_filterMiller, realised_noPartition_uniformity_power, realised_noPartition_uniformity, realised_noPartition_power, realised_noPartition], kind: paper, checked: true, source: 'section 12'}
+variants:
+# collapsed power T models
+- {id: collapsed-all-large, values: '~BN, ~X, ~D, Hu, R, ~C, E, ~O, ~L, ~N, ~K', kind: paper, checked: true, source: 'section 11, cell 1 plain T'}
+- {id: collapsed-mathias, values: '~BN, ~X, ~D, Z, ~C, E, ~O, ~L, ~N, ~K', kind: paper, checked: true, source: 'section 11, cell 2B plain T'}
+- {id: selective-coideal-mathias-tree, values: '~BN, ~X, ~D, Z, ~C, ~R, Hu, ~O, ~L, N, ~K', kind: paper, source: 'perfect-normality-9b.md, theorem 7.2, cell 2B plain T or cell 2B Q T, not known which: E is not decided (perfect-normality-check-9.md, section 2)'}
+- {id: filter-laver-tower-qset-tree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, ~E, ~Z, ~O, ~Pa, ~Co, ~L, N, ~K', kind: paper, checked: true, source: 'perfect-normality-9b.md, theorem 7.4.2, with the repairs of perfect-normality-check-9.md, section 5, cell 1 Q T'}
+- {id: filter-laver-hechler-qset-tree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, ~E, ~Z, ~O, ~Pa, ~Co, ~L, N, ~K', kind: paper, checked: true, source: 'perfect-normality-9b.md, theorem 7.4.2, with the repairs of perfect-normality-check-9.md, section 5, cell 5 Q T'}
+- {id: coideal-creature-tower-qset-tree, values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, ~E, Z, ~O, ~Pa, ~Co, ~L, N, ~K', kind: paper, checked: true, source: 'perfect-normality-10.md, theorem 3.1, with the repairs of perfect-normality-check-11.md, section 3, cell 2B Q T'}
+- {id: coideal-laver-measured-qset-tree, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, ~E, Z, ~O, ~Pa, ~Co, ~L, N, ~K', kind: paper, checked: true, source: 'perfect-normality-10.md, theorem 3.2, confirmed in perfect-normality-check-11.md, section 4, cell 6B Q T'}
+- {id: coideal-laver-tree, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, Z, ~O, ~Pa, ~Co, ~L, N, ~K', kind: paper, checked: true, source: 'perfect-normality-10.md, theorem 1.7, confirmed in perfect-normality-check-11.md, section 3, cell 6B plain T or 6B Q T: E is not decided'}
+- {id: chunk-canjar-tree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, R, M, ~Z, ~O, ~Pa, ~Co, ~L, N, ~K', kind: paper, checked: true, source: 'perfect-normality-10.md, theorem 4.1, with the repair of perfect-normality-check-11.md, section 5, cell 3 plain T or 3 Q T: E is not decided'}
+- {id: collapsed-canjar, values: '~BN, ~X, ~D, ~Hu, R, ~C, E, ~O, ~L, ~N, ~K', kind: paper, checked: true, source: 'section 11, cell 3 plain T'}
+- {id: collapsed-hechler, values: '~BN, ~X, D, Hu, R, ~C, E, ~O, ~L, ~N, ~K', kind: paper, checked: true, source: 'section 11, cell 5 plain T'}
+- {id: collapsed-random-iteration, values: '~BN, ~X, D, ~Hu, R, M, ~C, E, ~O, ~L, ~N, ~K', kind: paper, checked: true, source: 'section 11, cell 7 plain T'}
+# models in which compact L-spaces are destroyed
+- {id: narrow-no-compact-l-space, values: '~BN, ~X, D, ~Hu, R, M, ~C, E, O, ~Co, L, ~K', kind: paper, checked: true, source: 'theorem 8.4, cell 7 plain S'}
+- {id: random-keeping-no-compact-l-space, values: '~BN, ~X, D, ~Hu, Me, ~R, M, ~C, E, O, ~Co, L, ~N, ~K', kind: paper, checked: true, source: 'theorem 9.3, cell 9 plain S'}
+- {id: random-keeping-no-compact-l-space-power, values: '~BN, X, D, ~Hu, Me, ~R, M, ~C, E, O, ~Co, L, ~N, ~K', kind: paper, checked: true, source: 'theorem 9.3, cell 9 power S'}
+# models of perfect-normality-2.md; confirmed in perfect-normality-check-4.md
+- {id: guess-qset-large-splitting-tree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, R, M, ~E, ~Z, ~Co, ~O, ~Pa, ~L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-2.md, theorem 2.3, cell 3 Q T'}
+- {id: guess-qset-narrow-tree, values: '~BN, ~X, D, ~C, ~Hu, Me, R, M, ~E, ~Z, ~Co, ~O, ~Pa, ~L, ~N, ~K, ~A, ~SA', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-2.md, theorem 2.3, cell 7 Q T; ~SA by property-B-13.md 8.2, 8.3, confirmed in property-B-check-35.md'}
+- {id: guess-qset-no-partition-uniformity-tree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, ~Co, ~O, ~Pa, ~L, ~N, ~K, ~A, ~SA', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-2.md, theorem 2.3, cell 11 Q T; ~SA by property-B-13.md 8.2, 8.3, confirmed in property-B-check-35.md'}
+- {id: guess-qset-no-partition-tree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, ~M, ~E, ~Z, ~Co, ~O, ~Pa, ~L, ~N, ~K, ~A, ~SA', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-2.md, theorem 2.3, cell 12 Q T; ~SA by property-B-13.md 8.2, 8.3, confirmed in property-B-check-35.md'}
+- {id: lines-qset-partition-uniformity-tree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, ~Co, ~O, Pa, ~L, ~N, ~K', kind: paper, checked: true, source: 'perfect-normality-2.md, theorem 2.4, cell 11P Q T'}
+- {id: lines-qset-partition-tree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, ~M, ~E, ~Z, ~Co, ~O, Pa, ~L, ~N, ~K', kind: paper, checked: true, source: 'perfect-normality-2.md, theorem 2.4, cell 12P Q T'}
+- {id: guess-qset-narrow-no-compact-l-space, values: '~BN, ~X, D, ~C, ~Hu, Me, R, M, ~E, ~Z, ~Co, O, ~Pa, L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-2.md, theorem 5.2, cell 7 Q S'}
+- {id: guess-narrow-no-compact-l-space, values: '~BN, ~X, D, ~Hu, R, M, ~C, E, O, ~Co, L, ~N, ~K', kind: paper, checked: true, source: 'perfect-normality-2.md, theorem 5.2, cell 7 plain S'}
+- {id: guess-qset-large-splitting-no-compact-l-space, values: '~BN, ~X, ~D, ~C, ~Hu, Me, R, M, ~E, ~Z, ~Co, O, ~Pa, L, ~K', kind: paper, checked: true, source: 'perfect-normality-2.md, theorem 3.3, cell 3 Q S'}
+# models of perfect-normality-3.md; confirmed in perfect-normality-check-5.md
+- {id: ostaszewski-all-large-notree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-3.md, theorem 3.1, cell 1 plain S'}
+- {id: ostaszewski-tower-qset-notree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-3.md, theorem 3.1, cell 1 Q S'}
+- {id: ostaszewski-hechler-notree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-3.md, theorem 3.1, cell 5 plain S'}
+- {id: ostaszewski-hechler-qset-notree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-3.md, theorem 3.1, cell 5 Q S'}
+- {id: ostaszewski-mathias-prikry-cohen-notree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-3.md, theorem 3.1, cell 3 plain S'}
+- {id: ostaszewski-nosouslin-cohen, values: '~BN, ~X, D, ~C, ~Hu, Me, R, ~M, E, ~Z, O, ~Pa, ~Co, ~L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-3.md, theorem 3.1, cell 8 plain S'}
+- {id: ostaszewski-qset-notree, values: '~BN, ~X, D, ~C, ~Hu, Me, R, ~M, ~E, ~Z, O, ~Pa, ~Co, ~L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-3.md, theorem 3.1, cell 8 Q S'}
+- {id: ostaszewski-tower-qset-tree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, ~E, ~Z, ~O, ~Pa, ~Co, ~L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-3.md, theorem 3.1, cell 1 Q T'}
+- {id: ostaszewski-hechler-qset-tree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, ~E, ~Z, ~O, ~Pa, ~Co, ~L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-3.md, theorem 3.1, cell 5 Q T'}
+- {id: antichains-sigma-centred, values: '~BN, ~X, ~D, C, Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 3.2, row t>aleph1, S'}
+- {id: local-iteration-no-compact-l-space, values: '~BN, ~X, D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, L', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 5.1, cell 5 plain S'}
+- {id: gently-all-large-notree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, N', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 1 plain S'}
+- {id: gently-tower-qset-notree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, N', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 1 Q S'}
+- {id: gently-hechler-notree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, N', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 5 plain S'}
+- {id: gently-hechler-qset-notree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, N', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 5 Q S'}
+- {id: gently-bigfamilies-cohen-notree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 3 plain S'}
+- {id: gently-qset-largesplitting-notree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, L, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 3 Q S'}
+- {id: gently-nosouslin-cohen, values: '~BN, ~X, D, ~C, ~Hu, Me, R, ~M, E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 8 plain S'}
+- {id: gently-mathias-notree, values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, N', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 2B plain S'}
+- {id: gently-qset-borel-nosouslin, values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, ~E, Z, O, ~Pa, ~Co, N', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 2B Q S'}
+- {id: gently-filtermiller-notree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, ~R, M, E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 4 plain S'}
+- {id: gently-qset-unsplit-nosouslin, values: '~BN, ~X, ~D, ~C, ~Hu, Me, ~R, M, ~E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 4 Q S'}
+- {id: gently-laver-notree, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, N', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 6B plain S'}
+- {id: gently-qset-measured-nosouslin, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, ~E, Z, O, ~Pa, ~Co, N', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 6B Q S'}
+- {id: gently-nosouslin-narrow, values: '~BN, ~X, D, ~C, ~Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 7 plain S'}
+- {id: gently-qset-narrow-notree, values: '~BN, ~X, D, ~C, ~Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, L, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 7 Q S'}
+- {id: gently-miller-notree, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, ~M, E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 10 plain S'}
+- {id: gently-qset-coding-nosouslin, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, ~M, ~E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 10 Q S'}
+- {id: gently-qset-splitting-nosouslin, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, M, ~E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 9 Q S'}
+- {id: gently-nopartition-uniformity-notree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 11 plain S'}
+- {id: gently-partition-uniformity-notree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, E, ~Z, O, Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 11P plain S'}
+- {id: gently-nopartition-notree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, ~M, E, ~Z, O, ~Pa, ~Co, ~L, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 12 plain S'}
+- {id: gently-sacks-notree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, ~M, E, ~Z, O, Pa, ~Co, ~L, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 12P plain S'}
+- {id: gently-qset-nopartition-nosouslin-uniformity, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 11 Q S'}
+- {id: gently-qset-partition-nosouslin-uniformity, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, O, Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 11P Q S'}
+- {id: gently-qset-nopartition-nosouslin, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, ~M, ~E, ~Z, O, ~Pa, ~Co, ~L, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 12 Q S'}
+- {id: gently-qset-partition-nosouslin, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, ~M, ~E, ~Z, O, Pa, ~Co, ~L, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 12P Q S'}
+- {id: gently-mathias-cohen-notree-power, values: '~BN, X, ~D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, N', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 1 power S'}
+- {id: gently-mathias-notree-power, values: '~BN, X, ~D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, N', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 2B power S'}
+- {id: gently-bigfamilies-cohen-notree-power, values: '~BN, X, ~D, ~C, ~Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 3 power S'}
+- {id: gently-filtermiller-notree-power, values: '~BN, X, ~D, ~C, ~Hu, Me, ~R, M, E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 4 power S'}
+- {id: gently-hechler-notree-power, values: '~BN, X, D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, N', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 5 power S'}
+- {id: gently-laver-notree-power, values: '~BN, X, D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, N', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 6B power S'}
+- {id: gently-narrow-notree-power, values: '~BN, X, D, ~C, ~Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 7 power S'}
+- {id: gently-nosouslin-cohen-power, values: '~BN, X, D, ~C, ~Hu, Me, R, ~M, E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 8 power S'}
+- {id: gently-miller-notree-power, values: '~BN, X, D, ~C, ~Hu, Me, ~R, ~M, E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 10 power S'}
+- {id: gently-nopartition-uniformity-notree-power, values: '~BN, X, D, ~C, ~Hu, ~Me, ~R, M, E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 11 power S'}
+- {id: gently-partition-uniformity-notree-power, values: '~BN, X, D, ~C, ~Hu, ~Me, ~R, M, E, ~Z, O, Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 11P power S'}
+- {id: gently-nopartition-notree-power, values: '~BN, X, D, ~C, ~Hu, ~Me, ~R, ~M, E, ~Z, O, ~Pa, ~Co, ~L, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 12 power S'}
+- {id: gently-sacks-notree-power, values: '~BN, X, D, ~C, ~Hu, ~Me, ~R, ~M, E, ~Z, O, Pa, ~Co, ~L, N, ~K', kind: paper, checked: true, source: 'perfect-normality-3.md, theorem 4.2, cell 12P power S'}
+# models of perfect-normality-4.md; confirmed in perfect-normality-check-6.md (sections 1-5) and perfect-normality-check-7.md (no-compact-s-space entries)
+- {id: no-compact-s-space-all-large-notree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, N, K', kind: paper, checked: true, source: 'perfect-normality-4.md, theorem 7.5, cell 1 plain S'}
+- {id: no-compact-s-space-tower-qset-notree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, N, K', kind: paper, checked: true, source: 'perfect-normality-4.md, theorem 7.5, cell 1 Q S'}
+- {id: no-compact-s-space-hechler-notree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, N, K', kind: paper, checked: true, source: 'perfect-normality-4.md, theorem 7.5, cell 5 plain S'}
+- {id: no-compact-s-space-hechler-qset-notree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, N, K', kind: paper, checked: true, source: 'perfect-normality-4.md, theorem 7.5, cell 5 Q S'}
+- {id: full-qset-largesplitting-notree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 4.2, cell 3 Q S'}
+- {id: full-mathias-notree, values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 2.3, cell 2B plain S'}
+- {id: full-qset-borel-nosouslin, values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, ~E, Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 5.3, cell 2B Q S'}
+- {id: full-filtermiller-notree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, ~R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 4.2, cell 4 plain S'}
+- {id: full-qset-unsplit-nosouslin, values: '~BN, ~X, ~D, ~C, ~Hu, Me, ~R, M, ~E, ~Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 4.2, cell 4 Q S'}
+- {id: full-laver-notree, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 2.3, cell 6B plain S'}
+- {id: full-qset-measured-nosouslin, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, ~E, Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 5.3, cell 6B Q S'}
+- {id: full-miller-notree, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, ~M, E, ~Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 2.3, cell 10 plain S'}
+- {id: full-qset-coding-nosouslin, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, ~M, ~E, ~Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 4.2, cell 10 Q S'}
+- {id: full-qset-splitting-nosouslin, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, M, ~E, ~Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 4.2, cell 9 Q S'}
+- {id: full-nopartition-uniformity-notree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 2.3, cell 11 plain S'}
+- {id: full-partition-uniformity-notree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, E, ~Z, O, Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 2.3, cell 11P plain S'}
+- {id: full-nopartition-notree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, ~M, E, ~Z, O, ~Pa, ~Co, ~L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 2.3, cell 12 plain S'}
+- {id: full-sacks-notree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, ~M, E, ~Z, O, Pa, ~Co, ~L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 2.3, cell 12P plain S'}
+- {id: full-qset-nopartition-nosouslin-uniformity, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 3.2, cell 11 Q S'}
+- {id: full-qset-partition-nosouslin-uniformity, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, O, Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 3.2, cell 11P Q S'}
+- {id: full-qset-nopartition-nosouslin, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, ~M, ~E, ~Z, O, ~Pa, ~Co, ~L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 3.2, cell 12 Q S'}
+- {id: full-qset-partition-nosouslin, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, ~M, ~E, ~Z, O, Pa, ~Co, ~L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 3.2, cell 12P Q S'}
+- {id: full-mathias-cohen-notree-power, values: '~BN, X, ~D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 2.3, cell 1 power S'}
+- {id: no-compact-s-space-mathias-cohen-notree-power, values: '~BN, X, ~D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, N, K', kind: paper, checked: true, source: 'perfect-normality-4.md, theorem 7.5, cell 1 power S'}
+- {id: full-mathias-notree-power, values: '~BN, X, ~D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 2.3, cell 2B power S'}
+- {id: full-bigfamilies-cohen-notree-power, values: '~BN, X, ~D, ~C, ~Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 2.3, cell 3 power S'}
+- {id: full-filtermiller-notree-power, values: '~BN, X, ~D, ~C, ~Hu, Me, ~R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 4.2, cell 4 power S'}
+- {id: full-hechler-notree-power, values: '~BN, X, D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 2.3, cell 5 power S'}
+- {id: no-compact-s-space-hechler-notree-power, values: '~BN, X, D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, N, K', kind: paper, checked: true, source: 'perfect-normality-4.md, theorem 7.5, cell 5 power S'}
+- {id: full-laver-notree-power, values: '~BN, X, D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 2.3, cell 6B power S'}
+- {id: full-narrow-notree-power, values: '~BN, X, D, ~C, ~Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 2.3, cell 7 power S'}
+- {id: full-nosouslin-cohen-power, values: '~BN, X, D, ~C, ~Hu, Me, R, ~M, E, ~Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 2.3, cell 8 power S'}
+- {id: full-miller-notree-power, values: '~BN, X, D, ~C, ~Hu, Me, ~R, ~M, E, ~Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 2.3, cell 10 power S'}
+- {id: full-nopartition-uniformity-notree-power, values: '~BN, X, D, ~C, ~Hu, ~Me, ~R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 2.3, cell 11 power S'}
+- {id: full-partition-uniformity-notree-power, values: '~BN, X, D, ~C, ~Hu, ~Me, ~R, M, E, ~Z, O, Pa, ~Co, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 2.3, cell 11P power S'}
+- {id: full-nopartition-notree-power, values: '~BN, X, D, ~C, ~Hu, ~Me, ~R, ~M, E, ~Z, O, ~Pa, ~Co, ~L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 2.3, cell 12 power S'}
+- {id: full-sacks-notree-power, values: '~BN, X, D, ~C, ~Hu, ~Me, ~R, ~M, E, ~Z, O, Pa, ~Co, ~L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 2.3, cell 12P power S'}
+- {id: full-ch-notree, values: 'BN, O, ~L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, corollary 1.2, CH + S'}
+- {id: full-qset-borel-tree, values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, ~E, Z, ~O, ~Pa, ~Co, ~L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 5.3, cell 2B Q T'}
+- {id: full-qset-unsplit-tree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, ~R, M, ~E, ~Z, ~O, ~Pa, ~Co, ~L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 4.2, cell 4 Q T'}
+- {id: full-qset-measured-tree, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, ~E, Z, ~O, ~Pa, ~Co, ~L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 5.3, cell 6B Q T'}
+- {id: full-qset-coding-tree, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, ~M, ~E, ~Z, ~O, ~Pa, ~Co, ~L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 4.2, cell 10 Q T'}
+- {id: full-qset-splitting-tree, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, M, ~E, ~Z, ~O, ~Pa, ~Co, ~L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-4.md, theorem 4.2, cell 9 Q T'}
+# model of perfect-normality-9.md; confirmed in perfect-normality-check-12.md. E and Pa are undecided: it is one of the rows 11 S, 11P S, plain or Q.
+- {id: special-trees-bounding-compact-l-space, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~Z, O, ~Co, ~L, ~K', kind: paper, checked: true, source: 'perfect-normality-9.md, theorem A, cell 11 or 11P, plain or Q, S'}
+- {id: one-poset-nopartition-compact-l-space-power, values: '~BN, X, D, ~C, ~Hu, ~Me, ~R, M, E, ~Z, O, ~Pa, ~Co, ~L, ~K', kind: paper, checked: true, source: 'perfect-normality-12.md, theorem C with section 3, and perfect-normality-9.md with the repairs of perfect-normality-check-13.md, cell 11 power S'}
+- {id: one-poset-partition-compact-l-space-power, values: '~BN, X, D, ~C, ~Hu, ~Me, ~R, M, E, ~Z, O, Pa, ~Co, ~L, ~K', kind: paper, checked: true, source: 'perfect-normality-12.md, theorem C with section 4, and perfect-normality-9.md with the repairs of perfect-normality-check-13.md, cell 11P power S'}
+- {id: one-poset-nopartition-compact-l-space, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, E, ~Z, O, ~Pa, ~Co, ~L, ~K', kind: paper, checked: true, source: 'perfect-normality-12.md, theorem C with sections 2.8 and 3, and perfect-normality-9.md with the repairs of perfect-normality-check-13.md, cell 11 plain S'}
+- {id: one-poset-partition-compact-l-space, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, E, ~Z, O, Pa, ~Co, ~L, ~K', kind: paper, checked: true, source: 'perfect-normality-12.md, theorem C with sections 2.8 and 4, and perfect-normality-9.md with the repairs of perfect-normality-check-13.md, cell 11P plain S'}
+- {id: coding-nopartition-compact-l-space, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, O, ~Pa, ~Co, ~L, ~K', kind: paper, checked: true, source: 'perfect-normality-12.md, section 5.4(a), and perfect-normality-9.md with the repairs of perfect-normality-check-13.md, cell 11 Q S'}
+- {id: coding-partition-compact-l-space, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, O, Pa, ~Co, ~L, ~K', kind: paper, checked: true, source: 'perfect-normality-12.md, section 5.5(a), and perfect-normality-9.md with the repairs of perfect-normality-check-13.md, cell 11P Q S'}
+- {id: coding-nopartition-no-compact-l-space, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, O, ~Pa, ~Co, L, ~K', kind: paper, checked: true, source: 'perfect-normality-12.md, section 5.4(b), theorem B, with the repairs of perfect-normality-check-13.md, cell 11 Q S'}
+- {id: coding-partition-no-compact-l-space, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, O, Pa, ~Co, L, ~K', kind: paper, checked: true, source: 'perfect-normality-12.md, section 5.5(b), theorem B, with the repairs of perfect-normality-check-13.md, cell 11P Q S'}
+# perfect-normality-11.md, theorem 4.1
+- {id: gently-miller-wide-notree-power, values: '~BN, X, D, ~C, ~Hu, Me, ~R, M, E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-11.md, theorem 4.1, confirmed in perfect-normality-check-14.md, section A5, cell 9 power S'}
+- {id: gently-miller-wide-notree, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, M, E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-11.md, theorem 4.1, confirmed in perfect-normality-check-14.md, section A5, cell 9 plain S'}
+- {id: precaliber-martin-compact-l-space, values: '~BN, C, TC, ~Co, ~O, ~L', kind: paper, checked: true, source: 'perfect-normality-14.md 1.1 to 1.5 as repaired in perfect-normality-check-15.md: finite-support iteration over CH of posets of precaliber aleph1; ~L also follows from ~O'}
+# models with a hit system (last section of ostaszewski-lean-notebook.md), confirmed with the repairs of ostaszewski-check-2.md.
+# The values N, K were already recorded in these 16 rows; this is a second proof, by countable supports only.
+- {id: hit-mathias-cohen-tree-power, values: '~BN, X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 1 power T'}
+- {id: hit-mathias-cohen-tree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 1 plain T'}
+- {id: hit-mathias-cohen-notree-power, values: '~BN, X, ~D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 1 power S'}
+- {id: hit-mathias-cohen-notree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 1 plain S'}
+- {id: hit-mathias-tree-power, values: '~BN, X, ~D, ~C, Hu, Me, ~R, M, E, Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 2B power T'}
+- {id: hit-mathias-tree, values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, E, Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 2B plain T'}
+- {id: hit-mathias-notree-power, values: '~BN, X, ~D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 2B power S'}
+- {id: hit-mathias-notree, values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 2B plain S'}
+- {id: hit-hechler-tree-power, values: '~BN, X, D, ~C, Hu, Me, R, M, E, ~Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 5 power T'}
+- {id: hit-hechler-tree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, E, ~Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 5 plain T'}
+- {id: hit-hechler-notree-power, values: '~BN, X, D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 5 power S'}
+- {id: hit-hechler-notree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 5 plain S'}
+- {id: hit-laver-tree-power, values: '~BN, X, D, ~C, Hu, Me, ~R, M, E, Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 6B power T'}
+- {id: hit-laver-tree, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, E, Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 6B plain T'}
+- {id: hit-laver-notree-power, values: '~BN, X, D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 6B power S'}
+- {id: hit-laver-notree, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 6B plain S'}
+# weak-diamond-more.md, theorem 2.3
+- {id: pi-character-qset-borel-nosouslin, values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, ~E, Z, O, ~Pa, ~Co, N, K', kind: paper, checked: true, source: 'weak-diamond-more.md, theorem 2.3, confirmed in perfect-normality-check-14.md, section B3, cell 2B Q S'}
+- {id: pi-character-qset-measured-nosouslin, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, ~E, Z, O, ~Pa, ~Co, N, K', kind: paper, checked: true, source: 'weak-diamond-more.md, theorem 2.3, confirmed in perfect-normality-check-14.md, section B3, cell 6B Q S'}
+# weak-diamond-more.md, theorem 6.4
+- {id: ultrafilter-mathias-notree-power, values: '~BN, X, ~D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, N, K', kind: paper, checked: true, source: 'weak-diamond-more.md, theorem 6.4, confirmed in perfect-normality-check-16.md, cell 2B power S'}
+- {id: ultrafilter-mathias-notree, values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, N, K', kind: paper, checked: true, source: 'weak-diamond-more.md, theorem 6.4, confirmed in perfect-normality-check-16.md, cell 2B plain S'}
+- {id: ultrafilter-laver-notree-power, values: '~BN, X, D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, N, K', kind: paper, checked: true, source: 'weak-diamond-more.md, theorem 6.4, confirmed in perfect-normality-check-16.md, cell 6B power S'}
+- {id: ultrafilter-laver-notree, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, N, K', kind: paper, checked: true, source: 'weak-diamond-more.md, theorem 6.4, confirmed in perfect-normality-check-16.md, cell 6B plain S'}
+# perfect-normality-15.md, section 1 (published theorem of Eisworth and Nyikos) and theorem 2.7
+- {id: closed-omega1-ch-notree, values: 'BN, O, N', kind: paper, checked: true, source: 'perfect-normality-15.md, section 1: Eisworth and Nyikos, Trans. Amer. Math. Soc. 357 (2005), theorem 5, no large cardinal, row CH S; confirmed in perfect-normality-check-18.md, section 3'}
+- {id: near-miller-splitting-qset-tree, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, M, ~E, ~Z, ~O, ~Pa, ~Co, ~L, N, ~K', kind: paper, checked: true, source: 'perfect-normality-15.md, theorem 2.7, cell 9 Q T; confirmed in perfect-normality-check-18.md, section 2'}
+- {id: near-miller-unsplit-qset-tree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, ~R, M, ~E, ~Z, ~O, ~Pa, ~Co, ~L, N, ~K', kind: paper, checked: true, source: 'perfect-normality-15.md, theorem 2.7, cell 4 Q T; confirmed in perfect-normality-check-18.md, section 2'}
+# perfect-normality-13.md, theorem A, and perfect-normality-check-19.md, theorem 4.2
+- {id: tower-chunk-canjar-qset-tree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, R, M, ~E, ~Z, ~O, ~Pa, ~Co, ~L, N, ~K', kind: paper, checked: true, source: 'perfect-normality-13.md, theorem A, confirmed with the limit step written out in perfect-normality-check-19.md, cell 3 Q T'}
+- {id: tower-cohen-qset-notree, values: '~BN, ~X, D, ~C, ~Hu, Me, R, ~M, ~E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-check-19.md, theorem 4.2, cell 8 Q S; confirmed in perfect-normality-check-18.md, section 4'}
+- {id: tower-cohen-qset-tree, values: '~BN, ~X, D, ~C, ~Hu, Me, R, ~M, ~E, ~Z, ~O, ~Pa, ~Co, ~L, N, ~K', kind: paper, checked: true, source: 'perfect-normality-check-19.md, theorem 4.2 with perfect-normality-15.md, section 2, cell 8 Q T; confirmed in perfect-normality-check-18.md, section 4'}
+- {id: tower-wide-cohen-qset-tree, values: '~BN, ~X, D, ~C, ~Hu, Me, R, M, ~E, ~Z, ~O, ~Pa, ~Co, ~L, N, ~K', kind: paper, checked: true, source: 'perfect-normality-check-19.md, theorem 4.2 with perfect-normality-15.md, section 2, cell 7 Q T; confirmed in perfect-normality-check-18.md, section 4'}
+# perfect-normality-14.md, section 8
+- {id: generic-levels-random-special, values: '~BN, ~X, D, ~C, ~Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~L, ~K', kind: paper, checked: true, source: 'perfect-normality-14.md, 8.1-8.6, confirmed in perfect-normality-check-20.md, cell 7 plain S'}
+- {id: generic-levels-over-qset-special, values: '~BN, ~X, D, ~C, ~Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, ~L, ~K', kind: paper, checked: true, source: 'perfect-normality-14.md, 9.2, confirmed with repairs in perfect-normality-check-21.md, cell 7 Q S'}
+- {id: generic-levels-many-random-notree, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, M, E, ~Z, O, ~Pa, ~Co, ~L, ~K', kind: paper, checked: true, source: 'perfect-normality-14.md, 11.1-11.4, confirmed with repairs in perfect-normality-check-23.md, cell 9 plain S'}
+- {id: generic-levels-many-random-notree-power, values: '~BN, X, D, ~C, ~Hu, Me, ~R, M, E, ~Z, O, ~Pa, ~Co, ~L, ~K', kind: paper, checked: true, source: 'perfect-normality-14.md, 11.1-11.4, confirmed with repairs in perfect-normality-check-23.md, cell 9 power S'}
+# perfect-normality-16.md
+- {id: tree-by-tree-sigma-centred-notree, values: '~BN, ~X, ~D, C, Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-16.md, section 4, confirmed in perfect-normality-check-22.md, section 5, t > aleph_1 S without MA(aleph_1)'}
+- {id: tree-by-tree-tower-qset-notree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-16.md, section 5, confirmed in perfect-normality-check-22.md, section 6, cell 1 Q S'}
+- {id: tree-by-tree-hechler-qset-notree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-16.md, section 5, confirmed in perfect-normality-check-22.md, section 6, cell 5 Q S'}
+- {id: universal-trees-random-cohen-notree-power, values: '~BN, X, D, ~C, ~Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-18.md, section 2 and 3, confirmed with repairs in perfect-normality-check-24.md, cell 7 power S'}
+- {id: universal-trees-ultrafilter-notree-power, values: '~BN, X, ~D, ~C, ~Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-check-24.md, section 4 (after the sketch in perfect-normality-18.md, section 4), confirmed with one small repair in perfect-normality-20.md, section 4, cell 3 power S'}
+- {id: universal-trees-ultrafilter-notree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-check-24.md, section 4 (after the sketch in perfect-normality-18.md, section 4), confirmed with one small repair in perfect-normality-20.md, section 4, cell 3 plain S'}
+# perfect-normality-20.md, theorem 1.6 (a model of FB, so L holds and there is no Souslin tree)
+- {id: universal-relations-mathias-cohen-notree-power, values: '~BN, X, ~D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, C2, FB, L', kind: paper, checked: true, source: 'perfect-normality-20.md, theorem 1.6, confirmed with repairs in perfect-normality-check-25.md, cell 1 power S'}
+- {id: universal-relations-canjar-notree-power, values: '~BN, X, ~D, ~C, ~Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, C2, FB, L', kind: paper, checked: true, source: 'perfect-normality-20.md, theorem 1.6, confirmed with repairs in perfect-normality-check-25.md, cell 3 power S'}
+- {id: universal-relations-canjar-notree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, C2, FB, L', kind: paper, checked: true, source: 'perfect-normality-20.md, theorem 1.6, confirmed with repairs in perfect-normality-check-25.md, cell 3 plain S'}
+- {id: universal-relations-hechler-notree-power, values: '~BN, X, D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, C2, FB, L', kind: paper, checked: true, source: 'perfect-normality-20.md, theorem 1.6, confirmed with repairs in perfect-normality-check-25.md, cell 5 power S'}
+- {id: universal-relations-narrow-notree-power, values: '~BN, X, D, ~C, ~Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, C2, FB, L', kind: paper, checked: true, source: 'perfect-normality-20.md, theorem 1.6, confirmed with repairs in perfect-normality-check-25.md, cell 7 power S'}
+- {id: miller-sigma3-tree, values: '~BN, C2, ~X, Me, R, E, ~Pa, ~Co, ~O, ~WB, ~N', kind: paper, checked: true, source: 'perfect-normality-24.md, theorems A and B (finite support iteration of the Sigma-0-3 posets of Miller over GCH with a Souslin tree); confirmed in perfect-normality-check-30.md'}
+# perfect-normality-25.md (specialising posets keep (PN)), with the repair of perfect-normality-check-33.md, section 3
+- {id: specialised-hechler-laver-notree-power, values: '~BN, X, ~D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-25.md, theorem B, confirmed with one repair in perfect-normality-check-33.md, cell 1 power S'}
+- {id: specialised-hechler-notree-power, values: '~BN, X, D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-25.md, theorem B, confirmed with one repair in perfect-normality-check-33.md, cell 5 power S'}
+- {id: specialised-hechler-laver-notree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-25.md, theorem B, confirmed with one repair in perfect-normality-check-33.md, cell 1 plain S'}
+- {id: specialised-hechler-notree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-25.md, theorem B, confirmed with one repair in perfect-normality-check-33.md, cell 5 plain S'}
+# perfect-normality-26.md (a space for unbounded families; good families keep (O^<w)), with the repair of perfect-normality-check-35.md, 3.3
+- {id: chained-levels-qset-norms-notree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, ~R, M, ~E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-26.md, theorem C, confirmed with repairs in perfect-normality-check-35.md, cell 4 Q S'}
+- {id: chained-levels-qset-miller-notree, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, M, ~E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-26.md, theorem C, confirmed with repairs in perfect-normality-check-35.md, cell 9 Q S'}
+- {id: chained-levels-norms-notree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, ~R, M, E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-26.md, theorem C, confirmed with repairs in perfect-normality-check-35.md, cell 4 plain S'}
+- {id: chained-levels-norms-notree-power, values: '~BN, X, ~D, ~C, ~Hu, Me, ~R, M, E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-26.md, theorem C, confirmed with repairs in perfect-normality-check-35.md, cell 4 power S'}
+principles:
+- {code: SO, name: a sub-Ostaszewski space, definition: 'a locally compact Hausdorff topology on omega_1 with open countable initial segments in which every uncountable set has co-countable closure'}
+- {code: CN, name: cof(N) = aleph_1, definition: 'the null ideal of the reals has a cofinal family of size aleph_1'}
+- {code: OZ, name: an Ostaszewski space, definition: 'a locally compact, noncompact Hausdorff topology on omega_1 with open countable initial segments in which every closed set is compact or co-countable'}
+# Rules for the new codes, to be moved to rules: once the codes are accepted:
+#   'SO => ~K' (section 3, checked), '~O => SO' (theorem S(a)), 'CN => ~L' (published, Plebanek)
+#   'OZ => SO', 'OZ => ~N' (perfect-normality-2.md, theorem 5.1)
+#   'WB, ~O => ~N', 'X => WB', 'WB => E' (perfect-normality-11.md, 1.1 and 1.2, not checked)

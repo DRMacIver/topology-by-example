@@ -239,12 +239,31 @@ private theorem exists_conditioned_name {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In 
           (fsEvalRel M.carrier F (genericSet (B.poset (B.index_lt hα)) K))) →
     ∃ α ∈ aleph2In M.carrier, γ ∈ α ∧ apply B.f α = F
 
+/-- Semantic bookkeeping. A returned name need only agree with the requested name
+in every generic extension of the chosen stage. -/
+@[expose] def ReturnsValues (B : Book M) (d : EscapeData.{u}) (Fn I : ZFSet.{u}) (s : Prop) :
+    Prop :=
+  ∀ F ∈ fsNicePreorders M.carrier, ∀ γ ∈ aleph2In M.carrier,
+    (∀ α, ∀ hα : α ∈ aleph2In M.carrier, γ ∈ α → ∀ K,
+      ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K,
+        Nice d Fn I s (M.extend _ hK).carrier
+          (fsEvalRel M.carrier F (genericSet (B.poset (B.index_lt hα)) K))) →
+    ∃ α, ∃ hα : α ∈ aleph2In M.carrier, γ ∈ α ∧ ∀ K,
+      IsGeneric (B.poset (B.index_lt hα)) K →
+        B.rel hα K = fsEvalRel M.carrier F (genericSet (B.poset (B.index_lt hα)) K)
+
+/-- Returning the same name suffices to return its value. -/
+theorem Returns.values (h : B.Returns d Fn I s) : B.ReturnsValues d Fn I s := by
+  intro F hF γ hγ hn
+  obtain ⟨α, hα, hγα, he⟩ := h F hF γ hγ hn
+  exact ⟨α, hα, hγα, fun _ _ ↦ by rw [rel, he]⟩
+
 /-- Every relation of the class in the last model is used at some stage, and the stage may be taken
 so late that a given set `X` of size at most `ℵ₁` belongs to the previous extension. -/
 theorem exists_stage (hd : d.In M.carrier) (hW : d.W = aleph1In M.carrier)
     (hZ : HasInjectionIn M.carrier d.Z (aleph1In M.carrier)) (h0Z : ∅ ∈ d.Z) (h0F : ∅ ∈ d.F)
     (hFn : ∀ A ∈ Fn, A ⊆ d.W) (hl : ∀ x ∈ niceParams d Fn I, x ∈ M.carrier)
-    (hB : B.Returns d Fn I s) (hG : IsGeneric (B.poset B.index_top) G) {R c e X J : ZFSet.{u}}
+    (hB : B.ReturnsValues d Fn I s) (hG : IsGeneric (B.poset B.index_top) G) {R c e X J : ZFSet.{u}}
     (hR : R ∈ (M.extend _ hG).carrier) (hRs : R ⊆ ZFSet.prod d.W d.W)
     (hc : c ∈ (M.extend _ hG).carrier) (hcs : c ⊆ ZFSet.prod d.W ZFSet.omega)
     (he : e ∈ (M.extend _ hG).carrier) (hes : e ⊆ ZFSet.prod d.W d.Z)
@@ -365,10 +384,13 @@ theorem exists_stage (hd : d.In M.carrier) (hW : d.W = aleph1In M.carrier)
   have hK := res_generic B.index_top (B.index_lt hα) (hsub hα) hG
   refine ⟨α, hα, ?_, ?_, fun hK ↦ stage_mono (B.index_lt hα) (B.index_lt hγ)
     (fun x hx ↦ hδα' (hγδ hx)) hK hKγ hXγ⟩
-  · rw [Good, hFα]
-    exact good_of_nice hW (B.index_lt hα) hF (hnice α hα hδα)
+  · refine good_of_nice (Fn := Fn) (I := I) (s := s) hW (B.index_lt hα)
+      (name_mem (B := B) hα) fun K hK ↦ ?_
+    change Nice d Fn I s _ (B.rel hα K)
+    rw [hFα K hK]
+    exact hnice α hα hδα K hK
   · ext a
-    rw [rel, hFα, hFval' hα hδα' _ hK]
+    rw [hFα _ hK, hFval' hα hδα' _ hK]
     have hp : p₁ ∈ B.res G α := ⟨hp₁G, domain_mono (B.index_lt hα) hδi hδα' hp₁δ⟩
     have hval : val (B.res G α) ρ = R := by
       rw [hv hρn, res_res (B.index_lt hα) (B.index_lt hγ) fun x hx ↦ hδα' (hγδ hx), hρR]

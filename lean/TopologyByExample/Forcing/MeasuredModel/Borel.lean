@@ -24,9 +24,9 @@ import TopologyByExample.Forcing.Examples.MartinAxiom
 /-!
 # Borel's conjecture after an iteration with Laver reals
 
-Consider an iteration of Laver forcing, splitting posets and Souslin trees in which Laver forcing
-occurs arbitrarily late, and suppose that all iterands have the one-step property for all points.
-Then Borel's conjecture holds in the last model.
+Consider an iteration of length `ω₂` in which Laver forcing occurs arbitrarily late, and suppose
+that all iterands have the one-step property for all points. Then Borel's conjecture holds in
+the last model.
 
 Indeed, let `X` be a nested family of functions and let `g` and `h` be functions which guess the
 values of the members of `X` along a Laver real `L` which is added after `X`. If `X` is
@@ -47,18 +47,25 @@ namespace TopologyByExample.Forcing.MeasuredModel
 
 open TransitiveModel PPointLimit PartitionTight PartitionForcing RandomGuess PointKept
 open CreatureModel LaverAlternation ProperPreservation Encodable
+open ProperIteration (AllPic)
 
 private theorem ArithModel.congr {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
     (h : V = W) {θ N : ZFSet.{u}} (hm : ArithModel V θ N) : ArithModel W θ N := by
   subst h
   exact hm
 
-variable {M : CTM.{u}} {F : SplittingPoset M} {S : CSIterSpec M (aleph2In M.carrier)}
+variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)}
   {G : Set ZFSet.{u}} {z₀ l X : ZFSet.{u}}
+
+/-- Laver forcing is used at arbitrarily late stages of the iteration. -/
+@[expose] def LaverStages (S : CSIterSpec M (aleph2In M.carrier)) : Prop :=
+  ∀ α ∈ aleph2In M.carrier, ∃ β, ∃ hβ : β ∈ aleph2In M.carrier, α ⊆ β ∧ ∀ K
+    (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)) K),
+      (csIterStageQ M S hβ).eval hK = laverPoset (M.extend _ hK).carrier
 
 /-- The nested family `X` and the Laver real `r` over a model which contains `X` appear at a stage
 of the iteration. -/
-private theorem exists_laver_stage (hS : IsAlternation F S) (hCH : CHIn M.carrier)
+private theorem exists_laver_stage (hS : AllPic S) (hlav : LaverStages S) (hCH : CHIn M.carrier)
     (hG : IsGeneric (P S (ZFSet.mem_insert _ _)) G)
     (hX : X ∈ (M.extend _ hG).carrier) (hN : IsNested (M.extend _ hG).carrier X)
     (hi : HasInjectionIn (M.extend _ hG).carrier X (aleph1In (M.extend _ hG).carrier)) :
@@ -70,11 +77,11 @@ private theorem exists_laver_stage (hS : IsAlternation F S) (hCH : CHIn M.carrie
             ∀ z ∈ X, z ∉ N → Covers (reals N) (len L) (pointOf z) := by
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hww := prod_mem hw hw
-  obtain ⟨α, hα, hαX⟩ := exists_stage_family hS.allPic hCH hG hww
+  obtain ⟨α, hα, hαX⟩ := exists_stage_family hS hCH hG hww
     (hasInjectionIn_trans hww hw aleph1In_mem hasInjectionIn_omega_prod_omega
       (hasInjectionIn_of_subset hw (omega_subset_alephNatIn 1))) hX
     (fun f hf ↦ (mem_omegaFunsIn.mp (hN.sub hf)).2.1) hi
-  obtain ⟨b, hb, hαb, hL⟩ := hS.laver α hα
+  obtain ⟨b, hb, hαb, hL⟩ := hlav α hα
   have hXb := hαX b hb hαb
   have hd := ZFSet.mem_insert_of_mem (aleph2In M.carrier) (isLimitOrdinal_aleph2In.2.2 _ hb)
   have hJ := csIter_generic_restrict S hd (ZFSet.mem_insert _ _) (csIter_subset_kappa S hd) hG
@@ -181,15 +188,15 @@ private theorem codeFun_mem {V : Set ZFSet.{u}} [TransitiveModel V] {r z : ZFSet
       · exact .inl ⟨rfl, h.symm.trans (by rw [hp]; rfl)⟩
 
 /-- **Borel's conjecture in the last model.** -/
-theorem borelIn_of_pointSteps (hS : IsAlternation F S) (hCH : CHIn M.carrier)
+theorem borelIn_of_laverStages (hS : AllPic S) (hlav : LaverStages S) (hCH : CHIn M.carrier)
     (hz₀ : z₀ ∈ M.carrier) (hl : l ∈ M.carrier) (h : PointSteps S ∅ z₀ l)
     (hG : IsGeneric (P S (ZFSet.mem_insert _ _)) G) : BorelIn (M.extend _ hG).carrier := by
   intro X hX hs hi hbd hsep hpred
   by_contra hunc
-  have hprop := hS.allPic.proper
+  have hprop := hS.proper
   have hκ := ZFSet.mem_insert (aleph2In M.carrier) (aleph2In M.carrier)
   have hN : IsNested (M.extend _ hG).carrier X := ⟨hs, hbd, hsep⟩
-  obtain ⟨β₀, h₀, hJ, hJG, hXJ, r, hr, hcov⟩ := exists_laver_stage hS hCH hG hX hN hi
+  obtain ⟨β₀, h₀, hJ, hJG, hXJ, r, hr, hcov⟩ := exists_laver_stage hS hlav hCH hG hX hN hi
   have hrm := mem_omegaFunsIn.mp hr
   obtain ⟨g, hg, k, hk, hgk⟩ := hpred r (mem_omegaFunsIn.mpr ⟨hJG hrm.1, hrm.2⟩)
   have h₀κ := csIter_subset_kappa S h₀
@@ -342,5 +349,11 @@ theorem borelIn_of_pointSteps (hS : IsAlternation F S) (hCH : CHIn M.carrier)
   obtain rfl := (hL' _ _).mp hra
   obtain ⟨h4, h5⟩ := hm₀ n (zfNat_subset_iff.mp hle)
   exact h3.elim (h4 v hzv') (h5 v hzv')
+
+/-- **Borel's conjecture after the alternation of Laver forcing with splitting posets.** -/
+theorem borelIn_of_pointSteps {F : SplittingPoset M} (hS : IsAlternation F S)
+    (hCH : CHIn M.carrier) (hz₀ : z₀ ∈ M.carrier) (hl : l ∈ M.carrier) (h : PointSteps S ∅ z₀ l)
+    (hG : IsGeneric (P S (ZFSet.mem_insert _ _)) G) : BorelIn (M.extend _ hG).carrier :=
+  borelIn_of_laverStages hS.allPic hS.laver hCH hz₀ hl h hG
 
 end TopologyByExample.Forcing.MeasuredModel

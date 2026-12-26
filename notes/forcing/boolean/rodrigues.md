@@ -1,0 +1,157 @@
+# Using Rodrigues’s forcing arguments in Lean
+
+Vinicius de Oliveira Rodrigues, [*Teoria dos Conjuntos*](https://github.com/vo-rodrigues/settheory/tree/6a81d1e248c1807a9060fab8299e7e2f30102d2f),
+preliminary version of 26 November 2026, is the source for the four arguments
+below. References use the numbering and printed pages of that version. The page
+links open the published PDF, which can change. We adapted the mathematical
+arguments to the existing Lean library and wrote the proofs here.
+
+The [design and remaining work](README.md) use diagrams of forcing orders over
+one ground. Keep the actual orders for supports and dense sets. Use the internal
+Boolean algebras to combine questions about the same generic. These arguments
+give a useful test of that division of labour.
+
+## When was an object available?
+
+Rodrigues’s [Definition 15.6.9, p. 408](https://vo-rodrigues.github.io/settheory/settheory.pdf#page=418)
+tests whether a name denotes an old set. Densely below the condition, one must
+be able to decide equality with a check name. Different refinements may choose
+different witnesses.
+
+[Earlier.Source](../../../lean/TopologyByExample/Forcing/Boolean/Joint/Earlier.lean)
+takes a definable class of candidate names. By separation in the ground, the
+conditions deciding equality with some candidate form a set. Its regular open
+gives the Boolean value. `ground_iff` takes the check names as candidates.
+
+**Intermediate stages.** Given a complete embedding $i:P\to Q$, take all
+$Q$-names recursively supported on the range of $i$. Every translated $P$-name
+qualifies. In the other direction, the trace of a $Q$-generic $H$ on the range
+belongs to the earlier extension, so it can evaluate every candidate.
+For an arbitrary later name $\tau$, `stage_iff` therefore gives
+
+$$
+H\models b_i(\tau) \quad\Longleftrightarrow\quad
+\tau^H\in M[i^{-1}H].
+$$
+
+Here the left side means the point of the completion determined by $H$ takes
+the value one on $b_i(\tau)$. This lets us ask about the past even if we
+first specified the object at $Q$. A bounded request suffices for this test.
+Quantification over a distinguished earlier universe is outside the interface.
+
+* `through` transports the test and the name along another embedding.
+  `later` gives monotonicity as the stage being tested moves forward.
+* `between` asks for presence at one cut and absence at an earlier cut of the
+  same run. For a translated name from the upper cut, `between_map` reduces
+  this to transporting the complement of the lower test.
+* In [the examples](../../../lean/TopologyByExample/Forcing/Boolean/Joint/EarlierExamples.lean),
+  `product_between` locates the generic of a splitting right factor between
+  the left projection and the product, even after further forcing.
+  `strict_value` recovers the existing strictness test by asking whether the
+  generic is old. In `no_uniform_check` the selector of a two-atom lottery
+  is always old, but no fixed ground value works for both outcomes.
+
+## Recovering a small set at a limit
+
+The proof of [Theorem 16.4.10, pp. 468–469](https://vo-rodrigues.github.io/settheory/settheory.pdf#page=478)
+uses one positive membership witness per element. Suppose $X\subseteq A$
+in the final extension, with $A$ in the ground. A [ground relation](../../../lean/TopologyByExample/Forcing/Boolean/Trace.lean)
+reads $X$ from the generic $G$. In the extension, select for each $x\in X$ a
+stage at which a witness for $x$ is available. Bound that one function. Reading
+with the earlier part of $G$ gives all of $X$, and a subset of $G$ cannot supply
+false positives. No bound on the size of $A$ occurs here.
+
+[StageCapture.capture](../../../lean/TopologyByExample/Forcing/Iteration/Capture.lean)
+assumes `BoundedMaps`, meaning that every function from $X$ to $\delta$
+in the **final extension** has bounded range. This expresses the relevant
+cofinality condition at a limit. `boundedMaps_of_regular` discharges it from
+regularity there and an injection into a smaller ordinal when $\delta$ is
+uncountable. Availability of the conditions at some earlier stage is a separate
+hypothesis.
+
+| Application | How conditions become available |
+| --- | --- |
+| `finiteSupport` | The existing finite-support order at the ground $\omega_2$ has finite domains. |
+| `countableSupport` | The length is regular uncountable in the ground, where the domains are countable. |
+| [DenseChain.capture](../../../lean/TopologyByExample/Forcing/Boolean/DenseUnion.lean) | Increasing ranges of complete embeddings have dense union, and a single ground relation records membership in the ranges. |
+
+In the third case, refine in the generic into some earlier range. The upward
+closure of the image of the restricted filter is available at the chosen
+stage. This handles completions in which individual conditions may lie outside
+the union.
+
+**Families as parameters.** If a family $F$ contains new reals, taking the
+old reals for $A$ would be invalid. Instead use the [section argument](../../../lean/TopologyByExample/Forcing/Iteration/SmallFamilies.lean)
+from the Mathias iteration. Encode a nonempty family of subsets of $B$ by
+one relation on the old $\omega_1\times B$ and recover the family as its
+sections. The empty case is immediate. [CaptureFamilies](../../../lean/TopologyByExample/Forcing/Iteration/CaptureFamilies.lean)
+applies this at the ground $\omega_2$. The **family itself** belongs to
+an earlier model when $B$ has
+ground size at most $\aleph_1$, $F$ has final size at most $\aleph_1$ and
+the requisite cardinals are preserved.
+
+* [Finite-support random forcing](../../../lean/TopologyByExample/Forcing/FSRandom/Cichon.lean)
+  supplies preservation by ccc. The existing `fsIter_aleph1_subset_stage`
+  follows by transitivity from `finiteSupport_family`.
+* [Mathias forcing](../../../lean/TopologyByExample/Forcing/Mathias/Catch.lean)
+  supplies preservation from its iteration hypotheses.
+  `countableSupport_family` itself only needs preservation of $\omega_1$
+  and $\omega_2$ in addition to the family and iteration data.
+
+**The order of quantifiers matters.** For each generic meeting an event $a$
+there may be a different capturing stage. In [Earlier.cover_of_dense_union](../../../lean/TopologyByExample/Forcing/Boolean/Joint/Capture.lean)
+the values $a\wedge b_{i_\alpha}(\tau)$ have least upper bound $a$.
+Testing upper bounds on generic points proves this particular join.
+The algebra need only support joins of ground-coded families in general.
+For a stage or window chosen once for a name, keep the [uniform dependency
+proofs](../../../lean/TopologyByExample/Forcing/Cichon/Windows/Generation.lean)
+used in Cichoń bookkeeping.
+
+## How large a dense presentation is needed?
+
+The input to [Lemma 16.3.7, pp. 460–461](https://vo-rodrigues.github.io/settheory/settheory.pdf#page=470)
+is an existence assertion. Fix a ground index set $I$. In every prefix
+extension suppose some function on $I$ has dense range in the iterand.
+For a ground dense set in the prefix injecting into $K$, we get a dense
+subset of the original two-step forcing injecting into $K\times I$ in the
+ground. The names, the dense set and its injection can all be used again.
+
+1. [ForcingPoset.uniform_name_iff](../../../lean/TopologyByExample/Forcing/Iteration/Maximum.lean)
+   proves the maximum principle below a condition for `PureFormula`, following
+   [Theorem 15.10.3, p. 426](https://vo-rodrigues.github.io/settheory/settheory.pdf#page=436).
+   Collection over the cone bounds a pool of local witness names. The existing
+   mixing lemma then produces a single name. This is the library’s ordinary
+   language of set theory.
+2. [dense_enumeration_name](../../../lean/TopologyByExample/Forcing/Boolean/Total/Enumeration.lean)
+   applies the principle to the whole function. Then
+   [dense_labels_of_name](../../../lean/TopologyByExample/Forcing/Boolean/Total/Density.lean)
+   mixes a total label for each entry. The forcing relation makes this selection
+   definable in the ground, so its range is a single small ground family.
+3. [BooleanStage.dense_labels_iff](../../../lean/TopologyByExample/Forcing/Boolean/Label/Density.lean)
+   characterises which ground families work in every evaluation. Pair one
+   with the dense prefix set and transfer the pairs back through totalisation.
+   `twoStep_dense_bound_of_size` even accepts an internal injection of some
+   dense subset into $I$ at each evaluation. Density gives a default element
+   below the top, so the inverse can be extended to a surjection.
+
+This bounds the size of a dense presentation. The full completion may be much
+larger. Only the successor argument is in place for the induction in
+[Theorem 16.4.12, p. 469](https://vo-rodrigues.github.io/settheory/settheory.pdf#page=479).
+
+## Which searches can symmetry discard?
+
+[Definition 16.1.23 and Theorem 16.1.24, p. 452](https://vo-rodrigues.github.io/settheory/settheory.pdf#page=462)
+use dense self-embeddings moving any $p$ compatibly with any $q$.
+[IsDenselyHomogeneous](../../../lean/TopologyByExample/Forcing/Cichon/Reflector/Homogeneity.lean)
+uses regular density, which suffices for density after Boolean completion.
+The existing automorphism criterion implies it, and the property passes to the
+positive completion. Any invariant Boolean event is zero or one.
+
+[UniverseProfile.unique_of_homogeneous](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Spectrum/Homogeneity.lean)
+applies this to the thirteen endpoint properties. Over a fixed ground there is
+at most one possible profile for such a forcing. Even the original presentation
+of the 93-profile Boolean lottery therefore fails this symmetry test.
+The criterion alone cannot identify the profile. When a question mentions
+a named witness, prove invariance before applying it.
+
+This note was written by Codex (OpenAI’s AI model) working under the direction of David R. MacIver.

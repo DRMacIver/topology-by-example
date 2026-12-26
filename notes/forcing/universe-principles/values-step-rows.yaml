@@ -1,0 +1,5 @@
+# Lean results of lean/TopologyByExample/Forcing/StepRows. J follows from UnseparatedSteps by unseparatedSteps_imp_J (Forcing/FarQSetRows/StepRules.lean).
+recorded: []
+variants:
+- {id: steps-qset-coding-tree-lean, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, ~M, ~E, ~Z, ~Co, ~O, ~Pa, C2, J', kind: lean, source: 'realised_qSet_coding_unseparatedSteps (Forcing/UnseparatedSteps/CodingRow.lean); cell 10 Q T; same model: UltrafilterTower, MillerReaping, MillerGrouping, MillerApproximation'}
+- {id: steps-qset-coding-noTree-lean, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, ~M, ~E, ~Z, ~Co, O, ~Pa, C2, J', kind: lean, source: 'realised_qSet_coding_noSouslin_unseparatedSteps (Forcing/UnseparatedSteps/CodingRow.lean); cell 10 Q S; same model: UltrafilterTower, MillerReaping, MillerGrouping, MillerApproximation'}

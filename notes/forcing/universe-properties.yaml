@@ -478,6 +478,12 @@ rules:
 - {rule: 'diamond => ~V', kind: lean}
 - {rule: 'diamond-for-stationary-systems => Hp', kind: lean}
 - {rule: 'binary-souslin-tree, martins-axiom-sigma-centred, continuum-aleph-two => ~Hp', kind: lean}
+- {rule: '~O, ~E => ~Hp', kind: lean}
+- {rule: 'C => N', kind: lean}
+- {rule: 'E => J', kind: lean}
+- {rule: 'X => ~V', kind: lean}
+- {rule: 'tower-number-continuum => ~V', kind: lean}
+- {rule: '~Hu => ~Al', kind: lean}
 - {rule: 'diamond-for-stationary-systems => F', kind: lean}
 - {rule: 'martins-axiom-sigma-centred, ~ch => ~F', kind: lean}
 - {rule: 'miller-principles => Mp', kind: lean}
@@ -530,3 +536,4 @@ recorded:
 - {property: Z, fails: [9d, 9e]}  # universe-combinations.md, random reals keep sets of strong measure zero
 - {property: Pa, holds: ['9', 9a]}  # Miller 1980, cited in content/axioms/interval-aleph-one-closed-partition.md
 - {property: Pa, holds: [B, B1]}  # Moore, Hrusak and Dzamonja, Theorems 6.6 and 7.6
+- {property: J, holds: ['8']}  # OCA for sets of size aleph_1, Theorems/CompletelyNormalTightness.lean

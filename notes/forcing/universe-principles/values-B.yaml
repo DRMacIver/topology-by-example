@@ -1,0 +1,83 @@
+# Results on A and B from property-B.md and property-B-2.md, in the form of BRIEF.md. Leads are left out.
+# checked: true means that a second reader has confirmed the proof (property-B-check.md for the results of property-B-2.md).
+principles:
+- {code: LS, name: the splitting principle LS, definition: 'reals c_t (t in 2^{<omega1}) taking both values infinitely often, and a relation "E is a set of exceptions for z" (E a countable set of nodes, z hereditarily countable, every z having one), such that c_t splits every infinite set of L[z, t, (c_{t|b}), (e_b)] when t is not in E, for every set E of exceptions for z, and for every H: omega1 -> HC and club many d some set of exceptions for H|d lies inside 2^{<d} (property-B.md, section 2)'}
+- {code: FG, name: fan guessing, definition: 'there is a run (X_b, e_b, f_b, c_b, g(b)), b < omega1, of the construction of property-B-2.md section 2, choices included, g(d) being a response at stage d (a sequence of pairs of finite fans and a thin closed set), such that for every f in 2^{omega1} the response g(d) meets the challenge coded by f|d for stationarily many d'}
+- {code: KC, name: small character in countably tight compacta, definition: 'every nonempty countably tight compact Hausdorff space has a point of character at most aleph_1'}
+- {code: SR, name: countable spread, definition: 'every separable completely normal compact Hausdorff space has countable spread (SPR in property-B.md)'}
+- {code: SZ, name: Szentmiklossy principle, definition: 'every countably tight compact Hausdorff space of countable spread is hereditarily Lindelof'}
+rules:
+- {rule: 'A, J => B', kind: lean, source: 'compact_t2_completelyNormal_sequentiallyCompact_of_tightness_and_mooreMrowka'}
+- {rule: 'EG, ~O => ~SA', kind: paper, checked: true, source: 'property-B-13.md 8.2; the step from EG to (E), one reader, in property-B-check-35.md section 3'}
+- {rule: 'Dia => ~A', kind: lean, source: 'op1340_of_diamond'}
+- {rule: 'Dia => ~B', kind: lean, source: 'QueryEngineHalfAwardsDiamondA.tbe_op_1343'}
+- {rule: 'LS => ~A', kind: paper, checked: true, source: 'property-B.md section 2'}
+- {rule: 'LS => ~B', kind: paper, checked: true, source: 'property-B.md section 2'}
+- {rule: 'LS => D', kind: paper, checked: true, source: 'property-B.md section 5.4'}
+- {rule: 'Dia => FG', kind: paper, checked: true, source: 'property-B-2.md section 2.7'}
+- {rule: 'FG => ~A', kind: paper, checked: true, source: 'property-B-2.md section 2.7'}
+- {rule: 'FG => ~B', kind: paper, checked: true, source: 'property-B-2.md section 2.7'}
+- {rule: 'FG => D', kind: paper, checked: true, source: 'property-B-2.md section 7.4 (weight aleph_1) and property-B.md 4.2.1'}
+- {rule: 'FG => ~R', kind: paper, checked: true, source: 'property-B-7.md 1.1; property-B-check-12.md section 1'}
+- {rule: 'FG => ~M', kind: paper, checked: true, source: 'property-B-7.md 1.1; property-B-check-12.md section 1'}
+- {rule: 'C, J, KC => B', kind: paper, checked: true, source: 'property-B-2.md section 7.2'}
+- {rule: 'X => SR', kind: paper, checked: true, source: 'property-B.md 4.2.2'}
+- {rule: 'SR => J', kind: paper, checked: true, source: 'property-B.md section 4'}
+- {rule: 'SR, SZ => B', kind: paper, checked: true, source: 'property-B.md section 4'}
+- {rule: '~E => ~SR', kind: paper, checked: true, source: 'property-B-2.md section 7.1'}
+- {rule: 'Co, O1 => B', kind: paper, checked: true, source: 'property-B-proof-side.md 2a, repaired in property-B-check-2.md'}
+- {rule: 'C, O1, SZ => B', kind: paper, checked: true, source: 'property-B-proof-side.md 2a, repaired in property-B-check-2.md'}
+- {rule: 'Co => SZ', kind: paper, checked: true, source: 'property-B-3.md section 1, from Lemma 8.1 of perfect-normality.md'}
+- {rule: 'SZ => K', kind: paper, source: 'property-B-3.md section 1'}
+recorded:
+- {property: A, fails: ['1', 5a], kind: lean, source: 'op1340_of_diamond'}
+- {property: B, fails: ['1', 5a], kind: lean, source: 'tbe_op_1343'}
+- {property: A, holds: ['12'], kind: lean, source: 'PFA'}
+- {property: B, holds: ['12'], kind: lean, source: 'PFA'}
+- {property: A, fails: ['2', '3', 5b, '9', 9a, 9b, 9c, 9d, 9e, A, A1], kind: paper, checked: true, source: 'property-B.md section 2 (LS)'}
+- {property: B, fails: ['2', '3', 5b, '9', 9a, 9b, 9c, 9d, 9e, A, A1], kind: paper, checked: true, source: 'property-B.md section 2 (LS)'}
+- {property: A, fails: ['11', 11a, '13', 13a, B, B1], kind: paper, checked: true, source: 'compact-convergence.md 4.1'}
+- {property: A, fails: [7b], kind: paper, checked: true, source: 'compact-convergence.md 4.4'}
+- {property: B, fails: ['13', 13a, B, B1, realised_miller, realised_miller_power], kind: paper, checked: true, source: 'property-B-2.md sections 2-4 (FG)'}
+- {property: A, fails: [realised_miller, realised_miller_power], kind: paper, checked: true, source: 'property-B-2.md sections 2-4 (FG)'}
+- {property: B, fails: [realised_hechler, realised_hechler_power], kind: paper, checked: true, source: 'property-B-2.md section 5 (LS), property-B-check.md 3.1-3.4'}
+- {property: A, fails: [realised_hechler, realised_hechler_power], kind: paper, checked: true, source: 'property-B-2.md section 5 (LS), property-B-check.md 3.1-3.4'}
+variants:
+- {id: dow-ma-not-A, values: 'Co, C, TC, C2, ~BN, ~X, ~A', kind: paper, checked: true, source: 'ground model L; property-B-3.md 4.1; Dow, Generalized side-conditions and Moore-Mrowka, Corollary 6.4, with the repairs of property-B-check-5.md sections 2-3 and property-B-check-8.md sections 2, 4, 5, corrected and confirmed in property-B-check-11.md sections 1-3; relative to the Souslin-free iteration for MA of Koszmider quoted there (not read)'}
+- {id: dow-sigma-centred-tree-not-A, values: 'C, TC, C2, ~Co, ~O, ~BN, ~X, ~A', kind: paper, checked: true, source: 'ground model L; property-B-3.md 4.2, relative to 5.5, 6.2, 6.3 and 7.1 of the same paper, with the repairs of property-B-check-5.md sections 2-3 and property-B-check-8.md sections 2, 4, 5, corrected and confirmed in property-B-check-11.md sections 1-3'}
+- {id: dow-specialised-not-A, values: 'C, TC, C2, ~Co, O, ~BN, ~X, ~A', kind: paper, checked: true, source: 'ground model L; property-B-4.md D.3-D.6, relative to 5.5, 6.2, 6.3 and 7.1 of the same paper, with the repairs of property-B-check-5.md sections 2-3 and property-B-check-8.md sections 2, 4, 5, corrected and confirmed in property-B-check-11.md sections 1-3'}
+- {id: dow-efimov, values: '~BN, ~C, ~D, Hu, R, M, ~X, ~O, ~A, ~B, ~K', kind: paper, checked: true, source: 'property-B-5.md 5.1-5.2, relative to Dow, An Efimov space with character less than s, Theorem 31; property-B-check-7.md (repair of 3.1, Case 2)'}
+- {id: dow-efimov-power, values: '~BN, ~C, ~D, Hu, R, M, X, ~O, ~A, ~B, ~K', kind: paper, checked: true, source: 'property-B-5.md 1.1, 5.1-5.2 (the row of 7b, not the library model 7b), relative to Dow, An Efimov space with character less than s, Theorem 31; property-B-check-7.md (repair of 3.1, Case 2)'}
+- {id: efimov-1-plain-T, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~Co, ~O, ~Pa, ~A, ~B, ~K', kind: paper, checked: true, source: 'property-B-6.md 1.2 and, independently, property-B-check-7.md section 9; property-B-check-8.md section 6; relative to property-B-5.md'}
+- {id: efimov-1-Q-T, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, ~E, ~Z, ~Co, ~O, ~Pa, ~A, ~B, ~K', kind: paper, checked: true, source: 'property-B-6.md 2.5, relative to property-B-5.md, and to Dow, An Efimov space with character less than s; property-B-check-11.md sections 4-6'}
+- {id: efimov-5-Q-T, values: '~BN, ~X, D, ~C, Hu, Me, R, M, ~E, ~Z, ~Co, ~O, ~Pa, ~A, ~B, ~K', kind: paper, checked: true, source: 'property-B-6.md 2.5, relative to property-B-5.md, and to Dow, An Efimov space with character less than s; property-B-check-11.md sections 4-6'}
+- {id: efimov-8-Q-T, values: '~BN, ~X, D, ~C, ~Hu, Me, R, ~M, ~E, ~Z, ~Co, ~O, ~Pa, ~A, ~B, ~K', kind: paper, checked: true, source: 'property-B-6.md 3.3, relative to property-B-5.md, and to Dow, An Efimov space with character less than s; property-B-check-11.md sections 4-6'}
+- {id: promises-12-power-T, values: '~BN, X, D, ~C, ~Hu, ~Me, ~R, ~M, E, ~Z, ~Co, ~O, ~Pa, ~A, ~B', kind: paper, checked: true, source: 'property-B-7.md 3.4, with the repairs of property-B-check-12.md sections 3, 4 and 6'}
+- {id: promises-12-plain-T, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, ~M, E, ~Z, ~Co, ~O, ~Pa, ~A, ~B', kind: paper, checked: true, source: 'property-B-7.md 3.4, with the repairs of property-B-check-12.md sections 3, 4 and 6'}
+- {id: narrow-7-Q-T, values: '~BN, ~X, D, ~C, ~Hu, Me, R, M, ~E, ~Z, ~Co, ~O, ~Pa, ~A, ~B, ~K', kind: paper, checked: true, source: 'property-B-8.md 3.4, relative to property-B-5.md; property-B-check-14.md section 3'}
+- {id: random-over-laver-power, values: '~BN, X, D, ~C, Hu, Me, ~R, M, E, Z, ~Co, ~O, ~Pa, LS, ~A, ~B', kind: paper, checked: true, source: 'property-B-8.md 2.1, relative to Judah, Shelah, Woodin, Ann. Pure Appl. Logic 50 (1990), Theorem 3.9, read in property-B-check-14.md section 2'}
+- {id: random-over-laver, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, E, Z, ~Co, ~O, ~Pa, LS, ~A, ~B', kind: paper, checked: true, source: 'property-B-8.md 2.1, relative to Judah, Shelah, Woodin, Ann. Pure Appl. Logic 50 (1990), Theorem 3.9, read in property-B-check-14.md section 2'}
+- {id: random-over-hirschorn-power, values: '~BN, X, D, ~C, ~Hu, ~Me, ~R, M, E, ~Z, ~Co, O, Pa, LS, ~A, ~B', kind: paper, checked: true, source: 'property-B-8.md 2.2, relative to Hirschorn, Israel J. Math. 157 (2007), statement read, proof not; property-B-check-14.md section 2'}
+- {id: qset-specialised-8-S-Q, values: '~BN, ~X, D, ~C, ~Hu, Me, R, ~M, ~E, ~Z, ~Co, O, ~Pa, ~A, ~B, ~K', kind: paper, checked: true, source: 'property-B-9.md 1.7, relative to property-B-5.md 4.2, 5.1; property-B-check-17.md, section 1, R1-R4'}
+- {id: narrow-specialised-7-S-Q, values: '~BN, ~X, D, ~C, ~Hu, Me, R, M, ~E, ~Z, ~Co, O, ~Pa, ~A, ~B, ~K', kind: paper, checked: true, source: 'property-B-9.md 1.7, relative to property-B-5.md 4.2, 5.1; property-B-check-17.md, section 1, R1-R4'}
+- {id: random-over-laver-noTree-power, values: '~BN, X, D, ~C, Hu, Me, ~R, M, E, Z, ~Co, O, ~Pa, LS, ~A, ~B', kind: paper, checked: true, source: 'property-B-9.md 4.6, relative to Hirschorn, arXiv 0806.4220, Lemmas 67-70 (statements read), and to Judah, Shelah, Woodin, Theorem 3.9; property-B-check-17.md, section 2'}
+- {id: random-over-laver-noTree, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, E, Z, ~Co, O, ~Pa, LS, ~A, ~B', kind: paper, checked: true, source: 'property-B-9.md 4.6, relative to Hirschorn, arXiv 0806.4220, Lemmas 67-70 (statements read), and to Judah, Shelah, Woodin, Theorem 3.9; property-B-check-17.md, section 2'}
+- {id: random-over-promises-power-T, values: '~BN, X, D, ~C, ~Hu, ~Me, ~R, M, E, ~Z, ~Co, ~O, ~Pa, LS, ~A, ~B', kind: paper, checked: true, source: 'property-B-9.md 5.4; property-B-check-17.md, section 3, R6'}
+- {id: random-over-promises-T, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, E, ~Z, ~Co, ~O, ~Pa, LS, ~A, ~B', kind: paper, checked: true, source: 'property-B-9.md 5.4; property-B-check-17.md, section 3, R6'}
+- {id: random-over-promises-noTree-power, values: '~BN, X, D, ~C, ~Hu, ~Me, ~R, M, E, ~Z, ~Co, O, ~Pa, LS, ~A, ~B', kind: paper, checked: true, source: 'property-B-9.md 5.5, relative to Hirschorn, arXiv 0806.4220, Lemmas 67-70 (statements read); property-B-check-17.md, section 3'}
+- {id: omega1-random-over-promises-noTree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, ~M, E, ~Z, ~Co, O, ~Pa, C2, DP, ~FG, ~A, ~N', kind: paper, checked: true, source: 'fan-no-tree.md 4.3, relative to property-B-9.md 4.4, 5.2, 5.3 and to Hirschorn, arXiv 0806.4220, Lemmas 67-70 (statements read); property-B-check-18.md, section 1'}
+- {id: cc-5-S-Q, values: '~BN, ~X, D, ~C, Hu, Me, R, M, ~E, ~Z, ~Co, O, ~Pa, ~A, ~B, ~K', kind: paper, checked: true, source: 'property-B-10.md 1.4, relative to property-B-9.md 1.4 and property-B-5.md 4.2, 5.1'}
+- {id: cc-1-S-Q, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, ~E, ~Z, ~Co, O, ~Pa, ~A, ~B, ~K', kind: paper, checked: true, source: 'property-B-10.md 1.4, relative to property-B-9.md 1.4 and property-B-5.md 4.2, 5.1'}
+- {id: cc-coherent-5-S, values: '~BN, ~X, D, ~C, Hu, Me, R, M, E, ~Z, ~Co, O, ~Pa, ~A, ~B, ~K', kind: paper, checked: true, source: 'property-B-10.md 1.5, relative to property-B-9.md 1.4 and property-B-5.md 4.2, 5.1'}
+- {id: cc-coherent-1-S, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~Co, O, ~Pa, ~A, ~B, ~K', kind: paper, checked: true, source: 'property-B-10.md 1.5, relative to property-B-9.md 1.4 and property-B-5.md 4.2, 5.1'}
+- {id: universal-tree-5-S-power, values: '~BN, X, D, ~C, Hu, Me, R, M, E, ~Z, ~Co, O, ~Pa, ~A, ~B, ~K', kind: paper, checked: true, source: 'property-B-10.md 2.5, relative to property-B-9.md 1.4 and property-B-5.md 4.2, 5.1'}
+- {id: universal-tree-7-S-power, values: '~BN, X, D, ~C, ~Hu, Me, R, M, E, ~Z, ~Co, O, ~Pa, ~A, ~B, ~K', kind: paper, checked: true, source: 'property-B-10.md 2.5, relative to property-B-9.md 1.4 and property-B-5.md 4.2, 5.1'}
+- {id: universal-tree-8-S-power, values: '~BN, X, D, ~C, ~Hu, Me, R, ~M, E, ~Z, ~Co, O, ~Pa, ~A, ~B, ~K', kind: paper, checked: true, source: 'property-B-10.md 2.5, relative to property-B-9.md 1.4 and property-B-5.md 4.2, 5.1'}
+- {id: universal-tree-1-S-power, values: '~BN, X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~Co, O, ~Pa, ~A, ~B, ~K', kind: paper, checked: true, source: 'property-B-10.md 2.5, relative to property-B-9.md 1.4 and property-B-5.md 4.2, 5.1'}
+- {id: omega1-random-over-promises-noTree-power, values: '~BN, X, D, ~C, ~Hu, ~Me, ~R, ~M, E, ~Z, ~Co, O, ~Pa, C2, DP, ~FG, ~A, ~N', kind: paper, checked: true, source: 'property-B-check-18.md 3.6, relative to pic and to property-B-9.md 4.4, 5.2, 5.3; property-B-check-21.md, repairs T1, T2'}
+- {id: omega1-random-over-sacks-noTree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, ~M, E, ~Z, ~Co, O, Pa, C2, DP, ~FG, ~A, ~N', kind: paper, checked: true, source: 'property-B-check-18.md 4.2, relative to pic and to property-B-9.md 4.4; property-B-check-21.md, repairs T1, T2, T4'}
+- {id: omega1-random-over-sacks-noTree-power, values: '~BN, X, D, ~C, ~Hu, ~Me, ~R, ~M, E, ~Z, ~Co, O, Pa, C2, DP, ~FG, ~A, ~N', kind: paper, checked: true, source: 'property-B-check-18.md 4.2, relative to pic and to property-B-9.md 4.4; property-B-check-21.md, repairs T1, T2, T4'}
+- {id: omega1-random-over-miller-noTree, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, ~M, E, ~Z, ~Co, O, ~Pa, C2, DP, ~FG, ~A, ~N', kind: paper, checked: true, source: 'property-B-check-18.md 5.3, relative to pic and to property-B-9.md 4.4; property-B-check-21.md, repairs T1-T3'}
+- {id: omega1-random-over-miller-noTree-power, values: '~BN, X, D, ~C, ~Hu, Me, ~R, ~M, E, ~Z, ~Co, O, ~Pa, C2, DP, ~FG, ~A, ~N', kind: paper, checked: true, source: 'property-B-check-18.md 5.3, relative to pic and to property-B-9.md 4.4; property-B-check-21.md, repairs T1-T3'}
+- {id: measured-supports-11P-Q-T, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, ~Co, ~O, Pa, ~A, ~B', kind: paper, checked: true, source: 'property-B-12.md sections 20-22 and 26, with the repairs of property-B-check-26.md, property-B-check-30.md and property-B-check-31.md'}
+- {id: measured-supports-11-Q-T, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, ~Co, ~O, ~Pa, C2, ~SA, ~A, ~B', kind: paper, checked: false, source: 'property-B-12.md sections 27.3, 28.2, 28.3, 32, 36.3 and 37.1-37.4, with the repairs of property-B-check-26.md, -30.md, -31.md, -33.md and -36.md (Lemma U and the choice of K(s) in -36.md have one reader)'}

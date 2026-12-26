@@ -36,18 +36,30 @@ namespace Avoid
 variable (M : CTM.{u}) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
 
-/-- A stage whose iterand avoids an ideal keeps an eventually splitting sequence. -/
-private theorem avoid_step {A β : ZFSet.{u}} (hA : A ∈ M.carrier) (hβ : β ∈ aleph2In M.carrier)
+/-- A stage keeps an eventually splitting sequence if each name for an infinite set of natural
+numbers in its iterand has countably many test sets in the previous model. Here `Neg` and `Pos`
+relate a number to the conditions that exclude it and that include it. -/
+theorem step_of_test_sets {A β : ZFSet.{u}} (hA : A ∈ M.carrier) (hβ : β ∈ aleph2In M.carrier)
     (hα : insert β β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
     (hgood : FSStageGood M.carrier β (fsIterLe M.carrier book β) (apply book β))
     {G : Set ZFSet.{u}} (hG : IsGeneric (fsIterPoset M.carrier book hb hbf _ hα) G)
     (hK : IsGeneric (FSBook.before M hb hbf hβ) (FSCond.res M.carrier G β))
-    {X S e : ZFSet.{u}} (hX : X ∈ (M.extend _ hK).carrier) (hS : S ∈ (M.extend _ hK).carrier)
-    (he : e ∈ (M.extend _ hK).carrier)
-    (hcopy : IsCopy (small (M.extend _ hK).carrier X S) (fsEvalRel M.carrier (apply book β)
-      (genericSet (FSBook.before M hb hbf hβ) (FSCond.res M.carrier G β))) (aleph1In M.carrier) e)
+    {R : ZFSet.{u}} (hR : R = fsEvalRel M.carrier (apply book β)
+      (genericSet (FSBook.before M hb hbf hβ) (FSCond.res M.carrier G β)))
+    (hrefl : ∀ ξ ∈ aleph1In M.carrier, ZFSet.pair ξ ξ ∈ R)
+    (hzero : ∀ ξ ∈ aleph1In M.carrier, ZFSet.pair ξ ∅ ∈ R)
+    (htests : ∀ Neg ∈ (M.extend _ hK).carrier, ∀ Pos : ZFSet.{u},
+      (∀ j ξ η, ZFSet.pair j ξ ∈ Neg → ZFSet.pair η ξ ∈ R → ZFSet.pair j η ∈ Neg) →
+      (∀ j ξ η, ZFSet.pair j ξ ∈ Pos → ZFSet.pair η ξ ∈ R → ZFSet.pair j η ∈ Pos) →
+      (∀ j ξ, ZFSet.pair j ξ ∈ Neg → ZFSet.pair j ξ ∉ Pos) →
+      ∀ ξ₀, (∀ ξ, ZFSet.pair ξ ξ₀ ∈ R → ∀ m ∈ ZFSet.omega.{u},
+        ∃ η, ZFSet.pair η ξ ∈ R ∧ ∃ j ∈ ZFSet.omega.{u}, m ∈ j ∧ ZFSet.pair j η ∈ Pos) →
+      ∃ V ∈ (M.extend _ hK).carrier, ∃ W ∈ (M.extend _ hK).carrier, ∀ a : ZFSet.{u},
+        Hechler.Meets V FS a → Hechler.Meets W FS a → ∀ ξ, ZFSet.pair ξ ξ₀ ∈ R →
+          ∀ m ∈ ZFSet.omega.{u}, ∃ j ∈ a, m ∈ j ∧ ZFSet.pair j ξ ∉ Neg)
     (h : EventuallySplits (M.extend _ hK).carrier A (aleph1In M.carrier)) :
     EventuallySplits (M.extend _ hG).carrier A (aleph1In M.carrier) := by
+  subst hR
   intro x hx ho
   obtain ⟨Γ, hΓ, hΓx, -⟩ := exists_code M hb hbf hα hG hx
   let P := fsIterPoset M.carrier book hb hbf (insert β β) hα
@@ -168,7 +180,7 @@ private theorem avoid_step {A β : ZFSet.{u}} (hA : A ∈ M.carrier) (hβ : β �
     obtain rfl := isRestrict_iff.mp hvr
     obtain ⟨η, hη, hηξ⟩ := FSCond.last_rel (hβ := hβ) hK hgood hrp hv hpξ
     exact ⟨η, hηξ, j, hj, hmj, hPosm.mpr ⟨hj, r, hr, hv, hη, q, hjq, hrq⟩⟩
-  obtain ⟨V, hV, W, hW, htest⟩ := exists_test_sets hcopy hX hS (hsub hO) he hNeg (Pos := Pos)
+  obtain ⟨V, hV, W, hW, htest⟩ := htests Neg hNeg Pos
     (fun j ξ η hξ hηξ ↦ by
       obtain ⟨hj, p, hp, hpK, hpξ, hq⟩ := hNegm.mp hξ
       obtain ⟨w, hw, hwK, hwη, hwp, -⟩ := hext hp hp hpK hpK hpξ hpξ hηξ hηξ
@@ -181,9 +193,9 @@ private theorem avoid_step {A β : ZFSet.{u}} (hA : A ∈ M.carrier) (hβ : β �
     (fun j ξ hξ hξ' ↦ by
       obtain ⟨hj, p, hp, hpK, hpξ, hq⟩ := hNegm.mp hξ
       obtain ⟨-, p', hp', hpK', hpξ', q, hjq, hpq⟩ := hPosm.mp hξ'
-      have hr := hcopy.refl (hval hp hpξ)
+      have hr := hrefl _ (hval hp hpξ)
       obtain ⟨w, hw, -, -, hwp, hwp'⟩ := hext hp hp' hpK hpK' hpξ hpξ' hr hr
-      exact hq q hjq ⟨w, hw, hwp, P.le_trans hwp' hpq⟩) hRO hex
+      exact hq q hjq ⟨w, hw, hwp, P.le_trans hwp' hpq⟩) ξ₀ hex
   have h' : EventuallySplits N A (aleph1In N) := h1.symm ▸ h
   obtain ⟨ξ₁, hξ₁, hc₁⟩ := h'.sections (hsub hA) FS_mem isCountableIn_finSeqs_omega hV
   obtain ⟨ξ₂, hξ₂, hc₂⟩ := h'.sections (hsub hA) FS_mem isCountableIn_finSeqs_omega hW
@@ -201,7 +213,7 @@ private theorem avoid_step {A β : ZFSet.{u}} (hA : A ∈ M.carrier) (hβ : β �
     rcases hξ₀' with hd | ⟨-, rfl⟩
     · obtain ⟨ζ', hζw, hrel⟩ := FSCond.last_rel (hβ := hβ) hK hgood (P.le_trans hwp hpp₀) hwK hd
       rwa [(hfn hw).2 _ _ _ hζ hζw]
-    · exact hcopy.le_zero hζ1
+    · exact hzero _ hζ1
   obtain ⟨j, hjB, hmj, hjn⟩ := htest (B ∩ ZFSet.omega)
     (fun i hi ho ↦ ((hc₁ η hη (hs₁ hη hξη) i hi ho).side hBs).mono fun j hj h ↦
       ⟨ZFSet.mem_inter.mpr ⟨h.1, hj⟩, h.2⟩)
@@ -241,7 +253,11 @@ theorem eventuallySplits_mixed {A : ZFSet.{u}} (hA : A ∈ M.carrier)
     · exact eventuallySplits_of_countableTraces M (B := ⟨book, hb, hbf⟩) hA hβ (hbook β hβ).1 hK hL
         ht (ih β hβα hβ' _ hL)
     · exact step M hb hbf hA hβ hδ (hbook β hβ).1 hK hL he hc (ih β hβα hβ' _ hL)
-    · exact avoid_step M hb hbf hA hβ hδ (hbook β hβ).1 hK hL hX hS he hc (ih β hβα hβ' _ hL)
+    · exact step_of_test_sets M hb hbf hA hβ hδ (hbook β hβ).1 hK hL rfl (fun _ ↦ hc.refl)
+        (fun _ ↦ hc.le_zero) (fun _ hn _ hnm hpm hnp _ hex ↦ exists_test_sets hc hX hS
+          (subset_genericExtension _ hL.one_mem aleph1In_mem) he hn hnm hpm hnp ZFSet.sep_subset
+            hex)
+        (ih β hβα hβ' _ hL)
 
 end Avoid
 

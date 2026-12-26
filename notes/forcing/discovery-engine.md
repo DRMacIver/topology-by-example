@@ -5,7 +5,7 @@ Recorded 9 December 2026. This note documents the **Forcing × Open-Problems Dis
 set-theoretic axioms and joint forcing models under `lean/TopologyByExample/Axioms/Independence/`,
 and the open-problem certificates discovered and verified in Lean 4 during its inaugural run.
 
-**Update on 22 December.** The matrix now covers 27 models and 30 hypotheses.
+**Update on 22 December.** The matrix now covers 28 models and 30 hypotheses.
 Models 9a to 9e add ℵ₂ random reals to other library models. They are described in
 [Which combinations of the thirteen properties occur?](universe-combinations.md#adding-many-random-reals)
 Models A and B are the finite-support random iteration and the countable-support
@@ -210,7 +210,7 @@ shifts from faithfulness bridges to new forcing models and deep topological impl
   1. Balogh's theorem ($\mathsf{PFA} \to$ every compact Hausdorff countably tight space is
      sequential), which immediately splits `TBE-OP-1340`–`1343`, `TBE-OP-4832`, and `TBE-OP-4870`
      (relative to a supercompact cardinal) against `ConnectedFedorchukCompactum` under $\diamondsuit$.
-  2. Full $\mathsf{OCA}$ (beyond $\mathsf{OCA}(\aleph_1)$) in Model 8 or via $\mathsf{PFA} \to \mathsf{OCA}$.
+  2. Full $\mathsf{OCA}$ (beyond $\mathsf{OCA}(\aleph_1)$): done, in Model 8a from ZFC and via $\mathsf{PFA} \to \mathsf{OCA}$.
 
 ---
 

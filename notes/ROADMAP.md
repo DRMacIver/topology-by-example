@@ -4,6 +4,18 @@ Maintained 21 December 2026. Read this after [`AGENTS.md`](../AGENTS.md). For mo
 strategy and future volume prospectuses, see
 [the monograph series roadmap](monograph-series-roadmap.md).
 
+## Forcing by Example prototype
+
+[Draft #1734](https://github.com/DRMacIver/topology-by-example/pull/1734)
+contains the Boolean bridge, Cichoń’s maximum, the 93 verified profiles
+from #1725 and a separate test of #1727. The [arguments adapted from
+Vinicius de Oliveira Rodrigues](forcing/boolean/rodrigues.md) include a
+shared proof for the random and Mathias iterations, a test for membership
+in an earlier extension, a two-step density bound and a symmetry criterion.
+The [plan](forcing/boolean/README.md#resume-here) covers the remaining
+finite-support density induction, the staged clients and promotion from
+`Wip`. The eight deferred profiles remain a separate test.
+
 ## Current verified state
 
 The project has evolved from its initial counterexample catalogue into a Lean 4-verified library,
@@ -66,6 +78,28 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
    - ***Covers and Domains*** (`covers-and-domains`, `v0.1.0`): 20 properties, **3,336** candidates, all with unconditional examples ([notes](covers-and-domains/research.md)).
    - ***Sequences and Compact Covers*** (`sequences-and-k-covers`, `v0.2.0`): 20 properties, **20,736** candidates, all with unconditional examples. A second projection, with cardinality at most $\mathfrak c$ in place of strong zero-dimensionality, has between 20,464 and 20,592 combinations, exactly 20,464 if $2^{\aleph_1}>\mathfrak c$ and at least 20,512 if $2^{\aleph_1}=\mathfrak c$ ([notes](sequences-and-k-covers/research.md)). A third projection (`sign-separation-and-cardinality`) is settled for all **15,744** candidates, with **15,648** ZFC examples and **96** that occur exactly when $2^{\aleph_1}=\mathfrak c$.
    - ***Compactness and Selection Games*** (`compactness-selection-games`, `ambient: [t0]`, no monograph yet): a draft study of 25 properties with **4,311** ZFC witnesses and **1,457** conditional ones among **8,272** candidates. The strategically $k$-Menger $k_1$-spaces failing $k$-Rothberger are classified for these properties. It is `in_progress` until it has a monograph draft, so neither the published site nor the bounds snapshots include it. See the [working note](compactness-selection-games-study/README.md) for the projections and the ranked obligations.
+
+### Properties of universes
+
+[Combinations of 27 topological statements](forcing/universe-properties.md#combinations-of-all-the-properties)
+which are independent of ZFC. All 101 assignments to the thirteen exact properties have
+[models in Lean](forcing/universe-combinations.md). For the other
+fourteen, 746 of the 1414 pairs of an assignment and a property are settled in Lean, and 963 with the
+paper proofs which a second reader has confirmed. `uv run tools/universe_rows.py` counts the combinations
+and ranks the questions left. The [signed implication audit](forcing/universe-implications.md) gives
+84 implications and 1216 refutations from the Lean results, leaving 104 gaps up to contraposition.
+Of these, 47 remain even with the drafts. The [triple audit](forcing/universe-implications.md#which-triples-are-missing)
+leaves 939 unwitnessed, allowed triples with every pair witnessed, including drafts.
+The [joint constructions](forcing/universe-principles/signed-triples.md) now have Lean
+witnesses, including the coherent tree model with $L,V,F$ and the NSV tower model with $C,V,¬J$.
+The [three covered-node iterations](../lean/TopologyByExample/Forcing/PnRows/Rows.lean)
+give $¬L,¬Hp,O$ with $C$ or with either value of $D$ under $¬C$.
+[Finite selections from a small nonmeagre set](forcing/universe-principles/clopen-cones.md)
+give $Hp ∧ ¬M ⇒ E$. Of 55,216 allowed assignments, 11,528 require splitting number above $\aleph_2$.
+[The unfinished Lean models](forcing/universe-unfinished.md)
+lists the next steps. The
+nearest are the joint poset for free sequences (`Wip/JointFar3`, giving A, B and J in further
+assignments) and `Solvable` for the eight models (`Wip/EightModels`).
 
 ### Artinian spaces
 

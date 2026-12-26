@@ -618,7 +618,12 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   alongside the six foundational studies `S1`–`S6`.
 - **`Forcing/` and `Axioms/`** The countable
   transitive model (CTM) forcing and combinatorial set-theory library backing the companion
-  monograph *Set Theory by Example* (`v0.5.0`). Constructs 15 flagship models of ZFC (including
+  monograph *Set Theory by Example* (`v0.5.0`). See the
+  [forcing architecture guide](TopologyByExample/Forcing/README.md) for the promoted
+  `Forcing/Boolean/`, `Forcing/Cichon/`, `Forcing/UniverseSpectrum/`, `Forcing/Tools/`, and
+  `Forcing/FormulaMeta/` hierarchies, including the 99/101 universe-profile snapshot and
+  19 signed joint witnesses wired in `Forcing/UniverseSpectrum/Rows/Snapshot99.lean` and
+  `Forcing/UniverseSpectrum/Signed/Packed.lean`. Constructs 15 flagship models of ZFC (including
   Gödel's $L \models \diamondsuit_{\mathrm{stat}}$, the Souslin-preserving $\sigma$-centred NSV
   model, the Laver model, and Baumgartner's full $\mathsf{PFA}$ model from a supercompact
   cardinal), proves syntactic ZFC independence for 19 core axioms, and certifies the
@@ -2356,6 +2361,34 @@ to integer sequences and to ordinal-length Rothberger games are in
 models, this gives every possible pattern of 𝔟 and 𝔡 at ℵ₁, both with 2^ℵ₁ = 𝔠
 and with 2^ℵ₁ > 𝔠.
 
+## Boolean presentations of forcing
+
+The modules in [Forcing/Boolean](TopologyByExample/Forcing/Boolean/) compare a forcing
+preorder with the positive part of its Boolean completion. `RegularOpen`, `Values` and
+`Internal` distinguish the external algebra from the regular opens coded in the ground.
+`Canonical`, `Dense` and `Extension` transport generic filters and identify the extensions.
+`Projection`, `Mixing`, `ChainCondition` and `Cardinals` give the algebraic and size lemmas.
+`Builds`, `Recipe`, `History` and `Replay` record the steps of finite constructions.
+The [Forcing by Example notes](../notes/forcing/boolean/README.md) distinguish these
+library modules from the experimental clients under `Wip/`.
+
+## Choosing witnesses and locating them in an iteration
+
+[`Iteration/Maximum`](TopologyByExample/Forcing/Iteration/Maximum.lean) proves the
+maximum principle for first-order properties in the library's language. If each
+generic extension through a condition has a witness, one name supplies all of them.
+This is used to bound the density of two-step iterations in the Boolean prototype.
+
+Following Vinicius de Oliveira Rodrigues, *Teoria dos Conjuntos*, Theorem 16.4.10,
+[`Iteration/Capture`](TopologyByExample/Forcing/Iteration/Capture.lean) reads a subset
+of any old set using [a ground relation](TopologyByExample/Forcing/Boolean/Trace.lean).
+Bound one function in the final extension to find an earlier stage containing that subset.
+[`Iteration/CaptureFamilies`](TopologyByExample/Forcing/Iteration/CaptureFamilies.lean)
+applies this to a relation coding a whole family, as used by the finite-support random
+iteration and the countable-support Mathias iteration.
+[`Boolean/DenseUnion`](TopologyByExample/Forcing/Boolean/DenseUnion.lean) handles increasing
+ranges of complete embeddings with dense union and a ground code for membership in each range.
+
 ## Iterations with a large power of ℵ₁
 
 `Forcing/LargePower` starts from a model of CH with 2^ℵ₁ > ℵ₂ and a Souslin tree.
@@ -2373,9 +2406,13 @@ Q-set), `Universe/Rows` (which makes 2^ℵ₁ = 𝔠), `Universe/Partition` (clo
 Cantor space, CH and 𝔡), `Universe/Borel` (Borel's conjecture, 𝔟 and cov(ℳ)) and
 `Universe/Splitting` (𝔰 ≤ non(ℳ)).
 
-`Forcing/Universe/OpenCells` proves constraints on the eight assignments
-whose [forcing constructions](../notes/forcing/eight-models/README.md)
-are still to be formalised. If
+`Forcing/Capture` proves the [eight assignments](../notes/forcing/eight-models/lean.md) with an
+uncountable strong measure zero set and cov(ℳ) = ℵ₁ < 𝔟 which the older models do not give. They
+need an iteration in which a guide at each coordinate limits the choice of conditions. The opening
+comment of `Forcing/Capture` explains how to use it for other models. The theorems are in
+`Forcing/Capture/Models`.
+
+`Forcing/Universe/OpenCells` proves constraints on these eight assignments. If
 cov(ℳ) < 𝔟, a strong measure zero set with fewer than 𝔟 points has no fat subset, up to a countable
 closed cover (`IsStrongMeasureZero.isSigmaScattered`). Such a set satisfies a joint condition with
 every set of fewer than 𝔟 reals (`measure_limsup_strongMeasureZero_eq_zero`). There is no uncountable
@@ -2530,6 +2567,37 @@ sequence of small sets is kept at each step (`oneStep_miller` and `exists_oneSte
 `extendsAt_all` gives the iteration theorem for such relations, and `Relative.extendsAt_all` the
 version for tests from an intermediate stage, which `MeasuredModel` uses. The result is
 𝔰 = 𝔟 = non(ℳ) = ℵ₁ < 𝔡 (`realised_qSet_coding`).
+
+## Fourteen further properties of a universe
+
+`OpenProblems/Resolved/UniverseProperties` proves which set-theoretic principles decide fourteen
+topological statements without an exact translation into cardinal invariants. The statements are
+listed with their letters in [universe-properties](../notes/forcing/universe-properties.md), the
+theorems in [universe-theorems.yaml](../notes/forcing/universe-theorems.yaml). Each principle has a
+form for models of ZFC, expressed by a closed sentence, and the models are in `Forcing/`:
+
+* perfect normality of compacta and L-spaces (L, N, K): `OstaszewskiFull`, `OstaszewskiModels`,
+  `OstaszewskiTrees`, `GradedFull`, `HitSystems`, `SplittingCompacta`, `RandomSplitting`,
+  `SubOstaszewski`, `CompactLSpaces`, `GenericLSpace`, `LindelofCones`, `CoveredNodes`,
+  `CountableTightness`, `PointFamilies`, `FreePoints`, `FilterLaver`;
+* tightness and sequential compactness (A, B, J): `FarRelationRows`, `JointFar`, `CompactPoints`,
+  `SequentialModels`, `SymmetricSystems`, `TightnessKept`, `TightnessModels`, `UnseparatedSteps`,
+  `OneSidedCoding`, `EfimovTree`, `EfimovSpace`, `ProperTreeAxiom`;
+* cardinality of separable compacta and compactness (T, V, I): `HereditaryRows`, `ColumnModels`,
+  `ConvergenceModels`, `CompactnessFails`, `LongMixedTower`, `IndependentSplitting`,
+  `ConvergentCompacta`, `GoodnessModels`;
+* normality (Hp, F): `CoherentNormality`, `LadderRows`, `UniformisingRows`, `Unpredictable`,
+  `TreeNormality`, `DiamondModels`;
+* products and convergence (Mp, Al): `MillerModels`, `AlphaModels`, `UltrafilterTower`,
+  `FanGuessing`, `SilverModels`;
+* automorphisms of the subsets of `ω` modulo finite sets (Tr): `TrivialAutomorphisms`,
+  `TrivialGluing`, `TrivialMiller`, `TrivialInPowerRows`, `SplittingTrees`, `BranchingTower`,
+  `TowerAutomorphisms`, `FilledTowers`, `OCAZFC`, `OpenColouringRow`.
+
+`JointProfiles` proves several of these principles in one model with a given assignment to the
+thirteen exact properties. `InternalForms` and `GoodnessModels/Bounded` contain the tools for the
+closed sentences. Unfinished models are in `Wip/`; see
+[what is missing](../notes/forcing/universe-unfinished.md).
 
 ## Fusion in countable support iterations
 

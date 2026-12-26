@@ -15,8 +15,8 @@ A term is definable over a transitive model when its value lies in the model and
 definable. Substituting definable terms into definable predicates gives definable predicates,
 and the tactic `zfdef` uses this to derive definability from the shape of a formula.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -190,6 +190,62 @@ end DefinablePred
 theorem definable_le (Q : ForcingPoset V) : Definable2 V Q.Le :=
   ((Q.delta0_le 1 0).toDefinable.reindex (fun | 0 => 1 | _ => 0)).of_iff fun _ _ ↦ Iff.rfl
 
+namespace DefTerm
+
+open TransitiveModel
+
+/-- An internal set with a definable membership test is a definable term. -/
+theorem of_mem (hm : ∀ ρ, (∀ i, ρ i ∈ V) → t ρ ∈ V)
+    (hd : DefinablePred V fun ρ ↦ ρ 0 ∈ t fun i ↦ ρ (i + 1)) : DefTerm V t := by
+  have he : DefinablePred V fun ρ ↦
+      ∀ x ∈ V, x ∈ ρ 0 ↔ x ∈ t (fun i ↦ ρ (i + 1)) :=
+    DefinablePred.all' ((DefinablePred.mem' (.var 0) (.var 1)).iff
+      (hd.reindex (fun | 0 => 0 | i + 1 => i + 2)))
+  refine ⟨hm, he.of_iff fun ρ hρ ↦ ⟨fun h ↦ ?_, fun e _ _ ↦ e ▸ Iff.rfl⟩⟩
+  exact ZFSet.ext fun x ↦ ⟨fun hx ↦ (h x (trans (hρ 0) hx)).mp hx,
+    fun hx ↦ (h x (trans (hm _ fun i ↦ hρ (i + 1)) hx)).mpr hx⟩
+
+/-- Set union of an internal family. -/
+theorem sUnion (ht : DefTerm V t) : DefTerm V (fun ρ ↦ ZFSet.sUnion (t ρ)) := by
+  refine of_mem (fun ρ hρ ↦ sUnion_mem (ht.mem ρ hρ)) ?_
+  have h : DefinablePred V fun ρ ↦ ∃ y ∈ t (fun i ↦ ρ (i + 1)), ρ 0 ∈ y :=
+    .bex' ht.shift (.mem' (.var 1) (.var 0))
+  exact h.of_iff fun _ _ ↦ ZFSet.mem_sUnion.symm
+
+/-- Range of a relation, without a functionality assumption. -/
+theorem ran (ht : DefTerm V t) : DefTerm V (fun ρ ↦ Forcing.ran (t ρ)) := by
+  refine of_mem (fun ρ hρ ↦ ran_mem (ht.mem ρ hρ)) ?_
+  have h : DefinablePred V fun ρ ↦ ∃ x ∈ Forcing.dom (t fun i ↦ ρ (i + 1)),
+      ZFSet.pair x (ρ 0) ∈ t (fun i ↦ ρ (i + 1)) :=
+    .bex' ht.shift.dom (.mem' (.pair (.var 0) (.var 1)) ht.shift.shift)
+  exact h.of_iff fun _ _ ↦ ⟨fun ⟨x, _, hx⟩ ↦ mem_ran.mpr ⟨x, hx⟩, fun hy ↦
+    let ⟨x, hx⟩ := mem_ran.mp hy
+    ⟨x, mem_dom.mpr ⟨_, hx⟩, hx⟩⟩
+
+/-- Insert a term into a definable set. -/
+theorem insert (ht : DefTerm V t) (hs : DefTerm V s) :
+    DefTerm V (fun ρ ↦ Insert.insert (t ρ) (s ρ)) := by
+  refine of_mem (fun ρ hρ ↦ insert_mem (ht.mem ρ hρ) (hs.mem ρ hρ)) ?_
+  exact ((DefinablePred.eq' (.var 0) ht.shift).or
+    (.mem' (.var 0) hs.shift)).of_iff fun _ _ ↦ ZFSet.mem_insert_iff.symm
+
+open ZFFormula in
+/-- Separation with the other variables of the environment held fixed. -/
+theorem sep {P : ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} (ht : DefTerm V t)
+    (hp : DefinablePred V fun ρ ↦ P (ρ 0) (fun i ↦ ρ (i + 1))) :
+    DefTerm V fun ρ ↦ ZFSet.sep (fun x ↦ P x ρ) (t ρ) := by
+  refine of_mem (fun ρ hρ ↦ ?_) (((DefinablePred.mem' (.var 0) ht.shift).and hp).of_iff
+    fun _ _ ↦ by rw [ZFSet.mem_sep])
+  obtain ⟨φ, σ, hσ, he⟩ := hp
+  have hm := TransitiveModel.sep_mem (φ := φ.reindex consInterleaveMap)
+    (interleave_mem hρ hσ) (ht.mem ρ hρ)
+  refine Eq.mpr (congrArg (· ∈ V) (ZFSet.ext fun x ↦ ?_)) hm
+  simp only [ZFSet.mem_sep, realize_reindex, envCons_interleave_comp]
+  refine and_congr_right fun hx ↦ ?_
+  exact he (envCons x ρ) fun i ↦ by cases i <;> [exact trans (ht.mem ρ hρ) hx; exact hρ _]
+
+end DefTerm
+
 end Terms
 
 /-- Derive definability over a transitive model from the shape of a formula. The optional list
@@ -224,6 +280,10 @@ macro_rules
       | with_reducible refine DefTerm.succ ?_
       | with_reducible refine DefTerm.dom ?_
       | with_reducible refine DefTerm.restrict ?_ ?_
+      | with_reducible refine DefTerm.ran ?_
+      | with_reducible refine DefTerm.sUnion ?_
+      | with_reducible refine DefTerm.insert ?_ ?_
+      | with_reducible refine DefTerm.sep ?_ ?_
       | with_reducible exact DefinablePred.prop' _
       | with_reducible refine DefinablePred.mem' ?_ ?_
       | with_reducible refine DefinablePred.eq' ?_ ?_

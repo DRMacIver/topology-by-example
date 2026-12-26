@@ -35,7 +35,7 @@ rows:
 special:
 - {name: CH with a Souslin tree, values: {BN: true, O: false}, by: ['1', 5a], lean: realised_continuumHypothesis_tree}
 - {name: "CH with Souslin's hypothesis", values: {BN: true, O: true}, by: [Jensen, the tree poset iterated], lean: realised_continuumHypothesis_souslinHypothesis}
-- {name: MA(aleph_1), values: {Co: true}, by: ['4', '6', '8', '10', '12'], lean: realised_martinAxiom}
+- {name: MA(aleph_1), values: {Co: true}, by: ['4', '6', '8', '8a', '10', '12'], lean: realised_martinAxiom}
 - {name: t > aleph_1 with a Souslin tree, values: {C: true, O: false}, by: [6b, 7a], lean: realised_largeTowerNumber_tree}
 - {name: "t > aleph_1 with Souslin's hypothesis and no MA(aleph_1)", values: {C: true, Co: false, O: true}, by: [mixed iteration], lean: realised_largeTowerNumber_noTree}
 realised:
@@ -45,12 +45,12 @@ realised:
 - {cell: '1', row: qset, souslin: true, by: ['Hechler, avoiding and Laver-Prikry posets'], lean: realised_tower_qset_tree}
 - {cell: '1', row: qset, souslin: false, by: ['Hechler, avoiding and Laver-Prikry posets, and Souslin trees'], lean: realised_tower_qset_noTree}
 - {cell: '1', row: power, souslin: false, by: ['Mathias and Cohen reals alternating with the tree poset'], lean: realised_mathias_cohen_noTree_power}
-- {cell: '2', row: power, souslin: true, by: [Capture], argument: eight-models/README.md}
-- {cell: '2', row: power, souslin: false, by: [Capture with the mixed iteration], argument: eight-models/README.md}
-- {cell: '2', row: plain, souslin: true, by: [Collapse of 2 power T], argument: eight-models/README.md}
-- {cell: '2', row: plain, souslin: false, by: [Collapse of 2 power S], argument: eight-models/README.md}
-- {cell: '2', row: qset, souslin: true, by: [Capture and coding], argument: eight-models/README.md}
-- {cell: '2', row: qset, souslin: false, by: ['Capture, coding and tree steps'], argument: eight-models/README.md}
+- {cell: '2', row: power, souslin: true, by: [Capture], lean: realised_capture_power}
+- {cell: '2', row: power, souslin: false, by: [Capture with the mixed iteration], lean: realised_capture_power_noTree}
+- {cell: '2', row: plain, souslin: true, by: [Collapse of 2 power T], lean: realised_capture_plain}
+- {cell: '2', row: plain, souslin: false, by: [Collapse of 2 power S], lean: realised_capture_plain_noTree}
+- {cell: '2', row: qset, souslin: true, by: [Capture and coding], lean: realised_capture_qset}
+- {cell: '2', row: qset, souslin: false, by: ['Capture, coding and tree steps'], lean: realised_capture_qset_noTree}
 - {cell: '2B', row: power, souslin: true, by: [Mathias], lean: realised_mathias_power}
 - {cell: '2B', row: plain, souslin: true, by: [Mathias], lean: realised_mathias}
 - {cell: '2B', row: power, souslin: false, by: [Mathias reals alternating with the tree poset], lean: realised_mathias_noTree_power}
@@ -79,8 +79,8 @@ realised:
 - {cell: '6', row: plain, souslin: true, by: [9d], lean: realised_random_bounding}
 - {cell: '6', row: power, souslin: false, by: [random over MA], lean: realised_random_martin_power}
 - {cell: '6', row: plain, souslin: false, by: [random over MA], lean: realised_random_martin}
-- {cell: '6', row: qset, souslin: true, by: [Capture and coding with signs], argument: eight-models/README.md}
-- {cell: '6', row: qset, souslin: false, by: ['Capture, coding and tree steps with signs'], argument: eight-models/README.md}
+- {cell: '6', row: qset, souslin: true, by: [One random real over 2 Q T], lean: realised_capture_random_qset}
+- {cell: '6', row: qset, souslin: false, by: ['Capture, coding and tree steps with signs'], lean: realised_signed_qset_noTree}
 - {cell: '6B', row: power, souslin: true, by: [11a], lean: realised_laver_power}
 - {cell: '6B', row: plain, souslin: true, by: ['11'], lean: realised_laver}
 - {cell: '6B', row: power, souslin: false, by: [Laver reals alternating with the tree poset], lean: realised_laver_noTree_power}

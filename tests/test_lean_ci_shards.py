@@ -953,6 +953,11 @@ def test_dual_silos_persist_across_rebalances(_heavy_shard_runs, capsys, case):
     assert [s["shard_id"] for s in p1["silos"]] == silo_sids
     assert [set(p1["shards"][sid]["upload_modules"]) for sid in silo_sids] == silo_mod_sets
 
+    # When the library outgrows the budget grid, the fallback dumps the remaining modules into
+    # one unbounded last wave and never considers rejoining, even with enough idle time.
+    for plan in (init_plan, p0, p1, p2):
+        assert plan["chosen_params"]["mode"] == "cp_first_autotune"
+
     # HSFormal rejoins at Wave 6 exactly when its worker is expected to be done by then. Which
     # machine gets the silo, and so whether that happens, depends on the size of the library when
     # the speeds are mixed; with only fast machines it always happens. Vaught never rejoins.

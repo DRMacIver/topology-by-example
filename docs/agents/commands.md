@@ -36,6 +36,7 @@ uv run python -m topology_by_example.content space sorgenfrey-plane           # 
 uv run python -m topology_by_example.catalogue          # check claims against the compiled library
 uv run python -m topology_by_example.study_replay       # compare SAT projections and replay recipes
 uv run tools/check_awards.py [--orphans]              # check awards, or list possible omissions
+uv run python tools/universe_rows.py count | models | remaining | undecided | targets | unproved | definitions  # combinations of properties of ZFC universes
 uv run tools/scoring.py check | leaderboard | diff | snapshot   # combinatorial bounds snapshots & row-resolution scoring
 tools/bounds_gain.py implication | values | sum-rule | rank | free   # exact gain of a proposed result on the bounds (Python 3.13 + pyganak; invocation in its docstring)
 uv run tools/check_solution_points.py --base origin/main        # verify awards, bonuses, and row awards against a base ref

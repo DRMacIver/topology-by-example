@@ -4,9 +4,10 @@
 
 These notes give forcing constructions for the eight assignments
 in [the table of universes](../universe-combinations.md) left over
-after the first 93. They are informal mathematical proofs. The first
-93 assignments have Lean proofs. These eight have not been verified in
-Lean, so everything asserted below rests on the written arguments alone.
+after the first 93. All eight have [Lean proofs](lean.md). For 6 $Q$ T the
+formal proof uses one random real. The Lean statements concern the thirteen
+Boolean properties. The exact cardinal values below give further information
+about the constructions.
 
 ## Result
 

@@ -1,0 +1,90 @@
+# Results of compact-convergence.md in the form of BRIEF.md ("Machine-readable results").
+# Codes: notes/forcing/universe-properties.yaml and notes/forcing/universe-principles.yaml; DP, LS, NB, SC, NM are
+# proposed below. A tilde negates. kind: lean (proved in Lean), paper (a proof in compact-convergence.md).
+# checked: true means that a second reader reconstructed the proof on paper (for proofs originating with the
+# referee of compact-convergence-check-2.md, the author of compact-convergence.md is that reader). Leads are left out.
+principles:
+- {code: DP, name: 'diamond(s^omega)', definition: 'the parametrized diamond of Moore-Hrusak-Dzamonja for the invariant (infinite sets, partitions of omega into infinitely many infinite pieces, is split by every piece)'}
+- {code: LS, name: the splitting principle LS, definition: 'reals c_t (t in 2^{<omega1}) taking both values infinitely often, and a relation between hereditarily countable z and countable sets E of nodes, every z having some E, such that c_t splits every infinite set of L[z, t, (c_{t|b}), (e_b)] whenever (z,E) is related and t is not in E, (z,E) related whenever (z_prime,E) is and z is in L[z_prime], and for every H: omega1 -> HC and club many d some E inside 2^{<d} is related to H|d (compact-convergence.md 4.2)'}
+- {code: NB, name: no tower of length omega2, definition: 'there is no strictly almost decreasing sequence of length omega2 of infinite subsets of omega without an infinite pseudointersection'}
+- {code: SC, name: splitting columns, definition: '2^{<c} = c and the filter-splitting condition of compact-convergence.md 3.3'}
+- {code: TT, name: tower tree, definition: 'there is a binary tree of height omega2 of infinite subsets of omega, almost decreasing along branches, almost disjoint across, with infinite pseudointersections at limit nodes, having more than c cofinal branches (compact-convergence-2.md 1.4)'}
+- {code: SU, name: selective P_aleph2-point, definition: 'there is a selective nonprincipal ultrafilter on omega in which every aleph1 members have a pseudointersection belonging to it (compact-convergence-2.md 3.1)'}
+- {code: NM, name: Martin axiom for restricted NSV posets, definition: 'there is a sigma-centred NSV tower A such that MA for aleph1 dense sets holds for every poset Q(A,C,S0,S1) of conditions of nsvPoset A C with triples from S0, S1'}
+rules:
+- {rule: '~X, ~Hu => ~T', kind: paper, checked: true, source: 'section 2.2'}
+- {rule: 'NB, C2, ~X => ~T', kind: paper, checked: true, source: 'section 2.6'}
+- {rule: 'E => J', kind: lean, source: 'E_imp_J (OpenProblems/Resolved/UniverseProperties/Rules.lean); paper proof section 5.2'}
+- {rule: 'O1 => J', kind: lean, source: 'O1_imp_J (OpenProblems/Resolved/UniverseProperties/PrincipleRules.lean); paper proof section 5.3'}
+- {rule: 'NM => ~J', kind: paper, checked: true, source: 'section 5.5 (from completelyNormalSpace_gammaN_of_maSigmaCentred)'}
+- {rule: 'A, J => B', kind: lean, source: 'compact_t2_completelyNormal_sequentiallyCompact_of_tightness_and_mooreMrowka'}
+- {rule: 'X => ~V', kind: lean, source: 'X_imp_not_V (OpenProblems/Resolved/UniverseProperties/Rules.lean)'}
+- {rule: 'TC => ~V', kind: lean, source: 'TC_imp_not_V (OpenProblems/Resolved/UniverseProperties/Rules.lean)'}
+- {rule: 'SC => V', kind: paper, checked: true, source: 'section 3.3'}
+- {rule: 'DP => ~A', kind: paper, checked: true, source: 'section 4.1'}
+- {rule: 'DP => ~N', kind: paper, checked: true, source: 'section 4.1'}
+- {rule: 'LS => ~A', kind: paper, checked: true, source: 'section 4.2'}
+- {rule: 'LS => ~B', kind: paper, checked: true, source: 'section 4.2'}
+- {rule: 'LS => D', kind: paper, checked: true, source: 'section 4.3'}
+- {rule: 'NM => NS', kind: ordinary, source: 'definition'}
+- {rule: 'NS, C => NM', kind: ordinary, source: 'martinsAxiomSigmaCentred_of_lt_pseudoIntersectionNumber'}
+- {rule: 'Co, NT => NM', kind: ordinary, source: 'Co, NT => NS and the previous rule'}
+- {rule: 'DP => D', kind: ordinary, source: 'a diamond sequence evaluates the invariant by aleph1'}
+- {rule: 'C2, ~X, T => SU', kind: paper, source: 'compact-convergence-2.md 3.1 (Balcar-Pelant-Simon 3.7 with compact-convergence.md 2.2)'}
+- {rule: 'C2, SU => ~NB', kind: paper, source: 'compact-convergence-2.md 3.1, corrected in compact-convergence-check-4.md E1'}
+- {rule: '~NT => J', kind: paper, source: 'compact-convergence-2.md 2.1 (a completely normal gamma(A) makes every P(A,C) ccc)'}
+- {rule: 'MA, NT => ~J', kind: ordinary, source: 'completelyNormalSpace_gammaN_of_maAlephOne_ccc with compact-convergence.md 5.1'}
+- {rule: 'TT => ~V', kind: paper, source: 'compact-convergence-2.md 1.1'}
+recorded:
+- {property: T, holds: ['8a', realised_all_large, realised_all_large_noTree, realised_largeTowerNumber_tree, 7a], kind: paper, checked: true, source: 'sections 1, 2.3'}
+- {property: T, fails: ['10'], kind: paper, checked: true, source: 'section 2.4'}
+- {property: T, fails: [realised_mathias, realised_mathias_noTree], kind: paper, checked: true, source: 'section 2.7'}
+- {property: A, fails: ['1', 5a], kind: lean, source: 'op1340_of_diamond'}
+- {property: A, fails: ['2', '3', 5b, '9', 9a, 9b, 9c, 9d, 9e, A, A1, realised_cohen, realised_cohen_power, realised_random, realised_random_power, realised_random_cohen, realised_random_cohen_power, realised_random_bounding, realised_random_bounding_power, realised_random_martin, realised_random_martin_power, realised_random_keeping, realised_random_keeping_power, realised_fsRandom, realised_fsRandom_power], kind: paper, checked: true, source: 'sections 4.1-4.3'}
+- {property: A, fails: ['11', 11a, '13', 13a, B, B1], kind: paper, checked: true, source: 'section 4.1'}
+- {property: A, fails: [7b], kind: paper, checked: true, source: 'section 4.4'}
+- {property: B, fails: ['2', '3', 5b, '9', 9a, 9b, 9c, 9d, 9e, A, A1, realised_cohen, realised_cohen_power, realised_random, realised_random_power, realised_random_cohen, realised_random_cohen_power, realised_random_bounding, realised_random_bounding_power, realised_random_martin, realised_random_martin_power, realised_random_keeping, realised_random_keeping_power, realised_fsRandom, realised_fsRandom_power], kind: paper, checked: true, source: 'sections 4.2-4.3'}
+- {property: J, holds: ['8', '8a'], kind: paper, checked: true, source: 'section 5.3'}
+- {property: V, fails: ['8a'], kind: paper, checked: true, source: 'section 3.1 (t = c)'}
+- {property: V, holds: ['2', '3'], kind: paper, checked: true, source: 'section 3.3'}
+- {property: V, holds: ['13', B], kind: paper, checked: true, source: 'section 3.4'}
+- {property: V, fails: [9d, realised_random_bounding, realised_random_martin], kind: paper, source: 'compact-convergence-2.md 1.3 (T-algebra of a ground with t = c survives ccc forcing)'}
+- {property: TT, holds: [9d, realised_random_bounding, realised_random_martin], kind: paper, source: 'compact-convergence-2.md 1.3'}
+- {property: DP, holds: ['2', '3', 5b, '9', 9a, 9b, 9c, 9d, 9e, '11', 11a, '13', 13a, A, A1, B, B1], kind: paper, checked: true, source: 'section 4.1'}
+- {property: LS, holds: ['2', '3', 5b, '9', 9a, 9b, 9c, 9d, 9e, A, A1], kind: paper, checked: true, source: 'section 4.3'}
+- {property: SC, holds: ['2', '3', '13', B], kind: paper, checked: true, source: 'sections 3.3, 3.4'}
+- {property: I, fails: ['10'], kind: paper, checked: true, source: 'section 7.1 and property-I.md'}
+- {property: V, holds: ['9', realised_random], kind: paper, checked: true, source: 'property-V.md 1.1, 1.2 (aleph2 random reals over CH with 2^aleph1 = aleph2, then a Souslin tree); property-V-check.md'}
+- {property: V, holds: [realised_miller_noTree, realised_sacks_noTree, realised_noPartition_noTree], kind: paper, checked: true, source: 'property-V.md 1.3, 1.3.1 with Repair D of property-V-check.md'}
+- {property: V, holds: [realised_noPartition], kind: paper, checked: true, source: 'property-V.md 1.3.2 (partition posets, then a Souslin tree); property-V-check.md (exists_noPartition_tree false has the same 13 values)'}
+- {property: V, fails: [realised_all_large, realised_all_large_noTree], kind: paper, checked: true, source: 'property-V.md 2.1 (Souslin tree extension of a model of t = c = aleph2; compact-convergence-2.md 1.2); property-V-check.md'}
+- {property: TT, holds: [realised_all_large, realised_all_large_noTree], kind: paper, checked: true, source: 'property-V.md 2.1; property-V-check.md'}
+variants:
+- {id: collapsed-mathias-cohen, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~Co, O, ~Pa, ~T', kind: paper, checked: true, source: 'section 2.7: realised_withoutTree_of_power applied to the model of realised_mathias_cohen_noTree_power (cell values in Lean), cell 1 plain S'}
+- {id: nsv-qset-cohen-tree, values: '~BN, ~X, D, ~Hu, Me, R, ~M, ~C, ~E, ~Co, ~O, C2, NS, NM, TT, ~J, ~T, ~I, ~V', kind: paper, checked: true, source: 'section 5.6, cell 8 Q T; TT and ~V by compact-convergence-2.md 1.3'}
+- {id: nsv-qset-cohen-noTree, values: '~BN, ~X, D, ~Hu, Me, R, ~M, ~C, ~E, ~Co, O, C2, NS, NM, TT, ~J, ~T, ~I, ~V', kind: paper, checked: true, source: 'section 5.6 with repair R3 (checked by the author), cell 8 Q S; TT and ~V by compact-convergence-2.md 1.3'}
+- {id: nsv-ma-large-continuum, values: 'Co, ~C2, ~TC, ~BN, ~X, NT, NS, NM, ~J, ~T, ~I', kind: paper, checked: true, source: 'section 10.3'}
+- {id: cohen-over-sigma-centred, values: '~BN, ~X, D, ~C, ~Hu, Me, R, ~M, E, ~Z, ~Co, ~O, ~Pa, C2, TT, LS, DP, ~V, ~T, ~I, J, ~A, ~B, ~N', kind: paper, source: 'compact-convergence-2.md 1.3, cell 8 plain T (aleph2 Cohen reals over exists_ctm_sigmaCentred_souslinPair, then realised_of_pair)'}
+- {id: random-over-cohen-over-sigma-centred, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, M, E, ~Z, ~Co, ~O, ~Pa, C2, TT, LS, DP, ~V, ~T, ~I, J, ~A, ~B, ~N', kind: paper, source: 'compact-convergence-2.md 1.13, cell 9 plain T (aleph2 Cohen reals, then randomAleph2, over exists_ctm_sigmaCentred_souslinPair, then realised_of_pair)'}
+- {id: random-hirschorn-11P-plain-S, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, E, ~Z, ~Co, O, Pa, V', kind: paper, source: 'property-V.md 1.5, cell 11P plain S; CONDITIONAL on Hirschorn, Random trees under CH (Israel J. Math. 157, 2007), proof not read (abstract only); a lead, not checked'}
+- {id: random-large-11-plain-T, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, E, ~Z, ~Co, ~O, ~Pa, ~C2, V', kind: paper, checked: true, source: 'property-V.md 1.4, 1.5, cell 11 plain T (aleph3 random reals over an avoiding model); property-V-check.md'}
+- {id: random-large-9-plain-T, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, M, E, ~Z, ~Co, ~O, ~Pa, ~C2, V', kind: paper, checked: true, source: 'property-V.md 1.5, cell 9 plain T (aleph3 random reals over the Cohen model); property-V-check.md'}
+- {id: random-large-9-plain-S, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, M, E, ~Z, ~Co, O, ~Pa, ~C2, V', kind: paper, checked: true, source: 'property-V.md 1.5, cell 9 plain S (aleph3 random reals over the restricted Martin axiom); property-V-check.md'}
+- {id: random-large-6-plain-T, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, E, ~Z, ~Co, ~O, ~Pa, ~C2, V', kind: paper, checked: true, source: 'property-V.md 1.5, cell 6 plain T (aleph3 random reals over exists_ctm_sigmaCentred_souslinPair); property-V-check.md'}
+- {id: random-large-6-plain-S, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, E, ~Z, ~Co, O, ~Pa, ~C2, V', kind: paper, checked: true, source: 'property-V.md 1.5, cell 6 plain S (aleph3 random reals over MA(aleph1)); property-V-check.md'}
+- {id: cohen-tree-poset-collapsed-8-plain-S, values: '~BN, ~X, D, ~C, ~Hu, Me, R, ~M, E, ~Z, ~Co, O, ~Pa, C2, V', kind: paper, checked: true, source: 'property-V.md 1.3, 1.3.1, cell 8 plain S (R alternated with Cohen forcing, then the collapse); property-V-check.md'}
+- {id: hechler-over-sigma-centred-5-plain-T, values: '~BN, ~X, D, ~C, Hu, Me, R, M, E, ~Z, ~Co, ~O, ~Pa, C2, TT, ~V', kind: paper, checked: true, source: 'property-V.md 2.5 with Repair A of property-V-check.md, cell 5 plain T'}
+- {id: hechler-over-coherent-5-plain-S, values: '~BN, ~X, D, ~C, Hu, Me, R, M, E, ~Z, ~Co, O, ~Pa, C2, TT, ~V', kind: paper, checked: true, source: 'property-V.md 2.5 with Repair C of property-V-check.md (iterands of size aleph2; not from the Lean statements), cell 5 plain S'}
+- {id: hechler-qset-over-sigma-centred-5-Q-T, values: '~BN, ~X, D, ~C, Hu, Me, R, M, ~E, ~Z, ~Co, ~O, ~Pa, C2, TT, ~V', kind: paper, checked: true, source: 'property-V.md 2.5 with Repair C of property-V-check.md (iterands of size aleph2; not from the Lean statements), cell 5 Q T'}
+- {id: hechler-qset-over-sigma-centred-5-Q-S, values: '~BN, ~X, D, ~C, Hu, Me, R, M, ~E, ~Z, ~Co, O, ~Pa, C2, TT, ~V', kind: paper, checked: true, source: 'property-V.md 2.5 with Repair C of property-V-check.md (iterands of size aleph2; not from the Lean statements), cell 5 Q S'}
+- {id: random-iteration-over-sigma-centred-7-plain-T, values: '~BN, ~X, D, ~C, ~Hu, Me, R, M, E, ~Z, ~Co, ~O, ~Pa, C2, TT, ~V', kind: paper, checked: true, source: 'property-V.md 2.5 with 2.3(a) and Repair A of property-V-check.md, cell 7 plain T'}
+- {id: short-random-over-sigma-centred-10-plain-T, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, ~M, E, ~Z, ~Co, ~O, ~Pa, C2, TT, ~V', kind: paper, checked: true, source: 'property-V.md 2.5, cell 10 plain T; property-V-check.md'}
+- {id: short-hechler-over-sigma-centred-12P-plain-T, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, ~M, E, ~Z, ~Co, ~O, Pa, C2, TT, ~V', kind: paper, checked: true, source: 'property-V.md 2.5, cell 12P plain T; property-V-check.md'}
+- {id: short-hechler-random-over-sigma-centred-11P-plain-T, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, E, ~Z, ~Co, ~O, Pa, C2, TT, ~V', kind: paper, checked: true, source: 'property-V.md 2.5, cell 11P plain T; property-V-check.md'}
+- {id: trees-over-sigma-centred-8-plain-S, values: '~BN, ~X, D, ~C, ~Hu, Me, R, ~M, E, ~Z, ~Co, O, ~Pa, C2, TT, ~V', kind: paper, checked: true, source: 'property-V.md 2.9, cell 8 plain S; property-V-check.md'}
+- {id: random-trees-over-sigma-centred-7-plain-S, values: '~BN, ~X, D, ~C, ~Hu, Me, R, M, E, ~Z, ~Co, O, ~Pa, C2, TT, ~V', kind: paper, checked: true, source: 'property-V.md 2.9 with Repair B of property-V-check.md, cell 7 plain S'}
+- {id: random-keeping-over-sigma-centred-9-plain-S, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, M, E, ~Z, ~Co, O, ~Pa, C2, TT, ~V', kind: paper, checked: true, source: 'property-V.md 2.9, cell 9 plain S; property-V-check.md'}
+- {id: narrow-qset-over-sigma-centred-7-Q-T, values: '~BN, ~X, D, ~C, ~Hu, Me, R, M, ~E, ~Z, ~Co, ~O, ~Pa, C2, TT, ~V', kind: paper, checked: true, source: 'property-V.md 2.9 with Repair C of property-V-check.md (iterands of size aleph2, labels in a set of size aleph1; not from the Lean statements), cell 7 Q T'}
+- {id: narrow-qset-over-sigma-centred-7-Q-S, values: '~BN, ~X, D, ~C, ~Hu, Me, R, M, ~E, ~Z, ~Co, O, ~Pa, C2, TT, ~V', kind: paper, checked: true, source: 'property-V.md 2.9 with Repair C of property-V-check.md (iterands of size aleph2, labels in a set of size aleph1; not from the Lean statements), cell 7 Q S'}
+- {id: fixed-qset-iteration-8-Q-T, values: '~BN, ~X, D, ~C, ~Hu, Me, R, ~M, ~E, ~Z, ~Co, ~O, ~Pa, C2, V', kind: paper, checked: true, source: 'property-V-3.md, cell 8 Q T (finite-support iteration over GCH of posets with finite demands on a fixed set Q)'}
+- {id: fixed-qset-souslin-iteration-8-Q-S, values: '~BN, ~X, D, ~C, ~Hu, Me, R, ~M, ~E, ~Z, ~Co, O, ~Pa, C2, V', kind: paper, source: 'property-V-4.md section 1, cell 8 Q S (the iteration of property-V-3.md with Souslin trees as iterands)'}

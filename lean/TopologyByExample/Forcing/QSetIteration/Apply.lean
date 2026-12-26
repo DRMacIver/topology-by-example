@@ -40,7 +40,7 @@ structure Book.Ready {M : CTM.{u}} (B : Book M) (d : EscapeData.{u}) (I : ZFSet.
   zero_label : ∅ ∈ d.Z
   zero_finite : ∅ ∈ d.F
   questions : I ∈ M.carrier
-  returns : B.Returns d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) I s
+  returns : B.ReturnsValues d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) I s
 
 /-- A countable colouring `c` of a poset with directed colour classes and a labelling `e` for which
 compatibility is an open condition on labels. -/

@@ -167,7 +167,7 @@ theorem exists_ctm_noSouslin_noQSet_cohen :
       zero_label := ZFSet.mem_singleton.mpr rfl
       zero_finite := ZFSet.mem_singleton.mpr rfl
       questions := hI
-      returns := hBr }
+      returns := Book.Returns.values hBr }
   have hmild : B.Mild rndBinSeqs := fun β hβ hg K hK ↦ by
     obtain ⟨c, hc, e, -, -, h⟩ := hBn β hβ hg K hK
     exact h.imp (fun h ↦ ⟨c, hc, coloured_of_linked h.1⟩) (·.2)

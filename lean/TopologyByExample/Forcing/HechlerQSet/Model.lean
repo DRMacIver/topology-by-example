@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HechlerQSet.Separate
 public import TopologyByExample.Forcing.SouslinExtension.Profile
+public import TopologyByExample.Forcing.TightnessKept.Stems
 import TopologyByExample.Forcing.HechlerQSet.Preserve
 import TopologyByExample.Forcing.HechlerQSet.Slim
 import TopologyByExample.Forcing.HechlerSouslin.Model
@@ -27,6 +28,8 @@ Iterate Hechler forcing and the posets which avoid the ideals given by subsets o
 `ℵ₂`. All iterands are `σ`-centred, so a Souslin tree of the ground model survives. If ccc posets
 with countable traces are also used, then the final model has no Souslin trees.
 
+The existence of the iteration is stated together with a description of its iterands.
+
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
 -/
@@ -39,13 +42,17 @@ namespace TopologyByExample.Forcing.Avoid
 
 open TransitiveModel Hechler
 
-/-- The iteration, with or without the ccc posets with countable traces. -/
-private theorem exists_extension (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.carrier)
+/-- The iteration, with or without the ccc posets with countable traces, whose final model has an
+uncountable `Q`-set and `𝔰 = ℵ₁ < 𝔟, cov(ℳ)`. The iterands are described by `Book.UsesStems`. -/
+theorem exists_stems_extension (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     (hT : ExistsBinarySouslinTreeIn M.carrier) :
-    ∃ N : CTM.{u}, ContinuumEqAleph2In N.carrier ∧ PowerAleph1EqContinuumIn N.carrier ∧
-      SplittingNumberEqAleph1In N.carrier ∧ ¬ BoundingNumberEqAleph1In N.carrier ∧
-      ¬ MeagreCoveringEqAleph1In N.carrier ∧ ExistsQSetIn N.carrier ∧
-      (s ↔ ¬ ExistsBinarySouslinTreeIn N.carrier) := by
+    ∃ (B : Book M) (G : Set ZFSet.{u}) (hG : IsGeneric (B.poset B.index_top) G), B.UsesStems ∧
+      ContinuumEqAleph2In (M.extend _ hG).carrier ∧
+      PowerAleph1EqContinuumIn (M.extend _ hG).carrier ∧
+      SplittingNumberEqAleph1In (M.extend _ hG).carrier ∧
+      ¬ BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
+      ¬ MeagreCoveringEqAleph1In (M.extend _ hG).carrier ∧ ExistsQSetIn (M.extend _ hG).carrier ∧
+      (s ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) := by
   have hCH := gchIn_implies_chIn hGCH
   obtain ⟨A, hA, hs⟩ := exists_eventuallySplits hCH
   obtain ⟨x, i, B, hB⟩ := exists_codes (N := M.carrier)
@@ -75,8 +82,18 @@ private theorem exists_extension (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.carrie
     hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hnCH
   obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
     hGCH hG
-  refine ⟨M.extend P hG, ⟨h2, h0⟩, hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem
-    (powersetIn_mem omega_mem) h1 h2, hsplit.splittingNumberEqAleph1In (hsN hA), hBn, hC,
+  have hU : (⟨b, hb, hbf⟩ : Book M).UsesStems := fun β hβ K hK ↦ by
+    have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
+    have hBK := hsub hB.B_mem
+    rcases hbook β hβ with h | h | ⟨F₀, hF₀, h⟩
+    · exact .inl (h K hK).2.traces
+    · exact .inr (.inl (h K hK))
+    · have hS := fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hsub hF₀
+        (genericSet_mem_genericExtension _ hK.toIsFilter)
+      exact .inr (.inr ⟨_, small_mem hBK hS, fun φ hφ ψ hψ ↦ union_small hφ hψ, h K hK⟩)
+  refine ⟨⟨b, hb, hbf⟩, G, hG, hU, ⟨h2, h0⟩,
+    hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
+      h1 h2, hsplit.splittingNumberEqAleph1In (hsN hA), hBn, hC,
     existsQSetIn M hb hbf hB (fun T R h ↦ h.2.refl) hsep hG,
     fun h ↦ not_existsBinarySouslinTreeIn hb hbf h hhit hG, fun h ↦ ?_⟩
   by_contra hns
@@ -98,6 +115,7 @@ theorem exists_ctm_qset (s : Prop) :
       ¬ MeagreCoveringEqAleph1In N.carrier ∧ ExistsQSetIn N.carrier ∧
       (s ↔ ¬ ExistsBinarySouslinTreeIn N.carrier) := by
   obtain ⟨M, hGCH, W, hW, hWT, -⟩ := exists_ctm_gch_souslinPair.{u}
-  exact exists_extension s M hGCH ⟨W, hW, hWT⟩
+  obtain ⟨B, G, hG, -, h⟩ := exists_stems_extension s M hGCH ⟨W, hW, hWT⟩
+  exact ⟨_, h⟩
 
 end TopologyByExample.Forcing.Avoid

@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.RandomSouslin.Points
 public import TopologyByExample.Forcing.RandomSouslin.Random
 public import TopologyByExample.Forcing.Universe.Rows
 public import TopologyByExample.Forcing.RandomExtension.Model
+import TopologyByExample.Forcing.Boolean.Joint.Names
 import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.Iteration.FiniteSupport
 import all TopologyByExample.Forcing.Examples.RandomModel
@@ -354,42 +355,6 @@ private theorem exists_isCoin (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {γ : 
 
 /-! ### `Q`-sets -/
 
-/-- A bounded statement about the generic filter and parameters of the model which is true in one
-generic extension is forced by a condition. -/
-private theorem exists_forces_delta0 {M : CTM.{u}} {P : ForcingPoset M.carrier}
-    {G : Set ZFSet.{u}} (hG : IsGeneric P G) {φ : (ℕ → ZFSet.{u}) → Prop} (hφ : PureDelta0 φ)
-    (l : List ZFSet.{u}) (hl : ∀ x ∈ l, x ∈ M.carrier)
-    (h : φ (envCons (genericSet P G) fun i ↦ l.getD i ∅)) :
-    ∃ p ∈ G, ∀ G', IsGeneric P G' → p ∈ G' →
-      φ (envCons (genericSet P G') fun i ↦ l.getD i ∅) := by
-  obtain ⟨ψ, hψ⟩ := hφ.toPureFormula
-  have hl' (i : ℕ) : l.getD i ∅ ∈ M.carrier := by
-    rw [List.getD_eq_getElem?_getD]
-    cases h : l[i]? with
-    | none => exact empty_mem _
-    | some x => exact hl x (List.mem_of_getElem? h)
-  let ρ : ℕ → ZFSet.{u} := envCons (gDot P.P P.one) fun i ↦ check P.one (l.getD i ∅)
-  have hρ : ∀ i, ρ i ∈ M.carrier := by
-    rintro (_ | i)
-    · exact gDot_mem P
-    · exact check_mem P.one_mem (hl' i)
-  have hρn : ∀ i, IsName P.P (ρ i) := by
-    rintro (_ | i)
-    · exact isName_gDot P.one_mem_P
-    · exact isName_check P.one_mem_P _
-  have hreal (G' : Set ZFSet.{u}) (hG' : IsGeneric P G') :
-      Realize (genericExtension M.carrier P.P G') ψ (val G' ∘ ρ) ↔
-        φ (envCons (genericSet P G') fun i ↦ l.getD i ∅) := by
-    refine (hψ _ (M.extend P hG').model.trans _ fun i ↦ ⟨_, hρ i, hρn i, rfl⟩).trans ?_
-    have : val G' ∘ ρ = envCons (genericSet P G') fun i ↦ l.getD i ∅ := by
-      funext i
-      cases i with
-      | zero => exact val_gDot hG'.toIsFilter
-      | succ i => exact val_check hG'.one_mem _
-    exact this ▸ Iff.rfl
-  obtain ⟨p, hp, hpf⟩ := (truth_lemma hG ψ hρ hρn).mp ((hreal G hG).mpr h)
-  exact ⟨p, hp, fun G' hG' hp' ↦ (hreal G' hG').mp ((truth_lemma hG' ψ hρ hρn).mpr ⟨p, hp', hpf⟩)⟩
-
 private theorem exists_above {α β : ZFSet.{u}} (hα : α ∈ aleph1In M) (hβ : β ∈ aleph1In M) :
     ∃ γ ∈ aleph1In M, α ∈ γ ∧ β ∈ γ := by
   have ho := isOrdinal_aleph1In (M := M)
@@ -518,8 +483,8 @@ theorem randomPoset_not_existsQSetIn (M : CTM.{u}) (hκ : κ ∈ M.carrier) (hω
     refine h3.trans ((hAℱ x hxX).trans ((hrow x).trans ?_))
     exact exists_congr fun k ↦ and_congr_right fun hk ↦ forall₂_congr fun s hs ↦
       imp_congr (h1 s hs).symm (h2 k s hk hs).symm
-  obtain ⟨p₀, hp₀, hforce⟩ := exists_forces_delta0 hG pureDelta0_agrees
-    [W, g, D, ZFSet.omega, rndBinSeqs, Z₁, E₁, Z₂, E₂]
+  obtain ⟨p₀, hp₀, hforce⟩ := pureDelta0_agrees.exists_condition hG
+    (l := [W, g, D, ZFSet.omega, rndBinSeqs, Z₁, E₁, Z₂, E₂])
     (by simp [hW, hg, hD, omega_mem (M := M.carrier), hB, hZ₁, hE₁, hZ₂, hE₂]) hagree
   have hp₀P : p₀ ∈ P.P := hG.subset hp₀
   -- an index `β` beyond the supports of the code and of the condition

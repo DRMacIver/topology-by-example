@@ -1,0 +1,293 @@
+[
+  {
+    "label": "UniverseProfile.snapshot_spectrum",
+    "vars": [
+      "(M : TopologyByExample.Forcing.CTM.{u})",
+      "(h : TopologyByExample.Forcing.UniverseProfile.CommonGround M)"
+    ],
+    "target": "∃ P : TopologyByExample.Forcing.ForcingPoset M.carrier, TopologyByExample.Forcing.UniverseProfile.Spectrum P.booleanPoset TopologyByExample.Forcing.UniverseProfile.snapshot",
+    "proof": "TopologyByExample.Forcing.UniverseProfile.snapshot_spectrum",
+    "args": ["h"]
+  },
+  {
+    "label": "UniverseProfile.Spectrum.positive_iff",
+    "vars": [
+      "(M : TopologyByExample.Forcing.CTM.{u})",
+      "(P : TopologyByExample.Forcing.ForcingPoset M.carrier)",
+      "(h : TopologyByExample.Forcing.UniverseProfile.Spectrum P TopologyByExample.Forcing.UniverseProfile.snapshot) (v : TopologyByExample.Forcing.UniverseProfile)"
+    ],
+    "target": "v.value P ≠ ⊥ ↔ v ∈ TopologyByExample.Forcing.UniverseProfile.snapshot",
+    "proof": "TopologyByExample.Forcing.UniverseProfile.Spectrum.positive_iff",
+    "args": ["h","v"]
+  },
+  {
+    "label": "UniverseProfile.Spectrum.partition",
+    "vars": [
+      "(M : TopologyByExample.Forcing.CTM.{u})",
+      "(P : TopologyByExample.Forcing.ForcingPoset M.carrier)",
+      "(h : TopologyByExample.Forcing.UniverseProfile.Spectrum P TopologyByExample.Forcing.UniverseProfile.snapshot)"
+    ],
+    "target": "IsLUB ((fun v : TopologyByExample.Forcing.UniverseProfile => v.value P) '' {v | v ∈ TopologyByExample.Forcing.UniverseProfile.snapshot}) ⊤",
+    "proof": "TopologyByExample.Forcing.UniverseProfile.Spectrum.partition",
+    "args": ["h"]
+  },
+  {"label":"CTM.History.flatten","vars":[],"target":null,"proof":"TopologyByExample.Forcing.CTM.History.flatten","args":[]},
+  {"label":"CTM.History.recover","vars":[],"target":null,"proof":"TopologyByExample.Forcing.CTM.History.recover","args":[]},
+  {"label":"OrderNames.exists_stage","vars":[],"target":null,"proof":"TopologyByExample.Forcing.OrderNames.exists_stage","args":[]},
+  {"label":"CTM.ByRequests.next_iff","vars":[],"target":null,"proof":"TopologyByExample.Forcing.CTM.ByRequests.next_iff","args":[]},
+  {"label":"Lottery.outcomes_sum","vars":[],"target":null,"proof":"TopologyByExample.Forcing.Lottery.outcomes_sum","args":[]},
+  {"label":"Lottery.pack_recipes","vars":[],"target":null,"proof":"TopologyByExample.Forcing.Lottery.pack_recipes","args":[]},
+  {"label":"ForcedPosetData.forall_branch_iff","vars":[],"target":null,"proof":"TopologyByExample.Forcing.ForcedPosetData.forall_branch_iff","args":[]},
+  {"label":"UniverseProfile.sentence_iff","vars":[],"target":null,"proof":"TopologyByExample.Forcing.UniverseProfile.sentence_iff","args":[]},
+  {"label":"UniverseProfile.le_value_iff","vars":[],"target":null,"proof":"TopologyByExample.Forcing.UniverseProfile.le_value_iff","args":[]},
+  {"label":"UniverseProfile.disjoint","vars":[],"target":null,"proof":"TopologyByExample.Forcing.UniverseProfile.disjoint","args":[]},
+  {"label":"Cichon.Five.sizes","vars":[],"target":null,"proof":"TopologyByExample.Forcing.Cichon.Five.sizes","args":[]},
+  {"label":"Cichon.Five.groups","vars":[],"target":null,"proof":"TopologyByExample.Forcing.Cichon.Five.groups","args":[]},
+  {"label":"Cichon.Cube.reject","vars":[],"target":null,"proof":"TopologyByExample.Forcing.Cichon.Cube.reject","args":[]},
+  {"label":"Cichon.Cube.candidates_iff","vars":[],"target":null,"proof":"TopologyByExample.Forcing.Cichon.Cube.candidates_iff","args":[]},
+  {"label":"Cichon.cube","vars":[],"target":null,"proof":"TopologyByExample.Forcing.Cichon.cube","args":[]},
+  {"label":"Cichon.Master.supports_iff","vars":[],"target":null,"proof":"TopologyByExample.Forcing.Cichon.Master.supports_iff","args":[]},
+  {"label":"Reflection.maximum_nine","vars":[],"target":null,"proof":"TopologyByExample.Forcing.Reflection.maximum_nine","args":[]},
+  {"label":"Reflection.maximum_ambient_joint","vars":[],"target":null,"proof":"TopologyByExample.Forcing.Reflection.maximum_ambient_joint","args":[]},
+  {
+    "label": "Earlier.ground_iff",
+    "vars": [
+      "(M : TopologyByExample.Forcing.CTM.{u})",
+      "(P : TopologyByExample.Forcing.ForcingPoset M.carrier)",
+      "(s : ZFSet.{u}) (hs : s ∈ M.carrier) (hn : TopologyByExample.Forcing.IsName P.P s)",
+      "(G : Set ZFSet.{u}) (hg : TopologyByExample.Forcing.IsGeneric P G)"
+    ],
+    "target": "hg.point ((TopologyByExample.Forcing.Earlier.ground P).value hs) ↔ TopologyByExample.Forcing.val G s ∈ M.carrier",
+    "proof": "TopologyByExample.Forcing.Earlier.ground_iff",
+    "args": ["hs","hn","hg"]
+  },
+  {
+    "label": "Earlier.stage_iff",
+    "vars": [
+      "(M : TopologyByExample.Forcing.CTM.{u})",
+      "(P Q : TopologyByExample.Forcing.ForcingPoset M.carrier)",
+      "(i : TopologyByExample.Forcing.CompleteEmbedding P Q)",
+      "(s : ZFSet.{u}) (hs : s ∈ M.carrier) (hn : TopologyByExample.Forcing.IsName Q.P s)",
+      "(G : Set ZFSet.{u}) (hg : TopologyByExample.Forcing.IsGeneric Q G)"
+    ],
+    "target": "hg.point ((TopologyByExample.Forcing.Earlier.stage i).value hs) ↔ TopologyByExample.Forcing.val G s ∈ (M.extend P (i.preimage_isGeneric hg)).carrier",
+    "proof": "TopologyByExample.Forcing.Earlier.stage_iff",
+    "args": ["i","hs","hn","hg"]
+  },
+  {
+    "label": "Earlier.between_iff",
+    "vars": [
+      "(M : TopologyByExample.Forcing.CTM.{u})",
+      "(P Q T : TopologyByExample.Forcing.ForcingPoset M.carrier)",
+      "(i : TopologyByExample.Forcing.CompleteEmbedding P Q)",
+      "(j : TopologyByExample.Forcing.CompleteEmbedding Q T)",
+      "(s : ZFSet.{u}) (hs : s ∈ M.carrier) (hn : TopologyByExample.Forcing.IsName T.P s)",
+      "(G : Set ZFSet.{u}) (hg : TopologyByExample.Forcing.IsGeneric T G)"
+    ],
+    "target": "TopologyByExample.Forcing.Joint.Holds (TopologyByExample.Forcing.Earlier.between i j hs) G ↔ TopologyByExample.Forcing.val G s ∈ (M.extend Q (j.preimage_isGeneric hg)).carrier ∧ TopologyByExample.Forcing.val G s ∉ (M.extend P (i.preimage_isGeneric (j.preimage_isGeneric hg))).carrier",
+    "proof": "TopologyByExample.Forcing.Earlier.between_iff",
+    "args": ["i","j","hs","hn","hg"]
+  },
+  {
+    "label": "Earlier.through",
+    "vars": [
+      "(M : TopologyByExample.Forcing.CTM.{u})",
+      "(P Q T : TopologyByExample.Forcing.ForcingPoset M.carrier)",
+      "(i : TopologyByExample.Forcing.CompleteEmbedding P Q)",
+      "(j : TopologyByExample.Forcing.CompleteEmbedding Q T)",
+      "(s : ZFSet.{u}) (hs : s ∈ M.carrier) (hn : TopologyByExample.Forcing.IsName Q.P s)"
+    ],
+    "target": "j.internalHom ((TopologyByExample.Forcing.Earlier.stage i).value hs) = (TopologyByExample.Forcing.Earlier.stage (j.comp i)).value (j.mapName_mem hs)",
+    "proof": "TopologyByExample.Forcing.Earlier.through",
+    "args": ["i","j","hs","hn"]
+  },
+  {
+    "label": "Earlier.later",
+    "vars": [
+      "(M : TopologyByExample.Forcing.CTM.{u})",
+      "(P Q T : TopologyByExample.Forcing.ForcingPoset M.carrier)",
+      "(i : TopologyByExample.Forcing.CompleteEmbedding P Q)",
+      "(j : TopologyByExample.Forcing.CompleteEmbedding Q T)",
+      "(s : ZFSet.{u}) (hs : s ∈ M.carrier) (hn : TopologyByExample.Forcing.IsName T.P s)"
+    ],
+    "target": "(TopologyByExample.Forcing.Earlier.stage (j.comp i)).value hs ≤ (TopologyByExample.Forcing.Earlier.stage j).value hs",
+    "proof": "TopologyByExample.Forcing.Earlier.later",
+    "args": ["i","j","hs","hn"]
+  },
+  {
+    "label": "StageCapture.DenseChain.capture",
+    "vars": [
+      "(M : TopologyByExample.Forcing.CTM.{u})",
+      "(P : TopologyByExample.Forcing.ForcingPoset M.carrier)",
+      "(δ A : ZFSet.{u}) (Q : δ → TopologyByExample.Forcing.ForcingPoset M.carrier)",
+      "(i : ∀ α, TopologyByExample.Forcing.CompleteEmbedding (Q α) P) (c : TopologyByExample.Forcing.StageCapture.DenseChain i)",
+      "(ha : A ∈ M.carrier)",
+      "(G : Set ZFSet.{u}) (hg : TopologyByExample.Forcing.IsGeneric P G)",
+      "(X : ZFSet.{u}) (hx : X ∈ (M.extend P hg).carrier) (hs : X ⊆ A)",
+      "(hb : TopologyByExample.Forcing.StageCapture.BoundedMaps (M.extend P hg).carrier X δ)"
+    ],
+    "target": "∃ α : δ, X ∈ (M.extend (Q α) ((i α).preimage_isGeneric hg)).carrier",
+    "proof": "TopologyByExample.Forcing.StageCapture.DenseChain.capture",
+    "args": ["c","hg","ha","hx","hs","hb"]
+  },
+  {
+    "label": "Earlier.cover_of_dense_union",
+    "vars": [
+      "(M : TopologyByExample.Forcing.CTM.{u})",
+      "(P : TopologyByExample.Forcing.ForcingPoset M.carrier)",
+      "(δ A : ZFSet.{u}) (Q : δ → TopologyByExample.Forcing.ForcingPoset M.carrier)",
+      "(i : ∀ α, TopologyByExample.Forcing.CompleteEmbedding (Q α) P) (c : TopologyByExample.Forcing.StageCapture.DenseChain i)",
+      "(ha : A ∈ M.carrier)",
+      "(s : ZFSet.{u}) (hs : s ∈ M.carrier) (hn : TopologyByExample.Forcing.IsName P.P s)",
+      "(a : P.completion)",
+      "(h : ∀ G, ∀ hg : TopologyByExample.Forcing.IsGeneric P G, hg.point a → TopologyByExample.Forcing.val G s ⊆ A ∧ TopologyByExample.Forcing.StageCapture.BoundedMaps (M.extend P hg).carrier (TopologyByExample.Forcing.val G s) δ)"
+    ],
+    "target": "IsLUB (Set.range (fun α ↦ a ⊓ (TopologyByExample.Forcing.Earlier.request (i α) hs).value)) a",
+    "proof": "TopologyByExample.Forcing.Earlier.cover_of_dense_union",
+    "args": ["c","ha","hs","hn","a","h"]
+  },
+  {
+    "label": "ForcingPoset.uniform_name_iff",
+    "vars": [
+      "(M : TopologyByExample.Forcing.CTM.{u})",
+      "(P : TopologyByExample.Forcing.ForcingPoset M.carrier)",
+      "(R : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop) (hr : TopologyByExample.Forcing.PureFormula R)",
+      "(ν : ℕ → ZFSet.{u}) (hm : ∀ k, ν k ∈ M.carrier) (hn : ∀ k, TopologyByExample.Forcing.IsName P.P (ν k))",
+      "(q : ZFSet.{u}) (hq : q ∈ P.P)"
+    ],
+    "target": "(∀ G, ∀ hg : TopologyByExample.Forcing.IsGeneric P G, q ∈ G → ∃ x ∈ (M.extend P hg).carrier, R (M.extend P hg).carrier (TopologyByExample.Forcing.envCons x (TopologyByExample.Forcing.val G ∘ ν))) ↔ ∃ t ∈ M.carrier, TopologyByExample.Forcing.IsName P.P t ∧ ∀ G, ∀ hg : TopologyByExample.Forcing.IsGeneric P G, q ∈ G → R (M.extend P hg).carrier (TopologyByExample.Forcing.envCons (TopologyByExample.Forcing.val G t) (TopologyByExample.Forcing.val G ∘ ν))",
+    "proof": "TopologyByExample.Forcing.ForcingPoset.uniform_name_iff",
+    "args": ["P","hr","hm","hn","hq"]
+  },
+  {
+    "label": "ForcedPosetData.twoStep_dense_bound",
+    "vars": [
+      "(M : TopologyByExample.Forcing.CTM.{u})",
+      "(P : TopologyByExample.Forcing.ForcingPoset M.carrier)",
+      "(D : TopologyByExample.Forcing.ForcedPosetData M P)",
+      "(I A κ : ZFSet.{u}) (hi : I ∈ M.carrier)",
+      "(h : ∀ G, ∀ hg : TopologyByExample.Forcing.IsGeneric P G, ∃ f ∈ (M.extend P hg).carrier, ZFSet.IsFunc I (D.eval hg).P f ∧ (D.eval hg).IsDense (TopologyByExample.Forcing.ran f))",
+      "(ha : A ∈ M.carrier) (hs : A ⊆ P.P) (hd : P.IsDense A)",
+      "(hk : κ ∈ M.carrier) (hb : TopologyByExample.Forcing.HasInjectionIn M.carrier A κ)"
+    ],
+    "target": "∃ E ∈ M.carrier, E ⊆ (TopologyByExample.Forcing.twoStepPoset M P D).P ∧ (TopologyByExample.Forcing.twoStepPoset M P D).IsDense E ∧ TopologyByExample.Forcing.HasInjectionIn M.carrier E (ZFSet.prod κ I)",
+    "proof": "TopologyByExample.Forcing.ForcedPosetData.twoStep_dense_bound",
+    "args": ["D","hi","h","ha","hs","hd","hk","hb"]
+  },
+  {
+    "label": "ForcedPosetData.twoStep_dense_bound_of_size",
+    "vars": [
+      "(M : TopologyByExample.Forcing.CTM.{u})",
+      "(P : TopologyByExample.Forcing.ForcingPoset M.carrier)",
+      "(D : TopologyByExample.Forcing.ForcedPosetData M P)",
+      "(I A κ : ZFSet.{u}) (hi : I ∈ M.carrier)",
+      "(h : ∀ G, ∀ hg : TopologyByExample.Forcing.IsGeneric P G, ∃ B ∈ (M.extend P hg).carrier, B ⊆ (D.eval hg).P ∧ (D.eval hg).IsDense B ∧ TopologyByExample.Forcing.HasInjectionIn (M.extend P hg).carrier B I)",
+      "(ha : A ∈ M.carrier) (hs : A ⊆ P.P) (hd : P.IsDense A)",
+      "(hk : κ ∈ M.carrier) (hb : TopologyByExample.Forcing.HasInjectionIn M.carrier A κ)"
+    ],
+    "target": "∃ E ∈ M.carrier, E ⊆ (TopologyByExample.Forcing.twoStepPoset M P D).P ∧ (TopologyByExample.Forcing.twoStepPoset M P D).IsDense E ∧ TopologyByExample.Forcing.HasInjectionIn M.carrier E (ZFSet.prod κ I)",
+    "proof": "TopologyByExample.Forcing.ForcedPosetData.twoStep_dense_bound_of_size",
+    "args": ["D","hi","h","ha","hs","hd","hk","hb"]
+  },
+  {
+    "label": "ForcingPoset.IsDenselyHomogeneous.top_of_invariant",
+    "vars": [
+      "(M : TopologyByExample.Forcing.CTM.{u})",
+      "(P : TopologyByExample.Forcing.ForcingPoset M.carrier)",
+      "(h : P.IsDenselyHomogeneous) (a : P.completion) (ha : a ≠ ⊥)",
+      "(hi : ∀ i : TopologyByExample.Forcing.CompleteEmbedding P P, i.RegularDense → i.internalHom a = a)"
+    ],
+    "target": "a = ⊤",
+    "proof": "TopologyByExample.Forcing.ForcingPoset.IsDenselyHomogeneous.top_of_invariant",
+    "args": ["h","ha","hi"]
+  },
+  {
+    "label": "UniverseProfile.unique_of_homogeneous",
+    "vars": [
+      "(M : TopologyByExample.Forcing.CTM.{u})",
+      "(P : TopologyByExample.Forcing.ForcingPoset M.carrier)",
+      "(h : P.IsDenselyHomogeneous) (v w : TopologyByExample.Forcing.UniverseProfile)",
+      "(hv : v.value P ≠ ⊥) (hw : w.value P ≠ ⊥)"
+    ],
+    "target": "v = w",
+    "proof": "TopologyByExample.Forcing.UniverseProfile.unique_of_homogeneous",
+    "args": ["h","hv","hw"]
+  },
+  {
+    "label": "UniverseProfile.not_homogeneous_of_snapshot",
+    "vars": [
+      "(M : TopologyByExample.Forcing.CTM.{u})",
+      "(P : TopologyByExample.Forcing.ForcingPoset M.carrier)",
+      "(h : TopologyByExample.Forcing.UniverseProfile.Spectrum P TopologyByExample.Forcing.UniverseProfile.snapshot)"
+    ],
+    "target": "¬ P.IsDenselyHomogeneous",
+    "proof": "TopologyByExample.Forcing.UniverseProfile.not_homogeneous_of_snapshot",
+    "args": ["h"]
+  },
+  {
+    "label": "Earlier.between_map",
+    "vars": [
+      "(M : TopologyByExample.Forcing.CTM.{u})",
+      "(P Q T : TopologyByExample.Forcing.ForcingPoset M.carrier)",
+      "(i : TopologyByExample.Forcing.CompleteEmbedding P Q)",
+      "(j : TopologyByExample.Forcing.CompleteEmbedding Q T)",
+      "(s : ZFSet.{u}) (hs : s ∈ M.carrier)",
+      "(hn : TopologyByExample.Forcing.IsName Q.P s)"
+    ],
+    "target": "TopologyByExample.Forcing.Joint.value (TopologyByExample.Forcing.Earlier.between i j (j.mapName_mem hs)) = j.internalHom ((TopologyByExample.Forcing.Earlier.stage i).value hs)ᶜ",
+    "proof": "TopologyByExample.Forcing.Earlier.between_map",
+    "args": ["i","j","hs","hn"]
+  },
+  {
+    "label": "Earlier.product_between",
+    "vars": [
+      "(M : TopologyByExample.Forcing.CTM.{u})",
+      "(P Q T : TopologyByExample.Forcing.ForcingPoset M.carrier)",
+      "(j : TopologyByExample.Forcing.CompleteEmbedding (TopologyByExample.Forcing.prodPoset P Q) T) (h : Q.Splits)"
+    ],
+    "target": "TopologyByExample.Forcing.Joint.value (TopologyByExample.Forcing.Earlier.between (TopologyByExample.Forcing.prodInl P Q) j (j.mapName_mem ((TopologyByExample.Forcing.prodInr P Q).mapName_mem (TopologyByExample.Forcing.gDot_mem Q)))) = ⊤",
+    "proof": "TopologyByExample.Forcing.Earlier.product_between",
+    "args": ["j","h"]
+  },
+  {
+    "label": "ForcingPoset.IsDenselyHomogeneous.boolean",
+    "vars": [
+      "(M : TopologyByExample.Forcing.CTM.{u})",
+      "(P : TopologyByExample.Forcing.ForcingPoset M.carrier)",
+      "(h : P.IsDenselyHomogeneous)"
+    ],
+    "target": "P.booleanPoset.IsDenselyHomogeneous",
+    "proof": "TopologyByExample.Forcing.ForcingPoset.IsDenselyHomogeneous.boolean",
+    "args": ["h"]
+  },
+  {
+    "label": "UniverseProfile.not_homogeneous_of_boolean_snapshot",
+    "vars": [
+      "(M : TopologyByExample.Forcing.CTM.{u})",
+      "(P : TopologyByExample.Forcing.ForcingPoset M.carrier)",
+      "(h : TopologyByExample.Forcing.UniverseProfile.Spectrum P.booleanPoset TopologyByExample.Forcing.UniverseProfile.snapshot)"
+    ],
+    "target": "¬ P.IsDenselyHomogeneous",
+    "proof": "TopologyByExample.Forcing.UniverseProfile.not_homogeneous_of_boolean_snapshot",
+    "args": ["h"]
+  },
+  {"label":"Earlier.Source.le_value","vars":[],"target":null,"proof":"TopologyByExample.Forcing.Earlier.Source.le_value","args":[]},
+  {"label":"Earlier.request_bounded","vars":[],"target":null,"proof":"TopologyByExample.Forcing.Earlier.request_bounded","args":[]},
+  {"label":"Earlier.between_value","vars":[],"target":null,"proof":"TopologyByExample.Forcing.Earlier.between_value","args":[]},
+  {"label":"Earlier.strict_value","vars":[],"target":null,"proof":"TopologyByExample.Forcing.Earlier.strict_value","args":[]},
+  {"label":"Earlier.absent","vars":[],"target":null,"proof":"TopologyByExample.Forcing.Earlier.absent","args":[]},
+  {"label":"Earlier.no_uniform_check","vars":[],"target":null,"proof":"TopologyByExample.Forcing.Earlier.no_uniform_check","args":[]},
+  {"label":"StageCapture.capture","vars":[],"target":null,"proof":"TopologyByExample.Forcing.StageCapture.capture","args":[]},
+  {"label":"StageCapture.boundedMaps_of_regular","vars":[],"target":null,"proof":"TopologyByExample.Forcing.StageCapture.boundedMaps_of_regular","args":[]},
+  {"label":"StageCapture.finiteSupport","vars":[],"target":null,"proof":"TopologyByExample.Forcing.StageCapture.finiteSupport","args":[]},
+  {"label":"StageCapture.countableSupport","vars":[],"target":null,"proof":"TopologyByExample.Forcing.StageCapture.countableSupport","args":[]},
+  {"label":"StageCapture.finiteSupport_family","vars":[],"target":null,"proof":"TopologyByExample.Forcing.StageCapture.finiteSupport_family","args":[]},
+  {"label":"StageCapture.countableSupport_family","vars":[],"target":null,"proof":"TopologyByExample.Forcing.StageCapture.countableSupport_family","args":[]},
+  {"label":"fsIter_aleph1_subset_stage","vars":[],"target":null,"proof":"TopologyByExample.Forcing.fsIter_aleph1_subset_stage","args":[]},
+  {"label":"csIter_catch_aleph1_set","vars":[],"target":null,"proof":"TopologyByExample.Forcing.csIter_catch_aleph1_set","args":[]},
+  {"label":"ForcingPoset.IsDenselyHomogeneous.of_homogeneous","vars":[],"target":null,"proof":"TopologyByExample.Forcing.ForcingPoset.IsDenselyHomogeneous.of_homogeneous","args":[]},
+  {"label":"BooleanStage.dense_labels_iff","vars":[],"target":null,"proof":"TopologyByExample.Forcing.BooleanStage.dense_labels_iff","args":[]},
+  {"label":"BooleanStage.dense_bound","vars":[],"target":null,"proof":"TopologyByExample.Forcing.BooleanStage.dense_bound","args":[]},
+  {"label":"ForcedPosetData.dense_labels_of_name","vars":[],"target":null,"proof":"TopologyByExample.Forcing.ForcedPosetData.dense_labels_of_name","args":[]},
+  {"label":"ForcedPosetData.dense_enumeration_name","vars":[],"target":null,"proof":"TopologyByExample.Forcing.ForcedPosetData.dense_enumeration_name","args":[]}
+]

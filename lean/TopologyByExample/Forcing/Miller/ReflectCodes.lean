@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Miller.ReflectStage
+public import TopologyByExample.Forcing.Boolean.Evaluation
 
 /-!
 # Names for subsets of ground sets
@@ -97,17 +98,8 @@ any transitive model containing the generic extension. -/
 theorem eval_def {G : Set ZFSet.{u}} (hG : IsGeneric P G)
     {N : Set ZFSet.{u}} [TransitiveModel N]
     (h : genericExtension A P.P G ⊆ N) {C : ZFSet.{u}} (hc : C ∈ A) :
-    Definable2 N (fun σ x ↦ σ ∈ C ∧ IsName P.P σ ∧ val G σ = x) := by
-  obtain ⟨E, he, hen, hv⟩ := exists_evalGraph_name P hc
-  have hm : val G E ∈ N := h ⟨_, he, hen, rfl⟩
-  refine (Delta0Pred.pair_mem_const trans nonempty hm 0 1).toDefinable.of_iff fun ρ _ ↦ ?_
-  rw [hv hG.one_mem]
-  constructor
-  · rintro ⟨τ, ht, htn, heq⟩
-    obtain ⟨rfl, hval⟩ := ZFSet.pair_inj.mp heq
-    exact ⟨ht, htn, hval.symm⟩
-  · rintro ⟨hσ, hn, hval⟩
-    exact ⟨_, hσ, hn, by rw [hval]⟩
+    Definable2 N (fun σ x ↦ σ ∈ C ∧ IsName P.P σ ∧ val G σ = x) :=
+  P.eval_def hG h hc
 
 /-- Valuation restricted to codes of subsets. -/
 theorem code_eval_def {G : Set ZFSet.{u}} (hG : IsGeneric P G)

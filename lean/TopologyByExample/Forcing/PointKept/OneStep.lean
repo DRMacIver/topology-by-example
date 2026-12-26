@@ -160,29 +160,47 @@ theorem poset_congr (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V) (hY' : Y' ∈ 
   congr 1
   rw [h]
 
-/-- **The splitting posets have the one-step property for all points and all sequences of
-lengths.** -/
-theorem exists_oneStepR (hl : D.N = MeasuredQSet.labels) (hthin : D.sys.Thins)
-    (hnar : Narrow D.sys.fix) : ∃ z₀ ∈ M, ∀ (W : CTM.{u}) (hMW : M ⊆ W.carrier),
-      aleph1In W.carrier = aleph1In M → ∀ κ ∈ W.carrier, IsRegularCardinalIn W.carrier κ →
-        aleph1In W.carrier ∈ κ → ∀ {Y : ZFSet.{u}} (hY : Y ∈ W.carrier),
-          powersetIn W.carrier (powersetIn W.carrier (D.poset hMW omega_mem hY).P) ∈
-            heredCardLtIn W.carrier κ → ∀ (l : ℕ → ℕ) (x : ℕ → Bool),
-              {i | x i = true} ∈ reals W.carrier →
-                OneStepR W (pointSystem x) (rates l) (D.poset hMW omega_mem hY)
-                  (ZFSet.pair z₀ (heredCardLtIn W.carrier κ)) := by
-  refine ⟨pack [primSet, D.full, D.β, D.E, D.x, aleph1In M, lengths, extensions, codeSet],
-    pack_mem (by simp [primSet_mem, Params.full_mem, D.β_mem, D.E_mem, D.family.mem,
-      aleph1In_mem, lengths_mem, extensions_mem, codeSet_mem]), ?_⟩
-  intro W hMW ha κ hκ hκr hκ1 Y hY hpow l x hx
-  by_cases hv : D.Valid W.carrier
-  swap
-  · exact oneStepR_of_trivial (fun p hp ↦ eq_full_of_not_valid hMW hv hp) hx _
-  rename_i θ N 𝒲 𝒟 r g c n
-  intro hθ hreg h1 hpowθ hN hPc hPo hz hTN hRN hg hDN _ hD hWR hrN _ hi hf
+section Settings
+
+variable {W : CTM.{u}} {Q : ForcingPoset W.carrier} {z : ZFSet.{u}} {x : ℕ → Bool}
+
+/-- **Points.** The poset has the one-step property for points if in each submodel there are
+parameters which give it. -/
+theorem oneStepR_points_of_settings (hx : {i | x i = true} ∈ reals W.carrier)
+    (hz : ∀ θ N, PPointLimit.Model W.carrier θ N → z ∈ N → primSet ∈ N)
+    (h : ∀ θ N, ArithModel W.carrier θ N → Q.P ∈ N → z ∈ N → rates.{u} l ∈ N →
+      ∃ (V : Set ZFSet.{u}) (_ : TransitiveModel V) (D : Params V) (Y H : ZFSet.{u})
+        (hS : Setting D W.carrier ZFSet.omega Y H θ N l),
+          D.poset hS.sub hS.T_mem hS.Y_mem = Q) :
+    OneStepR W (pointSystem x) (rates l) Q z := by
+  intro θ N 𝒲 𝒟 r g c n hθ hreg h1 hpowθ hN hPc hPo hzN hTN hRN hg hDN _ hD hWR hrN _ hi hf
   have hm : PPointLimit.Model W.carrier θ N := ⟨hθ, hreg, h1, hN⟩
-  obtain ⟨hz0, hHN⟩ := elemSubmodel_pair_proj_mem hθ hreg hN.2.2 hz
-  have hpk := mem_of_pack_mem hm hz0
+  obtain ⟨V, _, D, Y, H, hS, rfl⟩ := h θ N ⟨hm, hz θ N hm hzN⟩ hPc hzN hRN
+  exact hS.exists_kept hpowθ ⟨hPc, hPo⟩ hTN hx hRN hg hDN hD hWR hrN hi hf
+
+end Settings
+
+/-- The set of the parameters of the splitting posets, for submodels. -/
+noncomputable def params (D : Params M) : ZFSet.{u} :=
+  pack [primSet, D.full, D.β, D.E, D.x, aleph1In M, lengths, extensions, codeSet]
+
+/-- The set of the parameters belongs to the ground model. -/
+theorem params_mem (D : Params M) : params D ∈ M :=
+  pack_mem (by simp [primSet_mem, Params.full_mem, D.β_mem, D.E_mem, D.family.mem,
+    aleph1In_mem, lengths_mem, extensions_mem, codeSet_mem])
+
+/-- **A submodel which contains the parameters and the set of conditions gives a setting.** -/
+theorem exists_setting (hl : D.N = MeasuredQSet.labels) (hthin : D.sys.Thins)
+    (hnar : Narrow D.sys.fix) {W : CTM.{u}} (hMW : M ⊆ W.carrier) (hv : D.Valid W.carrier)
+    {κ : ZFSet.{u}} (hκ : κ ∈ W.carrier) (hκr : IsRegularCardinalIn W.carrier κ)
+    (hκ1 : aleph1In W.carrier ∈ κ) (hY : Y ∈ W.carrier)
+    (hpow : powersetIn W.carrier (powersetIn W.carrier (D.poset hMW omega_mem hY).P) ∈
+      heredCardLtIn W.carrier κ) (hm : PPointLimit.Model W.carrier θ N)
+    (hPc : (D.poset hMW omega_mem hY).P ∈ N) (hHN : heredCardLtIn W.carrier κ ∈ N)
+    (hz : params D ∈ N) (hlN : Ar (reals N) fun p : ℕ × ℕ ↦ l p.1 = p.2) :
+    ∃ (Y' : ZFSet.{u}) (hS : Setting D W.carrier ZFSet.omega Y' (heredCardLtIn W.carrier κ) θ N l),
+      D.poset hS.sub hS.T_mem hS.Y_mem = D.poset hMW omega_mem hY := by
+  have hpk := mem_of_pack_mem hm hz
   simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hpk
   obtain ⟨hprim, hfull, hβ, hE, hxN, hΩ, hlen, hext, hcode⟩ := hpk
   have hA : ArithModel W.carrier θ N := ⟨hm, hprim⟩
@@ -200,12 +218,34 @@ theorem exists_oneStepR (hl : D.N = MeasuredQSet.labels) (hthin : D.sys.Thins)
   have hS : Setting D W.carrier ZFSet.omega Y' (heredCardLtIn W.carrier κ) θ N l := by
     refine ⟨hMW, omega_mem, hY'W, hA, hv, he.symm ▸ hL, ⟨?_, hHN, hfull, hβ, hE, hΩ, hωN, hY', hωN,
       hA.nat 0, hlen, hext, hcode, prod_mem_submodel hm hωN hωN, prod_mem_submodel hm hΩ hωN,
-      prod_mem_submodel hm ?_ hHN⟩, hxN, ar_of_rates hA hRN, hl, hthin, hnar⟩
+      prod_mem_submodel hm ?_ hHN⟩, hxN, hlN, hl, hthin, hnar⟩
     · exact (congrArg (· ∈ N) he).mpr hPc
     · exact (congrArg (· ∈ N) he).mpr hPc
-  have hQ := poset_congr hMW (omega_mem (M := W.carrier)) hY hY'W he
-  have key := hS.exists_kept (x := x) (𝒟 := 𝒟) (𝒲 := 𝒲) (r := r) (g := g) (c := c) (n := n)
-  rw [hQ] at key
-  exact key hpowθ ⟨hPc, hPo⟩ hTN hx hRN hg hDN hD hWR hrN hi hf
+  exact ⟨Y', hS, poset_congr hMW (omega_mem (M := W.carrier)) hY hY'W he⟩
+
+/-- **The splitting posets have the one-step property for all points and all sequences of
+lengths.** -/
+theorem exists_oneStepR (hl : D.N = MeasuredQSet.labels) (hthin : D.sys.Thins)
+    (hnar : Narrow D.sys.fix) : ∃ z₀ ∈ M, ∀ (W : CTM.{u}) (hMW : M ⊆ W.carrier),
+      aleph1In W.carrier = aleph1In M → ∀ κ ∈ W.carrier, IsRegularCardinalIn W.carrier κ →
+        aleph1In W.carrier ∈ κ → ∀ {Y : ZFSet.{u}} (hY : Y ∈ W.carrier),
+          powersetIn W.carrier (powersetIn W.carrier (D.poset hMW omega_mem hY).P) ∈
+            heredCardLtIn W.carrier κ → ∀ (l : ℕ → ℕ) (x : ℕ → Bool),
+              {i | x i = true} ∈ reals W.carrier →
+                OneStepR W (pointSystem x) (rates l) (D.poset hMW omega_mem hY)
+                  (ZFSet.pair z₀ (heredCardLtIn W.carrier κ)) := by
+  refine ⟨params D, params_mem D, ?_⟩
+  intro W hMW ha κ hκ hκr hκ1 Y hY hpow l x hx
+  by_cases hv : D.Valid W.carrier
+  swap
+  · exact oneStepR_of_trivial (fun p hp ↦ eq_full_of_not_valid hMW hv hp) hx _
+  refine oneStepR_points_of_settings hx (fun θ N hm hz ↦ mem_of_pack_mem hm
+    (elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 hz).1 _ (.head _))
+    fun θ N hA hPc hz hRN ↦ ?_
+  have hm := hA.model
+  obtain ⟨hz0, hHN⟩ := elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 hz
+  obtain ⟨Y', hS, he⟩ := exists_setting hl hthin hnar hMW hv hκ hκr hκ1 hY hpow hm hPc hHN hz0
+    (ar_of_rates hA hRN)
+  exact ⟨_, _, D, Y', _, hS, he⟩
 
 end TopologyByExample.Forcing.PointKept

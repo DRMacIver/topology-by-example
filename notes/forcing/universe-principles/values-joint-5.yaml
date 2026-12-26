@@ -1,0 +1,23 @@
+# From joint-values-5.md. No second reader. N => B is not decided there. All entries say that N fails in a recorded universe of ~B.
+principles: []
+rules: []
+recorded: []
+variants:
+- {id: dow-efimov-not-N, values: '~BN, ~C, ~D, Hu, R, M, ~X, ~O, ~A, ~B, ~K, ~N', kind: paper, checked: false, source: 'joint-values-5.md 1.3; the universe dow-efimov of values-B.yaml'}
+- {id: efimov-1-Q-T-not-N, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, ~E, ~Z, ~Co, ~O, ~Pa, ~A, ~B, ~K, ~N', kind: paper, checked: false, source: 'joint-values-5.md 1.3; the universe efimov-1-Q-T of values-B.yaml'}
+- {id: efimov-5-Q-T-not-N, values: '~BN, ~X, D, ~C, Hu, Me, R, M, ~E, ~Z, ~Co, ~O, ~Pa, ~A, ~B, ~K, ~N', kind: paper, checked: false, source: 'joint-values-5.md 1.3; the universe efimov-5-Q-T of values-B.yaml'}
+- {id: efimov-8-Q-T-not-N, values: '~BN, ~X, D, ~C, ~Hu, Me, R, ~M, ~E, ~Z, ~Co, ~O, ~Pa, ~A, ~B, ~K, ~N', kind: paper, checked: false, source: 'joint-values-5.md 1.3; the universe efimov-8-Q-T of values-B.yaml'}
+- {id: narrow-7-Q-T-not-N, values: '~BN, ~X, D, ~C, ~Hu, Me, R, M, ~E, ~Z, ~Co, ~O, ~Pa, ~A, ~B, ~K, ~N', kind: paper, checked: false, source: 'joint-values-5.md 1.3; the universe narrow-7-Q-T of values-B.yaml'}
+- {id: qset-specialised-8-S-Q-not-N, values: '~BN, ~X, D, ~C, ~Hu, Me, R, ~M, ~E, ~Z, ~Co, O, ~Pa, ~A, ~B, ~K, ~N', kind: paper, checked: false, source: 'joint-values-5.md 1.3; the universe qset-specialised-8-S-Q of values-B.yaml'}
+- {id: narrow-specialised-7-S-Q-not-N, values: '~BN, ~X, D, ~C, ~Hu, Me, R, M, ~E, ~Z, ~Co, O, ~Pa, ~A, ~B, ~K, ~N', kind: paper, checked: false, source: 'joint-values-5.md 1.3; the universe narrow-specialised-7-S-Q of values-B.yaml'}
+- {id: cc-5-S-Q-not-N, values: '~BN, ~X, D, ~C, Hu, Me, R, M, ~E, ~Z, ~Co, O, ~Pa, ~A, ~B, ~K, ~N', kind: paper, checked: false, source: 'joint-values-5.md 1.3; the universe cc-5-S-Q of values-B.yaml'}
+- {id: cc-1-S-Q-not-N, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, ~E, ~Z, ~Co, O, ~Pa, ~A, ~B, ~K, ~N', kind: paper, checked: false, source: 'joint-values-5.md 1.3; the universe cc-1-S-Q of values-B.yaml'}
+- {id: cc-coherent-5-S-not-N, values: '~BN, ~X, D, ~C, Hu, Me, R, M, E, ~Z, ~Co, O, ~Pa, ~A, ~B, ~K, ~N', kind: paper, checked: false, source: 'joint-values-5.md 1.3; the universe cc-coherent-5-S of values-B.yaml'}
+- {id: cc-coherent-1-S-not-N, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~Co, O, ~Pa, ~A, ~B, ~K, ~N', kind: paper, checked: false, source: 'joint-values-5.md 1.3; the universe cc-coherent-1-S of values-B.yaml'}
+- {id: universal-tree-5-S-power-not-N, values: '~BN, X, D, ~C, Hu, Me, R, M, E, ~Z, ~Co, O, ~Pa, ~A, ~B, ~K, ~N', kind: paper, checked: false, source: 'joint-values-5.md 1.3; the universe universal-tree-5-S-power of values-B.yaml'}
+- {id: universal-tree-7-S-power-not-N, values: '~BN, X, D, ~C, ~Hu, Me, R, M, E, ~Z, ~Co, O, ~Pa, ~A, ~B, ~K, ~N', kind: paper, checked: false, source: 'joint-values-5.md 1.3; the universe universal-tree-7-S-power of values-B.yaml'}
+- {id: universal-tree-8-S-power-not-N, values: '~BN, X, D, ~C, ~Hu, Me, R, ~M, E, ~Z, ~Co, O, ~Pa, ~A, ~B, ~K, ~N', kind: paper, checked: false, source: 'joint-values-5.md 1.3; the universe universal-tree-8-S-power of values-B.yaml'}
+- {id: universal-tree-1-S-power-not-N, values: '~BN, X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~Co, O, ~Pa, ~A, ~B, ~K, ~N', kind: paper, checked: false, source: 'joint-values-5.md 1.3; the universe universal-tree-1-S-power of values-B.yaml'}
+- {id: measured-supports-11P-Q-T-not-N, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, ~Co, ~O, Pa, ~A, ~B, ~N', kind: paper, checked: false, source: 'joint-values-5.md 1.2; the universe measured-supports-11P-Q-T of values-B.yaml'}
+- {id: nsv-qset-cohen-tree-dow-space-not-N, values: '~BN, ~X, D, ~C, ~Hu, Me, R, ~M, ~E, ~Z, ~Co, ~O, ~Pa, C2, NS, NM, TT, ~J, ~A, ~B, ~K, ~L, ~T, ~I, ~V, ~N', kind: paper, checked: false, source: 'joint-values-5.md 1.4; the universe nsv-qset-cohen-tree-dow-space of values-joint-1.yaml'}
+- {id: promises-12-plain-T-not-N, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, ~M, E, ~Z, ~Co, ~O, ~Pa, ~A, ~B, ~N', kind: paper, checked: false, source: 'joint-values-5.md 1.4; the universe promises-12-plain-T of values-B.yaml'}

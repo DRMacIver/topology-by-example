@@ -131,7 +131,7 @@ private theorem exists_model (s : Prop) (M₀ : CTM.{u}) (hGCH₀ : GCHIn M₀.c
     (hdF ▸ hFc₀.in_larger_model hsub₀)
   obtain ⟨B, hRet, hB, hBl⟩ := exists_iteration hsub₀ hGCH hd hW hdZ hdF hI s hA hinc hdown hmono
   have hr : B.Ready d (ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) d.F) s := by
-    refine ⟨hd, hW, ?_, ?_, ?_, hI, hRet⟩
+    refine ⟨hd, hW, ?_, ?_, ?_, hI, Book.Returns.values hRet⟩
     · rw [hdZ, h1₀]
       exact HasInjectionIn.in_larger_model hCH₀ hsub₀
     · rw [hdZ]

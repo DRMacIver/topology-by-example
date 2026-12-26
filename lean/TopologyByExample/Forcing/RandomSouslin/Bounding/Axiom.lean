@@ -8,17 +8,19 @@ module
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Destroy
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Iteration
 public import TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import all TopologyByExample.Forcing.HechlerIteration.Book
 
 /-!
 # Martin's axiom for the posets which keep an unbounded family
 
-Let `B` be an increasing unbounded family of length `ω₁` in a model of GCH. A finite support
+Let `B` be an increasing unbounded family of length `ω₁` in a model of `2^ℵ₁ ≤ ℵ₂`. A finite support
 iteration of length `ω₂` whose iterands keep `B` keeps `B` unbounded. With bookkeeping, it gives
 a model of Martin's axiom for `ℵ₁` restricted to the ccc posets which keep `B`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+David R. MacIver. The uniform forcing formulation was added by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -217,9 +219,11 @@ private theorem evalRel_fullName {M : Set ZFSet.{u}} [TransitiveModel M] {G : ZF
     (ZFSet.pair_mem_prod.mpr ⟨hz, ZFSet.mem_singleton.mpr rfl⟩ : ZFSet.pair z {∅} ∈ fullName M)]
   exact ZFSet.mem_singleton.mpr rfl
 
-/-- Under GCH there is a bookkeeping function each value of which satisfies a definable condition
-`A` or is a given name `F₀`, and which uses every name satisfying `A` at all late stages. -/
-private theorem exists_book_default {M : Set ZFSet.{u}} [TransitiveModel M] (hGCH : GCHIn M)
+/-- If `2^ℵ₁ ≤ ℵ₂`, then there is a bookkeeping function each value of which satisfies a definable
+condition `A` or is a given name `F₀`, and which uses every name satisfying `A` at all late
+stages. -/
+private theorem exists_book_default {M : Set ZFSet.{u}} [TransitiveModel M]
+    (hp : HasInjectionIn M (powersetIn M (aleph1In M)) (aleph2In M))
     {A : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} (hA : Definable3 M A) {F₀ : ZFSet.{u}}
     (hF₀ : F₀ ∈ fsNicePreorders M) :
     ∃ book ∈ M, ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) book ∧
@@ -227,7 +231,7 @@ private theorem exists_book_default {M : Set ZFSet.{u}} [TransitiveModel M] (hGC
       ∀ F ∈ fsNicePreorders M, ∀ α₀ ∈ aleph2In M,
         (∀ α ∈ aleph2In M, α₀ ∈ α → A α (fsIterLe M book α) F) →
         ∃ α ∈ aleph2In M, α₀ ∈ α ∧ apply book α = F := by
-  obtain ⟨raw, hr, hrf, hrh⟩ := exists_fsBookkeeping_of_gch (M := M) hGCH
+  obtain ⟨raw, hr, hrf, hrh⟩ := exists_fsBookkeeping_of_pow1To2 (M := M) hp
   have hN : fsNicePreorders M ∈ M := fsNicePreorders_mem
   have hri := isFunction_of_isFunc hrf
   let Good (α l F : ZFSet.{u}) : Prop := ZFSet.pair α F ∈ raw ∧ F ∈ fsNicePreorders M ∧ A α l F
@@ -261,9 +265,10 @@ private theorem exists_book_default {M : Set ZFSet.{u}} [TransitiveModel M] (hGC
   · exact hri.2 _ _ _ h'.1 hp
   · exact (h' ⟨F, trans hN hF, hFG⟩).elim
 
-/-- Under GCH there is a bookkeeping function whose iterands keep a family `B` as long as it is
-unbounded, and which uses every name which gives keeping orders at all late stages. -/
-private theorem exists_keeping_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) {B : ZFSet.{u}}
+/-- If `2^ℵ₁ ≤ ℵ₂`, then there is a bookkeeping function whose iterands keep a family `B` as long as
+it is unbounded, and which uses every name which gives keeping orders at all late stages. -/
+private theorem exists_keeping_book (M : CTM.{u}) (hpow : HasInjectionIn M.carrier
+    (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier)) {B : ZFSet.{u}}
     (hB : B ∈ M.carrier) :
     ∃ (book : ZFSet.{u}) (hb : book ∈ M.carrier)
       (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
@@ -287,7 +292,7 @@ private theorem exists_keeping_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) {B : 
   let A (α le F : ZFSet.{u}) : Prop := FSBook.Loc M.carrier φ (ZFSet.pair ZFSet.omega B) α le ∅ F
   have hA : Definable3 M.carrier A :=
     ((FSBook.definable_loc φ hp 1 2 0 3).spec (empty_mem M.carrier)).of_iff fun _ _ ↦ Iff.rfl
-  obtain ⟨book, hb, hbf, hbA, hhit⟩ := exists_book_default hGCH hA fullName_mem
+  obtain ⟨book, hb, hbf, hbA, hhit⟩ := exists_book_default hpow hA fullName_mem
   refine ⟨book, hb, hbf, A, fun β hβ F hF h ↦ ⟨hβ, ?_⟩, fun β hβ K hK hu ↦ ?_, hhit⟩
   · refine FSBook.of_all_generic M hb hbf hβ (trans hN hF) hp fun K hK ↦ ?_
     have hs : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
@@ -303,27 +308,27 @@ private theorem exists_keeping_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) {B : 
 
 end Book
 
-/-- Let `B` be an increasing unbounded family of length `ω₁` in a model `M` of GCH. Some generic
-extension of `M` by a finite support iteration of length `ω₂` satisfies Martin's axiom for the ccc
-posets of size `ℵ₁` which keep `B`, and `B` is unbounded in it. -/
-theorem exists_keepingMartinAxiom (M : CTM.{u}) (hGCH : GCHIn M.carrier) {B : ZFSet.{u}}
+/-- One finite-support iteration works for all generics, keeping the specified
+increasing unbounded family and forcing the corresponding restricted axiom. -/
+theorem forcing_keepingMartinAxiom (M : CTM.{u}) (hpow : HasInjectionIn M.carrier
+    (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier)) {B : ZFSet.{u}}
     (hB : B ∈ M.carrier) (hinc : Increasing (aleph1In M.carrier) B)
     (h0 : Unbounded M.carrier (aleph1In M.carrier) B) :
-    ∃ (P : ForcingPoset M.carrier) (G : Set ZFSet.{u}) (hG : IsGeneric P G),
+    ∃ P : ForcingPoset M.carrier,
       HasCCC M.carrier P ∧ HasInjectionIn M.carrier P.P (aleph2In M.carrier) ∧
-      Unbounded (M.extend P hG).carrier (aleph1In M.carrier) B ∧
-      KeepingMartinAxiomIn (M.extend P hG).carrier B := by
-  obtain ⟨book, hb, hbf, A, hA, hbk, hhit⟩ := exists_keeping_book M hGCH hB
+      ∀ G (hG : IsGeneric P G),
+        Unbounded (M.extend P hG).carrier (aleph1In M.carrier) B ∧
+        KeepingMartinAxiomIn (M.extend P hG).carrier B := by
+  obtain ⟨book, hb, hbf, A, hA, hbk, hhit⟩ := exists_keeping_book M hpow hB
   have hU := unbounded_of_keepingOrder M hb hbf hB hinc h0 hbk
   let P := FilteredBook.final M hb hbf
-  obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
   have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ _
+  refine ⟨P, hccc, hasInjectionIn_fsDomain_aleph2, fun G hG ↦ ⟨hU _ _ G hG, ?_⟩⟩
   let N := (M.extend P hG).carrier
   have h1 : aleph1In N = aleph1In M.carrier := ccc_aleph1In_eq M P hccc hG
   have hs : M.carrier ⊆ N := subset_genericExtension P hG.one_mem
   have hp : ZFSet.pair ZFSet.omega B ∈ M.carrier := pair_mem omega_mem hB
-  refine ⟨P, G, hG, hccc, hasInjectionIn_fsDomain_aleph2, hU _ _ G hG,
-    fun Q hQc hQk hQ 𝒟 h𝒟 h𝒟i h𝒟d ↦ ?_⟩
+  intro Q hQc hQk hQ 𝒟 h𝒟 h𝒟i h𝒟d
   refine FilteredBook.exists_filter hb hbf hhit hG Q (h1 ▸ hQ)
     (fun π hπ l hl hπf hπ0 hπs hls hlπ ↦ ?_) h𝒟 (h1 ▸ h𝒟i) h𝒟d
   let σ : ℕ → ZFSet.{u} := envCons (aleph1In M.carrier) fun _ ↦ ZFSet.pair ZFSet.omega B
@@ -346,5 +351,35 @@ theorem exists_keepingMartinAxiom (M : CTM.{u}) (hGCH : GCHIn M.carrier) {B : ZF
     (property_iff (T := (M.extend _ hKg).carrier)
       (subset_genericExtension _ hKg.one_mem hB)).mp (hK K hKg)
   exact ⟨hA α hα F hF hK, stageGood_of_keepingOrder M hb hbf hα hF hK, hv⟩
+
+/-- Let `B` be an increasing unbounded family of length `ω₁` in a model `M` of
+`2^ℵ₁ ≤ ℵ₂`. Some generic
+extension of `M` by a finite support iteration of length `ω₂` satisfies Martin's axiom for the ccc
+posets of size `ℵ₁` which keep `B`, and `B` is unbounded in it. -/
+theorem exists_keepingMartinAxiom_of_pow (M : CTM.{u}) (hpow : HasInjectionIn M.carrier
+    (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier)) {B : ZFSet.{u}}
+    (hB : B ∈ M.carrier) (hinc : Increasing (aleph1In M.carrier) B)
+    (h0 : Unbounded M.carrier (aleph1In M.carrier) B) :
+    ∃ (P : ForcingPoset M.carrier) (G : Set ZFSet.{u}) (hG : IsGeneric P G),
+      HasCCC M.carrier P ∧ HasInjectionIn M.carrier P.P (aleph2In M.carrier) ∧
+      Unbounded (M.extend P hG).carrier (aleph1In M.carrier) B ∧
+      KeepingMartinAxiomIn (M.extend P hG).carrier B := by
+  obtain ⟨P, hccc, hP, h⟩ := forcing_keepingMartinAxiom M hpow hB hinc h0
+  obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
+  exact ⟨P, G, hG, hccc, hP, h G hG⟩
+
+
+/-- Let `B` be an increasing unbounded family of length `ω₁` in a model `M` of GCH. Some generic
+extension of `M` by a finite support iteration of length `ω₂` satisfies Martin's axiom for the ccc
+posets of size `ℵ₁` which keep `B`, and `B` is unbounded in it. -/
+theorem exists_keepingMartinAxiom (M : CTM.{u}) (hGCH : GCHIn M.carrier) {B : ZFSet.{u}}
+    (hB : B ∈ M.carrier) (hinc : Increasing (aleph1In M.carrier) B)
+    (h0 : Unbounded M.carrier (aleph1In M.carrier) B) :
+    ∃ (P : ForcingPoset M.carrier) (G : Set ZFSet.{u}) (hG : IsGeneric P G),
+      HasCCC M.carrier P ∧ HasInjectionIn M.carrier P.P (aleph2In M.carrier) ∧
+      Unbounded (M.extend P hG).carrier (aleph1In M.carrier) B ∧
+      KeepingMartinAxiomIn (M.extend P hG).carrier B :=
+  exists_keepingMartinAxiom_of_pow M
+    (hGCH _ aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In) hB hinc h0
 
 end TopologyByExample.Forcing

@@ -304,8 +304,6 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
         forcing_sentence="ocaSentence",
         forcing_module="TopologyByExample.Forcing.Examples.OCAFull",
         lean_prop="TopologyByExample.SetTheory.OCA",
-        zfc_independent_in_forcing=False,
-        requires_large_cardinal="supercompact cardinal",
         patterns=(r"\bOCA\b", r"Open Coloring Axiom", r"Open Colouring Axiom"),
     ),
     ForcingAxiomSpec(
@@ -678,6 +676,22 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
             "T", "T", "?", "?", "F", "?", "F", "F", "F", "F", "?", "?", "F", "?",
+            "F", "F", "F", "F",
+        ]),
+    ),
+    ForcingModelSpec(
+        # The theorem does not give the size of 2^c. The other values follow from MA(ℵ₁),
+        # c = 2^ℵ₁ = ℵ₂ and the absence of an NSV tower, as in Model 8.
+        id="model8a-oca-ma-aleph1",
+        number="8a",
+        name="OCA + MA(ℵ₁) + c = ℵ₂, from ZFC",
+        short_name="OCA+MA(ℵ₁)",
+        lean_module="TopologyByExample.Forcing.OCAZFC.Model",
+        lean_theorem="exists_ctm_oca_ma_aleph1",
+        large_cardinal_assumption="",
+        values=_model_values([
+            "F", "T", "F", "F", "?", "T", "F", "F", "T", "F", "T", "F",
+            "T", "T", "T", "?", "F", "?", "F", "F", "F", "F", "?", "?", "F", "?",
             "F", "F", "F", "F",
         ]),
     ),

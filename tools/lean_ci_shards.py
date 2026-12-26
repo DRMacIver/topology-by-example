@@ -104,7 +104,10 @@ WAVE0_MAX_DUP_S = 0.0
 SYNC_OVERHEAD_S = 22.0
 # Wave budgets which the auto-tuner tries. The larger ones are needed when the library is too large
 # for the smaller ones to finish within `max_waves`.
-TUNE_BUDGETS_S = (58.0, 62.0, 65.0, 68.0, 71.0, 74.0, 79.0, 84.0, 88.0, 94.0, 102.0, 110.0)
+TUNE_BUDGETS_S = (
+    58.0, 62.0, 65.0, 68.0, 71.0, 74.0, 79.0, 84.0, 88.0, 94.0, 102.0, 110.0,
+    120.0, 125.0, 135.0, 145.0, 160.0,
+)
 MIN_SPEED_RATIO = 0.55
 MAX_SPEED_RATIO = 2.00
 COLD_MAX_DIRECT_FILES = 80
