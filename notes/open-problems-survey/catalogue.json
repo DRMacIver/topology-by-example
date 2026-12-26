@@ -71575,8 +71575,8 @@
       ],
       "source_id": "todorcevic-1997-topics-in-topology",
       "locator": "Ch. III, Sec. 23, Ex. 1, p. 120",
-      "axioms_or_forcing_note": "Pure ZFC topological group embedding problem.",
-      "status_notes": "Surviving open problem. Literature check 2026-12-09: reported resolved (no, in ZFC) by P.-E. Caprace and Y. Cornulier, On embeddings into compactly generated groups, Pacific J. Math. 269 (2014), no. 2, 305-321; arXiv:1211.5509. Theorem 1.2 (p. 2; proof Prop. 4.1, pp. 6-8) and Theorem 1.3 (p. 2; proof Prop. 5.1, Prop. 5.4, Cor. 5.5, pp. 8-10); full text audited; not yet formalised here.",
+      "axioms_or_forcing_note": "ZFC. The assertion fails even for embeddings whose image need not be closed.",
+      "status_notes": "Disproved in ZFC. The permutation example of P.-E. Caprace and Y. Cornulier, On embeddings into compactly generated groups, Pacific J. Math. 269 (2014), 305–321, arXiv:1211.5509, Theorem 1.3 and Corollary 5.5, has only trivial continuous homomorphisms into compactly generated locally compact Hausdorff groups. The proof uses uniform control on images of three-cycles.",
       "rank": 2415,
       "id": "TBE-OP-2415"
     },

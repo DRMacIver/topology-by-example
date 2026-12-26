@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2415
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.LCEmbedding.refuted
+points: 60
+notes: >-
+  No. The locally compact Hausdorff σ-compact permutation group
+  of Caprace and Cornulier, arXiv:1211.5509, Theorem 1.3 and §5, admits
+  only trivial continuous homomorphisms into compactly generated locally
+  compact Hausdorff groups. A uniform compactness estimate on images of
+  cycles gives this obstruction directly.

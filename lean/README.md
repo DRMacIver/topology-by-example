@@ -162,6 +162,14 @@ set with no intermediate σ-compact set.
   under the Souslin operation in arbitrary spaces, using the two local
   category results extracted into `Theorems/LocalMeagre`.
 
+### Locally compact group embeddings
+
+* `Theorems/LCEmbedding` constructs a locally compact σ-compact
+  permutation group for which every continuous homomorphism into a
+  compactly generated locally compact Hausdorff group is trivial.
+  Compactness controls the images of three-cycles uniformly. Conjugation
+  by compact generators propagates the estimate to the whole target.
+
 ### Markov and Zariski topologies
 
 * `Theorems/MarkovGrid` constructs a central extension with a set of
