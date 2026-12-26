@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11433
+resolution: proved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CofinitePointSphere.op11433
+points: 10
+notes: >-
+  The cofinite-point extension of the ordinary two-sphere is a k₃-space
+  of covering dimension at most one. The inclusion of the open sphere
+  induces an injection on each homotopy group by replacement across a
+  contractible overlap, retaining a nontrivial second homotopy group.
