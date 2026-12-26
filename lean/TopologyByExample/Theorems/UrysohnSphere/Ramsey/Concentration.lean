@@ -145,16 +145,16 @@ private theorem hamming_change [DecidableEq A] (w v : Fin n → A) (k : Fin n)
   exact card_le_one.mpr fun a ha b hb ↦
     (heq a (mem_filter.mp ha).2).trans (heq b (mem_filter.mp hb).2).symm
 
-/-- In a sufficiently long word space, given finitely many sets and one arbitrary permutation
-for each set, there is a word whose image under each relevant permutation is close to the
-corresponding set. Only sets containing the word are relevant. -/
-public theorem exists_hamming_length (A ι : Type*) [Finite A] [Nonempty A] [DecidableEq A]
-    [Finite ι] {δ : ℝ} (hδ : 0 < δ) :
-    ∃ n : ℕ, 0 < n ∧ ∀ (σ : ι → Equiv.Perm (Fin n → A)) (S : ι → Set (Fin n → A)),
+universe u v
+
+/-- Fixing the error and number of tests suffices to choose a word length
+simultaneously for every nonempty finite alphabet. -/
+public theorem exists_uniform_hamming_length (ι : Type u) [Finite ι] {δ : ℝ} (hδ : 0 < δ) :
+    ∃ n : ℕ, 0 < n ∧ ∀ (A : Type v) [Finite A] [Nonempty A] [DecidableEq A]
+      (σ : ι → Equiv.Perm (Fin n → A)) (S : ι → Set (Fin n → A)),
       ∃ w, ∀ i, w ∈ S i → ∃ v ∈ S i, (hammingDist (σ i w) v : ℝ) < δ * n := by
   classical
   let := Fintype.ofFinite ι
-  let := Fintype.ofFinite A
   obtain ⟨n, hn⟩ := exists_nat_gt (Fintype.card ι * 4 / δ ^ 2)
   have hn' : (0 : ℝ) < n := lt_of_le_of_lt (by positivity) hn
   have hr : 0 < δ * n := mul_pos hδ hn'
@@ -163,7 +163,8 @@ public theorem exists_hamming_length (A ι : Type*) [Finite A] [Nonempty A] [Dec
     have h := (div_lt_iff₀ (sq_pos_of_pos hδ)).mp hn
     exact (mul_lt_mul_of_pos_right h hn').trans_eq (by ring)
   refine ⟨n, by exact_mod_cast hn', ?_⟩
-  intro σ S
+  intro A _ _ _ σ S
+  let := Fintype.ofFinite A
   let p (i : ι) (v : Fin n → A) := if v ∈ S i then (0 : ℝ) else δ * n
   let cost (i : ι) (w v : Fin n → A) := (hammingDist w v : ℝ) + p i v
   choose v hv using fun i w ↦ Finite.exists_min (cost i w)
@@ -187,5 +188,16 @@ public theorem exists_hamming_length (A ι : Type*) [Finite A] [Nonempty A] [Dec
     simp only [cost, p, ite_eq_right h] at hsmall
     exact (not_lt_of_ge (le_add_of_nonneg_left (Nat.cast_nonneg _))) hsmall
   exact ⟨_, hmem, by simpa only [cost, p, ite_eq_left hmem, add_zero] using hsmall⟩
+
+/-- In a sufficiently long word space, given finitely many sets and one arbitrary permutation
+for each set, there is a word whose image under each relevant permutation is close to the
+corresponding set. Only sets containing the word are relevant. -/
+public theorem exists_hamming_length (A : Type u) (ι : Type v)
+    [Finite A] [Nonempty A] [DecidableEq A]
+    [Finite ι] {δ : ℝ} (hδ : 0 < δ) :
+    ∃ n : ℕ, 0 < n ∧ ∀ (σ : ι → Equiv.Perm (Fin n → A)) (S : ι → Set (Fin n → A)),
+      ∃ w, ∀ i, w ∈ S i → ∃ v ∈ S i, (hammingDist (σ i w) v : ℝ) < δ * n := by
+  obtain ⟨n, hn, h⟩ := exists_uniform_hamming_length.{v, u} ι hδ
+  exact ⟨n, hn, h A⟩
 
 end TopologyByExample.Urysohn
