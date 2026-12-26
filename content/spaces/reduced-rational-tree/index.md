@@ -4,8 +4,8 @@ construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
-  type: TopologyByExample.RationalTree
-  module: TopologyByExample.Spaces.RationalTree
+  type: TopologyByExample.ReducedRationalTree
+  module: TopologyByExample.Spaces.ReducedRationalTree
 forms:
   subject: the tree of rational choices
 ---

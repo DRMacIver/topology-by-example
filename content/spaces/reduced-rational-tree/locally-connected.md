@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.RationalTree.not_locallyConnected
+lean: TopologyByExample.ReducedRationalTree.not_locallyConnected
 ---
 Take the all-zero vertex of level zero and its sector $S(0,0,\mathbb Q)$.
 On this sector the map $(m,b)\mapsto b_0$ is continuous, since the
