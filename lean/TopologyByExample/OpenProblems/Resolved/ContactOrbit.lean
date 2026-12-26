@@ -183,12 +183,11 @@ private def shiftHomeo (a : G)
 /-- Each homeomorphism of the thin refinement comes from the action. An isolated
 selected ultrafilter is recognisable from the topology, and agreement on an open
 piece determines the group element. -/
-public theorem rigidity [Countable X] [Nonempty X]
+public theorem rigidity_moved [Countable X] [Nonempty X]
     {R : X → X → Prop} (eqv : Equivalence R)
     (inv : ∀ (g : G) (x y : X), R x y → R (g • x) (g • y))
     (sep : Separation R)
-    {D : Set X} (contact : Contact X D)
-    (fin : ∀ g : G, g ≠ 1 → {x ∈ D | R (g • x) x}.Finite)
+    (moved : ∀ g : G, g ≠ 1 → Contact X {x | ¬ R (g • x) x})
     (hc : ∀ g : G, Continuous (fun x : X ↦ g • x))
     (free : ThinTopology.Free F) (hits : ThinTopology.Hits F)
     (lim : ∀ q ∈ F, ∃ x, (q : Filter X) ≤ 𝓝 x)
@@ -252,11 +251,10 @@ public theorem rigidity [Countable X] [Nonempty X]
     obtain ⟨b, hx, hb⟩ := local_agree x
     have hbg : b = g := by
       by_contra h
-      have hf := fin (g⁻¹ * b) (fun he ↦ h (inv_mul_eq_one.mp he).symm)
-      apply contact _ _ isOpen_interior isOpen_interior hb hg
-      apply hf.subset
-      rintro y ⟨hyD, hy, hz⟩
-      refine ⟨hyD, ?_⟩
+      have hf := moved (g⁻¹ * b) (fun he ↦ h (inv_mul_eq_one.mp he).symm)
+      obtain ⟨y, hyD, hy, hz⟩ :=
+        (hf _ _ isOpen_interior isOpen_interior hb hg).nonempty
+      apply hyD
       have h1 := rel b y (closure_minimal interior_subset (closed b) hy)
       have h2 := rel g y (closure_minimal interior_subset (closed g) hz)
       simpa [mul_smul] using inv g⁻¹ _ _ (eqv.trans (eqv.symm h1) h2)
@@ -272,5 +270,34 @@ public theorem rigidity [Countable X] [Nonempty X]
   intro y hyy
   have hv : g • g⁻¹ • y ∈ closure U := h _ ⟨hyy, all _⟩
   simpa using hv
+
+/-- The finite fixed set criterion for rigidity. -/
+public theorem rigidity [Countable X] [Nonempty X]
+    {R : X → X → Prop} (eqv : Equivalence R)
+    (inv : ∀ (g : G) (x y : X), R x y → R (g • x) (g • y))
+    (sep : Separation R)
+    {D : Set X} (contact : Contact X D)
+    (fin : ∀ g : G, g ≠ 1 → {x ∈ D | R (g • x) x}.Finite)
+    (hc : ∀ g : G, Continuous (fun x : X ↦ g • x))
+    (free : ThinTopology.Free F) (hits : ThinTopology.Hits F)
+    (lim : ∀ q ∈ F, ∃ x, (q : Filter X) ≤ 𝓝 x)
+    (stable : ∀ g : G, ∀ q ∈ F, q.map (fun x ↦ g • x) ∈ F)
+    {x₀ : X} (reach : ∀ x : X, ∃ a : G, a • x₀ = x)
+    {p : Ultrafilter X} (hp : p ∈ F) (conv : (p : Filter X) ≤ 𝓝 x₀)
+    (cat : ∀ S ∈ p, IsClosed S → (interior S).Nonempty)
+    {A : Set X} (ha : A ∈ p) (iso : ∀ q ∈ F, A ∈ q → q = p)
+    (orbit : ∀ q ∈ F, ∀ B ∈ q, (∀ r ∈ F, B ∈ r → r = q) →
+      (∃ f : X → X, q = p.map f) →
+      ∃ g : G, q = p.map (fun x ↦ g • x))
+    (e : @Homeomorph X X (ThinTopology.topology F) (ThinTopology.topology F)) :
+    ∃ g : G, ∀ x, e x = g • x := by
+  refine rigidity_moved eqv inv sep ?_ hc free hits lim stable reach hp conv cat ha iso orbit e
+  intro g hg U V hu hv hU hV hfin
+  apply contact _ _ hu hv hU hV
+  apply ((fin g hg).union hfin).subset
+  rintro x ⟨hx, hw⟩
+  by_cases h : R (g • x) x
+  · exact .inl ⟨hx, h⟩
+  · exact .inr ⟨h, hw⟩
 
 end TopologyByExample.OpenProblems.Resolved.ContactRigid
