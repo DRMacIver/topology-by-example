@@ -127,7 +127,9 @@ private theorem lindelof_restriction (K : Subgroup G) [SeparableSpace K]
   exact ⟨⟨g, hg⟩, Subtype.ext (funext he)⟩
 
 omit [Group G] [IsTopologicalGroup G] in
-private theorem metrizable_of_separable_monolithic [T2Space G] [SeparableSpace G]
+/-- A separable countably compact Hausdorff space with countable networks on
+closures of countable sets is metrizable. -/
+theorem metrizable_of_separable_monolithic [T2Space G] [SeparableSpace G]
     [CountablyCompactSpace G] (h : IsAlephZeroMonolithic G) : MetrizableSpace G := by
   obtain ⟨D, hd, hD⟩ := exists_countable_dense G
   have hn := h D hd
