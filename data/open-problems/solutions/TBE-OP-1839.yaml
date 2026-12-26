@@ -16,4 +16,5 @@ notes: >-
   projections, ensures that every unbounded set accumulates from
   below at some point of uncountable cofinality. Applied to the tail
   minima of an ordinal injection, this prevents first countability
-  of its image if the injection is continuous.
+  of its image if the injection is continuous. This settles the case
+  ind = 0; the variants of Question 2.6 for Ind or dim are not addressed.

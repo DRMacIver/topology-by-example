@@ -1,5 +1,6 @@
 problem_id: TBE-OP-0643
-resolution: disproved
+resolution: literature_resolution
+side: disproved
 contributor: Evgenii Pavlov
 github: ep599
 agent: Codex
@@ -16,4 +17,7 @@ notes: >-
   Preserve function values on the remainder and encode the integer
   values as a null sequence added to the value at infinity. This embeds
   the function space into that of a one-point compactification of a
-  discrete space, an Eberlein compactum.
+  discrete space, an Eberlein compactum. K. Zakrzewski, Function spaces
+  on Corson-like compacta, https://arxiv.org/abs/2406.07452, Example
+  4.15, gives a closely similar compactum and embedding, without
+  referring to this question.

@@ -19,7 +19,9 @@ Keep the values on the latter unchanged and encode the other values
 as a null sequence added to the value at infinity. All the output
 coordinates now converge cofinitely to that value. This gives a linear
 topological embedding into the function space of an Eberlein compactum
-although Franklin's compactum is not even Corson.
+although Franklin's compactum is not even Corson. K. Zakrzewski,
+*Function spaces on Corson-like compacta* (arXiv:2406.07452), Example 4.15,
+gives a closely similar example.
 
 This file was written by Codex (OpenAI's GPT-6 model) under the direction
 of Evgenii Pavlov.
