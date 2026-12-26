@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.StationTransfer
+public import TopologyByExample.Forcing.Capture.Signs.Small.Probe
+public import TopologyByExample.Forcing.Capture.Signs.Small.StationSigns
 public import TopologyByExample.Forcing.Capture.Signs.Small.ArithmeticMove
 public import TopologyByExample.Forcing.Capture.Signs.Small.Canonical
 public import TopologyByExample.Forcing.Capture.Signs.Small.Images
@@ -276,16 +277,6 @@ theorem read_row {e : ZFSet.{u}} (he : e ∈ m.tests) (r : ℕ) :
 end Language
 
 section Transport
-
-/-- A constant, a parameter, an index and a value, as they occur in the code of a section. -/
-private theorem pure_entry (c x i y r : ℕ) : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
-    ZFSet.pair (ρ c) (ZFSet.pair (ZFSet.pair (ρ x) (ρ i)) (ρ y)) ∈ ρ r :=
-  (Shape.node (.var c) (.node (.node (.var x) (.var i)) (.var y))).mem r
-
-/-- Three nested pairs, as they occur in the code of an array with a double index. -/
-private theorem pure_twice (c x i y r : ℕ) : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
-    ZFSet.pair (ZFSet.pair (ZFSet.pair (ρ c) (ρ x)) (ρ i)) (ρ y) ∈ ρ r :=
-  (Shape.node (.node (.node (.var c) (.var x)) (.var i)) (.var y)).mem r
 
 variable (hk : ElemModel V θ N) (hS : S ∈ N) (hB : B ∈ N) (a : Algebra S B)
 

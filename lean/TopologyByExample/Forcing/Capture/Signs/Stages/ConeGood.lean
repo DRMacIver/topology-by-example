@@ -30,38 +30,6 @@ namespace TopologyByExample.Forcing
 open TransitiveModel Elementary CaptureFrame CaptureTraces CaptureSmall CaptureIteration
 open CaptureSmall.Program CaptureSmall.Germ CaptureSmall.JointCheck Capture.Trace Filter
 
-/-- One scheme realized in the guide gives both row laws, when the columns of
-the available tables are available. -/
-theorem CaptureSmall.JointStation.good_of_column {V : Set ZFSet.{u}} [TransitiveModel V]
-    {S X B D U k L W Y Z q : ZFSet.{u}} {N : Device.{u}} (p : JointStation V S X B U k)
-    (hn : N.Correct q) (hu : TestFilter B D U)
-    (ho : ∀ n ∈ ZFSet.omega, RowPull S L fun x ↦ ZFSet.pair x n)
-    (ha : Answer N S B D L (arraysOn S B S) p.s p.w q k Y Z U p.E p.Q p.c)
-    (hZ : Z ∈ B) (hw : W ∈ L) (hω : ZFSet.omega ⊆ W) (hy : W ⊆ Y) : p.Good L W Z := by
-  obtain ⟨b, _, hb, hh⟩ := ha
-  have hr {R : ZFSet.{u} → Prop} (h : Requires S b R D) :=
-    (p.letters.large R).mp (h.large hu.sub hb)
-  constructor
-  · intro v hv hv' t ht f hf hf' x hx hs y hy' he
-    rcases he with h | ⟨hm, he⟩
-    · have hl := (p.letters.large _).mp ((p.tables.fix hf' hx hy').mp h)
-      exact hl.mono fun _ h ↦ by rw [h]
-    have hw' : Levels.Wanted S (arraysOn S B S) p.E p.Q p.s p.w p.c k Z f x ↔ y ∈ Z := by
-      have hl : p.Label f x y := .inr ⟨hm, he⟩
-      refine ⟨?_, fun h ↦ ⟨y, h, hl⟩⟩
-      rintro ⟨z, hz, h⟩
-      exact (p.unique hf' hx).unique ⟨p.frame.alg.sub hZ hz, h⟩ ⟨hy', hl⟩ ▸ hz
-    have hl := hr ((hh W hw hω hy v hv (Check.basis_iff.mpr hv')).1 f hf hf'
-      _ (p.frame.alg.pair ht hx))
-    simp only [Literal, unpack_pair] at hl
-    exact hl.mono fun _ h ↦ (h (supported_iff.mpr hs) hm).trans hw'
-  intro v hv hv' e he t ht n d C hw' hd
-  obtain ⟨g, hg, heq⟩ := (ho _ (zfNat_mem_omega n)).series p.frame he
-  refine p.evaluates_small (e := g) hn (fun _ hz ↦ heq _ (p.frame.alg.pair ht hz))
-    hw' hd fun d hd n hn ↦ ?_
-  exact Requires.large ((hh W hw hω hy v hv (Check.basis_iff.mpr hv')).2 g hg d hd n hn t ht)
-    hu.sub hb
-
 /-- A numerical column of a table in an elementary submodel belongs to the submodel. -/
 theorem CaptureSmall.column_mem {V : Set ZFSet.{u}} [TransitiveModel V] {θ N S B : ZFSet.{u}}
     (hk : ElemModel V θ N) (hS : S ∈ N) (hB : B ∈ N) (a : Algebra S B) {n : ZFSet.{u}}
@@ -114,7 +82,7 @@ theorem cone_good (hm : c.Marked N e i δ) (hp : c.Passing V N e i δ) (hg : g �
     (Levels.row_pool hJ (s.club.1 hδ) (hm g hg)) (hm g hg) hω'
     ((Rule.grading_iff c.spec.accurate).mpr (he.symm ▸ a.approved hp))
   rw [he] at ha
-  exact (s.station.retag ht).good_of_column c.spec.accurate s.filter
+  exact (s.station.retag ht).good c.spec.accurate s.filter
     (fun n hn ↦ column_mem hk a.space a.algebra s.station.frame.alg hn) ha a.signs_mem
     (ZFSet.mem_inter.mpr ⟨hW, hWB⟩) hω
     (hs.trans (FreshPool.anti fun _ h ↦ (ZFSet.mem_inter.mp h).2))

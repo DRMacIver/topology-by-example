@@ -87,10 +87,9 @@ law between consecutive pools in the final sign argument. -/
 theorem labelLaw (p : ConeColumn c D i W R) (h : Prefix M V c.X c.S)
     (he : e ∈ M.carrier) (hin : IsInjection I (aleph1In M.carrier) e)
     (hi' : i ∈ M.carrier) (hsub : i ⊆ I) (hi : i ∈ I) (hη : η ∈ aleph1In M.carrier)
-    (hz : ∀ F ∈ V.carrier, F ⊆ ZFSet.prod D.poset.P
-      (stagePool c.S c.spec.w e (insert i i)) → ∀ y ∈ stagePool c.S c.spec.w e i,
-        LabelAt Z η F y ↔ ConeEntry V.carrier D.poset.P c.S (tests V.carrier c.X c.S)
-          (stagePool c.S c.spec.w e (insert i i)) R c.spec.w e i η F y) :
+    (hz : ReadsLabels V.carrier (aleph1In M.carrier) D.poset.P c.S c.spec.w e i Z
+      (ConeEntry V.carrier D.poset.P c.S (tests V.carrier c.X c.S)
+        (stagePool c.S c.spec.w e (insert i i)) R c.spec.w e i)) :
     LabelLaw D.poset (stagePool c.S c.spec.w e (insert i i))
       (stagePool c.S c.spec.w e i) (apply W η) Z η := by
   obtain ⟨a⟩ := p.station η hη
@@ -102,7 +101,7 @@ theorem labelLaw (p : ConeColumn c D i W R) (h : Prefix M V c.X c.S)
     h.sections h.full.ccc h.ch ht (fun _ ht ↦ (mem_freshPool.mp ht).1)
     (fun _ ↦ stagePool.fresh hg)
     (FreshPool.anti (Plan.sub_succ i))
-    (fun _ ↦ stagePool.here c.spec.distinct hin hsub hi) hz
+    (fun _ ↦ stagePool.here c.spec.distinct hin hsub hi) (hz η hη)
 
 end ConeColumn
 

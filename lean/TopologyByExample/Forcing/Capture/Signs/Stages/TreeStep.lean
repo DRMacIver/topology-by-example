@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeCross
 public import TopologyByExample.Forcing.Capture.Signs.Stages.GoodStations
 public import TopologyByExample.Forcing.Capture.Signs.Stages.StationLimit
-public import TopologyByExample.Forcing.Capture.Signs.Stages.StepColumn
+public import TopologyByExample.Forcing.Capture.Signs.Stages.NameSteps
 public import TopologyByExample.Forcing.Capture.Signs.Stages.TreeLabels
 
 /-!
@@ -253,39 +253,26 @@ theorem exists_node_tables {θ N A F : ZFSet.{u}} (h : Base V.carrier X S)
       exact h₁ t (hDS ht) n hn y hy G hG
     exact (hIff' hα e).mpr fun n hn t ht y hy G hG ↦ h₂ t ht n hn y hy G hG
   have hk' := hk.toElemModel
-  obtain ⟨α, hαN, hα, hex⟩ : ∃ α ∈ N, α ∈ Ω ∧ ∃ f ∈ tests V.carrier X S,
-      ∃ e ∈ tests V.carrier X S, ZFSet.IsFunc (ZFSet.prod S ZFSet.omega) T f ∧
-      NodeTable H.poset.P (ZFSet.prod S ZFSet.omega) S A α f ∧
-      NodeTable H.poset.P S S F α e := by
+  obtain ⟨w, hwN, α, hα, f, hfB, e, heB, rfl, hfun, hAf, hFe⟩ : ∃ w ∈ N, ∃ α ∈ Ω,
+      ∃ f ∈ tests V.carrier X S, ∃ e ∈ tests V.carrier X S,
+        w = ZFSet.pair α (ZFSet.pair f e) ∧ ZFSet.IsFunc (ZFSet.prod S ZFSet.omega) T f ∧
+        NodeTable H.poset.P (ZFSet.prod S ZFSet.omega) S A α f ∧
+        NodeTable H.poset.P S S F α e := by
     clear hIff hIff'
     unfold NodeTable at *
     generalize ZFSet.prod S ZFSet.omega = D at *
     generalize H.poset.P = P at *
     generalize tests V.carrier X S = K at *
-    elem_witness [pure_left, pure_right]
-    exact hex.imp fun α ⟨h, h'⟩ ↦ ⟨hk'.down (hk'.member hΩ) h, h, h'⟩
-  obtain ⟨f, hfN, hfB, hex⟩ : ∃ f ∈ N, f ∈ tests V.carrier X S ∧
-      ∃ e ∈ tests V.carrier X S, ZFSet.IsFunc (ZFSet.prod S ZFSet.omega) T f ∧
-      NodeTable H.poset.P (ZFSet.prod S ZFSet.omega) S A α f ∧
-      NodeTable H.poset.P S S F α e := by
-    clear hIff hIff'
-    unfold NodeTable at *
-    generalize ZFSet.prod S ZFSet.omega = D at *
-    generalize H.poset.P = P at *
-    generalize tests V.carrier X S = K at *
-    elem_witness [pure_left, pure_right]
-    exact hex.imp fun α ⟨h, h'⟩ ↦ ⟨hk'.down (hk'.member hB) h, h, h'⟩
-  obtain ⟨e, heN, heB, hfun, hAf, hFe⟩ : ∃ e ∈ N, e ∈ tests V.carrier X S ∧
-      ZFSet.IsFunc (ZFSet.prod S ZFSet.omega) T f ∧
-      NodeTable H.poset.P (ZFSet.prod S ZFSet.omega) S A α f ∧
-      NodeTable H.poset.P S S F α e := by
-    clear hIff hIff'
-    unfold NodeTable at *
-    generalize ZFSet.prod S ZFSet.omega = D at *
-    generalize H.poset.P = P at *
-    generalize tests V.carrier X S = K at *
-    elem_witness [pure_left, pure_right]
-    exact hex.imp fun α ⟨h, h'⟩ ↦ ⟨hk'.down (hk'.member hB) h, h, h'⟩
+    have shape (w α f e : ℕ) : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
+        ρ w = ZFSet.pair (ρ α) (ZFSet.pair (ρ f) (ρ e)) :=
+      ((Shape.node (.var α) (.node (.var f) (.var e))).eq.reindex fun | 0 => w | i + 1 => i)
+    elem_witness [pure_left, pure_right, shape]
+    obtain ⟨α, hα, f, hf, e, he, h⟩ := hex
+    have := hk'.toHThetaSize
+    exact ⟨_, this.pair (hk'.down (hk'.member hΩ) hα) (this.pair (hk'.down (hk'.member hB) hf)
+      (hk'.down (hk'.member hB) he)), α, hα, f, hf, e, he, rfl, h⟩
+  obtain ⟨hαN, hw⟩ := hk'.unpair hwN
+  obtain ⟨hfN, heN⟩ := hk'.unpair hw
   have hf : Array S (tests V.carrier X S) f := ⟨hfB, fun w hw ↦ by
     obtain ⟨q, hq, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hfun.1 hw)
     exact ZFSet.pair_mem_prod.mpr ⟨hq, hTS hy⟩, hfun.2⟩
@@ -372,10 +359,9 @@ section
 
 variable (p : TreeColumn c H i W R)
   (hin : IsInjection I (aleph1In M.carrier) e) (hi : i ∈ I)
-  (hz : ∀ k ∈ aleph1In M.carrier, ∀ F ∈ V.carrier, F ⊆ ZFSet.prod H.poset.P
-    (stagePool c.S c.spec.w e (insert i i)) → ∀ y ∈ stagePool c.S c.spec.w e i,
-      LabelAt Z k F y ↔ TreeEntry V.carrier H.poset.P c.S (tests V.carrier c.X c.S)
-        (stagePool c.S c.spec.w e (insert i i)) (aleph1In V.carrier) c.spec.w e i R k F y)
+  (hz : ReadsLabels V.carrier (aleph1In M.carrier) H.poset.P c.S c.spec.w e i Z
+    (TreeEntry V.carrier H.poset.P c.S (tests V.carrier c.X c.S)
+      (stagePool c.S c.spec.w e (insert i i)) (aleph1In V.carrier) c.spec.w e i R))
 
 include p hin hi hz
 
@@ -393,11 +379,7 @@ theorem respects {θ N j δ k : ZFSet.{u}} (a : ReadyModel c V e i W R Z H.poset
   have hRk := hm.lookup a.certificates hkN
   have hg := f'.vertex (apply_mem_codomain c.spec.distinct.1 hk)
   have hκ := tag.mem f' c.spec.distinct hin hi hg
-  have hii : insert i i ⊆ j := fun x hx ↦
-    (ZFSet.mem_insert_iff.mp hx).elim (fun h ↦ h ▸ a.proper) fun h ↦ a.below h
-  have hT := hm.pool_mem (X := c.X) a.space a.number a.stages
-    (hm.insert a.current a.current) (a.here.one.symm ▸ c.spec.distinct.1)
-    (a.here.one.symm ▸ a.inj.1) hii
+  have hT := a.next_pool
   have hTS : stagePool c.S c.spec.w e (insert i i) ⊆ c.S := ZFSet.sep_subset
   have hωT : ZFSet.omega ⊆ stagePool c.S c.spec.w e (insert i i) :=
     FreshPool.naturals fun _ hn ↦ h.domain.nat hn
@@ -486,20 +468,13 @@ theorem respects {θ N j δ k : ZFSet.{u}} (a : ReadyModel c V e i W R Z H.poset
   simp only [Function.comp_def, hrow, hlist]
   exact hy
 
-end
-
 /-- The order of a tree, with its guides and labels, is a step of the iteration. -/
-theorem stepColumn (p : TreeColumn c H i W R) (h : Prefix M V c.X c.S) (he : e ∈ M.carrier)
-    (hin : IsInjection I (aleph1In M.carrier) e) (hi' : i ∈ M.carrier) (hsub : i ⊆ I) (hi : i ∈ I)
-    (hz : ∀ k ∈ aleph1In M.carrier, ∀ F ∈ V.carrier, F ⊆ ZFSet.prod H.poset.P
-      (stagePool c.S c.spec.w e (insert i i)) → ∀ y ∈ stagePool c.S c.spec.w e i,
-        LabelAt Z k F y ↔ TreeEntry V.carrier H.poset.P c.S (tests V.carrier c.X c.S)
-          (stagePool c.S c.spec.w e (insert i i)) (aleph1In V.carrier) c.spec.w e i R k F y) :
-    StepColumn c V e i W R Z H.poset where
+theorem stepColumn (h : Prefix M V c.X c.S) (he : e ∈ M.carrier) (hi' : i ∈ M.carrier)
+    (hsub : i ⊆ I) : StepColumn c V e i W R Z H.poset where
   cover := p.cover
   ccc := H.system.ccc
-  law _ hk := p.labelLaw h he hin hi' hsub hi hk (hz _ hk)
-  borel _ hk := p.borelLabels h hin hi hk (hz _ hk)
+  law _ hk := p.labelLaw h he hin hi' hsub hi hk hz
+  borel _ hk := p.borelLabels h hin hi hk hz
   respects a _ hk hkN := p.respects hin hi hz a hk hkN
   crosses a := .inl fun G hg v hv hb x hx t ht ↦ by
     have hB := (H.system.fixed hg).tests_eq h.base h.sections
@@ -509,6 +484,25 @@ theorem stepColumn (p : TreeColumn c H i W R) (h : Prefix M V c.X c.S) (he : e �
     exact a.passing v hv ⟨hb.toArray, hb.inj, fun t ht n ↦
       FreshPool.anti (Plan.sub_succ i) (hb.pool ht n)⟩ x hx t ht
 
+end
+
 end TreeColumn
+
+/-- The tree orders have labels read by their formula, with all the properties of a step. -/
+theorem tree_solves {M V : CTM.{u}} {c : ColumnSetup M} {e i W I : ZFSet.{u}}
+    (h : Prefix M V c.X c.S) (he : e ∈ M.carrier) (hin : IsInjection I (aleph1In M.carrier) e)
+    (hi' : i ∈ M.carrier) (hsub : i ⊆ I) (hi : i ∈ I) :
+    (StepKind.tree c.spec.device).Solves c V e i W := by
+  intro A _ R hr hc Z hz
+  change TreeRows _ c.spec.device c.S (generated _ c.S (seeds M.carrier c.X c.S))
+    (aleph1In M.carrier) c.spec.w c.spec.q c.spec.H i W A R at hc
+  rw [← h.gen, ← h.one] at hc
+  obtain ⟨U, H, rfl, p⟩ := c.treeColumn h hr hc
+  refine ⟨_, p.stepColumn hin hi (fun k hk F hF hs y hy ↦ (hz k hk F hF hs y hy).trans ?_)
+    h he hi' hsub⟩
+  change TreeEntry V.carrier H.poset.P c.S (generated V.carrier c.S (seeds M.carrier c.X c.S))
+    (stagePool c.S c.spec.w e (insert i i)) (aleph1In M.carrier) c.spec.w e i R k F y ↔ _
+  rw [← h.gen]
+  exact iff_of_eq (by congr 1; exact h.one.symm)
 
 end TopologyByExample.Forcing.CaptureWide

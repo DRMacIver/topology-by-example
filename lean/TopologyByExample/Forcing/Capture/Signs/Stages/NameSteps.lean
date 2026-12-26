@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Stages.StepNames
-public import TopologyByExample.Forcing.Capture.Steps.Wide.ColumnLift
-public import TopologyByExample.Forcing.Capture.Steps.Wide.ColumnTask
 public import TopologyByExample.Forcing.Capture.Steps.Wide.FanLabels
 public import TopologyByExample.Forcing.Capture.Steps.Wide.ConeColumns
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.LabelTableName
@@ -77,10 +75,8 @@ def params (c : ColumnSetup M) (e i W : ZFSet.{u}) : List ZFSet.{u} :=
 /-- A certificate of kind `K` and labels reading its formula give the facts about a step. -/
 def Solves (K : StepKind.{u}) (c : ColumnSetup M) (V : CTM.{u}) (e i W : ZFSet.{u}) : Prop :=
   ∀ A ∈ V.carrier, ∀ R ∈ V.carrier, K.cert V.carrier (envOfList (params c e i W)) A R →
-    ∀ Z : ZFSet.{u}, (∀ k ∈ aleph1In M.carrier, ∀ F ∈ V.carrier,
-      F ⊆ ZFSet.prod A (stagePool c.S c.spec.w e (insert i i)) →
-      ∀ y ∈ stagePool c.S c.spec.w e i,
-        LabelAt Z k F y ↔ K.entry V.carrier (envOfList (params c e i W)) A R k F y) →
+    ∀ Z, ReadsLabels V.carrier (aleph1In M.carrier) A c.S c.spec.w e i Z
+      (K.entry V.carrier (envOfList (params c e i W)) A R) →
     ∃ Q : ForcingPoset V.carrier, StepColumn c V e i W R Z Q
 
 /-- Combining two solved kinds. -/
@@ -192,10 +188,6 @@ def tree (N : Device.{u}) : StepKind.{u} where
     simp only [Nat.reduceAdd]
     uform_auto [uniform_treeEntry, Term.generated]
 
-/-- The fan orders, the cone orders, and then the orders of kind `T`. -/
-def columns (N : Device.{u}) (T : StepKind.{u}) : StepKind.{u} :=
-  (fan N).orElse ((cone N).orElse T)
-
 end StepKind
 
 /-- The maximum principle chooses names for the table and the labels of a kind which has
@@ -253,133 +245,9 @@ theorem exists_named {f D : ZFSet.{u}} {G : Set ZFSet.{u}} {hd : D ∈ M.carrier
   rw [← hρ L hh]
   exact hZ L hh k hk F hF hs y hy
 
-/-- Names for the table and the labels of the signed iteration exist at every step, once the
-tree guides inhabit the kind `T`. -/
-theorem exists_named_columns {j f : ZFSet.{u}} {G : Set ZFSet.{u}}
-    {hj : j ∈ aleph2In M.carrier} {hg : IsGeneric (prep (trans aleph2In_mem hj) true) G}
-    (s : LocalizedSequence hg (isOrdinal_aleph2In.mem hj) c.requirement (rows M) c.input c.X f)
-    (he : e ∈ M.carrier) (hi : i ∈ j)
-    (J : (widePlan hg (isOrdinal_aleph2In.mem hj)).Iter f (insert i i))
-    (T : StepKind.{u})
-    (htree : ∀ (V : CTM.{u}) (W : ZFSet.{u}), Prefix M V c.X c.S → W ∈ V.carrier →
-      ∀ U : ZFSet.{u}, CaptureBranch.Data V.carrier (aleph1In V.carrier) U →
-      GuideRows (aleph1In V.carrier) W (CaptureBranch.Valid V.carrier (aleph1In V.carrier) U) →
-      CaptureBranch.Panel V.carrier (aleph1In V.carrier) (apply U (aleph1In V.carrier)) c.S
-        (tests V.carrier c.X c.S) U →
-      (∀ η ∈ aleph1In V.carrier, ∃ R ∈ V.carrier,
-        restrict R (aleph1In V.carrier) = CaptureBranch.guideAt (aleph1In V.carrier) U η ∧
-          Rule.Signed c.spec.device c.S (tests V.carrier c.X c.S) (aleph1In V.carrier)
-            (aleph1In V.carrier) (apply U (aleph1In V.carrier)) c.spec.w c.spec.q
-            (c.atGuide i (apply c.spec.w η)) R) →
-      ∃ A ∈ V.carrier, ∃ R ∈ V.carrier,
-        T.cert V.carrier (envOfList (StepKind.params c e i W)) A R) :
-    ∃ W R Z, (StepKind.columns c.spec.device T).Named c e J W R Z := by
-  have hjo := isOrdinal_aleph2In.mem hj
-  have hjM : j ∈ M.carrier := trans aleph2In_mem hj
-  have hiM : i ∈ M.carrier := trans hjM hi
-  have hsub : i ⊆ j := hjo.isTransitive _ hi
-  have hi' : i ∈ aleph2In M.carrier := isOrdinal_aleph2In.isTransitive _ hj hi
-  have hv : FixedCounts M.carrier (M.extend _ hg).carrier :=
-    ⟨subset_genericExtension _ hg.one_mem, CapturePatterns.noNew hjM true _ hg⟩
-  have service := column_service c.spec c.base c.numbering
-  obtain ⟨W, X, link, hw⟩ := ColumnSetup.link (hj := hj) s hi J
-  have pre (L) (hh : IsGeneric J.prev.poset L) :
-      Prefix M ((M.extend _ hg).extend _ hh) c.X c.S :=
-    service.atPrefix hv c.initial.ch hi' (s.localizing.cut J.prev hsub) hh
-  refine exists_named (StepKind.columns c.spec.device T) he hiM J W link fun L hh ↦ ?_
-  have h := pre L hh
-  have g := hw L hh
-  rw [hv.aleph1.trans h.one.symm] at g
-  cases g with
-  | fan F r nodes signs =>
-    obtain ⟨R, hr, hc⟩ := c.fanRows h hiM (W.mem_extend hh) F r nodes signs
-    refine ⟨_, F.poset.P_mem, R, hr, Or.inl ?_⟩
-    rw [h.gen] at hc
-    exact hc
-  | tree H r p signs =>
-    obtain ⟨A, ha, R, hr, hc⟩ := htree _ _ h (W.mem_extend hh) _ H r p signs
-    exact ⟨A, ha, R, hr, Or.inr (Or.inr hc)⟩
-  | cone D p signs =>
-    obtain ⟨R, hr, hc⟩ := c.coneRows h hiM D p signs
-    refine ⟨_, D.poset.P_mem, R, hr, Or.inr (Or.inl ?_)⟩
-    rw [h.gen, h.one] at hc
-    exact hc
-
-/-- The names chosen for the signed iteration are names for a step, by the column theorems.
-The hypotheses `hfan`, `hcross` and `hcone` are the fan column theorem, the crossing of
-cones and the cone column theorem, and `hsol` is the tree case. -/
-theorem stepNames_of_named_columns {j f : ZFSet.{u}} {G : Set ZFSet.{u}}
-    {hj : j ∈ aleph2In M.carrier} {hg : IsGeneric (prep (trans aleph2In_mem hj) true) G}
-    (s : LocalizedSequence hg (isOrdinal_aleph2In.mem hj) c.requirement (rows M) c.input c.X f)
-    (he : e ∈ M.carrier) (hin : IsInjection j (aleph1In M.carrier) e) (hi : i ∈ j)
-    (J : (widePlan hg (isOrdinal_aleph2In.mem hj)).Iter f (insert i i))
-    (hfan : ∀ {V : CTM.{u}} {e i W R Z I : ZFSet.{u}} {F : CaptureFan.System V.carrier},
-      FanColumn c F i W R → Prefix M V c.X c.S → W ∈ V.carrier → e ∈ M.carrier →
-      IsInjection I (aleph1In M.carrier) e → i ∈ M.carrier → i ⊆ I → i ∈ I →
-      (∀ k ∈ aleph1In M.carrier, ∀ E ∈ V.carrier, E ⊆ ZFSet.prod F.poset.P
-        (stagePool c.S c.spec.w e (insert i i)) → ∀ y ∈ stagePool c.S c.spec.w e i,
-          LabelAt Z k E y ↔ FanEntry V.carrier F.poset.P c.m W c.S (tests V.carrier c.X c.S)
-            (stagePool c.S c.spec.w e (insert i i)) (aleph1In V.carrier) c.spec.w e i R
-              k E y) →
-      StepColumn c V e i W R Z F.poset)
-    (hcross : ∀ {V : CTM.{u}} {e i W R Z n : ZFSet.{u}} (D : PositiveCone V.carrier c.X n)
-      {θ N j δ : ZFSet.{u}}, ReadyModel c V e i W R Z D.poset θ N j δ →
-      ∀ {G : Set ZFSet.{u}} (hg : IsGeneric D.poset G),
-        c.Passing (V.extend _ hg) (genericSubmodel D.poset N G) e (insert i i) δ)
-    (hcone : ∀ {V : CTM.{u}} {e i W R Z I n : ZFSet.{u}} {D : PositiveCone V.carrier c.X n},
-      ConeColumn c D i W R → Prefix M V c.X c.S → W ∈ V.carrier → e ∈ M.carrier →
-      IsInjection I (aleph1In M.carrier) e → i ∈ M.carrier → i ⊆ I → i ∈ I →
-      (∀ k ∈ aleph1In M.carrier, ∀ F ∈ V.carrier, F ⊆ ZFSet.prod D.poset.P
-        (stagePool c.S c.spec.w e (insert i i)) → ∀ y ∈ stagePool c.S c.spec.w e i,
-          LabelAt Z k F y ↔ ConeEntry V.carrier D.poset.P c.S (tests V.carrier c.X c.S)
-            (stagePool c.S c.spec.w e (insert i i)) R c.spec.w e i k F y) →
-      (∀ {θ N j δ : ZFSet.{u}}, ReadyModel c V e i W R Z D.poset θ N j δ →
-        ∀ G, ∀ hg : IsGeneric D.poset G,
-          c.Passing (V.extend _ hg) (genericSubmodel D.poset N G) e (insert i i) δ) →
-      StepColumn c V e i W R Z D.poset)
-    (T : StepKind.{u})
-    (hsol : ∀ (V : CTM.{u}) (W : ZFSet.{u}), Prefix M V c.X c.S → W ∈ V.carrier →
-      T.Solves c V e i W)
-    {W R Z : J.prev.poset.Name} (hn : (StepKind.columns c.spec.device T).Named c e J W R Z) :
-    StepNames c e J W R Z := by
-  have hjo := isOrdinal_aleph2In.mem hj
-  have hjM : j ∈ M.carrier := trans aleph2In_mem hj
-  have hiM : i ∈ M.carrier := trans hjM hi
-  have hsub : i ⊆ j := hjo.isTransitive _ hi
-  have hi' : i ∈ aleph2In M.carrier := isOrdinal_aleph2In.isTransitive _ hj hi
-  have hv : FixedCounts M.carrier (M.extend _ hg).carrier :=
-    ⟨subset_genericExtension _ hg.one_mem, CapturePatterns.noNew hjM true _ hg⟩
-  have service := column_service c.spec c.base c.numbering
-  have pre (L) (hh : IsGeneric J.prev.poset L) :
-      Prefix M ((M.extend _ hg).extend _ hh) c.X c.S :=
-    service.atPrefix hv c.initial.ch hi' (s.localizing.cut J.prev hsub) hh
-  refine hn.stepNames fun L hh ↦ ?_
-  have h := pre L hh
-  refine .orElse (fun A ha R hr hc Z hz ↦ ?_)
-    (.orElse (fun A ha R hr hc Z hz ↦ ?_) (hsol _ _ h (W.mem_extend hh)))
-  · change FanCertificates _ c.spec.device c.m c.S
-      (CaptureTraces.generated _ c.S (seeds M.carrier c.X c.S)) flat c.spec.w c.spec.q
-      c.spec.H i (W.eval hh) A R at hc
-    rw [← h.gen] at hc
-    obtain ⟨F, rfl, p⟩ := c.fanColumn h (W.mem_extend hh) ha hr hc
-    refine ⟨_, hfan p h (W.mem_extend hh) he hin hiM hsub hi
-      fun k hk E hE hs y hy ↦ (hz k hk E hE hs y hy).trans ?_⟩
-    rw [h.gen, h.one]
-    rfl
-  · change ConeRows _ c.spec.device c.X c.S
-      (CaptureTraces.generated _ c.S (seeds M.carrier c.X c.S)) (aleph1In M.carrier)
-      c.spec.w c.spec.q c.spec.H i (W.eval hh) A R at hc
-    rw [← h.gen, ← h.one] at hc
-    obtain ⟨n, D, rfl, p⟩ := c.coneColumn h (W.mem_extend hh) ha hr hc
-    refine ⟨_, hcone p h (W.mem_extend hh) he hin hiM hsub hi
-      (fun k hk F hF hs y hy ↦ (hz k hk F hF hs y hy).trans ?_)
-      fun a _ hg ↦ hcross D a hg⟩
-    rw [h.gen]
-    rfl
-
 /-- The kind of the signed iteration: fan, cone or tree orders. -/
 def signedKind (c : ColumnSetup M) : StepKind.{u} :=
-  .columns c.spec.device (.tree c.spec.device)
+  (StepKind.fan c.spec.device).orElse ((StepKind.cone c.spec.device).orElse (.tree c.spec.device))
 
 /-- Names for the table and the labels exist at every step of the signed iteration. -/
 theorem exists_named_signed {j f : ZFSet.{u}} {G : Set ZFSet.{u}}
@@ -388,76 +256,29 @@ theorem exists_named_signed {j f : ZFSet.{u}} {G : Set ZFSet.{u}}
     (he : e ∈ M.carrier) (hi : i ∈ j)
     (J : (widePlan hg (isOrdinal_aleph2In.mem hj)).Iter f (insert i i)) :
     ∃ W R Z, (signedKind c).Named c e J W R Z := by
-  refine exists_named_columns (hj := hj) s he hi J (.tree c.spec.device)
-    fun V W h hW U H r p signs ↦ ?_
   have hiM : i ∈ M.carrier := trans (trans aleph2In_mem hj) hi
-  obtain ⟨R, hr, hc⟩ := c.treeRows h hiM H r p signs
-  refine ⟨_, H.poset.P_mem, R, hr, ?_⟩
-  change TreeRows V.carrier c.spec.device c.S
-    (CaptureTraces.generated V.carrier c.S (seeds M.carrier c.X c.S)) (aleph1In M.carrier)
-    c.spec.w c.spec.q c.spec.H i W H.poset.P R
-  rw [← h.gen, ← h.one]
-  exact hc
-
-/-- The names chosen for the signed iteration are names for a step, by the three column
-theorems and the crossing of cones. -/
-theorem stepNames_of_named_signed {j f : ZFSet.{u}} {G : Set ZFSet.{u}}
-    {hj : j ∈ aleph2In M.carrier} {hg : IsGeneric (prep (trans aleph2In_mem hj) true) G}
-    (s : LocalizedSequence hg (isOrdinal_aleph2In.mem hj) c.requirement (rows M) c.input c.X f)
-    (he : e ∈ M.carrier) (hin : IsInjection j (aleph1In M.carrier) e) (hi : i ∈ j)
-    (J : (widePlan hg (isOrdinal_aleph2In.mem hj)).Iter f (insert i i))
-    (hfan : ∀ {V : CTM.{u}} {e i W R Z I : ZFSet.{u}} {F : CaptureFan.System V.carrier},
-      FanColumn c F i W R → Prefix M V c.X c.S → W ∈ V.carrier → e ∈ M.carrier →
-      IsInjection I (aleph1In M.carrier) e → i ∈ M.carrier → i ⊆ I → i ∈ I →
-      (∀ k ∈ aleph1In M.carrier, ∀ E ∈ V.carrier, E ⊆ ZFSet.prod F.poset.P
-        (stagePool c.S c.spec.w e (insert i i)) → ∀ y ∈ stagePool c.S c.spec.w e i,
-          LabelAt Z k E y ↔ FanEntry V.carrier F.poset.P c.m W c.S (tests V.carrier c.X c.S)
-            (stagePool c.S c.spec.w e (insert i i)) (aleph1In V.carrier) c.spec.w e i R
-              k E y) →
-      StepColumn c V e i W R Z F.poset)
-    (hcross : ∀ {V : CTM.{u}} {e i W R Z n : ZFSet.{u}} (D : PositiveCone V.carrier c.X n)
-      {θ N j δ : ZFSet.{u}}, ReadyModel c V e i W R Z D.poset θ N j δ →
-      ∀ {G : Set ZFSet.{u}} (hg : IsGeneric D.poset G),
-        c.Passing (V.extend _ hg) (genericSubmodel D.poset N G) e (insert i i) δ)
-    (hcone : ∀ {V : CTM.{u}} {e i W R Z I n : ZFSet.{u}} {D : PositiveCone V.carrier c.X n},
-      ConeColumn c D i W R → Prefix M V c.X c.S → W ∈ V.carrier → e ∈ M.carrier →
-      IsInjection I (aleph1In M.carrier) e → i ∈ M.carrier → i ⊆ I → i ∈ I →
-      (∀ k ∈ aleph1In M.carrier, ∀ F ∈ V.carrier, F ⊆ ZFSet.prod D.poset.P
-        (stagePool c.S c.spec.w e (insert i i)) → ∀ y ∈ stagePool c.S c.spec.w e i,
-          LabelAt Z k F y ↔ ConeEntry V.carrier D.poset.P c.S (tests V.carrier c.X c.S)
-            (stagePool c.S c.spec.w e (insert i i)) R c.spec.w e i k F y) →
-      (∀ {θ N j δ : ZFSet.{u}}, ReadyModel c V e i W R Z D.poset θ N j δ →
-        ∀ G, ∀ hg : IsGeneric D.poset G,
-          c.Passing (V.extend _ hg) (genericSubmodel D.poset N G) e (insert i i) δ) →
-      StepColumn c V e i W R Z D.poset)
-    (htree : ∀ {V : CTM.{u}} {e i W R Z I U : ZFSet.{u}}
-      {H : CaptureBranch.Data V.carrier (aleph1In V.carrier) U},
-      TreeColumn c H i W R → Prefix M V c.X c.S → W ∈ V.carrier → e ∈ M.carrier →
-      IsInjection I (aleph1In M.carrier) e → i ∈ M.carrier → i ⊆ I → i ∈ I →
-      (∀ k ∈ aleph1In M.carrier, ∀ F ∈ V.carrier, F ⊆ ZFSet.prod H.poset.P
-        (stagePool c.S c.spec.w e (insert i i)) → ∀ y ∈ stagePool c.S c.spec.w e i,
-          LabelAt Z k F y ↔ TreeEntry V.carrier H.poset.P c.S (tests V.carrier c.X c.S)
-            (stagePool c.S c.spec.w e (insert i i)) (aleph1In V.carrier) c.spec.w e i R
-              k F y) →
-      StepColumn c V e i W R Z H.poset)
-    {W R Z : J.prev.poset.Name} (hn : (signedKind c).Named c e J W R Z) :
-    StepNames c e J W R Z := by
-  have hjM : j ∈ M.carrier := trans aleph2In_mem hj
-  have hiM : i ∈ M.carrier := trans hjM hi
-  have hsub : i ⊆ j := (isOrdinal_aleph2In.mem hj).isTransitive _ hi
-  refine stepNames_of_named_columns (hj := hj) s he hin hi J hfan hcross hcone (.tree c.spec.device)
-    (fun V W h hW A _ R hr hc Z hz ↦ ?_) hn
-  change TreeRows V.carrier c.spec.device c.S
-    (CaptureTraces.generated V.carrier c.S (seeds M.carrier c.X c.S)) (aleph1In M.carrier)
-    c.spec.w c.spec.q c.spec.H i W A R at hc
-  rw [← h.gen, ← h.one] at hc
-  obtain ⟨U, H, rfl, p⟩ := c.treeColumn h hr hc
-  refine ⟨_, htree p h hW he hin hiM hsub hi
-    fun k hk F hF hs y hy ↦ (hz k hk F hF hs y hy).trans ?_⟩
-  change TreeEntry V.carrier H.poset.P c.S
-    (CaptureTraces.generated V.carrier c.S (seeds M.carrier c.X c.S))
-    (stagePool c.S c.spec.w e (insert i i)) (aleph1In M.carrier) c.spec.w e i R k F y ↔ _
-  rw [← h.gen]
-  exact iff_of_eq (by congr 1; exact h.one.symm)
+  obtain ⟨W, X, link, hw⟩ := ColumnSetup.link (hj := hj) s hi J
+  refine exists_named (signedKind c) he hiM J W link fun L hh ↦ ?_
+  have h := s.here (hj := hj) ((isOrdinal_aleph2In.mem hj).isTransitive _ hi) J.prev hh
+  have g := hw L hh
+  rw [(fixed_closed (chain_prep _) hg).aleph1.trans h.one.symm] at g
+  cases g with
+  | fan F r nodes signs =>
+    obtain ⟨R, hr, hc⟩ := c.fanRows h hiM (W.mem_extend hh) F r nodes signs
+    refine ⟨_, F.poset.P_mem, R, hr, Or.inl ?_⟩
+    rw [h.gen] at hc
+    exact hc
+  | tree H r p signs =>
+    obtain ⟨R, hr, hc⟩ := c.treeRows h hiM H r p signs
+    refine ⟨_, H.poset.P_mem, R, hr, Or.inr (Or.inr ?_)⟩
+    change TreeRows _ c.spec.device c.S (generated _ c.S (seeds M.carrier c.X c.S))
+      (aleph1In M.carrier) c.spec.w c.spec.q c.spec.H i (W.eval hh) H.poset.P R
+    rw [← h.gen, ← h.one]
+    exact hc
+  | cone D p signs =>
+    obtain ⟨R, hr, hc⟩ := c.coneRows h hiM D p signs
+    refine ⟨_, D.poset.P_mem, R, hr, Or.inr (Or.inl ?_)⟩
+    rw [h.gen, h.one] at hc
+    exact hc
 
 end TopologyByExample.Forcing.CaptureWide

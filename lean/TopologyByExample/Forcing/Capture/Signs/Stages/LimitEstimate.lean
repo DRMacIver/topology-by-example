@@ -31,12 +31,6 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureIteration.Plan.GuideLink
 
-/-- Equal models have the same tests. -/
-private theorem tests_congr {V V' : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel V']
-    (h : V = V') (X S : ZFSet.{u}) : CaptureFrame.tests V X S = CaptureFrame.tests V' X S := by
-  subst h
-  rfl
-
 open TransitiveModel Elementary CaptureEvents CapturePatterns CaptureFrame CaptureSmall
 open CaptureSmall.Germ ForcingPoset
 
@@ -81,7 +75,9 @@ theorem pull_exam (h : ExamCodes I.poset X S T A F) (b : Base M.carrier X S)
     (I.from_quotient_extension I.prev (sub_succ _) hg (m.dense.inverse_generic z.property)).trans
       (m.dense.inverse_extension z.property)
   have ht (z : Q.Generics) : tests (M.extend _ (y z).property).carrier X S =
-      tests ((M.extend _ hg).extend _ z.property).carrier X S := tests_congr (hE z) X S
+      tests ((M.extend _ hg).extend _ z.property).carrier X S := by
+    congr! 1
+    exact hE z
   have eA (z : Q.Generics) := B.eval_pull (S := S) (E := A) hg hQ z.property
   have eF (z : Q.Generics) := B.eval_pull (S := S) (E := F) hg hQ z.property
   refine ⟨⟨m.dense.pull_code (hM hS) (hM hA), fun z ↦ ?_, fun z ↦ ?_⟩, fun z ↦ ?_, ?_⟩

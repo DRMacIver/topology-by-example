@@ -35,11 +35,6 @@ variable {M : CTM.{u}} {G : Set ZFSet.{u}} {i j f e T θ : ZFSet.{u}} {c : Colum
   {s : LocalizedSequence hg (isOrdinal_aleph2In.mem hj) c.requirement (rows M) c.input c.X f}
   {L : LabelBook c e s.iter T} {a : GoodModel M (trans aleph2In_mem hj) hg θ}
 
-private theorem tests_congr {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-    (h : V = W) (X S : ZFSet.{u}) : tests V X S = tests W X S := by
-  subst h
-  rfl
-
 /-- The signs pass before the iteration starts. -/
 theorem BookModel.passesAt_zero (b : BookModel hj s L a)
     (I : (widePlan hg (isOrdinal_aleph2In.mem hj)).Iter f ∅) (h0 : ∅ ∈ a.K₀)
@@ -106,7 +101,7 @@ theorem BookModel.passesAt_succ (b : BookModel hj s L a) (hi : i ∈ j) (hi' : i
     have hE := B.extension_eq hy hQ'
     have ht' : tests ((M.extend _ hg).extend _ hy).carrier c.X c.S =
         tests (((M.extend _ hg).extend _ hy').extend _ (B.last_generic hy hQ')).carrier
-          c.X c.S := tests_congr hE _ _
+          c.X c.S := by congr!
     have hS : c.S ∈ (((M.extend _ hg).extend _ hy').extend _ (B.last_generic hy hQ')).carrier :=
       subset_genericExtension _ (B.last_generic hy hQ').one_mem r.here.base.mem_S
     rw [ColumnSetup.Passing, ht']

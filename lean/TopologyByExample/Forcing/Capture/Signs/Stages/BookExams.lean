@@ -135,12 +135,11 @@ theorem BorelSteps.exists_exam_table (B : BorelSteps L X S)
   have hU := trans (K.eventLists_mem hS) hu
   have hV := trans (K.eventLists_mem hS) hw
   have hx := changeToken_mem (m := m) hs Q'.token_mem r
-  refine ⟨⟨_, _, _, _, hU, hV, apply_mem Q'.labels_mem (pair_mem (pair_mem hU hV) hx),
-    apply_mem Q'.cuts_mem (pair_mem (pair_mem hU hV) hx), fun i I ho h P ↦ ?_⟩, hv⟩
-  have hi : i ⊆ δ := fun _ e ↦ hj (h e)
-  exact (hraw _ I ho h P).first B.base B.sections
-    (fun x ↦ ((B.kept _ I hi).augmented x.property).sections)
-    (hc i (ZFSet.mem_insert_iff.mpr (I.ord.eq_or_mem_of_subset K.ord hi)))
+  refine ⟨⟨_, _, _, _, apply_mem Q'.labels_mem (pair_mem (pair_mem hU hV) hx),
+    apply_mem Q'.cuts_mem (pair_mem (pair_mem hU hV) hx), fun i I ho h P ↦
+      (hraw _ I ho h P).first B.base B.sections
+        (fun x ↦ ((B.kept _ I (h.trans hj)).augmented x.property).sections)
+        (hc i (ZFSet.mem_insert_iff.mpr (I.ord.eq_or_mem_of_subset K.ord (h.trans hj))))⟩, hv⟩
 
 end TopologyByExample.Forcing.CaptureIteration.Plan.LabelPlan
 

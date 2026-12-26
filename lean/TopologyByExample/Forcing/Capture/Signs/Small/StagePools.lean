@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.LabelLaw
 public import TopologyByExample.Forcing.Capture.Signs.Small.StageTags
 import TopologyByExample.Forcing.Capture.Frame.Configurations.Expressions
 import TopologyByExample.Forcing.Internal.Selector
@@ -30,6 +31,13 @@ namespace TopologyByExample.Forcing.CaptureSmall
 open TransitiveModel Capture.Trace CaptureVertices CaptureFrame Germ
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {S w e D i z : ZFSet.{u}}
+
+/-- At the guides in `D`, the entries of the table `Z` for graphs over `P` on the pool of the next
+stage, with values in the pool of the stage `i`, are given by `φ`. -/
+@[expose] def ReadsLabels (V : Set ZFSet.{u}) (D P S w e i Z : ZFSet.{u})
+    (φ : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop) : Prop :=
+  ∀ k ∈ D, ∀ F ∈ V, F ⊆ ZFSet.prod P (stagePool S w e (insert i i)) → ∀ y ∈ stagePool S w e i,
+    CaptureIteration.LabelAt Z k F y ↔ φ k F y
 
 /-- The second component is recovered internally. -/
 theorem Germ.def_hasTag : Definable2 V HasTag := by

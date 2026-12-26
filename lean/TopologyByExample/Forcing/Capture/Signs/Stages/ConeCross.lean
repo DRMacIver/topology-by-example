@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Stages.ModelArithmetic
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeCrossTests
 public import TopologyByExample.Forcing.Capture.Signs.Stages.StepColumn
 public import TopologyByExample.Forcing.Capture.Signs.Stages.GoodStations
@@ -35,28 +36,6 @@ open CaptureSmall.Language CaptureSmall.Program Elementary
 open Capture.Trace (Stored Binary Ternary Read unpack unpack_pair row binary_row)
 
 variable {M : CTM.{u}} {X S T E A Z b e v t n : ZFSet.{u}} {G : Set ZFSet.{u}}
-
-/-- Membership of a nested pair is a bounded formula. -/
-private theorem pure_pair₂ (a b y f : ℕ) : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
-    ZFSet.pair (ZFSet.pair (ρ a) (ρ b)) (ρ y) ∈ ρ f := by
-  have h : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦ ∃ r ∈ ρ f, ∃ A ∈ r, ∃ w ∈ A,
-      w = ZFSet.pair (ρ a) (ρ b) ∧ r = ZFSet.pair w (ρ y) := by pure_delta0
-  refine h.of_iff fun ρ ↦ ⟨?_, fun h ↦ ?_⟩
-  · rintro ⟨r, hr, -, -, w, -, rfl, rfl⟩
-    exact hr
-  exact ⟨_, h, _, ZFSet.mem_pair.mpr (.inl rfl), _, ZFSet.mem_singleton.mpr rfl, rfl, rfl⟩
-
-/-- Membership of a pair nested twice is a bounded formula. -/
-private theorem pure_pair₃ (a b d y f : ℕ) : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
-    ZFSet.pair (ZFSet.pair (ZFSet.pair (ρ a) (ρ b)) (ρ d)) (ρ y) ∈ ρ f := by
-  have h : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦ ∃ r ∈ ρ f, ∃ A ∈ r, ∃ w ∈ A, ∃ B ∈ w, ∃ x ∈ B,
-      x = ZFSet.pair (ρ a) (ρ b) ∧ w = ZFSet.pair x (ρ d) ∧ r = ZFSet.pair w (ρ y) := by
-    pure_delta0
-  refine h.of_iff fun ρ ↦ ⟨?_, fun h ↦ ?_⟩
-  · rintro ⟨r, hr, -, -, w, -, -, -, x, -, rfl, rfl, rfl⟩
-    exact hr
-  exact ⟨_, h, _, ZFSet.mem_pair.mpr (.inl rfl), _, ZFSet.mem_singleton.mpr rfl, _,
-    ZFSet.mem_pair.mpr (.inl rfl), _, ZFSet.mem_singleton.mpr rfl, rfl, rfl, rfl⟩
 
 /-- Lookup outside the natural numbers returns the default value. -/
 private theorem atLetter_junk {B l w : ZFSet.{u}} (hb : Array S B b) (hl : l ∉ ZFSet.omega) :
@@ -220,7 +199,7 @@ theorem readings_in_model (hk : ForcingModel C.poset θ N) (hN : IsCountableIn M
         (∀ t ∈ S, ∀ i ∈ ZFSet.omega, ∀ y ∈ S, ZFSet.pair (ZFSet.pair t i) y ∈ b → y ∈ T) ∧
         ∀ t ∈ S, ∀ i ∈ ZFSet.omega, ∀ y ∈ S, ZFSet.pair (ZFSet.pair t i) y ∈ v →
           ∃ p ∈ g, ∀ z ∈ p, ZFSet.pair (ZFSet.pair (ZFSet.pair t z) i) y ∈ b := by
-      elem_witness [pure_pair₂, pure_pair₃]
+      elem_witness [pure_left, pure_twice]
       refine ⟨d, hK.down (hK.member hBK) hb.mem, hb.mem, hD ▸ hb.func, ?_, ?_, ?_⟩
       · intro t ht i hi j hj y _ h₁ h₂
         obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
@@ -252,7 +231,7 @@ theorem readings_in_model (hk : ForcingModel C.poset θ N) (hN : IsCountableIn M
   have hex : ∃ e ∈ genericSubmodel C.poset N G, e ∈ tests M.carrier X S ∧
       ∀ t ∈ S, ∀ y ∈ S, ∃ p ∈ g, ∀ z ∈ p,
         (ZFSet.pair (ZFSet.pair t z) y ∈ e ↔ ZFSet.pair t y ∈ E) := by
-    elem_witness [pure_pair₂]
+    elem_witness [pure_left]
     exact ⟨d, hK.down (hK.member hBK) hd, hd, fun t ht y hy ↦ hev.mp (hr t ht y hy)⟩
   obtain ⟨e, heK, he, hr⟩ := hex
   exact ⟨e, hdown heK he hB, he, fun t ht y hy ↦ hev.mpr (hr t ht y hy)⟩
@@ -263,6 +242,14 @@ namespace CaptureWide
 
 variable {V : CTM.{u}} {c : ColumnSetup M} {i W R : ZFSet.{u}}
 
+/-- The pool of the next stage belongs to the submodel. -/
+theorem ReadyModel.next_pool {Q : ForcingPoset V.carrier} {θ N j δ : ZFSet.{u}}
+    (a : ReadyModel c V e i W R Z Q θ N j δ) : stagePool c.S c.spec.w e (insert i i) ∈ N :=
+  a.model.toElemModel.pool_mem (X := c.X) a.space a.number a.stages
+    (a.model.insert a.current a.current) (a.here.one.symm ▸ c.spec.distinct.1)
+    (a.here.one.symm ▸ a.inj.1) fun _ hx ↦
+      (ZFSet.mem_insert_iff.mp hx).elim (· ▸ a.proper) (a.below ·)
+
 /-- If the signs pass at one stage they still pass after forcing with a positive cone. -/
 theorem cone_crosses (D : PositiveCone V.carrier c.X n) {θ N j δ : ZFSet.{u}}
     (a : ReadyModel c V e i W R Z D.poset θ N j δ) {G : Set ZFSet.{u}}
@@ -271,11 +258,7 @@ theorem cone_crosses (D : PositiveCone V.carrier c.X n) {θ N j δ : ZFSet.{u}}
   have h := a.here.base
   have hs := a.here.sections
   have ha := h.stored a.here.ch
-  have hii : insert i i ⊆ j := fun x hx ↦
-    (ZFSet.mem_insert_iff.mp hx).elim (fun h ↦ h ▸ a.proper) fun h ↦ a.below h
-  have hT := a.model.toElemModel.pool_mem (X := c.X) a.space a.number a.stages
-    (a.model.insert a.current a.current) (a.here.one.symm ▸ c.spec.distinct.1)
-    (a.here.one.symm ▸ a.inj.1) hii
+  have hT := a.next_pool
   have hsub : stagePool c.S c.spec.w e (insert i i) ⊆ c.S := ZFSet.sep_subset
   obtain ⟨hr, hr'⟩ := D.readings_in_model a.forcing a.model.countable h hs a.here.full.fresh
     a.here.full.ccc ha a.space a.algebra hT hsub
