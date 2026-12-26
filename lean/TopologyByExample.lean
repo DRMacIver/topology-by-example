@@ -2087,6 +2087,8 @@ public import TopologyByExample.Spaces.FedorchukSpine
 public import TopologyByExample.Spaces.FenceFanProperties
 public import TopologyByExample.Spaces.FewMapsLimits
 public import TopologyByExample.Spaces.FilippovDisk
+public import TopologyByExample.Spaces.LSpaces.MooreRange
+public import TopologyByExample.Spaces.LSpaces.SphereCardinals
 public import TopologyByExample.Spaces.FilteredTranslates
 public import TopologyByExample.Spaces.FilterBoundary
 public import TopologyByExample.Spaces.FiniteBernsteinPower

@@ -639,3 +639,7 @@
 - [todorcevic-threshold-example, networkWeight, '=', bounding, TopologyByExample.TodorcevicPairs.Threshold.networkWeight_two]
 - [todorcevic-threshold-example, weight, '=', bounding, TopologyByExample.TodorcevicPairs.Threshold.weight_two]
 - [todorcevic-threshold-example, density, '<', bounding, TopologyByExample.TodorcevicPairs.Threshold.density_two]
+- [filippov-sphere, size, '=', c, TopologyByExample.FilippovSphere.cardinality]
+- [filippov-sphere, density, '=', aleph0, TopologyByExample.FilippovSphere.density_eq]
+- [filippov-sphere, networkWeight, '=', c, TopologyByExample.FilippovSphere.networkWeight_eq]
+- [filippov-sphere, weight, '=', c, TopologyByExample.FilippovSphere.weight_eq]

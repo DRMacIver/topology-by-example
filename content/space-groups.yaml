@@ -146,7 +146,7 @@
            reals-continuum-power, stone-cech-omega-one, measure-algebra-stone-space,
            measure-algebra-two-to-c, connected-eberlein-comb, first-countable-corson-non-eberlein,
            kunen-ch-corson-compactum, kunen-ch-corson-cube, kunen-ch-corson-diag-quot-prod-seq,
-           filippov-disk, gruenhage-nyikos-non-zd, gruenhage-nyikos-zd, helly-mod-double-arrow,
+           filippov-disk, filippov-sphere, gruenhage-nyikos-non-zd, gruenhage-nyikos-zd, helly-mod-double-arrow,
            compact-suslin-interval, suslin-double-arrow, suslin-parovicenko-interval,
            suslin-parovicenko-zero-dim, mrowka-qset-compact, cone-mrowka-qset, cone-kunen-line,
            nsv-gamma-n-compact, nsv-gamma-n-compact-sigma-centred, nyikos-bella-ch-radial,

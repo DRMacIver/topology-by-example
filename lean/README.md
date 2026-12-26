@@ -135,6 +135,17 @@ set with no intermediate σ-compact set.
   of a folded cube give a family of disjoint connected dense sets.
   A selection meeting every separating frontier provides the example.
 
+### Moore's L-space and Filippov's sphere
+
+* `Spaces/LSpaces/MooreRange` realises the L-space as an actual
+  subspace of the product of ℵ₁ circles, with the countable chain condition.
+* `Spaces/LSpaces/SphereProjection` collapses the boundary of the
+  resolved disk and maps the result onto the two-sphere. `SphereChart`
+  places the Luzin set on the two-sphere under CH, `SphereFibres`
+  identifies the exceptional circles, and `SphereProperties`,
+  `SphereSubsets` and `SphereCardinals` give the topology and exact
+  cardinal invariants.
+
 ### The pseudointersection and tower numbers
 
 * `Axioms/PseudoIntersectionTower` proves the Malliaris–Shelah equality
