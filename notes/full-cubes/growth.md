@@ -3080,6 +3080,12 @@ gives 55,753,306,227 assignments before the switches, or **223,013,224,908** aft
 Adaptive counting gives **273,489,119,888** with Rust and **288,231,140,068**
 with C++ (72,057,785,017 before switches).
 
+With the six rounds of frontier results included at `3cc49d675`, the
+546 inputs give 523 distinct terms. The fixed projection gives
+55,754,838,667 assignments before switches and **223,019,354,668**
+afterwards. The adaptive totals are **273,366,798,588** with Rust
+and **288,001,484,908** with C++ (72,000,371,227 before switches).
+
 ### Counting separately by the H-space property
 
 Use the 99 sum coordinates of the previous calculation together with the
@@ -3164,6 +3170,13 @@ on the negative side and 603 on the positive side. The fixed projection gives 23
 73,838,637,893 before switches, for a total of **387,471,646,964**. Adaptive counting in C++ gives
 26,818,187,018 and 93,403,836,080, for a total of **480,888,092,392**. With Rust the adaptive
 total is 456,539,148,044.
+
+At `3cc49d675` the same 1,188 inputs give 305 negative and 604 positive
+terms. The fixed projection gives 23,030,056,408 and 73,841,698,005
+before switches, or **387,487,017,652** in total. The adaptive C++
+calculation gives 26,819,315,290 and 93,404,778,677 before switches,
+or **480,896,375,868** in total. The Rust adaptive total is
+**456,568,578,908**.
 
 The new quasi-sobriety rule also supplies a negative sign on the product
 of the countable Scott lattice with an indiscrete pair. Repeating the
