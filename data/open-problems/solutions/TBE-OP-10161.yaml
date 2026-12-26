@@ -1,12 +1,33 @@
 problem_id: TBE-OP-10161
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsCH.tbe_op_10161"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent_not under ch (proved via ch-cardinality-less-than-c-implies-countable, compact-countable-implies-sequentially-compact, countable-implies-lindelof)."
-points: 10
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsCH.tbe_op_10161"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent_not under ch (proved via ch-cardinality-less-than-c-implies-countable, compact-countable-implies-sequentially-compact, countable-implies-lindelof)."
+    points: 10
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op10161_of_random
+    forcing_declaration: TopologyByExample.Forcing.randomAleph2VanDouwenConsistentWithZFC
+    points: 10
+    notes: >-
+      In the random-real model take a dominating family fβ indexed by ω₁. Make the naturals
+      isolated in ℕ ⊔ ω₁. An open set containing an ordinal α must contain all earlier
+      ordinals. For each β ≤ α the numbers of omitted naturals in [n, fβ(n)] must be bounded
+      independently of n. Some member of any countable open cover contains all the ordinals.
+      Domination forces that member to omit only finitely many naturals. Yet for any given α
+      a diagonal thinning of any sequence of distinct naturals leaves an infinite
+      subsequence that some neighbourhood of α misses. This gives the requested countably
+      compact space below the continuum without sequential compactness, opposite the CH
+      exclusion.
