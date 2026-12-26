@@ -28,8 +28,7 @@ import all TopologyByExample.Forcing.RandomExtension.PartitionGeneric
 import all TopologyByExample.Forcing.RandomExtension.PartitionReading
 import all TopologyByExample.Forcing.RandomSouslin.Random
 import all TopologyByExample.Forcing.Universe.Borel
-import all TopologyByExample.Forcing.OneRandom.Family
-import all TopologyByExample.Forcing.OneRandom.Reading
+import all TopologyByExample.Forcing.OmegaOneRandom.SmallFamily
 
 /-!
 # Cardinal invariants after adding at most `ℵ₁` random reals
@@ -55,12 +54,37 @@ universe u
 
 namespace TopologyByExample.Forcing.OmegaOneRandom
 
-open TransitiveModel RandomPartition RandomColumns CreatureQSet Encodable OneRandom
+open TransitiveModel RandomPartition RandomColumns CreatureQSet Encodable
 open PartitionTight hiding bit
 
 variable (M : CTM.{u}) {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier) (hω : ZFSet.omega.{u} ⊆ κ)
 
 /-! ### Generic filters are given by points -/
+
+private theorem bit_eq (b : Bool) : RandomColumns.bit.{u} b = PartitionTight.bit b := by
+  cases b
+  · exact rfl
+  · exact rfl
+
+private theorem word_eq (y : ℕ → Bool) (n : ℕ) : word.{u} y n = toSet (seg y n) := by
+  obtain ⟨t, ht⟩ := exists_toSet (word_mem.{u} y n)
+  rw [← ht]
+  congr 1
+  have key (i : ℕ) (b : Bool) : t[i]? = some b ↔ i < n ∧ b = y i := by
+    rw [← pair_mem_toSet.{u}, ht, pair_mem_word]
+    constructor
+    · rintro ⟨k, hk, h1, h2⟩
+      obtain rfl := zfNat_injective h1
+      rw [← bit_eq] at h2
+      exact ⟨hk, bit_injective h2⟩
+    · rintro ⟨h1, rfl⟩
+      exact ⟨i, h1, rfl, (bit_eq _).symm⟩
+  refine List.ext_getElem? fun i ↦ ?_
+  by_cases hi : i < n
+  · rw [(key i (y i)).mpr ⟨hi, rfl⟩]
+    simp [seg, hi]
+  · rw [List.getElem?_eq_none (l := seg y n) (by simpa using hi)]
+    refine Option.eq_none_iff_forall_ne_some.mpr fun b hb ↦ hi ((key i b).mp hb).1
 
 /-- Every generic filter for adding random reals consists of the conditions which contain a certain
 sequence of coin tosses. -/
@@ -210,7 +234,7 @@ private theorem exists_reading {c : ZFSet.{u}} (hc : c ∈ M.carrier) (hcl : IsL
 /-- **Few points suffice.** If the set of coordinates has cardinality at most `ℵ₁`, then each set of
 natural numbers in the extension is read from a member of a small family. -/
 private theorem exists_family (hκ1 : HasInjectionIn M.carrier κ (aleph1In M.carrier)) :
-    ∃ ℛ : Set (Set ℕ), OneRandom.SmallIn (model M hκ hω hx).carrier ℛ ∧
+    ∃ ℛ : Set (Set ℕ), SmallIn (model M hκ hω hx).carrier ℛ ∧
       ∀ D ∈ reals (model M hκ hω hx).carrier,
         ∃ Y ∈ ℛ, ∃ P Q, Reading (reals M.carrier) P Q ∧ Reads P Q Y D := by
   have hW : ZFSet.omega.{u} ∈ M.carrier := omega_mem
@@ -312,7 +336,7 @@ private theorem exists_family (hκ1 : HasInjectionIn M.carrier κ (aleph1In M.ca
       obtain rfl := hI.2 ζ hζ ζ' hζ' _ (zfNat_mem_omega _) h3 h3'
       obtain rfl := hri.2 ξ hξ ξ' hξ' ζ (isOrdinal_aleph1In.isTransitive _ hα hζ) h2 h2'
       exact h
-  obtain ⟨P, Q, hPQ, hr⟩ := exists_reading M hc hcl (OneRandom.code_mem.mp hj) hz
+  obtain ⟨P, Q, hPQ, hr⟩ := exists_reading M hc hcl (code_mem.mp hj) hz
   have hDv : D = RandomColumns.value c (along x e) := by
     ext n
     rw [← hcD, zfNat_mem_natSet]
@@ -338,8 +362,8 @@ theorem _root_.TopologyByExample.Forcing.randomPoset_meagreUniformityEqAleph1In
   refine meagreUniformityEqAleph1In_of_reading (subset_genericExtension _ hG.one_mem)
     (ccc_aleph1In_eq M _ (randomPoset_hasCCC hκ hω) hG).symm hℛ (fun a ha ↦ ?_) hr h
   obtain ⟨b, hb, hab⟩ := bounds_of_eventually (randomPoset_omega_omega_bounding M hκ hω hG) a
-    (OneRandom.code_mem.mpr ha)
-  exact ⟨b, OneRandom.code_mem.mp hb, hab⟩
+    (code_mem.mpr ha)
+  exact ⟨b, code_mem.mp hb, hab⟩
 
 section Values
 

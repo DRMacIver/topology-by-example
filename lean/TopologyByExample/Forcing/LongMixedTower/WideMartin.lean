@@ -42,7 +42,7 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.ConvergenceRows3
+namespace TopologyByExample.Forcing.LongMixedTower
 
 open TransitiveModel Hechler HechlerSouslin CoherentTree CompactnessFails
 open _root_.TopologyByExample.Forcing.Frame
@@ -240,4 +240,4 @@ theorem exists_long_mixed_noSouslin (M : CTM.{u}) (hc : ContinuumEqAleph2In M.ca
     fun Q hQc hQt hQi 𝒟 h𝒟 h𝒟i h𝒟d ↦ hMA Q hQi (fun π hπ l hπf hπ0 hπs hl ↦
       admissible_point (hasCCC_of_prod hQc) hQt hπ hπf hπ0 hπs hl) 𝒟 h𝒟 h𝒟i h𝒟d⟩
 
-end TopologyByExample.Forcing.ConvergenceRows3
+end TopologyByExample.Forcing.LongMixedTower

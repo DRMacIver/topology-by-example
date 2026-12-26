@@ -39,7 +39,7 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.ConvergenceRows3
+namespace TopologyByExample.Forcing.LongMixedTower
 
 open TransitiveModel UniverseProfile TowerFamily CompactnessFails Hechler HechlerSouslin
 
@@ -140,4 +140,4 @@ assert_standard_axioms realised_hechler_qset_tree_towerFamily
 assert_standard_axioms realised_hechler_qset_noTree_towerFamily
 assert_standard_axioms realised_hechler_noTree_towerFamily
 
-end TopologyByExample.Forcing.ConvergenceRows3
+end TopologyByExample.Forcing.LongMixedTower

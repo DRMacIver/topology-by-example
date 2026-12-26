@@ -36,7 +36,7 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.MixedTower
+namespace TopologyByExample.Forcing.FilterLaver.Iteration
 
 open TransitiveModel Mathias PPointLimit ProperIteration ProperPreservation CreatureTower
 open CreatureQSet hiding tower Avoiding
@@ -167,4 +167,4 @@ theorem borelIn_of_tower (hS : UsesSteps S E O) (hE : SpacedBy (aleph2In M.carri
     BorelIn (M.extend _ hG).carrier :=
   BorelIn.of_sparseAgreement (sparseAgreementIn_of_tower hS hE hcof hAll hCH hG hL)
 
-end TopologyByExample.Forcing.MixedTower
+end TopologyByExample.Forcing.FilterLaver.Iteration

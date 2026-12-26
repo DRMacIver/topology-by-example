@@ -71,32 +71,4 @@ theorem exists_filterMiller_noTree_principles (power : Bool) :
         FilterMiller.supplies_preservesPPoints supplies_fmPoset_hasUltraLaverProperty
         supplies_fmPoset_addsUltraPredictor hG)⟩
 
-/-- `𝔟 = cov(ℳ) = ℵ₁ < 𝔰`, a Souslin tree and `2^ℵ₁ = 𝔠 = ℵ₂`, with all three of Miller's
-principles. -/
-theorem realised_filterMiller_principles :
-    ∃ N : CTM.{u}, (withTree false false false true false true false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ MillerReapingIn N.carrier ∧ MillerGroupingIn N.carrier ∧
-      MillerApproximationIn N.carrier := exists_filterMiller_tree_principles false
-
-/-- `𝔟 = cov(ℳ) = ℵ₁ < 𝔰`, a Souslin tree and `2^ℵ₁ > 𝔠 = ℵ₂`, with all three of Miller's
-principles. -/
-theorem realised_filterMiller_power_principles :
-    ∃ N : CTM.{u}, (withTree true false false true false true false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ MillerReapingIn N.carrier ∧ MillerGroupingIn N.carrier ∧
-      MillerApproximationIn N.carrier := exists_filterMiller_tree_principles true
-
-/-- `𝔟 = cov(ℳ) = ℵ₁ < 𝔰`, no Souslin tree and `2^ℵ₁ = 𝔠 = ℵ₂`, with all three of Miller's
-principles. -/
-theorem realised_filterMiller_noTree_principles :
-    ∃ N : CTM.{u}, (withoutTree false false false true false true false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ MillerReapingIn N.carrier ∧ MillerGroupingIn N.carrier ∧
-      MillerApproximationIn N.carrier := exists_filterMiller_noTree_principles false
-
-/-- `𝔟 = cov(ℳ) = ℵ₁ < 𝔰`, no Souslin tree and `2^ℵ₁ > 𝔠 = ℵ₂`, with all three of Miller's
-principles. -/
-theorem realised_filterMiller_noTree_power_principles :
-    ∃ N : CTM.{u}, (withoutTree true false false true false true false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ MillerReapingIn N.carrier ∧ MillerGroupingIn N.carrier ∧
-      MillerApproximationIn N.carrier := exists_filterMiller_noTree_principles true
-
 end TopologyByExample.Forcing.UniverseProfile

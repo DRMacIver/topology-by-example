@@ -31,7 +31,7 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.MixedTower
+namespace TopologyByExample.Forcing.FilterLaver.Iteration
 
 open TransitiveModel Mathias MillerReflect ProperIteration StageReflect TrivialAutomorphisms OCAZFC
 open PartitionForcing PPointLimit CoidealTree ProperPreservation CreatureModel BoundedQSet
@@ -195,4 +195,4 @@ theorem sequentialFamiliesFilledIn_sole {S : CSIterSpec M (aleph2In M.carrier)} 
   obtain ⟨k, hk, h⟩ := hXa a ha
   exact ⟨k, hk, fun n hn hkn hnX ↦ (hvw a ha n hn).mpr (h n hn hkn hnX)⟩
 
-end TopologyByExample.Forcing.MixedTower
+end TopologyByExample.Forcing.FilterLaver.Iteration

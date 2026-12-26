@@ -34,7 +34,7 @@ public section
 
 namespace TopologyByExample.Forcing.RandomPoint
 
-open MeasureTheory PartitionTight Filter Encodable OneRandom RandomGuess TrivialMiller PointKept
+open MeasureTheory PartitionTight Filter Encodable FairBits RandomGuess TrivialMiller PointKept
 open MeasuredQSet
 open scoped ENNReal Topology
 

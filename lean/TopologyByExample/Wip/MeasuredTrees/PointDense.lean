@@ -34,7 +34,7 @@ namespace TopologyByExample.MeasuredTrees
 
 open MeasureTheory Filter Encodable Topology
 open Forcing Forcing.TransitiveModel Forcing.PartitionTight Forcing.RandomGuess
-open Forcing.TrivialMiller OneRandom TrivialGluing
+open Forcing.TrivialMiller FairBits TrivialGluing
 open scoped ENNReal
 
 variable {𝒩 : Set (Set ℕ)} {T : ℕ → Set Str} {U : Set Str} {y : ℕ → Bool}

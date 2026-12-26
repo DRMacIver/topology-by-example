@@ -13,7 +13,6 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.SplittingCompacta.CohenModels
 import all TopologyByExample.Forcing.Examples.SigmaCentredPart1
 import all TopologyByExample.Forcing.Examples.CohenAndRandomTheory
 import all TopologyByExample.Forcing.Examples.ModelProfiles

@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.RandomGuess.Points
 public import TopologyByExample.Forcing.TrivialMiller.Counting
 import TopologyByExample.Forcing.RandomGuess.RealChoice
 import TopologyByExample.Forcing.RandomGuess.Weight
-import TopologyByExample.Forcing.OneRandom.Lists
+import TopologyByExample.Forcing.RandomGuess.Bits
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import Mathlib.Data.Set.Finite.List
@@ -33,7 +33,7 @@ public section
 
 namespace TopologyByExample.Forcing.TrivialMiller
 
-open MeasureTheory PartitionTight Filter Encodable OneRandom RandomGuess
+open MeasureTheory PartitionTight Filter Encodable FairBits RandomGuess
 open scoped ENNReal Topology
 
 variable {𝒩 : Set (Set ℕ)} {ρ : ℕ → Set Str} {E : ℕ → ℕ → Set Str} {V : ℕ → ℕ → ℕ}

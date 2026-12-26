@@ -28,7 +28,7 @@ David R. MacIver.
 
 universe u
 
-namespace TopologyByExample.Forcing.MixedTower
+namespace TopologyByExample.Forcing.FilterLaver.Iteration
 
 open TransitiveModel Mathias ProperIteration CoidealTree ProperPreservation
 open PartitionForcing.Different (Copy)
@@ -292,4 +292,4 @@ theorem IsCode.common (hC : Family N C) (hJ : IsCoding J) (hs : s ∈ finSeqs ZF
       obtain ⟨l, -, -, rfl⟩ := h2 z t hz
       exact subset_snoc _ _ h
 
-end TopologyByExample.Forcing.MixedTower
+end TopologyByExample.Forcing.FilterLaver.Iteration

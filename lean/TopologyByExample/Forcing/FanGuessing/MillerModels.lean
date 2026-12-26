@@ -15,7 +15,7 @@ import TopologyByExample.Forcing.DiamondModels.MillerSplit
 import TopologyByExample.Forcing.Miller.Model
 import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 import TopologyByExample.Forcing.FanGuessing.Iteration
-import all TopologyByExample.Forcing.JointProfiles.Numbered
+import all TopologyByExample.Forcing.JointProfiles.IterationPower
 
 /-!
 # The fan guessing principle in the Miller model

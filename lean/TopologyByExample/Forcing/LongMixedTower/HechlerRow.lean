@@ -35,7 +35,7 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.ConvergenceRows3
+namespace TopologyByExample.Forcing.LongMixedTower
 
 open TransitiveModel UniverseProfile TowerFamily CompactnessFails Hechler
 
@@ -126,4 +126,4 @@ theorem realised_hechler_towerFamily :
   exact ⟨N, h, hcN, ((hM.trans (keepsCardinals_of_ccc M P hP hG)).trans
     hMN.keepsCardinals).largeTowerFamilyIn ht hCH hcN.2⟩
 
-end TopologyByExample.Forcing.ConvergenceRows3
+end TopologyByExample.Forcing.LongMixedTower

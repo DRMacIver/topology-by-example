@@ -36,42 +36,6 @@ namespace TopologyByExample.Forcing.RandomEscape
 
 open TransitiveModel TopologyByExample.Forcing.SplittingCompacta
 
-/-- **Model A.** The finite-support iteration of random forcing over the constructible universe. -/
-theorem exists_ctm_modelA_fsRandom_splitting :
-    ∃ N : CTM.{u}, CohenEscape.EscapeIn N.carrier ∧
-      ¬ CHIn N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
-      PowerAleph1EqContinuumIn N.carrier ∧ ¬ PowerContinuumGeAlephOmegaIn N.carrier ∧
-      ¬ MeagreCoveringEqAleph1In N.carrier ∧ ¬ DominatingNumberEqAleph1In N.carrier ∧
-      ¬ ExistsSierpinskiSetIn N.carrier ∧ ¬ MeagreUniformityEqAleph1In N.carrier ∧
-      ¬ ExistsLuzinSetIn N.carrier ∧ BoundingNumberEqAleph1In N.carrier ∧
-      SplittingNumberEqAleph1In N.carrier ∧ TowerNumberEqAleph1In N.carrier ∧
-      ExistsBinarySouslinTreeIn N.carrier ∧ SupportedSplittingIn N.carrier := by
-  obtain ⟨M, _, hgch, _, hd⟩ := exists_ctm_constructible.{u}
-  have hch := gchIn_implies_chIn hgch
-  obtain ⟨T, ht, htree⟩ := diamondIn_implies_existsBinarySouslinTreeIn hd
-  obtain ⟨B, hb, hbf, hs, hgood⟩ := exists_fsRandomBook_of_ch M hch
-  obtain ⟨E, he, hef, hstage⟩ := exists_fsRandomEnumBook hb hbf hs
-  obtain ⟨I, hi, hif, hspec⟩ := exists_fsRndBitIdx he hef hstage
-  let b : Book M := ⟨B, E, hb, hbf, he, hef, hstage, hgood⟩
-  have hbits : Bits b I := ⟨hi, hif, hspec⟩
-  let P := b.poset (ZFSet.mem_insert _ _)
-  obtain ⟨G, hg, _⟩ := exists_generic M P P.one_mem_P
-  obtain ⟨hc, hp, hn, hpow⟩ :=
-    fsRandom_cardinals M hgch hb hbf hef hstage hgood hi hif hspec hg
-  exact ⟨M.extend P hg, escape_extension hbits hg,
-    hn, hc, hp, hpow,
-    fsRandom_not_meagreCoveringEqAleph1In M hb hbf hef hstage hgood hi hif hspec hg,
-    fsRandom_not_dominatingNumberEqAleph1In M hb hbf hef hstage hgood hi hif hspec hg,
-    fsRandom_not_existsSierpinskiSetIn M hb hbf hef hstage hgood hi hif hspec hg,
-    fsRandom_not_meagreUniformityEqAleph1In M hb hbf hef hstage hgood hi hif hspec hg,
-    fsRandom_not_existsLuzinSetIn M hb hbf hef hstage hgood hi hif hspec hg,
-    fsRandom_boundingNumberEqAleph1In M hch hb hbf he hstage hg,
-    fsRandom_splittingNumberEqAleph1In M hch hb hbf he hstage hg,
-    fsRandom_towerNumberEqAleph1In M hch hb hbf he hstage hg,
-    ⟨T, subset_genericExtension P hg.one_mem ht,
-      fsRandom_preserves_binarySouslinTree M hb hbf hs (ZFSet.mem_insert _ _) hg ht htree⟩,
-    fsRandom_supportedSplittingIn hbits hg hc⟩
-
 /-- **Model A1.** The finite-support iteration of random forcing, with `2^ℵ₁ > 𝔠`. -/
 theorem exists_ctm_fsRandom_large_power_splitting :
     ∃ N : CTM.{u}, ContinuumEqAleph2In N.carrier ∧ ¬ PowerAleph1EqContinuumIn N.carrier ∧
@@ -111,35 +75,6 @@ theorem exists_ctm_fsRandom_large_power_splitting :
     fsRandom_towerNumberEqAleph1In M hCH hb hbf he hw hG,
     ⟨T, hs hT, fsRandom_preserves_binarySouslinTree M hb hbf hst hκ hG hT hTS⟩,
     escape_extension hbits hG, fsRandom_supportedSplittingIn hbits hG ⟨hge, hle⟩⟩
-
-/-- The finite-support iteration of random forcing, with a pair of Souslin trees. -/
-theorem exists_ctm_fsRandom_souslinPair_splitting :
-    ∃ N : CTM.{u}, SouslinPairIn N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
-      PowerAleph1EqContinuumIn N.carrier ∧ ¬ MeagreCoveringEqAleph1In N.carrier ∧
-      ¬ MeagreUniformityEqAleph1In N.carrier ∧ ¬ DominatingNumberEqAleph1In N.carrier ∧
-      BoundingNumberEqAleph1In N.carrier ∧ SplittingNumberEqAleph1In N.carrier ∧
-      SupportedSplittingIn N.carrier := by
-  obtain ⟨M, hGCH, W, hW, hWT, hN⟩ := exists_ctm_gch_souslinPair.{u}
-  have hCH := gchIn_implies_chIn hGCH
-  obtain ⟨b, hb, hbf, hst, hgd⟩ := exists_fsRandomBook_of_ch M hCH
-  obtain ⟨e, he, hef, hw⟩ := exists_fsRandomEnumBook hb hbf hst
-  obtain ⟨i, hi, hif, his⟩ := exists_fsRndBitIdx he hef hw
-  let b' : Book M := ⟨b, e, hb, hbf, he, hef, hw, hgd⟩
-  have hbits : Bits b' i := ⟨hi, hif, his⟩
-  let hκ : aleph2In M.carrier ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
-    ZFSet.mem_insert _ _
-  let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) hκ
-  obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
-  obtain ⟨hc, hp, -, -⟩ := fsRandom_cardinals M hGCH hb hbf hef hw hgd hi hif his hG
-  exact ⟨M.extend P hG, hN _ (subset_genericExtension _ hG.one_mem)
-      (ccc_aleph1In_eq M P (fsIter_hasCCC M hb hbf _ hκ) hG)
-      (fsRandom_preserves_binarySouslinTree M hb hbf hst hκ hG hW hWT), hc, hp,
-    fsRandom_not_meagreCoveringEqAleph1In M hb hbf hef hw hgd hi hif his hG,
-    fsRandom_not_meagreUniformityEqAleph1In M hb hbf hef hw hgd hi hif his hG,
-    fsRandom_not_dominatingNumberEqAleph1In M hb hbf hef hw hgd hi hif his hG,
-    fsRandom_boundingNumberEqAleph1In M hCH hb hbf he hw hG,
-    fsRandom_splittingNumberEqAleph1In M hCH hb hbf he hw hG,
-    fsRandom_supportedSplittingIn hbits hG hc⟩
 
 end TopologyByExample.Forcing.RandomEscape
 

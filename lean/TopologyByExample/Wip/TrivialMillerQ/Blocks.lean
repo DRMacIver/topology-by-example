@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.MeasuredQSet.Narrow
 public import TopologyByExample.Forcing.PartitionTight.Arithmetic
 public import TopologyByExample.Forcing.RandomGuess.Points
-public import TopologyByExample.Forcing.OneRandom.Bits
+public import TopologyByExample.Forcing.RandomGuess.Bits
 import all TopologyByExample.Forcing.CreatureQSet.Numbers
 import TopologyByExample.Forcing.RandomGuess.Weight
 import Mathlib.Data.Set.Finite.List
@@ -35,7 +35,7 @@ public section
 
 namespace TopologyByExample.Forcing.TrivialMiller
 
-open MeasureTheory PartitionTight Filter Encodable OneRandom RandomGuess CreatureQSet MeasuredQSet
+open MeasureTheory PartitionTight Filter Encodable FairBits RandomGuess CreatureQSet MeasuredQSet
 open scoped ENNReal
 
 /-! ### Blocks -/

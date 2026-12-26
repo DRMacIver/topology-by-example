@@ -40,7 +40,7 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.MixedTower
+namespace TopologyByExample.Forcing.FilterLaver.Iteration
 
 open TransitiveModel PartitionForcing PartitionForcing.Different BoundedQSet ProperIteration
 open ProperPreservation CreatureTower
@@ -300,4 +300,4 @@ theorem preserves_souslin (hTS : Supplies T PreservesSouslin)
       fun N hN _ _ hc hg ↦ F.souslin N hN hc hg) hTS) hβ hβE hK H hH W
         (subset_genericExtension _ hK.one_mem hW)) hG
 
-end TopologyByExample.Forcing.MixedTower
+end TopologyByExample.Forcing.FilterLaver.Iteration

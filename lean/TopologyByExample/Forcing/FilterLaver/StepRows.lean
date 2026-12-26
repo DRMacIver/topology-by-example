@@ -37,7 +37,7 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel UniverseProfile
 
-namespace MixedTower
+namespace FilterLaver.Iteration
 
 open PartitionForcing PartitionForcing.Different BoundedQSet ProperIteration ProperPreservation
 open CreatureTower SplittingAlong
@@ -115,7 +115,7 @@ private theorem realised (sh : Bool) : ∃ N : CTM.{u},
     · obtain ⟨β, hβ, hαβ, -, h⟩ := hbs x hx α hα
       exact ⟨β, hβ, hαβ, h⟩
 
-end MixedTower
+end FilterLaver.Iteration
 
 /-- **Filled sequential families with a `Q`-set, Borel's conjecture and a Souslin tree.** In one
 model `cov(ℳ) = ℵ₁`, the numbers `𝔰`, `𝔟`, `𝔡`, `non(ℳ)` are larger than `ℵ₁`, Borel's conjecture
@@ -124,7 +124,7 @@ of `ℵ₁` sets of natural numbers have infinite pseudo-intersections. -/
 theorem realised_borel_qset_tree_filled : ∃ N : CTM.{u},
     (withQSet false true true false true true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ SequentialFamiliesFilledIn N.carrier :=
-  MixedTower.realised false
+  FilterLaver.Iteration.realised false
 
 /-- **Filled sequential families with a `Q`-set, Borel's conjecture and no Souslin trees.** In one
 model `cov(ℳ) = ℵ₁`, the numbers `𝔰`, `𝔟`, `𝔡`, `non(ℳ)` are larger than `ℵ₁`, Borel's conjecture
@@ -133,7 +133,7 @@ families of `ℵ₁` sets of natural numbers have infinite pseudo-intersections.
 theorem realised_borel_qset_noTree_filled : ∃ N : CTM.{u},
     (withQSet false true true false true true false true).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ SequentialFamiliesFilledIn N.carrier :=
-  MixedTower.realised true
+  FilterLaver.Iteration.realised true
 
 assert_standard_axioms realised_borel_qset_tree_filled
 assert_standard_axioms realised_borel_qset_noTree_filled

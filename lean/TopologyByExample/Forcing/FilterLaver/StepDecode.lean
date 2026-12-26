@@ -33,7 +33,7 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.MixedTower
+namespace TopologyByExample.Forcing.FilterLaver.Iteration
 
 open TransitiveModel Mathias TreePoset PPointLimit CreatureTower ProperPreservation
 open PartitionForcing.Different (PreservesSouslin)
@@ -224,4 +224,4 @@ theorem exists_coord_read (hG : IsGeneric (P S hγ) G) (hξ : ξ ∈ κ) (hξE :
       have hpp := pair_apply_mem hpf hd
       exact ⟨k, hk, p, hgJ.mpr hp, _, hpp, fun t ht hq ↦ h t ((hval hp.1 hpp).mpr ⟨ht, hq⟩)⟩
 
-end TopologyByExample.Forcing.MixedTower
+end TopologyByExample.Forcing.FilterLaver.Iteration

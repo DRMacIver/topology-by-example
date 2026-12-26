@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SplittingCompacta.RandomModels
-public import TopologyByExample.Forcing.SplittingCompacta.CohenModels
+public import TopologyByExample.Axioms.Independence.SplittingCompacta
 public import TopologyByExample.Forcing.Universe.Realised
 import all TopologyByExample.Forcing.Universe.Realised
 import all TopologyByExample.Forcing.Universe.RealisedRandom

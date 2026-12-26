@@ -118,9 +118,9 @@ theorem realised_narrow_qset_noTree_towerFamily :
       have h := (Frame.pointPoset M.carrier).one_mem_P
       exact ⟨_, h, ForcingPoset.le_refl _ _ h, ForcingPoset.le_refl _ _ h⟩
   have hv : Values (M.extend P hG) := ⟨hc', hp', hs, hb, hC, hn⟩
-  have hT := ConvergenceRows3.not_existsBinarySouslinTreeIn_of_martin
+  have hT := LongMixedTower.not_existsBinarySouslinTreeIn_of_martin
     fun Q hQc hQt hQi 𝒟 h𝒟 h𝒟i h𝒟d ↦ hMA Q hQi (fun π hπ l hπf hπ0 hπs hl ↦
-      ConvergenceRows3.admissible_point (Frame.hasCCC_of_prod hQc) hQt hπ hπf hπ0 hπs hl) 𝒟 h𝒟 h𝒟i
+      LongMixedTower.admissible_point (Frame.hasCCC_of_prod hQc) hQt hπ hπf hπ0 hπs hl) 𝒟 h𝒟 h𝒟i
         h𝒟d
   exact ⟨_, hv.holds_qset hQ (by simpa using hT), hc',
     (hd.keeps.trans (keepsCardinals_of_ccc M P hP hG)).largeTowerFamilyIn ht hCH hc'.2⟩

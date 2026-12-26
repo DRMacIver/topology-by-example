@@ -50,7 +50,7 @@ namespace TopologyByExample.Forcing
 
 namespace MeasuredModel
 
-open TransitiveModel PPointLimit PartitionTight PartitionForcing RandomGuess MixedTower
+open TransitiveModel PPointLimit PartitionTight PartitionForcing RandomGuess FilterLaver.Iteration
 open CreatureModel CreatureTower LaverAlternation ProperPreservation ProperIteration MeasuredQSet
 open RowHitting BoundedQSet
 open CreatureQSet hiding Avoiding
@@ -124,7 +124,7 @@ theorem splitting_and_borel_of_sole (hK : SplittingKeeps.{u}) (hCH : CHIn M.carr
 
 end MeasuredModel
 
-namespace MixedTower
+namespace FilterLaver.Iteration
 
 open TransitiveModel ProperIteration BoundedQSet PartitionForcing.Different MeasuredModel
 open CreatureModel ProperPreservation LaverAlternation RowHitting UniverseProfile MillerReflect
@@ -239,7 +239,7 @@ private theorem realised_sole (sh : Bool) : ∃ N : CTM.{u},
     · exact .inl (.one (treeStage_one (hX := hN digits_mem) (hw := hN aleph1In_mem) (hk := hN hk)
         (hc := hc) (hg := hg) h))
 
-end MixedTower
+end FilterLaver.Iteration
 
 open TransitiveModel UniverseProfile
 
@@ -250,7 +250,7 @@ all sequential families of `ℵ₁` sets of natural numbers have infinite pseudo
 theorem realised_measured_qset_tree_filled : ∃ N : CTM.{u},
     (withQSet true true true false true true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ SequentialFamiliesFilledIn N.carrier :=
-  MixedTower.realised_sole false
+  FilterLaver.Iteration.realised_sole false
 
 /-- **Filled sequential families with a `Q`-set, Borel's conjecture, small splitting number and no
 Souslin trees.** In one model `𝔰 = cov(ℳ) = ℵ₁`, the numbers `𝔟`, `𝔡`, `non(ℳ)` are larger than
@@ -260,7 +260,7 @@ pseudo-intersections. -/
 theorem realised_measured_qset_noTree_filled : ∃ N : CTM.{u},
     (withQSet true true true false true true false true).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ SequentialFamiliesFilledIn N.carrier :=
-  MixedTower.realised_sole true
+  FilterLaver.Iteration.realised_sole true
 
 assert_standard_axioms realised_measured_qset_tree_filled
 assert_standard_axioms realised_measured_qset_noTree_filled

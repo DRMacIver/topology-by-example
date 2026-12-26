@@ -26,7 +26,7 @@ David R. MacIver.
 
 universe u
 
-namespace TopologyByExample.Forcing.MixedTower
+namespace TopologyByExample.Forcing.FilterLaver.Iteration
 
 open TransitiveModel Mathias ProperIteration CoidealTree CreatureTower
 
@@ -350,4 +350,4 @@ def fillData (M : Set ZFSet.{u}) [TransitiveModel M] (hE : E ∈ M) (ho : o ∈ 
     split
     exacts [hσ, hτ, h _, h _, h _, h _, h _, h _, hc, hg, h _, h _, h _, h _]
 
-end TopologyByExample.Forcing.MixedTower
+end TopologyByExample.Forcing.FilterLaver.Iteration

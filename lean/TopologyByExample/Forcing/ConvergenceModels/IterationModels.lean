@@ -14,7 +14,7 @@ import TopologyByExample.Forcing.PartitionTight.SacksRows
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.BoundedLocalization.Models
 import TopologyByExample.Forcing.Miller.Model
-import all TopologyByExample.Forcing.JointProfiles.Numbered
+import all TopologyByExample.Forcing.JointProfiles.IterationPower
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.SouslinExtension.Models
 

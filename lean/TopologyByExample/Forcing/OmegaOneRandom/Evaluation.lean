@@ -36,7 +36,7 @@ universe u
 
 namespace TopologyByExample.Forcing.OmegaOneRandom
 
-open TransitiveModel PartitionTight Encodable OneRandom
+open TransitiveModel PartitionTight Encodable
 
 /-! ### The value of a string -/
 

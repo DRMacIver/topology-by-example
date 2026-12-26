@@ -26,7 +26,7 @@ David R. MacIver.
 
 universe u
 
-namespace TopologyByExample.Forcing.MixedTower
+namespace TopologyByExample.Forcing.FilterLaver.Iteration
 
 open TransitiveModel Mathias ProperIteration CoidealTree CreatureTower
 
@@ -289,4 +289,4 @@ def soleData (M : Set ZFSet.{u}) [TransitiveModel M] (ho : o ∈ M) (hne : o.Non
     exact soleOn_iff (ρ := BoundedQSet.assign (fillConsts ∅ o J) c g σ τ) (hN hJ) hJc (hN ho) hne
       hc hg rfl rfl rfl rfl rfl rfl rfl rfl rfl
 
-end TopologyByExample.Forcing.MixedTower
+end TopologyByExample.Forcing.FilterLaver.Iteration

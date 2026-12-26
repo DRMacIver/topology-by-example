@@ -11,7 +11,7 @@ import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.BoundedLocalization.Models
 import TopologyByExample.Forcing.Miller.Model
 import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
-import all TopologyByExample.Forcing.JointProfiles.Numbered
+import all TopologyByExample.Forcing.JointProfiles.IterationPower
 
 /-!
 # The profile of the Miller model with the splitting diamond

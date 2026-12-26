@@ -50,7 +50,7 @@ universe u
 namespace TopologyByExample.Forcing.TrivialMiller
 
 open MeasureTheory TransitiveModel PartitionForcing PartitionTight PPointLimit RandomGuess
-open TrivialGluing OneRandom Encodable
+open TrivialGluing FairBits Encodable
 
 section General
 

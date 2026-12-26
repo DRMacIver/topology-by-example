@@ -44,7 +44,7 @@ universe u
 namespace TopologyByExample.Forcing.RandomPoint
 
 open MeasureTheory TransitiveModel PartitionForcing PartitionTight PPointLimit RandomGuess
-open TrivialGluing OneRandom Encodable TrivialMiller PointKept MeasuredModel
+open TrivialGluing FairBits Encodable TrivialMiller PointKept MeasuredModel
 
 /-- **Narrow lists can be merged.** -/
 theorem mergesR_pointSystem {l : ℕ → ℕ} {x : ℕ → Bool} :

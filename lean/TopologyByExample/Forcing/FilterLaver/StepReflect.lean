@@ -29,7 +29,7 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.MixedTower
+namespace TopologyByExample.Forcing.FilterLaver.Iteration
 
 open TransitiveModel MillerReflect ProperIteration StageReflect TrivialAutomorphisms OCAZFC
 open PartitionForcing
@@ -145,4 +145,4 @@ theorem exists_closureTest_sequential (hAll : AllPic S) (hCH : CHIn M.carrier) {
     (stage_subset hG hα) h (hPs α hα hb (hcl.mono fun _ _ h ↦ h.1))
       (hQs α hα hb (hcl.mono fun _ _ h ↦ h.2))⟩
 
-end TopologyByExample.Forcing.MixedTower
+end TopologyByExample.Forcing.FilterLaver.Iteration

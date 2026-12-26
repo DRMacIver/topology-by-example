@@ -7,9 +7,8 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.Arithmetic
 public import TopologyByExample.Forcing.RandomGuess.System
-public import TopologyByExample.Forcing.OneRandom.Bits
+public import TopologyByExample.Forcing.RandomGuess.Bits
 import TopologyByExample.Forcing.RandomGuess.Weight
-import TopologyByExample.Forcing.OneRandom.Lists
 public import Mathlib.Data.Set.Finite.List
 
 /-!
@@ -34,7 +33,7 @@ public section
 
 namespace TopologyByExample.Forcing.TrivialMiller
 
-open MeasureTheory PartitionTight Filter Encodable OneRandom RandomGuess
+open MeasureTheory PartitionTight Filter Encodable FairBits RandomGuess
 open scoped ENNReal Topology
 
 /-! ### Trees and numbers of strings -/

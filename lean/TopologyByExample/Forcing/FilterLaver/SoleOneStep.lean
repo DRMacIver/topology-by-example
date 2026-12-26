@@ -28,7 +28,7 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.MixedTower
+namespace TopologyByExample.Forcing.FilterLaver.Iteration
 
 open TransitiveModel Mathias CoidealTree CreatureTower RandomGuess RandomKept
 open RandomKept.Stem PPointLimit MeasuredQSet MeasuredModel PartitionTight ProperIteration
@@ -157,4 +157,4 @@ theorem exists_oneStepR_solePoset (hB : IsBase M.carrier ι r U) (hJ : J ∈ M.c
     RandomGuess.powerset_mem hm hl hr hH (prod_in hm hω hω)
       (prod_mem_heredCardLtIn hl hr hωl hωH hωH)⟩
 
-end TopologyByExample.Forcing.MixedTower
+end TopologyByExample.Forcing.FilterLaver.Iteration

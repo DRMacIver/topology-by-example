@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.OneRandom.Family
+public import TopologyByExample.Forcing.OmegaOneRandom.SmallFamily
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -14,7 +14,7 @@ import TopologyByExample.Forcing.Proper.CountableWitnesses
 import TopologyByExample.Forcing.ProperPreservation.Decided
 import all TopologyByExample.Forcing.PartitionTight.Strings
 import all TopologyByExample.Forcing.RandomGuess.Uniformity
-import all TopologyByExample.Forcing.OneRandom.Family
+import all TopologyByExample.Forcing.OmegaOneRandom.SmallFamily
 
 /-!
 # Small families which are not meagre
@@ -34,7 +34,7 @@ universe u
 
 namespace TopologyByExample.Forcing.OmegaOneRandom
 
-open TransitiveModel PartitionForcing PartitionTight CreatureQSet Encodable OneRandom
+open TransitiveModel PartitionForcing PartitionTight CreatureQSet Encodable
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {𝒜 ℬ : Set (Set ℕ)}
 

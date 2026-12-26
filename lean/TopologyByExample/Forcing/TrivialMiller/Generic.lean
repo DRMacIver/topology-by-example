@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.PartitionTight.Strings
 public import TopologyByExample.Forcing.TrivialGluing.RandomTrees
 public import TopologyByExample.Forcing.TrivialMiller.Counting
 import TopologyByExample.Forcing.RandomGuess.Tables
-import TopologyByExample.Forcing.OneRandom.Lists
+import TopologyByExample.Forcing.RandomGuess.Bits
 import all TopologyByExample.Forcing.TrivialGluing.RandomTrees
 import all TopologyByExample.Forcing.TrivialGluing.Embedding
 import all TopologyByExample.Forcing.RandomSouslin.RandomMeasure
@@ -38,7 +38,7 @@ universe u
 
 namespace TopologyByExample.Forcing.TrivialMiller
 
-open MeasureTheory PartitionTight OneRandom TrivialGluing TransitiveModel RandomColumns
+open MeasureTheory PartitionTight FairBits TrivialGluing TransitiveModel RandomColumns
 
 /-- The strings which correspond to the members of `T`. -/
 @[expose] def strs (T : ZFSet.{u}) : Set Str := {s | toSet s ∈ T}

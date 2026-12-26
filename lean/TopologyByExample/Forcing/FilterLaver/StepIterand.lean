@@ -24,7 +24,7 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.MixedTower
+namespace TopologyByExample.Forcing.FilterLaver.Iteration
 
 open TransitiveModel Mathias PartitionForcing BoundedQSet ProperIteration ProperPreservation
 open CreatureTower CoidealTree PPointLimit
@@ -162,4 +162,4 @@ theorem isEvenPart_fillSpec (hE : evens (aleph2In M.carrier) ∈ M.carrier)
       isLimitOrdinal_aleph2In.2.2 hbl hα
     exact ⟨ξ, hξ, (hκo.mem hξ).isTransitive _ h, hξO⟩
 
-end TopologyByExample.Forcing.MixedTower
+end TopologyByExample.Forcing.FilterLaver.Iteration

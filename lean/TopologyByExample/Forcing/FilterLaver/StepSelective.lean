@@ -31,7 +31,7 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.MixedTower
+namespace TopologyByExample.Forcing.FilterLaver.Iteration
 
 open TransitiveModel Mathias PPointLimit CreatureTower ProperPreservation
 
@@ -319,4 +319,4 @@ theorem selectiveAt (hE : SpacedBy κ E O) : ∀ γ (hγ : γ ∈ κ), γ ∈ E 
           let ⟨ξ, hξ, hξO, h⟩ := h c hc; ⟨ξ, hξ, hS.ordinary_subset hξO, h⟩) hC hCc hCγ hcof)
       · exact .inr (decides_of_not_countable hS h hsel hG hc)
 
-end TopologyByExample.Forcing.MixedTower
+end TopologyByExample.Forcing.FilterLaver.Iteration

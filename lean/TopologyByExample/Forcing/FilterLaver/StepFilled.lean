@@ -30,7 +30,7 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.MixedTower
+namespace TopologyByExample.Forcing.FilterLaver.Iteration
 
 open TransitiveModel MillerReflect ProperIteration StageReflect TrivialAutomorphisms OCAZFC
 open PartitionForcing PPointLimit CoidealTree
@@ -194,4 +194,4 @@ theorem sequentialFamiliesFilledIn_mix (hCH : CHIn M.carrier)
 
 end Filling
 
-end TopologyByExample.Forcing.MixedTower
+end TopologyByExample.Forcing.FilterLaver.Iteration

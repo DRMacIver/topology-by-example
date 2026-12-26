@@ -1814,7 +1814,7 @@ public import TopologyByExample.Forcing.JointProfiles.MathiasStrongPPoint
 public import TopologyByExample.Forcing.JointProfiles.MathiasTowers
 public import TopologyByExample.Forcing.JointProfiles.NoPartition
 public import TopologyByExample.Forcing.JointProfiles.NoTreeStrongPPoint
-public import TopologyByExample.Forcing.JointProfiles.Numbered
+public import TopologyByExample.Forcing.JointProfiles.IterationPower
 public import TopologyByExample.Forcing.JointProfiles.OneBound
 public import TopologyByExample.Forcing.JointProfiles.OneBoundInternal
 public import TopologyByExample.Forcing.JointProfiles.OneBoundModels
@@ -2269,7 +2269,6 @@ public import TopologyByExample.Forcing.NarrowColumns.Projection
 public import TopologyByExample.Forcing.NarrowColumns.Pseudo
 public import TopologyByExample.Forcing.NarrowColumns.Quotient
 public import TopologyByExample.Forcing.NarrowColumns.Read
-public import TopologyByExample.Forcing.NarrowColumns.Reflection
 public import TopologyByExample.Forcing.NarrowColumns.Shadows
 public import TopologyByExample.Forcing.NarrowColumns.Stage
 public import TopologyByExample.Forcing.NarrowColumns.Tree
@@ -2324,10 +2323,8 @@ public import TopologyByExample.Forcing.OmegaOneRandom.Fans
 public import TopologyByExample.Forcing.OmegaOneRandom.Meagre
 public import TopologyByExample.Forcing.OmegaOneRandom.Rows
 public import TopologyByExample.Forcing.OmegaOneRandom.SmallNonmeagre
-public import TopologyByExample.Forcing.OneRandom.Bits
-public import TopologyByExample.Forcing.OneRandom.Family
-public import TopologyByExample.Forcing.OneRandom.Lists
-public import TopologyByExample.Forcing.OneRandom.Reading
+public import TopologyByExample.Forcing.RandomGuess.Bits
+public import TopologyByExample.Forcing.OmegaOneRandom.SmallFamily
 public import TopologyByExample.Forcing.OneSidedCoding.Coding
 public import TopologyByExample.Forcing.OneSidedCoding.Copies
 public import TopologyByExample.Forcing.OneSidedCoding.Extend
@@ -3197,7 +3194,6 @@ public import TopologyByExample.Forcing.SouslinPair.Diamond
 public import TopologyByExample.Forcing.SouslinPair.Doubling
 public import TopologyByExample.Forcing.SplittingCompacta.Bridge
 public import TopologyByExample.Forcing.SplittingCompacta.Cohen
-public import TopologyByExample.Forcing.SplittingCompacta.CohenModels
 public import TopologyByExample.Forcing.SplittingCompacta.CohenOver
 public import TopologyByExample.Forcing.SplittingCompacta.Extension
 public import TopologyByExample.Forcing.SplittingCompacta.Internal
@@ -3230,7 +3226,6 @@ public import TopologyByExample.Forcing.SubOstaszewski.Bridge
 public import TopologyByExample.Forcing.SubOstaszewski.Construct
 public import TopologyByExample.Forcing.SubOstaszewski.Internal
 public import TopologyByExample.Forcing.SubOstaszewski.Iteration
-public import TopologyByExample.Forcing.SubOstaszewski.Models
 public import TopologyByExample.Forcing.SubOstaszewski.Preserve
 public import TopologyByExample.Forcing.SubOstaszewski.Syntax
 public import TopologyByExample.Forcing.SuppliedRates.Base

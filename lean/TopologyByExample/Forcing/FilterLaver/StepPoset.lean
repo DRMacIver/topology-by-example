@@ -22,7 +22,7 @@ David R. MacIver.
 
 universe u
 
-namespace TopologyByExample.Forcing.MixedTower
+namespace TopologyByExample.Forcing.FilterLaver.Iteration
 
 open TransitiveModel Mathias ProperIteration CoidealTree ProperPreservation CreatureTower
 open PartitionForcing.Different (Copy PreservesSouslin)
@@ -337,4 +337,4 @@ theorem isFilledIn_fillPoset {G : Set ZFSet.{u}}
 
 end Mixed
 
-end TopologyByExample.Forcing.MixedTower
+end TopologyByExample.Forcing.FilterLaver.Iteration

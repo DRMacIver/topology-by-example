@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.JointProfiles.Iterations
 public import TopologyByExample.Forcing.JointProfiles.SouslinFree
 public import TopologyByExample.Forcing.HitSystems.Steps
 import TopologyByExample.Forcing.JointProfiles.Localize
-import TopologyByExample.Forcing.JointProfiles.Numbered
+import TopologyByExample.Forcing.JointProfiles.IterationPower
 import TopologyByExample.Forcing.LaverAlternation.Souslin
 import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
 import TopologyByExample.Forcing.ProperIteration.Iterands

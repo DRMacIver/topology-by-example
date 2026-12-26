@@ -14,7 +14,7 @@ import TopologyByExample.Forcing.FanGuessing.Internal
 import TopologyByExample.Forcing.BoundedLocalization.Models
 import TopologyByExample.Forcing.DiamondModels.Category
 import TopologyByExample.Forcing.FanGuessing.Iteration
-import all TopologyByExample.Forcing.JointProfiles.Numbered
+import all TopologyByExample.Forcing.JointProfiles.IterationPower
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.DiamondModels.MillerSplit
 import TopologyByExample.Forcing.DiamondModels.SouslinStep
