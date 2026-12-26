@@ -3447,6 +3447,8 @@ metacompact separation ladder.
 requiring the removed set to be closed or nonempty, and proves its basic
 implications and homeomorphism invariance. `Theorems/PolishBiconnectedDispersion`
 proves that every Polish biconnected space has this property.
+`Theorems/GoSpaceDispersion` produces a countable dispersion set in
+every separable generalized ordered space.
 `Theorems/CdhInterpolation` moves countable sets into prescribed dense sets
 in second-countable CDH spaces. It gives dispersion sets and, in the nontrivial
 biconnected Polish case, closed separators inside every dense set. It also proves

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4881
+resolution: literature_resolution
+side: consistent
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.realBoxProductCountablyMetacompact_of_dominatingNumber
+forcing_declaration: TopologyByExample.Forcing.dominatingNumberEqAleph1IndependentOfZFC
+points: 10
+notes: >-
+  If 𝔡 = ℵ₁, the scale argument for TBE-OP-4943 gives locally finite open refinements of
+  countable open covers of the box power of the reals. These are point finite. This
+  gives the positive consistency direction. The ZFC question remains open.
