@@ -3633,6 +3633,8 @@ dense connected rigid open subspace of the complement.
   compactness of the closure, and distinguishes the two singleton images in Sierpiński space.
 - `Theorems/Subspaces/` provides proofs used by embedding queries. `Compacta`, `CorsonKernel`,
   `Symmetric` and `PiBases` treat covering properties, metrizability and π-character.
+  `Closed`, `CompactTests`, `LocallyClosed`, `Refinements`, `Selection` and `Separation` give
+  restriction theorems for compact generation, weak bases, open covers and separation.
   `Biconnected`, `Cuts`, `Dispersion` and `LocalOrder` treat connectedness, domain theory and
   homotopy. `CWDimension` concerns weak infinite dimension. `OrdinalCozero` and `OrdinalOrder`
   treat cozero complements and compatible orders on subspaces of ordinals.

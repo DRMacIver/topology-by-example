@@ -38,6 +38,202 @@ def _embedding(premise: str, conclusion: str, module: str, term: str, *,
     }
 
 
+def _restriction_transfers():
+    """Pass a property to the subspace using its library theorem."""
+    base = "TopologyByExample.Theorems."
+    for p, module, term in (
+        ("alexandrov", "AlexandrovDiscrete", "hf.isInducing.alexandrovDiscrete"),
+        ("noetherian", "NoetherianSpace", "hf.isInducing.noetherianSpace"),
+        ("perfectly-normal", "Separation.GDelta", "hf.isInducing.perfectlyNormalSpace"),
+        ("urysohn", "Separation.Regular", "hf.t25Space"),
+    ):
+        yield _embedding(p, p, "Mathlib.Topology." + module, term)
+    for p, term in (
+        ("cardinality-at-most-c", "(Cardinal.mk_le_of_injective hf.injective).trans hp"),
+        ("cardinality-at-most-2-to-c", "(Cardinal.mk_le_of_injective hf.injective).trans hp"),
+        ("cardinality-less-than-2-to-c", "lt_of_le_of_lt (Cardinal.mk_le_of_injective hf.injective) hp"),
+    ):
+        yield _embedding(p, p, "Mathlib.SetTheory.Cardinal.Order", term)
+    yield _embedding("cardinality-aleph-one", "cardinality-aleph-one", base + "CardinalBoundTransfers",
+                     "((Cardinal.mk_le_of_injective hf.injective).trans hp.le).antisymm "
+                     "(Cardinal.aleph_one_le_iff.mpr (lt_of_not_ge "
+                     "(mt Cardinal.mk_le_aleph0_iff.mp hg0)))", guards=(("source", "countable", False),))
+    for p, module, term in (
+        ("below-measurable", "BelowMeasurable", "BelowMeasurable.of_injective hf.injective hp"),
+        ("artinian", "ArtinianCoversBase", "ArtinianSpace.of_isInducing hf.isInducing"),
+        ("countable-dimensional", "DimensionSmallClasses",
+         "CountableDimensionalSpace.of_isInducing hf.isInducing"),
+        ("partition-topology", "PseudoProperties", "PartitionTopologySpace.of_inducing hf.isInducing"),
+        ("p-space", "PSpaces", "PSpace.of_isInducing hf.isInducing"),
+        ("ultrametrizable", "CompleteProperties", "UltrametrizableSpace.of_embedding hf"),
+        ("locally-pseudometrizable", "PseudoProperties", "LocallyPseudoMetrizableSpace.of_embedding hf"),
+        ("embeddable-in-euclidean-space", "TinyBundle045", "EuclideanEmbeddable.of_embedding hf hp"),
+        ("door", "Door", "DoorSpace.of_embedding hf"),
+        ("has-cofinite-topology", "Door", "HasCofiniteTopology.of_embedding hf"),
+        ("monotonically-normal", "Collectionwise", "monotoneNormal_of_embedding hf"),
+        ("hereditarily-collectionwise-normal", "Collectionwise", "hereditaryCollectionwise_of_embedding hf"),
+        ("strongly-kc", "ClosedRetracts", "stronglyKC_of_embedding hf"),
+        ("gdelta-space", "SeparationMore", "GDeltaSpace.of_isInducing hf.isInducing"),
+        ("w-space", "PointGames", "WSpace.of_inducing hf.isInducing"),
+        ("embeds-in-w-group", "PointGames", "EmbedsInWGroup.of_embedding hf"),
+        ("pytkeev", "DeltaPytkeevProperty", "PytkeevSpace.of_embedding hp hf"),
+        ("reznichenko", "ReznichenkoMaps", "ReznichenkoSpace.of_isEmbedding hf hp"),
+        ("zero-dimensional", "Connectedness", "zeroDimensionalSpace_of_isInducing hf.isInducing"),
+        ("countable-spread", "CountableSpread", "countableSpread_of_embedding hf"),
+        ("sequentially-discrete", "SeqDiscreteTransfers", "sequentiallyDiscreteSpace_of_isEmbedding hf"),
+        ("hereditarily-lindelof", "FactorTransfers", "Factors.hereditarilyLindelof hf"),
+        ("hereditarily-paracompact", "ExtensionTransfers", "PointExtension.paracompact hf"),
+        ("unique-sequential-limits", "FactorTransfers", "Factors.uniqueLimits hf"),
+        ("submetrizable", "FactorTransfers", "Factors.submetrizable hf"),
+        ("sigma-locally-finite-base", "SigmaLocallyFiniteBase",
+         "sigmaLocallyFiniteBase_of_isInducing hf.isInducing"),
+        ("finite-cantor-bendixson-rank", "ExtensionTransfers", "PointExtension.rank_reflect hf"),
+        ("weight-at-most-c", "ExtensionTransfers", "PointExtension.weight hf"),
+        ("hereditarily-realcompact", "OrderExtra", "hereditaryRealcompact_of_embedding hf"),
+        ("well-based", "RadialMore", "RadialMore.embedding hf"),
+        ("semimetrizable", "Develop", "Develop.semi_embedding hf"),
+        ("developable", "Develop", "Develop.embedding hf"),
+    ):
+        yield _embedding(p, p, base + module, "TopologyByExample." + term)
+    for p, cls in (
+        ("locally-countable", "LocallyCountableSpace"), ("locally-finite", "LocallyFiniteSpace"),
+        ("locally-hausdorff", "LocallyHausdorffSpace"), ("locally-metrizable", "LocallyMetrizableSpace"),
+    ):
+        yield _embedding(p, p, base + "LocalProperties", f"TopologyByExample.{cls}.of_embedding hf")
+    for p, cls in (
+        ("countable-network", "CountableNetwork"), ("countable-k-network", "CountableKNetwork"),
+        ("sigma-locally-finite-network", "SigmaLocallyFiniteNetwork"),
+        ("sigma-locally-finite-k-network", "SigmaLocallyFiniteKNetwork"),
+    ):
+        yield _embedding(p, p, base + "Networks", f"TopologyByExample.{cls}.of_isInducing hf.isInducing")
+    for p in ("countable-fan-tightness", "countable-strong-fan-tightness"):
+        yield _embedding(p, p, base + "CpFan", "TopologyByExample.FanTightness.of_isEmbedding hf hp")
+    for p in ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4"):
+        yield _embedding(p, p, base + "AlphaProperties", "TopologyByExample.Alpha.of_embedding hf")
+
+    yield _embedding("hereditarily-connected", "hereditarily-connected", base + "SmallClasses",
+                     "⟨fun s ↦ hf.isInducing.isPreconnected_image.mp "
+                     "(TopologyByExample.HereditarilyConnectedSpace.isPreconnected _)⟩")
+    for p, module, first, second in (
+        ("perfectly-normal-t1", "GDelta", "perfectlyNormalSpace", "t1Space"),
+        ("regular-hausdorff", "Regular", "regularSpace", "t2Space"),
+        ("tychonoff-space", "CompletelyRegular", "completelyRegularSpace", "t2Space"),
+        ("completely-normal-hausdorff", "Regular", "completelyNormalSpace", "t2Space"),
+    ):
+        yield _embedding(p, p, "Mathlib.Topology.Separation." + module,
+                         "by haveI := hp.1; haveI := hp.2; "
+                         f"exact ⟨hf.isInducing.{first}, hf.{second}⟩")
+    yield _embedding("normal-hausdorff", "normal-hausdorff", "Mathlib.Topology.Separation.Regular",
+                     "by haveI := hp.1; haveI := hp.2; exact ⟨hf.normalSpace, hf.isEmbedding.t2Space⟩",
+                     image="closed")
+    yield _embedding("moore-space", "moore-space", base + "Develop",
+                     "by haveI := hp.out.1.1; haveI := hp.out.1.2; haveI := hp.out.2; "
+                     "exact ⟨⟨hf.isInducing.regularSpace, hf.t2Space⟩, TopologyByExample.Develop.embedding hf⟩")
+    for p, cls in (
+        ("aleph-zero-space", "CountableKNetwork"),
+        ("aleph-space", "SigmaLocallyFiniteKNetwork"),
+        ("sigma-space", "SigmaLocallyFiniteNetwork"),
+    ):
+        yield _embedding(p, p, base + "Networks",
+                         "by haveI := hp.1.1; haveI := hp.1.2; haveI := hp.2; "
+                         "exact ⟨⟨hf.isInducing.regularSpace, hf.t2Space⟩, "
+                         f"TopologyByExample.{cls}.of_isInducing hf.isInducing⟩")
+
+    ns = "TopologyByExample.Subspaces."
+    for p, term in (
+        ("finitely-many-open-sets", "finiteOpens hf.isInducing"), ("t-d", "td hf"),
+        ("gdelta-points", "gdeltaPoints hf hp"), ("gdelta-diagonal", "gdeltaDiagonal hf hp"),
+        ("countable-sets-closed", "countableSetsClosed hf"),
+        ("functionally-hausdorff", "functionallyHausdorff hf"),
+        ("separable-compression", "separableCompression hf"),
+    ):
+        yield _embedding(p, p, base + "Subspaces.Separation", ns + term)
+    for p, name in (
+        ("kc-space", "kc"), ("kc-square", "kcSquare"), ("weak-hausdorff", "weakHausdorff"),
+        ("k1-hausdorff", "kOneHausdorff"), ("k2-hausdorff", "kTwoHausdorff"),
+    ):
+        yield _embedding(p, p, base + "Subspaces.CompactTests", ns + name + " hf")
+    for p, name in (
+        ("hemicompact", "hemicompact"), ("k1-space", "kOne"), ("k2-space", "kTwo"),
+        ("k3-space", "kThree"), ("k-omega-1-space", "kOmega"), ("k-omega-3-space", "kOmega"),
+    ):
+        yield _embedding(p, p, base + "Subspaces.CompactTests", ns + name + " hf", image="closed")
+
+    for p, name in (
+        ("ultraconnected", "ultraconnected"), ("ultranormal", "ultranormal"),
+        ("weakly-infinite-dimensional", "weaklyInfiniteDimensional"),
+    ):
+        yield _embedding(p, p, base + "Subspaces.Closed", ns + name + " hf", image="closed")
+    for p, name in (
+        ("meta-lindelof", "metaLindelof"), ("para-lindelof", "paraLindelof"),
+        ("strongly-paracompact", "stronglyParacompact"), ("ultraparacompact", "ultraparacompact"),
+        ("subparacompact", "subparacompact"), ("submetacompact", "submetacompact"),
+        ("shrinking", "shrinking"),
+    ):
+        yield _embedding(p, p, base + "Subspaces.Refinements", ns + name + " hf hp", image="closed")
+    for p, name in (
+        ("quasi-sober", "quasiSober"), ("sober", "sober"), ("compact-open-basis", "compactOpenBasis"),
+        ("sequential", "sequential"), ("weakly-first-countable", "weaklyFirstCountable"),
+        ("symmetrizable", "symmetrizable"), ("pseudoradial", "pseudoradial"),
+    ):
+        yield _embedding(p, p, base + "Subspaces.LocallyClosed", ns + name + " hf hlocally_closed",
+                         image="locally-closed")
+
+    for p, module, method in (
+        ("countably-compact", "Compactness", "countablyCompactSpace"),
+        ("locally-relatively-compact", "CompactnessVariants", "locallyRelativelyCompactSpace"),
+        ("metacompact", "Metacompactness", "metacompactSpace"),
+        ("countably-metacompact", "Metacompactness", "countablyMetacompactSpace"),
+        ("countably-paracompact", "Paracompactness", "countablyParacompactSpace"),
+    ):
+        yield _embedding(p, p, base + module, "hf." + method, image="closed")
+    for p, module, term in (
+        ("realcompact", "SparseTwin085", "RealcompactSpace.of_closedEmbedding hf"),
+        ("cech-complete", "CompleteProperties", "CechCompleteSpace.of_closedEmbedding hf"),
+        ("dieudonne-complete", "DowkerTransfers", "DieudonneCompleteSpace.of_closedEmbedding hf"),
+        ("van-douwen-d-space", "DowkerTransfers", "VanDouwenDSpace.of_closedEmbedding hp hf"),
+        ("proximal", "PointGames", "ProximalSpace.of_closedEmbedding hf"),
+        ("countable-extent", "TinyBundle026", "countableExtent_of_isClosedEmbedding hf hp"),
+        ("collectionwise-hausdorff", "ArtinianProductClosed", "CollectionwiseHausdorffSpace.of_closedEmbedding hf"),
+        ("collectionwise-normal", "Collectionwise", "collectionwise_of_closedEmbedding hf"),
+        ("strongly-collectionwise-normal", "DiagonalRoots", "DiagonalRoots.of_closedEmbedding hf"),
+        ("pseudonormal", "SeparationMore", "PseudonormalSpace.of_isClosedEmbedding hf"),
+        ("k-analytic", "CompactlyAnalyticGroupable", "CompactlyAnalytic.of_isClosedEmbedding hp hf"),
+        ("omega-choose-groupable", "GroupableClosedSubspaces",
+         "SelectionPrinciples.OmegaChooseGroupable.of_isClosedEmbedding hp hf"),
+    ):
+        yield _embedding(p, p, base + module, "TopologyByExample." + term, image="closed")
+    yield _embedding("limit-point-compact", "limit-point-compact", base + "ExtensionTransfers",
+                     "fun s hs ↦ TopologyByExample.PointExtension.acc hf (S := s) "
+                     "(hp _ (hs.image hf.injective.injOn))", image="closed")
+    for p, module, term in (
+        ("hyperconnected", "Mathlib.Topology.Irreducible", "hf.preirreducibleSpace"),
+        ("baire", "Mathlib.Topology.Baire.Lemmas", "hf.baireSpace"),
+        ("locally-path-connected", "Mathlib.Topology.Connected.LocallyPathConnected",
+         "hf.locallyPathConnectedSpace"),
+        ("semiregular", base + "SeparationVariants", "TopologyByExample.SemiregularSpace.of_isOpenEmbedding hf"),
+        ("extremally-disconnected", base + "Disconnectedness",
+         "TopologyByExample.ExtremallyDisconnected.of_isOpenEmbedding hf"),
+    ):
+        yield _embedding(p, p, module, term, image="open")
+
+    selection = base + "Subspaces.Selection"
+    games = "TopologyByExample.CoverGames."
+    for p in ("omega-lindelof", "k-lindelof"):
+        yield _embedding(p, p, selection, games + "CountableSubcover.of_closedEmbedding hf hp",
+                         image="closed")
+    for p in (
+        "menger", "rothberger", "omega-menger", "omega-rothberger", "k-menger", "k-rothberger",
+        "markov-menger", "markov-rothberger", "2-markov-menger", "strategically-menger",
+        "strategically-rothberger", "markov-k-menger", "markov-k-rothberger",
+        "strategically-k-menger", "strategically-k-rothberger",
+    ):
+        yield _embedding(p, p, selection, games + "Wins.of_closedEmbedding hf hp", image="closed")
+    yield _embedding("sigma-relatively-compact", "sigma-relatively-compact", selection,
+                     f"{games}sigmaRelative_of_markov ({games}Wins.of_closedEmbedding hf "
+                     f"{games}markov_of_sigmaRelative)", image="closed")
+
+
 def _subspace_transfers():
     base = "TopologyByExample.Theorems."
     for p, module, term in (
@@ -127,6 +323,7 @@ def _subspace_transfers():
 # Only properties present in the loaded `Content` are emitted by the KB compiler.
 RELATIONAL_TRANSFERS: tuple[dict[str, Any], ...] = (
     *_subspace_transfers(),
+    *_restriction_transfers(),
     # --- Hereditary (bare embedding X ↪ Y: P(Y) -> P(X)) ---
     {
         "id": "hereditary-t0",

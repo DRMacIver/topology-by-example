@@ -11,55 +11,14 @@ from ..query_relations import RELATIONAL_TRANSFERS
 from . import REL
 
 # These lists supplement the rules compiled by the query engine.
-HEREDITARY = """
-cardinality-at-most-c cardinality-at-most-2-to-c
-cardinality-less-than-2-to-c below-measurable locally-countable locally-finite
-partition-topology alexandrov artinian noetherian finitely-many-open-sets
-gdelta-space perfectly-normal perfectly-normal-t1 finite-cantor-bendixson-rank
-countable-dimensional semimetrizable k1-hausdorff k2-hausdorff
-kc-square strongly-kc separable-compression w-space reznichenko well-based
-countable-k-network sigma-locally-finite-k-network sigma-locally-finite-network
-sigma-locally-finite-base aleph-space aleph-zero-space sigma-space
-t-d monotonically-normal developable moore-space embeds-in-w-group
-countable-fan-tightness countable-strong-fan-tightness alpha-1 alpha-1-5 alpha-2 alpha-3 alpha-4
-door hereditarily-connected hereditarily-lindelof hereditarily-paracompact
-hereditarily-realcompact hereditarily-collectionwise-normal
-regular-hausdorff tychonoff-space completely-normal-hausdorff functionally-hausdorff urysohn
-locally-hausdorff kc-space weak-hausdorff unique-sequential-limits
-countable-network countable-spread weight-at-most-c
-sequentially-discrete countable-sets-closed gdelta-points gdelta-diagonal p-space
-zero-dimensional submetrizable ultrametrizable locally-metrizable locally-pseudometrizable
-embeddable-in-euclidean-space has-cofinite-topology
-""".split()
-
-CLOSED = """
-countably-compact limit-point-compact countable-extent hemicompact k-omega-1-space k-omega-3-space
-realcompact locally-relatively-compact
-normal-hausdorff pseudonormal collectionwise-hausdorff collectionwise-normal
-strongly-collectionwise-normal ultraconnected ultranormal
-strongly-paracompact ultraparacompact meta-lindelof para-lindelof submetacompact
-subparacompact shrinking van-douwen-d-space
-menger rothberger omega-lindelof omega-menger omega-rothberger omega-choose-groupable
-k-lindelof k-menger k-rothberger markov-menger markov-rothberger 2-markov-menger
-strategically-menger strategically-rothberger markov-k-menger markov-k-rothberger
-strategically-k-menger strategically-k-rothberger sigma-relatively-compact
-k2-space k3-space weakly-infinite-dimensional
-""".split()
-
 OPEN = """
-locally-path-connected locally-arc-connected locally-contractible locally-simply-connected
+locally-arc-connected locally-contractible locally-simply-connected
 locally-euclidean locally-euclidean-half-space locally-n-euclidean locally-n-euclidean-half-space
 locally-one-euclidean locally-half-line locally-orderable
-baire hyperconnected extremally-disconnected strongly-choquet
+strongly-choquet
 semi-hausdorff countable-pi-character countable-pi-weight
 c-space b-space
 """.split()
-
-LOCALLY_CLOSED = """
-compact-open-basis quasi-sober sober
-sequential pseudoradial weakly-first-countable symmetrizable
-""".split()
-
 
 def qualifiers(record):
     """Translate true flags only. In old KBs false means *unrequested*."""
@@ -130,8 +89,7 @@ def doubled(variables, rules, transfers=RELATIONAL_TRANSFERS):
         if not p.startswith('?'):
             implies(f'~proper X.{p}', f'Y.{p}', 'identity')
             implies(f'~proper Y.{p}', f'X.{p}', 'identity')
-    for guard, props in [('', HEREDITARY), ('closed ', CLOSED), ('open ', OPEN),
-                         ('locally-closed ', LOCALLY_CLOSED),
+    for guard, props in [('open ', OPEN),
                          ('dense ', 'semi-hausdorff semiregular countable-pi-weight '
                                     'countable-chain-condition'.split()),
                          ('open closed ', 'weakly-lindelof pseudocompact cozero-complemented '

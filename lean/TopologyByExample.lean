@@ -4457,6 +4457,8 @@ public import TopologyByExample.Theorems.SubspaceMaps
 public import TopologyByExample.Theorems.Subspaces.Arens
 public import TopologyByExample.Theorems.Subspaces.Biconnected
 public import TopologyByExample.Theorems.Subspaces.CWDimension
+public import TopologyByExample.Theorems.Subspaces.Closed
+public import TopologyByExample.Theorems.Subspaces.CompactTests
 public import TopologyByExample.Theorems.Subspaces.Compacta
 public import TopologyByExample.Theorems.Subspaces.CorsonKernel
 public import TopologyByExample.Theorems.Subspaces.Cuts
@@ -4464,12 +4466,16 @@ public import TopologyByExample.Theorems.Subspaces.Dispersion
 public import TopologyByExample.Theorems.Subspaces.DoubleArrow
 public import TopologyByExample.Theorems.Subspaces.Dowker
 public import TopologyByExample.Theorems.Subspaces.LocalOrder
+public import TopologyByExample.Theorems.Subspaces.LocallyClosed
 public import TopologyByExample.Theorems.Subspaces.Ordinal
 public import TopologyByExample.Theorems.Subspaces.OrdinalCozero
 public import TopologyByExample.Theorems.Subspaces.OrdinalOrder
 public import TopologyByExample.Theorems.Subspaces.PiBases
 public import TopologyByExample.Theorems.Subspaces.Rectangles
+public import TopologyByExample.Theorems.Subspaces.Refinements
 public import TopologyByExample.Theorems.Subspaces.Remainder
+public import TopologyByExample.Theorems.Subspaces.Selection
+public import TopologyByExample.Theorems.Subspaces.Separation
 public import TopologyByExample.Theorems.Subspaces.Symmetric
 public import TopologyByExample.Theorems.Subspaces.Ultrafilters
 public import TopologyByExample.Theorems.TorontoCategory
