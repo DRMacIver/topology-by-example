@@ -62,16 +62,19 @@ private theorem finites (ht : Term t) :
     exact hp.of_iff fun _ _ _ h ↦ (and_iff_right (h 0)).symm.trans (mem_b3FinSubsetsIn (h 1)).symm
   exact h.substitute (.last ht)
 
-private theorem coherent : Uniform.{u} fun V _ ρ ↦ CoherentIn V (ρ 0) (ρ 1) (ρ 2) := by
+/-- Coherence of two assignments is uniformly definable. -/
+theorem uniform_coherentIn : Uniform.{u} fun V _ ρ ↦ CoherentIn V (ρ 0) (ρ 1) (ρ 2) := by
   unfold CoherentIn
   uform_auto [finites]
 
 /-- The allowed patterns on a domain and its anchor family. -/
-theorem uniform_patterns : Uniform.{u} fun V _ ρ ↦ ρ 0 ∈ patterns V (ρ 1) (ρ 2) true := by
-  have h : Uniform.{u} fun V _ ρ ↦ ρ 0 ⊆ ZFSet.prod (ρ 1) (aleph1In V) ∧
+theorem uniform_patterns (wide : Bool) :
+    Uniform.{u} fun V _ ρ ↦ ρ 0 ∈ patterns V (ρ 1) (ρ 2) wide := by
+  have hl : Term.{u} fun V _ _ ↦ letters V wide := by cases wide <;> [exact .omega; exact .aleph1]
+  have h : Uniform.{u} fun V _ ρ ↦ ρ 0 ⊆ ZFSet.prod (ρ 1) (letters V wide) ∧
       IsFunction (ρ 0) ∧ IsCountableIn V (dom (ρ 0)) ∧
       ∀ t ∈ ρ 2, CoherentIn V (ρ 1) (ρ 0) t := by
-    uform_auto [function, coherent]
+    uform_auto [function, uniform_coherentIn, hl]
   refine h.of_iff fun V _ ρ hρ ↦ ?_
   rw [patterns, ZFSet.mem_sep, mem_assignments (hρ 1), and_iff_right (hρ 0)]
   simp only [and_assoc]
@@ -87,7 +90,7 @@ theorem uniform_inPool : Uniform.{u} fun V _ ρ ↦ InPool V (ρ 0) (ρ 1) (ρ 2
   · exact sub (.var 2) (term_prod (.var 0) (entries_term true))
   · exact function.reindex (fun _ ↦ 2)
   · exact sub (term_dom (.var 2)) (.var 0)
-  · have hh := uniform_patterns.{u}.substitute
+  · have hh := (uniform_patterns.{u} true).substitute
       (.cons (guide_term (.var 2) .aleph1) (.cons (.var 0) (.last (.var 1))))
     exact hh
 

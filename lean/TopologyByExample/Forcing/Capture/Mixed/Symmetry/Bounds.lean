@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Interface
-public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Maximal
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Tokens
 public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Guided
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers

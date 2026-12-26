@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.TableDefs
+public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.TableNames
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Invariance
 
 /-!
@@ -21,8 +22,8 @@ reals and a table of tokens. We collect the names which determine them.
 * `SourceData.toSource`: the resulting `Source`, with `SourceData.guided` and
   `SourceData.recipe_eq`.
 
-This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver.
+This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -156,76 +157,31 @@ structure SourceData (hP : PowerBase M) where
 
 attribute [nolint defsWithUnderscore] SourceData.B_all SourceData.E_name SourceData.T_name
 
-/-- Existence of a `SourceData` bundle over any `PowerBase M`. -/
+/-- The names of a `SourceData` exist. -/
 theorem exists_sourceData (hP : PowerBase M) : Nonempty (SourceData hP) := by
-  let κ := aleph2In M.carrier
-  have hκ : κ ∈ M.carrier := aleph2In_mem
-  have hκ_lim : IsLimitOrdinal κ := isLimitOrdinal_aleph2In
-  let R := symPrep M.carrier κ hκ
-  obtain ⟨B_all, hBam, hBan, hBa⟩ := exists_bAll_name hκ
-  obtain ⟨B_e, hBem, hBen, hBe⟩ := exists_bEven_name hκ hκ_lim
-  obtain ⟨f_name, hfm, hfn, hgb⟩ := exists_goodBook_name hP hBem hBen hBe
-  obtain ⟨PI, hPIm, hPIn, LI, hLIm, hLIn, hPIL⟩ := exists_iterPoset_names hP hBem hBen hfm hfn hgb
-  obtain ⟨tok, htnm, htnn, htok⟩ := exists_tok_name hκ
-  obtain ⟨tokSet, htsm, htsn, hts⟩ := exists_tokSet_name hκ htnm htnn htok
-  obtain ⟨tokB, htbnm, htbnn, htb⟩ := exists_tokB_name hκ htnm htnn htsm htsn htok hts
-  have hbuild (G : Set ZFSet.{u}) (hG : IsGeneric R G) :
-      ∃ d : ChainData (M.extend R hG),
-        d.κ = κ ∧ d.B = val G B_all ∧ d.C.B = val G B_e ∧ d.f = val G f_name ∧
-        d.I.poset.P = val G PI ∧ d.I.poset.le = val G LI ∧
-        d.tok = val G tok ∧ d.tokSet = val G tokSet ∧
-        Bij.relabelSet d.tok d.B = val G tokB ∧
-        d.tok = tokGraph M.carrier κ
-          ((prodInr (prep hκ false) (tokPoset M.carrier κ hκ)).preimage G) ∧
-        d.tokSet = tokSetOf M.carrier κ
-          ((prodInr (prep hκ false) (tokPoset M.carrier κ hκ)).preimage G) ∧
-        d.tokSet ⊆ powersetIn (M.extend R hG).carrier (aleph1In (M.extend R hG).carrier) ∧
-        ∀ H_real, ∀ hHr : IsGeneric (d.realIter (ZFSet.mem_insert d.κ d.κ)).poset H_real,
-          HorProfile ((M.extend R hG).extend _ hHr).carrier := by
-    obtain ⟨hGt, hGp, d, hdκ, hdB, hdf, hdCB, hdts, hdt, htsub, hprof⟩ :=
-      chainDataOfGoodBook hP hG (hgb G hG) (fun hGp ↦ hBe G hG hGp)
-    have hBa_eq : d.B = val G B_all := by
-      ext s; rw [hdB, hBa G hG s]
-      change s ∈ (genericSet _ _).sUnion ↔ _
-      rw [ZFSet.mem_sUnion]
-      obtain ⟨-, -, hsp⟩ := split_symPrep_generic hG
-      constructor
-      · rintro ⟨a, ha, hsa⟩
-        exact ⟨a, (tokPoset M.carrier κ hκ).one,
-          (hsp a _).mpr ⟨(mem_genericSet hGp.subset).mp ha, hGt.one_mem⟩, hsa⟩
-      · rintro ⟨a, q, hpG, hsa⟩
-        exact ⟨a, (mem_genericSet hGp.subset).mpr ((hsp a q).mp hpG).1, hsa⟩
-    have hBsep_eq : d.B = ZFSet.sep (fun s ↦ ∃ a q, ZFSet.pair a q ∈ G ∧ s ∈ a)
-        (ZFSet.sUnion (ZFSet.sUnion (ZFSet.sUnion (genericSet R G)))) := by
-      rw [hBa_eq]; ext s; rw [hBa G hG s, ZFSet.mem_sep]
-      refine ⟨fun ⟨a, q, hpG, hsa⟩ ↦ ⟨?_, a, q, hpG, hsa⟩, And.right⟩
-      exact ZFSet.mem_sUnion.mpr ⟨a, ZFSet.mem_sUnion.mpr ⟨{a},
-        ZFSet.mem_sUnion.mpr ⟨ZFSet.pair a q, (mem_genericSet hG.subset).mpr hpG,
-          ZFSet.mem_insert _ _⟩, ZFSet.mem_singleton.mpr rfl⟩, hsa⟩
-    have hPIL_d : d.I.poset.P = val G PI ∧ d.I.poset.le = val G LI := by
-      have hh : ∀ (C : Plan (M.extend R hG).carrier false) {κ' Be' f' : ZFSet.{u}}
-          (h1 : C.κ = κ') (h2 : C.B = Be') (I : C.Iter f' κ')
-          (h1k : κ' = κ) (hf' : f' = val G f_name) (hBe' : Be' = val G B_e),
-          I.poset.P = val G PI ∧ I.poset.le = val G LI := by
-        intro C κ' Be' f' h1 h2 I h1k hf' hBe'
-        cases C with | mk cκ cB cS cho =>
-        subst h1; subst h2; subst h1k; subst hf'; subst hBe'
-        exact ⟨(hPIL G hG I).1.symm, (hPIL G hG I).2.symm⟩
-      exact hh d.C d.C_len rfl d.I hdκ hdf hdCB
-    exact ⟨d, hdκ, hBa_eq, hdCB, hdf, hPIL_d.1, hPIL_d.2,
-      hdt.trans (htok G hG).symm, hdts.trans (hts G hG).symm,
-      by rw [hdt, hBsep_eq, ← htb G hG], hdt, hdts, htsub, hprof⟩
-  obtain ⟨E_name, hEm, hEn, hE⟩ := exists_E_table_name hκ hκ_lim hPIm hPIn hLIm hLIn hBam hBan
-    (fun G hG ↦ let ⟨d, hdκ, hdB, _, _, hdP, hdL, _⟩ := hbuild G hG
-      ⟨d, hdκ, hdB, hdP, hdL⟩)
-  obtain ⟨T_name, hTm, hTn, hT⟩ := exists_T_table_name hκ hκ_lim htnm htnn htsm htsn htbnm htbnn
-    (fun G hG ↦ let ⟨d, hdκ, _, _, _, _, _, hdt, hdts, hdtb, _⟩ := hbuild G hG
-      ⟨d, hdκ, hdt, hdts, hdtb⟩)
-  refine ⟨⟨B_all, E_name, T_name, hEm, hEn, hTm, hTn, fun hG s ↦ hBa _ hG s,
-    fun {G} hG ↦ Classical.choice ?_⟩⟩
-  obtain ⟨d, hdκ, hdB, -, -, hdP, hdL, hdt, hdts, hdtb, hdt', hdts', htsub, hprof⟩ := hbuild G hG
-  exact ⟨⟨d, hdκ, hdB, (hE G hG d hdκ hdB hdP hdL).symm,
-    (hT G hG d hdκ hdt hdts hdtb).symm, hdt', hdts', htsub, hprof⟩⟩
+  have hκ : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
+  have ho : (aleph2In M.carrier).IsOrdinal := isOrdinal_aleph2In
+  obtain ⟨B, hB⟩ := exists_bAll_name hκ
+  have hB' {G} (hG : IsGeneric (fullPrep M) G) {V : Set ZFSet.{u}} [TransitiveModel V]
+      {hκV : aleph2In M.carrier ∈ V} (hGp : IsGeneric (prep hκV false)
+        ((prodInl (prep hκ false) (tokPoset M.carrier _ hκ)).preimage G)) :
+      B.eval hG = anchors hGp :=
+    ZFSet.ext fun s ↦ (hB G hG s).trans (mem_anchors_symPrep hκ hG hGp).symm
+  obtain ⟨C, hC⟩ := exists_bEven_name hκ ho B
+  obtain ⟨f, hf⟩ := exists_goodBook_name hP C fun G hG _ hGp ↦ by rw [hC, hB' hG hGp]
+  obtain ⟨tok, ht⟩ := exists_tok_name hκ
+  choose hGt hGp d hdκ hdB hdf hdC hdS hdt hsub hprof using fun G hG ↦
+    chainDataOfGoodBook hP hG (hf G hG) fun hGp ↦ by rw [hC, hB' hG hGp]
+  have hB₁ G hG : (d G hG).B = B.eval hG := (hdB G hG).trans (hB' hG (hGp G hG)).symm
+  have ht₁ G hG : (d G hG).tok = tok.eval hG := (hdt G hG).trans (ht G hG).symm
+  obtain ⟨tokB, htB⟩ := exists_relabelSet_name tok B fun G hG ↦
+    ⟨_, _, ht₁ G hG ▸ (d G hG).tok_bij⟩
+  obtain ⟨E, hE⟩ := exists_E_table_name hκ B C f d hdκ hB₁ hdC hdf
+  obtain ⟨T, hT⟩ := exists_T_table_name hκ ho tok tokB d hdκ ht₁ fun G hG ↦ by
+    rw [ht₁, hB₁, htB]
+  exact ⟨⟨B.code, E.code, T.code, E.mem, E.isName, T.mem, T.isName, fun hG ↦ hB _ hG,
+    fun {G} hG ↦ ⟨d G hG, hdκ G hG, hB₁ G hG, (hE G hG).symm, (hT G hG).symm, hdt G hG, hdS G hG,
+      hsub G hG, hprof G hG⟩⟩⟩
 
 /-- The canonical `ChainData` chosen from `sd` at generic `G`. -/
 def SourceData.chainAt {hP : PowerBase M} (sd : SourceData hP)
