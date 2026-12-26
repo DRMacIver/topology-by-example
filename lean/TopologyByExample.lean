@@ -1883,6 +1883,7 @@ public import TopologyByExample.Spaces.CombFortRigid
 public import TopologyByExample.Spaces.CompactCantorBiconnected
 public import TopologyByExample.Spaces.CompactChainSpaces
 public import TopologyByExample.Spaces.CompactDoublePowerStar
+public import TopologyByExample.Spaces.CompactGDeltaTightness
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch12SuslinFedorchuk77
@@ -2219,6 +2220,7 @@ public import TopologyByExample.Spaces.IndecomposableExamples
 public import TopologyByExample.Spaces.IndependentPowerset
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.InfiniteCage
+public import TopologyByExample.Spaces.InitialChains
 public import TopologyByExample.Spaces.InjectiveMADCompact
 public import TopologyByExample.Spaces.IntegerBroom
 public import TopologyByExample.Spaces.IntegerGroup

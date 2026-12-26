@@ -76,6 +76,15 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   counts, using the cardinal sequences of `PartitionLarge`. See the
   [full classification](../notes/partitions/README.md) for the replay.
 
+### Initial chains and countable tightness
+
+`Spaces.InitialChains` constructs a first countable nonseparable compact
+Gδ space from the initial chains of the walk tree. A neighbourhood can
+require a chain to reach a level or omit a node. `Spaces.CompactGDeltaTightness`
+adjoins a point to the product of a nonseparable space with the cofinite
+naturals. The new point has uncountable tightness, and the construction
+preserves compactness, T₁ and the Gδ property.
+
 ### Scott spaces of trees
 
 * `Spaces.SupportScottTree` defines labels and nested supports.
