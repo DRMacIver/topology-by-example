@@ -1,0 +1,15 @@
+problem_id: TBE-OP-9076
+resolution: disproved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_curated100Frontier9076
+points: 10
+notes: >-
+  The closed skeleta eventually contain every compact subset. A chain
+  of paths escaping the skeleta would yield a fixed-point-free self-map,
+  so the union of their interiors must be dense. Every open patch in a
+  skeleton contains an ambient open patch in an individual cell. This
+  gives a dense locally compact open subspace and hence the Baire property.

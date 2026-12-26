@@ -1,0 +1,15 @@
+problem_id: TBE-OP-8531
+resolution: disproved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_curated100Frontier8531
+points: 10
+notes: >-
+  A CW-complex with the fixed-point property is nonempty and Baire.
+  If some open set avoided the interiors of all skeleta, local path
+  connectedness would produce a sequence of paths escaping the skeleta.
+  These yield a continuous fixed-point-free self-map. Thus the points
+  with compact neighbourhoods are dense.
