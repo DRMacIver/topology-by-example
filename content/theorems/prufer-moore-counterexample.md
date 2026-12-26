@@ -3,6 +3,9 @@ name: 'Nonmetrizable locally compact, locally connected pseudonormal Moore space
 kind: general
 status: lean
 lean: TopologyByExample.Pruefer.counterexample
+references:
+  - source: tree-watson-1993-two-moore-manifolds
+    note: 'A space with these properties.'
 ---
 ## Statement
 

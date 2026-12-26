@@ -7,7 +7,9 @@ contractibility* (2025), pp. 315–316, allows an arbitrary set of centres.
 The existing Prüfer half-plane uses the entire real line. Varying the
 centres gives an application of the λ-set constructed for the Ψ-space
 study. TBE-OP-3676 asks about locally compact, locally connected,
-pseudonormal Moore spaces.
+pseudonormal Moore spaces. A nonmetrizable example was already
+constructed by I. J. Tree and W. S. Watson, *Two Moore manifolds*,
+Topology Appl. 51 (1993), 27–39. Only its abstract was consulted.
 
 ## Arguments
 

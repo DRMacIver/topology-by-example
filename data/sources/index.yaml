@@ -187,6 +187,18 @@
     printed page + 6. Chapters are single-author articles with their own
     conventions on separation axioms.
 
+- id: tree-watson-1993-two-moore-manifolds
+  kind: reference
+  authors: [I. J. Tree, W. S. Watson]
+  title: Two Moore manifolds
+  year: 1993
+  publisher: Topology and its Applications 51(1), 27–39
+  url: https://doi.org/10.1016/0166-8641(93)90012-3
+  notes: >-
+    Constructs a locally compact, locally connected, pseudonormal Moore space
+    which is not metrizable, and a pseudocompact one under the continuum
+    hypothesis. Only the abstract was consulted.
+
 - id: willard
   kind: reference
   authors:
