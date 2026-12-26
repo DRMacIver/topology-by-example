@@ -63,6 +63,9 @@ def text_width(text: str, size: float) -> float:
 def wrap_label(text: str, size: float, max_width: float) -> list[str]:
     """``text`` as one line, or as two lines split at the space that best balances them when it is
     wider than ``max_width``."""
+    # Explicit lines are separately linked members of an equivalence class.
+    if "\n" in text:
+        return text.split("\n")
     if text_width(text, size) <= max_width or " " not in text:
         return [text]
     words = text.split(" ")
@@ -315,8 +318,7 @@ def layout(nodes: list[str], edges: list[tuple[str, str]], labels: dict[str, str
     fs = st.font_size
     vertical = direction == "down"
     lines = {n: wrap_label(labels[n], fs, st.wrap) for n in nodes}
-    two = any(len(v) > 1 for v in lines.values())
-    box_h = fs * st.line_height * (2 if two else 1) + 2 * st.pad_y
+    box_h = fs * st.line_height * max(map(len, lines.values()), default=1) + 2 * st.pad_y
     widths = {n: max(st.min_box, max(text_width(t, fs) for t in lines[n]) + 2 * st.pad_x) for n in nodes}
     in_edge = {x for e in edges for x in e}
     connected = [n for n in nodes if n in in_edge]
@@ -564,6 +566,7 @@ class NodeInfo:
     label: str  # plain text
     href: str | None
     title: str  # accessible name
+    members: tuple[NodeInfo, ...] = ()  # one per line in a composite box
 
 
 @dataclass
@@ -604,9 +607,20 @@ def render_svg(lay: Layout, nodes: dict[str, NodeInfo], edges: list[EdgeInfo], s
         spans = "".join(f'<tspan x="{_f(b.x)}" y="{_f(y0 + i * lh)}">{escape(t)}</tspan>'
                         for i, t in enumerate(b.lines))
         cls = "dag-node" + (" dag-isolated" if n in lay.isolated else "")
-        inner = (f'<rect x="{_f(b.x - b.w / 2)}" y="{_f(b.y)}" width="{_f(b.w)}" height="{_f(b.h)}" '
-                 f'rx="5" id="{svg_id}-node-{escape(n)}"/>'
-                 f'<text text-anchor="middle" dominant-baseline="central">{spans}</text>')
+        rect = (f'<rect x="{_f(b.x - b.w / 2)}" y="{_f(b.y)}" width="{_f(b.w)}" height="{_f(b.h)}" '
+                f'rx="5" id="{svg_id}-node-{escape(n)}"/>')
+        if ni.members:
+            out.append(f'<g class="{cls}" role="group" aria-label="{escape(ni.title)}">{rect}')
+            for i, (label, member) in enumerate(zip(b.lines, ni.members, strict=True)):
+                line = (f'<text text-anchor="middle" dominant-baseline="central" '
+                        f'x="{_f(b.x)}" y="{_f(y0 + i * lh)}">{escape(label)}</text>')
+                if member.href:
+                    line = (f'<a class="dag-node" href="{escape(member.href)}" '
+                            f'aria-label="{escape(member.title)}">{line}</a>')
+                out.append(line)
+            out.append('</g>')
+            continue
+        inner = rect + f'<text text-anchor="middle" dominant-baseline="central">{spans}</text>'
         if ni.href:
             out.append(f'<a class="{cls}" href="{escape(ni.href)}" aria-label="{escape(ni.title)}">{inner}</a>')
         else:

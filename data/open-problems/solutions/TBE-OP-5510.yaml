@@ -1,0 +1,17 @@
+problem_id: TBE-OP-5510
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TreePolishGroup.op5510
+notes: >-
+  The example is a quotient of a closed subgroup of the Banach space l^1 indexed by the
+  finite sets of natural numbers, by the common kernel of a family of integer-valued
+  functionals. It is punctiform because points with equal integer functionals differ by an
+  element whose last functional is an integer, and no clopen set separates 0 from a certain
+  element q ≠ 0. The classes of points that clopen sets cannot separate are countable, so
+  one countable dense set contains two related points and another contains none, which
+  refutes countable dense homogeneity.
+points: 180

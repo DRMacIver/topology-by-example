@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11278
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PuncturedLine.op11278
+notes: >-
+  Call a set U of real numbers open if for every x in U all points y ≠ x near x have a
+  punctured neighbourhood, in the usual sense, contained in U. This refines the usual
+  topology, so the diagonal is a G_δ set. A subspace with a base of clopen sets is
+  countable, so the space is not a countable union of zero-dimensional subspaces, while its
+  covering dimension is at most three.
+points: 10

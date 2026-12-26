@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3859
+resolution: consistent
+side: consistent_not
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ScheepersWqn.not_op3859_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  If the proposed domination held, apply it to the indicators of complements of members
+  of open γ-covers of a wQN subset of the line. Each row gives upper semicontinuous
+  functions converging pointwise to zero. After passing to a subsequence in each row,
+  obtain continuous majorants converging pointwise to zero. The wQN diagonal
+  characterization selects one majorant per row with the same convergence. Each point
+  therefore lies in the selected open sets eventually. This would imply the selection
+  principle in TBE-OP-0577, contradicted under CH by the last-position construction. The
+  opposite consistency direction remains open.

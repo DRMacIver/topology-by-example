@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1154
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PSpaceFree.op1154
+notes: >-
+  Free topological group on a non-normal Tychonoff P-space; it is a P-space, so strongly
+  zero-dimensional, but not normal, and covering dimension zero by open covers implies
+  normality. For a normal group the two dimensions agree and the answer is yes, so the
+  example shows only that the free topological group need not be normal. With dimension
+  defined by finite cozero covers, a Tychonoff space and its Stone–Čech compactification
+  have the same dimension, so the answer is yes.
+points: 60

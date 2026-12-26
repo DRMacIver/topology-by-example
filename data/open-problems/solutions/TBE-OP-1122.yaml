@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1122
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RealPowerComplete.op1122
+notes: >-
+  Every topological group homeomorphic to a power of the real line is Raikov complete. The
+  coordinates of a product depend on countably many coordinates of the factors, and
+  countable powers of the real line are Baire spaces. A direct category argument then shows
+  that a filter that is Cauchy for the left and the right uniformity converges in each
+  coordinate.
+points: 60

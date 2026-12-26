@@ -1,7 +1,7 @@
 ---
 name: Has a countable network
 aliases: []
-role: secondary
+role: main
 cross_ids:
   pi-base: P000182
 lean: TopologyByExample.CountableNetwork X

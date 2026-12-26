@@ -1,0 +1,15 @@
+problem_id: TBE-OP-7594
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RigidBing.op7594
+notes: >-
+  Yes. The set of isolated points of Bing's Example H (R. H. Bing, 1951) is replaced by a
+  rigid tree of finite sequences whose nodes carry ultrafilters with distinct sets of
+  images. The space is perfectly normal and contains Example H as a closed subspace, so it
+  is not metacompact. An autohomeomorphism fixes every node that it maps to a node, and
+  the tree is open and dense, so the space is rigid.
+points: 30

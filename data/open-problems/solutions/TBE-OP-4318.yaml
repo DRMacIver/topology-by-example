@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4318
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IntervalSigma.op4318
+notes: >-
+  For fixed x and n the family P n is locally finite at (x, t) for all but finitely many t,
+  so every interval contains a rational interval J such that P n is locally finite at all
+  points of {x} x J. The resulting open covers of X have countable closed refinements, and
+  projecting traces of members of P n on finitely many products of refinement members with
+  intervals gives a sigma-locally finite closed (mod k)-network. Lin's Question 10 in
+  Chapter 68 of Open Problems in Topology II.
+points: 60

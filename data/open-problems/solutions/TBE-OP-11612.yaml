@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11612
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TreePolishGroup.op11612
+notes: >-
+  The example is a quotient of a closed subgroup of the Banach space l^1 indexed by the
+  finite sets of natural numbers, by the common kernel of a family of integer-valued
+  functionals. It is punctiform because points with equal integer functionals differ by an
+  element whose last functional is an integer. No clopen set separates 0 from a certain
+  element q ≠ 0, so the group is not totally separated.
+points: 360

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4137
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CfpSpace.op4137
+notes: >-
+  The points are pairs (p,a), with p a finite sequence and a in a set of size ℵ₂, isolated
+  quadruples converging to them, and indices ξ that carry an infinite sequence. The space is
+  Hausdorff and sequential with a compact-countable cs*-network. The indices enumerate the
+  traces of point-countable families, and the sequence of ξ is chosen so that the family is
+  not a cfp-network at a compact set containing ξ. The question is Question 2.4(1) of Lin
+  and Zhang (arXiv:1512.08686).
+points: 60

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1970
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PrecompactPoset.op1970
+notes: >-
+  Both groups consist of pairs (d, x), where d is a point of the circle of 2-power order and
+  x_j is a point of the circle with x_j^(2^j) = 1; almost all x_j are equal to 1 in the
+  first group and to d² in the second. Only the first group has a nontrivial divisible
+  subgroup, so they are not isomorphic. By the theorem of Comfort and Ross it suffices to
+  compare their groups of characters, and an isomorphism between these is obtained as an
+  ultrafilter limit of almost homomorphisms.
+points: 60

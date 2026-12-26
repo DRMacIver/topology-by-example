@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1770
+resolution: equivalent
+equivalent_to: TBE-OP-1064
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ScheepersOmega.reals_iff_irrationals
+points: 60
+notes: >-
+  Pass between convergent sequences of nonzero functions and countably infinite
+  converging families. A set of reals with empty interior embeds in the irrationals by
+  using a countable clopen basis. If it contains an interval, code binary matrices on a
+  Cantor subset. The positions of the first ones in each row give continuous functions
+  converging to zero along each row, while every diagonal takes the value one at a
+  common point. Complements of the one-level sets also obstruct the covering condition.
+  This reduces the two questions to one another.

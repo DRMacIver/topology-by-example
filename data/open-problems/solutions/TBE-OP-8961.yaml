@@ -1,0 +1,27 @@
+problem_id: TBE-OP-8961
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op8961
+points: 10
+notes: >-
+  Yes, such a space exists in ZFC. The space X constructed for TBE-OP-8266 is an
+  example.
+
+  A connected space is biconnected if it is not the union of two disjoint connected sets
+  with more than one point each. A space is pseudocompact if every continuous real
+  function on it is bounded.
+
+  X is a union of copies of [0,1] × {0,1,2} with the lexicographic order topology,
+  together with one further point p. It is locally compact and connected, and removing p
+  leaves a totally disconnected space.
+
+  This makes X biconnected. Of two disjoint connected sets, at least one misses p. That
+  set lies in a totally disconnected space, so it has at most one point.
+
+  The copies are indexed by a natural number n and a point of Cantor space. The function
+  max(1,nt), where t is the coordinate in [0,1], extends continuously to X with value 1
+  at p. It is unbounded, so X is not pseudocompact.

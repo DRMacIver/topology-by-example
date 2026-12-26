@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4414
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PointwiseType.op4414
+notes: >-
+  Every countable family of neighbourhoods of the identity contains a compact subgroup with
+  a countable neighbourhood base. If the identity is in the closure of an open set U, a
+  recursion with a decreasing sequence of such subgroups gives points of U whose cluster
+  point lies in their intersection H, and H is contained in the closure of U. As H is a G_δ
+  set, the group is a Moscow space.
+points: 60

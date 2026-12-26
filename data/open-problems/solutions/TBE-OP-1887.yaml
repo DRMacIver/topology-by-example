@@ -1,0 +1,20 @@
+problem_id: TBE-OP-1887
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpReal.op1887
+notes: >-
+  Yes in ZFC. F. Casarrubias-Segura, Realcompactness and monolithity
+  are finitely additive in Cp(X), Topology Proceedings 24 (1999), 89–102,
+  and Tkachuk, A Cp-Theory Problem Book, vol. 2, Problem 4.7.7, p. 553.
+  Combine countable coordinate dependence in dense subspaces of products
+  with a nested construction. Inside a closed uniform ball, prescribe
+  values on countably many coordinates. A realcompact piece meeting all
+  countable restrictions from the interior would realize those of a
+  discontinuous function as well, since its closed slice is dense in a
+  product of intervals. When Cp(X) fails to be realcompact, one can thus
+  exclude each piece in turn and retain the exclusions at a uniform limit.

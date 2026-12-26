@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1068
+resolution: literature_resolution
+side: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SequenceFactor.op1068
+notes: >-
+  There is an infinite compact metrizable space X every nonempty open subset of which
+  contains copies of plane continua, chains of circles, that do not embed in each other, so
+  that every embedding of a nonempty open subset of X in X is the identity. For this X the
+  spaces C_p(X) and C_p(X) × C_p(X) are not uniformly homeomorphic. The function space of
+  the product X × (ω + 1) is linearly homeomorphic to its own square, so X and X × (ω + 1)
+  are not l-equivalent. The result on the square is due to J. van Mill, J. Pelant and R. Pol
+  (Arch. Math. 80 (2003), 655–663), and to R. Pol for linear homeomorphisms; their space is
+  a different one.
+points: 60

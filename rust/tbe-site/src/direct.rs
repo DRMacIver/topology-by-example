@@ -9,6 +9,7 @@ use minijinja::value::{Value, ValueKind};
 use tbe_kernels::htmlscan::Region;
 
 use crate::engine::{escape_into, format_value, needs_escape};
+use crate::examples::THEOREM_LIMIT;
 use crate::mathtext::TexLint;
 use crate::notation::{notation_html_into, notation_html_into_with, Tables};
 use crate::pages::Pieces;
@@ -982,6 +983,9 @@ pub fn render_theorem(
                 out.push_str(" of the combinations that occur in ");
                 write_val(&mut out, &mut regions, &get(&u, "slice"))?;
                 out.push_str(":</p>\n  <details class=\"uses-list\"><summary>The ");
+                if count > THEOREM_LIMIT as i64 {
+                    let _ = write!(out, "first {THEOREM_LIMIT} of the ");
+                }
                 let _ = write!(out, "{count}");
                 out.push_str(" example");
                 if count != 1 {

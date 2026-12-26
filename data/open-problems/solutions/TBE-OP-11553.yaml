@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11553
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TailSets.op11553
+notes: >-
+  The space consists of the sequences of pairs of integers in which infinitely many first
+  coordinates are nonzero or only finitely many second coordinates are nonzero. It is a
+  comeager set of sequences closed under finite modifications, which gives strong
+  2-homogeneity. It has a countable closed subset without isolated points, and in a
+  topological group some translate of this set would be a countable Polish space without
+  isolated points, which is impossible.
+points: 10

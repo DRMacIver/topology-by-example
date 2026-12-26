@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11397
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeakBase.op11397
+notes: >-
+  Take uncountably many copies of the set of bounded sequences of natural numbers, each of
+  them open, and one further point for each finite sequence, whose neighbourhoods contain
+  the bounded sequences that extend it with a large next term. The space is symmetrizable
+  and weakly Lindelöf, and it does not satisfy the countable chain condition.
+points: 10

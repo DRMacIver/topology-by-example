@@ -1815,10 +1815,11 @@ using the circle tower. The count at that point was **6,708,789,280**
 assignments on the fixed projection. With the additional weak local
 simple connectivity signs, replaying the same family without the
 dyadic chain gave **6,708,789,312**. Adding the local and separation properties of
-the tower raises this to **6,710,099,968**. This counts each assignment once,
-even if several constructions work.
+the tower raised this to **6,710,099,968**. Knowing that the circle tower
+is $T_D$ increases the count to **6,714,425,344**. Each assignment counts
+once, even if several constructions work.
 
-To reproduce the 6,710,099,968 assignments, omit the dyadic supplier from a copy of
+To reproduce the 6,714,425,344 assignments, omit the dyadic supplier from a copy of
 the current input list.
 
 ~~~sh
@@ -3080,6 +3081,11 @@ gives 55,753,306,227 assignments before the switches, or **223,013,224,908** aft
 Adaptive counting gives **273,489,119,888** with Rust and **288,231,140,068**
 with C++ (72,057,785,017 before switches).
 
+The [product rules for $k$-networks](../../content/theorems/product-countable-k-network.md)
+settle further signs. The same 546 inputs give 517 terms. The fixed projection gives
+56,189,950,219 assignments before the switches, or **224,759,800,876** afterwards.
+Adaptive counting in Rust gives **274,400,585,684** including the switches.
+
 ### Counting separately by the H-space property
 
 Use the 99 sum coordinates of the previous calculation together with the
@@ -3165,10 +3171,36 @@ on the negative side and 603 on the positive side. The fixed projection gives 23
 26,818,187,018 and 93,403,836,080, for a total of **480,888,092,392**. With Rust the adaptive
 total is 456,539,148,044.
 
+With the $k$-network rules the split has 1,187 input signatures. There are
+305 terms on the negative side and 596 on the positive side. Adaptive counting
+in Rust gives **458,231,954,352** including the two switches.
+
 The new quasi-sobriety rule also supplies a negative sign on the product
 of the countable Scott lattice with an indiscrete pair. Repeating the
 two earlier calculations with overlap in the doubled star test now gives
 12,076,670,976 and 18,559,775,488 respectively.
+
+### Replaying the closed extensions
+
+The [sequence properties of closed extensions](../../content/theorems/closed-extension-alpha-1.md)
+determine additional signs. In the [40-coordinate projection](covers/twin40.json)
+the changes come from the closed extensions of the Franklin compactum
+and of the open extension of Arens' space. There are now 1,730,224,128
+sets of changes and **6,920,896,512** outputs with both switches.
+
+Replaying the two doubled-star calculations gives the following totals.
+The overlap counts the outputs of the finer calculation after forgetting
+the extra cardinal bounds.
+
+| Coarse | Fine | Overlap | Combined |
+| ---: | ---: | ---: | ---: |
+| 12,376,358,912 | 12,631,166,976 | 11,317,250,048 | 13,690,275,840 |
+| 19,353,612,288 | 22,350,151,168 | 19,319,696,128 | 22,384,067,328 |
+
+The [101-coordinate calculation](covers/orbit101.json) now compresses
+546 inputs to 515 distinct terms. In the split by the H-space property,
+the 1,187 inputs give 303 terms on the negative side and 592 on the
+positive side.
 
 ### A consistent obstruction found by growing another family
 

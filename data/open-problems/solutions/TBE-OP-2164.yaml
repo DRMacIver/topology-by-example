@@ -1,16 +1,50 @@
 problem_id: TBE-OP-2164
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.CountableSelectionPowers.groupable
-forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
-points: 30
-notes: >-
-  An ω-cover selection has the required grouping into singletons. Conversely, the
-  groupable selection implies Rothberger’s property by grouping the input into blocks.
-  Borel’s conjecture then gives countability and selections of ω-covers. The opposite
-  side requires an example separating the principles.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CountableSelectionPowers.groupable
+    forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+    points: 30
+    notes: >-
+      An ω-cover selection has the required grouping into singletons. Conversely, the
+      groupable selection implies Rothberger’s property by grouping the input into blocks.
+      Borel’s conjecture then gives countability and selections of ω-covers. The opposite
+      side requires an example separating the principles.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SumLuzinSelections.not_op2164_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      No under CH: some set X of real numbers satisfies S₁(Ω, 𝒪_{ω-gp}) but not S₁(Ω, Ω).
+      With the earlier award under Borel's conjecture, the statement is independent of ZFC.
+
+      An ω-cover is an open cover, without X as a member, in which every finite subset of X
+      lies in one member. S₁(Ω, Ω) selects one member from each of a sequence of ω-covers so
+      that the selected sets form an ω-cover. S₁(Ω, 𝒪_{ω-gp}) only asks that the selected
+      sets form an open cover which can be partitioned into finite pieces whose unions form
+      an ω-cover, or which all cover X.
+
+      Under CH there is a Luzin set X such that every number in [0, 5] is a sum of two
+      elements of X, while all finite powers of X are Menger. As a Luzin set, X is
+      Rothberger. Its square is not, since addition maps the square continuously onto a set
+      containing [0, 5]. As S₁(Ω, Ω) makes all finite powers Rothberger, it fails for X.
+
+      For the other principle, first use Rothberger's property to select from the given
+      ω-covers so that each point lies in infinitely many selected sets. Since the finite
+      powers of X are Menger, X satisfies U_fin(𝒪, Ω), and this groups the selected sets
+      into finite blocks such that every finite subset of X lies in the union of some block.
+      After a regrouping these blocks form the required partition.
+
+      The same set settles TBE-OP-2182 under CH. The two questions are equivalent by the
+      known equality of S₁(Ω, 𝒪_{ω-gp}) with U_fin(𝒪, Ω) ∩ S₁(𝒪, 𝒪).

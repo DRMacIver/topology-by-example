@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2596
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniformClosures.op2596
+notes: >-
+  No such sets exist. A uniform ultrafilter on omega_1 omits all pieces of some countable
+  partition; on each piece the two closures are disjoint compact sets, so they are
+  separated by a subset, and the subsets glue to one that separates the open sets. So a
+  single common closure point is impossible.
+points: 60

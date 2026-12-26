@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4230
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.JonesFunction.op4230
+notes: >-
+  No. The space Y is the suspension of a convergent sequence, with vertices v and w. An
+  interior point of the limit arc lies in T({v, w}) but in neither T({v}) nor T({w}), so Y
+  is not T-additive. Y is an open image of an indecomposable metric continuum X, the limit
+  of a tower of double covers of Y. In X every subcontinuum with interior points is all of
+  X, so T(A) = X for every nonempty A, and X is T-additive. The question is due to D. P.
+  Bellamy.
+points: 60

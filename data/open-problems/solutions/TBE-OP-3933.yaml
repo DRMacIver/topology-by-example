@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3933
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NormalTight.op3933
+notes: >-
+  If the free topological group on a normal T₁ space X has countable tightness, then every
+  closed discrete set of non-isolated points of X is countable. So a space X without
+  isolated points that is a countable union of closed discrete subspaces is countable, and
+  hence cosmic.
+points: 60

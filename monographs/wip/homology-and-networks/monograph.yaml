@@ -1,0 +1,15 @@
+id: homology-and-networks
+series: Topology by Example
+status: wip
+title: Homology and Networks
+subtitle: How much can a countable family detect?
+version: "0.1.0"
+date: "2026-12-26"
+slice: homology-and-networks
+summary: >-
+  Every compact subset of a certain countable group is finite.
+  Even so, no countable family of nonempty open sets refines
+  all neighbourhoods of the identity. The group helps separate
+  eleven countability conditions. Each of their 64 possible
+  combinations occurs with each of 147 combinations of properties
+  of homotopy groups, homology and connected components.

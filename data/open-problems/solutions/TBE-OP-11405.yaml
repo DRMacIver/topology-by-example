@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11405
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CountableUltrafilters.op11405
+notes: >-
+  Let D be an uncountable discrete set, for instance the real numbers. The space consists of
+  the ultrafilters on D that contain a countable set, as a subspace of the Stone-Čech
+  compactification of D. It is extremally disconnected, and it is pseudocompact because each
+  sequence lies in the compact set of all ultrafilters that contain one fixed countable set.
+  These sets are open and cover the space, and the union of countably many of them is not
+  dense, so the space is not weakly Lindelöf.
+points: 10

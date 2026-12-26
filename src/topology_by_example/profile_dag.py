@@ -2257,6 +2257,9 @@ def discover_symbolic_reductions(
     refinements: dict[str, list[tuple[tuple[str, bool], ...]]] = {
         "anticompact": [(("anticompact", True),), (("anticompact", False),)],
         "limit-point-compact": [(("limit-point-compact", True),), (("limit-point-compact", False),)],
+        # Countable extent lifts from the quotient, so its failure survives
+        # passage to the quotient. Blowing up a single point preserves it both ways.
+        "countable-extent": [(("countable-extent", False),)],
         "biconnected": [(("biconnected", False),)],
         "has-dispersion-point": [(("has-dispersion-point", False),)],
         "has-countable-dispersion-set": [

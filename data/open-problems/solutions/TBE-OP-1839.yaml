@@ -1,0 +1,20 @@
+problem_id: TBE-OP-1839
+resolution: disproved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OrdinalTests.op1839
+points: 60
+notes: >-
+  No in ZFC, even with a clopen base. See A. Arhangel'skii and R. Buzyakova, Better Subtopologies,
+  https://arxiv.org/abs/2510.16254, Question 2.6. The same example
+  answers TBE-OP-1403. A refinement of the topology on ω₃ uses
+  coloured intervals of ω₁-ladders to make every singleton a Gδ.
+  A version of Shelah's club guessing, proved here by descending
+  projections, ensures that every unbounded set accumulates from
+  below at some point of uncountable cofinality. Applied to the tail
+  minima of an ordinal injection, this prevents first countability
+  of its image if the injection is continuous. This settles the case
+  ind = 0; the variants of Question 2.6 for Ind or dim are not addressed.

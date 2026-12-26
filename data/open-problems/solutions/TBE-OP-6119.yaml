@@ -1,0 +1,29 @@
+problem_id: TBE-OP-6119
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CoherentScottProfiles.not_6119
+points: 120
+notes: >-
+  No such space exists, by a proof in ZFC. The question asks for a dcpo (a partial order in
+  which every directed set has a supremum) whose Scott topology is coherent and core-compact
+  but not locally compact. Coherent means that two compact saturated sets have compact
+  intersection. Core-compact means that each point of an open set U has an open
+  neighbourhood V way below U, so that every open cover of U has a finite subfamily covering
+  V.
+
+  Coherence and core-compactness already force local compactness here. Given a point x of an
+  open set U, take an open V containing x and open sets U = U_0, U_1, ... with each U_{i+1}
+  way below U_i and V way below every U_i. Let K be their intersection. It contains V and
+  lies in U.
+
+  The main step is that a closed set meeting every U_i meets K. One finds an increasing
+  sequence of its points passing through the U_i and takes the supremum. Coherence is used
+  to give infima of bounded decreasing sequences, from which that sequence is built.
+
+  Hence every open set containing K contains some U_i. Finitely many members of an open
+  cover of K then cover U_{i+1}, and so cover K. Thus K is a compact neighbourhood of x
+  inside U. The requirement that the space be Baire is not needed.

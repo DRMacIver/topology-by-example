@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3830
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MonotoneDeltaNormal.op3830
+notes: >-
+  Every Tychonoff monotonically δ-normal space is monotonically normal. Given a monotone
+  δ-normality operator H, let H'(C,D) be H(C,D) minus the closure of H(D,C), and let W(x,U)
+  be the union of the sets H'({x},D) over the zero sets D that are neighbourhoods of the
+  complement of U and miss x; then W is a monotone normality operator. The first-countable
+  case is due to Good and Haynes (Monotone versions of δ-normality).
+points: 60

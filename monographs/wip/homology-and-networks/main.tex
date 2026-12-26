@@ -1,0 +1,79 @@
+\documentclass[10pt,oneside,openany]{memoir}
+\input{generated/meta}
+\input{../../preamble}
+% Expand the rows directly inside tabular, before the following booktabs rule.
+\makeatletter
+\let\inputrows\@@input
+\makeatother
+
+\newcommand{\smallhead}[1]{\textsf{\small\bfseries\color{linknavy}#1}}
+\newcommand{\law}[2]{\href{https://topologybyexample.com/theorems/#1.html}{#2}}
+\newcommand{\spacepage}[2]{\href{https://topologybyexample.com/spaces/#1.html}{#2}}
+
+\begin{document}
+\frontmatter
+\hypersetup{pageanchor=false}
+\begin{titlingpage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.6cm}
+{\large\sffamily\color{accentteal} Topology by Example \quad / \quad Work in Progress\par}
+\vspace{1.8cm}
+{\Huge\bfseries \MonographTitle\par}
+\vspace{.65cm}
+{\Large\itshape \MonographSubtitle\par}
+\vspace{2.3cm}
+
+\begin{tikzpicture}[x=1.18cm,y=1.1cm]
+\foreach \x/\p/\q/\r in {0/0/1/1,1/1/1/0,2/0/0/0,3/1/0/1,4/1/1/0,5/0/0/0,6/0/1/1,7/1/0/1} {
+  \foreach \y/\digit in {0/\p,1/\q,2/\r} {
+    \ifnum\digit=1
+      \fill[linknavy] (\x,\y) circle (4.3pt);
+    \else
+      \draw[accentteal,very thick] (\x,\y) circle (3.7pt);
+    \fi
+  }
+}
+\draw[amber,thick,rounded corners] (-.42,-.45) rectangle (.42,2.45);
+\draw[amber,thick,rounded corners] (5.58,-.45) rectangle (6.42,2.45);
+\node[linknavy] at (0,-.85) {$p_i$};
+\node[linknavy] at (6,-.85) {$p_j$};
+\node[accentteal] at (3.5,-1.65) {\sffamily Three tests miss the difference $p_i-p_j$};
+\end{tikzpicture}
+
+\vspace{2cm}
+{\large Twenty properties of arbitrary topological spaces\par}
+\vspace{.3cm}
+{\sffamily\color{accentteal} \TotalProfiles\ combinations realised in ZFC\par}
+\vfill
+Version \MonographVersion\quad\textbullet\quad\MonographDate
+\end{center}
+\end{titlingpage}
+\hypersetup{pageanchor=true}
+
+\settocdepth{section}
+\tableofcontents*
+\vfill
+\begingroup\small
+\noindent This unnumbered draft was written by Codex (OpenAI's AI model)
+under the direction of David R.\ MacIver. The project uses Lean~4 to check
+the mathematical claims underlying the constructions and implications.
+The tables are computed separately from these claims. The prose and
+the code have not been reviewed line by line by a human.
+
+\medskip
+\noindent Copyright \copyright\ \MonographYear\ David R.\ MacIver.
+Prose licensed under CC BY 4.0. Code licensed under Apache 2.0.
+Material derived from $\pi$-Base is credited under CC BY 4.0.
+\par\endgroup
+
+\mainmatter
+\input{chapters/questions}
+\input{chapters/characters}
+\input{chapters/examples}
+\appendix
+\input{chapters/atlas}
+\backmatter
+\bibliographystyle{plain}
+\bibliography{generated/references,extra_refs}
+\end{document}

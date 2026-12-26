@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3205
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniformCpPerfect.hereditary
+notes: >-
+  Yes in ZFC, with the stronger conclusion of perfect normality. Tkachuk,
+  Vol. 2, Problem 4.3.4, p. 543. To separate a closed set from nearby
+  approximants remove the intersection of its thickened trace with each of
+  countably many closed constraints in the product. Hereditary normality
+  gives countable tests in the remaining dense subspaces. An extra coordinate
+  allows us to violate the constraint while preserving a finite test. For a
+  pseudocompact domain use rational upper bounds on tails of an injective
+  sequence. Otherwise use Tietze extension along a sequence with closed
+  discrete image in the real line to round values to the centres of fixed
+  mesh intervals.

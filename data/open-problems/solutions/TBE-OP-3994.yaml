@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3994
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DeltaConnected.op3994
+notes: >-
+  No. The space X consists of the triadic solenoid, four cones and four rays, and it is
+  invariant under a rotation of order four. Any two points of X lie in a union of three
+  neighbouring quarters, which does not contain the solenoid, and X is δ-connected. The
+  map is the quotient by the half turn, a double covering. In the quotient a continuum
+  containing the end points of both rays contains the image of the solenoid, which is
+  indecomposable, so the quotient is not δ-connected. The question is due to C. L.
+  Hagopian.
+points: 60

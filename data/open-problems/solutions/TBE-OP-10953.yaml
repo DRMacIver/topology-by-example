@@ -1,13 +1,31 @@
 problem_id: TBE-OP-10953
-resolution: literature_resolution
-side: consistent_not
-date: '2026-12-15'
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesCountableCH.not_op10953_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 5
-notes: >-
-  Half-award CH refutation: under CH (c = aleph_1), |X| < c forces X countable, and every countable realcompact space is regular and hence paracompact and countably paracompact.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: '2026-12-15'
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesCountableCH.not_op10953_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 5
+    notes: >-
+      Half-award CH refutation: under CH (c = aleph_1), |X| < c forces X countable, and every countable realcompact space is regular and hence paracompact and countably paracompact.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op10953_of_small_category
+    forcing_declaration: TopologyByExample.Forcing.smallCategoryAtAlephThree
+    points: 5
+    notes: >-
+      Add ℵ₃ Cohen reals to obtain a dense nonmeagre set of reals of size ℵ₁ and continuum
+      ℵ₃. Use disjoint translates of that set as the vertical sections over the
+      Carvalho–Rodrigues Dowker P-space. Countable metacompactness would descend to the
+      base. Projection to the reals witnesses submetrizability, so the completely regular
+      space of size at most ℵ₂ is realcompact. It fails countable metacompactness and hence
+      countable paracompactness. This supplies existence opposite the CH exclusion.

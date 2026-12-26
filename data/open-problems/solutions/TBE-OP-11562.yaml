@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11562
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IntervalPosetSpace.op11562
+notes: >-
+  The points are the intervals of the open long ray, ordered by inclusion, and the open sets
+  are the lower sets. The homeomorphisms are induced by the order automorphisms of the ray,
+  so the space is homogeneous and each homeomorphism has a fixed point. The stabiliser of an
+  interval is open in the compact-open topology, which makes the group operations
+  continuous. The space is not strongly locally homogeneous.
+points: 10

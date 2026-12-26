@@ -1,18 +1,42 @@
 problem_id: TBE-OP-7970
-resolution: consistent
-side: consistent
-date: '2026-12-20'
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.FedorchukPointSplit.op7970
-forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
-points: 5
-notes: Under diamond split one nonisolated point of Fedorchuk’s compactum using the
-  gluing lemmas of SequentialPushout. The two compact sheets meet in a noncompact
-  subspace. Hereditary separability and sequential discreteness persist, excluding
-  injective convergent sequences. The earlier positive half for TBE-OP-8424 used Ivanov’s
-  square, and that problem was then merged by equivalence into TBE-OP-7970. This gives
-  a distinct witness for the survivor. The negative consistency direction remains
-  open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: '2026-12-20'
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.FedorchukPointSplit.op7970
+    forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+    points: 5
+    notes: Under diamond split one nonisolated point of Fedorchuk’s compactum using the
+      gluing lemmas of SequentialPushout. The two compact sheets meet in a noncompact
+      subspace. Hereditary separability and sequential discreteness persist, excluding
+      injective convergent sequences. The earlier positive half for TBE-OP-8424 used Ivanov’s
+      square, and that problem was then merged by equivalence into TBE-OP-7970. This gives
+      a distinct witness for the survivor. The negative consistency direction remains
+      open.
+  - resolution: equivalent
+    equivalent_to: TBE-OP-7821
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op7970_iff_op7821
+    points: 5
+    notes: >-
+      Equivalent to TBE-OP-7821, which asks for failure of well-filteredness instead of
+      failure of coherence. A space is coherent if any two compact saturated sets have
+      compact intersection, and KC if every compact set is closed.
+
+      By the equivalence with TBE-OP-8039, failure of coherence may be replaced by failure
+      of KC. KC spaces are well-filtered, so a witness for TBE-OP-7821 fails KC.
+
+      Conversely, a sequentially discrete space is T₁, so if it fails KC it has an infinite
+      compact subspace K. Choose a chain of infinite closed subsets of K whose total
+      intersection E is finite. Delete E, and let the nonempty open sets of the remainder be
+      the sets U \ E with U open in K and containing E. The result is sequentially discrete
+      but not well-filtered. Each of its subspaces is a continuous image of a subspace of K,
+      which preserves hereditary separability.

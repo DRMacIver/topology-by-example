@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3249
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactMetrizableClass.op3249
+notes: >-
+  Every group obtained from compact and second-countable groups by extensions, quotients
+  and closed subgroups has countably many neighbourhoods of the identity such that every
+  neighbourhood has finitely many translates covering one of them. A countable dense
+  subgroup of a power of the integers with exponent continuum has no such sequence. It is
+  countable, hence ω-narrow. The class, as the catalogue states it, is not required to be
+  closed under products.
+points: 60

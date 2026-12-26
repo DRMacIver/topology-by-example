@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3594
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TorsionDense.op3594
+notes: >-
+  The catalogue statement asks for such a group for every infinite cardinal, and it fails
+  for the successor of the continuum: a precompact abelian torsion group of this
+  cardinality and weight has a proper dense subgroup. The proof counts the characters that
+  are trivial on the elements of order prime to p, using the correspondence of Comfort and
+  Ross between precompact topologies and groups of characters. The failure for cardinals
+  of uncountable cofinality also follows from the solution of TBE-OP-4422. Such groups do
+  exist for some cardinals: Comfort and van Mill (Topology Appl. 41 (1991), 3–15)
+  construct them for every strong limit cardinal of countable cofinality, including the
+  countable case. The question for which cardinals they exist is not settled here.
+points: 60

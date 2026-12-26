@@ -1,0 +1,15 @@
+problem_id: TBE-OP-8090
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RigidSubset.op8090
+notes: >-
+  The space is the one-point compactification of a rigid dense subspace of the real line
+  that has a dense complement and is built by a transfinite choice against all partial
+  homeomorphisms. The point at infinity is the only point that cannot be separated from
+  other points, so the compactification is rigid. All its compact sets are closed, and its
+  diagonal is compact and not closed.
+points: 10

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4570
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GridBoolean.op4570
+notes: >-
+  Take a space with isolated points in a product of sets of size ℵ₁ and ℵ₂ and with one
+  limit point for each row and each column; it is not subparacompact. The Boolean group on
+  it, with a quasitopological group topology, contains the space as a closed subspace.
+  Orientations of finite forests in the complete bipartite graph give a base of clopen
+  paracompact sets.
+points: 20

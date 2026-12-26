@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2392
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WreathPentagon.op2392
+notes: >-
+  The poset of Hausdorff group topologies on an abelian group contains no pentagon, by the
+  modular law. For a free group with at least two generators a pentagon is lifted from the
+  wreath product of the alternating group A₅ and the integers. The neighbourhoods are
+  defined with all normal subgroups whose image contains the finitely supported functions.
+points: 60

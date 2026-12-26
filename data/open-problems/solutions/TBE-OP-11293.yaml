@@ -1,0 +1,23 @@
+problem_id: TBE-OP-11293
+resolution: consistent
+side: consistent
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11293_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Yes, under CH. Take the product of an uncountable ω-Rothberger set of reals L with a
+  countably infinite set Y carrying the cofinite topology. Whether ZFC alone gives such a
+  space is not settled by this award.
+
+  Under CH a recursion of length ω₁ builds a Luzin set L that also has the ω-Rothberger
+  property. L is metrizable, and Y is countable and T₁, so both have a Gδ diagonal, and
+  hence so does the product. The product of an ω-Rothberger space with a countable space is
+  ω-Rothberger, and so Rothberger.
+
+  Each fibre {x} × Y is connected and infinite. A countable set misses some fibre entirely,
+  because L is uncountable, so its complement is not totally disconnected.

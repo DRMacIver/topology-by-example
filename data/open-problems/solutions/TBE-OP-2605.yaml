@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2605
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OmegaDenseGame.op2605
+notes: >-
+  No such space exists. For every space the selection principle S₁(𝒟_Ω, 𝒟_Ω) implies that
+  player ONE has no winning strategy in the game G₁(𝒟_Ω, 𝒟_Ω), so there is no space of the
+  kind asked for. The selection principle is applied twice to a tree of moves of ONE,
+  first to bound the lengths of finite sequences of answers and then to guess such
+  sequences on sparse blocks, in the manner of Pawlikowski's theorem on the Rothberger
+  game. The question is due to M. Scheepers.
+points: 60

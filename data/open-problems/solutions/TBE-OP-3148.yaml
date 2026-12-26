@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3148
+resolution: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpConnected.op3148
+notes: >-
+  No in ZFC. V. V. Tkachuk, Cp-theory in 2022, Questions and Answers in
+  General Topology 41 (2023), Problem 56, p. 113,
+  https://doi.org/10.82665/qagt.41.2_75. The nontrivial connected domain
+  from TBE-OP-3149 has no condensation onto a Tychonoff P-space. Its
+  interval-valued function space has a dense omega-bounded subspace,
+  which is countably compact because every sequence lies in the compact
+  closure of its range.

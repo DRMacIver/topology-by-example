@@ -1,0 +1,35 @@
+problem_id: TBE-OP-3084
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MonotoneDualCountability.op3084_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under the Continuum Hypothesis the Sorgenfrey line is monotonically dually countable. In
+      fact every first-countable Lindelöf Hausdorff space is, because it has at most ℵ₁
+      points: enumerate it in type ω₁, and assign to a neighbourhood assignment the least
+      initial segment of the enumeration that is a kernel. This is known: J. E. Porter proves
+      that Lindelöf spaces with at most ℵ₁ points are monotonically dually countable, in the
+      paper in which he asks the question (Q&A Gen. Topology 28 (2010), Theorem 5).
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MonotoneDualCountability.op3084_not
+    forcing_declaration: TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC
+    notes: >-
+      If 𝔟 > ℵ₁, which is consistent with ZFC, then the Sorgenfrey line is not monotonically
+      dually countable. A monotone operator with countable values on the functions from X to ω
+      reflects to a set of at most ℵ₁ points, so no first-countable T₁ space with more than ℵ₁
+      points is monotonically dually countable. The question is due to J. E. Porter (Q&A Gen.
+      Topology 28 (2010)).
+    points: 30

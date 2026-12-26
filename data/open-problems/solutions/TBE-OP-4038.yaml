@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4038
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ZigzagPath.op4038
+notes: >-
+  Yes. The continuum is an arc approached by two rays that follow a wave pattern. The two
+  involutions, one of them a reflection and the other its composition with a twist of the
+  arc, have the same single fixed point and the same set of least periods. A homeomorphism
+  conjugating them would have to respect the pattern of turning points of the wave far out
+  on the rays, and comparing the heights of these points gives a contradiction.
+points: 60

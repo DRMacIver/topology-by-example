@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1881
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OnePointOpenImage.op1881
+notes: >-
+  The space X is the one-point compactification of an uncountable discrete space, which is
+  compact and not metrizable. A continuous open surjection onto C_p(X) is defined on a
+  product of metrizable spaces: one factor consists of a number and a sequence of functions
+  that vanish at the point at infinity and whose norms tend to zero, and one natural number
+  for each point of X selects the member of the sequence that is used at that point. The
+  first factor is not separable. The question is from V. V. Tkachuk's Cp-Theory Problem
+  Book.
+points: 60

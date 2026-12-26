@@ -179,12 +179,19 @@ fn verify_batch(proofs: &[(String, String)]) {
 }
 
 /// The proof of a query that the engine must answer with yes.
-fn yes_proof(query: &str) -> (String, String) {
-    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
-    match load_engine().run(query, budget, false).unwrap() {
-        QueryResult::Yes { proof, .. } => (query.to_string(), proof.lean),
+fn positive_proof(engine: &QueryEngine, query: &str) -> tbe_query_core::proof::RenderedProof {
+    let budget = SearchBudget {
+        timeout_ms: 5000,
+        ..Default::default()
+    };
+    match engine.run(query, budget, false).unwrap() {
+        QueryResult::Yes { proof, .. } => proof,
         other => panic!("Expected a proof of {query}\n{other:?}"),
     }
+}
+
+fn yes_proof(query: &str) -> (String, String) {
+    (query.to_string(), positive_proof(load_engine(), query).lean)
 }
 
 /// The proof of a query that the engine must answer with no.
@@ -669,6 +676,7 @@ fn hegel_unsatisfiable_queries_refuted_and_lean_compiles(tc: TestCase) {
                     .max_value(simple_rels.len() - 1),
             )];
             let rel = &kb.relational_transfers[ri];
+            let (premise, conclusion) = rel.endpoints("x", "y");
             if rel.relation == "embeds" {
                 let q = rel.embed_quals.label();
                 let rel_atom = if q.is_empty() {
@@ -678,8 +686,8 @@ fn hegel_unsatisfiable_queries_refuted_and_lean_compiles(tc: TestCase) {
                 };
                 format!(
                     "exists(x, y, {rel_atom} & {} & {})",
-                    format_lit(&rel.premise_prop, true, "y"),
-                    format_lit(&rel.conclusion_prop, false, "x")
+                    format_lit(&rel.premise_prop, true, premise),
+                    format_lit(&rel.conclusion_prop, false, conclusion)
                 )
             } else {
                 let q = rel.map_quals.label();
@@ -773,6 +781,331 @@ fn empty_space_embeddings_compile_with_each_qualifier() {
         .map(|relation| yes_proof(&format!("forall(x, {relation}(empty-space, x))")))
         .collect();
     verify_batch(&proofs);
+}
+
+/// Check that direct proof search does not accept an invalid implication. Finding
+/// counterexamples is optional here, so keep witness search small.
+fn assert_not_proved(query: &str) {
+    let budget = SearchBudget {
+        timeout_ms: 5000,
+        max_construction_depth: 0,
+        max_candidates_per_var: 2,
+        max_prover_nodes: 40,
+        ..SearchBudget::default()
+    };
+    let result = load_engine().run(query, budget, false).unwrap();
+    assert!(
+        !matches!(result, QueryResult::Yes { .. }),
+        "{query}\n{result:?}"
+    );
+}
+
+/// A tilde in the list concerns this copy. Outside, it rules out every such copy.
+#[test]
+fn signed_image_placements() {
+    let engine = load_engine();
+    let a = "embeds(open dense proper ~closed ~nowhere-dense locally-closed compact-closure, one-point-space, sierpinski-space)";
+    let b = "contains(closed nowhere-dense proper ~open ~dense locally-closed compact-closure, sierpinski-space, one-point-space)";
+    let proofs = [
+        yes_proof(a),
+        yes_proof(b),
+        yes_proof(&format!("{a} & {b}")),
+        no_proof("~embeds(open, one-point-space, sierpinski-space)"),
+        no_proof("embeds(open nowhere-dense, one-point-space, sierpinski-space)"),
+        no_proof("contains(closed dense, sierpinski-space, one-point-space)"),
+        yes_proof("exists(x, y, embeds(dense ~closed, x, y))"),
+        yes_proof("exists(x, y, contains(nowhere-dense ~open, x, y))"),
+        yes_proof(
+            "exists(x, y, embeds(closed nowhere-dense ~open ~dense proper compact-closure, x, y))",
+        ),
+        yes_proof("embeds(rationals, real-line)"),
+        yes_proof("embeds(locally-closed compact-closure, unit-interval, real-line)"),
+    ];
+    for field in [
+        "Topology.IsOpenEmbedding f",
+        "DenseRange f",
+        "¬ Function.Surjective f",
+        "¬ IsClosed (Set.range f)",
+        "¬ IsNowhereDense (Set.range f)",
+        "IsLocallyClosed (Set.range f)",
+        "IsCompact (closure (Set.range f))",
+    ] {
+        assert!(
+            proofs[0].1.contains(field),
+            "{field} absent from {}",
+            proofs[0].1
+        );
+    }
+    assert_eq!(engine.parse(a).unwrap(), engine.parse(
+        "one-point-space embeds proper open dense ~closed locally-closed ~nowhere-dense compact-closure in sierpinski-space"
+    ).unwrap());
+    assert_eq!(engine.parse(b).unwrap(), engine.parse(
+        "sierpinski-space contains compact-closure locally-closed closed nowhere-dense ~dense ~open proper one-point-space"
+    ).unwrap());
+    assert!(engine
+        .parse("embeds(~clopen, one-point-space, sierpinski-space)")
+        .is_err());
+    for query in [
+        "embeds(clopen, one-point-space, sierpinski-space)",
+        "forall(x, y, (embeds(~open, x, y) & embeds(~closed, x, y)) -> embeds(~open ~closed, x, y))",
+    ] {
+        assert_not_proved(query);
+    }
+    verify_batch(&proofs);
+}
+
+#[test]
+fn weak_lindelof_product_witness_uses_projection() {
+    // Without the projection shortcut a long derivation via cardinality, weight
+    // and paracompactness exhausts Lean's heartbeat budget on this witness.
+    let query = "~weakly-lindelof(product(hawaiian-earring,discrete-reals))";
+    let proof = positive_proof(load_engine(), query);
+    assert!(
+        proof.cited_theorems.iter().any(|t| t == "weakly-lindelof-product-factors"),
+        "{}",
+        proof.english
+    );
+    verify_lean(&proof.lean, query);
+}
+
+#[test]
+fn signed_image_endpoint_hypotheses() {
+    let proofs = [
+        ("embeds(y,x) & discrete(x)", "clopen"),
+        ("embeds(y,x) & t1(x) & finite(y)", "closed"),
+        ("embeds(y,x) & countable-sets-closed(x) & countable(y)", "closed"),
+        ("embeds(y,x) & compact(y) & kc-space(x)", "closed"),
+        ("embeds(y,x) & countably-compact(y) & strongly-kc(x)", "closed"),
+        ("embeds(y,x) & compact(y) & t2(y) & weak-hausdorff(x)", "closed"),
+        ("embeds(y,x) & compact(y) & r1(x)", "compact-closure"),
+        ("embeds(y,x) & discrete(y) & t-d(x)", "locally-closed"),
+        ("embeds(y,x) & discrete(y) & t1(x)", "locally-closed"),
+        ("embeds(y,x) & weakly-locally-compact(y) & kc-space(x)", "locally-closed"),
+        ("embeds(proper,y,x) & discrete(y) & connected(x) & t1(x)", "nowhere-dense"),
+        ("embeds(clopen,y,x) & ~empty-space-property(y) & connected(x)", "~proper"),
+        ("embeds(y,x) & ~empty-space-property(y) & indiscrete(x)", "dense"),
+        ("embeds(~nowhere-dense,y,x) & hyperconnected(x)", "dense"),
+        ("embeds(open,y,x) & partition-topology(x)", "closed"),
+        ("embeds(closed,y,x) & partition-topology(x)", "open"),
+        ("embeds(~open,y,x) & door(x)", "closed"),
+        ("embeds(~closed,y,x) & door(x)", "open"),
+        ("embeds(y,x) & door(x)", "locally-closed"),
+        ("embeds(y,x) & ~empty-space-property(y) & subsingleton(x)", "~proper"),
+        ("embeds(proper closed,y,x) & discrete(y) & connected(x)", "nowhere-dense"),
+        ("embeds(locally-closed ~open,y,x) & subsingleton(y)", "nowhere-dense"),
+        ("embeds(locally-closed ~nowhere-dense,y,x) & subsingleton(y)", "open"),
+    ]
+    .map(|(given, goal)| yes_proof(&format!("forall(x,y, ({given}) -> embeds({goal},y,x))")));
+    verify_batch(&proofs);
+}
+
+#[test]
+fn signed_image_classical_subspaces() {
+    let proofs = [
+        "embeds(dense proper ~open ~closed ~locally-closed ~compact-closure, rationals, real-line)",
+        "embeds(closed proper ~open ~dense, unit-interval, real-line)",
+        "embeds(open dense proper ~closed, discrete-naturals, stone-cech-naturals)",
+        "exists(x, y, contains(~locally-closed ~compact-closure, x, y))",
+    ]
+    .map(yes_proof);
+    verify_batch(&proofs);
+}
+
+#[test]
+fn signed_image_mixed_composition() {
+    let engine = load_engine();
+    let mut proofs = Vec::new();
+    for (query, citation) in [
+        (
+            "embeds(open dense proper ~closed, one-point-space, open-extension(sierpinski-space))",
+            "sierpinski-open-point",
+        ),
+        (
+            "embeds(nowhere-dense proper ~locally-closed, rationals, closed-extension(real-line))",
+            "rationals-dense-in-reals",
+        ),
+        (
+            "forall(x, embeds(x, rationals) -> embeds(proper, x, real-line))",
+            "rationals-dense-in-reals",
+        ),
+    ] {
+        let proof = positive_proof(engine, query);
+        assert!(
+            proof.cited_theorems.iter().any(|id| id == citation),
+            "{query}"
+        );
+        proofs.push((query.to_string(), proof.lean));
+    }
+    verify_batch(&proofs);
+}
+
+#[test]
+fn signed_image_identity_and_empty() {
+    let proofs = [
+        yes_proof("forall(x, embeds(clopen dense locally-closed ~proper, x, x))"),
+        yes_proof("forall(x, compact(x) -> embeds(compact-closure, x, x))"),
+        yes_proof("forall(x, ~compact(x) -> embeds(~compact-closure, x, x))"),
+        yes_proof("forall(x, embeds(clopen nowhere-dense compact-closure locally-closed, empty-space, x))"),
+        yes_proof("forall(x, y, empty-space-property(x) -> embeds(clopen nowhere-dense compact-closure, x, y))"),
+        yes_proof("embeds(nowhere-dense ~proper dense compact-closure, empty-space, empty-space)"),
+        yes_proof("embeds(nowhere-dense proper ~dense, empty-space, one-point-space)"),
+        no_proof("embeds(proper, empty-space, empty-space)"),
+        no_proof("embeds(~compact-closure, one-point-space, one-point-space)"),
+    ];
+    verify_batch(&proofs);
+    for q in [
+        "proper",
+        "nowhere-dense",
+        "compact-closure",
+        "~open",
+        "~closed",
+        "~dense",
+    ] {
+        let query = format!("forall(x, embeds({q}, x, x))");
+        assert_not_proved(&query);
+    }
+}
+
+#[test]
+fn signed_image_operators() {
+    let proofs = [
+        "forall(x, embeds(closed proper nowhere-dense ~dense, x, closed-extension(x)))",
+        "forall(x, contains(open proper, open-extension(x), x))",
+        "forall(x, ~empty-space-property(x) -> embeds(open dense proper ~closed, x, open-extension(x)))",
+        "forall(x, embeds(open proper, x, one-point-compactification(x)))",
+        "forall(x, embeds(open proper compact-closure, x, one-point-compactification(x)))",
+        "forall(x, ~compact(x) -> embeds(dense open proper ~closed, x, one-point-compactification(x)))",
+        "forall(x, compact(x) -> embeds(clopen proper ~dense, x, one-point-compactification(x)))",
+        "forall(x, embeds(closed proper, x, uniform-cone(x)))",
+        "forall(x, y, ~empty-space-property(y) -> embeds(clopen proper, x, sum(x, y)))",
+        "forall(x, y, ~empty-space-property(y) -> embeds(clopen proper, x, sum(y, x)))",
+        "forall(x, embeds(nowhere-dense proper locally-closed, x, open-extension(closed-extension(x))))",
+    ].map(yes_proof);
+    verify_batch(&proofs);
+    for query in [
+        "forall(x, embeds(dense, x, open-extension(x)))",
+        "forall(x, embeds(dense, x, one-point-compactification(x)))",
+        "forall(x, embeds(closed, x, one-point-compactification(x)))",
+        "forall(x, y, embeds(proper, x, sum(x, y)))",
+    ] {
+        assert_not_proved(query);
+    }
+}
+
+#[test]
+fn signed_image_consequences() {
+    let mut proofs = Vec::new();
+    for body in [
+        "embeds(closed, x, y) -> embeds(locally-closed, x, y)",
+        "embeds(open, x, y) -> embeds(locally-closed, x, y)",
+        "embeds(~proper, x, y) -> embeds(clopen dense, x, y)",
+        "embeds(~proper, x, y) -> homeo(x, y)",
+        "embeds(locally-closed dense, x, y) -> embeds(open, x, y)",
+        "embeds(dense ~open, x, y) -> embeds(~locally-closed, x, y)",
+        "embeds(~locally-closed, x, y) -> embeds(~open ~closed proper, x, y)",
+        "embeds(closed proper, x, y) -> embeds(~dense, x, y)",
+        "embeds(open nowhere-dense, x, y) -> embeds(closed compact-closure, x, y)",
+        "embeds(~closed nowhere-dense, x, y) -> embeds(~open, x, y)",
+        "embeds(open ~closed, x, y) -> embeds(~nowhere-dense, x, y)",
+        "embeds(~compact-closure nowhere-dense, x, y) -> embeds(~open ~dense proper, x, y)",
+        "embeds(open ~compact-closure, x, y) -> embeds(~nowhere-dense, x, y)",
+        "embeds(dense ~compact-closure, x, y) -> embeds(~nowhere-dense, x, y)",
+        "embeds(dense nowhere-dense, x, y) -> embeds(~proper, x, y)",
+        "embeds(dense proper, x, y) -> embeds(~nowhere-dense, x, y)",
+        "embeds(nowhere-dense proper, x, y) -> embeds(~dense, x, y)",
+        "(embeds(proper, x, y) & embeds(y, x)) -> embeds(proper, x, x)",
+        "(compact(y) & embeds(x, y)) -> embeds(compact-closure, x, y)",
+        "(compact(x) & embeds(closed, x, y)) -> embeds(compact-closure, x, y)",
+        "(~compact(x) & embeds(compact-closure, x, y)) -> embeds(~closed proper, x, y)",
+        "(compact(x) & embeds(~compact-closure, x, y)) -> embeds(~closed, x, y)",
+        "(~compact(y) & embeds(compact-closure, x, y)) -> embeds(~dense, x, y)",
+        "embeds(dense compact-closure, x, y) -> compact(y)",
+        "embeds(closed compact-closure, x, y) -> compact(x)",
+        "embeds(open nowhere-dense, x, y) -> empty-space-property(x)",
+        "embeds(dense nowhere-dense, x, y) -> empty-space-property(y)",
+        "embeds(~compact-closure, x, y) -> ~compact(y)",
+        "embeds(proper, x, y) -> ~empty-space-property(y)",
+        "(embeds(locally-closed dense, x, y) & separable(y)) -> separable(x)",
+    ] {
+        proofs.push(yes_proof(&format!("forall(x, y, {body})")));
+    }
+    for q in [
+        "closed dense proper",
+        "locally-closed dense ~open",
+        "closed ~locally-closed",
+        "nowhere-dense ~nowhere-dense",
+        "proper ~proper",
+        "compact-closure ~compact-closure",
+    ] {
+        proofs.push(no_proof(&format!("exists(x, y, embeds({q}, x, y))")));
+    }
+    verify_batch(&proofs);
+}
+
+#[test]
+fn signed_image_universality() {
+    let proofs = [
+        // The concrete closed inclusions in this KB must not displace
+        // constructions depending on an arbitrary parameter.
+        "forall(x, exists(y, embeds(clopen, x, y) & |y| > |x|))",
+        "forall(x, exists(y, contractible(y) & embeds(closed, x, y)))",
+        "forall(x, (embeddable-in-real-line(x) & compact(x)) -> embeds(closed compact-closure, x, real-line))",
+        "forall(x, (zero-dimensional(x) & t0(x) & second-countable(x)) -> embeds(compact-closure, x, cantor-set))",
+        "forall(x, (zero-dimensional(x) & t0(x) & second-countable(x) & ~compact(x)) -> embeds(compact-closure ~closed proper, x, cantor-set))",
+        "forall(x, (completely-regular(x) & t0(x) & second-countable(x) & compact(x)) -> embeds(closed locally-closed compact-closure, x, hilbert-cube))",
+    ].map(yes_proof);
+    verify_batch(&proofs);
+}
+
+#[test]
+fn signed_image_composition() {
+    let compose = |a: &str, b: &str, c: &str| {
+        format!("forall(x, y, z, (embeds({a}, x, y) & embeds({b}, y, z)) -> embeds({c}, x, z))")
+    };
+    let mut proofs = Vec::new();
+    for (a, b, c) in [
+        ("locally-closed", "locally-closed", "locally-closed"),
+        ("nowhere-dense", "dense", "nowhere-dense"),
+        ("dense", "nowhere-dense", "nowhere-dense"),
+        ("proper", "open", "proper"),
+        ("open", "proper", "proper"),
+        ("open", "compact-closure", "compact-closure"),
+        ("compact-closure", "closed", "compact-closure"),
+        ("~compact-closure", "closed", "~compact-closure"),
+        ("~nowhere-dense", "open", "~nowhere-dense"),
+        ("~nowhere-dense", "dense", "~nowhere-dense"),
+        ("dense", "~nowhere-dense", "~nowhere-dense"),
+        ("dense", "~compact-closure", "~compact-closure"),
+        ("~dense", "closed", "~dense"),
+        ("closed", "~dense", "~dense"),
+        ("~open", "closed", "~open"),
+        ("~closed", "open", "~closed"),
+        ("~locally-closed", "dense", "~locally-closed"),
+    ] {
+        proofs.push(yes_proof(&compose(a, b, c)));
+    }
+    for q in [
+        "~open",
+        "~closed",
+        "~dense",
+        "~locally-closed",
+        "~nowhere-dense",
+        "~compact-closure",
+        "proper",
+        "nowhere-dense",
+        "compact-closure",
+    ] {
+        proofs.push(yes_proof(&compose("~proper", q, q)));
+        proofs.push(yes_proof(&compose(q, "~proper", q)));
+    }
+    verify_batch(&proofs);
+    for query in [
+        compose("compact-closure", "open", "compact-closure"),
+        compose("~compact-closure", "open", "~compact-closure"),
+        compose("~nowhere-dense", "closed", "~nowhere-dense"),
+    ] {
+        assert_not_proved(&query);
+    }
 }
 
 #[test]
@@ -1589,9 +1922,147 @@ fn homeomorphisms_from_closed_dense_embeddings_are_derived() {
     verify_batch(&proofs);
 }
 
+/// Search uses the consequences for both orders of a binary operator. The
+/// original proof only supplies the stated order, with its own conditions.
+#[test]
+fn exchanged_transfers_replay_the_stated_law() {
+    let mut kb = load_engine().index.kb.clone();
+    kb.implications.clear();
+    kb.cardinal_bridges.clear();
+    let laws = [
+        // The proof of this transfer lives under Slices/Dispersion.
+        (
+            "product-arc-connected",
+            "arc-connected(x) & arc-connected(y)",
+            "arc-connected(product(x,y))",
+        ),
+        (
+            "sum-uncountable-connected-rigid",
+            "connected(y) & rigid(y) & rigid(x) & countable(x) & ~countable(y)",
+            "rigid(sum(x,y))",
+        ),
+        // This canonical law cites a declaration in a solution module.
+        (
+            "product-not-cdh-totally-disconnected-connected",
+            "~countable(y) & totally-disconnected(y) & separable(y) & connected(x) & separable(x) & nondegenerate(x)",
+            "~countable-dense-homogeneous(product(x,y))",
+        ),
+        (
+            "product-baire-transfers",
+            "~empty-space-property(x) & ~empty-space-property(y) & baire(y) & locally-compact(x) & well-filtered(x)",
+            "baire(product(x,y))",
+        ),
+        (
+            "p-space-lindelof-product",
+            "lindelof(x) & lindelof(y) & p-space(y)",
+            "lindelof(product(x,y))",
+        ),
+        (
+            "product-connected-fibre-action",
+            "~empty-space-property(x) & ~empty-space-property(y) & connected(x) & totally-disconnected(y) & homogeneous(product(x,y))",
+            "homogeneous(y)",
+        ),
+        (
+            "sum-connected-homogeneous-compact-not-linearly-orderable",
+            "~empty-space-property(x) & connected(y) & homogeneous(y) & compact(x) & linearly-orderable(sum(x,y))",
+            "compact(y)",
+        ),
+        (
+            "sum-ctd-hfpp-left",
+            "~empty-space-property(x) & ~subsingleton(y) & connected(y) & totally-disconnected(x) & homeomorphism-fixed-point-property(y)",
+            "homeomorphism-fixed-point-property(sum(x,y))",
+        ),
+        (
+            "wedge-locally-compact-summand",
+            "has-closed-point(x) & has-closed-point(y) & locally-compact(y) & nondegenerate(y)",
+            "~nowhere-locally-compact(wedge(x,y))",
+        ),
+    ];
+    kb.transfers
+        .retain(|t| laws.iter().any(|(id, _, _)| t.id == *id));
+    let engine = QueryEngine::from_kb(kb);
+    let mut proofs = Vec::new();
+    for (id, premise, goal) in laws {
+        let query = format!("forall(x,y, ({premise}) -> {goal})");
+        let proof = positive_proof(&engine, &query);
+        assert!(proof.cited_theorems.iter().any(|t| t == id), "{query}");
+        assert!(proof.lean.contains("_tr_swap"), "{query}");
+        proofs.push((query, proof.lean));
+    }
+    verify_batch(&proofs);
+}
+
+/// Every embedding transfer applies to its stated range and endpoint hypotheses.
+#[test]
+fn every_subspace_transfer_compiles() {
+    // Isolate each rule. For example, the locally closed transfer for coherence
+    // can otherwise conceal a broken proof for a closed embedding.
+    let mut kb = load_engine().index.kb.clone();
+    kb.implications.clear();
+    kb.cardinal_bridges.clear();
+    let rules = std::mem::take(&mut kb.relational_transfers);
+    let mut engine = QueryEngine::from_kb(kb);
+    let mut proofs = Vec::new();
+    for rule in rules.iter().filter(|r| r.relation == "embeds") {
+        engine.index.kb.relational_transfers = vec![rule.clone()];
+        let quals = rule.embed_quals.label();
+        let quals = if quals.is_empty() {
+            quals
+        } else {
+            quals + ", "
+        };
+        let (premise, conclusion) = rule.endpoints("x", "y");
+        let mut hypotheses = vec![
+            format!("embeds({quals}x, y)"),
+            format_lit(&rule.premise_prop, true, premise),
+        ];
+        for (role, prop, positive) in &rule.guards {
+            let space = match role.as_str() {
+                "source" => "x",
+                "target" => "y",
+                _ => panic!("Unknown guard role for {}: {role}", rule.id),
+            };
+            hypotheses.push(format_lit(prop, *positive, space));
+        }
+        let given = hypotheses.join(" & ");
+        let goal = format_lit(&rule.conclusion_prop, true, conclusion);
+        let query = format!("forall(x, y, ({given}) -> {goal})");
+        let proof = positive_proof(&engine, &query);
+        assert!(proof.lean.contains(&rule.lean_term), "{query}");
+        proofs.push((query, proof.lean));
+    }
+    assert!(!proofs.is_empty());
+    verify_batch(&proofs);
+}
+
+/// Each named placement supplies a single witness satisfying all its qualifications.
+#[test]
+fn every_concrete_embedding_compiles() {
+    let engine = load_engine();
+    let mut proofs = Vec::new();
+    for rel in &engine.index.kb.concrete_relations {
+        if rel.relation != "embeds" || !rel.axioms.is_empty() {
+            continue;
+        }
+        let quals = rel.embed_quals.label();
+        let quals = if quals.is_empty() {
+            quals
+        } else {
+            quals + ", "
+        };
+        let query = format!("embeds({quals}{}, {})", rel.source, rel.target);
+        let proof = positive_proof(engine, &query);
+        assert!(proof.cited_theorems.contains(&rel.id), "{query}");
+        proofs.push((query, proof.lean));
+    }
+    assert!(!proofs.is_empty());
+    verify_batch(&proofs);
+}
+
 /// Every map between a construction and its argument that the engine assumes is proved in Lean.
 #[test]
 fn every_operator_relation_compiles() {
+    use tbe_query_core::kb::OperatorEmbedGuard;
     let kb = &load_engine().index.kb;
     let mut proofs = Vec::new();
     for rel in &kb.operator_relations {
@@ -1607,6 +2078,14 @@ fn every_operator_relation_compiles() {
             format!("embeds({quals}{arg}, {space})")
         } else {
             format!("surjects({}, {space}, {arg})", rel.map_quals.label())
+        };
+        let body = match rel.embed_guard {
+            None => body,
+            Some(OperatorEmbedGuard::Nonempty(i)) => {
+                format!("~empty-space-property({}) -> {body}", ["x", "y"][i])
+            }
+            Some(OperatorEmbedGuard::Compact(i)) => format!("compact({}) -> {body}", ["x", "y"][i]),
+            Some(OperatorEmbedGuard::Noncompact(i)) => format!("~compact({}) -> {body}", ["x", "y"][i]),
         };
         proofs.push(yes_proof(&format!("forall(x, forall(y, {body}))")));
     }

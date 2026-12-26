@@ -1,0 +1,36 @@
+problem_id: TBE-OP-3287
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MoscowCompletion.op3287_of_noUniverse
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.LeastUniverse.noUniverseConsistentWithZFC
+    notes: >-
+      If there is no Grothendieck universe, then there is no measurable cardinal, and then the
+      G_δ-closure of a Moscow group in its Raikov completion is its Dieudonné completion. For
+      groups of Ulam non-measurable cellularity this is a theorem of Arhangel'skii and
+      Tkachenko. The question is Open Problem 6.5.1 in their book Topological Groups and Related
+      Structures.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MeasurableGroup.op3287_not_of_supercompact
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.SupercompactMeasurable.supercompactConsistent
+    notes: >-
+      A supercompact cardinal gives a normal ultrafilter on a well-ordered set I. In the Boolean
+      group G with basis I the sets of vectors supported in members of the ultrafilter are a
+      base at zero; G is an extremally disconnected P-space. For a basis vector v, the least
+      element of the support of x + v is a locally constant function on the dense subgroup of
+      vectors x with even support. It does not extend to v, although v is in the G_δ-closure of
+      the subgroup in the Raikov completion. The ultrafilter group is due to Sipacheva
+      (arXiv:2104.11822). The consistency is relative to that of a supercompact cardinal.
+    points: 30

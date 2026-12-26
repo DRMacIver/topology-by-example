@@ -1,0 +1,36 @@
+problem_id: TBE-OP-11242
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ClosedSeparablePFA.op11242
+    forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+    notes: >-
+      The Proper Forcing Axiom implies a positive answer, so a positive answer is consistent
+      relative to a supercompact cardinal. The axiom is used only through Todorčević's theorem
+      that regular spaces of countable spread are hereditarily Lindelöf. If C_p(X) is
+      hereditarily Lindelöf, then it has countable spread, and under the axiom all finite
+      powers of X, and then all finite powers of C_p(X), are hereditarily Lindelöf.
+    points: 60
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CpSquareCH.op11242
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under the Continuum Hypothesis there is a Tychonoff space X such that C_p(X) is
+      hereditarily Lindelöf, hence of countable spread, while its square contains an
+      uncountable discrete subspace. The space is a union of ω₁ copies of the plane in a
+      product of planes. It is built from a colouring of the pairs of countable ordinals by
+      natural numbers for which every finite matrix of colours occurs between two members of
+      each unbounded family of finite tuples. The construction is the one used on ω₂ for
+      TBE-OP-0442, carried over to ω₁.
+    points: 60

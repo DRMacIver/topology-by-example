@@ -69,6 +69,20 @@
   pages: 429–441
   doi: 10.4153/S0008439520000545
 
+- id: banic-erceg-kennedy-mouron-nall-2025-cantor-fan
+  kind: reference
+  authors: [Iztok Banič, Goran Erceg, Judy Kennedy, Chris Mouron, Van Nall]
+  title: Transitive mappings on the Cantor fan
+  year: 2025
+  journal: Ergodic Theory and Dynamical Systems
+  volume: '45'
+  pages: '2601–2635'
+  doi: 10.1017/etds.2025.6
+  url: https://arxiv.org/abs/2304.03350v2
+  notes: >-
+    The preprint describes the Cantor fan both as a union of segments
+    and as a quotient collapsing one end of a Cantor cylinder.
+
 - id: banakh-vovk-wojcik-2009
   kind: reference
   authors: [Taras Banakh, Myroslava Vovk, Michał Ryszard Wójcik]
@@ -244,6 +258,16 @@
     #1118 and #2962); Willard's historical notes credit Cohen with the
     consistency of the negation of the continuum hypothesis.
 
+- id: nyikos-1997-tree-topologies
+  kind: reference
+  authors: [Peter J. Nyikos]
+  title: Various topologies on trees
+  year: 1997
+  publisher: World Scientific
+  pages: 167–198
+  url: https://arxiv.org/abs/math/0412554
+  notes: Proceedings of the Tennessee Topology Conference, edited by P. R. Misra and M. Rajagopalan.
+
 - id: nyikos-2007
   kind: reference
   authors:
@@ -306,6 +330,22 @@
     status of Nyikos's problem (still open) and for Theorem 1.2 (under PFA
     every normal first countable countably compact separable space is compact,
     as reported there).
+
+- id: njamcul-pavlovic-2023-ideal-expansion
+  kind: reference
+  authors: [Anika Njamcul, Aleksandar Pavlović]
+  title: On topology expansion using ideals
+  year: 2025
+  journal: Topology and its Applications
+  volume: '374'
+  pages: '109255'
+  doi: 10.1016/j.topol.2025.109255
+  url: https://arxiv.org/abs/2312.03197
+  notes: >-
+    Preprint arXiv:2312.03197v1 (2023). Its Section 2, page 2 describes the
+    standard closure operator and base of open differences for the topology
+    given by an ideal. The introduction traces this topology to
+    Vaidyanathaswamy (1944) and names the 1990 survey by Janković and Hamlett.
 
 - id: nyikos-soukup-velickovic-1995
   kind: reference
@@ -400,6 +440,32 @@
   url: https://www.logic.univie.ac.at/~dsyfriedman/papers/joint.radek.pdf
   notes: >-
     The authors' 4 February 2008 preprint was checked directly: Definition 3.1 specifies Easton functions; Theorem 3.8 realizes any such function over GCH while preserving cofinalities. The added preservation of measurable cardinals is not needed. The printed preprint pages are 11–12 and 15; published bibliographic details were checked against both authors' publication lists.
+
+- id: clontz-williams-2025-separation
+  kind: reference
+  authors: [Steven Clontz, Marshall Williams]
+  title: Separation axioms among US
+  year: 2025
+  journal: Topology and its Applications
+  volume: 375
+  pages: '109467'
+  doi: 10.1016/j.topol.2025.109467
+  url: https://arxiv.org/abs/2502.16764v1
+
+- id: hernandez-gutierrez-2013-double-arrow
+  kind: reference
+  authors: [Rodrigo Hernández-Gutiérrez]
+  title: Countable dense homogeneity and the double arrow space
+  year: 2013
+  journal: Topology and its Applications
+  volume: '160'
+  pages: '1123–1128'
+  doi: 10.1016/j.topol.2013.05.004
+  url: https://arxiv.org/abs/1809.06816v1
+  notes: >-
+    The introduction recalls the Alexandroff–Urysohn double arrow
+    and its projection. The paper studies countable dense homogeneity
+    of products of this space.
 
 - id: clontz-biconnected-t0
   kind: reference
@@ -517,7 +583,7 @@
   title: Algebraic Topology
   year: 2002
   publisher: Cambridge University Press
-  url: https://pi.math.cornell.edu/~hatcher/AT/ATch3.pdf#page=52
+  url: https://pi.math.cornell.edu/~hatcher/AT/ATpage.html
 - id: hart-2023-modified-cocountable
   kind: reference
   authors: [K. P. Hart]
@@ -570,6 +636,18 @@
   isbn: null
   url: https://arxiv.org/abs/math/9509211
   notes: Lemma 2.6 constructs the special Luzin set in integer sequence space. The generic construction is Theorem 2.12 in this preprint; the published numbering cited by pi-Base is Theorem 2.13.
+
+- id: van-douwen-wage-1979-small-subsets
+  kind: reference
+  authors: [Eric K. van Douwen, Michael L. Wage]
+  title: Small subsets of first countable spaces
+  year: 1979
+  publisher: Fundamenta Mathematicae 103(2), 103–110
+  url: https://doi.org/10.4064/fm-103-2-103-110
+  notes: >-
+    Examples 1.1, 1.2 and Lemma 3.2 relate property D and collectionwise
+    Hausdorffness in Moore spaces. Section 3.3 separates the sequences
+    by giving each label its own copy of the isolated points.
 
 - id: van-douwen-1975-box-products
   kind: reference
@@ -1501,6 +1579,18 @@
     Preprint arXiv:2511.19354. Resolves Problem 61 of Hart and van Mill
     (Problems on βN) in ZFC by embedding all finite (and countable) partial
     orders into the Rudin–Keisler order on βω. Used in TBE-OP-0276.
+
+- id: xu-xu-ji-qiu-2026-kernel-retracts
+  kind: reference
+  authors: [Xiaoquan Xu, Fengshuo Xu, Haitao Ji, Dong Qiu]
+  title: Kernel retracts of co-sober spaces
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2611.01531
+  notes: >-
+    Preprint arXiv:2611.01531v1. Theorem 3.1 and Proposition 3.3 recall
+    van Douwen’s sliced maximal almost-disjoint family and describe the
+    proper closed subsets of the resulting space.
 
 - id: xu-ji-2026-cosober-products
   kind: reference
@@ -2801,6 +2891,18 @@
   year: 2021
   url: https://arxiv.org/abs/2110.03538
   notes: Three open problems in convergence theory
+- id: xu-yang-2020-upper-vietoris
+  kind: reference
+  authors: [Xiaoquan Xu, Zhongqiang Yang]
+  title: Coincidence of the upper Vietoris topology and the Scott topology
+  year: 2020
+  publisher: arXiv
+  url: https://arxiv.org/abs/2003.06542
+  notes: >-
+    Preprint arXiv:2003.06542v1. Theorem 4.1 treats second countability
+    of the Smyth power space. Corollary 5.14 identifies the Scott and
+    upper Vietoris topologies for metrizable spaces.
+
 - id: xu-zhao-2020-well-filtered-sober-problems
   kind: reference
   authors:
@@ -2863,6 +2965,41 @@
     barriers and proves in ZFC that k-cascade (respectively Schreier-cascade)
     countable compactness of a Hausdorff topological group G implies countable
     compactness of G^k (respectively G^ω).
+- id: rodrigues-ronchim-szeptycki-2021-special-sets
+  kind: reference
+  authors: [Vinicius de Oliveira Rodrigues, Victor dos Santos Ronchim, Paul Szeptycki]
+  title: Special sets of reals and weak forms of normality on Isbell–Mrówka spaces
+  year: 2021
+  publisher: arXiv
+  url: https://arxiv.org/abs/2112.09830v1
+  notes: >-
+    Published in Comment. Math. Univ. Carolin. 64(1) (2023), 109–126.
+    Preprint arXiv:2112.09830v1. Sections 2–4 relate partitioners of
+    almost disjoint families to normality, pseudonormality and special
+    subsets of the Cantor space. Section 5 recalls the Δ-set criterion
+    for countable paracompactness of a branch space.
+- id: corral-rojas-rodrigues-ronchim-2026-weak-lambda
+  kind: reference
+  authors: [César Ismael Corral Rojas, Vinicius de Oliveira Rodrigues, Victor dos Santos Ronchim]
+  title: Weak λ-sets and almost-normal Isbell–Mrówka spaces
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2611.11025v1
+  notes: >-
+    Preprint arXiv:2611.11025v1. Corollary 6.6 gives the upper bound ℵ₁
+    for weak λ-sets after adding ℵ₂ Cohen reals over a model of CH.
+- id: hernandez-hernandez-hrusak-2005-q-sets
+  kind: reference
+  authors: [Fernando Hernández-Hernández, Michael Hrušák]
+  title: Q-sets and normality of Ψ-spaces
+  year: 2005
+  publisher: Topology Proceedings 29(1), 155–165
+  url: https://www.matmor.unam.mx/~michael/reprints_files/Q-sets_and_normality.pdf
+  notes: >-
+    Pages 163–164 reduce Nyikos's question on a pseudonormal Ψ-space of
+    cardinality 𝔡 to the existence of a λ-set of that size, and cite
+    Miller's Theorem 22 for the bound ℵ₁ in the Cohen model.
+
 - id: rodrigues-2026-almost-disjointness-q-spaces
   kind: reference
   authors:
@@ -2924,6 +3061,21 @@
     All spaces Hausdorff (p. 1091). Under V = L, locally compact normal
     spaces are collectionwise Hausdorff, and locally compact normal
     metacompact spaces are paracompact.
+- id: szewczak-tsaban-2017-general-menger
+  kind: reference
+  authors: [Piotr Szewczak, Boaz Tsaban]
+  title: Products of general Menger spaces
+  edition: arXiv preprint 1607.01687v2
+  year: 2017
+  publisher: arXiv
+  url: https://arxiv.org/abs/1607.01687v2
+  doi: 10.1016/j.topol.2019.01.005
+  notes: >-
+    Section 2 introduces the Michael topology on a family of infinite
+    subsets of the natural numbers together with all finite subsets.
+    Lemma 2.2 relates unbounded families to concentration in this
+    topology. Proposition 2.4 gives a closed discrete diagonal in a product.
+
 - id: szeptycki-1996-paranormal-l
   kind: reference
   authors: [Paul J. Szeptycki]
@@ -3079,6 +3231,21 @@
   publisher: Advances in Mathematics 335, 170–179
   doi: 10.1016/j.aim.2018.06.016
   url: https://arxiv.org/abs/1806.10385
+- id: karlova-mykhaylyuk-2016-cross
+  kind: reference
+  authors: [Olena Karlova, Volodymyr Mykhaylyuk]
+  title: Cross topology and Lebesgue triples
+  year: 2013
+  journal: Ukrainian Mathematical Journal
+  volume: 65
+  pages: 799–805
+  doi: 10.1007/s11253-013-0817-3
+  url: https://arxiv.org/abs/1601.05897
+  notes: >-
+    Locators refer to the preprint arXiv:1601.05897v1 (2016). Section 2 introduces the topology by
+    neighbourhoods along the two coordinate lines and treats closed discrete matchings and compact
+    sets. Corollary 3.2 concerns connectedness after finite deletions in the product topology.
+
 - id: caruvana-clontz-holshouser-2024-selection
   kind: reference
   authors: [Christopher Caruvana, Steven Clontz, Jared Holshouser]
@@ -3436,3 +3603,46 @@
   title: No tall analytic ideal is Ramsey
   url: https://github.com/Mira-Cult/math/tree/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/set-theory/tall-analytic-ideals/lean
   licence: MIT
+- id: nyikos-vaughan-1983
+  kind: reference
+  authors: [Peter J. Nyikos, Jerry E. Vaughan]
+  title: 'On first countable, countably compact spaces. I. (ω₁, ω₁*)-gaps'
+  edition: null
+  year: 1983
+  publisher: "Transactions of the American Mathematical Society 279, no. 2, pp. 463–469"
+  isbn: null
+  doi: 10.1090/S0002-9947-1983-0709563-4
+  notes: >-
+    Not held in references/ and not read directly. Cited through
+    arXiv:2404.09004v2 (Lemma 6.1) and arXiv:2007.12171 (proof of Theorem 5.2).
+- id: dow-2017-c-closed
+  kind: reference
+  authors: [Alan Dow]
+  title: Compact C-closed spaces need not be sequential
+  year: 2017
+  journal: Acta Mathematica Hungarica
+  volume: 153
+  pages: 1–15
+  doi: 10.1007/s10474-017-0739-x
+- id: tsaban-weiss-2005-products
+  kind: reference
+  authors: [Boaz Tsaban, Tomasz Weiss]
+  title: Products of special sets of real numbers
+  year: 2005
+  journal: Real Analysis Exchange
+  volume: 30
+  number: 2
+  pages: 819–836
+  doi: 10.14321/realanalexch.30.2.0819
+  url: https://arxiv.org/abs/math/0307226
+  notes: Checked Theorem 4.3 in arXiv version 4 and the publication data in Crossref.
+- id: aurichi-2010-d-spaces
+  kind: reference
+  authors: [Leandro F. Aurichi]
+  title: D-spaces, topological games, and selection principles
+  year: 2010
+  journal: Topology Proceedings
+  volume: 36
+  pages: 107–122
+  url: https://topology.nipissingu.ca/tp/reprints/v36/tp36009.pdf
+  notes: Checked the statement and proof of Proposition 5.5.

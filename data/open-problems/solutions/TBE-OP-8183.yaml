@@ -1,0 +1,30 @@
+problem_id: TBE-OP-8183
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.DyadicSequences.op8183_of_splitting
+    forcing_declaration: TopologyByExample.Forcing.cohenAleph2VanDouwenConsistentWithZFC
+    notes: >-
+      Suppose that the splitting number is ℵ₁ and the continuum is ℵ₂, which is consistent with
+      ZFC. Then the Cantor cube of weight ℵ₁ is a dyadic compactum that is not sequentially
+      compact, and its weight is too small for a copy of βℕ.
+    points: 10
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.DyadicSequences.op8183_not_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under the Continuum Hypothesis a nonmetrizable dyadic compactum contains the Cantor cube
+      of weight ℵ₁, by a theorem of Gerlits and Efimov, and hence a copy of βℕ. So a dyadic
+      compactum without a copy of βℕ is metrizable, and therefore sequentially compact.
+    points: 10

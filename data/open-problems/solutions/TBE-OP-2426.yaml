@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2426
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NormalForms.op2426
+notes: >-
+  Every non-discrete Hausdorff group has a function to the natural numbers with infinite
+  image on every non-empty open set (the number of factors of the normal form in a
+  non-discrete subgroup of the least size); two such functions give two disjoint dense sets
+  of the product.
+points: 60

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3861
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SequenceQuotient.op3861
+notes: >-
+  The points are the finite and infinite sequences of reals; sequences of length k form a
+  copy of R^k, infinite sequences a closed copy of R^omega, and a neighbourhood of an
+  infinite sequence contains all finite sequences extending some initial segment. The space
+  is Hausdorff, a quotient of a metric space with fibres of at most two points, and all
+  subspaces are separable; a Baire category argument excludes a quotient s-map from a
+  locally separable metric space. Question 4.7 in the survey of Lin and Zhang on
+  point-countable covers.
+points: 60

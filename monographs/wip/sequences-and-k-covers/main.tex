@@ -1,0 +1,85 @@
+\documentclass[10pt,oneside,openany]{memoir}
+\input{generated/meta}
+\input{../../preamble}
+% Expand the rows directly inside tabular, before the following booktabs rule.
+\makeatletter
+\let\inputrows\@@input
+\makeatother
+
+\newcommand{\smallhead}[1]{\textsf{\small\bfseries\color{linknavy}#1}}
+\newcommand{\law}[2]{\href{https://topologybyexample.com/theorems/#1.html}{#2}}
+\newcommand{\spacepage}[2]{\href{https://topologybyexample.com/spaces/#1.html}{#2}}
+
+\begin{document}
+\frontmatter
+\hypersetup{pageanchor=false}
+\begin{titlingpage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.6cm}
+{\large\sffamily\color{accentteal} Topology by Example \quad / \quad Work in Progress\par}
+\vspace{1.8cm}
+{\Huge\bfseries \MonographTitle\par}
+\vspace{.65cm}
+{\Large\itshape \MonographSubtitle\par}
+\vspace{2.3cm}
+
+\begin{tikzpicture}[x=1.32cm,y=1.18cm]
+\draw[linknavy,very thick] (0,0) -- (6,0);
+\foreach \h/\x/\y in {3/0/0.6,3/1/2.6,3/2/3.6,3/3/3.8,3/4/3.9,3/5/4,
+                        1.7/0/0.2,1.7/1/1.8,1.7/2/2.2,1.7/3/2.5,1.7/4/2.65,1.7/5/2.8} {
+  \draw[linknavy!45] (\x+0.5,\h) -- (\y,0);
+  \fill[amber] ({(\x+0.5+\y)/2},\h/2) circle (2.6pt);
+  \fill[linknavy] (\y,0) circle (2pt);
+}
+\foreach \h in {1.7,3} {
+  \draw[accentteal,very thick,dotted] (.5,\h) -- (5.5,\h);
+  \foreach \x in {.5,1.5,2.5,3.5,4.5,5.5} {
+    \fill[white] (\x,\h) circle (4pt);
+    \fill[accentteal] (\x,\h) circle (2.6pt);
+  }
+  \draw[accentteal,thick] (5.5,\h) circle (4.5pt);
+}
+\node[below,linknavy] at (0,0) {$0$};
+\node[below,linknavy] at (6,0) {$1$};
+\end{tikzpicture}
+
+\vspace{2cm}
+{\large Twenty properties of arbitrary topological spaces\par}
+\vspace{.3cm}
+{\sffamily\color{accentteal} \TotalProfiles\ combinations realised in ZFC\par}
+\vfill
+Version \MonographVersion\quad\textbullet\quad\MonographDate
+\end{center}
+\end{titlingpage}
+\hypersetup{pageanchor=true}
+
+\settocdepth{section}
+\tableofcontents*
+\vfill
+\begingroup\small
+\noindent This unnumbered draft was written by Codex (OpenAI's AI model)
+under the direction of David R.\ MacIver. The project uses Lean~4 to check
+the mathematical claims underlying the constructions and implications.
+The tables are computed separately from these claims. The prose and
+the code have not been reviewed line by line by a human.
+
+\medskip
+\noindent Copyright \copyright\ \MonographYear\ David R.\ MacIver.
+Prose licensed under CC BY 4.0. Code licensed under Apache 2.0.
+Material derived from $\pi$-Base is credited under CC BY 4.0.
+\par\endgroup
+
+\mainmatter
+\input{chapters/questions}
+\input{chapters/games}
+\input{chapters/functions}
+\input{chapters/cardinals}
+\appendix
+\input{chapters/atlas}
+\input{chapters/size}
+\input{chapters/signs}
+\backmatter
+\bibliographystyle{plain}
+\bibliography{generated/references,extra_refs}
+\end{document}

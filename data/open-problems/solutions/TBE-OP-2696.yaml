@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2696
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LinkedRows.op2696
+notes: >-
+  The failure already occurs for two factors. There are two zero-dimensional spaces, given
+  by filters on a set of rows, with C-compact subsets A and B such that A × B is bounded,
+  and a continuous function on the product space that has the values 1/(n+1) on a sequence
+  of points of A × B and the value 1 elsewhere on it. It has no continuous extension to the
+  product of the closures in the Čech-Stone compactifications. The question is Question 3.12
+  of Sanchis, Problems on bounded subsets.
+points: 60

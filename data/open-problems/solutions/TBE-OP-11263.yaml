@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11263
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.T1OrbitSpace.op11263
+notes: >-
+  There is a continuous map from the space to a second-countable Hausdorff space Y that is
+  injective on every orbit. So the compact space has a continuous injection into the product
+  of the orbit space and Y, a second-countable T₁ space. This gives it a G_δ diagonal, and
+  by Šneĭder's theorem it is metrizable. This is a form of Open Problem 10.3.2 of
+  Arhangel'skii and Tkachenko.
+points: 60
