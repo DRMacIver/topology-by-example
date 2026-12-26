@@ -41210,7 +41210,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Compact Hausdorff Study v0.3.0 minimal size-2 ZFC boundary #1",
       "axioms_or_forcing_note": "ZFC open; witnessed conditionally in Compact Hausdorff study under continuum-power-aleph-one+splitting-number-aleph-one, diamond, splitting-number-aleph-one+~ch+~continuum-power-aleph-one (covers 210 ZFC-open rows)",
-      "status_notes": "Six non-ccc constructions in Volume 2 (259, 260, 262, 264, 268 and 269) would be excluded in any model in which every nonsequentially compact compactum contains a copy of βℕ. This would also exclude the nine large Efimov examples and constructions 29–31.",
+      "status_notes": "Resolved in ZFC by TopologyByExample.OpenProblems.Resolved.Laminar.op1339. Petr Simon’s compactification (Divergent sequences in bicompacta, 1978) is not sequentially compact, and its remainder is sequentially compact, so it contains no copy of βℕ.",
       "rank": 1339,
       "id": "TBE-OP-1339",
       "bounty": 360,
@@ -41267,7 +41267,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Compact Hausdorff Study v0.3.0 minimal size-2 ZFC boundary #3",
       "axioms_or_forcing_note": "ZFC open; witnessed conditionally in Compact Hausdorff study under diamond (covers 157 ZFC-open rows)",
-      "status_notes": "A model in which every completely normal compactum is radial would exclude eleven further conditional witnesses in Volume 2. See the reduction in CompactRadiality and the discussion of the Dow–Tall model.",
+      "status_notes": "A model in which every completely normal compactum is radial would exclude eleven further conditional witnesses in Volume 2. See the reduction in CompactRadiality and the discussion of the Dow–Tall model. Such a model is now certified by TopologyByExample.OpenProblems.Resolved.T5RadialModel.op1341. The question holds under diamond and fails there.",
       "rank": 1341,
       "id": "TBE-OP-1341",
       "bounty": 360,
@@ -138089,7 +138089,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Compact Hausdorff Study v0.3.0 minimal unresolved size-3 triple #29",
       "axioms_or_forcing_note": "Unresolved in ZFC and in current Axiom Poset (covers 21 unresolved study candidates)",
-      "status_notes": "Completely unresolved at Compact Hausdorff v0.3.0 (covers 21 candidate profiles); may admit either a ZFC/conditional construction or a ZFC/axiom exclusion.",
+      "status_notes": "The question holds under CH and fails in a certified Souslin tree extension, by TopologyByExample.OpenProblems.Resolved.TreeIncidence.op4818. Larson and Tall obtained a stronger exclusion from a supercompact cardinal.",
       "rank": 4782,
       "id": "TBE-OP-4818"
     },
@@ -138576,7 +138576,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Compact Hausdorff Study v0.3.0 minimal unresolved size-3 triple #40",
       "axioms_or_forcing_note": "Witnessed under CH by the Nyikos–Bella compactum (covers 8 study candidates).",
-      "status_notes": "TBE-OP-4841–4843 are equivalent. On radial spaces countable tightness, sequentiality and the Fréchet–Urysohn property coincide. The equivalences and the CH example are verified in TopologyByExample.OpenProblems.Solutions.RadialQuestions. Literature check 2026-12-09: reported independent of ZFC by A. Dow, 'On compact separable radial spaces', Canad. Math. Bull. 40(4) (1997) 422-432, DOI 10.4153/CMB-1997-050-0. Prop. 1 (p. 423), Cor. 1 (p. 424), Thm 1 (pp. 424-425), Thm 3 (pp. 431-432); full text audited; not yet formalised here. The missing direction would exclude four separable radial examples of uncountable tightness in Volume 2. See Dow’s radial model discussed there. The MA(ℵ₁) separability theorem deals separately with nonseparable ccc examples.",
+      "status_notes": "TBE-OP-4841–4843 are equivalent. On radial spaces countable tightness, sequentiality and the Fréchet–Urysohn property coincide. The equivalences and the CH example are verified in TopologyByExample.OpenProblems.Solutions.RadialQuestions. Literature check 2026-12-09: reported independent of ZFC by A. Dow, 'On compact separable radial spaces', Canad. Math. Bull. 40(4) (1997) 422-432, DOI 10.4153/CMB-1997-050-0. Prop. 1 (p. 423), Cor. 1 (p. 424), Thm 1 (pp. 424-425), Thm 3 (pp. 431-432); full text audited. The exclusion is formalised in TopologyByExample.OpenProblems.Resolved.RadialTraces.op4841, with a certified variant of Dow’s model. The missing direction would exclude four separable radial examples of uncountable tightness in Volume 2. See Dow’s radial model discussed there. The MA(ℵ₁) separability theorem deals separately with nonseparable ccc examples.",
       "rank": 4800,
       "id": "TBE-OP-4841",
       "bounty": 360
@@ -140322,7 +140322,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Compact Hausdorff spaces minimal ZFC-unresolved size-3 combination (ccc, completely-normal, ~perfectly-normal)",
       "axioms_or_forcing_note": "",
-      "status_notes": "",
+      "status_notes": "The question holds under diamond and fails in a certified model, by TopologyByExample.OpenProblems.Resolved.CccIncidence.op4911. TBE-OP-4912 is equivalent.",
       "rank": 4864,
       "id": "TBE-OP-4911"
     },
@@ -140376,7 +140376,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Compact Hausdorff spaces minimal ZFC-unresolved size-3 combination (countable-tightness, completely-normal, ~hereditarily-paracompact)",
       "axioms_or_forcing_note": "",
-      "status_notes": "A model excluding such a space would give the missing direction for seventeen compacta in Volume 2. CompactModelReductions gives the topological deduction from the Dow–Tall hypothesis.",
+      "status_notes": "A model excluding such a space would give the missing direction for seventeen compacta in Volume 2. CompactModelReductions gives the topological deduction from the Dow–Tall hypothesis. The exclusion is now certified by TopologyByExample.OpenProblems.Resolved.TightModel.op4913, without large cardinals.",
       "rank": 4866,
       "id": "TBE-OP-4913",
       "bounty": 360
