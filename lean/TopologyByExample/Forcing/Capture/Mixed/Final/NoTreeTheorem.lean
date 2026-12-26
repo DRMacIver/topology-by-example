@@ -225,7 +225,7 @@ private theorem locate_tree_data {hP : PowerBase M} (sd : SourceData hP) {G : Se
         (L₁.old g₂ (sd.toSource.index hg hi_rκ) h₂s).P := by intro _ _ hi _ _ _ _ _ _; subst hi; rfl
     exact h (hh (sd.toSource.second hg) hκδ_N hκδ hH_κ_N hH_κ _ _ ▸ hr₀_ir)
   have hτ_Nstar : IsName (L₁.order hH_star).P τ_T :=
-    MeasuredModel.isName_of_subset (by
+    isName_of_subset (by
       have h := (old_cut_old hH_κ hi₀δ hi_star_δ (hsub_l i₀ i_r)
         (isOrdinal_aleph2In.subset_of_mem hi_star)).sub
       rw [L₁.old_eq hH_κ hi₀δ _, L₁.old_eq hH_κ hi_star_δ _] at h; exact h) hτ_N₀
@@ -264,7 +264,7 @@ private theorem locate_tree_data {hP : PowerBase M} (sd : SourceData hP) {G : Se
   obtain ⟨ρ_p₀, hρp_M, hρp_N, hρp_v⟩ :=
     (TransitiveModel.trans (L₁.hor hi₁δ).P_mem hp₀_i₁ : p₀ ∈ N₁.carrier)
   exact ⟨i_star, hi_star, i₁, hi₁κ, hsub_l i_star i_p, τ_T, r₀, p₀, η_T, η_r₀, ρ_T, ρ_r₀, ρ_p₀,
-    hτ_Wstar, hτ_Nstar, MeasuredModel.isName_of_subset hP_s_1 hτ_Nstar, hτVal, hr₀_star,
+    hτ_Wstar, hτ_Nstar, isName_of_subset hP_s_1 hτ_Nstar, hτVal, hr₀_star,
     hP_s_1 hr₀_star, hr₀_Jκ,
     hp₀_i₁, hp₀_Hκ, ⟨ρ_T, hρT_M, hρT_N, hρT_v⟩,
     (CaptureStages.lift (L₁.cut hi_star_δ hi₁δ (hsub_l i_star i_p)) hηT_ns
@@ -933,13 +933,13 @@ private theorem equiv_cut_fixes_tree {hP : PowerBase M} (sd : SourceData hP)
         rw [L₁.old_eq hH_κ hi₁δ _]; exact hσN
       rw [(CaptureStages.lift hc_i₁ hσN').2]
       exact ⟨σ, (L₁.cut hi₁δ hκδ (isOrdinal_aleph2In.subset_of_mem hi₁κ)).extension H_κ hσ,
-        MeasuredModel.isName_of_subset hc_i₁.sub hσN', rfl⟩) (h1_i₁_M.trans h1_Uk.symm) hT
+        isName_of_subset hc_i₁.sub hσN', rfl⟩) (h1_i₁_M.trans h1_Uk.symm) hT
   have hT_fix := b_j₁.fixes_binary_souslin_tree
     ((mem_genericSubmodel_iff (L₁.order hH_i₁) hJ_i₁_gen.one_mem).mpr
       ⟨τ_T, hτ_K_i₁, hτ_Ni₁, hT_val_i₁⟩) hT_i₁
   have hτ'_name_old : IsName (L₂.old hH_κ' hi₁δ' (isOrdinal_aleph2In.subset_of_mem hi₁κ)).P
       (b_i₁.map τ_T) := hP_old_eq ▸ hmOiP ▸ b_i₁'.name hOiP hτ_K_i₁ hτ_Ni₁
-  refine ⟨by rw [hηT_val']; exact MeasuredModel.isName_of_subset hc_i₁'.sub hτ'_name_old,
+  refine ⟨by rw [hηT_val']; exact isName_of_subset hc_i₁'.sub hτ'_name_old,
     by rw [hηT_val']; exact (CaptureStages.lift hc_i₁' hτ'_name_old).2.symm.trans
          (hJ_i₁_eq.symm ▸ ((hb_j₁_val τ_T hτ_K_i₁ hτ_Ni₁).symm.trans (hT_val_i₁.symm ▸ hT_fix))),
     by rw [hηr_val']; exact ((Set.ext_iff.mp hJ_i₁_eq (b_i₁.map r₀)).mp
@@ -1058,7 +1058,7 @@ theorem no_binary_souslin_tree_final {hP : PowerBase M} (sd : SourceData hP) {G 
     have hstar_a := hstar_sub_i₁.trans ((isOrdinal_aleph2In.mem haκ).subset_of_mem hi₁a)
     have hτ_Wa : τ_T ∈ (L₁.world hH_a).carrier := (L₁.cut hi_star_δ haδ hstar_a).extension _ (by
       rwa [(L₁.cut hi_star_δ haδ hstar_a).part_part])
-    have hτ_Na : IsName (L₁.order hH_a).P τ_T := MeasuredModel.isName_of_subset (by
+    have hτ_Na : IsName (L₁.order hH_a).P τ_T := isName_of_subset (by
       have h := (old_cut_old hH_κ hi_star_δ haδ hstar_a ha_sub).sub
       rw [L₁.old_eq hH_κ hi_star_δ _, L₁.old_eq hH_κ haδ _] at h; exact h) hτ_Nstar
     have hTUa : T ∈ U_a.carrier := ⟨τ_T, hτ_Wa, hτ_Na,
