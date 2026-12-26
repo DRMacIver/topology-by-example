@@ -1,12 +1,28 @@
 problem_id: TBE-OP-7835
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_7835"
-forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `todorcevic-strong-s-cone`)."
-points: 10
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_7835"
+    forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `todorcevic-strong-s-cone`)."
+    points: 10
+  - resolution: equivalent
+    equivalent_to: TBE-OP-7156
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallSSpaces.op7835_iff_op7156
+    points: 10
+    notes: >-
+      The Boolean cube image of a locally countable S-space with its non-Gδ origin adjoined
+      is Lindelöf and regular, hence paracompact and fully normal. It is hereditarily
+      separable and fails perfect normality. Conversely, a regular space failing perfect
+      normality has a non-Lindelöf subspace. The existence question remains open as
+      TBE-OP-7086.

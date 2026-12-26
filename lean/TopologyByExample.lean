@@ -4858,6 +4858,8 @@ public import TopologyByExample.Theorems.LocallyCompactCategory
 public import TopologyByExample.Theorems.LocallyCompactMA
 public import TopologyByExample.Theorems.LocallyCompactReductions
 public import TopologyByExample.Theorems.LocallyCompactTightness
+public import TopologyByExample.Theorems.LocallyCountableClopens
+public import TopologyByExample.Theorems.LocallyCountableCube
 public import TopologyByExample.Theorems.LocallyCountableLayers
 public import TopologyByExample.Theorems.LongCycles
 public import TopologyByExample.Theorems.LutzerGDeltaDiagonal

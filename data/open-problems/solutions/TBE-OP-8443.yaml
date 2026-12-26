@@ -1,13 +1,29 @@
 problem_id: TBE-OP-8443
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.RegularStrongS.op8443
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 5
-notes: >-
-  The completely regular example for TBE-OP-7982 is regular, giving positive consistency under CH. Consistency of nonexistence remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.RegularStrongS.op8443
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 5
+    notes: >-
+      The completely regular example for TBE-OP-7982 is regular, giving positive consistency under CH. Consistency of nonexistence remains open.
+  - resolution: equivalent
+    equivalent_to: TBE-OP-7156
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallSSpaces.op8443_iff_op7156
+    points: 5
+    notes: >-
+      A regular Lindelöf space is normal. Conversely, the Boolean cube image of a locally
+      countable S-space acquires a non-Gδ point on adjoining the origin. Cross it with a
+      convergent sequence and delete the corner over the origin. The resulting
+      zero-dimensional hereditarily separable space has two closed edges that cannot be
+      separated. The existence question remains open as TBE-OP-7086.
