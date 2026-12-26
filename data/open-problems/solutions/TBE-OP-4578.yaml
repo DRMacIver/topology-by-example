@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4578
+resolution: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 20
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Amplifier.op4578
+notes: >-
+  No in ZFC for the catalogue statement of Arhangel'skii's Problem 6.18
+  (Recent Progress in General Topology II, Ch. 1, p. 28), which assumes
+  PT of the individual factors. Take a countable power of the same
+  countably tight group H used for TBE-OP-3961. Three coordinates suffice
+  to evaluate the clopen indicator after translating the point supplied
+  by the last two coordinates by the sigma-product part of the first.
+  That part has compact closure in the Dieudonné completion, so an
+  extension would give uniform control of these translations by the tube
+  lemma, contradicting the witness. This leaves open the version with
+  an additional PT hypothesis on the whole product.
