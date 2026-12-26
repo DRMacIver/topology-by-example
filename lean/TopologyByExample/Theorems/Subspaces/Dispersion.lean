@@ -21,7 +21,7 @@ public section
 
 open Set Topology
 
-namespace TopologyByExample.SubspaceExperiment
+namespace TopologyByExample.Subspaces
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : Y → X}
 
@@ -110,4 +110,4 @@ theorem quasiSober_of_dispersion [HasDispersionPoint X] (hf : IsEmbedding f) :
         ((subset_closure_inter_of_isPreirreducible_of_isOpen hi.2 ho ⟨y, hy⟩).trans
           (closure_mono hsing))⟩
 
-end TopologyByExample.SubspaceExperiment
+end TopologyByExample.Subspaces

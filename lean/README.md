@@ -3627,13 +3627,22 @@ homeomorphisms preserve the traces of suitable complementary pieces up to
 permutation. `UnknotRigid.lean` uses their multiplicities to construct a
 dense connected rigid open subspace of the complement.
 
+## Subspaces and image conditions
+
+- `Theorems/SubspaceMaps.lean` proves image and composition rules for embeddings, including
+  compactness of the closure, and distinguishes the two singleton images in Sierpiński space.
+- `Theorems/Subspaces/` provides proofs used by embedding queries. `Compacta`, `CorsonKernel`,
+  `Symmetric` and `PiBases` cover covering properties, metrizability and π-character.
+  `Biconnected`, `Dispersion` and `LocalOrder` treat connectedness, domain theory and homotopy.
+  `Arens`, `DoubleArrow`, `Rectangles`, `Ultrafilters` and `Remainder` give explicit placements.
+- Build `TopologyByExample.Wip.SubspaceExperiment` separately for the additional examples and
+  elementary results in the [inclusion experiment](../notes/subspaces/README.md).
+
 ## Polish spaces: rigid attachments, rigid sums and wedges
 
 - `Operators/DenseAttachment.lean` attaches pairs of identical rooted spaces at a dense
   sequence. The transfer theorems cover fixed points, paths, local connectedness, cut points,
   countable dispersion, punctiformity, rigidity and dimension.
-- `Theorems/SubspaceMaps.lean` proves image and composition rules for embeddings, including
-  compactness of the closure, and distinguishes the two singleton images in Sierpiński space.
 - `Theorems/EmbeddingHeredity.lean`: properties inherited along embeddings with clopen range
   (compactness, local compactness, σ-compactness, local connectedness), along continuous
   injections (total path disconnectedness, being punctiform, a countable dispersion set) and along
