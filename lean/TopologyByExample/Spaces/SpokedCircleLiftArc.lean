@@ -39,7 +39,9 @@ private theorem last_zero {m : I → I} (hm : Continuous m) (h₀ : m 0 = 0)
   rintro rfl
   exact zero_ne_one ((show m a = 0 from ha).symm.trans hb)
 
-private theorem reach_tip {r : heights} {m : I → I} {f : I → ℝ}
+/-- A real lift along a path from a zero marker to the free tip has an excursion
+at the corresponding height. -/
+theorem reach_tip {r : heights} {m : I → I} {f : I → ℝ}
     (hm : Continuous m) (hf : Continuous f) (h₀ : m 0 = 0) {b : I} (hb : m b = 1)
     (hp : ∀ t, m t ≠ 0 → (f t : A) = angle r (m t)) :
     ∃ a u v, Excursion f r a b u v := by
