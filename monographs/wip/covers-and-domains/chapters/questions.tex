@@ -1,0 +1,90 @@
+\chapter{Twenty questions}\label{questions}
+
+Let $X$ be paracompact. Each open cover of $X$ has a locally finite
+open refinement. Can we arrange
+that each member of the refinement meets only finitely many others?
+For arbitrary paracompact spaces the answer can already be negative
+on a countable set. If the open sets are exactly the Scott-open sets
+of the specialisation preorder, the answer is always positive.
+
+This is one of the restrictions behind the following count. We work
+with arbitrary topological spaces. Compactness means the finite
+subcover property, with no separation requirement.
+
+\begin{theorem}\label{main}
+Exactly \TotalProfiles\ combinations of answers to the twenty questions
+in this chapter occur. Each occurs on a disjoint sum of at most eight
+spaces chosen from the lists in \cref{lists} or the one-point space. The \Impossible\ remaining
+combinations are excluded by the implications in \cref{rules}.
+\end{theorem}
+
+\section{Seven ways to refine a cover}
+
+Every refinement here is itself an open cover. Its order at a point
+is the number of members containing that point. A family is locally
+finite if each point has a neighbourhood meeting only finitely many
+members, and star-finite if each member meets only finitely many others.
+
+\begin{description}
+\item[$A$] \textbf{Countably metacompact.} Does every countable open
+cover have a point-finite refinement?
+\item[$B$] \textbf{Metacompact.} Does every open cover have a
+point-finite refinement?
+\item[$C$] \textbf{Paracompact.} Does every open cover have a
+locally finite refinement?
+\item[$D$] \textbf{Subparacompact.} Given an open cover, is there
+a sequence of refinements such that at each point at least one has
+order one there?
+\item[$E$] \textbf{Submetacompact.} In the preceding question,
+replace order one by finite order.
+\item[$F$] \textbf{Meta-Lindel\"of.} Does every open cover have
+a point-countable refinement?
+\item[$T$] \textbf{Strongly paracompact.} Does every open cover
+have a star-finite refinement?
+\end{description}
+
+\section{Order, compactness and density}
+
+Write $x\le y$ when $x\in\overline{\{y\}}$. Thus every open set
+containing $x$ also contains $y$. The intersection of all such open
+sets is the principal upper set $\uparrow x$. Upper sets are precisely
+the saturated sets, those equal to the intersection of their open
+neighbourhoods. A neighbourhood of a point need only contain an
+open set about the point.
+
+\begin{description}
+\item[$G$] \textbf{Compact open basis.} Do the compact open sets
+form a basis?
+\item[$H$] \textbf{Core-compact.} For $x\in U$ open, is there an
+open $V$ with $x\in V\subseteq U$ such that each open cover of $U$
+has a finite subfamily covering $V$?
+\item[$I$] \textbf{$C$-space.} Does every point have a neighbourhood
+basis of principal upper sets?
+\item[$J$] \textbf{$B$-space.} Can these principal upper sets be
+taken open?
+\item[$K$] \textbf{Sober.} Is every nonempty irreducible closed set
+the closure of a unique point? Irreducible means that the set cannot
+be written as the union of two proper closed subsets.
+\item[$L$] \textbf{Well-filtered.} If the intersection of a nonempty
+filtered family of compact saturated sets lies in an open set, must
+some member lie in it? Filtered means that any two members contain a
+common member.
+\item[$M$] \textbf{Coherent.} Is the intersection of any two compact
+saturated sets compact?
+\item[$N$] \textbf{Scott.} Are the open sets precisely the upper sets
+$U$ such that every nonempty directed set with a supremum in $U$ meets
+$U$? In a directed set any two elements have an upper bound in the set.
+\item[$O$] \textbf{Extremally disconnected.} Is the closure of every
+open set open?
+\item[$P$] \textbf{Baire.} Is every countable intersection of dense
+open sets dense?
+\item[$Q$] \textbf{Weakly Lindel\"of.} Does every open cover have a
+countable subfamily with dense union?
+\item[$R$] \textbf{Quasi-sober.} As for $K$, but without uniqueness.
+\item[$S$] \textbf{Alexandrov.} Are arbitrary intersections of open
+sets open?
+\end{description}
+
+These are the conventions of the catalogue~\cite{catalogue}. In
+particular the stage giving order one or finite order in $D$ and $E$
+may depend on the point.

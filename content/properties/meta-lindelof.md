@@ -1,6 +1,6 @@
 ---
 name: Meta-Lindelöf
-role: secondary
+role: main
 cross_ids:
   pi-base: P000083
 lean: TopologyByExample.MetaLindelofSpace X

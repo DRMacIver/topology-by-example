@@ -65,6 +65,14 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 
 ## Library architecture and major results
 
+### Cross topologies
+
+* `Spaces.CrossTopology` defines openness by coordinate sections.
+  `CrossSymmetric` studies symmetrization. `CofiniteCrossCompact` gives the
+  finite-line description of compact subsets, and `CofiniteCrosses` collects
+  three [crosses of cofinite spaces](../content/families/cofinite-crosses/index.md)
+  and their covering and convergence properties.
+
 ### Partition topologies
 
 * In `Theorems/`, `PartitionSingletons`, `PartitionLocal` and `PartitionActions`
@@ -75,6 +83,15 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   examples. `PartitionPatterns` prescribes their local properties and orbit
   counts, using the cardinal sequences of `PartitionLarge`. See the
   [full classification](../notes/partitions/README.md) for the replay.
+
+### Full binary trees
+
+* `Spaces.BinaryChevron` defines the chevron topology and a variant testing
+  individual bits. `BinaryChevronCompact` proves compactness and sequential
+  compactness for both. `BinaryChevronBranches` identifies the Cantor cube
+  on the top level in the second topology and embeds the ultrafilter space of
+  the natural numbers there. `BinaryChevronExamples` collects the six
+  [examples](../content/families/binary-chevron/index.md).
 
 ### Initial chains and countable tightness
 
@@ -93,6 +110,23 @@ preserves compactness, T₁ and the Gδ property.
   `Spaces.SupportScott` identifies the topology as the Scott topology of a dcpo
   and uses `Spaces.SupportScottProfiles` to vary compactness, second countability
   and the Baire property independently.
+
+### Sobriety of Scott spaces
+
+* `Theorems.CoherentLocalScottGrid` makes simultaneous choices from finite
+  sets of representatives. `CoherentLocalScottBounds` obtains these sets in
+  Scott spaces and proves that coherence gives infima of bounded decreasing
+  sequences. Under this order hypothesis, `CoherentLocalScottBaire` constructs
+  increasing sequences through open sets, and `CoherentLocalScottCompact`
+  turns core compactness into local compactness. `CoherentLocalScottFamilies`
+  and `CoherentLocalScottSobriety` construct a dense directed subset of each
+  irreducible closed set. `OpenProblems.Resolved.CoherentScottProfiles` applies
+  the results to TBE-OP-6118, 6119, 6166 and 6167.
+* `Theorems.IrreducibleBaire` tests sobriety of a first-countable $d$-space
+  on its irreducible closed subspaces. `Theorems.ScottClosedSubspace` shows
+  that closed subspaces inherit the Scott topology of a dcpo.
+  `OpenProblems.Resolved.FirstScottEquivalence` uses both results to show
+  that TBE-OP-6121 and TBE-OP-6120 are equivalent.
 
 ### Compact tests and homeomorphism actions
 
@@ -708,6 +742,11 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 countable pseudocharacter are countable. It follows that every path in the space is constant.
 `Theorems/PseudoradialCompact.lean` proves that every σ-compact pseudoradial space is
 compactly coherent.
+`Theorems/PseudoradialCompactTests.lean` gives a criterion for pseudoradiality of
+compactly generated spaces using compactness and sequential compactness of subspaces.
+`Theorems/StronglyKCSequential.lean` proves sequentiality for sequentially compact
+strongly KC spaces. Under CH, `Theorems/StronglyKCContinuum.lean` extends this
+conclusion to compactly coherent strongly KC spaces.
 
 The [ranked triples](../notes/triple-priorities/investigation.md) also use
 `Theorems/PseudoradialGDelta.lean`, `Theorems/CompactTestsR1.lean` and
@@ -2566,6 +2605,28 @@ functions agree at two points), `CantorPairs`, `FamilyLimits`, `FilterTree`, `Si
 
 `Theorems/StoneCechClosedCopies.lean` proves that every infinite closed subset of βℕ contains a closed copy of βℕ, using disjoint supports and an ultrafilter-map left inverse. It also records the absence of convergent injective sequences and a closed subspace that is not extremally disconnected.
 
+## Two-sided gaps
+
+`Spaces.TwoSidedGap` defines [two ordinal sides over a common countable
+set](../content/families/two-sided-gaps/index.md). `TwoSidedGapProperties`
+proves nonnormality and shows that countable compactness, pseudocompactness
+and capture coincide. `TwoSidedGapConstruction` partitions prescribed sets,
+in particular the complements of a tower, into the layers of a gap.
+`TwoSidedGapRemainder` characterises when the Stone–Čech remainder is a
+singleton. `TwoSidedGapExamples` proves the remaining local properties and
+the equivalences with 𝔱 = ℵ₁.
+
+## Column limits of two-sided gaps
+
+`Spaces.ColumnGap` adds [limits of columns](../content/families/column-gaps/index.md)
+to a two-sided gap. `ColumnGapStructure` proves countable extent and the
+failure of countable compactness and normality. `ColumnGapConstruction`
+partitions the regions below the first ω₁ terms of a scale.
+`ColumnGapCoverage` characterises pseudocompactness. `ColumnGapSeparation`
+shows that pseudonormality and countable paracompactness are both equivalent
+to a common cutoff. `ColumnGapExamples` relates these conditions to 𝔟 = ℵ₁,
+and `OpenProblems/Resolved/ColumnGapSolution` applies them to TBE-OP-1690.
+
 ## Misra’s separation examples
 
 `Spaces/MisraE0.lean` constructs the two-sheet Hausdorff semiregular P-space that is not Urysohn. `Spaces/MisraSubspace.lean` defines its closed deleted-sheet subspace, which is totally separated but not semiregular. `Spaces/MisraCardinality.lean` proves both carriers have cardinality aleph one. `Spaces/MisraCountableParacompactness.lean` proves their countable-paracompactness obstructions, and `Spaces/MisraProperties.lean` supplies scatteredness, metacompactness, isolated-point obstructions and the subspace’s failure of extremal disconnectedness.
@@ -2751,6 +2812,14 @@ the finite real-line and metric illustrations. `RealLineIllustrations.lean`
 collects their published statements. `OrderTopologyIllustrations.lean`
 supplies convex components, connected-order necessary conditions and
 punctured-order disconnection, reusing the existing order theory.
+
+### Intervals with ultrafilter endpoints
+
+* `Spaces.UltrafilterIntervals` augments the real line by two copies of the
+  free ultrafilters at each point. `UltrafilterIntervalRegions` restricts
+  the construction to [open sets](../content/families/ultrafilter-intervals/index.md).
+  `UltrafilterIntervalExamples` compares intervals and disconnected sets,
+  keeping a basis of compact open sets and unique sequential limits.
 
 ### Hausdorff paths and arcs
 
@@ -3056,6 +3125,13 @@ limits and the full property profile. `Spaces/VaughanLocalCountability.lean`
 enriches the existing Vaughan construction with countability of bounded-rank
 parts and compact countable open neighbourhoods.
 
+
+### Subspaces of van Douwen’s space
+
+* `Spaces.VanDouwenSubspaces` proves the KC square property of every
+  [proper subspace](../content/families/van-douwen-subspaces/index.md).
+  `VanDouwenDensity` and `VanDouwenAlpha` study density and convergence,
+  including the complement of a singleton.
 
 ### Todorčević's strong S-space
 
@@ -4068,3 +4144,48 @@ General results extracted from solutions of open problems:
 - `Theorems/OpenExtensionFan` transports both fan tightness conditions across
   an open extension.
 - `Theorems/SumPiWeight` characterizes countable π-weight of a topological sum.
+
+### Covers and domains
+
+- `Theorems/WellFilteredScott` proves that a well-filtered C-space has
+  the Scott topology, without a separation hypothesis.
+- `Theorems/GenericComponentBaire` and `Theorems/BaireComponents` use
+  open connected components in extremally disconnected spaces to obtain
+  the Baire property and to strengthen covering properties.
+- `Theorems/CSpaceRefinements` studies metacompactness in C-spaces.
+  `Theorems/ScottRefinements` uses the closed points of the Kolmogorov
+  quotient to obtain star-finite refinements in locally relatively compact Scott spaces.
+- `Spaces/CrossedColumns` gives a coherent well-filtered Scott space
+  which is hyperconnected and fails the Baire property.
+- `Spaces/StoneCechPairs` puts a new point below each principal
+  ultrafilter to separate metacompactness from countable paracompactness.
+- `Spaces/ScottIncidenceBasic`, `ScottIncidenceOrder` and
+  `ScottIncidenceCovers` build Scott spaces from chains and a family
+  of open sets in a space of tests. `ScottIncidence` uses finite binary
+  words to separate submetacompactness from the meta-Lindelöf property.
+- `Spaces/ScottCliqueOrder`, `ScottCliqueTests` and `ScottCliqueIncidence`
+  refine the word tests by countable cliques to separate the meta-Lindelöf
+  property from metacompactness.
+- `Spaces/CrossedColumnsTrace` controls compact intersections away from
+  distinguished roots. `CrossedExtension` and `CrossedExtensionOrder`
+  attach these columns to a closed subspace and prove that the construction
+  preserves well-filteredness and the Scott topology for well-filtered Scott spaces.
+- `Spaces/RowIncidenceBasic`, `RowIncidenceOrder`, `RowIncidenceCovers`
+  and `RowIncidenceBounded` give row versions of the incidence construction.
+  `RowIncidenceColours` and `RowIncidenceFinite` analyse their covering
+  properties using the families in `RowColourSequences`, `RowColourFamilies`
+  and `RowColourSpaces`.
+- `Spaces/UltrafilterColumns`, `TestLayerColumnsBasic` and `TestLayerColumns`
+  construct examples with a compact open basis from rows, columns
+  and layers of ultrafilters.
+- `Theorems/ScottParacompact` and `ScottCountable` obtain compact
+  neighbourhoods in Scott spaces from covering hypotheses. The second
+  argument uses countable sets of closed points in the Kolmogorov quotient.
+- `Spaces/UltrafilterFenceFan` separates paracompactness from strong
+  paracompactness in a countable scattered space with closed compact sets.
+- `Spaces/CrossedExtensionCoherent` uses compact open neighbourhoods
+  to control common roots. `CrossedExtensionCovers` lifts refinements
+  using finitely many ancestors. `Operators/CrossedExtension` applies
+  the closed-heredity results of `Theorems/ClosedRefinements`.
+- `Spaces/CrossedIncidences` shows that crossed extensions of the
+  incidence spaces remain submetacompact.

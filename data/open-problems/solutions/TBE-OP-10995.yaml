@@ -1,0 +1,35 @@
+problem_id: TBE-OP-10995
+resolution: proved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.vanDouwen10995
+points: 10
+notes: >-
+  Yes. Remove one point from van Douwen's countable anti-Hausdorff Fréchet space.
+
+  Van Douwen's space X has the natural numbers as its points. It is built from an infinite
+  maximal almost disjoint family of infinite sets of natural numbers, each labelled by a
+  number. For each member A with label n and each subset B of A, the set B ∪ {n} is closed,
+  and these sets generate the closed sets. The labels are chosen so that any set meeting
+  infinitely many members in infinite sets does so for members of every label. X is compact,
+  T₁ and Fréchet–Urysohn, its compact subsets are closed, and any two nonempty open sets
+  meet.
+
+  Let S be X without one point. S is Fréchet–Urysohn because every subspace of X is. S is
+  open and dense in X, so any two nonempty open subsets of S meet and S is irreducible. S is
+  infinite and T₁, so no point is dense in it, and S is not sober.
+
+  A space has KC square exactly when each of its compact subsets is closed and Hausdorff. A
+  compact subset K of S is closed in X and is not all of X. So K lies in a finite union of
+  sets A ∪ {n}, with A in the family and n its label. The diagonal of each such set is
+  closed in X × X, because any point other than n can be split off from it. Hence the
+  diagonal of K is closed in K × K, and K is Hausdorff.
+
+  X itself does not have KC square, since a compact space with KC square is Hausdorff.
+
+  The space X is due to van Douwen (Topology and its Applications 51, 1993). The covering of
+  proper closed sets by finitely many pieces is recorded by Xu, Xu, Ji and Qiu
+  (arXiv:2611.01531, Proposition 3.3).
