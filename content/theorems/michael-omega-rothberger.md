@@ -25,13 +25,13 @@ Then $S=\mathbb Q\cup\{x_\alpha:\alpha<\omega_1\}$, as a subspace of the
 
 ## Proof
 
-Given a sequence of ω-covers of $S$, fix a finite set $F\subseteq S$
-and an integer $m\ge 0$. We show by induction on $m$ that one can select
-a member from each cover so that, for every increasing $m$-tuple of
+We prove the following by induction on $m\ge 0$. For every finite set
+$F\subseteq S$ and every sequence of ω-covers of $S$, one can select a
+member from each cover so that, for every increasing $m$-tuple of
 indices, some selection contains $F$ and all the corresponding terms
-of the sequence. For $m=0$, just choose sets containing $F$.
+of the sequence. For $m=0$, choose sets containing $F$.
 
-For $m>0$ partition the covers into countably many infinite blocks.
+For $m>0$, fix $F$ and partition the covers into countably many infinite blocks.
 In the first block enumerate all rational $m$-tuples, one per cover.
 From each cover select a set $U$ containing $F$ and the coordinates
 of its tuple. Write $V_U$ for the union of all ordinary open intervals
@@ -52,3 +52,7 @@ Apply the result just proved to each subsequence. Every finite subset
 of $S$ consists of finitely many rationals and terms from some finite
 increasing list of indices, so these selections form an ω-cover.
 $\blacksquare$
+
+The same hypothesis on a sequence in a second countable space gives
+[single selection from countable Borel ω-covers](tail-generic-borel-omega.md)
+of its range.

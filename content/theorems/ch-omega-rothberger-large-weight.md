@@ -25,3 +25,6 @@ requiring each column over $D$ to converge to that point. The fan is
 [ω-Rothberger](level-fan-omega-rothberger.md) and has a
 [$G_\delta$ diagonal](level-fan-diagonal.md). Every base of the fan has
 [cardinality greater than $|D|$](level-fan-weight.md). $\blacksquare$
+
+The [tail fan](../spaces/tail-fan/index.md) is another example. It is a fan
+of the same form over a space of leaves and nodes.

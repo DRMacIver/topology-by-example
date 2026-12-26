@@ -19,10 +19,12 @@ uncountable [discrete](../properties/discrete.md) subspace.
 ## Proof
 
 Use the [construction of two sequences with prescribed sums](ch-borel-omega-sumset.md)
-in the additive group $\mathbb R$. The same recursion applies here.
-The reals form a second countable Baire group, the finite powers have
-countable bases, and for every prescribed sum $r$ the map $x\mapsto r-x$
-is a homeomorphism. Thus the countably many residual requirements on
+in the additive group $\mathbb R$. The recursion uses only the
+following facts, which hold for $\mathbb R$. The group is a second
+countable Baire space, so its finite powers have countable bases. Under
+the continuum hypothesis its points, and the closed nowhere dense subsets
+of each finite power, can be listed in order type $\omega_1$. For every
+prescribed sum $r$ the map $x\mapsto r-x$ is a homeomorphism. Thus the countably many residual requirements on
 the two terms at a stage can be met simultaneously by intersecting the
 requirements on the first term with the reflected requirements on the
 second. This yields two sequences indexed by $\omega_1$ whose ranges

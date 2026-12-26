@@ -2030,6 +2030,7 @@ public import TopologyByExample.Spaces.DoubledBaireMillerSet
 public import TopologyByExample.Spaces.DoubledBetaNat
 public import TopologyByExample.Spaces.DoubledBoundary
 public import TopologyByExample.Spaces.DoubledBridgePoint
+public import TopologyByExample.Spaces.DoubledRationalDiagonal
 public import TopologyByExample.Spaces.DoubledTowerPoint
 public import TopologyByExample.Spaces.DoubledZeroLine
 public import TopologyByExample.Spaces.DowVanMillEDDowker
@@ -3216,6 +3217,7 @@ public import TopologyByExample.Theorems.PathComponentTorsion
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
+public import TopologyByExample.Spaces.MichaelLuzin
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.MillerBiconnectedSet
 public import TopologyByExample.Spaces.MillerCorkscrewAttachments
@@ -4273,6 +4275,8 @@ public import TopologyByExample.Spaces.GapSheetWebs
 public import TopologyByExample.Spaces.MixedOperatorSpaces
 public import TopologyByExample.Spaces.GraphBasePoints
 public import TopologyByExample.Spaces.LevelConeSpaces
+public import TopologyByExample.Spaces.LevelFan
+public import TopologyByExample.Spaces.LevelFanSelection
 public import TopologyByExample.Spaces.OneDenseSet
 public import TopologyByExample.Spaces.UniformSpikes
 public import TopologyByExample.Spaces.UniformSpikesAction

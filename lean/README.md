@@ -4191,6 +4191,10 @@ construction or its results.
 - `Spaces/LuzinLadders`: ladders on a Luzin set.
 - `Spaces/MadCofinite`: a maximal almost disjoint family with cofinite neighbourhoods.
 - `Spaces/MengerFilterBernsteinExtensions`: Bernstein extensions of a Menger filter with isolated points.
+- `Spaces/DoubledRationalDiagonal`: the line with doubled rationals has a Gδ diagonal and is k-Rothberger but not metacompact.
+- `Spaces/LevelFan`: a fan over a space with designated columns, its Gδ diagonal and a lower bound for its weight.
+- `Spaces/LevelFanSelection`: fans over ω-Rothberger spaces are ω-Rothberger, with an example of weight above the continuum under CH.
+- `Spaces/MichaelLuzin`: ω-Rothberger subspaces of the Michael line from sequences that eventually lie in each residual set.
 - `Spaces/MichaelTail`: under CH, an uncountable set of reals containing the rationals in which covers of the finite sets of rationals cover all finite sets off a countable set.
 - `Spaces/OpcArensSpace`: one-point compactification of Arens space.
 - `Spaces/OverlappingSequences`: overlapping convergent sequences.

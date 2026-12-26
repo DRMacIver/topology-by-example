@@ -6,8 +6,11 @@ lean_proof: TopologyByExample.TailFan.not_weightAtMostContinuum (TopologyByExamp
 ---
 ## Proof
 
-Given a proposed basis of cardinality at most $\mathfrak c$, assign a
-different column to each basic neighbourhood of the tip. For each such
-neighbourhood choose one of its leaves in the assigned column. Omit
-all these leaves. The tip with all the remaining leaves is open, since
-at most one leaf has been removed from each column. It contains none of the proposed basic neighbourhoods. $\blacksquare$
+Let $R$ be the space formed by the leaves and nodes of one row, and let
+$L\subseteq R$ be its set of leaves. The neighbourhoods of a node do not
+depend on the row, so the tail fan is the
+[fan $F(R,L)$](../../theorems/level-fan-weight.md) with the rows as
+levels. The leaves are isolated, so $L$ is discrete, and
+$|L|=\mathfrak c$. By the
+[lower bound for the weight of a fan over a discrete subspace](../../theorems/level-fan-weight.md),
+every base has more than $\mathfrak c$ members. $\blacksquare$

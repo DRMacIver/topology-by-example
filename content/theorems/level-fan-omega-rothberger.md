@@ -19,8 +19,8 @@ Give $\mathbb N$ the discrete topology. The second player wins the
 by choosing a set containing $n$ on turn $n$. Thus
 [$\mathbb N\times X$ is ω-Rothberger](product-strategic-omega-selection.md).
 Define a map from this product onto the fan by sending $(0,x)$ to $p$
-and $(n+1,x)$ to $(n,x)$. It is continuous since its restriction to
-each open level is continuous.
+and $(n+1,x)$ to $(n,x)$. It is onto since $X$ is nonempty, and
+continuous since its restriction to each set $\{n\}\times X$ is continuous.
 
 Pull back each of a sequence of ω-covers of the fan. The inverse images
 are proper open sets by surjectivity, and every finite subset of the
