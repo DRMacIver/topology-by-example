@@ -375,6 +375,10 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Theorems/AlsterCovers`, `ProductivelyLindelof` and `LindelofPowers` start
   the study of products, squares and countable powers with the Lindelöf property.
   `Operators/ProjectiveCocountable` and `Spaces/LinkedCompactRows` give examples.
+  `Theorems/LindelofSigma` and its companion modules study networks
+  modulo a compact cover. `BasisMultiplicityCompact` and `BasisMultiplicityCharacter`
+  handle compacta in spaces with point-countable bases. `StarCoverMultiplicity`
+  and `Cardinals/StarMultiplicity` recover subcovers from star selections.
   At cardinality ℵ₁, `Theorems/CompactlyGeneratedAlephOne` and `Theorems/PseudoradialKC`
   prove pseudoradiality from two compactness tests. `Theorems/CountableBoxes`,
   `Theorems/SemiHausdorffOrbits` and `Theorems/OrbitCcc` bound the size or density

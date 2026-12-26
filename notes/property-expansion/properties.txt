@@ -15,6 +15,7 @@ gamma-space
 h-closed
 has-compact-set-of-countable-character
 hurewicz
+lindelof-sigma
 lindelof-square
 locally-ccc
 locally-countable-base

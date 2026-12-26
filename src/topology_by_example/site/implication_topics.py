@@ -83,7 +83,7 @@ TOPICS = [
         weakly-lindelof lindelof countable-extent countable-spread separable
     """),
     ("lindelof-products", "Lindelöf products and powers", """
-        compact sigma-compact alster productively-lindelof powerfully-lindelof
+        compact sigma-compact alster productively-lindelof powerfully-lindelof lindelof-sigma
         omega-lindelof lindelof-square lindelof hurewicz omega-hurewicz menger
     """),
     ("lindelof", "Lindelöfness and separability", """
