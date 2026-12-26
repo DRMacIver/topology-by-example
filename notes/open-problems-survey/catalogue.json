@@ -106653,7 +106653,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 15 (Pol-Torunczyk), Unknown in Section 14F, p. 413",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; descriptive complexity question on the union of n-dimensional Cantor manifolds inside Euclidean compacta. Literature check 2026-12-09: reported resolved (no, in ZFC) by S. Jackson and R. D. Mauldin, 'Some complexity results in topology and analysis', Fund. Math. 141 (1992), 75-83, DOI 10.4064/fm-141-1-75-83 (EuDML 211952); full text audited; not yet formalised here.",
+      "status_notes": "No in ZFC, already for n = 2. The formal construction of a compact set in three-space tests well-foundedness on a Cantor set of points in the kernel problem. See S. Jackson and R. D. Mauldin, Some complexity results in topology and analysis, Fund. Math. 141 (1992), 75–83, Theorem 2(b), DOI 10.4064/fm-141-1-75-83. The paper’s Question 1 about coanalyticity is separate.",
       "rank": 3665,
       "id": "TBE-OP-3665"
     },
