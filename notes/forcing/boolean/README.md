@@ -119,7 +119,9 @@ The library falls into three parts. Directories are relative to `Forcing/Boolean
   and the files at the top level on ideals, matrices, projections, retractions, subalgebras and Tukey maps.
 * **General theory without a client:** `Marked`; the rest of `ChangeGround`, `Factorization`, `Quotient`, `Algebra`
   and `Joint`; `Embedding/{Coproduct, Factor, Product}`; `Label/{Composition, Density}`; the presentations and size
-  bounds in `Total`; and `Choice`, `DenseUnion`, `FilterLimits`, `IndexedEval` and `Maximum` at the top level. Its main
+  bounds in `Total`; `Choice`, `DenseUnion`, `FilterLimits`, `IndexedEval` and `Maximum` at the top level; and two parts
+  of `Reading`, on codes of Borel sets with their Boolean operations and names (`BorelCode`, `BorelOps`, `BorelNames`)
+  and on direct limits of coherent systems of posets of length $\omega_2$ (`DirectSystem`, `DirectLimit`). Its main
   statements are that every complete embedding of ground posets is a two-step iteration
   (`Factorization.Factor.factorization`), associativity of quotients, `Total.Presentation.booleanPresentation`, the
   dense bound for two-step iterations, `Embedding.Product.prod_hom_ext`, and the comparison of truth values between
