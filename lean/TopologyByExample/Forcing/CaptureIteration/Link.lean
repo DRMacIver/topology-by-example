@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CaptureIteration.LastProjection
 public import TopologyByExample.Forcing.CaptureIteration.Last
 public import TopologyByExample.Forcing.CaptureIteration.Construct
 
@@ -87,14 +88,18 @@ abbrev system (hG : IsGeneric I.prev.poset G) := L.table.fan.system hG
 abbrev remaining (I : C.Iter f (insert j j)) (hG : IsGeneric I.prev.poset G) :=
   I.quotient I.prev hG
 
+/-- Uniform quotient presentation specialized to this system. -/
+theorem lastMap (hG : IsGeneric I.prev.poset G) : LastMap I X hG (L.system hG).poset where
+  names := ⟨L.table.mem, fun _ he ↦ L.table.name he⟩
+  eq := L.eq
+  le _ _ := (L.system hG).le_iff
+  condition _ := L.table.condition hG
+  entry _ := L.table.entry hG
+
 /-- Each successor condition gives a tree condition in every prefix extension. -/
 theorem tree_mem (hG : IsGeneric I.prev.poset G) (hp : C.Valid (insert j j) p) :
-    lastTree G X j p ∈ (L.system hG).poset.P := by
-  by_cases h : j ∈ dom p
-  · rw [lastTree_of_mem h]
-    exact L.table.condition hG (hp.entry h)
-  rw [lastTree_of_notMem h]
-  exact (L.system hG).poset.one_mem_P
+    lastTree G X j p ∈ (L.system hG).poset.P :=
+  (L.lastMap hG).mem hp
 
 include L
 
@@ -114,17 +119,8 @@ theorem exists_test (hG : IsGeneric I.prev.poset G) (he : e ∈ entries M.carrie
 
 /-- A comparison in the remaining order implies inclusion of the actual trees. -/
 theorem mono (hG : IsGeneric I.prev.poset G) (h : (remaining I hG).Le p q) :
-    (L.system hG).poset.Le (lastTree G X j p) (lastTree G X j q) := by
-  obtain ⟨hp, hq, hl⟩ := (I.quotient_le I.prev hG).mp h
-  obtain ⟨hp, hp'⟩ := (I.mem_quotient I.prev hG).mp hp
-  have hq := ((I.mem_quotient I.prev hG).mp hq).1
-  refine (L.system hG).le_iff.mpr ⟨L.tree_mem hG hp, L.tree_mem hG hq, ?_⟩
-  by_cases hj : j ∈ dom q
-  · obtain ⟨hj', ht⟩ := ((I.last_iff hp hq).mp hl).2 hj
-    rw [lastTree_of_mem hj', lastTree_of_mem hj]
-    exact L.test_of_mem hG hp' (hp.entry hj') (hq.entry hj) ht
-  rw [lastTree_of_notMem hj]
-  exact ((L.system hG).mem_poset.mp (L.tree_mem hG hp)).1.2.1
+    (L.system hG).poset.Le (lastTree G X j p) (lastTree G X j q) :=
+  (L.lastMap hG).mono h
 
 end Link
 

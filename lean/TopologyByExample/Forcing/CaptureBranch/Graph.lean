@@ -55,33 +55,8 @@ include B
 /-- The graph of the final coordinate map is definable in the prefix
 extension. -/
 theorem graph (hg : IsGeneric I.prev.poset G) : Definable2 (M.extend _ hg).carrier
-    (fun p t ↦ p ∈ (I.quotient I.prev hg).P ∧ t = lastRegion M G X j p) := by
-  let V := (M.extend _ hg).carrier
-  have h : M.carrier ⊆ V := subset_genericExtension _ hg.one_mem
-  have hP := (I.quotient I.prev hg).P_mem
-  have hF : genericSet I.prev.poset G ∈ V := genericSet_mem_genericExtension _ hg.toIsFilter
-  have hj := h I.prev.mem
-  have hX := h B.table.mem
-  have hS := h (nodes_mem aleph1In_mem)
-  have hck : Definable2 V (fun y x ↦ y = check ∅ x) :=
-    ((definable2_check (M := V) (empty_mem V)).reindex
-      (fun | 0 => 1 | _ => 0)).of_iff fun _ _ ↦ Iff.rfl
-  have hcm : ∀ x ∈ V, check ∅ x ∈ V := fun _ hx ↦ check_mem (empty_mem _) hx
-  have hd : Definable2 V (fun p t ↦ p ∈ (I.quotient I.prev hg).P ∧
-      (j ∉ dom p → t = nodes (aleph1In M.carrier)) ∧
-      (j ∈ dom p → ∀ x ∈ V, x ∈ t ↔ ∃ u ∈ genericSet I.prev.poset G,
-        ZFSet.pair (check ∅ x) u ∈ apply X (apply p j))) := by
-    zfdef [hck, hcm, apply_def (V := V), apply_internal (V := V)]
-  refine hd.of_iff fun ρ hρ ↦ and_congr_right fun hp ↦ ?_
-  by_cases hmem : j ∈ dom (ρ 0)
-  · have hp' := ((I.mem_quotient I.prev hg).mp hp).1
-    have hn := apply_mem_codomain B.table.indexes.1 (hp'.entry hmem)
-    have hv := (B.table.name (hp'.entry hmem)).value hg
-    rw [last_of_mem hmem, internal_ext (hρ 1) hv]
-    refine ⟨fun h x hx ↦ (h.2 hmem x hx).trans (mem_val rfl hg hn).symm,
-      fun h ↦ ⟨fun hn ↦ (hn hmem).elim, fun _ x hx ↦ (h x hx).trans (mem_val rfl hg hn)⟩⟩
-  rw [last_of_notMem hmem]
-  exact ⟨fun h ↦ h.1 hmem, fun h ↦ ⟨fun _ ↦ h, fun hm ↦ (hmem hm).elim⟩⟩
+    (fun p t ↦ p ∈ (I.quotient I.prev hg).P ∧ t = lastRegion M G X j p) :=
+  (B.lastMap hg).graph
 
 end Link
 

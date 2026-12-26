@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CaptureIteration.LastProjection
 public import TopologyByExample.Forcing.CaptureBranch.Mixing
 public import TopologyByExample.Forcing.CaptureIteration.Successor
 
@@ -66,14 +67,18 @@ abbrev levels (hg : IsGeneric I.prev.poset G) := (B.system hg).levels
 /-- The guide record at the given index in the prefix extension. -/
 abbrev guide (hg : IsGeneric I.prev.poset G) (n : ZFSet.{u}) := B.table.tree.guide hg n
 
+/-- Uniform quotient presentation specialized to this system. -/
+theorem lastMap (hg : IsGeneric I.prev.poset G) : LastMap I X hg (B.system hg).poset where
+  names := ⟨B.table.mem, fun _ he ↦ B.table.name he⟩
+  eq := B.eq
+  le _ _ := le_order (B.levels hg)
+  condition _ := B.table.condition hg
+  entry _ := B.table.entry hg
+
 /-- Every iteration condition has a last region in each prefix extension. -/
 theorem region_mem (hg : IsGeneric I.prev.poset G) (hp : C.Valid (insert j j) p) :
-    lastRegion M G X j p ∈ (B.system hg).poset.P := by
-  by_cases h : j ∈ dom p
-  · rw [last_of_mem h]
-    exact B.table.condition hg (hp.entry h)
-  rw [last_of_notMem h]
-  exact (B.system hg).poset.one_mem_P
+    lastRegion M G X j p ∈ (B.system hg).poset.P :=
+  (B.lastMap hg).mem hp
 
 include B
 
@@ -93,17 +98,8 @@ theorem exists_test (hg : IsGeneric I.prev.poset G) (he : e ∈ entries M.carrie
 
 /-- The map from the quotient preserves order. -/
 theorem mono (hg : IsGeneric I.prev.poset G) (h : (I.quotient I.prev hg).Le p q) :
-    (B.system hg).poset.Le (lastRegion M G X j p) (lastRegion M G X j q) := by
-  obtain ⟨hp, hq, hl⟩ := (I.quotient_le I.prev hg).mp h
-  obtain ⟨hp, hp'⟩ := (I.mem_quotient I.prev hg).mp hp
-  have hq := ((I.mem_quotient I.prev hg).mp hq).1
-  refine (le_order (B.levels hg)).mpr ⟨B.region_mem hg hp, B.region_mem hg hq, ?_⟩
-  by_cases hj : j ∈ dom q
-  · obtain ⟨hj', ht⟩ := ((I.last_iff hp hq).mp hl).2 hj
-    rw [last_of_mem hj', last_of_mem hj]
-    exact B.test_of_mem hg hp' (hp.entry hj') (hq.entry hj) ht
-  rw [last_of_notMem hj]
-  exact ((mem_order (B.levels hg)).mp (B.region_mem hg hp)).2.1
+    (B.system hg).poset.Le (lastRegion M G X j p) (lastRegion M G X j q) :=
+  (B.lastMap hg).mono h
 
 end Link
 
