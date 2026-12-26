@@ -27,7 +27,9 @@ namespace TopologyByExample.Banach
 
 /-- Contractive separating coordinates with normalized unit vectors. -/
 structure Axes (E ι : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] where
+  /-- The coordinate functionals. -/
   coord : ι → E →ₗ[ℝ] ℝ
+  /-- Unit vector on each axis. -/
   unit : ι → E
   bound : ∀ i x, |coord i x| ≤ ‖x‖
   norm_unit : ∀ i, ‖unit i‖ = 1

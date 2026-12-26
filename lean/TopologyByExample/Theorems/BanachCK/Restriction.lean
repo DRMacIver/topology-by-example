@@ -87,14 +87,14 @@ def vectorCompactEquivZeroAtInfty : C(K, E) ≃ₗᵢ[ℝ] C₀(K, E) where
 theorem vectorCompactEquivZeroAtInfty_apply (f : C(K, E)) (x : K) :
     vectorCompactEquivZeroAtInfty E f x = f x := rfl
 
-/-- Bounded linear restriction to a compact subspace. -/
-def vectorRestrictCLM (A : Set K) [CompactSpace A] : C(K, E) →L[ℝ] C(A, E) :=
+/-- Continuous linear restriction to a subspace. -/
+def vectorRestrictCLM (A : Set K) : C(K, E) →L[ℝ] C(A, E) :=
   ContinuousMap.compCLM ℝ E ⟨Subtype.val, continuous_subtypeVal⟩
 
 omit [CompactSpace K] in
 /-- Evaluation of restriction. -/
 @[simp]
-theorem vectorRestrictCLM_apply [CompactSpace A] (f : C(K, E)) (x : A) :
+theorem vectorRestrictCLM_apply (f : C(K, E)) (x : A) :
     vectorRestrictCLM E A f x = f x := rfl
 
 variable {E}
@@ -118,14 +118,14 @@ def restrictCompl (f : C(K, E)) (hf : ∀ x ∈ A, f x = 0) : C₀(↥(Aᶜ), E)
 variable (E)
 
 /-- The restriction kernel with its supremum norm. -/
-abbrev vectorRestrictionKernel (A : Set K) [CompactSpace A] : Submodule ℝ C(K, E) :=
+abbrev vectorRestrictionKernel (A : Set K) : Submodule ℝ C(K, E) :=
   LinearMap.ker (vectorRestrictCLM E A).toLinearMap
 
 variable {E}
 
 omit [CompactSpace K] in
 /-- Membership in the restriction kernel means vanishing on the closed set. -/
-theorem mem_vectorRestrictionKernel_iff [CompactSpace A] {f : C(K, E)} :
+theorem mem_vectorRestrictionKernel_iff {f : C(K, E)} :
     f ∈ vectorRestrictionKernel E A ↔ ∀ x ∈ A, f x = 0 := by
   change vectorRestrictCLM E A f = 0 ↔ _
   exact ⟨fun h x hx ↦ DFunLike.congr_fun h ⟨x, hx⟩,
@@ -135,7 +135,7 @@ variable (E)
 
 /-- Restriction to the complement of `A` identifies the functions vanishing on
 `A` isometrically with the functions on `Aᶜ` vanishing at infinity. -/
-def vectorRestrictionKernelEquiv [T2Space K] [CompactSpace A] (hA : IsClosed A) :
+def vectorRestrictionKernelEquiv [T2Space K] (hA : IsClosed A) :
     vectorRestrictionKernel E A ≃ₗᵢ[ℝ] C₀(↥(Aᶜ), E) where
   toFun f := restrictCompl f.val (mem_vectorRestrictionKernel_iff.mp f.property)
   invFun g := ⟨extendZero hA.isOpen_compl g, mem_vectorRestrictionKernel_iff.mpr
@@ -174,28 +174,28 @@ def compactEquivZeroAtInfty : C(K, ℝ) ≃ₗᵢ[ℝ] C₀(K, ℝ) := vectorCom
 theorem compactEquivZeroAtInfty_apply (f : C(K, ℝ)) (x : K) :
     compactEquivZeroAtInfty f x = f x := rfl
 
-/-- Bounded linear restriction of scalar functions. -/
-def restrictCLM (A : Set K) [CompactSpace A] : C(K, ℝ) →L[ℝ] C(A, ℝ) :=
+/-- Continuous linear restriction of scalar functions. -/
+def restrictCLM (A : Set K) : C(K, ℝ) →L[ℝ] C(A, ℝ) :=
   vectorRestrictCLM ℝ A
 
 omit [CompactSpace K] in
 /-- Evaluation of scalar restriction. -/
 @[simp]
-theorem restrictCLM_apply [CompactSpace A] (f : C(K, ℝ)) (x : A) :
+theorem restrictCLM_apply (f : C(K, ℝ)) (x : A) :
     restrictCLM A f x = f x := rfl
 
 /-- The scalar restriction kernel. -/
-abbrev restrictionKernel (A : Set K) [CompactSpace A] : Submodule ℝ C(K, ℝ) :=
+abbrev restrictionKernel (A : Set K) : Submodule ℝ C(K, ℝ) :=
   LinearMap.ker (restrictCLM A).toLinearMap
 
 omit [CompactSpace K] in
 /-- Membership in the scalar restriction kernel means vanishing on the closed set. -/
-theorem mem_restrictionKernel_iff [CompactSpace A] {f : C(K, ℝ)} :
+theorem mem_restrictionKernel_iff {f : C(K, ℝ)} :
     f ∈ restrictionKernel A ↔ ∀ x ∈ A, f x = 0 := mem_vectorRestrictionKernel_iff
 
 /-- The scalar restriction kernel consists of functions vanishing at infinity
 on the complement. -/
-def restrictionKernelEquiv [T2Space K] [CompactSpace A] (hA : IsClosed A) :
+def restrictionKernelEquiv [T2Space K] (hA : IsClosed A) :
     restrictionKernel A ≃ₗᵢ[ℝ] C₀(↥(Aᶜ), ℝ) := vectorRestrictionKernelEquiv ℝ hA
 
 section

@@ -38,10 +38,11 @@ private theorem exists_all_closed {X : Type*} [TopologicalSpace X] [CompactSpace
     (fun n ↦ {x | P n x}) (fun n x ↦ hm n x) h (hc 0).isCompact hc
   exact ⟨x, mem_iInter.mp hx⟩
 
-/-- A decreasing sequence of closed correspondences between compact Hausdorff spaces
-defines a homeomorphism when the intersection is single-valued in both directions. -/
+/-- A decreasing sequence of closed correspondences between compact spaces
+define a homeomorphism if the target is Hausdorff and their intersection is
+the graph of a bijection. -/
 theorem homeomorph_of_closed_relations {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    [CompactSpace X] [CompactSpace Y] [T2Space X] [T2Space Y] (R : ℕ → X → Y → Prop)
+    [CompactSpace X] [CompactSpace Y] [T2Space Y] (R : ℕ → X → Y → Prop)
     (hc : ∀ n, IsClosed {p : X × Y | R n p.1 p.2})
     (hm : ∀ n x y, R (n + 1) x y → R n x y)
     (hf : ∀ n x, ∃ y, R n x y) (hg : ∀ n y, ∃ x, R n x y)

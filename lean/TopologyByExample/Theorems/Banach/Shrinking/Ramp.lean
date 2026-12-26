@@ -31,6 +31,7 @@ variable (A : Type*) [TopologicalSpace A]
 /-- A continuous family of nondecreasing functions, zero on the
 first half of the interval and equal to one at the top. -/
 structure Ramp where
+  /-- Height at a given parameter and radius. -/
   u : A × I → ℝ
   cont : Continuous u
   mono : ∀ a, Monotone fun t ↦ u (a, t)

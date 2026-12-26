@@ -74,9 +74,9 @@ theorem near_fst_self {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [Co
     (hi : ¬ FiniteDimensional ℝ X) : IsNearHomeomorphism (@Prod.fst X X) := by
   have : Nontrivial X := Shrinking.nontrivial_of_infinite hi
   have h := Shrinking.near_fst_c0 (E := X × X) hi
-    (weight_prod_c0_le (X := X) le_rfl) (c0_prod_absorb X X)
+    (weight_prod_c0_le (X := X) le_rfl) (c0ProdAbsorb X X)
   obtain ⟨e⟩ := Shrinking.homeomorph_c0 (E := X × X) hi
-    (weight_prod_c0_le (X := X) le_rfl) (c0_prod_absorb X X)
+    (weight_prod_c0_le (X := X) le_rfl) (c0ProdAbsorb X X)
   exact h.precomp ((Homeomorph.refl X).prodCongr e)
 
 end TopologyByExample.Banach

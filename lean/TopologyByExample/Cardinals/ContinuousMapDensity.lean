@@ -35,7 +35,7 @@ universe u v
 variable {K : Type u} [TopologicalSpace K] [CompactSpace K]
 
 /-- For nonempty K, evaluation onto the codomain bounds the density from below. -/
-theorem density_le_density_continuousMap (K : Type u) [TopologicalSpace K] [CompactSpace K]
+theorem density_le_density_continuousMap (K : Type u) [TopologicalSpace K]
     [Nonempty K] (E : Type v) [PseudoMetricSpace E] :
     lift.{u} (density E) ≤ density C(K, E) := by
   obtain ⟨x⟩ := ‹Nonempty K›

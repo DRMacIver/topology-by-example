@@ -28,7 +28,7 @@ variable {𝕜 E : Type*} [Semiring 𝕜]
   [NormedAddCommGroup E] [Module 𝕜 E]
 
 /-- The topology of pointwise convergence on linear isometries. -/
-scoped instance : TopologicalSpace (E ≃ₗᵢ[𝕜] E) :=
+scoped instance pointwiseTopology : TopologicalSpace (E ≃ₗᵢ[𝕜] E) :=
   TopologicalSpace.induced (fun g ↦ (⇑g : E → E)) inferInstance
 
 theorem evaluation_embedding :

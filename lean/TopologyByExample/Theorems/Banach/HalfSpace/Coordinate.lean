@@ -46,7 +46,7 @@ variable {a : ℝ} (ha : a ∈ Icc (0 : ℝ) (1 / 2))
 include ha
 
 /-- Recover the original input after shifting. -/
-@[simp] theorem unshift_shift (t : ℝ) : unshift a (shift a t) = t := by
+theorem unshift_shift (t : ℝ) : unshift a (shift a t) = t := by
   have hn : 0 < 1 - a := by linarith [ha.2]
   have hp : 0 < 1 + a := by linarith [ha.1]
   rw [unshift]
@@ -59,7 +59,7 @@ include ha
     add_sub_cancel_left, mul_div_cancel_right₀ _ hp.ne']
 
 /-- Shifting after applying the inverse restores the input. -/
-@[simp] theorem shift_unshift (s : ℝ) : shift a (unshift a s) = s := by
+theorem shift_unshift (s : ℝ) : shift a (unshift a s) = s := by
   have hn : 0 < 1 - a := by linarith [ha.2]
   have hp : 0 < 1 + a := by linarith [ha.1]
   rw [shift, unshift]

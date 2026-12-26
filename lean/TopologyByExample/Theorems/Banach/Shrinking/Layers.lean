@@ -33,6 +33,7 @@ variable {X E : Type u} [MetricSpace X] [NormedAddCommGroup E]
 
 /-- A neighbourhood of all the contracted fibres on the boundary. -/
 structure Tube where
+  /-- An open set containing all boundary parameters. -/
   s : Set X
   open_s : IsOpen s
   contains : f.edge ⊆ s
@@ -63,7 +64,9 @@ theorem Tube.step (hf : CoversBoundary f) (p : Tube f)
 
 /-- A sequence of ramps separating successive neighbourhoods. -/
 structure Layers (f : FibreMap X (Disk E)) where
+  /-- Nested open neighbourhoods of the boundary parameters. -/
   P : ℕ → Set X
+  /-- Ramps separating successive neighbourhoods. -/
   r : ℕ → Ramp (Tip X E)
   open_P : ∀ n, IsOpen (P n)
   nested : ∀ n, closure (P (n + 1)) ⊆ P n

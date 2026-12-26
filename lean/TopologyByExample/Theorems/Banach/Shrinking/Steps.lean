@@ -29,6 +29,7 @@ variable (A : Type*) [TopologicalSpace A]
 
 /-- Control the increment in height at a point by a positive continuous function. -/
 structure Steps where
+  /-- Pointwise upper bound for the increment. -/
   β : A → ℝ
   cont : Continuous β
   pos : ∀ a, 0 < β a

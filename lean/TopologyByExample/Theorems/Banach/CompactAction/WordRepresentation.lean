@@ -32,6 +32,7 @@ open WordShift
 /-- The set of coordinates to be encoded in the factor. -/
 abbrev I := C(ℝ, ℝ)
 
+/-- Equality of coordinate labels for the word construction. -/
 local instance : DecidableEq I := Classical.typeDecidableEq _
 
 /-- Infinitely many generators for each direction. -/

@@ -45,9 +45,9 @@ theorem homeomorph_of_density_eq (hx : ¬ FiniteDimensional ℝ X)
     Nonempty (X ≃ₜ Y) := by
   have : Nontrivial X := Shrinking.nontrivial_of_infinite hx
   obtain ⟨e⟩ := Shrinking.homeomorph_c0 (E := X × Y) hx (weight_prod_c0_le h.ge)
-    (c0_prod_absorb X Y)
+    (c0ProdAbsorb X Y)
   obtain ⟨f⟩ := Shrinking.homeomorph_c0 (E := X × Y) hy (weight_prod_c0_right_le h.le)
-    (c0_prod_absorb_right X Y)
+    (c0ProdAbsorbRight X Y)
   exact ⟨e.trans f.symm⟩
 
 /-- Toruńczyk's classification, with both implications. -/

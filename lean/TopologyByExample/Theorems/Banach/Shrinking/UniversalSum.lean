@@ -38,20 +38,20 @@ variable (X Y : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
 /-- The countable c₀ sum of a product absorbs the first factor. -/
-def c0_prod_absorb : (X × C₀(ℕ, X × Y)) ≃L[ℝ] C₀(ℕ, X × Y) :=
+def c0ProdAbsorb : (X × C₀(ℕ, X × Y)) ≃L[ℝ] C₀(ℕ, X × Y) :=
   let e := C0.prodEquiv (𝕜 := ℝ) (ι := ℕ) (E := X) (F := Y)
   (((ContinuousLinearEquiv.refl ℝ X).prodCongr e).trans
     (ContinuousLinearEquiv.prodAssoc ℝ X C₀(ℕ, X) C₀(ℕ, Y)).symm).trans
       ((C0.shiftEquiv.prodCongr (ContinuousLinearEquiv.refl ℝ _)).trans e.symm)
 
 /-- Exchange the factors at every coordinate. -/
-def c0_prod_swap : C₀(ℕ, X × Y) ≃L[ℝ] C₀(ℕ, Y × X) :=
+def c0ProdSwap : C₀(ℕ, X × Y) ≃L[ℝ] C₀(ℕ, Y × X) :=
   C0.mapEquiv (ContinuousLinearEquiv.prodComm ℝ X Y)
 
 /-- The countable c₀ sum of a product absorbs the second factor. -/
-def c0_prod_absorb_right : (Y × C₀(ℕ, X × Y)) ≃L[ℝ] C₀(ℕ, X × Y) :=
-  (((ContinuousLinearEquiv.refl ℝ Y).prodCongr (c0_prod_swap X Y)).trans
-    (c0_prod_absorb Y X)).trans (c0_prod_swap X Y).symm
+def c0ProdAbsorbRight : (Y × C₀(ℕ, X × Y)) ≃L[ℝ] C₀(ℕ, X × Y) :=
+  (((ContinuousLinearEquiv.refl ℝ Y).prodCongr (c0ProdSwap X Y)).trans
+    (c0ProdAbsorb Y X)).trans (c0ProdSwap X Y).symm
 
 end
 
@@ -83,11 +83,11 @@ theorem weight_c0_prod (X Y : Type u) [NormedAddCommGroup X] [NormedSpace ℝ X]
 /-- A weight bound for the product with the first factor. -/
 theorem weight_prod_c0_le (h : density Y ≤ density X) :
     weight (X × C₀(ℕ, X × Y)) ≤ density X := by
-  rw [weight_homeomorph (c0_prod_absorb X Y).toHomeomorph, weight_c0_prod, max_eq_left h]
+  rw [weight_homeomorph (c0ProdAbsorb X Y).toHomeomorph, weight_c0_prod, max_eq_left h]
 
 /-- The corresponding weight bound for the second factor. -/
 theorem weight_prod_c0_right_le (h : density X ≤ density Y) :
     weight (Y × C₀(ℕ, X × Y)) ≤ density Y := by
-  rw [weight_homeomorph (c0_prod_absorb_right X Y).toHomeomorph, weight_c0_prod, max_eq_right h]
+  rw [weight_homeomorph (c0ProdAbsorbRight X Y).toHomeomorph, weight_c0_prod, max_eq_right h]
 
 end TopologyByExample.Banach

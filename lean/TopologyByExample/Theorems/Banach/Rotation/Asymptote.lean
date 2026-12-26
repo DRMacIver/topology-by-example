@@ -31,6 +31,7 @@ structure Geometry (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] where
   infinite : ¬ FiniteDimensional ℝ E
   transitive : SphereTransitive E
   extendsNorm : NormExtends E
+  /-- Reference vector for the limiting norm. -/
   unit : E
   norm_unit : ‖unit‖ = 1
 

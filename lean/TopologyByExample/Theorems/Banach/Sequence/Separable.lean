@@ -48,9 +48,9 @@ theorem separableSpace_lp [Countable ι] [∀ i, SeparableSpace (E i)] (hp : p �
   exact hd.isSeparable_iff.mp hs.span
 
 /-- One nonzero vector in each coordinate gives a linearly independent
-family in the sum, for all exponents from one through infinity. -/
+family in the sum, for every exponent. -/
 theorem linearIndependent_lp_single [DecidableEq ι]
-    (p : ℝ≥0∞) [Fact (1 ≤ p)] {v : ∀ i, E i} (hv : ∀ i, v i ≠ 0) :
+    (p : ℝ≥0∞) {v : ∀ i, E i} (hv : ∀ i, v i ≠ 0) :
     LinearIndependent ℝ (fun i ↦ lp.single (E := E) p i (v i)) := by
   refine linearIndependent_iff'.mpr fun s c h i hi ↦ ?_
   have he := congrArg (lp.evalₗ (𝕜 := ℝ) E p i) h
@@ -60,6 +60,7 @@ theorem linearIndependent_lp_single [DecidableEq ι]
   · intro j _ hj
     rw [map_smul, lp.evalₗ_apply, lp.single_apply_ne _ _ _ (Ne.symm hj), smul_zero]
 
+omit [Fact (1 ≤ p)] in
 /-- An infinite sum of nonzero real normed spaces has infinite dimension. -/
 theorem infiniteDimensional_lp [Infinite ι] [∀ i, Nontrivial (E i)] :
     ¬ FiniteDimensional ℝ (lp E p) := by

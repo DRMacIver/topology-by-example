@@ -29,9 +29,11 @@ variable (X F : Type*) [TopologicalSpace X] [TopologicalSpace F]
 
 /-- A near-homeomorphism through which the original projection factors. -/
 structure FibreMap where
+  /-- The near-homeomorphism contracting the prescribed fibres. -/
   g : X × F → X × F
   near : IsNearHomeomorphism g
   cont : Continuous g
+  /-- Recover the original base point from the image. -/
   ρ : X × F → X
   contρ : Continuous ρ
   recover : ∀ p, ρ (g p) = p.1

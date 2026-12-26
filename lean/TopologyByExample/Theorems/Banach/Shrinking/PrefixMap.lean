@@ -30,7 +30,9 @@ variable (X : Type*) (Y : ℕ → Type*) [TopologicalSpace X] [∀ i, Topologica
 /-- A map onto X which encodes exactly the original base point and
 the first n factors. Decoding fills the unused tail arbitrarily. -/
 structure PrefixMap (n : ℕ) where
+  /-- Encode the base point and the first `n` coordinates. -/
   f : X × (∀ i, Y i) → X
+  /-- Recover the encoded data, filling in a tail. -/
   r : X → X × (∀ i, Y i)
   cont : Continuous f
   cont_r : Continuous r
