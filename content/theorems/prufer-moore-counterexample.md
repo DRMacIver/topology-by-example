@@ -5,6 +5,7 @@ status: lean
 lean: TopologyByExample.Pruefer.counterexample
 references:
   - source: tree-watson-1993-two-moore-manifolds
+    locator: 'pp. 27–39'
     note: 'A space with these properties.'
 ---
 ## Statement
