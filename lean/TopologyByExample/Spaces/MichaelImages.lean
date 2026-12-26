@@ -43,7 +43,8 @@ theorem not_menger_of_surjective {Y : Type*} [TopologicalSpace Y] {z : Y → ℕ
 theorem not_omegaMenger_of_sum {Y : Type*} [TopologicalSpace Y] {z : Y → ℕ → ℤ}
     (hc : Continuous z) (hs : ∀ b : ℕ → ℤ, ∃ p q : Y, z p + z q = b) :
     ¬Wins .omega .fin .sequence Y := by
-  apply ForbiddenTriples.no_bound (k := .omega) _ z (fun n ↦ (continuous_apply n).comp hc) (fun _ h ↦ h)
+  apply ForbiddenTriples.no_bound (k := .omega) _ z
+    (fun n ↦ (continuous_apply n).comp hc) (fun _ h ↦ h)
   intro b
   obtain ⟨p, q, he⟩ := hs (b + b)
   refine ⟨{p, q}, (finite_singleton _).insert _, fun n ↦ ?_⟩
