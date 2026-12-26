@@ -16,11 +16,8 @@ A supplied property of the iterands used at empty entries occurs cofinally,
 independently of the coding posets and the choice of whether to destroy trees.
 The same argument applies if we reserve only a subset of the tasks for coding.
 
-This file adapts proofs by Claude (Anthropic's AI model) in
-`Forcing.CreatureModel.Model`, `Forcing.FiniteNorm.AlternateModel` and
-`Forcing.RandomGuess.Model`.
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

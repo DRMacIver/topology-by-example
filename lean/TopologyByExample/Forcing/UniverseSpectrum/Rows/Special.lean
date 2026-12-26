@@ -21,13 +21,8 @@ examples. The other three examples use finite-support iterations over GCH
 and change CH. We retain the cardinal bounds of the Martin iteration, which
 allow a further random extension.
 
-The finite-support constructions also adapt proofs by Gemini (Google's AI model)
-in `Forcing.Examples.MartinAxiom` and `Forcing.Examples.SigmaCentredModel7a`.
-
-This file adapts proofs by Claude (Anthropic's AI model) in
-`Forcing.NoNewReals.Main` and `Forcing.MixedIteration.Model`.
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model), Claude (Anthropic's AI model) and Gemini
+(Google's AI model) working under the direction of David R. MacIver.
 -/
 
 public section

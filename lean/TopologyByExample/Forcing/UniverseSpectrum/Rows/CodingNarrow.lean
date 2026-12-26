@@ -14,10 +14,8 @@ import TopologyByExample.Forcing.RandomTreeIteration.QSet
 The sequence of Cohen reals retains long constant runs. This gives small
 bounding and splitting, while the narrow stages raise uniformity.
 
-This file adapts proofs by Claude (Anthropic's AI model) in
-`Forcing.RandomTreeIteration.QSet`.
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

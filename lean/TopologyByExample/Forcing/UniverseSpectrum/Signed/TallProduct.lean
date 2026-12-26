@@ -18,9 +18,10 @@ two refinements. Each refinement is allowed since its other side is empty.
 A single hit of the basic set on the Cohen real makes them incompatible.
 
 The insertion argument uses the finite partial functions of
-`NSVGammaNModel`, by Gemini and Antigravity (Google's AI models).
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+`NSVGammaNModel`.
+
+This file was written by Codex (OpenAI's AI model) and Gemini (Google's AI model) working under the
+direction of David R. MacIver.
 -/
 
 public section

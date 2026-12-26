@@ -23,9 +23,8 @@ the names which eventually pass the test suffice for Martin's axiom for
 filling posets. Both the ordinary and the mixed tower iteration fit this
 criterion. The latter gives the axiom alongside a nontrivial automorphism.
 
-This adapts `FillingAxiom.Model` and `FilledTowers.FillingRow`, by Claude
-(Anthropic's AI model). This file was written by Codex (OpenAI's AI model)
-working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

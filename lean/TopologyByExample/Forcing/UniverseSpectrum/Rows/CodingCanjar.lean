@@ -22,10 +22,8 @@ The labels from the preparation permit the iteration of Canjar stages to
 preserve an unbounded family. Erasing the labels then gives the ordinary
 bounding assertion.
 
-This file adapts proofs by Claude (Anthropic's AI model) in
-`Forcing.CanjarQSet.Model`.
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

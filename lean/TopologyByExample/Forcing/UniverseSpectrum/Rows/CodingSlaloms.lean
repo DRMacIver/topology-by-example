@@ -21,10 +21,8 @@ With small slaloms at the coding stages we retain both a nonmeagre set and
 a splitting family of size `ℵ₁`. Miller stages supply unbounded reals
 arbitrarily late, whether or not we include the tree stages.
 
-This file adapts proofs by Claude (Anthropic's AI model) in
-`Forcing.RandomGuess.Model`.
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

@@ -23,15 +23,8 @@ import TopologyByExample.Forcing.Universe.Splitting
 Five forcing constructions over CH, all ccc of size at most `ℵ₂`, give large covering.
 This forces the continuum up to `ℵ₂` in each case. Every construction keeps the trees.
 
-The argument using predictions draws on `Forcing.Examples.SigmaCentredModel7b` by
-Gemini (Google's AI model).
-
-This file adapts proofs by Claude (Anthropic's AI model) in
-`Forcing.Universe.Realised`, `Forcing.LargePower.Models`, `Forcing.HechlerIteration.Model`,
-`Forcing.CanjarIteration.Model`, `Forcing.RandomExtension.Borel` and
-`Forcing.Universe.AllLargePower`.
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model), Claude (Anthropic's AI model) and Gemini
+(Google's AI model) working under the direction of David R. MacIver.
 -/
 
 public section

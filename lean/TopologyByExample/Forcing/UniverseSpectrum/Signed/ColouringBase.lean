@@ -12,11 +12,10 @@ import TopologyByExample.Forcing.QSetIteration.Ground
 /-!
 # A colour pair over a common ground
 
-Keep GCH and the new colour pair together after the Cohen step, as in
-`CohenColours` by Claude (Anthropic's AI model).
+Keep GCH and the new colour pair together after the Cohen step.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

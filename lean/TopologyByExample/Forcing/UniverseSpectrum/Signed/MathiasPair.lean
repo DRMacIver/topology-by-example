@@ -17,11 +17,10 @@ import TopologyByExample.Forcing.Universe.QSet
 
 No filter in the ground meets the family of dense sets which asks
 for a branch. Thus the generic witnesses a strict extension, even
-though there are no new reals. The profile calculation adapts
-`MillerModels.Models` by Claude (Anthropic's AI model).
+though there are no new reals.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

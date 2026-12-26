@@ -16,8 +16,7 @@ import TopologyByExample.Forcing.Universe.Realised
 # The narrow Martin iteration over two grounds
 
 Use the same iteration directly, or following the two-step NSV recipe.
-The first variant takes one step and the second takes three. The
-calculation for the iteration follows `NarrowSplitting.Martin`.
+The first variant takes one step and the second takes three.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

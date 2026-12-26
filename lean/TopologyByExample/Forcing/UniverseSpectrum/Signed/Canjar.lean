@@ -27,13 +27,11 @@ import all TopologyByExample.Forcing.Universe.Realised
 # Reusing the Cohen preparation before adding nodes
 
 The two later generics depend on the original ground, the Cohen family
-and its labels. Use the same preparation as the older Q-set rows, then
-insert the tree step before the Canjar iteration.
+and its labels. The tree step comes between the Cohen preparation and the
+Canjar iteration.
 
-The endpoint proof adapts CanjarNodes.Model by Codex (OpenAI's AI model)
-and Claude (Anthropic's AI model).
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section

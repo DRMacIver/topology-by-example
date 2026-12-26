@@ -23,9 +23,8 @@ still visit every eligible name, and the tower stages preserve the
 filling family. The final model has both the filling axiom and the
 nontrivial automorphism.
 
-This adapts `FilledTowers.FillingRow` by Claude (Anthropic's AI model).
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

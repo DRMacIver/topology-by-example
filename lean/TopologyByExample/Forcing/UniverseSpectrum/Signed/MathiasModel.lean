@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.UltrafilterTower.PPointTower
 /-!
 # A large tower family and an ultrafilter tower by three strict forcings
 
-Complete the construction of `ShortMathias.Model` over the common ground.
+Follow the iteration of `ShortMathias.Model` by one of two Souslin trees.
 In the last extension the cardinal preservation result gives a large tower
 family. Equality of the sets of reals preserves the ultrafilter tower.
 

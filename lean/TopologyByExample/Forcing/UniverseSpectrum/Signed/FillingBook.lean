@@ -16,9 +16,8 @@ Choose a filling family in the ground by CH. Use the ordinary listing
 of all names which pass the filling test at late stages. Failure of CH
 in each generic extension proves strictness.
 
-This adapts `FillingAxiom.Model` by Claude (Anthropic's AI model).
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

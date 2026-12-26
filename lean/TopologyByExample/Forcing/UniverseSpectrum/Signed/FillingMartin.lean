@@ -20,9 +20,8 @@ Bookkeeping for all small ccc posets on the free stages of the iteration
 gives the full axiom at ℵ₁ while the tower supplies a nontrivial
 automorphism. Failure of CH proves strictness for every generic.
 
-This adapts `FilledTowers.MartinRow` by Claude (Anthropic's AI model).
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

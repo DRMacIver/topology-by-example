@@ -17,7 +17,7 @@ import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 Choose the tree by diamond and list the names of the small orders.
 The test at each stage checks the chain condition of their product with
-that tree. The argument follows `NarrowColumns.CoherentStage`.
+that tree.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

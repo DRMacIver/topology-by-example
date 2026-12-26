@@ -17,8 +17,7 @@ import TopologyByExample.Forcing.Universe.QSet
 
 Diamond supplies a tree coding a suitable pair. Preservation lets us read
 the pair in each extension at the first step. Force with one of them to
-remove the uncountable Q-sets while retaining a Souslin tree. This is the
-second construction in `Tall.Models`.
+remove the uncountable Q-sets while retaining a Souslin tree.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

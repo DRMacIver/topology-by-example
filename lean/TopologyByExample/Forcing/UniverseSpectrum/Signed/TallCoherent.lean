@@ -24,11 +24,10 @@ import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 Use the tree from each intermediate model. The resulting extension
 simultaneously satisfies the colouring, separation, unpredictability and
-splitting columns principles. The calculation follows `NarrowColumns.CoherentModel`
-and the profile argument by Claude (Anthropic's AI model) in `SmallSplitting.NoTreeRow`.
+splitting columns principles.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

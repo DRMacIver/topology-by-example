@@ -27,8 +27,8 @@ preserves this. Hence `𝔟 = 𝔰 = ℵ₁`.
 If no Souslin trees are used, then all the posets are `σ`-centred, and a Souslin tree of the first
 model is preserved.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

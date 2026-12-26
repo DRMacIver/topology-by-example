@@ -16,7 +16,7 @@ public import TopologyByExample.Forcing.Examples.DominatingNumberBase
 
 Use one sentence for each field of the universe profile. Negative
 fields have the polarity of the profile, so the same Boolean vector
-works for the existing predicates and the ground-model comparisons.
+works for the predicates of the profile and the comparisons with the ground model.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/

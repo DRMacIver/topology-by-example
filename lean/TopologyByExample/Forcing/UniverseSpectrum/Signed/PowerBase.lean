@@ -17,7 +17,7 @@ import all TopologyByExample.Forcing.Examples.LargeMAModel
 
 Retain the stronger splitting conclusion for the next forcing. The
 continuum of each generic extension is at least ℵ_ω, which already
-witnesses strictness. This adapts the iteration in `SmallSplitting.Power`.
+witnesses strictness.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

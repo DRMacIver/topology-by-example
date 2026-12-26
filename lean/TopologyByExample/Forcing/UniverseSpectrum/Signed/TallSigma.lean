@@ -19,7 +19,7 @@ import TopologyByExample.Forcing.Universe.Realised
 
 Retain the old tree as well as the NSV preservation clause. This allows
 one iteration to supply both the three-step NSV model and the intermediate
-stage in the pair-of-trees model. The calculation follows `Tall.Models`.
+stage in the pair-of-trees model.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

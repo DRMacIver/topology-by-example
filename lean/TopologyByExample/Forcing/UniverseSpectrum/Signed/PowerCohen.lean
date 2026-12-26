@@ -19,11 +19,10 @@ import all TopologyByExample.Forcing.Examples.LargeMAModel
 Over any endpoint of the large iteration add one Cohen real by finite
 binary strings. The splitting argument works in any ground, and the
 cardinal calculation uses the stronger splitting property retained from
-the first step. This adapts `SmallSplitting.Power`, using the coding of
-strings by Claude (Anthropic's AI model) in `SmallSplitting.CohenReal`.
+the first step.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

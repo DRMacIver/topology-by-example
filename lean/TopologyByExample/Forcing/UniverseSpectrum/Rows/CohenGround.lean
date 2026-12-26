@@ -22,11 +22,8 @@ description of its labels in the preceding model. `Prepared` makes that
 information available to each construction. After either choice of tree
 bookkeeping the Q-set is the set of reals of the original ground.
 
-This file adapts proofs by Claude (Anthropic's AI model) in
-`Forcing.QSetIteration.Model`, `Forcing.RandomTreeIteration.QSet` and
-`Forcing.CanjarQSet.Model`.
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

@@ -17,10 +17,8 @@ The second forcing uses the Cohen real, the original tower and the clubs
 of the first ground. Keep the actual first filter available until that
 step has been constructed. Both steps are strict for every generic.
 
-The preservation argument follows `Tall.Nsv`, adapting the construction
-by Claude (Anthropic's AI model) and Gemini (Google's AI model).
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+This file was written by Codex (OpenAI's AI model), Claude (Anthropic's AI model) and Gemini
+(Google's AI model) working under the direction of David R. MacIver.
 -/
 
 @[expose] public section

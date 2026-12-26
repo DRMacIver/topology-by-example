@@ -16,10 +16,8 @@ The Hechler stages give the two inequalities. In the first recipe a ground
 splitting family survives. The second keeps a tower while raising splitting.
 Both accept a parameter for Souslin's hypothesis.
 
-This file adapts proofs by Claude (Anthropic's AI model) in
-`Forcing.HechlerQSet.Model` and `Forcing.TowerQSet.Model`.
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

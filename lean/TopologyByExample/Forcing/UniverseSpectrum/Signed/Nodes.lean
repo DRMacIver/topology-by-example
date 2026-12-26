@@ -17,11 +17,11 @@ import all TopologyByExample.Forcing.Universe.Realised
 # Three applications of the node forcing
 
 Keep the first stage in the recipe even though it preserves GCH.
-One preparation can feed each of the three iterations used in PnRows.
-The endpoint deductions adapt the proofs of PnRows.Rows.
+One preparation can feed each of the three iterations. They give models
+of covered nodes with `𝔱 > ℵ₁`, with `𝔱 = ℵ₁ < 𝔰` and with `𝔰 = ℵ₁ < 𝔟`.
 
-This file was written by Codex (OpenAI's AI model), adapting work by Claude (Anthropic's AI model)
-and Codex (OpenAI's AI model) under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section

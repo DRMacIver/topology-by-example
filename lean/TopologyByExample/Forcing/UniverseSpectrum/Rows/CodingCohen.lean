@@ -18,10 +18,8 @@ import TopologyByExample.Forcing.Universe.Splitting
 The Cohen sequence supplied by the preparation continues to escape the
 relevant tests. Its range remains nonmeagre.
 
-This file adapts proofs by Claude (Anthropic's AI model) in
-`Forcing.QSetIteration.Model`.
-
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

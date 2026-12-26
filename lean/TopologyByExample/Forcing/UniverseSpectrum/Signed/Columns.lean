@@ -20,7 +20,8 @@ The profile, the splitting columns and the inseparable steps are all
 read from exactly the same book and the same generic. The tree choice is
 a parameter of the book.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section

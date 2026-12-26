@@ -21,7 +21,6 @@ The first step produces the required tower number and power bounds. In
 each such extension choose a new schedule, with cofinally many Hechler
 stages among the tests for Martin's axiom. One stage already witnesses
 strictness, while the cofinal set gives the small dominating family.
-The construction and cardinal estimates follow `PaddedMartin.Mixed`.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
