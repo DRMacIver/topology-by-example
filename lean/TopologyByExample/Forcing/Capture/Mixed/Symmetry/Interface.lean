@@ -150,8 +150,9 @@ can be reassigned to discrete coordinates. -/
 structure Symmetry : Prop where
   /-- Support bounds for preparation conditions and for patterns at
   long limit cuts closed under the supports of the horizontal names. -/
-  move : ∃ f ∈ M.carrier, ∃ D ∈ M.carrier, (∀ p ∈ R.P, apply D p ⊆ aleph2In M.carrier ∧
-    HasInjectionIn M.carrier (apply D p) (aleph1In M.carrier)) ∧
+  move : ∃ f ∈ M.carrier, (aleph2In M.carrier).IsFunc (aleph2In M.carrier) f ∧
+    ∃ D ∈ M.carrier, (∀ p ∈ R.P, apply D p ⊆ aleph2In M.carrier ∧
+      HasInjectionIn M.carrier (apply D p) (aleph1In M.carrier)) ∧
     ∀ G, ∀ hg : IsGeneric R G, ∀ a, ∀ ha : a ∈ aleph2In M.carrier,
       (∀ j ∈ a, apply f j ∈ a) → Limit a → ¬Short M.carrier a →
       ∃ F ∈ (M.extend R hg).carrier,

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.PaneBridge
-public import TopologyByExample.Forcing.Capture.Mixed.Final.Transfer
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Interface
 public import TopologyByExample.Forcing.Capture.Mixed.Context.Sources
 public import TopologyByExample.Forcing.Capture.Mixed.Transition.Marking

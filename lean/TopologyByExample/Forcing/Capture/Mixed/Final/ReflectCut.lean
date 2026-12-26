@@ -289,7 +289,7 @@ private theorem definable2_realize4 {V : Set ZFSet.{u}} [TransitiveModel V]
 /-- Choose a reflecting ordinal `α ∈ M.carrier` for `φ₁ ∧ φ₂` containing `L₁.{E,T}`, `κ`,
 `L₁.code κ`, and every `L₁.code i`, `L₁.previousNames i` for `i ∈ κ`. -/
 theorem exists_reflect_stage_ground {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
+    (hg : IsGeneric (fullPrep M) G)
     (φ₁ φ₂ : ZFFormula) :
     let L₁ := sd.toSource.layout hg; let N₁ := M.extend _ hg; let κ := aleph2In M.carrier
     ∃ α ∈ M.carrier, α.IsOrdinal ∧
@@ -367,12 +367,12 @@ theorem exists_reflect_stage_ground {hP : PowerBase M} (sd : SourceData hP) {G :
 
 /-- Bundle the ground cardinal `B₀`, reflecting stage `α`, and long-limit pane `(θ, K₀, a)`. -/
 theorem exists_pane_and_bounds {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
+    (hg : IsGeneric (fullPrep M) G)
     {f X₀ α : ZFSet.{u}} (hfM : f ∈ M.carrier)
     (hf_func : (aleph2In M.carrier).IsFunc (aleph2In M.carrier) f)
     (hX₀M : X₀ ∈ M.carrier) (hX₀sz : HasInjectionIn M.carrier X₀ (aleph1In M.carrier))
     (hαM : α ∈ M.carrier) (hαO : α.IsOrdinal) :
-    let R := symPrep M.carrier (aleph2In M.carrier) aleph2In_mem
+    let R := fullPrep M
     ∃ B₀ θ K₀ a : ZFSet.{u},
       B₀ ∈ M.carrier ∧ IsCardinalIn M.carrier B₀ ∧ Pane M.carrier θ K₀ ∧
       X₀ ⊆ K₀ ∧ f ∈ K₀ ∧ aleph2In M.carrier ∈ K₀ ∧
@@ -392,7 +392,7 @@ theorem exists_pane_and_bounds {hP : PowerBase M} (sd : SourceData hP) {G : Set 
             powersetIn U.carrier (binPairs U.carrier) ∈ HThetaSpace U.carrier θ ∧
             powersetIn U.carrier (ZFSet.prod (binPairs U.carrier) ZFSet.omega) ∈
               HThetaSpace U.carrier θ) := by
-  let R := symPrep M.carrier (aleph2In M.carrier) aleph2In_mem
+  let R := fullPrep M
   obtain ⟨γ_hor, hγhM, hγhO, hγh⟩ := exists_ground_hor_tc_bound sd
   obtain ⟨γ_ord, hγoM, hγoO, hγo⟩ := exists_ground_order_tc_bound sd
   let N₁ := M.extend R hg; let : TransitiveModel N₁.carrier := N₁.model
@@ -484,7 +484,7 @@ theorem exists_pane_and_bounds {hP : PowerBase M} (sd : SourceData hP) {G : Set 
 /-- Transfer `Fits (L.hor hi) θ`, `Fits (L.order hH) θ`, and `binPairs` space membership from
 `κ` down to any proper cut `i ∈ κ`. -/
 theorem cut_fits_and_binPairs {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
+    (hg : IsGeneric (fullPrep M) G)
     {θ : ZFSet.{u}} (hhor_κ_fits : Fits ((sd.toSource.layout hg).hor (sd.toSource.last hg)) θ)
     (hWκ_ok : ∀ H_κ (hH_κ : IsGeneric ((sd.toSource.layout hg).hor (sd.toSource.last hg)) H_κ),
       let L := sd.toSource.layout hg; let W_κ := L.world hH_κ

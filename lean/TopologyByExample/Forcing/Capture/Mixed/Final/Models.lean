@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Mixed.Final.NoTreeTheorem
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.Capture.Mixed.Final.Transfer
+import TopologyByExample.Forcing.Capture.Mixed.Symmetry.HorizontalProfile
 import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Split
 import TopologyByExample.Forcing.PowerCollapse.Realised
 import TopologyByExample.Forcing.Universe.QSet
@@ -40,7 +41,7 @@ theorem history_capture_power_noTree {M : CTM.{u}} (hP : PowerBase M) :
     ∃ N : CTM.{u}, (withoutTree true false true true false true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ Nonempty (M.History N) := by
   obtain ⟨sd⟩ := exists_sourceData hP
-  let P₁ := symPrep M.carrier (aleph2In M.carrier) aleph2In_mem
+  let P₁ := fullPrep M
   obtain ⟨G₁, hG₁, -⟩ := exists_generic M P₁ P₁.one_mem_P
   let L := sd.toSource.layout hG₁
   let hκδ := sd.toSource.last hG₁
@@ -58,10 +59,10 @@ theorem history_capture_power_noTree {M : CTM.{u}} (hP : PowerBase M) :
     noNew_of_quiet ((hX₁.preserved hκδ).quiet hG₂)
   have hcov : OmegaCovers W.carrier N.carrier :=
     omegaCovers_of_noNew_aleph2CC W P₃ hord_nn hord_cc hG₃
-  have h3eq : alephNatIn N.carrier 3 = alephNatIn W.carrier 3 :=
-    aleph3In_eq_of_aleph2CC W P₃ hord_cc hG₃ hcov.aleph1
-  obtain ⟨hcell, hcont⟩ :=
-    cell_withoutTree_of_omegaCovers hcov hprof.cell hprof.continuum hprof.aleph3_inj h3eq
+  have hprofN : HorProfile N.carrier := hprof.of_omegaCovers hcov
+    (aleph3In_eq_of_aleph2CC P₃ hord_cc hG₃ hcov.aleph1)
+  have hcell : (withoutTree true false true true false true false false).Cell N.carrier :=
+    { hprofN.cell with }
   have hnoT : ¬ ExistsBinarySouslinTreeIn N.carrier :=
     fun ⟨T, hTN, hT⟩ ↦ no_binary_souslin_tree_final sd hG₁ hG₂ hG₃ hTN hT
   have hQ : ¬ ExistsQSetIn N.carrier := fun hQ ↦
@@ -69,7 +70,8 @@ theorem history_capture_power_noTree {M : CTM.{u}} (hP : PowerBase M) :
   have ht : TowerNumberEqAleph1In N.carrier := by
     by_contra ht
     exact hQ (existsQSetIn_of_not_towerNumberEqAleph1In ht)
-  exact ⟨N, holds_of_cell hcell (iff_of_true rfl hnoT) (iff_of_true rfl hQ) ht rfl rfl, hcont,
+  exact ⟨N, holds_of_cell hcell (iff_of_true rfl hnoT) (iff_of_true rfl hQ) ht rfl rfl,
+    hprofN.continuum,
     ⟨.cons (.ofGeneric M P₁ hG₁)
       (.cons (.ofGeneric _ P₂ hG₂) (.cons (.ofGeneric _ P₃ hG₃) (.nil _)))⟩⟩
 

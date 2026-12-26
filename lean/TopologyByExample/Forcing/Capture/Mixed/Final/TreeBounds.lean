@@ -6,7 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Final.BoundsCore
+import TopologyByExample.Forcing.Boolean.Uniform
+import TopologyByExample.Forcing.Capture.Mixed.Targets.Check
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
+import TopologyByExample.Forcing.Miller.Uniform
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -213,128 +216,16 @@ theorem pure_isRecord (r p l o : ℕ) :
     fun hr ↦ ⟨{ρ p, ZFSet.pair (ρ l) (ρ o)}, by rw [hr]; simp [ZFSet.pair],
       ZFSet.pair (ρ l) (ρ o), ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl), rfl, hr⟩⟩
 
-private theorem pairTestD0 : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
-    ∃ w ∈ ran (ρ 0), ZFSet.pair (ZFSet.pair (ρ 4) (ρ 5)) w ∈ ρ 0 ∧ ρ 3 ∈ w := by
-  have hv : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
-      ZFSet.pair (ZFSet.pair (ρ 5) (ρ 6)) (ρ 0) ∈ ρ 1 :=
-    (PureDelta0.bex_pair_mem 1 ((PureDelta0.isPair 7 8 1).and (PureDelta0.eq 0 2))).of_iff
-      fun ρ ↦ ⟨fun ⟨_, _, h, e, e'⟩ ↦ by
-        simp only [envCons_zero, envCons_succ] at e e'; rwa [e, e'] at h,
-        fun h ↦ ⟨_, _, h, rfl, rfl⟩⟩
-  exact .bex_ran 0 (hv.and (PureDelta0.mem 4 0))
-
-/-- Uniform `ZFFormula` for `ForcesEq P p τ₁ τ₂` in any transitive model `V`. -/
-theorem equality_uniform : ∃ φ : ZFFormula, ∀ {V : Set ZFSet.{u}} [TransitiveModel V]
-    (P : ForcingPoset V) (ρ : ℕ → ZFSet.{u}), (∀ i, ρ i ∈ V) →
-      ρ 0 = P.P → ρ 1 = P.le → (Realize V φ ρ ↔ ForcesEq P (ρ 2) (ρ 3) (ρ 4)) := by
-  obtain ⟨φ, hφ⟩ := (pureDelta0_isForcesEqApprox.{u}.and pairTestD0).toPureFormula.ex
-  refine ⟨φ, fun {V} _ P ρ hρ he hl ↦ ?_⟩
-  rw [hφ V (fun _ _ hu hv ↦ TransitiveModel.trans hu hv) _ hρ]
-  simp only [envCons_zero, envCons_succ, he, hl]
-  refine ⟨fun ⟨F, _, hf, w, _, hw, hp⟩ ↦ ?_, fun hp ↦ ?_⟩
-  · have ht := (isForcesEqApprox_iff_pureDelta0 P F).mpr hf
-    exact (ht.mem_apply_iff (mem_dom.mpr ⟨_, hw⟩)).mp ((apply_eq_of_mem ht.1 hw).symm ▸ hp)
-  · obtain ⟨F, hf, hv, hd⟩ := exists_forcesEqApprox_mem P (hρ 3) (hρ 4)
-    have hw := pair_apply_mem hv.1 hd
-    exact ⟨_, hf, (isForcesEqApprox_iff_pureDelta0 P F).mp hv, _,
-      mem_ran.mpr ⟨_, hw⟩, hw, (hv.mem_apply_iff hd).mpr hp⟩
-
-/-- Uniform `ZFFormula` for `ForcesMem P p τ₁ τ₂` in any transitive model `V`. -/
-theorem membership_uniform : ∃ φ : ZFFormula, ∀ {V : Set ZFSet.{u}} [TransitiveModel V]
-    (P : ForcingPoset V) (ρ : ℕ → ZFSet.{u}), (∀ i, ρ i ∈ V) →
-      ρ 0 = P.P → ρ 1 = P.le → (Realize V φ ρ ↔ ForcesMem P (ρ 2) (ρ 3) (ρ 4)) := by
-  obtain ⟨ψ, hψ⟩ := equality_uniform.{u}
-  have hr : PureFormula (fun T ρ ↦ Realize T ψ ρ) := ⟨ψ, fun _ _ _ _ ↦ Iff.rfl⟩
-  let shift : ℕ → ℕ := fun | 0 => 4 | 1 => 5 | 2 => 2 | 3 => 7 | _ => 1
-  obtain ⟨φ, hφ⟩ := (PureDelta0.mem 2 0).toPureFormula.and
-    (PureFormula.ball 0 ((PureDelta0.pair_mem 0 3 2).toPureFormula.imp
-      (PureFormula.bex 1 ((PureDelta0.pair_mem 0 1 3).toPureFormula.and
-        (PureFormula.bex_pair_mem 6 ((PureDelta0.mem 0 4).toPureFormula.and
-          ((PureDelta0.pair_mem 2 0 5).toPureFormula.and (hr.reindex shift))))))))
-  refine ⟨φ, fun {V} _ P ρ hρ he hl ↦ ?_⟩
-  rw [hφ V (fun _ _ ha hb ↦ TransitiveModel.trans ha hb) ρ hρ]
-  simp only [envCons_zero, envCons_succ, he, hl]; unfold ForcesMem
-  refine and_congr_right fun _ ↦ forall_congr' fun q ↦ imp_congr_right fun hq ↦
-    imp_congr_right fun _ ↦ exists_congr fun r ↦ and_congr_right fun hs ↦
-      and_congr_right fun _ ↦ exists_congr fun z ↦ exists_congr fun t ↦
-        and_congr_right fun hz ↦ and_congr_right fun _ ↦ and_congr_right fun _ ↦ ?_
-  have hzu : z ∈ V := TransitiveModel.trans
-    (TransitiveModel.trans (TransitiveModel.trans (hρ 4) hz)
-      (ZFSet.mem_pair.mpr (.inl rfl))) (ZFSet.mem_singleton.mpr rfl)
-  have htu : t ∈ V := TransitiveModel.trans
-    (TransitiveModel.trans (TransitiveModel.trans (hρ 4) hz)
-      (ZFSet.mem_pair.mpr (.inr rfl))) (ZFSet.mem_pair.mpr (.inr rfl))
-  exact hψ P _ (fun i ↦ by
-    rw [Function.comp_apply]; rcases shift i with _ | _ | _ | _ | j
-    exacts [htu, hzu, TransitiveModel.trans P.P_mem hs, TransitiveModel.trans P.P_mem hq, hρ j])
-    he hl
-
-/-- Uniform `ZFFormula` for `Forces P φ p ρ` in any transitive model `V`. -/
+/-- One formula expresses the forcing relation for `φ` in every transitive model. -/
 theorem forces_uniform (φ : ZFFormula) : ∃ ψ : ZFFormula, ∀ {V : Set ZFSet.{u}} [TransitiveModel V]
     (P : ForcingPoset V) (ρ : ℕ → ZFSet.{u}), (∀ i, ρ i ∈ V) →
       ρ 0 = P.P → ρ 1 = P.le →
       (Realize V ψ ρ ↔ Forces P φ (ρ 2) (fun i ↦ ρ (i + 3))) := by
-  induction φ with
-  | eq i j =>
-    obtain ⟨ψ, hψ⟩ := equality_uniform.{u}
-    let f : ℕ → ℕ := fun | 0 => 0 | 1 => 1 | 2 => 2 | 3 => i + 3 | _ => j + 3
-    refine ⟨ψ.reindex f, fun {V} _ P ρ hρ he hl ↦ ?_⟩
-    rw [realize_reindex, Forces]; exact hψ P _ (fun k ↦ hρ (f k)) he hl
-  | mem i j =>
-    obtain ⟨ψ, hψ⟩ := membership_uniform.{u}
-    let f : ℕ → ℕ := fun | 0 => 0 | 1 => 1 | 2 => 2 | 3 => i + 3 | _ => j + 3
-    refine ⟨ψ.reindex f, fun {V} _ P ρ hρ he hl ↦ ?_⟩
-    rw [realize_reindex, Forces]; exact hψ P _ (fun k ↦ hρ (f k)) he hl
-  | and φ₁ φ₂ ih₁ ih₂ =>
-    obtain ⟨a, ha⟩ := ih₁; obtain ⟨b, hb⟩ := ih₂
-    exact ⟨a.and b, fun {V} _ P ρ hρ he hl ↦ by
-      rw [realize_and, Forces, ha P ρ hρ he hl, hb P ρ hρ he hl]⟩
-  | not φ ih =>
-    obtain ⟨ψ, hψ⟩ := ih
-    let f : ℕ → ℕ := fun | 0 => 1 | 1 => 2 | 2 => 0 | n + 3 => n + 4
-    let r : PureFormula (fun T ρ ↦ Realize T ψ ρ) := ⟨ψ, fun _ _ _ _ ↦ Iff.rfl⟩
-    obtain ⟨χ, hχ⟩ := (PureDelta0.mem 2 0).toPureFormula.and
-      (PureFormula.ball 0 ((PureDelta0.pair_mem 0 3 2).toPureFormula.imp (r.reindex f).not))
-    refine ⟨χ, fun {V} _ P ρ hρ he hl ↦ ?_⟩
-    rw [hχ V (fun _ _ ha hb ↦ TransitiveModel.trans ha hb) ρ hρ, Forces]
-    simp only [envCons_zero, envCons_succ, he, hl]
-    refine and_congr_right fun _ ↦ forall_congr' fun q ↦ imp_congr_right fun hq ↦
-      imp_congr_right fun _ ↦ not_congr <| hψ P _ (fun k ↦ by
-        rw [Function.comp_apply]; rcases f k with _ | j
-        exacts [TransitiveModel.trans P.P_mem hq, hρ j]) he hl
-  | ex φ ih =>
-    obtain ⟨ψ, hψ⟩ := ih
-    obtain ⟨φN, hφN⟩ := pureFormula_isName.{u}
-    let f : ℕ → ℕ := fun | 0 => 3 | 1 => 4 | 2 => 1 | 3 => 0 | n + 4 => n + 6
-    let rn : PureFormula (fun T ρ ↦ Realize T φN ρ) := ⟨φN, fun _ _ _ _ ↦ Iff.rfl⟩
-    let rψ : PureFormula (fun T ρ ↦ Realize T ψ ρ) := ⟨ψ, fun _ _ _ _ ↦ Iff.rfl⟩
-    let g : ℕ → ℕ := fun | 0 => 3 | _ => 0
-    obtain ⟨χ, hχ⟩ := (PureDelta0.mem 2 0).toPureFormula.and
-      (PureFormula.ball 0 ((PureDelta0.pair_mem 0 3 2).toPureFormula.imp
-        (PureFormula.bex 1 ((PureDelta0.pair_mem 0 1 3).toPureFormula.and
-          ((rn.reindex g).and (rψ.reindex f)).ex))))
-    refine ⟨χ, fun {V} _ P ρ hρ he hl ↦ ?_⟩
-    rw [hχ V (fun _ _ ha hb ↦ TransitiveModel.trans ha hb) ρ hρ, Forces]
-    simp only [envCons_zero, envCons_succ, he, hl]
-    refine and_congr_right fun _ ↦ forall_congr' fun q ↦ imp_congr_right fun hq ↦
-      imp_congr_right fun _ ↦ exists_congr fun r ↦ and_congr_right fun hr ↦
-        and_congr_right fun _ ↦ exists_congr fun τ ↦ and_congr_right fun hτ ↦ ?_
-    have h1 := hφN V (fun _ _ ha hb ↦ TransitiveModel.trans ha hb)
-      (fun k ↦ envCons τ (envCons r (envCons q ρ)) (g k)) (fun k ↦ by
-        rcases g k with _ | _ | _ | j
-        exacts [hτ, TransitiveModel.trans P.P_mem hr, TransitiveModel.trans P.P_mem hq, hρ j])
-    have h2 := hψ P (fun k ↦ envCons τ (envCons r (envCons q ρ)) (f k)) (fun k ↦ by
-      rcases f k with _ | _ | _ | j
-      exacts [hτ, TransitiveModel.trans P.P_mem hr, TransitiveModel.trans P.P_mem hq, hρ j]) he hl
-    have hc3 : (fun i ↦ envCons τ (envCons r (envCons q ρ)) (f (i + 3))) =
-        envCons τ (fun i ↦ ρ (i + 3)) := funext fun i ↦ by cases i <;> rfl
-    refine and_congr ?_ (by rwa [hc3] at h2)
-    rw [show envCons τ (envCons r (envCons q ρ)) (g 0) = P.P from he,
-      show envCons τ (envCons r (envCons q ρ)) (g 1) = τ from rfl] at h1
-    exact h1.trans ⟨fun ⟨S, _, hx, hs⟩ ↦ IsNameSet.isName (fun _ ha _ hz ↦
-        let ⟨σ, p, he', ht, hp⟩ := hs _ ha _ hz; ⟨σ, ht, p, hp, he'⟩) hx,
-      fun hn ↦ let ⟨S, hs, hx, hv⟩ := IsName.exists_nameSet_mem P.P_mem hτ hn
-        ⟨S, hs, hx, fun a ha z hz ↦ let ⟨σ, ht, p, hp, he'⟩ := hv a ha z hz; ⟨σ, p, he', ht, hp⟩⟩⟩
+  obtain ⟨ψ, h⟩ := TreePoset.Uniform.forcing.{u} φ 0 1 2 (· + 3)
+  refine ⟨ψ, fun {V} _ P ρ hρ he hl ↦ (h V ρ hρ).trans ?_⟩
+  beta_reduce
+  rw [he, hl]
+  exact uniformForces_iff_forces P φ (hρ 2) fun i ↦ hρ (i + 3)
 
 /-- Uniform `ZFFormula` asserting in `HThetaSpace W θ` that `ρ 3 = record Q` and `ρ 4` forces
 `phiTree` at `[ρ 0, ρ 1, ρ 2, ρ 5]` over `(Q, HThetaSpace W θ)`. -/
@@ -425,23 +316,11 @@ theorem exists_unbounded_psiHor :
       by rw [realize_reindex, hcN]; exact hN_iff.mpr hN,
       by rw [realize_reindex, hce]; exact (hχ Q _ hmχ rfl rfl).mpr (by rwa [hsh])⟩⟩
 
-/-- Uniform `ZFFormula` for `ρ 0 = check (ρ 1) (ρ 2)` in any transitive model `V`. -/
+/-- One formula expresses `ρ 0 = check (ρ 1) (ρ 2)` in every transitive model. -/
 theorem check_uniform : ∃ φ : ZFFormula, ∀ {V : Set ZFSet.{u}} [TransitiveModel V]
-    (ρ : ℕ → ZFSet.{u}), (∀ i, ρ i ∈ V) → (Realize V φ ρ ↔ ρ 0 = check (ρ 1) (ρ 2)) := by
-  obtain ⟨φ, hφ⟩ := pureFormula_isCheck.{u}.reindex (fun | 0 => 1 | 1 => 2 | _ => 0)
-  refine ⟨φ, fun {V} _ ρ hρ ↦ ?_⟩
-  rw [hφ V (fun _ _ a b ↦ TransitiveModel.trans a b) ρ hρ]
-  refine ⟨fun ⟨f, _, hf, hv, hu⟩ ↦ (apply_eq_of_mem hf.1 hu).symm.trans (hf.apply_eq hv),
-    fun he ↦ ?_⟩
-  obtain ⟨θ, hθV, hθReg, hθ1, hpairH⟩ :=
-    exists_regular_uncountable_cardinal_with (M := V) (pair_mem (hρ 1) (hρ 2))
-  have hH := heredCardLtIn_isTransitive hθV hθReg.1
-  obtain ⟨f, hfH, hfv, hfu⟩ := exists_checkApprox_mem_heredCardLtIn hθV hθReg
-    (hθReg.1.1.mem_trans omega_mem_aleph1In hθ1)
-    (hH _ (hH _ hpairH (ZFSet.mem_pair.mpr (.inl rfl))) (ZFSet.mem_singleton.mpr rfl))
-    (hH _ (hH _ hpairH (ZFSet.mem_pair.mpr (.inr rfl))) (ZFSet.mem_pair.mpr (.inr rfl)))
-  exact ⟨f, ((mem_heredCardLtIn hθV hθReg.1).mp hfH).1, hfv, hfu.1,
-    by simpa only [Function.comp_apply, he] using hfu.2⟩
+    (ρ : ℕ → ZFSet.{u}), (∀ i, ρ i ∈ V) → (Realize V φ ρ ↔ ρ 0 = check (ρ 1) (ρ 2)) :=
+  let ⟨φ, h⟩ := checked_any.{u}
+  ⟨φ, fun {V} _ ρ hρ ↦ h V ρ hρ⟩
 
 /-- Any ordinal uniquely defined by `φ` in every `P`-generic extension of `V` from a single
 `P`-name `τ` is uniformly bounded below a single ordinal `γ ∈ V`. -/
@@ -653,10 +532,10 @@ theorem exists_phiCardInRecordTc :
 /-- Uniform ground ordinal bounding `cardIn N (tc (L.hor hκδ).P)`. -/
 theorem exists_ground_hor_tc_bound {hP : PowerBase M} (sd : SourceData hP) :
     ∃ γ ∈ M.carrier, γ.IsOrdinal ∧
-      ∀ G (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G),
+      ∀ G (hg : IsGeneric (fullPrep M) G),
         cardIn (M.extend _ hg).carrier (tc ((sd.toSource.layout hg).hor (sd.toSource.last hg)).P) ∈
           γ := by
-  let R := symPrep M.carrier (aleph2In M.carrier) aleph2In_mem
+  let R := fullPrep M
   obtain ⟨E_name, ⟨hEM, hEN⟩, hEval⟩ := sd.toSource.horizontal
   let κ := aleph2In M.carrier; have hκM : κ ∈ M.carrier := aleph2In_mem
   let τ := opairName R.one E_name (check R.one κ)
@@ -809,7 +688,7 @@ private theorem exists_ground_order_tc_bound_sup {V : Set ZFSet.{u}} [Transitive
 /-- Uniform ground ordinal bounding `cardIn W (tc (L.order hH).P)`. -/
 theorem exists_ground_order_tc_bound {hP : PowerBase M} (sd : SourceData hP) :
     ∃ γ ∈ M.carrier, γ.IsOrdinal ∧
-      ∀ G (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G),
+      ∀ G (hg : IsGeneric (fullPrep M) G),
       ∀ H (hH : IsGeneric ((sd.toSource.layout hg).hor (sd.toSource.last hg)) H),
         cardIn ((sd.toSource.layout hg).world hH).carrier
           (tc ((sd.toSource.layout hg).order hH).P) ∈ γ := by
@@ -895,7 +774,7 @@ theorem exists_ground_order_tc_bound {hP : PowerBase M} (sd : SourceData hP) :
             envOfList [β, Q.P, Q.le, Q.one, c] from funext fun i ↦ by
               rcases i with _ | _ | _ | _ | _ | _ <;> rfl]
            exact (hSup Q hβV hcV).mpr h⟩⟩
-  let R := symPrep M.carrier (aleph2In M.carrier) aleph2In_mem
+  let R := fullPrep M
   obtain ⟨E_name, ⟨hEM, hEN⟩, hEval⟩ := sd.toSource.horizontal
   obtain ⟨T_name, ⟨hTM, hTN⟩, hTval⟩ := sd.toSource.patterns
   let κ := aleph2In M.carrier; have hκM : κ ∈ M.carrier := aleph2In_mem

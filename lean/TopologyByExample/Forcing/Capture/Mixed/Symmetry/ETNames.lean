@@ -121,11 +121,11 @@ theorem isSubOrder_all_iff {W : Set ZFSet.{u}} [TransitiveModel W]
 theorem exists_iterPoset_names (_hP : PowerBase M)
     {B_e_name f_name : ZFSet.{u}}
     (hBem : B_e_name ∈ M.carrier)
-    (hBen : IsName (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem).P B_e_name)
+    (hBen : IsName (fullPrep M).P B_e_name)
     (hfm : f_name ∈ M.carrier)
-    (hfn : IsName (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem).P f_name)
-    (hgb : ∀ G (hG : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G),
-      GoodBookIn (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hG).carrier
+    (hfn : IsName (fullPrep M).P f_name)
+    (hgb : ∀ G (hG : IsGeneric (fullPrep M) G),
+      GoodBookIn (M.extend (fullPrep M) hG).carrier
         (val G f_name) (val G B_e_name) (aleph2In M.carrier)) :
     let κ := aleph2In M.carrier
     let R := symPrep M.carrier κ aleph2In_mem

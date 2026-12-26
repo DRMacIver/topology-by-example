@@ -190,8 +190,8 @@ in every `symPrep`-generic extension of a `PowerBase M` ground model. -/
 theorem exists_goodBook_name (hP : PowerBase M)
     {B_e_name : ZFSet.{u}}
     (hBem : B_e_name ∈ M.carrier)
-    (hBen : IsName (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem).P B_e_name)
-    (hBe_eq : ∀ G (hG : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G),
+    (hBen : IsName (fullPrep M).P B_e_name)
+    (hBe_eq : ∀ G (hG : IsGeneric (fullPrep M) G),
       let κ := aleph2In M.carrier
       let G_prep := (prodInl (prep (aleph2In_mem (M := M.carrier)) false)
         (tokPoset M.carrier κ aleph2In_mem)).preimage G

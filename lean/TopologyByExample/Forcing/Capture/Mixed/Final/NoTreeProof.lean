@@ -36,208 +36,39 @@ open CaptureThreads CaptureCuts CaptureMarks CaptureEvents TreePoset FormulaMeta
 
 variable {M : CTM.{u}}
 
-/-- A product forcing being ccc implies its first factor is ccc. -/
-theorem hasCCC_fst_of_prod {V : Set ZFSet.{u}} [TransitiveModel V]
-    {P Q : ForcingPoset V} (h : HasCCC V (prodPoset P Q)) : HasCCC V P := by
-  intro A hAV hA
-  let B := ZFSet.sep (fun z ↦ ∃ p ∈ A, z = ZFSet.pair p Q.one) (ZFSet.prod A {Q.one})
-  have hBV : B ∈ V := sep_mem_of_definable (by have := Q.one_mem; zfdef)
-    (prod_mem hAV (singleton_mem Q.one_mem))
-  have hBanti : (prodPoset P Q).IsAntichain B :=
-    ⟨fun _ hz ↦ let ⟨_, p, hpA, he⟩ := ZFSet.mem_sep.mp hz
-        he ▸ ZFSet.pair_mem_prod.mpr ⟨hA.1 hpA, Q.one_mem_P⟩,
-     fun _ hz₁ _ hz₂ hne ⟨r, hr, h1', h2'⟩ ↦ by
-        obtain ⟨_, p₁, hp₁, rfl⟩ := ZFSet.mem_sep.mp hz₁
-        obtain ⟨_, p₂, hp₂, rfl⟩ := ZFSet.mem_sep.mp hz₂
-        obtain ⟨rp, _, _, _, rfl⟩ := ZFSet.mem_prod.mp hr
-        exact hA.2 p₁ hp₁ p₂ hp₂ (fun he ↦ hne (he ▸ rfl))
-          ⟨rp, (prodPoset_le_iff.mp h1').1.mem_left,
-            (prodPoset_le_iff.mp h1').1, (prodPoset_le_iff.mp h2').1⟩⟩
-  exact hasInjectionIn_trans hAV hBV omega_mem
-    ⟨ZFSet.pairSep (fun p z ↦ z = ZFSet.pair p Q.one) A B,
-      pairSep_mem (by have := Q.one_mem; zfdef) hAV hBV,
-      ⟨Filling.pairSep_subset, fun p hp ↦ ⟨ZFSet.pair p Q.one,
-        Filling.pair_mem_pairSep.mpr ⟨hp, ZFSet.mem_sep.mpr
-          ⟨ZFSet.pair_mem_prod.mpr ⟨hp, ZFSet.mem_singleton.mpr rfl⟩, p, hp, rfl⟩, rfl⟩,
-        fun _ hz ↦ (Filling.pair_mem_pairSep.mp hz).2.2⟩⟩,
-      fun _ _ _ _ _ _ h1 h2 ↦ (ZFSet.pair_inj.mp
-        ((Filling.pair_mem_pairSep.mp h1).2.2.symm.trans (Filling.pair_mem_pairSep.mp h2).2.2)).1⟩
-    (h B hBV hBanti)
-
 /-- Every uncountable set inside a transitive model contains an `ℵ₁`-sized subset. -/
-theorem exists_subset_aleph1_of_not_countable {V : Set ZFSet.{u}} [TransitiveModel V]
-    {X : ZFSet.{u}} (hXV : X ∈ V) (hunc : ¬ IsCountableIn V X) :
+theorem exists_subset_aleph1_of_not_countable {V : Set ZFSet.{u}}
+    [TransitiveModel V] {X : ZFSet.{u}} (hX : X ∈ V) (hunc : ¬ IsCountableIn V X) :
     ∃ Y ∈ V, Y ⊆ X ∧ HasInjectionIn V Y (aleph1In V) ∧ ¬ IsCountableIn V Y := by
-  have h1V : aleph1In V ∈ V := aleph1In_mem
-  let κ := cardIn V X; have hκO := isOrdinal_cardIn hXV
-  obtain ⟨f, hfV, hff, hfinj⟩ := hasInjectionIn_cardIn hXV
-  let R := ran f; have hRV := ran_mem hfV
-  have hRsub : R ⊆ κ := fun _ hy ↦ let ⟨_, hx⟩ := mem_ran.mp hy
-    (ZFSet.pair_mem_prod.mp (hff.1 hx)).2
-  classical
-  let step : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} := fun _ h ↦
-    if hn : ∃ y ∈ R, y ∉ ran h then
-      (exists_mem_min_ord hκO (P := fun y ↦ y ∈ R ∧ y ∉ ran h)
-        ⟨hn.choose, hRsub hn.choose_spec.1, hn.choose_spec⟩).choose else ∅
-  have hstep_iff (a h r : ZFSet.{u}) : r = step a h ↔
-      ((∃ y ∈ R, y ∉ ran h) ∧ r ∈ R ∧ r ∉ ran h ∧ ∀ z ∈ R, z ∉ ran h → r ⊆ z) ∨
-      ((¬ ∃ y ∈ R, y ∉ ran h) ∧ r = ∅) := by
-    unfold step; by_cases hn : ∃ y ∈ R, y ∉ ran h
-    · rw [dite_eq_left hn]
-      obtain ⟨-, ⟨hmR, hmN⟩, hmmin⟩ := (exists_mem_min_ord hκO (P := fun y ↦ y ∈ R ∧ y ∉ ran h)
-        ⟨hn.choose, hRsub hn.choose_spec.1, hn.choose_spec⟩).choose_spec
-      have hmin : ∀ z ∈ R, z ∉ ran h → _ ⊆ z := fun z hzR hzN ↦
-        (ZFSet.IsOrdinal.mem_trichotomous (hκO.mem (hRsub hzR)) (hκO.mem (hRsub hmR))).elim
-          (fun hlt ↦ (hmmin z hlt ⟨hzR, hzN⟩).elim)
-          (fun he ↦ he.elim (fun heq ↦ heq ▸ subset_rfl)
-            (fun hgt ↦ (hκO.mem (hRsub hzR)).subset_of_mem hgt))
-      exact ⟨fun he ↦ .inl ⟨hn, he ▸ hmR, he ▸ hmN, he ▸ hmin⟩,
-        fun h ↦ h.elim (fun ⟨_, hrR, hrN, hrmin⟩ ↦ ZFSet.ext fun w ↦
-          ⟨fun hw ↦ hrmin _ hmR hmN hw, fun hw ↦ hmin r hrR hrN hw⟩) (fun ⟨hno, _⟩ ↦ (hno hn).elim)⟩
-    · rw [dite_eq_right hn]
-      exact ⟨fun he ↦ .inr ⟨hn, he⟩, fun h ↦ h.elim (fun ⟨hx, _⟩ ↦ (hn hx).elim) And.right⟩
-  have hstep_mem : ∀ a ∈ V, ∀ h ∈ V, step a h ∈ V := fun _ _ h _ ↦ by
-    unfold step; split_ifs with hn
-    · exact TransitiveModel.trans hRV (exists_mem_min_ord hκO (P := fun y ↦ y ∈ R ∧ y ∉ ran h)
-        ⟨hn.choose, hRsub hn.choose_spec.1, hn.choose_spec⟩).choose_spec.2.1.1
-    · exact empty_mem V
-  have hstep_def : Definable3 V (fun a h r ↦ r = step a h) :=
-    (by zfdef : Definable3 V fun _ h r ↦
-      ((∃ y ∈ R, ¬ ∃ u ∈ V, ZFSet.pair u y ∈ h) ∧ r ∈ R ∧ (¬ ∃ u ∈ V, ZFSet.pair u r ∈ h) ∧
-        ∀ z ∈ R, (¬ ∃ u ∈ V, ZFSet.pair u z ∈ h) → r ⊆ z) ∨
-      ((¬ ∃ y ∈ R, ¬ ∃ u ∈ V, ZFSet.pair u y ∈ h) ∧ r = ∅)).of_iff fun ρ hρ ↦ by
-      have hm {y : ZFSet.{u}} : y ∈ ran (ρ 1) ↔ ∃ u ∈ V, ZFSet.pair u y ∈ ρ 1 :=
-        mem_ran.trans ⟨fun ⟨u, hu⟩ ↦ ⟨u, TransitiveModel.trans (TransitiveModel.trans
-            (TransitiveModel.trans (hρ 1) hu) (ZFSet.mem_pair.mpr (.inl rfl)))
-            (ZFSet.mem_singleton.mpr rfl), hu⟩, fun ⟨u, _, hu⟩ ↦ ⟨u, hu⟩⟩
-      simp only [hstep_iff (ρ 0) (ρ 1) (ρ 2), hm]
-  have hwf_mem (α : ZFSet.{u}) (hα : α ∈ V) := wfRec_mem hstep_mem hstep_def hα
-  have hwf_def := wfRec_definable hstep_mem hstep_def
-  have hgr_mem (α : ZFSet.{u}) (hα : α ∈ V) : wfRecGraph step α ∈ V := by
-    obtain ⟨S, hSV, hSiff⟩ := replacement_of_definable
-      (by zfdef [hwf_def] : Definable2 V fun β p ↦ ∃ r ∈ V, r = wfRec step β ∧ p = ZFSet.pair β r)
-      hα fun β hβ ↦ ⟨ZFSet.pair β (wfRec step β),
-        ⟨pair_mem (TransitiveModel.trans hα hβ) (hwf_mem β (TransitiveModel.trans hα hβ)),
-          _, hwf_mem β (TransitiveModel.trans hα hβ), rfl, rfl⟩,
-        fun _ ⟨_, _, _, hr, hp⟩ ↦ hp.trans (by rw [hr])⟩
-    have hgeq : S = wfRecGraph step α := ZFSet.ext fun p ↦ by
-      rw [hSiff, mem_wfRecGraph]
-      exact ⟨fun ⟨_, β, hβ, _, _, hr, hp⟩ ↦ ⟨β, hβ, hp.trans (by rw [hr])⟩,
-        fun ⟨β, hβ, hp⟩ ↦ ⟨hp ▸ pair_mem (TransitiveModel.trans hα hβ)
-          (hwf_mem β (TransitiveModel.trans hα hβ)), β, hβ, _,
-          hwf_mem β (TransitiveModel.trans hα hβ), rfl, hp⟩⟩
-    exact hgeq ▸ hSV
-  have hsurj_absurd {γ : ZFSet.{u}} (hγV : γ ∈ V) (hγCnt : IsCountableIn V γ)
-      (hδR : ∀ δ ∈ γ, wfRec step δ ∈ R) (hcov : ∀ r ∈ R, r ∈ ran (wfRecGraph step γ)) : False := by
-    have _ := hgr_mem γ hγV
-    exact hunc (hasInjectionIn_trans hXV hRV omega_mem
-      ⟨f, hfV, ⟨fun _ hz ↦ by
-          obtain ⟨x, hx, y, _, rfl⟩ := ZFSet.mem_prod.mp (hff.1 hz)
-          exact ZFSet.pair_mem_prod.mpr ⟨hx, mem_ran.mpr ⟨x, hz⟩⟩, hff.2⟩,
-        fun x₁ hx₁ x₂ hx₂ y hy ↦ hfinj x₁ hx₁ x₂ hx₂ y (hRsub hy)⟩
-      (hasInjectionIn_trans hRV hγV omega_mem
-        (hasInjectionIn_of_hasSurjectionIn hRV hγV
-          ⟨ZFSet.sep (fun p ↦ ∃ δ ∈ γ, ∃ r ∈ R, p = ZFSet.pair δ r ∧ p ∈ wfRecGraph step γ)
-              (ZFSet.prod γ R), sep_mem_of_definable (by zfdef) (prod_mem hγV hRV),
-            ⟨fun _ h ↦ ZFSet.sep_subset h, fun δ hδ ↦ ⟨wfRec step δ, ZFSet.mem_sep.mpr
-                ⟨ZFSet.pair_mem_prod.mpr ⟨hδ, hδR δ hδ⟩, δ, hδ, _, hδR δ hδ, rfl,
-                  mem_wfRecGraph.mpr ⟨δ, hδ, rfl⟩⟩,
-              fun _ hr' ↦ by
-                obtain ⟨_, _, _, _, he, hgr⟩ := (ZFSet.mem_sep.mp hr').2
-                obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-                obtain ⟨_, _, he'⟩ := mem_wfRecGraph.mp hgr
-                obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he'; rfl⟩⟩,
-            fun r hr ↦ by
-              obtain ⟨δ, hδr⟩ := mem_ran.mp (hcov r hr)
-              obtain ⟨δ', hδ', he⟩ := mem_wfRecGraph.mp hδr
-              obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-              exact ⟨δ, hδ', ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hδ', hr⟩,
-                δ, hδ', _, hr, rfl, hδr⟩⟩⟩) hγCnt))
-  have hwf_ne : ∀ α ∈ aleph1In V, ∃ y ∈ R, y ∉ ran (wfRecGraph step α) := fun α hα ↦ by
-    by_contra hno; push Not at hno
-    by_cases hAll : ∀ β ∈ α, wfRec step β ∈ R
-    · exact hsurj_absurd (TransitiveModel.trans h1V hα)
-        (hasInjectionIn_of_mem_cardSuccIn omega_mem hα) hAll (fun r hr ↦ hno r hr)
-    · push Not at hAll; obtain ⟨β, hβα, hβnR⟩ := hAll
-      obtain ⟨γ, hγα, hγno, hγmin⟩ := exists_mem_min_ord (isCardinalIn_aleph1In.1.mem hα)
-        (P := fun γ ↦ ¬ ∃ y ∈ R, y ∉ ran (wfRecGraph step γ))
-        ⟨β, hβα, ((hstep_iff β _ _).mp (wfRec_eq step β)).elim
-          (fun ⟨_, h, _⟩ ↦ (hβnR h).elim) And.left⟩
-      push Not at hγno
-      exact hsurj_absurd (TransitiveModel.trans (TransitiveModel.trans h1V hα) hγα)
-        (hasInjectionIn_of_mem_cardSuccIn omega_mem (isCardinalIn_aleph1In.1.mem_trans hγα hα))
-        (fun δ hδ ↦ ((hstep_iff δ _ _).mp (wfRec_eq step δ)).elim
-          (fun h ↦ h.2.1) (fun ⟨hn, _⟩ ↦ (hn (by by_contra hc; exact hγmin δ hδ hc)).elim))
-        (fun r hr ↦ hγno r hr)
-  have hwf_strict : ∀ α ∈ aleph1In V, wfRec step α ∈ R ∧ ∀ β ∈ α, wfRec step β ≠ wfRec step α :=
-    fun α hα ↦ ((hstep_iff α _ _).mp (wfRec_eq step α)).elim
-      (fun ⟨_, hrR, hrN, _⟩ ↦ ⟨hrR, fun β hβ he ↦
-        hrN (mem_ran.mpr ⟨β, mem_wfRecGraph.mpr ⟨β, hβ, by rw [he]⟩⟩)⟩)
-      (fun ⟨hno, _⟩ ↦ (hno (hwf_ne α hα)).elim)
-  let g := ZFSet.pairSep (fun α r ↦ r = wfRec step α) (aleph1In V) R
-  have hgV : g ∈ V := pairSep_mem hwf_def h1V hRV
-  have hgf : ZFSet.IsFunc (aleph1In V) R g :=
-    ⟨Filling.pairSep_subset, fun α hα ↦ ⟨_, Filling.pair_mem_pairSep.mpr
-      ⟨hα, (hwf_strict α hα).1, rfl⟩, fun _ hr ↦ (Filling.pair_mem_pairSep.mp hr).2.2⟩⟩
-  have hginj : ∀ α₁ ∈ aleph1In V, ∀ α₂ ∈ aleph1In V, ∀ r,
-      ZFSet.pair α₁ r ∈ g → ZFSet.pair α₂ r ∈ g → α₁ = α₂ := fun α₁ h₁ α₂ h₂ _ hp₁ hp₂ ↦ by
-    have he₁ := (Filling.pair_mem_pairSep.mp hp₁).2.2
-    have he₂ := (Filling.pair_mem_pairSep.mp hp₂).2.2
-    rcases ZFSet.IsOrdinal.mem_trichotomous (isCardinalIn_aleph1In.1.mem h₁)
-      (isCardinalIn_aleph1In.1.mem h₂) with hlt | heq | hgt
-    · exact ((hwf_strict α₂ h₂).2 α₁ hlt (he₁.symm.trans he₂)).elim
-    · exact heq
-    · exact ((hwf_strict α₁ h₁).2 α₂ hgt (he₂.symm.trans he₁)).elim
-  let Y := ZFSet.sep (fun x ↦ ∃ α ∈ aleph1In V, ∃ r ∈ R, ZFSet.pair α r ∈ g ∧ ZFSet.pair x r ∈ f) X
-  have hYV : Y ∈ V := sep_mem_of_definable (by zfdef) hXV
-  exact ⟨Y, hYV, ZFSet.sep_subset,
-    ⟨ZFSet.pairSep (fun x α ↦ ∃ r ∈ R, ZFSet.pair α r ∈ g ∧ ZFSet.pair x r ∈ f) Y (aleph1In V),
-      pairSep_mem (by zfdef) hYV h1V, ⟨Filling.pairSep_subset, fun x hx ↦ by
-        obtain ⟨_, α, hα, r, hrR, hαr, hxr⟩ := ZFSet.mem_sep.mp hx
-        exact ⟨α, Filling.pair_mem_pairSep.mpr ⟨hx, hα, r, hrR, hαr, hxr⟩, fun _ hα' ↦ by
-          obtain ⟨_, hα'm, r', _, hα'r', hxr'⟩ := Filling.pair_mem_pairSep.mp hα'
-          exact hginj _ hα'm α hα r
-            (((hff.2 x (ZFSet.sep_subset hx)).unique hxr' hxr) ▸ hα'r') hαr⟩⟩,
-      fun x₁ hx₁ x₂ hx₂ α hα h1 h2 ↦ by
-        obtain ⟨_, _, r₁, hr₁R, hαr₁, hx₁r₁⟩ := Filling.pair_mem_pairSep.mp h1
-        obtain ⟨_, _, r₂, _, hαr₂, hx₂r₂⟩ := Filling.pair_mem_pairSep.mp h2
-        exact hfinj x₁ (ZFSet.sep_subset hx₁) x₂ (ZFSet.sep_subset hx₂) r₁ (hRsub hr₁R) hx₁r₁
-          (((hgf.2 α hα).unique hαr₁ hαr₂) ▸ hx₂r₂)⟩,
-    fun hYcnt ↦ not_hasInjectionIn_cardSuccIn omega_mem
-      (hasInjectionIn_trans h1V hYV omega_mem
-        ⟨ZFSet.pairSep (fun α x ↦ ∃ r ∈ R, ZFSet.pair α r ∈ g ∧ ZFSet.pair x r ∈ f)
-            (aleph1In V) Y,
-          pairSep_mem (by zfdef) h1V hYV, ⟨⟨Filling.pairSep_subset, fun α hα ↦ by
-            obtain ⟨r, hαr, -⟩ := hgf.2 α hα
-            have hrR := (ZFSet.pair_mem_prod.mp (hgf.1 hαr)).2
-            obtain ⟨x, hxr⟩ := mem_ran.mp hrR
-            have hxX := (ZFSet.pair_mem_prod.mp (hff.1 hxr)).1
-            have hxY : x ∈ Y := ZFSet.mem_sep.mpr ⟨hxX, α, hα, r, hrR, hαr, hxr⟩
-            exact ⟨x, Filling.pair_mem_pairSep.mpr ⟨hα, hxY, r, hrR, hαr, hxr⟩, fun _ hx' ↦ by
-              obtain ⟨_, hx'Y, r', _, hαr', hx'r'⟩ := Filling.pair_mem_pairSep.mp hx'
-              exact hfinj _ (ZFSet.sep_subset hx'Y) x hxX r (hRsub hrR)
-                (((hgf.2 α hα).unique hαr' hαr) ▸ hx'r') hxr⟩⟩,
-          fun α₁ hα₁ α₂ hα₂ x hx h1 h2 ↦ by
-            obtain ⟨_, _, r₁, _, hα₁r₁, hxr₁⟩ := Filling.pair_mem_pairSep.mp h1
-            obtain ⟨_, _, r₂, _, hα₂r₂, hxr₂⟩ := Filling.pair_mem_pairSep.mp h2
-            exact hginj α₁ hα₁ α₂ hα₂ r₁ hα₁r₁
-              (((hff.2 x (ZFSet.sep_subset hx)).unique hxr₁ hxr₂) ▸ hα₂r₂)⟩⟩ hYcnt)⟩
+  obtain ⟨f, hf, hi⟩ := hasInjectionIn_aleph1_of_not_isCountableIn hX hunc
+  have hr := ran_mem hf
+  have hs : ran f ⊆ X := fun _ hy ↦ let ⟨_, h⟩ := mem_ran.mp hy
+    (ZFSet.pair_mem_prod.mp (hi.1.1 h)).2
+  have hg : ZFSet.IsFunc (aleph1In V) (ran f) f := ⟨fun z hz ↦ by
+    obtain ⟨a, ha, b, -, rfl⟩ := ZFSet.mem_prod.mp (hi.1.1 hz)
+    exact ZFSet.pair_mem_prod.mpr ⟨ha, mem_ran.mpr ⟨a, hz⟩⟩, hi.1.2⟩
+  refine ⟨ran f, hr, hs, hasInjectionIn_of_hasSurjectionIn hr aleph1In_mem
+    ⟨f, hf, hg, fun y hy ↦ ?_⟩, fun hc ↦ not_isCountableIn_aleph1In (M := V)
+    (hasInjectionIn_trans aleph1In_mem hr omega_mem
+      ⟨f, hf, hg, fun a ha b hb y hy ↦ hi.2 a ha b hb y (hs hy)⟩ hc)⟩
+  obtain ⟨a, h⟩ := mem_ran.mp hy
+  exact ⟨a, (ZFSet.pair_mem_prod.mp (hi.1.1 h)).1, h⟩
 
 /-- Lift a `Pane M.carrier θ K₀` identity bridge across `symPrep`. -/
 theorem lift_identity_bridge {hP : PowerBase M} (sd : SourceData hP) {G G' : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
-    (hg' : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G')
+    (hg : IsGeneric (fullPrep M) G)
+    (hg' : IsGeneric (fullPrep M) G')
     {θ K₀ a D : ZFSet.{u}} (hPane : Pane M.carrier θ K₀)
-    (hR : Fits (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) θ)
-    (hRP : (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem).P ∈ K₀)
-    (hRle : (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem).le ∈ K₀)
-    (hR1 : (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem).one ∈ K₀)
+    (hR : Fits (fullPrep M) θ)
+    (hRP : (fullPrep M).P ∈ K₀)
+    (hRle : (fullPrep M).le ∈ K₀)
+    (hR1 : (fullPrep M).one ∈ K₀)
     (hDK : D ∈ K₀) (ha_eq : a = K₀ ∩ aleph2In M.carrier)
-    (hD_sz : ∀ p ∈ (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem).P,
+    (hD_sz : ∀ p ∈ (fullPrep M).P,
       apply D p ⊆ aleph2In M.carrier ∧ HasInjectionIn M.carrier (apply D p) (aleph1In M.carrier))
-    (hagree : ∀ p ∈ (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem).P,
+    (hagree : ∀ p ∈ (fullPrep M).P,
       apply D p ⊆ a → (p ∈ G ↔ p ∈ G')) :
-    let R := symPrep M.carrier (aleph2In M.carrier) aleph2In_mem
+    let R := fullPrep M
     ∃ b₁ : PaneBridge (M.extend R hg).carrier (M.extend R hg').carrier θ (genericSubmodel R K₀ G),
       (∀ τ ∈ K₀, IsName R.P τ → b₁.map (val G τ) = val G' τ) ∧ (∀ x ∈ K₀, b₁.map x = x) :=
   lift_bridge (PaneBridge.refl hPane) hR hRP hRle hR1 sd.toSource.cc hR rfl rfl rfl hg hg'
@@ -247,7 +78,7 @@ theorem lift_identity_bridge {hP : PowerBase M} (sd : SourceData hP) {G G' : Set
 
 /-- Derive unbounded forcing of `phiTree` from a generic Souslin tree `T`. -/
 theorem exists_unbounded_tree_forcing {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
+    (hg : IsGeneric (fullPrep M) G)
     {X₁ : ZFSet.{u}} (hX₁ : (sd.toSource.layout hg).Guided X₁) {H_κ : Set ZFSet.{u}}
     (hH_κ : IsGeneric ((sd.toSource.layout hg).hor (sd.toSource.last hg)) H_κ)
     {J_κ : Set ZFSet.{u}} (hJ_κ : IsGeneric ((sd.toSource.layout hg).order hH_κ) J_κ)
@@ -267,7 +98,7 @@ theorem exists_unbounded_tree_forcing {hP : PowerBase M} (sd : SourceData hP) {G
     ((ccc_aleph1In_eq _ _ ((sd.chainAt hg).hor_ccc hκδ) hH_κ).trans (sd.toSource.first hg)))
   have hO1 : O.one = ∅ := (L₁.live hH_κ).top
   let : TransitiveModel (genericExtension M.carrier
-    (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem).P G) := (M.extend _ hg).model
+    (fullPrep M).P G) := (M.extend _ hg).model
   let : TransitiveModel (genericExtension W_κ.carrier O.P J_κ) := U.model
   have hsub := (subset_genericExtension _ hg.one_mem).trans (subset_genericExtension _ hH_κ.one_mem)
   have hcM : ∀ x ∈ M.carrier, check (∅ : ZFSet.{u}) x ∈ M.carrier :=
@@ -301,7 +132,7 @@ theorem exists_unbounded_tree_forcing {hP : PowerBase M} (sd : SourceData hP) {G
 
 /-- Extract `p₀ ∈ H_κ` forcing `exists_unbounded_psiHor` unboundedly in `L₁.hor hκδ`. -/
 theorem exists_hor_forcing_unbounded {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
+    (hg : IsGeneric (fullPrep M) G)
     {H_κ : Set ZFSet.{u}}
     (hH_κ : IsGeneric ((sd.toSource.layout hg).hor (sd.toSource.last hg)) H_κ)
     {r₀ η_r₀ η_T τ_T : ZFSet.{u}}
@@ -364,7 +195,7 @@ theorem exists_hor_forcing_unbounded {hP : PowerBase M} (sd : SourceData hP) {G 
 /-- Upgrade unbounded forcing of `phiTree` at `(p₀, r₀)` to
 `ForcesInHTheta (L₁.hor hκδ) θ psiHor p₀ [...]`. -/
 theorem forcesInHTheta_psiHor_of_unbounded {hP : PowerBase M} (sd : SourceData hP)
-    {G : Set ZFSet.{u}} (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
+    {G : Set ZFSet.{u}} (hg : IsGeneric (fullPrep M) G)
     {X₁ : ZFSet.{u}} (hX₁ : (sd.toSource.layout hg).Guided X₁) {θ p₀ η_r₀ η_T : ZFSet.{u}}
     (hθN : HThetaSize (M.extend _ hg).carrier θ)
     (hhor_fits : Fits ((sd.toSource.layout hg).hor (sd.toSource.last hg)) θ)
@@ -526,7 +357,7 @@ theorem forcesInHTheta_psiHor_of_unbounded {hP : PowerBase M} (sd : SourceData h
 
 /-- Bound a putative final binary Souslin tree `T` below a proper cut `i_* < κ`. -/
 theorem exists_tree_name_below_cut {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
+    (hg : IsGeneric (fullPrep M) G)
     {X₁ : ZFSet.{u}} (hX₁ : (sd.toSource.layout hg).Guided X₁) {H_κ : Set ZFSet.{u}}
     (hH_κ : IsGeneric ((sd.toSource.layout hg).hor (sd.toSource.last hg)) H_κ)
     {J_κ : Set ZFSet.{u}} (hJ_κ : IsGeneric ((sd.toSource.layout hg).order hH_κ) J_κ)
@@ -627,7 +458,7 @@ theorem exists_tree_name_below_cut {hP : PowerBase M} (sd : SourceData hP) {G : 
 /-- Case 1 of final Souslin-tree elimination: if `T ∈ CaptureMarks.targets P_a`, marking at
 `insert a a` destroys `T`. -/
 theorem case_marked_destroys {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
+    (hg : IsGeneric (fullPrep M) G)
     {X₁ : ZFSet.{u}} (hX₁ : (sd.toSource.layout hg).Guided X₁) {H_κ : Set ZFSet.{u}}
     (hH_κ : IsGeneric ((sd.toSource.layout hg).hor (sd.toSource.last hg)) H_κ)
     {J_κ : Set ZFSet.{u}} (hJ_κ : IsGeneric ((sd.toSource.layout hg).order hH_κ) J_κ)

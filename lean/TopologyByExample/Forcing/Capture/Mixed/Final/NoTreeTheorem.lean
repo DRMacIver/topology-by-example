@@ -261,7 +261,7 @@ private theorem bridge_transfer_psiHor {N₁ N₂ : CTM.{u}} {θ K₁ : ZFSet.{u
       hmcode ▸ b₁.image hcodeK, b₁.image hηrK, b₁.image hηTK, h0T]).mp hR₂
 
 private theorem cover_pair_antichain_supports {hP : PowerBase M} (sd : SourceData hP)
-    {G : Set ZFSet.{u}} (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
+    {G : Set ZFSet.{u}} (hg : IsGeneric (fullPrep M) G)
     {X₁ : ZFSet.{u}} (hX₁ : (sd.toSource.layout hg).Guided X₁) {a : ZFSet.{u}}
     (ha : a ∈ aleph2In M.carrier) {H_a : Set ZFSet.{u}}
     (hH_a : IsGeneric ((sd.toSource.layout hg).hor (sd.toSource.index hg ha)) H_a)
@@ -351,13 +351,13 @@ private theorem cover_pair_antichain_supports {hP : PowerBase M} (sd : SourceDat
 
 /-- Helper: Step 1 data locating a putative final binary Souslin tree `T` at a cut `i₁ < κ`. -/
 private theorem locate_tree_data {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
+    (hg : IsGeneric (fullPrep M) G)
     {X₁ : ZFSet.{u}} (hX₁ : (sd.toSource.layout hg).Guided X₁) {H_κ : Set ZFSet.{u}}
     (hH_κ : IsGeneric ((sd.toSource.layout hg).hor (sd.toSource.last hg)) H_κ)
     {J_κ : Set ZFSet.{u}} (hJ_κ : IsGeneric ((sd.toSource.layout hg).order hH_κ) J_κ)
     {T : ZFSet.{u}} (hTU : T ∈ (((sd.toSource.layout hg).world hH_κ).extend _ hJ_κ).carrier)
     (hT : IsBinarySouslinTreeIn (((sd.toSource.layout hg).world hH_κ).extend _ hJ_κ).carrier T) :
-    let R := symPrep M.carrier (aleph2In M.carrier) aleph2In_mem
+    let R := fullPrep M
     let κ := aleph2In M.carrier; let L₁ := sd.toSource.layout hg; let hκδ := sd.toSource.last hg
     ∃ i_star, ∃ hi_star : i_star ∈ κ, ∃ i₁, ∃ hi₁κ : i₁ ∈ κ, i_star ⊆ i₁ ∧
       ∃ τ_T r₀ p₀ η_T η_r₀ ρ_T ρ_r₀ ρ_p₀ : ZFSet.{u},
@@ -380,7 +380,7 @@ private theorem locate_tree_data {hP : PowerBase M} (sd : SourceData hP) {G : Se
             check (∅ : ZFSet.{u}) (check (∅ : ZFSet.{u}) ZFSet.omega.{u}),
             check (∅ : ZFSet.{u}) (check (∅ : ZFSet.{u}) (aleph1In M.carrier)),
             check (∅ : ZFSet.{u}) (check (∅ : ZFSet.{u}) (zfNat.{u} 2)), η_T]) := by
-  let R := symPrep M.carrier (aleph2In M.carrier) aleph2In_mem; let κ := aleph2In M.carrier
+  let R := fullPrep M; let κ := aleph2In M.carrier
   let N₁ := M.extend R hg; let L₁ := sd.toSource.layout hg; let hκδ := sd.toSource.last hg
   obtain ⟨i₀, hi₀, hi₀δ, τ_T, hτ_W₀, hτ_N₀, hτ_Nκ, hτVal, -, -⟩ :=
     exists_tree_name_below_cut sd hg hX₁ hH_κ hJ_κ hTU hT
@@ -449,13 +449,13 @@ private theorem locate_tree_data {hP : PowerBase M} (sd : SourceData hP) {G : Se
   obtain ⟨p₀, hp₀_Hκ, hF_unb⟩ := exists_hor_forcing_unbounded sd hg hH_κ ⟨ρ_r₀, hρr_M, hρr_N, hρr_v⟩
     ⟨ρ_T, hρT_M, hρT_N, hρT_v⟩ hηr_nκ hηT_nκ hηr_vκ hηT_vκ hτ_Nκ hFr₀
   obtain ⟨i_p, hi_p, hp₀_ip⟩ := exists_hor_cut_below (sd.chainAt hg)
-    ((sd.chain hg).choose_spec.1.trans (sd.toSource.second hg).symm) (by
+    ((sd.chain hg).length.trans (sd.toSource.second hg).symm) (by
       rw [show (sd.chainAt hg).horPoset (ZFSet.mem_insert (sd.chainAt hg).κ (sd.chainAt hg).κ) =
           L₁.hor hκδ by change (sd.chainAt hg).horPoset _ = (sd.chainAt hg).horPoset _
-                        congr 1; exact (sd.chain hg).choose_spec.1]
+                        congr 1; exact (sd.chain hg).length]
       exact hH_κ.subset hp₀_Hκ)
   have hi_pκ : i_p ∈ κ := by
-    change i_p ∈ aleph2In M.carrier; rw [← (sd.chain hg).choose_spec.1]; exact hi_p
+    change i_p ∈ aleph2In M.carrier; rw [← (sd.chain hg).length]; exact hi_p
   let i₁ := i_star ∪ i_p; have hi₁κ := hord_u hi_star hi_pκ
   have hi₁δ := sd.toSource.index hg hi₁κ
   have hP_s_1 : (L₁.order hH_star).P ⊆ (L₁.order
@@ -487,8 +487,8 @@ private theorem locate_tree_data {hP : PowerBase M} (sd : SourceData hP) {G : Se
 past `J_a`, and extend to `(H_κ', J_κ')` over `N₂`. -/
 private theorem push_commute_and_extend {hP : PowerBase M} (sd : SourceData hP)
     {G G' : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
-    (hg' : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G')
+    (hg : IsGeneric (fullPrep M) G)
+    (hg' : IsGeneric (fullPrep M) G')
     {X₁ : ZFSet.{u}} (hX₁ : (sd.toSource.layout hg).Guided X₁) {a F C T A₁ : ZFSet.{u}}
     (haκ : a ∈ aleph2In M.carrier) (hsame : sd.toSource.Same hg hg' a)
     (hdisc : sd.toSource.Discrete hg hg' haκ F C) {H_a J_a : Set ZFSet.{u}}
@@ -547,7 +547,7 @@ private theorem push_commute_and_extend {hP : PowerBase M} (sd : SourceData hP)
       ⟨hP.symm ▸ hA.1, fun x hx y hy hne ⟨w, hw, h1, h2⟩ ↦ hA.2 x hx y hy hne
         ⟨w, hP ▸ hw, show ZFSet.pair w x ∈ (L₂.patternsAt hH_a').le from hl ▸ h1,
           show ZFSet.pair w y ∈ (L₂.patternsAt hH_a').le from hl ▸ h2⟩⟩
-  have hQ_ccc := hasCCC_fst_of_prod
+  have hQ_ccc := (prodInl _ _).hasCCC
     (hX₂.controls haδ' hκδ' ha_sub hH_a' U_a.carrier hsub_WU hPa'_ccc)
   obtain ⟨H_t, hH_t, B, hBUt, hBT, hBanti, hBunc_t⟩ := exists_tail_uncountable_antichain U_a
     (later (W := U_a.carrier) Q_a hsub_WU) hQ_ccc hT_Ua hTUa hA'U hA'pair hA'unc
@@ -620,8 +620,8 @@ private theorem push_commute_and_extend {hP : PowerBase M} (sd : SourceData hP)
 /-- Helper: lift `L₁.code κ`, `L₁.code i`, and `L₁.previousNames i` across `b₁` below `a`. -/
 private theorem bridge_codes_at_a {hP : PowerBase M} (sd : SourceData hP)
     {G G' : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
-    (hg' : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G')
+    (hg : IsGeneric (fullPrep M) G)
+    (hg' : IsGeneric (fullPrep M) G')
     {θ K₁ α a : ZFSet.{u}} {φ₁ φ₂ : ZFFormula}
     (hφ₁ : ∀ (V : Set ZFSet.{u}) [TransitiveModel V] (ρ : ℕ → ZFSet.{u}),
       (∀ k, ρ k ∈ V) →
@@ -629,43 +629,43 @@ private theorem bridge_codes_at_a {hP : PowerBase M} (sd : SourceData hP)
     (hφ₂ : ∀ (V : Set ZFSet.{u}) [TransitiveModel V] (ρ : ℕ → ZFSet.{u}),
       (∀ k, ρ k ∈ V) →
       (Realize V φ₂ ρ ↔ IsPackTable markAll V (ρ 0) (ρ 1) (ρ 2) (ρ 3)))
-    (hN_eq : M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg =
-      M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg')
+    (hN_eq : M.extend (fullPrep M) hg =
+      M.extend (fullPrep M) hg')
     (b₁ : PaneBridge
-      (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg).carrier
-      (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg).carrier θ K₁)
+      (M.extend (fullPrep M) hg).carrier
+      (M.extend (fullPrep M) hg).carrier θ K₁)
     (hαM : α ∈ M.carrier) (hαO : α.IsOrdinal) (hαK₁ : α ∈ K₁) (hmapα : b₁.map α = α)
     (hθN : HThetaSize
-      (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg).carrier θ)
+      (M.extend (fullPrep M) hg).carrier θ)
     (hVαH : vStageIn
-      (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg).carrier α ∈
-      HThetaSpace (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg).carrier θ)
+      (M.extend (fullPrep M) hg).carrier α ∈
+      HThetaSpace (M.extend (fullPrep M) hg).carrier θ)
     (hEA : (sd.toSource.layout hg).E ∈ vStageIn
-      (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg).carrier α)
+      (M.extend (fullPrep M) hg).carrier α)
     (hTA : (sd.toSource.layout hg).T ∈ vStageIn
-      (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg).carrier α)
+      (M.extend (fullPrep M) hg).carrier α)
     (hκA : aleph2In M.carrier ∈ vStageIn
-      (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg).carrier α)
+      (M.extend (fullPrep M) hg).carrier α)
     (hcodeκA : (sd.toSource.layout hg).code (aleph2In M.carrier) ∈ vStageIn
-      (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg).carrier α)
+      (M.extend (fullPrep M) hg).carrier α)
     (hcodeA : ∀ i ∈ aleph2In M.carrier, (sd.toSource.layout hg).code i ∈ vStageIn
-      (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg).carrier α)
+      (M.extend (fullPrep M) hg).carrier α)
     (hprevA : ∀ i ∈ aleph2In M.carrier, (sd.toSource.layout hg).previousNames i ∈ vStageIn
-      (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg).carrier α)
+      (M.extend (fullPrep M) hg).carrier α)
     (hrefl₁ : ∀ ρ : ℕ → ZFSet.{u},
       (∀ k, ρ k ∈ vStageIn
-        (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg).carrier α) →
+        (M.extend (fullPrep M) hg).carrier α) →
       (Realize (vStageIn
-        (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg).carrier α) φ₁ ρ ↔
+        (M.extend (fullPrep M) hg).carrier α) φ₁ ρ ↔
         Realize
-          (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg).carrier φ₁ ρ))
+          (M.extend (fullPrep M) hg).carrier φ₁ ρ))
     (hrefl₂ : ∀ ρ : ℕ → ZFSet.{u},
       (∀ k, ρ k ∈ vStageIn
-        (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg).carrier α) →
+        (M.extend (fullPrep M) hg).carrier α) →
       (Realize (vStageIn
-        (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg).carrier α) φ₂ ρ ↔
+        (M.extend (fullPrep M) hg).carrier α) φ₂ ρ ↔
         Realize
-          (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg).carrier φ₂ ρ))
+          (M.extend (fullPrep M) hg).carrier φ₂ ρ))
     (hEK₁ : (sd.toSource.layout hg).E ∈ K₁) (hTK₁ : (sd.toSource.layout hg).T ∈ K₁)
     (hκK₁ : aleph2In M.carrier ∈ K₁) (hmapκ : b₁.map (aleph2In M.carrier) = aleph2In M.carrier)
     (hmapE : b₁.map (sd.toSource.layout hg).E = (sd.toSource.layout hg').E)
@@ -677,7 +677,7 @@ private theorem bridge_codes_at_a {hP : PowerBase M} (sd : SourceData hP)
     (∀ i ∈ a, i ∈ K₁ → L₁.code i ∈ K₁ ∧ b₁.map (L₁.code i) = L₂.code i) ∧
     (∀ i ∈ a, i ∈ K₁ → L₁.previousNames i ∈ K₁ ∧
       b₁.map (L₁.previousNames i) = L₂.previousNames i) := by
-  let R := symPrep M.carrier (aleph2In M.carrier) aleph2In_mem
+  let R := fullPrep M
   let N₁ := M.extend R hg; let L₁ := sd.toSource.layout hg; let κ := aleph2In M.carrier
   have haux : ∀ {Nb : CTM.{u}} (hN : N₁ = Nb) (Lb : Layout Nb) (hr : L₁.recipe = Lb.recipe)
       (hmE : b₁.map L₁.E = Lb.E) (hmT : b₁.map L₁.T = Lb.T),
@@ -720,8 +720,8 @@ private theorem bridge_codes_at_a {hP : PowerBase M} (sd : SourceData hP)
 /-- Helper: evaluate `hF_psi₂` in `U_κ'` to contradict the uncountable antichain `B ⊆ T`. -/
 private theorem final_eval_refute {hP : PowerBase M} (sd : SourceData hP)
     {G G' : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
-    (hg' : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G')
+    (hg : IsGeneric (fullPrep M) G)
+    (hg' : IsGeneric (fullPrep M) G')
     {θ K₀ : ZFSet.{u}} (hPane : Pane M.carrier θ K₀)
     {H_κ : Set ZFSet.{u}}
     (_hH_κ : IsGeneric ((sd.toSource.layout hg).hor (sd.toSource.last hg)) H_κ)
@@ -729,7 +729,7 @@ private theorem final_eval_refute {hP : PowerBase M} (sd : SourceData hP)
     (hH_κ' : IsGeneric ((sd.toSource.layout hg').hor (sd.toSource.last hg')) H_κ')
     {J_κ' : Set ZFSet.{u}} (hJ_κ' : IsGeneric ((sd.toSource.layout hg').order hH_κ') J_κ')
     (hθN' : HThetaSize
-      (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg').carrier θ)
+      (M.extend (fullPrep M) hg').carrier θ)
     (hhor_κ'_fits : Fits ((sd.toSource.layout hg').hor (sd.toSource.last hg')) θ)
     (hWκ'_ok : ∀ (H : Set ZFSet.{u})
       (hH : IsGeneric ((sd.toSource.layout hg').hor (sd.toSource.last hg')) H),
@@ -746,17 +746,17 @@ private theorem final_eval_refute {hP : PowerBase M} (sd : SourceData hP)
     (hH_i₁_eq : part ((sd.toSource.layout hg).hor (sd.toSource.index hg hi₁κ)) H_κ =
       part ((sd.toSource.layout hg').hor (sd.toSource.index hg' hi₁κ)) H_κ')
     (b₁_raw : PaneBridge
-      (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg).carrier
-      (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg').carrier θ
-      (genericSubmodel (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) K₀ G))
+      (M.extend (fullPrep M) hg).carrier
+      (M.extend (fullPrep M) hg').carrier θ
+      (genericSubmodel (fullPrep M) K₀ G))
     (hcc₀K₀ : check (∅ : ZFSet.{u}) (check (∅ : ZFSet.{u}) ZFSet.omega.{u}) ∈ K₀)
     (hcc₁K₀ : check (∅ : ZFSet.{u}) (check (∅ : ZFSet.{u}) (aleph1In M.carrier)) ∈ K₀)
     (hcc₂K₀ : check (∅ : ZFSet.{u}) (check (∅ : ZFSet.{u}) (zfNat.{u} 2)) ∈ K₀)
     (hcode_κ_H' : (sd.toSource.layout hg').code (aleph2In M.carrier) ∈
       HThetaSpace
-        (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg').carrier θ)
-    (hηr_K₁ : η_r₀ ∈ genericSubmodel (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) K₀ G)
-    (hηT_K₁ : η_T ∈ genericSubmodel (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) K₀ G)
+        (M.extend (fullPrep M) hg').carrier θ)
+    (hηr_K₁ : η_r₀ ∈ genericSubmodel (fullPrep M) K₀ G)
+    (hηT_K₁ : η_T ∈ genericSubmodel (fullPrep M) K₀ G)
     (hηr_name' : IsName ((sd.toSource.layout hg').hor (sd.toSource.last hg')).P (b₁_raw.map η_r₀))
     (hηT_name' : IsName ((sd.toSource.layout hg').hor (sd.toSource.last hg')).P (b₁_raw.map η_T))
     (hF_psi₂ : ForcesInHTheta ((sd.toSource.layout hg').hor (sd.toSource.last hg')) θ
@@ -776,7 +776,7 @@ private theorem final_eval_refute {hP : PowerBase M} (sd : SourceData hP)
       ((sd.toSource.layout hg').order hH_κ') hJ_κ').carrier B)
     (hT_sub_bp' : T ⊆ binPairs (((sd.toSource.layout hg').world hH_κ').extend
       ((sd.toSource.layout hg').order hH_κ') hJ_κ').carrier) : False := by
-  let R := symPrep M.carrier (aleph2In M.carrier) aleph2In_mem
+  let R := fullPrep M
   let L₂ := sd.toSource.layout hg'; let hκδ' := sd.toSource.last hg'
   let κ := aleph2In M.carrier
   let c₀ := check (∅ : ZFSet.{u}) ZFSet.omega.{u}
@@ -863,13 +863,13 @@ private theorem final_eval_refute {hP : PowerBase M} (sd : SourceData hP)
 /-- Helper: run `equiv_of_same_at_cut` at a cut `i₁ < a` below `a`. -/
 private theorem equiv_bridge_at_cut {hP : PowerBase M} (sd : SourceData hP)
     {G G' : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
-    (hg' : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G')
+    (hg : IsGeneric (fullPrep M) G)
+    (hg' : IsGeneric (fullPrep M) G')
     {X₁ : ZFSet.{u}} (hX₁ : (sd.toSource.layout hg).Guided X₁)
     {θ K₀ a i₁ : ZFSet.{u}} (haκ : a ∈ aleph2In M.carrier)
     (hi₁κ : i₁ ∈ aleph2In M.carrier) (hi₁a : i₁ ∈ a) (hsame : sd.toSource.Same hg hg' a)
-    (hN_eq : M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg =
-      M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg')
+    (hN_eq : M.extend (fullPrep M) hg =
+      M.extend (fullPrep M) hg')
     {H_κ : Set ZFSet.{u}} (hH_κ : IsGeneric ((sd.toSource.layout hg).hor (sd.toSource.last hg)) H_κ)
     (hhor_κ_fits : Fits ((sd.toSource.layout hg).hor (sd.toSource.last hg)) θ)
     (hWκ_ok : ∀ (H : Set ZFSet.{u})
@@ -884,29 +884,29 @@ private theorem equiv_bridge_at_cut {hP : PowerBase M} (sd : SourceData hP)
     (hH_i₁_gen₂ : IsGeneric ((sd.toSource.layout hg').hor (sd.toSource.index hg' hi₁κ))
       (part ((sd.toSource.layout hg).hor (sd.toSource.index hg hi₁κ)) H_κ))
     (b₁ : PaneBridge
-      (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg).carrier
-      (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg).carrier θ
-      (genericSubmodel (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) K₀ G))
+      (M.extend (fullPrep M) hg).carrier
+      (M.extend (fullPrep M) hg).carrier θ
+      (genericSubmodel (fullPrep M) K₀ G))
     (hEK₁ : (sd.toSource.layout hg).E ∈
-      genericSubmodel (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) K₀ G)
+      genericSubmodel (fullPrep M) K₀ G)
     (hTK₁ : (sd.toSource.layout hg).T ∈
-      genericSubmodel (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) K₀ G)
-    (hi₁K₁ : i₁ ∈ genericSubmodel (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) K₀ G)
+      genericSubmodel (fullPrep M) K₀ G)
+    (hi₁K₁ : i₁ ∈ genericSubmodel (fullPrep M) K₀ G)
     (hmapE : b₁.map (sd.toSource.layout hg).E = (sd.toSource.layout hg').E)
     (hmapT : b₁.map (sd.toSource.layout hg).T = (sd.toSource.layout hg').T)
     (hprev_c : ∀ i ∈ a, i ∈ genericSubmodel
-        (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) K₀ G →
+        (fullPrep M) K₀ G →
       (sd.toSource.layout hg).code i ∈ genericSubmodel
-        (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) K₀ G ∧
+        (fullPrep M) K₀ G ∧
       b₁.map ((sd.toSource.layout hg).code i) = (sd.toSource.layout hg').code i)
     (hprev_p : ∀ i ∈ a, i ∈ genericSubmodel
-        (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) K₀ G →
+        (fullPrep M) K₀ G →
       (sd.toSource.layout hg).previousNames i ∈ genericSubmodel
-        (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) K₀ G ∧
+        (fullPrep M) K₀ G ∧
       b₁.map ((sd.toSource.layout hg).previousNames i) = (sd.toSource.layout hg').previousNames i) :
     let L₁ := sd.toSource.layout hg; let L₂ := sd.toSource.layout hg'
     let hκδ := sd.toSource.last hg; let hi₁δ := sd.toSource.index hg hi₁κ
-    let K₁ := genericSubmodel (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) K₀ G
+    let K₁ := genericSubmodel (fullPrep M) K₀ G
     let hH_i₁ := (L₁.cut hi₁δ hκδ (isOrdinal_aleph2In.subset_of_mem hi₁κ)).generic hH_κ
     ∃ b_i₁ : PaneBridge (L₁.world hH_i₁).carrier (L₂.world hH_i₁_gen₂).carrier θ
       (genericSubmodel (L₁.hor hi₁δ) K₁ (part (L₁.hor hi₁δ) H_κ)),
@@ -917,7 +917,7 @@ private theorem equiv_bridge_at_cut {hP : PowerBase M} (sd : SourceData hP)
         p ∈ genericSubmodel (L₁.hor hi₁δ) K₁ (part (L₁.hor hi₁δ) H_κ) →
         b_i₁.map p ∈ (L₁.order hH_i₁).P ∧
         ∀ J, IsGeneric (L₁.order hH_i₁) J → (p ∈ J ↔ b_i₁.map p ∈ J)) := by
-  let R := symPrep M.carrier (aleph2In M.carrier) aleph2In_mem
+  let R := fullPrep M
   let κ := aleph2In M.carrier; let N₁ := M.extend R hg
   let L₁ := sd.toSource.layout hg; let L₂ := sd.toSource.layout hg'
   let hκδ := sd.toSource.last hg; let hi₁δ := sd.toSource.index hg hi₁κ
@@ -999,8 +999,8 @@ private theorem generic_of_later {W₁ W₂ : Set ZFSet.{u}} [TransitiveModel W�
 the transferred tree-name facts in `U_κ'`. -/
 private theorem equiv_cut_fixes_tree {hP : PowerBase M} (sd : SourceData hP)
     {G G' : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
-    (hg' : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G')
+    (hg : IsGeneric (fullPrep M) G)
+    (hg' : IsGeneric (fullPrep M) G')
     {X₁ : ZFSet.{u}} (hX₁ : (sd.toSource.layout hg).Guided X₁)
     {θ K₀ a i₁ τ_T r₀ η_T η_r₀ T : ZFSet.{u}}
     (haκ : a ∈ aleph2In M.carrier) (hi₁κ : i₁ ∈ aleph2In M.carrier) (hi₁a : i₁ ∈ a)
@@ -1027,29 +1027,29 @@ private theorem equiv_cut_fixes_tree {hP : PowerBase M} (sd : SourceData hP)
       part ((sd.toSource.layout hg').old hH_κ' (sd.toSource.index hg' hi₁κ)
         (isOrdinal_aleph2In.subset_of_mem hi₁κ)) J_κ')
     (b₁ : PaneBridge
-      (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg).carrier
-      (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hg).carrier θ
-      (genericSubmodel (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) K₀ G))
+      (M.extend (fullPrep M) hg).carrier
+      (M.extend (fullPrep M) hg).carrier θ
+      (genericSubmodel (fullPrep M) K₀ G))
     (hEK₁ : (sd.toSource.layout hg).E ∈
-      genericSubmodel (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) K₀ G)
+      genericSubmodel (fullPrep M) K₀ G)
     (hTK₁ : (sd.toSource.layout hg).T ∈
-      genericSubmodel (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) K₀ G)
-    (hi₁K₁ : i₁ ∈ genericSubmodel (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) K₀ G)
+      genericSubmodel (fullPrep M) K₀ G)
+    (hi₁K₁ : i₁ ∈ genericSubmodel (fullPrep M) K₀ G)
     (hmapi₁ : b₁.map i₁ = i₁)
     (hmapE : b₁.map (sd.toSource.layout hg).E = (sd.toSource.layout hg').E)
     (hmapT : b₁.map (sd.toSource.layout hg).T = (sd.toSource.layout hg').T)
     (hprev_c : ∀ i ∈ a, i ∈ genericSubmodel
-        (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) K₀ G →
+        (fullPrep M) K₀ G →
       (sd.toSource.layout hg).code i ∈ genericSubmodel
-        (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) K₀ G ∧
+        (fullPrep M) K₀ G ∧
       b₁.map ((sd.toSource.layout hg).code i) = (sd.toSource.layout hg').code i)
     (hprev_p : ∀ i ∈ a, i ∈ genericSubmodel
-        (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) K₀ G →
+        (fullPrep M) K₀ G →
       (sd.toSource.layout hg).previousNames i ∈ genericSubmodel
-        (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) K₀ G ∧
+        (fullPrep M) K₀ G ∧
       b₁.map ((sd.toSource.layout hg).previousNames i) = (sd.toSource.layout hg').previousNames i)
-    (hηT_K₁ : η_T ∈ genericSubmodel (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) K₀ G)
-    (hηr_K₁ : η_r₀ ∈ genericSubmodel (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) K₀ G)
+    (hηT_K₁ : η_T ∈ genericSubmodel (fullPrep M) K₀ G)
+    (hηr_K₁ : η_r₀ ∈ genericSubmodel (fullPrep M) K₀ G)
     (hηT_N₁ : IsName ((sd.toSource.layout hg).hor (sd.toSource.index hg hi₁κ)).P η_T)
     (hηT_vi₁ : val (part ((sd.toSource.layout hg).hor (sd.toSource.index hg hi₁κ)) H_κ) η_T = τ_T)
     (hηr_N₁ : IsName ((sd.toSource.layout hg).hor (sd.toSource.index hg hi₁κ)).P η_r₀)
@@ -1071,7 +1071,7 @@ private theorem equiv_cut_fixes_tree {hP : PowerBase M} (sd : SourceData hP)
     val H_κ' (b₁.map η_r₀) ∈ J_κ' ∧
     T ⊆ binPairs (((sd.toSource.layout hg').world hH_κ').extend
       ((sd.toSource.layout hg').order hH_κ') hJ_κ').carrier := by
-  let R := symPrep M.carrier (aleph2In M.carrier) aleph2In_mem
+  let R := fullPrep M
   let κ := aleph2In M.carrier; let N₁ := M.extend R hg
   let L₁ := sd.toSource.layout hg; let L₂ := sd.toSource.layout hg'
   let hκδ := sd.toSource.last hg; let hκδ' := sd.toSource.last hg'
@@ -1189,17 +1189,17 @@ private theorem equiv_cut_fixes_tree {hP : PowerBase M} (sd : SourceData hP)
 
 /-- Final Souslin-tree elimination in `U_final = N₁[H_κ][J_κ]`: no binary Souslin tree exists. -/
 theorem no_binary_souslin_tree_final {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
+    (hg : IsGeneric (fullPrep M) G)
     {H_κ : Set ZFSet.{u}} (hH_κ : IsGeneric ((sd.toSource.layout hg).hor (sd.toSource.last hg)) H_κ)
     {J_κ : Set ZFSet.{u}} (hJ_κ : IsGeneric ((sd.toSource.layout hg).order hH_κ) J_κ)
     {T : ZFSet.{u}} (hTU : T ∈ (((sd.toSource.layout hg).world hH_κ).extend _ hJ_κ).carrier)
     (hT : IsBinarySouslinTreeIn (((sd.toSource.layout hg).world hH_κ).extend _ hJ_κ).carrier T) :
     False := by
-  let R := symPrep M.carrier (aleph2In M.carrier) aleph2In_mem
+  let R := fullPrep M
   let κ := aleph2In M.carrier; let N₁ := M.extend R hg
   let L₁ := sd.toSource.layout hg; let hκδ := sd.toSource.last hg
   obtain ⟨X₁, hX₁⟩ := sd.guided hg
-  obtain ⟨f, hfM, hf_func, D, hDM, hD_sz, hmove⟩ := sd.symmetry_with_func
+  obtain ⟨f, hfM, hf_func, D, hDM, hD_sz, hmove⟩ := sd.symmetry
   obtain ⟨i_star, hi_star, i₁, hi₁κ, hstar_sub_i₁, τ_T, r₀, p₀, η_T, η_r₀, ρ_T, ρ_r₀, ρ_p₀,
       hτ_Wstar, hτ_Nstar, hτ_Ni₁, hτVal, hr₀_star, hr₀_i₁, hr₀_Jκ, hp₀_i₁, hp₀_Hκ,
       hηT_N1, hηT_N₁, hηT_vi₁, hηT_name_κ, hηT_vκ, hηr_N1, hηr_N₁, hηr_vi₁, hηr_name_κ, hηr_vκ,
@@ -1315,21 +1315,19 @@ theorem no_binary_souslin_tree_final {hP : PowerBase M} (sd : SourceData hP) {G 
       (hmK (by simp [l₀])) ha_eq hD_sz hagree
     let b₁ := bridgeCastRight hsame.world.symm b₁_raw
     have hEK₁ : L₁.E ∈ K₁ := (mem_genericSubmodel_iff R hg.one_mem).mpr
-      ⟨sd.E_name, hmK (by simp [l₀]), sd.E_isName,
-        (sd.chain hg).choose_spec.2.2.2.2.2.2.2.2.2.2.1.symm⟩
+      ⟨sd.E_name, hmK (by simp [l₀]), sd.E_isName, (sd.chain hg).horizontal.symm⟩
     have hTK₁ : L₁.T ∈ K₁ := (mem_genericSubmodel_iff R hg.one_mem).mpr
-      ⟨sd.T_name, hmK (by simp [l₀]), sd.T_isName,
-        (sd.chain hg).choose_spec.2.2.2.2.2.2.2.2.2.2.2.1.symm⟩
+      ⟨sd.T_name, hmK (by simp [l₀]), sd.T_isName, (sd.chain hg).patterns.symm⟩
     have hmapE : b₁.map L₁.E = L₂.E := by
       change b₁_raw.map L₁.E = L₂.E
-      rw [show L₁.E = val G sd.E_name from (sd.chain hg).choose_spec.2.2.2.2.2.2.2.2.2.2.1,
+      rw [show L₁.E = val G sd.E_name from (sd.chain hg).horizontal,
         hb₁_val _ (hmK (by simp [l₀])) sd.E_isName]
-      exact (sd.chain hg').choose_spec.2.2.2.2.2.2.2.2.2.2.1.symm
+      exact (sd.chain hg').horizontal.symm
     have hmapT : b₁.map L₁.T = L₂.T := by
       change b₁_raw.map L₁.T = L₂.T
-      rw [show L₁.T = val G sd.T_name from (sd.chain hg).choose_spec.2.2.2.2.2.2.2.2.2.2.2.1,
+      rw [show L₁.T = val G sd.T_name from (sd.chain hg).patterns,
         hb₁_val _ (hmK (by simp [l₀])) sd.T_isName]
-      exact (sd.chain hg').choose_spec.2.2.2.2.2.2.2.2.2.2.2.1.symm
+      exact (sd.chain hg').patterns.symm
     have hck_K₁ {x : ZFSet.{u}} (hx : x ∈ K₀) : x ∈ K₁ ∧ b₁.map x = x :=
       ⟨(mem_genericSubmodel_iff R hg.one_mem).mpr
           ⟨check R.one x, check_mem_model hPane.toElemModel (hmK (by simp [l₀, R])) hx,

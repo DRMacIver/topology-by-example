@@ -242,16 +242,16 @@ theorem three_step_bounds {hP : PowerBase M} (sd : SourceData hP)
     (hγ_horM : γ_hor ∈ M.carrier) (hγ_ordM : γ_ord ∈ M.carrier)
     (hγ_hor_O : γ_hor.IsOrdinal) (hγ_ord_O : γ_ord.IsOrdinal)
     (hγ_hor_B : HasInjectionIn M.carrier γ_hor B) (hγ_ord_B : HasInjectionIn M.carrier γ_ord B)
-    (hγ_hor : ∀ G (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G),
+    (hγ_hor : ∀ G (hg : IsGeneric (fullPrep M) G),
       cardIn (M.extend _ hg).carrier (tc ((sd.toSource.layout hg).hor (sd.toSource.last hg)).P) ∈
         γ_hor)
-    (hγ_ord : ∀ G (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G),
+    (hγ_ord : ∀ G (hg : IsGeneric (fullPrep M) G),
       ∀ H (hH : IsGeneric ((sd.toSource.layout hg).hor (sd.toSource.last hg)) H),
         cardIn ((sd.toSource.layout hg).world hH).carrier
           (tc ((sd.toSource.layout hg).order hH).P) ∈ γ_ord)
     (hθM : HThetaSize M.carrier θ)
     (hs : powersetIn M.carrier (powersetIn M.carrier B) ∈ HThetaSpace M.carrier θ) :
-    let R := symPrep M.carrier (aleph2In M.carrier) aleph2In_mem
+    let R := fullPrep M
     Fits R θ ∧ ∀ G (hg : IsGeneric R G),
       let N := M.extend R hg; let L := sd.toSource.layout hg; let hκδ := sd.toSource.last hg
       HThetaSize N.carrier θ ∧ Fits (L.hor hκδ) θ ∧ ∀ H (hH : IsGeneric (L.hor hκδ) H),

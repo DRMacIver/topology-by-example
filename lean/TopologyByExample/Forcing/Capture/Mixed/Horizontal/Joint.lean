@@ -452,6 +452,29 @@ theorem continuous : ∀ i, ∀ hi : i ∈ d.δ, CaptureStages.Limit i → ¬Cap
     exact mem_oddSet.mpr ⟨α, hb (ZFSet.mem_union.mpr (.inr (ZFSet.mem_sep.mpr ⟨hα, hy⟩))), rfl⟩
   exact ⟨_, hj, mem_product.mpr ⟨hpj, hqj⟩⟩
 
+/-- At a long limit the horizontal order is the union of the earlier ones. -/
+theorem mem_le_limit {a z : ZFSet.{u}} (ha : a ∈ d.δ) (hl : CaptureStages.Limit a)
+    (hs : ¬ CaptureStages.Short M.carrier a) :
+    z ∈ (d.horPoset ha).le ↔ ∃ j, ∃ hj : j ∈ a, z ∈ (d.horPoset (d.δ_ord.mem_trans hj ha)).le := by
+  have ho := d.δ_ord.mem ha
+  have hc {j} (hj : j ∈ a) := d.hor_cut (d.δ_ord.mem_trans hj ha) ha (ho.subset_of_mem hj)
+  constructor
+  · intro hz
+    obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp ((d.horPoset ha).le_subset hz)
+    obtain ⟨i, hi, hxi⟩ := d.continuous a ha hl hs x hx
+    obtain ⟨k, hk, hyk⟩ := d.continuous a ha hl hs y hy
+    obtain ⟨j, hj, hij, hkj⟩ : ∃ j ∈ a, i ⊆ j ∧ k ⊆ j := by
+      rcases (ho.mem hi).mem_trichotomous (ho.mem hk) with h | rfl | h
+      · exact ⟨k, hk, (ho.mem hk).subset_of_mem h, subset_rfl⟩
+      · exact ⟨i, hi, subset_rfl, subset_rfl⟩
+      · exact ⟨i, hi, subset_rfl, (ho.mem hi).subset_of_mem h⟩
+    have hjδ := d.δ_ord.mem_trans hj ha
+    exact ⟨j, hj, ((hc hj).le ((d.hor_cut (d.δ_ord.mem_trans hi ha) hjδ hij).sub hxi)
+      ((d.hor_cut (d.δ_ord.mem_trans hk ha) hjδ hkj).sub hyk)).mp hz⟩
+  · rintro ⟨j, hj, hz⟩
+    obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp ((d.horPoset _).le_subset hz)
+    exact ((hc hj).le hx hy).mpr hz
+
 /-- Under CH every proper cut of the horizontal chain has size at most `ℵ₁`. -/
 theorem small (hCH : CHIn M.carrier) (_hκ : d.κ = aleph2In M.carrier) :
     ∀ i ∈ aleph2In M.carrier, ∀ hi : i ∈ d.δ,

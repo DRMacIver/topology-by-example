@@ -196,7 +196,7 @@ private theorem horProfile_of_built_lift {M_e M_p : CTM.{u}}
 iteration forces `HorProfile` in every generic extension! -/
 theorem exists_good_book_for_generic (hP : PowerBase M)
     {G : Set ZFSet.{u}}
-    (hG : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G) :
+    (hG : IsGeneric (fullPrep M) G) :
     let κ := aleph2In M.carrier
     let hκ : κ ∈ M.carrier := aleph2In_mem
     let G_prep := (prodInl (prep hκ false) (tokPoset M.carrier κ hκ)).preimage G

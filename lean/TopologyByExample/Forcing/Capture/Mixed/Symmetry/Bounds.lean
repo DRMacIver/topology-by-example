@@ -9,8 +9,8 @@ public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Interface
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Maximal
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Tokens
 public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Guided
+import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Capture.Mixed.Targets.Check
 
 /-!
 # Support bounds and small codes for the symmetric preparation
@@ -18,9 +18,10 @@ import TopologyByExample.Forcing.Capture.Mixed.Targets.Check
 Under CH, the symmetric preparation `R = symPrep M.carrier κ hκ` has the `ℵ₂`-chain
 condition and adds no new countable subsets of ground sets. Consequently:
 
-1. For any `R`-name `τ` and any ground set `U` of size at most `ℵ₁`, membership in
-   `val G τ ∩ U` is completely determined by the restriction of `G` to conditions whose
-   `symSupport` lies in a single ground set `S ⊆ κ` of size at most `ℵ₁`.
+1. Let `F j z p` be definable, and suppose that for every `j < ω₂` at most `ℵ₁` many `z` satisfy
+   `F j z p` for some condition `p`. Then a single function `f : ω₂ → ω₂` in the ground model is
+   such that the conditions with support in `f j` decide `F j z` for every `z`
+   (`exists_bound_fn`).
 2. Every horizontal condition (a countable partial function into `letters × ω₁` or
    `letters`) and every token-indexed pattern condition (a countable partial function
    from `tokSet ⊆ P(ω₁)` into `letters`) is a `CaptureSymmetry.Simple` code.
@@ -50,229 +51,131 @@ theorem size_antichain_symPrep (hCH : CHIn V) (hκ : κ ∈ V)
   obtain ⟨hAm, hanti⟩ := (mem_antichainsIn (symPrep V κ hκ)).mp hA
   exact symPrep_cc hCH hκ A hAm hanti
 
-/-- The union of `symSupport` over a `≤ ℵ₁`-sized set of `symPrep` conditions
-is a subset of `κ` of size at most `ℵ₁`. -/
-theorem symSupport_union_small {hκ : κ ∈ V} {A : ZFSet.{u}}
-    (hAm : A ∈ V) (hAsub : A ⊆ (symPrep V κ hκ).P)
-    (hAsz : HasInjectionIn V A (aleph1In V)) :
-    let S := ZFSet.sUnion (ZFSet.range (fun p : A ↦ symSupport p.val))
-    S ∈ V ∧ S ⊆ κ ∧ HasInjectionIn V S (aleph1In V) := by
-  have hR_fn_def : Definable2 V (fun p s ↦ s = symSupport p) := by
-    have hd : Definable2 V (fun p s ↦ ∀ α ∈ V, α ∈ s ↔
-        (∃ a ∈ V, a = fst p ∧ ∃ t ∈ a, ∃ v ∈ V, ZFSet.pair α v ∈ t) ∨
-        (∃ q ∈ V, q = snd p ∧ ∃ z ∈ V, ∃ v ∈ V, ZFSet.pair z v ∈ q ∧
-          ∃ w ∈ V, w = fst z ∧ w = α)) := by
-      zfdef [definable_fst (V := V), definable_snd (V := V)]
-    refine hd.of_iff fun ρ hρ ↦ ?_
-    change _ ↔ ρ 1 = symSupport (ρ 0)
-    have hiff_α (α : ZFSet.{u}) (hα : α ∈ V) :
-        ((∃ a ∈ V, a = fst (ρ 0) ∧ ∃ t ∈ a, ∃ v ∈ V, ZFSet.pair α v ∈ t) ∨
-        (∃ q ∈ V, q = snd (ρ 0) ∧ ∃ z ∈ V, ∃ v ∈ V, ZFSet.pair z v ∈ q ∧
-          ∃ w ∈ V, w = fst z ∧ w = α)) ↔ α ∈ symSupport (ρ 0) := by
-      rw [mem_symSupport, mem_support]
-      constructor
-      · rintro (⟨_, -, rfl, t, ht, v, -, hv⟩ | ⟨_, -, rfl, z, _, v, -, hv, _, -, rfl, rfl⟩)
-        · exact .inl ⟨t, ht, mem_dom.mpr ⟨v, hv⟩⟩
-        · exact .inr ⟨z, mem_dom.mpr ⟨v, hv⟩, rfl⟩
-      · rintro (⟨t, ht, hd⟩ | ⟨z, hd, rfl⟩)
-        · obtain ⟨v, hv⟩ := mem_dom.mp hd
-          have htV := TransitiveModel.trans (fst_mem (hρ 0)) ht
-          exact .inl ⟨fst (ρ 0), fst_mem (hρ 0), rfl, t, ht, v,
-            snd_pair α v ▸ snd_mem (TransitiveModel.trans htV hv), hv⟩
-        · obtain ⟨v, hv⟩ := mem_dom.mp hd
-          have hzV := fst_pair z v ▸ fst_mem (TransitiveModel.trans (snd_mem (hρ 0)) hv)
-          exact .inr ⟨snd (ρ 0), snd_mem (hρ 0), rfl, z, hzV, v,
-            snd_pair z v ▸ snd_mem (TransitiveModel.trans (snd_mem (hρ 0)) hv),
-            hv, fst z, fst_mem hzV, rfl, rfl⟩
-    constructor
-    · intro heq; ext α
-      by_cases hα : α ∈ V
-      · rw [heq α hα, hiff_α α hα]
-      · exact ⟨fun h ↦ (hα (TransitiveModel.trans (hρ 1) h)).elim,
-          fun h ↦ (hα (TransitiveModel.trans (symSupport_mem (hρ 0)) h)).elim⟩
-    · intro heq α hα; rw [heq, hiff_α α hα]
-  obtain ⟨R, hRm, hRiff⟩ := replacement_of_definable hR_fn_def hAm fun p hp ↦
-    ⟨symSupport p, ⟨symSupport_mem (TransitiveModel.trans hAm hp), rfl⟩, fun _ h ↦ h.2⟩
-  let F := ZFSet.pairSep (fun p s ↦ s = symSupport p) A R
-  have hFm : F ∈ V := pairSep_mem hR_fn_def hAm hRm
-  have hFfunc : A.IsFunc R F := ⟨Filling.pairSep_subset, fun p hp ↦
-    ⟨symSupport p, Filling.pair_mem_pairSep.mpr
-      ⟨hp, (hRiff _).mpr ⟨symSupport_mem (TransitiveModel.trans hAm hp), p, hp, rfl⟩, rfl⟩,
-      fun _ hs ↦ (Filling.pair_mem_pairSep.mp hs).2.2⟩⟩
-  have hReq : ZFSet.range (fun p : A ↦ symSupport p.val) = ran F := by
-    ext s; rw [ZFSet.mem_range, mem_ran]
-    constructor
-    · rintro ⟨⟨p, hp⟩, he⟩
-      exact ⟨p, Filling.pair_mem_pairSep.mpr
-        ⟨hp, (hRiff _).mpr ⟨he ▸ symSupport_mem (TransitiveModel.trans hAm hp), p, hp, he.symm⟩,
-          he.symm⟩⟩
-    · rintro ⟨p, hp⟩
-      obtain ⟨hpA, -, he⟩ := Filling.pair_mem_pairSep.mp hp
-      exact ⟨⟨p, hpA⟩, he.symm⟩
-  have hSsz : HasInjectionIn V (ZFSet.sUnion (ran F)) (aleph1In V) :=
-    hasInjectionIn_sUnion_of_indexed_card aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In
-      hAm hAsz hFm (isFunction_of_isFunc hFfunc)
-      (dom_eq_of_isFunc hFfunc)
-      fun p hp ↦ by
-        obtain ⟨y, hy, _⟩ := hFfunc.2 p hp
-        have heq := apply_eq_of_mem (isFunction_of_isFunc hFfunc) hy
-        rw [heq, (Filling.pair_mem_pairSep.mp hy).2.2]
-        exact hasInjectionIn_trans (symSupport_mem (TransitiveModel.trans hAm hp))
-          omega_mem aleph1In_mem (symSupport_spec (hAsub hp)).2
-          (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In)
-  have hSm : ZFSet.sUnion (ran F) ∈ V := sUnion_mem (ran_mem hFm)
-  have hSsub : ZFSet.sUnion (ran F) ⊆ κ := fun α hα ↦ by
-    obtain ⟨s, hs, hαs⟩ := ZFSet.mem_sUnion.mp hα
-    obtain ⟨p, hp⟩ := mem_ran.mp hs
-    obtain ⟨hpA, -, rfl⟩ := Filling.pair_mem_pairSep.mp hp
-    exact (symSupport_spec (hAsub hpA)).1 hαs
-  change ZFSet.sUnion (ZFSet.range (fun p : A ↦ symSupport p.val)) ∈ V ∧ _ ∧ _
-  rw [hReq]
-  exact ⟨hSm, hSsub, hSsz⟩
+/-- The supports of at most `ℵ₁` many conditions lie in one subset of `κ` of size at
+most `ℵ₁`. -/
+theorem exists_common_support {hκ : κ ∈ V} {A : ZFSet.{u}} (hA : A ∈ V)
+    (hs : A ⊆ (symPrep V κ hκ).P) (hc : HasInjectionIn V A (aleph1In V)) :
+    ∃ S ∈ V, S ⊆ κ ∧ HasInjectionIn V S (aleph1In V) ∧ ∀ p ∈ A, symSupport p ⊆ S := by
+  have hP := powersetIn_mem hκ
+  obtain ⟨F, hF, hf, h⟩ := exists_selector_of_definable hA hP (definable_symSupport (V := V))
+    fun p hp ↦ ⟨_, (mem_powersetIn hκ).mpr
+      ⟨symSupport_mem (TransitiveModel.trans hA hp), (symSupport_spec (hs hp)).1⟩, rfl⟩
+  have hfn := isFunction_of_isFunc hf
+  refine ⟨ZFSet.sUnion (ran F), sUnion_mem (ran_mem hF), fun α hα ↦ ?_,
+    hasInjectionIn_sUnion_of_indexed_card aleph1In_mem isCardinalIn_aleph1In
+      omega_subset_aleph1In hA hc hF hfn (dom_eq_of_isFunc hf) fun p hp ↦ ?_,
+    fun p hp α hα ↦ ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr
+      ⟨p, pair_apply_mem hfn ((dom_eq_of_isFunc hf).symm ▸ hp)⟩, (h p hp).symm ▸ hα⟩⟩
+  · obtain ⟨S, hS, hα⟩ := ZFSet.mem_sUnion.mp hα
+    obtain ⟨p, hp⟩ := mem_ran.mp hS
+    exact ((mem_powersetIn hκ).mp (ZFSet.pair_mem_prod.mp (hf.1 hp)).2).2 hα
+  · rw [h p hp]
+    exact hasInjectionIn_trans (symSupport_mem (TransitiveModel.trans hA hp)) omega_mem
+      aleph1In_mem (symSupport_spec (hs hp)).2
+      (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In)
 
-/-- For any `R`-name `τ` and any ground set `U` of size at most `ℵ₁`, there is a ground
-subset `S ⊆ κ` of size at most `ℵ₁` such that any two `R`-generics agreeing on all
-conditions with `symSupport ⊆ S` agree on `val G τ ∩ U`. -/
-theorem exists_deciding_bound (hCH : CHIn M.carrier) {hκ : κ ∈ M.carrier}
-    {τ U : ZFSet.{u}} (hτm : τ ∈ M.carrier) (hτn : IsName (symPrep M.carrier κ hκ).P τ)
-    (hUm : U ∈ M.carrier) (hUsz : HasInjectionIn M.carrier U (aleph1In M.carrier)) :
-    ∃ S ∈ M.carrier, S ⊆ κ ∧ HasInjectionIn M.carrier S (aleph1In M.carrier) ∧
-      ∀ G G' (_hG : IsGeneric (symPrep M.carrier κ hκ) G)
-        (_hG' : IsGeneric (symPrep M.carrier κ hκ) G'),
-        (∀ p ∈ (symPrep M.carrier κ hκ).P, symSupport p ⊆ S → (p ∈ G ↔ p ∈ G')) →
-        ∀ u ∈ U, u ∈ val G τ ↔ u ∈ val G' τ := by
-  let P := symPrep M.carrier κ hκ
-  have hck : Definable2 M.carrier (fun c x ↦ c = check P.one x) := by
-    obtain ⟨φ, hφ⟩ := CaptureMarks.checked_any.{u}
-    have h1m : P.one ∈ M.carrier := P.one_mem
-    refine ⟨φ.reindex (fun | 0 => 0 | 1 => 1 | _ => 2),
-      fun _ ↦ P.one, fun _ ↦ h1m, fun ρ hρ ↦ ?_⟩
-    rw [realize_reindex]
-    let η : ℕ → ZFSet.{u} := fun | 0 => ρ 0 | 1 => P.one | _ => ρ 1
-    have hcomp : interleave ρ (fun _ ↦ P.one) ∘ (fun | 0 => 0 | 1 => 1 | _ => 2) = η := by
-      funext i; rcases i with _ | _ | _ | i <;> simp [interleave, η]
-    rw [hcomp]
-    exact (hφ M.carrier η
-      (fun i ↦ by rcases i with _ | _ | i <;> [exact hρ 0; exact h1m; exact hρ 1])).symm
-  -- For each `u ∈ U`, pick a maximal antichain `A_u` deciding `check u ∈ τ`.
-  let Rrel (u A : ZFSet.{u}) : Prop :=
-    A ∈ antichainsIn M.carrier P ∧
-      (∀ p ∈ P.P, ∃ q ∈ A, P.Compat p q) ∧
-      ∀ p ∈ A, ForcesMem P p (check P.one u) τ ∨
-        (∀ q ∈ P.P, P.Le q p → ¬ ForcesMem P q (check P.one u) τ)
-  have hdec (u : ZFSet.{u}) (hu : u ∈ U) : ∃ A ∈ M.carrier, Rrel u A := by
-    have huM := TransitiveModel.trans hUm hu
-    let Q := ZFSet.sep (fun p ↦ ForcesMem P p (check P.one u) τ ∨
-        (∀ q ∈ P.P, P.Le q p → ¬ ForcesMem P q (check P.one u) τ)) P.P
-    have hQm : Q ∈ M.carrier := by
-      have hfm := definable3_forcesMem P
-      let cu := check P.one u
-      have hcm : cu ∈ M.carrier := check_mem P.one_mem huM
-      let PP := P.P
-      let PL := P.le
-      have hPP := P.P_mem
-      have hPL := P.le_mem
-      exact sep_mem_of_definable (by
-        have hd : Definable1 M.carrier (fun p ↦ ForcesMem P p cu τ ∨
-            (∀ q ∈ PP, ZFSet.pair q p ∈ PL → ¬ ForcesMem P q cu τ)) := by zfdef [hfm]
-        exact hd) P.P_mem
-    have hQdense : P.IsDense Q := fun p hp ↦ by
-      by_cases h : ∃ q ∈ P.P, P.Le q p ∧ ForcesMem P q (check P.one u) τ
-      · obtain ⟨q, hq, hqp, hfq⟩ := h
-        exact ⟨q, ZFSet.mem_sep.mpr ⟨hq, .inl hfq⟩, hqp⟩
-      · refine ⟨p, ZFSet.mem_sep.mpr ⟨hp, .inr fun q hq hqp hfq ↦ h ⟨q, hq, hqp, hfq⟩⟩,
-          P.le_refl p hp⟩
-    obtain ⟨A, hAant, hAQ, hAmax⟩ := exists_max_antichain_in_subset P hQm ZFSet.sep_subset
-    have hAm := ((mem_antichainsIn P).mp hAant).1
-    refine ⟨A, hAm, hAant, fun p hp ↦ ?_, fun p hp ↦ (ZFSet.mem_sep.mp (hAQ hp)).2⟩
-    obtain ⟨d, hdQ, hdp⟩ := hQdense p hp
-    obtain ⟨q, hqA, w, hw, hwd, hwq⟩ := hAmax d hdQ
-    exact ⟨q, hqA, w, hw, hwd.trans hdp, hwq⟩
-  have hRdef : Definable2 M.carrier Rrel := by
-    have hfm := definable3_forcesMem P
-    have hAC := antichainsIn_mem P
-    let PP := P.P
-    let PL := P.le
-    have hPP := P.P_mem
-    have hPL := P.le_mem
-    have h : Definable2 M.carrier (fun u A ↦
-        A ∈ antichainsIn M.carrier P ∧
-        (∀ p ∈ PP, ∃ q ∈ A, ∃ w ∈ PP, ZFSet.pair w p ∈ PL ∧ ZFSet.pair w q ∈ PL) ∧
-        ∀ p ∈ A, ∃ c ∈ M.carrier, c = check P.one u ∧
-          (ForcesMem P p c τ ∨
-            ∀ q ∈ PP, ZFSet.pair q p ∈ PL → ¬ ForcesMem P q c τ)) := by
-      zfdef [hfm, hck]
-    refine h.of_iff fun ρ hρ ↦ ?_
-    unfold Rrel
-    refine and_congr_right fun _ ↦ and_congr_right fun _ ↦ forall₂_congr fun p _ ↦ ?_
-    exact ⟨fun ⟨_, _, he, hf⟩ ↦ he ▸ hf,
-      fun hf ↦ ⟨check P.one (ρ 0), check_mem P.one_mem (hρ 0), rfl, hf⟩⟩
-  obtain ⟨B, hBm, hBcov⟩ := collection_of_definable hRdef hUm hdec
-  obtain ⟨F, hFm, hFfunc, hFrel⟩ := exists_selector_of_definable hUm hBm hRdef hBcov
-  let UA := ZFSet.sUnion (ran F)
-  have hUAm : UA ∈ M.carrier := sUnion_mem (ran_mem hFm)
-  have hUAsub : UA ⊆ P.P := fun p hp ↦ by
+/-- A generic filter meets every definable predense class. -/
+theorem exists_mem_of_predense {P : ForcingPoset V} {G : Set ZFSet.{u}} (hG : IsGeneric P G)
+    {D : ZFSet.{u} → Prop} (hD : Definable1 V D)
+    (h : ∀ p ∈ P.P, ∃ q ∈ P.P, P.Compat p q ∧ D q) : ∃ q ∈ G, D q := by
+  have hP := P.P_mem
+  have hL := P.le_mem
+  have hd : Definable1 V fun p ↦ ∃ q ∈ P.P, P.Le p q ∧ D q := by
+    unfold ForcingPoset.Le; zfdef [hD]
+  obtain ⟨p, hp, ⟨q, hq, hpq, hd⟩, -⟩ := hG.meets_definable_denseBelow hG.one_mem hd
+    fun p hp _ ↦ by
+      obtain ⟨q, hq, ⟨w, hw, hwp, hwq⟩, hd⟩ := h p hp
+      exact ⟨w, hw, hwp, q, hq, hwq, hd⟩
+  exact ⟨q, hG.upward hp hq hpq, hd⟩
+
+/-- A condition decides `F` if it satisfies `F` or no stronger condition does. -/
+def Settles (R : ForcingPoset V) (F : ZFSet.{u} → Prop) (q : ZFSet.{u}) : Prop :=
+  F q ∨ ∀ w ∈ R.P, R.Le w q → ¬ F w
+
+/-- Let `F z p` be definable and let `U` be a set of size at most `ℵ₁`. For some `β < ω₂`, the
+conditions with support in `β` decide `F z` for every `z ∈ U`. -/
+theorem exists_support_bound (hCH : CHIn M.carrier) {F : ZFSet.{u} → ZFSet.{u} → Prop}
+    (hF : Definable2 M.carrier F) {U : ZFSet.{u}} (hU : U ∈ M.carrier)
+    (hs : HasInjectionIn M.carrier U (aleph1In M.carrier)) :
+    ∃ β ∈ aleph2In M.carrier, ∀ z ∈ U, ∀ p ∈ (fullPrep M).P, ∃ q ∈ (fullPrep M).P,
+      (fullPrep M).Compat p q ∧ symSupport q ⊆ β ∧ Settles (fullPrep M) (F z) q := by
+  let R := fullPrep M
+  have hP := R.P_mem
+  have hL := R.le_mem
+  have hA := antichainsIn_mem R
+  let T (z A : ZFSet.{u}) : Prop := A ∈ antichainsIn M.carrier R ∧
+    (∀ p ∈ R.P, ∃ q ∈ A, R.Compat p q) ∧ ∀ q ∈ A, Settles R (F z) q
+  have hT : Definable2 M.carrier T := by
+    unfold T Settles ForcingPoset.Compat ForcingPoset.Le; zfdef [hF]
+  obtain ⟨B, hB, hc⟩ := collection_of_definable hT hU fun z hz ↦ by
+    have hzm := TransitiveModel.trans hU hz
+    obtain ⟨A, hA, hs, hm⟩ := exists_max_antichain_in_subset R
+      (S := ZFSet.sep (Settles R (F z)) R.P)
+      (sep_mem_of_definable (by unfold Settles ForcingPoset.Le; zfdef [hF]) hP) ZFSet.sep_subset
+    refine ⟨A, ((mem_antichainsIn R).mp hA).1, hA, fun p hp ↦ ?_,
+      fun q hq ↦ (ZFSet.mem_sep.mp (hs hq)).2⟩
+    obtain ⟨q, hq, hqp, hd⟩ : ∃ q ∈ R.P, R.Le q p ∧ Settles R (F z) q := by
+      by_cases h : ∃ q ∈ R.P, R.Le q p ∧ F z q
+      · exact let ⟨q, hq, h, hf⟩ := h; ⟨q, hq, h, .inl hf⟩
+      · exact ⟨p, hp, .refl hp, .inr fun q hq hl hf ↦ h ⟨q, hq, hl, hf⟩⟩
+    obtain ⟨r, hr, w, hw, hwq, hwr⟩ := hm q (ZFSet.mem_sep.mpr ⟨hq, hd⟩)
+    exact ⟨r, hr, w, hw, hwq.trans hqp, hwr⟩
+  obtain ⟨f, hf, hfun, h⟩ := exists_selector_of_definable hU hB hT hc
+  have hfn := isFunction_of_isFunc hfun
+  have hr {z} (hz : z ∈ U) : apply f z ∈ ran f :=
+    mem_ran.mpr ⟨z, pair_apply_mem hfn ((dom_eq_of_isFunc hfun).symm ▸ hz)⟩
+  have hsub : ZFSet.sUnion (ran f) ⊆ R.P := fun p hp ↦ by
     obtain ⟨A, hA, hpA⟩ := ZFSet.mem_sUnion.mp hp
-    obtain ⟨u, hu⟩ := mem_ran.mp hA
-    have huU := (ZFSet.pair_mem_prod.mp (hFfunc.1 hu)).1
-    have hFeq := apply_eq_of_mem (isFunction_of_isFunc hFfunc) hu
-    exact ((mem_antichainsIn P).mp (hFrel u huU).1).2.1 (hFeq.symm ▸ hpA)
-  have hUAsz : HasInjectionIn M.carrier UA (aleph1In M.carrier) :=
-    hasInjectionIn_sUnion_of_indexed_card aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In
-      hUm hUsz hFm (isFunction_of_isFunc hFfunc)
-      (dom_eq_of_isFunc hFfunc)
-      fun u hu ↦ size_antichain_symPrep hCH hκ (hFrel u hu).1
-  obtain ⟨hSm, hSsub, hSsz⟩ := symSupport_union_small hUAm hUAsub hUAsz
-  refine ⟨_, hSm, hSsub, hSsz, fun G G' hG hG' hagree u hu ↦ ?_⟩
-  have hA := hFrel u hu
-  have hAu_sub : apply F u ⊆ UA := fun p hp ↦
-    ZFSet.mem_sUnion.mpr ⟨apply F u, mem_ran.mpr ⟨u, by
-      obtain ⟨y, hy, _⟩ := hFfunc.2 u hu
-      rwa [apply_eq_of_mem (isFunction_of_isFunc hFfunc) hy]⟩, hp⟩
-  have hAu_disj := ((mem_antichainsIn P).mp hA.1).2.2
-  have hAu_P := ((mem_antichainsIn P).mp hA.1).2.1
-  have hmeets {H : Set ZFSet.{u}} (hH : IsGeneric P H) : ∃ p ∈ apply F u, p ∈ H := by
-    let D' := ZFSet.sep (fun r ↦ ∃ q ∈ apply F u, ZFSet.pair r q ∈ P.le) P.P
-    have hD'm : D' ∈ M.carrier := by
-      let PP := P.P; let PL := P.le; have hPP := P.P_mem; have hPL := P.le_mem
-      have hAm : apply F u ∈ M.carrier := apply_mem hFm (TransitiveModel.trans hUm hu)
-      exact sep_mem_of_definable (by zfdef) P.P_mem
-    have hD'd : P.IsDense D' := fun r hr ↦ by
-      obtain ⟨q, hq, w, hw, hwr, hwq⟩ := hA.2.1 r hr
-      exact ⟨w, ZFSet.mem_sep.mpr ⟨hw, q, hq, hwq⟩, hwr⟩
-    obtain ⟨r, hrH, hrD'⟩ := hH.meets_dense D' hD'm hD'd
-    obtain ⟨-, q, hqA, hrq⟩ := ZFSet.mem_sep.mp hrD'
-    exact ⟨q, hqA, hH.upward hrH (hAu_P hqA) hrq⟩
-  obtain ⟨p, hpA, hpG⟩ := hmeets hG
-  have hp_sup : symSupport p ⊆ ZFSet.sUnion (ZFSet.range (fun p : UA ↦ symSupport p.val)) :=
-    fun α hα ↦ ZFSet.mem_sUnion.mpr ⟨symSupport p, ZFSet.mem_range.mpr ⟨⟨p, hAu_sub hpA⟩, rfl⟩, hα⟩
-  have hpG' : p ∈ G' := (hagree p (hAu_P hpA) hp_sup).mp hpG
-  have huM := TransitiveModel.trans hUm hu
-  have hval_check {H : Set ZFSet.{u}} (hH : IsGeneric P H) : val H (check P.one u) = u :=
-    val_check hH.one_mem u
-  have hiff {H : Set ZFSet.{u}} (hH : IsGeneric P H) (hpH : p ∈ H) :
-      u ∈ val H τ ↔ ForcesMem P p (check P.one u) τ := by
-    conv_lhs => rw [← hval_check hH]
-    rw [truth_mem hH (check_mem P.one_mem huM) hτm (isName_check P.one_mem_P u) hτn]
-    constructor
-    · rintro ⟨q, hqH, hfq⟩
-      rcases hA.2.2 p hpA with hfp | hnp
-      · exact hfp
-      · obtain ⟨w, hwH, hwp, hwq⟩ := hH.directed hpH hqH
-        exact (hnp w (hH.subset hwH) hwp (hfq.mono hwq)).elim
-    · intro hfp; exact ⟨p, hpH, hfp⟩
-  exact (hiff hG hpG).trans (hiff hG' hpG').symm
+    obtain ⟨z, hz⟩ := mem_ran.mp hA
+    exact ((mem_antichainsIn R).mp (h z (ZFSet.pair_mem_prod.mp (hfun.1 hz)).1).1).2.1
+      ((apply_eq_of_mem hfn hz).symm ▸ hpA)
+  obtain ⟨S, hS, hSs, hSi, hSp⟩ := exists_common_support (sUnion_mem (ran_mem hf)) hsub
+    (hasInjectionIn_sUnion_of_indexed_card aleph1In_mem isCardinalIn_aleph1In
+      omega_subset_aleph1In hU hs hf hfn (dom_eq_of_isFunc hfun)
+      fun z hz ↦ size_antichain_symPrep hCH aleph2In_mem (h z hz).1)
+  obtain ⟨β, hβ, hSβ⟩ := exists_bound_of_hasInjectionIn_aleph1_aleph2 hS hSs hSi
+  refine ⟨β, hβ, fun z hz p hp ↦ ?_⟩
+  obtain ⟨q, hq, hpq⟩ := (h z hz).2.1 p hp
+  have hq' := ZFSet.mem_sUnion.mpr ⟨_, hr hz, hq⟩
+  exact ⟨q, hsub hq', hpq, (hSp q hq').trans hSβ, (h z hz).2.2 q hq⟩
+
+/-- Let `F j z p` be definable, and suppose that for every `j < ω₂` at most `ℵ₁` many `z` satisfy
+`F j z p` for some condition `p`. Then one function `f : ω₂ → ω₂` in the ground model is such that
+the conditions with support in `f j` decide `F j z` for every `z`. -/
+theorem exists_bound_fn (hCH : CHIn M.carrier) {F : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
+    (hF : Definable3 M.carrier F)
+    (hs : ∀ j ∈ aleph2In M.carrier, ∃ U ∈ M.carrier,
+      HasInjectionIn M.carrier U (aleph1In M.carrier) ∧
+      ∀ z ∈ M.carrier, ∀ p ∈ (fullPrep M).P, F j z p → z ∈ U) :
+    ∃ f ∈ M.carrier, (aleph2In M.carrier).IsFunc (aleph2In M.carrier) f ∧
+      ∀ j ∈ aleph2In M.carrier, ∀ z ∈ M.carrier, ∀ p ∈ (fullPrep M).P,
+        ∃ q ∈ (fullPrep M).P, (fullPrep M).Compat p q ∧ symSupport q ⊆ apply f j ∧
+          Settles (fullPrep M) (F j z) q := by
+  let R := fullPrep M
+  have hP := R.P_mem
+  have hL := R.le_mem
+  have hκ := aleph2In_mem (M := M.carrier)
+  have hd : Definable2 M.carrier fun j β ↦ ∀ z ∈ M.carrier, ∀ p ∈ R.P, ∃ q ∈ R.P,
+      R.Compat p q ∧ (∃ s ∈ M.carrier, s = symSupport q ∧ s ⊆ β) ∧ Settles R (F j z) q := by
+    unfold Settles ForcingPoset.Compat ForcingPoset.Le
+    zfdef [hF, definable_symSupport (V := M.carrier)]
+  obtain ⟨f, hf, hfun, h⟩ := exists_selector_of_definable hκ hκ hd fun j hj ↦ by
+    have hjm := TransitiveModel.trans hκ hj
+    obtain ⟨U, hU, hUs, hz⟩ := hs j hj
+    obtain ⟨β, hβ, h⟩ := exists_support_bound hCH (F := F j) (by zfdef [hF]) hU hUs
+    refine ⟨β, hβ, fun z hzm p hp ↦ ?_⟩
+    by_cases hzU : z ∈ U
+    · obtain ⟨q, hq, hpq, hs, hd⟩ := h z hzU p hp
+      exact ⟨q, hq, hpq, ⟨_, symSupport_mem (TransitiveModel.trans hP hq), rfl, hs⟩, hd⟩
+    · refine ⟨R.one, R.one_mem_P, ⟨p, hp, .refl hp, R.le_one p hp⟩,
+        ⟨_, symSupport_mem (TransitiveModel.trans hP R.one_mem_P), rfl,
+          (symSupport_one (hκ := hκ)).symm ▸ ZFSet.empty_subset _⟩,
+        .inr fun w hw _ hF ↦ hzU (hz z hzm w hw hF)⟩
+  refine ⟨f, hf, hfun, fun j hj z hz p hp ↦ ?_⟩
+  obtain ⟨q, hq, hpq, ⟨_, -, rfl, hs⟩, hd⟩ := h j hj z hz p hp
+  exact ⟨q, hq, hpq, hs, hd⟩
 
 /-! ### `Simple` codes for horizontal and pattern conditions -/
-
-/-- Every ordinal strictly below `ω₂` is simple. -/
-theorem simple_of_mem_aleph2In {x : ZFSet.{u}} (hx : x ∈ aleph2In V) : Simple V x :=
-  .ordinal hx
-
-/-- Every pair of ordinals below `ω₂` is simple. -/
-theorem simple_pair_ord {x y : ZFSet.{u}} (hx : x ∈ aleph2In V) (hy : y ∈ aleph2In V) :
-    Simple V (ZFSet.pair x y) :=
-  (Simple.ordinal hx).pair (Simple.ordinal hy)
 
 /-- Every countable partial function from `ω₂` into `ω₁ × ω₁` is simple. -/
 theorem simple_real_cond {p : ZFSet.{u}}

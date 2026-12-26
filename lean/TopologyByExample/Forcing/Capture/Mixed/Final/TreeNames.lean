@@ -434,7 +434,7 @@ theorem exists_ord_cut_of_small_subset {N : CTM.{u}} {L : Layout N}
 
 /-- Cover a subset `S ⊆ B` (`B ∈ M`) of size `≤ ℵ₁` in `U_a` by a ground set `C ∈ M`. -/
 theorem ground_cover_three_step {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
+    (hg : IsGeneric (fullPrep M) G)
     {X₁ : ZFSet.{u}} (hX₁ : (sd.toSource.layout hg).Guided X₁) {a : ZFSet.{u}}
     (ha : a ∈ aleph2In M.carrier) {H_a : Set ZFSet.{u}}
     (hH_a : IsGeneric ((sd.toSource.layout hg).hor
@@ -759,7 +759,7 @@ private theorem reconstruct_tree_name_mem {W_κ W_star : Set ZFSet.{u}}
 /-- Descend a nice `order_{i₁}`-name `τ_T ∈ W_κ` supported on `S ⊆ binPairs` of size `≤ ℵ₁`
 to a proper cut `i_* ∈ κ` above `i₁` such that `τ_T ∈ W_{i_*}` and `p₀_raw ∈ (hor_{i_*}).P`. -/
 theorem descend_nice_tree_name {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
+    (hg : IsGeneric (fullPrep M) G)
     {H_κ : Set ZFSet.{u}}
     (hH_κ : IsGeneric ((sd.toSource.layout hg).hor (sd.toSource.last hg)) H_κ)
     (h1_W : aleph1In ((sd.toSource.layout hg).world hH_κ).carrier =
@@ -787,7 +787,7 @@ theorem descend_nice_tree_name {hP : PowerBase M} (sd : SourceData hP) {G : Set 
   let L₁ := sd.toSource.layout hg; let N₁ := M.extend _ hg; let d := sd.chainAt hg
   let κ := aleph2In M.carrier; let hκδ := sd.toSource.last hg; let W_κ := (L₁.world hH_κ).carrier
   let : TransitiveModel N₁.carrier := N₁.model; let : TransitiveModel W_κ := (L₁.world hH_κ).model
-  have hκ_eq : d.κ = κ := (sd.chain hg).choose_spec.1
+  have hκ_eq : d.κ = κ := (sd.chain hg).length
   have hhor_2cc := hasAleph2CC_of_hasCCC (d.hor_ccc hκδ)
   have hi₁δ := L₁.ord.mem_trans hi₁ hκδ
   let hH_i₁ := (L₁.cut hi₁δ hκδ (isOrdinal_aleph2In.subset_of_mem hi₁)).generic hH_κ

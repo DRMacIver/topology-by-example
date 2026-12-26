@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Components
 public import TopologyByExample.Forcing.Capture.Mixed.Final.Equiv
+public import TopologyByExample.Forcing.Capture.Mixed.Final.Transfer
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Symmetry
 public import TopologyByExample.Forcing.Capture.Mixed.Single.Preservation
 public import TopologyByExample.Forcing.Capture.Mixed.AlignLimit.Last
@@ -65,34 +66,9 @@ theorem noNew_of_quiet {W : CTM.{u}} {Q : ForcingPoset W.carrier} (h : Quiet Q) 
     NoNewReals.NoNew Q :=
   fun _ hG _ hA _ hX hs hc ↦ (h _ hG).old _ hA _ hX hs hc
 
-/-- `aleph2In` preservation under an `ℵ₂`-cc forcing that preserves `aleph1In`. -/
-theorem aleph2In_eq_of_aleph2CC {W : CTM.{u}} (Q : ForcingPoset W.carrier)
-    (hcc : HasAleph2CC W.carrier Q) {J : Set ZFSet.{u}} (hJ : IsGeneric Q J)
-    (h1 : aleph1In (W.extend Q hJ).carrier = aleph1In W.carrier) :
-    aleph2In (W.extend Q hJ).carrier = aleph2In W.carrier := by
-  let : TransitiveModel (W.extend Q hJ).carrier := (W.extend Q hJ).model
-  have hsub := subset_genericExtension Q hJ.one_mem
-  have hKcc : HasKappaCC W.carrier Q (aleph2In W.carrier) :=
-    fun A hA ha ↦ ⟨_, aleph1In_mem_aleph2In, hcc A hA ha⟩
-  obtain ⟨h2reg, hW2⟩ := isRegularCardinalIn_cardSuccIn (M := W.carrier)
-    aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In
-  have h2card := hasKappaCC_preserves_cardinals_ge W Q aleph2In_mem
-    h2reg hW2 hKcc hJ aleph2In_mem isCardinalIn_aleph2In (fun _ h ↦ h)
-  change cardSuccIn _ _ = cardSuccIn _ _
-  rw [h1]
-  rcases h2card.1.mem_trichotomous
-      (isCardinalIn_cardSuccIn (M := (W.extend Q hJ).carrier) (hsub aleph1In_mem)).1 with
-    hlt | heq | hgt
-  · exact (h2card.2 _ (mem_cardSuccIn_of_isOrdinal aleph1In_mem isOrdinal_aleph1In)
-      (hasInjectionIn_of_mem_cardSuccIn (hsub aleph1In_mem) hlt)).elim
-  · exact heq.symm
-  · obtain ⟨f, hf, hi'⟩ := hasInjectionIn_of_mem_cardSuccIn aleph1In_mem hgt
-    exact (not_hasInjectionIn_cardSuccIn (M := (W.extend Q hJ).carrier)
-      (hsub aleph1In_mem) ⟨f, hsub hf, hi'⟩).elim
-
 /-- Every proper horizontal cut of `sd.toSource.layout hg` has size at most `ℵ₁`. -/
 theorem source_small {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G) :
+    (hg : IsGeneric (fullPrep M) G) :
     CapturePairing.Small (sd.toSource.layout hg) := by
   let N := M.extend _ hg
   have h1 : aleph1In N.carrier = aleph1In M.carrier := sd.toSource.first hg
@@ -110,7 +86,7 @@ theorem source_small {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
 
 /-- `Layout.order` at a cut `i` is `ℵ₂`-cc. -/
 theorem layout_order_aleph2CC {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
+    (hg : IsGeneric (fullPrep M) G)
     {X₁ : ZFSet.{u}} (hG : (sd.toSource.layout hg).Guided X₁)
     {i : ZFSet.{u}} (hi : i ∈ (sd.toSource.layout hg).δ)
     (hia : i ⊆ aleph2In (M.extend _ hg).carrier)

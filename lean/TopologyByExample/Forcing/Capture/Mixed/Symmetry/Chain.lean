@@ -7,14 +7,13 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Split
 public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Guided
-public import TopologyByExample.Forcing.Capture.Mixed.Final.Transfer
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Projection
 
 /-!
 # Constructing a guided horizontal chain from a symmetric preparation generic
 
 For any ground model `M` satisfying `PowerBase M` and any generic `G` on
-`symPrep M.carrier (aleph2In M.carrier) aleph2In_mem`:
+`fullPrep M`:
 
 1. Factoring `G` into `G_tok`, `G_odd`, and `G_even` (transported along `evenBij`)
    produces a `CaptureIteration.Plan.Source` over `M_tok[G_odd]`.

@@ -9,15 +9,17 @@ public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.TableDefs
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Invariance
 
 /-!
-# The symmetric `CaptureSymmetry.Source` for the large-power Souslin-hypothesis models
+# The iterations as names over the preparation
 
-Assembling the single `symPrep`-names from `Names.lean`, `TableNames.lean`,
-`ETNames.lean`, `TableBuilt.lean`, and `TableDefs.lean`, we construct:
+Let `M` satisfy the hypotheses `PowerBase M`, and let `R = fullPrep M` be the preparation of
+length `ω₂`. In the extension by an `R`-generic filter there are a book for the iteration of the
+reals and a table of tokens. We collect the names which determine them.
 
-1. `SourceData hP`: a bundle of single `R`-names for `B_all`, `B_e`, `f`, `(P_I, L_I)`,
-   `(tok, tokSet, tokB)`, `E_table`, and `T_table`.
-2. `symSource hP : Source M (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem)`.
-3. `symSource_guided`, `symSource_recipe`, `symSource_symmetry`, and `symSource_horProfile`.
+* `ChainAt`: the iterations over the extension by one generic filter.
+* `SourceData`, `exists_sourceData`: names in `M` for the system of assignments and for the
+  tables of horizontal and pattern orders, valid for every generic filter.
+* `SourceData.toSource`: the resulting `Source`, with `SourceData.guided` and
+  `SourceData.recipe_eq`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.
@@ -37,9 +39,9 @@ variable {M : CTM.{u}}
 /-- Build a `ChainData` from a `GoodBookIn` witness and a `symPrep` generic. -/
 theorem chainDataOfGoodBook (hP : PowerBase M)
     {G : Set ZFSet.{u}}
-    (hG : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
+    (hG : IsGeneric (fullPrep M) G)
     {f B_e : ZFSet.{u}}
-    (hgb : GoodBookIn (M.extend (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) hG).carrier
+    (hgb : GoodBookIn (M.extend (fullPrep M) hG).carrier
       f B_e (aleph2In M.carrier))
     (hBe_eq : ∀ {hκt : aleph2In M.carrier ∈
         (M.extend (tokPoset M.carrier (aleph2In M.carrier) aleph2In_mem)
@@ -97,85 +99,62 @@ theorem chainDataOfGoodBook (hP : PowerBase M)
     rw [h1_p]
     exact (mem_powersetIn (M := W) (subset_genericExtension R hG.one_mem aleph1In_mem)).mpr
       ⟨htW, h1_t ▸ hts⟩
-  refine ⟨hGt, hGp, d, rfl, rfl, rfl, rfl, rfl, rfl, htok_sub, fun H_real hHr ↦ ?_⟩
-  have hPeq : (d.realIter hκδ).poset = I_e.poset := by congr 1
-  have hHr' : IsGeneric I_e.poset H_real := hPeq ▸ hHr
-  have hprof := horProfile_of_goodBookIn hgb I_e hI_ccc hHr'
-  have hce : ((M.extend R hG).extend _ hHr').carrier = ((M.extend R hG).extend _ hHr).carrier := by
-    change genericExtension _ _ H_real = genericExtension _ _ H_real
-    rw [hPeq]
-  have h_pr_c : ∀ {U₁ U₂ : Set ZFSet.{u}} [h₁ : TransitiveModel U₁] [h₂ : TransitiveModel U₂],
-      U₁ = U₂ → @HorProfile U₁ h₁ → @HorProfile U₂ h₂ := by
-    intro U₁ U₂ h₁ h₂ h; subst h; cases Subsingleton.elim h₁ h₂; exact id
-  exact h_pr_c hce hprof
+  refine ⟨hGt, hGp, d, rfl, rfl, rfl, rfl, rfl, rfl, htok_sub, fun H hH ↦ ?_⟩
+  have key : ∀ P, P = I_e.poset → ∀ hH : IsGeneric P H,
+      HorProfile ((M.extend R hG).extend P hH).carrier := by
+    rintro _ rfl hH
+    exact horProfile_of_goodBookIn hgb I_e hI_ccc hH
+  exact key _ (by congr 1) hH
 
-/-- Bundle of single `symPrep`-names determining the entire `CaptureSymmetry.Source`. -/
+/-- The iterations below a generic filter `G` for the preparation, together with the values of
+the names `B`, `E` and `T` from which they are read off. -/
+structure ChainAt {G : Set ZFSet.{u}} (hG : IsGeneric (fullPrep M) G) (B E T : ZFSet.{u}) where
+  /-- The iterations and the tokens. -/
+  data : ChainData (M.extend _ hG)
+  /-- The length is `ω₂`. -/
+  length : data.κ = aleph2In M.carrier
+  /-- The generic system of assignments. -/
+  base : data.B = val G B
+  /-- The table of horizontal orders. -/
+  horizontal : data.E_table = val G E
+  /-- The table of pattern orders. -/
+  patterns : data.T_table = val G T
+  /-- The enumeration of the tokens is given by the second coordinate of `G`. -/
+  tok : data.tok = tokGraph M.carrier (aleph2In M.carrier)
+    ((prodInr (prep aleph2In_mem false) (tokPoset M.carrier _ aleph2In_mem)).preimage G)
+  /-- The set of tokens. -/
+  tokSet : data.tokSet = tokSetOf M.carrier (aleph2In M.carrier)
+    ((prodInr (prep aleph2In_mem false) (tokPoset M.carrier _ aleph2In_mem)).preimage G)
+  /-- The tokens are subsets of `ω₁`. -/
+  tokens : data.tokSet ⊆ powersetIn (M.extend _ hG).carrier (aleph1In (M.extend _ hG).carrier)
+  /-- The extension by the iteration of the reals has the horizontal profile. -/
+  profile : ∀ H, ∀ hH : IsGeneric (data.realIter (ZFSet.mem_insert data.κ data.κ)).poset H,
+    HorProfile ((M.extend _ hG).extend _ hH).carrier
+
+/-- Names in the ground model which determine the iterations over every extension by the
+preparation. -/
 structure SourceData (hP : PowerBase M) where
-  /-- Single name for `B_all`. -/
+  /-- The name for the generic system of assignments. -/
   B_all : ZFSet.{u}
-  /-- Single name for `B_e`. -/
-  B_e : ZFSet.{u}
-  /-- Single name for the good book `f`. -/
-  f_name : ZFSet.{u}
-  /-- Single name for `I.poset.P`. -/
-  PI : ZFSet.{u}
-  /-- Single name for `I.poset.le`. -/
-  LI : ZFSet.{u}
-  /-- Single name for `tokGraph`. -/
-  tok : ZFSet.{u}
-  /-- Single name for `tokSetOf`. -/
-  tokSet : ZFSet.{u}
-  /-- Single name for `relabelSet tok B_all`. -/
-  tokB : ZFSet.{u}
-  /-- Single name for `E_table`. -/
+  /-- The name for the table of horizontal orders. -/
   E_name : ZFSet.{u}
-  /-- Single name for `T_table`. -/
+  /-- The name for the table of pattern orders. -/
   T_name : ZFSet.{u}
-  /-- `B_all` is internal. -/
-  B_all_mem : B_all ∈ M.carrier
-  /-- `B_all` is a name. -/
-  B_all_name : IsName (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem).P B_all
-  /-- `B_e` is internal. -/
-  B_e_mem : B_e ∈ M.carrier
-  /-- `B_e` is a name. -/
-  B_e_name : IsName (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem).P B_e
-  /-- `f_name` is internal. -/
-  f_mem : f_name ∈ M.carrier
-  /-- `f_name` is a name. -/
-  f_isName : IsName (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem).P f_name
   /-- `E_name` is internal. -/
   E_mem : E_name ∈ M.carrier
   /-- `E_name` is a name. -/
-  E_isName : IsName (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem).P E_name
+  E_isName : IsName (fullPrep M).P E_name
   /-- `T_name` is internal. -/
   T_mem : T_name ∈ M.carrier
   /-- `T_name` is a name. -/
-  T_isName : IsName (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem).P T_name
-  /-- `B_all` matches the generic union of first-factor conditions. -/
-  B_all_iff : ∀ {G} (_hG : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
+  T_isName : IsName (fullPrep M).P T_name
+  /-- `B_all` names the union of the first coordinates of the generic filter. -/
+  B_all_iff : ∀ {G} (_hG : IsGeneric (fullPrep M) G)
     (s : ZFSet.{u}), s ∈ val G B_all ↔ ∃ a q, ZFSet.pair a q ∈ G ∧ s ∈ a
-  /-- In every `symPrep` generic extension, there is a `ChainData` matching all names. -/
-  chain : ∀ {G} (hG : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G),
-    ∃ d : ChainData (M.extend _ hG),
-      d.κ = aleph2In M.carrier ∧
-      d.B = val G B_all ∧
-      d.C.B = val G B_e ∧
-      d.f = val G f_name ∧
-      d.tok = val G tok ∧
-      d.tokSet = val G tokSet ∧
-      Bij.relabelSet d.tok d.B = val G tokB ∧
-      d.tok = tokGraph M.carrier (aleph2In M.carrier)
-        ((prodInr (prep aleph2In_mem false) (tokPoset M.carrier _ aleph2In_mem)).preimage G) ∧
-      d.tokSet = tokSetOf M.carrier (aleph2In M.carrier)
-        ((prodInr (prep aleph2In_mem false) (tokPoset M.carrier _ aleph2In_mem)).preimage G) ∧
-      d.tokSet ⊆ powersetIn (M.extend _ hG).carrier (aleph1In (M.extend _ hG).carrier) ∧
-      d.E_table = val G E_name ∧
-      d.T_table = val G T_name ∧
-      ∀ H_real, ∀ hHr : IsGeneric (d.realIter (ZFSet.mem_insert d.κ d.κ)).poset H_real,
-        HorProfile ((M.extend _ hG).extend _ hHr).carrier
+  /-- The iterations over the extension by `G`. -/
+  chain : ∀ {G} (hG : IsGeneric (fullPrep M) G), ChainAt hG B_all E_name T_name
 
-attribute [nolint defsWithUnderscore]
-  SourceData.B_all SourceData.B_e SourceData.f_name SourceData.E_name SourceData.T_name
+attribute [nolint defsWithUnderscore] SourceData.B_all SourceData.E_name SourceData.T_name
 
 /-- Existence of a `SourceData` bundle over any `PowerBase M`. -/
 theorem exists_sourceData (hP : PowerBase M) : Nonempty (SourceData hP) := by
@@ -242,36 +221,33 @@ theorem exists_sourceData (hP : PowerBase M) : Nonempty (SourceData hP) := by
   obtain ⟨T_name, hTm, hTn, hT⟩ := exists_T_table_name hκ hκ_lim htnm htnn htsm htsn htbnm htbnn
     (fun G hG ↦ let ⟨d, hdκ, _, _, _, _, _, hdt, hdts, hdtb, _⟩ := hbuild G hG
       ⟨d, hdκ, hdt, hdts, hdtb⟩)
-  refine ⟨⟨B_all, B_e, f_name, PI, LI, tok, tokSet, tokB, E_name, T_name,
-    hBam, hBan, hBem, hBen, hfm, hfn, hEm, hEn, hTm, hTn, fun hG s ↦ hBa _ hG s,
-    fun {G} hG ↦ ?_⟩⟩
-  obtain ⟨d, hdκ, hdB, hdCB, hdf, hdP, hdL, hdt, hdts, hdtb, hdt', hdts', htsub, hprof⟩ :=
-    hbuild G hG
-  exact ⟨d, hdκ, hdB, hdCB, hdf, hdt, hdts, hdtb, hdt', hdts', htsub,
-    (hE G hG d hdκ hdB hdP hdL).symm, (hT G hG d hdκ hdt hdts hdtb).symm, hprof⟩
+  refine ⟨⟨B_all, E_name, T_name, hEm, hEn, hTm, hTn, fun hG s ↦ hBa _ hG s,
+    fun {G} hG ↦ Classical.choice ?_⟩⟩
+  obtain ⟨d, hdκ, hdB, -, -, hdP, hdL, hdt, hdts, hdtb, hdt', hdts', htsub, hprof⟩ := hbuild G hG
+  exact ⟨⟨d, hdκ, hdB, (hE G hG d hdκ hdB hdP hdL).symm,
+    (hT G hG d hdκ hdt hdts hdtb).symm, hdt', hdts', htsub, hprof⟩⟩
 
 /-- The canonical `ChainData` chosen from `sd` at generic `G`. -/
 def SourceData.chainAt {hP : PowerBase M} (sd : SourceData hP)
-    {G : Set ZFSet.{u}} (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G) :
+    {G : Set ZFSet.{u}} (hg : IsGeneric (fullPrep M) G) :
     ChainData (M.extend _ hg) :=
-  (sd.chain hg).choose
+  (sd.chain hg).data
 
 /-- The `CaptureSymmetry.Source` built from a `SourceData` bundle. -/
 def SourceData.toSource {hP : PowerBase M} (sd : SourceData hP) :
-    Source M (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) where
+    Source M (fullPrep M) where
   cc := symPrep_cc hP.ch aleph2In_mem
   first hg := countablyClosed_aleph1In_eq M _ (symPrep_closed aleph2In_mem) hg
   second hg := aleph2CC_and_countablyClosed_preserves_alephNat M _
     (symPrep_closed aleph2In_mem) (symPrep_cc hP.ch aleph2In_mem) hg 2
   layout hg := (sd.chainAt hg).toLayout
   last hg := by
-    have hκ := (sd.chain hg).choose_spec.1
-    change aleph2In M.carrier ∈ insert (sd.chain hg).choose.κ (sd.chain hg).choose.κ
-    rw [hκ]; exact ZFSet.mem_insert _ _
-  horizontal := ⟨sd.E_name, ⟨sd.E_mem, sd.E_isName⟩, fun G hg ↦
-    ((sd.chain hg).choose_spec.2.2.2.2.2.2.2.2.2.2.1).symm⟩
-  patterns := ⟨sd.T_name, ⟨sd.T_mem, sd.T_isName⟩, fun G hg ↦
-    ((sd.chain hg).choose_spec.2.2.2.2.2.2.2.2.2.2.2.1).symm⟩
+    change aleph2In M.carrier ∈ insert (sd.chain hg).data.κ (sd.chain hg).data.κ
+    rw [(sd.chain hg).length]; exact ZFSet.mem_insert _ _
+  horizontal := ⟨sd.E_name, ⟨sd.E_mem, sd.E_isName⟩, fun _ hg ↦
+    (sd.chain hg).horizontal.symm⟩
+  patterns := ⟨sd.T_name, ⟨sd.T_mem, sd.T_isName⟩, fun _ hg ↦
+    (sd.chain hg).patterns.symm⟩
   real hg i hi hiδ p hp :=
     simple_hor_cond (sd.chainAt hg)
       (by
@@ -279,18 +255,17 @@ def SourceData.toSource {hP : PowerBase M} (sd : SourceData hP) :
         rwa [aleph2CC_and_countablyClosed_preserves_alephNat M _
           (symPrep_closed aleph2In_mem) (symPrep_cc hP.ch aleph2In_mem) hg 2]) hiδ hp
   pattern hg i _ hiδ p hp :=
-    simple_pat_cond_of_tok (sd.chainAt hg)
-      (sd.chain hg).choose_spec.2.2.2.2.2.2.2.2.2.1 hiδ hp
+    simple_pat_cond_of_tok (sd.chainAt hg) (sd.chain hg).tokens hiδ hp
 
 /-- Every cut layout of `sd.toSource` is `Guided`. -/
 theorem SourceData.guided {hP : PowerBase M} (sd : SourceData hP)
-    {G : Set ZFSet.{u}} (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G) :
+    {G : Set ZFSet.{u}} (hg : IsGeneric (fullPrep M) G) :
     ∃ X, (sd.toSource.layout hg).Guided X :=
   (sd.chainAt hg).guided
 
 /-- Every cut layout of `sd.toSource` uses the simultaneous marking recipe `markAll`. -/
 theorem SourceData.recipe_eq {hP : PowerBase M} (sd : SourceData hP)
-    {G : Set ZFSet.{u}} (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G) :
+    {G : Set ZFSet.{u}} (hg : IsGeneric (fullPrep M) G) :
     (sd.toSource.layout hg).recipe = markAll := rfl
 
 end TopologyByExample.Forcing.CaptureSymmetry
