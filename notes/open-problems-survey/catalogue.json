@@ -17799,7 +17799,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 18 (Solecki), Question 4.9, p. 509",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Classical 1932 open problem of Kuratowski; strengthens the nonexistence of Borel transversals for composants of indecomposable continua.",
+      "status_notes": "Kuratowski's 1932 question, which strengthens the nonexistence of Borel transversals for composants of indecomposable continua. Answered negatively in TopologyByExample.OpenProblems.Resolved.KuratowskiComposants.disproved: an inverse limit of intervals has a Borel union of composants which is neither meagre nor comeagre.",
       "rank": 512,
       "id": "TBE-OP-0512"
     },
@@ -38463,7 +38463,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 18 (Solecki), Question 4.8, p. 508",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; Solecki (2002) proved E_C is Borel bireducible with either E_0 or E_1 globally, while the generic classification (which implies Kuratowski's 1932 question) remains open.",
+      "status_notes": "Open in ZFC; Solecki (2002) proved E_C is Borel bireducible with either E_0 or E_1 globally, while the generic classification remains open here. It implies a positive answer to Kuratowski's 1932 question (TBE-OP-0512), which is now answered negatively, so a negative answer is expected. That deduction has not been formalised.",
       "rank": 1243,
       "id": "TBE-OP-1243",
       "difficulty": "D4",
