@@ -100,6 +100,24 @@ preserves compactness, T₁ and the Gδ property.
   passes to closed subspaces and is preserved by disjoint sums.
   `Spaces.InjectiveMADTests` shows that the compactification of the
   injectively labelled family fails this test and is strategically Rothberger.
+* `Spaces.RelabelledBlocks` and `Spaces.RelabelledTests` extend the
+  compactness and compact Hausdorff subspace arguments to any injective
+  labelling. `Spaces.RelabelledRegularOpen` rules out semiregularity in
+  both compactifications. `Spaces.RankedBlocks` and
+  `Spaces.RankedCompactification` put each label strictly above its
+  block in rank, giving a scattered example of countable tightness.
+* `Spaces.CompactCellColumns`, `CompactCellGames`, `CompactCellProperties`
+  and `CompactCellClopens` develop the fan of labelled cells.
+  `Theorems.CountableRemainders` treats single choices for finite
+  subsets. The six `Spaces.BernsteinCell*` modules construct compact
+  cells and a sequential KC fan with a winning strategy for finite
+  choices from compact covers but no single selections.
+* `Theorems.HausdorffKMenger.Selections` proves the opposite conclusion
+  under Hausdorff separation and the compact subspace test. The
+  supporting modules turn finite game responses into closed relations
+  on tuples, obtain local bounds on compact parameter spaces of
+  countable π-weight, and give cofinal compact bounds for any countable
+  family of intersection tests.
 * `Theorems.FiniteLowerCore` relates the core compactness of a space to
   that of its finite lower Vietoris space. `Spaces.QueryCylinderWords`
   constructs a countable base space using closed subsets of the binary
