@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.BorelGuesses.Steps
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
-public import TopologyByExample.Forcing.FiniteSupportAlpha.RandomRows
+public import TopologyByExample.Forcing.MillerModels.RandomModels
 public import TopologyByExample.Forcing.SplittingCompacta.RandomModels
 public import TopologyByExample.Forcing.OmegaOneRandom.Meagre
 public import TopologyByExample.Forcing.RandomTrees.NoTree
@@ -18,7 +18,6 @@ import TopologyByExample.Forcing.FiniteSupportAlpha.NullCoveringModels
 import TopologyByExample.Forcing.OstaszewskiFull.RandomDiamond
 import TopologyByExample.Forcing.RandomExtension.Bounding
 import TopologyByExample.Forcing.RandomExtension.Splitting
-import TopologyByExample.Forcing.OmegaOneRandom.Diamond
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import all TopologyByExample.Forcing.RandomExtension.Model
 
