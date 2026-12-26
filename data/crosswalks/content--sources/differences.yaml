@@ -2481,3 +2481,11 @@
   note: Compact open bases, core compactness, C-spaces, B-spaces, well-filteredness,
     coherence and the Scott topology have no recorded pi-Base cross-id, so only part
     of this study can be compared.
+- slice: sequences-and-k-covers
+  source: pi-base
+  kind: columns
+  subject: sequences-and-k-covers
+  ours: all properties
+  theirs: some property has no pi-base cross-id
+  note: Dimension at most one, finite dimension, countable dimension and weak infinite
+    dimension have no recorded pi-Base cross-id, so only part of this study can be compared.

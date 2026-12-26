@@ -1,7 +1,7 @@
 ---
 name: Dimension at most one
 aliases: [covering dimension at most $1$]
-role: secondary
+role: main
 lean: TopologyByExample.DimAtMostOneSpace X
 lean_invariant: TopologyByExample.Homeomorph.dimAtMostOneSpace_iff
 forms:

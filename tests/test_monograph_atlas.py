@@ -1,10 +1,40 @@
 """Small classifications exercising the disjoint-sum tables."""
 
 from itertools import product
+from types import SimpleNamespace
 
 import pytest
 
-from topology_by_example.monograph_atlas import shortest_sums
+from topology_by_example.content import expand_rule
+from topology_by_example.monograph_atlas import check_laws, shortest_sums
+
+
+def test_separate_sum_directions_must_both_be_unconditional():
+    def transfer(clauses):
+        return SimpleNamespace(operator="sum", clauses=clauses, status="lean", axioms=(), conditions=())
+
+    forward, left, right = expand_rule("iff-all", "p", 2)
+    back = transfer([left, right[::-1]])
+    content = SimpleNamespace(theorems={"forward": transfer([forward]), "back": back})
+    check_laws(content, {"A": "p"}, {}, {})
+    for attr, value in (("axioms", ("ch",)), ("conditions", (("arg1", "nonempty"),)),
+                        ("operator", "product"), ("status", "draft"), ("clauses", [left])):
+        content.theorems["back"] = SimpleNamespace(**(vars(back) | {attr: value}))
+        with pytest.raises(ValueError, match="conjunction"):
+            check_laws(content, {"A": "p"}, {}, {})
+
+
+def test_an_extra_hypothesis_must_be_explicit():
+    clauses = expand_rule("iff-all", "p", 2) + expand_rule("iff-all", "q", 2)
+    sums = SimpleNamespace(operator="sum", clauses=clauses, status="lean", axioms=(), conditions=())
+    law = SimpleNamespace(kind="implication", operator=None, status="lean", axioms=("~ch",),
+                          conditions=(), forbidden=lambda: {("p", True), ("q", False)})
+    content = SimpleNamespace(theorems={"sums": sums, "p-implies-q": law})
+    args = content, {"A": "p", "B": "q"}, {"A": "B"}, {}
+    for hypotheses in ((), ("ch",)):
+        with pytest.raises(ValueError, match="unavailable"):
+            check_laws(*args, axioms=hypotheses)
+    check_laws(*args, axioms=("~ch",))
 
 
 def test_two_maximal_ways_to_omit_one_letter():

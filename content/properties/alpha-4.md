@@ -1,6 +1,6 @@
 ---
 name: '$\alpha_{4}$'
-role: secondary
+role: main
 cross_ids:
   pi-base: P000214
 lean: TopologyByExample.Alpha.Space .four X

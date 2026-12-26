@@ -1,0 +1,201 @@
+\chapter{Separating cozero sets}\label{functions}
+
+\section{Where the restrictions come from}
+
+Say that a space is \emph{basically disconnected} if the closure of
+every cozero set is open. Such a space satisfies $P,Q,T$. Indeed,
+the clopen closure of a cozero set and its complement are both
+zero sets and both cozero sets. For disjoint cozero sets $U,V$,
+the open set $V$ misses $\overline U$, so the two clopen sets give
+the required enlargements. Taking $X\setminus\overline U$ as the
+partner for $U$ gives a dense union. For disjoint zero sets of
+$f,g$, the closure of the cozero set $\{|f|<|g|\}$ is clopen and
+contains the first zero set while missing the second.
+
+Three routes to basic disconnectedness account for most of
+\eqref{mix}.
+
+\begin{description}[leftmargin=3em]
+\item[$OQ$.] The closures of two disjoint cozero sets with dense
+union form a partition into closed sets. This applies to every
+cozero set and its chosen partner. Since $P$ implies $O$, this
+also proves $PQ\Rightarrow T$.
+\item[$OR$.] Write a cozero set as $\{f>0\}$ for $f\ge0$. At any
+boundary point outside it, the image of every connected neighbourhood
+contains $[0,a]$ for some $a>0$. Colour the intervals
+$(2^{-n-1},2^{-n})$ alternately in two colours. Each colour class
+is open in $\mathbb R$, hence cozero by taking distance to its
+complement. Their inverse images are disjoint cozero sets whose
+closures both contain the point. This contradicts $O$. Thus each
+cozero set is closed.
+\item[$ST$.] A continuous real function is constant on each component,
+since different values give disjoint zero sets and a clopen separator
+would disconnect the component. Each cozero set and its complement
+are therefore unions of open components.
+\end{description}
+
+Finally $N$ implies normality by repeating the same pair of disjoint
+closed sets. Under $NO$, apply Urysohn's lemma to the disjoint closures
+to obtain $P$. Under $NT$, apply it to an arbitrary disjoint closed
+pair. The resulting zero sets have a clopen separator. Thus each
+finite open cover has a disjoint open shrinking. Indeed, separate
+the closed part missed by all but the first member from the
+complement of that member by a clopen set. Continue on the clopen
+remainder with the remaining members. In particular $K$ holds.
+
+
+\section{An interval seen by real functions}\label{tracks}
+
+We construct a space satisfying $O$ but failing $P$. Take
+$B=\mathbb N\cup\{p\}$ with the natural numbers isolated and a
+neighbourhood base at $p$ given by $\{p\}\cup A$ for $A$ in a fixed
+free ultrafilter on $\mathbb N$. Disjoint open sets have disjoint
+closures in $B$. At an isolated point this is clear, and two disjoint
+sets of integers cannot both belong to the ultrafilter.
+
+Put $I_0=[0,1]$. For every $x\in I_0$ take a root $r_x$. For each
+continuous $t:B\to I_0$ take a copy of $B$ with vertices $v_{t,b}$,
+and for each vertex put a new point $\ell_{t,b}$ between it and
+$r_{t(b)}$. We call this point a link. An open set must have open
+trace on each copy of $B$ and contain a link whenever it contains
+either endpoint. These rules are preserved by arbitrary unions
+and finite intersections.
+
+\begin{center}
+\begin{tikzpicture}[x=1.7cm,y=1.05cm]
+\foreach \i/\x/\a in {0/0/0,1/1.6/1,2/3/2,3/3.8/3,4/5/p} {
+  \draw[linknavy!55,thick] (\i,1.85)--(\x,0);
+  \fill[accentteal] (\i,1.85) circle (2.7pt);
+  \fill[amber] ({(\i+\x)/2},.925) circle (2.7pt);
+  \fill[linknavy] (\x,0) circle (2.7pt);
+  \node[above] at (\i,1.95) {$v_{t,\a}$};
+  \node[below] at (\x,-.1) {$r_{t(\a)}$};
+}
+\draw[accentteal,thick] (4,1.85) circle (5pt);
+\node[right] at (4.54,.97) {$\ell_{t,p}$};
+\end{tikzpicture}
+
+\small One track. An open set containing a green or blue point
+must include the incident amber points.
+\end{center}
+
+Each link specialises to both endpoints. A map to a $T_1$ space
+therefore has to take the same value at all three points if it is
+continuous. Conversely, let $\pi$ send a root to its label and each
+vertex and link to the label of the corresponding root. This is
+continuous by the definition of the topology.
+
+
+A continuous map into a $T_1$ space now has the form $f\circ\pi$.
+Why is $f$ continuous on the ordinary interval? The roots form a
+discrete subspace, so restriction alone does not suffice. If
+$x_n\to x$, the map $t(n)=x_n$, $t(p)=x$ is a track because the
+ultrafilter contains all cofinite sets. If every $f(x_n)$ belongs
+to a closed set, density of the integers in $B$ gives the same
+for $f(x)$ by continuity on this track. The inverse image under
+$f$ of any closed set is sequentially closed and hence closed.
+
+Apply this to the discrete two-point space. The factor through the
+interval is constant, so the whole space is connected. Apply it
+instead to the real line. Disjoint zero sets containing the cozero
+sets $\{\pi<1/2\}$ and $\{\pi>1/2\}$ would restrict on the roots to
+disjoint closed sets of the interval both containing $1/2$. Thus
+$P$ fails.
+
+To see $O$, first observe that a link and its endpoints have the
+same membership in a cozero set. A root has a least neighbourhood
+consisting of the root and its links. Thus two disjoint cozero sets
+cannot both accumulate at a root or an isolated link. At a vertex,
+adjoin to any open neighbourhood in its track precisely the links
+of its vertices. The result is open in the whole space. Consequently
+a vertex in both closures would lie in the closures of both traces
+on the track, contrary to the property of $B$ proved above.
+
+The links are dense and isolated, giving $J$. The roots, links,
+ordinary vertices and vertices at $p$ each form a discrete subspace,
+giving $M$. To see $K$, colour each root by a member of a given finite
+open cover containing it. On each track colour a neighbourhood of
+$p$ by one member containing the vertex at $p$. Colour the remaining
+isolated vertices in the track by any available colour. Each colour
+has open trace. Give each link the colours of its two endpoints.
+The resulting colour classes give an open shrinking of multiplicity
+at most two. There are only $\mathfrak c$ points, since a track is
+a map on a countable set.
+
+
+\section{Half-cylinders}\label{remainders}
+
+The examples separating $K$ and $L$ among normal F-spaces come from
+a different construction. For a compact Hausdorff $Y$, put
+\[
+       H(Y)=[0,\infty)\times Y,\qquad
+       R(Y)=\beta H(Y)\setminus H(Y),
+\]
+where $\beta$ denotes the Stone--\v{C}ech compactification. The
+remainder is the intersection of the closures of the tails
+$[a,\infty)\times Y$. Indeed, each bounded closed strip is compact
+and each point of $H(Y)$ has an open neighbourhood in the
+compactification missing some tail, by local compactness. Thus
+$R(Y)$ is compact and is connected when $Y$ is connected, by the
+nested intersection theorem for compact connected sets.
+
+To see the F-space property, start with functions $f,g$ on the
+remainder having disjoint cozero sets. Extend $|f|-|g|$ to a
+continuous $h$ on the compactification by Tietze's theorem. In $H(Y)$
+consider the disjoint closed sets
+\[
+             \{(t,y): t h(t,y)\ge1\},\qquad
+             \{(t,y): t h(t,y)\le-1\}.
+\]
+The half-cylinder is regular and a countable union of compact strips,
+so it is normal. A continuous function separating these closed sets
+extends over the compactification, and their closures are disjoint.
+The first closure contains $\{f\ne0\}$. Indeed, where $h$ is positive
+choose a smaller positive $\delta$ and intersect any neighbourhood
+with $\{h>\delta\}$. It still meets the tail starting at $1/\delta$.
+The other closure contains $\{g\ne0\}$ by the same argument with
+$-h$. This proves $O$, and normality gives $P$.
+
+\begin{theorem}\label{dimension}
+For each integer $n\ge0$, the dimension of $R(I_0^n)$ is $n+1$.
+\end{theorem}
+
+\begin{proof}
+For the upper bound, the cylinder embeds in the $(n+1)$-cube. Use
+the dimension bound for its metrizable subspaces and
+\law{stone-cech-covering-dimension}{preservation of the upper bound
+under Stone--\v{C}ech compactification}. The remainder is closed.
+
+
+For the lower bound use the map $p:H(I_0^n)\to I_0^{n+1}$ given by
+\[
+     p(t,y)=((1-\cos t)/2,y).
+\]
+It admits sections
+$s_m(u,y)=(2\pi m+\arccos(1-2u),y)$ arbitrarily far up the cylinder.
+If the remainder had dimension at most $n$, pull a finite open cover
+of the cube back by the extension of $p$ and shrink on the remainder
+to multiplicity at most $n+1$. By normality take a closed shrinking
+still covering the remainder. These closed sets are closed in the
+compactification. A \law{normal-open-swelling}{finite open swelling}
+keeps them within the corresponding inverse images and preserves
+the multiplicity bound.
+
+The complement of the union of these open sets is compact and lies
+in the cylinder. Its first coordinate is bounded. Thus for large $m$
+the open sets cover the whole image of $s_m$. Pulling them back along
+$s_m$ gives a shrinking on the cube of multiplicity at most $n+1$.
+This contradicts the dimension of $I_0^{n+1}$.
+\end{proof}
+
+Taking $n=1$ gives the
+\spacepage{interval-cylinder-remainder}{half-strip remainder}, with
+$L$ but without $K$. Taking the
+\spacepage{half-cylinder-sum}{sum over all $n$} gives an example
+without $L$, since any finite bound would pass to each closed
+summand. The sum still has $M$ and $N$. For $M$, each summand is
+\law{half-cylinder-countable-dimensional}{countable-dimensional},
+and the union has only countably many pieces to collect. For $N$,
+each compact Hausdorff finite-dimensional summand has the property,
+and the required pairs of neighbourhoods can be chosen independently
+in the open summands.
