@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Maximum
+public import TopologyByExample.Forcing.Boolean.Indexed
 public import TopologyByExample.Forcing.FormulaMeta.Lib
 public import TopologyByExample.Forcing.FormulaMeta.Tactic
 
@@ -21,6 +22,9 @@ generic extension `V`. The result belongs to `P.completion`.
   this predicate. Supply a proof of existence in each extension to obtain
   one name working in all extensions. Add `at hp` after `for y` to restrict
   the assertion to a condition, or `if b` to restrict it to a Boolean value.
+* `witnesses% P hi [a := .const σ, i := .index P hi] in V for y => y ∈ apply a i`
+  chooses a ground table indexed by the set with membership proof `hi`. Parameters
+  are indexed names. Use `.const` for a fixed name and `.index` for the index itself.
 * `maximum% P [x := σ] in V for y => y ∈ x` supplies a name that works
   in every extension in which a witness exists.
 * `cone% P [x := σ] in V => x ≠ ∅` turns truth in one generic extension
@@ -42,8 +46,8 @@ open Lean
 
 syntax forcingArg := ident " := " term
 
-private def bindNames (args : TSyntaxArray ``forcingArg) (reserved : Array Ident) (body : Term) :
-    MacroM (Term × Term × Ident) := do
+private def bindNames (args : TSyntaxArray ``forcingArg) (reserved : Array Ident) (body : Term)
+    (indexProof : Option Term := none) : MacroM (Term × Term × Ident) := do
   let r := mkIdent (← MonadQuotation.addMacroScope `ρ)
   let mut names := #[]
   let mut keys : Array Ident := #[]
@@ -60,7 +64,9 @@ private def bindNames (args : TSyntaxArray ``forcingArg) (reserved : Array Ident
     let x := keys[i]!
     let idx := Syntax.mkNumLit (toString i)
     expr ← `(let $x := $r $idx; $expr)
-  let params ← `(ForcingPoset.Name.env [$names,*])
+  let params ← match indexProof with
+    | none => `(ForcingPoset.Name.env [$names,*])
+    | some hi => `(ForcingPoset.IndexedName.env $hi [$names,*])
   return (params, expr, r)
 
 /-- Boolean value of an assertion about named sets in the extension. -/
@@ -88,9 +94,9 @@ macro "cone% " p:term:max " [" args:forcingArg,* "]" " in " v:ident " => " body:
     uform_auto))
 
 private def witnessTerm (fn p : Term) (args : TSyntaxArray ``forcingArg) (v x : Ident)
-    (body : Term) : MacroM Term := do
+    (body : Term) (indexProof : Option Term := none) : MacroM Term := do
   if v.getId == x.getId then Macro.throwErrorAt x "witness shadows the model variable"
-  let (params, expr, r) ← bindNames args #[v, x] body
+  let (params, expr, r) ← bindNames args #[v, x] body indexProof
   `($fn $p $params (fun $v _ $x $r ↦ $expr) (by
     try dsimp only
     uform_auto))
@@ -99,6 +105,11 @@ private def witnessTerm (fn p : Term) (args : TSyntaxArray ``forcingArg) (v x : 
 macro "witness% " p:term:max " [" args:forcingArg,* "]" " in " v:ident " for " x:ident
     " => " body:term : term => do
   witnessTerm (← `(ForcingPoset.witness)) p args.getElems v x body
+
+/-- Choose a ground table of names with a witness at each index. -/
+macro "witnesses% " p:term:max hi:term:max " [" args:forcingArg,* "]" " in " v:ident " for "
+    x:ident " => " body:term : term => do
+  witnessTerm (← `(ForcingPoset.witnesses)) p args.getElems v x body (some hi)
 
 /-- Restrict witness selection to a single condition. -/
 macro "witness% " p:term:max " [" args:forcingArg,* "]" " in " v:ident " for " x:ident

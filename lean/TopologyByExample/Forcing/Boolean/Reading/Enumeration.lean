@@ -46,8 +46,8 @@ theorem enumeration (W : P.Name) (hc : HasCCC M.carrier P)
     (hd : D ∈ M.carrier) (hi : I ∈ M.carrier)
     (h : HasInjectionIn M.carrier (TreePoset.ctbl M.carrier (ZFSet.prod P.P ZFSet.omega)) I)
     (hs : W.SmallRows D) : ∃ X, P.NameTable D I X W.row := by
-  have pick := P.witnesses (.env hd [.const W, .index P hd])
-    (fun _ _ y e ↦ y = apply (e 0) (e 1)) (by uform_auto)
+  have pick := witnesses% P hd [w := .const W, i := .index P hd] in _V for y =>
+    y = apply w i
   obtain ⟨T, ht, hn, he⟩ := pick fun d h G hg ↦ by
     exact ⟨_, apply_mem (W.mem_extend hg) ((P.checkName (trans hd h)).mem_extend hg), rfl⟩
   let σ : P.IndexedName hd := .table hd ht hn

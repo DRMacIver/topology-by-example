@@ -50,8 +50,8 @@ theorem Catalog.of_injection (c : σ.Catalog I T)
   obtain ⟨f, hf⟩ := (witness% P [s := τ, b := σ] in _V for g => IsInjection s b g) hinj
   let l : P.IndexedName c.indices :=
     .table c.indices c.mem fun i h ↦ (c.covers.1 i h).1
-  have pick := P.witnesses (.env c.indices [.const τ, .const f, l])
-    (fun _ _ y e ↦ y ∈ e 0 ∧ ∀ x ∈ e 0, apply (e 1) x = e 2 → y = x) (by uform_auto)
+  have pick := witnesses% P c.indices [s := .const τ, g := .const f, t := l] in _V for y =>
+    y ∈ s ∧ ∀ x ∈ s, apply g x = t → y = x
   obtain ⟨U, hu, hn, hh⟩ := pick fun i hi G hg ↦ by
     by_cases h : ∃ x ∈ τ.eval hg, apply (f.eval hg) x = (c.entry hi).eval hg
     · obtain ⟨y, hy, he⟩ := h
