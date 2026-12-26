@@ -1,6 +1,6 @@
 ---
 name: Open path components
-role: secondary
+role: main
 cross_ids:
   pi-base: P000233
 lean: TopologyByExample.LocalHomotopy.OpenPathComponents (X)

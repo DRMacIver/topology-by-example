@@ -1,28 +1,27 @@
 ---
-name: A dimension bound for cofinite-point extensions
+name: Covering dimension of a cofinite-point extension
 kind: transfer
 operator: cofinite-point
 clauses:
   - [~arg1.t2, result.dim-at-most-one]
 status: lean
 lean: TopologyByExample.CofinitePoint.dimAtMostOne
-lean_proof: 'fun _ ↦ TopologyByExample.CofinitePoint.dimAtMostOne'
+lean_proof: fun h ↦ @TopologyByExample.CofinitePoint.dimAtMostOne X _ h
 ---
 ## Statement
 
-The [cofinite-point extension](../operators/cofinite-point.md) of any
-[Hausdorff](../properties/t2.md) space has
-[covering dimension at most one](../properties/dim-at-most-one.md).
+If $X$ is [Hausdorff](../properties/t2.md), its
+[cofinite-point extension](../operators/cofinite-point.md) has
+[dimension at most one](../properties/dim-at-most-one.md).
 
 ## Proof
 
-In a finite open cover, keep one member $U$ containing the new point.
-Only finitely many points remain uncovered. In the original space choose
-pairwise disjoint open neighbourhoods of these points, each lying in a
-member of the cover. This is possible by separating every pair and taking
-finite intersections.
-
-Shrink each cover member other than $U$ to the union of the neighbourhoods
-assigned to it. These sets are open in the extension, and together with
-$U$ they cover it. Each point lies in at most one of them besides $U$.
-$\blacksquare$
+Given a finite open cover, retain a member $U$ containing the added
+point. For each of the finitely many remaining points choose a cover
+member containing it. The Hausdorff axiom gives these points pairwise
+disjoint open neighbourhoods in $X$. Intersect each neighbourhood with
+its chosen cover member and take the union of the resulting sets for
+each member other than $U$, using the empty set at any unused index.
+These unions are open in the extension
+because $X$ is open. Together with $U$ they still cover the space, and
+no point belongs to more than two of them. $\blacksquare$

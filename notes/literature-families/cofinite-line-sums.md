@@ -28,7 +28,7 @@ Omitting one added point at a time gives two path connected open sets.
 Their overlap has infinitely many path components. Mayer–Vietoris now
 gives first homology that is not finitely generated over any nonzero
 commutative Noetherian ring, in particular over the integers. This
-settles TBE-OP-11481. Assigning a group element to each line in the
+also gives a witness for TBE-OP-11481. Assigning a group element to each line in the
 overlap gives a transition function between two trivial bundles.
 Loops changing charts on different lines realise the differences of
 the assigned elements. Every countable group occurs as a quotient of
@@ -37,6 +37,11 @@ the fundamental group, ruling out commutativity.
 The formal proofs also compute covering dimension two and compare the
 countable and uncountable index sets. The general transfers for one
 cofinite point are recorded separately.
+
+The earlier [cofinite-point study](https://github.com/DRMacIver/topology-by-example/pull/1796)
+already answers TBE-OP-11376 and TBE-OP-11481 with a single cofinite
+point. The two-point construction uses its results for the single
+extension. The two awards belong to that study.
 
 This note was written by Codex (OpenAI’s AI model) working under the
 direction of David R. MacIver.

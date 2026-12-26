@@ -1,5 +1,5 @@
 ---
-name: Compact Hausdorff tests in a cofinite-point extension
+name: 'A cofinite-point extension is a $k_3$-space iff the space is'
 kind: transfer
 operator: cofinite-point
 rule: iff-all
@@ -9,40 +9,41 @@ lean: TopologyByExample.CofinitePoint.kThree_iff
 ---
 ## Statement
 
-The [cofinite-point extension](../operators/cofinite-point.md) $E(X)$ is
-a [$k_3$-space](../properties/k3-space.md) if and only if $X$ is.
+The [cofinite-point extension](../operators/cofinite-point.md)
+$E(X)=X\cup\{p\}$ is a [$k_3$-space](../properties/k3-space.md)
+if and only if $X$ is.
 
 ## Proof
 
-Call a set *test-closed* if its intersection with each compact Hausdorff
-subspace is closed in that subspace. Write $p$ for the new point.
+*Open subspaces.* Suppose $Y$ is a $k_3$-space and $X$ is open in
+$Y$. Let $A\subseteq X$ meet every compact Hausdorff subspace of $X$
+in a relatively closed set. For any compact Hausdorff $K\subseteq Y$,
+the space $K\cap X$ is locally compact Hausdorff. The trace of $A$
+is closed in every compact neighbourhood there, hence closed in
+$K\cap X$. Thus $K\cap(X\setminus A)$ is open in $K$. The $k_3$
+property of $Y$ makes $X\setminus A$ open. This proves one direction,
+since $X$ is open in $E(X)$.
 
-*From $X$ to $E(X)$.* First, in a $k_3$-space every infinite set $S$
-contains an infinite discrete subset. If $S$ meets some compact Hausdorff
-subspace in an infinite set, take an infinite discrete subset of that
-intersection. Indeed, in any infinite Hausdorff space one can choose
-infinitely many pairwise disjoint nonempty open sets. When there are
-infinitely many isolated points, take their singletons. If there are only
-finitely many isolated points, start with an infinite open set avoiding
-them and repeatedly split off a nonempty open set, keeping a disjoint
-nonempty open set for the next step. One point from each set suffices.
-If every test meets $S$ in a finite set, then every subset of $S$ is
-test-closed, hence closed. Thus $S$ itself is discrete in this case.
+*An infinite discrete subset.* Suppose now that $X$ is a $k_3$-space.
+Each infinite $B\subseteq X$ contains an infinite discrete subset.
+If it meets some compact Hausdorff subspace $K$ in an infinite set,
+take a sequence of [pairwise disjoint nonempty open sets](infinite-hausdorff-disjoint-open-sequence.md)
+in $B\cap K$ and choose one point from each. These points form a discrete
+subspace. If instead $B$ meets each compact Hausdorff subspace in a finite
+set, every subset of $B$ has finite, hence closed, trace on each of them. By
+the $k_3$ property every subset of $B$ is closed in $X$, so $B$ itself is
+discrete.
 
-Now let $X$ be a $k_3$-space and let $A$ be test-closed in $E(X)$.
-Its trace on $X$ is closed. If $p\in A$ this suffices. Otherwise, if
-$A$ were infinite, it would contain an infinite discrete set $D$.
-The subspace $D\cup\{p\}$ is [compact](cofinite-point-compact.md).
-It is also Hausdorff. Indeed, singletons in $X$ are test-closed and
-hence closed, so the extension is [$T_1$](cofinite-point-t1.md),
-and each point of $D$ is isolated in this subspace.
-Yet the trace $D$ is not closed there, a contradiction. Thus $A$ is
-finite and closed.
-
-*From $E(X)$ to $X$.* Suppose $A$ is test-closed in $X$. We claim
-$A\cup\{p\}$ is test-closed in $E(X)$. Tests missing $p$ lie in $X$.
-In a Hausdorff test containing $p$, any other point has a finite open
-neighbourhood, obtained by separating it from $p$. It is therefore
-isolated, so every subset containing $p$ is relatively closed.
-If $E(X)$ is a $k_3$-space, then $A\cup\{p\}$ is closed, giving
-closedness of $A$ in $X$. $\blacksquare$
+*The extra point.* Let $A\subseteq E(X)$ meet each compact Hausdorff
+subspace in a relatively closed set. Compact Hausdorff subspaces of $X$ are
+also subspaces of $E(X)$, so $A\cap X$ is closed in $X$ by the $k_3$
+property. If $p\in A$, the complement of $A$ is an open subset of $X$, and
+$A$ is closed in $E(X)$. Otherwise, if $A$ is infinite, it contains an infinite discrete $D\subseteq X$. The space $D\cup\{p\}$ is
+[compact](cofinite-point-compact.md) and Hausdorff. Indeed, points of
+$D$ are isolated in this subspace, and since
+[$X$ is $T_1$](k3-space-implies-t1.md), the complement of any one of
+them is a neighbourhood of $p$. Every neighbourhood of $p$ omits only
+finitely many points, so $p$ lies in the closure of $D$. Since $p\notin A$,
+the trace of $A$ on $D\cup\{p\}$ is $D$, which is not closed there, contrary
+to the hypothesis on $A$. Thus $A$ is finite, so it is
+[closed in $E(X)$](cofinite-point-t1.md). $\blacksquare$

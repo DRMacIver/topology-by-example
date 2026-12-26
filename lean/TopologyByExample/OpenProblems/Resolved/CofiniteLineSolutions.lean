@@ -28,11 +28,11 @@ namespace TopologyByExample.OpenProblems.Resolved.CofiniteLineSolutions
 /-- TBE-OP-11376. A strategically Rothberger k₃-space with nonconstant paths. -/
 theorem op11376 : FrontierMined.RankedTriple0541 :=
   ⟨CofiniteLineSums.Space ℕ, inferInstance, CofiniteLineSums.kThree,
-    CofinitePoint.strategicRothberger, CofiniteLineSums.not_totallyPathDisconnected⟩
+    CofinitePoint.strategicallyRothberger, CofiniteLineSums.not_totallyPathDisconnected⟩
 
 /-- TBE-OP-11481. A Rothberger k₃-space with nonzero first integral homology. -/
 theorem op11481 : FrontierMined.RankedTriple0902 :=
   ⟨CofiniteLineSums.Space ℕ, inferInstance, CofiniteLineSums.kThree,
-    CofinitePoint.strategicRothberger.selection, CofiniteLineSums.not_trivial⟩
+    CofinitePoint.strategicallyRothberger.selection, CofiniteLineSums.not_trivial⟩
 
 end TopologyByExample.OpenProblems.Resolved.CofiniteLineSolutions

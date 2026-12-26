@@ -74,10 +74,6 @@ end CoverGames
 
 namespace CofinitePoint
 
-/-- Cover the new point first and then the finitely many remaining points. -/
-theorem strategicRothberger : CoverGames.Wins .point .one .history (CofinitePoint X) :=
-  CoverGames.strategic_of_cocountable point fun _ hu hp ↦ (hu.2 hp).countable
-
 /-- In the ω-cover game the second player can ensure each point is missed at most once. -/
 theorem strategicOmegaRothberger : CoverGames.Wins .omega .one .history (CofinitePoint X) :=
   CoverGames.strategicOmega_of_cofinite (finite_singleton point) fun _ hu hs ↦ hu.2 (hs rfl)
