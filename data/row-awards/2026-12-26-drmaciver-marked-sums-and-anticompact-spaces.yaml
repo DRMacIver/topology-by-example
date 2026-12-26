@@ -1,0 +1,17 @@
+id: 2026-12-26-drmaciver-marked-sums-and-anticompact-spaces
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-26-0322-0d362b97f
+head_snapshot: 2026-12-26-0342-d0f6d113a
+delta_bits_mature: 0.076631
+points: 229
+commit: "d0f6d113a"
+notes: >-
+  David R. MacIver directed the two implications to anticompactness of #1802
+  (Codex) and the Euler characteristic count for marked finite sums of #1812
+  (Codex), merged together in #1820. They are the only changes to the inputs
+  of the count between the two measurements and share one credit.

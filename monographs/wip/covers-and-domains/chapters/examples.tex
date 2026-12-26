@@ -1,0 +1,188 @@
+\chapter{Separating the refinements}\label{examples}
+
+\section{Where a star can grow}
+
+Fix a free ultrafilter $p$ on the natural numbers. In the
+\spacepage{ultrafilter-fence-fan}{fan of fences} there is an apex $a$
+and, on each arm $m\in\mathbb N$, an edge $e(m,n)$ at each height
+$n\in\mathbb N$. There is also a set $V(m,n)$ of isolated points at
+each height on each arm, indexed by the natural numbers. An open set
+containing $e(m,n)$ must meet both $V(m,n)$ and $V(m,n+1)$ in sets
+whose indices belong to $p$. An open set containing $a$ must contain
+a tail $T_N$ consisting of $a$ and everything at heights at least $N$.
+These two conditions define the topology.
+
+This space is countable and scattered. Any subspace containing
+one of the isolated points has an isolated point. If these are all
+removed, the edges are isolated and only the apex remains after that.
+
+Given a cover, take a tail $T_N$ inside a member about $a$. At
+each lower edge shrink a chosen cover member to the edge and the
+parts of the two adjacent sets of isolated points that it contains.
+The family is locally finite. The smaller tail $T_{N+1}$ avoids all
+these shrunk sets, while each open arm meets at most $N$ of them.
+Add the singletons of the remaining points. Previously covered
+points have open neighbourhoods avoiding the added singletons.
+This proves paracompactness.
+
+Now cover by $T_1$ and the separate arms, with the apex omitted
+from each arm. In a star-finite refinement, choose $W_{m,n}$ through
+each edge. A member about $a$ contains some $T_N$, so
+$\{W_{m,N}:m\in\mathbb N\}$ is finite. But $W_{m,n}$ meets
+$W_{m,n+1}$, since their traces in the intervening set of isolated
+points both have index sets in $p$. Star-finiteness propagates the
+finiteness down to height zero. Finitely many members would cover
+all the bottom edges, yet each can contain at most one. Thus $C$
+can hold without $T$.
+
+\section{One threshold per chain}
+
+Let $I$ be the set of infinite binary sequences. For each $i\in I$
+choose decreasing open subsets $P_{i,n}$ of a space $Z$ of tests.
+Suppose each test is excluded from \emph{every} $P_{i,n}$ once $n$
+is sufficiently large for that test. Attach to $Z$ a root $b$ and,
+for each $i$, a foot $d_i$, a chain $z_{i,n}$ and a tip $q_i$. Put
+\[
+ U_{i,n}=\{z_{i,k}:k\ge n\}\cup\{q_i\}\cup P_{i,n}.
+\]
+Make $Z$ open. Give $z_{i,n}$ the least open neighbourhood $U_{i,n}$.
+Use all the $U_{i,n}$ at $q_i$ and all the $\{d_i\}\cup U_{i,n}$
+at $d_i$. The least open neighbourhood $V$ of $b$ contains everything
+except the feet. The nesting and openness of the test sets give
+the \law{scott-incidence-spaces}{required neighbourhood bases}.
+
+Every open cover is refined by a family of the form
+\[
+ \{V\}\cup\{\{d_i\}\cup U_{i,f(i)}:i\in I\}
+\]
+for some function $f\colon I\to\mathbb N$. This follows by looking
+at the root and each foot. Increasing the thresholds $f(i)$ preserves
+the refinement. In particular, taking $\max\{f(i),n\}$ at stage $n$
+gives eventual finite order at every point, hence $E$.
+
+The \law{scott-incidence-covers}{criterion for $B$ or $F$}
+is that for some $f$ every set
+\[
+ D_f(t)=\{i:t\in P_{i,f(i)}\}\qquad(t\in Z)
+\]
+is finite or countable, respectively. For sufficiency increase
+the thresholds pointwise to refine the given cover. For necessity
+start with all thresholds zero and refine. The members chosen
+through the feet must be distinct, since no original member
+contains two feet. The basic neighbourhoods inside them supply $f$.
+
+\section{Words and cliques}
+
+For the \spacepage{scott-incidence}{word example}, take the
+discrete space of finite binary words, and let $P_{i,n}$ consist
+of the prefixes of $i$ of length at least $n$. The uniform bound
+at a test is its length plus one. For every $f$, some word $w$
+is the prefix of length $f(i)$ for uncountably many $i$, since
+there are just countably many words. Hence $F$ fails.
+
+For the \spacepage{clique-incidence}{clique example}, order $I$
+lexicographically and also fix a well-order $\prec$. A clique is a
+subset on which the two orders agree. Every clique is countable,
+since the lexicographic order embeds in the real line by reading
+the bits as ternary digits $0,2$, and a well-ordered subset of the
+line is countable. Indeed, the gaps between successive points
+contain distinct rationals.
+
+Every uncountable subset $A$ of $I$ contains an infinite clique.
+Discard the elements lying in any basic cylinder that meets $A$
+in a countable set. There are only countably many discarded
+elements. Among the remaining elements choose the $\prec$-least.
+If there is a larger remaining element in lexicographic order, then
+there are uncountably many, by taking a cylinder around that larger
+element lying entirely to the right. To ensure such a choice,
+first discard the lexicographic maximum if it exists, and choose
+the $\prec$-least of what remains. Repeat on the uncountable set
+of larger elements without the discarded maximum. The resulting
+sequence increases in both orders.
+
+Now take tests $(w,C)$ with $w$ a finite word and $C$ a clique.
+A basic open set fixes the word and prescribes finitely many members
+of the clique. For $P_{i,n}$ require $i\in C$ as well as the prefix
+condition on $w$. Every $D_f(w,C)$ is countable. But for every $f$,
+choose $w$ as in the word example and take an infinite clique among
+the corresponding labels. The resulting $D_f(w,C)$ is infinite.
+Thus $F$ holds and $B$ fails.
+
+\clearpage
+\section{Changing the Baire property}
+
+The \href{https://topologybyexample.com/operators/crossed-extension.html}{crossed extension}
+attaches an open dense space of \spacepage{crossed-columns}{columns}
+to a closed copy of a space $X$. Each column is a copy of
+$\omega_1+1$ in its Scott topology. The roots are one label $o$
+and one label $r_x$ for each $x\in X$. Apply two operations finitely
+often to make further labels. A branch $B(p,a,f)$ has one parent $p$,
+a countable ordinal $a$ and a function $f\colon\omega_1\to\omega_1$.
+A crossing $J(p,q)$ has two parents $p,q$. Assign a tag $t_p$ equal
+to the branch function for a branch and zero otherwise. The caps are
+\[
+ c(r)=0\ \text{for roots},\quad c(B(p,a,f))=a,\quad
+ c(J(p,q))=\max\{i,t_q(i)\},\quad i=t_p(0).
+\]
+A point of a parent column at a level at most the child's cap lies
+below the child's top. These are the only comparisons between
+columns. Give the columns together the Scott topology. Require both
+traces of an open set of the extension to be open, and require it
+to contain the top of $r_x$ whenever it contains $x$.
+
+Two nonempty opens meet. Pick ordinary levels $(p,a)$ and $(q,b)$
+in their column traces. For each $i$ the first open contains the top
+of $p_i=B(p,a,\mathrm{const}_i)$, hence some $(p_i,f(i))$ below
+that top. The second open contains the top of $s=B(q,b,f)$, hence
+some $(s,i)$ below that top. Now the top of $J(p_i,s)$ lies in both
+opens. Give every root depth zero, and every other label depth one more
+than the greatest depth of its parents. The columns of depth at
+least $n$ form a nonempty open set,
+hence a dense set. Their intersection over all $n$ is empty.
+
+For each label $p$, the union $D(p)$ of its column and all descendant
+columns is open. Given a cover, choose a member through each column
+bottom and intersect it with $D(p)$. This already covers the columns,
+and has finite order there because each label has only finitely many
+ancestors. For each member $V$ of a refinement on $X$, intersect
+\[
+ V\cup\bigcup_{x\in V}D(r_x)
+\]
+with a cover member containing $V$. At any point in the columns,
+the lifted family can receive contributions only from finitely many
+roots. Thus $B$ and $F$ lift, and both descend to the closed subspace.
+The \law{crossed-incidence-submetacompact}{eventual finite order}
+in the examples of the previous section lets us choose a stage
+working for all those roots at once. The extensions still have $E$.
+
+The same attachment
+\law{crossed-extension-well-filtered}{preserves well-filteredness}
+and \law{crossed-extension-scott}{preserves the Scott topology}
+for well-filtered Scott spaces. For the word and clique spaces
+it also \law{crossed-extension-coherent}{preserves coherence}.
+These two extensions appear as $F_3$ and $B_4$ in the lists that
+follow.
+
+\subsection*{Why the order survives}
+
+Write $Z$ for the open part consisting of columns. The
+\href{https://topologybyexample.com/spaces/crossed-columns.html\#p-well-filtered}{argument for well-filteredness of the columns}
+works with any set of roots. To see how to use it, suppose that
+a nonempty filtered family of compact saturated sets meets a closed
+set $F$ member by member. If every member meets $F$ in $X$, the
+traces there are compact saturated, and well-filteredness of $X$
+gives a common point in $F$. Otherwise restrict to the members
+contained in one missing $F\cap X$. This smaller family is cofinal
+under reverse inclusion. Intersect its members with $F$ and take
+saturations in $Z$. These are compact, are still contained in the
+respective members, and form a filtered family meeting $F\cap Z$.
+Well-filteredness of $Z$ gives the required common point.
+
+In a well-filtered space \law{c-space-well-filtered-implies-scott}{every open set is Scott-open}. Conversely,
+a Scott-open set in the extension has Scott-open traces. Indeed, a
+continuous map from a Scott space preserves directed suprema in the
+specialisation preorders. If $d=\sup D$ and $y$ bounds the image of
+$D$ from above, every open neighbourhood of the image of $d$ meets
+the image of $D$ and hence contains $y$. Apply this to the two
+inclusions. Now the traces are open and $x$ lies below the top of
+$r_x$, so the Scott-open set satisfies the attachment condition too.

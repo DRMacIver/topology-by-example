@@ -2,7 +2,7 @@
 name: "Vaughan's question: a separable, first countable, countably compact, regular space that is not normal, in ZFC"
 origin: literature
 status: open
-axioms: [ch]
+axioms: [ch, tower-number-aleph-one]
 studies: [metrizability-normality-compactness, other-properties]
 properties: [first-countable, separable, countably-compact, regular, normal, compact]
 combinations:
@@ -70,6 +70,12 @@ examples are known under additional axioms: under the
 [diamond principle](../axioms/diamond.md) (Ostaszewski's and Wage's spaces, both
 hereditarily separable), and under Martin's axiom together with the negation of the
 continuum hypothesis (due to Dahroug), as well as under further set-theoretic assumptions.
+
+When the [tower number is $\aleph_1$](../axioms/tower-number-aleph-one.md), the
+[two-sided gap space capturing every infinite set](../spaces/two-sided-gap-capturing/index.md)
+is an example. This hypothesis follows from the
+[continuum hypothesis](../theorems/ch-implies-tower-number-aleph-one.md) and also from
+[$\mathfrak b=\aleph_1$](../theorems/bounding-number-aleph-one-implies-tower-number-aleph-one.md).
 
 *Not known.* Whether any such space exists in ZFC alone is open.
 

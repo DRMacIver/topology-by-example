@@ -153,6 +153,9 @@ deployment to the site (`monographs/README.md`):
   - ***[Homology and Networks](monographs/wip/homology-and-networks/)***: complete classification of
     20 homotopy, homology and countability properties, with ZFC examples for all 9,408 possible
     combinations.
+  - ***[Covers and Domains](monographs/wip/covers-and-domains/)***: complete classification of
+    20 covering, order and category properties of arbitrary spaces, with ZFC examples for all
+    3,336 possible combinations.
 
 ### 2. The *Topology by Example* Journal (`journal/`)
 

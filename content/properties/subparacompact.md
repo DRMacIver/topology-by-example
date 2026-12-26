@@ -1,6 +1,6 @@
 ---
 name: Subparacompact
-role: secondary
+role: main
 cross_ids:
   pi-base: P000115
 lean: TopologyByExample.SubparacompactSpace X

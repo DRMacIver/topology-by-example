@@ -1,0 +1,18 @@
+id: 2026-12-26-drmaciver-cofinite-points-and-clopen-bases
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-26-0301-00dbbe287
+head_snapshot: 2026-12-26-0322-0d362b97f
+delta_bits_mature: 0.000882
+points: 2
+commit: "0d362b97f"
+notes: >-
+  David R. MacIver directed the transfer rules for cofinite points of #1796
+  (Codex), the implication on dispersion sets of separable GO-spaces of #1797
+  (Codex) and the implication to zero-dimensionality of #1798 (Codex), merged
+  together in #1815. They are the only changes to the theory between the two
+  measurements and share one credit.

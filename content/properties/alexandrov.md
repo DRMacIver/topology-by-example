@@ -1,7 +1,7 @@
 ---
 name: Alexandrov
 aliases: [Alexandrov-discrete, finitely generated]
-role: secondary
+role: main
 cross_ids:
   pi-base: P000090
 lean: AlexandrovDiscrete X

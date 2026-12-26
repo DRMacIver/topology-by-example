@@ -25379,7 +25379,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 3, Question 6.7, p. 129",
       "axioms_or_forcing_note": "Open in ZFC; holds under 2^t > c (hence under MA or 2^{aleph_1} > c), while ZFC validity remains open.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "A negative answer is consistent by A. Dow, Compact C-closed spaces need not be sequential, Acta Math. Hungar. 153 (2017), 1–15, Theorem 3.1, and a positive answer holds under CH. Neither is formalised here.",
       "rank": 779,
       "id": "TBE-OP-0779"
     },
@@ -39045,7 +39045,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 11 (Vaughan), §3, van Douwen Problem 6.7, p. 202",
       "axioms_or_forcing_note": "van Douwen (1984) proved yes if c < 2^t (hence under CH and MA); open in ZFC.",
-      "status_notes": "Open in ZFC. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 8; not checked here.",
+      "status_notes": "A negative answer is consistent by A. Dow, Compact C-closed spaces need not be sequential, Acta Math. Hungar. 153 (2017), 1–15, Theorem 3.1, and a positive answer holds under CH. Neither is formalised here. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 8; not checked here.",
       "rank": 1263,
       "id": "TBE-OP-1263"
     },
@@ -51141,7 +51141,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 3, Question 12.6, p. 155",
       "axioms_or_forcing_note": "Open in ZFC; consistent examples exist (e.g., under b = c), while a ZFC example remains open.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Such a space exists when 𝔟 = ℵ₁. Nyikos (𝔟 = ℵ₁) and van Douwen (𝔟 = 𝔠) had constructed first countable pseudocompact spaces with countable extent that are not countably compact; see arXiv:2401.01631, p. 4, which leaves the ZFC question open. Existence in ZFC remains open, and the opposite direction requires a model with no such space.",
       "rank": 1690,
       "id": "TBE-OP-1690"
     },
@@ -107166,7 +107166,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 11 (Vaughan), Problem 2.10 (almost compact case), p. 200",
       "axioms_or_forcing_note": "Without separability, omega-bounded examples exist (Vaughan 1979, 1988); separable almost compact case is open in ZFC.",
-      "status_notes": "Almost-compact strengthening of Vaughan's question; open. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 8; not checked here.",
+      "status_notes": "Almost-compact strengthening of Vaughan's question. Such a space exists when 𝔱 = ℵ₁. Existence in ZFC remains open, and the opposite direction requires a model with no such space. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 8; not checked here.",
       "rank": 3683,
       "id": "TBE-OP-3683"
     },
@@ -327748,7 +327748,7 @@
       "source_id": "Topology by Example",
       "locator": "Ranked triples, rank 838",
       "axioms_or_forcing_note": "",
-      "status_notes": "Taking the three conditions in order, the first two hold on “Long circle”, the first and third on “Euclidean plane”, and the last two on “Club fan”. The conjunction is compatible with the recorded ZFC implications.",
+      "status_notes": "Taking the three conditions in order, the first two hold on “Long circle”, the first and third on “Euclidean plane”, and the last two on “Club fan”. The conjunction is compatible with the recorded ZFC implications. Every such space is excluded under CH. A compact Hausdorff example is consistent by A. Dow, Compact C-closed spaces need not be sequential, Acta Math. Hungar. 153 (2017), 1–15; that half is not formalised here.",
       "rank": 11415,
       "id": "TBE-OP-11462",
       "bounty": 10,

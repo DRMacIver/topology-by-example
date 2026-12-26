@@ -74,6 +74,10 @@ add an open dense singleton. For each row a construction on the left or an
 obstruction on the right would settle both cells. A positive answer on the
 right alone leaves the left to investigate. These comparisons have no award.
 
+Later, the second and fourth rows were settled negatively, since a
+[coherent core-compact Scott dcpo is sober](../../content/theorems/coherent-core-compact-scott-d-space-implies-sober.md)
+and locally compact. The two cells of the third row were proved equivalent.
+
 ### 2. Marking a space and recovering its symmetries
 
 [96](../../journal/00096-marked-coarsenings/article.md) retains the old open

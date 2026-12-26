@@ -1,5 +1,7 @@
 """Small classifications exercising the disjoint-sum tables."""
 
+from itertools import product
+
 import pytest
 
 from topology_by_example.monograph_atlas import shortest_sums
@@ -31,3 +33,17 @@ def test_factors_must_be_independent():
         shortest_sums("B", {"A": "B"}, {"B": {"B"}})
     with pytest.raises(ValueError, match="omitting B"):
         shortest_sums("B", {}, {"B": {"A", "B"}})
+
+
+def test_many_maximal_examples_share_the_same_sums():
+    # Losing K requires at least one failure in each pair. The 42 examples
+    # would have over four trillion subsets, but just 1,267 distinct unions.
+    pairs = ("AB", "CD", "EF", "GH", "IJ")
+    failures = {x: {x} for x in "ABCDEFGHIJ"}
+    for i, choice in enumerate(product(*pairs)):
+        failures[f"K{i}"] = set(choice) | {"K"}
+    sums = shortest_sums("ABCDEFGHIJK", dict.fromkeys(pairs, "K"), failures)
+    assert len(sums) == 2**10 + 3**5
+    assert sums["0" * 11] == ("K0", "K31")
+    assert sums["0" * 10 + "1"] == tuple("ABCDEFGHIJ")
+    assert "1" * 10 + "0" not in sums

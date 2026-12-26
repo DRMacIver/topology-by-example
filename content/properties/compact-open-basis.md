@@ -1,7 +1,7 @@
 ---
 name: Has a basis of compact open sets
 aliases: [prespectral]
-role: secondary
+role: main
 lean: PrespectralSpace X
 lean_invariant: TopologyByExample.Homeomorph.prespectralSpace_iff
 forms:

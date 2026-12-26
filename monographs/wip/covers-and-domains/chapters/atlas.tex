@@ -1,0 +1,94 @@
+\chapter{Finding a sum}\label{lists}
+
+Each line in the two lists gives all the letters that fail in one
+space. An index starts with a letter for which that failure set is
+minimal. Some minimal sets serve several letters. For example, the
+one-point space satisfies everything, whereas $G$ in the second
+list loses $G,J,S$, and is minimal for $G$ and for $J$.
+
+\section{From a set of failures to an example}
+
+Let $U$ be a proposed set of failed letters, with all other letters
+required to hold. For each implication $X\Rightarrow y$ in
+\cref{rules}, check that if $y\in U$ then at least one letter of
+$X$ belongs to $U$. Split a conjunction on the right into separate
+conclusions. Call $U$ admissible if it passes every check.
+
+For each $y\in U$, start with $U$ and take an inclusion-minimal
+admissible subset containing $y$. The lists contain every such
+minimal set. One can check completeness by enumerating the fourteen
+cover choices of \cref{counts}, the compatible choices on the eleven
+order and topology questions, and the four choices for $M,Q$. For
+each letter, scan the sets containing it in increasing order of size,
+discarding any that contain one already retained for that letter.
+The union of the resulting lists, with duplicates removed, gives
+the 36 lines below.
+
+Take the disjoint sum of the examples chosen for the letters in
+$U$. Each of the twenty properties holds on a binary disjoint sum
+exactly when both summands have it. By induction the set of failures
+of our sum is the union of the chosen sets, hence exactly $U$.
+For $U=\varnothing$ use a point. This proves the lower bound in
+\cref{main}. Equivalently, keep every line whose failure set is
+contained in $U$ and check whether their union is $U$.
+
+\clearpage
+\section{The examples}
+The name of each space links to its catalogue entry or to the
+construction applied to its named argument. The first list contains
+all the examples that fail at least one covering condition.
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lp{.475\linewidth}l@{}}
+\toprule
+\smallhead{Index} & \smallhead{Space} & \smallhead{All failures}\\
+\midrule
+\inputrows generated/cover-examples.tex
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent For instance, $B_2$ and $B_4$ both lack $B,C,D,T$ and
+both have $A,E,F$. The clique example $B_2$ is sober and Baire.
+Its crossed extension $B_4$ is neither. Both are coherent
+well-filtered Scott spaces.
+
+\clearpage
+\subsection*{Examples satisfying all seven covering conditions}
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lp{.51\linewidth}l@{}}
+\toprule
+\smallhead{Index} & \smallhead{Space} & \smallhead{All failures}\\
+\midrule
+\inputrows generated/domain-examples.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Shortest sums}
+
+Count each listed space as one unit. Begin with the empty set of
+failures and add one listed set at a time, recording a union only
+when it first occurs. Process shorter sums before longer ones.
+The possible continuations depend only on the union so far, so the
+first occurrence always has minimum length. Count a point as one
+summand for the all-positive combination.
+\begin{center}
+\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+\smallhead{Summands} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+\inputrows generated/lengths.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The two longest sums have exactly $H,I$ or exactly $G,H,I,J$
+true. Both require the failure of $A,F,M,N,O,P,Q,S$. Among the
+listed spaces satisfying $H,I$, each fails at most one of these
+eight conditions. So at least eight summands are needed from these
+lists. Use $A,B_1,C_1,M,N_2,P_1,Q$ and add $G$ for the first
+combination or $S$ for the second.

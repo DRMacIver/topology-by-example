@@ -1,6 +1,6 @@
 ---
 name: Quasi-sober
-role: secondary
+role: main
 cross_ids:
   pi-base: P000192
 lean: QuasiSober X
