@@ -1,0 +1,15 @@
+problem_id: TBE-OP-6400
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProjectiveMixed.op6400
+points: 120
+notes: >-
+  Realise the independent coordinate actions on a square of projective lines. Each projective
+  transformation fixes a point. The two coordinates allow points to be interchanged, but
+  agreement of first coordinates is an invariant of ordered pairs. Over the algebraic numbers,
+  translation by one has infinite order. A compact convergent set detects the identity, so the
+  compact-open group is discrete.

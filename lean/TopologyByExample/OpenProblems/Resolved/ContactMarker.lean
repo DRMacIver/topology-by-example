@@ -22,19 +22,19 @@ open Set Filter Topology
 
 namespace TopologyByExample.OpenProblems.Resolved.ContactRigid
 
-variable {G X : Type} [Group G] [MulAction G X] {c : X → Color}
+variable {G X : Type} [Group G] [MulAction G X] {c : X → Color} {D : Set X}
 
 private def pattern (c : X → Color) (t : Finset G) : Set X :=
   {x | (c x).2 = 1 ∧ ∀ g ∈ t, g ≠ 1 → (c (g • x)).2 = 0}
 
-private theorem realize (r : Rich G c) (t : Finset G) {U B : Set X}
+private theorem realize (r : Rich G c D) (t : Finset G) {U B : Set X}
     (hu : @IsOpen X (coarse G c) U) (hne : U.Nonempty) (hb : B ∈ cofinite) :
     (U ∩ B ∩ pattern c t).Nonempty := by
   classical
   obtain ⟨x, hx⟩ := hne
   obtain ⟨s, hs⟩ := coarse_open.mp hu x hx
   let f (g : G) : Color := ((c (g • x)).1, if g = 1 then 1 else 0)
-  obtain ⟨y, hy, he⟩ := r (insert 1 (s ∪ t)) f _ (mem_cofinite.mp hb)
+  obtain ⟨y, _, hy, he⟩ := r (insert 1 (s ∪ t)) f _ (mem_cofinite.mp hb)
   refine ⟨y, ⟨hs fun g hg _ ↦ ?_, not_not.mp hy⟩, ?_, fun g hg hn ↦ ?_⟩
   · rw [he g (Finset.mem_insert_of_mem (Finset.mem_union_left _ hg))]
   · simpa [f] using congrArg Prod.snd (he 1 (Finset.mem_insert_self _ _))
@@ -60,7 +60,7 @@ private def baseFilter (G : Type) [Group G] [MulAction G X] (c : X → Color) (x
       k ⟨⟨⟨hw, he'⟩, hc'⟩, h1, fun g hg ↦ h2 g (Finset.mem_union_right _ hg)⟩⟩
 
 /-- A free ultrafilter with all the required marker and category properties. -/
-public theorem marker (r : Rich G c) (x : X) :
+public theorem marker (r : Rich G c D) (x : X) :
     letI := coarse G c
     ∃ p : Ultrafilter X, (p : Filter X) ≤ cofinite ∧ (p : Filter X) ≤ 𝓝 x ∧
       (∀ S ∈ p, IsClosed S → (interior S).Nonempty) ∧
