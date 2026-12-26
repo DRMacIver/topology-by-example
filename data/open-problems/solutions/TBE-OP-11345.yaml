@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11345
+resolution: consistent
+side: consistent
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.wideMenger
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Under CH a wide matrix can include finite variations obtained by interchanging pairs
+  of successor cones. On countably many columns these variations allow finite selections
+  from a sequence of open covers, leaving only countably many rows to cover
+  individually. The row space is regular and hereditarily Lindelöf, hence a Gδ space,
+  and has weight greater than the continuum. This gives the positive consistency
+  direction. The ZFC question remains open.

@@ -2105,6 +2105,13 @@ arc connectedness of indiscrete locally arc-connected spaces.
 
 ## Products of Menger spaces
 
+Under CH, `Spaces/WidePackets`, `Spaces/WideVariations` and
+`Spaces/WideMenger` construct a Menger subspace of a Cantor cube of
+weight greater than the continuum. Permutations of columns allow
+simultaneous finite changes to a row on a countable projection. These
+changes give finite selections from a sequence of open covers which
+miss only countably many rows.
+
 `Theorems/MillerProductPrinciples` states three combinatorial hypotheses.
 Reaping and grouping give a family of at most ℵ₁ pointwise bounds for
 natural-valued sequences with open sublevel sets in each coordinate.
