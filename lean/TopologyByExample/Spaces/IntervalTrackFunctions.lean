@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.IntervalTracks
+public import TopologyByExample.Spaces.LinkedTracksFunctions
 public import TopologyByExample.Theorems.CozeroComplements
 import Mathlib.Topology.Connected.Clopen
 import Mathlib.Topology.Connected.TotallyDisconnected
-import Mathlib.Topology.Sequences
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -36,44 +36,26 @@ variable {Y : Type*} [TopologicalSpace Y] [T1Space Y]
 
 /-- A link forces its endpoints to have the same image. -/
 theorem factor {g : Space → Y} (hg : Continuous g) (z : Space) :
-    g z = g (root (value z)) := by
-  cases z with
-  | root => rfl
-  | vertex t b => exact ((link_vertex t b).map hg).eq.symm.trans ((link_root t b).map hg).eq
-  | link t b => exact ((link_root t b).map hg).eq
+    g z = g (root (value z)) :=
+  LinkedTracks.factor family hg z
 
 /-- A convergent sequence in the interval gives a track. -/
 theorem extend {u : ℕ → I} {x : I} (hu : Tendsto u atTop (𝓝 x)) :
-    ∃ t : Track, t (point (hyperfilter ℕ)) = x ∧ ∀ n, t (nat (hyperfilter ℕ) n) = u n := by
-  let w (b : Branch) : I := Option.elim (equivOption _ b) x u
-  have hw : Continuous w := by
-    apply continuous_def.mpr
-    intro U ho
-    exact isOpen_iff.mpr fun h ↦ Nat.hyperfilter_le_atTop (hu (ho.mem_nhds h))
-  exact ⟨⟨w, hw⟩, rfl, fun _ ↦ rfl⟩
+    ∃ t : Track, t (point (hyperfilter ℕ)) = x ∧ ∀ n, t (nat (hyperfilter ℕ) n) = u n :=
+  Branch.extend_sequence hu
 
 /-- The restriction of a continuous map to the roots is continuous in the
 ordinary interval parameter. -/
 theorem continuous_root {g : Space → Y} (hg : Continuous g) : Continuous (g ∘ root) := by
   apply continuous_iff_isClosed.mpr
   intro S hs
-  apply isSeqClosed_iff_isClosed.mp
-  intro u x hu hux
-  obtain ⟨t, hx, ht⟩ := extend hux
-  have hc : Continuous (g ∘ root ∘ t) := by
-    have he : g ∘ root ∘ t = g ∘ vertex t :=
-      funext fun b ↦ (factor hg (vertex t b)).symm
-    exact he ▸ hg.comp (vertex_continuous t)
-  have he : Tendsto (nat (hyperfilter ℕ)) (hyperfilter ℕ : Filter ℕ)
-      (𝓝 (point (hyperfilter ℕ))) := by
-    rw [nhds_point]
-    exact le_sup_right
-  rw [← hx]
-  exact hs.mem_of_tendsto ((hc.tendsto _).comp he)
-    (Eventually.of_forall fun n ↦ by
-      change g (root (t (nat _ n))) ∈ S
-      rw [ht]
-      exact hu n)
+  apply Branch.isClosed_of_traces
+  intro t
+  have he : g ∘ root ∘ t = g ∘ vertex t :=
+    funext fun b ↦ (factor hg (vertex t b)).symm
+  change IsClosed ((g ∘ root ∘ t) ⁻¹' S)
+  rw [he]
+  exact hs.preimage (hg.comp (vertex_continuous t))
 
 /-- The interval parametrises the continuous maps to any T₁ space. -/
 theorem functions (g : Space → Y) :

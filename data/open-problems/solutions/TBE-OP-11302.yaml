@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11302
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeakCompactTests.neighbourhoods
+points: 10
+notes: >-
+  The repeated ultrafilter attachment has a compact open basis and is
+  weak Hausdorff, hence core-compact and k₂-Hausdorff. Every neighbourhood
+  of an attached point has closure meeting all the copies. Its closure
+  cannot be compact.

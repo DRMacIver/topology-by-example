@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3437
+resolution: consistent
+side: consistent
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.AlphaTwo.cp_union_of_bounding_eq_aleph_one
+forcing_declaration: TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC
+points: 0
+points_waived: true
+notes: >-
+  When 𝔟 equals ℵ₁, the family of subspaces is countable. The family and sequence
+  formulations of the selection principle agree by discarding growing initial segments of an
+  enumeration. Repeat each row infinitely often with longer and longer initial segments
+  omitted. A convergent diagonal on one subspace gives a refinement in which every
+  diagonal converges there. Iterate over the subspaces and take the nth choice after the
+  first n + 1 refinements. This establishes the positive consistency direction.
+  The points are waived because 𝔟 = ℵ₁ makes every family in the question countable, so its
+  uncountable case does not arise.

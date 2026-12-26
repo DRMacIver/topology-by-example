@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Spaces.IntervalTracks
 public import TopologyByExample.Theorems.LocalProperties
-import Mathlib.Topology.Sequences
 
 /-!
 # Ultrafilter tracks over the real line
@@ -22,7 +21,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 
 @[expose] public section
 
-open Set Filter Topology
+open Set Topology
 
 namespace TopologyByExample.RealTracks
 
@@ -39,7 +38,7 @@ inductive Space
   /-- A private vertex for every position on every track. -/
   | vertex (t : Track) (b : Branch)
 
-open Space SingleUltrafilter
+open Space
 
 instance : Nonempty Space := ⟨root 0⟩
 
@@ -123,21 +122,11 @@ theorem factor {Y : Type*} {g : Space → Y} (hg : ∀ y, IsClosed {z | g z = y}
 /-- Saturated closed sets have closed traces in the ordinary real line. -/
 theorem closed_trace {S : Set Space} (hs : IsClosed S)
     (he : ∀ z, z ∈ S ↔ root (value z) ∈ S) : IsClosed (root ⁻¹' S) := by
-  apply isSeqClosed_iff_isClosed.mp
-  intro u x hu hux
-  let w (b : Branch) : ℝ := Option.elim (equivOption _ b) x u
-  have hw : Continuous w := by
-    apply continuous_def.mpr
-    intro U ho
-    exact isOpen_iff.mpr fun h ↦ Nat.hyperfilter_le_atTop (hux (ho.mem_nhds h))
-  let t : Track := ⟨w, hw⟩
-  have ht : Tendsto (nat (hyperfilter ℕ)) (hyperfilter ℕ : Filter ℕ)
-      (𝓝 (point (hyperfilter ℕ))) := by
-    rw [nhds_point]
-    exact le_sup_right
-  apply (he (vertex t (point (hyperfilter ℕ)))).mp
-  exact hs.mem_of_tendsto (((continuous_vertex t).tendsto _).comp ht)
-    (Eventually.of_forall fun n ↦ (he (vertex t (nat _ n))).mpr (hu n))
+  apply IntervalTracks.Branch.isClosed_of_traces
+  intro t
+  have ht : t ⁻¹' (root ⁻¹' S) = vertex t ⁻¹' S := Set.ext fun b ↦ (he (vertex t b)).symm
+  rw [ht]
+  exact hs.preimage (continuous_vertex t)
 
 /-- The real line parametrises the continuous maps to every T₁ space. -/
 theorem functions {Y : Type*} [TopologicalSpace Y] [T1Space Y] (g : Space → Y) :
