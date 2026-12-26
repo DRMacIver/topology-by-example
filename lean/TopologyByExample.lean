@@ -1,5 +1,6 @@
 
 module
+public import TopologyByExample.Axioms.Bell
 public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.CichonDiagram
 public import TopologyByExample.Axioms.ClubGuessingStar

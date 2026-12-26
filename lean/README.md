@@ -76,6 +76,12 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `Words`, `Gap` and `Cofinality` construct and analyse a hypothetical gap.
   `Colouring`, `Freedom` and `Assignments` rule it out.
 
+* `Axioms/Bell` proves that Martin’s axiom for σ-centred preorders at κ
+  holds exactly when κ is below the pseudointersection number.
+  `Bell/Branch` gives two diagonal selections, `Bell/Compatible` finds
+  pairwise compatible conditions and `Bell/Suborder` constructs a small
+  suborder reflecting the dense sets and centred cover.
+
 ### Ramsey sets and the Ellentuck topology
 
 * `Spaces/Ellentuck/Ramsey` identifies the nowhere dense, meagre and
