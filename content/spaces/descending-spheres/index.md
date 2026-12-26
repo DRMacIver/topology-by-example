@@ -30,8 +30,10 @@ set meeting the chain contains a tail of it. The sets
 $$
 N_n=X\setminus\{r_i:i<n\}
 $$
-form a neighbourhood base at $p$. At any other point the principal
-upper set is the smallest open neighbourhood.
+form a neighbourhood base at $p$. Indeed, each is open, and an open set
+containing $p$ contains every $A_j$ and some $r_n$, hence all of $N_n$.
+At any other point the principal upper set does not contain $p$, so it
+is open and is the smallest open neighbourhood.
 
 ## Description
 
