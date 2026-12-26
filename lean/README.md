@@ -4221,3 +4221,7 @@ General results extracted from solutions of open problems:
   modules realise prescribed limits topologically. `Spaces/SignLimitTracks`
   attains the sharp bound of two to the first uncountable power for a connected
   zero-set F-space admitting a nonconstant real function.
+- `Spaces/MadLimitAlmostDiscrete` identifies the unique nonisolated point of
+  the space of a maximal almost disjoint family. `Spaces/RationalKTopologyGames`
+  proves the rational K-topology connected, punctiform and strongly Choquet,
+  with a countable cover by relatively compact sets.

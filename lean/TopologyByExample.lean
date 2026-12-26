@@ -6014,3 +6014,5 @@ public import TopologyByExample.Spaces.LinkedTracksSequences
 public import TopologyByExample.Spaces.LinkedTracksSigns
 public import TopologyByExample.Spaces.LinkedTracks
 public import TopologyByExample.Spaces.SignLimitTracks
+public import TopologyByExample.Spaces.MadLimitAlmostDiscrete
+public import TopologyByExample.Spaces.RationalKTopologyGames
