@@ -1280,6 +1280,78 @@
     {
       "pattern": "0000000000011000001",
       "recipe": "four-square-projective-oscillating-wedge"
+    },
+    {
+      "recipe": "cw-zero-double-suspension-oscillating",
+      "pattern": "0000000001011000001"
+    },
+    {
+      "recipe": "cw-zero-double-suspension",
+      "pattern": "0000000001011000011"
+    },
+    {
+      "recipe": "cw-zero-double-oscillating",
+      "pattern": "0000000001111000001"
+    },
+    {
+      "recipe": "cw-zero-double",
+      "pattern": "0000000001111000011"
+    },
+    {
+      "recipe": "cw-zero-klein-oscillating",
+      "pattern": "0000100000011000001"
+    },
+    {
+      "recipe": "cw-zero-klein",
+      "pattern": "0000100000011000011"
+    },
+    {
+      "recipe": "cw-zero-higman-suspension-oscillating",
+      "pattern": "0000100001011000001"
+    },
+    {
+      "recipe": "cw-zero-higman-suspension",
+      "pattern": "0000100001011000011"
+    },
+    {
+      "recipe": "cw-zero-higman-oscillating",
+      "pattern": "0000100001111000001"
+    },
+    {
+      "recipe": "cw-zero-higman",
+      "pattern": "0000100001111000011"
+    },
+    {
+      "recipe": "cw-zero-dihedral-oscillating",
+      "pattern": "0001000000011000001"
+    },
+    {
+      "recipe": "cw-zero-dihedral",
+      "pattern": "0001000000011000011"
+    },
+    {
+      "recipe": "cw-zero-icosahedral-suspension-oscillating",
+      "pattern": "0001000001011000001"
+    },
+    {
+      "recipe": "cw-zero-icosahedral-suspension",
+      "pattern": "0001000001011000011"
+    },
+    {
+      "recipe": "cw-zero-icosahedral-oscillating",
+      "pattern": "0001000001111000001"
+    },
+    {
+      "recipe": "cw-zero-icosahedral",
+      "pattern": "0001000001111000011"
+    },
+    {
+      "recipe": "cw-zero-plane-oscillating",
+      "pattern": "0011000000011000001"
+    },
+    {
+      "recipe": "cw-zero-plane",
+      "pattern": "0011000000011000011"
     }
   ]
 }
