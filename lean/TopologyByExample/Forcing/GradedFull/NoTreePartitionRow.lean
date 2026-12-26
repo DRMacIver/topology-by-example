@@ -84,9 +84,9 @@ theorem exists_qSet_partition_noTree_compact : ∃ N : CTM.{u}, ContinuumEqAleph
   exact ⟨M.extend _ hG, hc, holds_of_dominating _ hc hQ hd
     (iff_of_false Bool.false_ne_true (not_not_intro hn)) (iff_of_true rfl hP)
     (iff_of_true rfl htree),
-    existsCompactDenseSystemIn_of_stages_list D hstar L.setting.tower (empty_mem M.carrier)
+    existsCompactDenseSystemIn_of_stages D hstar L.setting.tower (empty_mem M.carrier)
       hAll.proper (fun γ hγ K hK ↦ PartitionQSet.withCodes_stage D hb
-        ((supplies_task_keepsFrom D hb).mono fun _ _ h ↦ h.keepsLists)
+        (supplies_task_keepsLists D hb)
         (supplies_smallTree_keepsLists D) hγ hK) hG⟩
 
 end TopologyByExample.Forcing.GradedFull

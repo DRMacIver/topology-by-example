@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.OstaszewskiFull.Steps
 public import TopologyByExample.Forcing.OstaszewskiFull.Meets
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.OstaszewskiFull.CohenRow
-import TopologyByExample.Forcing.OstaszewskiFull.Iterate
+import TopologyByExample.Forcing.HitSystems.Iterate
 import TopologyByExample.Forcing.OstaszewskiFull.Narrow
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.PartitionForcing.SouslinLimit

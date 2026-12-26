@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.OstaszewskiTrees.CompactBridge
 import TopologyByExample.Forcing.NoNewReals.Main
 import TopologyByExample.Forcing.OstaszewskiTrees.CompactSyntax
-import TopologyByExample.Forcing.OstaszewskiTrees.Ground
+import TopologyByExample.Forcing.OstaszewskiFull.Ground
 import TopologyByExample.Forcing.OstaszewskiTrees.Iterate
 
 /-!

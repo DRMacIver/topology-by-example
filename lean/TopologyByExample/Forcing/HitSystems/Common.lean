@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HitSystems.Late
+public import TopologyByExample.Forcing.OstaszewskiFull.Late
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TreePoset.Promise
@@ -105,18 +105,6 @@ theorem IsHitIn.hasLimits_singles (hf : IsHitIn 1 V T) {P : ZFSet.{u} → Prop}
       mem_finSets.mpr ⟨fun y hy ↦ ZFSet.mem_singleton.mp hy ▸ hx, by simp⟩
     exact ⟨{x}, ZFSet.mem_sep.mpr ⟨hG, x, hx, ⟨ZFSet.mem_singleton.mpr rfl,
       fun _ ↦ ZFSet.mem_singleton.mp⟩, hl⟩, fun y hy ↦ ZFSet.mem_singleton.mp hy ▸ hcx⟩
-
-/-- **Hits.** If the points with a definable property are unbounded, then they occur in all
-neighbourhoods of all late points. -/
-theorem IsHitIn.exists_bound (hf : IsHitIn 1 V T) {P : ZFSet.{u} → Prop} (hP : Definable1 V P)
-    (hu : ∀ c ∈ codes V, ∃ x ∈ aleph1In V, ¬ Cov V T c x ∧ P x) :
-    ∃ β ∈ aleph1In V, ∀ a ∈ aleph1In V, β ∈ a → ∀ n ∈ ZFSet.omega.{u}, ∃ x ∈ aleph1In V,
-      P x ∧ Nb T a n x := by
-  obtain ⟨β, hβ, h⟩ := hf.hasLimits_singles (singles_mem hP) hu
-  refine ⟨β, hβ, fun a ha hβa n hn ↦ ?_⟩
-  obtain ⟨G, hG, haG⟩ := h a ha hβa n hn
-  obtain ⟨-, x, hx, ⟨hxG, -⟩, hP⟩ := ZFSet.mem_sep.mp hG
-  exact ⟨x, hx, hP, haG x hxG⟩
 
 variable {Q : ForcingPoset V}
 

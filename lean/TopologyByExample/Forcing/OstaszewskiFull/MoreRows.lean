@@ -13,12 +13,12 @@ public import TopologyByExample.Forcing.JointProfiles.SouslinFree
 public import TopologyByExample.Forcing.OstaszewskiFull.Steps
 import TopologyByExample.Forcing.ConvergenceModels.MoreIterationModels
 import TopologyByExample.Forcing.OstaszewskiFull.Ground
-import TopologyByExample.Forcing.OstaszewskiFull.Iterate
+import TopologyByExample.Forcing.HitSystems.Iterate
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
 import TopologyByExample.Forcing.PartitionPromise.Iterand
 import TopologyByExample.Forcing.PartitionPromise.Uniformity
-import TopologyByExample.Forcing.OstaszewskiFull.Decisive
+import TopologyByExample.Forcing.OstaszewskiFull.Meets
 import TopologyByExample.Forcing.OstaszewskiFull.Narrow
 import all TopologyByExample.Forcing.JointProfiles.Profiles
 import all TopologyByExample.Forcing.Universe.Realised
@@ -50,7 +50,7 @@ variable {M : CTM.{u}} {κ : ZFSet.{u}}
 /-- Finitely decisive posets keep full systems. -/
 theorem SubOstaszewski.keepsFull_of_finitelyDecisive {N : CTM.{u}} {Q : ForcingPoset N.carrier}
     (hQ : FinitelyDecisive N.carrier Q) : KeepsFull N Q :=
-  fun _ hT h hf _ hH ↦ isFullIn_of_finitelyDecisive hQ hT h hf hH
+  fun _ hT h hf _ hH ↦ isFullIn_of_meetsDense (meetsDense_of_finitelyDecisive hQ) hT h hf hH
     (proper_preserves_aleph1 N Q hQ.isProper hH)
 
 /-- The iterands of the forcing with promises keep full systems. -/

@@ -22,7 +22,8 @@ set of indices of families to be treated, which grows with the stages. There is 
 neighbourhoods such that every treated family which at some stage is not met by finitely many
 earlier sets has members in all neighbourhoods of all later points.
 
-The argument is that of `OstaszewskiFull.Ground`, for countably many families at each stage.
+The rows of the system are chosen by recursion such that at each stage all active families have
+members in all sets of the row, and stay active.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -32,9 +33,9 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.GradedFull
+namespace TopologyByExample.Forcing.SubOstaszewski
 
-open TransitiveModel NeighbourhoodSystem TreePoset PPointLimit SubOstaszewski
+open TransitiveModel NeighbourhoodSystem TreePoset PPointLimit
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {L J R C : ZFSet.{u}}
 
@@ -308,4 +309,4 @@ theorem exists_system (hL : L ∈ M) (hLs : L ⊆ ZFSet.prod J (finSets M)) (hJ 
     (hact hb hdb h₀ a (mem_or_eq.mp hda) hao)).1 n hn
   exact ⟨G, hG.1, fun x hx ↦ hT_nb.mpr ⟨ha, h x hx⟩⟩
 
-end TopologyByExample.Forcing.GradedFull
+end TopologyByExample.Forcing.SubOstaszewski

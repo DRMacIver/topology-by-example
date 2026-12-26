@@ -11,10 +11,13 @@ import Mathlib.Order.Interval.Finset.Nat
 /-!
 # Total properness and the isomorphism condition
 
-Let `h : K₁ ≅ K₂` fix the poset and let `p ∈ K₁`. A run of the fusion gives a descending sequence
-of conditions of `K₁` below `p` meeting every dense set of `K₁`. The union of these conditions
-and of their images under `h` is a condition. Hence the poset is totally proper: some `q ≤ p`
-lies below a whole generic sequence. It also satisfies Shelah's isomorphism condition.
+Let `h : K₁ ≅ K₂` fix the poset and let `p ∈ K₁`. Each member of `K₁` stands for a task, which can
+be handled at each stage by an extension of the condition that leaves the finitely many branches of
+the stage free. A run of the fusion gives a descending sequence of conditions of `K₁` below `p`
+which handles all tasks. The union of these conditions and of their images under `h` is a condition.
+
+The dense sets of `K₁` are examples of tasks. Hence the poset is totally proper: some `q ≤ p` lies
+below a whole generic sequence. It also satisfies Shelah's isomorphism condition.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -29,39 +32,34 @@ namespace TopologyByExample.Forcing.TreePoset
 open TransitiveModel PPointLimit ProperIteration
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-variable {θ K K₁ K₂ h i j T S x y z c d a b δ F p P B : ZFSet.{u}}
+variable {θ K K₁ K₂ h i j T S x y z c d a b δ F p E B : ZFSet.{u}}
+
+/-- The task `z` of the submodel can be handled at each stage without new branches. The members of
+`E` are the pairs of a task and a condition handling it. -/
+@[expose] def Handles (V : Set ZFSet.{u}) [TransitiveModel V] (K E : ZFSet.{u}) : Prop :=
+  ∀ z ∈ K, ∀ a F B, ZFSet.pair (ZFSet.pair a F) B ∈ stages V K (Model.height V K) →
+    ∃ b G, ZFSet.pair (ZFSet.pair b G) B ∈ stages V K (Model.height V K) ∧
+      CondLe (ZFSet.pair b G) (ZFSet.pair a F) ∧ ZFSet.pair z (ZFSet.pair b G) ∈ E
 
 /-- One step of the fusion, for the element `z` of the submodel. -/
-private def Step (P δ i h z x y : ZFSet.{u}) : Prop :=
+private def Step (E δ i h z x y : ZFSet.{u}) : Prop :=
   ∃ p B, x = ZFSet.pair p B ∧ ∃ q C, y = ZFSet.pair q C ∧ CondLe q p ∧ B ⊆ C ∧
-    ((∀ b ∈ z, b ∈ P) → (∀ a ∈ P, ∃ b ∈ z, CondLe b a) → q ∈ z) ∧
+    ZFSet.pair z q ∈ E ∧
     ∃ a F, p = ZFSet.pair a F ∧ (z ∈ F → NewLift δ i z B C ∧ NewLift δ h z B C)
 
 private theorem pureDelta0_step : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     Step (ρ 3) (ρ 4) (ρ 5) (ρ 6) (ρ 0) (ρ 1) (ρ 2)) :=
   (PureDelta0.bex_pair 1 (PureDelta0.bex_pair 4 ((pureDelta0_condLe 1 3).and
-    ((PureDelta0.subset 2 0).and (((PureDelta0.ball 4 (PureDelta0.mem 0 8)).imp
-      ((PureDelta0.ball 7 (PureDelta0.bex 5 (pureDelta0_condLe 0 1))).imp
-        (PureDelta0.mem 1 4))).and (PureDelta0.bex_pair 3 ((PureDelta0.mem 6 0).imp
-          ((pureDelta0_newLift 10 11 6 4 2).and (pureDelta0_newLift 10 12 6 4 2))))))))).of_iff
-            fun _ ↦ Iff.rfl
+    ((PureDelta0.subset 2 0).and ((PureDelta0.pair_mem 4 1 7).and (PureDelta0.bex_pair 3
+      ((PureDelta0.mem 6 0).imp ((pureDelta0_newLift 10 11 6 4 2).and
+        (pureDelta0_newLift 10 12 6 4 2))))))))).of_iff fun _ ↦ Iff.rfl
 
 private theorem step_total (H : IsoPair V θ K₁ K₂ h) (I : IsoPair V θ K₁ K₁ i)
     (hP : conds V ∈ K₁) (hh : apply h (conds V) = conds V) (hi : apply i (conds V) = conds V)
-    (hz : z ∈ K₁) (hx : x ∈ stages V K₁ (Model.height V K₁)) :
-    ∃ y ∈ stages V K₁ (Model.height V K₁), Step (conds V) (Model.height V K₁) i h z x y := by
+    (hE : Handles V K₁ E) (hz : z ∈ K₁) (hx : x ∈ stages V K₁ (Model.height V K₁)) :
+    ∃ y ∈ stages V K₁ (Model.height V K₁), Step E (Model.height V K₁) i h z x y := by
   obtain ⟨a, F, B, rfl⟩ := exists_of_mem_stages hx
-  obtain ⟨b, G, hs, hle, hd⟩ : ∃ b G,
-      ZFSet.pair (ZFSet.pair b G) B ∈ stages V K₁ (Model.height V K₁) ∧
-      CondLe (ZFSet.pair b G) (ZFSet.pair a F) ∧ ((∀ b ∈ z, b ∈ conds V) →
-        (∀ a ∈ conds V, ∃ b ∈ z, CondLe b a) → ZFSet.pair b G ∈ z) := by
-    by_cases hD : (∀ b ∈ z, b ∈ conds V) ∧ ∀ a ∈ conds V, ∃ b ∈ z, CondLe b a
-    · obtain ⟨b, G, hs, hle, hd⟩ := exists_dense_step H.model₁ hP hx hz (fun b hb ↦ hD.1 b hb)
-        fun a ha ↦ by
-          obtain ⟨b, hb, hba⟩ := hD.2 a ha
-          exact ⟨b, hb, le_iff.mpr ⟨hD.1 b hb, ha, hba⟩⟩
-      exact ⟨b, G, hs, hle, fun _ _ ↦ hd⟩
-    · exact ⟨a, F, hx, condLe_pair.mpr ⟨fun _ h ↦ h, fun _ h ↦ h⟩, fun h₁ h₂ ↦ (hD ⟨h₁, h₂⟩).elim⟩
+  obtain ⟨b, G, hs, hle, hd⟩ := hE z hz a F B hx
   by_cases hzF : z ∈ F
   · have hzG := (condLe_pair.mp hle).2 hzF
     obtain ⟨C, hC, hBC, hl⟩ := exists_lift_step I hP hi hs hzG
@@ -111,13 +109,13 @@ private theorem exists_avoid {B v : ℕ → ZFSet.{u}} (hB : ∀ {m n}, m ≤ n 
   have : Infinite {n // n₀ ≤ n ∧ v n = Y} := hinf.to_subtype
   exact Set.infinite_of_injective_forall_mem hinj hcE hE
 
-/-- **Total properness together with the isomorphism condition.** Below every condition `p` of
-`K₁` there are a descending sequence in `K₁` meeting all dense sets of `K₁` and a condition `q`
-below all members of the sequence and all their images. -/
-theorem exists_master (H : IsoPair V θ K₁ K₂ h) (hP : conds V ∈ K₁)
-    (hh : apply h (conds V) = conds V) (hp : p ∈ conds V) (hpK : p ∈ K₁) :
+/-- **Fusion with tasks.** Below every condition `p` of `K₁` there are a descending sequence in `K₁`
+handling all tasks and a condition `q` below all members of the sequence and all their images. -/
+theorem exists_master_of_handles (H : IsoPair V θ K₁ K₂ h) (hP : conds V ∈ K₁)
+    (hh : apply h (conds V) = conds V) (hEV : E ∈ V) (hE : Handles V K₁ E) (hp : p ∈ conds V)
+    (hpK : p ∈ K₁) :
     ∃ r : ℕ → ZFSet.{u}, r 0 = p ∧ (∀ n, r n ∈ K₁ ∧ (treePoset V).Le (r (n + 1)) (r n)) ∧
-      (∀ D ∈ K₁, D ⊆ conds V → (treePoset V).IsDense D → ∃ n, r n ∈ D) ∧
+      (∀ z ∈ K₁, ∃ n, ZFSet.pair z (r n) ∈ E) ∧
       ∃ q, ∀ n, (treePoset V).Le q (r n) ∧ (treePoset V).Le q (apply h (r n)) := by
   obtain ⟨i, I, hI⟩ := IsoPair.refl H.mem H.regular H.large H.left
   have hi := hI _ hP
@@ -132,14 +130,13 @@ theorem exists_master (H : IsoPair V θ K₁ K₂ h) (hP : conds V ∈ K₁)
     (mem_stages hKV).mpr ⟨⟨hp, hpK⟩, ⟨ZFSet.empty_subset _, by simp⟩,
       fun _ h ↦ (ZFSet.notMem_empty _ h).elim, fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
   obtain ⟨f, hf, hfA, s, v, hran, hsA, hs0, hsR, hv⟩ := exists_run (stages_mem hKV hδV) h0 hKV
-    H.left.2.1 hpK ((pureDelta0_step.toDefinable3 (M := V) [conds V, δ, i, h] (by
-      simp [conds_mem, hδV, I.map_mem, H.map_mem])).of_iff fun _ _ ↦ Iff.rfl)
-    fun z hz x hx ↦ step_total H I hP hh hi hz hx
+    H.left.2.1 hpK ((pureDelta0_step.toDefinable3 (M := V) [E, δ, i, h] (by
+      simp [hEV, hδV, I.map_mem, H.map_mem])).of_iff fun _ _ ↦ Iff.rfl)
+    fun z hz x hx ↦ step_total H I hP hh hi hE hz hx
   choose a F B hs using fun n ↦ exists_of_mem_stages (hsA n)
   have hst (n) := (mem_stages hKV).mp (hs n ▸ hsA n)
   have hstep (n) : CondLe (ZFSet.pair (a (n + 1)) (F (n + 1))) (ZFSet.pair (a n) (F n)) ∧
-      B n ⊆ B (n + 1) ∧ ((∀ b ∈ v n, b ∈ conds V) →
-        (∀ a ∈ conds V, ∃ b ∈ v n, CondLe b a) → ZFSet.pair (a (n + 1)) (F (n + 1)) ∈ v n) ∧
+      B n ⊆ B (n + 1) ∧ ZFSet.pair (v n) (ZFSet.pair (a (n + 1)) (F (n + 1))) ∈ E ∧
       (v n ∈ F n → NewLift δ i (v n) (B n) (B (n + 1)) ∧
         NewLift δ h (v n) (B n) (B (n + 1))) := by
     obtain ⟨p, B', he, q, C, he', hle, hBC, hd, a', F', hp', hl⟩ := hsR n
@@ -246,7 +243,7 @@ theorem exists_master (H : IsoPair V θ K₁ K₂ h) (hP : conds V ∈ K₁)
   have hqc : ZFSet.pair Q O ∈ conds V := by
     refine pair_mem_conds.mpr ⟨⟨hQV, ZFSet.sep_subset, hcount hQV fun c hc ↦ ?_⟩,
       ⟨hOV, ZFSet.sep_subset, hcount hOV fun c hc ↦ ?_⟩, fun c hc d hd hcd ↦ ?_, fun c hc ↦ ?_,
-      δ, hδ1, fun c hc ↦ ?_, fun Z hZ E hE ↦ ?_⟩
+      δ, hδ1, fun c hc ↦ ?_, fun Z hZ E' hE' ↦ ?_⟩
     · obtain ⟨j, hj, n, d, hd, he⟩ := hQ.mp hc
       exact ⟨j, hj, d, haK' n hd, he⟩
     · obtain ⟨j, hj, n, d, hd, he⟩ := hO.mp hc
@@ -280,7 +277,7 @@ theorem exists_master (H : IsoPair V θ K₁ K₂ h) (hP : conds V ∈ K₁)
         rw [hvn] at h₁ h₂
         rcases hj with rfl | rfl
         exacts [((newLift_iff J).mp h₁).2, ((newLift_iff J).mp h₂).2]
-      obtain ⟨n, s, hsZ, hsB, hsE⟩ := exists_avoid hBm (hv Y (hFK' n₀ hY)) hN (mem_fins.mp hE).2
+      obtain ⟨n, s, hsZ, hsB, hsE⟩ := exists_avoid hBm (hv Y (hFK' n₀ hY)) hN (mem_fins.mp hE').2
       refine ⟨s, (ZFSet.pair_mem_prod.mp (hZp hsZ)).2, hsZ, hsE, fun c hc e he hec ↦ ?_⟩
       obtain ⟨d, hd, hdc⟩ := hsB c hc
       obtain ⟨T, x, rfl, hTK, rfl⟩ := (lift_iff J).mp hdc
@@ -294,13 +291,11 @@ theorem exists_master (H : IsoPair V θ K₁ K₂ h) (hP : conds V ∈ K₁)
       exact (hst (max (n + 1) m)).2.2.2 _ (hBm (le_max_left _ _) hd) _
         (ham (le_max_right _ _) hem) (nodeLe_pair.mpr ⟨rfl, hyx⟩)
   refine ⟨fun n ↦ ZFSet.pair (a n) (F n), ?_, fun n ↦ ⟨(hst n).1.2,
-    le_iff.mpr ⟨(hst _).1.1, (hst n).1.1, (hstep n).1⟩⟩, fun D hD hDs hd ↦ ?_,
+    le_iff.mpr ⟨(hst _).1.1, (hst n).1.1, (hstep n).1⟩⟩, fun z hz ↦ ?_,
     ZFSet.pair Q O, fun n ↦ ⟨?_, ?_⟩⟩
   · exact (ZFSet.pair_inj.mp ((hs 0).symm.trans hs0)).1
-  · obtain ⟨n, -, hn⟩ := hv D hD 0
-    refine ⟨n + 1, hn ▸ (hstep n).2.2.1 (fun b hb ↦ hDs (hn ▸ hb)) fun a ha ↦ ?_⟩
-    obtain ⟨b, hb, hba⟩ := hd a ha
-    exact ⟨b, hn.symm ▸ hb, (le_iff.mp hba).2.2⟩
+  · obtain ⟨n, -, rfl⟩ := hv z hz 0
+    exact ⟨n + 1, (hstep n).2.2.1⟩
   · refine le_iff.mpr ⟨hqc, (hst n).1.1, condLe_pair.mpr ⟨fun d hd ↦ hQ.mpr
       ⟨i, .inl rfl, n, d, hd, (hI d (haK' n hd)).symm⟩, fun d hd ↦ hO.mpr
       ⟨i, .inl rfl, n, d, hd, (hI d (hFK' n hd)).symm⟩⟩⟩
@@ -311,6 +306,46 @@ theorem exists_master (H : IsoPair V θ K₁ K₂ h) (hP : conds V ∈ K₁)
       exact hQ.mpr ⟨h, .inr rfl, n, c, hc, rfl⟩
     · obtain ⟨c, hc, rfl⟩ := (H.mem_image (haK n).2 (hgood n).2.1.2.2).mp hd
       exact hO.mpr ⟨h, .inr rfl, n, c, hc, rfl⟩
+
+/-- **Total properness together with the isomorphism condition.** Below every condition `p` of
+`K₁` there are a descending sequence in `K₁` meeting all dense sets of `K₁` and a condition `q`
+below all members of the sequence and all their images. -/
+theorem exists_master (H : IsoPair V θ K₁ K₂ h) (hP : conds V ∈ K₁)
+    (hh : apply h (conds V) = conds V) (hp : p ∈ conds V) (hpK : p ∈ K₁) :
+    ∃ r : ℕ → ZFSet.{u}, r 0 = p ∧ (∀ n, r n ∈ K₁ ∧ (treePoset V).Le (r (n + 1)) (r n)) ∧
+      (∀ D ∈ K₁, D ⊆ conds V → (treePoset V).IsDense D → ∃ n, r n ∈ D) ∧
+      ∃ q, ∀ n, (treePoset V).Le q (r n) ∧ (treePoset V).Le q (apply h (r n)) := by
+  let E := ZFSet.pairSep (fun z q ↦ (∀ b ∈ z, b ∈ conds V) →
+    (∀ a ∈ conds V, ∃ b ∈ z, CondLe b a) → q ∈ z) K₁ (conds V)
+  have hR : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ (∀ b ∈ ρ 0, b ∈ ρ 2) →
+      (∀ a ∈ ρ 2, ∃ b ∈ ρ 0, CondLe b a) → ρ 1 ∈ ρ 0) :=
+    (PureDelta0.ball 0 (PureDelta0.mem 0 3)).imp ((PureDelta0.ball 2 (PureDelta0.bex 1
+      (pureDelta0_condLe 0 1))).imp (PureDelta0.mem 1 0))
+  have hE : E ∈ V := pairSep_mem ((hR.toDefinable2 (M := V) [conds V] (by simp [conds_mem])).of_iff
+    fun _ _ ↦ Iff.rfl) H.left.1 conds_mem
+  have hEm {z q} : ZFSet.pair z q ∈ E ↔ (z ∈ K₁ ∧ q ∈ conds V) ∧ ((∀ b ∈ z, b ∈ conds V) →
+      (∀ a ∈ conds V, ∃ b ∈ z, CondLe b a) → q ∈ z) := by
+    refine ZFSet.mem_pairSep.trans ⟨?_, fun ⟨⟨hz, hq⟩, h⟩ ↦ ⟨z, hz, q, hq, rfl, h⟩⟩
+    rintro ⟨_, hz, _, hq, he, h⟩
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
+    exact ⟨⟨hz, hq⟩, h⟩
+  have hEh : Handles V K₁ E := fun z hz a F B hx ↦ by
+    have hc {b G} (h : ZFSet.pair (ZFSet.pair b G) B ∈ stages V K₁ (Model.height V K₁)) :=
+      ((mem_stages H.left.1).mp h).1.1
+    by_cases hD : (∀ b ∈ z, b ∈ conds V) ∧ ∀ a ∈ conds V, ∃ b ∈ z, CondLe b a
+    · obtain ⟨b, G, hs, hle, hd⟩ := exists_dense_step H.model₁ hP hx hz (fun b hb ↦ hD.1 b hb)
+        fun a ha ↦ by
+          obtain ⟨b, hb, hba⟩ := hD.2 a ha
+          exact ⟨b, hb, le_iff.mpr ⟨hD.1 b hb, ha, hba⟩⟩
+      exact ⟨b, G, hs, hle, hEm.mpr ⟨⟨hz, hc hs⟩, fun _ _ ↦ hd⟩⟩
+    · exact ⟨a, F, hx, condLe_pair.mpr ⟨fun _ h ↦ h, fun _ h ↦ h⟩,
+        hEm.mpr ⟨⟨hz, hc hx⟩, fun h₁ h₂ ↦ (hD ⟨h₁, h₂⟩).elim⟩⟩
+  obtain ⟨r, h0, hr, hD, hq⟩ := exists_master_of_handles H hP hh hE hEh hp hpK
+  refine ⟨r, h0, hr, fun D hDK hDs hd ↦ ?_, hq⟩
+  obtain ⟨n, hn⟩ := hD D hDK
+  refine ⟨n, (hEm.mp hn).2 (fun b hb ↦ hDs hb) fun a ha ↦ ?_⟩
+  obtain ⟨b, hb, hba⟩ := hd a ha
+  exact ⟨b, hb, (le_iff.mp hba).2.2⟩
 
 /-- **Total properness.** Below every condition of a countable elementary submodel there is a
 condition below a whole descending generic sequence of the submodel. -/

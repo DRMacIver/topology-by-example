@@ -36,7 +36,7 @@ universe u
 
 namespace TopologyByExample.Forcing.SubOstaszewski
 
-open TransitiveModel PPointLimit TreePoset Hechler ProperIteration Narrow
+open TransitiveModel PPointLimit TreePoset Hechler ProperIteration Forcing.Narrow
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {L e T A D : ZFSet.{u}} {Q : ForcingPoset V}
 

@@ -6,8 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
-public import TopologyByExample.Forcing.FiniteSupportAlpha.RandomRows
-import all TopologyByExample.Forcing.FiniteSupportAlpha.RandomRows
+public import TopologyByExample.Forcing.FiniteSupportAlpha.NullUniformity
+public import TopologyByExample.Forcing.MillerModels.RandomModels
+import all TopologyByExample.Forcing.MillerModels.RandomModels
+import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.DiamondModels.SouslinStep
 import TopologyByExample.Forcing.FiniteSupportAlpha.NullCoveringModels
 import TopologyByExample.Forcing.OstaszewskiFull.RandomDiamond
@@ -18,7 +20,8 @@ import TopologyByExample.Forcing.OstaszewskiFull.RandomDiamond
 The splitting diamond holds after adding `ℵ₂` or more random reals to any model, and a last step
 which forces with a Souslin tree or collapses the power set of `ω₁` keeps it. So it holds in the
 random models together with the full profile, the size of the continuum, `cov(𝒩) = 𝔠` and the
-failure of the Miller principles.
+failure of the Miller principles. After adding `κ` random reals such that `ℵ₂ < κ = 𝔠 < 2^ℵ₁`, both
+`cov(𝒩) = 𝔠` and `non(𝒩) = ℵ₁` hold.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -30,7 +33,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel
+open TransitiveModel SplittingCompacta
 
 namespace UniverseProfile
 
@@ -140,6 +143,28 @@ theorem realised_random_keeping_splittingDiamond :
   obtain ⟨V, G, hG, -, -, -, -, hc, h⟩ := exists_random_keeping.{u}
   exact ⟨_, h, hc, LastStep.refl.nullCoveringEqContinuumIn_of_random hc,
     randomPoset_aleph2_noMillerPrinciplesIn V hG hc, randomAleph2_splittingDiamondIn V hG⟩
+
+/-- Over a model of `2^ℵ₁ ≤ ℵ₂` there is a cardinal `κ > ℵ₂` such that adding `κ` random reals gives
+a model of `non(𝒩) = ℵ₁` and `ℵ₂ < cov(𝒩) = 𝔠 < 2^ℵ₁` without Miller
+grouping and small hitting. -/
+private theorem exists_random_large_nullCovering (V : CTM.{u}) (hp : HasInjectionIn V.carrier
+    (powersetIn V.carrier (aleph1In V.carrier)) (aleph2In V.carrier)) :
+    ∃ (κ : ZFSet.{u}) (hκ : κ ∈ V.carrier) (hω : ZFSet.omega ⊆ κ),
+      IsCardinalIn V.carrier κ ∧ aleph2In V.carrier ∈ κ ∧
+      ∀ G (hG : IsGeneric (randomPoset V.carrier κ hκ hω) G),
+        ContinuumGtAleph2In (V.extend _ hG).carrier ∧
+        NullCoveringEqContinuumIn (V.extend _ hG).carrier ∧
+        NullUniformityEqAleph1In (V.extend _ hG).carrier ∧
+        ¬ PowerAleph1EqContinuumIn (V.extend _ hG).carrier ∧
+        ¬ MillerGroupingIn (V.extend _ hG).carrier ∧ ¬ SmallHittingIn (V.extend _ hG).carrier := by
+  obtain ⟨κ, hκ, hω, hcard, h2κ, hF, hc, H⟩ := exists_random_large V hp
+  have h1κ : aleph1In V.carrier ∈ κ := hcard.1.isTransitive _ h2κ
+    (mem_cardSuccIn_of_isOrdinal aleph1In_mem isOrdinal_aleph1In)
+  refine ⟨κ, hκ, hω, hcard, h2κ, fun G hG ↦ ⟨(H G hG).1, ?_, ?_, (H G hG).2⟩⟩
+  · exact randomPoset_cardinal_nullCoveringEqContinuumIn V hκ hω hcard
+      (hcard.1.isTransitive _ h1κ omega_mem_aleph1In) hF hc hG
+  · exact (randomPoset_existsSierpinskiSetIn V hκ hω (hcard.1.isTransitive _ h1κ)
+      (hasInjectionIn_infinite_ord_prod_omega hκ hcard.1 hω) hG).nullUniformityEqAleph1In
 
 /-- `𝔰 = cov(ℳ) = ℵ₁ < 𝔟`, with no Souslin tree, `non(𝒩) = ℵ₁`,
 `ℵ₂ < cov(𝒩) = 𝔠 < 2^ℵ₁` and the splitting diamond. Miller grouping and small hitting fail. -/

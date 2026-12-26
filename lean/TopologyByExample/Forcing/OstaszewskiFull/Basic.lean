@@ -12,13 +12,17 @@ import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import TopologyByExample.Forcing.SubOstaszewski.Preserve
 
 /-!
-# Full systems of neighbourhoods
+# Systems of neighbourhoods which are hit by families of finite sets
 
 A family of finite sets of countable ordinals is unbounded for a system of neighbourhoods on `ω₁`
-if finitely many sets of the system never meet all its members. The system is full if for each
-unbounded family, either of subsets of a countable ordinal or of sets of bounded size, all
-neighbourhoods of all late points contain members of the family. A full system is dense and
-countably compact.
+if finitely many sets of the system never meet all its members. Let `w` be a natural number or `∞`.
+The family is narrow if the size of its members is bounded by some natural number `k ≤ w`; if
+`w = ∞`, then all families of subsets of one countable ordinal are narrow as well. The system has
+hits of width `w` if all neighbourhoods of all late points contain members of each unbounded narrow
+family. If `w` is at least one, then such a system is dense and countably compact.
+
+The systems with `w = ∞` are called full. The case `w = 1`, where the families consist of single
+points, does not bound the number `𝔟`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -55,6 +59,12 @@ variable (N : Set ZFSet.{u}) [TransitiveModel N]
 
 end Definitions
 
+/-- The sizes of the members of `Y` are bounded by a natural number `k ≤ w`, or `w` is infinite and
+all members are subsets of one countable ordinal. -/
+@[expose] def Narrow (w : ℕ∞) (N : Set ZFSet.{u}) [TransitiveModel N] (Y : ZFSet.{u}) : Prop :=
+  (w = ⊤ ∧ ∃ β ∈ aleph1In N, ∀ F ∈ Y, F ⊆ β) ∨
+    ∃ k : ℕ, (k : ℕ∞) ≤ w ∧ ∀ F ∈ Y, {x | x ∈ F}.encard ≤ k
+
 /-- The set `F` is contained in the set with index `n` attached to `a`. -/
 @[expose] def Near (T a n F : ZFSet.{u}) : Prop := ∀ b ∈ F, Nb T a n b
 
@@ -62,11 +72,15 @@ end Definitions
 @[expose] def HasLimits (N : Set ZFSet.{u}) [TransitiveModel N] (T Y : ZFSet.{u}) : Prop :=
   ∃ β ∈ aleph1In N, ∀ a ∈ aleph1In N, β ∈ a → ∀ n ∈ ZFSet.omega.{u}, ∃ F ∈ Y, Near T a n F
 
+/-- All late points are limits of each narrow unbounded family of finite sets. -/
+@[expose] def IsHitIn (w : ℕ∞) (N : Set ZFSet.{u}) [TransitiveModel N] (T : ZFSet.{u}) : Prop :=
+  ∀ Y ∈ N, Y ⊆ finSets N → Narrow w N Y → Unbdd N T Y → HasLimits N T Y
+
 /-- All late points are limits of each small unbounded family of finite sets. -/
 @[expose] def IsFullIn (N : Set ZFSet.{u}) [TransitiveModel N] (T : ZFSet.{u}) : Prop :=
   ∀ Y ∈ N, Y ⊆ finSets N → Small N Y → Unbdd N T Y → HasLimits N T Y
 
-variable {N : Set ZFSet.{u}} [TransitiveModel N] {T Y θ K c F : ZFSet.{u}}
+variable {w : ℕ∞} {N : Set ZFSet.{u}} [TransitiveModel N] {T Y θ K c F : ZFSet.{u}}
 
 theorem codes_mem : codes N ∈ N := b3FinSubsetsIn_mem (prod_mem aleph1In_mem omega_mem)
 
@@ -81,6 +95,24 @@ theorem mem_finSets : F ∈ finSets N ↔ F ⊆ aleph1In N ∧ {x | x ∈ F}.Fin
 
 theorem Small.mono {A : ZFSet.{u}} (h : Small N A) (hY : Y ⊆ A) : Small N Y :=
   h.imp (fun ⟨β, hβ, h⟩ ↦ ⟨β, hβ, fun F hF ↦ h F (hY hF)⟩) fun ⟨k, h⟩ ↦ ⟨k, fun F hF ↦ h F (hY hF)⟩
+
+theorem narrow_top : Narrow ⊤ N Y ↔ Small N Y := by
+  simp [Narrow, Small]
+
+/-- The full systems are the systems with hits of infinite width. -/
+theorem isHitIn_top : IsHitIn ⊤ N T ↔ IsFullIn N T := by
+  simp only [IsHitIn, IsFullIn, narrow_top]
+
+theorem Narrow.mono_width {v : ℕ∞} (h : Narrow v N Y) (hv : v ≤ w) : Narrow w N Y :=
+  h.imp (fun ⟨hw, h⟩ ↦ ⟨top_le_iff.mp (hw ▸ hv), h⟩) fun ⟨k, hk, h⟩ ↦ ⟨k, hk.trans hv, h⟩
+
+/-- Systems with wide hits have narrow hits. -/
+theorem IsHitIn.mono_width {v : ℕ∞} (h : IsHitIn w N T) (hv : v ≤ w) : IsHitIn v N T :=
+  fun Y hY hYs hn ↦ h Y hY hYs (hn.mono_width hv)
+
+theorem Narrow.mono {A : ZFSet.{u}} (h : Narrow w N A) (hY : Y ⊆ A) : Narrow w N Y :=
+  h.imp (fun ⟨hw, β, hβ, h⟩ ↦ ⟨hw, β, hβ, fun F hF ↦ h F (hY hF)⟩)
+    fun ⟨k, hk, h⟩ ↦ ⟨k, hk, fun F hF ↦ h F (hY hF)⟩
 
 theorem HasLimits.mono {Z : ZFSet.{u}} (h : HasLimits N T Y) (hY : Y ⊆ Z) : HasLimits N T Z := by
   obtain ⟨β, hβ, h⟩ := h
@@ -126,8 +158,8 @@ theorem unbdd_congr : Unbdd N T Y ↔ Unbdd M T Y := by
   unfold Unbdd
   simp only [codes_congr h1, miss_congr h1]
 
-theorem small_congr : Small N Y ↔ Small M Y := by
-  unfold Small
+theorem narrow_congr : Narrow w N Y ↔ Narrow w M Y := by
+  unfold Narrow
   rw [h1]
 
 theorem hasLimits_congr : HasLimits N T Y ↔ HasLimits M T Y := by
@@ -135,6 +167,10 @@ theorem hasLimits_congr : HasLimits N T Y ↔ HasLimits M T Y := by
   rw [h1]
 
 end Transfer
+
+theorem Cov.mono {c c' x : ZFSet.{u}} (h : Cov N T c x) (hc : c ⊆ c') : Cov N T c' x := by
+  obtain ⟨a, ha, n, hn, hp, hx⟩ := h
+  exact ⟨a, ha, n, hn, hc hp, hx⟩
 
 /-- Finitely many sets of a system are bounded. -/
 theorem exists_bound_cov (hle : ∀ a ∈ aleph1In N, ∀ n ∈ ZFSet.omega.{u}, ∀ b,
@@ -158,8 +194,9 @@ theorem exists_bound_cov (hle : ∀ a ∈ aleph1In N, ∀ n ∈ ZFSet.omega.{u},
   rcases hle a ha n hn x hx with rfl | hxa
   exacts [h _ ⟨n, han⟩, (ho.mem hβ).isTransitive.mem_trans hxa (h _ ⟨n, han⟩)]
 
-/-- A full system is dense. -/
-theorem IsFullIn.isDenseIn (h : IsFullIn N T) (hle : ∀ a ∈ aleph1In N, ∀ n ∈ ZFSet.omega.{u}, ∀ b,
+/-- A system with hits is dense. -/
+theorem IsHitIn.isDenseIn (hw1 : 1 ≤ w) (h : IsHitIn w N T)
+    (hle : ∀ a ∈ aleph1In N, ∀ n ∈ ZFSet.omega.{u}, ∀ b,
     Nb T a n b → b = a ∨ b ∈ a) : IsDenseIn N T := by
   intro Y hY hYs hYc
   have hw := aleph1In_mem (M := N)
@@ -178,7 +215,7 @@ theorem IsFullIn.isDenseIn (h : IsFullIn N T) (hle : ∀ a ∈ aleph1In N, ∀ n
         simp only [ZFSet.mem_singleton]
         exact ⟨fun h x ↦ ⟨h.2 x, fun hx ↦ hx ▸ h.1⟩, fun h ↦ ⟨(h y).mpr rfl, fun x ↦ (h x).mp⟩⟩
   obtain ⟨β, hβ, hl⟩ := h _ (sep_mem_of_definable hd finSets_mem) ZFSet.sep_subset
-    (.inr ⟨1, fun F hF ↦ by
+    (.inr ⟨1, by simpa using hw1, fun F hF ↦ by
       obtain ⟨y, -, rfl⟩ := hS.mp hF
       simp⟩) fun c hc ↦ by
         obtain ⟨β, hβ, hb⟩ := exists_bound_cov hle hc
@@ -190,11 +227,22 @@ theorem IsFullIn.isDenseIn (h : IsFullIn N T) (hle : ∀ a ∈ aleph1In N, ∀ n
   obtain ⟨y, hy, rfl⟩ := hS.mp hF
   exact ⟨y, hy, hFa y (ZFSet.mem_singleton.mpr rfl)⟩
 
+/-- A system with hits in a larger model with the same `ω₁` is a dense system there. -/
+theorem IsDenseSystemIn.mono_hit (hw1 : 1 ≤ w) {M : Set ZFSet.{u}} [TransitiveModel M]
+    (h : IsDenseSystemIn M T) (hMN : M ⊆ N) (h1 : aleph1In N = aleph1In M) (hf : IsHitIn w N T) :
+    IsDenseSystemIn N T :=
+  h.mono hMN h1 (hf.isDenseIn hw1 fun _ _ _ hn _ hb ↦ h.nb_le hn hb)
+
+/-- A full system is dense. -/
+theorem IsFullIn.isDenseIn (h : IsFullIn N T) (hle : ∀ a ∈ aleph1In N, ∀ n ∈ ZFSet.omega.{u}, ∀ b,
+    Nb T a n b → b = a ∨ b ∈ a) : IsDenseIn N T :=
+  (isHitIn_top.mpr h).isDenseIn le_top hle
+
 /-- A full system in a larger model with the same `ω₁` is a dense system there. -/
 theorem IsDenseSystemIn.mono_full {M : Set ZFSet.{u}} [TransitiveModel M]
     (h : IsDenseSystemIn M T) (hMN : M ⊆ N) (h1 : aleph1In N = aleph1In M) (hf : IsFullIn N T) :
     IsDenseSystemIn N T :=
-  h.mono hMN h1 (hf.isDenseIn fun _ _ _ hn _ hb ↦ h.nb_le hn hb)
+  h.mono_hit le_top hMN h1 (isHitIn_top.mpr hf)
 
 /-- **Reflection for families.** If all late points are limits of a family in a countable
 elementary submodel, then points from the height of the submodel on are limits of its members in
@@ -228,9 +276,9 @@ theorem IsDenseSystemIn.reflect_family (h : IsDenseSystemIn N T) (hK : Model N �
     (by simp [hT, hbK, hmK]) (fun _ _ ↦ Iff.rfl) (hl b hb hβb _ (zfNat_mem_omega m))
   exact ⟨F, hF, hFK, fun x hx ↦ hm x (hbF x hx)⟩
 
-/-- A full system is countably compact. -/
-theorem IsDenseSystemIn.isCompactIn (h : IsDenseSystemIn N T) (hf : IsFullIn N T) :
-    IsCompactIn N T := by
+/-- A system with hits is countably compact. -/
+theorem IsDenseSystemIn.isCompactIn_of_hit (hw1 : 1 ≤ w) (h : IsDenseSystemIn N T)
+    (hf : IsHitIn w N T) : IsCompactIn N T := by
   intro f hfN hff
   have hW := aleph1In_mem (M := N)
   have hw := omega_mem (M := N)
@@ -266,9 +314,10 @@ theorem IsDenseSystemIn.isCompactIn (h : IsDenseSystemIn N T) (hf : IsFullIn N T
   have hY : Y ∈ N := sep_mem_of_definable (((PureDelta0.bex_ran.{u} 1 ((PureDelta0.mem 0 1).and
     (PureDelta0.ball 1 (PureDelta0.eq 0 1)))).toDefinable1 (M := N) [f] (by
       simp [hfN])).of_iff fun _ _ ↦ Iff.rfl) finSets_mem
-  obtain ⟨β, hβ, hl⟩ := hf Y hY ZFSet.sep_subset (.inl ⟨γ, hγ, fun F hF x hx ↦ by
-    obtain ⟨-, y, hy, -, h⟩ := ZFSet.mem_sep.mp hF
-    exact h x hx ▸ hγr y hy⟩) fun c hcc ↦ by
+  obtain ⟨β, hβ, hl⟩ := hf Y hY ZFSet.sep_subset (.inr ⟨1, by simpa using hw1, fun F hF ↦ by
+    obtain ⟨-, y, -, -, h⟩ := ZFSet.mem_sep.mp hF
+    exact_mod_cast Set.encard_le_one_iff.mpr fun a b ha hb ↦ (h a ha).trans (h b hb).symm⟩)
+    fun c hcc ↦ by
       obtain ⟨k, hk⟩ := hc c hcc
       refine ⟨{apply f (zfNat (k + 1))}, ZFSet.mem_sep.mpr ⟨mem_finSets.mpr
         ⟨fun x hx ↦ ?_, by simp⟩, _, mem_ran.mpr ⟨_, hp (k + 1)⟩, ZFSet.mem_singleton.mpr rfl,
@@ -290,5 +339,10 @@ theorem IsDenseSystemIn.isCompactIn (h : IsDenseSystemIn N T) (hf : IsFullIn N T
   refine ⟨i, not_le.mp fun hik ↦ hs i (apply f (zfNat i)) (h.nb_anti (le_trans (Finset.le_sup
     (f := s) (Finset.mem_range.mpr (Nat.lt_succ_of_le hik))) (le_max_right _ _)) hxm)
       (h.2.1 _ (hv i) _ (zfNat_mem_omega _)), h.nb_anti (le_max_left _ _) hxm⟩
+
+/-- A full system is countably compact. -/
+theorem IsDenseSystemIn.isCompactIn (h : IsDenseSystemIn N T) (hf : IsFullIn N T) :
+    IsCompactIn N T :=
+  h.isCompactIn_of_hit le_top (isHitIn_top.mpr hf)
 
 end TopologyByExample.Forcing.SubOstaszewski

@@ -5,8 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.OstaszewskiFull.Steps
-public import TopologyByExample.Forcing.HitSystems.Basic
+public import TopologyByExample.Forcing.JointProfiles.Profiles
+public import TopologyByExample.Forcing.OstaszewskiTrees.CompactBridge
+public import TopologyByExample.Forcing.ProperModels.Assembly
+public import TopologyByExample.Forcing.ProperModels.Cohen
+public import TopologyByExample.Forcing.OstaszewskiFull.Basic
 import TopologyByExample.Forcing.OstaszewskiFull.Ground
 import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 import TopologyByExample.Forcing.PowerCollapse.Collapse

@@ -23,7 +23,7 @@ import TopologyByExample.Forcing.SilverModels.FreeStages
 import TopologyByExample.Forcing.TightnessModels.MathiasSouslin
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasMix
-import TopologyByExample.Forcing.HitSystems.Avoid
+import TopologyByExample.Forcing.HitSystems.StemKeeps
 import TopologyByExample.Forcing.HitSystems.NoTreeHechlerRows
 import TopologyByExample.Forcing.HitSystems.SmallTree
 import all TopologyByExample.Forcing.AutomorphismModels.Silver.TowerModels

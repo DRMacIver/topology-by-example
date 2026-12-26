@@ -7,14 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HechlerSouslin.Traces
 public import TopologyByExample.Forcing.RandomTreeIteration.Step
-import all TopologyByExample.Forcing.RandomTreeIteration.Step
-import TopologyByExample.Forcing.QSetIteration.Limit
-import TopologyByExample.Forcing.QSetIteration.Preserve
-import TopologyByExample.Forcing.Examples.MartinAxiom
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Posets with countably many traces keep catching sequences
@@ -137,15 +130,12 @@ private theorem exists_readers (Q : ForcingPoset N) (hQ : Q.P = aleph1In N) (hcc
   obtain ⟨k, hk, h⟩ := h ζ hζ
   exact ⟨k, (hWo.mem hα).isTransitive _ hγ hk, h⟩
 
-/-- Densely many conditions force that the set is bounded or that a member of `E` is covered. -/
-private theorem exists_covers_or_bounds_traced (Q : ForcingPoset N) (hQ : Q.P = aleph1In N)
-    (hccc : HasCCC N Q) {I r E T : ZFSet.{u}} (hI : I ∈ N) (hIc : IsCountableIn N I) (hr : r ∈ N)
-    (hE : ∀ e ∈ E, e ⊆ I) (hT : T ∈ N)
-    (hTd : ∀ ζ ζ' i, ZFSet.pair ζ' ζ ∈ Q.le → ZFSet.pair ζ i ∈ T → ZFSet.pair ζ' i ∈ T)
-    (htrace : CountableTraces (aleph1In N) Q.le) (h : Catches (aleph1In N) r E N) {η : ZFSet.{u}}
-    (hη : η ∈ aleph1In N) :
-    ∃ q ∈ aleph1In N, ZFSet.pair q η ∈ Q.le ∧
-      (Covers (aleph1In N) r E Q.le T q ∨ Bounds (aleph1In N) Q.le T q) := by
+/-- A ccc poset with countably many traces keeps catching families of subsets of a countable set. -/
+theorem CountableTraces.keepsCatching (Q : ForcingPoset N) (hQ : Q.P = aleph1In N)
+    (hccc : HasCCC N Q) {I r E : ZFSet.{u}} (hI : I ∈ N) (hIc : IsCountableIn N I) (hr : r ∈ N)
+    (hE : ∀ e ∈ E, e ⊆ I) (htrace : CountableTraces (aleph1In N) Q.le)
+    (h : Catches (aleph1In N) r E N) : KeepsCatching N (aleph1In N) Q.le r E := by
+  intro T hT hTd η hη
   have hW := aleph1In_mem (M := N)
   have hηN := trans hW hη
   have hR := Q.le_mem
@@ -191,83 +181,5 @@ private theorem exists_covers_or_bounds_traced (Q : ForcingPoset N) (hQ : Q.P = 
     exact (hno σ hσ hσk ⟨ξ, (ZFSet.mem_sep.mp hξA).1, hTd _ _ _ hσz hzT, hri⟩).elim
 
 end Table
-
-namespace Book
-
-variable {M : CTM.{u}} {B : Book M} {β : ZFSet.{u}} {G : Set ZFSet.{u}}
-
-/-- **Successor stages.** If the relation of a stage has countably many traces, then the next stage
-keeps every family which is caught by the rows of `r`. -/
-theorem catches_succ_traced (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good β)
-    (hG : IsGeneric (B.poset (B.index_succ hβ)) G)
-    (hK : IsGeneric (B.poset (B.index_lt hβ)) (B.res G β)) {I r E : ZFSet.{u}}
-    (htrace : CountableTraces (aleph1In M.carrier) (B.rel hβ (B.res G β)))
-    (hI : I ∈ (M.extend _ hK).carrier) (hIc : IsCountableIn (M.extend _ hK).carrier I)
-    (hr : r ∈ (M.extend _ hK).carrier) (hE : E ∈ (M.extend _ hK).carrier)
-    (hEI : ∀ e ∈ E, e ⊆ I)
-    (h : Catches (aleph1In M.carrier) r E (M.extend _ hK).carrier) :
-    Catches (aleph1In M.carrier) r E (M.extend _ hG).carrier := by
-  intro Y hY hYW hu
-  have hi := B.index_succ hβ
-  have hil := B.index_lt hβ
-  have hsub : β ⊆ insert β β := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
-  have hW := aleph1In_mem (M := M.carrier)
-  have hMN : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-  have h1 : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=
-    ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ hil) hK
-  let R := B.rel hβ (B.res G β)
-  let Q := fsStagePoset M B.mem B.func hil (name_mem hβ) hgood.1 hK
-  have hccc : HasCCC (M.extend _ hK).carrier Q := (fsIter_isCCC_iff M B.mem B.func hil
-    (name_mem hβ) hgood.1 (fsIter_hasCCC M B.mem B.func _ hil)).mp hgood.2 _ hK
-  have hR : R ∈ (M.extend _ hK).carrier := Q.le_mem
-  obtain ⟨T, hT, hTd, hTY⟩ := exists_succ_table hβ hgood hG hK hW hY
-  -- Two coordinates of the generic filter have a common extension.
-  have hcommon {p q : ZFSet.{u}} (hp : p ∈ G) (hpd : β ∈ dom p) (hq : q ∈ G) (hqd : β ∈ dom q) :
-      ∃ v ∈ G, β ∈ dom v ∧ ZFSet.pair (apply v β) (apply p β) ∈ R ∧
-        ZFSet.pair (apply v β) (apply q β) ∈ R := by
-    obtain ⟨u, hu, hup, huq⟩ := hG.directed hp hq
-    obtain ⟨v, hv, hvd, hvu⟩ := exists_top hβ hG hu
-    have hvK := restrict_mem_res hi hil hsub hG hv
-    exact ⟨v, hv, hvd, rel_of_le hβ hgood hK ((B.poset hi).le_trans hvu hup) hpd hvK,
-      rel_of_le hβ hgood hK ((B.poset hi).le_trans hvu huq) hqd hvK⟩
-  obtain ⟨q, hqG, hqd, hqD⟩ := exists_top_mem hβ hG hK (sep_mem_of_definable
-    (definable_covers_or_bounds (hMN hW) hr hE hR hT) (hMN hW)) fun η hη ↦ by
-      have h' := exists_covers_or_bounds_traced (N := (M.extend _ hK).carrier) (η := η) Q h1.symm
-        hccc hI hIc hr hEI hT hTd (h1.symm ▸ htrace) (h1.symm ▸ h) (h1.symm ▸ hη)
-      rw [h1] at h'
-      obtain ⟨q, hq, hqη, h'⟩ := h'
-      exact ⟨q, ZFSet.mem_sep.mpr ⟨hq, h'⟩, hq, hqη⟩
-  obtain ⟨hqW, hq | ⟨γ, hγ, hq⟩⟩ := ZFSet.mem_sep.mp hqD
-  swap
-  · obtain ⟨ξ, hξ, hγξ⟩ := hu γ hγ
-    obtain ⟨p, hp, hpd, hpT⟩ := (hTY ξ (hYW hξ)).mp hξ
-    obtain ⟨v, hv, hvd, hvp, hvq⟩ := hcommon hp hpd hqG hqd
-    exact (hq _ (mem_fsEvalRel.mp hvq).1 hvq ξ (hYW hξ) (hTd _ _ _ hvp hpT) hγξ).elim
-  obtain ⟨e, he, hq⟩ := hq
-  refine ⟨e, he, fun i hie ↦ ?_⟩
-  have hiN := trans (trans hE he) hie
-  let D := ZFSet.sep (fun θ ↦ (∃ ξ ∈ aleph1In M.carrier, ZFSet.pair θ ξ ∈ T ∧ ZFSet.pair ξ i ∈ r) ∨
-    ¬ ∃ ρ ∈ aleph1In M.carrier, ZFSet.pair ρ θ ∈ R ∧ ZFSet.pair ρ (apply q β) ∈ R)
-      (aleph1In M.carrier)
-  have hD : D ∈ (M.extend _ hK).carrier := sep_mem_of_definable
-    (((PureDelta0.bex 1 ((PureDelta0.pair_mem 1 0 3).and (PureDelta0.pair_mem 0 4 5))).or
-      (PureDelta0.bex 1 ((PureDelta0.pair_mem 0 1 6).and
-        (PureDelta0.pair_mem 0 7 6))).not).toDefinable1
-      (M := (M.extend _ hK).carrier) [aleph1In M.carrier, T, i, r, R, apply q β] (by
-        simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-        exact ⟨hMN hW, hT, hiN, hr, hR, hMN (trans hW hqW)⟩) |>.of_iff
-          fun _ _ ↦ Iff.rfl) (hMN hW)
-  obtain ⟨p, hpG, hpd, hpD⟩ := exists_top_mem hβ hG hK hD fun ζ hζ ↦ by
-    by_cases hcomp : ∃ ρ ∈ aleph1In M.carrier, ZFSet.pair ρ ζ ∈ R ∧ ZFSet.pair ρ (apply q β) ∈ R
-    · obtain ⟨ρ, hρ, hρζ, hρq⟩ := hcomp
-      obtain ⟨σ, hσ, hσρ, h2⟩ := hq i hie ρ hρ hρq
-      exact ⟨σ, ZFSet.mem_sep.mpr ⟨hσ, .inl h2⟩, hσ, Q.le_trans hσρ hρζ⟩
-    · exact ⟨ζ, ZFSet.mem_sep.mpr ⟨hζ, .inr hcomp⟩, hζ, Q.le_refl ζ hζ⟩
-  rcases (ZFSet.mem_sep.mp hpD).2 with ⟨ξ, hξ, h2, h3⟩ | h2
-  · exact ⟨ξ, (hTY ξ hξ).mpr ⟨p, hpG, hpd, h2⟩, h3⟩
-  · obtain ⟨v, hv, hvd, hvp, hvq⟩ := hcommon hpG hpd hqG hqd
-    exact (h2 ⟨_, (mem_fsEvalRel.mp hvq).1, hvp, hvq⟩).elim
-
-end Book
 
 end TopologyByExample.Forcing

@@ -20,7 +20,7 @@ LEAN = proved in the library; PROVED HERE = proof below, one author; SKETCH = no
 | power, no tree | `realised_random_martin_power` | kappa > aleph2 random reals over MA(aleph1); here c > aleph2 |
 
 So b > aleph1 comes from the ground model (a form of MA in three rows, a finite-support iteration of sigma-centred posets, `exists_ctm_model7b_predicts`, in the power row with a tree), so *with* Cohen reals; the last step, random forcing, is bounding (b and the smz sets stay) and lowers s and cov(M) to aleph1. There is no countable-support iterand.
-*LB fails.* cov(N) = c in all four (LEAN, `Forcing/FiniteSupportAlpha/RandomRows.lean`, statements read). LB gives aleph1 slaloms S_xi of width w below a bound b with every function below b captured everywhere by some S_xi. For the product of the uniform measures on [0, b(n)] the functions captured by one S_xi form a null set, since w(n)/b(n) <= 1/2 for large n. So aleph1 null sets cover, and cov(N) = aleph1 < c.
+*LB fails.* cov(N) = c in all four (LEAN, `Forcing/OstaszewskiFull/RandomRows.lean`, statements read). LB gives aleph1 slaloms S_xi of width w below a bound b with every function below b captured everywhere by some S_xi. For the product of the uniform measures on [0, b(n)] the functions captured by one S_xi form a null set, since w(n)/b(n) <= 1/2 for large n. So aleph1 null sets cover, and cov(N) = aleph1 < c.
 *Consequence.* Tr is not reached by LB in these models; it is the question on the random model left in `axioms-4.md` 4.
 
 ## 2. A ZFC consequence of LB and b > aleph1 (LEAN)
@@ -31,8 +31,8 @@ With BL in place of LB this holds for every sequence m_n, with one width w.
 *Meaning for (b).* An iteration giving LB in cell 6 must make X thin along each new fast real d in this strong sense. Catching each x infinitely often is not enough as a design aim. This fits the obstruction in `notes/forcing/open-cell-obstructions.md`: after a Laver or Mathias step only countably many ground reals are caught by lists along d, so d and the lists must be added together.
 
 ## 3. (c) Al
-* Plain and power with a tree, plain without a tree: C2 and NE hold (`realised_random_bounding_nullCovering`, `..._bounding_power_nullCovering`, `realised_random_martin_nullCovering`, LEAN), so `C2, NE => ~Al` applies.
-* Power without a tree: c > aleph2, so neither C2 nor BE is available. `realised_random_martin_power_nullCovering` gives NE and non(N) = aleph1, and `NE, NU => ~Al` (`NE_and_NU_imp_not_Al`, LEAN) applies.
+* Plain and power with a tree, plain without a tree: C2 and NE hold (`realised_random_bounding_splittingDiamond`, `..._bounding_power_splittingDiamond`, `realised_random_martin_splittingDiamond`, LEAN), so `C2, NE => ~Al` applies.
+* Power without a tree: c > aleph2, so neither C2 nor BE is available. `realised_random_martin_power_splittingDiamond` gives NE and non(N) = aleph1, and `NE, NU => ~Al` (`NE_and_NU_imp_not_Al`, LEAN) applies.
 * So Al has the value *false* in all four rows. It agrees with the paper values in `values-menger-alpha.yaml`.
 * No rule gives Al true: `SH, Hu => Al` needs SH, which fails in the four models. When c = aleph2, a model of cell 6 with Al needs cov(N) = aleph1, so not these models (`menger-alpha-5.md`, side 2).
 

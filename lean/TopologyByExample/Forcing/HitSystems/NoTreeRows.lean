@@ -69,7 +69,7 @@ theorem exists_qSet_splitting_noTree_compactDenseSystem :
     (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hbd), hc,
     (existsHitSystemIn_iteration (w := ⊤) le_top hM.diamond hAll.proper
       (fun _ hγ _ hK ↦ F.withSplitting_stage hb (supplies_fullDescribed_keepsHit hF hb)
-        (CreatureTower.supplies_mix _ (supplies_miller_keepsFull.mono fun _ _ h ↦ h.keepsHit)
+        (CreatureTower.supplies_mix _ (supplies_miller_keepsFull.mono fun _ _ ↦ keepsHit_top.mpr)
           supplies_smallTree_keepsHit) hγ hK)
       hG).existsCompactDenseSystemIn le_top⟩
   constructor <;> simp [withQSet, withTree, *]
@@ -142,7 +142,7 @@ theorem exists_qSet_coding_noTree_compactDenseSystem :
       refine (congrArg (KeepsHit ⊤ _) he).mpr fun T hT hd hf H hH ↦ isHitIn_top.mpr ?_
       exact RandomGuess.codePoset_isFullIn D.ground hN hY hc hT hd (isHitIn_top.mp hf) hH
     · exact mix_of_notMem _ (CreatureTower.supplies_mix _
-        (supplies_miller_keepsFull.mono fun _ _ h ↦ h.keepsHit) supplies_smallTree_keepsHit)
+        (supplies_miller_keepsFull.mono fun _ _ ↦ keepsHit_top.mpr) supplies_smallTree_keepsHit)
         hγ hs hK
   have hd := hAll.not_dominating hCH hG (hm _ supplies_miller_addsUnbounded)
   obtain ⟨hQ, hcov, hn, hbd, hs, hc, hp⟩ := RandomGuess.CodingGround.last_model hb hT (hM.gch rfl)

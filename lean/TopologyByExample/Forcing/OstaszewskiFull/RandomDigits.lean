@@ -137,8 +137,6 @@ theorem exists_supports (hκ : κ ∈ M.carrier) (hωκ : ZFSet.omega ⊆ κ) {G
     (hG : IsGeneric (randomPoset M.carrier κ hκ hωκ) G) {O S : ZFSet.{u}} (hO : O ∈ M.carrier)
     (hS : S ∈ (M.extend _ hG).carrier) (hSO : S ⊆ O) :
     ∃ R ∈ M.carrier, (∀ z ∈ O, IsCountableIn M.carrier (ZFSet.sep (fun x ↦ ZFSet.pair z x ∈ R) κ)) ∧
-      (∀ μ ∈ M.carrier, μ.IsOrdinal → ZFSet.omega ⊆ μ → HasInjectionIn M.carrier O μ →
-        HasInjectionIn M.carrier (ZFSet.sep (fun x ↦ ∃ z ∈ O, ZFSet.pair z x ∈ R) κ) μ) ∧
       ∀ I ∈ M.carrier, I ⊆ O → ∀ W, ∀ (hW : W ∈ M.carrier) (hωW : ZFSet.omega ⊆ W) (hWκ : W ⊆ κ),
         (∀ z ∈ I, ∀ x ∈ κ, ZFSet.pair z x ∈ R → x ∈ W) →
         S ∩ I ∈ (M.extend (randomPoset M.carrier W hW hωW)
@@ -169,7 +167,7 @@ theorem exists_supports (hκ : κ ∈ M.carrier) (hωκ : ZFSet.omega ⊆ κ) {G
     · exact fun h ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨hz, hx⟩, z, hz, x, hx, rfl, _,
         apply_mem_codomain hFf hz, pair_apply_mem (isFunction_of_isFunc hFf)
           ((dom_eq_of_isFunc hFf).symm ▸ hz), h⟩
-  refine ⟨R, hR, fun z hz ↦ ?_, fun μ hμ ho hωμ hOμ ↦ ?_, fun I hI hIO W hW hωW hWκ hIW ↦ ?_⟩
+  refine ⟨R, hR, fun z hz ↦ ?_, fun I hI hIO W hW hωW hWκ hIW ↦ ?_⟩
   · have hzM := trans hO hz
     obtain ⟨e, he, -, -, hes⟩ := exists_antichain_support hκ hωκ (apply_mem_codomain hFf hz)
     refine hasInjectionIn_trans (sep_mem_of_definable (by zfdef) hκ)
@@ -178,12 +176,6 @@ theorem exists_supports (hκ : κ ∈ M.carrier) (hωκ : ZFSet.omega ⊆ κ) {G
     obtain ⟨hxκ, hx⟩ := ZFSet.mem_sep.mp hx
     obtain ⟨p, hp, e', -, T, -, rfl, j, -, hj⟩ := (hRm hz hxκ).mp hx
     exact hes e' T hp (mem_ran.mpr ⟨j, hj⟩)
-  · obtain ⟨hJ, hJ1⟩ := randomPoset_support_card_le (M := M.carrier) hκ hωκ hO hμ ho hωμ hOμ hF
-    have hN : ZFSet.sep (fun x ↦ ∃ z ∈ O, ZFSet.pair z x ∈ R) κ ∈ M.carrier :=
-      sep_mem_of_definable (by zfdef) hκ
-    refine hasInjectionIn_trans hN hJ hμ (hasInjectionIn_of_subset hN fun x hx ↦ ?_) hJ1
-    obtain ⟨hxκ, z, hz, hx⟩ := ZFSet.mem_sep.mp hx
-    exact ZFSet.mem_sep.mpr ⟨hxκ, z, hz, (hRm hz hxκ).mp hx⟩
   · let Q := randomPoset M.carrier W hW hωW
     have hGW := (randomInclusion hκ hωκ hW hωW hWκ).preimage_isGeneric hG
     have hMN : M.carrier ⊆ (M.extend Q hGW).carrier := subset_genericExtension Q hGW.one_mem

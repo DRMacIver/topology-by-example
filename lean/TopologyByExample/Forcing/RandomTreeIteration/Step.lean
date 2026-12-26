@@ -6,14 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SouslinFree.Preserve
-import all TopologyByExample.Forcing.SouslinFree.Preserve
-import TopologyByExample.Forcing.QSetIteration.Limit
-import TopologyByExample.Forcing.QSetIteration.Preserve
-import TopologyByExample.Forcing.Examples.MartinAxiom
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Posets with cluster points keep catching sequences
@@ -33,6 +27,12 @@ that `e` is covered.
 
 A finite support iteration can combine these posets with the countably coloured posets and with
 those that add no subset of `I`.
+
+* `KeepsCatching`: densely many conditions decide that a named subset of `ω₁` is bounded, or that
+  the rows with indices in it cover some member of the family.
+* `Clustered.keepsCatching`: posets with clustered colourings have this property.
+* `Book.catches_extend_kept`: the preservation theorem for iterations of posets with this property.
+* `Book.catches_extend_spined`: the preservation theorem for the iterations described above.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -69,30 +69,27 @@ structure Clustered (N : Set ZFSet.{u}) (W R c : ZFSet.{u}) : Prop where
       ∃ q ∈ W, ZFSet.pair q η ∈ R ∧ ∀ q' ∈ W, ZFSet.pair q' q ∈ R → ∀ k ∈ ZFSet.omega,
         ∃ j ∈ ZFSet.omega, k ⊆ j ∧ ∃ ρ ∈ W, ZFSet.pair ρ q' ∈ R ∧ ZFSet.pair ρ (apply z j) ∈ R
 
+/-- Let `T` be a set of pairs `(ζ, ξ)`, where `ζ` is a condition of the relation `R` on `W` which
+puts `ξ` into a named set. Below each condition there is one which forces that the rows of `r` with
+indices in the named set cover a member of `E`, or that the named set is bounded. -/
+@[expose] def KeepsCatching (N : Set ZFSet.{u}) (W R r E : ZFSet.{u}) : Prop :=
+  ∀ T ∈ N, (∀ ζ ζ' ξ, ZFSet.pair ζ' ζ ∈ R → ZFSet.pair ζ ξ ∈ T → ZFSet.pair ζ' ξ ∈ T) →
+    ∀ η ∈ W, ∃ q ∈ W, ZFSet.pair q η ∈ R ∧
+      ((∃ e ∈ E, ∀ i ∈ e, ∀ q' ∈ W, ZFSet.pair q' q ∈ R → ∃ ρ ∈ W, ZFSet.pair ρ q' ∈ R ∧
+        ∃ ξ ∈ W, ZFSet.pair ρ ξ ∈ T ∧ ZFSet.pair ξ i ∈ r) ∨
+      ∃ γ ∈ W, ∀ ζ ∈ W, ZFSet.pair ζ q ∈ R → ∀ ξ ∈ W, ZFSet.pair ζ ξ ∈ T → γ ∉ ξ)
+
 section Table
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
-/-- The condition `q` forces a member of `E` to be covered by rows with index in the set named by
-the table `T`. -/
-private def Covers (W r E R T q : ZFSet.{u}) : Prop :=
-  ∃ e ∈ E, ∀ i ∈ e, ∀ q' ∈ W, ZFSet.pair q' q ∈ R → ∃ ρ ∈ W, ZFSet.pair ρ q' ∈ R ∧
-    ∃ ξ ∈ W, ZFSet.pair ρ ξ ∈ T ∧ ZFSet.pair ξ i ∈ r
-
-/-- The condition `q` forces the set named by the table `T` to be bounded. -/
-private def Bounds (W R T q : ZFSet.{u}) : Prop :=
-  ∃ γ ∈ W, ∀ ζ ∈ W, ZFSet.pair ζ q ∈ R → ∀ ξ ∈ W, ZFSet.pair ζ ξ ∈ T → γ ∉ ξ
-
-/-- Densely many conditions force that the set is bounded or that a member of `E` is covered. -/
-private theorem exists_covers_or_bounds {I r E R T c : ZFSet.{u}} (hr : r ∈ N)
-    (hR : R ∈ N) (hT : T ∈ N) (hc : c ∈ N)
+/-- A relation with a clustered colouring keeps catching families with spines. -/
+theorem Clustered.keepsCatching {I r E R c : ZFSet.{u}} (hr : r ∈ N) (hR : R ∈ N) (hc : c ∈ N)
     (hrefl : ∀ ζ ∈ aleph1In N, ZFSet.pair ζ ζ ∈ R)
     (htr : ∀ ξ η ζ, ZFSet.pair ξ η ∈ R → ZFSet.pair η ζ ∈ R → ZFSet.pair ξ ζ ∈ R)
-    (hTd : ∀ ζ ζ' i, ZFSet.pair ζ' ζ ∈ R → ZFSet.pair ζ i ∈ T → ZFSet.pair ζ' i ∈ T)
     (hcol : Clustered N (aleph1In N) R c) (hs : Spined N (aleph1In N) I r E)
-    (h : Catches (aleph1In N) r E N) {η : ZFSet.{u}} (hη : η ∈ aleph1In N) :
-    ∃ q ∈ aleph1In N, ZFSet.pair q η ∈ R ∧
-      (Covers (aleph1In N) r E R T q ∨ Bounds (aleph1In N) R T q) := by
+    (h : Catches (aleph1In N) r E N) : KeepsCatching N (aleph1In N) R r E := by
+  intro T hT hTd η hη
   have hW := aleph1In_mem (M := N)
   have hηN := trans hW hη
   let A := ZFSet.sep (fun ξ ↦ ∃ z ∈ aleph1In N, ZFSet.pair z η ∈ R ∧ ZFSet.pair z ξ ∈ T)
@@ -148,9 +145,11 @@ private theorem exists_covers_or_bounds {I r E R T c : ZFSet.{u}} (hr : r ∈ N)
   refine ⟨ρ, hρ, hρq, ξ, hξ, hTd _ _ _ hρz hzξ, hkr j hj hkj ξ hξ ?_⟩
   rwa [(isFunction_of_isFunc hσf).2 _ _ _ (hσp hj) hi']
 
-private theorem definable_covers_or_bounds {W r E R T : ZFSet.{u}} (hW : W ∈ N) (hr : r ∈ N)
+private theorem definable_decides {W r E R T : ZFSet.{u}} (hW : W ∈ N) (hr : r ∈ N)
     (hE : E ∈ N) (hR : R ∈ N) (hT : T ∈ N) :
-    Definable1 N (fun q ↦ Covers W r E R T q ∨ Bounds W R T q) :=
+    Definable1 N (fun q ↦ (∃ e ∈ E, ∀ i ∈ e, ∀ q' ∈ W, ZFSet.pair q' q ∈ R →
+      ∃ ρ ∈ W, ZFSet.pair ρ q' ∈ R ∧ ∃ ξ ∈ W, ZFSet.pair ρ ξ ∈ T ∧ ZFSet.pair ξ i ∈ r) ∨
+        ∃ γ ∈ W, ∀ ζ ∈ W, ZFSet.pair ζ q ∈ R → ∀ ξ ∈ W, ZFSet.pair ζ ξ ∈ T → γ ∉ ξ) :=
   (((PureDelta0.bex 3 (PureDelta0.ball 0 (PureDelta0.ball 3 ((PureDelta0.pair_mem 0 3 7).imp
     (PureDelta0.bex 4 ((PureDelta0.pair_mem 0 1 8).and (PureDelta0.bex 5
       ((PureDelta0.pair_mem 1 0 10).and (PureDelta0.pair_mem 0 3 7))))))))).or
@@ -164,15 +163,13 @@ namespace Book
 
 variable {M : CTM.{u}} {B : Book M} {β : ZFSet.{u}} {G : Set ZFSet.{u}}
 
-/-- A stage with a clustered relation keeps catching families with spines. -/
-theorem catches_succ_clustered (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good β)
+/-- If the relation of a stage keeps the rows of `r` catching the family `E`, then they catch it in
+the extension by this stage. -/
+theorem catches_succ_keeps (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good β)
     (hG : IsGeneric (B.poset (B.index_succ hβ)) G)
-    (hK : IsGeneric (B.poset (B.index_lt hβ)) (B.res G β)) {c I r E : ZFSet.{u}}
-    (hc : c ∈ (M.extend _ hK).carrier)
-    (hcol : Clustered (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hβ (B.res G β)) c)
+    (hK : IsGeneric (B.poset (B.index_lt hβ)) (B.res G β)) {r E : ZFSet.{u}}
     (hr : r ∈ (M.extend _ hK).carrier) (hE : E ∈ (M.extend _ hK).carrier)
-    (hs : Spined (M.extend _ hK).carrier (aleph1In M.carrier) I r E)
-    (h : Catches (aleph1In M.carrier) r E (M.extend _ hK).carrier) :
+    (h : KeepsCatching (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hβ (B.res G β)) r E) :
     Catches (aleph1In M.carrier) r E (M.extend _ hG).carrier := by
   intro Y hY hYW hu
   have hi := B.index_succ hβ
@@ -180,8 +177,6 @@ theorem catches_succ_clustered (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good
   have hsub : β ⊆ insert β β := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
   have hW := aleph1In_mem (M := M.carrier)
   have hMN : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-  have h1 : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=
-    ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ hil) hK
   let R := B.rel hβ (B.res G β)
   have hR : R ∈ (M.extend _ hK).carrier :=
     fsEvalRel_mem_ext hMN (name_mem hβ) (genericSet_mem_genericExtension _ hK.toIsFilter)
@@ -197,11 +192,8 @@ theorem catches_succ_clustered (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good
     exact ⟨v, hv, hvd, rel_of_le hβ hgood hK ((B.poset hi).le_trans hvu hup) hpd hvK,
       rel_of_le hβ hgood hK ((B.poset hi).le_trans hvu huq) hqd hvK⟩
   obtain ⟨q, hqG, hqd, hqD⟩ := exists_top_mem hβ hG hK (sep_mem_of_definable
-    (definable_covers_or_bounds (hMN hW) hr hE hR hT) (hMN hW)) fun η hη ↦ by
-      have h' := exists_covers_or_bounds (N := (M.extend _ hK).carrier) (η := η) hr hR hT hc
-        (h1.symm ▸ hrefl) htr hTd (h1.symm ▸ hcol) (h1.symm ▸ hs) (h1.symm ▸ h) (h1.symm ▸ hη)
-      rw [h1] at h'
-      obtain ⟨q, hq, hqη, h'⟩ := h'
+    (definable_decides (hMN hW) hr hE hR hT) (hMN hW)) fun η hη ↦ by
+      obtain ⟨q, hq, hqη, h'⟩ := h T hT hTd η hη
       exact ⟨q, ZFSet.mem_sep.mpr ⟨hq, h'⟩, hq, hqη⟩
   obtain ⟨hqW, hq | ⟨γ, hγ, hq⟩⟩ := ZFSet.mem_sep.mp hqD
   swap
@@ -234,6 +226,50 @@ theorem catches_succ_clustered (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good
   · obtain ⟨v, hv, hvd, hvp, hvq⟩ := hcommon hpG hpd hqG hqd
     exact (h2 ⟨_, (mem_fsEvalRel.mp hvq).1, hvp, hvq⟩).elim
 
+/-- The relation used at every stage keeps catching families of subsets of `I` with spines, or
+settles relations with values in `I`. -/
+@[expose] def Kept (B : Book M) (I : ZFSet.{u}) : Prop :=
+  ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, B.Good β → ∀ K,
+    ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
+      (∀ r ∈ (M.extend _ hK).carrier, ∀ E, (∀ e ∈ E, e ⊆ I) →
+        Spined (M.extend _ hK).carrier (aleph1In M.carrier) I r E →
+        Catches (aleph1In M.carrier) r E (M.extend _ hK).carrier →
+          KeepsCatching (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hβ K) r E) ∨
+      Settles (M.extend _ hK).carrier (aleph1In M.carrier) I (B.rel hβ K)
+
+/-- If the rows of `r` catch a family `E` with spines in the extension by the stage `β₀`, then they
+do so at all later stages. -/
+theorem catches_extend_kept {I r E β₀ : ZFSet.{u}} (hI : I ∈ M.carrier)
+    (hIc : IsCountableIn M.carrier I) (hB : B.Kept I) (hE : ∀ e ∈ E, e ⊆ I)
+    (hβ₀ : B.Index β₀) {K₀ : Set ZFSet.{u}} (hK₀ : IsGeneric (B.poset hβ₀) K₀)
+    (hr : r ∈ (M.extend _ hK₀).carrier) (hEm : E ∈ (M.extend _ hK₀).carrier)
+    (hs₀ : Spined (M.extend _ hK₀).carrier (aleph1In M.carrier) I r E)
+    (h : Catches (aleph1In M.carrier) r E (M.extend _ hK₀).carrier) (α : ZFSet.{u}) :
+    β₀ ⊆ α → ∀ hα : B.Index α, ∀ G, ∀ hG : IsGeneric (B.poset hα) G, B.res G β₀ = K₀ →
+      Catches (aleph1In M.carrier) r E (M.extend _ hG).carrier :=
+  catches_extend_of_succ hI hIc hE hβ₀ hK₀ hr (fun β hβ hgood _ hG hK hle h ↦
+    (hB β hβ hgood _ hK).imp (fun h' ↦ catches_succ_keeps hβ hgood hG hK (hle hr) (hle hEm)
+      (h' r (hle hr) E hE (hs₀.mono hle) h)) id) h α
+
+/-- A stage with a clustered relation keeps catching families with spines. -/
+theorem keepsCatching_of_clustered (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good β)
+    (hG : IsGeneric (B.poset (B.index_lt hβ)) G) {c I r E : ZFSet.{u}}
+    (hc : c ∈ (M.extend _ hG).carrier)
+    (hcol : Clustered (M.extend _ hG).carrier (aleph1In M.carrier) (B.rel hβ G) c)
+    (hr : r ∈ (M.extend _ hG).carrier)
+    (hs : Spined (M.extend _ hG).carrier (aleph1In M.carrier) I r E)
+    (h : Catches (aleph1In M.carrier) r E (M.extend _ hG).carrier) :
+    KeepsCatching (M.extend _ hG).carrier (aleph1In M.carrier) (B.rel hβ G) r E := by
+  have hil := B.index_lt hβ
+  have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
+    ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ hil) hG
+  have hMG : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
+  have hR : B.rel hβ G ∈ (M.extend _ hG).carrier :=
+    fsEvalRel_mem_ext hMG (name_mem hβ) (genericSet_mem_genericExtension _ hG.toIsFilter)
+  obtain ⟨hrefl, -, htr⟩ := (fsIter_isPreorder_iff M B.mem B.func hil (name_mem hβ)).mp hgood.1 _ hG
+  rw [← h1] at hcol hs h hrefl ⊢
+  exact hcol.keepsCatching hr hR hc hrefl htr hs h
+
 /-- The relation used at every stage has a clustered colouring, or a colouring for which conditions
 of one colour are compatible with the same conditions below them, or settles relations with values
 in `I`. -/
@@ -255,88 +291,12 @@ theorem catches_extend_spined {I r E β₀ : ZFSet.{u}} (hI : I ∈ M.carrier)
     (h : Catches (aleph1In M.carrier) r E (M.extend _ hK₀).carrier) (α : ZFSet.{u}) :
     β₀ ⊆ α → ∀ hα : B.Index α, ∀ G, ∀ hG : IsGeneric (B.poset hα) G, B.res G β₀ = K₀ →
       Catches (aleph1In M.carrier) r E (M.extend _ hG).carrier := by
-  induction α using ZFSet.inductionOn with | _ α ih
-  intro hs hα G hG hGK
-  have hαo := B.index_ordinal hα
-  have h0o := B.index_ordinal hβ₀
-  by_cases he : β₀ = α
-  · subst he
-    obtain rfl : G = K₀ := (res_self hα hG).symm.trans hGK
-    exact h
-  have h0α : β₀ ∈ α := by
-    rcases h0o.mem_trichotomous hαo with h | h | h
-    exacts [h, (he h).elim, (ZFSet.mem_irrefl _ (hs h)).elim]
-  have hW := aleph1In_mem (M := M.carrier)
-  -- The model of an intermediate stage contains the one of the stage `β₀`.
-  have hle (β : ZFSet.{u}) (hβ : β ∈ α) (h0 : β₀ ⊆ β)
-      (hK : IsGeneric (B.poset (B.index_of_mem hα hβ)) (B.res G β)) :
-      B.res (B.res G β) β₀ = K₀ ∧ (M.extend _ hK₀).carrier ⊆ (M.extend _ hK).carrier := by
-    have hβi := B.index_of_mem hα hβ
-    have hrr : B.res (B.res G β) β₀ = K₀ := hGK ▸ Set.ext fun _ ↦
-      ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, domain_mono hβi hβ₀ h0 h.2⟩, h.2⟩⟩
-    exact ⟨hrr, fsIter_extend_subset B.mem B.func hβi hβ₀ h0 hK₀ hK hrr⟩
-  have ih' (β : ZFSet.{u}) (hβ : β ∈ α) (h0 : β₀ ⊆ β)
-      (hK : IsGeneric (B.poset (B.index_of_mem hα hβ)) (B.res G β)) :
-      Catches (aleph1In M.carrier) r E (M.extend _ hK).carrier :=
-    ih β hβ h0 (B.index_of_mem hα hβ) _ hK (hle β hβ h0 hK).1
-  -- No new subsets of `I` since an earlier stage.
-  have hnn (β : ZFSet.{u}) (hβ : β ∈ α) (h0 : β₀ ⊆ β)
-      (hK : IsGeneric (B.poset (B.index_of_mem hα hβ)) (B.res G β))
-      (hn : ∀ C ∈ (M.extend _ hG).carrier, C ⊆ I → C ∈ (M.extend _ hK).carrier) :
-      Catches (aleph1In M.carrier) r E (M.extend _ hG).carrier := by
-    have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-    exact (ih' β hβ h0 hK).of_no_new (fsIter_extend_subset B.mem B.func hα (B.index_of_mem hα hβ)
-      (B.subset_of_mem hα hβ) hK hG rfl) (hMK hW) (hMK hI) ((hle β hβ h0 hK).2 hr) hE hn
-  rcases B.index_cases hα with rfl | ⟨β, hβ, rfl⟩ | ⟨h0, hlim⟩
-  · exact (ZFSet.notMem_empty _ h0α).elim
-  · have h0β : β₀ ⊆ β := by
-      rcases ZFSet.mem_insert_iff.mp h0α with rfl | h
-      exacts [fun _ h ↦ h, (B.index_ordinal (B.index_lt hβ)).isTransitive _ h]
-    have hK := res_generic hα (B.index_lt hβ) (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hG
-    have hm := ZFSet.mem_insert β β
-    by_cases hgood : B.Good β
-    · have h0K := (hle β hm h0β hK).2
-      rcases hB β hβ hgood _ hK with ⟨c, hc, hcol⟩ | ⟨c, hc, hcol⟩ | hS
-      · exact catches_succ_clustered hβ hgood hG hK hc hcol (h0K hr) (h0K hEm) (hs₀.mono h0K)
-          (ih' β hm h0β hK)
-      · exact catches_succ hβ hgood hG hK hc hcol (ih' β hm h0β hK)
-      · exact hnn β hm h0β hK fun C hC hCI ↦ no_new_settles hβ hgood hG hK hI hS hC hCI
-    · exact hnn β hm h0β hK fun C hC hCI ↦ no_new_bad hβ hgood hG hK hI hC hCI
-  · by_cases hno : ∀ K ∈ M.carrier, IsCountableIn M.carrier K → K ⊆ α → ∃ γ ∈ α, K ⊆ γ
-    · intro Y hY hYW hu
-      let U := ZFSet.sep (fun i ↦ ∃ ξ ∈ Y, ZFSet.pair ξ i ∈ r) I
-      have hrG : r ∈ (M.extend _ hG).carrier :=
-        fsIter_extend_subset B.mem B.func hα hβ₀ hs hK₀ hG hGK hr
-      have hMG : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-      have hU : U ∈ (M.extend _ hG).carrier := sep_mem_of_definable
-        (((PureDelta0.bex 1 (PureDelta0.pair_mem 0 1 3)).toDefinable1
-          (M := (M.extend _ hG).carrier) [Y, r] (by simp [hY, hrG])).of_iff
-            fun _ _ ↦ Iff.rfl) (hMG hI)
-      obtain ⟨β, hβ, hK, hUK⟩ := no_new_limit hα h0 hlim omega_mem (fun _ h ↦ h) hno hG hI hIc hU
-        ZFSet.sep_subset
-      obtain ⟨γ, hγ, hβγ, h0γ⟩ : ∃ γ ∈ α, β ⊆ γ ∧ β₀ ⊆ γ := by
-        rcases ZFSet.IsOrdinal.mem_trichotomous (hαo.mem hβ) h0o with h | rfl | h
-        exacts [⟨β₀, h0α, h0o.isTransitive _ h, fun _ h ↦ h⟩,
-          ⟨β, hβ, fun _ h ↦ h, fun _ h ↦ h⟩, ⟨β, hβ, fun _ h ↦ h, (hαo.mem hβ).isTransitive _ h⟩]
-      have hKγ := res_generic hα (B.index_of_mem hα hγ) (B.subset_of_mem hα hγ) hG
-      have hMK : M.carrier ⊆ (M.extend _ hKγ).carrier := subset_genericExtension _ hKγ.one_mem
-      have hrK := (hle γ hγ h0γ hKγ).2 hr
-      have hUγ := extend_res_mono hα (B.index_of_mem hα hγ) (B.index_of_mem hα hβ)
-        (B.subset_of_mem hα hγ) hβγ hG hKγ hK hUK
-      let Y' := ZFSet.sep (fun ξ ↦ ∀ i ∈ I, ZFSet.pair ξ i ∈ r → i ∈ U) (aleph1In M.carrier)
-      have hY' : Y' ∈ (M.extend _ hKγ).carrier := sep_mem_of_definable
-        (((PureDelta0.ball 1 ((PureDelta0.pair_mem 1 0 3).imp (PureDelta0.mem 0 4))).toDefinable1
-          (M := (M.extend _ hKγ).carrier) [I, r, U] (by simp [hMK hI, hrK, hUγ])).of_iff
-            fun _ _ ↦ Iff.rfl) (hMK hW)
-      obtain ⟨e, he, hcov⟩ := ih' γ hγ h0γ hKγ Y' hY' ZFSet.sep_subset fun β hβ ↦ by
-        obtain ⟨ξ, hξ, hβξ⟩ := hu β hβ
-        exact ⟨ξ, ZFSet.mem_sep.mpr ⟨hYW hξ, fun i hi hr ↦ ZFSet.mem_sep.mpr ⟨hi, ξ, hξ, hr⟩⟩, hβξ⟩
-      refine ⟨e, he, fun i hi ↦ ?_⟩
-      obtain ⟨ξ, hξ, hri⟩ := hcov i hi
-      exact (ZFSet.mem_sep.mp ((ZFSet.mem_sep.mp hξ).2 i (hE e he hi) hri)).2
-    · push Not at hno
-      obtain ⟨K, hK, hKc, hKα, hcof⟩ := hno
-      exact catches_limit hα h0 hlim h0α hK hKc hKα hcof hG fun β hβ h0 hK ↦ ih' β hβ h0 hK
+  refine catches_extend_of_succ hI hIc hE hβ₀ hK₀ hr (fun β hβ hgood _ hG hK hle h ↦ ?_) h α
+  rcases hB β hβ hgood _ hK with ⟨c, hc, hcol⟩ | ⟨c, hc, hcol⟩ | hS
+  · exact .inl (catches_succ_keeps hβ hgood hG hK (hle hr) (hle hEm)
+      (keepsCatching_of_clustered hβ hgood hK hc hcol (hle hr) (hs₀.mono hle) h))
+  · exact .inl (catches_succ hβ hgood hG hK hc hcol h)
+  · exact .inr hS
 
 end Book
 

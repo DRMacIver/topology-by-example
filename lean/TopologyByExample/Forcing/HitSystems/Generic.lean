@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.GradedFull.SmallCode
 public import TopologyByExample.Forcing.HitSystems.Steps
 import TopologyByExample.Forcing.HitSystems.Tree
-import TopologyByExample.Forcing.OstaszewskiFull.Tree
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TreePoset.Generic
 import TopologyByExample.Forcing.Examples.SuslinNSVModel

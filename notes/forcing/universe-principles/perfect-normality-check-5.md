@@ -152,14 +152,14 @@ Names are of declarations or modules in the library now; "new" is what has to be
 1. New: 1.1 for `IsDenseSystemIn` (`Forcing/SubOstaszewski/Internal`), from `IsBad`, `IsBad.false` (`Preserve`).
 2. New: 1.2, for families of finite sets of nodes and closed chains. A uniform ultrafilter can be replaced by a finite counting argument on n+1 levels, or used externally.
 3. New: 1.3, with the pattern of `exists_isBad` and `IsDenseSystemIn.extend_of_propertyK`; the ccc from the same lemma.
-4. 1.4: in `Iteration` generalise `isDenseIn_iteration` and `IsDenseSystemIn.fsIter` from `HasPropertyKIn` to "keeps the system in every stage" (`exists_generic_uncountable` stays).
+4. 1.4: in `Iteration` generalise `IsDenseSystemIn.fsIter` from `HasPropertyKIn` to "keeps the system in every stage" (done: `isDenseIn_of_keeps`) (`exists_generic_uncountable` stays).
 5. The iteration of `exists_ctm_denseSystem_martinAxiomSigmaCentred` (`Models`) with P_T at the Souslin tasks; final step by `ExistsDenseSystem.existsSubOstaszewskiSpace` (`Bridge`) and `not_perfectlyNormalSpace_onePoint`, `perfectlyNormalSpace` (`Theorems/SubOstaszewski/Space`). As a sentence: `ExistsDenseSystemIn.exists_sentence`.
 
 **B. 1 Q and 5 Q.**
 1. New: a predicate "countably compact" for a dense system in M, and its bridge to `ExistsCountablyCompactSubOstaszewskiSpace`; construction from diamond as `existsDenseSystemIn_of_diamondIn`.
 2. New: 2.1(a) from `CountableTraces` / `Slim` (`HechlerSouslin/Traces`, `HechlerQSet/Slim`); P_T has countable traces as in `hasCountableTraces_souslinTree`.
 3. New: 2.1(b), ranks over L_𝓘; (*) for the ideal of `HechlerQSet/Poset.small` and for `TowerQSet/Poset.dual`; in `TowerQSet/Ultrafilter.exists_good` add the convergence tasks.
-4. New: 2.1(c), beside `isDenseIn_iteration`.
+4. New: 2.1(c), beside `isDenseIn_of_keeps`.
 5. Values: `TowerQSet/Step.robust_dual`, `HechlerQSet/Preserve.eventuallySplits_mixed`, with P_T in place of the trees.
 
 **C. Plain rows 1, 5.** New: D_Ṫ below s0; it is Aronszajn over V[b] by coherence (`CoherentTree`); `HechlerSouslin/Stages.stage_souslin`, `stage_prod_hasCCC`, `Antichain.exists_thinOrder_antichain` have the pattern; genericity of X over V'[b].

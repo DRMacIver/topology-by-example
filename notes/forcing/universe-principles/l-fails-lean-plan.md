@@ -33,12 +33,12 @@ points, each point has countable support. So the whole space is not separable, a
 
 ## 2. Preservation at limits
 There is **no general theorem** "a property kept at successors is kept at limits". The one that fits best is
-`SubOstaszewski.isFullIn_limit` (`Forcing/OstaszewskiFull/Limit.lean`, 167 lines): countable supports, proper iterands, an
+`SubOstaszewski.isHitIn_limit` (`Forcing/HitSystems/Limit.lean`, 168 lines): countable supports, proper iterands, an
 object of the ground, a named family, and tasks at points outside the countable model N. It uses exactly the tools which 9, 2.3
 needs:
 - `LabelFusion.Route.exists_route`, `LabelFusion.exists_fusion` (`Forcing/PartitionForcing/LabelFusion.lean`): general, no change;
 - `csIter_reflect_stage`, `NoNewReals.model_extend`, `PartitionTight.quot_dense`: the set E* in V[G_a], general;
-- `ProperIteration.stage_induction`, as used in `isFullIn_iteration` (`Iterate.lean`, 59 lines).
+- `ProperIteration.stage_induction`, as used in `HitSystems/Iterate.lean` (72 lines).
 Only the step "reflection of families at late points" (`reflect_family`) is to be replaced by 9, 2.2.
 Checked and not suitable: `FanGuessing/LateStages` and `ConvergenceModels/SplittingDiamond` (guesses, not named uncountable sets);
 `PartitionForcing/SouslinLimit` (one node decides a dense set; its proof is the same fusion, 310 lines).
@@ -98,7 +98,7 @@ some s<=r puts some o→(b,t). If below every p some q settles some b, (Kept) ho
 o*→(d,t), and by elementarity s<=r in N which puts o*. Otherwise r∈D_t. Let q<=p be such that each D_t, t∈I, is predense below q. *q settles d:*
 let r<=q put o∋(d,t). r has a common extension s with some a∈D_t. s puts o, so a is not of the second kind; so a, hence s, puts some o*→(d,t). QED
 Finitely decisive posets have `MeetsDense`; so do Miller's poset and the poset with promises.
-**5.5 Limits.** The fusion of `isFullIn_limit` with the same D_t. Step from stage k: s∈N∩P, s|k∈G_k, t given. In V[G_k] let W be the set of o which some
+**5.5 Limits.** The fusion of `isHitIn_limit` with the same D_t. Step from stage k: s∈N∩P, s|k∈G_k, t given. In V[G_k] let W be the set of o which some
 r<=s with r|k∈G_k puts. Let b∈N be good for W, t' for (b,d,t). The set of r<=s in P which put some o∋(b,t'), or below which nothing puts an o∋(b,t'), is dense
 and in N; take such an r∈N with r|k∈G_k. In the second case r∈D_t by (mono). In the first W has an o∋(b,t'), so some o*∈W, o*→(b,t'),
 o*→(d,t), o*∈N, and some r'∈N, r'<=s, r'|k∈G_k puts it. QED

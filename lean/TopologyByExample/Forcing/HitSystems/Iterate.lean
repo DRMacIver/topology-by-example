@@ -57,4 +57,16 @@ theorem isHitIn_iteration (hw1 : 1 ≤ w) (hprop : CSIterAllProper M S) (hT : T 
     exact (hS γ hγ _ hK (ih _ hK) H hH).congr he
   · exact isHitIn_limit hw1 hprop hT h hne hl ih hG
 
+/-- The theorem on iterations for full systems. -/
+theorem isFullIn_iteration (hprop : CSIterAllProper M S) (hT : T ∈ M.carrier)
+    (h : IsDenseSystemIn M.carrier T)
+    (hf : IsFullIn M.carrier T)
+    (hS : ∀ γ (hγ : γ ∈ κ) K (hK : IsGeneric (P S (ZFSet.mem_insert_of_mem κ hγ)) K),
+      IsFullIn (M.extend _ hK).carrier T → ∀ H (hH : IsGeneric ((csIterStageQ M S hγ).eval hK) H),
+        IsFullIn ((M.extend _ hK).extend _ hH).carrier T) :
+    ∀ β (hβ : β ∈ insert κ κ) G (hG : IsGeneric (P S hβ) G),
+      IsFullIn (M.extend _ hG).carrier T := by
+  simp only [← isHitIn_top] at hf hS ⊢
+  exact isHitIn_iteration le_top hprop hT h hf hS
+
 end TopologyByExample.Forcing.SubOstaszewski

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HitSystems.Late
+public import TopologyByExample.Forcing.OstaszewskiFull.Late
 public import TopologyByExample.Forcing.Proper.Laver
 import TopologyByExample.Forcing.Laver.AgreementNodeChoice
 import TopologyByExample.Forcing.LaverHitting.Elementary

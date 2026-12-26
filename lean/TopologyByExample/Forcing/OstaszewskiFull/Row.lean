@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.OstaszewskiFull.Split
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import TopologyByExample.Theorems.SubOstaszewski.Stage
-import all TopologyByExample.Forcing.SubOstaszewski.Construct
 import all TopologyByExample.Forcing.SubOstaszewski.Internal
 
 /-!
@@ -37,6 +36,25 @@ open TransitiveModel NeighbourhoodSystem
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {o d : Ordinal.{u}} {r L C : ZFSet.{u}}
 
+/-- The point `x` belongs to the set of the system with number `j` in the enumeration `e`. -/
+private def Term (e r d w j x : ZFSet.{u}) : Prop :=
+  ∃ a ∈ d, ∃ k ∈ w, ∃ q ∈ ran e, q = ZFSet.pair a k ∧ ZFSet.pair j q ∈ e ∧ Nb r a k x
+
+/-- The point `x` belongs to the set with number `j` and to no earlier set. -/
+private def Piece (e r d w j x : ZFSet.{u}) : Prop :=
+  Term e r d w j x ∧ ∀ i ∈ j, ¬ Term e r d w i x
+
+private theorem delta0_term (e r d w j x : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+    Term (ρ e) (ρ r) (ρ d) (ρ w) (ρ j) (ρ x)) :=
+  PureDelta0.bex d (PureDelta0.bex (w + 1) (PureDelta0.bex_ran (e + 2)
+    ((PureDelta0.isPair 2 1 0).and ((PureDelta0.pair_mem (j + 3) 0 (e + 3)).and
+      (delta0_nb (r + 3) 2 1 (x + 3))))))
+
+private theorem delta0_piece (e r d w j x : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+    Piece (ρ e) (ρ r) (ρ d) (ρ w) (ρ j) (ρ x)) :=
+  (delta0_term e r d w j x).and (PureDelta0.ball j
+    (delta0_term (e + 1) (r + 1) (d + 1) (w + 1) 0 (x + 1)).not)
+
 /-- The finite set `F` is a member of the family with index `b` in the list `L` and a subset
 of `d`. -/
 @[expose] def InList (L b d F : ZFSet.{u}) : Prop := ZFSet.pair b F ∈ L ∧ F ⊆ d
@@ -56,27 +74,6 @@ which are subsets of `d`. -/
 private theorem delta0_inList (L b d F : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     InList (ρ L) (ρ b) (ρ d) (ρ F)) :=
   (PureDelta0.pair_mem b F L).and (PureDelta0.subset F d)
-
-/-- The requirements are definable. -/
-theorem definable3_stageFam {w κ : ZFSet.{u}} (hw : w ∈ M) (hκ : κ ∈ M) (hL : L ∈ M)
-    (hC : C ∈ M) : Definable3 M (StageFam w κ L C) := by
-  refine (definable3_stageIn hw hκ (empty_mem M) hC).and ?_
-  have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∀ b ∈ ρ 4, (b ∈ ρ 0 ∨ b = ρ 0) →
-      (∀ s ∈ ρ 6, Below s (ρ 0) (ρ 3) → ∃ F ∈ ran (ρ 5), InList (ρ 5) b (ρ 0) F ∧
-        ∀ x ∈ F, ¬ Covered (ρ 1) s (ρ 0) (ρ 3) x) →
-      (∀ n ∈ ρ 3, ∃ F ∈ ran (ρ 5), InList (ρ 5) b (ρ 0) F ∧ ∀ x ∈ F, ZFSet.pair n x ∈ ρ 2) ∧
-      ∀ s ∈ ρ 6, Below s (ρ 0) (ρ 3) → ∃ F ∈ ran (ρ 5), InList (ρ 5) b (ρ 0) F ∧
-        ∀ x ∈ F, (∀ n ∈ ρ 3, ZFSet.pair n x ∉ ρ 2) ∧ ¬ Covered (ρ 1) s (ρ 0) (ρ 3) x) :=
-    .ball 4 (((PureDelta0.mem 0 1).or (PureDelta0.eq 0 1)).imp
-      ((PureDelta0.ball 7 ((delta0_below 0 2 5).imp (.bex_ran 7 ((delta0_inList 8 2 3 0).and
-        (.ball 0 (delta0_covered 5 2 4 7 0).not))))).imp
-      ((PureDelta0.ball 4 (.bex_ran 7 ((delta0_inList 8 2 3 0).and
-        (.ball 0 (PureDelta0.pair_mem 2 0 6))))).and
-      (.ball 7 ((delta0_below 0 2 5).imp (.bex_ran 7 ((delta0_inList 8 2 3 0).and
-        (.ball 0 ((PureDelta0.ball 7 (PureDelta0.pair_mem 0 1 7).not).and
-          (delta0_covered 5 2 4 7 0).not)))))))))
-  exact (h.toDefinable3 (M := M) [w, κ, L, C] (by simp [hw, hκ, hL, hC])).of_iff
-    fun _ _ ↦ Iff.rfl
 
 /-- The pieces given by an enumeration of the sets below `d`. -/
 private theorem exists_pieces (ho : o.toZFSet = aleph1In M) (hd : d < o) (hd0 : d ≠ 0)

@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.MixedIteration.Base
 import TopologyByExample.Forcing.MixedIteration.Souslin
 import TopologyByExample.Forcing.RandomExtension.Borel
-import TopologyByExample.Forcing.SubOstaszewski.Construct
+import TopologyByExample.Forcing.OstaszewskiFull.Ground
 import TopologyByExample.Forcing.OstaszewskiPreservation.Antichain
 import TopologyByExample.Forcing.OstaszewskiPreservation.Discrete
 import TopologyByExample.Forcing.OstaszewskiPreservation.KeepBook

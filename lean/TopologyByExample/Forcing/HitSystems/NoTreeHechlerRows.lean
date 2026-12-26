@@ -9,11 +9,10 @@ public import TopologyByExample.Forcing.HitSystems.Steps
 public import TopologyByExample.Forcing.HittingRows.QSetModels
 public import TopologyByExample.Forcing.JointProfiles.QSets
 public import TopologyByExample.Forcing.GradedFull.SmallSpec
-import TopologyByExample.Forcing.HitSystems.Hechler
 import TopologyByExample.Forcing.HittingRows.Models
 import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
 import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.HitSystems.Avoid
+import TopologyByExample.Forcing.HitSystems.StemKeeps
 import TopologyByExample.Forcing.HitSystems.SmallTree
 
 /-!

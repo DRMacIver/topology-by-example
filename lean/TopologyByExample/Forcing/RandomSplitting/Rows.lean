@@ -9,7 +9,8 @@ public import TopologyByExample.Forcing.RandomSplitting.Partition
 public import TopologyByExample.Forcing.BorelGuesses.Steps
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
 public import TopologyByExample.Forcing.JointProfiles.NoPartition
-public import TopologyByExample.Forcing.FiniteSupportAlpha.RandomRows
+public import TopologyByExample.Forcing.FiniteSupportAlpha.NullUniformity
+public import TopologyByExample.Forcing.MillerModels.RandomModels
 public import TopologyByExample.Forcing.SplittingCompacta.RandomModels
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.DiamondModels.SouslinStep

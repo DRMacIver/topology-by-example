@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HereditaryRows.FreeCopy
-public import TopologyByExample.Forcing.HereditaryRows.KeptBook
 public import TopologyByExample.Forcing.HereditaryRows.ListedBook
 public import TopologyByExample.Forcing.RandomTreeIteration.Copy
 public import TopologyByExample.Forcing.QSetIteration.Class

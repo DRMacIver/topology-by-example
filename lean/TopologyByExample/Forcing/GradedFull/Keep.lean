@@ -20,7 +20,8 @@ A system of neighbourhoods guesses graded families if there are many countable e
 submodels `N` such that for each set of graded finite sets in `N` which meets all rows, and each
 neighbourhood of a point outside `N`, some member of the set in `N` lies in the neighbourhood and
 has a row almost containing the row at the height of `N`. Such a system is full. Countable support
-iterations of proper posets keep it full, if the iterands have guarded generic conditions.
+iterations of proper posets keep it full, if the iterands have guarded generic conditions for the
+submodels which contain hits for all neighbourhoods of all late points.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -96,13 +97,16 @@ theorem Guesses.isFullIn (h : Guesses V T B) : IsFullIn V T := by
     ZFSet.omega_zero a ha (fun h ↦ ZFSet.mem_asymm hδa (ZFSet.mem_inter.mpr ⟨h, ha⟩)) n hn
   exact ⟨E, mem_ofFamily hE, hn⟩
 
+/-- The hits for the list `L` belong to all neighbourhoods of all late points. -/
+def ListFor (V : Set ZFSet.{u}) [TransitiveModel V] (T B N L : ZFSet.{u}) : Prop :=
+  ∃ β ∈ aleph1In V, ∀ a ∈ aleph1In V, β ∈ a → ∀ n ∈ ZFSet.omega.{u}, ∃ n' ∈ ZFSet.omega.{u},
+    ∀ x i z E, ZFSet.pair n' (Tup x i z E) ∈ hitSet V T B N (Model.height V N) L → Near T a n E
+
 /-- For a good submodel a single sequence of hits serves for all late points. -/
 theorem Good.exists_list (h : Good V T B N) (hm : Model V θ N) (hT : T ∈ V)
     (hTd : IsDenseSystemIn V T) : ∃ L ∈ V,
       Hits (graded V) (rows V) (rel V T) (hitSet V T B N (Model.height V N) L) N ∧
-      ∃ β ∈ aleph1In V, ∀ a ∈ aleph1In V, β ∈ a → ∀ n ∈ ZFSet.omega.{u}, ∃ n' ∈ ZFSet.omega.{u},
-        ∀ x i z E, ZFSet.pair n' (Tup x i z E) ∈ hitSet V T B N (Model.height V N) L →
-          Near T a n E := by
+      ListFor V T B N L := by
   obtain ⟨e, he, x, m, hx, hxe, β, hβ, hcl⟩ := hTd.exists_list hT hm.height_mem
   have hω := omega_mem (M := V)
   have h1 := aleph1In_mem (M := V)
@@ -215,16 +219,18 @@ private noncomputable def nms (V : Set ZFSet.{u}) [TransitiveModel V] (o σ T : 
   | _ => check o (finSets V)
 
 /-- **Iterations keep full systems.** Let `T` be a dense system of the ground model which guesses
-graded families, and let the iterands of a countable support iteration of proper posets have
-guarded generic conditions for all submodels containing a parameter. Then `T` is full in the last
-model. -/
-theorem isFullIn_iteration (hproper : CSIterAllProper M S) (hlim : ∀ γ ∈ κ, insert γ γ ∈ κ)
+graded families. Let the iterands of a countable support iteration of proper posets have guarded
+generic conditions for all submodels which contain `T` and a parameter, and for lists with hits for
+all late points. Then `T` is full in the last model. -/
+theorem isFullIn_iteration_of_guesses (hproper : CSIterAllProper M S)
+    (hlim : ∀ γ ∈ κ, insert γ γ ∈ κ)
     (hT : T ∈ M.carrier) (hB : B ∈ M.carrier) (hTd : IsDenseSystemIn M.carrier T)
     (hg : Guesses M.carrier T B) (hw₀ : w₀ ∈ M.carrier)
     (hstep : ∀ θ N, Model M.carrier θ N → w₀ ∈ N → ∀ L ∈ M.carrier, ∀ γ (hγ : γ ∈ κ), γ ∈ N →
       (stage S hγ).P ∈ N → (stage S hγ).le ∈ N → (stage S hγ).one ∈ N →
       ∀ K (hK : IsGeneric (stage S hγ) K),
-      (∃ q ∈ K, IsNGenericIn M.carrier (stage S hγ) N q) →
+      T ∈ genericSubmodel (stage S hγ) N K →
+      ListFor (M.extend _ hK).carrier T B (genericSubmodel (stage S hγ) N K) L →
       OneStep (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK) θ
         (genericSubmodel (stage S hγ) N K) (graded (M.extend _ hK).carrier)
         (rows (M.extend _ hK).carrier) (rel (M.extend _ hK).carrier T)
@@ -257,12 +263,12 @@ theorem isFullIn_iteration (hproper : CSIterAllProper M S) (hlim : ∀ γ ∈ κ
       rw [hasLimits_congr (h1 _ hG)] at hno
       exact ⟨hYs, hYu, hno⟩)
   have hκ := csIter_mem_M S (ZFSet.mem_insert κ κ)
-  obtain ⟨θ, N, hm, hN, hgood⟩ := hg [σ, w₀, κ, Q.P, Q.le, Q.one, p, powersetIn M.carrier Q.P,
+  obtain ⟨θ, N, hm, hN, hgood⟩ := hg [σ, w₀, T, κ, Q.P, Q.le, Q.one, p, powersetIn M.carrier Q.P,
     graded M.carrier, rows M.carrier, rel M.carrier T] (by
-      simp [hσ, hw₀, hκ, Q.P_mem, Q.le_mem, Q.one_mem, trans Q.P_mem (hG.subset hpG),
+      simp [hσ, hw₀, hT, hκ, Q.P_mem, Q.le_mem, Q.one_mem, trans Q.P_mem (hG.subset hpG),
         powersetIn_mem Q.P_mem, graded_mem, rows_mem, rel_mem hT])
   simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hN
-  obtain ⟨hσN, hwN, hκN, hPN, hLN, hoN, hpN, hpow, hI, hJ, he⟩ := hN
+  obtain ⟨hσN, hwN, hTN, hκN, hPN, hLN, hoN, hpN, hpow, hI, hJ, he⟩ := hN
   replace hpow := hm.elem.2.2.1 hpow
   obtain ⟨L, hL, hhits, β, hβ, hlist⟩ := hgood.exists_list hm hT hTd
   have hctx := ctx_of_model hm hT hB hL hI hJ he
@@ -274,8 +280,13 @@ theorem isFullIn_iteration (hproper : CSIterAllProper M S) (hlim : ∀ γ ∈ κ
         hγN
       have ho : (stage S hγ).one ∈ N :=
         elemSubmodel_empty_mem hm.mem hm.regular hm.omega hm.elem.2.2 ⟨_, hκN⟩
-      have h := hstep θ N hm hwN L hL γ hγ hγN hSγ.carrier hSγ.order ho K hK ⟨q, hqK, hq⟩
       have h1' : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier := h1 hk hK
+      have h := hstep θ N hm hwN L hL γ hγ hγN hSγ.carrier hSγ.order ho K hK
+        ((mem_genericSubmodel_iff _ hK.one_mem).mpr ⟨_, hm.check_mem ho hTN,
+          isName_check (stage S hγ).one_mem_P T, val_check hK.one_mem T⟩) (by
+            unfold ListFor
+            rw [hitSet_extend hm hSγ.carrier hSγ.order ho hSγ.power hq hK hqK h1', h1']
+            exact ⟨β, hβ, hlist⟩)
       rwa [hitSet_extend hm hSγ.carrier hSγ.order ho hSγ.power hq hK hqK h1', graded_congr h1',
         rows_congr h1', rel_congr h1'] at h) hpN (hG.subset hpG)
   obtain ⟨K, hK, hrK⟩ := exists_generic M Q hrg.1
