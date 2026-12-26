@@ -12,10 +12,6 @@ lean:
     statement: In any spectral space where every single compact open subset depends on a finite T₀ direct factor, every connected component inherits the same property.
   - declaration: TopologyByExample.BabelCubeRefinement.connectedComponent_homeomorph_connectedBabelCube_of_single
     statement: In any second-countable spectral space where every single compact open subset depends on a finite T₀ direct factor and every nonempty finite T₀ space is a direct factor, every connected component is homeomorphic to the connected Babel cube and no connected component is open.
-  - declaration: TopologyByExample.OpenProblems.Resolved.BabelMarker.simultaneous
-    statement: In any nonempty spectral space where every single compact open subset depends on a finite T₀ direct factor and every nonempty finite T₀ space is a direct factor, every finite family of compact open subsets depends on a single finite T₀ direct factor.
-  - declaration: TopologyByExample.OpenProblems.Resolved.BabelMarker.op11238
-    statement: Every nonempty second-countable spectral space where every single compact open subset depends on a finite T₀ direct factor and every nonempty finite T₀ space is a direct factor is homeomorphic to the Babel cube.
 ---
 ## Statement
 
