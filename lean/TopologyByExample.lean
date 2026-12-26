@@ -5934,3 +5934,6 @@ public import TopologyByExample.Spaces.RowIncidenceOrder
 public import TopologyByExample.Spaces.TestLayerColumns
 public import TopologyByExample.Spaces.TestLayerColumnsBasic
 public import TopologyByExample.Spaces.UltrafilterColumns
+public import TopologyByExample.Theorems.ScottParacompact
+public import TopologyByExample.Theorems.ScottCountable
+public import TopologyByExample.Spaces.UltrafilterFenceFan

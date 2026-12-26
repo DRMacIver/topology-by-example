@@ -4027,3 +4027,8 @@ General results extracted from solutions of open problems:
 - `Spaces/UltrafilterColumns`, `TestLayerColumnsBasic` and `TestLayerColumns`
   construct examples with a compact open basis from rows, columns
   and layers of ultrafilters.
+- `Theorems/ScottParacompact` and `ScottCountable` obtain compact
+  neighbourhoods in Scott spaces from covering hypotheses. The second
+  argument uses countable sets of closed points in the Kolmogorov quotient.
+- `Spaces/UltrafilterFenceFan` separates paracompactness from strong
+  paracompactness in a countable scattered space with closed compact sets.
