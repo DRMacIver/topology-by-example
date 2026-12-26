@@ -2014,6 +2014,7 @@ public import TopologyByExample.Spaces.DiscreteSupportExtension
 public import TopologyByExample.Spaces.DisjointCubes
 public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.DispersionDouble
+public import TopologyByExample.Spaces.DispersionExtension
 public import TopologyByExample.Spaces.DispersionTailOnePointNat
 public import TopologyByExample.Spaces.DispersionTailRudinDowker
 public import TopologyByExample.Spaces.DispersionTailSolomonScattered
@@ -3748,6 +3749,7 @@ public import TopologyByExample.Spaces.TowerSeqGraph
 public import TopologyByExample.Spaces.TraceCodeSpace
 public import TopologyByExample.Spaces.TreeIncidence
 public import TopologyByExample.Spaces.TreeOverBeta
+public import TopologyByExample.Spaces.TripleArrow.Dispersion
 public import TopologyByExample.Spaces.TripledUltrafilter
 public import TopologyByExample.Spaces.TsabanDSpace
 public import TopologyByExample.Spaces.TwinCantor

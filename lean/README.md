@@ -3229,6 +3229,17 @@ parts and compact countable open neighbourhoods.
   original space. `InfiniteChainCoSober` characterises co-sobriety and
   `InfiniteChainExamples` gives three [examples](../content/families/infinite-chain-extensions/index.md).
 
+### Triple arrows and a dispersion point
+
+* `Spaces.TripleArrow.Basic` describes the clopen subsets of the triple arrow,
+  the lexicographic product of the unit interval with a three-point chain.
+  `TripleArrow.Fibres` makes middle points of nearby copies converge to whole
+  chains, so that a clopen set contains every fibre it meets, and
+  `TripleArrow.LocalCompactness` finds compact neighbourhoods.
+* `Spaces.DispersionExtension` adds a point with a prescribed smallest
+  neighbourhood. `TripleArrow.Dispersion` combines the two in a locally compact
+  space with a dispersion point and an unbounded continuous real function.
+
 ### Subspaces of van Douwen’s space
 
 * `Spaces.VanDouwenSubspaces` proves the KC square property of every

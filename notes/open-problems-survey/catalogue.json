@@ -293699,7 +293699,7 @@
       "source_id": "steen-seebach-2e",
       "locator": "Curated-100 size <= 3 frontier, SCC #1709",
       "axioms_or_forcing_note": "",
-      "status_notes": "Curated-100 size <= 3 SCC representative (SCC size 1, existence impact 2, refutation impact 4). Survives full 302-property ZFC SAT theory, 16-operator closure, and two-sided ZFC-independence filtering.",
+      "status_notes": "Settled in ZFC: such a space exists. The question is equivalent to TBE-OP-8961, which has a positive answer. Curated-100 size <= 3 SCC representative (SCC size 1, existence impact 2, refutation impact 4).",
       "difficulty": "D2",
       "difficulty_reason": "Size-3 frontier triple co-realizable in a single SAT-consistent profile with 140 remaining triples; recalibrated after #660 showed bulk single-space resolution of such clusters.",
       "rank": 10240,
