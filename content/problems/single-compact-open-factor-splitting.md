@@ -12,6 +12,10 @@ lean:
     statement: In any spectral space where every single compact open subset depends on a finite T₀ direct factor, every connected component inherits the same property.
   - declaration: TopologyByExample.BabelCubeRefinement.connectedComponent_homeomorph_connectedBabelCube_of_single
     statement: In any second-countable spectral space where every single compact open subset depends on a finite T₀ direct factor and every nonempty finite T₀ space is a direct factor, every connected component is homeomorphic to the connected Babel cube and no connected component is open.
+  - declaration: TopologyByExample.OpenProblems.Resolved.BabelMarker.simultaneous
+    statement: In any nonempty spectral space where every single compact open subset depends on a finite T₀ direct factor and every nonempty finite T₀ space is a direct factor, every finite family of compact open subsets depends on a single finite T₀ direct factor.
+  - declaration: TopologyByExample.OpenProblems.Resolved.BabelMarker.op11238
+    statement: Every nonempty second-countable spectral space where every single compact open subset depends on a finite T₀ direct factor and every nonempty finite T₀ space is a direct factor is homeomorphic to the Babel cube.
 ---
 ## Statement
 
@@ -27,7 +31,23 @@ for some open subset $V \subseteq G$.
 2. In particular, if $X$ also has every nonempty finite T₀ space as a direct factor, must $X$ be
    homeomorphic to the [Babel cube](../spaces/babel-cube/index.md)?
 
+The second question has a positive answer, given below. The first is open.
+
 ## What is known
+
+Suppose that every nonempty finite T₀ space is a direct factor of $X$. Then the answer to both
+questions is yes. Given finitely many compact open subsets $U_1, \dots, U_k$, choose for each $U_i$
+a finite T₀ direct factor on which it depends, and split off a product of $k$ finite chains with
+more points than any of these factors. In a product of partial orders, a chain that is an order
+interval varies in at most one coordinate. It follows that no $U_i$ depends on the chain
+coordinates. Thresholds on the $k$ chains, two for each $i$, encode all the sets $U_i$ in one
+compact open set $W$, in such a way that every homeomorphism preserving $W$ preserves each $U_i$.
+Now split $X \cong G \times Y$ with $G$ finite and T₀ and $W$ depending only on $G$. Exchanging the
+two copies of $Y$ in $X \times Y \cong G \times Y \times Y$ preserves $W \times Y$. The encoding
+works in the same way for $X \times Y$ and the sets $U_i \times Y$, so the exchange preserves each
+$U_i \times Y$, and hence $U_i$ depends only on $G$. The
+[characterisation by finite families](../spaces/babel-cube/results/brouwer-characterisation.md)
+then gives $X \cong \mathcal{B}$.
 
 When $X$ is [connected](../properties/connected.md), the answer to both questions is yes. Given
 two decompositions $X \cong G_1 \times Y_1 \cong G_2 \times Y_2$ with $G_1, G_2$ nonempty connected
@@ -57,4 +77,5 @@ remains open is whether the global hypothesis that *every* compact open subset o
 some finite T₀ direct factor prevents such pathologies, or whether there exists a disconnected
 second-countable spectral space whose components are products of connected finite T₀ spaces (or
 even copies of $\mathcal{C}$) that splits every single compact open subset yet fails to be a
-countable product of finite T₀ spaces.
+countable product of finite T₀ spaces. In any such example some nonempty finite T₀ space is not a
+direct factor.

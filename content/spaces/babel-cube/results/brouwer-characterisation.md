@@ -113,8 +113,9 @@ Condition (1) is equivalent to requiring that every spectral map (a continuous m
 preimages of compact open sets are compact) from $X$ to a finite T₀ space factors through a
 projection $X \cong G \times Y \to G$ onto a finite T₀ direct factor. For connected spaces,
 splitting every single compact open subset already suffices, as shown in
-[the Brouwer-type characterisation of the connected Babel cube](../../connected-babel-cube/results/brouwer-characterisation.md);
-whether single-set splitting suffices in the disconnected setting is an
+[the Brouwer-type characterisation of the connected Babel cube](../../connected-babel-cube/results/brouwer-characterisation.md).
+In the presence of (2), single-set splitting also suffices without connectedness. Whether it
+implies (1) for every nonempty second-countable spectral space is an
 [open problem](../../../problems/single-compact-open-factor-splitting.md).
 
 Neither condition can be omitted or weakened to retractions. Let $S_\omega = \mathbb{N} \cup
