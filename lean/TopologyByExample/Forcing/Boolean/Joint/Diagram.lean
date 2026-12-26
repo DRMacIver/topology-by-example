@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Joint.Observe
 public import TopologyByExample.Forcing.Boolean.Joint.Recipe
-public import TopologyByExample.Forcing.Cichon.System.Diagram
+public import TopologyByExample.Forcing.Boolean.Joint.ForcingDiagram
 
 /-!
 # One master generic for questions at several vertices

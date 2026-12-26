@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Miller.Uniform
-public import TopologyByExample.Forcing.Cichon.Reflection.Syntax
+public import TopologyByExample.Forcing.FormulaMeta.Expresses
 
 /-!
 # A single formula for forcing over any transitive model

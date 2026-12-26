@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Boolean.Label.Relabel
 public import TopologyByExample.Forcing.Boolean.Label.Comparison
 public import TopologyByExample.Forcing.Boolean.Label.Selection
-public import TopologyByExample.Forcing.Cichon.System.Over
+public import TopologyByExample.Forcing.Boolean.Over
 
 /-!
 # Recovering the selected order

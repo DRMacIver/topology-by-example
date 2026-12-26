@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Cichon.Reflection.Duality
 public import TopologyByExample.Forcing.Cichon.Reflection.NullProblem
 public import TopologyByExample.Forcing.Cichon.Reflection.MeagreProblem
-public import TopologyByExample.Forcing.Cichon.Reflection.TupleSyntax
+public import TopologyByExample.Forcing.FormulaMeta.Tuples
 public import TopologyByExample.Forcing.Cichon.Maximum.Exact
 import Mathlib.Tactic.FinCases
 

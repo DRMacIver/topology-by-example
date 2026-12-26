@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Spectrum.Lottery
-public import TopologyByExample.Forcing.Cichon.Reflector.Homogeneity
-import TopologyByExample.Forcing.Cichon.Reflector.Endpoints
+public import TopologyByExample.Forcing.Boolean.Reflector.Homogeneity
+import TopologyByExample.Forcing.Boolean.Reflector.Endpoints
 
 /-!
 # Homogeneity and the thirteen-property spectrum

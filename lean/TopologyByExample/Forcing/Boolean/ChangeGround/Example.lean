@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Connectives
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Tests
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Strict
-public import TopologyByExample.Forcing.Cichon.Reflector.Endpoints
+public import TopologyByExample.Forcing.Boolean.Reflector.Endpoints
 
 /-!
 # The same name codes can give different unbounded truth values

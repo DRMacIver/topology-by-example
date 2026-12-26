@@ -26,62 +26,6 @@ universe u
 
 open ZFSet
 
-namespace Expresses
-
-variable {P Q : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
-
-/-- A uniform formula specializes to a definition in any one transitive model. -/
-theorem definable (h : Expresses P) (N : Set ZFSet.{u}) [TransitiveModel N] :
-    DefinablePred N (P N) := by
-  obtain ⟨φ, hp⟩ := h
-  refine ⟨φ.reindex (2 * ·), fun _ => ∅, fun _ => TransitiveModel.empty_mem N,
-    fun ρ hρ => ?_⟩
-  rw [realize_reindex,
-    show interleave ρ (fun _ => ∅) ∘ (2 * ·) = ρ from funext (interleave_even _ _)]
-  exact (hp N ρ hρ trivial).symm
-
-theorem exists_set (h : Expresses P) :
-    Expresses (fun N ρ => ∃ x ∈ N, P N (envCons x ρ)) :=
-  ex (H := fun _ => True) h
-
-theorem forall_set (h : Expresses P) :
-    Expresses (fun N ρ => ∀ x ∈ N, P N (envCons x ρ)) :=
-  all (H := fun _ => True) h
-
-theorem exists_mem (i : ℕ) (h : Expresses P) :
-    Expresses (fun N ρ => ∃ x ∈ ρ i, P N (envCons x ρ)) :=
-  bex (H := fun _ => True) i h
-
-theorem forall_mem (i : ℕ) (h : Expresses P) :
-    Expresses (fun N ρ => ∀ x ∈ ρ i, P N (envCons x ρ)) :=
-  ball (H := fun _ => True) i h
-
-theorem iff (h : Expresses P) (k : Expresses Q) :
-    Expresses (fun N ρ => P N ρ ↔ Q N ρ) :=
-  ((h.imp k).and (k.imp h)).of_iff fun _ _ _ _ _ => iff_iff_implies_and_implies.symm
-
-theorem nat (i : ℕ) :
-    Expresses.{u} (fun _ ρ => ρ i ∈ omega) := by
-  have hp : Expresses.{u} (fun N ρ => ∃ w ∈ N, w = omega ∧ ρ i ∈ w) :=
-    (of_delta ((PureDelta0.isOmega 0).and (PureDelta0.mem (i + 1) 0))).exists_set
-  refine hp.of_iff fun _ _ _ _ _ => ⟨?_, ?_⟩
-  · rintro ⟨_, _, rfl, h⟩
-    exact h
-  · exact fun h => ⟨_, TransitiveModel.omega_mem, rfl, h⟩
-
-theorem exists_nat (h : Expresses P) :
-    Expresses (fun N ρ => ∃ x ∈ omega, P N (envCons x ρ)) := by
-  refine ((nat 0).and h).exists_set.of_iff fun N _ ρ _ _ => exists_congr fun x => ?_
-  exact ⟨fun k => k.2, fun k => ⟨TransitiveModel.trans TransitiveModel.omega_mem k.1, k⟩⟩
-
-theorem forall_nat (h : Expresses P) :
-    Expresses (fun N ρ => ∀ x ∈ omega, P N (envCons x ρ)) := by
-  refine ((nat 0).imp h).forall_set.of_iff fun N _ ρ _ _ => forall_congr' fun x => ?_
-  exact ⟨fun k hx => k (TransitiveModel.trans TransitiveModel.omega_mem hx) hx,
-    fun k _ => k⟩
-
-end Expresses
-
 /-- The data of the covering problem have uniform first-order definitions. -/
 structure ProblemSyntax (P : Set ZFSet.{u} → GraphProblem.{u}) : Prop where
   /-- Formula for the objects to be covered. -/

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Total.Projection
-public import TopologyByExample.Forcing.Cichon.Reflector.Density
+public import TopologyByExample.Forcing.Boolean.Reflector.Density
 public import TopologyByExample.Forcing.Boolean.ChainCondition
 
 /-!

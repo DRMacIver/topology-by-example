@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Label.Step
 public import TopologyByExample.Forcing.Boolean.Projection
 public import Mathlib.Data.Set.Finite.Basic
 
@@ -163,16 +164,5 @@ theorem keep_out (p : Assignment I L) {s : Set I} {i : I} (hi : i ∉ s) : p.kee
   splice_out p _ hi
 
 end Assignment
-
-/-- An order specified by Boolean values. There is a weakest label 0. -/
-structure Step (L : Type v) [Zero L] (B : Type*) [BooleanAlgebra B] where
-  /-- Boolean value of "a is stronger than b". -/
-  rel : L → L → B
-  /-- A label always extends itself. -/
-  refl : ∀ a, rel a a = ⊤
-  /-- Comparisons compose. -/
-  trans : ∀ a b c, rel a b ⊓ rel b c ≤ rel a c
-  /-- The weakest condition. -/
-  weakest : ∀ a, rel a 0 = ⊤
 
 end TopologyByExample.Forcing.Preparation

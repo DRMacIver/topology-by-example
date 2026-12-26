@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Bridge.BorelIn
 import all TopologyByExample.Forcing.Bridge.BorelInSyntax
-import TopologyByExample.Forcing.Cichon.Reflection.Syntax
+import TopologyByExample.Forcing.FormulaMeta.Expresses
 
 /-!
 # Borel's conjecture as a sentence at any universe level

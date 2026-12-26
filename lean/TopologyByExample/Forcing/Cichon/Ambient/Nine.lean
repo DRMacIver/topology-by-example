@@ -66,4 +66,10 @@ theorem Reflection.maximum_nine :
   rw [← Cichon.groundEntries_ofNine μ hu hm hr hc]
   exact Reflection.maximum_ambient (Targets.ofNine μ hu hm hr hc)
 
+alias Cichon.maximum_nine := Reflection.maximum_nine
+
+alias Cichon.maximum_ambient := Reflection.maximum_ambient
+
+alias Cichon.diagram_independent := Reflection.diagram_independent
+
 end TopologyByExample.Forcing

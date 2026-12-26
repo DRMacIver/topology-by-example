@@ -11,7 +11,7 @@ import TopologyByExample.Forcing.Examples.MartinAxiom
 import TopologyByExample.Forcing.NoNewReals.Main
 import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.UniverseSpectrum.Signed.FillingBook
+import TopologyByExample.Forcing.UniverseSpectrum.Joint.FillingBook
 
 /-!
 # The five assignments outside the regular cells

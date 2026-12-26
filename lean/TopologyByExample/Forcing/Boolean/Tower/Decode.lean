@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Tower.Stage
-public import TopologyByExample.Forcing.Cichon.System.Over
+public import TopologyByExample.Forcing.Boolean.Over
 
 /-!
 # Presenting the original order

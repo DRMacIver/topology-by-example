@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Algebra.Pullback
 public import TopologyByExample.Forcing.Boolean.Algebra.Axes
-public import TopologyByExample.Forcing.Cichon.Reflector.Initial
+public import TopologyByExample.Forcing.Boolean.Reflector.Initial
 
 /-!
 # Correctness of the forcing product
