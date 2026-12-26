@@ -1814,7 +1814,6 @@ public import TopologyByExample.Forcing.JointProfiles.MathiasTowers
 public import TopologyByExample.Forcing.JointProfiles.NoPartition
 public import TopologyByExample.Forcing.JointProfiles.NoTreeStrongPPoint
 public import TopologyByExample.Forcing.JointProfiles.Numbered
-public import TopologyByExample.Forcing.JointProfiles.OneBound
 public import TopologyByExample.Forcing.JointProfiles.OneBoundInternal
 public import TopologyByExample.Forcing.JointProfiles.OneBoundModels
 public import TopologyByExample.Forcing.JointProfiles.OneBoundTower
@@ -8195,6 +8194,8 @@ public import TopologyByExample.Theorems.ScatteredClosedRetracts
 public import TopologyByExample.Theorems.SectionCompactTests
 public import TopologyByExample.Theorems.SectionGames
 public import TopologyByExample.Theorems.BoundedLocalization.CoherentPermutations
+public import TopologyByExample.Theorems.BoundedLocalization.OneBound
+public import TopologyByExample.Theorems.BoundedLocalization.OneBoundCardinals
 public import TopologyByExample.Theorems.BoundedLocalization.RemainderSlaloms
 public import TopologyByExample.Theorems.CompactLSpaces.Principle
 public import TopologyByExample.Theorems.ConvergentCompacta.Traces

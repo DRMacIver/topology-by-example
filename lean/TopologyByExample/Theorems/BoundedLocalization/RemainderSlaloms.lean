@@ -262,24 +262,6 @@ theorem exists_homeomorph_not_map_of_slaloms {g b : ℕ → ℕ}
   rw [hx, mem_singleton_iff] at hi
   exact hx₂ (hi ▸ (eq_of_heq he).symm)
 
-/-- Bounded localisation by `ℵ₁` slaloms gives an autohomeomorphism of `ℕ*` which is not induced
-by any self-map of `ℕ`. -/
-theorem exists_homeomorph_not_map_of_boundedLocalization (h : SetTheory.BoundedLocalization) :
-    ∃ h : StoneCechRemainder ≃ₜ StoneCechRemainder,
-      ∀ g : ℕ → ℕ, ∃ u : StoneCechRemainder, (h u).val ≠ u.val.map g := by
-  obtain ⟨w, hw⟩ := h
-  let f (n : ℕ) : ℕ := 2 ^ (n * (w n + 1))
-  let b (n : ℕ) : ℕ := 2 ^ f n + f n ^ f n
-  obtain ⟨S, hS, hcatch⟩ := hw b
-  refine exists_homeomorph_not_map_of_slaloms (f := f) (b := b) (fun k ↦ ?_)
-    (.of_forall fun n ↦ Nat.le_add_right _ _) (.of_forall fun n ↦ Nat.le_add_left _ _) hS
-    fun h hh ↦ ?_
-  · filter_upwards [eventually_ge_atTop k] with n hn
-    exact Nat.pow_le_pow_right two_pos (Nat.mul_le_mul_right _ hn)
-  · obtain ⟨ξ, hξ⟩ := hcatch (fun n ↦ min (h n) (b n)) fun n ↦ min_le_right _ _
-    refine ⟨ξ, hh.mono fun n hn ↦ ?_⟩
-    simpa [min_eq_left hn.le] using hξ n
-
 end StoneCechRemainder
 
 end TopologyByExample

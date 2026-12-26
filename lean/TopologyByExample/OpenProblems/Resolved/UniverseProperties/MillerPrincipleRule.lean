@@ -10,7 +10,7 @@ public import TopologyByExample.Theorems.UltrafilterTower.Tower
 import TopologyByExample.OpenProblems.Resolved.UniverseProperties.MoreRules
 import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Rules
 import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Translations
-import TopologyByExample.OpenProblems.Resolved.UniverseProperties.UltrafilterTowerRemainder
+import TopologyByExample.OpenProblems.Resolved.UniverseProperties.NontrivialRemainders
 import TopologyByExample.Theorems.UltrafilterTower.Miller
 
 /-!

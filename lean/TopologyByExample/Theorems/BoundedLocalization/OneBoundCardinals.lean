@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.CichonDiagram
-public import TopologyByExample.Forcing.JointProfiles.OneBound
+public import TopologyByExample.Theorems.BoundedLocalization.OneBound
 
 /-!
 # Localisation below one bound, the continuum hypothesis and the covering number
