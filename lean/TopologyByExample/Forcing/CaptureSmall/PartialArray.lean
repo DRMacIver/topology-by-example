@@ -30,8 +30,6 @@ open TransitiveModel
 
 open PartitionForcing Capture.Trace
 
-open Capture.Trace
-
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {S B : ZFSet.{u}}
   {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
 

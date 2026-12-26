@@ -7,7 +7,8 @@ module
 
 public import TopologyByExample.Forcing.CaptureWide.FanStations
 public import TopologyByExample.Forcing.CaptureSmall.StagePools
-public import TopologyByExample.Forcing.CaptureFan.TotalLabels
+public import TopologyByExample.Forcing.CaptureFan.LabelRanks
+public import TopologyByExample.Forcing.CaptureIteration.BorelLabels
 public import TopologyByExample.Forcing.Capture.Cylinders
 
 /-!
@@ -90,15 +91,26 @@ def labelling : Labelling F c.S c.X (tests V.carrier c.X c.S)
 
 include p h hw he hin ha hsub hi in
 /-- The local law between the two stage pools. -/
-theorem labelLaw (hη : η ∈ aleph1In M.carrier)
+theorem laws (hη : η ∈ aleph1In M.carrier)
     (hz : ∀ E ∈ V.carrier, E ⊆ ZFSet.prod F.poset.P
       (stagePool c.S c.spec.w e A (insert i i)) → ∀ y ∈ stagePool c.S c.spec.w e A i,
         LabelAt Z η E y ↔ FanEntry V.carrier F.poset.P c.m W c.S (tests V.carrier c.X c.S)
           (stagePool c.S c.spec.w e A (insert i i)) (aleph1In V.carrier) c.spec.w e i R η E y) :
     LabelLaw F.poset (stagePool c.S c.spec.w e A (insert i i))
-      (stagePool c.S c.spec.w e A i) (apply W η) Z η :=
-  (p.labelling h hw he hin ha hsub hi).labelLaw (h.one.symm ▸ hη) (stagePool.anti (Plan.sub_succ i))
-    (fun _ ht _ ↦ stagePool.here hi ((h.base.algebra h.sections).toDomain.words ht)) hz
+      (stagePool c.S c.spec.w e A i) (apply W η) Z η ∧
+    BorelLabels F.poset c.X c.S (stagePool c.S c.spec.w e A (insert i i))
+      (stagePool c.S c.spec.w e A i) Z η := by
+  let u := p.labelling h hw he hin ha hsub hi
+  refine ⟨u.labelLaw (h.one.symm ▸ hη) (stagePool.anti (Plan.sub_succ i))
+    (fun _ ht _ ↦ stagePool.here hi ((h.base.algebra h.sections).toDomain.words ht)) hz, ?_⟩
+  intro v E hE hv hb l hl
+  obtain ⟨f, hf⟩ := u.parameters h.base h.sections h.full.ccc hE hv hb
+  have hs := u.numbers.stem_at η
+  obtain ⟨g, hg, he⟩ := hf.graph hs
+  refine ⟨g, hg, fun t ht z hzt ↦ ?_⟩
+  have hcd := (hv _ ht).code
+  have hv' := (hz _ hcd.mem hcd.sub _ (hl _ ht).1).mp (hl _ ht).2
+  rw [he _ ht _ hzt, (hf.computes hs ht).mp hv']
 
 end FanColumn
 
