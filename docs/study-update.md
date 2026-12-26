@@ -24,8 +24,21 @@ recipes, one per line. The spec's `witness_file` is always included, resolved
 relative to the spec; `--recipes-file FILE` adds another recipe file. A historical
 inventory can also be passed with `--inventory FILE` as optional seed material;
 its saved candidate list and source claims cannot exclude current canonical
-candidates. Every accepted seed is replayed against current facts. Where a row has
-several replayed recipes, the run selects a representative.
+candidates. Every accepted seed is replayed against current facts. The inventory
+retains all verified recipes for a row.
+
+Recipes can use a proved existence statement, either as a whole witness such
+as `solution(tbe-op-0001)` or as an argument of a construction. The number here
+is illustrative. The statement must describe a single space and have a full
+positive resolution. Only its signed conclusions are available as initial
+facts. Standalone proofs use the same unguarded implications as the installed
+study checker. A construction may also use side conditions proved from the
+facts of its arguments.
+
+The run records the current statement and proof declaration for each requested
+solution, including the absence of an eligible proof. Resume rechecks these
+inputs before reusing results. A skipped, refuted or half-resolved problem
+cannot supply a space.
 
 ## Reading the run
 
