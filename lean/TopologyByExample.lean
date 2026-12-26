@@ -247,6 +247,7 @@ public import TopologyByExample.Forcing.Boolean.Embedding.Product
 public import TopologyByExample.Forcing.Boolean.Embedding.TwoStep
 public import TopologyByExample.Forcing.Boolean.Embedding.Values
 public import TopologyByExample.Forcing.Boolean.Equality
+public import TopologyByExample.Forcing.Boolean.Event
 public import TopologyByExample.Forcing.Boolean.Expressions
 public import TopologyByExample.Forcing.Boolean.Extension
 public import TopologyByExample.Forcing.Boolean.Factorization.Coherence
@@ -377,6 +378,7 @@ public import TopologyByExample.Forcing.Boolean.RegularOpen
 public import TopologyByExample.Forcing.Boolean.Replay
 public import TopologyByExample.Forcing.Boolean.Retraction
 public import TopologyByExample.Forcing.Boolean.Semantics
+public import TopologyByExample.Forcing.Boolean.SetOrder
 public import TopologyByExample.Forcing.Boolean.Small
 public import TopologyByExample.Forcing.Boolean.Steps
 public import TopologyByExample.Forcing.Boolean.Strict
