@@ -20,6 +20,7 @@ import TopologyByExample.Forcing.QSetIteration.Truth
 
 Let `ξ` be a stage of a countable support iteration.
 
+* `exists_coordName`: some name gives, for each generic filter, the filter at the coordinate `ξ`.
 * `exists_imageName`: if `f` is a name over a later stage, then some name gives, for each generic
   filter, the image under the value of `f` of the set of natural numbers given by the filter at the
   coordinate `ξ`.
@@ -48,7 +49,7 @@ variable {M : CTM.{u}} {κ ξ α f : ZFSet.{u}} {S : CSIterSpec M κ} {hα : α 
   {hξ : ξ ∈ κ} {hs : insert ξ ξ ∈ insert κ κ} {K : Set ZFSet.{u}}
 
 /-- The filter at a coordinate has a name. -/
-private theorem exists_coordName (hξ : ξ ∈ κ) (hξα : ξ ∈ α) :
+theorem exists_coordName (hξ : ξ ∈ κ) (hξα : ξ ∈ α) :
     ∃ c ∈ M.carrier, IsName (P S hα).P c ∧
       ∀ H, IsGeneric (P S hα) H → ∀ T, T ∈ val H c ↔ T ∈ Unpredictable.coord H ξ := by
   have := M.model

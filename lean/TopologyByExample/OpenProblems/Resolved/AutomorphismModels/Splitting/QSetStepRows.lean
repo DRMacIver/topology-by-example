@@ -44,7 +44,7 @@ import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.UnseparatedSteps.Iterate
 import TopologyByExample.Forcing.HitSystems.SmallTree
 import TopologyByExample.Forcing.OneSidedCoding.WideRows
-import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Splitting.TreeCover
+import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Reaching.SilverCohen
 import TopologyByExample.Forcing.SplittingTrees.Lines
 import TopologyByExample.Forcing.TrivialGluing.SilverLines
 
@@ -290,7 +290,7 @@ private theorem last_model {n part sh : Bool} {C X p : ZFSet.{u}} (hGCH : GCHIn 
   refine ⟨(InvariantValues.of_dominating hd hu hP).holds_withQSet hc hQ
     (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In
       (dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hd)) hTr, hc,
-    automorphismsInducedIn_of_silver_of_catching hAll hCH
+    automorphismsInducedIn_of_silver hAll hCH
       (fun γ hγ K hK c₀ c₁ hc ↦ h2row _ (rowsOfTwo_digits hc) hγ hK) hG h2 h1
       (fun ξ hξ hξT h ↦ ?_) fun ξ hξ hξT h ↦ ?_,
     FarQSetRows.unseparatedStepsIn_finalModel hAll hCH hpM hp

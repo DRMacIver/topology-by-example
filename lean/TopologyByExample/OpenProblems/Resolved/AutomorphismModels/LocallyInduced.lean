@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.TrivialityPrinciple
 public import TopologyByExample.Forcing.TrivialGluing.Model
+public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Reflect
 
 /-!
 # Locally induced automorphisms in a transitive model
@@ -14,6 +15,8 @@ public import TopologyByExample.Forcing.TrivialGluing.Model
 The gluing theorem for a function `F` in a transitive model `N` of ZFC which lifts an automorphism
 of the sets of natural numbers in `N` modulo finite sets, in the terms of `AutomorphismsInducedIn`.
 
+* `LocallyInduced`: the restriction of a function to a smaller model is induced on the subsets of
+  densely many sets.
 * `exists_inducesMap`: if `F` is induced by one-to-one partial functions in `N` on densely many sets
   in `N`, and a sequence in `N` of one-to-one partial functions contains all of these functions
   modulo finite sets, then `F` is induced by a relation in `N` with finite rows.
@@ -44,6 +47,13 @@ which are in `N`. -/
 @[expose] def InducesOn (N : Set ZFSet.{u}) (F : ZFSet.{u}) (X : Set (ℕ × ℕ)) : Prop :=
   PartialInj X ∧
     ∀ c, Real N c → (∀ l ∈ c, ∃ j, (l, j) ∈ X) → image X c =* mapOf F c
+
+/-- The restriction of `Φ` to the model `W` is induced by relations in `W` with finite rows on the
+subsets of densely many infinite sets. -/
+@[expose] def LocallyInduced (W : Set ZFSet.{u}) [TransitiveModel W] (Φ : ZFSet.{u}) : Prop :=
+  ∀ c : Set ℕ, Real W c → c.Infinite → ∃ b g, Real W b ∧ b ⊆ c ∧ b.Infinite ∧ Real W g ∧
+    (∀ l, {j | (l, j) ∈ g}.Finite) ∧ ∀ d, Real W d → d ⊆ b →
+      image g d =* mapOf (TrivialAutomorphisms.below W Φ) d
 
 /-- Reading a subset of `ω` and representing the result gives it back. -/
 theorem st_rd {x : ZFSet.{u}} (hx : x ⊆ ZFSet.omega) : st (rd ℕ x) = x := by

@@ -17,12 +17,12 @@ import all TopologyByExample.Forcing.ProperModels.LimitStages
 # Silver forcing with three other iterands
 
 Let `T` be a reaching set of ordinals below `ω₂` whose complement is reaching. Consider the
-countable support iteration of length `ω₂` which uses at a limit stage a separable iterand, for
-example Cohen or random forcing for one real, if the stage belongs to `T`, and Silver forcing if it
-does not. At the other even stages and at the odd stages it uses two further iterands, which only
-have to satisfy the isomorphism condition and to preserve the rows used for escaping pairs. In the
-last model each automorphism of the subsets of `ω` modulo finite sets is induced by a relation with
-finite rows.
+countable support iteration of length `ω₂` which uses at a limit stage an iterand which adds a real
+catching the partial functions copying it, for example Cohen or random forcing for one real, if the
+stage belongs to `T`, and Silver forcing if it does not. At the other even stages and at the odd
+stages it uses two further iterands, which only have to satisfy the isomorphism condition and to
+preserve the rows used for escaping pairs. In the last model each automorphism of the subsets of
+`ω` modulo finite sets is induced by a relation with finite rows.
 
 * `silverMix`: the iteration.
 * `automorphismsInducedIn_silverMix`: the theorem.
@@ -144,14 +144,15 @@ theorem cofinally_silverMix_right (hT : T ∈ M.carrier) (hTr : letI := M.model
   exact ⟨β, hβ, hαβ, fun hβ _ hK ↦
     limit_stage_of_notMem hT h hβ he (ZFSet.mem_sdiff.mp hs).2 hK⟩
 
-/-- **Automorphisms in the last model of the iteration.** -/
+/-- **Automorphisms in the last model of the iteration** which uses at the limit stages a catching
+iterand in `T` and Silver forcing outside `T`, and at the other stages two further iterands. -/
 theorem automorphismsInducedIn_silverMix (hCH : CHIn M.carrier) (hT : T ∈ M.carrier)
     (h1 : letI := M.model
       Reaching M.carrier T)
     (h2 : letI := M.model
       Reaching M.carrier (aleph2In M.carrier \ T))
     (hA : Supplies A fun N Q ↦ IsPicIn N.carrier Q)
-    (hAk : Supplies A fun N Q ↦ KeepsEscape N.carrier Q) (hAs : Supplies A Separable)
+    (hAk : Supplies A fun N Q ↦ KeepsEscape N.carrier Q) (hAs : Supplies A Catching)
     (hB : Supplies B fun N Q ↦ IsPicIn N.carrier Q)
     (hBk : Supplies B fun N Q ↦ KeepsEscape N.carrier Q)
     (hC : Supplies C fun N Q ↦ IsPicIn N.carrier Q)

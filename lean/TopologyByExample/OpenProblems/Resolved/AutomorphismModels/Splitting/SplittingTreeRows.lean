@@ -16,7 +16,6 @@ import TopologyByExample.Forcing.ProperModels.Assembly
 import TopologyByExample.Forcing.TrivialInPowerRows.Ground
 import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Silver.ThreeIterands
 import TopologyByExample.Forcing.SplittingTrees.Branch
-import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Splitting.TreeCover
 import TopologyByExample.Forcing.SplittingTrees.Preserving
 import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Silver.Collapse
 import all TopologyByExample.Forcing.ProperModels.LimitStages
@@ -128,7 +127,7 @@ private theorem automorphismsInducedIn_mix (hCH : CHIn M.carrier) (hT : T ∈ M.
     (hG : IsGeneric (csIterPoset M (splitMix hT C) (ZFSet.mem_insert _ _)) G) :
     letI := (M.extend _ hG).model
     AutomorphismsInducedIn (M.extend _ hG).carrier :=
-  automorphismsInducedIn_silverMix_of_catching hCH hT h1 h2 supplies_split_isPicIn
+  automorphismsInducedIn_silverMix hCH hT h1 h2 supplies_split_isPicIn
     (supplies_split_rowPreserving.mono fun _ _ h ↦ h.keepsEscape) supplies_split_catching
     (supplies_promise_isPicIn M _ _)
     ((supplies_promise_rowPreserving M _ _).mono fun _ _ h ↦ h.keepsEscape) hC

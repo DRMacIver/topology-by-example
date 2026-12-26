@@ -23,7 +23,7 @@ import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
 import TopologyByExample.Forcing.ReachingStages
 import TopologyByExample.Forcing.SilverModels.FreeStages
-import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Splitting.TreeCover
+import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Reaching.SilverCohen
 import TopologyByExample.Forcing.SplittingTrees.Lines
 import TopologyByExample.Forcing.TrivialGluing.SilverLines
 import TopologyByExample.Forcing.PartitionQSet.Partition
@@ -125,7 +125,7 @@ private theorem automorphismsInducedIn_codes (hCH : CHIn M.carrier) (hB : IsBook
       (h : CountablyBounded (M.extend _ hG).carrier ξ) : IsLimitOrdinal ξ :=
     isLimitOrdinal_of_countablyBounded (isOrdinal_aleph2In.mem hξ)
       (hsub (TransitiveModel.trans aleph2In_mem hξ)) h
-  refine automorphismsInducedIn_of_silver_of_catching (allPic_withOneSidedCodes D hb hR) hCH
+  refine automorphismsInducedIn_of_silver (allPic_withOneSidedCodes D hb hR) hCH
     (fun γ hγ K hK ↦ (withOneSidedCodes_rowPreserving D hb hRr hγ hK).keepsEscape) hG h2 h1
     (fun ξ hξ hξT h ↦ ?_) fun ξ hξ hξT h ↦ ?_
   · exact ((sameStage_codes D hb hT hB hBe hRs hξ (hl hξ h)).trans

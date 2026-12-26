@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.GluingStage
-public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Reaching.ReflectIn
+public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.ReflectionFormulas
+public import TopologyByExample.Forcing.TrivialInPowerRows.Reflect
 import TopologyByExample.Forcing.SouslinFree.Countable.Family
 import TopologyByExample.Forcing.Unpredictable.Relation
 import all TopologyByExample.OpenProblems.Resolved.AutomorphismModels.LocallyInduced
-import all TopologyByExample.OpenProblems.Resolved.AutomorphismModels.GluingStage
 
 /-!
 # Stages to which an automorphism reflects with its local traces
@@ -233,7 +232,7 @@ theorem exists_stageReflects (hAll : ProperIteration.AllPic S) (hCH : CHIn M.car
   have hap {a : ZFSet.{u}} (ha : a ∈ (M.extend _ hG).carrier) (haω : a ⊆ ZFSet.omega) :=
     (mem_powersetIn (M := (M.extend _ hG).carrier) omega_mem).mpr ⟨ha, haω⟩
   have h0e : (∅ : ZFSet.{u}) ⊆ ZFSet.omega := fun x hx ↦ (ZFSet.notMem_empty x hx).elim
-  obtain ⟨ξ, hξ, hξU, hβξ, hb, hR⟩ := exists_reflecting_stage_in (T := T) (d := d) hAll hCH hG hU
+  obtain ⟨ξ, hξ, hξU, hβξ, hb, hR⟩ := exists_reflecting_stage (T := T) (d := d) hAll hCH hG hU
     hf hfn
     (by
       intro i

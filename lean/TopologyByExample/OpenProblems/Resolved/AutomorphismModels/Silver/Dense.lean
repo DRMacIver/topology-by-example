@@ -6,13 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Local
-public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.GluingMixed
-public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Reaching.ReflectIn
+public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.ReflectionFormulas
+public import TopologyByExample.Forcing.TrivialInPowerRows.Reflect
 public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Silver.LocalStep
 import TopologyByExample.Forcing.SouslinFree.Countable.Family
 import TopologyByExample.Forcing.Unpredictable.Relation
 import all TopologyByExample.Forcing.TrivialGluing.Core
-import all TopologyByExample.OpenProblems.Resolved.AutomorphismModels.GluingStage
 
 /-!
 # Density of the induced parts of an automorphism
@@ -84,7 +83,8 @@ private theorem rel_iff {V : Set ZFSet.{u}} [TransitiveModel V] {i : Fin 4}
     exact h
   · exact fun h ↦ ⟨_, TransitiveModel.pair_mem hw hc, Φ, hΦ, w, hw, c, hc, rfl, rfl, h⟩
 
-private theorem image_eq_img (g : Set (ℕ × ℕ)) (A : Set ℕ) :
+/-- Both notations for the image of a set under a relation have the same meaning. -/
+theorem image_eq_img (g : Set (ℕ × ℕ)) (A : Set ℕ) :
     image g A = TrivialAutomorphisms.img g A := by
   ext j
   rw [TrivialAutomorphisms.mem_img]
@@ -136,7 +136,7 @@ theorem exists_locallyInduced_stage (hAll : ProperIteration.AllPic S) (hCH : CHI
   have hβ := union_mem_of_isOrdinal isOrdinal_aleph2In hβ₀ hβ₁
   have hap {a : ZFSet.{u}} (ha : a ∈ (M.extend _ hG).carrier) (haω : a ⊆ ZFSet.omega) :=
     (mem_powersetIn (M := (M.extend _ hG).carrier) omega_mem).mpr ⟨ha, haω⟩
-  obtain ⟨ξ, hξ, hξU, hβξ, hb, hR⟩ := exists_reflecting_stage_in
+  obtain ⟨ξ, hξ, hξU, hβξ, hb, hR⟩ := exists_reflecting_stage
     (T := fun i V ↦ Rel V i) (d := fun _ ↦ ZFSet.omega) hAll hCH hG hU hx hxn
     (fun _ ↦ omega_mem) rel_def (by
       intro i a ha haω

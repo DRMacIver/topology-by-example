@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.SilverModels.Models
 public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Reaching.Last
 import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Silver.Dense
-import all TopologyByExample.Forcing.TrivialGluing.Core
-import all TopologyByExample.Theorems.Consolidated.OcaTrivial
 
 /-!
 # A mixture of Silver and Cohen forcing
@@ -20,7 +18,7 @@ Silver forcing at the other stages. In its last model each automorphism of the s
 finite sets is induced by a relation with finite rows.
 
 * `automorphismsInducedIn_of_silver`: the theorem for iterations with Silver forcing at the stages
-  in one reaching set and separable iterands at the stages in another.
+  in one reaching set and catching iterands at the stages in another.
 * `exists_silver_cohen_automorphismsInducedIn`: the mixture.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
@@ -41,14 +39,9 @@ open Forcing.LaverHitting.Successor (stage)
 open Forcing.Silver (silverSpec supplies_silver supplies_silver_isPicIn
   supplies_silver_rowPreserving)
 
-private theorem image_eq_img (g : Set (ℕ × ℕ)) (A : Set ℕ) :
-    image g A = TrivialAutomorphisms.img g A := by
-  ext j
-  simp [image, TrivialAutomorphisms.img, addMap]
-
 variable {M : CTM.{u}}
 
-/-- **Silver forcing on a reaching set and separable iterands on another.** In the last model each
+/-- **Silver forcing on a reaching set and catching iterands on another.** In the last model each
 automorphism of the subsets of `ω` modulo finite sets is induced by a relation with finite rows. -/
 theorem automorphismsInducedIn_of_silver {S : CSIterSpec M (aleph2In M.carrier)}
     {G : Set ZFSet.{u}} {U U' : ZFSet.{u}} (hAll : AllPic S) (hCH : CHIn M.carrier)
@@ -62,7 +55,7 @@ theorem automorphismsInducedIn_of_silver {S : CSIterSpec M (aleph2In M.carrier)}
           (csIterStageQ M S hξ).eval (part_generic hξ hG) = Silver.silver h)
     (hS : ∀ ξ (hξ : ξ ∈ aleph2In M.carrier), ξ ∈ U' →
       CountablyBounded (M.extend _ hG).carrier ξ →
-        Separable (At hξ hG) ((csIterStageQ M S hξ).eval (part_generic hξ hG))) :
+        Catching (At hξ hG) ((csIterStageQ M S hξ).eval (part_generic hξ hG))) :
     letI := (M.extend _ hG).model
     AutomorphismsInducedIn (M.extend _ hG).carrier := by
   have := (M.extend _ hG).model
@@ -95,7 +88,8 @@ theorem exists_silver_cohen_automorphismsInducedIn (hCH : CHIn M.carrier)
     (allPic_mix hT (supplies_cohen_isPicIn M _ _) supplies_silver_isPicIn) hCH
     (fun γ hγ K hK ↦ ?_) hG h2 h1
     (fun ξ hξ hξT _ ↦ mix_of_notMem hT supplies_silver hξ (ZFSet.mem_sdiff.mp hξT).2 _)
-    fun ξ hξ hξT _ ↦ mix_of_mem hT (supplies_cohen_separable M _ _) hξ hξT _⟩
+    fun ξ hξ hξT _ ↦ mix_of_mem hT
+      (supplies_cohen_catching M _ _) hξ hξT _⟩
   by_cases h : γ ∈ T
   exacts [mix_of_mem hT hAk hγ h hK, mix_of_notMem hT hBk hγ h hK]
 

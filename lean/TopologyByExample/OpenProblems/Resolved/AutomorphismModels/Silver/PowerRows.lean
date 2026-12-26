@@ -93,7 +93,7 @@ theorem exists_noTree_automorphismsInduced : ∃ N : CTM.{u}, letI := N.model
   exact ⟨M.extend _ hG, UniverseProfile.holds_withoutTree
     ((invariantValues hn hcov).cell_withoutTree true hc (iff_of_true rfl hp)) hS hQ, hc,
     automorphismsInducedIn_silverMix (B := A) (C := R) hCH hT h1 h2 hA
-      (hAr.mono fun _ _ h ↦ h.keepsEscape) (supplies_cohen_separable M _ _) hA
+      (hAr.mono fun _ _ h ↦ h.keepsEscape) (supplies_cohen_catching M _ _) hA
       (hAr.mono fun _ _ h ↦ h.keepsEscape) (supplies_treePoset_isPicIn _ _)
       (hRr.mono fun _ _ h ↦ h.keepsEscape) hG⟩
 
@@ -139,7 +139,7 @@ theorem exists_tree_automorphismsInduced : ∃ N : CTM.{u}, letI := N.model
     ((invariantValues hn hcov).cell_withTree true hc (iff_of_true rfl hp))
     ⟨W, subset_genericExtension _ hG.one_mem hWM, hS⟩, hc,
     automorphismsInducedIn_silverMix (B := A) (C := A) hCH hT h1 h2 hA
-      (hAr.mono fun _ _ h ↦ h.keepsEscape) (supplies_cohen_separable M _ _) hA
+      (hAr.mono fun _ _ h ↦ h.keepsEscape) (supplies_cohen_catching M _ _) hA
       (hAr.mono fun _ _ h ↦ h.keepsEscape) hA (hAr.mono fun _ _ h ↦ h.keepsEscape) hG⟩
 
 assert_standard_axioms exists_noTree_automorphismsInduced

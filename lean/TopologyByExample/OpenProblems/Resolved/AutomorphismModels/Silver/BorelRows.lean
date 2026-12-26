@@ -104,7 +104,7 @@ private theorem automorphismsInducedIn_laver (hCH : CHIn M.carrier) (hT : T ∈ 
     letI := (M.extend _ hG).model
     AutomorphismsInducedIn (M.extend _ hG).carrier :=
   automorphismsInducedIn_silverMix hCH hT h1 h2 (supplies_random_isPicIn M)
-    (supplies_random_keepsEscape M) (supplies_random_separable M)
+    (supplies_random_keepsEscape M) ((supplies_random_separable M).mono fun _ _ h ↦ h.catching)
     (supplies_laver.mono fun _ _ h ↦ h ▸ isPicIn_laver)
     (supplies_laver.mono fun _ _ h ↦ h ▸ laverPoset_keepsEscape) hC hCk hG
 

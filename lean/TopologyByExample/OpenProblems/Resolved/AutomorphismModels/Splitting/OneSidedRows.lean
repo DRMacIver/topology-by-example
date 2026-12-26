@@ -21,7 +21,7 @@ import TopologyByExample.Forcing.PartitionForcing.Rows
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
 import TopologyByExample.Forcing.ReachingStages
 import TopologyByExample.Forcing.SilverModels.FreeStages
-import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Splitting.TreeCover
+import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Reaching.SilverCohen
 
 /-!
 # Trivial automorphisms with an uncountable `Q`-set and `𝔡 = non(ℳ) = ℵ₁`
@@ -80,7 +80,7 @@ private theorem automorphismsInducedIn_oneSided (hCH : CHIn M.carrier) (hB : IsB
       (h : CountablyBounded (M.extend _ hG).carrier ξ) : IsLimitOrdinal ξ :=
     isLimitOrdinal_of_countablyBounded (isOrdinal_aleph2In.mem hξ)
       (hsub (TransitiveModel.trans aleph2In_mem hξ)) h
-  refine automorphismsInducedIn_of_silver_of_catching (allPic_withOneSided D hb hR) hCH
+  refine automorphismsInducedIn_of_silver (allPic_withOneSided D hb hR) hCH
     (fun γ hγ K hK ↦ (withOneSided_rowPreserving D hb hRr hγ hK).keepsEscape) hG h2 h1
     (fun ξ hξ hξT h ↦ ?_) fun ξ hξ hξT h ↦ ?_
   · exact ((sameStage_oneSided D hb hT hB hBe hRs hξ (hl hξ h)).trans

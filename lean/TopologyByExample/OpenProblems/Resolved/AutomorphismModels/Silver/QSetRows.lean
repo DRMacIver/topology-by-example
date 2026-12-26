@@ -46,7 +46,8 @@ theorem Prepared.automorphismsInducedIn (h : Prepared S hG) :
     letI := (M.extend _ hG).model
     AutomorphismsInducedIn (M.extend _ hG).carrier := by
   obtain ⟨U, U', h1, h2, h3, h4⟩ := h.stages
-  exact automorphismsInducedIn_of_silver h.pic h.ch h.escape hG h1 h2 h3 h4
+  exact automorphismsInducedIn_of_silver h.pic h.ch h.escape hG h1 h2 h3
+    fun ξ hξ hs hb ↦ (h4 ξ hξ hs hb).catching
 
 /-- The last model of a prepared iteration satisfies `𝔠 = ℵ₂` if CH fails there. -/
 theorem Prepared.continuumEqAleph2In (h : Prepared S hG)

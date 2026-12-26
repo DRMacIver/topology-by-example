@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.GluingMixed
+public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.GluingNames
 public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Reaching.Reflected
 import TopologyByExample.Forcing.Unpredictable.Relation
 
@@ -17,7 +17,7 @@ isomorphism condition and preserve the rows used for escaping pairs. Let `U` and
 sets of stages. Suppose that
 
 * at the reflecting stages in `U`, the restriction of each lifted automorphism is locally induced,
-* the iterands at the stages in `U'` are separable.
+* the iterands at the stages in `U'` add a real which catches the partial functions copying it.
 
 Then in the last model each automorphism of the subsets of `ω` modulo finite sets is induced by a
 relation with finite rows. The two sets may be disjoint, so the two hypotheses may be satisfied by
@@ -32,7 +32,7 @@ the gluing theorem applies in the last model.
 * `exists_dense`: density in the last model.
 * `automorphismsInducedIn_of_stages`: the theorem.
 * `exists_mix_automorphismsInducedIn`: the theorem for a mixture of two iterands.
-* `exists_cohen_automorphismsInducedIn`: the case in which the separable iterand is Cohen forcing.
+* `exists_cohen_automorphismsInducedIn`: the case in which the catching iterand is Cohen forcing.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -57,7 +57,7 @@ variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u
   {f U U' : ZFSet.{u}}
 
 /-- **One sequence contains all partial functions which induce the automorphism.** This holds in
-the last model if the iterands at the stages in a reaching set are separable. -/
+the last model if the iterands at the stages in a reaching set are catching. -/
 theorem exists_cover (hAll : AllPic S) (hCH : CHIn M.carrier)
     (hrow : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K (hK : IsGeneric (stage S hγ) K),
       KeepsEscape (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK))
@@ -65,7 +65,7 @@ theorem exists_cover (hAll : AllPic S) (hCH : CHIn M.carrier)
       Reaching (M.extend _ hG).carrier U)
     (hS : ∀ ξ (hξ : ξ ∈ aleph2In M.carrier), ξ ∈ U →
       CountablyBounded (M.extend _ hG).carrier ξ →
-        Separable (At hξ hG) ((csIterStageQ M S hξ).eval (part_generic hξ hG)))
+        Catching (At hξ hG) ((csIterStageQ M S hξ).eval (part_generic hξ hG)))
     (hf : f ∈ M.carrier) (hfn : IsName (last S).P f)
     (hF : ZFSet.IsFunc (powersetIn (M.extend _ hG).carrier ZFSet.omega)
       (powersetIn (M.extend _ hG).carrier ZFSet.omega) (val G f))
@@ -121,7 +121,7 @@ theorem exists_dense (hAll : AllPic S) (hCH : CHIn M.carrier)
 
 /-- **Automorphisms in the last model are induced.** Suppose that the restrictions of lifted
 automorphisms are locally induced at the reflecting stages in the reaching set `U`, and that the
-iterands at the stages in the reaching set `U'` are separable. Then in the last model each
+iterands at the stages in the reaching set `U'` are catching. Then in the last model each
 automorphism of the subsets of `ω` modulo finite sets is induced by a relation with finite rows. -/
 theorem automorphismsInducedIn_of_stages (hAll : AllPic S) (hCH : CHIn M.carrier)
     (hrow : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K (hK : IsGeneric (stage S hγ) K),
@@ -133,7 +133,7 @@ theorem automorphismsInducedIn_of_stages (hAll : AllPic S) (hCH : CHIn M.carrier
         LocallyInduced (At hξ hG).carrier (val G f))
     (hS : ∀ ξ (hξ : ξ ∈ aleph2In M.carrier), ξ ∈ U' →
       CountablyBounded (M.extend _ hG).carrier ξ →
-        Separable (At hξ hG) ((csIterStageQ M S hξ).eval (part_generic hξ hG))) :
+        Catching (At hξ hG) ((csIterStageQ M S hξ).eval (part_generic hξ hG))) :
     letI := (M.extend _ hG).model
     AutomorphismsInducedIn (M.extend _ hG).carrier := by
   have := (M.extend _ hG).model
@@ -149,7 +149,7 @@ section Mix
 
 variable {M : CTM.{u}} {A B : CSIterSpec M (aleph2In M.carrier)}
 
-/-- **Mixtures of two iterands.** Let the iterands of `A` be separable. Over a model of CH and of
+/-- **Mixtures of two iterands.** Let the iterands of `A` be catching. Over a model of CH and of
 the diamond principle for stationary systems, there is a set `T` of stages with the following
 property for the iteration which uses `A` at the stages in `T` and `B` at the others. If the
 restrictions of lifted automorphisms are locally induced at the reflecting stages outside `T`, then
@@ -157,7 +157,7 @@ in the last model each automorphism of the subsets of `ω` modulo finite sets is
 relation with finite rows. -/
 theorem exists_mix_automorphismsInducedIn (hCH : CHIn M.carrier) (hD : DiamondStatIn M.carrier)
     (hA : Supplies A fun N Q ↦ IsPicIn N.carrier Q)
-    (hAk : Supplies A fun N Q ↦ KeepsEscape N.carrier Q) (hAs : Supplies A Separable)
+    (hAk : Supplies A fun N Q ↦ KeepsEscape N.carrier Q) (hAs : Supplies A Catching)
     (hB : Supplies B fun N Q ↦ IsPicIn N.carrier Q)
     (hBk : Supplies B fun N Q ↦ KeepsEscape N.carrier Q) :
     ∃ T, ∃ hT : T ∈ M.carrier, ∀ G, ∀ hG : IsGeneric (last (mix A B hT)) G,
@@ -188,7 +188,7 @@ theorem exists_cohen_automorphismsInducedIn (hCH : CHIn M.carrier) (hD : Diamond
       AutomorphismsInducedIn (M.extend _ hG).carrier :=
   exists_mix_automorphismsInducedIn hCH hD (supplies_cohen_isPicIn M _ _)
     ((supplies_cohen_rowPreserving M _ _).mono fun _ _ h ↦ h.keepsEscape)
-    (supplies_cohen_separable M _ _) hB hBk
+    (supplies_cohen_catching M _ _) hB hBk
 
 end Mix
 

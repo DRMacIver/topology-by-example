@@ -130,7 +130,7 @@ theorem exists_noTree_of_iterand (hv : GivesValues B s b d c n Bo P)
     ((hv M T hT _ hCH h1 (allPic_alternate hD hR) hRr G hG).cell_withoutTree true hc
       (iff_of_true rfl hp)) hS hQ, hc,
     automorphismsInducedIn_silverMix hCH hT h1 h2 hA (hAr.mono fun _ _ h ↦ h.keepsEscape)
-      (supplies_cohen_separable M _ _) (hB M) (hBk M) hR
+      (supplies_cohen_catching M _ _) (hB M) (hBk M) hR
       (hRr.mono fun _ _ h ↦ h.keepsEscape) hG⟩
 
 /-- **Trivial automorphisms with a Souslin tree.** Let the iterands of `B` satisfy the isomorphism
@@ -175,7 +175,7 @@ theorem exists_tree_of_iterand (hv : GivesValues B s b d c n Bo P)
     ((hv M T hT _ hCH h1 hAll hAr G hG).cell_withTree true hc (iff_of_true rfl hp))
     ⟨W, subset_genericExtension _ hG.one_mem hWM, hS⟩, hc,
     automorphismsInducedIn_silverMix hCH hT h1 h2 hA (hAr.mono fun _ _ h ↦ h.keepsEscape)
-      (supplies_cohen_separable M _ _) (hB M) (hBk M) hA
+      (supplies_cohen_catching M _ _) (hB M) (hBk M) hA
       (hAr.mono fun _ _ h ↦ h.keepsEscape) hG⟩
 
 end TopologyByExample.Forcing.TrivialInPowerRows

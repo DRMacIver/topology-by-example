@@ -7,17 +7,18 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.LocallyInduced
 public import TopologyByExample.Forcing.TrivialGluing.Tail
-public import TopologyByExample.Forcing.TrivialGluing.Separable
 import TopologyByExample.Forcing.DiamondModels.Flip
 import TopologyByExample.Forcing.SouslinFree.Countable.Family
 import TopologyByExample.Forcing.Unpredictable.Relation
+import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Silver.Names
 import all TopologyByExample.OpenProblems.Resolved.AutomorphismModels.LocallyInduced
 
 /-!
 # Candidates for the functions inducing an automorphism
 
 Let `Φ`, named by `f` over a later stage of a countable support iteration, lift an automorphism of
-the sets of natural numbers modulo finite sets, and let the iterand at the stage `ξ` be separable.
+the sets of natural numbers modulo finite sets, and let the iterand at the stage `ξ` add a real
+which catches the partial functions copying it.
 Consider the one-to-one partial functions in the model of the stage `ξ` which induce `Φ` on the
 subsets of their domains in all extensions of this model by the rest of the iteration, below one
 condition. Then a sequence in the model of the stage `ξ` of one-to-one partial functions contains
@@ -100,33 +101,6 @@ section Iteration
 variable {M : CTM.{u}} {κ ξ α p f : ZFSet.{u}} {S : CSIterSpec M κ} {hα : α ∈ insert κ κ}
   {G K : Set ZFSet.{u}} {hξ : ξ ∈ κ}
 
-/-- The filter at a coordinate has a name. -/
-private theorem exists_coord_name (hξ : ξ ∈ κ) (hξα : ξ ∈ α) :
-    ∃ c ∈ M.carrier, IsName (P S hα).P c ∧
-    ∀ H, IsGeneric (P S hα) H → ∀ T, T ∈ val H c ↔ T ∈ Unpredictable.coord H ξ := by
-  have hξi := ZFSet.mem_insert_of_mem κ hξ
-  have hξs : ξ ⊆ α := (csIter_isOrdinal S hα).isTransitive ξ hξα
-  have hPm := (P S hα).P_mem
-  have hBm := (csIterStageQ M S hξ).B_mem
-  have hξM : ξ ∈ M.carrier := csIter_mem_M S hξi
-  refine ⟨ZFSet.pairSep (fun σ r ↦ ZFSet.pair ξ σ ∈ r) (csIterStageQ M S hξ).B (P S hα).P,
-    pairSep_mem (by zfdef) hBm hPm, isName_iff.mpr fun w hw ↦ ?_, fun H hH T ↦ ?_⟩
-  · obtain ⟨σ, hσ, r, hr, rfl, -⟩ := ZFSet.mem_pairSep.mp hw
-    exact ⟨σ, r, rfl, hr, Forcing.DiamondModels.isName_up (fun _ h ↦ mem_mono hα hξs h)
-      ((csIterStageQ M S hξ).B_names σ hσ)⟩
-  · rw [mem_val]
-    constructor
-    · rintro ⟨σ, r, h, hrH, rfl⟩
-      obtain ⟨σ', -, r', hr, he, h1⟩ := ZFSet.mem_pairSep.mp h
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-      exact ⟨r, hrH, mem_dom.mpr ⟨σ, h1⟩,
-        congrArg _ (apply_eq_of_mem ((mem_csIterP S hα).mp hr).2.1 h1)⟩
-    · rintro ⟨r, hrH, hd, rfl⟩
-      have hr := hH.subset hrH
-      have h1 := (mem_csIterP S hα).mp hr
-      exact ⟨apply r ξ, r, ZFSet.mem_pairSep.mpr ⟨_, (h1.2.2.2.2 ξ hξα hd).1, r, hr, rfl,
-        pair_apply_mem h1.2.1 hd⟩, hrH, rfl⟩
-
 private theorem names_def : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     ((∀ n ∈ ρ 3, n ∈ ρ 0 ↔ ∃ T ∈ ρ 1, ZFSet.pair T n ∈ ρ 2) ∧ ZFSet.pair (ρ 0) (ρ 4) ∈ ρ 5) ∧
       ZFSet.pair (ρ 6) (ρ 7) ∈ ρ 5 ∧
@@ -136,18 +110,18 @@ private theorem names_def : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
       (.bex 3 (.ball 4 ((PureDelta0.mem 1 0).imp ((PureDelta0.mem 0 9).iff (.mem 0 2))))))
 
 /-- **Candidates for the functions inducing an automorphism.** Let `W` be the model of the stage
-`ξ`, given by the filter `K`, and let the iterand at `ξ` be separable. Let `f` be a name over a
-later stage and `p` a condition such that, in all extensions of `W` by generic filters containing
-`p`, the value of `f` lifts an automorphism and is induced by each member `X` of a family of partial
-functions in `W`, on the subsets of the domain of `X`. Then there is a sequence in `W` of one-to-one
-partial functions such that each member of the family is contained in one of them up to a finite
-set. -/
+`ξ`, given by the filter `K`, and let the iterand at `ξ` add a real which catches the partial
+functions copying it. Let `f` be a name over a later stage and `p` a condition such that, in all
+extensions of `W` by generic filters containing `p`, the value of `f` lifts an automorphism and is
+induced by each member `X` of a family of partial functions in `W`, on the subsets of the domain of
+`X`. Then there is a sequence in `W` of one-to-one partial functions such that each member of the
+family is contained in one of them up to a finite set. -/
 theorem exists_candidates_of_name (hproper : CSIterAllProper M S)
     (hlim : ∀ γ ∈ κ, insert γ γ ∈ κ)
     (hrow : ∀ γ (hγ : γ ∈ κ) K (hK : IsGeneric (stage S hγ) K),
       KeepsEscape (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK))
     (hξα : insert ξ ξ ⊆ α) (hK : IsGeneric (stage S hξ) K)
-    (hS : Separable (M.extend _ hK) ((csIterStageQ M S hξ).eval hK))
+    (hS : Catching (M.extend _ hK) ((csIterStageQ M S hξ).eval hK))
     (hG : IsGeneric (P S hα) G) (hGK : Unpredictable.upTo S (ZFSet.mem_insert_of_mem κ hξ) G = K)
     (hp : p ∈ G) (hf : f ∈ M.carrier) (hfn : IsName (P S hα).P f) {F : Set (Set (ℕ × ℕ))}
     (hF : ∀ X ∈ F, Real (M.extend _ hK).carrier X)
@@ -159,7 +133,7 @@ theorem exists_candidates_of_name (hproper : CSIterAllProper M S)
         ∀ X ∈ F, InducesOn (M.extend _ hH).carrier (val H f) X) :
     ∃ h : ℕ → Set (ℕ × ℕ), Real (M.extend _ hK).carrier {q : ℕ × ℕ × ℕ | q.2 ∈ h q.1} ∧
       (∀ k, PartialInj (h k)) ∧ ∀ X ∈ F, ∃ k, (X \ h k).Finite := by
-  obtain ⟨x, L, m, hS⟩ := hS
+  obtain ⟨x, hS⟩ := hS
   have hξi := ZFSet.mem_insert_of_mem κ hξ
   have hs : insert ξ ξ ∈ insert κ κ := ZFSet.mem_insert_of_mem κ (hlim ξ hξ)
   have hξmem : ξ ∈ α := hξα (ZFSet.mem_insert ξ ξ)
@@ -194,7 +168,7 @@ theorem exists_candidates_of_name (hproper : CSIterAllProper M S)
   -- the names
   obtain ⟨E, hE⟩ := exists_memRel hS.name_mem hS.isName
   obtain ⟨E', hE'm, hE'n, hE'v⟩ := hE.mem
-  obtain ⟨c, hcm, hcn, hcv⟩ := exists_coord_name (S := S) (hα := hα) hξ hξmem
+  obtain ⟨c, hcm, hcn, hcv⟩ := exists_coordName (S := S) (hα := hα) hξ hξmem
   have hEv {H : Set ZFSet.{u}} (hHK : Unpredictable.upTo S hξi H = K) : val H E' = E := by
     rw [← hE'v, ← hHK, val_upTo H hE'n]
   have := (M.extend _ hG).model

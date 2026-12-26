@@ -147,7 +147,8 @@ private theorem automorphismsInducedIn_mix (hCH : CHIn M.carrier) (hT : T ∈ M.
     letI := (M.extend _ hG).model
     AutomorphismsInducedIn (M.extend _ hG).carrier :=
   automorphismsInducedIn_silverMix hCH hT h1 h2 (supplies_random_isPicIn M)
-    (supplies_random_keepsEscape M) (supplies_random_separable M) (supplies_random_isPicIn M)
+    (supplies_random_keepsEscape M) ((supplies_random_separable M).mono fun _ _ h ↦ h.catching)
+    (supplies_random_isPicIn M)
     (supplies_random_keepsEscape M) hC hCk hG
 
 /-- **Trivial automorphisms with `𝔡 = ℵ₁ < non(ℳ)`, a partition and no Souslin trees.** A model of

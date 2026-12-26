@@ -24,6 +24,7 @@ different late values of `x`, and if countably many sets which are dense in a co
 submodel, but need not belong to it, are predense below some condition.
 
 * `Catches`, `Catching`: the weaker property. `Separable.catching`: separable posets have it.
+* `supplies_cohen_catching`: Cohen forcing has it.
 * `Meeting`: the property of the poset concerning dense sets of a countable elementary submodel.
 * `Untied`: the property of the name `x`.
 * `Untied.catching`: the two properties imply `Catching`.
@@ -41,7 +42,7 @@ open Set
 namespace TopologyByExample.TrivialGluing
 
 open Forcing Forcing.TransitiveModel Forcing.FilterMiller Forcing.PPointLimit
-open Forcing.PartitionForcing
+open Forcing.PartitionForcing Forcing.ProperIteration
 
 /-- The rows `i` and `i'` of `E` give a partial function with values in `{0, 1}` which copies the
 set `A` along `X`. -/
@@ -79,6 +80,11 @@ theorem Separable.catching (hS : Separable W Q) : Catching W Q := by
   refine ⟨G, hG, hpG, fun ⟨⟨i, i', h4⟩, j, j', h5⟩ ↦ ?_⟩
   obtain ⟨k, h6⟩ := h3 G hG X hX hXi ⟨i, i', h4⟩ ⟨j, j', fun q hq ↦ h5 (q.2, q.1) hq⟩
   exact hk k h6
+
+/-- Cohen forcing has the weaker property. -/
+theorem supplies_cohen_catching (M : CTM.{u}) {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier)
+    (ho : ZFSet.IsOrdinal κ) : Supplies (cohenSpec M hκ ho) Catching :=
+  (supplies_cohen_separable M hκ ho).mono fun _ _ h ↦ h.catching
 
 /-- Countably many sets which are dense in a countable elementary submodel are predense below some
 condition. The sequence of these sets need not belong to the submodel. -/

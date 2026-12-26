@@ -21,7 +21,6 @@ import TopologyByExample.Forcing.ProperModels.Assembly
 import TopologyByExample.Forcing.TrivialInPowerRows.Ground
 import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Silver.ThreeIterands
 import TopologyByExample.Forcing.SplittingTrees.Branch
-import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Splitting.TreeCover
 import TopologyByExample.Forcing.SplittingTrees.Preserving
 import TopologyByExample.Forcing.SplittingTrees.Lines
 import TopologyByExample.Forcing.TrivialGluing.SilverLines
@@ -157,7 +156,7 @@ private theorem automorphismsInducedIn_mix (hCH : CHIn M.carrier) (hT : T ∈ M.
     letI := (M.extend _ hG).model
     AutomorphismsInducedIn (M.extend _ hG).carrier :=
   have hk := (supplies_split_rowPreserving (M := M)).mono fun _ _ h ↦ h.keepsEscape
-  automorphismsInducedIn_silverMix_of_catching hCH hT h1 h2 supplies_split_isPicIn hk
+  automorphismsInducedIn_silverMix hCH hT h1 h2 supplies_split_isPicIn hk
     supplies_split_catching supplies_split_isPicIn hk hC (hCr.mono fun _ _ h ↦ h.keepsEscape) hG
 
 /-- **Trivial automorphisms with `𝔡 = non(ℳ) = ℵ₁`, a partition and no Souslin trees.** A model of
