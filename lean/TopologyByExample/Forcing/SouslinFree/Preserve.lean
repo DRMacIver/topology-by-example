@@ -308,19 +308,19 @@ theorem catches_limit {α β₀ K r E : ZFSet.{u}} (hα : B.Index α) (h0 : α �
   obtain ⟨hξW, p, hp, hpF⟩ := ZFSet.mem_sep.mp hξ
   exact ⟨ξ, (hYF ξ hξW).mpr ⟨p, ((mem_genericSet hKγ.subset).mp hp).1, hpF⟩, hri⟩
 
-/-- The relation used at every stage has a countable colouring or settles relations with values in
-`I`. -/
-@[expose] def Mild (B : Book M) (I : ZFSet.{u}) : Prop :=
-  ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, B.Good β → ∀ K,
-    ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
-      (∃ c ∈ (M.extend _ hK).carrier, Coloured (aleph1In M.carrier) (B.rel hβ K) c) ∨
-      Settles (M.extend _ hK).carrier (aleph1In M.carrier) I (B.rel hβ K)
-
-/-- If the rows of `r` catch `E` in the extension by the stage `β₀`, then they do so at all later
-stages. -/
-theorem catches_extend {I r E β₀ : ZFSet.{u}} (hI : I ∈ M.carrier)
-    (hIc : IsCountableIn M.carrier I) (hB : B.Mild I) (hE : ∀ e ∈ E, e ⊆ I) (hβ₀ : B.Index β₀)
+/-- **The induction on the stages.** Suppose that the rows of `r` catch a family `E` of subsets of
+`I` in the extension by the stage `β₀`, and that each later stage with a ccc iterand keeps this
+property or settles relations with values in `I`. Then the rows catch `E` at all later stages. -/
+theorem catches_extend_of_succ {I r E β₀ : ZFSet.{u}} (hI : I ∈ M.carrier)
+    (hIc : IsCountableIn M.carrier I) (hE : ∀ e ∈ E, e ⊆ I) (hβ₀ : B.Index β₀)
     {K₀ : Set ZFSet.{u}} (hK₀ : IsGeneric (B.poset hβ₀) K₀) (hr : r ∈ (M.extend _ hK₀).carrier)
+    (hsucc : ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, B.Good β → ∀ G,
+      ∀ hG : IsGeneric (B.poset (B.index_succ hβ)) G,
+      ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) (B.res G β),
+        (M.extend _ hK₀).carrier ⊆ (M.extend _ hK).carrier →
+        Catches (aleph1In M.carrier) r E (M.extend _ hK).carrier →
+          Catches (aleph1In M.carrier) r E (M.extend _ hG).carrier ∨
+            Settles (M.extend _ hK).carrier (aleph1In M.carrier) I (B.rel hβ (B.res G β)))
     (h : Catches (aleph1In M.carrier) r E (M.extend _ hK₀).carrier) (α : ZFSet.{u}) :
     β₀ ⊆ α → ∀ hα : B.Index α, ∀ G, ∀ hG : IsGeneric (B.poset hα) G, B.res G β₀ = K₀ →
       Catches (aleph1In M.carrier) r E (M.extend _ hG).carrier := by
@@ -339,11 +339,12 @@ theorem catches_extend {I r E β₀ : ZFSet.{u}} (hI : I ∈ M.carrier)
   -- The induction hypothesis for the restriction of `G`.
   have ih' (β : ZFSet.{u}) (hβ : β ∈ α) (h0 : β₀ ⊆ β)
       (hK : IsGeneric (B.poset (B.index_of_mem hα hβ)) (B.res G β)) :
-      Catches (aleph1In M.carrier) r E (M.extend _ hK).carrier ∧ r ∈ (M.extend _ hK).carrier := by
+      Catches (aleph1In M.carrier) r E (M.extend _ hK).carrier ∧
+        (M.extend _ hK₀).carrier ⊆ (M.extend _ hK).carrier := by
     have hβi := B.index_of_mem hα hβ
     have hrr : B.res (B.res G β) β₀ = K₀ := hGK ▸ Set.ext fun _ ↦
       ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, domain_mono hβi hβ₀ h0 h.2⟩, h.2⟩⟩
-    exact ⟨ih β hβ h0 hβi _ hK hrr, fsIter_extend_subset B.mem B.func hβi hβ₀ h0 hK₀ hK hrr hr⟩
+    exact ⟨ih β hβ h0 hβi _ hK hrr, fsIter_extend_subset B.mem B.func hβi hβ₀ h0 hK₀ hK hrr⟩
   -- No new subsets of `I` since an earlier stage.
   have hnn (β : ZFSet.{u}) (hβ : β ∈ α) (h0 : β₀ ⊆ β)
       (hK : IsGeneric (B.poset (B.index_of_mem hα hβ)) (B.res G β))
@@ -351,7 +352,7 @@ theorem catches_extend {I r E β₀ : ZFSet.{u}} (hI : I ∈ M.carrier)
       Catches (aleph1In M.carrier) r E (M.extend _ hG).carrier := by
     have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
     exact (ih' β hβ h0 hK).1.of_no_new (fsIter_extend_subset B.mem B.func hα (B.index_of_mem hα hβ)
-      (B.subset_of_mem hα hβ) hK hG rfl) (hMK hW) (hMK hI) (ih' β hβ h0 hK).2 hE hn
+      (B.subset_of_mem hα hβ) hK hG rfl) (hMK hW) (hMK hI) ((ih' β hβ h0 hK).2 hr) hE hn
   rcases B.index_cases hα with rfl | ⟨β, hβ, rfl⟩ | ⟨h0, hlim⟩
   · exact (ZFSet.notMem_empty _ h0α).elim
   · have h0β : β₀ ⊆ β := by
@@ -360,8 +361,8 @@ theorem catches_extend {I r E β₀ : ZFSet.{u}} (hI : I ∈ M.carrier)
     have hK := res_generic hα (B.index_lt hβ) (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hG
     have hm := ZFSet.mem_insert β β
     by_cases hgood : B.Good β
-    · rcases hB β hβ hgood _ hK with ⟨c, hc, hcol⟩ | hS
-      · exact catches_succ hβ hgood hG hK hc hcol (ih' β hm h0β hK).1
+    · rcases hsucc β hβ hgood G hG hK (ih' β hm h0β hK).2 (ih' β hm h0β hK).1 with h | hS
+      · exact h
       · exact hnn β hm h0β hK fun C hC hCI ↦ no_new_settles hβ hgood hG hK hI hS hC hCI
     · exact hnn β hm h0β hK fun C hC hCI ↦ no_new_bad hβ hgood hG hK hI hC hCI
   · by_cases hno : ∀ K ∈ M.carrier, IsCountableIn M.carrier K → K ⊆ α → ∃ γ ∈ α, K ⊆ γ
@@ -382,7 +383,8 @@ theorem catches_extend {I r E β₀ : ZFSet.{u}} (hI : I ∈ M.carrier)
           ⟨β, hβ, fun _ h ↦ h, fun _ h ↦ h⟩, ⟨β, hβ, fun _ h ↦ h, (hαo.mem hβ).isTransitive _ h⟩]
       have hKγ := res_generic hα (B.index_of_mem hα hγ) (B.subset_of_mem hα hγ) hG
       have hMK : M.carrier ⊆ (M.extend _ hKγ).carrier := subset_genericExtension _ hKγ.one_mem
-      obtain ⟨hc, hrK⟩ := ih' γ hγ h0γ hKγ
+      obtain ⟨hc, hsub⟩ := ih' γ hγ h0γ hKγ
+      have hrK := hsub hr
       have hUγ := extend_res_mono hα (B.index_of_mem hα hγ) (B.index_of_mem hα hβ)
         (B.subset_of_mem hα hγ) hβγ hG hKγ hK hUK
       let Y' := ZFSet.sep (fun ξ ↦ ∀ i ∈ I, ZFSet.pair ξ i ∈ r → i ∈ U) (aleph1In M.carrier)
@@ -399,6 +401,25 @@ theorem catches_extend {I r E β₀ : ZFSet.{u}} (hI : I ∈ M.carrier)
     · push Not at hno
       obtain ⟨K, hK, hKc, hKα, hcof⟩ := hno
       exact catches_limit hα h0 hlim h0α hK hKc hKα hcof hG fun β hβ h0 hK ↦ (ih' β hβ h0 hK).1
+
+/-- The relation used at every stage has a countable colouring or settles relations with values in
+`I`. -/
+@[expose] def Mild (B : Book M) (I : ZFSet.{u}) : Prop :=
+  ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, B.Good β → ∀ K,
+    ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
+      (∃ c ∈ (M.extend _ hK).carrier, Coloured (aleph1In M.carrier) (B.rel hβ K) c) ∨
+      Settles (M.extend _ hK).carrier (aleph1In M.carrier) I (B.rel hβ K)
+
+/-- If the rows of `r` catch `E` in the extension by the stage `β₀`, then they do so at all later
+stages. -/
+theorem catches_extend {I r E β₀ : ZFSet.{u}} (hI : I ∈ M.carrier)
+    (hIc : IsCountableIn M.carrier I) (hB : B.Mild I) (hE : ∀ e ∈ E, e ⊆ I) (hβ₀ : B.Index β₀)
+    {K₀ : Set ZFSet.{u}} (hK₀ : IsGeneric (B.poset hβ₀) K₀) (hr : r ∈ (M.extend _ hK₀).carrier)
+    (h : Catches (aleph1In M.carrier) r E (M.extend _ hK₀).carrier) (α : ZFSet.{u}) :
+    β₀ ⊆ α → ∀ hα : B.Index α, ∀ G, ∀ hG : IsGeneric (B.poset hα) G, B.res G β₀ = K₀ →
+      Catches (aleph1In M.carrier) r E (M.extend _ hG).carrier :=
+  catches_extend_of_succ hI hIc hE hβ₀ hK₀ hr (fun β hβ hgood _ hG hK _ h ↦
+    (hB β hβ hgood _ hK).imp (fun ⟨_, hc, hcol⟩ ↦ catches_succ hβ hgood hG hK hc hcol h) id) h α
 
 end Book
 

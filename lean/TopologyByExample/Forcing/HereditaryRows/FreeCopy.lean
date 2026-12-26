@@ -18,9 +18,8 @@ import all TopologyByExample.Forcing.HechlerIteration.Poset
 Let `S` be a thin relation on `ω₁`. Under the continuum hypothesis the poset of finite free sets
 with finitely many bounded sets to be avoided has a copy on `ω₁`.
 
-* `KeepsCatching`: densely many conditions decide that a named subset of `ω₁` is bounded, or that
-  the rows with indices in it cover some member of a given family of countable sets.
-* `IsCopy.keepsCatching`: the poset has this property for families with spines.
+* `IsCopy.keepsCatching`: densely many conditions decide that a named subset of `ω₁` is bounded, or
+  that the rows with indices in it cover some member of a given family with spines.
 * `IsCopy.countable_antichain`: antichains are countable.
 * `IsCopy.exists_above`: densely many finite free sets have an element above a given ordinal.
 
@@ -35,16 +34,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel
-
-/-- Let `T` be a set of pairs `(ζ, ξ)`, where `ζ` is a condition of the relation `R` on `W` which
-puts `ξ` into a named set. Below each condition there is one which forces that the rows of `r` with
-indices in the named set cover a member of `E`, or that the named set is bounded. -/
-@[expose] def KeepsCatching (N : Set ZFSet.{u}) (W R r E : ZFSet.{u}) : Prop :=
-  ∀ T ∈ N, (∀ ζ ζ' ξ, ZFSet.pair ζ' ζ ∈ R → ZFSet.pair ζ ξ ∈ T → ZFSet.pair ζ' ξ ∈ T) →
-    ∀ η ∈ W, ∃ q ∈ W, ZFSet.pair q η ∈ R ∧
-      ((∃ e ∈ E, ∀ i ∈ e, ∀ q' ∈ W, ZFSet.pair q' q ∈ R → ∃ ρ ∈ W, ZFSet.pair ρ q' ∈ R ∧
-        ∃ ξ ∈ W, ZFSet.pair ρ ξ ∈ T ∧ ZFSet.pair ξ i ∈ r) ∨
-      ∃ γ ∈ W, ∀ ζ ∈ W, ZFSet.pair ζ q ∈ R → ∀ ξ ∈ W, ZFSet.pair ζ ξ ∈ T → γ ∉ ξ)
 
 namespace FreePoset
 

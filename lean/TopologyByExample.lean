@@ -1698,7 +1698,6 @@ public import TopologyByExample.Forcing.HereditaryRows.FreeFormula
 public import TopologyByExample.Forcing.HereditaryRows.FreeLimit
 public import TopologyByExample.Forcing.HereditaryRows.FreePoset
 public import TopologyByExample.Forcing.HereditaryRows.FreeReduction
-public import TopologyByExample.Forcing.HereditaryRows.KeptBook
 public import TopologyByExample.Forcing.HereditaryRows.LimitBelow
 public import TopologyByExample.Forcing.HereditaryRows.Limits
 public import TopologyByExample.Forcing.HereditaryRows.ListedBook
