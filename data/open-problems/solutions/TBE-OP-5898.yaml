@@ -29,8 +29,11 @@ awards:
     points: 120
     notes: >-
       Resolve each point of the Suslin double arrow with a copy of the binary branch
-      compactum of TBE-OP-5935. Distinct annuli get distinct labels, so every convergent
-      sequence is eventually constant. A minimal closed subspace projecting onto the double
-      arrow is ccc and nonseparable. Multiplying by another branch compactum destroys
-      complete normality while retaining countable tightness. This supplies existence
-      opposite the earlier exclusion.
+      compactum of TBE-OP-5935 and give distinct annuli distinct labels. Convergence
+      forces the labels to be eventually constant by sequential discreteness of the
+      fibre. Off the fibre, points close enough to the base point avoid any one fixed
+      label. The sequence therefore stays in the fibre eventually and is eventually
+      constant. A minimal closed subspace projecting onto the double arrow is ccc and
+      nonseparable. Multiplying by another branch compactum destroys complete normality
+      while retaining countable tightness. This supplies existence opposite the earlier
+      exclusion.
