@@ -17,8 +17,9 @@ notes: >-
   choices as last positions. The complements of the corresponding closed sets give open
   γ-covers defeating all diagonal selections. To preserve clopen γ-selection, represent
   clopens by closed sets containing their finite supports in the interior. Enumerate the
-  resulting matrices under CH. Either a row fails to cover an eligible point eventually,
-  or compactness gives refinements preserving all but finitely many available positions
-  in each unused row. Preserve the finitely many exceptions separately and retain the
-  selected diagonal as a requirement for later points. The clopen criterion yields α₂ at
-  zero in the pointwise function space. This gives the negative consistency direction.
+  resulting matrices under CH. If a row misses an eligible point infinitely often,
+  add that point. Otherwise compactness gives refinements preserving all but finitely
+  many available positions across all unused rows together. Preserve the finitely
+  many exceptions separately and retain the selected diagonal as a requirement for
+  later points. The clopen criterion yields α₂ at zero in the pointwise function space.
+  This gives the negative consistency direction.
