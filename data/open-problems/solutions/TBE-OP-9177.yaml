@@ -1,0 +1,20 @@
+problem_id: TBE-OP-9177
+resolution: equivalent
+equivalent_to: TBE-OP-8942
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op9177_iff_op8942
+points: 10
+notes: >-
+  Start with distinct points a and b that no clopen set separates. Attach copies with a
+  at a common root and b at each successive vertex. Each unmarked point becomes another
+  vertex with its own copy, so every clopen set agrees at every vertex with the root.
+  The final topology is T₁ and connected. Compact sets meet each closed copy in a finite
+  set, hence are closed discrete and finite. Upper semicontinuous finite choices of
+  cover indices extend with prescribed choices at a and b, giving point-star
+  refinements. Of uncountably many disjoint copies of this space, some copy survives any
+  countable deletion. Conversely, a totally separated space has the empty set as a
+  dispersion set.
