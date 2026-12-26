@@ -3634,8 +3634,9 @@ dense connected rigid open subspace of the complement.
 - `Theorems/Subspaces/` provides proofs used by embedding queries. `Compacta`, `CorsonKernel`,
   `Symmetric` and `PiBases` treat covering properties, metrizability and π-character.
   `Biconnected`, `Cuts`, `Dispersion` and `LocalOrder` treat connectedness, domain theory and
-  homotopy. `CWDimension` concerns weak infinite dimension. `OrdinalCozero` treats cozero
-  complements. `Arens`, `DoubleArrow`, `Dowker`, `Ordinal`, `Rectangles`, `Ultrafilters` and
+  homotopy. `CWDimension` concerns weak infinite dimension. `OrdinalCozero` and `OrdinalOrder`
+  treat cozero complements and compatible orders on subspaces of ordinals.
+  `Arens`, `DoubleArrow`, `Dowker`, `Ordinal`, `Rectangles`, `Ultrafilters` and
   `Remainder` give explicit placements.
 - Build `TopologyByExample.Wip.SubspaceExperiment` separately for the additional examples and
   elementary results in the [inclusion experiment](../notes/subspaces/README.md).

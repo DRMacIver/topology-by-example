@@ -86,6 +86,7 @@ def _subspace_transfers():
         ("cw-complex", "weakly-infinite-dimensional", "CWDimension",
          "weaklyInfiniteDimensional_of_cw hf"),
         ("ordinal-space", "cozero-complemented", "OrdinalCozero", "cozeroComplemented_of_ordinal hf"),
+        ("ordinal-space", "linearly-orderable", "OrdinalOrder", "linearlyOrderable_of_ordinal hf"),
     ):
         yield _embedding(premise, conclusion, modules + module, ns + term)
     for p, stem, guard, term in (

@@ -4466,6 +4466,7 @@ public import TopologyByExample.Theorems.Subspaces.Dowker
 public import TopologyByExample.Theorems.Subspaces.LocalOrder
 public import TopologyByExample.Theorems.Subspaces.Ordinal
 public import TopologyByExample.Theorems.Subspaces.OrdinalCozero
+public import TopologyByExample.Theorems.Subspaces.OrdinalOrder
 public import TopologyByExample.Theorems.Subspaces.PiBases
 public import TopologyByExample.Theorems.Subspaces.Rectangles
 public import TopologyByExample.Theorems.Subspaces.Remainder
