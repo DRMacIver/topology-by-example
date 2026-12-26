@@ -1,0 +1,36 @@
+problem_id: TBE-OP-10742
+resolution: proved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.binaryChevron10742
+points: 10
+notes: >-
+  Yes. Let κ be the least ordinal of cardinality the continuum. The points of the space are
+  the 0-1 sequences of length at most κ. A basic neighbourhood of x is given by finitely
+  many places below the length of x. It consists of the sequences that agree with x at those
+  places and do not strictly extend x.
+
+  The sequences of full length κ carry the product topology of a Cantor cube with continuum
+  many coordinates. This cube contains βℕ: give each set A of natural numbers its own
+  coordinate, and let an ultrafilter have the bit 1 there exactly when A belongs to it.
+
+  For sequential compactness, take a sequence of points and record the first place where
+  each pair of terms differs. There are only countably many such places, so some subsequence
+  is eventually constant at each of them. The initial segments on which its terms eventually
+  agree fit together into a point z. Infinitely many terms do not strictly extend z, since
+  otherwise the next bit would also be eventually constant. Those terms converge to z.
+
+  For total disconnectedness, suppose a connected set has two points and take the first
+  place where its members vary. If some member ends there, all the others extend it, so it
+  is isolated in the set. Otherwise the value at that place splits the set into two
+  relatively open pieces. Both are impossible.
+
+  The space is compact and T₁ but not Hausdorff, and no example is Hausdorff. In a Hausdorff
+  space a copy of βℕ is closed, so it would be sequentially compact, but βℕ has no
+  nontrivial convergent sequences.
+
+  Testing whole initial segments instead of single places gives the chevron topology of
+  Nyikos (Various topologies on trees). The topology used here is a coarsening of it.

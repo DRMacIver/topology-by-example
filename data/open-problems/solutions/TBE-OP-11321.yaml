@@ -1,0 +1,25 @@
+problem_id: TBE-OP-11321
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_op11321
+points: 10
+notes: >-
+  No. Every hereditarily paracompact compactly generated space is pseudoradial. A set is
+  radially closed if it contains every limit of every transfinite sequence of its points,
+  and a space is pseudoradial if its radially closed sets are closed. Compactly generated
+  means that a set A is closed whenever its preimage under every continuous map from a
+  compact Hausdorff space is closed.
+
+  In a hereditarily paracompact space a subspace is compact exactly when it is sequentially
+  compact. One direction holds because countably compact hereditarily paracompact spaces are
+  sequentially compact, the other because countably compact paracompact spaces are compact.
+  So a radially closed set A meets every compact subspace in a compact set.
+
+  The rest is the argument for TBE-OP-11284. For a continuous map f from a compact Hausdorff
+  space K, the preimage of A meets the intersection of every decreasing well-ordered family
+  of closed sets that each meet it. Applied to closed neighbourhoods of a point of its
+  closure, this shows that the preimage is closed. Hence A is closed.

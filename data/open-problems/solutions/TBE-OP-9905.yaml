@@ -1,12 +1,34 @@
 problem_id: TBE-OP-9905
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsSouslin.tbe_op_9905"
-forcing_declaration: "TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under binary-souslin-tree (witnessed by `suslin-line`)."
-points: 5
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsSouslin.tbe_op_9905"
+    forcing_declaration: "TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under binary-souslin-tree (witnessed by `suslin-line`)."
+    points: 5
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.not_op9905_of_ma
+    forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+    points: 5
+    notes: >-
+      Independent of ZFC: this award shows that there is no such space under Martin's axiom
+      for ℵ₁ dense sets. The first award gives a Souslin line with no countable dispersion
+      set from a binary Souslin tree.
+
+      Under Martin's axiom for ℵ₁ dense sets every linearly orderable space with the
+      countable chain condition is separable, which is the classical argument that there are
+      no Souslin lines. A countable dense set D meets every nonempty open interval, and a
+      connected set with two points x < y contains every point between them, with at least
+      one such point. So no connected set missing D has two points, and D is a countable
+      dispersion set.
