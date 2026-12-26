@@ -64,6 +64,7 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
    - ***Local Homotopy and Paths*** (`local-homotopy`, `v0.1.0`): 20 properties, **6,384** candidates, all with unconditional examples ([notes](local-homotopy-study/research.md)).
    - ***Homology and Networks*** (`homology-and-networks`, `v0.1.0`): 20 properties, **9,408** candidates, all with unconditional examples ([notes](homology-and-networks/research.md)).
    - ***Covers and Domains*** (`covers-and-domains`, `v0.1.0`): 20 properties, **3,336** candidates, all with unconditional examples ([notes](covers-and-domains/research.md)).
+   - ***Sequences and Compact Covers*** (`sequences-and-k-covers`, `v0.1.0`): 20 properties, **20,736** candidates, all with unconditional examples. A second projection, with cardinality at most $\mathfrak c$ in place of strong zero-dimensionality, has between 20,464 and 20,592 combinations, and exactly 20,464 if $2^{\aleph_1}>\mathfrak c$ ([notes](sequences-and-k-covers/research.md)).
    - ***Compactness and Selection Games*** (`compactness-selection-games`, `ambient: [t0]`, no monograph yet): a draft study of 25 properties with **3,819** ZFC witnesses and **1,446** conditional ones among **8,278** candidates. It is `in_progress` until it has a monograph draft, so neither the published site nor the bounds snapshots include it. See the [working note](compactness-selection-games-study/README.md) for the projections and the ranked obligations.
 
 ### Artinian spaces
