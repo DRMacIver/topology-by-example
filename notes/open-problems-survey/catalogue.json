@@ -42382,7 +42382,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 17, Question 3.2 (?395), p. 275",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC, even for compact metrizable X. Finite-codimension generalization of the hyperplane selection problem.",
+      "status_notes": "Disproved on a compact metrizable domain. The construction works for every separable infinite-dimensional real Banach target and needs only kernels of codimension at most one. The defining equation can vanish, so the hyperplane question TBE-OP-0800 requires a separate argument.",
       "rank": 1380,
       "id": "TBE-OP-1380"
     },
