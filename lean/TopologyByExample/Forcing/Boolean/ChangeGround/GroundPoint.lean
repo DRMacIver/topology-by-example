@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Values
-public import TopologyByExample.Forcing.Boolean.Lift
 public import TopologyByExample.Forcing.Boolean.Language
 
 /-!
@@ -31,11 +30,6 @@ open TreePoset
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {M N : CTM.{u}} {P : ForcingPoset V} {G : Set ZFSet.{u}} {p : ZFSet.{u}}
-
-/-- A filter generic over the larger ground also meets every dense set
-in the smaller one. -/
-theorem IsGeneric.of_lift {h : V ⊆ W} (hg : IsGeneric (P.lift h) G) : IsGeneric P G :=
-  IsGeneric.ground (P := P) (h := h) hg
 
 namespace ForcingPoset
 

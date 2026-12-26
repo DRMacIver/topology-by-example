@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Embedding.Composition
+public import TopologyByExample.Forcing.Boolean.Lift
 
 /-!
 # Ground posets viewed in larger transitive models
@@ -29,18 +30,7 @@ variable {V W X : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] [Transi
 namespace ForcingPoset
 
 /-- Regard a ground poset as a forcing in a larger model. -/
-def over (P : ForcingPoset V) (h : V ⊆ W) : ForcingPoset W where
-  P := P.P
-  le := P.le
-  one := P.one
-  P_mem := h P.P_mem
-  le_mem := h P.le_mem
-  one_mem := h P.one_mem
-  one_mem_P := P.one_mem_P
-  le_subset := P.le_subset
-  le_refl := P.le_refl
-  le_trans := P.le_trans
-  le_one := P.le_one
+abbrev over (P : ForcingPoset V) (h : V ⊆ W) : ForcingPoset W := P.lift h
 
 theorem over_self (P : ForcingPoset V) : P.over (Set.Subset.refl V) = P := rfl
 
@@ -51,12 +41,8 @@ end ForcingPoset
 
 variable {P Q R : ForcingPoset V} {G : Set ZFSet.{u}}
 
-theorem IsGeneric.ground {h : V ⊆ W} (hg : IsGeneric (P.over h) G) : IsGeneric P G where
-  subset := hg.subset
-  one_mem := hg.one_mem
-  upward := hg.upward
-  directed := hg.directed
-  meets_dense D hd := hg.meets_dense D (h hd)
+theorem IsGeneric.ground {h : V ⊆ W} (hg : IsGeneric (P.over h) G) : IsGeneric P G :=
+  hg.of_lift
 
 theorem genericExtension_subset_over (h : V ⊆ W) (P : ForcingPoset V) (G : Set ZFSet.{u}) :
     genericExtension V P.P G ⊆ genericExtension W (P.over h).P G := by

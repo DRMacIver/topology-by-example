@@ -49,16 +49,6 @@ structure OmegaCovers (M N : Set ZFSet.{u}) [TransitiveModel M] [TransitiveModel
   exists_cover : ∀ Z ∈ M, ∀ F ∈ N, F ⊆ Z → HasInjectionIn N F (aleph1In N) →
     ∃ C ∈ M, F ⊆ C ∧ C ⊆ Z ∧ HasInjectionIn M C (aleph1In M)
 
-/-- A filter which is generic over a larger model is generic over the smaller one. -/
-theorem IsGeneric.of_lift {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
-    {R : ForcingPoset M} {h : M ⊆ N} {G : Set ZFSet.{u}} (hG : IsGeneric (R.lift h) G) :
-    IsGeneric R G where
-  subset := hG.subset
-  one_mem := hG.one_mem
-  upward := hG.upward
-  directed := hG.directed
-  meets_dense D hD hd := hG.meets_dense D (h hD) hd
-
 namespace OmegaCovers
 
 section Basic

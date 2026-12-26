@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer006
+public import TopologyByExample.Forcing.Layer008
 
 /-!
 # Ground orders in larger transitive models
@@ -23,10 +23,9 @@ working under the direction of David R. MacIver.
 
 universe u
 
-namespace TopologyByExample.Forcing.ForcingPoset
+namespace TopologyByExample.Forcing
 
-open TransitiveModel
-
+namespace ForcingPoset
 
 variable {V W U : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   [TransitiveModel U] (P : ForcingPoset V) (h : V ⊆ W)
@@ -68,4 +67,16 @@ theorem lift_antichain {A : ZFSet.{u}} :
 
 theorem lift_dense {D : ZFSet.{u}} : (P.lift h).IsDense D ↔ P.IsDense D := Iff.rfl
 
-end TopologyByExample.Forcing.ForcingPoset
+end ForcingPoset
+
+/-- A filter which is generic over a larger model is generic over the smaller one. -/
+theorem IsGeneric.of_lift {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
+    {R : ForcingPoset M} {h : M ⊆ N} {G : Set ZFSet.{u}} (hG : IsGeneric (R.lift h) G) :
+    IsGeneric R G where
+  subset := hG.subset
+  one_mem := hG.one_mem
+  upward := hG.upward
+  directed := hG.directed
+  meets_dense D hD hd := hG.meets_dense D (h hD) hd
+
+end TopologyByExample.Forcing
