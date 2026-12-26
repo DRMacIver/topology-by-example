@@ -52545,8 +52545,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 1 (Dow), Question 5, p. 7",
-      "axioms_or_forcing_note": "Kunen proved N* has weak P-points in ZFC (not in the closure of countable subsets); open whether U(omega_1) has points outside the closure of every subset of cardinality <= aleph_1.",
-      "status_notes": "Open (Dow Question 5). Literature check 2026-12-09: reported true by J. Baker and K. Kunen, Limits in the uniform ultrafilters, Trans. Amer. Math. Soc. 353 (2001) 4083-4093 (reported in issue #47; the solution note in Pearl, arXiv:math/0312456, was read); not yet formalised here.",
+      "axioms_or_forcing_note": "Affirmative in ZFC for every infinite regular cardinal in place of ℵ₁.",
+      "status_notes": "Formalised after J. Baker and K. Kunen, Limits in the uniform ultrafilters, Trans. Amer. Math. Soc. 353 (2001), 4083–4093, Theorem 1.2. The uniform ultrafilter is simultaneously κ⁺-good, a weak P-point of order κ⁺ among uniform ultrafilters and of order κ in the entire compactification.",
       "rank": 1739,
       "id": "TBE-OP-1739"
     },

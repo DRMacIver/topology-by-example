@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1739
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.tbeOp1739
+points: 60
+notes: >-
+  Baker and Kunen, Limits in the uniform ultrafilters (2001), Theorem 1.2.
+  For every infinite regular κ the construction gives a κ⁺-good uniform
+  ultrafilter that avoids closures of sets of at most κ other uniform
+  ultrafilters, and of sets of fewer than κ other arbitrary ultrafilters.
+  Taking κ = ℵ₁ gives the stated weak P-point of order ℵ₂ in U(ω₁).
