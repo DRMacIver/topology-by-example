@@ -97,7 +97,6 @@ private theorem nextSet_mem : nextSet ∈ M := by
   have h2 : zfNat.{u} 2 ∈ M := TransitiveModel.trans omega_mem (zfNat_mem_omega 2)
   refine pairSep_mem ?_ rndBinSeqs_mem rndBinSeqs_mem
   zfdef
-  exact CccPrecaliber.defTerm_insert (by zfdef) (by zfdef)
 
 private theorem largeSet_mem : largeSet M ∈ M := by
   have hB : rndBinSeqs.{u} ∈ M := rndBinSeqs_mem
