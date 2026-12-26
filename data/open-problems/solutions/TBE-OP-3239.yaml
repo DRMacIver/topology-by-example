@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3239
+resolution: disproved
+date: '2026-12-26'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Amplifier.op3239
+points: 60
+notes: >-
+  No in ZFC. Arhangel’skiĭ and Tkachenko (2008), second part of Problem 6.4.2,
+  p. 365. Countable g-tightness would imply the Moscow property by translating
+  the Gδ set witnessing depth. Modify Deklan Webster’s TBE-OP-0473 row tests by
+  adding a nonzero test on later rows with finite exceptions. Take the product
+  with the countably supported binary subgroup. Independent row values in the
+  square, together with the exception bits, define a clopen set whose indicator
+  would violate uniform control along a compact cube if extended.
