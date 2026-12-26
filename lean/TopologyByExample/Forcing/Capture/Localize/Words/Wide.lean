@@ -54,18 +54,6 @@ theorem fan (link : Link K n U A) (base : Base M.carrier X S)
     WideStep K X :=
   ⟨Mixes.of_fan link.table link.eq, link.answers, CaptureStep.fan link base traces nodes⟩
 
-/-- The panel of guides supplies the estimate at a marked tree row. -/
-theorem tree (link : CaptureBranch.Link K U A) (base : Base M.carrier X S)
-    (sections : ∀ G, ∀ hg : IsGeneric K.prev.poset G, Sections (M.extend _ hg).carrier X)
-    (panel : ∀ G, ∀ hg : IsGeneric K.prev.poset G, CaptureBranch.Panel (M.extend _ hg).carrier
-      (aleph1In M.carrier) (apply (val G U) (aleph1In M.carrier)) S
-      (tests (M.extend _ hg).carrier X S) (val G U))
-    (lists : ∀ G, ∀ hg : IsGeneric K.prev.poset G,
-      CaptureBranch.AllLists M.carrier (M.extend _ hg).carrier (aleph1In M.carrier) S
-        (tests (M.extend _ hg).carrier X S) (val G U)) :
-    WideStep K X :=
-  ⟨link.table.mixes link.eq, link.answers, CaptureStep.tree link base sections panel lists⟩
-
 /-- Forget the extra parameters. -/
 theorem scalar (h : WideStep K X) (hx : X ∈ M.carrier) : WideStep K ∅ :=
   ⟨h.mixes, h.answers, h.estimate.scalar hx⟩
