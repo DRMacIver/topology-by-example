@@ -1,0 +1,22 @@
+problem_id: TBE-OP-2327
+resolution: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpFort.op2327
+notes: >-
+  No in ZFC. V. V. Tkachuk, A Cp-Theory Problem Book, Functional
+  Equivalencies (2016), Open Problem 4.1.4, p. 650, attributed to
+  Tkachenko (1985). Take the one-point compactification of two
+  discrete copies of the countable ordinals. For each ordinal, use
+  one cozero function to detect whether a coordinate in the first copy
+  up to that ordinal differs from the function's value at infinity.
+  Divide its absolute value by the sum of absolute values of the
+  detector, the corresponding coordinate of the second copy and the
+  value at infinity. The common domain is dense. The image contains
+  the compact family of ordinal tail indicators, including zero, where
+  zero is a closure point of the nonempty tails but of no countable
+  family of them.
