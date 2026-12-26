@@ -89,30 +89,6 @@ private theorem exists_dense_code (Q : ForcingPoset N) {π 𝒟 : ZFSet.{u}} (h�
 
 end Transfer
 
-/-- The first factor of a ccc product is ccc. -/
-private theorem thinIn_fst_of_prod {N : Set ZFSet.{u}} [TransitiveModel N] {Q T : ForcingPoset N}
-    (h : HasCCC N (b3ProdPoset Q T)) : ThinIn N Q := by
-  intro A hA hAQ ha
-  let R (q x : ZFSet.{u}) := ∃ t ∈ ({T.one} : ZFSet.{u}), x = ZFSet.pair q t
-  have hone := singleton_mem T.one_mem
-  have hR : Definable2 N R := ((Delta0Pred.bex_const trans hone
-    (Delta0Pred.isPair trans nonempty 1 0 2)).toDefinable).of_iff fun _ _ ↦ Iff.rfl
-  refine SouslinPair.countable_of_relation hA (prod_mem hA hone)
-    (h _ (prod_mem hA hone) ⟨fun x hx ↦ ?_, fun x hx y hy hne hc ↦ ?_⟩) hR
-    (fun q hq ↦ ⟨_, ZFSet.pair_mem_prod.mpr ⟨hq, ZFSet.mem_singleton.mpr rfl⟩, _,
-      ZFSet.mem_singleton.mpr rfl, rfl⟩) fun p _ q _ x _ h1 h2 ↦ ?_
-  · obtain ⟨q, hq, t, ht, rfl⟩ := ZFSet.mem_prod.mp hx
-    exact ZFSet.pair_mem_prod.mpr ⟨hAQ hq, ZFSet.mem_singleton.mp ht ▸ T.one_mem_P⟩
-  · obtain ⟨q, hq, t, ht, rfl⟩ := ZFSet.mem_prod.mp hx
-    obtain ⟨p, hp, s, hs, rfl⟩ := ZFSet.mem_prod.mp hy
-    obtain rfl := ZFSet.mem_singleton.mp ht
-    obtain rfl := ZFSet.mem_singleton.mp hs
-    exact ha q hq p hp (fun he ↦ hne (he ▸ rfl)) ((b3ProdPoset_compat_iff (hAQ hq) T.one_mem_P
-      (hAQ hp) T.one_mem_P).mp hc).1
-  · obtain ⟨t, -, rfl⟩ := h1
-    obtain ⟨s, -, he⟩ := h2
-    exact (ZFSet.pair_inj.mp he).1
-
 variable {M : CTM.{u}} {book : ZFSet.{u}} (hB : book ∈ M.carrier)
   (hf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
 
@@ -330,7 +306,7 @@ theorem martinAxiomFor_extension (hC : IsCode T θ Λ f g) (hT : HasCCC M.carrie
   have hth : RelThin N (aleph1In M.carrier) le := by
     refine relThin_of_thinIn (Q := Q) (fun A hA hAQ ha ↦ ?_) Q.P_mem hπ hπf
       fun ξ hξ η hη p q hp hq ⟨r, hr, hrp, hrq⟩ ↦ ?_
-    · exact thinIn_fst_of_prod hQ A hA hAQ ha
+    · exact hasCCC_of_prod hQ A hA ⟨hAQ, ha⟩
     · have hn := isFunction_of_isFunc hπf
       obtain ⟨ζ, hζ, rfl⟩ := hπs r hr
       rw [← apply_eq_of_mem hn hp] at hrp

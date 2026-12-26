@@ -74,6 +74,28 @@ theorem prod_hasCCC_comm {N : Set ZFSet.{u}} [TransitiveModel N] {P T : ForcingP
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     rfl
 
+/-- The first factor of a ccc product is ccc. -/
+theorem hasCCC_of_prod {N : Set ZFSet.{u}} [TransitiveModel N] {Q T : ForcingPoset N}
+    (hp : HasCCC N (b3ProdPoset Q T)) : HasCCC N Q := by
+  intro A hA hanti
+  have hA' := prod_mem hA (singleton_mem T.one_mem)
+  refine SouslinPair.countable_of_relation hA hA' (hp _ hA' ⟨fun x hx ↦ ?_, fun x hx y hy hne hc ↦
+    ?_⟩) (R := fun p x ↦ ∃ t ∈ ({T.one} : ZFSet.{u}), x = ZFSet.pair p t)
+      ((Delta0Pred.bex_const trans (singleton_mem T.one_mem)
+        (Delta0Pred.isPair trans nonempty 1 0 2)).toDefinable.of_iff fun _ _ ↦ Iff.rfl)
+          (fun p hp ↦ ⟨_, ZFSet.pair_mem_prod.mpr ⟨hp, ZFSet.mem_singleton.mpr rfl⟩, _,
+            ZFSet.mem_singleton.mpr rfl, rfl⟩) ?_
+  · obtain ⟨p, hp, t, ht, rfl⟩ := ZFSet.mem_prod.mp hx
+    exact ZFSet.pair_mem_prod.mpr ⟨hanti.1 hp, ZFSet.mem_singleton.mp ht ▸ T.one_mem_P⟩
+  · obtain ⟨p, hp, t, ht, rfl⟩ := ZFSet.mem_prod.mp hx
+    obtain ⟨q, hq, t', ht', rfl⟩ := ZFSet.mem_prod.mp hy
+    obtain rfl := ZFSet.mem_singleton.mp ht
+    obtain rfl := ZFSet.mem_singleton.mp ht'
+    exact hanti.2 p hp q hq (fun he ↦ hne (he ▸ rfl)) ((b3ProdPoset_compat_iff (hanti.1 hp)
+      T.one_mem_P (hanti.1 hq) T.one_mem_P).mp hc).1
+  · rintro p - q - x - ⟨t, -, rfl⟩ ⟨t', -, he⟩
+    exact (ZFSet.pair_inj.mp he).1
+
 end Product
 
 section Iteration

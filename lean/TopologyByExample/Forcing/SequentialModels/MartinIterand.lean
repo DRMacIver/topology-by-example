@@ -138,11 +138,6 @@ theorem onePoset_prod_hasCCC {N : Set ZFSet.{u}} [TransitiveModel N] {T : Forcin
     obtain ⟨e', he', rfl⟩ := h'
     rw [ZFSet.mem_singleton.mp he, ZFSet.mem_singleton.mp he']
 
-/-- The first factor of a ccc product is ccc. -/
-theorem hasCCC_of_prod {N : Set ZFSet.{u}} [TransitiveModel N] {Q T : ForcingPoset N}
-    (h : HasCCC N (b3ProdPoset Q T)) : HasCCC N Q :=
-  fun A hA ha ↦ thinIn_fst_of_prod h A hA ha.1 ha.2
-
 section Properties
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {T : ForcingPoset M} {θ Λ : ZFSet.{u}}

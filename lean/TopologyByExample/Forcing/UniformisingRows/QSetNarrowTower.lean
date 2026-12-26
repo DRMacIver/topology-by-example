@@ -161,7 +161,7 @@ private theorem exists_product_model (sh : Bool) : ∃ N : CTM.{u},
     · refine iff_of_false Bool.false_ne_true (not_not_intro ⟨S, hN.subset (hV hS), ?_⟩)
       obtain rfl := hU2 rfl
       exact isBinarySouslinTreeIn_of_hasCCC hN.subset hN.aleph1 (hV hS) hSV
-        (HechlerSouslin.hasCCC_of_prod (Q := (b3SouslinTreePoset S (hV hS) hSV).lift hN.subset)
+        (hasCCC_of_prod (Q := (b3SouslinTreePoset S (hV hS) hSV).lift hN.subset)
           (T := (nsvProdPoset V₀.carrier (V₀.extend _ hGc).carrier hV hB hc).lift hN.subset)
             hN.thin)
     · exact iff_of_true rfl (hN.not_existsBinarySouslinTreeIn rfl hI hIc

@@ -183,7 +183,7 @@ theorem martinAxiomFor_extension (hI : I.Lawful) (hC : IsCode T θ Λ f g) (hT :
   have hth : RelThin N (aleph1In M.carrier) le := by
     refine relThin_of_thinIn (Q := Q) (fun A hA hAQ ha ↦ ?_) Q.P_mem hπ hπf
       fun ξ hξ η hη p q hp hq ⟨r, hr, hrp, hrq⟩ ↦ ?_
-    · exact thinIn_fst_of_prod hQ A hA hAQ ha
+    · exact hasCCC_of_prod hQ A hA ⟨hAQ, ha⟩
     · have hn := isFunction_of_isFunc hπf
       obtain ⟨ζ, hζ, rfl⟩ := hπs r hr
       rw [← apply_eq_of_mem hn hp] at hrp

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactnessFails.WideStage
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.CoherentTree.Iteration
 import TopologyByExample.Forcing.SubOstaszewski.Iteration
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.HechlerSplitting.TwinExtend
@@ -793,31 +794,6 @@ theorem pointPoset_ccc (M : Set ZFSet.{u}) [TransitiveModel M] : HasCCC M (point
   fun _ hA h ↦ isCountableIn_of_subset hA (pointPoset M).P_mem h.1
     (isCountableIn_singleton (empty_mem M))
 
-/-- If the product of two posets is ccc, then so is the first factor. -/
-theorem hasCCC_of_prod {M : Set ZFSet.{u}} [TransitiveModel M] {P T : ForcingPoset M}
-    (h : HasCCC M (b3ProdPoset P T)) : HasCCC M P := by
-  intro A hA ha
-  have h1 : {T.one} ∈ M := singleton_mem T.one_mem
-  obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable (M := M)
-    (P := fun x y ↦ y = ZFSet.pair x T.one) hA (prod_mem hA h1)
-    (((PureDelta0.isPair.{u} 0 2 1).toDefinable2 (M := M) [T.one] (by simp [T.one_mem])).of_iff
-      fun _ _ ↦ Iff.rfl) fun x hx ↦
-        ⟨_, ZFSet.pair_mem_prod.mpr ⟨hx, ZFSet.mem_singleton.mpr rfl⟩, rfl⟩
-  have hfn := isFunction_of_isFunc hff
-  refine isCountableIn_of_hasInjectionIn hA (prod_mem hA h1)
-    ⟨f, hf, hff, fun x hx y hy z _ h1 h2 ↦ (ZFSet.pair_inj.mp (((hfs x hx).symm.trans
-      ((apply_eq_of_mem hfn h1).trans (apply_eq_of_mem hfn h2).symm)).trans (hfs y hy))).1⟩
-    (h _ (prod_mem hA h1) ⟨fun z hz ↦ ?_, ?_⟩)
-  · obtain ⟨p, hp, t, ht, rfl⟩ := ZFSet.mem_prod.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨ha.1 hp, ZFSet.mem_singleton.mp ht ▸ T.one_mem_P⟩
-  · intro z hz w hw hne hzw
-    obtain ⟨p, hp, t, ht, rfl⟩ := ZFSet.mem_prod.mp hz
-    obtain ⟨q, hq, s, hs, rfl⟩ := ZFSet.mem_prod.mp hw
-    obtain rfl := ZFSet.mem_singleton.mp ht
-    obtain rfl := ZFSet.mem_singleton.mp hs
-    exact ha.2 p hp q hq (fun h ↦ hne (h ▸ rfl))
-      ((b3ProdPoset_compat_iff (ha.1 hp) T.one_mem_P (ha.1 hq) T.one_mem_P).mp hzw).1
-
 section CTM
 
 variable {M : CTM.{u}} (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
@@ -868,7 +844,7 @@ theorem ccc (α : ZFSet.{u}) (hα : α ∈ insert I.L I.L)
     (hS : ∀ (β : ZFSet.{u}) (hβ : β ∈ I.L), β ∈ α →
       I.StageCCC hb hbf (pointPoset M.carrier) hβ) :
     HasCCC M.carrier (I.poset book hb hbf α hα) :=
-  hasCCC_of_prod (I.prod_ccc hb hbf _ (pointPoset_ccc _) α hα hS)
+  CoherentTree.hasCCC_of_prod (I.prod_ccc hb hbf _ (pointPoset_ccc _) α hα hS)
 
 /-- A σ-centred iterand has the countable chain condition in every further extension. -/
 theorem stageCCC_of_sigmaCentred (T : ForcingPoset M.carrier) {β : ZFSet.{u}} (hβ : β ∈ I.L)

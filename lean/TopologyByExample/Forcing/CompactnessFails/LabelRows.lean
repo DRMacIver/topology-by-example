@@ -120,7 +120,7 @@ theorem realised_narrow_qset_noTree_towerFamily :
   have hv : Values (M.extend P hG) := ⟨hc', hp', hs, hb, hC, hn⟩
   have hT := LongMixedTower.not_existsBinarySouslinTreeIn_of_martin
     fun Q hQc hQt hQi 𝒟 h𝒟 h𝒟i h𝒟d ↦ hMA Q hQi (fun π hπ l hπf hπ0 hπs hl ↦
-      LongMixedTower.admissible_point (Frame.hasCCC_of_prod hQc) hQt hπ hπf hπ0 hπs hl) 𝒟 h𝒟 h𝒟i
+      LongMixedTower.admissible_point (hasCCC_of_prod hQc) hQt hπ hπf hπ0 hπs hl) 𝒟 h𝒟 h𝒟i
         h𝒟d
   exact ⟨_, hv.holds_qset hQ (by simpa using hT), hc',
     (hd.keeps.trans (keepsCardinals_of_ccc M P hP hG)).largeTowerFamilyIn ht hCH hc'.2⟩
