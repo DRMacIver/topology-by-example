@@ -1745,6 +1745,7 @@ public import TopologyByExample.Spaces.Bouquets
 public import TopologyByExample.Spaces.ConnectedNoSequences
 public import TopologyByExample.Spaces.BaloghLayers
 public import TopologyByExample.Spaces.BaloghSpaces
+public import TopologyByExample.Spaces.BardylaOsipov
 public import TopologyByExample.Spaces.BaseLevels
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinFort

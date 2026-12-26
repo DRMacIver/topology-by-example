@@ -2876,6 +2876,12 @@ profile and the closed-tail obstruction. `Theorems/DiscreteFamilies.lean` is
 the reusable indexed-family interface; `FullNormalCountableParacompact.lean`
 proves countable paracompactness from point-star refinements.
 
+`Theorems/BardylaOsipov.lean` proves the uniform κ-bounded example theorem
+and its converse for T₁ targets. `Spaces/BardylaOsipov.lean` gives the
+construction for each cardinal, including the strongly connected
+ω-bounded regular space. The plank, finite-list topology and Wallman
+extension are separate modules under `Theorems/BardylaOsipov/`.
+
 `Theorems/KojmanShelah/Scale` constructs a cofinal scale on an infinite
 subproduct of the finite alephs using club guessing and exact upper bounds.
 `Spaces/KojmanShelah.lean` uses it to construct a collectionwise normal
