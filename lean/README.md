@@ -76,6 +76,15 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   counts, using the cardinal sequences of `PartitionLarge`. See the
   [full classification](../notes/partitions/README.md) for the replay.
 
+### Initial chains and countable tightness
+
+`Spaces.InitialChains` constructs a first countable nonseparable compact
+Gδ space from the initial chains of the walk tree. A neighbourhood can
+require a chain to reach a level or omit a node. `Spaces.CompactGDeltaTightness`
+adjoins a point to the product of a nonseparable space with the cofinite
+naturals. The new point has uncountable tightness, and the construction
+preserves compactness, T₁ and the Gδ property.
+
 ### Scott spaces of trees
 
 * `Spaces.SupportScottTree` defines labels and nested supports.
@@ -87,6 +96,10 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 
 ### Compact tests and homeomorphism actions
 
+* `Operators.SumKThree` proves that the compact Hausdorff subspace test
+  passes to closed subspaces and is preserved by disjoint sums.
+  `Spaces.InjectiveMADTests` shows that the compactification of the
+  injectively labelled family fails this test and is strategically Rothberger.
 * `Theorems.FiniteLowerCore` relates the core compactness of a space to
   that of its finite lower Vietoris space. `Spaces.QueryCylinderWords`
   constructs a countable base space using closed subsets of the binary
@@ -706,7 +719,10 @@ the space modules `CountableFenceFan`, `MADRationalCylinder`, `CocountableHedgeh
 extension. `Theorems/LocalCompactStars.lean` gives strong paracompactness from local
 relative compactness and para-Lindelöfness.
 `Theorems/KThreeSequential.lean` and `Theorems/KThreeTight.lean` test closures on
-compact Hausdorff subsets. `Spaces/CornerCube.lean` modifies the cube topology
+compact Hausdorff subsets. `Theorems/KThreeSobriety.lean` proves that Noetherian
+subspaces of k₃-spaces are finite and derives sobriety for hereditarily
+paracompact k₃-spaces and for k₃-spaces that are W-spaces.
+`Spaces/CornerCube.lean` modifies the cube topology
 at one corner to separate local arc connectedness from arc connectedness.
 `Spaces/CocompactOrdinal.lean` separates the compact map and compact subspace
 tests in a space with unique sequential limits.
@@ -1179,6 +1195,17 @@ and have a non-Menger square.
   Franklin–Rajagopalan space, in ZFC a separable, first countable, normal, zero-dimensional space
   that is not Lindelöf; countably (and sequentially) compact iff `𝔱 = ℵ₁`; not completely normal
   when `𝔠 < 2 ^ ℵ₁`. Its sum with `ℕ` is in `FranklinRajagopalanSums.lean`.
+- `TopologyByExample/Spaces/PinchedCylinders.lean` joins successive marked lines
+  of a cylinder at integer heights. It classifies the path components over a totally
+  separated space and characterises normality of the quotient.
+  `PinchedCylinderActions.lean` studies the action of height changes.
+  `PinchedCylinderCuts.lean` and `PinchedCylinderComponents.lean` relate isolated
+  points and unmarked lines to cut points, homogeneity and zeroth homology.
+  `PinchedCylinderDimension.lean` bounds covering dimension using two closed pieces.
+  `PinchedCylinderExamples.lean` applies the construction to the natural numbers,
+  the rationals, the Cantor set and the first `ω₁` levels of the Franklin–Rajagopalan
+  space. The last example gives the ZFC witness in
+  `OpenProblems/Resolved/PinchedCylinderSolution.lean` for TBE-OP-11693.
 - `TopologyByExample/Spaces/FranklinRajagopalanPoint.lean`: the Franklin–Rajagopalan space with a
   point at infinity on the integers: separable, sequentially compact, totally separated (so
   Urysohn), not regular, not compact, not first countable.
@@ -2090,6 +2117,13 @@ arc connectedness of indiscrete locally arc-connected spaces.
 
 ## Products of Menger spaces
 
+Under CH, `Spaces/WidePackets`, `Spaces/WideVariations` and
+`Spaces/WideMenger` construct a Menger space of weight greater than
+the continuum, as a subspace of a Cantor cube. Permutations of columns allow
+simultaneous finite changes to a row on a countable projection. These
+changes give finite selections from a sequence of open covers which
+miss only countably many rows.
+
 `Theorems/MillerProductPrinciples` states three combinatorial hypotheses.
 Reaping and grouping give a family of at most ℵ₁ pointwise bounds for
 natural-valued sequences with open sublevel sets in each coordinate.
@@ -2111,6 +2145,11 @@ the real line and shows that the union fails even finite selection
 from γ-covers to ω-covers. Under Menger productivity,
 `MillerConsequencesGamma` gives countable additivity of this selection
 principle for subspaces of separable metrizable spaces.
+
+`Theorems/WeakGrouping.lean` selects large covers in Rothberger spaces
+with countable ω-subcovers and groups large covers into finite intervals
+using the selection principle U_fin(𝒪, Ω). Under CH the sum Luzin set then
+satisfies S₁(Ω, 𝒪_{ω-gp}) but not S₁(Ω, Ω) (`OpenProblems/Resolved/WeaklyGroupableLuzin`).
 
 ## Proper forcing and the Laver model
 
@@ -2891,6 +2930,11 @@ ccc poset has an uncountable centred subfamily, and `SzentmiklossyFirstCountable
 for Szentmiklóssy's theorem: under `MA(ℵ₁)` a regular hereditarily Lindelöf first-countable space
 (in particular one with a point-countable base) is separable.
 
+`Theorems/LocallyCountableClopens.lean` gives a clopen base in a regular
+locally countable space. `Theorems/LocallyCountableCube.lean` maps an uncountable
+locally countable zero-dimensional space into a Boolean cube so that adjoining
+the origin yields a Lindelöf space with a non-Gδ point.
+
 `Theorems/MrowkaBoundingNonEmbedding.lean` proves the Bardyla–Nyikos–Zdomskyy example: an almost disjoint
 family on `ℕ` (the columns and the graphs of a prefix-coded unbounded family) whose Mrówka space has
 weight at most `𝔟` and embeds in no Hausdorff first-countable countably compact space.
@@ -3413,6 +3457,8 @@ metacompact separation ladder.
 requiring the removed set to be closed or nonempty, and proves its basic
 implications and homeomorphism invariance. `Theorems/PolishBiconnectedDispersion`
 proves that every Polish biconnected space has this property.
+`Theorems/GoSpaceDispersion` produces a countable dispersion set in
+every separable generalized ordered space.
 `Theorems/CdhInterpolation` moves countable sets into prescribed dense sets
 in second-countable CDH spaces. It gives dispersion sets and, in the nontrivial
 biconnected Polish case, closed separators inside every dense set. It also proves
@@ -3591,6 +3637,11 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
 - `Theorems/HomeomorphismGroupSums.lean`: a preconnected summand lacking a clopen-hereditary
   property of the other summand is invariant under every homeomorphism of the sum, so the group
   splits; `Theorems/HomeomorphismGroupSums/Records.lean` states the resulting transfers.
+- `Operators/CofinitePointTests.lean` and `Operators/CofinitePointDimension.lean`
+  treat k₃, the Rothberger game and covering dimension in cofinite-point extensions.
+  `Theorems/CofinitePointHomology.lean` detects nonzero first homology using an
+  ordered chart. `Theorems/OpenSphere.lean` shows that a T₁ space containing
+  an open sphere of dimension at least two cannot be aspherical.
 - `Operators/CofinitePointHomeoTransfers.lean`: in the cofinite-point extension of an infinite
   Hausdorff space without isolated points, the added point is fixed, so the homeomorphism groups
   agree; `…/Records.lean` states the transfers.
@@ -3925,6 +3976,10 @@ construction or its results.
 - `Spaces/UltrafilterLevelsAnalytic`: the tower of free ultrafilters is not K-analytic.
 - `Spaces/WideSetLayers`: layers of points attached to wide subsets of a Cantor cube.
 - `Theorems/BaireChoquetProduct`: the product of a Baire space and a strongly Choquet space.
+- `Spaces/ClosedDouble`: two copies of a space identified off a closed set.
+- `Spaces/MooreSheets`: a Rothberger space with Gδ points that is not subparacompact.
+- `Spaces/ThreeSheets`: two outer sheets and a middle sheet over a Lindelöf space.
+- `Theorems/HereditaryLayers`: hereditarily paracompact spaces with Gδ points are subparacompact.
 - `Theorems/BoundedCoversProduct`: groupable ω-subcovers in products with Lindelöf P-spaces.
 - `Theorems/CapturingSums`: sums with a space whose compact sets are captured.
 - `Theorems/CompactProductGames`: compact cover games on products with a compact factor.
@@ -3959,3 +4014,37 @@ General results extracted from solutions of open problems:
 - `Theorems/LineCircleSubgroups`: a Hausdorff group containing the line and the circle contains a closed square.
 - `Theorems/RaikovCompleteAbelian`: complete abelian topological groups are closed in every Hausdorff group.
 - `Theorems/StoneCechDimension`: the Stone–Čech compactification of a normal space keeps the covering dimension bound.
+
+### Local homotopy and paths
+
+- `Theorems/LocalHomotopySum` gives the disjoint sum laws for the two open basis
+  conditions, $LC$ and $LC^1$.
+- `Theorems/LocalHomotopyExtension` shows that a contractible open basis passes
+  in both directions across an open extension.
+- `Theorems/LocalHomotopyProduct` proves the product laws for the two bases and $LC$,
+  including preservation of $LC$ by retracts.
+- `Theorems/LocalProductPaths` obtains injective paths locally in a product from
+  one factor without isolated points.
+- `Theorems/NeighbourhoodRetracts` lifts a retract to a product by choosing
+  a common second coordinate for the whole section.
+- `Spaces/DescendingSpheres` describes the specialisation order and the
+  countable compact open basis of the descending two-spheres.
+- `Spaces/DescendingSpheresLC` contracts the next basic neighbourhood
+  inside the current one.
+- `Spaces/DescendingSpheresModel` gives the basic tails the homotopy type of
+  McCord's six-point two-sphere and exhibits a retract in every neighbourhood.
+- `Spaces/DescendingSpheresProperties` proves local simple connectedness and the
+  obstruction to weak local contractibility, also in the product with the right order interval.
+- `Spaces/DescendingCirclesProduct` gives a countable compact open basis and paths
+  in the descending circles and lifts the four-point retract to the product.
+
+### Homology and networks
+
+- `Spaces/BooleanCharacterGroup` constructs the countable group of finite sums
+  of coordinate projections and proves sequential discreteness for pointwise
+  convergence of continuous additive maps from a compact group to a discrete group.
+- `Spaces/BooleanCharacterFan` distinguishes the two countable fan tightness
+  properties on this group by using disjoint infinite blocks of coordinates.
+- `Theorems/OpenExtensionFan` transports both fan tightness conditions across
+  an open extension.
+- `Theorems/SumPiWeight` characterizes countable π-weight of a topological sum.

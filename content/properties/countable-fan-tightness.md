@@ -1,6 +1,6 @@
 ---
 name: Countable fan tightness
-role: secondary
+role: main
 lean: TopologyByExample.FanTightness .fin X
 lean_invariant: TopologyByExample.FanTightness.invariant
 forms:

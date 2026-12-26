@@ -1356,9 +1356,11 @@ public import TopologyByExample.Operators.CocountableExtensionGames
 public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofinitePointCompactTests
+public import TopologyByExample.Operators.CofinitePointDimension
 public import TopologyByExample.Operators.CofinitePointEscape
 public import TopologyByExample.Operators.CofinitePointHomeoTransfers
 public import TopologyByExample.Operators.CofinitePointHomeoTransfers.Records
+public import TopologyByExample.Operators.CofinitePointTests
 public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CoherentRetract
 public import TopologyByExample.Operators.ConnectorCore
@@ -1426,6 +1428,7 @@ public import TopologyByExample.Operators.SubsetRefinement
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.SumCompactCovers
 public import TopologyByExample.Operators.SumExtendedTransfers
+public import TopologyByExample.Operators.SumKThree
 public import TopologyByExample.Operators.SumReflection
 public import TopologyByExample.Operators.SumPreconnected
 public import TopologyByExample.Operators.SumRetractProperties
@@ -1883,6 +1886,7 @@ public import TopologyByExample.Spaces.CombFortRigid
 public import TopologyByExample.Spaces.CompactCantorBiconnected
 public import TopologyByExample.Spaces.CompactChainSpaces
 public import TopologyByExample.Spaces.CompactDoublePowerStar
+public import TopologyByExample.Spaces.CompactGDeltaTightness
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch12SuslinFedorchuk77
@@ -2219,7 +2223,9 @@ public import TopologyByExample.Spaces.IndecomposableExamples
 public import TopologyByExample.Spaces.IndependentPowerset
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.InfiniteCage
+public import TopologyByExample.Spaces.InitialChains
 public import TopologyByExample.Spaces.InjectiveMADCompact
+public import TopologyByExample.Spaces.InjectiveMADTests
 public import TopologyByExample.Spaces.IntegerBroom
 public import TopologyByExample.Spaces.IntegerGroup
 public import TopologyByExample.Spaces.InterlockingInterval
@@ -2702,6 +2708,7 @@ public import TopologyByExample.Theorems.ArtinianTwinMotion
 public import TopologyByExample.Theorems.ArtinianUnit
 public import TopologyByExample.Theorems.ArtinianUnitEuler
 public import TopologyByExample.Theorems.ArtinianUnitFixed
+public import TopologyByExample.Theorems.CofinitePointHomology
 public import TopologyByExample.Theorems.CofiniteProfiles
 public import TopologyByExample.Theorems.CompactOpenShifts
 public import TopologyByExample.Theorems.ContactWeight
@@ -2886,6 +2893,7 @@ public import TopologyByExample.Theorems.PCompactTests
 public import TopologyByExample.Theorems.CutPointDensity
 public import TopologyByExample.Theorems.KThreeTight
 public import TopologyByExample.Theorems.KThreeSequential
+public import TopologyByExample.Theorems.KThreeSobriety
 public import TopologyByExample.Theorems.LocalCompactStars
 public import TopologyByExample.Theorems.MarkedSheetsCorollaries
 public import TopologyByExample.Theorems.MarkedGraphTree
@@ -3172,6 +3180,7 @@ public import TopologyByExample.Theorems.MixedPowersJoinSpectrum
 public import TopologyByExample.Theorems.NetworkHemicompact
 public import TopologyByExample.Theorems.NormalDisjointExtent
 public import TopologyByExample.Theorems.OpenExpansions
+public import TopologyByExample.Theorems.OpenSphere
 public import TopologyByExample.Theorems.OpenOrbitCellularity
 public import TopologyByExample.Theorems.OpenOrbitCompactGames
 public import TopologyByExample.Theorems.OpenOrbitStrategies
@@ -4673,6 +4682,7 @@ public import TopologyByExample.Theorems.GenericFixedPoints
 public import TopologyByExample.Theorems.GenericPairs
 public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.GoSpaceAndStronglyParacompact
+public import TopologyByExample.Theorems.GoSpaceDispersion
 public import TopologyByExample.Theorems.GoSpaceMonotonicallyNormal
 public import TopologyByExample.Theorems.GoodManifoldPairs
 public import TopologyByExample.Theorems.GridProperties
@@ -4848,6 +4858,8 @@ public import TopologyByExample.Theorems.LocallyCompactCategory
 public import TopologyByExample.Theorems.LocallyCompactMA
 public import TopologyByExample.Theorems.LocallyCompactReductions
 public import TopologyByExample.Theorems.LocallyCompactTightness
+public import TopologyByExample.Theorems.LocallyCountableClopens
+public import TopologyByExample.Theorems.LocallyCountableCube
 public import TopologyByExample.Theorems.LocallyCountableLayers
 public import TopologyByExample.Theorems.LongCycles
 public import TopologyByExample.Theorems.LutzerGDeltaDiagonal
@@ -5886,6 +5898,9 @@ public import TopologyByExample.Spaces.BridgedRealLines
 public import TopologyByExample.Spaces.CantorTreeRefinement
 public import TopologyByExample.Spaces.FrontierSpaces
 public import TopologyByExample.Spaces.FrontierSpaces2
+public import TopologyByExample.Spaces.FrontierSpaces3
+public import TopologyByExample.Spaces.FrontierSpaces4
+public import TopologyByExample.Spaces.FrontierSpaces5
 public import TopologyByExample.Spaces.LayeredPairSpaces
 public import TopologyByExample.Theorems.BoundedFunctionRFactorizable
 public import TopologyByExample.Theorems.CdhMetrizable
@@ -5895,15 +5910,26 @@ public import TopologyByExample.Theorems.FrontierTheorems1
 public import TopologyByExample.Theorems.FrontierTheorems2
 public import TopologyByExample.Theorems.FrontierTheorems3
 public import TopologyByExample.Theorems.FrontierTheorems4
-public import TopologyByExample.Theorems.LineCircleSubgroups
-public import TopologyByExample.Theorems.RaikovCompleteAbelian
-public import TopologyByExample.Theorems.StoneCechDimension
-import TopologyByExample.Theorems.FrontierTheorems5
-import TopologyByExample.Spaces.FrontierSpaces3
-import TopologyByExample.Theorems.FrontierTheorems6
-import TopologyByExample.Spaces.FrontierSpaces4
-public import TopologyByExample.Spaces.FrontierSpaces5
+public import TopologyByExample.Theorems.FrontierTheorems5
+public import TopologyByExample.Theorems.FrontierTheorems6
 public import TopologyByExample.Theorems.FrontierTheorems7
 public import TopologyByExample.Theorems.FrontierTheorems8
 public import TopologyByExample.Theorems.FrontierTheorems9
 public import TopologyByExample.Theorems.FrontierTheorems10
+public import TopologyByExample.Theorems.LineCircleSubgroups
+public import TopologyByExample.Theorems.RaikovCompleteAbelian
+public import TopologyByExample.Theorems.StoneCechDimension
+public import TopologyByExample.Theorems.LocalHomotopySum
+public import TopologyByExample.Theorems.LocalHomotopyExtension
+public import TopologyByExample.Theorems.LocalHomotopyProduct
+public import TopologyByExample.Theorems.LocalProductPaths
+public import TopologyByExample.Theorems.NeighbourhoodRetracts
+public import TopologyByExample.Spaces.DescendingSpheres
+public import TopologyByExample.Spaces.DescendingSpheresLC
+public import TopologyByExample.Spaces.DescendingSpheresModel
+public import TopologyByExample.Spaces.DescendingSpheresProperties
+public import TopologyByExample.Spaces.DescendingCirclesProduct
+public import TopologyByExample.Spaces.BooleanCharacterGroup
+public import TopologyByExample.Spaces.BooleanCharacterFan
+public import TopologyByExample.Theorems.OpenExtensionFan
+public import TopologyByExample.Theorems.SumPiWeight
