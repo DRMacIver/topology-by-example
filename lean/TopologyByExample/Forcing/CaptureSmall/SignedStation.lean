@@ -125,23 +125,23 @@ theorem good (hn : N.Correct q) (hd : δ ∈ p.b) (hw : W ∈ B) (hz : Z ∈ B)
 end Stations
 
 /-- The single node filter of a fan supplies the family used by `Signed.stations`. -/
-theorem Signed.fan_family {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem Signed.fan_family
     (h : Signed N S B (aleph1In V) {∅} flat w q J R) (hR : R ∈ V)
-    (hu : NodeFilter M V S B (apply R ∅)) :
+    (hu : Narrow.IsUltra V (apply R ∅)) (hl : Measurable S B (apply R ∅)) :
     Family V S B {∅} flat inhabited (restrict R {∅}) := by
   have hs : ({∅} : ZFSet.{u}) ⊆ insert (aleph1In V) {∅} := fun _ ha ↦
     ZFSet.mem_insert_of_mem _ ha
   have h₀ : (∅ : ZFSet.{u}) ∈ ({∅} : ZFSet.{u}) := ZFSet.mem_singleton.mpr rfl
   have he := CaptureTraces.read_restrict h.1 hs h₀
   have hf := CaptureTraces.restrict_func h.1 hs
-  have ha := Ultra.of_free hu.ultra
+  have ha := Ultra.of_free hu
   refine ⟨restrict_mem hR (singleton_mem (empty_mem V)), ⟨?_, hf.2⟩, ?_, ?_, ?_, ?_⟩
   · intro z hz
     obtain ⟨x, hx, y, _, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hz)
     obtain rfl := ZFSet.mem_singleton.mp hx
     have hy := he.symm.trans (apply_eq_of_mem (isFunction_of_isFunc hf) hz)
     exact ZFSet.pair_mem_prod.mpr ⟨hx, hy ▸
-      (mem_powersetIn (powersetIn_mem omega_mem)).mpr ⟨hu.mem, ha.sub⟩⟩
+      (mem_powersetIn (powersetIn_mem omega_mem)).mpr ⟨apply_mem hR (empty_mem _), ha.sub⟩⟩
   · intro a h
     rw [ZFSet.mem_singleton.mp h, he]
     exact ha
@@ -153,6 +153,6 @@ theorem Signed.fan_family {M : Set ZFSet.{u}} [TransitiveModel M]
     exact fun A hA ↦ ⟨A, hA, fun l hl ↦ by simpa only [down_flat (ha.nat hA hl)] using hl⟩
   intro a h
   rw [ZFSet.mem_singleton.mp h, he]
-  exact hu.limits
+  exact hl
 
 end TopologyByExample.Forcing.CaptureSmall.Rule

@@ -44,15 +44,21 @@ namespace CaptureFan.System
 
 variable {F : System V} {J : System W}
 
-/-- A system in the larger model using the same filter at every node. -/
-theorem exists_lift (F : System V) (k : FixedCounts V W) :
-    ∃ J : System W, ∀ t ∈ finSeqs ZFSet.omega, J.fan t = F.fan t := by
+/-- An internal graph of the assignment on all finite words. -/
+theorem assignment (F : System V) :
+    ∃ f ∈ V, IsFunction f ∧ ∀ t ∈ finSeqs ZFSet.omega, apply f t = F.fan t := by
   have hf := finSeqs_mem_of_mem (omega_mem (M := V))
   have hd : Definable2 V (fun t A ↦ A = F.fan t) := by zfdef [F.defn, F.mem]
-  obtain ⟨f, hm, _, he⟩ := exists_selector_of_definable hf
+  obtain ⟨f, hm, hg, he⟩ := exists_selector_of_definable hf
     (powersetIn_mem (powersetIn_mem omega_mem)) hd fun t ht ↦
       ⟨_, (mem_powersetIn (powersetIn_mem omega_mem)).mpr
         ⟨F.mem t (trans hf ht), (F.ultra t ht).sub⟩, rfl⟩
+  exact ⟨f, hm, isFunction_of_isFunc hg, he⟩
+
+/-- A system in the larger model using the same filter at every node. -/
+theorem exists_lift (F : System V) (k : FixedCounts V W) :
+    ∃ J : System W, ∀ t ∈ finSeqs ZFSet.omega, J.fan t = F.fan t := by
+  obtain ⟨f, hm, -, he⟩ := F.assignment
   have hm' := k.sub hm
   refine ⟨⟨apply f, fun _ h ↦ apply_mem hm' h, ?_, ?_⟩, he⟩
   · zfdef [CaptureIteration.apply_def (V := W), CaptureIteration.apply_internal (V := W)]

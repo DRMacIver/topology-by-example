@@ -44,6 +44,25 @@ theorem guideRows_iff (hd : D ∈ V) (hw : W ∈ V) (hm : ∀ ⦃d p⦄, d ∈ D
       fun hp ↦ (k (hm h' hp)).mpr hp⟩
   exact fun h d h' p hp ↦ (h h').trans (he d h' p hp).symm
 
+/-- The union of the rows, expressed using internal quantifiers. -/
+def Carrier (V : Set ZFSet.{u}) (D W A : ZFSet.{u}) :=
+  ∀ p ∈ V, p ∈ A ↔ ∃ d ∈ D, p ∈ apply W d
+
+theorem uniform_carrier : Uniform.{u} fun V _ ρ ↦ Carrier V (ρ 0) (ρ 1) (ρ 2) := by
+  unfold Carrier
+  uform_auto
+
+theorem GuideCover.carrier {Q : ForcingPoset V} {A : ZFSet.{u}} (h : GuideCover Q D W)
+    (ha : A ∈ V) : Carrier V D W A ↔ A = Q.P := by
+  constructor
+  · intro hh
+    ext p
+    refine ⟨fun hp ↦ ?_, fun hp ↦ (hh p (trans Q.P_mem hp)).mpr (h.cover hp)⟩
+    obtain ⟨d, hd, hm⟩ := (hh p (trans ha hp)).mp hp
+    exact h.subset hd hm
+  rintro rfl p _
+  exact ⟨fun hp ↦ h.cover hp, fun ⟨_, hd, hm⟩ ↦ h.subset hd hm⟩
+
 /-- The set of finite words, with a variable alphabet. -/
 theorem words_term : Term.{u} fun _ _ ρ ↦ finSeqs (ρ 0) := by
   refine Term.of_mem (fun _ _ _ h ↦ finSeqs_mem_of_mem (h 0)) ?_
