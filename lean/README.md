@@ -189,6 +189,14 @@ ambient product and standard separation and covering properties.
   under the Souslin operation in arbitrary spaces, using the two local
   category results extracted into `Theorems/LocalMeagre`.
 
+### Amenable path groups
+
+* `Theorems/PathAmenability/Paths` gives an invariant mean on the path
+  group of a compact group with bi-invariant metric and small Lipschitz arcs.
+  `Orthogonal` applies the construction to the identity component of the
+  orthogonal group of any finite-dimensional real inner product space.
+  `OpenProblems/Resolved/PathAmenability` gives the case of SO(3).
+
 ### Locally compact group embeddings
 
 * `Theorems/LCEmbedding` constructs a locally compact σ-compact

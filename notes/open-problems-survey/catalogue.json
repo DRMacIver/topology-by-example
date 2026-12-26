@@ -22397,8 +22397,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 44 (Pestov), Question 16, p. 442",
-      "axioms_or_forcing_note": "ZFC open; continuous test case of Carey and Grundling's gauge-group amenability question (Question 15).",
-      "status_notes": "Open in ZFC. Literature check 2026-12-08: reported resolved (yes: C([0,1], K) with the uniform topology is amenable for every compact connected Lie group K, in particular SO(3)) by M.-P. Malliavin and P. Malliavin, J. Funct. Anal. 108 (1992) 13-46, with the deduction made explicit by V. Pestov, arXiv:2008.00344, Corollary 6; not yet formalised here.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Affirmative. See V. Pestov, arXiv:2008.00344v4, §2, Corollary 6, pp. 5–6, for the deduction from M.-P. Malliavin and P. Malliavin, J. Funct. Anal. 108 (1992), 13–46. The formal proof constructs averages from finite random walks and small arcs. It applies to the continuous path group in the question without endpoint restrictions.",
       "rank": 674,
       "id": "TBE-OP-0674"
     },
