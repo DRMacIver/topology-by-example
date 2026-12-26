@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.JointFar.Ranks
 public import TopologyByExample.Forcing.JointFar.Shift
 import TopologyByExample.Forcing.PartitionTight.Closure
-import TopologyByExample.Forcing.FarRelationRows.Dense
 
 /-!
 # Usable sets

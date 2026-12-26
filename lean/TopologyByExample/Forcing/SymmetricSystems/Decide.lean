@@ -178,7 +178,7 @@ variable {M : CTM.{u}} (Q : Points M.carrier) {T F : ZFSet.{u}} (hTM : T ∈ M.c
 set. -/
 @[expose] def Yes (T F b t : ZFSet.{u}) : Prop :=
   ∃ c ∈ M.carrier, IsCountableIn M.carrier c ∧ c ⊆ aleph1In M.carrier ∧
-    (∀ y ∈ c, ∃ s ∈ T, s ⊆ t ∧ ZFSet.pair b (ZFSet.pair y s) ∈ F) ∧ Q.InCl c b
+    (∀ y ∈ c, ∃ s ∈ T, s ⊆ t ∧ ZFSet.pair b (ZFSet.pair y s) ∈ F) ∧ Q.family.InCl c b
 
 /-- **The dichotomy.** -/
 theorem exists_decision
@@ -302,7 +302,7 @@ theorem exists_decision
     obtain ⟨t, ht, htt₁, htt₀⟩ := hh.directed ht₁ hth
     have htT := hh.subset ht
     -- the set `q` is not in the closure of the earlier points
-    have hncl : ¬ Q.InCl (ran χ) q := fun hcl ↦ by
+    have hncl : ¬ Q.family.InCl (ran χ) q := fun hcl ↦ by
       refine (hcon q hq hq₀ t htT (hle.mp htt₀).2.2).2 ⟨ran χ, ran_mem hχ,
         isCountableIn_of_hasInjectionIn (ran_mem hχ) hαM (hasInjectionIn_ran_of_func hαM hχ hχf)
           (isCountableIn_of_mem_aleph1In hα), fun y hy ↦ ?_, fun y hy ↦ ?_, hcl⟩
@@ -357,7 +357,7 @@ theorem exists_decision
     ⟨fun z hz ↦ by
       obtain ⟨ξ, hξ, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hYf.1 hz)
       exact ZFSet.pair_mem_prod.mpr ⟨hξ, infs_sub hy⟩, hYf.2⟩
-  refine hno h hh ⟨X, hX, Y, hY, Q.isFreeSequenceOn hXf hYf (fun ξ hξ ↦ ?_) fun η hη ↦
+  refine hno h hh ⟨X, hX, Y, hY, Q.family.isFreeSequenceOn hXf hYf (fun ξ hξ ↦ ?_) fun η hη ↦
     ⟨x η, (hgz hη).2.1, fun ξ hξ ↦ ⟨fun hs ↦ ?_, fun hs ↦ ?_⟩⟩⟩
   · rw [hXA ξ hξ, hYa ξ hξ]
     exact (hgI hξ).2.2.2.2.1
@@ -365,7 +365,7 @@ theorem exists_decision
     rw [hYa ξ hξ]
     rcases (isOrdinal_aleph1In.mem hξ).mem_trichotomous (isOrdinal_aleph1In.mem hη) with
       h | rfl | h
-    · exact Q.mem_of_almost (hgz hη).2.1 hmem (infs_sub (hgz hξ).1.1)
+    · exact Q.family.mem_of_almost (hgz hη).2.1 hmem (infs_sub (hgz hξ).1.1)
         ((hgE' hη h).1.trans (hgI hξ).2.1 (infs_omega (hgz hη).1.1))
     · exact hmem
     · exact (ZFSet.mem_irrefl _ (hs h)).elim

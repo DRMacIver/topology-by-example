@@ -45,16 +45,17 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {R k z c : ZFSet.{u}}
 variable (S : PointList V R k) (hz : z ∈ V) (hzu : IsUltra V (· ∈ z))
 
 /-- The conditions are hereditarily countable. -/
-theorem closers_subset : closers V R k z ⊆ heredCardLtIn V (aleph1In V) := fun c hc ↦ by
+theorem closers_subset : closers V (aleph1In V) R k z ⊆ heredCardLtIn V (aleph1In V) :=
+    fun c hc ↦ by
   have h1 := aleph1In_mem (M := V)
-  obtain ⟨h2, h3, h4, -⟩ := mem_closers.mp hc
+  obtain ⟨h2, h3, h4, -⟩ := (mem_closers aleph1In_mem).mp hc
   exact mem_heredCardLtIn_of_subset h1 isRegularCardinalIn_aleph1In omega_mem_aleph1In h2
     (fun ξ hξ ↦ ordinal_mem_heredCardLtIn h1 isRegularCardinalIn_aleph1In.1 (h3 hξ))
     ⟨_, omega_mem_aleph1In, h4⟩
 
 /-- Under the continuum hypothesis there are at most `ℵ₁` conditions. -/
 theorem closers_small (hCH : CHIn V) (hz : z ∈ V) (S : PointList V R k) :
-    HasInjectionIn V (closers V R k z) (aleph1In V) := by
+    HasInjectionIn V (closers V (aleph1In V) R k z) (aleph1In V) := by
   have h1 := aleph1In_mem (M := V)
   have hE : cntSubsetsIn V (aleph1In V) = ctbl V (aleph1In V) := ZFSet.ext fun a ↦ by
     rw [mem_cntSubsetsIn h1, mem_ctbl h1]
@@ -97,6 +98,7 @@ theorem PointList.extend (S : PointList M.carrier R k) {P : ForcingPoset M.carri
     countablyClosed_powersetIn_omega_eq M _ hP hG
   refine { S.toFarRel.mono_model hsub hr with
     far_empty := S.far_empty
+    idx_mem := aleph1In_mem
     filt_mem := hsub S.filt_mem
     filt_sub := by rw [h1, hr]; exact S.filt_sub
     isUltra := fun hξ ↦ isUltra_iff hr (S.isUltra (h1 ▸ hξ))
@@ -134,10 +136,10 @@ theorem exists_pointSetting (hCH : CHIn M.carrier) (S : PointList M.carrier R k)
   have hO := isOrdinal_aleph1In (M := M.carrier)
   have h1M := aleph1In_mem (M := M.carrier)
   obtain ⟨T, hT, hTf, hT0, hTG, hTa, hTb⟩ := closed_exists_tower hP hG (closers_small hCH hz S)
-  have hTm {α} (hα : α ∈ aleph1In M.carrier) : apply T α ∈ closers M.carrier R k z :=
-    apply_mem_codomain hTf hα
+  have hTm {α} (hα : α ∈ aleph1In M.carrier) :
+      apply T α ∈ closers M.carrier (aleph1In M.carrier) R k z := apply_mem_codomain hTf hα
   have hTs {α} (hα : α ∈ aleph1In M.carrier) : apply T α ⊆ aleph1In M.carrier :=
-    (mem_closers.mp (hTm hα)).2.1
+    ((mem_closers aleph1In_mem).mp (hTm hα)).2.1
   let I := ZFSet.pairSep (fun ξ α ↦ Adh (M.extend _ hG).carrier R k (apply T α) (In k ξ))
     (aleph1In M.carrier) (aleph1In M.carrier)
   have hId : Definable2 (M.extend _ hG).carrier fun ξ α ↦
@@ -155,7 +157,7 @@ theorem exists_pointSetting (hCH : CHIn M.carrier) (S : PointList M.carrier R k)
   -- the sets of the sequence are not empty
   have hne {β} (hβ : β ∈ aleph1In M.carrier) : ∃ ξ ∈ aleph1In M.carrier, At I ξ β := by
     by_contra! hno
-    refine S.not_adh_empty hzu ((mem_closers.mp (hTm hβ)).2.2.2.mono fun ξ hξ ↦ ?_)
+    refine S.not_adh_empty hzu (((mem_closers aleph1In_mem).mp (hTm hβ)).2.2.2.mono fun ξ hξ ↦ ?_)
     exact (hno ξ (hTs hβ hξ) (hat.mpr ⟨hTs hβ hξ, hβ, S.adh_self (hTs hβ hξ) hξ⟩)).elim
   have hS : PointSetting (M.extend _ hG).carrier R k I :=
     { S'.toFarRel with
@@ -252,7 +254,7 @@ theorem exists_pointSetting (hCH : CHIn M.carrier) (S : PointList M.carrier R k)
       rw [h1, hr]
       exact ⟨c, hsub hcM, fun ξ hξ ↦ (hDH ξ (hcs hξ)).mpr ⟨b, hb, hcD ξ hξ⟩,
         hcc.in_larger_model hsub, β, hβ, fun ξ _ hξβ ↦
-          S.adh_trans (mem_closers.mp (hG.subset hb)).2.1 hcb (hβb ξ hξβ)⟩
+          S.adh_trans ((mem_closers aleph1In_mem).mp (hG.subset hb)).2.1 hcb (hβb ξ hξβ)⟩
   · -- a point of a late set shows that a set around it is good
     obtain ⟨ξ, hξ, hξδ⟩ := hS.exists_at hδ
     obtain ⟨W, hW, hWξ, hb⟩ := hpt ξ hξ

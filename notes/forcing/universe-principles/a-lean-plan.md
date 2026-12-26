@@ -39,7 +39,7 @@ The generic filter gives sets A_a, a < omega1, of numbers of points, decreasing,
  (close) if H (in the extension) meets all A_a, some countable c in H has closure containing some A_a;
  (away) each point has a neighbourhood W and an A_a with a set b, R(W,b), b in all points of A_a;
  (inter) A_a at limits a, and all countable intersections, are nonempty.
-Analogue in Lean: `InfStage` (`exists_close`, `exists_supplied`, `exists_tower`; READ, statements only).
+Analogue in Lean: `InfStage` (`exists_close`, `exists_tower`; READ, statements only).
 
 **2.2 Second step.** The poset of `Poset.lean` with "xi in A_b" in place of `In k xi (apply B b)`: condition = (countable set of points, b, countable set
 of promises), the points inside some W with R(W,b'), b' in all points of A_b.

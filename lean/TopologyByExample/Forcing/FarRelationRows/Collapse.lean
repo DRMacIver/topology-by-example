@@ -48,6 +48,16 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
+/-- Pairs with different numbers as first members are different. -/
+theorem pair_zfNat_ne {m n : ℕ} (h : m ≠ n) {a b : ZFSet.{u}} :
+    ZFSet.pair (zfNat m) a ≠ ZFSet.pair (zfNat n) b := fun he ↦
+  h (zfNat_injective (ZFSet.pair_inj.mp he).1)
+
+theorem pair_zfNat_inj {n : ℕ} {a b c d : ZFSet.{u}}
+    (h : ZFSet.pair (zfNat n) (ZFSet.pair a b) = ZFSet.pair (zfNat n) (ZFSet.pair c d)) :
+    a = c ∧ b = d :=
+  ZFSet.pair_inj.mp (ZFSet.pair_inj.mp h).2
+
 /-- The statement that the pair of `A` and `B` belongs to the relation. -/
 private noncomputable abbrev yes (A B : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.pair (zfNat 0) (ZFSet.pair A B)
@@ -89,33 +99,25 @@ section Statements
 
 variable {P R K : ZFSet.{u}}
 
-private theorem tag_ne {m n : ℕ} (h : m ≠ n) {a b : ZFSet.{u}} :
-    ZFSet.pair (zfNat m) a ≠ ZFSet.pair (zfNat n) b := fun he ↦
-  h (zfNat_injective (ZFSet.pair_inj.mp he).1)
-
-private theorem tag_inj {n : ℕ} {a b c d : ZFSet.{u}} (h : ZFSet.pair (zfNat n) (ZFSet.pair a b) =
-    ZFSet.pair (zfNat n) (ZFSet.pair c d)) : a = c ∧ b = d :=
-  ZFSet.pair_inj.mp (ZFSet.pair_inj.mp h).2
-
 private theorem holds_yes {A B : ZFSet.{u}} (h : Holds P R (yes A B)) : ZFSet.pair A B ∈ R := by
   obtain ⟨A', _, B', _, ⟨he, h⟩ | ⟨he, _⟩ | ⟨_, _, _, _, he, _⟩⟩ := h
-  · obtain ⟨rfl, rfl⟩ := tag_inj he
+  · obtain ⟨rfl, rfl⟩ := pair_zfNat_inj he
     exact h
-  all_goals exact (tag_ne (by decide) he).elim
+  all_goals exact (pair_zfNat_ne (by decide) he).elim
 
 private theorem holds_no {A B : ZFSet.{u}} (h : Holds P R (no A B)) : ZFSet.pair A B ∉ R := by
   obtain ⟨A', _, B', _, ⟨he, _⟩ | ⟨he, h⟩ | ⟨_, _, _, _, he, _⟩⟩ := h
-  · exact (tag_ne (by decide) he).elim
-  · obtain ⟨rfl, rfl⟩ := tag_inj he
+  · exact (pair_zfNat_ne (by decide) he).elim
+  · obtain ⟨rfl, rfl⟩ := pair_zfNat_inj he
     exact h
-  · exact (tag_ne (by decide) he).elim
+  · exact (pair_zfNat_ne (by decide) he).elim
 
 private theorem holds_both {A B C D : ZFSet.{u}} (h : Holds P R (both A C D B)) :
     ZFSet.pair A C ∈ R ∧ ZFSet.pair D B ∈ R := by
   obtain ⟨A', _, B', _, ⟨he, _⟩ | ⟨he, _⟩ | ⟨C', _, D', _, he, h⟩⟩ := h
-  · exact (tag_ne (by decide) he).elim
-  · exact (tag_ne (by decide) he).elim
-  · obtain ⟨h1, h2⟩ := tag_inj he
+  · exact (pair_zfNat_ne (by decide) he).elim
+  · exact (pair_zfNat_ne (by decide) he).elim
+  · obtain ⟨h1, h2⟩ := pair_zfNat_inj he
     rwa [h1, h2]
 
 /-- True statements about a relation of being far do not contradict each other. -/

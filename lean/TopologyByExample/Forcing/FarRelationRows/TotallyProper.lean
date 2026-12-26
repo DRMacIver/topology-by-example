@@ -23,7 +23,8 @@ import TopologyByExample.Forcing.TreePoset.Iso
 * Countably closed posets are totally proper.
 * A Souslin tree, as a poset, is totally proper and satisfies the isomorphism condition, and its
   conditions are hereditarily countable.
-* A copy of a countable poset is row preserving.
+* A copy of a countable poset has reductions to countable elementary submodels, so it is row
+  preserving.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -170,9 +171,9 @@ end Tree
 
 /-! ### Copies of countable posets -/
 
-/-- **A copy of a countable poset is row preserving.** -/
-theorem IsCopy.rowPreserving_of_countable {R : ForcingPoset V} {π : ZFSet.{u}} (C : IsCopy R Q π)
-    (hc : IsCountableIn V Q.P) : RowPreserving V R := by
+/-- **A copy of a countable poset has reductions.** -/
+theorem IsCopy.hasReductions_of_countable {R : ForcingPoset V} {π : ZFSet.{u}} (C : IsCopy R Q π)
+    (hc : IsCountableIn V Q.P) : HasReductions V R := by
   have hπ := C.mem
   have hQV := Q.P_mem
   have hRV := R.P_mem
@@ -204,7 +205,7 @@ theorem IsCopy.rowPreserving_of_countable {R : ForcingPoset V} {π : ZFSet.{u}} 
       ((dom_eq_of_isFunc hff).symm ▸ hnω), (C.le_iff _ hr _ hc).mpr (by
         rw [h]; exact Q.le_refl _ (C.map_mem hr)), (C.le_iff _ hc _ hr).mpr (by
         rw [h]; exact Q.le_refl _ (C.map_mem hr))⟩
-  refine HasReductions.rowPreserving fun {θ K} hθ hr h1 hK hP hle p hp ↦ ?_
+  intro θ K hθ hr h1 hK hP hle p hp
   obtain ⟨h, H, -⟩ := IsoPair.refl hθ hr h1 hK
   have hHt := heredCardLtIn_isTransitive hθ hr.1
   have hω : ZFSet.omega.{u} ∈ K := elemSubmodel_omega_mem hθ hr H.omega hK.2.2 ⟨_, hP⟩
@@ -241,5 +242,10 @@ theorem IsCopy.rowPreserving_of_countable {R : ForcingPoset V} {π : ZFSet.{u}} 
   obtain rfl := hu c' hc' hnc'
   have hcp : R.Le c' p := hcp
   exact ⟨c', hc'K, hc', fun a _ ha ↦ ⟨a, ha.mem_left, ha.trans hcp, .refl ha.mem_left⟩⟩
+
+/-- **A copy of a countable poset is row preserving.** -/
+theorem IsCopy.rowPreserving_of_countable {R : ForcingPoset V} {π : ZFSet.{u}} (C : IsCopy R Q π)
+    (hc : IsCountableIn V Q.P) : RowPreserving V R :=
+  HasReductions.rowPreserving (IsCopy.hasReductions_of_countable C hc)
 
 end TopologyByExample.Forcing.FarRelationRows

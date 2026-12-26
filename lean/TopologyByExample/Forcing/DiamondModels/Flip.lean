@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Internal.NameSubset
 public import TopologyByExample.Forcing.Unpredictable.Twin
 public import TopologyByExample.Forcing.DiamondModels.Image
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -36,13 +37,6 @@ variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ} {γ B Φ : ZFSet.{
 /-- The iterand at the coordinate `γ` is symmetric in each extension. -/
 @[expose] def SymmetricAt (S : CSIterSpec M κ) (hγ : γ ∈ κ) (B Φ : ZFSet.{u}) : Prop :=
   ∀ K (hK : IsGeneric (stage S hγ) K), Symmetric ((csIterStageQ M S hγ).eval hK) B Φ
-
-/-- A name for a poset is a name for each larger poset. -/
-theorem isName_up {P Q τ : ZFSet.{u}} (h : P ⊆ Q) (hτ : IsName P τ) : IsName Q τ := by
-  induction hr : τ.rank using WellFoundedLT.induction generalizing τ with | _ o ih
-  refine isName_iff.mpr fun z hz ↦ ?_
-  obtain ⟨σ, p, rfl, hp, hσ⟩ := isName_iff.mp hτ z hz
-  exact ⟨σ, p, rfl, h hp, ih σ.rank (hr ▸ rank_lt_of_pair_mem_left hz) hσ rfl⟩
 
 /-- The value of a name over the stage `γ`. -/
 theorem val_upTo' (hγ : γ ∈ κ) (_ : IsGeneric (P S hs) A) {τ : ZFSet.{u}}
@@ -255,7 +249,7 @@ private theorem rel_iff (hI : IsInvolution B Φ) (hB : B ∈ M.carrier) (hΦ : �
   have hname {q : ZFSet.{u}} (hq : q ∈ (P S hs).P) (hd : γ ∈ dom q) : apply q γ ∈ M.carrier ∧
       IsName (P S hs).P (apply q γ) := by
     obtain ⟨h1, h2⟩ := coord_name hs hi hq hd hγi
-    exact ⟨h1, isName_up (fun x hx ↦ mem_mono hs subset_succ hx) h2⟩
+    exact ⟨h1, isName_of_subset (fun x hx ↦ mem_mono hs subset_succ hx) h2⟩
   have hcoord {T : ZFSet.{u}} (hT : T ∈ coord A γ) : T ⊆ B := hsym.sub T (hH.subset hT)
   constructor
   · rintro ⟨q, hq, hle, h⟩

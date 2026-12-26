@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomTrees.Generic
 public import TopologyByExample.Forcing.RandomTrees.Iterand
+import TopologyByExample.Forcing.Boolean.Inclusion
 
 /-!
 # Properties of the iterand for all good ideals
@@ -72,7 +73,7 @@ theorem supplies_idealOrderPoset :
     Supplies (idealSpec M hκ ho) fun N Q ↦
       Q = idealOrderPoset N.carrier (aleph1In M.carrier) := by
   intro β _ P ho Q h₁ h₂ h₃ K hK
-  refine poset_ext ?_ ?_ ?_
+  refine ForcingPoset.eq_of_data ?_ ?_ ?_
   · exact (Q.eval_P hK).trans (h₁ ▸ val_idealQP M P ho hK)
   · exact (Q.eval_le hK).trans (h₂ ▸ val_idealQle M P ho hK)
   · exact (Q.eval_one hK).trans (h₃ ▸ val_idealOne (ho ▸ hK.one_mem))

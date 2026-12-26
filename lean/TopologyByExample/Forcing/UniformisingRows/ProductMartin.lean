@@ -82,7 +82,7 @@ theorem exists_productNice (hVN : V ⊆ N) {d : EscapeData.{u}} (hd : d.In N)
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hωW : ZFSet.omega ⊆ aleph1In V := omega_subset_aleph1In
   have h0 : ∅ ∈ aleph1In V := hωW ZFSet.omega_zero
-  have hQc : HasCCC N Q := HechlerSouslin.hasCCC_of_prod hccc
+  have hQc : HasCCC N Q := hasCCC_of_prod hccc
   have hdW : d.W = aleph1In V := hW.trans h1
   have hπP {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In V) : apply π ξ ∈ Q.P := apply_mem_codomain hπf hξ
   have hπp {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In V) : ZFSet.pair ξ (apply π ξ) ∈ π :=

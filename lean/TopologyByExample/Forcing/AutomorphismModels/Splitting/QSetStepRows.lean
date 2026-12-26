@@ -15,7 +15,6 @@ public import TopologyByExample.Forcing.AutomorphismModels.Splitting.SplitSilver
 public import TopologyByExample.Forcing.UnseparatedSteps.Fillers
 public import TopologyByExample.Forcing.GradedFull.SmallSpec
 public import TopologyByExample.Forcing.AutomorphismModels.Splitting.OneSidedCodes
-public import TopologyByExample.Forcing.SplittingTrees.FreeSequences
 public import TopologyByExample.Forcing.SplittingTrees.GuessBeside
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Crosswalk.AssertDecl
@@ -79,9 +78,9 @@ open Forcing.BoundedQSet Forcing.TrivialInPowerRows Forcing.MillerReflect Forcin
 open Forcing.OneSidedCoding Forcing.PartitionTight Forcing.PPointLimit TrivialGluing
 open Forcing.RowHitting (RowPreserving RowPreservingFor)
 open Forcing.PartitionForcing.SmallTrees (smallTreeSpec)
-open Forcing.FarRelationRows (limits limits_mem nexts)
-open Forcing.FarQSetRows (guessStages twoIterands emptyStages emptyStages_mem IsClearBook IsFiller
-  UsesFreeOn pairRows)
+open Forcing.FarRelationRows (UsesFree guessStages limits limits_mem nexts sameStage_limit
+  sameStage_next)
+open Forcing.FarQSetRows (twoIterands emptyStages emptyStages_mem IsClearBook IsFiller pairRows)
 
 /-- The rows given by two injections with disjoint ranges have two elements. -/
 private theorem rowsOfTwo_digits {c₀ c₁ : ZFSet.{u}} (h : Digits c₀ c₁) : RowsOfTwo (c₀ ∪ c₁) := by
@@ -264,21 +263,16 @@ private theorem last_model {n part sh : Bool} {C X p : ZFSet.{u}} (hGCH : GCHIn 
       (ZFSet.mem_inter.mpr ⟨hξT, hx⟩))).stage supplies_niceSplit_catching hξ _
 
 /-- The iteration uses the posets which add free sequences at the stages outside `T` and `T'`. -/
-private theorem usesFreeOn_limitTrees (F : FarRelationRows.Book M) {U : ZFSet.{u}}
+private theorem usesFree_limitTrees (F : FarRelationRows.Book M) {U : ZFSet.{u}}
+    (h0 : ∀ α ∈ aleph2In M.carrier, α ∉ U → ZFSet.pair α ∅ ∈ F.g)
     (h1 : ∀ α ∈ T, α ∉ U) (h2 : ∀ α ∈ T', α ∉ U) (h : ∀ β ∈ s, β ∉ limits M ∧ β ∉ nexts M) :
-    UsesFreeOn F U (mix C (limitTrees hT hT' (guessStages F R)) hs) where
-  limit β hβ hU := by
-    have h0 : β ∉ s := fun hs ↦ (h β hs).1 hβ
-    have h3 : β ∉ T ∩ limits M := fun h ↦ h1 β (ZFSet.mem_inter.mp h).1 hU
-    have h4 : β ∉ T' ∩ limits M := fun h ↦ h2 β (ZFSet.mem_inter.mp h).1 hU
-    simp only [FarQSetRows.SameStage, limitTrees, guessStages, mix, ite_eq_right h0,
-      ite_eq_right h3, ite_eq_right h4, ite_eq_left hβ, and_self]
-  next β hl hβ := by
-    have h0 : β ∉ s := fun hs ↦ (h β hs).2 hβ
-    have h3 : β ∉ T ∩ limits M := fun h ↦ hl (ZFSet.mem_inter.mp h).2
-    have h4 : β ∉ T' ∩ limits M := fun h ↦ hl (ZFSet.mem_inter.mp h).2
-    simp only [FarQSetRows.SameStage, limitTrees, guessStages, mix, ite_eq_right h0,
-      ite_eq_right h3, ite_eq_right h4, ite_eq_right hl, ite_eq_left hβ, and_self]
+    UsesFree F U (mix C (limitTrees hT hT' (guessStages F R)) hs) where
+  empty := h0
+  limit β hβ hU := (SameStage.mix_right hs fun hs ↦ (h β hs).1 hβ).trans <|
+    (SameStage.mix_right _ fun h ↦ h1 β (ZFSet.mem_inter.mp h).1 hU).trans <|
+      (SameStage.mix_right _ fun h ↦ h2 β (ZFSet.mem_inter.mp h).1 hU).trans (sameStage_limit F hβ)
+  next β hl hβ := (sameStage_limitTrees hT hT' hs (fun hs ↦ (h β hs).2 hβ) hl).trans
+    (sameStage_next F hl hβ)
 
 end Iteration
 
@@ -386,8 +380,8 @@ theorem exists_qSet_automorphismsInduced_steps (n part sh : Bool) : ∃ N : CTM.
       hG (hP G hG) hTr
     refine ⟨_, hh, hc, ha, hu, fun hsh ↦ ?_⟩
     subst hsh
-    exact (usesFreeOn_limitTrees hT hT' hs F (fun α h ↦ (hTd α h).2) hTd'
-      hsf).splittingFarHasFreeSequenceIn hgU hAll hGCH
+    exact (usesFree_limitTrees hT hT' hs F hgU (fun α h ↦ (hTd α h).2) hTd'
+      hsf).splittingFarHasFreeSequenceIn hAll hGCH
         (PartitionForcing.Different.small_conditions_of_stage _ (hAll.aleph2CC hCH)
           (FarQSetRows.mix_small hs (fun _ _ hcc h ↦ taskData_small D hcc h) hT0.backdrop.small)
             _ _) hG

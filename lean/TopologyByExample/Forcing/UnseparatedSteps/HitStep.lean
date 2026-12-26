@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.CodeRead
 public import TopologyByExample.Forcing.UnseparatedSteps.NodeChoice
-public import TopologyByExample.Forcing.UnseparatedSteps.StepFusion
+public import TopologyByExample.Forcing.RandomGuess.CodeGeneric
 
 /-!
 # Steps which put a member of a given set into a named set

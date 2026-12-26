@@ -38,7 +38,8 @@ import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.FreePoints.Frame
-import TopologyByExample.Forcing.FreePoints.PromiseStages
+import TopologyByExample.Forcing.FreePoints.SmallPromise
+import TopologyByExample.Forcing.PartitionPromise.Uniformity
 
 /-!
 # Free sets of points without closed partitions
@@ -83,7 +84,8 @@ theorem exists_promise_pointFamiliesFreeIn (power : Bool) :
           (supplies_fewSpec (supplies_promise_rowPreserving M _ _))
           (fun _ _ h ↦ h.rowPreserving) hγ hK) (ZFSet.mem_insert _ _) hG)))
       (iff_of_false Bool.false_ne_true (PartitionPromise.not_closedPartitionIn_of_avoiding
-        ((meetsPromises_freeMix _ _).avoiding hCH hAll hG)))) power
+        ((promiseStages_nonlimit_of_supplies (supplies_fewSpec (supplies_promise M _ _))
+          _ _).avoiding hCH hAll hG)))) power
 
 /-- **The forcing with promises and wide trees with free sets of points**, without Souslin trees. -/
 theorem exists_promise_wide_pointFamiliesFreeIn (power : Bool) :
@@ -105,7 +107,8 @@ theorem exists_promise_wide_pointFamiliesFreeIn (power : Bool) :
       (iff_of_true rfl (hAll.not_meagreUniformity hCH hG
         (supplies_wide_makesMeagre M _ _).cofinally_limitSucc))
       (iff_of_false Bool.false_ne_true (PartitionPromise.not_closedPartitionIn_of_avoiding
-        ((meetsPromises_freeMix _ _).avoiding hCH hAll hG)))) power
+        ((promiseStages_nonlimit_of_supplies (supplies_fewSpec (supplies_promise M _ _))
+          _ _).avoiding hCH hAll hG)))) power
 
 assert_standard_axioms exists_promise_pointFamiliesFreeIn
 assert_standard_axioms exists_promise_wide_pointFamiliesFreeIn

@@ -95,7 +95,7 @@ structure Setting (V : Set ZFSet.{u}) [TransitiveModel V] (R k B : ZFSet.{u}) : 
   seq_anti : ∀ {α β}, β ∈ aleph1In V → α ∈ β → AlmostSubset (apply B β) (apply B α)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {R k B : ZFSet.{u}}
-variable {A A' C F K O W W' δ ξ α β : ZFSet.{u}}
+variable {b A A' C F K O W W' δ ξ α β : ZFSet.{u}}
 
 /-! ### Sets of natural numbers -/
 
@@ -233,6 +233,37 @@ theorem good_of_inside (h : Inside V R k ξ O)
     (hB : ∀ α ∈ δ, In k ξ (apply B α)) : Good V R B δ O := by
   obtain ⟨F, hF, hFk, h⟩ := h
   exact ⟨F, hF, h, fun α hα ↦ S.infinite (S.inter hFk (hB α hα))⟩
+
+/-- An ultrafilter containing `W` contains no member of the sequence almost contained in a set far
+from `W`. -/
+theorem not_in_of_far (hW : W ∈ reals V) (hb : b ∈ reals V)
+    (h : Far R W b) (hξ : In k ξ W) (hs : AlmostSubset (apply B β) b) : ¬ In k ξ (apply B β) := by
+  intro hξB
+  obtain ⟨n, hn, -⟩ := (S.infinite (S.inter hξ (S.up hξB hb hs))).2 _ ZFSet.omega_zero
+  obtain ⟨h1, h2⟩ := ZFSet.mem_inter.mp hn
+  exact S.far.2.1 W hW b hb h n h1 h2
+
+omit S in
+theorem inside_iff (hW : W ∈ reals V) : Inside V R k ξ W ↔ ∃ F ∈ reals V, ZFSet.pair ξ F ∈ k ∧
+    ∃ C ∈ reals V, (∀ n ∈ ZFSet.omega.{u}, (n ∈ C → n ∉ W) ∧ (n ∉ W → n ∈ C)) ∧
+      ZFSet.pair C F ∈ R := by
+  constructor
+  · rintro ⟨F, hF, hFk, h⟩
+    exact ⟨F, hF, hFk, co W, co_mem hW, fun n hn ↦ ⟨fun h ↦ (mem_co.mp h).2,
+      fun h ↦ mem_co.mpr ⟨hn, h⟩⟩, h⟩
+  · rintro ⟨F, hF, hFk, C, hC, h, h'⟩
+    obtain rfl : C = co W := ZFSet.ext fun n ↦ ⟨fun hn ↦ mem_co.mpr ⟨sub_omega hC hn,
+      (h n (sub_omega hC hn)).1 hn⟩, fun hn ↦ (h n (mem_co.mp hn).1).2 (mem_co.mp hn).2⟩
+    exact ⟨F, hF, hFk, h'⟩
+
+theorem in_apply_iff (hβ : β ∈ aleph1In V) : In k ξ (apply B β) ↔
+    ∃ b ∈ reals V, ZFSet.pair β b ∈ B ∧ ZFSet.pair ξ b ∈ k := by
+  have hF := isFunction_of_isFunc S.seq_func
+  constructor
+  · exact fun h ↦ ⟨_, S.seq_reals hβ, pair_apply_mem hF
+      ((dom_eq_of_isFunc S.seq_func).symm ▸ hβ), h⟩
+  · rintro ⟨b, -, h, h'⟩
+    rwa [← apply_eq_of_mem hF h] at h'
 
 /-- A good set contains a smaller good set which is far from its complement. -/
 theorem Good.shrink (hO : O ∈ reals V) (h : Good V R B δ O) :

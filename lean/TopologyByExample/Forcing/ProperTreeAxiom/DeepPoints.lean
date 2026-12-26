@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperTreeAxiom.PointPoset
+public import TopologyByExample.Forcing.CompactPoints.ClosedPoset
 import TopologyByExample.Forcing.CreatureQSet.Fusion
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -29,9 +29,9 @@ public section
 
 universe u
 
-namespace TopologyByExample.FiniteChains
+namespace TopologyByExample.Forcing.CompactPoints
 
-open Forcing TransitiveModel CompactPoints TreePoset FarRelationRows
+open TransitiveModel TreePoset FarRelationRows
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {I R k z : ZFSet.{u}}
 variable {D N T W a b c d f g q w v x α β δ η ξ : ZFSet.{u}}
@@ -134,15 +134,15 @@ private theorem exists_point (hP : HasPseudointersections V) (hzu : IsUltra V (�
 /-- **Conditions inside `ℵ₁` sets.** Each condition has a stronger one such that all points in its
 closure are deep in `ℵ₁` given sets around `z`. -/
 theorem exists_deep_all (hP : HasPseudointersections V) (hF : NoFree V R) (hz : z ∈ V)
-    (hzu : IsUltra V (· ∈ z)) (hb : b ∈ conds V I R k z) (hT : T ∈ V)
+    (hzu : IsUltra V (· ∈ z)) (hb : b ∈ closers V I R k z) (hT : T ∈ V)
     (hTf : ZFSet.IsFunc (aleph1In V) (reals V) T)
     (hTz : ∀ α ∈ aleph1In V, Around V R z (apply T α)) :
-    ∃ d ∈ conds V I R k z, ClLe V R k d b ∧
+    ∃ d ∈ closers V I R k z, CloserLe V R k d b ∧
       ∀ ξ ∈ I, Adh V R k d (In k ξ) → ∀ α ∈ aleph1In V, Deep V R k ξ (apply T α) := by
   have hI := S.idx_mem
   have h1 := aleph1In_mem (M := V)
   have hr := reals_mem (V := V)
-  obtain ⟨hbV, hbs, hbc, hbz⟩ := (mem_conds hI).mp hb
+  obtain ⟨hbV, hbs, hbc, hbz⟩ := (mem_closers hI).mp hb
   have hTr {α} (hα : α ∈ aleph1In V) : apply T α ∈ reals V := apply_mem_codomain hTf hα
   let D := ZFSet.sep (fun ξ ↦ Adh V R k b (In k ξ) ∧
     ∀ α ∈ aleph1In V, Deep V R k ξ (apply T α)) I
@@ -165,10 +165,10 @@ theorem exists_deep_all (hP : HasPseudointersections V) (hF : NoFree V R) (hz : 
         ⟨a, ha, haz, h5⟩
       exact S.not_far (S.isUltra hξ) hA hD' (hAD ξ (ZFSet.mem_sep.mpr ⟨hξ, hξb, hξT⟩))
         (((S.isUltra hξ).ultra hD').resolve_right (hξE _ (co_mem hD') h4)) h2
-  exact ⟨d, (mem_conds hI).mpr ⟨hd, fun _ h ↦ hDs (hdD h), hdc, hdz⟩,
+  exact ⟨d, (mem_closers hI).mpr ⟨hd, fun _ h ↦ hDs (hdD h), hdc, hdz⟩,
     fun ξ hξ ↦ (ZFSet.mem_sep.mp (hdD hξ)).2.1,
     fun ξ hξ h ↦ (ZFSet.mem_sep.mp (hDc d hdD ξ hξ h)).2.2⟩
 
 end PointFamily
 
-end TopologyByExample.FiniteChains
+end TopologyByExample.Forcing.CompactPoints

@@ -5,12 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CreatureModel.Instance
 public import TopologyByExample.Forcing.CreatureModel.Iteration
 public import TopologyByExample.Forcing.CreatureTower.Assembly
+public import TopologyByExample.Forcing.FiniteNorm.Alternate
 public import TopologyByExample.Forcing.RandomGuess.LastModel
 public import TopologyByExample.Forcing.LaverAlternation.Iteration
 public import TopologyByExample.Forcing.JointProfiles.QSets
-import TopologyByExample.Forcing.CreatureModel.Instance
+public import TopologyByExample.Forcing.MeasuredModel.Rows
 import TopologyByExample.Forcing.CreatureTower.Covering
 import TopologyByExample.Forcing.CreatureTower.Facts
 import TopologyByExample.Forcing.FiniteNorm.Instance
@@ -54,6 +56,59 @@ open CreatureQSet hiding Avoiding
 
 variable {M : CTM.{u}} {b k : ZFSet.{u}}
 
+/-! ### The iterands at the stages without a task -/
+
+section Fillers
+
+variable {A R S : CSIterSpec M (aleph2In M.carrier)}
+
+/-- If the iterands of `R` are used at the stages with the empty set as value, then they are used at
+arbitrarily late stages. -/
+theorem UsesAtEmpty.cofinally (h : UsesAtEmpty b S R) (hB : IsBookkeeping M b)
+    {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (hR : Supplies R Φ) : Cofinally S Φ := by
+  intro α hα
+  obtain ⟨β, hβ, hαβ, hβb⟩ := hB.2 ∅ small_empty α hα
+  exact ⟨β, hβ, hαβ, fun hβ K hK ↦ (h β hβ hβb).stage hR hβ hK⟩
+
+/-- **Iterations with or without Souslin trees.** Suppose that the iterands of `R` can be used at
+the stages without a task, also together with Souslin trees, and that no iterand destroys a Souslin
+tree. Then there is a generic extension with a Souslin tree, and there is one without Souslin trees
+if the trees are used as iterands. In both cases the iterands of `R` are used at the stages with the
+empty set as value, and the iterands at the stages without a task have each property shared by the
+trees and the iterands of `R`. The argument `sh` chooses between the two iterations. -/
+theorem exists_filler {P : CSIterSpec M (aleph2In M.carrier) → Prop}
+    (hM : IsGround M.carrier false) (hb : b ∈ M.carrier) (hB : IsBookkeeping M b) (hR : P R)
+    (hRt : ∀ k (hk : k ∈ M.carrier), P (withTrees hb hk R))
+    (hAll : ∀ T, P T → AllPic (mix A T (tasks_mem hb)))
+    (hs : ∀ T, P T → (csIterPoset M (mix A T (tasks_mem hb)) (ZFSet.mem_insert _ _)).P ⊆
+      PartitionForcing.Small M.carrier)
+    (hS : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K
+      (hK : IsGeneric (csIterPoset M (mix A R (tasks_mem hb)) (ZFSet.mem_insert_of_mem _ hγ)) K),
+      PreservesSouslin (M.extend _ hK) ((csIterStageQ M (mix A R (tasks_mem hb)) hγ).eval hK))
+    (sh : Bool) :
+    ∃ T, P T ∧ UsesAtEmpty b (mix A T (tasks_mem hb)) R ∧
+      (∀ Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop, Supplies R Φ →
+        (∀ k (hk : k ∈ M.carrier), Supplies (treeSpec M hk hb) Φ) → Supplies T Φ) ∧
+      ∃ G, ∃ hG : IsGeneric (csIterPoset M (mix A T (tasks_mem hb)) (ZFSet.mem_insert _ _)) G,
+        (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) := by
+  cases sh
+  · obtain ⟨G, hG, -⟩ := exists_generic M
+      (csIterPoset M (mix A R (tasks_mem hb)) (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
+    exact ⟨R, hR, fun _ ↦ sameStage_tasks hb hB, fun _ h _ ↦ h, G, hG,
+      iff_of_false Bool.false_ne_true (not_not_intro (existsSouslinTree_of_stages hM (hAll R hR)
+        hS hG))⟩
+  · obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
+    have hT := hRt k hk
+    obtain ⟨G, hG, -⟩ := exists_generic M
+      (csIterPoset M (mix A (withTrees hb hk R) (tasks_mem hb)) (ZFSet.mem_insert _ _))
+      (ForcingPoset.one_mem_P _)
+    exact ⟨_, hT, fun _ hβ h ↦ (sameStage_tasks hb hB hβ h).trans
+        (sameStage_withTrees hb hk hB hβ h), fun _ h h' ↦ supplies_withTrees hb hk (h' k hk) h, G,
+      hG, iff_of_true rfl (not_existsBinarySouslinTreeIn_of_trees hb hk hkf (hAll _ hT) hM.ch
+        (hs _ hT) (usesTrees_mix hb hk (isFunction_of_isFunc hB.1)) hB.1 hB.2 hG)⟩
+
+end Fillers
+
 /-! ### Splitting posets -/
 
 section Splitting
@@ -61,34 +116,10 @@ section Splitting
 variable {F : SplittingPoset M} (hb : b ∈ M.carrier) (hk : k ∈ M.carrier)
   {R : CSIterSpec M (aleph2In M.carrier)}
 
-/-- The iterands of `R` are used at arbitrarily late stages, also after adding Souslin trees. -/
-private theorem cofinally_withTrees {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
-    (h : Supplies R Φ) (hB : IsBookkeeping M b) :
-    Cofinally (F.withSplitting hb (withTrees hb hk R)) Φ := by
-  intro α hα
-  have hf := isFunction_of_isFunc hB.1
-  obtain ⟨β, hβ, hαβ, hβb⟩ := hB.2 ∅ small_empty α hα
-  refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
-  have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hβb).mp h).1 rfl
-  have ht : β ∉ tagged M b := fun h ↦ ZFSet.notMem_empty _ ((mem_tagged hf hβ hβb).mp h)
-  refine h β hβ _ rfl _ ?_ ?_ ?_ K hK
-  · exact (csIterStageQ_QP _ hβ).trans (by
-      simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_right ht]
-      rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by
-      simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_right ht]
-      rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by
-      simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_right ht]
-      rfl)
-
 /-- The iterands of `R` are used at arbitrarily late stages. -/
 private theorem cofinally_withSplitting {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
-    (h : Supplies R Φ) (hB : IsBookkeeping M b) : Cofinally (F.withSplitting hb R) Φ := by
-  intro α hα
-  obtain ⟨β, hβ, hαβ, hβb⟩ := hB.2 ∅ small_empty α hα
-  exact ⟨β, hβ, hαβ, fun hβ K hK ↦ mix_of_notMem _ h hβ
-    (fun hs ↦ ((mem_tasks (isFunction_of_isFunc hB.1) hβ hβb).mp hs).1 rfl) hK⟩
+    (h : Supplies R Φ) (hB : IsBookkeeping M b) : Cofinally (F.withSplitting hb R) Φ :=
+  UsesAtEmpty.cofinally (fun _ ↦ sameStage_withSplitting hb hB) hB h
 
 /-- There are no Souslin trees after adding Souslin trees at the stages with a tree. -/
 private theorem no_souslinTree_withTrees {G : Set ZFSet.{u}}
@@ -97,32 +128,135 @@ private theorem no_souslinTree_withTrees {G : Set ZFSet.{u}}
     (hB : IsBookkeeping M b)
     (hG : IsGeneric (csIterPoset M (F.withSplitting hb (withTrees hb hk R))
       (ZFSet.mem_insert _ _)) G) :
-    ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier := by
-  have hf := isFunction_of_isFunc hB.1
-  refine not_existsBinarySouslinTreeIn_of_trees hb hk hkf (hT.allPic hb) hCH
-    (hT.small_conditions hb hCH) (fun β hβ c hc h0 K hK ↦ ?_) hB.1 hB.2 hG
-  have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hc).mp h).2 h0
-  have ht : β ∈ tagged M b := (mem_tagged hf hβ hc).mpr h0
-  refine (treeData M hk).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by
-      simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_left ht]
-      rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by
-      simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_left ht]
-      rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by
-      simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_left ht]
-      rfl)
+    ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier :=
+  not_existsBinarySouslinTreeIn_of_trees hb hk hkf (hT.allPic hb) hCH (hT.small_conditions hb hCH)
+    (usesTrees_mix hb hk (isFunction_of_isFunc hB.1)) hB.1 hB.2 hG
+
+/-- The iterands of the iteration with splitting posets preserve Souslin trees. -/
+private theorem preservesSouslin_withSplitting (hS : Supplies R PreservesSouslin) {γ : ZFSet.{u}}
+    (hγ : γ ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
+    (hK : IsGeneric (csIterPoset M (F.withSplitting hb R) (ZFSet.mem_insert_of_mem _ hγ)) K) :
+    PreservesSouslin (M.extend _ hK) ((csIterStageQ M (F.withSplitting hb R) hγ).eval hK) :=
+  F.withSplitting_stage hb (F.E.supplies_spec hb fun N hN _ _ hd hg ↦ F.souslin N hN hd hg) hS hγ hK
 
 /-- A Souslin tree of the ground model remains if the iterands of `R` preserve Souslin trees. -/
 private theorem existsSouslinTree_withSplitting {G : Set ZFSet.{u}} (hM : IsGround M.carrier false)
     (hT : F.IsLocalizing R) (hS : Supplies R PreservesSouslin)
     (hG : IsGeneric (csIterPoset M (F.withSplitting hb R) (ZFSet.mem_insert _ _)) G) :
     ExistsBinarySouslinTreeIn (M.extend _ hG).carrier :=
-  existsSouslinTree_of_stages hM (hT.allPic hb) (fun _ hγ _ hK ↦ F.withSplitting_stage hb
-    (F.E.supplies_spec hb fun N hN _ _ hd hg ↦ F.souslin N hN hd hg) hS hγ hK) hG
+  existsSouslinTree_of_stages hM (hT.allPic hb)
+    (fun _ hγ _ hK ↦ preservesSouslin_withSplitting hb hS hγ hK) hG
+
+/-- **Splitting posets together with other iterands, and with or without Souslin trees.** The
+iterands of `R` are used at the stages with the empty set as value. -/
+theorem CreatureModel.SplittingPoset.exists_filler (F : SplittingPoset M)
+    (hM : IsGround M.carrier false) (hB : IsBookkeeping M b)
+    {P : CSIterSpec M (aleph2In M.carrier) → Prop} (hP : ∀ T, P T → F.IsLocalizing T) (hR : P R)
+    (hRt : ∀ k (hk : k ∈ M.carrier), P (withTrees hb hk R)) (hS : Supplies R PreservesSouslin)
+    (sh : Bool) :
+    ∃ T, P T ∧ UsesAtEmpty b (F.withSplitting hb T) R ∧
+      ∃ G, ∃ hG : IsGeneric (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)) G,
+        (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) :=
+  let ⟨T, hT, h, _, h'⟩ := Forcing.exists_filler (A := F.E.spec hb) hM hb hB hR hRt
+    (fun T hT ↦ (hP T hT).allPic hb) (fun T hT ↦ (hP T hT).small_conditions hb hM.ch)
+    (fun _ hγ _ hK ↦ preservesSouslin_withSplitting hb hS hγ hK) sh
+  ⟨T, hT, h, h'⟩
+
+variable {T : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}} {sh : Bool}
+
+/-- **The profile with partners of the splitting posets.** If unbounded functions are added at
+arbitrarily late stages, then `𝔰 = 𝔟 = cov(ℳ) = ℵ₁ < 𝔡 = non(ℳ)` in the last model, which has an
+uncountable `Q`-set. -/
+theorem CreatureModel.SplittingPoset.IsPartner.holds (hT : F.IsPartner T)
+    (hGCH : GCHIn M.carrier) (hB : IsBookkeeping M b)
+    (hG : IsGeneric (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)) G)
+    (hu : Cofinally (F.withSplitting hb T) AddsUnbounded)
+    (hs : sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) :
+    ContinuumEqAleph2In (M.extend _ hG).carrier ∧
+      (withQSet true false true false true false false sh).Holds (M.extend _ hG).carrier := by
+  have hd := (hT.allPic hb).not_dominating (gchIn_implies_chIn hGCH) hG hu
+  obtain ⟨hQ, hcov, hn, hbd, hs', hc, hp⟩ := hT.last_model hb hGCH hB.1 hB.2 hG
+  have h0 := continuumEqAleph2In_implies_not_chIn hc
+  have hBo := not_borelIn_of_boundingNumberEqAleph1In hbd
+  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
+  refine ⟨hc, holds_withQSet ?_ hs hQ
+    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hbd)⟩
+  constructor <;> simp [withQSet, withTree, *]
+
+/-- **The profile with companions of the splitting posets.** If unsplit sets are added at
+arbitrarily late stages, then `𝔟 = cov(ℳ) = ℵ₁ < 𝔰` in the last model, which has an uncountable
+`Q`-set. -/
+theorem FiniteNorm.IsCompanion.holds (hT : FiniteNorm.IsCompanion F T)
+    (hGCH : GCHIn M.carrier) (hB : IsBookkeeping M b)
+    (hG : IsGeneric (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)) G)
+    (hu : Cofinally (F.withSplitting hb T) FiniteNorm.AddsUnsplit)
+    (hs : sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) :
+    ContinuumEqAleph2In (M.extend _ hG).carrier ∧
+      (withQSet false false true false true false false sh).Holds (M.extend _ hG).carrier := by
+  obtain ⟨hQ, hcov, hbd, hs', hc, hp⟩ := hT.last_model hb hGCH hB.1 hB.2 hu hG
+  have h0 := continuumEqAleph2In_implies_not_chIn hc
+  have hd := mt dominatingNumberEqAleph1In_implies_splittingNumberEqAleph1In hs'
+  have hn := mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs'
+  have hBo := not_borelIn_of_boundingNumberEqAleph1In hbd
+  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
+  refine ⟨hc, holds_withQSet ?_ hs hQ
+    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hbd)⟩
+  constructor <;> simp [withQSet, withTree, *]
 
 end Splitting
+
+/-! ### Coding posets -/
+
+namespace RandomGuess.CodingGround
+
+variable (D : CodingGround M) (hb : b ∈ M.carrier) {R T : CSIterSpec M (aleph2In M.carrier)}
+
+/-- **Coding posets together with other iterands, and with or without Souslin trees.** The iterands
+of `R` are used at the stages with the empty set as value, and the iterands at the stages without a
+task have each property shared by the trees and the iterands of `R`. -/
+theorem exists_filler (hM : Forcing.IsGround M.carrier false) (hB : IsBookkeeping M b)
+    (hR : D.Companion R) (hS : Supplies R PreservesSouslin) (sh : Bool) :
+    ∃ T, D.Companion T ∧ UsesAtEmpty b (D.spec hb T) R ∧
+      (∀ Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop, Supplies R Φ →
+        (∀ k (hk : k ∈ M.carrier), Supplies (treeSpec M hk hb) Φ) → Supplies T Φ) ∧
+      ∃ G, ∃ hG : IsGeneric (csIterPoset M (D.spec hb T) (ZFSet.mem_insert _ _)) G,
+        (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) := by
+  refine Forcing.exists_filler hM hb hB hR (fun _ hk ↦ companion_withTrees hb hk hR)
+    (fun _ hT ↦ hT.allPic D.ground hb) (fun _ hT ↦ hT.small_conditions D.ground hb hM.ch)
+    (fun γ hγ K hK ↦ ?_) sh
+  have hc := catching hb hR (ZFSet.mem_insert_of_mem _ hγ) hK
+  by_cases hs : γ ∈ tasks M b
+  · obtain ⟨hN, Y, hY, he⟩ := mix_of_mem _ (supplies_code D.ground hb) hγ hs hK
+    exact (congrArg (PreservesSouslin _) he).mpr (preservesSouslin_codePoset D.ground hN hY hc)
+  · exact mix_of_notMem _ hS hγ hs hK
+
+variable {D} {G : Set ZFSet.{u}} {sh : Bool}
+
+/-- **The profile with companions of the coding posets.** If unbounded functions are added at
+arbitrarily late stages, then `𝔰 = 𝔟 = cov(ℳ) = non(ℳ) = ℵ₁ < 𝔡` in the last model, which has an
+uncountable `Q`-set. -/
+theorem holds (hT : D.Companion T) (hGCH : GCHIn M.carrier) (hB : IsBookkeeping M b)
+    (hG : IsGeneric (csIterPoset M (D.spec hb T) (ZFSet.mem_insert _ _)) G)
+    (hu : Cofinally (D.spec hb T) AddsUnbounded)
+    (hs : sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) :
+    ContinuumEqAleph2In (M.extend _ hG).carrier ∧
+      (withQSet true false true false false false false sh).Holds (M.extend _ hG).carrier := by
+  have hd := (hT.allPic D.ground hb).not_dominating (gchIn_implies_chIn hGCH) hG hu
+  obtain ⟨hQ, hcov, hn, hbd, hs', hc, hp⟩ := last_model hb hT hGCH hB.1 hB.2 hG
+    fun h ↦ hd (chIn_implies_dominatingNumberEqAleph1In h)
+  have h0 := continuumEqAleph2In_implies_not_chIn hc
+  have hBo := not_borelIn_of_boundingNumberEqAleph1In hbd
+  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
+  refine ⟨hc, holds_withQSet ?_ hs hQ
+    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hbd)⟩
+  constructor <;> simp [withQSet, withTree, *]
+
+end RandomGuess.CodingGround
+
+/-! ### The models -/
+
+private theorem supplies_miller_preservesSouslin : Supplies (millerIterSpec M) PreservesSouslin :=
+  supplies_miller.mono fun N _ h ↦ h ▸ preservesSouslin_miller N
 
 variable (sh : Bool)
 
@@ -139,37 +273,13 @@ theorem exists_qSet_splitting :
       F.IsPartner T ∧ ContinuumEqAleph2In (M.extend _ hG).carrier ∧
       (withQSet true false true false true false false sh).Holds (M.extend _ hG).carrier := by
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
-  have hCH := hM.ch
-  obtain ⟨D⟩ := exists_params hCH
+  obtain ⟨D⟩ := exists_params hM.ch
   obtain ⟨F, h𝒲, h𝓑⟩ := CreatureModel.exists_splittingPoset (CreatureTower.treeFacts D)
-  obtain ⟨b, hb, hB⟩ : ∃ b ∈ M.carrier, IsBookkeeping M b := by
-    obtain ⟨b, hb, hbf, hbs⟩ := PartitionForcing.exists_book (hM.gch rfl)
-    exact ⟨b, hb, hbf, hbs⟩
-  obtain ⟨T, hT, h⟩ : ∃ T, F.IsPartner T ∧ ∀ G
-      (hG : IsGeneric (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)) G),
-      (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) ∧
-      Cofinally (F.withSplitting hb T) AddsUnbounded := by
-    cases sh
-    · exact ⟨_, isPartner_miller F, fun G hG ↦ ⟨iff_of_false Bool.false_ne_true (not_not_intro
-        (existsSouslinTree_withSplitting hb hM (isPartner_miller F).toIsLocalizing
-          (supplies_miller.mono fun N _ h ↦ h ▸ preservesSouslin_miller N) hG)),
-        cofinally_withSplitting hb supplies_miller_addsUnbounded hB⟩⟩
-    · obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
-      have hT := isPartner_trees F hb hk
-      exact ⟨_, hT, fun G hG ↦ ⟨iff_of_true rfl
-        (no_souslinTree_withTrees hb hk hT.toIsLocalizing hkf hCH hB hG),
-        cofinally_withTrees hb hk supplies_miller_addsUnbounded hB⟩⟩
-  obtain ⟨G, hG, -⟩ := exists_generic M
-    (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
-  obtain ⟨htree, hun⟩ := h G hG
-  have hd := (hT.allPic hb).not_dominating hCH hG hun
-  obtain ⟨hQ, hcov, hn, hbd, hs, hc, hp⟩ := hT.last_model hb (hM.gch rfl) hB.1 hB.2 hG
-  have h0 := continuumEqAleph2In_implies_not_chIn hc
-  have hBo := not_borelIn_of_boundingNumberEqAleph1In hbd
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  refine ⟨M, F, b, hb, T, G, hG, hM, hB, h𝒲, h𝓑, hT, hc, holds_withQSet ?_ htree hQ
-    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hbd)⟩
-  constructor <;> simp [withQSet, withTree, *]
+  obtain ⟨b, hb, hB⟩ := PartitionForcing.exists_book (hM.gch rfl)
+  obtain ⟨T, hT, h, G, hG, hs⟩ := F.exists_filler hb hM hB (fun _ h ↦ h.toIsLocalizing)
+    (isPartner_miller F) (fun _ hk ↦ isPartner_trees F hb hk) supplies_miller_preservesSouslin sh
+  exact ⟨M, F, b, hb, T, G, hG, hM, hB, h𝒲, h𝓑, hT,
+    hT.holds hb (hM.gch rfl) hB hG (h.cofinally hB supplies_miller_addsUnbounded) hs⟩
 
 /-- **An uncountable `Q`-set with `𝔟 = cov(ℳ) = ℵ₁ < 𝔰`, with the profile.** The model is an
 iteration of splitting posets, of iterands which add unsplit reals and of Souslin trees. All
@@ -184,41 +294,16 @@ theorem exists_qSet_unsplit :
       F.IsLocalizing T ∧ ContinuumEqAleph2In (M.extend _ hG).carrier ∧
       (withQSet false false true false true false false sh).Holds (M.extend _ hG).carrier := by
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
-  have hCH := hM.ch
-  obtain ⟨D⟩ := exists_params hCH
+  obtain ⟨D⟩ := exists_params hM.ch
   obtain ⟨F, h𝒲, h𝓑⟩ := CreatureModel.exists_splittingPoset (CreatureTower.treeFacts D)
   obtain ⟨U⟩ : Nonempty (FiniteNorm.UnsplitIteration M F.𝒲 F.𝓑) :=
     h𝒲 ▸ h𝓑 ▸ FiniteNorm.nonempty_unsplitIteration M
-  obtain ⟨b, hb, hB⟩ : ∃ b ∈ M.carrier, IsBookkeeping M b := by
-    obtain ⟨b, hb, hbf, hbs⟩ := PartitionForcing.exists_book (hM.gch rfl)
-    exact ⟨b, hb, hbf, hbs⟩
-  have hU := U.supplies.mono fun _ _ h ↦ h.unsplit
-  obtain ⟨T, hT, h⟩ : ∃ T, FiniteNorm.IsCompanion F T ∧ ∀ G
-      (hG : IsGeneric (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)) G),
-      (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) ∧
-      Cofinally (F.withSplitting hb T) FiniteNorm.AddsUnsplit := by
-    cases sh
-    · have hT := FiniteNorm.isCompanion_unsplit U
-      exact ⟨_, hT, fun G hG ↦ ⟨iff_of_false Bool.false_ne_true (not_not_intro
-        (existsSouslinTree_withSplitting hb hM hT.toIsLocalizing
-          (U.supplies.mono fun _ _ h ↦ h.souslin) hG)), cofinally_withSplitting hb hU hB⟩⟩
-    · obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
-      have hT := FiniteNorm.isCompanion_trees U hb hk
-      exact ⟨_, hT, fun G hG ↦ ⟨iff_of_true rfl
-        (no_souslinTree_withTrees hb hk hT.toIsLocalizing hkf hCH hB hG),
-        cofinally_withTrees hb hk hU hB⟩⟩
-  obtain ⟨G, hG, -⟩ := exists_generic M
-    (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
-  obtain ⟨htree, hun⟩ := h G hG
-  obtain ⟨hQ, hcov, hbd, hs, hc, hp⟩ := hT.last_model hb (hM.gch rfl) hB.1 hB.2 hun hG
-  have h0 := continuumEqAleph2In_implies_not_chIn hc
-  have hd := mt dominatingNumberEqAleph1In_implies_splittingNumberEqAleph1In hs
-  have hn := mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs
-  have hBo := not_borelIn_of_boundingNumberEqAleph1In hbd
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  refine ⟨M, F, b, hb, T, G, hG, hM, hB, h𝒲, h𝓑, hT.toIsLocalizing, hc, holds_withQSet ?_ htree hQ
-    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hbd)⟩
-  constructor <;> simp [withQSet, withTree, *]
+  obtain ⟨b, hb, hB⟩ := PartitionForcing.exists_book (hM.gch rfl)
+  obtain ⟨T, hT, h, G, hG, hs⟩ := F.exists_filler hb hM hB (fun _ h ↦ h.toIsLocalizing)
+    (FiniteNorm.isCompanion_unsplit U) (fun _ hk ↦ FiniteNorm.isCompanion_trees U hb hk)
+    (U.supplies.mono fun _ _ h ↦ h.souslin) sh
+  exact ⟨M, F, b, hb, T, G, hG, hM, hB, h𝒲, h𝓑, hT.toIsLocalizing,
+    hT.holds hb (hM.gch rfl) hB hG (h.cofinally hB (U.supplies.mono fun _ _ h ↦ h.unsplit)) hs⟩
 
 /-! ### Splitting posets along a tower -/
 
@@ -247,32 +332,12 @@ theorem exists_qSet_borel :
       obtain ⟨W, hW, hWT⟩ := diamondIn_implies_existsBinarySouslinTreeIn hM.diamond
       exact ⟨_, hT, fun G hG ↦ iff_of_false Bool.false_ne_true (not_not_intro
         ⟨W, subset_genericExtension _ hG.one_mem hW, hT.preserves_souslin hb
-          (supplies_miller.mono fun N _ h ↦ h ▸ preservesSouslin_miller N) hG hW hWT⟩)⟩
+          supplies_miller_preservesSouslin hG hW hWT⟩)⟩
     · obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
-      have hf := isFunction_of_isFunc hbf
       have hT := CreatureTower.SplittingAlong.isPartner_trees hb hk
-      refine ⟨_, hT, fun G hG ↦ iff_of_true rfl (not_existsBinarySouslinTreeIn_of_trees hb hk hkf
-        (hT.allPic hb) hCH (hT.small_conditions hb hCH) (fun β hβ c hc h0 K hK ↦ ?_) hB.1 hB.2 hG)⟩
-      have he : β ∉ evens (aleph2In M.carrier) := fun he ↦
-        ZFSet.notMem_empty _ (hbe β he c hc ▸ h0)
-      have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hc).mp h).2 h0
-      have ht : β ∈ tagged M b := (mem_tagged hf hβ hc).mpr h0
-      refine (treeData M hk).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-      · exact (csIterStageQ_QP _ hβ).trans (by
-          simp only [CreatureTower.SplittingAlong.iter, CreatureTower.towerIter,
-            CreatureTower.SplittingAlong.oddSpec, withTrees, mix, ite_eq_right he,
-            ite_eq_right hs, ite_eq_left ht]
-          rfl)
-      · exact (csIterStageQ_Qle _ hβ).trans (by
-          simp only [CreatureTower.SplittingAlong.iter, CreatureTower.towerIter,
-            CreatureTower.SplittingAlong.oddSpec, withTrees, mix, ite_eq_right he,
-            ite_eq_right hs, ite_eq_left ht]
-          rfl)
-      · exact (csIterStageQ_Qone _ hβ).trans (by
-          simp only [CreatureTower.SplittingAlong.iter, CreatureTower.towerIter,
-            CreatureTower.SplittingAlong.oddSpec, withTrees, mix, ite_eq_right he,
-            ite_eq_right hs, ite_eq_left ht]
-          rfl)
+      exact ⟨_, hT, fun G hG ↦ iff_of_true rfl (not_existsBinarySouslinTreeIn_of_trees hb hk hkf
+        (hT.allPic hb) hCH (hT.small_conditions hb hCH)
+        (F.usesTrees_iter hb hk (isFunction_of_isFunc hbf) hbe) hB.1 hB.2 hG)⟩
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (F.iter hb T) (ZFSet.mem_insert _ _))
     (ForcingPoset.one_mem_P _)
   obtain ⟨hQ, hBo, hcov, hn, hbd, hs, hc, hp⟩ := hT.last_model hb (hM.gch rfl) hbf hbs hG
@@ -296,75 +361,55 @@ theorem exists_qSet_coding :
       ContinuumEqAleph2In (M.extend _ hG).carrier ∧
       (withQSet true false true false false false false sh).Holds (M.extend _ hG).carrier := by
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
-  have hCH := hM.ch
   obtain ⟨D⟩ := UniverseProfile.exists_codingGround M (hM.gch rfl)
-  obtain ⟨b, hb, hbf, hbs⟩ := PartitionForcing.exists_book (hM.gch rfl)
-  have hf := isFunction_of_isFunc hbf
-  obtain ⟨T, hT, h⟩ : ∃ T, D.Companion T ∧ ∀ G
-      (hG : IsGeneric (csIterPoset M (D.spec hb T) (ZFSet.mem_insert _ _)) G),
-      (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) ∧
-      Cofinally (D.spec hb T) AddsUnbounded := by
-    cases sh
-    · have hT := RandomGuess.companion_miller D
-      refine ⟨_, hT, fun G hG ↦ ⟨iff_of_false Bool.false_ne_true (not_not_intro
-        (existsSouslinTree_of_stages hM (hT.allPic D.ground hb) (fun γ hγ K hK ↦ ?_) hG)),
-        fun α hα ↦ ?_⟩⟩
-      · have hc := RandomGuess.CodingGround.catching hb hT (ZFSet.mem_insert_of_mem _ hγ) hK
-        by_cases hs : γ ∈ tasks M b
-        · obtain ⟨hN, Y, hY, he⟩ :=
-            mix_of_mem _ (RandomGuess.supplies_code D.ground hb) hγ hs hK
-          exact (congrArg (PreservesSouslin _) he).mpr
-            (RandomGuess.preservesSouslin_codePoset D.ground hN hY hc)
-        · exact (congrArg (PreservesSouslin _) (mix_of_notMem _ supplies_miller hγ hs hK)).mpr
-            (preservesSouslin_miller _)
-      · obtain ⟨β, hβ, hαβ, hβb⟩ := hbs ∅ small_empty α hα
-        exact ⟨β, hβ, hαβ, fun hβ K hK ↦ mix_of_notMem _ supplies_miller_addsUnbounded hβ
-          (fun hs ↦ ((mem_tasks hf hβ hβb).mp hs).1 rfl) hK⟩
-    · obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
-      have hT := RandomGuess.companion_trees D hb hk
-      refine ⟨_, hT, fun G hG ↦ ⟨iff_of_true rfl (not_existsBinarySouslinTreeIn_of_trees hb hk hkf
-        (hT.allPic D.ground hb) hCH (hT.small_conditions D.ground hb hCH)
-        (fun β hβ c hc h0 K hK ↦ ?_) hbf hbs hG), fun α hα ↦ ?_⟩⟩
-      · have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hc).mp h).2 h0
-        have ht : β ∈ tagged M b := (mem_tagged hf hβ hc).mpr h0
-        refine (treeData M hk).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-        · exact (csIterStageQ_QP _ hβ).trans (by
-            simp only [RandomGuess.withCodes, withTrees, mix, ite_eq_right hs, ite_eq_left ht]
-            rfl)
-        · exact (csIterStageQ_Qle _ hβ).trans (by
-            simp only [RandomGuess.withCodes, withTrees, mix, ite_eq_right hs, ite_eq_left ht]
-            rfl)
-        · exact (csIterStageQ_Qone _ hβ).trans (by
-            simp only [RandomGuess.withCodes, withTrees, mix, ite_eq_right hs, ite_eq_left ht]
-            rfl)
-      · obtain ⟨β, hβ, hαβ, hβb⟩ := hbs ∅ small_empty α hα
-        refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
-        have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hβb).mp h).1 rfl
-        have ht : β ∉ tagged M b := fun h ↦ ZFSet.notMem_empty _ ((mem_tagged hf hβ hβb).mp h)
-        refine supplies_miller_addsUnbounded β hβ _ rfl _ ?_ ?_ ?_ K hK
-        · exact (csIterStageQ_QP _ hβ).trans (by
-            simp only [RandomGuess.withCodes, withTrees, mix, ite_eq_right hs, ite_eq_right ht]
-            rfl)
-        · exact (csIterStageQ_Qle _ hβ).trans (by
-            simp only [RandomGuess.withCodes, withTrees, mix, ite_eq_right hs, ite_eq_right ht]
-            rfl)
-        · exact (csIterStageQ_Qone _ hβ).trans (by
-            simp only [RandomGuess.withCodes, withTrees, mix, ite_eq_right hs, ite_eq_right ht]
-            rfl)
-  obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (D.spec hb T) (ZFSet.mem_insert _ _))
-    (ForcingPoset.one_mem_P _)
-  obtain ⟨htree, hun⟩ := h G hG
-  have hd := (hT.allPic D.ground hb).not_dominating hCH hG hun
-  obtain ⟨hQ, hcov, hn, hbd, hs, hc, hp⟩ := RandomGuess.CodingGround.last_model hb hT (hM.gch rfl)
-    hbf hbs hG fun h ↦ hd (chIn_implies_dominatingNumberEqAleph1In h)
-  have h0 := continuumEqAleph2In_implies_not_chIn hc
-  have hBo := not_borelIn_of_boundingNumberEqAleph1In hbd
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  refine ⟨M, D, b, hb, T, G, hG, hM, ⟨hbf, hbs⟩, hT, hc, holds_withQSet ?_ htree hQ
-    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hbd)⟩
-  constructor <;> simp [withQSet, withTree, *]
+  obtain ⟨b, hb, hB⟩ := PartitionForcing.exists_book (hM.gch rfl)
+  obtain ⟨T, hT, h, -, G, hG, hs⟩ := D.exists_filler hb hM hB (RandomGuess.companion_miller D)
+    supplies_miller_preservesSouslin sh
+  exact ⟨M, D, b, hb, T, G, hG, hM, hB, hT, RandomGuess.CodingGround.holds hb hT (hM.gch rfl) hB hG
+    (h.cofinally hB supplies_miller_addsUnbounded) hs⟩
 
 /-! ### Measured creatures -/
+
+/-- **Splitting posets together with Laver forcing, and with or without Souslin trees.** Laver
+forcing is used at the stages with the empty set as value. -/
+theorem CreatureModel.SplittingPoset.exists_alternation (F : SplittingPoset M)
+    (hM : IsGround M.carrier false) (hb : b ∈ M.carrier) (hB : IsBookkeeping M b) :
+    ∃ T, F.IsLocalizing T ∧ LaverAlternation.IsAlternation F (F.withSplitting hb T) ∧
+      UsesAtEmpty b (F.withSplitting hb T) (laverIterSpec M) ∧ ∀ G
+        (hG : IsGeneric (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)) G),
+          (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) := by
+  cases sh
+  · obtain ⟨W, hW, hWT⟩ := diamondIn_implies_existsBinarySouslinTreeIn hM.diamond
+    obtain ⟨hS, hT⟩ := LaverAlternation.isAlternation_laver (hM.gch rfl) F hb hB
+    exact ⟨_, LaverAlternation.isLocalizing_laver F, hS, fun _ ↦ sameStage_withSplitting hb hB,
+      fun G hG ↦ iff_of_false Bool.false_ne_true (not_not_intro
+        ⟨W, subset_genericExtension _ hG.one_mem hW, hT W hW hWT G hG⟩)⟩
+  · obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
+    obtain ⟨hS, hT⟩ := LaverAlternation.isAlternation_laverTrees (hM.gch rfl) F hb hk hkf hB
+    exact ⟨_, LaverAlternation.isLocalizing_laverTrees F hb hk, hS, fun _ hβ h ↦
+      (sameStage_withSplitting hb hB hβ h).trans (sameStage_withTrees hb hk hB hβ h),
+      fun G hG ↦ iff_of_true rfl (hT G hG)⟩
+
+variable {sh} in
+/-- **The profile with measured creatures and Laver forcing.** In the last model
+`𝔰 = cov(ℳ) = ℵ₁ < 𝔟, 𝔡, non(ℳ)`, Borel's conjecture holds and there is an uncountable `Q`-set. -/
+theorem LaverAlternation.IsAlternation.holds {F : SplittingPoset M}
+    {S : CSIterSpec M (aleph2In M.carrier)} (hS : LaverAlternation.IsAlternation F S)
+    (hCH : CHIn M.carrier) {U : ZFSet.{u} → Set ℕ} {D : Params M.carrier}
+    (hD : MeasuredModel.IsMeasured M U D) {s : ZFSet.{u}} {hs : Width M.carrier Num.s' s}
+    (hF : F.E = fullDescribed D hs) {G : Set ZFSet.{u}}
+    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G)
+    (hT : sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) :
+    ContinuumEqAleph2In (M.extend _ hG).carrier ∧
+      (withQSet true true true false true true false sh).Holds (M.extend _ hG).carrier := by
+  obtain ⟨hs, hBo⟩ := MeasuredModel.splitting_and_borel UniverseProfile.splittingKeeps hCH hD hF
+    hS hG
+  obtain ⟨hQ, hcov, hb, hd, hn, hc, hp⟩ := hS.last G hG
+  have h0 := continuumEqAleph2In_implies_not_chIn hc
+  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
+  refine ⟨hc, holds_withQSet ?_ hT hQ
+    (CreatureTower.towerNumberEqAleph1In_of_meagreCoveringEqAleph1In hcov)⟩
+  constructor <;> simp [withQSet, withTree, *]
 
 /-- **An uncountable `Q`-set with Borel's conjecture and `𝔰 = cov(ℳ) = ℵ₁ < 𝔟, 𝔡, non(ℳ)`, with the
 profile.** The model is an iteration of splitting posets with measured creatures, of Laver forcing
@@ -376,27 +421,11 @@ theorem exists_qSet_measured :
       ContinuumEqAleph2In (M.extend _ hG).carrier ∧
       (withQSet true true true false true true false sh).Holds (M.extend _ hG).carrier := by
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
-  have hCH := hM.ch
-  obtain ⟨U, D, F, s, hs, hD, hF⟩ := MeasuredModel.exists_isMeasured hCH
-  obtain ⟨S, hS, hT⟩ : ∃ S, LaverAlternation.IsAlternation F S ∧ ∀ G
-      (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G),
-        (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) := by
-    cases sh
-    · obtain ⟨W, hW, hWT⟩ := diamondIn_implies_existsBinarySouslinTreeIn hM.diamond
-      obtain ⟨S, hS, hT⟩ := LaverAlternation.exists_alternation_souslin (hM.gch rfl) F
-      exact ⟨S, hS, fun G hG ↦ iff_of_false Bool.false_ne_true (not_not_intro
-        ⟨W, subset_genericExtension _ hG.one_mem hW, hT W hW hWT G hG⟩)⟩
-    · obtain ⟨S, hS, hT⟩ := LaverAlternation.exists_alternation_noSouslin (hM.gch rfl) F
-      exact ⟨S, hS, fun G hG ↦ iff_of_true rfl (hT G hG)⟩
-  obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M S (ZFSet.mem_insert _ _))
+  obtain ⟨U, D, F, s, hs, hD, hF⟩ := MeasuredModel.exists_isMeasured hM.ch
+  obtain ⟨b, hb, hB⟩ := PartitionForcing.exists_book (hM.gch rfl)
+  obtain ⟨T, -, hS, -, hT⟩ := F.exists_alternation sh hM hb hB
+  obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M _ (ZFSet.mem_insert _ _))
     (ForcingPoset.one_mem_P _)
-  obtain ⟨hs, hBo⟩ := MeasuredModel.splitting_and_borel UniverseProfile.splittingKeeps hCH hD hF
-    hS hG
-  obtain ⟨hQ, hcov, hb, hd, hn, hc, hp⟩ := hS.last G hG
-  have h0 := continuumEqAleph2In_implies_not_chIn hc
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  refine ⟨M, F, S, G, hG, hM, hS, hc, holds_withQSet ?_ (hT G hG) hQ
-    (CreatureTower.towerNumberEqAleph1In_of_meagreCoveringEqAleph1In hcov)⟩
-  constructor <;> simp [withQSet, withTree, *]
+  exact ⟨M, F, _, G, hG, hM, hS, hS.holds hM.ch hD hF hG (hT G hG)⟩
 
 end TopologyByExample.Forcing

@@ -68,18 +68,6 @@ structure IsPointBook (M : CTM.{u}) (b : ZFSet.{u}) : Prop where
   /-- There is nothing to do at the reserved stages. -/
   clear : ∀ β ∈ aleph2In M.carrier, ¬ IsFree M β → ZFSet.pair β ∅ ∈ b
 
-/-- The set `x` is the largest element of `y`. -/
-private def Last (y x : ZFSet.{u}) : Prop := x ∈ y ∧ ∀ w ∈ y, w = x ∨ w ∈ x
-
-private theorem Last.unique {y x x' : ZFSet.{u}} (h : Last y x) (h' : Last y x') : x = x' := by
-  rcases h.2 x' h'.1 with h1 | h1
-  · exact h1.symm
-  · rcases h'.2 x h.1 with h2 | h2
-    exacts [h2, (ZFSet.mem_asymm h1 h2).elim]
-
-private theorem last_succ (x : ZFSet.{u}) : Last (insert x x) x :=
-  ⟨ZFSet.mem_insert _ _, fun _ h ↦ ZFSet.mem_insert_iff.mp h⟩
-
 /-- The stage `β` comes five steps after `γ`. -/
 private def Fifth (β γ : ZFSet.{u}) : Prop := ∃ v ∈ β, Last β v ∧ ∃ w ∈ v, Last v w ∧
   ∃ x ∈ w, Last w x ∧ ∃ y ∈ x, Last x y ∧ Last y γ
@@ -185,8 +173,7 @@ theorem mix_withPoints (F : FarRelationRows.Book M) {s : ZFSet.{u}} (hs : s ∈ 
 
 /-- At the free stages nothing is changed. -/
 theorem withPoints_of_isFree (F : FarRelationRows.Book M) (A : CSIterSpec M (aleph2In M.carrier))
-    {β : ZFSet.{u}} (h : IsFree M β) : FarQSetRows.SameStage (withPoints F A) A β := by
-  simp only [FarQSetRows.SameStage, withPoints, mix, ite_eq_right h.2.1, ite_eq_right h.2.2,
-    and_self]
+    {β : ZFSet.{u}} (h : IsFree M β) : SameStage (withPoints F A) A β :=
+  (SameStage.mix_right _ h.2.1).trans (.mix_right _ h.2.2)
 
 end TopologyByExample.Forcing.CompactPoints

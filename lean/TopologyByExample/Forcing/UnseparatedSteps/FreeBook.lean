@@ -30,18 +30,6 @@ open TransitiveModel ProperIteration FarRelationRows
 
 variable {M : CTM.{u}}
 
-/-- The set `x` is the largest element of `y`. -/
-private def Last (y x : ZFSet.{u}) : Prop := x ∈ y ∧ ∀ w ∈ y, w = x ∨ w ∈ x
-
-private theorem Last.unique {y x x' : ZFSet.{u}} (h : Last y x) (h' : Last y x') : x = x' := by
-  rcases h.2 x' h'.1 with h1 | h1
-  · exact h1.symm
-  · rcases h'.2 x h.1 with h2 | h2
-    exacts [h2, (ZFSet.mem_asymm h1 h2).elim]
-
-private theorem last_succ (x : ZFSet.{u}) : Last (insert x x) x :=
-  ⟨ZFSet.mem_insert _ _, fun _ h ↦ ZFSet.mem_insert_iff.mp h⟩
-
 /-- The stage `β` comes three steps after `γ`. -/
 private def Third (β γ : ZFSet.{u}) : Prop := ∃ y ∈ β, Last β y ∧ ∃ x ∈ y, Last y x ∧ Last x γ
 

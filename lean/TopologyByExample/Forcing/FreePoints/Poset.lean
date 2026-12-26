@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FreePoints.Boxes
-public import TopologyByExample.Forcing.FarRelationRows.Poset
+public import TopologyByExample.Forcing.FarRelationRows.Components
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -127,7 +127,7 @@ theorem mem_conds (hp : p ∈ conds V X τ φ J) : sup p ∈ ctbl V τ ∧ pro p
   rw [eq_mk hp, mk_mem] at hp
   exact hp
 
-theorem CondLe.refl : CondLe V X p p := 
+theorem CondLe.refl : CondLe V X p p :=
   ⟨fun _ h ↦ h, fun _ h ↦ (restr_self (V := V) (X := X)).symm ▸ h⟩
 
 theorem CondLe.trans (h : CondLe V X r q) (h' : CondLe V X q p) : CondLe V X r p :=

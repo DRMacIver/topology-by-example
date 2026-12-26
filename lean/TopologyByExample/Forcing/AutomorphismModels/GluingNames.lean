@@ -199,7 +199,7 @@ theorem exists_candidates_of_name (hproper : CSIterAllProper M S)
       first | assumption | exact check_mem ho1 omega_mem)
     (by rintro (_ | _ | _ | _ | _ | _ | _ | _) <;>
       first | assumption | exact isName_check ho2 _
-            | exact Forcing.DiamondModels.isName_up (fun _ h ↦ mem_mono hα hξs h) hE'n) (by
+            | exact isName_of_subset (fun _ h ↦ mem_mono hα hξs h) hE'n) (by
       simp only [Function.comp_apply, ρ, hωv hG, hσv, hyv, hzv, hwv, hEv hGK]
       refine ⟨⟨fun n hn ↦ ?_, pair_mem hΦ (hxH hG hGK)⟩, pair_mem hΦ hCr,
         (eventually_iff_almostEq (A := mapOf (val G f) C) (B := A) fun n ↦ ?_).mpr hCA⟩

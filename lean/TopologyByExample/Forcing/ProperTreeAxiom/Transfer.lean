@@ -7,7 +7,8 @@ module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.Names
 import TopologyByExample.Forcing.AxiomConsistency
-import all TopologyByExample.Forcing.Examples.PFAModelCore
+import TopologyByExample.Forcing.Internal.Club
+import TopologyByExample.Forcing.Examples.PFAModelCore
 
 /-!
 # Kept properties in ultrapowers
@@ -29,19 +30,6 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel ZFFormula
 
-/-- The first uncountable cardinal grows with the model. -/
-theorem aleph1In_subset_of_subset {N N' : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel N']
-    (h' : N ⊆ N') : aleph1In N ⊆ aleph1In N' := by
-  intro α hα
-  have ho := isOrdinal_aleph1In (M := N)
-  obtain ⟨e, he, hinj⟩ := isCountableIn_of_mem_aleph1In hα
-  have hc : IsCountableIn N' α := ⟨e, h' he, hinj⟩
-  rcases ZFSet.IsOrdinal.mem_trichotomous (ho.mem hα) (isOrdinal_aleph1In (M := N')) with h | h | h
-  · exact h
-  · exact (not_isCountableIn_aleph1In (h ▸ hc)).elim
-  · exact (not_isCountableIn_aleph1In (isCountableIn_of_subset aleph1In_mem
-      (h' (trans aleph1In_mem hα)) ((ho.mem hα).isTransitive _ h) hc)).elim
-
 /-- Generic extensions of a smaller model are smaller. -/
 theorem extend_subset_extend {N M : CTM.{u}} (h : N.carrier ⊆ M.carrier)
     (P : ForcingPoset N.carrier) (P' : ForcingPoset M.carrier) (hP : P.P = P'.P)
@@ -61,11 +49,6 @@ theorem ultrapowerEmb_eq_self (hSC : IsSupercompactIn M.carrier κ) (hlam : lam 
     ultrapowerEmb M.carrier hSC.1 hSC.2.1 hlam hU x = x :=
   j_U_eq_self_of_mem_vStageIn hSC.1 hSC.2.1 hSC.2.2.1.1.1
     (fun _ hα ↦ exists_lt_hasInjectionIn_vStageIn_of_isSupercompactIn hSC hα) hlam hU hx
-
-/-- Elements of `κ` belong to `V_κ`. -/
-theorem mem_vStageIn_of_mem (hSC : IsSupercompactIn M.carrier κ) {x : ZFSet.{u}} (hx : x ∈ κ) :
-    x ∈ vStageIn M.carrier κ :=
-  (mem_vStageIn_iff hSC.1 hSC.2.2.1.1.1).mpr ⟨trans hSC.1 hx, ZFSet.rank_lt_of_mem hx⟩
 
 /-- The ultrapower has the same first uncountable cardinal. -/
 theorem aleph1In_ultrapower (hSC : IsSupercompactIn M.carrier κ) (hlam : lam ∈ M.carrier)

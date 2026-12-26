@@ -63,6 +63,36 @@ theorem HasFreeSequenceOver.lift {K K' L L' : Set ZFSet.{u}} [TransitiveModel K]
   obtain ⟨ha, hs⟩ := (mem_powersetIn omega_mem).mp ha
   exact (mem_powersetIn omega_mem).mpr ⟨hK ha, hs⟩
 
+/-- To find free sequences for all splitting relations of being far it is enough to consider
+relations which only contain pairs of sets of natural numbers. -/
+theorem splittingFarHasFreeSequenceIn_of_subset {N : Set ZFSet.{u}} [TransitiveModel N]
+    (h : ∀ R ∈ N, R ⊆ ZFSet.prod (powersetIn N ZFSet.omega) (powersetIn N ZFSet.omega) →
+      IsFarOn ZFSet.omega (powersetIn N ZFSet.omega) R →
+        IsSplittingFarOn ZFSet.omega (powersetIn N ZFSet.omega) R → HasFreeSequenceOver N N R) :
+    SplittingFarHasFreeSequenceIn N := by
+  intro R₀ hR₀ hF₀ hsp₀
+  let P := powersetIn N ZFSet.omega
+  have hP : P ∈ N := powersetIn_mem omega_mem
+  let R := R₀ ∩ ZFSet.prod P P
+  have hR : R ∈ N := inter_mem hR₀ (prod_mem hP hP)
+  have hRi {a b : ZFSet.{u}} (ha : a ∈ P) (hb : b ∈ P) :
+      ZFSet.pair a b ∈ R ↔ ZFSet.pair a b ∈ R₀ :=
+    ZFSet.mem_inter.trans (and_iff_left (ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩))
+  have hF : IsFarOn ZFSet.omega P R := by
+    obtain ⟨h1, h2, h3, h4, h5⟩ := hF₀
+    refine ⟨fun a ha b hb h ↦ (hRi hb ha).mpr (h1 a ha b hb ((hRi ha hb).mp h)),
+      fun a ha b hb h ↦ h2 a ha b hb ((hRi ha hb).mp h),
+      fun a ha a' ha' b hb hs h ↦ (hRi ha hb).mpr (h3 a ha a' ha' b hb hs ((hRi ha' hb).mp h)),
+      fun a ha a' ha' b hb c hc he h h' ↦ (hRi hc hb).mpr
+        (h4 a ha a' ha' b hb c hc he ((hRi ha hb).mp h) ((hRi ha' hb).mp h')), fun a ha b hb h ↦ ?_⟩
+    obtain ⟨c, hc, h, d, hd, hcd, h'⟩ := h5 a ha b hb ((hRi ha hb).mp h)
+    exact ⟨c, hc, (hRi ha hc).mpr h, d, hd, hcd, (hRi hd hb).mpr h'⟩
+  have hsp : IsSplittingFarOn ZFSet.omega P R := fun b hb hi ↦
+    let ⟨a, ha, a', ha', h, h'⟩ := hsp₀ b hb hi
+    ⟨a, ha, a', ha', (hRi ha ha').mpr h, h'⟩
+  exact (h R hR (fun z hz ↦ (ZFSet.mem_inter.mp hz).2) hF hsp).mono (fun _ h ↦ h) (fun _ h ↦ h)
+    fun z hz ↦ (ZFSet.mem_inter.mp hz).1
+
 namespace StageReflect
 
 variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
@@ -98,18 +128,25 @@ theorem exists_bound_reals (hAll : AllPic S) (hCH : CHIn M.carrier)
   have hs := ((mem_powersetIn omega_mem).mp ha).2
   exact (mem_powersetIn omega_mem).mpr ⟨(appears_iff hG hρ hω hs).mp h'', hs⟩
 
-/-- **A splitting relation of the last model is a splitting relation of some intermediate model**,
-and it is anticipated there. -/
-theorem exists_stage_far (hAll : AllPic S) (hCH : CHIn M.carrier) {ν : ZFSet.{u}}
-    (hν : Anticipates hG ν) {R : ZFSet.{u}} (hR : R ∈ (finalModel hG).carrier)
-    (hRs : R ⊆ ZFSet.prod (powersetIn (finalModel hG).carrier ZFSet.omega)
-      (powersetIn (finalModel hG).carrier ZFSet.omega))
+/-- **Reflection of splitting relations.** Let `R` be a splitting relation of being far in the last
+model. Suppose that for each increasing definable test there is a stage with the property `C` which
+is closed under the test. Then there is a stage with the property `C` such that the restriction of
+`R` to the model of the stage is a splitting relation of being far there. -/
+theorem exists_stage_far_of_closed (hAll : AllPic S) (hCH : CHIn M.carrier) {R : ZFSet.{u}}
+    (hR : R ∈ (finalModel hG).carrier)
     (hF : IsFarOn ZFSet.omega (powersetIn (finalModel hG).carrier ZFSet.omega) R)
-    (hsp : IsSplittingFarOn ZFSet.omega (powersetIn (finalModel hG).carrier ZFSet.omega) R) :
-    ∃ α, ∃ hα : α ∈ aleph2In M.carrier, CountablyBounded (finalModel hG).carrier α ∧
-      let R' := decodeRel (stage hG hα).carrier α (val (upTo (S := S) α G) (apply ν α))
-      R' ⊆ R ∧ IsFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R' ∧
-        IsSplittingFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R' := by
+    (hsp : IsSplittingFarOn ZFSet.omega (powersetIn (finalModel hG).carrier ZFSet.omega) R)
+    {C : ∀ α, α ∈ aleph2In M.carrier → Prop}
+    (hC : ∀ Q : ZFSet.{u} → ZFSet.{u} → Prop, Definable2 (finalModel hG).carrier Q →
+      (∀ x ∈ aleph2In M.carrier, ∃ y ∈ aleph2In M.carrier, Q x y) →
+      (∀ x ∈ aleph2In M.carrier, ∀ y ∈ aleph2In M.carrier, ∀ z ∈ aleph2In M.carrier,
+        y ⊆ z → Q x y → Q x z) →
+      ∃ α, ∃ hα : α ∈ aleph2In M.carrier, CountablyBounded (finalModel hG).carrier α ∧
+        (∀ β ∈ α, ∃ γ ∈ α, β ∈ γ ∧ Q γ α) ∧ C α hα) :
+    ∃ α, ∃ hα : α ∈ aleph2In M.carrier, CountablyBounded (finalModel hG).carrier α ∧ C α hα ∧
+      ∀ R', (∀ z, z ∈ R' ↔ z ∈ R ∧ z ∈ (stage hG hα).carrier) →
+        IsFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R' ∧
+          IsSplittingFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R' := by
   let N := (finalModel hG).carrier
   let κ := aleph2In M.carrier
   have hκo : ZFSet.IsOrdinal κ := isOrdinal_aleph2In
@@ -162,16 +199,15 @@ theorem exists_stage_far (hAll : AllPic S) (hCH : CHIn M.carrier) {ν : ZFSet.{u
       (he₁ a ha) hρ
     exact ⟨y, hy, fun _ ↦ h⟩
   have hQ₂ (ρ) (hρ : ρ ∈ κ) : ∃ y ∈ κ, Q₂ ρ y := exists_bound_reals hG hAll hCH hT₂ hm₂ he₂ hρ
-  obtain ⟨α, hα, hαb, hαc, hαR⟩ := hν R hR hRs (fun ρ y ↦ Q₁ ρ y ∧ Q₂ ρ y)
+  obtain ⟨α, hα, hαb, hαc, hαC⟩ := hC (fun ρ y ↦ Q₁ ρ y ∧ Q₂ ρ y)
     (by unfold Q₁ Q₂; zfdef [hA, hT₁, hT₂])
     (fun ρ hρ ↦ exists_and_of_mono hκo
       (fun y _ y' _ h h' a ha haρ b hb hbρ ↦ hm₁ a b y y' h (h' a ha haρ b hb hbρ))
       (fun y _ y' _ h h' c hc hcρ ↦ hm₂ c y y' h (h' c hc hcρ)) (hQ₁ ρ hρ) (hQ₂ ρ hρ))
     fun ρ _ y _ y' _ h h' ↦ ⟨fun a ha haρ b hb hbρ ↦ hm₁ a b y y' h (h'.1 a ha haρ b hb hbρ),
       fun c hc hcρ ↦ hm₂ c y y' h (h'.2 c hc hcρ)⟩
-  refine ⟨α, hα, hαb, fun z hz ↦ ((hαR z).mp hz).1, ?_⟩
+  refine ⟨α, hα, hαb, hαC, fun R' hαR ↦ ?_⟩
   let V := (stage hG hα).carrier
-  let R' := decodeRel V α (val (upTo (S := S) α G) (apply ν α))
   have hαo := hκo.mem hα
   have hωV : ZFSet.omega.{u} ∈ V := omega_mem
   have hup {a : ZFSet.{u}} (ha : a ∈ powersetIn V ZFSet.omega) : a ∈ P :=
@@ -221,6 +257,21 @@ theorem exists_stage_far (hAll : AllPic S) (hCH : CHIn M.carrier) {ν : ZFSet.{u
     obtain ⟨a, ha, b, hb, ⟨haα, hbα⟩, hab, h⟩ := hQ c (hup hc)
       (hAm ((hαo.mem hγ).isTransitive _ hβγ) hcβ) hcu
     exact ⟨a, hdown ha haα, b, hdown hb hbα, (hR' (hdown ha haα) (hdown hb hbα)).mpr hab, h⟩
+
+/-- **A splitting relation of the last model is a splitting relation of some intermediate model**,
+and it is anticipated there. -/
+theorem exists_stage_far (hAll : AllPic S) (hCH : CHIn M.carrier) {ν : ZFSet.{u}}
+    (hν : Anticipates hG ν) {R : ZFSet.{u}} (hR : R ∈ (finalModel hG).carrier)
+    (hRs : R ⊆ ZFSet.prod (powersetIn (finalModel hG).carrier ZFSet.omega)
+      (powersetIn (finalModel hG).carrier ZFSet.omega))
+    (hF : IsFarOn ZFSet.omega (powersetIn (finalModel hG).carrier ZFSet.omega) R)
+    (hsp : IsSplittingFarOn ZFSet.omega (powersetIn (finalModel hG).carrier ZFSet.omega) R) :
+    ∃ α, ∃ hα : α ∈ aleph2In M.carrier, CountablyBounded (finalModel hG).carrier α ∧
+      let R' := decodeRel (stage hG hα).carrier α (val (upTo (S := S) α G) (apply ν α))
+      R' ⊆ R ∧ IsFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R' ∧
+        IsSplittingFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R' := by
+  obtain ⟨α, hα, hαb, hαR, h⟩ := exists_stage_far_of_closed hG hAll hCH hR hF hsp (hν R hR hRs)
+  exact ⟨α, hα, hαb, fun z hz ↦ ((hαR z).mp hz).1, h _ hαR⟩
 
 /-- **Free sequences in the last model.** Suppose that each anticipated splitting relation without
 free sequences in the extensions by a branch of the tree receives a free sequence later in the

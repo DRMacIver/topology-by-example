@@ -15,8 +15,8 @@ import TopologyByExample.Forcing.Examples.OCADefs
 
 Extracted from `PFAModel` Sections 3–5 to compile in parallel with `PFAModelOCA` and `OCAModel`.
 
-This file was written by Gemini (Google's AI model) and refactored by
-Antigravity (Google's AI model) working under the direction of David R. MacIver.
+This file was written by Gemini (Google's AI model) and refactored by Antigravity (Google's AI
+model) and Claude (Anthropic's AI model) working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -5427,20 +5427,30 @@ private theorem realize_existsMeetingFilterF {M : Set ZFSet.{u}} [TransitiveMode
     rfl
   · rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hFM)]; rfl
 
-/-- **Model 12 Satisfies Full `PFA` (`pfaIter_satisfies_PFAIn`)** (Baumgartner 1984):
-for any `M : CTM`, supercompact `κ ∈ M`, Laver function `f`, and generic `G_κ` for `pfaIterPoset`,
-the generic extension `M[G_κ]` satisfies `PFAIn (M.extend P_κ hG_κ).carrier`! -/
-theorem pfaIter_satisfies_PFAIn (M : CTM.{u}) {κ f : ZFSet.{u}}
-    (hSC : IsSupercompactIn M.carrier κ) (hfLaver : IsLaverFunctionIn M.carrier κ f)
-    {G_κ : Set ZFSet.{u}}
-    (hG_κ : IsGeneric (pfaIterPoset M hSC.1 hSC.2.2.1.1.1 hfLaver.1) G_κ) :
-    PFAIn (M.extend (pfaIterPoset M hSC.1 hSC.2.2.1.1.1 hfLaver.1) hG_κ).carrier := by
-  have : TransitiveModel M.carrier := M.model
-  let Pκ := pfaIterPoset M hSC.1 hSC.2.2.1.1.1 hfLaver.1
-  let MG := (M.extend Pκ hG_κ).carrier
-  have : TransitiveModel MG := (M.extend Pκ hG_κ).model
+/-- Elements of `κ` belong to `V_κ`. -/
+theorem mem_vStageIn_of_mem {M : CTM.{u}} {κ : ZFSet.{u}}
+    (hSC : IsSupercompactIn M.carrier κ) {x : ZFSet.{u}} (hx : x ∈ κ) :
+    x ∈ vStageIn M.carrier κ :=
+  (mem_vStageIn_iff hSC.1 hSC.2.2.1.1.1).mpr
+    ⟨TransitiveModel.trans hSC.1 hx, ZFSet.rank_lt_of_mem hx⟩
+
+/-- If an embedding of a model maps some generic filter for `Q` onto a set of the target model, then
+`Q` has filters meeting any `ℵ₁` dense sets. -/
+theorem filter_of_reflection (V : CTM.{u}) (Q : ForcingPoset V.carrier)
+    (N_ext : CTM.{u}) (liftEmb : ZFSet.{u} → ZFSet.{u}) (H : Set ZFSet.{u}) (H' : ZFSet.{u})
+    (hLiftMem : ∀ x ∈ V.carrier, liftEmb x ∈ N_ext.carrier)
+    (hLiftElem : ∀ φ ρ, (∀ i, ρ i ∈ V.carrier) →
+      (Realize V.carrier φ ρ ↔ Realize N_ext.carrier φ (liftEmb ∘ ρ)))
+    (hLiftAleph1 : liftEmb (aleph1In V.carrier) = aleph1In V.carrier)
+    (hLiftξ : ∀ ξ ∈ aleph1In V.carrier, liftEmb ξ = ξ)
+    (hH : IsGeneric Q H) (hH'N : H' ∈ N_ext.carrier)
+    (hH'Iff : ∀ y, y ∈ H' ↔ ∃ q ∈ H, y = liftEmb q) :
+    HasFiltersIn V.carrier Q := by
+  let MG := V.carrier
+  have : TransitiveModel MG := V.model
   have hTransMG := TransitiveModel.trans (M := MG)
-  intro Q hProper 𝒟 h𝒟MG h𝒟Size h𝒟Dense
+  have hLiftAleph1 : liftEmb (aleph1In MG) = aleph1In MG := hLiftAleph1
+  intro 𝒟 h𝒟MG h𝒟Size h𝒟Dense
   rcases ZFSet.eq_empty_or_nonempty 𝒟 with rfl | ⟨D₀, hD₀⟩
   · let F₀ := ZFSet.sep (fun r => Q.Le Q.one r) Q.P
     have hF₀MG : F₀ ∈ MG := TransitiveModel.sep_mem_of_definable
@@ -5452,14 +5462,12 @@ theorem pfaIter_satisfies_PFAIn (M : CTM.{u}) {κ f : ZFSet.{u}}
       fun p₁ hp₁ p₂ hp₂ => ⟨Q.one, ZFSet.mem_sep.mpr ⟨Q.one_mem_P, Q.le_refl Q.one Q.one_mem_P⟩,
         (ZFSet.mem_sep.mp hp₁).2, (ZFSet.mem_sep.mp hp₂).2⟩,
       fun D hD => (ZFSet.notMem_empty D hD).elim⟩
-  · -- Nonempty `𝒟`: get surjection `g : ℵ₁^{MG} ↠ 𝒟`, apply `pfa_reflection_lemma`!
+  · -- Nonempty `𝒟`: get surjection `g : ℵ₁^{MG} ↠ 𝒟`.
     obtain ⟨g, hgMG, hgFunc, hgSurj⟩ :=
       hasSurjectionIn_of_hasInjectionIn h𝒟MG aleph1In_mem hD₀ h𝒟Size
-    obtain ⟨N_ext, liftEmb, H, H', hLiftMem, hLiftElem, hLiftFix, hH, hH'N, hH'Iff⟩ :=
-      pfa_reflection_lemma M hSC hfLaver hG_κ Q hProper
     have : TransitiveModel N_ext.carrier := N_ext.model
     have hTransN := TransitiveModel.trans (M := N_ext.carrier)
-    -- Show `liftEmb` preserves `∈`, `⊆`, pairs, and fixes `ℵ₁^{MG}` pointwise!
+    -- Show `liftEmb` preserves `∈`, `⊆`, pairs.
     have hLiftMemIff : ∀ a ∈ MG, ∀ b ∈ MG, liftEmb a ∈ liftEmb b ↔ a ∈ b := fun a ha b hb =>
       (hLiftElem (.mem 0 1) (envCons a (envCons b (fun _ => ∅)))
         (fun | 0 => ha | 1 => hb | _ + 2 => TransitiveModel.empty_mem MG)).symm
@@ -5471,16 +5479,7 @@ theorem pfaIter_satisfies_PFAIn (M : CTM.{u}) {κ f : ZFSet.{u}}
           (fun | 0 => ha | 1 => hb | 2 => TransitiveModel.pair_mem ha hb
                | _ + 3 => TransitiveModel.empty_mem MG)).mp
           ((realize_isPair hTransMG (TransitiveModel.pair_mem ha hb)).mpr rfl))
-    have hAleph1Eq : aleph1In MG = aleph1In M.carrier :=
-      pfaIterPoset_preserves_aleph1 M hSC.1 hSC.2.2.1.1.1 hfLaver.1 hG_κ
-    have hAleph1κ : aleph1In M.carrier ∈ κ := aleph1In_mem_of_isSupercompactIn hSC
-    have hAleph1V : aleph1In MG ∈ vStageIn M.carrier κ := hAleph1Eq.symm ▸
-      (mem_vStageIn_iff hSC.1 hSC.2.2.1.1.1).mpr
-        ⟨aleph1In_mem, ZFSet.rank_lt_of_mem hAleph1κ⟩
-    have hLiftAleph1 : liftEmb (aleph1In MG) = aleph1In MG := hLiftFix _ hAleph1V
-    have hLiftξ : ∀ ξ ∈ aleph1In MG, liftEmb ξ = ξ := fun ξ hξ =>
-      hLiftFix ξ (vStageIn_trans hSC.1 hSC.2.2.1.1.1 hAleph1V hξ)
-    -- In `N_ext`, `liftEmb g` is a surjection `ℵ₁^{MG} ↠ liftEmb 𝒟`!
+    -- In `N_ext`, `liftEmb g` is a surjection `ℵ₁^{MG} ↠ liftEmb 𝒟`.
     have hjgSurj : IsSurjection (aleph1In MG) (liftEmb 𝒟) (liftEmb g) := by
       have hR := (hLiftElem (.and (ZFFormula.isFunc 0 1 2)
           (ZFFormula.ball 1 (ZFFormula.bex 1 (ZFFormula.pairMemF 0 1 4))))
@@ -5525,7 +5524,7 @@ theorem pfaIter_satisfies_PFAIn (M : CTM.{u}) {κ f : ZFSet.{u}}
           ((realize_isRawForcingPosetF Q.P_mem Q.le_mem Q.one_mem).mpr
             ⟨Q.one_mem_P, Q.le_subset, Q.le_refl,
              fun _ _ _ _ _ _ h1 h2 => Q.le_trans h1 h2, Q.le_one⟩))
-    -- Verify `N_ext` realizes `existsMeetingFilterF` at `(QP', Qle', Qone', liftEmb 𝒟)`!
+    -- Verify `N_ext` realizes `existsMeetingFilterF` at `(QP', Qle', Qone', liftEmb 𝒟)`.
     have hRealN : Realize N_ext.carrier ZFFormula.existsMeetingFilterF
         (liftEmb ∘ envCons Q.P (envCons Q.le (envCons Q.one (envCons 𝒟 (fun _ => ∅))))) := by
       rw [realize_existsMeetingFilterF hQP'N hQle'N (hLiftMem _ h𝒟MG)]
@@ -5582,12 +5581,27 @@ theorem pfaIter_satisfies_PFAIn (M : CTM.{u}) {κ f : ZFSet.{u}}
         have hqF : liftEmb q ∈ F := ZFSet.mem_sep.mpr ⟨hqP', liftEmb q,
           (hH'Iff _).mpr ⟨q, hqH, rfl⟩, hRawQ'.2.2.1 _ hqP'⟩
         exact ⟨liftEmb q, hqF, hD'Eq.symm ▸ (hLiftMemIff q hqMG (apply g ξ) hDMemMG).mpr hqD⟩
-    -- Reflect `existsMeetingFilterF` back to `MG` by elementarity of `liftEmb`!
+    -- Reflect `existsMeetingFilterF` back to `MG` by elementarity of `liftEmb`.
     have hRealMG := (hLiftElem ZFFormula.existsMeetingFilterF
       (envCons Q.P (envCons Q.le (envCons Q.one (envCons 𝒟 (fun _ => ∅)))))
       (fun | 0 => Q.P_mem | 1 => Q.le_mem | 2 => Q.one_mem | 3 => h𝒟MG
            | _ + 4 => TransitiveModel.empty_mem MG)).mpr hRealN
     exact (realize_existsMeetingFilterF Q.P_mem Q.le_mem h𝒟MG).mp hRealMG
+
+/-- **Model 12 Satisfies Full `PFA` (`pfaIter_satisfies_PFAIn`)** (Baumgartner 1984):
+for any `M : CTM`, supercompact `κ ∈ M`, Laver function `f`, and generic `G_κ` for `pfaIterPoset`,
+the generic extension `M[G_κ]` satisfies `PFAIn (M.extend P_κ hG_κ).carrier`! -/
+theorem pfaIter_satisfies_PFAIn (M : CTM.{u}) {κ f : ZFSet.{u}}
+    (hSC : IsSupercompactIn M.carrier κ) (hfLaver : IsLaverFunctionIn M.carrier κ f)
+    {G_κ : Set ZFSet.{u}}
+    (hG_κ : IsGeneric (pfaIterPoset M hSC.1 hSC.2.2.1.1.1 hfLaver.1) G_κ) :
+    PFAIn (M.extend (pfaIterPoset M hSC.1 hSC.2.2.1.1.1 hfLaver.1) hG_κ).carrier := by
+  intro Q hQ
+  have h1 := pfaIterPoset_preserves_aleph1 M hSC.1 hSC.2.2.1.1.1 hfLaver.1 hG_κ
+  have hV := mem_vStageIn_of_mem hSC (aleph1In_mem_of_isSupercompactIn hSC)
+  obtain ⟨N, i, H, H', hi, he, hfix, hH, hH', hiff⟩ := pfa_reflection_lemma M hSC hfLaver hG_κ Q hQ
+  exact filter_of_reflection _ Q N i H H' hi he (h1 ▸ hfix _ hV)
+    (fun ξ hξ ↦ hfix ξ (vStageIn_trans hSC.1 hSC.2.2.1.1.1 hV (h1 ▸ hξ))) hH hH' hiff
 
 end UltrapowerAndPFAReflection
 
@@ -5819,6 +5833,158 @@ private theorem collOmega1Poset_dense_ran {M : Set ZFSet.{u}} [TransitiveModel M
   exact ⟨q, ZFSet.mem_sep.mpr ⟨hqP, α, hα1, ZFSet.mem_insert _ _⟩,
     (collOmega1Poset_le_iff hBM).mpr ⟨hqP, hpP, fun z hz => ZFSet.mem_insert_of_mem _ hz⟩⟩
 
+/-- If an embedding of a model maps some generic filter for the collapse of `μ` to `ω₁` onto a set
+of the target model, then `μ` has size at most `ℵ₁`. -/
+theorem collapse_of_reflection (V : CTM.{u}) {μ y₀ : ZFSet.{u}} (hμMG : μ ∈ V.carrier)
+    (hy₀ : y₀ ∈ μ) (N_ext : CTM.{u}) (liftEmb : ZFSet.{u} → ZFSet.{u}) (H : Set ZFSet.{u})
+    (H' : ZFSet.{u}) (hLiftMem : ∀ x ∈ V.carrier, liftEmb x ∈ N_ext.carrier)
+    (hLiftElem : ∀ φ ρ, (∀ i, ρ i ∈ V.carrier) →
+      (Realize V.carrier φ ρ ↔ Realize N_ext.carrier φ (liftEmb ∘ ρ)))
+    (hLiftω₁ : liftEmb (aleph1In V.carrier) = aleph1In V.carrier) (hLiftμ : liftEmb μ = μ)
+    (hLiftξ : ∀ ξ ∈ aleph1In V.carrier, liftEmb ξ = ξ) (hLiftμ' : ∀ ξ ∈ μ, liftEmb ξ = ξ)
+    (hH : IsGeneric (collOmega1Poset V.carrier μ hμMG) H) (hH'N : H' ∈ N_ext.carrier)
+    (hH'Iff : ∀ y, y ∈ H' ↔ ∃ q ∈ H, y = liftEmb q) :
+    HasInjectionIn V.carrier μ (aleph1In V.carrier) := by
+  let MG := V.carrier
+  have : TransitiveModel MG := V.model
+  have : TransitiveModel N_ext.carrier := N_ext.model
+  have hTransMG := TransitiveModel.trans (M := MG)
+  let Q := collOmega1Poset MG μ hμMG
+  have hLiftω₁ : liftEmb (aleph1In MG) = aleph1In MG := hLiftω₁
+  have hTransN := TransitiveModel.trans (M := N_ext.carrier)
+  have hLiftMemIff : ∀ a ∈ MG, ∀ b ∈ MG, liftEmb a ∈ liftEmb b ↔ a ∈ b := fun a ha b hb =>
+    (hLiftElem (.mem 0 1) (envCons a (envCons b (fun _ => ∅)))
+      (fun | 0 => ha | 1 => hb | _ + 2 => TransitiveModel.empty_mem MG)).symm
+  have hLiftPair : ∀ a ∈ MG, ∀ b ∈ MG, liftEmb (ZFSet.pair a b) =
+      ZFSet.pair (liftEmb a) (liftEmb b) := fun a ha b hb =>
+    (ZFFormula.realize_isPair hTransN (hLiftMem _ (TransitiveModel.pair_mem ha hb))).mp
+      ((hLiftElem (ZFFormula.isPair 0 1 2)
+        (envCons a (envCons b (envCons (ZFSet.pair a b) (fun _ => ∅))))
+        (fun | 0 => ha | 1 => hb | 2 => TransitiveModel.pair_mem ha hb
+             | _ + 3 => TransitiveModel.empty_mem MG)).mp
+        ((ZFFormula.realize_isPair hTransMG (TransitiveModel.pair_mem ha hb)).mpr rfl))
+  have hLiftSub : ∀ a ∈ MG, ∀ b ∈ MG, a ⊆ b → liftEmb a ⊆ liftEmb b := fun a ha b hb hab => by
+    have hR := (hLiftElem (ZFFormula.ball 0 (.mem 0 2)) (envCons a (envCons b (fun _ => ∅)))
+      (fun | 0 => ha | 1 => hb | _ + 2 => TransitiveModel.empty_mem MG)).mp (by
+        rw [realize_ball_of_transitive hTransMG ha]; exact fun z hz => hab hz)
+    rw [realize_ball_of_transitive hTransN (hLiftMem _ ha)] at hR; exact hR
+  have hω₁N : aleph1In MG ∈ N_ext.carrier := hLiftω₁ ▸ hLiftMem _ aleph1In_mem
+  have hμN : μ ∈ N_ext.carrier := hLiftμ ▸ hLiftMem _ hμMG
+  -- `g := ⋃₀ H' ∈ N_ext` is a partial function `ω₁ ⇀ μ` whose range covers `μ`!
+  let g := ZFSet.sUnion H'
+  have hgN : g ∈ N_ext.carrier := TransitiveModel.sUnion_mem hH'N
+  have hLiftQFunc : ∀ q ∈ H, IsFunction (liftEmb q) ∧
+      liftEmb q ⊆ ZFSet.prod (aleph1In MG) μ := fun q hqH => by
+    obtain ⟨hqMG, hqSub, hqFn, _⟩ := (mem_collOmega1Poset_P hμMG).mp (hH.subset hqH)
+    have hqDomSub : dom q ⊆ aleph1In MG := fun α hα => by
+      obtain ⟨y, hαy⟩ := mem_dom.mp hα; exact (ZFSet.pair_mem_prod.mp (hqSub hαy)).1
+    have hqFunc : ZFSet.IsFunc (dom q) μ q :=
+      ⟨fun pr hpr => by
+        obtain ⟨α, _, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hqSub hpr)
+        exact ZFSet.pair_mem_prod.mpr ⟨mem_dom.mpr ⟨y, hpr⟩, hy⟩,
+       fun α hα => by
+        obtain ⟨y, hαy⟩ := mem_dom.mp hα
+        exact ⟨y, hαy, fun y' hαy' => hqFn.2 α y' y hαy' hαy⟩⟩
+    have hjFunc : ZFSet.IsFunc (liftEmb (dom q)) μ (liftEmb q) := by
+      have hR := (hLiftElem (ZFFormula.isFunc 0 1 2)
+        (envCons (dom q) (envCons μ (envCons q (fun _ => ∅))))
+        (fun | 0 => dom_mem hqMG | 1 => hμMG | 2 => hqMG
+             | _ + 3 => TransitiveModel.empty_mem MG)).mp
+        ((ZFFormula.realize_isFunc hTransMG (dom_mem hqMG) hμMG hqMG).mpr hqFunc)
+      rw [ZFFormula.realize_isFunc hTransN (hLiftMem _ (dom_mem hqMG))
+        (hLiftMem _ hμMG) (hLiftMem _ hqMG)] at hR
+      simpa only [Function.comp_apply, envCons_zero, envCons_succ, hLiftμ] using hR
+    have hjDomSub : liftEmb (dom q) ⊆ aleph1In MG :=
+      hLiftω₁ ▸ hLiftSub _ (dom_mem hqMG) _ aleph1In_mem hqDomSub
+    exact ⟨isFunction_of_isFunc hjFunc, fun z hz => by
+      obtain ⟨α, hα, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hjFunc.1 hz)
+      exact ZFSet.pair_mem_prod.mpr ⟨hjDomSub hα, hy⟩⟩
+  have hgSub : g ⊆ ZFSet.prod (aleph1In MG) μ := fun z hz => by
+    obtain ⟨s, hsH', hzs⟩ := ZFSet.mem_sUnion.mp hz
+    obtain ⟨q, hqH, rfl⟩ := (hH'Iff s).mp hsH'
+    exact (hLiftQFunc q hqH).2 hzs
+  have hgFn : IsFunction g := by
+    refine ⟨fun z hz => by
+      obtain ⟨α, _, y, _, rfl⟩ := ZFSet.mem_prod.mp (hgSub hz); exact ⟨α, y, rfl⟩,
+     fun α y₁ y₂ h1 h2 => ?_⟩
+    obtain ⟨s₁, hs₁, h1'⟩ := ZFSet.mem_sUnion.mp h1
+    obtain ⟨s₂, hs₂, h2'⟩ := ZFSet.mem_sUnion.mp h2
+    obtain ⟨q₁, hq₁H, rfl⟩ := (hH'Iff s₁).mp hs₁
+    obtain ⟨q₂, hq₂H, rfl⟩ := (hH'Iff s₂).mp hs₂
+    obtain ⟨q, hqH, hqq₁, hqq₂⟩ := hH.directed hq₁H hq₂H
+    have hq₁q := ((collOmega1Poset_le_iff hμMG).mp hqq₁).2.2
+    have hq₂q := ((collOmega1Poset_le_iff hμMG).mp hqq₂).2.2
+    have hqMG := hTransMG Q.P_mem (hH.subset hqH)
+    exact (hLiftQFunc q hqH).1.2 α y₁ y₂
+      (hLiftSub q₁ (hTransMG Q.P_mem (hH.subset hq₁H)) q hqMG hq₁q h1')
+      (hLiftSub q₂ (hTransMG Q.P_mem (hH.subset hq₂H)) q hqMG hq₂q h2')
+  have hgSurj : ∀ y ∈ μ, ∃ α ∈ aleph1In MG, ZFSet.pair α y ∈ g := fun y hy => by
+    obtain ⟨hDyMG, hDyDense⟩ := collOmega1Poset_dense_ran hμMG hy
+    obtain ⟨q, hqH, hqDy⟩ := hH.meets_dense _ hDyMG hDyDense
+    obtain ⟨_, α, hα1, hαyq⟩ := ZFSet.mem_sep.mp hqDy
+    have hαMG := hTransMG aleph1In_mem hα1; have hyMG := hTransMG hμMG hy
+    have hLiftα : liftEmb α = α := hLiftξ α hα1
+    have hLifty : liftEmb y = y := hLiftμ' y hy
+    have hInLift : ZFSet.pair α y ∈ liftEmb q := by
+      have h1 := (hLiftMemIff _ (TransitiveModel.pair_mem hαMG hyMG) q
+        (hTransMG Q.P_mem (hH.subset hqH))).mpr hαyq
+      rwa [hLiftPair α hαMG y hyMG, hLiftα, hLifty] at h1
+    exact ⟨α, hα1, ZFSet.mem_sUnion.mpr ⟨liftEmb q, (hH'Iff _).mpr ⟨q, hqH, rfl⟩, hInLift⟩⟩
+  -- Extend `g` to a total surjection `gTot : ω₁ ↠ μ` in `N_ext`!
+  let pad := ZFSet.sep (fun pr => ∃ α ∈ aleph1In MG,
+      (¬ ∃ y ∈ μ, ZFSet.pair α y ∈ g) ∧ pr = ZFSet.pair α y₀) (ZFSet.prod (aleph1In MG) μ)
+  have hpadN : pad ∈ N_ext.carrier := by
+    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} => ∃ α ∈ ρ 1,
+        (¬ ∃ y ∈ ρ 2, ZFSet.pair α y ∈ ρ 3) ∧ ρ 0 = ZFSet.pair α (ρ 4)) :=
+      PureDelta0.bex 1
+        (((PureDelta0.bex 3 (PureDelta0.pair_mem 1 0 5)).not).and (PureDelta0.isPair 0 5 1))
+    have hD := hRaw.toDefinable1 (M := N_ext.carrier) [aleph1In MG, μ, g, y₀] (fun z hz => by
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
+      rcases hz with rfl | rfl | rfl | rfl
+      · exact hω₁N
+      · exact hμN
+      · exact hgN
+      · exact hTransN hμN hy₀)
+    exact TransitiveModel.sep_mem_of_definable (hD.of_iff fun _ _ => by
+      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero,
+        List.getD_cons_succ]) (TransitiveModel.prod_mem hω₁N hμN)
+  let gTot := g ∪ pad
+  have hgTotN : gTot ∈ N_ext.carrier := TransitiveModel.union_mem hgN hpadN
+  have hgTotFunc : ZFSet.IsFunc (aleph1In MG) μ gTot := by
+    refine ⟨fun z hz => (ZFSet.mem_union.mp hz).elim (fun h => hgSub h)
+      (fun h => (ZFSet.mem_sep.mp h).1), fun α hα => ?_⟩
+    by_cases hIn : ∃ y ∈ μ, ZFSet.pair α y ∈ g
+    · obtain ⟨y, hy, hαy⟩ := hIn
+      refine ⟨y, ZFSet.mem_union.mpr (Or.inl hαy), fun y' hαy' => ?_⟩
+      rcases ZFSet.mem_union.mp hαy' with h1 | h2
+      · exact hgFn.2 α y' y h1 hαy
+      · obtain ⟨_, α', _, hNot, hEq⟩ := ZFSet.mem_sep.mp h2
+        obtain ⟨rfl, _⟩ := ZFSet.pair_inj.mp hEq
+        exact (hNot ⟨y, hy, hαy⟩).elim
+    · refine ⟨y₀, ZFSet.mem_union.mpr (Or.inr (ZFSet.mem_sep.mpr
+        ⟨ZFSet.pair_mem_prod.mpr ⟨hα, hy₀⟩, α, hα, hIn, rfl⟩)), fun y' hαy' => ?_⟩
+      rcases ZFSet.mem_union.mp hαy' with h1 | h2
+      · exact (hIn ⟨y', (ZFSet.pair_mem_prod.mp (hgSub h1)).2, h1⟩).elim
+      · obtain ⟨_, α', _, _, hEq⟩ := ZFSet.mem_sep.mp h2
+        exact (ZFSet.pair_inj.mp hEq).2
+  have hInjN : HasInjectionIn N_ext.carrier μ (aleph1In MG) :=
+    hasInjectionIn_of_hasSurjectionIn hμN hω₁N ⟨gTot, hgTotN, hgTotFunc,
+      fun y hy => let ⟨α, hα, hαy⟩ := hgSurj y hy; ⟨α, hα, ZFSet.mem_union.mpr (Or.inl hαy)⟩⟩
+  -- Reflect `∃ e, IsInjection μ ω₁ e` back to `MG` via `hLiftElem`!
+  obtain ⟨eN, heNN, heNInj⟩ := hInjN
+  have hRealN : Realize N_ext.carrier (.ex (ZFFormula.isInjectionF 1 2 0))
+      (liftEmb ∘ envCons μ (envCons (aleph1In MG) (fun _ => ∅))) := by
+    rw [realize_ex]
+    refine ⟨eN, heNN, (realize_isInjectionF hTransN
+      (by simpa [hLiftμ] using hμN) (by simpa [hLiftω₁] using hω₁N) heNN).mpr ?_⟩
+    simpa only [envCons_succ, Function.comp_apply, envCons_zero, hLiftμ, hLiftω₁] using heNInj
+  have hRealMG := (hLiftElem (.ex (ZFFormula.isInjectionF 1 2 0))
+    (envCons μ (envCons (aleph1In MG) (fun _ => ∅)))
+    (fun | 0 => hμMG | 1 => aleph1In_mem | _ + 2 => TransitiveModel.empty_mem MG)).mpr hRealN
+  rw [realize_ex] at hRealMG
+  obtain ⟨eMG, heMG, hInjMG⟩ := hRealMG
+  exact ⟨eMG, heMG, (realize_isInjectionF hTransMG hμMG aleph1In_mem heMG).mp hInjMG⟩
+
 /-- **Collapsing Every Ordinal `< κ` to `ω₁`**: in Model 12, every `μ ∈ κ` injects into
 `ω₁^{M[G_κ]}` (proved by applying Baumgartner's master reflection lemma `pfa_reflection_lemma` to
 the `σ`-closed collapse poset `Col(ω₁, μ)`). -/
@@ -5829,168 +5995,18 @@ theorem pfaIter_collapses_lt_kappa (M : CTM.{u}) {κ f μ : ZFSet.{u}}
     (hμκ : μ ∈ κ) :
     HasInjectionIn (M.extend (pfaIterPoset M hSC.1 hSC.2.2.1.1.1 hfLaver.1) hG_κ).carrier
       μ (aleph1In (M.extend (pfaIterPoset M hSC.1 hSC.2.2.1.1.1 hfLaver.1) hG_κ).carrier) := by
-  have : TransitiveModel M.carrier := M.model
-  have hκM := hSC.1; have hκOrd := hSC.2.2.1.1.1
-  let Pκ := pfaIterPoset M hκM hκOrd hfLaver.1
-  let MG := (M.extend Pκ hG_κ).carrier
-  have : TransitiveModel MG := (M.extend Pκ hG_κ).model
-  have hTransMG := TransitiveModel.trans (M := MG)
   rcases ZFSet.eq_empty_or_nonempty μ with rfl | ⟨y₀, hy₀⟩
-  · exact ⟨∅, TransitiveModel.empty_mem MG,
-      ⟨fun _ h => (ZFSet.notMem_empty _ h).elim, fun _ h => (ZFSet.notMem_empty _ h).elim⟩,
-      fun _ h => (ZFSet.notMem_empty _ h).elim⟩
-  · have hμM : μ ∈ M.carrier := TransitiveModel.trans hκM hμκ
-    have hμMG : μ ∈ MG := subset_genericExtension Pκ hG_κ.one_mem hμM
-    let Q := collOmega1Poset MG μ hμMG
-    have hQProp : IsProperIn MG Q :=
-      isProperIn_of_isSigmaClosed Q (collOmega1Poset_isSigmaClosed hμMG)
-    obtain ⟨N_ext, liftEmb, H, H', hLiftMem, hLiftElem, hLiftFix, hH, hH'N, hH'Iff⟩ :=
-      pfa_reflection_lemma M hSC hfLaver hG_κ Q hQProp
-    have : TransitiveModel N_ext.carrier := N_ext.model
-    have hTransN := TransitiveModel.trans (M := N_ext.carrier)
-    have hLiftMemIff : ∀ a ∈ MG, ∀ b ∈ MG, liftEmb a ∈ liftEmb b ↔ a ∈ b := fun a ha b hb =>
-      (hLiftElem (.mem 0 1) (envCons a (envCons b (fun _ => ∅)))
-        (fun | 0 => ha | 1 => hb | _ + 2 => TransitiveModel.empty_mem MG)).symm
-    have hLiftPair : ∀ a ∈ MG, ∀ b ∈ MG, liftEmb (ZFSet.pair a b) =
-        ZFSet.pair (liftEmb a) (liftEmb b) := fun a ha b hb =>
-      (ZFFormula.realize_isPair hTransN (hLiftMem _ (TransitiveModel.pair_mem ha hb))).mp
-        ((hLiftElem (ZFFormula.isPair 0 1 2)
-          (envCons a (envCons b (envCons (ZFSet.pair a b) (fun _ => ∅))))
-          (fun | 0 => ha | 1 => hb | 2 => TransitiveModel.pair_mem ha hb
-               | _ + 3 => TransitiveModel.empty_mem MG)).mp
-          ((ZFFormula.realize_isPair hTransMG (TransitiveModel.pair_mem ha hb)).mpr rfl))
-    have hLiftSub : ∀ a ∈ MG, ∀ b ∈ MG, a ⊆ b → liftEmb a ⊆ liftEmb b := fun a ha b hb hab => by
-      have hR := (hLiftElem (ZFFormula.ball 0 (.mem 0 2)) (envCons a (envCons b (fun _ => ∅)))
-        (fun | 0 => ha | 1 => hb | _ + 2 => TransitiveModel.empty_mem MG)).mp (by
-          rw [realize_ball_of_transitive hTransMG ha]; exact fun z hz => hab hz)
-      rw [realize_ball_of_transitive hTransN (hLiftMem _ ha)] at hR; exact hR
-    have hω₁Eq : aleph1In MG = aleph1In M.carrier :=
-      pfaIterPoset_preserves_aleph1 M hκM hκOrd hfLaver.1 hG_κ
-    have hω₁κ : aleph1In MG ∈ κ := hω₁Eq ▸ aleph1In_mem_of_isSupercompactIn hSC
-    have hLiftω₁ : liftEmb (aleph1In MG) = aleph1In MG :=
-      hLiftFix _ ((mem_vStageIn_iff hκM hκOrd).mpr
-        ⟨hω₁Eq ▸ aleph1In_mem, ZFSet.rank_lt_of_mem hω₁κ⟩)
-    have hLiftμ : liftEmb μ = μ :=
-      hLiftFix _ ((mem_vStageIn_iff hκM hκOrd).mpr ⟨hμM, ZFSet.rank_lt_of_mem hμκ⟩)
-    have hLiftElemFix : ∀ x ∈ κ, liftEmb x = x := fun x hx =>
-      hLiftFix _ ((mem_vStageIn_iff hκM hκOrd).mpr
-        ⟨TransitiveModel.trans hκM hx, ZFSet.rank_lt_of_mem hx⟩)
-    have hω₁N : aleph1In MG ∈ N_ext.carrier := hLiftω₁ ▸ hLiftMem _ aleph1In_mem
-    have hμN : μ ∈ N_ext.carrier := hLiftμ ▸ hLiftMem _ hμMG
-    -- `g := ⋃₀ H' ∈ N_ext` is a partial function `ω₁ ⇀ μ` whose range covers `μ`!
-    let g := ZFSet.sUnion H'
-    have hgN : g ∈ N_ext.carrier := TransitiveModel.sUnion_mem hH'N
-    have hLiftQFunc : ∀ q ∈ H, IsFunction (liftEmb q) ∧
-        liftEmb q ⊆ ZFSet.prod (aleph1In MG) μ := fun q hqH => by
-      obtain ⟨hqMG, hqSub, hqFn, _⟩ := (mem_collOmega1Poset_P hμMG).mp (hH.subset hqH)
-      have hqDomSub : dom q ⊆ aleph1In MG := fun α hα => by
-        obtain ⟨y, hαy⟩ := mem_dom.mp hα; exact (ZFSet.pair_mem_prod.mp (hqSub hαy)).1
-      have hqFunc : ZFSet.IsFunc (dom q) μ q :=
-        ⟨fun pr hpr => by
-          obtain ⟨α, _, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hqSub hpr)
-          exact ZFSet.pair_mem_prod.mpr ⟨mem_dom.mpr ⟨y, hpr⟩, hy⟩,
-         fun α hα => by
-          obtain ⟨y, hαy⟩ := mem_dom.mp hα
-          exact ⟨y, hαy, fun y' hαy' => hqFn.2 α y' y hαy' hαy⟩⟩
-      have hjFunc : ZFSet.IsFunc (liftEmb (dom q)) μ (liftEmb q) := by
-        have hR := (hLiftElem (ZFFormula.isFunc 0 1 2)
-          (envCons (dom q) (envCons μ (envCons q (fun _ => ∅))))
-          (fun | 0 => dom_mem hqMG | 1 => hμMG | 2 => hqMG
-               | _ + 3 => TransitiveModel.empty_mem MG)).mp
-          ((ZFFormula.realize_isFunc hTransMG (dom_mem hqMG) hμMG hqMG).mpr hqFunc)
-        rw [ZFFormula.realize_isFunc hTransN (hLiftMem _ (dom_mem hqMG))
-          (hLiftMem _ hμMG) (hLiftMem _ hqMG)] at hR
-        simpa only [Function.comp_apply, envCons_zero, envCons_succ, hLiftμ] using hR
-      have hjDomSub : liftEmb (dom q) ⊆ aleph1In MG :=
-        hLiftω₁ ▸ hLiftSub _ (dom_mem hqMG) _ aleph1In_mem hqDomSub
-      exact ⟨isFunction_of_isFunc hjFunc, fun z hz => by
-        obtain ⟨α, hα, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hjFunc.1 hz)
-        exact ZFSet.pair_mem_prod.mpr ⟨hjDomSub hα, hy⟩⟩
-    have hgSub : g ⊆ ZFSet.prod (aleph1In MG) μ := fun z hz => by
-      obtain ⟨s, hsH', hzs⟩ := ZFSet.mem_sUnion.mp hz
-      obtain ⟨q, hqH, rfl⟩ := (hH'Iff s).mp hsH'
-      exact (hLiftQFunc q hqH).2 hzs
-    have hgFn : IsFunction g := by
-      refine ⟨fun z hz => by
-        obtain ⟨α, _, y, _, rfl⟩ := ZFSet.mem_prod.mp (hgSub hz); exact ⟨α, y, rfl⟩,
-       fun α y₁ y₂ h1 h2 => ?_⟩
-      obtain ⟨s₁, hs₁, h1'⟩ := ZFSet.mem_sUnion.mp h1
-      obtain ⟨s₂, hs₂, h2'⟩ := ZFSet.mem_sUnion.mp h2
-      obtain ⟨q₁, hq₁H, rfl⟩ := (hH'Iff s₁).mp hs₁
-      obtain ⟨q₂, hq₂H, rfl⟩ := (hH'Iff s₂).mp hs₂
-      obtain ⟨q, hqH, hqq₁, hqq₂⟩ := hH.directed hq₁H hq₂H
-      have hq₁q := ((collOmega1Poset_le_iff hμMG).mp hqq₁).2.2
-      have hq₂q := ((collOmega1Poset_le_iff hμMG).mp hqq₂).2.2
-      have hqMG := hTransMG Q.P_mem (hH.subset hqH)
-      exact (hLiftQFunc q hqH).1.2 α y₁ y₂
-        (hLiftSub q₁ (hTransMG Q.P_mem (hH.subset hq₁H)) q hqMG hq₁q h1')
-        (hLiftSub q₂ (hTransMG Q.P_mem (hH.subset hq₂H)) q hqMG hq₂q h2')
-    have hgSurj : ∀ y ∈ μ, ∃ α ∈ aleph1In MG, ZFSet.pair α y ∈ g := fun y hy => by
-      obtain ⟨hDyMG, hDyDense⟩ := collOmega1Poset_dense_ran hμMG hy
-      obtain ⟨q, hqH, hqDy⟩ := hH.meets_dense _ hDyMG hDyDense
-      obtain ⟨_, α, hα1, hαyq⟩ := ZFSet.mem_sep.mp hqDy
-      have hαMG := hTransMG aleph1In_mem hα1; have hyMG := hTransMG hμMG hy
-      have hLiftα : liftEmb α = α := hLiftElemFix α (hκOrd.isTransitive _ hω₁κ hα1)
-      have hLifty : liftEmb y = y := hLiftElemFix y (hκOrd.isTransitive _ hμκ hy)
-      have hInLift : ZFSet.pair α y ∈ liftEmb q := by
-        have h1 := (hLiftMemIff _ (TransitiveModel.pair_mem hαMG hyMG) q
-          (hTransMG Q.P_mem (hH.subset hqH))).mpr hαyq
-        rwa [hLiftPair α hαMG y hyMG, hLiftα, hLifty] at h1
-      exact ⟨α, hα1, ZFSet.mem_sUnion.mpr ⟨liftEmb q, (hH'Iff _).mpr ⟨q, hqH, rfl⟩, hInLift⟩⟩
-    -- Extend `g` to a total surjection `gTot : ω₁ ↠ μ` in `N_ext`!
-    let pad := ZFSet.sep (fun pr => ∃ α ∈ aleph1In MG,
-        (¬ ∃ y ∈ μ, ZFSet.pair α y ∈ g) ∧ pr = ZFSet.pair α y₀) (ZFSet.prod (aleph1In MG) μ)
-    have hpadN : pad ∈ N_ext.carrier := by
-      have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} => ∃ α ∈ ρ 1,
-          (¬ ∃ y ∈ ρ 2, ZFSet.pair α y ∈ ρ 3) ∧ ρ 0 = ZFSet.pair α (ρ 4)) :=
-        PureDelta0.bex 1
-          (((PureDelta0.bex 3 (PureDelta0.pair_mem 1 0 5)).not).and (PureDelta0.isPair 0 5 1))
-      have hD := hRaw.toDefinable1 (M := N_ext.carrier) [aleph1In MG, μ, g, y₀] (fun z hz => by
-        simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-        rcases hz with rfl | rfl | rfl | rfl
-        · exact hω₁N
-        · exact hμN
-        · exact hgN
-        · exact hTransN hμN hy₀)
-      exact TransitiveModel.sep_mem_of_definable (hD.of_iff fun _ _ => by
-        simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero,
-          List.getD_cons_succ]) (TransitiveModel.prod_mem hω₁N hμN)
-    let gTot := g ∪ pad
-    have hgTotN : gTot ∈ N_ext.carrier := TransitiveModel.union_mem hgN hpadN
-    have hgTotFunc : ZFSet.IsFunc (aleph1In MG) μ gTot := by
-      refine ⟨fun z hz => (ZFSet.mem_union.mp hz).elim (fun h => hgSub h)
-        (fun h => (ZFSet.mem_sep.mp h).1), fun α hα => ?_⟩
-      by_cases hIn : ∃ y ∈ μ, ZFSet.pair α y ∈ g
-      · obtain ⟨y, hy, hαy⟩ := hIn
-        refine ⟨y, ZFSet.mem_union.mpr (Or.inl hαy), fun y' hαy' => ?_⟩
-        rcases ZFSet.mem_union.mp hαy' with h1 | h2
-        · exact hgFn.2 α y' y h1 hαy
-        · obtain ⟨_, α', _, hNot, hEq⟩ := ZFSet.mem_sep.mp h2
-          obtain ⟨rfl, _⟩ := ZFSet.pair_inj.mp hEq
-          exact (hNot ⟨y, hy, hαy⟩).elim
-      · refine ⟨y₀, ZFSet.mem_union.mpr (Or.inr (ZFSet.mem_sep.mpr
-          ⟨ZFSet.pair_mem_prod.mpr ⟨hα, hy₀⟩, α, hα, hIn, rfl⟩)), fun y' hαy' => ?_⟩
-        rcases ZFSet.mem_union.mp hαy' with h1 | h2
-        · exact (hIn ⟨y', (ZFSet.pair_mem_prod.mp (hgSub h1)).2, h1⟩).elim
-        · obtain ⟨_, α', _, _, hEq⟩ := ZFSet.mem_sep.mp h2
-          exact (ZFSet.pair_inj.mp hEq).2
-    have hInjN : HasInjectionIn N_ext.carrier μ (aleph1In MG) :=
-      hasInjectionIn_of_hasSurjectionIn hμN hω₁N ⟨gTot, hgTotN, hgTotFunc,
-        fun y hy => let ⟨α, hα, hαy⟩ := hgSurj y hy; ⟨α, hα, ZFSet.mem_union.mpr (Or.inl hαy)⟩⟩
-    -- Reflect `∃ e, IsInjection μ ω₁ e` back to `MG` via `hLiftElem`!
-    obtain ⟨eN, heNN, heNInj⟩ := hInjN
-    have hRealN : Realize N_ext.carrier (.ex (ZFFormula.isInjectionF 1 2 0))
-        (liftEmb ∘ envCons μ (envCons (aleph1In MG) (fun _ => ∅))) := by
-      rw [realize_ex]
-      refine ⟨eN, heNN, (realize_isInjectionF hTransN
-        (by simpa [hLiftμ] using hμN) (by simpa [hLiftω₁] using hω₁N) heNN).mpr ?_⟩
-      simpa only [envCons_succ, Function.comp_apply, envCons_zero, hLiftμ, hLiftω₁] using heNInj
-    have hRealMG := (hLiftElem (.ex (ZFFormula.isInjectionF 1 2 0))
-      (envCons μ (envCons (aleph1In MG) (fun _ => ∅)))
-      (fun | 0 => hμMG | 1 => aleph1In_mem | _ + 2 => TransitiveModel.empty_mem MG)).mpr hRealN
-    rw [realize_ex] at hRealMG
-    obtain ⟨eMG, heMG, hInjMG⟩ := hRealMG
-    exact ⟨eMG, heMG, (realize_isInjectionF hTransMG hμMG aleph1In_mem heMG).mp hInjMG⟩
+  · exact hasInjectionIn_of_subset (TransitiveModel.empty_mem _) (ZFSet.empty_subset _)
+  have hμM : μ ∈ (M.extend _ hG_κ).carrier :=
+    subset_genericExtension _ hG_κ.one_mem (TransitiveModel.trans hSC.1 hμκ)
+  have h1 := pfaIterPoset_preserves_aleph1 M hSC.1 hSC.2.2.1.1.1 hfLaver.1 hG_κ
+  have hV := mem_vStageIn_of_mem hSC (aleph1In_mem_of_isSupercompactIn hSC)
+  have hμV := mem_vStageIn_of_mem hSC hμκ
+  have htr {x y} := vStageIn_trans hSC.1 hSC.2.2.1.1.1 (x := x) (y := y)
+  obtain ⟨N, i, H, H', hi, he, hfix, hH, hH', hiff⟩ := pfa_reflection_lemma M hSC hfLaver hG_κ
+    (collOmega1Poset _ μ hμM) (isProperIn_of_isSigmaClosed _ (collOmega1Poset_isSigmaClosed hμM))
+  exact collapse_of_reflection _ hμM hy₀ N i H H' hi he (h1 ▸ hfix _ hV) (hfix _ hμV)
+    (fun ξ hξ ↦ hfix ξ (htr hV (h1 ▸ hξ))) (fun ξ hξ ↦ hfix ξ (htr hμV hξ)) hH hH' hiff
 
 /-- **`ℵ₂^{M[G_κ]} = κ`**: since `P_κ` preserves `ω₁` and all cardinals `≥ κ` while collapsing
 every ordinal `< κ` to `ω₁`, the supercompact cardinal `κ` becomes `ℵ₂` in Model 12! -/
@@ -6273,6 +6289,35 @@ private theorem hasInjectionIn_funsIn_aleph1_kappa {M : Set ZFSet.{u}} [Transiti
         rw [hFapp γ hγ]; dsimp only [funAt]; simp only [hγ, ↓reduceIte]
         exact hSI.2.2.2.2.1 γ hγ _ hω₁κ)
 
+/-- A poset of size `κ` with the `κ`-chain condition forces `2^ℵ₁ ≤ κ` if `κ` is supercompact. -/
+theorem powersetIn_aleph1_le_of_hasKappaCC (M : CTM.{u}) {κ : ZFSet.{u}}
+    (hSC : IsSupercompactIn M.carrier κ) (P : ForcingPoset M.carrier)
+    (hcc : HasKappaCC M.carrier P κ) (hsize : HasInjectionIn M.carrier P.P κ) {G : Set ZFSet.{u}}
+    (hG : IsGeneric P G) (hω₁Eq : aleph1In (M.extend P hG).carrier = aleph1In M.carrier) :
+    HasInjectionIn (M.extend P hG).carrier
+      (TransitiveModel.powersetIn (M.extend P hG).carrier (aleph1In (M.extend P hG).carrier))
+      κ := by
+  have hκM := hSC.1
+  let MG := (M.extend P hG).carrier
+  have hSub : M.carrier ⊆ MG := subset_genericExtension P hG.one_mem
+  rw [hω₁Eq]
+  have h1 := ccc_powersetIn_injects_funsIn_antichains M P hG aleph1In_mem
+  have hAntκ : HasInjectionIn M.carrier (antichainsIn M.carrier P) κ :=
+    hasInjectionIn_antichainsIn_of_hasKappaCC hSC P
+      hcc
+      hsize
+  have hFunsκ : HasInjectionIn M.carrier
+      (TransitiveModel.funsIn M.carrier (aleph1In M.carrier) (antichainsIn M.carrier P)) κ :=
+    hasInjectionIn_trans
+      (TransitiveModel.funsIn_mem aleph1In_mem (antichainsIn_mem P))
+      (TransitiveModel.funsIn_mem aleph1In_mem hκM) hκM
+      (hasInjectionIn_funsIn_of_codomain aleph1In_mem (antichainsIn_mem P) hκM hAntκ)
+      (hasInjectionIn_funsIn_aleph1_kappa hSC)
+  obtain ⟨e, heM, heInj⟩ := hFunsκ
+  exact hasInjectionIn_trans (TransitiveModel.powersetIn_mem (hSub aleph1In_mem))
+    (hSub (TransitiveModel.funsIn_mem aleph1In_mem (antichainsIn_mem P))) (hSub hκM) h1
+    ⟨e, hSub heM, heInj⟩
+
 /-- **`2^{ℵ₁} ≤ κ` in Model 12**: `𝒫^{M[G_κ]}(ω₁^{M[G_κ]})` injects into `κ` inside `M[G_κ]`. -/
 theorem pfaIter_powerset_aleph1_le_kappa (M : CTM.{u}) {κ f : ZFSet.{u}}
     (hSC : IsSupercompactIn M.carrier κ) (hfLaver : IsLaverFunctionIn M.carrier κ f)
@@ -6282,31 +6327,10 @@ theorem pfaIter_powerset_aleph1_le_kappa (M : CTM.{u}) {κ f : ZFSet.{u}}
       (TransitiveModel.powersetIn
         (M.extend (pfaIterPoset M hSC.1 hSC.2.2.1.1.1 hfLaver.1) hG_κ).carrier
         (aleph1In (M.extend (pfaIterPoset M hSC.1 hSC.2.2.1.1.1 hfLaver.1) hG_κ).carrier)) κ := by
-  have : TransitiveModel M.carrier := M.model
-  have hκM := hSC.1; have hκOrd := hSC.2.2.1.1.1
-  let Pκ := pfaIterPoset M hκM hκOrd hfLaver.1
-  let MG := (M.extend Pκ hG_κ).carrier
-  have : TransitiveModel MG := (M.extend Pκ hG_κ).model
-  have hSub := subset_genericExtension Pκ hG_κ.one_mem
-  have hω₁Eq : aleph1In MG = aleph1In M.carrier :=
-    pfaIterPoset_preserves_aleph1 M hκM hκOrd hfLaver.1 hG_κ
-  rw [hω₁Eq]
-  have h1 := ccc_powersetIn_injects_funsIn_antichains M Pκ hG_κ aleph1In_mem
-  have hAntκ : HasInjectionIn M.carrier (antichainsIn M.carrier Pκ) κ :=
-    hasInjectionIn_antichainsIn_of_hasKappaCC hSC Pκ
-      (pfaIterPoset_hasKappaCC M hSC hfLaver.1 hfLaver.2.1)
-      (hasInjectionIn_pfaIterPoset_kappa M hSC hfLaver.1 hfLaver.2.1)
-  have hFunsκ : HasInjectionIn M.carrier
-      (TransitiveModel.funsIn M.carrier (aleph1In M.carrier) (antichainsIn M.carrier Pκ)) κ :=
-    hasInjectionIn_trans
-      (TransitiveModel.funsIn_mem aleph1In_mem (antichainsIn_mem Pκ))
-      (TransitiveModel.funsIn_mem aleph1In_mem hκM) hκM
-      (hasInjectionIn_funsIn_of_codomain aleph1In_mem (antichainsIn_mem Pκ) hκM hAntκ)
-      (hasInjectionIn_funsIn_aleph1_kappa hSC)
-  obtain ⟨e, heM, heInj⟩ := hFunsκ
-  exact hasInjectionIn_trans (TransitiveModel.powersetIn_mem (hSub aleph1In_mem))
-    (hSub (TransitiveModel.funsIn_mem aleph1In_mem (antichainsIn_mem Pκ))) (hSub hκM) h1
-    ⟨e, hSub heM, heInj⟩
+  exact powersetIn_aleph1_le_of_hasKappaCC M hSC _
+    (pfaIterPoset_hasKappaCC M hSC hfLaver.1 hfLaver.2.1)
+    (hasInjectionIn_pfaIterPoset_kappa M hSC hfLaver.1 hfLaver.2.1) hG_κ
+    (pfaIterPoset_preserves_aleph1 M hSC.1 hSC.2.2.1.1.1 hfLaver.1 hG_κ)
 
 /-- **`𝔠 = ℵ₂` and `2^{ℵ₁} = 𝔠` in Model 12** (combining `PFA → MA(ℵ₁) → ¬ CH`,
 `ℵ₂^{M[G_κ]} = κ`, and `2^{ℵ₁} ≤ κ`). -/

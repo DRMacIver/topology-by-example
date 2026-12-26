@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionForcing.Hereditary
-public import TopologyByExample.Forcing.FarRelationRows.Small
 public import TopologyByExample.Forcing.CompactPoints.Poset
 
 /-!
@@ -32,6 +31,11 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {R k I : ZFSet.{u}}
 private theorem regular_aleph2 : IsRegularCardinalIn V (aleph2In V) :=
   (isRegularCardinalIn_cardSuccIn aleph1In_mem isCardinalIn_aleph1In
     omega_subset_aleph1In).1
+
+/-- Under the continuum hypothesis the set of all sets of natural numbers is small. -/
+theorem reals_small (hCH : CHIn V) : reals V ∈ PartitionForcing.Small V :=
+  small_of_subset reals_mem (fun _ h ↦ subset_mem_heredCardLtIn_of_mem aleph2In_mem
+    regular_aleph2.1 (mem_reals.mp h).1 omega_small (mem_reals.mp h).2) hCH
 
 /-- **Each condition is hereditarily of size at most `ℵ₁`.** -/
 theorem PointSetting.conds_subset_small (S : PointSetting V R k I) (hCH : CHIn V)

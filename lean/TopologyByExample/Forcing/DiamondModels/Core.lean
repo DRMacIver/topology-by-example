@@ -81,7 +81,7 @@ theorem exists_splitting (hI : Invariant S ∅) (hlim : ∀ γ ∈ κ, insert γ
   have hWM : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have hPM := (P S hκ).P_mem
   obtain ⟨σC, hσC, hσCn, rfl⟩ := hC
-  have hσCn' := isName_up (fun _ h ↦ mem_mono hκ hακ h) hσCn
+  have hσCn' := isName_of_subset (fun _ h ↦ mem_mono hκ hακ h) hσCn
   obtain ⟨ν, hν, hνn, hνv⟩ := exists_colouring_name (hb := hκ) hS hB hSh he hef.1
   have heκ {δ d : ZFSet.{u}} (h : ZFSet.pair δ d ∈ e) : δ ∈ aleph1In M.carrier ∧ d ∈ κ :=
     ZFSet.pair_mem_prod.mp (hef.1.1 h)

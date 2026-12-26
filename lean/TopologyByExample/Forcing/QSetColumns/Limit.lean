@@ -176,7 +176,7 @@ theorem hasShadows_limit {d : EscapeData.{u}} (hd : d.In M.carrier)
   -- Some condition forces that `X` is disjoint from the new set.
   have hXc := hX
   obtain ⟨χ, hχ, hχn, rfl⟩ := hXc
-  have hχα := MeasuredModel.isName_of_subset (domain_mono hα hγi hγs) hχn
+  have hχα := isName_of_subset (domain_mono hα hγi hγs) hχn
   have hχv {G' : Set ZFSet.{u}} (h : B.res G' γ = B.res G γ) :
       val G' χ = val (B.res G γ) χ := val_eq_of_inter_eq h hχn
   obtain ⟨E, hE', hEf, hEt⟩ := exists_forcing_relation M (B.poset hα) (names := [τ, χ])

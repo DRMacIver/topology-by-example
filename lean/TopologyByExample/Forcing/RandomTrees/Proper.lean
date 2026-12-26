@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ProperIteration.Masters
 public import TopologyByExample.Forcing.RandomTrees.Lift
 public import TopologyByExample.Forcing.TreePoset.Properness
 import TopologyByExample.Forcing.Precaliber.Toolkit
@@ -397,30 +398,23 @@ theorem exists_ideal_master (H : IsoPair V θ K₁ K₂ h) (hP : idealConds V �
     · obtain ⟨c, hc, rfl⟩ := (H.mem_image (hxK n).2 (hgood n).2.1.2.2).mp hd
       exact hO.mpr ⟨h, .inr rfl, n, c, hc, rfl⟩
 
-/-- **Total properness.** Below every condition of a countable elementary submodel there is a
-condition below a whole descending generic sequence of the submodel. -/
-theorem exists_ideal_total_master (hK : Model V θ K) (hP : idealConds V ∈ K)
-    (hp : p ∈ idealConds V) (hpK : p ∈ K) :
-    ∃ r : ℕ → ZFSet.{u}, r 0 = p ∧ (∀ n, r n ∈ K ∧ (idealPoset V).Le (r (n + 1)) (r n)) ∧
-      (∀ D ∈ K, D ⊆ idealConds V → (idealPoset V).IsDense D → ∃ n, r n ∈ D) ∧
-      ∃ q, ∀ n, (idealPoset V).Le q (r n) := by
-  obtain ⟨i, I, hI⟩ := IsoPair.refl hK.mem hK.regular hK.large hK.elem
-  obtain ⟨r, h0, hr, hD, q, hq⟩ := exists_ideal_master I hP (hI _ hP) hp hpK
-  exact ⟨r, h0, hr, hD, q, fun n ↦ (hq n).1⟩
+/-- Below each condition of a submodel there is a condition which is below members of all dense sets
+of the submodel and below their images. -/
+theorem hasPairedMasters_idealPoset : HasPairedMasters V (idealPoset V) := by
+  intro θ K₁ K₂ h H hP hh _ _ p hp hpK
+  obtain ⟨r, h0, hr, hD, q, hq⟩ := exists_ideal_master H hP hh hp hpK
+  exact ⟨q, h0 ▸ (hq 0).1, fun D hDK hs hd ↦
+    let ⟨n, hn⟩ := hD D hDK hs hd
+    ⟨r n, hn, (hr n).1, hq n⟩⟩
+
+/-- **The poset is totally proper.** -/
+theorem totallyProper_idealPoset : RowHitting.TotallyProper V (idealPoset V) :=
+  hasPairedMasters_idealPoset.totallyProper
 
 /-- **The isomorphism condition.** For an isomorphism of countable elementary submodels fixing
 the poset, some generic condition below a given one forces the isomorphism to map the generic
 filter into the generic filter. -/
-theorem isPicIn_idealPoset : IsPicIn V (idealPoset V) := by
-  intro θ K₁ K₂ h H _ hP hL hhP hhL p hp hpK
-  obtain ⟨r, h0, hr, hD, q, hq⟩ := exists_ideal_master H hP hhP hp hpK
-  have hF (D) (hDK : D ∈ K₁) (hs : D ⊆ (idealPoset V).P) (hd : (idealPoset V).IsDense D) :
-      ∃ p ∈ Set.range r, p ∈ D ∧ p ∈ K₁ := by
-    obtain ⟨n, hn⟩ := hD D hDK hs hd
-    exact ⟨_, ⟨n, rfl⟩, hn, (hr n).1⟩
-  refine ⟨q, h0 ▸ (hq 0).1, generic_of_filter (hq 0).1.mem_left hF ?_,
-    moves_of_filter H hP hL hhL hF ?_ ?_⟩ <;> rintro _ ⟨n, rfl⟩
-  exacts [(hq n).1, (hq n).1, (hq n).2]
+theorem isPicIn_idealPoset : IsPicIn V (idealPoset V) := hasPairedMasters_idealPoset.isPicIn
 
 /-- The poset is proper. -/
 theorem isProperIn_idealPoset : IsProperIn V (idealPoset V) := isPicIn_idealPoset.proper

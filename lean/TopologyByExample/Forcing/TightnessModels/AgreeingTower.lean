@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.PartitionQSet.Preserve
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.PartitionForcing.Different.Model
 import TopologyByExample.Forcing.ProperModels.TraceReflect
+import TopologyByExample.Forcing.Boolean.Inclusion
 
 /-!
 # Preservation of lines by the coding forcing of another tower
@@ -167,10 +168,7 @@ private theorem eq_of_le {V : Set ZFSet.{u}} [TransitiveModel V] {Q Q' : Forcing
       exact (ZFSet.pair_mem_prod.mp (Q'.le_subset (hl ▸ Q.le_refl p hp))).1
     · intro hp
       exact (ZFSet.pair_mem_prod.mp (Q.le_subset (hl ▸ Q'.le_refl p hp))).1
-  cases Q; cases Q'
-  simp only at hl h1 hP
-  subst hl h1 hP
-  rfl
+  exact ForcingPoset.eq_of_data hP hl h1
 
 /-- **Preservation of lines for a second tower.** The coding forcing for a tower whose rows are
 those of `B₀` at all indices in a closed unbounded set preserves the lines whose marks are given by

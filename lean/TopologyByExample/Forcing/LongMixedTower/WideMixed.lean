@@ -134,7 +134,7 @@ theorem hasCCC (h : Mixed N (aleph1In N) B t S O R) (hB : B ∈ N) (ht : t ∈ N
     (hTc : ∀ s ∈ t, ∀ s' ∈ t, (∃ r ∈ t, s ⊆ r ∧ s' ⊆ r) → T.Compat s s') : HasCCC N Q := by
   rcases h with ⟨-, e, he, hc⟩ | ⟨-, hA, hR⟩ | ⟨-, -, e, he, hc⟩
   · exact isSigmaCentredIn_implies_hasCCC _ (hc.isSigmaCentredIn hQP hQl he)
-  · exact Frame.hasCCC_of_prod (hA.linked.pad_prod_hasCCC hoO ht hQP (hQl.trans hR) hTP hTc)
+  · exact hasCCC_of_prod (hA.linked.pad_prod_hasCCC hoO ht hQP (hQl.trans hR) hTP hTc)
   · exact isSigmaCentredIn_implies_hasCCC _ (hc.isSigmaCentredIn hB hS hQP hQl he)
 
 end Mixed

@@ -31,8 +31,6 @@ give models with an uncountable `Q`-set and `𝔟 = cov(ℳ) = ℵ₁`. At the s
 alternate the second iterand with Silver forcing. The profiles do not change, and every family of
 `ℵ₁` infinite sets of natural numbers is split by one set. So `𝔯 = 𝔠 = ℵ₂`.
 
-The proofs of the profiles repeat those in `Forcing/JointProfiles/CreatureQSets.lean`.
-
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
 -/
@@ -64,42 +62,17 @@ theorem exists_qSet_splitting_silver :
       (withQSet true false true false true false false sh).Holds (M.extend _ hG).carrier ∧
       ¬ MillerReapingIn (M.extend _ hG).carrier := by
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
-  have hCH := hM.ch
-  obtain ⟨D⟩ := exists_params hCH
+  obtain ⟨D⟩ := exists_params hM.ch
   obtain ⟨F, h𝒲, h𝓑⟩ := CreatureModel.exists_splittingPoset (CreatureTower.treeFacts D)
   obtain ⟨b, hb, hB, hfree⟩ := exists_splitsFreeStages (hM.gch rfl)
   have hR := isPartner_alternate (isPartner_miller F) (isPartner_silver F)
-  obtain ⟨T, hT, h, hcof⟩ : ∃ T, F.IsPartner T ∧ (∀ G
-      (hG : IsGeneric (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)) G),
-      (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier)) ∧
-      ∀ β ∈ aleph2In M.carrier, ZFSet.pair β ∅ ∈ b →
-        SameStage (F.withSplitting hb T) (alternate (millerIterSpec M) (niceSilver M)) β := by
-    cases sh
-    · exact ⟨_, hR, fun G hG ↦ iff_of_false Bool.false_ne_true (not_not_intro
-        (existsSouslinTree_withSplitting hb hM hR.toIsLocalizing (CreatureTower.supplies_mix _
-          (supplies_miller.mono fun N _ h ↦ h ▸ preservesSouslin_miller N)
-          supplies_niceSilver_preservesSouslin) hG)),
-        fun β hβ h ↦ sameStage_withSplitting hb hB hβ h⟩
-    · obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
-      have hT := isPartner_withTrees hb hk hR
-      exact ⟨_, hT, fun G hG ↦ iff_of_true rfl
-        (no_souslinTree_withTrees hb hk hT.toIsLocalizing hkf hCH hB hG),
-        fun β hβ h ↦ (sameStage_withSplitting hb hB hβ h).trans
-          (sameStage_withTrees hb hk hB hβ h)⟩
-  obtain ⟨G, hG, -⟩ := exists_generic M
-    (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
-  have htree := h G hG
-  obtain ⟨hm, hr⟩ := hfree.cofinally hcof
-  have hAll := hT.allPic hb
-  have hd := hAll.not_dominating hCH hG (hm _ supplies_miller_addsUnbounded)
-  obtain ⟨hQ, hcov, hn, hbd, hs, hc, hp⟩ := hT.last_model hb (hM.gch rfl) hB.1 hB.2 hG
-  have h0 := continuumEqAleph2In_implies_not_chIn hc
-  have hBo := not_borelIn_of_boundingNumberEqAleph1In hbd
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  refine ⟨M, F, b, hb, T, G, hG, hM, hB, h𝒲, h𝓑, hT, hc, holds_withQSet ?_ htree hQ
-    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hbd),
-    hAll.not_millerReaping hCH hG (hr _ supplies_niceSilver_addsSplitting)⟩
-  constructor <;> simp [withQSet, withTree, *]
+  obtain ⟨T, hT, h, G, hG, hs⟩ := F.exists_filler hb hM hB (fun _ h ↦ h.toIsLocalizing) hR
+    (fun _ hk ↦ isPartner_withTrees hb hk hR) (CreatureTower.supplies_mix _
+      supplies_miller_preservesSouslin supplies_niceSilver_preservesSouslin) sh
+  obtain ⟨hm, hr⟩ := hfree.cofinally h
+  obtain ⟨hc, hh⟩ := hT.holds hb (hM.gch rfl) hB hG (hm _ supplies_miller_addsUnbounded) hs
+  exact ⟨M, F, b, hb, T, G, hG, hM, hB, h𝒲, h𝓑, hT, hc, hh,
+    (hT.allPic hb).not_millerReaping hM.ch hG (hr _ supplies_niceSilver_addsSplitting)⟩
 
 /-- **An uncountable `Q`-set with `𝔟 = cov(ℳ) = ℵ₁ < 𝔰, 𝔯`, with the profile.** The model is an
 iteration of splitting posets, of iterands which add unsplit reals alternating with Silver forcing,
@@ -115,44 +88,20 @@ theorem exists_qSet_unsplit_silver :
       (withQSet false false true false true false false sh).Holds (M.extend _ hG).carrier ∧
       ¬ MillerReapingIn (M.extend _ hG).carrier := by
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
-  have hCH := hM.ch
-  obtain ⟨D⟩ := exists_params hCH
+  obtain ⟨D⟩ := exists_params hM.ch
   obtain ⟨F, h𝒲, h𝓑⟩ := CreatureModel.exists_splittingPoset (CreatureTower.treeFacts D)
   obtain ⟨U⟩ : Nonempty (FiniteNorm.UnsplitIteration M F.𝒲 F.𝓑) :=
     h𝒲 ▸ h𝓑 ▸ FiniteNorm.nonempty_unsplitIteration M
   obtain ⟨b, hb, hB, hfree⟩ := exists_splitsFreeStages (hM.gch rfl)
   have hR := isCompanion_alternate (FiniteNorm.isCompanion_unsplit U) (isCompanion_silver F)
-  obtain ⟨T, hT, h, hcof⟩ : ∃ T, FiniteNorm.IsCompanion F T ∧ (∀ G
-      (hG : IsGeneric (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)) G),
-      (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier)) ∧
-      ∀ β ∈ aleph2In M.carrier, ZFSet.pair β ∅ ∈ b →
-        SameStage (F.withSplitting hb T) (alternate U.T (niceSilver M)) β := by
-    cases sh
-    · exact ⟨_, hR, fun G hG ↦ iff_of_false Bool.false_ne_true (not_not_intro
-        (existsSouslinTree_withSplitting hb hM hR.toIsLocalizing (CreatureTower.supplies_mix _
-          (U.supplies.mono fun _ _ h ↦ h.souslin) supplies_niceSilver_preservesSouslin) hG)),
-        fun β hβ h ↦ sameStage_withSplitting hb hB hβ h⟩
-    · obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
-      have hT := isCompanion_withTrees hb hk hR
-      exact ⟨_, hT, fun G hG ↦ iff_of_true rfl
-        (no_souslinTree_withTrees hb hk hT.toIsLocalizing hkf hCH hB hG),
-        fun β hβ h ↦ (sameStage_withSplitting hb hB hβ h).trans
-          (sameStage_withTrees hb hk hB hβ h)⟩
-  obtain ⟨G, hG, -⟩ := exists_generic M
-    (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
-  have htree := h G hG
-  obtain ⟨hu, hr⟩ := hfree.cofinally hcof
-  obtain ⟨hQ, hcov, hbd, hs, hc, hp⟩ := hT.last_model hb (hM.gch rfl) hB.1 hB.2
-    (hu _ (U.supplies.mono fun _ _ h ↦ h.unsplit)) hG
-  have h0 := continuumEqAleph2In_implies_not_chIn hc
-  have hd := mt dominatingNumberEqAleph1In_implies_splittingNumberEqAleph1In hs
-  have hn := mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs
-  have hBo := not_borelIn_of_boundingNumberEqAleph1In hbd
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  refine ⟨M, F, b, hb, T, G, hG, hM, hB, h𝒲, h𝓑, hT.toIsLocalizing, hc, holds_withQSet ?_ htree hQ
-    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hbd),
-    (hT.allPic hb).not_millerReaping hCH hG (hr _ supplies_niceSilver_addsSplitting)⟩
-  constructor <;> simp [withQSet, withTree, *]
+  obtain ⟨T, hT, h, G, hG, hs⟩ := F.exists_filler hb hM hB (fun _ h ↦ h.toIsLocalizing) hR
+    (fun _ hk ↦ isCompanion_withTrees hb hk hR) (CreatureTower.supplies_mix _
+      (U.supplies.mono fun _ _ h ↦ h.souslin) supplies_niceSilver_preservesSouslin) sh
+  obtain ⟨hu, hr⟩ := hfree.cofinally h
+  obtain ⟨hc, hh⟩ :=
+    hT.holds hb (hM.gch rfl) hB hG (hu _ (U.supplies.mono fun _ _ h ↦ h.unsplit)) hs
+  exact ⟨M, F, b, hb, T, G, hG, hM, hB, h𝒲, h𝓑, hT.toIsLocalizing, hc, hh,
+    (hT.allPic hb).not_millerReaping hM.ch hG (hr _ supplies_niceSilver_addsSplitting)⟩
 
 namespace UniverseProfile
 

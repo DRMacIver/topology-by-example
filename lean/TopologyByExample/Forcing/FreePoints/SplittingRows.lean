@@ -68,17 +68,11 @@ theorem exists_qSet_splitting_pointFamiliesFreeIn :
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (F.withSplitting hb _)
     (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
   have hAll := hT.allPic hb
-  have hd := hAll.not_dominating hCH hG ((hfree.cofinally hcof).2 _ supplies_miller_addsUnbounded)
-  obtain ⟨hQ, hcov, hn, hbd, hs, hc, hp⟩ := hT.last_model hb (hM.gch rfl) hB.1 hB.2 hG
-  have h0 := continuumEqAleph2In_implies_not_chIn hc
-  have hBo := not_borelIn_of_boundingNumberEqAleph1In hbd
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  refine ⟨_, holds_withQSet ?_ (iff_of_true rfl
-    (no_souslinTree_withTrees hb hk hT.toIsLocalizing hkf hCH hB hG)) hQ
-    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hbd), hc,
-    hJ.pointFamiliesFreeIn hAll hCH (hT.toIsLocalizing.small_conditions hb hCH) hfree
-      hcof hG⟩
-  constructor <;> simp [withQSet, withTree, *]
+  obtain ⟨hc, h⟩ := hT.holds hb (hM.gch rfl) hB hG
+    ((hfree.cofinally hcof).2 _ supplies_miller_addsUnbounded) (iff_of_true rfl
+      (no_souslinTree_withTrees hb hk hT.toIsLocalizing hkf hCH hB hG))
+  exact ⟨_, h, hc, hJ.pointFamiliesFreeIn hAll hCH (hT.toIsLocalizing.small_conditions hb hCH)
+    hfree hcof hG⟩
 
 /-- **An uncountable `Q`-set and free sets of points with `𝔟 = cov(ℳ) = ℵ₁ < 𝔰`.** Some model
 without Souslin trees has this profile, and in this model every point family has an uncountable free
@@ -104,19 +98,11 @@ theorem exists_qSet_unsplit_pointFamiliesFreeIn :
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (F.withSplitting hb _)
     (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
   have hAll := hT.allPic hb
-  obtain ⟨hQ, hcov, hbd, hs, hc, hp⟩ := hT.last_model hb (hM.gch rfl) hB.1 hB.2
-    ((hfree.cofinally hcof).2 _ (U.supplies.mono fun _ _ h ↦ h.unsplit)) hG
-  have h0 := continuumEqAleph2In_implies_not_chIn hc
-  have hd := mt dominatingNumberEqAleph1In_implies_splittingNumberEqAleph1In hs
-  have hn := mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs
-  have hBo := not_borelIn_of_boundingNumberEqAleph1In hbd
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  refine ⟨_, holds_withQSet ?_ (iff_of_true rfl
-    (no_souslinTree_withTrees hb hk hT.toIsLocalizing hkf hCH hB hG)) hQ
-    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hbd), hc,
-    hJ.pointFamiliesFreeIn hAll hCH (hT.toIsLocalizing.small_conditions hb hCH) hfree
-      hcof hG⟩
-  constructor <;> simp [withQSet, withTree, *]
+  obtain ⟨hc, h⟩ := hT.holds hb (hM.gch rfl) hB hG
+    ((hfree.cofinally hcof).2 _ (U.supplies.mono fun _ _ h ↦ h.unsplit)) (iff_of_true rfl
+      (no_souslinTree_withTrees hb hk hT.toIsLocalizing hkf hCH hB hG))
+  exact ⟨_, h, hc, hJ.pointFamiliesFreeIn hAll hCH (hT.toIsLocalizing.small_conditions hb hCH)
+    hfree hcof hG⟩
 
 assert_standard_axioms exists_qSet_splitting_pointFamiliesFreeIn
 assert_standard_axioms exists_qSet_unsplit_pointFamiliesFreeIn

@@ -87,7 +87,7 @@ theorem Omits.exists_step {N : CTM.{u}} (S : Omits N.carrier R F z) (hCH : CHIn 
   have hcl := descend_isCountablyClosed T hz hzu hF
   refine ⟨descend T hz hzu, ⟨fun c hc ↦ ?_, descend_isPicIn T hz hzu hF,
     descend_totallyProper T hz hzu hF⟩, closers_small hCH hz T, fun G hG ↦ ?_⟩
-  · obtain ⟨hc, hs, hcc, -⟩ := mem_closers.mp hc
+  · obtain ⟨hc, hs, hcc, -⟩ := (mem_closers aleph1In_mem).mp hc
     have h1 := aleph1In_mem (M := N.carrier)
     exact PartitionForcing.small_of_subset hc (fun ξ hξ ↦ PartitionForcing.small_trans
       (ordinal_mem_heredCardLtIn aleph2In_mem isCardinalIn_aleph2In aleph1In_mem_aleph2In)

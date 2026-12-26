@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SouslinExtension.Cardinals
-public import TopologyByExample.Forcing.ProperTreeAxiom.OpenColouring
+public import TopologyByExample.Forcing.CoherentTree.ProductChain
+public import TopologyByExample.Forcing.Examples.PFAModelOCA
 
 /-!
 # Posets which are thin in larger models keep Souslin trees

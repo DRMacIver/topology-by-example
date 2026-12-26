@@ -13,7 +13,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 import TopologyByExample.Forcing.TreePoset.Params
 import TopologyByExample.Forcing.FreePoints.Ideal
-import TopologyByExample.Forcing.FarRelationRows.Small
+import TopologyByExample.Forcing.CompactPoints.Small
 import all TopologyByExample.Forcing.FreePoints.Poset
 
 /-!
@@ -169,7 +169,7 @@ variable (hCH : CHIn V)
 
 include hCH
 
-theorem small_rls : rls V ∈ Sm := FarRelationRows.reals_small hCH
+theorem small_rls : rls V ∈ Sm := CompactPoints.reals_small hCH
 
 theorem small_rlsq : rlsq V ∈ Sm := by
   have hω := omega_mem (M := V)

@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.JointFar.Setting
 public import TopologyByExample.Forcing.TreePoset.Iso
 import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.FarRelationRows.Dense
 
 /-!
 # Moving an ultrafilter inside a set

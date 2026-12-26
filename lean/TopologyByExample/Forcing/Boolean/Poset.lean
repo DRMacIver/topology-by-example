@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Boolean.Small
 public import TopologyByExample.Forcing.Boolean.Presentation
 public import TopologyByExample.Forcing.Boolean.CCC
+public import TopologyByExample.Forcing.PreorderFilters
 
 /-!
 # A forcing poset from a complete Boolean algebra
@@ -70,19 +71,6 @@ instance : OrderTop (Positive B) where
 def poset (B : Type u) [CompleteBooleanAlgebra B] [Nontrivial B] :
     ForcingPoset (Set.univ : Set ZFSet.{u}) :=
   univPosetOfPreorder (Positive B)ᵒᵈ
-
-/-- Coding a Lean preorder as a forcing poset is reversible. In the
-library's `Conditions` convention, larger is stronger on both sides. -/
-def codeIso (P : Type u) [Preorder P] [OrderBot P] :
-    P ≃o (univPosetOfPreorder P).Conditions where
-  toEquiv := Equiv.ofBijective (fun a => ⟨preorderCode a, preorderCode_mem_preorderConditions _⟩)
-    ⟨fun _ _ h => preorderCode_injective (congrArg Subtype.val h), by
-      rintro ⟨p, hp⟩
-      obtain ⟨a, rfl⟩ := mem_preorderConditions.mp hp
-      exact ⟨a, rfl⟩⟩
-  map_rel_iff' := by
-    intro a b
-    exact univPosetOfPreorder_le_iff (a := b) (b := a)
 
 /-- The complete algebra recovered from the coded poset. -/
 def valuesIso (B : Type u) [CompleteBooleanAlgebra B] [Nontrivial B] :

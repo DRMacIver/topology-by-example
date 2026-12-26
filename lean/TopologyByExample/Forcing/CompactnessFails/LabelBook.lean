@@ -249,7 +249,7 @@ theorem hasCCC {M : Set ZFSet.{u}} [TransitiveModel M]
     (hTP : T.P = t) (hTc : ∀ s ∈ t, ∀ s' ∈ t, (∃ r ∈ t, s ⊆ r ∧ s' ⊆ r) → T.Compat s s') :
     HasCCC N Q := by
   rcases h.linked_or_centred hW hoM hOM hL hoO hQP hQl with ⟨hA, hR⟩ | h
-  · exact Frame.hasCCC_of_prod (hA.linked.pad_prod_hasCCC hoO ht hQP hR hTP hTc)
+  · exact hasCCC_of_prod (hA.linked.pad_prod_hasCCC hoO ht hQP hR hTP hTc)
   · exact isSigmaCentredIn_implies_hasCCC _ h
 
 end Labelled

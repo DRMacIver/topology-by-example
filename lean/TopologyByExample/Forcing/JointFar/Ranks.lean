@@ -127,7 +127,7 @@ theorem exists_coherent_model (hK : Model V θ K) (heK : e ∈ K) (hec : IsCount
   have hrK := hK.countable_subset hω isCountableIn_omega hr
   have h0 := hK.countable_subset hω isCountableIn_omega ZFSet.omega_zero
   obtain ⟨X, hX, hXs, h⟩ := exists_coherent (hK.trans heK) hec he hR (hK.trans hRK) hr
-    Setting.zero_mem
+    (omega_subset_aleph1In ZFSet.omega_zero)
   obtain ⟨X, hXK, hXc, h⟩ := exists_mem_model hK (model_prod_mem hK hω h1)
     (R := fun X ↦ Coherent V e R X ∧ ∃ γ ∈ aleph1In V, ∅ ∈ γ ∧ ZFSet.pair r γ ∈ X)
     (by unfold Coherent; bdef hne) hX hXs h

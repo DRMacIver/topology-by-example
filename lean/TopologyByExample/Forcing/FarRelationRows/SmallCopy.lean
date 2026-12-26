@@ -10,6 +10,8 @@ public import TopologyByExample.Forcing.SequentialModels.LeastOrder
 public import TopologyByExample.Forcing.SymmetricSystems.InfPoset
 public import TopologyByExample.Forcing.ProperIteration.Alternate
 import TopologyByExample.Forcing.CoherentTree.Truth
+import TopologyByExample.Forcing.FarRelationRows.TotallyProper
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -65,6 +67,24 @@ theorem isPicIn_trivial (he : r = trivialOrder) : IsPicIn N (orderPoset hX hr h)
 
 end Trivial
 
+/-! ### Small conditions -/
+
+/-- Small sets remain small in generic extensions. -/
+theorem small_extend {M : CTM.{u}} (P : ForcingPoset M.carrier) {G : Set ZFSet.{u}}
+    (hG : IsGeneric P G) :
+    PartitionForcing.Small M.carrier ⊆ PartitionForcing.Small (M.extend P hG).carrier := by
+  have hs : M.carrier ⊆ (M.extend P hG).carrier := subset_genericExtension P hG.one_mem
+  intro x hx
+  have hxM := trans PartitionForcing.small_mem hx
+  have ht := tc_mem hxM
+  have h1 : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
+  obtain ⟨e, he, hi⟩ := PartitionForcing.small_size hx
+  have h : HasInjectionIn (M.extend P hG).carrier (aleph1In M.carrier)
+      (aleph1In (M.extend P hG).carrier) :=
+    hasInjectionIn_of_subset (hs h1) (aleph1In_subset_of_subset hs)
+  exact (mem_heredCardLtIn aleph2In_mem isCardinalIn_aleph2In).mpr ⟨hs hxM, _,
+    aleph1In_mem_aleph2In, hasInjectionIn_trans (hs ht) (hs h1) aleph1In_mem ⟨e, hs he, hi⟩ h⟩
+
 variable {M : CTM.{u}}
 
 /-! ### Chosen orders as iterands -/
@@ -111,6 +131,12 @@ theorem form_of_exists {β : ZFSet.{u}} (hβ : β ∈ M.carrier) (P : ForcingPos
     E.form (M.extend P hG).carrier
       (vars (val G (E.orders.name β P.P P.le)) (val G (E.aux β P.P P.le)) E.par) :=
   (E.chosen hβ P ho hcc hs hG).2.resolve_right fun h' ↦ h'.1 h
+
+/-- The conditions of the chosen orders are small. -/
+theorem supplies_choice_small : Supplies E.orders.spec fun N Q ↦
+    Q.P ⊆ PartitionForcing.Small N.carrier :=
+  supplies_of_form _ fun _ _ P _ _ hG _ _ _ _ _ _ hx ↦
+    small_extend P hG (E.X_small (mem_orderPoset.mp hx).1)
 
 end Chosen
 
@@ -310,6 +336,15 @@ theorem supplies_inf_isPicIn :
   rcases h with h | h
   · exact ((copyF_iff hX hr hor (infPoset _)).mp (inf_form_iff.mp h)).2.1 isPicIn_infPoset
   · exact isPicIn_trivial h
+
+/-- The iterand which adds a generic filter for the infinite sets is totally proper. -/
+theorem supplies_inf_totallyProper :
+    Supplies (infChoice M).orders.spec fun N Q ↦ TotallyProper N.carrier Q := by
+  refine supplies_of_form _ fun β hβ P ho G hG r hX hr hor h ↦ ?_
+  rcases h with h | h
+  · exact ((copyF_iff hX hr hor (infPoset _)).mp (inf_form_iff.mp h)).2.2
+      (totallyProper_of_isCountablyClosedIn infPoset_isCountablyClosed)
+  · exact totallyProper_trivial h
 
 variable {β : ZFSet.{u}} (hβ : β ∈ M.carrier) (P : ForcingPoset M.carrier)
   (ho : P.one = ∅) {G : Set ZFSet.{u}} (hG : IsGeneric P G)

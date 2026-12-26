@@ -1021,6 +1021,7 @@ public import TopologyByExample.Forcing.CoherentTree.Poset
 public import TopologyByExample.Forcing.CoherentTree.ProductChain
 public import TopologyByExample.Forcing.CoherentTree.Skeleton
 public import TopologyByExample.Forcing.CoherentTree.Specialise
+public import TopologyByExample.Forcing.CoherentTree.Thin
 public import TopologyByExample.Forcing.CoherentTree.Truth
 public import TopologyByExample.Forcing.CoherentTree.Twist
 public import TopologyByExample.Forcing.Collapse.Closed
@@ -1054,6 +1055,7 @@ public import TopologyByExample.Forcing.CompactLSpaces.Transfer
 public import TopologyByExample.Forcing.CompactLSpaces.Tuples
 public import TopologyByExample.Forcing.CompactPoints.Adherence
 public import TopologyByExample.Forcing.CompactPoints.Books
+public import TopologyByExample.Forcing.CompactPoints.ClosedPoset
 public import TopologyByExample.Forcing.CompactPoints.ClosedTower
 public import TopologyByExample.Forcing.CompactPoints.Code
 public import TopologyByExample.Forcing.CompactPoints.Collapse
@@ -1381,13 +1383,12 @@ public import TopologyByExample.Forcing.FarRelationRows.AtStages
 public import TopologyByExample.Forcing.FarRelationRows.AvoidingPair
 public import TopologyByExample.Forcing.FarRelationRows.CohenModel
 public import TopologyByExample.Forcing.FarRelationRows.Collapse
+public import TopologyByExample.Forcing.FarRelationRows.Components
 public import TopologyByExample.Forcing.FarRelationRows.CopyForm
 public import TopologyByExample.Forcing.FarRelationRows.CopyLines
 public import TopologyByExample.Forcing.FarRelationRows.CopyRows
-public import TopologyByExample.Forcing.FarRelationRows.Dense
 public import TopologyByExample.Forcing.FarRelationRows.Families
 public import TopologyByExample.Forcing.FarRelationRows.FreeForm
-public import TopologyByExample.Forcing.FarRelationRows.FreeSequence
 public import TopologyByExample.Forcing.FarRelationRows.FreeStage
 public import TopologyByExample.Forcing.FarRelationRows.GoodSets
 public import TopologyByExample.Forcing.FarRelationRows.Guess
@@ -1397,17 +1398,15 @@ public import TopologyByExample.Forcing.FarRelationRows.Joint
 public import TopologyByExample.Forcing.FarRelationRows.JointRows
 public import TopologyByExample.Forcing.FarRelationRows.NoQSet
 public import TopologyByExample.Forcing.FarRelationRows.NoTree
-public import TopologyByExample.Forcing.FarRelationRows.Poset
 public import TopologyByExample.Forcing.FarRelationRows.Promise
-public import TopologyByExample.Forcing.FarRelationRows.Proper
 public import TopologyByExample.Forcing.FarRelationRows.ProperFormula
 public import TopologyByExample.Forcing.FarRelationRows.Reflect
 public import TopologyByExample.Forcing.FarRelationRows.Row
 public import TopologyByExample.Forcing.FarRelationRows.RowsOfCopies
 public import TopologyByExample.Forcing.FarRelationRows.Setting
-public import TopologyByExample.Forcing.FarRelationRows.Small
 public import TopologyByExample.Forcing.FarRelationRows.SmallCode
 public import TopologyByExample.Forcing.FarRelationRows.SmallCopy
+public import TopologyByExample.Forcing.FarRelationRows.ToPoints
 public import TopologyByExample.Forcing.FarRelationRows.TotallyProper
 public import TopologyByExample.Forcing.FarRelationRows.TreeChain
 public import TopologyByExample.Forcing.FarRelationRows.TreePosets
@@ -1590,7 +1589,6 @@ public import TopologyByExample.Forcing.FreePoints.Points
 public import TopologyByExample.Forcing.FreePoints.Poset
 public import TopologyByExample.Forcing.FreePoints.PowerRows
 public import TopologyByExample.Forcing.FreePoints.PromiseRows
-public import TopologyByExample.Forcing.FreePoints.PromiseStages
 public import TopologyByExample.Forcing.FreePoints.Proper
 public import TopologyByExample.Forcing.FreePoints.Reflect
 public import TopologyByExample.Forcing.FreePoints.SmallNames
@@ -1787,6 +1785,7 @@ public import TopologyByExample.Forcing.Internal.DependentChoice
 public import TopologyByExample.Forcing.Internal.ElementarySeparation
 public import TopologyByExample.Forcing.Internal.FiniteBound
 public import TopologyByExample.Forcing.Internal.HTheta
+public import TopologyByExample.Forcing.Internal.NameSubset
 public import TopologyByExample.Forcing.Internal.Naturals
 public import TopologyByExample.Forcing.Internal.PairSelector
 public import TopologyByExample.Forcing.Internal.Reachability
@@ -2692,6 +2691,7 @@ public import TopologyByExample.Forcing.Precaliber.SigmaCentred
 public import TopologyByExample.Forcing.Precaliber.Toolkit
 public import TopologyByExample.Forcing.Precaliber.Uniform
 public import TopologyByExample.Forcing.Precaliber.Universe
+public import TopologyByExample.Forcing.PreorderFilters
 public import TopologyByExample.Forcing.Proper.Basic
 public import TopologyByExample.Forcing.Proper.CountableCover
 public import TopologyByExample.Forcing.Proper.CountableGeneric
@@ -2717,8 +2717,10 @@ public import TopologyByExample.Forcing.ProperIteration.Frame
 public import TopologyByExample.Forcing.ProperIteration.Iterands
 public import TopologyByExample.Forcing.ProperIteration.Lift
 public import TopologyByExample.Forcing.ProperIteration.Master
+public import TopologyByExample.Forcing.ProperIteration.Masters
 public import TopologyByExample.Forcing.ProperIteration.Names
 public import TopologyByExample.Forcing.ProperIteration.Pic
+public import TopologyByExample.Forcing.ProperIteration.SameStage
 public import TopologyByExample.Forcing.ProperIteration.Souslin
 public import TopologyByExample.Forcing.ProperIteration.Stages
 public import TopologyByExample.Forcing.ProperIteration.TwoStep
@@ -2774,13 +2776,11 @@ public import TopologyByExample.Forcing.ProperTreeAxiom.ChainLemma
 public import TopologyByExample.Forcing.ProperTreeAxiom.ChainLevels
 public import TopologyByExample.Forcing.ProperTreeAxiom.ChainPoset
 public import TopologyByExample.Forcing.ProperTreeAxiom.ChainSequence
-public import TopologyByExample.Forcing.ProperTreeAxiom.ChooseName
 public import TopologyByExample.Forcing.ProperTreeAxiom.Combinatorial
 public import TopologyByExample.Forcing.ProperTreeAxiom.Consequences
 public import TopologyByExample.Forcing.ProperTreeAxiom.Consistent
 public import TopologyByExample.Forcing.ProperTreeAxiom.CountableClosure
 public import TopologyByExample.Forcing.ProperTreeAxiom.DeepPoints
-public import TopologyByExample.Forcing.ProperTreeAxiom.FarPoints
 public import TopologyByExample.Forcing.ProperTreeAxiom.FreeConsequences
 public import TopologyByExample.Forcing.ProperTreeAxiom.FreeFilter
 public import TopologyByExample.Forcing.ProperTreeAxiom.FreeSequences
@@ -2792,11 +2792,8 @@ public import TopologyByExample.Forcing.ProperTreeAxiom.Model
 public import TopologyByExample.Forcing.ProperTreeAxiom.NamedKeeping
 public import TopologyByExample.Forcing.ProperTreeAxiom.NamedPoset
 public import TopologyByExample.Forcing.ProperTreeAxiom.Names
-public import TopologyByExample.Forcing.ProperTreeAxiom.OpenColouring
 public import TopologyByExample.Forcing.ProperTreeAxiom.OpenColouringAxiom
 public import TopologyByExample.Forcing.ProperTreeAxiom.PointChain
-public import TopologyByExample.Forcing.ProperTreeAxiom.PointFamily
-public import TopologyByExample.Forcing.ProperTreeAxiom.PointPoset
 public import TopologyByExample.Forcing.ProperTreeAxiom.PointSequence
 public import TopologyByExample.Forcing.ProperTreeAxiom.PointsFull
 public import TopologyByExample.Forcing.ProperTreeAxiom.Pseudointersection
@@ -2808,7 +2805,6 @@ public import TopologyByExample.Forcing.ProperTreeAxiom.Souslin
 public import TopologyByExample.Forcing.ProperTreeAxiom.Stages
 public import TopologyByExample.Forcing.ProperTreeAxiom.ThinKeeps
 public import TopologyByExample.Forcing.ProperTreeAxiom.Transfer
-public import TopologyByExample.Forcing.ProperTreeAxiom.TreeCode
 public import TopologyByExample.Forcing.ProperTreeAxiom.TreeFusion
 public import TopologyByExample.Forcing.ProperTreeAxiom.TreeGround
 public import TopologyByExample.Forcing.ProperTreeAxiom.TwoStep
@@ -3063,6 +3059,7 @@ public import TopologyByExample.Forcing.SequentialModels.FreeIteration
 public import TopologyByExample.Forcing.SequentialModels.FreeModel
 public import TopologyByExample.Forcing.SequentialModels.FreeRow
 public import TopologyByExample.Forcing.SequentialModels.FreeSteps
+public import TopologyByExample.Forcing.SequentialModels.FreeCriterion
 public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
 public import TopologyByExample.Forcing.SequentialModels.GroundBound
 public import TopologyByExample.Forcing.SequentialModels.GuessedRelations
@@ -3241,8 +3238,6 @@ public import TopologyByExample.Forcing.SplittingCompacta.TreeModels
 public import TopologyByExample.Forcing.SplittingCompacta.UniverseModels
 public import TopologyByExample.Forcing.SplittingTrees.Branch
 public import TopologyByExample.Forcing.SplittingTrees.Catching
-public import TopologyByExample.Forcing.SplittingTrees.FreeSequences
-public import TopologyByExample.Forcing.SplittingTrees.Front
 public import TopologyByExample.Forcing.SplittingTrees.GuessBeside
 public import TopologyByExample.Forcing.SplittingTrees.Lines
 public import TopologyByExample.Forcing.SplittingTrees.ModelFusion
@@ -3263,6 +3258,7 @@ public import TopologyByExample.Forcing.SuppliedRates.TotallyProper
 public import TopologyByExample.Forcing.SymmetricSystems.Decide
 public import TopologyByExample.Forcing.SymmetricSystems.Far
 public import TopologyByExample.Forcing.SymmetricSystems.FarData
+public import TopologyByExample.Forcing.SymmetricSystems.FarLevels
 public import TopologyByExample.Forcing.SymmetricSystems.FreeSequence
 public import TopologyByExample.Forcing.SymmetricSystems.InfPoset
 public import TopologyByExample.Forcing.SymmetricSystems.Isomorphism
@@ -3561,7 +3557,6 @@ public import TopologyByExample.Forcing.UnseparatedSteps.FarPoints
 public import TopologyByExample.Forcing.UnseparatedSteps.FillerRows
 public import TopologyByExample.Forcing.UnseparatedSteps.Fillers
 public import TopologyByExample.Forcing.UnseparatedSteps.FreeBook
-public import TopologyByExample.Forcing.UnseparatedSteps.FreeStages
 public import TopologyByExample.Forcing.UnseparatedSteps.FreeSteps
 public import TopologyByExample.Forcing.UnseparatedSteps.HechlerSteps
 public import TopologyByExample.Forcing.UnseparatedSteps.HitStep
@@ -3574,7 +3569,6 @@ public import TopologyByExample.Forcing.UnseparatedSteps.QSetHechlerRow
 public import TopologyByExample.Forcing.UnseparatedSteps.QSetStages
 public import TopologyByExample.Forcing.UnseparatedSteps.SetNames
 public import TopologyByExample.Forcing.UnseparatedSteps.StepFamily
-public import TopologyByExample.Forcing.UnseparatedSteps.StepFusion
 public import TopologyByExample.Forcing.UnseparatedSteps.TwoIterands
 public import TopologyByExample.Forcing.UnseparatedSteps.FreeCodingRow
 public import TopologyByExample.Operators.ChainExtension

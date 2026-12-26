@@ -7,10 +7,14 @@ module
 
 public import TopologyByExample.Forcing.FarRelationRows.FreeForm
 public import TopologyByExample.Forcing.FarRelationRows.Guess
+public import TopologyByExample.Forcing.FarRelationRows.Setting
 public import TopologyByExample.Forcing.FarRelationRows.SmallCopy
-public import TopologyByExample.Forcing.FarRelationRows.Small
-public import TopologyByExample.Forcing.FarRelationRows.FreeSequence
+public import TopologyByExample.Forcing.SymmetricSystems.InfPoset
 import TopologyByExample.Forcing.CoherentTree.Truth
+import TopologyByExample.Forcing.CompactPoints.FreeSequence
+import TopologyByExample.Forcing.CompactPoints.Small
+import TopologyByExample.Forcing.FarRelationRows.InfStage
+import TopologyByExample.Forcing.Proper.Basic
 
 /-!
 # The iterand which adds free sequences
@@ -137,13 +141,19 @@ theorem exists_poset {N N' : CTM.{u}} (hCH : CHIn N.carrier) (hCH' : CHIn N'.car
   obtain rfl := ctm_ext he
   have hr := reals_infStage N hU
   have h1 := aleph1In_infStage N hU
-  refine ⟨⟨hr, h1⟩, (exists_step N hCH hR hf hs hU).imp_right ?_⟩
-  rintro ⟨k, D, S, ht, hp, h⟩
-  refine ⟨S.poset, S.conds_subset_small hCH' (hr ▸ hRs), hp, ht, fun H hH ↦ ?_⟩
-  unfold HasFreeSequenceOver
-  rw [h1]
-  change ∃ A ∈ _, ∃ B ∈ _, IsFreeSequenceOn _ _ (reals (N.extend _ hU).carrier) _ _ _ _
-  rw [hr]
-  exact h H hH
+  refine ⟨⟨hr, h1⟩, ?_⟩
+  obtain ⟨Q, rfl⟩ := exists_points hCH hR hf hs
+  obtain ⟨I, S, -, hP, hC⟩ := exists_setting N hU hCH Q
+  by_cases hF : NoFree (N.extend _ hU).carrier Q.R
+  · have hW := S.supplied hP
+    have ht := S.totallyProper hCH' (hC hF) hF hW
+    exact .inr ⟨S.poset, S.conds_subset_small hCH' (hr ▸ hRs), S.isPicIn hCH' (hC hF) hF hW, ht,
+      fun H hH ↦ S.hasFreeSequenceOver (hC hF) hP hH
+        (proper_preserves_aleph1 _ _ ht.isProperIn hH)⟩
+  · unfold NoFree at hF
+    push Not at hF
+    obtain ⟨A, hA, B, hB, h⟩ := hF
+    rw [h1, hr] at h
+    exact .inl ⟨A, hA, B, hB, h⟩
 
 end TopologyByExample.Forcing.FarRelationRows

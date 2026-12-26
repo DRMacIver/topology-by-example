@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TreeIteration.Basic
+public import TopologyByExample.Forcing.Boolean.Inclusion
 public import TopologyByExample.Forcing.Laver.LocalColors
 public import TopologyByExample.Forcing.Examples.LaverModel
 import all TopologyByExample.Forcing.Proper.Laver
@@ -22,14 +23,6 @@ David R. MacIver.
 universe u
 
 namespace TopologyByExample.Forcing
-
-/-- Equality of the three defining parameters determines a forcing poset. -/
-theorem ForcingPoset.eq_of_data {N : Set ZFSet.{u}} [TransitiveModel N]
-    {P Q : ForcingPoset N} (h : P.P = Q.P ∧ P.le = Q.le ∧ P.one = Q.one) : P = Q := by
-  cases P
-  cases Q
-  obtain ⟨rfl, rfl, rfl⟩ := h
-  rfl
 
 /-- Bounded comparison of Laver conditions, uniform in the ambient model. -/
 theorem exists_laverTreeTest :
@@ -50,7 +43,9 @@ theorem exists_laverTreeTest :
     spec := laverIterSpec
     proper := laverIterSpec_allProper
     poset := laverPoset
-    eval := fun M {_} hξ {_} hG ↦ ForcingPoset.eq_of_data (laverIterStageQ_eval M hξ hG)
+    eval := fun M {_} hξ {_} hG ↦
+      let ⟨hP, hl, ho⟩ := laverIterStageQ_eval M hξ hG
+      ForcingPoset.eq_of_data hP hl ho
     leAt := fun N [_] ↦ LaverLeAt N
     le h := laverPoset_le_iff.mpr ⟨h.1, h.2.1, h.2.2.1⟩
     refl h := LaverLeAt.refl (mem_laverP.mp h)

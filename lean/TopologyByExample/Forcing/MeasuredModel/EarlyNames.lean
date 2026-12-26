@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Internal.NameSubset
 public import TopologyByExample.Forcing.MeasuredModel.CodeName
 public import TopologyByExample.Forcing.MeasuredModel.Family
 public import TopologyByExample.Forcing.CanjarIteration.Definable
@@ -35,17 +36,6 @@ open TransitiveModel PPointLimit PartitionTight PartitionForcing RandomGuess Poi
 open CanjarIteration
 
 /-! ### Names -/
-
-/-- Names for a smaller set of conditions are names. -/
-theorem isName_of_subset {P Q τ : ZFSet.{u}} (h : P ⊆ Q) (hτ : IsName P τ) : IsName Q τ := by
-  induction hr : τ.rank using WellFoundedLT.induction generalizing τ with | _ o ih
-  refine isName_iff.mpr fun z hz ↦ ?_
-  obtain ⟨σ, p, rfl, hp, hσ⟩ := isName_iff.mp hτ z hz
-  refine ⟨σ, p, rfl, h hp, ih σ.rank ?_ hσ rfl⟩
-  have h1 : σ ∈ ({σ} : ZFSet.{u}) := ZFSet.mem_singleton.mpr rfl
-  have h2 : ({σ} : ZFSet.{u}) ∈ ZFSet.pair σ p := by unfold ZFSet.pair; simp
-  exact hr ▸ ((ZFSet.rank_lt_of_mem h1).trans (ZFSet.rank_lt_of_mem h2)).trans
-    (ZFSet.rank_lt_of_mem hz)
 
 /-- The assignment given by a list of sets. -/
 @[expose] noncomputable def asg (l : List ZFSet.{u}) (i : ℕ) : ZFSet.{u} := l.getD i ∅

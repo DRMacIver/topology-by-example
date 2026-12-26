@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.PointFamilies.Internal
+import TopologyByExample.Forcing.FarRelationRows.Collapse
 import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.Layer008
 import TopologyByExample.Forcing.Layer018
@@ -103,10 +104,6 @@ section Statements
 
 variable {P Q T F K : ZFSet.{u}}
 
-private theorem tag_ne {m n : ℕ} (h : m ≠ n) {a b : ZFSet.{u}} :
-    ZFSet.pair (zfNat m) a ≠ ZFSet.pair (zfNat n) b := fun he ↦
-  h (zfNat_injective (ZFSet.pair_inj.mp he).1)
-
 private theorem tag_inj {n : ℕ} {a b : ZFSet.{u}} :
     ZFSet.pair (zfNat n) a = ZFSet.pair (zfNat n) b ↔ a = b :=
   ZFSet.pair_inj.trans (and_iff_right rfl)
@@ -115,40 +112,40 @@ private theorem holds_zero {t : ZFSet.{u}} : Holds P Q T F (ZFSet.pair (zfNat 0)
   refine ⟨?_, fun h ↦ .inl ⟨t, h, rfl⟩⟩
   rintro (⟨t', h, he⟩ | ⟨_, _, _, he⟩ | ⟨_, _, he⟩ | ⟨_, _, _, he⟩ | ⟨_, _, _, _, _, _, he, _⟩)
   · exact tag_inj.mp he ▸ h
-  all_goals exact (tag_ne (by decide) he).elim
+  all_goals exact (pair_zfNat_ne (by decide) he).elim
 
 private theorem holds_one {t : ZFSet.{u}} (h : Holds P Q T F (ZFSet.pair (zfNat 1) t)) :
     t ∉ T := by
   rcases h with ⟨_, _, he⟩ | ⟨t', _, h, he⟩ | ⟨_, _, he⟩ | ⟨_, _, _, he⟩ | ⟨_, _, _, _, _, _, he, _⟩
-  · exact (tag_ne (by decide) he).elim
+  · exact (pair_zfNat_ne (by decide) he).elim
   · exact tag_inj.mp he ▸ h
-  all_goals exact (tag_ne (by decide) he).elim
+  all_goals exact (pair_zfNat_ne (by decide) he).elim
 
 private theorem holds_two {A : ZFSet.{u}} (h : Holds P Q T F (ZFSet.pair (zfNat 2) A)) :
     A ∈ F := by
   rcases h with ⟨_, _, he⟩ | ⟨_, _, _, he⟩ | ⟨A', h, he⟩ | ⟨_, _, _, he⟩ | ⟨_, _, _, _, _, _, he, _⟩
-  · exact (tag_ne (by decide) he).elim
-  · exact (tag_ne (by decide) he).elim
+  · exact (pair_zfNat_ne (by decide) he).elim
+  · exact (pair_zfNat_ne (by decide) he).elim
   · exact tag_inj.mp he ▸ h
-  all_goals exact (tag_ne (by decide) he).elim
+  all_goals exact (pair_zfNat_ne (by decide) he).elim
 
 private theorem holds_three {A : ZFSet.{u}} (h : Holds P Q T F (ZFSet.pair (zfNat 3) A)) :
     A ∉ F := by
   rcases h with ⟨_, _, he⟩ | ⟨_, _, _, he⟩ | ⟨_, _, he⟩ | ⟨A', _, h, he⟩ | ⟨_, _, _, _, _, _, he, _⟩
-  · exact (tag_ne (by decide) he).elim
-  · exact (tag_ne (by decide) he).elim
-  · exact (tag_ne (by decide) he).elim
+  · exact (pair_zfNat_ne (by decide) he).elim
+  · exact (pair_zfNat_ne (by decide) he).elim
+  · exact (pair_zfNat_ne (by decide) he).elim
   · exact tag_inj.mp he ▸ h
-  · exact (tag_ne (by decide) he).elim
+  · exact (pair_zfNat_ne (by decide) he).elim
 
 private theorem holds_four {t n A : ZFSet.{u}}
     (h : Holds P Q T F (ZFSet.pair (zfNat 4) (ZFSet.pair t (ZFSet.pair n A)))) :
     A ∈ F ∧ ∀ s ∈ T, Sep s t n A := by
   rcases h with ⟨_, _, he⟩ | ⟨_, _, _, he⟩ | ⟨_, _, he⟩ | ⟨_, _, _, he⟩ | ⟨_, _, _, _, _, hA, he, h⟩
-  · exact (tag_ne (by decide) he).elim
-  · exact (tag_ne (by decide) he).elim
-  · exact (tag_ne (by decide) he).elim
-  · exact (tag_ne (by decide) he).elim
+  · exact (pair_zfNat_ne (by decide) he).elim
+  · exact (pair_zfNat_ne (by decide) he).elim
+  · exact (pair_zfNat_ne (by decide) he).elim
+  · exact (pair_zfNat_ne (by decide) he).elim
   · have h₁ := ZFSet.pair_inj.mp (tag_inj.mp he)
     have h₂ := ZFSet.pair_inj.mp h₁.2
     rw [h₁.1, h₂.1, h₂.2]
@@ -226,7 +223,7 @@ private theorem isPointFamilyIn_of_settles {B : ZFSet.{u}}
   · obtain ⟨z, hz, h⟩ := hB _ (.inl rfl)
     rcases h with ⟨_, t, ht, rfl⟩ | ⟨_, _, he, _⟩ | ⟨_, _, he, _⟩ | ⟨_, _, he, _⟩ | ⟨_, _, he, _⟩
     · exact ⟨t, ZFSet.mem_sep.mpr ⟨ht, hz⟩⟩
-    all_goals exact (tag_ne (by decide) he).elim
+    all_goals exact (pair_zfNat_ne (by decide) he).elim
   · exact fun t ht ↦ (hf ht).1
   · exact fun t ht ↦ (hf ht).2
   · intro s hs hsf
@@ -236,39 +233,39 @@ private theorem isPointFamilyIn_of_settles {B : ZFSet.{u}}
         exact ZFSet.pair_mem_prod.mpr ⟨ha, (ZFSet.mem_sep.mp hb).1⟩, hsf.2⟩
     obtain ⟨z, hz, h⟩ := hB _ (.inr (.inr (.inr (.inl ⟨s, hsS, rfl⟩))))
     rcases h with ⟨he, _⟩ | ⟨_, _, he, _⟩ | ⟨_, _, he, _⟩ | ⟨s', _, he, h⟩ | ⟨_, _, he, _⟩
-    · exact (tag_ne (by decide) he).elim
-    · exact (tag_ne (by decide) he).elim
-    · exact (tag_ne (by decide) he).elim
+    · exact (pair_zfNat_ne (by decide) he).elim
+    · exact (pair_zfNat_ne (by decide) he).elim
+    · exact (pair_zfNat_ne (by decide) he).elim
     · obtain rfl := tag_inj.mp he
       rcases h with ⟨k, _, y, hy, hky, rfl⟩ | ⟨t, ht, rfl, h⟩
       · exact (h1 ⟨y, hy, (ZFSet.mem_sep.mp (ZFSet.pair_mem_prod.mp (hsf.1 hky)).2).2, hz⟩).elim
       · refine ⟨t, ZFSet.mem_sep.mpr ⟨ht, hz⟩, fun n hn i hi ↦ ?_⟩
         obtain ⟨k, hk, hik, y, _, hky, h⟩ := h n hn i hi
         exact ⟨k, hk, hik, y, (ZFSet.pair_mem_prod.mp (hsf.1 hky)).2, hky, h⟩
-    · exact (tag_ne (by decide) he).elim
+    · exact (pair_zfNat_ne (by decide) he).elim
   · intro t ht
     obtain ⟨ht, htB⟩ := ZFSet.mem_sep.mp ht
     obtain ⟨z, hz, h⟩ := hB _ (.inr (.inl ⟨t, ht, rfl⟩))
     rcases h with ⟨he, _⟩ | ⟨t', _, he, h⟩ | ⟨_, _, he, _⟩ | ⟨_, _, he, _⟩ | ⟨_, _, he, _⟩
-    · exact (tag_ne (by decide) he).elim
+    · exact (pair_zfNat_ne (by decide) he).elim
     · obtain rfl := tag_inj.mp he
       rcases h with rfl | ⟨n, hn, A, hA, rfl⟩
       · exact (h1 ⟨t, ht, htB, hz⟩).elim
       refine ⟨n, hn, A, ZFSet.mem_sep.mpr ⟨hA, ?_⟩, fun s hs ↦ ?_⟩
       · obtain ⟨w, hw, h⟩ := hB _ (.inr (.inr (.inl ⟨A, hA, rfl⟩)))
         rcases h with ⟨he, _⟩ | ⟨_, _, he, _⟩ | ⟨A', _, he, h⟩ | ⟨_, _, he, _⟩ | ⟨_, _, he, _⟩
-        · exact (tag_ne (by decide) he).elim
-        · exact (tag_ne (by decide) he).elim
+        · exact (pair_zfNat_ne (by decide) he).elim
+        · exact (pair_zfNat_ne (by decide) he).elim
         · obtain rfl := tag_inj.mp he
           rcases h with rfl | rfl
           · exact hw
           · exact (h4 ⟨t, ht, n, hn, A, hA, hz, .inl hw⟩).elim
-        · exact (tag_ne (by decide) he).elim
-        · exact (tag_ne (by decide) he).elim
+        · exact (pair_zfNat_ne (by decide) he).elim
+        · exact (pair_zfNat_ne (by decide) he).elim
       · obtain ⟨hs, hsB⟩ := ZFSet.mem_sep.mp hs
         by_contra h
         exact h4 ⟨t, ht, n, hn, A, hA, hz, .inr ⟨s, hs, hsB, h⟩⟩
-    all_goals exact (tag_ne (by decide) he).elim
+    all_goals exact (pair_zfNat_ne (by decide) he).elim
   · intro a ha haf
     have haS : a ∈ funsIn M ZFSet.omega (Sets M) := (mem_funsIn omega_mem sets_mem).mpr
       ⟨ha, fun z hz ↦ by
@@ -276,10 +273,10 @@ private theorem isPointFamilyIn_of_settles {B : ZFSet.{u}}
         exact ZFSet.pair_mem_prod.mpr ⟨hi, (ZFSet.mem_sep.mp hb).1⟩, haf.2⟩
     obtain ⟨z, hz, h⟩ := hB _ (.inr (.inr (.inr (.inr ⟨a, haS, rfl⟩))))
     rcases h with ⟨he, _⟩ | ⟨_, _, he, _⟩ | ⟨_, _, he, _⟩ | ⟨_, _, he, _⟩ | ⟨a', _, he, h⟩
-    · exact (tag_ne (by decide) he).elim
-    · exact (tag_ne (by decide) he).elim
-    · exact (tag_ne (by decide) he).elim
-    · exact (tag_ne (by decide) he).elim
+    · exact (pair_zfNat_ne (by decide) he).elim
+    · exact (pair_zfNat_ne (by decide) he).elim
+    · exact (pair_zfNat_ne (by decide) he).elim
+    · exact (pair_zfNat_ne (by decide) he).elim
     · obtain rfl := tag_inj.mp he
       rcases h with ⟨k, _, A, hA, hkA, rfl⟩ | ⟨t, ht, rfl, h⟩
       · exact (h2 ⟨A, hA, (ZFSet.mem_sep.mp (ZFSet.pair_mem_prod.mp (haf.1 hkA)).2).2, hz⟩).elim

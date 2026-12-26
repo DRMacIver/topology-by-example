@@ -57,9 +57,9 @@ Z = the ultrafilters of V; E = the finite joins of the splitting far relations o
 * `Wide` (450): (T4) from `exists_settles` and `exists_close` with the numbers replaced by all ultrafilters of V: the
   recursion there decides a point for each step and never uses that there are aleph1 points. (T3): the sets X which contain
   "almost all" of some member of the family form a filter; everything is countable, so it is in V, and any ultrafilter of V
-  above it serves. (T5): density in `infPoset`, as `exists_supplied`, for a given z and one of the two relations of the join.
+  above it serves. (T5): density in `infPoset`, for a given z and one of the two relations of the join.
 * `Listed` (100): each member of the list k is in Z. Needed only in C, not in A.
-* `Chain` (150): under CH each condition is small (as `FarRelationRows/Small`). The aleph2-c.c. of the iteration comes from the
+* `Chain` (150): under CH each condition is small (as `CompactPoints/Small`). The aleph2-c.c. of the iteration comes from the
   pic, so it is not needed for one step.
 
 ### B is in Lean: `Forcing/JointFar/`, 1560 lines
@@ -84,7 +84,7 @@ positive on some set around z for R', then to R'.
 (`exists_stagePoset`: every N with CH has Q, `one = ∅`, pic, totally proper, freeing all far splitting relations of N). The
 definable choice of names is in `Forcing/JointProfiles/GroundChoice`. The following was the plan.
 * `FreeSequence` (400): for each R in E the poset adds a free sequence for R (hence for each smaller relation), copying
-  `FarRelationRows/FreeSequence`: marks (R, (sup p, z)) are dense, a point containing a late B_b can be added keeping
+  `CompactPoints/FreeSequence`: marks (R, (sup p, z)) are dense, a point containing a late B_b can be added keeping
   countably many promises (T4) and marks (T5 with `Listed`), all heights below omega1 occur by total properness.
 * `Stage` (700): the iterand. **`SmallCopy`, `Guess` and `CopyForm` cannot be used**: they need 2^aleph1 <= aleph2
   (copies on pairs of ordinals below omega2), and here there are aleph3 conditions. Instead a definable iterand with small

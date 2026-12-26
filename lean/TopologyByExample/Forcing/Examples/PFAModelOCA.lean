@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CoherentTree.Thin
 public import TopologyByExample.Forcing.Examples.OCAInternalNSV
 public import TopologyByExample.Forcing.Examples.PFADefs
 
@@ -13,8 +14,8 @@ public import TopologyByExample.Forcing.Examples.PFADefs
 
 Extracted from `PFAModel` Section 2 to compile in parallel with `PFAModelCore`.
 
-This file was written by Gemini (Google's AI model) and refactored by
-Antigravity (Google's AI model) working under the direction of David R. MacIver.
+This file was written by Gemini (Google's AI model) and refactored by Antigravity (Google's AI
+model) and Claude (Anthropic's AI model) working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -2531,8 +2532,20 @@ private theorem oca_bound_W0_and_pick_p {M : Set ZFSet.{u}} [TransitiveModel M]
     p, hpA₂, fun α hαδ' y hyp hyr hαy =>
       hpNotHit (ZFSet.mem_sep.mpr ⟨hpA₂, α, hαδ', y, hyp, hyr, hαy⟩)⟩
 
-/-- Helper: build the finite `K₀`-clique poset `Q₀` on `Y = ran seq` and prove `HasCCC M Q₀`. -/
-private theorem oca_Q0_hasCCC {M : Set ZFSet.{u}} [TransitiveModel M]
+/-- The poset `Q` of the model `M` has no uncountable antichain in any larger model with the same
+`ω₁` and the same countable sets of finite sequences of elements of `X`. -/
+def ThinOver {M : Set ZFSet.{u}} [TransitiveModel M] (X : ZFSet.{u})
+    (Q : ForcingPoset M) : Prop :=
+  ∀ K : Set ZFSet.{u}, ∀ _ : TransitiveModel K, M ⊆ K → aleph1In K = aleph1In M →
+    (∀ Z ∈ cntSubsetsIn K (finSeqs X), Z ∈ cntSubsetsIn M (finSeqs X)) → ThinIn K Q
+
+theorem ThinOver.hasCCC {M : Set ZFSet.{u}} [TransitiveModel M] {X : ZFSet.{u}}
+    {Q : ForcingPoset M} (h : ThinOver X Q) : HasCCC M Q := fun A hA hanti ↦
+  h M inferInstance subset_rfl rfl (fun _ hZ ↦ hZ) A hA hanti.1 hanti.2
+
+/-- Todorčević's poset of finite homogeneous subsets of an avoiding sequence is thin in larger
+models. -/
+private theorem exists_homogeneousPoset_thinOver {M : Set ZFSet.{u}} [TransitiveModel M]
     {θ R X B enum seq eX : ZFSet.{u}} (hθM : θ ∈ M) (hθReg : IsRegularCardinalIn M θ)
     (h1θ : aleph1In M ∈ θ)
     (hXM : X ∈ M) (hXSub : X ⊆ TransitiveModel.funsIn M ZFSet.omega.{u} ZFSet.omega.{u})
@@ -2552,7 +2565,7 @@ private theorem oca_Q0_hasCCC {M : Set ZFSet.{u}} [TransitiveModel M]
         (ocaFinSubsetsIn M (ran seq)) ∧
       Q₀.le = ZFSet.sep (fun pr => ∃ q₁ ∈ Q₀.P, ∃ q₂ ∈ Q₀.P, pr = ZFSet.pair q₁ q₂ ∧ q₂ ⊆ q₁)
         (ZFSet.prod Q₀.P Q₀.P) ∧
-      Q₀.one = ∅ ∧ HasCCC M Q₀ := by
+      Q₀.one = ∅ ∧ ThinOver X Q₀ := by
   have hTrans := TransitiveModel.trans (M := M)
   let Y := ran seq
   have hYM : Y ∈ M := ran_mem hseqM
@@ -2600,25 +2613,37 @@ private theorem oca_Q0_hasCCC {M : Set ZFSet.{u}} [TransitiveModel M]
      fun p hp => ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hp, h0P⟩, p, hp, ∅, h0P, rfl,
        fun _ h => (ZFSet.notMem_empty _ h).elim⟩⟩
   let Q₀ := mkForcingPosetOfRaw hQ₀PM hQ₀leM (TransitiveModel.empty_mem M) hRaw
-  refine ⟨Q₀, rfl, rfl, rfl, fun A hAM ⟨hASub, hAAnti⟩ => ?_⟩
+  refine ⟨Q₀, rfl, rfl, rfl, fun K _ hMK h1K hcnt A hAM hASub hAAnti => ?_⟩
+  have h1 : ∀ {α}, α ∈ aleph1In K → α ∈ aleph1In M := fun h ↦ h1K ▸ h
+  have hseqFuncK : ZFSet.IsFunc (aleph1In K) X seq := h1K.symm ▸ hseqFunc
+  have hseqInjK : ∀ α ∈ aleph1In K, ∀ β ∈ α, apply seq α ≠ apply seq β :=
+    fun α hα ↦ hseqInj α (h1 hα)
+  have hTransK := TransitiveModel.trans (M := K)
+  have hXK := hMK hXM
+  have hseqK := hMK hseqM
   by_contra hAUnc
   have hASub' : A ⊆ Q₀P := hASub
-  have hAFin : ∀ p ∈ A, IsFiniteIn M p := fun p hp =>
-    ((mem_ocaFinSubsetsIn hYM).mp (ZFSet.mem_sep.mp (hASub' hp)).1).2.2
+  have hAFin : ∀ p ∈ A, IsFiniteIn K p := fun p hp =>
+    let ⟨n, f, hf, hb⟩ := ((mem_ocaFinSubsetsIn hYM).mp (ZFSet.mem_sep.mp (hASub' hp)).1).2.2
+    ⟨n, f, hMK hf, hb⟩
   obtain ⟨A₁, hA₁M, hA₁SubA, hA₁Unc, r, hrM, hDelta⟩ := delta_system_lemma hAM hAUnc hAFin
-  have hA₁Props : ∀ p ∈ A₁, p ⊆ Y ∧ IsFiniteIn M p := fun p hp =>
-    let h := (mem_ocaFinSubsetsIn hYM).mp (ZFSet.mem_sep.mp (hASub' (hA₁SubA hp))).1
-    ⟨h.2.1, h.2.2⟩
+  have hA₁Props : ∀ p ∈ A₁, p ⊆ Y ∧ IsFiniteIn K p := fun p hp =>
+    ⟨((mem_ocaFinSubsetsIn hYM).mp (ZFSet.mem_sep.mp (hASub' (hA₁SubA hp))).1).2.1,
+      hAFin p (hA₁SubA hp)⟩
   obtain ⟨m, hmPos, A₂, hA₂M, hA₂SubA₁, hA₂Unc, W, hWM, hWSub, hWFunc, hA₂ToW, hWToA₂⟩ :=
-    oca_delta_to_sorted_tuples hXM hseqM hseqFunc hseqInj hA₁M hA₁Unc hrM hA₁Props hDelta
-  obtain ⟨W₀, hW₀Cnt, hW₀SubW, hW₀Dense⟩ := oca_exists_dense_cnt_subset hXM hWM hWSub hWFunc
+    oca_delta_to_sorted_tuples hXK hseqK hseqFuncK hseqInjK hA₁M hA₁Unc hrM hA₁Props hDelta
+  obtain ⟨W₀, hW₀CntK, hW₀SubW, hW₀Dense⟩ := oca_exists_dense_cnt_subset hXK hWM hWSub hWFunc
+  have hW₀Cnt := hcnt W₀ hW₀CntK
   obtain ⟨δ, hδ1, hδW₀⟩ := henumSurj W₀ hW₀Cnt
-  have hW₀M : W₀ ∈ M := ((mem_cntSubsetsIn (finSeqs_mem_of_mem hXM)).mp hW₀Cnt).1
-  have hW₀IsCnt : IsCountableIn M W₀ := ((mem_cntSubsetsIn (finSeqs_mem_of_mem hXM)).mp hW₀Cnt).2.2
-  obtain ⟨δ', hδ'1, hδLt, hδ'Bound, p, hpA₂, hpNotHit⟩ := oca_bound_W0_and_pick_p hXM hseqM hseqFunc
-    hseqInj hA₂M hA₂Unc hrM (fun p₁ h1 p₂ h2 => hDelta p₁ (hA₂SubA₁ h1) p₂ (hA₂SubA₁ h2))
-    hW₀M hW₀IsCnt (fun t ht => hWFunc t (hW₀SubW ht)) hδ1
-  obtain ⟨e, he1, heInc, s, hsW, hsEq, hsRan⟩ := hA₂ToW p hpA₂
+  have hW₀K : W₀ ∈ K := ((mem_cntSubsetsIn (finSeqs_mem_of_mem hXK)).mp hW₀CntK).1
+  have hW₀IsCnt : IsCountableIn K W₀ :=
+    ((mem_cntSubsetsIn (finSeqs_mem_of_mem hXK)).mp hW₀CntK).2.2
+  obtain ⟨δ', hδ'1, hδLt, hδ'Bound, p, hpA₂, hpNotHit⟩ := oca_bound_W0_and_pick_p hXK hseqK
+    hseqFuncK hseqInjK hA₂M hA₂Unc hrM (fun p₁ h1 p₂ h2 => hDelta p₁ (hA₂SubA₁ h1) p₂ (hA₂SubA₁ h2))
+    hW₀K hW₀IsCnt (fun t ht => hWFunc t (hW₀SubW ht)) (h1K.symm ▸ hδ1)
+  replace hδ'1 := h1 hδ'1
+  obtain ⟨e, he1K, heInc, s, hsW, hsEq, hsRan⟩ := hA₂ToW p hpA₂
+  have he1 := fun i hi ↦ h1 (he1K i hi)
   have he0Gt : δ' ⊆ e 0 := by
     rcases ZFSet.IsOrdinal.mem_trichotomous (isOrdinal_aleph1In.mem hδ'1)
         (isOrdinal_aleph1In.mem (he1 0 hmPos)) with hlt | rfl | hgt
@@ -2666,17 +2691,18 @@ private theorem oca_Q0_hasCCC {M : Set ZFSet.{u}} [TransitiveModel M]
       ((dom_eq_of_isFunc (hWFunc t (hW₀SubW htW₀))).symm ▸ zfNat_mem_iff.mpr hmPos)⟩
     obtain ⟨α, hαt0⟩ := mem_ran.mp ((hA₁Props p (hA₂SubA₁ hpA₂)).1 (ZFSet.mem_sdiff.mp ht0).1)
     have hα1 := (ZFSet.pair_mem_prod.mp (hseqFunc.1 hαt0)).1
-    exact hpNotHit α (hδ'Bound t htW₀ _ (htRan.symm ▸ hEq.symm ▸ ht0) α hα1 hαt0) _
+    exact hpNotHit α (hδ'Bound t htW₀ _ (htRan.symm ▸ hEq.symm ▸ ht0) α (h1K.symm ▸ hα1) hαt0) _
       (ZFSet.mem_sdiff.mp ht0).1 (ZFSet.mem_sdiff.mp ht0).2 hαt0
   have hpQ : p ∈ Q₀P := hASub' (hA₁SubA (hA₂SubA₁ hpA₂))
   have hqQ : q ∈ Q₀P := hASub' (hA₁SubA (hA₂SubA₁ hqA₂))
   have hpqQ : p ∪ q ∈ Q₀P := by
     refine ZFSet.mem_sep.mpr ⟨(mem_ocaFinSubsetsIn hYM).mpr
-      ⟨TransitiveModel.union_mem (hTrans hA₂M hpA₂) (hTrans hA₂M hqA₂),
+      ⟨TransitiveModel.union_mem (hTrans hQ₀PM hpQ) (hTrans hQ₀PM hqQ),
        fun z hz => (ZFSet.mem_union.mp hz).elim (fun h => (hA₁Props p (hA₂SubA₁ hpA₂)).1 h)
          (fun h => (hA₁Props q (hA₂SubA₁ hqA₂)).1 h),
-       isFiniteIn_union (hTrans hA₂M hpA₂) (hTrans hA₂M hqA₂) (hA₁Props p (hA₂SubA₁ hpA₂)).2
-         (hA₁Props q (hA₂SubA₁ hqA₂)).2⟩, fun x hx y hy hxy => ?_⟩
+       isFiniteIn_union (hTrans hQ₀PM hpQ) (hTrans hQ₀PM hqQ)
+         ((mem_ocaFinSubsetsIn hYM).mp (ZFSet.mem_sep.mp hpQ).1).2.2
+         ((mem_ocaFinSubsetsIn hYM).mp (ZFSet.mem_sep.mp hqQ).1).2.2⟩, fun x hx y hy hxy => ?_⟩
     have hCross : ∀ u ∈ q \ r, ∀ v ∈ p \ r, OCAOpenPair B u v := fun u hu v hv => by
       obtain ⟨i, hiu⟩ := mem_ran.mp (htRan.symm ▸ hu)
       obtain ⟨j, hjv⟩ := mem_ran.mp (hsRan.symm ▸ hv)
@@ -2714,16 +2740,17 @@ private theorem oca_Q0_hasCCC {M : Set ZFSet.{u}} [TransitiveModel M]
      show ZFSet.pair (p ∪ q) p ∈ Q₀le from ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hpqQ, hpQ⟩,
        p ∪ q, hpqQ, p, hpQ, rfl, fun _ h => ZFSet.mem_union.mpr (Or.inl h)⟩⟩
 
-/-- **Pure-`CH` CCC Forcing Poset for `OCA(ℵ₁)`**: under `CH`, if `X ⊆ ω^ω` has size `≤ ℵ₁`
-(via `eX : X ↪ ω₁`) and symmetric `B` is not `σ`-`K₁`-homogeneous on `X`, then there exists a ccc
-forcing poset `Q` in `M` whose conditions are finite `K₀`-homogeneous subsets of `X` ordered by `⊇`,
-in which `{ q ∈ Q.P | ∃ x ∈ q, ∀ β ∈ γ, (x, β) ∉ eX }` is dense for every `γ ∈ ω₁`. -/
-theorem oca_exists_ccc_poset_of_ch {M : Set ZFSet.{u}} [TransitiveModel M]
+/-- **The poset for an open colouring**: under `CH`, if `X ⊆ ω^ω` has size `≤ ℵ₁` (via
+`eX : X ↪ ω₁`) and the symmetric `B` is not `σ`-`K₁`-homogeneous on `X`, then there is a poset
+`Q` in `M` which is thin in larger models, whose conditions are finite `K₀`-homogeneous subsets of
+`X` ordered by `⊇`, and in which
+`{ q ∈ Q.P | ∃ x ∈ q, ∀ β ∈ γ, (x, β) ∉ eX }` is dense for every `γ ∈ ω₁`. -/
+theorem exists_thinOver_poset_of_ch {M : Set ZFSet.{u}} [TransitiveModel M]
     (hCH : CHIn M) {X eX B : ZFSet.{u}} (hXM : X ∈ M)
     (hXSub : X ⊆ TransitiveModel.funsIn M ZFSet.omega.{u} ZFSet.omega.{u})
     (heXM : eX ∈ M) (heXInj : IsInjection X (aleph1In M) eX)
     (hBM : B ∈ M) (hBSymm : OCABasisSymm B) (hNot : ¬ OCASigmaK1HomIn M X B) :
-    ∃ Q : ForcingPoset M, HasCCC M Q ∧
+    ∃ Q : ForcingPoset M, ThinOver X Q ∧
       Q.P ⊆ ocaFinSubsetsIn M X ∧
       (∀ q ∈ Q.P, ∀ x ∈ q, ∀ y ∈ q, x ≠ y → OCAOpenPair B x y) ∧
       (∀ q₁ ∈ Q.P, ∀ q₂ ∈ Q.P, Q.Le q₁ q₂ ↔ q₂ ⊆ q₁) ∧
@@ -2733,8 +2760,9 @@ theorem oca_exists_ccc_poset_of_ch {M : Set ZFSet.{u}} [TransitiveModel M]
   have h1M : aleph1In M ∈ M := aleph1In_mem
   obtain ⟨θ, hθM, hθReg, h1θ, R, _, _, enum, _, _, henumSurj, seq, hseqM, hseqFunc,
     hseqProps, hNProps⟩ := oca_ch_exists_avoiding_seq hCH hXM heXM heXInj hBM hNot
-  obtain ⟨Q₀, hQ₀P, hQ₀le, _, hQ₀CCC⟩ := oca_Q0_hasCCC hθM hθReg h1θ hXM hXSub hBM hBSymm
-    henumSurj hseqM hseqFunc (fun α hα β hβα => (hseqProps α hα β hβα).1) hNProps
+  obtain ⟨Q₀, hQ₀P, hQ₀le, _, hQ₀Thin⟩ := exists_homogeneousPoset_thinOver hθM hθReg h1θ hXM
+    hXSub hBM hBSymm henumSurj hseqM hseqFunc (fun α hα β hβα => (hseqProps α hα β hβα).1) hNProps
+  have hQ₀CCC := hQ₀Thin.hasCCC
   have hYSubX : ran seq ⊆ X := fun y hy => by
     obtain ⟨α, hαy⟩ := mem_ran.mp hy; exact (ZFSet.pair_mem_prod.mp (hseqFunc.1 hαy)).2
   -- Find master condition `p₀ = {apply seq α*} ∈ Q₀.P` avoiding `Bad`!
@@ -2874,10 +2902,10 @@ theorem oca_exists_ccc_poset_of_ch {M : Set ZFSet.{u}} [TransitiveModel M]
     change ZFSet.pair q₁ q₂ ∈ Q₀.le ↔ q₂ ⊆ q₁; rw [hQ₀le, ZFSet.mem_sep]
     exact ⟨fun ⟨_, _, _, _, _, hp, hSub⟩ => let ⟨hA, hB⟩ := ZFSet.pair_inj.mp hp; hA ▸ hB ▸ hSub,
       fun hSub => ⟨ZFSet.pair_mem_prod.mpr ⟨h1, h2⟩, q₁, h1, q₂, h2, rfl, hSub⟩⟩
-  refine ⟨Q, fun A hAM ⟨hASub, hAAnti⟩ => ?_, fun q hq => ?_, fun q hq => ?_, hQLeIff,
-    fun γ hγ p hp => ?_⟩
-  · refine hQ₀CCC A hAM ⟨fun q hq => (ZFSet.mem_sep.mp (hASub hq)).1,
-      fun q₁ h1 q₂ h2 hne ⟨w, hwQ₀, hw1, hw2⟩ => ?_⟩
+  refine ⟨Q, fun K hK hMK h1K hcnt A hAM hASub hAAnti => ?_, fun q hq => ?_,
+    fun q hq => ?_, hQLeIff, fun γ hγ p hp => ?_⟩
+  · refine hQ₀Thin K hK hMK h1K hcnt A hAM (fun q hq => (ZFSet.mem_sep.mp (hASub hq)).1)
+      fun q₁ h1 q₂ h2 hne ⟨w, hwQ₀, hw1, hw2⟩ => ?_
     have hq₁QP := hASub h1
     have hq₂QP := hASub h2
     have hwQP : w ∈ QP := ZFSet.mem_sep.mpr ⟨hwQ₀, fun z hz =>
@@ -2912,6 +2940,24 @@ theorem oca_exists_ccc_poset_of_ch {M : Set ZFSet.{u}} [TransitiveModel M]
     obtain ⟨q, hqQ₀, hpq, x, hxq, hxNo⟩ := hEx
     have hqQP : q ∈ QP := ZFSet.mem_sep.mpr ⟨hqQ₀, fun _ hz => hpq (hp₀p hz)⟩
     exact ⟨q, hqQP, (hQLeIff q hqQP p hp).mpr hpq, x, hxq, hxNo⟩
+
+/-- **Pure-`CH` CCC Forcing Poset for `OCA(ℵ₁)`**: under `CH`, if `X ⊆ ω^ω` has size `≤ ℵ₁`
+(via `eX : X ↪ ω₁`) and symmetric `B` is not `σ`-`K₁`-homogeneous on `X`, then there exists a ccc
+forcing poset `Q` in `M` whose conditions are finite `K₀`-homogeneous subsets of `X` ordered by `⊇`,
+in which `{ q ∈ Q.P | ∃ x ∈ q, ∀ β ∈ γ, (x, β) ∉ eX }` is dense for every `γ ∈ ω₁`. -/
+theorem oca_exists_ccc_poset_of_ch {M : Set ZFSet.{u}} [TransitiveModel M]
+    (hCH : CHIn M) {X eX B : ZFSet.{u}} (hXM : X ∈ M)
+    (hXSub : X ⊆ TransitiveModel.funsIn M ZFSet.omega.{u} ZFSet.omega.{u})
+    (heXM : eX ∈ M) (heXInj : IsInjection X (aleph1In M) eX)
+    (hBM : B ∈ M) (hBSymm : OCABasisSymm B) (hNot : ¬ OCASigmaK1HomIn M X B) :
+    ∃ Q : ForcingPoset M, HasCCC M Q ∧
+      Q.P ⊆ ocaFinSubsetsIn M X ∧
+      (∀ q ∈ Q.P, ∀ x ∈ q, ∀ y ∈ q, x ≠ y → OCAOpenPair B x y) ∧
+      (∀ q₁ ∈ Q.P, ∀ q₂ ∈ Q.P, Q.Le q₁ q₂ ↔ q₂ ⊆ q₁) ∧
+      ∀ γ ∈ aleph1In M, ∀ p ∈ Q.P, ∃ q ∈ Q.P, Q.Le q p ∧
+        ∃ x ∈ q, ∀ β ∈ γ, ZFSet.pair x β ∉ eX :=
+  let ⟨Q, hQ, h⟩ := exists_thinOver_poset_of_ch hCH hXM hXSub heXM heXInj hBM hBSymm hNot
+  ⟨Q, hQ.hasCCC, h⟩
 
 /-! ### Part 2D: Mixing Along an Antichain, `PFA → OCA(ℵ₁)`, and `PFA → ¬ ExistsNSVTowerIn` -/
 

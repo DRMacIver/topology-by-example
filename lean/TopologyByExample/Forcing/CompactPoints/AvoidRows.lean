@@ -94,10 +94,8 @@ theorem cofinally_avoid {E : CSIterSpec M (aleph2In M.carrier)} {x : ZFSet.{u}}
   have ht : β ∉ BoundedQSet.tasks M b := fun h ↦
     have h := (BoundedQSet.mem_tasks (isFunction_of_isFunc hbk.func) hβ hβb).mp h
     hx'.elim h.1 h.2
-  obtain ⟨-, h₁, h₂, h₃⟩ := hE β hβ hβb
-  refine ⟨β, hβ, hαβ, hβf, ?_⟩
-  simp only [withAvoid, mix, ite_eq_right ht]
-  exact ⟨h₁, h₂, h₃⟩
+  have h : SameStage (withAvoid hB hb T) E β := (SameStage.mix_right _ ht).trans (hE β hβ hβb)
+  exact ⟨β, hβ, hαβ, hβf, h.qp, h.qle, h.qone⟩
 
 end Avoid
 
@@ -135,7 +133,7 @@ theorem exists_hechler_qSet_points : ∃ N : CTM.{u},
   have hcof {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (h : Supplies T Φ)
       (hc : PassesToCopies Φ) : Cofinally (points F (withAvoid hB hb T)) Φ :=
     cofinally_avoid F hB hb hbk hT hGCH hs PartitionForcing.small_empty (.inl rfl)
-      (fun _ _ _ ↦ ⟨rfl, rfl, rfl, rfl⟩) h hc
+      (fun β _ _ ↦ .refl T β) h hc
   have hrow := atStages_points F
     (Φ := fun N Q ↦ RowPreservingFor N.carrier Q ProperPreservation.tailRows)
     (fun _ _ h ↦ h.rowPreserving _) (supplies_mix (BoundedQSet.tasks_mem hb)
@@ -196,19 +194,15 @@ theorem exists_mathias_qSet_points : ∃ N : CTM.{u},
   have hcof {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (h : Supplies (mathiasIterSpec M) Φ)
       (hc : PassesToCopies Φ) : Cofinally (points F (withAvoid hB hb T)) Φ := by
     refine cofinally_avoid F hB hb hbk hT hGCH hs PartitionForcing.small_empty (.inl rfl)
-      (fun β hβ hx ↦ ?_) h hc
-    have hm : β ∈ emptyStages M b := ZFSet.mem_sep.mpr ⟨hβ, hx⟩
-    simp only [SameStage, T, twoIterands, mix, ite_eq_left hm, and_self]
+      (fun β hβ hx ↦ .mix_left _ (ZFSet.mem_sep.mpr ⟨hβ, hx⟩)) h hc
   have hcof' {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
       (h : Supplies (hechlerSpec M h2 ho) Φ) (hc : PassesToCopies Φ) :
       Cofinally (points F (withAvoid hB hb T)) Φ := by
     have h0 := PartitionForcing.small_empty (V := M.carrier)
     have ht : BoundedQSet.tag.{u} ∈ ZFSet.pair ∅ ∅ := ZFSet.mem_pair.mpr (.inl rfl)
     refine cofinally_avoid F hB hb hbk hT hGCH hs (PartitionForcing.small_pair h0 h0) (.inr ht)
-      (fun β hβ hx ↦ ?_) h hc
-    have hm : β ∉ emptyStages M b := fun hm ↦ ZFSet.notMem_empty BoundedQSet.tag
-      ((hf.2 _ _ _ hx (ZFSet.mem_sep.mp hm).2).subset ht)
-    simp only [SameStage, T, twoIterands, mix, ite_eq_right hm, and_self]
+      (fun β _ hx ↦ .mix_right _ fun hm ↦ ZFSet.notMem_empty BoundedQSet.tag
+        ((hf.2 _ _ _ hx (ZFSet.mem_sep.mp hm).2).subset ht)) h hc
   -- all iterands preserve the descriptions of sets and keep towers
   have hrow := atStages_points F (Φ := fun N Q ↦ RowPreservingFor N.carrier Q (pairRows p))
     (fun _ _ h ↦ h.rowPreserving _) (supplies_mix (BoundedQSet.tasks_mem hb)

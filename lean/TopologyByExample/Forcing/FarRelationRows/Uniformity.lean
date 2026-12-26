@@ -37,15 +37,6 @@ open TransitiveModel ProperIteration StageReflect NamedOrder RowHitting Symmetri
 
 variable {M : CTM.{u}}
 
-/-- The iterand which adds a generic filter for the infinite sets is totally proper. -/
-theorem supplies_inf_totallyProper :
-    Supplies (infChoice M).orders.spec fun N Q ↦ TotallyProper N.carrier Q := by
-  refine supplies_of_form _ fun β hβ P ho G hG r hX hr hor h ↦ ?_
-  rcases h with h | h
-  · exact ((copyF_iff hX hr hor (infPoset _)).mp (inf_form_iff.mp h)).2.2
-      (totallyProper_of_isCountablyClosedIn infPoset_isCountablyClosed)
-  · exact totallyProper_trivial h
-
 /-- **Small copies are row preserving** if the posets are totally proper or countable. -/
 theorem supplies_copy_rowPreserving {A : CSIterSpec M (aleph2In M.carrier)}
     (hA : Supplies A fun N Q ↦ TotallyProper N.carrier Q ∨ IsCountableIn N.carrier Q.P) :

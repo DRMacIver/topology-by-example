@@ -272,7 +272,7 @@ theorem exists_swapSystem_of_hasSwap (hT : PureFormula fun V ρ ↦ T V (ρ 0) (
       have := hdom (mem_dom.mpr ⟨b, hz1⟩)
       subst this
       exact ZFSet.mem_irrefl _ ha
-    · have hτW : IsName W.P τ := MeasuredModel.isName_of_subset
+    · have hτW : IsName W.P τ := isName_of_subset
         (fun p hp ↦ mem_mono hκ (hκo.isTransitive d hdκ) hp) hτn
       rw [forcesEq_iff_forall_generic M W h1W hτM hck hτW (hcn h1W)]
       intro G hG hG0
@@ -308,9 +308,9 @@ theorem exists_swapSystem_of_hasSwap (hT : PureFormula fun V ρ ↦ T V (ρ 0) (
         rw [h2]
         exact hA.one_mem)
     have hdκ := hκo.isTransitive d hd
-    have hnW : IsName W.P (apply t d) := MeasuredModel.isName_of_subset
+    have hnW : IsName W.P (apply t d) := isName_of_subset
       (fun p hp ↦ mem_mono hκ hdκ hp) hn
-    have hns : IsName (P S hs).P (apply t d) := MeasuredModel.isName_of_subset
+    have hns : IsName (P S hs).P (apply t d) := isName_of_subset
       (fun p hp ↦ mem_mono hs subset_succ hp) hn
     rw [← hσt, forcesEq_iff_forall_generic M W h1W hm hck hnW (hcn h1W)] at hσe
     rw [← hBA, val_upTo B hns, hσe B hB hB.one_mem,

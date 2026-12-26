@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.LadderRows.Poset
 public import TopologyByExample.Forcing.TreePoset.Stage
 public import TopologyByExample.Forcing.Miller.Stage
+import TopologyByExample.Forcing.Boolean.Inclusion
 import all TopologyByExample.Forcing.TreePoset.Stage
 import all TopologyByExample.Forcing.Examples.LaverModel
 
@@ -338,15 +339,6 @@ def ladderForced (M : CTM.{u}) (P : ForcingPoset M.carrier) (ho : P.one = ∅) {
       (isName_stageQP M P ho x)).mpr ⟨r, hg, hf⟩
     rwa [val_stageQP M P ho hx hxp hG] at hm
 
-/-- Two posets with the same order and largest element are equal. -/
-private theorem poset_ext {V : Set ZFSet.{u}} [TransitiveModel V] {A B : ForcingPoset V}
-    (hP : A.P = B.P) (hl : A.le = B.le) (ho : A.one = B.one) : A = B := by
-  cases A
-  cases B
-  simp only at hP hl ho
-  subst hP hl ho
-  rfl
-
 /-- An iterand with the names defined here is the poset of the extension. -/
 theorem eval_eq_ladderPoset {M : CTM.{u}} {P : ForcingPoset M.carrier} (ho : P.one = ∅)
     {x : ZFSet.{u}} (hx : x ∈ M.carrier) (hxp : IsParam M x)
@@ -354,7 +346,7 @@ theorem eval_eq_ladderPoset {M : CTM.{u}} {P : ForcingPoset M.carrier} (ho : P.o
     (hQle : Q.qLe = stageQle M.carrier x P.P P.le) (hQo : Q.qOne = ∅)
     {G : Set ZFSet.{u}} (hG : IsGeneric P G) :
     Q.eval hG = ladderPoset (M.extend P hG).carrier x := by
-  refine poset_ext ?_ ?_ ?_
+  refine ForcingPoset.eq_of_data ?_ ?_ ?_
   · rw [Q.eval_P hG, hQP, val_stageQP M P ho hx hxp hG]
   · rw [Q.eval_le hG, hQle, val_stageQle M P ho hx hxp hG]
   · rw [Q.eval_one hG, hQo, val_empty]

@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.SequentialModels.TreeStep
 import all TopologyByExample.Forcing.SequentialModels.FarRelationIn
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.SequentialModels.FreeCriterion
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
 
 /-!
@@ -34,16 +35,8 @@ open TransitiveModel CoherentTree
 private theorem finitePart_descend {K L : Set ZFSet.{u}} [TransitiveModel K] {o s : ZFSet.{u}}
     (ho : o ∈ K) (h : s ⊆ o ∧ ∃ n ∈ ZFSet.omega.{u}, HasInjectionIn L s n) :
     s ∈ K ∧ s ⊆ o ∧ ∃ n ∈ ZFSet.omega.{u}, HasInjectionIn K s n := by
-  obtain ⟨hso, n, hn, f, -, hf, hi⟩ := h
-  obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-  have hfin : Set.Finite {x | x ∈ s} := by
-    refine CohenSymmetry.finite_relation ((Set.finite_lt_nat n).image zfNat.{u})
-      (fun y x ↦ x ∈ s ∧ ZFSet.pair x y ∈ f) (fun y _ x x' h h' ↦ ?_) fun x hx ↦ ?_
-    · exact hi x h.1 x' h'.1 y (ZFSet.pair_mem_prod.mp (hf.1 h.2)).2 h.2 h'.2
-    · obtain ⟨y, hy, -⟩ := hf.2 x hx
-      have hyn := (ZFSet.pair_mem_prod.mp (hf.1 hy)).2
-      obtain ⟨k, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ hn hyn)
-      exact ⟨_, ⟨k, zfNat_mem_iff.mp hyn, rfl⟩, hx, hy⟩
+  have hfin := finite_of_part h
+  obtain ⟨hso, -⟩ := h
   obtain ⟨F, hF, ⟨m, hm⟩, hFm⟩ := CohenSymmetry.realise_finite (M := K) hfin
     fun x hx ↦ trans ho (hso hx)
   obtain rfl : F = s := ZFSet.ext hFm

@@ -61,28 +61,44 @@ theorem isPartner_miller : F.IsPartner (millerIterSpec M) where
     RowHitting.RowPreservingFor.on (RowHitting.rowPreserving_miller _)
   small := fun _ _ hcc hs _ hτ ↦ small_niceName hcc hs hτ
 
-/-- Souslin trees and Miller forcing can be used together with splitting posets. -/
-theorem isPartner_trees (hb : b ∈ M.carrier) (hk : k ∈ M.carrier) :
-    F.IsPartner (withTrees hb hk (millerIterSpec M)) where
-  pic := supplies_withTrees hb hk (supplies_tree_isPicIn M hk hb) (isPartner_miller F).pic
-  localizes := by
-    refine supplies_withTrees hb hk (fun β hβ P ho Q h₁ h₂ h₃ K hK H hH ↦ ?_)
-      (isPartner_miller F).localizes
-    exact localizesIn_of_slalom (V := (M.extend P hK).carrier)
-      (subset_genericExtension P hK.one_mem)
-      (supplies_tree_slalom M hk hb β hβ P ho Q h₁ h₂ h₃ K hK H hH) _ _
-  rows := fun p hpM hp ↦ by
-    refine supplies_withTrees hb hk (fun β hβ P ho Q h₁ h₂ h₃ K hK ↦ ?_)
-      ((isPartner_miller F).rows p hpM hp)
-    exact rowPreservingOn_intervals (supplies_tree_isPicIn M hk hb β hβ P ho Q h₁ h₂ h₃ K hK).proper
-      (supplies_tree_givesBounding M hk hb β hβ P ho Q h₁ h₂ h₃ K hK)
-      (subset_genericExtension P hK.one_mem hpM) hp
+/-- Souslin trees can be used together with an iteration at the stages without a task. -/
+theorem _root_.TopologyByExample.Forcing.isLocalizing_withTrees {F : SplittingPoset M}
+    (hb : b ∈ M.carrier) (hk : k ∈ M.carrier) {A : CSIterSpec M (aleph2In M.carrier)}
+    (hA : F.IsLocalizing A) :
+    F.IsLocalizing (withTrees hb hk A) where
+  pic := supplies_withTrees hb hk (supplies_tree_isPicIn M hk hb) hA.pic
+  localizes := supplies_withTrees hb hk (fun β hβ P ho Q h₁ h₂ h₃ K hK H hH ↦
+    localizesIn_of_slalom (V := (M.extend P hK).carrier) (subset_genericExtension P hK.one_mem)
+      (supplies_tree_slalom M hk hb β hβ P ho Q h₁ h₂ h₃ K hK H hH) _ _) hA.localizes
   small γ P hcc hs := by
     by_cases h : γ ∈ tagged M b
     · simp only [withTrees, mix, ite_eq_left h]
       exact treeSpec_small M hk hb γ P hcc hs
     · simp only [withTrees, mix, ite_eq_right h]
-      exact (isPartner_miller F).small γ P hcc hs
+      exact hA.small γ P hcc hs
+
+/-- Souslin trees can be used together with a partner of the splitting posets. -/
+theorem _root_.TopologyByExample.Forcing.isPartner_withTrees {F : SplittingPoset M}
+    (hb : b ∈ M.carrier) (hk : k ∈ M.carrier) {A : CSIterSpec M (aleph2In M.carrier)}
+    (hA : F.IsPartner A) : F.IsPartner (withTrees hb hk A) where
+  toIsLocalizing := isLocalizing_withTrees hb hk hA.toIsLocalizing
+  rows p hpM hp := by
+    refine supplies_withTrees hb hk (fun β hβ P ho Q h₁ h₂ h₃ K hK ↦ ?_) (hA.rows p hpM hp)
+    exact rowPreservingOn_intervals (supplies_tree_isPicIn M hk hb β hβ P ho Q h₁ h₂ h₃ K hK).proper
+      (supplies_tree_givesBounding M hk hb β hβ P ho Q h₁ h₂ h₃ K hK)
+      (subset_genericExtension P hK.one_mem hpM) hp
+
+/-- Souslin trees and Miller forcing can be used together with splitting posets. -/
+theorem isPartner_trees (hb : b ∈ M.carrier) (hk : k ∈ M.carrier) :
+    F.IsPartner (withTrees hb hk (millerIterSpec M)) :=
+  isPartner_withTrees hb hk (isPartner_miller F)
+
+/-- At a stage with the empty set as its value the iterands of `R` are used. -/
+theorem _root_.TopologyByExample.Forcing.sameStage_withSplitting {F : SplittingPoset M}
+    (hb : b ∈ M.carrier) {R : CSIterSpec M (aleph2In M.carrier)} (hB : IsBookkeeping M b)
+    {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) (h : ZFSet.pair β ∅ ∈ b) :
+    SameStage (F.withSplitting hb R) R β :=
+  sameStage_tasks hb hB hβ h
 
 /-- If splitting posets exist over models of GCH, then there is a model with an uncountable `Q`-set
 and a Souslin tree in which `𝔰 = 𝔟 = cov(ℳ) = ℵ₁` and `𝔡 = non(ℳ) = 𝔠 = 2^ℵ₁ = ℵ₂`. -/
@@ -125,41 +141,17 @@ theorem exists_ctm_splitting_noSouslin
   obtain ⟨F⟩ := hF M hGCH
   obtain ⟨b, hb, hbf, hbs⟩ := PartitionForcing.exists_book hGCH
   obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
-  have hf := isFunction_of_isFunc hbf
   have hT := isPartner_trees F hb hk
   obtain ⟨G, hG, -⟩ := exists_generic M
     (csIterPoset M (F.withSplitting hb (withTrees hb hk (millerIterSpec M)))
       (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
   have hAll := hT.allPic hb
   refine ⟨M.extend _ hG, not_existsBinarySouslinTreeIn_of_trees hb hk hkf hAll hCH
-    (hT.small_conditions hb hCH) (fun β hβ c hc h0 K hK ↦ ?_) hbf hbs hG,
+    (hT.small_conditions hb hCH) (usesTrees_mix hb hk (isFunction_of_isFunc hbf)) hbf hbs hG,
     hAll.not_dominating hCH hG fun α hα ↦ ?_, hT.last_model hb hGCH hbf hbs hG⟩
-  · have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hc).mp h).2 h0
-    have ht : β ∈ tagged M b := (mem_tagged hf hβ hc).mpr h0
-    refine (treeData M hk).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-    · exact (csIterStageQ_QP _ hβ).trans (by
-        simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_left ht]
-        rfl)
-    · exact (csIterStageQ_Qle _ hβ).trans (by
-        simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_left ht]
-        rfl)
-    · exact (csIterStageQ_Qone _ hβ).trans (by
-        simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_left ht]
-        rfl)
-  · obtain ⟨β, hβ, hαβ, hβb⟩ := hbs ∅ small_empty α hα
-    refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
-    have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hβb).mp h).1 rfl
-    have ht : β ∉ tagged M b := fun h ↦ ZFSet.notMem_empty _ ((mem_tagged hf hβ hβb).mp h)
-    refine supplies_miller_addsUnbounded β hβ _ rfl _ ?_ ?_ ?_ K hK
-    · exact (csIterStageQ_QP _ hβ).trans (by
-        simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_right ht]
-        rfl)
-    · exact (csIterStageQ_Qle _ hβ).trans (by
-        simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_right ht]
-        rfl)
-    · exact (csIterStageQ_Qone _ hβ).trans (by
-        simp only [SplittingPoset.withSplitting, withTrees, mix, ite_eq_right hs, ite_eq_right ht]
-        rfl)
+  obtain ⟨β, hβ, hαβ, hβb⟩ := hbs ∅ small_empty α hα
+  exact ⟨β, hβ, hαβ, fun hβ K hK ↦ ((sameStage_withSplitting hb ⟨hbf, hbs⟩ hβ hβb).trans
+    (sameStage_withTrees hb hk ⟨hbf, hbs⟩ hβ hβb)).stage supplies_miller_addsUnbounded hβ hK⟩
 
 end CreatureModel
 

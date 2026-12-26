@@ -37,29 +37,26 @@ namespace PartitionPromise
 
 variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {E : ZFSet.{u}}
 
-/-- An iteration which agrees with that of the forcing with promises at cofinally many stages, the
-set of which belongs to the ground model. -/
-theorem PromiseStages.of_eq (hE : E ∈ M.carrier)
+/-- An iteration which agrees at cofinally many stages, the set of which belongs to the ground
+model, with one whose iterands are the forcing with promises. -/
+theorem PromiseStages.of_eq {A : CSIterSpec M (aleph2In M.carrier)}
+    (hA : Supplies A fun N Q ↦ Q = promisePoset N.carrier) (hE : E ∈ M.carrier)
     (hc : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In M.carrier, β ∈ E ∧ α ⊆ β)
-    (hκ : aleph2In M.carrier ∈ M.carrier) (ho : ZFSet.IsOrdinal (aleph2In M.carrier))
-    (h : ∀ β ∈ E, S.stageB β = (promiseSpec M hκ ho).stageB β ∧
-      S.stageQP β = (promiseSpec M hκ ho).stageQP β ∧
-      S.stageQle β = (promiseSpec M hκ ho).stageQle β ∧
-      S.stageQone β = (promiseSpec M hκ ho).stageQone β) : PromiseStages S E where
+    (h : ∀ β ∈ E, S.stageQP β = A.stageQP β ∧ S.stageQle β = A.stageQle β ∧
+      S.stageQone β = A.stageQone β) : PromiseStages S E where
   mem := hE
   cofinal := hc
-  pool := fun β hβ P le ↦ congrFun (congrFun (h β hβ).1 P) le
-  eval := fun β hβE hβ K hK ↦ supplies_promise M hκ ho β hβ _ rfl _
-    ((csIterStageQ_QP _ hβ).trans (congrFun (congrFun (h β hβE).2.1 _) _))
-    ((csIterStageQ_Qle _ hβ).trans (congrFun (congrFun (h β hβE).2.2.1 _) _))
-    ((csIterStageQ_Qone _ hβ).trans (congrFun (congrFun (h β hβE).2.2.2 _) _)) K hK
+  eval := fun β hβE hβ K hK ↦ hA β hβ _ rfl _
+    ((csIterStageQ_QP _ hβ).trans (congrFun (congrFun (h β hβE).1 _) _))
+    ((csIterStageQ_Qle _ hβ).trans (congrFun (congrFun (h β hβE).2.1 _) _))
+    ((csIterStageQ_Qone _ hβ).trans (congrFun (congrFun (h β hβE).2.2 _) _)) K hK
 
 /-- When the forcing with promises alternates with another iterand, it is used at the even
 stages. -/
 theorem promiseStages_alternate (hκ : aleph2In M.carrier ∈ M.carrier)
     (ho : ZFSet.IsOrdinal (aleph2In M.carrier)) (B : CSIterSpec M (aleph2In M.carrier)) :
     PromiseStages (alternate (promiseSpec M hκ ho) B) (evens (aleph2In M.carrier)) := by
-  refine .of_eq (evens_mem hκ) (fun α hα ↦ ?_) hκ ho fun β hβ ↦ ?_
+  refine .of_eq (supplies_promise M hκ ho) (evens_mem hκ) (fun α hα ↦ ?_) fun β hβ ↦ ?_
   · obtain ⟨β, hβ, hαβ, he⟩ := (exists_even_odd hα).1
     exact ⟨β, hβ, he, hαβ⟩
   · simp only [alternate, mix, ite_eq_left hβ, and_self]

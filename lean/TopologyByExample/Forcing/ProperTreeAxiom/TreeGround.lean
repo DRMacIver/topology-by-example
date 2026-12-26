@@ -68,10 +68,10 @@ structure NodeRel (V : Set ZFSet.{u}) [TransitiveModel V] (I R k z W : ZFSet.{u}
   /-- The relation is definable. -/
   definable : Definable3 V Φ
   /-- The relation passes to stronger conditions. -/
-  left : ∀ q ∈ conds V I R k z, ∀ q' ∈ conds V I R k z, ClLe V R k q' q →
+  left : ∀ q ∈ closers V I R k z, ∀ q' ∈ closers V I R k z, CloserLe V R k q' q →
     ∀ y ∈ I, ∀ t ∈ W, Φ q y t → Φ q' y t
   /-- The relation passes to longer nodes. -/
-  right : ∀ q ∈ conds V I R k z, ∀ y ∈ I, ∀ s ∈ W, ∀ t ∈ W, s ⊆ t → Φ q y s → Φ q y t
+  right : ∀ q ∈ closers V I R k z, ∀ y ∈ I, ∀ s ∈ W, ∀ t ∈ W, s ⊆ t → Φ q y s → Φ q y t
 
 namespace TreeGround
 
@@ -79,18 +79,18 @@ variable (S : TreeGround V I R k z W)
 
 include S
 
-theorem conds_in : conds V I R k z ∈ V := S.fam.conds_mem S.mem
+theorem conds_in : closers V I R k z ∈ V := S.fam.closers_mem S.mem
 
-theorem sub (hc : c ∈ conds V I R k z) : c ⊆ I := ((mem_conds S.fam.idx_mem).mp hc).2.1
+theorem sub (hc : c ∈ closers V I R k z) : c ⊆ I := ((mem_closers S.fam.idx_mem).mp hc).2.1
 
-theorem adh (hc : c ∈ conds V I R k z) : Adh V R k c (· ∈ z) :=
-  ((mem_conds S.fam.idx_mem).mp hc).2.2.2
+theorem adh (hc : c ∈ closers V I R k z) : Adh V R k c (· ∈ z) :=
+  ((mem_closers S.fam.idx_mem).mp hc).2.2.2
 
-theorem le_trans (hc : c ∈ conds V I R k z) (h : ClLe V R k d c) (h' : ClLe V R k c b) :
-    ClLe V R k d b := S.fam.condLe_trans (S.sub hc) h h'
+theorem le_trans (hc : c ∈ closers V I R k z) (h : CloserLe V R k d c) (h' : CloserLe V R k c b) :
+    CloserLe V R k d b := S.fam.condLe_trans (S.sub hc) h h'
 
 /-- The conditions form a countably closed order. -/
-theorem closedOrder : ClosedOrder V (conds V I R k z) (ClLe V R k) where
+theorem closedOrder : ClosedOrder V (closers V I R k z) (CloserLe V R k) where
   mem := S.conds_in
   definable := S.fam.definable_condLe
   refl := fun _ hx ↦ S.fam.condLe_refl (S.sub hx)
@@ -100,7 +100,7 @@ theorem closedOrder : ClosedOrder V (conds V I R k z) (ClLe V R k) where
     obtain ⟨d, hd', hdz, hdT, -⟩ := S.fam.exists_lower S.noFree S.mem S.ultra hδ h0 hf
       ⟨fun x hx ↦ by
         obtain ⟨n, hn, c, hc, rfl⟩ := ZFSet.mem_prod.mp (hff.1 hx)
-        have hc : c ∈ conds V I R k z := hc
+        have hc : c ∈ closers V I R k z := hc
         exact ZFSet.pair_mem_prod.mpr ⟨hn, ZFSet.sep_subset hc⟩, hff.2⟩ hd
       (fun v hv ↦ S.adh (hm hv)) (empty_mem V) (ZFSet.empty_subset _) isCountableIn_empty
       fun W hW ↦ (ZFSet.notMem_empty _ hW).elim
@@ -108,7 +108,7 @@ theorem closedOrder : ClosedOrder V (conds V I R k z) (ClLe V R k) where
 
 /-- A set of points with `z` in its closure has a countable subset with `z` in its closure. -/
 theorem exists_subset (hD : D ∈ V) (hDs : D ⊆ I) (hDz : Adh V R k D (· ∈ z)) :
-    ∃ c ∈ conds V I R k z, c ⊆ D := by
+    ∃ c ∈ closers V I R k z, c ⊆ D := by
   have hI := S.fam.idx_mem
   have hcD := ctbl_mem hD
   let E := ZFSet.sep (fun ξ ↦ ∃ c ∈ ctbl V D, Adh V R k c (In k ξ)) I
@@ -143,15 +143,15 @@ theorem exists_subset (hD : D ∈ V) (hDs : D ⊆ I) (hDz : Adh V R k D (· ∈ 
           S.fam.adh_self (hDs hη) (ZFSet.mem_singleton.mpr rfl)⟩)
   obtain ⟨c', hc', h'⟩ := key hc hcE hcc
   have h := (mem_ctbl hD).mp hc'
-  exact ⟨c', (mem_conds hI).mpr ⟨h.1, fun _ hx ↦ hDs (h.2.1 hx), h.2.2,
+  exact ⟨c', (mem_closers hI).mpr ⟨h.1, fun _ hx ↦ hDs (h.2.1 hx), h.2.2,
     S.fam.adh_trans (fun _ h ↦ ZFSet.sep_subset (hcE h)) h' hcz⟩, h.2.1⟩
 
 /-- **A condition and a countable set at one node.** -/
-theorem exists_path (N : NodeRel V I R k z W Φ) (hC : C ∈ V) (hCs : C ⊆ conds V I R k z)
-    (hCc : IsCountableIn V C) (hD : D ∈ V) (hDs : D ⊆ conds V I R k z) (hq₁ : q₁ ∈ C) (hb : b ∈ D)
-    (ht : t ∈ W) (h : ∀ q ∈ C, ∀ b ∈ D, ∃ c ∈ D, ClLe V R k c b ∧
-      ∀ y ∈ c, ∃ q' ∈ C, ClLe V R k q' q ∧ Φ q' y t) :
-    ∃ q ∈ conds V I R k z, ClLe V R k q q₁ ∧ ∃ c ∈ conds V I R k z, ClLe V R k c b ∧
+theorem exists_path (N : NodeRel V I R k z W Φ) (hC : C ∈ V) (hCs : C ⊆ closers V I R k z)
+    (hCc : IsCountableIn V C) (hD : D ∈ V) (hDs : D ⊆ closers V I R k z) (hq₁ : q₁ ∈ C) (hb : b ∈ D)
+    (ht : t ∈ W) (h : ∀ q ∈ C, ∀ b ∈ D, ∃ c ∈ D, CloserLe V R k c b ∧
+      ∀ y ∈ c, ∃ q' ∈ C, CloserLe V R k q' q ∧ Φ q' y t) :
+    ∃ q ∈ closers V I R k z, CloserLe V R k q q₁ ∧ ∃ c ∈ closers V I R k z, CloserLe V R k c b ∧
       ∀ y ∈ c, Φ q y t := by
   have hω := omega_mem (M := V)
   have hI := S.fam.idx_mem
@@ -167,16 +167,16 @@ theorem exists_path (N : NodeRel V I R k z W Φ) (hC : C ∈ V) (hCs : C ⊆ con
     ⟨j, hj, apply_eq_of_mem (isFunction_of_isFunc hνf) h⟩
   -- the decreasing sequence of countable sets
   obtain ⟨a, ha, haf, ha0, has⟩ := exists_sequence_of_definable hD hb
-    (R := fun n x y ↦ ClLe V R k y x ∧
-      ∀ s ∈ y, ∃ q' ∈ C, ClLe V R k q' (apply ν n) ∧ Φ q' s t)
+    (R := fun n x y ↦ CloserLe V R k y x ∧
+      ∀ s ∈ y, ∃ q' ∈ C, CloserLe V R k q' (apply ν n) ∧ Φ q' s t)
     (.and (hL.app (.var 2) (.var 1)) (.ball' (.var 2) (.bex' (.const hC)
       (.and (hL.app (.var 0) (defTerm_apply hν (.var 2)))
         (N.definable.app (.var 0) (.var 1) (.const htV))))))
     fun n hn x hx ↦ h _ (apply_mem_codomain hνf hn) x hx
-  have ham (n : ℕ) : apply a (zfNat n) ∈ conds V I R k z :=
+  have ham (n : ℕ) : apply a (zfNat n) ∈ closers V I R k z :=
     hDs (apply_mem_codomain haf (zfNat_mem_omega n))
   have hale {m n : ℕ} (hmn : m ≤ n) :
-      ClLe V R k (apply a (zfNat n)) (apply a (zfNat m)) := by
+      CloserLe V R k (apply a (zfNat n)) (apply a (zfNat m)) := by
     induction n, hmn using Nat.le_induction with
     | base => exact S.fam.condLe_refl (S.sub (ham m))
     | succ n _ ih => exact S.le_trans (ham n) (has _ (zfNat_mem_omega n)).1 ih
@@ -219,7 +219,7 @@ theorem exists_path (N : NodeRel V I R k z W Φ) (hC : C ∈ V) (hCs : C ⊆ con
   obtain ⟨i₀, hi₀, -⟩ := hOs hO₀ 0
   obtain ⟨p, hp, hpf, hp0, hps⟩ := exists_sequence_of_definable (prod_mem hC hI)
     (ZFSet.pair_mem_prod.mpr ⟨hq₁, S.sub (ham 0) hi₀⟩)
-    (R := fun m x y ↦ ClLe V R k (fst y) (fst x) ∧ ZFSet.pair (snd y) (apply o m) ∈ k ∧
+    (R := fun m x y ↦ CloserLe V R k (fst y) (fst x) ∧ ZFSet.pair (snd y) (apply o m) ∈ k ∧
       Φ (fst y) (snd y) t ∧ ∃ j ∈ ZFSet.omega, m ∈ insert j j ∧ snd y ∈ apply a (insert j j))
     (.and (hL.app (defTerm_fst (.var 2)) (defTerm_fst (.var 1))) (.and
       (.mem' (.pair (defTerm_snd (.var 2)) (defTerm_apply ho (.var 0))) (.const hk)) (.and
@@ -237,12 +237,12 @@ theorem exists_path (N : NodeRel V I R k z W Φ) (hC : C ∈ V) (hCs : C ⊆ con
       exact ⟨hjq ▸ hqq, hsO, hΦ, _, zfNat_mem_omega j,
         (zfNat_mem_iff (n := j + 1)).mpr (by lia), hs⟩
   have hpm {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) :
-      fst (apply p n) ∈ conds V I R k z ∧ snd (apply p n) ∈ I := by
+      fst (apply p n) ∈ closers V I R k z ∧ snd (apply p n) ∈ I := by
     obtain ⟨q, hq, y, hy, he⟩ := ZFSet.mem_prod.mp (apply_mem_codomain hpf hn)
     rw [he, fst_pair, snd_pair]
     exact ⟨hCs hq, hy⟩
   have hple {m n : ℕ} (hmn : m ≤ n) :
-      ClLe V R k (fst (apply p (zfNat n))) (fst (apply p (zfNat m))) := by
+      CloserLe V R k (fst (apply p (zfNat n))) (fst (apply p (zfNat m))) := by
     induction n, hmn using Nat.le_induction with
     | base => exact S.fam.condLe_refl (S.sub (hpm (zfNat_mem_omega m)).1)
     | succ n _ ih => exact S.le_trans (hpm (zfNat_mem_omega n)).1 (hps _ (zfNat_mem_omega n)).1 ih
@@ -252,7 +252,7 @@ theorem exists_path (N : NodeRel V I R k z W Φ) (hC : C ∈ V) (hCs : C ⊆ con
   obtain ⟨q, hq, hqg⟩ := S.closedOrder.lower_omega hg hgf fun m n hmn ↦ by
     rw [hgs _ (zfNat_mem_omega m), hgs _ (zfNat_mem_omega n)]
     exact hple hmn
-  replace hqg (n : ℕ) : ClLe V R k q (fst (apply p (zfNat n))) :=
+  replace hqg (n : ℕ) : CloserLe V R k q (fst (apply p (zfNat n))) :=
     hgs _ (zfNat_mem_omega n) ▸ hqg n
   let F (m : ZFSet.{u}) := snd (apply p (insert m m))
   have hFd : Definable2 V fun y x ↦ y = F x :=
@@ -271,7 +271,7 @@ theorem exists_path (N : NodeRel V I R k z W Φ) (hC : C ∈ V) (hCs : C ⊆ con
     obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
     have := (zfNat_mem_iff (n := i + 1)).mp hmi
     exact hale (show j ≤ i + 1 by lia) _ hs
-  refine ⟨q, hq, ?_, c, (mem_conds hI).mpr ⟨hcV, ZFSet.sep_subset, hcc,
+  refine ⟨q, hq, ?_, c, (mem_closers hI).mpr ⟨hcV, ZFSet.sep_subset, hcc,
     fun A hA hAc K hK hKz hfar ↦ ?_⟩, fun y hy ↦ ?_, fun y hy ↦ ?_⟩
   · have := hqg 0
     rwa [show zfNat.{u} 0 = ∅ from rfl, hp0, fst_pair] at this

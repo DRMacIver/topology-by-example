@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FarRelationRows.FreeStage
+public import TopologyByExample.Forcing.ProperIteration.SameStage
 public import TopologyByExample.Forcing.SequentialModels.FarReflect
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -18,17 +19,24 @@ import TopologyByExample.Forcing.Unpredictable.Twin
 /-!
 # Free sequences together with another iterand
 
-Let `A` be a definable iterand of a countable support iteration of length `ω₂` which satisfies the
-isomorphism condition. The iteration `withFree B A` uses copies of the infinite sets modulo finite
-sets at limit stages, the iterand which adds free sequences at the stages after limit stages, and
-small copies of `A` at the other stages. Over a model of GCH with the diamond principle for
-stationary systems, every splitting relation of being far has a free sequence of length `ω₁` in the
-last model.
+Let `A` be a countable support iteration of length `ω₂` whose iterands satisfy the isomorphism
+condition. The iteration `guessStages B A` uses the infinite sets modulo finite sets at limit
+stages, the iterand which adds free sequences for guessed relations at the stages after limit
+stages, and the iterands of `A` at the other stages. The iteration `withFree B A` uses small copies
+of the iterands of `A`. Over a model of GCH with the diamond principle for stationary systems, every
+splitting relation of being far has a free sequence of length `ω₁` in the last model.
+
+The iterands at the other stages are arbitrary, provided that the isomorphism condition holds and
+that the conditions of the iteration are small. The infinite sets modulo finite sets need not be
+used at all limit stages either. Suppose that the guessing sequence has the value `∅` outside a set
+`U` of stages. Then a relation which is guessed as a splitting relation is guessed at a stage in
+`U`, so the limit stages outside `U` are free for other iterands.
 
 * `AllPic.stage_facts`: cardinal arithmetic at the stages.
-* `withFree_rest`: the iterand at the other stages is a copy of `A`.
-* `withFree_free`: the new iterands are totally proper.
-* `splittingFarHasFreeSequenceIn_withFree`: the result on free sequences.
+* `UsesFree.splittingFarHasFreeSequenceIn`: the general result on free sequences.
+* `withFree_rest`: the iterand of `withFree B A` at the other stages is a copy of `A`.
+* `withFree_totallyProper`: the new iterands are totally proper.
+* `splittingFarHasFreeSequenceIn_withFree`: the free sequences for `withFree B A`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -106,101 +114,111 @@ theorem exists_rest {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) :
 
 /-! ### The iteration -/
 
+/-- Properties of both iterands are properties of the mixed iterand. -/
+theorem supplies_mix {κ S : ZFSet.{u}} {A B : CSIterSpec M κ} (hS : S ∈ M.carrier)
+    {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (hA : Supplies A Φ) (hB : Supplies B Φ) :
+    Supplies (mix A B hS) Φ := by
+  intro β hβ P ho Q h₁ h₂ h₃ K hK
+  by_cases hs : β ∈ S
+  · simp only [mix, ite_eq_left hs] at h₁ h₂ h₃
+    exact hA β hβ P ho Q h₁ h₂ h₃ K hK
+  · simp only [mix, ite_eq_right hs] at h₁ h₂ h₃
+    exact hB β hβ P ho Q h₁ h₂ h₃ K hK
+
+/-- At a stage at which the names are those of a family of named orders, the iterand is the named
+order. -/
+theorem eval_eq_of_sameStage {X : ZFSet.{u}} (E : Orders M X)
+    {S : CSIterSpec M (aleph2In M.carrier)} {β : ZFSet.{u}} (h : SameStage S E.spec β)
+    (hβ : β ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
+    (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)) K) :
+    (csIterStageQ M S hβ).eval hK = E.stagePoset _ rfl hK (trans aleph2In_mem hβ) :=
+  E.eval_eq (trans aleph2In_mem hβ) _ rfl _ ((csIterStageQ_QP _ hβ).trans (congrFun₂ h.qp _ _))
+    ((csIterStageQ_Qle _ hβ).trans (congrFun₂ h.qle _ _))
+    ((csIterStageQ_Qone _ hβ).trans (congrFun₂ h.qone _ _)) hK
+
 variable (B : Book M) (A : CSIterSpec M (aleph2In M.carrier))
 
-/-- **The iteration.** -/
-def withFree : CSIterSpec M (aleph2In M.carrier) :=
-  mix (infChoice M).orders.spec
-    (mix (freeChoice B).orders.spec (copyChoice A).orders.spec nexts_mem) limits_mem
+/-- The iteration with free sequences which uses the iterands of `A` at the other stages. -/
+def guessStages : CSIterSpec M (aleph2In M.carrier) :=
+  mix (infChoice M).orders.spec (mix (freeChoice B).orders.spec A nexts_mem) limits_mem
 
-section Eval
+/-- **The iteration** with free sequences which uses small copies of the iterands of `A` at the
+other stages. -/
+def withFree : CSIterSpec M (aleph2In M.carrier) := guessStages B (copyChoice A).orders.spec
 
-variable {B A} {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
-  (hK : IsGeneric (csIterPoset M (withFree B A) (ZFSet.mem_insert_of_mem _ hβ)) K)
+variable {A} {β : ZFSet.{u}}
 
-theorem eval_limit (h : β ∈ limits M) : (csIterStageQ M (withFree B A) hβ).eval hK =
-    (infChoice M).orders.stagePoset _ rfl hK (trans aleph2In_mem hβ) := by
-  refine (infChoice M).orders.eval_eq (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by simp only [withFree, mix, ite_eq_left h]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by simp only [withFree, mix, ite_eq_left h]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by simp only [withFree, mix, ite_eq_left h]; rfl)
+/-- The iterand at limit stages. -/
+theorem sameStage_limit (h : β ∈ limits M) :
+    SameStage (guessStages B A) (infChoice M).orders.spec β := .mix_left _ h
 
-theorem eval_next (h : β ∉ limits M) (h' : β ∈ nexts M) :
-    (csIterStageQ M (withFree B A) hβ).eval hK =
-      (freeChoice B).orders.stagePoset _ rfl hK (trans aleph2In_mem hβ) := by
-  refine (freeChoice B).orders.eval_eq (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hβ).trans
-      (by simp only [withFree, mix, ite_eq_right h, ite_eq_left h']; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans
-      (by simp only [withFree, mix, ite_eq_right h, ite_eq_left h']; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans
-      (by simp only [withFree, mix, ite_eq_right h, ite_eq_left h']; rfl)
+/-- The iterand after limit stages. -/
+theorem sameStage_next (h : β ∉ limits M) (h' : β ∈ nexts M) :
+    SameStage (guessStages B A) (freeChoice B).orders.spec β :=
+  (SameStage.mix_right _ h).trans (.mix_left _ h')
 
-theorem eval_rest (h : β ∉ limits M) (h' : β ∉ nexts M) :
-    (csIterStageQ M (withFree B A) hβ).eval hK =
-      (copyChoice A).orders.stagePoset _ rfl hK (trans aleph2In_mem hβ) := by
-  refine (copyChoice A).orders.eval_eq (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hβ).trans
-      (by simp only [withFree, mix, ite_eq_right h, ite_eq_right h']; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans
-      (by simp only [withFree, mix, ite_eq_right h, ite_eq_right h']; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans
-      (by simp only [withFree, mix, ite_eq_right h, ite_eq_right h']; rfl)
+/-- The iterands at the other stages. -/
+theorem sameStage_rest (h : β ∉ limits M) (h' : β ∉ nexts M) : SameStage (guessStages B A) A β :=
+  (SameStage.mix_right _ h).trans (.mix_right _ h')
 
-end Eval
+/-- The iterands have each property which holds for the iterands of `A` and for the two others. -/
+theorem supplies_guessStages {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
+    (h : ∀ N Q, IsPicIn N.carrier Q → TotallyProper N.carrier Q → Φ N Q) (hA : Supplies A Φ) :
+    Supplies (guessStages B A) Φ :=
+  supplies_mix limits_mem
+    ((supplies_inf_isPicIn.and supplies_inf_totallyProper).mono fun N Q hQ ↦ h N Q hQ.1 hQ.2)
+    (supplies_mix nexts_mem ((supplies_free_isPicIn B).mono fun N Q hQ ↦ h N Q hQ.1 hQ.2) hA)
+
+/-- The names for the conditions are small. -/
+theorem guessStages_small
+    (hA : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
+      P.P ⊆ PartitionForcing.Small M.carrier →
+        A.stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier)
+    (γ : ZFSet.{u}) (P : ForcingPoset M.carrier) (hcc : HasAleph2CC M.carrier P)
+    (hs : P.P ⊆ PartitionForcing.Small M.carrier) :
+    (guessStages B A).stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier := by
+  by_cases h : γ ∈ limits M
+  · simp only [guessStages, mix, ite_eq_left h]
+    exact (infChoice M).orders.names_small P
+  by_cases h' : γ ∈ nexts M
+  · simp only [guessStages, mix, ite_eq_right h, ite_eq_left h']
+    exact (freeChoice B).orders.names_small P
+  · simp only [guessStages, mix, ite_eq_right h, ite_eq_right h']
+    exact hA γ P hcc hs
 
 section Properties
 
-variable {B A} {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} {β : ZFSet.{u}}
+variable {B} {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
   (hβ : β ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
   (hK : IsGeneric (csIterPoset M (withFree B A) (ZFSet.mem_insert_of_mem _ hβ)) K)
+
+theorem eval_rest (h : β ∉ limits M) (h' : β ∉ nexts M) :
+    (csIterStageQ M (withFree B A) hβ).eval hK =
+      (copyChoice A).orders.stagePoset _ rfl hK (trans aleph2In_mem hβ) :=
+  eval_eq_of_sameStage _ (sameStage_rest B h h') hβ hK
 
 /-- A property of the infinite sets modulo finite sets at the stages without largest element. -/
 theorem stage_limit (hI : Supplies (infChoice M).orders.spec Φ) (h : β ∈ limits M) :
     Φ (M.extend _ hK) ((csIterStageQ M (withFree B A) hβ).eval hK) :=
-  mix_of_mem limits_mem hI hβ h hK
-
-/-- A property of the new iterand at the stages after stages without largest element. -/
-theorem stage_next (hF : Supplies (freeChoice B).orders.spec Φ) (h : β ∉ limits M)
-    (h' : β ∈ nexts M) : Φ (M.extend _ hK) ((csIterStageQ M (withFree B A) hβ).eval hK) := by
-  refine hF β hβ _ rfl _ ?_ ?_ ?_ K hK
-  · exact (csIterStageQ_QP _ hβ).trans
-      (by simp only [withFree, mix, ite_eq_right h, ite_eq_left h']; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans
-      (by simp only [withFree, mix, ite_eq_right h, ite_eq_left h']; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans
-      (by simp only [withFree, mix, ite_eq_right h, ite_eq_left h']; rfl)
+  (sameStage_limit B h).stage hI hβ hK
 
 /-- A property of the copy of `A` at the other stages. -/
 theorem stage_rest (hC : Supplies (copyChoice A).orders.spec Φ) (h : β ∉ limits M)
-    (h' : β ∉ nexts M) : Φ (M.extend _ hK) ((csIterStageQ M (withFree B A) hβ).eval hK) := by
-  refine hC β hβ _ rfl _ ?_ ?_ ?_ K hK
-  · exact (csIterStageQ_QP _ hβ).trans
-      (by simp only [withFree, mix, ite_eq_right h, ite_eq_right h']; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans
-      (by simp only [withFree, mix, ite_eq_right h, ite_eq_right h']; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans
-      (by simp only [withFree, mix, ite_eq_right h, ite_eq_right h']; rfl)
+    (h' : β ∉ nexts M) : Φ (M.extend _ hK) ((csIterStageQ M (withFree B A) hβ).eval hK) :=
+  (sameStage_rest B h h').stage hC hβ hK
 
 /-- **The new iterands after the infinite sets are totally proper.** -/
 theorem withFree_totallyProper (h : β ∉ limits M) (h' : β ∈ nexts M) :
     TotallyProper (M.extend _ hK).carrier ((csIterStageQ M (withFree B A) hβ).eval hK) :=
-  stage_next hβ hK ((supplies_free_isPicIn B).mono fun _ _ h ↦ h.2) h h'
+  (sameStage_next B h h').stage ((supplies_free_isPicIn B).mono fun _ _ h ↦ h.2) hβ hK
 
 end Properties
 
-variable {A}
-
 /-- All iterands satisfy the isomorphism condition. -/
 theorem allPic_withFree (hA : Supplies A fun N Q ↦ IsPicIn N.carrier Q) :
-    AllPic (withFree B A) := by
-  intro γ hγ G hG
-  by_cases hs : γ ∈ limits M
-  · exact stage_limit (Φ := fun N Q ↦ IsPicIn N.carrier Q) hγ hG supplies_inf_isPicIn hs
-  by_cases hs' : γ ∈ nexts M
-  · exact stage_next (Φ := fun N Q ↦ IsPicIn N.carrier Q) hγ hG
-      ((supplies_free_isPicIn B).mono fun _ _ h ↦ h.1) hs hs'
-  · exact stage_rest (Φ := fun N Q ↦ IsPicIn N.carrier Q) hγ hG (supplies_copy_isPicIn hA) hs hs'
+    AllPic (withFree B A) := fun β hβ _ hG ↦
+  (SameStage.refl _ β).stage (supplies_guessStages B (fun _ _ h _ ↦ h) (supplies_copy_isPicIn hA))
+    hβ hG
 
 /-! ### Cardinal arithmetic at the stages -/
 
@@ -259,6 +277,128 @@ end Split
 
 /-! ### Free sequences in the last model -/
 
+/-- The iteration uses the infinite sets modulo finite sets at the limit stages in `U`, and the
+iterand which adds free sequences at the stages after limit stages. The guessing sequence has the
+value `∅` outside `U`. -/
+structure UsesFree (B : Book M) (U : ZFSet.{u}) (S : CSIterSpec M (aleph2In M.carrier)) :
+    Prop where
+  /-- Outside `U` there are no guesses. -/
+  empty : ∀ α ∈ aleph2In M.carrier, α ∉ U → ZFSet.pair α ∅ ∈ B.g
+  /-- The iterand at limit stages in `U`. -/
+  limit : ∀ β ∈ limits M, β ∈ U → SameStage S (infChoice M).orders.spec β
+  /-- The iterand after limit stages. -/
+  next : ∀ β ∉ limits M, β ∈ nexts M → SameStage S (freeChoice B).orders.spec β
+
+theorem usesFree_guessStages : UsesFree B (aleph2In M.carrier) (guessStages B A) where
+  empty _ hα h := (h hα).elim
+  limit _ hβ _ := sameStage_limit B hβ
+  next _ hl hβ := sameStage_next B hl hβ
+
+section Mix
+
+variable {C : CSIterSpec M (aleph2In M.carrier)} {s : ZFSet.{u}} (hs : s ∈ M.carrier)
+
+/-- The iteration may use any iterands at a set of stages which are neither limit stages nor stages
+after limit stages. -/
+theorem usesFree_mix (h : ∀ β ∈ s, β ∉ limits M ∧ β ∉ nexts M) :
+    UsesFree B (aleph2In M.carrier) (mix C (guessStages B A) hs) where
+  empty _ hα h := (h hα).elim
+  limit β hβ _ := (SameStage.mix_right hs fun hs ↦ (h β hs).1 hβ).trans (sameStage_limit B hβ)
+  next β hl hβ := (SameStage.mix_right hs fun hs ↦ (h β hs).2 hβ).trans (sameStage_next B hl hβ)
+
+/-- At the remaining stages this iteration uses the iterands of `A`. -/
+theorem sameStage_mix (h : β ∉ s) (h' : β ∉ limits M) (h'' : β ∉ nexts M) :
+    SameStage (mix C (guessStages B A) hs) A β :=
+  (SameStage.mix_right hs h).trans (sameStage_rest B h' h'')
+
+end Mix
+
+/-- **Free sequences.** Suppose that the iteration uses the two iterands at the stages in `U` and
+after limit stages. Then every relation of being far which is splitting has a free sequence of
+length `ω₁` in the last model. -/
+theorem UsesFree.splittingFarHasFreeSequenceIn {B : Book M} {U : ZFSet.{u}}
+    {S : CSIterSpec M (aleph2In M.carrier)} (hU : UsesFree B U S) (hAll : AllPic S)
+    (hGCH : GCHIn M.carrier) (hS : (full S).P ⊆ PartitionForcing.Small M.carrier)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (full S) G) :
+    SplittingFarHasFreeSequenceIn (finalModel hG).carrier := by
+  have hCH := gchIn_implies_chIn hGCH
+  refine splittingFarHasFreeSequenceIn_of_subset fun R hR hRs hF hsp ↦ ?_
+  -- A stage at which the relation is guessed.
+  obtain ⟨c, hc, ⟨hcf, hcs⟩, hcl⟩ :=
+    exists_list_of_small hGCH B.W_mem B.listing B.e_mem B.pairing hS
+  obtain ⟨ν, -, -, hν, hνG⟩ := exists_guessing_relations hAll hCH B.g_mem B.guessing B.e_mem
+    B.pairing hc hcf hcs B.i_mem B.tripling
+  obtain ⟨α, hα, hb, hRR, hF', hsp'⟩ := exists_stage_far hG hAll hCH (hνG G hG) hR hRs hF hsp
+  -- Outside the set of the guesses the decoded relation is empty.
+  have hαU : α ∈ U := by
+    by_contra h
+    obtain ⟨A, -, A', -, hAA, -⟩ := hsp' ZFSet.omega ((mem_powersetIn omega_mem).mpr
+      ⟨omega_mem, fun _ h ↦ h⟩) fun k hk ↦ ⟨insert k k, ZFSet.omega_succ hk, ZFSet.mem_insert _ _⟩
+    obtain ⟨-, a, -, b, -, -, x, -, y, -, h1, -⟩ := ZFSet.mem_sep.mp hAA
+    obtain ⟨σ, p, hσ, -, -⟩ := mem_val.mp h1
+    obtain ⟨hσt, hp⟩ := ZFSet.pair_mem_prod.mp
+      (((mem_powersetIn (prod_mem (dom_mem (check_mem (trans (full S).P_mem (full S).one_mem_P)
+        triples_mem)) (poset hα).P_mem)).mp (hν α hα).1).2 hσ)
+    obtain ⟨-, z, -, -, ξ, -, -, w, -, -, n, -, -, f, -, hf, hf'⟩ := ((hν α hα).2 σ hσt p
+      ((poset_iff (S := S) hα).mp hp).1).mp hσ
+    obtain rfl := (isFunction_of_isFunc B.guessing.1).2 _ _ _ hf (hU.empty α hα h)
+    exact ZFSet.notMem_empty _ hf'
+  have hαo : ZFSet.IsOrdinal α := isOrdinal_aleph2In.mem hα
+  have hlast : NoLast α := fun y hy ↦ by
+    have hyN := trans (ground_subset hG (trans aleph2In_mem hα)) hy
+    obtain ⟨β, hβ, h⟩ := hb _ (singleton_mem hyN) (fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hy)
+      (isCountableIn_singleton hyN)
+    exact ⟨β, hβ, h (ZFSet.mem_singleton.mpr rfl)⟩
+  have hs := succ_mem hα
+  have hs' := succ_mem hs
+  have hl : α ∈ limits M := ZFSet.mem_sep.mpr ⟨hα, hlast⟩
+  have hn : insert α α ∈ nexts M := (succ_mem_nexts hs).mpr hlast
+  obtain ⟨hcc0, hs0, hpw0, hCH0, h10, h20⟩ := stage_facts hAll hGCH hS hα (generic_upTo hG hα)
+  obtain ⟨hcc1, hs1, hpw1, hCH1, h11, h21⟩ := stage_facts hAll hGCH hS hs (generic_upTo hG hs)
+  have hY : val (upTo (S := S) α G) (apply ν α) ∈ (stage hG hα).carrier :=
+    ⟨_, trans (codes_mem _ triples_mem) (hν α hα).1, code_name _ triples_mem (hν α hα).1, rfl⟩
+  have hαN : α ∈ (stage hG hα).carrier := ground_stage hG hα (trans aleph2In_mem hα)
+  have hRm := decodeRel_mem hαN hY
+  -- The infinite sets modulo finite sets.
+  obtain ⟨H, hH, he⟩ := exists_split_upTo hG hα hs
+  rw! (castMode := .all) [eval_eq_of_sameStage _ (hU.limit α hl hαU) hα (generic_upTo hG hα)]
+    at hH he
+  obtain ⟨π, C⟩ := exists_isCopy_inf (trans aleph2In_mem hα) (poset hα) rfl (generic_upTo hG hα)
+    hcc0 hs0 hpw0 h20
+  obtain ⟨U', hU', heU⟩ := C.exists_extend hH
+  obtain ⟨⟨hr, h1⟩, hQ⟩ := exists_poset hCH0 hCH1 hRm (fun z hz ↦ (ZFSet.mem_sep.mp hz).1) hF' hsp'
+    hU' (he.trans heU.symm)
+  have hf0 := stage_aleph1In_eq hG hAll hα
+  rcases hQ with hQ | ⟨Q, hQs, hQp, hQt, hQ⟩
+  · exact (hQ.lift (stage_subset hG hα) (he ▸ subset_genericExtension _ hH.one_mem)
+      (stage_subset hG hs) hf0 hRR)
+  -- The poset which adds a free sequence.
+  obtain ⟨H', hH', he'⟩ := exists_split_upTo hG hs hs'
+  rw! (castMode := .all) [eval_eq_of_sameStage _ (hU.next _ succ_notMem_limits hn) hs
+    (generic_upTo hG hs)] at hH' he'
+  have hun : ZFSet.sUnion (insert α α) = α := by
+    ext x
+    refine ZFSet.mem_sUnion.trans ⟨?_, fun h ↦ ⟨α, ZFSet.mem_insert _ _, h⟩⟩
+    rintro ⟨y, hy, hx⟩
+    rcases ZFSet.mem_insert_iff.mp hy with rfl | hy
+    exacts [hx, hαo.isTransitive.mem_trans hx hy]
+  have hdec : decodeRel (stage hG hs).carrier (ZFSet.sUnion (insert α α))
+      (val (upTo (S := S) (insert α α) G) (guessName B (ZFSet.sUnion (insert α α))
+        (poset (S := S) hs).P)) =
+      decodeRel (stage hG hα).carrier α (val (upTo (S := S) α G) (apply ν α)) := by
+    rw [hun, show guessName B α (poset (S := S) hs).P =
+      guessName B α (csIterP M S (insert α α)) from rfl,
+      val_guessName B hG hα hs hcl (hν α hα).1 (hν α hα).2]
+    unfold decodeRel
+    rw [show powersetIn (stage hG hs).carrier ZFSet.omega =
+      powersetIn (stage hG hα).carrier ZFSet.omega from hr]
+  have h := free_of_poset B (trans aleph2In_mem hs) _ rfl (generic_upTo hG hs) hcc1 hs1 hpw1 h11 h21
+    Q hQs hQp hQt (hdec ▸ hQ) hH'
+  rw [hdec] at h
+  exact h.lift (stage_subset hG hs) (subset_genericExtension _ hH'.one_mem)
+    (he' ▸ stage_subset hG hs') (stage_aleph1In_eq hG hAll hs)
+    hRR
+
 section Final
 
 variable (hA : Supplies A fun N Q ↦ IsPicIn N.carrier Q) (hGCH : GCHIn M.carrier)
@@ -266,17 +406,10 @@ variable (hA : Supplies A fun N Q ↦ IsPicIn N.carrier Q) (hGCH : GCHIn M.carri
 include hA hGCH
 
 /-- The conditions are small. -/
-theorem small_withFree : (full (withFree B A)).P ⊆ PartitionForcing.Small M.carrier := by
-  refine PartitionForcing.Different.small_conditions_of_stage _
-    ((allPic_withFree B hA).aleph2CC (gchIn_implies_chIn hGCH)) (fun γ P _ _ ↦ ?_) _ _
-  by_cases h : γ ∈ limits M
-  · simp only [withFree, mix, ite_eq_left h]
-    exact (infChoice M).orders.names_small P
-  by_cases h' : γ ∈ nexts M
-  · simp only [withFree, mix, ite_eq_right h, ite_eq_left h']
-    exact (freeChoice B).orders.names_small P
-  · simp only [withFree, mix, ite_eq_right h, ite_eq_right h']
-    exact (copyChoice A).orders.names_small P
+theorem small_withFree : (full (withFree B A)).P ⊆ PartitionForcing.Small M.carrier :=
+  PartitionForcing.Different.small_conditions_of_stage _
+    ((allPic_withFree B hA).aleph2CC (gchIn_implies_chIn hGCH))
+    (guessStages_small B fun _ P _ _ ↦ (copyChoice A).orders.names_small P) _ _
 
 /-- **The other stages.** If the conditions of `A` are small, then the iterand at each of the other
 stages is a copy of a poset with all the properties supplied by `A`. -/
@@ -297,91 +430,9 @@ theorem withFree_rest {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (h
 model.** -/
 theorem splittingFarHasFreeSequenceIn_withFree {G : Set ZFSet.{u}}
     (hG : IsGeneric (full (withFree B A)) G) :
-    SplittingFarHasFreeSequenceIn (finalModel hG).carrier := by
-  intro R₀ hR₀ hF₀ hsp₀
-  have hAll := allPic_withFree B hA
-  have hCH := gchIn_implies_chIn hGCH
-  have hS := small_withFree B hA hGCH
-  -- We may assume that the relation only contains pairs of sets of natural numbers.
-  let P := powersetIn (finalModel hG).carrier ZFSet.omega
-  have hP : P ∈ (finalModel hG).carrier := powersetIn_mem omega_mem
-  let R := R₀ ∩ ZFSet.prod P P
-  have hR : R ∈ (finalModel hG).carrier := inter_mem hR₀ (prod_mem hP hP)
-  have hRi {a b : ZFSet.{u}} (ha : a ∈ P) (hb : b ∈ P) :
-      ZFSet.pair a b ∈ R ↔ ZFSet.pair a b ∈ R₀ :=
-    ZFSet.mem_inter.trans (and_iff_left (ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩))
-  have hF : IsFarOn ZFSet.omega P R := by
-    obtain ⟨h1, h2, h3, h4, h5⟩ := hF₀
-    refine ⟨fun a ha b hb h ↦ (hRi hb ha).mpr (h1 a ha b hb ((hRi ha hb).mp h)),
-      fun a ha b hb h ↦ h2 a ha b hb ((hRi ha hb).mp h),
-      fun a ha a' ha' b hb hs h ↦ (hRi ha hb).mpr (h3 a ha a' ha' b hb hs ((hRi ha' hb).mp h)),
-      fun a ha a' ha' b hb c hc he h h' ↦ (hRi hc hb).mpr
-        (h4 a ha a' ha' b hb c hc he ((hRi ha hb).mp h) ((hRi ha' hb).mp h')), fun a ha b hb h ↦ ?_⟩
-    obtain ⟨c, hc, h, d, hd, hcd, h'⟩ := h5 a ha b hb ((hRi ha hb).mp h)
-    exact ⟨c, hc, (hRi ha hc).mpr h, d, hd, hcd, (hRi hd hb).mpr h'⟩
-  have hsp : IsSplittingFarOn ZFSet.omega P R := fun b hb hi ↦
-    let ⟨a, ha, a', ha', h, h'⟩ := hsp₀ b hb hi
-    ⟨a, ha, a', ha', (hRi ha ha').mpr h, h'⟩
-  -- A stage at which the relation is guessed.
-  obtain ⟨c, hc, ⟨hcf, hcs⟩, hcl⟩ :=
-    exists_list_of_small hGCH B.W_mem B.listing B.e_mem B.pairing hS
-  obtain ⟨ν, -, -, hν, hνG⟩ := exists_guessing_relations hAll hCH B.g_mem B.guessing B.e_mem
-    B.pairing hc hcf hcs B.i_mem B.tripling
-  obtain ⟨α, hα, hb, hRR, hF', hsp'⟩ := exists_stage_far hG hAll hCH (hνG G hG) hR
-    (fun z hz ↦ (ZFSet.mem_inter.mp hz).2) hF hsp
-  have hαo : ZFSet.IsOrdinal α := isOrdinal_aleph2In.mem hα
-  have hlast : NoLast α := fun y hy ↦ by
-    have hyN := trans (ground_subset hG (trans aleph2In_mem hα)) hy
-    obtain ⟨β, hβ, h⟩ := hb _ (singleton_mem hyN) (fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hy)
-      (isCountableIn_singleton hyN)
-    exact ⟨β, hβ, h (ZFSet.mem_singleton.mpr rfl)⟩
-  have hs := succ_mem hα
-  have hs' := succ_mem hs
-  have hl : α ∈ limits M := ZFSet.mem_sep.mpr ⟨hα, hlast⟩
-  have hn : insert α α ∈ nexts M := (succ_mem_nexts hs).mpr hlast
-  obtain ⟨hcc0, hs0, hpw0, hCH0, h10, h20⟩ := stage_facts hAll hGCH hS hα (generic_upTo hG hα)
-  obtain ⟨hcc1, hs1, hpw1, hCH1, h11, h21⟩ := stage_facts hAll hGCH hS hs (generic_upTo hG hs)
-  have hY : val (upTo (S := withFree B A) α G) (apply ν α) ∈ (stage hG hα).carrier :=
-    ⟨_, trans (codes_mem _ triples_mem) (hν α hα).1, code_name _ triples_mem (hν α hα).1, rfl⟩
-  have hαN : α ∈ (stage hG hα).carrier := ground_stage hG hα (trans aleph2In_mem hα)
-  have hRm := decodeRel_mem hαN hY
-  -- The infinite sets modulo finite sets.
-  obtain ⟨H, hH, he⟩ := exists_split_upTo hG hα hs
-  rw! (castMode := .all) [eval_limit hα (generic_upTo hG hα) hl] at hH he
-  obtain ⟨π, C⟩ := exists_isCopy_inf (trans aleph2In_mem hα) (poset hα) rfl (generic_upTo hG hα)
-    hcc0 hs0 hpw0 h20
-  obtain ⟨U, hU, heU⟩ := C.exists_extend hH
-  obtain ⟨⟨hr, h1⟩, hQ⟩ := exists_poset hCH0 hCH1 hRm (fun z hz ↦ (ZFSet.mem_sep.mp hz).1) hF' hsp'
-    hU (he.trans heU.symm)
-  have hf0 := stage_aleph1In_eq hG hAll hα
-  rcases hQ with hQ | ⟨Q, hQs, hQp, hQt, hQ⟩
-  · exact (hQ.lift (stage_subset hG hα) (he ▸ subset_genericExtension _ hH.one_mem)
-      (stage_subset hG hs) hf0 (hRR.trans fun z hz ↦ (ZFSet.mem_inter.mp hz).1))
-  -- The poset which adds a free sequence.
-  obtain ⟨H', hH', he'⟩ := exists_split_upTo hG hs hs'
-  rw! (castMode := .all) [eval_next hs (generic_upTo hG hs) succ_notMem_limits hn] at hH' he'
-  have hun : ZFSet.sUnion (insert α α) = α := by
-    ext x
-    refine ZFSet.mem_sUnion.trans ⟨?_, fun h ↦ ⟨α, ZFSet.mem_insert _ _, h⟩⟩
-    rintro ⟨y, hy, hx⟩
-    rcases ZFSet.mem_insert_iff.mp hy with rfl | hy
-    exacts [hx, hαo.isTransitive.mem_trans hx hy]
-  have hdec : decodeRel (stage hG hs).carrier (ZFSet.sUnion (insert α α))
-      (val (upTo (S := withFree B A) (insert α α) G) (guessName B (ZFSet.sUnion (insert α α))
-        (poset (S := withFree B A) hs).P)) =
-      decodeRel (stage hG hα).carrier α (val (upTo (S := withFree B A) α G) (apply ν α)) := by
-    rw [hun, show guessName B α (poset (S := withFree B A) hs).P =
-      guessName B α (csIterP M (withFree B A) (insert α α)) from rfl,
-      val_guessName B hG hα hs hcl (hν α hα).1 (hν α hα).2]
-    unfold decodeRel
-    rw [show powersetIn (stage hG hs).carrier ZFSet.omega =
-      powersetIn (stage hG hα).carrier ZFSet.omega from hr]
-  have h := free_of_poset B (trans aleph2In_mem hs) _ rfl (generic_upTo hG hs) hcc1 hs1 hpw1 h11 h21
-    Q hQs hQp hQt (hdec ▸ hQ) hH'
-  rw [hdec] at h
-  exact h.lift (stage_subset hG hs) (subset_genericExtension _ hH'.one_mem)
-    (he' ▸ stage_subset hG hs') (stage_aleph1In_eq hG hAll hs)
-    (hRR.trans fun z hz ↦ (ZFSet.mem_inter.mp hz).1)
+    SplittingFarHasFreeSequenceIn (finalModel hG).carrier :=
+  (usesFree_guessStages B).splittingFarHasFreeSequenceIn (allPic_withFree B hA) hGCH
+    (small_withFree B hA hGCH) hG
 
 end Final
 

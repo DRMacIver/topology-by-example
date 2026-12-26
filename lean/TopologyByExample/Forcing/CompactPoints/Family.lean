@@ -124,6 +124,7 @@ theorem Omits.exists_pointList (S : Omits V R F z) (hCH : CHIn V) :
   obtain ⟨A₀, hA₀, -, a₀, ha₀, -, h₀⟩ := hpt (omega_subset_aleph1In ZFSet.omega_zero)
   refine ⟨k, z ∩ reals V, { S.toFarRel with
     far_empty := far_empty_of_far S.toFarRel hA₀ ha₀ h₀
+    idx_mem := h1
     filt_mem := hk
     filt_sub := fun x hx ↦ by
       obtain ⟨ξ, hξ, W, hW, rfl, -⟩ := ZFSet.mem_pairSep.mp hx

@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FarRelationRows.Poset
+public import TopologyByExample.Forcing.FarRelationRows.Components
+public import TopologyByExample.Forcing.FarRelationRows.Promise
 
 /-!
 # Families of relations of being far
@@ -86,7 +87,7 @@ variable {α β γ ξ : ZFSet.{u}}
 theorem zero_mem_of_mem (hγ : γ ∈ aleph1In V) (hα : α ∈ γ) : ∅ ∈ γ := by
   have ho := isOrdinal_aleph1In.mem hγ
   rcases ZFSet.IsOrdinal.mem_trichotomous
-    ((isOrdinal_aleph1In (M := V)).mem Setting.zero_mem) ho with
+    ((isOrdinal_aleph1In (M := V)).mem (omega_subset_aleph1In ZFSet.omega_zero)) ho with
     h | rfl | h
   exacts [h, (ZFSet.notMem_empty _ hα).elim, (ZFSet.notMem_empty _ h).elim]
 

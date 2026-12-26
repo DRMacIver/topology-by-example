@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.ProperIteration.Alternate
 public import TopologyByExample.Forcing.Miller.Uniform
 public import TopologyByExample.Forcing.TreePoset.Stage
 import TopologyByExample.Forcing.Miller.Stage
+import TopologyByExample.Forcing.Boolean.Inclusion
 import all TopologyByExample.Forcing.QSetIteration.Bookkeeping
 import all TopologyByExample.Forcing.Examples.LaverModel
 
@@ -469,18 +470,11 @@ def spec {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ) : C
   stageQle_def := D.definable_stageQle.reindex (· + 1)
   stage_forced := fun _ _ P ho ↦ ⟨D.forced P ho, rfl, rfl, rfl, rfl⟩
 
-private theorem poset_ext {V : Set ZFSet.{u}} [TransitiveModel V] {Q Q' : ForcingPoset V}
-    (h₁ : Q.P = Q'.P) (h₂ : Q.le = Q'.le) (h₃ : Q.one = Q'.one) : Q = Q' := by
-  cases Q; cases Q'
-  simp only at h₁ h₂ h₃
-  subst h₁ h₂ h₃
-  rfl
-
 /-- The iterand is the poset defined by the formulas in the preceding extension. -/
 theorem supplies_spec {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ) :
     Supplies (D.spec hκ ho) fun N Q ↦ ∃ h : M.carrier ⊆ N.carrier, Q = D.poset h := by
   intro β _ P ho Q h₁ h₂ h₃ K hK
-  refine ⟨subset_genericExtension P hK.one_mem, poset_ext ?_ ?_ ?_⟩
+  refine ⟨subset_genericExtension P hK.one_mem, ForcingPoset.eq_of_data ?_ ?_ ?_⟩
   · exact (Q.eval_P hK).trans (h₁ ▸ D.val_stageQP P ho hK _)
   · exact (Q.eval_le hK).trans (h₂ ▸ D.val_stageQle P ho hK _)
   · exact (Q.eval_one hK).trans (h₃ ▸ val_empty K)

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperTreeAxiom.FarPoints
+public import TopologyByExample.Forcing.SymmetricSystems.Far
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.SouslinExtension.Basic
@@ -18,7 +18,7 @@ import TopologyByExample.Forcing.SequentialModels.DenseFamilies
 Let `U` be a generic filter for the poset of infinite sets of natural numbers modulo finite sets,
 and suppose that the extension has no free sequence for the splitting relation of being far.
 
-* `FarPoints.exists_settled`: for every set `Y` of points in the extension there is a member `b` of
+* `exists_settled`: for every set `Y` of points in the extension there is a member `b` of
   `U` such that either `b` belongs to no point of `Y`, or `b` is in the closure of a countable
   subset of `Y`. Otherwise a recursion of length `ω₁` gives a free sequence: its sets are members
   of `U`, and its points are members of `Y`.
@@ -203,15 +203,13 @@ theorem exists_lower_family (ht : ¬ TowerNumberEqAleph1In M.carrier) {I f : ZFS
 /-- The sets of natural numbers in the ground model. -/
 local notation "𝒫ω" => powersetIn (CTM.carrier M) ZFSet.omega
 
-namespace FarPoints
-
-variable (Q : FarPoints M.carrier) {Y : ZFSet.{u}}
+variable (Q : FarFamily M.carrier) {Y : ZFSet.{u}}
 
 /-- **The dichotomy.** Suppose that the extension has no free sequence. For each set `Y` of points
 in the extension some member `b` of the generic filter belongs to no point of `Y` or is in the
 closure of a countable subset of `Y`. -/
 theorem exists_settled (hno : ¬ HasFreeSequenceOver M.carrier (M.extend _ hU).carrier Q.R)
-    (hY : Y ∈ (M.extend _ hU).carrier) (hYs : Y ⊆ Q.Pt) : ∃ b ∈ U, (∀ y ∈ Y, b ∉ y) ∨
+    (hY : Y ∈ (M.extend _ hU).carrier) (hYs : Y ⊆ Q.Pt) : ∃ b ∈ U, (∀ y ∈ Y, b ∉ Q.val y) ∨
       ∃ c ∈ (M.extend _ hU).carrier, IsCountableIn (M.extend _ hU).carrier c ∧ c ⊆ Y ∧
         Q.InCl c b := by
   by_contra! hcon
@@ -224,6 +222,7 @@ theorem exists_settled (hno : ¬ HasFreeSequenceOver M.carrier (M.extend _ hU).c
   have hiN := hsub hi
   have hPN := hsub hP
   have hRN := hsub Q.R_mem
+  have hkN := hsub Q.tab_mem
   have halm := definable2_almostSubset (M := N)
   obtain ⟨H, hHN, hH⟩ : ∃ H ∈ N, ∀ t, t ∈ H ↔ t ∈ U :=
     ⟨_, genericSet_mem_genericExtension _ hU.toIsFilter, fun t ↦ mem_genericSet hU.subset⟩
@@ -231,34 +230,35 @@ theorem exists_settled (hno : ¬ HasFreeSequenceOver M.carrier (M.extend _ hU).c
   let W := ZFSet.prod (ZFSet.prod 𝒫ω (infs M.carrier)) Y
   have hW : W ∈ N := prod_mem (prod_mem hPN hiN) hY
   let I := ZFSet.sep (fun z ↦ ∃ A ∈ 𝒫ω, ∃ b ∈ infs M.carrier, ∃ y ∈ Y,
-    z = ZFSet.pair (ZFSet.pair A b) y ∧ ZFSet.pair A b ∈ Q.R ∧ b ∈ H ∧ b ∈ y) W
+    z = ZFSet.pair (ZFSet.pair A b) y ∧ ZFSet.pair A b ∈ Q.R ∧ b ∈ H ∧ ZFSet.pair y b ∈ Q.tab) W
   have hI : I ∈ N := sep_mem_of_definable (by zfdef) hW
   have hmI {z : ZFSet.{u}} : z ∈ I ↔ ∃ A ∈ 𝒫ω, ∃ b ∈ U, ∃ y ∈ Y,
-      z = ZFSet.pair (ZFSet.pair A b) y ∧ ZFSet.pair A b ∈ Q.R ∧ b ∈ y := by
+      z = ZFSet.pair (ZFSet.pair A b) y ∧ ZFSet.pair A b ∈ Q.R ∧ b ∈ Q.val y := by
     refine ZFSet.mem_sep.trans ⟨?_, ?_⟩
     · rintro ⟨-, A, hA, b, -, y, hy, h, hR, hb, hby⟩
-      exact ⟨A, hA, b, (hH b).mp hb, y, hy, h, hR, hby⟩
+      exact ⟨A, hA, b, (hH b).mp hb, y, hy, h, hR, (Q.mem_tab.mp hby).2⟩
     · rintro ⟨A, hA, b, hb, y, hy, rfl, hR, hby⟩
       have hbi := hU.subset hb
       exact ⟨ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hA, hbi⟩, hy⟩, A, hA, b, hbi, y, hy,
-        rfl, hR, (hH b).mpr hb, hby⟩
+        rfl, hR, (hH b).mpr hb, Q.mem_tab.mpr ⟨hYs hy, hby⟩⟩
   let E := ZFSet.sep (fun w ↦ ∃ A ∈ 𝒫ω, ∃ b ∈ infs M.carrier, ∃ y ∈ Y, ∃ A' ∈ 𝒫ω,
     ∃ b' ∈ infs M.carrier, ∃ y' ∈ Y, w = ZFSet.pair (ZFSet.pair (ZFSet.pair A b) y)
-      (ZFSet.pair (ZFSet.pair A' b') y') ∧ AlmostSubset b' b ∧ A' ∈ y) (ZFSet.prod W W)
+      (ZFSet.pair (ZFSet.pair A' b') y') ∧ AlmostSubset b' b ∧ ZFSet.pair y A' ∈ Q.tab)
+        (ZFSet.prod W W)
   have hE : E ∈ N := by
     refine sep_mem_of_definable ?_ (prod_mem hW hW)
     refine .bex' (.const hPN) (.bex' (.const hiN) (.bex' (.const hY) (.bex' (.const hPN)
       (.bex' (.const hiN) (.bex' (.const hY) (.and (by zfdef) (.and (by zfdef [halm])
         (by zfdef))))))))
   have hmE {A b y A' b' y' : ZFSet.{u}} (h : ZFSet.pair (ZFSet.pair (ZFSet.pair A b) y)
-      (ZFSet.pair (ZFSet.pair A' b') y') ∈ E) : AlmostSubset b' b ∧ A' ∈ y := by
+      (ZFSet.pair (ZFSet.pair A' b') y') ∈ E) : AlmostSubset b' b ∧ A' ∈ Q.val y := by
     obtain ⟨-, A₁, -, b₁, -, y₁, -, A₂, -, b₂, -, y₂, -, he, h⟩ := ZFSet.mem_sep.mp h
     obtain ⟨h₁, h₂⟩ := ZFSet.pair_inj.mp he
     obtain ⟨h₃, rfl⟩ := ZFSet.pair_inj.mp h₁
     obtain ⟨h₄, rfl⟩ := ZFSet.pair_inj.mp h₂
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h₃
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h₄
-    exact h
+    exact ⟨h.1, (Q.mem_tab.mp h.2).2⟩
   have hpr {β B f ξ y : ZFSet.{u}} (hf : ZFSet.IsFunc β B f) (hξ : ξ ∈ β) :
       ZFSet.pair ξ y ∈ f ↔ y = apply f ξ :=
     ⟨fun h ↦ (apply_eq_of_mem (isFunction_of_isFunc hf) h).symm, fun h ↦ h ▸
@@ -302,8 +302,9 @@ theorem exists_settled (hno : ¬ HasFreeSequenceOver M.carrier (M.extend _ hU).c
       · obtain ⟨ξ, hξ, rfl⟩ := hmc.mp hy
         exact ⟨ξ, hξ, (hpr hkf hξ).mpr rfl⟩
     -- a member of the filter which is far from a common member of the points
-    let D₀ (a : ZFSet.{u}) := ∃ A ∈ 𝒫ω, ZFSet.pair A a ∈ Q.R ∧ ∀ y ∈ c, A ∈ y
+    let D₀ (a : ZFSet.{u}) := ∃ A ∈ 𝒫ω, ZFSet.pair A a ∈ Q.R ∧ ∀ y ∈ c, ZFSet.pair y A ∈ Q.tab
     have hRM := Q.R_mem
+    have hkM := Q.tab_mem
     have hD₀ : Definable1 M.carrier D₀ := by zfdef
     obtain ⟨a, ha, haD⟩ := hU.meets_dense (ZFSet.sep (fun a ↦ D₀ a ∨ ∀ a' ∈ infs M.carrier,
       a' ⊆ a → ¬ D₀ a') (infs M.carrier)) (sep_mem_of_definable (by zfdef [hD₀]) hi) fun a ha ↦ by
@@ -314,7 +315,8 @@ theorem exists_settled (hno : ¬ HasFreeSequenceOver M.carrier (M.extend _ hU).c
             (infPoset M.carrier).le_refl a ha⟩
     obtain ⟨hai, haD⟩ := ZFSet.mem_sep.mp haD
     obtain ⟨A, hA, hAa, hAc⟩ := haD.resolve_right fun h ↦
-      (hcon a ha).2 c (hsub hc) hcc hcY fun ⟨a', ha', hs, h'⟩ ↦ h a' ha' hs h'
+      (hcon a ha).2 c (hsub hc) hcc hcY ((Q.inCl_iff ZFSet.sep_subset).mpr fun ⟨a', ha', hs, h'⟩ ↦
+        h a' ha' hs h')
     have hb := inter_mem_generic hU hq ha
     have hbi := hU.subset hb
     obtain ⟨y, hy, hby⟩ := (hcon _ hb).1
@@ -374,7 +376,5 @@ theorem exists_settled (hno : ¬ HasFreeSequenceOver M.carrier (M.extend _ hU).c
     have := hgE ξ hξ η h
     rw [he ξ hξ, he η hη] at this
     exact (hmE this).2
-
-end FarPoints
 
 end TopologyByExample.FiniteChains

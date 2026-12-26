@@ -36,7 +36,7 @@ open Forcing TransitiveModel CompactPoints TreePoset FarRelationRows
 namespace TreeGround
 
 variable {M : CTM.{u}} {I R k z W : ZFSet.{u}} (S : TreeGround M.carrier I R k z W)
-  {G : Set ZFSet.{u}} (hG : IsGeneric (clPoset S.fam S.mem S.ultra) G)
+  {G : Set ZFSet.{u}} (hG : IsGeneric (descend S.fam S.mem S.ultra) G)
 
 /-- If `x` is in the closure of `c` and off finitely many sets, then some point in `c` is off these
 sets. -/
@@ -101,7 +101,7 @@ theorem exists_chainData (hz : ∀ j ∈ I, ∃ A ∈ reals M.carrier, ∃ a ∈
   have had : Definable2 N _ := definable_adh_of_subset hsub S.fam.rel_mem S.fam.filt_mem
   obtain ⟨H, hHN, hH⟩ : ∃ H ∈ N, ∀ q, q ∈ H ↔ q ∈ G :=
     ⟨_, genericSet_mem_genericExtension _ hG.toIsFilter, fun q ↦ mem_genericSet hG.subset⟩
-  have hHX {q : ZFSet.{u}} (hq : q ∈ H) : q ∈ conds M.carrier I R k z :=
+  have hHX {q : ZFSet.{u}} (hq : q ∈ H) : q ∈ closers M.carrier I R k z :=
     hG.subset ((hH q).mp hq)
   have hmt : Definable2 N _ := S.definable_meets hsub hHN
   obtain ⟨X, hX, B, hB, C, hC, hXf, hBf, hCf, hXB⟩ := S.exists_nbhds hG hz hH hHN
@@ -175,7 +175,7 @@ theorem exists_chainData (hz : ∀ j ∈ I, ∃ A ∈ reals M.carrier, ∃ a ∈
     have ht : t ∈ W := ht
     obtain ⟨t', ht', htt, c, hc, q, hq, hqc, hcY⟩ := (hmo.mp hbi).2.2.2 hY'𝒬 t ht
       (ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hi, ht⟩, hit⟩)
-    have hcc := (mem_conds hI).mp hc
+    have hcc := (mem_closers hI).mp hc
     refine ⟨t', ht', hle.mpr ⟨ht', ht, htt⟩, c, hsub hcc.1, q, ZFSet.mem_union.mpr (.inl hq),
       let ⟨f, hf, h⟩ := hcc.2.2.1; ⟨f, hsub hf, h⟩, hcc.2.1, fun y hy ↦ ?_,
       fun x hx hxq J hJ hJx ↦ ?_⟩

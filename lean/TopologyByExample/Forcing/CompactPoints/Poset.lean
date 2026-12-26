@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactPoints.Promise
-public import TopologyByExample.Forcing.FarRelationRows.Poset
+public import TopologyByExample.Forcing.FarRelationRows.Components
 import TopologyByExample.Forcing.Examples.OCADefs
 
 /-!
@@ -30,7 +30,6 @@ universe u
 namespace TopologyByExample.Forcing.CompactPoints
 
 open TransitiveModel TreePoset FarRelationRows
-open FarRelationRows.Setting (zero_mem)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {R k I : ZFSet.{u}}
 variable {f p q r s t W α β ξ Φ : ZFSet.{u}}
@@ -148,8 +147,8 @@ theorem condLe_one (hp : p ∈ conds V R k I) : CondLe k I p (cond V R k I ∅ �
 theorem one_mem : cond V R k I ∅ ∅ ∅ ∈ conds V R k I := by
   have h0 : ∅ ∈ reals V := mem_reals.mpr ⟨empty_mem V, ZFSet.empty_subset _⟩
   refine mk_mem.mpr ⟨(mem_ctbl aleph1In_mem).mpr ⟨empty_mem V, ZFSet.empty_subset _,
-    empty_countable⟩, zero_mem, (mem_ctbl S.proms_mem).mpr ⟨empty_mem V, ZFSet.empty_subset _,
-      empty_countable⟩, ∅, h0, _, omega_reals, S.far_empty,
+    empty_countable⟩, omega_subset_aleph1In ZFSet.omega_zero, (mem_ctbl S.proms_mem).mpr
+      ⟨empty_mem V, ZFSet.empty_subset _, empty_countable⟩, ∅, h0, _, omega_reals, S.far_empty,
         fun _ h ↦ (ZFSet.notMem_empty _ h).elim, fun ξ hξ _ ↦ S.in_omega hξ⟩
 
 /-- The poset which adds a free sequence for the relation. -/

@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.Axiom
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
-import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperTreeAxiom.NamedKeeping
+import TopologyByExample.Forcing.SequentialModels.FreeCriterion
 import all TopologyByExample.Forcing.SequentialModels.FarRelationIn
 import TopologyByExample.Forcing.Examples.PFAImpliesOCA
 
@@ -194,19 +194,8 @@ theorem exists_freeSequence_of_hasFiltersIn {R : ZFSet.{u}} (hR : R ∈ M.carrie
     obtain ⟨G, hG, hGB, hGA⟩ := hval (Set.finite_singleton ξ) (Set.finite_singleton ξ)
       (by rintro _ rfl; exact hξ) (by rintro _ rfl; exact hξ)
     exact (key hG).2.2.1 ξ hξ _ ha _ hb (hGA ξ rfl) (hGB ξ rfl)
-  · have hfin {s : ZFSet.{u}} (h : ∃ n ∈ ZFSet.omega.{u}, HasInjectionIn M.carrier s n) :
-        Set.Finite {x | x ∈ s} := by
-      obtain ⟨n, hn, f, -, hf, hi⟩ := h
-      obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-      refine CohenSymmetry.finite_relation ((Set.finite_lt_nat n).image zfNat.{u})
-        (fun y x ↦ x ∈ s ∧ ZFSet.pair x y ∈ f) (fun y _ x x' h h' ↦ ?_) fun x hx ↦ ?_
-      · exact hi x h.1 x' h'.1 y (ZFSet.pair_mem_prod.mp (hf.1 h.2)).2 h.2 h'.2
-      · obtain ⟨y, hy, -⟩ := hf.2 x hx
-        have hyn := (ZFSet.pair_mem_prod.mp (hf.1 hy)).2
-        obtain ⟨k, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ hn hyn)
-        exact ⟨_, ⟨k, zfNat_mem_iff.mp hyn, rfl⟩, hx, hy⟩
-    obtain ⟨G, hG, hGB, hGA⟩ := hval (hfin hsf.2) (hfin htf.2) (fun ξ hξ ↦ hsf.1 hξ)
-      fun ξ hξ ↦ htf.1 hξ
+  · obtain ⟨G, hG, hGB, hGA⟩ := hval (finite_of_part hsf) (finite_of_part htf)
+      (fun ξ hξ ↦ hsf.1 hξ) fun ξ hξ ↦ htf.1 hξ
     have hsub : M.carrier ⊆ (M.extend P hG).carrier := subset_genericExtension P hG.one_mem
     obtain ⟨hA', hB', -, hk⟩ := key hG
     obtain ⟨⟨hs1, n, hn, f, hf, hfi⟩, ht1, m, hm, g, hg, hgi⟩ := And.intro hsf htf

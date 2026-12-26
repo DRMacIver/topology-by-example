@@ -10,6 +10,7 @@ import all TopologyByExample.Forcing.ConvergenceModels.StageReflect
 import TopologyByExample.Forcing.Examples.OCADefs
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Truth
+import TopologyByExample.Forcing.SequentialModels.GroundBound
 
 /-!
 # A sequence of late stages
@@ -18,7 +19,7 @@ Consider a countable support iteration of length `ω₂` over a model of CH whos
 isomorphism condition. If each stage has a later stage with an increasing property which is
 definable in the last model, then the ground model contains a sequence of `ω₁` stages which grows so
 fast that each of its members is later than the stage which belongs to the supremum of the earlier
-members. The proof uses the chain condition: the ground model knows `ℵ₁` candidates for each stage.
+members. By the chain condition the ground model bounds the stages in question.
 
 We apply this to families of countable subsets of a ground set with `ℵ₁` elements. For the sequence
 `e` and each `δ`, if a member `x` of the family belongs to the stage of the supremum of the
@@ -42,25 +43,6 @@ open TransitiveModel StageReflect ProperIteration MillerReflect DiamondModels Pu
 
 variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
 
-/-- The set `z` is a pair `(ρ, β)` in `σ` for the least possible `β`. -/
-private def Least (z σ : ZFSet.{u}) : Prop :=
-  z ∈ σ ∧ ∃ t ∈ z, ∃ ρ ∈ t, ∃ s ∈ z, ∃ β ∈ s, z = ZFSet.pair ρ β ∧
-    ∀ β' ∈ β, ¬ ZFSet.pair ρ β' ∈ σ
-
-private theorem least_def (z σ : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ Least (ρ z) (ρ σ)) :=
-  (mem z σ).and (bex z (bex 0 (bex (z + 2) (bex 0 ((isPair 2 0 (z + 4)).and
-    (ball 0 (pair_mem 3 0 (σ + 5)).not))))))
-
-private theorem least_iff {ρ β σ : ZFSet.{u}} : Least (ZFSet.pair ρ β) σ ↔
-    ZFSet.pair ρ β ∈ σ ∧ ∀ β' ∈ β, ¬ ZFSet.pair ρ β' ∈ σ := by
-  refine and_congr_right fun _ ↦ ⟨?_, fun h ↦ ?_⟩
-  · rintro ⟨-, -, ρ', -, -, -, β', -, he, h⟩
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact h
-  · refine ⟨{ρ}, by simp [ZFSet.pair], ρ, by simp, {ρ, β}, by simp [ZFSet.pair], β, by simp,
-      rfl, h⟩
-
 /-- **A fast sequence of stages in the ground model.** -/
 theorem exists_fast (hG : IsGeneric (full S) G) (hAll : AllPic S) (hCH : CHIn M.carrier)
     {H : ZFSet.{u} → ZFSet.{u} → Prop} (hH : Definable2 (finalModel hG).carrier H)
@@ -72,59 +54,29 @@ theorem exists_fast (hG : IsGeneric (full S) G) (hAll : AllPic S) (hCH : CHIn M.
   have hκ : κ ∈ M.carrier := aleph2In_mem
   have h1 : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have hκo : ZFSet.IsOrdinal κ := isOrdinal_aleph2In
-  have hκκ := prod_mem hκ hκ
-  have hPM := (full S).P_mem
-  have hsub := ground_subset hG
   have hreg : IsRegularCardinalIn M.carrier κ :=
     (isRegularCardinalIn_cardSuccIn aleph1In_mem isCardinalIn_aleph1In
       (omega_subset_alephNatIn 1)).1
   have h12 : aleph1In M.carrier ∈ κ := aleph1In_mem_aleph2In
-  -- A name for the relation.
-  obtain ⟨σ, hσ, hσn, hσv⟩ : ZFSet.pairSep H κ κ ∈ (finalModel hG).carrier :=
-    pairSep_mem hH (hsub hκ) (hsub hκ)
-  obtain ⟨E, hE, hEf, hEt⟩ := exists_forcing_relation M (full S) (names := [σ]) (consts := [])
-    (least_def 0 2).toPureFormula hκκ (by simpa using ⟨hσ, hσn⟩) (by simp)
-  have hEf' {p ρ β : ZFSet.{u}} (h : ZFSet.pair p (ZFSet.pair ρ β) ∈ E) :
-      p ∈ (full S).P ∧ ρ ∈ κ ∧ β ∈ κ ∧ ∀ A, IsGeneric (full S) A → p ∈ A →
-        Least (ZFSet.pair ρ β) (val A σ) := by
-    obtain ⟨hp, hz, h⟩ := (hEf _ _).mp h
-    exact ⟨hp, (ZFSet.pair_mem_prod.mp hz).1, (ZFSet.pair_mem_prod.mp hz).2, h⟩
   -- The candidates for a stage are bounded.
-  let R (ρ β : ZFSet.{u}) := ∃ p ∈ (full S).P, ZFSet.pair p (ZFSet.pair ρ β) ∈ E
-  have hbound (ρ : ZFSet.{u}) (hρ : ρ ∈ κ) : ∃ b ∈ κ, ∀ β ∈ κ, R ρ β → β ∈ b := by
-    have hρM := trans hκ hρ
-    let X := ZFSet.sep (R ρ) κ
-    have hX : X ∈ M.carrier := sep_mem_of_definable (by unfold R; zfdef) hκ
-    have hXi : HasInjectionIn M.carrier X (aleph1In M.carrier) := by
-      refine Singular.bound_by_cc (full S) (hAll.aleph2CC hCH) hX
-        (R := fun β p ↦ ZFSet.pair p (ZFSet.pair ρ β) ∈ E) (by zfdef)
-        (fun β hβ ↦ (ZFSet.mem_sep.mp hβ).2) fun β hβ β' hβ' p _ q _ h h' ⟨r, hr, hrp, hrq⟩ ↦ ?_
-      obtain ⟨A, hA, hrA⟩ := exists_generic M (full S) hr
-      obtain ⟨hp, -, hb, h⟩ := hEf' h
-      obtain ⟨hq, -, hb', h'⟩ := hEf' h'
-      obtain ⟨h2, h3⟩ := least_iff.mp (h A hA (hA.upward hrA hp hrp))
-      obtain ⟨h4, h5⟩ := least_iff.mp (h' A hA (hA.upward hrA hq hrq))
-      rcases (hκo.mem hb).mem_trichotomous (hκo.mem hb') with hl | hl | hl
-      exacts [(h5 _ hl h2).elim, hl, (h3 _ hl h4).elim]
-    obtain ⟨b, hb, h⟩ := regular_bound hκ hreg h12 hX hXi (P := fun x y ↦ x = y) (by zfdef)
-      fun x hx ↦ ⟨x, (ZFSet.mem_sep.mp hx).1, rfl⟩
-    refine ⟨b, hb, fun β hβ hR ↦ ?_⟩
-    obtain ⟨y, hy, rfl⟩ := h β (ZFSet.mem_sep.mpr ⟨hβ, hR⟩)
-    exact hy
+  obtain ⟨g, hg, hgf, hgH⟩ := exists_ground_bound (full S) (hAll.aleph2CC hCH) hG hH hex
+  have hgF := isFunction_of_isFunc hgf
   -- The recursion.
   let Step (δ r y : ZFSet.{u}) := ∃ ρ ∈ y, (∀ d ∈ δ, ∀ c ∈ κ, ZFSet.pair d c ∈ r → c ∈ ρ) ∧
-    ∀ β ∈ κ, R ρ β → β ∈ y
+    ∀ b ∈ κ, ZFSet.pair ρ b ∈ g → ∀ β ∈ b, β ∈ y
   have h0 : (∅ : ZFSet.{u}) ∈ κ := hκo.isTransitive _ h12 (isOrdinal_aleph1In.isTransitive _
     omega_mem_aleph1In ZFSet.omega_zero)
   obtain ⟨e, he, hs⟩ := exists_ord_seq_of_step h1 isOrdinal_aleph1In hκ h0
-    (Step := Step) (by unfold Step R; zfdef) fun δ hδ r hr hrf _ ↦ by
+    (Step := Step) (by unfold Step; zfdef) fun δ hδ r hr hrf _ ↦ by
       have hδM := trans h1 hδ
       obtain ⟨ρ, hρ, h⟩ := regular_bound hκ hreg h12 hδM
         (hasInjectionIn_of_subset hδM (isOrdinal_aleph1In.isTransitive _ hδ))
         (P := fun d c ↦ ZFSet.pair d c ∈ r) (by zfdef) fun d hd ↦ by
           obtain ⟨c, hc, -⟩ := hrf.2 d hd
           exact ⟨c, (ZFSet.pair_mem_prod.mp (hrf.1 hc)).2, hc⟩
-      obtain ⟨b, hb, hbR⟩ := hbound ρ hρ
+      have hb := apply_mem_codomain hgf hρ
+      have hbg : ∀ b ∈ κ, ZFSet.pair ρ b ∈ g → ∀ β ∈ b, β ∈ apply g ρ := fun b _ h β hβ ↦ by
+        rwa [apply_eq_of_mem hgF h]
       have hr' : ∀ d ∈ δ, ∀ c ∈ κ, ZFSet.pair d c ∈ r → c ∈ ρ := fun d hd c _ hc ↦ by
         obtain ⟨c', hc', h'⟩ := h d hd
         obtain rfl := (hrf.2 d hd).unique hc h'
@@ -132,15 +84,16 @@ theorem exists_fast (hG : IsGeneric (full S) G) (hAll : AllPic S) (hCH : CHIn M.
       have hbo := hκo.mem hb
       rcases hbo.mem_trichotomous (hκo.mem hρ) with hl | hl | hl
       · exact ⟨insert ρ ρ, isLimitOrdinal_aleph2In.2.2 ρ hρ, ρ, ZFSet.mem_insert _ _, hr',
-          fun β hβ hR ↦ ZFSet.mem_insert_of_mem _
-            ((hκo.mem hρ).isTransitive _ hl (hbR β hβ hR))⟩
+          fun b hb h β hβ ↦ ZFSet.mem_insert_of_mem _
+            ((hκo.mem hρ).isTransitive _ hl (hbg b hb h β hβ))⟩
       · exact ⟨insert ρ ρ, isLimitOrdinal_aleph2In.2.2 ρ hρ, ρ, ZFSet.mem_insert _ _, hr',
-          fun β hβ hR ↦ ZFSet.mem_insert_of_mem _ (hl ▸ hbR β hβ hR)⟩
-      · exact ⟨b, hb, ρ, hl, hr', hbR⟩
+          fun b hb h β hβ ↦ ZFSet.mem_insert_of_mem _ (hl ▸ hbg b hb h β hβ)⟩
+      · exact ⟨_, hb, ρ, hl, hr', hbg⟩
   obtain ⟨heM, hef⟩ := (mem_funsIn h1 hκ).mp he
   have hefn := isFunction_of_isFunc hef
   have hval {δ γ : ZFSet.{u}} (h : ZFSet.pair δ γ ∈ e) : ∃ ρ ∈ γ,
-      (∀ d ∈ δ, ∀ c, ZFSet.pair d c ∈ e → c ∈ ρ) ∧ ∀ β ∈ κ, R ρ β → β ∈ γ := by
+      (∀ d ∈ δ, ∀ c, ZFSet.pair d c ∈ e → c ∈ ρ) ∧
+        ∀ b ∈ κ, ZFSet.pair ρ b ∈ g → ∀ β ∈ b, β ∈ γ := by
     obtain ⟨hδ, hγ⟩ := ZFSet.pair_mem_prod.mp (hef.1 h)
     obtain ⟨ρ, hρ, h2, h3⟩ := hs δ hδ
     rw [apply_eq_of_mem hefn h] at hρ h3
@@ -157,25 +110,9 @@ theorem exists_fast (hG : IsGeneric (full S) G) (hAll : AllPic S) (hCH : CHIn M.
   · obtain ⟨ρ, hρ, h2, h3⟩ := hval h
     have hγ := (ZFSet.pair_mem_prod.mp (hef.1 h)).2
     have hρκ := hκo.isTransitive _ hγ hρ
-    refine ⟨ρ, hρ, h2, ?_⟩
-    -- The least stage with the property.
-    obtain ⟨β, hβ, hβm⟩ := ZFSet.regularity (ZFSet.sep (H ρ) κ) (by
-      obtain ⟨β, hβ, h⟩ := hex ρ hρκ
-      exact fun h' ↦ ZFSet.notMem_empty β (h' ▸ ZFSet.mem_sep.mpr ⟨hβ, h⟩))
-    obtain ⟨hβκ, hβH⟩ := ZFSet.mem_sep.mp hβ
-    have hpair {ρ β : ZFSet.{u}} : ZFSet.pair ρ β ∈ val G σ ↔ ρ ∈ κ ∧ β ∈ κ ∧ H ρ β := by
-      rw [hσv, ZFSet.mem_pairSep]
-      constructor
-      · rintro ⟨a, ha, b, hb, h, hH⟩
-        obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
-        exact ⟨ha, hb, hH⟩
-      · exact fun ⟨ha, hb, hH⟩ ↦ ⟨ρ, ha, β, hb, rfl, hH⟩
-    obtain ⟨p, hp, hpE⟩ := (hEt G hG (ZFSet.pair ρ β) (ZFSet.pair_mem_prod.mpr ⟨hρκ, hβκ⟩)).mp
-      (least_iff.mpr ⟨hpair.mpr ⟨hρκ, hβκ, hβH⟩, fun β' hβ' h ↦ by
-        obtain ⟨-, h4, h5⟩ := hpair.mp h
-        exact ZFSet.notMem_empty β' (hβm ▸
-          ZFSet.mem_inter.mpr ⟨ZFSet.mem_sep.mpr ⟨h4, h5⟩, hβ'⟩)⟩)
-    exact ⟨β, h3 β hβκ ⟨p, hG.subset hp, hpE⟩, hβH⟩
+    obtain ⟨β, hβ, hH⟩ := hgH ρ hρκ
+    exact ⟨ρ, hρ, h2, β, h3 _ (apply_mem_codomain hgf hρκ)
+      (pair_apply_mem hgF ((dom_eq_of_isFunc hgf).symm ▸ hρκ)) β hβ, hH⟩
 
 /-! ### Members of a family which are kept by an early part of the filter -/
 

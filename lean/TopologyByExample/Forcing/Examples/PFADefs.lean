@@ -990,6 +990,12 @@ theorem isProperIn_iff_exists_clubProperWitness (poset : ForcingPoset M) :
 
 /-! ### Internal `PFAIn M`, `pfaIn_implies_martinAxiomAleph1In`, and `pfaSentence` -/
 
+/-- There are filters of `Q` in `N` which meet all members of a family of `ℵ₁` dense sets. -/
+def HasFiltersIn (N : Set ZFSet.{u}) [TransitiveModel N] (Q : ForcingPoset N) : Prop :=
+  ∀ 𝒟 ∈ N, HasInjectionIn N 𝒟 (aleph1In N) → (∀ D ∈ 𝒟, Q.IsDense D) →
+    ∃ H ∈ N, H ⊆ Q.P ∧ Q.one ∈ H ∧ (∀ p ∈ H, ∀ q ∈ Q.P, Q.Le p q → q ∈ H) ∧
+      (∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, Q.Le r p ∧ Q.Le r q) ∧ ∀ D ∈ 𝒟, ∃ p ∈ H, p ∈ D
+
 /-- **The Proper Forcing Axiom (`PFA`) inside `M`**: for every proper forcing poset `poset` in `M`
 and every family `𝒟 ∈ M` of `≤ ℵ₁^M`-many dense subsets of `poset`, there exists a filter `H ∈ M`
 on `poset` meeting every `D ∈ 𝒟`. -/
