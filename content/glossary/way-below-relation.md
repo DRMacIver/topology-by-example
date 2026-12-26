@@ -8,7 +8,7 @@ summary: The order-theoretic approximation relation $x \ll y$ in a poset or open
 
 Let $(P, \le)$ be a partially ordered set. An element $x \in P$ is **way below** $y \in P$ (or *approximates* $y$), written $x \ll y$, if whenever $D \subseteq P$ is a nonempty [directed](dcpo.md) subset that has a least upper bound $\sup D$ with $y \le \sup D$, there exists $d \in D$ such that $x \le d$.
 
-An element $k \in P$ with $k \ll k$ is called a **compact element** (or *finite element*). In a poset of subsets ordered by inclusion (such as the power set of a set), $A \ll B$ holds if and only if $A \subseteq B$ and $A$ is finite, so the compact elements are precisely the finite subsets.
+An element $k \in P$ with $k \ll k$ is called a **compact element** (or *finite element*). In the power set of a set, ordered by inclusion, $A \ll B$ holds if and only if $A \subseteq B$ and $A$ is finite, so the compact elements are precisely the finite subsets.
 
 ## Basic properties and topological form
 
