@@ -86,7 +86,7 @@ Before merging a PR, verify that it is mathematically and mechanically sound and
     waivers in the integration PR. Splitting a batch does not change this decision.
   - A new paid award needs a bounty already on `main`. For an independent contributor solving a
     newly listed problem, land the checked catalogue first and recheck the solution against the
-    updated base. Keep the original opening order for award priority.
+    updated base. This does not affect award priority (Section 3).
 - **Content, monographs, and journal**:
   - Every finite space needs an exact size and a Lean-verified finite cardinal profile. Check
     `content/cardinals.yaml` and `content/finite-cardinals.yaml` when a PR adds a finite space or
@@ -108,15 +108,25 @@ Before merging a PR, verify that it is mathematically and mechanically sound and
 
 ## 3. Adjudicate open-problem priority clashes
 
-**Priority rule**: Priority for an open-problem award **always goes to whichever PR opened first
-(`createdAt`) with a valid solution — even if a later PR merged to `main` first.**
+**Priority rule**: Priority for an open-problem award **goes to whoever first had a complete, valid Lean
+proof on GitHub, whichever PR opened or merged first.** The owner's own proofs follow the same rule.
+
+- The date of a proof is when the commit containing it was first pushed to this repository or a fork, as
+  shown by GitHub's own records (such as the repository activity log). Commit dates can be set by hand and
+  are not evidence. Without a push record, use the PR's `createdAt`.
+- A partial proof or shared helper lemmas do not establish priority. Someone who builds on another
+  person's lemmas to prove something new earns the award for it.
+- Before merging an award, look for earlier proofs on `main`, in open PRs and on unmerged branches. When
+  an earlier proof has no PR, ask its author whether they want to submit it.
+- State the push times in the integration PR whenever they decide an award.
+- PRs opened before 2026-12-27 (UTC) keep the previous rule: the PR that opened first has priority.
 
 Whenever two PRs (either two open PRs, or an open PR and a PR already merged to `main`) touch the same
-`data/open-problems/solutions/<ID>.yaml`, inspect the `side` and `createdAt` of both PRs (find the merged PR
+`data/open-problems/solutions/<ID>.yaml`, inspect the `side` and proof date of both PRs (find the merged PR
 for `main`'s file with `git log --ancestry-path <commit>..origin/main --merges` and `gh pr view`):
 
 1. **Same side (or full resolution vs same-side half)** — *true clash*:
-   - Compare `createdAt` of the two valid PRs.
+   - Compare the proof dates of the two valid PRs. Below, the earlier PR is the one with the earlier proof.
    - If the **earlier PR is already on `main`**: keep `origin/main`'s solution YAML (`git checkout --ours`).
      The later PR's Lean proof may remain if it builds cleanly (e.g., an alternative proof from a weaker
      hypothesis), or be removed if redundant.
@@ -124,9 +134,9 @@ for `main`'s file with `git log --ancestry-path <commit>..origin/main --merges` 
      Because `tools/check_solution_points.py --base origin/main` guards existing awards on `main` against
      silent edits, flag this explicitly to the owner so the award swap / bonus ledger adjustment is approved
      cleanly.
-   - If **both PRs are open**: merge in `createdAt` order and keep the earlier PR's solution YAML.
+   - If **both PRs are open**: merge in the usual order and keep the earlier PR's solution YAML.
 2. **Opposite sides (`consistent` vs `consistent_not`)** — *complementary half-awards, not a clash*:
-   - For an ordinary problem, combine the certified sides under `awards:` in opening order.
+   - For an ordinary problem, combine the certified sides under `awards:` in order of proof date.
      Keep `problem_id` at the top level and preserve every field of any existing award.
      The first half normally earns `bounty // 2`. Completion earns the base bounty minus points
      actually paid. A waived half still establishes its side and pays zero, so an eligible
