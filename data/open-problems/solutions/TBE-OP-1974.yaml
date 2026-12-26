@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1974
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.AsplundRepresentations.op1974
+notes: >-
+  The additive group of c₀ acts by pointwise isometries on the Asplund
+  space of convergent sequences in a separable Hilbert space. A single
+  orbit detects the supremum norm topology. The Ferri–Galindo obstruction
+  excludes a reflexive representation embedding.
