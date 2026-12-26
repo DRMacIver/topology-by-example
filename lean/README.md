@@ -99,6 +99,11 @@ compact subspace is closed.
 one-point compactifications to the diamond Dowker space of Nyikos. The
 new point has character ℵ₁.
 
+The modules in `Theorems/PfaCharacter` give dense countable character
+for countably tight compact Hausdorff spaces in which the closure of
+every countable set has weight below the covering number of the meagre
+ideal. PFA gives sequentiality under this same local weight bound.
+
 ### The pseudointersection and tower numbers
 
 * `Axioms/PseudoIntersectionTower` proves the Malliaris–Shelah equality

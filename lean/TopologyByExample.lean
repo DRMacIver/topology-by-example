@@ -1704,6 +1704,7 @@ public import TopologyByExample.Theorems.MetacompactRetracts
 public import TopologyByExample.Theorems.PairedPlaneCompact
 public import TopologyByExample.Theorems.PfaCompactness.Main
 public import TopologyByExample.Theorems.PfaCompactness.Applications
+public import TopologyByExample.Theorems.PfaCharacter.Closures
 public import TopologyByExample.Spaces.OrdinalChainStar
 public import TopologyByExample.Spaces.CountableMetrizableWitnesses
 public import TopologyByExample.Spaces.MetricStar

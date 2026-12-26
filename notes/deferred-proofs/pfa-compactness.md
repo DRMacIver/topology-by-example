@@ -38,5 +38,33 @@ Implementation simplification. Use ω₁ successive countable blocks of the give
 
 In a countably compact C-closed space (the library's StronglyKCSpace), if x ∈ cl(D) away from D, then cl(D) minus x is not closed, hence not countably compact. A sequence there without cluster points there can have no cluster point except x in the whole space. Countable compactness makes this convergence to x. In the Hausdorff case take an injective subsequence, necessarily right separated. In the completely normal case the diagonal choice from the preceding lemma, applied to a countable enumeration of D, now tends to x. Countable tightness, automatic in countably compact C-closed spaces by the countable hull argument, extends this to arbitrary sets. In particular the compact countably tight closures obtained from OCA and PFA are Fréchet–Urysohn by C-closedness. Applying sequential compactness in the compact Fréchet closure of the range of each sequence gives sequential compactness of the original space. This argument uses no extra hypothesis about the tower number or continuum.
 
+## Countable character and local weight bounds
+
+Let X be regular and countably compact, with a dense set of points of
+countable π-character. Inside a given nonempty open set form a tree
+of nonempty open sets, with child closures inside their parents. At
+each node take the children from a countable local π-base at a suitable
+point of the node, shrinking each inside itself first. For every pair
+of basic open sets B and V with cl(B) inside V, the branches entering
+V or avoiding cl(B) at some stage form a dense open subset of Baire
+space. At each node one of the two alternatives is a neighbourhood
+of the chosen point. If the weight is below cov(ℳ) some branch meets
+all these requirements. Its nodes have a common point by countable
+compactness. They form a local base there by regularity.
+
+In a compact Hausdorff space of countable tightness, every point has
+countable π-character. In each nonempty open set one can find a
+nonempty closed Gδ inside the closure of a countable set. Hence it
+suffices to bound the weight of such closures, since countable
+character lifts from a Gδ subspace by countable compactness. MA at
+ℵ₁ suffices if those weights are at most ℵ₁. Under PFA the same
+bound by cardinals below cov(ℳ) gives sequentiality, first for
+each such closure by C-closedness and the character criterion, and
+then for X by countable tightness.
+
+This is a partial result on T20. In the remaining case a separable
+compact space can have weight as large as the continuum. The proof
+via countably closed collapse and a further proper order would need
+additional forcing work, outside this investigation.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
