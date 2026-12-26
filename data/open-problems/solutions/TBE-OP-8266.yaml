@@ -1,0 +1,17 @@
+problem_id: TBE-OP-8266
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op8266
+points: 10
+notes: >-
+  Index triple arrows by (n,c) in the product of the naturals with Cantor space. Nearby
+  middle points converge to all three points at the same height. The space is locally
+  compact and totally disconnected, but every clopen set meeting a fibre contains that
+  fibre. Put h = nt at height t. Give a new point p the least neighbourhood {p} ∪ {h <
+  1}. This non-T₁ space is locally compact and has p as a dispersion point, hence is
+  biconnected. The function max(1,h) extends continuously by setting its value to 1 at
+  p. It is unbounded, ruling out pseudocompactness and strong connectedness.
