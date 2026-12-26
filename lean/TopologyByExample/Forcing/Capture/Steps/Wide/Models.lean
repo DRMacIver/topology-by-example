@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Fixed
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Rectangle
 public import TopologyByExample.Forcing.Capture.Steps.Wide.PairModel
 
@@ -76,20 +77,6 @@ theorem ClosedOver.ccc (h : ClosedOver M N) {P : ForcingPoset M.carrier}
     (hp : HasCCC M.carrier P) : HasCCC N.carrier (P.lift h.fixed.sub) := by
   obtain ⟨Q, hc, _, hG, rfl⟩ := h
   exact ccc_closed hc hG hp
-
-/-- The preparation is absolute between models with the same countable sets. -/
-theorem same_assignments (h : FixedCounts M.carrier N.carrier) (hD : D ∈ M.carrier) :
-    assignments N.carrier D true = assignments M.carrier D true := by
-  ext s
-  have he : letters N.carrier true = letters M.carrier true := h.aleph1
-  rw [mem_assignments (h.sub hD), mem_assignments hD, he]
-  constructor
-  · rintro ⟨hm, hp, hf, hc⟩
-    have hc' := assignment_countable (h.sub hD) (wide := true) (s := s)
-      ((mem_assignments (h.sub hD)).mpr ⟨hm, he.symm ▸ hp, hf, hc⟩)
-    have hv := h.old _ (prod_mem hD (aleph1In_mem (M := M.carrier))) s hm hp hc'
-    exact ⟨hv, hp, hf, h.down (dom_mem hv) hc⟩
-  · exact fun ⟨hm, hp, hf, hc⟩ ↦ ⟨h.sub hm, hp, hf, h.up hc⟩
 
 /-- The induced preparation in the larger model is the lifted old poset. -/
 theorem same_prep (h : FixedCounts M.carrier N.carrier) (hD : D ∈ M.carrier) :
