@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Evgenii Pavlov. All rights reserved.
+Copyright (c) 2026 Evgenii Pavlov, Deklan Webster. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Evgenii Pavlov
+Authors: Evgenii Pavlov, Deklan Webster (adapted portions)
 -/
 module
 
@@ -19,7 +19,8 @@ two-point target. Each point of one closed set can be distinguished from
 the other by finitely many tests from a fixed countable set.
 
 This file was written by Codex (OpenAI's GPT-6 model) working under the direction
-of Evgenii Pavlov.
+of Evgenii Pavlov. NormalDense was written by Claude Opus 5.6 (Anthropic's AI model)
+working under the direction of Deklan Webster.
 -/
 
 public section
