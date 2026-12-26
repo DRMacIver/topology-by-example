@@ -422,6 +422,21 @@
   doi: 10.1016/j.topol.2025.109467
   url: https://arxiv.org/abs/2502.16764v1
 
+- id: hernandez-gutierrez-2013-double-arrow
+  kind: reference
+  authors: [Rodrigo Hernández-Gutiérrez]
+  title: Countable dense homogeneity and the double arrow space
+  year: 2013
+  journal: Topology and its Applications
+  volume: '160'
+  pages: '1123–1128'
+  doi: 10.1016/j.topol.2013.05.004
+  url: https://arxiv.org/abs/1809.06816v1
+  notes: >-
+    The introduction recalls the Alexandroff–Urysohn double arrow
+    and its projection. The paper studies countable dense homogeneity
+    of products of this space.
+
 - id: clontz-biconnected-t0
   kind: reference
   authors: [Steven Clontz]

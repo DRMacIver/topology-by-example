@@ -2817,6 +2817,15 @@ punctured-order disconnection, reusing the existing order theory.
   `UltrafilterIntervalExamples` compares intervals and disconnected sets,
   keeping a basis of compact open sets and unique sequential limits.
 
+### The directional interval
+
+`Spaces.DirectionalInterval` adds an ordinary label at each interior
+level of the split interval. `Spaces.DirectionalIntervalExamples`
+collects the results for the [powers of the directional interval](../content/families/directional-interval-powers/index.md).
+Basic boxes are compact and weakly contractible. At least two factors
+make them arc connected. The power is sequentially compact exactly
+below the splitting number.
+
 ### Hausdorff paths and arcs
 
 `Theorems/HausdorffPathImage.lean` proves compactness and metrizability of path
