@@ -133,7 +133,9 @@ public theorem decorated [Countable X] [Countable G] [Infinite X]
   have contact := coarse_contact r
   refine ⟨ThinTopology.topology F, ThinTopology.t2 F, connected_refinement contact hits,
     fun g ↦ ThinTopology.continuous F (coarse_shift c g) (stable g),
-    rigidity contact fin (coarse_shift c) free hits lim stable reach hp hl hcat ha iso
+    rigidity (R := Eq) ⟨fun _ ↦ rfl, Eq.symm, Eq.trans⟩
+      (fun g _ _ h ↦ congrArg (fun x ↦ g • x) h) separation_eq
+      contact fin (coarse_shift c) free hits lim stable reach hp hl hcat ha iso
       (fun q hq B hb hi _ ↦ orbit q hq B hb hi),
     contact_refinement contact hits, ?_, ?_, ?_⟩
   · rw [@isCompact_iff_ultrafilter_le_nhds' X (ThinTopology.topology F)]

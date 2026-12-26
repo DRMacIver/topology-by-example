@@ -67,18 +67,17 @@ public theorem independent [Countable X] [Infinite X] (p : Ultrafilter X) :
 
 /-- The prescribed finite arrays can be realised along an escaping sequence of
 permutations tending pointwise to the identity in the coarse topology. -/
-public theorem escape_sequence [Countable G] [Countable X] [Infinite X]
-    {D : Set X} (hd : D.Infinite)
-    (trans : ∀ x y : X, ∃ g : G, g • x = y)
-    (fin : ∀ g : G, g ≠ 1 → {x ∈ D | g • x = x}.Finite)
-    {z : X} (esc : Escape G z) :
-    ∃ (c : X → Color) (u : ℕ → G), Rich G c D ∧ Separates G c ∧ c z = (0, 0) ∧
+public theorem sequence_of_arrays [Countable G] [Countable X] [Infinite X]
+    {c : X → Color} {z : X}
+    (he : ∀ (A : Finset G) (E F : Finset X),
+        ∃ g : G, c (g⁻¹ • z) = (2, 2) ∧ ∀ a ∈ A, ∀ x ∈ E, a • g • x ∉ F ∧
+          c (a • g • x) = ((c (a • x)).1, 0)) :
+    ∃ u : ℕ → G,
       (∀ n, c ((u n)⁻¹ • z) = (2, 2)) ∧
       (∀ x : X, ∃ N, InjOn (fun n ↦ u n • x) (Ici N)) ∧
       (∀ x : X, Tendsto (fun n ↦ u n • x) atTop (@nhds X (coarse G c) x)) ∧
       ∀ (a : G) (x : X), ∀ᶠ n in atTop, (c (a • u n • x)).2 = 0 := by
   classical
-  obtain ⟨c, r, sep, hz, he⟩ := escape_color hd trans fin esc
   obtain ⟨i, hi⟩ := exists_surjective_nat G
   obtain ⟨j, hj⟩ := exists_surjective_nat X
   let A (n : ℕ) := insert 1 ((Finset.range n).image i)
@@ -111,7 +110,7 @@ public theorem escape_sequence [Countable G] [Countable X] [Infinite X]
     filter_upwards [eventually_gt_atTop m, hE x] with n hn hx
     exact (h n).2.2 _ (Finset.mem_insert_of_mem
       (Finset.mem_image_of_mem _ (Finset.mem_range.mpr hn))) _ hx
-  refine ⟨c, u, r, sep, hz, fun n ↦ (h n).1, ?_, ?_, fun a x ↦ ?_⟩
+  refine ⟨u, fun n ↦ (h n).1, ?_, ?_, fun a x ↦ ?_⟩
   · intro x
     obtain ⟨N, hN⟩ := eventually_atTop.1 (hE x)
     refine ⟨N, fun m hm n hn heq ↦ ?_⟩
@@ -128,5 +127,20 @@ public theorem escape_sequence [Countable G] [Countable X] [Infinite X]
     exact hs fun a ha _ ↦ by rw [hn a ha]
   filter_upwards [matchC a x] with n hn
   rw [hn]
+
+/-- Colour and choose the sequence witnessing discontinuity of inversion. -/
+public theorem escape_sequence [Countable G] [Countable X] [Infinite X]
+    {D : Set X} (hd : D.Infinite)
+    (trans : ∀ x y : X, ∃ g : G, g • x = y)
+    (fin : ∀ g : G, g ≠ 1 → {x ∈ D | g • x = x}.Finite)
+    {z : X} (esc : Escape G z) :
+    ∃ (c : X → Color) (u : ℕ → G), Rich G c D ∧ Separates G c ∧ c z = (0, 0) ∧
+      (∀ n, c ((u n)⁻¹ • z) = (2, 2)) ∧
+      (∀ x : X, ∃ N, InjOn (fun n ↦ u n • x) (Ici N)) ∧
+      (∀ x : X, Tendsto (fun n ↦ u n • x) atTop (@nhds X (coarse G c) x)) ∧
+      ∀ (a : G) (x : X), ∀ᶠ n in atTop, (c (a • u n • x)).2 = 0 := by
+  obtain ⟨c, r, sep, hz, he⟩ := escape_color hd trans fin esc
+  obtain ⟨u, hu⟩ := sequence_of_arrays he
+  exact ⟨c, u, r, sep, hz, hu⟩
 
 end TopologyByExample.OpenProblems.Resolved.ContactRigid

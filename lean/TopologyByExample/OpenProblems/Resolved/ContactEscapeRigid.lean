@@ -62,18 +62,26 @@ private theorem obstruction [TopologicalSpace X]
     (by rintro _ rfl; exact hz)).exists
   exact bad n (hn (mem_singleton z))
 
-/-- Use an escaping inverse test to realise the action with discontinuous inversion. -/
-public theorem escape_on [Countable G] [Countable X] [Infinite X] {D : Set X} (hd : D.Infinite)
-    (trans : ∀ x y : X, ∃ g : G, g • x = y)
-    (fin : ∀ g : G, g ≠ 1 → {x ∈ D | g • x = x}.Finite)
-    {z : X} (esc : Escape G z) :
-    ∃ (_ : TopologicalSpace X), T2Space X ∧ PreconnectedSpace X ∧
+/-- Turn a sequence of permutations into a compact-open obstruction, keeping
+control of the full homeomorphism group. -/
+public theorem escape_from_sequence [Countable G] [Countable X] [Infinite X]
+    {D : Set X} {R : X → X → Prop} (trans : ∀ x y : X, ∃ g : G, g • x = y)
+    (eqv : Equivalence R) (inv : ∀ (g : G) (x y : X), R x y → R (g • x) (g • y))
+    (fin : ∀ g : G, g ≠ 1 → {x ∈ D | R (g • x) x}.Finite)
+    {z : X} {c : X → Color} (u : ℕ → G) (r : Rich G c D)
+    (sep : @Separation X (coarse G c) R) (hz : (c z).2 = 0)
+    (bad : ∀ n, c ((u n)⁻¹ • z) = (2, 2))
+    (inj : ∀ x : X, ∃ N, InjOn (fun n ↦ u n • x) (Ici N))
+    (conv : ∀ x : X, Tendsto (fun n ↦ u n • x) atTop (@nhds X (coarse G c) x))
+    (marks : ∀ (a : G) (x : X), ∀ᶠ n in atTop, (c (a • u n • x)).2 = 0)
+    (P : TopologicalSpace X → Prop)
+    (keep : letI := coarse G c
+            ∀ F : Set (Ultrafilter X), ThinTopology.Hits F → P (ThinTopology.topology F)) :
+    ∃ t : TopologicalSpace X, P t ∧ PreconnectedSpace X ∧
       (∀ g : G, Continuous (fun x : X ↦ g • x)) ∧
       (∀ e : X ≃ₜ X, ∃ g : G, ∀ x, e x = g • x) ∧
-      ¬ CompactOpenHomeoGroup X := by
-  obtain ⟨c, u, r, sep, hz, bad, inj, conv, marks⟩ := escape_sequence hd trans fin esc
+      (∀ K : Set X, IsCompact K → K.Finite) ∧ ¬ CompactOpenHomeoGroup X := by
   let := coarse G c
-  have : T2Space X := coarse_t2 sep
   obtain ⟨p, hf, hl, hcat, ha, hmark⟩ := marker r z
   obtain ⟨q, hq, hq'⟩ := independent p
   let w (a : G) (x : X) (n : ℕ) := a • u n • x
@@ -127,8 +135,10 @@ public theorem escape_on [Countable G] [Countable X] [Infinite X] {D : Set X} (h
   have cont (g : G) : @Continuous X X (ThinTopology.topology F) (ThinTopology.topology F)
       (fun x ↦ g • x) := ThinTopology.continuous F (coarse_shift c g) (stable g)
   have contact := coarse_contact r
-  refine ⟨ThinTopology.topology F, ThinTopology.t2 F, connected_refinement contact hits, cont,
-    rigidity contact fin (coarse_shift c) free hits lim stable (trans z) hp hl hcat ha iso ?_,
+  refine ⟨ThinTopology.topology F, keep F hits, connected_refinement contact hits, cont,
+    rigidity eqv inv sep contact fin (coarse_shift c) free hits lim stable (trans z)
+      hp hl hcat ha iso ?_,
+    (fun _ ↦ ThinTopology.finite F count free),
     @obstruction G X _ _ (ThinTopology.topology F) cont
       (fun _ ↦ ThinTopology.finite F count free) u q
       (fun x ↦ ThinTopology.le_nhds F (hw x) ((conv x).mono_left hq))
@@ -143,5 +153,23 @@ public theorem escape_on [Countable G] [Countable X] [Infinite X] {D : Set X} (h
   change ¬(c ((u n)⁻¹ • z)).2 ≠ 2
   rw [bad]
   simp
+
+/-- Use an escaping inverse test to realise the action with discontinuous inversion. -/
+public theorem escape_on [Countable G] [Countable X] [Infinite X] {D : Set X} (hd : D.Infinite)
+    (trans : ∀ x y : X, ∃ g : G, g • x = y)
+    (fin : ∀ g : G, g ≠ 1 → {x ∈ D | g • x = x}.Finite)
+    {z : X} (esc : Escape G z) :
+    ∃ (_ : TopologicalSpace X), T2Space X ∧ PreconnectedSpace X ∧
+      (∀ g : G, Continuous (fun x : X ↦ g • x)) ∧
+      (∀ e : X ≃ₜ X, ∃ g : G, ∀ x, e x = g • x) ∧
+      ¬ CompactOpenHomeoGroup X := by
+  obtain ⟨c, u, r, sep, hz, bad, inj, conv, marks⟩ := escape_sequence hd trans fin esc
+  let := coarse G c
+  have : T2Space X := coarse_t2 sep
+  obtain ⟨t, ht, hp, hc, he, _, hn⟩ := escape_from_sequence (R := Eq) trans
+    ⟨fun _ ↦ rfl, Eq.symm, Eq.trans⟩ (fun g _ _ h ↦ congrArg (fun x ↦ g • x) h)
+    fin u r separation_eq (show (c z).2 = 0 by rw [hz]) bad inj conv marks
+    (fun t ↦ @T2Space X t) (fun F _ ↦ ThinTopology.t2 F)
+  exact ⟨t, ht, hp, hc, he, hn⟩
 
 end TopologyByExample.OpenProblems.Resolved.ContactRigid

@@ -182,24 +182,43 @@ theorem unswappable : ∃ x y : Word, ∀ g : G, g • x = y → g • y ≠ x :
   rw [← hz]
   exact he
 
-/-- Every permutation other than the identity moves all but finitely many words
-in one infinite set. Use distinct letters on larger and larger finite blocks. -/
-theorem sparse_fixed : ∃ D : Set Word, D.Infinite ∧
-    ∀ g : G, g ≠ 1 → {x ∈ D | g • x = x}.Finite := by
+/-- Identification of letters zero and one in each position. -/
+def paired (x y : Word) : Prop := ∀ s, x.val s - 1 = y.val s - 1
+
+theorem paired_ne : ∃ x y : Word, x ≠ y ∧ paired x y := by
+  let k := swap (0,0) (1,0)
+  refine ⟨word 1, word k, ?_, ?_⟩
+  · intro he
+    have h : (0 : ℕ) = 1 := congrArg (fun w : Word ↦ w.val (0,0)) he
+    exact zero_ne_one h
+  intro s
+  change s.1 - 1 = (Equiv.swap ((0,0) : Site) (1,0) s).1 - 1
+  by_cases hs : s = (0,0)
+  · rw [hs, Equiv.swap_apply_left]; rfl
+  by_cases ht : s = (1,0)
+  · rw [ht, Equiv.swap_apply_right]; rfl
+  rw [Equiv.swap_apply_of_ne_of_ne hs ht]
+
+/-- Distinct letters on increasing finite blocks still separate every permutation
+eventually, even after identifying the two lowest letters. -/
+theorem sparse_paired : ∃ D : Set Word, D.Infinite ∧
+    ∀ g : G, g ≠ 1 → {x ∈ D | paired (g • x) x}.Finite := by
   obtain ⟨i, hi⟩ := Countable.exists_injective_nat Site
   have small (n : ℕ) : (i ⁻¹' Iic n).Finite := (finite_Iic n).preimage hi.injOn
   let a : Site := (0, 0)
   have pick (n : ℕ) : ∃ w : Word, ∀ s : Site, i s ≤ n ∨ s = a →
-      w.val s = Nat.pair n (i s) := by
-    obtain ⟨k, hk⟩ := patch (insert a (small n).toFinset) (fun s ↦ Nat.pair n (i s))
-    refine ⟨word k, fun s hs ↦ hk s ?_⟩
+      w.val s - 1 = Nat.pair n (i s) := by
+    obtain ⟨k, hk⟩ := patch (insert a (small n).toFinset) (fun s ↦ Nat.pair n (i s) + 1)
+    refine ⟨word k, fun s hs ↦ ?_⟩
+    change (k.val s).1 - 1 = _
+    rw [hk s, Nat.add_sub_cancel]
     rw [Finset.mem_insert, Finite.mem_toFinset]
     exact hs.symm
   choose w hw using pick
   have inj : Function.Injective w := by
     intro n m he
     have h := (hw n a (.inr rfl)).symm.trans
-      ((congrArg (fun z : Word ↦ z.val a) he).trans (hw m a (.inr rfl)))
+      ((congrArg (fun z : Word ↦ z.val a - 1) he).trans (hw m a (.inr rfl)))
     simpa using congrArg (fun k ↦ (Nat.unpair k).1) h
   refine ⟨range w, infinite_range_of_injective inj, ?_⟩
   intro g hg
@@ -209,10 +228,15 @@ theorem sparse_fixed : ∃ D : Set Word, D.Infinite ∧
   apply ((finite_Iic (max (i s) (i ((g⁻¹).val s)))).image w).subset
   rintro _ ⟨⟨n, rfl⟩, he⟩
   refine ⟨n, show n ≤ _ from le_of_not_gt fun hn ↦ ?_, rfl⟩
-  have he' : (w n).val ((g⁻¹).val s) = (w n).val s :=
-    congrArg (fun z : Word ↦ z.val s) he
+  have he' : (w n).val ((g⁻¹).val s) - 1 = (w n).val s - 1 := he s
   rw [hw n _ (.inl (max_lt_iff.mp hn).2.le), hw n _ (.inl (max_lt_iff.mp hn).1.le)] at he'
   exact hs (hi (by simpa using congrArg (fun k ↦ (Nat.unpair k).2) he'))
+
+theorem sparse_fixed : ∃ D : Set Word, D.Infinite ∧
+    ∀ g : G, g ≠ 1 → {x ∈ D | g • x = x}.Finite := by
+  obtain ⟨D, hd, hf⟩ := sparse_paired
+  refine ⟨D, hd, fun g hg ↦ (hf g hg).subset ?_⟩
+  exact fun x hx ↦ ⟨hx.1, by rw [hx.2]; exact fun _ ↦ rfl⟩
 
 end
 

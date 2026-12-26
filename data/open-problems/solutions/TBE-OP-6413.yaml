@@ -1,0 +1,17 @@
+problem_id: TBE-OP-6413
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FinitaryWords.op6413
+points: 120
+notes: >-
+  Use finitary permutations of a word and projective transformations over the algebraic
+  closure of the field with three elements. Every element has finite order and fixes some
+  point. At a fixed projective coordinate, words agreeing after merging letters zero and
+  one have intersecting neighbourhoods but are distinguished by regular opens. Control of
+  the full homeomorphism group follows from dense agreement with a single group element.
+  The topology has only finite compact sets, and inversion fails to preserve convergence
+  to the identity along a free ultrafilter.
