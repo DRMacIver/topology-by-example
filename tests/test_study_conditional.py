@@ -1,7 +1,6 @@
 """Conditional study contexts remain separate, cited and checked independently.
 
-Synthetic compiler calls below are explicit test doubles. No fixture output is
-mathematical verification evidence; the coordinator runs the real Lean acceptance.
+No fixture output is mathematical verification evidence.
 """
 from dataclasses import replace
 import importlib.util

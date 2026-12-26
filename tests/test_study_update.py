@@ -187,6 +187,21 @@ def test_bare_proof_uses_only_the_unguarded_reconstruction_rules(study, toy, tmp
     assert '111' not in witnessed(out)
 
 
+@pytest.mark.parametrize('kind', ['inventory', 'recipes'])
+def test_unreadable_seeds_remove_the_checked_status_of_the_previous_run(study, toy, tmp_path, kind):
+    out, path = tmp_path / 'run', tmp_path / 'seeds'
+    option = {'inventory_path' if kind == 'inventory' else 'recipes_file': path}
+    path.write_text(json.dumps({'properties': PROPS, 'rows': []}) if kind == 'inventory' else 's110\n')
+    assert run(study, out, toy, verify=True, **option)['counts']['checked_patterns'] == 3
+    path.write_text('{' if kind == 'inventory' else 'sum(s110')
+    with pytest.raises(ValueError):
+        run(study, out, toy, verify=True, **option)
+    saved = json.loads((out / 'run.json').read_text())
+    assert saved['status'] == 'failed' and saved['error']
+    assert saved['counts']['checked_patterns'] == 0
+    assert saved['verification'] == {'status': 'not-checked'}
+
+
 def test_saved_queries_require_ambient_even_for_complete_patterns(toy, tmp_path):
     path = tmp_path / 'old.json'
     del toy.spaces['s001'].values['gamma']

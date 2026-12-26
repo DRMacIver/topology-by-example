@@ -148,7 +148,8 @@ def _recipe_requests(content, properties, recipe_paths, inventory_path, assumpti
 
     canonical_origin = 'canonical-space:' + input_digest(content)
     for sid in sorted(content.spaces):
-        add(sid, canonical_origin)
+        if not solution_ids(sid):  # carriers of proved statements keep the origin that asked for them
+            add(sid, canonical_origin)
     if inventory_path:
         loaded = _load_study_inventory(content, inventory_path, assume=assumptions)
         if loaded.properties != tuple(properties):
@@ -238,8 +239,8 @@ def _prime_rows(search, baseline):
 
     New guarded rules conservatively disable this optimization. Existing family
     facts, conditions, case identities and transitive named dependencies all
-    participate; unknown coordinates are preserved. Proof export still cold
-    reconstructs in its own content view with explicit axiom binders.
+    participate; unknown coordinates are preserved. Verification still replays
+    each recipe in its own content view.
     """
     started = time.monotonic()
     result = {'eligible_rows': 0, 'primed_rows': 0, 'changed_named_spaces': [], 'status': 'disabled'}
@@ -403,8 +404,8 @@ def _retained_context(output, cid, previous, content, properties, candidates, ba
                       lean_dir, ambient=()):
     """Expose unselected history and count only independently current evidence.
 
-    This path never expands, renders or invokes Lean. It validates the same exact
-    proof artifacts as the read-only ZFC baseline validator. Old or damaged
+    This path never expands, renders or invokes Lean. It validates the same recipe
+    evidence as the read-only ZFC baseline validator. Old or damaged
     records remain visible with no current checked-row credit.
     """
     entry = dict(previous, selected=False, status='historical', evidence_state='stale',

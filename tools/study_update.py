@@ -267,22 +267,32 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
             raise ValueError("refusing to overwrite unmanaged study output files")
         if previous is not None and previous.get("context") != context:
             raise ValueError("study id, ordered properties or module context changed; use a separate output directory")
-        previous_recipes = []
-        if previous and _matches(output, previous.get("artifacts", {}).get("recipes")):
-            previous_recipes = _read(output / "recipes.json").get("recipes", [])
-        supplied = {path: load_recipe_file(path) for path in recipe_paths}
-        solutions = set(requested_solutions(
-            [entry["recipe"] for entry in previous_recipes]
-            + [name for recipes in supplied.values() for name in recipes], inventory_path))
-        if previous:
-            # The search checkpoint can precede the first recipes.json.
-            solutions.update(previous["inputs"].get("solutions", ()))
-        solutions = sorted(solutions)
-        original = content
-        if solutions and original is None:
-            original = load_content(content_dir)
-        catalogue = fresh_catalogue(original) if solutions else None
-        inputs = _inputs(input_paths, content_dir, content, lean_dir, solutions=solutions, catalogue=catalogue)
+        try:
+            previous_recipes = []
+            if previous and _matches(output, previous.get("artifacts", {}).get("recipes")):
+                previous_recipes = _read(output / "recipes.json").get("recipes", [])
+            supplied = {path: load_recipe_file(path) for path in recipe_paths}
+            solutions = set(requested_solutions(
+                [entry["recipe"] for entry in previous_recipes]
+                + [name for recipes in supplied.values() for name in recipes], inventory_path))
+            if previous:
+                # The search checkpoint can precede the first recipes.json.
+                solutions.update(previous["inputs"].get("solutions", ()))
+            solutions = sorted(solutions)
+            original = content
+            if solutions and original is None:
+                original = load_content(content_dir)
+            catalogue = fresh_catalogue(original) if solutions else None
+            inputs = _inputs(input_paths, content_dir, content, lean_dir, solutions=solutions, catalogue=catalogue)
+        except BaseException as exc:
+            # Unreadable inputs leave the saved results without current credit.
+            if previous is not None:
+                _save_run(output, dict(
+                    previous, status="interrupted" if isinstance(exc, KeyboardInterrupt) else "failed",
+                    error={"type": type(exc).__name__, "message": str(exc)},
+                    counts=dict(previous.get("counts", {}), checked_patterns=0),
+                    verification={"status": "not-checked"}))
+            raise
         digest = json_digest(inputs)
         timings = {"fingerprint": time.monotonic() - started}
         run = dict(previous or {}, format=FORMAT, context=context, inputs=inputs,

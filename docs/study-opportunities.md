@@ -88,8 +88,8 @@ uv run python tools/study_opportunities.py \
 
 This option applies the study's conditional-resolution priority mechanically.
 It requires a current checked ZFC run and a completed conditional run bound to
-that same baseline. The reporter independently validates each context's exact
-compiled witness evidence without compiling or modifying either run. Stale,
+that same baseline. The reporter independently replays each context's recipe
+evidence without modifying either run. Stale,
 damaged or merely generated context results retain no checked credit. Changed
 parent inputs require refreshing the conditional run first.
 
