@@ -17,6 +17,7 @@ from ..content import expr_str
 from ..construction_queries import parse_recipe
 from ..pair_coverage import constructions
 from ..recipe_validation import validate_unconditional_recipe
+from .examples import universal
 from .theory import applies, embeddings, qualifiers
 
 RECIPES = REPO_ROOT / 'notes/subspaces/query-recipes.tsv'
@@ -123,7 +124,7 @@ def load_recipes(stream):
         yield Recipe(r['ambient'], r['subspace'], goals)
 
 
-def structural_embedding(x, y, kb):
+def structural_embedding(x, y, kb, source_facts=None):
     """Recover one embedding, never taking the union of two sets of qualifiers."""
     ambient, subspace = parse_recipe(x), parse_recipe(y)
     if ambient == subspace:
@@ -137,6 +138,10 @@ def structural_embedding(x, y, kb):
     for rule in embeddings(kb['concrete_relations']):
         if rule['target'] == x and rule['source'] == y and applies(rule, (), {}):
             return rule['id'], tuple(qualifiers(rule))
+    if source_facts is not None:
+        for inc in universal({y: source_facts}, kb):
+            if inc.ambient == x:
+                return inc.reference.removeprefix('query/'), tuple(inc.signs.split())
     raise ValueError(f'No unconditional embedding rule for {y} in {x}')
 
 
@@ -148,7 +153,7 @@ def replay_recipes(content, ordinary, profiles, kb, recipes):
         validate_unconditional_recipe(content, parse_recipe(op))
     rows = constructions(content, ordinary, profiles, operands)
     for r in recipes:
-        name, signs = structural_embedding(r.ambient, r.subspace, kb)
+        name, signs = structural_embedding(r.ambient, r.subspace, kb, rows[r.subspace])
         for pair in r.goals:
             for signed, key in zip(pair, (r.ambient, r.subspace), strict=True):
                 fact = signed.removeprefix('~')[2:], not signed.startswith('~')

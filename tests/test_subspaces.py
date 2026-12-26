@@ -164,6 +164,14 @@ def test_search_and_recipe_filtering():
         search.structural_embedding(recipe.ambient, recipe.subspace, kb)
     del rules[0]['embed_guard']
     assert search.structural_embedding(recipe.ambient, recipe.subspace, kb) == ('slice', ())
+    kb['universal_relations'] = [dict(id='into-line', relation='embeds',
+                                     universal_space=dict(kind='named', id='real-line'),
+                                     required_props=['embeddable-in-real-line'])]
+    for facts in (set(), {('embeddable-in-real-line', False)}):
+        with pytest.raises(ValueError, match='unconditional'):
+            search.structural_embedding('real-line', 'alternating-line', kb, facts)
+    assert search.structural_embedding('real-line', 'alternating-line', kb,
+                                       {('embeddable-in-real-line', True)}) == ('into-line', ())
     with pytest.raises(ValueError):
         search.query('Y.p', 'X.q')
     with pytest.raises(ValueError):
