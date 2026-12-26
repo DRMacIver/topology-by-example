@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2843
+resolution: equivalent
+equivalent_to: TBE-OP-2193
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.georgeMasonTopologicalVectorSpaceBasicallyHomogeneous_iff
+notes: >-
+  Removing the empty set from a basis preserves the basis property.
+  This identifies the two formulations of basic homogeneity for real
+  topological vector spaces. The general question remains open.
