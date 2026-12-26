@@ -34,16 +34,9 @@ variable {M N : CTM.{u}} {P Q : ForcingPoset M.carrier} {R : ForcingPoset N.carr
 namespace Request
 
 /-- Ask if the generic filter meets the actual ground code of a Boolean value. -/
-def detect (a : P.completion) : Request P where
-  sign := true
-  formula := .bex 0 (.mem 0 2)
-  env := envCons (gDot P.P P.one) (fun _ => check P.one (P.openCode a.val))
-  mem
-    | 0 => gDot_mem P
-    | _ + 1 => check_mem P.one_mem (mem_completion.mp a.property)
-  name
-    | 0 => isName_gDot P.one_mem_P
-    | _ + 1 => isName_check P.one_mem_P _
+def detect (a : P.completion) : Request P :=
+  .ofNames (.bex 0 (.mem 0 2))
+    (P.genericName.cons fun _ ↦ P.checkName (mem_completion.mp a.property))
 
 theorem detect_delta0 (a : P.completion) : ZFFormula.IsDelta0Formula (detect a).formula :=
   .bex 0 (.mem 0 2)
@@ -63,9 +56,7 @@ theorem detect_holds (a : P.completion) (hg : IsGeneric P G) :
   exact exists_congr fun _ => and_congr_left' (mem_genericSet hg.subset)
 
 theorem detect_value (a : P.completion) : (detect a).value = a := by
-  apply eq_of_point
-  intro G hg
-  rw [Request.point_value _ hg, detect_holds _ hg]
+  forcing_ext G hg [detect_holds _ hg]
 
 end Request
 
@@ -80,8 +71,7 @@ theorem observe_value : (observe i rs).value = i.internalHom (value rs) :=
 
 theorem observe_holds (hh : IsGeneric Q H) :
     (observe i rs).Holds H ↔ Holds rs (i.preimage H) := by
-  rw [observe, Request.detect_holds _ hh, ← point_value rs (i.preimage_isGeneric hh)]
-  exact i.evaluates_values hh _
+  rw [observe, Request.detect_holds _ hh, i.point_internalHom, point_value]
 
 /-- The observation method still works after enlarging the ground.
 The observed answers belong to the original ground's extension. -/

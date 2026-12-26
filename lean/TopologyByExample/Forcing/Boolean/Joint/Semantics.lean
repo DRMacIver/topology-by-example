@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Joint.Meet
+public import TopologyByExample.Forcing.Boolean.Semantics
 
 /-!
 # Joint certificates over a countable transitive model
@@ -31,30 +31,17 @@ variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {p : ZFSet.{u}}
 
 theorem forced_iff_generics (hp : p ∈ P.P) :
     Forced rs p ↔ ∀ G, IsGeneric P G → p ∈ G → Holds rs G := by
-  rw [forced_iff rs hp, ForcingPoset.le_iff_point]
-  exact forall_congr' fun _ => forall_congr' fun hg =>
-    imp_congr (hg.point_atCondition hp) (point_value rs hg)
+  simp only [forced_iff rs hp, ForcingPoset.le_iff_point, forcing_simps]
 
 theorem value_le_iff_generics :
     value rs ≤ value ts ↔ ∀ G, IsGeneric P G → Holds rs G → Holds ts G := by
-  rw [ForcingPoset.le_iff_point]
-  exact forall_congr' fun _ => forall_congr' fun hg =>
-    imp_congr (point_value rs hg) (point_value ts hg)
+  simp only [ForcingPoset.le_iff_point, forcing_simps]
 
 /-- One filter satisfies the whole list precisely when one condition
 forces the whole list. -/
 theorem exists_generic_iff :
     (∃ G, IsGeneric P G ∧ Holds rs G) ↔ ∃ p, Forced rs p := by
-  constructor
-  · rintro ⟨G, hg, he⟩
-    apply (value_ne_bot_iff rs).mp
-    intro hb
-    have ht := (point_value rs hg).mpr he
-    rw [hb, map_bot] at ht
-    exact ht
-  · rintro ⟨p, hp⟩
-    obtain ⟨G, hg, he⟩ := exists_generic M P hp.1
-    exact ⟨G, hg, (forced_iff_generics rs hp.1).mp hp G hg he⟩
+  simp only [← value_ne_bot_iff, ForcingPoset.ne_bot_iff_point, forcing_simps, exists_prop]
 
 theorem value_ne_bot_iff_exists_generic :
     value rs ≠ ⊥ ↔ ∃ G, IsGeneric P G ∧ Holds rs G :=

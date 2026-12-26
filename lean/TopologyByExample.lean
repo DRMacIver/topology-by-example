@@ -282,6 +282,7 @@ public import TopologyByExample.Forcing.Boolean.Joint.Diagram
 public import TopologyByExample.Forcing.Boolean.Joint.Earlier
 public import TopologyByExample.Forcing.Boolean.Joint.EarlierExamples
 public import TopologyByExample.Forcing.Boolean.Joint.Meet
+public import TopologyByExample.Forcing.Boolean.Joint.Names
 public import TopologyByExample.Forcing.Boolean.Joint.Observe
 public import TopologyByExample.Forcing.Boolean.Joint.Recipe
 public import TopologyByExample.Forcing.Boolean.Joint.Request
@@ -310,6 +311,7 @@ public import TopologyByExample.Forcing.Boolean.Label.Relabel
 public import TopologyByExample.Forcing.Boolean.Label.Selection
 public import TopologyByExample.Forcing.Boolean.Label.Table
 public import TopologyByExample.Forcing.Boolean.Label.Total
+public import TopologyByExample.Forcing.Boolean.Language
 public import TopologyByExample.Forcing.Boolean.Lottery.Atomic
 public import TopologyByExample.Forcing.Boolean.Lottery.Coin
 public import TopologyByExample.Forcing.Boolean.Lottery.Pack
@@ -329,6 +331,8 @@ public import TopologyByExample.Forcing.Boolean.Marked.Push
 public import TopologyByExample.Forcing.Boolean.Marked.Question
 public import TopologyByExample.Forcing.Boolean.Matrix
 public import TopologyByExample.Forcing.Boolean.Mixing
+public import TopologyByExample.Forcing.Boolean.Name
+public import TopologyByExample.Forcing.Boolean.Point
 public import TopologyByExample.Forcing.Boolean.Poset
 public import TopologyByExample.Forcing.Boolean.Positive
 public import TopologyByExample.Forcing.Boolean.Presentation
@@ -347,6 +351,7 @@ public import TopologyByExample.Forcing.Boolean.Quotient.Image
 public import TopologyByExample.Forcing.Boolean.Quotient.Lift
 public import TopologyByExample.Forcing.Boolean.Quotient.Poset
 public import TopologyByExample.Forcing.Boolean.Quotient.Projection
+public import TopologyByExample.Forcing.Boolean.Quotient.Quantifiers
 public import TopologyByExample.Forcing.Boolean.Quotient.Reduction
 public import TopologyByExample.Forcing.Boolean.Quotient.Separated
 public import TopologyByExample.Forcing.Boolean.Quotient.Surjection
@@ -366,6 +371,7 @@ public import TopologyByExample.Forcing.Boolean.Recipe
 public import TopologyByExample.Forcing.Boolean.RegularOpen
 public import TopologyByExample.Forcing.Boolean.Replay
 public import TopologyByExample.Forcing.Boolean.Retraction
+public import TopologyByExample.Forcing.Boolean.Semantics
 public import TopologyByExample.Forcing.Boolean.Small
 public import TopologyByExample.Forcing.Boolean.Steps
 public import TopologyByExample.Forcing.Boolean.Strict

@@ -35,16 +35,9 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {P : ForcingPoset M}
 
 /-- Ask whether the generic is absent from the ground powerset of
 the forcing conditions. -/
-def strict (P : ForcingPoset M) : Request P where
-  sign := false
-  formula := .mem 0 1
-  env := envCons (gDot P.P P.one) (fun _ => check P.one (powersetIn M P.P))
-  mem
-    | 0 => gDot_mem P
-    | _ + 1 => check_mem P.one_mem (powersetIn_mem P.P_mem)
-  name
-    | 0 => isName_gDot P.one_mem_P
-    | _ + 1 => isName_check P.one_mem_P _
+def strict (P : ForcingPoset M) : Request P :=
+  (Request.ofNames (.mem 0 1)
+    (P.genericName.cons fun _ ↦ P.checkName (powersetIn_mem P.P_mem))).flip
 
 theorem strict_holds_iff_new (hg : IsGeneric P G) :
     (strict P).Holds G ↔ genericSet P G ∉ M := by
@@ -74,9 +67,6 @@ theorem strict_value_iff :
     exact ⟨G, hg, (holds_cons _ _).mpr ⟨(strict_holds_iff hg).mpr hs.1, hs.2⟩⟩
 
 theorem strict_value_of_splits (h : Q.Splits) : value (strict Q :: rs) = value rs := by
-  apply ForcingPoset.eq_of_point
-  intro G hg
-  rw [point_value _ hg, point_value _ hg, holds_cons,
-    and_iff_right ((strict_holds_iff_new hg).mpr (h.not_mem hg))]
+  forcing_ext G hg [holds_cons, (strict_holds_iff_new hg).mpr (h.not_mem hg), true_and]
 
 end TopologyByExample.Forcing.Joint

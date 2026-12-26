@@ -62,6 +62,41 @@ theorem reduces_iff_mem_retract (hq : q ∈ Q.P) :
   exact ⟨fun ⟨s, hs, hsr, hsq⟩ ↦ ⟨Q.cond s hs, hsr, hsq⟩,
     fun ⟨s, hsr, hsq⟩ ↦ ⟨_, (OrderDual.ofDual s).property, hsr, hsq⟩⟩
 
+/-- A reduction whose image is weaker than the original condition computes the
+Boolean projection exactly. No separativity of either poset is needed. -/
+theorem retract_principal (hp : p ∈ P.P) (hq : q ∈ Q.P)
+    (hle : Q.Le q (apply i.fn p)) (hr : i.Reduces p q) :
+    retract i.values (RO.principal (Q.cond q hq)) = RO.principal (P.cond p hp) := by
+  refine le_antisymm ?_ (RO.principal_le_iff.mpr
+    ((mem_openCode hp).mp ((i.reduces_iff_mem_retract hq).mp hr)))
+  rw [retract_le_iff, i.values_cond hp]
+  exact RO.principal_mono hle
+
+/-- Compute the projection of an arbitrary open from the projections of its conditions.
+The image set may be presented by any relation defining the projection on the open. -/
+theorem retract_eq_generatedValue (a : Q.Values) {D : ZFSet.{u}}
+    (π : ZFSet.{u} → ZFSet.{u}) (hπ : ∀ q ∈ Q.P, π q ∈ P.P)
+    (hpr : ∀ q (hq : q ∈ Q.P),
+      retract i.values (RO.principal (Q.cond q hq)) = RO.principal (P.cond (π q) (hπ q hq)))
+    (hD : ∀ p, p ∈ D ↔ ∃ q ∈ Q.openCode a, π q = p) :
+    retract i.values a = P.generatedValue D := by
+  have hd : D ⊆ P.P := by
+    intro p hp
+    obtain ⟨q, hq, rfl⟩ := (hD p).mp hp
+    exact hπ q (openCode_subset _ hq)
+  apply eq_of_forall_ge_iff
+  intro b
+  rw [retract_le_iff, ← openCode_subset_iff, generatedValue_le_iff hd]
+  have key (q : ZFSet.{u}) (hq : q ∈ Q.P) :
+      q ∈ Q.openCode (i.values b) ↔ π q ∈ P.openCode b := by
+    rw [mem_openCode hq, ← RO.principal_le_iff, ← retract_le_iff, hpr,
+      RO.principal_le_iff, mem_openCode (hπ q hq)]
+  constructor
+  · intro h p hp
+    obtain ⟨q, hq, rfl⟩ := (hD p).mp hp
+    exact (key q (openCode_subset _ hq)).mp (h hq)
+  · exact fun h q hq ↦ (key q (openCode_subset _ hq)).mpr (h ((hD _).mpr ⟨q, hq, rfl⟩))
+
 theorem reduces_boolean_iff_mem_retract (ha : a ∈ Q.completion) :
     (Q.booleanEmbedding.comp i).Reduces p (Q.openCode a) ↔
       p ∈ P.openCode (retract i.values a) := by
@@ -89,6 +124,11 @@ def internalRetract : Q.completion →o P.completion where
 
 theorem internalRetract_adjoint : GaloisConnection i.internalRetract i.internalHom :=
   fun a b ↦ BooleanForcing.adjoint i.values a.val b.val
+
+theorem internalRetract_inf (b : Q.completion) (a : P.completion) :
+    i.internalRetract (b ⊓ i.internalHom a) = i.internalRetract b ⊓ a :=
+  Subtype.ext (retract_inf i.values b.val a.val)
+
 
 @[simp]
 theorem internalRetract_image (b : P.completion) :
