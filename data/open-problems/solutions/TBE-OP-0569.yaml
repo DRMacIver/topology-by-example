@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0569
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.BernoulliClasses.homeo_proved
+points: 180
+notes: >-
+  Yes for all parameters. A homeomorphism carrying one measure to the
+  other and its inverse witness mutual continuous images. This uses
+  the reduction prepared under Lucas Wiman's direction and the full
+  unit-equation proof for TBE-OP-1314. No uniform bound on the sizes of
+  the classes is asserted.

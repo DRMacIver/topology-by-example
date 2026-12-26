@@ -1,21 +1,22 @@
 /-
-Copyright (c) 2026 Lucas Wiman. All rights reserved.
+Copyright (c) 2026 Lucas Wiman, David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Lucas Wiman
+Authors: Lucas Wiman, David R. MacIver
 -/
 module
 public import TopologyByExample.OpenProblems.Resolved.Opit1MobiOrderedCpMauldin
+public import TopologyByExample.Theorems.SUnit.Transport
 public import Mathlib.RingTheory.Algebraic.Basic
 public import Mathlib.Algebra.Polynomial.Degree.SmallDegree
 
 /-!
-# Finite Bernoulli classes from the unit equation (work in progress)
+# Finite Bernoulli classes from the unit equation
 
 Problem TBE-OP-1314 (R. D. Mauldin, *Problems in topology arising from analysis*, Open Problems
 in Topology, Ch. 32, Problem 1.8, the continuous-image counterpart) asks whether, for every
 `r ∈ [0, 1]`, only finitely many `s ∈ [0, 1]` make the Bernoulli measures `μ(r)` and `μ(s)` on
-`{0, 1}^ℕ` continuous images of each other. This file reduces that question to an arithmetic
-finiteness statement and does not prove it.
+`{0, 1}^ℕ` continuous images of each other. This file resolves the question via the two-term unit
+equation for number fields.
 
 A continuous image of `μ(s)` onto `μ(r)` gives an integer polynomial `p` with `p(s) = r` and
 `p(0), p(1) ∈ {0, 1}`. At a transcendental `r` this forces `s ∈ {r, 1 - r}`
@@ -24,7 +25,7 @@ A continuous image of `μ(s)` onto `μ(r)` gives an integer polynomial `p` with 
 finiteness of the solutions of the unit equation `a + b = 1` in that ring, a consequence of the
 `S`-unit theorem for number fields, gives the catalogue statement (`finite_of_unit_equation`),
 and also the finiteness of each topological equivalence class, problem TBE-OP-0569
-(`homeo_finite_of_unit_equation`). The hypothesis `H` of both is not proved here.
+(`homeo_finite_of_unit_equation`). The two final theorems apply the unit equation.
 
 ## Main results
 
@@ -36,11 +37,12 @@ and also the finiteness of each topological equivalence class, problem TBE-OP-05
 * `homeo_finite_of_unit_equation`: the same hypothesis implies
   `MauldinCantorMeasureHomeoClassFinite`.
 
-The proofs were written by an AI model (OpenAI's Codex, GPT-6.2 Astra) and checked by Claude
-agents and by Lean; the corollary for TBE-OP-0569 was added when the file was moved here.
+The original reduction proofs were written by an AI model (OpenAI's Codex, GPT-6.2 Astra) and
+checked by Claude agents and by Lean.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-Lucas Wiman (lucaswiman).
+The reduction and the corollary for homeomorphisms were prepared by Claude (Anthropic's AI
+model) working under the direction of Lucas Wiman (lucaswiman). The application of the S-unit
+theorem was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -48,7 +50,7 @@ Lucas Wiman (lucaswiman).
 open Set Polynomial TopologyByExample.OpenProblems.Opit1MobiOrderedCpMauldin
 open TopologyByExample.OpenProblems.Solutions.TbeOp1750
 
-namespace TopologyByExample.Wip.TbeOp1314Reduction
+namespace TopologyByExample.OpenProblems.Solutions.BernoulliClasses
 
 private def poly : Test → ℤ[X]
   | .leaf b => if b then 1 else 0
@@ -157,7 +159,7 @@ private theorem endpoint_image {r s : ℝ} (hr : r = 0 ∨ r = 1) (h : Bernoulli
     rw [Int.cast_one, hp] at ho
     rcases h1 with h | h <;> simp_all
 
-/-- The outstanding arithmetic finiteness statement suffices for the full catalogue claim. -/
+/-- The arithmetic finiteness statement suffices for the full catalogue claim. -/
 theorem finite_of_unit_equation
     (H : ∀ r : ℝ, IsAlgebraic ℤ r → 0 < r → r < 1 →
       {a : factorRing r | IsUnit a ∧ IsUnit (1 - a)}.Finite) :
@@ -189,4 +191,12 @@ theorem homeo_finite_of_unit_equation
   exact ⟨hs0, hs1, ⟨h, hp⟩,
     ⟨h.symm, pushforward_iff.mpr ⟨h.symm.continuous, preserves_symm h hp'⟩⟩⟩
 
-end TopologyByExample.Wip.TbeOp1314Reduction
+/-- TBE-OP-1314. Every mutual continuous image class of Bernoulli measures is finite. -/
+theorem proved : MauldinCantorMeasureMutualContClassFinite :=
+  finite_of_unit_equation (fun r hr _ _ ↦ UnitEquation.finite_factorRing r hr)
+
+/-- TBE-OP-0569. Every homeomorphism class of Bernoulli measures is finite. -/
+theorem homeo_proved : MauldinCantorMeasureHomeoClassFinite :=
+  homeo_finite_of_unit_equation (fun r hr _ _ ↦ UnitEquation.finite_factorRing r hr)
+
+end TopologyByExample.OpenProblems.Solutions.BernoulliClasses
