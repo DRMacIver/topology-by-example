@@ -1456,6 +1456,18 @@
     {
       "recipe": "odd-sphere-blow-up-suspension",
       "pattern": "0111100001000001011"
+    },
+    {
+      "recipe": "circle-handle-blow-up-icosahedral",
+      "pattern": "0000000000100001011"
+    },
+    {
+      "recipe": "circle-handle-blow-up-higman",
+      "pattern": "0000100000100001011"
+    },
+    {
+      "recipe": "circle-handle-blow-up-suspension",
+      "pattern": "0010100000000001011"
     }
   ]
 }
