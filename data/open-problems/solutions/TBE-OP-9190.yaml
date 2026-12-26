@@ -8,10 +8,12 @@ model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Resolved.op9190
 points: 10
 notes: >-
-  Index triple arrows by (n,c) in the product of the naturals with Cantor space. Nearby
-  middle points converge to all three points at the same height. The space is locally
-  compact and totally disconnected, but every clopen set meeting a fibre contains that
-  fibre. Put h = nt at height t. Give a new point p the least neighbourhood {p} ∪ {h <
-  1}. This non-T₁ space is locally compact and has p as a dispersion point, hence is
-  biconnected. The function max(1,h) extends continuously by setting its value to 1 at
-  p. It is unbounded, ruling out pseudocompactness and strong connectedness.
+  Yes, such a space exists in ZFC. The space X constructed for TBE-OP-8266 is an
+  example.
+
+  A dispersion point of a connected space is a point whose removal leaves a totally
+  disconnected space. A space is strongly connected if every continuous real function on
+  it is constant.
+
+  X is locally compact and has a dispersion point. It also has an unbounded continuous
+  real function. This function is not constant, so X is not strongly connected.

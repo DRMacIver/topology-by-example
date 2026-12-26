@@ -2,7 +2,7 @@
 name: First homology over a Noetherian ring
 order: 1
 references:
-  - source: hatcher-algebraic-topology-ch2
+  - source: hatcher-algebraic-topology
     locator: '§2.2, pp. 149–150'
     note: 'Mayer–Vietoris for an open cover'
 status: lean

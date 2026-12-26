@@ -32,9 +32,11 @@ abbrev TripleArrow := unitInterval ×ₗ Fin 3
 
 namespace TripleArrow
 
-instance : TopologicalSpace TripleArrow := Preorder.topology _
+/-- The order topology. The instance is scoped, since `TripleArrow` unfolds to
+`unitInterval ×ₗ Fin 3`. -/
+scoped instance : TopologicalSpace TripleArrow := Preorder.topology _
 
-instance : OrderTopology TripleArrow := ⟨rfl⟩
+scoped instance : OrderTopology TripleArrow := ⟨rfl⟩
 
 /-- The common height of the three points in a chain. -/
 def height (x : TripleArrow) : unitInterval := (ofLex x).1
@@ -119,7 +121,7 @@ theorem exists_side (x : TripleArrow) :
       have hle : y ≤ height z := monotone_fst_ofLex (le_of_lt hz)
       exact lt_of_height_lt (lt_of_le_of_ne hle he.symm)
 
-instance : TotallySeparatedSpace TripleArrow := by
+scoped instance : TotallySeparatedSpace TripleArrow := by
   refine totallySeparatedSpace_iff_exists_isClopen.mpr fun x z hx ↦ ?_
   rcases lt_trichotomy (height x) (height z) with h | h | h
   · obtain ⟨y, hy, hy'⟩ := exists_between h

@@ -1717,6 +1717,11 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
 - `TopologyByExample/Axioms/TowerNumber.lean`: the tower number `𝔱` (`towerNumber`, with the
   ordinal `towerLength`): `ℵ₁ ≤ 𝔱 ≤ 𝔠`, `𝔱` is regular, and the continuum hypothesis implies
   `𝔱 = ℵ₁`. The axiom `𝔱 = ℵ₁` is stated as `towerNumber = Cardinal.aleph 1`.
+- `TopologyByExample/Theorems/SeparableCompressionSum.lean`: a submetrizable space has a separable
+  metrizable compression if it has density at most continuum, or if it has no closed discrete subset
+  of size continuum. A disjoint sum has one exactly when both summands do.
+  `TopologyByExample/Theorems/WeaklyLindelofCompression.lean` proves the same for weakly Lindelöf and
+  for pseudocompact submetrizable spaces.
 - Batch 3 of grid completion, `TopologyByExample/Theorems/`: `Submetrizable.lean` (submetrizable
   spaces are functionally Hausdorff), `ClosedDiscreteContinuum.lean` (Jones's lemma for a closed
   discrete set of cardinality `𝔠`), `Dowker.lean` (Ishikawa's characterisation; perfectly normal
@@ -2087,10 +2092,6 @@ arc connectedness of indiscrete locally arc-connected spaces.
 - `TopologyByExample/Theorems/CWSubmetrizable.lean`: every CW-complex is
   submetrizable, by a continuous injection into a normed space built by recursion
   on the dimension of the cells.
-- `Theorems/SeparableCompressionSum` gives a disjoint sum criterion for
-  separable metrizable compressions and constructs them from bounds on
-  density or closed discrete sets. `Theorems/WeaklyLindelofCompression`
-  treats weakly Lindelöf and pseudocompact spaces.
 - Compact connected CW-complexes: general results.
   - `TopologyByExample/Theorems/OrderRealizationCW.lean`: the geometric realization of a finite
     poset (`McCord.Realization`) is a finite CW-complex, one cell per chain.
@@ -2735,6 +2736,12 @@ game on a cofinite-point extension. `Spaces.CofiniteLineSums`
 uses two extensions of a sum of lines. `CofiniteLineHomology` and
 `CofiniteLineLoops` compute consequences of the two open charts, using
 `Theorems.TwoChartHolonomy` for the [countable group quotients](../content/families/cofinite-line-sums/results/countable-quotients.md).
+`Operators.CofinitePointPaths` treats injective paths and arcs,
+`CofinitePointCovers` countable networks and hereditary paracompactness,
+and `CofinitePointNeighborhoods` the neighbourhood game.
+`CofinitePointDouble` and `CofinitePointSymmetry` give the two open charts
+and the exchange of the added points. The remaining `Spaces.CofiniteLine*`
+modules prove the property values.
 
 ## Complete Erdős space
 
@@ -3221,6 +3228,17 @@ parts and compact countable open neighbourhoods.
   `InfiniteChainCompact` and `InfiniteChainPaths` detect compactness and path connectedness on the
   original space. `InfiniteChainCoSober` characterises co-sobriety and
   `InfiniteChainExamples` gives three [examples](../content/families/infinite-chain-extensions/index.md).
+
+### Triple arrows and a dispersion point
+
+* `Spaces.TripleArrow.Basic` describes the clopen subsets of the triple arrow,
+  the lexicographic product of the unit interval with a three-point chain.
+  `TripleArrow.Fibres` makes middle points of nearby copies converge to whole
+  chains, so that a clopen set contains every fibre it meets, and
+  `TripleArrow.LocalCompactness` finds compact neighbourhoods.
+* `Spaces.DispersionExtension` adds a point with a prescribed smallest
+  neighbourhood. `TripleArrow.Dispersion` combines the two in a locally compact
+  space with a dispersion point and an unbounded continuous real function.
 
 ### Subspaces of van Douwen’s space
 
@@ -4081,6 +4099,8 @@ on filter members. It gives an anticompact ω-Rothberger space
 without groupable ω-subcovers under CH. `Spaces/PairAlphaGapExample`
 gives an anticompact ω-Menger example in ZFC, and `Spaces/PairAlphaGapSeparation`
 proves that it is T₁, uncountable, hyperconnected and nowhere locally compact.
+`Spaces/GapFilterRetraction` shows that both examples admit a proper dense
+retract and fail the Baire property.
 
 ## Spaces determined by one restrictive property
 
@@ -4238,6 +4258,8 @@ General results extracted from solutions of open problems:
 
 ### Homology and networks
 
+- `Spaces/CircleTowerTD` exhibits each point of the two-sided tower of
+  circles as the difference of two open sets.
 - `Spaces/BooleanCharacterGroup` constructs the countable group of finite sums
   of coordinate projections and proves sequential discreteness for pointwise
   convergence of continuous additive maps from a compact group to a discrete group.

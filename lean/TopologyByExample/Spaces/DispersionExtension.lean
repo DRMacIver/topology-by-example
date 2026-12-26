@@ -14,9 +14,10 @@ public import TopologyByExample.Theorems.GridProperties
 Add a point to a totally disconnected space, giving it a least open
 neighbourhood by adjoining a prescribed open set E. The new space is
 connected when E meets every nonempty clopen set of the old space. It
-retains local compactness, since the least neighbourhood is compact. An
-unbounded continuous real function bounded above on E gives an unbounded
-continuous real function on the extension after truncation.
+retains local compactness, since the least neighbourhood is compact.
+If a continuous real function is unbounded above and stays below one on E,
+then its maximum with one extends continuously to the new point, so the
+extension is not pseudocompact.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/

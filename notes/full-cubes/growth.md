@@ -1815,10 +1815,11 @@ using the circle tower. The count at that point was **6,708,789,280**
 assignments on the fixed projection. With the additional weak local
 simple connectivity signs, replaying the same family without the
 dyadic chain gave **6,708,789,312**. Adding the local and separation properties of
-the tower raises this to **6,710,099,968**. This counts each assignment once,
-even if several constructions work.
+the tower raised this to **6,710,099,968**. Knowing that the circle tower
+is $T_D$ increases the count to **6,714,425,344**. Each assignment counts
+once, even if several constructions work.
 
-To reproduce the 6,710,099,968 assignments, omit the dyadic supplier from a copy of
+To reproduce the 6,714,425,344 assignments, omit the dyadic supplier from a copy of
 the current input list.
 
 ~~~sh

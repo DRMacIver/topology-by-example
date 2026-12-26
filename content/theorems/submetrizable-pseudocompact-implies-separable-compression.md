@@ -18,8 +18,7 @@ Take a coarser metric topology. Every continuous real-valued function
 for this topology is continuous for the original topology and hence
 bounded. The metric space is therefore pseudocompact.
 
-Every open cover in the metric topology has a locally finite open
-refinement. Since metric spaces are completely regular, only
-[finitely many members of the refinement are nonempty](pseudocompact-locally-finite-open.md).
-Thus the metric space is Lindelöf and hence
+Metric spaces are paracompact and Hausdorff, so this one is
+[compact](paracompact-locally-hausdorff-pseudocompact-implies-compact.md).
+It is therefore Lindelöf and hence
 [separable](lindelof-metrizable-implies-separable.md). $\blacksquare$

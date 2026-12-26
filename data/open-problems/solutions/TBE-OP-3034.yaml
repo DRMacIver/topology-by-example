@@ -1,16 +1,33 @@
 problem_id: TBE-OP-3034
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.BorelCountableSelections.borelPowers
-forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
-points: 30
-notes: >-
-  Under Borel’s conjecture, thinning open ω-covers to countable ones makes the Borel
-  selection hypothesis imply countability via Rothberger’s property. Each finite power
-  is countable, so one can cover its points in turn. A countermodel still requires
-  failure of the conclusion for some finite power.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.BorelCountableSelections.borelPowers
+    forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+    points: 30
+    notes: >-
+      Under Borel’s conjecture, thinning open ω-covers to countable ones makes the Borel
+      selection hypothesis imply countability via Rothberger’s property. Each finite power
+      is countable, so one can cover its points in turn. A countermodel still requires
+      failure of the conclusion for some finite power.
+  - resolution: equivalent
+    equivalent_to: TBE-OP-2627
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.BorelPowers.ordinary_iff_omega_powers
+    points: 30
+    notes: >-
+      Group ordinary covers into infinite blocks. In each block the finite unions of single
+      choices form a countable Borel ω-cover unless one union already suffices. Thus
+      ω-selections give ordinary selections. Conversely, for ω-covers on a finite power, use
+      one block for each positive m. Replace each member by its mth power to obtain ordinary
+      Borel covers of a larger power. Covering all m-tuples there covers every m-point set
+      together in the original power.
