@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.SplittingTrees.Branch
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.SplittingTrees.Front
+import TopologyByExample.Forcing.SplittingTrees.Split
 import all TopologyByExample.Forcing.SplittingTrees.ModelFusion
 
 /-!

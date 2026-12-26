@@ -3287,7 +3287,6 @@ public import TopologyByExample.Forcing.SplittingCompacta.TreeModels
 public import TopologyByExample.Forcing.SplittingCompacta.UniverseModels
 public import TopologyByExample.Forcing.SplittingTrees.Branch
 public import TopologyByExample.Forcing.SplittingTrees.Catching
-public import TopologyByExample.Forcing.SplittingTrees.Front
 public import TopologyByExample.Forcing.SplittingTrees.GuessBeside
 public import TopologyByExample.Forcing.SplittingTrees.Lines
 public import TopologyByExample.Forcing.SplittingTrees.ModelFusion
