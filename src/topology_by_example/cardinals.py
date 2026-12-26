@@ -363,6 +363,7 @@ _COMPACT_NUMBERS = ("compactCoveringNumber", "compactCofinality")
 _COVER_DEGREES = ("omegaLindelofDegree", "kLindelofDegree")
 _CLOSURE_DEGREES = ("weakLindelofDegree", "almostLindelofDegree")
 _SUM_MODULES = {
+    **dict.fromkeys(("openSetCount", "clopenCount", "regularOpenCount"), "OpenFamilySums"),
     **dict.fromkeys(_CLOSURE_DEGREES, "WeakCoverMaps"),
     **dict.fromkeys(("card", "weight", "density", "cellularity", "lindelofDegree", "character"), "Operators"),
     **dict.fromkeys(_COMPACT_NUMBERS, "CompactNumberMaps"),
@@ -473,6 +474,33 @@ def _network_laws():
         )
 
 
+def _refinement_laws():
+    """Cardinal invariants of the α-topology, including the actual finite size."""
+    namespace = "TopologyByExample.NowhereDenseRefinement."
+    module = "TopologyByExample.Operators.NowhereDenseRefinement"
+    for func, source in (
+        ("size", "Size"), ("card", "Cardinals"), ("density", "Cardinals"),
+        ("cellularity", "Cardinals"), ("piWeight", "Cardinals"),
+        ("regularOpenCount", "Covers"), ("clopenCount", "Covers"),
+        ("weakLindelofDegree", "Covers"), ("almostLindelofDegree", "Covers"),
+    ):
+        lemma = "mk_eq" if func == "size" else f"{func}_eq"
+        yield ConstructionCardinalLaw(
+            id=f"{func}-nowhere-dense-refinement", operator="nowhere-dense-refinement",
+            left=_res_fn(func), op="=", right=_arg_fn(0, func),
+            desc=f"{func}(Xα) = {func}(X)",
+            lean_lines=(f"have _cb := {namespace}{lemma} (X := ({{arg0}}))",),
+            lean_module=module + source,
+        )
+    yield ConstructionCardinalLaw(
+        id="piCharacter-nowhere-dense-refinement", operator="nowhere-dense-refinement",
+        left=_arg_fn(0, "piCharacter"), op="<=", right=_res_fn("piCharacter"),
+        desc="πχ(X) ≤ πχ(Xα)",
+        lean_lines=(f"have _cb := {namespace}piCharacter_le (X := ({{arg0}}))",),
+        lean_module=module + "Cardinals",
+    )
+
+
 def _coordinate_laws():
     modules = {**dict.fromkeys((*_COVER_DEGREES, *_COMPACT_NUMBERS), "CoverRetractions"),
                **dict.fromkeys(_CLOSURE_DEGREES, "WeakCoverMaps"),
@@ -566,6 +594,7 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
             ("weight", _max_term(_arg_fn(0, "card"), _arg_fn(0, "character")), "max(|X|, character(X))"),
         )
     ),
+    *_refinement_laws(),
     *_mixed_product_laws(),
     *_quasi_h_closed_laws(),
     *_coordinate_laws(),

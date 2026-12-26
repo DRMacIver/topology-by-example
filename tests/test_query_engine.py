@@ -767,6 +767,11 @@ def test_open_transfers_queries(real_kb_engine: QueryEngine) -> None:
         "forall(x, no-infinite-discrete-subspace(x) -> limit-point-compact(x))",
         "forall(x, y, ro(x) = aleph0 & ro(y) = aleph0 -> ro(x * y) = aleph0)",
         "forall(x, y, clop(x + y) = aleph0 -> clop(x) = aleph0)",
+        "forall(x, y, clop(x + y) = max(clop(x), clop(y)))",
+        "forall(x, y, ro(x + y) = max(ro(x), ro(y)))",
+        "forall(x, y, o(x + y) = max(o(x), o(y)))",
+        "forall(x, ro(x) = aleph0 & piw(x) = aleph0 -> countably-pracompact(x))",
+        "forall(x, ro(x) = aleph0 & piw(x) = aleph0 -> selectively-sequentially-pseudocompact(x))",
         "forall(x, countably-pracompact(x) & countable-sets-closed(x) -> finite(x))",
         "forall(x, y, compact-bounded(x) & compact-bounded(y) -> compact-bounded(x * y))",
         "forall(x, y, surjects(x, y) & compact-bounded(x) -> compact-bounded(y))",
@@ -791,6 +796,28 @@ def test_discrete_tail_countable_floor(real_kb_engine: QueryEngine) -> None:
         "forall(x, e(discrete-tail-extension(x)) = |x|)", sweep_axioms=False, timeout_ms=5000
     )
     assert result["status"] == "no"
+
+
+@pytest.mark.integration
+def test_refinement_queries(real_kb_engine: QueryEngine) -> None:
+    for query in (
+        "forall(x, |nowhere-dense-refinement(x)| = |x|)",
+        "forall(x, piw(nowhere-dense-refinement(x)) = piw(x))",
+        "forall(x, piCharacter(x) <= piCharacter(nowhere-dense-refinement(x)))",
+        "forall(x, d(nowhere-dense-refinement(x)) = d(x))",
+        "forall(x, c(nowhere-dense-refinement(x)) = c(x))",
+        "forall(x, wL(nowhere-dense-refinement(x)) = wL(x))",
+        "forall(x, aL(nowhere-dense-refinement(x)) = aL(x))",
+        "forall(x, clop(nowhere-dense-refinement(x)) = clop(x))",
+        "forall(x, ro(nowhere-dense-refinement(x)) = ro(x))",
+        "forall(x, nodec(nowhere-dense-refinement(x)))",
+        "forall(x, ro(x) = aleph0 -> sequentially-pseudocompact(x))",
+        "forall(x, o(x) = aleph0 -> markov-rothberger(x) & gamma-space(x))",
+        "forall(x, o(x) = aleph0 -> countable-dimensional(x) & sigma-compact(x))",
+        "forall(x, discrete(x) & projectively-sigma-compact(x) -> countable(x))",
+    ):
+        result = real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)
+        assert result["status"] == "yes", (query, result["status"])
 
 
 @pytest.mark.integration

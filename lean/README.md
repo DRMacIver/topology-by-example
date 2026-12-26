@@ -253,6 +253,17 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `SelectionProductsFromSums` and `HurewiczStrategicProduct` compare games,
   finite sums and products. `Operators/CocountableSelectionTest`,
   `CocountableGamma` and `CocountableHurewicz` treat co-countable extensions.
+  `Theorems/ProjectiveThresholds` calculates the critical cardinalities
+  for five projective properties. `ProjectiveClosed`, `ProjectiveExtent`
+  and `Operators/Projective*` apply the results to subspaces and extensions.
+  `Operators/NowhereDenseRefinement*` treats the α-topology, and
+  `Operators/CocountableRefinement*` studies the topology obtained by
+  deleting countable sets from opens. `Spaces/InitialSegmentRows*`
+  gives a countable topology with no dense set of isolated points.
+  `Theorems/CountableTopologySelections` and `FiniteCellularitySelections`
+  give selection results for small families of open and regular open sets.
+  `SelectionCone` and `Spaces/SequenceSelectionExamples` treat the
+  uniform cone and examples separating compactness conditions.
   At cardinality ℵ₁, `Theorems/CompactlyGeneratedAlephOne` and `Theorems/PseudoradialKC`
   prove pseudoradiality from two compactness tests. `Theorems/CountableBoxes`,
   `Theorems/SemiHausdorffOrbits` and `Theorems/OrbitCcc` bound the size or density
