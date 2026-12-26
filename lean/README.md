@@ -4228,3 +4228,6 @@ General results extracted from solutions of open problems:
 - `Spaces/UltrafilterSelection` uses the tower number to obtain a free ultrafilter
   with singleton selections. Its one-point extension of the integers has countable
   strong fan tightness and fails the Reznichenko property.
+- `Theorems/HittingFilter` constructs a filter under CH preserving finite blocks
+  of selectors. `Spaces/HittingFilterSpace` realises countable strong fan tightness
+  and the Reznichenko property without the Pytkeev property.
