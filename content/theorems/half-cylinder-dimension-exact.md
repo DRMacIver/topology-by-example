@@ -42,6 +42,7 @@ open sets $W_i\subseteq\bar p^{-1}(U_i)$ of multiplicity at most $n+1$
 covering the remainder. Their union contains the whole cylinder above
 some height, so contains the image of $s_m$ for large $m$.
 Thus the $s_m^{-1}(W_i)$ form an open shrinking of $(U_i)$ covering
-$I^{n+1}$ with multiplicity at most $n+1$. This contradicts the
-[lower bound for the cube](half-cylinder-cube-dimension.md).
+$I^{n+1}$ with multiplicity at most $n+1$. But $I^{n+1}$ has dimension at least $n+1$, as shown in the proof of the
+[lower bound for remainders over cubes](half-cylinder-cube-dimension.md),
+a contradiction.
 $\blacksquare$

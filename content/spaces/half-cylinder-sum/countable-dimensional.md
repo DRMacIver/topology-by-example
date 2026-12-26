@@ -4,6 +4,6 @@ status: lean
 lean: TopologyByExample.HalfCylinderSum.countableDimensional
 ---
 Each [remainder over a finite cube](../../theorems/half-cylinder-countable-dimensional.md)
-is a countable union of zero-dimensional subspaces. Taking all these
-pieces over the countably many summands gives a countable cover of
-$X$ by zero-dimensional subspaces. $\blacksquare$
+is countable-dimensional. The countably many summands cover $X$, so $X$ is
+[countable-dimensional](../../theorems/countable-dimensional-from-countable-cover.md).
+$\blacksquare$

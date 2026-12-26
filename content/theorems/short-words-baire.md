@@ -14,6 +14,6 @@ the [Baire property](../properties/baire.md).
 
 ## Proof
 
-Each member of a sequence of dense open sets is nonempty, so contains
-the [empty word](short-words-hyperconnected.md). Their intersection
-is therefore dense. $\blacksquare$
+The space is [hyperconnected](short-words-hyperconnected.md) and the
+empty word is [isolated](short-words-isolated.md). Hence it is
+[Baire](hyperconnected-isolated-point-implies-baire.md). $\blacksquare$
