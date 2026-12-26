@@ -109202,7 +109202,7 @@
       ],
       "source_id": "spm-bulletin-03",
       "locator": "Problem 2.1",
-      "axioms_or_forcing_note": "ZFC existence question; consistent examples exist under additional set-theoretic assumptions.",
+      "axioms_or_forcing_note": "ZFC existence question. Consistent examples are the discrete space of size ℵ₁ when 𝔟 > ℵ₁, and any perfectly normal countably compact noncompact space.",
       "status_notes": "Open in SPM Bulletin Issue 3 (2003); not settled by subsequent Scheepers-diagram advances. Formalization corrected on 2026-12-11 (issue #46). The covering property uses finite selections from countable open covers.",
       "rank": 3754,
       "id": "TBE-OP-3754"

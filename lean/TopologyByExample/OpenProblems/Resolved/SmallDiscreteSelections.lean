@@ -15,6 +15,9 @@ If the bounding number exceeds ℵ₁, the discrete space of size ℵ₁ admits
 finite selections eventually covering every point for sequences of countable
 covers. The singleton cover obstructs the full Menger property.
 
+The example appears in Bukovský's survey *Hurewicz properties, non distinguishing
+convergence properties and sequence selection properties* (2003).
+
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
 -/

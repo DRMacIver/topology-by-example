@@ -17,6 +17,9 @@ to its mth power. This is an ordinary cover of a larger finite power,
 and an ordinary selection covers every list of m points after projecting
 the choices back down.
 
+The passage from powers to ω-covers is Theorem 18 of Scheepers and Tsaban,
+*The combinatorics of Borel covers*.
+
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
 -/
