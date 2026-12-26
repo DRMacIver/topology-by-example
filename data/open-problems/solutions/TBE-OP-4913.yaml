@@ -21,11 +21,13 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.TightModel.op4913
     forcing_declaration: TopologyByExample.OpenProblems.Resolved.TightModel.certificate
     notes: >-
-      A countable support iteration over the constructible universe alternates Mathias forcing
-      with forcings for P-ideals on stationary domains and for names of spaces, and is followed
-      by forcing with a coherent Souslin tree. The two steps use the promise method of Eisworth,
-      Nyikos and Shelah and the selection argument of Dow and Tall in Hereditarily normal
-      manifolds, §§3–4. An Erdős–Rado bound on compact traces removes the need for square at
-      singular cardinals. In this model every countably tight completely normal compact
-      Hausdorff space is hereditarily paracompact. No large cardinal is used.
+      A countable support iteration over the constructible universe alternates Mathias
+      forcing with forcings for P-ideals on stationary domains and for names of spaces, and
+      is followed by forcing with a coherent Souslin tree. The two steps use the promise
+      method of Eisworth, Nyikos and Shelah and the selection argument of Dow and Tall in
+      Hereditarily normal manifolds, §§3–4. An Erdős–Rado bound on compact traces removes
+      the need for square at singular cardinals. In this model every countably tight
+      completely normal compact Hausdorff space is hereditarily paracompact. Dow and Tall
+      (Normality versus paracompactness in locally compact spaces) obtained the same
+      conclusion from a supercompact cardinal. No large cardinal is used here.
     points: 330
