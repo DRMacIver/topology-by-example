@@ -3056,6 +3056,8 @@ public import TopologyByExample.Theorems.AbelianCoinvariants
 public import TopologyByExample.Theorems.AbelianCoverHomology
 public import TopologyByExample.Theorems.AbelianCoverRanks
 public import TopologyByExample.Theorems.AdaptiveSelections
+public import TopologyByExample.Theorems.GroupableTupleSelections
+public import TopologyByExample.Theorems.LocalHausdorffRothberger
 public import TopologyByExample.Theorems.AdaptiveTargetCovers
 public import TopologyByExample.Theorems.AlephOneBases
 public import TopologyByExample.Theorems.AlephOneSequences

@@ -3091,6 +3091,10 @@ the abelian case. On the free group this controls length after abelianisation.
 
 The covering games in Journal 71–74 use the two response sizes and
 four information rules of `Theorems/CoverGames.lean`.
+`Theorems/LocalHausdorffRothberger.lean` uses adaptive selections to prove
+that compact subspaces of a locally Hausdorff Rothberger space are scattered.
+`Theorems/GroupableTupleSelections.lean` uses clopen partitions and groupable
+ω-subcovers to obtain Rothberger selections for finite tuples.
 `FortissimoPowers`, `FortissimoLookups` and `FortissimoBounded` also
 allow arbitrary prescribed sets of visible innings. `TargetFamilies`
 gives the finite-to-single selection theorem for families of filters
