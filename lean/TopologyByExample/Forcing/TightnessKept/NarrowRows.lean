@@ -9,7 +9,6 @@ public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.TightnessKept.Iterate
 import TopologyByExample.Forcing.TightnessKept.QSets
-import all TopologyByExample.Forcing.JointProfiles.Continuum
 import TopologyByExample.Forcing.RandomTreeIteration.QSet
 
 /-!
@@ -71,12 +70,12 @@ private theorem exists_narrow_model (sh : Bool) : ∃ N : CTM.{u},
     rcases hB β hβ K hK with ⟨c, hc, e, he, -, h⟩ | h
     · refine h.imp (fun h ↦ ?_) fun h ↦ .inr (hW ▸ h.2)
       obtain ⟨J, hJ, V, hV, hJc, hL⟩ := h.1.exists_locallyCompatible (hd.mono hMK) hc he
-        (hP.countable_tests.in_larger_model hMK)
+        (hP.isCountableIn_finite.in_larger_model hMK)
       exact ⟨J, hJ, V, hV, hJc, hW ▸ hL⟩
     · exact .inl h
   exact ⟨M.extend _ hG, hN.holds hG, hc G hG, hKeeps.inseparableStepsIn
     (prod_mem (prod_mem omega_mem omega_mem) hd.F)
-    (omega_injects_labelled hd.F hP.empty_mem_tests) (gchIn_implies_chIn hP.gch) hG⟩
+    (omega_injects_labelled hd.F hP.zero_finite) (gchIn_implies_chIn hP.gch) hG⟩
 
 /-- **A `Q`-set and a Souslin tree with `𝔟 = 𝔰 = ℵ₁` and inseparable steps.** In one model
 `𝔰, 𝔟 = ℵ₁` and `𝔡, cov(ℳ), non(ℳ) > ℵ₁`, with an uncountable `Q`-set and a Souslin tree, `𝔠 = ℵ₂`,

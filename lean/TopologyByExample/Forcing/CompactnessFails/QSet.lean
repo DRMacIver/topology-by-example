@@ -7,13 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.CompactnessFails.Ground
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.QSetIteration.Model
 import all TopologyByExample.Forcing.QSetIteration.Model
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 import all TopologyByExample.Forcing.Universe.Realised
 
 /-!
@@ -106,20 +100,10 @@ theorem exists_ctm_qSet_towerFamily (s : Prop) :
   have h1N : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
     ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG
   obtain ⟨hc, hp⟩ := hr.cardinals_of_pow h.pow hG
-  have hX₀ := cantorRealsIn_mem (M := K.carrier)
-  refine ⟨_, hc, hp, ⟨cantorRealsIn K.carrier, hMN (h.subset hX₀), fun hX ↦ ?_, ?_⟩,
+  refine ⟨_, hc, hp, hr.existsQSetIn h.subset h.aleph1 h.ch h.labels h.finite hG,
     hr.not_meagreCoveringEqAleph1In hG, ?_,
     ⟨fun hs ↦ hr.not_existsBinarySouslinTreeIn hs hFc hG, fun hT ↦ ?_⟩,
     h.largeTowerFamilyIn hr hG⟩
-  · have hinj := (hasInjectionIn_aleph1_of_not_isCountableIn hX₀
-      not_isCountableIn_cantorRealsIn).in_larger_model (h.subset.trans hMN)
-    rw [← h.aleph1, ← h1N] at hinj
-    exact not_isCountableIn_aleph1In
-      (hasInjectionIn_trans aleph1In_mem (hMN (h.subset hX₀)) omega_mem hinj hX)
-  · refine hr.isQSetIn hG h.subset h.labels h.finite hX₀ (fun _ h ↦ h) ?_
-    rw [h.aleph1]
-    exact (hasInjectionIn_trans hX₀ (powersetIn_mem hωK) aleph1In_mem
-      hasInjectionIn_cantorRealsIn_powerset_omega h.ch).in_larger_model h.subset
   · obtain ⟨j, hj, hJ⟩ := h.join
     have he := Book.escapes_extend hd h.index hj hJ hFc hTame h.escapes _ B.index_top G hG
     refine he.meagreUniformityEqAleph1In (hd.mono hMN) (h.index.trans h1N.symm) ?_ hr.zero_label

@@ -90,6 +90,30 @@ theorem exists_cohenStart (M₀ : CTM.{u}) (hg : GCHIn M₀.carrier) :
   exact ⟨_, _, cohenStart hg hG, fun T hT hST ↦
     cohenPoset_preserves_binarySouslinTree M₀ aleph1In_mem hG hT hST⟩
 
+/-- Let `M₀` be an inner model of `M` with the same `ω₁` which satisfies the continuum hypothesis.
+If the labels are the sets of natural numbers of `M₀`, then the reals of `M₀` are an uncountable
+`Q`-set in the last model. -/
+theorem Book.Ready.existsQSetIn {M₀ M : CTM.{u}} {d : EscapeData.{u}} {B : Book M} {I : ZFSet.{u}}
+    {s : Prop} (hr : B.Ready d I s) (hsub : M₀.carrier ⊆ M.carrier)
+    (h1 : aleph1In M.carrier = aleph1In M₀.carrier) (hCH : CHIn M₀.carrier)
+    (hZ : d.Z = powersetIn M₀.carrier ZFSet.omega)
+    (hF : d.F = b3FinSubsetsIn M₀.carrier ZFSet.omega) {G : Set ZFSet.{u}}
+    (hG : IsGeneric (B.poset B.index_top) G) : ExistsQSetIn (M.extend _ hG).carrier := by
+  have hMN : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
+  have h1N : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
+    ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG
+  have hX₀ := cantorRealsIn_mem (M := M₀.carrier)
+  refine ⟨cantorRealsIn M₀.carrier, hMN (hsub hX₀), fun hc ↦ ?_, ?_⟩
+  · have hinj := (hasInjectionIn_aleph1_of_not_isCountableIn hX₀
+      not_isCountableIn_cantorRealsIn).in_larger_model (hsub.trans hMN)
+    rw [← h1, ← h1N] at hinj
+    exact not_isCountableIn_aleph1In
+      (hasInjectionIn_trans aleph1In_mem (hMN (hsub hX₀)) omega_mem hinj hc)
+  · refine hr.isQSetIn hG hsub hZ hF hX₀ (fun _ h ↦ h) ?_
+    rw [h1]
+    exact (hasInjectionIn_trans hX₀ (powersetIn_mem omega_mem) aleph1In_mem
+      hasInjectionIn_cantorRealsIn_powerset_omega hCH).in_larger_model hsub
+
 namespace CohenStart
 
 variable {M₀ M : CTM.{u}} {d : EscapeData.{u}} (h : CohenStart M₀ M d)
@@ -163,22 +187,8 @@ theorem ready {B : Book M} {I : ZFSet.{u}} {s : Prop} (hI : I ∈ M.carrier)
 /-- In the last model the reals of the first model are an uncountable `Q`-set. -/
 theorem existsQSetIn {B : Book M} {I : ZFSet.{u}} {s : Prop} (hr : B.Ready d I s)
     {G : Set ZFSet.{u}} (hG : IsGeneric (B.poset B.index_top) G) :
-    ExistsQSetIn (M.extend _ hG).carrier := by
-  have hω₀ : ZFSet.omega.{u} ∈ M₀.carrier := omega_mem
-  have hMN : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have h1N : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
-    ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG
-  have hX₀ := cantorRealsIn_mem (M := M₀.carrier)
-  refine ⟨cantorRealsIn M₀.carrier, hMN (h.sub hX₀), fun hc ↦ ?_, ?_⟩
-  · have hinj := (hasInjectionIn_aleph1_of_not_isCountableIn hX₀
-      not_isCountableIn_cantorRealsIn).in_larger_model (h.sub.trans hMN)
-    rw [← h.aleph1, ← h1N] at hinj
-    exact not_isCountableIn_aleph1In
-      (hasInjectionIn_trans aleph1In_mem (hMN (h.sub hX₀)) omega_mem hinj hc)
-  · refine hr.isQSetIn hG h.sub h.labels h.finite hX₀ (fun _ h ↦ h) ?_
-    rw [h.aleph1]
-    exact (hasInjectionIn_trans hX₀ (powersetIn_mem hω₀) aleph1In_mem
-      hasInjectionIn_cantorRealsIn_powerset_omega h.ch).in_larger_model h.sub
+    ExistsQSetIn (M.extend _ hG).carrier :=
+  hr.existsQSetIn h.sub h.aleph1 h.ch h.labels h.finite hG
 
 end CohenStart
 

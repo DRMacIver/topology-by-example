@@ -16,7 +16,6 @@ public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 public import TopologyByExample.Forcing.Universe.Realised
 import all TopologyByExample.Forcing.CanjarIteration.Cardinals
-import all TopologyByExample.Forcing.QSetIteration.Model
 import all TopologyByExample.Forcing.Universe.Realised
 
 /-!
@@ -96,21 +95,11 @@ theorem nodes_canjar : CTM.Builds Ground fun N : CTM.{u} =>
   have h1N : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
     ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG
   obtain ⟨hc, hp⟩ := hr.cardinals hg hG
-  have hX₀ := cantorRealsIn_mem (M := M₀.carrier)
   have hb := boundingNumberEqAleph1In (hsub.trans hMN) (h1N.trans h1)
     (h1 ▸ (hunb _ B.index_top G hG).unbounded hr.zero_label hr.zero_finite) hT hTf hAT
-  refine ⟨holds hc hp ⟨cantorRealsIn M₀.carrier, hMN (t.sub hX₀),
-    fun hh => ?_, ?_⟩ (hr.not_meagreCoveringEqAleph1In hG) hb (hB.largeSplitting t hunb hG)
-      (hB.noTree hG), B.coveredNodesIn B.index_top (hP _ B.index_top) hS hG, hc⟩
-  · have hinj := (hasInjectionIn_aleph1_of_not_isCountableIn hX₀
-      not_isCountableIn_cantorRealsIn).in_larger_model (t.sub.trans hMN)
-    rw [← h10, ← h1N] at hinj
-    exact not_isCountableIn_aleph1In
-      (hasInjectionIn_trans aleph1In_mem (hMN (t.sub hX₀)) omega_mem hinj hh)
-  · refine hr.isQSetIn hG t.sub h.labels h.finite hX₀ (fun _ h => h) ?_
-    rw [h10]
-    exact (hasInjectionIn_trans hX₀ (powersetIn_mem omega_mem) aleph1In_mem
-      hasInjectionIn_cantorRealsIn_powerset_omega h.ch).in_larger_model t.sub
+  exact ⟨holds hc hp (hr.existsQSetIn t.sub h10 h.ch h.labels h.finite hG)
+    (hr.not_meagreCoveringEqAleph1In hG) hb (hB.largeSplitting t hunb hG) (hB.noTree hG),
+    B.coveredNodesIn B.index_top (hP _ B.index_top) hS hG, hc⟩
 
 /-- There is a model of covered nodes with no Souslin trees, an uncountable `Q`-set,
 `𝔟 = ℵ₁`, `𝔰, cov(ℳ) > ℵ₁` and `2^ℵ₀ = 2^ℵ₁ = ℵ₂`. -/
