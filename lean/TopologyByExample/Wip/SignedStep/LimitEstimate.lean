@@ -31,6 +31,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureIteration.Plan.GuideLink
 
+/-- Equal models have the same tests. -/
 private theorem tests_congr {V V' : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel V']
     (h : V = V') (X S : ZFSet.{u}) : CaptureFrame.tests V X S = CaptureFrame.tests V' X S := by
   subst h

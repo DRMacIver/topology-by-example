@@ -51,6 +51,7 @@ private def Dep (C : Plan M.carrier true) (f S l E U : ZFSet.{u}) : Prop :=
     ∀ q ∈ C.pool l, ZFSet.pair q (restrict p m) ∈ C.rel f l →
       ∃ r ∈ C.pool l, ZFSet.pair r q ∈ C.rel f l ∧ ZFSet.pair r t ∈ E
 
+/-- Support of an event is definable uniformly in the cut. -/
 private theorem dep_def (hf : f ∈ M.carrier) (hS : S ∈ M.carrier) :
     Definable3 M.carrier (Dep C f S) := by
   unfold Dep

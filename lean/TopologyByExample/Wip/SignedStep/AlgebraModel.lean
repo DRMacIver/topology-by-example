@@ -40,11 +40,13 @@ private def ClosedIn (U : Set ZFSet.{u}) (w S B : ZFSet.{u}) : Prop :=
     ∀ C ∈ U, (∀ a ∈ C, a ∈ B) → HasInjectionIn U C w →
       ∃ d ∈ B, ∀ x ∈ S, x ∈ d ↔ ∃ a ∈ C, x ∈ a
 
+/-- Closure under complements and countable unions is a pure formula. -/
 private theorem pf_closedIn (w s b : ℕ) : PureFormula fun U (ρ : ℕ → ZFSet.{u}) ↦
     ClosedIn U (ρ w) (ρ s) (ρ b) := by
   unfold ClosedIn
   pure_formula
 
+/-- Being the least closed family containing a set is a pure formula. -/
 private theorem pf_least : PureFormula fun U (ρ : ℕ → ZFSet.{u}) ↦
     ClosedIn U (ρ 1) (ρ 2) (ρ 0) ∧ (∀ a ∈ ρ 3, a ∈ ρ 0) ∧
       ∀ D ∈ U, ClosedIn U (ρ 1) (ρ 2) D → (∀ a ∈ ρ 3, a ∈ D) → ∀ a ∈ ρ 0, a ∈ D := by

@@ -45,6 +45,7 @@ theorem codeAt_mem (h : ElemModel M.carrier θ N) (hT : T ∈ N) (hi : i ∈ N) 
   have hg := h.singleton (h.pair hi hF)
   exact h.lookup (h.lookup hT (h.pair (h.pair hg hg) hx)) hi
 
+/-- A function with one entry takes the given value. -/
 private theorem singleton_at (i F : ZFSet.{u}) : apply {ZFSet.pair i F} i = F := by
   refine apply_eq_of_mem ⟨fun z hz ↦ ⟨_, _, ZFSet.mem_singleton.mp hz⟩, ?_⟩
     (ZFSet.mem_singleton.mpr rfl)
@@ -81,6 +82,7 @@ private def Good (V : Set ZFSet.{u}) [TransitiveModel V] (S Z L v : ZFSet.{u}) :
     ∀ t ∈ S, ∀ n ∈ ZFSet.omega, ∀ a ∈ S, ZFSet.pair (ZFSet.pair t n) a ∈ v → a ∈ L ∧
       ∀ m ∈ ZFSet.omega, ZFSet.pair (ZFSet.pair t m) a ∈ v → n = m
 
+/-- The first-order description agrees with the definition of a basis. -/
 private theorem good_iff {V : Set ZFSet.{u}} [TransitiveModel V] {B : ZFSet.{u}}
     (hB : B = CaptureTraces.generated V S Z) : Good V S Z L v ↔ Germ.Basis S B L v := by
   subst hB
@@ -112,6 +114,7 @@ private def listTest : Requirement.{u} where
     unfold Good
     uform_auto [Term.generated]
 
+/-- The test reads the given list if it is a basis, and the default otherwise. -/
 private theorem listTest_iff {V : Set ZFSet.{u}} [TransitiveModel V] {w u : ZFSet.{u}} (hS : S ∈ V)
     (hZ : Z ∈ V) (hd : d ∈ V) (hL : L ∈ V) :
     listTest.test V w v (ZFSet.pair (ZFSet.pair S Z) (ZFSet.pair d L)) u ↔
@@ -130,6 +133,7 @@ private def testOnly (α : Requirement.{u}) : Requirement.{u} where
     e ∈ CaptureTraces.generated V S Z ∧ α.test V e e g u
   uniform := by uform_auto [Term.generated, α.uniform]
 
+/-- The restricted test asks that the input is a test accepted by `α`. -/
 private theorem testOnly_iff {V : Set ZFSet.{u}} [TransitiveModel V] {α : Requirement.{u}}
     {w e g u : ZFSet.{u}} (hS : S ∈ V) (hZ : Z ∈ V) (hg : g ∈ V) :
     (testOnly α).test V w e (ZFSet.pair (ZFSet.pair S Z) g) u ↔
