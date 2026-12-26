@@ -1,0 +1,21 @@
+id: 2026-12-26-drmaciver-catalogue-exclusions
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-25-2343-29161b84e
+head_snapshot: 2026-12-26-0118-94b4d1cad
+delta_bits_mature: 0.008996
+delta_bits_cooldown: 0.0
+points: 26
+commit: 463b7ff33
+pr: 1775
+notes: >-
+  David R. MacIver directed the reuse of sixteen of Deklan Webster's
+  solution proofs in the bounds calculation, including the Hausdorff
+  implication for sober strongly locally homogeneous spaces and its
+  consequence for Kolmogorov quotients. The original solution awards are
+  unchanged. The only other change between the measurements was an
+  automated snapshot.
