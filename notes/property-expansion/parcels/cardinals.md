@@ -33,6 +33,21 @@ cellularity. For sums, the two clopen pieces compute both tests separately.
 For continuous images use preimages of members of a cover and the fact
 that a continuous map takes the closure into the closure of the image.
 
+For a locally finite family choose neighbourhoods meeting finitely many
+members. Select interiors covering the space using the Lindelöf degree.
+The union of the corresponding finite sets of indices contains all indices
+of nonempty members. For open families a dense union already suffices, so
+the weak degree gives the bound. Use a precise locally finite refinement
+in a paracompact space. For a σ-locally finite base, network or k-network,
+sum the bounds over the layers.
+
+For a product with a quasi-H-closed factor choose a rectangle around each
+point. Over a fixed point of the other factor select finitely many rectangles
+whose vertical sides have dense union. Intersect the horizontal sides and
+use the weak or almost covering test on the resulting open cover of the
+first factor. The closure of a rectangle contains the product of closures,
+and a finite union of closures is closed.
+
 All proposed calculations require checks in the library before publication.
 
 This note was written by Codex (OpenAI's AI model) working under the direction

@@ -98,6 +98,7 @@ public import TopologyByExample.Cardinals.LargePowerTree
 public import TopologyByExample.Cardinals.LeafBundle001
 public import TopologyByExample.Cardinals.LeafBundle002
 public import TopologyByExample.Cardinals.LeafBundle003
+public import TopologyByExample.Cardinals.LocallyFiniteDegrees
 public import TopologyByExample.Cardinals.MapMonotonicity
 public import TopologyByExample.Cardinals.MixedCoverProducts
 public import TopologyByExample.Cardinals.NetworkPowers
@@ -1364,6 +1365,8 @@ public import TopologyByExample.Operators.ChoquetTransfers
 public import TopologyByExample.Operators.CircleEuler
 public import TopologyByExample.Operators.CircleExtension
 public import TopologyByExample.Operators.ClosedPointBounds
+public import TopologyByExample.Operators.ClosureCoverExtensions
+public import TopologyByExample.Operators.ClosureCoverFibres
 public import TopologyByExample.Operators.CocountableCoarsening
 public import TopologyByExample.Operators.CocountableExtension
 public import TopologyByExample.Operators.CocountableExtensionGames
@@ -1399,12 +1402,15 @@ public import TopologyByExample.Operators.DenseSetPowers
 public import TopologyByExample.Operators.DenseSetProducts
 public import TopologyByExample.Operators.DiscreteProductTransfers
 public import TopologyByExample.Operators.DiscreteProductTransfers.Records
+public import TopologyByExample.Operators.DuplicateClosureCovers
 public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Operators.DyadicStepFunctions
 public import TopologyByExample.Operators.DyadicStepFunctionsProperties
 public import TopologyByExample.Operators.ErdosFan
 public import TopologyByExample.Operators.FenceEnvelope
 public import TopologyByExample.Operators.GapTransfers
+public import TopologyByExample.Operators.HClosedEnvelope
+public import TopologyByExample.Operators.HClosedEnvelopeD
 public import TopologyByExample.Operators.HairyColimit
 public import TopologyByExample.Operators.HedgehogCone
 public import TopologyByExample.Operators.IliadisAbsolute
@@ -1587,6 +1593,7 @@ public import TopologyByExample.Spaces.BranchLimits
 public import TopologyByExample.Spaces.BranchingSequences
 public import TopologyByExample.Spaces.BrianStackValues
 public import TopologyByExample.Spaces.CHBouquetValues
+public import TopologyByExample.Spaces.CantorTraceRefinement
 public import TopologyByExample.Spaces.Clouds
 public import TopologyByExample.Spaces.CofiniteDescendingCircles
 public import TopologyByExample.Spaces.DiamondFanProperties
@@ -1642,6 +1649,9 @@ public import TopologyByExample.Spaces.DescendingTree
 public import TopologyByExample.Spaces.FiniteSubsetOrder.Stabilizers
 public import TopologyByExample.Spaces.FiniteSubsetOrder.Upper
 public import TopologyByExample.Cardinals.RigidPoset
+public import TopologyByExample.Cardinals.WeakCoverDegrees
+public import TopologyByExample.Cardinals.WeakCoverMaps
+public import TopologyByExample.Cardinals.WeakCoverProducts
 public import TopologyByExample.Spaces.OstaszewskiNotLocallyConnected
 public import TopologyByExample.Spaces.PLots
 public import TopologyByExample.Spaces.PortBouquetHubs
@@ -1670,6 +1680,7 @@ public import TopologyByExample.Spaces.Wallace.CyclicPackage
 public import TopologyByExample.Spaces.WindowCone.NotCountablyParacompact
 public import TopologyByExample.Spaces.WinningPointGraphs
 public import TopologyByExample.Spaces.WordSpaceValues
+public import TopologyByExample.Theorems.AlmostLindelof
 public import TopologyByExample.Theorems.ArensBridge
 public import TopologyByExample.Theorems.ArensBridgeTree
 public import TopologyByExample.Theorems.ArensBridgeTreeLaws
@@ -1686,6 +1697,8 @@ public import TopologyByExample.Theorems.CantorFanProperties
 public import TopologyByExample.Theorems.CirclePowerSubspaces
 public import TopologyByExample.Theorems.ClosedCollapse
 public import TopologyByExample.Theorems.ClosedExtensionStabilizers
+public import TopologyByExample.Theorems.ClosureCoverImages
+public import TopologyByExample.Theorems.ClosureCovers
 public import TopologyByExample.Theorems.CompactInteriorSeparation
 public import TopologyByExample.Theorems.CompactLayers
 public import TopologyByExample.Theorems.CompactRefinements
@@ -1712,8 +1725,12 @@ public import TopologyByExample.Theorems.ExtremallyDisconnectedInvolution
 public import TopologyByExample.Theorems.ExtremallyDisconnectedSeqCompactChain
 public import TopologyByExample.Theorems.ExtremallyDisconnectedSequential
 public import TopologyByExample.Theorems.DuplicateLocallyConnected
+public import TopologyByExample.Theorems.FeebleCompactness
+public import TopologyByExample.Theorems.FeebleDenseSets
 public import TopologyByExample.Theorems.FreeTopologicalGroupValues
 public import TopologyByExample.Theorems.GDeltaTransfers
+public import TopologyByExample.Theorems.HClosedEmbeddings
+public import TopologyByExample.Theorems.InducedClosureCovers
 public import TopologyByExample.Theorems.LayerBases
 public import TopologyByExample.Theorems.LayerOrders
 public import TopologyByExample.Theorems.LayerSelection
@@ -2752,6 +2769,8 @@ public import TopologyByExample.Theorems.PaintedLeaves
 public import TopologyByExample.Theorems.DoorSymmetry
 public import TopologyByExample.Theorems.PseudoradialKC
 public import TopologyByExample.Theorems.CompactlyGeneratedAlephOne
+public import TopologyByExample.Theorems.QuasiHClosedProducts
+public import TopologyByExample.Theorems.QuasiRegular
 public import TopologyByExample.Theorems.Resolvability
 public import TopologyByExample.Theorems.SemiHausdorffOrbits
 public import TopologyByExample.Theorems.SemilocalProducts

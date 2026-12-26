@@ -38,6 +38,10 @@ TOPICS = [
         compact omega-bounded countably-compact sequentially-compact pseudocompact limit-point-compact
         countable-extent sigma-compact lindelof hemicompact
     """),
+    ("closure-covers", "Covering by closures", """
+        compact h-closed quasi-h-closed feebly-compact pseudocompact countably-compact
+        almost-lindelof weakly-lindelof lindelof t2 regular quasi-regular baire
+    """),
     ("local-compactness", "Local compactness", """
         compact locally-compact locally-relatively-compact weakly-locally-compact core-compact
         sigma-locally-compact sigma-compact compact-open-basis c-space b-space k1-space scott

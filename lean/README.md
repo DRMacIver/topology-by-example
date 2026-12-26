@@ -124,6 +124,12 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   11 topological constructions, and 2,005 canonical theorems spanning separation, covering,
   compactness, connectedness, compact Hausdorff / Banach-space compacta, Polish spaces,
   non-Hausdorff / domain theory, and homeomorphism groups.
+  `Theorems/ClosureCovers` treats H-closed, quasi-H-closed and almost
+  Lindelöf spaces. `FeebleCompactness`, `QuasiRegular`, `HClosedEmbeddings`,
+  `AlmostLindelof` and `QuasiHClosedProducts` give the main implications
+  and product laws. See `Spaces/CantorTraceRefinement` for a non-Baire
+  H-closed example and `Operators/HClosedEnvelope` for closed embeddings
+  of Tychonoff spaces in H-closed spaces.
   `Theorems/DenseSets` treats resolvability, dense isolated points, submaximality,
   nodec spaces and the half separation axiom. `DenseSetStructure`, `Resolvability`,
   `NodecCompactSets`, `DenseSetAssignments` and `SubmaximalFiltered` give the
@@ -547,6 +553,10 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `NetworkPowers` and `CoverRetractions` handle powers and coordinate projections.
   `DenseIsolatedPoints` bounds spread by extent and cellularity in nodec
   $T_D$ spaces, and π-weight and π-character when the isolated points are dense.
+  `WeakCoverDegrees`, `LocallyFiniteDegrees`, `WeakCoverMaps` and
+  `WeakCoverProducts` bound the weak and almost Lindelöf degrees via
+  cellularity, paracompactness, bases and networks, and compute their
+  behaviour under sums, projections and products with quasi-H-closed factors.
 - **`OpenProblems/` (669 files, ~183k lines):** Formalised Lean 4 statements for 4,830 open
   problems in pure topology across 10 domains, plus `OpenProblems/Resolved/` holding the
   kernel-verified resolutions (reusable results live in `Theorems/Consolidated/`) (discovered automatically via `lakefile.toml` globs).
