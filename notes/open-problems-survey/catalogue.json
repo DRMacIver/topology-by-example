@@ -122752,7 +122752,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 18 (Theorem 5.6 part), p. 25",
       "axioms_or_forcing_note": "ZFC. Known when {Phi(x) : x in Z} is equi-LC^n in Y (Theorem 5.6).",
-      "status_notes": "Open as of 2026. Formalization corrected on 2026-12-11 (issue #46). Gutev’s equi-LCⁿ tests only points of the union.",
+      "status_notes": "Disproved on the square with real target, using the formulation corrected on 2026-12-11 (issue #46). The union of the values above the edge omits zero. Testing local connectivity only on that union misses the obstruction to extending a sign change on the edge.",
       "rank": 4236,
       "id": "TBE-OP-4242"
     },

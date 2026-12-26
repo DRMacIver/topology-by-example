@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4242
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Solutions.MichaelGap.not_op4242
+notes: >-
+  Use the unit square with the bottom edge as the prescribed closed set. At
+  height t the allowed real values have absolute value at least t. Away from
+  the bottom edge the union omits zero, so every point tested for equi-local
+  connectivity has interval neighborhoods of one sign. A sign-changing
+  selection on the edge cannot extend over any positive strip.
