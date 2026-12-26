@@ -1852,6 +1852,7 @@ public import TopologyByExample.Forcing.Iteration.CaptureFamilies
 public import TopologyByExample.Forcing.Iteration.Continuum
 public import TopologyByExample.Forcing.Iteration.CountableSupport
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
+public import TopologyByExample.Forcing.Iteration.Listing
 public import TopologyByExample.Forcing.Iteration.Maximum
 public import TopologyByExample.Forcing.Iteration.Mix
 public import TopologyByExample.Forcing.Iteration.MixCondition
@@ -2308,6 +2309,7 @@ public import TopologyByExample.Forcing.MixedIteration.Basic
 public import TopologyByExample.Forcing.MixedIteration.Book
 public import TopologyByExample.Forcing.MixedIteration.Model
 public import TopologyByExample.Forcing.MixedIteration.Posets
+public import TopologyByExample.Forcing.MixedIteration.Rule
 public import TopologyByExample.Forcing.MixedIteration.Souslin
 public import TopologyByExample.Forcing.MixedIteration.Stages
 public import TopologyByExample.Forcing.NarrowColumns.ChainCondition

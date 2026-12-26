@@ -11,18 +11,8 @@ public import TopologyByExample.Forcing.TightnessKept.Stems
 public import TopologyByExample.Forcing.TowerQSet.Narrow
 public import TopologyByExample.Forcing.FilterLaver.Book
 public import TopologyByExample.Forcing.FilterLaver.Internal
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.HechlerQSet.Slim
-import TopologyByExample.Forcing.HechlerSouslin.Model
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.Iteration.PowerBounds
-import TopologyByExample.Forcing.TowerQSet.Splitting
 import TopologyByExample.Forcing.FilterLaver.Filled
 import TopologyByExample.Forcing.FilterLaver.Step
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerSouslin.Model
 import all TopologyByExample.Forcing.TowerQSet.Model
 
 /-!
@@ -95,7 +85,7 @@ theorem exists_filled_extension (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.carrier
   obtain ⟨x, i, B, hB⟩ := Avoid.exists_codes (N := M.carrier)
   obtain ⟨Λ, hΛ, hspec⟩ := Tower.exists_property.{u}
   obtain ⟨b, hb, hbf, hbook', hhit, hcof, hcofP', hsep, hstat⟩ := exists_filter_book M hGCH hD
-    (Avoid.pureFormula_slimIf s) (empty_mem M.carrier) (fun T R h ↦ h.2.refl) hB.B_mem hΛ
+    (Avoid.pureFormula_slimIf s) (empty_mem M.carrier) hB.B_mem hΛ
     (pair_mem Hechler.FS_mem hA) fun N _ hCH ↦
       let ⟨R, hR, hRs, h⟩ := exists_prikry hCH A
       ⟨R, hR, hRs, (hspec _ _ _ _).mpr h⟩

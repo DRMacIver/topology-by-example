@@ -7,12 +7,9 @@ module
 
 public import TopologyByExample.Forcing.PnRows.Kinds
 public import TopologyByExample.Forcing.CoveredNodes.Limit
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PnRows.Kill
 import TopologyByExample.Forcing.PnRows.CentredStep
-import all TopologyByExample.Forcing.HechlerIteration.Book
-import all TopologyByExample.Forcing.Iteration.FiniteSupport
-import all TopologyByExample.Forcing.TowerQSet.Book
+import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Iterations with four kinds of iterands
@@ -121,7 +118,7 @@ theorem exists_kind_book {S : ZFSet.{u}} (hS : IsGroundNodes M.carrier S)
           unfold Book.rel fsEvalRel
           exact ZFSet.sep_subset
         · refine ⟨p', hp', exists_next_centred B hα hP hΨ hF₀ hcp fun K hK hpK ↦ ?_⟩
-          obtain ⟨e1, hCH'⟩ := Tower.stage_ch M B.mem B.func hCH hα hK
+          obtain ⟨e1, hCH'⟩ := FSBook.stage_ch M B.mem B.func hCH hα hK
           have h := h K hK hpK
           have hx := exists_centred_kind (A := A) (m := m) hCH'
             (subset_genericExtension _ hK.one_mem hB) (hlm B hα hF₀ K hK) (e1.symm ▸ h)
@@ -141,6 +138,26 @@ theorem exists_kind_book {S : ZFSet.{u}} (hS : IsGroundNodes M.carrier S)
   · obtain ⟨α, hα, hγα, h⟩ := h3 F hF γ hγ
     exact ⟨α, hα, hγα, fun K hK ↦ (he B hα hF K hK _).mp (h K hK)⟩
 
+section Names
+
+variable {N : Set ZFSet.{u}} [TransitiveModel N]
+
+private theorem cnt_of_finite {a : ZFSet.{u}} (h : a ∈ N) (hf : IsFiniteIn N a)
+    (hs : a ⊆ fsDomain N (aleph2In N)) : a ∈ cntSubsetsIn N (fsDomain N (aleph2In N)) :=
+  (mem_cntSubsetsIn (fsDomain_mem aleph2In_mem)).mpr ⟨h, hs, isCountableIn_of_isFiniteIn h hf⟩
+
+private theorem cnt_singleton : {∅} ∈ cntSubsetsIn N (fsDomain N (aleph2In N)) := by
+  refine cnt_of_finite (singleton_mem (empty_mem N)) ?_ fun x hx ↦ ?_
+  · exact isFiniteIn_insert (empty_mem N) (empty_mem N) isFiniteIn_empty
+  · rw [ZFSet.mem_singleton.mp hx]
+    exact empty_mem_fsDomain aleph2In_mem
+
+private theorem isFunction_nice {F : ZFSet.{u}} (hF : F ∈ fsNicePreorders N) : IsFunction F :=
+  isFunction_of_isFunc ((mem_funsIn (prod_mem aleph1In_mem aleph1In_mem)
+    (cntSubsetsIn_mem (fsDomain_mem aleph2In_mem))).mp hF).2
+
+end Names
+
 /-- Each relation of the ground model has a name whose value does not depend on the filter. -/
 theorem exists_constant_name {m : ZFSet.{u}} (hm : m ∈ M.carrier)
     (hs : m ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) :
@@ -150,8 +167,8 @@ theorem exists_constant_name {m : ZFSet.{u}} (hm : m ∈ M.carrier)
   have hC := cntSubsetsIn_mem (fsDomain_mem (aleph2In_mem (M := M.carrier)))
   have h0 := empty_mem M.carrier
   have h0C : (∅ : ZFSet.{u}) ∈ cntSubsetsIn M.carrier (fsDomain M.carrier (aleph2In M.carrier)) :=
-    Tower.cnt_of_finite h0 isFiniteIn_empty (ZFSet.empty_subset _)
-  have h1C := Tower.cnt_singleton (N := M.carrier)
+    cnt_of_finite h0 isFiniteIn_empty (ZFSet.empty_subset _)
+  have h1C := cnt_singleton (N := M.carrier)
   have h1 := trans hC h1C
   let F := ZFSet.pairSep (fun z v ↦ z ∈ m ∧ v = {∅} ∨ z ∉ m ∧ v = ∅)
     (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier))
@@ -171,7 +188,7 @@ theorem exists_constant_name {m : ZFSet.{u}} (hm : m ∈ M.carrier)
     · refine ⟨∅, hFm.mpr ⟨hz, h0C, .inr ⟨h, rfl⟩⟩, fun v hv ↦ ?_⟩
       obtain ⟨-, -, h' | h'⟩ := hFm.mp hv
       exacts [(h h'.1).elim, h'.2]
-  have hFi := Tower.isFunction_nice hF
+  have hFi := isFunction_nice hF
   refine ⟨F, hF, fun B α hα K hK ↦ ZFSet.ext fun z ↦ ?_⟩
   unfold Book.listed fsEvalRel
   refine ZFSet.mem_sep.trans ⟨fun ⟨hz, t, ht, _⟩ ↦ ?_, fun hz ↦ ⟨hs hz, ∅, ?_, ?_⟩⟩

@@ -63,9 +63,7 @@ theorem exists_stemmed_extension (M : CTM.{u}) (hGCH : GCHIn M.carrier)
   obtain ⟨A, hA, hs⟩ := exists_eventuallySplits hCH
   obtain ⟨x, i, B, hB⟩ := exists_codes (N := M.carrier)
   obtain ⟨b, hb, hbf, hbook, -, hcof, hsep⟩ := exists_mixed_book M hGCH hCH
-    (pureFormula_slimIf False) (empty_mem M.carrier) (fun T O h ↦ by
-      obtain ⟨ξ, -, h⟩ := h.2.nonempty
-      exact ZFSet.notMem_empty _ h) hB.B_mem
+    (pureFormula_slimIf False) (empty_mem M.carrier) hB.B_mem
   have hκ := ZFSet.mem_insert (aleph2In M.carrier) (aleph2In M.carrier)
   let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) hκ
   have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ hκ

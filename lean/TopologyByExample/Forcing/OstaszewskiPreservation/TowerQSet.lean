@@ -57,7 +57,7 @@ theorem exists_ctm_denseSystem_tower_qSet :
   obtain ⟨A, hA, hSA, hnar⟩ := Tower.exists_narrow hS₀ hSt
   obtain ⟨x, i, Y, hY⟩ := Avoid.exists_codes (N := M.carrier)
   obtain ⟨b, hb, hbf, hbook, hhit, hcof, hcofP, hsep⟩ := Tower.exists_tower_book M hGCH hCH hΨ
-    (pair_mem hT omega_mem) (fun N R h ↦ ((hΨi N R _ T).mp h).1.refl) hA hY.B_mem
+    (pair_mem hT omega_mem) hA hY.B_mem
   obtain ⟨B, rfl⟩ : ∃ B : Book M, B.f = b := ⟨⟨b, hb, hbf⟩, rfl⟩
   have hκ := B.index_top
   let P := B.poset hκ

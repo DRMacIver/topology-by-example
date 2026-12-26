@@ -7,12 +7,9 @@ module
 
 public import TopologyByExample.Forcing.CanjarNodes.Task
 public import TopologyByExample.Forcing.PnRows.KindBook
-import TopologyByExample.Forcing.PnRows.Kill
-import TopologyByExample.Forcing.PnRows.CentredStep
 import TopologyByExample.Forcing.CanjarQSet.Coding
 import all TopologyByExample.Forcing.PnRows.KindBook
 import all TopologyByExample.Forcing.QSetIteration.Model
-import all TopologyByExample.Forcing.TowerQSet.Book
 
 /-!
 # Building the Canjar iteration with covered nodes
@@ -166,7 +163,7 @@ theorem Input.exists_book (h : Input M₀ M d A) (hS : IsGroundNodes M.carrier S
           unfold Book.rel fsEvalRel
           exact ZFSet.sep_subset
         · refine ⟨p', hp', exists_next_centred B hα hP hΨ hF₀ hcp fun K hK hpK ↦ ?_⟩
-          obtain ⟨e1, hCH'⟩ := Tower.stage_ch M B.mem B.func hCH hα hK
+          obtain ⟨e1, hCH'⟩ := FSBook.stage_ch M B.mem B.func hCH hα hK
           have hs : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
           have hl : B.listed (B.index_lt hα) F₀ K ∈ (M.extend _ hK).carrier :=
             fsEvalRel_mem_ext hs hF₀ (genericSet_mem_genericExtension _ hK.toIsFilter)

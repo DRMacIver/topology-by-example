@@ -121,10 +121,7 @@ private theorem exists_product_book (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.car
   obtain ⟨Θ, hΘ, hspec⟩ := Narrow.exists_property.{u}
   obtain ⟨B, hB, hhit, hlate⟩ := Book.exists_mixed M hGCH (Ψ := FSBook.Witnessed Ψ) (.ex hΨ) hΘ
     hp (q := ZFSet.pair ZFSet.omega (ZFSet.pair FS (levels J)))
-    (pair_mem omega_mem (pair_mem FS_mem hL)) (fun N ⟨e, _, h⟩ ↦ by
-      rw [h1M] at h
-      exact ZFSet.notMem_empty _ (((hΨi _ _ _).mp h).1.refl _ (omega_subset_aleph1In
-        ZFSet.omega_zero))) fun B α hα K hK ↦ by
+    (pair_mem omega_mem (pair_mem FS_mem hL)) fun B α hα K hK ↦ by
       have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
       obtain ⟨R, hR, hRs, h⟩ := exists_isCopy (B.chIn_stage hCH hα hK) (hMK hL)
       rw [ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hα)) hK] at hRs h

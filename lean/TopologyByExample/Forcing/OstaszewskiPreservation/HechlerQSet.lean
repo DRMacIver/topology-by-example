@@ -55,9 +55,7 @@ theorem exists_ctm_denseSystem_hechler_qSet :
   obtain ⟨A, hA, hs⟩ := exists_eventuallySplits hCH
   obtain ⟨x, i, Y, hY⟩ := Avoid.exists_codes (N := M.carrier)
   obtain ⟨b, hb, hbf, hbook, hhit, hcof, hsep⟩ := Avoid.exists_mixed_book M hGCH hCH hΨ
-    (pair_mem hT omega_mem) (fun N O h ↦ by
-      obtain ⟨ξ, -, h⟩ := ((hΨi N ∅ O T).mp h).1.nonempty
-      exact ZFSet.notMem_empty _ h) hY.B_mem
+    (pair_mem hT omega_mem) hY.B_mem
   obtain ⟨B, rfl⟩ : ∃ B : Book M, B.f = b := ⟨⟨b, hb, hbf⟩, rfl⟩
   have hκ := B.index_top
   let P := B.poset hκ

@@ -6,10 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.GenericLSpace.MixedBook
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.MixedIteration.Rule
 
 /-!
 # Iterations which mix Hechler forcing with a definable class
@@ -47,16 +44,18 @@ private theorem exists_copy (hCH : CHIn M.carrier) {α : ZFSet.{u}}
     (hK : IsGeneric (FSBook.before M hb hbf hα) K) :
     ∃ R ∈ (M.extend _ hK).carrier, R ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) ∧
       ∃ e ∈ (M.extend _ hK).carrier, IsCopy (M.extend _ hK).carrier R (aleph1In M.carrier) e := by
-  have hccc := fsIter_hasCCC M hb hbf α (ZFSet.mem_insert_of_mem _ hα)
-  have h1 : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier := ccc_aleph1In_eq M _ hccc hK
-  have hCH' : CHIn (M.extend _ hK).carrier := by
-    have := b3_ch_ccc_powerset_omega_bound M _ hccc aleph1In_mem omega_subset_aleph1In
-      (b3_hasInjectionIn_funsIn_omega_aleph1_of_ch hCH) (b3_hasInjectionIn_fsDomain_aleph1 hα) hK
-    change HasInjectionIn _ (powersetIn _ ZFSet.omega) (aleph1In _)
-    rwa [h1]
-  obtain ⟨R, hR, hRs, h⟩ := exists_isCopy hCH'
-  rw [h1] at hRs h
-  exact ⟨R, hR, hRs, h⟩
+  obtain ⟨h1, hCH'⟩ := FSBook.stage_ch M hb hbf hCH hα hK
+  exact h1 ▸ exists_isCopy hCH'
+
+/-- Copies of Hechler forcing can be used at each stage of an iteration over a model of the
+continuum hypothesis. -/
+theorem followable_alwaysCopy (hCH : CHIn M.carrier) :
+    Book.Rule.Followable (M := M) fun B _ F _ hα ↦ AlwaysCopy M B.mem B.func F hα := by
+  obtain ⟨Φ, hΦ, hspec⟩ := exists_property.{u}
+  refine (Book.followable_has hΦ FS_mem fun B α hα K hK ↦ ?_).congr fun B _ _ F _ α hα ↦
+    forall₂_congr fun K hK ↦ hspec _ _ _
+  obtain ⟨R, hR, hRs, h⟩ := exists_copy M B.mem B.func hCH hα hK
+  exact ⟨R, hR, hRs, (hspec _ _ _).mpr h⟩
 
 /-- A name for copies of Hechler forcing is admissible, and its values are σ-centred. -/
 theorem AlwaysCopy.stageGood {F α : ZFSet.{u}} {hα : α ∈ aleph2In M.carrier}
@@ -80,13 +79,13 @@ theorem AlwaysCopy.stageGood {F α : ZFSet.{u}} {hα : α ∈ aleph2In M.carrier
   exact ⟨⟨hpre, (fsIter_isCCC_iff M hb hbf hα' hF hpre (fsIter_hasCCC M hb hbf α hα')).mpr
     fun K hK ↦ isSigmaCentredIn_implies_hasCCC _ (hs K hK)⟩, hs⟩
 
-/-- Under GCH, for each first-order property `Ψ` of relations on `ω₁` which fails for the empty
-relation, there is an iteration whose iterands have property `Ψ` or are copies of Hechler forcing.
+/-- Under GCH, for each first-order property `Ψ` of relations on `ω₁` there is
+an iteration whose iterands have property `Ψ` or are copies of Hechler forcing.
 It uses copies of Hechler forcing cofinally often, and also each name which has property `Ψ`
 at all late stages. -/
 theorem exists_mixed_book (hGCH : GCHIn M.carrier) (hCH : CHIn M.carrier)
     {Ψ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} (hΨ : PureFormula Ψ) {p : ZFSet.{u}}
-    (hp : p ∈ M.carrier) (h0 : ∀ T O, ¬ Ψ T (FSBook.env ∅ O p)) :
+    (hp : p ∈ M.carrier) :
     ∃ (book : ZFSet.{u}) (hb : book ∈ M.carrier)
       (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book),
       (∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier),
@@ -98,15 +97,13 @@ theorem exists_mixed_book (hGCH : GCHIn M.carrier) (hCH : CHIn M.carrier)
         ∃ α ∈ aleph2In M.carrier, α₀ ∈ α ∧ apply book α = F) ∧
       ∀ α₀ ∈ aleph2In M.carrier, ∃ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α ∧
         AlwaysCopy M hb hbf (apply book α) hα := by
-  obtain ⟨Φ, hΦ, hspec⟩ := exists_property.{u}
-  obtain ⟨B, h1, h2, h3⟩ := Book.exists_mixed M hGCH hΨ hΦ hp FS_mem (fun T ↦ h0 T _)
-    fun B α hα K hK ↦ by
-      obtain ⟨R, hR, hRs, h⟩ := exists_copy M B.mem B.func hCH hα hK
-      exact ⟨R, hR, hRs, (hspec _ _ _).mpr h⟩
-  exact ⟨B.f, B.mem, B.func, fun α hα ↦ (h1 α hα).imp_right fun h K hK ↦ (hspec _ _ _).mp (h K hK),
-    h2, fun α₀ hα₀ ↦
-      let ⟨α, hα, hα₀α, h⟩ := h3 α₀ hα₀
-      ⟨α, hα, hα₀α, fun K hK ↦ (hspec _ _ _).mp (h K hK)⟩⟩
+  have h := followable_alwaysCopy M hCH
+  obtain ⟨B, h1, h2, -, h3⟩ := Book.exists_keeping_book
+    (hGCH _ aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In) (Book.isRule_has hΨ hp) h
+      fun _ : Fin 1 ↦ h
+  refine ⟨B.f, B.mem, B.func, fun α hα ↦ ?_, h2, h3 0 _ FSBook.empty_nice⟩
+  obtain ⟨F₀, hF₀, h | h | ⟨_, h⟩⟩ := h1 α hα
+  exacts [.inl h, .inr h, .inr h]
 
 end Hechler
 

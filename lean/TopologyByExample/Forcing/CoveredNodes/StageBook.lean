@@ -7,16 +7,8 @@ module
 
 public import TopologyByExample.Forcing.HereditaryRows.ListedBook
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Crosswalk.AssertDecl
 import all TopologyByExample.Forcing.Iteration.FiniteSupport
-import all TopologyByExample.Forcing.HechlerIteration.Book
-import all TopologyByExample.Forcing.HechlerIteration.Poset
-import all TopologyByExample.Forcing.HechlerSouslin.Book
-import all TopologyByExample.Forcing.HechlerQSet.Book
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Listed iterations whose stages have a given property
@@ -284,52 +276,20 @@ theorem exists_companions_of_invariant (M : CTM.{u}) (hGCH : GCHIn M.carrier)
           ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, Θ (M.extend _ hK).carrier
             (Avoid.env (B.rel hα K) (B.listed (B.index_lt hα) F K) (aleph1In M.carrier) c) := by
   obtain ⟨raw, hr, hrf, hrh⟩ := exists_fsBookkeeping_of_gch (M := M.carrier) hGCH
-  obtain ⟨θ, hθ⟩ := FSBook.exists_formula_pair hΘ
   obtain ⟨I, hI, hIB⟩ := exists_definable_next hInv
-  have hri := isFunction_of_isFunc hrf
-  have hNM : fsNicePreorders M.carrier ∈ M.carrier := fsNicePreorders_mem
-  let L (α l F₀ F : ZFSet.{u}) := FSBook.Loc M.carrier θ (ZFSet.pair F₀ c) α l ∅ F
-  let P (α l F : ZFSet.{u}) :=
-    (∃ F₀ ∈ fsNicePreorders M.carrier, ZFSet.pair α F₀ ∈ raw ∧ L α l F₀ F) ∧ I α l F
-  have hP : Definable3 M.carrier P :=
-    -- the variables of the first part are `F₀, α, l, F`
-    ((DefinablePred.bex_const trans hNM
-      ((Delta0Pred.pair_mem_const trans nonempty hr 1 0).toDefinable.and
-        (FSBook.definable_loc_pair (M := M.carrier) θ hc 1 2 3 0))).and hI).of_iff
-          fun _ _ ↦ Iff.rfl
-  obtain ⟨C, hC, hu, hs⟩ := FSBook.exists_choice (M := M.carrier) hNM FSBook.empty_nice hP
-  obtain ⟨book, hb, hbf, hbC⟩ := b3_exists_dynamic_fsBook hC hu
-  let B : Book M := ⟨book, hb, hbf⟩
-  have hpM {F₀ : ZFSet.{u}} (hF₀ : F₀ ∈ fsNicePreorders M.carrier) : ZFSet.pair F₀ c ∈ M.carrier :=
-    pair_mem (trans hNM hF₀) hc
-  have hL (B : Book M) {F₀ α : ZFSet.{u}} (hF₀ : F₀ ∈ fsNicePreorders M.carrier)
-      (hα : α ∈ aleph2In M.carrier) : L α (fsIterLe M.carrier B.f α) F₀ (apply B.f α) ↔
-        ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, Θ (M.extend _ hK).carrier
-          (Avoid.env (B.rel hα K) (B.listed (B.index_lt hα) F₀ K) (aleph1In M.carrier) c) := by
-    have hF := name_mem (B := B) hα
-    refine (FSBook.loc_iff_realize M B.mem B.func (hpM hF₀) hF hα).trans
-      (forall₂_congr fun K hK ↦ ?_)
-    have hs : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-    have hG : genericSet (FSBook.before M B.mem B.func hα) K ∈ (M.extend _ hK).carrier :=
-      genericSet_mem_genericExtension _ hK.toIsFilter
-    have hE {F : ZFSet.{u}} (hF : F ∈ fsNicePreorders M.carrier) :=
-      fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hs hF hG
-    exact hθ _ (trans (M := (M.extend _ hK).carrier)) _ (hs (trans hNM hF)) F₀
-      (hs (trans hNM hF₀)) _ hG _ (hs aleph1In_mem) c (hs hc)
-      (hs (hpM hF₀)) _ (hE hF) _ (hE hF₀)
-      (FSBook.mem_evalRel_iff hF) (FSBook.mem_evalRel_iff hF₀)
-  have hraw {α F : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) (h : apply raw α = F) :
-      ZFSet.pair α F ∈ raw := h ▸ pair_apply_mem hri ((dom_eq_of_isFunc hrf).symm ▸ hα)
+  have hR := isRule_companion (M := M) hΘ hc
+  obtain ⟨B, hB⟩ := exists_ruled_book
+    (hR.and (T := fun B _ F α _ ↦ I α (fsIterLe M.carrier B.f α) F)
+    ⟨fun _ α l F ↦ I α l F, hI.reindex (·.succ), fun _ _ _ _ _ _ _ ↦ Iff.rfl⟩) hr hrf
   have hbP (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier)
       (h : ∀ β ∈ insert α α, Inv (fsDomain M.carrier β) (fsIterLe M.carrier B.f β)) :
-      P α (fsIterLe M.carrier B.f α) (apply B.f α) := by
-    refine hs _ _ _ (hbC α hα) ?_
+      CompanionRule Θ c B (apply raw α) (apply B.f α) α hα ∧
+        I α (fsIterLe M.carrier B.f α) (apply B.f α) := by
     have hF₀ := apply_mem_codomain hrf hα
-    obtain ⟨B', hB, h1, h2⟩ := hex B α hα h _ hF₀
-    have he := fsIterLe_congr (B.index_lt hα) hB
-    refine ⟨apply B'.f α, name_mem hα, ⟨_, hF₀, hraw hα rfl, ?_⟩, ?_⟩
-    · exact he ▸ (hL B' hF₀ hα).mpr h1
-    · exact he ▸ (hIB B' α hα).mpr h2
+    obtain ⟨B', hB', h1, h2⟩ := hex B α hα h _ hF₀
+    have he := fsIterLe_congr (B.index_lt hα) hB'
+    exact hB α hα ⟨apply B'.f α, name_mem hα, hR.of_eq he hF₀ (name_mem hα) hα h1,
+      he ▸ (hIB B' α hα).mpr h2⟩
   have hinv (α : ZFSet.{u}) (hα : B.Index α) :
       Inv (fsDomain M.carrier α) (fsIterLe M.carrier B.f α) := by
     induction α using ZFSet.inductionOn with
@@ -343,12 +303,9 @@ theorem exists_companions_of_invariant (M : CTM.{u}) (hGCH : GCHIn M.carrier)
   have hbP (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier) :=
     hbP α hα fun β hβ ↦ hinv β (B.index_of_mem (B.index_succ hα) hβ)
   refine ⟨B, hinv, fun α hα ↦ ?_, fun F hF γ hγ ↦ ?_⟩
-  · obtain ⟨⟨F₀, hF₀, -, h⟩, -⟩ := hbP α hα
-    exact ⟨F₀, hF₀, (hL B hF₀ hα).mp h⟩
-  · obtain ⟨α, hα, hγα, hrα⟩ := hrh F hF γ hγ
-    obtain ⟨⟨F₀, hF₀, hr₀, h⟩, -⟩ := hbP α hα
-    obtain rfl := hri.2 _ _ _ hr₀ (hraw hα hrα)
-    exact ⟨α, hα, hγα, (hL B hF₀ hα).mp h⟩
+  · exact ⟨_, apply_mem_codomain hrf hα, (hbP α hα).1⟩
+  · obtain ⟨α, hα, hγα, rfl⟩ := hrh F hF γ hγ
+    exact ⟨α, hα, hγα, (hbP α hα).1⟩
 
 assert_standard_axioms exists_companions_of_invariant
 

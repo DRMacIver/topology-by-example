@@ -463,7 +463,8 @@ private theorem exists_choice {B b₀ : ZFSet.{u}} {P : ZFSet.{u} → ZFSet.{u} 
     · exact h.1
     · exact (h hex).elim
 
-private theorem empty_nice : ZFSet.prod (ZFSet.prod (aleph1In M) (aleph1In M)) {∅} ∈
+/-- The name with the empty values is a nice name. -/
+theorem empty_nice : ZFSet.prod (ZFSet.prod (aleph1In M) (aleph1In M)) {∅} ∈
     fsNicePreorders M := by
   have h1 := prod_mem (aleph1In_mem (M := M)) aleph1In_mem
   have hP2 : fsDomain M (aleph2In M) ∈ M := fsDomain_mem aleph2In_mem

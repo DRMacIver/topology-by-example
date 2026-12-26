@@ -157,12 +157,13 @@ private theorem exists_rows (M : Set ZFSet.{u}) [TransitiveModel M] :
 
 /-- The codes of the pairs of a stem and a measure such that `Pos` relates the measure to a
 condition with this stem. -/
-private def stemRel (N : Set ZFSet.{u}) (Pos O e : ZFSet.{u}) : Set ℕ :=
+@[expose] def stemRel (N : Set ZFSet.{u}) (Pos O e : ZFSet.{u}) : Set ℕ :=
   {n | ∃ (t : List Str) (f : Code), n = encode (t, f) ∧
     ∃ ξ ∈ O, ZFSet.pair (zfNat (encode f)) ξ ∈ Pos ∧
       ∃ U ∈ reals N, ZFSet.pair ξ (natSet U) ∈ e ∧ IsStem U t ∧ Cond U}
 
-private theorem stemRel_mem {N : Set ZFSet.{u}} [TransitiveModel N] {Pos O e : ZFSet.{u}}
+/-- The relation between stems and measures belongs to the model. -/
+theorem stemRel_mem {N : Set ZFSet.{u}} [TransitiveModel N] {Pos O e : ZFSet.{u}}
     (hPos : Pos ∈ N) (hON : O ∈ N) (he : e ∈ N) : stemRel N Pos O e ∈ reals N := by
   have h𝒩 : ArithClosed (reals N) := arithClosed_reals
   have hwN : ZFSet.omega.{u} ∈ N := omega_mem

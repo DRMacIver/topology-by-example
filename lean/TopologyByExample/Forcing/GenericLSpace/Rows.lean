@@ -7,21 +7,9 @@ module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Internal
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.Examples.CichonCohen
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Layer025
-import TopologyByExample.Forcing.QSetIteration.Apply
-import TopologyByExample.Forcing.RandomTreeIteration.Book
 import all TopologyByExample.Forcing.RandomTreeIteration.Model
-import TopologyByExample.Forcing.RandomTreeIteration.Reals
-import TopologyByExample.Forcing.RandomTreeIteration.Runs
-import TopologyByExample.Forcing.SouslinFree.Ground
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
 import all TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.GenericLSpace.Iterate
-import TopologyByExample.Forcing.GenericLSpace.MixedBook
 import TopologyByExample.Forcing.GenericLSpace.NodeSystems
 
 /-!
@@ -76,7 +64,7 @@ private theorem exists_keeping (M : CTM.{u}) (hGCH : GCHIn M.carrier) {J Y : ZFS
   obtain ⟨Φ, hΦ, hspec⟩ := Narrow.exists_property.{u}
   obtain ⟨B, hB, hhit, hBl⟩ := Book.exists_mixed M hGCH pureFormula_inClass hΦ (pair_mem hJ hY)
     (q := ZFSet.pair ZFSet.omega (ZFSet.pair FS (levels j)))
-    (pair_mem omega_mem (pair_mem FS_mem hL)) (fun _ ↦ not_inClass_empty) fun B α hα K hK ↦ by
+    (pair_mem omega_mem (pair_mem FS_mem hL)) fun B α hα K hK ↦ by
       have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
       obtain ⟨R, hR, hRs, h⟩ := exists_isCopy (B.chIn_stage hCH hα hK) (hMK hL)
       rw [ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hα)) hK] at hRs h

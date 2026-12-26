@@ -10,18 +10,9 @@ public import TopologyByExample.Forcing.TowerQSet.Narrow
 public import TopologyByExample.Forcing.TowerQSet.Step
 public import TopologyByExample.Forcing.PnRows.QSet
 import TopologyByExample.Forcing.HechlerQSet.Preserve
-import TopologyByExample.Forcing.HechlerQSet.Step
-import TopologyByExample.Forcing.HechlerSouslin.Model
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.TowerQSet.Splitting
 import TopologyByExample.Forcing.PnRows.KindBook
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import all TopologyByExample.Forcing.HechlerIteration.Ground
 import all TopologyByExample.Forcing.HechlerSouslin.Model
-import all TopologyByExample.Forcing.TowerQSet.Book
 
 /-!
 # The cardinal invariants after an iteration with four kinds of iterands
@@ -137,7 +128,7 @@ theorem narrow (h : IsKindBook B A B₀ m) (hCH : CHIn M.carrier) (hA : A ∈ M.
   · exact .inl (hk.souslin hS).1
   refine .inr fun hN ↦ ?_
   have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-  obtain ⟨h1, hCH'⟩ := Tower.stage_ch M B.mem B.func hCH hβ hK
+  obtain ⟨h1, hCH'⟩ := FSBook.stage_ch M B.mem B.func hCH hβ hK
   have hO := hsub (aleph1In_mem (M := M.carrier))
   have hSm := listed_mem hβ hF hK
   have hRO := hk.subset
