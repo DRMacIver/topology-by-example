@@ -152,7 +152,7 @@ private theorem of_separable (hs : SeparableSpace X) : topPseudocharacter (CpSpa
       (continuous_apply x).comp continuous_subtypeVal)
 
 
-/-- The only remaining case is an inseparable compact space satisfying the ccc. -/
+/-- The only remaining case is a nonseparable compact space satisfying the ccc. -/
 public theorem from_ccc (bad : ∀ (X : Type) [TopologicalSpace X] [CompactSpace X] [T2Space X],
     (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) →
     ¬ SeparableSpace X → ∃ D : Set (CpSpace X), IsDiscrete D ∧

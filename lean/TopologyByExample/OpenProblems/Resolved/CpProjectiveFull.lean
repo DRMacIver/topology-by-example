@@ -141,7 +141,8 @@ private theorem somewhere (A : Set X) (V : Set (CpSpace X)) (ho : IsOpen V)
   erw [image_image] at hh
   exact hh
 
-/-- Pseudocompleteness implies full countable projections. -/
+/-- Pseudocompleteness implies full countable projections. The argument has the same outline as
+Lucas Wiman's `exists_eq_add_of_isPseudocomplete`, used for `TBE-OP-3912`. -/
 public theorem full_of_pseudo (h : IsPseudocomplete (CpSpace X)) :
     Full (Subtype.val : CpSpace X → X → ℝ) := by
   intro A hA u

@@ -9,7 +9,8 @@ points: 60
 lean_declaration: TopologyByExample.OpenProblems.Resolved.CpTag.op1081
 notes: >-
   Yes in ZFC. V. V. Tkachuk, Cp-theory in 2022, Questions Answers Gen.
-  Topology 41 (2023), Problem 64, p. 116. For every nonseparable compactum
+  Topology 41 (2023), Problem 64, p. 116. Corollary 6.15 there already
+  covers compacta of countable tightness. For every nonseparable compactum
   we construct a discrete family whose closure contains zero and a nonzero
   function vanishing on each prescribed countable set. In the ccc case,
   put bumps on a π-base in one region and distinguish their approximants
