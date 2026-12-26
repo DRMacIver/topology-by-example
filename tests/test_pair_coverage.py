@@ -236,3 +236,39 @@ def test_measurable_witnesses_preserve_their_own_conjunctions():
     assert cube not in _measurable_examples(content)
     theorems[rigid].axioms = ('ch',)
     assert not _measurable_examples(content)
+
+
+def test_focused_triples_equal_individual_queries_and_distinguish_pairs(tmp_path):
+    from itertools import combinations
+    from topology_by_example.triple_coverage import report, signed_triples
+
+    variables = {**VARS, 'd': 4}
+    rules = [('no AB', (-1, -2)), ('AC implies D', (-1, -3, 4))]
+    profiles = {'ac': {A, C}, 'bc': {B, C}, 'ad': {A, ('d', False)}, 'cd': {C, ('d', False)}}
+    focus = ['a', 'c', 'a']
+    query = {tuple(zip(group, signs, strict=True)): Answer()
+             for group in combinations(variables, 3) if set(group).intersection(focus)
+             for signs in product((True, False), repeat=3)}
+    pairs = {q: Answer() for q in assignments(variables)}
+    with closing(Theory(variables, rules)) as theory:
+        _, masks = record(pairs, theory, profiles)
+        record(query, theory, profiles)
+        expected = {frozenset(q): ans.status for q, ans in query.items()}
+        actual = list(signed_triples(theory, masks, pairs, variables, focus))
+        assert len(actual) == len(expected) == 32
+        assert len({frozenset(q) for q, _, _ in actual}) == len(expected)
+        for q, outcome, least in actual:
+            category = 'impossible' if 'exclusion' in outcome else outcome.split()[0]
+            assert category == expected[frozenset(q)]
+            if outcome.startswith('missing'):
+                assert least == min((masks[a] & masks[b]).bit_count() for a, b in combinations(q, 2))
+        assert any(q == (A, C, ('d', False)) and status == 'triple exclusion'
+                   for q, status, _ in actual)
+        counts = report(tmp_path, theory, masks, pairs, variables, focus)
+        assert counts['witness'] > 0 and counts['pair exclusion'] > 0
+        assert counts['triple exclusion'] > 0 and counts['missing pair'] > 0
+        with (tmp_path / 'triple-gaps.csv').open() as f:
+            assert len(list(csv.DictReader(f))) == counts['missing'] + counts['missing pair']
+        assert len(list(signed_triples(theory, masks, pairs, variables, ['a']))) == 24
+        with pytest.raises(ValueError):
+            list(signed_triples(theory, masks, pairs, variables, ['unknown']))

@@ -130,6 +130,9 @@ class Theory:
                 fixed.add(n)
         result = frozenset(self.literals[n] for n in fixed if n in self.literals)
         self.cache[key] = result
+        # A construction can occur both as an operand and as a reported
+        # witness. Closing the very same profile twice is unnecessary.
+        self.cache[result] = result
         return result
 
     def refutations(self, queries):
@@ -226,6 +229,7 @@ def record(answers, theory, profiles, assumption='', *, check_exclusions=True):
             remaining.append(q)
     for q, rules in theory.refutations(remaining):
         answers[q].refutations[assumption] = rules
+    return keys, support
 
 
 def _signed_solutions(entries, *directories):
@@ -520,7 +524,7 @@ def _measurable_profiles(content, theory, profiles):
     return examples | constructions(content, theory, profiles | examples, recipes)
 
 
-def coverage(content, *, extra=(), queries=None, progress=lambda _: None):
+def coverage(content, *, extra=(), queries=None, progress=lambda _: None, inspect_profiles=None):
     """Audit specific nonempty signed conjunctions, defaulting to all singles and pairs."""
     from . import REPO_ROOT
     from .content import axiom_closure, consistency_covered
@@ -538,7 +542,10 @@ def coverage(content, *, extra=(), queries=None, progress=lambda _: None):
         progress(f'{len(profiles)} spaces and existence results, {len(theory.rules)} clauses')
         profiles.update(constructions(content, theory, profiles, expressions.pop(())))
         progress(f'{len(profiles)} profiles including constructions')
-        record(answers, theory, profiles)
+        keys, support = record(answers, theory, profiles)
+        if inspect_profiles is not None:
+            inspect_profiles(theory, keys, support, answers)
+        del keys, support
         remaining = {q: a for q, a in answers.items() if a.status == 'missing'}
         progress(f'{len(remaining)} assignments before conditional evidence')
         _consistency(remaining, theory, profiles, possible, excluded)
@@ -609,12 +616,26 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True, help='output directory for all.csv and gaps.csv')
     parser.add_argument('--recipes', type=Path, default=REPO_ROOT / 'notes/pair-completion/recipes.txt')
+    parser.add_argument('--triples-with', type=Path, metavar='FILE',
+                        help='also audit unconditional triples touching the property IDs in FILE')
     args = parser.parse_args()
     content = load_content()
     if content.problems:
         raise ValueError(content.problems[:10])
-    answers = coverage(content, extra=args.recipes.read_text().splitlines(), progress=print)
     args.out.mkdir(parents=True, exist_ok=True)
+    inspect_profiles = None
+    if args.triples_with:
+        from .triple_coverage import report
+
+        focus = args.triples_with.read_text().split()
+        if not focus or set(focus) - content.properties.keys():
+            parser.error('expected at least one property ID and no unknown IDs')
+
+        def inspect_profiles(theory, keys, support, pairs):
+            report(args.out, theory, support, pairs, content.properties, focus, progress=print)
+
+    answers = coverage(content, extra=args.recipes.read_text().splitlines(), progress=print,
+                       inspect_profiles=inspect_profiles)
     write_csv(args.out / 'all.csv', answers)
     write_csv(args.out / 'gaps.csv', answers, missing_only=True)
     for n in (1, 2):

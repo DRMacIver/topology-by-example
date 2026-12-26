@@ -1,0 +1,14 @@
+almost-lindelof
+delta-space
+dense-isolated-points
+feebly-compact
+gamma-space
+h-closed
+hurewicz
+nodec
+omega-hurewicz
+quasi-h-closed
+quasi-regular
+resolvable
+submaximal
+t-half
