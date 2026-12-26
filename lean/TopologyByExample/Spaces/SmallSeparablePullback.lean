@@ -26,7 +26,7 @@ therefore has uncountable spread.
 
 The other projection has finite fibres, so we can start with a compactum
 without injective convergent sequences and retain this property. This
-construction follows the pullback argument in the small Efimov study.
+construction follows the pullback argument in `StudyCertificates/SmallEfimov`.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
