@@ -33,26 +33,25 @@ open Capture.Trace (Alphabet Budget)
 open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
   {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
   {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
 
 /-- The countable family of letters has a common support. -/
-theorem word_support (J : C.Iter f j) (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
+theorem word_support (J : C.Iter f j) (hc : HasCCC M.carrier J.poset)
     (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega) (ha : Alphabet M.carrier Y H)
     (he : Names J.poset X m H E) :
     ∃ U ∈ M.carrier, U ⊆ j ∧ IsCountableIn M.carrier U ∧ ∀ a ∈ H,
-      CaptureBorel.Depends J (tuples M.carrier X m)
-        (cylinder J (tuples M.carrier X m) (apply E a)) U := by
+      CaptureProjection.Depends J (tuples M.carrier X m) (apply E a) U := by
   have hT := tuples_mem _ hx _ (trans omega_mem hm)
   have hE := he.mem
-  have hd : Definable2 M.carrier fun a U ↦ CaptureBorel.Depends J (tuples M.carrier X m)
-      (cylinder J (tuples M.carrier X m) (apply E a)) U := by
-    zfdef [CaptureBorel.def_depends J hT, def_cylinder J hT, cylinder_mem J hT, def_app, app_mem]
+  have hd : Definable2 M.carrier fun a U ↦
+      CaptureProjection.Depends J (tuples M.carrier X m) (apply E a) U := by
+    zfdef [CaptureProjection.depends_def J hT, def_app, app_mem]
   obtain ⟨U, hu, hs, hcnt, h⟩ := witness_union ha.mem (alphabet_countable ha) J.mem hd
-    (fun _ ha' ↦ CaptureBorel.supported hc (cylinders_basis hx (trans omega_mem hm))
-      (cylinder_borel hc hx hm (he.borel _ ha')))
+    (fun _ ha' ↦ CaptureProjection.bounded hc (cylinders_basis hx (trans omega_mem hm))
+      (he.borel _ ha'))
   refine ⟨U, hu, hs, hcnt, fun a ha' ↦ ?_⟩
   obtain ⟨_, -, hsub, hd⟩ := h a ha'
   exact fun _ hj h ↦ hd _ hj fun _ hk ↦ h (hsub hk)
@@ -71,23 +70,20 @@ structure Scan (J : C.Iter f j) (h : Cuts M.carrier i j x) (s X m H E W : ZFSet.
 
 /-- Construct the sequence of readings. No assumption on the
 cofinality of the limit is needed. -/
-theorem scan (B : C.Built R Z d f j) (I : C.Iter f i) (hi : i ∈ j)
-    (hj : ∀ k ∈ j, insert k k ∈ j)
-    (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
+theorem scan (B : LocalizationHypotheses J b X) (I : C.Iter f i) (hb : b ⊆ i)
+    (hi : i ∈ j) (hj : ∀ k ∈ j, insert k k ∈ j)
     (hn : FixedCounts M.carrier N) (hs : s ∈ N) (hp : C.Pattern i s)
-    (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega) (hb : CaptureBorel.Below B.iter X)
-    (ha : Alphabet M.carrier Y H) (he : Names B.iter.poset X m H E) :
-    ∃ x, ∃ h : Cuts M.carrier i j x, ∃ W, Scan B.iter h s X m H E W := by
-  obtain ⟨U, hu, hsub, hcnt, hd⟩ := word_support B.iter hc hx hm ha he
-  obtain ⟨x, h, hu'⟩ := exists_cuts B.iter.mem B.iter.ord hj hi hu hsub hcnt
-  obtain ⟨W, hw, hv⟩ := sequence B I hc h hn hs hp hx hm hb ha he
+    (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega)
+    (ha : Alphabet M.carrier Y H) (he : Names J.poset X m H E) :
+    ∃ x, ∃ h : Cuts M.carrier i j x, ∃ W, Scan J h s X m H E W := by
+  obtain ⟨U, hu, hsub, hcnt, hd⟩ := word_support J (B.sound.ccc J) hx hm ha he
+  obtain ⟨x, h, hu'⟩ := exists_cuts J.mem J.ord hj hi hu hsub hcnt
+  obtain ⟨W, hw, hv⟩ := sequence B I hb h hn hs hp hx hm ha he
   refine ⟨x, h, W, hw, hv, fun G hg t ht a ha' hh ↦ ?_⟩
-  obtain ⟨p, hp', hat⟩ := hh
   have hE := (he.borel _ ha').toCode
-  obtain ⟨n, hₙ, hw'⟩ := CaptureBorel.later_witness h hp hu' (hd _ ha') ht hg
-    ⟨p, hp', (supported_cylinder hE).mpr (hE.forces hat)⟩
-  have hg' := B.iter.project_generic (B.iter.stage _ (h.inside _ hₙ))
-    (B.iter.ord.isTransitive _ (h.inside _ hₙ)) hg
+  obtain ⟨n, hₙ, hw'⟩ := CaptureProjection.later h hp hu' (hd _ ha') ht hg hE hh
+  have hg' := J.project_generic (J.stage _ (h.inside _ hₙ))
+    (J.ord.isTransitive _ (h.inside _ hₙ)) hg
   exact ⟨_, hₙ, ((hv _ hₙ).iff _ hg' _ ht _ ha').mpr ((answer_iff hE).mpr hw')⟩
 
 end TopologyByExample.Forcing.CaptureWords

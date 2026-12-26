@@ -35,7 +35,7 @@ open Capture.Trace (Alphabet Budget)
 open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
   {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
   {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
@@ -71,26 +71,26 @@ theorem confirm_finite (hg : IsGeneric I.poset G)
     exact h _ hb hv
 
 /-- A bound remains exact after dropping finitely many relevant letters. -/
-theorem Exact.correct (B : C.Built R Z d f j) (I : C.Iter f i) (hi : i ⊆ j)
-    (hc : HasCCC M.carrier (C.sys.poset C.sys.coords)) (hs : C.Pattern i s)
+theorem Exact.correct (B : LocalizationHypotheses J b X) (I : C.Iter f i)
+    (hb : b ⊆ i) (hi : i ⊆ j) (hs : C.Pattern i s)
     (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega) (hh : H ∈ M.carrier)
-    (he : Names B.iter.poset X m H E) (hf : Projects I B.iter s X m H E F)
+    (he : Names J.poset X m H E) (hf : Projects I J s X m H E F)
     (hl : L ∈ M.carrier) (hd : ((D ∩ H) \ L).toSet.Finite)
-    (h : Exact I B.iter s (tuples M.carrier X m) H E F D) :
-    Exact I B.iter s (tuples M.carrier X m) H E F L := by
+    (h : Exact I J s (tuples M.carrier X m) H E F D) :
+    Exact I J s (tuples M.carrier X m) H E F L := by
   intro t ht
   have hT := tuples_mem _ hx _ (trans omega_mem hm)
   obtain ⟨p, hp, hp', hpm, hsafe⟩ := h _ ht
-  refine enforce B I hi hc hs hx hm hh he hf.names hl ht fun G hg ↦ ?_
-  have hpg : Follows B.iter i s G p := ⟨hp, by rw [hp']; exact hg.one_mem, hpm⟩
+  refine enforce B.mixing I hi B.sound hs hx hm hh he hf.names hl ht fun G hg ↦ ?_
+  have hpg : Follows J i s G p := ⟨hp, by rw [hp']; exact hg.one_mem, hpm⟩
   have hsub : ∀ a ∈ ((D ∩ H) \ L).toSet, a ∈ H :=
     fun _ h ↦ (ZFSet.mem_inter.mp (ZFSet.mem_sdiff.mp h).1).2
   obtain ⟨u, hu, hu'⟩ := confirm_finite (t := t) hg hd
     (fun _ h ↦ (hf.names.borel _ (hsub _ h)).toCode)
-  obtain ⟨q, hq, hqp, hqu⟩ := hpg.meet (follows_of_prefix I B.iter hi hg hu) hi hg hs.fn
+  obtain ⟨q, hq, hqp, hqu⟩ := hpg.meet (follows_of_prefix I J hi hg hu) hi hg hs.fn
   let A := {a | a ∈ ((D ∩ H) \ L).toSet ∧ ¬ Happens (apply F a) G t}
   have ha : A.Finite := hd.subset fun _ ha ↦ ha.1
-  obtain ⟨r, hr, hrq, hr'⟩ := reject_finite B I hi hc hs hg hT ht hq ha
+  obtain ⟨r, hr, hrq, hr'⟩ := reject_finite (B.answers I hb hi) hi hs hg hT ht hq ha
     (fun _ h ↦ (he.borel _ (hsub _ h.1)).toCode)
     (fun a h h' ↦ h.2 ((hf.iff _ hg _ ht _ (hsub _ h.1)).mpr h'))
   refine ⟨_, hr, fun a ha hn w hw hw' hat ↦ ?_⟩
@@ -100,7 +100,7 @@ theorem Exact.correct (B : C.Built R Z d f j) (I : C.Iter f i) (hi : i ⊆ j)
     have ho : Happens (apply F a) G t := by
       by_contra hne
       exact hr' _ ⟨he', hne⟩ _ hw hw' hat
-    have hwu := B.iter.cut_le I (hw'.trans (hrq.trans hqu))
+    have hwu := J.cut_le I (hw'.trans (hrq.trans hqu))
     rw [(I.mem_iff.mp (hg.subset hu)).cut_eq (fun _ h ↦ h)] at hwu
     exact (hu' _ he' ho).mono hwu
   exact hsafe _ ha had _ hw (hw'.trans (hrq.trans hqp)) hat

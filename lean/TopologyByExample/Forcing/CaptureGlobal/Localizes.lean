@@ -33,7 +33,7 @@ open Filter (atTop)
 open Capture.Trace (Alphabet Budget)
 open CaptureVertices (def_app app_mem graph)
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {X Y H S A B U Z L E D F T m n p q r z t x y a b i j k l s u v w d f : ZFSet.{u}}
   {G K W : Set ZFSet.{u}} {I : C.Iter f i} {J : C.Iter f j} {c : ℕ → ℕ}
 
@@ -62,17 +62,29 @@ theorem Global.localizes (h : Global J X) (hc : HasCCC M.carrier J.poset)
   obtain ⟨L, hl, h⟩ := h.ground hc hx hg hm hw ha hf
   exact ⟨L, ⟨subset_genericExtension _ hg.one_mem hl.mem, hl.sub, hl.bound⟩, h⟩
 
+/-- Ground lists may depend both on the generic and on the parameter tuple. -/
+def Pointwise (J : C.Iter f j) (X : ZFSet.{u}) : Prop :=
+  ∀ G, ∀ hg : IsGeneric J.poset G, ∀ m ∈ ZFSet.omega.{u}, ∀ c, Budget M.carrier c →
+    ∀ Y H, Alphabet M.carrier Y H → ∀ F, Words (M.extend _ hg).carrier X m Y H F →
+    ∀ t ∈ tuples (M.extend _ hg).carrier X m, ∃ L, Slim M.carrier Y c L ∧
+      ∀ᶠ n in atTop, apply (apply F t) (zfNat n) ∈ slice L n
+
+/-- Simultaneous localization implies pointwise localization. -/
+theorem Global.pointwise (h : Global J X) (hc : HasCCC M.carrier J.poset)
+    (hx : X ∈ M.carrier) : Pointwise J X := by
+  intro G hg m hm c hw Y H ha F hf t ht
+  obtain ⟨L, hl, h⟩ := h.ground hc hx hg hm hw ha hf
+  exact ⟨L, hl, h _ ht⟩
+
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
-/-- Replace each exceptional section by the singleton containing the actual value. -/
-theorem patch (hy : Y ∈ V) (hc : ∀ n, 1 ≤ c n) (hf : ZFSet.IsFunc ZFSet.omega Y F)
-    (hl : Slim V Y c L) (he : ∀ᶠ n in atTop, apply F (zfNat n) ∈ slice L n) :
-    ∃ S, Slim V Y c S ∧ F ⊆ S := by
-  obtain ⟨k, hk⟩ := Filter.eventually_atTop.1 he
-  clear he
+/-- Correct the first `k` rows while keeping all subsequent rows. -/
+theorem patch_from (hy : Y ∈ V) (hc : ∀ n, 1 ≤ c n) (hf : ZFSet.IsFunc ZFSet.omega Y F)
+    (hl : Slim V Y c L) (k : ℕ) (hk : ∀ n ≥ k, apply F (zfNat n) ∈ slice L n) :
+    ∃ S, Slim V Y c S ∧ F ⊆ S ∧ ∀ n ≥ k, slice L n ⊆ slice S n := by
   induction k generalizing L with
   | zero =>
-    refine ⟨L, hl, fun z hz ↦ ?_⟩
+    refine ⟨L, hl, fun z hz ↦ ?_, fun _ _ _ h ↦ h⟩
     obtain ⟨j, hj, y, -, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hz)
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hj
     exact apply_eq_of_mem (isFunction_of_isFunc hf) hz ▸ hk n (Nat.zero_le n)
@@ -88,9 +100,9 @@ theorem patch (hy : Y ∈ V) (hc : ∀ n, 1 ≤ c n) (hf : ZFSet.IsFunc ZFSet.om
       unfold R
       rw [hx]
       zfdef
-    refine ih (L := T) ⟨pairSep_mem hd omega_mem hy, Filling.pairSep_subset, fun n ↦ ?_⟩
-      (fun n hn ↦ ?_)
-    · by_cases h : n = k
+    have hT : Slim V Y c T := by
+      refine ⟨pairSep_mem hd omega_mem hy, Filling.pairSep_subset, fun n ↦ ?_⟩
+      by_cases h : n = k
       · subst n
         have hs : slice T k ⊆ {apply F (zfNat k)} := fun y hy ↦
           ((Filling.pair_mem_pairSep.mp hy).2.2.resolve_right fun h ↦ h.1 rfl).2
@@ -100,16 +112,31 @@ theorem patch (hy : Y ∈ V) (hc : ∀ n, 1 ≤ c n) (hf : ZFSet.IsFunc ZFSet.om
       refine (Set.encard_le_encard ?_).trans (hl.bound n)
       exact fun y hy ↦ ((Filling.pair_mem_pairSep.mp hy).2.2.resolve_left
         fun h' ↦ h (zfNat_injective h'.1)).2
-    refine Filling.pair_mem_pairSep.mpr
-      ⟨zfNat_mem_omega n, apply_mem_codomain hf (zfNat_mem_omega n), ?_⟩
-    rcases hn.eq_or_lt with rfl | h
-    · exact .inl ⟨rfl, rfl⟩
-    exact .inr ⟨fun he ↦ h.ne (zfNat_injective he.symm), hk n h⟩
+    have hT' : ∀ n ≥ k, apply F (zfNat n) ∈ slice T n := by
+      intro n hn
+      refine Filling.pair_mem_pairSep.mpr
+        ⟨zfNat_mem_omega n, apply_mem_codomain hf (zfNat_mem_omega n), ?_⟩
+      rcases hn.eq_or_lt with rfl | h
+      · exact .inl ⟨rfl, rfl⟩
+      exact .inr ⟨fun he ↦ h.ne (zfNat_injective he.symm), hk n h⟩
+    obtain ⟨S, hs, hfs, ht⟩ := ih hT hT'
+    refine ⟨_, hs, hfs, fun n hn y h ↦ ht _ (Nat.le_of_succ_le hn) ?_⟩
+    exact Filling.pair_mem_pairSep.mpr ⟨zfNat_mem_omega n,
+      (ZFSet.pair_mem_prod.mp (hl.sub h)).2, .inr
+        ⟨fun e ↦ (Nat.ne_of_lt hn) (zfNat_injective e.symm), h⟩⟩
+
+/-- Replace each exceptional section by the singleton containing the actual value. -/
+theorem patch (hy : Y ∈ V) (hc : ∀ n, 1 ≤ c n) (hf : ZFSet.IsFunc ZFSet.omega Y F)
+    (hl : Slim V Y c L) (he : ∀ᶠ n in atTop, apply F (zfNat n) ∈ slice L n) :
+    ∃ S, Slim V Y c S ∧ F ⊆ S := by
+  obtain ⟨k, hk⟩ := Filter.eventually_atTop.1 he
+  obtain ⟨S, hs, hfs, -⟩ := patch_from hy hc hf hl k hk
+  exact ⟨S, hs, hfs⟩
 
 /-- The ordinary localization property follows by using the empty tuple as
 the only parameter and correcting the finite initial segment. -/
-theorem Global.localizesIn (h : Global J X) (hc : HasCCC M.carrier J.poset)
-    (hx : X ∈ M.carrier) (hg : IsGeneric J.poset G) :
+theorem Pointwise.localizesIn (h : Pointwise J X) (hx : X ∈ M.carrier)
+    (hg : IsGeneric J.poset G) :
     CreatureQSet.LocalizesIn (CreatureQSet.widths M.carrier) (CreatureQSet.Bound M.carrier)
       M.carrier (M.extend _ hg).carrier := by
   intro c γ hw hgr h₁ hb Y hy H hH hs hr F hf hF hsub
@@ -130,9 +157,32 @@ theorem Global.localizesIn (h : Global J X) (hc : HasCCC M.carrier J.poset)
       exact hsub
     exact (Test.const (hv hx) (empty_mem _) (apply F j = y)).of_iff fun _ ht ↦ by
       rw [he _ ht]
-  obtain ⟨L, hl, h⟩ := h.ground hc hx hg (zfNat_mem_omega 0) hc' ha hd'
-  have ht' := h _ ht
+  obtain ⟨L, hl, ht'⟩ := h _ hg _ (zfNat_mem_omega 0) _ hc' _ _ ha _ hd' _ ht
   rw [he _ ht] at ht'
   exact patch hy h₁ hF hl ht'
+
+/-- Ordinary localization follows in particular from the global bound. -/
+theorem Global.localizesIn (h : Global J X) (hc : HasCCC M.carrier J.poset)
+    (hx : X ∈ M.carrier) (hg : IsGeneric J.poset G) :
+    CreatureQSet.LocalizesIn (CreatureQSet.widths M.carrier) (CreatureQSet.Bound M.carrier)
+      M.carrier (M.extend _ hg).carrier :=
+  (h.pointwise hc hx).localizesIn hx hg
+
+/-- The ordinary localization property for bounded functions in a prefix
+extension. It is enough to localize the list produced by the last forcing. -/
+def PrefixLocalizes (J : C.Iter f j) : Prop :=
+  ∀ G, ∀ hg : IsGeneric J.poset G, CreatureQSet.LocalizesIn
+    (CreatureQSet.widths M.carrier) (CreatureQSet.Bound M.carrier)
+    M.carrier (M.extend _ hg).carrier
+
+/-- Pointwise localization of words implies ordinary localization. -/
+theorem Pointwise.prefixLocalizes (h : Pointwise J X) (hx : X ∈ M.carrier) :
+    PrefixLocalizes J :=
+  fun _ hg ↦ h.localizesIn hx hg
+
+/-- Simultaneous localization of all words implies ordinary localization. -/
+theorem Global.prefixLocalizes (h : Global J X) (hc : HasCCC M.carrier J.poset)
+    (hx : X ∈ M.carrier) : PrefixLocalizes J :=
+  (h.pointwise hc hx).prefixLocalizes hx
 
 end TopologyByExample.Forcing.CaptureWords

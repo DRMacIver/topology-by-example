@@ -5,12 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CaptureStep.Family
+public import TopologyByExample.Forcing.CaptureIteration.ReflectQuotient
+public import TopologyByExample.Forcing.CaptureWords.Bounds
 
 /-!
-# Uniform reflection from a successor extension
+# Uniform reflection from a quotient
 
-If a tree at the last step forces all the indicated implications,
+If a quotient condition forces the indicated implications,
 one condition in the prefix generic suffices to reflect them to
 ground forcing relations. The target of each implication is an event
 on the prefix, so the conclusion uses the restricted condition.
@@ -31,55 +32,61 @@ open PartitionForcing
 open Capture.Trace (Alphabet Budget)
 open CaptureVertices (def_app app_mem graph)
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
-  {X Y H S A B U Z L E D F T m n p q r z t x y a b i j k l s u v w d f : ZFSet.{u}}
-  {G K W : Set ZFSet.{u}} {I : C.Iter f i} {J : C.Iter f (insert j j)} {c : ℕ → ℕ}
+open CaptureWords
 
-variable (L : Link J n U A) (hG : IsGeneric J.prev.poset G)
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
+  {X H E D F m t i j f p s : ZFSet.{u}} {G : Set ZFSet.{u}}
+  {I : C.Iter f i} {J : C.Iter f j} {π : ZFSet.{u} → ZFSet.{u}}
 
-/-- All implications between the given columns hold below the condition. -/
-def Compares (J : C.Iter f (insert j j)) (H D E F t p : ZFSet.{u}) :=
-  ∀ a ∈ H, a ∉ D → ∀ q ∈ J.poset.P, J.poset.Le q p → At (apply E a) q t →
-    CaptureEvents.Forces J.prev.poset (apply F a) (restrict q j) t
-
-/-- An implication forced on a last tree holds uniformly on a prefix cone. -/
-theorem reflect (hb : b ∈ entries M.carrier)
-    (ht : t ∈ M.carrier) (hh : H ∈ M.carrier) (hd : D ∈ M.carrier)
-    (he : E ∈ M.carrier) (hf : F ∈ M.carrier)
-    (hE : ∀ a ∈ H, Code J.poset T (apply E a))
-    (hF : ∀ a ∈ H, Code J.prev.poset T (apply F a))
-    (h : ∀ K, IsGeneric (L.system hG).poset K → val G (apply A b) ∈ K →
-      ∀ a ∈ H, a ∉ D → Happens (apply E a) (L.assemble hG K) t → Happens (apply F a) G t) :
-    ∃ u ∈ G, Compares J H D E F t (push j u b) := by
-  let p₀ := push j J.prev.poset.one b
-  let Good u := ∀ q ∈ J.poset.P, restrict q j = u → J.poset.Le q p₀ →
-    ∀ a ∈ H, a ∉ D → At (apply E a) q t → ¬ Refutes J.prev.poset (apply F a) u t
-  have h₀ := J.prev.mem_iff.mp J.prev.poset.one_mem_P
-  have hp₀ : p₀ ∈ M.carrier := (h₀.push J.last_mem hb).mem
-  have hj := J.prev.mem
-  have hm := J.poset.P_mem
+/-- Reflect all the comparisons on one matching condition. This uses only
+a presentation of the quotient and works over an arbitrary interval. -/
+theorem reflect (hi : i ⊆ j) (hG : IsGeneric I.poset G)
+    {Q : ForcingPoset (M.extend _ hG).carrier} (d : DenseMap (J.quotient I hG) Q π)
+    (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega) (ht : t ∈ tuples M.carrier X m)
+    (hh : H ∈ M.carrier) (hd : D ∈ M.carrier)
+    (he : Names J.poset X m H E) (hf : Names I.poset X m H F)
+    (hp : Follows J i s G p)
+    (h : ∀ K, IsGeneric Q K → π p ∈ K →
+      ∀ a ∈ H, a ∉ D → Happens (apply E a) (d.inverse K) t → Happens (apply F a) G t) :
+    ∃ r, Follows J i s G r ∧ Safe I J H E F D t r := by
+  let Good q := J.poset.Le q p → ∀ a ∈ H, a ∉ D → At (apply E a) q t →
+    ¬ Refutes I.poset (apply F a) (restrict q i) t
+  have hp' := J.mem_iff.mp hp.mem
+  have hv := hp'.mem
+  have hi' := I.mem
+  have ht' := trans (tuples_mem _ hx _ (trans omega_mem hm)) ht
+  have he' := he.mem
+  have hf' := hf.mem
   have hdef : Definable1 M.carrier Good := by
     unfold Good
-    zfdef [le_def J.poset, def_refutes J.prev.poset, def_at, def_app, app_mem]
-  have hgood : ∀ u ∈ G, Good u := by
-    rintro u hu q hq rfl hl a ha had hat hr
-    have hq' := J.mem_iff.mp hq
-    obtain ⟨K, hK, hk⟩ := exists_generic (M.extend _ hG) (L.system hG).poset (L.tree_mem hG hq')
-    have hA := L.assemble_generic hG hK
-    have hqa := (L.mem_assemble hG).mpr ⟨hq', hu, hk⟩
-    have hp₀a := hA.upward hqa hl.mem_right hl
-    have hbK := ((L.mem_assemble hG).mp hp₀a).2.2
-    rw [show p₀ = push j J.prev.poset.one b from rfl, lastTree_push h₀ J.last_mem hb] at hbK
-    exact hr.false (hF _ ha) hG.toIsFilter hu (h K hK hbK a ha had ⟨_, hqa, hat⟩)
-  obtain ⟨u, hu, hu'⟩ := eventually_below hG hdef hgood
-  refine ⟨u, hu, fun a ha had q hq hl hat ↦ ?_⟩
-  have hle := J.cut_le J.prev hl
-  rw [push_cut (J.prev.mem_iff.mp (hG.subset hu))] at hle
+    zfdef [le_def J.poset, def_refutes I.poset, def_at, def_app, app_mem]
+  have hgood : ∀ q ∈ (J.quotient I hG).P, Good q := by
+    intro q hq' hl a ha had hat hr
+    have hu := ((J.mem_quotient I hG).mp hq').2
+    obtain ⟨K, hK, hk⟩ := exists_generic (M.extend _ hG) Q (d.mem _ hq')
+    have hA := J.from_quotient I hi hG (d.inverse_generic hK)
+    have hqa : q ∈ d.inverse K := ⟨hq', hk⟩
+    have hpk := hA.upward hqa hl.mem_right hl
+    exact hr.false (hf.borel _ ha).toCode hG.toIsFilter hu (h K hK hpk.2 a ha had ⟨_, hqa, hat⟩)
+  obtain ⟨u, hu, hu'⟩ := J.reflect_quotient I hG hdef hgood
+  obtain ⟨w, hw, hwu, hwp⟩ := hG.directed hu hp.cut
+  have hw' := I.mem_iff.mp (hG.subset hw)
+  have hsp := J.splice_le I hi hp' hwp
+  refine ⟨_, ⟨hsp.mem_left, ?_, ?_⟩, fun a ha had q hq hl hat ↦ ?_⟩
+  · rw [splice_cut hw']
+    exact hw
+  · rw [Matches, ← guide_restrict, splice_tail hw', guide_restrict]
+    exact hp.match_guide
+  have hle := J.cut_le I hl
+  rw [splice_cut hw'] at hle
   by_contra hn
   obtain ⟨v, hv, hvq, hr⟩ := refute_of_not hn
-  have hsp := J.splice_le J.prev (sub_succ j) (J.mem_iff.mp hq) hvq
-  exact hu' _ hv (hvq.trans hle) _ hsp.mem_left (splice_cut (J.prev.mem_iff.mp hv))
-    (hsp.trans (hl.trans (J.push_mono (J.prev.poset.le_one _ (hG.subset hu)) hb)))
-    a ha had ((hE _ ha).down hsp hat) hr
+  have hsp' := J.splice_le I hi (J.mem_iff.mp hq) hvq
+  refine hu' _ hsp'.mem_left ?_ (hsp'.trans (hl.trans hsp)) a ha had
+    ((he.borel _ ha).down hsp' hat) ?_
+  · rw [splice_cut (I.mem_iff.mp hv)]
+    exact hvq.trans (hle.trans hwu)
+  rw [splice_cut (I.mem_iff.mp hv)]
+  exact hr
 
 end TopologyByExample.Forcing.CaptureStep

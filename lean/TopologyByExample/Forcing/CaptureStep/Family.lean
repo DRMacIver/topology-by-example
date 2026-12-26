@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CaptureLists.Pure
-public import TopologyByExample.Forcing.CaptureBorel.Segments
+public import TopologyByExample.Forcing.CaptureEvents.Code
+public import TopologyByExample.Forcing.Internal.Relations
 
 /-!
 # Collecting families of open names
@@ -25,37 +25,16 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureStep
 
-open TransitiveModel CaptureTraces CaptureFrame CaptureBorel CaptureLists
-open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureSucc
-open PartitionForcing
-open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem graph)
+open TransitiveModel CaptureEvents
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
-  {X Y H S A B U Z L E D F T m n p q r z t x y a b i j k l s u v w d f : ZFSet.{u}}
-  {G K W : Set ZFSet.{u}} {I : C.Iter f i} {J : C.Iter f (insert j j)} {c : ℕ → ℕ}
+variable {M : CTM.{u}} {H T : ZFSet.{u}}
 
 /-- Pack a family of open event codes into a function on the alphabet. -/
 theorem pack {P : ForcingPoset M.carrier} {g : ZFSet.{u} → ZFSet.{u}}
     (hH : H ∈ M.carrier) (hT : T ∈ M.carrier) (hg : ∀ a ∈ H, Code P T (g a))
     (hd : Definable3 M.carrier fun a p t ↦ At (g a) p t) :
-    ∃ D ∈ M.carrier, ∀ a ∈ H, apply D a = g a := by
-  have hp := P.P_mem
-  let R a p t := At (g a) p t
-  have hR : Definable3 M.carrier R := hd
-  have hr : Definable2 M.carrier fun a B ↦ ∀ p ∈ P.P, ∀ t ∈ T, ZFSet.pair p t ∈ B ↔ R a p t := by
-    zfdef [hR]
-  have hv := prod_mem hp hT
-  obtain ⟨D, hd, hfunc, hh⟩ := exists_selector_of_definable hH (powersetIn_mem hv) hr
-    fun a ha ↦ ⟨g a, (mem_powersetIn hv).mpr ⟨(hg _ ha).mem, (hg _ ha).sub⟩, fun _ _ _ _ ↦ Iff.rfl⟩
-  refine ⟨D, hd, fun a ha ↦ ZFSet.ext fun z ↦ ?_⟩
-  have hs := ((mem_powersetIn hv).mp (apply_mem_codomain hfunc ha)).2
-  constructor
-  · intro hz
-    obtain ⟨p, hp, t, ht, rfl⟩ := ZFSet.mem_prod.mp (hs hz)
-    exact (hh _ ha _ hp _ ht).mp hz
-  intro hz
-  obtain ⟨p, hp, t, ht, rfl⟩ := ZFSet.mem_prod.mp ((hg _ ha).sub hz)
-  exact (hh _ ha _ hp _ ht).mpr hz
+    ∃ D ∈ M.carrier, ∀ a ∈ H, apply D a = g a :=
+  exists_relation_table hH P.P_mem hT (fun i _ ↦ g i) (fun _ ha ↦ (hg _ ha).mem)
+    (fun _ ha ↦ (hg _ ha).sub) hd (fun _ _ _ _ _ _ ↦ Iff.rfl)
 
 end TopologyByExample.Forcing.CaptureStep

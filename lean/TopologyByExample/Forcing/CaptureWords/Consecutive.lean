@@ -33,7 +33,7 @@ open Capture.Trace (Alphabet Budget)
 open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
   {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
   {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
@@ -42,30 +42,41 @@ variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
 def Segments (J : C.Iter f j) (X : ZFSet.{u}) :=
   ∀ i, ∀ I : C.Iter f i, i ⊆ j → Strong I J X
 
+/-- Exact bounds starting at any cut above the chosen lower endpoint. -/
+def SegmentsFrom (J : C.Iter f j) (b X : ZFSet.{u}) :=
+  ∀ i, ∀ I : C.Iter f i, b ⊆ i → i ⊆ j → Strong I J X
+
+/-- Starting at zero gives bounds on all segments. -/
+theorem SegmentsFrom.zero (h : SegmentsFrom J ∅ X) : Segments J X :=
+  fun _ I ↦ h _ I (ZFSet.empty_subset _)
+
 /-- Localize all the changes between consecutive projected words
 with just one ground list. -/
-theorem Scan.bound (B : C.Built R Z d f j) (I : C.Iter f i)
-    (hc : HasCCC M.carrier (C.sys.poset C.sys.coords)) (h : Cuts M.carrier i j x)
+theorem Scan.bound (B : LocalizationHypotheses J b X) (I : C.Iter f i)
+    (hbi : b ⊆ i) (h : Cuts M.carrier i j x)
     (hn : FixedCounts M.carrier N) (hs : s ∈ N) (hp : C.Pattern i s)
     (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega) (ha : Alphabet M.carrier Y H)
-    (he : Names B.iter.poset X m H E) (hw : Scan B.iter h s X m H E W)
-    (ih : ∀ k, ∀ hk : k ∈ j, Segments (B.iter.stage _ hk) X) (hb : Budget M.carrier c) :
+    (he : Names J.poset X m H E) (hw : Scan J h s X m H E W)
+    (ih : ∀ k, ∀ hk : k ∈ j, SegmentsFrom (J.stage _ hk) b X) (hb : Budget M.carrier c) :
     ∃ L, Slim M.carrier Y c L ∧ ∀ n, ∀ hₙ : n ∈ ZFSet.omega,
-      Along B.iter h s (tuples M.carrier X m) H W L n hₙ := by
+      Along J h s (tuples M.carrier X m) H W L n hₙ := by
   have hT := tuples_mem _ hx _ (trans omega_mem hm)
   have hpat : ∀ n ∈ ZFSet.omega, C.Pattern (apply x n) s :=
-    fun _ hn' ↦ hp.tail I.mem (trans B.iter.mem (h.inside _ hn')) (h.lower hn')
-  have hproj := fun n hₙ ↦ between B (B.iter.stage _ (h.inside n hₙ))
-    (B.iter.stage _ (h.inside _ (next_nat hₙ))) (h.step _ hₙ)
-    (B.iter.ord.isTransitive _ (h.inside _ (next_nat hₙ))) hc (hpat _ hₙ)
+    fun _ hn' ↦ hp.tail I.mem (trans J.mem (h.inside _ hn')) (h.lower hn')
+  have hproj := fun n hₙ ↦ between B.mixing (J.stage _ (h.inside n hₙ))
+    (J.stage _ (h.inside _ (next_nat hₙ))) (h.step _ hₙ)
+    (J.ord.isTransitive _ (h.inside _ (next_nat hₙ))) B.sound (hpat _ hₙ)
     hx hm he (hw.reads _ hₙ) (hw.reads _ (next_nat hₙ))
-  obtain ⟨L, hl, he'⟩ := along_merge B.iter h hn hs hT hw.mem ha hb fun b hb' n hₙ ↦
-    ih _ (h.inside _ (next_nat hₙ)) _ (B.iter.stage _ (h.inside _ hₙ)) (h.step _ hₙ)
+  obtain ⟨L, hl, he'⟩ := along_merge J h hn hs hT hw.mem ha hb fun b hb' n hₙ ↦
+    ih _ (h.inside _ (next_nat hₙ)) _ (J.stage _ (h.inside _ hₙ))
+      (fun _ ha ↦ h.lower hₙ (hbi ha)) (h.step _ hₙ)
       N hn s hs (hpat _ hₙ) m hm b hb' Y H ha _ (hw.reads _ (next_nat hₙ)).names _ (hproj n hₙ)
   refine ⟨L, hl, fun n hₙ ↦ ?_⟩
   obtain ⟨D, hd, hex⟩ := he' _ hₙ
-  exact Exact.correct (B.stage _ (h.inside _ (next_nat hₙ))) (B.iter.stage _ (h.inside _ hₙ))
-    (h.step _ hₙ) hc (hpat _ hₙ) hx hm ha.mem (hw.reads _ (next_nat hₙ)).names
+  have hj := h.inside _ (next_nat hₙ)
+  exact Exact.correct (B.cut (J.stage _ hj) (J.ord.isTransitive _ hj))
+    (J.stage _ (h.inside _ hₙ)) (fun _ ha ↦ h.lower hₙ (hbi ha))
+    (h.step _ hₙ) (hpat _ hₙ) hx hm ha.mem (hw.reads _ (next_nat hₙ)).names
     (hproj _ hₙ) hl.mem hd hex
 
 /-- Select the witnessing conditions on every segment and combine
@@ -75,7 +86,7 @@ theorem combine (J : C.Iter f j) (h : Cuts M.carrier i j x)
     (ht : T ∈ M.carrier) (hw : W ∈ M.carrier) (hh : H ∈ M.carrier)
     (hl : L ∈ M.carrier) (ht' : t ∈ T)
     (ha : ∀ n, ∀ hₙ : n ∈ ZFSet.omega, Along J h s T H W L n hₙ) :
-    ∃ p ∈ J.poset.P, restrict p i = ∅ ∧ Matches i j s p ∧
+    ∃ p ∈ J.poset.P, restrict p i = ∅ ∧ Matches i j s p C.indices ∧
       ∀ n, ∀ hₙ : n ∈ ZFSet.omega, ∃ q ∈ C.pool (apply x (insert n n)), J.poset.Le p q ∧
         Safe (J.stage _ (h.inside _ hₙ)) (J.stage _ (h.inside _ (next_nat hₙ))) H
           (apply W (insert n n)) (apply W n) L t q := by

@@ -6,10 +6,7 @@ Authors: David R. MacIver
 module
 
 
-public import TopologyByExample.Forcing.CaptureWords.Limit
-public import TopologyByExample.Forcing.CaptureGlobal.Global
-public import TopologyByExample.Forcing.CaptureGlobal.Localizes
-public import TopologyByExample.Forcing.CaptureStep.Successor
+public import TopologyByExample.Forcing.CaptureWords.Safe
 
 /-!
 # Choosing one list over all prefix generics
@@ -37,16 +34,17 @@ open Capture.Trace (Alphabet Budget)
 open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
   {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
   {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
 
 /-- On a single link only one pair from the pattern matters. -/
 theorem last_pattern (J : C.Iter f (insert j j)) (hs : C.Pattern j s) :
-    ∃ w ∈ M.carrier, ∀ p, Matches j (insert j j) s p ↔ Matches j (insert j j) w p := by
+    ∃ w ∈ M.carrier, ∀ p,
+      Matches j (insert j j) s p C.indices ↔ Matches j (insert j j) w p C.indices := by
   obtain ⟨n, hn, he⟩ := hs.value J.last_mem (ZFSet.mem_irrefl _)
-  refine ⟨{ZFSet.pair j n}, singleton_mem (pair_mem J.prev.mem (trans omega_mem hn)),
+  refine ⟨{ZFSet.pair j n}, singleton_mem (pair_mem J.prev.mem (trans C.indices_mem hn)),
     fun p ↦ ⟨fun h z hz ↦ ?_, fun h z hz ↦ (ZFSet.mem_singleton.mp (h hz)).symm ▸ he⟩⟩
   have hv := h hz
   obtain ⟨-, k, hk, a, rfl⟩ := mem_restrict.mp hz
@@ -61,7 +59,7 @@ def Includes (Y H L D : ZFSet.{u}) :=
 
 /-- A witness for the bound above the given prefix. -/
 def Offers (I : C.Iter f i) (J : C.Iter f j) (w H E F D t u : ZFSet.{u}) :=
-  ∃ p ∈ J.poset.P, I.poset.Le u (restrict p i) ∧ Matches i j w p ∧ Safe I J H E F D t p
+  ∃ p ∈ J.poset.P, I.poset.Le u (restrict p i) ∧ Matches i j w p C.indices ∧ Safe I J H E F D t p
 
 /-- The witness predicate is first-order using just the small pattern. -/
 theorem def_offers (I : C.Iter f i) (J : C.Iter f j) (hw : w ∈ M.carrier)
@@ -72,7 +70,7 @@ theorem def_offers (I : C.Iter f i) (J : C.Iter f j) (hw : w ∈ M.carrier)
   have hv := J.poset.P_mem
   unfold Offers Matches Safe
   zfdef [definable_le I.poset, definable_le J.poset, def_at, def_forces I.poset, def_app, app_mem,
-    guide_def (V := M.carrier), guide_internal (V := M.carrier),
+    guideOn_def C.indices_mem, guideOn_internal C.indices_mem,
     diff_def (V := M.carrier), diff_internal (V := M.carrier)]
 
 /-- Arbitrarily good prefixes can offer a matching witness, for

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CaptureBranch.Dense
+public import TopologyByExample.Forcing.CaptureIteration.DenseBorel
 
 /-!
 # Extension by a tree stage
@@ -108,16 +109,9 @@ theorem branches_assemble (hg : IsGeneric I.prev.poset G) (hk : IsGeneric (B.sys
 /-- The assembled extension agrees with the two-step extension. -/
 theorem assemble_extension (hg : IsGeneric I.prev.poset G) (hk : IsGeneric (B.system hg).poset K) :
     (M.extend _ (B.assemble_generic hg hk)).carrier =
-      ((M.extend _ hg).extend _ hk).carrier := by
-  have same (G' K' : Set ZFSet.{u}) (hg' : IsGeneric I.prev.poset G')
-      (hk' : IsGeneric (B.system hg').poset K') (eg : G' = G) (ek : K' = K) :
-      ((M.extend _ hg').extend _ hk').carrier = ((M.extend _ hg).extend _ hk).carrier := by
-    subst G' K'
-    rfl
-  exact (B.extension (B.assemble_generic hg hk)).trans
-    (same _ _ _ _ (B.project_assemble hg hk) (B.branches_assemble hg hk))
+      ((M.extend _ hg).extend _ hk).carrier :=
+  (B.dense hg).assemble_extension (sub_succ _) hk
 
 end Link
-
 
 end TopologyByExample.Forcing.CaptureBranch

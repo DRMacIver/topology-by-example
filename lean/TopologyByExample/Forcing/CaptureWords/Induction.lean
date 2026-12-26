@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 
-public import TopologyByExample.Forcing.CaptureWords.Join
+public import TopologyByExample.Forcing.CaptureWords.Segments
+public import TopologyByExample.Forcing.CaptureGlobal.Global
+public import TopologyByExample.Forcing.CaptureStep.Successor
 
 /-!
 # Localization throughout the iteration
@@ -39,6 +41,14 @@ variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
   {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
   {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
 
+/-- Scheduled fan iterations meet the interval hypotheses starting at zero. -/
+theorem LocalizationHypotheses.of_built (a : CaptureBorel.Criterion M X S R Z)
+    (o : CaptureBorel.Origin C X) (B : C.Built R Z d f j) :
+    LocalizationHypotheses B.iter ∅ X := by
+  refine ⟨B.mixing, o.ccc, fun _ K _ hk ↦ (B.initial K.mem K.ord hk).one_answers o.ccc, ?_⟩
+  intro k K hk i I _ hi
+  exact projectsBorel_of_augmented o.setup.mem (a.below o (B.initial K.mem K.ord hk) _ I hi)
+
 /-- Global localization follows by applying the exact result at
 the empty cut and varying the pattern. -/
 theorem Segments.global (B : C.Built R Z d f j)
@@ -46,33 +56,16 @@ theorem Segments.global (B : C.Built R Z d f j)
     (h : Segments B.iter X) : Global B.iter X := by
   have I := B.iter.initial (empty_mem _) ZFSet.isOrdinal_empty (ZFSet.empty_subset _)
   exact global_of_strong o I
-    (projection B I (ZFSet.empty_subset _) o.ccc o.setup.mem (a.below o B))
+    (projection (.of_built a o B) I (ZFSet.empty_subset _) (ZFSet.empty_subset _) o.setup.mem)
     (h _ I (ZFSet.empty_subset _))
 
 /-- Exact simultaneous localization on every interval. -/
 theorem segments (a : CaptureBorel.Criterion M X S R Z) (o : CaptureBorel.Origin C X)
     (B : C.Built R Z d f j) : Segments B.iter X := by
-  induction j using ZFSet.inductionOn with
-  | h j ih =>
-    intro i I hi
-    rcases I.ord.eq_or_mem_of_subset B.iter.ord hi with rfl | h
-    · exact strong_self I o.setup.mem
-    by_cases he : ∃ k, j = insert k k
-    · obtain ⟨k, rfl⟩ := he
-      have hk := ZFSet.mem_insert k k
-      have hik : i ⊆ k := (ZFSet.mem_insert_iff.mp h).elim
-        (fun e ↦ e ▸ (fun _ h ↦ h : k ⊆ k)) (B.iter.prev.ord.isTransitive i)
-      have h' := ih _ hk (B.stage _ hk)
-      exact compose B I B.iter.prev hik (sub_succ _) o.ccc o.setup.mem (a.below o B)
-        (h' _ I hik) (link a o B (h'.global (B.stage _ hk) a o))
-    have hl : ∀ k ∈ j, insert k k ∈ j := by
-      intro k hk
-      have hs : insert k k ⊆ j := fun _ hx ↦ (ZFSet.mem_insert_iff.mp hx).elim
-        (fun e ↦ e ▸ hk) (fun hx ↦ B.iter.ord.isTransitive _ hk hx)
-      exact ((ZFSet.isOrdinal_succ (B.iter.ord.mem hk)).eq_or_mem_of_subset
-        B.iter.ord hs).resolve_left fun e ↦ he ⟨_, e.symm⟩
-    exact strong_limit B I h hl o.ccc o.setup.mem (a.below o B)
-      fun _ hk ↦ ih _ hk (B.stage _ hk)
+  refine SegmentsFrom.zero (segments_of_local (.of_built a o B) o.setup.mem ?_ ?_)
+  · exact fun _ K _ hk ↦ CaptureStep.successor a o (B.initial K.mem K.ord hk)
+  intro k K _ hk ih
+  exact (ih.zero.global (B.stage _ hk) a o).prefixLocalizes (K.ccc o.ccc) o.setup.mem
 
 /-- One list for each Borel family of names at every cut. -/
 theorem global (a : CaptureBorel.Criterion M X S R Z) (o : CaptureBorel.Origin C X)

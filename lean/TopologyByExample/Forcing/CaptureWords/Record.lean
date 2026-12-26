@@ -35,7 +35,7 @@ open Capture.Trace (Alphabet Budget)
 open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
   {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
   {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
@@ -47,18 +47,18 @@ def Record (J : C.Iter f j) (T E i a z : ZFSet.{u}) :=
 
 /-- A projection with both its lower index and its letter variable. -/
 def event (J : C.Iter f j) (T E i a : ZFSet.{u}) :=
-  C.rho f i j T (cylinder J T (apply E a))
+  CaptureProjection.projected J i T (apply E a)
 
 /-- The projected events belong to the ground model. -/
 theorem event_mem (J : C.Iter f j) (ht : T ∈ M.carrier) (he : E ∈ M.carrier) :
     ∀ i ∈ M.carrier, ∀ a ∈ M.carrier, event J T E i a ∈ M.carrier :=
-  fun _ hi _ ha ↦ C.rho_mem J.book hi J.mem ht (cylinder_mem J ht _ (apply_mem he ha))
+  fun _ hi _ ha ↦ CaptureProjection.projected_mem J ht _ hi _ (apply_mem he ha)
 
 /-- Uniform definition of the projected event. -/
 theorem def_event (J : C.Iter f j) (ht : T ∈ M.carrier) (he : E ∈ M.carrier) :
     Definable3 M.carrier fun A i a ↦ A = event J T E i a := by
   unfold event
-  zfdef [CaptureBorel.def_lower J ht, def_cylinder J ht, cylinder_mem J ht, def_app, app_mem]
+  zfdef [CaptureProjection.def_lower J ht, def_app, app_mem]
 
 /-- The records are first-order over the ground model. -/
 theorem def_record (J : C.Iter f j) (ht : T ∈ M.carrier) (he : E ∈ M.carrier) :
@@ -70,7 +70,7 @@ theorem def_record (J : C.Iter f j) (ht : T ∈ M.carrier) (he : E ∈ M.carrier
 
 /-- Read one record using the given pattern. -/
 def Read (J : C.Iter f j) (s T H E i a z : ZFSet.{u}) :=
-  ∃ p ∈ C.reservoir, ∃ t ∈ T, z = ZFSet.pair p t ∧ ∃ b ∈ patterns M.carrier C.κ C.B,
+  ∃ p ∈ C.reservoir, ∃ t ∈ T, z = ZFSet.pair p t ∧ ∃ b ∈ patterns M.carrier C.κ C.B wide,
     b ⊆ s ∧ i ∈ insert j j ∧ a ∈ H ∧ ZFSet.pair (ZFSet.pair p b) t ∈ ZFSet.prod C.pairs T ∧
     Record J T E i a (ZFSet.pair (ZFSet.pair p b) t)
 
@@ -95,7 +95,7 @@ theorem def_read (J : C.Iter f j) (hn : M.carrier ⊆ N) (hs : s ∈ N)
     Definable3 N (Read J s T H E) := by
   have hv := MillerReflect.lift_def hn (insert_mem J.mem J.mem) hh
     (prod_mem C.pairs_mem ht) (def_record J ht he)
-  have hu := hn (patterns_mem C.sys.coords C.sys.mem)
+  have hu := hn (patterns_mem C.sys.coords C.sys.mem wide)
   have hr := hn C.reservoir_mem
   have ht' := hn ht
   unfold Read

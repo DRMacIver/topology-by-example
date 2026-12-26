@@ -34,7 +34,7 @@ open Capture.Trace (Alphabet Budget)
 open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
   {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
   {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
@@ -80,29 +80,29 @@ theorem safe_code (I : C.Iter f i) (J : C.Iter f j)
 
 /-- When a suitable matching condition exists over every generic,
 one such condition can be taken with literally empty prefix. -/
-theorem enforce (B : C.Built R Z d f j) (I : C.Iter f i) (hi : i ⊆ j)
-    (hc : HasCCC M.carrier (C.sys.poset C.sys.coords)) (hp : C.Pattern i s)
+theorem enforce (B : Mixing J) (I : C.Iter f i) (hi : i ⊆ j)
+    (hc : C.Sound f j) (hp : C.Pattern i s)
     (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega) (hh : H ∈ M.carrier)
-    (he : Names B.iter.poset X m H E) (hf : Names I.poset X m H F)
+    (he : Names J.poset X m H E) (hf : Names I.poset X m H F)
     (hl : L ∈ M.carrier) (ht : t ∈ tuples M.carrier X m)
     (h : ∀ G, IsGeneric I.poset G →
-      ∃ p, Follows B.iter i s G p ∧ Safe I B.iter H E F L t p) :
-    ∃ p ∈ B.iter.poset.P, restrict p i = ∅ ∧ Matches i j s p ∧ Safe I B.iter H E F L t p := by
+      ∃ p, Follows J i s G p ∧ Safe I J H E F L t p) :
+    ∃ p ∈ J.poset.P, restrict p i = ∅ ∧ Matches i j s p C.indices ∧ Safe I J H E F L t p := by
   have hT := tuples_mem _ hx _ (trans omega_mem hm)
-  have hD := safe_code I B.iter hT hh he.mem hf.mem hl
+  have hD := safe_code I J hT hh he.mem hf.mem hl
   have hD' := cylinder_code hT hD
   have h₀ := I.poset.one_mem_P
-  have hs := (I.supported_iff h₀ hp hc (trans hT ht)
-    (I.rho_code B.iter hT hD'.mem)).mpr (by
+  have hs := (I.supported_iff h₀ hp (hc.cut hi) (trans hT ht)
+    (I.rho_code J hT hD'.mem)).mpr (by
       intro G hg _
-      rw [I.seen_rho B.iter hi hg hp hc hT ht hD'.mem, ← answer_iff hD]
+      rw [I.seen_rho J hi hg hp (hc.cut hi) hT ht hD'.mem, ← answer_iff hD]
       obtain ⟨p, hp', hsafe⟩ := h G hg
       exact ⟨p, hp', hD.forces (Filling.pair_mem_pairSep.mpr ⟨hp'.mem, ht, hsafe⟩)⟩)
   obtain ⟨p, hp', hpi, hpm, hps⟩ := B.realize I hi hc hT ht hD' hp h₀ hs
-  refine ⟨p, hp', hpi, hpm, (safe_iff I B.iter hi hx hm he hf ht).mpr ?_⟩
+  refine ⟨p, hp', hpi, hpm, (safe_iff I J hi hx hm he hf ht).mpr ?_⟩
   intro G hg hpg
   obtain ⟨q, hq, hat⟩ := ((supported_cylinder hD).mp hps).truth hD.mem (trans hT ht) hg hpg
-  exact (safe_iff I B.iter hi hx hm he hf ht).mp
+  exact (safe_iff I J hi hx hm he hf ht).mp
     (Filling.pair_mem_pairSep.mp hat).2.2 G hg hq
 
 end TopologyByExample.Forcing.CaptureWords

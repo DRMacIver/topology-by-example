@@ -33,7 +33,7 @@ open Capture.Trace (Alphabet Budget)
 open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
   {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
   {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
@@ -61,19 +61,19 @@ theorem def_phrase (J : C.Iter f j) (hn : M.carrier ⊆ N) (hs : s ∈ N)
   zfdef [def_letter J hn hs ht hh he, letter_mem J hn hs ht hh he, def_app, app_mem]
 
 /-- The ambient set of ground words is independent of the lower cut. -/
-def wordPool (C : Plan M.carrier) (T H : ZFSet.{u}) :=
+def wordPool (C : Plan M.carrier wide) (T H : ZFSet.{u}) :=
   funsIn M.carrier H (powersetIn M.carrier (ZFSet.prod C.reservoir T))
 
 /-- This ambient set is old. -/
-theorem wordPool_mem (C : Plan M.carrier) (ht : T ∈ M.carrier) (hh : H ∈ M.carrier) :
+theorem wordPool_mem (C : Plan M.carrier wide) (ht : T ∈ M.carrier) (hh : H ∈ M.carrier) :
     wordPool C T H ∈ M.carrier :=
   funsIn_mem hh (powersetIn_mem (prod_mem C.reservoir_mem ht))
 
 /-- A ground word gives all the desired answers. -/
-theorem phrase_exists (I : C.Iter f i) (J : C.Iter f j) (hi : i ⊆ j)
-    (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
+theorem phrase_exists (B : LocalizationHypotheses J b X) (I : C.Iter f i)
+    (hb : b ⊆ i) (hi : i ⊆ j)
     (hn : FixedCounts M.carrier N) (hs : s ∈ N) (hp : C.Pattern i s)
-    (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega) (hb : CaptureBorel.Below J X)
+    (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega)
     (ha : Alphabet M.carrier Y H) (he : Names J.poset X m H E) :
     ∃ F ∈ wordPool C (tuples M.carrier X m) H,
       Phrase J s (tuples M.carrier X m) H E i F := by
@@ -84,64 +84,62 @@ theorem phrase_exists (I : C.Iter f i) (J : C.Iter f j) (hi : i ⊆ j)
     zfdef [def_letter J hn.sub hs ht ha.mem he.mem]
   obtain ⟨F, hf, hf', hh⟩ := old_selector hn ha.mem (alphabet_countable ha)
     (powersetIn_mem hv) hd fun a ha' ↦
-      ⟨_, (mem_powersetIn hv).mpr ⟨(letter_borel I J hi hc hp hx hm hb he ha').mem,
-        ZFSet.sep_subset⟩, rfl⟩
+      ⟨_, (mem_powersetIn hv).mpr ⟨(letter_borel I J hi (B.sound.cut hi) hp hx hm
+        (B.borel I hb hi) he ha').mem, ZFSet.sep_subset⟩, rfl⟩
   exact ⟨_, (mem_funsIn ha.mem (powersetIn_mem hv)).mpr ⟨hf, hf'⟩, hh⟩
 
 /-- The projected letters still partition each column. -/
-theorem Phrase.projects (B : C.Built R Z d f j) (I : C.Iter f i) (hi : i ⊆ j)
-    (hc : HasCCC M.carrier (C.sys.poset C.sys.coords)) (hp : C.Pattern i s)
-    (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega) (hb : CaptureBorel.Below B.iter X)
-    (ha : Alphabet M.carrier Y H) (he : Names B.iter.poset X m H E)
+theorem Phrase.projects (B : LocalizationHypotheses J b X) (I : C.Iter f i)
+    (hb : b ⊆ i) (hi : i ⊆ j) (hp : C.Pattern i s)
+    (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega)
+    (ha : Alphabet M.carrier Y H) (he : Names J.poset X m H E)
     (hf : F ∈ wordPool C (tuples M.carrier X m) H)
-    (hw : Phrase B.iter s (tuples M.carrier X m) H E i F) :
-    Projects I B.iter s X m H E F := by
+    (hw : Phrase J s (tuples M.carrier X m) H E i F) :
+    Projects I J s X m H E F := by
   have ht := tuples_mem _ hx _ (trans omega_mem hm)
   have h : ∀ G, IsGeneric I.poset G → ∀ t ∈ tuples M.carrier X m, ∀ a ∈ H,
-      Happens (apply F a) G t ↔ Answer B.iter i s (apply E a) G t := by
+      Happens (apply F a) G t ↔ Answer J i s (apply E a) G t := by
     intro G hg t ht' a ha'
     rw [hw _ ha']
-    exact happens_letter I B.iter hi hc hp hg ht ht' ha' (he.borel _ ha').toCode
+    exact happens_letter I J hi (B.sound.cut hi) hp hg ht ht' ha' (he.borel _ ha').toCode
   refine ⟨⟨trans (wordPool_mem C ht ha.mem) hf, ?_, ?_⟩, h⟩
   · intro a ha'
     rw [hw _ ha']
-    exact letter_borel I B.iter hi hc hp hx hm hb he ha'
+    exact letter_borel I J hi (B.sound.cut hi) hp hx hm (B.borel I hb hi) he ha'
   intro G hg t ht' n hn
   exact (existsUnique_congr fun y ↦ and_congr_right fun hy ↦ h G hg t ht' _ hy).mpr
-    (answer_unique B I hi hc hx hm ha he hp hg ht' hn)
+    (answer_unique (B.answers I hb hi) hi hx hm ha he hp hg ht' hn)
 
 /-- Availability of the projection for every pattern in a suitable extension. -/
-theorem projection (B : C.Built R Z d f j) (I : C.Iter f i) (hi : i ⊆ j)
-    (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
-    (hx : X ∈ M.carrier) (hb : CaptureBorel.Below B.iter X) :
-    HasProjection I B.iter X := by
+theorem projection (B : LocalizationHypotheses J b X) (I : C.Iter f i)
+    (hb : b ⊆ i) (hi : i ⊆ j) (hx : X ∈ M.carrier) :
+    HasProjection I J X := by
   intro N _ hn s hs hp m hm Y H ha E he
-  obtain ⟨F, hf, hw⟩ := phrase_exists I B.iter hi hc hn hs hp hx hm hb ha he
-  exact ⟨_, hw.projects B I hi hc hp hx hm hb ha he hf⟩
-
+  obtain ⟨F, hf, hw⟩ := phrase_exists B I hb hi hn hs hp hx hm ha he
+  exact ⟨_, hw.projects B I hb hi hp hx hm ha he hf⟩
 
 /-- The projected words on any ground sequence of cuts form a ground
 sequence, even when the pattern itself is new. -/
-theorem sequence (B : C.Built R Z d f j) (I : C.Iter f i)
-    (hc : HasCCC M.carrier (C.sys.poset C.sys.coords)) (h : Cuts M.carrier i j x)
+theorem sequence (B : LocalizationHypotheses J b X) (I : C.Iter f i)
+    (hb : b ⊆ i) (h : Cuts M.carrier i j x)
     (hn : FixedCounts M.carrier N) (hs : s ∈ N) (hp : C.Pattern i s)
-    (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega) (hb : CaptureBorel.Below B.iter X)
-    (ha : Alphabet M.carrier Y H) (he : Names B.iter.poset X m H E) :
+    (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega)
+    (ha : Alphabet M.carrier Y H) (he : Names J.poset X m H E) :
     ∃ W ∈ M.carrier, ∀ n, ∀ hn : n ∈ ZFSet.omega,
-      Projects (B.iter.stage _ (h.inside n hn)) B.iter s X m H E (apply W n) := by
+      Projects (J.stage _ (h.inside n hn)) J s X m H E (apply W n) := by
   have ht := tuples_mem _ hx _ (trans omega_mem hm)
   have hx' := hn.sub h.mem
   have hd : Definable2 N fun n F ↦
-      Phrase B.iter s (tuples M.carrier X m) H E (apply x n) F := by
-    zfdef [def_phrase B.iter hn.sub hs ht ha.mem he.mem, def_app, app_mem]
+      Phrase J s (tuples M.carrier X m) H E (apply x n) F := by
+    zfdef [def_phrase J hn.sub hs ht ha.mem he.mem, def_app, app_mem]
   have hpat : ∀ n ∈ ZFSet.omega, C.Pattern (apply x n) s :=
-    fun _ hn' ↦ hp.tail I.mem (trans B.iter.mem (h.inside _ hn')) (h.lower hn')
+    fun _ hn' ↦ hp.tail I.mem (trans J.mem (h.inside _ hn')) (h.lower hn')
   obtain ⟨W, hw, hf, h'⟩ := old_selector hn omega_mem isCountableIn_omega
     (wordPool_mem C ht ha.mem) hd fun n hₙ ↦
-      phrase_exists (B.iter.stage _ (h.inside _ hₙ)) B.iter
-        (B.iter.ord.isTransitive _ (h.inside _ hₙ)) hc hn hs (hpat _ hₙ) hx hm hb ha he
+      phrase_exists B (J.stage _ (h.inside _ hₙ)) (fun _ ha ↦ h.lower hₙ (hb ha))
+        (J.ord.isTransitive _ (h.inside _ hₙ)) hn hs (hpat _ hₙ) hx hm ha he
   refine ⟨_, hw, fun n hₙ ↦ ?_⟩
-  exact (h' _ hₙ).projects B _ (B.iter.ord.isTransitive _ (h.inside _ hₙ)) hc
-    (hpat _ hₙ) hx hm hb ha he (apply_mem_codomain hf hₙ)
+  exact (h' _ hₙ).projects B _ (fun _ ha ↦ h.lower hₙ (hb ha))
+    (J.ord.isTransitive _ (h.inside _ hₙ)) (hpat _ hₙ) hx hm ha he (apply_mem_codomain hf hₙ)
 
 end TopologyByExample.Forcing.CaptureWords

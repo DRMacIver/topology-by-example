@@ -33,7 +33,7 @@ open Capture.Trace (Alphabet Budget)
 open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
   {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
   {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
@@ -46,7 +46,7 @@ structure Follows (J : C.Iter f j) (i s : ZFSet.{u}) (G : Set ZFSet.{u})
   /-- Its restriction belongs to the filter. -/
   cut : restrict p i ∈ G
   /-- Its tail has the specified guide. -/
-  match_guide : Matches i j s p
+  match_guide : Matches i j s p C.indices
 
 /-- Matching witnesses can be intersected. -/
 theorem Follows.meet (hp : Follows J i s G p) (hq : Follows J i s G q)
@@ -82,14 +82,13 @@ theorem answer_iff (he : Code J.poset T E) :
   exact ⟨p, ⟨hp, hg, hm⟩, (supported_cylinder he).mp hf⟩
 
 /-- Answering negatively means that a matching refutation exists. -/
-theorem reject (B : C.Built R Z d f j) (I : C.Iter f i) (hi : i ⊆ j)
-    (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
+theorem reject (ha : Answers I J)
     (hs : C.Pattern i s) (hg : IsGeneric I.poset G)
-    (hT : T ∈ M.carrier) (ht : t ∈ T) (he : Code B.iter.poset T E)
-    (hn : ¬ Answer B.iter i s E G t) :
-    ∃ p, Follows B.iter i s G p ∧ Refutes B.iter.poset E p t := by
+    (hT : T ∈ M.carrier) (ht : t ∈ T) (he : Code J.poset T E)
+    (hn : ¬ Answer J i s E G t) :
+    ∃ p, Follows J i s G p ∧ Refutes J.poset E p t := by
   have hh := cylinder_code hT he
-  obtain ⟨p, hp, hp', hm, b, hb, -, hr⟩ := (B.answers I hi hc).of_not hs hg hT ht hh
+  obtain ⟨p, hp, hp', hm, b, hb, -, hr⟩ := ha.of_not hs hg hT ht hh
     (fun h ↦ hn ((answer_iff he).mpr h))
   refine ⟨p, ⟨hp, hp', hm⟩, fun q hq hl ha ↦ ?_⟩
   exact refutes_of_complement hh hr _ (ZFSet.pair_mem_prod.mpr ⟨hq, hb⟩)
@@ -97,21 +96,20 @@ theorem reject (B : C.Built R Z d f j) (I : C.Iter f i) (hi : i ⊆ j)
 
 /-- Any finite list of negative answers can be enforced simultaneously
 below a given matching condition. -/
-theorem reject_finite (B : C.Built R Z d f j) (I : C.Iter f i) (hi : i ⊆ j)
-    (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
+theorem reject_finite (hans : Answers I J) (hi : i ⊆ j)
     (hs : C.Pattern i s) (hg : IsGeneric I.poset G)
-    (hT : T ∈ M.carrier) (ht : t ∈ T) (hp : Follows B.iter i s G p)
+    (hT : T ∈ M.carrier) (ht : t ∈ T) (hp : Follows J i s G p)
     {A : Set ZFSet.{u}} (ha : A.Finite)
-    (he : ∀ a ∈ A, Code B.iter.poset T (apply E a))
-    (hn : ∀ a ∈ A, ¬ Answer B.iter i s (apply E a) G t) :
-    ∃ q, Follows B.iter i s G q ∧ B.iter.poset.Le q p ∧
-      ∀ a ∈ A, Refutes B.iter.poset (apply E a) q t := by
+    (he : ∀ a ∈ A, Code J.poset T (apply E a))
+    (hn : ∀ a ∈ A, ¬ Answer J i s (apply E a) G t) :
+    ∃ q, Follows J i s G q ∧ J.poset.Le q p ∧
+      ∀ a ∈ A, Refutes J.poset (apply E a) q t := by
   induction A, ha using Set.Finite.induction_on with
   | empty => exact ⟨_, hp, .refl hp.mem, fun _ h ↦ h.elim⟩
   | @insert a A _ _ ih =>
     obtain ⟨r, hr, hrp, h⟩ := ih (fun _ ha ↦ he _ (Set.mem_insert_of_mem _ ha))
       (fun _ ha ↦ hn _ (Set.mem_insert_of_mem _ ha))
-    obtain ⟨q, hq, hq'⟩ := reject B I hi hc hs hg hT ht (he a (Set.mem_insert _ _))
+    obtain ⟨q, hq, hq'⟩ := reject hans hs hg hT ht (he a (Set.mem_insert _ _))
       (hn a (Set.mem_insert _ _))
     obtain ⟨u, hu, hur, huq⟩ := hr.meet hq hi hg hs.fn
     refine ⟨_, hu, hur.trans hrp, ?_⟩

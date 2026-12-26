@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CaptureStep.Family
+public import TopologyByExample.Forcing.CaptureRank.Boolean
 
 /-!
 # Passing from an intermediate slalom to an old slalom
@@ -23,15 +23,9 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureStep
 
-open TransitiveModel CaptureTraces CaptureFrame CaptureBorel CaptureLists
-open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureSucc
-open PartitionForcing
-open Capture.Trace (Alphabet Budget)
-open CaptureVertices (def_app app_mem graph)
+open TransitiveModel CaptureEvents
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
-  {X Y H S A B U Z L E D F T m n p q r z t x y a b i j k l s u v w d f : ZFSet.{u}}
-  {G K W : Set ZFSet.{u}} {I : C.Iter f i} {J : C.Iter f (insert j j)} {c : ℕ → ℕ}
+variable {M : CTM.{u}} {H L E D T p t s : ZFSet.{u}}
 
 variable {Q : CaptureFan.System M.carrier}
 

@@ -34,7 +34,7 @@ open Capture.Trace (Alphabet Budget)
 open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
   {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
   {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
@@ -50,7 +50,7 @@ theorem within (hp : C.Valid j p) (he : restrict p i = ∅) : dom p ⊆ j \ i :=
 
 /-- A guide following the pattern on an interval containing its
 support is a subfunction of the pattern. -/
-theorem guide_sub (hd : dom p ⊆ j \ i) (hm : Matches i j s p) : guide p ⊆ s := by
+theorem guide_sub (hd : dom p ⊆ j \ i) (hm : Matches i j s p A) : guide p A ⊆ s := by
   intro z hz
   obtain ⟨a, ha, n, hn, rfl, ξ, hξ⟩ := ZFSet.mem_pairSep.mp hz
   exact hm (pair_mem_restrict.mpr ⟨pair_mem_guide.mpr ⟨hn, ξ, hξ⟩, hd ha⟩)
@@ -58,11 +58,12 @@ theorem guide_sub (hd : dom p ⊆ j \ i) (hm : Matches i j s p) : guide p ⊆ s 
 /-- The covering property of the pattern supplies the last field of
 validity for an internal condition with countable support. -/
 theorem old_guide (hs : C.Pattern i s) (hp : p ∈ M.carrier) (hd : dom p ⊆ C.κ \ i)
-    (hc : IsCountableIn M.carrier (dom p)) (hg : guide p ⊆ s)
-    (he : dom (guide p) = dom p) : guide p ∈ patterns M.carrier C.κ C.B := by
+    (hc : IsCountableIn M.carrier (dom p)) (hg : guide p C.indices ⊆ s)
+    (he : dom (guide p C.indices) = dom p) :
+    guide p C.indices ∈ patterns M.carrier C.κ C.B wide := by
   obtain ⟨y, hy, hys, hdy⟩ := hs.covers _ (dom_mem hp) hd hc
   have hsub := sub_of_cover hs.fn hg hys (by rw [he]; exact hdy)
-  have h : guide p = restrict y (dom p) := by
+  have h : guide p C.indices = restrict y (dom p) := by
     ext z
     constructor
     · intro hz
@@ -82,8 +83,8 @@ theorem unite (J : C.Iter f j) (h : Cuts M.carrier i j x) (hs : C.Pattern i s)
     (hu : U ∈ M.carrier) (hf : ZFSet.IsFunc ZFSet.omega C.reservoir U)
     (hv : ∀ n ∈ ZFSet.omega, C.Valid (apply x (insert n n)) (apply U n) ∧
       restrict (apply U n) (apply x n) = ∅ ∧
-      Matches (apply x n) (apply x (insert n n)) s (apply U n)) :
-    ∃ p ∈ J.poset.P, restrict p i = ∅ ∧ Matches i j s p ∧
+      Matches (apply x n) (apply x (insert n n)) s (apply U n) C.indices) :
+    ∃ p ∈ J.poset.P, restrict p i = ∅ ∧ Matches i j s p C.indices ∧
       ∀ n ∈ ZFSet.omega, J.poset.Le p (apply U n) := by
   let p := ZFSet.sUnion (ran U)
   have hp := sUnion_mem (ran_mem hu)
@@ -95,7 +96,7 @@ theorem unite (J : C.Iter f j) (h : Cuts M.carrier i j x) (hs : C.Pattern i s)
     obtain ⟨q, hq, he⟩ := ZFSet.mem_sUnion.mp hz
     obtain ⟨n, hn, rfl⟩ := hmem hq
     exact ⟨n, hn, he⟩
-  have hsb : p ⊆ ZFSet.prod C.κ (entries M.carrier) := by
+  have hsb : p ⊆ ZFSet.prod C.κ (entries M.carrier wide) := by
     intro z hz
     obtain ⟨n, hn, he⟩ := part hz
     exact (hv _ hn).1.sub he
@@ -120,12 +121,12 @@ theorem unite (J : C.Iter f j) (h : Cuts M.carrier i j x) (hs : C.Pattern i s)
     obtain ⟨n, hn, he⟩ := part ha
     exact interval_sub (h.lower hn) (J.ord.isTransitive _ (h.inside _ (next_nat hn)))
       (hseg hn (mem_dom.mpr ⟨_, he⟩))
-  have hg : guide p ⊆ s := by
+  have hg : guide p C.indices ⊆ s := by
     intro z hz
     obtain ⟨k, -, a, ha, rfl, ξ, he⟩ := ZFSet.mem_pairSep.mp hz
     obtain ⟨n, hn, he⟩ := part he
     exact guide_sub (hseg hn) (hv _ hn).2.2 (pair_mem_guide.mpr ⟨ha, ξ, he⟩)
-  have he : dom (guide p) = dom p := by
+  have he : dom (guide p C.indices) = dom p := by
     ext k
     constructor
     · intro hk

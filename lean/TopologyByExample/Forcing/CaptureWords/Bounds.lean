@@ -33,7 +33,7 @@ open Capture.Trace (Alphabet Budget)
 open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
   {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
   {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
@@ -54,7 +54,7 @@ def Safe (I : C.Iter f i) (J : C.Iter f j) (H E F L t p : ZFSet.{u}) :=
 /-- One matching condition for each tuple, enforcing every coordinate of
 the bound without strengthening the prefix. -/
 def Exact (I : C.Iter f i) (J : C.Iter f j) (s T H E F L : ZFSet.{u}) :=
-  ∀ t ∈ T, ∃ p ∈ J.poset.P, restrict p i = ∅ ∧ Matches i j s p ∧ Safe I J H E F L t p
+  ∀ t ∈ T, ∃ p ∈ J.poset.P, restrict p i = ∅ ∧ Matches i j s p C.indices ∧ Safe I J H E F L t p
 
 /-- Exact localization along a segment, for patterns in any extension
 having the same countable subsets of old sets. -/

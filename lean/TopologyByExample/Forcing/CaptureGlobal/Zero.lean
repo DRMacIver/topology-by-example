@@ -31,9 +31,8 @@ open Filter (atTop)
 open Capture.Trace (Alphabet Budget)
 open CaptureVertices (def_app app_mem graph)
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
-  {X Y H S A B U Z L E D F T m n p q r z t x y a b i j k l s u v w d f : ZFSet.{u}}
-  {G K W : Set ZFSet.{u}} {I : C.Iter f i} {I₀ : C.Iter f ∅} {J : C.Iter f j} {c : ℕ → ℕ}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
+  {X Y H E m f : ZFSet.{u}} {G : Set ZFSet.{u}} {I₀ : C.Iter f ∅}
 
 /-- The trivial forcing adds no sets. -/
 theorem zero_sub (hg : IsGeneric I₀.poset G) : (M.extend _ hg).carrier ⊆ M.carrier := by

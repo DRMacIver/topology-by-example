@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 
-public import TopologyByExample.Forcing.CaptureWords.Link
+public import TopologyByExample.Forcing.CaptureWords.Limit
 
 /-!
 # Joining exact bounds on two consecutive segments
@@ -33,21 +33,23 @@ open Capture.Trace (Alphabet Budget)
 open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
   {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
   {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
 
+/-- The empty discrepancy list fits every width. -/
+theorem slim_empty : Slim N Y c ∅ := by
+  refine ⟨empty_mem _, ZFSet.empty_subset _, fun n ↦ ?_⟩
+  have hs : slice (∅ : ZFSet.{u}) n = ∅ :=
+    Set.eq_empty_of_forall_notMem fun _ h ↦ ZFSet.notMem_empty _ h
+  rw [hs, Set.encard_empty]
+  exact zero_le
+
 /-- There are no discrepancies on a segment of length zero. -/
 theorem strong_self (I : C.Iter f i) (hx : X ∈ M.carrier) : Strong I I X := by
   intro N _ _ s _ _ m hm c _ Y H ha E he F hf
-  have hl : Slim M.carrier Y c ∅ := by
-    refine ⟨empty_mem _, ZFSet.empty_subset _, fun n ↦ ?_⟩
-    have hs : slice (∅ : ZFSet.{u}) n = ∅ :=
-      Set.eq_empty_of_forall_notMem fun _ h ↦ ZFSet.notMem_empty _ h
-    rw [hs, Set.encard_empty]
-    exact zero_le
-  refine ⟨_, hl, fun t ht ↦ ⟨∅, I.poset.one_mem_P, (C.empty_valid i).cut_eq (fun _ h ↦ h),
+  refine ⟨_, slim_empty, fun t ht ↦ ⟨∅, I.poset.one_mem_P, (C.empty_valid i).cut_eq (fun _ h ↦ h),
     matches_refl, fun a ha' _ q hq _ hat ↦ ?_⟩⟩
   rw [(I.mem_iff.mp hq).cut_eq (fun _ h ↦ h)]
   refine (CaptureEvents.forces_iff (hf.names.borel _ ha').toCode
@@ -85,17 +87,17 @@ theorem join (I : C.Iter f i) (J : C.Iter f j) (K : C.Iter f k) (hi : i ⊆ j) (
   rw [C.project_project hi] at h'
   exact h'
 
-/-- The strong statement composes along segments of a built iteration. -/
-theorem compose (B : C.Built R Z d f k) (I : C.Iter f i) (J : C.Iter f j)
-    (hi : i ⊆ j) (hj : j ⊆ k)
-    (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
-    (hx : X ∈ M.carrier) (hb : CaptureBorel.Below B.iter X)
-    (h₁ : Strong I J X) (h₂ : Strong J B.iter X) :
-    Strong I B.iter X := by
+/-- Exact localization composes along adjacent segments. -/
+theorem compose {K₀ : C.Iter f k} (B : LocalizationHypotheses K₀ b X)
+    (I : C.Iter f i) (J : C.Iter f j) (hb : b ⊆ i) (hi : i ⊆ j) (hj : j ⊆ k)
+    (hx : X ∈ M.carrier)
+    (h₁ : Strong I J X) (h₂ : Strong J K₀ X) :
+    Strong I K₀ X := by
   intro N _ hn s hs hp m hm c hbudget Y H ha E he F hf
   have hpat := hp.tail I.mem J.mem hi
-  obtain ⟨W, hw⟩ := projection B J hj hc hx hb N hn s hs hpat m hm Y H ha E he
-  have hu := between B I J hi hj hc hp hx hm he hf hw
+  have hbj : b ⊆ j := fun _ ha ↦ hi (hb ha)
+  obtain ⟨W, hw⟩ := projection B J hbj hj hx N hn s hs hpat m hm Y H ha E he
+  have hu := between B.mixing I J hi hj B.sound hp hx hm he hf hw
   obtain ⟨b, hbw, hbw'⟩ := hbudget.root
   obtain ⟨γ, hγ⟩ := hbw.code
   obtain ⟨D, hd, hd'⟩ := h₁ N hn s hs hp _ hm _ hbw _ _ ha _ hw.names _ hu
@@ -108,10 +110,10 @@ theorem compose (B : C.Built R Z d f k) (I : C.Iter f i) (J : C.Iter f j)
     (isCountableIn_upair hd.mem ha'.mem) hsub hγ hbw.grows hbw.one hbw'
   have hfin : ∀ U ∈ ({D, A} : ZFSet.{u}), ((U ∩ H) \ L).toSet.Finite := fun _ h ↦
     missed_finite ha ((hl' _ h).mono fun _ h _ _ h' ↦ h h')
-  exact ⟨_, hl, join I J B.iter hi hj hx hm he hw.names hf.names
-    (hd'.correct (B.initial J.mem J.ord hj) I hi hc hp hx hm ha.mem hw.names hu hl.mem
+  exact ⟨_, hl, join I J K₀ hi hj hx hm he hw.names hf.names
+    (hd'.correct (B.cut J hj) I hb hi hp hx hm ha.mem hw.names hu hl.mem
       (hfin _ (ZFSet.mem_pair.mpr (.inl rfl))))
-    (ha''.correct B J hj hc hpat hx hm ha.mem he hw hl.mem
+    (ha''.correct B J hbj hj hpat hx hm ha.mem he hw hl.mem
       (hfin _ (ZFSet.mem_pair.mpr (.inr rfl))))⟩
 
 end TopologyByExample.Forcing.CaptureWords

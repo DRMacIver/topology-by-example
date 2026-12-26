@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CaptureWords.Record
+public import TopologyByExample.Forcing.CaptureWords.Hypotheses
 
 /-!
 # Canonical names for individual letters
@@ -32,7 +32,7 @@ open Capture.Trace (Alphabet Budget)
 open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
   {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
   {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
@@ -70,8 +70,7 @@ theorem letter_iff (I : C.Iter f i) (J : C.Iter f j) (hi : i ⊆ j) (ha : a ∈ 
 
 /-- The event has the required interpretation at each generic. -/
 theorem happens_letter (I : C.Iter f i) (J : C.Iter f j) (hi : i ⊆ j)
-    (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
-    (hs : C.Pattern i s) (hg : IsGeneric I.poset G)
+    (hc : C.Sound f i) (hs : C.Pattern i s) (hg : IsGeneric I.poset G)
     (hT : T ∈ M.carrier) (ht : t ∈ T) (ha : a ∈ H)
     (he : Code J.poset T (apply E a)) :
     Happens (letter J s T H E i a) G t ↔ Answer J i s (apply E a) G t := by
@@ -86,19 +85,18 @@ theorem happens_letter (I : C.Iter f i) (J : C.Iter f j) (hi : i ⊆ j)
 
 /-- Every such individual letter is a Borel name already in the ground model. -/
 theorem letter_borel (I : C.Iter f i) (J : C.Iter f j) (hi : i ⊆ j)
-    (hc : HasCCC M.carrier (C.sys.poset C.sys.coords)) (hs : C.Pattern i s)
-    (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega) (hb : CaptureBorel.Below J X)
+    (hc : C.Sound f i) (hs : C.Pattern i s)
+    (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega) (hb : ProjectsBorel I J X)
     (he : Names J.poset X m H E) (ha : a ∈ H) :
     Borel I.poset X m (letter J s (tuples M.carrier X m) H E i a) := by
   have ht := tuples_mem _ hx _ (trans omega_mem hm)
-  obtain ⟨D, hd, hv⟩ := CaptureSucc.read_supported hc hx hm
-    (hb _ I hi _ hm _ (cylinder_borel hc hx hm (he.borel _ ha))) hs
+  obtain ⟨D, hd, hv⟩ := hc.read_supported hx hm (hb _ hm _ (he.borel _ ha)) hs
   have eq : letter J s (tuples M.carrier X m) H E i a =
       ZFSet.pairSep (CaptureEvents.Forces I.poset D) I.poset.P (tuples M.carrier X m) := by
     ext z
     rw [letter_iff I J hi ha, ZFSet.mem_pairSep]
-    exact exists_congr fun p ↦ and_congr_right fun _ ↦ exists_congr fun t ↦
-      and_congr_right fun ht' ↦ and_congr_right fun _ ↦ hv _ ht' p
+    exact exists_congr fun p ↦ and_congr_right fun hp ↦ exists_congr fun t ↦
+      and_congr_right fun ht' ↦ and_congr_right fun _ ↦ hv _ ht' p hp
   rw [eq]
   have hD := hd.mem
   have ho : Code I.poset (tuples M.carrier X m)

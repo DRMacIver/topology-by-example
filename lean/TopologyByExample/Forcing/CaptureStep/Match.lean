@@ -7,12 +7,11 @@ module
 
 public import TopologyByExample.Forcing.CaptureStep.Reflect
 public import TopologyByExample.Forcing.CaptureStep.Pull
-public import TopologyByExample.Forcing.CaptureStep.Finite
 
 /-!
 # Matching the prescribed value at the final coordinate
 
-At a fixed tuple and stem the tree can force every letter outside
+At a fixed tuple and guide, a condition can force every letter outside
 the old slalom to be a pure answer. Passing to its tag gives a
 matching condition at the successor cut with the same implications.
 
@@ -32,36 +31,49 @@ open PartitionForcing
 open Capture.Trace (Alphabet Budget)
 open CaptureVertices (def_app app_mem graph)
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {X Y H S A B U Z L E D F T m n p q r z t x y a b i j k l s u v w d f : ZFSet.{u}}
   {G K W : Set ZFSet.{u}} {I : C.Iter f i} {J : C.Iter f (insert j j)} {c : ℕ → ℕ}
 
-variable (L : Link J n U A) (hG : IsGeneric J.prev.poset G)
+open CaptureWords
 
-/-- Use the tree at the prescribed stem to obtain a matching condition. -/
-theorem matching (hT : T ∈ M.carrier) (ht : t ∈ T) (hh : H ∈ M.carrier) (hd : D ∈ M.carrier)
-    (he : E ∈ M.carrier) (hf : F ∈ M.carrier)
-    (hE : ∀ a ∈ H, Code J.poset T (apply E a)) (hF : ∀ a ∈ H, Code J.prev.poset T (apply F a))
-    (hs : C.Pattern j s) (hk : k ∈ C.indices) (hsk : ZFSet.pair j k ∈ s)
-    (hB : ∀ a ∈ H, apply B a = L.pull hG T (apply E a))
-    (hp : p ∈ (L.system hG).poset.P) (hps : (L.system hG).Stem p (apply n k))
-    (h : ∀ K, IsGeneric (L.system hG).poset K → p ∈ K → ∀ a ∈ H, a ∉ D →
-      Happens (apply B a) K t → CaptureRank.Value (L.system hG) (At (apply B a)) (apply n k) t)
-    (hv : ∀ a ∈ H, (∃ p ∈ J.poset.P, restrict p j ∈ G ∧ Matches j (insert j j) s p C.indices ∧
-      CaptureEvents.Forces J.poset (apply E a) p t) → Happens (apply F a) G t) :
-    ∃ p ∈ J.poset.P, restrict p j ∈ G ∧ Matches j (insert j j) s p C.indices ∧
-      Compares J H D E F t p := by
-  obtain ⟨ξ, hξ, rfl⟩ := L.table.tag hG hk hp hps
-  have hent : ZFSet.pair k ξ ∈ entries M.carrier :=
-    (mem_entries (V := M.carrier) (wide := false)).mpr ⟨hk, hξ⟩
-  obtain ⟨u, hu, hu'⟩ := reflect L hG hent (trans hT ht) hh hd he hf hE hF
-    (fun K hK hp a ha had ha' ↦ by
-      have h₁ := h K hK hp a ha had
-      rw [hB a ha] at h₁
-      exact hv a ha ((L.value_iff hG hs.fn hk hsk hT ht (hE _ ha)).mp
-        (h₁ ((L.happens_pull hG hK ht).mpr ha'))))
-  have hu₀ := J.prev.mem_iff.mp (hG.subset hu)
-  exact ⟨_, J.mem_iff.mpr (hu₀.push J.last_mem hent), by rw [push_cut hu₀]; exact hu,
-    push_matches hu₀ J.last_mem hk hξ hsk, hu'⟩
+/-- The list provided by the last forcing over a fixed prefix generic.
+At any fixed guide, one list works simultaneously for all tuples.
+It may be replaced by an old list modulo finitely many relevant letters. -/
+def LocalEstimate (J : C.Iter f (insert j j)) (X : ZFSet.{u}) : Prop :=
+  ∀ G, ∀ hG : IsGeneric J.prev.poset G,
+    ∀ m ∈ ZFSet.omega.{u}, ∀ c, Budget M.carrier c →
+    ∀ Y H, Alphabet M.carrier Y H → ∀ E, Names J.poset X m H E →
+    ∀ s, C.Pattern j s → ∃ L, Slim (M.extend _ hG).carrier Y c L ∧
+      ∀ t ∈ tuples M.carrier X m,
+      ∀ D ∈ M.carrier, ((L ∩ H) \ D).toSet.Finite →
+      ∀ F, Projects J.prev J s X m H E F →
+        ∃ p, Follows J j s G p ∧ Safe J.prev J H E F D t p
+
+/-- A tag for the condition supplied by the last forcing turns its
+discrepancy bound into a matching comparison on the successor. -/
+theorem matching {π : ZFSet.{u} → ZFSet.{u}} {ξ : ZFSet.{u}} (hG : IsGeneric J.prev.poset G)
+    {Q : ForcingPoset (M.extend _ hG).carrier} (d : DenseMap (J.quotient J.prev hG) Q π)
+    (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega) (ht : t ∈ tuples M.carrier X m)
+    (hh : H ∈ M.carrier) (hd : D ∈ M.carrier)
+    (he : Names J.poset X m H E) (hf : Projects J.prev J s X m H E F)
+    (hk : k ∈ C.indices) (hsk : ZFSet.pair j k ∈ s) (hξ : ξ ∈ aleph1In M.carrier)
+    (hπ : π (push j J.prev.poset.one (ZFSet.pair k ξ)) = p)
+    (hB : ∀ a ∈ H, apply B a = d.pull (tuples M.carrier X m) (apply E a))
+    (h : ∀ K, IsGeneric Q K → p ∈ K → ∀ a ∈ H, a ∉ D → Happens (apply B a) K t →
+      ∃ q ∈ J.poset.P, restrict q j ∈ G ∧ Matches j (insert j j) s q C.indices ∧
+        CaptureEvents.Forces J.poset (apply E a) q t) :
+    ∃ q, Follows J j s G q ∧ Safe J.prev J H E F D t q := by
+  have h₀ := J.prev.mem_iff.mp J.prev.poset.one_mem_P
+  have hent : ZFSet.pair k ξ ∈ entries M.carrier wide := mem_entries.mpr ⟨hk, hξ⟩
+  refine reflect (sub_succ _) hG d hx hm ht hh hd he hf.names
+    ⟨J.mem_iff.mpr (h₀.push J.last_mem hent), by rw [push_cut h₀]; exact hG.one_mem,
+      push_matches h₀ J.last_mem hk hξ hsk⟩ ?_
+  intro K hK hp a ha had hat
+  rw [hπ] at hp
+  obtain ⟨q, hq, hu, hmq, hforce⟩ := h _ hK hp _ ha had (by
+    rw [hB _ ha]
+    exact (d.happens_pull hK ht).mpr hat)
+  exact (hf.iff _ hG _ ht _ ha).mpr ⟨q, ⟨hq, hu, hmq⟩, hforce⟩
 
 end TopologyByExample.Forcing.CaptureStep

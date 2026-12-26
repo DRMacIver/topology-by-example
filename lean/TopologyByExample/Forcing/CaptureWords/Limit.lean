@@ -33,7 +33,7 @@ open Capture.Trace (Alphabet Budget)
 open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
   {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
   {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
@@ -75,20 +75,18 @@ theorem Scan.transfer (I : C.Iter f i) (J : C.Iter f j) (hi : i ⊆ j)
   exact (hf.iff _ (J.project_generic I hi hg) _ ht _ ha).mpr hv
 
 /-- The limit step of the simultaneous localization induction. -/
-theorem strong_limit (B : C.Built R Z d f j) (I : C.Iter f i) (hi : i ∈ j)
-    (hj : ∀ k ∈ j, insert k k ∈ j)
-    (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
-    (hx : X ∈ M.carrier) (hb : CaptureBorel.Below B.iter X)
-    (ih : ∀ k, ∀ hk : k ∈ j, Segments (B.iter.stage _ hk) X) :
-    Strong I B.iter X := by
+theorem strong_limit (B : LocalizationHypotheses J b X) (I : C.Iter f i)
+    (hb : b ⊆ i) (hi : i ∈ j) (hj : ∀ k ∈ j, insert k k ∈ j) (hx : X ∈ M.carrier)
+    (ih : ∀ k, ∀ hk : k ∈ j, SegmentsFrom (J.stage _ hk) b X) :
+    Strong I J X := by
   intro N _ hn s hs hp m hm c hbudget Y H ha E he F hf
-  obtain ⟨x, h, W, hw⟩ := scan B I hi hj hc hn hs hp hx hm hb ha he
-  obtain ⟨L, hl, h'⟩ := hw.bound B I hc h hn hs hp hx hm ha he ih hbudget
+  obtain ⟨x, h, W, hw⟩ := scan B I hb hi hj hn hs hp hx hm ha he
+  obtain ⟨L, hl, h'⟩ := hw.bound B I hb h hn hs hp hx hm ha he ih hbudget
   refine ⟨_, hl, fun t ht ↦ ?_⟩
-  obtain ⟨p, hp', he', hm', hs'⟩ := combine B.iter h hn hs hp
+  obtain ⟨p, hp', he', hm', hs'⟩ := combine J h hn hs hp
     (tuples_mem _ hx _ (trans omega_mem hm)) hw.mem ha.mem hl.mem ht h'
-  have hsub := B.iter.ord.isTransitive _ hi
-  exact ⟨p, hp', he', hm', (safe_iff I B.iter hsub hx hm he hf.names ht).mpr
-    fun _ hg hp ↦ fun _ ha hn he ↦ hw.transfer I B.iter hsub h hx hm hf ht hg hp hs' ha hn he⟩
+  have hsub := J.ord.isTransitive _ hi
+  exact ⟨p, hp', he', hm', (safe_iff I J hsub hx hm he hf.names ht).mpr
+    fun _ hg hp ↦ fun _ ha hn he ↦ hw.transfer I J hsub h hx hm hf ht hg hp hs' ha hn he⟩
 
 end TopologyByExample.Forcing.CaptureWords

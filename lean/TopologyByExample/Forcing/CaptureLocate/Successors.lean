@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.CaptureLocate.Projects
 public import TopologyByExample.Forcing.CaptureBranch.Answers
 public import TopologyByExample.Forcing.CaptureBranch.Borel
 public import TopologyByExample.Forcing.CaptureRank.Successor
+public import TopologyByExample.Forcing.CaptureIteration.DenseBorel
 
 /-!
 # Borel projection through a fan or a tree stage
@@ -42,16 +43,8 @@ theorem assemble_borel {P : ForcingPoset M.carrier} {Q : ForcingPoset N.carrier}
     (hh : ∀ H, ∀ hH : IsGeneric Q H, ∃ G, ∃ hG : IsGeneric P G,
       (M.extend _ hG).carrier ⊆ (N.extend _ hH).carrier ∧
       ∀ t ∈ tuples M.carrier X m, Happens F H t ↔ Happens E G t) :
-    Borel Q X m F := by
-  apply Borel.of_happens _ (h hx) hm
-  · intro H hg
-    obtain ⟨G, hg', hv, hh⟩ := hh H hg
-    have hs : M.carrier ⊆ (M.extend _ hg').carrier := subset_genericExtension _ hg'.one_mem
-    refine (CaptureSucc.test_up hv (hs hx) hm (he.happens hx hm hg')).of_iff fun t ht ↦ ?_
-    rw [tuples_ext (hs.trans hv) hx hm] at ht
-    exact (hh _ ht).symm
-  rw [tuples_ext h hx hm]
-  exact hf
+    Borel Q X m F :=
+  Borel.of_assembly h hx hm he hf hh
 
 variable {I : C.Iter f (insert j j)}
 
@@ -59,32 +52,20 @@ variable {I : C.Iter f (insert j j)}
 theorem fan_extension (B : Link I n U Y) (hg : IsGeneric I.prev.poset G)
     (hh : IsGeneric (B.system hg).poset H) :
     (M.extend _ (B.assemble_generic hg hh)).carrier =
-      ((M.extend _ hg).extend _ hh).carrier := by
-  have same (G' H' : Set ZFSet.{u}) (hg' : IsGeneric I.prev.poset G')
-      (hh' : IsGeneric (B.system hg').poset H') (eg : G' = G) (eh : H' = H) :
-      ((M.extend _ hg').extend _ hh').carrier = ((M.extend _ hg).extend _ hh).carrier := by
-    subst G' H'
-    rfl
-  exact (B.extension (B.assemble_generic hg hh)).trans
-    (same _ _ _ _ (B.project_assemble hg hh) (B.trees_assemble hg hh))
+      ((M.extend _ hg).extend _ hh).carrier :=
+  (B.dense hg).assemble_extension (sub_succ _) hh
 
 /-- Pull a Borel name to the fan forcing. -/
 theorem fan_pull (B : Link I n U Y) (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega)
     (hg : IsGeneric I.prev.poset G) (he : Borel I.poset X m E) :
     Borel (B.system hg).poset X m (B.pull hg (tuples M.carrier X m) E) :=
-  assemble_borel (subset_genericExtension _ hg.one_mem) hx hm he
-    (B.pull_code hg (tuples_mem _ hx _ (trans omega_mem hm)) he.mem)
-    fun _ hh ↦ ⟨_, B.assemble_generic hg hh, (fan_extension B hg hh).subset,
-      fun _ ht ↦ B.happens_pull hg hh ht⟩
+  (B.dense hg).pull_borel (sub_succ _) hx hm he
 
 /-- Pull a Borel name to the region forcing. -/
 theorem tree_pull (B : CaptureBranch.Link I U Y) (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega)
     (hg : IsGeneric I.prev.poset G) (he : Borel I.poset X m E) :
     Borel (B.system hg).poset X m (B.pull hg (tuples M.carrier X m) E) :=
-  assemble_borel (subset_genericExtension _ hg.one_mem) hx hm he
-    (B.pull_code hg (tuples_mem _ hx _ (trans omega_mem hm)) he.mem)
-    fun _ hh ↦ ⟨_, B.assemble_generic hg hh, (B.assemble_extension hg hh).subset,
-      fun _ ht ↦ B.happens_pull hg hh ht⟩
+  (B.dense hg).pull_borel (sub_succ _) hx hm he
 
 /-- A fan stage projects Borel events by pure truth at the given stem. -/
 theorem fan_projects (B : Link I n U Y) (h : Safe I) (hx : X ∈ M.carrier)
