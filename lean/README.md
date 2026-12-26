@@ -2053,7 +2053,7 @@ arc connectedness of indiscrete locally arc-connected spaces.
   discrete subsets of the Baire space of weight continuum and the product of
   the rationals with the discrete reals.
 
-- `TopologyByExample/Theorems/SumCountablyMetacompact.lean`: countable metacompactness
+- `Theorems/SparseTwin044.lean`: countable metacompactness
   of a disjoint sum if and only if both summands are countably metacompact.
 - `Theorems/SeparationSums.lean`, `Theorems/SymmetrizableSum.lean` and
   `Theorems/HereditarilyRealcompactSum.lean` give the sum rules for
