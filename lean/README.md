@@ -2535,6 +2535,14 @@ space), `CorkscrewSequences`, `ThomasCorkscrewSequences`, `SeparableCorkscrewSeq
 functions agree at two points), `CantorPairs`, `FamilyLimits`, `FilterTree`, `SigmaLevels`,
 `HyperconnectedEuclideanUnion` and `UltrafilterFiniteSubsets`.
 
+## Refining the topology on βℕ by levels
+
+`Spaces.LevelRefinement` defines a refinement by an ideal of small sets.
+`LevelRefinementCovers` describes the finite part of an open cover and
+`LevelRefinementGames` gives a Markov strategy. `Spaces.LevelRefinements`
+collects [four examples](../content/families/level-refinements/index.md),
+including two in which every compact set is finite.
+
 ## The Stone–Čech remainder
 
 `Spaces/StoneCechRemainder.lean` defines the free-ultrafilter subspace of βℕ, proves its clopen classification and finite-difference inclusion criterion, compactness and separation properties, failure of ccc and extremal disconnectedness, absence of isolated points and nontrivial convergent sequences, exact cardinality, and a closed embedding of βℕ yielding failure of complete normality.

@@ -244,6 +244,17 @@
     #1118 and #2962); Willard's historical notes credit Cohen with the
     consistency of the negation of the continuum hypothesis.
 
+- id: njamcul-pavlovic-2023-ideal-expansion
+  kind: reference
+  authors: [Anika Njamcul, Aleksandar Pavlović]
+  title: On topology expansion using ideals
+  year: 2023
+  publisher: arXiv
+  url: https://arxiv.org/abs/2312.03197
+  notes: >-
+    Preprint arXiv:2312.03197v1. Section 2, page 2 describes the closure
+    operator and a base of open differences for the ideal expansion.
+
 - id: nyikos-2007
   kind: reference
   authors:
