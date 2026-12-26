@@ -62,6 +62,28 @@ theorem layers (h : Regular (orders K c) X m R H) (hα : α ∈ aleph1In M.carri
     zfdef [(orders K c).def_layer h.params]
   code := fun n hn ↦ (h.good hα n hn).toCode
 
+/-- After closure the opposite event propagates at consecutive cuts. -/
+theorem seeded_propagates {a : ZFSet.{u} → ZFSet.{u}} (h : Regular (orders K c) X m R H)
+    (hr : Seeded K c (tuples M.carrier X m) R a)
+    (hc : C.Sound f δ) (hs : C.Pattern i s)
+    (ha : ∀ n, ∀ hn : n ∈ ZFSet.omega, Answers (K.stage _ (c.inside n hn))
+      (K.stage _ (c.inside _ (next_nat hn))))
+    (hα : α ∈ aleph1In M.carrier) (ht : t ∈ tuples M.carrier X m)
+    (hclosed : ClosedAt K c X m R H s α t) :
+    ((h.layers hα).complements h.params).Propagates s t := by
+  intro n hn G hg hfail
+  have I := K.stage _ (c.inside n hn)
+  have J := K.stage _ (c.inside _ (next_nat hn))
+  have hp := cut_pattern K c hs hn
+  have hc' := hc.cut (K.ord.isTransitive _ (c.inside _ hn))
+  have hn' := (h.good hα _ (next_nat hn)).toCode
+  dsimp only at hfail ⊢
+  rw [I.neg_eq, I.seen_opposite hg hp hc' h.params ht (h.good hα n hn).toCode] at hfail
+  rw [J.neg_eq, I.seen_rho J (c.step n hn) hg hp hc' h.params ht
+    (opposite_code _ h.params hn'.mem).mem]
+  exact (ha n hn).of_not hp hg h.params ht hn' fun hw ↦
+    hfail (hclosed _ hn _ hg ((h.seen_seeded hr hc hs hn hα ht hg).mpr (.inr hw)))
+
 /-- At a closed stage failure propagates along the given assignment. -/
 theorem propagates {hT : tuples M.carrier X m ∈ M.carrier} {hD : D ∈ M.carrier}
     (h : Regular (orders K c) X m (step K c hT hD) H)
@@ -70,18 +92,8 @@ theorem propagates {hT : tuples M.carrier X m ∈ M.carrier} {hD : D ∈ M.carri
       (K.stage _ (c.inside _ (next_nat hn))))
     (hα : α ∈ aleph1In M.carrier) (ht : t ∈ tuples M.carrier X m)
     (hclosed : ClosedAt K c X m (step K c hT hD) H s α t) :
-    ((h.layers hα).complements hT).Propagates s t := by
-  intro n hn G hg hfail
-  have I := K.stage _ (c.inside n hn)
-  have J := K.stage _ (c.inside _ (next_nat hn))
-  have hp := cut_pattern K c hs hn
-  have hc' := hc.cut (K.ord.isTransitive _ (c.inside _ hn))
-  have hn' := (h.good hα _ (next_nat hn)).toCode
-  dsimp only at hfail ⊢
-  rw [I.neg_eq, I.seen_opposite hg hp hc' hT ht (h.good hα n hn).toCode] at hfail
-  rw [J.neg_eq, I.seen_rho J (c.step n hn) hg hp hc' hT ht (opposite_code _ hT hn'.mem).mem]
-  exact (ha n hn).of_not hp hg hT ht hn' fun hw ↦
-    hfail (hclosed _ hn _ hg ((h.seen_out hc hs hn hα ht hg).mpr (.inr hw)))
+    ((h.layers hα).complements hT).Propagates s t :=
+  h.seeded_propagates (seeded_step K c hT hD) hc hs ha hα ht hclosed
 
 end CaptureProjection.Regular
 
