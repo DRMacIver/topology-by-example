@@ -4067,3 +4067,5 @@ General results extracted from solutions of open problems:
 - `Spaces/MarkedAttachment`, `MarkedDimension` and `MarkedCozero` study an open point
   attached along a marked subset. `MarkedUltrafilter`, `MarkedUltrafilterValues` and
   `TwoHalfLineRemainders` distinguish the two F-space conditions and cozero complementation.
+- `Spaces/RealTracksBasic` and `RealTracks` realise the continuous real functions
+  of the line on a locally countable, sigma-connected F-space.

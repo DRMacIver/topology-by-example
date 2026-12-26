@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11322
+resolution: proved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.rankedTriple0279
+notes: >-
+  Every vertex of a real track has a countable neighbourhood, and the
+  roots are isolated. A closed partition would induce one on the ordinary
+  real line. Cozero sets on opposite sides of zero have no disjoint
+  zero-set enlargements.
+points: 10

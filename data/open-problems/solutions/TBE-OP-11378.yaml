@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11378
+resolution: proved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.rankedTriple0554
+notes: >-
+  The space of real tracks is σ-connected since closed partitions descend
+  to the real line. Its value map is continuous and unbounded. At each
+  vertex the F-space condition follows by testing closures on a single
+  ultrafilter space.
+points: 10
