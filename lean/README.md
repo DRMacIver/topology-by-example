@@ -111,6 +111,23 @@ preserves compactness, T₁ and the Gδ property.
   and uses `Spaces.SupportScottProfiles` to vary compactness, second countability
   and the Baire property independently.
 
+### Sobriety of Scott spaces
+
+* `Theorems.CoherentLocalScottGrid` makes simultaneous choices from finite
+  sets of representatives. `CoherentLocalScottBounds` obtains these sets in
+  Scott spaces and proves that coherence gives infima of bounded decreasing
+  sequences. Under this order hypothesis, `CoherentLocalScottBaire` constructs
+  increasing sequences through open sets, and `CoherentLocalScottCompact`
+  turns core compactness into local compactness. `CoherentLocalScottFamilies`
+  and `CoherentLocalScottSobriety` construct a dense directed subset of each
+  irreducible closed set. `OpenProblems.Resolved.CoherentScottProfiles` applies
+  the results to TBE-OP-6118, 6119, 6166 and 6167.
+* `Theorems.IrreducibleBaire` tests sobriety of a first-countable $d$-space
+  on its irreducible closed subspaces. `Theorems.ScottClosedSubspace` shows
+  that closed subspaces inherit the Scott topology of a dcpo.
+  `OpenProblems.Resolved.FirstScottEquivalence` uses both results to show
+  that TBE-OP-6121 and TBE-OP-6120 are equivalent.
+
 ### Compact tests and homeomorphism actions
 
 * `Operators.SumKThree` proves that the compact Hausdorff subspace test
@@ -725,6 +742,11 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 countable pseudocharacter are countable. It follows that every path in the space is constant.
 `Theorems/PseudoradialCompact.lean` proves that every σ-compact pseudoradial space is
 compactly coherent.
+`Theorems/PseudoradialCompactTests.lean` gives a criterion for pseudoradiality of
+compactly generated spaces using compactness and sequential compactness of subspaces.
+`Theorems/StronglyKCSequential.lean` proves sequentiality for sequentially compact
+strongly KC spaces. Under CH, `Theorems/StronglyKCContinuum.lean` extends this
+conclusion to compactly coherent strongly KC spaces.
 
 The [ranked triples](../notes/triple-priorities/investigation.md) also use
 `Theorems/PseudoradialGDelta.lean`, `Theorems/CompactTestsR1.lean` and
@@ -4118,3 +4140,48 @@ General results extracted from solutions of open problems:
 - `Theorems/OpenExtensionFan` transports both fan tightness conditions across
   an open extension.
 - `Theorems/SumPiWeight` characterizes countable π-weight of a topological sum.
+
+### Covers and domains
+
+- `Theorems/WellFilteredScott` proves that a well-filtered C-space has
+  the Scott topology, without a separation hypothesis.
+- `Theorems/GenericComponentBaire` and `Theorems/BaireComponents` use
+  open connected components in extremally disconnected spaces to obtain
+  the Baire property and to strengthen covering properties.
+- `Theorems/CSpaceRefinements` studies metacompactness in C-spaces.
+  `Theorems/ScottRefinements` uses the closed points of the Kolmogorov
+  quotient to obtain star-finite refinements in locally relatively compact Scott spaces.
+- `Spaces/CrossedColumns` gives a coherent well-filtered Scott space
+  which is hyperconnected and fails the Baire property.
+- `Spaces/StoneCechPairs` puts a new point below each principal
+  ultrafilter to separate metacompactness from countable paracompactness.
+- `Spaces/ScottIncidenceBasic`, `ScottIncidenceOrder` and
+  `ScottIncidenceCovers` build Scott spaces from chains and a family
+  of open sets in a space of tests. `ScottIncidence` uses finite binary
+  words to separate submetacompactness from the meta-Lindelöf property.
+- `Spaces/ScottCliqueOrder`, `ScottCliqueTests` and `ScottCliqueIncidence`
+  refine the word tests by countable cliques to separate the meta-Lindelöf
+  property from metacompactness.
+- `Spaces/CrossedColumnsTrace` controls compact intersections away from
+  distinguished roots. `CrossedExtension` and `CrossedExtensionOrder`
+  attach these columns to a closed subspace and prove that the construction
+  preserves well-filteredness and the Scott topology for well-filtered Scott spaces.
+- `Spaces/RowIncidenceBasic`, `RowIncidenceOrder`, `RowIncidenceCovers`
+  and `RowIncidenceBounded` give row versions of the incidence construction.
+  `RowIncidenceColours` and `RowIncidenceFinite` analyse their covering
+  properties using the families in `RowColourSequences`, `RowColourFamilies`
+  and `RowColourSpaces`.
+- `Spaces/UltrafilterColumns`, `TestLayerColumnsBasic` and `TestLayerColumns`
+  construct examples with a compact open basis from rows, columns
+  and layers of ultrafilters.
+- `Theorems/ScottParacompact` and `ScottCountable` obtain compact
+  neighbourhoods in Scott spaces from covering hypotheses. The second
+  argument uses countable sets of closed points in the Kolmogorov quotient.
+- `Spaces/UltrafilterFenceFan` separates paracompactness from strong
+  paracompactness in a countable scattered space with closed compact sets.
+- `Spaces/CrossedExtensionCoherent` uses compact open neighbourhoods
+  to control common roots. `CrossedExtensionCovers` lifts refinements
+  using finitely many ancestors. `Operators/CrossedExtension` applies
+  the closed-heredity results of `Theorems/ClosedRefinements`.
+- `Spaces/CrossedIncidences` shows that crossed extensions of the
+  incidence spaces remain submetacompact.

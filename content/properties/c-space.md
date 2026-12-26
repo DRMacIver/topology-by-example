@@ -1,7 +1,7 @@
 ---
 name: '$C$-space'
 aliases: [locally supercompact, '$\alpha$-space']
-role: secondary
+role: main
 lean: TopologyByExample.CSpace X
 lean_invariant: TopologyByExample.Homeomorph.cSpace_iff
 forms:

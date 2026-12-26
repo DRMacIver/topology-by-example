@@ -3496,3 +3496,12 @@
   notes: >-
     Not held in references/ and not read directly. Cited through
     arXiv:2404.09004v2 (Lemma 6.1) and arXiv:2007.12171 (proof of Theorem 5.2).
+- id: dow-2017-c-closed
+  kind: reference
+  authors: [Alan Dow]
+  title: Compact C-closed spaces need not be sequential
+  year: 2017
+  journal: Acta Mathematica Hungarica
+  volume: 153
+  pages: 1–15
+  doi: 10.1007/s10474-017-0739-x

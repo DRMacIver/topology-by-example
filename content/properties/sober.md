@@ -1,7 +1,7 @@
 ---
 name: Sober
 aliases: []
-role: secondary
+role: main
 cross_ids:
   pi-base: P000073
 lean: TopologyByExample.SoberSpace X
