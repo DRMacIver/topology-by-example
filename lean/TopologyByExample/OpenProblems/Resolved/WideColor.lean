@@ -9,6 +9,7 @@ public import TopologyByExample.OpenProblems.Resolved.MotionColor
 public import TopologyByExample.OpenProblems.Resolved.LineProbe
 public import Mathlib.Analysis.Real.Cardinality
 import Mathlib.SetTheory.Cardinal.Finsupp
+import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Order.Filter.Finite
 import Mathlib.Order.Filter.AtTopBot.Finite
 import Mathlib.Order.Filter.Cofinite
@@ -37,7 +38,7 @@ public abbrev I := ℕ × ℝ
 
 variable {K : Type} [Field K] {Y G : Type}
 
-private theorem decoder (K : Type) [Field K] [Countable K] :
+public theorem decoder (K : Type) [Field K] [Countable K] :
     ∃ d : ℝ → (V I K →₀ Color), Function.Surjective d := by
   have hi : #I = 𝔠 := by
     rw [show I = (ℕ × ℝ) from rfl, mk_prod, lift_id, lift_id, mk_nat, mk_real,
@@ -50,7 +51,8 @@ private theorem decoder (K : Type) [Field K] [Countable K] :
   obtain ⟨i⟩ := h
   exact ⟨Function.invFun i, (Function.leftInverse_invFun i.injective).surjective⟩
 
-private def Low (x : V I K) (i : I) : Prop :=
+/-- The support lies strictly below the specified level. -/
+@[expose] public def Low (x : V I K) (i : I) : Prop :=
   ∀ j : I, i.1 ≤ j.1 → x j = 0
 
 private theorem late (x : V I K) (a : ℝ) : ∀ᶠ n in atTop, Low x (n, a) := by
@@ -58,23 +60,26 @@ private theorem late (x : V I K) (a : ℝ) : ∀ᶠ n in atTop, Low x (n, a) := 
   exact Finsupp.notMem_support_iff.mp fun h ↦
     (not_le_of_gt hn) (hj.trans (Finset.le_sup (f := Prod.fst) h))
 
-private theorem last_one {x : V I K} {i : I} (h : Low x i) :
+public theorem last_one {x : V I K} {i : I} (h : Low x i) :
     (x + basis K i) i = 1 := by
   rw [Finsupp.add_apply, h _ le_rfl, zero_add]
   exact Finsupp.single_eq_same
 
-private theorem shifted_ne {x : V I K} {i : I} (h : Low x i) : x + basis K i ≠ 0 :=
+public theorem shifted_ne {x : V I K} {i : I} (h : Low x i) : x + basis K i ≠ 0 :=
   fun he ↦ one_ne_zero ((last_one h).symm.trans (he ▸ rfl))
 
-private abbrev Test (K : Type) [Field K] := {p : I × V I K // Low p.2 p.1}
+/-- The low vector together with a fresh coordinate recording a colour table. -/
+public abbrev Test (K : Type) [Field K] := {p : I × V I K // Low p.2 p.1}
 
-private noncomputable def obs (j : V I K → Y) (p : Test K) := j (p.val.2 + basis K p.val.1)
+/-- Record a test point in the chosen model. -/
+@[expose] public noncomputable def obs (j : V I K → Y) (p : Test K) := j (p.val.2 + basis K p.val.1)
 
-private def Reads (j : V I K → Y) : Prop :=
+/-- The support and any normalized vector can be read from its image. -/
+@[expose] public def Reads (j : V I K → Y) : Prop :=
   ∀ x y : V I K, x ≠ 0 → y ≠ 0 → j x = j y →
     x.support = y.support ∧ ∀ i, x i = 1 → y i = 1 → x = y
 
-private theorem obs_injective {j : V I K → Y} (hj : Reads j) :
+public theorem obs_injective {j : V I K → Y} (hj : Reads j) :
     Function.Injective (obs j) := by
   rintro ⟨⟨i, x⟩, hx⟩ ⟨⟨k, y⟩, hy⟩ he
   change Low x i at hx
@@ -94,15 +99,25 @@ private theorem obs_injective {j : V I K → Y} (hj : Reads j) :
   subst k
   exact Subtype.ext (Prod.ext rfl (add_right_cancel (hv i (last_one hx) (last_one hy))))
 
-private theorem patterns [Countable K] [Infinite K] [Group G] [MulAction G Y]
+public theorem decoder_off (K : Type) [Field K] [Countable K] :
+    ∃ d : ℝ → (V I K →₀ Color), ∀ t, ∃ a ≠ 0, d a = t := by
+  obtain ⟨d, h⟩ := decoder K
+  refine ⟨Function.extend Real.exp d (fun _ ↦ 0), fun t ↦ ?_⟩
+  obtain ⟨a, rfl⟩ := h t
+  exact ⟨_, (Real.exp_pos a).ne', Real.exp_injective.extend_apply _ _ a⟩
+
+/-- Realize the colour tables along sufficiently high levels of each nonzero label. -/
+public theorem realize_tables [Infinite K] [Group G] [MulAction G Y]
+    {l : Filter I} (hl : ∀ a : ℝ, Tendsto (fun n : ℕ ↦ (n, a)) atTop l)
     (j : V I K → Y) (hj : Reads j)
-    (u : G → actionOn (cofinite : Filter I) K) (hu : Function.Injective u)
-    (act : ∀ (g : G) (x : V I K), x ≠ 0 → g • j x = j (u g • x)) :
-    ∃ c : Y → Color, Rich G c univ := by
+    (u : G → actionOn l K) (hu : Function.Injective u)
+    (act : ∀ (g : G) (x : V I K), x ≠ 0 → g • j x = j (u g • x))
+    (d : ℝ → (V I K →₀ Color)) (hd : ∀ t, ∃ a ≠ 0, d a = t)
+    {c : Y → Color}
+    (hc : ∀ p : Test K, p.val.1.1 ≠ 0 → p.val.1.2 ≠ 0 → c (obs j p) = d p.val.1.2 p.val.2) :
+    Rich G c univ := by
   classical
-  obtain ⟨d, hd⟩ := decoder K
-  let c := Function.extend (obs j) (fun p ↦ d p.val.1.2 p.val.2) (fun _ ↦ (0, 0))
-  refine ⟨c, fun t f s hs ↦ ?_⟩
+  intro t f s hs
   let T := t.image u
   obtain ⟨x, hx⟩ := avoid (T ×ˢ T)
   let e (g : t) := u g.val • x
@@ -116,29 +131,39 @@ private theorem patterns [Countable K] [Infinite K] [Group G] [MulAction G Y]
   let B := t.image (fun g ↦ u g • x)
   let table : V I K →₀ Color := Finsupp.onFinset B (fun z ↦ if z ∈ B then v z else 0)
     (fun z hz ↦ by_contra fun h ↦ hz (ite_eq_right h))
-  obtain ⟨a, ha⟩ := hd table
+  obtain ⟨a, hne, ha⟩ := hd table
   have hv (g : G) (hg : g ∈ t) : d a (u g • x) = f g := by
     have hb : u g • x ∈ B := Finset.mem_image_of_mem _ hg
     rw [ha, show table (u g • x) = v (u g • x) from ite_eq_left hb]
     exact he.extend_apply _ _ ⟨g, hg⟩
   have h1 := (eventually_all_finset t).mpr fun g _ ↦ late (u g • x) a
   have h2 := (eventually_all_finset t).mpr fun g _ ↦ fixed_basis (u g)
-  have hl : Tendsto (fun n : ℕ ↦ (n, a)) atTop cofinite := by
-    rw [← Nat.cofinite_eq_atTop]
-    exact (show Function.Injective (fun n : ℕ ↦ (n, a)) from
-      fun _ _ h ↦ (Prod.mk.inj h).1).tendsto_cofinite
-  have h3 := hl.eventually h2
+  have h3 := (hl a).eventually h2
   have ho := obs_injective hj
   have hb := (hs.preimage ho.injOn).image (fun p ↦ p.val.1.1)
   have hb' : ∀ᶠ n in atTop, n ∉ (fun p ↦ p.val.1.1) '' (obs j ⁻¹' s) :=
     Nat.cofinite_eq_atTop ▸ hb.compl_mem_cofinite
-  obtain ⟨n, hn, ht, hg, hm⟩ :=
-    ((late x a).and (h1.and (h3.and hb'))).exists
+  obtain ⟨n, hn, ht, hg, hm, hn'⟩ :=
+    ((late x a).and (h1.and (h3.and (hb'.and (eventually_gt_atTop 0))))).exists
   refine ⟨j (x + basis K (n, a)), mem_univ _, ?_, fun g h ↦ ?_⟩
   · exact fun he ↦ hm ⟨⟨⟨(n, a), x⟩, hn⟩, he, rfl⟩
   · rw [act g _ (shifted_ne hn), hg g h x]
-    exact (ho.extend_apply (fun p ↦ d p.val.1.2 p.val.2) (fun _ ↦ (0, 0))
-      ⟨⟨(n, a), u g • x⟩, ht g h⟩).trans (hv g h)
+    exact (hc ⟨⟨(n, a), u g • x⟩, ht g h⟩ hn'.ne' hne).trans (hv g h)
+
+private theorem patterns [Countable K] [Infinite K] [Group G] [MulAction G Y]
+    (j : V I K → Y) (hj : Reads j)
+    (u : G → actionOn (cofinite : Filter I) K) (hu : Function.Injective u)
+    (act : ∀ (g : G) (x : V I K), x ≠ 0 → g • j x = j (u g • x)) :
+    ∃ c : Y → Color, Rich G c univ := by
+  classical
+  obtain ⟨d, hd⟩ := decoder_off K
+  have hl (a : ℝ) : Tendsto (fun n : ℕ ↦ (n, a)) atTop cofinite := by
+    rw [← Nat.cofinite_eq_atTop]
+    exact (show Function.Injective (fun n : ℕ ↦ (n, a)) from
+      fun _ _ h ↦ (Prod.mk.inj h).1).tendsto_cofinite
+  refine ⟨Function.extend (obs j) (fun p ↦ d p.val.1.2 p.val.2) (fun _ ↦ (0, 0)),
+    realize_tables hl j hj u hu act d hd fun p _ _ ↦ ?_⟩
+  exact (obs_injective hj).extend_apply (fun p ↦ d p.val.1.2 p.val.2) (fun _ ↦ (0, 0)) p
 
 /-- Finite colour patterns on affine motions. -/
 public theorem rich (K : Type) [Field K] [Countable K] [Infinite K] :
