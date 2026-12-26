@@ -1868,15 +1868,16 @@ fn homeomorphisms_from_closed_dense_embeddings_are_derived() {
 /// Every embedding transfer applies to its stated range and endpoint hypotheses.
 #[test]
 fn every_subspace_transfer_compiles() {
-    // A stronger transfer followed by an ordinary implication can otherwise
-    // conceal a broken proof of the advertised transfer.
+    // Isolate each rule. For example, the locally closed transfer for coherence
+    // can otherwise conceal a broken proof for a closed embedding.
     let mut kb = load_engine().index.kb.clone();
     kb.implications.clear();
     kb.cardinal_bridges.clear();
-    let engine = QueryEngine::from_kb(kb);
-    let rules = &engine.index.kb.relational_transfers;
+    let rules = std::mem::take(&mut kb.relational_transfers);
+    let mut engine = QueryEngine::from_kb(kb);
     let mut proofs = Vec::new();
     for rule in rules.iter().filter(|r| r.relation == "embeds") {
+        engine.index.kb.relational_transfers = vec![rule.clone()];
         let quals = rule.embed_quals.label();
         let quals = if quals.is_empty() {
             quals
