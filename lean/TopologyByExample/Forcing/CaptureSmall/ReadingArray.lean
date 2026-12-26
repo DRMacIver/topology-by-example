@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CaptureSmall.JointPositions
 public import TopologyByExample.Forcing.CaptureEvents.Code
+public import TopologyByExample.Forcing.Capture.CountableTests
 
 /-!
 # Reading a label from countably many tests
@@ -29,27 +30,6 @@ namespace TopologyByExample.Forcing
 open TransitiveModel Capture.Trace CaptureEvents CaptureSmall CaptureSmall.Germ
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {S B D T E p q z t y : ZFSet.{u}}
-
-/-- A countable union of binary tests with an internal definition. -/
-theorem Capture.Trace.Stored.binary_union (h : Stored V S B) (a : Algebra S B)
-    {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
-    (hd : D ∈ V) (hc : IsCountableIn V D) (hr : Definable3 V R)
-    (ht : ∀ p ∈ D, Binary S B (R p)) :
-    Binary S B fun z y ↦ ∃ p ∈ D, R p z y := by
-  let U p w := ∃ z ∈ S, ∃ y ∈ S, w = ZFSet.pair z y ∧ R p z y
-  have hs := h.domain
-  have hu : Definable2 V U := by unfold U; zfdef [hr]
-  have hv (p) (hp : p ∈ D) : Test S B (U p) := by
-    have h' := ht p hp
-    have hU : Unary S B (U p) := by unfold U; trace_def a [h']
-    exact hU.test
-  refine Read.of_iff a.toDomain (binary_row a (h.union hd hc hu hv)) fun ρ hρ ↦ ?_
-  rw [row, ZFSet.mem_sep, and_iff_right (a.pair (hρ 0) (hρ 1))]
-  refine exists_congr fun p ↦ and_congr_right fun _ ↦ ⟨?_, fun h ↦
-    ⟨_, hρ 0, _, hρ 1, rfl, h⟩⟩
-  rintro ⟨z, -, y, -, he, hh⟩
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  exact hh
 
 namespace CaptureEvents
 

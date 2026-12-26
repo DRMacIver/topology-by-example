@@ -80,6 +80,40 @@ theorem earlier (hp : Pointwise V I T F) (ht : t ∈ T)
   exact hh (h.mono hβ hα (hc _ hs
     (hp _ (h.stage hβ) _ ha _ ht (h.bound hp ha ht hc hβ) _ hs hf)))
 
+/-- A countable stage closes the recurrence simultaneously along a chart.
+The full parameter set need not be a finite power. It suffices to check
+Borel measurability of changes after pulling them back along the chart. -/
+theorem stabilizesAlong (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (hc : TraceCCC V X)
+    (hi : IsCountableIn V I) (hp : Pointwise V I T F)
+    {b : ZFSet.{u} → ZFSet.{u}} (db : Definable2 V fun y t ↦ y = b t)
+    (mb : ∀ t ∈ V, b t ∈ V) (bt : ∀ t ∈ tuples V X m, b t ∈ T)
+    (hb : ∀ α ∈ aleph1In V, ∀ s ∈ I, Test V X m fun t ↦ Change F H s α (b t)) :
+    ∃ α ∈ aleph1In V, ∀ t ∈ tuples V X m, ∀ s ∈ I, F (apply H α) s (b t) →
+      ZFSet.pair s (b t) ∈ apply H α := by
+  have hv := trans (omega_mem (M := V)) hm
+  have hf := h.step
+  have hh := h.mem
+  have hi' := h.indices
+  have hd : Definable3 V (Change F H) := by unfold Change; zfdef [hf, def_app, app_mem]
+  have hr : Definable2 V fun α t ↦ ∃ s ∈ I, Change F H s α (b t) := by zfdef [hd, db, mb]
+  suffices he : ∃ α ∈ aleph1In V, ∀ t ∈ tuples V X m, ¬ ∃ s ∈ I, Change F H s α (b t) by
+    obtain ⟨α, hα, ha⟩ := he
+    exact ⟨_, hα, fun _ ht s hs h ↦ by_contra fun hn ↦ ha _ ht ⟨s, hs, h, hn⟩⟩
+  refine stop hx hm hr (fun _ hβ _ hα _ ht ↦ h.earlier hp (bt _ ht) hβ hα) fun n hn f hg ↦ ?_
+  have hnv := trans (omega_mem (M := V)) hn
+  have hfv := hg.mem
+  have he : Definable3 V fun s α t ↦ Change F H s α (b (apply f t)) := by
+    zfdef [hd, db, mb, def_app, app_mem]
+  suffices ht : EventuallyThin V X n fun α t ↦ ∃ s ∈ I, Change F H s α (b (apply f t)) by
+    obtain ⟨α, hα, h⟩ := ht
+    exact ⟨_, hα, h _ hα (fun _ h ↦ h)⟩
+  apply CaptureRank.union hx hnv hi' hi he
+  intro s hs
+  have hsv := trans hi' hs
+  have hd' : Definable2 V fun α t ↦ Change F H s α (b (apply f t)) := by zfdef [he]
+  exact of_disjoint hx hn hc hd' (fun α hα ↦ hg.pull hx hv hnv (hb _ hα s hs))
+    fun _ hα _ hβ _ ht ↦ h.disjoint hs (bt _ (apply_mem_codomain hg.func ht)) hα hβ
+
 end Chain
 
 /-- Borel measurability in the tuple at each index. -/
@@ -112,29 +146,10 @@ theorem stabilizes (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (hc : TraceCCC V X)
     ∃ α ∈ aleph1In V, ∀ t ∈ tuples V X m, ∀ s ∈ I, F (apply H α) s t →
       ZFSet.pair s t ∈ apply H α := by
   have hv := trans (omega_mem (M := V)) hm
-  have hf := h.step
-  have hh := h.mem
-  have hi' := h.indices
-  have hd : Definable3 V (Change F H) := by unfold Change; zfdef [hf, def_app, app_mem]
-  have hr : Definable2 V fun α t ↦ ∃ s ∈ I, Change F H s α t := by zfdef [hd]
-  suffices he : ∃ α ∈ aleph1In V, ∀ t ∈ tuples V X m, ¬ ∃ s ∈ I, Change F H s α t by
-    obtain ⟨α, hα, ha⟩ := he
-    exact ⟨_, hα, fun _ ht s hs h ↦ by_contra fun hn ↦ ha _ ht ⟨s, hs, h, hn⟩⟩
-  refine stop hx hm hr (fun _ hβ _ hα _ ht ↦ h.earlier hp ht hβ hα) fun n hn f hg ↦ ?_
-  have hnv := trans (omega_mem (M := V)) hn
-  have hfv := hg.mem
-  have he : Definable3 V fun s α t ↦ Change F H s α (apply f t) := by zfdef [hd, def_app, app_mem]
-  suffices ht : EventuallyThin V X n fun α t ↦ ∃ s ∈ I, Change F H s α (apply f t) by
-    obtain ⟨α, hα, h⟩ := ht
-    exact ⟨_, hα, h _ hα (fun _ h ↦ h)⟩
-  apply CaptureRank.union hx hnv hi' hi he
-  intro s hs
-  have hsv := trans hi' hs
-  have hd' : Definable2 V fun α t ↦ Change F H s α (apply f t) := by zfdef [he]
-  refine of_disjoint hx hn hc hd' (fun α hα ↦ ?_) fun _ hα _ hβ _ ht ↦
-    h.disjoint hs (apply_mem_codomain hg.func ht) hα hβ
+  refine h.stabilizesAlong hx hm hc hi hp (b := id) (by unfold id; zfdef)
+    (fun _ ht ↦ ht) (fun _ ht ↦ ht) fun α hα s hs ↦ ?_
   have ha := h.slices hx hv hb hα
-  exact hg.pull hx hv hnv ((hb _ (h.stage hα) ha s hs).and ((ha s hs).not hx hv) hx hv)
+  exact (hb _ (h.stage hα) ha s hs).and ((ha s hs).not hx hv) hx hv
 
 end Chain
 
