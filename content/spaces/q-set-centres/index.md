@@ -27,7 +27,7 @@ Both conditions pass to arbitrary unions and finite intersections.
 ## Description
 
 The space is [countably metacompact](countably-metacompact.md)
-and has a [σ-locally finite network](sigma-locally-finite-network.md).
+and has a [σ-locally finite $k$-network](sigma-locally-finite-k-network.md).
 For the cover by all sets consisting of the base points and a single
 centre, each open refinement has finite order at only countably
 many base points. Thus the space is

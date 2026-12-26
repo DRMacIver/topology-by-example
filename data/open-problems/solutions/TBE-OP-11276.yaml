@@ -1,0 +1,35 @@
+problem_id: TBE-OP-11276
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_op11276
+points: 10
+notes: >-
+  No. Every countably paracompact space with a σ-locally finite network is submetacompact.
+  No separation axiom is needed.
+
+  A network is a family of sets, not necessarily open, such that every open set is a union
+  of members. It is σ-locally finite if it is a countable union of locally finite families.
+  A space is submetacompact if every open cover has a sequence of open refinements such that
+  each point lies in only finitely many members of at least one of them.
+
+  For a point x, let Eₙ(x) be the intersection of all network members through x in the first
+  n layers. These sets decrease and eventually lie inside any neighbourhood of x. For fixed
+  n they form a locally finite family as x varies.
+
+  Countable paracompactness shows that the intersection K of the closures of the Eₙ(x) is
+  countably compact. The network on K is then countable, so K is compact. It follows that
+  for every open cover, the closure of some Eₙ(x) is covered by finitely many members.
+
+  Fix such a finite list for each set Eₙ(x) that has one. For each pair of levels n and m,
+  give every point z a member of the cover containing it, taken from the list of a level n
+  set whose closure contains z whenever possible. Shrink that member by removing the
+  closures of the level m sets that miss z, and unite the results that come from the same
+  member of the cover.
+
+  This gives countably many open refinements. For a given point y and suitable n and m, the
+  members containing y all come from finitely many of the finite lists, so y lies in only
+  finitely many of them.
