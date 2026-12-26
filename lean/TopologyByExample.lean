@@ -336,6 +336,7 @@ public import TopologyByExample.Forcing.Boolean.Marked.Product
 public import TopologyByExample.Forcing.Boolean.Marked.Push
 public import TopologyByExample.Forcing.Boolean.Marked.Question
 public import TopologyByExample.Forcing.Boolean.Matrix
+public import TopologyByExample.Forcing.Boolean.Measure
 public import TopologyByExample.Forcing.Boolean.Mixing
 public import TopologyByExample.Forcing.Boolean.Name
 public import TopologyByExample.Forcing.Boolean.Point

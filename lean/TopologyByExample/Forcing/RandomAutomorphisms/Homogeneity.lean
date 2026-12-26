@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ColumnModels.RandomValues
 public import TopologyByExample.Forcing.RandomAutomorphisms.CoinMaps
-import TopologyByExample.Forcing.CoherentTree.Truth
+import TopologyByExample.Forcing.Boolean.Measure
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Unpredictable.Extend
@@ -41,8 +41,8 @@ agree on `S`.
 * `isGeneric_translate`, `model_translate`: translations.
 * `val_eq_of_agree`: names with support in a set.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -255,36 +255,10 @@ theorem isGeneric_of_quasiMeasurePreserving {Θ : (ZFSet.{u} → Bool) → ZFSet
       | 5 => exact omega_mem
       | 6 => exact two_mem
       | n + 7 => exact hσ n
-    let τ : ℕ → ZFSet.{u} := envCons (gDot P.P P.one) fun n ↦ check P.one (σ' n)
-    have hτ (n : ℕ) : τ n ∈ M.carrier := by
-      cases n with
-      | zero => exact gDot_mem P
-      | succ n => exact check_mem P.one_mem (hσ' n)
-    have hτn (n : ℕ) : IsName P.P (τ n) := by
-      cases n with
-      | zero => exact isName_gDot P.one_mem_P
-      | succ n => exact isName_check P.one_mem_P _
-    have hv {H : Set ZFSet.{u}} (hH : IsGeneric P H) :
-        val H ∘ τ = envCons (genericSet P H) σ' := by
-      funext n
-      cases n with
-      | zero => exact val_gDot hH.toIsFilter
-      | succ n => exact val_check hH.one_mem _
-    have hF : Fails (M.extend P hx).carrier Φ (val (pointFilter M hκ hω x) ∘ τ) := by
-      rw [hv hx]
-      refine ⟨graph x κ, graph_mem M hκ hω hx, _, hmem x hx, graph_isFunc x κ, fun q hq ↦ ?_,
-        (hdef x hx _).mpr rfl, (branch_iff hκ hω hp).mpr h1, (branch_iff hκ hω hp').mpr h2,
-        fun r hr ↦ (branch_iff hκ hω (hAP hr)).not.mpr (hno r hr)⟩
-      exact (branch_iff hκ hω hq).trans ((mem_genericSet hx.subset).trans (and_iff_right hq)).symm
-    obtain ⟨q, hq, hqF⟩ := (fails_def hΦ).exists_forcing M P hx hτ hτn hF
-    -- a typical member of the set of `q`
-    have hpos : 0 < coinMeasure.real (randomSet q) := (randomMeasureRep hκ hω).pos q hq.1
-    have hae : ∀ᵐ z ∂coinMeasure, z ∉ randomSet q := by
-      filter_upwards [RandomColumns.ae_isGeneric M hκ hω, QuasiMeasurePreserving.ae hΘ h]
-        with z hz hzA hzq
-      have := hqF _ hz ⟨hq.1, hzq⟩
-      rw [hv hz] at this
-      obtain ⟨g, -, W, -, hg, hgz, hW, h3, h4, h5⟩ := this
+    -- The formula describing failure is false almost everywhere, hence at every generic.
+    refine ((randomMeasureRep hκ hω).pureFormula_iff_ae (fails_def hΦ).not hσ').mpr ?_ _ hx ?_
+    · filter_upwards [QuasiMeasurePreserving.ae hΘ h] with z hzA hz hF
+      obtain ⟨g, -, W, -, hg, hgz, hW, h3, h4, h5⟩ := hF
       obtain ⟨y, rfl⟩ := exists_eq_graph hg
       have he : graph y κ = graph z κ := eq_of_filter hκ hω fun r hr ↦
         (branch_iff hκ hω hr).symm.trans ((hgz r hr).trans
@@ -294,9 +268,10 @@ theorem isGeneric_of_quasiMeasurePreserving {Θ : (ZFSet.{u} → Bool) → ZFSet
       obtain rfl := (hdef z hz W).mp hW
       obtain ⟨r, hr, hzr⟩ := hzA ((branch_iff hκ hω hp).mp h3) ((branch_iff hκ hω hp').mp h4)
       exact h5 r hr ((branch_iff hκ hω (hAP hr)).mpr hzr)
-    refine hpos.ne' ?_
-    rw [measureReal_def, show coinMeasure (randomSet q) = 0 by simpa [ae_iff] using hae,
-      ENNReal.toReal_zero]
+    · refine ⟨graph x κ, graph_mem M hκ hω hx, _, hmem x hx, graph_isFunc x κ, fun q hq ↦ ?_,
+        (hdef x hx _).mpr rfl, (branch_iff hκ hω hp).mpr h1, (branch_iff hκ hω hp').mpr h2,
+        fun r hr ↦ (branch_iff hκ hω (hAP hr)).not.mpr (hno r hr)⟩
+      exact (branch_iff hκ hω hq).trans ((mem_genericSet hx.subset).trans (and_iff_right hq)).symm
   have hone (z : ZFSet.{u} → Bool) : z ∈ randomSet P.one :=
     ⟨_, _, rfl, fun n ↦ word_mem (along z (idFunc ZFSet.omega)) n⟩
   refine ⟨⟨fun p hp ↦ hp.1, ⟨P.one_mem_P, hone _⟩, fun p q hp hq h ↦

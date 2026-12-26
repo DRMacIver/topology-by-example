@@ -11,19 +11,14 @@ public import TopologyByExample.Forcing.Boolean.Lottery.Selection
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.CaptureFinal.Models
 import TopologyByExample.Forcing.CaptureModels.Ready
-import TopologyByExample.Forcing.CaptureSmall.Model
 import TopologyByExample.Forcing.CapturePatterns.Chain
 import TopologyByExample.Forcing.CreatureTower.Covering
 import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.PartitionForcing.Hereditary
 import TopologyByExample.Forcing.PowerCollapse.Collapse
-import TopologyByExample.Forcing.RandomExtension.Borel
-import TopologyByExample.Forcing.RandomExtension.Bounding
-import TopologyByExample.Forcing.Examples.RandomCichonBase
-import TopologyByExample.Forcing.Examples.DominatingNumberBase
-import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.Universe.Rows
+import TopologyByExample.Forcing.CaptureSmall.Model
 
 /-!
 # Uniform Boolean recipes for the four capture models with a Souslin tree
@@ -32,12 +27,11 @@ The four models from `Forcing.CaptureModels.Trees` work over any ground
 satisfying GCH and containing a binary Souslin tree. For large power we
 reuse `Pattern.builds_powerBase`. For small power with diamond we add
 `ℵ₂` subsets of `ω₁` using `addOmega1Poset`, keeping `2^ℵ₁ ≤ ℵ₂`.
-Each resulting finite history is upgraded to a strict uniform forcing step
-using `CTM.Builds.of_history` and the closed sentence for its thirteen-property
-profile.
+The closed profile sentences turn the finite histories into strict uniform forcing
+steps. To lower the splitting number with a Q-set we then append one random real.
 
-This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver.
+This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -270,46 +264,8 @@ theorem uniform_capture_qset :
 
 /-- Uniform recipe for `6 Q T` over any common ground. -/
 theorem uniform_capture_random_qset :
-    UniformlyPresented.{u} (withQSet true true true false true false false false) := by
-  refine builds_smallDiamondBase.trans (CTM.Builds.of_history (fun M _ => byRequests _ M) ?_)
-  rintro M ⟨hCH, hD, hpow⟩
-  obtain ⟨s, rfl⟩ := exists_source M hD
-  have hp := s.small hpow
-  obtain ⟨S, hb, ⟨D⟩⟩ := s.data
-  obtain ⟨P⟩ := CreatureQSet.exists_params s.prepared.ch
-  obtain ⟨d, K⟩ := s.base.graph_schedule s.length s.prepared.ch hp
-  obtain ⟨f, B, G, hG, hcov⟩ := s.build D (D.graphs_mem P) K
-    (CaptureModels.graph_runs s S hb D P d K)
-  have hQ := B.qset D P (fun _ h ↦ h) rfl s.length s.ccc hG K CaptureIteration.Plan.indices_subset
-  have hT := s.souslin B.iter hG
-  have hcell := s.common D K speeds_subset B hG hcov false (by simp [hQ.powerAleph1EqContinuumIn])
-  let W := s.middle.extend _ hG
-  have hbW : ¬ BoundingNumberEqAleph1In W.carrier := by simpa [withTree] using hcell.largeBounding
-  have hBW : ¬ BorelIn W.carrier := by simpa [withTree] using hcell.borel
-  obtain ⟨H, hH, hc', hs', hQ'⟩ := CaptureSmall.exists_random_extension W hcov hbW hQ
-  let N := W.extend _ hH
-  obtain ⟨T, hTm, hTS⟩ := hT
-  have hTN : ExistsBinarySouslinTreeIn N.carrier :=
-    ⟨T, subset_genericExtension _ hH.one_mem hTm,
-      randomPoset_preserves_binarySouslinTree W _ _ hH hTm hTS⟩
-  have hb' := mt (randomPoset_boundingNumberEqAleph1In_iff W _ _ hH).mp hbW
-  have hB' := randomPoset_not_borelIn W _ _ hH hBW
-  have hd' := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb'
-  have hn' := mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb'
-  have hch' := mt chIn_implies_boundingNumberEqAleph1In hb'
-  have hp' := hQ'.powerAleph1EqContinuumIn
-  have hP' := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd'
-  have ht' := splittingNumberEqAleph1In_implies_towerNumberEqAleph1In hs'
-  have hv : (withQSet true true true false true false false false).Holds N.carrier := by
-    have hma : ¬ MartinAxiomAleph1In N.carrier :=
-      fun h => martinAxiomAleph1In_implies_not_existsBinarySouslinTreeIn h hTN
-    constructor <;>
-      simp [withQSet, withTree, N, hc', hs', hQ', hb', hB', hd', hn', hch', hp', hP', ht', hTN, hma]
-  let hist : CTM.History s.ground N :=
-    .cons (.ofGeneric s.ground _ s.generic)
-      (.cons (.ofGeneric s.middle _ hG) (.cons (.ofGeneric W _ hH) (.nil _)))
-  exact ⟨_, strict_of_ch_change hCH (fun hc => Bool.false_ne_true (hv.ch.mpr hc)) hist.subset,
-    hv, ⟨hist⟩⟩
+    UniformlyPresented.{u} (withQSet true true true false true false false false) :=
+  CTM.Builds.step uniform_capture_qset CaptureSmall.next_souslin
 
 /-- Uniform recipe for `2 power S` over any common ground. -/
 theorem uniform_capture_power_noTree :
