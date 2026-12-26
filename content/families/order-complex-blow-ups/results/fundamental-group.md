@@ -12,5 +12,5 @@ fundamental group of $|P|$.
 ## Proof
 
 The initial order complex is [path connected](../values/connected.md).
-The [two projections to the original order complex](../../../theorems/blow-up-around-group.md)
-preserve the fundamental group. $\blacksquare$
+Blow-down and then projection to the order complex each
+[preserve the fundamental group](../../../theorems/blow-up-around-group.md). $\blacksquare$

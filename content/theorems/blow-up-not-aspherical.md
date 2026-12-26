@@ -7,9 +7,9 @@ lean: TopologyByExample.BlowUp.not_aspherical
 ---
 ## Statement
 
-A [blow-up](blow-up-side.md) of a compact Hausdorff space in
-complex dimension $n\ge 2$ that admits a CW structure is not
-aspherical.
+If the [blow-up](blow-up-side.md) of a compact Hausdorff space in
+complex dimension $n\ge 2$ admits a CW structure, then the blow-up
+is not aspherical.
 
 ## Proof
 

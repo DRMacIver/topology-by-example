@@ -9,7 +9,7 @@ lean: TopologyByExample.HomeomorphicOver.positive_bijective
 
 Let $p:X\to Y$ be continuous and $Y=U\cup V$ an open cover.
 Write $U'=p^{-1}U$ and $V'=p^{-1}V$. Suppose $p:U'\to U$ is a
-homeomorphism and $V'$ is path connected. Take singular homology
+homeomorphism and $V'$ is nonempty and path connected. Take singular homology
 over a commutative ring. For each $j>0$ suppose $H_j(V)=0$ and
 there is a linear map $r_j:H_j(X)\to H_j(V')$ whose composite
 with the map from $H_j(U')$ is zero and whose composite with

@@ -8,7 +8,8 @@ lean: TopologyByExample.CubeManifold.base_homology
 ---
 ## Statement
 
-In the [cubical quotient](cubical-graph-cw.md) $Z_\Gamma/G$ let
+Let $\Gamma$ be a finite graph and $G$ a sign group satisfying
+the [clique condition](cubical-graph-cw.md). In $Z_\Gamma/G$ let
 $\chi_S(g)=\prod_{v\in S}g_v$ for each vertex subset $S$.
 Fix $n\geq0$. Suppose $\chi_S$ is trivial on $G$ and every
 other $\chi_T$ trivial on $G$ has

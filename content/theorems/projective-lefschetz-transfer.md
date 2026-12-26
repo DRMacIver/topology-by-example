@@ -7,7 +7,7 @@ lean: TopologyByExample.BlowUp.CP.number_of_map
 ---
 ## Statement
 
-Let $X$ be path connected and let $p:X\to\mathbb{CP}^n$ be continuous.
+Let $X$ be nonempty and path connected and let $p:X\to\mathbb{CP}^n$ be continuous.
 Assume that in each degree $2k$ with $1\le k\le n$ the group
 $H_{2k}(X;\mathbb Q)$ is one-dimensional and $p_*$ is surjective
 on rational homology. Assume all other positive rational homology

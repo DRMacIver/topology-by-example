@@ -11,8 +11,8 @@ lean: TopologyByExample.GateRigid.exists_locus
 
 Write $p:B\to P$ and $s:P\to B$ for the projection and section of the
 [rigid parameter space](../spaces/rigid-parameter-space/index.md).
-Let $D$ be open in $Y$, let $q:D\to B$ be continuous and let
-$F:B\times I\to Y$ satisfy $F(b,0)\in D$ and $qF(b,0)=b$ for
+Let $D$ be open in $Y$, and let $q:D\to B$ and $F:B\times I\to Y$
+be continuous maps satisfying $F(b,0)\in D$ and $qF(b,0)=b$ for
 all $b$.
 
 In the open set

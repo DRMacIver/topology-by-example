@@ -11,7 +11,7 @@ lean: TopologyByExample.CWComplexes.firstHomology_torsion_of_cover
 Let $X$ be a path-connected [compact](../properties/compact.md)
 [CW complex](../properties/cw-complex.md) with first rational
 Betti number one. Suppose $p:E\to X$ is a covering with
-$E$ path connected and a noncyclic abelian group $G$ of covering
+$E$ nonempty and path connected and a noncyclic abelian group $G$ of covering
 transformations acts freely and transitively on each fibre.
 Then $H_1(X;\mathbb Z)$ has a nonzero element of finite order.
 

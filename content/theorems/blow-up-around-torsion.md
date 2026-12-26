@@ -7,7 +7,7 @@ lean: TopologyByExample.BlowUp.Around.homology_iff
 ---
 ## Statement
 
-Let $P$ be a finite order with path-connected realisation. For
+Let $P$ be a nonempty finite order with path-connected realisation. For
 each multiple $d$ of four greater than $\#P$, the
 [blow-up around $P$](../families/order-complex-blow-ups/index.md)
 has torsion-free integral homology if and only if $|P|$ does.

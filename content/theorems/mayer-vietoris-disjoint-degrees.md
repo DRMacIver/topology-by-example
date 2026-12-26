@@ -12,7 +12,7 @@ Fix a commutative ring $R$. Say that $Y$ has generators in a finite
 set $S$ of positive degrees if for each $n>0$ the group $H_n(Y;R)$
 is isomorphic to $R$ when $n\in S$ and zero otherwise.
 
-Suppose $X=U\cup V$ is an open cover, $U\cap V$ is path connected,
+Suppose $X=U\cup V$ is an open cover, $U\cap V$ is nonempty and path connected,
 and $U,V,U\cap V$ have generators in $S,T,B$, respectively.
 Suppose these three sets are pairwise disjoint and $B+1=\{b+1:b\in B\}$
 is disjoint from $S\cup T$. Then $X$ has generators in

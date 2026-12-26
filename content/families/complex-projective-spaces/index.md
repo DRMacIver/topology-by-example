@@ -28,7 +28,8 @@ a [finite cell structure](values/cw.md). There is a single
 $0,2,\ldots,2n$. In particular $\mathbb{CP}^0$ is a point, and
 $\mathbb{CP}^2$ is the [complex projective plane](../../spaces/complex-projective-plane/index.md).
 
-The action of a continuous self-map on the generator in degree two
+In positive complex dimension the action of a continuous self-map
+on the generator in degree two
 [determines every higher trace](results/traces.md).
 In even complex dimension this forces a [fixed point](values/fixed.md).
 In odd complex dimension even a [fixed-point-free involution](results/involution.md)

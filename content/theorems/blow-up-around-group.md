@@ -7,7 +7,7 @@ lean: TopologyByExample.BlowUp.Around.pi
 ---
 ## Statement
 
-Let $P$ be a finite order with path-connected realisation. Let $d$
+Let $P$ be a nonempty finite order with path-connected realisation. Let $d$
 be a multiple of four greater than $\#P$. For every point $x$ of
 the [blow-up $B$ around $P$](../families/order-complex-blow-ups/index.md),
 there is $y\in |P|$ such that $\pi_1(B,x)\cong\pi_1(|P|,y)$.

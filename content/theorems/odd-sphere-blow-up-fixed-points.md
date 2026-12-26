@@ -20,8 +20,8 @@ The [homology comparison](blow-up-sphere-product-homology.md)
 adds one generator in each of two previously empty degrees
 $k,l$. The rational Betti numbers of $T$ are all at most one
 and $\chi(T)=1+n-2=n-1$ is odd. The [finite cell structure](../families/odd-sphere-blow-ups/values/cw.md)
-on the blow-up uses only the exterior cells and the marked
-vertex of the cylinder. The space $T$ is compact since both
+on the blow-up retains the exterior cells and uses the marked
+vertex of the cylinder to attach the exceptional cells. The space $T$ is compact since both
 the connected sum and the blow-up are finite unions of compact
 images. Apply the [parity theorem with an acyclic factor](odd-euler-acyclic-product.md).
 $\blacksquare$

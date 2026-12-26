@@ -51,7 +51,8 @@ the [wedge of two copies of this complex](../../spaces/wedge-two-acyclic-icosahe
 the [84-vertex complex with Higman fundamental group](../../spaces/higman-order-complex/index.md)
 and the [suspension of the real projective plane](../manifold-products/values/connected.md).
 Let $L$ be the 181-point order defining the
-[Klein bottle attachment](../torsion-prisms/index.md), denoted by $K$ there.
+[Klein bottle attachment](../torsion-prisms/index.md), whose realisation
+is denoted by $K$ there.
 Give products of orders the coordinatewise order. Take $P$ from
 $$
 D,\quad I,\quad W,\quad H,\quad
@@ -59,7 +60,7 @@ D\times I,\quad D\times W,\quad D\times H,\quad L,\quad L\times I.
 $$
 
 *The manifold of pairs.* The following construction applies to any
-finite order $P$ with path-connected realisation. Choose $r\ge0$ and put
+nonempty finite order $P$ with path-connected realisation. Choose $r\ge0$ and put
 $$
 d=4\bigl(\lfloor \#P/4\rfloor+1+r\bigr),\qquad n=d/2.
 $$

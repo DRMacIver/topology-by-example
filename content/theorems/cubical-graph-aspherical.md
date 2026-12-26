@@ -19,13 +19,16 @@ The empty graph on no vertices gives a point. For a vertex $v$ cover
 the space by $x_v<1$ and $x_v>-1$. On the first set move $x_v$
 linearly to $-1$, and on the second move it to $1$. Thus both
 sets retract by deformation onto copies of the cubical space with
-$v$ deleted.
+$v$ deleted. Dropping the coordinate $v$ on the whole space
+restricts to a homotopy equivalence on each side, so both sides
+inject on fundamental groups.
 
 On their intersection the coordinates at non-neighbours of $v$
 other than $v$ are fixed signs within each component. Each component
 is the product of $(-1,1)$ with the cubical space of the graph
 induced by the neighbours. Indeed, cubical spaces of this form are
-path connected, as they contain all the edges of their ambient cube.
+path connected. Each point can be joined to a vertex in its
+closed face, and all edges of the ambient cube are present.
 The intersection components are therefore aspherical by induction.
 Projection onto the neighbour coordinates restricts to a homotopy
 equivalence on each component and extends over both open sets.
