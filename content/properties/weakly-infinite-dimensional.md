@@ -1,7 +1,7 @@
 ---
 name: Weakly infinite-dimensional
 aliases: [Alexandroff weakly infinite-dimensional]
-role: secondary
+role: main
 lean: TopologyByExample.WeaklyInfiniteDimensionalSpace X
 lean_invariant: TopologyByExample.Homeomorph.weaklyInfiniteDimensionalSpace_iff
 forms:

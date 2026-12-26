@@ -1,6 +1,6 @@
 ---
 name: '$\alpha_{3}$'
-role: secondary
+role: main
 cross_ids:
   pi-base: P000213
 lean: TopologyByExample.Alpha.Space .three X

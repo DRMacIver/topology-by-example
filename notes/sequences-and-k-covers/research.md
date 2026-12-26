@@ -129,4 +129,34 @@ on the original pieces separate the two sides of a neighbourhood
 on the corresponding sets. This supplies the desired decomposition
 of the remainder.
 
+## Two projections with nineteen questions in common
+
+The cardinality bound at the continuum interacts with dimension in a
+way the bound at $2^{\mathfrak c}$ does not. A strategy in the
+$k$-Menger game gives a Menger strategy. If the space is an F-space
+of cardinality at most $\mathfrak c$, all real images are then
+countable. This forces strong zero-dimensionality and rules out 528
+of the original candidates. The remaining upper bound is 20,592.
+Finite sums of 27 spaces and the one-point space give 20,464
+unconditional examples. The 128 outstanding cases are impossible
+if $2^{\aleph_1} > \mathfrak c$. The two extra implications in the
+second appendix of the guide exclude precisely those cases. The question when $2^{\aleph_1} = \mathfrak c$ deserves
+separate investigation.
+
+For the other projection replace the bound at the continuum by
+strong zero-dimensionality. Order the columns as in the study,
+with density and the Baire property at I and J and strong
+zero-dimensionality at T. At the same starting commit the index
+supplied 371 unconditional examples and six additional conditional
+examples among 20,736 candidates. The unconditional gap was 20,365.
+
+Sixteen implications leave exactly $128$ admissible answers to A–J
+and $162$ to K–T. Every pairing occurs. The one-point space and 26
+other spaces suffice. Starting with individual examples and adjoining
+one summand at a time, the numbers first reached with one through
+nine summands are $27,252,1241,3472,5763,5704,3239,939,99$.
+These are shortest lengths for this list of summands. The full
+study gives a checked recipe for each of the $20{,}736$ possibilities,
+leaving $1{,}027{,}840$ impossible assignments.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

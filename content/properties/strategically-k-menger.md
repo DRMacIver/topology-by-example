@@ -1,6 +1,6 @@
 ---
 name: strategically k-Menger
-role: secondary
+role: main
 cross_ids:
   pi-base: P000160
 lean: TopologyByExample.CoverGames.Wins .compact .fin .history X

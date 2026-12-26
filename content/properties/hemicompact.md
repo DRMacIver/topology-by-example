@@ -1,6 +1,6 @@
 ---
 name: Hemicompact
-role: secondary
+role: main
 cross_ids:
   pi-base: P000111
 lean: TopologyByExample.CompactTests.Hemicompact X

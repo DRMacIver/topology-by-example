@@ -1,6 +1,6 @@
 ---
 name: '$\alpha_{2}$'
-role: secondary
+role: main
 cross_ids:
   pi-base: P000212
 lean: TopologyByExample.Alpha.Space .two X
