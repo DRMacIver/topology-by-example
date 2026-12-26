@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.CaptureWide.GraphGround
 public import TopologyByExample.Forcing.CaptureSmall.Letters
 public import TopologyByExample.Forcing.CaptureSmall.Origin
-import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.CreatureQSet.Params
 
 /-!
@@ -45,17 +44,17 @@ theorem CaptureStart.exists_setup_signed {V : Set ZFSet.{u}} [TransitiveModel V]
   exact ⟨_, S, r, Z, h, freshSections c, b, D, hr⟩
 
 /-- Choose the parameters before the coherent preparation. -/
-theorem CaptureWide.column_ground :
-    ∃ M : CTM.{u}, ∃ X S r Z L d, Setup M.carrier X ∧ FreshSections M.carrier X ∧
+theorem CaptureWide.column_ground {M : CTM.{u}} (hd : DiamondIn M.carrier)
+    (hp : HasInjectionIn M.carrier (powersetIn M.carrier (aleph1In M.carrier))
+      (aleph2In M.carrier)) :
+    ∃ X S r Z L d, Setup M.carrier X ∧ FreshSections M.carrier X ∧
       Base M.carrier X S ∧ Nonempty (CaptureFormula.Data M.carrier S X (seeds M.carrier X S)) ∧
       Origin.Rows M.carrier S (tests M.carrier X S) r Z ∧ Letters M.carrier L ∧
       Nonempty (CreatureQSet.Params M.carrier) ∧
       GroundCalendar M.carrier (domain M.carrier) true d := by
-  obtain ⟨M, -, hp, -, hd⟩ := exists_ctm_constructible.{u}
   obtain ⟨X, S, r, Z, h, hf, b, D, hr⟩ := exists_setup_signed hd
   obtain ⟨L, hL⟩ := exists_letters M.carrier
-  obtain ⟨d, hc⟩ := domain.calendar h.ch
-    (hp _ aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In)
-  exact ⟨_, X, S, r, Z, L, d, h, hf, b, D, hr, hL, CreatureQSet.exists_params h.ch, hc⟩
+  obtain ⟨d, hc⟩ := domain.calendar h.ch hp
+  exact ⟨X, S, r, Z, L, d, h, hf, b, D, hr, hL, CreatureQSet.exists_params h.ch, hc⟩
 
 end TopologyByExample.Forcing
