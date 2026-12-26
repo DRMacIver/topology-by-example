@@ -6,7 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.Resolved.ContactBase
-import TopologyByExample.Theorems.SparseTwin006
+import Mathlib.Order.Zorn
 
 /-!
 # Recognising a group action by its isolated ultrafilters
@@ -31,16 +31,40 @@ namespace TopologyByExample.OpenProblems.Resolved.ContactRigid
 
 variable {X G : Type} [Group G] [MulAction G X]
 
-private theorem fixed [Countable X] [Nonempty X] {p : Ultrafilter X} {f : X → X}
+/-- The permutation case of the fixed-ultrafilter lemma on an arbitrary set.
+A maximal set disjoint from its image, together with its forward and backward
+images, covers every nonfixed point. -/
+private theorem fixed {p : Ultrafilter X} {f : X → X} (hf : Function.Injective f)
     (h : p.map f = p) : {x | f x = x} ∈ p := by
-  obtain ⟨e, he⟩ := Countable.exists_injective_nat X
-  let m := e ∘ f ∘ Function.invFun e
-  have hm : m ∘ e = e ∘ f := by ext x; simp [m, Function.leftInverse_invFun he x]
-  have heq : (p.map e).map m = p.map e := by
-    rw [Ultrafilter.map_map, hm, ← Ultrafilter.map_map, h]
-  have hfix := Ultrafilter.mem_map.mp (KatetovUltrafilter.fixed_mem heq)
-  refine mem_of_superset hfix fun x hx ↦ he ?_
-  exact ((congrFun hm x).symm.trans hx)
+  let A := {S : Set X | ∀ x ∈ S, f x ∉ S}
+  obtain ⟨S, hs, hmax⟩ := zorn_subset A fun c hc hz ↦ by
+    refine ⟨⋃₀ c, ?_, fun _ h ↦ subset_sUnion_of_mem h⟩
+    intro x hx he
+    obtain ⟨a, ha, hax⟩ := mem_sUnion.mp hx
+    obtain ⟨b, hb, hbx⟩ := mem_sUnion.mp he
+    obtain ⟨m, hm, h1, h2⟩ := hz.directedOn a ha b hb
+    exact hc hm x (h1 hax) (h2 hbx)
+  have small : S ∉ p := by
+    intro hw
+    have he : S ∈ p.map f := h.symm ▸ hw
+    obtain ⟨x, hx, he'⟩ := Ultrafilter.nonempty_of_mem (inter_mem hw (Ultrafilter.mem_map.mp he))
+    exact hs x hx he'
+  have pre : f ⁻¹' S ∉ p := fun he ↦ small (h ▸ Ultrafilter.mem_map.mpr he)
+  have post : f '' S ∉ p := by
+    intro he
+    have hw : f '' S ∈ p.map f := h.symm ▸ he
+    exact small (by simpa only [Set.preimage_image_eq _ hf] using Ultrafilter.mem_map.mp hw)
+  refine mem_of_superset (inter_mem (Ultrafilter.compl_mem_iff_notMem.mpr small)
+    (inter_mem (Ultrafilter.compl_mem_iff_notMem.mpr pre)
+      (Ultrafilter.compl_mem_iff_notMem.mpr post))) ?_
+  rintro x ⟨hx, h1, h2⟩
+  by_contra hn
+  have hi : insert x S ∈ A := by
+    intro z hz hz'
+    rcases hz with rfl | hz
+    · exact hz'.elim hn h1
+    exact hz'.elim (fun e ↦ h2 ⟨_, hz, e⟩) (hs z hz)
+  exact hx (hmax hi (subset_insert x S) (mem_insert x S))
 
 variable [TopologicalSpace X] {F : Set (Ultrafilter X)}
 
@@ -183,7 +207,7 @@ private def shiftHomeo (a : G)
 /-- Each homeomorphism of the thin refinement comes from the action. An isolated
 selected ultrafilter is recognisable from the topology, and agreement on an open
 piece determines the group element. -/
-public theorem rigidity_moved [Countable X] [Nonempty X]
+public theorem rigidity_moved
     {R : X → X → Prop} (eqv : Equivalence R)
     (inv : ∀ (g : G) (x y : X), R x y → R (g • x) (g • y))
     (sep : Separation R)
@@ -228,7 +252,10 @@ public theorem rigidity_moved [Countable X] [Nonempty X]
       rw [← Ultrafilter.map_map, hb, Ultrafilter.map_map]
       simp [Function.comp_def]
     have hpw : W ∈ p := by
-      refine mem_of_superset (fixed fixp) fun y hy ↦ ?_
+      have hi : Function.Injective (fun y ↦ b⁻¹ • k y) := by
+        let := ThinTopology.topology F
+        exact (MulAction.injective b⁻¹).comp k.injective
+      refine mem_of_superset (fixed hi fixp) fun y hy ↦ ?_
       apply subset_closure (s := {v : X | e v = g • v})
       change e (a • y) = (b * a⁻¹) • a • y
       rw [mul_smul, inv_smul_smul]
@@ -272,7 +299,7 @@ public theorem rigidity_moved [Countable X] [Nonempty X]
   simpa using hv
 
 /-- The finite fixed set criterion for rigidity. -/
-public theorem rigidity [Countable X] [Nonempty X]
+public theorem rigidity
     {R : X → X → Prop} (eqv : Equivalence R)
     (inv : ∀ (g : G) (x y : X), R x y → R (g • x) (g • y))
     (sep : Separation R)

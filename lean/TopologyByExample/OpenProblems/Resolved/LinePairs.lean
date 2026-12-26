@@ -20,31 +20,35 @@ This file was written by Codex (OpenAI's GPT-6 model) working under the directio
 of Evgenii Pavlov.
 -/
 
-open Set
+open Set Filter
 open TopologyByExample.OpenProblems.Resolved.TorsionAction
 
 namespace TopologyByExample.OpenProblems.Resolved.Motion.Line
 
 variable {K : Type} [Field K]
 
+variable {I : Type} {p : Filter I}
+
 /-- An elementary shear in a coordinate hyperplane. -/
-public theorem coord (i : ℕ) (v : X K) (hv : v i = 0) :
-    ∃ g : group K, ∀ x : X K, g.val • x = x + x i • v := by
-  obtain ⟨g, hg⟩ := coord_shear i v hv
-  have h0 : g • (0 : X K) = 0 := by simp [hg]
+public theorem coord_on (hp : p ≤ cofinite) (i : I) (v : V I K) (hv : v i = 0) :
+    ∃ g : groupOn p K, ∀ x : V I K, g.val • x = x + x i • v := by
+  obtain ⟨g, hg⟩ := coord_shear_on hp i v hv
+  have h0 : g • (0 : V I K) = 0 := by simp [hg]
   exact ⟨⟨g, h0⟩, hg⟩
 
-private theorem first (x : P K) (m : ℕ) (hm : x.rep m = 0) :
-    ∃ g : group K, g • x = proj (basis K m) := by
-  obtain ⟨g, hg, hg'⟩ := normalize x.rep x.rep_ne_zero m hm
-  let a : group K := ⟨g, hg'⟩
+variable [Zero I]
+
+private theorem first (hp : p ≤ cofinite) (x : POn I K) (m : I) (hm : x.rep m = 0) :
+    ∃ g : groupOn p K, g • x = proj (basis K m) := by
+  obtain ⟨g, hg, hg'⟩ := normalize_on hp x.rep x.rep_ne_zero m hm
+  let a : groupOn p K := ⟨g, hg'⟩
   refine ⟨a, ?_⟩
   exact (congrArg (fun p ↦ a • p) (proj_rep x)).symm.trans
     ((smul_proj a x.rep_ne_zero).trans (congrArg proj hg))
 
-private theorem second (x : P K) (m n : ℕ)
+private theorem second (hp : p ≤ cofinite) (x : POn I K) (m n : I)
     (hx : x ≠ proj (basis K m)) (hmn : m ≠ n) (hn : x.rep n = 0) :
-    ∃ g : group K, g • proj (basis K m) = proj (basis K m) ∧ g • x = proj (basis K n) := by
+    ∃ g : groupOn p K, g • proj (basis K m) = proj (basis K m) ∧ g • x = proj (basis K n) := by
   obtain ⟨i, him, hi⟩ : ∃ i, i ≠ m ∧ x.rep i ≠ 0 := by
     by_contra! h
     apply hx
@@ -54,9 +58,9 @@ private theorem second (x : P K) (m n : ℕ)
     · simp [basis, e]
     · simp [basis, Finsupp.single_eq_of_ne e, h j e]
   have hin : i ≠ n := fun h ↦ hi (h ▸ hn)
-  obtain ⟨g, hg⟩ := coord i ((x.rep i)⁻¹ • basis K n)
+  obtain ⟨g, hg⟩ := coord_on hp i ((x.rep i)⁻¹ • basis K n)
     (by simp [basis, Finsupp.single_eq_of_ne hin])
-  obtain ⟨h, hh⟩ := coord n (-x.rep) (by simp [hn])
+  obtain ⟨h, hh⟩ := coord_on hp n (-x.rep) (by simp [hn])
   refine ⟨h * g, ?_, ?_⟩
   · rw [smul_proj _ (basis_ne K m)]
     apply congrArg proj
@@ -73,12 +77,14 @@ private theorem second (x : P K) (m n : ℕ)
     simp only [Finsupp.add_apply, hn, basis, Finsupp.single_eq_same, zero_add, one_smul]
     abel
 
-public theorem two (x y u v : P K) (hxy : x ≠ y) (huv : u ≠ v) :
-    ∃ g : group K, g • x = u ∧ g • y = v := by
+public theorem two_on [Infinite I] (hp : p ≤ cofinite) (x y u v : POn I K)
+    (hxy : x ≠ y) (huv : u ≠ v) :
+    ∃ g : groupOn p K, g • x = u ∧ g • y = v := by
+  classical
   obtain ⟨m, hm⟩ := (x.rep.support ∪ u.rep.support).finite_toSet.exists_notMem
-  obtain ⟨g, hg⟩ := first x m (Finsupp.notMem_support_iff.mp
+  obtain ⟨g, hg⟩ := first hp x m (Finsupp.notMem_support_iff.mp
     fun h ↦ hm (Finset.mem_union_left _ h))
-  obtain ⟨h, hh⟩ := first u m (Finsupp.notMem_support_iff.mp
+  obtain ⟨h, hh⟩ := first hp u m (Finsupp.notMem_support_iff.mp
     fun h ↦ hm (Finset.mem_union_right _ h))
   have hay : g • y ≠ proj (basis K m) :=
     fun e ↦ hxy (MulAction.injective g (hg.trans e.symm))
@@ -87,18 +93,27 @@ public theorem two (x y u v : P K) (hxy : x ≠ y) (huv : u ≠ v) :
   obtain ⟨n, hn⟩ := (((g • y).rep.support ∪ (h • v).rep.support).finite_toSet.insert
     m).exists_notMem
   have hmn : m ≠ n := fun e ↦ hn (.inl e.symm)
-  obtain ⟨a, ha, ha'⟩ := second _ m n hay hmn (Finsupp.notMem_support_iff.mp
+  obtain ⟨a, ha, ha'⟩ := second hp _ m n hay hmn (Finsupp.notMem_support_iff.mp
     fun e ↦ hn (.inr (Finset.mem_union_left _ e)))
-  obtain ⟨b, hb, hb'⟩ := second _ m n hbv hmn (Finsupp.notMem_support_iff.mp
+  obtain ⟨b, hb, hb'⟩ := second hp _ m n hbv hmn (Finsupp.notMem_support_iff.mp
     fun e ↦ hn (.inr (Finset.mem_union_right _ e)))
   refine ⟨(b * h)⁻¹ * (a * g), ?_, ?_⟩
   · rw [mul_smul, inv_smul_eq_iff, mul_smul, mul_smul, hg, hh, ha, hb]
   · rw [mul_smul, inv_smul_eq_iff, mul_smul, mul_smul, ha', hb']
 
+public theorem coord (i : ℕ) (v : X K) (hv : v i = 0) :
+    ∃ g : group K, ∀ x : X K, g.val • x = x + x i • v :=
+  coord_on evens_le i v hv
+
+public theorem two (x y u v : P K) (hxy : x ≠ y) (huv : u ≠ v) :
+    ∃ g : group K, g • x = u ∧ g • y = v :=
+  two_on evens_le x y u v hxy huv
+
 public theorem uncountable (K : Type) [Field K] : ¬ Countable (group K) :=
   uncountable_stabilizer K
 
-public theorem period (g : group F) : ∃ n : ℕ, 0 < n ∧ g ^ n = 1 := by
+omit [Zero I] in
+public theorem period (g : groupOn p F) : ∃ n : ℕ, 0 < n ∧ g ^ n = 1 := by
   obtain ⟨n, hn, h⟩ := Motion.period g.val
   exact ⟨n, hn, Subtype.ext (by simpa only [Subgroup.coe_pow, Subgroup.coe_one] using h)⟩
 

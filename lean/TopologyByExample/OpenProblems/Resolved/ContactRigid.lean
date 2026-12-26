@@ -111,7 +111,7 @@ private theorem finite_of_isolated [TopologicalSpace X] {F : Set (Ultrafilter X)
 
 /-- The refinement realises the action, optionally retaining a prescribed
 convergent set whose translated points eventually carry second colour zero. -/
-public theorem decorated_coarse [Countable X] [Infinite X]
+public theorem decorated_coarse
     {D : Set X} {c : X → Color} (r : Rich G c D) (sep : Separates G c)
     (trans : ∀ x y : X, ∃ g : G, g • x = y)
     (x₀ : X) (S : Set X)
@@ -205,7 +205,7 @@ public theorem decorated_coarse [Countable X] [Infinite X]
 
 /-- The refinement realises the action, optionally retaining a prescribed
 convergent set whose translated points eventually carry second colour zero. -/
-public theorem decorated_rich [Countable X] [Infinite X]
+public theorem decorated_rich
     {D : Set X} {c : X → Color} (r : Rich G c D) (sep : Separates G c)
     (trans : ∀ x y : X, ∃ g : G, g • x = y)
     (x₀ : X) (S : Set X)
@@ -221,7 +221,7 @@ public theorem decorated_rich [Countable X] [Infinite X]
   exact ⟨t, h⟩
 
 /-- The finite fixed set version of the decorated action theorem. -/
-public theorem decorated [Countable X] [Infinite X]
+public theorem decorated
     {D : Set X} {c : X → Color} (r : Rich G c D) (sep : Separates G c)
     (trans : ∀ x y : X, ∃ g : G, g • x = y)
     (_fin : ∀ g : G, g ≠ 1 → {x ∈ D | g • x = x}.Finite)

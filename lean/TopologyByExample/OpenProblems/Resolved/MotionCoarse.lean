@@ -45,14 +45,14 @@ private theorem moved_preconnected [T2Space X] (g : G)
   · obtain ⟨y, hyv, hy, hyu⟩ := mem_closure_iff.mp hu' V hv hV
     exact ⟨y, hy, hyu, hyv⟩
 
-private theorem trim_t1 [Infinite X] [T1Space X] [PreconnectedSpace X]
+public theorem trim_t1 [Infinite X] [T1Space X] [PreconnectedSpace X]
     (dense : ∀ U : Set X, IsOpen U → Dense U → U ∈ p) : @T1Space X (trim p) := by
   refine @T1Space.mk X (trim p) fun x ↦ @IsClosed.mk X (trim p) {x} ((open_trim p).mpr
     ⟨isClosed_singleton.isOpen_compl, fun _ ↦ dense _ isClosed_singleton.isOpen_compl ?_⟩)
   exact dense_compl_singleton_iff_not_open.mpr fun h ↦
     large_open h (singleton_nonempty x) (finite_singleton x)
 
-private theorem trim_not_t2 [Nontrivial X] (p : Filter X) [p.NeBot] :
+public theorem trim_not_t2 [Nontrivial X] (p : Filter X) [p.NeBot] :
     ¬ @T2Space X (trim p) := by
   intro h
   obtain ⟨x, y, hn⟩ := exists_pair_ne X
@@ -89,7 +89,7 @@ private theorem trim_no_local [Infinite X] [T2Space X] [PreconnectedSpace X] [p.
 end
 
 /-- A coarser hyperconnected T₁ version of the contact construction. -/
-public theorem hyper_rich [Countable X] [Infinite X]
+public theorem hyper_rich [Infinite X]
     {D : Set X} {c : X → Color} (r : Rich G c D) (sep : Separates G c)
     (trans : ∀ x y : X, ∃ g : G, g • x = y)
     (x₀ : X) (S : Set X)

@@ -90,7 +90,7 @@ public theorem op6295 : HomeomorphismProfile00001011101110001001000 := by
   obtain ⟨htwo, htor, hcnt, hcdh⟩ :=
     action_properties (uncountable F) (faithful r) two period hc he
   obtain ⟨g, hg, eq⟩ := moved_chart F
-  have hpre : IsPreconnected (range (chart (K := F))) := by rw [eq]; exact hm g hg
+  have hpre : IsPreconnected (range (chart (I := ℕ) (K := F))) := by rw [eq]; exact hm g hg
   exact ⟨P F, t, htwo, htor, hnc, hn, ht, hcnt,
     bad_of_preconnected hc (hf rfl) hpre, hfpp he, hslh, hcdh⟩
 
