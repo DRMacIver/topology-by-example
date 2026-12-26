@@ -875,7 +875,9 @@ pub fn proof_from_contradiction(
                                     }
                                 }
                             }
-                            lean_lines.push(format!("  exact {proof_expr}"));
+                            // Preserve relative tactic indentation in a multiline proof.
+                            let term = proof_expr.trim_end().replace('\n', "\n  ");
+                            lean_lines.push(format!("  exact {term}"));
                             let mut app = format!("@_tr_gen{k}");
                             for ae in arg_exprs {
                                 app.push_str(&format!(" ({}) inferInstance", render_space_lean(ae, kb)));
@@ -923,7 +925,8 @@ pub fn proof_from_contradiction(
                                         lean_lines.push(format!("  let := {hn}"));
                                     }
                                 }
-                                lean_lines.push(format!("  exact {fwd}"));
+                                let term = fwd.trim_end().replace('\n', "\n  ");
+                                lean_lines.push(format!("  exact {term}"));
                                 let mut fapp = format!("@_tr_fwd_gen{k}");
                                 for ae in arg_exprs {
                                     fapp.push_str(&format!(" ({}) inferInstance", render_space_lean(ae, kb)));

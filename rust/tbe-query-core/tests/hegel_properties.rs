@@ -1923,6 +1923,17 @@ fn exchanged_transfers_replay_the_stated_law() {
             "arc-connected(product(x,y))",
         ),
         (
+            "sum-uncountable-connected-rigid",
+            "connected(y) & rigid(y) & rigid(x) & countable(x) & ~countable(y)",
+            "rigid(sum(x,y))",
+        ),
+        // This canonical law cites a declaration in a solution module.
+        (
+            "product-not-cdh-totally-disconnected-connected",
+            "~countable(y) & totally-disconnected(y) & separable(y) & connected(x) & separable(x) & nondegenerate(x)",
+            "~countable-dense-homogeneous(product(x,y))",
+        ),
+        (
             "product-baire-transfers",
             "~empty-space-property(x) & ~empty-space-property(y) & baire(y) & locally-compact(x) & well-filtered(x)",
             "baire(product(x,y))",

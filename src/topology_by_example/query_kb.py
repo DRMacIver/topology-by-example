@@ -2651,6 +2651,29 @@ def compile_kb(
     def transfer_literals(clause):
         return [{"role": role, "property": prop, "positive": pos} for role, prop, pos in clause]
 
+    # A few canonical laws explicitly cite a proof in a solution module.
+    # Locate just those declarations for the standalone query proof. Keep the
+    # solution modules out of the index used to discover new transfer rules.
+    solution_decls = None
+
+    def transfer_modules(text):
+        nonlocal solution_decls
+        modules = _mods_for(text)
+        if lean_dir is None or ".OpenProblems." not in text:
+            return modules
+        for name in _TBE_REF_RE.findall(text):
+            if ".OpenProblems." not in name or decl_to_mods.get(name):
+                continue
+            if solution_decls is None:
+                from .content_lean import _scan_hand_written
+
+                root = lean_dir / "TopologyByExample" / "OpenProblems" / "Resolved"
+                paths = tuple(sorted(".".join(p.relative_to(lean_dir).with_suffix("").parts)
+                                     for p in root.rglob("*.lean")))
+                solution_decls, _, _ = _scan_hand_written(lean_dir, paths, (lean_dir.resolve(), paths))
+            modules = sorted(set(modules).union(solution_decls.get(name, ())))
+        return modules
+
     transfers = []
     for th in content.theorems.values():
         if th.kind != "transfer" or th.status not in allowed_statuses or not th.operator:
@@ -2706,8 +2729,8 @@ def compile_kb(
             "lean_proof": th.lean_proof,
             "lean_expr": proof_expr,
             "forward_lean_expr": fwd_expr,
-            "lean_modules": _mods_for(" ".join((proof_expr, fwd_expr or "", op.lean,
-                                                 op.exchange if exchange else ""))),
+            "lean_modules": transfer_modules(" ".join((proof_expr, fwd_expr or "", op.lean,
+                                                        op.exchange if exchange else ""))),
         })
 
     characterisations = []
