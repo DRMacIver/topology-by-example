@@ -2112,6 +2112,11 @@ from γ-covers to ω-covers. Under Menger productivity,
 `MillerConsequencesGamma` gives countable additivity of this selection
 principle for subspaces of separable metrizable spaces.
 
+`Theorems/WeakGrouping.lean` selects large covers in Rothberger spaces
+with countable ω-subcovers and groups large covers into finite intervals
+using the selection principle U_fin(𝒪, Ω). The sum Luzin set under CH
+then separates ω-groupable single selections from ω-Rothberger selection.
+
 ## Proper forcing and the Laver model
 
 `Forcing/Proper/CountableCover` proves countable covering for proper forcing.
