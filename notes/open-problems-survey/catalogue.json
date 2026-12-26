@@ -99957,7 +99957,7 @@
       "logical_type": "Type A (ZFC)",
       "importance_score": 79,
       "tier": "B",
-      "statement_prose": "Given a strictly decreasing chain of copies of beta N inside N* with nonempty intersection, must the intersection contain a point that is not in the boundary of any countable discrete subset of N*?",
+      "statement_prose": "Given a strictly decreasing chain of copies of beta N inside N*, of ordinal length of size at most the continuum and of uncountable cofinality, must the intersection contain a point that is not an accumulation point of any countable discrete subset of the intersection?",
       "standing_assumptions": [
         "Decreasing chains of copies of beta N in N*"
       ],
