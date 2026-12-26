@@ -33,6 +33,7 @@ namespace TopologyByExample.OpenProblems.Resolved.FinitaryWords
 
 @[expose] public section
 
+/-- Positions of an infinite word, indexed by the initial letter and its occurrence. -/
 abbrev Site := ℕ × ℕ
 
 /-- Permutations changing finitely many positions, as for TBE-OP-1499. -/
@@ -48,6 +49,7 @@ def moves : Subgroup (Equiv.Perm Site) where
     refine hf.subset fun a ha h ↦ ?_
     exact ha (by rw [Equiv.Perm.inv_eq_iff_eq]; exact h.symm)
 
+/-- The group of finitary changes of positions. -/
 abbrev G := ↥moves
 
 private def support (g : G) := {s | g.val s ≠ s}
