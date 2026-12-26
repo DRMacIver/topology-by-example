@@ -63,7 +63,7 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
    - ***Other Properties*** (`other-properties`, `v0.11.0`): 26-property merge of the six earlier smaller studies (**4,074** ZFC, **101** independent and **216** conditional out of **5,220** candidates).
    - ***Local Homotopy and Paths*** (`local-homotopy`, `v0.1.0`): 20 properties, **6,384** candidates, all with unconditional examples ([notes](local-homotopy-study/research.md)).
    - ***Homology and Networks*** (`homology-and-networks`, `v0.1.0`): 20 properties, **9,408** candidates, all with unconditional examples ([notes](homology-and-networks/research.md)).
-   - ***Compactness and Selection Games*** (`compactness-selection-games`, `ambient: [t0]`, no monograph yet): a draft study of 25 properties with **3,819** ZFC witnesses and **1,446** conditional ones among **8,278** candidates. It is `in_progress` until it has a monograph draft, so neither the published site nor the bounds snapshots include it. See the [working note](compactness-selection-games-study/README.md) for the projections and the ranked obligations.
+   - ***Compactness and Selection Games*** (`compactness-selection-games`, `ambient: [t0]`, no monograph yet): a draft study of 25 properties with **4,301** ZFC witnesses and **1,437** conditional ones among **8,272** candidates. The strategically $k$-Menger $k_1$-spaces failing $k$-Rothberger are classified for these properties. It is `in_progress` until it has a monograph draft, so neither the published site nor the bounds snapshots include it. See the [working note](compactness-selection-games-study/README.md) for the projections and the ranked obligations.
 
 ### Artinian spaces
 
