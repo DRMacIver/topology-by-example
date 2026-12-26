@@ -26,16 +26,6 @@ open Set Topology Module
 
 namespace TopologyByExample.Banach.Frechet
 
-/-- Gather a sequence of coordinate lists into a single function. -/
-def flatten (I : ℕ → Type*) : (∀ n, I n → ℝ) ≃ₜ ((Σ n, I n) → ℝ) where
-  toFun y i := y i.1 i.2
-  invFun z n j := z ⟨n, j⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  continuous_toFun := continuous_pi fun i ↦ (continuous_apply i.2).comp (continuous_apply i.1)
-  continuous_invFun := continuous_pi fun n ↦ continuous_pi fun j ↦
-    continuous_apply (⟨n, j⟩ : Σ n, I n)
-
 variable {X : Type*} [AddCommGroup X] [Module ℝ X]
 
 /-- Flatten a countable family of finite-dimensional coordinates to
@@ -48,7 +38,7 @@ theorem equiv_lines_of_finite_factors [TopologicalSpace X]
   let I (n : ℕ) := Fin (finrank ℝ (Y n))
   let b (n : ℕ) : Y n ≃L[ℝ] (I n → ℝ) := (Module.finBasis ℝ (Y n)).equivFunL
   let e : (∀ n, Y n) ≃ₜ ((Σ n, I n) → ℝ) :=
-    (Homeomorph.piCongrRight (fun n ↦ (b n).toHomeomorph)).trans (flatten I)
+    (Homeomorph.piCongrRight (fun n ↦ (b n).toHomeomorph)).trans (sigmaCoordinates I ℝ).symm
   let f (i : Σ n, I n) :=
     ((LinearMap.proj i.2).comp (b i.1).toLinearMap).comp (p i.1)
   exact equiv_lines_of_closed_coordinates hi f (e.isClosedEmbedding.comp hp)

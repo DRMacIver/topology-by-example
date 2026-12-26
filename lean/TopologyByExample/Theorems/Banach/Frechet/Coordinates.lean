@@ -22,7 +22,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 open Set Topology TopologicalSpace
 
@@ -46,6 +46,17 @@ theorem denseRange_pi_of_linearIndependent {f : ι → X →ₗ[ℝ] ℝ}
   change f i x ∈ V i
   rw [he]
   exact mem_of_mem_nhds (hv i)
+
+/-- Currying the coordinates of a product whose factors have different
+index sets. -/
+def sigmaCoordinates {ι : Type*} (J : ι → Type*) (X : Type*) [TopologicalSpace X] :
+    ((Σ i, J i) → X) ≃ₜ ((i : ι) → J i → X) where
+  toFun f i j := f ⟨i, j⟩
+  invFun g x := g x.1 x.2
+  left_inv _ := rfl
+  right_inv _ := rfl
+  continuous_toFun := continuous_pi fun i ↦ continuous_pi fun j ↦ continuous_apply (Sigma.mk i j)
+  continuous_invFun := continuous_pi fun x ↦ (continuous_apply x.2).comp (continuous_apply x.1)
 
 namespace Frechet
 
