@@ -19,3 +19,7 @@ notes: >-
   outside that downward closure form a compact set. These compact sets
   give a monotone cover. The function space fails to be Lindelöf and
   hence is not K-analytic.
+  Under CH a counterexample was already known: J. C. Ferrando and
+  M. López-Pellicer, Filomat 34 (2020), no. 11, Example 7.13, credited there
+  to V. V. Tkachuk, Acta Math. Hungar. 107 (2005), Example 2.10.
+  The construction here needs no extra axiom.

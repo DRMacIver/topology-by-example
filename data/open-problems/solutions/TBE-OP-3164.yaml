@@ -19,3 +19,7 @@ notes: >-
   the required second-countable index. The function space fails to be
   Lindelöf since assigning zero at the added point and one at all other
   points works for every countable set of constraints but not globally.
+  Under CH the space of J. C. Ferrando and M. López-Pellicer, Filomat 34
+  (2020), no. 11, Example 7.13, credited there to V. V. Tkachuk, Acta Math.
+  Hungar. 107 (2005), Example 2.10, also gives a negative answer.
+  The construction here needs no extra axiom.

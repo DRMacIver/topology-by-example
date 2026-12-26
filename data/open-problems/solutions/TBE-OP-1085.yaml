@@ -16,3 +16,7 @@ notes: >-
   supports of its interval-valued functions give a monotone compact
   cover indexed by compact subsets of a Bernstein set. The function
   space is not Lindelöf, hence cannot be a Lindelöf Σ-space.
+  Under CH the space of J. C. Ferrando and M. López-Pellicer, Filomat 34
+  (2020), no. 11, Example 7.13, credited there to V. V. Tkachuk, Acta Math.
+  Hungar. 107 (2005), Example 2.10, also gives a negative answer.
+  The construction here needs no extra axiom.
