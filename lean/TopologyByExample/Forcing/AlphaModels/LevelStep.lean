@@ -96,7 +96,7 @@ private theorem raw_formula : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     Raw (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) (ρ 6) (ρ 7)) := by
   open PureDelta0 in
     exact pureDelta0_isNGeneric.and (((mem 4 0).imp (pair_mem 3 4 1)).and
-      (ball 6 (ball 3 ((ball 2 (ball 9 (bex 10 ((pureDelta0_triple 4 1 0 12).and
+      (ball 6 (ball 3 ((ball 2 (ball 9 (bex 10 ((IndexedRows.pureDelta0_triple 4 1 0 12).and
         (bex 5 ((pair_mem 0 3 7).and (pair_mem 0 1 4))))))).imp
         (ball 2 ((pair_mem 0 6 4).imp
           (bex 3 ((bex 9 (pair_mem 1 0 3)).and
@@ -221,7 +221,7 @@ end Mix
 
 section Coordinate
 
-open RowHitting.Successor
+open IndexedRows.Successor
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} (Q : ForcedPosetData M P)
   {θ N q T H L c : ZFSet.{u}}
@@ -300,7 +300,7 @@ end Coordinate
 
 section Successor
 
-open RowHitting.Successor
+open IndexedRows.Successor
 open LaverHitting (name_later predecessor prescribed)
 open LaverHitting.Successor (stage steps)
 
@@ -350,14 +350,14 @@ theorem extension_succ {M : CTM.{u}} {κ γ : ZFSet.{u}} (spec : CSIterSpec M κ
     (csIter_isProper_of_shelahIH spec hi (csIter_shelah_extension spec hproper hi)) hrow
   have hgood' (b) (hb : b ∈ ZFSet.omega.{u}) (K) (hK : IsGeneric (stage spec hγ) K)
       (hqK : r ∈ K) :
-      RowHitting.Successor.Good ((csIterStageQ M spec hγ).eval hK)
+      IndexedRows.Successor.Good ZFSet.omega ((csIterStageQ M spec hγ).eval hK)
         (genericSubmodel (stage spec hγ) N K) (val K S) (val K T) (val K τ)
         (val K (check ∅ (level L b))) := by
     rw [val_check (show ∅ ∈ K from hK.one_mem)]
     exact ⟨(hgood K hK hqK).1, (hgood K hK hqK).2.1, (hgood K hK hqK).2.2 b hb⟩
   refine ⟨_, master spec hγ hs h hgn hb hβ hbg hp hm hte hpair hgen
     (hgood' _ (zfNat_mem_omega 0)), fun b hb' ↦ ?_⟩
-  refine hit spec hγ hs h hpow hgn hA hL hb hh hn' (rows hi h hLN hlev hb') ha hl
+  refine hit spec hγ hs h hpow hgn hA hL hb hh hn' (rows hi h hLN hlev hb')
     (fun K hK m _ i _ ↦ ?_) hpair (hgood' b hb')
   rw [val_check (show ∅ ∈ K from hK.one_mem)]
   exact ⟨fun hmi ↦ ⟨_, hK.one_mem, pair_constTable.mpr ⟨rfl, hmi⟩⟩,

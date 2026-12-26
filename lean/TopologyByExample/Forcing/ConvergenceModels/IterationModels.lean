@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.ConvergenceModels.Iterations
 public import TopologyByExample.Forcing.ConvergenceModels.LastStep
 public import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.ConvergenceModels.Rows.Requirements
+import TopologyByExample.Forcing.ProperModels.TreeIterand
 import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 import TopologyByExample.Forcing.PartitionTight.SacksRows
 import TopologyByExample.Crosswalk.AssertDecl

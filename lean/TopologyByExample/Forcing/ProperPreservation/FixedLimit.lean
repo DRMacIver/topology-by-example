@@ -32,6 +32,8 @@ universe u
 
 namespace TopologyByExample.Forcing.RowHitting.At
 
+open IndexedRows
+
 section Run
 
 open PPointLimit PPointLimit.Setup TransitiveModel
@@ -49,7 +51,7 @@ structure Run (H : Plan S hβ θ N w e c τ E X) (p q₀ r : ZFSet.{u})
   internal : ∀ i, F i ∈ M.carrier
   valid : ∀ i, Valid (P S hβ) ∅ ∅ N ∅ (stage w i) (zfNat i) (q i) (F i)
   step : ∀ i, Progress (P S hβ) (stage w i) (stage w (i + 1)) (q i) (F i) (q (i + 1)) (F (i + 1))
-  recorded : ∀ i, Recorded (P S hβ) E X (apply e (zfNat i)) (F (i+1))
+  recorded : ∀ i, Recorded ZFSet.omega (P S hβ) E X (apply e (zfNat i)) (F (i+1))
 
 namespace Plan
 
@@ -85,21 +87,21 @@ private theorem assemble {f : ZFSet.{u}} {q F : ℕ → ZFSet.{u}} (hf : f ∈ M
 /-- Perform the fusion in the ambient model. -/
 theorem run (hp : p ∈ (P S hβ).P) (hpn : p ∈ N)
     (hg : IsNGenericIn M.carrier (P S (H.index 0)) N q₀)
-    (hh : Guard (P S (H.index 0)) N E X q₀) :
+    (hh : Guard ZFSet.omega (P S (H.index 0)) N E X q₀) :
     ∃ r q F, Run H p q₀ r q F := by
   obtain ⟨y, hy, hv, hfirst⟩ := LaverHitting.start H.model (H.sub 0) hg.1 hp hpn
-  have hd := def_advance_hit S hβ H.model.elem.1
+  have hd := def_advance_hit S hβ omega_mem H.model.elem.1
     (H.model.trans (H.rows _ (H.index 0) (H.mono (Nat.zero_le _))).mem) H.table_mem H.mem H.enum_mem
   have hx := ((prefix_iff (S := S) (hβ := hβ) (H.index 0) (H.sub 0)).mp hg.1).1
   obtain ⟨f, hf, hF, q, F, he₁, he₂, he, hs⟩ := partial_sequence (P S hβ).P_mem (pool_mem S hβ)
-    hx hy (R := AdvanceHit S hβ N E X w e) hd
+    hx hy (R := AdvanceHit ZFSet.omega S hβ N E X w e) hd
   subst q₀ y
   have hpool (i : ℕ) : F i ∈ Pool S hβ := by
     have h := apply_mem_codomain hF (zfNat_mem_omega i)
     rw [he] at h
     exact (ZFSet.pair_mem_prod.mp h).2
   have hv' (i : ℕ) : IsNGenericIn M.carrier (P S (H.index i)) N (q i) ∧
-      Guard (P S (H.index i)) N E X (q i) ∧
+      Guard ZFSet.omega (P S (H.index i)) N E X (q i) ∧
       Valid (P S hβ) ∅ ∅ N ∅ (stage w i) (zfNat i) (q i) (F i) := by
     induction i with
     | zero => exact ⟨hg, hh, hv⟩
@@ -139,7 +141,7 @@ theorem labelled : Labelled (S := S) (hβ := hβ) (θ := θ) (N := N) (w := w)
 
 /-- Each row table has witnesses in the elementary submodel,
 and the common extension also certifies the corresponding hit in X. -/
-theorem joint_witness {D : ZFSet.{u}} (hd : D ∈ N) (hu : RowTable (P S hβ) E D)
+theorem joint_witness {D : ZFSet.{u}} (hd : D ∈ N) (hu : RowTable ZFSet.omega (P S hβ) E D)
     (hv : (P S hβ).Le v r) :
     ∃ z, (P S hβ).Le z v ∧ ∃ s ∈ N, ∃ b ∈ (P S hβ).P, ∃ i ∈ ZFSet.omega,
       (P S hβ).Le z s ∧ (P S hβ).Le z b ∧ ZFSet.pair s i ∈ D ∧ ZFSet.pair b i ∈ X := by
@@ -157,7 +159,7 @@ theorem joint_witness {D : ZFSet.{u}} (hd : D ∈ N) (hu : RowTable (P S hβ) E 
   obtain ⟨b, hb, j, hj, hab, hsi, hbi⟩ := L.recorded i a hza.mem_right s hs has hu
   exact ⟨_, hzv, s, hsN, b, hb, j, hj, hzs, hza.trans hab, hsi, hbi⟩
 
-theorem guard : Guard (P S hβ) N E X r := by
+theorem guard : Guard ZFSet.omega (P S hβ) N E X r := by
   intro D hd hu v _ hv
   obtain ⟨z, hz, s, -, b, hb, i, hi, hzs, h⟩ := L.joint_witness hd hu hv
   exact ⟨z, hz.mem_left, hz, s, hzs.mem_right, b, hb, i, hi, hzs, h⟩
@@ -175,7 +177,7 @@ theorem generic : IsNGenericIn M.carrier (P S hβ) N r := by
     (Delta0Pred.bex_const M.model.trans (H.model.trans hd) (Q.delta0_le 1 0)).toDefinable
     (PureDelta0.bex 2 (PureDelta0.pair_mem 2 0 4)).toPureFormula hρ (fun _ _ _ _ ↦ Iff.rfl)
   have hE := H.rows β hβ (H.sub 0)
-  have hu : RowTable Q E Z := by
+  have hu : RowTable ZFSet.omega Q E Z := by
     intro t ht m hm
     obtain ⟨a, ha, hat⟩ := hden t ht
     obtain ⟨i, hi, b, hb, hrow⟩ := hE.full a hat.mem_left m hm
@@ -232,9 +234,9 @@ theorem extension_limit (hlim : ∀ γ ∈ β, insert γ γ ∈ β)
         fun _ _ h ↦ name_later h hn, fun _ hl h ↦ hE.later hl h,
         fun _ _ h ↦ reads_later h ht hn, ih⟩
     obtain ⟨hK, -, -⟩ := csIter_reflect_stage S hθ hr hβ hpow hel hP hL hk hkb hkn
-    have hguard := hhit.guard hm hK rfl (hm.trans hE.mem) (H.reads _ hk (fun _ h ↦ h))
+    have hguard := hhit.guard hm hK rfl omega_mem (hm.trans hE.mem) (H.reads _ hk (fun _ h ↦ h))
     obtain ⟨r, Q, F, hrun⟩ := H.run hp hpn hg hguard
-    exact ⟨r, hrun.master hp, hrun.guard.hitAt hm hpow hP hL rfl hE.mem
+    exact ⟨r, hrun.master hp, hrun.guard.hitAt hm hpow hP hL rfl hE.index hE.mem
       (hE.later hβ hkb).full (hE.later hβ hkb).sub hx (H.reads _ hβ hkb)⟩
   · refine ⟨q, ⟨res_self hq, hg, fun v _ _ hv ↦ ?_⟩, hhit⟩
     rwa [res_self hp] at hv

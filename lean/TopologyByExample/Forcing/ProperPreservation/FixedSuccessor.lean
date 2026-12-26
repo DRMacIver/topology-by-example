@@ -31,6 +31,7 @@ universe u
 
 namespace TopologyByExample.Forcing.RowHitting.At
 
+open IndexedRows
 open ProperPreservation (RowPreservingAt)
 
 section Coordinate
@@ -48,8 +49,9 @@ theorem coordinate (h : Model M.carrier θ N)
     (hpN : P.P ∈ N) (hlN : P.le ∈ N) (hoN : P.one ∈ N) (hcN : c ∈ N)
     (hq : IsNGenericIn M.carrier P N q)
     (hh : H ∈ M.carrier) (hhn : IsName P.P H) (ho : P.one = ∅)
-    (hE : E ∈ N) (hfull : Full P E)
-    (hsub : ∀ c m i, ZFSet.pair c (ZFSet.pair m i) ∈ E → c ∈ P.P) (hit : HitAt M P N E H q)
+    (hE : E ∈ N) (hfull : Full ZFSet.omega P E)
+    (hsub : ∀ c m i, ZFSet.pair c (ZFSet.pair m i) ∈ E → c ∈ P.P)
+    (hit : HitAt ZFSet.omega M P N E H q)
     (ht : T ∈ N) (htn : IsName P.P T) (hproper : IsProperIn M.carrier P)
     (heval : ∀ G (hg : IsGeneric P G) e, Evaluates G E e →
       RowPreservingAt (M.extend P hg).carrier (Q.eval hg) e c (val G H)) :
@@ -58,8 +60,10 @@ theorem coordinate (h : Model M.carrier θ N)
       ∃ S, ZFSet.pair q S ∈ twoStepP M P Q ∧
       IsNGenericIn M.carrier (twoStepPoset M P Q) N (ZFSet.pair q S) ∧
       ∀ G (hg : IsGeneric P G), q ∈ G →
-        Good (Q.eval hg) (genericSubmodel P N G) (val G S) (val G T) (val G H) (val G ε) := by
-  obtain ⟨ε, hεN, hεn, hv⟩ := row_name h hpN ho hE hsub
+        Good ZFSet.omega (Q.eval hg) (genericSubmodel P N G) (val G S) (val G T) (val G H)
+          (val G ε) := by
+  have hω := elemSubmodel_omega_mem h.mem h.regular h.omega h.elem.2.2 ⟨_, hE⟩
+  obtain ⟨ε, hεN, hεn, hv⟩ := row_name h hpN ho hω hE hsub
   have hε (G) (hg : IsGeneric P G) := (hv G hg).2
   obtain ⟨A, haM, han, hinj, -, haN, hmem, hav⟩ :=
     twoStep_canonical_QP_name M P Q h.mem h.regular h.omega h.elem ha
@@ -69,7 +73,8 @@ theorem coordinate (h : Model M.carrier θ N)
   have hpH := h.elem.2.2.1 hpN
   have hpow := twoStep_powerset_P_mem_heredCardLtIn M P Q h.mem h.regular h.omega hpH hp
   have hs (G) (hg : IsGeneric P G) (hqg : q ∈ G) :
-      ∃ y, Good (Q.eval hg) (genericSubmodel P N G) y (val G T) (val G H) (val G ε) := by
+      ∃ y, Good ZFSet.omega (Q.eval hg) (genericSubmodel P N G) y (val G T) (val G H)
+        (val G ε) := by
     let V := (M.extend P hg).carrier
     have : TransitiveModel V := (M.extend P hg).model
     have he := elemSubmodel_generic_extension M P h.mem h.regular h.omega hpow h.elem
@@ -92,7 +97,7 @@ theorem coordinate (h : Model M.carrier θ N)
       ⟨_, h.check_mem hoN hcN, isName_check P.one_mem_P _, val_check hg.one_mem c⟩
     have hrows : MeetsSet (val G ε) ZFSet.omega := by
       refine ⟨fun _ hx ↦ hx, fun m hm ↦ ?_⟩
-      obtain ⟨i, hi, hc'⟩ := hfull.meets (h.trans hE) hg hm
+      obtain ⟨i, hi, hc'⟩ := hfull.meets omega_mem (h.trans hE) hg hm
       exact ⟨i, hi, (hε G hg m hm i hi).mpr hc'⟩
     have hhg (W) (hW : W ∈ genericSubmodel P N G) (hm : MeetsSet (val G ε) W) :
         ∃ i ∈ W, i ∈ val G H := by
@@ -112,7 +117,7 @@ theorem coordinate (h : Model M.carrier θ N)
       ⟨(Q.eval hg).one, htr _ (he.2.2.1 hc) (Q.eval hg).one_mem_P, (Q.eval hg).one_mem_P⟩
     obtain ⟨y, -, hygen, hyhit⟩ := main htN htQ
     exact ⟨y, hygen, fun e ↦ (hv e).elim, hyhit⟩
-  obtain ⟨S, hS, hf, hg⟩ := mix M P Q h.elem.1 (h.trans ht) htn hh hhn (h.trans hεN) hεn
+  obtain ⟨S, hS, hf, hg⟩ := mix M P Q omega_mem h.elem.1 (h.trans ht) htn hh hhn (h.trans hεN) hεn
     hq.1 hs
   have hpair : ZFSet.pair q S ∈ twoStepP M P Q := mem_twoStepP.mpr ⟨hq.1, hS, hf⟩
   exact ⟨ε, hε, S, hpair, twoStep_isNGeneric_of_forced M P Q h.mem h.regular h.omega hp h.elem
@@ -171,7 +176,7 @@ theorem extension_succ {M : CTM.{u}} {κ γ : ZFSet.{u}} (spec : CSIterSpec M κ
     hm.2.1 hh hn' rfl hE'.mem hE'.full hE'.sub hhit' ht htn
     (csIter_isProper_of_shelahIH spec hi (csIter_shelah_extension spec hproper hi)) hrow
   exact ⟨_, master spec hγ hs h hgn hb hβ hbg hp hm hte hpair hgen hgood,
-    hit spec hγ hs h hpow hgn hA hL hb hh hn' hE' ha hl hε hpair hgood⟩
+    hit spec hγ hs h hpow hgn hA hL hb hh hn' hE' hε hpair hgood⟩
 
 /-- In an iteration of limit length whose iterands preserve the rows named by E, master
 conditions extend between any two stages. -/

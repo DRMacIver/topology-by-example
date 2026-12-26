@@ -24,7 +24,7 @@ set separates the reals with index in `A` from those with index `w ξ`. The iter
 remaining iterands preserves this property.
 
 Totally proper posets, countable posets, and forcing with several kinds of perfect trees are row
-preserving (`ConvergenceModels/Rows/Requirements.lean`).
+preserving (`SouslinFree/Countable`).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.

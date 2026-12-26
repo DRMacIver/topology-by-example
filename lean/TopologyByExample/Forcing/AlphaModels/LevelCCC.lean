@@ -42,7 +42,7 @@ rows of some relation of the sequence `L` also meets the set named by the table 
 private theorem pure_tests : PureFormula fun _ (ρ : ℕ → ZFSet.{u}) ↦
     LevelTests (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) (ρ 6) (ρ 0) := by
   have h := PureDelta0.ball.{u} 6 (((PureDelta0.ball 2 ((PureDelta0.bex 3 (.ball 4 (.bex 5
-    ((pureDelta0_triple 2 1 0 10).and (PureDelta0.pair_mem 3 0 5))))).imp
+    ((IndexedRows.pureDelta0_triple 2 1 0 10).and (PureDelta0.pair_mem 3 0 5))))).imp
       (.bex 3 ((PureDelta0.pair_mem 1 0 3).and (PureDelta0.mem 0 2)))))).imp
     (.ball 3 (.bex 4 (.bex 2 ((PureDelta0.pair_mem 1 0 8).and (.bex 6
       ((PureDelta0.pair_mem 0 3 8).and (PureDelta0.pair_mem 0 2 8))))))))

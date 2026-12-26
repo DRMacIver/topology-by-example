@@ -98,9 +98,14 @@ theorem TotallyProper.exists_settles (h : TotallyProper V Q) (hD : D ∈ V) (hT 
   · exact .inl ⟨a, ha, hSd.trans hda, h⟩
   exact .inr fun a ha haS ↦ h a ha (haS.trans hSd)
 
+/-- Totally proper posets are row preserving, for every set of indices. -/
+theorem _root_.TopologyByExample.Forcing.IndexedRows.rowPreserving_of_totallyProper
+    (h : TotallyProper V Q) : IndexedRows.RowPreserving V Q :=
+  IndexedRows.rowPreserving_of_settles h.isProperIn fun _ hD _ hT ↦ h.exists_settles hD hT
+
 /-- Totally proper posets are row preserving. -/
 theorem TotallyProper.rowPreserving (h : TotallyProper V Q) : RowPreserving V Q :=
-  rowPreserving_of_settles h.isProperIn fun _ hD _ hT ↦ h.exists_settles hD hT
+  .of_indexed (IndexedRows.rowPreserving_of_totallyProper h)
 
 /-! ### Posets with reductions -/
 
@@ -110,17 +115,24 @@ def HasReductions (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V) :
     IsCountableElemSubmodel V N (heredCardLtIn V θ) → Q.P ∈ N → Q.le ∈ N →
     ∀ r ∈ Q.P, ∃ t ∈ N, t ∈ Q.P ∧ ∀ a ∈ N, Q.Le a t → ∃ s ∈ Q.P, Q.Le s r ∧ Q.Le s a
 
-/-- A poset with reductions is row preserving, and every condition serves. -/
-theorem HasReductions.rowPreserving (h : HasReductions V Q) : RowPreserving V Q := by
-  intro e θ N H T hθ hr h1 _ hn hP hl _ _ _ hit _ hTP
+/-- A poset with reductions is row preserving for every set of indices, and every condition
+serves. -/
+theorem _root_.TopologyByExample.Forcing.IndexedRows.rowPreserving_of_hasReductions
+    (h : HasReductions V Q) : IndexedRows.RowPreserving V Q := by
+  intro J e θ N H T hθ hr h1 _ hn hP hl _ _ _ _ hit _ hTP
   have hw := hr.1.1.isTransitive.mem_trans omega_mem_aleph1In h1
   refine ⟨T, .refl hTP, ⟨hTP, fun D hD hs hden r hr' ↦ ?_⟩, fun D hD hD' r hr' ↦ ?_⟩
   · obtain ⟨t, ht, htP, hc⟩ := h hθ hr h1 hn hP hl r hr'.mem_left
     obtain ⟨X, hX, hXN, hXt⟩ := elemSubmodel_dense_witness hθ hr hn.2.2 Q hP hl hD hden htP ht
     exact ⟨X, ZFSet.mem_inter.mpr ⟨hX, hXN⟩, hc X hXN hXt⟩
   · obtain ⟨t, ht, htP, hc⟩ := h hθ hr h1 hn hP hl r hr'.mem_left
-    obtain ⟨X, hX, i, -, hi, hXD, hXt⟩ := choice_below hθ hr hw hn hP hl hit hD hD' ht htP
+    obtain ⟨X, hX, i, -, hi, hXD, hXt⟩ :=
+      IndexedRows.choice_below hθ hr hw hn hP hl hit hD hD' ht htP
     exact ⟨X, ZFSet.mem_sep.mpr ⟨hXt.mem_left, i, hi, hXD⟩, hc X hX hXt⟩
+
+/-- A poset with reductions is row preserving. -/
+theorem HasReductions.rowPreserving (h : HasReductions V Q) : RowPreserving V Q :=
+  .of_indexed (IndexedRows.rowPreserving_of_hasReductions h)
 
 /-- A countable poset has reductions, since it is contained in each elementary submodel. -/
 theorem HasReductions.of_countable (hc : IsCountableIn V Q.P) : HasReductions V Q := by
@@ -128,6 +140,11 @@ theorem HasReductions.of_countable (hc : IsCountableIn V Q.P) : HasReductions V 
   have hw := hr.1.1.isTransitive.mem_trans omega_mem_aleph1In h1
   exact ⟨r, elemSubmodel_countable_subset hθ hr hw hn.2.2 hP hc hr', hr', fun a _ ha ↦
     ⟨a, ha.mem_left, ha, .refl ha.mem_left⟩⟩
+
+/-- Countable posets are row preserving, for every set of indices. -/
+theorem _root_.TopologyByExample.Forcing.IndexedRows.rowPreserving_of_countable
+    (hc : IsCountableIn V Q.P) : IndexedRows.RowPreserving V Q :=
+  IndexedRows.rowPreserving_of_hasReductions (HasReductions.of_countable hc)
 
 /-- Countable posets are row preserving. -/
 theorem rowPreserving_of_countable (hc : IsCountableIn V Q.P) : RowPreserving V Q :=

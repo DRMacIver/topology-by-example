@@ -38,6 +38,7 @@ universe u
 namespace TopologyByExample.Forcing.LevelHitting
 
 open PPointLimit PPointLimit.Setup TransitiveModel RowHitting
+open IndexedRows (HitAt Guard RowTable Rows)
 open LaverHitting (Reads reads_later name_later Joint)
 
 /-- The relation with index `b` in the sequence `e`, which consists of the pairs `(b, (m, i))`. -/
@@ -89,12 +90,9 @@ theorem tab_mem_submodel (h : Model M.carrier θ N) (hL : L ∈ N) (hb : b ∈ Z
 /-- The tables have full rows at all stages. -/
 theorem rows {κ k : ZFSet.{u}} {S : CSIterSpec M κ} (hk : k ∈ insert κ κ)
     (h : Model M.carrier θ N) (hL : L ∈ N) (hl : Levels L) (hb : b ∈ ZFSet.omega.{u}) :
-    Rows S hk N (tab L b) := by
-  refine ⟨tab_mem_submodel h hL hb, fun c m i hc ↦ (pair_constTable.mp hc).1 ▸
-    (P S hk).one_mem_P, fun R hR m hm ↦ ?_⟩
-  obtain ⟨i, hi, hie⟩ := (hl b hb).2 m hm
-  exact ⟨i, hi, R, .refl hR, _, (P S hk).one_mem_P, (P S hk).le_one R hR,
-    pair_constTable.mpr ⟨rfl, hie⟩⟩
+    Rows ZFSet.omega S hk N (tab L b) :=
+  rows_constTable S hk (hl b hb)
+    (elemSubmodel_omega_mem h.mem h.regular h.omega h.elem.2.2 ⟨_, hL⟩) (tab_mem_submodel h hL hb)
 
 end Model
 
@@ -104,12 +102,12 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
 /-- Some relation in the sequence has its rows met by the set named by `D`. -/
 @[expose] def Good (Q : ForcingPoset V) (L D : ZFSet.{u}) : Prop :=
-  ∃ b ∈ ZFSet.omega.{u}, RowTable Q (tab L b) D
+  ∃ b ∈ ZFSet.omega.{u}, RowTable ZFSet.omega Q (tab L b) D
 
 /-- The tables of the submodel can be met together with `X` densely below `q`, for all relations
 in the sequence. -/
 @[expose] def GuardA (Q : ForcingPoset V) (N L X q : ZFSet.{u}) : Prop :=
-  ∀ b ∈ ZFSet.omega.{u}, Guard Q N (tab L b) X q
+  ∀ b ∈ ZFSet.omega.{u}, Guard ZFSet.omega Q N (tab L b) X q
 
 /-- A prefix and a continuation jointly address the given requirement. -/
 @[expose] def UsefulA (Q : ForcingPoset V) (L X D t s : ZFSet.{u}) : Prop :=
@@ -126,7 +124,7 @@ private def RawT (A K w L b D : ZFSet.{u}) : Prop :=
     ZFSet.pair b (ZFSet.pair m i) ∈ L ∧ ZFSet.pair a i ∈ D
 
 private theorem rowTable_iff {Q : ForcingPoset V} (ho : Q.one = ∅) {L b D : ZFSet.{u}} :
-    RowTable Q (tab L b) D ↔ RawT Q.P Q.le ZFSet.omega L b D := by
+    RowTable ZFSet.omega Q (tab L b) D ↔ RawT Q.P Q.le ZFSet.omega L b D := by
   refine forall₂_congr fun R _ ↦ forall₂_congr fun m hm ↦ exists_congr fun i ↦
     and_congr_right fun hi ↦ exists_congr fun a ↦ and_congr_right fun ha ↦
       and_congr_right fun _ ↦ and_congr_left fun _ ↦ ?_
@@ -203,7 +201,7 @@ theorem def_guard_atA (S : CSIterSpec M κ) (hN : N ∈ M.carrier) (hL : L ∈ M
 /-- The interpretation of the name meets every set in the generic submodel which meets all rows of
 some relation in the sequence. -/
 @[expose] def HitA (M : CTM.{u}) (P : ForcingPoset M.carrier) (N L τ q : ZFSet.{u}) : Prop :=
-  ∀ b ∈ ZFSet.omega.{u}, HitAt M P N (tab L b) τ q
+  ∀ b ∈ ZFSet.omega.{u}, HitAt ZFSet.omega M P N (tab L b) τ q
 
 end Defs
 
@@ -262,7 +260,7 @@ private theorem guard_map (ih : Extends M S L c τ hl)
       obtain ⟨e, he, hit⟩ := ih hm.mem hm.regular hm.large hPow hm.elem hP hL hcN hLN hk hkl hkn
         hq.1 hq ht hn hh (hm.restrict_mem (hs hsr) hln')
         (res_mem hl (show s ∈ (P S hβ).P from (ZFSet.pair_mem_prod.mp (hF.1 ha)).2))
-      exact ⟨e, he.2.1.1, he, fun b hb ↦ (hit b hb).guard hm hP rfl
+      exact ⟨e, he.2.1.1, he, fun b hb ↦ (hit b hb).guard hm hP rfl omega_mem
         (hm.trans (tab_mem_submodel hm hLN hb)) hread⟩
   have hfn := isFunction_of_isFunc hF
   have hfr : ZFSet.IsFunc A (ran f) f := (dom_eq_of_isFunc hF) ▸ hfn.isFunc_dom_ran
@@ -368,7 +366,7 @@ theorem def_advanceA (S : CSIterSpec M κ) (hβ : β ∈ insert κ κ)
 /-- Select the next continuation for the current table below any prefix. The relation in the
 sequence whose rows are met by the table is fixed first. -/
 private theorem exists_index (Q : ForcingPoset M.carrier) (L D : ZFSet.{u}) :
-    ∃ b ∈ ZFSet.omega.{u}, Good Q L D → RowTable Q (tab L b) D := by
+    ∃ b ∈ ZFSet.omega.{u}, Good Q L D → RowTable ZFSet.omega Q (tab L b) D := by
   by_cases h : Good Q L D
   · obtain ⟨b, hb, h⟩ := h
     exact ⟨b, hb, fun _ ↦ h⟩
@@ -444,21 +442,21 @@ theorem step (i : ℕ) (hq : IsNGenericIn M.carrier (P S (H.index i)) N q)
     H.model.elem H.carrier H.order (H.index i) (H.sub i) (H.info i).1
   obtain ⟨A, hA, ha, hden, hlow, f, hf, hF, hn⟩ :=
     labelled_antichain hdef (P S hβ).P_mem hq.1 fun _ hx ↦ by
-      obtain ⟨t, ht, s, hs, h1, h2⟩ := next_useful H.model (H.sub i) (H.sub (i+1))
+      obtain ⟨t, ht, s, hs, h1, h2⟩ := IndexedRows.next_useful H.model (H.sub i) (H.sub (i+1))
         (H.index (i+1)) (H.info i).1 H.carrier H.order hK hKl hd hq
         (rows (S := S) (H.index i) H.model H.seq H.levels hb) (hg b hb) hv hx
       exact ⟨t, ht, s, hs, h1, fun h ↦ h2 (hbD h)⟩
   have hh : HitA M (P S (H.index i)) N L τ q := fun b hb ↦ by
     have hE := rows (S := S) (H.index i) H.model H.seq H.levels hb
-    exact (hg b hb).hitAt H.model hpow hK hKl rfl hE.mem hE.full hE.sub H.table_mem
+    exact (hg b hb).hitAt H.model hpow hK hKl rfl hE.index hE.mem hE.full hE.sub H.table_mem
       (H.reads _ (H.index i) (H.mono (Nat.zero_le _)))
   obtain ⟨u, he, hg', heq, hb'⟩ := mix_guard (H.earlier _ (H.index (i+1)) (H.info (i+1)).2)
     H.model H.power H.carrier H.order H.param (H.grow i) (H.sub (i+1)) (H.info i).1 (H.info (i+1)).1
     hq H.name_mem (H.names _ (H.index i) (H.mono (Nat.zero_le _))) H.seq hh H.table_mem
     (H.reads _ (H.index (i+1)) (H.mono (Nat.zero_le _))) hA ha hden hlow hf hF
     (fun a h ↦ (hn a h).1.2.2.1) (fun a h ↦ (hn a h).1.2.1)
-  obtain ⟨F', hf', hv', hprog, hrec⟩ := record_useful (H.grow i) (H.sub (i+1)) hq.1 he.1 heq
-    hA ha hden hf hF (fun a h ↦ ⟨(hn a h).1, fun h' ↦ (hn a h).2 ⟨b, hb, h'⟩⟩) hb'
+  obtain ⟨F', hf', hv', hprog, hrec⟩ := IndexedRows.record_useful (H.grow i) (H.sub (i+1))
+    hq.1 he.1 heq hA ha hden hf hF (fun a h ↦ ⟨(hn a h).1, fun h' ↦ (hn a h).2 ⟨b, hb, h'⟩⟩) hb'
   have hep := ((prefix_iff (S := S) (hβ := hβ) (H.index (i+1)) (H.sub _)).mp he.1).1
   exact ⟨u, hep, F', hf', ⟨_, zfNat_mem_omega (i+1), rfl, _, (H.info i).2, H.entry i,
     _, (H.info (i+1)).2, H.entry (i+1), heq.symm, ⟨_, he⟩, hv', hprog⟩,

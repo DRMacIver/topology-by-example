@@ -27,35 +27,36 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.RowHitting
+namespace TopologyByExample.Forcing.IndexedRows
 
 open PPointLimit TransitiveModel
 open LaverHitting (Reads reads_later name_later)
 
-variable {M : CTM.{u}} {κ k l β θ τ X N E A f q : ZFSet.{u}} {S : CSIterSpec M κ}
+variable {M : CTM.{u}} {J κ k l β θ τ X N E A f q : ZFSet.{u}} {S : CSIterSpec M κ}
   {hβ : β ∈ insert κ κ} {hk : k ∈ insert κ κ} {hl : l ∈ insert κ κ}
 
-private theorem guard_map (ih : ConditionalExtension M S E hl)
+private theorem guard_map (ih : ConditionalExtension J M S E hl)
     (hm : Model M.carrier θ N)
     (hp : powersetIn M.carrier (P S hβ).P ∈ heredCardLtIn M.carrier θ)
     (hpn : (P S hβ).P ∈ N) (hln : (P S hβ).le ∈ N)
     (hkl : k ⊆ l) (hlb : l ⊆ β) (hkn : k ∈ N) (hln' : l ∈ N)
     (hq : IsNGenericIn M.carrier (P S hk) N q) (ht : τ ∈ M.carrier)
-    (hn : IsName (P S hk).P τ) (hE : Rows S hk N E)
-    (hh : HitAt M (P S hk) N E τ q)
+    (hn : IsName (P S hk).P τ) (hE : Rows J S hk N E)
+    (hh : HitAt J M (P S hk) N E τ q)
     (hx : X ∈ M.carrier) (hread : Reads (P S hl) X τ)
     (hA : A ∈ M.carrier) (hf : f ∈ M.carrier)
     (hF : ZFSet.IsFunc A (P S hβ).P f) (hlabel : ∀ a ∈ A, apply f a ∈ N) :
     ∃ g ∈ M.carrier, ZFSet.IsFunc A (P S hl).P g ∧ IsCountableIn M.carrier (ran g) ∧
       ∀ a ∈ A, Master (P S hl) N k q (restrict (apply f a) l) (apply g a) ∧
-        Guard (P S hl) N E X (apply g a) := by
+        Guard J (P S hl) N E X (apply g a) := by
   obtain ⟨hP, hL, hPow⟩ :=
     csIter_reflect_stage S hm.mem hm.regular hβ hp hm.elem hpn hln hl hlb hln'
   have hd := def_master (P S hl) hm.elem.1 (hm.trans hkn)
     (M.model.trans (P S hk).P_mem hq.1) (hm.trans hln')
   have hd' : Definable2 M.carrier (fun s e ↦
-      Master (P S hl) N k q (restrict s l) e ∧ Guard (P S hl) N E X e) :=
-    hd.and ((definable_guard (P S hl) hm.elem.1 (hm.trans hE.mem) hx).reindex (fun _ ↦ 1))
+      Master (P S hl) N k q (restrict s l) e ∧ Guard J (P S hl) N E X e) :=
+    hd.and ((definable_guard (P S hl) (hm.trans hE.index) hm.elem.1 (hm.trans hE.mem) hx).reindex
+      (fun _ ↦ 1))
   have hs : ran f ⊆ N := by
     intro s h
     obtain ⟨a, ha⟩ := mem_ran.mp h
@@ -68,7 +69,7 @@ private theorem guard_map (ih : ConditionalExtension M S E hl)
       obtain ⟨e, he, hit⟩ := ih hm.mem hm.regular hm.large hPow hm.elem hP hL hk hkl hkn
         hE hq.1 hq ht hn hh (hm.restrict_mem (hs hsr) hln')
         (res_mem hl (show s ∈ (P S hβ).P from (ZFSet.pair_mem_prod.mp (hF.1 ha)).2))
-      exact ⟨e, he.2.1.1, he, hit.guard hm hP rfl (hm.trans hE.mem) hread⟩
+      exact ⟨e, he.2.1.1, he, hit.guard hm hP rfl (hm.trans hE.index) (hm.trans hE.mem) hread⟩
   have hfn := isFunction_of_isFunc hF
   have hfr : ZFSet.IsFunc A (ran f) f := (dom_eq_of_isFunc hF) ▸ hfn.isFunc_dom_ran
   let g := compFunc A (ran f) (P S hl).P f w
@@ -93,20 +94,20 @@ private theorem guard_map (ih : ConditionalExtension M S E hl)
   exact hmaster _ hav
 
 /-- Advance from k to l using an antichain of prefixes carrying labels in N. -/
-theorem mix_guard (ih : ConditionalExtension M S E hl)
+theorem mix_guard (ih : ConditionalExtension J M S E hl)
     (hm : Model M.carrier θ N)
     (hp : powersetIn M.carrier (P S hβ).P ∈ heredCardLtIn M.carrier θ)
     (hpn : (P S hβ).P ∈ N) (hln : (P S hβ).le ∈ N)
     (hkl : k ⊆ l) (hlb : l ⊆ β) (hkn : k ∈ N) (hln' : l ∈ N)
     (hq : IsNGenericIn M.carrier (P S hk) N q) (ht : τ ∈ M.carrier)
-    (hn : IsName (P S hk).P τ) (hE : Rows S hk N E)
-    (hh : HitAt M (P S hk) N E τ q)
+    (hn : IsName (P S hk).P τ) (hE : Rows J S hk N E)
+    (hh : HitAt J M (P S hk) N E τ q)
     (hx : X ∈ M.carrier) (hread : Reads (P S hl) X τ)
     (hA : A ∈ M.carrier) (ha : (P S hk).IsAntichain A) (hd : IsPredenseBelow (P S hk) A q)
     (hlow : ∀ a ∈ A, (P S hk).Le a q)
     (hf : f ∈ M.carrier) (hF : ZFSet.IsFunc A (P S hβ).P f)
     (hlabel : ∀ a ∈ A, apply f a ∈ N) (hres : ∀ a ∈ A, (P S hβ).Le a (restrict (apply f a) k)) :
-    ∃ q', IsNGenericIn M.carrier (P S hl) N q' ∧ Guard (P S hl) N E X q' ∧ restrict q' k = q ∧
+    ∃ q', IsNGenericIn M.carrier (P S hl) N q' ∧ Guard J (P S hl) N E X q' ∧ restrict q' k = q ∧
       ∀ v, (P S hl).Le v q' → ∀ a ∈ A, (P S hl).Le v a →
         (P S hl).Le v (restrict (apply f a) l) := by
   obtain ⟨g, hg, hG, hc, hmaster⟩ := guard_map ih hm hp hpn hln hkl hlb hkn hln'
@@ -136,4 +137,4 @@ theorem mix_guard (ih : ConditionalExtension M S E hl)
   rw [restrict_restrict_of_subset hkl]
   exact hva.trans (lift_le hl hkl has)
 
-end TopologyByExample.Forcing.RowHitting
+end TopologyByExample.Forcing.IndexedRows

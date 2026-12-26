@@ -26,12 +26,12 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.RowHitting.Successor
+namespace TopologyByExample.Forcing.IndexedRows.Successor
 
 open TransitiveModel PPointLimit
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} (Q : ForcedPosetData M P)
-  {θ N q T H E : ZFSet.{u}}
+  {J θ N q T H E : ZFSet.{u}}
 
 /-- Above a generic prefix hitting N, choose the next coordinate to
 retain genericity and hit the quotient tables. -/
@@ -41,18 +41,18 @@ theorem coordinate (h : Model M.carrier θ N)
     (hpN : P.P ∈ N) (hlN : P.le ∈ N) (hoN : P.one ∈ N)
     (hq : IsNGenericIn M.carrier P N q)
     (hh : H ∈ M.carrier) (hhn : IsName P.P H) (ho : P.one = ∅)
-    (hE : E ∈ N) (hfull : Full P E)
-    (hsub : ∀ c m i, ZFSet.pair c (ZFSet.pair m i) ∈ E → c ∈ P.P) (hit : HitAt M P N E H q)
+    (hj : J ∈ N) (hE : E ∈ N) (hfull : Full J P E)
+    (hsub : ∀ c m i, ZFSet.pair c (ZFSet.pair m i) ∈ E → c ∈ P.P) (hit : HitAt J M P N E H q)
     (ht : T ∈ N) (htn : IsName P.P T) (hproper : IsProperIn M.carrier P)
-    (heval : ∀ G (hg : IsGeneric P G) e, Evaluates G E e →
-      RowPreservingFor (M.extend P hg).carrier (Q.eval hg) e) :
-    ∃ ε, (∀ K, IsGeneric P K → ∀ m ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega,
+    (heval : ∀ G (hg : IsGeneric P G) e, Evaluates J G E e →
+      RowPreservingFor J (M.extend P hg).carrier (Q.eval hg) e) :
+    ∃ ε, (∀ K, IsGeneric P K → ∀ m ∈ J, ∀ i ∈ ZFSet.omega,
       ZFSet.pair m i ∈ val K ε ↔ ∃ c ∈ K, ZFSet.pair c (ZFSet.pair m i) ∈ E) ∧
       ∃ S, ZFSet.pair q S ∈ twoStepP M P Q ∧
       IsNGenericIn M.carrier (twoStepPoset M P Q) N (ZFSet.pair q S) ∧
       ∀ G (hg : IsGeneric P G), q ∈ G →
-        Good (Q.eval hg) (genericSubmodel P N G) (val G S) (val G T) (val G H) (val G ε) := by
-  obtain ⟨ε, hεN, hεn, hv⟩ := row_name h hpN ho hE hsub
+        Good J (Q.eval hg) (genericSubmodel P N G) (val G S) (val G T) (val G H) (val G ε) := by
+  obtain ⟨ε, hεN, hεn, hv⟩ := row_name h hpN ho hj hE hsub
   have hε (G) (hg : IsGeneric P G) := (hv G hg).2
   obtain ⟨A, haM, han, hinj, -, haN, hmem, hav⟩ :=
     twoStep_canonical_QP_name M P Q h.mem h.regular h.omega h.elem ha
@@ -62,7 +62,7 @@ theorem coordinate (h : Model M.carrier θ N)
   have hpH := h.elem.2.2.1 hpN
   have hpow := twoStep_powerset_P_mem_heredCardLtIn M P Q h.mem h.regular h.omega hpH hp
   have hs (G) (hg : IsGeneric P G) (hqg : q ∈ G) :
-      ∃ y, Good (Q.eval hg) (genericSubmodel P N G) y (val G T) (val G H) (val G ε) := by
+      ∃ y, Good J (Q.eval hg) (genericSubmodel P N G) y (val G T) (val G H) (val G ε) := by
     let V := (M.extend P hg).carrier
     have : TransitiveModel V := (M.extend P hg).model
     have he := elemSubmodel_generic_extension M P h.mem h.regular h.omega hpow h.elem
@@ -81,17 +81,20 @@ theorem coordinate (h : Model M.carrier θ N)
     have hhm : val G H ∈ V := ⟨_, hh, hhn, rfl⟩
     have heG : val G ε ∈ genericSubmodel P N G :=
       (mem_genericSubmodel_iff P hg.one_mem).mpr ⟨_, hεN, hεn, rfl⟩
-    have hrows : MeetsSet (val G ε) ZFSet.omega := by
+    have hjG : J ∈ genericSubmodel P N G := 
+      (mem_genericSubmodel_iff P hg.one_mem).mpr ⟨_, h.check_mem hoN hj, isName_check P.one_mem_P _,
+        val_check hg.one_mem _⟩
+    have hrows : MeetsSet J (val G ε) ZFSet.omega := by
       refine ⟨fun _ hx ↦ hx, fun m hm ↦ ?_⟩
-      obtain ⟨i, hi, hc'⟩ := hfull.meets (h.trans hE) hg hm
+      obtain ⟨i, hi, hc'⟩ := hfull.meets (h.trans hj) (h.trans hE) hg hm
       exact ⟨i, hi, (hε G hg m hm i hi).mpr hc'⟩
-    have hhg (W) (hW : W ∈ genericSubmodel P N G) (hm : MeetsSet (val G ε) W) :
+    have hhg (W) (hW : W ∈ genericSubmodel P N G) (hm : MeetsSet J (val G ε) W) :
         ∃ i ∈ W, i ∈ val G H := by
       refine hit G hg hqg W hW ⟨hm.1, fun m hm' ↦ ?_⟩
       obtain ⟨i, hi, he'⟩ := hm.2 m hm'
       exact ⟨i, hi, (hε G hg m hm' i (hm.1 hi)).mp he'⟩
     have main {t : ZFSet.{u}} (htG : t ∈ genericSubmodel P N G) (htQ : t ∈ (Q.eval hg).P) :=
-      heval G hg _ (hv G hg) hθ hr h1 hpowQ he hc hd heG hrows hhm hhg htG htQ
+      heval G hg _ (hv G hg) hθ hr h1 hpowQ he hc hd hjG heG hrows hhm hhg htG htQ
     by_cases hv : val G T ∈ (Q.eval hg).P
     · have htG : val G T ∈ genericSubmodel P N G :=
         (mem_genericSubmodel_iff P hg.one_mem).mpr ⟨_, ht, htn, rfl⟩
@@ -103,10 +106,11 @@ theorem coordinate (h : Model M.carrier θ N)
       ⟨(Q.eval hg).one, htr _ (he.2.2.1 hc) (Q.eval hg).one_mem_P, (Q.eval hg).one_mem_P⟩
     obtain ⟨y, -, hygen, hyhit⟩ := main htN htQ
     exact ⟨y, hygen, fun e ↦ (hv e).elim, hyhit⟩
-  obtain ⟨S, hS, hf, hg⟩ := mix M P Q h.elem.1 (h.trans ht) htn hh hhn (h.trans hεN) hεn
+  obtain ⟨S, hS, hf, hg⟩ := mix M P Q (h.trans hj) h.elem.1 (h.trans ht) htn hh hhn
+    (h.trans hεN) hεn
     hq.1 hs
   have hpair : ZFSet.pair q S ∈ twoStepP M P Q := mem_twoStepP.mpr ⟨hq.1, hS, hf⟩
   exact ⟨ε, hε, S, hpair, twoStep_isNGeneric_of_forced M P Q h.mem h.regular h.omega hp h.elem
     hpN hlN hpair hq (fun G hG hqG ↦ (hg G hG hqG).1), hg⟩
 
-end TopologyByExample.Forcing.RowHitting.Successor
+end TopologyByExample.Forcing.IndexedRows.Successor

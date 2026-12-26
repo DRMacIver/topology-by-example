@@ -30,6 +30,7 @@ universe u
 
 namespace TopologyByExample.Forcing.RowHitting.At
 
+open IndexedRows
 open PPointLimit TransitiveModel
 
 /-- The conditional extension property for a fixed name `τ` of a set of natural numbers and for
@@ -41,13 +42,13 @@ submodels which contain the parameter `c`. -/
     TransitiveModel.powersetIn M.carrier (csIterP M spec α) ∈ heredCardLtIn M.carrier θ →
     IsCountableElemSubmodel M.carrier N (heredCardLtIn M.carrier θ) →
     csIterP M spec α ∈ N → csIterLe M spec α ∈ N → c ∈ N →
-    (hβ : β ∈ insert κ κ) → β ⊆ α → β ∈ N → Rows spec hβ N E →
+    (hβ : β ∈ insert κ κ) → β ⊆ α → β ∈ N → Rows ZFSet.omega spec hβ N E →
     q ∈ (csIterPoset M spec hβ).P → IsNGenericIn M.carrier (csIterPoset M spec hβ) N q →
     τ ∈ M.carrier → IsName (csIterPoset M spec hβ).P τ →
-    HitAt M (csIterPoset M spec hβ) N E τ q →
+    HitAt ZFSet.omega M (csIterPoset M spec hβ) N E τ q →
     p ∈ N → p ∈ (csIterPoset M spec hα).P →
     ∃ r, PPointLimit.Master (csIterPoset M spec hα) N β q p r ∧
-      HitAt M (csIterPoset M spec hα) N E τ r
+      HitAt ZFSet.omega M (csIterPoset M spec hα) N E τ r
 
 section Mix
 
@@ -63,21 +64,21 @@ private theorem guard_map (ih : ExtendsAt M S E c τ hl)
     (hpn : (P S hβ).P ∈ N) (hln : (P S hβ).le ∈ N) (hcN : c ∈ N)
     (hkl : k ⊆ l) (hlb : l ⊆ β) (hkn : k ∈ N) (hln' : l ∈ N)
     (hq : IsNGenericIn M.carrier (P S hk) N q) (ht : τ ∈ M.carrier)
-    (hn : IsName (P S hk).P τ) (hE : Rows S hk N E)
-    (hh : HitAt M (P S hk) N E τ q)
+    (hn : IsName (P S hk).P τ) (hE : Rows ZFSet.omega S hk N E)
+    (hh : HitAt ZFSet.omega M (P S hk) N E τ q)
     (hx : X ∈ M.carrier) (hread : Reads (P S hl) X τ)
     (hA : A ∈ M.carrier) (hf : f ∈ M.carrier)
     (hF : ZFSet.IsFunc A (P S hβ).P f) (hlabel : ∀ a ∈ A, apply f a ∈ N) :
     ∃ g ∈ M.carrier, ZFSet.IsFunc A (P S hl).P g ∧ IsCountableIn M.carrier (ran g) ∧
       ∀ a ∈ A, Master (P S hl) N k q (restrict (apply f a) l) (apply g a) ∧
-        Guard (P S hl) N E X (apply g a) := by
+        Guard ZFSet.omega (P S hl) N E X (apply g a) := by
   obtain ⟨hP, hL, hPow⟩ :=
     csIter_reflect_stage S hm.mem hm.regular hβ hp hm.elem hpn hln hl hlb hln'
   have hd := def_master (P S hl) hm.elem.1 (hm.trans hkn)
     (M.model.trans (P S hk).P_mem hq.1) (hm.trans hln')
   have hd' : Definable2 M.carrier (fun s e ↦
-      Master (P S hl) N k q (restrict s l) e ∧ Guard (P S hl) N E X e) :=
-    hd.and ((definable_guard (P S hl) hm.elem.1 (hm.trans hE.mem) hx).reindex (fun _ ↦ 1))
+      Master (P S hl) N k q (restrict s l) e ∧ Guard ZFSet.omega (P S hl) N E X e) :=
+    hd.and ((definable_guard (P S hl) omega_mem hm.elem.1 (hm.trans hE.mem) hx).reindex (fun _ ↦ 1))
   have hs : ran f ⊆ N := by
     intro s h
     obtain ⟨a, ha⟩ := mem_ran.mp h
@@ -90,7 +91,7 @@ private theorem guard_map (ih : ExtendsAt M S E c τ hl)
       obtain ⟨e, he, hit⟩ := ih hm.mem hm.regular hm.large hPow hm.elem hP hL hcN hk hkl hkn
         hE hq.1 hq ht hn hh (hm.restrict_mem (hs hsr) hln')
         (res_mem hl (show s ∈ (P S hβ).P from (ZFSet.pair_mem_prod.mp (hF.1 ha)).2))
-      exact ⟨e, he.2.1.1, he, hit.guard hm hP rfl (hm.trans hE.mem) hread⟩
+      exact ⟨e, he.2.1.1, he, hit.guard hm hP rfl omega_mem (hm.trans hE.mem) hread⟩
   have hfn := isFunction_of_isFunc hF
   have hfr : ZFSet.IsFunc A (ran f) f := (dom_eq_of_isFunc hF) ▸ hfn.isFunc_dom_ran
   let g := compFunc A (ran f) (P S hl).P f w
@@ -121,14 +122,15 @@ theorem mix_guard (ih : ExtendsAt M S E c τ hl)
     (hpn : (P S hβ).P ∈ N) (hln : (P S hβ).le ∈ N) (hcN : c ∈ N)
     (hkl : k ⊆ l) (hlb : l ⊆ β) (hkn : k ∈ N) (hln' : l ∈ N)
     (hq : IsNGenericIn M.carrier (P S hk) N q) (ht : τ ∈ M.carrier)
-    (hn : IsName (P S hk).P τ) (hE : Rows S hk N E)
-    (hh : HitAt M (P S hk) N E τ q)
+    (hn : IsName (P S hk).P τ) (hE : Rows ZFSet.omega S hk N E)
+    (hh : HitAt ZFSet.omega M (P S hk) N E τ q)
     (hx : X ∈ M.carrier) (hread : Reads (P S hl) X τ)
     (hA : A ∈ M.carrier) (ha : (P S hk).IsAntichain A) (hd : IsPredenseBelow (P S hk) A q)
     (hlow : ∀ a ∈ A, (P S hk).Le a q)
     (hf : f ∈ M.carrier) (hF : ZFSet.IsFunc A (P S hβ).P f)
     (hlabel : ∀ a ∈ A, apply f a ∈ N) (hres : ∀ a ∈ A, (P S hβ).Le a (restrict (apply f a) k)) :
-    ∃ q', IsNGenericIn M.carrier (P S hl) N q' ∧ Guard (P S hl) N E X q' ∧ restrict q' k = q ∧
+    ∃ q', IsNGenericIn M.carrier (P S hl) N q' ∧ Guard ZFSet.omega (P S hl) N E X q' ∧
+      restrict q' k = q ∧
       ∀ v, (P S hl).Le v q' → ∀ a ∈ A, (P S hl).Le v a →
         (P S hl).Le v (restrict (apply f a) l) := by
   obtain ⟨g, hg, hG, hc, hmaster⟩ := guard_map ih hm hp hpn hln hcN hkl hlb hkn hln'
@@ -185,7 +187,7 @@ structure Plan (S : CSIterSpec M κ) {β : ZFSet.{u}} (hβ : β ∈ insert κ κ
   name_mem : τ ∈ M.carrier
   table_mem : X ∈ M.carrier
   names : ∀ k (hk : k ∈ insert κ κ), stage w 0 ⊆ k → IsName (P S hk).P τ
-  rows : ∀ k (hk : k ∈ insert κ κ), stage w 0 ⊆ k → Rows S hk N E
+  rows : ∀ k (hk : k ∈ insert κ κ), stage w 0 ⊆ k → Rows ZFSet.omega S hk N E
   reads : ∀ k (hk : k ∈ insert κ κ), stage w 0 ⊆ k → Reads (P S hk) X τ
   earlier : ∀ l (hl : l ∈ insert κ κ), l ∈ β → ExtendsAt M S E c τ hl
 
@@ -216,9 +218,10 @@ theorem entry (i : ℕ) : ZFSet.pair (zfNat i) (stage w i) ∈ w :=
   pair_apply_mem (isFunction_of_isFunc H.func) ((dom_eq_of_isFunc H.func).symm ▸ zfNat_mem_omega i)
 
 theorem step (i : ℕ) (hq : IsNGenericIn M.carrier (P S (H.index i)) N q)
-    (hg : Guard (P S (H.index i)) N E X q)
+    (hg : Guard ZFSet.omega (P S (H.index i)) N E X q)
     (hf : F ∈ Pool S hβ) (hv : Valid (P S hβ) ∅ ∅ N ∅ (stage w i) (zfNat i) q F) :
-    ∃ q' ∈ (P S hβ).P, ∃ F' ∈ Pool S hβ, AdvanceHit S hβ N E X w e (zfNat i) q F q' F' := by
+    ∃ q' ∈ (P S hβ).P, ∃ F' ∈ Pool S hβ,
+      AdvanceHit ZFSet.omega S hβ N E X w e (zfNat i) q F q' F' := by
   let D := apply e (zfNat i)
   have hd : D ∈ N := apply_mem_codomain H.enum.1 (zfNat_mem_omega i)
   have hD := H.model.trans hd
@@ -230,16 +233,16 @@ theorem step (i : ℕ) (hq : IsNGenericIn M.carrier (P S (H.index i)) N q)
   have hn := def_next (P S hβ) h0 h0 H.model.elem.1 h0 (csIter_mem_M S (H.index i))
     (csIter_mem_M S (H.index (i+1))) (ht omega_mem (zfNat_mem_omega (i+1)))
     hqM (ht (pool_mem S hβ) hf)
-  have hu := (def_useful (P S hβ) hEm H.table_mem).spec hD
+  have hu := (def_useful (P S hβ) omega_mem hEm H.table_mem).spec hD
   have hdef : Definable2 M.carrier (fun t s ↦ Next (P S hβ) ∅ ∅ N ∅ (stage w i)
-      (stage w (i+1)) (zfNat (i+1)) q F t s ∧ Useful (P S hβ) E X D t s) := hn.and hu
+      (stage w (i+1)) (zfNat (i+1)) q F t s ∧ Useful ZFSet.omega (P S hβ) E X D t s) := hn.and hu
   obtain ⟨hK, hKl, hpow⟩ := csIter_reflect_stage S H.model.mem H.model.regular hβ H.power
     H.model.elem H.carrier H.order (H.index i) (H.sub i) (H.info i).1
   obtain ⟨A, hA, ha, hden, hlow, f, hf, hF, hn⟩ :=
     labelled_antichain hdef (P S hβ).P_mem hq.1 fun _ hx ↦
       next_useful H.model (H.sub i) (H.sub (i+1)) (H.index (i+1)) (H.info i).1
         H.carrier H.order hK hKl hd hq hE hg hv hx
-  have hh := hg.hitAt H.model hpow hK hKl rfl hE.mem hE.full hE.sub H.table_mem
+  have hh := hg.hitAt H.model hpow hK hKl rfl hE.index hE.mem hE.full hE.sub H.table_mem
     (H.reads _ (H.index i) (H.mono (Nat.zero_le _)))
   obtain ⟨u, he, hg', heq, hb⟩ := mix_guard (H.earlier _ (H.index (i+1)) (H.info (i+1)).2)
     H.model H.power H.carrier H.order H.param (H.grow i) (H.sub (i+1)) (H.info i).1 (H.info (i+1)).1
@@ -254,12 +257,12 @@ theorem step (i : ℕ) (hq : IsNGenericIn M.carrier (P S (H.index i)) N q)
     ⟨_, (H.info (i+1)).2, H.entry (i+1), _, hg'⟩, D, hd, pair_apply_mem
       (isFunction_of_isFunc H.enum.1) ((dom_eq_of_isFunc H.enum.1).symm ▸ zfNat_mem_omega i), hrec⟩
 
-theorem unpack (i : ℕ) (h : AdvanceHit S hβ N E X w e (zfNat i) q F q' F') :
+theorem unpack (i : ℕ) (h : AdvanceHit ZFSet.omega S hβ N E X w e (zfNat i) q F q' F') :
     restrict q' (stage w i) = q ∧ IsNGenericIn M.carrier (P S (H.index (i+1))) N q' ∧
-      Guard (P S (H.index (i+1))) N E X q' ∧
+      Guard ZFSet.omega (P S (H.index (i+1))) N E X q' ∧
       Valid (P S hβ) ∅ ∅ N ∅ (stage w (i+1)) (zfNat (i+1)) q' F' ∧
       Progress (P S hβ) (stage w i) (stage w (i+1)) q F q' F' ∧
-      Recorded (P S hβ) E X (apply e (zfNat i)) F' := by
+      Recorded ZFSet.omega (P S hβ) E X (apply e (zfNat i)) F' := by
   obtain ⟨⟨m, -, rfl, k, -, hk, l, -, hl, heq, ⟨_, hg⟩, hv, hp⟩,
     ⟨l', _, hl', _, hg'⟩, D, _, hd, hr⟩ := h
   have he₁ : stage w i = k := apply_eq_of_mem (isFunction_of_isFunc H.func) hk

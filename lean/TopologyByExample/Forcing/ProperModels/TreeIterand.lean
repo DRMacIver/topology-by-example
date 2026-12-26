@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.ProperIteration.Alternate
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 public import TopologyByExample.Forcing.TreePoset.Iterand
 import TopologyByExample.Forcing.TreePoset.Generic
-import TopologyByExample.Forcing.TreePoset.Properness
 
 /-!
 # The tree poset as an iterand
@@ -66,14 +65,20 @@ private theorem orderPoset_eq {V : Set ZFSet.{u}} [TransitiveModel V] {w : ZFSet
   rcases orderPoset_le_iff.mp ((orderPoset V w).le_refl _ hx) with h | h
   exacts [(hw h.1).elim, h.2.1]
 
-/-- The iterand is row preserving. -/
-theorem rowPreserving_orderPoset {V : Set ZFSet.{u}} [TransitiveModel V] (w : ZFSet.{u}) :
-    RowPreserving V (orderPoset V w) := by
+/-- The iterand is row preserving, for every set of indices. -/
+theorem _root_.TopologyByExample.Forcing.IndexedRows.rowPreserving_orderPoset
+    {V : Set ZFSet.{u}} [TransitiveModel V] (w : ZFSet.{u}) :
+    IndexedRows.RowPreserving V (orderPoset V w) := by
   by_cases hw : w = aleph1In V
   · rw [hw, orderPoset_aleph1]
-    exact totallyProper_treePoset.rowPreserving
-  · exact rowPreserving_of_countable (orderPoset_eq hw ▸
+    exact IndexedRows.rowPreserving_of_totallyProper totallyProper_treePoset
+  · exact IndexedRows.rowPreserving_of_countable (orderPoset_eq hw ▸
       isCountableIn_singleton (pair_mem (empty_mem V) (empty_mem V)))
+
+/-- The iterand is row preserving. -/
+theorem rowPreserving_orderPoset {V : Set ZFSet.{u}} [TransitiveModel V] (w : ZFSet.{u}) :
+    RowPreserving V (orderPoset V w) :=
+  .of_indexed (IndexedRows.rowPreserving_orderPoset w)
 
 /-- The iterand satisfies the isomorphism condition. -/
 theorem isPicIn_orderPoset {V : Set ZFSet.{u}} [TransitiveModel V] (w : ZFSet.{u}) :

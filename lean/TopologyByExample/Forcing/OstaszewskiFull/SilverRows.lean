@@ -13,9 +13,10 @@ import TopologyByExample.Forcing.BoundedLocalization.Models
 import TopologyByExample.Forcing.ConvergenceModels.IterationModels
 import TopologyByExample.Forcing.ConvergenceModels.MoreIterationModels
 import TopologyByExample.Forcing.CreatureModel.MillerSouslin
-import TopologyByExample.Forcing.ConvergenceModels.Rows.Requirements
+import TopologyByExample.Forcing.ProperModels.TreeIterand
 import TopologyByExample.Forcing.MillerModels.CollapseModels
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
+import TopologyByExample.Forcing.PartitionPromise.Rows
 import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.ProperPreservation.Model

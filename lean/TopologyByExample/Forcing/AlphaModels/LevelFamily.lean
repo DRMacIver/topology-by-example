@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.AlphaModels.LevelStep
 public import TopologyByExample.Forcing.ProperPreservation.Decided
 import all TopologyByExample.Forcing.SouslinFree.Countable.Family
+import all TopologyByExample.Forcing.SouslinFree.Countable.Preserved
 import all TopologyByExample.Forcing.PartitionForcing.Iterate
 
 /-!
@@ -57,7 +58,7 @@ private theorem def_hyp (w L D : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} �
     ∀ n ∈ ρ w, ∃ b ∈ ρ w, ∀ m ∈ ρ w, ∃ i ∈ ρ w,
       ZFSet.pair b (ZFSet.pair m i) ∈ ρ L ∧ ZFSet.pair n i ∈ ρ D) :=
   .ball w (.bex (w + 1) (.ball (w + 2) (.bex (w + 3)
-    ((pureDelta0_triple 2 1 0 (L + 4)).and (PureDelta0.pair_mem 3 0 (D + 4))))))
+    ((IndexedRows.pureDelta0_triple 2 1 0 (L + 4)).and (PureDelta0.pair_mem 3 0 (D + 4))))))
 
 /-- **Families of hitting sets.** A countable support iteration of proper posets which keep the
 members of `F` hitting sets for all relations of the sequence `L` together keeps the property that
@@ -85,8 +86,8 @@ theorem catchesLevels_iterate (hproper : CSIterAllProper M S) (hlim : ∀ γ ∈
   obtain ⟨p, hpG, hbad⟩ := localize
     (R := fun _ w e F D _ ↦ (∀ n ∈ w, ∃ b ∈ w, ∀ m ∈ w, ∃ i ∈ w,
       ZFSet.pair b (ZFSet.pair m i) ∈ e ∧ ZFSet.pair n i ∈ D) ∧ ¬ ∃ B ∈ F, MeetsAll w D B) hG he hσ
-    hnσ hd hnd
-    hσ hnσ ((def_hyp 3 4 1).and (PureDelta0.bex 0 (def_meetsAll 4 2 0)).not).toPureFormula
+    hnσ hd hnd hσ hnσ
+      ((def_hyp 3 4 1).and (PureDelta0.bex 0 (IndexedRows.def_meetsAll 4 2 0)).not).toPureFormula
       ⟨htests, by rwa [hvσ hG]⟩
   -- Put the relations into the submodel together with the name for the sequence.
   obtain ⟨θ, N, h⟩ := exists_parameters M P Q (csIter_mem_M S h0) (hG.subset hpG)
@@ -130,7 +131,7 @@ theorem catchesLevels_iterate (hproper : CSIterAllProper M S) (hlim : ∀ γ ∈
   have hreg := isRegularCardinalIn_of_mem_heredCardLtIn M Q h.mem h.regular hw
     (h.elem.2.2.1 h.fullSet) hK
   obtain ⟨b, hb, htest⟩ := htests' n hn
-  obtain ⟨i, hi, hiB⟩ := hkeep b hb K hK hsK _ (row_mem (V := (M.extend Q hK).carrier)
+  obtain ⟨i, hi, hiB⟩ := hkeep b hb K hK hsK _ (IndexedRows.row_mem (V := (M.extend Q hK).carrier)
     (subset_genericExtension Q hK.one_mem h.mem) hreg hw hel
     ((mem_genericSubmodel_iff Q hK.one_mem).mpr ⟨_, hdN, hnd, rfl⟩) hn)
     ((meetsRows_constTable hK.one_mem).mpr ⟨ZFSet.sep_subset, fun m hm ↦ by

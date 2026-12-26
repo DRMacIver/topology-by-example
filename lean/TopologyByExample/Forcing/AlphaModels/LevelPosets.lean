@@ -50,7 +50,8 @@ theorem rowsPreservingAt_of_totallyProper (h : TotallyProper V Q) :
     exact ⟨S, ZFSet.mem_sep.mpr ⟨hS.mem_left, hs⟩, hS⟩) r hr'
   obtain ⟨haZ, haN⟩ := ZFSet.mem_inter.mp ha
   obtain ⟨haP, has⟩ := ZFSet.mem_sep.mp haZ
-  obtain ⟨X, -, i, hiw, hi, hiD, hXa⟩ := choice_below hθ hr hw hn hP hl (hit b hb) hD ht haN haP
+  obtain ⟨X, -, i, hiw, hi, hiD, hXa⟩ :=
+    IndexedRows.choice_below hθ hr hw hn hP hl (hit b hb) hD ht haN haP
   obtain ⟨d, hd, hab, hbD⟩ := (has i hiw).resolve_right fun h ↦ h X hXa.mem_left hXa hiD
   obtain ⟨s, hs, hsr, hsa⟩ := hca
   exact ⟨d, ZFSet.mem_sep.mpr ⟨hd, i, hi, hbD⟩, s, hs, hsr, hsa.trans hab⟩
@@ -65,8 +66,8 @@ theorem rowsPreservingAt_of_countable (hc : IsCountableIn V Q.P) :
   refine ⟨T, .refl hTP, ⟨hTP, fun D hD hs hden r hr' ↦ ?_⟩, fun b hb D hD hD' r hr' ↦ ?_⟩
   · obtain ⟨X, hX, hXr⟩ := hden r hr'.mem_left
     exact ⟨X, ZFSet.mem_inter.mpr ⟨hX, hsub (hs hX)⟩, X, hs hX, hXr, .refl (hs hX)⟩
-  · obtain ⟨X, -, i, -, hi, hXD, hXr⟩ := choice_below hθ hr hw hn hP hl (hit b hb) hD hD'
-      (hsub hr'.mem_left) hr'.mem_left
+  · obtain ⟨X, -, i, -, hi, hXD, hXr⟩ := IndexedRows.choice_below hθ hr hw hn hP hl (hit b hb)
+      hD hD' (hsub hr'.mem_left) hr'.mem_left
     exact ⟨X, ZFSet.mem_sep.mpr ⟨hXr.mem_left, i, hi, hXD⟩, X, hXr.mem_left, hXr,
       .refl hXr.mem_left⟩
 

@@ -32,6 +32,7 @@ universe u
 
 namespace TopologyByExample.Forcing.LevelHitting
 
+open IndexedRows (RowTable)
 open PPointLimit PPointLimit.Setup TransitiveModel RowHitting
 
 section Run
@@ -174,7 +175,7 @@ theorem generic : IsNGenericIn M.carrier (P S hβ) N r := by
     (Delta0Pred.bex_const M.model.trans (H.model.trans hd) (Q.delta0_le 1 0)).toDefinable
     (PureDelta0.bex 2 (PureDelta0.pair_mem 2 0 4)).toPureFormula hρ (fun _ _ _ _ ↦ Iff.rfl)
   have hE := rows (S := S) hβ H.model H.seq H.levels (zfNat_mem_omega 0)
-  have hu : RowTable Q (tab L (zfNat 0)) Z := by
+  have hu : RowTable ZFSet.omega Q (tab L (zfNat 0)) Z := by
     intro t ht m hm
     obtain ⟨a, ha, hat⟩ := hden t ht
     obtain ⟨i, hi, b, hb, hrow⟩ := hE.full a hat.mem_left m hm
@@ -230,12 +231,13 @@ theorem extension_limit (hl : Levels L) (hlim : ∀ γ ∈ β, insert γ γ ∈ 
       ⟨hm, hpow, hP, hL, hcN, hLN, hl, hw, hwf, hi, hc, he, hen, ht, hx,
         fun _ _ h ↦ name_later h hn, fun _ _ h ↦ reads_later h ht hn, ih⟩
     obtain ⟨hK, -, -⟩ := csIter_reflect_stage S hθ hr hβ hpow hel hP hL hk hkb hkn
-    have hguard : GuardA (P S hk) N L X q := fun b hb ↦ (hhit b hb).guard hm hK rfl
+    have hguard : GuardA (P S hk) N L X q := fun b hb ↦ (hhit b hb).guard hm hK rfl omega_mem
       (hm.trans (tab_mem_submodel hm hLN hb)) (H.reads _ hk (fun _ h ↦ h))
     obtain ⟨r, Q, F, hrun⟩ := H.run hp hpn hg hguard
     refine ⟨r, hrun.master hp, fun b hb ↦ ?_⟩
     have hE := rows (S := S) hβ hm hLN hl hb
-    exact (hrun.guard b hb).hitAt hm hpow hP hL rfl hE.mem hE.full hE.sub hx (H.reads _ hβ hkb)
+    exact (hrun.guard b hb).hitAt hm hpow hP hL rfl hE.index hE.mem hE.full hE.sub hx
+      (H.reads _ hβ hkb)
   · refine ⟨q, ⟨res_self hq, hg, fun v _ _ hv ↦ ?_⟩, hhit⟩
     rwa [res_self hp] at hv
   exact (ZFSet.mem_irrefl β (hkb hgt)).elim
