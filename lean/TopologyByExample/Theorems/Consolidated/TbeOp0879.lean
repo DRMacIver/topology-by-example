@@ -102,7 +102,7 @@ namespace TopologyByExample.OpenProblems.Solutions.PestovUnitary
 
 open MeasureTheory
 
-private structure Average (G : Type) [TopologicalSpace G] [Group G] where
+private structure Average (G : Type*) [TopologicalSpace G] [Group G] where
   ev : (G → ℝ) → ℝ
   const : ∀ c, ev (fun _ => c) = c
   add : ∀ {f g}, Continuous f → Continuous g →
@@ -110,7 +110,7 @@ private structure Average (G : Type) [TopologicalSpace G] [Group G] where
   mono : ∀ {f g}, Continuous f → Continuous g → (∀ x, f x ≤ g x) → ev f ≤ ev g
   shift : ∀ {f}, Continuous f → ∀ a : G, ev (fun x => f (a * x)) = ev f
 
-variable {K : Type} [TopologicalSpace K] [Group K] [IsTopologicalGroup K]
+variable {K : Type*} [TopologicalSpace K] [Group K] [IsTopologicalGroup K]
   [CompactSpace K] [SecondCountableTopology K]
 
 private def pack {n : ℕ} (k : K) (v : Fin n → K) : Fin (n + 1) → K :=
@@ -123,7 +123,7 @@ private theorem pack_mul {n : ℕ} (a : Fin (n + 1) → K) (k : K) (v : Fin n �
   cases i using Fin.cases <;> simp [pack, Fin.tail]
 
 omit [Group K] [IsTopologicalGroup K] [CompactSpace K] [SecondCountableTopology K] in
-private theorem pack_cont {n : ℕ} {Y : Type} [TopologicalSpace Y] {f : Y → K}
+private theorem pack_cont {n : ℕ} {Y : Type*} [TopologicalSpace Y] {f : Y → K}
     {g : Y → Fin n → K} (hf : Continuous f) (hg : Continuous g) :
     Continuous fun y => pack (f y) (g y) := hf.finCons (A := fun _ => K) hg
 
@@ -249,7 +249,7 @@ private theorem exists_average_haar (m : ℕ) :
   have : IsProbabilityMeasure μ := ⟨Measure.haarMeasure_self (K₀ := U)⟩
   exact exists_average μ m
 
-private theorem average_sum {G I : Type} [TopologicalSpace G] [Group G] (A : Average G)
+private theorem average_sum {G : Type*} {I : Type*} [TopologicalSpace G] [Group G] (A : Average G)
     (f : I → G → ℝ) (hf : ∀ i, Continuous (f i)) (s : Finset I) :
     A.ev (fun x => ∑ i ∈ s, f i x) = ∑ i ∈ s, A.ev (f i) := by
   classical
@@ -259,7 +259,7 @@ private theorem average_sum {G I : Type} [TopologicalSpace G] [Group G] (A : Ave
     simp only [Finset.sum_insert hi]
     rw [A.add (hf i) (continuous_finsetSum _ fun j _ => hf j), ih]
 
-private theorem concentrate {n : ℕ} {I J : Type} [Fintype I] [Fintype J]
+private theorem concentrate {n : ℕ} {I : Type*} {J : Type*} [Fintype I] [Fintype J]
     (f : I → (Fin n → K) → ℝ) (hf : ∀ i, Continuous (f i)) {D : ℝ}
     (ho : ∀ i, Osc (f i) D) (a : J → Fin n → K)
     (hb : (Fintype.card (I × J) : ℝ) * (n * D ^ 2) < 1 / 16) :
@@ -298,7 +298,7 @@ private theorem concentrate {n : ℕ} {I J : Type} [Fintype I] [Fintype J]
   nlinarith [sq_nonneg ((f i (a j * z) + -A.ev (f i)) - 1/4),
     sq_nonneg ((f i (a k * z) + -A.ev (f i)) + 1/4)]
 
-private theorem finite_cover {Y : Type} [TopologicalSpace Y] [CompactSpace Y] (U : Y → Set Y)
+private theorem finite_cover {Y : Type*} [TopologicalSpace Y] [CompactSpace Y] (U : Y → Set Y)
     (h : ∀ y, U y ∈ 𝓝 y) : ∃ t : Finset Y, ∀ y : Y, ∃ x ∈ t, y ∈ U x := by
   obtain ⟨t, ht⟩ := CompactSpace.elim_nhds_subcover U h
   exact ⟨t, fun y => by simpa using (show y ∈ ⋃ x ∈ t, U x by rw [ht]; trivial)⟩
@@ -306,7 +306,7 @@ private theorem finite_cover {Y : Type} [TopologicalSpace Y] [CompactSpace Y] (U
 /-- For large powers of a compact group, any map with uniformly small oscillation on
 low-cost pairs is nearly constant on some translate of a prescribed finite configuration.
 The cost need only be continuous in the first variable with bounded coordinate oscillation. -/
-theorem concentrate_translates {X J : Type} [MetricSpace X] [CompactSpace X] [Finite J]
+theorem concentrate_translates {X : Type*} {J : Type*} [MetricSpace X] [CompactSpace X] [Finite J]
     {η : ℝ} (hη : 0 < η) (M : ℝ) :
     ∃ n : ℕ, 0 < n ∧
       ∀ (d : (Fin n → K) → (Fin n → K) → ℝ), (∀ z, Continuous (fun w => d w z)) →
