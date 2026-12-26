@@ -88,15 +88,6 @@ theorem Challenge.differences (c : Challenge κ) :
   obtain ⟨p, φ, hφ, hp⟩ := make_probe (fun n ↦ (hw n).sub hg) hr
   exact ⟨p, φ, hφ, fun n z ↦ by rw [hp, (hw _).value_sub hg]⟩
 
-theorem Challenge.probe (c : Challenge κ) :
-    ∃ p : Probe κ, ∀ z, p.Met z → c.Met z := by
-  obtain ⟨p, φ, hφ, hp⟩ := c.differences
-  refine ⟨p, fun z hz b hb ↦ frequently_atTop.mpr fun k ↦ ?_⟩
-  obtain ⟨n, hn, ht⟩ := ((hz _ (sub_pos.mpr hb)).and_eventually
-    (hφ.tendsto_atTop.eventually (eventually_ge_atTop k))).exists
-  rw [hp] at hn
-  exact ⟨_, ht, by linarith⟩
-
 end Walsh
 
 end TopologyByExample.Forcing.CaptureSmall

@@ -90,9 +90,6 @@ def Light : Query := fun F _ n ↦ ∀ s, |F s| ≤ threshold n
 /-- The value is small at the displayed signs. -/
 def Passes : Query := fun F z n ↦ |value F z| < threshold n
 
-/-- The value is larger than a given negative lower bound. -/
-def Exceeds : Query := fun F z n ↦ -threshold n < value F z
-
 variable (m) (hs : Stored V m.space m.tests)
 
 include hs
@@ -108,8 +105,6 @@ theorem light : Implements V Light := by
     (scalar_threshold.comp Simple.id.fst.fn)
 
 theorem passes : Implements V Passes := implements hs (evaluation.abs.lt scalar_threshold)
-
-theorem exceeds : Implements V Exceeds := implements hs (scalar_threshold.neg.lt evaluation)
 
 end Program
 

@@ -56,9 +56,6 @@ structure Origin (C : Plan M.carrier) (X : ZFSet.{u}) : Prop where
   /-- Initial patterns preserve the trace properties. -/
   initial : ∀ f, ∀ I : C.Iter f ∅, ∀ G, ∀ hg : IsGeneric I.augmented G,
     Traces (M.extend _ hg).carrier X
-  /-- Slaloms for all initial parameters. -/
-  localizes : ∀ f, ∀ I : C.Iter f ∅, ∀ G, ∀ hg : IsGeneric I.augmented G,
-    Localizes M.carrier (M.extend _ hg).carrier X
 
 /-- The generic preparation supplies the initial data. -/
 theorem origin {hD : D ∈ M.carrier} (hg : IsGeneric (prep hD) G) (ho : D.IsOrdinal)
@@ -67,7 +64,6 @@ theorem origin {hD : D ∈ M.carrier} (hg : IsGeneric (prep hD) G) (ho : D.IsOrd
   ccc := poset_ccc hg (generic_system hg).coords
   fixed := fun _ I _ h ↦ zero_fixed hg ho I h
   initial := fun _ I _ h ↦ ⟨(s.zero hg ho I h).ccc, (s.zero hg ho I h).sections⟩
-  localizes := fun _ I _ h ↦ s.zero_localizes hg ho I h
 
 /-- Projection to every smaller cut and on every finite power. -/
 def Below (K : C.Iter f δ) (X : ZFSet.{u}) : Prop :=

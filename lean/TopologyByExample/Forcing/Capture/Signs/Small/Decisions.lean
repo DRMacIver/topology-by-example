@@ -76,25 +76,6 @@ theorem Arith.bundle (h : m.Arith fun t _ (p : ℕ × α) ↦ P t p.1 p.2) :
   simp only [Q, unpack_pair]
   exact he _ ht (n,a)
 
-theorem Arith.decided (h : m.Arith fun t _ (p : ℕ × α) ↦ P t p.1 p.2)
-    (hs : Stored V m.space m.tests) (hu : Ultra V U) (ht : t ∈ m.space) (a : α) :
-    (∀ᶠ n in roll hu, P t n a) ∨ ∀ᶠ n in roll hu, ¬ P t n a := by
-  obtain ⟨Q, hq, he⟩ := Arith.bundle (P := P) h
-  let x := ZFSet.pair t (m.write a)
-  let e := ZFSet.sep (fun z ↦ Q (unpack z).1 (unpack z).2) m.space
-  have hx : x ∈ m.space := m.alg.pair ht (m.arg a)
-  have he' : e ∈ m.tests := hq.test
-  have hx' := trans hs.domain hx
-  have he'' := trans hs.tests he'
-  have ha : ZFSet.sep (row e x) ZFSet.omega ∈ V :=
-    sep_mem_of_definable (by unfold row; zfdef) omega_mem
-  have hh (n : ℕ) : P t n a ↔ zfNat n ∈ ZFSet.sep (row e x) ZFSet.omega := by
-    rw [ZFSet.mem_sep, and_iff_right (zfNat_mem_omega _)]
-    exact ((row_code (Γ := Q) m.alg.toDomain hx (m.alg.nat (zfNat_mem_omega n))).trans
-      (he t ht a n)).symm
-  exact (decides hu ha ZFSet.sep_subset).imp (roll_iff hu hh).mpr
-    (roll_iff hu (fun n ↦ not_congr (hh n))).mpr
-
 theorem Arith.eventual (h : m.Arith fun t _ (p : ℕ × α) ↦ P t p.1 p.2)
     (hu : Ultra V U) (hm : Measurable m.space m.tests U) :
     m.Arith fun t _ a ↦ ∀ᶠ n in roll hu, P t n a := by

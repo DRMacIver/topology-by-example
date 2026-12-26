@@ -42,16 +42,6 @@ namespace Projection
 variable (h : Projection A x v F u G)
 include h
 
-/-- A fixed polynomial is recovered on the labels even if the varying
-bases include arbitrarily many unused positions. -/
-theorem fixed_series (hs : S ∈ M.carrier) (hg : Weight g d C) (ho : OnAlphabet S g)
-    (he : ∀ᶠ y in germFilter f x, carry (v y) (F y n) = g) :
-    carry u (G n) = g := by
-  funext a
-  exact tendsto_nhds_unique_of_eventuallyEq (h.projects_carry hs n a)
-    (h.reps.projects_fixed hs hg ho a)
-    (he.mono fun _ hy ↦ congrFun hy _)
-
 /-- The output evaluation is close to that of any fixed approximation. -/
 theorem close_value (hs : S ∈ M.carrier) (hg : Weight g d C) (ho : OnAlphabet S g)
     (hw : ∀ᶠ y in germFilter f x, Weight (F y n) e D)

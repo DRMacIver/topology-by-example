@@ -94,14 +94,6 @@ def Equal (U f g x y : ZFSet.{u}) : Prop :=
 def Principal (U f x y : ZFSet.{u}) : Prop :=
   Large U (fun l ↦ atLetter f x l = y)
 
-/-- Identifying germs yields an equivalence relation. -/
-theorem related (hu : CaptureGuides.Ultra V U) (S f : ZFSet.{u}) :
-    Partition.Related S (Equal U f f) where
-  refl _ _ := ⟨_, hu.top, fun _ _ ↦ rfl⟩
-  symm _ _ _ _ he := Eventually.mono (f := letters hu) he fun _ h ↦ h.symm
-  trans _ _ _ _ _ _ h₁ h₂ := Eventually.mono (Eventually.and (f := letters hu) h₁ h₂)
-    fun _ h ↦ h.1.trans h.2
-
 end Germ
 
 end TopologyByExample.Forcing.CaptureSmall

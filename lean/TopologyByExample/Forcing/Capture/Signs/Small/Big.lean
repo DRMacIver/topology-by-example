@@ -131,13 +131,6 @@ theorem cover (h : PositiveFor V L x Y R) (hl : Letters V L)
     (fun ht ↦ ⟨ht, fun _ ha ↦ he.2 _ (ZFSet.mem_union.mpr (.inl ha))⟩)
     (fun hu ↦ ⟨hu, fun _ hb ↦ he.2 _ (ZFSet.mem_union.mpr (.inr hb))⟩)
 
-theorem mask (h : PositiveFor V L x Y R) (hl : Letters V L) (ha : Small (aleph1In V) a) :
-    PositiveFor V L x Y fun l ↦ R l ∧ Mask L x Y a l := by
-  intro b hb
-  refine (h _ (mem_pool.mpr (ha.union (mem_pool.mp hb)))).mono hl fun _ _ he ↦ ?_
-  exact ⟨⟨he.1, fun _ hx ↦ he.2 _ (ZFSet.mem_union.mpr (.inl hx))⟩, fun _ hx ↦
-    he.2 _ (ZFSet.mem_union.mpr (.inr hx))⟩
-
 end PositiveFor
 
 end TopologyByExample.Forcing.CaptureSmall

@@ -58,20 +58,6 @@ theorem chooses_def (hs : S ∈ V) (he : E ∈ V) : Definable2 V (Chooses S E) :
   unfold Chooses same row
   zfdef [def_app, app_mem]
 
-/-- Any fixed numbering admits a catalogue. -/
-theorem catalogue (F : Frame V S X B) (hs : Stored V S B)
-    (C : Classes V S B A E P) (hr : r ∈ V) (hi : IsInjection A (aleph1In V) r)
-    (hw : w ∈ V) (hw' : IsInjection (aleph1In V) X w) :
-    ∃ c, Catalogue V S X B A E P r w c := by
-  have hex (f) (hf : f ∈ A) : ∃ d ∈ B, Chooses S E f d := by
-    obtain ⟨d, hd⟩ := transversal F (C.related hf) (C.meas F.alg hf hf)
-    exact ⟨d, hd.mem, hd.hits, fun _ hx _ hy ↦ hd.unique hx hy⟩
-  obtain ⟨c, hc, hcf, h⟩ := exists_selector_of_definable C.arrays hs.tests
-    (chooses_def hs.domain C.comparisons) hex
-  refine ⟨c, C, hr, hi, hw, hw', hc, fun f hf ↦ ?_⟩
-  obtain ⟨h₁, h₂⟩ := h f hf
-  exact ⟨apply_mem_codomain hcf hf, h₁, fun _ _ hx hy ↦ h₂ _ hx _ hy⟩
-
 namespace Catalogue
 
 variable (H : Catalogue V S X B A E P r w c)

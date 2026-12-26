@@ -31,23 +31,24 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 
 namespace Language
 
-/-- Trace test on a parameter, a finite object and a pair of finite configurations. -/
-abbrev Obstruction := ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop
+/-- Relations between three sets, such as a parameter, a finite object and a finite set of
+configurations. -/
+abbrev Op := ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop
 
 variable {m : Language.{u}} {R Q : Predicate.{u}}
-  {T U : Obstruction.{u}} {x y k t : ZFSet.{u}} {f g : Oracle.{u}}
+  {T U : Op.{u}} {x y k t : ZFSet.{u}} {f g : Oracle.{u}}
 
 /-- Agreement with a finite collection of requirements. -/
 def Meets (m : Language.{u}) (f : Oracle.{u}) (a : ZFSet.{u}) :=
   ∀ x ∈ m.objects, ∀ y ∈ m.objects, ZFSet.pair x y ∈ a → f x = y
 
 /-- No finite obstruction compatible with the two functions. -/
-def Safe (m : Language.{u}) (T : Obstruction.{u}) (t x : ZFSet.{u}) (f g : Oracle.{u}) :=
+def Safe (m : Language.{u}) (T : Op.{u}) (t x : ZFSet.{u}) (f g : Oracle.{u}) :=
   ∀ a ∈ m.objects, ∀ b ∈ m.objects, m.Meets f a → m.Meets g b → ¬ T t x (ZFSet.pair a b)
 
 /-- There is a second function witnessing avoidance of all obstructions. -/
 def Projected (m : Language.{u}) (R : Predicate.{u}) : Prop :=
-  ∃ T : Obstruction.{u}, Ternary m.space m.tests T ∧
+  ∃ T : Op.{u}, Ternary m.space m.tests T ∧
     ∀ t ∈ m.space, ∀ f, m.Total f → ∀ x ∈ m.objects,
       R t f x ↔ ∃ g, m.Total g ∧ m.Safe T t x f g
 
@@ -117,7 +118,7 @@ theorem Meets.lift {c : ZFSet.{u}} (hk : k ∈ m.objects) (hc : c ∈ m.objects)
   exact mem_pack.mpr ⟨_, (hd _).mpr ⟨hp, by simp⟩, by simp [r]⟩
 
 /-- Pull back a forbidden pattern to a chosen section of the second function. -/
-def pull (m : Language.{u}) (T : Obstruction.{u}) (k : ZFSet.{u}) : Obstruction.{u} :=
+def pull (m : Language.{u}) (T : Op.{u}) (k : ZFSet.{u}) : Op.{u} :=
   fun t x p ↦ ∃ c ∈ m.objects, m.Contains k (unpack p).2 c ∧ T t x (ZFSet.pair (unpack p).1 c)
 
 theorem safe_pull (hk : k ∈ m.objects) :

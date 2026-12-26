@@ -48,8 +48,6 @@ variable {M O : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel O]
 structure Spec (M : Set ZFSet.{u}) [TransitiveModel M] (S X A : ZFSet.{u}) where
   /-- The ordinary prediction parameters. -/
   base : CaptureFormula.Data M S X A
-  /-- The generating algebra is computed from this basis. -/
-  seed : CaptureEvents.Basis M S A
   /-- The column family. -/
   params : Params M
   /-- A numbering of letters. -/
@@ -107,39 +105,6 @@ theorem fan_read (hmv : M ⊆ V) (h₁ : aleph1In V = aleph1In M)
     (singleton_mem (empty_mem V)) hj ht, speed_iff (hmv s.base.mem) s.base.pair
       (hmv s.base.num) (hmv s.base.recode.candidate.mem),
     extra_iff hmv h₁ s.letters s.params.family.mem]
-
-theorem tree_read (hmv : M ⊆ V) (h₁ : aleph1In V = aleph1In M)
-    (he : B = generated V S A) (hj : j ∈ V) (hη : η ∈ V) :
-    treeAux s.device V R s.key j π η ↔
-      Signed s.device S B (aleph1In V) (aleph1In V) π s.w s.q
-        (apply s.H (ZFSet.pair j (apply s.w η))) R := by
-  rw [he, h₁]
-  exact tree_unpack (hmv s.base.domain) (hmv s.base.generators) (hmv s.vertices)
-    (hmv s.num) (hmv s.rows) levels_flat.mem
-    (CaptureFormula.pack_mem (hmv s.base.mem) (finSeqs_mem_of_mem omega_mem)
-      (hmv s.base.num) (hmv s.base.recode.candidate.mem))
-    (hmv (token_mem s.letters s.params.family.mem)) (hmv aleph1In_mem)
-    (singleton_mem (empty_mem V)) hj hη
-
-theorem fan_absolute (hmv : M ⊆ V) (h₁ : aleph1In V = aleph1In M)
-    (h : FixedCounts V O) (hj : j ∈ V) (ht : t ∈ V) :
-    fanAux s.device O R s.key j W t ↔ fanAux s.device V R s.key j W t := by
-  rw [s.fan_read hmv h₁ rfl hj ht, s.fan_read (hmv.trans h.sub) (h.aleph1.trans h₁)
-    (h.generated_eq (s.seed.mono hmv)).symm (h.sub hj) (h.sub ht), h.aleph1]
-  have he : CaptureSmall.Codes O s.L s.params.x W (apply R ∅) ↔
-      CaptureSmall.Codes V s.L s.params.x W (apply R ∅) := by
-    constructor
-    · intro hh
-      exact ⟨hh.high, h.aleph1 ▸ hh.right⟩
-    intro hh
-    exact ⟨hh.high, h.aleph1.symm ▸ hh.right⟩
-  rw [he]
-
-theorem tree_absolute (hmv : M ⊆ V) (h₁ : aleph1In V = aleph1In M)
-    (h : FixedCounts V O) (hj : j ∈ V) (hη : η ∈ V) :
-    treeAux s.device O R s.key j π η ↔ treeAux s.device V R s.key j π η := by
-  rw [s.tree_read hmv h₁ rfl hj hη, s.tree_read (hmv.trans h.sub) (h.aleph1.trans h₁)
-    (h.generated_eq (s.seed.mono hmv)).symm (h.sub hj) (h.sub hη), h.aleph1]
 
 end Spec
 

@@ -56,12 +56,4 @@ theorem Data.prescribe_raw {E : Finset (Col j)} (h : Data V L x Y) (hs : Small (
     exact hd (hs.1.mem_toFinset.mp hβ) hα he ▸ hy
   · exact fun hy ↦ Finset.mem_image_of_mem f (Finset.mem_filter.mpr ⟨hα', hy⟩)
 
-theorem Data.prescribe (h : Data V L x Y) (hs : Small (aleph1In V) b)
-    (hd : Set.InjOn (fun α ↦ column x α j) {α | α ∈ b})
-    (he : ∀ α ∈ b, column x α j ∉ u.exc) :
-    ∃ S : Finset (Col j), S.card ≤ {α | α ∈ b}.ncard ∧ Disjoint S u.exc ∧
-      ∃ A ⊆ S, ∀ i, u.toCode.Fits S A i → Mask L x Y b (letter L j (u.row i)) := by
-  obtain ⟨s, h₁, h₂, A, h₃, ha⟩ := h.prescribe_raw hs hd he
-  exact ⟨s, h₁, h₂, A, h₃, fun i hi ↦ ha (u.row i) hi⟩
-
 end TopologyByExample.Forcing.CaptureSmall

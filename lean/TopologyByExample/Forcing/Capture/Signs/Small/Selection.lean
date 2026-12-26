@@ -32,10 +32,10 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 namespace Language
 
 variable {m : Language.{u}} {R Q : Predicate.{u}}
-  {T U : Obstruction.{u}} {x y k t : ZFSet.{u}} {f g : Oracle.{u}}
+  {T U : Op.{u}} {x y k t : ZFSet.{u}} {f g : Oracle.{u}}
 
 /-- Every forbidden pair of patterns is absent from this finite state. -/
-def Permits (m : Language.{u}) (T : Obstruction.{u}) (x t d : ZFSet.{u}) :=
+def Permits (m : Language.{u}) (T : Op.{u}) (x t d : ZFSet.{u}) :=
   ∀ a ∈ m.objects, ∀ b ∈ m.objects,
     (∀ i ∈ m.objects, ∀ y ∈ m.objects, ZFSet.pair i y ∈ a →
       ∃ z ∈ m.objects, ZFSet.pair i z ∈ d ∧ (unpack z).1 = y) →
@@ -112,13 +112,6 @@ theorem Complete.select (hm : m.Complete) (hr : m.Formula R) (hx : x ∈ m.objec
   have ha := (hw' _ ht (hs.feasible hf hg)).safe (hw.total _ ht)
   exact (he _ ht _ (hw.left.total _ ht) _ hx).mpr
     ⟨_, fun _ hi ↦ (m.domain.projections (hw.total _ ht _ hi)).2, ha⟩
-
-theorem Complete.project (hm : m.Complete) (hr : m.Formula R) (hx : x ∈ m.objects) :
-    Unary m.space m.tests fun t ↦ ∃ f, m.Total f ∧ R t f x := by
-  obtain ⟨g, hg, hs⟩ := hm.select hr hx
-  have ht := Binary.app (hr.eval hg) (.var 0) (.const (m.sub hx))
-  refine Read.of_iff m.alg.toDomain ht fun ρ hρ ↦ ?_
-  exact ⟨fun h ↦ ⟨_, hg.total _ (hρ 0), h.2⟩, fun h ↦ ⟨hx, hs _ (hρ 0) h⟩⟩
 
 end Language
 

@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Leaders
+public import TopologyByExample.Forcing.Capture.Signs.Small.EarlyOps
+public import TopologyByExample.Forcing.Capture.Signs.Small.Reindex
+public import TopologyByExample.Forcing.Capture.Signs.Small.VariableCode
 public import TopologyByExample.Forcing.Capture.Signs.Small.FieldCode
 
 /-!

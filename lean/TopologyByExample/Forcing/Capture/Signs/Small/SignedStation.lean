@@ -59,8 +59,6 @@ structure Stations (V : Set ZFSet.{u}) [TransitiveModel V] (N : Device.{u})
   book : Catalogue V S X B (indices S B Ω) E Q s w c
   /-- The levels give the same identification on every common refinement. -/
   coherent : Coherent S (indices S B Ω) Ω π (restrict R Ω) E Q
-  /-- The common club is internal. -/
-  mem : b ∈ V
   /-- The common set of good indices is closed and unbounded. -/
   club : IsClubIn V b
   /-- Each good index fulfils the indicated sign requests. -/
@@ -75,10 +73,10 @@ theorem Signed.stations (h : Signed N S B (aleph1In V) Ω π w q J R) (hR : R �
     Nonempty (Stations V N S X B Ω π w q J R) := by
   obtain ⟨I, hi'⟩ := presents_inhabited V
   let K := tree F hs T hi'
-  obtain ⟨r, s, E, Q, c, b, he, hr, ha, hc, hc', -, hstd, hb, hb', hg⟩ :=
+  obtain ⟨r, s, E, Q, c, b, he, hr, ha, hc, hc', -, hstd, -, hb', hg⟩ :=
     (stamped_iff (apply_mem hR aleph1In_mem) hs.tests hn).mp h.2
   exact ⟨r, s, E, Q, c, b, he, hr, ha, hstd.catalogue (hc.classes K H) ha hw hi hc',
-    hc.coherent K H, hb, hb', hg⟩
+    hc.coherent K H, hb', hg⟩
 
 namespace Stations
 

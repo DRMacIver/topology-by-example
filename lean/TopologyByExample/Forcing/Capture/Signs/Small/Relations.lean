@@ -47,19 +47,4 @@ theorem principal_test (h : Algebra S B) (hu : CaptureGuides.Ultra V U)
     (hm : Measurable S B U) (hf : Array S B f) : Binary S B (Principal U f) :=
   (naturalFilter hu).principal h hm (mem_arrays.mpr hf)
 
-/-- The comparison tables for a countable alphabet. -/
-abbrev Tables (V : Set ZFSet.{u}) (S B U E P : ZFSet.{u}) :=
-  TablesOn V S B ZFSet.omega U E P
-
-/-- A measurable ultrafilter gives comparison tables. -/
-theorem tables (hs : Stored V S B) (a : Algebra S B)
-    (hu : U ∈ V) (hu' : CaptureGuides.Ultra V U) (hm : Measurable S B U) :
-    ∃ E P, Tables V S B U E P :=
-  (naturalFilter hu').tables hs a omega_mem hu hm
-
-/-- Equality and principal tests from a model ultrafilter obey the class laws. -/
-theorem Tables.classes (h : Tables V S B U E P) (hs : Stored V S B)
-    (hu : CaptureGuides.Ultra V U) : Classes V S B (arrays S B) E P :=
-  TablesOn.classes h (naturalFilter hu) hs omega_mem
-
 end TopologyByExample.Forcing.CaptureSmall.Germ

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Decisions
-public import TopologyByExample.Forcing.Capture.Signs.Small.JointTransfer
+public import TopologyByExample.Forcing.Capture.Signs.Small.JointStation
 public import TopologyByExample.Forcing.Capture.Signs.Small.Standard
 import TopologyByExample.Forcing.Capture.Frame.Traces.Compression
 

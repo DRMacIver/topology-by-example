@@ -31,7 +31,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 namespace Language
 
 variable {m : Language.{u}} {R Q : Predicate.{u}}
-  {T U : Obstruction.{u}} {x y k t : ZFSet.{u}} {f g : Oracle.{u}}
+  {T U : Op.{u}} {x y k t : ZFSet.{u}} {f g : Oracle.{u}}
 
 theorem Projected.of_iff (h : m.Projected R) (he : ∀ t ∈ m.space, ∀ f, m.Total f →
     ∀ x ∈ m.objects, R t f x ↔ Q t f x) : m.Projected Q := by
@@ -113,7 +113,7 @@ theorem Projected.and (h : m.Projected R) (h' : m.Projected Q) :
       he _ hi _ hj h₁ h₂ (.inr hbad)⟩
 
 /-- A pair of finite collections contains an obstruction. -/
-def Hit (m : Language.{u}) (T : Obstruction.{u}) : Obstruction.{u} :=
+def Hit (m : Language.{u}) (T : Op.{u}) : Op.{u} :=
   fun t x p ↦ ∃ a ∈ m.objects, ∃ b ∈ m.objects, T t x (ZFSet.pair a b) ∧
     (∀ y ∈ m.objects, y ∈ a → y ∈ (unpack p).1) ∧ ∀ y ∈ m.objects, y ∈ b → y ∈ (unpack p).2
 

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.JointFeasible
-public import TopologyByExample.Forcing.Capture.Signs.Small.JointChart
+public import TopologyByExample.Forcing.Capture.Signs.Small.JointStation
 public import TopologyByExample.Forcing.Capture.Signs.Small.Demand
 
 /-!

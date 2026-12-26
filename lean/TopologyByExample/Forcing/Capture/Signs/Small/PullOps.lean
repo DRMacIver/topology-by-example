@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Assurance
+public import TopologyByExample.Forcing.Capture.Signs.Small.Tame
 public import TopologyByExample.Forcing.Capture.Signs.Small.Ranked
 
 /-!

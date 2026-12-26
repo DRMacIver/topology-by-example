@@ -78,11 +78,6 @@ theorem nonneg (h : Limited f d C) : 0 ≤ C :=
 theorem mono (h : Limited f d C) (hd : d ≤ e) (hc : C ≤ D) : Limited f e D :=
   ⟨fun _ h' ↦ h.degree _ (hd.trans_lt h'), h.cost.trans hc⟩
 
-theorem abs_le (h : Limited f d C) (z : ι → Bool) : |f z| ≤ C := by
-  rw [← expand f z]
-  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-  simpa only [abs_mul, abs_char, mul_one] using h.cost
-
 theorem sq_le (h : Limited f d C) (hD : 0 ≤ D) (he : ∀ a, |coeff f a| ≤ D) :
     (fair ι).avg (fun z ↦ f z ^ 2) ≤ C * D := by
   rw [coeff_sq]

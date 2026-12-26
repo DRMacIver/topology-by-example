@@ -83,14 +83,4 @@ theorem outer_sequence
   rw [trigger, normalized_eq, value_scale, value_indicator]
   simp [show prob 0 = 1 by simp [prob]]
 
-theorem outer
-    (h : ∀ n, ∃ l ∈ ZFSet.omega, (∀ i ∈ A n, x l i = g n i) ∧ ∀ i, x l i ∉ past x n)
-    (hg : ∀ n, Weight (G n) (d + d) (charge δ a C C))
-    (hb : ∀ n i, |G n i| ≤ charge δ a C (threshold n))
-    (hc : ∀ n, (c n).target = net (quota (Fintype.card β) t) (trigger (A n) (g n) e) (G n)) :
-    ∃ c' : Challenge κ, ∀ z, c'.Met z → ∃ᶠ n in atTop, 0 < value (c n).target z := by
-  obtain ⟨c', he, hv⟩ := outer_sequence h hg hb hc
-  refine ⟨c', fun z hz ↦ ?_⟩
-  exact (hz 0 (by rw [hv]; exact prob_pos _)).mono fun n hn ↦ by rwa [he] at hn
-
 end TopologyByExample.Forcing.CaptureSmall

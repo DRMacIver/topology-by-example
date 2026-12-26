@@ -69,20 +69,6 @@ theorem compare (k : Representatives A x v τ w) (i j : ℕ) :
 theorem distinct : Distinct (germFilter f x) σ :=
   fun i j hn ↦ (h.compare h i j).mono fun _ he e ↦ hn (u.injective (he.mp e))
 
-/-- A comparison of the finite sets of labels in two monomials. -/
-theorem compare_monomial (k : Representatives A x v τ w) (m n : Finset ℕ) :
-    ∀ᶠ y in germFilter f x, imageVar σ y m = imageVar τ y n ↔ m.map u = n.map w :=
-  eventually_image_eq fun i _ j _ ↦ h.compare k i j
-
-/-- Each coefficient has a canonical value on its actual finite set of labels. -/
-theorem canonical (k : Representatives A x v τ w)
-    {F : Q.Generics → Series ℕ} {G H : Series ℕ}
-    (hg : Projects (germFilter f x) (imageVar σ) F G)
-    (hh : Projects (germFilter f x) (imageVar τ) F H)
-    (hs : Tight (germFilter f x) (imageVar σ) F) (ht : Tight (germFilter f x) (imageVar τ) F) :
-    carry u G = carry w H :=
-  hg.canonical hh hs ht (h.compare_monomial k)
-
 end Representatives
 
 end TopologyByExample.Forcing.CaptureSmall.Walsh

@@ -53,6 +53,44 @@ structure Reserve (V : Set ZFSet.{u}) [TransitiveModel V] (P J : Size.{u})
   /-- The weak assertion can be checked internally. -/
   internal : ∃ I, Presents V J I
 
+namespace Reserve
+
+open Germ CaptureGuides Filter
+
+variable {P J : Size.{u}} {K : Columns.{u}} {U a : ZFSet.{u}} {R : ZFSet.{u} → Prop}
+
+variable (h : Reserve V P J K)
+include h
+
+theorem basic (hr : P R) : J R :=
+  h.mono ((h.positive R).mp hr _ (mem_pool.mpr Small.empty)) fun _ _ he ↦ he.1
+
+theorem extra (hr : P R) (ha : Small (aleph1In V) a) : P fun l ↦ R l ∧ K a l := by
+  refine (h.positive _).mpr fun b hb ↦
+    h.mono ((h.positive _).mp hr _ (mem_pool.mpr (ha.union (mem_pool.mp hb)))) fun l _ he ↦ ?_
+  obtain ⟨h₁, h₂⟩ := (h.union _ _ _).mp he.2
+  exact ⟨⟨he.1, h₁⟩, h₂⟩
+
+theorem auxiliary (ha : a ∈ V) : ZFSet.sep (K a) ZFSet.omega ∈ V := by
+  exact sep_mem_of_definable (by zfdef [h.definition]) omega_mem
+
+theorem test (D : Frame V S X B) (hs : Stored V S B) (ha : a ∈ V) :
+    Unary S B fun l ↦ l ∈ ZFSet.omega ∧ K a l := by
+  have hm := hs.real D.alg (h.auxiliary ha) ZFSet.sep_subset
+  exact Read.of_iff D.alg.toDomain (Read.pred D.alg hm (.var 0)) fun _ _ ↦ ZFSet.mem_sep
+
+theorem eventual (hc : Positive S B P) (hu : Ultra V U)
+    (hp : ∀ d ∈ U, P (fun l ↦ l ∈ d)) (ha : Small (aleph1In V) a) :
+    ∀ᶠ l in letters hu, K a l := by
+  have hm := trans (pool_mem aleph1In_mem) (mem_pool.mpr ha)
+  rcases decides hu (h.auxiliary hm) ZFSet.sep_subset with he | he
+  · exact he.mono fun _ hh ↦ (ZFSet.mem_sep.mp hh).2
+  obtain ⟨b, hb, hh⟩ := he
+  obtain ⟨l, hl, hl', hk⟩ := hc.witness (h.extra (hp b hb) ha)
+  exact (hh l hl' (ZFSet.mem_sep.mpr ⟨hl, hk⟩)).elim
+
+end Reserve
+
 /-- Sufficiently high further columns, at most the prescribed number. -/
 def Beyond (V : Set ZFSet.{u}) [TransitiveModel V] (ξ : ZFSet.{u}) (k : ℕ) (b : ZFSet.{u}) :=
   Small (aleph1In V) b ∧ {α | α ∈ b}.ncard ≤ k ∧ ∀ α ∈ b, ξ ⊆ α

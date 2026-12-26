@@ -91,18 +91,6 @@ theorem change_array (F : Frame V S X B) (hf : Array S B f) (hq : Expr S q)
   exact ⟨g, hg, fun t ht l hl ↦ ((he t ht l hl _).mp (hh t ht l hl)).symm⟩
 
 omit [TransitiveModel V] in
-theorem change_basis (F : Frame V S X B) (hv : Basis S B W v) (hq : Expr S q) :
-    ∃ g, Basis S B W g ∧ ∀ t ∈ S, seq g t = seq v (q t) := by
-  obtain ⟨g, hg, he⟩ := change_array F hv.toArray hq (identity F)
-  have hh (t) (ht : t ∈ S) : seq g t = seq v (q t) :=
-    funext fun i ↦ he t ht _ (zfNat_mem_omega i)
-  refine ⟨g, ⟨hg, fun t ht ↦ ?_, fun t ht n ↦ ?_⟩, hh⟩
-  · rw [hh t ht]
-    exact hv.inj (hq.mem F.alg.toDomain ht)
-  rw [hh t ht]
-  exact hv.pool (hq.mem F.alg.toDomain ht) n
-
-omit [TransitiveModel V] in
 theorem change_table (F : Frame V S X B) (he : a ∈ B) (hq : Expr S q)
     (hp : LetterMap S B p) :
     ∃ e ∈ B, ∀ t ∈ S, ∀ l ∈ ZFSet.omega, ∀ y ∈ S,

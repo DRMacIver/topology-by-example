@@ -73,48 +73,4 @@ theorem Expansion.pieces [Finite β] {g : ZFSet.{u} → α → β → Series γ}
 
 end Language
 
-/-- A finite tuple is kept as a list ending with the empty set. -/
-def tuple : {n : ℕ} → (Fin n → ZFSet.{u}) → ZFSet.{u}
-  | 0, _ => ∅
-  | n+1, x => ZFSet.pair (x 0) (tuple fun i : Fin n ↦ x i.succ)
-
-/-- Project out one component of a tuple. -/
-def coord : ℕ → ZFSet.{u} → ZFSet.{u}
-  | 0, p => (unpack p).1
-  | i+1, p => coord i (unpack p).2
-
-theorem coord_term (S : ZFSet.{u}) (n : ℕ) {s : (ℕ → ZFSet.{u}) → ZFSet.{u}}
-    (hs : Term S s) : Term S fun ρ ↦ coord n (s ρ) := by
-  induction n generalizing s with
-  | zero => exact hs.left
-  | succ i ih => exact ih hs.right
-
-variable {n : ℕ} {x : Fin n → ZFSet.{u}}
-
-theorem coord_tuple (x : Fin n → ZFSet.{u}) (i : Fin n) :
-    coord i.val (tuple x) = x i := by
-  induction n with
-  | zero => exact Fin.elim0 i
-  | succ n ih =>
-    refine Fin.cases ?_ (fun j ↦ ?_) i
-    · simp [coord, tuple]
-    simp only [Fin.val_succ, coord, tuple, unpack_pair]
-    exact ih _ _
-
-theorem tuple_mem (a : Domain S) (h : ∀ i, x i ∈ S) : tuple x ∈ S := by
-  induction n with
-  | zero => exact a.empty
-  | succ n ih => exact a.pair (h 0) (ih fun i ↦ h i.succ)
-
-omit [TransitiveModel V] in
-theorem tuple_supp (D : Frame V S X B) (h : ∀ i, x i ∈ S) (i : Fin n) :
-    D.supp (x i) ⊆ D.supp (tuple x) := by
-  induction n with
-  | zero => exact Fin.elim0 i
-  | succ n ih =>
-    have ht : ∀ i : Fin n, x i.succ ∈ S := fun i ↦ h _
-    rw [tuple, D.pair (h 0) (tuple_mem D.alg.toDomain ht)]
-    refine Fin.cases Set.subset_union_left (fun j ↦ ?_) i
-    exact (ih ht j).trans Set.subset_union_right
-
 end TopologyByExample.Forcing.CaptureSmall

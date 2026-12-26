@@ -70,20 +70,6 @@ theorem value_indicator (z : κ → Bool) :
     cases h : z i <;> cases h' : e i <;> simp [h, h', sign] at he' ⊢
   rw [Finset.prod_eq_zero hi hzero, mul_zero]
 
-@[simp] theorem indicator_empty : indicator S e ∅ = prob S.card := by simp [indicator]
-
-theorem indicator_away {F K A : Finset κ} {g : κ → Bool} (hd : Disjoint F K)
-    (ha : Disjoint A K) (he : ∀ i ∈ F, g i = e i) :
-    indicator (F ∪ K) g A = prob K.card * indicator F e A := by
-  by_cases h : A ⊆ F
-  · have hh : char A g = char A e :=
-      Finset.prod_congr rfl fun i hi ↦ congrArg sign (he i (h hi))
-    rw [indicator, indicator, ite_eq_left (h.trans Finset.subset_union_left), ite_eq_left h,
-      Finset.card_union_of_disjoint hd, prob_add, hh, mul_comm (prob F.card), mul_assoc]
-  have hn : ¬ A ⊆ F ∪ K := fun hh ↦ h fun i hi ↦ (Finset.mem_union.mp (hh hi)).resolve_right
-    (Finset.disjoint_left.mp ha hi)
-  simp [indicator, h, hn]
-
 /-- Use the same normalizing factor on all subtuples of a tuple of length `b`. -/
 def normalized (b : ℕ) (a : Finset κ) : ℝ :=
   if a ⊆ S then prob b * char a e else 0
