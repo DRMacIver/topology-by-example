@@ -15,7 +15,7 @@ Folder: `lean/TopologyByExample/Wip/OmegaOneRandom/`. Build: `lake build --wfail
 
 ## Part 15: values after omega1 random reals. DONE (builds with --wfail, no sorry, standard axioms asserted)
 
-Files: `SmallNonmeagre`, `Evaluation`, `Meagre`. They import `Wip/EightModels/OneRandom/{Family,Reading}`.
+Files: `SmallNonmeagre`, `Evaluation`, `Meagre`. They imported `Wip/EightModels/OneRandom/{Family,Reading}`, which has since been removed.
 
 Proof: other than check-18 5.2. Bartoszynski's characterisation and Borel-Cantelli are not needed. A point x of 2^omega
 in W is read as an infinite list of instructions (sigma, w): "if the random real extends sigma, append w". So x has a value

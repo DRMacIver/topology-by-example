@@ -1,5 +1,8 @@
 # Notebook: items 6-8 of the eight models (part L, `Wip/EightModels/Trees`)
 
+> This records the first attempt at the eight models. Its Lean files, `Wip/EightModels`, have been removed. The
+> proofs which replaced them are described in [the notes on the eight models](../../eight-models/lean.md).
+
 State 2026-12-23.
 
 * Items 6 and 7 done for `L_D` in one transitive model: Poset, Centred, Rank, Localization, Generic, GenericReal, Letters.

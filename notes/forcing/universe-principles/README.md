@@ -38,7 +38,7 @@ Titles as in the files. A paper without a report below has had no independent re
 
 ### Papers and drafts
 
-- [Lean plan for the rows 2 power S and 2 plain S (part M, Wip/EightModels/Mixed/)](eight-mixed-plan.md)
+- [Lean plan for the rows 2 power S and 2 plain S (part M of the first attempt)](eight-mixed-plan.md)
 - [Mp => ~Tr, Mp => J, C => B, Co => B: unfinished work](joint-values-10.md)
 - [Joint values 12: does A imply B? Undecided; structure of a witness, and a plan with its stop](joint-values-12.md)
 - [Joint values, third parcel: K => B, A => B, L => ~Mp](joint-values-3.md)

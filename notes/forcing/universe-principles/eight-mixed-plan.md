@@ -1,5 +1,8 @@
 # Lean plan for the rows 2 power S and 2 plain S (part M, `Wip/EightModels/Mixed/`)
 
+> This records the first attempt at the eight models. Its Lean files, `Wip/EightModels`, have been removed. The
+> proofs which replaced them are described in [the notes on the eight models](../eight-models/lean.md).
+
 References: `eight-check-3.md` (repairs R1-R9), `eight-lean-plan.md` (parts G, L, I), `eight-models/{promises,towers,alignment}.md`.
 
 ## 1. Interface

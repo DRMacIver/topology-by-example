@@ -7,20 +7,8 @@ but **none of them settles a value, and no value of the table rests on them**. T
 [universe-properties.md](universe-properties.md), and "cells" are the values of the cardinal characteristics in
 [universe-combinations.md](universe-combinations.md).
 
-## The eight rows still open in Lean
-
-`EightModels` is meant to give the eight remaining rows of the thirteen exact properties.
-
-- `Iteration`: the final iteration. `exists_final_model` is conditional on `Solvable`.
-- `Ground`: a ground model with the tree system, Borel codes, and the translation of properties into formulas.
-  `Solvable` is not proved: the ultrafilter property must still be written as a formula, and the section property and
-  localization must be proved after the ccc stages.
-- `Trees`: the ultrafilter for the tree step.
-- `Mixed`: the mixed iteration for the rows without Souslin trees.
-
-See [the plan](universe-principles/eight-lean-plan.md), [the mixed iteration](universe-principles/eight-mixed-plan.md)
-and the notebooks [ground](universe-principles/notebooks/eight-ground.md) and
-[trees](universe-principles/notebooks/eight-trees.md).
+All 101 rows of the thirteen exact properties are proved. The last eight are in
+[`Forcing/Capture`](eight-models/lean.md), and the files of the first attempt at them have been removed.
 
 ## Fourteen further properties
 

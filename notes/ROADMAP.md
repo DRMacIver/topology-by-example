@@ -98,8 +98,8 @@ give $¬L,¬Hp,O$ with $C$ or with either value of $D$ under $¬C$.
 give $Hp ∧ ¬M ⇒ E$. Of 55,216 allowed assignments, 11,528 require splitting number above $\aleph_2$.
 [The unfinished Lean models](forcing/universe-unfinished.md)
 lists the next steps. The
-nearest are the joint poset for free sequences (`Wip/JointFar3`, giving A, B and J in further
-assignments) and `Solvable` for the eight models (`Wip/EightModels`).
+nearest is the joint poset for free sequences (`Wip/JointFar3`, giving A, B and J in further
+assignments).
 
 ### Artinian spaces
 

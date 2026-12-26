@@ -1,5 +1,8 @@
 # Notebook: ground model and the family J (items 1 to 5 of eight-check-1.md, section 4)
 
+> This records the first attempt at the eight models. Its Lean files, `Wip/EightModels`, have been removed. The
+> proofs which replaced them are described in [the notes on the eight models](../../eight-models/lean.md).
+
 Lean goes to `lean/TopologyByExample/Wip/EightModels/Ground/`. Started 23 December 2026, 04:00 UTC.
 
 ## What exists and is reused

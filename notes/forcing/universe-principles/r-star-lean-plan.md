@@ -10,7 +10,7 @@ The other two ways are worse: a second predicate with the clause needs a second 
 **D3. All probability is done over W, none over intermediate models.** Two independent halves:
 * (H1) *W satisfies PI:* each good ideal of W has an uncountable X with all countable subsets in the ideal (section 7). No random real occurs here. Stronger than 3.6 of `property-B-check-18.md`, which treats only ideals of trees.
 * (H2) *PI in W implies: no Souslin tree after adding any number of random reals to W.* No iteration occurs here.
-**D4. `targetPoset` of `EightModels/Mixed` is not R*.** It needs `Thin V Q`: countably many filters over a countable submodel that serve densely many conditions of Q. Patterns have this; random forcing does not (uncountably many random reals over a countable model). Its promises are names over Q, ours are not. It serves only as a pattern for the files.
+**D4. `targetPoset` of `EightModels/Mixed` (since removed) is not R*.** It needs `Thin V Q`: countably many filters over a countable submodel that serve densely many conditions of Q. Patterns have this; random forcing does not (uncountably many random reals over a countable model). Its promises are names over Q, ours are not. It serves only as a pattern for the files.
 
 ## 1. What exists (statements read)
 | Needed | Library |

@@ -1,5 +1,8 @@
 # Lean plan for 2 power T and 2 plain T: the interface between the three parts
 
+> This records the first attempt at the eight models. Its Lean files, `Wip/EightModels`, have been removed. The
+> proofs which replaced them are described in [the notes on the eight models](../eight-models/lean.md).
+
 Parts: **G** (items 1-5, `Wip/EightModels/Ground/`), **L** (items 6-8, `Wip/EightModels/Trees/`), **I** (items
 9-11, `Wip/EightModels/Iteration/`). Numbers as in section 4 of `eight-check-1.md`. Change requests: last section.
 
