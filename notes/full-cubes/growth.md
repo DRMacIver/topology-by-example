@@ -3189,8 +3189,8 @@ the extra cardinal bounds.
 | 19,353,612,288 | 22,350,151,168 | 19,319,696,128 | 22,384,067,328 |
 
 The [101-coordinate calculation](covers/orbit101.json) now compresses
-546 inputs to 519 distinct terms. In the split by the H-space property,
-the 1,188 inputs give 302 terms on the negative side and 598 on the
+546 inputs to 520 distinct terms. In the split by the H-space property,
+the 1,188 inputs give 302 terms on the negative side and 599 on the
 positive side.
 
 ### A consistent obstruction found by growing another family
