@@ -1455,6 +1455,7 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Sanity
 public import TopologyByExample.Slices.Basic
 public import TopologyByExample.Slices.Dispersion
+public import TopologyByExample.Slices.FiniteT0.AbelianEuler
 public import TopologyByExample.Slices.FiniteT0.Acyclic84Homology
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitAnchorCertificates
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitAnchorGeometry

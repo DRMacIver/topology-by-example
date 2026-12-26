@@ -73,6 +73,13 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   three [crosses of cofinite spaces](../content/families/cofinite-crosses/index.md)
   and their covering and convergence properties.
 
+### Euler characteristic of finite aspherical spaces
+
+`Slices/FiniteT0/AbelianEuler` proves the component count
+`FiniteT0.AsphericalAbelianEulerFormula` for every finite T₀ space.
+For an aspherical space with abelian fundamental groups the Euler
+characteristic counts its simply connected components.
+
 ### Countable intersections and biconnected neighbourhoods
 
 * `Theorems/CountableIntersections` proves the connected intersection theorem
