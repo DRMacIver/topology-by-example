@@ -1,18 +1,40 @@
 problem_id: TBE-OP-8182
-resolution: consistent
-side: consistent
-date: '2026-12-20'
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.FedorchukPointSplit.op8182
-forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
-points: 5
-notes: Under diamond split one nonisolated point of Fedorchuk’s compactum using the
-  gluing lemmas of SequentialPushout. The two compact sheets meet in a noncompact
-  subspace. Hereditary separability and sequential discreteness persist, excluding
-  injective convergent sequences. The earlier positive half for TBE-OP-8208 used Ivanov’s
-  square, and that problem was then merged by equivalence into TBE-OP-8182. This gives
-  a distinct witness for the survivor. The negative consistency direction remains
-  open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: '2026-12-20'
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.FedorchukPointSplit.op8182
+    forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+    points: 5
+    notes: Under diamond split one nonisolated point of Fedorchuk’s compactum using the
+      gluing lemmas of SequentialPushout. The two compact sheets meet in a noncompact
+      subspace. Hereditary separability and sequential discreteness persist, excluding
+      injective convergent sequences. The earlier positive half for TBE-OP-8208 used Ivanov’s
+      square, and that problem was then merged by equivalence into TBE-OP-8182. This gives
+      a distinct witness for the survivor. The negative consistency direction remains
+      open.
+  - resolution: equivalent
+    equivalent_to: TBE-OP-7821
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op8182_iff_op7821
+    points: 5
+    notes: >-
+      Equivalent to TBE-OP-7821, which asks for a hereditarily separable, sequentially
+      discrete space that is not well-filtered. A space is coherent if any two compact
+      saturated sets have compact intersection.
+
+      A space whose compact subsets are all finite is coherent, so a witness here has an
+      infinite compact subset. The argument for TBE-OP-7985 then gives a witness for
+      TBE-OP-7821.
+
+      Conversely, a witness for TBE-OP-7821 gives, by the equivalence with TBE-OP-7970, a
+      hereditarily separable, sequentially discrete space that is not coherent. Sequential
+      discreteness excludes injective convergent sequences.

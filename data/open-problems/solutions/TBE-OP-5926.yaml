@@ -1,20 +1,56 @@
 problem_id: TBE-OP-5926
-resolution: consistent
-side: consistent_not
-date: "2026-12-14"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Claude Code"
-model: "Claude Fable 5.2 / Claude Opus"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5926"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-points: 0
-points_waived: true
-notes: >-
-  From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
-  already follows from a library theorem under a certified axiom. Under CH, the theorem
-  TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
-  gives such a space sequential compactness; with
-  TopologyByExample.CompactHausdorff.finite_of_seqCompact_not_hasNontrivialConvergentSequence (or
-  directly) this contradicts the listed properties, so the nonexistence is consistent (half award);
-  whether such a space can exist is still open.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5926"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
+      already follows from a library theorem under a certified axiom. Under CH, the theorem
+      TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
+      gives such a space sequential compactness; with
+      TopologyByExample.CompactHausdorff.finite_of_seqCompact_not_hasNontrivialConvergentSequence (or
+      directly) this contradicts the listed properties, so the nonexistence is consistent (half award);
+      whether such a space can exist is still open.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op5926_of_cohen
+    forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistent
+    points: 120
+    notes: >-
+      Yes: such a space exists in the Cohen model, obtained by adding ℵ₂ Cohen reals to a
+      model of GCH. CH rules it out, so the question is independent of ZFC.
+
+      Start with the space X of TBE-OP-5935, a zero-dimensional, countably tight compactum
+      of size at most 𝔠 with no nontrivial convergent sequence. X is not scattered, so it
+      maps continuously onto the unit square. The square D of the double arrow space also
+      maps onto the unit square, with finite fibres.
+
+      Take a countable dense subset of D. Pair each of its points with a point of X that has
+      the same image in the unit square, and let Y be the closure of these pairs in X × D.
+      Then Y is compact, separable, zero-dimensional and countably tight. It maps onto D,
+      which has an uncountable discrete subspace, so Y has one too and is not hereditarily
+      separable.
+
+      The projection from Y to X has finite fibres. A nontrivial convergent sequence in Y
+      would therefore give one in X, so there is none.
+
+      The example is Y × Y, which contains Y and keeps these properties. It is not
+      completely normal. By Katětov's argument, complete normality of the square would make
+      every closed subset of Y a Gδ set, so Y would be first countable and would have a
+      nontrivial convergent sequence.
+
+      The pullback follows the study theorem SmallEfimov.branch, which already derived this
+      profile from a space like X.

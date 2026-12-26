@@ -1,7 +1,7 @@
 ---
 name: Baire
 aliases: [Baire space]
-role: secondary
+role: main
 cross_ids:
   pi-base: P000064
   mathlib: BaireSpace

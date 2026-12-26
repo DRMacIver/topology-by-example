@@ -244,6 +244,16 @@
     #1118 and #2962); Willard's historical notes credit Cohen with the
     consistency of the negation of the continuum hypothesis.
 
+- id: nyikos-1997-tree-topologies
+  kind: reference
+  authors: [Peter J. Nyikos]
+  title: Various topologies on trees
+  year: 1997
+  publisher: World Scientific
+  pages: 167–198
+  url: https://arxiv.org/abs/math/0412554
+  notes: Proceedings of the Tennessee Topology Conference, edited by P. R. Misra and M. Rajagopalan.
+
 - id: nyikos-2007
   kind: reference
   authors:
@@ -400,6 +410,17 @@
   url: https://www.logic.univie.ac.at/~dsyfriedman/papers/joint.radek.pdf
   notes: >-
     The authors' 4 February 2008 preprint was checked directly: Definition 3.1 specifies Easton functions; Theorem 3.8 realizes any such function over GCH while preserving cofinalities. The added preservation of measurable cardinals is not needed. The printed preprint pages are 11–12 and 15; published bibliographic details were checked against both authors' publication lists.
+
+- id: clontz-williams-2025-separation
+  kind: reference
+  authors: [Steven Clontz, Marshall Williams]
+  title: Separation axioms among US
+  year: 2025
+  journal: Topology and its Applications
+  volume: 375
+  pages: '109467'
+  doi: 10.1016/j.topol.2025.109467
+  url: https://arxiv.org/abs/2502.16764v1
 
 - id: clontz-biconnected-t0
   kind: reference
@@ -1501,6 +1522,18 @@
     Preprint arXiv:2511.19354. Resolves Problem 61 of Hart and van Mill
     (Problems on βN) in ZFC by embedding all finite (and countable) partial
     orders into the Rudin–Keisler order on βω. Used in TBE-OP-0276.
+
+- id: xu-xu-ji-qiu-2026-kernel-retracts
+  kind: reference
+  authors: [Xiaoquan Xu, Fengshuo Xu, Haitao Ji, Dong Qiu]
+  title: Kernel retracts of co-sober spaces
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2611.01531
+  notes: >-
+    Preprint arXiv:2611.01531v1. Theorem 3.1 and Proposition 3.3 recall
+    van Douwen’s sliced maximal almost-disjoint family and describe the
+    proper closed subsets of the resulting space.
 
 - id: xu-ji-2026-cosober-products
   kind: reference
@@ -3091,6 +3124,21 @@
   publisher: Advances in Mathematics 335, 170–179
   doi: 10.1016/j.aim.2018.06.016
   url: https://arxiv.org/abs/1806.10385
+- id: karlova-mykhaylyuk-2016-cross
+  kind: reference
+  authors: [Olena Karlova, Volodymyr Mykhaylyuk]
+  title: Cross topology and Lebesgue triples
+  year: 2013
+  journal: Ukrainian Mathematical Journal
+  volume: 65
+  pages: 799–805
+  doi: 10.1007/s11253-013-0817-3
+  url: https://arxiv.org/abs/1601.05897
+  notes: >-
+    Locators refer to the preprint arXiv:1601.05897v1 (2016). Section 2 introduces the topology by
+    neighbourhoods along the two coordinate lines and treats closed discrete matchings and compact
+    sets. Corollary 3.2 concerns connectedness after finite deletions in the product topology.
+
 - id: caruvana-clontz-holshouser-2024-selection
   kind: reference
   authors: [Christopher Caruvana, Steven Clontz, Jared Holshouser]
@@ -3448,3 +3496,24 @@
   title: No tall analytic ideal is Ramsey
   url: https://github.com/Mira-Cult/math/tree/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/set-theory/tall-analytic-ideals/lean
   licence: MIT
+- id: nyikos-vaughan-1983
+  kind: reference
+  authors: [Peter J. Nyikos, Jerry E. Vaughan]
+  title: 'On first countable, countably compact spaces. I. (ω₁, ω₁*)-gaps'
+  edition: null
+  year: 1983
+  publisher: "Transactions of the American Mathematical Society 279, no. 2, pp. 463–469"
+  isbn: null
+  doi: 10.1090/S0002-9947-1983-0709563-4
+  notes: >-
+    Not held in references/ and not read directly. Cited through
+    arXiv:2404.09004v2 (Lemma 6.1) and arXiv:2007.12171 (proof of Theorem 5.2).
+- id: dow-2017-c-closed
+  kind: reference
+  authors: [Alan Dow]
+  title: Compact C-closed spaces need not be sequential
+  year: 2017
+  journal: Acta Mathematica Hungarica
+  volume: 153
+  pages: 1–15
+  doi: 10.1007/s10474-017-0739-x
