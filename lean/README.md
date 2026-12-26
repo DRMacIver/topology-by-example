@@ -3980,3 +3980,5 @@ General results extracted from solutions of open problems:
   McCord's six-point two-sphere and exhibits a retract in every neighbourhood.
 - `Spaces/DescendingSpheresProperties` proves local simple connectedness and the
   obstruction to weak local contractibility, also in the product with the right order interval.
+- `Spaces/DescendingCirclesProduct` gives a countable compact open basis and paths
+  in the descending circles and lifts the four-point retract to the product.

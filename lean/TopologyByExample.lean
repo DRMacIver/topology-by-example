@@ -5900,3 +5900,4 @@ public import TopologyByExample.Spaces.DescendingSpheres
 public import TopologyByExample.Spaces.DescendingSpheresLC
 public import TopologyByExample.Spaces.DescendingSpheresModel
 public import TopologyByExample.Spaces.DescendingSpheresProperties
+public import TopologyByExample.Spaces.DescendingCirclesProduct
