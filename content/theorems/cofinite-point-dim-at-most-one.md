@@ -6,6 +6,7 @@ clauses:
   - [~arg1.t2, result.dim-at-most-one]
 status: lean
 lean: TopologyByExample.CofinitePoint.dimAtMostOne
+lean_proof: fun h ↦ @TopologyByExample.CofinitePoint.dimAtMostOne X _ h
 ---
 ## Statement
 
