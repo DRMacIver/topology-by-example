@@ -1596,6 +1596,10 @@ impl CardinalGraph {
     /// Resolve a cardinal token from `cardinals.yaml` (`size`, `weight`, `aleph0`, `c`, `"2"`, etc.)
     /// in the context of a single space `sid`.
     pub fn intern_space_symbol(&mut self, sid: usize, sym: &str) -> usize {
+        if sym == "alephOmegaSucc" {
+            let omega = self.intern(CardKey::Const("alephOmega".to_string()));
+            return self.intern(CardKey::Succ(omega));
+        }
         if let Ok(n) = sym.parse::<u64>() {
             return self.intern(CardKey::Nat(n));
         }
@@ -2006,6 +2010,15 @@ mod tests {
                     | CardReason::NeqUpgrade { desc } if desc == wanted)
             })
             .unwrap_or_else(|| panic!("no step `{wanted}` in {steps:#?}"))
+    }
+
+    #[test]
+    fn scale_space_size_is_the_successor_of_aleph_omega() {
+        let mut g = CardinalGraph::new_zfc();
+        let omega = g.intern_space_symbol(0, "alephOmega");
+        let size = g.intern_space_symbol(0, "alephOmegaSucc");
+        assert_eq!(size, g.intern(CardKey::Succ(omega)));
+        assert!(g.add_edge(size, omega, false, assume("size ≤ ℵω")).is_err());
     }
 
     #[test]

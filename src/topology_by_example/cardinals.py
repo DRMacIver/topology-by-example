@@ -68,7 +68,8 @@ SMALL = ("zero", "one", "2", "3", "4", "5", "6", "7", "8", "9", "10", "12", "13"
          "377", "676", "2197", "7056", "7224", "13202", "233289", "234255")
 CONSTANTS = {
     "zero": "0", "one": "1", **{k: k for k in SMALL[2:]},
-    "aleph0": "ℵ₀", "aleph1": "ℵ₁", "aleph2": "ℵ₂", "c": "𝔠", "succC": "𝔠⁺",
+    "aleph0": "ℵ₀", "aleph1": "ℵ₁", "aleph2": "ℵ₂", "alephOmega": "ℵω", "alephOmegaSucc": "ℵω⁺",
+    "c": "𝔠", "succC": "𝔠⁺",
     "powerOne": "2^ℵ₁", "power": "2^𝔠", "doublePowerOne": "2^(2^ℵ₁)", "doublePower": "2^(2^𝔠)",
     "cofContinuum": "cf(𝔠)", "logPower": "log(2^𝔠)", "sepCountable": "sepω(𝔠)",
     "dominatingReal": "cof(ℕ^𝔠, ≤)", "uniformWeight": "max(𝔠, χ(𝒱))",
@@ -77,7 +78,11 @@ CONSTANTS = {
 }
 STANDARD = NS + "Standard."
 CHARACTERISTICS = "TopologyByExample.CardinalCharacteristics."
-SUCCESSORS = (("aleph0", "aleph1"), ("aleph1", "aleph2"), ("c", "succC"))
+SUCCESSORS = (("aleph0", "aleph1"), ("aleph1", "aleph2"), ("alephOmega", "alephOmegaSucc"), ("c", "succC"))
+ALEPH_BOUNDS = (
+    ("aleph2", "alephOmega", NS + "aleph_two_lt_aleph_omega"),
+    ("alephOmega", "alephOmegaSucc", NS + "aleph_omega_lt_succ"),
+)
 # Relations on the constants. The catalogue verifier checks the indicated bounds on
 # each characteristic, including the two fixed choices of ultrafilter.
 INTERVALS = {
@@ -1200,8 +1205,10 @@ def _base_edges() -> list[tuple[str, str, Trail, bool]]:
     edges: list[tuple[str, str, Trail, bool]] = []
     for a, b in zip(SMALL, (*SMALL[1:], "aleph0")):
         edges.append((a, b, Trail(), True))
-    for a, b in SUCCESSORS:
-        edges.append((a, b, Trail(), True))
+    strict = dict.fromkeys(SUCCESSORS, Trail())
+    strict.update({(a, b): Trail(results=(proof,)) for a, b, proof in ALEPH_BOUNDS})
+    for (a, b), trail in strict.items():
+        edges.append((a, b, trail, True))
     for a, b in POWERS:
         edges.append((a, b, Trail(), True))
     for k, (lo, hi, lower, upper) in INTERVALS.items():
@@ -1927,6 +1934,8 @@ def _projections(a: str, op: str, b: str, name: str):
     else:
         lt = {
             "aleph1": "Cardinal.aleph0_lt_aleph_one", "c": "Cardinal.aleph0_lt_continuum",
+            "alephOmega": NS + "aleph0_lt_aleph_omega",
+            "alephOmegaSucc": NS + "aleph0_lt_aleph_omega.trans " + NS + "aleph_omega_lt_succ",
             "power": "Cardinal.aleph0_lt_continuum.trans (Cardinal.cantor _)",
             "powerOne": "Cardinal.aleph0_lt_aleph_one.trans (Cardinal.cantor _)",
             "succC": "Cardinal.aleph0_lt_continuum.trans (Order.lt_succ _)",

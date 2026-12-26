@@ -207,6 +207,16 @@ n is positive. A subset of A smaller than ℵ_(n+1) is bounded below
 at least every ℵ_(n+1) on the support. Hence tightness and character
 are both μ.
 
+The same endpoint x witnesses local π-character and pseudocharacter at
+least ℵ_(n+1). Indeed, the set A is dense. Choose a point of A in every
+member of a local π-base. Those points must accumulate at x. For
+pseudocharacter take fewer than ℵ_(n+1) open neighbourhoods of x and
+shrink them to boxes. Regularity bounds all their nth lower endpoints by
+one ordinal below the endpoint. Adding ω₁ to that ordinal leaves it
+strictly below the endpoint and gives cofinality ℵ₁. Changing only the
+nth coordinate to this value gives a second point in every neighbourhood.
+Both invariants are bounded above by character, so both are exactly μ.
+
 Each reproduced rank α gives an open set consisting of points bounded
 by its representative, and all their ranks are at most α. These open
 sets cover the space, so any subcover must have cofinally many ranks,

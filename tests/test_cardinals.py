@@ -146,6 +146,22 @@ def test_partial_order_on_symbolic_parameters():
     assert p.order.binary("separable") is False
 
 
+def test_first_singular_and_successor():
+    p = deduce(frozenset({"t1"}), (
+        ("size", "=", "alephOmegaSucc", "X.size"),
+        ("tightness", "=", "alephOmega", "X.tightness"),
+    ))
+    assert p.order.compare("aleph2", "tightness") == "<"
+    assert p.order.compare("tightness", "size") == "<"
+    assert p.order.compare("tightness", "c") == "?"
+    assert p.order.compare("size", "c") == "?"
+    assert p.order.binary("countable-tightness") is False
+    assert p.values["size"].exact == "alephOmegaSucc"
+    assert p.values["tightness"].exact == "alephOmega"
+    q = deduce(frozenset(), (("alephOmega", "<", "density", "X.large"),))
+    assert q.order.compare("alephOmegaSucc", "density") == "≤"
+
+
 def test_powers_and_successors_under_ch():
     p = deduce(frozenset({"@ch"}), (("density", "=", "dominating", "X.d"),))
     assert p.values["density"].exact == "aleph1"

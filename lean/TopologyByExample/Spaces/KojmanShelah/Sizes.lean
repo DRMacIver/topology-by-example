@@ -78,28 +78,48 @@ public theorem replace_mem (x : s.Point) {n : ℕ} (hn : n ∈ s.D.support)
   · have hkn : k ≠ n := by rintro rfl; exact hk hn
     simpa only [replaceCoordinate, Function.update_of_ne hkn] using x.property.2 k hk
 
-private theorem endpoint_closure {n : ℕ} (hn : n ∈ s.D.support)
-    (x : s.Point) (hx : x.val.coord n = top n) :
-    x ∈ closure {y : s.Point | y.val.coord n < top n} := by
-  rw [mem_closure_iff]
-  intro U hU hxU
-  obtain ⟨V, hV, rfl⟩ := isOpen_induced_iff.1 hU
-  obtain ⟨l, hl, hlV⟩ := exists_box_self_subset hV hxU
-  have hlt : ordinal (l n) < endpoint n := by
-    simpa only [hx, top, ordinal_coordinate, endpoint] using ordinal_lt_ordinal.2 (hl n).1
-  have hb : ordinal (l n) + ω₁ < endpoint n := by
+/-- Each small set of lower bounds has an admissible strict upper bound
+below the endpoint. -/
+public theorem exists_coordinate_above {n : ℕ} (hn : n ∈ s.D.support)
+    {ι : Type} (hi : #ι < ℵ_ (n + 1 : Ordinal))
+    (u : ι → Coordinate n) (hu : ∀ i, u i < top n) :
+    ∃ b : Coordinate n, ℵ₀ < (ordinal b).cof ∧ b < top n ∧ ∀ i, u i < b := by
+  let a := ⨆ i, ordinal (u i)
+  have hlt : a < endpoint n := by
+    apply Ordinal.iSup_lt_of_lt_cof
+    · simpa only [endpoint, cof_omega_add_one] using hi
+    · intro i
+      simpa only [endpoint, top, ordinal_coordinate] using ordinal_lt_ordinal.2 (hu i)
+  have hb : a + ω₁ < endpoint n := by
     apply Ordinal.isPrincipal_add_omega _ hlt
     apply Ordinal.omega_strictMono
     have hp := s.D.pos n hn
     exact_mod_cast (show 1 < n + 1 by omega)
-  let b := coordinate n (ordinal (l n) + ω₁) hb.le
-  have he : ordinal b = ordinal (l n) + ω₁ := ordinal_coordinate _ _ _
+  let b := coordinate n (a + ω₁) hb.le
+  have he : ordinal b = a + ω₁ := ordinal_coordinate _ _ _
   have hbn : b < top n := by
     rw [← ordinal_lt_ordinal, he, top, ordinal_coordinate]
     exact hb
   have hcof : ℵ₀ < (ordinal b).cof := by
     rw [he, Ordinal.cof_add _ (Ordinal.omega_pos _).ne', cof_omega_one]
     exact aleph0_lt_aleph_one
+  exact ⟨b, hcof, hbn, fun i ↦ ordinal_lt_ordinal.1
+    (((Ordinal.le_iSup (fun j ↦ ordinal (u j)) i).trans_lt
+      (lt_add_of_pos_right a (Ordinal.omega_pos _))).trans_eq he.symm)⟩
+
+/-- Each endpoint belongs to the closure of the points below it. -/
+public theorem endpoint_closure {n : ℕ} (hn : n ∈ s.D.support)
+    (x : s.Point) (hx : x.val.coord n = top n) :
+    x ∈ closure {y : s.Point | y.val.coord n < top n} := by
+  rw [mem_closure_iff]
+  intro U hU hxU
+  obtain ⟨V, hV, rfl⟩ := isOpen_induced_iff.1 hU
+  obtain ⟨l, hl, hlV⟩ := exists_box_self_subset hV hxU
+  obtain ⟨b, hcof, hbn, hb⟩ := s.exists_coordinate_above hn
+    (show #Unit < ℵ_ (n + 1 : Ordinal) by
+      rw [mk_unit]
+      exact one_lt_aleph0.trans_le (aleph0_le_aleph _))
+    (fun _ ↦ l n) (fun _ ↦ (hl n).1.trans_eq hx)
   let y : s.Point := ⟨_, s.replace_mem x hn b hcof⟩
   have hy : y.val.coord n = b := Function.update_self _ _ _
   refine ⟨y, hlV (fun k ↦ ?_), hy.trans_lt hbn⟩
@@ -107,57 +127,63 @@ private theorem endpoint_closure {n : ℕ} (hn : n ∈ s.D.support)
   · subst k
     change l n < y.val.coord n ∧ y.val.coord n ≤ x.val.coord n
     rw [hy, hx]
-    exact ⟨ordinal_lt_ordinal.1 ((lt_add_of_pos_right _ (Ordinal.omega_pos _)).trans_eq he.symm),
-      hbn.le⟩
+    exact ⟨hb (), hbn.le⟩
   · simpa only [y, replaceCoordinate, Function.update_of_ne hk] using hl k
 
-private theorem tightness_coordinate {n : ℕ} (hn : n ∈ s.D.support) :
-    ℵ_ (n + 1 : Ordinal) ≤ tightness s.Point := by
+/-- Each retained coordinate can attain its endpoint. -/
+public theorem exists_endpoint {n : ℕ} (hn : n ∈ s.D.support) :
+    ∃ x : s.Point, x.val.coord n = top n := by
   classical
-  by_contra! h
   have hcof : ℵ₀ < (ordinal (top n)).cof := by
     rw [cof_top, aleph0_lt_aleph]
     exact zero_le.trans_lt (lt_add_one _)
   let x : s.Point := ⟨_, s.replace_mem (Classical.arbitrary _) hn (top n) hcof⟩
   have hx : x.val.coord n = top n := Function.update_self _ _ _
-  obtain ⟨B, hB, hcard, hxB⟩ :=
-    (tightness_le_iff (aleph0_le_tightness s.Point)).1 le_rfl _ _ (s.endpoint_closure hn x hx)
-  let u (y : B) := values y.val.val n
-  have hu : (⨆ y, u y) < endpoint n := by
-    apply Ordinal.iSup_lt_of_lt_cof
-    · rw [endpoint, cof_omega_add_one]
-      exact hcard.trans_lt h
-    · intro y
-      simpa only [values, endpoint, top, ordinal_coordinate, u] using
-        ordinal_lt_ordinal.2 (hB y.property)
-  let a := coordinate n (⨆ y, u y) hu.le
+  exact ⟨x, hx⟩
+
+/-- A point at the endpoint avoids the closure of any small set below it. -/
+public theorem notMem_closure_small {n : ℕ} (hn : n ∈ s.D.support)
+    (x : s.Point) (hx : x.val.coord n = top n) {B : Set s.Point}
+    (hB : B ⊆ {y | y.val.coord n < top n}) (hcard : #B < ℵ_ (n + 1 : Ordinal)) :
+    x ∉ closure B := by
+  obtain ⟨a, _, ha, hu⟩ := s.exists_coordinate_above hn hcard
+    (fun y : B ↦ y.val.val.coord n) fun y ↦ hB y.property
   let l := Function.update zero n a
-  have he : ordinal (l n) = ⨆ y, u y := by
-    rw [show l n = a from Function.update_self _ _ _]
-    exact ordinal_coordinate _ _ _
+  have he : l n = a := Function.update_self _ _ _
   have hxl : x.val ∈ box l x.val.coord := by
     intro k
     refine ⟨?_, le_rfl⟩
     by_cases hk : k = n
     · subst k
-      rw [← ordinal_lt_ordinal, he, hx, top, ordinal_coordinate]
-      exact hu
+      rwa [he, hx]
     · simpa only [l, Function.update_of_ne hk] using zero_lt_coord x.val k
+  intro hxB
   obtain ⟨y, hy, hyB⟩ := mem_closure_iff.1 hxB (Subtype.val ⁻¹' box l x.val.coord)
     ((isOpen_box _ _).preimage continuous_subtypeVal) hxl
-  have hlt := ordinal_lt_ordinal.2 (hy n).1
-  rw [he] at hlt
-  exact hlt.not_ge (Ordinal.le_iSup u ⟨y, hyB⟩)
+  exact (hu ⟨y, hyB⟩).not_ge (he.symm.trans_le (hy n).1.le)
 
-/-- The tightness of the scale subspace is the first singular cardinal. -/
-public theorem tightness_eq : tightness s.Point = ℵ_ ω := by
-  refine le_antisymm ((tightness_le_character _).trans s.character_upper) ?_
+private theorem tightness_coordinate {n : ℕ} (hn : n ∈ s.D.support) :
+    ℵ_ (n + 1 : Ordinal) ≤ tightness s.Point := by
+  by_contra! h
+  obtain ⟨x, hx⟩ := s.exists_endpoint hn
+  obtain ⟨B, hB, hcard, hxB⟩ :=
+    (tightness_le_iff (aleph0_le_tightness s.Point)).1 le_rfl _ _ (s.endpoint_closure hn x hx)
+  exact s.notMem_closure_small hn x hx hB (hcard.trans_lt h) hxB
+
+/-- The retained coordinate cardinals are cofinal in the first singular cardinal. -/
+public theorem mu_le_of_coordinates {κ : Cardinal.{0}}
+    (hle : ∀ n ∈ s.D.support, ℵ_ (n + 1 : Ordinal) ≤ κ) : mu ≤ κ := by
   by_contra! h
   obtain ⟨o, ho, hlt⟩ := (isNormal_aleph.lt_iff_exists_lt Ordinal.isSuccLimit_omega0).1 h
   obtain ⟨k, rfl⟩ := Ordinal.lt_omega0.1 ho
   obtain ⟨n, hn, hkn⟩ := s.D.unbounded k
   exact hlt.not_ge ((aleph.monotone (by exact_mod_cast hkn.trans (Nat.le_succ n))).trans
-    (s.tightness_coordinate hn))
+    (hle n hn))
+
+/-- The tightness of the scale subspace is the first singular cardinal. -/
+public theorem tightness_eq : tightness s.Point = ℵ_ ω := by
+  refine le_antisymm ((tightness_le_character _).trans s.character_upper) ?_
+  exact s.mu_le_of_coordinates fun _ ↦ s.tightness_coordinate
 
 /-- The character of the scale subspace is the first singular cardinal. -/
 public theorem character_eq : character s.Point = ℵ_ ω :=

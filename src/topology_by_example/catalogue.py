@@ -511,6 +511,8 @@ def crosswalk(cw):
 
 EXPRESSIONS = {
     "aleph2": "Cardinal.aleph 2",
+    "alephOmega": "Cardinal.aleph Ordinal.omega0",
+    "alephOmegaSucc": "Order.succ (Cardinal.aleph Ordinal.omega0)",
     "doublePower": "2 ^ ((2 : Cardinal) ^ 𝔠)",
     "doublePowerOne": "2 ^ ((2 : Cardinal) ^ ℵ₁)",
     "succC": "Order.succ 𝔠",
@@ -564,6 +566,8 @@ def order(c):
             cf.NS + r.theorem,
             args or ["X"],
         )
+    for lo, hi, theorem in cf.ALEPH_BOUNDS:
+        yield claim(f"{lo}/{hi}", [], ["<", endpoint(lo), endpoint(hi)], theorem)
     for k, (lo, hi, lower, upper) in cf.INTERVALS.items():
         yield claim(k, [], ["≤", endpoint(lo), endpoint(k)], lower)
         yield claim(
