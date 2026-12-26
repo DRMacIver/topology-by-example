@@ -348,7 +348,8 @@ def verify_lean_proof(lean_source: str, *, timeout: int = 120) -> tuple[bool, st
         timeout=timeout,
     )
     output = (proc.stdout + "\n" + proc.stderr).strip()
-    return proc.returncode == 0, output
+    # Lean can accept an incomplete declaration with just a warning.
+    return proc.returncode == 0 and "declaration uses 'sorry'" not in output, output
 
 
 def _format_describe(info: dict[str, Any]) -> str:

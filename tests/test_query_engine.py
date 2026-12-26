@@ -2,11 +2,19 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import pytest
 
 from forked import exit_child
-from topology_by_example.query import QueryEngine
+from topology_by_example.query import QueryEngine, verify_lean_proof
 from topology_by_example.query_kb import KB_VERSION, compile_kb_json
+
+
+def test_lean_verification_rejects_an_incomplete_proof(monkeypatch):
+    warning = "<stdin>:7:0: warning: declaration uses 'sorry'"
+    reply = subprocess.CompletedProcess([], 0, stdout=warning, stderr="")
+    monkeypatch.setattr(subprocess, "run", lambda *a, **kw: reply)
+    assert verify_lean_proof("") == (False, warning)
 
 
 def _prop(pid: str, pred: str, neg: str, lean: str) -> dict:
