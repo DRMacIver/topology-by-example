@@ -1352,6 +1352,10 @@
     {
       "recipe": "cw-zero-plane",
       "pattern": "0011000000011000011"
+    },
+    {
+      "recipe": "projective-plane-circle-connected-sum",
+      "pattern": "0010100000100001011"
     }
   ]
 }
