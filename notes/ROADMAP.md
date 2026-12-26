@@ -16,7 +16,7 @@ Tier-2 textbook lemma pool.
 | Canonical properties | **313**, of which **273** are counted in the bounds (the others, K-analytic and the 39 dropped in December 2026, are marked `counted: false`) |
 | Canonical theorems | **10,043** |
 | Operators / axioms / consistency regimes | **106** operators / **27** set-theoretic axioms / **17** recorded joint-consistency regimes |
-| Monographs & Journal | **13** monographs (4 numbered volumes, 1 companion work, 8 WIP monographs) + **104** papers in `journal/`, including the [December series](journal-december/README.md) and [papers 95–104](compact-tests-and-actions/README.md) |
+| Monographs & Journal | **15** monographs (4 numbered volumes, 1 companion work, 10 WIP monographs) + **104** papers in `journal/`, including the [December series](journal-december/README.md) and [papers 95–104](compact-tests-and-actions/README.md) |
 | Interactive query engine | Browser/WASM & CLI first-order engine (`rust/tbe-query-core/`, `find.html`) over the verified library |
 | Open problems desk | **11,517** entries. The ledger has **6,579** solved, **230** merged, **493** with one side settled and **4,215** open without a partial award. |
 | Lean 4 library (`TopologyByExample`) | **5,311** files outside `Wip/`, about **2.95M** lines |
