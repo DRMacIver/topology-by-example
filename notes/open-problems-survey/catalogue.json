@@ -58153,7 +58153,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 6, §6.4, Open Problem 6.4.3, p. 365",
       "axioms_or_forcing_note": "ZFC (topological groups).",
-      "status_notes": "Open in ZFC as of 2026. Distinct from whether t(G x G) is countable. Also listed in husek-van-mill-2002-recent-progress-ii (Ch. 1 (Arhangel'skii), Problem 6.21(a), p. 30).",
+      "status_notes": "Answered negatively in ZFC. Distinct from whether t(G x G) is countable. Also listed in husek-van-mill-2002-recent-progress-ii (Ch. 1 (Arhangel'skii), Problem 6.21(a), p. 30).",
       "rank": 1938,
       "id": "TBE-OP-1938"
     },
@@ -82442,7 +82442,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 6, §6.5, Open Problem 6.5.3, p. 374",
       "axioms_or_forcing_note": "ZFC (topological groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Answered negatively in ZFC.",
       "rank": 2800,
       "id": "TBE-OP-2800"
     },
@@ -94748,7 +94748,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 6, §6.4, Open Problem 6.4.2 (second part), p. 365",
       "axioms_or_forcing_note": "ZFC (topological groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Answered negatively in ZFC.",
       "rank": 3239,
       "id": "TBE-OP-3239"
     },
@@ -114842,7 +114842,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 6.21(b), p. 30",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; companion question to Arhangel'skii Problem 6.21(a).",
+      "status_notes": "Answered negatively in ZFC; companion question to Arhangel'skii Problem 6.21(a).",
       "rank": 3955,
       "id": "TBE-OP-3961"
     },
@@ -114923,7 +114923,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 10.6(a), p. 42",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; generalizes Problem 6.21(a) from finite squares to arbitrary products.",
+      "status_notes": "Answered negatively in ZFC; generalizes Problem 6.21(a) from finite squares to arbitrary products.",
       "rank": 3958,
       "id": "TBE-OP-3964"
     },
@@ -121186,7 +121186,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 10.7, p. 42",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; asks whether the Moscow property on G suffices for PT-ness of its square. The Lean statement uses the property that continuous real functions extend to the G_δ-closure in the Raikov completion, which Arhangel'skii and Tkachenko call a strong PT-group. The question for PT-groups, defined by a group structure on the Dieudonné completion, is not settled by the recorded solution.",
+      "status_notes": "Answered negatively in ZFC. Asks whether the Moscow property on G suffices for PT-ness of its square. The Lean statement uses the property that continuous real functions extend to the G_δ-closure in the Raikov completion, which Arhangel'skii and Tkachenko call a strong PT-group. The square in the ZFC solution also fails to be a PT-group in the sense of a group structure on the Dieudonné completion.",
       "rank": 4180,
       "id": "TBE-OP-4186"
     },
@@ -121213,7 +121213,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 10.8, p. 42",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; basic permanence question for PT-groups. The Lean statement uses the property that continuous real functions extend to the G_δ-closure in the Raikov completion, which Arhangel'skii and Tkachenko call a strong PT-group. The question for PT-groups, defined by a group structure on the Dieudonné completion, is not settled by the recorded solution.",
+      "status_notes": "Answered negatively in ZFC. Basic permanence question for PT-groups. The Lean statement uses the property that continuous real functions extend to the G_δ-closure in the Raikov completion, which Arhangel'skii and Tkachenko call a strong PT-group. The square in the ZFC solution also fails to be a PT-group in the sense of a group structure on the Dieudonné completion.",
       "rank": 4181,
       "id": "TBE-OP-4187"
     },
@@ -127655,7 +127655,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 6, §6.9, Open Problem 6.9.2 (first part), p. 395",
       "axioms_or_forcing_note": "ZFC (paratopological groups).",
-      "status_notes": "Open in ZFC as of 2026. Formalization corrected on 2026-12-11 (issue #46). The completion is a Tychonoff space.",
+      "status_notes": "Answered positively in ZFC. Formalization corrected on 2026-12-11 (issue #46). The completion is a Tychonoff space.",
       "rank": 4409,
       "id": "TBE-OP-4415"
     },
@@ -131621,7 +131621,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 6, §6.9, Open Problem 6.9.2 (second part), p. 395",
       "axioms_or_forcing_note": "ZFC (paratopological groups).",
-      "status_notes": "Open in ZFC as of 2026. Formalization corrected on 2026-12-11 (issue #46). The completion is a Tychonoff space.",
+      "status_notes": "Answered positively in ZFC. Formalization corrected on 2026-12-11 (issue #46). The completion is a Tychonoff space.",
       "rank": 4551,
       "id": "TBE-OP-4574"
     },
@@ -131733,7 +131733,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 6.18, p. 28",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; relates to Uspenskii-Arhangel'skii results on Dieudonne completions of products of topological groups.",
+      "status_notes": "Answered negatively in ZFC as stated here; TBE-OP-3562 also assumes that the product is a PT-group and remains open. Relates to Uspenskii-Arhangel'skii results on Dieudonne completions of products of topological groups.",
       "rank": 4555,
       "id": "TBE-OP-4578"
     },
@@ -168905,7 +168905,7 @@
       "source_id": "Topology by Example",
       "locator": "Partial-match space cell (clopen-dispersion-tree / compact-open-homeo-group)",
       "axioms_or_forcing_note": "",
-      "status_notes": "Local compactness fails here. Every compact set has empty interior, so a point can be chosen outside any finite union of compact tests. Connectedness prevents using clopen swaps to move it. Can homeomorphisms supported in small open sets do so? The recorded implications and direct Lean proof search settled neither direction. Literature search: limited to the project’s homeomorphism group results and references. No claim of novelty.",
+      "status_notes": "Local compactness fails here. Every compact set has empty interior, so a point can be chosen outside any finite union of compact tests. Connectedness prevents using clopen swaps to move it. Can homeomorphisms supported in small open sets do so? Exchanging matching clopen patches of sibling copies before the metric collapse does give nontrivial homeomorphisms (TBE-OP-5556). The recorded implications and direct Lean proof search settled neither direction. Literature search: limited to the project’s homeomorphism group results and references. No claim of novelty.",
       "rank": 5913,
       "id": "TBE-OP-5960",
       "difficulty": "D3"

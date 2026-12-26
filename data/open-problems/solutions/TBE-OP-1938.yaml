@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1938
+resolution: disproved
+date: '2026-12-26'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Amplifier.op1938
+points: 60
+notes: >-
+  No in ZFC. Arhangel’skiĭ and Tkachenko (2008), Problem 6.4.3, p. 365. A Moscow
+  group would have extension to the Gδ-closure in the Raĭkov completion. Modify
+  Deklan Webster’s TBE-OP-0473 row tests by adding a nonzero test on later rows
+  with finite exceptions. Take the product with the countably supported binary
+  subgroup. Independent row values in the square, together with the exception
+  bits, define a clopen set whose indicator would violate uniform control along
+  a compact cube if extended.

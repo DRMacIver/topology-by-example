@@ -1,0 +1,22 @@
+problem_id: TBE-OP-4415
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PPCompletion.op4415
+notes: >-
+  Yes in ZFC. Arhangel'skii and Tkachenko, Topological Groups and Related
+  Structures (2008), Problem 6.9.2, first part, p. 395. Use the subgroup H
+  obtained by the recurrence argument of TBE-OP-3934. Countably many
+  quasi-Roelcke tests place each completion point in the closure of a
+  double coset HxH. Two applications of pointwise pseudocompactness give
+  equicontinuity of translations by H for continuous pseudometrics.
+  Ultralimits of two-sided translations then act by homeomorphisms on
+  the completion. Uses Banakh and Ravsky's quasi-Roelcke uniformity as
+  formalized by Lucas Wiman and the completion lemmas of Deklan Webster
+  for TBE-OP-3567.
+  M. Tkachenko's report on solved problems from the book (Questions Answers
+  Gen. Topology 37 (2019), 47–64) has no entry for this one.

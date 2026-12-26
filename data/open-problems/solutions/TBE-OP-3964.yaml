@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3964
+resolution: disproved
+date: '2026-12-26'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Amplifier.op3964
+points: 60
+notes: >-
+  No in ZFC. Arhangel’skiĭ, Recent Progress II, Problem 10.6(a), p. 42. The
+  product indexed by two points with identical factors already fails to be
+  Moscow. Modify Deklan Webster’s TBE-OP-0473 row tests by adding a nonzero test
+  on later rows with finite exceptions. Take the product with the countably
+  supported binary subgroup. Independent row values in the square, together with
+  the exception bits, define a clopen set whose indicator would violate uniform
+  control along a compact cube if extended.
