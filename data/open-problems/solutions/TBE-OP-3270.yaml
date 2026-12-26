@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3270
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RosenthalRepresentations.op3270
+notes: >-
+  A Polish semidirect product with dense proper algebraic difference
+  span is Rosenthal-trivial and hence reflexively trivial. Its
+  underlying discrete group admits a nonzero real character, giving
+  a nontrivial orthogonal representation on the real plane. This
+  also settles the formulation TBE-OP-3893.

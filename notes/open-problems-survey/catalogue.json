@@ -95629,8 +95629,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 6.15, p. 432",
-      "axioms_or_forcing_note": "ZFC open; by Rosendal-Solecki's automatic continuity theorem, Homeo_+([0, 1]) cannot serve as an example.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC. By Rosendal-Solecki's automatic continuity theorem, Homeo_+([0, 1]) cannot serve as an example.",
+      "status_notes": "Affirmative in ZFC. A Polish semidirect product has only trivial continuous isometric representations on Rosenthal spaces, yet as an abstract group it has a nonzero real character. See also TBE-OP-3893 and TBE-OP-4391.",
       "rank": 3270,
       "id": "TBE-OP-3270"
     },
@@ -112955,7 +112955,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Glasner & Megrelishvili, Representations of Dynamical Systems on Banach Spaces, Question 10.13 (reflexive case), p. 459",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "For Homeo_+([0,1]) automatic continuity rules this out; the general question remains open.",
+      "status_notes": "Equivalent to TBE-OP-3270, now proved in ZFC by a Polish semidirect product admitting a nonzero discontinuous real character.",
       "rank": 3887,
       "id": "TBE-OP-3893"
     },
@@ -126996,7 +126996,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Glasner & Megrelishvili, Representations of Dynamical Systems on Banach Spaces, Question 10.13 (Asplund case), p. 459",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open companion to the reflexive case of Question 10.13.",
+      "status_notes": "Affirmative in ZFC. The group witnessing TBE-OP-3270 works also for Asplund spaces. Its discrete group already has a nontrivial orthogonal representation in dimension two.",
       "rank": 4385,
       "id": "TBE-OP-4391"
     },
