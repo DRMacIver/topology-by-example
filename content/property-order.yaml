@@ -76,3 +76,13 @@
 - sequential
 - sequentially-discrete
 - countable-tightness
+# Local homotopy and path components
+- open-path-components
+- semilocally-simply-connected
+- semilocally-contractible
+- weakly-locally-simply-connected
+- weakly-locally-contractible
+- lc-one
+- lc
+- locally-simply-connected
+- locally-contractible

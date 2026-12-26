@@ -69,7 +69,37 @@ three general lemmas passed against the compiled library. An independent
 pass checked the proofs and statements, including the choice of one
 height valid on a whole retract of an arbitrary neighbourhood.
 
-The [descending circles parcel](parcels/circles.md) addresses the last
-two maximal profiles.
+The [descending circles parcel](parcels/circles.md) supplies the last
+two maximal profiles. The four-point retract lifts at a single height
+in the same way. The ten original claims passed against the compiled
+module, and a separate review checked the five pages and the study.
+
+## Result
+
+The [study](../../content/slices/local-homotopy.md) has 6,384
+unconditional examples. Run
+`uv run python -m topology_by_example.study_replay local-homotopy` to
+project from the catalogue and check each construction. This gave
+6,384 candidates, 6,384 unconditional, zero conditional only and zero
+without a recipe. The other 1,042,192 assignments are excluded.
+
+The implications split into two independent parts. The first twelve
+properties give 56 choices. On the last eight there are 19 choices for
+compactness, local compactness, separability, paracompactness and
+σ-compactness, three for first countability and sequentiality, and
+two for T₀. Each maximal example for one part has every property in
+the other part. This explains why all 56 × 114 pairs occur.
+
+For each part, start with all properties true. At each step take the
+intersection of every newly found set of positive properties with
+each maximal example's set, retaining only first appearances.
+Combining the two searches gives the following lengths. They are
+minimal within this collection of summands, counting the one-point
+space once for the all-positive case. An independent check recovered
+both the 22 maxima and these distances.
+
+| Summands | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
+| Profiles | 23 | 178 | 697 | 1,496 | 1,867 | 1,383 | 594 | 134 | 12 |
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
