@@ -7,15 +7,17 @@ module
 
 public import TopologyByExample.Theorems.BanachCK.PsiDiagonal
 public import TopologyByExample.Theorems.BanachCK.PowerObstruction
+public import TopologyByExample.Theorems.BanachCK.PsiSeparable
+public import TopologyByExample.Theorems.BanachCK.PowerEmbedding
 
 /-!
 # Distinguishing every finite power of a function space
 
 For uncountable Luzin families on pairs, the diagonal result for operators
-prevents a surjection from any finite power to a higher power. This covers
-both functions vanishing at infinity and continuous functions on the
-one-point compactification. The hypothesis giving a small example holds
-in the extension adding ω₂ Cohen reals.
+prevents a dense-range map from any finite power to a higher power and
+prevents an embedding in the opposite direction. This covers both functions
+vanishing at infinity and continuous functions on the one-point compactification.
+The hypothesis giving a small example holds in the extension adding ω₂ Cohen reals.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -23,7 +25,7 @@ David R. MacIver.
 
 public noncomputable section
 
-open Set
+open Set Topology
 open scoped Cardinal ZeroAtInfty
 
 namespace TopologyByExample.PsiSpace
@@ -38,30 +40,54 @@ variable {A : Set (Set ℕ)} {j : A → ℕ → Bool}
   (hA : CardinalCharacteristics.IsAlmostDisjointFamily A)
 
 include hs hj he hu in
+/-- Both bounds for finite powers of functions vanishing at infinity. -/
+theorem power_bounds_of_luzinOnPairs [T2Space (PsiSpace A)]
+    {I J : Type*} [Fintype I] [Fintype J]
+    (T : (I → C₀(PsiSpace A, ℝ)) →L[ℝ] (J → C₀(PsiSpace A, ℝ))) :
+    (IsEmbedding T → Fintype.card I ≤ Fintype.card J) ∧
+    (DenseRange T → Fintype.card J ≤ Fintype.card I) := by
+  let u := fun a : A ↦ C0.eval (point a)
+  have hd := diagonal_of_luzinOnPairs hs hj he
+  exact ⟨card_le_of_isEmbedding_power u hu
+    (fun a ↦ ⟨branchIndicator a, branchIndicator_self a,
+      fun _ h ↦ branchIndicator_of_ne h⟩)
+    (fun _ ↦ isSeparable_iff_countable_branch_support) hd T,
+    card_le_of_denseRange_power u hd hu (fun a ↦ ⟨branchIndicator a, branchIndicator_self a⟩) T⟩
+
+include hs hj he hu in
 /-- A bounded linear surjection cannot increase the number of factors. -/
 theorem card_le_of_surjective_power_of_luzinOnPairs [T2Space (PsiSpace A)]
     {I J : Type*} [Fintype I] [Fintype J]
     (T : (I → C₀(PsiSpace A, ℝ)) →L[ℝ] (J → C₀(PsiSpace A, ℝ))) (ht : Function.Surjective T) :
     Fintype.card J ≤ Fintype.card I :=
-  card_le_of_surjective_power (fun a : A ↦ C0.eval (point a)) hu
-    (fun a ↦ ⟨branchIndicator a, branchIndicator_self a⟩)
-    (diagonal_of_luzinOnPairs hs hj he) T ht
+  (power_bounds_of_luzinOnPairs hs hj he hu T).2 ht.denseRange
 
 include hs hj he hu hA in
-/-- Distinguish finite powers of the continuous functions on the compactification. -/
-theorem card_le_of_surjective_onePoint_power_of_luzinOnPairs
+/-- Both bounds for continuous functions on the one-point compactification. -/
+theorem onePoint_power_bounds_of_luzinOnPairs
     {I J : Type*} [Fintype I] [Fintype J]
-    (T : (I → C(OnePoint (PsiSpace A), ℝ)) →L[ℝ] (J → C(OnePoint (PsiSpace A), ℝ)))
-    (ht : Function.Surjective T) : Fintype.card J ≤ Fintype.card I := by
+    (T : (I → C(OnePoint (PsiSpace A), ℝ)) →L[ℝ] (J → C(OnePoint (PsiSpace A), ℝ))) :
+    (IsEmbedding T → Fintype.card I ≤ Fintype.card J) ∧
+    (DenseRange T → Fintype.card J ≤ Fintype.card I) := by
   have : T2Space (PsiSpace A) := t2Space hA.2
   have : Uncountable A := ⟨hu⟩
   obtain ⟨a⟩ := (inferInstance : Infinite A).nonempty
   obtain ⟨e⟩ := nonempty_onePoint_equiv hA.2 a (hA.1 _ a.property)
   let d := ContinuousLinearEquiv.piCongrRight (fun _ : I ↦ e.symm)
   let r := ContinuousLinearEquiv.piCongrRight (fun _ : J ↦ e)
-  exact card_le_of_surjective_power_of_luzinOnPairs hs hj he hu
+  obtain ⟨hi, hd⟩ := power_bounds_of_luzinOnPairs hs hj he hu
     (r.toContinuousLinearMap.comp (T.comp d.toContinuousLinearMap))
-    (r.surjective.comp (ht.comp d.surjective))
+  exact ⟨fun ht ↦ hi (r.toHomeomorph.isEmbedding.comp (ht.comp d.toHomeomorph.isEmbedding)),
+    fun ht ↦ hd (r.surjective.denseRange.comp
+      (ht.comp d.surjective.denseRange T.continuous) r.continuous)⟩
+
+include hs hj he hu hA in
+/-- Distinguish finite powers of the continuous functions on the compactification. -/
+theorem card_le_of_surjective_onePoint_power_of_luzinOnPairs
+    {I J : Type*} [Fintype I] [Fintype J]
+    (T : (I → C(OnePoint (PsiSpace A), ℝ)) →L[ℝ] (J → C(OnePoint (PsiSpace A), ℝ)))
+    (ht : Function.Surjective T) : Fintype.card J ≤ Fintype.card I :=
+  (onePoint_power_bounds_of_luzinOnPairs hs hj he hu hA T).2 ht.denseRange
 
 include hs hj he hu hA in
 /-- The two-factor case, in the ordinary binary product notation. -/
@@ -79,12 +105,13 @@ theorem not_surjective_onePoint_square_of_luzinOnPairs
 
 end
 
-/-- A small Luzin set on pairs gives an almost disjoint family whose
-function space admits no surjection from a finite power to a higher one. -/
-theorem exists_small_distinct_powers (h : ExistsSmallLuzinOnPairs) :
+/-- A small almost disjoint family for which embeddings and dense-range
+operators compare the number of factors in opposite directions. -/
+theorem exists_small_power_bounds (h : ExistsSmallLuzinOnPairs) :
     ∃ A : Set (Set ℕ), CardinalCharacteristics.IsAlmostDisjointFamily A ∧ ¬Countable A ∧
       #A < 𝔠 ∧ (∀ m n : ℕ, ∀ T : (Fin m → C(OnePoint (PsiSpace A), ℝ)) →L[ℝ]
-        (Fin n → C(OnePoint (PsiSpace A), ℝ)), Function.Surjective T → n ≤ m) ∧
+        (Fin n → C(OnePoint (PsiSpace A), ℝ)), (IsEmbedding T → m ≤ n) ∧
+          (DenseRange T → n ≤ m)) ∧
       ∀ T : C(OnePoint (PsiSpace A), ℝ) →L[ℝ]
         (C(OnePoint (PsiSpace A), ℝ) × C(OnePoint (PsiSpace A), ℝ)),
         ¬ Function.Surjective T := by
@@ -105,9 +132,21 @@ theorem exists_small_distinct_powers (h : ExistsSmallLuzinOnPairs) :
     exact ⟨a, binary_branch_injective (he a)⟩
   have hu' : ¬Countable A := fun _ ↦ hu (hr ▸ countable_range j)
   have hs : IsLuzinOnPairs (range j) := hr.symm ▸ hS
-  refine ⟨A, hA, hu', Cardinal.mk_image_le.trans_lt hc, fun m n T ht ↦ ?_,
+  refine ⟨A, hA, hu', Cardinal.mk_image_le.trans_lt hc, fun m n T ↦ ?_,
     not_surjective_onePoint_square_of_luzinOnPairs hs hi he hu' hA⟩
   simpa only [Fintype.card_fin] using
-    card_le_of_surjective_onePoint_power_of_luzinOnPairs hs hi he hu' hA T ht
+    onePoint_power_bounds_of_luzinOnPairs hs hi he hu' hA T
+
+/-- A small Luzin set on pairs gives an almost disjoint family whose
+function space admits no surjection from a finite power to a higher one. -/
+theorem exists_small_distinct_powers (h : ExistsSmallLuzinOnPairs) :
+    ∃ A : Set (Set ℕ), CardinalCharacteristics.IsAlmostDisjointFamily A ∧ ¬Countable A ∧
+      #A < 𝔠 ∧ (∀ m n : ℕ, ∀ T : (Fin m → C(OnePoint (PsiSpace A), ℝ)) →L[ℝ]
+        (Fin n → C(OnePoint (PsiSpace A), ℝ)), Function.Surjective T → n ≤ m) ∧
+      ∀ T : C(OnePoint (PsiSpace A), ℝ) →L[ℝ]
+        (C(OnePoint (PsiSpace A), ℝ) × C(OnePoint (PsiSpace A), ℝ)),
+        ¬ Function.Surjective T := by
+  obtain ⟨A, ha, hu, hc, hb, hsq⟩ := exists_small_power_bounds h
+  exact ⟨A, ha, hu, hc, fun m n T ht ↦ (hb m n T).2 ht.denseRange, hsq⟩
 
 end TopologyByExample.PsiSpace
