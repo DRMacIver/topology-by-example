@@ -85,6 +85,20 @@ preserves enough continuous functions along the construction to separate
 each point from every closed set missing it. `Rigid` gives the extensions
 on which every continuous real-valued function is constant.
 
+### Countably compact spaces under PFA
+
+`Theorems/PfaCompactness` proves that the closure of any countable set in
+a countably compact completely normal Hausdorff space is compact and
+Fréchet–Urysohn under PFA. In particular the ambient space is sequentially
+compact. The proof uses the library's Dow–Juhász selection theorem and open
+colouring. It also gives C-closedness of compact Hausdorff spaces of
+countable tightness under PFA. The latter means that every countably
+compact subspace is closed.
+
+`Spaces/NyikosOnePoint` applies a ZFC criterion for Fréchet–Urysohn
+one-point compactifications to the diamond Dowker space of Nyikos. The
+new point has character ℵ₁.
+
 ### The pseudointersection and tower numbers
 
 * `Axioms/PseudoIntersectionTower` proves the Malliaris–Shelah equality

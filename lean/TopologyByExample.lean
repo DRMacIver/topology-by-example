@@ -1702,6 +1702,8 @@ public import TopologyByExample.Theorems.LayeredTopology
 public import TopologyByExample.Theorems.MetacompactRegularity
 public import TopologyByExample.Theorems.MetacompactRetracts
 public import TopologyByExample.Theorems.PairedPlaneCompact
+public import TopologyByExample.Theorems.PfaCompactness.Main
+public import TopologyByExample.Theorems.PfaCompactness.Applications
 public import TopologyByExample.Spaces.OrdinalChainStar
 public import TopologyByExample.Spaces.CountableMetrizableWitnesses
 public import TopologyByExample.Spaces.MetricStar
@@ -3253,6 +3255,7 @@ public import TopologyByExample.Spaces.ThomasCorkscrewSequences
 public import TopologyByExample.Spaces.UltrafilterFiniteSubsets
 public import TopologyByExample.Spaces.NyikosPart01
 public import TopologyByExample.Spaces.NyikosPart03
+public import TopologyByExample.Spaces.NyikosOnePoint.Main
 public import TopologyByExample.Spaces.OddEven
 public import TopologyByExample.Spaces.OmegaAxes
 public import TopologyByExample.Spaces.OmegaOne
