@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11499
+resolution: proved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.rankedTriple0997
+notes: >-
+  The single ultrafilter space with an open point over the limit is an
+  F-space that fails cozero complementation and hence basic disconnectedness.
+  Enumerating the points gives a Markov winning strategy in the Rothberger
+  game, which implies the stated selection property.
+points: 10

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11473
+resolution: proved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.rankedTriple0877
+notes: >-
+  The single ultrafilter space with an open point over the limit is
+  countable and almost discrete. It satisfies the countable chain condition
+  and is normal, so its F-space property gives separation by zero sets.
+  Failure of cozero complementation rules out basic disconnectedness.
+points: 10

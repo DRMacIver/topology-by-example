@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11420
+resolution: proved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.rankedTriple0674
+notes: >-
+  The single ultrafilter space with an open point over the limit is a
+  countable F-space, so has countable spread. Its cozero set of natural
+  numbers has no cozero complement, precluding basic disconnectedness.
+points: 10
