@@ -402,6 +402,15 @@ pub fn count_comparable_pairs(dag: &ReachabilityDag, sccs: &[u32]) -> usize {
     pairs
 }
 
+/// A replacement must preserve the antichain even for a portfolio selected
+/// without a precomputed antichain, or one with a different set of survivors.
+fn comparable_to_any(dag: &ReachabilityDag, c: u32, used: &FxHashSet<u32>) -> bool {
+    let i = c as usize;
+    let down = &dag.down_indices[dag.down_indptr[i]..dag.down_indptr[i + 1]];
+    let up = &dag.up_indices[dag.up_indptr[i]..dag.up_indptr[i + 1]];
+    used.contains(&c) || down.iter().chain(up).any(|v| used.contains(v))
+}
+
 fn near_jaccard(a: &[u32], b: &[u32]) -> f64 {
     if a.is_empty() && b.is_empty() {
         return 0.0;
@@ -1195,7 +1204,7 @@ pub fn deep_verify_and_backfill(
                 break;
             }
             let c = dag.comp_of[idx];
-            if tier_allows.is_some() && used_sccs.contains(&c) {
+            if comparable_to_any(dag, c, &used_sccs) {
                 continue;
             }
             if !counts.fits(cfg, &reserve.triples[idx], &buckets[idx]) {
@@ -1414,6 +1423,16 @@ mod tests {
             full_source_cert: empty_cert,
         };
         (pool, reserve, dag)
+    }
+
+    #[test]
+    fn backfill_skips_retained_components_and_comparable_candidates() {
+        let (_, _, dag) = dummy_pool_reserve_dag(4, &[0; 4], &[(0, 1), (1, 2)]);
+        let used = FxHashSet::from_iter([1]);
+        assert!(comparable_to_any(&dag, 0, &used));
+        assert!(comparable_to_any(&dag, 1, &used));
+        assert!(comparable_to_any(&dag, 2, &used));
+        assert!(!comparable_to_any(&dag, 3, &used));
     }
 
     #[test]
