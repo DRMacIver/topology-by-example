@@ -60,6 +60,7 @@ public import TopologyByExample.Cardinals.CoverDegreeProducts
 public import TopologyByExample.Cardinals.CoverDegrees
 public import TopologyByExample.Cardinals.CoverPowers
 public import TopologyByExample.Cardinals.CoverReduction
+public import TopologyByExample.Cardinals.CoverRetractions
 public import TopologyByExample.Cardinals.FaceDisc
 public import TopologyByExample.Cardinals.Finite
 public import TopologyByExample.Cardinals.FiniteProfile
@@ -98,6 +99,7 @@ public import TopologyByExample.Cardinals.LeafBundle002
 public import TopologyByExample.Cardinals.LeafBundle003
 public import TopologyByExample.Cardinals.MapMonotonicity
 public import TopologyByExample.Cardinals.MixedCoverProducts
+public import TopologyByExample.Cardinals.NetworkPowers
 public import TopologyByExample.Cardinals.Operators
 public import TopologyByExample.Cardinals.RankedCubeWitness
 public import TopologyByExample.Cardinals.SpacesAdvanced

@@ -37,5 +37,14 @@ product is a retract of the square of the sum. Be careful with ω-covers,
 whose finite-set tests do not automatically extend to compact rectangles.
 Use the finite power formula instead.
 
+For a regular product, each point of a compact set in an open set lies in
+a basic cylinder inside the open set. Shrink once to a closed neighbourhood,
+intersect with the compact set, then project to each of the finitely many
+coordinates. Finite unions of network members in these coordinates suffice.
+By compactness finitely many such cylinders suffice. If both the number of
+coordinates and the size of the network are bounded by an infinite cardinal,
+so is the number of cylinders. A nonzero power contains the diagonal copy
+and retracts onto it by a coordinate projection.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
