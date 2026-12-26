@@ -65,6 +65,15 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 
 ## Library architecture and major results
 
+### Finite extensions of partial isometries
+
+* `Theorems/MetricExtension/Finite` proves Solecki's theorem for finite
+  metric spaces of diameter at most one. All partial isometries extend
+  within a single finite metric space with the same diameter bound.
+  `Graph`, `Lift` and `Symmetry` construct covers of labelled graphs
+  carrying the prescribed symmetries. `Shortcuts` excludes short walks
+  undercutting an edge, and `PathMetric` constructs the bounded metric.
+
 ### Partition topologies
 
 * In `Theorems/`, `PartitionSingletons`, `PartitionLocal` and `PartitionActions`
