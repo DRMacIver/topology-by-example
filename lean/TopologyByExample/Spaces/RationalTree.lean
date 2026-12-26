@@ -128,7 +128,8 @@ theorem not_compact : ¬CompactSpace RationalTree := by
   let V (k : ℤ) := {x : RationalTree | k ≤ x.level}
   have ho (k : ℤ) : IsOpen (V k) := isOpen_iff.mpr fun _ hx ↦
     ⟨univ, isOpen_univ, trivial, fun _ hy ↦ le_trans hx hy.1⟩
-  have hc : univ ⊆ ⋃ k, V k := fun x _ ↦ mem_iUnion.mpr ⟨x.level, le_rfl⟩
+  have hc : univ ⊆ ⋃ k, V k := fun x _ ↦
+    mem_iUnion.mpr ⟨x.level, show x.level ≤ x.level from le_rfl⟩
   obtain ⟨S, hS⟩ := isCompact_univ.elim_finite_subcover V ho hc
   obtain ⟨l, hl⟩ := S.finite_toSet.bddBelow
   obtain ⟨k, hk, hmem⟩ := mem_iUnion₂.mp (hS (mem_univ (⟨l - 1, 0⟩ : RationalTree)))
