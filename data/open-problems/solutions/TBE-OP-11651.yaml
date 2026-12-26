@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11651
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TranslationProduct.op11651
+notes: >-
+  Deklan Webster's product for TBE-OP-11656 gives this profile as well.
+  It combines van Mill's connected Boolean group with the totally
+  separated group of TBE-OP-6293. The compact-open group property
+  would pass to the second factor by restriction to a slice, contrary
+  to the profile of that factor.
+points: 60

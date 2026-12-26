@@ -1,0 +1,21 @@
+problem_id: TBE-OP-6308
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Radial.op6308
+notes: >-
+  Coarsen the cube topology on a Boolean direct sum using one
+  cardinal bound on radial intersections for every injective sequence.
+  Cylinder swaps give strong local homogeneity and transitivity on
+  ordered pairs. Disjoint thinning of preimages of one-coordinate
+  changes forces every homeomorphism to have finite displacement
+  range and hence finite order. Cylinder cycles witness discontinuity
+  of inversion. Countable dense homogeneity holds vacuously since
+  countable sets lie in proper closed coordinate subspaces.
+  Removing the origin forces a fixed point. Otherwise a common
+  nonzero displacement of infinitely many axes violates coordinate
+  convergence of the inverse at that displacement.
+points: 60

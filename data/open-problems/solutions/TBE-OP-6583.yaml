@@ -1,0 +1,17 @@
+problem_id: TBE-OP-6583
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Radial.op6583
+points: 120
+notes: >-
+  To Deklan Webster's example for TBE-OP-6285 adjoin two isolated points,
+  whose swap combines with a fixed-point-free map on the original space. The
+  connected, nontrivial original summand and the new discrete summand are
+  the two clopen orbits. The group remains periodic and the compact-open
+  group condition reflects to the original summand. The original failure of
+  countable dense homogeneity is inherited by the sum since every
+  homeomorphism preserves the two summands.
