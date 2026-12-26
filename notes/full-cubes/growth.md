@@ -3080,6 +3080,11 @@ gives 55,753,306,227 assignments before the switches, or **223,013,224,908** aft
 Adaptive counting gives **273,489,119,888** with Rust and **288,231,140,068**
 with C++ (72,057,785,017 before switches).
 
+The [product rules for $k$-networks](../../content/theorems/product-countable-k-network.md)
+settle further signs. The same 546 inputs give 517 terms. The fixed projection gives
+56,189,950,219 assignments before the switches, or **224,759,800,876** afterwards.
+Adaptive counting in Rust gives **274,400,585,684** including the switches.
+
 ### Counting separately by the H-space property
 
 Use the 99 sum coordinates of the previous calculation together with the
@@ -3164,6 +3169,10 @@ on the negative side and 603 on the positive side. The fixed projection gives 23
 73,838,637,893 before switches, for a total of **387,471,646,964**. Adaptive counting in C++ gives
 26,818,187,018 and 93,403,836,080, for a total of **480,888,092,392**. With Rust the adaptive
 total is 456,539,148,044.
+
+With the $k$-network rules the split has 1,187 input signatures. There are
+305 terms on the negative side and 596 on the positive side. Adaptive counting
+in Rust gives **458,231,954,352** including the two switches.
 
 The new quasi-sobriety rule also supplies a negative sign on the product
 of the countable Scott lattice with an indiscrete pair. Repeating the
