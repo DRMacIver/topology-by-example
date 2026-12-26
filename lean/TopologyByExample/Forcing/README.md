@@ -17,6 +17,15 @@ inventories of models are in [`notes/forcing/`](../../../notes/forcing/).
   the stages, and bounds on powers.
 - `Mix*`, `Succ*`: mixing of conditions, functions and names, and the successor stages.
 
+**For a countable support iteration of length $\omega_2$ over a model of the continuum hypothesis**, prove
+`ProperIteration.CHStages`: the iterands are proper, the iteration has the $\aleph_2$-chain condition, and the
+continuum hypothesis holds at every stage before the last. If each iterand satisfies the isomorphism condition for
+elementary submodels, `AllPic.chStages` gives this; if they satisfy it at stationarily many heights, use
+`LadderRows.PicAt.chStages`, and if the stages are isomorphic, `csIter_chStages`. Then the theorems in the namespace
+`CHStages` compute the last model: `alephNatIn_eq`, `continuumEqAleph2In`, `not_existsBinarySouslinTreeIn`, and
+`not_bounding`, `not_splitting` and the like for reals added cofinally often. They are in `ProperIteration/` and
+`ProperModels/Reals`.
+
 ### `Boolean/`
 
 Boolean completions coded in the ground model, truth values, and constructions composed from several forcings. The
