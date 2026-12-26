@@ -652,11 +652,11 @@ theorem equiv_of_same_at_cut {N₁ : CTM.{u}} {L₁ L₂ : Layout N₁} {X₁ θ
           (((d.hX₁.preserved hj₁).quiet hHj₁ J' hJ').aleph1))
         (hck hiK) (by change b_j.map _ = _; rw [hb_j_base _ hiK, hmapi]) hrec_K_j hm_rec_j
         (hck hPP_j) (hck hPL_j) (hck hP1_j)
-        (by dsimp only [Layout.patternsAt, later]; change b_j.map _ = _
+        (by change b_j.map (L₁.pat hj₁).P = (L₁.pat hj₁).P
             rw [hb_j_base _ hPP_j, hmPP_j]; exact congrArg ForcingPoset.P hpat_eq_j.symm)
-        (by dsimp only [Layout.patternsAt, later]; change b_j.map _ = _
+        (by change b_j.map (L₁.pat hj₁).le = (L₁.pat hj₁).le
             rw [hb_j_base _ hPL_j, hmPL_j]; exact congrArg ForcingPoset.le hpat_eq_j.symm)
-        (by dsimp only [Layout.patternsAt, later]; change b_j.map _ = _
+        (by change b_j.map (L₁.pat hj₁).one = (L₁.pat hj₁).one
             rw [hb_j_base _ hP1_j, hmP1_j]; exact congrArg ForcingPoset.one hpat_eq_j.symm)
         (fun J' hJ' ↦ eval_marking (d.hrecipe₁ ▸ hr₁) (L₁.live hHj₁).top hJ')
         (fun J' hJ' ↦ (d.hX₁.preserved hj₁).keeps hHj₁ J' hJ')
