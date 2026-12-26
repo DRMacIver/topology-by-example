@@ -56,7 +56,8 @@ namespace QSetCentres
 
 open Space MrowkaQSetConstruction CardinalCharacteristics
 
-/-- A basic trace together with at most one centre gives an open neighbourhood. -/
+/-- The images of a countable basis of the index space together with the singletons of the
+centres form a σ-locally finite k-network. -/
 theorem sigmaLocallyFiniteKNetwork : SigmaLocallyFiniteKNetwork Space := by
   obtain ⟨B, hB⟩ := exists_seq_basis Q
   let V (n : ℕ) := base '' B n
