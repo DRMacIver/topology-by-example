@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11693
+resolution: proved
+points: 30
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.PinchedCylinderSolution.op11693"
+notes: >-
+  Pinch consecutive natural lines at successive integer heights in the cylinder
+  over the initial Franklin–Rajagopalan space. Their dense union gives
+  connectedness. The quotient map is closed with finite fibres, preserving
+  normality and weak local compactness of the product. A closed copy at height
+  −1 rules out perfect normality and σ-compactness. The argument works in ZFC
+  without any assumption on the tower number.

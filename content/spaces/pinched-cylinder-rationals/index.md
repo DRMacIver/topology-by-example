@@ -1,0 +1,30 @@
+---
+name: Pinched cylinder over a countable metrizable space without weak local compactness
+aliases: ['pinched cylinder over $\mathbb Q$']
+family: pinched-cylinders
+hypothesis: [enumeration, totally-disconnected, second-countable, perfectly-normal, not-locally-connected, not-weakly-locally-compact, sigma-compact]
+hypothesis_phrase: '$d$ enumerates a totally disconnected, second countable, perfectly normal, $\sigma$-compact space $X$ that is neither locally connected nor weakly locally compact'
+order: 2
+witness: {X: 'ℚ', d: TopologyByExample.PinchedCylinder.rationals}
+witness_proofs:
+  enumeration: TopologyByExample.PinchedCylinder.surjective_rationals
+  not-locally-connected: TopologyByExample.PinchedCylinder.not_locallyConnectedSpace_rat
+  not-weakly-locally-compact: TopologyByExample.Rationals.not_weaklyLocallyCompactSpace
+  sigma-compact: TopologyByExample.sigmaCompactSpace_of_countable
+example: 'an enumeration of the rational numbers $\mathbb Q$'
+example_name: 'the pinched cylinder over $\mathbb Q$'
+construction: base
+lean:
+  module: TopologyByExample.Spaces.PinchedCylinderExamples
+forms:
+  subject: a pinched cylinder over a countable metrizable space without weak local compactness
+---
+## Definition
+
+Take the [pinched cylinder](../../families/pinched-cylinders/index.md) over a countable totally disconnected, second countable, perfectly normal space $X$ that is neither locally connected nor weakly locally compact. Let $d$ enumerate $X$.
+
+Since $X$ is regular, Hausdorff and second countable, it is [metrizable](../../theorems/regular-t2-second-countable-implies-metrizable.md). For example, take the [rational numbers](../rationals/index.md) in any enumeration. They are [not weakly locally compact](../rationals/weakly-locally-compact.md), so cannot be [discrete](../../theorems/discrete-implies-weakly-locally-compact.md). A [locally connected totally disconnected space is discrete](../../theorems/locally-connected-totally-disconnected-implies-discrete.md), so the rationals are not locally connected.
+
+## Description
+
+The marked lines exhaust the space, making it [path connected](../../families/pinched-cylinders/values/path-connected.md). Below height zero the product topology prevents both [local connectedness](../../families/pinched-cylinders/values/not-locally-connected.md) and [weak local compactness](../../families/pinched-cylinders/values/not-weakly-locally-compact.md). The space is [perfectly normal](../../families/pinched-cylinders/values/perfectly-normal.md) and [$\sigma$-compact](../../families/pinched-cylinders/values/sigma-compact.md).
