@@ -48,7 +48,7 @@ theorem seen_out (hc : C.Sound f δ) (hs : C.Pattern i s)
   have hi := K.ord.isTransitive _ (c.inside n hn)
   have hc' := hc.cut hi
   have ht' := trans hT ht
-  rw [h.seen_seeded (seeded_step K c hT hD) hc hs hn hα ht hg, happens_start]
+  rw [h.seen_seeded (seeded_step K c hT hD) hc hs hn hα ht hg, CaptureBorel.happens_start]
   refine or_congr (exists_congr fun F ↦ and_congr_right fun hF ↦ ?_) Iff.rfl
   have he := plain_mem K.poset (C.sys.tail K.mem) hT _ (trans hD hF)
   exact (I.seen_joint hg hp hc' ht' (I.rho_code K hT he)).symm.trans

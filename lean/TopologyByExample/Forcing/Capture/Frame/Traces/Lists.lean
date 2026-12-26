@@ -48,22 +48,22 @@ theorem slaloms_mem (hy : Y ∈ V) (hw : Width V w γ) : slaloms V Y w ∈ V :=
 
 /-- On late distinct tuples a countable family suffices. -/
 theorem Words.late_lists (h : Words V c.X m Y H F) (hm : m ∈ ZFSet.omega)
-    (hH : Capture.Trace.Alphabet V Y H) (hw : Width V w γ)
+    (hy : Y ∈ V) (hH : CountablyMany V Y H) (hw : Width V w γ)
     (hg : Grows w) (h₁ : ∀ n, 1 ≤ w n) :
     ∃ L ∈ V, L ⊆ slaloms V Y w ∧ IsCountableIn V L ∧ ∃ β ∈ aleph1In V,
       ∀ t, Late c m β t → ∃ S ∈ L, apply F t ⊆ S := by
   obtain ⟨l, rfl⟩ := mem_omega_iff.mp hm
   have hv := trans (omega_mem (M := V)) hm
   have h1 := aleph1In_mem (M := V)
-  have hs := slaloms_mem hH.values hw
+  have hs := slaloms_mem hy hw
   have hp := c.forest.mem_power.mp (c.forest.power l).one_mem_P
   have hd := def_captured c hv h.mem
   let R p S := ∃ α ∈ aleph1In V, Captured c (zfNat l) F p S α
   have hr : Definable2 V R := by unfold R; zfdef [hd]
   have hr' : Definable1 V fun p ↦ ∃ S ∈ slaloms V Y w, R p S := by zfdef [hr]
   obtain ⟨E, he, hc, he', α, hα, hcover⟩ := cover_dense c hm hp hr' fun _ hq _ ↦ by
-    obtain ⟨r, hf, hle, S, hs, h⟩ := h.rectangle hm hH hq hw hg h₁
-    exact ⟨_, hf, hle, S, (mem_slaloms hH.values).mpr hs, h⟩
+    obtain ⟨r, hf, hle, S, hs, h⟩ := h.rectangle hm hy hH hq hw hg h₁
+    exact ⟨_, hf, hle, S, (mem_slaloms hy).mpr hs, h⟩
   obtain ⟨f, hf, hff, h⟩ := exists_selector_of_definable he hs hr fun _ hd ↦ (he' _ hd).2
   have hi : Definable2 V fun d ξ ↦ Captured c (zfNat l) F d (apply f d) ξ := by
     zfdef [hd, def_app, app_mem]
@@ -78,28 +78,16 @@ theorem Words.late_lists (h : Words V c.X m Y H F) (hm : m ∈ ZFSet.omega)
   exact ⟨_, mem_ran.mpr ⟨_, graph hff hd⟩,
     h _ (ht.earlier (sub_stage hδ (sub_stage hδ h₂ hξ))) ho⟩
 
-/-- Simultaneous coverage after substituting variables and countably many constants. -/
-theorem Words.compressed_lists (h : Words V c.X m Y H F)
-    (hm : m ∈ ZFSet.omega) (hn : n ∈ ZFSet.omega)
-    (hd : D ∈ V) (hs : D ⊆ c.X) (hc : IsCountableIn V D) (hy : Y ∈ V) (hw : Width V w γ)
-    (ih : ∀ G, Words V c.X n Y H G → ∃ K ∈ V, K ⊆ slaloms V Y w ∧ IsCountableIn V K ∧
-      ∀ u ∈ tuples V c.X n, ∃ S ∈ K, apply G u ⊆ S) :
-    ∃ L ∈ V, L ⊆ slaloms V Y w ∧ IsCountableIn V L ∧ ∀ σ ∈ patterns m n D,
-      ∃ f ∈ V, Acts V c.X m n σ f ∧
-        ∀ u ∈ tuples V c.X n, ∃ S ∈ L, apply F (apply f u) ⊆ S :=
-  h.compressed_cover c.mem_X hm hn hd hs hc hy (slaloms_mem hy hw)
-    (R := fun W S ↦ W ⊆ S) (by zfdef) ih
-
 /-- Countably many slaloms cover every word in every position. -/
 theorem all_lists (c : Construction V) (hm : m ∈ ZFSet.omega)
-    (hH : Capture.Trace.Alphabet V Y H) (hw : Width V w γ)
+    (hy : Y ∈ V) (hH : CountablyMany V Y H) (hw : Width V w γ)
     (hg : Grows w) (h₁ : ∀ n, 1 ≤ w n) :
     ∀ F, Words V c.X m Y H F → ∃ L ∈ V, L ⊆ slaloms V Y w ∧ IsCountableIn V L ∧
       ∀ t ∈ tuples V c.X m, ∃ S ∈ L, apply F t ⊆ S := by
-  refine cover_of_late c.mem_X hH.values (slaloms_mem hH.values hw)
+  refine cover_of_late c.mem_X hy (slaloms_mem hy hw)
     (R := fun W S ↦ W ⊆ S) (by zfdef) ?_ hm
   intro m hm F h
-  obtain ⟨L, hl, hs, hc, β, hβ, h₀⟩ := h.late_lists hm hH hw hg h₁
+  obtain ⟨L, hl, hs, hc, β, hβ, h₀⟩ := h.late_lists hm hy hH hw hg h₁
   exact ⟨_, hl, hs, hc, _, c.mem_old hβ, c.old_sub hβ, c.count_old hβ,
     fun _ ht he ha ↦ h₀ _ ⟨ht, he, ha⟩⟩
 

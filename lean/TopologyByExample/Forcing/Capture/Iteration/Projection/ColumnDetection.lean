@@ -7,13 +7,15 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.Detection
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideRows
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Projection
 public import TopologyByExample.Forcing.Capture.Steps.Fan.Basic
 import TopologyByExample.Forcing.Capture.Frame.Start.Positive
 
 /-!
-# Detecting positive events with a cover by fan stems
+# Detecting positive events with the guides of fans and cones
 
-A positive event is recognized on a positive set by one of the
+For a panel of cone filters this is its positive projection property.
+For fans, a positive event is recognized on a positive set by one of the
 countably many stems. Any condition with this stem identifies a
 member of the guide cover. Uniqueness of stems implies that this
 guide recognizes all the conditions with that stem.
@@ -68,5 +70,22 @@ theorem CaptureIteration.GuideRows.fan_detection
   obtain ⟨d, hd, h⟩ := hc.cover hp
   have he := hs.unique hp ((g hd).mp h).2
   exact ⟨_, hd, fun q hq hr ↦ (g hd).mpr ⟨hq, he ▸ hr⟩⟩
+
+namespace PositiveCone.Panel
+
+variable {M : Set ZFSet.{u}} [TransitiveModel M] {V : CTM.{u}}
+  {X n Ω W : ZFSet.{u}} {C : PositiveCone V.carrier X n}
+
+/-- A panel of cone guides detects possible positive interpretations. -/
+theorem detection (h : C.Panel M Ω W) (hr : X ⊆ omegaFunsIn V.carrier)
+    (hc : TraceCCC V.carrier X) (hs : Sections V.carrier X) (hf : FreshSections V.carrier X) :
+    GuideDetection C.poset X Ω (fun k p ↦ p ∈ apply W k) := by
+  intro m hm E he hp
+  obtain ⟨k, hk, hh⟩ := h.positive_projection hr hc hs hf hm he hp
+  refine ⟨_, hk, positive_mono hh fun t ht ↦ ?_⟩
+  obtain ⟨ht, p, hpk, hw⟩ := ZFSet.mem_sep.mp ht
+  exact ZFSet.mem_sep.mpr ⟨ht, _, (h.guide _ hk).filter.subset hpk, hpk, hw⟩
+
+end PositiveCone.Panel
 
 end TopologyByExample.Forcing

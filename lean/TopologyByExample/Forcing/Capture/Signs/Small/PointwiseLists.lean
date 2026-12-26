@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.CountableLists
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Lists
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Localization
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 
@@ -52,7 +52,7 @@ theorem stream_lists (h : Base V c.X S)
       apply F (apply f t) ⊆ L := by zfdef [def_app, app_mem, def_tuples, tuples_mem]
   obtain ⟨K, hk, hks, hkc, hh⟩ := h.chart_choices (cntSubsetsIn_mem hs) hd fun m hm f hf ↦ by
     obtain ⟨g, hg, he⟩ := h.words hy hF hm hf
-    obtain ⟨D, hd, hds, hdc, ht⟩ := Origin.all_lists c hm hy hyc hw
+    obtain ⟨D, hd, hds, hdc, ht⟩ := all_lists c hm hy (.of_countable hy hyc) hw
       (fun k ↦ ⟨k, fun _ he ↦ he.step⟩) (fun _ ↦ Nat.succ_pos _) _ hg
     refine ⟨_, (mem_cntSubsetsIn hs).mpr ⟨hd, hds, hdc⟩, fun t ht' ↦ ?_⟩
     rw [← he t ht']

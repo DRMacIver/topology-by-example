@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Projection.Step
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.Operator
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.SeenChanges
 
 /-!
@@ -55,7 +55,8 @@ def seededStep (K : C.Iter f δ) (c : Cuts M.carrier i δ x) (ht : T ∈ M.carri
 /-- The countable-union operator has this form. -/
 theorem seeded_step (K : C.Iter f δ) (c : Cuts M.carrier i δ x) (ht : T ∈ M.carrier)
     (hd : D ∈ M.carrier) :
-    Seeded K c T (step K c ht hd) (fun n ↦ start K T D (apply x n)) :=
+    Seeded K c T (step K c ht hd) (fun n ↦
+      CaptureBorel.start K (plain K.poset (C.sys.tail K.mem) T) T D (apply x n)) :=
   fun _ _ ↦ rfl
 
 /-- The parameter domain is a finite power and all the initial events are Borel. -/

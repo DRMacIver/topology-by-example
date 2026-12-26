@@ -25,12 +25,13 @@ universe u
 namespace TopologyByExample.Forcing.CaptureBorel
 
 open TransitiveModel CaptureTraces
+open CohenSymmetry (Internal)
 
 open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureRecurrence
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {R : Requirement.{u}}
   {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L y z v c x U : ZFSet.{u}}
-  {G H : Set ZFSet.{u}} {K : C.Iter f δ} {I : C.Iter f i}
+  {G H : Set ZFSet.{u}} {K : C.Iter f δ} {I : C.Iter f i} {e : ZFSet.{u} → ZFSet.{u}}
 
 /-- Read the next layer and project it back one cut. -/
 def back (K : C.Iter f δ) (h : Cuts M.carrier i δ x) (T A n : ZFSet.{u}) :=
@@ -54,25 +55,26 @@ theorem def_back (K : C.Iter f δ) (h : Cuts M.carrier i δ x) (ht : T ∈ M.car
       (orders K h).def_layer ht, (orders K h).layer_mem ht]
 
 /-- The union of the immediate and the transferred events. -/
-def step (K : C.Iter f δ) (h : Cuts M.carrier i δ x) (ht : T ∈ M.carrier)
-    (hd : D ∈ M.carrier) : Step M.carrier where
-  out := fun A n ↦ start K T D (apply x n) ∪ back K h T A n
-  mem := fun _ ha _ hn ↦ union_mem (start_mem K ht hd _ (apply_mem h.mem hn))
+def step (K : C.Iter f δ) (h : Cuts M.carrier i δ x) (he : Internal M.carrier e)
+    (ht : T ∈ M.carrier) (hd : D ∈ M.carrier) : Step M.carrier where
+  out := fun A n ↦ start K e T D (apply x n) ∪ back K h T A n
+  mem := fun _ ha _ hn ↦ union_mem (start_mem K he ht hd _ (apply_mem h.mem hn))
     (back_mem K h ht _ ha _ hn)
   defn := by
     have hx := h.mem
     refine CaptureVertices.definable_op₂ _ (fun _ ha _ hn ↦
-      union_mem (start_mem K ht hd _ (apply_mem h.mem hn)) (back_mem K h ht _ ha _ hn)) ?_
-    have hh : Definable3 M.carrier fun z A n ↦ z ∈ start K T D (apply x n) ∨
+      union_mem (start_mem K he ht hd _ (apply_mem h.mem hn)) (back_mem K h ht _ ha _ hn)) ?_
+    have hh : Definable3 M.carrier fun z A n ↦ z ∈ start K e T D (apply x n) ∨
         z ∈ back K h T A n := by
-      zfdef [def_start K ht hd, start_mem K ht hd, def_back K h ht, back_mem K h ht,
+      zfdef [def_start K he ht hd, start_mem K he ht hd, def_back K h ht, back_mem K h ht,
         apply_def (V := M.carrier), apply_internal (V := M.carrier)]
     exact hh.of_iff fun _ _ ↦ ZFSet.mem_union.symm
 
 /-- Semantics of one step at a tuple. -/
-theorem happens_step {h : Cuts M.carrier i δ x} {ht : T ∈ M.carrier} {hd : D ∈ M.carrier} :
-    Happens ((step K h ht hd).out A n) G t ↔
-      (∃ F ∈ D, Happens (C.rho f (apply x n) δ T F) G t) ∨
+theorem happens_step {h : Cuts M.carrier i δ x} {he : Internal M.carrier e}
+    {ht : T ∈ M.carrier} {hd : D ∈ M.carrier} :
+    Happens ((step K h he ht hd).out A n) G t ↔
+      (∃ F ∈ D, Happens (C.rho f (apply x n) δ T (e F)) G t) ∨
       Happens (back K h T A n) G t :=
   happens_or.trans (or_congr happens_start Iff.rfl)
 
@@ -90,8 +92,25 @@ def Projects (I : C.Iter f i) (K : C.Iter f δ) (X m : ZFSet.{u}) :=
   ∀ E, Borel K.augmented X m E →
     Borel I.augmented X m (C.rho f i δ (tuples M.carrier X m) E)
 
-/-- Hypotheses on the proper initial segments suffice for the recurrence. -/
-theorem laws (K : C.Iter f δ) (h : Cuts M.carrier i δ x)
+/-- Hypotheses on the proper initial segments suffice to preserve Borel arrays. -/
+theorem preserves (K : C.Iter f δ) (h : Cuts M.carrier i δ x) (hi : Internal M.carrier e)
+    (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega)
+    (hd : D ∈ M.carrier) (hcnt : IsCountableIn M.carrier D)
+    (hp : ∀ j, ∀ hj : j ∈ δ, ∀ k, ∀ hk : k ∈ δ, k ⊆ j →
+      Projects (K.stage _ hk) (K.stage _ hj) X m)
+    (he : ∀ F ∈ D, ∀ j, ∀ hj : j ∈ δ,
+      Borel (K.stage _ hj).augmented X m (C.rho f j δ (tuples M.carrier X m) (e F))) :
+    Preserves (orders K h) X m (step K h hi (tuples_mem _ hx _ (trans omega_mem hm)) hd) := by
+  intro A _ ha n hn
+  have hk := h.inside n hn
+  have hj := h.inside _ (next_nat hn)
+  exact Borel.or (start_borel K (K.stage _ hk) hi hx hm hd hcnt fun _ hf ↦ he _ hf _ hk)
+    (hp _ hj _ hk (h.step _ hn) _ (ha _ (next_nat hn))) hx hm
+
+/-- For patterns on the natural numbers, where the augmented orders have the countable
+chain condition, the recurrence satisfies all the laws. -/
+theorem laws {C : Plan M.carrier} (K : C.Iter f δ) (h : Cuts M.carrier i δ x)
+    (hi : Internal M.carrier e)
     (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
     (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega)
     (hd : D ∈ M.carrier) (hcnt : IsCountableIn M.carrier D)
@@ -100,15 +119,10 @@ theorem laws (K : C.Iter f δ) (h : Cuts M.carrier i δ x)
     (hp : ∀ j, ∀ hj : j ∈ δ, ∀ k, ∀ hk : k ∈ δ, k ⊆ j →
       Projects (K.stage _ hk) (K.stage _ hj) X m)
     (he : ∀ F ∈ D, ∀ j, ∀ hj : j ∈ δ,
-      Borel (K.stage _ hj).augmented X m (C.rho f j δ (tuples M.carrier X m) F)) :
-    Laws (orders K h) X m (step K h (tuples_mem _ hx _ (trans omega_mem hm)) hd) := by
+      Borel (K.stage _ hj).augmented X m (C.rho f j δ (tuples M.carrier X m) (e F))) :
+    Laws (orders K h) X m (step K h hi (tuples_mem _ hx _ (trans omega_mem hm)) hd) := by
   refine ⟨hx, hm, fun _ hn ↦ (K.stage _ (h.inside _ hn)).prod_tail_ccc hc,
-    fun _ hn ↦ ht _ (h.inside _ hn), ?_, ?_⟩
-  · intro A _ ha n hn
-    have hi := h.inside n hn
-    have hj := h.inside _ (next_nat hn)
-    exact Borel.or (start_borel K (K.stage _ hi) hx hm hd hcnt fun _ hf ↦ he _ hf _ hi)
-      (hp _ hj _ hi (h.step _ hn) _ (ha _ (next_nat hn))) hx hm
+    fun _ hn ↦ ht _ (h.inside _ hn), preserves K h hi hx hm hd hcnt hp he, ?_⟩
   intro A _ ha B _ hb t hT hle n hn G hg hh
   refine happens_step.mpr ((happens_step.mp hh).imp_right ?_)
   exact rho_mono (K.stage _ (h.inside _ hn)) (K.stage _ (h.inside _ (next_nat hn)))

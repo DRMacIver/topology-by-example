@@ -515,7 +515,6 @@ public import TopologyByExample.Forcing.Capture.Iteration.Basic.ReflectQuotient
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.Guide
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.Maps
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.ReplacementLimit
-public import TopologyByExample.Forcing.Capture.Iteration.Projection.Step
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.TraceLimit
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.WitnessLimit
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.PureHom
@@ -528,7 +527,6 @@ public import TopologyByExample.Forcing.Capture.Models.Trees
 public import TopologyByExample.Forcing.Capture.Signs.Small.Origin
 public import TopologyByExample.Forcing.Capture.Signs.Small.Point
 public import TopologyByExample.Forcing.Capture.Signs.Small.Run
-public import TopologyByExample.Forcing.Capture.Signs.Small.StationTransfer
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Alternative
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Requests
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Words

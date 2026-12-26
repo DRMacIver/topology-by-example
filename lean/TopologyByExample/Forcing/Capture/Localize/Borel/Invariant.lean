@@ -38,7 +38,7 @@ theorem sound (B : C.Built R Z d f δ)
     (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
     {ht : tuples M.carrier X m ∈ M.carrier} {hd : D ∈ M.carrier}
     (he : ∀ F ∈ D, Code B.iter.augmented (tuples M.carrier X m) F)
-    (ha : Solution (orders B.iter h) X m (step B.iter h ht hd) A) :
+    (ha : Solution (orders B.iter h) X m (step B.iter h internal_id ht hd) A) :
     Holds (orders B.iter h) (tuples M.carrier X m) ((orders B.iter h).layer
       (tuples M.carrier X m) A)
       (fun n G ↦ Happens (C.rho f (apply x n) δ (tuples M.carrier X m) (ZFSet.sUnion D)) G) := by
@@ -87,7 +87,7 @@ the solution includes the projection of the next layer. -/
 theorem propagate (B : C.Built R Z d f δ)
     (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
     {ht : tuples M.carrier X m ∈ M.carrier} {hd : D ∈ M.carrier}
-    (ha : Solution (orders B.iter h) X m (step B.iter h ht hd) A)
+    (ha : Solution (orders B.iter h) X m (step B.iter h internal_id ht hd) A)
     (ht' : t ∈ tuples M.carrier X m) :
     (failures B.iter h ht ha.mem).Propagates s t := by
   refine Thread.propagates _ ht ht' ?_

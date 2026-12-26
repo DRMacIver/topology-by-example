@@ -84,7 +84,7 @@ theorem join (hd : D ∈ M.carrier) (hc : IsCountableIn M.carrier D)
   obtain ⟨U, hu, hs, hcnt, hsup⟩ := common_support ht hd hc fun F h ↦
     supported H.ccc (cylinders_basis hx (trans omega_mem hm)) (he F h)
   obtain ⟨x, h, hu⟩ := exists_cuts B.iter.mem B.iter.ord H.limit hi hu hs hcnt
-  obtain ⟨A, ha⟩ := solve (laws B.iter h H.ccc hx hm hd hc H.trace H.projects hp)
+  obtain ⟨A, ha⟩ := solve (laws B.iter h internal_id H.ccc hx hm hd hc H.trace H.projects hp)
   have h₀ : (∅ : ZFSet.{u}) ∈ ZFSet.omega := zfNat_mem_omega 0
   have hfirst : (orders B.iter h).poset ∅ h₀ = I.augmented := by
     have h' := h.first

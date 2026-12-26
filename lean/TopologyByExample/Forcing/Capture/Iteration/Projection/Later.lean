@@ -33,32 +33,6 @@ open CaptureIteration CaptureIteration.Plan CaptureWide
 
 variable {wide : Bool} {C : Plan M.carrier wide} {I : C.Iter f i} {K : C.Iter f δ}
 
-/-- A condition supported on the union of the cuts matches the given
-pattern above one of them, by coherence. -/
-theorem later_match (h : Cuts M.carrier i δ x) (hs : C.Pattern i s)
-    (hp : C.Valid δ p) (hi : i ∈ M.carrier)
-    (hc : ∀ k ∈ dom p, ∃ n ∈ ZFSet.omega, k ∈ apply x n) :
-    ∃ n ∈ ZFSet.omega, Matches (apply x n) δ s p C.indices := by
-  have hu := dom_mem hp.mem
-  have hv := sdiff_mem hu hi
-  have hsub : dom p ⊆ C.κ := hp.dom_eq ▸ C.sys.dom_subset hp.pattern
-  obtain ⟨y, hy, hys, hd⟩ := hs.covers _ hv (interval_sub (fun _ h ↦ h) hsub)
-    (isCountableIn_of_subset hv hu (fun _ hk ↦ (ZFSet.mem_sdiff.mp hk).1) hp.countable)
-  obtain ⟨n, hn, he⟩ := h.finite (C.sys.coherent hp.pattern (mem_onSet.mp hy).1) (by
-    rintro k ⟨m, -, hk, -⟩
-    exact hc _ (hp.dom_eq ▸ mem_dom.mpr ⟨_, hk⟩))
-  refine ⟨n, hn, ?_⟩
-  intro z hz
-  obtain ⟨hv, k, hk, a, rfl⟩ := mem_restrict.mp hz
-  have hk' := (ZFSet.mem_sdiff.mp hk).2
-  have hkp : k ∈ dom p := hp.dom_eq ▸ mem_dom.mpr ⟨_, hv⟩
-  obtain ⟨b, hb⟩ := mem_dom.mp (hd (ZFSet.mem_sdiff.mpr ⟨hkp, fun hki ↦ hk' (h.lower hn hki)⟩))
-  have hab : a = b := by
-    by_contra hne
-    exact hk' (he k ⟨a, b, hv, hb, hne⟩)
-  rw [hab]
-  exact hys hb
-
 /-- Truth of a supported event is witnessed by a condition supported on
 the union of the cuts. -/
 theorem covered (h : Cuts M.carrier i δ x)
@@ -89,7 +63,7 @@ theorem later (h : Cuts M.carrier i δ x) (hs : C.Pattern i s)
       (plain K.poset (C.sys.tail K.mem) T E) t := by
   obtain ⟨p, hp, hf, hc⟩ := covered h hu hd ht hg he ha
   have hi : i ∈ M.carrier := h.first ▸ trans K.mem (h.inside _ (zfNat_mem_omega 0))
-  obtain ⟨n, hn, hm⟩ := later_match h hs (K.mem_iff.mp (hg.subset hp)) hi hc
+  obtain ⟨n, hn, hm⟩ := CaptureBorel.later_match h hs (K.mem_iff.mp (hg.subset hp)) hi hc
   have hv := h.inside n hn
   have h₀ : ∅ ∈ (C.sys.tail K.mem).P := (C.sys.tail K.mem).one_mem_P
   exact ⟨_, hn, p, hg.subset hp, K.cut_mem_project (K.stage _ hv)

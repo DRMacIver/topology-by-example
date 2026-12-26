@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.Determines
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.Later
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.PatternGeneric
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.HasValue
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.BoundLimit
 
@@ -31,6 +32,12 @@ open TransitiveModel CaptureEvents CaptureIteration CaptureIteration.Plan Forcin
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {i j f x s t E : ZFSet.{u}} {J : C.Iter f j}
+  {α : Sort*}
+
+/-- No proper cut containing all entries of the sequence loses information about `v`. -/
+def Determines (J : C.Iter f j) (x : ZFSet.{u}) (v : J.poset.Generics → α) :=
+  ∀ l ∈ j, (∀ n ∈ ZFSet.omega, apply x n ⊆ l) → ∀ a b : J.poset.Generics,
+    C.project l a.val = C.project l b.val → v a = v b
 
 namespace Determines
 
@@ -67,7 +74,7 @@ theorem witness (H : Cuts M.carrier i j x) (hi : C.Pattern i s) (hs : C.Pattern 
   obtain ⟨p, hp, hfp, hc⟩ := covered H (fun _ h ↦ (ZFSet.mem_sep.mp h).2) hU ht y.property
     hF ((e y).mpr hy)
   have hm : i ∈ M.carrier := H.first ▸ trans J.mem (H.inside _ (zfNat_mem_omega 0))
-  obtain ⟨n, hn, ha⟩ := later_match H hi (J.mem_iff.mp (y.property.subset hp)) hm hc
+  obtain ⟨n, hn, ha⟩ := CaptureBorel.later_match H hi (J.mem_iff.mp (y.property.subset hp)) hm hc
   have hv := H.inside n hn
   exact ⟨n, hn, p, y.property.subset hp, J.cut_mem_project (J.stage _ hv)
     (J.ord.isTransitive _ hv) y.property hp, ha, read.mpr hfp⟩
