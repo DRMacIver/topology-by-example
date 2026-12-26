@@ -128,6 +128,14 @@ preserves compactness, T₁ and the Gδ property.
   `OpenProblems.Resolved.FirstScottEquivalence` uses both results to show
   that TBE-OP-6121 and TBE-OP-6120 are equivalent.
 
+### Finite approximation in Scott spaces
+
+`Theorems.CompactBlockers` proves a finite transversal theorem for closed
+sets meeting a compact set of cardinality less than the continuum.
+`Theorems.SmallScott` applies it to principal lower sets, proving sobriety
+for locally compact Scott dcpos of this size and more generally for
+Scott dcpos with neighbourhood bases of upward closures of such compact sets.
+
 ### Compact tests and homeomorphism actions
 
 * `Operators.SumKThree` proves that the compact Hausdorff subspace test
