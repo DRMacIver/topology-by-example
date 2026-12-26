@@ -5,20 +5,23 @@ Authors: Deklan Webster
 -/
 module
 
-import Mathlib.Tactic
+import Mathlib.Data.Fintype.Pigeonhole
+import Mathlib.Tactic.WLOG
+import Mathlib.Tactic.TypeStar
 public import Mathlib.Topology.Baire.LocallyCompactRegular
 public import Mathlib.Topology.LocallyConstant.Basic
 
 /-!
-# Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0058`
+# Finite retractions of compact rooted graphs
 
-Consolidated from 6 open-problem solution module(s).
+The minimum obstruction, concentration, retraction and path arguments
+for the compact graph of components used in dendroid approximation.
 
 This file was consolidated by Antigravity (Google's AI model) working under the direction
-of David R. MacIver, who reviews it and is responsible for it.
+of David R. MacIver. It was moved into the dendroid theory by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
--- Source: TbeOp0058/Minimal.lean
 section _Consolidated_001
 
 /-!
@@ -36,7 +39,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 
 open Set Topology Function
 
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp0058
+namespace TopologyByExample.DendroidTrees
 
 variable {V α : Type} [TopologicalSpace V]
 
@@ -263,12 +266,11 @@ theorem good_of_minimal (h : Minimal (G.Bad c S) K) {L : Set V} (hL : IsClosed L
   exact hn (h.2 (show G.Bad c S L from ⟨hL, hd, hs, hf⟩) hsub)
 
 end RootedGraph
-end TopologyByExample.OpenProblems.Solutions.TbeOp0058
+end TopologyByExample.DendroidTrees
 
 end
 end _Consolidated_001
 
--- Source: TbeOp0058/Concentration.lean
 section _Consolidated_002
 
 /-!
@@ -286,7 +288,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 
 open Set Topology Function
 
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp0058.RootedGraph
+namespace TopologyByExample.DendroidTrees.RootedGraph
 
 variable {V α : Type} [TopologicalSpace V] (G : RootedGraph V)
 
@@ -469,12 +471,11 @@ theorem concentration [ZeroDimensionalSpace V] [TotallySeparatedSpace V] (g : G.
     (fun _ h₁ ↦ ⟨h₁.1, fun e ↦ h₁.2.2 (.inl e)⟩)
     (fun _ h₁ ↦ h₁.1) hcut
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp0058.RootedGraph
+end TopologyByExample.DendroidTrees.RootedGraph
 
 end
 end _Consolidated_002
 
--- Source: TbeOp0058/Leaves.lean
 section _Consolidated_003
 
 /-!
@@ -493,7 +494,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 
 open Set Topology Function TopologicalSpace
 
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp0058.RootedGraph
+namespace TopologyByExample.DendroidTrees.RootedGraph
 
 variable {V : Type} [TopologicalSpace V] {G : RootedGraph V}
 
@@ -644,12 +645,11 @@ theorem abundant_of_no_ray
   have eq := hanti _ _ (ha' n).2.2 e
   exact disjoint_left.mp (hdis (M n)) (ha' n).1.2 (eq.symm ▸ (ha' n).2.1.2)
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp0058.RootedGraph
+end TopologyByExample.DendroidTrees.RootedGraph
 
 end
 end _Consolidated_003
 
--- Source: TbeOp0058/Retraction.lean
 section _Consolidated_004
 
 /-!
@@ -668,7 +668,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 
 open Set Topology
 
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp0058.RootedGraph
+namespace TopologyByExample.DendroidTrees.RootedGraph
 
 variable {V α : Type} [TopologicalSpace V] {G : RootedGraph V} (g : G.Geometry)
     {K S M : Set V} {c : V → α}
@@ -796,12 +796,11 @@ theorem exists_retraction (hc : IsLocallyConstant c) (hs : S.Finite) (hd : G.Dow
   obtain ⟨u, _, hu⟩ := mark_patch g hc hl hs hd ho ha
   exact not_forced g (g.first S u) hu
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp0058.RootedGraph
+end TopologyByExample.DendroidTrees.RootedGraph
 
 end
 end _Consolidated_004
 
--- Source: TbeOp0058/Paths.lean
 section _Consolidated_005
 
 /-!
@@ -819,7 +818,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 
 open Set Topology TopologicalSpace
 
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp0058.RootedGraph
+namespace TopologyByExample.DendroidTrees.RootedGraph
 
 variable {V : Type} [TopologicalSpace V] (G : RootedGraph V)
 
@@ -1146,12 +1145,11 @@ theorem levels : G.ClosedLevels := by
     exact this.false
 
 end Paths
-end TopologyByExample.OpenProblems.Solutions.TbeOp0058.RootedGraph
+end TopologyByExample.DendroidTrees.RootedGraph
 
 end
 end _Consolidated_005
 
--- Source: TbeOp0058/Geometry.lean
 section _Consolidated_006
 
 /-!
@@ -1167,7 +1165,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 
 open Set Topology TopologicalSpace
 
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp0058.RootedGraph
+namespace TopologyByExample.DendroidTrees.RootedGraph
 
 variable {V : Type} [TopologicalSpace V] (G : RootedGraph V)
 
@@ -1299,7 +1297,7 @@ noncomputable def geometry (hc : G.Cuts)
       (fun _ hu _ hv ↦ t.first_edge hd ho hu hv) hp havo)
 
 end Paths
-end TopologyByExample.OpenProblems.Solutions.TbeOp0058.RootedGraph
+end TopologyByExample.DendroidTrees.RootedGraph
 
 end
 end _Consolidated_006

@@ -4121,7 +4121,6 @@ public import TopologyByExample.Theorems.Consolidated.TbeOp0019
 public import TopologyByExample.Theorems.Consolidated.TbeOp0049
 public import TopologyByExample.Theorems.Consolidated.TbeOp0049Part02
 public import TopologyByExample.Theorems.Consolidated.TbeOp0051
-public import TopologyByExample.Theorems.Consolidated.TbeOp0058
 public import TopologyByExample.Theorems.Consolidated.TbeOp0149
 public import TopologyByExample.Theorems.Consolidated.TbeOp0172
 public import TopologyByExample.Theorems.Consolidated.TbeOp0201
@@ -4396,6 +4395,7 @@ public import TopologyByExample.Theorems.DendriteRecognition
 public import TopologyByExample.Theorems.DendriteWeak
 public import TopologyByExample.Theorems.CubeFactor
 public import TopologyByExample.Theorems.DendriteFactor
+public import TopologyByExample.Theorems.DendroidTrees.Retractions
 public import TopologyByExample.Theorems.CurveHomology
 public import TopologyByExample.Theorems.CurveHomologyTransfer
 public import TopologyByExample.Theorems.FiniteDimensionTorsion

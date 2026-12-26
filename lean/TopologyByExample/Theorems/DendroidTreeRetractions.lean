@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.DendroidTrim
-public import TopologyByExample.Theorems.TinyBundle052
+public import TopologyByExample.Theorems.DendriteMaps
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -79,7 +79,7 @@ retractions all of whose values lie on two branches of the ambient space. -/
 theorem twoBranches_retraction {Y : Type} [MetricSpace Y] [Nontrivial Y]
     (hs : ∀ δ : ℝ, 0 < δ → SmallRetraction Y δ) {ε : ℝ} (he : 0 < ε) :
     ∃ f : C(Y, Y), (∀ x, f (f x) = f x) ∧ (∀ x, dist x (f x) < ε) ∧
-      ∀ x, TwoBranches (f x) := by
+      f.Nullhomotopic ∧ ∀ x, TwoBranches (f x) := by
   obtain ⟨a, b, hab⟩ := exists_pair_ne Y
   obtain ⟨T, r, -, hT, hr, hfix, hfib⟩ := hs _ (lt_min (half_pos he) (dist_pos.mpr hab))
   have ht : Nontrivial T := ⟨r a, r b, fun h ↦
@@ -88,7 +88,7 @@ theorem twoBranches_retraction {Y : Type} [MetricSpace Y] [Nontrivial Y]
   have hf : {t : T | IsEnd t}.Finite :=
     hT.2.subset fun t h ↦ (end_iff_arcEnd hD t).mp h
   obtain ⟨u, hu, hdist, hm⟩ := trim hD hf (half_pos he)
-  refine ⟨⟨fun x ↦ u (r x), continuous_subtypeVal.comp (u.continuous.comp hr)⟩, ?_, ?_, ?_⟩
+  refine ⟨⟨fun x ↦ u (r x), continuous_subtypeVal.comp (u.continuous.comp hr)⟩, ?_, ?_, ?_, ?_⟩
   · intro x
     exact congrArg Subtype.val (show u (r (u (r x))) = u (r x) by rw [hfix, hu])
   · intro x
@@ -96,6 +96,9 @@ theorem twoBranches_retraction {Y : Type} [MetricSpace Y] [Nontrivial Y]
     have h₂ : dist (r x : Y) (u (r x) : Y) < ε / 2 := hdist (r x)
     change dist x (u (r x) : Y) < ε
     linarith [dist_triangle x (r x : Y) (u (r x) : Y)]
+  · have := hT.1.contractibleSpace
+    exact ((id_nullhomotopic ↥T).comp_left (u.comp ⟨r, hr⟩)).comp_right
+      ⟨Subtype.val, continuous_subtypeVal⟩
   · intro x
     have h : TwoBranches (u (r x)) :=
       of_not_not fun h ↦ hm _ ((end_iff_no_branches hD _).mpr h)

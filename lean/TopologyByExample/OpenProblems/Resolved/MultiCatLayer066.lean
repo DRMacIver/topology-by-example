@@ -984,7 +984,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 
 open Set Topology unitInterval
 open TopologyByExample.OpenProblems.PearlTopologyProceedings2
-open TopologyByExample.OpenProblems.Solutions.TbeOp0058
+open TopologyByExample.DendroidTrees
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp0718
 

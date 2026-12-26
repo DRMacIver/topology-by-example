@@ -7,8 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.HoustonAndNadlerContinua
 import TopologyByExample.OpenProblems.Resolved.Basic
-import TopologyByExample.OpenProblems.Resolved.Opit2Ch18To37Part02
-public import TopologyByExample.Theorems.DendroidTreeRetractions
+public import TopologyByExample.Theorems.DendroidTrees.Approximation
 
 /-!
 # Unstable points of contractible curves
@@ -30,18 +29,15 @@ open scoped unitInterval
 
 open HoustonAndNadlerContinua
 
-
 /-- Every endpoint of any dendroid is unstable for the identity. -/
 theorem dendroid_unstable {X : Type} [MetricSpace X] (hX : IsDendroid X)
     {e : X} (he : Dendroids.IsEnd e) : IsUnstableMapAt (id : X → X) e := by
-  have : Nontrivial X := hX.1.1.1
   refine ⟨continuous_id, fun ε hε ↦ ?_⟩
-  obtain ⟨f, -, hf, hb⟩ := Dendroids.twoBranches_retraction (Y := X)
-    (Solutions.TbeOp0058.knaster X hX) hε
+  obtain ⟨f, -, hf, -, hb⟩ := Dendroids.avoid_endpoints hX hε
   refine ⟨f, f.continuous, hf, ?_⟩
   rintro ⟨x, hx⟩
   change f x = e at hx
-  exact (Dendroids.end_iff_no_branches hX e).mp he (hx ▸ hb x)
+  exact hb x (hx.symm ▸ he)
 
 /-- Every contractible curve has an unstable point. -/
 theorem kuperbergContractibleCurveHasUnstablePoint :
