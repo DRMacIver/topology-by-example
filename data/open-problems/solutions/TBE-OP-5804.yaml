@@ -1,19 +1,37 @@
 problem_id: TBE-OP-5804
-resolution: consistent
-side: consistent_not
-date: "2026-12-14"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Claude Code"
-model: "Claude Fable 5.2 / Claude Opus"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5804"
-forcing_declaration: "TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC"
-points: 0
-points_waived: true
-notes: >-
-  From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
-  already follows from a library theorem under a certified axiom. Under diamond for stationary
-  systems, the theorem
-  TopologyByExample.CompactHausdorff.diamondStat_corsonCompact_completelyNormal_hereditarilyParacompact
-  excludes every such space, so the nonexistence is consistent (half award); whether such a space
-  can exist is still open.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5804"
+    forcing_declaration: "TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
+      already follows from a library theorem under a certified axiom. Under diamond for stationary
+      systems, the theorem
+      TopologyByExample.CompactHausdorff.diamondStat_corsonCompact_completelyNormal_hereditarilyParacompact
+      excludes every such space, so the nonexistence is consistent (half award); whether such a space
+      can exist is still open.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.LadderCones.op5804_of_ladderPrinciple
+    forcing_declaration: TopologyByExample.LadderCones.ladderPrincipleConsistentWithZFC
+    points: 120
+    notes: >-
+      The clopen family separating points of the ladder compactification is point-finite. A
+      maximal support in the closure of any nonempty subset gives an isolated point of the
+      subset. Adjoin the Fort compactum on a discrete set of cardinality two to the
+      continuum to raise the weight. The sum is scattered, completely normal and Eberlein
+      and retains a nonparacompact subspace. This gives existence opposite the earlier
+      exclusion under diamond for stationary systems.
