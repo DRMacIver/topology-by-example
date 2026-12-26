@@ -737,6 +737,10 @@ contraction properties. `Theorems/CrossFanStars.lean` gives a star-finite
 refinement when the nonisolated points lie in a compact set.
 `Theorems/DiscreteCompactTest.lean` extracts a compact Hausdorff test from
 a convergent sequence in a well-filtered T₁ space.
+`Spaces/FinitePuncture.lean` gives a sequentially discrete space failing
+well-filteredness from an infinite compact sequentially discrete space.
+The construction preserves countable tightness, hereditary separability
+and the absence of a copy of βℕ.
 `Theorems/CechCompleteSelection.lean` obtains compact neighbourhoods from
 Čech completeness and k-Menger selections.
 

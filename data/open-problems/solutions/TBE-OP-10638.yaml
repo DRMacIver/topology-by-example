@@ -1,0 +1,15 @@
+problem_id: TBE-OP-10638
+resolution: equivalent
+equivalent_to: TBE-OP-10095
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op10638_iff_op10095
+points: 10
+notes: >-
+  Take uncountably many disjoint copies of a hereditarily paracompact sequentially
+  discrete space failing total disconnectedness. Every countable set misses an entire
+  copy and therefore fails to disperse the sum. Conversely, the empty set disperses any
+  totally disconnected space. Existence remains open as TBE-OP-10095.
