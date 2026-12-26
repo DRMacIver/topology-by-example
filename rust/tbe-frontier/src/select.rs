@@ -4,7 +4,7 @@
 use crate::bitset::ProfileColumns;
 use crate::dag::{antichain_for_mask, ReachabilityDag};
 use crate::mine::PropertyCounts;
-use crate::pool::{exact_closure, solver_from_clauses, BuiltPool};
+use crate::pool::{checked_gap_closure, exact_closure, solver_from_clauses, BuiltPool};
 use crate::score::CompiledScorer;
 use crate::screen::{query_triple_clean, ScreenedReserve, ScreenedTriple};
 use rayon::prelude::*;
@@ -303,13 +303,8 @@ pub fn verify_portfolio(
         || solver_from_clauses(n, &pool.zfc_clauses),
         |sat, item| {
             let q = &item.lits;
-            if !(2..=6).contains(&q.len())
-                || q.iter().any(|&l| l as usize >= 2 * n)
-                || q.windows(2).any(|w| w[0] / 2 >= w[1] / 2)
-                || pool.excluded_queries.binary_search(q).is_ok()
-                || !cols.is_minimal_gap(q)
-                || exact_closure(sat, n, q).as_ref()
-                    != Some(&reserve.triples[item.reserve_index].closure)
+            if checked_gap_closure(pool, &cols, sat, q).as_ref()
+                != Some(&reserve.triples[item.reserve_index].closure)
             {
                 return Err(format!(
                     "failed gap or closure check at rank {}",

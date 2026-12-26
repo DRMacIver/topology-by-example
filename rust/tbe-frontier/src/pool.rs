@@ -1,6 +1,6 @@
 //! Baseline profile pool construction, exact SAT closure, and deduplication.
 
-use crate::bitset::{lit_code, LitBits};
+use crate::bitset::{lit_code, LitBits, ProfileColumns};
 use crate::shadow::ShadowOverlay;
 use rayon::prelude::*;
 use rustc_hash::{FxHashMap, FxHashSet};
@@ -99,6 +99,29 @@ pub fn exact_closure(sat: &mut SatSolver, n_props: usize, seed: &[u16]) -> Optio
         bits.set(lit_code(v, val) as usize);
     }
     Some(bits)
+}
+
+/// The same check applies before publication and on replaying the signed
+/// conditions in the standalone archive. A SAT closure alone is insufficient.
+pub fn checked_gap_closure(
+    pool: &BuiltPool,
+    cols: &ProfileColumns,
+    sat: &mut SatSolver,
+    q: &[u16],
+) -> Option<LitBits> {
+    let n = pool.prop_ids.len();
+    if !(2..=6).contains(&q.len())
+        || q.iter().any(|&l| l as usize >= 2 * n)
+        || q.windows(2).any(|w| w[0] / 2 >= w[1] / 2)
+        || pool
+            .excluded_queries
+            .binary_search_by(|x| x.as_slice().cmp(q))
+            .is_ok()
+        || !cols.is_minimal_gap(q)
+    {
+        return None;
+    }
+    exact_closure(sat, n, q)
 }
 
 /// Fast unit-propagation closure (sound lower bound on exact closure).

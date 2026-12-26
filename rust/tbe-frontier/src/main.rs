@@ -5,7 +5,9 @@ use std::fs;
 use std::path::Path;
 use tbe_frontier::audit::{draw_blind_sample, summarize_audit, AuditDraw, AuditRating};
 use tbe_frontier::dag::{build_dag, ReachabilityDag};
-use tbe_frontier::export::{export_bundle, verify_bundle, ExportConfig, PropertyExportMeta};
+use tbe_frontier::export::{
+    export_bundle, score_release, verify_bundle, ExportConfig, PropertyExportMeta,
+};
 use tbe_frontier::mine::{filter_mined, mine_combined, ClosureFilter, MineFilter, MinedGaps};
 use tbe_frontier::pool::{
     build_pool, exact_closure, solver_from_clauses, BuiltPool, ExtraPoolInput,
@@ -97,7 +99,7 @@ fn run() -> Result<(), String> {
     let args: Vec<String> = std::env::args().collect();
     if args.len() < 2 {
         return Err(
-            "Usage: tbe-frontier <build-pool|mine|filter-mined|sample-mined|sweep-mined|screen|reserves-to-mined|merge-reserves|dag|select|deep-verify|verify-portfolio|sweep|shadow-check|shadow-impact|dump-closures|audit-draw|audit-report|export|verify> [flags]"
+            "Usage: tbe-frontier <build-pool|mine|filter-mined|sample-mined|sweep-mined|screen|reserves-to-mined|merge-reserves|dag|select|deep-verify|verify-portfolio|sweep|shadow-check|shadow-impact|dump-closures|audit-draw|audit-report|export|verify|score-release> [flags]"
                 .into(),
         );
     }
@@ -841,6 +843,18 @@ fn run() -> Result<(), String> {
                 "verified {} v{}: {} questions, zero_shadow={}",
                 man.dataset_id, man.version, man.question_count, man.zero_shadow
             );
+        }
+        "score-release" => {
+            let dir = get_arg(rest, "--dir").ok_or("missing --dir")?;
+            let pool: BuiltPool = load_bin(&get_arg(rest, "--pool").ok_or("missing --pool")?)?;
+            let model = get_arg(rest, "--model-json").ok_or("missing --model-json")?;
+            let scorer = CompiledScorer::from_json_file(
+                Path::new(&model),
+                &pool.prop_ids,
+                &pool.kb_fingerprint,
+            )?;
+            let items = score_release(Path::new(&dir), &pool, &scorer)?;
+            serde_json::to_writer(std::io::stdout().lock(), &items).map_err(|e| e.to_string())?;
         }
         "dump-closures" => {
             let pool_path = get_arg(rest, "--pool").ok_or("missing --pool")?;

@@ -5,8 +5,12 @@
 //!   README.md, LICENSE, CITATION.bib, CANARY.txt, manifest.json,
 //!   properties.json, questions.jsonl, questions.csv
 
+use crate::bitset::ProfileColumns;
+use crate::pool::{checked_gap_closure, solver_from_clauses, BuiltPool};
+use crate::score::CompiledScorer;
 use crate::screen::format_lit;
 use crate::select::SelectedPortfolio;
+use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
@@ -358,6 +362,13 @@ direction of David R. MacIver.
 
 /// Verify an exported bundle directory: check manifest checksums, uniqueness, and zero-shadow flag.
 pub fn verify_bundle(dir: &Path, require_zero_shadow: bool) -> Result<ReleaseManifest, String> {
+    read_bundle(dir, require_zero_shadow).map(|(manifest, _)| manifest)
+}
+
+fn read_bundle(
+    dir: &Path,
+    require_zero_shadow: bool,
+) -> Result<(ReleaseManifest, Vec<QuestionRow>), String> {
     let expected: BTreeSet<_> = PAYLOAD.into_iter().chain(["manifest.json"]).collect();
     let mut names = BTreeSet::new();
     for entry in fs::read_dir(dir).map_err(|e| e.to_string())? {
@@ -407,6 +418,7 @@ pub fn verify_bundle(dir: &Path, require_zero_shadow: bool) -> Result<ReleaseMan
     let mut used = BTreeSet::new();
     let mut queries = BTreeSet::new();
     let mut csv = String::from(CSV_HEADER);
+    let mut rows = Vec::new();
     for (i, line) in read("questions.jsonl")?.lines().enumerate() {
         let row: QuestionRow = serde_json::from_str(line).map_err(|e| format!("bad JSONL: {e}"))?;
         let expected = render_question(
@@ -427,6 +439,7 @@ pub fn verify_bundle(dir: &Path, require_zero_shadow: bool) -> Result<ReleaseMan
                 .map(|lit| lit.trim_start_matches('~').to_string()),
         );
         csv.push_str(&csv_line(&row));
+        rows.push(row);
     }
     if queries.is_empty() || queries.len() != man.question_count || read("questions.csv")? != csv {
         return Err("question count or CSV mismatch".into());
@@ -434,7 +447,70 @@ pub fn verify_bundle(dir: &Path, require_zero_shadow: bool) -> Result<ReleaseMan
     if props.len() != man.property_count || used.len() != props.len() {
         return Err("property count mismatch".into());
     }
-    Ok(man)
+    Ok((man, rows))
+}
+
+/// Public inputs suffice to reconstruct the stratified draw. Scores and
+/// training labels are deliberately absent from the eight release files.
+#[derive(Serialize)]
+pub struct ScoredQuestion {
+    order_rank: usize,
+    lits: Vec<u16>,
+    p_strict_unsolved: f64,
+}
+
+/// Check minimality and same-space implications on a released set. Paths
+/// through other candidates still require the original full reserve graph.
+pub fn score_release(
+    dir: &Path,
+    pool: &BuiltPool,
+    scorer: &CompiledScorer,
+) -> Result<Vec<ScoredQuestion>, String> {
+    let (man, rows) = read_bundle(dir, true)?;
+    if !pool.zero_shadow || man.kb_fingerprint != pool.kb_fingerprint {
+        return Err("release and pool do not match".into());
+    }
+    let n = pool.prop_ids.len();
+    let codes: BTreeMap<_, _> = (0..2 * n)
+        .map(|l| (format_lit(&pool.prop_ids, l as u16), l as u16))
+        .collect();
+    let cols = ProfileColumns::from_bitsets(2 * n, pool.profiles.iter().map(|p| &p.bits));
+    let checked: Vec<_> = rows
+        .par_iter()
+        .map_init(
+            || solver_from_clauses(n, &pool.zfc_clauses),
+            |sat, row| {
+                let lits: Vec<_> = row
+                    .literals
+                    .iter()
+                    .map(|p| {
+                        codes
+                            .get(p)
+                            .copied()
+                            .ok_or_else(|| format!("unknown literal {p}"))
+                    })
+                    .collect::<Result<_, _>>()?;
+                let closure = checked_gap_closure(pool, &cols, sat, &lits)
+                    .ok_or_else(|| format!("failed minimal gap check for {}", row.id))?;
+                let p_strict_unsolved = scorer.p_unsolved(&lits, &closure);
+                Ok((
+                    ScoredQuestion {
+                        order_rank: row.order_rank,
+                        lits,
+                        p_strict_unsolved,
+                    },
+                    closure,
+                ))
+            },
+        )
+        .collect::<Result<_, String>>()?;
+    let closures = ProfileColumns::from_bitsets(2 * n, checked.iter().map(|(_, c)| c));
+    for (i, (item, _)) in checked.iter().enumerate() {
+        if closures.matching_indices(&item.lits) != [i as u32] {
+            return Err(format!("same-space implication to {}", rows[i].id));
+        }
+    }
+    Ok(checked.into_iter().map(|(row, _)| row).collect())
 }
 
 #[cfg(test)]

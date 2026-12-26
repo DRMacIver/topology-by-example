@@ -9,6 +9,9 @@ answer (YES, NO, INDEPENDENT or UNSOLVED). A separate verified boolean records
 whether a proposed resolution passed Lean. The two outcomes are never inferred
 from one another. Only the selection model, without individual labels, is
 needed to run the selector again.
+
+For a draw, --items may also name an unpacked release directory. In that
+case --pool and --model-json reconstruct the scores in release order.
 """
 from __future__ import annotations
 
@@ -33,22 +36,39 @@ def read(path):
 
 def draw(args, portfolio):
     """Stratify the frozen release, then mask scores, ranks and diagnostics."""
-    rows = portfolio["items"]
-    if (len(rows) != 10_000 or len({frozenset(r["lits"]) for r in rows}) != len(rows)
-            or not portfolio["zero_shadow"] or portfolio["metrics"]["comparable_pairs"]):
+    if not portfolio["zero_shadow"] or portfolio["metrics"]["comparable_pairs"]:
         raise ValueError("expected the frozen zero-shadow 10,000-question antichain")
-    if not all(0 < row["p_strict_unsolved"] < 1 for row in rows):
-        raise ValueError("expected a score on every item")
     kb = read(args.kb)
     if kb["fingerprint"] != portfolio["kb_fingerprint"]:
         raise ValueError("input fingerprint mismatch")
+    draw_rows(args, portfolio["items"], kb, read(args.metadata))
+
+
+def draw_release(args):
+    """Reconstruct the same draw without the private screening intermediates."""
+    raw = subprocess.check_output([
+        args.binary, "score-release", "--dir", args.items, "--pool", args.pool,
+        "--model-json", args.model_json,
+    ])
+    kb = read(args.kb)
+    if read(args.items / "manifest.json")["kb_fingerprint"] != kb["fingerprint"]:
+        raise ValueError("input fingerprint mismatch")
+    meta = {p["id"]: p for p in read(args.items / "properties.json")}
+    draw_rows(args, json.loads(raw), kb, meta)
+
+
+def draw_rows(args, rows, kb, meta):
+    if (len(rows) != 10_000 or len({frozenset(r["lits"]) for r in rows}) != len(rows)
+            or any(r["order_rank"] != i for i, r in enumerate(rows, 1))):
+        raise ValueError("expected 10,000 distinct questions in release order")
+    if not all(0 < row["p_strict_unsolved"] < 1 for row in rows):
+        raise ValueError("expected a score on every item")
     prop_ids = [p["id"] for p in kb["properties"]]
     for row in rows:
         lits = row["lits"]
         if (not 2 <= len(lits) <= 6 or len({lit // 2 for lit in lits}) != len(lits)
                 or any(lit < 0 or lit >= 2 * len(prop_ids) for lit in lits)):
             raise ValueError("invalid property codes in portfolio")
-    meta = read(args.metadata)
     ordered = sorted(rows, key=lambda r: r["p_strict_unsolved"])
     rng = random.Random(args.seed)
     sample = []
@@ -62,7 +82,9 @@ def draw(args, portfolio):
     batches = [[] for _ in range(READERS)]
     for bid, (s, reader, row) in enumerate(sample, 1):
         lits = [("~" if lit % 2 else "") + prop_ids[lit // 2] for lit in row["lits"]]
-        key.append(dict(blind_id=bid, stratum=s, reader=reader + 1, literals=lits, **row))
+        key.append(dict(blind_id=bid, stratum=s, reader=reader + 1, literals=lits,
+                        order_rank=row["order_rank"], lits=row["lits"],
+                        p_strict_unsolved=row["p_strict_unsolved"]))
         batches[reader].append(dict(blind_id=bid, literals=lits))
     args.out.mkdir(parents=True, exist_ok=False)
     for i, batch in enumerate(batches, 1):
@@ -282,14 +304,24 @@ def main():
     fit.add_argument("--seed", type=int, default=1773)
     sample = modes.add_parser("draw")
     sample.add_argument("--kb", type=Path, required=True)
-    sample.add_argument("--metadata", type=Path, required=True)
+    sample.add_argument("--metadata", type=Path, help="property metadata for a portfolio JSON file")
+    sample.add_argument("--pool", type=Path, help="compiled pool for an unpacked release")
+    sample.add_argument("--model-json", type=Path, help="fitted model for an unpacked release")
+    sample.add_argument("--binary", type=Path, default=Path("rust/target/release/tbe-frontier"))
     sample.add_argument("--seed", type=int, default=17732601)
     modes.add_parser("audit")
     args = parser.parse_args()
-    items = read(args.items)
     if args.mode == "draw":
-        draw(args, items)
+        if args.items.is_dir():
+            if not args.pool or not args.model_json or args.metadata:
+                parser.error("use --pool and --model-json with the unpacked release")
+            draw_release(args)
+        else:
+            if not args.metadata or args.pool or args.model_json:
+                parser.error("use --metadata with the frozen portfolio")
+            draw(args, read(args.items))
         return
+    items = read(args.items)
     if not args.ratings:
         parser.error("--ratings is required for fit and audit")
     labels = outcomes(items, read(args.ratings))

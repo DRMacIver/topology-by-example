@@ -317,6 +317,22 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     run(*export)
     run("verify", "--dir", exp_dir)
     assert "empty directory" in run(*export, fail=True)
+    # Reconstruct the same scores from the archive, with no reserve or graph.
+    replay = ["score-release", "--dir", exp_dir, "--pool", pool_p, "--model-json", model]
+    scores = json.loads(subprocess.check_output([bin_path, *replay]))
+    original = json.loads(sel_p.read_text())["items"]
+    assert [r["lits"] for r in scores] == [r["lits"] for r in original]
+    assert [r["order_rank"] for r in scores] == [1, 2]
+    assert [r["p_strict_unsolved"] >= 0.8 for r in scores] == [r["lits"] == preferred for r in original]
+    wrong_pool = tmp_path / "wrong.bin"
+    altered = tmp_path / "altered.json"
+    altered.write_text(json.dumps(dict(kb, fingerprint="other")))
+    run("build-pool", "--kb", altered, "--out", wrong_pool)
+    unpinned = tmp_path / "unpinned.json"
+    unpinned.write_text(json.dumps({"strict_solve": dict(intercept=0, weights={})}))
+    assert "release and pool do not match" in run(
+        "score-release", "--dir", exp_dir, "--pool", wrong_pool, "--model-json", unpinned, fail=True,
+    )
     # Must contain ONLY the clean standalone bundle files.
     assert sorted(p.name for p in exp_dir.iterdir()) == [
         "CANARY.txt", "CITATION.bib", "LICENSE", "README.md",
@@ -345,7 +361,7 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
         read_bundle(archive)
 
 
-def test_frontier_calibration_blinds_and_balances_the_validation_draw(tmp_path):
+def test_frontier_calibration_blinds_and_balances_the_validation_draw(tmp_path, monkeypatch):
     calibration = runpy.run_path(str(REPO_ROOT / "tools" / "frontier_calibration.py"))
     args = SimpleNamespace(kb=tmp_path / "kb.json", metadata=tmp_path / "properties.json",
                            seed=17732601, out=tmp_path / "audit")
@@ -353,7 +369,7 @@ def test_frontier_calibration_blinds_and_balances_the_validation_draw(tmp_path):
              for i in range(200)}
     args.kb.write_text(json.dumps(dict(fingerprint="test", properties=[dict(id=p) for p in props])))
     args.metadata.write_text(json.dumps(props))
-    rows = [dict(lits=[2 * (i // 100), 201 + 2 * (i % 100)], order_rank=i + 1,
+    rows = [dict(lits=[2 * (i // 100), 201 + 2 * (i % 100)], order_rank=i + 1, component=i,
                  p_strict_unsolved=(i + 1) / 10_001) for i in range(10_000)]
     portfolio = dict(items=rows, kb_fingerprint="test", zero_shadow=True, metrics=dict(comparable_pairs=0))
     calibration["draw"](args, portfolio)
@@ -372,6 +388,27 @@ def test_frontier_calibration_blinds_and_balances_the_validation_draw(tmp_path):
         for s in range(5):
             assert sum(key[r["blind_id"]]["stratum"] == s for r in batch) == 8
     assert seen == key.keys()
+    # The archive supplies only the ranks, signed conditions and glossary.
+    # Make sure the private key also replays without any selection diagnostics.
+    with pytest.raises(ValueError, match="release order"):
+        calibration["draw"](args, dict(portfolio, items=rows[::-1]))
+    args.items = tmp_path / "release"
+    args.items.mkdir()
+    (args.items / "manifest.json").write_text(json.dumps({"kb_fingerprint": "test"}))
+    (args.items / "properties.json").write_text(json.dumps([dict(id=k, **v) for k, v in props.items()]))
+    args.pool, args.model_json, args.binary = "pool.bin", "model.json", "tbe-frontier"
+
+    def scores(cmd):
+        assert cmd == ["tbe-frontier", "score-release", "--dir", args.items, "--pool", "pool.bin",
+                       "--model-json", "model.json"]
+        return json.dumps([{k: v for k, v in r.items() if k != "component"} for r in rows])
+
+    monkeypatch.setattr(subprocess, "check_output", scores)
+    first, args.out = args.out, tmp_path / "replayed"
+    calibration["draw_release"](args)
+    for path in first.rglob("*"):
+        if path.is_file():
+            assert path.read_bytes() == (args.out / path.relative_to(first)).read_bytes()
     outcomes = calibration["outcomes"]
     ratings = [dict(blind_id=i, answer="UNSOLVED", verified=False) for i in reversed(key)]
     ratings[0].update(answer="YES")
