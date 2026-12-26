@@ -1,0 +1,21 @@
+problem_id: TBE-OP-1084
+resolution: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpIdeal.op1084
+notes: >-
+  No in ZFC. V. V. Tkachuk, Cp-theory in 2022, Questions and Answers
+  in General Topology 41 (2023), Problem 91, p. 126,
+  https://doi.org/10.82665/qagt.41.2_75. Adjoin a point to the discrete
+  set of natural sequences with the eventually bounded sets as the
+  exceptional sets in its neighbourhoods. These sets form a proper
+  sigma-ideal. For a compact set of Baire space parameters, the downward
+  closure under eventual domination has a pointwise upper bound modulo
+  finite errors. The functions taking their value at the extra point
+  outside that downward closure form a compact set. These compact sets
+  give a monotone cover. The function space fails to be Lindelöf and
+  hence is not K-analytic.
