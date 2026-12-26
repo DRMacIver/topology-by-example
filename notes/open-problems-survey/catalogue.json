@@ -67423,8 +67423,8 @@
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gruenhage, Generalized Metrizable Spaces, Sec. 19 (end of section), p. 494",
-      "axioms_or_forcing_note": "ZFC question (vacuously holds above no inaccessible if no strongly inaccessible cardinal exists).",
-      "status_notes": "Van Douwen showed a strongly inaccessible ordinal lacks such a base; Szentmiklóssy withdrew his unpublished claim for smaller cardinals, leaving the question open. Literature check 2026-12-09: reported resolved (yes, in ZFC) by L. Soukup and Z. Szentmiklóssy, Noetherian Properties, Large Cardinals, and Independence Around aleph_omega, arXiv:2512.10854v1 [math.LO], 11 Dec 2025: Theorem 1.1 (p. 2), proved as Theorem 2.10 (pp. 9-11) using Lemmas 2.1-2.4, Main Lemma, Theorems 2.6, 2.9; caveat: unrefereed preprint; not yet formalised here.",
+      "axioms_or_forcing_note": "Proved in ZFC, with no size restriction if there are no strongly inaccessible cardinals.",
+      "status_notes": "Soukup and Szentmiklóssy's affirmative answer (arXiv:2512.10854v1, Theorems 1.1 and 2.10) is formalised, including the local version. A nonisolated point may meet more than one cell in every neighbourhood even when its minimum trace is finite. The proof treats all finite trace sizes before combining the bases.",
       "rank": 2267,
       "id": "TBE-OP-2267"
     },
