@@ -37,8 +37,9 @@ private theorem realised (sh : Bool) : ∃ N : CTM.{u},
     (withQSet false true true true true false false sh).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ InseparableStepsIn N.carrier := by
   obtain ⟨M, hGCH, W, hW, hWT, -⟩ := exists_ctm_gch_souslinPair.{u}
-  obtain ⟨B, G, hG, hU, hc, -, ht, hs, hb, hcov, hQ, hT⟩ :=
-    exists_stems_extension (sh = true) M hGCH ⟨W, hW, hWT⟩
+  obtain ⟨B, hU, h⟩ := exists_stems_extension (sh = true) M hGCH ⟨W, hW, hWT⟩
+  obtain ⟨G, hG, -⟩ := exists_generic M _ (B.poset B.index_top).one_mem_P
+  obtain ⟨hc, -, ht, hs, hb, hcov, hQ, hT⟩ := h G hG
   have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb
   have hn := mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb
   exact ⟨M.extend _ hG, (InvariantValues.of_large (iff_of_false Bool.false_ne_true hs)

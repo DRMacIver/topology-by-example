@@ -46,7 +46,7 @@ open TransitiveModel Hechler
 uncountable `Q`-set and `𝔰 = ℵ₁ < 𝔟, cov(ℳ)`. The iterands are described by `Book.UsesStems`. -/
 theorem exists_stems_extension (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     (hT : ExistsBinarySouslinTreeIn M.carrier) :
-    ∃ (B : Book M) (G : Set ZFSet.{u}) (hG : IsGeneric (B.poset B.index_top) G), B.UsesStems ∧
+    ∃ B : Book M, B.UsesStems ∧ ∀ G (hG : IsGeneric (B.poset B.index_top) G),
       ContinuumEqAleph2In (M.extend _ hG).carrier ∧
       PowerAleph1EqContinuumIn (M.extend _ hG).carrier ∧
       SplittingNumberEqAleph1In (M.extend _ hG).carrier ∧
@@ -63,7 +63,16 @@ theorem exists_stems_extension (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.carrier)
   have hκ := ZFSet.mem_insert (aleph2In M.carrier) (aleph2In M.carrier)
   let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) hκ
   have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ hκ
-  obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
+  have hU : (⟨b, hb, hbf⟩ : Book M).UsesStems := fun β hβ K hK ↦ by
+    have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
+    have hBK := hsub hB.B_mem
+    rcases hbook β hβ with h | h | ⟨F₀, hF₀, h⟩
+    · exact .inl (h K hK).2.traces
+    · exact .inr (.inl (h K hK))
+    · have hS := fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hsub hF₀
+        (genericSet_mem_genericExtension _ hK.toIsFilter)
+      exact .inr (.inr ⟨_, small_mem hBK hS, fun φ hφ ψ hψ ↦ union_small hφ hψ, h K hK⟩)
+  refine ⟨⟨b, hb, hbf⟩, hU, fun G hG ↦ ?_⟩
   let N := (M.extend P hG).carrier
   have hsN : M.carrier ⊆ N := subset_genericExtension P hG.one_mem
   have hsplit := eventuallySplits_mixed M hb hbf hA hs (fun β hβ ↦ by
@@ -82,16 +91,7 @@ theorem exists_stems_extension (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hnCH
   obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
     hGCH hG
-  have hU : (⟨b, hb, hbf⟩ : Book M).UsesStems := fun β hβ K hK ↦ by
-    have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-    have hBK := hsub hB.B_mem
-    rcases hbook β hβ with h | h | ⟨F₀, hF₀, h⟩
-    · exact .inl (h K hK).2.traces
-    · exact .inr (.inl (h K hK))
-    · have hS := fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hsub hF₀
-        (genericSet_mem_genericExtension _ hK.toIsFilter)
-      exact .inr (.inr ⟨_, small_mem hBK hS, fun φ hφ ψ hψ ↦ union_small hφ hψ, h K hK⟩)
-  refine ⟨⟨b, hb, hbf⟩, G, hG, hU, ⟨h2, h0⟩,
+  refine ⟨⟨h2, h0⟩,
     hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
       h1 h2, hsplit.splittingNumberEqAleph1In (hsN hA), hBn, hC,
     existsQSetIn M hb hbf hB (fun T R h ↦ h.2.refl) hsep hG,
@@ -115,7 +115,8 @@ theorem exists_ctm_qset (s : Prop) :
       ¬ MeagreCoveringEqAleph1In N.carrier ∧ ExistsQSetIn N.carrier ∧
       (s ↔ ¬ ExistsBinarySouslinTreeIn N.carrier) := by
   obtain ⟨M, hGCH, W, hW, hWT, -⟩ := exists_ctm_gch_souslinPair.{u}
-  obtain ⟨B, G, hG, -, h⟩ := exists_stems_extension s M hGCH ⟨W, hW, hWT⟩
-  exact ⟨_, h⟩
+  obtain ⟨B, -, h⟩ := exists_stems_extension s M hGCH ⟨W, hW, hWT⟩
+  obtain ⟨G, hG, -⟩ := exists_generic M _ (B.poset B.index_top).one_mem_P
+  exact ⟨_, h G hG⟩
 
 end TopologyByExample.Forcing.Avoid

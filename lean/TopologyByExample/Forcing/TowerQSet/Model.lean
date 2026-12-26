@@ -82,7 +82,7 @@ private theorem robust_stage (M : CTM.{u}) (hCH : CHIn M.carrier) {book A B α :
 uncountable `Q`-set and `𝔱 = ℵ₁ < 𝔰, 𝔟, cov(ℳ)`. The iterands are described by `Book.UsesStems`. -/
 theorem exists_stems_extension (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     (hT : ExistsBinarySouslinTreeIn M.carrier) :
-    ∃ (B : Book M) (G : Set ZFSet.{u}) (hG : IsGeneric (B.poset B.index_top) G), B.UsesStems ∧
+    ∃ B : Book M, B.UsesStems ∧ ∀ G (hG : IsGeneric (B.poset B.index_top) G),
       ContinuumEqAleph2In (M.extend _ hG).carrier ∧
       PowerAleph1EqContinuumIn (M.extend _ hG).carrier ∧
       TowerNumberEqAleph1In (M.extend _ hG).carrier ∧
@@ -100,9 +100,6 @@ theorem exists_stems_extension (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.carrier)
   have hκ := ZFSet.mem_insert (aleph2In M.carrier) (aleph2In M.carrier)
   let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) hκ
   have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ hκ
-  obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
-  let N := (M.extend P hG).carrier
-  have hsN : M.carrier ⊆ N := subset_genericExtension P hG.one_mem
   have hstage := narrow_iteration M hb hbf hA hnar fun β hβ ↦ by
     have hF := apply_mem_codomain hbf hβ
     rcases hbook β hβ with h | h
@@ -111,16 +108,6 @@ theorem exists_stems_extension (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     rcases h with h | ⟨F₀, hF₀, h⟩ | h
     exacts [(h.stageGood M hb hbf hF).1, (h.stageGood M hb hbf hB.B_mem hF₀ hF).1,
       (h.stageGood M hb hbf hF).1]
-  have ht := (hstage _ hκ G hG).towerNumberEqAleph1In hsN (ccc_aleph1In_eq M P hccc hG) hT₀ hTt hTA
-  obtain ⟨hBn, hC⟩ :=
-    HechlerSouslin.not_bounding_and_not_meagreCovering M hb hbf hA₀ hs₀ hcof hG
-  have hS := not_splittingNumberEqAleph1In M hCH hb hbf hA (fun α hα K hK ↦ hstage α _ K hK)
-    hcofP hG
-  have hnCH : ¬ CHIn N := fun h ↦ hBn (chIn_implies_boundingNumberEqAleph1In h)
-  have h2 : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hnCH
-  obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
-    hGCH hG
   have hU : (⟨b, hb, hbf⟩ : Book M).UsesStems := fun β hβ K hK ↦ by
     have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
     have hBK := hsub hB.B_mem
@@ -133,7 +120,20 @@ theorem exists_stems_extension (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.carrier)
         h K hK⟩)
     · obtain ⟨U, hU, hg, h⟩ := h.exists_good M hb hbf hCH hA hK (hstage β _ K hK)
       exact .inr (.inr ⟨_, dual_mem hU, fun φ hφ ψ hψ ↦ union_dual hg.directed hφ hψ, h⟩)
-  refine ⟨⟨b, hb, hbf⟩, G, hG, hU, ⟨h2, h0⟩,
+  refine ⟨⟨b, hb, hbf⟩, hU, fun G hG ↦ ?_⟩
+  let N := (M.extend P hG).carrier
+  have hsN : M.carrier ⊆ N := subset_genericExtension P hG.one_mem
+  have ht := (hstage _ hκ G hG).towerNumberEqAleph1In hsN (ccc_aleph1In_eq M P hccc hG) hT₀ hTt hTA
+  obtain ⟨hBn, hC⟩ :=
+    HechlerSouslin.not_bounding_and_not_meagreCovering M hb hbf hA₀ hs₀ hcof hG
+  have hS := not_splittingNumberEqAleph1In M hCH hb hbf hA (fun α hα K hK ↦ hstage α _ K hK)
+    hcofP hG
+  have hnCH : ¬ CHIn N := fun h ↦ hBn (chIn_implies_boundingNumberEqAleph1In h)
+  have h2 : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) :=
+    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hnCH
+  obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
+    hGCH hG
+  refine ⟨⟨h2, h0⟩,
     hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
       h1 h2, ht, hS, hBn, hC,
     Avoid.existsQSetIn M hb hbf hB (fun T R h ↦ h.2.refl) hsep hG,
@@ -159,7 +159,8 @@ theorem exists_ctm_qset (s : Prop) :
       ¬ BoundingNumberEqAleph1In N.carrier ∧ ¬ MeagreCoveringEqAleph1In N.carrier ∧
       ExistsQSetIn N.carrier ∧ (s ↔ ¬ ExistsBinarySouslinTreeIn N.carrier) := by
   obtain ⟨M, hGCH, W, hW, hWT, -⟩ := exists_ctm_gch_souslinPair.{u}
-  obtain ⟨B, G, hG, -, h⟩ := exists_stems_extension s M hGCH ⟨W, hW, hWT⟩
-  exact ⟨_, h⟩
+  obtain ⟨B, -, h⟩ := exists_stems_extension s M hGCH ⟨W, hW, hWT⟩
+  obtain ⟨G, hG, -⟩ := exists_generic M _ (B.poset B.index_top).one_mem_P
+  exact ⟨_, h G hG⟩
 
 end TopologyByExample.Forcing.Tower
