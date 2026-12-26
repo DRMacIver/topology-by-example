@@ -84,10 +84,10 @@ structure Service (M : CTM.{u}) (X S Z : ZFSet.{u}) (A : Requirement.{u}) (R : F
   /-- The coded task belongs to the original ground. -/
   parameter : Z ∈ M.carrier
   /-- At each prefix there is an admissible family. -/
-  choose : ∀ {V : CTM.{u}}, Prefix M V X S → ∀ i, ∀ Y ∈ V.carrier,
+  choose : ∀ {V : CTM.{u}}, Prefix M V X S → ∀ i ∈ M.carrier, ∀ Y ∈ V.carrier,
     ∃ W ∈ V.carrier, A.test V.carrier W Z i Y
   /-- Every admissible family serves the task, independently of how it was chosen. -/
-  read : ∀ {V : CTM.{u}}, Prefix M V X S → ∀ i, ∀ Y ∈ V.carrier, ∀ W ∈ V.carrier,
+  read : ∀ {V : CTM.{u}}, Prefix M V X S → ∀ i ∈ M.carrier, ∀ Y ∈ V.carrier, ∀ W ∈ V.carrier,
     A.test V.carrier W Z i Y → ∃ Q, Response M V X S W i Y R Q
 
 end TopologyByExample.Forcing.CaptureWide

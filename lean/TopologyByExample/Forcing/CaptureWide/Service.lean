@@ -49,7 +49,8 @@ theorem atPrefix (hg : IsGeneric I.poset G) : Prefix M (N.extend _ hg) X S :=
 theorem response (hr : Name I.poset r) {W : I.poset.Name} (hs : Serves A W Z i r)
     (hg : IsGeneric I.poset G) :
     ∃ Q, Response M (N.extend _ hg) X S (W.eval hg) i (val G r) R Q :=
-  s.read (s.atPrefix h hc hi k hg) i _ (hr.value hg) _ (W.mem_extend hg) (hs G hg)
+  s.read (s.atPrefix h hc hi k hg) i (trans aleph2In_mem hi) _ (hr.value hg)
+    _ (W.mem_extend hg) (hs G hg)
 
 theorem covers (hr : Name I.poset r) (W : I.poset.Name) (hs : Serves A W Z i r) :
     Covers W := by
@@ -62,7 +63,8 @@ theorem covers (hr : Name I.poset r) (W : I.poset.Name) (hs : Serves A W Z i r) 
 theorem chooseRow (hr : Name I.poset r) :
     ∃ y ∈ N.carrier, y ⊆ triples N.carrier I.poset.P true ∧ PresentsRow A I.poset Z i r y :=
   choose_row k.here.ccc (h.ch hc) (h.prefix_size C hc hi) (h.sub s.parameter) I.mem hr
-    (fun _ hg ↦ s.choose (s.atPrefix h hc hi k hg) i _ (hr.value hg)) (s.covers h hc hi k hr)
+    (fun _ hg ↦ s.choose (s.atPrefix h hc hi k hg) i (trans aleph2In_mem hi) _ (hr.value hg))
+    (s.covers h hc hi k hr)
 
 /-- The guides in each earlier extension still work in any larger preparation
 to which the recursion compares the row. -/

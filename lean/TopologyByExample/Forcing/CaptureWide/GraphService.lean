@@ -79,7 +79,7 @@ theorem graph_service (hb : Base M.carrier X S) (hm : Numbering M.carrier m) :
   base := hb
   parameter := graphParameter_mem D P hb hm
   choose := by
-    intro V h i Y hy
+    intro V h i _ Y hy
     by_cases ht : marker M.carrier ∈ Y
     · obtain ⟨W, hw, hp⟩ := treeChoice_exists h.sub h.base h.full h.ch h.localizes D.scales
         (Y \ {marker M.carrier})
@@ -89,7 +89,7 @@ theorem graph_service (hb : Base M.carrier X S) (hm : Numbering M.carrier m) :
         (h.base.stored h.ch) h.configurations hy (Plan.valid P h.sub h.one h.reals))
     exact ⟨W, hw, (graph_iff D P hb hm h).mpr ⟨fun _ ↦ hp, fun he ↦ (ht he).elim⟩⟩
   read := by
-    intro V h i Y _ W hw ha
+    intro V h i _ Y _ W hw ha
     obtain ⟨hf, ht⟩ := (graph_iff D P hb hm h).mp ha
     by_cases he : marker M.carrier ∈ Y
     · obtain ⟨Q, hg, hr⟩ := (ht he).read h.sub h.base h.full h.ch h.localizes D.scales hw

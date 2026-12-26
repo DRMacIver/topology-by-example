@@ -53,13 +53,17 @@ theorem uniform_fanTest (L : Auxiliary.{u}) : Uniform.{u} fun V _ ρ ↦
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {m U W Z i Y : ZFSet.{u}}
   {L : Auxiliary.{u}}
 
+theorem familyRows_iff (hu : U ∈ V) (hh : IsFamily V U) (hw : W ∈ V) :
+    FanRows V m U W ↔ GuideRows (aleph1In V) W fun d p ↦
+      p ∈ (familySystem hu hh).poset.P ∧ (familySystem hu hh).Stem p (apply m d) := by
+  apply guideRows_iff aleph1In_mem hw
+  · exact fun _ _ _ h ↦ trans (familySystem hu hh).poset.P_mem h.1
+  exact fun _ _ _ hp ↦ tree_iff hu hh hp
+
 theorem fanRows_iff (hu : U ∈ V) (hh : Narrow.IsUltra V U) (hw : W ∈ V) :
     FanRows V m U W ↔ GuideRows (aleph1In V) W fun d p ↦
       p ∈ (CaptureFan.const hu hh).poset.P ∧ (CaptureFan.const hu hh).Stem p (apply m d) := by
-  apply guideRows_iff aleph1In_mem hw
-  · exact fun _ _ _ h ↦ trans (CaptureFan.const hu hh).poset.P_mem h.1
-  intro d _ p hp
-  rw [tree_iff hu (IsFamily.const hh) hp, family_const _ _ hh]
+  rw [familyRows_iff hu (IsFamily.const hh) hw, family_const _ _ hh]
 
 theorem fanTest_exists (hm : Numbering V m)
     (h : ∃ U ∈ V, Narrow.IsUltra V U ∧ Stage L V U Z i Y) :
