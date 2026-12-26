@@ -1,13 +1,29 @@
 problem_id: TBE-OP-7985
-resolution: consistent
-side: consistent
-date: "2026-12-18"
-contributor: "Evgenii Pavlov"
-github: "ep599"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.CompactComplementProfiles.op7985"
-forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
-points: 5
-notes: >-
-  Use the same compact-complement space under diamond as for TBE-OP-7821. Sequential discreteness rules out every injective convergent sequence.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-18"
+    contributor: "Evgenii Pavlov"
+    github: "ep599"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.CompactComplementProfiles.op7985"
+    forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+    points: 5
+    notes: >-
+      Use the same compact-complement space under diamond as for TBE-OP-7821. Sequential discreteness rules out every injective convergent sequence.
+  - resolution: equivalent
+    equivalent_to: TBE-OP-7821
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op7985_iff_op7821
+    points: 5
+    notes: >-
+      Failure of well-filteredness gives an infinite compact subset. Take representatives of
+      the closed points of its Kolmogorov quotient. Choose a chain of infinite closed sets
+      whose total intersection E is finite. Puncturing at E gives a hereditarily separable
+      sequentially discrete witness. The converse follows from sequential discreteness.
+      Existence remains open as TBE-OP-7821.
