@@ -505,6 +505,8 @@ public import TopologyByExample.Forcing.Capture.TestGuide
 public import TopologyByExample.Forcing.CaptureAlignLimit.Last
 public import TopologyByExample.Forcing.CaptureBranch.Requests
 public import TopologyByExample.Forcing.CaptureBranch.Words
+public import TopologyByExample.Forcing.CaptureCone.Array
+public import TopologyByExample.Forcing.CaptureCone.Localization
 public import TopologyByExample.Forcing.CaptureCone.Preservation
 public import TopologyByExample.Forcing.CaptureCone.Tests
 public import TopologyByExample.Forcing.CaptureFibres.Finite
