@@ -12,14 +12,14 @@ import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import all TopologyByExample.Forcing.HechlerIteration.Preserve
 
 /-!
-# Dense systems of neighbourhoods in iterations of σ-centred forcing
+# Dense systems of neighbourhoods in finite support iterations: the steps
 
-Finite support iterations whose stages are σ-centred preserve dense systems of neighbourhoods. The
-proof is by induction on the stage. Suppose that the system is not dense in the extension, and take
-the sequence of conditions of `exists_isBad`. For some generic filter of an earlier stage,
-uncountably many of the conditions have their restriction in the filter. In the extension by that
-filter one finds an uncountable set of pairwise compatible conditions, by the pieces of the last
-stage at a successor and by the Δ-system lemma at a limit.
+Suppose that a system of neighbourhoods is not dense in the extension by a stage of a finite support
+iteration of ccc posets, and take the sequence of conditions of `exists_isBad`. For some generic
+filter of an earlier stage, uncountably many of the conditions have their restriction in the filter
+(`exists_generic_uncountable`). At a successor we describe which of these conditions are compatible.
+At a limit the Δ-system lemma gives uncountably many pairwise compatible conditions. So the system
+is dense in the extension by a limit stage if it is dense in the extensions by the earlier stages.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -32,58 +32,6 @@ universe u
 namespace TopologyByExample.Forcing.SubOstaszewski
 
 open TransitiveModel
-
-section Countable
-
-variable {N : Set ZFSet.{u}} [TransitiveModel N]
-
-/-- A set of the model which is unbounded in `ω₁` is uncountable. -/
-private theorem not_isCountableIn_of_unbounded {A : ZFSet.{u}} (hA : A ∈ N)
-    (hAs : A ⊆ aleph1In N) (h : ∀ b ∈ aleph1In N, ∃ c ∈ A, b ∈ c) : ¬ IsCountableIn N A :=
-  fun hc ↦ by
-    obtain ⟨b, hb, hAb⟩ := exists_bound_of_isCountableIn_aleph1 hA hAs hc
-    obtain ⟨c, hc, hbc⟩ := h b hb
-    exact ZFSet.mem_asymm hbc (hAb c hc)
-
-/-- Among countably many sets which cover an uncountable set of countable ordinals, one meets it in
-an uncountable set. -/
-private theorem exists_uncountable_piece {A I W : ZFSet.{u}} (hA : A ∈ N) (hAs : A ⊆ aleph1In N)
-    (hAc : ¬ IsCountableIn N A) (hI : I ∈ N) (hIc : IsCountableIn N I) (hW : W ∈ N)
-    (h : ∀ c ∈ A, ∃ i ∈ I, ZFSet.pair c i ∈ W) :
-    ∃ i ∈ I, ∃ A' ∈ N, A' ⊆ A ∧ ¬ IsCountableIn N A' ∧ ∀ c ∈ A', ZFSet.pair c i ∈ W := by
-  have h1 := aleph1In_mem (M := N)
-  have hO := isOrdinal_aleph1In (M := N)
-  by_contra hno
-  obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable (M := N)
-    (P := fun i b ↦ ∀ c ∈ A, ZFSet.pair c i ∈ W → c ∈ b) hI h1
-    (((PureDelta0.ball.{u} 2 ((PureDelta0.pair_mem 0 1 4).imp
-      (PureDelta0.mem 0 2))).toDefinable2 (M := N) [A, W] (by simp [hA, hW])).of_iff
-        fun _ _ ↦ Iff.rfl) fun i hi ↦ by
-      have hA' : ZFSet.sep (fun c ↦ ZFSet.pair c i ∈ W) A ∈ N :=
-        sep_mem_of_definable (((PureDelta0.pair_mem.{u} 0 1 2).toDefinable1 (M := N) [i, W] (by
-          simp [hW, trans hI hi])).of_iff fun _ _ ↦ Iff.rfl) hA
-      by_cases hc : IsCountableIn N (ZFSet.sep (fun c ↦ ZFSet.pair c i ∈ W) A)
-      · obtain ⟨b, hb, hs⟩ := exists_bound_of_isCountableIn_aleph1 hA'
-          (ZFSet.sep_subset.trans hAs) hc
-        exact ⟨b, hb, fun c hc h ↦ hs c (ZFSet.mem_sep.mpr ⟨hc, h⟩)⟩
-      · exact (hno ⟨i, hi, _, hA', ZFSet.sep_subset, hc, fun c hc ↦ (ZFSet.mem_sep.mp hc).2⟩).elim
-  have hr : ran f ∈ N := ran_mem hf
-  have hfr : ran f ⊆ aleph1In N := fun y hy ↦ by
-    obtain ⟨x, hx⟩ := mem_ran.mp hy
-    exact (ZFSet.pair_mem_prod.mp (hff.1 hx)).2
-  obtain ⟨b, hb, hs⟩ := exists_bound_of_isCountableIn_aleph1 hr hfr
-    (isCountableIn_of_hasSurjectionIn hr hI ⟨f, hf, ⟨fun p hp ↦ by
-        obtain ⟨s, hs, X, hX, rfl⟩ := ZFSet.mem_prod.mp (hff.1 hp)
-        exact ZFSet.pair_mem_prod.mpr ⟨hs, mem_ran.mpr ⟨s, hp⟩⟩, hff.2⟩, fun X hX ↦ by
-        obtain ⟨s, hs⟩ := mem_ran.mp hX
-        exact ⟨s, (ZFSet.pair_mem_prod.mp (hff.1 hs)).1, hs⟩⟩ hIc)
-  obtain ⟨c, hc, hbc⟩ := unbounded_of_uncountable_aleph1 hA hAs hAc b hb
-  obtain ⟨i, hi, hci⟩ := h c hc
-  exact ZFSet.mem_asymm hbc ((hO.mem hb).isTransitive.mem_trans (hfs i hi c hc hci)
-    (hs _ (mem_ran.mpr ⟨i, pair_apply_mem (isFunction_of_isFunc hff)
-      ((dom_eq_of_isFunc hff).symm ▸ hi)⟩)))
-
-end Countable
 
 /-- Some generic filter of a ccc poset contains uncountably many terms of a sequence of `ω₁`
 conditions, with indices in a given uncountable set. -/
@@ -200,123 +148,6 @@ private theorem compat_succ {β p₁ p₂ ζ : ZFSet.{u}} (hβ : β ∈ aleph2In
 variable {T : ZFSet.{u}} (hT : T ∈ M.carrier)
 
 include hT in
-/-- The successor step. -/
-private theorem isDenseIn_succ {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier)
-    (hδ : insert β β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
-    (hSC : ∀ (hGood : FSStageGood M.carrier β (fsIterLe M.carrier book β) (apply book β))
-      (K : Set ZFSet.{u})
-      (hK : IsGeneric (fsIterPoset M.carrier book hb hbf β (ZFSet.mem_insert_of_mem _ hβ)) K),
-      IsSigmaCentredIn (M.extend _ hK).carrier (fsStagePoset M hb hbf (ZFSet.mem_insert_of_mem _ hβ)
-        (apply_mem_codomain hbf hβ) hGood.1 hK))
-    (ih : ∀ (K : Set ZFSet.{u})
-      (hK : IsGeneric (fsIterPoset M.carrier book hb hbf β (ZFSet.mem_insert_of_mem _ hβ)) K),
-      IsDenseIn (M.extend _ hK).carrier T)
-    {G : Set ZFSet.{u}} (hG : IsGeneric (fsIterPoset M.carrier book hb hbf (insert β β) hδ) G) :
-    IsDenseIn (M.extend _ hG).carrier T := by
-  by_contra hd
-  have hβM : β ∈ M.carrier := trans aleph2In_mem hβ
-  have hδM : insert β β ∈ M.carrier := insert_mem hβM hβM
-  have h1 := aleph1In_mem (M := M.carrier)
-  obtain ⟨ρ, hρ, υ, hυ, hρf, hbad⟩ := exists_isBad M _ (fsIter_hasCCC M hb hbf _ hδ) hG hT hd
-  have hρP {c : ZFSet.{u}} (hc : c ∈ aleph1In M.carrier) :
-      apply ρ c ∈ fsDomain M.carrier (insert β β) := apply_mem_codomain hρf hc
-  have hρp {c : ZFSet.{u}} (hc : c ∈ aleph1In M.carrier) : ZFSet.pair c (apply ρ c) ∈ ρ :=
-    pair_apply_mem (isFunction_of_isFunc hρf) ((dom_eq_of_isFunc hρf).symm ▸ hc)
-  obtain ⟨g, hg, hgf, hgr⟩ := exists_restrict M hδM hβM (fun _ h ↦ ZFSet.mem_insert_of_mem _ h)
-    hρ hρf
-  have hccc := fsIter_hasCCC M hb hbf β (ZFSet.mem_insert_of_mem _ hβ)
-  obtain ⟨K, hK, A, hA, hAs, hAc, hAK⟩ := exists_generic_uncountable M _ hccc h1 subset_rfl
-    not_isCountableIn_aleph1In hg hgf
-  have hκ := ccc_aleph1In_eq M _ hccc hK
-  have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-  have hres {c : ZFSet.{u}} (hc : c ∈ A) : restrict (apply ρ c) β ∈ K := hgr c (hAs hc) ▸ hAK c hc
-  have h0 : (∅ : ZFSet.{u}) ∈ aleph1In M.carrier := omega_subset_aleph1In ZFSet.omega_zero
-  -- it is enough to find an uncountable set of pairwise compatible conditions
-  have key {A' : ZFSet.{u}} (hA' : A' ∈ (M.extend _ hK).carrier) (hs : A' ⊆ A)
-      (hc : ¬ IsCountableIn (M.extend _ hK).carrier A') (hcomp : ∀ c ∈ A', ∀ c' ∈ A',
-        (fsIterPoset M.carrier book hb hbf (insert β β) hδ).Compat (apply ρ c) (apply ρ c')) :
-      False :=
-    IsBad.false (hκ.symm ▸ hbad) (ih K hK) (hsub hυ) hA' (hκ.symm ▸ hs.trans hAs) hc hcomp
-  have hdef {B : ZFSet.{u}} (hB : B ∈ (M.extend _ hK).carrier) :
-      ZFSet.sep (fun c ↦ ∃ p ∈ ran ρ, ZFSet.pair c p ∈ ρ ∧ β ∈ dom p) B
-        ∈ (M.extend _ hK).carrier :=
-    sep_mem_of_definable (((PureDelta0.bex_ran.{u} 1 ((PureDelta0.pair_mem 1 0 2).and
-      (PureDelta0.mem_dom 3 0))).toDefinable1 (M := (M.extend _ hK).carrier) [ρ, β] (by
-        simp [hsub hρ, hsub hβM])).of_iff fun _ _ ↦ Iff.rfl) hB
-  let A₂ := ZFSet.sep (fun c ↦ ∃ p ∈ ran ρ, ZFSet.pair c p ∈ ρ ∧ β ∈ dom p) A
-  have hA₂ : A₂ ∈ (M.extend _ hK).carrier := hdef hA
-  have hA₂m {c : ZFSet.{u}} (hc : c ∈ A) : c ∈ A₂ ↔ β ∈ dom (apply ρ c) := by
-    refine ZFSet.mem_sep.trans ⟨?_, fun h ↦ ⟨hc, _, mem_ran.mpr ⟨c, hρp (hAs hc)⟩, hρp (hAs hc), h⟩⟩
-    rintro ⟨-, p, -, hcp, h⟩
-    rwa [apply_eq_of_mem (isFunction_of_isFunc hρf) hcp]
-  by_cases hcA : IsCountableIn (M.extend _ hK).carrier A₂
-  · -- uncountably many conditions do not have the last coordinate in their domain
-    refine key (sdiff_mem hA hA₂) (fun c hc ↦ (ZFSet.mem_sdiff.mp hc).1) (fun hc ↦ hAc ?_)
-      fun c hc c' hc' ↦ ?_
-    · refine isCountableIn_of_subset hA (union_mem hA₂ (sdiff_mem hA hA₂)) (fun c hc ↦ ?_)
-        (isCountableIn_union hA₂ (sdiff_mem hA hA₂) hcA hc)
-      by_cases h : c ∈ A₂
-      · exact ZFSet.mem_union.mpr (Or.inl h)
-      · exact ZFSet.mem_union.mpr (Or.inr (ZFSet.mem_sdiff.mpr ⟨hc, h⟩))
-    · obtain ⟨hc, h⟩ := ZFSet.mem_sdiff.mp hc
-      obtain ⟨hc', h'⟩ := ZFSet.mem_sdiff.mp hc'
-      exact compat_succ M hb hbf hβ hδ hK (hρP (hAs hc)) (hρP (hAs hc')) (hres hc) (hres hc') h0
-        fun _ ↦ ⟨fun hd ↦ (h ((hA₂m hc).mpr hd)).elim, fun hd ↦ (h' ((hA₂m hc').mpr hd)).elim⟩
-  · by_cases hgood : FSStageGood M.carrier β (fsIterLe M.carrier book β) (apply book β)
-    · obtain ⟨S, hS, hSc, hcen, hcov⟩ := hSC hgood K hK
-      have hval {c : ZFSet.{u}} (hc : c ∈ A₂) :
-          ZFSet.pair β (apply (apply ρ c) β) ∈ apply ρ c ∧
-            apply (apply ρ c) β ∈ aleph1In M.carrier := by
-        have hcA := ZFSet.sep_subset hc
-        obtain ⟨-, hp, hpf, -⟩ := (mem_fsDomain hδM).mp (hρP (hAs hcA))
-        have h := pair_apply_mem hpf ((hA₂m hcA).mp hc)
-        exact ⟨h, (ZFSet.pair_mem_prod.mp (hp h)).2⟩
-      let W := ZFSet.sep (fun z ↦ ∃ c ∈ A₂, ∃ C ∈ S, z = ZFSet.pair c C ∧ ∃ p ∈ ran ρ,
-        ZFSet.pair c p ∈ ρ ∧ ∃ η ∈ C, ZFSet.pair β η ∈ p) (ZFSet.prod A₂ S)
-      have hW : W ∈ (M.extend _ hK).carrier := by
-        have hraw := PureDelta0.bex.{u} 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-          (PureDelta0.bex_ran 5 ((PureDelta0.pair_mem 2 0 6).and (PureDelta0.bex 1
-            (PureDelta0.pair_mem 8 0 1))))))
-        exact sep_mem_of_definable ((hraw.toDefinable1 (M := (M.extend _ hK).carrier)
-          [A₂, S, ρ, β] (by simp [hA₂, hS, hsub hρ, hsub hβM])).of_iff
-            fun _ _ ↦ Iff.rfl) (prod_mem hA₂ hS)
-      obtain ⟨C, hC, A', hA', hA's, hA'c, hA'W⟩ := exists_uncountable_piece hA₂
-        (hκ.symm ▸ ZFSet.sep_subset.trans hAs) hcA hS hSc hW fun c hc ↦ by
-          have hcA := hAs (ZFSet.sep_subset hc)
-          obtain ⟨C, hC, hηC⟩ := hcov _ (hval hc).2
-          exact ⟨C, hC, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hc, hC⟩, c, hc, C, hC, rfl, _,
-            mem_ran.mpr ⟨c, hρp hcA⟩, hρp hcA, _, hηC, (hval hc).1⟩⟩
-      have hA'C {c : ZFSet.{u}} (hc : c ∈ A') : apply (apply ρ c) β ∈ C := by
-        obtain ⟨-, c₀, -, C₀, -, he, p, -, hcp, η, hη, hβη⟩ := ZFSet.mem_sep.mp (hA'W c hc)
-        obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-        have hcA := hAs (ZFSet.sep_subset (hA's hc))
-        rw [apply_eq_of_mem (isFunction_of_isFunc hρf) hcp]
-        have hpf := ((mem_fsDomain hδM).mp (hρP hcA)).2.2.1
-        rw [apply_eq_of_mem (isFunction_of_isFunc hρf) hcp] at hpf
-        rwa [apply_eq_of_mem hpf hβη]
-      refine key hA' (hA's.trans ZFSet.sep_subset) hA'c fun c hc c' hc' ↦ ?_
-      have hcA := ZFSet.sep_subset (hA's hc)
-      have hcA' := ZFSet.sep_subset (hA's hc')
-      have h1M := hsub (trans h1 (hval (hA's hc)).2)
-      have h2M := hsub (trans h1 (hval (hA's hc')).2)
-      obtain ⟨ζ, hζ, hle⟩ := (hcen C hC).2 {apply (apply ρ c) β, apply (apply ρ c') β}
-        (upair_mem h1M h2M) (fun z hz ↦ (ZFSet.mem_pair.mp hz).elim (· ▸ hA'C hc) (· ▸ hA'C hc'))
-        (isFiniteIn_insert h1M (singleton_mem h2M) (by
-          rw [← insert_empty_eq]
-          exact isFiniteIn_insert h2M (empty_mem _) isFiniteIn_empty))
-      have hev {η : ZFSet.{u}} (h : ZFSet.pair ζ η ∈ fsEvalRel M.carrier (apply book β)
-          (genericSet (fsIterPoset M.carrier book hb hbf β (ZFSet.mem_insert_of_mem _ hβ)) K)) :
-          ∃ t ∈ apply (apply book β) (ZFSet.pair ζ η), t ∈ K := by
-        obtain ⟨-, -, t, ht, htK⟩ := mem_fsEvalRel.mp h
-        exact ⟨t, ht, (mem_genericSet hK.subset).mp htK⟩
-      exact compat_succ M hb hbf hβ hδ hK (hρP (hAs hcA)) (hρP (hAs hcA')) (hres hcA) (hres hcA')
-        hζ fun _ ↦ ⟨fun _ ↦ hev (hle _ (ZFSet.mem_pair.mpr (Or.inl rfl))),
-          fun _ ↦ hev (hle _ (ZFSet.mem_pair.mpr (Or.inr rfl)))⟩
-    · refine key hA subset_rfl hAc fun c hc c' hc' ↦ ?_
-      exact compat_succ M hb hbf hβ hδ hK (hρP (hAs hc)) (hρP (hAs hc')) (hres hc) (hres hc') h0
-        fun h ↦ (hgood h).elim
-
-include hT in
 /-- The limit step. -/
 private theorem isDenseIn_limit {α : ZFSet.{u}}
     (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) (hne : α ≠ ∅)
@@ -373,58 +204,6 @@ private theorem isDenseIn_limit {α : ZFSet.{u}}
   refine b3_fsIter_limit_amalgamate hb hbf hα hβα (hρP hc1) (hρP hc1') ?_ (hK.subset hu) hβ hu₁ hu₂
   rw [← hDd hc1, ← hDd hc1', hΔ c (hAs hc) c' (hAs hc') hcc]
   exact hRβ
-
-/-- **Finite support iterations of σ-centred posets preserve the density of a system.** -/
-theorem isDenseIn_iteration (hT : T ∈ M.carrier) (h : IsDenseIn M.carrier T)
-    (hSC : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier)
-      (hGood : FSStageGood M.carrier β (fsIterLe M.carrier book β) (apply book β))
-      (K : Set ZFSet.{u})
-      (hK : IsGeneric (fsIterPoset M.carrier book hb hbf β (ZFSet.mem_insert_of_mem _ hβ)) K),
-      IsSigmaCentredIn (M.extend _ hK).carrier (fsStagePoset M hb hbf (ZFSet.mem_insert_of_mem _ hβ)
-        (apply_mem_codomain hbf hβ) hGood.1 hK))
-    (α : ZFSet.{u}) (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
-    (G : Set ZFSet.{u}) (hG : IsGeneric (fsIterPoset M.carrier book hb hbf α hα) G) :
-    IsDenseIn (M.extend _ hG).carrier T := by
-  induction α using ZFSet.inductionOn generalizing G with
-  | h α ih =>
-    have hαo : ZFSet.IsOrdinal α := FSCond.ordinal hα
-    by_cases h0 : α = ∅
-    · subst h0
-      by_contra hd
-      obtain ⟨ρ, hρ, υ, hυ, hρf, hbad⟩ := exists_isBad M _ (fsIter_hasCCC M hb hbf _ hα) hG hT hd
-      refine hbad.false h hυ aleph1In_mem subset_rfl not_isCountableIn_aleph1In fun c hc c' hc' ↦ ?_
-      have h0 {c : ZFSet.{u}} (hc : c ∈ aleph1In M.carrier) : apply ρ c = ∅ := by
-        have hs := ((mem_fsDomain (empty_mem M.carrier)).mp (apply_mem_codomain hρf hc)).2.1
-        refine (ZFSet.eq_empty _).mpr fun z hz ↦ ?_
-        obtain ⟨γ, hγ, -⟩ := ZFSet.mem_prod.mp (hs hz)
-        exact ZFSet.notMem_empty _ hγ
-      change (fsIterPoset M.carrier book hb hbf ∅ hα).Compat _ _
-      rw [h0 hc, h0 hc']
-      have := (fsIterPoset M.carrier book hb hbf ∅ hα).one_mem_P
-      exact ⟨_, this, ForcingPoset.le_one _ _ this, ForcingPoset.le_one _ _ this⟩
-    by_cases hlim : ∀ β ∈ α, insert β β ∈ α
-    · exact isDenseIn_limit M hb hbf hT hα h0 hlim (fun β hβ ↦ ih β hβ) hG
-    push Not at hlim
-    obtain ⟨β, hβα, hn⟩ := hlim
-    obtain rfl : α = insert β β :=
-      ((ZFSet.mem_insert_iff.mp (FSCond.succ_mem_insert hαo hβα)).resolve_right hn).symm
-    have hβ := FSCond.stage_sub hα hβα
-    exact isDenseIn_succ M hb hbf hT hβ hα (hSC β hβ) (ih β hβα _) hG
-
-/-- Finite support iterations of σ-centred posets preserve dense systems of neighbourhoods. -/
-theorem IsDenseSystemIn.fsIter (hT : T ∈ M.carrier) (h : IsDenseSystemIn M.carrier T)
-    (hSC : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier)
-      (hGood : FSStageGood M.carrier β (fsIterLe M.carrier book β) (apply book β))
-      (K : Set ZFSet.{u})
-      (hK : IsGeneric (fsIterPoset M.carrier book hb hbf β (ZFSet.mem_insert_of_mem _ hβ)) K),
-      IsSigmaCentredIn (M.extend _ hK).carrier (fsStagePoset M hb hbf (ZFSet.mem_insert_of_mem _ hβ)
-        (apply_mem_codomain hbf hβ) hGood.1 hK))
-    {α : ZFSet.{u}} (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
-    {G : Set ZFSet.{u}} (hG : IsGeneric (fsIterPoset M.carrier book hb hbf α hα) G) :
-    IsDenseSystemIn (M.extend _ hG).carrier T :=
-  h.mono (subset_genericExtension _ hG.one_mem)
-    (ccc_aleph1In_eq M _ (fsIter_hasCCC M hb hbf _ hα) hG)
-    (isDenseIn_iteration M hb hbf hT h.2.2.2 hSC α hα G hG)
 
 end Iteration
 

@@ -18,7 +18,8 @@ import all TopologyByExample.Forcing.SubOstaszewski.Iteration
 # Iterations whose stages keep a dense system
 
 If each stage of a finite support iteration of ccc posets keeps a given dense system of
-neighbourhoods, then the system is dense in all extensions by the iteration.
+neighbourhoods, then the system is dense in all extensions by the iteration. In particular finite
+support iterations of `σ`-centred posets preserve dense systems of neighbourhoods.
 
 At a successor let a bad sequence of conditions be given. For some generic filter of the earlier
 stage the restrictions of uncountably many of the conditions belong to the filter. The last
@@ -178,5 +179,18 @@ theorem isDenseIn_of_keeps (hT : T ∈ M.carrier) (h : IsDenseIn M.carrier T)
     have hβ := FSCond.stage_sub hα hβα
     exact isDenseIn_succ_of_keeps hT hβ (fun hgood K hK ↦ hSC β hβ hgood K hK (ih β hβα _ K hK))
       (ih β hβα _) hα hG
+
+/-- **Finite support iterations of `σ`-centred posets preserve dense systems of
+neighbourhoods.** -/
+theorem IsDenseSystemIn.fsIter (h : IsDenseSystemIn M.carrier T) (hT : T ∈ M.carrier)
+    (hSC : ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, ∀ hg : B.Good β, ∀ K,
+      ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K, IsSigmaCentredIn (M.extend _ hK).carrier
+        (fsStagePoset M B.mem B.func (B.index_lt hβ) (Book.name_mem hβ) hg.1 hK))
+    {α : ZFSet.{u}} (hα : B.Index α) {G : Set ZFSet.{u}} (hG : IsGeneric (B.poset hα) G) :
+    IsDenseSystemIn (M.extend _ hG).carrier T :=
+  h.mono (subset_genericExtension _ hG.one_mem)
+    (ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ hα) hG)
+    (isDenseIn_of_keeps hT h.2.2.2 (fun β hβ hg K hK hd ↦ keeps_of_isSigmaCentredIn hd
+      (hSC β hβ hg K hK)) α hα G hG)
 
 end TopologyByExample.Forcing.SubOstaszewski

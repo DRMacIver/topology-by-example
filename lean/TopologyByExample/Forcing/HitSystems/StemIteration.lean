@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.IndependentSplitting.Quotient
-public import TopologyByExample.Forcing.SubOstaszewski.Iteration
+public import TopologyByExample.Forcing.OstaszewskiPreservation.Stages
 public import TopologyByExample.Forcing.HitSystems.StemPosets
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Limit
@@ -186,7 +186,7 @@ theorem hitsPoints_iteration (hB : B.IsStemmed) (hT : T ∈ M.carrier)
     (hG : IsGeneric (B.poset B.index_top) G) (α : ZFSet.{u}) :
     ∀ hα : B.Index α, IsDenseSystemIn (St hG hα) T ∧ HitsPoints (St hG hα) T := by
   have hd (α : ZFSet.{u}) (hα : B.Index α) : IsDenseSystemIn (St hG hα) T :=
-    h.fsIter M B.mem B.func hT (fun β hβ hg K hK ↦ (hB β hβ hg K hK).1) hα (res_gen hG hα)
+    h.fsIter hT (fun β hβ hg K hK ↦ (hB β hβ hg K hK).1) hα (res_gen hG hα)
   induction α using ZFSet.inductionOn with | _ α ih
   intro hα
   refine ⟨hd α hα, ?_⟩
