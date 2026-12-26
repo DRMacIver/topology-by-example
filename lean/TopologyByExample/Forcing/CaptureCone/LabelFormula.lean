@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.CaptureCone.ElementReads
 public import TopologyByExample.Forcing.CaptureCone.PureLabels
 public import TopologyByExample.Forcing.CaptureCone.Stamp
+public import TopologyByExample.Forcing.CaptureSmall.StampLabel
+import TopologyByExample.Forcing.FormulaMeta.Tactic
 
 /-!
 # Computing a label from a station certificate
@@ -35,15 +37,13 @@ variable {M : CTM.{u}} {X n S T U k w q J σ F y : ZFSet.{u}}
 /-- The graph code has the indicated label according to the given certificate. -/
 def Labelled (V : Set ZFSet.{u}) (A S B T σ w k F y : ZFSet.{u}) :=
   y ∈ S ∧ ∃ f ∈ V, ElementReads A S B T F f ∧
-    ∃ a ∈ V, ∃ r ∈ V, ∃ s ∈ V, ∃ E ∈ V, ∃ Q ∈ V, ∃ c ∈ V, ∃ b ∈ V,
-      σ = Rule.stamp a r s E Q c b ∧ Tagged S a E Q s w c k f ∅ y
+    Rule.StampLabel V S σ w k f ∅ y
 
 theorem labelled_formula (A S B T σ w k F y : ℕ) :
     Uniform.{u} fun V _ ρ ↦ Labelled V (ρ A) (ρ S) (ρ B) (ρ T) (ρ σ) (ρ w) (ρ k)
       (ρ F) (ρ y) := by
-  unfold Labelled Rule.stamp CaptureFormula.pack Tagged Germ.Fresh Germ.Represents Earlier
-    same fixed row variableAt
-  uform [element_reads_formula, CaptureFormula.Term.value]
+  unfold Labelled
+  uform_auto [element_reads_formula 0 1 2 3 4 5, Rule.stampLabel 0 1 2 3 4 5 6]
 
 namespace SignedStation
 
@@ -57,10 +57,8 @@ theorem pureLabel (ht : T ∈ M.carrier) (he : Code C.poset T F)
     (hv : ∀ x : C.poset.Generics, ∀ t, Happens F x.val t ↔ v x = t)
     (hl : Labelled M.carrier C.poset.P S (tests M.carrier X S) T σ w k F y) :
     PureLabel (a.station.retag hk) v y := by
-  obtain ⟨hy, f, -, hf, A, -, r, -, s, -, E, -, Q, -, c, -, b, -, heq, hl⟩ := hl
-  have hh := a.stamp.symm.trans heq
-  simp only [Rule.stamp, CaptureFormula.pack, ZFSet.pair_inj, and_true] at hh
-  obtain ⟨⟨⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩, ⟨⟨rfl, rfl⟩, rfl⟩⟩ := hh
+  obtain ⟨hy, f, -, hf, hh⟩ := hl
+  have hl := hh.read a.stamp
   refine ⟨hy, f, hf.1, ∅, h.domain.empty, ?_, hf.eventually h ht he hv⟩
   simpa only [JointStation.Label, JointStation.retag, a.vertices] using hl
 
@@ -72,9 +70,7 @@ theorem labelled (hσ : σ ∈ M.carrier) (hs : Sections M.carrier X)
     ∃ y ∈ S, Labelled M.carrier C.poset.P S (tests M.carrier X S) T σ w k F y := by
   obtain ⟨f, hf, hr⟩ := C.elementReads h hs hc hCH ht hsub he hv
   obtain ⟨y, ⟨hy, hl⟩, -⟩ := (a.station.retag hk).unique hr.1 h.domain.empty
-  obtain ⟨ha, h₁, h₂, h₃, h₄, h₅, h₆⟩ := Rule.stamp_fields (a.stamp ▸ hσ)
-  refine ⟨_, hy, hy, f, hf, hr, _, ha, _, h₁, _, h₂, _, h₃, _, h₄, _, h₅, _, h₆,
-    a.stamp, ?_⟩
+  refine ⟨_, hy, hy, f, hf, hr, (Rule.stampLabel_iff hσ a.stamp).mpr ?_⟩
   simpa only [JointStation.Label, JointStation.retag, a.vertices] using hl
 
 end SignedStation

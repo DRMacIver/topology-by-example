@@ -48,18 +48,39 @@ theorem label_range (hf : Array S B f) (hx : x ∈ S) (hz : z ∈ S)
     exact .inl (hw _)
   exact .inr h.hasTag
 
+/-- Arrays only need to avoid the new tag on a filter set.
+This permits extending a partial array by any default. -/
+theorem label_eq_iff (hf : Array S B f) (hg : Array S B g) (hx : x ∈ S)
+    (hy : y ∈ S) (hz : z ∈ S) (ha : a ∈ S) (hf' : p.Label f x z) (hg' : p.Label g y a)
+    (hfc : ∀ᶠ i in p.filter, ¬ HasTag p.k (seq f x i))
+    (hgc : ∀ᶠ i in p.filter, ¬ HasTag p.k (seq g y i)) :
+    z = a ↔ ∀ᶠ i in p.filter, seq f x i = seq g y i := by
+  refine ⟨?_, p.same_label hf hg hx hy hz ha hf' hg'⟩
+  rintro rfl
+  have h := p.book.same_of_tagged (p.avail hf) (p.avail hg) hx hy hz
+    (fun h ↦ by
+      obtain ⟨i, he, hi⟩ := ((p.fixed_spec hf hx hz h).and hfc).exists
+      exact he ▸ hi)
+    (fun h ↦ by
+      obtain ⟨i, he, hi⟩ := ((p.fixed_spec hg hy hz h).and hgc).exists
+      exact he ▸ hi) hf' hg'
+  exact (roll_iff p.ultra (fun _ ↦ Iff.rfl)).mpr ((p.same_iff hf hg hx hy).mp h)
+
+/-- Comparison to a constant outside the new tag. -/
+theorem label_const_iff (hf : Array S B f) (hx : x ∈ S) (hz : z ∈ S) (ha : a ∈ S)
+    (hl : p.Label f x z) (hc : ¬ HasTag p.k a) :
+    z = a ↔ ∀ᶠ i in p.filter, seq f x i = a := by
+  refine ⟨?_, fun h ↦ (p.unique hf hx).unique ⟨hz, hl⟩ ⟨ha, p.constant hf hx ha h⟩⟩
+  rintro rfl
+  exact p.fixed_spec hf hx hz (hl.resolve_right fun h ↦ hc h.2.hasTag)
+
 theorem identify (hf : Array S B f) (hg : Array S B g) (hx : x ∈ S)
     (hy : y ∈ S) (hz : z ∈ S) (hf' : p.Label f x z) (hg' : p.Label g y z)
     (hs : p.Clear W) (hf'' : ∀ i, seq f x i ∈ W) (hg'' : ∀ i, seq g y i ∈ W) :
-    ∀ᶠ i in p.filter, seq f x i = seq g y i := by
-  have h := p.book.same_of_tagged (p.avail hf) (p.avail hg) hx hy hz
-    (fun h ↦ by
-      obtain ⟨i, he⟩ := (p.fixed_spec hf hx hz h).exists
-      exact hs _ (he ▸ hf'' i))
-    (fun h ↦ by
-      obtain ⟨i, he⟩ := (p.fixed_spec hg hy hz h).exists
-      exact hs _ (he ▸ hg'' i)) hf' hg'
-  exact (roll_iff p.ultra (fun _ ↦ Iff.rfl)).mpr ((p.same_iff hf hg hx hy).mp h)
+    ∀ᶠ i in p.filter, seq f x i = seq g y i :=
+  (p.label_eq_iff hf hg hx hy hz hz hf' hg'
+    (Eventually.of_forall fun i ↦ hs _ (hf'' i))
+    (Eventually.of_forall fun i ↦ hs _ (hg'' i))).mp rfl
 
 theorem holds (h : p.Good δ W Z) (hf : Array S B f) (hx : x ∈ S)
     (hz : z ∈ S) (hl : p.Label f x z)
