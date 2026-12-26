@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11385
+resolution: proved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CofiniteCross.triple570
+points: 10
+notes: >-
+  The cross topology of the cofinite reals and cofinite natural numbers
+  is symmetrizable, hence weakly first countable. Each response to a
+  k-cover can contain a fixed column and miss at most countably many
+  other columns. Scheduling these and the rows wins the k-Rothberger
+  game. Compact sets lie in finitely many lines, so the uncountably many
+  columns obstruct hemicompactness and hence every compact testing
+  sequence in this T₁ space.
