@@ -55,7 +55,8 @@ theorem continuous_val_cut {F : Set A} (hf : F.Finite) :
   exact lt_of_le_of_lt ((BoundedContinuousFunction.dist_le (half_pos he).le).mpr
     fun i ↦ (hy (i.subset ∩ F) inter_subset_right).le) (half_lt_self he)
 
-private theorem null_of_val {Y : Type*} [TopologicalSpace Y] (f : C(Y, Space A))
+/-- Norm continuity permits straight interpolation with a constant map. -/
+theorem null_of_val {Y : Type*} [TopologicalSpace Y] (f : C(Y, Space A))
     (hf : Continuous fun y ↦ (f y).val) : f.Nullhomotopic := by
   let z : Space A := binary ∅
   refine ⟨z, ⟨{
