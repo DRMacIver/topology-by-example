@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CaptureStep.GuideEstimate
+public import TopologyByExample.Forcing.CapturePure.Tags
 public import TopologyByExample.Forcing.CaptureStep.Match
-import TopologyByExample.Forcing.CaptureIteration.ReflectQuotient
 
 /-!
 # Passing a guide estimate through a quotient presentation
@@ -56,14 +56,8 @@ theorem LocalEstimate.of_guides (hx : X ∈ M.carrier)
   refine matching hg d hx hm ht ha.mem hd he hf hk hsk hξ (hπ _ hg.one_mem) hb' ?_
   intro K hK hpK a ha' had hat
   obtain ⟨q, hq, hq', hforce'⟩ := hforce _ hK hpK _ ha' had hat
-  obtain ⟨η, hη, hπ'⟩ := tag _ hq hq'
-  have hent : ZFSet.pair k η ∈ entries M.carrier wide := mem_entries.mpr ⟨hk, hη⟩
   have hT := tuples_mem _ hx _ (trans omega_mem hm)
   rw [hb' _ ha'] at hforce'
-  obtain ⟨u, hu, hforce''⟩ := (J.forces_push hg d hent hπ' hT ht
-    (he.borel _ ha').toCode).mp hforce'
-  have hu' := J.prev.mem_iff.mp (hg.subset hu)
-  exact ⟨_, J.mem_iff.mpr (hu'.push J.last_mem hent), by rwa [push_cut hu'],
-    push_matches hu' J.last_mem hk hη hsk, hforce''⟩
+  exact d.match_of_tag hk hsk hT ht (he.borel _ ha').toCode (tag _ hq hq') hforce'
 
 end TopologyByExample.Forcing.CaptureStep

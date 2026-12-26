@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CapturePure.GuideDecisions
-public import TopologyByExample.Forcing.CapturePure.TreeValue
-public import TopologyByExample.Forcing.CaptureIteration.GuideLink
+public import TopologyByExample.Forcing.CapturePure.Slice
+public import TopologyByExample.Forcing.CapturePure.GuideTag
 
 /-!
 # Pure decisions for a successor chosen in the prefix extension
@@ -27,10 +27,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureIteration
 
-open TransitiveModel CapturePatterns
-
-
-open CaptureEvents
+open TransitiveModel CapturePatterns CaptureEvents
 
 namespace Plan
 
@@ -47,12 +44,8 @@ private theorem witness_of_tag (D : DenseMap (I.quotient I.prev hg) Q π)
     (he : ∃ i ∈ aleph1In M.carrier, ∀ u ∈ G, π (push j u (ZFSet.pair n i)) = p)
     (hf : CaptureEvents.Forces Q (D.pull T (I.slice y T E)) p t) :
     I.Witness j G s E t := by
-  obtain ⟨i, hi, h⟩ := he
-  have he := mem_entries.mpr ⟨hn, hi⟩
-  obtain ⟨u, hu, hf'⟩ := (I.forces_push hg D he h hT ht (I.slice_code hy hT hE)).mp hf
-  have hp := I.prev.mem_iff.mp (hg.subset hu)
-  exact ⟨_, I.mem_iff.mpr (hp.push I.last_mem he), by rw [push_cut hp]; exact hu,
-    push_matches hp I.last_mem hn hi hsn, y, hy, hys, I.forces_of_slice hE hf'⟩
+  obtain ⟨q, hq, hu, hm, hf'⟩ := D.match_of_tag hn hsn hT ht (I.slice_code hy hT hE) he hf
+  exact ⟨_, hq, hu, hm, y, hy, hys, I.forces_of_slice hE hf'⟩
 
 /-- Any dense presentation with decisions at each guide supplies answers. -/
 theorem Answers.of_guides (hc : C.Sound f (insert j j))
@@ -88,7 +81,7 @@ theorem GuideLink.answers {W : I.prev.poset.Name} (B : GuideLink I W X)
   refine Answers.of_guides hc fun G hg ↦ ?_
   obtain ⟨Q, hq, hd⟩ := h G hg
   exact ⟨Q, _, (B.lastMap hg hq).dense, fun n hn ↦
-    ⟨_, hd n hn, fun _ _ hp ↦ B.push_tag hq hn hp⟩⟩
+    ⟨_, hd n hn, (B.guideTags hg hq hn).tag⟩⟩
 
 end Plan
 

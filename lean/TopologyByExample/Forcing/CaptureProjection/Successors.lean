@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CaptureProjection.Guide
+public import TopologyByExample.Forcing.CaptureProjection.GuideDetection
 public import TopologyByExample.Forcing.CaptureLocate.Successors
 
 /-!
@@ -83,37 +83,14 @@ theorem fan_detects (B : Link I n U Y) (hx : X ∈ M.carrier) : Detects I X := b
 The guide of such a region detects its positivity at every finite arity. -/
 theorem tree_detects (B : CaptureBranch.Link I U Y) (hc : HasCCC M.carrier I.poset)
     (hx : X ∈ M.carrier) : Detects I X := by
-  intro m hm E he hp
-  obtain ⟨G, hG, hpos⟩ := positive_somewhere hc hx hm he.toCode hp
-  have hg := I.prev_generic hG
+  refine Detects.of_guides hc hx fun G hg ↦ ?_
   have hv : M.carrier ⊆ (M.extend _ hg).carrier := subset_genericExtension _ hg.one_mem
-  have hm' := trans (omega_mem (M := M.carrier)) hm
-  have hT := tuples_mem _ hx _ hm'
-  have ha : B.assemble hg (B.branches hG) = G :=
-    (B.dense hg).inverse_image (I.quotient_generic I.prev (sub_succ j) hG)
-  let A := eval (tuples M.carrier X m) E G
-  have hA : A ∈ (M.extend _ hg).carrier := by
-    have h := ((borel_iff hx hm).mp he).2 _ hG
-    rw [(B.fixed hG).borel_eq (hv hx) hm] at h
-    exact trans (borel_mem _ (hv hx) _ (hv hm')) h
-  have hc' := const_code (B.system hg).poset hA
-    (show A ⊆ tuples M.carrier X m from ZFSet.sep_subset)
-  obtain ⟨p, hp, hh⟩ := same_of_eq (hv hT) (B.pull_code hg hT he.mem) hc' (B.generic hG) (by
-    ext x
-    rw [hc'.eval_iff, happens_const (B.generic hG).toIsFilter]
-    unfold A eval
-    rw [ZFSet.mem_sep, ZFSet.mem_sep]
-    exact and_congr_right fun ht ↦ by rw [B.happens_pull hg (B.generic hG) ht, ha])
-  have hP := (B.generic hG).subset hp
-  obtain ⟨k, hk, -, hmark⟩ := (B.table.tree.data _ hg).entry hP
-  refine ⟨_, hk, ?_⟩
-  rintro ⟨D, hD, hs, ⟨e, hev, hi⟩, h⟩
-  have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  obtain ⟨x, ht, hdis, hav, hxa⟩ := hpos _ (hsub hD) hs ⟨_, hsub hev, hi⟩
-  rw [tuples_ext hsub hx hm] at ht
-  have hfn := C.sys.function (single_pattern I.last_mem hk)
-  refine h _ ht hdis hav (realizes_of_match hk ((B.value_iff hg hfn hk
-    (ZFSet.mem_singleton.mpr rfl) hT ht he.toCode).mp ?_))
-  exact ⟨_, hP, hmark, (hh.forces ht).mpr (hc'.forces (ZFSet.pair_mem_prod.mpr ⟨hP, hxa⟩))⟩
+  refine ⟨_, _, fun k ↦ CaptureBranch.Marks (aleph1In M.carrier) (B.guide hg k),
+    B.dense hg, GuideDetection.of_fixed (hv hx)
+    (fun _ hh ↦ (B.system hg).fixed hh)
+    ?_, fun _ hk ↦ (B.guideTags hg hk).tag⟩
+  intro p hp
+  obtain ⟨k, hk, -, hmark⟩ := (B.table.tree.data _ hg).entry hp
+  exact ⟨_, hk, hmark⟩
 
 end TopologyByExample.Forcing.CaptureProjection

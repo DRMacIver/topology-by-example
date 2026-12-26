@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CapturePure.TreeValue
+public import TopologyByExample.Forcing.CapturePure.GuideAnswers
+public import TopologyByExample.Forcing.CaptureFan.GuideRows
 
 /-!
 # A pure decision over a single coordinate
@@ -53,26 +55,8 @@ theorem witness_of_value (hG : IsGeneric I.prev.poset G) (hs : IsFunction s)
 include L in
 /-- Pure decision for one successor stage at the prescribed number. -/
 theorem answers (hc : C.Sound f (insert j j)) : Answers I.prev I := by
-  intro s hs G hG T E t hT ht hE
-  obtain ⟨n, hn, hsn⟩ := hs.value I.last_mem (ZFSet.mem_irrefl _)
-  obtain ⟨A, D⟩ := I.decision hE.mem (trans hT ht)
-  obtain ⟨y, hy, hys, hd⟩ := (hs.tail I.prev.mem I.mem (sub_succ _)).spans D hc
-  have hN := opposite_code I.augmented hT hE.mem
-  have hYes := L.pull_code hG hT (I.slice_code hy hT hE).mem
-  have hNo := L.pull_code hG hT (I.slice_code hy hT hN).mem
-  have ht' : t ∈ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem (trans hT ht)
-  obtain ⟨a, ha, hstem, hf | hr⟩ := CaptureRank.value_decide hYes ht' (L.table.numbering.stem_at n)
-  · exact .inl (L.witness_of_value hG hs.fn hn hsn hT ht hE hy hys
-      (CaptureRank.value_iff.mpr ⟨a, ha, hstem, hf⟩))
-  right
-  refine L.witness_of_value hG hs.fn hn hsn hT ht hN hy hys
-    (CaptureRank.value_iff.mpr ⟨a, ha, hstem,
-      (CaptureEvents.forces_iff (M := M.extend _ hG) hNo ht').mpr ?_⟩)
-  intro K hK hak
-  have hn := hr.false hYes hK.toIsFilter hak
-  exact (L.happens_pull hG hK ht).mpr
-    ((D.slices (L.assemble_generic hG hK) hy hd hT ht hE).resolve_left
-      fun h ↦ hn ((L.happens_pull hG hK ht).mpr h))
+  refine Answers.of_guides hc fun G hg ↦ ⟨_, _, L.dense hg, fun n hn ↦ ?_⟩
+  exact ⟨_, (L.system hg).decisions (L.table.numbering.stem_at n), (L.guideTags hg hn).tag⟩
 
 end Link
 

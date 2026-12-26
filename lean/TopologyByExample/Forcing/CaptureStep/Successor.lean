@@ -46,12 +46,8 @@ theorem fan (link : Link J n U A) (base : Base M.carrier X S)
   refine LocalEstimate.of_guides base.mem_X fun G hG ↦ ⟨_, _, link.dense hG, fun k hk ↦ ?_⟩
   have hv : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have ht := traces _ hG
-  refine ⟨_, GuideEstimate.fan (link.system hG) hv (base.lift hv) ht.ccc ht.sections
-    (nodes _ hG) (link.table.numbering.stem_at k), fun p hp hs ↦ ?_⟩
-  obtain ⟨ξ, hξ, eq⟩ := link.table.tag hG hk hp hs
-  have hent := (mem_entries (V := M.carrier) (wide := wide)).mpr ⟨hk, hξ⟩
-  exact ⟨_, hξ, fun u hu ↦
-    (lastTree_push (J.prev.mem_iff.mp (hG.subset hu)) J.last_mem hent).trans eq⟩
+  exact ⟨_, GuideEstimate.fan (link.system hG) hv (base.lift hv) ht.ccc ht.sections
+    (nodes _ hG) (link.table.numbering.stem_at k), (link.guideTags hG hk).tag⟩
 
 /-- Marked regions use the same comparison with a tag. The intrinsic
 word estimate comes from the family of guides on the tree. -/
@@ -67,12 +63,8 @@ theorem tree {C : Plan M.carrier true} {J : C.Iter f (insert j j)}
     LocalEstimate J X := by
   refine LocalEstimate.of_guides base.mem_X fun G hG ↦ ⟨_, _, link.dense hG, fun k hk ↦ ?_⟩
   have hv : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  refine ⟨_, GuideEstimate.tree (link.system hG) hv (base.lift hv) (sections _ hG)
-    (panel _ hG) (lists _ hG) hk, fun p hp hs ↦ ?_⟩
-  obtain ⟨ξ, hξ, eq⟩ := link.table.tag hG hk hp hs
-  have hent := (mem_entries (V := M.carrier) (wide := true)).mpr ⟨hk, hξ⟩
-  exact ⟨_, hξ, fun u hu ↦
-    (CaptureBranch.last_push (J.prev.mem_iff.mp (hG.subset hu)) J.last_mem hent).trans eq⟩
+  exact ⟨_, GuideEstimate.tree (link.system hG) hv (base.lift hv) (sections _ hG)
+    (panel _ hG) (lists _ hG) hk, (link.guideTags hG hk).tag⟩
 
 /-- The estimate for a scheduled fan step. -/
 theorem successor {C : Plan M.carrier} {R : Requirement.{u}}

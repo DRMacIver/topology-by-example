@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CapturePure.Reflect
+public import TopologyByExample.Forcing.CapturePure.Tags
 public import TopologyByExample.Forcing.CaptureRank.Boolean
 
 /-!
@@ -32,39 +33,16 @@ open CaptureEvents CapturePatterns
 
 variable {G : Set ZFSet.{u}} {I : C.Iter f (insert j j)}
 
-/-- A last entry with the given number matches its prescribed coordinate. -/
-theorem push_matches (hp : C.Valid j p) (hj : j ∈ C.κ) (hn : n ∈ C.indices)
-    (hξ : ξ ∈ aleph1In M.carrier) (hs : ZFSet.pair j n ∈ s) :
-    Matches j (insert j j) s (push j p (ZFSet.pair n ξ)) C.indices := by
-  intro z hz
-  obtain ⟨ha, k, hk, a, rfl⟩ := mem_restrict.mp hz
-  obtain ⟨hk, hkj⟩ := ZFSet.mem_sdiff.mp hk
-  obtain rfl := (ZFSet.mem_insert_iff.mp hk).resolve_right hkj
-  have he := mem_entries.mpr ⟨hn, hξ⟩
-  obtain ⟨η, -, ht⟩ := ((hp.push hj he).guide_iff push_dom).mp ha
-  rw [push_apply hp hj he] at ht
-  rw [← (ZFSet.pair_inj.mp ht).1]
-  exact hs
-
-/-- Complete the last coordinate with the required pattern if it is not already present. -/
-theorem Iter.push_matching (I : C.Iter f (insert j j)) (hp : C.Valid (insert j j) p)
-    (hs : IsFunction s) (hn : n ∈ C.indices) (hsn : ZFSet.pair j n ∈ s)
-    (hm : Matches j (insert j j) s p C.indices) :
-    ∃ ξ ∈ aleph1In M.carrier, I.poset.Le (push j (restrict p j) (ZFSet.pair n ξ)) p := by
-  by_cases h : j ∈ dom p
-  · obtain ⟨m, -, ξ, hξ, hguide, he⟩ := hp.parts h
-    have he' := hs.2 j m n (hm.entry (ZFSet.mem_insert _ _) (ZFSet.mem_irrefl j) hguide) hsn
-    refine ⟨ξ, hξ, ?_⟩
-    rw [← he', ← he, I.push_restrict hp h]
-    exact .refl (I.mem_iff.mpr hp)
-  have hξ : zfNat 0 ∈ aleph1In M.carrier := omega_subset_aleph1In (zfNat_mem_omega 0)
-  have hu := hp.cut I.prev.mem
-  exact ⟨_, hξ, (I.push_iff hu (mem_entries.mpr ⟨hn, hξ⟩) hp).mpr
-    ⟨.refl (I.prev.mem_iff.mpr hu), fun h' ↦ (h h').elim⟩⟩
-
 namespace Link
 
 variable (L : Link I m U X)
+
+/-- At a fan the tags represent the trees with the specified stem. -/
+theorem guideTags (hg : IsGeneric I.prev.poset G) (hk : k ∈ C.indices) :
+    GuideTags I hg (L.system hg).poset (lastTree G X j) k
+      (fun p ↦ (L.system hg).Stem p (apply m k)) :=
+  (L.lastMap hg).guideTags hk (fun _ hξ ↦ (L.table.tree hg hk hξ).2)
+    (fun _ hp hs ↦ L.table.tag hg hk hp hs)
 
 /-- The pure value at the tree stem is existence of a matching successor condition
 forcing the event with its prefix in the filter. -/
@@ -75,19 +53,7 @@ theorem value_iff (hG : IsGeneric I.prev.poset G) (hs : IsFunction s)
     ∃ p ∈ I.poset.P, restrict p j ∈ G ∧ Matches j (insert j j) s p C.indices ∧
       CaptureEvents.Forces I.poset E p t := by
   rw [CaptureRank.value_iff]
-  constructor
-  · rintro ⟨a, ha, hstem, hf⟩
-    obtain ⟨ξ, hξ, rfl⟩ := L.table.tag hG hn ha hstem
-    have he := mem_entries.mpr ⟨hn, hξ⟩
-    obtain ⟨u, hu, hf'⟩ := (L.forces_pull hG he hT ht hE).mp hf
-    have hp := I.prev.mem_iff.mp (hG.subset hu)
-    exact ⟨_, I.mem_iff.mpr (hp.push I.last_mem he), by rw [push_cut hp]; exact hu,
-      push_matches hp I.last_mem hn hξ hsn, hf'⟩
-  rintro ⟨p, hp, hg, hm, hf⟩
-  obtain ⟨ξ, hξ, hl⟩ := I.push_matching (I.mem_iff.mp hp) hs hn hsn hm
-  obtain ⟨ha, hstem⟩ := L.table.tree hG hn hξ
-  exact ⟨_, ha, hstem, (L.forces_pull hG (mem_entries.mpr ⟨hn, hξ⟩) hT ht hE).mpr
-    ⟨_, hg, hf.mono hl⟩⟩
+  exact (L.dense hG).value_iff (L.guideTags hG hn) hs hn hsn hT ht hE
 
 /-- A single old pattern covering a deciding antichain lets us compute the matching
 witness test by taking a tree value in the prefix extension. -/

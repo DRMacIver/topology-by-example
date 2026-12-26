@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CaptureLocate.Projects
+public import TopologyByExample.Forcing.CaptureLocate.ProjectTrees
 public import TopologyByExample.Forcing.CaptureBranch.Answers
-public import TopologyByExample.Forcing.CaptureBranch.Borel
-public import TopologyByExample.Forcing.CaptureRank.Successor
-public import TopologyByExample.Forcing.CaptureIteration.DenseBorel
 
 /-!
 # Borel projection through a fan or a tree stage
@@ -73,18 +70,10 @@ theorem fan_projects (B : Link I n U Y) (h : Safe I) (hx : X ∈ M.carrier)
     (ht : ∀ G, ∀ hg : IsGeneric I.prev.poset G, TraceCCC (M.extend _ hg).carrier X)
     (hl : ∀ G, ∀ hg : IsGeneric I.prev.poset G, CaptureRank.Limits (B.system hg) X m) :
     Projects I.prev I X m := by
-  refine of_witness (sub_succ _) hx hm ?_
-  intro E he G hg s hs
+  refine Projects.of_guides h hx hm fun G hg ↦ ⟨_, _, B.dense hg, fun k hk ↦ ?_⟩
   have hv : M.carrier ⊆ (M.extend _ hg).carrier := subset_genericExtension _ hg.one_mem
-  obtain ⟨y, hy, hys, F, hf, hr⟩ := read_pattern h hx hm he
-    (hs.tail I.prev.mem I.mem (sub_succ _))
-  obtain ⟨k, hk, hks⟩ := hs.value I.last_mem (ZFSet.mem_irrefl _)
-  have htest := CaptureRank.successor (hv hx) hm (ht _ hg) (hl _ hg)
-    (fan_pull B hx hm hg hf) (B.table.numbering.stem_at k)
-  refine htest.of_iff fun t ht' ↦ ?_
-  rw [tuples_ext hv hx hm] at ht'
-  exact (B.value_iff hg hs.fn hk hks (tuples_mem _ hx _ (trans omega_mem hm)) ht' hf.toCode).trans
-    (hr.witness hy hs.fn hys ht').symm
+  exact ⟨_, B.guideTags hg hk, GuideProjects.fan (B.system hg) (hv hx) hm (ht _ hg)
+    (hl _ hg) (B.table.numbering.stem_at k)⟩
 
 open CaptureFrame
 
@@ -96,17 +85,8 @@ theorem tree_projects (B : CaptureBranch.Link I U Y) (h : Safe I) (hx : X ∈ M.
     (hl : ∀ G, ∀ hg : IsGeneric I.prev.poset G, CaptureBranch.Panel (M.extend _ hg).carrier
       (aleph1In M.carrier) (apply (val G U) (aleph1In M.carrier)) S
       (tests (M.extend _ hg).carrier X S) (val G U)) : Projects I.prev I X m := by
-  refine of_witness (sub_succ _) hx hm ?_
-  intro E he G hg s hp
-  have hv : M.carrier ⊆ (M.extend _ hg).carrier := subset_genericExtension _ hg.one_mem
-  obtain ⟨y, hy, hys, F, hf, hr⟩ := read_pattern h hx hm he
-    (hp.tail I.prev.mem I.mem (sub_succ _))
-  obtain ⟨k, hk, hks⟩ := hp.value I.last_mem (ZFSet.mem_irrefl _)
-  have htest := (B.system hg).borel_value (hb _ hg) (hs _ hg) hm
-    (tree_pull B hx hm hg hf) ((hl _ hg).family _ hk)
-  refine htest.of_iff fun t ht' ↦ ?_
-  rw [tuples_ext hv hx hm] at ht'
-  exact (B.value_iff hg hp.fn hk hks (tuples_mem _ hx _ (trans omega_mem hm)) ht' hf.toCode).trans
-    (hr.witness hy hp.fn hys ht').symm
+  refine Projects.of_guides h hx hm fun G hg ↦ ⟨_, _, B.dense hg, fun k hk ↦ ?_⟩
+  exact ⟨_, B.guideTags hg hk, GuideProjects.tree (B.system hg) (hb _ hg)
+    (hs _ hg) hm ((hl _ hg).family _ hk)⟩
 
 end TopologyByExample.Forcing.CaptureLocate

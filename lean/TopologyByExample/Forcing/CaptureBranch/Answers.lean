@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CaptureBranch.Reflect
-public import TopologyByExample.Forcing.CaptureBranch.Value
+public import TopologyByExample.Forcing.CaptureBranch.GuideRows
+public import TopologyByExample.Forcing.CapturePure.GuideAnswers
+public import TopologyByExample.Forcing.CapturePure.TreeValue
 
 /-!
 # Pure answers at a tree stage
@@ -34,6 +36,13 @@ variable {I : C.Iter f (insert j j)} (B : Link I U X)
 
 open CaptureEvents
 
+/-- At a marked tree, the tags represent the regions recognized by the guide. -/
+theorem guideTags (hg : IsGeneric I.prev.poset G) (hk : k ∈ C.indices) :
+    GuideTags I hg (B.system hg).poset (lastRegion M G X j) k
+      (Marks (aleph1In M.carrier) (B.guide hg k)) :=
+  (B.lastMap hg).guideTags hk (fun _ hξ ↦ (B.table.valid hg hk hξ).2)
+    (fun _ hp hs ↦ B.table.tag hg hk hp hs)
+
 /-- The pure value at the given guide is exactly the existence of a
 matching successor condition forcing the event with prefix in the filter. -/
 theorem value_iff (hg : IsGeneric I.prev.poset G) (hs : IsFunction s)
@@ -41,20 +50,8 @@ theorem value_iff (hg : IsGeneric I.prev.poset G) (hs : IsFunction s)
     (hT : T ∈ M.carrier) (ht : t ∈ T) (hE : Code I.poset T E) :
     (B.system hg).Value (B.guide hg n) (B.pull hg T E) t ↔
     ∃ p ∈ I.poset.P, restrict p j ∈ G ∧ Matches j (insert j j) s p C.indices ∧
-      CaptureEvents.Forces I.poset E p t := by
-  constructor
-  · rintro ⟨a, ha, hm, hf⟩
-    obtain ⟨ξ, hξ, rfl⟩ := B.table.tag hg hn ha hm
-    have he := (mem_entries (wide := true)).mpr ⟨hn, hξ⟩
-    obtain ⟨u, hu, hf'⟩ := (B.forces_pull hg he hT ht hE).mp hf
-    have hp := I.prev.mem_iff.mp (hg.subset hu)
-    exact ⟨_, I.mem_iff.mpr (hp.push I.last_mem he), by rw [push_cut hp]; exact hu,
-      push_matches hp I.last_mem hn hξ hsn, hf'⟩
-  rintro ⟨p, hp, hu, hm, hf⟩
-  obtain ⟨ξ, hξ, hl⟩ := I.push_matching (I.mem_iff.mp hp) hs hn hsn hm
-  obtain ⟨ha, hm⟩ := B.table.valid hg hn hξ
-  exact ⟨_, ha, hm, (B.forces_pull hg (mem_entries.mpr ⟨hn, hξ⟩) hT ht hE).mpr
-    ⟨_, hu, hf.mono hl⟩⟩
+      CaptureEvents.Forces I.poset E p t :=
+  (B.dense hg).value_iff (B.guideTags hg hn) hs hn hsn hT ht hE
 
 /-- A marked region forcing a slice gives a matching witness. -/
 theorem witness_of_value (hg : IsGeneric I.prev.poset G) (hs : IsFunction s)
@@ -70,25 +67,8 @@ theorem witness_of_value (hg : IsGeneric I.prev.poset G) (hs : IsFunction s)
 include B in
 /-- A tree row supplies pure answers over its preceding cut. -/
 theorem answers (hc : C.Sound f (insert j j)) : Answers I.prev I := by
-  intro s hs G hg T E t hT ht hE
-  obtain ⟨n, hn, hsn⟩ := hs.value I.last_mem (ZFSet.mem_irrefl _)
-  obtain ⟨A, D⟩ := I.decision hE.mem (trans hT ht)
-  obtain ⟨y, hy, hys, hd⟩ := (hs.tail I.prev.mem I.mem (sub_succ _)).spans D hc
-  have hN := opposite_code I.augmented hT hE.mem
-  have hYes := B.pull_code hg hT (I.slice_code hy hT hE).mem
-  have hNo := B.pull_code hg hT (I.slice_code hy hT hN).mem
-  have hT' : T ∈ (M.extend _ hg).carrier := subset_genericExtension _ hg.one_mem hT
-  have ht' := trans hT' ht
-  obtain ⟨_, _, panel⟩ := (B.table.tree.data _ hg).guides
-  rcases (B.system hg).decides (panel.family _ hn) hT' hYes ht with hv | ⟨a, ha, hm, hf⟩
-  · exact .inl (B.witness_of_value hg hs.fn hn hsn hT ht hE hy hys hv)
-  refine .inr (B.witness_of_value hg hs.fn hn hsn hT ht hN hy hys
-    ⟨a, ha, hm, (CaptureEvents.forces_iff (M := M.extend _ hg) hNo ht').mpr ?_⟩)
-  intro K hk hak
-  have hn := hf.truth (opposite_code _ hT' hYes.mem).mem ht' hk hak
-  exact (B.happens_pull hg hk ht).mpr
-    ((D.slices (B.assemble_generic hg hk) hy hd hT ht hE).resolve_left fun h ↦
-      ((happens_opposite hT' hYes hk ht).mp hn) ((B.happens_pull hg hk ht).mpr h))
+  refine Answers.of_guides hc fun G hg ↦ ⟨_, _, B.dense hg, fun n hn ↦ ?_⟩
+  exact ⟨_, (B.table.tree.data _ hg).decisions hn, (B.guideTags hg hn).tag⟩
 
 end Link
 
