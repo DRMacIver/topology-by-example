@@ -67,6 +67,13 @@ for κ < 𝔱 by splitting infinite sets along the branches of a binary tree.
 For the lower bound use the existing facts that scattered ccc spaces are
 separable and compact Hausdorff spaces of size below 𝔠 are scattered.
 
+The density of the compactum is 𝔱. A dense family must meet the open
+set determined by every positive coordinate. Consequently the bounds
+on the supports in the family are cofinal in the regular cardinal 𝔱.
+Each neighbourhood of the empty support contains all but finitely many
+singletons, giving the same lower bound on pseudocharacter. For the
+matching upper bounds, including character, take a base for the cube.
+
 The three statements are formalised in `Spaces/TodorcevicPairs/`, in the
 modules `Pair`, `Threshold` and `Tower`. The book locators in the plan
 were not independently checked for these reconstructions.

@@ -2935,6 +2935,8 @@ first-countable spaces has hereditarily separable and hereditarily Lindelöf
 finite powers on each side but an uncountable closed discrete mixed diagonal.
 The consecutive powers construction separates powers n and n + 1 at 𝔟,
 and a tower gives a compact ccc nonseparable space of size 𝔠.
+`TowerInvariants.lean` computes its density, weight, character and
+pseudocharacter, all equal to 𝔱.
 
 `Theorems/IndecomposableInverseLimits.lean` provides compact projection and
 indecomposability criteria. `IndecomposableContinua.lean` and `Composants.lean`

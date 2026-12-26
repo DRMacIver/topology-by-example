@@ -628,3 +628,8 @@
 - [kojman-shelah-dowker, character, '=', alephOmega, TopologyByExample.KojmanShelah.character_eq]
 - [kojman-shelah-dowker, piCharacter, '=', alephOmega, TopologyByExample.KojmanShelah.piCharacter_eq]
 - [kojman-shelah-dowker, pseudocharacter, '=', alephOmega, TopologyByExample.KojmanShelah.pseudocharacter_eq]
+- [todorcevic-tower-compactum, size, '=', c, TopologyByExample.TodorcevicPairs.Tower.cardinality]
+- [todorcevic-tower-compactum, density, '=', tower, TopologyByExample.TodorcevicPairs.Tower.density_eq]
+- [todorcevic-tower-compactum, weight, '=', tower, TopologyByExample.TodorcevicPairs.Tower.weight_eq]
+- [todorcevic-tower-compactum, character, '=', tower, TopologyByExample.TodorcevicPairs.Tower.character_eq]
+- [todorcevic-tower-compactum, pseudocharacter, '=', tower, TopologyByExample.TodorcevicPairs.Tower.pseudocharacter_eq]

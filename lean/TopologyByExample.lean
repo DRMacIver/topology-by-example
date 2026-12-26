@@ -3720,6 +3720,8 @@ public import TopologyByExample.Spaces.TinyBundle022
 public import TopologyByExample.Spaces.TodorcevicPairs.Pair
 public import TopologyByExample.Spaces.TodorcevicPairs.Threshold
 public import TopologyByExample.Spaces.TodorcevicPairs.Tower
+public import TopologyByExample.Spaces.TodorcevicPairs.TowerInvariants
+public import TopologyByExample.Spaces.TodorcevicPairs.Values
 public import TopologyByExample.Spaces.TodorcevicStrongS
 public import TopologyByExample.Spaces.TodorcevicStrongSResults
 public import TopologyByExample.Spaces.TopologistsSineCurveChain
