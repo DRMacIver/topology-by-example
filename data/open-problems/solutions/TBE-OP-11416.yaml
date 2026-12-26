@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11416
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DiagonalSelections.doubled
+points: 10
+notes: >-
+  The line with doubled rationals has a Gδ diagonal and is hemicompact,
+  so it is k-Rothberger. It fails even countable metacompactness.
+  Open expansions of the tails of an enumeration of the doubled
+  points have a common point by the Baire category theorem.
