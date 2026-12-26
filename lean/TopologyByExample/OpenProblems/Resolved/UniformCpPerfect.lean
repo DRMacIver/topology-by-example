@@ -102,7 +102,7 @@ private theorem tests [T35Space X] [PerfectlyNormalSpace Y] (hY : IsUniformlyDen
   exact ⟨F, hF.trans (subset_iUnion _ n), h⟩
 
 /-- Closure in Y of the trace of a uniform thickening of A by radius 4r. -/
-def thick (Y : Set (CpSpace X)) (A : Set (CpSpace X)) (r : ℝ) : Set Y :=
+@[expose] def thick (Y : Set (CpSpace X)) (A : Set (CpSpace X)) (r : ℝ) : Set Y :=
   closure {y : Y | ∃ a ∈ A, ∀ x, |y.val.val x - a.val x| < 4 * r}
 
 private def proj (E : Set X) (f : CpSpace X) (x : E) : ℝ := f.val x.val
@@ -166,7 +166,7 @@ private theorem clamp (hY : IsUniformlyDenseInCp Y) {r : ℝ} (hr : 0 < r)
 /-- At each radius one can use a countable pool of coordinates. For every point
 far from the closed set some uniformly dense subspace supplies an approximant that
 can be separated from the thickened trace using this pool. -/
-def HasTests (X : Type) [TopologicalSpace X] : Prop :=
+@[expose] def HasTests (X : Type) [TopologicalSpace X] : Prop :=
   ∀ A : Set (CpSpace X), IsClosed A → ∀ r : ℝ, 0 < r →
     ∃ D : Set X, D.Countable ∧ ∀ f : CpSpace X,
       (∀ (Y : Set (CpSpace X)) (y : Y), (∀ x, |y.val.val x - f.val x| < r) → y ∉ thick Y A r) →
