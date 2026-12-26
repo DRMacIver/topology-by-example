@@ -62398,7 +62398,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 22, p. 31",
       "axioms_or_forcing_note": "ZFC. Holds for lower locally constant aspherical maps (Uspenskij, Theorem 6.5).",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Disproved in ZFC. A lower semicontinuous field of compact subsets of real ℓ¹ has no continuous selection over the one-point compactification of a disjoint union of finite cubes. The domain is strongly countable-dimensional and has property C. A common estimate for the retractions gives uniform small extensions.",
       "rank": 2088,
       "id": "TBE-OP-2088"
     },
@@ -74805,7 +74805,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 21, p. 30",
       "axioms_or_forcing_note": "ZFC. Holds for locally finite-dimensional paracompact spaces (Theorem 6.4).",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Disproved in ZFC. A lower semicontinuous field of compact subsets of real ℓ¹ has no continuous selection over the one-point compactification of a disjoint union of finite cubes. The domain is strongly countable-dimensional and has property C. A common estimate for the retractions gives uniform small extensions.",
       "rank": 2530,
       "id": "TBE-OP-2530"
     },
@@ -86415,7 +86415,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 23, p. 31",
       "axioms_or_forcing_note": "ZFC. Pixley's counterexample (Theorem 6.7) lives on the Hilbert cube, which is not a C-space.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Disproved in ZFC. A lower semicontinuous field of compact subsets of real ℓ¹ has no continuous selection over the one-point compactification of a disjoint union of finite cubes. The domain is strongly countable-dimensional and has property C. A common estimate for the retractions gives uniform small extensions.",
       "rank": 2940,
       "id": "TBE-OP-2940"
     },
