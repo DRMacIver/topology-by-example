@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Inclusion
 public import TopologyByExample.Forcing.CapturePatterns.Base
 public import TopologyByExample.Forcing.Layer028
 
@@ -33,26 +34,13 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {D E F s t v w p q a b X : ZFSet.{u}}
 
 /-- The forcing order on a family of sets ordered by reverse inclusion. -/
-def extensions (hX : X ∈ V) (he : ∅ ∈ X) : ForcingPoset V where
-  P := X
-  le := ZFSet.pairSep (fun s t ↦ t ⊆ s) X X
-  one := ∅
-  P_mem := hX
-  le_mem := pairSep_mem (by zfdef) hX hX
-  one_mem := empty_mem V
-  one_mem_P := he
-  le_subset := Filling.pairSep_subset
-  le_refl := fun _ h ↦ Filling.pair_mem_pairSep.mpr ⟨h, h, fun _ h ↦ h⟩
-  le_trans := fun _ _ _ h k ↦ by
-    obtain ⟨hp, -, h₁⟩ := Filling.pair_mem_pairSep.mp h
-    obtain ⟨-, hr, h₂⟩ := Filling.pair_mem_pairSep.mp k
-    exact Filling.pair_mem_pairSep.mpr ⟨hp, hr, fun _ h ↦ h₁ (h₂ h)⟩
-  le_one := fun _ h ↦ Filling.pair_mem_pairSep.mpr ⟨h, he, ZFSet.empty_subset _⟩
+def extensions (hX : X ∈ V) (he : ∅ ∈ X) : ForcingPoset V :=
+  .ofExtension hX he
 
 /-- The forcing comparison consists of membership and reverse inclusion. -/
 theorem extensions_le {hX : X ∈ V} {he : ∅ ∈ X} :
     (extensions hX he).Le s t ↔ s ∈ X ∧ t ∈ X ∧ t ⊆ s :=
-  Filling.pair_mem_pairSep
+  ForcingPoset.ofExtension_le
 
 variable {wide : Bool}
 

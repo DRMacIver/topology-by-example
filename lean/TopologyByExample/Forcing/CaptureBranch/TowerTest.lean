@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.SetFormula
 public import TopologyByExample.Forcing.CaptureBranch.Terms
 
 /-!
@@ -58,28 +59,17 @@ theorem conditions (ht : Term t) (hs : Term s) :
 
 /-- Chain condition for a family ordered by inclusion. -/
 def Thin (V : Set ZFSet.{u}) (P : ZFSet.{u}) : Prop :=
-  ∀ A ∈ V, (A ⊆ P ∧ ∀ p ∈ A, ∀ q ∈ A, ¬ p = q → ¬ ∃ r ∈ P, r ⊆ p ∧ r ⊆ q) →
-    HasInjectionIn V A ZFSet.omega
+  ForcingPoset.InclusionCCC V P
 
 /-- The chain condition is first-order. -/
-theorem thin : Uniform.{u} fun V _ ρ ↦ Thin V (ρ 0) := by
-  unfold Thin
-  uform [has_injection]
+theorem thin : Uniform.{u} fun V _ ρ ↦ Thin V (ρ 0) :=
+  ForcingPoset.uniform_inclusionCCC
 
 /-- Equivalence with the forcing definition. -/
 theorem thin_iff {V : Set ZFSet.{u}} [TransitiveModel V] {Ω π : ZFSet.{u}}
-    (L : Levels V Ω π) : Thin V (regions V Ω π) ↔ HasCCC V (order L) := by
-  refine forall_congr' fun A ↦ forall_congr' fun _ ↦ imp_congr_left ?_
-  constructor
-  · rintro ⟨hs, hd⟩
-    refine ⟨hs, ?_⟩
-    rintro p hp q hq hn ⟨r, hr, h₁, h₂⟩
-    exact hd _ hp _ hq hn ⟨_, hr, ((le_order L).mp h₁).2.2, ((le_order L).mp h₂).2.2⟩
-  rintro ⟨hs, hd⟩
-  refine ⟨hs, ?_⟩
-  rintro p hp q hq hn ⟨r, hr, h₁, h₂⟩
-  exact hd _ hp _ hq hn ⟨_, hr, (le_order L).mpr ⟨hr, hs hp, h₁⟩,
-    (le_order L).mpr ⟨hr, hs hq, h₂⟩⟩
+    (L : Levels V Ω π) : Thin V (regions V Ω π) ↔ HasCCC V (order L) :=
+  ForcingPoset.inclusionCCC_iff fun _ _ hp hq ↦ (le_order L).trans
+    ⟨fun h ↦ h.2.2, fun h ↦ ⟨hp, hq, h⟩⟩
 
 /-- The algebraic laws for the projection maps. -/
 def Laws (Ω π : ZFSet.{u}) : Prop :=

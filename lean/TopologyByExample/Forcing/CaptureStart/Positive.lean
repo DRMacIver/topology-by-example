@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Inclusion
 public import TopologyByExample.Forcing.CaptureStart.Borel
 public import TopologyByExample.Forcing.CoherentTree.ProductChain
 
@@ -63,22 +64,9 @@ theorem positives_mem (hx : X ∈ V) (hm : m ∈ V) : positives V X m ∈ V :=
 
 /-- The order of positive Borel traces, whenever the whole domain is positive. -/
 def positiveOrder (hx : X ∈ V) (hm : m ∈ V) (hp : Positive V X m (tuples V X m)) :
-    ForcingPoset V where
-  P := positives V X m
-  le := ZFSet.pairSep (fun A B ↦ A ⊆ B) (positives V X m) (positives V X m)
-  one := tuples V X m
-  P_mem := positives_mem hx hm
-  le_mem := pairSep_mem (by zfdef) (positives_mem hx hm) (positives_mem hx hm)
-  one_mem := tuples_mem _ hx _ hm
-  one_mem_P := mem_positives.mpr ⟨(borel_closed hx hm).full, hp⟩
-  le_subset := Filling.pairSep_subset
-  le_refl := fun _ ha ↦ Filling.pair_mem_pairSep.mpr ⟨ha, ha, fun _ h ↦ h⟩
-  le_trans := fun _ _ _ h₁ h₂ ↦ by
-    obtain ⟨ha, -, h₁⟩ := Filling.pair_mem_pairSep.mp h₁
-    obtain ⟨-, hc, h₂⟩ := Filling.pair_mem_pairSep.mp h₂
-    exact Filling.pair_mem_pairSep.mpr ⟨ha, hc, fun _ h ↦ h₂ (h₁ h)⟩
-  le_one := fun _ ha ↦ Filling.pair_mem_pairSep.mpr ⟨ha,
-    mem_positives.mpr ⟨(borel_closed hx hm).full, hp⟩, borel_sub hx hm (mem_positives.mp ha).1⟩
+    ForcingPoset V :=
+  .ofInclusion (positives_mem hx hm) (mem_positives.mpr ⟨(borel_closed hx hm).full, hp⟩)
+    fun _ ha ↦ borel_sub hx hm (mem_positives.mp ha).1
 
 /-- Compatibility is positivity of the intersection. -/
 theorem positiveOrder_compat {hx : X ∈ V} {hm : m ∈ V} {hp : Positive V X m (tuples V X m)}

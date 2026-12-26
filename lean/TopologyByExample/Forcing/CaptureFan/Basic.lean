@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Inclusion
 public import TopologyByExample.Forcing.RandomTreeIteration.Narrow
 public import TopologyByExample.Forcing.CreatureQSet.Poset
 public import TopologyByExample.Forcing.Proper.LaverDecision
@@ -89,29 +90,16 @@ theorem stem_full : F.Stem (finSeqs ZFSet.omega) ∅ := by
   exact (F.ultra t ht).top
 
 /-- Ultrafilter Laver forcing, ordered by inclusion. -/
-def poset : ForcingPoset V where
-  P := F.trees
-  le := ZFSet.pairSep (fun S T ↦ S ⊆ T) F.trees F.trees
-  one := finSeqs ZFSet.omega
-  P_mem := F.trees_mem
-  le_mem := pairSep_mem (by zfdef) F.trees_mem F.trees_mem
-  one_mem := finSeqs_mem_of_mem omega_mem
-  one_mem_P := F.mem_trees.mpr ⟨finSeqs_omega_isLaverTree, _, F.stem_full⟩
-  le_subset := Filling.pairSep_subset
-  le_refl := fun _ h ↦ Filling.pair_mem_pairSep.mpr ⟨h, h, fun _ h ↦ h⟩
-  le_trans := fun _ _ _ h k ↦ by
-    obtain ⟨hp, -, h₁⟩ := Filling.pair_mem_pairSep.mp h
-    obtain ⟨-, hr, h₂⟩ := Filling.pair_mem_pairSep.mp k
-    exact Filling.pair_mem_pairSep.mpr ⟨hp, hr, fun _ h ↦ h₂ (h₁ h)⟩
-  le_one := fun _ h ↦ Filling.pair_mem_pairSep.mpr ⟨h,
-    F.mem_trees.mpr ⟨finSeqs_omega_isLaverTree, _, F.stem_full⟩, (F.mem_trees.mp h).1.2.1⟩
+def poset : ForcingPoset V :=
+  .ofInclusion F.trees_mem (F.mem_trees.mpr ⟨finSeqs_omega_isLaverTree, _, F.stem_full⟩)
+    fun _ h ↦ (F.mem_trees.mp h).1.2.1
 
 /-- Conditions are Laver trees with a stem satisfying the successor requirements. -/
 theorem mem_poset : T ∈ F.poset.P ↔ IsLaverTree V T ∧ ∃ s, F.Stem T s := F.mem_trees
 
 /-- Stronger conditions are smaller trees. -/
 theorem le_iff : F.poset.Le S T ↔ S ∈ F.poset.P ∧ T ∈ F.poset.P ∧ S ⊆ T :=
-  Filling.pair_mem_pairSep
+  ForcingPoset.ofInclusion_le
 
 variable {F}
 

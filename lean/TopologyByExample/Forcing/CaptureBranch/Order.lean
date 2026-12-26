@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Inclusion
 public import TopologyByExample.Forcing.CaptureBranch.Regions
 
 /-!
@@ -50,25 +51,9 @@ theorem top_mem : nodes Ω ∈ regions V Ω π := by
     ⟨L.zero, L.letter hβ L.zero (ZFSet.empty_subset _) hl⟩⟩
 
 /-- The forcing of regions of the tree. -/
-def order : ForcingPoset V where
-  P := regions V Ω π
-  le := inclusion (regions V Ω π)
-  one := nodes Ω
-  P_mem := regions_mem L.indices L.mem
-  le_mem := inclusion_mem (regions_mem L.indices L.mem)
-  one_mem := nodes_mem L.indices
-  one_mem_P := top_mem L
-  le_subset := by
-    intro z hz
-    obtain ⟨p, hp, q, hq, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hp, hq⟩
-  le_refl _ hp := mem_inclusion.mpr ⟨hp, hp, fun _ h ↦ h⟩
-  le_trans := by
-    intro p q r hpq hqr
-    obtain ⟨hp, -, h⟩ := mem_inclusion.mp hpq
-    obtain ⟨-, hr, h'⟩ := mem_inclusion.mp hqr
-    exact mem_inclusion.mpr ⟨hp, hr, fun _ hx ↦ h' (h hx)⟩
-  le_one _ hp := mem_inclusion.mpr ⟨hp, top_mem L, ((mem_regions L.indices).mp hp).2.1⟩
+def order : ForcingPoset V :=
+  .ofInclusion (regions_mem L.indices L.mem) (top_mem L)
+    fun _ hp ↦ ((mem_regions L.indices).mp hp).2.1
 
 /-- Membership in the region forcing. -/
 theorem mem_order : R ∈ (order L).P ↔ R ∈ V ∧ R ⊆ nodes Ω ∧ Region Ω π R :=
@@ -76,7 +61,7 @@ theorem mem_order : R ∈ (order L).P ↔ R ∈ V ∧ R ⊆ nodes Ω ∧ Region 
 
 /-- Inclusion is the forcing order. -/
 theorem le_order : (order L).Le p q ↔ p ∈ (order L).P ∧ q ∈ (order L).P ∧ p ⊆ q :=
-  mem_inclusion
+  ForcingPoset.ofInclusion_le
 
 /-- A section describes its entire region. -/
 theorem expand (hr : R ∈ (order L).P) (ha : α ∈ Ω) (hf : From Ω π R α) :
