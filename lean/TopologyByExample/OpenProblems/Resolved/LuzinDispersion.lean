@@ -12,7 +12,7 @@ import TopologyByExample.Theorems.SizeThreeGapResolutions
 import TopologyByExample.Theorems.OmegaRothbergerProduct
 
 /-!
-# An ω-Rothberger space without a countable dispersion set
+# Under CH, an ω-Rothberger space with a Gδ diagonal and no countable dispersion set
 
 Under the continuum hypothesis take the product of the generic Luzin set
 and a countably infinite cofinite space. Both factors have a Gδ diagonal.

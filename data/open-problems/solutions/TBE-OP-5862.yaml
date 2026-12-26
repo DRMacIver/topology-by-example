@@ -30,9 +30,20 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistent
     points: 120
     notes: >-
-      In the Cohen model square the non-ccc compactum from TBE-OP-5865. An infinite
-      compactum without injective convergent sequences cannot be perfectly normal, and
-      countable tightness supplies a countable nonclosed set. Katětov's product obstruction
-      excludes complete normality of the square. For compact Hausdorff spaces, countable
-      tightness and the absence of injective convergent sequences pass to the square. This
-      supplies existence opposite the earlier exclusion under CH.
+      Yes: such a space exists in the Cohen model, obtained by adding ℵ₂ Cohen reals to a
+      model of GCH. CH rules it out, so the question is independent of ZFC.
+
+      Let Y be the space used for TBE-OP-5865. It is a completely normal, countably tight
+      compactum with uncountably many isolated points and no nontrivial convergent sequence,
+      and it is neither connected nor zero-dimensional. The example is Y × Y.
+
+      The square is not completely normal. By Katětov's argument, if Y × Y were completely
+      normal, then every closed subset of Y would be a Gδ set, because Y contains a
+      countable set with a limit point outside it. Y would then be first countable, and an
+      infinite first countable compactum has a nontrivial convergent sequence.
+
+      The other properties pass to the square. A convergent sequence in Y × Y has convergent
+      coordinates, which are eventually constant. Countable tightness is preserved by
+      products of two compact Hausdorff spaces. Projection onto Y carries over the failure
+      of the countable chain condition and of connectedness, and a copy of Y in the square
+      prevents zero-dimensionality.

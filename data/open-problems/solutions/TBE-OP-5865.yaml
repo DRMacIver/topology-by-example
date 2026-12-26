@@ -30,8 +30,21 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistent
     points: 120
     notes: >-
-      In the Cohen model take the Alexandroff duplicate of the compactum from TBE-OP-5933.
-      The singletons of the isolated copy form an uncountable cellular family. The duplicate
-      inherits complete normality and countable tightness. The inner copy prevents
-      zero-dimensionality and the finite fibres prevent new injective convergent sequences.
-      This supplies existence opposite the earlier exclusion under CH.
+      Yes: such a space exists in the Cohen model, obtained by adding ℵ₂ Cohen reals to a
+      model of GCH. CH rules it out, so the question is independent of ZFC.
+
+      Start with the space X of TBE-OP-5933, a hereditarily separable, completely normal
+      compactum of size at most 𝔠 that is not zero-dimensional and has no nontrivial
+      convergent sequence. The example is its Alexandroff duplicate, which adds an isolated
+      copy of each point of X.
+
+      X is uncountable, because a countable compactum is sequentially compact. The isolated
+      points therefore form an uncountable family of disjoint open sets, so the countable
+      chain condition fails. They also make the space disconnected.
+
+      The duplicate stays compact, completely normal and countably tight. It contains X, so
+      it is not zero-dimensional. The projection to X is two-to-one, so a nontrivial
+      convergent sequence in the duplicate would give one in X.
+
+      The disjoint sum of the examples for TBE-OP-5867 and TBE-OP-5934 also has these
+      properties.

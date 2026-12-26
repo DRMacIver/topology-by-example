@@ -30,8 +30,21 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistent
     points: 120
     notes: >-
-      In the Cohen model take the Alexandroff duplicate of the binary branch compactum from
-      TBE-OP-5935, then square it. The duplicate is zero-dimensional with uncountably many
-      isolated points. The square is countably tight with no injective convergent sequence,
-      and Katětov's product obstruction excludes complete normality. This supplies existence
-      opposite the earlier exclusion under CH.
+      Yes: such a space exists in the Cohen model, obtained by adding ℵ₂ Cohen reals to a
+      model of GCH. CH rules it out, so the question is independent of ZFC.
+
+      Start with the space X of TBE-OP-5935, a zero-dimensional, hereditarily separable
+      compactum of size at most 𝔠 with no nontrivial convergent sequence. Its Alexandroff
+      duplicate Y adds an isolated copy of each point. X is uncountable, so Y has
+      uncountably many isolated points and fails the countable chain condition. Y stays
+      zero-dimensional and countably tight, and it has no nontrivial convergent sequence
+      because its projection to X is two-to-one.
+
+      The example is Y × Y, which keeps these properties. It is not completely normal. By
+      Katětov's argument, complete normality of the square would make every closed subset of
+      Y a Gδ set, so Y would be first countable and would have a nontrivial convergent
+      sequence.
+
+      The study theorem SmallEfimov.branch already obtained this profile from a space like X
+      by a different route, with a pullback of the double arrow square in place of the final
+      square.
