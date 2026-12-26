@@ -226,6 +226,21 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Theorems/VolterraPairCriteria` relates resolvability to category.
   `LocalPiBaseCriteria` and `StrongZeroDimensionalRetracts` treat local
   π-bases and extensions along retractions.
+  `Theorems/TotallyCountablyCompact*`, `Pracompactness*` and
+  `PseudocompactSelectionsProducts` cover sequence and selection variants of
+  compactness, including mixed products and arbitrary products of the
+  sequential forms. `Spaces/SorgenfreyCountableType` treats all subspaces.
+  `Theorems/ProjectiveCompactFactor`, `ProjectiveVietoris`,
+  `ProjectiveSections`, `ProjectiveCopies` and `ProjectiveUnions` give
+  product and sum results for separable metrizable images.
+  `Theorems/NodecCoverings` and `NodecCoveringDimension` treat refinements
+  and dimension. `Cardinals/NodecLindelof` computes the hereditary Lindelöf
+  degree and the Lindelöf degree on nodec spaces.
+  `Theorems/CellularSequences`, `RegularOpenFiniteness` and
+  `FiniteCellularity*` characterize spaces with countably many regular
+  open sets via irreducible components. `OpenFamilyCriteria` and
+  `NoInfiniteDiscreteSubspace` connect these families to countability
+  and separation.
   At cardinality ℵ₁, `Theorems/CompactlyGeneratedAlephOne` and `Theorems/PseudoradialKC`
   prove pseudoradiality from two compactness tests. `Theorems/CountableBoxes`,
   `Theorems/SemiHausdorffOrbits` and `Theorems/OrbitCcc` bound the size or density
@@ -648,6 +663,9 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `WeakCoverProducts` bound the weak and almost Lindelöf degrees via
   cellularity, paracompactness, bases and networks, and compute their
   behaviour under sums, projections and products with quasi-H-closed factors.
+  `OpenSetCount`, `OpenAlgebras`, `CompactOpenCounts` and `RegularOpenMaps`
+  count open, regular open and clopen sets. `TwoPowerBounds` relates
+  these functions to density, network weight and the continuum.
 - **`OpenProblems/` (669 files, ~183k lines):** Formalised Lean 4 statements for 4,830 open
   problems in pure topology across 10 domains, plus `OpenProblems/Resolved/` holding the
   kernel-verified resolutions (reusable results live in `Theorems/Consolidated/`) (discovered automatically via `lakefile.toml` globs).

@@ -1784,10 +1784,8 @@ impl KbIndex {
 
         let zfc_cardinal_graph = crate::cardinal::CardinalGraph::new_zfc();
         let compile_sym = |sym: &str| -> crate::cardinal::CardSym {
-            if let Some(fi) = crate::cardinal::card_func_id(sym) {
-                crate::cardinal::CardSym::Func(fi)
-            } else if let Some((a, b)) = crate::cardinal::max_func_ids(sym) {
-                crate::cardinal::CardSym::Max(a, b)
+            if let Some(func) = crate::cardinal::function_symbol(sym) {
+                func
             } else if let Some(cid) = zfc_cardinal_graph.lookup_const(sym) {
                 crate::cardinal::CardSym::Const(cid)
             } else {
@@ -2107,6 +2105,9 @@ impl KbIndex {
             }
             "kl" | "k-lindelof-degree" | "klindelofdegree" => Some("kLindelofDegree"),
             "knw" | "k-network-weight" | "knetworkweight" => Some("kNetworkWeight"),
+            "o" | "open-set-count" | "opensetcount" => Some("openSetCount"),
+            "ro" | "regular-open-count" | "regularopencount" => Some("regularOpenCount"),
+            "clop" | "clopen-count" | "clopencount" => Some("clopenCount"),
             "wl" | "weak-lindelof-degree" | "weaklindelofdegree" => Some("weakLindelofDegree"),
             "al" | "almost-lindelof-degree" | "almostlindelofdegree" => Some("almostLindelofDegree"),
             _ => None,

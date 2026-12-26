@@ -140,6 +140,7 @@ _COUNTABILITY_CARDINALS = frozenset({
     "piWeight", "networkWeight", "piCharacter", "pseudocharacter",
     "tightness", "hereditaryDensity", "hereditaryLindelof",
     "kNetworkWeight", "kLindelofDegree", "omegaLindelofDegree",
+    "openSetCount", "regularOpenCount", "clopenCount",
     "compactCofinality", "compactCoveringNumber", "weakLindelofDegree", "almostLindelofDegree",
 })
 

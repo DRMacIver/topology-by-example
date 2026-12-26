@@ -27,6 +27,30 @@ def test_only_infinite_when_just_countable_and_not_finite():
     assert deduce(frozenset({"countable", "~finite"})).values["size"].exact == "aleph0"
 
 
+def test_counting_open_families():
+    topology = deduce(frozenset({"countably-many-open-sets"}))
+    assert topology.order.binary("second-countable")
+    assert topology.order.binary("countably-many-regular-open-sets")
+    assert topology.order.binary("countably-many-clopen-sets")
+    assert topology.order.binary("countable") is None
+    assert deduce(frozenset({"countably-many-open-sets", "t0"})).order.binary("countable")
+    clopens = deduce(frozenset({"zero-dimensional", "countably-many-clopen-sets"}))
+    assert clopens.order.binary("second-countable")
+    assert clopens.order.binary("countably-many-open-sets") is None
+    compact = deduce(frozenset({"compact", "countable-k-network"}))
+    assert compact.order.binary("countably-many-clopen-sets")
+    assert compact.order.binary("countably-many-regular-open-sets") is None
+    assert deduce(frozenset({"countable-k-network", "noetherian"})).order.binary("countably-many-open-sets")
+
+
+def test_nodec_covering_degrees():
+    p = deduce(frozenset({"weakly-lindelof", "countable-extent", "nodec"}))
+    assert p.order.binary("lindelof")
+    assert p.order.compare("hereditaryLindelof", "spread") == "="
+    assert deduce(frozenset({"countable-spread", "nodec"})).order.binary("hereditarily-lindelof")
+    assert deduce(frozenset({"weakly-lindelof", "countable-extent"})).order.binary("lindelof") is None
+
+
 def test_isolated_points_and_nodec_bounds():
     inputs = {"dense-isolated-points", "countable-chain-condition", "countable-tightness"}
     p = deduce(frozenset(inputs))

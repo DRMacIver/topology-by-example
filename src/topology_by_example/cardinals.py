@@ -93,6 +93,15 @@ FUNCTIONS = {
         "k-network weight", "knw", "countable-k-network",
         "The least size of a family of subsets such that, whenever a compact set K lies "
         "in an open set U, some finite union of members contains K and lies in U."),
+    "openSetCount": Function(
+        "Number of open sets", "o", "countably-many-open-sets",
+        "The cardinality of the topology, equivalently the number of closed sets."),
+    "regularOpenCount": Function(
+        "Number of regular open sets", "ro", "countably-many-regular-open-sets",
+        "The number of sets equal to the interior of their closure."),
+    "clopenCount": Function(
+        "Number of clopen sets", "clop", "countably-many-clopen-sets",
+        "The number of sets that are both closed and open."),
 }
 NS = "TopologyByExample.Cardinals."
 SMALL = ("zero", "one", "2", "3", "4", "5", "6", "7", "8", "9", "10", "12", "13", "15", "26", "28", "31", "84", "93",
@@ -222,6 +231,13 @@ ORDERS = (
     ("piWeight", "weakLindelofDegree", "sigma-locally-finite-pi-base"),
     ("networkWeight", "lindelofDegree", "sigma-locally-finite-network"),
     ("kNetworkWeight", "lindelofDegree", "sigma-locally-finite-k-network"),
+    ("weight", "openSetCount"), ("card", "openSetCount", "t0"),
+    ("clopenCount", "regularOpenCount"), ("regularOpenCount", "openSetCount"),
+    ("weight", "regularOpenCount", "semiregular"),
+    ("weight", "clopenCount", "zero-dimensional"),
+    ("piWeight", "regularOpenCount", "quasi-regular"),
+    ("clopenCount", "kNetworkWeight", "compact"),
+    ("openSetCount", "kNetworkWeight", "noetherian"),
 )
 RULES = (
     *(Rule(a, b, a + "_le_" + b, *guard) for a, b, *guard in ORDERS),
@@ -237,6 +253,15 @@ RULES = (
     Rule("piCharacter", "tightness", "piCharacter_le_tightness_of_denseIsolated", "dense-isolated-points"),
     Rule("lindelofDegree", "extent", "lindelofDegree_le_extent_of_vanDouwenD", "van-douwen-d-space"),
     Rule("spread", "extent", "spread_le_extent_of_nodec", ("t0", "nodec", "~has-isolated-point")),
+    Rule("hereditaryLindelof", "spread", "hereditaryLindelof_le_spread_of_nodec", "nodec"),
+    Rule("lindelofDegree", "spread", "lindelofDegree_le_spread_of_nodec", "nodec"),
+    Rule("openSetCount", "c", "openSetCount_le_continuum_of_networkWeight", "",
+         (("networkWeight", "aleph0"),)),
+    Rule("regularOpenCount", "c", "regularOpenCount_le_continuum_of_density", "",
+         (("density", "aleph0"),)),
+    Rule("c", "openSetCount", "continuum_le_openSetCount_of_infinite_discrete",
+         "~no-infinite-discrete-subspace"),
+    Rule("c", "regularOpenCount", "continuum_le_regularOpenCount", "~countably-many-regular-open-sets"),
     Rule("spread", "extent", "spread_le_extent_of_resolvable", ("t-d", "nodec", "resolvable")),
     Rule("piWeight", "extent", "piWeight_le_extent_of_sigmaLocallyFinitePiBase",
          ("t-half", "sigma-locally-finite-pi-base")),
@@ -272,6 +297,7 @@ _COMMON_BOUNDS = (
     ("piWeight", "density", "piCharacter", "piWeight_le_of_density_piCharacter", ()),
     ("weight", "card", "character", "weight_le_of_card_character", ()),
     ("spread", "cellularity", "extent", "spread_le_of_nodec", ("nodec",)),
+    ("lindelofDegree", "weakLindelofDegree", "extent", "lindelofDegree_le_of_nodec", ("nodec",)),
 )
 
 
@@ -285,7 +311,19 @@ def _common_bounds(*, maxima: bool) -> tuple[Rule, ...]:
 
 
 MAX_RULES = _common_bounds(maxima=True)
-QUERY_RULES = RULES + MAX_RULES
+# The query graph has nodes for variable powers. Concrete profiles
+# use the continuum thresholds in RULES and the fixed powers in POWERS.
+POWER_RULES = (
+    Rule("openSetCount", "2^networkWeight", "openSetCount_le_two_pow_networkWeight"),
+    Rule("regularOpenCount", "2^density", "regularOpenCount_le_two_pow_density"),
+    Rule("weight", "2^density", "weight_le_two_pow_density", "regular"),
+    Rule("card", "2^2^density", "card_le_two_pow_two_pow_density", "t2"),
+    Rule("card", "2^max(character,lindelofDegree)", "card_le_two_pow_max_character_lindelofDegree", "t2"),
+    Rule("card", "2^max(cellularity,character)", "card_le_two_pow_max_cellularity_character", "t2"),
+    Rule("weight", "2^2^max(density,lindelofDegree)",
+         "weight_le_two_pow_two_pow_max_density_lindelofDegree", "t2"),
+)
+QUERY_RULES = RULES + MAX_RULES + POWER_RULES
 RULES += _common_bounds(maxima=False)
 INPUTS = frozenset(BRIDGES) | {g.removeprefix("~") for r in RULES for g in r.guards}
 
@@ -752,6 +790,35 @@ def _mq_quals(closed: bool = False, open_: bool = False) -> dict:
 
 
 RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
+    RelationalCardinalLaw("embed-openSetCount", "embeds", "openSetCount", "source_le_target",
+                          "Open sets of a subspace are traces of open sets",
+                          NS + "openSetCount_le_of_inducing hf.isInducing",
+                          lean_module=NS + "OpenSetCount", embed_quals=_eq_quals()),
+    RelationalCardinalLaw("open-embed-regularOpenCount", "embeds", "regularOpenCount", "source_le_target",
+                          "An open subspace has at most as many regular open sets",
+                          NS + "regularOpenCount_le_of_openEmbedding hf",
+                          lean_module=NS + "RegularOpenMaps", embed_quals=_eq_quals(open_=True)),
+    RelationalCardinalLaw("dense-embed-regularOpenCount", "embeds", "regularOpenCount", "source_le_target",
+                          "Regular open sets extend from dense subspaces",
+                          "(" + NS + "regularOpenCount_eq_of_dense hf.isInducing hdense).le",
+                          lean_module=NS + "RegularOpenMaps", embed_quals=_eq_quals(dense=True)),
+    RelationalCardinalLaw("dense-image-regularOpenCount", "embeds", "regularOpenCount", "target_le_source",
+                          "Regular open sets are determined by their traces on a dense set",
+                          NS + "regularOpenCount_le_of_denseRange hf.continuous hdense",
+                          lean_module=NS + "RegularOpenMaps", embed_quals=_eq_quals(dense=True)),
+    *(
+        RelationalCardinalLaw(
+            f"surj-{func}", "surjects", func, "target_le_source",
+            f"The number of {sets} sets does not increase under continuous surjections",
+            NS + f"{func}_le_of_surjective hf hsurj",
+            lean_module=NS + module, map_quals=_mq_quals(),
+        )
+        for func, sets, module in (
+            ("openSetCount", "open", "OpenSetCount"),
+            ("regularOpenCount", "regular open", "RegularOpenMaps"),
+            ("clopenCount", "clopen", "OpenAlgebras"),
+        )
+    ),
     # Bare embeddings: f(X) ≤ f(Y)
     RelationalCardinalLaw("embed-size", "embeds", "size", "source_le_target",
                           "size is monotone under embedding", "Cardinal.mk_le_of_injective hf.injective",

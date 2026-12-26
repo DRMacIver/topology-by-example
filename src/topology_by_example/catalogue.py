@@ -530,6 +530,8 @@ EXPRESSIONS = {
 
 
 def endpoint(key, subject="X"):
+    if key.startswith("2^"):
+        return ["apply", ["apply", "HPow.hPow", ["cardinal", "2"]], endpoint(key[2:], subject)]
     if match := re.fullmatch(r"max\((\w+),(\w+)\)", key):
         a, b = match.groups()
         return ["apply", ["apply", "max", endpoint(a, subject)], endpoint(b, subject)]
@@ -545,7 +547,7 @@ def order(c):
             vs.append(["inst", "domain", c.properties[b.domain].lean])
         relation = [b.op, endpoint(b.left), endpoint(b.right)]
         yield claim(pid, vs, ["iff", relation, c.properties[pid].lean], b.proof)
-    for r in (*cf.RULES, *cf.MAX_RULES):
+    for r in (*cf.RULES, *cf.MAX_RULES, *cf.POWER_RULES):
         fixed = bool({r.left, r.right}.intersection(cf.FIXED))
         vs = spaces(level="Type" if fixed else "Type u")
         vs.extend(premise(f"guard{i}", c.properties[g.removeprefix("~")].lean,

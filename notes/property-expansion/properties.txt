@@ -1,6 +1,10 @@
 almost-lindelof
 almost-p-space
 countable-type
+countably-many-clopen-sets
+countably-many-open-sets
+countably-many-regular-open-sets
+countably-pracompact
 delta-space
 dense-isolated-points
 feebly-compact
@@ -16,6 +20,7 @@ locally-lindelof
 locally-second-countable
 locally-separable
 locally-sigma-compact
+no-infinite-discrete-subspace
 nodec
 omega-hurewicz
 pointwise-countable-type
@@ -27,10 +32,14 @@ projectively-sigma-compact
 quasi-h-closed
 quasi-regular
 resolvable
+selectively-pseudocompact
+selectively-sequentially-pseudocompact
+sequentially-pseudocompact
 sigma-locally-finite-pi-base
 strictly-frechet-urysohn
 strongly-frechet-urysohn
 submaximal
 t-half
+totally-countably-compact
 volterra
 weakly-volterra

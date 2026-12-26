@@ -2098,11 +2098,18 @@ fn symbol_lean(
     kb: &KbIndex,
     imports: &mut BTreeSet<String>,
 ) -> Option<String> {
-    let term = if let Some((a, b)) = crate::cardinal::max_func_ids(sym) {
+    fn as_term(sym: crate::cardinal::CardSym) -> Option<CardTerm> {
+        use crate::cardinal::CardSym;
         let func = |i: u8| Box::new(CardTerm::Func(0, CARD_FUNCS[i as usize].to_string()));
-        CardTerm::Max(func(a), func(b))
-    } else if CARD_FUNCS.contains(&sym) {
-        CardTerm::Func(0, sym.to_string())
+        Some(match sym {
+            CardSym::Max(a, b) => CardTerm::Max(func(a), func(b)),
+            CardSym::Func(fi) => *func(fi),
+            CardSym::TwoPow(exp) => CardTerm::Pow(Box::new(CardTerm::Nat(2)), Box::new(as_term(*exp)?)),
+            _ => return None,
+        })
+    }
+    let term = if let Some(symbol) = crate::cardinal::function_symbol(sym) {
+        as_term(symbol)?
     } else {
         CardTerm::Const(sym.to_string())
     };

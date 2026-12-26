@@ -713,6 +713,68 @@ def test_closure_degree_queries(real_kb_engine: QueryEngine) -> None:
 
 
 @pytest.mark.integration
+def test_power_bounds_queries(real_kb_engine: QueryEngine) -> None:
+    for query in (
+        "forall(x, o(x) <= 2^nw(x))",
+        "forall(x, ro(x) <= 2^d(x))",
+        "forall(x, t0(x) -> |x| <= 2^nw(x))",
+        "forall(x, k : card, nw(x) <= k -> o(x) <= 2^k)",
+        "forall(x, regular(x) -> w(x) <= 2^d(x))",
+        "forall(x, t2(x) -> |x| <= 2^(2^d(x)))",
+        "forall(x, t2(x) -> |x| <= 2^max(character(x), l(x)))",
+        "forall(x, t2(x) -> |x| <= 2^max(c(x), character(x)))",
+        "forall(x, t2(x) -> w(x) <= 2^(2^max(d(x), l(x))))",
+        "forall(x, k : card, t2(x) & l(x) <= k & character(x) <= k -> |x| <= 2^k)",
+        "forall(x, separable(x) & ~countably-many-regular-open-sets(x) -> ro(x) = c)",
+        "forall(x, countable-network(x) & ~no-infinite-discrete-subspace(x) -> o(x) = c)",
+    ):
+        result = real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)
+        assert result["status"] == "yes", (query, result["status"])
+
+
+@pytest.mark.integration
+def test_open_family_queries(real_kb_engine: QueryEngine) -> None:
+    for query in (
+        "forall(x, w(x) <= o(x))",
+        "forall(x, t0(x) -> |x| <= o(x))",
+        "forall(x, clop(x) <= ro(x) & ro(x) <= o(x))",
+        "forall(x, zero-dimensional(x) -> w(x) <= clop(x))",
+        "forall(x, semiregular(x) -> w(x) <= ro(x))",
+        "forall(x, quasi-regular(x) -> piw(x) <= ro(x))",
+        "forall(x, compact(x) -> clop(x) <= knw(x))",
+        "forall(x, noetherian(x) -> o(x) = knw(x))",
+        "forall(x, nodec(x) -> l(x) = max(wL(x), e(x)))",
+        "forall(x, nodec(x) -> hL(x) = s(x))",
+        "forall(x, y, surjects(x, y) -> ro(y) <= ro(x) & clop(y) <= clop(x) & o(y) <= o(x))",
+        "forall(x, y, embeds(dense, x, y) -> ro(x) = ro(y))",
+        "forall(x, y, embeds(open, x, y) -> ro(x) <= ro(y))",
+        "forall(x, y, embeds(x, y) -> o(x) <= o(y))",
+        "forall(x, ro(x) = aleph0 & t2(x) -> finite(x))",
+        "forall(x, unique-sequential-limits(x) & o(x) = aleph0 -> finite(x))",
+        "forall(x, y, surjects(x, y) & no-infinite-discrete-subspace(x) -> no-infinite-discrete-subspace(y))",
+        "forall(x, y, embeds(x, y) & no-infinite-discrete-subspace(y) -> no-infinite-discrete-subspace(x))",
+        "forall(x, no-infinite-discrete-subspace(x) & t1(x) -> noetherian(x))",
+        "forall(x, quasi-regular(x) & ro(x) = aleph0 -> partition-topology(x))",
+    ):
+        result = real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)
+        assert result["status"] == "yes", (query, result["status"])
+
+
+@pytest.mark.integration
+def test_sequence_compactness_queries(real_kb_engine: QueryEngine) -> None:
+    for query in (
+        "forall(x, countably-compact(x) & k1-space(x) -> totally-countably-compact(x))",
+        "forall(x, y, totally-countably-compact(x) & countably-compact(y) -> countably-compact(x * y))",
+        "forall(x, totally-countably-compact(x) -> totally-countably-compact(countable-power(x)))",
+        "forall(x, countably-pracompact(x) -> selectively-pseudocompact(x))",
+        "forall(x, sequentially-pseudocompact(x) -> sequentially-pseudocompact(countable-power(x)))",
+        "forall(x, y, surjects(x, y) & countably-pracompact(x) -> countably-pracompact(y))",
+    ):
+        result = real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)
+        assert result["status"] == "yes", (query, result["status"])
+
+
+@pytest.mark.integration
 def test_projective_and_subspace_queries(real_kb_engine: QueryEngine) -> None:
     for query in (
         "forall(x, y, surjects(x, y) & projectively-menger(x) -> projectively-menger(y))",

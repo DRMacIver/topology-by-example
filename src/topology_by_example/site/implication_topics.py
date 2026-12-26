@@ -47,6 +47,12 @@ TOPICS = [
         has-compact-set-of-countable-character cech-complete metrizable
         hemicompact empty-space-property
     """),
+    ("sequence-compactness", "Sequences and choices from open sets", """
+        compact omega-bounded sequentially-compact totally-countably-compact
+        countably-compact countably-pracompact selectively-sequentially-pseudocompact
+        selectively-pseudocompact sequentially-pseudocompact feebly-compact pseudocompact
+        k1-space
+    """),
     ("local-compactness", "Local compactness", """
         compact locally-compact locally-relatively-compact weakly-locally-compact core-compact
         sigma-locally-compact sigma-compact compact-open-basis c-space b-space k1-space scott
@@ -188,6 +194,12 @@ TOPICS = [
     ("finite", "Finiteness conditions", """
         finite finitely-many-open-sets noetherian artinian locally-finite locally-countable alexandrov
         compact has-cofinite-topology scott second-countable toronto indiscrete discrete
+    """),
+    ("open-families", "Counting open, regular open and clopen sets", """
+        finitely-many-open-sets countably-many-open-sets countably-many-regular-open-sets
+        countably-many-clopen-sets no-infinite-discrete-subspace hyperconnected connected
+        noetherian artinian countable-spread countable-chain-condition quasi-h-closed
+        partition-topology quasi-regular zero-dimensional second-countable
     """),
     ("chain-conditions", "Ascending and descending chains of open sets", """
         finitely-many-open-sets noetherian artinian hereditarily-lindelof hereditarily-paracompact
