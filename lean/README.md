@@ -2996,6 +2996,14 @@ enriches the existing Vaughan construction with countability of bounded-rank
 parts and compact countable open neighbourhoods.
 
 
+### Infinite-chain extensions
+
+* `Spaces.InfiniteChainExtension` studies a compact hyperconnected space
+  with an increasing chain above one point. `InfiniteChainProjection` and
+  `InfiniteChainPaths` detect compactness and path connectedness on the
+  original space. `InfiniteChainCoSober` characterises co-sobriety and
+  `InfiniteChainExamples` gives three [examples](../content/families/infinite-chain-extensions/index.md).
+
 ### Subspaces of van Douwen’s space
 
 * `Spaces.VanDouwenSubspaces` proves the KC square property of every
