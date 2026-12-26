@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CaptureIteration.BookDef
 public import TopologyByExample.Forcing.CaptureFormula.Logic
-public import TopologyByExample.Forcing.Miller.Uniform
+public import TopologyByExample.Forcing.Boolean.Definable
 
 /-!
 # Forcing uniform formulas of four arguments
@@ -65,38 +65,24 @@ def env (a b c d : ZFSet.{u}) : ℕ → ZFSet.{u}
 
 /-- Uniform forcing for this particular test. -/
 def Forced (R : Requirement.{u}) (V : Set ZFSet.{u}) (P le p a b c d : ZFSet.{u}) :=
-  UniformForces V P le R.uniform.choose p (env a b c d)
+  R.uniform.Forced V P le p (env a b c d)
 
 /-- The forcing relation at arbitrary variable positions. -/
 theorem forced_def (R : Requirement.{u}) (P l p a b c d : ℕ) :
     DefinablePred V (fun ρ ↦ R.Forced V (ρ P) (ρ l) (ρ p) (ρ a) (ρ b) (ρ c) (ρ d)) := by
-  have h := DefinablePred.uniformForces (M := V) R.uniform.choose P l p
-    (fun | 0 => a | 1 => b | 2 => c | _ => d)
-  refine h.of_iff fun ρ _ ↦ Iff.of_eq (congrArg _ ?_)
-  funext n
-  rcases n with _ | _ | _ | _ <;> rfl
+  refine R.uniform.forced_def (.var P) (.var l) (.var p)
+    (e := fun ρ ↦ env (ρ a) (ρ b) (ρ c) (ρ d)) ?_
+  rintro (_ | _ | _ | _)
+  exacts [.var a, .var b, .var c, .var d]
 
 /-- Uniform forcing on arbitrary definable terms. -/
 theorem forced_term (R : Requirement.{u}) {P l p a b c d : (ℕ → ZFSet.{u}) → ZFSet.{u}}
     (hP : DefTerm V P) (hl : DefTerm V l) (hp : DefTerm V p) (ha : DefTerm V a)
     (hb : DefTerm V b) (hc : DefTerm V c) (hd : DefTerm V d) :
     DefinablePred V fun ρ ↦ R.Forced V (P ρ) (l ρ) (p ρ) (a ρ) (b ρ) (c ρ) (d ρ) := by
-  have h : DefinablePred V fun ρ ↦ ∃ A ∈ V, A = P ρ ∧ ∃ L ∈ V, L = l ρ ∧
-      ∃ u ∈ V, u = p ρ ∧ ∃ w ∈ V, w = a ρ ∧ ∃ x ∈ V, x = b ρ ∧
-      ∃ y ∈ V, y = c ρ ∧ ∃ z ∈ V, z = d ρ ∧ R.Forced V A L u w x y z := by
-    refine DefinablePred.ex' (hP.graph.and ?_)
-    refine DefinablePred.ex' (hl.shift.graph.and ?_)
-    refine DefinablePred.ex' (hp.shift.shift.graph.and ?_)
-    refine DefinablePred.ex' (ha.shift.shift.shift.graph.and ?_)
-    refine DefinablePred.ex' (hb.shift.shift.shift.shift.graph.and ?_)
-    refine DefinablePred.ex' (hc.shift.shift.shift.shift.shift.graph.and ?_)
-    exact DefinablePred.ex' (hd.shift.shift.shift.shift.shift.shift.graph.and
-      (R.forced_def 6 5 4 3 2 1 0))
-  refine h.of_iff fun ρ hρ ↦ ⟨?_, fun hf ↦ ⟨_, hP.mem ρ hρ, rfl, _, hl.mem ρ hρ, rfl,
-    _, hp.mem ρ hρ, rfl, _, ha.mem ρ hρ, rfl, _, hb.mem ρ hρ, rfl, _, hc.mem ρ hρ, rfl,
-    _, hd.mem ρ hρ, rfl, hf⟩⟩
-  rintro ⟨_, -, rfl, _, -, rfl, _, -, rfl, _, -, rfl, _, -, rfl, _, -, rfl, _, -, rfl, hf⟩
-  exact hf
+  refine R.uniform.forced_def hP hl hp (e := fun ρ ↦ env (a ρ) (b ρ) (c ρ) (d ρ)) ?_
+  rintro (_ | _ | _ | _)
+  exacts [ha, hb, hc, hd]
 
 private theorem env_mem (ha : Name P a) (hb : Name P b) (hc : Name P c) (hd : Name P d) :
     ∀ n, env a b c d n ∈ V := by
@@ -114,29 +100,18 @@ variable {P : ForcingPoset M.carrier} (R : Requirement.{u})
 variable (ha : Name P a) (hb : Name P b) (hc : Name P c) (hd : Name P d)
 include ha hb hc hd
 
-private theorem realize_iff (hG : IsGeneric P G) :
-    Realize (genericExtension M.carrier P.P G) R.uniform.choose (val G ∘ env a b c d) ↔
-      R.test (M.extend P hG).carrier (val G a) (val G b) (val G c) (val G d) :=
-  R.uniform.choose_spec (M.extend _ hG).carrier (val G ∘ env a b c d) fun n ↦
-    ⟨_, env_mem ha hb hc hd n, env_name ha hb hc hd n, rfl⟩
-
 /-- Truth in an extension is forced by a member of the generic filter. -/
 theorem truth (hG : IsGeneric P G) :
     R.test (M.extend P hG).carrier (val G a) (val G b) (val G c) (val G d) ↔
-      ∃ p ∈ G, R.Forced M.carrier P.P P.le p a b c d := by
-  rw [← R.realize_iff ha hb hc hd hG, truth_lemma hG _ (env_mem ha hb hc hd)
-    (env_name ha hb hc hd)]
-  exact exists_congr fun _ ↦ and_congr_right fun hp ↦
-    (uniformForces_iff_forces P _ (trans P.P_mem (hG.subset hp)) (env_mem ha hb hc hd)).symm
+      ∃ p ∈ G, R.Forced M.carrier P.P P.le p a b c d :=
+  R.uniform.truth (env_mem ha hb hc hd) (env_name ha hb hc hd) hG
 
 /-- Semantic characterisation of the uniform forcing predicate. -/
 theorem forced_iff (hp : p ∈ P.P) :
     R.Forced M.carrier P.P P.le p a b c d ↔
       ∀ G, ∀ hG : IsGeneric P G, p ∈ G →
-        R.test (M.extend P hG).carrier (val G a) (val G b) (val G c) (val G d) := by
-  rw [Forced, uniformForces_iff_forces P _ (trans P.P_mem hp) (env_mem ha hb hc hd),
-    forces_iff_forall_generic M P _ hp (env_mem ha hb hc hd) (env_name ha hb hc hd)]
-  exact forall₂_congr fun _ hG ↦ forall_congr' fun _ ↦ R.realize_iff ha hb hc hd hG
+        R.test (M.extend P hG).carrier (val G a) (val G b) (val G c) (val G d) :=
+  R.uniform.forced_iff (env_mem ha hb hc hd) (env_name ha hb hc hd) hp
 
 end Semantics
 
