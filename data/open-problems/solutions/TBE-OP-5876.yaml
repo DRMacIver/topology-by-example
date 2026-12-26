@@ -29,8 +29,26 @@ awards:
     forcing_declaration: TopologyByExample.LadderCones.codedLadderConsistentWithZFC
     points: 120
     notes: >-
-      The compactum from TBE-OP-5877 cannot be first countable. A first-countable scattered
-      compact Hausdorff space would be countable and hence hereditarily paracompact. Adjoin
-      a Cantor summand to destroy scatteredness while preserving zero-dimensionality, the
-      size bound, complete normality and Eberlein compactness. This supplies existence
-      opposite the earlier exclusion under diamond for stationary systems.
+      Yes, it is consistent with ZFC that such a space exists. With the first award, which
+      excludes such spaces under diamond for stationary systems, the statement is
+      independent of ZFC.
+
+      An Eberlein compactum is a compact Hausdorff space that embeds in some c₀(Γ) with the
+      pointwise topology. A space is scattered if every nonempty subset has an isolated
+      point, and completely normal if every subspace is normal.
+
+      Start with the space K of TBE-OP-5877, which exists under a strengthened form of the
+      ladder principle that holds in a forcing extension. It is a scattered, completely
+      normal Eberlein compactum with at most 𝔠 points and a nonparacompact subspace. It is
+      Deklan Webster's ladder compactification for TBE-OP-5800.
+
+      The space K is not first countable. A first-countable scattered compact Hausdorff
+      space is countable. A countable regular space is hereditarily Lindelöf, so all its
+      subspaces are paracompact, but K has a nonparacompact subspace.
+
+      The required space is the disjoint sum of K and the Cantor space. The Cantor space has
+      no isolated points, so the sum is not scattered. Since K is compact Hausdorff and
+      scattered, it is zero-dimensional, and so is the sum. The Cantor space has 𝔠 points
+      and is compact and metrizable, hence completely normal and Eberlein. The sum therefore
+      has at most 𝔠 points and is a completely normal Eberlein compactum. The failure of
+      first countability and the nonparacompact subspace come from K.

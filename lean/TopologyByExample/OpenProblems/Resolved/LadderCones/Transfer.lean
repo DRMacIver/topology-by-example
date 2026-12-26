@@ -278,7 +278,8 @@ theorem unbounded_eval (hG : IsGeneric P G) (hN : NameOK w P.P P.le O H) (hw : w
 
 end Main
 
-/-- The extension preserves the index set and its ground-model codes. -/
+/-- A model of the forcing statement for given sets has a larger model with the ladder principle
+for the same index set. -/
 theorem exists_ladder_extension (M : CTM.{0}) {w P L o O H : ZFSet.{0}}
     (hw : w ∈ M.carrier) (hwo : w = ZFSet.omega) (hP : P ∈ M.carrier)
     (hL : L ∈ M.carrier) (ho : o ∈ M.carrier) (hO : O ∈ M.carrier) (hH : H ∈ M.carrier)

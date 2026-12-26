@@ -11,10 +11,12 @@ public import Mathlib.SetTheory.Cardinal.Continuum
 /-!
 # Ladders with at most continuum many indices
 
-In the ground model the countable ordinals have distinct codes by subsets of ω.
-Keep a single binary relation recording the bits of those codes. Its sections
-still distinguish the indices in the extension, since the assertion that they
-do has only bounded quantifiers.
+This strengthens the ladder principle of `LadderCones.Sentence`, due to Deklan
+Webster, by a relation `J` whose sections are distinct subsets of ω, one for each
+index. In the ground model such a relation exists for the countable ordinals,
+since `ℵ₁ ≤ 𝔠`. The assertion that its sections are distinct has only bounded
+quantifiers, so it still holds in the generic extension. The index set therefore
+has at most continuum many elements there.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -52,7 +54,8 @@ theorem exists_codes_oc : ∃ J, Codes ZFSet.omega Oc J := by
   simp only [Codes, forall_oc, forall_om, oc_inj, hJ]
   exact fun a b hab ↦ f.injective (Set.ext hab)
 
-/-- The codes give an external bound in the universe. -/
+/-- A set whose elements have distinct codes by subsets of ω has at most continuum many
+elements. -/
 theorem Codes.card_le {O J : ZFSet.{0}} (h : Codes ZFSet.omega O J) :
     #(Shrink.{0} O) ≤ 𝔠 := by
   let e := (equivShrink.{0} O).symm
@@ -110,7 +113,7 @@ theorem nonempty_consistent_codedLadder :
   have : TransitiveModel N.carrier := N.model
   exact ⟨⟨φ, hφ, h _, N, (h _).2 hN⟩⟩
 
-/-- The certificate used by the small Eberlein compacta. -/
+/-- A certificate for the consistency of the coded ladder principle. -/
 noncomputable def codedLadderConsistentWithZFC : ConsistentWithZFC CodedLadderPrinciple :=
   nonempty_consistent_codedLadder.some
 

@@ -15,11 +15,16 @@ import TopologyByExample.Theorems.PointFiniteClopens
 /-!
 # Three small completely normal Eberlein compacta
 
-The clopen patches are indexed by tips and by finite words on individual
-levels. Each point has a distinct finite support in these patches. This
-bounds the cardinality of the compactification by the continuum when the
-ladder indices have real codes. A first-countable scattered compactum
-would be countable and hence hereditarily paracompact.
+The one-point compactification of the ladder space, constructed by Deklan
+Webster in `LadderCones.Compact`, has a point-finite separating family of clopen
+sets indexed by tips and by finite words of tips on individual levels. Each point
+is determined by the finite set of members containing it. Hence the
+compactification has at most continuum many points when the ladder indices have
+distinct codes by subsets of ω. It is scattered and answers TBE-OP-5877.
+
+A first-countable scattered compactum is countable and hence hereditarily
+paracompact, so this space is not first countable. Adding the Cantor space
+answers TBE-OP-5876, and adding the unit interval answers TBE-OP-5873.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

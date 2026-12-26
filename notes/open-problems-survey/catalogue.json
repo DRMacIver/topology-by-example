@@ -166468,8 +166468,8 @@
       ],
       "source_id": "Topology by Example 2",
       "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011000011111100010000000110",
-      "axioms_or_forcing_note": "Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact.",
-      "status_notes": "Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "axioms_or_forcing_note": "Independent of ZFC: such a space exists under the ladder principle with distinct subsets of ω assigned to its indices, which is consistent with ZFC, and none exists under Fleissner’s diamond for stationary systems.",
+      "status_notes": "Settled as independent of ZFC. Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact, so there is no such space. Under the ladder principle with distinct subsets of ω assigned to its indices, the ladder compactification is scattered and has at most 𝔠 points. Its disjoint sum with the unit interval is the required space. The listed conditions isolate one of the 598 candidate profiles. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
       "rank": 5826,
       "id": "TBE-OP-5873",
       "difficulty": "D4"
@@ -166552,8 +166552,8 @@
       ],
       "source_id": "Topology by Example 2",
       "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011000011111100010010000110",
-      "axioms_or_forcing_note": "Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact.",
-      "status_notes": "Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "axioms_or_forcing_note": "Independent of ZFC: such a space exists under the ladder principle with distinct subsets of ω assigned to its indices, which is consistent with ZFC, and none exists under Fleissner’s diamond for stationary systems.",
+      "status_notes": "Settled as independent of ZFC. Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact, so there is no such space. Under the ladder principle with distinct subsets of ω assigned to its indices, the ladder compactification is scattered and has at most 𝔠 points. Its disjoint sum with the Cantor space is the required space. The listed conditions isolate one of the 598 candidate profiles. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
       "rank": 5829,
       "id": "TBE-OP-5876",
       "difficulty": "D4"
@@ -166580,8 +166580,8 @@
       ],
       "source_id": "Topology by Example 2",
       "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011000011111100010110000110",
-      "axioms_or_forcing_note": "Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact.",
-      "status_notes": "Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "axioms_or_forcing_note": "Independent of ZFC: such a space exists under the ladder principle with distinct subsets of ω assigned to its indices, which is consistent with ZFC, and none exists under Fleissner’s diamond for stationary systems.",
+      "status_notes": "Settled as independent of ZFC. Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact, so there is no such space. Under the ladder principle with distinct subsets of ω assigned to its indices, the ladder compactification is scattered and has at most 𝔠 points. It is the required space. The listed conditions isolate one of the 598 candidate profiles. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
       "rank": 5830,
       "id": "TBE-OP-5877",
       "difficulty": "D4"
