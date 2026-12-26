@@ -1,6 +1,6 @@
 ---
 name: Strongly paracompact
-role: secondary
+role: main
 cross_ids:
   pi-base: P000145
 lean: TopologyByExample.StronglyParacompactSpace X

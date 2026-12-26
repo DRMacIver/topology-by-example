@@ -6,11 +6,13 @@ Given a nonempty coherent, well-filtered Scott space $X$ with a basis
 of compact opens, change its Baire and separation properties while
 keeping its covering properties. The examples to use are the two
 incidence spaces and the analogous space of tests with colours. The
-following is a proposed proof.
+construction below is now checked, including the empty case.
 
 ## Construction
 
-Take crossed columns $Z$ with a separate root $r_x$ for each $x\in X$.
+Take crossed columns $Z$ with the original unattached root $o$ and
+a separate root $r_x$ for each $x\in X$. Call the tops of the latter
+columns the anchor tops.
 The labels above them are formed by exactly the same two operations
 as before, with crossings allowed between descendants of different
 roots. Denote the top of the root column at $x$ by $m_x$. Put
@@ -19,13 +21,11 @@ both pieces and to contain $m_x$ whenever it contains $x$.
 
 $X$ is closed, $Z$ open dense. Thus hyperconnectedness and failure
 of the Baire property follow from the corresponding results on $Z$.
-The specialisation order adds just the comparisons $x\le m_y$ for
-$x\le y$. In particular an open subset of $X$ extends to an open
-of $Y$ whose set of root tops is exactly the one required. Take the
-corresponding root columns and all non-root columns. A directed set
-meeting both parts has a greatest element, a root top. Directed sets
-in either part have their suprema there, still least upper bounds
-in $Y$. Scott openness consequently amounts to the given topology.
+To see that a Scott-open set is open, take its traces on both parts.
+The inclusions preserve existing directed suprema since the supremum
+of a directed set in a Scott space lies in its closure. Both traces
+are therefore open. The comparison $x\le m_x$ gives the remaining
+condition. The other direction follows from well-filteredness.
 
 For well-filteredness consider a filtered family of compact saturated
 sets all meeting a closed set $F$. If all meet $F\cap X$, use the
@@ -37,10 +37,10 @@ and use well-filteredness there to get a common point in $F$.
 ## Coherence
 
 If $K$ is compact, the $Z$ trace has only finitely many columns
-occupied below their tops. Moreover, except for the root tops, only
+occupied below their tops. Moreover, except for the anchor tops, only
 finitely many additional tops lie outside those columns and their
 immediate children. Both arguments from the original space use
-covers by opens containing all root tops, so one can extend every
+covers by opens containing all anchor tops, so one can extend every
 member by the whole base $X$.
 
 Given compact saturated $K,L$ and an open cover of $K\cap L$, first
@@ -58,8 +58,8 @@ Indeed, each trace is the intersection of its compact open
 neighbourhoods. Pairwise intersections of neighbourhoods from the
 two families form a filtered family of compact saturated sets by
 coherence, so apply well-filteredness. Extend each neighbourhood to
-$Y$ using only the corresponding root tops.
-Any remaining common root top misses at least one of these extensions.
+$Y$ using all descendants of its corresponding roots.
+Any remaining common anchor top misses at least one of these extensions.
 Removing the relevant extension leaves a compact subset of $Z$, which
 has only finitely many root tops.
 

@@ -58,4 +58,33 @@ candidates, 632 with unconditional examples, one with only a conditional
 example and 3,587 with none. Thus the gap is 3,588. All twenty properties
 hold on a nonempty finite sum exactly when they hold on every summand.
 
+## Resolution
+
+The new implications leave 3,336 candidates. In particular the Scott
+condition forces a paracompact space to have compact neighbourhoods,
+and it then has star-finite open refinements. For each negative
+coordinate, maximise the set of positive coordinates subject to the
+implications. After removing repetitions there are 36 maximal examples,
+17 missing from the starting inventory. They include the
+[crossed extensions](parcels/crossed-extension.md) and three families
+of incidence and ultrafilter spaces.
+
+Starting from the empty family, combine each family of the current
+length with one more example. Keep only the first occurrence of a
+pattern, breaking ties by recipe length and then lexicographically.
+Use a point for the empty family. The numbers by shortest positive
+length in this collection are as follows.
+
+| Length | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Patterns | 37 | 303 | 863 | 1,128 | 735 | 234 | 34 | 2 |
+
+The [witnesses](../../content/certificates/covers-and-domains/witnesses.json)
+give every one of these 3,336 patterns unconditionally. The independent
+projection and recipe check is
+`uv run python -m topology_by_example.study_replay covers-and-domains`.
+This excludes the other 1,045,240 assignments. The distinction between
+this projection and the exploratory eighteen-property question matters.
+The latter includes countable paracompactness and is outside this count.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
