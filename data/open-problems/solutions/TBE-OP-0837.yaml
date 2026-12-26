@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0837
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 180
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HilbertCubeGroup.op0837
+notes: >-
+  Every nontrivial normal subgroup is dense in the compact-open
+  topology. A displaced cylinder gives commutators supported inside
+  it. Transporting and localizing on the base yields vertical
+  commutators. Coordinatewise quarter-turns on pairs of cubes
+  then give arbitrary homeomorphisms on one factor. Conjugates
+  of these agree with a prescribed homeomorphism on arbitrarily
+  long initial coordinate segments, in the limit.
