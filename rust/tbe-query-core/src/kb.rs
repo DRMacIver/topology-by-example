@@ -6,7 +6,7 @@
 
 use crate::ast::{EmbedQuals, MapQuals};
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 /// Schema version for compiled KB snapshots.
 pub const KB_VERSION: u32 = 1;
@@ -279,6 +279,15 @@ pub struct TransferClause {
     pub lean: Option<String>,
 }
 
+/// An exchangeable binary law before adding the consequences for reversed
+/// operands. The homeomorphism is supplied by the operator.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TransferExchange {
+    pub lean: String,
+    pub conditions: Vec<(String, String)>,
+    pub clauses: Vec<TransferClause>,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TransferDef {
     pub id: String,
@@ -293,6 +302,8 @@ pub struct TransferDef {
     #[serde(default)]
     pub conditions: Vec<(String, String)>,
     pub clauses: Vec<TransferClause>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub exchange: Option<TransferExchange>,
     pub lean: Option<String>,
     pub lean_proof: Option<String>,
     #[serde(default)]
@@ -405,6 +416,15 @@ pub struct RelationalCardinalLaw {
     pub lean_module: String,
 }
 
+/// A hypothesis on one argument of a structural embedding. Its index is zero-based.
+#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum OperatorEmbedGuard {
+    Nonempty(usize),
+    Compact(usize),
+    Noncompact(usize),
+}
+
 /// Structural embedding or surjection between a registered operator's argument and result.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct OperatorRelationDef {
@@ -419,6 +439,11 @@ pub struct OperatorRelationDef {
     pub map_quals: MapQuals,
     #[serde(default)]
     pub lean_embed_expr: String,
+    /// Proof of all `embed_quals` at once, taking `embed_guard` as an argument if present.
+    #[serde(default)]
+    pub lean_qualified_proof: Option<String>,
+    #[serde(default)]
+    pub embed_guard: Option<OperatorEmbedGuard>,
     #[serde(default)]
     pub lean_closed_proof: Option<String>,
     #[serde(default)]
@@ -436,12 +461,15 @@ pub struct OperatorRelationDef {
 impl OperatorRelationDef {
     /// The proof term stating an embedding with exactly the qualifiers `q`.
     pub fn embed_proof(&self, q: EmbedQuals) -> Option<&str> {
-        match (q.closed, q.open, q.dense) {
-            (true, true, false) => self.lean_clopen_proof.as_deref(),
-            (true, false, false) => self.lean_closed_proof.as_deref(),
-            (false, true, false) => self.lean_open_proof.as_deref(),
-            (false, false, false) => self.lean_bare_proof.as_deref(),
-            (_, _, true) => None,
+        if q == self.embed_quals && self.lean_qualified_proof.is_some() {
+            return self.lean_qualified_proof.as_deref();
+        }
+        match q {
+            EmbedQuals::CLOPEN => self.lean_clopen_proof.as_deref(),
+            EmbedQuals::CLOSED => self.lean_closed_proof.as_deref(),
+            EmbedQuals::OPEN => self.lean_open_proof.as_deref(),
+            EmbedQuals::BARE => self.lean_bare_proof.as_deref(),
+            _ => None,
         }
     }
 
@@ -501,8 +529,12 @@ pub struct UniversalRelationLaw {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RelationalPropTransfer {
     pub id: String,
-    /// `"embeds"` (target -> source) or `"surjects"` (source -> target)
+    /// `"embeds"` or `"surjects"`. Surjections always transfer from source to target.
     pub relation: String,
+    /// For an embedding, pass a property from the subspace to the ambient space.
+    /// Older KBs contain only restrictions, which run from target to source.
+    #[serde(default)]
+    pub embedding_forward: bool,
     #[serde(default)]
     pub embed_quals: EmbedQuals,
     #[serde(default)]
@@ -514,6 +546,17 @@ pub struct RelationalPropTransfer {
     pub guards: Vec<(String, String, bool)>,
     pub lean_term: String,
     pub lean_module: String,
+}
+
+impl RelationalPropTransfer {
+    /// Return premise and conclusion endpoints. The map and guard roles never change direction.
+    pub fn endpoints<T>(&self, source: T, target: T) -> (T, T) {
+        if self.relation == "embeds" && !self.embedding_forward {
+            (target, source)
+        } else {
+            (source, target)
+        }
+    }
 }
 
 /// Concrete verified relation between two named spaces (or universal conditional map).
@@ -533,6 +576,28 @@ pub struct ConcreteRelation {
     pub lean_proof: String,
     pub lean_module: String,
     pub note: String,
+}
+
+impl ConcreteRelation {
+    /// An embedding is available only under the assumptions of both spaces and the map.
+    pub(crate) fn embedding_endpoints(
+        &self,
+        kb: &KbIndex,
+        axioms: &HashSet<String>,
+    ) -> Option<(usize, usize)> {
+        if self.relation != "embeds" || !self.axioms.iter().all(|a| axioms.contains(a)) {
+            return None;
+        }
+        let lookup = |id: &str| {
+            let &i = kb.space_idx.get(id)?;
+            kb.kb.spaces[i]
+                .requires
+                .iter()
+                .all(|a| axioms.contains(a))
+                .then_some(i)
+        };
+        Some((lookup(&self.source)?, lookup(&self.target)?))
+    }
 }
 
 /// Open problem entry for impact analysis (`If YES` / `If NO`).
@@ -914,6 +979,12 @@ pub(crate) fn norm_key(s: &str) -> String {
 }
 
 impl KbIndex {
+    /// These structural maps may appear only after endpoint properties have propagated.
+    pub(crate) fn has_guarded_maps(&self, op: &str) -> bool {
+        op == "product"
+            || self.kb.operator_relations.iter().any(|r| r.operator == op && r.embed_guard.is_some())
+    }
+
     pub fn build(mut kb: KnowledgeBase) -> Self {
         // Order implications by fewest hypotheses/conditions first so SAT prefers short direct
         // derivations (e.g. 1-step `metrizable -> t2`) over complex multi-hypothesis detours.

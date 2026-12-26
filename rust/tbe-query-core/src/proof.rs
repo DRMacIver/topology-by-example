@@ -9,7 +9,7 @@ use crate::ast::{
 };
 use crate::cardinal::{ArithLaw, CardReason, CardTerm, CARD_FUNCS};
 use crate::env::{ClauseLabel, Contradiction, PowerEquivKind};
-use crate::kb::{CardinalRuleDef, ImplicationDef, KbIndex};
+use crate::kb::{CardinalRuleDef, ImplicationDef, KbIndex, TransferExchange};
 use crate::maps::{MapDeriv, MapGoal, MapShape, ReplayedMap, SpaceGuard};
 use crate::parser::{
     subst_card_formula, subst_family_const_formula, subst_nat_formula, subst_space_formula,
@@ -751,7 +751,11 @@ pub fn proof_from_contradiction(
                             let mut cond_parts = Vec::new();
                             let mut cond_names = Vec::new();
                             let mut cond_insts = Vec::new();
-                            for (i, (role, cid)) in th.conditions.iter().enumerate() {
+                            let (conditions, clauses) = match &th.exchange {
+                                Some(e) => (&e.conditions, &e.clauses),
+                                None => (&th.conditions, &th.clauses),
+                            };
+                            for (i, (role, cid)) in conditions.iter().enumerate() {
                                 let target_v = if role == "result" {
                                     res_tmpl.as_str()
                                 } else if let Some(rest) = role.strip_prefix("arg") {
@@ -805,7 +809,7 @@ pub fn proof_from_contradiction(
                                 }
                                 _ => {
                                     let mut parts = Vec::new();
-                                    for cl in &th.clauses {
+                                    for cl in clauses {
                                         let mut negs = Vec::new();
                                         let mut poss = Vec::new();
                                         for lit in &cl.literals {
@@ -871,12 +875,24 @@ pub fn proof_from_contradiction(
                                     }
                                 }
                             }
-                            lean_lines.push(format!("  exact {proof_expr}"));
+                            // Preserve relative tactic indentation in a multiline proof.
+                            let term = proof_expr.trim_end().replace('\n', "\n  ");
+                            lean_lines.push(format!("  exact {term}"));
                             let mut app = format!("@_tr_gen{k}");
                             for ae in arg_exprs {
                                 app.push_str(&format!(" ({}) inferInstance", render_space_lean(ae, kb)));
                             }
                             lean_lines.push(format!("have _tr{k} := {app}"));
+                            if let Some(exchange) = &th.exchange {
+                                lean_lines.extend(exchange_lean_lines(
+                                    k,
+                                    kb,
+                                    exchange,
+                                    arg_exprs,
+                                    op_tmpl,
+                                    &mut imports,
+                                ));
+                            }
                             lean_lines.push(format!("clear _tr_gen{k}"));
 
                             // If forward_lean_expr exists (for `iff-all` with side conditions), also emit unconditional forward direction!
@@ -909,7 +925,8 @@ pub fn proof_from_contradiction(
                                         lean_lines.push(format!("  let := {hn}"));
                                     }
                                 }
-                                lean_lines.push(format!("  exact {fwd}"));
+                                let term = fwd.trim_end().replace('\n', "\n  ");
+                                lean_lines.push(format!("  exact {term}"));
                                 let mut fapp = format!("@_tr_fwd_gen{k}");
                                 for ae in arg_exprs {
                                     fapp.push_str(&format!(" ({}) inferInstance", render_space_lean(ae, kb)));
@@ -1108,6 +1125,7 @@ pub fn proof_from_contradiction(
                 edge_embed_quals,
                 edge_map_quals,
                 req_embed_quals,
+                premise_on_source,
                 transfer_id,
                 premise_prop,
                 conclusion_prop,
@@ -1156,7 +1174,7 @@ pub fn proof_from_contradiction(
                 let mut lean_lines =
                     derived_map_step(k, deriv, MapGoal::Map(shape), &c.space_exprs, kb, &mut imports);
                 let (premise_at, conclusion_at) =
-                    if relation == "embeds" { (&t_lean, &s_lean) } else { (&s_lean, &t_lean) };
+                    if *premise_on_source { (&s_lean, &t_lean) } else { (&t_lean, &s_lean) };
                 lean_lines.push(format!(
                     "have _rel{k} : (∃ f : ({s_lean}) → ({t_lean}), {}) → ({}) → {guard_sig}({}) := by",
                     shape.predicate(),
@@ -1410,6 +1428,19 @@ pub fn proof_from_contradiction(
                     space_id: None,
                 });
             }
+            ClauseLabel::ImageConflict { quals, deriv } => {
+                let k = step_counter;
+                step_counter += 1;
+                let lean_lines = derived_map_step(
+                    k, deriv, MapGoal::ImageConflict(*quals), &c.space_exprs, kb, &mut imports,
+                );
+                steps.push(ProofStep {
+                    english: "The image of one embedding would have incompatible properties.".into(),
+                    lean_lines,
+                    theorem_id: None,
+                    space_id: None,
+                });
+            }
             ClauseLabel::RelationalReflexivity {
                 space_expr,
                 relation,
@@ -1427,7 +1458,7 @@ pub fn proof_from_contradiction(
                             render_space_english(space_expr, kb)
                         ),
                         format!("∃ f : ({sp_lean}) → ({sp_lean}), {}", MapShape::Embedding(*embed_quals).predicate()),
-                        embed_refl_lean(*embed_quals),
+                        embed_refl_lean(*embed_quals).expect("reflexivity checked at assertion"),
                     ),
                     "surjects" => (
                         format!(
@@ -1525,6 +1556,72 @@ pub fn proof_from_contradiction(
         cited_spaces: cited_spaces.into_iter().collect(),
         imports: imports.into_iter().collect(),
     }
+}
+
+/// Apply the stated theorem in the other order and transport the properties
+/// of the result along the operator's homeomorphism. Each application keeps
+/// its own side conditions, including those on just one of the operands.
+fn exchange_lean_lines(
+    k: usize,
+    kb: &KbIndex,
+    exchange: &TransferExchange,
+    args: &[SpaceExpr],
+    template: &str,
+    imports: &mut BTreeSet<String>,
+) -> Vec<String> {
+    let [x, y] = args else { return Vec::new() };
+    let x = format!("({})", render_space_lean(x, kb));
+    let y = format!("({})", render_space_lean(y, kb));
+    let left = template.replace("{arg1}", &x).replace("{arg2}", &y);
+    let right = template.replace("{arg1}", &y).replace("{arg2}", &x);
+    let mut lines = vec![
+        format!("have _tr_swap{k} := @_tr_gen{k} {y} inferInstance {x} inferInstance"),
+        format!(
+            "obtain ⟨_ex{k}⟩ : Nonempty (({left}) ≃ₜ ({right})) := {}",
+            exchange.lean
+        ),
+    ];
+    let props: BTreeSet<_> = exchange
+        .clauses
+        .iter()
+        .flat_map(|cl| &cl.literals)
+        .filter(|lit| lit.role == "result")
+        .map(|lit| &lit.property)
+        .collect();
+    for (i, p) in props.into_iter().enumerate() {
+        if let Some(&pi) = kb.prop_idx.get(p) {
+            let prop = &kb.kb.properties[pi];
+            if let Some(inv) = &prop.lean_invariant {
+                imports.extend(prop.lean_modules.iter().cloned());
+                lines.push(format!(
+                    "have _tr_inv{k}_{i} : ({}) ↔ ({}) := {inv} _ex{k}",
+                    prop_lean_at(kb, p, &left, true),
+                    prop_lean_at(kb, p, &right, true),
+                ));
+            }
+        }
+    }
+    // The content loader folds asymmetric side conditions into property
+    // literals before exchanging them. Expose those equivalences to Lean.
+    for (cid, prop, lemma) in [
+        ("nonempty", "empty-space-property", "not_isEmpty_iff"),
+        (
+            "nontrivial",
+            "subsingleton",
+            "not_subsingleton_iff_nontrivial",
+        ),
+    ] {
+        if exchange.conditions.iter().any(|(_, c)| c == cid) {
+            for (i, arg) in [&x, &y].into_iter().enumerate() {
+                lines.push(format!(
+                    "have _tr_{cid}{k}_{i} : ({}) ↔ ({}) := {lemma}",
+                    prop_lean_at(kb, prop, arg, false),
+                    cond_lean_at(kb, cid, arg),
+                ));
+            }
+        }
+    }
+    lines
 }
 
 fn render_axiom_lit_lean(ax: &str, kb: &KbIndex) -> String {
@@ -1666,7 +1763,14 @@ fn collect_formula_imports(f: &Formula, kb: &KbIndex, imports: &mut BTreeSet<Str
                     }
                 }
             }
-            Atom::Embeds { source, target, .. } | Atom::Surjects { source, target, .. } => {
+            Atom::Embeds { source, target, quals } => {
+                if quals.nowhere_dense || quals.not_nowhere_dense {
+                    imports.insert("Mathlib.Topology.GDelta.Basic".to_string());
+                }
+                collect_space_imports(source, kb, imports);
+                collect_space_imports(target, kb, imports);
+            }
+            Atom::Surjects { source, target, .. } => {
                 collect_space_imports(source, kb, imports);
                 collect_space_imports(target, kb, imports);
             }
@@ -2685,12 +2789,12 @@ fn render_nat_cmp_lean(left: &NatExpr, op: CmpOp, right: &NatExpr, kb: &KbIndex)
     format!("True /- {left} {sym} {right} -/")
 }
 
-pub fn embed_refl_lean(q: EmbedQuals) -> String {
+pub fn embed_refl_lean(q: EmbedQuals) -> Option<String> {
     MapShape::Embedding(q).identity_term()
 }
 
 pub fn surject_refl_lean(q: MapQuals) -> String {
-    MapShape::Surjection(q).identity_term()
+    MapShape::Surjection(q).identity_term().expect("identity is a homeomorphism")
 }
 
 /// Lean statement that `guard` holds of the space `space`.
@@ -2698,7 +2802,7 @@ fn guard_lean(kb: &KbIndex, guard: &SpaceGuard, space: &str) -> String {
     if guard.is_condition {
         cond_lean_at(kb, guard.name, space)
     } else {
-        prop_lean_at(kb, guard.name, space, true)
+        prop_lean_at(kb, guard.name, space, guard.positive)
     }
 }
 
@@ -2748,6 +2852,7 @@ fn derived_map_step(
 /// A proof of a goal about one map from the relations in the context.
 pub struct MapGoalProof {
     pub lean_term: String,
+    pub cited_theorems: Vec<String>,
     /// Properties of spaces that the context must state for `lean_term` to compile.
     pub guards: Vec<SpaceGuard>,
     pub modules: Vec<String>,
@@ -2765,6 +2870,7 @@ pub fn map_goal_proof(
         lean_term: replayed.goal_tactics(),
         modules: replayed_modules(&replayed, kb),
         guards: replayed.guards,
+        cited_theorems: replayed.cited_theorems,
     })
 }
 

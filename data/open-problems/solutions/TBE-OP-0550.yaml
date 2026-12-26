@@ -1,0 +1,20 @@
+problem_id: TBE-OP-0550
+resolution: literature_resolution
+side: consistent
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SequentialBounds.op0550_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH use a compact Hausdorff sequential space of exact order ω₁. Deklan Webster
+  formalized the construction for TBE-OP-0782 and TBE-OP-3035. The
+  existence theorem goes back to A. Baškirov (1974) and V. Kannan (1979); see Chiara
+  Baldovino, Sequential order under CH, arXiv:1001.0908v1, Theorem 6.9. Each
+  finite sequential closure is contained in the corresponding ordinal stage by
+  induction. Exactness at ω₁ therefore excludes every finite bound. In particular order
+  two does not suffice in this example. The existence of a compact Hausdorff sequential
+  example above order two in ZFC remains open.

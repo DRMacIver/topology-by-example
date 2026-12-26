@@ -1276,7 +1276,7 @@ def _check_marked_euler_matrix(real_content):
         terms, inputs = replay_euler_matrix(engine, full)
         # The number of terms depends on the known signs of the suppliers,
         # and can move either way when more signs become known.
-        assert inputs == 546 and len(terms) == 520 and "0" * 99 in terms
+        assert inputs == 546 and len(terms) == 515 and "0" * 99 in terms
         joint = json.loads((directory / "covers/orbit33.json").read_text())
         parent = json.loads((directory / "orbit-euler32.json").read_text())
         assert set(joint["axes"]) == set(parent["changes"]) | {FG}
@@ -1299,8 +1299,8 @@ def _check_marked_euler_split_main(real_content):
             replay_euler_split(engine, sample, sign)
         axis, (neutral, changed), inputs = replay_euler_split(
             engine, full, sign, ("marked-sign-triples", "pointed-sign-triples"))
-        assert axis == "h-space" and inputs == 1188
-        assert len(neutral) == 302 and len(changed) == 599
+        assert axis == "h-space" and inputs == 1187
+        assert len(neutral) == 303 and len(changed) == 592
         assert "0" * 99 in neutral & changed
 
 

@@ -69,6 +69,20 @@
   pages: 429–441
   doi: 10.4153/S0008439520000545
 
+- id: banic-erceg-kennedy-mouron-nall-2025-cantor-fan
+  kind: reference
+  authors: [Iztok Banič, Goran Erceg, Judy Kennedy, Chris Mouron, Van Nall]
+  title: Transitive mappings on the Cantor fan
+  year: 2025
+  journal: Ergodic Theory and Dynamical Systems
+  volume: '45'
+  pages: '2601–2635'
+  doi: 10.1017/etds.2025.6
+  url: https://arxiv.org/abs/2304.03350v2
+  notes: >-
+    The preprint describes the Cantor fan both as a union of segments
+    and as a quotient collapsing one end of a Cantor cylinder.
+
 - id: banakh-vovk-wojcik-2009
   kind: reference
   authors: [Taras Banakh, Myroslava Vovk, Michał Ryszard Wójcik]
@@ -438,6 +452,21 @@
   doi: 10.1016/j.topol.2025.109467
   url: https://arxiv.org/abs/2502.16764v1
 
+- id: hernandez-gutierrez-2013-double-arrow
+  kind: reference
+  authors: [Rodrigo Hernández-Gutiérrez]
+  title: Countable dense homogeneity and the double arrow space
+  year: 2013
+  journal: Topology and its Applications
+  volume: '160'
+  pages: '1123–1128'
+  doi: 10.1016/j.topol.2013.05.004
+  url: https://arxiv.org/abs/1809.06816v1
+  notes: >-
+    The introduction recalls the Alexandroff–Urysohn double arrow
+    and its projection. The paper studies countable dense homogeneity
+    of products of this space.
+
 - id: clontz-biconnected-t0
   kind: reference
   authors: [Steven Clontz]
@@ -607,6 +636,18 @@
   isbn: null
   url: https://arxiv.org/abs/math/9509211
   notes: Lemma 2.6 constructs the special Luzin set in integer sequence space. The generic construction is Theorem 2.12 in this preprint; the published numbering cited by pi-Base is Theorem 2.13.
+
+- id: van-douwen-wage-1979-small-subsets
+  kind: reference
+  authors: [Eric K. van Douwen, Michael L. Wage]
+  title: Small subsets of first countable spaces
+  year: 1979
+  publisher: Fundamenta Mathematicae 103(2), 103–110
+  url: https://doi.org/10.4064/fm-103-2-103-110
+  notes: >-
+    Examples 1.1, 1.2 and Lemma 3.2 relate property D and collectionwise
+    Hausdorffness in Moore spaces. Section 3.3 separates the sequences
+    by giving each label its own copy of the isolated points.
 
 - id: van-douwen-1975-box-products
   kind: reference
@@ -3020,6 +3061,21 @@
     All spaces Hausdorff (p. 1091). Under V = L, locally compact normal
     spaces are collectionwise Hausdorff, and locally compact normal
     metacompact spaces are paracompact.
+- id: szewczak-tsaban-2017-general-menger
+  kind: reference
+  authors: [Piotr Szewczak, Boaz Tsaban]
+  title: Products of general Menger spaces
+  edition: arXiv preprint 1607.01687v2
+  year: 2017
+  publisher: arXiv
+  url: https://arxiv.org/abs/1607.01687v2
+  doi: 10.1016/j.topol.2019.01.005
+  notes: >-
+    Section 2 introduces the Michael topology on a family of infinite
+    subsets of the natural numbers together with all finite subsets.
+    Lemma 2.2 relates unbounded families to concentration in this
+    topology. Proposition 2.4 gives a closed discrete diagonal in a product.
+
 - id: szeptycki-1996-paranormal-l
   kind: reference
   authors: [Paul J. Szeptycki]
