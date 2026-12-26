@@ -7,11 +7,6 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
 public import TopologyByExample.Forcing.QSetIteration.Ground
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Iteration.PowerBounds
-import TopologyByExample.Forcing.SouslinExtension.Models
 
 /-!
 # Escaping sequences over a model of `𝔱 = 𝔠 = ℵ₂`
@@ -65,30 +60,15 @@ theorem exists_ctm_tower_over_gch :
       HasInjectionIn M.carrier (powersetIn M.carrier (aleph1In M.carrier))
         (aleph2In M.carrier) := by
   obtain ⟨K, hGCH, W, hW, hWT, -⟩ := exists_ctm_gch_souslinPair.{u}
-  obtain ⟨b, hb, hbf, hSC, hHit⟩ := b3_exists_sigmaCentred_book (M := K.carrier) hGCH
-  let hκ : aleph2In K.carrier ∈ insert (aleph2In K.carrier) (aleph2In K.carrier) :=
-    ZFSet.mem_insert _ _
-  let P := fsIterPoset K.carrier b hb hbf (aleph2In K.carrier) hκ
-  have hccc : HasCCC K.carrier P := fsIter_hasCCC K hb hbf _ hκ
+  obtain ⟨P, hccc, hP⟩ := exists_forces_sigmaCentred K hGCH
   obtain ⟨G, hG, -⟩ := exists_generic K P P.one_mem_P
-  let M := (K.extend P hG).carrier
-  have hMA : b3MAaleph1SigmaCentred M :=
-    b3_fsIter_satisfies_MA_aleph1_sigmaCentred K hb hbf hHit hG
-  have hCH : ¬ CHIn M := fun h ↦ b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMA
-    (chIn_implies_boundingNumberEqAleph1In h)
-  have h2 : HasInjectionIn M (aleph2In M) (powersetIn M ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH
-  obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds K P hccc hasInjectionIn_fsDomain_aleph2
-    hGCH hG
-  have hs : K.carrier ⊆ M := subset_genericExtension P hG.one_mem
-  exact ⟨K, K.extend P hG, hs, hGCH, ccc_aleph1In_eq K P hccc hG, ⟨W, hs hW,
-    fsIter_sigmaCentred_preserves_binarySouslinTree K hb hbf
-      (fun β hβ hGood Gβ hGβ ↦ (b3_fsIter_isSigmaCentred_iff K hb hbf
-        (ZFSet.mem_insert_of_mem _ hβ) (apply_mem_codomain hbf hβ) hGood.1).mp
-        (hSC β hβ hGood) Gβ hGβ) hκ hG hW hWT⟩,
+  obtain ⟨hT, hc, hp, hMA, hCH, -⟩ := hP G hG
+  have hs : K.carrier ⊆ (K.extend P hG).carrier := subset_genericExtension P hG.one_mem
+  exact ⟨K, K.extend P hG, hs, hGCH, ccc_aleph1In_eq K P hccc hG, ⟨W, hs hW, hT W hW hWT⟩,
     pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn
-      (martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn
-        (b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMA ⟨h2, h0⟩)), hCH, h1⟩
+      (martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hMA), hCH,
+    hasInjectionIn_trans (powersetIn_mem aleph1In_mem) (powersetIn_mem omega_mem) aleph2In_mem
+      hp hc.2⟩
 
 /-- A model `N` which has the properties needed of the start of an iteration and which keeps the
 cardinals of a model of `𝔱 = 𝔠 = ℵ₂`. The data `d` describe an escaping sequence in `N` whose
