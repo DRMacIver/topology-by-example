@@ -4114,3 +4114,48 @@ General results extracted from solutions of open problems:
 - `Theorems/OpenExtensionFan` transports both fan tightness conditions across
   an open extension.
 - `Theorems/SumPiWeight` characterizes countable π-weight of a topological sum.
+
+### Covers and domains
+
+- `Theorems/WellFilteredScott` proves that a well-filtered C-space has
+  the Scott topology, without a separation hypothesis.
+- `Theorems/GenericComponentBaire` and `Theorems/BaireComponents` use
+  open connected components in extremally disconnected spaces to obtain
+  the Baire property and to strengthen covering properties.
+- `Theorems/CSpaceRefinements` studies metacompactness in C-spaces.
+  `Theorems/ScottRefinements` uses the closed points of the Kolmogorov
+  quotient to obtain star-finite refinements in locally relatively compact Scott spaces.
+- `Spaces/CrossedColumns` gives a coherent well-filtered Scott space
+  which is hyperconnected and fails the Baire property.
+- `Spaces/StoneCechPairs` puts a new point below each principal
+  ultrafilter to separate metacompactness from countable paracompactness.
+- `Spaces/ScottIncidenceBasic`, `ScottIncidenceOrder` and
+  `ScottIncidenceCovers` build Scott spaces from chains and a family
+  of open sets in a space of tests. `ScottIncidence` uses finite binary
+  words to separate submetacompactness from the meta-Lindelöf property.
+- `Spaces/ScottCliqueOrder`, `ScottCliqueTests` and `ScottCliqueIncidence`
+  refine the word tests by countable cliques to separate the meta-Lindelöf
+  property from metacompactness.
+- `Spaces/CrossedColumnsTrace` controls compact intersections away from
+  distinguished roots. `CrossedExtension` and `CrossedExtensionOrder`
+  attach these columns to a closed subspace and prove that the construction
+  preserves well-filteredness and the Scott topology for well-filtered Scott spaces.
+- `Spaces/RowIncidenceBasic`, `RowIncidenceOrder`, `RowIncidenceCovers`
+  and `RowIncidenceBounded` give row versions of the incidence construction.
+  `RowIncidenceColours` and `RowIncidenceFinite` analyse their covering
+  properties using the families in `RowColourSequences`, `RowColourFamilies`
+  and `RowColourSpaces`.
+- `Spaces/UltrafilterColumns`, `TestLayerColumnsBasic` and `TestLayerColumns`
+  construct examples with a compact open basis from rows, columns
+  and layers of ultrafilters.
+- `Theorems/ScottParacompact` and `ScottCountable` obtain compact
+  neighbourhoods in Scott spaces from covering hypotheses. The second
+  argument uses countable sets of closed points in the Kolmogorov quotient.
+- `Spaces/UltrafilterFenceFan` separates paracompactness from strong
+  paracompactness in a countable scattered space with closed compact sets.
+- `Spaces/CrossedExtensionCoherent` uses compact open neighbourhoods
+  to control common roots. `CrossedExtensionCovers` lifts refinements
+  using finitely many ancestors. `Operators/CrossedExtension` applies
+  the closed-heredity results of `Theorems/ClosedRefinements`.
+- `Spaces/CrossedIncidences` shows that crossed extensions of the
+  incidence spaces remain submetacompact.
