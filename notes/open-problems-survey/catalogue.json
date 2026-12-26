@@ -115063,8 +115063,8 @@
       ],
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 19 (Tkachenko), Unknown after Conjecture 4.17(a), p. 533",
-      "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; companion to Tkachenko Conjecture 4.17. Literature check 2026-12-09: reported resolved (no, in ZFC) by C. Hernández, M. Tkachenko, The Lindelöf property and pseudo-aleph_1-compactness in spaces and topological groups, Comment. Math. Univ. Carolin. 49 (2008), no. 4, 677-692, Theorem 3.1, Corollaries 3.2 and 3.3, pp. 684-686; full text audited; not yet formalised here.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Negative in ZFC. See Hernández and Tkachenko, Comment. Math. Univ. Carolin. 49 (2008), 677–692, Theorem 3.1 and Corollaries 3.2–3.3, and Tkachenko, Comment. Math. Univ. Carolin. 42 (2001), 551–559, Theorem 2.4. The formal proof uses a coherent sequence and the least initial segment on which a finite-to-one approximation fails.",
       "rank": 3963,
       "id": "TBE-OP-3969"
     },
