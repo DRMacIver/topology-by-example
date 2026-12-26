@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Elementary.Components
 public import TopologyByExample.Forcing.CaptureFinal.Equiv
 public import TopologyByExample.Forcing.CaptureSymmetry.Symmetry
 public import TopologyByExample.Forcing.CaptureSingle.Preservation
@@ -24,8 +25,8 @@ Connects `CaptureSymmetry.SourceData` to `CaptureFinal.Models` natively on
 - `pane_old_values`, `pane_earlier`, `short_cofinal_in_pane`,
 - `equiv_of_same_at_cut`.
 
-This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver.
+This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -236,7 +237,7 @@ theorem bridge_fix_hp_below {N₁ : CTM.{u}} {L₁ L₂ : Layout N₁} {θ K₁ 
 /-- An `ℵ₂`-cc extension adds no new elements of any set in the earlier generic submodel. -/
 theorem pane_old_values {N : CTM.{u}} {P Q : ForcingPoset N.carrier} {θ K : ZFSet.{u}}
     (c : Cut P Q) (h₀ : Pane N.carrier θ K) (hQ : Fits Q θ)
-    (hQP : Q.P ∈ K) (hQL : Q.le ∈ K) (_hQ1 : Q.one ∈ K)
+    (hQP : Q.P ∈ K) (hQL : Q.le ∈ K) (hQ1 : Q.one ∈ K)
     (hQcc : HasAleph2CC N.carrier Q) {G : Set ZFSet.{u}} (hG : IsGeneric Q G)
     {A x : ZFSet.{u}}
     (hA : A ∈ genericSubmodel P K (part P G)) (hx : x ∈ genericSubmodel Q K G) (hxa : x ∈ A) :
@@ -244,162 +245,13 @@ theorem pane_old_values {N : CTM.{u}} {P Q : ForcingPoset N.carrier} {θ K : ZFS
   have hpG := c.generic hG
   obtain ⟨a, haK, haN, rfl⟩ := (mem_genericSubmodel_iff P hpG.one_mem).mp hA
   obtain ⟨haNQ, haV⟩ := CaptureStages.lift c haN (G := G)
-  obtain ⟨τ, hτK, hτN, rfl⟩ := (mem_genericSubmodel_iff Q hG.one_mem).mp hx
-  have hmem : val G τ ∈ val G a := haV ▸ hxa
-  have hdomK : dom a ∈ K := by
-    have hs {y : ZFSet.{u}} (hy : y ∈ HThetaSpace N.carrier θ) :=
-      sUnion_mem_heredCardLtIn h₀.mem h₀.regular h₀.omega hy
-    have hdm : dom a ∈ HThetaSpace N.carrier θ :=
-      h₀.subset (dom_mem (h₀.inside haK)) (hs (hs (h₀.member haK))) fun z hz ↦ by
-        obtain ⟨p, hp⟩ := mem_dom.mp hz
-        exact ZFSet.mem_sUnion.mpr ⟨_, ZFSet.mem_sUnion.mpr ⟨_, hp,
-          ZFSet.mem_pair.mpr (.inl rfl)⟩, ZFSet.mem_singleton.mpr rfl⟩
-    have hpd : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
-        (∀ z ∈ ρ 0, ∃ p ∈ ρ 1, ZFSet.pair z p ∈ ρ 2) ∧
-        (∀ pr ∈ ρ 2, ∃ z p, pr = ZFSet.pair z p ∧ z ∈ ρ 0) :=
-      ((PureDelta0.ball 0 (PureDelta0.bex 2 (PureDelta0.pair_mem 1 0 4))).and
-        (PureDelta0.ball 2 (PureDelta0.bex_pair 0 (PureDelta0.mem 1 3)))).of_iff fun _ ↦ by
-        simp only [envCons_zero, envCons_succ]
-    obtain ⟨d, hdK, hde⟩ := h₀.find hpd [Q.P, a] (by simp [hQP, haK]) (P := fun d ↦ d = dom a)
-      (fun d _ ↦ ⟨fun ⟨h1, h2⟩ ↦ ZFSet.ext fun z ↦ by
-          rw [mem_dom]; constructor
-          · intro hz; obtain ⟨p, _, hp⟩ := h1 z hz; exact ⟨p, hp⟩
-          · rintro ⟨p, hp⟩
-            obtain ⟨z', p', he, hzd⟩ := h2 (ZFSet.pair z p) hp
-            obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he; exact hzd,
-        fun he ↦ by
-          subst he; exact ⟨fun z hz ↦ by
-              obtain ⟨p, hp⟩ := mem_dom.mp hz
-              obtain ⟨_, _, he', hpQ, -⟩ := isName_iff.mp haNQ _ hp
-              exact ⟨p, (ZFSet.pair_inj.mp he').2 ▸ hpQ, hp⟩,
-            fun pr hpr ↦ by
-              obtain ⟨z, p, rfl, -, -⟩ := isName_iff.mp haNQ _ hpr
-              exact ⟨z, p, rfl, mem_dom.mpr ⟨p, hpr⟩⟩⟩⟩) ⟨dom a, hdm, rfl⟩
-    exact hde ▸ hdK
-  obtain ⟨ψEq, hψEq⟩ := Elementary.formula.{u} (.eq 0 1)
-  obtain ⟨ψNM, hψNM⟩ := Elementary.formula.{u} (.not (.mem 0 1))
-  let shNM : ℕ → ℕ := fun | 0 => 1 | 1 => 2 | 2 => 0 | 3 => 3 | _ => 5
-  let shW : ℕ → ℕ := fun | 0 => 1 | 1 => 2 | 2 => 3 | 3 => 4 | _ => 0
-  have hD₀_def {q : ZFSet.{u}} (hqH : q ∈ HThetaSpace N.carrier θ) :
-      ((∃ σ ∈ dom a, ForcesEq Q q τ σ) ∨
-        ForcesInHTheta Q θ (.not (.mem 0 1)) q (fun | 0 => τ | _ => a)) ↔
-      Realize (HThetaSpace N.carrier θ)
-        ((ZFFormula.ex ((ZFFormula.mem 0 5).and (ψEq.reindex
-          (fun | 0 => 2 | 1 => 3 | 2 => 1 | 3 => 4 | _ => 0)))).or (ψNM.reindex shNM))
-        (envCons q (envOfList [Q.P, Q.le, τ, dom a, a])) := by
-    simp only [realize_or, realize_ex, realize_and, realize_mem, realize_reindex,
-      envCons_zero, envCons_succ, envOfList]
-    refine or_congr (exists_congr fun σ ↦ ⟨fun ⟨hσ, hF⟩ ↦ ?_, fun ⟨hσH, hσ, hR⟩ ↦ ⟨hσ, ?_⟩⟩) ?_
-    · have hσH := h₀.down (h₀.member hdomK) hσ
-      refine ⟨hσH, hσ, ?_⟩
-      have h1 := (hψEq Q hQ hqH (ρ := fun | 0 => τ | _ => σ)
-        (fun i ↦ by cases i <;> [exact h₀.member hτK; exact hσH])).mpr hF
-      have he : envCons σ (envCons q (envOfList [Q.P, Q.le, τ, dom a, a])) ∘
-          (fun | 0 => 2 | 1 => 3 | 2 => 1 | 3 => 4 | _ => 0) =
-          args Q q (fun | 0 => τ | _ => σ) := by
-        funext i; rcases i with _ | _ | _ | _ | _ <;> simp [args, envCons]
-      rwa [he]
-    · have he : envCons σ (envCons q (envOfList [Q.P, Q.le, τ, dom a, a])) ∘
-          (fun | 0 => 2 | 1 => 3 | 2 => 1 | 3 => 4 | _ => 0) =
-          args Q q (fun | 0 => τ | _ => σ) := by
-        funext i; rcases i with _ | _ | _ | _ | _ <;> simp [args, envCons]
-      rw [he] at hR
-      exact (hψEq Q hQ hqH (ρ := fun | 0 => τ | _ => σ)
-        (fun i ↦ by cases i <;> [exact h₀.member hτK; exact hσH])).mp hR
-    · have he : envCons q (envOfList [Q.P, Q.le, τ, dom a, a]) ∘ shNM =
-          args Q q (fun | 0 => τ | _ => a) := by
-        funext i; rcases i with _ | _ | _ | _ | _ <;> simp [args, envCons, shNM]
-      rw [he]
-      exact (hψNM Q hQ hqH (ρ := fun | 0 => τ | _ => a)
-        (fun i ↦ by cases i <;> [exact h₀.member hτK; exact h₀.member haK])).symm
-  let D₀ := ZFSet.sep (fun q ↦
-    (∃ σ ∈ dom a, ForcesEq Q q τ σ) ∨
-    ForcesInHTheta Q θ (.not (.mem 0 1)) q (fun | 0 => τ | _ => a)) Q.P
-  have hD₀m : D₀ ∈ N.carrier := by
-    have h1 : Definable1 N.carrier fun q ↦ ∃ σ ∈ dom a, ForcesEq Q q τ σ := by
-      have hdomM := h₀.inside hdomK
-      have hτM := h₀.inside hτK
-      have hF : DefinablePred N.carrier fun ρ : ℕ → ZFSet.{u} ↦
-          ForcesEq Q (ρ 1) τ (ρ 0) :=
-        (((definable3_forcesEq Q).reindex (fun | 0 => 2 | 1 => 0 | _ => 1)).spec hτM).of_iff
-          fun _ _ ↦ by simp [envCons]
-      have hmemD : DefinablePred N.carrier fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 ∈ dom a :=
-        (((DefinablePred.mem TransitiveModel.nonempty 1 0).spec hdomM).of_iff
-          fun _ _ ↦ by simp [envCons])
-      exact (DefinablePred.ex (hmemD.and hF)).of_iff fun ρ _ ↦
-        ⟨fun ⟨σ, _, hσd, hσF⟩ ↦ ⟨σ, hσd, hσF⟩,
-         fun ⟨σ, hσd, hσF⟩ ↦ ⟨σ, TransitiveModel.trans hdomM hσd, hσd, hσF⟩⟩
-    have h2 : Definable1 N.carrier fun q ↦
-        ForcesInHTheta Q θ (.not (.mem 0 1)) q (fun | 0 => τ | _ => a) :=
-      definable1_forcesInHTheta Q hQ.mem (.not (.mem 0 1))
-        (ρ := fun | 0 => τ | _ => a)
-        (fun i ↦ by cases i <;> [exact h₀.inside hτK; exact h₀.inside haK])
-    exact sep_mem_of_definable (P := fun q ↦
-      (∃ σ ∈ dom a, ForcesEq Q q τ σ) ∨
-      ForcesInHTheta Q θ (.not (.mem 0 1)) q (fun | 0 => τ | _ => a))
-      (DefinablePred.or h1 h2) Q.P_mem
-  have hD₀K : D₀ ∈ K :=
-    elemSubmodel_sep_mem h₀.elem (heredCardLtIn_isTransitive hQ.mem hQ.regular.1)
-      (h₀.listed (l := [Q.P, Q.le, τ, dom a, a]) fun y hy ↦ by
-        simp only [List.mem_cons, List.not_mem_nil, or_false] at hy
-        rcases hy with rfl | rfl | rfl | rfl | rfl
-        exacts [hQP, hQL, hτK, hdomK, haK]) hQP
-      (h₀.subset hD₀m (h₀.member hQP) ZFSet.sep_subset) ZFSet.sep_subset fun q hqP ↦
-        ZFSet.mem_sep.trans ((and_iff_right hqP).trans (hD₀_def (h₀.down (h₀.member hQP) hqP)))
-  have hD₀d : Q.IsDense D₀ := fun u huP ↦ by
-    obtain ⟨G', hG', huG'⟩ := exists_generic N Q huP
-    by_cases hm : val G' τ ∈ val G' a
-    · obtain ⟨σ, q, hσa, -, hval⟩ := mem_val.mp hm
-      have hσd : σ ∈ dom a := mem_dom.mpr ⟨q, hσa⟩
-      have hσN := (CaptureStages.lift c (CaptureMixed.component haN σ hσd) (G := G')).1
-      obtain ⟨r, hrG', hrF⟩ := (truth_lemma hG' (.eq 0 1) (ρ := fun | 0 => τ | _ => σ)
-        (fun i ↦ by cases i <;> [exact h₀.inside hτK;
-          exact TransitiveModel.trans (dom_mem (h₀.inside haK)) hσd])
-        (fun i ↦ by cases i <;> [exact hτN; exact hσN])).mp (hval.symm : val G' τ = val G' σ)
-      obtain ⟨w, hwG', hwr, hwu⟩ := hG'.directed hrG' huG'
-      exact ⟨w, ZFSet.mem_sep.mpr ⟨hG'.subset hwG', .inl ⟨σ, hσd, hrF.mono hwr⟩⟩, hwu⟩
-    · obtain ⟨r, hrG', hrF⟩ := (truth_lemma_heredCardLtIn N Q hQ.mem hQ.regular hQ.omega hQ.power
-        hG' (.not (.mem 0 1)) (ρ := fun | 0 => τ | _ => a)
-        (fun i ↦ by cases i <;> [exact h₀.member hτK; exact h₀.member haK])
-        (fun i ↦ by cases i <;> [exact hτN; exact haNQ])).mp hm
-      obtain ⟨w, hwG', hwr, hwu⟩ := hG'.directed hrG' huG'
-      exact ⟨w, ZFSet.mem_sep.mpr ⟨hG'.subset hwG', .inr (hrF.mono hwr)⟩, hwu⟩
-  have hgen := isNGenericIn_one_of_aleph2CC h₀ hQP hQL hQcc
-  obtain ⟨q, hqG, hqDK⟩ :=
-    generic_meets_dense_inter_submodel Q h₀.internal hD₀m hD₀K ZFSet.sep_subset hD₀d hgen hG
-      hG.one_mem
-  obtain ⟨hqD₀, hqK⟩ := ZFSet.mem_inter.mp hqDK
-  rcases (ZFSet.mem_sep.mp hqD₀).2 with ⟨σ₀, hσ₀d, hF₀⟩ | hnot
-  · have hσ₀H := h₀.down (h₀.member hdomK) hσ₀d
-    have hsat : ∃ σ ∈ HThetaSpace N.carrier θ,
-        Realize (HThetaSpace N.carrier θ) ((ZFFormula.mem 0 5).and (ψEq.reindex shW))
-          (envCons σ (envOfList [Q.P, Q.le, q, τ, dom a])) := by
-      refine ⟨σ₀, hσ₀H, hσ₀d, (realize_reindex _ _ _ _).mpr ?_⟩
-      have he : envCons σ₀ (envOfList [Q.P, Q.le, q, τ, dom a]) ∘ shW =
-          args Q q (fun | 0 => τ | _ => σ₀) := by
-        funext i; rcases i with _ | _ | _ | _ | _ <;> simp [args, envCons, shW]
-      rw [he]
-      exact (hψEq Q hQ (h₀.member hqK) (ρ := fun | 0 => τ | _ => σ₀)
-        (fun i ↦ by cases i <;> [exact h₀.member hτK; exact hσ₀H])).mpr hF₀
-    obtain ⟨σ, hσK, hσd, hσR⟩ := elemSubmodel_witness h₀.elem
-      (h₀.listed (by simp [hQP, hQL, hqK, hτK, hdomK])) hsat
-    have he : envCons σ (envOfList [Q.P, Q.le, q, τ, dom a]) ∘ shW =
-        args Q q (fun | 0 => τ | _ => σ) := by
-      funext i; rcases i with _ | _ | _ | _ | _ <;> simp [args, envCons, shW]
-    have hσF : ForcesEq Q q τ σ :=
-      (hψEq Q hQ (h₀.member hqK) (ρ := fun | 0 => τ | _ => σ)
-        (fun i ↦ by cases i <;> [exact h₀.member hτK; exact h₀.member hσK])).mp
-          (by rw [← he]; exact (realize_reindex _ _ _ _).mp hσR)
-    have hσN : IsName P.P σ := CaptureMixed.component haN σ hσd
-    have hσL := CaptureStages.lift c hσN (G := G)
-    have heq := (truth_lemma hG (.eq 0 1) (ρ := fun | 0 => τ | _ => σ)
-      (fun i ↦ by cases i <;> [exact h₀.inside hτK; exact h₀.inside hσK])
-      (fun i ↦ by cases i <;> [exact hτN; exact hσL.1])).mpr ⟨q, hqG, hσF⟩
-    exact (mem_genericSubmodel_iff P hpG.one_mem).mpr ⟨σ, hσK, hσN, hσL.2.trans heq.symm⟩
-  · exact (((truth_lemma_heredCardLtIn N Q hQ.mem hQ.regular hQ.omega hQ.power hG (.not (.mem 0 1))
-      (ρ := fun | 0 => τ | _ => a)
-      (fun i ↦ by cases i <;> [exact h₀.member hτK; exact h₀.member haK])
-      (fun i ↦ by cases i <;> [exact hτN; exact haNQ])).mpr ⟨q, hqG, hnot⟩) hmem).elim
+  have hm := isNGenericIn_one_of_aleph2CC h₀ hQP hQL hQcc
+  have hk := isElemGeneric_of_isNGenericIn h₀.toElemModel hQP hQL hQ1 hm hG hG.one_mem
+  obtain ⟨σ, hσK, hσd, he⟩ := hk.constituent h₀.toElemModel hQP hQL hQ.power hG
+    (fun _ h ↦ h.1) haK haNQ hx (haV ▸ hxa)
+  have hσ := CaptureMixed.component haN σ hσd
+  have hval := CaptureStages.lift c hσ (G := G)
+  exact (mem_genericSubmodel_iff P hpG.one_mem).mpr ⟨σ, hσK, hσ, hval.2.trans he⟩
 
 /-- At a long limit `i`, every condition in `(L.order hH).P ∩ K` belongs to `(L.old hH hj).P`
 for some `j ∈ i ∩ K`. -/

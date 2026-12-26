@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CaptureContext.Lifts
+public import TopologyByExample.Forcing.Boolean.Elementary.Components
 
 /-!
 # Names from the earlier forcing for elements of old sets
@@ -35,6 +36,15 @@ theorem component (hn : IsName A a) (x) (hx : x ∈ dom a) : IsName A x := by
   obtain ⟨p, hp⟩ := mem_dom.mp hx
   exact (hn.of_pair_mem hp).1
 
+/-- Forget the countability requirement when using the general forcing lemmas. -/
+theorem Knows.elemModel (hk : Knows P θ K) : Elementary.ElemModel V θ K :=
+  ⟨⟨hk.mem, hk.regular, hk.large⟩, hk.elem.1, hk.elem.2.2, _, hk.top⟩
+
+/-- Intersecting the generic with the model preserves genericity over the model. -/
+theorem Knows.restrictGeneric (hk : Knows P θ K) (hc : HasCCC V P) (hg : IsGeneric P G) :
+    Elementary.IsElemGeneric P K {p | p ∈ G ∧ p ∈ K} :=
+  Elementary.isElemGeneric_inter_of_ccc hc hk.elemModel hk.points hk.order hk.top hg
+
 /-- Reading a value of a name in the lifted model gives a name in
 the ground model of parameters. The set of candidates may be fixed in advance. -/
 theorem Knows.origin {P : ForcingPoset M.carrier} (hk : Knows P θ K)
@@ -42,20 +52,16 @@ theorem Knows.origin {P : ForcingPoset M.carrier} (hk : Knows P θ K)
     (ha : A ∈ K) (hn : ∀ x ∈ A, IsName P.P x)
     (hy : y ∈ genericSubmodel P K G) (hs : ∃ x ∈ A, val G x = y) :
     ∃ x ∈ K, x ∈ A ∧ val G x = y := by
-  obtain ⟨E, he, hv⟩ := hk.evaluation hg ha hn
-  obtain ⟨x, hx, hx', hr⟩ := (hk.lift hc hg).witness (hk.sub hg ha)
-    (PureDelta0.pair_mem 0 1 2) [y, E] (by simp [hy, he])
-    (P := fun x ↦ val G x = y) (fun _ hx ↦ hv _ hx _) hs
-  exact ⟨_, hk.old hc hg ha hx hx', hx', hr⟩
+  exact (hk.restrictGeneric hc hg).origin hk.elemModel hk.points hk.order hk.pow hg
+    (fun _ h ↦ h.1) ha hn hy hs
 
 /-- A constituent of a name suffices to read an element of its value. -/
 theorem Knows.constituent {P : ForcingPoset M.carrier} (hk : Knows P θ K)
     (hc : HasCCC M.carrier P) (hg : IsGeneric P G) (ha : a ∈ K) (hn : IsName P.P a)
     (hy : y ∈ genericSubmodel P K G) (hs : y ∈ val G a) :
     ∃ x ∈ K, x ∈ dom a ∧ val G x = y := by
-  obtain ⟨x, p, hp, -, rfl⟩ := mem_val.mp hs
-  exact hk.origin hc hg (model_dom_mem hk.toModel ha) (component hn) hy
-    ⟨_, mem_dom.mpr ⟨_, hp⟩, rfl⟩
+  exact (hk.restrictGeneric hc hg).constituent hk.elemModel hk.points hk.order hk.pow hg
+    (fun _ h ↦ h.1) ha hn hy hs
 
 /-- Retrieve a name for the set of conditions from the name for the record. -/
 theorem Knows.first {P : ForcingPoset M.carrier} {Q : ForcingPoset W} (hk : Knows P θ K)
