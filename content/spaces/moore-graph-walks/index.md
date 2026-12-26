@@ -32,7 +32,7 @@ inseparable sides. Require that cutoffs isolate each set of at most
 $\aleph_1$ labels.
 
 For example, choose a [square sequence](../../axioms/square-omega-one.md)
-on $\omega_2$. The [walk graph](../../theorems/moore-graph-walks.md)
+on $\omega_2$. The [walk graph](../../theorems/moore-graph-walk-example.md)
 uses one isolated edge for each increasing pair $\alpha<\beta$.
 Its level at both ends is the largest absolute difference between
 the lengths of the walks from $\alpha$ and $\beta$ to a common
