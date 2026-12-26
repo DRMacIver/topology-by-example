@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CaptureFormula.Terms
+public import TopologyByExample.Forcing.Capture.Frame.Formula.Terms
 public import TopologyByExample.Forcing.FormulaMeta.Combinators
 public import TopologyByExample.Forcing.FormulaMeta.Substitution
 public meta import Lean.Elab.Tactic

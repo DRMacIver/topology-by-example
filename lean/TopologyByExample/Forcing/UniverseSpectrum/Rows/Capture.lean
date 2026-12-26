@@ -9,16 +9,16 @@ public import TopologyByExample.Forcing.UniverseSpectrum.Rows.PowerBase
 public import TopologyByExample.Forcing.UniverseSpectrum.Spectrum.Sentence
 public import TopologyByExample.Forcing.Boolean.Lottery.Selection
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.CaptureFinal.Models
-import TopologyByExample.Forcing.CaptureModels.Ready
-import TopologyByExample.Forcing.CapturePatterns.Chain
+import TopologyByExample.Forcing.Capture.Mixed.Final.Models
+import TopologyByExample.Forcing.Capture.Models.Ready
+import TopologyByExample.Forcing.Capture.Frame.Patterns.Chain
 import TopologyByExample.Forcing.CreatureTower.Covering
 import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.PartitionForcing.Hereditary
 import TopologyByExample.Forcing.PowerCollapse.Collapse
 import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.Universe.Rows
-import TopologyByExample.Forcing.CaptureSmall.Model
+import TopologyByExample.Forcing.Capture.Signs.Small.Model
 
 /-!
 # Uniform Boolean recipes for the four capture models with a Souslin tree

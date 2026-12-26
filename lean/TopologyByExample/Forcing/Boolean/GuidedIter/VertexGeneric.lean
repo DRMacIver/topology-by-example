@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Generic
 public import TopologyByExample.Forcing.Boolean.GuidedIter.StageZeroEmbed
-public import TopologyByExample.Forcing.CaptureTraces.Positive
-public import TopologyByExample.Forcing.CaptureVertices.Reading
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Positive
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Reading
 
 /-!
 # Generic filters from tuples of vertices

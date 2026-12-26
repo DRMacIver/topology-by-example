@@ -1,0 +1,400 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Forcing.Capture.Mixed.Final.AtCut
+public import TopologyByExample.Forcing.Capture.Mixed.Final.Eliminate
+public import TopologyByExample.Forcing.Capture.Mixed.Final.FinalCut
+public import TopologyByExample.Forcing.ProperTreeAxiom.TwoStep
+import TopologyByExample.Forcing.Capture.Mixed.Basic.All
+import TopologyByExample.Forcing.Capture.Mixed.Stages.Finish
+import TopologyByExample.Forcing.Capture.Mixed.Transfer.Commute
+
+/-!
+# Forcing equivalence of bridged conditions at cuts under `CaptureSymmetry.Same`
+
+Proves the step lemmas used to establish that a lifted `Elementary.PaneBridge` along a
+`CaptureSymmetry.Same` pair `(G, G')` maps every condition `p ∈ (order_i).P ∩ K_i`
+to a generically equivalent condition at every cut `i ⊆ a`:
+- `marking_generic_iff_of_bridge`
+- `equiv_step_present`
+- `equiv_step_short`
+- `equiv_step_long`
+
+This file was written by Gemini (Google's AI model) working under the direction of
+David R. MacIver.
+-/
+
+@[expose] public noncomputable section
+
+universe u
+
+namespace TopologyByExample.Forcing.CaptureFinal
+
+open TransitiveModel Elementary CaptureSymmetry CaptureMixed CaptureStages
+open CaptureThreads CaptureCuts CaptureMarks CaptureEvents TreePoset FormulaMeta
+
+variable {M : CTM.{u}}
+
+/-- A `PaneBridge` fixes every `CaptureSymmetry.Simple` element in `K`. -/
+theorem bridge_simple {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
+    {θ K : ZFSet.{u}} (b : PaneBridge V W θ K) {x : ZFSet.{u}}
+    (hxK : x ∈ K) (hx : Simple V x) : b.map x = x := by
+  induction hx with
+  | ordinal h => exact b.ordinal hxK h
+  | small _ hsz _ ih => exact b.fixed_set hxK hsz fun y hy ↦ ih y hy (b.pane.small hxK hsz hy)
+
+/-- Under `x, b.map x ∈ (marking pat).P`, if `b` fixes `pat.{P,le,one}`, `pat.P ∩ K`,
+and `fins U`, then `x` and `b.map x` belong to the exact same `(marking pat)`-generics. -/
+theorem marking_generic_iff_of_bridge {U : CTM.{u}} {θ K : ZFSet.{u}}
+    {pat : ForcingPoset U.carrier} (b : PaneBridge U.carrier U.carrier θ K)
+    (hpatP : pat.P ∈ K) (hpatL : pat.le ∈ K) (_hpat1 : pat.one ∈ K)
+    (hpat_cc : HasCCC U.carrier pat)
+    (hmapP : b.map pat.P = pat.P) (hmapL : b.map pat.le = pat.le) (_hmap1 : b.map pat.one = pat.one)
+    (hfix_pat : ∀ t ∈ pat.P, t ∈ K → b.map t = t)
+    (hfinK : fins U.carrier ∈ K) (hmap_fin : b.map (fins U.carrier) = fins U.carrier)
+    {x : ZFSet.{u}} (hxK : x ∈ K)
+    (hx : x ∈ (marking pat).P) (hmx : b.map x ∈ (marking pat).P) :
+    ∀ H, IsGeneric (marking pat) H → (x ∈ H ↔ b.map x ∈ H) := by
+  let A := targets pat
+  have hAM : A ∈ U.carrier := targets_mem pat
+  obtain ⟨a₀, F₀, rfl⟩ := CaptureMarks.unpack hx
+  obtain ⟨a₁, F₁, hmx_eq⟩ := CaptureMarks.unpack hmx
+  have hF₀ : Condition pat A a₀ F₀ := (CaptureMarks.pack_mem hAM).mp hx
+  have hF₁ : Condition pat A a₁ F₁ := (CaptureMarks.pack_mem hAM).mp (hmx_eq ▸ hmx)
+  obtain ⟨htagK, hpairK⟩ := b.source.unpair hxK
+  obtain ⟨hPLK, hAfK⟩ := b.source.unpair htagK
+  obtain ⟨hAK, hfinK'⟩ := b.source.unpair hAfK
+  obtain ⟨ha₀K, hF₀K⟩ := b.source.unpair hpairK
+  have hmx_eq' := hmx_eq
+  rw [CaptureMarks.pack, b.pair htagK hpairK, CaptureMarks.tag, b.pair hPLK hAfK,
+    b.pair hAK hfinK', b.pair ha₀K hF₀K] at hmx_eq'
+  simp only [CaptureMarks.pack, CaptureMarks.tag, ZFSet.pair_inj] at hmx_eq'
+  obtain ⟨⟨-, hmapA, -⟩, hma₀, hmF₀⟩ := hmx_eq'
+  have hA_trees : A ⊆ TreePoset.trees U.carrier := ZFSet.sep_subset
+  have ha₀_sz : HasInjectionIn U.carrier a₀ (aleph1In U.carrier) :=
+    hasInjectionIn_trans hF₀.marks omega_mem aleph1In_mem hF₀.small
+      (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In)
+  have hfix_a₀ : b.map a₀ = a₀ := b.fixed_set ha₀K ha₀_sz fun pr hpr ↦ by
+    obtain ⟨T, hT, y, hyT, rfl⟩ := mem_nodes.mp (hF₀.nodes hpr)
+    obtain ⟨T', hTA, y', -, he⟩ := hF₀.within (ZFSet.pair T y) hpr
+    obtain ⟨rfl, -⟩ := ZFSet.pair_inj.mp he
+    obtain ⟨hTK, hx'K⟩ := b.source.unpair (b.pane.small ha₀K ha₀_sz hpr)
+    have hTT := (mem_trees.mp (hA_trees hTA)).2
+    rw [b.pair hTK hx'K, b.fixes_binary_souslin_tree hTK hTT, b.fixes_node hx'K (hTT.1 _ hyT)]
+  have ha_eq : a₁ = a₀ := hma₀.symm.trans hfix_a₀
+  subst ha_eq
+  have hF₀_sz : HasInjectionIn U.carrier F₀ (aleph1In U.carrier) :=
+    hasInjectionIn_trans hF₀.family omega_mem aleph1In_mem hF₀.countable
+      (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In)
+  have hmatch₁ : ∀ Z ∈ F₀, ∃ Z' ∈ F₁,
+      CaptureEvents.Same pat (CaptureMarks.space U.carrier) Z Z' pat.one := fun Z hZ ↦ by
+    have hZK := b.pane.small hF₀K hF₀_sz hZ
+    have ⟨_, hsame⟩ := promise_same_of_bridge b hpatP hpatL hpat_cc
+      hmapP hmapL hfix_pat hAK hA_trees hfinK hmap_fin hZK (hF₀.promise hZ)
+    exact ⟨b.map Z, by rw [← hmF₀]; exact (b.small hF₀K hF₀_sz).mpr ⟨Z, hZ, rfl⟩, hsame⟩
+  have hmatch₂ : ∀ Z' ∈ F₁, ∃ Z ∈ F₀,
+      CaptureEvents.Same pat (CaptureMarks.space U.carrier) Z Z' pat.one := fun Z' hZ' ↦ by
+    rw [← hmF₀] at hZ'
+    obtain ⟨Z, hZ, rfl⟩ := (b.small hF₀K hF₀_sz).mp hZ'
+    exact ⟨Z, hZ, (promise_same_of_bridge b hpatP hpatL hpat_cc
+      hmapP hmapL hfix_pat hAK hA_trees hfinK hmap_fin
+      (b.pane.small hF₀K hF₀_sz hZ) (hF₀.promise hZ)).2⟩
+  have hcomp := same_promises_compat_iff hAM hF₀ hF₁ hmatch₁ hmatch₂
+  have hpack_eq : b.map (CaptureMarks.pack pat A a₁ F₀) = CaptureMarks.pack pat A a₁ F₁ := by
+    rw [CaptureMarks.pack, b.pair htagK hpairK, CaptureMarks.tag, b.pair hPLK hAfK,
+      b.pair hAK hfinK', b.pair ha₀K hF₀K, b.pair (b.source.unpair hPLK).1 (b.source.unpair hPLK).2,
+      hmapP, hmapL, hmapA, hmap_fin, hma₀, hmF₀]
+    rfl
+  rw [hpack_eq]
+  exact generic_iff_of_compat_iff hx (hpack_eq ▸ hmx) hcomp
+
+private theorem denseMap_mem_image_iff {V : Set ZFSet.{u}} [TransitiveModel V]
+    {P Q : ForcingPoset V} {π : ZFSet.{u} → ZFSet.{u}} (D : CaptureIteration.DenseMap P Q π)
+    {G : Set ZFSet.{u}} (hG : IsGeneric P G) {p : ZFSet.{u}} (hp : p ∈ P.P) :
+    p ∈ G ↔ π p ∈ D.image G :=
+  ⟨D.mem_image hG, fun hm ↦ by rw [← D.inverse_image hG]; exact ⟨hp, hm⟩⟩
+
+/-- Successor step for `(present R hi hf).poset`. -/
+theorem equiv_step_present {W : CTM.{u}} {θ K : ZFSet.{u}}
+    {P pat : ForcingPoset W.carrier} {R : ForcedPosetData W P}
+    {i : ZFSet.{u}} (hi : i ∈ W.carrier) (hf : Fresh P.P i)
+    (b : PaneBridge W.carrier W.carrier θ K)
+    (hP_fits : Fits P θ) (hP_cc : HasAleph2CC W.carrier P)
+    (hPP : P.P ∈ K) (hPL : P.le ∈ K) (hP1 : P.one ∈ K)
+    (hmap_P : b.map P.P = P.P) (hmap_PL : b.map P.le = P.le) (hmap_P1 : b.map P.one = P.one)
+    (hP_pres1 : ∀ J (hJ : IsGeneric P J),
+      aleph1In (W.extend P hJ).carrier = aleph1In W.carrier)
+    (hP_pres2 : ∀ J (hJ : IsGeneric P J),
+      aleph2In (W.extend P hJ).carrier = aleph2In W.carrier)
+    (_hiK : i ∈ K) (hmapi : b.map i = i)
+    (hrecK : record (present R hi hf).poset ∈ K)
+    (hmap_rec : b.map (record (present R hi hf).poset) = record (present R hi hf).poset)
+    (hpatP : pat.P ∈ K) (hpatL : pat.le ∈ K) (hpat1 : pat.one ∈ K)
+    (hmapP : b.map pat.P = pat.P) (hmapL : b.map pat.le = pat.le) (hmap1 : b.map pat.one = pat.one)
+    (hpat_eval : ∀ J (hJ : IsGeneric P J),
+      R.eval hJ = @marking (W.extend P hJ).carrier (W.extend P hJ).model
+        (later pat (subset_genericExtension P hJ.one_mem)))
+    (hpat_ccc : ∀ J (hJ : IsGeneric P J),
+      HasCCC (W.extend P hJ).carrier (later pat (subset_genericExtension P hJ.one_mem)))
+    (hpat_simple : ∀ t ∈ pat.P, Simple W.carrier t)
+    (hfins_ok : ∀ J (hJ : IsGeneric P J),
+      let : TransitiveModel (W.extend P hJ).carrier := (W.extend P hJ).model
+      powersetIn (W.extend P hJ).carrier (binPairs (W.extend P hJ).carrier) ∈
+        HThetaSpace (W.extend P hJ).carrier θ ∧
+      powersetIn (W.extend P hJ).carrier
+        (ZFSet.prod (binPairs (W.extend P hJ).carrier) ZFSet.omega) ∈
+        HThetaSpace (W.extend P hJ).carrier θ)
+    (hIH : ∀ c ∈ P.P, c ∈ K → ∀ J, IsGeneric P J → (c ∈ J ↔ b.map c ∈ J))
+    {p : ZFSet.{u}} (hp : p ∈ (present R hi hf).poset.P) (hpK : p ∈ K) :
+    b.map p ∈ (present R hi hf).poset.P ∧
+      ∀ J, IsGeneric (present R hi hf).poset J → (p ∈ J ↔ b.map p ∈ J) := by
+  let h := present R hi hf
+  obtain ⟨hHPK, -, -, hmapHP, -, -⟩ := bridge_fix_record_parts b hrecK hmap_rec
+  have hmp : b.map p ∈ h.poset.P := hmapHP ▸ (b.mem hpK hHPK).mp hp
+  refine ⟨hmp, fun J hJ ↦ ?_⟩
+  let J₂ := h.dense.image J
+  have hJ_two : IsGeneric (twoStepPoset W P R) J₂ := sat_generic.mp (h.dense.image_generic hJ)
+  obtain ⟨hJ₁, hJ₂⟩ := twoStep_generic_split W P R hJ_two
+  let G₁ := fstFilter P R J₂
+  let G₂ := sndFilter P R J₂
+  have hfirst_iff {q : ZFSet.{u}} (hq : q ∈ P.P) : first R q ∈ J₂ ↔ q ∈ G₁ := by
+    rw [first, pair_mem_twoStep_filter_iff hJ_two (pair_one_mem_twoStepP hq)]
+    exact and_iff_left ((R.eval_one hJ₁).symm ▸ hJ₂.one_mem)
+  rcases Tags.mem_adjoin.mp hp with hp_old | ⟨pr, hpr, rfl⟩
+  · have hmap_old : b.map p ∈ P.P := hmap_P ▸ (b.mem hpK hPP).mp hp_old
+    rw [denseMap_mem_image_iff h.dense hJ hp, denseMap_mem_image_iff h.dense hJ hmp,
+      h.read_old hp_old, h.read_old hmap_old, hfirst_iff hp_old, hfirst_iff hmap_old]
+    exact hIH p hp_old hpK G₁ hJ₁
+  · obtain ⟨c, -, τ, -, rfl⟩ := ZFSet.mem_prod.mp
+      (ZFSet.sep_subset (by exact hpr : pr ∈ twoStepP W P R))
+    obtain ⟨hiK', hprK⟩ := b.source.unpair hpK
+    obtain ⟨hcK, hτK⟩ := b.source.unpair hprK
+    have hm_eq : b.map (ZFSet.pair i (ZFSet.pair c τ)) =
+        ZFSet.pair i (ZFSet.pair (b.map c) (b.map τ)) := by
+      rw [b.pair hiK' hprK, b.pair hcK hτK, hmapi]
+    have hm_pr : ZFSet.pair (b.map c) (b.map τ) ∈ twoStepP W P R := by
+      rw [hm_eq] at hmp
+      exact (Tags.mem_adjoin.mp hmp).elim (fun hold ↦ (hf _ hold).elim)
+        fun ⟨_, ha, he⟩ ↦ (ZFSet.pair_inj.mp he).2 ▸ ha
+    obtain ⟨hcP, hτB, hcF⟩ := mem_twoStepP.mp hpr
+    obtain ⟨hmcP, hmτB, hmcF⟩ := mem_twoStepP.mp hm_pr
+    have hτN := R.B_names τ hτB; have hmτN := R.B_names (b.map τ) hmτB
+    rw [denseMap_mem_image_iff h.dense hJ hp, denseMap_mem_image_iff h.dense hJ hmp,
+      h.read_new hpr, hm_eq, h.read_new hm_pr,
+      pair_mem_twoStep_filter_iff hJ_two hpr, pair_mem_twoStep_filter_iff hJ_two hm_pr]
+    have hc_iff := hIH c hcP hcK G₁ hJ₁
+    by_cases hcJ : c ∈ G₁
+    · have hmcJ : b.map c ∈ G₁ := hc_iff.mp hcJ
+      refine and_congr hc_iff ?_
+      have h1_eq := hP_pres1 G₁ hJ₁; have h2_eq := hP_pres2 G₁ hJ₁
+      obtain ⟨bJ, hbJ_val, hbJ_base⟩ := lift_bridge b hP_fits hPP hPL hP1 hP_cc
+        hP_fits hmap_P hmap_PL hmap_P1 hJ₁ hJ₁ (fun q hq hqK ↦ hIH q hq hqK _ hJ₁) h1_eq h1_eq
+      let : TransitiveModel (genericExtension W.carrier P.P
+          ((twoStepFstEmbedding W P R).preimage J₂)) := (W.extend P hJ₁).model
+      have hpat_eq := hpat_eval G₁ hJ₁
+      have hfins := hfins_ok G₁ hJ₁
+      obtain ⟨hnodesH, hfinH⟩ := fins_mem_space_of_powersets bJ.target hfins.1 hfins.2
+      obtain ⟨hfinK, hmap_fin⟩ := bridge_fixes_fins bJ hfins.1 hfins.2 hnodesH hfinH
+      have hfix_pat' : ∀ t ∈ (later pat (subset_genericExtension P hJ₁.one_mem)).P,
+          t ∈ genericSubmodel P K G₁ → bJ.map t = t := fun t ht htK ↦
+        bridge_simple bJ htK (simple_up (subset_genericExtension P hJ₁.one_mem) h1_eq h2_eq
+          (hpat_simple t ht))
+      have hval_bJ : bJ.map (val G₁ τ) = val G₁ (b.map τ) := hbJ_val τ hτK hτN
+      have hxK : val G₁ τ ∈ genericSubmodel P K G₁ :=
+        (mem_genericSubmodel_iff P hJ₁.one_mem).mpr ⟨τ, hτK, hτN, rfl⟩
+      have hpat_P_eq := congrArg ForcingPoset.P hpat_eq
+      have hx_mem : val G₁ τ ∈
+          (marking (later pat (subset_genericExtension P hJ₁.one_mem))).P := by
+        have h1 := (truth_mem hJ₁ (b.source.inside hτK) R.Q_P_mem hτN R.Q_P_name).mpr
+          ⟨c, hcJ, hcF⟩
+        rwa [← R.eval_P hJ₁, hpat_P_eq] at h1
+      have hmx_mem : bJ.map (val G₁ τ) ∈
+          (marking (later pat (subset_genericExtension P hJ₁.one_mem))).P := by
+        have h1 := (truth_mem hJ₁ (b.target.mem_V (b.image hτK)) R.Q_P_mem hmτN R.Q_P_name).mpr
+          ⟨b.map c, hmcJ, hmcF⟩
+        rw [← R.eval_P hJ₁, hpat_P_eq] at h1; rwa [hval_bJ]
+      have hres := marking_generic_iff_of_bridge bJ
+        ((mem_genericSubmodel_iff P hJ₁.one_mem).mpr
+          ⟨check P.one pat.P, check_mem_model b.source hP1 hpatP,
+            isName_check P.one_mem_P _, val_check hJ₁.one_mem _⟩)
+        ((mem_genericSubmodel_iff P hJ₁.one_mem).mpr
+          ⟨check P.one pat.le, check_mem_model b.source hP1 hpatL,
+            isName_check P.one_mem_P _, val_check hJ₁.one_mem _⟩)
+        ((mem_genericSubmodel_iff P hJ₁.one_mem).mpr
+          ⟨check P.one pat.one, check_mem_model b.source hP1 hpat1,
+            isName_check P.one_mem_P _, val_check hJ₁.one_mem _⟩)
+        (hpat_ccc G₁ hJ₁)
+        ((hbJ_base _ hpatP).trans hmapP)
+        ((hbJ_base _ hpatL).trans hmapL)
+        ((hbJ_base _ hpat1).trans hmap1)
+        hfix_pat' hfinK hmap_fin hxK hx_mem hmx_mem G₂ (hpat_eq ▸ hJ₂)
+      rwa [hval_bJ] at hres
+    · exact iff_of_false (fun h ↦ hcJ h.1) (fun h ↦ mt hc_iff.mpr hcJ h.1)
+
+/-- Short-limit step via maximal antichains of size `≤ ℵ₁` in `Q n`. -/
+theorem equiv_step_short {W : CTM.{u}} {θ K : ZFSet.{u}}
+    {P P_prev : ForcingPoset W.carrier} (b : PaneBridge W.carrier W.carrier θ K)
+    (hPP : P.P ∈ K) (hPL : P.le ∈ K)
+    (hmap_P : b.map P.P = P.P) (hmap_PL : b.map P.le = P.le)
+    (hdet : Detected P_prev P)
+    {Q : ℕ → ForcingPoset W.carrier}
+    (hQ_sub : ∀ n, (Q n).P ⊆ P_prev.P)
+    (hQ_cov : ∀ q ∈ P_prev.P, ∃ n, q ∈ (Q n).P)
+    (hQ_cut : ∀ n, Cut (Q n) P)
+    (hQ_K : ∀ n, (Q n).P ∈ K ∧ (Q n).le ∈ K ∧
+      b.map (Q n).P = (Q n).P ∧ b.map (Q n).le = (Q n).le)
+    (hQ_cc : ∀ n, HasAleph2CC W.carrier (Q n))
+    (hIH : ∀ n, ∀ q ∈ (Q n).P, q ∈ K → ∀ J, IsGeneric (Q n) J → (q ∈ J ↔ b.map q ∈ J))
+    {p : ZFSet.{u}} (hp : p ∈ P.P) (hpK : p ∈ K) :
+    b.map p ∈ P.P ∧ ∀ J, IsGeneric P J → (p ∈ J ↔ b.map p ∈ J) := by
+  have _ := hQ_sub
+  have hmp : b.map p ∈ P.P := hmap_P ▸ (b.mem hpK hPP).mp hp
+  obtain ⟨φm, -, hφm⟩ := (by pure_delta0 : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
+      ρ 0 ⊆ ρ 1 ∧
+      (∀ q ∈ ρ 0, ¬ ∃ w ∈ ρ 2, ZFSet.pair w q ∈ ρ 3 ∧ ZFSet.pair w (ρ 4) ∈ ρ 3) ∧
+      (∀ x ∈ ρ 0, ∀ y ∈ ρ 0, x ≠ y →
+        ¬ ∃ w ∈ ρ 1, ZFSet.pair w x ∈ ρ 5 ∧ ZFSet.pair w y ∈ ρ 5) ∧
+      (∀ r ∈ ρ 1, (¬ ∃ w ∈ ρ 2, ZFSet.pair w r ∈ ρ 3 ∧ ZFSet.pair w (ρ 4) ∈ ρ 3) →
+        ∃ q ∈ ρ 0, ∃ w ∈ ρ 1, ZFSet.pair w r ∈ ρ 5 ∧ ZFSet.pair w q ∈ ρ 5))
+  have hbuild (n : ℕ) : ∃ B ∈ K,
+      B ⊆ (Q n).P ∧ (∀ q ∈ B, ¬ P.Compat q p) ∧
+      (∀ x ∈ B, ∀ y ∈ B, x ≠ y → ¬ (Q n).Compat x y) ∧
+      (∀ r ∈ (Q n).P, ¬ P.Compat r p → ∃ q ∈ B, (Q n).Compat r q) := by
+    obtain ⟨hQP, hQL, -, -⟩ := hQ_K n
+    let D := ZFSet.sep (fun q ↦ ¬ P.Compat q p) (Q n).P
+    have hDm : D ∈ W.carrier := by
+      have := P.P_mem; have := P.le_mem; have := b.source.inside hpK
+      exact sep_mem_of_definable (by unfold ForcingPoset.Compat ForcingPoset.Le; zfdef) (Q n).P_mem
+    obtain ⟨A, hAant, hAD, hAmax⟩ := exists_max_antichain_in_subset (Q n) hDm ZFSet.sep_subset
+    obtain ⟨hAm, hanti⟩ := (mem_antichainsIn (Q n)).mp hAant
+    let ps := [(Q n).P, P.P, P.le, p, (Q n).le]
+    have hpsK : ∀ x ∈ ps, x ∈ K := fun x hx ↦ by
+      simp only [ps, List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl
+      exacts [hQP, hPP, hPL, hpK, hQL]
+    have hAH := b.source.subset hAm (b.source.member hQP) (fun _ h ↦ ZFSet.sep_subset (hAD h))
+    obtain ⟨B, hBK, hBR⟩ := elemSubmodel_witness b.source.elem (φ := φm) (b.source.listed hpsK)
+      ⟨A, hAH, (hφm _ (fun _ _ ha hb ↦ b.source.down ha hb) _ fun i ↦ by
+          cases i with
+          | zero => exact hAH
+          | succ k => exact b.source.member (b.source.listed hpsK k)).mpr (by
+        simp only [envCons_zero, envCons_succ, ps, envOfList, List.getD_cons_zero,
+          List.getD_cons_succ]
+        exact ⟨fun _ h ↦ ZFSet.sep_subset (hAD h), fun _ h ↦ (ZFSet.mem_sep.mp (hAD h)).2,
+          hanti.2, fun r hr hn ↦ hAmax r (ZFSet.mem_sep.mpr ⟨hr, hn⟩)⟩)⟩
+    refine ⟨B, hBK, ?_⟩
+    have hB' := (hφm _ (fun _ _ ha hb ↦ b.source.down ha hb) (envCons B (envOfList ps))
+      fun i ↦ by
+        cases i with
+        | zero => exact b.source.member hBK
+        | succ k => exact b.source.member (b.source.listed hpsK k)).mp hBR
+    simp only [envCons_zero, envCons_succ, ps, envOfList, List.getD_cons_zero,
+      List.getD_cons_succ] at hB'
+    exact hB'
+  classical
+  let B (n : ℕ) : ZFSet.{u} := (hbuild n).choose
+  have hB (n : ℕ) := (hbuild n).choose_spec
+  have hBsz (n : ℕ) : HasInjectionIn W.carrier (B n) (aleph1In W.carrier) :=
+    hQ_cc n (B n) (b.source.inside (hB n).1) ⟨(hB n).2.1, (hB n).2.2.2.1⟩
+  have hB_map (n : ℕ) :
+      (∀ q ∈ b.map (B n), q ∈ (Q n).P ∧ ¬ P.Compat q (b.map p)) ∧
+      (∀ r ∈ (Q n).P, ¬ P.Compat r (b.map p) → ∃ q ∈ b.map (B n), (Q n).Compat r q) := by
+    obtain ⟨hQP, hQL, hmQP, hmQL⟩ := hQ_K n
+    have hρK : ∀ i, envOfList [B n, (Q n).P, P.P, P.le, p, (Q n).le] i ∈ K :=
+      b.source.listed fun x hx ↦ by
+        simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+        rcases hx with rfl | rfl | rfl | rfl | rfl | rfl
+        exacts [(hB n).1, hQP, hPP, hPL, hpK, hQL]
+    have h1 := (hφm _ (fun _ _ ha hb ↦ b.target.down ha hb) _ fun i ↦ b.image (hρK i)).mp
+      ((b.transfer φm _ hρK).mp
+        ((hφm _ (fun _ _ ha hb ↦ b.source.down ha hb) _ fun i ↦ b.source.member (hρK i)).mpr
+          ⟨(hB n).2.1, (hB n).2.2.1, (hB n).2.2.2.1, (hB n).2.2.2.2⟩))
+    simp only [envOfList, List.getD_cons_zero, List.getD_cons_succ,
+      hmQP, hmap_P, hmap_PL, hmQL] at h1
+    exact ⟨fun q hq ↦ ⟨h1.1 hq, h1.2.1 q hq⟩, h1.2.2.2⟩
+  have hchar {x : ZFSet.{u}} (hx : x ∈ P.P) {Bs : ℕ → ZFSet.{u}}
+      (hBsW : ∀ n, Bs n ∈ W.carrier)
+      (hBs_sub : ∀ n, ∀ q ∈ Bs n, q ∈ (Q n).P ∧ ¬ P.Compat q x)
+      (hBs_max : ∀ n, ∀ r ∈ (Q n).P, ¬ P.Compat r x → ∃ q ∈ Bs n, (Q n).Compat r q)
+      {J : Set ZFSet.{u}} (hJ : IsGeneric P J) :
+      x ∈ J ↔ ∀ n, ∀ q ∈ Bs n, q ∉ J := by
+    refine ⟨fun hxJ n q hq hqJ ↦ (hBs_sub n q hq).2 (hJ.compat hqJ hxJ), fun hno ↦ ?_⟩
+    have hdisj (n : ℕ) (r : ZFSet.{u}) (hr : r ∈ (Q n).P) (hn : ¬ P.Compat r x) : r ∉ J := by
+      intro hrJ
+      have hJr : IsGeneric (Q n) (part (Q n) J) := (hQ_cut n).generic hJ
+      have hD_m : ZFSet.sep (fun u ↦ (∃ q ∈ Bs n, (Q n).Le u q) ∨ ¬ (Q n).Compat u r)
+          (Q n).P ∈ W.carrier := by
+        have := (Q n).P_mem; have := (Q n).le_mem; have := hBsW n
+        have := trans (Q n).P_mem hr; unfold ForcingPoset.Compat ForcingPoset.Le
+        exact sep_mem_of_definable (by zfdef) (Q n).P_mem
+      obtain ⟨u, huJ, huD⟩ := hJr.meets_dense _ hD_m fun v hv ↦ by
+        by_cases hc : (Q n).Compat v r
+        · obtain ⟨w, hwQ, hwv, hwr⟩ := hc
+          obtain ⟨q, hqB, t, htQ, htw, htq⟩ := hBs_max n w hwQ fun ⟨z, hzP, hzw, hzx⟩ ↦
+            hn ⟨z, hzP, hzw.trans ((hQ_cut n).mono hwr), hzx⟩
+          exact ⟨t, ZFSet.mem_sep.mpr ⟨htQ, .inl ⟨q, hqB, htq⟩⟩, htw.trans hwv⟩
+        · exact ⟨v, ZFSet.mem_sep.mpr ⟨hv, .inr hc⟩, (Q n).le_refl v hv⟩
+      exact (ZFSet.mem_sep.mp huD).2.elim
+        (fun ⟨q, hqB, huq⟩ ↦ hno n q hqB (hJ.upward (mem_part.mp huJ).2
+          ((hQ_cut n).sub (hBs_sub n q hqB).1) ((hQ_cut n).mono huq)))
+        fun hnc ↦ (hnc (hJr.compat huJ (mem_part.mpr ⟨hr, hrJ⟩))).elim
+    have hD_m : ZFSet.sep (fun r ↦ P.Le r x ∨ ¬ P.Compat r x) P.P ∈ W.carrier := by
+      have := P.P_mem; have := P.le_mem; have := trans P.P_mem hx
+      unfold ForcingPoset.Compat ForcingPoset.Le; exact sep_mem_of_definable (by zfdef) P.P_mem
+    obtain ⟨r, hrJ, hrD⟩ := hJ.meets_dense _ hD_m fun u hu ↦ by
+      by_cases hc : P.Compat u x
+      · obtain ⟨w, hw, hwu, hwx⟩ := hc; exact ⟨w, ZFSet.mem_sep.mpr ⟨hw, .inl hwx⟩, hwu⟩
+      · exact ⟨u, ZFSet.mem_sep.mpr ⟨hu, .inr hc⟩, P.le_refl u hu⟩
+    rcases (ZFSet.mem_sep.mp hrD).2 with hrx | hnc
+    · exact hJ.upward hrJ hx hrx
+    · exfalso
+      have hD2_m : ZFSet.sep (fun u ↦ P.Le u x ∨ ∃ q ∈ P_prev.P, P.Le u q ∧ ¬ P.Compat q x)
+          P.P ∈ W.carrier := by
+        have := P.P_mem; have := P.le_mem; have := P_prev.P_mem; have := trans P.P_mem hx
+        unfold ForcingPoset.Compat ForcingPoset.Le; exact sep_mem_of_definable (by zfdef) P.P_mem
+      obtain ⟨u, huJ, huD2⟩ := hJ.meets_dense _ hD2_m fun v hv ↦ by
+        by_cases hvx : P.Le v x
+        · exact ⟨v, ZFSet.mem_sep.mpr ⟨hv, .inl hvx⟩, P.le_refl v hv⟩
+        · have hex' : ∃ q ∈ P_prev.P, P.Compat q v ∧ ¬ P.Compat q x := by
+            by_contra hall'; push Not at hall'; exact hvx (hdet.test hv hx hall')
+          obtain ⟨q, hqP, ⟨z, hzP, hzq, hzv⟩, hqn⟩ := hex'
+          exact ⟨z, ZFSet.mem_sep.mpr ⟨hzP, .inr ⟨q, hqP, hzq, hqn⟩⟩, hzv⟩
+      rcases (ZFSet.mem_sep.mp huD2).2 with hux | ⟨q, hqP, huq, hqn⟩
+      · obtain ⟨z, hzJ, hzu, hzr⟩ := hJ.directed huJ hrJ
+        exact hnc ⟨z, hJ.subset hzJ, hzr, hzu.trans hux⟩
+      · obtain ⟨m, hqm⟩ := hQ_cov q hqP
+        exact hdisj m q hqm hqn (hJ.upward huJ (hdet.sub hqP) huq)
+  refine ⟨hmp, fun J hJ ↦ ?_⟩
+  rw [hchar hp (fun n ↦ b.source.inside (hB n).1)
+        (fun n q hq ↦ ⟨(hB n).2.1 hq, (hB n).2.2.1 q hq⟩) (fun n ↦ (hB n).2.2.2.2) hJ,
+      hchar hmp (fun n ↦ b.target.mem_V (b.image (hB n).1))
+        (fun n ↦ (hB_map n).1) (fun n ↦ (hB_map n).2) hJ]
+  refine forall_congr' fun n ↦ ⟨fun hall q' hq' ↦ ?_, fun hall q hq ↦ ?_⟩
+  · obtain ⟨q, hq, rfl⟩ := (b.small (hB n).1 (hBsz n)).mp hq'
+    have hiff := hIH n q ((hB n).2.1 hq) (b.pane.small (hB n).1 (hBsz n) hq)
+      (part (Q n) J) ((hQ_cut n).generic hJ)
+    rw [mem_part, mem_part, and_iff_right ((hB n).2.1 hq),
+      and_iff_right ((hB_map n).1 (b.map q) hq').1] at hiff
+    exact mt hiff.mpr (hall q hq)
+  · have hq' : b.map q ∈ b.map (B n) := (b.small (hB n).1 (hBsz n)).mpr ⟨q, hq, rfl⟩
+    have hiff := hIH n q ((hB n).2.1 hq) (b.pane.small (hB n).1 (hBsz n) hq)
+      (part (Q n) J) ((hQ_cut n).generic hJ)
+    rw [mem_part, mem_part, and_iff_right ((hB n).2.1 hq),
+      and_iff_right ((hB_map n).1 (b.map q) hq').1] at hiff
+    exact mt hiff.mp (hall (b.map q) hq')
+
+/-- Long-limit step: if `p` belongs to a complete suborder `Q` fixed by `b` on which `b`
+preserves generic membership, then `p` and `b.map p` belong to the same `P`-generics. -/
+theorem equiv_step_long {W : CTM.{u}} {θ K : ZFSet.{u}}
+    {P Q : ForcingPoset W.carrier} (b : PaneBridge W.carrier W.carrier θ K)
+    (hc : Cut Q P) {p : ZFSet.{u}} (hp : p ∈ Q.P) (hmp : b.map p ∈ Q.P)
+    (hIH : ∀ J, IsGeneric Q J → (p ∈ J ↔ b.map p ∈ J)) :
+    ∀ J, IsGeneric P J → (p ∈ J ↔ b.map p ∈ J) := fun J hJ ↦ by
+  have hiff := hIH (part Q J) (hc.generic hJ)
+  rwa [mem_part, mem_part, and_iff_right hp, and_iff_right hmp] at hiff
+
+end TopologyByExample.Forcing.CaptureFinal

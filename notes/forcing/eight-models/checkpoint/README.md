@@ -3,7 +3,7 @@
 ## Verified results
 
 The mixed iteration for 2 Q S is in
-[QSetNoTree](../../../../lean/TopologyByExample/Forcing/CaptureModels/QSetNoTree.lean).
+[QSetNoTree](../../../../lean/TopologyByExample/Forcing/Capture/Models/QSetNoTree.lean).
 The target build with warnings as errors completed, and the compiled claim
 checker accepted both `realised_capture_qset_noTree` and
 `Pattern.uniform_capture_qset_noTree` with the specified profile.

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Semantics
-public import TopologyByExample.Forcing.CaptureFormula.Syntax
+public import TopologyByExample.Forcing.Capture.Frame.Formula.Syntax
 public import TopologyByExample.Forcing.Iteration.Maximum
 
 /-!

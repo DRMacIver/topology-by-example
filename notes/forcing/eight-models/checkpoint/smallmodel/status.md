@@ -684,7 +684,7 @@ for every C.Pattern ∅ s extending the master t, each k≤j in D at limit
 and i∈k in D, there is a sequence of cuts x in D with both interpreted
 outputs eval S (apply book.bases k) and eval S (apply book.exams k) at
 hs.point ... y determined by all projections l∈k covering x wrt ordinary
-generics y. See Wip/Guided/Transfer/RowLimit for Covered hypothesis,
+generics y. See Forcing/Capture/Signs/Guided/Transfer/RowLimit for Covered hypothesis,
 Determines.of_read supplies this property from Depends on ordinary codes
 having CaptureLocate.Reads at any w⊆s. Are you planning on sourcing
 the supports or should I? I can do this after current bridge.

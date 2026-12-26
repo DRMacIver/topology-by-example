@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Internal.Selector
-public import TopologyByExample.Forcing.CaptureEvents.Code
+public import TopologyByExample.Forcing.Capture.Frame.Events.Code
 
 /-!
 # Internal tables of uniformly definable relations

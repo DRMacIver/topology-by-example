@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.GuidedIter.Amalgamate
-public import TopologyByExample.Forcing.CaptureWide.Safe
-public import TopologyByExample.Forcing.CaptureWide.Coverage
-public import TopologyByExample.Forcing.CapturePatterns.Antichains
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Safe
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Coverage
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Antichains
 
 /-!
 # Chain conditions at limits in a guided iteration

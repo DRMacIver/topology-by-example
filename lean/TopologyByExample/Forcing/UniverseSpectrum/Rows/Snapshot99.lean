@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Snapshot97
-public import TopologyByExample.Forcing.CaptureFinal.Models
+public import TopologyByExample.Forcing.Capture.Mixed.Final.Models
 
 /-!
 # The 99-profile snapshot including the two large/plain Souslin-hypothesis capture models

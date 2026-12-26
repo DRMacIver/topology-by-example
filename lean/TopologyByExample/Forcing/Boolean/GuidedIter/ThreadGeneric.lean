@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.GenericLift
-public import TopologyByExample.Forcing.CaptureWide.Models
-public import TopologyByExample.Forcing.CaptureWide.Threads
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Models
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Threads
 
 /-!
 # Thread-pattern filters and density reflection

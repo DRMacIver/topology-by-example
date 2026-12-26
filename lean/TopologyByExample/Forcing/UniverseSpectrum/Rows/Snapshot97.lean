@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Snapshot
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Capture
-public import TopologyByExample.Forcing.CaptureModels.Trees
+public import TopologyByExample.Forcing.Capture.Models.Trees
 
 /-!
 # The 97-profile snapshot including the four capture models with a Souslin tree

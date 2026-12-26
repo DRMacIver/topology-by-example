@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.GuidedIter.Order
-public import TopologyByExample.Forcing.CaptureIteration.Select
-public import TopologyByExample.Forcing.CaptureIteration.Suffix
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Select
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Suffix
 
 /-!
 # Projection, amalgamation, and mixing in a guided iteration

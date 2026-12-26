@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Language
-public import TopologyByExample.Forcing.CaptureFormula.Membership
+public import TopologyByExample.Forcing.Capture.Frame.Formula.Membership
 
 /-!
 # Separation on forcing names

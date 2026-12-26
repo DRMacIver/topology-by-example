@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Capture
-public import TopologyByExample.Forcing.CaptureModels.QSetNoTree
+public import TopologyByExample.Forcing.Capture.Models.QSetNoTree
 
 /-!
 # Uniform Q-set recipes with the Souslin hypothesis

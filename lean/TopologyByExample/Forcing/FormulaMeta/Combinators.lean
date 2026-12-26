@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Layer007
 public import TopologyByExample.Forcing.TreePoset.Definable
-public import TopologyByExample.Forcing.CaptureFormula.Logic
+public import TopologyByExample.Forcing.Capture.Frame.Formula.Logic
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

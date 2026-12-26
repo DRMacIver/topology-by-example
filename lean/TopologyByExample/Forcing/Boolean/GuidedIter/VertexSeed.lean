@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CaptureIteration.Recode
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Recode
 public import TopologyByExample.Forcing.Boolean.GuidedIter.StageZeroEmbed
 
 /-!

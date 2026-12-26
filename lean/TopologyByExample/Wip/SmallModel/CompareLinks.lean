@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CaptureWide.Comparison
-public import TopologyByExample.Forcing.CaptureWide.FanTransfer
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Comparison
+public import TopologyByExample.Forcing.Capture.Steps.Wide.FanTransfer
 public import TopologyByExample.Wip.SmallModel.TreeTransfer
-public import TopologyByExample.Forcing.CaptureBranch.Link
-public import TopologyByExample.Forcing.CaptureIteration.Link
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Link
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Link
 
 /-!
 # From a table in the earlier preparation to a successor link

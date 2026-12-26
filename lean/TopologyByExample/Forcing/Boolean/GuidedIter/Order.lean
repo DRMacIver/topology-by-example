@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CaptureIteration.Order
-public import TopologyByExample.Forcing.CaptureIteration.Splice
-public import TopologyByExample.Forcing.CaptureIteration.Projection
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Order
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Splice
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Projection
 
 /-!
 # Guided iteration over a ground forcing poset

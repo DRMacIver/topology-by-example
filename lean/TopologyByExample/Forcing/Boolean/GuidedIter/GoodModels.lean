@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Boolean.Elementary.Skolem
 public import TopologyByExample.Forcing.Boolean.Elementary.StationaryHeight
 public import TopologyByExample.Forcing.Boolean.GuidedIter.MasterMarked
 public import TopologyByExample.Forcing.Boolean.GuidedIter.ThreadGeneric
-public import TopologyByExample.Forcing.CapturePatterns.Restriction
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Restriction
 import TopologyByExample.Forcing.Boolean.Elementary.Relations
 import TopologyByExample.Forcing.Boolean.Elementary.CardHelpers
 import TopologyByExample.Forcing.Boolean.Elementary.SkolemHull

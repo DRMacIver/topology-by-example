@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CaptureWide.GuideTransfer
-public import TopologyByExample.Forcing.CaptureIteration.RowTransfer
-public import TopologyByExample.Forcing.CaptureBranch.Table
+public import TopologyByExample.Forcing.Capture.Steps.Wide.GuideTransfer
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.RowTransfer
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Table
 
 /-!
 # Retaining tree tables over a closed extension

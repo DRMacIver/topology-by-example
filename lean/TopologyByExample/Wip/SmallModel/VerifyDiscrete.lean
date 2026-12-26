@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.SmallModel.SeedLift
-public import TopologyByExample.Forcing.CaptureWide.VerifiedRow
-public import TopologyByExample.Forcing.CaptureWide.Discrete
+public import TopologyByExample.Forcing.Capture.Steps.Wide.VerifiedRow
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Discrete
 
 /-!
 # A countable discrete choice as a verified row

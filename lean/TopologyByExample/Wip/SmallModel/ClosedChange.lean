@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.SmallModel.ChangeTables
+public import TopologyByExample.Forcing.Capture.Signs.Models.ChangeTables
 public import TopologyByExample.Forcing.Boolean.Elementary.Model
 
 /-!

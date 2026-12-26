@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CaptureIteration.Discrete
-public import TopologyByExample.Forcing.CaptureIteration.RowTransfer
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Discrete
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.RowTransfer
 
 /-!
 # Ground rows under a change of model

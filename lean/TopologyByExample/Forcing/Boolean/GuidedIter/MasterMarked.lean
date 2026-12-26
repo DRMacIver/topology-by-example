@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Model
-public import TopologyByExample.Forcing.CaptureWide.Threads
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Threads
 import TopologyByExample.Forcing.Boolean.Elementary.CardHelpers
 
 /-!

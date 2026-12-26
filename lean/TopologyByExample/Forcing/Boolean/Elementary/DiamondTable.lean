@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Model
-public import TopologyByExample.Forcing.CaptureVertices.Tuple
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
 import TopologyByExample.Forcing.Layer012
 
 /-!

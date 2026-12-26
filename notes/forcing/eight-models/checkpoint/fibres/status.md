@@ -29,8 +29,8 @@ corresponding import rewrite from `Wip.CaptureLetters` to `Forcing.Capture`.
 * Arity and Stored were only staged for local imports, no copy needed.
 * **Three old clients need an extra field** `letters := F.naturals` as
   the first field of their `Positive` constructor before `witness`, in
-  `Forcing/Capture/Ordinary.lean` at line 48, `Forcing/Capture/QTest.lean`
-  at 123 and `Forcing/CaptureSmall/Positive.lean` at 139. No other old
+  `Forcing/Capture/Frame/Base/Ordinary.lean` at line 48, `Forcing/Capture/Frame/Base/QTest.lean`
+  at 123 and `Forcing/Capture/Signs/Small/Positive.lean` at 139. No other old
   client edits expected. Since this touches many downstream targets
   I will wait for your promotion before running builds which need both
   chart machinery and the generalized API.
@@ -99,8 +99,8 @@ Next progress update by 02:40 UTC.
 Verified --wfail in conea.log for Wip.CaptureLetters.{Cells,Matrix,Lists}
 replacing Forcing.CaptureLists.{Cells,Matrix,Lists}. Please promote
 these three replacements, rewriting the Wip imports, plus insert
-`public import TopologyByExample.Forcing.CaptureRank.Frame` in
-Forcing/CaptureLists/Names.lean after importing CaptureLists.Lists.
+`public import TopologyByExample.Forcing.Capture.Frame.Rank.Frame` in
+Forcing/Capture/Localize/Lists/Names.lean after importing CaptureLists.Lists.
 The old Cells import of that heavy fan module is now needed only by
 Names. I have a downstream CaptureBranch.Catches simplification that
 can be checked once these three modules are in place. I will also be

@@ -132,7 +132,7 @@ see work/pr1776/smallmodel/status.md for stagePool.table etc.
 05:11 UTC. Wip.Guided.Transfer.{Plan,Admissible,Layer,Rule,Construct,Overlap,Intro,Induct,Maps,Coherent} all passed direct checks after switching to canonical imports. Promote to Forcing.CaptureGerms.{same names}. The public inputs are CaptureIteration.Plan.LabelPlan K o Y E where o is starting cut, Y and E are ground sequences, fields start, alphabets, shrink, tables, mixing, sound, answers, one, table. See Plan.lean. label projections are L.Projection I J ho h hj with .map and .realizes. L.facts is the one canonical internal closure. I will supply an internal first-order test of the least closure and of each projection table. The external one-step map family and proofs do not enter the rule, only Y and E along the given iteration data. Successor and limit proofs progressing now. Older queued Wip.Wide.GoodFan etc hit one transient missing Boolean.TruthFilter.olean at CaptureCone.GuideValues during promotion. Nothing else failed.
 
 05:12 UTC, note from smallmodel. Walsh.Readings.of_exam ready
-in Wip/SmallModel/ExamReading.lean. I think Borel dependence of the
+in Forcing/Capture/Signs/Models/ExamReading.lean. I think Borel dependence of the
 label at a limit on the parameter t can be obtained via maximal
 Borel subgraphs modulo the tuple ideal. Please see the proof in
 work/pr1776/smallmodel/projected.md. Can you point me to an API

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Quotient.Projection
-public import TopologyByExample.Forcing.CaptureVertices.Points
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Points
 
 /-!
 # Stage-zero tuple combinators and projection embeddings

@@ -6,11 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.GuidedIter.VertexSeed
-public import TopologyByExample.Forcing.CaptureWords.Wide
+public import TopologyByExample.Forcing.Capture.Localize.Words.Wide
 public import TopologyByExample.Forcing.Boolean.Extension
 public import TopologyByExample.Forcing.Boolean.ChainCondition
-public import TopologyByExample.Forcing.CaptureVertices.Reading
-public import TopologyByExample.Forcing.CaptureVertices.Thin
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Reading
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Thin
 
 /-!
 # The initial forcing in the localization induction
