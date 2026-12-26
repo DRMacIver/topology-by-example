@@ -281,6 +281,9 @@ impl<'a> CardinalSteps<'a> {
                 if lean.contains("CardinalCharacteristics") || lean.contains("towerNumber") {
                     imports.insert("TopologyByExample.Axioms.SetTheoryFoundation".to_string());
                 }
+                if lean.contains("pseudoIntersectionNumber_eq_towerNumber") {
+                    imports.insert("TopologyByExample.Axioms.PseudoIntersectionTower".to_string());
+                }
                 if let Some(module) = standard_bound_module(lean) {
                     imports.insert(format!("TopologyByExample.Cardinals.{module}"));
                 }

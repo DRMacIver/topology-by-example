@@ -73,7 +73,7 @@ CONSTANTS = {
     "powerOne": "2^ℵ₁", "power": "2^𝔠", "doublePowerOne": "2^(2^ℵ₁)", "doublePower": "2^(2^𝔠)",
     "cofContinuum": "cf(𝔠)", "logPower": "log(2^𝔠)", "sepCountable": "sepω(𝔠)",
     "dominatingReal": "cof(ℕ^𝔠, ≤)", "uniformWeight": "max(𝔠, χ(𝒱))",
-    "boundingStar": "𝔟*", "densityZeroCof": "cof(𝒵₀)", "ordinalFanCof": "cof(P)",
+    "tower": "𝔱", "bounding": "𝔟", "boundingStar": "𝔟*", "densityZeroCof": "cof(𝒵₀)", "ordinalFanCof": "cof(P)",
     "dominating": "𝔡", "dominatingOne": "𝔡(ω₁)", "hyperCharacter": "χ(𝒰)", "uniformCharacter": "χ(𝒱)",
 }
 STANDARD = NS + "Standard."
@@ -86,6 +86,10 @@ ALEPH_BOUNDS = (
 # Relations on the constants. The catalogue verifier checks the indicated bounds on
 # each characteristic, including the two fixed choices of ultrafilter.
 INTERVALS = {
+    "tower": ("aleph1", "bounding", "TopologyByExample.aleph_one_le_towerNumber",
+              CHARACTERISTICS + "towerNumber_le_boundingNumber"),
+    "bounding": ("aleph1", "dominating", CHARACTERISTICS + "aleph_one_le_boundingNumber",
+                 CHARACTERISTICS + "boundingNumber_le_dominatingNumber"),
     "boundingStar": ("aleph1", "dominating", STANDARD + "aleph_one_le_boundingStar",
                      STANDARD + "boundingStar_le_dominatingNumber"),
     "densityZeroCof": ("dominating", "c", STANDARD + "dominating_le_densityZeroCof",
@@ -1903,9 +1907,14 @@ def _projections(a: str, op: str, b: str, name: str):
     if a == "piWeight" and b in ("c", "aleph1"):
         bound = f"{le}.trans Cardinal.aleph_one_le_continuum" if b == "aleph1" else le
         yield "density-at-most-c", True, f"({NS}density_le_piWeight _).trans ({bound})"
-    if a in ("weight", "density") and b in INTERVALS and INTERVALS[b][1] == "c":
-        upper = INTERVALS[b][3] + (" _" if b == "cofContinuum" else "")
-        yield a + "-at-most-c", True, f"{le}.trans ({upper})"
+    if a in ("weight", "density") and b in INTERVALS:
+        if INTERVALS[b][1] == "c":
+            upper = INTERVALS[b][3] + (" _" if b == "cofContinuum" else "")
+            yield a + "-at-most-c", True, f"{le}.trans ({upper})"
+        elif b in ("tower", "bounding"):
+            upper = ("TopologyByExample.towerNumber_le_continuum" if b == "tower"
+                     else CHARACTERISTICS + "boundingNumber_le_continuum")
+            yield a + "-at-most-c", True, f"{le}.trans {upper}"
     if a == "size" and op == "=" and b == "powerOne":
         yield "cardinality-aleph-one", False, f"ne_of_gt ((Cardinal.cantor _).trans_eq {name}.symm)"
     if a == "size" and op == "=" and b == "doublePowerOne":

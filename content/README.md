@@ -1192,7 +1192,8 @@ the inventory, run `uv run python -m topology_by_example.study_replay`.
 Here `size` is the actual cardinality and `card` is its maximum with ℵ₀.
 The other functions use their identifiers in `TopologyByExample.Cardinals`.
 Constants in `cardinals.CONSTANTS` include `aleph0`, `aleph1`, `alephOmega` (the first singular
-cardinal), `alephOmegaSucc` (its successor), `c` (the continuum)
+cardinal), `alephOmegaSucc` (its successor), `tower` (the tower number),
+`bounding` (the bounding number), `c` (the continuum)
 and `power` (two to the continuum). Write each numeral as a quoted string.
 The relations are `=`, `≤` and `<`. A family member denotes its chosen example.
 Only use pseudocharacter with verified T₁. Give the fully qualified name of

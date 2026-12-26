@@ -146,6 +146,21 @@ def test_partial_order_on_symbolic_parameters():
     assert p.order.binary("separable") is False
 
 
+def test_tower_compactum_bounds():
+    p = deduce(frozenset({"t1"}), (
+        ("size", "=", "c", "X.cardinality"),
+        ("density", "=", "tower", "X.density"),
+        ("weight", "=", "tower", "X.weight"),
+    ))
+    assert p.order.compare("aleph1", "tower") == "≤"
+    assert p.order.compare("tower", "bounding") == "≤"
+    assert p.order.compare("bounding", "dominating") == "≤"
+    assert p.order.compare("density", "size") == "≤"
+    assert p.order.binary("separable") is False
+    assert p.order.binary("weight-at-most-c") is True
+    assert p.values["density"].exact == "tower"
+
+
 def test_first_singular_and_successor():
     p = deduce(frozenset({"t1"}), (
         ("size", "=", "alephOmegaSucc", "X.size"),

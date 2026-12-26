@@ -519,6 +519,8 @@ EXPRESSIONS = {
     "cofContinuum": "(𝔠 : Cardinal.{0}).ord.cof",
     "logPower": cf.STANDARD + "logPower",
     "sepCountable": cf.STANDARD + "countableSeparation ℝ",
+    "tower": "TopologyByExample.towerNumber",
+    "bounding": cf.CHARACTERISTICS + "boundingNumber",
     "boundingStar": cf.STANDARD + "boundingStar",
     "densityZeroCof": cf.STANDARD + "densityZeroCof",
     "ordinalFanCof": cf.STANDARD + "ordinalFanCof",
