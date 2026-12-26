@@ -13,11 +13,12 @@ public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Selection
 public import TopologyByExample.Forcing.Internal.HTheta
 
 /-!
-# `IsAtCut` invariance under `PaneBridge`
+# The value of a recipe at a stage, as a formula
 
-Re-exports `Elementary.{bridge_fixes_vStageIn, subformulas, self_mem_subformulas,
-mem_subformulas_of_and, mem_subformulas_of_not, mem_subformulas_of_ex, exists_vStage_reflecting}`
-and proves `IsAtCut`, `isAtCut_uniform`, `isAtCut_iff`, and `bridge_maps_atCut`.
+A recipe defines a sequence by recursion on the stages. `IsAtCut` says, by a formula with the two
+tables and the stage as parameters, that a set is the value at that stage: some function on a
+transitive set satisfies the recursion and takes this value. The formula is the same in all
+transitive models (`isAtCut_uniform`), and it defines the value (`isAtCut_iff`).
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.
@@ -28,9 +29,6 @@ David R. MacIver.
 universe u
 
 namespace TopologyByExample.Forcing.CaptureFinal
-
-export Elementary (bridge_fixes_vStageIn subformulas self_mem_subformulas
-  mem_subformulas_of_and mem_subformulas_of_not mem_subformulas_of_ex exists_vStage_reflecting)
 
 open TransitiveModel Elementary CaptureStages CaptureCanonical CaptureFormula
   TreePoset ZFFormula FormulaMeta
@@ -172,86 +170,5 @@ theorem isAtCut_iff (Φ : Recipe.{u}) {E T i c : ZFSet.{u}}
     rw [htab, apply_eq_of_mem hfn (mem_wfRecGraph.mpr ⟨x, hxt, rfl⟩)]
     change Select V (Rule Φ V E T x (table Φ he ht x)) (wfRec (step Φ he ht) x); rw [wfRec_eq]
     exact (step_spec Φ he ht hxV (table_mem Φ he ht hxV)).2
-
-/-- Any `PaneBridge V V θ K` fixing a reflecting stage `vStageIn V α` carries
-`atCut Φ hE₁ hT₁ i` to `atCut Φ hE₂ hT₂ i`. -/
-theorem bridge_maps_atCut (Φ : Recipe.{u}) (b : PaneBridge V V θ K) {φ : ZFFormula}
-    (hφ : ∀ {U : Set ZFSet.{u}} [TransitiveModel U] (ρ : ℕ → ZFSet.{u}),
-      (∀ k, ρ k ∈ U) → (Realize U φ ρ ↔ IsAtCut Φ U (ρ 0) (ρ 1) (ρ 2) (ρ 3)))
-    {α : ZFSet.{u}} (hαV : α ∈ V) (hαO : α.IsOrdinal)
-    (hVαK : vStageIn V α ∈ K) (hmap_Vα : b.map (vStageIn V α) = vStageIn V α)
-    (hrefl : ∀ ρ : ℕ → ZFSet.{u}, (∀ k, ρ k ∈ vStageIn V α) →
-      (Realize { z | z ∈ vStageIn V α } φ ρ ↔ Realize V φ ρ))
-    {E₁ E₂ T₁ T₂ i : ZFSet.{u}}
-    (hE₁ : E₁ ∈ V) (hE₂ : E₂ ∈ V) (hT₁ : T₁ ∈ V) (hT₂ : T₂ ∈ V) (hi : i ∈ V)
-    (hE₁K : E₁ ∈ K) (hT₁K : T₁ ∈ K) (hiK : i ∈ K)
-    (hmapE : b.map E₁ = E₂) (hmapT : b.map T₁ = T₂) (hmapi : b.map i = i)
-    (hE₁A : E₁ ∈ vStageIn V α) (hT₁A : T₁ ∈ vStageIn V α) (hiA : i ∈ vStageIn V α)
-    (hc₁K : atCut Φ hE₁ hT₁ i ∈ K) (hc₁A : atCut Φ hE₁ hT₁ i ∈ vStageIn V α) :
-    b.map (atCut Φ hE₁ hT₁ i) = atCut Φ hE₂ hT₂ i := by
-  let c₁ := atCut Φ hE₁ hT₁ i
-  have hrel : ∀ (χ : ZFFormula) (s : ℕ), ∃ ψ : ZFFormula,
-      ∀ ρ : ℕ → ZFSet.{u}, ρ s ∈ HThetaSpace V θ →
-        (Realize (HThetaSpace V θ) ψ ρ ↔ Realize { z | z ∈ ρ s } χ ρ) := fun χ ↦ by
-    induction χ with
-    | eq j k => exact fun _ ↦ ⟨.eq j k, fun _ _ ↦ Iff.rfl⟩
-    | mem j k => exact fun _ ↦ ⟨.mem j k, fun _ _ ↦ Iff.rfl⟩
-    | and _ _ ih₁ ih₂ => exact fun s ↦ let ⟨ψ₁, h₁⟩ := ih₁ s; let ⟨ψ₂, h₂⟩ := ih₂ s
-        ⟨.and ψ₁ ψ₂, fun ρ hρ ↦ and_congr (h₁ ρ hρ) (h₂ ρ hρ)⟩
-    | not _ ih => exact fun s ↦ let ⟨ψ, h⟩ := ih s; ⟨.not ψ, fun ρ hρ ↦ not_congr (h ρ hρ)⟩
-    | ex _ ih => exact fun s ↦ let ⟨ψ, h⟩ := ih (s + 1)
-        ⟨.ex ((ZFFormula.mem 0 (s + 1)).and ψ), fun ρ hρ ↦
-          ⟨fun ⟨x, _, hxs, hxR⟩ ↦ ⟨x, hxs, (h (envCons x ρ) hρ).mp hxR⟩,
-           fun ⟨x, hxs, hxR⟩ ↦ ⟨x, b.source.down hρ hxs, hxs, (h (envCons x ρ) hρ).mpr hxR⟩⟩⟩
-  let s := max 4 φ.freeBound
-  have hs0 : 0 ≠ s := by omega
-  have hs1 : 1 ≠ s := by omega
-  have hs2 : 2 ≠ s := by omega
-  have hs3 : 3 ≠ s := by omega
-  let ρ : ℕ → ZFSet.{u} := fun k ↦
-    if k = 0 then E₁ else if k = 1 then T₁ else if k = 2 then i
-    else if k = 3 then c₁ else if k = s then vStageIn V α else ∅
-  have hρK : ∀ k, ρ k ∈ K := fun k ↦ by
-    simp only [ρ]; split_ifs <;> first | assumption | exact b.source.empty
-  have h0A : ∅ ∈ vStageIn V α := (mem_vStageIn_iff hαV hαO).mpr ⟨empty_mem _, by
-    have hαne : α ≠ ∅ := fun he ↦ by
-      have := ((mem_vStageIn_iff hαV hαO).mp hiA).2; simp [he] at this
-    have h0a := ((ZFSet.isOrdinal_empty.subset_iff_eq_or_mem hαO).mp
-      (ZFSet.empty_subset _)).resolve_left hαne.symm
-    simpa using ZFSet.rank_lt_of_mem h0a⟩
-  let ρ₀ : ℕ → ZFSet.{u} := fun k ↦ if k = s then ∅ else ρ k
-  have hρ₀A : ∀ k, ρ₀ k ∈ vStageIn V α := fun k ↦ by
-    by_cases hks : k = s
-    · simpa [ρ₀, hks] using h0A
-    · simp only [ρ₀, ρ, hks, ↓reduceIte]; split_ifs <;> assumption
-  have h1 : Realize { z | z ∈ vStageIn V α } φ ρ :=
-    (realize_congr fun k hk ↦ by
-      have : k ≠ s := by omega
-      simp [ρ₀, this]).mpr
-      ((hrefl ρ₀ hρ₀A).mpr ((hφ ρ₀ fun k ↦ trans (vStageIn_mem hαV) (hρ₀A k)).mpr
-        (by simpa [ρ₀, ρ, hs0, hs1, hs2, hs3] using (isAtCut_iff Φ hE₁ hT₁ hi).mpr rfl)))
-  obtain ⟨ψ, hψ⟩ := hrel φ s
-  have hρs : ρ s = vStageIn V α := by simp [ρ, hs0.symm, hs1.symm, hs2.symm, hs3.symm]
-  have h2 : Realize { z | z ∈ vStageIn V α } φ (b.map ∘ ρ) := by
-    have hms : (b.map ∘ ρ) s = vStageIn V α := by
-      change b.map (ρ s) = vStageIn V α; rw [hρs, hmap_Vα]
-    exact hms ▸ (hψ (b.map ∘ ρ) (b.image (hρK s))).mp
-      ((b.transfer ψ ρ hρK).mp ((hψ ρ (b.source.member (hρK s))).mpr (hρs.symm ▸ h1)))
-  let ρ₁ : ℕ → ZFSet.{u} := fun k ↦ if k = s then ∅ else (b.map ∘ ρ) k
-  have hρ₁A : ∀ k, ρ₁ k ∈ vStageIn V α := fun k ↦ by
-    by_cases hks : k = s
-    · simpa [ρ₁, hks] using h0A
-    · simp only [ρ₁, hks, ↓reduceIte, Function.comp_apply]
-      rw [← hmap_Vα]; exact (b.mem (hρK k) hVαK).mp (by simpa [ρ₀, hks] using hρ₀A k)
-  have h3 := (hφ ρ₁ fun k ↦ trans (vStageIn_mem hαV) (hρ₁A k)).mp
-    ((hrefl ρ₁ hρ₁A).mp ((realize_congr fun k hk ↦ by
-      have : k ≠ s := by omega
-      simp [ρ₁, this]).mp h2))
-  have hρ₁0 : ρ₁ 0 = E₂ := by simp [ρ₁, ρ, hs0, hmapE]
-  have hρ₁1 : ρ₁ 1 = T₂ := by simp [ρ₁, ρ, hs1, hmapT]
-  have hρ₁2 : ρ₁ 2 = i := by simp [ρ₁, ρ, hs2, hmapi]
-  have hρ₁3 : ρ₁ 3 = b.map c₁ := by simp [ρ₁, ρ, hs3]
-  rw [hρ₁0, hρ₁1, hρ₁2, hρ₁3] at h3
-  exact (isAtCut_iff Φ hE₂ hT₂ hi).mp h3
 
 end TopologyByExample.Forcing.CaptureFinal

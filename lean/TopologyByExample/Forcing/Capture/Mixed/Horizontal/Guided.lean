@@ -230,7 +230,7 @@ theorem quotient_reflects_lift {j i : ZFSet.{u}} (hj : j ∈ d.δ) (hi : i ∈ d
       exact ⟨p, hp, q, hq, hx, _, hg, rfl, _, hg', rfl,
         _, he_W.relabel_mem hg', rfl, _, restrict_mem hqm hd_od, rfl, hy⟩
   · intro x hx
-    have hxH : x ∈ (d.horPoset hi).P := ((mem_residual hg).mp hx).1
+    have hxH : x ∈ (d.horPoset hi).P := ((mem_quotient _ hg).mp hx).1
     obtain ⟨p, hp, q, hq, rfl⟩ := mem_points.mp hxH
     have hpv := (d.realIter hi).mem_iff.mp hp
     have hge : Bij.relabel (evenBijGraph d.κ)

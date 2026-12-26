@@ -6,10 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Hits
+public import TopologyByExample.Forcing.Boolean.Quotient.Poset
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Quotient
 
 /-!
 # Quotients of complete suborders
+
+The quotient of an order by a complete suborder is the quotient by the inclusion. Its conditions
+are described by the reductions of `Cut`.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -43,11 +47,6 @@ theorem mem_residual (hg : IsGeneric P G) :
     rw [mem_genericSet hg.subset, mem_shadow]
     exact and_congr_right fun hh ↦ (and_iff_right (hg.subset hh)).symm
 
-/-- The top survives. -/
-theorem top_residual (c : Cut P Q) (hg : IsGeneric P G) : Q.one ∈ residual P Q G :=
-  (mem_residual hg).mpr ⟨Q.one_mem_P, _, hg.one_mem, mem_shadow.mpr
-    ⟨P.one_mem_P, fun _ hr _ ↦ ⟨_, c.sub hr, .refl (c.sub hr), Q.le_one _ (c.sub hr)⟩⟩⟩
-
 variable {P Q : ForcingPoset M.carrier}
 
 /-- The conditions of the residual forcing form a set in the intermediate universe. -/
@@ -63,44 +62,41 @@ theorem residual_mem (Q : ForcingPoset M.carrier) (hg : IsGeneric P G) :
   unfold residual Reduces ForcingPoset.Compat ForcingPoset.Le
   exact sep_mem_of_definable (M := (M.extend P hg).carrier) (by zfdef) hq
 
-/-- The quotient carries the induced order. -/
-def quotient (c : Cut P Q) (hg : IsGeneric P G) : ForcingPoset (M.extend P hg).carrier where
-  P := residual P Q G
-  le := ZFSet.pairSep Q.Le (residual P Q G) (residual P Q G)
-  one := Q.one
-  P_mem := residual_mem Q hg
-  le_mem := pairSep_mem (definable_le (later Q (W := (M.extend P hg).carrier)
-    (subset_genericExtension _ hg.one_mem))) (residual_mem Q hg) (residual_mem Q hg)
-  one_mem := subset_genericExtension _ hg.one_mem Q.one_mem
-  one_mem_P := top_residual c hg
-  le_subset := Filling.pairSep_subset
-  le_refl := fun _ hp ↦ Filling.pair_mem_pairSep.mpr
-    ⟨hp, hp, Q.le_refl _ (ZFSet.mem_sep.mp hp).1⟩
-  le_trans := by
-    intro p q r hpq hqr
-    obtain ⟨hp, -, hl⟩ := Filling.pair_mem_pairSep.mp hpq
-    obtain ⟨-, hr, hl'⟩ := Filling.pair_mem_pairSep.mp hqr
-    exact Filling.pair_mem_pairSep.mpr ⟨hp, hr, Q.le_trans hl hl'⟩
-  le_one := fun _ hp ↦ Filling.pair_mem_pairSep.mpr
-    ⟨hp, top_residual c hg, Q.le_one _ (ZFSet.mem_sep.mp hp).1⟩
+/-- The residual conditions are those of the quotient by the inclusion. -/
+theorem residual_eq (c : Cut P Q) (hg : IsGeneric P G) :
+    c.inclusion.quotientSet G = residual P Q G := by
+  have key {r p : ZFSet.{u}} (hr : r ∈ P.P) : c.inclusion.Reduces r p ↔ Reduces P Q r p := by
+    have he {x : ZFSet.{u}} (hx : x ∈ P.P) : apply c.inclusion.fn x = x :=
+      CapturePatterns.System.eval_id hx
+    exact ⟨fun h x hx hl ↦ he hx ▸ h.2 x hx hl,
+      fun h ↦ ⟨hr, fun x hx hl ↦ (he hx).symm ▸ h x hx hl⟩⟩
+  ext p
+  rw [c.inclusion.mem_quotientSet_iff_reduces hg, residual, ZFSet.mem_sep]
+  constructor
+  · rintro ⟨r, hr, h⟩
+    exact ⟨h.mem, r, (mem_genericSet hg.subset).mpr hr, (key (hg.subset hr)).mp h⟩
+  · rintro ⟨-, r, hr, h⟩
+    have hr := (mem_genericSet hg.subset).mp hr
+    exact ⟨r, hr, (key (hg.subset hr)).mpr h⟩
+
+/-- The quotient of a complete suborder: the residual conditions with the induced order. -/
+def quotient (c : Cut P Q) (hg : IsGeneric P G) : ForcingPoset (M.extend P hg).carrier :=
+  c.inclusion.quotient hg
+
+/-- The conditions of the quotient. -/
+theorem quotient_points (c : Cut P Q) (hg : IsGeneric P G) :
+    (quotient c hg).P = residual P Q G :=
+  residual_eq c hg
+
+/-- Membership in the quotient. -/
+theorem mem_quotient (c : Cut P Q) (hg : IsGeneric P G) :
+    p ∈ (quotient c hg).P ↔ p ∈ Q.P ∧ Hit G (shadow P Q p) := by
+  rw [quotient_points, mem_residual hg]
 
 /-- The order relation on the quotient. -/
 theorem quotient_le (c : Cut P Q) (hg : IsGeneric P G) :
-    (quotient c hg).Le p q ↔ p ∈ residual P Q G ∧ q ∈ residual P Q G ∧ Q.Le p q :=
-  Filling.pair_mem_pairSep
-
-/-- The original filter remains a filter for the quotient. -/
-theorem quotient_filter (c : Cut P Q) (hg : IsGeneric Q G) :
-    IsFilter (quotient c (c.generic hg)) G := by
-  have hs : ∀ p ∈ G, p ∈ residual P Q (part P G) := fun _ hp ↦
-    (mem_residual (c.generic hg)).mpr ⟨hg.subset hp, c.reduction hg hp⟩
-  refine ⟨fun _ hp ↦ hs _ hp, hg.one_mem, ?_, ?_⟩
-  · intro p q hp _ hpq
-    have hl := ((quotient_le c (c.generic hg)).mp hpq).2.2
-    exact hg.upward hp hl.mem_right hl
-  intro p q hp hq
-  obtain ⟨r, hr, h₁, h₂⟩ := hg.directed hp hq
-  exact ⟨r, hr, (quotient_le c _).mpr ⟨hs r hr, hs p hp, h₁⟩,
-    (quotient_le c _).mpr ⟨hs r hr, hs q hq, h₂⟩⟩
+    (quotient c hg).Le p q ↔ p ∈ (quotient c hg).P ∧ q ∈ (quotient c hg).P ∧ Q.Le p q :=
+  ⟨fun h ↦ ⟨h.mem_left, h.mem_right, ((c.inclusion.quotient_le_iff hg).mp h).2⟩,
+    fun h ↦ (c.inclusion.quotient_le_iff hg).mpr ⟨h.1, h.2.2⟩⟩
 
 end TopologyByExample.Forcing.CaptureMixed

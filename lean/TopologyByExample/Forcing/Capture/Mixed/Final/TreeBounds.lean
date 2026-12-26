@@ -542,7 +542,7 @@ theorem exists_ground_ord_sup_of_formula (V : CTM.{u}) (P : ForcingPoset V.carri
       ((hAO α hαA).mem hxα).isTransitive _ hy hz⟩
   refine ⟨insert (ZFSet.sUnion A) (ZFSet.sUnion A), insert_mem (sUnion_mem hAV) (sUnion_mem hAV),
     ZFSet.isOrdinal_succ hSUO, fun G hG α hαE hαO hreal ↦ ?_⟩
-  have hαV := ord_mem_ground V P hG hαE hαO
+  have hαV := (isOrdinal_mem_genericExtension_iff hG hαO).mp hαE
   obtain ⟨p, hpG, hpF⟩ := (truth_lemma hG φ (hargs α hαV).1 (hargs α hαV).2).mp
     (by rwa [hval G hG])
   have hsub : α ⊆ ZFSet.sUnion A := fun _ hz ↦ ZFSet.mem_sUnion.mpr
@@ -923,21 +923,14 @@ theorem exists_ground_order_tc_bound {hP : PowerBase M} (sd : SourceData hP) :
       exact ⟨cardIn W.carrier (tc (L.order hH).P), cardIn_mem (tc_mem (L.order hH).P_mem),
         isOrdinal_cardIn (tc_mem (L.order hH).P_mem),
         by rw [(L.live hH).code]; exact (exists_phiCardInRecordTc.{u}.choose_spec (L.order hH) _
-            (fun i ↦ by
-              cases i with
-              | zero => exact cardIn_mem (tc_mem (L.order hH).P_mem)
-              | succ k => cases k with
-                | zero => exact record_mem (L.order hH)
-                | succ _ => exact empty_mem W.carrier) rfl).mpr
+            (by rintro (_ | _ | _)
+                exacts [cardIn_mem (tc_mem (L.order hH).P_mem), record_mem (L.order hH),
+                  empty_mem W.carrier]) rfl).mpr
             ⟨isOrdinal_cardIn (tc_mem (L.order hH).P_mem), rfl⟩,
         fun α hαW _ hαR ↦ ((exists_phiCardInRecordTc.{u}.choose_spec (L.order hH)
           (envOfList [α, record (L.order hH)])
-          (fun i ↦ by
-            cases i with
-            | zero => exact hαW
-            | succ k => cases k with
-              | zero => exact record_mem (L.order hH)
-              | succ _ => exact empty_mem W.carrier) rfl).mp
+          (by rintro (_ | _ | _)
+              exacts [hαW, record_mem (L.order hH), empty_mem W.carrier]) rfl).mp
           (by rwa [(L.live hH).code] at hαR)).2⟩
     have hγ₀_ub : ∀ q ∈ Q.P, ∀ α ∈ N.carrier, α.IsOrdinal →
         Forces Q φC q (envOfList [check Q.one α, c]) → α ∈ γ₀ := fun q hq α hαN hαO hF' ↦ by
@@ -989,8 +982,9 @@ theorem exists_ground_order_tc_bound {hP : PowerBase M} (sd : SourceData hP) :
       (L.name (sd.toSource.last hg)).mem (L.read (sd.toSource.last hg))
       (fun _ _ ↦ isAtCut_iff markAll L.horizontal L.patterns (hsub hκM))).mpr ⟨hβO, hβub, hβmin⟩)
   let α := cardIn W.carrier (tc (L.order hH).P)
-  have hαO := isOrdinal_cardIn (tc_mem (L.order hH).P_mem)
-  have hαN := ord_mem_ground N Q hH (cardIn_mem (tc_mem (L.order hH).P_mem)) hαO
+  obtain ⟨hαW, hαO⟩ : α ∈ W.carrier ∧ α.IsOrdinal :=
+    ⟨cardIn_mem (tc_mem (L.order hH).P_mem), isOrdinal_cardIn (tc_mem (L.order hH).P_mem)⟩
+  have hαN := (isOrdinal_mem_genericExtension_iff hH hαO).mp hαW
   obtain ⟨q, hqH, hqF⟩ := (truth_lemma hH φC (ρ := envOfList [check Q.one α, L.code κ])
     (fun i ↦ by rcases i with _ | _ | _; exacts [check_mem Q.one_mem hαN,
       (L.name (sd.toSource.last hg)).mem, empty_mem _])

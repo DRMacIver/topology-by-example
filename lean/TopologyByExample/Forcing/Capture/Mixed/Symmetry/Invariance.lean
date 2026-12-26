@@ -240,7 +240,7 @@ theorem discrete_lift {κ a C π B : ZFSet.{u}}
     hi).mp hwt
   have hwu' := (CaptureMixed.quotient_le (d'.hor_cut haδ' hκδ' (hκ_lim.1.subset_of_mem ha))
     hi).mp hwu
-  obtain ⟨p, hp, q, hq, rfl⟩ := CaptureJoint.mem_points.mp ((mem_residual hi).mp hwt'.1).1
+  obtain ⟨p, hp, q, hq, rfl⟩ := CaptureJoint.mem_points.mp ((mem_quotient _ hi).mp hwt'.1).1
   have hqt := (CaptureJoint.product_le.mp hwt'.2.2).2
   have hqu := (CaptureJoint.product_le.mp hwu'.2.2).2
   -- Pull compatibility back along `π⁻¹` and then `tok`.

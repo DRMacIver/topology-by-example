@@ -56,8 +56,7 @@ theorem keeps_across (c : Cut P Q) (hg : IsGeneric Q G)
     {R B : ForcingPoset (M.extend P (c.generic hg)).carrier}
     (hc : Keeps R (prodPoset (quotient c (c.generic hg)) B)) :
     Keeps (M := M.extend Q hg) (later R (c.extension G)) (later B (c.extension G)) := by
-  have he := model_eq (M := (M.extend _ (c.generic hg)).extend _ (quotient_generic c hg))
-    (N := M.extend Q hg) (quotient_world c hg)
+  have he := extend_quotient c (c.generic hg) (quotient_generic c hg) hg
   have ht {U W : CTM.{u}} (he : U = W)
       {h₁ : (M.extend P (c.generic hg)).carrier ⊆ U.carrier}
       {h₂ : (M.extend P (c.generic hg)).carrier ⊆ W.carrier}

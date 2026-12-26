@@ -210,8 +210,8 @@ theorem exists_nice_name_of_small_subset (M : CTM.{u}) (P : ForcingPoset M.carri
   have hfamM : fam ∈ M.carrier := pairSep_mem
     ((by zfdef [happ] : Definable2 M.carrier fun x B ↦ ∃ A ∈ M.carrier, A = apply F x ∧
         ∀ z ∈ M.carrier, z ∈ B ↔ ∃ b ∈ A, z = ZFSet.pair x b).of_iff fun ρ hρ ↦
-      ⟨fun ⟨_, _, rfl, hiff⟩ ↦ ext_in (hρ 1) (prod_mem (singleton_mem (hρ 0))
-          (apply_mem hFM' (hρ 0))) fun z hz ↦ by
+      ⟨fun ⟨_, _, rfl, hiff⟩ ↦ (CaptureIteration.internal_ext (hρ 1)
+          (prod_mem (singleton_mem (hρ 0)) (apply_mem hFM' (hρ 0)))).mpr fun z hz ↦ by
           rw [hiff z hz, ZFSet.mem_prod]
           exact ⟨fun ⟨b, hb, he⟩ ↦ ⟨ρ 0, ZFSet.mem_singleton.mpr rfl, b, hb, he⟩,
             fun ⟨_, ha, b, hb, he⟩ ↦ ⟨b, hb, (ZFSet.mem_singleton.mp ha) ▸ he⟩⟩,
@@ -454,7 +454,7 @@ theorem ground_cover_three_step {hP : PowerBase M} (sd : SourceData hP) {G : Set
     ((hX₁.preserved haδ).quiet hH_a _ hJ_a).aleph1
     (subset_genericExtension _ hH_a.one_mem (subset_genericExtension _ hg.one_mem hBM)) hSU hSB hSsz
   obtain ⟨C₂, hC₂N, hC₂B, hC₁C₂, hC₂sz⟩ := exists_ground_cover_of_aleph2CC N₁ (L₁.hor haδ)
-    (hasAleph2CC_of_hasCCC hhor_ccc) hH_a (ccc_preserves_aleph1 _ hhor_ccc hH_a)
+    (hasAleph2CC_of_hasCCC hhor_ccc) hH_a (ccc_aleph1In_eq _ _ hhor_ccc hH_a)
     (subset_genericExtension _ hg.one_mem hBM) hC₁W hC₁B hC₁sz
   obtain ⟨C₃, hC₃M, hC₃B, hC₂C₃, hC₃sz⟩ := exists_ground_cover_of_aleph2CC M _ sd.toSource.cc hg
     (sd.toSource.first hg) hBM hC₂N hC₂B hC₂sz
@@ -703,7 +703,7 @@ private theorem reconstruct_tree_name_mem {W_κ W_star : Set ZFSet.{u}}
               obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp he; exact h1 ▸ h2 ▸ hq'⟩
         have hfx_W : apply fS ζ ∈ W_star := hfx_eq ▸ sep_mem_of_definable
           (by have := TransitiveModel.trans h1_mem_s hζ1; zfdef) (prod_mem h1_mem_s h2_mem_s)
-        exact ext_in hxS' hfx_W fun q hq ↦ by
+        exact (CaptureIteration.internal_ext hxS' hfx_W).mpr fun q hq ↦ by
           rw [hfx_eq, ZFSet.mem_sep]; exact hxiff q hq
       have hνeq := (apply_eq_of_mem (isFunction_of_isFunc hνf) hξν).symm
       obtain ⟨_, _, r₁, _, hg₁, hνe⟩ := hνrel ξ hξ
@@ -941,7 +941,7 @@ theorem descend_nice_tree_name {hP : PowerBase M} (sd : SourceData hP) {G : Set 
   have hν_star := hlift_mem hηνN hηνp
     (fun _ h ↦ ZFSet.mem_union.mpr (.inr (ZFSet.mem_union.mpr (.inr h)))) hηνv
   have h1_star_eq : aleph1In W_star = aleph1In W_κ :=
-    (ccc_preserves_aleph1 _ (d.hor_ccc hi_star_δ) hH_star).trans h1_W.symm
+    (ccc_aleph1In_eq _ _ (d.hor_ccc hi_star_δ) hH_star).trans h1_W.symm
   have h1_mem_s : aleph1In W_κ ∈ W_star := h1_star_eq ▸ aleph1In_mem
   have h2_mem_s : zfNat.{u} 2 ∈ W_star :=
     TransitiveModel.trans (M := W_star) omega_mem (zfNat_mem_omega 2)

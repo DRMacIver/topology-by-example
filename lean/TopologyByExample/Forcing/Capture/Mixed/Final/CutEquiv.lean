@@ -123,7 +123,7 @@ theorem layout_order_aleph2CC {hP : PowerBase M} (sd : SourceData hP) {G : Set Z
     (source_small sd hg) (fun _ hj _ ↦ hG.preserved hj) hia hH
   have hhor_ccc := (sd.chainAt hg).hor_ccc hi
   have h2_eq := aleph2In_eq_of_aleph2CC ((sd.toSource.layout hg).hor hi)
-    (hasAleph2CC_of_hasCCC hhor_ccc) hH (ccc_preserves_aleph1 _ hhor_ccc hH)
+    (hasAleph2CC_of_hasCCC hhor_ccc) hH (ccc_aleph1In_eq _ _ hhor_ccc hH)
   exact hasAleph2CC_of_kappaCC (h2_eq.symm ▸ hcc)
 
 /-- `L₁.world hH₁ = L₂.world hH₂` when `N₁ = N₂` and `L₁.hor hi₁ = L₂.hor hi₂`. -/
@@ -561,9 +561,9 @@ theorem equiv_of_same_at_cut {N₁ : CTM.{u}} {L₁ L₂ : Layout N₁} {X₁ θ
   have hfix_hp {i : ZFSet.{u}} (hia : i ∈ a) (hiK : i ∈ K₁) (hi₁ : i ∈ L₁.δ) (hi₂ : i ∈ L₂.δ) :=
     bridge_fix_hp_below d.ha d.hrec_eq d.hreal₁ d.b₁ d.hEK d.hTK d.hmapE d.hmapT hia hiK hi₁ hi₂
   have hpres1 (i : ZFSet.{u}) (hi : i ∈ L₁.δ) (H) (hH : IsGeneric (L₁.hor hi) H) :=
-    ccc_preserves_aleph1 (L₁.hor hi) (d.hhor_cc₁ hi) hH
+    ccc_aleph1In_eq _ (L₁.hor hi) (d.hhor_cc₁ hi) hH
   have hpres1' (i : ZFSet.{u}) (hi : i ∈ L₂.δ) (H) (hH : IsGeneric (L₂.hor hi) H) :=
-    ccc_preserves_aleph1 (L₂.hor hi) (d.hhor_cc₂ hi) hH
+    ccc_aleph1In_eq _ (L₂.hor hi) (d.hhor_cc₂ hi) hH
   have hpres2 (i : ZFSet.{u}) (hi : i ∈ L₁.δ) (H) (hH : IsGeneric (L₁.hor hi) H) :=
     aleph2In_eq_of_aleph2CC (L₁.hor hi) (hasAleph2CC_of_hasCCC (d.hhor_cc₁ hi)) hH
       (hpres1 i hi H hH)

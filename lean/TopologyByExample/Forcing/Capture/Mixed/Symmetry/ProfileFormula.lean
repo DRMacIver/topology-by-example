@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.HorizontalProfile
+public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Invariance
+public import TopologyByExample.Forcing.Capture.Models.Ready
+public import TopologyByExample.Forcing.Capture.Mixed.Final.Transfer
 public import TopologyByExample.Forcing.Bridge.BorelIn
 public import TopologyByExample.Forcing.Layer007
 import TopologyByExample.Forcing.Universe.Partition
@@ -25,8 +27,8 @@ as a single closed `ZFFormula` valid in every transitive model `V : Set ZFSet.{u
 universe `u`. Moreover, we show:
 - `HorProfile V` implies the full 9-property non-tree cell
   `(withTree true false true true false true false false).Cell V`.
-- Under `HorizontalProfile.reals_eq_of_nice_name`, `HorProfile` transfers from
-  `M_even[H_real]` to `M_prep[H_real]`.
+- `HorProfile` passes to a larger model with the same countable sets, except for its parts on the
+  bounding and splitting numbers (`horProfile_of_fixedCounts`).
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.
@@ -605,61 +607,32 @@ theorem exists_horProfile_sentence :
       (hφ _ htr) (fun _ ↦ ∅) (fun _ ↦ hem)).trans
       (horExpanded_space_iff hθ hreg h3θ hP1H hP0H hPSH hWH hCH hSH)
 
-/-! ### Transferring `HorProfile` across `reals_eq_of_nice_name` -/
+/-! ### The profile in a larger model with the same countable sets -/
 
-/-- Under `reals_eq_of_nice_name`, `HorProfile` transfers from `M[H]` to `N[H]`
-for the remaining properties (`not_borel`, `covering`, `continuum`, `aleph3_inj`). -/
-theorem horProfile_transfer_of_nice_name {M N : CTM.{u}}
-    (hMN : FixedCounts M.carrier N.carrier) (P : ForcingPoset M.carrier)
-    (hcc : HasCCC N.carrier (P.lift hMN.sub)) {H : Set ZFSet.{u}}
-    (hH : IsGeneric (P.lift hMN.sub) H)
-    (hnb : ¬ BorelIn (M.extend P (CaptureMixed.generic_down hMN.sub hH)).carrier)
-    (hcov : MeagreCoveringEqAleph1In (M.extend P (CaptureMixed.generic_down hMN.sub hH)).carrier)
-    (hcont : ContinuumEqAleph2In (M.extend P (CaptureMixed.generic_down hMN.sub hH)).carrier)
-    (h3 : HasInjectionIn (M.extend P (CaptureMixed.generic_down hMN.sub hH)).carrier
-      (alephNatIn (M.extend P (CaptureMixed.generic_down hMN.sub hH)).carrier 3)
-      (powersetIn (M.extend P (CaptureMixed.generic_down hMN.sub hH)).carrier
-        (aleph1In (M.extend P (CaptureMixed.generic_down hMN.sub hH)).carrier)))
-    (h1 : aleph1In (N.extend (P.lift hMN.sub) hH).carrier =
-      aleph1In (M.extend P (CaptureMixed.generic_down hMN.sub hH)).carrier)
-    (h2 : aleph2In (N.extend (P.lift hMN.sub) hH).carrier =
-      aleph2In (M.extend P (CaptureMixed.generic_down hMN.sub hH)).carrier)
-    (h3eq : alephNatIn (N.extend (P.lift hMN.sub) hH).carrier 3 =
-      alephNatIn (M.extend P (CaptureMixed.generic_down hMN.sub hH)).carrier 3) :
-    let NE := (N.extend (P.lift hMN.sub) hH).carrier
-    ¬ BorelIn NE ∧ MeagreCoveringEqAleph1In NE ∧ ContinuumEqAleph2In NE ∧
-      HasInjectionIn NE (alephNatIn NE 3) (powersetIn NE (aleph1In NE)) := by
-  have hHM := CaptureMixed.generic_down hMN.sub hH
-  let ME := (M.extend P hHM).carrier
-  let : TransitiveModel ME := (M.extend P hHM).model
-  let NE := (N.extend (P.lift hMN.sub) hH).carrier
-  let : TransitiveModel NE := (N.extend (P.lift hMN.sub) hH).model
-  have hsub : ME ⊆ NE := fun x hx ↦ let ⟨τ, hτM, hτN, he⟩ := hx; ⟨τ, hMN.sub hτM, hτN, he⟩
-  obtain ⟨hpow, hfuns, hcant, hcnt⟩ := reals_eq_of_nice_name hMN P hcc hH
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro hB
-    apply hnb
-    intro X hXM hXsub hXsz hsm hnest hpred
-    rw [← hfuns] at hXsub hpred
-    rw [← h1] at hXsz
-    exact hcnt X hXM (hfuns ▸ hXsub) (hB X (hsub hXM) hXsub
-      ⟨hXsz.choose, hsub hXsz.choose_spec.1, hXsz.choose_spec.2⟩ hsm hnest hpred)
-  · obtain ⟨F, hFM, hFsz, hFsp, hFcov⟩ := hcov
-    refine ⟨F, hsub hFM, h1.symm ▸ ⟨hFsz.choose, hsub hFsz.choose_spec.1, hFsz.choose_spec.2⟩,
-      hFsp, fun x hx ↦ hFcov x (hcant ▸ hx)⟩
-  · obtain ⟨hlo, hhi⟩ := hcont
-    change HasInjectionIn NE (aleph2In NE) (powersetIn NE ZFSet.omega) ∧
-      HasInjectionIn NE (powersetIn NE ZFSet.omega) (aleph2In NE)
-    rw [hpow, h2]
-    exact ⟨⟨hlo.choose, hsub hlo.choose_spec.1, hlo.choose_spec.2⟩,
-      ⟨hhi.choose, hsub hhi.choose_spec.1, hhi.choose_spec.2⟩⟩
-  · rw [h3eq, h1]
-    have hP1 : powersetIn ME (aleph1In ME) ⊆ powersetIn NE (aleph1In ME) := fun x hx ↦ by
-      obtain ⟨hxm, hxs⟩ := (mem_powersetIn aleph1In_mem).mp hx
-      exact (mem_powersetIn (hsub aleph1In_mem)).mpr ⟨hsub hxm, hxs⟩
-    exact hasInjectionIn_trans (hsub (alephNatIn_mem 3)) (hsub (powersetIn_mem aleph1In_mem))
-      (powersetIn_mem (hsub aleph1In_mem))
-      ⟨h3.choose, hsub h3.choose_spec.1, h3.choose_spec.2⟩
-      (hasInjectionIn_of_subset (hsub (powersetIn_mem aleph1In_mem)) hP1)
+/-- An injection into a power set gives one into the power set computed in a larger model. -/
+theorem injection_powersetIn_up {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
+    {a b : ZFSet.{u}} (h : HasInjectionIn V a (powersetIn V b)) (hVW : V ⊆ W) (ha : a ∈ V)
+    (hb : b ∈ V) : HasInjectionIn W a (powersetIn W b) :=
+  hasInjectionIn_trans (hVW ha) (hVW (powersetIn_mem hb)) (powersetIn_mem (hVW hb))
+    (h.in_larger_model hVW) (hasInjectionIn_old_powerset hVW hb)
+
+/-- Let `W` be a larger model with the same countable sets and the same `ω₂` and `ω₃` as `V`. The
+parts of the profile of `V` other than those on the bounding and splitting numbers hold in `W`. -/
+theorem horProfile_of_fixedCounts {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
+    (h : FixedCounts V W) (hV : HorProfile V) (h2 : aleph2In W = aleph2In V)
+    (h3 : alephNatIn W 3 = alephNatIn V 3) (hb : ¬ BoundingNumberEqAleph1In W)
+    (hs : ¬ SplittingNumberEqAleph1In W) : HorProfile W := by
+  refine ⟨fun hB ↦ hV.not_borel fun X hX hXs hXz hsm hn hp ↦ ?_, ?_, hb, hs, ?_, ?_⟩
+  · rw [← h.omegaFuns] at hXs hp
+    exact h.down hX (hB X (h.sub hX) hXs (h.aleph1.symm ▸ hXz.in_larger_model h.sub) hsm hn hp)
+  · obtain ⟨F, hF, hz, hd, hc⟩ := hV.covering
+    exact ⟨F, h.sub hF, h.aleph1.symm ▸ hz.in_larger_model h.sub, hd,
+      fun x hx ↦ hc x (h.cantorReals ▸ hx)⟩
+  · change HasInjectionIn W (aleph2In W) (powersetIn W ZFSet.omega) ∧
+      HasInjectionIn W (powersetIn W ZFSet.omega) (aleph2In W)
+    rw [h.reals, h2]
+    exact ⟨hV.continuum.1.in_larger_model h.sub, hV.continuum.2.in_larger_model h.sub⟩
+  · rw [h3, h.aleph1]
+    exact injection_powersetIn_up hV.aleph3_inj h.sub (alephNatIn_mem 3) aleph1In_mem
 
 end TopologyByExample.Forcing.CaptureSymmetry

@@ -264,7 +264,7 @@ theorem exists_unbounded_tree_forcing {hP : PowerBase M} (sd : SourceData hP) {G
   let : TransitiveModel W_κ.carrier := W_κ.model; let : TransitiveModel U.carrier := U.model
   have h1U := ((omegaCovers_of_noNew_aleph2CC _ _ (noNew_of_quiet ((hX₁.preserved hκδ).quiet hH_κ))
     (layout_order_aleph2CC sd hg hX₁ hκδ (by rw [sd.toSource.second hg]) hH_κ) hJ_κ).aleph1.trans
-    ((ccc_preserves_aleph1 _ ((sd.chainAt hg).hor_ccc hκδ) hH_κ).trans (sd.toSource.first hg)))
+    ((ccc_aleph1In_eq _ _ ((sd.chainAt hg).hor_ccc hκδ) hH_κ).trans (sd.toSource.first hg)))
   have hO1 : O.one = ∅ := (L₁.live hH_κ).top
   let : TransitiveModel (genericExtension M.carrier
     (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem).P G) := (M.extend _ hg).model
@@ -429,7 +429,7 @@ theorem forcesInHTheta_psiHor_of_unbounded {hP : PowerBase M} (sd : SourceData h
   let W := L₁.world hH; let O := L₁.order hH; let : TransitiveModel W.carrier := W.model
   have hO1 : O.one = ∅ := (L₁.live hH).top; have h1H : (∅ : ZFSet.{u}) ∈ H := hQ1 ▸ hH.one_mem
   obtain ⟨hθW, hO_fits, hU_ok⟩ := hWκ_ok H hH
-  have h1W := (ccc_preserves_aleph1 _ ((sd.chainAt hg).hor_ccc hκδ) hH).trans (sd.toSource.first hg)
+  have h1W := (ccc_aleph1In_eq _ _ ((sd.chainAt hg).hor_ccc hκδ) hH).trans (sd.toSource.first hg)
   have hord_cc := layout_order_aleph2CC sd hg hX₁ hκδ (by rw [sd.toSource.second hg]) hH
   have hord_nn := noNew_of_quiet ((hX₁.preserved hκδ).quiet hH)
   have hRW_unb := (truth_lemma hH exists_unbounded_psiHor.{u}.choose
@@ -546,7 +546,7 @@ theorem exists_tree_name_below_cut {hP : PowerBase M} (sd : SourceData hP) {G : 
   let : TransitiveModel N₁.carrier := N₁.model; let : TransitiveModel W_κ := (L₁.world hH_κ).model
   have h2_N : aleph2In N₁.carrier = κ := sd.toSource.second hg
   have hhor_ccc := (sd.chainAt hg).hor_ccc hκδ
-  have h1_W := ccc_preserves_aleph1 _ hhor_ccc hH_κ
+  have h1_W := ccc_aleph1In_eq _ _ hhor_ccc hH_κ
   have h2_W := aleph2In_eq_of_aleph2CC _ (hasAleph2CC_of_hasCCC hhor_ccc) hH_κ h1_W
   have hκ_N : aleph2In N₁.carrier ∈ L₁.δ := h2_N.symm ▸ hκδ
   have hord_cc := layout_order_aleph2CC sd hg hX₁ hκδ (h2_N ▸ subset_rfl) hH_κ
@@ -577,7 +577,7 @@ theorem exists_tree_name_below_cut {hP : PowerBase M} (sd : SourceData hP) {G : 
       change (sd.chainAt hg).horPoset _ = (sd.chainAt hg).horPoset _; congr 1]
   have h2_W_N : aleph2In (L₁.world hH_κ_N).carrier = aleph2In N₁.carrier :=
     aleph2In_eq_of_aleph2CC _ (hasAleph2CC_of_hasCCC ((sd.chainAt hg).hor_ccc hκ_N)) hH_κ_N
-      (ccc_preserves_aleph1 _ ((sd.chainAt hg).hor_ccc hκ_N) hH_κ_N)
+      (ccc_aleph1In_eq _ _ ((sd.chainAt hg).hor_ccc hκ_N) hH_κ_N)
   obtain ⟨i₁, hi₁_N, hU_ord_sub⟩ := exists_ord_cut_of_small_subset hκ_N hκ_lim hH_κ_N h2_W_N
     (hW_eq_N.symm ▸ union_mem hranW
       (singleton_mem (TransitiveModel.trans (L₁.order hH_κ).P_mem hr₀_in)))
@@ -651,13 +651,13 @@ theorem case_marked_destroys {hP : PowerBase M} (sd : SourceData hP) {G : Set ZF
   have hsa := isLimitOrdinal_aleph2In.2.2 a ha; have hsaδ := L₁.ord.mem_trans hsa hκδ
   have ha_sub : a ⊆ κ := isOrdinal_aleph2In.subset_of_mem ha
   have hsa_sub : insert a a ⊆ κ := isOrdinal_aleph2In.subset_of_mem hsa
-  have h1_W := ccc_preserves_aleph1 _ ((sd.chainAt hg).hor_ccc hκδ) hH_κ
+  have h1_W := ccc_aleph1In_eq _ _ ((sd.chainAt hg).hor_ccc hκδ) hH_κ
   have h1_final := (omegaCovers_of_noNew_aleph2CC _ _
     (noNew_of_quiet ((hX₁.preserved hκδ).quiet hH_κ))
     (layout_order_aleph2CC sd hg hX₁ hκδ (by rw [sd.toSource.second hg]) hH_κ) hJ_κ).aleph1
   let hH_a := (L₁.cut haδ hκδ ha_sub).generic hH_κ
   let hH_sa := (L₁.cut hsaδ hκδ hsa_sub).generic hH_κ
-  have h1_Wa := ccc_preserves_aleph1 _ ((sd.chainAt hg).hor_ccc haδ) hH_a
+  have h1_Wa := ccc_aleph1In_eq _ _ ((sd.chainAt hg).hor_ccc haδ) hH_a
   have hκ_lim : Limit κ :=
     ⟨(ZFSet.isOrdinal_empty.subset_iff_eq_or_mem isLimitOrdinal_aleph2In.1).mp
         (ZFSet.empty_subset _) |>.resolve_left (Ne.symm isLimitOrdinal_aleph2In.2.1),
