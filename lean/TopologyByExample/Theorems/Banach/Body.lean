@@ -44,9 +44,10 @@ theorem homeomorph_bounded_open_convex {U : Set E} (ho : IsOpen U) (hc : Convex 
 
 /-- A set containing an injective linear image of a nonempty open subset
 of an infinite-dimensional space has infinite affine dimension. -/
-theorem infinite_vectorSpan_of_open_image {L : E →ₗ[ℝ] F} (hl : Function.Injective L)
+theorem infinite_vectorSpan_of_open_image {W : Type*} [AddCommGroup W] [Module ℝ W]
+    {L : E →ₗ[ℝ] W} (hl : Function.Injective L)
     (hi : ¬ FiniteDimensional ℝ E) {U : Set E} (ho : IsOpen U) (hn : U.Nonempty)
-    {K : Set F} (hs : L '' U ⊆ K) : ¬ FiniteDimensional ℝ (vectorSpan ℝ K) := by
+    {K : Set W} (hs : L '' U ⊆ K) : ¬ FiniteDimensional ℝ (vectorSpan ℝ K) := by
   have h : vectorSpan ℝ U = ⊤ :=
     (AffineSubspace.affineSpan_eq_top_iff_vectorSpan_eq_top_of_nonempty ℝ E E hn).mp
       (ho.affineSpan_eq_top hn)
