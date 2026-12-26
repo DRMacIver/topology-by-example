@@ -1,15 +1,62 @@
 problem_id: TBE-OP-8609
-resolution: consistent
-side: consistent_not
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.FullyNormalQueryResolutions.tbe_op_8609"
-forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
-points: 10
-notes: >-
-  Surfaced by the Topological Space Query Engine: under MA(ℵ₁), every perfectly
-  normal σ-compact space is hereditarily separable and therefore has countable
-  tightness.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.FullyNormalQueryResolutions.tbe_op_8609"
+    forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
+    points: 10
+    notes: >-
+      Surfaced by the Topological Space Query Engine: under MA(ℵ₁), every perfectly
+      normal σ-compact space is hereditarily separable and therefore has countable
+      tightness.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op8609_of_diamond
+    forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+    points: 10
+    notes: >-
+      Yes, it is consistent with ZFC that such a space exists. With the first award, which
+      excludes such spaces under MA(ℵ₁), the statement is independent of ZFC.
+
+      A space is σ-compact if it is a countable union of compact sets, and perfectly normal
+      if it is normal and every closed set is a Gδ. It has countable tightness if every
+      point in the closure of a set A is in the closure of a countable subset of A.
+
+      The result is due to István Juhász and Jan van Mill (Countable tightness is not
+      discretely reflexive in σ-compact spaces, arXiv:2411.04523, Theorem 2.3 and Corollary
+      2.4). They add one point to countably many copies of a zero-dimensional compact space
+      that is hereditarily Lindelöf but not separable. The proof here builds the
+      neighbourhoods of the new point in a different way.
+
+      Diamond gives a Suslin line, a nonseparable linear order in which every disjoint
+      family of open intervals is countable. Take a compact interval of such a line and
+      split its points in two. The result K is the Suslin double arrow, which is compact,
+      zero-dimensional and perfectly normal, but not separable. Being compact and perfectly
+      normal, it is hereditarily Lindelöf.
+
+      Diamond also implies CH, so the countable subsets of K can be listed in ω₁ steps. By
+      recursion choose sequences of nonempty clopen subsets of K, one sequence for each
+      step. Every set in a sequence misses the countable set listed at that step, and each
+      sequence is contained in every earlier one at all but finitely many coordinates. The
+      recursion continues because the chosen sets are never separable, so removing the
+      closure of a countable set leaves a nonseparable clopen piece.
+
+      The space consists of countably many copies of K and a new point p. A neighbourhood of
+      p contains, for some sequence in the list, its n-th set in the n-th copy for all large
+      n. Every neighbourhood of p meets the copies, so p is in the closure of their union. A
+      countable subset of the union has only countably many points in K altogether, so some
+      sequence avoids it, and p is not in its closure. Tightness is therefore uncountable.
+
+      The space is a countable union of compact sets, and it is hereditarily Lindelöf
+      because each copy is. It has a basis of clopen sets, so it is regular. Regular
+      hereditarily Lindelöf spaces are perfectly normal.
