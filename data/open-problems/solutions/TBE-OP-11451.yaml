@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11451
+resolution: proved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.finiteSupportPower
+points: 10
+notes: >-
+  Use the countable power of the finite support extension of a convergent
+  sequence with its limit. Every sphere map into the extension has finite
+  image and contracts, whereas the original infinite compact subspace
+  cannot contract there. The power is ultraconnected and weakly contractible.
+  Every neighbourhood contains a full copy of the factor in a free coordinate,
+  precluding even semilocal contractibility at the constant sequences.
