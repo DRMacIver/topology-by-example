@@ -2042,6 +2042,7 @@ public import TopologyByExample.Spaces.DyadicTelescope.Stages
 public import TopologyByExample.Spaces.DyadicTree
 public import TopologyByExample.Spaces.EitherOr
 public import TopologyByExample.Spaces.Ellentuck
+public import TopologyByExample.Spaces.Ellentuck.Silver
 public import TopologyByExample.Spaces.EnatDoubleArrow
 public import TopologyByExample.Spaces.ErdosInfinity
 public import TopologyByExample.Spaces.ErdosNormExtension

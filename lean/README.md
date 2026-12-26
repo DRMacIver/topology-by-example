@@ -76,6 +76,16 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `Words`, `Gap` and `Cofinality` construct and analyse a hypothetical gap.
   `Colouring`, `Freedom` and `Assignments` rule it out.
 
+### Ramsey sets and the Ellentuck topology
+
+* `Spaces/Ellentuck/Ramsey` identifies the nowhere dense, meagre and
+  Ramsey-null families of infinite subsets of ℕ, and characterizes the
+  completely Ramsey sets by the Baire property. `Open` and `Fusion`
+  provide the thinning arguments. `Silver` proves the result for analytic
+  families in their usual topology. `Theorems/BaireSouslin` proves closure
+  under the Souslin operation in arbitrary spaces, using the two local
+  category results extracted into `Theorems/LocalMeagre`.
+
 ### Markov and Zariski topologies
 
 * `Theorems/MarkovGrid` constructs a central extension with a set of
