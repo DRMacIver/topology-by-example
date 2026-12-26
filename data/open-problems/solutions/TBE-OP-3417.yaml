@@ -16,3 +16,19 @@ awards:
       to c₀ and hence to its square. This establishes the positive side of
       the unconditional statement in the catalogue. The argument applies to
       countable families and does not use the general result under Martin's axiom.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    points: 30
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.SmallAdFamilies.not_square_of_luzinOnPairs
+    forcing_declaration: TopologyByExample.Forcing.existsSmallLuzinOnPairsIndependentOfZFC
+    notes: >-
+      An uncountable set of fewer than continuum many Cantor reals with
+      the Luzin property on pairs gives a family of branches for which
+      the operator obstruction rules out an isomorphism to the square.
+      The Cohen model supplies such a set. This completes the unconditional
+      catalogue question. Under Martin's axiom the positive statement holds.

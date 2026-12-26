@@ -99744,7 +99744,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hrušák, Almost Disjoint Families and Topology, Problem 9.6(2), p. 625",
       "axioms_or_forcing_note": "Conditional on Martin's Axiom.",
-      "status_notes": "Second part of Koszmider's Problem 9.6. Literature check 2026-12-09: reported answered positively under MA(kappa), not in ZFC, by F. Cabello Sanchez, J. M. F. Castillo, W. Marciszewski, G. Plebanek, A. Salguero-Alarcon, 'Sailing over three problems of Koszmider', arXiv:1910.07273 (v2, 2020), J. Funct. Anal. 2020; Theorem 1.1(b) p. 2, proof in Section 4 pp. 6-7; full text audited; the theorem assumes MA(kappa), so it does not settle the statement in ZFC; not yet formalised here. Originally posed conditionally on MA; restated 2026-12-14 as the plain statement, for which a proof from MA earns half credit as a consistency result.",
+      "status_notes": "Second part of Koszmider's Problem 9.6. Literature check 2026-12-09: reported answered positively under MA(kappa), not in ZFC, by F. Cabello Sanchez, J. M. F. Castillo, W. Marciszewski, G. Plebanek, A. Salguero-Alarcon, 'Sailing over three problems of Koszmider', arXiv:1910.07273 (v2, 2020), J. Funct. Anal. 2020; Theorem 1.1(b) p. 2, proof in Section 4 pp. 6-7; full text audited; the theorem assumes MA(kappa), so it does not settle the statement in ZFC. The published positive answer under Martin's axiom is now formalised. The unconditional formulation adopted on 2026-12-14 holds under CH and fails in a Cohen model with a small Luzin set on pairs.",
       "rank": 3417,
       "id": "TBE-OP-3417"
     },
@@ -99772,7 +99772,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hrušák, Almost Disjoint Families and Topology, Problem 9.6(1), p. 625",
       "axioms_or_forcing_note": "Conditional on Martin's Axiom.",
-      "status_notes": "First part of Koszmider's Problem 9.6 on Banach-isomorphic classification of C(F(A)) spaces. Literature check 2026-12-09: reported true under MA by F. Cabello Sanchez, J. M. F. Castillo, W. Marciszewski, G. Plebanek and A. Salguero-Alarcon, Sailing over three problems of Koszmider, arXiv:1910.07273 (reported in issue #47 and in an earlier scan; abstract read); not yet formalised here. Originally posed conditionally on MA; restated 2026-12-14 as the plain statement, for which a proof from MA earns half credit as a consistency result.",
+      "status_notes": "First part of Koszmider's Problem 9.6 on Banach-isomorphic classification of C(F(A)) spaces. Literature check 2026-12-09: reported true under MA by F. Cabello Sanchez, J. M. F. Castillo, W. Marciszewski, G. Plebanek and A. Salguero-Alarcon, Sailing over three problems of Koszmider, arXiv:1910.07273 (reported in issue #47 and in an earlier scan; abstract read). The positive answer under Martin's axiom is now formalised. The unconditional formulation adopted on 2026-12-14 holds under CH and fails when some cardinal below the continuum has power set larger than the continuum.",
       "rank": 3418,
       "id": "TBE-OP-3418"
     },
