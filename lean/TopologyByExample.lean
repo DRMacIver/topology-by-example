@@ -2856,6 +2856,7 @@ public import TopologyByExample.Theorems.HomogeneousOrder
 public import TopologyByExample.Theorems.CrossFanStars
 public import TopologyByExample.Theorems.DiscreteCompactTest
 public import TopologyByExample.Theorems.CechCompleteSelection
+public import TopologyByExample.Theorems.CompactExtraction
 public import TopologyByExample.Theorems.CompactFilterGame
 public import TopologyByExample.Theorems.CompactPieceSelection
 public import TopologyByExample.Theorems.NetworkCardinality

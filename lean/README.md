@@ -753,6 +753,13 @@ contraction properties. `Theorems/CrossFanStars.lean` gives a star-finite
 refinement when the nonisolated points lie in a compact set.
 `Theorems/DiscreteCompactTest.lean` extracts a compact Hausdorff test from
 a convergent sequence in a well-filtered T₁ space.
+`Spaces/FinitePuncture.lean` gives a sequentially discrete space failing
+well-filteredness from an infinite compact sequentially discrete space.
+The construction preserves countable tightness, hereditary separability
+and the absence of a copy of βℕ.
+`Theorems/CompactExtraction.lean` extracts an infinite compact sequentially
+discrete subspace from an infinite compact set when no injective sequence
+converges. This gives anticompactness criteria for scattered and Gδ spaces.
 `Theorems/CechCompleteSelection.lean` obtains compact neighbourhoods from
 Čech completeness and k-Menger selections.
 
@@ -768,6 +775,12 @@ directions to the checked CH models. Check their types with
 `Spaces/SpecialLuzinMenger.lean` and `Theorems/SpecialLuzinProduct.lean` show
 under CH that a metrizable Menger space can fail the ω-Menger property
 and have a non-Menger square.
+
+`Spaces/CoherentTraces.lean` topologises the countable ordinals using a coherent family
+of finite-to-one functions, and proves that points are Gδ. `Spaces/CoherentTraceHausdorff.lean`
+shows that its Hausdorff subspaces are countable, and `Spaces/CoherentTraceSelection.lean`
+that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the product of an
+ω-Rothberger space with a countable space is ω-Rothberger.
 
 ## Files
 
@@ -4014,6 +4027,9 @@ General results extracted from solutions of open problems:
 - `Theorems/LineCircleSubgroups`: a Hausdorff group containing the line and the circle contains a closed square.
 - `Theorems/RaikovCompleteAbelian`: complete abelian topological groups are closed in every Hausdorff group.
 - `Theorems/StoneCechDimension`: the Stone–Čech compactification of a normal space keeps the covering dimension bound.
+- `Theorems/CountablyTightSquare`: the square of an infinite countably tight compactum without convergent sequences is not completely normal.
+- `Spaces/SmallEfimovDuplicate`: Alexandroff duplicates of small compacta without convergent sequences.
+- `Spaces/SmallSeparablePullback`: small separable compacta of uncountable spread without convergent sequences.
 
 ### Local homotopy and paths
 
