@@ -4195,6 +4195,7 @@ public import TopologyByExample.Spaces.CantorFanOrbits
 public import TopologyByExample.Spaces.CantorFanGroup
 public import TopologyByExample.Spaces.CantorFanExamples
 public import TopologyByExample.Spaces.CirclePowerCylinder
+public import TopologyByExample.Spaces.CircleTowerTD
 public import TopologyByExample.Spaces.UpperRationalRay
 public import TopologyByExample.Spaces.CountableActionsSpines
 public import TopologyByExample.Spaces.CountableActionsSpineGroups

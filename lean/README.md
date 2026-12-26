@@ -4110,6 +4110,8 @@ General results extracted from solutions of open problems:
 
 ### Homology and networks
 
+- `Spaces/CircleTowerTD` exhibits each point of the two-sided tower of
+  circles as the difference of two open sets.
 - `Spaces/BooleanCharacterGroup` constructs the countable group of finite sums
   of coordinate projections and proves sequential discreteness for pointwise
   convergence of continuous additive maps from a compact group to a discrete group.
