@@ -239,6 +239,31 @@ def test_marked_euler_correction_requires_a_known_difference(monkeypatch, extras
         assert total == baseline + expected
 
 
+@pytest.mark.parametrize("avoids", [False, True])
+def test_marked_euler_correction_keeps_products_that_avoid_the_marker(monkeypatch, avoids):
+    props = (sums.FG, "a", "b", sums.HFPP, sums.EULER, sums.EMPTY, "connected", "subsingleton")
+    theory = TheoryCNF(props, {p: i for i, p in enumerate(props, 1)}, (), {})
+    content = SimpleNamespace(properties={p: SimpleNamespace(lean_invariant="inv") for p in props})
+    engine = SimpleNamespace(content=content, theory=theory, operators={"product": None})
+    monkeypatch.setattr(sums, "sum_laws", lambda *args: {sums.FG: True, "a": True, "b": True})
+    point = {sums.FG: True, sums.EMPTY: False, "a": True, "b": True, "connected": True,
+             "subsingleton": True, sums.HFPP: True}
+    eight = point | {"a": False, "subsingleton": False}
+    marker = eight | {"a": True}
+    named = [("figure-eight", True, eight), ("one-point-space", True, point)]
+    # A disconnected product supplies b. Only a certificate that it avoids
+    # the marker makes it usable with HFPP.
+    product = {sums.FG: True, sums.EMPTY: False, "a": True, "b": False, "connected": False}
+    batch = [product], frozenset({0} if avoids else ())
+    monkeypatch.setattr("topology_by_example.sum_witnesses.extension_product_batches",
+                        lambda *args, **kwargs: ())
+    monkeypatch.setattr("topology_by_example.sum_witnesses.construction_batches",
+                        lambda *args, share, **kwargs: [batch] if share == "unary" else [])
+    _, info = sums.count_projections(engine, props, [point, eight, marker], named=named)
+    # Both signs of b without HFPP. With HFPP, b needs the certificate.
+    assert info["euler_refinement"] == (4 if avoids else 3)
+
+
 def test_euler_uses_partly_known_group_signs_and_survives_sharding(monkeypatch):
     from dataclasses import replace
 
