@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11423
+resolution: proved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.twoCocountableCircles
+points: 10
+notes: >-
+  Take the disjoint union of two circles, each with only its cocountable
+  open sets and the empty set. Both summands are hyperconnected, hence
+  extremally disconnected. Their singular homology is unchanged by the
+  coarsening, so their Euler characteristics still sum to zero.

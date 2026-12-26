@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11457
+resolution: proved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.cocountableSpheresFundamental
+points: 10
+notes: >-
+  Keep the cocountable opens and the empty set of the circle times the
+  three-sphere. The fundamental group remains infinite, and the product
+  stays connected on deletion of a countable set, giving strong local
+  homogeneity of the coarsening. The countable complement of every
+  nonempty open set gives the omega-Rothberger selection principle.
