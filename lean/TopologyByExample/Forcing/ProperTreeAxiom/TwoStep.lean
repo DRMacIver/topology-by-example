@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.Iteration.CountableSupport
 public import TopologyByExample.Forcing.ProperTreeAxiom.Souslin
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
+import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Iteration.ValuationGraph
-import TopologyByExample.Forcing.ProperTreeAxiom.Transfer
 
 /-!
 # Two-step iterations which keep a Souslin tree

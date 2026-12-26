@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.Internal
 public import TopologyByExample.Forcing.FarRelationRows.Joint
+import TopologyByExample.Forcing.FarRelationRows.Collapse
 import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.Layer008
 import TopologyByExample.Forcing.Layer018
@@ -341,14 +342,6 @@ end Ground
 
 /-! ### The extension -/
 
-private theorem tag_ne {m n : ℕ} (h : m ≠ n) {a b : ZFSet.{u}} :
-    ZFSet.pair (zfNat m) a ≠ ZFSet.pair (zfNat n) b := fun he ↦
-  h (zfNat_injective (ZFSet.pair_inj.mp he).1)
-
-private theorem tag_inj {n : ℕ} {a b c d : ZFSet.{u}} (h : ZFSet.pair (zfNat n) (ZFSet.pair a b) =
-    ZFSet.pair (zfNat n) (ZFSet.pair c d)) : a = c ∧ b = d :=
-  ZFSet.pair_inj.mp (ZFSet.pair_inj.mp h).2
-
 /-- The ultrafilter with the index `x` contains the number `n`. -/
 private def Fixes (P R F n x : ZFSet.{u}) : Prop :=
   ∀ A ∈ P, ∀ B ∈ P, ZFSet.pair A B ∈ R → n ∈ A → ZFSet.pair x B ∉ F
@@ -375,31 +368,31 @@ private theorem holds_rel {A B : ZFSet.{u}} (hA : A ∈ P) (hB : B ∈ P) :
   refine ⟨?_, fun h ↦ .inl ⟨A, hA, B, hB, rfl, h⟩⟩
   rintro (⟨_, -, _, -, he, h⟩ | ⟨_, -, _, -, he, -⟩ | ⟨_, -, he, -⟩ | ⟨_, -, _, -, he, -⟩ |
     ⟨_, -, _, -, _, -, he, -⟩)
-  · obtain ⟨rfl, rfl⟩ := tag_inj he
+  · obtain ⟨rfl, rfl⟩ := pair_zfNat_inj he
     exact h
-  all_goals exact (tag_ne (by decide) he).elim
+  all_goals exact (pair_zfNat_ne (by decide) he).elim
 
 private theorem holds_fam {y A : ZFSet.{u}} (hy : y ∈ P) (hA : A ∈ P) :
     Holds P S R F z (fam y A) ↔ ZFSet.pair y A ∈ F := by
   refine ⟨?_, fun h ↦ .inr (.inl ⟨y, hy, A, hA, rfl, h⟩)⟩
   rintro (⟨_, -, _, -, he, -⟩ | ⟨_, -, _, -, he, h⟩ | ⟨_, -, he, -⟩ | ⟨_, -, _, -, he, -⟩ |
     ⟨_, -, _, -, _, -, he, -⟩)
-  · exact (tag_ne (by decide) he).elim
-  · obtain ⟨rfl, rfl⟩ := tag_inj he
+  · exact (pair_zfNat_ne (by decide) he).elim
+  · obtain ⟨rfl, rfl⟩ := pair_zfNat_inj he
     exact h
-  · exact (ZFSet.mem_irrefl P ((tag_inj he).1 ▸ hy)).elim
-  all_goals exact (tag_ne (by decide) he).elim
+  · exact (ZFSet.mem_irrefl P ((pair_zfNat_inj he).1 ▸ hy)).elim
+  all_goals exact (pair_zfNat_ne (by decide) he).elim
 
 private theorem holds_pt {A : ZFSet.{u}} (hA : A ∈ P) :
     Holds P S R F z (fam P A) ↔ A ∈ z := by
   refine ⟨?_, fun h ↦ .inr (.inr (.inl ⟨A, hA, rfl, h⟩))⟩
   rintro (⟨_, -, _, -, he, -⟩ | ⟨_, hy, _, -, he, -⟩ | ⟨_, -, he, h⟩ | ⟨_, -, _, -, he, -⟩ |
     ⟨_, -, _, -, _, -, he, -⟩)
-  · exact (tag_ne (by decide) he).elim
-  · exact (ZFSet.mem_irrefl P ((tag_inj he).1 ▸ hy)).elim
-  · obtain ⟨-, rfl⟩ := tag_inj he
+  · exact (pair_zfNat_ne (by decide) he).elim
+  · exact (ZFSet.mem_irrefl P ((pair_zfNat_inj he).1 ▸ hy)).elim
+  · obtain ⟨-, rfl⟩ := pair_zfNat_inj he
     exact h
-  all_goals exact (tag_ne (by decide) he).elim
+  all_goals exact (pair_zfNat_ne (by decide) he).elim
 
 private theorem holds_fix {n x : ZFSet.{u}} (hn : n ∈ P) (hx : x ∈ P) :
     Holds P S R F z (fix n x) ↔ Fixes P R F n x := by
@@ -407,9 +400,9 @@ private theorem holds_fix {n x : ZFSet.{u}} (hn : n ∈ P) (hx : x ∈ P) :
   rintro (⟨_, -, _, -, he, -⟩ | ⟨_, -, _, -, he, -⟩ | ⟨_, -, he, -⟩ | ⟨_, -, _, -, he, h⟩ |
     ⟨_, -, _, -, _, -, he, -⟩)
   on_goal 4 =>
-    obtain ⟨rfl, rfl⟩ := tag_inj he
+    obtain ⟨rfl, rfl⟩ := pair_zfNat_inj he
     exact h
-  all_goals exact (tag_ne (by decide) he).elim
+  all_goals exact (pair_zfNat_ne (by decide) he).elim
 
 private theorem holds_lim {s b x : ZFSet.{u}} (hs : s ∈ S) (hb : b ∈ P) (hx : x ∈ P) :
     Holds P S R F z (lim s b x) ↔ Tends P R F s b x := by
@@ -420,7 +413,7 @@ private theorem holds_lim {s b x : ZFSet.{u}} (hs : s ∈ S) (hb : b ∈ P) (hx 
     obtain ⟨rfl, h'⟩ := ZFSet.pair_inj.mp (ZFSet.pair_inj.mp he).2
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h'
     exact h
-  all_goals exact (tag_ne (by decide) he).elim
+  all_goals exact (pair_zfNat_ne (by decide) he).elim
 
 end Holds
 

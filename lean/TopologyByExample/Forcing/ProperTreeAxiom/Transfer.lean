@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.Names
 import TopologyByExample.Forcing.AxiomConsistency
+import TopologyByExample.Forcing.Internal.Club
 import all TopologyByExample.Forcing.Examples.PFAModelCore
 
 /-!
@@ -28,19 +29,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel ZFFormula
-
-/-- The first uncountable cardinal grows with the model. -/
-theorem aleph1In_subset_of_subset {N N' : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel N']
-    (h' : N ⊆ N') : aleph1In N ⊆ aleph1In N' := by
-  intro α hα
-  have ho := isOrdinal_aleph1In (M := N)
-  obtain ⟨e, he, hinj⟩ := isCountableIn_of_mem_aleph1In hα
-  have hc : IsCountableIn N' α := ⟨e, h' he, hinj⟩
-  rcases ZFSet.IsOrdinal.mem_trichotomous (ho.mem hα) (isOrdinal_aleph1In (M := N')) with h | h | h
-  · exact h
-  · exact (not_isCountableIn_aleph1In (h ▸ hc)).elim
-  · exact (not_isCountableIn_aleph1In (isCountableIn_of_subset aleph1In_mem
-      (h' (trans aleph1In_mem hα)) ((ho.mem hα).isTransitive _ h) hc)).elim
 
 /-- Generic extensions of a smaller model are smaller. -/
 theorem extend_subset_extend {N M : CTM.{u}} (h : N.carrier ⊆ M.carrier)

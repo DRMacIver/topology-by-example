@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.CompactPoints.Code
 public import TopologyByExample.Forcing.CompactPoints.Iterand
 public import TopologyByExample.Forcing.UnseparatedSteps.QSetStages
-import TopologyByExample.Forcing.ProperTreeAxiom.Transfer
 
 /-!
 # Two more reserved stages for omitted points
@@ -38,49 +37,9 @@ namespace TopologyByExample.Forcing.CompactPoints
 open TransitiveModel ProperIteration StageReflect NamedOrder FarRelationRows
 open RowHitting (TotallyProper)
 
-/-! ### Small conditions -/
-
-/-- Small sets remain small in generic extensions. -/
-private theorem small_extend {M : CTM.{u}} (P : ForcingPoset M.carrier) {G : Set ZFSet.{u}}
-    (hG : IsGeneric P G) :
-    PartitionForcing.Small M.carrier ⊆ PartitionForcing.Small (M.extend P hG).carrier := by
-  have hs : M.carrier ⊆ (M.extend P hG).carrier := subset_genericExtension P hG.one_mem
-  intro x hx
-  have hxM := trans PartitionForcing.small_mem hx
-  have ht := tc_mem hxM
-  have h1 : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
-  obtain ⟨e, he, hi⟩ := PartitionForcing.small_size hx
-  have h : HasInjectionIn (M.extend P hG).carrier (aleph1In M.carrier)
-      (aleph1In (M.extend P hG).carrier) :=
-    hasInjectionIn_of_subset (hs h1) (aleph1In_subset_of_subset hs)
-  exact (mem_heredCardLtIn aleph2In_mem isCardinalIn_aleph2In).mpr ⟨hs hxM, _,
-    aleph1In_mem_aleph2In, hasInjectionIn_trans (hs ht) (hs h1) aleph1In_mem ⟨e, hs he, hi⟩ h⟩
-
 variable {M : CTM.{u}}
 
-/-- The conditions of the chosen orders are small. -/
-theorem supplies_choice_small (E : Choice M (Pairs M)) : Supplies E.orders.spec fun N Q ↦
-    Q.P ⊆ PartitionForcing.Small N.carrier :=
-  supplies_of_form _ fun _ _ P _ _ hG _ _ _ _ _ _ hx ↦
-    small_extend P hG (pairs_small (mem_orderPoset.mp hx).1)
-
 /-! ### The stages -/
-
-variable (M) in
-/-- The stages which come three steps after a stage without a largest element. -/
-def fourths : ZFSet.{u} :=
-  ZFSet.sep (fun β ↦ ∃ γ ∈ thirds M, γ ∈ β ∧ ∀ w ∈ β, w = γ ∨ w ∈ γ) (aleph2In M.carrier)
-
-theorem fourths_mem : fourths M ∈ M.carrier := by
-  have h := thirds_mem (M := M)
-  exact sep_mem_of_definable (by zfdef) aleph2In_mem
-
-theorem succ_mem_fourths {γ : ZFSet.{u}} (hs : insert γ γ ∈ aleph2In M.carrier) :
-    insert γ γ ∈ fourths M ↔ γ ∈ thirds M := by
-  refine ZFSet.mem_sep.trans ((and_iff_right hs).trans ⟨?_, fun h ↦
-    ⟨γ, h, ZFSet.mem_insert _ _, fun w hw ↦ ZFSet.mem_insert_iff.mp hw⟩⟩)
-  rintro ⟨γ', h, hγ, hm⟩
-  exact eq_of_last hγ hm ▸ h
 
 variable (M) in
 /-- The stages which come four steps after a stage without a largest element. -/

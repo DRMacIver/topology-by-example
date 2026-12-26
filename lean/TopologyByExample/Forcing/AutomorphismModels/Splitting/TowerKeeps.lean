@@ -13,7 +13,6 @@ import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.Miller.ReflectBound
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.OCAZFC.Books
-import TopologyByExample.Forcing.ProperTreeAxiom.Transfer
 
 /-!
 # The poset of a sealed tower keeps earlier unfilled towers

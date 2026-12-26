@@ -48,14 +48,22 @@ def thirds : ZFSet.{u} :=
 theorem thirds_mem : thirds M ∈ M.carrier :=
   sep_mem_of_definable (by unfold NoLast; zfdef) aleph2In_mem
 
+/-- The set `x` is the largest element of `y`. -/
+def Last (y x : ZFSet.{u}) : Prop := x ∈ y ∧ ∀ w ∈ y, w = x ∨ w ∈ x
+
+theorem Last.unique {y x x' : ZFSet.{u}} (h : Last y x) (h' : Last y x') : x = x' := by
+  rcases h.2 x' h'.1 with h1 | h1
+  · exact h1.symm
+  · rcases h'.2 x h.1 with h2 | h2
+    exacts [h2, (ZFSet.mem_asymm h1 h2).elim]
+
+theorem last_succ (x : ZFSet.{u}) : Last (insert x x) x :=
+  ⟨ZFSet.mem_insert _ _, fun _ h ↦ ZFSet.mem_insert_iff.mp h⟩
+
 /-- The largest element of a successor. -/
 theorem eq_of_last {γ γ' : ZFSet.{u}} (h : γ' ∈ insert γ γ)
-    (hm : ∀ w ∈ insert γ γ, w = γ' ∨ w ∈ γ') : γ' = γ := by
-  rcases ZFSet.mem_insert_iff.mp h with h | h
-  · exact h
-  · rcases hm γ (ZFSet.mem_insert _ _) with h' | h'
-    · exact h'.symm
-    · exact (ZFSet.mem_asymm h h').elim
+    (hm : ∀ w ∈ insert γ γ, w = γ' ∨ w ∈ γ') : γ' = γ :=
+  Last.unique ⟨h, hm⟩ (last_succ γ)
 
 theorem noLast_succ (x : ZFSet.{u}) : ¬ NoLast (insert x x) := fun h ↦ by
   obtain ⟨z, hz, hxz⟩ := h x (ZFSet.mem_insert _ _)
@@ -84,6 +92,22 @@ theorem exists_free_stage {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) :
   exact ⟨_, h3, (hsub _).trans ((hsub _).trans (hsub _)), succ_notMem_limits, fun h ↦
     noLast_succ _ ((succ_mem_nexts h3).mp h), fun h ↦
       noLast_succ _ ((succ_succ_mem_thirds h3).mp h)⟩
+
+variable (M) in
+/-- The stages which come three steps after a stage without a largest element. -/
+def fourths : ZFSet.{u} :=
+  ZFSet.sep (fun β ↦ ∃ γ ∈ thirds M, γ ∈ β ∧ ∀ w ∈ β, w = γ ∨ w ∈ γ) (aleph2In M.carrier)
+
+theorem fourths_mem : fourths M ∈ M.carrier := by
+  have h := thirds_mem (M := M)
+  exact sep_mem_of_definable (by zfdef) aleph2In_mem
+
+theorem succ_mem_fourths {γ : ZFSet.{u}} (hs : insert γ γ ∈ aleph2In M.carrier) :
+    insert γ γ ∈ fourths M ↔ γ ∈ thirds M := by
+  refine ZFSet.mem_sep.trans ((and_iff_right hs).trans ⟨?_, fun h ↦
+    ⟨γ, h, ZFSet.mem_insert _ _, fun w hw ↦ ZFSet.mem_insert_iff.mp hw⟩⟩)
+  rintro ⟨γ', h, hγ, hm⟩
+  exact eq_of_last hγ hm ▸ h
 
 /-- The model of an earlier stage is contained in the model of a later stage. -/
 theorem stage_mono {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
