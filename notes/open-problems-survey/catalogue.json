@@ -62398,7 +62398,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 22, p. 31",
       "axioms_or_forcing_note": "ZFC. Holds for lower locally constant aspherical maps (Uspenskij, Theorem 6.5).",
-      "status_notes": "Disproved in ZFC. A lower semicontinuous field of compact subsets of real ℓ¹ has no continuous selection over the one-point compactification of a disjoint union of finite cubes. The domain is strongly countable-dimensional and has property C. A common estimate for the retractions gives uniform small extensions.",
+      "status_notes": "Disproved in ZFC. A lower semicontinuous field of compact subsets of real ℓ¹ has no continuous selection over the one-point compactification of a disjoint union of finite cubes. The domain is strongly countable-dimensional and has property C. A common estimate for the retractions gives uniform small extensions. A second example on the same domain has Hausdorff-continuous closed values with the same extension properties. It does not require the values to be compact.",
       "rank": 2088,
       "id": "TBE-OP-2088"
     },
@@ -74805,7 +74805,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 21, p. 30",
       "axioms_or_forcing_note": "ZFC. Holds for locally finite-dimensional paracompact spaces (Theorem 6.4).",
-      "status_notes": "Disproved in ZFC. A lower semicontinuous field of compact subsets of real ℓ¹ has no continuous selection over the one-point compactification of a disjoint union of finite cubes. The domain is strongly countable-dimensional and has property C. A common estimate for the retractions gives uniform small extensions.",
+      "status_notes": "Disproved in ZFC. A lower semicontinuous field of compact subsets of real ℓ¹ has no continuous selection over the one-point compactification of a disjoint union of finite cubes. The domain is strongly countable-dimensional and has property C. A common estimate for the retractions gives uniform small extensions. A second example on the same domain has Hausdorff-continuous closed values with the same extension properties. It does not require the values to be compact.",
       "rank": 2530,
       "id": "TBE-OP-2530"
     },
@@ -86415,7 +86415,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 23, p. 31",
       "axioms_or_forcing_note": "ZFC. Pixley's counterexample (Theorem 6.7) lives on the Hilbert cube, which is not a C-space.",
-      "status_notes": "Disproved in ZFC. A lower semicontinuous field of compact subsets of real ℓ¹ has no continuous selection over the one-point compactification of a disjoint union of finite cubes. The domain is strongly countable-dimensional and has property C. A common estimate for the retractions gives uniform small extensions.",
+      "status_notes": "Disproved in ZFC. A lower semicontinuous field of compact subsets of real ℓ¹ has no continuous selection over the one-point compactification of a disjoint union of finite cubes. The domain is strongly countable-dimensional and has property C. A common estimate for the retractions gives uniform small extensions. A second example on the same domain has Hausdorff-continuous closed values with the same extension properties. It does not require the values to be compact.",
       "rank": 2940,
       "id": "TBE-OP-2940"
     },
@@ -86472,7 +86472,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 24, p. 32",
       "axioms_or_forcing_note": "ZFC. Also open when Phi is Hausdorff-continuous.",
-      "status_notes": "Disproved in ZFC. Even the uniform simplicial extension condition fails to ensure a selection. The compact values in ℓ¹ are absolute extensors. Extend into their convex hulls face by face and retract using the same displacement estimate on every face. The countable-dimensional compact domain and the obstruction are those of TBE-OP-2940.",
+      "status_notes": "Disproved in ZFC. Even the uniform simplicial extension condition fails to ensure a selection. The compact values in ℓ¹ are absolute extensors. Extend into their convex hulls face by face and retract using the same displacement estimate on every face. The countable-dimensional compact domain and the obstruction are those of TBE-OP-2940. A second example on the same domain has Hausdorff-continuous closed values with the same extension properties. It does not require the values to be compact.",
       "rank": 2942,
       "id": "TBE-OP-2942"
     },
@@ -120946,7 +120946,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 3.5 (l^p sphere case), p. 426",
       "axioms_or_forcing_note": "ZFC open; unlike l^2, Is(l^p) does not act transitively on the unit sphere of l^p for p != 2.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Disproved in ZFC. The p = 4 counterexample suffices for the stated assertion. The coordinate-swap obstruction also gives failure of G-normality for every real ℓᵖ sphere with infinite index set and 1 ≤ p ≤ ∞, p ≠ 2, and for the sphere of real c₀ with any infinite index.",
       "rank": 4171,
       "id": "TBE-OP-4177"
     },
