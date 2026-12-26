@@ -68,7 +68,8 @@ public instance : TopologicalSpace (Puncture E) where
 private theorem continuous_collapse (a : Puncture E) : Continuous (collapse a) :=
   continuous_def.mpr fun _ h ↦ h a
 
-/-- Collapsing onto one surviving point gives a continuous surjection. -/
+/-- Deleting a set preserves hereditary separability, since every subspace is a continuous image
+of a subspace of the original space. -/
 public theorem hereditarilySeparable [HereditarilySeparableSpace X] :
     HereditarilySeparableSpace (Puncture E) := by
   refine ⟨fun S ↦ ?_⟩

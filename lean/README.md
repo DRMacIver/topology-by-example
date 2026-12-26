@@ -815,6 +815,12 @@ directions to the checked CH models. Check their types with
 under CH that a metrizable Menger space can fail the ω-Menger property
 and have a non-Menger square.
 
+`Spaces/CoherentTraces.lean` topologises the countable ordinals using a coherent family
+of finite-to-one functions, and proves that points are Gδ. `Spaces/CoherentTraceHausdorff.lean`
+shows that its Hausdorff subspaces are countable, and `Spaces/CoherentTraceSelection.lean`
+that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the product of an
+ω-Rothberger space with a countable space is ω-Rothberger.
+
 ## Files
 
 - `TopologyByExample/Sanity.lean`: trivial instance-search facts that check the toolchain.
@@ -4097,6 +4103,9 @@ General results extracted from solutions of open problems:
 - `Theorems/LineCircleSubgroups`: a Hausdorff group containing the line and the circle contains a closed square.
 - `Theorems/RaikovCompleteAbelian`: complete abelian topological groups are closed in every Hausdorff group.
 - `Theorems/StoneCechDimension`: the Stone–Čech compactification of a normal space keeps the covering dimension bound.
+- `Theorems/CountablyTightSquare`: the square of an infinite countably tight compactum without convergent sequences is not completely normal.
+- `Spaces/SmallEfimovDuplicate`: Alexandroff duplicates of small compacta without convergent sequences.
+- `Spaces/SmallSeparablePullback`: small separable compacta of uncountable spread without convergent sequences.
 
 ### Local homotopy and paths
 

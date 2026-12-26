@@ -36,7 +36,7 @@ lean:
 references:
   - source: karlova-mykhaylyuk-2016-cross
     locator: '§2, Propositions 2.1–2.4, and Corollary 3.2'
-    note: 'The cross topology, its compact sets and connectedness after finite deletions.'
+    note: 'The cross topology and its compact sets. Corollary 3.2 treats connectedness after finite deletions in the product topology.'
   - source: caruvana-clontz-holshouser-2024-selection
     locator: '§§2–3'
     note: 'Selection games on open covers of compact sets.'
@@ -63,7 +63,9 @@ a fixed column and will then miss at most countably many points. The player
 can keep track of their columns and cover them on later turns.
 
 With [uncountably many columns](values/not-hemicompact.md) no countable
-sequence of compact sets is cofinal. In particular the
+sequence of compact sets is cofinal. A *compact testing sequence* is an increasing sequence
+of compact sets $K_n$ covering the space such that a set is closed whenever
+its intersection with each $K_n$ is closed in $K_n$. In particular the
 [grid with countably many rows and continuum many columns](../../spaces/cofinite-cross-countable-rows/index.md)
 is strategically $k$-Rothberger and [symmetrizable](values/symmetrizable.md),
 but has no [compact testing sequence](values/not-k-omega-1-space.md).

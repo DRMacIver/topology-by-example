@@ -8,8 +8,18 @@ model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Resolved.op11449
 points: 10
 notes: >-
-  Give the marked graphs of coherent finite-to-one functions on the countable ordinals a
-  topology restricting their low entries. The space has Gδ points and is ω-Rothberger by
-  countability of traces on initial segments and a diagonal choice of bounds.
-  Multiplying by the countably infinite cofinite space preserves both properties and
-  produces uncountably many disjoint connected fibres.
+  Yes. Take the product of the space X that answers TBE-OP-11323 with a countably infinite
+  set Y carrying the cofinite topology.
+
+  The points of X are the countable ordinals, each represented by a function in a coherent
+  family of finite-to-one functions. Neighbourhoods restrict the small values of these
+  functions on countable initial segments. X is uncountable, has Gδ points and is
+  ω-Rothberger.
+
+  Points of Y are Gδ because Y is countable and T₁, so points of the product are Gδ. The
+  product is ω-Rothberger because Y is countable: give each finite subset B of Y its own
+  infinite block of innings, and in that block use the ω-Rothberger property of X to cover A
+  × B for every finite subset A of X.
+
+  Each fibre {x} × Y is connected and infinite. A countable set misses some fibre entirely,
+  because there are uncountably many, so its complement is not totally disconnected.

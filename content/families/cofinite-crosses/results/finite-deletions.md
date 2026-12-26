@@ -6,6 +6,7 @@ lean: TopologyByExample.CofiniteCross.delete_finite
 references:
   - source: karlova-mykhaylyuk-2016-cross
     locator: 'Corollary 3.2'
+    note: 'Stated for the product topology on infinite connected $T_1$ spaces. The proof also works for the cross topology.'
 ---
 ## Statement
 

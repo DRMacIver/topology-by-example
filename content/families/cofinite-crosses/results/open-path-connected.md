@@ -14,7 +14,7 @@ nonempty open subset of $G(A,B)$ is path connected.
 
 Let $p,q$ lie in the given open set. Its traces on their two rows are
 cofinite, so some column meets both traces. The two row sections and
-the section on this column are [path connected](../../cofinite-topology/values/locally-injectively-path-connected.md)
+the section on this column are [path connected](../../cofinite-topology/results/open-sets-path-connected.md)
 since each is a nonempty open subset of a cofinite space of size at
 least $\mathfrak c$. Travel along the first row to the common column,
 then along the column to the second row and finally along that row

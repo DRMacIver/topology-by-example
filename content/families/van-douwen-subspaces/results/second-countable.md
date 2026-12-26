@@ -19,11 +19,9 @@ As a countable compact Hausdorff space, it is
 Restrict a countable base to $S$.
 
 *Dense subspaces are not second countable.* A second countable space is
-[first countable](../../../theorems/second-countable-implies-first-countable.md).
-At any point use a decreasing countable neighbourhood base $(U_n)$.
-Given infinite sets $T_n$ converging to the point, the union of the
-$T_n\cap U_n$ contains all but finitely many points of each $T_n$.
-It converges to the point, since outside any $U_k$ only the first
-$k$ terms can contribute and each contributes finitely many points.
-Thus $\alpha_3$ holds, whereas
+[first countable](../../../theorems/second-countable-implies-first-countable.md),
+so it [has $\alpha_1$](../../../theorems/first-countable-implies-alpha-1.md).
+This gives [$\alpha_{1.5}$](../../../theorems/alpha-1-implies-alpha-1-5.md),
+then [$\alpha_2$](../../../theorems/alpha-1-5-implies-alpha-2.md) and
+[$\alpha_3$](../../../theorems/alpha-2-implies-alpha-3.md), whereas
 [dense subspaces fail $\alpha_3$](../values/not-alpha-3.md). $\blacksquare$

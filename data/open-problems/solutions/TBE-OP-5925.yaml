@@ -30,8 +30,23 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistent
     points: 120
     notes: >-
-      In the Cohen model multiply the example from TBE-OP-5926 by the connected interval
-      branch compactum of TBE-OP-5934 and collapse one horizontal slice. The result is
-      connected and countably tight with no injective convergent sequence. Another slice
-      retains uncountable spread and failure of complete normality. This supplies existence
-      opposite the earlier exclusion.
+      Yes: such a space exists in the Cohen model, obtained by adding ℵ₂ Cohen reals to a
+      model of GCH. CH rules it out, so the question is independent of ZFC.
+
+      Let X be the zero-dimensional space of TBE-OP-5926 and let C be the connected space of
+      TBE-OP-5934. Choose a point q of C, and form the quotient of X × C that collapses the
+      slice X × {q} to a single point. This is a cone over X with C in place of the
+      interval.
+
+      The quotient is connected, because it is a union of copies of C that all meet at the
+      collapsed point. It is compact, separable and countably tight, and has size at most 𝔠,
+      because X × C has these properties.
+
+      There is no nontrivial convergent sequence. If a sequence converges to the collapsed
+      point, its coordinates in C converge to q. They are eventually equal to q, so the
+      sequence is eventually constant. Near any other point the quotient looks like X × C,
+      where both coordinates of a convergent sequence are eventually constant.
+
+      For p ≠ q the slice X × {p} is a copy of X. X is not completely normal and has an
+      uncountable discrete subspace, so the quotient is neither completely normal nor
+      hereditarily separable.

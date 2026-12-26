@@ -30,7 +30,13 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistent
     points: 120
     notes: >-
-      In the Cohen model adjoin one isolated point to the connected compactum from
-      TBE-OP-5925. This gives a disconnected example while its original connected nontrivial
-      subspace prevents zero-dimensionality. This supplies existence opposite the earlier
-      exclusion.
+      Yes: such a space exists in the Cohen model, obtained by adding ℵ₂ Cohen reals to a
+      model of GCH. CH rules it out, so the question is independent of ZFC.
+
+      Add one isolated point to the connected space of TBE-OP-5925. The result is
+      disconnected. It is not zero-dimensional, because it contains a connected subspace
+      with more than one point.
+
+      One extra isolated point does not affect compactness, the size bound, separability or
+      countable tightness, and it creates no nontrivial convergent sequence. The original
+      space is a subspace, so complete normality and hereditary separability still fail.

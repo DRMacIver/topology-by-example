@@ -1,10 +1,14 @@
 # Subspaces of van Douwen’s space
 
+The space is due to van Douwen, *An anti-Hausdorff Fréchet space in which
+convergent sequences have unique limits* (Topology and its Applications 51,
+1993, Sections 5–7), including the labelled maximal almost-disjoint family.
 Xu, Xu, Ji and Qiu, [*Kernel retracts of co-sober spaces*](https://arxiv.org/abs/2611.01531),
-Theorem 3.1 and Proposition 3.3, describe the labelled almost-disjoint
-family and the structure of proper closed sets. The available formal
-construction supplies infinitely many branches with each label on a
-positive set. One would suffice for the source’s labelling requirement.
+recall the construction in Theorem 3.1. Their Proposition 3.3 states that the
+space is KC and that each proper closed set lies in a finite union of branches
+together with a finite set. The labelled family used here has infinitely many
+branches with each label on a positive set. One would suffice for their
+labelling requirement.
 
 For [a proper subspace](../../content/families/van-douwen-subspaces/index.md),
 each compact subset is closed in the original KC space and hence lies in

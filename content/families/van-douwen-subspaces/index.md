@@ -10,6 +10,9 @@ lean:
   space: '↥S'
   module: TopologyByExample.Spaces.VanDouwenAlpha
 references:
+  - source: van-douwen-1993-anti-hausdorff
+    locator: 'Sections 5–7, pp. 149–155'
+    note: 'The construction of the space and the labelling of a maximal almost-disjoint family.'
   - source: xu-xu-ji-qiu-2026-kernel-retracts
     locator: 'Theorem 3.1 and Proposition 3.3, pp. 3–4'
     note: 'The labelling with each label represented on positive sets, the topology and the finite cover of each proper closed set.'

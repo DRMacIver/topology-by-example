@@ -27,7 +27,14 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.op8182_iff_op7821
     points: 5
     notes: >-
-      Failure of coherence gives an infinite compact subset. Take representatives of the
-      closed points of its Kolmogorov quotient and puncture to obtain a sequentially
-      discrete space failing well-filteredness. Conversely, the equivalence for TBE-OP-7970
-      gives a noncoherent witness. Existence remains open as TBE-OP-7821.
+      Equivalent to TBE-OP-7821, which asks for a hereditarily separable, sequentially
+      discrete space that is not well-filtered. A space is coherent if any two compact
+      saturated sets have compact intersection.
+
+      A space whose compact subsets are all finite is coherent, so a witness here has an
+      infinite compact subset. The argument for TBE-OP-7985 then gives a witness for
+      TBE-OP-7821.
+
+      Conversely, a witness for TBE-OP-7821 gives, by the equivalence with TBE-OP-7970, a
+      hereditarily separable, sequentially discrete space that is not coherent. Sequential
+      discreteness excludes injective convergent sequences.
