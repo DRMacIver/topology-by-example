@@ -1,0 +1,21 @@
+problem_id: TBE-OP-6314
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Motion.op6314
+notes: >-
+  Use affine maps on the countable direct sum over the algebraic closure
+  of the field of three elements. Require a finite set of displacement
+  vectors on the basis and eventual fixation of the even basis directions
+  by the linear part. The group is uncountable, periodic and doubly transitive.
+  A coloring on shifts by even directions realizes the full group, since
+  intersections of closures always contain points moved by any prescribed
+  nonidentity element.
+  Keep a compact sequence whose translated observations decode initial tables
+  of the basis displacements. Mark the first successful nonidentity test of
+  each motion. The resulting compact-open condition isolates the identity,
+  making the compact-open group discrete.
+points: 120
