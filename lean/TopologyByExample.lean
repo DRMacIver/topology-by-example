@@ -3618,7 +3618,6 @@ public import TopologyByExample.Forcing.UnseparatedSteps.QSetHechlerRow
 public import TopologyByExample.Forcing.UnseparatedSteps.QSetStages
 public import TopologyByExample.Forcing.UnseparatedSteps.SetNames
 public import TopologyByExample.Forcing.UnseparatedSteps.StepFamily
-public import TopologyByExample.Forcing.UnseparatedSteps.StepFusion
 public import TopologyByExample.Forcing.UnseparatedSteps.TwoIterands
 public import TopologyByExample.Forcing.UnseparatedSteps.FreeCodingRow
 public import TopologyByExample.Operators.ChainExtension
