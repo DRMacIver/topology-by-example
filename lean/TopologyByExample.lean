@@ -2724,6 +2724,7 @@ public import TopologyByExample.Theorems.CompactOpenShifts
 public import TopologyByExample.Theorems.ContactWeight
 public import TopologyByExample.Theorems.CoreCompactWeight
 public import TopologyByExample.Theorems.CountableChainOrbits
+public import TopologyByExample.Theorems.CofinalitySpectrum
 public import TopologyByExample.Theorems.CountableChainOrders
 public import TopologyByExample.Theorems.CountableChainSpaces
 public import TopologyByExample.Theorems.CountableMetrizableOrbits

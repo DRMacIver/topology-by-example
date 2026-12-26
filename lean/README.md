@@ -162,6 +162,18 @@ Every higher finite power fails Lindelöfness, normality and metacompactness.
 `PengWuPowers.exists_group` states the existence theorem using only the
 ambient product and standard separation and covering properties.
 
+### Cofinality spectra
+
+`Theorems.CofinalitySpectrum` proves the cofinality spectrum theorem
+for the reduct of a cofinality spectrum problem to its distinguished
+orders, word trees, projections, lengths and evaluations. The
+`Language.ESTT` hypotheses use first-order formulas with parameters
+on these sorts. `spectrum_empty` rules out all cuts whose cofinality
+sum is below the treetop cardinal. `interpolation` fills arbitrary
+separated pairs of sets of size less than that cardinal. The proof
+uses product codes for quadruples and does not require a particular
+order on the product. The proof of 𝔭 = 𝔱 below is separate.
+
 ### The pseudointersection and tower numbers
 
 * `Axioms/PseudoIntersectionTower` proves the Malliaris–Shelah equality

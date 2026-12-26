@@ -23,8 +23,10 @@ open Set Cardinal Ordinal Order
 
 namespace TopologyByExample.CardinalCharacteristics.TowerArgument
 
-private theorem large_initial {α : Type} [LinearOrder α] [WellFoundedLT α]
-    {κ : Cardinal.{0}} (h : κ < #α) : ∃ x : α, κ ≤ #(Iio x) := by
+universe u
+
+private theorem large_initial {α : Type u} [LinearOrder α] [WellFoundedLT α]
+    {κ : Cardinal.{u}} (h : κ < #α) : ∃ x : α, κ ≤ #(Iio x) := by
   have ht : κ.ord < typeLT α := (ord_lt_ord.2 h).trans_le (ord_le_type LT.lt)
   let x : α := enum LT.lt ⟨κ.ord, ht⟩
   have he : #(Iio x) = (typein LT.lt x).card := (card_typein (r := LT.lt) x).symm
@@ -32,7 +34,7 @@ private theorem large_initial {α : Type} [LinearOrder α] [WellFoundedLT α]
 
 /-- For every labelling some pair of equally labelled vertices has colour at least their
 common label. The two directions of an edge may have different colours. -/
-theorem pair_colours {α : Type} {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) (hα : κ < #α) :
+theorem pair_colours {α : Type u} {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) (hα : κ < #α) :
     ∃ q : α → α → κ.ord.ToType, ∀ f : α → κ.ord.ToType,
       ∃ i j, i ≠ j ∧ f i = f j ∧ f i ≤ q i j := by
   classical
