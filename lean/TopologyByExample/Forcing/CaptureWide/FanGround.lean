@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CaptureWide.TestTransfer
 public import TopologyByExample.Forcing.CaptureWide.FanTransfer
 public import TopologyByExample.Forcing.Capture.PredictionStep
+import TopologyByExample.Forcing.Boolean.LiftOrder
 
 /-!
 # Fan systems and filter requirements in paired extensions
@@ -88,10 +89,7 @@ theorem poset_eq (k : FixedCounts V W) (he : ∀ t ∈ finSeqs ZFSet.omega, J.fa
     ext T
     rw [mem_trees, mem_trees, tree_iff k]
     exact and_congr_right fun h ↦ exists_congr fun _ ↦ stem_iff he h.2.1
-  apply CaptureWide.poset_eq
-  · exact ht
-  · exact congrArg (fun Y ↦ ZFSet.pairSep (fun p q ↦ p ⊆ q) Y Y) ht
-  rfl
+  exact ForcingPoset.ofInclusion_eq_lift k.sub ht
 
 end CaptureFan.System
 

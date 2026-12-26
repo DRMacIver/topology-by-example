@@ -13,6 +13,7 @@ import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.CapturePatterns.Chain
 import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.CaptureStart.Prepared
+import TopologyByExample.Forcing.Boolean.LiftOrder
 
 /-!
 # Factoring the symmetric preparation into tokens, discrete slots, and the prediction plan
@@ -149,17 +150,7 @@ theorem prep_eq_of_noNew {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveMo
         hno_c _ (assignments_mem hDV) a ham has hac, hcoh⟩
     · rintro ⟨ham, has, hac, hcoh⟩
       exact ⟨hsub ham, has, ⟨hac.choose, hsub hac.choose_spec.1, hac.choose_spec.2⟩, hcoh⟩
-  have hL_eq : (prep (hsub hDV) false).le = ((prep hDV false).lift (N := W) hsub).le := by
-    ext z
-    simp only [prep, extensions, ForcingPoset.lift, ZFSet.mem_pairSep, hP_eq]
-  have hP' : (prep (hsub hDV) false).P = ((prep hDV false).lift (N := W) hsub).P := hP_eq
-  have h1 : (prep (hsub hDV) false).one = ((prep hDV false).lift (N := W) hsub).one := rfl
-  dsimp only
-  cases h : prep (hsub hDV) false
-  cases h' : (prep hDV false).lift (N := W) hsub
-  simp only [h, h'] at hP' hL_eq h1
-  subst hP'; subst hL_eq; subst h1
-  rfl
+  exact ForcingPoset.ofExtension_eq_lift hsub hP_eq
 
 /-- Swap the factors of a product generic. -/
 theorem swap_prod_generic {P Q : ForcingPoset M.carrier}
