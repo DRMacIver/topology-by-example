@@ -61,6 +61,13 @@ theorem apply_eq_apply {R : Type} [TopologicalSpace R] [T1Space R]
     (x y : Space κ) : f x = f y :=
   (construction (le_max_right κ ℵ₀)).constant R hR f hf x y
 
+/-- On the countably bounded example all continuous maps to T₁ spaces of
+countable pseudocharacter are constant. -/
+theorem countable_apply_eq_apply {R : Type} [TopologicalSpace R] [T1Space R]
+    (hR : pseudocharacter R ≤ ℵ₀) (f : Space ℵ₀ → R) (hf : Continuous f)
+    (x y : Space ℵ₀) : f x = f y :=
+  apply_eq_apply ℵ₀ (hR.trans (le_max_left _ _)) f hf x y
+
 instance : StronglyConnectedSpace (Space κ) where
   apply_eq_apply f := apply_eq_apply κ
     ((pseudocharacter_eq_aleph0_iff.2 fun _ ↦ isClosed_singleton.isGδ).trans_le
