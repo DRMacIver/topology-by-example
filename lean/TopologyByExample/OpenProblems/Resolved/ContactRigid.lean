@@ -110,14 +110,17 @@ private theorem finite_of_isolated [TopologicalSpace X] {F : Set (Ultrafilter X)
     hk.inter_right hclosed).finite hd)
 
 /-- The refinement realises the action, optionally retaining a prescribed
-convergent set whose translated points eventually carry second colour zero. -/
-public theorem decorated_coarse
+convergent set whose translated points eventually carry second colour zero.
+The refinement preserves density of every previously open dense set. -/
+public theorem decorated_dense
     {D : Set X} {c : X → Color} (r : Rich G c D) (sep : Separates G c)
     (trans : ∀ x y : X, ∃ g : G, g • x = y)
     (x₀ : X) (S : Set X)
     (conv : ∀ U ∈ @nhds X (coarse G c) x₀, (S \ U).Finite)
     (avoid : ∀ g : G, (S \ {x | (c (g • x)).2 = 0}).Finite) :
-    ∃ (t : TopologicalSpace X), t ≤ coarse G c ∧ T2Space X ∧ PreconnectedSpace X ∧
+    ∃ (t : TopologicalSpace X), t ≤ coarse G c ∧
+      (∀ U : Set X, @IsOpen X (coarse G c) U → @Dense X (coarse G c) U → Dense U) ∧
+      T2Space X ∧ PreconnectedSpace X ∧
       (∀ g : G, Continuous (fun x : X ↦ g • x)) ∧
       (∀ e : X ≃ₜ X, ∃ g : G, ∀ x, e x = g • x) ∧
       (∀ g : G, g ≠ 1 → Contact X {x | g • x ≠ x}) ∧
@@ -169,7 +172,14 @@ public theorem decorated_coarse
     exact mem_of_superset he fun x hx ↦ by
       change (c x).2 ≠ 2; rw [show (c x).2 = 0 from hx]; decide
   have contact := coarse_contact r
-  refine ⟨ThinTopology.topology F, fun _ hu ↦ ThinTopology.isOpen F hu,
+  have dense (U : Set X) (ho : IsOpen U) (hd : Dense U) :
+      @Dense X (ThinTopology.topology F) U := by
+    have he := ThinTopology.closure_eq F hits ho (ThinTopology.large_univ F)
+    rw [inter_univ] at he
+    intro x
+    rw [he]
+    exact hd x
+  refine ⟨ThinTopology.topology F, fun _ hu ↦ ThinTopology.isOpen F hu, dense,
     ThinTopology.t2 F, connected_refinement contact hits,
     fun g ↦ ThinTopology.continuous F (coarse_shift c g) (stable g),
     rigidity_moved (R := Eq) ⟨fun _ ↦ rfl, Eq.symm, Eq.trans⟩
@@ -202,6 +212,23 @@ public theorem decorated_coarse
         simp [b, Function.comp_def]
     exact (Ultrafilter.nonempty_of_mem hu |>.ne_empty he).elim
   exact finite_of_isolated free iso' hk
+
+/-- The refinement realises the action, optionally retaining a prescribed
+convergent set whose translated points eventually carry second colour zero. -/
+public theorem decorated_coarse
+    {D : Set X} {c : X → Color} (r : Rich G c D) (sep : Separates G c)
+    (trans : ∀ x y : X, ∃ g : G, g • x = y)
+    (x₀ : X) (S : Set X)
+    (conv : ∀ U ∈ @nhds X (coarse G c) x₀, (S \ U).Finite)
+    (avoid : ∀ g : G, (S \ {x | (c (g • x)).2 = 0}).Finite) :
+    ∃ (t : TopologicalSpace X), t ≤ coarse G c ∧ T2Space X ∧ PreconnectedSpace X ∧
+      (∀ g : G, Continuous (fun x : X ↦ g • x)) ∧
+      (∀ e : X ≃ₜ X, ∃ g : G, ∀ x, e x = g • x) ∧
+      (∀ g : G, g ≠ 1 → Contact X {x | g • x ≠ x}) ∧
+      Contact X D ∧ IsCompact (insert x₀ S) ∧ IsOpen {x | (c x).2 ≠ 2} ∧
+      (S = ∅ → ∀ K : Set X, IsCompact K → K.Finite) := by
+  obtain ⟨t, le, -, h⟩ := decorated_dense r sep trans x₀ S conv avoid
+  exact ⟨t, le, h⟩
 
 /-- The refinement realises the action, optionally retaining a prescribed
 convergent set whose translated points eventually carry second colour zero. -/
