@@ -2,6 +2,7 @@
 value: true
 status: lean
 lean: instance
+lean_proof: TopologyByExample.RationalTree.quotientHomeomorph.injective.countable
 ---
 For each $k\le n$ there are only countably many histories of level $n$
 supported on $\{k,\ldots,n\}$, a finite product of countable sets.

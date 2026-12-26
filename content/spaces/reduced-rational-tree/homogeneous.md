@@ -1,7 +1,9 @@
 ---
 value: true
 status: lean
-lean: instance
+lean: TopologyByExample.Homeomorph.homogeneousSpace_iff
+lean_proof: >-
+  (TopologyByExample.Homeomorph.homogeneousSpace_iff TopologyByExample.RationalTree.quotientHomeomorph).mpr inferInstance
 ---
 Write $o_n$ for the vertex at level $n$ with every label zero.
 A shift by $d\in\mathbb Z$ adds $d$ to the level and replaces $a_i$

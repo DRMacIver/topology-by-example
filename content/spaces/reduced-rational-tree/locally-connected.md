@@ -2,6 +2,9 @@
 value: false
 status: lean
 lean: TopologyByExample.ReducedRationalTree.not_locallyConnected
+lean_proof: >-
+  fun h ↦ TopologyByExample.ReducedRationalTree.not_locallyConnected
+  ((TopologyByExample.Homeomorph.locallyConnectedSpace_iff TopologyByExample.RationalTree.quotientHomeomorph).mp h)
 ---
 Take the all-zero vertex of level zero and its sector $S(0,0,\mathbb Q)$.
 On this sector the map $(m,b)\mapsto b_0$ is continuous, since the

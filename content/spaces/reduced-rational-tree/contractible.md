@@ -1,7 +1,9 @@
 ---
 value: true
 status: lean
-lean: instance
+lean: TopologyByExample.Homeomorph.contractibleSpace_iff
+lean_proof: >-
+  (TopologyByExample.Homeomorph.contractibleSpace_iff TopologyByExample.RationalTree.quotientHomeomorph).mpr inferInstance
 ---
 Let $o_k$ have level $k$ and all labels zero. For $x=(n,a)$ take the
 largest integer $k\le 0$ with $k<n$ and $a_i=0$ for $i\le k$. Such

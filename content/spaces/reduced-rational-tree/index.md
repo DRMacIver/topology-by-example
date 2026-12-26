@@ -1,11 +1,18 @@
 ---
 name: Tree of rational choices
-construction: base
+construction:
+  operator: kolmogorov-quotient
+  args: [rational-tree]
 conditions:
-  - {condition: nonempty, status: lean, lean: instance}
+  - condition: nonempty
+    status: lean
+    lean: instance
+    lean_proof: >-
+      ⟨TopologyByExample.RationalTree.quotientHomeomorph.symm
+      (TopologyByExample.ReducedRationalTree.origin 0)⟩
 lean:
-  type: TopologyByExample.ReducedRationalTree
-  module: TopologyByExample.Spaces.ReducedRationalTree
+  type: SeparationQuotient TopologyByExample.RationalTree
+  module: TopologyByExample.Spaces.RationalTreeQuotient
 forms:
   subject: the tree of rational choices
 ---
@@ -28,6 +35,11 @@ At a point of $S(n,a,U)$ of higher level, even
 the sector allowing every last label stays in $S(n,a,U)$.
 
 ## Description
+
+Erasing labels above the current level in the
+[rational tree](../rational-tree/index.md) gives this space as its
+[Kolmogorov quotient](../../theorems/rational-tree-quotient.md)
+and as a [deformation retract](../../theorems/rational-tree-deformation.md).
 
 The tree is [countable](countable.md), [$T_0$](t0.md) and
 [homogeneous](homogeneous.md). Common ancestors give a

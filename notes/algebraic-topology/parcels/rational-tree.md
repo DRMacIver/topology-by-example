@@ -33,4 +33,13 @@ different zeroth labels. Thus there is no connected neighbourhood inside
 this sector. This argument even rules out closed connected neighbourhoods
 there. The level shift by one has no fixed point.
 
+An overlapping catalogue solution uses all finitely supported sequences,
+including arbitrary labels above the current level. The tree in this note
+is exactly its Kolmogorov quotient. Clear the unused labels, and include
+the resulting sequences by padding with zeros. Cones pull back to cones
+in both directions, so both maps are continuous. Clearing the labels and
+padding again leaves every open membership unchanged, hence gives the
+identity in the separation quotient. This also gives a homotopy
+equivalence by specialisation.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
