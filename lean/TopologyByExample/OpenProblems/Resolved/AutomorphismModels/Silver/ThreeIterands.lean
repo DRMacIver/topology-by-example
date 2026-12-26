@@ -128,6 +128,14 @@ noncomputable abbrev silverMix (A B C : CSIterSpec M (aleph2In M.carrier)) (hT :
     CSIterSpec M (aleph2In M.carrier) :=
   alternate (limitMix (mix A (silverSpec M) hT) B) C
 
+/-- A property which all four iterands have holds at each stage. -/
+theorem silverMix_stage (hT : T ∈ M.carrier) (hA : Supplies A Φ) (hS : Supplies (silverSpec M) Φ)
+    (hB : Supplies B Φ) (hC : Supplies C Φ) {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier)
+    {K : Set ZFSet.{u}} (hK : IsGeneric (csIterPoset M (silverMix A B C hT)
+      (ZFSet.mem_insert_of_mem _ hγ)) K) :
+    Φ (M.extend _ hK) ((csIterStageQ M (silverMix A B C hT) hγ).eval hK) :=
+  alternate_stage (supplies_limitMix (supplies_mix hT hA hS) hB) hC hγ hK
+
 /-- The first iterand occurs cofinally. -/
 theorem cofinally_silverMix_left (hT : T ∈ M.carrier) (hTr : letI := M.model
     Reaching M.carrier T) (h : Supplies A Φ) : Cofinally (silverMix A B C hT) Φ := by

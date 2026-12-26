@@ -92,27 +92,6 @@ variable {Ψ : CTM.{u} → Prop}
 @[expose] def HasJointIterands (Ψ : CTM.{u} → Prop) : Prop :=
   ∃ M : CTM.{u}, IsGround M.carrier true ∧ ∃ J, JointIterand M J Ψ
 
-/-- The forcing with promises is used cofinally often if it is used at the even stages which are not
-limits. -/
-private theorem promiseStages_nonlimit {M : CTM.{u}} (hκ : aleph2In M.carrier ∈ M.carrier)
-    (ho : ZFSet.IsOrdinal (aleph2In M.carrier)) (J : CSIterSpec M (aleph2In M.carrier))
-    {B : CSIterSpec M (aleph2In M.carrier)} :
-    PromiseStages (alternate (limitMix J (promiseSpec M hκ ho)) B)
-      (ZFSet.sep (· ∉ limits (aleph2In M.carrier)) (evens (aleph2In M.carrier))) := by
-  have hL := limits_mem (V := M.carrier) hκ
-  refine .of_eq (sep_mem_of_definable (by zfdef) (evens_mem hκ)) (fun α hα ↦ ?_) hκ ho
-    fun β hβ ↦ ?_
-  · obtain ⟨γ, hγ, hαγ, hl⟩ := exists_limit_stage hα
-    have hsucc := (isLimitOrdinal_aleph2In (M := M.carrier)).2.2
-    have h1 := hsucc γ hγ
-    have h2 := hsucc _ h1
-    refine ⟨_, h2, ZFSet.mem_sep.mpr ⟨(succ_mem_evens h1 h2).mpr fun h ↦
-      (succ_mem_evens hγ h1).mp h (mem_evens_of_isLimitOrdinal hγ hl), fun h ↦
-        ZFSet.mem_irrefl _ ((ZFSet.mem_sep.mp h).2.2.2 _ (ZFSet.mem_insert _ _))⟩,
-      fun x hx ↦ ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert_of_mem _ (hαγ hx))⟩
-  · obtain ⟨he, hl⟩ := ZFSet.mem_sep.mp hβ
-    simp only [alternate, limitMix, mix, ite_eq_right hl, ite_eq_left he, and_self]
-
 /-- The common part of the models with one iterand. -/
 private theorem exists_model (h : HasJointIterands Ψ) {s b d c n B P : Bool}
     (A : ∀ M : CTM.{u}, CSIterSpec M (aleph2In M.carrier))
@@ -280,7 +259,7 @@ theorem exists_promise_joint : ∃ N : CTM.{u},
       hCH (hJ.supplies (Φ := fun N Q ↦ RowPreserving N.carrier Q) (fun _ _ h ↦ h.rowPreserving)
         (supplies_promise_rowPreserving M _ _)) hG))
   · exact iff_of_false Bool.false_ne_true (not_closedPartitionIn_of_avoiding
-      ((promiseStages_nonlimit _ _ _).avoiding hCH hAll hG))
+      ((promiseStages_nonlimit _ _ _ _).avoiding hCH hAll hG))
   · exact hJ.unseparatedStepsIn hCH (supplies_promise_isPicIn M _ _)
       ((supplies_promise_rowPreserving M _ _).mono fun _ _ h ↦ .inl h) hG
 
@@ -450,6 +429,6 @@ theorem exists_promise_wide_joint : ∃ N : CTM.{u},
   · exact iff_of_true rfl (hAll.not_meagreUniformity hCH hG
       (supplies_wide_makesMeagre M _ _).cofinally_limitSucc)
   · exact iff_of_false Bool.false_ne_true (not_closedPartitionIn_of_avoiding
-      ((promiseStages_nonlimit _ _ _).avoiding hCH hAll hG))
+      ((promiseStages_nonlimit _ _ _ _).avoiding hCH hAll hG))
 
 end TopologyByExample.Forcing.FarRelationRows

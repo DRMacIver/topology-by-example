@@ -13,12 +13,10 @@ import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.LaverAlternation.Souslin
 import TopologyByExample.Forcing.ProperModels.Assembly
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.TrivialInPowerRows.Ground
-import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Silver.Collapse
-import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Silver.ThreeIterands
 import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Silver.LaverEscape
 import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Silver.LaverRandomSteps
 import TopologyByExample.Forcing.TrivialMiller.Values
+import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Silver.Iterand
 
 /-!
 # Trivial automorphisms with Borel's conjecture and `𝔰 = ℵ₁ < 𝔟`
@@ -52,61 +50,28 @@ open Forcing.CreatureModel Forcing.RowHitting Forcing.TrivialMiller
 open TopologyByExample.Forcing.BranchingTower
 open Forcing.RandomPoint Forcing.LaverHitting
 
-variable {M : CTM.{u}} {T : ZFSet.{u}}
-
-/-- The iterands at the even stages satisfy the isomorphism condition. -/
-private theorem supplies_even_isPicIn' (hT : T ∈ M.carrier) :
-    Supplies (limitMix (mix (randomSpec M) (silverSpec M) hT) (laverIterSpec M))
-      fun N Q ↦ IsPicIn N.carrier Q :=
-  supplies_limitMix (Φ := fun N Q ↦ IsPicIn N.carrier Q)
-    (supplies_mix hT (supplies_random_isPicIn M) supplies_silver_isPicIn)
-    (supplies_laver.mono fun _ _ h ↦ h ▸ isPicIn_laver)
-
-/-- The invariants of the last model. -/
-private theorem invariantValues_laver (hCH : CHIn M.carrier) (hT : T ∈ M.carrier)
-    {C : CSIterSpec M (aleph2In M.carrier)} (hC : Supplies C fun N Q ↦ IsPicIn N.carrier Q)
-    (hCs : ∀ {ι r O J : ZFSet.{u}} {U : ZFSet.{u} → Set ℕ}, RandomGuess.IsGround M.carrier ι r U →
-      (∀ T ∈ pointSystems M.carrier U, T.Merges O J) →
-        Supplies C (TrivialMiller.PointSteps M.carrier U O J))
-    (hCl : Supplies C StageSteps) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (csIterPoset M (silverMix (randomSpec M) (laverIterSpec M) C hT)
-      (ZFSet.mem_insert _ _)) G) :
-    letI := (M.extend _ hG).model
-    InvariantValues (M.extend _ hG).carrier true true true false true true false := by
-  have := (M.extend _ hG).model
-  have hAll : AllPic (silverMix (randomSpec M) (laverIterSpec M) C hT) :=
-    allPic_alternate (supplies_even_isPicIn' hT) hC
+/-- The values in the last model, if the iterand `C` has the one-step properties for the points of
+the ground model and for all points. -/
+private theorem givesValues {C : Iterands.{u}}
+    (hCs : ∀ (M : CTM.{u}) {ι r O J : ZFSet.{u}} {U : ZFSet.{u} → Set ℕ},
+      RandomGuess.IsGround M.carrier ι r U → (∀ T ∈ pointSystems M.carrier U, T.Merges O J) →
+        Supplies (C M) (TrivialMiller.PointSteps M.carrier U O J))
+    (hCl : ∀ M, Supplies (C M) StageSteps) :
+    GivesValues randomSpec (fun M ↦ laverIterSpec M) C true true true false true true false := by
+  intro M T hT hCH _ hAll G hG
   obtain ⟨ι, r, U, h⟩ := RandomGuess.exists_isGround hCH
   obtain ⟨O, hO, J, hJ, hm⟩ := exists_merges_points M.carrier U
   obtain ⟨p, hp, hL⟩ := exists_groundSteps_laver h O J
-  have hs := splittingNumber_of_steps h hO hJ hp hm hAll.proper (fun _ hγ _ hK ↦
-    alternate_stage (supplies_limitMix (supplies_mix hT
-      ((supplies_random_pointSteps h hm).mono fun _ _ ↦ groundSteps_of_pointSteps)
-      ((supplies_silver_pointSteps h hm).mono fun _ _ ↦ groundSteps_of_pointSteps))
-      (supplies_laver.mono fun N _ h ↦ h ▸ hL N))
-      ((hCs h hm).mono fun _ _ ↦ groundSteps_of_pointSteps) hγ hK) hG
+  have hs := splittingNumber_of_steps h hO hJ hp hm hAll.proper (fun _ hγ _ hK ↦ silverMix_stage hT
+    ((supplies_random_pointSteps h hm).mono fun _ _ ↦ groundSteps_of_pointSteps)
+    ((supplies_silver_pointSteps h hm).mono fun _ _ ↦ groundSteps_of_pointSteps)
+    (supplies_laver.mono fun N _ h ↦ h ▸ hL N)
+    ((hCs M h hm).mono fun _ _ ↦ groundSteps_of_pointSteps) hγ hK) hG
   have hB := borelIn_of_steps hCH hAll supplies_laver.cofinally_nonlimit (fun _ hγ _ hK ↦
-    alternate_stage (supplies_limitMix (supplies_mix hT supplies_random_stageSteps
-      supplies_silver_stageSteps) supplies_laver_stageSteps) hCl hγ hK) hG
+    silverMix_stage hT supplies_random_stageSteps supplies_silver_stageSteps
+      supplies_laver_stageSteps (hCl M) hγ hK) hG
   exact .of_laver hs
     (hAll.not_bounding hCH hG supplies_laver_addsDominating.cofinally_nonlimit) hB
-
-/-- The automorphisms in the last model. -/
-private theorem automorphismsInducedIn_laver (hCH : CHIn M.carrier) (hT : T ∈ M.carrier)
-    (h1 : letI := M.model
-      Reaching M.carrier T)
-    (h2 : letI := M.model
-      Reaching M.carrier (aleph2In M.carrier \ T)) {C : CSIterSpec M (aleph2In M.carrier)}
-    (hC : Supplies C fun N Q ↦ IsPicIn N.carrier Q)
-    (hCk : Supplies C fun N Q ↦ KeepsEscape N.carrier Q) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (csIterPoset M (silverMix (randomSpec M) (laverIterSpec M) C hT)
-      (ZFSet.mem_insert _ _)) G) :
-    letI := (M.extend _ hG).model
-    AutomorphismsInducedIn (M.extend _ hG).carrier :=
-  automorphismsInducedIn_silverMix hCH hT h1 h2 (supplies_random_isPicIn M)
-    (supplies_random_keepsEscape M) ((supplies_random_separable M).mono fun _ _ h ↦ h.catching)
-    (supplies_laver.mono fun _ _ h ↦ h ▸ isPicIn_laver)
-    (supplies_laver.mono fun _ _ h ↦ h ▸ laverPoset_keepsEscape) hC hCk hG
 
 /-- **Trivial automorphisms with Borel's conjecture and `𝔰 = ℵ₁ < 𝔟`, without Souslin trees.** A
 model of `𝔠 = ℵ₂` with `𝔰 = cov(ℳ) = ℵ₁` and `𝔟 = 𝔡 = non(ℳ) = ℵ₂`, with either value of
@@ -115,32 +80,13 @@ holds and each automorphism of the subsets of `ω` modulo finite sets is induced
 finite rows. -/
 theorem exists_noTree_laver_random (power : Bool) : ∃ N : CTM.{u}, letI := N.model
     (UniverseProfile.withoutTree power true true true false true true false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier := by
-  suffices h : ∃ N : CTM.{u}, letI := N.model
-      (UniverseProfile.withoutTree true true true true false true true false).Holds N.carrier ∧
-        ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier by
-    cases power
-    · obtain ⟨W, h, hc, ha⟩ := h
-      exact exists_collapse_automorphismsInduced W rfl h hc ha
-    · exact h
-  obtain ⟨M, hM, T, hT, h1, h2⟩ := exists_isGround_split.{u}
-  have hCH := hM.ch
-  have hR := supplies_treePoset_isPicIn (M := M) aleph2In_mem isOrdinal_aleph2In
-  have hDa : Supplies (limitMix (mix (randomSpec M) (silverSpec M) hT) (laverIterSpec M))
-      AddsReal :=
-    supplies_limitMix (supplies_mix hT
-      ((supplies_random_makesMeagre M).mono fun _ _ ↦ addsReal_of_makesMeagre)
-      (supplies_silver_addsSplitting.mono fun _ _ h ↦ h.addsReal))
-      (supplies_laver.mono fun N _ h ↦ h ▸ addsReal_laver N)
-  obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (souslinFree
-    (limitMix (mix (randomSpec M) (silverSpec M) hT) (laverIterSpec M))) (ZFSet.mem_insert _ _))
-    (ForcingPoset.one_mem_P _)
-  obtain ⟨hc, hp, hS, hQ⟩ := souslinFree_spec hCH (hM.large rfl) (supplies_even_isPicIn' hT) hDa hG
-  exact ⟨M.extend _ hG, UniverseProfile.holds_withoutTree
-    ((invariantValues_laver hCH hT hR (fun h _ ↦ supplies_treePoset_pointSteps h _ _)
-      (supplies_treePoset_stageSteps _ _) hG).cell_withoutTree true hc (iff_of_true rfl hp)) hS hQ,
-    hc, automorphismsInducedIn_laver hCH hT h1 h2 hR
-      ((supplies_treePoset_rowPreserving _ _).mono fun _ _ h ↦ h.keepsEscape) hG⟩
+      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier :=
+  exists_noTree_of_iterand isCatcher_random
+    (givesValues (fun _ _ _ _ _ _ h _ ↦ supplies_treePoset_pointSteps h _ _)
+      fun _ ↦ supplies_treePoset_stageSteps _ _)
+    (fun _ ↦ supplies_laver.mono fun _ _ h ↦ h ▸ isPicIn_laver)
+    (fun _ ↦ supplies_laver.mono fun _ _ h ↦ h ▸ laverPoset_keepsEscape)
+    (fun _ ↦ supplies_laver.mono fun N _ h ↦ h ▸ addsReal_laver N) power
 
 /-- **Trivial automorphisms with Borel's conjecture and `𝔰 = ℵ₁ < 𝔟`, and with a Souslin tree.** A
 model of `𝔠 = ℵ₂` with `𝔰 = cov(ℳ) = ℵ₁` and `𝔟 = 𝔡 = non(ℳ) = ℵ₂`, with either value of
@@ -149,36 +95,12 @@ holds and each automorphism of the subsets of `ω` modulo finite sets is induced
 finite rows. -/
 theorem exists_tree_laver_random (power : Bool) : ∃ N : CTM.{u}, letI := N.model
     (UniverseProfile.withTree power true true true false true true false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier := by
-  suffices h : ∃ N : CTM.{u}, letI := N.model
-      (UniverseProfile.withTree true true true true false true true false).Holds N.carrier ∧
-        ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier by
-    cases power
-    · obtain ⟨W, h, hc, ha⟩ := h
-      exact exists_collapse_automorphismsInduced W rfl h hc ha
-    · exact h
-  obtain ⟨M, hM, T, hT, h1, h2⟩ := exists_isGround_split.{u}
-  have hCH := hM.ch
-  have hs := supplies_random_preservesSouslin M
-  have hDs := supplies_limitMix (supplies_mix hT hs supplies_silver_preservesSouslin)
-    (supplies_laver.mono fun N _ h ↦ h ▸ LaverAlternation.preservesSouslin_laver N)
-  have hC := supplies_random_isPicIn M
-  have hAll : AllPic (silverMix (randomSpec M) (laverIterSpec M) (randomSpec M) hT) :=
-    allPic_alternate (supplies_even_isPicIn' hT) hC
-  obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (silverMix (randomSpec M) (laverIterSpec M)
-    (randomSpec M) hT) (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
-  have hc := hAll.continuumEqAleph2In hCH hG (cofinally_silverMix_left hT h1
-    ((supplies_random_makesMeagre M).mono fun _ _ ↦ addsReal_of_makesMeagre))
-  have hp := hAll.not_powerAleph1EqContinuumIn hCH hG (hM.large rfl)
-  obtain ⟨S, hSM, hS⟩ := diamondIn_implies_existsBinarySouslinTreeIn hM.diamond
-  have hSG := souslin_iteration_of_step hAll.proper (fun γ hγ K hK H hH ↦
-    alternate_stage hDs hs hγ hK H hH S (subset_genericExtension _ hK.one_mem hSM))
-      hSM hS _ (ZFSet.mem_insert _ _) G hG
-  exact ⟨M.extend _ hG, UniverseProfile.holds_of_power
-    ((invariantValues_laver hCH hT hC supplies_random_pointSteps supplies_random_stageSteps
-      hG).cell_withTree true hc (iff_of_true rfl hp))
-      ⟨S, subset_genericExtension _ hG.one_mem hSM, hSG⟩, hc,
-    automorphismsInducedIn_laver hCH hT h1 h2 hC (supplies_random_keepsEscape M) hG⟩
+      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier :=
+  exists_tree_of_iterand isCatcher_random
+    (givesValues (fun _ _ _ _ _ _ ↦ supplies_random_pointSteps) fun _ ↦ supplies_random_stageSteps)
+    (fun _ ↦ supplies_laver.mono fun _ _ h ↦ h ▸ isPicIn_laver)
+    (fun _ ↦ supplies_laver.mono fun _ _ h ↦ h ▸ laverPoset_keepsEscape)
+    (fun _ ↦ supplies_laver.mono fun N _ h ↦ h ▸ LaverAlternation.preservesSouslin_laver N) power
 
 assert_standard_axioms exists_noTree_laver_random
 assert_standard_axioms exists_tree_laver_random

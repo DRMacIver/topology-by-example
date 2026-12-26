@@ -13,11 +13,9 @@ import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
 import TopologyByExample.Forcing.ProperModels.Assembly
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.TrivialInPowerRows.Ground
-import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Silver.Collapse
-import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Silver.ThreeIterands
 import TopologyByExample.Forcing.BranchingTower.RandomReal
 import TopologyByExample.Forcing.TrivialMiller.Values
+import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Silver.Iterand
 
 /-!
 # Trivial automorphisms with `𝔟 = cov(ℳ) = ℵ₁` and large `𝔡` and `non(ℳ)`
@@ -50,54 +48,22 @@ open Forcing.PartitionForcing.Different Forcing.TrivialInPowerRows Forcing.Silve
 open Forcing.CreatureModel Forcing.RowHitting Forcing.TrivialMiller
 open TopologyByExample.Forcing.BranchingTower
 
-variable {M : CTM.{u}} {T : ZFSet.{u}}
-
-/-- The iterands at the even stages satisfy the isomorphism condition. -/
-private theorem supplies_even_isPicIn' (hT : T ∈ M.carrier) :
-    Supplies (limitMix (mix (randomSpec M) (silverSpec M) hT) (millerIterSpec M))
-      fun N Q ↦ IsPicIn N.carrier Q :=
-  supplies_limitMix (Φ := fun N Q ↦ IsPicIn N.carrier Q)
-    (supplies_mix hT (supplies_random_isPicIn M) supplies_silver_isPicIn)
-    (supplies_miller.mono fun _ _ h ↦ h ▸ isPicIn_miller)
-
-/-- The invariants of the last model. -/
-private theorem invariantValues_miller (hCH : CHIn M.carrier) (hT : T ∈ M.carrier)
-    (h1 : letI := M.model
-      Reaching M.carrier T) {C : CSIterSpec M (aleph2In M.carrier)}
-    (hC : Supplies C fun N Q ↦ IsPicIn N.carrier Q)
-    (hCs : ∀ {ι r O J : ZFSet.{u}} {U : ZFSet.{u} → Set ℕ}, RandomGuess.IsGround M.carrier ι r U →
-      (∀ T ∈ pointSystems M.carrier U, T.Merges O J) → Supplies C (PointSteps M.carrier U O J))
-    (hCi : Supplies C (PreservesIntervals M)) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (csIterPoset M (silverMix (randomSpec M) (millerIterSpec M) C hT)
-      (ZFSet.mem_insert _ _)) G) :
-    letI := (M.extend _ hG).model
-    InvariantValues (M.extend _ hG).carrier true false true false true false false := by
-  have := (M.extend _ hG).model
-  exact invariantValues_of_steps hCH (allPic_alternate (supplies_even_isPicIn' hT) hC)
-    (fun h hm _ hγ _ hK ↦ alternate_stage (supplies_limitMix (supplies_mix hT
-      (supplies_random_pointSteps h hm) (supplies_silver_pointSteps h hm))
-      (supplies_miller_pointSteps h hm)) (hCs h hm) hγ hK)
-    (fun _ hγ _ hK ↦ alternate_stage (supplies_limitMix (supplies_mix hT
-      supplies_random_intervals supplies_silver_intervals) supplies_miller_intervals) hCi hγ hK)
+/-- The values in the last model, if the iterand `C` has the one-step properties for points and for
+sets of intervals. -/
+private theorem givesValues {C : Iterands.{u}}
+    (hCs : ∀ (M : CTM.{u}) {ι r O J : ZFSet.{u}} {U : ZFSet.{u} → Set ℕ},
+      RandomGuess.IsGround M.carrier ι r U → (∀ T ∈ pointSystems M.carrier U, T.Merges O J) →
+        Supplies (C M) (PointSteps M.carrier U O J))
+    (hCi : ∀ M, Supplies (C M) (PreservesIntervals M)) :
+    GivesValues randomSpec (fun M ↦ millerIterSpec M) C true false true false true false false := by
+  intro M T hT hCH h1 hAll G hG
+  exact invariantValues_of_steps hCH hAll
+    (fun h hm _ hγ _ hK ↦ silverMix_stage hT (supplies_random_pointSteps h hm)
+      (supplies_silver_pointSteps h hm) (supplies_miller_pointSteps h hm) (hCs M h hm) hγ hK)
+    (fun _ hγ _ hK ↦ silverMix_stage hT supplies_random_intervals supplies_silver_intervals
+      supplies_miller_intervals (hCi M) hγ hK)
     (cofinally_silverMix_left hT h1 (supplies_random_makesMeagre M))
     supplies_miller_addsUnbounded.cofinally_nonlimit hG
-
-/-- The automorphisms in the last model. -/
-private theorem automorphismsInducedIn_miller (hCH : CHIn M.carrier) (hT : T ∈ M.carrier)
-    (h1 : letI := M.model
-      Reaching M.carrier T)
-    (h2 : letI := M.model
-      Reaching M.carrier (aleph2In M.carrier \ T)) {C : CSIterSpec M (aleph2In M.carrier)}
-    (hC : Supplies C fun N Q ↦ IsPicIn N.carrier Q)
-    (hCk : Supplies C fun N Q ↦ KeepsEscape N.carrier Q) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (csIterPoset M (silverMix (randomSpec M) (millerIterSpec M) C hT)
-      (ZFSet.mem_insert _ _)) G) :
-    letI := (M.extend _ hG).model
-    AutomorphismsInducedIn (M.extend _ hG).carrier :=
-  automorphismsInducedIn_silverMix hCH hT h1 h2 (supplies_random_isPicIn M)
-    (supplies_random_keepsEscape M) ((supplies_random_separable M).mono fun _ _ h ↦ h.catching)
-    (supplies_miller.mono fun _ _ h ↦ h ▸ isPicIn_miller)
-    (supplies_miller.mono fun _ _ h ↦ h ▸ rowPreserving_miller.keepsEscape) hC hCk hG
 
 /-- **Trivial automorphisms with `cov(ℳ) = 𝔟 = ℵ₁`, large `𝔡` and `non(ℳ)`, and without Souslin
 trees.** A model of `𝔠 = ℵ₂` with `𝔰 = 𝔟 = cov(ℳ) = ℵ₁` and `𝔡 = non(ℳ) = ℵ₂`, with either value of
@@ -105,32 +71,13 @@ trees.** A model of `𝔠 = ℵ₂` with `𝔰 = 𝔟 = cov(ℳ) = ℵ₁` and `
 the subsets of `ω` modulo finite sets is induced by a relation with finite rows. -/
 theorem exists_noTree_miller_random (power : Bool) : ∃ N : CTM.{u}, letI := N.model
     (UniverseProfile.withoutTree power true false true false true false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier := by
-  suffices h : ∃ N : CTM.{u}, letI := N.model
-      (UniverseProfile.withoutTree true true false true false true false false).Holds N.carrier ∧
-        ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier by
-    cases power
-    · obtain ⟨W, h, hc, ha⟩ := h
-      exact exists_collapse_automorphismsInduced W rfl h hc ha
-    · exact h
-  obtain ⟨M, hM, T, hT, h1, h2⟩ := exists_isGround_split.{u}
-  have hCH := hM.ch
-  have hR := supplies_treePoset_isPicIn (M := M) aleph2In_mem isOrdinal_aleph2In
-  have hDa : Supplies (limitMix (mix (randomSpec M) (silverSpec M) hT) (millerIterSpec M))
-      AddsReal :=
-    supplies_limitMix (supplies_mix hT
-      ((supplies_random_makesMeagre M).mono fun _ _ ↦ addsReal_of_makesMeagre)
-      (supplies_silver_addsSplitting.mono fun _ _ h ↦ h.addsReal))
-      (supplies_miller.mono fun N _ h ↦ h ▸ addsReal_miller N)
-  obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (souslinFree
-    (limitMix (mix (randomSpec M) (silverSpec M) hT) (millerIterSpec M))) (ZFSet.mem_insert _ _))
-    (ForcingPoset.one_mem_P _)
-  obtain ⟨hc, hp, hS, hQ⟩ := souslinFree_spec hCH (hM.large rfl) (supplies_even_isPicIn' hT) hDa hG
-  exact ⟨M.extend _ hG, UniverseProfile.holds_withoutTree
-    ((invariantValues_miller hCH hT h1 hR (fun h _ ↦ supplies_treePoset_pointSteps h _ _)
-      (supplies_treePoset_intervals _ _) hG).cell_withoutTree true hc (iff_of_true rfl hp)) hS hQ,
-    hc, automorphismsInducedIn_miller hCH hT h1 h2 hR
-      ((supplies_treePoset_rowPreserving _ _).mono fun _ _ h ↦ h.keepsEscape) hG⟩
+      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier :=
+  exists_noTree_of_iterand isCatcher_random
+    (givesValues (fun _ _ _ _ _ _ h _ ↦ supplies_treePoset_pointSteps h _ _)
+      fun _ ↦ supplies_treePoset_intervals _ _)
+    (fun _ ↦ supplies_miller.mono fun _ _ h ↦ h ▸ isPicIn_miller)
+    (fun _ ↦ supplies_miller.mono fun _ _ h ↦ h ▸ rowPreserving_miller.keepsEscape)
+    (fun _ ↦ supplies_miller.mono fun N _ h ↦ h ▸ addsReal_miller N) power
 
 /-- **Trivial automorphisms with `cov(ℳ) = 𝔟 = ℵ₁`, large `𝔡` and `non(ℳ)`, and with a Souslin
 tree.** A model of `𝔠 = ℵ₂` with `𝔰 = 𝔟 = cov(ℳ) = ℵ₁` and `𝔡 = non(ℳ) = ℵ₂`, with either value of
@@ -138,36 +85,12 @@ tree.** A model of `𝔠 = ℵ₂` with `𝔰 = 𝔟 = cov(ℳ) = ℵ₁` and `�
 subsets of `ω` modulo finite sets is induced by a relation with finite rows. -/
 theorem exists_tree_miller_random (power : Bool) : ∃ N : CTM.{u}, letI := N.model
     (UniverseProfile.withTree power true false true false true false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier := by
-  suffices h : ∃ N : CTM.{u}, letI := N.model
-      (UniverseProfile.withTree true true false true false true false false).Holds N.carrier ∧
-        ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier by
-    cases power
-    · obtain ⟨W, h, hc, ha⟩ := h
-      exact exists_collapse_automorphismsInduced W rfl h hc ha
-    · exact h
-  obtain ⟨M, hM, T, hT, h1, h2⟩ := exists_isGround_split.{u}
-  have hCH := hM.ch
-  have hs := supplies_random_preservesSouslin M
-  have hDs := supplies_limitMix (supplies_mix hT hs supplies_silver_preservesSouslin)
-    (supplies_miller.mono fun N _ h ↦ h ▸ preservesSouslin_miller N)
-  have hC := supplies_random_isPicIn M
-  have hAll : AllPic (silverMix (randomSpec M) (millerIterSpec M) (randomSpec M) hT) :=
-    allPic_alternate (supplies_even_isPicIn' hT) hC
-  obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (silverMix (randomSpec M) (millerIterSpec M)
-    (randomSpec M) hT) (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
-  have hc := hAll.continuumEqAleph2In hCH hG (cofinally_silverMix_left hT h1
-    ((supplies_random_makesMeagre M).mono fun _ _ ↦ addsReal_of_makesMeagre))
-  have hp := hAll.not_powerAleph1EqContinuumIn hCH hG (hM.large rfl)
-  obtain ⟨S, hSM, hS⟩ := diamondIn_implies_existsBinarySouslinTreeIn hM.diamond
-  have hSG := souslin_iteration_of_step hAll.proper (fun γ hγ K hK H hH ↦
-    alternate_stage hDs hs hγ hK H hH S (subset_genericExtension _ hK.one_mem hSM))
-      hSM hS _ (ZFSet.mem_insert _ _) G hG
-  exact ⟨M.extend _ hG, UniverseProfile.holds_of_power
-    ((invariantValues_miller hCH hT h1 hC supplies_random_pointSteps supplies_random_intervals
-      hG).cell_withTree true hc (iff_of_true rfl hp))
-      ⟨S, subset_genericExtension _ hG.one_mem hSM, hSG⟩, hc,
-    automorphismsInducedIn_miller hCH hT h1 h2 hC (supplies_random_keepsEscape M) hG⟩
+      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier :=
+  exists_tree_of_iterand isCatcher_random
+    (givesValues (fun _ _ _ _ _ _ ↦ supplies_random_pointSteps) fun _ ↦ supplies_random_intervals)
+    (fun _ ↦ supplies_miller.mono fun _ _ h ↦ h ▸ isPicIn_miller)
+    (fun _ ↦ supplies_miller.mono fun _ _ h ↦ h ▸ rowPreserving_miller.keepsEscape)
+    (fun _ ↦ supplies_miller.mono fun N _ h ↦ h ▸ preservesSouslin_miller N) power
 
 assert_standard_axioms exists_noTree_miller_random
 assert_standard_axioms exists_tree_miller_random

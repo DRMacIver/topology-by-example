@@ -47,9 +47,11 @@ open TransitiveModel ProperIteration ProperPreservation PartitionPromise
 open TrivialGluing Silver RowHitting
 
 /-- The values which the forcing with big families gives. -/
-private theorem givesValues_bigFamilies : GivesValues.{u} (fun M ↦ FilterMiller.iterSpec M)
-    false false true true true false false := by
-  intro M T hT C hCH hTr hAll hC G hG
+private theorem givesValues_bigFamilies {C : Iterands.{u}}
+    (hC : ∀ M, Supplies (C M) fun N Q ↦ RowPreserving N.carrier Q) :
+    GivesValues cohens (fun M ↦ FilterMiller.iterSpec M) C
+      false false true true true false false := by
+  intro M T hT hCH hTr hAll G hG
   have hAr := supplies_cohen_rowPreserving M aleph2In_mem isOrdinal_aleph2In
   let Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop := fun N Q ↦
     RowPreservingOn N.carrier Q columnRows lowerRight
@@ -59,8 +61,9 @@ private theorem givesValues_bigFamilies : GivesValues.{u} (fun M ↦ FilterMille
     (FilterMiller.supplies_fmPoset.mono fun _ _ h ↦ h ▸
       FilterMiller.fmPoset_rowPreservingOn directedRows lowerRight_mem)
   have hb : BoundingNumberEqAleph1In (M.extend _ hG).carrier :=
-    csIter_bounding hCH hAll.proper isLimitOrdinal_aleph2In.2.2 (fun γ hγ K hK ↦
-      alternate_stage (Φ := Φ) hD (hC.mono fun _ _ h ↦ RowPreservingFor.on (h columnRows)) hγ hK)
+    csIter_bounding hCH hAll.proper isLimitOrdinal_aleph2In.2.2 (fun _ hγ _ hK ↦
+      alternate_stage (Φ := Φ) hD
+        ((hC M).mono fun _ _ h ↦ RowPreservingFor.on (h columnRows)) hγ hK)
       (ZFSet.mem_insert _ _) hG
   have hs := hAll.not_splitting hCH hG FilterMiller.supplies_addsUnsplit.cofinally_nonlimit
   have hcov := hAll.not_meagreCovering hCH hG
@@ -77,7 +80,9 @@ induced by a relation with finite rows. -/
 theorem exists_bigFamilies_noTree_automorphismsInduced (power : Bool) : ∃ N : CTM.{u},
     (UniverseProfile.withoutTree power false false true true true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier :=
-  exists_noTree_of_iterand givesValues_bigFamilies (fun _ ↦ FilterMiller.supplies_isPicIn)
+  exists_noTree_of_iterand isCatcher_cohen
+    (givesValues_bigFamilies fun _ ↦ supplies_treePoset_rowPreserving _ _)
+    (fun _ ↦ FilterMiller.supplies_isPicIn)
     (fun _ ↦ FilterMiller.supplies_fmPoset.mono fun _ _ h ↦ h ▸ FilterMiller.fmPoset_keepsEscape)
     (fun _ ↦ FilterMiller.supplies_addsUnsplit.mono fun _ _ h ↦ h.addsReal) power
 
@@ -87,7 +92,9 @@ with a Souslin tree and without uncountable `Q`-sets, in which each automorphism
 theorem exists_bigFamilies_tree_automorphismsInduced (power : Bool) : ∃ N : CTM.{u},
     (UniverseProfile.withTree power false false true true true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier :=
-  exists_tree_of_iterand givesValues_bigFamilies (fun _ ↦ FilterMiller.supplies_isPicIn)
+  exists_tree_of_iterand isCatcher_cohen
+    (givesValues_bigFamilies fun M ↦ supplies_cohen_rowPreserving M _ _)
+    (fun _ ↦ FilterMiller.supplies_isPicIn)
     (fun _ ↦ FilterMiller.supplies_fmPoset.mono fun _ _ h ↦ h ▸ FilterMiller.fmPoset_keepsEscape)
     (fun _ ↦ FilterMiller.supplies_fmPoset.mono fun N _ h ↦ h ▸ fun _ hH _ hT hTS ↦
       FilterMiller.fmPoset_souslin N hT hTS hH) power

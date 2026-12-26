@@ -43,9 +43,9 @@ namespace TopologyByExample.Forcing.TrivialInPowerRows
 open TransitiveModel ProperIteration ProperPreservation PartitionForcing
 
 /-- The values which Mathias forcing gives. -/
-private theorem givesValues_mathias : GivesValues.{u} (fun M ↦ mathiasIterSpec M)
-    false true true true true false false := by
-  intro M T hT C hCH hTr hAll _ G hG
+private theorem givesValues_mathias {C : Iterands.{u}} :
+    GivesValues cohens (fun M ↦ mathiasIterSpec M) C false true true true true false false := by
+  intro M T hT hCH hTr hAll G hG
   have hb := hAll.not_bounding hCH hG supplies_mathias_addsDominating.cofinally_nonlimit
   have hs := hAll.not_splitting hCH hG supplies_mathias_addsUnsplit.cofinally_nonlimit
   have hcov := hAll.not_meagreCovering hCH hG
@@ -61,7 +61,7 @@ sets is induced by a relation with finite rows. -/
 theorem exists_mathias_noTree_automorphismsInduced (power : Bool) : ∃ N : CTM.{u},
     (UniverseProfile.withoutTree power false true true true true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier :=
-  exists_noTree_of_iterand givesValues_mathias
+  exists_noTree_of_iterand isCatcher_cohen givesValues_mathias
     (fun _ ↦ supplies_mathias.mono fun _ _ h ↦ h ▸ isPicIn_mathias)
     (fun _ ↦ supplies_mathias.mono fun _ _ h ↦ h ▸ mathiasPoset_keepsEscape)
     (fun _ ↦ supplies_mathias.mono fun _ _ h ↦ h ▸ addsReal_mathias _) power
@@ -72,7 +72,7 @@ subsets of `ω` modulo finite sets is induced by a relation with finite rows. -/
 theorem exists_mathias_tree_automorphismsInduced (power : Bool) : ∃ N : CTM.{u},
     (UniverseProfile.withTree power false true true true true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier :=
-  exists_tree_of_iterand givesValues_mathias
+  exists_tree_of_iterand isCatcher_cohen givesValues_mathias
     (fun _ ↦ supplies_mathias.mono fun _ _ h ↦ h ▸ isPicIn_mathias)
     (fun _ ↦ supplies_mathias.mono fun _ _ h ↦ h ▸ mathiasPoset_keepsEscape)
     (fun _ ↦ supplies_mathias.mono fun N _ h ↦ h ▸ preservesSouslin_mathias N) power

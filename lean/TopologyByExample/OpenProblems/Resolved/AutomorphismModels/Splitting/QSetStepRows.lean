@@ -30,8 +30,6 @@ import TopologyByExample.Forcing.JointProfiles.QSets
 import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.MillerModels.IterationGrouping
 import TopologyByExample.Forcing.PartitionForcing.Rows
-import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.PartitionTight.TotallyProper
@@ -128,35 +126,28 @@ private theorem exists_lines_good (hCH : CHIn M.carrier) :
     ∃ C B A e X : ZFSet.{u}, PartitionQSet.Lines M.carrier C B A e X ∧
       (∀ n, IsGood n C B X (niceSplit M)) ∧ (∀ n, IsGood n C B X (niceSilver M)) ∧
         IsGood true C B X (wideSpec M aleph2In_mem isOrdinal_aleph2In) := by
-  obtain ⟨C, B, A, e, _, L⟩ := PartitionQSet.exists_lines hCH
-  obtain ⟨X, L, hX⟩ := L.withParam (pair_mem (pair_mem (b3FinSubsetsIn_mem
-    (cells_mem (V := M.carrier))) (lineParams_mem (V := M.carrier))) (nodeCode_mem M))
+  obtain ⟨C, B, A, e, X, L, hs, hX⟩ := exists_lines_silver hCH
+    (pair_mem (lineParams_mem (V := M.carrier)) (nodeCode_mem M))
   have hp (W : Set ZFSet.{u}) [TransitiveModel W] {θ N : ZFSet.{u}} (hm : ArithModel W θ N)
       (hN : X ∈ N) := elemSubmodel_pair_proj_mem hm.model.mem hm.model.regular hm.model.elem.2.2
         (hX W θ N hm hN)
-  have hq (W : Set ZFSet.{u}) [TransitiveModel W] {θ N : ZFSet.{u}} (hm : ArithModel W θ N)
-      (hN : X ∈ N) := elemSubmodel_pair_proj_mem hm.model.mem hm.model.regular hm.model.elem.2.2
-        (hp W hm hN).1
   have hr1 : Supplies (niceSplit M) fun N Q ↦ RowPreserving N.carrier Q :=
     supplies_niceSplit.mono fun _ _ ⟨h, he⟩ ↦ he ▸ rowPreserving_split h
   have hr2 : Supplies (niceSilver M) fun N Q ↦ RowPreserving N.carrier Q :=
     supplies_niceSilver_finitelyDecisive.mono fun _ _ h ↦
       PartitionPromise.rowPreserving_of_finitelyDecisive h
-  refine ⟨C, B, A, e, X, L, fun _ ↦ ⟨⟨supplies_niceSplit.mono fun _ _ ⟨h, he⟩ ↦
+  exact ⟨C, B, A, e, X, L, fun _ ↦ ⟨⟨supplies_niceSplit.mono fun _ _ ⟨h, he⟩ ↦
       he ▸ isPicIn_split h, supplies_niceSplit.mono fun _ _ ⟨h, he⟩ ↦ he ▸ givesBounding_split h,
-      niceSplit_small⟩, supplies_niceSplit.mono fun W Q ⟨h, he⟩ ↦ ?_,
+      niceSplit_small⟩, supplies_niceSplit.mono fun W _ ⟨h, he⟩ ↦
+        he ▸ preservesLines_split h fun θ N hm hN ↦ (hp W.carrier hm hN).1,
       fun e _ ↦ hr1.mono fun _ _ h ↦ h e, fun _ ↦ hr1⟩,
     fun _ ↦ ⟨⟨supplies_niceSilver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ isPicIn_silver h,
       supplies_niceSilver_givesBounding, niceSilver_small⟩,
-      supplies_niceSilver.mono fun W Q ⟨h, he⟩ ↦ ?_,
+      supplies_niceSilver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ hs h,
       fun e _ ↦ hr2.mono fun _ _ h ↦ h e, fun _ ↦ hr2⟩,
     ⟨isBackdrop_wide M, supplies_wide_preservesLines M (C := C) (Ω := Index M.carrier) (B := B)
       aleph2In_mem isOrdinal_aleph2In fun W _ θ N hm hN ↦ (hp W hm hN).2,
       fun e he ↦ supplies_wide_rowPreservingFor M aleph2In_mem isOrdinal_aleph2In he, nofun⟩⟩
-  · exact he ▸ preservesLines_split h fun θ N hm hN ↦ (hq W.carrier hm hN).2
-  · refine he ▸ preservesLines_silver h fun θ N hm hN ↦ ?_
-    rw [finSubsets_eq h cells_mem]
-    exact (hq W.carrier hm hN).1
 
 section Iteration
 

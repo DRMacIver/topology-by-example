@@ -18,8 +18,6 @@ import TopologyByExample.Forcing.HittingRows.AvoidIteration
 import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.MillerModels.IterationGrouping
 import TopologyByExample.Forcing.PartitionForcing.Rows
-import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
 import TopologyByExample.Forcing.ReachingStages
 import TopologyByExample.Forcing.SilverModels.FreeStages
@@ -64,20 +62,11 @@ private theorem exists_lines_splitSilver {M : CTM.{u}} (hCH : CHIn M.carrier) :
     ∃ C B A e X : ZFSet.{u}, PartitionQSet.Lines M.carrier C B A e X ∧
       ∀ {T : ZFSet.{u}} (hT : T ∈ M.carrier), Supplies (splitSilver hT) fun N Q ↦
         PreservesLines N.carrier Q C (Index M.carrier) B X := by
-  obtain ⟨C, B, A, e, _, L⟩ := PartitionQSet.exists_lines hCH
-  obtain ⟨X, L, hX⟩ := L.withParam (pair_mem (b3FinSubsetsIn_mem (cells_mem (V := M.carrier)))
-    (lineParams_mem (V := M.carrier)))
-  have hp (W : Set ZFSet.{u}) [TransitiveModel W] {θ N : ZFSet.{u}} (hm : ArithModel W θ N)
-      (hN : X ∈ N) := elemSubmodel_pair_proj_mem hm.model.mem hm.model.regular hm.model.elem.2.2
-        (hX W θ N hm hN)
-  refine ⟨C, B, A, e, X, L, fun hT ↦ Forcing.CreatureTower.supplies_mix
+  obtain ⟨C, B, A, e, X, L, hs, hX⟩ := exists_lines_silver hCH lineParams_mem
+  exact ⟨C, B, A, e, X, L, fun hT ↦ Forcing.CreatureTower.supplies_mix
     (Φ := fun N Q ↦ PreservesLines N.carrier Q C (Index M.carrier) B X) hT
-    (supplies_niceSplit.mono fun W Q ⟨h, he⟩ ↦ ?_)
-    (supplies_niceSilver.mono fun W Q ⟨h, he⟩ ↦ ?_)⟩
-  · exact he ▸ preservesLines_split h fun θ N hm hN ↦ (hp W.carrier hm hN).2
-  · refine he ▸ preservesLines_silver h fun θ N hm hN ↦ ?_
-    rw [finSubsets_eq h cells_mem]
-    exact (hp W.carrier hm hN).1
+    (supplies_niceSplit.mono fun W _ ⟨h, he⟩ ↦ he ▸ preservesLines_split h (hX W.carrier))
+    (supplies_niceSilver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ hs h)⟩
 
 section Iteration
 

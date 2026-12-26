@@ -91,10 +91,11 @@ private theorem supplies_narrow_keepsEscape {M : CTM.{u}} {κ : ZFSet.{u}} (hκ 
           fun _ h ↦ ZFSet.mem_union.mpr (.inr h), fun _ _ _ _ h ↦ h⟩⟩
 
 /-- The values which Hechler forcing gives. -/
-private theorem givesValues_hechler : GivesValues.{u}
-    (fun M ↦ hechlerSpec M aleph2In_mem isOrdinal_aleph2In)
-    true true true true true false false := by
-  intro M T hT C hCH _ hAll hC G hG
+private theorem givesValues_hechler {C : Iterands.{u}}
+    (hC : ∀ M, Supplies (C M) fun N Q ↦ RowPreserving N.carrier Q) :
+    GivesValues cohens (fun M ↦ hechlerSpec M aleph2In_mem isOrdinal_aleph2In) C
+      true true true true true false false := by
+  intro M T hT hCH _ hAll G hG
   have hAr := supplies_cohen_rowPreserving M aleph2In_mem isOrdinal_aleph2In
   have hD := supplies_limitMix (Φ := fun N Q ↦ RowPreservingFor N.carrier Q tailRows)
     (supplies_mix hT (hAr.mono fun _ _ h ↦ h tailRows)
@@ -102,7 +103,7 @@ private theorem givesValues_hechler : GivesValues.{u}
     (supplies_hechler_rowPreservingFor aleph2In_mem isOrdinal_aleph2In)
   have hs := csIter_splittingNumberEqAleph1In hCH hAll.proper isLimitOrdinal_aleph2In.2.2
     (fun γ hγ K hK ↦ alternate_stage (Φ := fun N Q ↦ RowPreservingFor N.carrier Q tailRows) hD
-      (hC.mono fun _ _ h ↦ h tailRows) hγ hK) (ZFSet.mem_insert _ _) hG
+      ((hC M).mono fun _ _ h ↦ h tailRows) hγ hK) (ZFSet.mem_insert _ _) hG
   have hcov := hAll.not_meagreCovering hCH hG
     (supplies_hechler_addsCohen M _ _).cofinally_nonlimit
   have hb := hAll.not_bounding hCH hG (supplies_hechler_addsDominating M _ _).cofinally_nonlimit
@@ -112,10 +113,11 @@ private theorem givesValues_hechler : GivesValues.{u}
     (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)
 
 /-- The values which the forcing with narrow sets gives. -/
-private theorem givesValues_narrow : GivesValues.{u}
-    (fun M ↦ narrowSpec M aleph2In_mem isOrdinal_aleph2In)
-    true false true true true false false := by
-  intro M T hT C hCH _ hAll hC G hG
+private theorem givesValues_narrow {C : Iterands.{u}}
+    (hC : ∀ M, Supplies (C M) fun N Q ↦ RowPreserving N.carrier Q) :
+    GivesValues cohens (fun M ↦ narrowSpec M aleph2In_mem isOrdinal_aleph2In) C
+      true false true true true false false := by
+  intro M T hT hCH _ hAll G hG
   obtain ⟨p, hpM, hp⟩ := exists_tripleCode (V := M.carrier)
   have hAr := supplies_cohen_rowPreserving M aleph2In_mem isOrdinal_aleph2In
   let Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop := fun N Q ↦
@@ -126,7 +128,7 @@ private theorem givesValues_narrow : GivesValues.{u}
     (supplies_narrow_rowPreservingOn M aleph2In_mem isOrdinal_aleph2In hpM hp)
   obtain ⟨hb, hs⟩ := csIter_bounding_splitting hCH hAll.proper isLimitOrdinal_aleph2In.2.2 hpM hp
     (fun γ hγ K hK ↦ alternate_stage (Φ := Φ) hD
-      (hC.mono fun _ _ h ↦ RowPreservingFor.on (h (intervalRows p))) hγ hK)
+      ((hC M).mono fun _ _ h ↦ RowPreservingFor.on (h (intervalRows p))) hγ hK)
     (ZFSet.mem_insert _ _) hG
   have hcov := hAll.not_meagreCovering hCH hG
     (supplies_narrow_addsCohen M _ _).cofinally_nonlimit
@@ -143,7 +145,9 @@ induced by a relation with finite rows. -/
 theorem exists_hechler_noTree_automorphismsInduced (power : Bool) : ∃ N : CTM.{u},
     (UniverseProfile.withoutTree power true true true true true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier :=
-  exists_noTree_of_iterand givesValues_hechler (fun M ↦ supplies_hechler_isPicIn M _ _)
+  exists_noTree_of_iterand isCatcher_cohen
+    (givesValues_hechler fun _ ↦ supplies_treePoset_rowPreserving _ _)
+    (fun M ↦ supplies_hechler_isPicIn M _ _)
     (fun _ ↦ supplies_hechler_keepsEscape _ _) (fun M ↦ supplies_hechler_addsReal M _ _) power
 
 /-- A model of `𝔰 = ℵ₁` and `𝔟 = cov(ℳ) = non(ℳ) = 𝔠 = ℵ₂`, with either value of `2^ℵ₁ > 𝔠`,
@@ -152,7 +156,9 @@ with a Souslin tree and without uncountable `Q`-sets, in which each automorphism
 theorem exists_hechler_tree_automorphismsInduced (power : Bool) : ∃ N : CTM.{u},
     (UniverseProfile.withTree power true true true true true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier :=
-  exists_tree_of_iterand givesValues_hechler (fun M ↦ supplies_hechler_isPicIn M _ _)
+  exists_tree_of_iterand isCatcher_cohen
+    (givesValues_hechler fun M ↦ supplies_cohen_rowPreserving M _ _)
+    (fun M ↦ supplies_hechler_isPicIn M _ _)
     (fun _ ↦ supplies_hechler_keepsEscape _ _)
     (fun _ ↦ supplies_hechler_preservesSouslin _ _) power
 
@@ -162,7 +168,9 @@ induced by a relation with finite rows. -/
 theorem exists_narrow_noTree_automorphismsInduced (power : Bool) : ∃ N : CTM.{u},
     (UniverseProfile.withoutTree power true false true true true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier :=
-  exists_noTree_of_iterand givesValues_narrow (fun M ↦ supplies_narrow_isPicIn M _ _)
+  exists_noTree_of_iterand isCatcher_cohen
+    (givesValues_narrow fun _ ↦ supplies_treePoset_rowPreserving _ _)
+    (fun M ↦ supplies_narrow_isPicIn M _ _)
     (fun _ ↦ supplies_narrow_keepsEscape _ _) (fun M ↦ supplies_narrow_addsReal M _ _) power
 
 /-- A model of `𝔰 = 𝔟 = ℵ₁` and `cov(ℳ) = non(ℳ) = 𝔠 = ℵ₂`, with either value of `2^ℵ₁ > 𝔠`,
@@ -171,7 +179,9 @@ with a Souslin tree and without uncountable `Q`-sets, in which each automorphism
 theorem exists_narrow_tree_automorphismsInduced (power : Bool) : ∃ N : CTM.{u},
     (UniverseProfile.withTree power true false true true true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier :=
-  exists_tree_of_iterand givesValues_narrow (fun M ↦ supplies_narrow_isPicIn M _ _)
+  exists_tree_of_iterand isCatcher_cohen
+    (givesValues_narrow fun M ↦ supplies_cohen_rowPreserving M _ _)
+    (fun M ↦ supplies_narrow_isPicIn M _ _)
     (fun _ ↦ supplies_narrow_keepsEscape _ _)
     (fun M ↦ supplies_narrow_preservesSouslin M _ _) power
 
