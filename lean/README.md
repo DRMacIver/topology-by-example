@@ -154,6 +154,14 @@ Intersecting subcontinua are nested, and every hereditarily indecomposable
 metric continuum embeds by successively lifting a map into the cube.
 `OpenProblems.Resolved.CookUniversal` proves TBE-OP-2086.
 
+### Prescribed thresholds for powers of a Lindelöf group
+
+`Spaces.PengWuPowers.Threshold` gives, for each positive n, a subgroup
+of the real product on ω₁. Its positive powers through n are L-spaces.
+Every higher finite power fails Lindelöfness, normality and metacompactness.
+`PengWuPowers.exists_group` states the existence theorem using only the
+ambient product and standard separation and covering properties.
+
 ### The pseudointersection and tower numbers
 
 * `Axioms/PseudoIntersectionTower` proves the Malliaris–Shelah equality
