@@ -11,6 +11,7 @@ notes: >-
   Yes in ZFC. V. V. Tkachuk, Condensations of Cp(X) onto σ-compact
   spaces, Applied General Topology 10 (2009), Problem 4.1 (cosmic
   part), p. 46, https://doi.org/10.4995/agt.2009.1786.
+  Theorem 3.8 of that paper already covers Lindelöf Σ function spaces.
   Generalize Deklan Webster's finite interpolation and Δ-system proof
   for TBE-OP-0642 in CompactCpImages, in the spirit of the dyadicity
   arguments in Tkachenko–Tkachuk (Topology Appl. 149, 2005).
