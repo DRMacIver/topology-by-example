@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2283
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BoolExtent.compact
+notes: >-
+  Yes in ZFC. The compact case of Arhangel'skii's Problem 8 in Open Problems in
+  Topology, Chapter 31, p. 606, follows from the same countable extent argument
+  as TBE-OP-3106. Only zero-dimensionality and the T1 axiom on the domain
+  are needed.
