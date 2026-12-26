@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Wip.SignedStep.AlgebraModel
 public import TopologyByExample.Wip.SignedStep.StepNames
 public import TopologyByExample.Wip.SignedStep.SuccessorForcing
 public import TopologyByExample.Forcing.CaptureWide.ColumnTask
@@ -156,6 +157,31 @@ theorem up {x : ZFSet.{u}} (hi : i ∈ a.K₀) (hij : i ⊆ j)
   RandomGuess.sub_extend ⟨h.mem, h.regular, h.large, a.hK.toIsCountableElemSubmodel⟩
     h.one hy.one_mem hy hx
 
+omit b in
+/-- Every stage up to the cut is a prefix of the iteration. -/
+theorem _root_.TopologyByExample.Forcing.CaptureWide.LocalizedSequence.here
+    (s : LocalizedSequence hg (isOrdinal_aleph2In.mem hj) c.requirement (rows M) c.input c.X f)
+    (hij : i ⊆ j) (I : (widePlan hg (isOrdinal_aleph2In.mem hj)).Iter f i) {y : Set ZFSet.{u}}
+    (hy : IsGeneric I.poset y) : Prefix M ((M.extend _ hg).extend _ hy) c.X c.S := by
+  have hjo := isOrdinal_aleph2In.mem hj
+  have hjM : j ∈ M.carrier := trans aleph2In_mem hj
+  have hv : FixedCounts M.carrier (M.extend _ hg).carrier :=
+    ⟨subset_genericExtension _ hg.one_mem, CapturePatterns.noNew hjM true _ hg⟩
+  have hi : i ∈ aleph2In M.carrier := by
+    rcases (I.ord.subset_iff_eq_or_mem hjo).mp hij with rfl | h
+    · exact hj
+    exact isOrdinal_aleph2In.isTransitive _ hj h
+  exact (column_service c.spec c.base c.numbering).atPrefix hv c.initial.ch hi
+    (s.localizing.cut I hij) hy
+
+/-- The test algebra at a stage belongs to the generic submodel. -/
+theorem tests_mem (hi : i ∈ a.K₀) (hij : i ⊆ j)
+    (I : (widePlan hg (isOrdinal_aleph2In.mem hj)).Iter f i) {y : Set ZFSet.{u}}
+    (hy : IsGeneric I.poset y) :
+    tests ((M.extend _ hg).extend _ hy).carrier c.X c.S ∈ genericSubmodel I.poset a.K y :=
+  ((b.stage hi hij I).lift (s.localizing.cut I hij).here.ccc hy).tests_mem
+    (s.here (hj := hj) hij I hy) (b.up hi hij I hy b.space) (b.up hi hij I hy b.seeds)
+
 /-- If the signs pass at the stage `i` then the generic submodel there satisfies the
 hypotheses of the step at `i`, for the names stored in the table. -/
 theorem ready (hi : i ∈ j) (hi' : i ∈ a.K₀)
@@ -164,8 +190,6 @@ theorem ready (hi : i ∈ j) (hi' : i ∈ a.K₀)
     (ht : apply T i = ZFSet.pair W.code (ZFSet.pair R.code (ZFSet.pair Z.code X)))
     (B : GuideLink J W X) (h : PassesAt c e a J.prev) {y : Set ZFSet.{u}}
     (hy : IsGeneric J.prev.poset y)
-    (halg : tests ((M.extend _ hg).extend _ hy).carrier c.X c.S ∈
-      genericSubmodel J.prev.poset a.K y)
     {Q : ForcingPoset ((M.extend _ hg).extend _ hy).carrier}
     (hQ : GuideCover Q (aleph1In M.carrier) (W.eval hy)) :
     ReadyModel c ((M.extend _ hg).extend _ hy) e i (W.eval hy) (R.eval hy) (Z.eval hy) Q θ
@@ -179,8 +203,7 @@ theorem ready (hi : i ∈ j) (hi' : i ∈ a.K₀)
     ⟨subset_genericExtension _ hg.one_mem, CapturePatterns.noNew hjM true _ hg⟩
   have hp := b.stage hi' hsub J.prev
   have hJ := b.stage hii hin J
-  have l := s.localizing.cut J.prev hsub
-  have hcc : HasCCC _ J.prev.poset := l.here.ccc
+  have hcc : HasCCC _ J.prev.poset := (s.localizing.cut J.prev hsub).here.ccc
   have up {x} (hx : x ∈ a.K) := b.up hi' hsub J.prev hy hx
   have ev (σ : J.prev.poset.Name) (hσ : σ.code ∈ a.K) :
       σ.eval hy ∈ genericSubmodel J.prev.poset a.K y :=
@@ -199,8 +222,7 @@ theorem ready (hi : i ∈ j) (hi' : i ∈ a.K₀)
     change GuideCover Q (aleph1In (M.extend _ hg).carrier) _
     rwa [hv.aleph1]
   exact {
-    here := (column_service c.spec c.base c.numbering).atPrefix hv c.initial.ch
-      (isOrdinal_aleph2In.isTransitive _ hj hi) l hy
+    here := s.here (hj := hj) hsub J.prev hy
     model := hp.lift_countable hcc hy a.hK.countable
     height := a.height_after hp hcc hy
     vertices := up b.vertices
@@ -209,7 +231,7 @@ theorem ready (hi : i ∈ j) (hi' : i ∈ a.K₀)
     device := up b.device
     schedule := up b.schedule
     stems := up b.stems
-    algebra := halg
+    algebra := b.tests_mem hi' hsub J.prev hy
     ground := b.ground
     stages := up (a.ground_sub b.stages)
     inj := b.inj

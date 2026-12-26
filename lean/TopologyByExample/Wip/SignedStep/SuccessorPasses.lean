@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.SignedStep.StageReady
+public import TopologyByExample.Forcing.CaptureWide.TestTransfer
+public import TopologyByExample.Forcing.ProperTreeAxiom.Kept
 
 /-!
 # The signs pass at a successor stage
@@ -38,13 +40,38 @@ private theorem tests_congr {V W : Set ZFSet.{u}} [TransitiveModel V] [Transitiv
   subst h
   rfl
 
+/-- The signs pass before the iteration starts. -/
+theorem BookModel.passesAt_zero (b : BookModel hj s L a)
+    (I : (widePlan hg (isOrdinal_aleph2In.mem hj)).Iter f ∅) (h0 : ∅ ∈ a.K₀)
+    (h : Check.Graded c.S (tests M.carrier c.X c.S) (a.K ∩ tests M.carrier c.X c.S) c.S
+      (apply c.signs a.height)) : PassesAt c e a I := by
+  intro y hy
+  have hjM : j ∈ M.carrier := trans aleph2In_mem hj
+  have hp := b.stage h0 (ZFSet.empty_subset _) I
+  have hcc : HasCCC _ I.poset := (s.localizing.cut I (ZFSet.empty_subset _)).here.ccc
+  have hP : I.poset.P = {∅} := by
+    ext p
+    rw [ZFSet.mem_singleton]
+    refine ⟨fun hp ↦ ZFSet.ext fun z ↦ ⟨fun hz ↦ ?_, fun hz ↦ (ZFSet.notMem_empty _ hz).elim⟩,
+      fun h ↦ by rw [h]; exact I.poset.one_mem_P⟩
+    have hv := I.mem_iff.mp hp
+    obtain ⟨k, -, t, -, rfl⟩ := ZFSet.mem_prod.mp (hv.sub hz)
+    exact (ZFSet.notMem_empty _ (hv.bound (mem_dom.mpr ⟨t, hz⟩))).elim
+  have he := extend_eq_of_trivial (M.extend _ hg) I.poset hP hy
+  have hv : FixedCounts M.carrier ((M.extend _ hg).extend _ hy).carrier := by
+    rw [he]
+    exact ⟨subset_genericExtension _ hg.one_mem, CapturePatterns.noNew hjM true _ hg⟩
+  have ht : tests M.carrier c.X c.S ∈ (M.extend _ hg).carrier :=
+    subset_genericExtension _ hg.one_mem (CaptureFrame.tests_mem c.base.mem_X c.base.mem_S)
+  rw [ColumnSetup.Passing, hv.tests_eq c.base c.initial.sections, hp.trace hcc hy ht]
+  exact fun v hv hb ↦ h v hv ⟨hb.toArray, hb.inj, fun t ht n ↦
+    (mem_freshPool.mp (hb.pool ht n)).1⟩
+
 /-- The signs pass at the next stage, provided that they pass there whenever the guides
 of the model cover the order. -/
 theorem BookModel.passesAt_succ (b : BookModel hj s L a) (hi : i ∈ j) (hi' : i ∈ a.K₀)
     (J : (widePlan hg (isOrdinal_aleph2In.mem hj)).Iter f (insert i i))
     (h : PassesAt c e a J.prev)
-    (halg : ∀ y, ∀ hy : IsGeneric J.prev.poset y,
-      tests ((M.extend _ hg).extend _ hy).carrier c.X c.S ∈ genericSubmodel J.prev.poset a.K y)
     (hcov : ∀ {W R Z : J.prev.poset.Name} {X : ZFSet.{u}},
       apply T i = ZFSet.pair W.code (ZFSet.pair R.code (ZFSet.pair Z.code X)) →
       ∀ {y : Set ZFSet.{u}} (hy : IsGeneric J.poset y)
@@ -65,7 +92,7 @@ theorem BookModel.passesAt_succ (b : BookModel hj s L a) (hi : i ∈ j) (hi' : i
   have hy' := J.prev_generic hy
   obtain ⟨W, R, Z, X, ht, hn, B, -⟩ := L.names i hi J hin
   obtain ⟨Q, sc⟩ := hn.column _ hy'
-  have r := b.ready hi hi' J ht B h hy' (halg _ hy') sc.cover
+  have r := b.ready hi hi' J ht B h hy' sc.cover
   have hp := b.stage hi' hsub J.prev
   have hcc : HasCCC _ J.prev.poset := (s.localizing.cut J.prev hsub).here.ccc
   rcases sc.crosses r with hc | hc
