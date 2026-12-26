@@ -223,6 +223,7 @@ public import TopologyByExample.Forcing.Boolean.DenseUnion
 public import TopologyByExample.Forcing.Boolean.Elementary.Bridge
 public import TopologyByExample.Forcing.Boolean.Elementary.BridgeForces
 public import TopologyByExample.Forcing.Boolean.Elementary.CardHelpers
+public import TopologyByExample.Forcing.Boolean.Elementary.Evaluation
 public import TopologyByExample.Forcing.Boolean.Elementary.Generic
 public import TopologyByExample.Forcing.Boolean.Elementary.GenericLift
 public import TopologyByExample.Forcing.Boolean.Elementary.Model
@@ -268,6 +269,9 @@ public import TopologyByExample.Forcing.Boolean.Factorization.Second
 public import TopologyByExample.Forcing.Boolean.Factorization.Split
 public import TopologyByExample.Forcing.Boolean.Factorization.Truth
 public import TopologyByExample.Forcing.Boolean.Factorization.Values
+public import TopologyByExample.Forcing.Boolean.GuidedIter.StageZero
+public import TopologyByExample.Forcing.Boolean.GuidedIter.StageZeroEmbed
+public import TopologyByExample.Forcing.Boolean.GuidedIter.VertexGeneric
 public import TopologyByExample.Forcing.Boolean.History
 public import TopologyByExample.Forcing.Boolean.Ideal
 public import TopologyByExample.Forcing.Boolean.IdealTukey

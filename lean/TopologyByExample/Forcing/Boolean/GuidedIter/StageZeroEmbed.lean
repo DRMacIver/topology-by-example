@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Embedding.Internal
-public import TopologyByExample.Forcing.Boolean.Retraction
+public import TopologyByExample.Forcing.Boolean.Quotient.Projection
 public import TopologyByExample.Forcing.CaptureVertices.Points
 
 /-!
@@ -16,8 +15,8 @@ Finite-tuple padding/concatenation/projection helpers for `c.forest.power l`,
 the complete embedding `dropRightEmbed c n k : J^n → J^{n+k}`, and the exact
 computation `retract_principal_dropRight` of the retraction on principal conditions.
 
-This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver.
+This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -68,6 +67,19 @@ theorem padRight_isFunc {c : Construction V} {n k : ℕ} {p : ZFSet.{u}}
 theorem takeLeft_isFunc {c : Construction V} {n k : ℕ} {p : ZFSet.{u}}
     (hp : ZFSet.IsFunc (zfNat (n + k)) c.J p) : ZFSet.IsFunc (zfNat n) c.J (takeLeft n p) :=
   tuple_func fun i ↦ apply_mem_codomain hp (zfNat_mem_iff.mpr (by omega))
+
+theorem takeLeft_subset_iff {c : Construction V} {n k : ℕ} {p q : ZFSet.{u}}
+    (hp : p ∈ (c.forest.power n).P) (hq : q ∈ (c.forest.power (n + k)).P) :
+    p ⊆ q ↔ takeLeft n q = p := by
+  have hf := c.forest.mem_power.mp hq
+  have ht : takeLeft n q ⊆ q := by
+    intro z hz
+    obtain ⟨i, rfl⟩ := mem_zfFinSeq_iff.mp hz
+    exact graph hf (zfNat_mem_iff.mpr (by omega))
+  refine ⟨fun h ↦ ?_, fun h ↦ h ▸ ht⟩
+  obtain ⟨f, _, rfl⟩ := tuple_cases (c.forest.mem_power.mp hp)
+  exact congrArg (zfFinSeq n) (funext fun i ↦
+    apply_eq_of_mem (isFunction_of_isFunc hf) (h (mem_zfFinSeq_iff.mpr ⟨i, rfl⟩)))
 
 theorem concatTuple_isFunc {A : ZFSet.{u}} {n k : ℕ} {x y : ZFSet.{u}}
     (hx : ZFSet.IsFunc (zfNat n) A x) (hy : ZFSet.IsFunc (zfNat k) A y) :
@@ -157,6 +169,34 @@ theorem padGraph_apply (c : Construction V) (n k : ℕ) {p : ZFSet.{u}}
     (padGraph_mem_iff.mpr
       ⟨hp, c.forest.mem_power.mpr (padRight_isFunc (c.forest.mem_power.mp hp)), rfl⟩)
 
+private theorem padRight_compat (c : Construction V) (n k : ℕ) {q : ZFSet.{u}}
+    (hq : q ∈ (c.forest.power (n + k)).P) :
+    ∀ r ∈ (c.forest.power n).P, (c.forest.power n).Le r (takeLeft n q) →
+      (c.forest.power (n + k)).Compat (padRight n k r) q := by
+  have hqf := c.forest.mem_power.mp hq
+  intro r hr hl
+  obtain ⟨hrf, -, hble⟩ := c.forest.le_iff.mp hl
+  let w := zfFinSeq (n + k) fun i ↦
+    if i.val < n then apply r (zfNat i.val) else apply q (zfNat i.val)
+  have hwf : ZFSet.IsFunc (zfNat (n + k)) c.J w := tuple_func fun i ↦ by
+    by_cases hi : i.val < n
+    · simp only [hi, ↓reduceIte]; exact apply_mem_codomain hrf (zfNat_mem_iff.mpr hi)
+    · simp only [hi, ↓reduceIte]; exact apply_mem_codomain hqf (zfNat_mem_iff.mpr i.isLt)
+  refine ⟨w, c.forest.mem_power.mpr hwf,
+    c.forest.le_iff.mpr ⟨hwf, padRight_isFunc hrf, fun i hi ↦ ?_⟩,
+    c.forest.le_iff.mpr ⟨hwf, hqf, fun i hi ↦ ?_⟩⟩
+  · obtain ⟨i, rfl⟩ := index_cases hi
+    by_cases hlt : i.val < n
+    · simp [w, hlt, apply_padRight_lt hlt]
+    · simp only [w, hlt, ↓reduceIte, tuple_apply, apply_padRight_ge hlt]
+      exact (c.forest.tree (apply_mem_codomain hqf hi)).2.1
+  · obtain ⟨i, rfl⟩ := index_cases hi
+    by_cases hlt : i.val < n
+    · simp only [w, hlt, ↓reduceIte, tuple_apply]
+      have := hble (zfNat i.val) (zfNat_mem_iff.mpr hlt)
+      rwa [apply_takeLeft (i := ⟨i.val, hlt⟩)] at this
+    · simp [w, hlt]
+
 /-- Drop the last `k` coordinates: complete embedding `J^n → J^{n+k}`. -/
 def dropRightEmbed (c : Construction V) (n k : ℕ) :
     CompleteEmbedding (c.forest.power n) (c.forest.power (n + k)) where
@@ -207,30 +247,10 @@ def dropRightEmbed (c : Construction V) (n k : ℕ) :
       rwa [apply_padRight_lt (i := ⟨i.val, by omega⟩) i.isLt] at h
   reduction := by
     intro q hq
-    have hqf := c.forest.mem_power.mp hq
-    refine ⟨takeLeft n q, c.forest.mem_power.mpr (takeLeft_isFunc hqf), fun r hr hl ↦ ?_⟩
+    refine ⟨takeLeft n q, c.forest.mem_power.mpr
+      (takeLeft_isFunc (c.forest.mem_power.mp hq)), fun r hr hl ↦ ?_⟩
     rw [padGraph_apply c n k hr]
-    obtain ⟨hrf, -, hble⟩ := c.forest.le_iff.mp hl
-    let w := zfFinSeq (n + k) fun i ↦
-      if i.val < n then apply r (zfNat i.val) else apply q (zfNat i.val)
-    have hwf : ZFSet.IsFunc (zfNat (n + k)) c.J w := tuple_func fun i ↦ by
-      by_cases hi : i.val < n
-      · simp only [hi, ↓reduceIte]; exact apply_mem_codomain hrf (zfNat_mem_iff.mpr hi)
-      · simp only [hi, ↓reduceIte]; exact apply_mem_codomain hqf (zfNat_mem_iff.mpr i.isLt)
-    refine ⟨w, c.forest.mem_power.mpr hwf,
-      c.forest.le_iff.mpr ⟨hwf, padRight_isFunc hrf, fun i hi ↦ ?_⟩,
-      c.forest.le_iff.mpr ⟨hwf, hqf, fun i hi ↦ ?_⟩⟩
-    · obtain ⟨i, rfl⟩ := index_cases hi
-      by_cases hlt : i.val < n
-      · simp [w, hlt, apply_padRight_lt hlt]
-      · simp only [w, hlt, ↓reduceIte, tuple_apply, apply_padRight_ge hlt]
-        exact (c.forest.tree (apply_mem_codomain hqf hi)).2.1
-    · obtain ⟨i, rfl⟩ := index_cases hi
-      by_cases hlt : i.val < n
-      · simp only [w, hlt, ↓reduceIte, tuple_apply]
-        have := hble (zfNat i.val) (zfNat_mem_iff.mpr hlt)
-        rwa [apply_takeLeft (i := ⟨i.val, hlt⟩)] at this
-      · simp [w, hlt]
+    exact padRight_compat c n k hq r hr hl
 
 /-- Evaluation of `dropRightEmbed`. -/
 theorem dropRightEmbed_apply (c : Construction V) (n k : ℕ) {p : ZFSet.{u}}
@@ -247,69 +267,18 @@ theorem retract_principal_dropRight (c : Construction V) (n k : ℕ)
     BooleanForcing.retract (dropRightEmbed c n k).values
         (RO.principal ((c.forest.power (n + k)).cond r hr)) =
       RO.principal ((c.forest.power n).cond (takeLeft n r) htl) := by
-  let P := c.forest.power n; let Q := c.forest.power (n + k); let e := dropRightEmbed c n k
+  let P := c.forest.power n
+  let e := dropRightEmbed c n k
   have hrf := c.forest.mem_power.mp hr
   have htl : takeLeft n r ∈ P.P := c.forest.mem_power.mpr (takeLeft_isFunc hrf)
-  refine le_antisymm ?_ ?_
-  · rw [BooleanForcing.retract_le_iff, e.values_cond htl]
-    refine RO.principal_mono (show Q.Le r (apply e.fn (takeLeft n r)) from by
-      rw [dropRightEmbed_apply c n k htl]
-      refine c.forest.le_iff.mpr ⟨hrf, padRight_isFunc (takeLeft_isFunc hrf), fun i hi ↦ ?_⟩
-      obtain ⟨i, rfl⟩ := index_cases hi
-      by_cases hlt : i.val < n
-      · rw [apply_padRight_lt hlt, apply_takeLeft (i := ⟨i.val, hlt⟩)]
-      · rw [apply_padRight_ge hlt]; exact (c.forest.tree (apply_mem_codomain hrf hi)).2.1)
-  · have hle := BooleanForcing.le_retract e.values (RO.principal (Q.cond r hr))
-    by_contra hn
-    have hd : RO.principal (P.cond (takeLeft n r) htl) ⊓
-        (BooleanForcing.retract e.values (RO.principal (Q.cond r hr)))ᶜ ≠ ⊥ := by
-      intro hb; exact hn (by rwa [← sdiff_eq_bot_iff, sdiff_eq])
-    obtain ⟨u, hu⟩ := RO.ne_bot_iff.mp hd
-    have huP : (OrderDual.ofDual u).val ∈ P.P := (OrderDual.ofDual u).property
-    have hcomp : P.Compat (OrderDual.ofDual u).val (takeLeft n r) := by
-      have hne : RO.principal (P.cond (OrderDual.ofDual u).val huP) ⊓
-          RO.principal (P.cond (takeLeft n r) htl) ≠ ⊥ :=
-        fun hb ↦ RO.principal_ne_bot u (bot_unique (le_inf le_rfl (RO.principal_le_iff.mpr hu.1)
-          |>.trans hb.le))
-      obtain ⟨a, ha1, ha2⟩ := RO.inf_principal_ne_bot.mp hne
-      exact ⟨(OrderDual.ofDual a).val, (OrderDual.ofDual a).property, ha1, ha2⟩
-    obtain ⟨a, haP, hau, hatl⟩ := hcomp
-    have huinf : RO.principal (P.cond a haP) ≤
-        (BooleanForcing.retract e.values (RO.principal (Q.cond r hr)))ᶜ :=
-      (RO.principal_mono hau).trans (RO.principal_le_iff.mpr hu.2)
-    have haf := c.forest.mem_power.mp haP
-    let w := zfFinSeq (n + k) fun i ↦
-      if i.val < n then apply a (zfNat i.val) else apply r (zfNat i.val)
-    have hwf : ZFSet.IsFunc (zfNat (n + k)) c.J w := tuple_func fun i ↦ by
-      by_cases hi : i.val < n
-      · simp only [hi, ↓reduceIte]; exact apply_mem_codomain haf (zfNat_mem_iff.mpr hi)
-      · simp only [hi, ↓reduceIte]; exact apply_mem_codomain hrf (zfNat_mem_iff.mpr i.isLt)
-    have hwQ : w ∈ Q.P := c.forest.mem_power.mpr hwf
-    have hwr : Q.Le w r := c.forest.le_iff.mpr ⟨hwf, hrf, fun i hi ↦ by
-      obtain ⟨i, rfl⟩ := index_cases hi
-      by_cases hlt : i.val < n
-      · simp only [w, hlt, ↓reduceIte, tuple_apply]
-        have := (c.forest.le_iff.mp hatl).2.2 (zfNat i.val) (zfNat_mem_iff.mpr hlt)
-        rwa [apply_takeLeft (i := ⟨i.val, hlt⟩)] at this
-      · simp [w, hlt]⟩
-    have hwpa : Q.Le w (apply e.fn a) := by
-      rw [dropRightEmbed_apply c n k haP]
-      exact c.forest.le_iff.mpr ⟨hwf, padRight_isFunc haf, fun i hi ↦ by
-        obtain ⟨i, rfl⟩ := index_cases hi
-        by_cases hlt : i.val < n
-        · simp [w, hlt, apply_padRight_lt hlt]
-        · simp only [w, hlt, ↓reduceIte, tuple_apply, apply_padRight_ge hlt]
-          exact (c.forest.tree (apply_mem_codomain hrf hi)).2.1⟩
-    have h1 : RO.principal (Q.cond w hwQ) ≤
-        e.values (BooleanForcing.retract e.values (RO.principal (Q.cond r hr))) :=
-      (RO.principal_mono hwr).trans hle
-    have h2 : RO.principal (Q.cond w hwQ) ≤
-        e.values (BooleanForcing.retract e.values (RO.principal (Q.cond r hr)))ᶜ :=
-      ((RO.principal_mono hwpa).trans_eq (e.values_cond haP).symm).trans
-        (OrderHomClass.mono e.values huinf)
-    have hbot : e.values (BooleanForcing.retract e.values (RO.principal (Q.cond r hr))) ⊓
-        e.values (BooleanForcing.retract e.values (RO.principal (Q.cond r hr)))ᶜ = ⊥ := by
-      rw [← map_inf e.values, inf_compl_eq_bot, map_bot e.values]
-    exact RO.principal_ne_bot (Q.cond w hwQ) (bot_unique ((le_inf h1 h2).trans hbot.le))
+  refine e.retract_principal htl hr ?_ ⟨htl, fun p hp hl ↦ ?_⟩
+  · rw [dropRightEmbed_apply c n k htl]
+    refine c.forest.le_iff.mpr ⟨hrf, padRight_isFunc (takeLeft_isFunc hrf), fun i hi ↦ ?_⟩
+    obtain ⟨i, rfl⟩ := index_cases hi
+    by_cases hlt : i.val < n
+    · rw [apply_padRight_lt hlt, apply_takeLeft (i := ⟨i.val, hlt⟩)]
+    · rw [apply_padRight_ge hlt]; exact (c.forest.tree (apply_mem_codomain hrf hi)).2.1
+  · rw [dropRightEmbed_apply c n k hp]
+    exact padRight_compat c n k hr _ hp hl
 
 end TopologyByExample.Forcing.GuidedIter
