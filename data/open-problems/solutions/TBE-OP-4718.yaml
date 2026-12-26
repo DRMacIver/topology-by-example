@@ -1,15 +1,32 @@
 problem_id: TBE-OP-4718
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.DenseTypeCardinalGap.tall
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 10
-notes: >-
-  CH is the conclusion of the implication, so CH suffices for the positive side. The remaining
-  side asks whether the separation principle in the premise can consistently hold together with
-  the failure of CH.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.DenseTypeCardinalGap.tall
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 10
+    notes: >-
+      CH is the conclusion of the implication, so CH suffices for the positive side. The remaining
+      side asks whether the separation principle in the premise can consistently hold together with
+      the failure of CH.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-26"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TallWitnesses.not_tall
+    forcing_declaration: TopologyByExample.Forcing.continuumEqAleph2IndependentOfZFC
+    points: 10
+    notes: >-
+      Tall's Theorem D.1(a) in Open Problems in Topology (1990), Ch. 3, p. 27,
+      gives separation for at most ℵ₁ witnesses. A transfinite choice of
+      conflicting pairs would otherwise defeat every witness with a single cut.
+      As observed in issue #46, when 𝔠 = ℵ₂ this proves the premise of D4
+      as printed while CH fails. The variant with ≤ 𝔠 is a different question.

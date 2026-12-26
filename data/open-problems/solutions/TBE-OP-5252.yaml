@@ -1,12 +1,30 @@
 problem_id: TBE-OP-5252
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsCH.tbe_op_5252"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under ch (witnessed by `filippov-disk`)."
-points: 10
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsCH.tbe_op_5252"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under ch (witnessed by `filippov-disk`)."
+    points: 10
+  - resolution: equivalent
+    equivalent_to: TBE-OP-5013
+    date: "2026-12-26"
+    contributor: "Evgenii Pavlov"
+    github: "ep599"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.tbeOp5252_iff_tbeOp5013"
+    points: 10
+    notes: >-
+      Pass to the Hausdorff Kolmogorov quotient X and compactify X × (0,1] by one point.
+      The product is perfectly normal by Morita's theorem and σ-compact, so perfect
+      normality survives compactification. Enlarging a compact set by the vertical
+      segments above it gives another compact set. Every point outside this enlargement
+      has a vertical path to infinity avoiding the original compact set. The copy at
+      height one rules out second countability. Conversely, any compact perfectly normal
+      T₁ witness for TBE-OP-5013 would be completely metrizable if second countable.
