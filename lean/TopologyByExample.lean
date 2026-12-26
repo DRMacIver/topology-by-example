@@ -503,6 +503,7 @@ public import TopologyByExample.Forcing.CanjarQSet.Ultrafilter
 public import TopologyByExample.Forcing.CaptureAlignLimit.Last
 public import TopologyByExample.Forcing.CaptureBranch.Requests
 public import TopologyByExample.Forcing.CaptureBranch.Words
+public import TopologyByExample.Forcing.CaptureEvents.Replacement
 public import TopologyByExample.Forcing.CaptureFibres.Fubini
 public import TopologyByExample.Forcing.CaptureFibres.Initial
 public import TopologyByExample.Forcing.CaptureFibres.Relations
@@ -521,7 +522,9 @@ public import TopologyByExample.Forcing.CaptureSmall.Point
 public import TopologyByExample.Forcing.CaptureSmall.Run
 public import TopologyByExample.Forcing.CaptureSmall.SignedBound
 public import TopologyByExample.Forcing.CaptureSmall.StationTransfer
+public import TopologyByExample.Forcing.CaptureStart.Choice
 public import TopologyByExample.Forcing.CaptureWide.Limit
+public import TopologyByExample.Forcing.CaptureWide.PatternBounds
 public import TopologyByExample.Forcing.Cichon.Alephs.BaseChange
 public import TopologyByExample.Forcing.Cichon.Alephs.Comparison
 public import TopologyByExample.Forcing.Cichon.Alephs.Criterion
