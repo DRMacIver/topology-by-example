@@ -130,6 +130,8 @@ Proof. N and O: part 3, 4.1. Let E⊆[0,1]^{w1} be compact, HS and not empty, in
 
 **6.7 Question (c).** No: 6.5 gives K with cov(M)=aleph1 < b = c and no uncountable Q-set, both with and without X. So there is no ZFC reason of this kind.
 
+*Without (q3).* (GUESS, not tried.) [Property B, proof side 6](property-B-proof-side-6.md), 9.2, measures the level of a point by the ordinal length still left above it. So only countably many levels occur, in place of functions of k, and no bound on functions is used. This may serve in 6.3 as well. It does not serve to choose pairs of levels c_k < z_k in advance and to thin the promises so that the whole target above c_k lies in the promised set: this fails if, for decreasing choices of the levels, the sets of cluster points are each nowhere dense in the one before. For scattered compacta the Cantor-Bendixson rank excludes this case.
+
 **6.8 What to attack first** (for the second reader): step 3 of 6.3, in particular the use of countable pi-character in L, the two pigeonhole steps on z, and carrying Q^i_k back by h^{-1}; then (q2), the choice of the 𝒰_a; then (q3) for E_a.
 **Remaining for K with X and O:** cell 2 (no universe known) and cell 6 (K fails there in the known ones; b > aleph1, so 6.4 would apply to any countable-support universe of that cell).
 
