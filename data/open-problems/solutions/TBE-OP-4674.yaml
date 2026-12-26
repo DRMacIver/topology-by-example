@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4674
+resolution: equivalent
+equivalent_to: TBE-OP-4673
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.kuperbergUnstableRetraction_iff_homotopy
+points: 20
+notes: >-
+  For a homotopy starting at the identity, avoiding the distinguished
+  point at every positive time is exactly the condition that the fibre
+  of that point under the cylinder retraction is a singleton. This
+  identifies the two proposed characterizations. The question whether
+  arbitrarily small pushes suffice in every metric space remains in
+  TBE-OP-4673.
