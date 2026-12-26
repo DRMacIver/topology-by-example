@@ -108,6 +108,11 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   proves the exponent 32 estimate, `SmallAction` the action bound and
   `Ramsey` the approximation by concentration on finite powers.
 
+* `Theorems/UrysohnSphere/Shift` constructs arbitrarily small isometries
+  of any Urysohn sphere whose squares fix exactly one exchanged pair.
+  This proves nondiscreteness in the uniform topology and disproves
+  the local one-parameter subgroup assertion.
+
 ### Partition topologies
 
 * In `Theorems/`, `PartitionSingletons`, `PartitionLocal` and `PartitionActions`

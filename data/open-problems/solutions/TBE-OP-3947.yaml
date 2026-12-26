@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3947
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SphereShiftPestov.disproved
+points: 60
+notes: >-
+  Every Urysohn sphere admits arbitrarily small isometries whose squares
+  fix exactly two points exchanged by the original isometry. A square
+  root would preserve that pair, which is impossible. Every one-parameter
+  subgroup supplies a square root at time one half. The counterexample
+  uses the model and uniform isometry group from Lucas Wiman’s proof of
+  TBE-OP-3576.

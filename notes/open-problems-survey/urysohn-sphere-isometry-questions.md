@@ -6,7 +6,8 @@ chapter of *Open Problems in Topology II* (Ch. 44), read in its arXiv version,
 *Forty-plus annotated questions about large topological groups*, arXiv:math/0512564 (v3, 2006).
 The library disproves `TBE-OP-3576` (Question 11) and now proves `1977`
 (Question 14) by a [finite extension and concentration argument](../deferred-proofs/sphere.md).
-Section 4 records the original investigation of `3947` (Question 10).
+The [orbit construction](../deferred-proofs/sphere-shift.md) disproves
+`3947` (Question 10) and also answers Question 9 affirmatively.
 
 ## 1. The problems
 
@@ -124,7 +125,15 @@ automorphism group is *not* extremely amenable, which is no help here. Stages:
    satisfying `IsUrysohnSphere` (the construction of Section 2 assumes `HasExt`, which follows from
    `IsUrysohnSphere` by a short argument not yet in Lean). Short.
 
-## 4. TBE-OP-3947 (Question 10): open as far as we can tell
+## 4. TBE-OP-3947 (Question 10)
+
+**December 26 update.** One can prescribe the fixed set of the square of
+a small isometry. Arrange that this set consists of two points and that
+the isometry interchanges them. The obstruction to a square root survives
+completion by an estimate on even iterates at a dense set. See the
+[construction and proof](../deferred-proofs/sphere-shift.md).
+
+### Original investigation
 
 **Reading of the statement.** The Lean statement asks for an open `V ∋ 1` (uniform topology) such
 that every `g ∈ V` is `γ(1)` for some `γ : ℝ → G` that is additive-to-multiplicative and
@@ -188,6 +197,10 @@ problem, not a formalisation task. The Lean framework for a disproof would be th
 ## 5. Status
 
 The solution of `3576` includes the small involutions of Section 2.
+For `3947`, `Theorems/UrysohnSphere/Shift` proves the existence of
+arbitrarily small non-squares and nondiscreteness for any sphere.
+`OpenProblems/Resolved/SphereShiftPestov.lean` applies this to the
+model from `3576`.
 The [fixed point proof](../deferred-proofs/sphere.md) of `1977` uses
 `Theorems/MetricExtension` and `Theorems/UrysohnSphere`.
 It derives a Steinhaus estimate with exponent 32 and uses the separability
