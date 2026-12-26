@@ -635,3 +635,7 @@
 - [todorcevic-tower-compactum, pseudocharacter, '=', tower, TopologyByExample.TodorcevicPairs.Tower.pseudocharacter_eq]
 - [todorcevic-left, size, '=', aleph1, TopologyByExample.TodorcevicPairs.Side.cardinality_left]
 - [todorcevic-right, size, '=', aleph1, TopologyByExample.TodorcevicPairs.Side.cardinality_right]
+- [todorcevic-threshold-example, size, '=', bounding, TopologyByExample.TodorcevicPairs.Threshold.cardinality_two]
+- [todorcevic-threshold-example, networkWeight, '=', bounding, TopologyByExample.TodorcevicPairs.Threshold.networkWeight_two]
+- [todorcevic-threshold-example, weight, '=', bounding, TopologyByExample.TodorcevicPairs.Threshold.weight_two]
+- [todorcevic-threshold-example, density, '<', bounding, TopologyByExample.TodorcevicPairs.Threshold.density_two]

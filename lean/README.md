@@ -2949,8 +2949,12 @@ is collectionwise normal and hereditarily realcompact.
 `Spaces/TodorcevicPairs/` proves three ZFC existence theorems. A pair of
 first-countable spaces has hereditarily separable and hereditarily Lindelöf
 finite powers on each side but an uncountable closed discrete mixed diagonal.
-The consecutive powers construction separates powers n and n + 1 at 𝔟,
-and a tower gives a compact ccc nonseparable space of size 𝔠.
+The consecutive powers construction separates powers n and n + 1 at 𝔟.
+`Threshold/Lower.lean` gives strict bounds on densities and subcovers
+of subspaces of the lower power. `Threshold/Compact.lean` proves
+countability of compact subsets, and `Threshold/Values.lean` specialises
+the cardinal bounds to the three-sheet space. A tower gives a compact
+ccc nonseparable space of size 𝔠.
 `TowerInvariants.lean` computes its density, weight, character and
 pseudocharacter, all equal to 𝔱.
 

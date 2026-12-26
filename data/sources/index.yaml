@@ -3486,3 +3486,12 @@
   title: On regular κ-bounded spaces admitting only constant continuous mappings into T₁ spaces of pseudo-character ≤ κ
   year: 2020
   url: https://arxiv.org/abs/1912.10423v2
+
+- id: fontanella-velickovic-2011
+  kind: reference
+  authors: [Laura Fontanella, Boban Veličković]
+  title: Oscillations and their applications in partition calculus
+  year: 2011
+  publisher: arXiv
+  url: https://arxiv.org/abs/1110.0614v1
+  notes: 'Version 1, 4 October 2011. Section 4 treats oscillations along a scale and colourings that realise arbitrary finite matrices.'
