@@ -4060,3 +4060,7 @@ General results extracted from solutions of open problems:
   with the real functions of the interval and no separation by zero sets.
 - `Theorems/AlephOneCozero` separates cozero sets by clopen sets below the
   power of the first uncountable cardinal in a zero-set F-space.
+- `Theorems/StoneCechCountableDimension` covers compactifications of Euclidean
+  subspaces by zero-dimensional sets. The `Spaces/HalfCylinder` modules give the exact
+  dimensions of remainders over cubes, including a sum of unbounded dimension.
+  `Spaces/BetaHalfLineDimension` and `BetaHalfLineCountableDimension` specialise to the half-line.
