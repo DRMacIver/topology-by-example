@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1404
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ReflexiveSelections.op1404
+notes: >-
+  This is the selection direction of Shishkov’s Hilbert space theorem,
+  as stated in Gutev, Selections and higher separation axioms, Theorem 4.13.
+  Here it follows from the general reflexive selection theorem.

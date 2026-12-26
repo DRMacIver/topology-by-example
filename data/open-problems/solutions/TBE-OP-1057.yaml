@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1057
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ReflexiveSelections.op1057
+notes: >-
+  The reflexive selection theorem applies to the real ℓᵖ space on any
+  index set. The proof works throughout 1 < p < ∞, including p = 2.

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0426
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 180
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ReflexiveSelections.op0426
+notes: >-
+  For lower semicontinuous fields of nonempty closed convex sets, weak
+  compactness and a Markushevich basis give point-finite families at each
+  minimal support size. Countable paracompactness and collectionwise
+  normality give approximate selections. Uniform iteration gives an exact
+  selection. This also settles the equivalent formulation TBE-OP-2618.
