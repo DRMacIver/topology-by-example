@@ -25980,7 +25980,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 17, Question 3.2 (?395), p. 275",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC, even for compact metrizable X. Affirmative when dim X < infinity or when the unit-ball intersection is Hausdorff-continuous; fails for arbitrary infinite-dimensional closed linear subspaces (Dranishnikov; Torunczyk-West).",
+      "status_notes": "Under CH there is a counterexample on a paracompact Hausdorff domain with target c₀ indexed by the reals. Every defining functional has norm one. The assertion holds for separable Banach targets and for paracompact Hausdorff C-spaces. Its ZFC status remains open. See also the equivalent TBE-OP-1058 and the finite-codimension variant TBE-OP-1380.",
       "rank": 800,
       "id": "TBE-OP-0800",
       "difficulty": "D4",
@@ -33269,7 +33269,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 32, p. 37",
       "axioms_or_forcing_note": "ZFC. Holds for paracompact C-spaces (Corollary 6.18); fails if Phi(x) is only assumed infinite-dimensional (Dranishnikov).",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Equivalent to TBE-OP-0800. Under CH it fails for a nonseparable c₀ target. The assertion holds for separable Banach targets and for paracompact Hausdorff C-spaces.",
       "rank": 1058,
       "id": "TBE-OP-1058"
     },

@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0800
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    points: 90
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.MichaelSelections.not_op0800_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under CH a paracompact Hausdorff space carries a lower semicontinuous
+      field of closed hyperplanes in real c₀ indexed by the reals. Every
+      continuous selection vanishes somewhere. The field uses equations
+      of norm one throughout. CH provides a countable assignment of disjoint
+      sequences used to prove paracompactness. This establishes the negative
+      consistency direction and leaves the unconditional question open.
