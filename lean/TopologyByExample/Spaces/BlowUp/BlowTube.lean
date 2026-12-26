@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.BlowSimplex
+public import TopologyByExample.Spaces.BlowUp.BlowSimplex
 public import TopologyByExample.Spaces.CWTubeManifold
 public import TopologyByExample.Spaces.CWTubeMV
 public import TopologyByExample.Spaces.CWTubeDualFaces
@@ -28,7 +28,7 @@ of Deklan Webster.
 open Set Topology TopologyByExample.McCord TopologyByExample.McCord.Realization
 open TopologyByExample.CWTube TopologyByExample.CWManifolds
 
-namespace TopologyByExample.OpenProblems.Resolved.BlowUp
+namespace TopologyByExample.BlowUp
 
 variable {V : Type} [Fintype V] (K : Complex V) {m : ℕ}
 
@@ -154,4 +154,4 @@ theorem pairs_top : Module.finrank ℚ (SingularHomology ℚ (CWTube.Space K) (2
     (singularHomologyEuclSphereTopEquiv ℚ (2 * m + 1 + 1) (by omega))).finrank_eq,
     Module.finrank_self]
 
-end TopologyByExample.OpenProblems.Resolved.BlowUp
+end TopologyByExample.BlowUp

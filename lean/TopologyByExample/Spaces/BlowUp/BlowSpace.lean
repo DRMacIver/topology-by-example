@@ -28,7 +28,7 @@ of Deklan Webster.
 open Set Topology Metric Projectivization
 open scoped LinearAlgebra.Projectivization
 
-namespace TopologyByExample.OpenProblems.Resolved.BlowUp
+namespace TopologyByExample.BlowUp
 
 /-- Complex coordinate space with the maximum norm. -/
 abbrev E (n : ℕ) : Type := Fin n → ℂ
@@ -369,4 +369,4 @@ theorem side_preimage : side b ⁻¹' {origin n}ᶜ = down b ⁻¹' (b.map '' ba
     · rw [show w = b.map (r • u.val) from congrArg Prod.fst h3]
       exact ⟨_, smul_mem_ball u h1 h2, rfl⟩
 
-end TopologyByExample.OpenProblems.Resolved.BlowUp
+end TopologyByExample.BlowUp

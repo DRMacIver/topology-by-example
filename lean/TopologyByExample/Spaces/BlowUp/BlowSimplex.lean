@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.BlowCW
+public import TopologyByExample.Spaces.BlowUp.BlowCW
 public import TopologyByExample.Theorems.OrderRealizationCW
 import Mathlib.Analysis.Convex.GaugeRescale
 
@@ -23,7 +23,7 @@ of Deklan Webster.
 
 open Set Topology Metric TopologyByExample.McCord TopologyByExample.McCord.Realization
 
-namespace TopologyByExample.OpenProblems.Resolved.BlowUp
+namespace TopologyByExample.BlowUp
 
 /-- A homeomorphism matching the two balls. -/
 theorem exists_ballCoordinates (n : ℕ) : ∃ h : E n ≃ₜ (Fin (2 * n) → ℝ),
@@ -273,4 +273,4 @@ theorem simplex_cw : CWComplexSpace (Space (simplexBall s hs)) :=
   have := t2Space (α := α)
   exists_cw (simplexOutside s hs)
 
-end TopologyByExample.OpenProblems.Resolved.BlowUp
+end TopologyByExample.BlowUp

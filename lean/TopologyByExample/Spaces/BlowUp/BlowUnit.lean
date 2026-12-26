@@ -32,7 +32,7 @@ public section
 
 open Set Topology
 
-namespace TopologyByExample.OpenProblems.Resolved.BlowUp
+namespace TopologyByExample.BlowUp
 
 open CWComplexes CWManifolds
 
@@ -195,4 +195,4 @@ theorem homeomorph_fixed_of_lines (S : Finset ℕ) (hS : Odd S.card)
     rw [h] at h3
     exact absurd h3 (by decide)
 
-end TopologyByExample.OpenProblems.Resolved.BlowUp
+end TopologyByExample.BlowUp

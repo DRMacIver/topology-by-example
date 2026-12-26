@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.BlowDual
+public import TopologyByExample.Spaces.BlowUp.BlowDual
 public import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Slices.FiniteT0.BundlePart11
 import all TopologyByExample.Spaces.CWTubeOrderChains
@@ -23,7 +23,7 @@ of Deklan Webster.
 
 public section
 
-namespace TopologyByExample.OpenProblems.Resolved.BlowUp
+namespace TopologyByExample.BlowUp
 
 open TopologyByExample.CWTube TopologyByExample.CWTube.Dual OrderHomologyR Topology
 open FiniteT0.Lefschetz (Chain)
@@ -155,4 +155,4 @@ theorem torsional_flags_iff [Finite P] :
   · intro ha
     exact torsional_of_acyclic P (h.mp ⟨ha.pathConnected, ha.vanish⟩)
 
-end TopologyByExample.OpenProblems.Resolved.BlowUp
+end TopologyByExample.BlowUp

@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.BlowSpace
+public import TopologyByExample.Spaces.BlowUp.BlowSpace
 public import TopologyByExample.Theorems.EuclideanCharts
 import all TopologyByExample.Theorems.EuclideanCharts
 
@@ -25,7 +25,7 @@ of Deklan Webster.
 open Set Topology Metric Projectivization
 open scoped LinearAlgebra.Projectivization
 
-namespace TopologyByExample.OpenProblems.Resolved.BlowUp
+namespace TopologyByExample.BlowUp
 
 open LocalModels
 
@@ -148,4 +148,4 @@ theorem fixed_space
   ⟨2 * n, fun q ↦ show At q (Fin (2 * n) → ℝ) from (chart_space b (fun w ↦ (hM w).change
     (realCoordinates n).symm.toHomeomorph) q).change (realCoordinates n).toHomeomorph⟩
 
-end TopologyByExample.OpenProblems.Resolved.BlowUp
+end TopologyByExample.BlowUp

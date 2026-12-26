@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.BlowHom
+public import TopologyByExample.Spaces.BlowUp.BlowHom
 public import Mathlib.Topology.Subpath
 
 /-!
@@ -24,7 +24,7 @@ public section
 
 open Set Topology Metric unitInterval
 
-namespace TopologyByExample.OpenProblems.Resolved.BlowUp
+namespace TopologyByExample.BlowUp
 
 private theorem front {Y : Type} [TopologicalSpace Y] {x z u w : Y} (h : x = z) (p : Path z u)
     (τ : Path u w) (q : Path z w) (hq : (p.trans τ).Homotopic q) :
@@ -223,4 +223,4 @@ theorem simplyConnected_original {M : Type} [TopologicalSpace M] [CompactSpace M
       CategoryTheory.End.of ⟦Path.refl y⟧ := Subsingleton.elim _ _
   exact Quotient.exact (congrArg CategoryTheory.End.asHom h2)
 
-end TopologyByExample.OpenProblems.Resolved.BlowUp
+end TopologyByExample.BlowUp

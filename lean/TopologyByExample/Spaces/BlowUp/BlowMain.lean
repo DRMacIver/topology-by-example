@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.BlowHom
-public import TopologyByExample.OpenProblems.Resolved.BlowUnit
-public import TopologyByExample.OpenProblems.Resolved.BlowCW
+public import TopologyByExample.Spaces.BlowUp.BlowHom
+public import TopologyByExample.Spaces.BlowUp.BlowUnit
+public import TopologyByExample.Spaces.BlowUp.BlowCW
 
 /-!
 # Fixed points on the blow-up of a rational homology sphere
@@ -24,7 +24,7 @@ public section
 
 open Set Topology
 
-namespace TopologyByExample.OpenProblems.Resolved.BlowUp
+namespace TopologyByExample.BlowUp
 
 variable {M : Type} [TopologicalSpace M] [CompactSpace M] [T2Space M] {m : ℕ}
   (b : Ball M (m + 1))
@@ -95,4 +95,4 @@ theorem fixed_blow (hm : Odd m) [CWComplexSpace (Space b)] [PathConnectedSpace (
       have := h1 (n + 1) (by omega) (by omega)
       exact e.symm.toEquiv.subsingleton
 
-end TopologyByExample.OpenProblems.Resolved.BlowUp
+end TopologyByExample.BlowUp

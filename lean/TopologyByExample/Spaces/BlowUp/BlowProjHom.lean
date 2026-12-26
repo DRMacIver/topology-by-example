@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.BlowProj
-public import TopologyByExample.OpenProblems.Resolved.BlowMV
+public import TopologyByExample.Spaces.BlowUp.BlowProj
+public import TopologyByExample.Spaces.BlowUp.BlowMV
 
 /-!
 # The homology of complex projective spaces
@@ -24,7 +24,7 @@ public section
 open Set Topology Metric Projectivization
 open scoped LinearAlgebra.Projectivization
 
-namespace TopologyByExample.OpenProblems.Resolved.BlowUp
+namespace TopologyByExample.BlowUp
 
 /-- The affine chart meets the complement of its origin in a punctured coordinate space. -/
 noncomputable def chartInter (m : ℕ) : (({origin (m + 1)}ᶜ ∩ affineSet 0 : Set (CP (m + 1)))) ≃ₜ
@@ -165,4 +165,4 @@ theorem homology_projective (n : ℕ) :
         exact ⟨e.symm.trans e'⟩
       · exact top
 
-end TopologyByExample.OpenProblems.Resolved.BlowUp
+end TopologyByExample.BlowUp

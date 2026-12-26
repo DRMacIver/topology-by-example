@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.BlowProjHom
+public import TopologyByExample.Spaces.BlowUp.BlowProjHom
 
 /-!
 # The homology of the blow-up
@@ -22,7 +22,7 @@ public section
 
 open Set Topology Metric Function
 
-namespace TopologyByExample.OpenProblems.Resolved.BlowUp
+namespace TopologyByExample.BlowUp
 
 variable {M : Type} [TopologicalSpace M] {m : ℕ} (b : Ball M (m + 1))
 
@@ -298,4 +298,4 @@ theorem connected_blow [PreconnectedSpace M] : PreconnectedSpace (Space b) := by
 
 end Homology
 
-end TopologyByExample.OpenProblems.Resolved.BlowUp
+end TopologyByExample.BlowUp

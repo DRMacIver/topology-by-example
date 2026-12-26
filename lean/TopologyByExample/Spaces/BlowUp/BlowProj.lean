@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.BlowCells
+public import TopologyByExample.Spaces.BlowUp.BlowCells
 
 /-!
 # Projective space without a point
@@ -22,7 +22,7 @@ of Deklan Webster.
 open Set Topology Metric Projectivization unitInterval
 open scoped LinearAlgebra.Projectivization
 
-namespace TopologyByExample.OpenProblems.Resolved.BlowUp
+namespace TopologyByExample.BlowUp
 
 /-- The complement of the origin contracts to the sphere. -/
 def puncturedEquiv (n : ℕ) :
@@ -204,4 +204,4 @@ def hyperplaneEquiv (m : ℕ) :
         ContinuousMap.id _ := ContinuousMap.ext retract_flat
     rw [this]
 
-end TopologyByExample.OpenProblems.Resolved.BlowUp
+end TopologyByExample.BlowUp

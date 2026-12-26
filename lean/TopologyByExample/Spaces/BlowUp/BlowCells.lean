@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.BlowCharts
+public import TopologyByExample.Spaces.BlowUp.BlowCharts
 public import TopologyByExample.Spaces.CWCircleBase
 
 /-!
@@ -23,7 +23,7 @@ of Deklan Webster.
 
 open Set Topology Metric
 
-namespace TopologyByExample.OpenProblems.Resolved.BlowUp
+namespace TopologyByExample.BlowUp
 
 /-- The vectors with last nonzero coordinate at `i`, parametrised by a ball. -/
 def hyper {n : ℕ} (i : Fin n) (v : Fin (2 * i.val) → ℝ) : E n := fun j ↦
@@ -244,4 +244,4 @@ theorem exists_collapse (m : ℕ) (s : sphere (0 : E (m + 1)) 1) :
     dsimp only
     rw [h2, h.symm_apply_apply]
 
-end TopologyByExample.OpenProblems.Resolved.BlowUp
+end TopologyByExample.BlowUp

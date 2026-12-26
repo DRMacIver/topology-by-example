@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.BlowCells
+public import TopologyByExample.Spaces.BlowUp.BlowCells
 
 /-!
 # Points of the blow-up in polar form
@@ -22,7 +22,7 @@ of Deklan Webster.
 
 open Set Topology Metric
 
-namespace TopologyByExample.OpenProblems.Resolved.BlowUp
+namespace TopologyByExample.BlowUp
 
 theorem norm_split {k : ℕ} (v : Fin (k + 1) → ℝ) : ‖v‖ = max |v 0| ‖Fin.tail v‖ := by
   apply le_antisymm
@@ -163,4 +163,4 @@ theorem point_cases (s : sphere (0 : E n) 1) (q : Space b) :
     exact congrArg (Prod.mk x) (Eq.symm h2)
   · exact Or.inr ⟨u, r, h1, h2, Subtype.ext ((ray_val b u ⟨h1, h2.le⟩).trans h3.symm)⟩
 
-end TopologyByExample.OpenProblems.Resolved.BlowUp
+end TopologyByExample.BlowUp

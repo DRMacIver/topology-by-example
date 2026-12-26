@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.BlowRays
+public import TopologyByExample.Spaces.BlowUp.BlowRays
 public import TopologyByExample.Spaces.CWDihedralCells
 import all TopologyByExample.Spaces.CWDihedralCells
 
@@ -24,7 +24,7 @@ of Deklan Webster.
 
 open Set Topology Metric
 
-namespace TopologyByExample.OpenProblems.Resolved.BlowUp
+namespace TopologyByExample.BlowUp
 
 /-- Cells covering the outside of the open ball, one of them a vertex on the boundary. -/
 structure Outside {M : Type} [TopologicalSpace M] {m : ℕ} (b : Ball M (m + 1)) where
@@ -288,4 +288,4 @@ theorem exists_cw (o : Outside b) [T2Space M] : CWComplexSpace (Space b) := by
         · refine c3 _ (t2 hw).2 ?_
           rw [← h1.2.1 (h1.1 ▸ h0.1.ne') (h1.1 ▸ h0.2.ne), c4 _ h2]
 
-end TopologyByExample.OpenProblems.Resolved.BlowUp
+end TopologyByExample.BlowUp

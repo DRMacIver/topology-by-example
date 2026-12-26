@@ -22,7 +22,7 @@ public section
 
 open Set Function
 
-namespace TopologyByExample.OpenProblems.Resolved.BlowUp
+namespace TopologyByExample.BlowUp
 
 variable (R : Type) [CommRing R] {Y : Type} [TopologicalSpace Y] {U V : Set Y}
 
@@ -209,4 +209,4 @@ theorem cross_finrank_ker (e : (f ⁻¹' V) ≃ₜ V) (he : ∀ z, (e z).val = f
       exact hy
   rw [← this, LinearEquiv.finrank_map_eq]
 
-end TopologyByExample.OpenProblems.Resolved.BlowUp
+end TopologyByExample.BlowUp

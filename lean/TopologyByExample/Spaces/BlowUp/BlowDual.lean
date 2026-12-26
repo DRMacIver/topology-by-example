@@ -25,7 +25,7 @@ of Deklan Webster.
 
 public section
 
-namespace TopologyByExample.OpenProblems.Resolved.BlowUp
+namespace TopologyByExample.BlowUp
 
 open TopologyByExample.CWTube TopologyByExample.CWTube.Dual
 
@@ -129,4 +129,4 @@ theorem torsional_dual [LinearOrder V] [Finite V] [Nonempty V] (K : CWTube.Compl
     change n • u (d z) - l (d (d z)) = pairing (n • x) z
     rw [hu, d_d, map_zero, sub_zero, map_nsmul, LinearMap.smul_apply]
 
-end TopologyByExample.OpenProblems.Resolved.BlowUp
+end TopologyByExample.BlowUp

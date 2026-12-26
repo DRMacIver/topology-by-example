@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.BlowOrder
-public import TopologyByExample.OpenProblems.Resolved.BlowTube
+public import TopologyByExample.Spaces.BlowUp.BlowOrder
+public import TopologyByExample.Spaces.BlowUp.BlowTube
 import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 import TopologyByExample.Spaces.CWFreeCrossMV
 import TopologyByExample.Theorems.HomologyLocalization
@@ -27,7 +27,7 @@ public section
 
 open Set Topology TopologyByExample.McCord TopologyByExample.CWTube
 
-namespace TopologyByExample.OpenProblems.Resolved.BlowUp
+namespace TopologyByExample.BlowUp
 
 variable {V : Type} [Fintype V] (K : Complex V)
 
@@ -90,4 +90,4 @@ theorem rational_top :
   rw [(e.trans (singularHomologyEuclSphereTopEquiv ℚ (2 * m + 3) (by omega))).finrank_eq,
     Module.finrank_self]
 
-end TopologyByExample.OpenProblems.Resolved.BlowUp
+end TopologyByExample.BlowUp
