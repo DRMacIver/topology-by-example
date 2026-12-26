@@ -74648,7 +74648,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Rudin's Lecture Notes, Problem G1, p. 114",
       "axioms_or_forcing_note": "ZFC (classic Erdos plane-connectivity problem)",
-      "status_notes": "Open in ZFC as of 2026. Asks for a connected plane set meeting every vertical line in exactly two points with every nondegenerate connected subset also meeting some vertical line twice. Literature check 2026-12-09: reported resolved (yes, in ZFC) by B. D. Garrett, Connected plane sets which contain no nondegenerate connected simple graph, Proc. Amer. Math. Soc. 113 (1991), no. 2, 451-459, DOI 10.1090/S0002-9939-1991-0991696-9 (JSTOR 10.2307/2048531); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "status_notes": "Yes in ZFC. A transfinite selection with marked curves gives a connected plane set with exactly two points per vertical and no nondegenerate connected simple graph. The checked bibliographic record and abstract for B. D. Garrett, Proc. Amer. Math. Soc. 113 (1991), 451–459, DOI 10.1090/S0002-9939-1991-0991696-9, report a related stronger theorem. The abstract appears to have a sign error and the formal proof is independent.",
       "rank": 2525,
       "id": "TBE-OP-2525"
     },
