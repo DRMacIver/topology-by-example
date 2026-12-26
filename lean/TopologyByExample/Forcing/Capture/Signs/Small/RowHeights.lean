@@ -11,10 +11,9 @@ public import TopologyByExample.Forcing.Capture.Signs.Small.PointRows
 /-!
 # Earlier tests at the height of a model
 
-A numbering in an elementary model identifies its trace on the
-tests. Two numberings agree on initial segments along a club. Thus
-the numbering chosen during preparation and the one used to choose
-a particular guide can be compared without a prescribed enumeration.
+A numbering in an elementary model identifies its trace on the tests.
+Hence it suffices to test the signs at the heights of countable models
+which contain the numbering, and the original signs pass these tests.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

@@ -12,9 +12,10 @@ public import TopologyByExample.Forcing.Capture.Signs.Models.NumericExtension
 /-!
 # A change of basis over a family of forcing orders
 
-Given two arrays of open codes, obtain the two output arrays in the
-ground model. In each extension the change of basis can be interpreted
-over any larger algebra of tests on the same space.
+A change of basis replaces an array of variables and a table of
+coefficients by new ones, all given by open codes in the ground model.
+In each extension it can be interpreted over any larger algebra of tests
+on the same space.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

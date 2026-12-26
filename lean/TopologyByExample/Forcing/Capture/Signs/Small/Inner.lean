@@ -15,8 +15,6 @@ public import TopologyByExample.Forcing.Capture.Signs.Small.Prescribe
 
 At one order, extract a convergent subsequence of the residual penalties.
 The normalized main term stabilizes and the energy coefficients vanish.
-A row meeting this challenge, with strictly positive limiting score, leaves
-a recurrent set after imposing any further columns missing the exceptions.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

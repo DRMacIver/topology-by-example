@@ -13,8 +13,7 @@ public import TopologyByExample.Forcing.Capture.Signs.Small.RatioLimit
 
 Each comparison with a rational has a Boolean value. Its image tells
 whether the comparison holds eventually. The resulting real coefficient
-is canonical, and composition of the Boolean maps gives the same real
-as taking two successive limits.
+is the limit of a bounded coefficient along the truth filter.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

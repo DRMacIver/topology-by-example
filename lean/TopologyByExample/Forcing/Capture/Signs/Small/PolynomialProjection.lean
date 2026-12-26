@@ -12,9 +12,8 @@ public import TopologyByExample.Forcing.Capture.Signs.Small.Probe
 # Projecting a sequence of polynomials
 
 The sequence uses a common list of variables. Representatives of their
-germs transport all its columns simultaneously. On the actual labels
-the projected series agree for all choices of representatives and
-compose through every intermediate cut.
+germs transport all its columns simultaneously. Projections compose
+through every intermediate cut.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

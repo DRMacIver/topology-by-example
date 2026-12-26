@@ -13,9 +13,8 @@ public import TopologyByExample.Forcing.Capture.Signs.Small.Canonical
 # Representatives for a projected list of variables
 
 Record the input name supplying each output label and its position in
-the input list. Equality of labels decides a comparison of positions.
-This gives both separation within one list and agreement of polynomial
-projections obtained from different lists.
+the input list. Equality of labels decides a comparison of positions,
+so the input positions of two different outputs are eventually distinct.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
