@@ -1,0 +1,176 @@
+/-
+Copyright (c) 2026 Evgenii Pavlov. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Evgenii Pavlov
+-/
+module
+
+public import TopologyByExample.OpenProblems.Resolved.ContactMarker
+public import TopologyByExample.OpenProblems.Resolved.ContactOrbit
+
+/-!
+# Realising prescribed doubly transitive groups
+
+Starting with the marked ultrafilter and its orbit we may retain a convergent
+sequence by including all free ultrafilters on its translates. These extra
+ultrafilters are never isolated, so the rigidity argument still applies.
+With the empty sequence we get a topology in which every compact set is finite.
+
+This file was written by Codex (OpenAI's GPT-6 model) working under the direction
+of Evgenii Pavlov.
+-/
+
+open Set Filter Topology
+open TopologyByExample.Spaces
+
+namespace TopologyByExample.OpenProblems.Resolved.ContactRigid
+
+variable {X G : Type} [Group G] [MulAction G X]
+
+private def family (G : Type) [Group G] [MulAction G X] (p : Ultrafilter X)
+    (S : Set X) : Set (Ultrafilter X) :=
+  {q | ∃ (g : G) (r : Ultrafilter X),
+    (r = p ∨ (r : Filter X) ≤ cofinite ∧ S ∈ r) ∧ q = r.map (fun y ↦ g • y)}
+
+variable {p : Ultrafilter X} {S : Set X}
+
+private theorem family_mem (G : Type) [Group G] [MulAction G X] {q : Ultrafilter X}
+    (h : q = p ∨ (q : Filter X) ≤ cofinite ∧ S ∈ q) : q ∈ family G p S :=
+  ⟨1, q, h, by simp⟩
+
+private theorem stable (g : G) :
+    ∀ q ∈ family G p S, q.map (fun y ↦ g • y) ∈ family G p S := by
+  rintro _ ⟨a, r, hr, rfl⟩
+  exact ⟨g * a, r, hr, by simp [Function.comp_def, mul_smul]⟩
+
+private theorem on_set {q : Ultrafilter X} (hf : (q : Filter X) ≤ cofinite)
+    (hs : S ∈ q) {U : Set X} (hu : (S \ U).Finite) : U ∈ q := by
+  refine mem_of_superset (inter_mem hs (hf hu.compl_mem_cofinite)) ?_
+  exact fun _ h ↦ by_contra fun n ↦ h.2 ⟨h.1, n⟩
+
+private theorem orbit (q : Ultrafilter X) (hq : q ∈ family G p S) (B : Set X) (hb : B ∈ q)
+    (hi : ∀ r ∈ family G p S, B ∈ r → r = q) : ∃ g : G, q = p.map (fun x ↦ g • x) := by
+  obtain ⟨g, r, hr, rfl⟩ := hq
+  rcases hr with rfl | ⟨hf, hs⟩
+  · exact ⟨g, rfl⟩
+  let t := fun x : X ↦ g • x
+  have hbr : S ∩ t ⁻¹' B ∈ r := inter_mem hs (Ultrafilter.mem_map.mp hb)
+  have hinf : (S ∩ t ⁻¹' B).Infinite :=
+    fun h ↦ Filter.compl_notMem hbr (hf h.compl_mem_cofinite)
+  have hfree : ThinTopology.Free {r} := by rintro _ (rfl : _ = r); exact hf
+  obtain ⟨D, hd, hiD, hlarge⟩ := ThinTopology.thin {r} (countable_singleton _) hfree hinf
+  have : (cofinite ⊓ 𝓟 D).NeBot := hiD.cofinite_inf_principal_neBot
+  let u := Ultrafilter.of (cofinite ⊓ 𝓟 D)
+  have hu : (u : Filter X) ≤ cofinite ⊓ 𝓟 D := Ultrafilter.of_le _
+  have hd' : D ∈ u := le_principal_iff.mp (hu.trans inf_le_right)
+  have hum : u.map t ∈ family G p S :=
+    ⟨g, u, .inr ⟨hu.trans inf_le_left, mem_of_superset hd' (hd.trans inter_subset_left)⟩, rfl⟩
+  have eq : u.map t = r.map t := hi _ hum
+    (Ultrafilter.mem_map.mpr (mem_of_superset hd' (hd.trans inter_subset_right)))
+  have he := congrArg (fun v : Ultrafilter X ↦ v.map (fun y ↦ g⁻¹ • y)) eq
+  have hur : u = r := by simpa [t, Function.comp_def] using he
+  exact (Filter.compl_notMem (hur ▸ hd' : D ∈ r) (hlarge r rfl)).elim
+
+/-- The refinement realises the action, optionally retaining a prescribed
+convergent set whose translated points eventually carry second colour zero. -/
+public theorem decorated [Countable X] [Countable G] [Infinite X]
+    {c : X → Color} (r : Rich G c)
+    (trans : ∀ x y u v : X, x ≠ y → u ≠ v → ∃ g : G, g • x = u ∧ g • y = v)
+    (fin : ∀ g : G, g ≠ 1 → {x : X | g • x = x}.Finite)
+    (x₀ : X) (S : Set X)
+    (conv : ∀ U ∈ @nhds X (coarse G c) x₀, (S \ U).Finite)
+    (avoid : ∀ g : G, (S \ {x | (c (g • x)).2 = 0}).Finite) :
+    ∃ (_ : TopologicalSpace X), T2Space X ∧ PreconnectedSpace X ∧
+      (∀ g : G, Continuous (fun x : X ↦ g • x)) ∧
+      (∀ e : X ≃ₜ X, ∃ g : G, ∀ x, e x = g • x) ∧
+      IsCompact (insert x₀ S) ∧ IsOpen {x | (c x).2 ≠ 2} ∧
+      (S = ∅ → ∀ K : Set X, IsCompact K → K.Finite) := by
+  let := coarse G c
+  have : T2Space X := coarse_t2 r trans
+  obtain ⟨p, hf, hl, hcat, ha, hmark⟩ := marker r x₀
+  let F := family G p S
+  have hp : p ∈ F := family_mem G (.inl rfl)
+  have free : ThinTopology.Free F := by
+    rintro _ ⟨a, u, hu, rfl⟩
+    apply (MulAction.injective a).tendsto_cofinite.mono_left
+    rcases hu with rfl | h
+    · exact hf
+    exact h.1
+  have cl (u : Ultrafilter X) (hu : (u : Filter X) ≤ cofinite) (hs : S ∈ u) :
+      (u : Filter X) ≤ 𝓝 x₀ := fun U hU ↦ on_set hu hs (conv U hU)
+  have lim : ∀ q ∈ F, ∃ x, (q : Filter X) ≤ 𝓝 x := by
+    rintro _ ⟨a, u, hu, rfl⟩
+    refine ⟨a • x₀, ((coarse_shift c a).tendsto x₀).mono_left ?_⟩
+    rcases hu with rfl | ⟨h, hs⟩
+    · exact hl
+    exact cl _ h hs
+  have reach (x : X) : ∃ a : G, a • x₀ = x := by
+    obtain ⟨y, hy⟩ := exists_ne x₀
+    obtain ⟨z, hz⟩ := exists_ne x
+    obtain ⟨a, h, _⟩ := trans _ _ _ _ hy.symm hz.symm
+    exact ⟨a, h⟩
+  have hits : ThinTopology.Hits F := by
+    rintro U hu ⟨x, hx⟩
+    obtain ⟨a, rfl⟩ := reach x
+    exact ⟨_, stable a _ hp, Ultrafilter.mem_map.mpr
+      (hl ((hu.preimage (coarse_shift c a)).mem_nhds hx))⟩
+  have marks (q : Ultrafilter X) (hq : q ∈ F) :
+      q = p ∨ {x | (c x).2 = 0} ∈ q := by
+    obtain ⟨a, u, hu, rfl⟩ := hq
+    rcases hu with rfl | ⟨h, hs⟩
+    · by_cases e : a = 1
+      · exact .inl (by simp [e])
+      exact .inr (Ultrafilter.mem_map.mpr (hmark a e))
+    exact .inr (Ultrafilter.mem_map.mpr (on_set h hs (avoid a)))
+  have iso (q : Ultrafilter X) (hq : q ∈ F) (h : {x | (c x).2 = 1} ∈ q) : q = p := by
+    rcases marks q hq with e | he
+    · exact e
+    obtain ⟨x, hx, hy⟩ := Ultrafilter.nonempty_of_mem (inter_mem h he)
+    exact (one_ne_zero ((show (c x).2 = 1 from hx).symm.trans hy)).elim
+  have test : ThinTopology.Large F {x | (c x).2 ≠ 2} := by
+    intro q hq
+    rcases marks q hq with rfl | he
+    · exact mem_of_superset ha fun x hx ↦ by
+        change (c x).2 ≠ 2; rw [show (c x).2 = 1 from hx]; decide
+    exact mem_of_superset he fun x hx ↦ by
+      change (c x).2 ≠ 2; rw [show (c x).2 = 0 from hx]; decide
+  have contact := coarse_contact r
+  refine ⟨ThinTopology.topology F, ThinTopology.t2 F, connected_refinement contact hits,
+    fun g ↦ ThinTopology.continuous F (coarse_shift c g) (stable g),
+    rigidity contact fin (coarse_shift c) free hits lim stable reach hp hl hcat ha iso orbit,
+    ?_, ?_, ?_⟩
+  · rw [@isCompact_iff_ultrafilter_le_nhds' X (ThinTopology.topology F)]
+    intro q hq
+    rcases q.le_cofinite_or_eq_pure with h | ⟨y, rfl⟩
+    · have hs : S ∈ q := mem_of_superset
+        (inter_mem hq (h (finite_singleton x₀).compl_mem_cofinite))
+        (fun _ hy ↦ hy.1.resolve_left hy.2)
+      exact ⟨x₀, mem_insert _ _, ThinTopology.le_nhds F
+        (family_mem G (.inr ⟨h, hs⟩)) (cl _ h hs)⟩
+    · exact ⟨y, hq, @pure_le_nhds X (ThinTopology.topology F) y⟩
+  · exact (ThinTopology.isOpen_iff F).mpr fun x hx ↦
+      ⟨univ, _, isOpen_univ, mem_univ x, test, hx, inter_subset_right⟩
+  intro he K hk
+  refine ThinTopology.finite F ?_ free hk
+  apply (countable_range (fun a : G ↦ p.map (fun x ↦ a • x))).mono
+  rintro _ ⟨a, q, h, rfl⟩
+  rcases h with rfl | ⟨_, hq⟩
+  · exact mem_range_self a
+  exact (Ultrafilter.nonempty_of_mem hq |>.ne_empty he).elim
+
+/-- A realisation in which every compact set is finite. -/
+public theorem thin_action (G X : Type) [Group G] [Countable G] [Countable X] [Infinite X]
+    [MulAction G X]
+    (trans : ∀ x y u v : X, x ≠ y → u ≠ v → ∃ g : G, g • x = u ∧ g • y = v)
+    (fin : ∀ g : G, g ≠ 1 → {x : X | g • x = x}.Finite) :
+    ∃ (_ : TopologicalSpace X), T2Space X ∧ PreconnectedSpace X ∧
+      (∀ g : G, Continuous (fun x : X ↦ g • x)) ∧
+      (∀ e : X ≃ₜ X, ∃ g : G, ∀ x, e x = g • x) ∧
+      ∀ K : Set X, IsCompact K → K.Finite := by
+  obtain ⟨c, r⟩ := rich_exists G X fin
+  obtain ⟨x, _⟩ := r.color (0, 0)
+  obtain ⟨t, ht, hp, hc, he, _, _, hf⟩ :=
+    decorated r trans fin x ∅ (by simp) (by simp)
+  exact ⟨t, ht, hp, hc, he, hf rfl⟩
+
+end TopologyByExample.OpenProblems.Resolved.ContactRigid
