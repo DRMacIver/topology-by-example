@@ -706,7 +706,10 @@ the space modules `CountableFenceFan`, `MADRationalCylinder`, `CocountableHedgeh
 extension. `Theorems/LocalCompactStars.lean` gives strong paracompactness from local
 relative compactness and para-Lindelöfness.
 `Theorems/KThreeSequential.lean` and `Theorems/KThreeTight.lean` test closures on
-compact Hausdorff subsets. `Spaces/CornerCube.lean` modifies the cube topology
+compact Hausdorff subsets. `Theorems/KThreeSobriety.lean` proves that Noetherian
+subspaces of k₃-spaces are finite and derives sobriety for hereditarily
+paracompact k₃-spaces and for k₃-spaces that are W-spaces.
+`Spaces/CornerCube.lean` modifies the cube topology
 at one corner to separate local arc connectedness from arc connectedness.
 `Spaces/CocompactOrdinal.lean` separates the compact map and compact subspace
 tests in a space with unique sequential limits.

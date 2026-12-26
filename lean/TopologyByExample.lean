@@ -2886,6 +2886,7 @@ public import TopologyByExample.Theorems.PCompactTests
 public import TopologyByExample.Theorems.CutPointDensity
 public import TopologyByExample.Theorems.KThreeTight
 public import TopologyByExample.Theorems.KThreeSequential
+public import TopologyByExample.Theorems.KThreeSobriety
 public import TopologyByExample.Theorems.LocalCompactStars
 public import TopologyByExample.Theorems.MarkedSheetsCorollaries
 public import TopologyByExample.Theorems.MarkedGraphTree
