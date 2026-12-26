@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2404
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TransvectionGroups.op2404
+notes: >-
+  A closed subgroup of the units of a Banach algebra, generated
+  by transvections over the space of convergent sequences, is
+  nontrivial and Polish. A nontrivial action on a reflexive space
+  would give a forbidden strong embedding of the additive group
+  of convergent sequences. Absence of small powers excludes
+  even a continuous injective homomorphism from the group of
+  increasing interval homeomorphisms.

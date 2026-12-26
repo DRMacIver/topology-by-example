@@ -71267,8 +71267,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 6.14, p. 431",
-      "axioms_or_forcing_note": "ZFC open; known reflexively trivial Polish groups such as Is(U_1) owe their triviality to containing Homeo_+([0, 1]).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC. The example is a closed subgroup of the units of a Banach algebra.",
+      "status_notes": "Affirmative in ZFC. The group of transvections constructed from the Banach space of convergent sequences is Polish and reflexively trivial. It has no small powers, hence admits no continuous injective homomorphism from the increasing homeomorphism group of the interval.",
       "rank": 2404,
       "id": "TBE-OP-2404"
     },
