@@ -4020,6 +4020,26 @@ open normaliser construction, finite-dimensionality of groups without
 small subgroups and the dimension bound for light maps. The cube theorem
 needs first countability and the arc theorem does not.
 
+## The cone on oscillating supports
+
+`Spaces.OscillatingSupportCube` constructs a Cantor retract of the
+space of oscillating supports. `Spaces.OscillatingSupportCharacter`
+and `Spaces.OscillatingSupportNetwork` give its weight, local
+π-character, density and network weight. `Spaces.OscillatingSupportTightness`
+and `Spaces.OscillatingSupportDiagonal` show that the space is countably
+tight and has no Gδ diagonal. A retract isomorphic to the pointwise space of Boolean functions on
+Cantor space witnesses the failure of compact coherence and
+pseudoradiality in `Spaces.OscillatingSupportTests`.
+`Theorems.UniformConeCompactTests` handles the compact subspace and
+compact Hausdorff tests for cones. `Theorems.UniformConeDiagonal`,
+`Theorems.UniformConeCuts` and `Theorems.UniformConeSymmetries` treat the
+diagonal, cut points and homeomorphisms of arbitrary uniform cones. `Theorems.UniformConeNetwork`
+passes countable networks to uniform cones and handles separable
+subspaces. `Spaces.OscillatingCone` gives the
+[hereditarily Lindelöf cone](../content/spaces/uniform-cone-oscillating-supports/index.md)
+with the fixed-point property, on which the D-space property fails
+globally and holds on every separable subspace.
+
 ## Rays with repeated attachments
 
 `Spaces/AttachedRays` specialises the construction in `Spaces/AttachedRay/` to
