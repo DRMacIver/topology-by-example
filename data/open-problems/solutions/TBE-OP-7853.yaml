@@ -20,6 +20,11 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.completelyNormalSequentiallyDiscrete_not_zeroDimensional
     points: 5
     notes: >-
-      The ZFC witness for TBE-OP-9191 is perfectly normal, hence completely normal. It is
-      sequentially discrete and fails zero-dimensionality. This settles the existence
-      question unconditionally after the positive consistency half.
+      Yes, in ZFC. Start from a perfectly normal scattered space in which every countable
+      set is closed, with a continuous real-valued function h such that no clopen set
+      contains the fibre h = 0 and misses the fibre h = 1. Collapse each of these two fibres
+      to a point. The quotient is Hausdorff and perfectly normal, hence completely normal.
+      Its countable sets are still closed, so every convergent sequence is eventually
+      constant. No clopen set separates the two new points, so the space is not
+      zero-dimensional. This is the space used for TBE-OP-9191, and it replaces the earlier
+      example that needed diamond.

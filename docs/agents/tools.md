@@ -574,6 +574,8 @@ a module flag, and is what the tests compare the kernel with:
   tests its contexts independently, undoing the assumptions and search decisions after
   each test. The only pairs it skips are those admitting a model. PySAT still checks every
   possible contradiction and supplies the core used to identify theorems and assumptions.
+  Both routes find the same conflicts, but after a different sequence of solves the solver
+  may choose a different, equally valid core.
   If the search exhausts its budget, PySAT handles the full table. The Rust tests compare
   every pair with exhaustive truth tables on small formulas. `tests/test_sparse_studies.py`
   checks the replay, budget fallback and absence of a native extension.

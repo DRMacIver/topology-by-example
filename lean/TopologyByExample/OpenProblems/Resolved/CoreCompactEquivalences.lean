@@ -28,7 +28,8 @@ namespace TopologyByExample.OpenProblems.Resolved
 
 open FrontierMined
 
-/-- The two local compactness conditions coincide on the spaces in these questions. -/
+/-- There is a biconnected core-compact space which is not pseudocompact if and only if there is
+a biconnected locally compact one. -/
 public theorem biconnectedCoreCompact_iff_locallyCompact_nonpseudocompact :
     Curated100Frontier10287 ↔ Curated100Frontier8961 := by
   constructor
@@ -38,7 +39,8 @@ public theorem biconnectedCoreCompact_iff_locallyCompact_nonpseudocompact :
   · rintro ⟨X, t, hb, hl, hp⟩
     exact ⟨X, t, hb, coreCompactSpace_of_locallyCompactSpace, hp⟩
 
-/-- The two local compactness conditions also coincide on completely normal spaces. -/
+/-- There is a completely normal locally compact space which is not radial if and only if there is
+a completely normal core-compact one. -/
 public theorem completelyNormalLocallyCompact_iff_coreCompact_nonradial :
     Curated100Frontier10833 ↔ Curated100Frontier10737 := by
   constructor

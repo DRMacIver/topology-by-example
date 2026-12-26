@@ -87,8 +87,8 @@ private theorem anticompact_collapse [T1Space X] [ParacompactSpace X] [Anticompa
   · exact Or.inl (Collapse.mk_eq_mk_of_mem h hm)
   · exact Or.inr (mem_image_of_mem _ (subset_closure ⟨hy, h⟩))
 
-/-- A fully normal anticompact space need not be zero-dimensional if and only
-if one need not be totally separated. -/
+/-- There is a fully normal anticompact space which is not zero-dimensional if and only if there
+is one which is not totally separated. -/
 public theorem op9178_iff_op9177 : Curated100Frontier9178 ↔ Curated100Frontier9177 := by
   constructor
   · rintro ⟨X, t, hac, ⟨hfn, ht⟩, hn⟩

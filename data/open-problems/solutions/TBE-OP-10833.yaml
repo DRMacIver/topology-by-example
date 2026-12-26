@@ -21,7 +21,8 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.completelyNormalLocallyCompact_iff_coreCompact_nonradial
     points: 5
     notes: >-
-      TBE-OP-10958 rules out a completely normal core-compact space which fails to be
-      locally compact. Conversely local compactness gives core compactness, so the nonradial
-      witnesses coincide. The positive consistency direction is already paid. The ZFC
-      question remains open as TBE-OP-10737.
+      Equivalent to TBE-OP-10737. By the answer to TBE-OP-10958, every completely normal
+      core-compact space is locally compact, and every locally compact space is
+      core-compact. So the same spaces answer both questions. Such a space exists under
+      diamond (the earlier award). Whether ZFC proves that one exists remains open as
+      TBE-OP-10737.
