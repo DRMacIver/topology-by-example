@@ -99,10 +99,12 @@ public theorem patterns_exists (K : Type) [Field K] [Countable K] :
       exact (h n).2.1 x e
     exact Function.extend_apply' _ _ _ hn
 
-private theorem collision (g h : action K) (x y : X K)
+variable {I : Type} {l : Filter I}
+
+private theorem collision (g h : actionOn l K) (x y : V I K)
     (he : ∃ s : K, g • (s • y + x) ≠ h • (s • y + x)) :
     {s : K | g • (s • y + x) = h • (s • y + x)}.Finite := by
-  have calc' (a : action K) (s : K) : a • (s • y + x) = s • a.val.linear y + a • x :=
+  have calc' (a : actionOn l K) (s : K) : a • (s • y + x) = s • a.val.linear y + a • x :=
     (a.val.map_vadd x (s • y)).trans (congrArg (· + a.val x) (map_smul a.val.linear s y))
   apply Set.Subsingleton.finite
   intro s hs t ht
@@ -118,8 +120,8 @@ private theorem collision (g h : action K) (x y : X K)
   obtain ⟨a, ha⟩ := he
   exact ha (by rw [calc', calc', e', e0])
 
-public theorem avoid [Infinite K] (t : Finset (action K × action K)) :
-    ∃ x : X K, ∀ p ∈ t, p.1 ≠ p.2 → p.1 • x ≠ p.2 • x := by
+public theorem avoid [Infinite K] (t : Finset (actionOn l K × actionOn l K)) :
+    ∃ x : V I K, ∀ p ∈ t, p.1 ≠ p.2 → p.1 • x ≠ p.2 • x := by
   classical
   induction t using Finset.induction_on with
   | empty => exact ⟨0, by simp⟩
@@ -128,11 +130,11 @@ public theorem avoid [Infinite K] (t : Finset (action K × action K)) :
     by_cases he : p.1 = p.2
     · exact ⟨x, fun q hq hn ↦ (Finset.mem_insert.mp hq).elim
         (fun h ↦ (hn (h ▸ he)).elim) fun h ↦ hx q h hn⟩
-    obtain ⟨z, hz⟩ : ∃ z : X K, p.1 • z ≠ p.2 • z := by
+    obtain ⟨z, hz⟩ : ∃ z : V I K, p.1 • z ≠ p.2 • z := by
       by_contra! h
       exact he (faithful h)
     let y := z - x
-    let bad (q : action K × action K) :=
+    let bad (q : actionOn l K × actionOn l K) :=
       {s : K | q.1 ≠ q.2 ∧ q.1 • (s • y + x) = q.2 • (s • y + x)}
     have hb (q) (hq : q ∈ (↑(insert p t) : Set _)) : (bad q).Finite := by
       by_cases e : q.1 = q.2

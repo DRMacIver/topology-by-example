@@ -24,7 +24,7 @@ namespace TopologyByExample.OpenProblems.Resolved.Motion.Line
 
 variable {K : Type} [Field K]
 
-/-- The least initial segment of the basis spanning this line. -/
+/-- The support rank of a representative of the projective point. -/
 def rankP (p : P K) : ℕ := rank p.rep
 
 theorem rank_proj {x : X K} (hx : x ≠ 0) : rankP (proj x) = rank x := by
@@ -34,14 +34,14 @@ theorem rank_proj {x : X K} (hx : x ≠ 0) : rankP (proj x) = rank x := by
   change rank ((a : K) • x) = rank x
   rw [rank, rank, Finsupp.support_smul_eq a.ne_zero]
 
-theorem same_top {x y : X K} {n : ℕ} (hx : x n ≠ 0) (h : x n = y n)
+theorem same_top {I : Type} [Zero I] {x y : V I K} {n : I} (hx : x n ≠ 0) (h : x n = y n)
     (e : proj x = proj y) : x = y := by
   have hx' : x ≠ 0 := fun he ↦ hx (he ▸ rfl)
   have hy : y n ≠ 0 := h ▸ hx
   have hy' : y ≠ 0 := fun he ↦ hy (he ▸ rfl)
   rw [proj_ne hx', proj_ne hy', Projectivization.mk_eq_mk_iff'] at e
   obtain ⟨a, ha⟩ := e
-  have h' := congrArg (fun v : X K ↦ v n) ha
+  have h' := congrArg (fun v : V I K ↦ v n) ha
   change (a • y) n = x n at h'
   rw [Finsupp.smul_apply, smul_eq_mul, h] at h'
   have he : a = 1 := mul_right_cancel₀ hy (h'.trans (one_mul _).symm)
