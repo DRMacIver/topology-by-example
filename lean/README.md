@@ -3062,6 +3062,13 @@ enriches the existing Vaughan construction with countability of bounded-rank
 parts and compact countable open neighbourhoods.
 
 
+### Subspaces of van Douwen’s space
+
+* `Spaces.VanDouwenSubspaces` proves the KC square property of every
+  [proper subspace](../content/families/van-douwen-subspaces/index.md).
+  `VanDouwenDensity` and `VanDouwenAlpha` study density and convergence,
+  including the complement of a singleton.
+
 ### Todorčević's strong S-space
 
 `Theorems/EventualBounds.lean` and `BoundingScale.lean` provide the shared
