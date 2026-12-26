@@ -178,8 +178,10 @@ theorem exists_ctm_denseSystem_hechler_collapse :
       SplittingNumberEqAleph1In N.carrier ∧ ¬ BoundingNumberEqAleph1In N.carrier ∧
       ¬ MeagreCoveringEqAleph1In N.carrier ∧ ¬ MeagreUniformityEqAleph1In N.carrier := by
   obtain ⟨M, hd, hS, hc, -, hs, hB, hC, hU⟩ := exists_ctm_denseSystem_hechler.{u}
-  obtain ⟨N, hN, hp⟩ := exists_extension_powerAleph1EqContinuumIn M hc
-  exact ⟨N, hd.of_noNewAleph1Sequences hN, hN.existsBinarySouslinTreeIn_iff.mpr hS,
+  obtain ⟨G, hG, -⟩ := exists_generic M (powerCollapsePoset M.carrier) (ForcingPoset.one_mem_P _)
+  have hN := collapseAleph2_noNewAleph1Sequences M _ hG
+  have hp := powerCollapse_powerAleph1EqContinuumIn hc hG
+  exact ⟨M.extend _ hG, hd.of_noNewAleph1Sequences hN, hN.existsBinarySouslinTreeIn_iff.mpr hS,
     hN.continuumEqAleph2In hc, hp, hN.splittingNumberEqAleph1In_iff.mpr hs,
     mt hN.boundingNumberEqAleph1In_iff.mp hB, mt hN.meagreCoveringEqAleph1In_iff.mp hC,
     mt hN.meagreUniformityEqAleph1In_iff.mp hU⟩

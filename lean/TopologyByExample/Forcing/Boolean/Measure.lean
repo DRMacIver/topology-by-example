@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Joint.Names
-public import TopologyByExample.Forcing.Boolean.Lottery.Selection
+public import TopologyByExample.Forcing.Boolean.Joint.Semantics
+public import TopologyByExample.Forcing.Boolean.Point
 public import TopologyByExample.Forcing.RandomSouslin.Points
 
 /-!

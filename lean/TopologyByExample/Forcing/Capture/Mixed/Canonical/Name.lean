@@ -41,7 +41,7 @@ theorem canonical (R : Requirement.{u}) (A L o b c d a : ℕ) :
   have h : Uniform.{u} fun V _ ρ ↦
       Canonical R V (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) (ρ 6) (ρ 0) := by
     refine selection (S := fun V _ ρ ↦ Candidate R V (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) (ρ 6)) ?_
-    exact (name.reindex (fun | 0 => 2 | _ => 0)).and (forced R 2 3 4 0 5 6 7)
+    exact (TreePoset.Uniform.isName.reindex (fun | 0 => 2 | _ => 0)).and (forced R 2 3 4 0 5 6 7)
   exact h.reindex (fun | 0 => a | 1 => A | 2 => L | 3 => o | 4 => b | 5 => c | _ => d)
 
 /-- The defining relation has a unique output in the universe. -/

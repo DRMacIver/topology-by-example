@@ -94,16 +94,4 @@ theorem read_pattern (h : Safe I) (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega
   obtain ⟨y, ⟨hy, hys⟩, hh⟩ := read_borel h hx hm he (hs.generic rfl I.mem)
   exact ⟨y, hy, hys, hh⟩
 
-/-- Seeing a Borel event gives a Borel test in every prefix extension,
-even when that extension is not jointly generic with the pattern. -/
-theorem seen_borel (h : Safe I) (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega)
-    (he : Borel I.augmented X m E) (hs : C.Pattern i s) (hg : IsGeneric I.poset G) :
-    Test (M.extend _ hg).carrier X m (I.Seen s E G) := by
-  obtain ⟨y, hy, hys, F, hf, hh⟩ := read_pattern h hx hm he hs
-  have ht := tuples_mem _ hx _ (trans omega_mem hm)
-  have hv : M.carrier ⊆ (M.extend _ hg).carrier := subset_genericExtension _ hg.one_mem
-  refine (hf.happens hx hm hg).of_iff fun t h ↦ ?_
-  rw [tuples_ext hv hx hm] at h
-  exact (hh.seen hy hs.fn hys hg ht h hf.toCode).symm
-
 end TopologyByExample.Forcing.CaptureLocate

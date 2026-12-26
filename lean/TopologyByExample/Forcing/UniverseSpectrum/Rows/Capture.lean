@@ -5,33 +5,28 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Bounds
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.PowerBase
-public import TopologyByExample.Forcing.UniverseSpectrum.Spectrum.Sentence
 public import TopologyByExample.Forcing.Boolean.Lottery.Selection
-public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.Capture.Mixed.Final.Models
-import TopologyByExample.Forcing.Capture.Models.Ready
-import TopologyByExample.Forcing.Capture.Frame.Patterns.Chain
-import TopologyByExample.Forcing.CreatureTower.Covering
-import TopologyByExample.Forcing.Layer025
-import TopologyByExample.Forcing.PartitionForcing.Hereditary
-import TopologyByExample.Forcing.PowerCollapse.Collapse
-import TopologyByExample.Forcing.Universe.QSet
-import TopologyByExample.Forcing.Universe.Rows
+import TopologyByExample.Forcing.Capture.Models.QSetNoTree
+import TopologyByExample.Forcing.Capture.Models.SignedNoTree
+import TopologyByExample.Forcing.Capture.Models.Trees
 import TopologyByExample.Forcing.Capture.Signs.Small.Model
+import TopologyByExample.Forcing.PartitionForcing.Hereditary
+import TopologyByExample.Forcing.PowerCollapse.Realised
+import TopologyByExample.Forcing.UniverseSpectrum.Spectrum.Sentence
 
 /-!
-# Uniform Boolean recipes for the four capture models with a Souslin tree
+# Uniform recipes for the eight capture models
 
-The four models from `Forcing.CaptureModels.Trees` work over any ground
-satisfying GCH and containing a binary Souslin tree. For large power we
-reuse `Pattern.builds_powerBase`. For small power with diamond we add
-`ℵ₂` subsets of `ω₁` using `addOmega1Poset`, keeping `2^ℵ₁ ≤ ℵ₂`.
-The closed profile sentences turn the finite histories into strict uniform forcing
-steps. To lower the splitting number with a Q-set we then append one random real.
+The capture iterations work over any ground with diamond, given the value of `2^ℵ₁`. For large
+power use the ground of `builds_powerBase`. For an uncountable Q-set first add `ℵ₂` subsets of
+`ω₁`, which gives diamond with `2^ℵ₁ = ℵ₂`. The closed profile sentences turn the finite
+histories into uniform forcing steps.
 
-This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
-working under the direction of David R. MacIver.
+This file was written by Gemini (Google's AI model), Codex (OpenAI's AI model) and Claude
+(Anthropic's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -40,7 +35,7 @@ universe u
 
 namespace TopologyByExample.Forcing.UniverseProfile.Pattern
 
-open TransitiveModel CaptureIteration.Plan CaptureStart CapturePatterns
+open TransitiveModel
 
 /-- Adding subsets of `ω₁` splits every condition whenever the index set is nonempty. -/
 private theorem addOmega1Poset_splits {M : Set ZFSet.{u}} [TransitiveModel M] {κ α : ZFSet.{u}}
@@ -129,218 +124,56 @@ private theorem strict_of_ch_change {M N : CTM.{u}} (hM : CHIn M.carrier)
     (hN : ¬ CHIn N.carrier) (hsub : M.carrier ⊆ N.carrier) : M.carrier ⊂ N.carrier :=
   ⟨hsub, fun hr => hN (CTM.eq_of_carrier_eq (Set.Subset.antisymm hsub hr) ▸ hM)⟩
 
-/-- Helper: build a `CaptureIteration.Plan.Source` starting in any diamond ground. -/
-private theorem exists_source (M : CTM.{u}) (hD : DiamondIn M.carrier) :
-    ∃ s : Source.{u}, s.ground = M := by
-  obtain ⟨X, hx⟩ := exists_setup hD
-  let P := prep (aleph2In_mem (M := M.carrier))
-  obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
-  exact ⟨⟨M, X, hx, diamondIn_implies_existsBinarySouslinTreeIn hD, G, hG⟩, rfl⟩
+/-- A finite construction over the ground with large power supplies the recipes for both values
+of `2^ℵ₁ > 𝔠`. The change in CH witnesses strictness. -/
+theorem uniform_of_powerBase {x : Pattern} {sh : Bool}
+    (build : ∀ {M : CTM.{u}}, PowerBase M → ∃ N : CTM.{u},
+      (x.ordinary true sh).Holds N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
+        Nonempty (M.History N)) (power : Bool) :
+    UniformlyPresented.{u} (x.ordinary power sh) := by
+  refine builds_powerBase.trans (CTM.Builds.of_history (fun M _ ↦ byRequests _ M) fun M hM ↦ ?_)
+  obtain ⟨N, h, hc, ⟨t⟩⟩ := build hM
+  have key {K : CTM.{u}} (hK : (x.ordinary power sh).Holds K.carrier) (t : M.History K) :
+      ∃ K : CTM.{u}, M.carrier ⊂ K.carrier ∧ (x.ordinary power sh).Holds K.carrier ∧
+        Nonempty (M.History K) :=
+    ⟨K, strict_of_ch_change hM.ch (fun h ↦ Bool.false_ne_true (hK.ch.mpr h)) t.subset, hK, ⟨t⟩⟩
+  cases power
+  · obtain ⟨H, hH, -⟩ := exists_generic N (powerCollapsePoset N.carrier) (ForcingPoset.one_mem_P _)
+    exact key (h.powerCollapse rfl hc hH) (t.append (.cons (.ofGeneric N _ hH) (.nil _)))
+  · exact key h t
 
-/-- Uniform recipe for `2 power T` over any common ground. -/
-theorem uniform_capture_power :
-    UniformlyPresented.{u} (withTree true false true true false true false false) := by
-  refine builds_powerBase.trans (CTM.Builds.of_history (fun M _ => byRequests _ M) ?_)
-  rintro M ⟨hCH, hD, hno⟩
-  obtain ⟨s, rfl⟩ := exists_source M hD
-  have h₃ := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn
-    (powersetIn_mem aleph1In_mem) aleph2In_mem hno
-  have hp := s.large h₃
-  obtain ⟨S, hb, ⟨D⟩⟩ := s.data
-  obtain ⟨d, K⟩ := s.base.speed_schedule s.length s.prepared.ch
-  obtain ⟨f, B, G, hG, hcov⟩ := s.build D (empty_mem _) K (CaptureModels.idle_runs s S hb D d K)
-  have he := B.power s.length s.prepared.ch s.ccc hG hp
-  have hcell := s.common D K (fun _ h ↦ h) B hG hcov true (iff_of_true rfl he)
-  have hT := s.souslin B.iter hG
-  have hnoQ : ¬ ExistsQSetIn (s.middle.extend _ hG).carrier :=
-    fun hQ => he hQ.powerAleph1EqContinuumIn
-  have hv := hcell.holds (by simp [hT]) hnoQ
-    (CreatureTower.towerNumberEqAleph1In_of_meagreCoveringEqAleph1In hcov)
-    rfl rfl rfl rfl
-  let step1 : CTM.Step s.ground s.middle := .ofGeneric s.ground _ s.generic
-  let step2 : CTM.Step s.middle (s.middle.extend _ hG) := .ofGeneric s.middle _ hG
-  let hist : CTM.History s.ground (s.middle.extend _ hG) := .cons step1 (.cons step2 (.nil _))
-  exact ⟨_, strict_of_ch_change hCH (fun hc => Bool.false_ne_true (hv.ch.mpr hc)) hist.subset,
-    hv, ⟨hist⟩⟩
-
-/-- Uniform recipe for `2 plain T` over any common ground. -/
-theorem uniform_capture_plain :
-    UniformlyPresented.{u} (withTree false false true true false true false false) := by
-  refine builds_powerBase.trans (CTM.Builds.of_history (fun M _ => byRequests _ M) ?_)
-  rintro M ⟨hCH, hD, hno⟩
-  obtain ⟨s, rfl⟩ := exists_source M hD
-  have h₃ := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn
-    (powersetIn_mem aleph1In_mem) aleph2In_mem hno
-  have hp := s.large h₃
-  obtain ⟨S, hb, ⟨D⟩⟩ := s.data
-  obtain ⟨d, K⟩ := s.base.speed_schedule s.length s.prepared.ch
-  obtain ⟨f, B, G, hG, hcov⟩ := s.build D (empty_mem _) K (CaptureModels.idle_runs s S hb D d K)
-  have he := B.power s.length s.prepared.ch s.ccc hG hp
-  have hcell := s.common D K (fun _ h ↦ h) B hG hcov true (iff_of_true rfl he)
-  have hT := s.souslin B.iter hG
-  have hc := B.continuum s.length s.prepared.ch s.ccc hG
-  let W := s.middle.extend _ hG
-  have hA : powersetIn W.carrier (aleph1In W.carrier) ∈ W.carrier := powersetIn_mem aleph1In_mem
-  let Q := collapseAleph2Poset W.carrier _ hA
-  obtain ⟨H, hH, -⟩ := exists_generic W Q Q.one_mem_P
-  have hnoQ : ¬ ExistsQSetIn W.carrier := fun hQ => he hQ.powerAleph1EqContinuumIn
-  have hv1 := hcell.holds (by simp [hT]) hnoQ
-    (CreatureTower.towerNumberEqAleph1In_of_meagreCoveringEqAleph1In hcov)
-    rfl rfl rfl rfl
-  have hN := collapseAleph2_noNewAleph1Sequences W hA hH
-  have hpow : PowerAleph1EqContinuumIn (W.extend Q hH).carrier := by
-    unfold PowerAleph1EqContinuumIn
-    rw [hN.powersetIn_aleph1In_eq]
-    exact hasInjectionIn_trans (hN.subset hA) aleph2In_mem (powersetIn_mem omega_mem)
-      (collapseAleph2_hasInjectionIn W hA hH) (hN.continuumEqAleph2In hc).1
-  have hQ : ¬ ExistsQSetIn (W.extend Q hH).carrier :=
-    fun hQ => hv1.largePower.mp rfl (hN.existsQSetIn hQ).powerAleph1EqContinuumIn
-  have hQW : ¬ ExistsQSetIn W.carrier := fun hQ => hv1.largePower.mp rfl hQ.powerAleph1EqContinuumIn
-  have ht {K : CTM.{u}} (hq : ¬ ExistsQSetIn K.carrier) : TowerNumberEqAleph1In K.carrier := by
-    by_contra ht
-    exact hq (existsQSetIn_of_not_towerNumberEqAleph1In ht)
-  have hM {K : CTM.{u}} (hq : ¬ ExistsQSetIn K.carrier) : ¬ MartinAxiomAleph1In K.carrier :=
-    fun h' => hq (existsQSetIn_of_martinAxiomAleph1In h')
-  have hv : (withTree false false true true false true false false).Holds (W.extend Q hH).carrier :=
-    { ch := hv1.ch.trans hN.chIn_iff.symm
-      largePower := iff_of_false Bool.false_ne_true (not_not_intro hpow)
-      smallSplitting := hv1.smallSplitting.trans hN.splittingNumberEqAleph1In_iff.symm
-      largeTower := hv1.largeTower.trans (not_congr (iff_of_true (ht hQW) (ht hQ)))
-      largeBounding := hv1.largeBounding.trans (not_congr hN.boundingNumberEqAleph1In_iff.symm)
-      largeDominating :=
-        hv1.largeDominating.trans (not_congr hN.dominatingNumberEqAleph1In_iff.symm)
-      largeCovering := hv1.largeCovering.trans (not_congr hN.meagreCoveringEqAleph1In_iff.symm)
-      largeUniformity :=
-        hv1.largeUniformity.trans (not_congr hN.meagreUniformityEqAleph1In_iff.symm)
-      noQSet := hv1.noQSet.trans (iff_of_true hQW hQ)
-      borel := hv1.borel.trans hN.borelIn_iff.symm
-      martin := hv1.martin.trans (iff_of_false (hM hQW) (hM hQ))
-      souslinHypothesis :=
-        hv1.souslinHypothesis.trans (not_congr hN.existsBinarySouslinTreeIn_iff.symm)
-      closedPartition := hv1.closedPartition.trans hN.closedPartitionIn_iff.symm }
-  let hist : CTM.History s.ground (W.extend Q hH) :=
-    .cons (.ofGeneric s.ground _ s.generic)
-      (.cons (.ofGeneric s.middle _ hG) (.cons (.ofGeneric W Q hH) (.nil _)))
-  exact ⟨_, strict_of_ch_change hCH (fun hc => Bool.false_ne_true (hv.ch.mpr hc)) hist.subset,
-    hv, ⟨hist⟩⟩
-
-/-- A finite construction over diamond gives a uniform recipe for any
-non-CH profile. The change in CH witnesses strictness. -/
+/-- A finite construction over diamond with `2^ℵ₁ = ℵ₂` gives a uniform recipe for any profile in
+which CH fails. -/
 theorem uniform_of_smallDiamond {v : UniverseProfile} (hc : v.ch = false)
     (build : ∀ {M : CTM.{u}}, DiamondIn M.carrier →
       HasInjectionIn M.carrier (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier) →
-      ∃ N : CTM.{u}, v.Holds N.carrier ∧ Nonempty (CTM.History M N)) :
+      ∃ N : CTM.{u}, v.Holds N.carrier ∧ Nonempty (M.History N)) :
     UniformlyPresented.{u} v := by
-  refine builds_smallDiamondBase.trans (CTM.Builds.of_history (fun M _ => byRequests _ M) ?_)
+  refine builds_smallDiamondBase.trans (CTM.Builds.of_history (fun M _ ↦ byRequests _ M) ?_)
   rintro M ⟨hCH, hD, hp⟩
-  obtain ⟨N, hv, ⟨hist⟩⟩ := build hD hp
-  exact ⟨_, strict_of_ch_change hCH (fun h => Bool.false_ne_true (hc.symm.trans (hv.ch.mpr h)))
-    hist.subset, hv, ⟨hist⟩⟩
+  obtain ⟨N, hv, ⟨t⟩⟩ := build hD hp
+  exact ⟨_, strict_of_ch_change hCH (fun h ↦ Bool.false_ne_true (hc.symm.trans (hv.ch.mpr h)))
+    t.subset, hv, ⟨t⟩⟩
 
-/-- Uniform recipe for `2 Q T` over any common ground. -/
-theorem uniform_capture_qset :
-    UniformlyPresented.{u} (withQSet false true true false true false false false) := by
-  refine uniform_of_smallDiamond rfl ?_
-  intro M hD hpow
-  obtain ⟨s, rfl⟩ := exists_source M hD
-  have hp := s.small hpow
-  obtain ⟨S, hb, ⟨D⟩⟩ := s.data
-  obtain ⟨P⟩ := CreatureQSet.exists_params s.prepared.ch
-  obtain ⟨d, K⟩ := s.base.graph_schedule s.length s.prepared.ch hp
-  obtain ⟨f, B, G, hG, hcov⟩ := s.build D (D.graphs_mem P) K
-    (CaptureModels.graph_runs s S hb D P d K)
-  have hQ := B.qset D P (fun _ h ↦ h) rfl s.length s.ccc hG K CaptureIteration.Plan.indices_subset
-  have hT := s.souslin B.iter hG
-  have hcell := s.common D K speeds_subset B hG hcov false (by simp [hQ.powerAleph1EqContinuumIn])
-  let W := s.middle.extend _ hG
-  have ht := CreatureTower.towerNumberEqAleph1In_of_meagreCoveringEqAleph1In hcov
-  have hv : (withQSet false true true false true false false false).Holds W.carrier :=
-    { ch := hcell.ch
-      largePower := hcell.largePower
-      smallSplitting := hcell.smallSplitting
-      largeTower := by simp [withQSet, withTree, W, ht]
-      largeBounding := hcell.largeBounding
-      largeDominating := hcell.largeDominating
-      largeCovering := hcell.largeCovering
-      largeUniformity := hcell.largeUniformity
-      noQSet := by simp [withQSet, withTree, W, hQ]
-      borel := hcell.borel
-      martin := by
-        simp only [withQSet, withTree, Bool.false_eq_true, false_iff]
-        exact fun h => martinAxiomAleph1In_implies_not_existsBinarySouslinTreeIn h hT
-      souslinHypothesis := by simp [withQSet, withTree, W, hT]
-      closedPartition := hcell.closedPartition }
-  let hist : CTM.History s.ground W :=
-    .cons (.ofGeneric s.ground _ s.generic) (.cons (.ofGeneric s.middle _ hG) (.nil _))
-  exact ⟨_, hv, ⟨hist⟩⟩
+/-- Large bounding and splitting numbers with small covering and no uncountable Q-set. -/
+theorem uniform_capture (power sh : Bool) :
+    UniformlyPresented.{u} ((largeB false false false).ordinary power sh) := by
+  cases sh
+  · exact uniform_of_powerBase history_capture_power power
+  · exact uniform_of_powerBase history_capture_power_noTree power
 
-/-- Uniform recipe for `6 Q T` over any common ground. -/
-theorem uniform_capture_random_qset :
-    UniformlyPresented.{u} (withQSet true true true false true false false false) :=
-  CTM.Builds.step uniform_capture_qset CaptureSmall.next_souslin
+/-- Large bounding and splitting numbers with small covering and an uncountable Q-set. -/
+theorem uniform_capture_coding (sh : Bool) :
+    UniformlyPresented.{u} ((largeB false false false).coding sh) := by
+  cases sh
+  · exact uniform_of_smallDiamond rfl history_capture_qset
+  · exact uniform_of_smallDiamond rfl history_capture_qset_noTree
 
-/-- Uniform recipe for `2 power S` over any common ground. -/
-theorem uniform_capture_power_noTree :
-    UniformlyPresented.{u} (withoutTree true false true true false true false false) := by
-  refine builds_powerBase.trans (CTM.Builds.of_history (fun M _ => byRequests _ M) ?_)
-  rintro M ⟨hCH, hD, hno⟩
-  obtain ⟨N, hv, -, P₁, G₁, hG₁, P₂, G₂, hG₂, P₃, G₃, hG₃, rfl⟩ :=
-    exists_history_capture_power_noTree M hCH hD hno
-  let hist : CTM.History M (((M.extend P₁ hG₁).extend P₂ hG₂).extend P₃ hG₃) :=
-    .cons (.ofGeneric M P₁ hG₁)
-      (.cons (.ofGeneric _ P₂ hG₂) (.cons (.ofGeneric _ P₃ hG₃) (.nil _)))
-  exact ⟨_, strict_of_ch_change hCH (fun hc => Bool.false_ne_true (hv.ch.mpr hc)) hist.subset,
-    hv, ⟨hist⟩⟩
-
-/-- Uniform recipe for `2 plain S` over any common ground. -/
-theorem uniform_capture_plain_noTree :
-    UniformlyPresented.{u} (withoutTree false false true true false true false false) := by
-  refine builds_powerBase.trans (CTM.Builds.of_history (fun M _ => byRequests _ M) ?_)
-  rintro M ⟨hCH, hD, hno⟩
-  obtain ⟨W, hv1, hc, P₁, G₁, hG₁, P₂, G₂, hG₂, P₃, G₃, hG₃, hW⟩ :=
-    exists_history_capture_power_noTree M hCH hD hno
-  have hA : powersetIn W.carrier (aleph1In W.carrier) ∈ W.carrier := powersetIn_mem aleph1In_mem
-  let Q := collapseAleph2Poset W.carrier _ hA
-  obtain ⟨H, hH, -⟩ := exists_generic W Q Q.one_mem_P
-  have hN := collapseAleph2_noNewAleph1Sequences W hA hH
-  have hpow : PowerAleph1EqContinuumIn (W.extend Q hH).carrier := by
-    unfold PowerAleph1EqContinuumIn
-    rw [hN.powersetIn_aleph1In_eq]
-    exact hasInjectionIn_trans (hN.subset hA) aleph2In_mem (powersetIn_mem omega_mem)
-      (collapseAleph2_hasInjectionIn W hA hH) (hN.continuumEqAleph2In hc).1
-  have hQ : ¬ ExistsQSetIn (W.extend Q hH).carrier :=
-    fun hQ => hv1.largePower.mp rfl (hN.existsQSetIn hQ).powerAleph1EqContinuumIn
-  have hQW : ¬ ExistsQSetIn W.carrier := fun hQ => hv1.largePower.mp rfl hQ.powerAleph1EqContinuumIn
-  have ht {K : CTM.{u}} (hq : ¬ ExistsQSetIn K.carrier) : TowerNumberEqAleph1In K.carrier := by
-    by_contra ht
-    exact hq (existsQSetIn_of_not_towerNumberEqAleph1In ht)
-  have hM {K : CTM.{u}} (hq : ¬ ExistsQSetIn K.carrier) : ¬ MartinAxiomAleph1In K.carrier :=
-    fun h' => hq (existsQSetIn_of_martinAxiomAleph1In h')
-  have hv : (withoutTree false false true true false true false false).Holds
-      (W.extend Q hH).carrier :=
-    { ch := hv1.ch.trans hN.chIn_iff.symm
-      largePower := iff_of_false Bool.false_ne_true (not_not_intro hpow)
-      smallSplitting := hv1.smallSplitting.trans hN.splittingNumberEqAleph1In_iff.symm
-      largeTower := hv1.largeTower.trans (not_congr (iff_of_true (ht hQW) (ht hQ)))
-      largeBounding := hv1.largeBounding.trans (not_congr hN.boundingNumberEqAleph1In_iff.symm)
-      largeDominating :=
-        hv1.largeDominating.trans (not_congr hN.dominatingNumberEqAleph1In_iff.symm)
-      largeCovering := hv1.largeCovering.trans (not_congr hN.meagreCoveringEqAleph1In_iff.symm)
-      largeUniformity :=
-        hv1.largeUniformity.trans (not_congr hN.meagreUniformityEqAleph1In_iff.symm)
-      noQSet := hv1.noQSet.trans (iff_of_true hQW hQ)
-      borel := hv1.borel.trans hN.borelIn_iff.symm
-      martin := hv1.martin.trans (iff_of_false (hM hQW) (hM hQ))
-      souslinHypothesis :=
-        hv1.souslinHypothesis.trans (not_congr hN.existsBinarySouslinTreeIn_iff.symm)
-      closedPartition := hv1.closedPartition.trans hN.closedPartitionIn_iff.symm }
-  let hist : CTM.History M (W.extend Q hH) :=
-    .cons (.ofGeneric M P₁ hG₁)
-      (.cons (.ofGeneric _ P₂ hG₂)
-        (.cons (.ofGeneric _ P₃ hG₃)
-          (.cons (Eq.rec (motive := fun K _ => CTM.Step K (W.extend Q hH))
-            (.ofGeneric W Q hH) hW) (.nil _))))
-  exact ⟨_, strict_of_ch_change hCH (fun hc => Bool.false_ne_true (hv.ch.mpr hc)) hist.subset,
-    hv, ⟨hist⟩⟩
+/-- A large bounding number with small splitting and covering numbers and an uncountable Q-set. -/
+theorem uniform_capture_random_coding (sh : Bool) :
+    UniformlyPresented.{u} ((largeB true false false).coding sh) := by
+  cases sh
+  · exact CTM.Builds.step (uniform_capture_coding false) CaptureSmall.next_souslin
+  · exact uniform_of_smallDiamond rfl history_signed_qset_noTree
 
 end TopologyByExample.Forcing.UniverseProfile.Pattern

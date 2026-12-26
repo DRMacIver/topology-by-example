@@ -110,13 +110,6 @@ theorem test_of_mem (hG : IsGeneric I.prev.poset G) (hp : p ∈ G)
   rw [Test, L.eq] at h
   exact (L.table.row_iff (hG.subset hp) he he').mp h G hG hp
 
-/-- Obtain a prefix in the filter forcing an actual comparison. -/
-theorem exists_test (hG : IsGeneric I.prev.poset G) (he : e ∈ entries M.carrier wide)
-    (he' : e' ∈ entries M.carrier wide) (h : val G (apply X e) ⊆ val G (apply X e')) :
-    ∃ p ∈ G, Test f j p e e' := by
-  obtain ⟨p, hp, ht⟩ := (L.table.row_truth hG he he').mp h
-  exact ⟨p, hp, by rw [Test, L.eq]; exact ht⟩
-
 /-- A comparison in the remaining order implies inclusion of the actual trees. -/
 theorem mono (hG : IsGeneric I.prev.poset G) (h : (remaining I hG).Le p q) :
     (L.system hG).poset.Le (lastTree G X j p) (lastTree G X j q) :=

@@ -54,30 +54,6 @@ theorem seen_out (hc : C.Sound f δ) (hs : C.Pattern i s)
   exact (I.seen_joint hg hp hc' ht' (I.rho_code K hT he)).symm.trans
     (I.seen_rho K hi hg hp hc' hT ht he)
 
-/-- The operator is monotone at a tuple, tested only at this assignment. -/
-theorem out_mono (hc : C.Sound f δ) (hs : C.Pattern i s)
-    (hα : α ∈ aleph1In M.carrier) (hβ : β ∈ aleph1In M.carrier) (ht : t ∈ tuples M.carrier X m)
-    (hl : ∀ n, ∀ hn : n ∈ ZFSet.omega, ∀ G, IsGeneric (K.stage _ (c.inside n hn)).poset G →
-      (K.stage _ (c.inside n hn)).Seen s
-        ((orders K c).layer (tuples M.carrier X m) (apply H α) n) G t →
-      (K.stage _ (c.inside n hn)).Seen s
-        ((orders K c).layer (tuples M.carrier X m) (apply H β) n) G t)
-    (hn : n ∈ ZFSet.omega) (hg : IsGeneric (K.stage _ (c.inside n hn)).poset G) :
-    (K.stage _ (c.inside n hn)).Seen s ((step K c hT hD).out (apply H α) n) G t →
-    (K.stage _ (c.inside n hn)).Seen s ((step K c hT hD).out (apply H β) n) G t :=
-  h.seeded_mono (seeded_step K c hT hD) hc hs hα hβ ht hl hn hg
-
-/-- An unchanged layer contains every approximation at that tuple. -/
-theorem bounded_at (hc : C.Sound f δ) (hs : C.Pattern i s) (hα : α ∈ aleph1In M.carrier)
-    (ht : t ∈ tuples M.carrier X m) (hclosed : ClosedAt K c X m (step K c hT hD) H s α t)
-    (hβ : β ∈ aleph1In M.carrier) :
-    ∀ n, ∀ hn : n ∈ ZFSet.omega, ∀ G, IsGeneric (K.stage _ (c.inside n hn)).poset G →
-      (K.stage _ (c.inside n hn)).Seen s
-        ((orders K c).layer (tuples M.carrier X m) (apply H β) n) G t →
-      (K.stage _ (c.inside n hn)).Seen s
-        ((orders K c).layer (tuples M.carrier X m) (apply H α) n) G t :=
-  h.seeded_bound (seeded_step K c hT hD) hc hs hα ht hclosed hβ
-
 /-- If a tuple changes, it changed at every earlier stage at some cut. -/
 theorem persists (hc : C.Sound f δ) (hs : C.Pattern i s) :
     Persistent M.carrier X m (ActiveAt K c X m (step K c hT hD) H s) :=

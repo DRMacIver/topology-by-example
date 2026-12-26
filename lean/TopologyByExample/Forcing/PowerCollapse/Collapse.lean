@@ -305,15 +305,18 @@ theorem collapseAleph2_hasInjectionIn :
   have hrp := (poset_le_iff hA).mp hrp
   exact ((mem_conds hA).mp hrp.1).2.2.1.2 α a b (hrp.2.2 hap) (((poset_le_iff hA).mp hrq).2.2 hbq)
 
-/-- A model of `𝔠 = ℵ₂` has an extension with no new `ω₁`-sequences in which `2^ℵ₁ = 𝔠`. -/
-theorem exists_extension_powerAleph1EqContinuumIn (hc : ContinuumEqAleph2In M.carrier) :
-    ∃ N : CTM.{u}, NoNewAleph1Sequences M.carrier N.carrier ∧
-      PowerAleph1EqContinuumIn N.carrier := by
+/-- The poset which collapses the power set of `ω₁` to `ω₂`. -/
+noncomputable abbrev powerCollapsePoset (M : Set ZFSet.{u}) [TransitiveModel M] :
+    ForcingPoset M :=
+  collapseAleph2Poset M (powersetIn M (aleph1In M)) (powersetIn_mem aleph1In_mem)
+
+/-- Collapsing the power set of `ω₁` to `ω₂` over a model of `𝔠 = ℵ₂` gives `2^ℵ₁ = 𝔠`. -/
+theorem powerCollapse_powerAleph1EqContinuumIn {M : CTM.{u}} {G : Set ZFSet.{u}}
+    (hc : ContinuumEqAleph2In M.carrier)
+    (hG : IsGeneric (powerCollapsePoset M.carrier) G) :
+    PowerAleph1EqContinuumIn (M.extend _ hG).carrier := by
   have hA : powersetIn M.carrier (aleph1In M.carrier) ∈ M.carrier := powersetIn_mem aleph1In_mem
-  obtain ⟨G, hG, -⟩ := exists_generic M (collapseAleph2Poset M.carrier _ hA)
-    (ForcingPoset.one_mem_P _)
   have h := collapseAleph2_noNewAleph1Sequences M hA hG
-  refine ⟨_, h, ?_⟩
   unfold PowerAleph1EqContinuumIn
   rw [h.powersetIn_aleph1In_eq]
   exact hasInjectionIn_trans (h.subset hA) aleph2In_mem (powersetIn_mem omega_mem)

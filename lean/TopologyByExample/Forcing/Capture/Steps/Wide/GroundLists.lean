@@ -92,18 +92,6 @@ theorem global (h : Localizing J X) : Global J X :=
     fun _ hg _ hm _ hc _ _ ha _ hf ↦
       h.ground_list ⟨Set.Subset.refl _, fun _ _ _ h _ _ ↦ h⟩ hg hm hc ha hf
 
-/-- For an old alphabet and budget the list for the name can be chosen
-in the ground model before the preparation. -/
-theorem uniform_ground_list {E : ZFSet.{u}} (h : Localizing J X)
-    (hv : FixedCounts V M.carrier) (hm : m ∈ ZFSet.omega)
-    (hc : Budget V c) (ha : Alphabet V Y H) (he : Names J.poset X m H E) :
-    ∃ L, Slim V Y c L ∧ ∀ G, IsGeneric J.poset G → ∀ t ∈ tuples M.carrier X m,
-      ∀ᶠ n in Filter.atTop, ∀ y, ZFSet.pair (zfNat n) y ∈ H →
-        Happens (apply E (ZFSet.pair (zfNat n) y)) G t → ZFSet.pair (zfNat n) y ∈ L := by
-  obtain ⟨L, hl, hh⟩ := h.global _ hm _ (hc.lift hv.sub) _ _ (ha.mono hv.sub) _ he
-  obtain ⟨β, hβ⟩ := hc.code
-  exact ⟨_, hv.slim ha.values hβ hl, hh⟩
-
 end CaptureWide.Localizing
 
 end TopologyByExample.Forcing

@@ -99,21 +99,6 @@ theorem value_iff (ht : t ∈ M.carrier) (he : Code H.poset T E) (ha : α ∈ Ω
   exact (forces_iff he ht).mpr fun G hg hn ↦
     (hv _ ((A.ultra _ ha).nat hh hk) _ hg hn).mpr hk
 
-/-- The guide cannot recognize conditions on opposite sides of a column. -/
-theorem consistent (ht : T ∈ M.carrier) (he : Code H.poset T E) (ht' : t ∈ T)
-    (hp : H.Value D E t) (hn : H.Value D (opposite H.poset T E) t) : False := by
-  obtain ⟨p, hp, hm, hf⟩ := hp
-  obtain ⟨q, hq, hm', hf'⟩ := hn
-  have hr := (marks_inter H.levels A hp hq hm hm').1
-  obtain ⟨G, hg, hh⟩ := exists_generic M H.poset hr
-  have ha := hg.upward hh hp ((le_order H.levels).mpr
-    ⟨hr, hp, fun _ h ↦ (ZFSet.mem_inter.mp h).1⟩)
-  have hb := hg.upward hh hq ((le_order H.levels).mpr
-    ⟨hr, hq, fun _ h ↦ (ZFSet.mem_inter.mp h).2⟩)
-  exact (happens_opposite ht he hg ht').mp
-    (hf'.truth (opposite_code H.poset ht he.mem).mem (trans ht ht') hg hb)
-    (hf.truth he.mem (trans ht ht') hg ha)
-
 /-- Each event or its opposite receives a positive answer. -/
 theorem decides (ht : T ∈ M.carrier) (he : Code H.poset T E) (ht' : t ∈ T) :
     H.Value D E t ∨ H.Value D (opposite H.poset T E) t := by

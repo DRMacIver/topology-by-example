@@ -80,35 +80,6 @@ theorem Mixing.failure_propagates_from {K₀ : C.Iter f δ} (B : Mixing K₀) (H
     (K₀.ord.isTransitive _ hδ) hc (ha _ hδ _ J (H.lower hn) (H.step n hn))
     (hs.tail I.mem J.mem (H.lower hn)) hG hT ht hE h
 
-/-- Answers on all shorter segments suffice for failure to propagate along the cuts. -/
-theorem Mixing.failure_propagates {K₀ : C.Iter f δ} (B : Mixing K₀) (H : Cuts M.carrier i δ x)
-    (I : C.Iter f i) (hc : C.Sound f δ)
-    (ha : ∀ j, ∀ hj : j ∈ δ, ∀ k, ∀ J : C.Iter f k, k ⊆ j →
-      Answers J (K₀.stage j hj)) (hs : C.Pattern i s)
-    (hT : T ∈ M.carrier) (ht : t ∈ T) (hE : Code K₀.augmented T E) :
-    (H.failure K₀ hT hE.mem).Propagates s t :=
-  B.failure_propagates_from H I hc (fun j hj k J _ ↦ ha j hj k J) hs hT ht hE
-
-/-- Specialization to iterations of fans. -/
-theorem Built.failure_step {C : Plan M.carrier} (B : C.Built R Z d f δ)
-    (I : C.Iter f i) (J : C.Iter f j)
-    (hij : i ⊆ j) (hδ : j ⊆ δ) (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
-    (ha : Answers I J) (hs : C.Pattern i s) (hG : IsGeneric I.poset G)
-    (hT : T ∈ M.carrier) (ht : t ∈ T) (hE : Code B.iter.augmented T E)
-    (h : I.Seen s (C.failure f δ T E i) G t) :
-    I.Seen s (C.rho f i j T (C.failure f δ T E j)) G t :=
-  B.mixing.failure_step I J hij hδ hc ha hs hG hT ht hE h
-
-/-- Specialization to iterations of fans. -/
-theorem Built.failure_propagates {C : Plan M.carrier} (B : C.Built R Z d f δ)
-    (H : Cuts M.carrier i δ x)
-    (I : C.Iter f i) (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
-    (ha : ∀ j, ∀ hj : j ∈ δ, ∀ k, ∀ J : C.Iter f k, k ⊆ j →
-      Answers J (B.iter.stage j hj)) (hs : C.Pattern i s)
-    (hT : T ∈ M.carrier) (ht : t ∈ T) (hE : Code B.iter.augmented T E) :
-    (H.failure B.iter hT hE.mem).Propagates s t :=
-  B.mixing.failure_propagates H I hc ha hs hT ht hE
-
 end Plan
 
 end TopologyByExample.Forcing.CaptureIteration

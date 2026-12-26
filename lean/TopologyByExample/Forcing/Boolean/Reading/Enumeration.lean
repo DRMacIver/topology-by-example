@@ -73,7 +73,7 @@ theorem enumeration_aleph1 (W : P.Name) (hc : HasCCC M.carrier P) (hCH : CHIn M.
     (hd : D ∈ M.carrier) (hs : W.SmallRows D) :
     ∃ X, P.NameTable D (aleph1In M.carrier) X W.row := by
   refine W.enumeration hc hd aleph1In_mem ?_ hs
-  refine Boolean.Reading.size_countable_subsets 0 hCH (prod_mem P.P_mem omega_mem) ?_
+  refine size_countable_subsets 0 hCH (prod_mem P.P_mem omega_mem) ?_
   exact hasInjectionIn_prod_of_bounds aleph1In_mem isCardinalIn_aleph1In
     omega_subset_aleph1In P.P_mem omega_mem hb
     (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In)

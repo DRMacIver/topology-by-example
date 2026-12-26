@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Constructible.Axioms
 public import TopologyByExample.Forcing.Internal.HTheta
+public import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.FormulaMeta.Tactic
 import TopologyByExample.Forcing.Layer012
@@ -66,14 +67,6 @@ theorem pureDelta0_toDefParams {V : Set ZFSet.{u}} [TransitiveModel V] (k : ℕ)
   rw [hc]
   exact (hφ V (fun _ _ hu hv ↦ trans hu hv) (fun i ↦ if i < k then ρ i else ps (i - k))
     fun i ↦ by split_ifs <;> [exact hρ _; exact hps _]).symm
-
-/-- The graph of a transfinite recursion is a function. -/
-theorem isFunction_wfRecGraph (G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}) (a : ZFSet.{u}) :
-    IsFunction (wfRecGraph G a) := by
-  refine ⟨fun z hz ↦ let ⟨x, _, h⟩ := mem_wfRecGraph.mp hz; ⟨x, wfRec G x, h⟩,
-    fun _ _ _ h1 h2 ↦ ?_⟩
-  obtain ⟨_, _, e1⟩ := mem_wfRecGraph.mp h1; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e1
-  obtain ⟨_, _, e2⟩ := mem_wfRecGraph.mp h2; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e2; rfl
 
 /-- `⋃₀ (α⁺) = α` for every ordinal `α`. -/
 theorem sUnion_insert_self {α : ZFSet.{u}} (hα : α.IsOrdinal) :
@@ -267,7 +260,8 @@ theorem size_aleph1_skolemHull {V : Set ZFSet.{u}} [TransitiveModel V]
   obtain ⟨hGM, hGDef⟩ := sep_wfRec_mem_and_def d0_skolemRecStep hAM l hl
   let Gr := wfRecGraph (skolemRecStep A R (finSeqs A) (satRel A) X) ZFSet.omega.{u}
   have hGrM : Gr ∈ V := wfRecGraph_mem hGM hGDef omega_mem
-  have hFn := isFunction_wfRecGraph (skolemRecStep A R (finSeqs A) (satRel A) X) ZFSet.omega.{u}
+  have hFn := csIter_isFunction_wfRecGraph
+    (skolemRecStep A R (finSeqs A) (satRel A) X) ZFSet.omega.{u}
   have hDom : dom Gr = ZFSet.omega.{u} := by
     ext k; rw [mem_dom]; exact ⟨fun ⟨_, h⟩ ↦ by
       obtain ⟨_, hk, e⟩ := mem_wfRecGraph.mp h; exact (ZFSet.pair_inj.mp e).1 ▸ hk,
@@ -358,7 +352,7 @@ theorem definable2_skolemHull {V : Set ZFSet.{u}} [TransitiveModel V]
       · intro hp; obtain ⟨k, hk, rfl⟩ := mem_wfRecGraph.mp hp
         obtain ⟨n, rfl⟩ := mem_omega_iff.mp hk; exact hEqAt n
     · rintro rfl
-      refine ⟨isFunction_wfRecGraph _ _, fun p hp ↦
+      refine ⟨csIter_isFunction_wfRecGraph _ _, fun p hp ↦
         let ⟨k, hk, e⟩ := mem_wfRecGraph.mp hp; ⟨k, _, e, hk⟩,
         fun k hk ↦ ⟨_, mem_wfRecGraph.mpr ⟨k, hk, rfl⟩, k, _, rfl, rfl⟩,
         fun p hp ↦ ?_⟩

@@ -55,20 +55,6 @@ theorem Detected.piece (h : Detected P R) (ha : A ⊆ R.P) (hy : y ∈ R.P)
   obtain ⟨Q, e, hq, he⟩ := hs _ hp
   exact ⟨_, e, hq, fun _ hv ↦ he (shadow_sub Q R hx hv)⟩
 
-/-- A projection prescribed at all sufficiently late cuts forces the target
-even on a piece selected at an earlier cut. -/
-theorem Detected.on_piece (h : Detected P R) (hy : y ∈ R.P)
-    (ha : Value Q A)
-    (hs : ∀ p ∈ P.P, ∃ F, Cut Q F ∧ Cut F R ∧ p ∈ F.P ∧
-      shadow F R x ∩ cover F F A ⊆ shadow F R y) :
-    shadow R R x ∩ cover R R A ⊆ shadow R R y := by
-  refine h.piece (((Cut.refl R).principal x).inter (hull R A)).sub hy fun p hp ↦ ?_
-  obtain ⟨F, g', e, hp', hv⟩ := hs _ hp
-  refine ⟨F, e, hp', ?_⟩
-  rw [← e.image_hull (show A ⊆ F.P from fun _ hv ↦ g'.sub (ha.sub hv)),
-    e.restrict ((Cut.refl R).principal x) (hull F A), e.project_shadow (.refl R)]
-  exact hv
-
 /-- Each old condition occurs after every specified index of the schedule. -/
 theorem Schedule.eventually {U : ℕ → ForcingPoset V} {v : ℕ → ZFSet.{u}}
     (h : Schedule P D U v) (s : System P D) (hp : p ∈ P.P) (m : ℕ) :

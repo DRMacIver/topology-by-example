@@ -58,25 +58,6 @@ theorem extension (hH : IsGeneric I.poset H) :
   (I.quotient_extension I.prev (sub_succ j) hH).trans
     ((L.dense (I.prev_generic hH)).extension (I.quotient_generic I.prev (sub_succ j) hH))
 
-/-- Test membership by looking at the prefix and reading the final tree. -/
-theorem mem_iff (hH : IsGeneric I.poset H) (hp : C.Valid (insert j j) p) :
-    p ∈ H ↔ restrict p j ∈ C.project j H ∧ lastTree (C.project j H) X j p ∈ L.trees hH := by
-  have hG := I.prev_generic hH
-  have he := (L.dense hG).inverse_image (I.quotient_generic I.prev (sub_succ j) hH)
-  have h : p ∈ H ↔ p ∈ (L.dense hG).inverse (L.trees hH) := by
-    unfold trees
-    rw [he]
-  rw [h]
-  change p ∈ (remaining I hG).P ∧ _ ↔ _
-  rw [I.mem_quotient I.prev hG]
-  exact and_congr_left fun _ ↦ ⟨And.right, fun h ↦ ⟨hp, h⟩⟩
-
-/-- The membership test for an explicitly specified last entry. -/
-theorem push_mem_iff (hH : IsGeneric I.poset H) (hp : C.Valid j p)
-    (he : e ∈ entries M.carrier wide) :
-    push j p e ∈ H ↔ p ∈ C.project j H ∧ val (C.project j H) (apply X e) ∈ L.trees hH := by
-  rw [L.mem_iff hH (hp.push I.last_mem he), push_cut hp, lastTree_push hp I.last_mem he]
-
 /-- Assemble a successor filter from a prefix filter and a tree filter. -/
 def assemble (hG : IsGeneric I.prev.poset G) (K : Set ZFSet.{u}) : Set ZFSet.{u} :=
   (L.dense hG).inverse K
@@ -96,16 +77,6 @@ theorem mem_assemble (hG : IsGeneric I.prev.poset G) :
     p ∈ L.assemble hG K ↔ C.Valid (insert j j) p ∧ restrict p j ∈ G ∧ lastTree G X j p ∈ K := by
   change p ∈ (remaining I hG).P ∧ _ ↔ _
   rw [I.mem_quotient I.prev hG, and_assoc]
-
-/-- Reading the last tree from an assembled filter recovers the tree filter. -/
-theorem trees_assemble (hG : IsGeneric I.prev.poset G) (hK : IsGeneric (L.system hG).poset K) :
-    L.trees (L.assemble_generic hG hK) = K := by
-  let A := L.assemble hG K
-  have he : C.project j A = G := L.project_assemble hG hK
-  have same (G' : Set ZFSet.{u}) (h' : IsGeneric I.prev.poset G') (e : G' = G) :
-      (L.dense h').image A = (L.dense hG).image A := by subst G'; rfl
-  have h' := same _ (I.prev_generic (L.assemble_generic hG hK)) he
-  exact h'.trans ((L.dense hG).image_inverse hK)
 
 end Link
 

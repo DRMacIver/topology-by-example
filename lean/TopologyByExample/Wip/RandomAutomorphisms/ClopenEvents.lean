@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.RandomAutomorphisms.NameAut
-public import TopologyByExample.Wip.RandomAutomorphisms2.Reading
+public import TopologyByExample.Wip.RandomAutomorphisms.Reading
 public import TopologyByExample.Forcing.RandomSouslin.Compare
 public import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
 public import Mathlib.Probability.ConditionalProbability

@@ -169,34 +169,8 @@ set of `ω₁` it has the profile which differs from `v` only in that `2^ℵ₁ 
 theorem exists_of_collapse {v : UniverseProfile} (W : CTM.{u}) (hv : v.largePower = true)
     (h : v.Holds W.carrier) (hc : ContinuumEqAleph2In W.carrier) :
     ∃ N, LastStep W N ∧ ({v with largePower := false} : UniverseProfile).Holds N.carrier := by
-  have hA : powersetIn W.carrier (aleph1In W.carrier) ∈ W.carrier := powersetIn_mem aleph1In_mem
-  obtain ⟨G, hG, -⟩ := exists_generic W (collapseAleph2Poset W.carrier _ hA)
-    (ForcingPoset.one_mem_P _)
-  have hN := collapseAleph2_noNewAleph1Sequences W hA hG
-  have hp : PowerAleph1EqContinuumIn (W.extend _ hG).carrier := by
-    unfold PowerAleph1EqContinuumIn
-    rw [hN.powersetIn_aleph1In_eq]
-    exact hasInjectionIn_trans (hN.subset hA) aleph2In_mem (powersetIn_mem omega_mem)
-      (collapseAleph2_hasInjectionIn W hA hG) (hN.continuumEqAleph2In hc).1
-  have hQW : ¬ ExistsQSetIn W.carrier := fun hQ ↦ h.largePower.mp hv hQ.powerAleph1EqContinuumIn
-  have hQ : ¬ ExistsQSetIn (W.extend _ hG).carrier := fun hQ ↦ hQW (hN.existsQSetIn hQ)
-  have hM {M : CTM.{u}} (hQ : ¬ ExistsQSetIn M.carrier) : ¬ MartinAxiomAleph1In M.carrier :=
-    fun h ↦ hQ (existsQSetIn_of_martinAxiomAleph1In h)
-  exact ⟨W.extend _ hG, .collapse hG, {
-    ch := h.ch.trans hN.chIn_iff.symm
-    largePower := by simp [hp]
-    smallSplitting := h.smallSplitting.trans hN.splittingNumberEqAleph1In_iff.symm
-    largeTower := h.largeTower.trans (not_congr (iff_of_true (tower hQW) (tower hQ)))
-    largeBounding := h.largeBounding.trans (not_congr hN.boundingNumberEqAleph1In_iff.symm)
-    largeDominating := h.largeDominating.trans (not_congr hN.dominatingNumberEqAleph1In_iff.symm)
-    largeCovering := h.largeCovering.trans (not_congr hN.meagreCoveringEqAleph1In_iff.symm)
-    largeUniformity := h.largeUniformity.trans (not_congr hN.meagreUniformityEqAleph1In_iff.symm)
-    noQSet := h.noQSet.trans (iff_of_true hQW hQ)
-    borel := h.borel.trans hN.borelIn_iff.symm
-    martin := h.martin.trans (iff_of_false (hM hQW) (hM hQ))
-    souslinHypothesis :=
-      h.souslinHypothesis.trans (not_congr hN.existsBinarySouslinTreeIn_iff.symm)
-    closedPartition := h.closedPartition.trans hN.closedPartitionIn_iff.symm }⟩
+  obtain ⟨G, hG, -⟩ := exists_generic W (powerCollapsePoset W.carrier) (ForcingPoset.one_mem_P _)
+  exact ⟨W.extend _ hG, .collapse hG, h.powerCollapse hv hc hG⟩
 
 /-- A model of `𝔠 = ℵ₂` with a Souslin tree and `2^ℵ₁ > 𝔠` has the profile of its cell, with
 either value of `2^ℵ₁ > 𝔠`, after a last step. -/

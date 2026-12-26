@@ -51,17 +51,4 @@ theorem alternative (hp : HasCCC M.carrier P) (hx : X ∈ M.carrier)
     hb (fun W ↦ P.FailsCCCIn W.carrier)).mpr
   exact fun _ hg he ↦ ⟨_, h _ hg he⟩
 
-/-- A tree request can always be discharged by a trace-preserving tree
-step or by a positive cone. -/
-theorem tree_or_cone (hx : X ∈ M.carrier) (hc : TraceCCC M.carrier X) :
-    let J := effective_tall (V := M.carrier) (X := T) rfl
-    (∀ G, ∀ hg : IsGeneric J.poset G,
-      TraceCCC (M.extend _ hg).carrier X ∧ Resolved M.carrier (M.extend _ hg).carrier T) ∨
-    ∃ n, ∃ C : PositiveCone M.carrier X n,
-      ∀ G, ∀ hg : IsGeneric C.poset G, Resolved M.carrier (M.extend _ hg).carrier T := by
-  intro J
-  rcases alternative J.ccc hx hc (fun _ hg ↦ J.fixed hg) with h | ⟨n, C, h⟩
-  · exact .inl fun G hg ↦ ⟨h G hg, .inl ⟨G, hg, genericSet_mem_genericExtension _ hg.toIsFilter⟩⟩
-  exact .inr ⟨n, C, fun G hg ↦ .inr (h G hg)⟩
-
 end TopologyByExample.Forcing.CaptureBranch

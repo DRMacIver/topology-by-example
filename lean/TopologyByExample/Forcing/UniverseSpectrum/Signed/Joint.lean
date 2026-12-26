@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Snapshot
+public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Table
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.Nodes
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.Canjar
 public import TopologyByExample.Forcing.UniverseSpectrum.Signed.Columns
@@ -91,20 +91,15 @@ open UniverseProfile
 def Over (M : CTM.{u}) (φ : CTM.{u} → Prop) : Prop :=
   ∃ n : ℕ, ∃ r : CTM.Recipe φ (n + 1) M, r.IsBoolean
 
-/-- A single common ground for the 93 original profiles and for all
-nineteen joint requirements. -/
+/-- A single common ground for all realised profiles and all joint requirements. -/
 theorem all_recipes :
-    snapshot.length = 93 ∧ snapshot.Nodup ∧ requests.{u}.length = 19 ∧
-      ∃ M : CTM.{u}, Ground M ∧
-        (∀ v ∈ snapshot, Over M fun N => v.Holds N.carrier) ∧
-        (∀ j ∈ requests, Over M j.target) := by
+    ∃ M : CTM.{u}, Ground M ∧ (∀ v ∈ profiles, Over M fun N ↦ v.Holds N.carrier) ∧
+      ∀ j ∈ requests, Over M j.target := by
   obtain ⟨M, hM⟩ := exists_ground.{u}
-  refine ⟨boolean_snapshot.{u}.1, boolean_snapshot.{u}.2.1, rfl, M, hM, ?_, ?_⟩
-  · intro v hv
-    obtain ⟨n, hn⟩ := booleanRecipe_of_mem_snapshot.{u} hv
+  refine ⟨M, hM, fun v hv ↦ ?_, fun j _ ↦ ?_⟩
+  · obtain ⟨n, hn⟩ := booleanRecipe_of_mem.{u} hv
     exact ⟨n, hn M ⟨hM.1, diamondIn_implies_existsBinarySouslinTreeIn hM.2⟩⟩
-  · intro j _
-    obtain ⟨n, hn⟩ := j.builds.boolean
+  · obtain ⟨n, hn⟩ := j.builds.boolean
     exact ⟨n, hn M hM⟩
 
 end Signed

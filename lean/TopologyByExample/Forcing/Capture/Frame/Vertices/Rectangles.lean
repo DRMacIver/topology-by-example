@@ -92,14 +92,6 @@ theorem rectangle (hm : m ∈ ZFSet.omega) (hp : ZFSet.IsFunc m c.J p)
   exact ⟨_, tuple_func fun i ↦ (hg i).1, tuple_distinct hi, tuple_avoids fun i ↦ (hg i).2.1,
     tuple_on fun i ↦ (hg i).2.2⟩
 
-/-- Every rectangle contains a distinct tuple outside any prescribed countable set. -/
-theorem rectangle_avoiding (hm : m ∈ ZFSet.omega) (hp : ZFSet.IsFunc m c.J p)
-    (ha : A ∈ V) (hc : IsCountableIn V A) (hs : A ⊆ c.X) :
-    ∃ t, ZFSet.IsFunc m c.X t ∧ Distinct m t ∧ Avoids m t A ∧ On m t p := by
-  obtain ⟨α, hα, h⟩ := c.bound ha hc hs
-  obtain ⟨t, ht, hd, he, hb⟩ := c.rectangle hm hp hα
-  exact ⟨t, ht, hd, he.mono h, hb⟩
-
 end Construction
 
 end TopologyByExample.Forcing.CaptureVertices

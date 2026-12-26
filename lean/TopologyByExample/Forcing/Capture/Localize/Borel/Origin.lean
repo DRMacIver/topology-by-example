@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Localize.Borel.Limit
-public import TopologyByExample.Forcing.Capture.Localize.Transport.Prepared
+public import TopologyByExample.Forcing.Capture.Frame.Start.Zero
 public import TopologyByExample.Forcing.Capture.Iteration.Succ.Successor
 
 /-!

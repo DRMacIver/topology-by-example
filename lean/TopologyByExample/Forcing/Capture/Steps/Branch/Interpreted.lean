@@ -81,14 +81,6 @@ theorem entry (hp : p ∈ H.poset.P) : ∃ η ∈ Ω, Valid V Ω U η p := by
   exact ⟨_, hη, hp, marks_mono (marks_cone H.system.levels ha hk hh)
     ((le_order H.system.levels).mp hl).2.2⟩
 
-/-- The interpretation of any label can be chosen in the model. -/
-theorem means (hη : η ∈ Ω) (c : ZFSet.{u}) : ∃ R ∈ V, Means V Ω U η c R := by
-  by_cases h : ∃ p, Valid V Ω U η p ∧ Horizontal Ω (apply U Ω) p c
-  · obtain ⟨p, hp, hh⟩ := h
-    exact ⟨_, trans H.poset.P_mem hp.1, hp, fun _ hq _ hh' ↦
-      Horizontal.unique H.system.levels hp.1 hq hh hh'⟩
-  exact ⟨_, H.poset.one_mem, H.top hη, fun p hp hm hh ↦ (h ⟨p, ⟨hp, hm⟩, hh⟩).elim⟩
-
 end Data
 
 open CaptureFormula

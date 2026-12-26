@@ -82,16 +82,6 @@ theorem read_restrict (ht : ZFSet.IsFunc m X t) (hle : n ⊆ m) (hi : i ∈ n) :
     apply (restrict t n) i = apply t i :=
   apply_restrict (isFunction_of_isFunc ht) ((dom_eq_of_isFunc ht).symm ▸ hle hi) hi
 
-/-- Recover a tuple from its prefix and last entry. -/
-theorem append_restrict (ht : ZFSet.IsFunc (more n) X t) :
-    append n (restrict t n) (apply t n) = t := by
-  have hx := apply_mem_codomain ht (ZFSet.mem_insert _ _)
-  have hf := restrict_func ht (old_index _)
-  refine func_ext (append_func hf hx) ht fun i hi ↦ ?_
-  rcases ZFSet.mem_insert_iff.mp hi with rfl | hi
-  · exact last_append hf hx
-  exact (old_append hf hx hi).trans (read_restrict ht (old_index _) hi)
-
 private theorem skip_entry (hx : X ∈ V) {f : Fin (l + 1) → ZFSet.{u}} (hf : ∀ i, f i ∈ X)
     (a : Fin (l + 1)) (h : f a ∈ H ∨ ∃ b, b ≠ a ∧ f b = f a) :
     ∃ σ ∈ patterns (zfNat (l + 1)) (zfNat l) H, ∃ u ∈ tuples V X (zfNat l),

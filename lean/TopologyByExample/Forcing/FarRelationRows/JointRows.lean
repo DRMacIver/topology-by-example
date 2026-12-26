@@ -88,9 +88,9 @@ open PartitionForcing PartitionForcing.Different PartitionPromise
 
 variable {Ψ : CTM.{u} → Prop}
 
-/-- There is a joint iterand with the property `Ψ` over each ground model with `2^ℵ₁ > ℵ₂`. -/
+/-- There is a joint iterand with the property `Ψ` over some ground model with `2^ℵ₁ > ℵ₂`. -/
 @[expose] def HasJointIterands (Ψ : CTM.{u} → Prop) : Prop :=
-  ∀ M : CTM.{u}, IsGround M.carrier true → ∃ J, JointIterand M J Ψ
+  ∃ M : CTM.{u}, IsGround M.carrier true ∧ ∃ J, JointIterand M J Ψ
 
 /-- The forcing with promises is used cofinally often if it is used at the even stages which are not
 limits. -/
@@ -125,8 +125,7 @@ private theorem exists_model (h : HasJointIterands Ψ) {s b d c n B P : Bool}
     (power : Bool) (hk : power = true ∨ KeptByLastStep Ψ) :
     ∃ N : CTM.{u}, (withoutTree power s b d c n B P).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ Ψ N ∧ Θ N := by
-  obtain ⟨M, hM⟩ := exists_isGround.{u} true
-  obtain ⟨J, hJ⟩ := h M hM
+  obtain ⟨M, hM, J, hJ⟩ := h
   obtain ⟨G, hG, -⟩ := exists_generic M (full (withJoint J (A M))) (ForcingPoset.one_mem_P _)
   have hAll := allPic_souslinFree (hJ.supplies_isPicIn (hA M))
   obtain ⟨h1, h2⟩ := hv M hM.ch J hJ hAll G hG
@@ -146,8 +145,7 @@ private theorem exists_model_two (h : HasJointIterands Ψ) {s b d c n Bo P : Boo
     (power : Bool) (hk : power = true ∨ KeptByLastStep Ψ) :
     ∃ N : CTM.{u}, (withoutTree power s b d c n Bo P).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ Ψ N := by
-  obtain ⟨M, hM⟩ := exists_isGround.{u} true
-  obtain ⟨J, hJ⟩ := h M hM
+  obtain ⟨M, hM, J, hJ⟩ := h
   obtain ⟨G, hG, -⟩ := exists_generic M (full (withJointTwo J (A M) (B M)))
     (ForcingPoset.one_mem_P _)
   have hAll := hJ.allPic_two (hA M) (hB M)
@@ -161,16 +159,16 @@ private theorem drop {p : CTM.{u} → Prop} {q r : CTM.{u} → Prop}
     (h : ∃ N : CTM.{u}, p N ∧ q N ∧ r N ∧ True) : ∃ N : CTM.{u}, p N ∧ q N ∧ r N :=
   let ⟨N, h1, h2, h3, _⟩ := h; ⟨N, h1, h2, h3⟩
 
-/-- **Joint iterands for free sequences.** It suffices to have over each ground model with
+/-- **Joint iterands for free sequences.** It suffices to have over some ground model with
 `2^ℵ₁ > ℵ₂` a totally proper iterand with the isomorphism condition which adds free
 sequences for all splitting relations of being far of the model before. -/
 theorem hasJointIterands_of_frees
-    (h : ∀ M : CTM.{u}, IsGround M.carrier true → ∃ J : CSIterSpec M (aleph2In M.carrier),
+    (h : ∃ M : CTM.{u}, IsGround M.carrier true ∧ ∃ J : CSIterSpec M (aleph2In M.carrier),
       Supplies J (fun N Q ↦ IsPicIn N.carrier Q) ∧
         Supplies J (fun N Q ↦ TotallyProper N.carrier Q) ∧ Supplies J (FreesSplittingFar M)) :
-    HasJointIterands fun N : CTM.{u} ↦ SplittingFarHasFreeSequenceIn N.carrier := fun M hM ↦
-  let ⟨J, h1, h2, h3⟩ := h M hM
-  ⟨J, .of_frees hM.ch h1 h2 h3⟩
+    HasJointIterands fun N : CTM.{u} ↦ SplittingFarHasFreeSequenceIn N.carrier :=
+  let ⟨M, hM, J, h1, h2, h3⟩ := h
+  ⟨M, hM, J, .of_frees hM.ch h1 h2 h3⟩
 
 variable (h : HasJointIterands Ψ) (power : Bool) (hk : power = true ∨ KeptByLastStep Ψ)
 

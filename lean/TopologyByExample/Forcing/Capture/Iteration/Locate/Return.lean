@@ -68,29 +68,4 @@ theorem old_named (h : FixedCounts M.carrier N.carrier)
   exact ((same_happens ht he.toCode hf.toCode).mp hEF _ hg _ ht').trans
     ((same_happens ht hf.toCode (good _ hd)).mp hFD _ hg _ ht')
 
-/-- The corresponding descent over the tuple space of a fixed set. -/
-theorem old_borel (h : FixedCounts M.carrier N.carrier)
-    (hc : HasCCC N.carrier (P.lift h.sub)) (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega)
-    (he : Borel (P.lift h.sub) X m E) :
-    ∃ F, Borel P X m F ∧ Same P (tuples M.carrier X m) E F P.one := by
-  rw [Borel, tuples_ext h.sub hx hm, cylinders_ext h.sub hx hm] at he
-  exact old_named h hc (cylinders_basis hx (trans omega_mem hm)) he
-
-/-- Ascending an old Borel test does not require any preservation hypothesis. -/
-theorem lift_named (h : M.carrier ⊆ N.carrier) (hb : Basis M.carrier T K)
-    (he : Named P T K E) : Named (P.lift h) T K E := by
-  refine ⟨lifted h he.toCode, fun G hg ↦ ?_⟩
-  have hg' := generic_ground hg
-  have hs : (M.extend _ hg').carrier ⊆ (N.extend _ hg).carrier :=
-    fun _ ⟨a, ha, han, hh⟩ ↦ ⟨a, h ha, han, hh⟩
-  have hm : M.carrier ⊆ (M.extend _ hg').carrier := subset_genericExtension _ hg'.one_mem
-  exact (hb.mono hm).extend hs (he.test _ hg')
-
-/-- Ascend an old Borel test to a larger model. -/
-theorem lift_borel (h : M.carrier ⊆ N.carrier)
-    (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega) (he : Borel P X m E) :
-    Borel (P.lift h) X m E := by
-  rw [Borel, tuples_ext h hx hm, cylinders_ext h hx hm]
-  exact lift_named h (cylinders_basis hx (trans omega_mem hm)) he
-
 end TopologyByExample.Forcing.CaptureLocate

@@ -35,17 +35,6 @@ open TransitiveModel CaptureTraces CaptureStart CaptureWide
 variable {V W : CTM.{u}} {P : ForcingPoset V.carrier} {Q : ForcingPoset W.carrier}
   {Ω π T X : ZFSet.{u}}
 
-/-- A resolution over the original prefix suffices after the change of
-ground, for either choice of iterand. -/
-theorem Resolved.lift (h : FixedCounts V.carrier W.carrier)
-    (he : Q = P.lift h.sub) (hc : HasCCC W.carrier Q)
-    (hr : ∀ G, ∀ hg : IsGeneric P G, Resolved V.carrier (V.extend _ hg).carrier T) :
-    ∀ G, ∀ hg : IsGeneric Q G, Resolved V.carrier (W.extend _ hg).carrier T := by
-  subst Q
-  intro G hg
-  have hf := h.after_ccc hc hg
-  exact (hr _ hg.of_lift).mono hf.sub hf.aleph1
-
 /-- If the tree preserves the trace chain condition, it still does so
 when used over the larger prefix extension. -/
 theorem Tall.trace_lift (J : Tall V.carrier Ω π) (a : Accurate V.carrier W.carrier)

@@ -33,17 +33,6 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {K U A B E x f : ZFSet.{u}}
 def Closed (K U : ZFSet.{u}) (R : ZFSet.{u} → ZFSet.{u} → Prop) (A : ZFSet.{u}) : Prop :=
   K ⊆ A ∧ A ⊆ U ∧ ∀ E, Small A E → ∀ y ∈ U, R E y → y ∈ A
 
-/-- Closure under a definable operation is definable. -/
-theorem def_closed (hr : Definable2 V R) :
-    Definable3 V fun K U A ↦ Closed K U R A := by
-  have h : Definable3 V fun K U A ↦ K ⊆ A ∧ A ⊆ U ∧
-      ∀ E ∈ V, E ⊆ A → IsFiniteIn V E → ∀ y ∈ U, R E y → y ∈ A := by
-    zfdef [definable1_isFiniteIn, hr]
-  refine h.of_iff fun ρ hρ ↦ ⟨fun h ↦ ⟨h.1, h.2.1, fun E he ↦ ?_⟩, fun h ↦
-    ⟨h.1, h.2.1, fun _ _ he hf ↦ h.2.2 _ ⟨CohenSymmetry.finite_out hf, he⟩⟩⟩
-  have hv := small_mem (hρ 2) he
-  exact h.2.2 _ hv he.2 (CohenSymmetry.finite_in hv he.1)
-
 /-- Closure accompanied by an unrestricted induction principle. -/
 structure Build (K U : ZFSet.{u}) (R : ZFSet.{u} → ZFSet.{u} → Prop)
     (A : ZFSet.{u}) : Prop where

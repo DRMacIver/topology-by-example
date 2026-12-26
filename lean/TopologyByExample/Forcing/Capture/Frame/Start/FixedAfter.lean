@@ -53,17 +53,4 @@ theorem after_ccc (h : FixedCounts M.carrier N.carrier)
     (a.countable_relation hc hbc)
   exact ⟨_, P.relationName_mem hb' hr, P.isName_relationName _ _, he⟩
 
-/-- If a condition forces failure of ccc of an old order, it continues to
-do so after passing to the larger ground model. -/
-theorem forces_not_ccc (h : FixedCounts M.carrier N.carrier)
-    (hc : HasCCC N.carrier (P.lift h.sub))
-    (ht : ∀ G, ∀ hg : IsGeneric P G, p ∈ G → ¬ HasCCC (M.extend _ hg).carrier
-      (Q.lift (subset_genericExtension _ hg.one_mem)))
-    (hg : IsGeneric (P.lift h.sub) G) (hp : p ∈ G) :
-    ¬ HasCCC (N.extend _ hg).carrier
-      ((Q.lift h.sub).lift (subset_genericExtension _ hg.one_mem)) := by
-  intro hq
-  have hf := h.after_ccc hc hg
-  exact ht _ (generic_ground hg) hp fun _ ha hs ↦ hf.down ha (hq _ (hf.sub ha) hs)
-
 end TopologyByExample.Forcing.CaptureStart.FixedCounts

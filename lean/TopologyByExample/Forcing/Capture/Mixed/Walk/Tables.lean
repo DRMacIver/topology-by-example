@@ -74,7 +74,7 @@ theorem views : Listed w.world.carrier w.T fun K _ ↦ Λ.view w.here K := by
   have hd : Definable2 M.carrier fun K y ↦ y = genericSubmodelName (Λ.hor w.index) K := by
     have hp := (Λ.hor w.index).P_mem
     have ho := (Λ.hor w.index).one_mem
-    have hn : Definable2 M.carrier IsName := CaptureCanonical.definable CaptureCanonical.name
+    have hn : Definable2 M.carrier IsName := CaptureCanonical.definable TreePoset.Uniform.isName
     have h : Definable2 M.carrier (ModelName (Λ.hor w.index).P (Λ.hor w.index).one) := by
       unfold ModelName
       zfdef [hn]

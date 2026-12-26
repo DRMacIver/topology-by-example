@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Boolean.Reading.NameReading
 public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+public import TopologyByExample.Forcing.Internal.CountableSubsets
 public import TopologyByExample.Forcing.Layer018
 public import TopologyByExample.Forcing.Layer023
 public import TopologyByExample.Forcing.Layer028
@@ -15,9 +16,7 @@ public import TopologyByExample.Forcing.Layer028
 /-!
 # Wide `ω₂` catalog and cofinal calendar bookkeeping
 
-Native, zero-`Tools/` API built on `NameReading.lean` and `FormulaMeta`:
-
-- `wideCatalog`, `wideCatalog_mem`, `size_countable_subsets`, `wideCatalog_size`.
+- `wideCatalog`, `wideCatalog_mem`, `wideCatalog_size`.
 - `wideDecoded`, `mem_wideDecoded`, `wide_catalog_read`, `wideCatalog_support_small`.
 - `late_index`, `repetitions`, `WideCalendar`, `wide_calendar`.
 
@@ -42,34 +41,6 @@ def wideCatalog (V : Set ZFSet.{u}) [TransitiveModel V] (pool T : ZFSet.{u}) : Z
 theorem wideCatalog_mem {V : Set ZFSet.{u}} [TransitiveModel V] {pool T : ZFSet.{u}}
     (hpool : pool ∈ V) (hT : T ∈ V) : wideCatalog V pool T ∈ V :=
   funsIn_mem hT (ctbl_mem hpool)
-
-/-- Under `CHIn V`, `ctbl V X` injects into `alephNatIn V (n + 1)` whenever `X` does. -/
-theorem size_countable_subsets {V : Set ZFSet.{u}} [TransitiveModel V]
-    (n : ℕ) (hCH : CHIn V) {X : ZFSet.{u}} (hX : X ∈ V)
-    (hx : HasInjectionIn V X (alephNatIn V (n + 1))) :
-    HasInjectionIn V (ctbl V X) (alephNatIn V (n + 1)) := by
-  have hκ := alephNatIn_mem (M := V) (n + 1)
-  have hw := omega_subset_alephNatIn (M := V) (n + 1)
-  have hF := funsIn_mem omega_mem hX
-  have hFκ := hasInjectionIn_trans hF (funsIn_mem omega_mem hκ) hκ
-    (hasInjectionIn_funsIn_of_codomain omega_mem hX hκ hx)
-    (hasInjectionIn_funsIn_omega_alephNat_of_ch hCH n)
-  have hu : TreePoset.Uniform.{u} fun _ _ ρ ↦ ρ 1 = ran (ρ 0) := by uform_auto
-  obtain ⟨R, hm, hf, hd, he⟩ := mkFuncIn_mem hF
-    (fun _ h ↦ ran_mem (trans hF h)) (uniform_toDefinablePred hu V)
-  have hr := ran_mem hm; have h0 := singleton_mem (empty_mem V)
-  refine hasInjectionIn_trans (ctbl_mem hX) (union_mem h0 hr) hκ
-    (hasInjectionIn_of_subset (ctbl_mem hX) fun A ha ↦ ?_)
-    (hasInjectionIn_union_of_card hκ (isCardinalIn_alephNatIn (n + 1)) hw h0 hr
-      (hasInjectionIn_of_subset h0 fun _ h ↦ ZFSet.mem_singleton.mp h ▸ hw ZFSet.omega_zero)
-      (hasInjectionIn_trans hr hF hκ
-        (hd ▸ hasInjectionIn_ran_of_func (dom_mem hm) hm hf.isFunc_dom_ran) hFκ))
-  obtain ⟨ham, hs, hc⟩ := (mem_ctbl hX).mp ha
-  rcases ZFSet.eq_empty_or_nonempty A with rfl | ⟨a, ha'⟩
-  · exact ZFSet.mem_union.mpr (.inl (ZFSet.mem_singleton.mpr rfl))
-  obtain ⟨f, hf', hrf⟩ := exists_funsIn_ran_eq_of_isCountableIn ham hX hs hc ha'
-  exact ZFSet.mem_union.mpr (.inr (mem_ran.mpr ⟨f, by
-    rw [← hrf, ← he f hf']; exact pair_apply_mem hf (by rw [hd]; exact hf')⟩))
 
 /-- Under CH and `2^ℵ₁ = ℵ₂`, `wideCatalog` injects into `ℵ₂`. -/
 theorem wideCatalog_size {V : Set ZFSet.{u}} [TransitiveModel V] {pool T : ZFSet.{u}}

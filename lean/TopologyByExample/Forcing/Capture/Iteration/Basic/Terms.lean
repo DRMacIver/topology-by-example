@@ -70,7 +70,7 @@ theorem mem_entries : ZFSet.pair n ξ ∈ entries V wide ↔ n ∈ letters V wid
 
 /-- There are at most `ℵ₁` entries. -/
 theorem size_entries (wide : Bool := false) : HasInjectionIn V (entries V wide) (aleph1In V) :=
-  CapturePatterns.size_product 1 letters_mem aleph1In_mem
+  size_product 1 letters_mem aleph1In_mem
     (hasInjectionIn_of_subset letters_mem letters_subset)
     (hasInjectionIn_of_subset aleph1In_mem fun _ h ↦ h)
 

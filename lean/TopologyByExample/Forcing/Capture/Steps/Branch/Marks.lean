@@ -62,21 +62,6 @@ theorem marks_lift (hr : R ∈ (order L).P) (ha : α ∈ Ω) (hb : β ∈ Ω) (h
   intro l hl hn
   exact cone_sub L hr hn (mem_cone.mpr ⟨hb, hl, hab, rfl⟩)
 
-/-- Once the region is determined by the indicated level, its section
-there is large if it is large anywhere. -/
-theorem marks_level (hr : R ∈ (order L).P) (ha : α ∈ Ω) (hf : From Ω π R α)
-    (hb : β ∈ Ω) (hab : α ⊆ β) (hm : Marks Ω D R) :
-    Large (apply D β) fun l ↦ ZFSet.pair β l ∈ R := by
-  obtain ⟨δ, hd, hh⟩ := hm
-  obtain ⟨γ, hg, hbg, hdg⟩ := L.two hb hd
-  have hh' := marks_lift L H hr hd hg hdg hh
-  have hs : sectionAt R β ∈ powersetIn V ZFSet.omega :=
-    (mem_powersetIn omega_mem).mpr
-      ⟨section_mem ((mem_order L).mp hr).1 (trans L.indices hb), fun _ he ↦ (mem_section.mp he).1⟩
-  refine ⟨_, (H.lift_iff hg hb hbg hs).mp ?_, fun _ he ↦ (mem_section.mp he).2⟩
-  exact (H.ultra _ hg).mono hh' fun _ hl he ↦ mem_section.mpr
-    ⟨L.letter hg hb hbg hl, (later L ha hf hb hab hg hbg hl).mp he⟩
-
 /-- A guide recognizing two conditions recognizes their intersection. -/
 theorem marks_inter (hp : p ∈ (order L).P) (hq : q ∈ (order L).P)
     (mp : Marks Ω D p) (mq : Marks Ω D q) :

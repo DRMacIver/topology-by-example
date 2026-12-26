@@ -116,15 +116,6 @@ theorem prod_ccc {Z : ForcingPoset V} (hc : HasCCC V (prodPoset (C.sys.poset I.m
     HasCCC V (prodPoset I.poset Z) :=
   (I.reflect_guide.prod Z).ccc hc
 
-/-- The simultaneous chain condition is preserved on adjoining a common factor if
-the full pattern order times that factor is ccc. -/
-theorem prod_tail_prod_ccc {Z : ForcingPoset V}
-    (hc : HasCCC V (prodPoset (C.sys.poset C.sys.coords) Z)) :
-    HasCCC V (prodPoset (prodPoset I.poset (C.sys.tail I.mem)) Z) := by
-  have hr := reflect_join C.sys (Set.Subset.refl V) I.mem (sdiff_mem C.sys.coords I.mem)
-    C.sys.coords (split_eq I.sub) (fun _ hx hh ↦ (ZFSet.mem_sdiff.mp hh).2 hx)
-  exact ((I.reflect_guide.prod _).prod _).ccc ((hr.prod _).ccc hc)
-
 end Plan.Iter
 
 end TopologyByExample.Forcing.CaptureIteration

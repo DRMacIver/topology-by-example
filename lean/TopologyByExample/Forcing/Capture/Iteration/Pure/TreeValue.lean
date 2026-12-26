@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Reflect
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Pull
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Tags
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Boolean
 
@@ -54,18 +54,6 @@ theorem value_iff (hG : IsGeneric I.prev.poset G) (hs : IsFunction s)
       CaptureEvents.Forces I.poset E p t := by
   rw [CaptureRank.value_iff]
   exact (L.dense hG).value_iff (L.guideTags hG hn) hs hn hsn hT ht hE
-
-/-- A single old pattern covering a deciding antichain lets us compute the matching
-witness test by taking a tree value in the prefix extension. -/
-theorem value_slice (hG : IsGeneric I.prev.poset G) (hs : IsFunction s)
-    (hn : n ∈ C.indices) (hsn : ZFSet.pair j n ∈ s)
-    (hT : T ∈ M.carrier) (ht : t ∈ T) (hE : Code I.augmented T E) (D : I.Decision E t A)
-    (hy : y ∈ (C.sys.tail I.mem).P) (hys : y ⊆ s) (hd : Spans (ran A) y) :
-    CaptureRank.Value (L.system hG) (At (L.pull hG T (I.slice y T E))) (apply m n) t ↔
-      I.Witness j G s E t := by
-  rw [L.value_iff hG hs hn hsn hT ht (I.slice_code hy hT hE)]
-  unfold Iter.Witness
-  simp only [D.supported_slice hs hy hys hd hE ht]
 
 end Link
 

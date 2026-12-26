@@ -111,23 +111,6 @@ theorem adjunction (ha : A ⊆ Q.P) (hb : Value P B) :
     rw [← h.retract hb]
     exact cover_mono P Q hs
 
-/-- The regular open image is coherent on passing to a third order. -/
-theorem image_hull (ha : A ⊆ P.P) :
-    cover Q Q (cover P P A) = cover Q Q A := by
-  have he : cover P P A ⊆ cover Q Q A := by
-    rw [← h.project_old ha]
-    intro p hp
-    obtain ⟨hp, hv⟩ := mem_cover.mp hp
-    refine mem_cover.mpr ⟨h.sub hp, fun q hq hl ↦ ?_⟩
-    obtain ⟨r, hr, hrp, hrq⟩ := h.below hp ⟨q, hq, hl, .refl hq⟩
-    obtain ⟨x, hx, hc⟩ := hv _ hr hrp
-    obtain ⟨s, hs, hsr, hsx⟩ := h.reflect hr (ha hx) hc
-    obtain ⟨v, hv, hvs, hvq⟩ := hrq _ hs hsr
-    exact ⟨_, hx, _, hv, hvq, hvs.trans (h.mono hsx)⟩
-  ext p
-  exact ⟨fun hx ↦ (hull Q A).closed (cover_mono Q Q he hx),
-    fun hx ↦ cover_mono Q Q (into_cover ha) hx⟩
-
 end Cut
 
 end TopologyByExample.Forcing.CaptureCuts

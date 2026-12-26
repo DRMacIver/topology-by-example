@@ -91,14 +91,4 @@ theorem noNew_after_ccc (hn : NoNewReals.NoNew P) (hP : HasCCC M.carrier P)
   refine noNew_after hn (fun G hG A hA ha ↦ ?_) hH
   exact thinIn_of_prod_hasCCC hP (CoherentTree.prod_hasCCC_comm hc) hG A hA ha.1 ha.2
 
-/-- In particular a pattern order still adds no countable subsets after
-any ccc order lifted from before the preparation. -/
-theorem poset_noNew_after_ccc {hD : D ∈ M.carrier} (hG : IsGeneric (prep hD) G)
-    (hE : E ∈ (M.extend _ hG).carrier) (hQ : HasCCC M.carrier Q)
-    (hH : IsGeneric (Q.lift (subset_genericExtension _ hG.one_mem) :
-      ForcingPoset (M.extend _ hG).carrier) H) :
-    NoNewReals.NoNew (M := (M.extend _ hG).extend _ hH)
-      (((generic_system hG).poset hE).lift (subset_genericExtension _ hH.one_mem)) :=
-  noNew_after_ccc (poset_noNew hG hE) (poset_ccc hG hE) (poset_prod_ccc hG hE hQ) hH
-
 end TopologyByExample.Forcing.CapturePatterns

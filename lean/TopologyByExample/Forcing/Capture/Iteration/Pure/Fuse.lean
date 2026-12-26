@@ -76,17 +76,6 @@ theorem Mixing.fuse {K₀ : C.Iter f δ} (B : Mixing K₀) (I : C.Iter f i) (h :
   · intro G hG hp
     exact Route.advances D S K I.mem hs.fn hy hys hd hG (hG.upward hp hle.mem_right hle) hg hf
 
-/-- Specialization to iterations of fans. -/
-theorem Built.fuse {C : Plan M.carrier} (B : C.Built R Z d f δ)
-    (I : C.Iter f i) (h : i ⊆ δ)
-    (Q : C.Route f i δ T) (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
-    (hT : T ∈ M.carrier) (ht : t ∈ T) (hs : C.Pattern i s)
-    (hx : X ∈ M.carrier) (hsub : X ⊆ δ \ i) (hcnt : IsCountableIn M.carrier X)
-    (hq : q ∈ I.poset.P) :
-    ∃ p ∈ B.iter.poset.P, restrict p i = q ∧ Matches i δ s p ∧ X ⊆ dom p ∧
-      ∀ G, IsGeneric B.iter.poset G → p ∈ G → Q.Advances s t G :=
-  B.mixing.fuse I h Q hc hT ht hs hx hsub hcnt hq
-
 end Plan
 
 end TopologyByExample.Forcing.CaptureIteration

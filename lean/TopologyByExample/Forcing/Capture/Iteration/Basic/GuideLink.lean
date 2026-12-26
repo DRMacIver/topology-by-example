@@ -81,14 +81,6 @@ theorem lastMap (hg : IsGeneric I.prev.poset G) {Q : ForcingPoset (M.extend _ hg
     obtain ⟨i, hi, he⟩ := B.table.tag hg hn ht
     exact ⟨_, mem_entries.mpr ⟨hn, hi⟩, he⟩
 
-theorem push_tag (h : GuideCover Q C.indices (W.eval hg)) (hn : n ∈ C.indices)
-    (hp : p ∈ apply (W.eval hg) n) :
-    ∃ i ∈ aleph1In M.carrier, ∀ u ∈ G,
-      (B.lastMap hg h).read (push j u (ZFSet.pair n i)) = p := by
-  obtain ⟨i, hi, he⟩ := B.table.tag hg hn hp
-  exact ⟨i, hi, fun u hu ↦ ((B.lastMap hg h).read_push (I.prev.mem_iff.mp (hg.subset hu))
-    (mem_entries.mpr ⟨hn, hi⟩)).trans he⟩
-
 end GuideLink
 
 end TopologyByExample.Forcing.CaptureIteration.Plan

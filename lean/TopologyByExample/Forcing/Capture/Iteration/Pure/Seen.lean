@@ -50,21 +50,6 @@ def Seen (I : C.Iter f i) (s E : ZFSet.{u}) (G : Set ZFSet.{u}) (t : ZFSet.{u}) 
 
 variable {I : C.Iter f i} {J : C.Iter f j}
 
-/-- A single pattern covering the deciding antichain suffices for all positive answers. -/
-theorem Decision.forces_iff (D : I.Decision E t A) (hs : IsFunction s)
-    (hy : y ∈ (C.sys.tail I.mem).P) (hys : y ⊆ s) (hd : Spans (ran A) y)
-    (hE : Code I.augmented T E) :
-    CaptureEvents.Forces I.augmented E (ZFSet.pair p y) t ↔ I.Supported s E p t := by
-  refine ⟨fun h ↦ ⟨y, hy, hys, h⟩, fun h v hv hl ↦ ?_⟩
-  obtain ⟨a, ha, r, hr, h₁, h₂⟩ := D.max.2 v hv
-  obtain ⟨q, -, w, -, rfl⟩ := ZFSet.mem_prod.mp (D.max.1.1 ha)
-  obtain ⟨x, hx, z, hz, rfl⟩ := ZFSet.mem_prod.mp hr
-  obtain ⟨h₁', hy'⟩ := prodPoset_le_iff.mp (h₁.trans hl)
-  obtain ⟨h₂', hw'⟩ := prodPoset_le_iff.mp h₂
-  have hw := (System.le_iff.mp (D.covers hy hd ha ⟨z, hz, hy', hw'⟩)).2.2
-  exact ⟨_, h₁.mem_left, h₁, hE.down h₂ (D.positive hs h ⟨x, hx, h₁', h₂'⟩ ha
-    (fun _ he ↦ hys (hw he)))⟩
-
 /-- Two supported events cannot give opposite answers at compatible conditions. -/
 theorem Supported.excludes (h : I.Supported s E p t) (hs : IsFunction s)
     (hE : Code I.augmented T E) (hc : I.poset.Compat p q) :

@@ -41,7 +41,7 @@ theorem lists_iff {S : ZFSet.{u} → Prop} (hx : X ∈ V) (hy : Y ∈ V)
 /-- Forcing membership with arbitrary variable indices. -/
 theorem uMem (A L p a b : ℕ) : Uniform.{u} fun V _ ρ ↦
     UniformForcesMem V (ρ A) (ρ L) (ρ p) (ρ a) (ρ b) :=
-  belongs.reindex (fun | 0 => A | 1 => L | 2 => p | 3 => a | _ => b)
+  Uniform.forcesMem.reindex (fun | 0 => A | 1 => L | 2 => p | 3 => a | _ => b)
 
 /-- The name of an ordered pair is a term in the ambient model. -/
 theorem opTerm {f g t : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}

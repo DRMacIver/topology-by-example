@@ -42,15 +42,6 @@ def catalog (C : Plan V) (T : ZFSet.{u}) :=
 theorem catalog_mem (C : Plan V) (hT : T ∈ V) : C.catalog T ∈ V :=
   funsIn_mem hT (ctbl_mem (C.pool_mem C.sys.coords))
 
-/-- There is at least one code even for the empty domain. -/
-theorem catalog_nonempty (C : Plan V) (hT : T ∈ V) : ∃ a, a ∈ C.catalog T := by
-  have hp := C.pool_mem C.sys.coords
-  have h₀ : ∅ ∈ ctbl V (C.pool C.κ) :=
-    (mem_ctbl hp).mpr ⟨empty_mem _, ZFSet.empty_subset _, isCountableIn_empty⟩
-  obtain ⟨a, ha, hf, -⟩ := exists_selector_of_definable hT (ctbl_mem hp)
-    (P := fun _ y ↦ y = ∅) (by zfdef) (fun _ _ ↦ ⟨_, h₀, rfl⟩)
-  exact ⟨a, (mem_funsIn hT (ctbl_mem hp)).mpr ⟨ha, hf⟩⟩
-
 /-- Evaluate a code by testing each countable set against the filter. -/
 def decoded (T a : ZFSet.{u}) (G : Set ZFSet.{u}) :=
   ZFSet.sep (fun t ↦ ∃ p ∈ G, p ∈ apply a t) T

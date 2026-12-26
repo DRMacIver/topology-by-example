@@ -41,33 +41,4 @@ theorem eventually_nat_iff {P : ZFSet.{u} → Prop} :
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
   exact ⟨k, fun i hi ↦ h _ (zfNat_mem_omega i) (zfNat_subset_iff.mpr hi)⟩
 
-/-- Pointwise eventual truth in a generic condition is equivalent to
-eventual truth in the extension, with a condition allowed to depend on the index. -/
-theorem eventually_atTop_iff (C : PositiveCone V X n) (hg : IsGeneric C.poset G)
-    (hd : Definable2 V R) (hb : ∀ i ∈ ZFSet.omega, Test V X n (R i)) :
-    (∀ᶠ z in C.filter hg, ∀ᶠ i in atTop, R (zfNat i) z) ↔
-      ∀ᶠ i in atTop, ∀ᶠ z in C.filter hg, R (zfNat i) z := by
-  let S k i z := k ⊆ i → R i z
-  let T k z := ∀ i ∈ ZFSet.omega, S k i z
-  have hw := omega_mem (M := V)
-  have ht : Definable2 V T := by unfold T S; zfdef [hd]
-  have hs (k) (hk : k ∈ ZFSet.omega.{u}) : Definable2 V (S k) := by
-    have hv := trans hw hk
-    unfold S
-    zfdef [hd]
-  have htest (k) (i) (hi : i ∈ ZFSet.omega.{u}) : Test V X n (S k i) :=
-    (Test.const C.ground C.arity_mem _).imp (hb i hi) C.ground C.arity_mem
-  have hb' (k) (hk : k ∈ ZFSet.omega.{u}) : Test V X n (T k) :=
-    Test.all C.ground C.arity_mem hw isCountableIn_omega (hs k hk) (htest k)
-  refine (Filter.eventually_congr (Eventually.of_forall fun z ↦
-    eventually_nat_iff (P := fun i ↦ R i z))).trans ?_
-  rw [eventually_nat_iff (P := fun i ↦ ∀ᶠ z in C.filter hg, R i z)]
-  refine (C.eventually_ex hg hw isCountableIn_omega ht hb').trans ?_
-  refine exists_congr fun k ↦ and_congr_right fun hk ↦ ?_
-  refine (C.eventually_all hg hw isCountableIn_omega (hs k hk) (htest k)).trans ?_
-  refine forall_congr' fun i ↦ forall_congr' fun _ ↦ ?_
-  by_cases h : k ⊆ i
-  · simp only [S, h, true_implies]
-  simp [S, h]
-
 end TopologyByExample.Forcing.PositiveCone

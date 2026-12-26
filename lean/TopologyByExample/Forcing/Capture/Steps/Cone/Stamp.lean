@@ -75,19 +75,4 @@ theorem Guide.signedStation (g : C.Guide U) (h : Base V X S) (hs : Sections V X)
   exact ⟨⟨h.frame hs, ha, g.letters h, g.decisions h hs, h.domain.empty, E, Q, _, w, c,
     hu, hl⟩, rfl, rfl, g.testFilter h hs, r, b, ht, hr', rfl, hb, hclub, hh⟩
 
-/-- The station gives both row laws simultaneously on every permitted earlier pool. -/
-theorem SignedStation.good {g : C.Guide U} (a : SignedStation g N S w q J T)
-    (hn : N.Correct q) (hj : J ∈ V) :
-    ∀ᶠ δ in clubs V, ∀ k, ∀ hk : k ∈ S, ∀ Z ∈ tests V X S, ∀ Y,
-      apply J δ = Levels.mark k Y Z → ZFSet.omega ⊆ Y →
-      Diagram.Approved S (tests V X S) (early (tests V X S) a.r δ) Y Z →
-      ∀ W ∈ early (tests V X S) a.r δ, ZFSet.omega ⊆ W → W ⊆ Y →
-        (a.station.retag hk).Good (early (tests V X S) a.r δ) W Z := by
-  have hh : ∀ᶠ δ in clubs V, δ ∈ a.b := ⟨_, a.mem, a.club, fun _ h ↦ h⟩
-  filter_upwards [hh, joint_ops a.station.frame a.station.stored a.ranked] with
-    δ hδ ho k hk Z hZ Y he hy hg W hw hω hu
-  have hY := Levels.row_pool hj (a.club.1 hδ) he
-  exact (a.station.retag hk).good hn a.filter ho
-    (a.rows δ hδ k hk Z hZ Y hY he hy ((Rule.grading_iff hn).mpr hg)) hZ hw hω hu
-
 end TopologyByExample.Forcing.PositiveCone

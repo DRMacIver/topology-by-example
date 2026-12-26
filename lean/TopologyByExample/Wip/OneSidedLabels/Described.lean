@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureTower.Described
-public import TopologyByExample.Wip.StepRows2.Conditions
+public import TopologyByExample.Wip.OneSidedLabels.Conditions
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TightnessModels.FamilyParams

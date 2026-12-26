@@ -29,11 +29,6 @@ namespace CTM
 
 variable {M N K : CTM.{u}} {φ : CTM.{u} → Prop}
 
-/-- Recognise a goal by a single finite list of signed requests on each forcing. -/
-def ByRequests (M : CTM.{u}) (φ : CTM.{u} → Prop) : Prop :=
-  ∀ P : ForcingPoset M.carrier, ∃ rs : List (Joint.Request P),
-    ∀ G (hg : IsGeneric P G), Joint.Holds rs G ↔ φ (M.extend P hg)
-
 /-- Turn one successful run into a forcing whose every generic works.
 The particular endpoint that justified the construction can still be obtained. -/
 theorem History.select (t : History M N) (hs : M.carrier ⊂ N.carrier)

@@ -57,13 +57,4 @@ theorem Preserved.of_steps (hx : Full M.carrier X)
     exact ((ZFSet.isOrdinal_succ (I.ord.mem hj)).eq_or_mem_of_subset I.ord hsub).resolve_left
       fun e ↦ he ⟨_, e.symm⟩
 
-/-- A book constructed in the corresponding restricted preparations requires only
-ground trace properties and the successor argument. -/
-theorem EarlierRows.preserved {hd : D ∈ M.carrier} {hg : IsGeneric (prep hd true) G}
-    (h : EarlierRows hg f δ) (ho : D.IsOrdinal) (hx : X ∈ M.carrier) (ht : Full M.carrier X)
-    (hs : ∀ i, ∀ I : (widePlan hg ho).Iter f (insert i i), insert i i ⊆ δ → Presentation I X →
-      (∀ j, ∀ hj : j ∈ insert i i, Preserved (I.stage _ hj) X) → Preserved I X) :
-    ∀ i, ∀ I : (widePlan hg ho).Iter f i, i ⊆ δ → Preserved I X :=
-  Preserved.of_steps (full_prepared ht hx hg) (fun _ I hi ↦ h.presentation I hi hx) hs
-
 end TopologyByExample.Forcing.CaptureWide

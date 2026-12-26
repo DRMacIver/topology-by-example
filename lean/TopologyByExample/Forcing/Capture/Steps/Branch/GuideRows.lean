@@ -49,7 +49,7 @@ theorem Tall.size (H : Tall V Ω π) (hc : CHIn V) : HasInjectionIn V H.poset.P 
   obtain rfl := H.height
   have hn := nodes_mem (aleph1In_mem (M := V))
   refine hasInjectionIn_trans H.poset.P_mem (ctbl_mem hn) aleph1In_mem ?_
-    (Boolean.Reading.size_countable_subsets 0 hc hn (exists_numbering rfl))
+    (size_countable_subsets 0 hc hn (exists_numbering rfl))
   have hp := H.poset.P_mem
   have hh : Definable2 V (Horizontal (aleph1In V) π) :=
     (uniform_toDefinablePred Formula.horizontal V).spec H.levels.mem

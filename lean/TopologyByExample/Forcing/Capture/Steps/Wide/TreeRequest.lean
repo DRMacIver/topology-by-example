@@ -54,16 +54,6 @@ theorem Settled.mono (h : Settled V A) (hs : V ⊆ W) (ho : aleph1In W = aleph1I
   obtain ⟨U, hu, e, he, ha, hr⟩ := h
   exact ⟨_, hu, e.trans hs, ho.trans he, ha, hr.mono hs ho⟩
 
-/-- A resolution over an earlier prefix settles the request when the
-same forcing is used over a larger one. -/
-theorem Settled.lift (h : Accurate M.carrier N.carrier) (hc : HasCCC M.carrier P)
-    (ha : A ∈ M.carrier)
-    (hr : ∀ G, ∀ hg : IsGeneric P G, Resolved M.carrier (M.extend _ hg).carrier A)
-    (hg : IsGeneric (P.lift h.sub) G) : Settled (N.extend _ hg).carrier A :=
-  ⟨M.carrier, inferInstance, h.sub.trans (subset_genericExtension _ hg.one_mem),
-    (ccc_aleph1In_eq N _ (h.ccc hc) hg).trans h.aleph1, ha,
-    Resolved.lift h.toFixedCounts rfl (h.ccc hc) hr _ hg⟩
-
 /-- The original code belongs to any model containing the marked request. -/
 theorem mem_of_marked (h : insert τ A ∈ V) (ht : τ ∉ A) : A ∈ V := by
   have he : insert τ A \ {τ} = A := by

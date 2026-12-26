@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Spectrum.Value
-public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Snapshot99
+public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Table
 public import TopologyByExample.Forcing.Boolean.Lottery.Pack
 
 /-!
@@ -63,33 +63,12 @@ theorem spectrum_of_recipes (s : List UniverseProfile) (hne : 0 < s.length)
   · obtain ⟨i, rfl⟩ := List.mem_iff_get.mp hv
     exact ((s.get i).value_ne_bot_iff _).mpr (hw i)
 
-/-- A single positive Boolean cone over any common ground gives exactly the
-93 profiles certified in the original snapshot. -/
-theorem snapshot_spectrum (hM : CommonGround M) :
-    ∃ P : ForcingPoset M.carrier, Spectrum P.booleanPoset snapshot := by
-  refine spectrum_of_recipes snapshot (by rw [← listed_eq_snapshot, listed_length]; decide) ?_
-  intro v hv
-  obtain ⟨n, hn⟩ := uniformlyPresented_of_mem_snapshot.{u} hv
-  exact ⟨n, hn M hM⟩
-
-/-- A single positive Boolean cone over any common ground gives exactly the
-97 profiles certified in Lean (`snapshot` plus the four capture models with a Souslin tree). -/
-theorem snapshot97_spectrum (hM : CommonGround M) :
-    ∃ P : ForcingPoset M.carrier, Spectrum P.booleanPoset snapshot97 := by
-  have hne : 0 < snapshot97.length := by rw [← listed97_eq_snapshot97, listed97_length]; decide
-  refine spectrum_of_recipes snapshot97 hne ?_
-  intro v hv
-  obtain ⟨n, hn⟩ := uniformlyPresented_of_mem_snapshot97.{u} hv
-  exact ⟨n, hn M hM⟩
-
-/-- A single positive Boolean cone over any common ground gives exactly the
-99 profiles certified in Lean (`snapshot97` plus `2 power S` and `2 plain S`). -/
-theorem snapshot99_spectrum (hM : CommonGround M) :
-    ∃ P : ForcingPoset M.carrier, Spectrum P.booleanPoset snapshot99 := by
-  have hne : 0 < snapshot99.length := by rw [← listed99_eq_snapshot99, listed99_length]; decide
-  refine spectrum_of_recipes snapshot99 hne ?_
-  intro v hv
-  obtain ⟨n, hn⟩ := uniformlyPresented_of_mem_snapshot99.{u} hv
+/-- A single Boolean forcing over any common ground has exactly the realised profiles as its
+possible outcomes. -/
+theorem exists_spectrum_profiles (hM : CommonGround M) :
+    ∃ P : ForcingPoset M.carrier, Spectrum P.booleanPoset profiles := by
+  refine spectrum_of_recipes profiles (by rw [profiles_length]; decide) fun v hv ↦ ?_
+  obtain ⟨n, hn⟩ := uniformlyPresented_of_mem.{u} hv
   exact ⟨n, hn M hM⟩
 
 end TopologyByExample.Forcing.UniverseProfile

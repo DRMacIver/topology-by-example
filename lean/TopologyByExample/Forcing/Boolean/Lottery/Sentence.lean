@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Lottery.Selection
+public import TopologyByExample.Forcing.Boolean.Joint.Meet
 
 /-!
 # Closed assertions and one-step forcing

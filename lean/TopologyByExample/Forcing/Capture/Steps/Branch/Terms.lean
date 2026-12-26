@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Absolute
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Tower
 public import TopologyByExample.Forcing.Capture.Frame.Formula.Operations
 
 /-!
@@ -57,12 +56,6 @@ theorem power (ht : Term t) : Term fun V _ ρ ↦ powersetIn V (t V ρ) := by
         ((mem_powersetIn (h 1)).trans (and_iff_right (h 0))).symm)
   exact ⟨fun V _ ρ h ↦ powersetIn_mem (ht.mem V ρ h),
     app₂ (R := fun V _ y x ↦ y = powersetIn V x) h (.var 0) ht.shift⟩
-
-/-- Finite iteration of the power set operation. -/
-theorem iterated (n : ℕ) (ht : Term t) : Term fun V _ ρ ↦ CaptureWide.tower V (t V ρ) n := by
-  induction n with
-  | zero => exact ht
-  | succ n ih => exact power ih
 
 /-- Restrict a graph to a specified domain. -/
 theorem cut (ht : Term t) (hs : Term s) :

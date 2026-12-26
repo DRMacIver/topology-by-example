@@ -104,28 +104,6 @@ theorem project_project (H : System V D B wide) (hE : E ∈ V) (hF : F ∈ V) (h
     H.project hE (H.project hF G) = H.project hE G :=
   Set.ext fun _ ↦ ⟨fun h ↦ ⟨h.1, h.2.2⟩, fun hp ↦ ⟨hp.1, mono hF h hp.1, hp.2⟩⟩
 
-/-- A condition in the filter restricts to a member of the projected filter. -/
-theorem restrict_mem_project (hG : IsGeneric (H.poset hX) G) (hE : E ∈ V) (h : E ⊆ X)
-    (hp : p ∈ G) : restrict p E ∈ H.project hE G := by
-  have hr := restriction hE (hG.subset hp)
-  have hr' := mono hX h hr
-  exact ⟨hr, hG.upward hp hr' (le_iff.mpr
-    ⟨hG.subset hp, hr', fun _ h ↦ (mem_restrict.mp h).1⟩)⟩
-
-/-- The total assignment of a projection is the restriction of the total assignment. -/
-theorem total_project (hG : IsGeneric (H.poset hX) G) (hE : E ∈ V) (h : E ⊆ X) :
-    total (project_generic hG hE h) = restrict (total hG) E := by
-  ext z
-  rw [mem_total, mem_restrict]
-  constructor
-  · rintro ⟨p, ⟨hp, hp'⟩, hz⟩
-    obtain ⟨hs, hd⟩ := mem_poset.mp hp
-    obtain ⟨i, j, rfl⟩ := (H.function hs).1 _ hz
-    exact ⟨sub_total hG hp' hz, i, hd (mem_dom.mpr ⟨j, hz⟩), j, rfl⟩
-  · rintro ⟨hz, i, hi, j, rfl⟩
-    obtain ⟨p, hp, hz⟩ := mem_total.mp hz
-    exact ⟨_, restrict_mem_project hG hE h hp, pair_mem_restrict.mpr ⟨hz, hi⟩⟩
-
 end System
 
 end TopologyByExample.Forcing.CapturePatterns

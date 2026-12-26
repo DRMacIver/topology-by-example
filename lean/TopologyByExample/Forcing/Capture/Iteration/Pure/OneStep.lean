@@ -41,17 +41,6 @@ namespace Link
 
 variable (L : Link I m U X)
 
-/-- A tree value of any slice gives a matching witness. -/
-theorem witness_of_value (hG : IsGeneric I.prev.poset G) (hs : IsFunction s)
-    (hn : n ∈ C.indices) (hsn : ZFSet.pair j n ∈ s)
-    (hT : T ∈ M.carrier) (ht : t ∈ T) (hE : Code I.augmented T E)
-    (hy : y ∈ (C.sys.tail I.mem).P) (hys : y ⊆ s)
-    (hv : CaptureRank.Value (L.system hG) (At (L.pull hG T (I.slice y T E))) (apply m n) t) :
-    I.Witness j G s E t := by
-  obtain ⟨p, hp, hg, hm, hf⟩ :=
-    (L.value_iff hG hs hn hsn hT ht (I.slice_code hy hT hE)).mp hv
-  exact ⟨p, hp, hg, hm, y, hy, hys, I.forces_of_slice hE hf⟩
-
 include L in
 /-- Pure decision for one successor stage at the prescribed number. -/
 theorem answers (hc : C.Sound f (insert j j)) : Answers I.prev I := by

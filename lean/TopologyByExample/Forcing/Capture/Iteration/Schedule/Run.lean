@@ -67,19 +67,6 @@ theorem build (D : s.Parameters S) (hZ : Z ∈ s.middle.carrier) (K : s.base.Cal
   obtain ⟨G, hG, -⟩ := exists_generic s.middle B.iter.poset B.iter.poset.one_mem_P
   exact ⟨f, B, G, hG, B.iter.covering s.prepared.ch s.ccc hG (h.localizes f B G hG)⟩
 
-/-- Supply of the preservation inputs for the function schedule. -/
-def IdleRuns : Prop :=
-  ∀ (s : Source.{u}) (S : ZFSet.{u}), Base s.middle.carrier s.X S →
-    ∀ (D : s.Parameters S) (d : ZFSet.{u}), s.base.Calendar speeds d →
-      s.Runs idle (D.token ∅) d
-
-/-- Supply of the preservation inputs for both kinds of tasks. -/
-def GraphRuns : Prop :=
-  ∀ (s : Source.{u}) (S : ZFSet.{u}), Base s.middle.carrier s.X S →
-    ∀ (D : s.Parameters S) (P : Params s.middle.carrier) (d : ZFSet.{u}),
-      s.base.Calendar (requests s.middle.carrier) d →
-      s.Runs graph (D.token (D.graphs P)) d
-
 end Source
 
 end Plan

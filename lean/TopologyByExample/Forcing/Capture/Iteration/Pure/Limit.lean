@@ -110,22 +110,6 @@ theorem Mixing.limit_answers_from {K₀ : C.Iter f δ} (B : Mixing K₀)
   exact (K₀.seen_opposite hL hs' hc hT ht hE).mpr
     (H.not_seen I K₀ h hc D hT ht hE hs hu hx hm hd hL hpL (hp' L hL hpL))
 
-/-- At any limit ordinal the induction hypothesis on shorter segments gives pure answers. -/
-theorem Mixing.limit_answers {K₀ : C.Iter f δ} (B : Mixing K₀)
-    (hl : ∀ j ∈ δ, insert j j ∈ δ) (I : C.Iter f i) (hi : i ∈ δ)
-    (hc : C.Sound f δ)
-    (ha : ∀ j, ∀ hj : j ∈ δ, ∀ k, ∀ J : C.Iter f k, k ⊆ j →
-      Answers J (K₀.stage j hj)) : Answers I K₀ :=
-  B.limit_answers_from hl I hi hc (fun j hj k J _ ↦ ha j hj k J)
-
-/-- Specialization to iterations of fans. -/
-theorem Built.limit_answers {C : Plan M.carrier} (B : C.Built R Z d f δ)
-    (hl : ∀ j ∈ δ, insert j j ∈ δ) (I : C.Iter f i) (hi : i ∈ δ)
-    (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
-    (ha : ∀ j, ∀ hj : j ∈ δ, ∀ k, ∀ J : C.Iter f k, k ⊆ j →
-      Answers J (B.iter.stage j hj)) : Answers I B.iter :=
-  B.mixing.limit_answers hl I hi hc ha
-
 end Plan
 
 end TopologyByExample.Forcing.CaptureIteration

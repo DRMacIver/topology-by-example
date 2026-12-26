@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.AlternatingMixed
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.AlternatingPartition
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.AlternatingReals
+public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Capture
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.PreservingCCC
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.PreservingReals
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.PreservingPartition
@@ -20,7 +21,8 @@ The constructors for a given power and tree entry use one of three routes. A
 tree-preserving recipe pairs with an alternating iteration. For Sacks forcing we
 use a diamond ground. For the two random cases we attach a random extension
 to an earlier construction with a tree, and use full or restricted Martin's
-axiom on the other side.
+axiom on the other side. The cell with `cov(ℳ) = ℵ₁ < 𝔰` in which Borel's conjecture fails uses
+the capture iterations.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -48,19 +50,11 @@ theorem Four.of_recipes {x : Pattern} (hT : x.Preserving.{u}) (hS : x.Alternatin
     x.Four.{u} :=
   Four.of_cases hT.both hS.both
 
-/-- The fifteen cells with four ordinary assignments in the thirteen-property table. -/
-@[expose] def ordinaryPatterns : List Pattern :=
-  [largeB false true false, largeB false false true, splitBD false true true,
-   splitBD false false true, largeB true true false, largeB true false false,
-   largeB true false true, splitBD true true true, splitBD true true false,
-   splitBD true false true, splitBD true false false, smallD true false,
-   smallD true true, smallD false false, smallD false true]
-
-/-- Sixty assignments. Each witnessing poset works for every generic. -/
-theorem four_of_mem : ∀ x ∈ ordinaryPatterns, x.Four.{u} := by
-  simp only [ordinaryPatterns, List.forall_mem_cons]
+/-- Each cell has the four profiles without uncountable Q-sets. -/
+theorem four_of_mem : ∀ x ∈ cells, x.Four.{u} := by
+  simp only [cells, List.forall_mem_cons]
   exact ⟨Four.of_recipes preserving_predictions alternating_mathias_cohen,
-    Four.of_recipes preserving_mathias alternating_mathias,
+    Four.of_recipes preserving_mathias alternating_mathias, uniform_capture,
     Four.of_recipes preserving_canjar alternating_filterMiller_cohen,
     Four.of_recipes preserving_filterMiller alternating_filterMiller,
     Four.of_recipes preserving_hechler alternating_hechler,

@@ -105,37 +105,13 @@ theorem large (h : HasInjectionIn s.ground.carrier (alephNatIn s.ground.carrier 
   obtain ⟨hy, hs⟩ := (mem_powersetIn aleph1In_mem).mp hy
   exact (mem_powersetIn (ht.sub aleph1In_mem)).mpr ⟨ht.sub hy, hs⟩
 
-/-- An initial model for tasks coding every subset of the graph indices. -/
-theorem graphs :
-    ∃ s : Source.{u}, HasInjectionIn s.middle.carrier
-      (powersetIn s.middle.carrier (aleph1In s.middle.carrier)) (aleph2In s.middle.carrier) := by
-  obtain ⟨M, -, h, -, hd⟩ := exists_ctm_constructible.{u}
+/-- Every model of diamond is the ground of some source. -/
+theorem exists_ground {M : CTM.{u}} (hd : DiamondIn M.carrier) :
+    ∃ s : Source.{u}, s.ground = M := by
   obtain ⟨X, hx⟩ := exists_setup hd
-  let P := prep (aleph2In_mem (M := M.carrier))
-  obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
-  let s : Source.{u} := ⟨M, X, hx, diamondIn_implies_existsBinarySouslinTreeIn hd, G, hG⟩
-  exact ⟨s, s.small (h _ aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In)⟩
-
-/-- An initial model with many subsets of the first uncountable ordinal. -/
-theorem power :
-    ∃ s : Source.{u}, HasInjectionIn s.middle.carrier (alephNatIn s.middle.carrier 3)
-      (powersetIn s.middle.carrier (aleph1In s.middle.carrier)) := by
-  obtain ⟨N, hc⟩ := exists_ctm_ch_constructible.{u}
-  have h₃ := alephNatIn_mem (M := N.carrier) 3
-  let Q := addOmega1Poset N.carrier _ h₃
-  obtain ⟨H, hH, -⟩ := exists_generic N Q Q.one_mem_P
-  let M := N.extend Q hH
-  have hd := addOmega1Poset_forces_diamondIn N h₃ (omega_subset_alephNatIn 3 ZFSet.omega_zero) hH
-  obtain ⟨X, hx⟩ := exists_setup hd
-  let P := prep (aleph2In_mem (M := M.carrier))
-  obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
-  let s : Source.{u} := ⟨M, X, hx, diamondIn_implies_existsBinarySouslinTreeIn hd, G, hG⟩
-  refine ⟨s, s.large ?_⟩
-  have he : alephNatIn s.ground.carrier 3 = alephNatIn N.carrier 3 :=
-    aleph2CC_and_countablyClosed_preserves_alephNat N _ (addOmega1Poset_isCountablyClosed h₃)
-      (addOmega1Poset_aleph2_cc_of_ch hc h₃) hH 3
-  rw [he]
-  exact addOmega1Poset_adds_kappa_subsets N h₃ hH
+  obtain ⟨G, hG, -⟩ := exists_generic M (prep (aleph2In_mem (M := M.carrier)))
+    (ForcingPoset.one_mem_P _)
+  exact ⟨⟨M, X, hx, diamondIn_implies_existsBinarySouslinTreeIn hd, G, hG⟩, rfl⟩
 
 end Source
 

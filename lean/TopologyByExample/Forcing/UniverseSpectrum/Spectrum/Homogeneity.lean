@@ -48,24 +48,17 @@ theorem unique_of_homogeneous (h : P.IsDenselyHomogeneous) {v w : UniverseProfil
   rw [← v.point_value P hg, h.top_of_invariant hv v.invariant_value, map_top]
   exact True.intro
 
-/-- The 93-profile lottery cannot have this kind of symmetry. -/
-theorem not_homogeneous_of_snapshot (hs : Spectrum P snapshot) :
-    ¬ P.IsDenselyHomogeneous := by
-  intro hm
-  have hl : snapshot.length = 93 := listed_eq_snapshot ▸ listed_length
-  have hn : snapshot.Nodup := listed_eq_snapshot ▸ listed_nodup
-  generalize snapshot = s at hs hl hn
-  match s with
-  | [] | [_] => simp at hl
-  | a :: b :: t =>
-    have he : a = b := unique_of_homogeneous hm (hs.possible a (List.mem_cons_self ..))
-      (hs.possible b (List.mem_cons_of_mem _ (List.mem_cons_self ..)))
-    exact (List.nodup_cons.mp hn).1 (he ▸ List.mem_cons_self ..)
+/-- A forcing with two possible profiles cannot have this kind of symmetry. -/
+theorem Spectrum.not_homogeneous {s : List UniverseProfile} (hs : Spectrum P s) {v w}
+    (hv : v ∈ s) (hw : w ∈ s) (h : v ≠ w) : ¬ P.IsDenselyHomogeneous :=
+  fun hm ↦ h (unique_of_homogeneous hm (hs.possible v hv) (hs.possible w hw))
 
-/-- The obstruction applies to the presentation returned by `snapshot_spectrum`. -/
-theorem not_homogeneous_of_boolean_snapshot (hs : Spectrum P.booleanPoset snapshot) :
-    ¬ P.IsDenselyHomogeneous :=
-  fun h ↦ not_homogeneous_of_snapshot hs h.boolean
+/-- The poset whose completion has every realised profile as a possible outcome is not densely
+homogeneous. -/
+theorem not_homogeneous_of_profiles (hs : Spectrum P.booleanPoset profiles) :
+    ¬ P.IsDenselyHomogeneous := fun h ↦
+  hs.not_homogeneous (v := continuumHypothesis false) (w := martinAxiom) (by decide +kernel)
+    (by decide +kernel) (by decide) h.boolean
 
 end UniverseProfile
 

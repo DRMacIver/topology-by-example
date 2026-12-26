@@ -74,12 +74,4 @@ theorem Ready.construct (h : Ready hd ho wide α T Z) (ht : T ∈ M.carrier) (hz
   obtain ⟨f, hf, hff, hr⟩ := exists_readings hg ht hb
   exact ⟨f, ⟨hf, hff, earlierTests_of_through hg ho (fun _ h ↦ h) ht hz hb hbf hB hff hr⟩, hr⟩
 
-/-- In a particular preparation extension one may omit the underlying ground table. -/
-theorem Ready.sequence (h : Ready hd ho wide α T Z) (ht : T ∈ M.carrier) (hz : Z ∈ M.carrier)
-    (hg : IsGeneric (prep hd wide) G) :
-    ∃ f, PreparedSequence hg ho α T Z f := by
-  obtain ⟨_, _, hB⟩ := h.construct ht hz
-  obtain ⟨f, hf, _⟩ := hB G hg
-  exact ⟨f, hf⟩
-
 end TopologyByExample.Forcing.CapturePatterns

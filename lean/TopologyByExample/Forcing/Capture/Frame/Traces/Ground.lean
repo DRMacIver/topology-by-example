@@ -33,21 +33,6 @@ open Filter (atTop)
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
   {P F Y K ρ S L : ZFSet.{u}} {r w : ℕ → ℕ}
 
-/-- Eventual coverage is first-order in the family of words and the slalom. -/
-theorem def_tracks : Definable3 V Tracks := by
-  have hd : Definable3 V fun P F L ↦ ∀ t ∈ P, ∃ i ∈ ZFSet.omega.{u},
-      ∀ j ∈ ZFSet.omega.{u}, i ⊆ j → ZFSet.pair j (apply (apply F t) j) ∈ L := by
-    zfdef [def_app, app_mem]
-  refine hd.of_iff fun _ _ ↦ ⟨fun h t ht ↦ ?_, fun h t ht ↦ ?_⟩
-  · obtain ⟨i, hi, h⟩ := h t ht
-    obtain ⟨k, rfl⟩ := mem_omega_iff.mp hi
-    exact Filter.eventually_atTop.2 ⟨k, fun n hn ↦ h _ (zfNat_mem_omega n)
-      (zfNat_subset_iff.mpr hn)⟩
-  obtain ⟨k, h⟩ := Filter.eventually_atTop.1 (h t ht)
-  refine ⟨_, zfNat_mem_omega k, fun j hj hle ↦ ?_⟩
-  obtain ⟨n, rfl⟩ := mem_omega_iff.mp hj
-  exact h _ (zfNat_subset_iff.mp hle)
-
 /-- Merge countably many slaloms by admitting at most the first `r n`
 slaloms in the `n`th position. -/
 theorem merge (hy : Y ∈ V) (hk : K ∈ V) (hc : IsCountableIn V K)

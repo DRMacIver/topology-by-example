@@ -49,15 +49,6 @@ theorem Hit.mono (hh : Hit G A) (hs : A ⊆ B) : Hit G B := by
   obtain ⟨_, hp, ha⟩ := hh
   exact ⟨_, hp, hs ha⟩
 
-/-- Meeting an intersection of regular open sets. -/
-theorem hit_inter (ha : Value P A) (hb : Value P B) (hg : IsFilter P G) :
-    Hit G (A ∩ B) ↔ Hit G A ∧ Hit G B := by
-  refine ⟨fun h ↦ ⟨h.mono fun _ hx ↦ (ZFSet.mem_inter.mp hx).1,
-    h.mono fun _ hx ↦ (ZFSet.mem_inter.mp hx).2⟩, ?_⟩
-  rintro ⟨⟨p, hp, ha'⟩, q, hq, hb'⟩
-  obtain ⟨r, hr, hl, hk⟩ := hg.directed hp hq
-  exact ⟨_, hr, ZFSet.mem_inter.mpr ⟨ha.down hl ha', hb.down hk hb'⟩⟩
-
 /-- A generic filter below the regularization of a family meets the family. -/
 theorem hit_of_cover (hg : IsGeneric P G) (ha : A ∈ V) (hp : p ∈ G)
     (hx : p ∈ cover P P A) : Hit G A := by

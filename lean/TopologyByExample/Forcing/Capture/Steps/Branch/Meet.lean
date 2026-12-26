@@ -85,13 +85,4 @@ theorem compat_cone (hp : p ∈ (order L).P) (ha : α ∈ Ω) (hf : From Ω π p
   obtain ⟨-, -, hbg, rfl⟩ := mem_cone.mp h
   exact (later L ha hf hb hab hγ hbg hl).mp h'
 
-/-- Every high enough cone decides the region. -/
-theorem cone_decides (hp : p ∈ (order L).P) (ha : α ∈ Ω) (hf : From Ω π p α)
-    (hb : β ∈ Ω) (hab : α ⊆ β) (hk : k ∈ ZFSet.omega) :
-    (order L).Le (cone Ω π β k) p ∨ (order L).Incompat (cone Ω π β k) p := by
-  by_cases hc : (order L).Compat (cone Ω π β k) p
-  · exact .inl (cone_le L hp (compat_cone L hp ha hf hb hab hk hc))
-  exact .inr hc
-
-
 end TopologyByExample.Forcing.CaptureBranch

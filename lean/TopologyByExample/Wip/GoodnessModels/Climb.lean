@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.GoodnessModels3.Successor
+public import TopologyByExample.Wip.GoodnessModels.Successor
 import TopologyByExample.Forcing.GoodnessModels.Bounded
 
 /-!

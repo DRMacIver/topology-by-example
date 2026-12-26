@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.StepRows2.Thin
+public import TopologyByExample.Wip.OneSidedLabels.Thin
 public import TopologyByExample.Forcing.CreatureQSet.Generic
 import all TopologyByExample.Forcing.CreatureQSet.Numbers
 import TopologyByExample.Forcing.PartitionForcing.Definability

@@ -104,3 +104,12 @@ theorem value_ne_bot_iff : value rs ≠ ⊥ ↔ ∃ p, Forced rs p := by
     exact RO.principal_ne_bot (P.cond p hp.1) (bot_unique ha)
 
 end TopologyByExample.Forcing.Joint
+
+namespace TopologyByExample.Forcing.CTM
+
+/-- Recognise a goal by a single finite list of signed requests on each forcing. -/
+def ByRequests (M : CTM.{u}) (φ : CTM.{u} → Prop) : Prop :=
+  ∀ P : ForcingPoset M.carrier, ∃ rs : List (Joint.Request P),
+    ∀ G (hg : IsGeneric P G), Joint.Holds rs G ↔ φ (M.extend P hg)
+
+end TopologyByExample.Forcing.CTM

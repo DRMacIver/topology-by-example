@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.ProperTreeAxiom.TwoStep
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
+import TopologyByExample.Forcing.Iteration.NamedPoset
 import TopologyByExample.Forcing.Iteration.ValuationGraph
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import all TopologyByExample.Forcing.Examples.PFAModelCore
@@ -17,9 +18,7 @@ import all TopologyByExample.Forcing.QSetIteration.Truth
 /-!
 # Names for posets with a property
 
-* `PureFormula.exists_name_of_forall`: the maximum principle, without a bound for the sets which
-  are named.
-* `PureFormula.exists_name_cons`: the same for sequences of names.
+* `PureFormula.exists_name_cons`: the maximum principle for sequences of names.
 * `exists_forcedPosetData_keeping`: if every extension by `P` has a proper poset which keeps a
   property, then there is a name for such a poset.
 * `extend_twoStep_eq`: the extension by a two-step iteration is the extension by the two steps.
@@ -38,55 +37,6 @@ namespace TopologyByExample.Forcing
 open TransitiveModel ZFFormula
 
 variable {M : CTM.{u}}
-
-/-- **The maximum principle.** If every extension of `M` contains a set with a property, then some
-name in `M` names sets with this property in all extensions. -/
-theorem PureFormula.exists_name_of_forall {R : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
-    (hR : PureFormula R) (P : ForcingPoset M.carrier) {c : ℕ → ZFSet.{u}}
-    (hc : ∀ i, c i ∈ M.carrier) (hcn : ∀ i, IsName P.P (c i))
-    (h : ∀ G (hG : IsGeneric P G), ∃ a ∈ (M.extend P hG).carrier,
-      R (M.extend P hG).carrier (envCons a (val G ∘ c))) :
-    ∃ A ∈ M.carrier, IsName P.P A ∧ ∀ G (hG : IsGeneric P G),
-      R (M.extend P hG).carrier (envCons (val G A) (val G ∘ c)) := by
-  obtain ⟨φ, hφ⟩ := hR.exists_formula
-  have hm {σ} (hσ : σ ∈ M.carrier) (i) : envCons σ c i ∈ M.carrier := by
-    cases i <;> [exact hσ; exact hc _]
-  have hn {σ} (hσ : IsName P.P σ) (i) : IsName P.P (envCons σ c i) := by
-    cases i <;> [exact hσ; exact hcn _]
-  have he (G : Set ZFSet.{u}) (σ) : val G ∘ envCons σ c = envCons (val G σ) (val G ∘ c) := by
-    funext i
-    cases i <;> rfl
-  have key {G σ} (hG : IsGeneric P G) (hσ : σ ∈ M.carrier) (hσn : IsName P.P σ) :
-      R (M.extend P hG).carrier (envCons (val G σ) (val G ∘ c)) ↔
-        ∃ r ∈ G, Forces P φ r (envCons σ c) := by
-    rw [← truth_lemma hG φ (hm hσ) (hn hσn), ← he]
-    exact (hφ _ (M.extend P hG).model.trans _ fun i ↦ ⟨_, hm hσ i, hn hσn i, rfl⟩).symm
-  have hF := definable_forces_cons M P φ hc
-  have hN := definable1_isName P.P_mem
-  have hPM := P.P_mem
-  have hle := P.le_mem
-  -- a set of names which contains enough witnesses
-  obtain ⟨b, hb, hbs⟩ := collection_of_definable (M := M.carrier)
-    (P := fun r σ ↦ IsName P.P σ ∧ ∃ s ∈ P.P, ZFSet.pair s r ∈ P.le ∧ Forces P φ s (envCons σ c))
-    (by zfdef [hF, hN]) hPM fun r hr ↦ by
-      obtain ⟨G, hG, hrG⟩ := exists_generic M P hr
-      obtain ⟨_, ⟨σ, hσ, hσn, rfl⟩, ha⟩ := h G hG
-      obtain ⟨s, hsG, hs⟩ := (key hG hσ hσn).mp ha
-      obtain ⟨t, htG, hts, htr⟩ := hG.directed hsG hrG
-      exact ⟨σ, hσ, hσn, t, hG.subset htG, htr, hs.mono hts⟩
-  let B := ZFSet.sep (IsName P.P) b
-  have hB : B ∈ M.carrier := sep_mem_of_definable hN hb
-  have hBn {σ} (h : σ ∈ B) : IsName P.P σ := (ZFSet.mem_sep.mp h).2
-  obtain ⟨A, τ, hA, hAa, hAs, hAd, hτ, hτn⟩ := mixName_exists M P P.one_mem_P hB
-    (fun σ hσ ↦ hBn hσ) hF fun r hr _ ↦ by
-      obtain ⟨σ, hσ, hσn, s, hs, hsr, h⟩ := hbs r hr
-      exact ⟨s, hs, hsr, σ, ZFSet.mem_sep.mpr ⟨hσ, hσn⟩, h⟩
-  refine ⟨τ, hτ, hτn, fun G hG ↦ ?_⟩
-  obtain ⟨a, ha, haG⟩ := CSIterMix.meets hA hAa hAd hG
-  obtain ⟨-, σ, hσ, hf, hτσ⟩ := hAs a ha
-  have hσM := trans hB hσ
-  rw [(truth_eq hG hτ hσM hτn (hBn hσ)).mpr ⟨a, haG, hτσ⟩]
-  exact (key hG hσM (hBn hσ)).mpr ⟨a, haG, hf⟩
 
 variable {P : ForcingPoset M.carrier}
 
@@ -110,31 +60,6 @@ theorem PureFormula.exists_name_cons {R : Set ZFSet.{u} → (ℕ → ZFSet.{u}) 
   · convert h G hG using 1
     funext j
     cases j <;> rfl
-
-/-- A poset given by names, with all names of its conditions. -/
-private theorem exists_data {A L o : ZFSet.{u}} (hA : A ∈ M.carrier) (hL : L ∈ M.carrier)
-    (ho : o ∈ M.carrier) (hAn : IsName P.P A) (hLn : IsName P.P L) (hon : IsName P.P o)
-    (h : ∀ G (_ : IsGeneric P G), IsRawForcingPoset (val G A) (val G L) (val G o)) :
-    ∃ Q : ForcedPosetData M P, Q.qP = A ∧ Q.qLe = L ∧ Q.qOne = o :=
-  ⟨{ B := insert o (niceNamePool M.carrier P.P A)
-     qP := A
-     qLe := L
-     qOne := o
-     B_mem := insert_mem ho (niceNamePool_mem P.P_mem hA)
-     Q_P_mem := hA
-     Q_le_mem := hL
-     Q_one_mem := ho
-     B_names := fun _ hτ ↦ (ZFSet.mem_insert_iff.mp hτ).elim (fun h ↦ h ▸ hon)
-      (fun h ↦ ((mem_niceNamePool P.P_mem hA).mp h).2.2)
-     Q_P_name := hAn
-     Q_le_name := hLn
-     Q_one_name := hon
-     Q_one_mem_B := ZFSet.mem_insert_iff.mpr (Or.inl rfl)
-     evalPoset := fun {G} hG ↦ ⟨mkForcingPosetOfRaw (M := (M.extend P hG).carrier)
-      ⟨A, hA, hAn, rfl⟩ ⟨L, hL, hLn, rfl⟩ ⟨o, ho, hon, rfl⟩ (h G hG), rfl, rfl, rfl⟩
-     B_full := fun r hr σ hσ hσn hm ↦
-      let ⟨τ, hτ, he⟩ := niceNamePool_full M P hA hAn r hr σ hσ hσn hm
-      ⟨τ, ZFSet.mem_insert_iff.mpr (Or.inr hτ), he⟩ }, rfl, rfl, rfl⟩
 
 /-- The variables `2`, `1`, `0` give a proper poset which keeps `φ` at variable `3`. The variable
 `4` is the empty set. -/
@@ -188,7 +113,8 @@ theorem exists_forcedPosetData_keeping {φ : ZFFormula} {W : ZFSet.{u}} (hW : W 
     ⟨_, hco i, hno i, rfl⟩
   have key {G} (hG : IsGeneric P G) := (realize_isProperPosetF (M := (M.extend P hG).carrier)
     (iP := 0) (ile := 1) (ione := 2) (hm hG 2) (hm hG 1) (hm hG 0)).mp (ho G hG).1
-  obtain ⟨Q, hQ₁, hQ₂, hQ₃⟩ := exists_data (hco 2) (hco 1) (hco 0) (hno 2) (hno 1) (hno 0)
+  obtain ⟨Q, hQ₁, hQ₂, hQ₃, -⟩ := ForcedPosetData.exists_of_names
+    (hco 2) (hco 1) (hco 0) (hno 2) (hno 1) (hno 0)
     fun G hG ↦ (key hG).choose
   refine ⟨Q, fun G hG ↦ ?_⟩
   obtain ⟨hraw, hp⟩ := key hG

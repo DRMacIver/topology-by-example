@@ -817,9 +817,9 @@ theorem descend_nice_tree_name {hP : PowerBase M} (sd : SourceData hP) {G : Set 
     hBS_Wm
   have hSf_sz : HasInjectionIn W_κ S_flat (aleph1In W_κ) :=
     hasInjectionIn_trans hSf_W hBS_Wm h1W_mem (hasInjectionIn_of_subset hSf_W ZFSet.sep_subset)
-      (hBS_W ▸ CapturePatterns.size_product 1 h1W_mem (prod_mem (M := W_κ) h1W_mem h2W_mem)
+      (hBS_W ▸ size_product 1 h1W_mem (prod_mem (M := W_κ) h1W_mem h2W_mem)
         (hasInjectionIn_refl h1W_mem)
-        (CapturePatterns.size_product 1 h1W_mem h2W_mem (hasInjectionIn_refl h1W_mem)
+        (size_product 1 h1W_mem h2W_mem (hasInjectionIn_refl h1W_mem)
           (hasInjectionIn_of_subset h2W_mem fun _ h ↦
             omega_subset_aleph1In (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2) h))))
   let one := (L₁.order hH_κ).one

@@ -77,50 +77,6 @@ theorem suffix_noNew (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
   exact noNew_after_ccc hn ((reflect_subset C.sys he C.sys.coords hs).ccc hc)
     (CoherentTree.prod_hasCCC_comm (I.prod_suffix_ccc hc he h)) hG
 
-/-- The map from the quotient to its tail guides reflects compatibility, even in a
-further extension. -/
-theorem quotient_reflect (h : j ⊆ i) (hG : IsGeneric J.poset G) (hW : (M.extend _ hG).carrier ⊆ W) :
-    ReflectsCompat ((I.quotient J hG).lift hW)
-      ((C.sys.interval J.mem I.mem).lift ((subset_genericExtension _ hG.one_mem).trans hW))
-      (fun p s ↦ s = restrict (guide p) (i \ j)) := by
-  refine ⟨?_, ?_, ?_⟩
-  · have hE := hW (subset_genericExtension _ hG.one_mem (sdiff_mem I.mem J.mem))
-    zfdef [guide_def (V := W), guide_internal (V := W)]
-  · exact fun _ hp ↦ ⟨_, ((I.mem_quotient J hG).mp hp).1.suffix I.mem J.mem, rfl⟩
-  rintro p q _ _ hp hq rfl rfl hc
-  obtain ⟨hp', hpg⟩ := (I.mem_quotient J hG).mp hp
-  obtain ⟨hq', hqg⟩ := (I.mem_quotient J hG).mp hq
-  have ha := (System.compat_iff (hp'.suffix I.mem J.mem) (hq'.suffix I.mem J.mem)).mp hc
-  obtain ⟨s, hsp, hsq, hsg, -⟩ := I.meet_generic J h hG hp' hq' hpg hqg ha
-  have hs := (I.mem_quotient J hG).mpr ⟨I.mem_iff.mp hsp.mem_left, hsg⟩
-  exact ⟨s, hs, (I.quotient_le J hG).mpr ⟨hs, hp, hsp⟩, (I.quotient_le J hG).mpr
-    ⟨hs, hq, hsq⟩⟩
-
-/-- The quotient times its remaining tail is ccc in any further model in which
-the pattern order starting at the earlier cut is still ccc. -/
-theorem quotient_prod_ccc_lift (h : j ⊆ i) (hG : IsGeneric J.poset G)
-    (hW : (M.extend _ hG).carrier ⊆ W)
-    (hc : HasCCC W ((C.sys.tail J.mem).lift ((subset_genericExtension _ hG.one_mem).trans hW))) :
-    HasCCC W (prodPoset ((I.quotient J hG).lift hW)
-      ((C.sys.tail I.mem).lift ((subset_genericExtension _ hG.one_mem).trans hW))) := by
-  have hr := reflect_join C.sys ((subset_genericExtension _ hG.one_mem).trans hW)
-    (sdiff_mem I.mem J.mem) (sdiff_mem C.sys.coords I.mem) (sdiff_mem C.sys.coords J.mem)
-    (interval_eq h I.sub) interval_disjoint
-  exact ((I.quotient_reflect J h hG hW).prod _).ccc (hr.ccc hc)
-
-/-- The chain condition of the quotient times its remaining tail. -/
-theorem quotient_prod_ccc (h : j ⊆ i) (hG : IsGeneric J.poset G)
-    (hc : HasCCC M.carrier (C.sys.poset C.sys.coords)) :
-    HasCCC (M.extend _ hG).carrier (prodPoset (I.quotient J hG)
-      ((C.sys.tail I.mem).lift (subset_genericExtension _ hG.one_mem))) :=
-  I.quotient_prod_ccc_lift J h hG (Set.Subset.refl _) (J.suffix_ccc hc hG _ fun _ hx ↦ hx)
-
-/-- The chain condition of the quotient. -/
-theorem quotient_ccc (h : j ⊆ i) (hG : IsGeneric J.poset G)
-    (hc : HasCCC M.carrier (C.sys.poset C.sys.coords)) :
-    HasCCC (M.extend _ hG).carrier (I.quotient J hG) :=
-  (ReflectsCompat.left _ _).ccc (I.quotient_prod_ccc J h hG hc)
-
 end Plan.Iter
 
 end TopologyByExample.Forcing.CaptureIteration

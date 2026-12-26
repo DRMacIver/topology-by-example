@@ -42,14 +42,4 @@ theorem earlierRows (h : PreparedSequence hg ho α T Z f) : EarlierRows hg f D :
     exact restrict_mem h.mem hin
   exact (h.earlier i hj).1
 
-/-- A local construction with the successor preservation property gives
-the full package through every cut. -/
-theorem preserved (h : PreparedSequence hg ho α T Z f)
-    (hx : X ∈ M.carrier) (ht : Full M.carrier X)
-    (hs : ∀ i ∈ D, ∀ I : (widePlan hg ho).Iter f (insert i i), Presentation I X →
-      (∀ j, ∀ hj : j ∈ insert i i, Preserved (I.stage _ hj) X) → Preserved I X)
-    {i : ZFSet.{u}} (I : (widePlan hg ho).Iter f i) : Preserved I X :=
-  h.earlierRows.preserved ho hx ht
-    (fun i I hsub ↦ hs i (hsub (ZFSet.mem_insert _ _)) I) _ I I.sub
-
 end TopologyByExample.Forcing.CapturePatterns.PreparedSequence

@@ -131,14 +131,4 @@ theorem no_tree_of_resolved (hit : ∀ X ∈ W, X ⊆ slots (aleph1In W) →
     exact hd.tall
   exact ht.lift_ccc _ h
 
-/-- Serving every slot in some earlier model prevents all Souslin trees. -/
-theorem no_tree (hit : ∀ X ∈ W, X ⊆ slots (aleph1In W) →
-    ∃ V : Set ZFSet.{u}, ∃ _ : TransitiveModel V, V ⊆ W ∧ aleph1In W = aleph1In V ∧
-      X ∈ V ∧ Used V W X) : ¬ ExistsBinarySouslinTreeIn W := by
-  apply no_tree_of_resolved
-  intro X hx hs
-  obtain ⟨V, _, h, ho, hv, hu⟩ := hit X hx hs
-  exact ⟨V, inferInstance, h, ho, hv, .inl hu⟩
-
-
 end TopologyByExample.Forcing.CaptureBranch

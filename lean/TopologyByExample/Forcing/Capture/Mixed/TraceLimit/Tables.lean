@@ -78,7 +78,7 @@ theorem listed_views {hσ : σ ∈ Λ.δ} (hg : IsGeneric (Λ.hor hσ) G)
       genericSubmodel (Λ.hor (hi' hj)) (F j) (part (Λ.hor (hi' hj)) G) := by
   let R j y := ∃ K ∈ M.carrier, K = F j ∧
     Read M.carrier (apply Λ.E j) fun B _ o ↦ ModelName B o K y
-  have hn : Definable2 M.carrier IsName := CaptureCanonical.definable CaptureCanonical.name
+  have hn : Definable2 M.carrier IsName := CaptureCanonical.definable TreePoset.Uniform.isName
   have hd : Definable2 M.carrier R := by
     have he := Λ.horizontal
     unfold R Read triple ModelName
@@ -102,7 +102,7 @@ theorem listed_families {hσ : σ ∈ Λ.δ} (hg : IsGeneric (Λ.hor hσ) G)
       family (Λ.hor (hi' hj)) (part (Λ.hor (hi' hj)) G) (F j) := by
   let R j y := ∃ T ∈ M.carrier, T = F j ∧
     Read M.carrier (apply Λ.E j) fun B _ o ↦ GroupName M.carrier B o T y
-  have hn : Definable2 M.carrier IsName := CaptureCanonical.definable CaptureCanonical.name
+  have hn : Definable2 M.carrier IsName := CaptureCanonical.definable TreePoset.Uniform.isName
   have hd : Definable2 M.carrier R := by
     have he := Λ.horizontal
     unfold R Read triple GroupName ModelName

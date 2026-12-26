@@ -73,21 +73,6 @@ namespace PositiveCone
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {X : ZFSet.{u}}
 
-/-- From names for the base and the arity, choose one name for all the conditions. -/
-theorem carrier_name (hx : X ∈ M.carrier) (N D : P.Name)
-    (C : ∀ G, ∀ hg : IsGeneric P G, PositiveCone (M.extend P hg).carrier X (N.eval hg))
-    (hd : ∀ G, ∀ hg : IsGeneric P G, D.eval hg = (C G hg).base) :
-    ∃ I : P.Name, ∀ G, ∀ hg : IsGeneric P G, I.eval hg = (C G hg).poset.P := by
-  have choose := witness% P [x := P.checkName hx, n := N, d := D] in V for i =>
-    ∀ a ∈ V, a ∈ i ↔ a ∈ borel V x n ∧ Positive V x n a ∧ a ⊆ d
-  simp only [forcing_simps, hd] at choose
-  obtain ⟨I, hi⟩ := choose fun G hg ↦
-    ⟨_, (C G hg).poset.P_mem, fun _ _ ↦ (C G hg).mem_iff⟩
-  refine ⟨I, fun G hg ↦ ZFSet.ext fun a ↦ ?_⟩
-  have he (ha : a ∈ (M.extend P hg).carrier) := (hi G hg a ha).trans (C G hg).mem_iff.symm
-  exact ⟨fun ha ↦ (he (trans (I.mem_extend hg) ha)).mp ha,
-    fun ha ↦ (he (trans (C G hg).poset.P_mem ha)).mpr ha⟩
-
 end PositiveCone
 
 end TopologyByExample.Forcing

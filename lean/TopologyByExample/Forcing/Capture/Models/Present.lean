@@ -7,7 +7,7 @@ module
 
 
 public import TopologyByExample.Forcing.Capture.Localize.Words.Induction
-public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Realised
+public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Run
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Stored
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Localization
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Frame

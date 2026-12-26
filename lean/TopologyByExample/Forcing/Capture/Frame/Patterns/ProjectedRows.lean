@@ -101,19 +101,4 @@ theorem exists_readings {hd : D ∈ M.carrier} (hg : IsGeneric (prep hd wide) G)
     exact sep_mem_of_definable (by zfdef) (hs ht))
   exact ⟨_, hf, hff, fun _ hi ↦ (he _ hi).trans (readAt_eq hg (trans hd hi))⟩
 
-/-- Any initial segment lives in the smaller preparation. -/
-theorem readings_earlier {hd : D ∈ M.carrier} {f : ZFSet.{u}}
-    (hg : IsGeneric (prep hd wide) G) (ht : T ∈ M.carrier) (hb : B ∈ M.carrier)
-    (hf : ZFSet.IsFunc D (powersetIn (M.extend _ hg).carrier T) f)
-    (hr : ∀ i, ∀ hi : i ∈ D, apply f i =
-      (prep (trans hd hi) wide).readRelation (prep_project (trans hd hi) G wide) T (apply B i))
-    (he : E ∈ M.carrier) (ho : E.IsOrdinal) (hs : E ⊆ D) :
-    restrict f E ∈ (M.extend _ (prep_project_generic hg he hs)).carrier := by
-  obtain ⟨g, hv, hgf, hval⟩ := exists_readings (prep_project_generic hg he hs) ht hb
-  suffices restrict f E = g from this.symm ▸ hv
-  refine func_ext (restrict_func hf hs) hgf ?_
-  intro i hi
-  rw [read_restrict hf hs hi, hr _ (hs hi), hval _ hi,
-    prep_project_twice he (trans he hi) (ho.isTransitive _ hi)]
-
 end TopologyByExample.Forcing.CapturePatterns

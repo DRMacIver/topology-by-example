@@ -50,16 +50,19 @@ theorem runs (s : Source.{u}) (K : s.base.Calendar T d) (hz : Z ∈ s.middle.car
   exact serve _ h j _ (((K.schedule hz).name B.iter hj).value hg)
 
 /-- Readiness and preservation for the pure prediction schedule. -/
-theorem idle_runs : Source.IdleRuns.{u} := by
-  intro s S hb D d K
+theorem idle_runs (s : Source.{u}) (S : ZFSet.{u}) (hb : Base s.middle.carrier s.X S)
+    (D : s.Parameters S) (d : ZFSet.{u}) (K : s.base.Calendar speeds d) :
+    s.Runs idle (D.token ∅) d := by
   refine runs s K (D.token_mem (empty_mem _)) (criterion hb D (empty_mem _)) ?_
   intro V _ h j W hw
   exact D.serve_idle (j := j) h.sub h.one h.gen (h.base.frame h.sections)
     (h.base.stored h.ch) h.configurations hw
 
 /-- Readiness and preservation for the schedule with graph coding. -/
-theorem graph_runs : Source.GraphRuns.{u} := by
-  intro s S hb D P d K
+theorem graph_runs (s : Source.{u}) (S : ZFSet.{u}) (hb : Base s.middle.carrier s.X S)
+    (D : s.Parameters S) (P : Params s.middle.carrier) (d : ZFSet.{u})
+    (K : s.base.Calendar (requests s.middle.carrier) d) :
+    s.Runs graph (D.token (D.graphs P)) d := by
   refine runs s K (D.token_mem (D.graphs_mem P)) (criterion hb D (D.graphs_mem P)) ?_
   intro V _ h j W hw
   exact D.serve_graph (j := j) h.sub h.one h.gen (h.base.frame h.sections)

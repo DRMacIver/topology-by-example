@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Invariance
 public import TopologyByExample.Forcing.Capture.Models.Ready
-public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Realised
 public import TopologyByExample.Forcing.Capture.Mixed.Final.Transfer
 import TopologyByExample.Forcing.Capture.Mixed.Targets.Check
 import TopologyByExample.Forcing.Examples.KappaCCPreservation
@@ -367,7 +366,7 @@ private theorem indexed_antichains_countable {N : CTM.{u}} {Q : ForcingPoset N.c
   change IsCountableIn N.carrier Up
   rw [hUp_eq]
   have hpair_cnt : HasInjectionIn N.carrier (ZFSet.prod ZFSet.omega ZFSet.omega) ZFSet.omega :=
-    CapturePatterns.size_product 0 hwN hwN (hasInjectionIn_refl hwN) (hasInjectionIn_refl hwN)
+    size_product 0 hwN hwN (hasInjectionIn_refl hwN) (hasInjectionIn_refl hwN)
   exact hasInjectionIn_sUnion_of_indexed_countable hwN hpair_cnt hGm
     (isFunction_of_isFunc hGfunc) (dom_eq_of_isFunc hGfunc) fun n hn ↦ by
       rw [apply_eq_of_mem (isFunction_of_isFunc hGfunc) (hGpair hn)]
@@ -752,7 +751,7 @@ theorem reals_eq_of_nice_name (hMN : FixedCounts M.carrier N.carrier) (P : Forci
       (isCountableIn_of_subset hxm omega_mem hxs (hasInjectionIn_refl omega_mem)), hxs⟩,
       fun ⟨hxm, hxs⟩ ↦ ⟨hsub hxm, hxs⟩⟩
   have hcnt_ww : IsCountableIn NE (ZFSet.prod ZFSet.omega ZFSet.omega) :=
-    CapturePatterns.size_product 0 omega_mem omega_mem
+    size_product 0 omega_mem omega_mem
       (hasInjectionIn_refl omega_mem) (hasInjectionIn_refl omega_mem)
   have hfuns : omegaFunsIn NE = omegaFunsIn ME := by
     ext f
@@ -792,7 +791,7 @@ theorem reals_eq_of_nice_name (hMN : FixedCounts M.carrier N.carrier) (P : Forci
   have hflat_cnt : IsCountableIn NE flat :=
     isCountableIn_of_subset hflat_NE (prod_mem (prod_mem omega_mem omega_mem) omega_mem)
       ZFSet.sep_subset
-      (CapturePatterns.size_product 0 (prod_mem (M := NE) omega_mem omega_mem) omega_mem hcnt_ww
+      (size_product 0 (prod_mem (M := NE) omega_mem omega_mem) omega_mem hcnt_ww
         (hasInjectionIn_refl omega_mem))
   have hflat_ME : flat ∈ ME :=
     hnn _ (prod_mem (prod_mem omega_mem omega_mem) omega_mem) flat hflat_NE

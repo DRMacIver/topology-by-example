@@ -206,45 +206,4 @@ theorem exists_edit (hD : D ∈ V) (hs : s ∈ assignments V D) (ht : t ∈ assi
   exact of_not_not fun hne ↦ hn (mem_dom.mpr ⟨k, pair_mem_restrict.mpr
     ⟨hik, (hE i).mpr ⟨j, k, hij, hik, hne⟩⟩⟩)
 
-/-- The patterns with a given countable domain form a countable set. -/
-theorem System.full_countable (H : System V D B) (hE : E ∈ V) (hd : E ⊆ D)
-    (hc : IsCountableIn V E) :
-    IsCountableIn V (ZFSet.sep (fun t ↦ dom t = E) (patterns V D B)) := by
-  obtain ⟨s, hs, hse⟩ := H.full hE hd hc
-  have hsm := H.internal hs
-  have he := edits_mem H.coords
-  have hS := patterns_mem (wide := false) H.coords H.mem
-  let U := ZFSet.sep (fun e ↦ dom e ⊆ E) (edits V D)
-  have hU : U ∈ V := sep_mem_of_definable (by zfdef) he
-  let X := ZFSet.sep (fun t ↦ dom t = E) (patterns V D B)
-  have hX : X ∈ V := sep_mem_of_definable (by zfdef) hS
-  refine SouslinPair.countable_of_relation hX hU (edits_countable H.coords hE hc)
-    (R := fun t e ↦ overlay s e ⊆ t) (by zfdef [overlay_sub_def (V := V)]) ?_ ?_
-  · intro t ht
-    obtain ⟨ht, hte⟩ := ZFSet.mem_sep.mp ht
-    obtain ⟨e, he, hde, ha⟩ := exists_edit H.coords (H.mem_patterns.mp hs).1
-      (H.mem_patterns.mp ht).1 (H.coherent hs ht)
-    have hv := overlay_assignment H.coords (H.mem_patterns.mp hs).1 ((mem_edits H.coords).mp he).1
-    refine ⟨e, ZFSet.mem_sep.mpr ⟨he, hse ▸ hde⟩, fun z hz ↦ ?_⟩
-    obtain ⟨i, j, rfl⟩ := ((mem_assignments H.coords).mp hv).2.2.1.1 _ hz
-    have hi : i ∈ dom (overlay s e) := mem_dom.mpr ⟨j, hz⟩
-    rw [dom_overlay, ZFSet.mem_union] at hi
-    obtain ⟨k, hk⟩ := mem_dom.mp (show i ∈ dom t by
-      rw [hte, ← hse]
-      exact hi.elim id fun h ↦ hde h)
-    exact (ha i j k hz hk).symm ▸ hk
-  · intro t ht v hv e _ h₁ h₂
-    obtain ⟨ht, hte⟩ := ZFSet.mem_sep.mp ht
-    obtain ⟨hv, hve⟩ := ZFSet.mem_sep.mp hv
-    have hsub : ∀ w ∈ patterns V D B, dom w = E → overlay s e ⊆ w → w ⊆ overlay s e := by
-      intro w hw hwe h z hz
-      obtain ⟨i, j, rfl⟩ := (H.function hw).1 z hz
-      have hi : i ∈ dom w := mem_dom.mpr ⟨_, hz⟩
-      rw [hwe, ← hse] at hi
-      obtain ⟨k, hk⟩ := mem_dom.mp (show i ∈ dom (overlay s e) by
-        rw [dom_overlay]
-        exact ZFSet.mem_union.mpr (.inl hi))
-      exact (H.function hw).2 _ _ _ (h hk) hz ▸ hk
-    exact ZFSet.ext fun _ ↦ ⟨fun h ↦ h₂ (hsub t ht hte h₁ h), fun h ↦ h₁ (hsub v hv hve h₂ h)⟩
-
 end TopologyByExample.Forcing.CapturePatterns

@@ -118,15 +118,6 @@ theorem sections_of_late (hx : X ∈ V)
     obtain ⟨f, -, hp, hh⟩ := h' σ hσ
     exact mono (pass hp hm hn hσ ht' ht hu he hr hh) fun _ h ↦ ZFSet.mem_union.mpr (.inr h)
 
-/-- Section witnesses for all patterns on a prefix, assuming the result at
-the smaller arity. -/
-theorem compressed_sections (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (hn : n ∈ ZFSet.omega)
-    (hh : H ∈ V) (hs : H ⊆ X) (hc : IsCountableIn V H) (ha : A ∈ borel V X (more m))
-    (ih : ∀ B ∈ borel V X (more n), ∃ D ∈ V, D ⊆ X ∧ IsCountableIn V D ∧ Hits n B D) :
-    ∃ C ∈ V, C ⊆ X ∧ IsCountableIn V C ∧ ∀ σ ∈ patterns m n H,
-      ∃ f ∈ V, Pass V X m n σ f ∧ Hits n (pre (tuples V X (more n)) f A) C :=
-  compressed_supports def_hits (fun h he _ ht ↦ (h _ ht).mono he) hx hm hn hh hs hc ha ih
-
 /-- The Jensen vertex set has countable witnesses in all Borel sections. -/
 theorem sections (c : Construction V) : Sections V c.X :=
   sections_of_late c.mem_X (R := Found) def_hits (fun h ↦ h.mono)

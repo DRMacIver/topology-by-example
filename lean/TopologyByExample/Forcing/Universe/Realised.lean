@@ -100,7 +100,7 @@ theorem realised_of_pair (M : CTM.{u}) (h : (withTree false s b d c n B P).Cell 
     h.largeDominating.mp (hP hv) (hN.dominating.mp hd)
 
 /-- A cell only concerns the cardinal conditions, Borel's conjecture and the partition. -/
-private theorem holds_of_cell {v : UniverseProfile} {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem holds_of_cell {v : UniverseProfile} {M : Set ZFSet.{u}} [TransitiveModel M]
     (h : v.Cell M) (hT : v.souslinHypothesis ↔ ¬ ExistsBinarySouslinTreeIn M)
     (hQ : v.noQSet ↔ ¬ ExistsQSetIn M) (ht : TowerNumberEqAleph1In M)
     (h1 : v.largeTower = false) (h2 : v.martin = false) : v.Holds M where

@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Decomposition
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Restriction
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Joint
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Commute
 
 /-!
@@ -30,15 +31,6 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {M : CTM.{u}} {G : Set ZFSet.{u}}
 variable {D B i j k l x y : ZFSet.{u}}
 
-/-- An interval is the disjoint union of its parts at a cut. -/
-theorem interval_eq (hij : i ⊆ j) (hjk : j ⊆ k) : k \ i = (j \ i) ∪ (k \ j) := by
-  ext x
-  rw [ZFSet.mem_sdiff, ZFSet.mem_union, ZFSet.mem_sdiff, ZFSet.mem_sdiff]
-  by_cases h : x ∈ j
-  · exact ⟨fun h' ↦ .inl ⟨h, h'.2⟩, fun h' ↦ ⟨hjk h, (h'.resolve_right fun hh ↦ hh.2 h).2⟩⟩
-  exact ⟨fun h' ↦ .inr ⟨h'.1, h⟩, fun h' ↦ ⟨(h'.resolve_left fun hh ↦ h hh.1).1,
-    fun hi ↦ h (hij hi)⟩⟩
-
 /-- The two successive intervals are disjoint. -/
 theorem interval_disjoint (x : ZFSet.{u}) (hx : x ∈ j \ i) : x ∉ k \ j :=
   fun h ↦ (ZFSet.mem_sdiff.mp h).2 (ZFSet.mem_sdiff.mp hx).1
@@ -60,26 +52,7 @@ abbrev interval (hi : i ∈ V) (hj : j ∈ V) : ForcingPoset V := H.poset (sdiff
 /-- The order of patterns on the suffix starting at a cut. -/
 abbrev tail (hi : i ∈ V) : ForcingPoset V := H.interval hi H.coords
 
-/-- Restriction splits the pattern order as a product at any cut. -/
-theorem interval_factor (hi : i ∈ V) (hj : j ∈ V) (hk : k ∈ V) (hij : i ⊆ j) (hjk : j ⊆ k) :
-    OrderMatch (H.interval hi hk) (prodPoset (H.interval hi hj) (H.interval hj hk))
-      (fun p q ↦ q = splitGraph (j \ i) (k \ j) p) :=
-  H.factor _ _ _ (interval_eq hij hjk) interval_disjoint
-
-/-- Restriction splits the suffix pattern order at any later cut. -/
-theorem tail_factor (hi : i ∈ V) (hj : j ∈ V) (hij : i ⊆ j) (hjd : j ⊆ D) :
-    OrderMatch (H.tail hi) (prodPoset (H.interval hi hj) (H.tail hj))
-      (fun p q ↦ q = splitGraph (j \ i) (D \ j) p) :=
-  H.interval_factor hi hj H.coords hij hjd
-
 variable {H} {hi : i ∈ V} {hk : k ∈ V}
-
-/-- The projections to adjacent intervals are jointly generic. -/
-theorem interval_generic (hG : IsGeneric (H.interval hi hk) G) (hj : j ∈ V)
-    (hij : i ⊆ j) (hjk : j ⊆ k) :
-    IsGeneric (prodPoset (H.interval hi hj) (H.interval hj hk))
-      (joint (H.project (sdiff_mem hj hi) G) (H.project (sdiff_mem hk hj) G)) :=
-  joint_project hG _ _ (interval_eq hij hjk) interval_disjoint
 
 end System
 

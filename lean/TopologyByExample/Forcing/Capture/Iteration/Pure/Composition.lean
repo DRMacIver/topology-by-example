@@ -109,24 +109,6 @@ theorem Mixing.rho_compose {K₀ : C.Iter f k} (B : Mixing K₀) (I : C.Iter f i
   exact B.witness_compose I J hij hjk hc hT ht hE (pattern_of_generic hH)
 
 /-- Specialization to iterations of fans. -/
-theorem Built.realize {C : Plan M.carrier} (B : C.Built R Z d f j)
-    (I : C.Iter f i) (h : i ⊆ j)
-    (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
-    (hT : T ∈ M.carrier) (ht : t ∈ T) (hE : Code B.iter.augmented T E)
-    (hs : C.Pattern i s) (hp : p ∈ I.poset.P)
-    (hf : I.Supported s (C.rho f i j T E) p t) :
-    ∃ a ∈ B.iter.poset.P, restrict a i = p ∧ Matches i j s a ∧ B.iter.Supported s E a t :=
-  B.mixing.realize I h hc hT ht hE hs hp hf
-
-/-- Specialization to iterations of fans. -/
-theorem Built.witness_compose {C : Plan M.carrier} (B : C.Built R Z d f k)
-    (I : C.Iter f i) (J : C.Iter f j)
-    (hij : i ⊆ j) (hjk : j ⊆ k) (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
-    (hT : T ∈ M.carrier) (ht : t ∈ T) (hE : Code B.iter.augmented T E) (hs : C.Pattern i s) :
-    J.Witness i G s (C.rho f j k T E) t ↔ B.iter.Witness i G s E t :=
-  B.mixing.witness_compose I J hij hjk hc hT ht hE hs
-
-/-- Specialization to iterations of fans. -/
 theorem Built.rho_compose {C : Plan M.carrier} (B : C.Built R Z d f k)
     (I : C.Iter f i) (J : C.Iter f j)
     (hij : i ⊆ j) (hjk : j ⊆ k) (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))

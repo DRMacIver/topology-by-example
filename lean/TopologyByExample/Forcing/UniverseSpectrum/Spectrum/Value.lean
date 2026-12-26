@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Joint.Semantics
+public import TopologyByExample.Forcing.Boolean.Lottery.Coin
 public import TopologyByExample.Forcing.UniverseSpectrum.Spectrum.Sentence
 
 /-!

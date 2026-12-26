@@ -45,15 +45,6 @@ def GuideDetection (Q : ForcingPoset V.carrier) (X D : ZFSet.{u})
       (ZFSet.sep (fun t ↦ ∃ p ∈ Q.P, R k p ∧ CaptureEvents.Forces Q E p t)
         (tuples V.carrier X m))
 
-/-- Detection passes to a family recognizing at least the same conditions. -/
-theorem GuideDetection.mono (h : GuideDetection Q X D R)
-    (hs : ∀ k ∈ D, ∀ p ∈ Q.P, R k p → S k p) : GuideDetection Q X D S := by
-  intro m hm E he hp
-  obtain ⟨k, hk, hh⟩ := h _ hm _ he hp
-  refine ⟨_, hk, positive_mono hh fun t ht ↦ ?_⟩
-  obtain ⟨ht, p, hp, hr, hf⟩ := ZFSet.mem_sep.mp ht
-  exact ZFSet.mem_sep.mpr ⟨ht, _, hp, hs _ hk _ hp hr, hf⟩
-
 /-- If the forcing adds no countable subsets of old sets, any cover
 of the conditions suffices to detect positive Borel events. -/
 theorem GuideDetection.of_fixed (hx : X ∈ V.carrier)

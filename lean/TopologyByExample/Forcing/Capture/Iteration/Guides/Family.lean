@@ -95,21 +95,6 @@ theorem lift_iff (hβ : β ∈ Ω) (hα : α ∈ Ω) (he : α ⊆ β)
   obtain ⟨l, _, hy, hn⟩ := (h.ultra _ hβ).both h' (h.pull β hβ α hα he _ hn)
   exact (ZFSet.mem_sdiff.mp hn).2 hy
 
-/-- Realized schemes are jointly consistent. -/
-theorem consistent_of_contains (hp : Positive S B P) (hs : C ⊆ ZFSet.prod Ω B)
-    (hc : Contains S D C) : Consistent S B Ω π P C where
-  sub := hs
-  joint t ht ha β hβ he := by
-    have hh : ∀ z ∈ t, Large (apply D β) (holds π β z) := by
-      intro z hz
-      obtain ⟨y, hy, u, hu, rfl⟩ := ZFSet.mem_prod.mp (ha z hz)
-      obtain ⟨α, hα, g, -, rfl⟩ := ZFSet.mem_prod.mp (hs hy)
-      have hsub : α ⊆ β := by simpa only [level, unpack_pair] using he _ hz
-      exact (h.ultra _ hβ).mono (h.lift hβ hα hsub (hc _ _ hy u hu)) fun l _ hh ↦
-        holds_inst.mpr hh
-    obtain ⟨A, ha', hf⟩ := (h.ultra _ hβ).finite ht hh
-    exact hp.mono (h.positive β hβ A ha') fun l _ hl ↦ hf l hl
-
 /-- Cofinal initial requests make a level filter nonprincipal. -/
 theorem free (hα : α ∈ Ω)
     (he : ∀ n ∈ ZFSet.omega, Large (apply D α) (fun l ↦ n ∈ l)) :

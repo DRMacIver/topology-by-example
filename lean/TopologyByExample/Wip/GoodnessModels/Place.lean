@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.GoodnessModels.Families
-public import TopologyByExample.Wip.GoodnessModels3.GuessData
+public import TopologyByExample.Wip.GoodnessModels.GuessData
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.TreePoset.Params
 import TopologyByExample.Forcing.GoodnessModels.Bounded

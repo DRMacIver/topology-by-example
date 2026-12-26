@@ -7,7 +7,9 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Step.Present
 public import TopologyByExample.Forcing.Capture.Iteration.Step.GuideTrees
-public import TopologyByExample.Forcing.Capture.Steps.Branch.Answers
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Interpreted
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideChain
+public import TopologyByExample.Forcing.Capture.Steps.Branch.GuideRows
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Frame
 
 /-!
@@ -48,23 +50,6 @@ theorem fan (link : Link J n U A) (base : Base M.carrier X S)
   have ht := traces _ hG
   exact ⟨_, GuideEstimate.fan (link.system hG) hv (base.lift hv) ht.ccc ht.sections
     (nodes _ hG) (link.table.numbering.stem_at k), (link.guideTags hG hk).tag⟩
-
-/-- Marked regions use the same comparison with a tag. The intrinsic
-word estimate comes from the family of guides on the tree. -/
-theorem tree {C : Plan M.carrier true} {J : C.Iter f (insert j j)}
-    (link : CaptureBranch.Link J U A) (base : Base M.carrier X S)
-    (sections : ∀ G, ∀ hG : IsGeneric J.prev.poset G, Sections (M.extend _ hG).carrier X)
-    (panel : ∀ G, ∀ hG : IsGeneric J.prev.poset G, CaptureBranch.Panel (M.extend _ hG).carrier
-      (aleph1In M.carrier) (apply (val G U) (aleph1In M.carrier)) S
-      (tests (M.extend _ hG).carrier X S) (val G U))
-    (lists : ∀ G, ∀ hG : IsGeneric J.prev.poset G,
-      CaptureBranch.AllLists M.carrier (M.extend _ hG).carrier (aleph1In M.carrier) S
-        (tests (M.extend _ hG).carrier X S) (val G U)) :
-    LocalEstimate J X := by
-  refine LocalEstimate.of_guides base.mem_X fun G hG ↦ ⟨_, _, link.dense hG, fun k hk ↦ ?_⟩
-  have hv : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  exact ⟨_, GuideEstimate.tree (link.system hG) hv (base.lift hv) (sections _ hG)
-    (panel _ hG) (lists _ hG) hk, (link.guideTags hG hk).tag⟩
 
 /-- The estimate for a scheduled fan step. -/
 theorem successor {C : Plan M.carrier} {R : Requirement.{u}}

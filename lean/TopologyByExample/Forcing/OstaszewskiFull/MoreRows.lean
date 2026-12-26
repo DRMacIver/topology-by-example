@@ -91,29 +91,9 @@ private theorem exists_withTree_noNewAleph1Sequences {s b d c n B P : Bool} (pow
   cases power
   swap
   · exact ⟨W, .refl, ⟨subset_rfl, fun _ _ _ hf _ ↦ hf⟩, h⟩
-  have hA : powersetIn W.carrier (aleph1In W.carrier) ∈ W.carrier := powersetIn_mem aleph1In_mem
-  obtain ⟨G, hG, -⟩ := exists_generic W (collapseAleph2Poset W.carrier _ hA)
-    (ForcingPoset.one_mem_P _)
-  have hN := collapseAleph2_noNewAleph1Sequences W hA hG
-  have hp : PowerAleph1EqContinuumIn (W.extend _ hG).carrier := by
-    unfold PowerAleph1EqContinuumIn
-    rw [hN.powersetIn_aleph1In_eq]
-    exact hasInjectionIn_trans (hN.subset hA) aleph2In_mem (powersetIn_mem omega_mem)
-      (collapseAleph2_hasInjectionIn W hA hG) (hN.continuumEqAleph2In hc).1
-  have hQ : ¬ ExistsQSetIn (W.extend _ hG).carrier := fun hQ ↦
-    h.largePower.mp rfl (hN.existsQSetIn hQ).powerAleph1EqContinuumIn
-  exact ⟨W.extend _ hG, .collapse hG, hN, UniverseProfile.Cell.holds {
-    ch := h.ch.trans hN.chIn_iff.symm
-    largePower := by simp [withTree, hp]
-    smallSplitting := h.smallSplitting.trans hN.splittingNumberEqAleph1In_iff.symm
-    largeBounding := h.largeBounding.trans (not_congr hN.boundingNumberEqAleph1In_iff.symm)
-    largeDominating := h.largeDominating.trans (not_congr hN.dominatingNumberEqAleph1In_iff.symm)
-    largeCovering := h.largeCovering.trans (not_congr hN.meagreCoveringEqAleph1In_iff.symm)
-    largeUniformity := h.largeUniformity.trans (not_congr hN.meagreUniformityEqAleph1In_iff.symm)
-    borel := h.borel.trans hN.borelIn_iff.symm
-    closedPartition := h.closedPartition.trans hN.closedPartitionIn_iff.symm }
-      (hN.existsBinarySouslinTreeIn_iff.mpr hT) hQ (not_not.mp fun ht ↦
-        hQ (existsQSetIn_of_not_towerNumberEqAleph1In ht)) rfl rfl rfl rfl⟩
+  obtain ⟨G, hG, -⟩ := exists_generic W (powerCollapsePoset W.carrier) (ForcingPoset.one_mem_P _)
+  exact ⟨W.extend _ hG, .collapse hG, collapseAleph2_noNewAleph1Sequences W _ hG,
+    h.powerCollapse rfl hc hG⟩
 
 /-- **`𝔡 = non(ℳ) = ℵ₁` without partitions and with a Souslin tree, with a countably compact dense
 system.** The model has no partition of the Cantor space into `ℵ₁` closed sets, a Souslin tree and

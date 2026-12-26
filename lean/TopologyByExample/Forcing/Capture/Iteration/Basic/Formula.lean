@@ -67,14 +67,6 @@ def env (a b c d : ZFSet.{u}) : ℕ → ZFSet.{u}
 def Forced (R : Requirement.{u}) (V : Set ZFSet.{u}) (P le p a b c d : ZFSet.{u}) :=
   R.uniform.Forced V P le p (env a b c d)
 
-/-- The forcing relation at arbitrary variable positions. -/
-theorem forced_def (R : Requirement.{u}) (P l p a b c d : ℕ) :
-    DefinablePred V (fun ρ ↦ R.Forced V (ρ P) (ρ l) (ρ p) (ρ a) (ρ b) (ρ c) (ρ d)) := by
-  refine R.uniform.forced_def (.var P) (.var l) (.var p)
-    (e := fun ρ ↦ env (ρ a) (ρ b) (ρ c) (ρ d)) ?_
-  rintro (_ | _ | _ | _)
-  exacts [.var a, .var b, .var c, .var d]
-
 /-- Uniform forcing on arbitrary definable terms. -/
 theorem forced_term (R : Requirement.{u}) {P l p a b c d : (ℕ → ZFSet.{u}) → ZFSet.{u}}
     (hP : DefTerm V P) (hl : DefTerm V l) (hp : DefTerm V p) (ha : DefTerm V a)

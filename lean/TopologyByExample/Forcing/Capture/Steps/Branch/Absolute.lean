@@ -87,15 +87,4 @@ theorem tall_iff (a : Accurate V W) (hp : π ∈ V) : Tall W Ω π ↔ Tall V Ω
   rw [order_eq a.toFixedCounts H.levels L]
   exact fun _ ha hA ↦ a.thin _ H.ccc _ ha hA.1 hA.2
 
-/-- The same effective system is used in both models. -/
-theorem effective_eq (a : Accurate V W) (ho : Ω ∈ V) (hx : X ∈ V) :
-    effective W Ω X = effective V Ω X := by
-  unfold effective
-  have he : Tall W Ω (decode W Ω X) ↔ Tall V Ω (decode V Ω X) := by
-    rw [decode_eq ho hx a.sub, tall_iff a (decode_mem ho hx)]
-  by_cases hh : Tall V Ω (decode V Ω X)
-  · rw [ite_eq_left (he.mpr hh), ite_eq_left hh, decode_eq ho hx a.sub]
-  rw [ite_eq_right (mt he.mp hh), ite_eq_right hh]
-
-
 end TopologyByExample.Forcing.CaptureBranch

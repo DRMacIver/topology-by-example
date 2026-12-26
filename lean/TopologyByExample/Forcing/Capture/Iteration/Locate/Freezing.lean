@@ -37,14 +37,6 @@ def Reads (P Q : ForcingPoset M.carrier) (T E F y : ZFSet.{u}) :=
     CaptureEvents.Forces (prodPoset P Q) E (ZFSet.pair p w) t ↔
       CaptureEvents.Forces P F p t
 
-/-- Reading is first-order. -/
-theorem reads_def (P Q : ForcingPoset M.carrier) (ht : T ∈ M.carrier) :
-    Definable3 M.carrier (Reads P Q T) := by
-  have hp := P.P_mem
-  have hq := Q.P_mem
-  unfold Reads
-  zfdef [definable_le Q, def_forces P, def_forces (prodPoset P Q)]
-
 /-- Any stronger condition still gives the same reading. -/
 theorem Reads.mono (h : Reads P Q T E F y) (hw : Q.Le w y) : Reads P Q T E F w :=
   fun _ hv hl ↦ h _ hv (hl.trans hw)

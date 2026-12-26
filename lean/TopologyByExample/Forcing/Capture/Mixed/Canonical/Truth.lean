@@ -28,25 +28,6 @@ namespace TopologyByExample.Forcing.CaptureCanonical
 
 open TransitiveModel TreePoset CaptureFormula CaptureIteration
 
-/-- A name has a set of subnames closed under passing to entries. -/
-theorem name : Uniform.{u} fun _ _ ρ ↦ IsName (ρ 0) (ρ 1) :=
-  Uniform.isName
-
-/-- The atomic forcing relation for equality has no parameters. -/
-theorem equal : Uniform.{u} fun V _ ρ ↦
-    UniformForcesEq V (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) :=
-  Uniform.forcesEq
-
-/-- The atomic forcing relation for membership has no parameters. -/
-theorem belongs : Uniform.{u} fun V _ ρ ↦
-    UniformForcesMem V (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) :=
-  Uniform.forcesMem
-
-/-- Uniformity of forcing with the carrier and order as variables. -/
-theorem forcing (φ : ZFFormula) (A L p : ℕ) (σ : ℕ → ℕ) :
-    Uniform.{u} fun V _ ρ ↦ UniformForces V (ρ A) (ρ L) φ (ρ p) (ρ ∘ σ) :=
-  Uniform.forcing φ A L p σ
-
 /-- The four-name forcing test as a predicate in the surrounding universe. -/
 theorem forced (R : Requirement.{u}) (A L p a b c d : ℕ) :
     Uniform.{u} fun V _ ρ ↦ R.Forced V (ρ A) (ρ L) (ρ p) (ρ a) (ρ b) (ρ c) (ρ d) := by

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.RandomAutomorphisms.Rigid
-public import TopologyByExample.Wip.RandomAutomorphisms2.Lifts
+public import TopologyByExample.Wip.RandomAutomorphisms.Lifts
 
 /-!
 # Random sets at almost all points

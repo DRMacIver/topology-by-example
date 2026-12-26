@@ -107,19 +107,6 @@ theorem trace_after (h : Accurate M.carrier N.carrier) (hc : HasCCC M.carrier P)
   exact fun m hm hp ↦ h.thin_after hc
     (fun _ hG ↦ ((hf _ hG).traceCCC_iff hx).mp (ht _ hG) m hm hp) hg
 
-/-- The destructive side keeps the very same condition in the positive order. -/
-theorem destroy_after (h : Accurate M.carrier N.carrier) (hx : X ∈ M.carrier)
-    (hc : TraceCCC M.carrier X) (hm : m ∈ ZFSet.omega)
-    (hp : Positive M.carrier X m (tuples M.carrier X m))
-    (hp' : Positive N.carrier X m (tuples N.carrier X m))
-    (ht : ∀ G, ∀ hg : IsGeneric (positiveOrder hx (trans omega_mem hm) hp) G, B ∈ G →
-      ¬ HasCCC (M.extend _ hg).carrier (P.lift (subset_genericExtension _ hg.one_mem))) :
-    ∀ G, ∀ hg : IsGeneric (positiveOrder (h.sub hx) (trans omega_mem hm) hp') G, B ∈ G →
-      ¬ HasCCC (N.extend _ hg).carrier
-        ((P.lift h.sub).lift (subset_genericExtension _ hg.one_mem)) := by
-  rw [h.toFixedCounts.positiveOrder_eq hx hm hp hp']
-  exact fun _ hg ↦ h.toFixedCounts.forces_not_ccc (h.ccc (positiveOrder_ccc hx hm hp hc)) ht hg
-
 end CaptureWide.Accurate
 
 end TopologyByExample.Forcing

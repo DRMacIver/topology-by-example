@@ -132,14 +132,6 @@ theorem row_iff (hp : p ∈ P.P) (ha : a ∈ entries M.carrier wide) (hb : b ∈
       ∀ G, IsGeneric P G → p ∈ G → val G (apply X a) ⊆ val G (apply X b) :=
   (pair_mem_row hp ha hb).trans (sub_iff (L.name ha) (L.name hb) hp)
 
-/-- Any comparison in this generic extension is recorded at some prefix in the filter. -/
-theorem row_truth (hG : IsGeneric P G) (ha : a ∈ entries M.carrier wide)
-    (hb : b ∈ entries M.carrier wide) :
-    val G (apply X a) ⊆ val G (apply X b) ↔
-      ∃ p ∈ G, ZFSet.pair p (ZFSet.pair a b) ∈ row M.carrier P.P P.le X wide :=
-  (sub_truth (L.name ha) (L.name hb) hG).trans (exists_congr fun _ ↦ and_congr_right fun hp ↦
-    (pair_mem_row (hG.subset hp) ha hb).symm)
-
 /-- Intersections of two names at the same number are represented by one tag. -/
 theorem meet (hn : n ∈ letters M.carrier wide) (hξ : ξ ∈ aleph1In M.carrier)
     (hη : η ∈ aleph1In M.carrier) : ∃ ζ ∈ aleph1In M.carrier,

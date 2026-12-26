@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Bounds
 public import TopologyByExample.Forcing.Capture.Models.Ready
-public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Realised
+public import TopologyByExample.Forcing.LargePower.Base
 import TopologyByExample.Forcing.Examples.SigmaCentredPart1
 import TopologyByExample.Forcing.Boolean.Product.Extension
 import TopologyByExample.Forcing.Capture.Frame.Patterns.Chain
@@ -40,48 +40,6 @@ open TransitiveModel TreePoset CapturePatterns CaptureHorizontal CaptureStart
 open CaptureIteration CaptureIteration.Plan
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {G : Set ZFSet.{u}}
-
-/-- A ground model hypothesis for the large-power Souslin-hypothesis models:
-CH, `⋄`, and `2^ℵ₁ > ℵ₂`. -/
-structure PowerBase (M : CTM.{u}) : Prop where
-  /-- The continuum hypothesis holds. -/
-  ch : CHIn M.carrier
-  /-- Jensen's diamond holds. -/
-  diamond : DiamondIn M.carrier
-  /-- `2^ℵ₁` is strictly larger than `ℵ₂`. -/
-  large : ¬ HasInjectionIn M.carrier
-    (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier)
-
-/-- From `¬ (P(ω₁) ↪ ω₂)` we obtain `ω₃ ↪ P(ω₁)`. -/
-theorem PowerBase.aleph3_inj (h : PowerBase M) :
-    HasInjectionIn M.carrier (alephNatIn M.carrier 3)
-      (powersetIn M.carrier (aleph1In M.carrier)) :=
-  hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem aleph1In_mem)
-    aleph2In_mem h.large
-
-/-- Existence of a countable transitive model satisfying `PowerBase`. -/
-theorem exists_powerBase : ∃ M : CTM.{u}, PowerBase M := by
-  obtain ⟨N, hc⟩ := exists_ctm_ch_constructible.{u}
-  have h₃ := alephNatIn_mem (M := N.carrier) 3
-  let Q := addOmega1Poset N.carrier _ h₃
-  obtain ⟨H, hH, -⟩ := exists_generic N Q Q.one_mem_P
-  let M := N.extend Q hH
-  have hcl := addOmega1Poset_isCountablyClosed h₃
-  have hcc := addOmega1Poset_aleph2_cc_of_ch hc h₃
-  have h3 : alephNatIn M.carrier 3 = alephNatIn N.carrier 3 :=
-    aleph2CC_and_countablyClosed_preserves_alephNat N Q hcl hcc hH 3
-  have hd := addOmega1Poset_forces_diamondIn N h₃
-    (omega_subset_alephNatIn 3 ZFSet.omega_zero) hH
-  have hlarge : ¬ HasInjectionIn M.carrier
-      (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier) := fun hinj ↦ by
-    have hinj3 : HasInjectionIn M.carrier (alephNatIn M.carrier 3)
-        (powersetIn M.carrier (aleph1In M.carrier)) := by
-      rw [h3]
-      exact addOmega1Poset_adds_kappa_subsets N h₃ hH
-    have hcomp := hasInjectionIn_trans (alephNatIn_mem 3)
-      (powersetIn_mem aleph1In_mem) aleph2In_mem hinj3 hinj
-    exact not_hasInjectionIn_cardSuccIn (M := M.carrier) aleph2In_mem hcomp
-  exact ⟨M, ⟨diamondIn_implies_chIn hd, hd, hlarge⟩⟩
 
 /-- Adding no new countable subsets preserves `prep D false` literally. -/
 theorem prep_eq_of_noNew {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]

@@ -123,12 +123,4 @@ theorem JointRows.matrix (hr : JointRows V X S m D H R) (h : Base V X S) (hs : S
   exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨hj, ha⟩, j, hj, a, ha, rfl, y, hy, hh, hg, t, ht',
     l, hl, hr', rfl⟩
 
-/-- Specialization to countably many Borel rows. -/
-theorem Rows.matrix (hr : Rows V X m H R) (h : Base V X S) (hs : Sections V X)
-    (hm : m ∈ ZFSet.omega) (hy : Y ∈ V) (hh : H ∈ V) (hg : Numbering V Y H c G) :
-    ∃ e, Matrix S (tests V X S) c e ∧ ∀ t ∈ S, ∀ l ∈ ZFSet.omega,
-      ∀ j ∈ ZFSet.omega, ∀ a ∈ ZFSet.omega, entry e t l j a ↔
-        t ∈ tuples V X m ∧ ∃ y ∈ Y, ZFSet.pair j y ∈ H ∧ G j y a ∧ R l (ZFSet.pair j y) t :=
-  (hr.joint h hs hm hh).matrix h hs hm hy hh hg
-
 end TopologyByExample.Forcing.CaptureLists

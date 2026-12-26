@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.TwoStep
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
+import TopologyByExample.Forcing.Iteration.NamedPoset
 import TopologyByExample.Forcing.Iteration.ValuationGraph
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Truth
@@ -129,7 +130,8 @@ theorem exists_forcedPosetData {H : Set ZFSet.{u}} (hH : IsGeneric P H)
   obtain ⟨A', hA', hAn', hAv'⟩ := hm hA hAn (singleton_mem h0)
   obtain ⟨L', hL', hLn', hLv'⟩ := hm hL hLn (singleton_mem (pair_mem h0 h0))
   obtain ⟨o', ho', hon', hov'⟩ := hm ho hon h0
-  obtain ⟨Qd, h1, h2, h3⟩ := exists_data hA' hL' ho' hAn' hLn' hon' fun G hG ↦ by
+  obtain ⟨Qd, h1, h2, h3, -⟩ := ForcedPosetData.exists_of_names
+    hA' hL' ho' hAn' hLn' hon' fun G hG ↦ by
     by_cases h : IsRawForcingPoset (val G A) (val G L) (val G o)
     · rwa [(hAv' G hG).1 h, (hLv' G hG).1 h, (hov' G hG).1 h]
     · rw [(hAv' G hG).2 h, (hLv' G hG).2 h, (hov' G hG).2 h]

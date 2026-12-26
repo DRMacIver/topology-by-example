@@ -55,7 +55,7 @@ theorem def_entry {hκ : κ ∈ Λ.δ} (hf : Name (Λ.hor hκ) f) (hp : p ∈ (�
   have hh := hf.mem
   have hv := trans Λ.mem hκ
   have he := Λ.horizontal
-  have hn : Definable2 M.carrier IsName := CaptureCanonical.definable CaptureCanonical.name
+  have hn : Definable2 M.carrier IsName := CaptureCanonical.definable TreePoset.Uniform.isName
   have hu := trans hB hp
   have hck : Definable2 M.carrier (fun y x ↦ y = check ∅ x) :=
     ((definable2_check (M := M.carrier) (empty_mem M.carrier)).reindex

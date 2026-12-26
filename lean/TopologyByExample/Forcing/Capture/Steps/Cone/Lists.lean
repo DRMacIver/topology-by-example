@@ -88,41 +88,4 @@ theorem captures_of_lists (hmv : M ⊆ V) (h : Base V X S) (hs : Sections V X)
     exact eq.symm ▸ h.joint_test hs hm C.arity hb
   exact hj.lists hmv h hs hm (fun _ h ↦ C.sub (hu.filter.subset h)) hl hc ha
 
-/-- Complete an initial scheme to a measurable guide with discrepancy lists. -/
-theorem complete (hmv : M ⊆ V) (h : Base V X S) (hs : Sections V X) (hf : FreshSections V X)
-    (hc : CHIn V) (hl : Localizes M V X) (hΓ : Scheme S (tests V X S) C.accepts Γ) :
-    ∃ U, C.Guide U ∧ C.Captures M U ∧ ∀ u ∈ S, Large U (Γ u) := by
-  obtain ⟨I, hi⟩ := C.presents
-  obtain ⟨U, hu, ht⟩ := (C.countableCover h hs).guide hmv (h.frame hs) (h.stored hc)
-    (C.positivity h hs hf) hi (h.localizes hmv hl) hΓ
-  have hg := C.guide_of_testGuide h hs hu
-  exact ⟨U, hg, C.captures_of_lists hmv h hs hg ht, hu.initial⟩
-
-/-- One guide makes a given jointly positive test positive on the parameters. -/
-theorem guide_for (hmv : M ⊆ V) (h : Base V X S) (hs : Sections V X) (hf : FreshSections V X)
-    (hc : CHIn V) (hl : Localizes M V X) (hm : m ∈ ZFSet.omega) (hr : BorelPair V X m n R)
-    (hp : JointPositive V X m n fun x z ↦ z ∈ C.base ∧ R x z) :
-    ∃ U, C.Guide U ∧ C.Captures M U ∧
-      Positive V X m (ZFSet.sep (fun x ↦ Large U (R x)) (tuples V X m)) := by
-  obtain ⟨A, ha, hpos, Γ, hΓ, hh⟩ := C.request_scheme h hs hf hm hr hp
-  obtain ⟨U, hu, hcap, hlarge⟩ := C.complete hmv h hs hf hc hl hΓ
-  refine ⟨U, hu, hcap, positive_mono hpos fun x hx ↦ ?_⟩
-  have ht := borel_sub C.ground (trans omega_mem hm) ha hx
-  obtain ⟨D, hd, hd'⟩ := hlarge x (h.tuples_sub hm ht)
-  exact ZFSet.mem_sep.mpr ⟨ht, D, hd, fun z hz ↦
-    hh x hx z (C.sub (hu.filter.subset hd) hz) (hd' z hz)⟩
-
-/-- Every condition belongs to a guide with the list property. -/
-theorem guide_containing (hmv : M ⊆ V) (h : Base V X S) (hs : Sections V X)
-    (hf : FreshSections V X) (hc : CHIn V) (hl : Localizes M V X) (hp : p ∈ C.poset.P) :
-    ∃ U, C.Guide U ∧ C.Captures M U ∧ p ∈ U := by
-  have hΓ : Scheme S (tests V X S) C.accepts (fun _ z ↦ z ∈ p) :=
-    ⟨Read.pred (h.algebra hs) (h.tuple_borel hs C.arity (C.borel_of_mem hp)) (.var 1),
-      fun _ _ ↦ positive_mono (C.pos hp) fun _ hz ↦
-        ZFSet.mem_sep.mpr ⟨C.sub hp hz, fun _ _ ↦ hz⟩⟩
-  obtain ⟨U, hu, hcap, hlarge⟩ := C.complete hmv h hs hf hc hl hΓ
-  obtain ⟨A, ha, ha'⟩ := hlarge _ h.domain.empty
-  exact ⟨U, hu, hcap, hu.filter.upward ha hp ((C.le_iff (hu.filter.subset ha) hp).mpr
-    fun _ hh ↦ ha' _ hh)⟩
-
 end TopologyByExample.Forcing.PositiveCone

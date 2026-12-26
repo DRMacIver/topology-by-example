@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.ProperTreeAxiom.Souslin
 import TopologyByExample.Forcing.ProperTreeAxiom.Cardinals
 import TopologyByExample.Forcing.Examples.CountablyClosedForcing
+import TopologyByExample.Forcing.Iteration.NamedPoset
 public import TopologyByExample.Forcing.ProperTreeAxiom.ChooseName
 public import TopologyByExample.Forcing.ProperTreeAxiom.ThinKeeps
 
@@ -73,31 +74,6 @@ private theorem name_step {i : ℕ} {R : Set ZFSet.{u} → (ℕ → ZFSet.{u}) �
   · convert h G hG using 1
     funext j
     cases j <;> rfl
-
-/-- A poset given by names, with all names of its conditions. -/
-private theorem exists_data {A L o : ZFSet.{u}} (hA : A ∈ M.carrier) (hL : L ∈ M.carrier)
-    (ho : o ∈ M.carrier) (hAn : IsName P.P A) (hLn : IsName P.P L) (hon : IsName P.P o)
-    (h : ∀ G (_ : IsGeneric P G), IsRawForcingPoset (val G A) (val G L) (val G o)) :
-    ∃ Q : ForcedPosetData M P, Q.qP = A ∧ Q.qLe = L ∧ Q.qOne = o :=
-  ⟨{ B := insert o (niceNamePool M.carrier P.P A)
-     qP := A
-     qLe := L
-     qOne := o
-     B_mem := insert_mem ho (niceNamePool_mem P.P_mem hA)
-     Q_P_mem := hA
-     Q_le_mem := hL
-     Q_one_mem := ho
-     B_names := fun _ hτ ↦ (ZFSet.mem_insert_iff.mp hτ).elim (fun h ↦ h ▸ hon)
-      (fun h ↦ ((mem_niceNamePool P.P_mem hA).mp h).2.2)
-     Q_P_name := hAn
-     Q_le_name := hLn
-     Q_one_name := hon
-     Q_one_mem_B := ZFSet.mem_insert_iff.mpr (Or.inl rfl)
-     evalPoset := fun {G} hG ↦ ⟨mkForcingPosetOfRaw (M := (M.extend P hG).carrier)
-      ⟨A, hA, hAn, rfl⟩ ⟨L, hL, hLn, rfl⟩ ⟨o, ho, hon, rfl⟩ (h G hG), rfl, rfl, rfl⟩
-     B_full := fun r hr σ hσ hσn hm ↦
-      let ⟨τ, hτ, he⟩ := niceNamePool_full M P hA hAn r hr σ hσ hσn hm
-      ⟨τ, ZFSet.mem_insert_iff.mpr (Or.inr hτ), he⟩ }, rfl, rfl, rfl⟩
 
 /-- The parameters: the finite subsets of `X`, the colouring, `ω₁`, the finite sequences of numbers,
 the tree, and bounds for the names. -/
@@ -246,7 +222,8 @@ theorem collapsePoset_exists_keeping_poset (M : CTM.{u}) {X B W : ZFSet.{u}} (hX
     funext i
     rcases i with _ | _ | _ | _ | i
     exacts [rfl, rfl, rfl, rfl, (congrFun (hv hG) i).symm]
-  obtain ⟨Q, hQ₁, hQ₂, hQ₃⟩ := exists_data (hcE 3) (hcE 2) (hcE 1) (hnE 3) (hnE 2) (hnE 1)
+  obtain ⟨Q, hQ₁, hQ₂, hQ₃, -⟩ := ForcedPosetData.exists_of_names
+    (hcE 3) (hcE 2) (hcE 1) (hnE 3) (hnE 2) (hnE 1)
     fun G hG ↦ ((key hG).spec (T := (M.extend P hG).carrier) hX (hs hG) (hs hG hB) (hm hG 3)
       (hm hG 2) (hm hG 1) (hm hG 0)).1.1.1.choose
   refine ⟨Q, E, hcE 0, hnE 0, fun G hG ↦ ?_⟩

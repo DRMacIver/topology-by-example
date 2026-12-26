@@ -59,14 +59,4 @@ theorem triples_subset {C : Plan W wide} (h : CaptureStart.FixedCounts V W)
   exact ZFSet.pair_mem_prod.mpr ⟨(mem_cntPartialFunsIn hd (entries_mem wide)).mpr
     ⟨hp', ht, hv.fn, h.down (dom_mem hp') hv.countable⟩, hy⟩
 
-/-- Interpreting an internal relation table produces a book with earlier rows. -/
-theorem exists_earlierRows (hg : IsGeneric (prep hd true) G) (ht : T ∈ M.carrier)
-    (hb : B ∈ M.carrier) :
-    ∃ f ∈ (M.extend _ hg).carrier, ZFSet.IsFunc D (powersetIn (M.extend _ hg).carrier T) f ∧
-      EarlierRows hg f D ∧ ∀ i, ∀ hi : i ∈ D,
-        apply f i = (prep (trans hd hi) true).readRelation
-          (prep_project (trans hd hi) G true) T (apply B i) := by
-  obtain ⟨f, hf, hff, hr⟩ := exists_readings hg ht hb
-  exact ⟨_, hf, hff, fun _ hi hs ho _ ↦ readings_earlier hg ht hb hff hr hi ho hs, hr⟩
-
 end TopologyByExample.Forcing.CaptureWide

@@ -26,13 +26,12 @@ universe u
 namespace TopologyByExample.Forcing.Cichon
 
 open Reflection
-open UniverseProfile (snapshot continuumHypothesis listed_eq_snapshot)
+open UniverseProfile (profiles continuumHypothesis)
 
 variable {M N : CTM.{u}} {e : Thinning.Pattern 4} {sh : Bool}
 
 theorem ch_profiles :
-    snapshot.filter UniverseProfile.ch = [continuumHypothesis false, continuumHypothesis true] := by
-  rw [← listed_eq_snapshot]
+    profiles.filter UniverseProfile.ch = [continuumHypothesis false, continuumHypothesis true] := by
   decide +kernel
 
 theorem CHVisit.ties (h : CHVisit M sh N) (hp : PatternIn M.carrier e) :
@@ -66,12 +65,12 @@ theorem PatternIn.returnCH (h : PatternIn M.carrier e) (sh : Bool) :
     hh.largeCovering, hh.largeUniformity⟩, rfl, ⟨t, hb, ht ▸ hn, ht ▸ he⟩, hv.alternate⟩
 
 /-- Record the five projected fields at the starting vertex and reach any
-requested CH profile in the snapshot, retaining the complete histories. -/
+requested CH profile in the list, retaining the complete histories. -/
 theorem Cube.returnCH {D : ForcingDiagram M (Thinning.Pattern 4)} (h : Cube D)
-    (hr : D.Reachable e N) {v : UniverseProfile} (hv : v ∈ snapshot) (hc : v.ch) :
+    (hr : D.Reachable e N) {v : UniverseProfile} (hv : v ∈ profiles) (hc : v.ch) :
     Projected N.carrier (projectProfile e v) ∧ Returns N v := by
   refine ⟨(h.projected_iff hr _).mpr ((Five.fixed_iff e _).mp (projectProfile_idem e v)), ?_⟩
-  have hm : v ∈ snapshot.filter UniverseProfile.ch := List.mem_filter.mpr ⟨hv, hc⟩
+  have hm : v ∈ profiles.filter UniverseProfile.ch := List.mem_filter.mpr ⟨hv, hc⟩
   rw [ch_profiles, List.mem_cons, List.mem_singleton] at hm
   rcases hm with rfl | rfl
   · exact (h.pattern hr).returnCH false

@@ -120,20 +120,6 @@ theorem Built.follow {C : Plan M.carrier} (B : C.Built R Z d f δ)
       ∀ G, IsGeneric B.iter.poset G → p ∈ G → H.Along s t G :=
   B.mixing.follow I h H hc hT ht hs hx hsub hcnt hq h₀ hstep
 
-/-- Specialization to iterations of fans. -/
-theorem Built.follow_events {C : Plan M.carrier} (B : C.Built R Z d f δ)
-    (I : C.Iter f i) (h : i ⊆ δ)
-    (H : Thread B.iter i x T e) (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
-    (hT : T ∈ M.carrier) (ht : t ∈ T) (hs : C.Pattern i s)
-    (hx : X ∈ M.carrier) (hsub : X ⊆ δ \ i) (hcnt : IsCountableIn M.carrier X)
-    (hq : q ∈ I.poset.P) (h₀ : I.Supported s (e ∅) q t)
-    (hstep : ∀ n, ∀ hn : n ∈ ZFSet.omega, ∀ G, IsGeneric (H.atCut hn).augmented G →
-      Happens (e n) G t →
-      Happens (C.rho f (apply x n) (apply x (insert n n)) T (e (insert n n))) G t) :
-    ∃ p ∈ B.iter.poset.P, restrict p i = q ∧ Matches i δ s p ∧ X ⊆ dom p ∧
-      ∀ G, IsGeneric B.iter.poset G → p ∈ G → H.Along s t G :=
-  B.mixing.follow_events I h H hc hT ht hs hx hsub hcnt hq h₀ hstep
-
 end Plan
 
 end TopologyByExample.Forcing.CaptureIteration

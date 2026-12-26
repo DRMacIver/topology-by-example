@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Fibres.Full
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Accurate
-public import TopologyByExample.Forcing.Capture.Localize.Transport.Localization
 
 /-!
 # Transfer of trace properties and localization
@@ -36,15 +35,6 @@ theorem Capture.Trace.Alphabet.mono (h : Capture.Trace.Alphabet V Y H) (hs : V �
     Capture.Trace.Alphabet W Y H := by
   obtain ⟨_, ⟨⟨_, hb⟩, hsmall⟩, hsize⟩ := h.bound
   exact ⟨hs h.values, hs h.mem, h.sub, _, ⟨⟨_, hb.mono hs⟩, hsmall⟩, hsize⟩
-
-/-- Localization is absolute when the bounds come from a common ground. -/
-theorem CaptureStart.FixedCounts.localizes_iff (h : FixedCounts V W)
-    (hn : N ⊆ V) (hx : X ∈ V) : Localizes N W X ↔ Localizes N V X := by
-  refine ⟨localizes_down h hn hx, ?_⟩
-  intro hl m hm w hw Y H ha F hf
-  obtain ⟨L, hL, he⟩ := hl _ hm _ hw _ _ ha _ (h.words hx hm (ha.mono hn) hf)
-  rw [tuples_ext h.sub hx hm]
-  exact ⟨_, ⟨h.sub hL.mem, hL.sub, hL.bound⟩, he⟩
 
 /-- A uniform support for the small sections is an old countable set. -/
 theorem CaptureTransport.freshSections_down (h : FixedCounts V W) (hx : X ∈ V)
