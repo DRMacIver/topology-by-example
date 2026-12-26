@@ -31,7 +31,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel CanjarIteration
+open TransitiveModel CanjarIteration Codes
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 

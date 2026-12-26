@@ -485,7 +485,7 @@ private theorem IsCopy.keep (hc : IsCopy N O e R) (hO : O ∈ N) (he : e ∈ N) 
     obtain ⟨h6, h7⟩ := ZFSet.pair_inj.mp h5
     subst h4 h6 h7
     exact h
-  obtain ⟨ρ, hρ, h⟩ := Frame.exists_uniform hB hO hreg hinc hY hYc hW fun y hy ↦ by
+  obtain ⟨ρ, hρ, h⟩ := Codes.exists_uniform hB hO hreg hinc hY hYc hW fun y hy ↦ by
     have hyN := trans hY hy
     let D' := ZFSet.sep (fun p ↦ ZFSet.pair y p ∈ W) (ZFSet.prod ZFSet.omega ZFSet.omega)
     have hD' : D' ∈ N := by

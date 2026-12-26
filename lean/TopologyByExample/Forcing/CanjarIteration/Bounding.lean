@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarIteration.Book
+public import TopologyByExample.Forcing.CanjarIteration.Codes
 public import TopologyByExample.Forcing.HechlerIteration.Cond
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import all TopologyByExample.Forcing.HechlerIteration.Preserve
@@ -30,123 +31,12 @@ universe u
 
 namespace TopologyByExample.Forcing.CanjarIteration
 
-open TransitiveModel
-
-/-- The family increases modulo finite sets. -/
-@[expose] def Increasing (O B : ZFSet.{u}) : Prop :=
-  ∀ ξ ∈ O, ∀ η ∈ O, ξ ∈ η → ∃ m ∈ ZFSet.omega.{u}, ∀ n ∈ ZFSet.omega.{u}, m ⊆ n →
-    ∀ v, ZFSet.pair ξ (ZFSet.pair n v) ∈ B → ZFSet.pair η (ZFSet.pair n v) ∈ B
-
-/-- The member `ξ` of the family is hit infinitely often by a relation. -/
-private def Hits (B ξ : ZFSet.{u}) (P : ZFSet.{u} → ZFSet.{u} → Prop) : Prop :=
-  ∀ m ∈ ZFSet.omega.{u}, ∃ n ∈ ZFSet.omega.{u}, m ⊆ n ∧ ∃ v ∈ ZFSet.omega.{u},
-    P n v ∧ ZFSet.pair ξ (ZFSet.pair n v) ∈ B
-
-private theorem Hits.mono {B ξ : ZFSet.{u}} {P Q : ZFSet.{u} → ZFSet.{u} → Prop}
-    (h : Hits B ξ P) (hPQ : ∀ n ∈ ZFSet.omega.{u}, ∀ v ∈ ZFSet.omega.{u}, P n v → Q n v) :
-    Hits B ξ Q := fun m hm ↦
-  let ⟨n, hn, hmn, v, hv, hP, hB⟩ := h m hm
-  ⟨n, hn, hmn, v, hv, hPQ n hn v hv hP, hB⟩
-
-private theorem Hits.up {O B ξ η : ZFSet.{u}} {P : ZFSet.{u} → ZFSet.{u} → Prop}
-    (hB : Increasing O B) (hξ : ξ ∈ O) (hη : η ∈ O) (hlt : ξ ∈ η) (h : Hits B ξ P) :
-    Hits B η P := by
-  intro m hm
-  obtain ⟨k, hk, hkB⟩ := hB ξ hξ η hη hlt
-  obtain ⟨a, rfl⟩ := mem_omega_iff.mp hm
-  obtain ⟨b, rfl⟩ := mem_omega_iff.mp hk
-  obtain ⟨n, hn, hmn, v, hv, hP, h⟩ := h _ (zfNat_mem_omega (max a b))
-  exact ⟨n, hn, fun x hx ↦ hmn (zfNat_subset_iff.mpr (le_max_left a b) hx), v, hv, hP,
-    hkB n hn (fun x hx ↦ hmn (zfNat_subset_iff.mpr (le_max_right a b) hx)) v h⟩
+open TransitiveModel Codes
 
 private theorem pair_apply {f a b x : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (hx : x ∈ a) :
     ZFSet.pair x (apply f x) ∈ f := by
   obtain ⟨y, hy, -⟩ := hf.2 x hx
   rwa [apply_eq_of_mem (isFunction_of_isFunc hf) hy]
-
-/-- One member of the family is hit by countably many relations. -/
-private theorem exists_uniform {N : Set ZFSet.{u}} [TransitiveModel N] {B S W : ZFSet.{u}}
-    (hB : B ∈ N) (hinc : Increasing (aleph1In N) B) (hS : S ∈ N) (hSc : IsCountableIn N S)
-    (hW : W ∈ N) (h : ∀ γ ∈ S, ∃ ξ ∈ aleph1In N,
-      Hits B ξ fun n v ↦ ZFSet.pair γ (ZFSet.pair n v) ∈ W) :
-    ∃ β ∈ aleph1In N, ∀ η ∈ aleph1In N, β ⊆ η → ∀ γ ∈ S,
-      Hits B η fun n v ↦ ZFSet.pair γ (ZFSet.pair n v) ∈ W := by
-  have hωN : ZFSet.omega.{u} ∈ N := omega_mem
-  have h1 : aleph1In N ∈ N := aleph1In_mem
-  obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable (I := S) (B := aleph1In N)
-    (P := fun γ ξ ↦ Hits B ξ fun n v ↦ ZFSet.pair γ (ZFSet.pair n v) ∈ W) hS h1 (by
-      unfold Definable2 Hits
-      definable_terms) h
-  have hrs : ran F ⊆ aleph1In N := fun y hy ↦ by
-    obtain ⟨x, hx⟩ := mem_ran.mp hy
-    exact (ZFSet.pair_mem_prod.mp (hFf.1 hx)).2
-  obtain ⟨β, hβ, hβF⟩ := exists_bound_of_isCountableIn_aleph1 (ran_mem hF) hrs
-    (hasInjectionIn_trans (ran_mem hF) hS hωN (hasInjectionIn_ran_of_func hS hF hFf) hSc)
-  refine ⟨β, hβ, fun η hη hle γ hγ ↦ ?_⟩
-  have hv := apply_mem_codomain hFf hγ
-  exact (hFs γ hγ).up hinc hv hη (hle (hβF _ (mem_ran.mpr
-    ⟨γ, pair_apply hFf hγ⟩)))
-
-section Poset
-
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
-
-/-- A set of pairs of a pair of natural numbers and a condition, used as a name for a relation on
-the natural numbers. -/
-private structure IsCode (P : ForcingPoset M) (Γ : ZFSet.{u}) : Prop where
-  mem : Γ ∈ M
-  sub : ∀ n v q, ZFSet.pair (ZFSet.pair n v) q ∈ Γ →
-    n ∈ ZFSet.omega.{u} ∧ v ∈ ZFSet.omega.{u} ∧ q ∈ P.P
-
-/-- A condition that decides that no member of `Z` belongs to the named relation. -/
-private theorem IsCode.exists_avoid {P : ForcingPoset M} {Γ : ZFSet.{u}} (h : IsCode P Γ)
-    {G : Set ZFSet.{u}} (hG : IsGeneric P G) {Z p : ZFSet.{u}} (hZ : Z ∈ M) (hp : p ∈ G)
-    (hav : ∀ n v, ZFSet.pair n v ∈ Z → ∀ q ∈ G, ZFSet.pair (ZFSet.pair n v) q ∉ Γ) :
-    ∃ r ∈ G, P.Le r p ∧ ∀ n v, ZFSet.pair n v ∈ Z → ∀ q, ZFSet.pair (ZFSet.pair n v) q ∈ Γ →
-      ¬ P.Compat r q := by
-  have hΓ := h.mem
-  have hP := P.P_mem
-  have hle := P.le_mem
-  let E := ZFSet.sep (fun r ↦ ∃ n ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u}, ZFSet.pair n v ∈ Z ∧
-    ∃ q ∈ P.P, ZFSet.pair (ZFSet.pair n v) q ∈ Γ ∧ ZFSet.pair r q ∈ P.le) P.P
-  have hE : E ∈ M := by
-    refine sep_mem' hP ?_
-    definable_terms
-  obtain ⟨r, hr, hrp, hav'⟩ := b3_exists_cond_avoiding_of_generic P hG hp hE fun r hr hrG ↦ by
-    obtain ⟨hrP, n, -, v, -, hZ, q, hq, hjq, hle⟩ := ZFSet.mem_sep.mp hr
-    exact hav n v hZ q (hG.upward hrG hq hle) hjq
-  refine ⟨r, hr, hrp, fun n v hZ q hjq ⟨s, hs, hsr, hsq⟩ ↦ ?_⟩
-  obtain ⟨hn, hv, hq⟩ := h.sub n v q hjq
-  exact hav' s hs hsr (ZFSet.mem_sep.mpr ⟨hs, n, hn, v, hv, hZ, q, hq, hjq, hsq⟩)
-
-/-- A condition that forces the named relation to be total. -/
-private theorem IsCode.exists_forces_total {P : ForcingPoset M} {Γ : ZFSet.{u}} (h : IsCode P Γ)
-    {G : Set ZFSet.{u}} (hG : IsGeneric P G)
-    (ho : ∀ n ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u}, ∃ q ∈ G,
-      ZFSet.pair (ZFSet.pair n v) q ∈ Γ) :
-    ∃ p ∈ G, ∀ n ∈ ZFSet.omega.{u}, ∀ r ∈ P.P, P.Le r p → ∃ v ∈ ZFSet.omega.{u},
-      ∃ q, ZFSet.pair (ZFSet.pair n v) q ∈ Γ ∧ P.Compat r q := by
-  have hΓ := h.mem
-  have hP := P.P_mem
-  have hle := P.le_mem
-  let E := ZFSet.sep (fun r ↦ ∃ n ∈ ZFSet.omega.{u}, ∀ v ∈ ZFSet.omega.{u}, ∀ q ∈ P.P,
-    ZFSet.pair (ZFSet.pair n v) q ∈ Γ →
-      ¬ ∃ s ∈ P.P, ZFSet.pair s r ∈ P.le ∧ ZFSet.pair s q ∈ P.le) P.P
-  have hE : E ∈ M := by
-    refine sep_mem' hP ?_
-    definable_terms
-  obtain ⟨p, hp, -, hav⟩ := b3_exists_cond_avoiding_of_generic P hG hG.one_mem hE
-    fun r hr hrG ↦ by
-      obtain ⟨-, n, hn, hno⟩ := ZFSet.mem_sep.mp hr
-      obtain ⟨v, hv, q, hq, hjq⟩ := ho n hn
-      obtain ⟨s, hs, hsr, hsq⟩ := hG.directed hrG hq
-      exact hno v hv q (hG.subset hq) hjq ⟨s, hG.subset hs, hsr, hsq⟩
-  refine ⟨p, hp, fun n hn r hr hrp ↦ ?_⟩
-  by_contra hno
-  refine hav r hr hrp (ZFSet.mem_sep.mpr ⟨hr, n, hn, fun v hv q hq hjq hs ↦ ?_⟩)
-  exact hno ⟨v, hv, q, hjq, hs⟩
-
-end Poset
 
 section Iteration
 
@@ -211,28 +101,6 @@ private theorem exists_code {α D : ZFSet.{u}}
       exact ⟨q, hq, (isFunction_of_isFunc hFi.1).2 _ _ _ h1 hkF ▸ h2⟩
   · obtain ⟨-, -, -, k, -, -, h⟩ := hΓ.mp h
     exact hΓS k q h
-
-/-- The relation defined by the restrictions of a code to a stage. -/
-private def Row (Γ δ : ZFSet.{u}) (G : Set ZFSet.{u})
-    (n v : ZFSet.{u}) : Prop :=
-  ∃ q, ZFSet.pair (ZFSet.pair n v) q ∈ Γ ∧ restrict q δ ∈ G
-
-private theorem tail_mem {N : Set ZFSet.{u}} [TransitiveModel N] {B ξ m : ZFSet.{u}} (hB : B ∈ N)
-    (hξ : ξ ∈ N) (hm : m ∈ ZFSet.omega.{u}) : ∃ Z ∈ N, ∀ n v, ZFSet.pair n v ∈ Z ↔
-      n ∈ ZFSet.omega.{u} ∧ v ∈ ZFSet.omega.{u} ∧ m ⊆ n ∧
-        ZFSet.pair ξ (ZFSet.pair n v) ∈ B := by
-  have hω : ZFSet.omega.{u} ∈ N := omega_mem
-  have hmN := TransitiveModel.trans hω hm
-  refine ⟨ZFSet.sep (fun z ↦ ∃ n ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u}, z = ZFSet.pair n v ∧
-    m ⊆ n ∧ ZFSet.pair ξ (ZFSet.pair n v) ∈ B) (ZFSet.prod ZFSet.omega ZFSet.omega),
-    sep_mem' (prod_mem hω hω) ?_, fun n v ↦ ?_⟩
-  · definable_terms
-  · refine ZFSet.mem_sep.trans ⟨?_, fun ⟨hn, hv, h⟩ ↦
-      ⟨ZFSet.pair_mem_prod.mpr ⟨hn, hv⟩, n, hn, v, hv, rfl, h⟩⟩
-    rintro ⟨-, n', hn, v', hv, he, h⟩
-    obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp he
-    subst h1 h2
-    exact ⟨hn, hv, h⟩
 
 /-- If the member `ξ` is hit by every approximation then it is hit by the named relation. -/
 private theorem limit_hit {α Γ B S ξ : ZFSet.{u}}
@@ -393,7 +261,9 @@ private theorem limit {B α : ZFSet.{u}} (hB : B ∈ M.carrier)
     obtain ⟨e, he, hi⟩ := isCountableIn_of_subset hS' hS (fun x hx ↦ (ZFSet.mem_inter.mp hx).1) hSc
     exact ⟨e, hsub he, hi⟩
   obtain ⟨ξ₁, hξ₁, hc₁⟩ := exists_uniform (N := (M.extend _ hG).carrier) (hsub hB)
-    (h1.symm ▸ hinc) hSx hSc' hW fun γ hγ ↦ by
+    aleph1In_mem (fun _ hK hc hs ↦
+      let ⟨β, hβ, h⟩ := exists_bound_of_isCountableIn_aleph1 hK hs hc
+      ⟨β, hβ, fun x hx ↦ h x hx⟩) (h1.symm ▸ hinc) hSx hSc' hW fun γ hγ ↦ by
       obtain ⟨ξ, hξ, h⟩ := hrow γ hγ
       exact ⟨ξ, h1.symm ▸ hξ, h.mono fun n hn v hv ↦ (hWm hγ hn hv).mpr⟩
   rw [h1] at hξ₁ hc₁
@@ -406,18 +276,6 @@ private theorem limit {B α : ZFSet.{u}} (hB : B ∈ M.carrier)
     (hc₀.up hinc hξ₀ hξ h₀ξ) fun γ hγS hγα ↦ ?_).mono fun n hn v hv ↦ (hΓD n hn v hv).mpr⟩
   have hγ : γ ∈ S' := ZFSet.mem_inter.mpr ⟨hγS, hγα⟩
   exact (hc₁ ξ hξ h₁ξ γ hγ).mono fun n hn v hv ↦ (hWm hγ hn hv).mp
-
-private theorem values_mem {N : Set ZFSet.{u}} [TransitiveModel N]
-    {O Pc le K β Γ ξ₀ R : ZFSet.{u}} (hO : O ∈ N) (hP : Pc ∈ N) (hle : le ∈ N) (hK : K ∈ N)
-    (hβ : β ∈ N) (hΓ : Γ ∈ N) (hξ : ξ₀ ∈ N) (hR : R ∈ N) :
-    ZFSet.sep (fun x ↦ ∃ ξ ∈ O, ∃ n ∈ ZFSet.omega.{u},
-      ∃ v ∈ ZFSet.omega.{u}, x = ZFSet.pair ξ (ZFSet.pair n v) ∧
-        ((∃ p ∈ Pc, restrict p β ∈ K ∧ ZFSet.pair β ξ ∈ p ∧
-          ∃ q ∈ Pc, ZFSet.pair (ZFSet.pair n v) q ∈ Γ ∧ ZFSet.pair p q ∈ le) ∨
-        ¬ ∃ ζ ∈ O, ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ ξ₀ ∈ R))
-      (ZFSet.prod O (ZFSet.prod ZFSet.omega ZFSet.omega)) ∈ N := by
-  refine sep_mem' (prod_mem hO (prod_mem omega_mem omega_mem)) ?_
-  definable_terms
 
 /-- One step of the iteration keeps the family unbounded. -/
 private theorem step {B β : ZFSet.{u}} (hB : B ∈ M.carrier) (hβ : β ∈ aleph2In M.carrier)

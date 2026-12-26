@@ -28,7 +28,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CanjarIteration
 
-open TransitiveModel
+open TransitiveModel Codes
 
 /-- The relation `R` is a preorder on `O` with largest element `∅`, without antichains cofinal in
 `O`, which keeps the family `B`. Here `W` is the set of natural numbers. -/
