@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.CaptureFinal.TreeBounds
 import TopologyByExample.Forcing.Boolean.Elementary.Skolem
 import TopologyByExample.Forcing.CaptureHorizontal.Guided
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Boolean.Product.Extension
 
 /-!
 # Reflection, quotient extension equality, and cut bounds
@@ -959,14 +960,12 @@ theorem cut_fits_and_binPairs {hP : PowerBase M} (sd : SourceData hP) {G : Set Z
       hθW.mem hθW.regular hθW.omega hord_fits.points hJ, h1U ▸ hθM.large⟩
   let Q := quotient hhor_cut hH
   obtain ⟨H_t, hH_t, -⟩ := exists_generic U (later (W := U.carrier) Q hsub_WU) Q.one_mem_P
-  obtain ⟨hH_t_W, hcomm⟩ := prod_generic_comm W (L.order hH) Q hJ (later (W := U.carrier) Q hsub_WU)
-    rfl rfl rfl hH_t
+  obtain ⟨hH_t_W, hJ_old, hU_comm⟩ := Product.commute (Q := Q) hJ hH_t
   obtain ⟨hH_κ', hpart_eq⟩ := generic_of_quotient_generic hhor_cut hH hH_t_W
   have hW_eq := quotient_extension_eq hhor_cut hH hH_t_W hH_κ' hpart_eq
   have hord_old_eq := hcast_old hH_κ' hH hpart_eq
   let P_old := later (W := (W.extend Q hH_t_W).carrier) (L.order hH)
     (subset_genericExtension Q hH_t_W.one_mem)
-  obtain ⟨hJ_old, hU_comm⟩ := hcomm P_old rfl rfl rfl
   have hP_old_eq : P_old.P = (L.old hH_κ' hiδ hisub).P :=
     congrArg ForcingPoset.P hord_old_eq.symm
   have hle_old_eq : P_old.le = (L.old hH_κ' hiδ hisub).le :=

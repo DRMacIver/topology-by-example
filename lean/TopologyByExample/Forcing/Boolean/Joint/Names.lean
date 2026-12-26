@@ -72,6 +72,15 @@ theorem point_request (hφ : PureFormula φ) (ρ : ℕ → P.Name) (hg : IsGener
       φ (genericExtension V P.P G) (fun n ↦ (ρ n).eval hg) :=
   ((hφ.request ρ).point_value hg).trans (hφ.request_holds ρ hg)
 
+/-- A truth at a generic persists below some condition, with all named
+parameters interpreted at the new generic. -/
+theorem exists_condition_of_names (hφ : PureFormula φ) (ρ : ℕ → P.Name)
+    (hg : IsGeneric P G) (h : φ (genericExtension V P.P G) (fun i ↦ (ρ i).eval hg)) :
+    ∃ p ∈ G, ∀ H, ∀ hh : IsGeneric P H, p ∈ H →
+      φ (genericExtension V P.P H) (fun i ↦ (ρ i).eval hh) := by
+  obtain ⟨p, hp, he⟩ := (hφ.request ρ).exists_condition hg ((hφ.request_holds ρ hg).mpr h)
+  exact ⟨p, hp, fun H hh hp' ↦ (hφ.request_holds ρ hh).mp (he H hh hp')⟩
+
 variable {σ : ℕ → ZFSet.{u}}
 
 /-- A request about the generic filter followed by ground parameters. -/

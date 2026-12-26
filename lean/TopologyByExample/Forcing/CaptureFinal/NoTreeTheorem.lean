@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CaptureFinal.NoTreeProof
 import TopologyByExample.Forcing.CaptureHorizontal.Guided
+import TopologyByExample.Forcing.Boolean.Product.Extension
 
 /-!
 # Elimination of binary Souslin trees in the final large-power model
@@ -550,9 +551,8 @@ private theorem push_commute_and_extend {hP : PowerBase M} (sd : SourceData hP)
     (hX₂.controls haδ' hκδ' ha_sub hH_a' U_a.carrier hsub_WU hPa'_ccc)
   obtain ⟨H_t, hH_t, B, hBUt, hBT, hBanti, hBunc_t⟩ := exists_tail_uncountable_antichain U_a
     (later (W := U_a.carrier) Q_a hsub_WU) hQ_ccc hT_Ua hTUa hA'U hA'pair hA'unc
-  obtain ⟨hH_t_W, hcomm⟩ := prod_generic_comm (L₁.world hH_a) (L₁.order hH_a)
-    (later (W := (L₁.world hH_a).carrier) Q_a hW_a_eq.subset) hJ_a
-    (later (W := U_a.carrier) Q_a hsub_WU) rfl rfl rfl hH_t
+  obtain ⟨hH_t_W, hJ_old, hU_comm⟩ := Product.commute
+    (Q := later (W := (L₁.world hH_a).carrier) Q_a hW_a_eq.subset) hJ_a hH_t
   have hcastG : ∀ {Na Nb : CTM.{u}} (hN : Na.carrier = Nb.carrier)
       {P₁ : ForcingPoset Na.carrier} {P₂ : ForcingPoset Nb.carrier}
       (hr : record P₁ = record P₂) {H : Set ZFSet.{u}}, IsGeneric P₁ H → IsGeneric P₂ H := by
@@ -581,10 +581,6 @@ private theorem push_commute_and_extend {hP : PowerBase M} (sd : SourceData hP)
       haδ haδ' hH_a hH_a').trans
       ((hord_eq_g hH_part_eq.symm hH_a' ((L₂.cut haδ' hκδ' ha_sub).generic hH_κ')).trans
         (congrArg record (L₂.old_eq hH_κ' haδ' ha_sub)).symm)
-  obtain ⟨hJ_old, hU_comm⟩ := hcomm
-    (later (W := ((L₁.world hH_a).extend
-      (later (W := (L₁.world hH_a).carrier) Q_a hW_a_eq.subset) hH_t_W).carrier)
-      (L₁.order hH_a) (subset_genericExtension _ hH_t_W.one_mem)) rfl rfl rfl
   have hord_cut_a' := cut_old_at_kappa L₂ limit_aleph2In hκδ' hH_κ' haκ
   have hJ_old' : IsGeneric (L₂.old hH_κ' haδ' ha_sub) J_a :=
     hcastG (Na := (L₁.world hH_a).extend

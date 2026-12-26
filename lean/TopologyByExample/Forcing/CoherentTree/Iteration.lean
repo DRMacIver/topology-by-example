@@ -10,7 +10,7 @@ import all TopologyByExample.Forcing.CoherentTree.Twist
 import all TopologyByExample.Forcing.CoherentTree.Book
 import all TopologyByExample.Forcing.Iteration.FiniteSupport
 import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Examples.PFAImpliesOCA
+import TopologyByExample.Forcing.Boolean.Product.Generic
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.SouslinPair.Coherent
 
@@ -44,88 +44,8 @@ extension by the first coordinates. -/
 theorem b3ProdPoset_snd_generic {H : Set ZFSet.{u}} (hH : IsGeneric (b3ProdPoset P T) H)
     {K : Set ZFSet.{u}} (hK : IsGeneric P K) (hKH : K = {p | ∃ t ∈ T.P, ZFSet.pair p t ∈ H}) :
     IsGeneric (T.lift (subset_genericExtension P hK.one_mem) :
-      ForcingPoset (M.extend P hK).carrier) {t | ∃ p ∈ P.P, ZFSet.pair p t ∈ H} := by
-  have hle {p t q s} (hp : p ∈ P.P) (ht : t ∈ T.P) (hq : q ∈ P.P) (hs : s ∈ T.P) (h : P.Le p q)
-      (h' : T.Le t s) : (b3ProdPoset P T).Le (ZFSet.pair p t) (ZFSet.pair q s) :=
-    b3ProdPoset_le_iff.mpr ⟨hp, ht, hq, hs, h, h'⟩
-  have hm {p t} (h : ZFSet.pair p t ∈ H) : p ∈ P.P ∧ t ∈ T.P := ZFSet.pair_mem_prod.mp (hH.subset h)
-  refine ⟨⟨fun t ⟨p, _, h⟩ ↦ (hm h).2, ⟨P.one, P.one_mem_P, hH.one_mem⟩, ?_, ?_⟩, fun D hD hd ↦ ?_⟩
-  · rintro t s ⟨p, hp, h⟩ hs hts
-    exact ⟨p, hp, hH.upward h (ZFSet.pair_mem_prod.mpr ⟨hp, hs⟩)
-      (hle hp (hm h).2 hp hs (P.le_refl p hp) hts)⟩
-  · rintro t s ⟨p, hp, h⟩ ⟨q, hq, h'⟩
-    obtain ⟨w, hw, h1, h2⟩ := hH.directed h h'
-    obtain ⟨r, hr, v, hv, rfl⟩ := ZFSet.mem_prod.mp (hH.subset hw)
-    exact ⟨v, ⟨r, hr, hw⟩, (b3ProdPoset_le_iff.mp h1).2.2.2.2.2,
-      (b3ProdPoset_le_iff.mp h2).2.2.2.2.2⟩
-  obtain ⟨τ, hτ, hτn, rfl⟩ := hD
-  let ρ : ℕ → ZFSet.{u} := fun
-    | 0 => τ
-    | 1 => check P.one T.P
-    | _ => check P.one T.le
-  have hP : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∀ t ∈ ρ 1, ∃ s ∈ ρ 0, ZFSet.pair s t ∈ ρ 2) :=
-    PureDelta0.ball 1 (PureDelta0.bex 1 (PureDelta0.pair_mem 0 1 4))
-  have hv {H} (hH : IsGeneric P H) (x : ZFSet.{u}) : val H (check P.one x) = x :=
-    val_check hH.one_mem x
-  obtain ⟨p₀, hp₀, hf⟩ := hP.toPureFormula.exists_forcing M P hK (ρ := ρ)
-    (fun i ↦ by
-      rcases i with _ | _ | i
-      exacts [hτ, check_mem P.one_mem T.P_mem, check_mem P.one_mem T.le_mem])
-    (fun i ↦ by
-      rcases i with _ | _ | i
-      exacts [hτn, isName_check P.one_mem_P _, isName_check P.one_mem_P _])
-    (by
-      change ∀ t ∈ val K (check P.one T.P), ∃ s ∈ val K τ,
-        ZFSet.pair s t ∈ val K (check P.one T.le)
-      rw [hv hK, hv hK]
-      exact hd)
-  have hp₀P := hK.subset hp₀
-  let R (x : ZFSet.{u}) := ∃ p ∈ P.P, ∃ t ∈ T.P, x = ZFSet.pair p t ∧
-    ((t ∈ T.P ∧ ForcesMem P p (check P.one t) τ) ∨
-      ∀ r ∈ P.P, ¬ ((∃ s ∈ ({p₀} : ZFSet.{u}), ZFSet.pair r s ∈ P.le) ∧ ZFSet.pair r p ∈ P.le))
-  have hR : Definable1 M.carrier R := by
-    refine (DefinablePred.bex_const trans P.P_mem (DefinablePred.bex_const trans T.P_mem
-      ((Delta0Pred.isPair trans nonempty 1 0 2).toDefinable.and
-        ((((definable3_forcesMem_check M P T.P_mem).reindex
-          (fun | 0 => 2 | 1 => 0 | _ => 1)).spec hτ).or
-        (Delta0Pred.ball_const trans P.P_mem ((Delta0Pred.bex_const trans
-          (singleton_mem (M.model.trans P.P_mem hp₀P))
-          (Delta0Pred.pair_mem_const trans nonempty P.le_mem 1 0)).and
-            (Delta0Pred.pair_mem_const trans nonempty P.le_mem 0 2)).not).toDefinable)))).of_iff
-        fun _ _ ↦ Iff.rfl
-  have hE := sep_mem_of_definable hR (b3ProdPoset P T).P_mem
-  obtain ⟨x, hxH, hx⟩ := hH.meets_dense _ hE fun x hx ↦ by
-    obtain ⟨p, hp, t, ht, rfl⟩ := ZFSet.mem_prod.mp hx
-    by_cases hc : ∃ r ∈ P.P, P.Le r p₀ ∧ P.Le r p
-    · obtain ⟨r, hr, hr₀, hrp⟩ := hc
-      obtain ⟨K', hK', hrK⟩ := exists_generic M P hr
-      have := hf K' hK' (hK'.upward hrK hp₀P hr₀)
-      change ∀ t ∈ val K' (check P.one T.P), ∃ s ∈ val K' τ,
-        ZFSet.pair s t ∈ val K' (check P.one T.le) at this
-      rw [hv hK', hv hK'] at this
-      obtain ⟨s, hs, hst⟩ := this t ht
-      have hsP := (ZFSet.pair_mem_prod.mp (T.le_subset hst)).1
-      have ht' := truth_mem hK' (check_mem P.one_mem (M.model.trans T.P_mem hsP)) hτ
-        (isName_check P.one_mem_P s) hτn
-      rw [hv hK'] at ht'
-      obtain ⟨q, hq, hqf⟩ := ht'.mp hs
-      obtain ⟨w, hw, hwq, hwr⟩ := hK'.directed hq hrK
-      have hwP := hK'.subset hw
-      exact ⟨_, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hwP, hsP⟩, w, hwP, s, hsP, rfl,
-        .inl ⟨hsP, hqf.mono hwq⟩⟩, hle hwP hsP hp ht (P.le_trans hwr hrp) hst⟩
-    · refine ⟨_, ZFSet.mem_sep.mpr ⟨hx, p, hp, t, ht, rfl, .inr ?_⟩, (b3ProdPoset P T).le_refl _ hx⟩
-      rintro r hr ⟨⟨s, hs, h⟩, h'⟩
-      rw [ZFSet.mem_singleton.mp hs] at h
-      exact hc ⟨r, hr, h, h'⟩
-  obtain ⟨-, p, hp, t, ht, rfl, h⟩ := ZFSet.mem_sep.mp hx
-  have hpK : p ∈ K := hKH ▸ ⟨t, ht, hxH⟩
-  refine ⟨t, ⟨p, hp, hxH⟩, ?_⟩
-  rcases h with ⟨-, h⟩ | h
-  · have := (truth_mem hK (check_mem P.one_mem (M.model.trans T.P_mem ht)) hτ
-      (isName_check P.one_mem_P t) hτn).mpr ⟨p, hpK, h⟩
-    rwa [hv hK] at this
-  · obtain ⟨r, hr, h1, h2⟩ := hK.directed hp₀ hpK
-    exact (h r (hK.subset hr) ⟨⟨p₀, ZFSet.mem_singleton.mpr rfl, h1⟩, h2⟩).elim
+      ForcingPoset (M.extend P hK).carrier) {t | ∃ p ∈ P.P, ZFSet.pair p t ∈ H} :=
+  Product.second_projection (P := P) (Q := T) hH hK hKH
 
 /-- The chain condition of a product does not depend on the order of the factors. -/
 theorem prod_hasCCC_comm {N : Set ZFSet.{u}} [TransitiveModel N] {P T : ForcingPoset N}

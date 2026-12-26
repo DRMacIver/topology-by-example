@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CaptureTransition.World
 public import TopologyByExample.Forcing.CapturePatterns.Commute
+import TopologyByExample.Forcing.Boolean.Product.Extension
 
 /-!
 # Preservation of countable sets through the two factors
@@ -62,9 +63,7 @@ theorem quiet_horizontal (hp : CaptureMarks.Quiet P) (hq : CaptureMarks.Quiet Q)
   let U := M.extend P hg
   let Q' := later Q (W := U.carrier) (subset_genericExtension _ hg.one_mem)
   intro J hj
-  obtain ⟨hj₀, hh⟩ := prod_generic_comm M P Q hg Q' rfl rfl rfl hj
-  let P' := later P (W := (M.extend Q hj₀).carrier) (subset_genericExtension _ hj₀.one_mem)
-  obtain ⟨hg', he⟩ := hh P' rfl rfl rfl
+  obtain ⟨hj₀, hg', he⟩ := Product.commute (Q := Q) hg hj
   have hv := (hq _ hj₀).transitive (quiet_vertical hp hc hj₀ _ hg')
   rw [← he] at hv
   have hw : U.carrier ⊆ (U.extend Q' hj).carrier := subset_genericExtension Q' hj.one_mem

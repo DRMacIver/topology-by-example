@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Families
 public import TopologyByExample.Forcing.Cichon.Reflector.Atoms
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
+import TopologyByExample.Forcing.Boolean.Minimality
 
 /-!
 # A comparison that is genuinely dense and non-surjective

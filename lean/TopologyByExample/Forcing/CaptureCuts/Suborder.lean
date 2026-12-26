@@ -109,18 +109,7 @@ theorem trans (g : Cut Q R) : Cut P R := by
 end Cut
 
 /-- An order with the same underlying sets in a larger model. -/
-def later (P : ForcingPoset V) (h : V ⊆ W) : ForcingPoset W where
-  P := P.P
-  le := P.le
-  one := P.one
-  P_mem := h P.P_mem
-  le_mem := h P.le_mem
-  one_mem := h P.one_mem
-  one_mem_P := P.one_mem_P
-  le_subset := P.le_subset
-  le_refl := P.le_refl
-  le_trans := P.le_trans
-  le_one := P.le_one
+abbrev later (P : ForcingPoset V) (h : V ⊆ W) : ForcingPoset W := P.lift h
 
 /-- A complete suborder remains complete for the fixed orders in an extension. -/
 theorem Cut.later (h : Cut P Q) (hw : V ⊆ W) :

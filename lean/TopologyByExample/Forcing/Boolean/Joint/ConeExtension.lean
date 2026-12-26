@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Boolean.Joint.ConeGeneric
 import TopologyByExample.Forcing.Cichon.System.Over
 public import TopologyByExample.Forcing.Boolean.Extension
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
+import TopologyByExample.Forcing.Boolean.Minimality
 
 /-!
 # The cone and the original forcing give the same extension

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CapturePatterns.NoNew
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
+import TopologyByExample.Forcing.Boolean.Product.Extension
 import TopologyByExample.Forcing.CoherentTree.ProductChain
 import TopologyByExample.Forcing.CoherentTree.Iteration
 
@@ -71,10 +71,8 @@ theorem noNew_after (hP : NoNewReals.NoNew P)
   let N := M.extend Q hH
   let P' : ForcingPoset N.carrier := P.lift (subset_genericExtension Q hH.one_mem)
   intro G hG A hA X hX hs hcnt
-  obtain ⟨hG₀, hcomm⟩ := prod_generic_comm M Q P hH P' rfl rfl rfl hG
+  obtain ⟨hG₀, hH', he⟩ := Product.commute (Q := P) hH hG
   let W := M.extend P hG₀
-  let Q' : ForcingPoset W.carrier := Q.lift (subset_genericExtension P hG₀.one_mem)
-  obtain ⟨hH', he⟩ := hcomm Q' rfl rfl rfl
   have hV : N.carrier ⊆ (N.extend P' hG).carrier := subset_genericExtension P' hG.one_mem
   refine old_of_old_ordinals hV hA hX hs hcnt ?_
   intro α hα hαo x hx hxα hxc

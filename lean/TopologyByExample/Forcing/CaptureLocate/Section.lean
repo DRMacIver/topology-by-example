@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CaptureLocate.Return
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
+import TopologyByExample.Forcing.Boolean.Product.Extension
 
 /-!
 # Reading a product event at a fixed second filter
@@ -36,10 +36,7 @@ theorem swap_joint (hh : IsGeneric Q H)
     (hg : IsGeneric (P.lift (subset_genericExtension Q hh.one_mem) :
       ForcingPoset (M.extend _ hh).carrier) G) :
     IsGeneric (prodPoset P Q) (joint G H) := by
-  obtain ⟨hg', hm⟩ := prod_generic_comm M Q P hh _ rfl rfl rfl hg
-  let Q' : ForcingPoset (M.extend _ hg').carrier :=
-    Q.lift (subset_genericExtension _ hg'.one_mem)
-  obtain ⟨hh', -⟩ := hm Q' rfl rfl rfl
+  obtain ⟨hg', hh', -⟩ := Product.commute (Q := P) hh hg
   exact joint_generic hg' hh'
 
 /-- The models obtained by forcing in the two orders agree. -/
@@ -47,10 +44,7 @@ theorem swap_extension (hh : IsGeneric Q H)
     (hg : IsGeneric (P.lift (subset_genericExtension Q hh.one_mem) :
       ForcingPoset (M.extend _ hh).carrier) G) :
     (M.extend _ (swap_joint hh hg)).carrier = ((M.extend _ hh).extend _ hg).carrier := by
-  obtain ⟨hg', hm⟩ := prod_generic_comm M Q P hh _ rfl rfl rfl hg
-  let Q' : ForcingPoset (M.extend _ hg').carrier :=
-    Q.lift (subset_genericExtension _ hg'.one_mem)
-  obtain ⟨hh', he⟩ := hm Q' rfl rfl rfl
+  obtain ⟨hg', hh', he⟩ := Product.commute (Q := P) hh hg
   exact (joint_extension hg' hh').trans he.symm
 
 /-- The open code on the first order obtained by fixing the second filter. -/

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Reading.DirectSystem
 public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-public import TopologyByExample.Forcing.Examples.SuslinNSVModel
+public import TopologyByExample.Forcing.Boolean.Minimality
 public import TopologyByExample.Forcing.Universe.Properties
 
 /-!

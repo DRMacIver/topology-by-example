@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CaptureWide.LiftThin
 public import TopologyByExample.Forcing.CoherentTree.ProductChain
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
+import TopologyByExample.Forcing.Boolean.Product.Extension
 
 /-!
 # Preservation after a ccc forcing
@@ -60,8 +60,7 @@ theorem ClosedOver.fixed_after (h : ClosedOver M N) (hc : HasCCC M.carrier P)
     (hG : IsGeneric (P.lift h.fixed.sub) G) :
     FixedCounts (M.extend P (generic_ground hG)).carrier (N.extend _ hG).carrier := by
   obtain ⟨Q, hQ, H, hH, rfl⟩ := h
-  obtain ⟨hG', hcomm⟩ := prod_generic_comm M Q P hH _ rfl rfl rfl hG
-  obtain ⟨hH', he⟩ := hcomm (Q.lift (subset_genericExtension P hG'.one_mem)) rfl rfl rfl
+  obtain ⟨hG', hH', he⟩ := Product.commute (Q := P) hH hG
   rw [he]
   exact ⟨subset_genericExtension _ hH'.one_mem, closed_after hQ hc hG' _ hH'⟩
 

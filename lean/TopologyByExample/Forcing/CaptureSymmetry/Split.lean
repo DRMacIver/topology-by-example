@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.CaptureSymmetry.Bounds
 public import TopologyByExample.Forcing.CaptureModels.Ready
 public import TopologyByExample.Forcing.CaptureSchedule.Realised
 import TopologyByExample.Forcing.Examples.SigmaCentredPart1
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
+import TopologyByExample.Forcing.Boolean.Product.Extension
 import TopologyByExample.Forcing.CapturePatterns.Chain
 import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.CaptureStart.Prepared
@@ -159,120 +159,7 @@ theorem swap_prod_generic {P Q : ForcingPoset M.carrier}
     let G₂ := (prodInr P Q).preimage G
     ∃ hswap : IsGeneric (prodPoset Q P) (joint G₂ G₁),
       (M.extend (prodPoset Q P) hswap).carrier = (M.extend (prodPoset P Q) hG).carrier := by
-  let G₁ := (prodInl P Q).preimage G
-  let G₂ := (prodInr P Q).preimage G
-  obtain ⟨h₁, h₂, hsplit⟩ := prod_generic_split hG
-  have hswap : IsGeneric (prodPoset Q P) (joint G₂ G₁) := by
-    refine ⟨⟨?_, ?_, ?_, ?_⟩, ?_⟩
-    · rintro z ⟨q, hq, p, hp, rfl⟩
-      exact ZFSet.pair_mem_prod.mpr ⟨h₂.subset hq, h₁.subset hp⟩
-    · exact mem_joint.mpr ⟨h₂.one_mem, h₁.one_mem⟩
-    · rintro x y ⟨q₁, hq₁, p₁, hp₁, rfl⟩ hy hle
-      obtain ⟨q₂, hq₂, p₂, hp₂, rfl⟩ := ZFSet.mem_prod.mp hy
-      obtain ⟨hlq, hlp⟩ := prodPoset_le_iff.mp hle
-      exact mem_joint.mpr ⟨h₂.upward hq₁ hq₂ hlq, h₁.upward hp₁ hp₂ hlp⟩
-    · rintro x y ⟨q₁, hq₁, p₁, hp₁, rfl⟩ ⟨q₂, hq₂, p₂, hp₂, rfl⟩
-      obtain ⟨q, hq, hq1, hq2⟩ := h₂.directed hq₁ hq₂
-      obtain ⟨p, hp, hp1, hp2⟩ := h₁.directed hp₁ hp₂
-      exact ⟨ZFSet.pair q p, mem_joint.mpr ⟨hq, hp⟩,
-        prodPoset_le_iff.mpr ⟨hq1, hp1⟩, prodPoset_le_iff.mpr ⟨hq2, hp2⟩⟩
-    · intro D hDm hDd
-      let D' := ZFSet.sep (fun z ↦ ZFSet.pair (snd z) (fst z) ∈ D) (ZFSet.prod P.P Q.P)
-      have hD'm : D' ∈ M.carrier := by
-        have hd : Definable1 M.carrier (fun z ↦ ∃ a ∈ M.carrier, a = snd z ∧
-            ∃ b ∈ M.carrier, b = fst z ∧ ZFSet.pair a b ∈ D) := by
-          zfdef [definable_fst (V := M.carrier), definable_snd (V := M.carrier)]
-        have heq : D' = ZFSet.sep (fun z ↦ ∃ a ∈ M.carrier, a = snd z ∧
-            ∃ b ∈ M.carrier, b = fst z ∧ ZFSet.pair a b ∈ D) (ZFSet.prod P.P Q.P) := by
-          ext z; rw [ZFSet.mem_sep, ZFSet.mem_sep]
-          refine and_congr_right fun hz ↦ ?_
-          have hzM := TransitiveModel.trans (prod_mem P.P_mem Q.P_mem) hz
-          constructor
-          · exact fun h ↦ ⟨snd z, snd_mem hzM, rfl, fst z, fst_mem hzM, rfl, h⟩
-          · rintro ⟨_, -, rfl, _, -, rfl, h⟩; exact h
-        rw [heq]
-        exact sep_mem_of_definable hd (prod_mem P.P_mem Q.P_mem)
-      have hD'd : (prodPoset P Q).IsDense D' := fun z hz ↦ by
-        obtain ⟨p, hp, q, hq, rfl⟩ := ZFSet.mem_prod.mp hz
-        obtain ⟨w, hwD, hwle⟩ := hDd (ZFSet.pair q p) (ZFSet.pair_mem_prod.mpr ⟨hq, hp⟩)
-        obtain ⟨q', hq', p', hp', rfl⟩ := ZFSet.mem_prod.mp hwle.mem_left
-        obtain ⟨hlq, hlp⟩ := prodPoset_le_iff.mp hwle
-        refine ⟨ZFSet.pair p' q', ZFSet.mem_sep.mpr
-          ⟨ZFSet.pair_mem_prod.mpr ⟨hp', hq'⟩, by simpa [fst_pair, snd_pair] using hwD⟩,
-          prodPoset_le_iff.mpr ⟨hlp, hlq⟩⟩
-      obtain ⟨z, hzG, hzD'⟩ := hG.meets_dense D' hD'm hD'd
-      obtain ⟨p, -, q, -, rfl⟩ := ZFSet.mem_prod.mp (hG.subset hzG)
-      obtain ⟨hp1, hq2⟩ := (hsplit p q).mp hzG
-      exact ⟨ZFSet.pair q p, mem_joint.mpr ⟨hq2, hp1⟩,
-        by simpa [fst_pair, snd_pair] using (ZFSet.mem_sep.mp hzD').2⟩
-  refine ⟨hswap, Set.Subset.antisymm ?_ ?_⟩
-  · let W := (M.extend (prodPoset P Q) hG).carrier
-    let htr : TransitiveModel W := (M.extend (prodPoset P Q) hG).model
-    have hMW : M.carrier ⊆ W := subset_genericExtension (prodPoset P Q) hG.one_mem
-    have hGset : genericSet (prodPoset P Q) G ∈ W :=
-      genericSet_mem_genericExtension (prodPoset P Q) hG.toIsFilter
-    have hS : genericSet (prodPoset Q P) (joint G₂ G₁) ∈ W := by
-      have hd : Definable1 W (fun z ↦
-          ∃ w ∈ genericSet (prodPoset P Q) G,
-            ∃ a ∈ W, a = snd w ∧ ∃ b ∈ W, b = fst w ∧ z = ZFSet.pair a b) := by
-        zfdef [definable_fst (V := W), definable_snd (V := W)]
-      have heq : genericSet (prodPoset Q P) (joint G₂ G₁) =
-          ZFSet.sep (fun z ↦ ∃ w ∈ genericSet (prodPoset P Q) G,
-            ∃ a ∈ W, a = snd w ∧ ∃ b ∈ W, b = fst w ∧ z = ZFSet.pair a b)
-            (ZFSet.prod Q.P P.P) := by
-        ext z; rw [ZFSet.mem_sep, mem_genericSet hswap.subset]
-        constructor
-        · rintro ⟨q, hq, p, hp, rfl⟩
-          have hwG := (hsplit p q).mpr ⟨hp, hq⟩
-          have hwM := hMW (TransitiveModel.trans (M := M.carrier)
-            (prod_mem P.P_mem Q.P_mem) (hG.subset hwG))
-          exact ⟨ZFSet.pair_mem_prod.mpr ⟨h₂.subset hq, h₁.subset hp⟩, ZFSet.pair p q,
-            (mem_genericSet hG.subset).mpr hwG,
-            q, by simpa [snd_pair] using snd_mem hwM, (snd_pair p q).symm,
-            p, by simpa [fst_pair] using fst_mem hwM, (fst_pair p q).symm, rfl⟩
-        · rintro ⟨-, w, hw, a, -, rfl, b, -, rfl, rfl⟩
-          have hwG := (mem_genericSet hG.subset).mp hw
-          obtain ⟨p, -, q, -, rfl⟩ := ZFSet.mem_prod.mp (hG.subset hwG)
-          simp only [fst_pair, snd_pair]
-          obtain ⟨hp, hq⟩ := (hsplit p q).mp hwG
-          exact mem_joint.mpr ⟨hq, hp⟩
-      rw [heq]
-      exact sep_mem_of_definable hd (hMW (prod_mem Q.P_mem P.P_mem))
-    exact genericExtension_subset_of_mem _ hswap.subset hMW hS
-  · let W := (M.extend (prodPoset Q P) hswap).carrier
-    let htr : TransitiveModel W := (M.extend (prodPoset Q P) hswap).model
-    have hMW : M.carrier ⊆ W := subset_genericExtension (prodPoset Q P) hswap.one_mem
-    have hGset : genericSet (prodPoset Q P) (joint G₂ G₁) ∈ W :=
-      genericSet_mem_genericExtension (prodPoset Q P) hswap.toIsFilter
-    have hS : genericSet (prodPoset P Q) G ∈ W := by
-      have hd : Definable1 W (fun z ↦
-          ∃ w ∈ genericSet (prodPoset Q P) (joint G₂ G₁),
-            ∃ a ∈ W, a = snd w ∧ ∃ b ∈ W, b = fst w ∧ z = ZFSet.pair a b) := by
-        zfdef [definable_fst (V := W), definable_snd (V := W)]
-      have heq : genericSet (prodPoset P Q) G =
-          ZFSet.sep (fun z ↦ ∃ w ∈ genericSet (prodPoset Q P) (joint G₂ G₁),
-            ∃ a ∈ W, a = snd w ∧ ∃ b ∈ W, b = fst w ∧ z = ZFSet.pair a b)
-            (ZFSet.prod P.P Q.P) := by
-        ext z; rw [ZFSet.mem_sep, mem_genericSet hG.subset]
-        constructor
-        · intro hz
-          obtain ⟨p, hp, q, hq, rfl⟩ := ZFSet.mem_prod.mp (hG.subset hz)
-          obtain ⟨hp1, hq2⟩ := (hsplit p q).mp hz
-          have hwS : ZFSet.pair q p ∈ joint G₂ G₁ := mem_joint.mpr ⟨hq2, hp1⟩
-          have hwM := hMW (TransitiveModel.trans (M := M.carrier)
-            (prod_mem Q.P_mem P.P_mem) (hswap.subset hwS))
-          exact ⟨ZFSet.pair_mem_prod.mpr ⟨hp, hq⟩, ZFSet.pair q p,
-            (mem_genericSet hswap.subset).mpr hwS,
-            p, by simpa [snd_pair] using snd_mem hwM, (snd_pair q p).symm,
-            q, by simpa [fst_pair] using fst_mem hwM, (fst_pair q p).symm, rfl⟩
-        · rintro ⟨-, w, hw, a, -, rfl, b, -, rfl, rfl⟩
-          have hwS := (mem_genericSet hswap.subset).mp hw
-          obtain ⟨q, hq, p, hp, rfl⟩ := hwS
-          simp only [fst_pair, snd_pair]
-          exact (hsplit p q).mpr ⟨hp, hq⟩
-      rw [heq]
-      exact sep_mem_of_definable hd (hMW (prod_mem P.P_mem Q.P_mem))
-    exact genericExtension_subset_of_mem _ hG.subset hMW hS
+  exact Product.swap hG
 
 /-- Split a `symPrep` generic into `G_tok` first, then `G_prep` over `M_tok`, with
 identical extension carrier and `S : System M_prep.carrier κ B false` having ccc. -/

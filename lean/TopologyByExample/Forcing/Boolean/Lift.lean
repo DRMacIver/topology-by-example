@@ -30,6 +30,17 @@ namespace ForcingPoset
 variable {V W U : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   [TransitiveModel U] (P : ForcingPoset V) (h : V ⊆ W)
 
+/-- The data of a forcing order determine it. -/
+@[ext]
+theorem ext {R S : ForcingPoset V} (hP : R.P = S.P) (hl : R.le = S.le)
+    (ho : R.one = S.one) : R = S := by
+  cases R
+  cases S
+  cases hP
+  cases hl
+  cases ho
+  rfl
+
 /-- Regard the ground order as an order in a larger model. -/
 def lift {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
     (T : ForcingPoset M) (h : M ⊆ N) : ForcingPoset N where

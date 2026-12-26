@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CaptureWide.Preserved
 public import TopologyByExample.Forcing.CaptureWide.TraceTransfer
+import TopologyByExample.Forcing.Boolean.Product.Extension
 
 /-!
 # Trace properties in augmented generics
@@ -49,10 +50,7 @@ theorem Preserved.augmented (h : Preserved I X) (hg : IsGeneric I.augmented G) :
     Full (M.extend _ hg).carrier X := by
   obtain ⟨H, L, hh, hl, rfl⟩ := split_generic hg
   have h₂ := second_generic hh hl hg
-  obtain ⟨hl', hw⟩ := prod_generic_comm M I.poset (C.sys.tail I.mem) hh _ rfl rfl rfl h₂
-  let Q : ForcingPoset (M.extend _ hl').carrier :=
-    I.poset.lift (subset_genericExtension _ hl'.one_mem)
-  obtain ⟨hh', he⟩ := hw Q rfl rfl rfl
+  obtain ⟨hl', hh', he⟩ := Product.commute hh h₂
   refine Full.of_eq ((joint_extension hh h₂).trans he) ?_
   obtain ⟨N, hn, hx, hp, hr, ht⟩ := h.presentation
   obtain ⟨P, he⟩ := I.poset.exists_lift_of_mem hn.fixed.sub hp hr

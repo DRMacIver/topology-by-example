@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Quotient.Generic
 public import TopologyByExample.Forcing.Boolean.History
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
+import TopologyByExample.Forcing.Boolean.Minimality
 
 /-!
 # A witnessed edge from an intermediate model to the full extension

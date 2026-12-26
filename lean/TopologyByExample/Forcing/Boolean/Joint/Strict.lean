@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Joint.Semantics
 public import TopologyByExample.Forcing.Boolean.Strict
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
+import TopologyByExample.Forcing.Boolean.Minimality
 
 /-!
 # Making strictness one more signed request

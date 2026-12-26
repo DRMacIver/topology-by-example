@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cichon.System.Over
 public import TopologyByExample.Forcing.Boolean.Extension
-public import TopologyByExample.Forcing.Examples.SuslinNSVModel
+public import TopologyByExample.Forcing.Boolean.Product.Extension
 
 /-!
 # Interchanging consecutive ground forcings
@@ -33,8 +33,7 @@ include hh in
 theorem exchange :
     ∃ hk : IsGeneric (P.over hh.ground.base_subset) G,
       (M.extend P hg).extend _ hh = (M.extend Q hh.ground).extend _ hk := by
-  obtain ⟨h, he⟩ := prod_generic_comm M P Q hg (Q.over hg.base_subset) rfl rfl rfl hh
-  obtain ⟨hk, heq⟩ := he (P.over h.base_subset) rfl rfl rfl
+  obtain ⟨_, hk, heq⟩ := Product.commute (Q := Q) hg hh
   exact ⟨hk, CTM.eq_of_carrier_eq heq⟩
 
 include hh in

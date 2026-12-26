@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CaptureTransfer.Generic
+import TopologyByExample.Forcing.Boolean.Product.Extension
 
 /-!
 # Changing the order of a vertical forcing and a horizontal quotient
@@ -90,7 +91,7 @@ theorem commute_quotient (c : Cut P Q) (hg : IsGeneric Q G)
   let R' : ForcingPoset (U.extend Z hz).carrier := later R (subset_genericExtension _ hz.one_mem)
   have h : IsGeneric R' J :=
     ⟨⟨hj.subset, hj.one_mem, hj.upward, hj.directed⟩, fun D hd hv ↦ hj.meets_dense D (hw hd) hv⟩
-  obtain ⟨hf, hh⟩ := prod_generic_comm U Z R hz R' rfl rfl rfl h
-  exact ⟨hf, (hh (later Z (subset_genericExtension _ hf.one_mem)) rfl rfl rfl).choose⟩
+  obtain ⟨hf, hh, -⟩ := Product.commute (Q := R) hz h
+  exact ⟨hf, hh⟩
 
 end TopologyByExample.Forcing.CaptureMixed

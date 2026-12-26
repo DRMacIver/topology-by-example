@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.CaptureTransition.Marking
 public import TopologyByExample.Forcing.CaptureIteration.Reflect
 public import TopologyByExample.Forcing.CoherentTree.ProductChain
 public import TopologyByExample.Forcing.CoherentTree.Iteration
+import TopologyByExample.Forcing.Boolean.Product.Extension
 
 /-!
 # Control of the vertical orders by the remaining patterns
@@ -42,10 +43,8 @@ theorem keeps_after {N : CTM.{u}} {P Z B : ForcingPoset N.carrier}
     Keeps (M := N.extend Z hg) (later P (subset_genericExtension _ hg.one_mem))
       (later B (subset_genericExtension _ hg.one_mem)) := by
   intro J hj A ha hd
-  let P' := later P (W := (N.extend Z hg).carrier) (subset_genericExtension _ hg.one_mem)
-  obtain ⟨hj₀, hh⟩ := prod_generic_comm N Z P hg P' rfl rfl rfl hj
+  obtain ⟨hj₀, hg', he⟩ := Product.commute (Q := P) hg hj
   have hw : N.carrier ⊆ (N.extend P hj₀).carrier := subset_genericExtension _ hj₀.one_mem
-  obtain ⟨hg', he⟩ := hh (later Z hw) rfl rfl rfl
   have h : HasCCC (N.extend P hj₀).carrier (prodPoset (later Z hw) (later B hw)) :=
     fun x hx hh ↦ hc J hj₀ x hx hh
   have h' := thinIn_of_prod_hasCCC ((ReflectsCompat.left _ _).ccc h)
