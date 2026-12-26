@@ -1,7 +1,7 @@
 ---
 name: Cardinality at most $\mathfrak{c}$
 aliases: []
-role: secondary
+role: main
 counted: false
 cross_ids:
   pi-base: P000163

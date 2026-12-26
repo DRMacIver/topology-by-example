@@ -2489,3 +2489,10 @@
   theirs: some property has no pi-base cross-id
   note: Dimension at most one, finite dimension, countable dimension and weak infinite
     dimension have no recorded pi-Base cross-id, so only part of this study can be compared.
+- slice: sign-separation-and-cardinality
+  source: pi-base
+  kind: columns
+  subject: sign-separation-and-cardinality
+  ours: all properties
+  theirs: some property has no pi-base cross-id
+  note: The questions about convergence, covering games and the cardinal bound include properties without a corresponding column.
