@@ -29,6 +29,32 @@ def test_reject_bad_proofs_without_poisoning_the_next_record():
         run_checks(checks, [MODULE])
 
 
+def test_stream_keeps_imports_and_checks_each_revision(tmp_path):
+    modules = tmp_path / "imports.json"
+    modules.write_text(json.dumps([MODULE]))
+    batches = [
+        [claim("answer", [], "True", "by sorry")],
+        [claim("answer", [], "True", "True.intro")],
+        [claim("answer", [], "False", "True.intro")],
+        [],
+    ]
+    result = subprocess.run(
+        ["lake", "env", "lean", "--run", "../tools/check_catalogue.lean", "-", modules, "stream"],
+        input="".join(json.dumps(batch) + "\n" for batch in batches),
+        text=True,
+        cwd=LEAN_DIR,
+        capture_output=True,
+    )
+    assert result.returncode == 1
+    assert [json.loads(line) for line in result.stdout.splitlines()] == [
+        {"failures": 1},
+        ["answer", None],
+        {"failures": 0},
+        {"failures": 1},
+        {"failures": 0},
+    ], result.stderr
+
+
 def test_award_rejects_wrong_side():
     wrong = dict(
         label="opposite",

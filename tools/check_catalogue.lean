@@ -253,10 +253,13 @@ end Catalogue
 unsafe def main (args : List String) : IO UInt32 := do
   let path :: imports :: modes := args | throw <| IO.userError "expected claim and module lists"
   let mode := modes.headD "check"
-  unless ["check", "terms", "probe", "probe-indices"].contains mode do
+  unless ["check", "terms", "probe", "probe-indices", "stream"].contains mode do
     throw <| IO.userError "invalid mode"
-  let raw ← IO.FS.readFile path
-  let checks : Array Catalogue.Claim ← IO.ofExcept (Json.parse raw >>= fromJson?)
+  let checks : Array Catalogue.Claim ← if mode == "stream" then do
+      unless path == "-" do throw <| IO.userError "stream expects - for standard input"
+      pure #[]
+    else do
+      IO.ofExcept (Json.parse (← IO.FS.readFile path) >>= fromJson?)
   let modules : Array String ← IO.ofExcept (Json.parse (← IO.FS.readFile imports) >>= fromJson?)
   initSearchPath (← findSysroot)
   enableInitializersExecution
@@ -265,6 +268,21 @@ unsafe def main (args : List String) : IO UInt32 := do
   let ctx : Core.Context := {
     fileName := path, fileMap := default, maxHeartbeats := 0,
     maxRecDepth := 8000, openDecls := scopes.map fun n => .simple n [] }
+  if mode == "stream" then
+    -- Reuse imports for interactive proof development. Each line still gets a
+    -- fresh checker state, including the cache of audited declarations.
+    let input ← IO.getStdin
+    let output ← IO.getStdout
+    let mut failed := false
+    repeat
+      let line ← input.getLine
+      if line.isEmpty then break
+      let batch : Array Catalogue.Claim ← IO.ofExcept (Json.parse line >>= fromJson?)
+      let (count, _, _) ← (Catalogue.test batch scopes mode).toIO ctx {env}
+      output.putStrLn (Json.mkObj [("failures", toJson count)]).compress
+      output.flush
+      failed := failed || count != 0
+    return if failed then 1 else 0
   if mode == "probe-indices" then
     let nWorkers := ((← IO.getEnv "TBX_CHECK_WORKERS").bind String.toNat?).getD 4 |>.max 1 |>.min 8
     let mut buckets : Array (Array (Nat × Catalogue.Claim)) := Array.replicate nWorkers #[]

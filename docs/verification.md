@@ -48,6 +48,22 @@ actual solution with the catalogue statement, its recorded polarity, and
 any additional equivalence or consistency evidence. The Lean job includes
 negative tests for incorrect, missing and unfinished proofs and wrong sides.
 
+### Checking successive proof attempts
+
+When developing answers to evaluation questions, you can reuse the imported
+modules across attempts. From `lean/`, run
+`lake env lean --run ../tools/check_catalogue.lean - modules.json stream`
+with a JSON array of module names in `modules.json`. Send one JSON array of
+claims per line on standard input, using the format of `catalogue.claim`.
+Only check trusted proof terms. Elaborating Lean code can execute tactics.
+
+For each batch, the checker prints `[label, null]` for each success, reports
+errors on standard error and ends with a line such as `{"failures":1}`.
+Each batch starts with fresh elaboration and axiom-checking state. At end
+of input the exit status is nonzero if any batch failed. Restart after
+rebuilding any imported module. Use the regular one-shot checker for the
+final submissions.
+
 ## What the external checks establish
 
 For [profile families](../content/README.md#families-of-profiles-profile-familiesidmd),
