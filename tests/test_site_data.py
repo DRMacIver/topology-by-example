@@ -1063,8 +1063,7 @@ def _prepare_no_lean_identifiers(built, content):
     out_str = str(built.out)
     pages = [rel for rel in site.scans
              if not (rel.startswith("lean/") or rel.rsplit("/", 1)[-1] in _EXEMPT
-                     or _is_open_problems_desk_page(Path(rel))
-                     or _is_evaluation_page(Path(rel)))]
+                     or _is_open_problems_desk_page(Path(rel)))]
     assert len(pages) > 50
     pages.sort(key=lambda rel: os.path.getsize(f"{out_str}/{rel}"), reverse=True)
     return prepared, pages
@@ -1080,7 +1079,7 @@ def _check_no_lean_identifiers_chunk(built, pages: list[str], prepared, *, threa
     for rel, hit in zip(pages, found, strict=True):
         assert hit is not None, rel
         code, rule, words = hit
-        assert not code or _is_query_tool_page(Path(rel)), rel
+        assert not code or _is_query_tool_page(Path(rel)) or _is_evaluation_page(Path(rel)), rel
         assert rule is None, (rel, rule)
         assert not words, (rel, words)
 

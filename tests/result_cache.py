@@ -13,7 +13,7 @@ tests are keyed by one of these sets of inputs (its *tier*):
 - ``full``: all the code: every Python module, the documentation, the workflows and the other
   tracked files outside the data directories;
 - ``data``: the ``code`` inputs and the data directories (``content/``, ``data/``, ``lean/``,
-  ``notes/``, ``monographs/``, ``journal/``, ``staging/``);
+  ``notes/``, ``monographs/``, ``journal/``, ``evaluations/``, ``staging/``);
 - ``all``: all the code and the data directories.
 
 A module's tier starts at ``code`` and is raised by what an audit hook sees Python do while the
@@ -51,7 +51,7 @@ MAX_AGE_DAYS = 7
 DIGESTS_KEPT = 4
 
 #: the data directories: a test reading one depends on all of them
-DATA_ROOTS = ("content", "data", "lean", "notes", "monographs", "journal", "staging")
+DATA_ROOTS = ("content", "data", "lean", "notes", "monographs", "journal", "evaluations", "staging")
 #: untracked directories: a test reading one cannot be cached (the caches a build keeps there
 #: aside, which are functions of the tracked inputs)
 UNTRACKED_ROOTS = ("work", "references")

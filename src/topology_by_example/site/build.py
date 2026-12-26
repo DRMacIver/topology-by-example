@@ -909,7 +909,7 @@ class Site:
             if e_dir is not None and not e_dir.is_dir():
                 raise SiteError(f"evaluations directory not found: {e_dir_cfg}")
         if e_dir is not None:
-            self.evaluation_datasets = discover_evaluations(e_dir, require_tarballs=False)
+            self.evaluation_datasets = discover_evaluations(e_dir, require_tarballs=config.strict)
         pdf_dir: Path | None = None
         if config.monographs_dir is not None:
             pdf_dir = Path(config.monographs_dir).resolve()

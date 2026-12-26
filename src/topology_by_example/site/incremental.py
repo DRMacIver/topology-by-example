@@ -52,6 +52,7 @@ def _config_key(content_dir: Path, config: SiteConfig, with_sources: bool) -> st
         "monographs_dir": str(config.monographs_dir),
         "monographs_source_dir": str(config.monographs_source_dir),
         "journal_dir": str(config.journal_dir),
+        "evaluations_dir": str(config.evaluations_dir),
         "open_problems_catalogue": str(config.open_problems_catalogue),
         "open_problems_solutions": str(config.open_problems_solutions),
         "resolved_log_page_size": config.resolved_log_page_size,
@@ -126,6 +127,13 @@ def compute_fingerprints(
             roots["monographs_src"] = (repo / "monographs", ["generated"], [])
     elif config.monographs_source_dir is not None:
         roots["monographs_src"] = (Path(config.monographs_source_dir).resolve(), ["generated"], [])
+    # Dataset titles and counts also appear in navigation, and releases
+    # include downloads that must be recopied if the manifest changes.
+    if config.evaluations_dir == "auto":
+        if is_repo_content and (repo / "evaluations").is_dir():
+            roots["evaluations"] = (repo / "evaluations", [], [])
+    elif config.evaluations_dir is not None:
+        roots["evaluations"] = (Path(config.evaluations_dir).resolve(), [], [])
     j_dir = _resolve_journal_dir(content_dir, config, repo_root)
     if j_dir is not None:
         roots["journal"] = (j_dir, [], [])

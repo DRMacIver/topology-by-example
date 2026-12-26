@@ -1,10 +1,14 @@
 """Loader, validator, and release-immutability checks for Topology by Example evaluations."""
 from __future__ import annotations
 
+import csv
 import hashlib
+import io
+import json
 import re
 import subprocess
 import sys
+import tarfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -16,6 +20,12 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
+BUNDLE_FILES = frozenset({
+    "CANARY.txt", "CITATION.bib", "LICENSE", "README.md", "manifest.json",
+    "properties.json", "questions.csv", "questions.jsonl",
+})
+
+
 class EvaluationError(Exception):
     """Invalid evaluation metadata, missing/corrupt release tarball, or broken immutability."""
 
@@ -25,12 +35,12 @@ class EvaluationRelease:
     version: str
     date: str
     summary: str
-    tarball: str  # relative to dataset directory, e.g. releases/tbe-eval-frontier-triples-v1.0.0.tar.gz
+    tarball: str  # relative to dataset directory, e.g. releases/tbe-eval-frontier-questions-v1.0.0.tar.gz
     sha256: str
-    size_bytes: int | None
-    question_count: int | None
+    size_bytes: int
+    question_count: int
     tarball_src: Path | None
-    tarball_href: str  # site-relative href, e.g. evaluations/frontier-triples/tbe-eval-frontier-triples-v1.0.0.tar.gz
+    tarball_href: str  # site-relative href, e.g. evaluations/frontier-questions/tbe-eval-frontier-questions-v1.0.0.tar.gz
     bib_href: str
 
 
@@ -43,7 +53,7 @@ class EvaluationDataset:
     date: str
     summary: str
     zero_shadow: bool
-    canary_guid: str | None
+    canary_guid: str
     license: str
     schema_files: tuple[str, ...]
     versions: tuple[EvaluationRelease, ...]
@@ -109,6 +119,63 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def read_bundle(archive: Path) -> tuple[dict, dict[str, bytes]]:
+    """Read a standalone release without extracting any paths from the archive."""
+    root = archive.name.removesuffix(".tar.gz")
+    files = {}
+    try:
+        with tarfile.open(archive, "r:gz") as tf:
+            for member in tf:
+                name = member.name.removeprefix(root + "/")
+                if (name not in BUNDLE_FILES or member.name != f"{root}/{name}"
+                        or name in files or not member.isfile()):
+                    raise EvaluationError(f"{archive}: unexpected member {member.name!r}")
+                with tf.extractfile(member) as f:
+                    files[name] = f.read()
+        if files.keys() != BUNDLE_FILES:
+            raise EvaluationError(f"{archive}: missing {sorted(BUNDLE_FILES - files.keys())}")
+        manifest = json.loads(files["manifest.json"])
+        expected = {
+            name: hashlib.sha256(data).hexdigest()
+            for name, data in files.items() if name != "manifest.json"
+        }
+        if manifest["files_sha256"] != expected:
+            raise EvaluationError(f"{archive}: internal SHA-256 mismatch")
+        if root != f"tbe-eval-{manifest['slug']}-v{manifest['version']}":
+            raise EvaluationError(f"{archive}: wrong release name")
+        props = json.loads(files["properties.json"])
+        ids = {prop["id"] for prop in props}
+        if len(ids) != len(props) or len(ids) != manifest["property_count"]:
+            raise EvaluationError(f"{archive}: wrong number of distinct glossary entries")
+        used, seen = set(), set()
+        table = csv.reader(io.StringIO(files["questions.csv"].decode(), newline=""), strict=True)
+        if next(table, None) != ["id", "order_rank", "query", "statement_prose"]:
+            raise EvaluationError(f"{archive}: invalid CSV header")
+        count = manifest["question_count"]
+        width = max(4, len(str(count)))
+        for i, line in enumerate(files["questions.jsonl"].splitlines(), 1):
+            row = json.loads(line)
+            literals = row["literals"]
+            query = "exists(x, " + " & ".join(f"{lit}(x)" for lit in literals) + ")"
+            signed = frozenset(literals)
+            names = {lit.removeprefix("~") for lit in literals}
+            if (set(row) != {"id", "order_rank", "literals", "query", "statement_prose",
+                            "lean_statement", "lean_imports", "topics"}
+                    or row["order_rank"] != i or row["id"] != f"{manifest['dataset_id']}-{i:0{width}d}"
+                    or not 2 <= len(literals) <= 6 or len(names) != len(literals)
+                    or signed in seen or query != row["query"]
+                    or not row["lean_statement"] or not row["lean_imports"]
+                    or next(table, None) != [row["id"], str(i), query, row["statement_prose"]]):
+                raise EvaluationError(f"{archive}: bad question or inconsistent CSV at row {i}")
+            seen.add(signed)
+            used.update(names)
+        if not seen or len(seen) != count or next(table, None) is not None or used != ids:
+            raise EvaluationError(f"{archive}: question count, CSV length or property coverage mismatch")
+        return manifest, files
+    except (tarfile.TarError, OSError, EOFError, ValueError, KeyError, TypeError, AttributeError, csv.Error) as err:
+        raise EvaluationError(f"{archive}: invalid release archive ({err})") from err
+
+
 def discover_evaluations(evals_dir: Path, *, require_tarballs: bool = False) -> list[EvaluationDataset]:
     """Load and validate every ``evaluations/<slug>/dataset.yaml`` directory."""
     if not evals_dir.is_dir():
@@ -148,6 +215,16 @@ def discover_evaluations(evals_dir: Path, *, require_tarballs: bool = False) -> 
         if not page_md.is_file():
             raise EvaluationError(f"{manifest}: missing {page_md}")
 
+        if type(data.get("zero_shadow")) is not bool:
+            raise EvaluationError(f"{manifest}: expected a boolean zero_shadow")
+        schema = data.get("schema_files", [])
+        if (not isinstance(schema, list) or len(schema) != len(BUNDLE_FILES)
+                or not all(isinstance(name, str) for name in schema) or set(schema) != BUNDLE_FILES):
+            raise EvaluationError(f"{manifest}: expected the eight standalone evaluation files")
+        canary = data.get("canary_guid")
+        if not isinstance(canary, str) or not re.fullmatch(
+                rf"tbe-eval-{slug}-canary:[0-9a-f]{{8}}(?:-[0-9a-f]{{4}}){{3}}-[0-9a-f]{{12}}", canary):
+            raise EvaluationError(f"{manifest}: invalid canary_guid for {slug}")
         raw_versions = data.get("versions")
         if not isinstance(raw_versions, list) or not raw_versions:
             raise EvaluationError(f"{manifest}: versions must be a non-empty list")
@@ -168,24 +245,32 @@ def discover_evaluations(evals_dir: Path, *, require_tarballs: bool = False) -> 
             seen_vers.add(rv_ver)
             if not DATE_RE.fullmatch(rv_date):
                 raise EvaluationError(f"{manifest}: invalid release date {rv_date!r}")
-            if not rv_tar.startswith("releases/") or not rv_tar.endswith(".tar.gz"):
-                raise EvaluationError(f"{manifest}: tarball must be releases/*.tar.gz, got {rv_tar!r}")
+            if rv_tar != f"releases/tbe-eval-{slug}-v{rv_ver}.tar.gz":
+                raise EvaluationError(f"{manifest}: unexpected release tarball {rv_tar!r}")
             tar_path = child / rv_tar
             tar_src: Path | None = tar_path if tar_path.is_file() else None
             if require_tarballs and tar_src is None:
                 raise EvaluationError(f"{manifest}: missing release tarball {tar_path}")
-            if rv_sha and not SHA256_RE.fullmatch(rv_sha):
+            if not SHA256_RE.fullmatch(rv_sha):
                 raise EvaluationError(f"{manifest}: invalid sha256 {rv_sha!r}")
-            if tar_src is not None and rv_sha:
+            if tar_src is not None:
                 actual_sha = sha256_file(tar_src)
                 if actual_sha != rv_sha:
                     raise EvaluationError(
                         f"{manifest}: sha256 mismatch for {rv_tar}: expected {rv_sha}, got {actual_sha}"
                     )
-            size_bytes = int(rv["size_bytes"]) if rv.get("size_bytes") is not None else (
-                tar_src.stat().st_size if tar_src is not None else None
-            )
-            q_count = int(rv["question_count"]) if rv.get("question_count") is not None else None
+            size_bytes = rv.get("size_bytes")
+            q_count = rv.get("question_count")
+            if type(size_bytes) is not int or size_bytes < 1 or type(q_count) is not int or q_count < 1:
+                raise EvaluationError(f"{manifest}: expected positive size_bytes and question_count")
+            if tar_src and tar_src.stat().st_size != size_bytes:
+                raise EvaluationError(f"{manifest}: size_bytes mismatch for {rv_tar}")
+            if require_tarballs and tar_src:
+                internal, files = read_bundle(tar_src)
+                if (internal["question_count"] != q_count
+                        or internal.get("zero_shadow") is not data["zero_shadow"]
+                        or files["CANARY.txt"] != f"{canary}\n".encode()):
+                    raise EvaluationError(f"{manifest}: inconsistent release metadata or canary")
             tar_name = Path(rv_tar).name
             stem = tar_name.removesuffix(".tar.gz")
             versions.append(
@@ -216,9 +301,9 @@ def discover_evaluations(evals_dir: Path, *, require_tarballs: bool = False) -> 
                 date=date,
                 summary=summary,
                 zero_shadow=bool(data.get("zero_shadow", False)),
-                canary_guid=(str(data["canary_guid"]).strip() if data.get("canary_guid") else None),
+                canary_guid=canary,
                 license=str(data.get("license", "CC-BY-4.0 / Apache-2.0")).strip(),
-                schema_files=tuple(str(x) for x in (data.get("schema_files") or ())),
+                schema_files=tuple(schema),
                 versions=tuple(versions),
                 source_dir=child,
                 page_md=page_md,
@@ -230,7 +315,7 @@ def discover_evaluations(evals_dir: Path, *, require_tarballs: bool = False) -> 
 def check_releases_immutable(repo_root: Path, base_ref: str) -> None:
     """Verify that no existing release tarball under ``evaluations/*/releases/`` was modified or deleted."""
     proc = subprocess.run(
-        ["git", "diff", "--name-status", base_ref, "HEAD", "--", "evaluations"],
+        ["git", "diff", "--no-renames", "--name-status", base_ref, "HEAD", "--", "evaluations"],
         cwd=repo_root,
         capture_output=True,
         text=True,

@@ -5,22 +5,28 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import runpy
 import struct
 import subprocess
 import sys
 import tarfile
 from types import SimpleNamespace
 
+import pytest
 from pysat.solvers import Glucose4
 
 from topology_by_example import REPO_ROOT
 from topology_by_example.evaluations import (
+    BUNDLE_FILES,
     EvaluationError,
     check_releases_immutable,
     discover_evaluations,
     parse_semver,
+    read_bundle,
 )
-from topology_by_example.frontier_dataset import ensure_binary, pack_deterministic_tarball
+from topology_by_example.frontier_dataset import (
+    ensure_binary, export_property_metadata, pack_deterministic_tarball, typecheck_questions_lean,
+)
 
 
 def _load_frontier_closure():
@@ -49,6 +55,50 @@ def test_deterministic_tarball_identical_hashes(tmp_path: Path) -> None:
         assert tf.getnames() == ["pkg-v1.0.0/a.txt", "pkg-v1.0.0/b.txt"]
         for m in tf.getmembers():
             assert m.mtime == 0 and m.uid == 0 and m.gid == 0
+
+
+def test_pack_rejects_path_traversal_and_symlinks(tmp_path):
+    src = tmp_path / "bundle"
+    src.mkdir()
+    with pytest.raises(ValueError, match="archive root"):
+        pack_deterministic_tarball(src, tmp_path / "test.tar.gz", "../unsafe")
+    (src / "link").symlink_to(tmp_path / "outside")
+    with pytest.raises(ValueError, match="symlinks"):
+        pack_deterministic_tarball(src, tmp_path / "test.tar.gz")
+
+
+def test_complete_definition_and_signed_predicates():
+    p = SimpleNamespace(
+        name="P", body="## Definition\nOne.\n\nTwo.\n\n[Three](other.md).\n## Next\nOmit this.",
+        lean="(P X) ∧ (Q X)", forms=SimpleNamespace(predicate="is P", negation="is not P"),
+        role="main",
+    )
+    meta = export_property_metadata(SimpleNamespace(properties={"p": p}))["p"]
+    assert meta["definition_prose"] == "One.\n\nTwo.\n\nThree."
+    assert meta["lean_neg"] == "¬((P X) ∧ (Q X))"
+    p.lean = None
+    with pytest.raises(ValueError, match="predicate"):
+        export_property_metadata(SimpleNamespace(properties={"p": p}))
+
+
+def test_lean_check_compares_the_export_to_independent_predicates(tmp_path, monkeypatch):
+    from topology_by_example import catalogue, frontier_dataset
+
+    properties = {p: SimpleNamespace(lean=f"{p} X") for p in ("P", "Q")}
+    monkeypatch.setattr(frontier_dataset, "load_content", lambda: SimpleNamespace(properties=properties))
+    calls = []
+    monkeypatch.setattr(catalogue, "run_checks", lambda checks, imports: calls.append((checks, imports)))
+    path = tmp_path / "questions.jsonl"
+    path.write_text(json.dumps({
+        "id": "q", "literals": ["P", "~Q"], "lean_imports": ["TopologyByExample"],
+        "lean_statement": "PrintedStatement",
+    }) + "\n")
+    typecheck_questions_lean(path)
+    (checks, imports), = calls
+    assert imports == ["TopologyByExample"]
+    assert checks == [catalogue.claim("q", [], [
+        "=", "PrintedStatement", ["existsSpace", ["and", "P X", ["not", "Q X"]]],
+    ], "rfl")]
 
 
 def test_pack_equiv3_queries_layout() -> None:
@@ -128,7 +178,7 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
         f"p{i}": {
             "id": f"p{i}", "name": f"Prop {i}", "definition_prose": f"Def {i}",
             "lean_expr": f"P{i}", "lean_pos": f"P{i} X", "lean_neg": f"¬ P{i} X",
-            "lean_modules": [], "phrase_pos": f"is p{i}", "phrase_neg": f"is not p{i}", "role": "main",
+            "lean_modules": ["TopologyByExample"], "phrase_pos": f"is p{i}", "phrase_neg": f"is not p{i}", "role": "main",
         }
         for i in range(6)
     }), encoding="utf-8")
@@ -142,16 +192,135 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     assert sel["metrics"]["comparable_pairs"] == 0
     assert sel["zero_shadow"] is True
     assert len(sel["items"]) == 2
-    subprocess.run([
-        str(bin_path), "export", "--pool", str(pool_p), "--portfolio", str(sel_p),
-        "--prop-meta", str(pmeta_p), "--out-dir", str(exp_dir), "--git-commit", "abc123",
-    ], check=True)
-    subprocess.run([str(bin_path), "verify", "--dir", str(exp_dir)], check=True)
+    def run(*args, fail=False):
+        result = subprocess.run([bin_path, *args], check=not fail, capture_output=True, text=True)
+        if fail:
+            assert result.returncode == 1, result.stderr
+        return result.stderr
+
+    graph = ["--pool", pool_p, "--reserve", res_p, "--dag", dag_p]
+    run("verify-portfolio", *graph, "--portfolio", sel_p)
+    assert "require --model-json" in run(
+        "select", *graph, "--out", sel_p, "--min-p-unsolved", "0.5", fail=True,
+    )
+    assert "invalid --min-p-unsolved" in run(
+        "select", *graph, "--out", sel_p, "--min-p-unsolved", "invalid", fail=True,
+    )
+    # Changing a stored question without changing its metrics must not pass verification.
+    tampered = tmp_path / "tampered.json"
+    sel["items"][0]["lits"] = sel["items"][1]["lits"]
+    tampered.write_text(json.dumps(sel))
+    assert "mismatched" in run("verify-portfolio", *graph, "--portfolio", tampered, fail=True)
+    remine = tmp_path / "remine.bin"
+    run("reserves-to-mined", "--pool", pool_p, "--reserves", f"{res_p},{res_p}", "--out", remine)
+    sample = tmp_path / "sample.bin"
+    run("sample-mined", "--mined", remine, "--per-file", "2", "--seed", "1", "--out", sample)
+    first = sample.read_bytes()
+    run("sample-mined", "--mined", remine, "--per-file", "2", "--seed", "1", "--out", sample)
+    assert first == sample.read_bytes()
+
+    # Exactly one minimal gap contains all of these signs. It should win both
+    # the pre-screening limit and the probability threshold on the full DAG.
+    preferred = sel["items"][1]["lits"]
+    model = tmp_path / "model.json"
+    model.write_text(json.dumps({
+        "kb_fingerprint": kb["fingerprint"],
+        "strict_solve": {
+            "intercept": 4 * len(preferred) - 2,
+            "weights": {f"r:{'+-'[l % 2]}p{l // 2}": -4 for l in preferred},
+        },
+    }))
+    limited = tmp_path / "limited.bin"
+    rank = ["filter-mined", "--pool", pool_p, "--mined", remine, "--model-json", model,
+            "--limit", "1", "--dedup-closures"]
+    run(*rank, "--out", limited)
+    holdout = tmp_path / "holdout.json"
+    run("sample-mined", "--mined", limited, "--per-file", "1", "--out", sample,
+        "--queries-out", holdout)
+    assert json.loads(holdout.read_text()) == [preferred]
+    run(*rank, "--exclude-mined", limited, "--out", sample)
+    assert sample.read_bytes() != limited.read_bytes()
+    scored = tmp_path / "scored.json"
+    choose = ["select", *graph, "--model-json", model, "--out", scored, "--target", "1"]
+    run(*choose, "--min-p-unsolved", "0.8")
+    ranked = json.loads(scored.read_text())
+    assert ranked["metrics"]["eligible_triples"] == 1
+    assert ranked["items"][0]["lits"] == preferred
+    run("verify-portfolio", *graph, "--portfolio", scored)
+    ranked["items"][0]["p_strict_unsolved"] = 0.99
+    tampered.write_text(json.dumps(ranked))
+    assert "model score mismatch" in run("verify-portfolio", *graph, "--portfolio", tampered, fail=True)
+    run(*choose, "--holdout", holdout)
+    assert json.loads(scored.read_text())["items"][0]["lits"] != preferred
+
+    export = ["export", "--pool", pool_p, "--portfolio", sel_p, "--prop-meta", pmeta_p,
+              "--out-dir", exp_dir, "--git-commit", "a" * 40, "--mathlib-rev", "b" * 40]
+    run(*export)
+    run("verify", "--dir", exp_dir)
+    assert "empty directory" in run(*export, fail=True)
     # Must contain ONLY the clean standalone bundle files.
     assert sorted(p.name for p in exp_dir.iterdir()) == [
         "CANARY.txt", "CITATION.bib", "LICENSE", "README.md",
         "manifest.json", "properties.json", "questions.csv", "questions.jsonl",
     ]
+    root = "tbe-eval-frontier-questions-v1.0.0"
+    archive = tmp_path / f"{root}.tar.gz"
+    pack_deterministic_tarball(exp_dir, archive, root)
+    manifest, files = read_bundle(archive)
+    assert manifest["dataset_id"] == "TBE-EVAL-FQ"
+    assert files["CANARY.txt"].startswith(b"tbe-eval-frontier-questions-canary:")
+    assert manifest["question_count"] == 2
+
+    # The manifest is not its own trust anchor. Check the exact files and all representations.
+    (exp_dir / "questions.csv").write_text("id,order_rank,query,statement_prose\n")
+    manifest["files_sha256"]["questions.csv"] = hashlib.sha256((exp_dir / "questions.csv").read_bytes()).hexdigest()
+    (exp_dir / "manifest.json").write_text(json.dumps(manifest))
+    assert "CSV" in run("verify", "--dir", exp_dir, fail=True)
+    pack_deterministic_tarball(exp_dir, archive, root)
+    with pytest.raises(EvaluationError, match="CSV"):
+        read_bundle(archive)
+    (exp_dir / "ratings.json").write_text("[]")
+    assert "eight" in run("verify", "--dir", exp_dir, fail=True)
+    pack_deterministic_tarball(exp_dir, archive, root)
+    with pytest.raises(EvaluationError, match="unexpected member"):
+        read_bundle(archive)
+
+
+def test_frontier_calibration_blinds_and_balances_the_validation_draw(tmp_path):
+    calibration = runpy.run_path(str(REPO_ROOT / "tools" / "frontier_calibration.py"))
+    args = SimpleNamespace(kb=tmp_path / "kb.json", metadata=tmp_path / "properties.json",
+                           seed=17732601, out=tmp_path / "audit")
+    props = {f"p{i}": dict(name=f"Property {i}", definition_prose="Definition", lean_expr="P X")
+             for i in range(200)}
+    args.kb.write_text(json.dumps(dict(fingerprint="test", properties=[dict(id=p) for p in props])))
+    args.metadata.write_text(json.dumps(props))
+    rows = [dict(lits=[2 * (i // 100), 201 + 2 * (i % 100)], order_rank=i + 1,
+                 p_strict_unsolved=(i + 1) / 10_001) for i in range(10_000)]
+    portfolio = dict(items=rows, kb_fingerprint="test", zero_shadow=True, metrics=dict(comparable_pairs=0))
+    calibration["draw"](args, portfolio)
+    key = {r["blind_id"]: r for r in json.loads((args.out / "key.json").read_text())}
+    assert len(key) == len({r["order_rank"] for r in key.values()}) == 120
+    seen = set()
+    for i in range(1, 4):
+        folder = args.out / f"reader-{i}"
+        batch = [json.loads(line) for line in (folder / "items.jsonl").read_text().splitlines()]
+        assert len(batch) == 40
+        for row in batch:
+            assert set(row) == {"blind_id", "literals"}
+            assert row["literals"][1].startswith("~")
+            assert key[row["blind_id"]]["reader"] == i
+            seen.add(row["blind_id"])
+        for s in range(5):
+            assert sum(key[r["blind_id"]]["stratum"] == s for r in batch) == 8
+    assert seen == key.keys()
+    outcomes = calibration["outcomes"]
+    ratings = [dict(blind_id=i, answer="UNSOLVED", verified=False) for i in reversed(key)]
+    ratings[0].update(answer="YES")
+    labels = outcomes(list(key.values()), ratings)
+    assert labels["strict_solve"][-1] and not any(labels["verified_solve"])
+    for bad in (ratings[1:], ratings + ratings[:1], [*ratings[:-1], dict(ratings[-1], verified=True)]):
+        with pytest.raises(ValueError):
+            outcomes(list(key.values()), bad)
 
 
 def _make_eval_fixture(tmp_path: Path, *, sha_override: str | None = None, version: str = "1.0.0") -> tuple[Path, Path]:
@@ -161,7 +330,23 @@ def _make_eval_fixture(tmp_path: Path, *, sha_override: str | None = None, versi
     rel_dir.mkdir(parents=True)
     src = tmp_path / "src"
     src.mkdir()
-    (src / "README.md").write_text("hello\n", encoding="utf-8")
+    canary = "tbe-eval-sample-eval-canary:00000000-0000-0000-0000-000000000000"
+    question = dict(
+        id="TEST-0001", order_rank=1, literals=["a", "~b"], query="exists(x, a(x) & ~b(x))",
+        statement_prose="A and not B?", lean_statement="P ∧ ¬ Q", lean_imports=["Test"], topics=[],
+    )
+    for name in ("README.md", "LICENSE", "CITATION.bib"):
+        (src / name).write_text("test\n")
+    (src / "CANARY.txt").write_text(canary + "\n")
+    (src / "properties.json").write_text(json.dumps([{"id": "a"}, {"id": "b"}]))
+    (src / "questions.jsonl").write_text(json.dumps(question) + "\n")
+    (src / "questions.csv").write_text(
+        'id,order_rank,query,statement_prose\nTEST-0001,1,"exists(x, a(x) & ~b(x))",A and not B?\n'
+    )
+    (src / "manifest.json").write_text(json.dumps(dict(
+        dataset_id="TEST", slug="sample-eval", version=version, question_count=1, property_count=2,
+        zero_shadow=True, files_sha256={f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in src.iterdir()},
+    )))
     tar_path = rel_dir / f"tbe-eval-sample-eval-v{version}.tar.gz"
     digest = pack_deterministic_tarball(src, tar_path, archive_root=f"tbe-eval-sample-eval-v{version}")
     (ds_dir / "page.md").write_text("Overview paragraph.\n", encoding="utf-8")
@@ -173,7 +358,8 @@ def _make_eval_fixture(tmp_path: Path, *, sha_override: str | None = None, versi
         f"date: \"2026-12-25\"\n"
         f"summary: A test evaluation dataset.\n"
         f"zero_shadow: true\n"
-        f"canary_guid: \"00000000-0000-0000-0000-000000000000\"\n"
+        f"canary_guid: '{canary}'\n"
+        f"schema_files: {json.dumps(sorted(BUNDLE_FILES))}\n"
         f"license: CC-BY-4.0 / Apache-2.0\n"
         f"versions:\n"
         f"  - version: \"{version}\"\n"
@@ -189,8 +375,6 @@ def _make_eval_fixture(tmp_path: Path, *, sha_override: str | None = None, versi
 
 
 def test_evaluations_manifest_and_sha_verification(tmp_path: Path) -> None:
-    import pytest
-
     assert parse_semver("1.2.3") == (1, 2, 3)
     with pytest.raises(EvaluationError):
         parse_semver("v1.0")
@@ -208,9 +392,43 @@ def test_evaluations_manifest_and_sha_verification(tmp_path: Path) -> None:
         discover_evaluations(bad_dir, require_tarballs=True)
 
 
-def test_evaluations_release_immutability_check(tmp_path: Path) -> None:
-    import pytest
+@pytest.mark.parametrize("before,after", [
+    ("zero_shadow: true", "zero_shadow: 'false'"),
+    ("question_count: 1", "question_count: 2"),
+    ("tbe-eval-sample-eval-canary", "tbe-eval-other-canary"),
+    ("tarball: releases/", "tarball: releases/../"),
+    ("sha256: ", "unrecognised: "),
+])
+def test_evaluations_reject_inconsistent_yaml(tmp_path, before, after):
+    root, _ = _make_eval_fixture(tmp_path)
+    manifest = root / "sample-eval/dataset.yaml"
+    manifest.write_text(manifest.read_text().replace(before, after))
+    with pytest.raises(EvaluationError):
+        discover_evaluations(root, require_tarballs=True)
 
+
+def test_incremental_site_refreshes_evaluation_page_and_links(tmp_path):
+    from test_incremental_site import _make_minimal_content
+    from topology_by_example.site.build import SiteConfig, build_site
+
+    root, archive = _make_eval_fixture(tmp_path)
+    content = tmp_path / "content"
+    _make_minimal_content(content)
+    cfg = SiteConfig(lean_dir=None, monographs_source_dir=None, journal_dir=None,
+                     open_problems_catalogue=None, evaluations_dir=root)
+    out = tmp_path / "site"
+    page = out / "evaluations/sample-eval/index.html"
+    build_site(out, content, cfg, with_sources=False, incremental=True, cache_dir=tmp_path / "cache")
+    assert hashlib.sha256(archive.read_bytes()).hexdigest() in page.read_text()
+    assert (page.parent / archive.name).read_bytes() == archive.read_bytes()
+    assert (page.parent / "sample-eval.bib").is_file()
+    assert (page.parent / "tbe-eval-sample-eval-v1.0.0.bib").is_file()
+    (root / "sample-eval/page.md").write_text("Revised description.")
+    build_site(out, content, cfg, with_sources=False, incremental=True, cache_dir=tmp_path / "cache")
+    assert "Revised description." in page.read_text()
+
+
+def test_evaluations_release_immutability_check(tmp_path: Path) -> None:
     repo = tmp_path / "repo"
     rel = repo / "evaluations" / "demo" / "releases"
     rel.mkdir(parents=True)

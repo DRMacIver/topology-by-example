@@ -4,7 +4,7 @@ Provides composable steps for agent-in-the-loop dataset development:
   export-inputs   Compile live KB JSON, pair_coverage supplemental profiles/clauses,
                   catalogue exclusions, and per-property Lean/prose metadata.
   run             Build (if needed) and invoke ``rust/target/release/tbe-frontier``.
-  typecheck-lean  Batch-typecheck all Lean 4 statements in an exported ``questions.jsonl``.
+  typecheck-lean  Check statements in a release tarball or exported ``questions.jsonl`` against the library.
   pack-tarball    Create a deterministic gzip tarball and print/write its SHA-256 checksum.
   shadow-from-codex  Convert the extracted Codex seed JSON into a ``ShadowOverlay`` JSON file.
 """
@@ -15,66 +15,52 @@ import gzip
 import hashlib
 import io
 import json
-import os
 from pathlib import Path
 import re
 import subprocess
-import sys
 import tarfile
 from typing import Any
 
 from . import REPO_ROOT
 from . import pair_coverage as pc
 from .content import CONDITION_TRANSFERS, Content, load_content
-from .content_lean import LEAN_DIR, _lit, needed_hand_written_modules
 from .open_problems import DEFAULT_CATALOGUE_PATH
 from .query_kb import compile_kb_json
-from .reconstruction import EXISTS, compact, generated_targets, synthesize_existence_prop
+from .reconstruction import compact, generated_targets
 
 BIN_PATH = REPO_ROOT / "rust" / "target" / "release" / "tbe-frontier"
 
 
 def _extract_definition_prose(body: str) -> str:
-    """Extract the opening definition paragraph from a property markdown body."""
-    text = body.strip()
-    m = re.search(r"##\s+Definition\s*\n+(.*?)(?:\n##\s+|\Z)", text, flags=re.DOTALL)
-    chunk = m.group(1).strip() if m else text
-    # Keep up to the first two paragraphs, capped for readability.
-    paras = [p.strip() for p in re.split(r"\n\s*\n", chunk) if p.strip()]
-    out = "\n\n".join(paras[:2])
-    return out
+    """Preserve the whole definition, including rules that span several paragraphs."""
+    match = re.search(r"^##[ \t]+Definition[ \t]*\n(.*?)(?=^##[ \t]|\Z)", body, re.M | re.S)
+    if not match or not match[1].strip():
+        raise ValueError("Property has no Definition section")
+    # Relative links to the site's Markdown sources do not work in the archive.
+    return re.sub(r"\[([^\]]+)\]\([^)]+\.md\)", r"\1", match[1]).strip()
 
 
 def export_property_metadata(content: Content) -> dict[str, dict[str, Any]]:
     """Build per-property prose and Lean 4 metadata keyed by property id."""
     meta: dict[str, dict[str, Any]] = {}
     for pid, prop in sorted(content.properties.items()):
-        lean_pos = ""
-        lean_neg = ""
-        lean_mods: list[str] = []
-        if prop.lean:
-            try:
-                lean_pos = compact(synthesize_existence_prop(content, [(pid, True)])).removeprefix(EXISTS)
-                lean_neg = compact(synthesize_existence_prop(content, [(pid, False)])).removeprefix(EXISTS)
-                expr_text = "\n".join([_lit(content, pid, True, "X"), _lit(content, pid, False, "X")])
-                lean_mods = sorted(set(needed_hand_written_modules(expr_text, LEAN_DIR)))
-            except Exception:
-                lean_pos = ""
-                lean_neg = ""
-                lean_mods = []
-        forms = getattr(prop, "forms", None)
-        phrase_pos = getattr(forms, "predicate", "") if forms else ""
-        phrase_neg = getattr(forms, "negation", "") if forms else ""
+        if not prop.lean:
+            raise ValueError(f"Missing Lean predicate for {pid}")
+        # Parenthesise even when the predicate starts and ends with parentheses.
+        # Its outermost connective can still be a conjunction or an implication.
+        predicate = f"({compact(prop.lean)})"
+        if not (prop.forms and prop.forms.predicate and prop.forms.negation):
+            raise ValueError(f"Missing signed phrases for {pid}")
         meta[pid] = {
             "id": pid,
             "name": prop.name,
-            "definition_prose": _extract_definition_prose(getattr(prop, "body", "")),
-            "lean_expr": prop.lean or "",
-            "lean_pos": lean_pos,
-            "lean_neg": lean_neg,
-            "lean_modules": lean_mods,
-            "phrase_pos": phrase_pos,
-            "phrase_neg": phrase_neg,
+            "definition_prose": _extract_definition_prose(prop.body),
+            "lean_expr": prop.lean,
+            "lean_pos": predicate,
+            "lean_neg": f"¬{predicate}",
+            "lean_modules": ["TopologyByExample"],
+            "phrase_pos": prop.forms.predicate,
+            "phrase_neg": prop.forms.negation,
             "role": prop.role,
         }
     return meta
@@ -92,12 +78,12 @@ def export_extra_pool(content: Content) -> dict[str, Any]:
     if forbidden_dir.is_dir():
         guards = pc.supplemental_rules(variables, profiles, forbidden_dir)
         for _label, clause in guards.get("", ()):
-            extra_clauses.append([(inv_var[abs(l)], l > 0) for l in clause if abs(l) in inv_var])
+            extra_clauses.append([(inv_var[abs(l)], l > 0) for l in clause])
 
     cat_rules: list[tuple[str, list[int]]] = []
     pc.catalogue_evidence(content, variables, profiles, cat_rules)
     for _label, clause in cat_rules:
-        extra_clauses.append([(inv_var[abs(l)], l > 0) for l in clause if abs(l) in inv_var])
+        extra_clauses.append([(inv_var[abs(l)], l > 0) for l in clause])
 
     # Add unconditional study recipes evaluated through pair_coverage.
     study_recipes = pc.recipes(content).get((), set())
@@ -192,12 +178,13 @@ def convert_codex_seed(seed_path: Path, out_path: Path) -> None:
     print(f"converted {len(rules)} rules and {len(spaces)} spaces -> {out_path}", flush=True)
 
 
-def ensure_binary(rebuild: bool = False) -> Path:
-    if rebuild or not BIN_PATH.is_file():
-        subprocess.run(
-            ["cargo", "build", "--release", "--manifest-path", str(REPO_ROOT / "rust" / "Cargo.toml"), "-p", "tbe-frontier"],
-            check=True,
-        )
+def ensure_binary() -> Path:
+    # Let Cargo check the entire dependency graph, including the query engine.
+    subprocess.run(
+        ["cargo", "build", "--locked", "--release", "--manifest-path",
+         str(REPO_ROOT / "rust" / "Cargo.toml"), "-p", "tbe-frontier"],
+        check=True,
+    )
     return BIN_PATH
 
 
@@ -206,6 +193,12 @@ def pack_deterministic_tarball(src_dir: Path, out_tarball: Path, archive_root: s
     if not src_dir.is_dir():
         raise FileNotFoundError(f"source directory not found: {src_dir}")
     root_name = archive_root or src_dir.name
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", root_name):
+        raise ValueError("archive root must be a single directory name")
+    if out_tarball.resolve().is_relative_to(src_dir.resolve()):
+        raise ValueError("the output archive must be outside the source directory")
+    if any(p.is_symlink() for p in src_dir.rglob("*")):
+        raise ValueError("refusing to package symlinks")
     out_tarball.parent.mkdir(parents=True, exist_ok=True)
 
     rel_files = sorted(
@@ -238,52 +231,61 @@ def pack_deterministic_tarball(src_dir: Path, out_tarball: Path, archive_root: s
     return digest
 
 
-def typecheck_questions_lean(questions_jsonl: Path, work_dir: Path, chunk_size: int = 500) -> int:
-    """Generate temporary scratch ``.lean`` files and typecheck every ``lean_statement`` via ``lake env lean``."""
-    work_dir.mkdir(parents=True, exist_ok=True)
-    rows = [json.loads(line) for line in questions_jsonl.read_text(encoding="utf-8").splitlines() if line.strip()]
-    all_imports: set[str] = {"TopologyByExample.OpenProblems.Definitions"}
-    for row in rows:
-        for m in row.get("lean_imports", ()):
-            all_imports.add(m)
-    import_block = "\n".join(f"import {m}" for m in sorted(all_imports))
+def typecheck_questions_lean(
+    questions_jsonl: Path, chunk_size: int = 10_000, *, property_modules: bool = False,
+) -> int:
+    """Check the actual exported propositions against the signed canonical predicates.
 
-    lean_files: list[Path] = []
-    for ci in range(0, len(rows), chunk_size):
-        chunk = rows[ci : ci + chunk_size]
-        lines = [
-            import_block,
-            "",
-            "open Set Filter Topology TopologicalSpace",
-            "open TopologyByExample.CardinalCharacteristics TopologyByExample.SetTheory",
-            "open TopologyByExample.OpenProblems",
-            "open scoped Cardinal",
-            "",
-        ]
-        for row in chunk:
-            name = re.sub(r"[^A-Za-z0-9_]", "_", row["id"])
-            lines.append(f"def check_{name} : Prop :=")
-            lines.append(f"  {row['lean_statement']}")
-            lines.append("")
-        fpath = work_dir / f"check_{ci // chunk_size:03d}.lean"
-        fpath.write_text("\n".join(lines), encoding="utf-8")
-        lean_files.append(fpath)
+    The fixed catalogue checker constructs the reference conjunction from syntax
+    trees. A proof by reflexivity checks both the type and the interpretation of
+    the printed statement, including its grouping and negations.
+    """
+    from .catalogue import chain, claim, run_checks, sign
 
-    failures = 0
-    for fpath in lean_files:
-        res = subprocess.run(
-            ["lake", "env", "lean", str(fpath.resolve())],
-            cwd=REPO_ROOT / "lean",
-            capture_output=True,
-            text=True,
-        )
-        if res.returncode != 0:
-            failures += 1
-            print(f"FAIL {fpath.name}:\n{res.stdout[-2000:]}\n{res.stderr[-2000:]}", file=sys.stderr)
-        else:
-            print(f"OK   {fpath.name}", flush=True)
-    print(f"typechecked {len(rows)} statements across {len(lean_files)} chunks: {failures} failed", flush=True)
-    return 1 if failures else 0
+    if chunk_size < 1:
+        raise ValueError("chunk size must be positive")
+    content = load_content()
+    checks = []
+    if questions_jsonl.name.endswith(".tar.gz"):
+        from .evaluations import read_bundle
+
+        manifest, files = read_bundle(questions_jsonl)
+        meta = export_property_metadata(content)
+        for p in json.loads(files["properties.json"]):
+            if p != meta.get(p["id"]):
+                raise ValueError(f"{p['id']}: glossary does not match the signed predicate and prose")
+        pin = json.loads((REPO_ROOT / "lean/lake-manifest.json").read_text())
+        rev = next(pkg["rev"] for pkg in pin["packages"] if pkg["name"] == "mathlib")
+        if manifest["mathlib_rev"] != rev:
+            raise ValueError("release refers to a different Mathlib revision")
+        data = files["questions.jsonl"]
+    else:
+        data = questions_jsonl.read_bytes()
+    predicates = set()
+    for line in data.splitlines():
+        row = json.loads(line)
+        if row["lean_imports"] != ["TopologyByExample"]:
+            raise ValueError(f"{row['id']}: unexpected Lean imports")
+        terms = []
+        for literal in row["literals"]:
+            predicate = content.properties[literal.removeprefix("~")].lean
+            predicates.add(predicate)
+            terms.append(sign(not literal.startswith("~"), predicate))
+        expected = ["existsSpace", chain("and", terms)]
+        checks.append(claim(row["id"], [], ["=", row["lean_statement"], expected], "rfl"))
+    imports = ["TopologyByExample"]
+    if property_modules:
+        from .content_lean import needed_hand_written_modules
+
+        imports = ["TopologyByExample.Prelude", *needed_hand_written_modules(
+            "\n".join(sorted(predicates)), include_core_instances=False,
+        )]
+    if not checks:
+        raise ValueError("no questions to check")
+    for start in range(0, len(checks), chunk_size):
+        run_checks(checks[start : start + chunk_size], imports)
+    print(f"Checked {len(checks)} exported statements against their signed predicates.")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -298,13 +300,14 @@ def main(argv: list[str] | None = None) -> int:
     p_conv.add_argument("--out", type=Path, required=True)
 
     p_run = sub.add_parser("run")
-    p_run.add_argument("--rebuild", action="store_true")
+    p_run.add_argument("--rebuild", action="store_true", help=argparse.SUPPRESS)
     p_run.add_argument("args", nargs=argparse.REMAINDER)
 
     p_tc = sub.add_parser("typecheck-lean")
-    p_tc.add_argument("--questions", type=Path, required=True)
-    p_tc.add_argument("--work-dir", type=Path, default=REPO_ROOT / "work" / "frontier-dataset" / "lean_check")
-    p_tc.add_argument("--chunk-size", type=int, default=500)
+    p_tc.add_argument("--questions", type=Path, required=True, help="questions.jsonl or release .tar.gz")
+    p_tc.add_argument("--property-modules", action="store_true",
+                      help="use the individual definition modules for a partial local build")
+    p_tc.add_argument("--chunk-size", type=int, default=10_000)
 
     p_pack = sub.add_parser("pack-tarball")
     p_pack.add_argument("--dir", type=Path, required=True)
@@ -317,13 +320,15 @@ def main(argv: list[str] | None = None) -> int:
     elif args.cmd == "shadow-from-codex":
         convert_codex_seed(args.seed, args.out)
     elif args.cmd == "run":
-        exe = ensure_binary(rebuild=args.rebuild)
+        exe = ensure_binary()
         fwd = list(args.args)
         if fwd and fwd[0] == "--":
             fwd = fwd[1:]
         return subprocess.run([str(exe), *fwd]).returncode
     elif args.cmd == "typecheck-lean":
-        return typecheck_questions_lean(args.questions, args.work_dir, chunk_size=args.chunk_size)
+        return typecheck_questions_lean(
+            args.questions, chunk_size=args.chunk_size, property_modules=args.property_modules,
+        )
     elif args.cmd == "pack-tarball":
         digest = pack_deterministic_tarball(args.dir, args.out, archive_root=args.archive_root)
         print(f"{digest}  {args.out}")
