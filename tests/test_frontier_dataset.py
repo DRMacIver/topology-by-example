@@ -101,6 +101,42 @@ def test_lean_check_compares_the_export_to_independent_predicates(tmp_path, monk
     ], "rfl")]
 
 
+def test_audit_uses_release_and_lean_verdicts(tmp_path, monkeypatch):
+    from topology_by_example import catalogue, frontier_dataset
+
+    path = tmp_path / "questions.jsonl"
+    key = [dict(blind_id=i, order_rank=5-i, literals=[f"p{i}", "~q"]) for i in range(1, 5)]
+    path.write_text("".join(json.dumps(dict(row, lean_statement=f"Goal{row['order_rank']}")) + "\n"
+                            for row in reversed(key)))
+    ratings = [
+        dict(blind_id=4, answer="UNSOLVED"),
+        dict(blind_id=2, answer="NO", lean_proof="bad", verified=True),
+        dict(blind_id=1, answer="YES", lean_proof="good", verified=False),
+        dict(blind_id=3, answer="INDEPENDENT", lean_proof="incomplete"),
+    ]
+
+    def check(checks, modules, mode):
+        assert mode == "probe" and modules == ["TopologyByExample"]
+        assert checks == [
+            catalogue.claim("1", [], "Goal4", "good"),
+            catalogue.claim("2", [], ["not", "Goal3"], "bad"),
+            catalogue.claim("3", [], ["apply", "Nonempty", [
+                "apply", "TopologyByExample.Forcing.IndependentOfZFC", "Goal2",
+            ]], "incomplete"),
+        ]
+        return {"1": None}
+
+    monkeypatch.setattr(catalogue, "run_checks", check)
+    verdicts = frontier_dataset.verify_answers(path, key, ratings, [])
+    assert [r["verified"] for r in verdicts] == [True, False, False, False]
+    assert [r["proof_supplied"] for r in verdicts] == [True, True, True, False]
+    with pytest.raises(ValueError, match="one rating"):
+        frontier_dataset.verify_answers(path, key, ratings[:-1] + ratings[:1], [])
+    key[0]["literals"] = ["p1", "q"]
+    with pytest.raises(ValueError, match="does not match"):
+        frontier_dataset.verify_answers(path, key, ratings, [])
+
+
 def test_pack_equiv3_queries_layout() -> None:
     fc = _load_frontier_closure()
     props = ["p0", "p1", "p2", "p3"]

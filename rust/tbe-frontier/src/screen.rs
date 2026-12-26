@@ -183,6 +183,7 @@ pub fn is_clean_unknown(res: &QueryResult) -> (&'static str, bool) {
         QueryResult::Independent { .. } => ("independent", false),
         QueryResult::Unknown {
             conditional,
+            conditional_matches,
             conditional_incomplete,
             matches_incomplete,
             impact,
@@ -190,7 +191,7 @@ pub fn is_clean_unknown(res: &QueryResult) -> (&'static str, bool) {
         } => {
             if *conditional_incomplete || *matches_incomplete || impact.incomplete {
                 ("incomplete", false)
-            } else if !conditional.is_empty() {
+            } else if !conditional.is_empty() || !conditional_matches.is_empty() {
                 ("conditional", false)
             } else if !impact.if_yes.is_empty() || !impact.if_no.is_empty() {
                 ("impact", false)
@@ -960,6 +961,22 @@ mod tests {
         ImplicationDef, KnowledgeBase, OperatorDef, PropForms, PropertyDef, SpaceDef,
         TransferClause, TransferDef, TransferLit, KB_VERSION,
     };
+
+    #[test]
+    fn conditional_match_excludes_an_otherwise_unknown_query() {
+        // Witness collection and the axiom sweep are separate searches.
+        let mut row = serde_json::json!({
+            "status": "unknown", "canonical_query": "exists(x, a(x) & b(x))",
+            "base_axioms": [], "conditional": [], "note": "",
+            "impact": {"if_yes": [], "if_no": []}
+        });
+        let verdict = |row| is_clean_unknown(&serde_json::from_value(row).unwrap());
+        assert_eq!(verdict(row.clone()), ("clean", true));
+        row["conditional_matches"] = serde_json::json!([{
+            "assignments": [["x", "s"]], "axioms": ["ch"]
+        }]);
+        assert_eq!(verdict(row), ("conditional", false));
+    }
 
     #[test]
     fn detects_operator_image_contradiction_and_clusters_core() {

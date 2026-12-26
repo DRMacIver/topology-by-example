@@ -5,6 +5,7 @@ Provides composable steps for agent-in-the-loop dataset development:
                   catalogue exclusions, and per-property Lean/prose metadata.
   run             Build (if needed) and invoke ``rust/target/release/tbe-frontier``.
   typecheck-lean  Check statements in a release tarball or exported ``questions.jsonl`` against the library.
+  verify-answers  Check trusted, handwritten proof attempts against a blinded draw.
   pack-tarball    Create a deterministic gzip tarball and print/write its SHA-256 checksum.
   shadow-from-codex  Convert the extracted Codex seed JSON into a ``ShadowOverlay`` JSON file.
 """
@@ -288,6 +289,51 @@ def typecheck_questions_lean(
     return 0
 
 
+def verify_answers(questions: Path, key: list[dict], ratings: list[dict], modules: list[str]) -> list[dict]:
+    """Score trusted Lean proof terms against the release, independently of the raw answers.
+
+    The key links blind IDs to the signed conditions and ranks. Only the released
+    statement determines the proof obligation. Never use a supplied verification flag.
+    As with the catalogue, review proof terms before running Lean on them.
+    """
+    from .catalogue import claim, run_checks
+    from .evaluations import read_bundle
+
+    data = (read_bundle(questions)[1]["questions.jsonl"]
+            if questions.name.endswith(".tar.gz") else questions.read_bytes())
+    rows = [json.loads(line) for line in data.splitlines()]
+    by_id = {r["blind_id"]: r for r in ratings}
+    if (not key or len(key) != len(ratings) or len(by_id) != len(key)
+            or any(type(r["blind_id"]) is not int for r in key + ratings)
+            or {r["blind_id"] for r in key} != by_id.keys()
+            or len({r["order_rank"] for r in key}) != len(key)):
+        raise ValueError("expected one rating per distinct draw")
+    results, checks = [], []
+    for item in key:
+        bid, rank = item["blind_id"], item["order_rank"]
+        if not 1 <= rank <= len(rows):
+            raise ValueError(f"invalid release rank for blind ID {bid}")
+        row = rows[rank - 1]
+        if rank != row["order_rank"] or item["literals"] != row["literals"]:
+            raise ValueError(f"draw does not match the release for blind ID {bid}")
+        answer = by_id[bid]["answer"]
+        proof = by_id[bid].get("lean_proof")
+        if answer not in {"YES", "NO", "INDEPENDENT", "UNSOLVED"} or (proof and answer == "UNSOLVED"):
+            raise ValueError(f"invalid answer for blind ID {bid}")
+        results.append(dict(blind_id=bid, answer=answer, proof_supplied=bool(proof)))
+        if proof:
+            target = row["lean_statement"]
+            if answer == "NO":
+                target = ["not", target]
+            elif answer == "INDEPENDENT":
+                target = ["apply", "Nonempty", ["apply", "TopologyByExample.Forcing.IndependentOfZFC", target]]
+            checks.append(claim(str(bid), [], target, proof))
+    passed = run_checks(checks, modules or ["TopologyByExample"], mode="probe")
+    for result in results:
+        result["verified"] = str(result["blind_id"]) in passed
+    return results
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -309,6 +355,13 @@ def main(argv: list[str] | None = None) -> int:
                       help="use the individual definition modules for a partial local build")
     p_tc.add_argument("--chunk-size", type=int, default=10_000)
 
+    p_answers = sub.add_parser("verify-answers", help="check reviewed Lean proof attempts for a blind draw")
+    p_answers.add_argument("--questions", type=Path, required=True)
+    p_answers.add_argument("--key", type=Path, required=True)
+    p_answers.add_argument("--ratings", type=Path, required=True, help="trusted JSON with optional lean_proof terms")
+    p_answers.add_argument("--module", action="append", default=[], help="compiled Lean module (repeatable)")
+    p_answers.add_argument("--out", type=Path, required=True)
+
     p_pack = sub.add_parser("pack-tarball")
     p_pack.add_argument("--dir", type=Path, required=True)
     p_pack.add_argument("--out", type=Path, required=True)
@@ -329,6 +382,11 @@ def main(argv: list[str] | None = None) -> int:
         return typecheck_questions_lean(
             args.questions, chunk_size=args.chunk_size, property_modules=args.property_modules,
         )
+    elif args.cmd == "verify-answers":
+        results = verify_answers(args.questions, json.loads(args.key.read_bytes()),
+                                 json.loads(args.ratings.read_bytes()), args.module)
+        args.out.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
+        print(f"Lean verified {sum(r['verified'] for r in results)} of {len(results)} reviewed items.")
     elif args.cmd == "pack-tarball":
         digest = pack_deterministic_tarball(args.dir, args.out, archive_root=args.archive_root)
         print(f"{digest}  {args.out}")

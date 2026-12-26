@@ -62,7 +62,7 @@ def draw(args, portfolio):
     batches = [[] for _ in range(READERS)]
     for bid, (s, reader, row) in enumerate(sample, 1):
         lits = [("~" if lit % 2 else "") + prop_ids[lit // 2] for lit in row["lits"]]
-        key.append(dict(blind_id=bid, stratum=s, reader=reader + 1, **row))
+        key.append(dict(blind_id=bid, stratum=s, reader=reader + 1, literals=lits, **row))
         batches[reader].append(dict(blind_id=bid, literals=lits))
     args.out.mkdir(parents=True, exist_ok=False)
     for i, batch in enumerate(batches, 1):
