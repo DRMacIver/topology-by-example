@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11328
+resolution: disproved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.noUncountableCellularityOfFg
+points: 10
+notes: >-
+  Finite generation in degree zero bounds the number of path components.
+  In an extremally disconnected space, disjoint open sets have disjoint
+  clopen closures, so each connected component can meet at most one member
+  of a disjoint family of open sets. Every such family of nonempty sets is finite.

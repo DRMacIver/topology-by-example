@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11421
+resolution: disproved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.locallyCountableFgBasicallyDisconnected
+points: 10
+notes: >-
+  A path in a locally countable space has countable image by compactness.
+  Its image under any continuous real function is a point. Finite generation
+  in degree zero then makes every continuous real image finite, so every
+  cozero set is clopen.
