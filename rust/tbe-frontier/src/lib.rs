@@ -8,6 +8,7 @@ pub mod export;
 pub mod mine;
 pub mod ops;
 pub mod pool;
+pub mod score;
 pub mod screen;
 pub mod select;
 pub mod shadow;

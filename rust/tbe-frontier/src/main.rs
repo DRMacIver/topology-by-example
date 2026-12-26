@@ -7,7 +7,7 @@ use tbe_frontier::audit::{draw_blind_sample, summarize_audit, AuditDraw, AuditRa
 use tbe_frontier::dag::{build_dag, ReachabilityDag};
 use tbe_frontier::export::{export_bundle, verify_bundle, ExportConfig, PropertyExportMeta};
 use tbe_frontier::mine::{filter_mined, mine_combined, ClosureFilter, MineFilter, MinedGaps};
-use tbe_frontier::pool::{build_pool, BuiltPool, ExtraPoolInput};
+use tbe_frontier::pool::{build_pool, exact_closure, solver_from_clauses, BuiltPool, ExtraPoolInput};
 use tbe_frontier::screen::{
     merge_reserves, screen_triples, ScreenConfig, ScreenedReserve, DEFAULT_FIXED_BASE_SPACES,
 };
@@ -306,6 +306,66 @@ fn run() -> Result<(), String> {
                 save_bin(&out_path, &res)?;
             }
         }
+        "reserves-to-mined" => {
+            let reserves_arg = get_arg(rest, "--reserves").ok_or("missing --reserves r1.bin,r2.bin,...")?;
+            let out_path = get_arg(rest, "--out").ok_or("missing --out")?;
+            let mut kb_fingerprint = String::new();
+            let mut zero_shadow = true;
+            let mut ref_props: Option<Vec<String>> = None;
+            let mut prop_to_idx: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
+            let mut seen = std::collections::HashSet::<Vec<u16>>::new();
+            let mut queries: Vec<Vec<u16>> = Vec::new();
+            let mut by_arity: BTreeMap<usize, tbe_frontier::mine::ArityStats> = BTreeMap::new();
+            for p in reserves_arg.split(',').map(str::trim).filter(|s| !s.is_empty()) {
+                let r: ScreenedReserve = load_bin(p)?;
+                if ref_props.is_none() {
+                    kb_fingerprint = r.kb_fingerprint.clone();
+                    zero_shadow = r.zero_shadow;
+                    for (i, pid) in r.prop_ids.iter().enumerate() {
+                        prop_to_idx.insert(pid.clone(), i);
+                    }
+                    ref_props = Some(r.prop_ids.clone());
+                } else {
+                    zero_shadow = zero_shadow && r.zero_shadow;
+                }
+                for t in &r.triples {
+                    let mut remapped = Vec::with_capacity(t.lits.len());
+                    let mut ok = true;
+                    for &lc in &t.lits {
+                        let pid = &r.prop_ids[(lc >> 1) as usize];
+                        if let Some(&ni) = prop_to_idx.get(pid) {
+                            remapped.push(((ni << 1) | ((lc & 1) as usize)) as u16);
+                        } else {
+                            ok = false;
+                            break;
+                        }
+                    }
+                    if !ok {
+                        continue;
+                    }
+                    remapped.sort_unstable();
+                    if seen.insert(remapped.clone()) {
+                        let st = by_arity.entry(remapped.len()).or_default();
+                        st.raw_minimal += 1;
+                        st.passed_zero_compat += 1;
+                        st.sat += 1;
+                        st.after_excl += 1;
+                        queries.push(remapped);
+                    }
+                }
+            }
+            let n_props = ref_props.as_ref().map(|v| v.len()).unwrap_or(0);
+            let out = MinedGaps {
+                kb_fingerprint,
+                zero_shadow,
+                n_props,
+                n_profiles: 0,
+                by_arity,
+                queries,
+            };
+            eprintln!("reserves-to-mined: {} unique queries (n_props={n_props})", out.queries.len());
+            save_bin(&out_path, &out)?;
+        }
         "merge-reserves" => {
             let reserves_arg = get_arg(rest, "--reserves").ok_or("missing --reserves r1.bin,r2.bin,...")?;
             let out_path = get_arg(rest, "--out").ok_or("missing --out")?;
@@ -431,6 +491,15 @@ fn run() -> Result<(), String> {
             }
             if has_flag(rest, "--tiered-1miss") {
                 cfg.tiered_1miss = true;
+            }
+            if let Some(p) = get_arg(rest, "--model-json") {
+                cfg.model_json = Some(p);
+            }
+            if let Some(v) = get_arg(rest, "--min-p-unsolved").and_then(|s| s.parse().ok()) {
+                cfg.min_p_unsolved = Some(v);
+            }
+            if let Some(w) = get_arg(rest, "--w-p-unsolved").and_then(|s| s.parse().ok()) {
+                cfg.w_p_unsolved = w;
             }
             if let Some(s) = get_arg(rest, "--seed").and_then(|s| s.parse().ok()) {
                 cfg.seed = s;
@@ -590,6 +659,24 @@ fn run() -> Result<(), String> {
                 "verified {} v{}: {} questions, zero_shadow={}",
                 man.dataset_id, man.version, man.question_count, man.zero_shadow
             );
+        }
+        "dump-closures" => {
+            let pool_path = get_arg(rest, "--pool").ok_or("missing --pool")?;
+            let queries_path = get_arg(rest, "--queries").ok_or("missing --queries")?;
+            let out_path = get_arg(rest, "--out").ok_or("missing --out")?;
+            let pool: BuiltPool = load_bin(&pool_path)?;
+            let queries: Vec<Vec<u16>> = load_json(&queries_path)?;
+            let n_props = pool.prop_ids.len();
+            let mut sat = solver_from_clauses(n_props, &pool.zfc_clauses);
+            let mut out: Vec<Option<Vec<u16>>> = Vec::with_capacity(queries.len());
+            for q in &queries {
+                let cl = exact_closure(&mut sat, n_props, q)
+                    .map(|bits| bits.iter_ones().map(|i| i as u16).collect());
+                out.push(cl);
+            }
+            save_json(&out_path, &out)?;
+            let ok = out.iter().filter(|x| x.is_some()).count();
+            eprintln!("dump-closures: {ok}/{} satisfiable -> {out_path}", queries.len());
         }
         _ => return Err(format!("Unknown subcommand: {cmd}")),
     }

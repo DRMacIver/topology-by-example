@@ -12,7 +12,11 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
 
-pub const DEFAULT_CANARY: &str = "tbe-eval-frontier-triples-canary:7a9f3e21-4c8b-4d1a-9e6f-2b5c8d0a1f3e\n";
+pub const CANARY_UUID: &str = "7a9f3e21-4c8b-4d1a-9e6f-2b5c8d0a1f3e";
+
+pub fn canary_for_slug(slug: &str) -> String {
+    format!("tbe-eval-{slug}-canary:{CANARY_UUID}\n")
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PropertyExportMeta {
@@ -282,8 +286,9 @@ pub fn export_bundle(
         commit = cfg.git_commit,
     );
 
+    let canary = canary_for_slug(&cfg.slug);
     let files: Vec<(&str, Vec<u8>)> = vec![
-        ("CANARY.txt", DEFAULT_CANARY.as_bytes().to_vec()),
+        ("CANARY.txt", canary.into_bytes()),
         ("CITATION.bib", citation.into_bytes()),
         ("LICENSE", license.as_bytes().to_vec()),
         ("README.md", readme.into_bytes()),
@@ -372,6 +377,14 @@ mod tests {
         assert_eq!(
             sha256_hex(b""),
             "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        );
+    }
+
+    #[test]
+    fn canary_uses_slug() {
+        assert_eq!(
+            canary_for_slug("frontier-questions"),
+            "tbe-eval-frontier-questions-canary:7a9f3e21-4c8b-4d1a-9e6f-2b5c8d0a1f3e\n"
         );
     }
 }
