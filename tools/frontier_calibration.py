@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["numpy>=1.26", "scikit-learn>=1.4"]
+# dependencies = ["numpy==2.3.5", "scipy==1.17.0", "scikit-learn==1.8.0"]
 # ///
 """Fit the frontier selector on blinded attempts, or assess it on a fresh draw.
 
@@ -202,6 +202,7 @@ def wilson(successes, n):
 def assess(items, labels):
     """Audit equal allocations to equal-sized score strata on the frozen portfolio."""
     import numpy as np
+    from scipy.special import expit, logit
     from sklearn.metrics import brier_score_loss, log_loss, roc_auc_score
 
     if "verified_solve" not in labels:
@@ -228,10 +229,14 @@ def assess(items, labels):
 
     # Resubstitution diagnostics only. Do not use the validation draw to reselect.
     if len(set(y)) == 2:
-        slope, intercept = platt(np.log(pred / (1 - pred)), y)
+        logits = logit(pred)
+        slope, intercept = platt(logits, y)
+        recalibrated = expit(slope * logits + intercept)
+        fitted_brier = float(brier_score_loss(y, recalibrated))
+        fitted_loss = float(log_loss(y, recalibrated))
         auc = float(roc_auc_score(y, pred))
     else:
-        slope = intercept = auc = None
+        slope = intercept = auc = fitted_brier = fitted_loss = None
     total = summary(np.ones(len(y), dtype=bool))
     return {
         **total,
@@ -243,6 +248,8 @@ def assess(items, labels):
         "auc": auc,
         "platt_slope": slope,
         "platt_intercept": intercept,
+        "platt_in_sample_brier": fitted_brier,
+        "platt_in_sample_log_loss": fitted_loss,
     }
 
 

@@ -5,7 +5,7 @@ use crate::bitset::ProfileColumns;
 use crate::dag::{antichain_for_mask, ReachabilityDag};
 use crate::pool::{exact_closure, solver_from_clauses, BuiltPool};
 use crate::score::CompiledScorer;
-use crate::screen::{query_triple_clean, ScreenedReserve};
+use crate::screen::{query_triple_clean, ScreenedReserve, ScreenedTriple};
 use rayon::prelude::*;
 use rustc_hash::{FxHashMap, FxHashSet};
 use serde::{Deserialize, Serialize};
@@ -52,6 +52,12 @@ pub struct SelectConfig {
     pub max_arity: Option<usize>,
     /// Hard cap per MinHash bucket (`0` = unlimited).
     pub bucket_cap: usize,
+    /// Limit concentrations around a property or pair of properties, ignoring signs.
+    /// Both limits are optional (`0` = unlimited).
+    #[serde(default)]
+    pub property_cap: usize,
+    #[serde(default)]
+    pub pair_cap: usize,
     pub tournament_k: usize,
     pub w_near: f64,
     pub w_cone: f64,
@@ -94,6 +100,8 @@ impl Default for SelectConfig {
             min_arity: None,
             max_arity: None,
             bucket_cap: 10,
+            property_cap: 0,
+            pair_cap: 0,
             tournament_k: 3,
             w_near: 1.0,
             w_cone: 1.0,
@@ -193,6 +201,52 @@ pub fn hold_out(
     Ok(components)
 }
 
+/// Use the same limits during the tournament, backfill and final verification.
+/// Distinct near-witness sets can still share the same mining anchors.
+#[derive(Default)]
+struct Occupancy {
+    bands: [FxHashMap<u32, usize>; 4],
+    properties: FxHashMap<u16, usize>,
+    pairs: FxHashMap<(u16, u16), usize>,
+}
+
+fn property_pairs(lits: &[u16]) -> impl Iterator<Item = (u16, u16)> + '_ {
+    // Mined queries are in increasing property order.
+    lits.iter()
+        .enumerate()
+        .flat_map(|(i, &a)| lits[i + 1..].iter().map(move |&b| (a / 2, b / 2)))
+}
+
+impl Occupancy {
+    fn fits(&self, cfg: &SelectConfig, t: &ScreenedTriple, buckets: &[u32; 4]) -> bool {
+        (cfg.bucket_cap == 0
+            || self
+                .bands
+                .iter()
+                .zip(buckets)
+                .all(|(counts, b)| counts.get(b).copied().unwrap_or(0) < cfg.bucket_cap))
+            && (cfg.property_cap == 0
+                || t.lits.iter().all(|&l| {
+                    self.properties.get(&(l / 2)).copied().unwrap_or(0) < cfg.property_cap
+                }))
+            && (cfg.pair_cap == 0
+                || property_pairs(&t.lits)
+                    .all(|p| self.pairs.get(&p).copied().unwrap_or(0) < cfg.pair_cap))
+    }
+
+    fn add(&mut self, t: &ScreenedTriple, buckets: &[u32; 4]) {
+        for (counts, &b) in self.bands.iter_mut().zip(buckets) {
+            *counts.entry(b).or_default() += 1;
+        }
+        for &l in &t.lits {
+            *self.properties.entry(l / 2).or_default() += 1;
+        }
+        for pair in property_pairs(&t.lits) {
+            *self.pairs.entry(pair).or_default() += 1;
+        }
+    }
+}
+
 /// Check the selected rows themselves. Stored metrics are descriptive and cannot
 /// stand in for the pool, graph, or the actual questions after backfill.
 pub fn verify_portfolio(
@@ -218,7 +272,7 @@ pub fn verify_portfolio(
     let (scores, _) = load_scores_for_cfg(reserve, cfg)?;
     let (mask, _, _) = build_eligible_mask_with_scores(reserve, dag, cfg, scores.as_deref());
     let buckets = compute_minhash_buckets(reserve, pool.profiles.len(), cfg.seed);
-    let mut occupancy = FxHashMap::default();
+    let mut occupancy = Occupancy::default();
     let mut components = Vec::with_capacity(pf.items.len());
     for (rank, item) in pf.items.iter().enumerate() {
         let i = item.reserve_index;
@@ -254,13 +308,10 @@ pub fn verify_portfolio(
                 return Err(format!("model score mismatch at rank {}", rank + 1));
             }
         }
-        for (band, &bucket) in buckets[i].iter().enumerate() {
-            let count = occupancy.entry((band, bucket)).or_insert(0usize);
-            *count += 1;
-            if cfg.bucket_cap > 0 && *count > cfg.bucket_cap {
-                return Err(format!("bucket cap exceeded at rank {}", rank + 1));
-            }
+        if !occupancy.fits(cfg, t, &buckets[i]) {
+            return Err(format!("diversity cap exceeded at rank {}", rank + 1));
         }
+        occupancy.add(t, &buckets[i]);
         components.push(item.component);
     }
     if count_comparable_pairs(dag, &components) != 0 {
@@ -498,20 +549,7 @@ pub fn compute_metrics(
     let distinct_sccs = sccs.iter().copied().collect::<FxHashSet<_>>().len();
     let comparable_pairs = count_comparable_pairs(dag, &sccs);
 
-    let mut max_bucket = 0usize;
-    for band in 0..4 {
-        let mut bc: FxHashMap<u32, usize> = FxHashMap::default();
-        for &i in selected {
-            let c = bc.entry(buckets[i][band]).or_insert(0);
-            *c += 1;
-            if *c > max_bucket {
-                max_bucket = *c;
-            }
-        }
-    }
-
-    let mut prop_freq = vec![0usize; n_props];
-    let mut pair_freq: FxHashMap<(usize, usize), usize> = FxHashMap::default();
+    let mut counts = Occupancy::default();
     let mut arity_counts: BTreeMap<usize, usize> = BTreeMap::new();
     let mut zero_1miss = 0usize;
     let mut zero_compat_any = 0usize;
@@ -520,17 +558,7 @@ pub fn compute_metrics(
     for &i in selected {
         let t = &reserve.triples[i];
         *arity_counts.entry(t.lits.len()).or_insert(0) += 1;
-        let ps: Vec<usize> = t.lits.iter().map(|&l| (l >> 1) as usize).collect();
-        for &p in &ps {
-            prop_freq[p] += 1;
-        }
-        for a in 0..ps.len() {
-            for b in (a + 1)..ps.len() {
-                *pair_freq
-                    .entry((ps[a].min(ps[b]), ps[a].max(ps[b])))
-                    .or_insert(0) += 1;
-            }
-        }
+        counts.add(t, &buckets[i]);
         if t.compat_named_1miss == 0 {
             zero_1miss += 1;
         }
@@ -544,9 +572,16 @@ pub fn compute_metrics(
             ge98 += 1;
         }
     }
-    let prop_coverage = prop_freq.iter().filter(|&&c| c > 0).count();
-    let max_prop_freq = prop_freq.into_iter().max().unwrap_or(0);
-    let max_pair_freq = pair_freq.values().copied().max().unwrap_or(0);
+    let prop_coverage = counts.properties.len();
+    let max_bucket = counts
+        .bands
+        .iter()
+        .flat_map(|band| band.values())
+        .copied()
+        .max()
+        .unwrap_or(0);
+    let max_prop_freq = counts.properties.values().copied().max().unwrap_or(0);
+    let max_pair_freq = counts.pairs.values().copied().max().unwrap_or(0);
 
     // Sample up to 25,000 random pairs for near-witness Jaccard distribution.
     let mut jacc = Vec::new();
@@ -868,24 +903,8 @@ pub fn select_portfolio(
     let mut near_w = vec![0.0f64; pool.profiles.len()];
     let mut down_w = vec![0.0f64; dag.n_sccs];
     let mut up_w = vec![0.0f64; dag.n_sccs];
-    let mut bcounts: [FxHashMap<u32, usize>; 4] = [
-        FxHashMap::default(),
-        FxHashMap::default(),
-        FxHashMap::default(),
-        FxHashMap::default(),
-    ];
-
-    let fits = |idx: usize, bc: &[FxHashMap<u32, usize>; 4]| -> bool {
-        if cfg.bucket_cap == 0 {
-            return true;
-        }
-        for band in 0..4 {
-            if bc[band].get(&buckets[idx][band]).copied().unwrap_or(0) >= cfg.bucket_cap {
-                return false;
-            }
-        }
-        true
-    };
+    let mut counts = Occupancy::default();
+    let fits = |idx: usize, used: &Occupancy| used.fits(cfg, &reserve.triples[idx], &buckets[idx]);
 
     let score = |idx: usize, nw: &[f64], dw: &[f64], uw: &[f64]| -> f64 {
         let t = &reserve.triples[idx];
@@ -934,36 +953,31 @@ pub fn select_portfolio(
         s
     };
 
-    let commit = |idx: usize,
-                  nw: &mut [f64],
-                  dw: &mut [f64],
-                  uw: &mut [f64],
-                  bc: &mut [FxHashMap<u32, usize>; 4]| {
-        let t = &reserve.triples[idx];
-        if cfg.w_near != 0.0 && !t.narrow_near.is_empty() {
-            let h = 1.0 / (t.narrow_near.len() as f64).sqrt();
-            for &pi in &t.narrow_near {
-                if let Some(v) = nw.get_mut(pi as usize) {
-                    *v += h;
+    let commit =
+        |idx: usize, nw: &mut [f64], dw: &mut [f64], uw: &mut [f64], used: &mut Occupancy| {
+            let t = &reserve.triples[idx];
+            if cfg.w_near != 0.0 && !t.narrow_near.is_empty() {
+                let h = 1.0 / (t.narrow_near.len() as f64).sqrt();
+                for &pi in &t.narrow_near {
+                    if let Some(v) = nw.get_mut(pi as usize) {
+                        *v += h;
+                    }
                 }
             }
-        }
-        if cfg.w_cone != 0.0 {
-            let c = dag.comp_of[idx] as usize;
-            let ds = &dag.down_indices[dag.down_indptr[c]..dag.down_indptr[c + 1]];
-            let us = &dag.up_indices[dag.up_indptr[c]..dag.up_indptr[c + 1]];
-            let z = 1.0 / (1.0 + ds.len() as f64 + us.len() as f64).sqrt();
-            for &v in ds {
-                dw[v as usize] += z;
+            if cfg.w_cone != 0.0 {
+                let c = dag.comp_of[idx] as usize;
+                let ds = &dag.down_indices[dag.down_indptr[c]..dag.down_indptr[c + 1]];
+                let us = &dag.up_indices[dag.up_indptr[c]..dag.up_indptr[c + 1]];
+                let z = 1.0 / (1.0 + ds.len() as f64 + us.len() as f64).sqrt();
+                for &v in ds {
+                    dw[v as usize] += z;
+                }
+                for &v in us {
+                    uw[v as usize] += z;
+                }
             }
-            for &v in us {
-                uw[v as usize] += z;
-            }
-        }
-        for band in 0..4 {
-            *bc[band].entry(buckets[idx][band]).or_insert(0) += 1;
-        }
-    };
+            used.add(t, &buckets[idx]);
+        };
 
     let k = cfg.tournament_k.max(1);
     let mut selected = Vec::with_capacity(cfg.target_n);
@@ -975,11 +989,10 @@ pub fn select_portfolio(
         let mut off = 0usize;
 
         while selected.len() < cfg.target_n {
-            batch.retain(|&idx| fits(idx, &bcounts));
             while off < candidates.len() && batch.len() < k {
                 let idx = candidates[off];
                 off += 1;
-                if fits(idx, &bcounts) {
+                if fits(idx, &counts) {
                     batch.push(idx);
                 }
             }
@@ -997,7 +1010,7 @@ pub fn select_portfolio(
             }
             let chosen = batch.swap_remove(best_pos);
             deferred.extend(batch.drain(..));
-            commit(chosen, &mut near_w, &mut down_w, &mut up_w, &mut bcounts);
+            commit(chosen, &mut near_w, &mut down_w, &mut up_w, &mut counts);
             selected.push(chosen);
         }
         deferred_tiers.push(deferred);
@@ -1014,8 +1027,8 @@ pub fn select_portfolio(
             if selected.len() >= cfg.target_n {
                 break;
             }
-            if fits(idx, &bcounts) {
-                commit(idx, &mut near_w, &mut down_w, &mut up_w, &mut bcounts);
+            if fits(idx, &counts) {
+                commit(idx, &mut near_w, &mut down_w, &mut up_w, &mut counts);
                 selected.push(idx);
             }
         }
@@ -1148,16 +1161,9 @@ pub fn deep_verify_and_backfill(
     };
 
     let mut used_sccs: FxHashSet<u32> = kept.iter().map(|&i| dag.comp_of[i]).collect();
-    let mut bcounts: [FxHashMap<u32, usize>; 4] = [
-        FxHashMap::default(),
-        FxHashMap::default(),
-        FxHashMap::default(),
-        FxHashMap::default(),
-    ];
+    let mut counts = Occupancy::default();
     for &i in &kept {
-        for band in 0..4 {
-            *bcounts[band].entry(buckets[i][band]).or_insert(0) += 1;
-        }
+        counts.add(&reserve.triples[i], &buckets[i]);
     }
 
     let backfill_orders: Vec<Vec<usize>> = match &tier_allows {
@@ -1212,11 +1218,7 @@ pub fn deep_verify_and_backfill(
             if tier_allows.is_some() && used_sccs.contains(&c) {
                 continue;
             }
-            if cfg.bucket_cap > 0
-                && (0..4).any(|b| {
-                    bcounts[b].get(&buckets[idx][b]).copied().unwrap_or(0) >= cfg.bucket_cap
-                })
-            {
+            if !counts.fits(cfg, &reserve.triples[idx], &buckets[idx]) {
                 continue;
             }
             if !query_triple_clean(
@@ -1232,9 +1234,7 @@ pub fn deep_verify_and_backfill(
             }
             kept.push(idx);
             used_sccs.insert(c);
-            for band in 0..4 {
-                *bcounts[band].entry(buckets[idx][band]).or_insert(0) += 1;
-            }
+            counts.add(&reserve.triples[idx], &buckets[idx]);
         }
     }
 
@@ -1288,6 +1288,8 @@ pub struct SweepRow {
     pub cov_threshold_pct: u16,
     pub max_compat_named_1miss: Option<u32>,
     pub bucket_cap: usize,
+    pub property_cap: usize,
+    pub pair_cap: usize,
     pub w_cone: f64,
     pub w_1miss: f64,
     #[serde(default)]
@@ -1317,6 +1319,8 @@ pub fn run_sweep(
                 cov_threshold_pct: cfg.cov_threshold_pct,
                 max_compat_named_1miss: cfg.max_compat_named_1miss,
                 bucket_cap: cfg.bucket_cap,
+                property_cap: cfg.property_cap,
+                pair_cap: cfg.pair_cap,
                 w_cone: cfg.w_cone,
                 w_1miss: cfg.w_1miss,
                 w_2miss: cfg.w_2miss,
@@ -1334,7 +1338,7 @@ mod tests {
     use super::*;
     use crate::bitset::LitBits;
     use crate::dag::AntichainCertificate;
-    use crate::screen::{ScreenSummary, ScreenedTriple};
+    use crate::screen::ScreenSummary;
 
     fn dummy_pool_reserve_dag(
         n: usize,
@@ -1467,6 +1471,33 @@ mod tests {
         assert_eq!(mask, vec![false, false, true]);
         assert_eq!(n, 1);
         assert!(hold_out(&pool, &reserve, &dag, &[vec![0, 3]]).is_err());
+    }
+
+    #[test]
+    fn frequency_caps_ignore_signs_and_apply_to_deferred_candidates() {
+        let (pool, mut reserve, mut dag) = dummy_pool_reserve_dag(4, &[0; 4], &[]);
+        for (t, q) in reserve
+            .triples
+            .iter_mut()
+            .zip([[0, 2, 4], [1, 3, 6], [0, 8, 10], [2, 9, 11]])
+        {
+            t.lits = q.to_vec();
+        }
+        dag.reserve_digest = reserve.digest();
+        let mut cfg = SelectConfig {
+            target_n: 4,
+            tournament_k: 4,
+            pair_cap: 1,
+            ..Default::default()
+        };
+        let chosen = select_portfolio(&pool, &reserve, &dag, &cfg).unwrap();
+        assert_eq!(chosen.items.len(), 2);
+        assert_eq!(chosen.metrics.max_pair_freq, 1);
+        cfg.pair_cap = 0;
+        cfg.property_cap = 1;
+        let chosen = select_portfolio(&pool, &reserve, &dag, &cfg).unwrap();
+        assert_eq!(chosen.items.len(), 1);
+        assert_eq!(chosen.metrics.max_prop_freq, 1);
     }
 
     #[test]

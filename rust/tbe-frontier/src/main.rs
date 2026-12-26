@@ -538,6 +538,12 @@ fn run() -> Result<(), String> {
             if let Some(value) = get_arg(rest, "--bucket-cap") {
                 cfg.bucket_cap = value.parse().map_err(|_| "invalid --bucket-cap")?;
             }
+            if let Some(value) = get_arg(rest, "--property-cap") {
+                cfg.property_cap = value.parse().map_err(|_| "invalid --property-cap")?;
+            }
+            if let Some(value) = get_arg(rest, "--pair-cap") {
+                cfg.pair_cap = value.parse().map_err(|_| "invalid --pair-cap")?;
+            }
             if let Some(value) = get_arg(rest, "--tournament-k") {
                 cfg.tournament_k = value.parse().map_err(|_| "invalid --tournament-k")?;
             }
