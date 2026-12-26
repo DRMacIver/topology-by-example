@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Cardinals.AlephOmega
 public import TopologyByExample.Theorems.SeparationMore
+public import TopologyByExample.Theorems.Metacompactness
+import TopologyByExample.Theorems.SparseTwin044
 public import TopologyByExample.Spaces.KojmanShelah.Dowker
 public import TopologyByExample.Theorems.KojmanShelah.Scale
 public import TopologyByExample.Spaces.KojmanShelah.LocalSizes
@@ -48,6 +50,17 @@ theorem collectionwiseNormalSpace : CollectionwiseNormalSpace Space := inferInst
 
 /-- Every countable intersection of open sets is open. -/
 theorem pSpace : PSpace Space := inferInstance
+
+/-- The same tails rule out countable metacompactness. -/
+theorem Scale.not_countablyMetacompactSpace (s : Scale) : ¬CountablyMetacompactSpace s.Point := by
+  intro h
+  obtain ⟨U, ho, hi, he⟩ := exists_open_supersets_of_countablyMetacompactSpace
+    s.tailSet s.isClosed_tailSet s.tailSet_antitone s.iInter_tailSet
+  exact (s.iInter_open_tailSet_nonempty U ho hi).ne_empty he
+
+/-- Countable metacompactness fails for the chosen scale. -/
+theorem not_countablyMetacompactSpace : ¬CountablyMetacompactSpace Space :=
+  chosenScale.not_countablyMetacompactSpace
 
 /-- The space is not countably paracompact. -/
 theorem not_countablyParacompactSpace : ¬CountablyParacompactSpace Space := dowkerSpace.2
