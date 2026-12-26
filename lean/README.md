@@ -125,6 +125,16 @@ set with no intermediate σ-compact set.
 * `OpenProblems/Resolved/OdHierarchy` applies these results to the
   planar target models and the entire hierarchy.
 
+### Widely connected spaces
+
+* `Spaces/WidelyConnected/Complete` gives a Polish widely connected
+  subspace of the binary odometer suspension. The deleted set is
+  a countable union of closed endpoint graphs.
+* `Spaces/WidelyConnected/Large` gives Tychonoff widely connected
+  spaces of cardinality 2^κ for each infinite κ. Finite projections
+  of a folded cube give a family of disjoint connected dense sets.
+  A selection meeting every separating frontier provides the example.
+
 ### The pseudointersection and tower numbers
 
 * `Axioms/PseudoIntersectionTower` proves the Malliaris–Shelah equality

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3327
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.bellamyWidelyConnectedArbitrarilyLargeCard
+points: 60
+notes: >-
+  Yes. For every infinite cardinal κ the finite-coordinate folding
+  construction yields a Tychonoff widely connected space of size 2^κ.
+  It adapts the dense connected sets and selection argument of Lipham,
+  Large widely-connected spaces, arXiv:1611.02303, Lemmas 1–2 and the
+  main theorem, using a variant of Smith's folding construction.

@@ -36933,8 +36933,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 123, p. 384",
-      "axioms_or_forcing_note": "ZFC open problem; Swingle (1931) constructed widely connected subsets of ℝ², while complete metrizability remains open.",
-      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by D. S. Lipham, Widely-connected sets in the bucket-handle continuum, Fund. Math. 240 (2018), DOI 10.4064/fm378-3-2017, arXiv:1608.00292; full text audited; not yet formalised here. Equivalent to TBE-OP-1662: both ask for a widely connected completely metrizable space (issue #46 reports a Lean proof of the equivalence, not reproduced here).",
+      "axioms_or_forcing_note": "ZFC. There is a Polish example.",
+      "status_notes": "Proved in ZFC. Adapt D. S. Lipham, Widely-connected sets in the bucket-handle continuum, Fund. Math. 240 (2018), arXiv:1608.00292, Theorem 4. Removing countably many closed endpoint graphs from the Cantor suspension yields a widely connected Polish subspace. The complete metric and completely metrizable formulations are equivalent by TBE-OP-1662.",
       "rank": 1189,
       "id": "TBE-OP-1189"
     },
@@ -50335,8 +50335,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Rudin's Lecture Notes, Problem G3, p. 115",
-      "axioms_or_forcing_note": "ZFC (Swingle constructed planar widely connected sets; complete metrizability open)",
-      "status_notes": "Open in ZFC as of 2026. Classic problem of Erdos on whether a widely connected space can be completely metrizable. Literature check 2026-12-09: reported resolved (yes, in ZFC) by D. S. Lipham, Widely-connected sets in the bucket-handle continuum, Fund. Math. 240 (2018), DOI 10.4064/fm378-3-2017, arXiv:1608.00292 (v8); Theorem 4 (Section 6, pp. 9-12 of arXiv v8), using Propositions 1, 6, 7, 8, 9; full text audited; not yet formalised here. Equivalent to TBE-OP-1189: both ask for a widely connected completely metrizable space (issue #46 reports a Lean proof of the equivalence, not reproduced here).",
+      "axioms_or_forcing_note": "ZFC. Equivalent to TBE-OP-1189.",
+      "status_notes": "Proved in ZFC by the equivalence with TBE-OP-1189. A Polish subspace of the suspension of the binary odometer has the required property. This adapts the construction in D. S. Lipham, arXiv:1608.00292, Theorem 4.",
       "rank": 1662,
       "id": "TBE-OP-1662"
     },
@@ -97228,8 +97228,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 30 (Bellamy), Problem 15, p. 261",
-      "axioms_or_forcing_note": "ZFC (motivated by M. Smith's indecomposable continua with arbitrarily many composants)",
-      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by D. Lipham, Large widely-connected spaces, arXiv:1611.02303 (v3, 2017), Questions Answers Gen. Topology (2022): Theorem, Lemmas 1-2, pp. 1-2; full text audited; not yet formalised here.",
+      "axioms_or_forcing_note": "ZFC. The examples have cardinality 2^κ for every infinite κ.",
+      "status_notes": "Proved in ZFC using the selection principle in D. Lipham, Large widely-connected spaces, arXiv:1611.02303, Lemmas 1–2 and the main theorem, pp. 1–2. A folded cube provides the dense connected sets in a variant of M. Smith’s construction.",
       "rank": 3327,
       "id": "TBE-OP-3327"
     },
