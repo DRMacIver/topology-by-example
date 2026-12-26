@@ -58,6 +58,8 @@ structure BookModel (hj : j ∈ aleph2In M.carrier)
   stems : c.m ∈ a.K
   /-- The generators of the test algebra belong to the model. -/
   seeds : seeds M.carrier c.X c.S ∈ a.K
+  /-- The table of primitive recursive functions belongs to the model. -/
+  primitives : PartitionTight.primSet ∈ a.K
   /-- The numbering of the stages belongs to the ground model. -/
   ground : e ∈ M.carrier
   /-- Different stages have different numbers. -/
@@ -231,6 +233,7 @@ theorem ready (hi : i ∈ j) (hi' : i ∈ a.K₀)
     device := up b.device
     schedule := up b.schedule
     stems := up b.stems
+    primitives := up b.primitives
     algebra := b.tests_mem hi' hsub J.prev hy
     ground := b.ground
     stages := up (a.ground_sub b.stages)

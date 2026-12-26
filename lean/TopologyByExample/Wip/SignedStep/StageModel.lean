@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.CaptureWide.ColumnGuides
 public import TopologyByExample.Wip.CaptureLetters.GuidedProjection
 public import TopologyByExample.Wip.Guided.Transfer.Scores
 public import TopologyByExample.Wip.SmallModel.ExpandedCodes
+public import TopologyByExample.Forcing.PartitionTight.Closure
 
 /-!
 # A countable model at one stage of the signed iteration
@@ -63,6 +64,8 @@ structure StageModel (c : ColumnSetup M) (V : CTM.{u}) (θ N e j i δ : ZFSet.{u
   schedule : c.spec.H ∈ N
   /-- The numbering of the stems belongs to the submodel. -/
   stems : c.m ∈ N
+  /-- The table of primitive recursive functions belongs to the submodel. -/
+  primitives : PartitionTight.primSet ∈ N
   /-- The test algebra belongs to the submodel. -/
   algebra : tests V.carrier c.X c.S ∈ N
   /-- The numbering of the stages belongs to the original ground. -/
@@ -77,6 +80,11 @@ structure StageModel (c : ColumnSetup M) (V : CTM.{u}) (θ N e j i δ : ZFSet.{u
   current : i ∈ N
   /-- The current stage is at or before the cut. -/
   below : i ⊆ j
+
+/-- The sets of natural numbers in the submodel are closed under arithmetical definitions. -/
+theorem StageModel.arith {c : ColumnSetup M} {V : CTM.{u}} {θ N e j i δ : ZFSet.{u}}
+    (h : StageModel c V θ N e j i δ) : PartitionTight.ArithModel V.carrier θ N :=
+  ⟨⟨h.model.mem, h.model.regular, h.model.large, h.model.toIsCountableElemSubmodel⟩, h.primitives⟩
 
 /-- The schedule at stage `i` predicts the tag of every guide, the tags to avoid
 and the signs. This is the instance of `Markers` at one stage. -/
