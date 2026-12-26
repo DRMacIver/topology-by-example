@@ -183,6 +183,7 @@ public import TopologyByExample.Forcing.AlphaModels.ThinSets
 public import TopologyByExample.Forcing.AlphaModels.TowerHitting
 public import TopologyByExample.Forcing.AlphaModels.TraceFair
 public import TopologyByExample.Forcing.AxiomConsistency
+public import TopologyByExample.Forcing.Boolean
 public import TopologyByExample.Forcing.Boolean.Algebra.Adjunction
 public import TopologyByExample.Forcing.Boolean.Algebra.Ambient
 public import TopologyByExample.Forcing.Boolean.Algebra.Axes

@@ -89,14 +89,12 @@ theorem map_subset {Q : ForcingPoset M.carrier} (i : CompleteEmbedding P Q) (σ 
 
 /-- Equality in one extension holds throughout a cone around its generic. -/
 theorem eq_on_cone {σ τ : P.Name} (hg : IsGeneric P G) (he : σ.eval hg = τ.eval hg) :
-    ∃ p ∈ G, ∀ H (hh : IsGeneric P H), p ∈ H → σ.eval hh = τ.eval hh := by
-  obtain ⟨p, hp, h⟩ := (hg.point_apply _).mp ((point_equal _ _ hg).mpr he)
-  exact ⟨p, hp, fun _ hh hm ↦ (point_equal _ _ hh).mp ⟨p, hm, h⟩⟩
+    ∃ p ∈ G, ∀ H (hh : IsGeneric P H), p ∈ H → σ.eval hh = τ.eval hh :=
+  (cone% P [x := σ, y := τ] in _V => x = y) hg he
 
 /-- Membership in one extension holds throughout a cone around its generic. -/
 theorem mem_on_cone {σ τ : P.Name} (hg : IsGeneric P G) (he : σ.eval hg ∈ τ.eval hg) :
-    ∃ p ∈ G, ∀ H (hh : IsGeneric P H), p ∈ H → σ.eval hh ∈ τ.eval hh := by
-  obtain ⟨p, hp, h⟩ := (hg.point_apply _).mp ((point_belongs _ _ hg).mpr he)
-  exact ⟨p, hp, fun _ hh hm ↦ (point_belongs _ _ hh).mp ⟨p, hm, h⟩⟩
+    ∃ p ∈ G, ∀ H (hh : IsGeneric P H), p ∈ H → σ.eval hh ∈ τ.eval hh :=
+  (cone% P [x := σ, y := τ] in _V => x ∈ y) hg he
 
 end TopologyByExample.Forcing.ForcingPoset.Name

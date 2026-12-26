@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Language
+public import TopologyByExample.Forcing.Boolean.Maximum
 public import TopologyByExample.Forcing.FormulaMeta.Lib
 public import TopologyByExample.Forcing.FormulaMeta.Tactic
 
@@ -19,7 +19,12 @@ generic extension `V`. The result belongs to `P.completion`.
 * `name% P [x := σ] in V => powersetIn V x` produces a name.
 * `witness% P [x := σ] in V for y => y ∈ x` gives the maximum principle for
   this predicate. Supply a proof of existence in each extension to obtain
-  one name working in all extensions.
+  one name working in all extensions. Add `at hp` after `for y` to restrict
+  the assertion to a condition, or `if b` to restrict it to a Boolean value.
+* `maximum% P [x := σ] in V for y => y ∈ x` supplies a name that works
+  in every extension in which a witness exists.
+* `cone% P [x := σ] in V => x ≠ ∅` turns truth in one generic extension
+  into truth throughout a condition of its generic.
 
 The syntax elaborates to the ordinary named-parameter API. The tactic
 `uform_auto` checks definability. Supply parameters explicitly as names,
@@ -74,13 +79,42 @@ macro "name% " p:term:max " [" args:forcingArg,* "]" " in " v:ident " => " body:
     try dsimp only
     uform_auto))
 
-/-- Choose a single name witnessing a predicate in every extension. -/
-macro "witness% " p:term:max " [" args:forcingArg,* "]" " in " v:ident " for " x:ident
-    " => " body:term : term => do
-  if v.getId == x.getId then Macro.throwErrorAt x "witness shadows the model variable"
-  let (params, expr, r) ← bindNames args.getElems #[v, x] body
-  `(ForcingPoset.witness $p $params (fun $v _ $x $r ↦ $expr) (by
+/-- Obtain a condition on which the displayed assertion remains true. -/
+macro "cone% " p:term:max " [" args:forcingArg,* "]" " in " v:ident " => " body:term :
+    term => do
+  let (params, expr, r) ← bindNames args.getElems #[v] body
+  `(ForcingPoset.on_cone $p $params (fun $v _ $r ↦ $expr) (by
     try dsimp only
     uform_auto))
+
+private def witnessTerm (fn p : Term) (args : TSyntaxArray ``forcingArg) (v x : Ident)
+    (body : Term) : MacroM Term := do
+  if v.getId == x.getId then Macro.throwErrorAt x "witness shadows the model variable"
+  let (params, expr, r) ← bindNames args #[v, x] body
+  `($fn $p $params (fun $v _ $x $r ↦ $expr) (by
+    try dsimp only
+    uform_auto))
+
+/-- Choose one name for a witness, optionally below a condition. -/
+macro "witness% " p:term:max " [" args:forcingArg,* "]" " in " v:ident " for " x:ident
+    " => " body:term : term => do
+  witnessTerm (← `(ForcingPoset.witness)) p args.getElems v x body
+
+/-- Restrict witness selection to a single condition. -/
+macro "witness% " p:term:max " [" args:forcingArg,* "]" " in " v:ident " for " x:ident
+    " at " hp:term " => " body:term : term => do
+  let e ← witnessTerm (← `(ForcingPoset.witnessAt)) p args.getElems v x body
+  `($e $hp)
+
+/-- Choose one name on the Boolean region specified by the given value. -/
+macro "witness% " p:term:max " [" args:forcingArg,* "]" " in " v:ident " for " x:ident
+    " if " b:term " => " body:term : term => do
+  let e ← witnessTerm (← `(ForcingPoset.witnessOn)) p args.getElems v x body
+  `($e $b)
+
+/-- Choose one name whose success is equivalent to existence of a witness. -/
+macro "maximum% " p:term:max " [" args:forcingArg,* "]" " in " v:ident " for " x:ident
+    " => " body:term : term => do
+  witnessTerm (← `(ForcingPoset.maximum)) p args.getElems v x body
 
 end TopologyByExample.Forcing.FormulaMeta
