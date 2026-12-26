@@ -2030,6 +2030,7 @@ public import TopologyByExample.Spaces.DoubledBaireMillerSet
 public import TopologyByExample.Spaces.DoubledBetaNat
 public import TopologyByExample.Spaces.DoubledBoundary
 public import TopologyByExample.Spaces.DoubledBridgePoint
+public import TopologyByExample.Spaces.DoubledRationalDiagonal
 public import TopologyByExample.Spaces.DoubledTowerPoint
 public import TopologyByExample.Spaces.DoubledZeroLine
 public import TopologyByExample.Spaces.DowVanMillEDDowker
@@ -2240,6 +2241,7 @@ public import TopologyByExample.Spaces.InfiniteCage
 public import TopologyByExample.Spaces.InitialChains
 public import TopologyByExample.Spaces.InjectiveMADCompact
 public import TopologyByExample.Spaces.InjectiveMADTests
+public import TopologyByExample.Spaces.RankedCompactification
 public import TopologyByExample.Spaces.IntegerBroom
 public import TopologyByExample.Spaces.IntegerGroup
 public import TopologyByExample.Spaces.InterlockingInterval
@@ -3215,6 +3217,7 @@ public import TopologyByExample.Theorems.PathComponentTorsion
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
+public import TopologyByExample.Spaces.MichaelLuzin
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.MillerBiconnectedSet
 public import TopologyByExample.Spaces.MillerCorkscrewAttachments
@@ -4272,6 +4275,8 @@ public import TopologyByExample.Spaces.GapSheetWebs
 public import TopologyByExample.Spaces.MixedOperatorSpaces
 public import TopologyByExample.Spaces.GraphBasePoints
 public import TopologyByExample.Spaces.LevelConeSpaces
+public import TopologyByExample.Spaces.LevelFan
+public import TopologyByExample.Spaces.LevelFanSelection
 public import TopologyByExample.Spaces.OneDenseSet
 public import TopologyByExample.Spaces.UniformSpikes
 public import TopologyByExample.Spaces.UniformSpikesAction
@@ -5859,6 +5864,7 @@ public import TopologyByExample.Spaces.RigidLineSpace
 public import TopologyByExample.Spaces.SharedRay
 public import TopologyByExample.Spaces.SpikedHurewiczSet
 public import TopologyByExample.Spaces.CellFan
+public import TopologyByExample.Spaces.BernsteinCellFanProfile
 public import TopologyByExample.Spaces.CellLadders
 public import TopologyByExample.Spaces.LadderFanSum
 public import TopologyByExample.Spaces.LuzinLadderSpace
@@ -5886,6 +5892,7 @@ public import TopologyByExample.Theorems.CompactlyGeneratedLocallyCompactProduct
 public import TopologyByExample.Theorems.CopiesWithLimit
 public import TopologyByExample.Theorems.CountableDeletionGames
 public import TopologyByExample.Theorems.CountableErrors
+public import TopologyByExample.Theorems.HausdorffKMenger.Selections
 public import TopologyByExample.Theorems.FilterExtension
 public import TopologyByExample.Theorems.FilterSubspaces
 public import TopologyByExample.Theorems.FinerHausdorffTopology

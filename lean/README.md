@@ -162,6 +162,24 @@ Scott dcpos with neighbourhood bases of upward closures of such compact sets.
   passes to closed subspaces and is preserved by disjoint sums.
   `Spaces.InjectiveMADTests` shows that the compactification of the
   injectively labelled family fails this test and is strategically Rothberger.
+* `Spaces.RelabelledBlocks` and `Spaces.RelabelledTests` extend the
+  compactness and compact Hausdorff subspace arguments to any injective
+  labelling. `Spaces.RelabelledRegularOpen` rules out semiregularity in
+  both compactifications. `Spaces.RankedBlocks` and
+  `Spaces.RankedCompactification` put each label strictly above its
+  block in rank, giving a scattered example of countable tightness.
+* `Spaces.CompactCellColumns`, `CompactCellGames`, `CompactCellProperties`
+  and `CompactCellClopens` develop the fan of labelled cells.
+  `Theorems.CountableRemainders` treats single choices for finite
+  subsets. The six `Spaces.BernsteinCell*` modules construct compact
+  cells and a sequential KC fan with a winning strategy for finite
+  choices from compact covers but no single selections.
+* `Theorems.HausdorffKMenger.Selections` shows that on a Hausdorff
+  k₁-space a winning strategy for finite choices does give one for
+  single choices. The supporting modules turn finite game responses into closed relations
+  on tuples, obtain local bounds on compact parameter spaces of
+  countable π-weight, and give cofinal compact bounds for any countable
+  family of intersection tests.
 * `Theorems.FiniteLowerCore` relates the core compactness of a space to
   that of its finite lower Vietoris space. `Spaces.QueryCylinderWords`
   constructs a countable base space using closed subsets of the binary
@@ -4173,6 +4191,10 @@ construction or its results.
 - `Spaces/LuzinLadders`: ladders on a Luzin set.
 - `Spaces/MadCofinite`: a maximal almost disjoint family with cofinite neighbourhoods.
 - `Spaces/MengerFilterBernsteinExtensions`: Bernstein extensions of a Menger filter with isolated points.
+- `Spaces/DoubledRationalDiagonal`: the line with doubled rationals has a Gδ diagonal and is k-Rothberger but not metacompact.
+- `Spaces/LevelFan`: a fan over a space with designated columns, its Gδ diagonal and a lower bound for its weight.
+- `Spaces/LevelFanSelection`: fans over ω-Rothberger spaces are ω-Rothberger, with an example of weight above the continuum under CH.
+- `Spaces/MichaelLuzin`: ω-Rothberger subspaces of the Michael line from sequences that eventually lie in each residual set.
 - `Spaces/MichaelTail`: under CH, an uncountable set of reals containing the rationals in which covers of the finite sets of rationals cover all finite sets off a countable set.
 - `Spaces/OpcArensSpace`: one-point compactification of Arens space.
 - `Spaces/OverlappingSequences`: overlapping convergent sequences.

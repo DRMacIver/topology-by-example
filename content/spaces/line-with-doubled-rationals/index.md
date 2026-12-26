@@ -39,4 +39,5 @@ every neighbourhood of a point of $\mathbb{R}$ contains infinitely many doubled 
 is [not locally relatively compact](locally-relatively-compact.md). Because the doubled points
 form a closed discrete set whose coordinates remain dense after removing any finite part, the Baire
 category theorem shows that the space is [not countably metacompact](countably-metacompact.md), and
-by a further Baire category argument it is [not symmetrizable](symmetrizable.md).
+by a further Baire category argument it is [not symmetrizable](symmetrizable.md). It has a
+[$G_\delta$-diagonal](gdelta-diagonal.md).
