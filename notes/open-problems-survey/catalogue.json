@@ -31580,7 +31580,7 @@
       "source_id": "miller-1995-descriptive-set-theory-forcing",
       "locator": "Question 33.8, p. 122",
       "axioms_or_forcing_note": "Pure descriptive-set-theoretic problem in ZFC.",
-      "status_notes": "No under V = L. Coanalytic induction gives a formal proof of the negative side with the existing constructibility certificate. Hjorth’s result in Universal co-analytic sets, Proc. Amer. Math. Soc. 124 (1996), 3867–3873, DOI 10.1090/S0002-9939-96-03494-6, is cited through Hjorth, Humphries and Miller’s subsequent paper. Full independence is not certified here.",
+      "status_notes": "No under V = L, with the existing constructibility certificate. Yes under determinacy for differences of two analytic payoffs in the indicated finite-alphabet games, a consequence of projective determinacy. The positive hypothesis has no consistency certificate here, so only the negative half is credited. See the introduction and Theorem 2.1(b) of Hjorth, Humphries and Miller, Universal sets for pointsets properly on the nth level of the projective hierarchy, for the results and attribution to G. Hjorth, Proc. Amer. Math. Soc. 124 (1996), 3867–3873, DOI 10.1090/S0002-9939-96-03494-6.",
       "rank": 999,
       "id": "TBE-OP-0999"
     },
