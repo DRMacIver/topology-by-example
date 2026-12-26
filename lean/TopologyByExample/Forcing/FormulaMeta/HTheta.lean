@@ -13,8 +13,7 @@ public meta import TopologyByExample.Forcing.FormulaMeta.Attr
 /-!
 # `FormulaMeta` extensions for `Internal.HTheta` and basic forcing predicates
 
-Extends the lightweight `FormulaMeta` library (without importing any
-`Capture*` stage modules or `Wip/*` modules) with `@[zf_formula]` and
+Extends the lightweight `FormulaMeta` library with `@[zf_formula]` and
 `@[zf_term]` lemmas for:
 1. Transitive sets and transitive closure (`tc`).
 2. Internal cardinality (`cardIn`), `IsCardinalIn`, and regular cardinals

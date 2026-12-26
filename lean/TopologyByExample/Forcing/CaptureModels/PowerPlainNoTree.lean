@@ -18,9 +18,9 @@ import TopologyByExample.Forcing.Examples.SigmaCentredPart1
 import TopologyByExample.Forcing.Layer009
 
 /-!
-# Canonical `CaptureModels` entrypoints for `2 power S` and `2 plain S`
+# Models for `2 power S` and `2 plain S`
 
-Exports clean, `Wip/`-free entrypoints in `TopologyByExample.Forcing.CaptureModels`
+Entry points in `TopologyByExample.Forcing.CaptureModels`
 re-wrapping the verified `CaptureFinal.Models` results together with explicit
 `CTM.History` witnesses from any `SmallDiamondBase` ground
 (`CHIn ∧ DiamondIn ∧ 2^ℵ₁ ≤ ℵ₂`):

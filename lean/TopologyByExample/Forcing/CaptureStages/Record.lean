@@ -56,6 +56,12 @@ def record (P : ForcingPoset V) := triple P.P P.le P.one
 theorem record_mem (P : ForcingPoset V) : record P ∈ V :=
   triple_mem P.P_mem P.le_mem P.one_mem
 
+/-- The code does not depend on the model in which the order is regarded. -/
+theorem record_lift_congr {W U : Set ZFSet.{u}} [TransitiveModel W] [TransitiveModel U]
+    (e : P = Q) (h : V ⊆ W) (h' : V ⊆ U) : record (P.lift h) = record (Q.lift h') := by
+  subst e
+  rfl
+
 /-- Equality of codes entails equality of the forcing orders. -/
 theorem record_inj (he : record P = record Q) : P = Q := by
   simp only [record, triple, ZFSet.pair_inj] at he

@@ -43,8 +43,11 @@ attribute [forcing_simps high] PureFormula.point_request
 
 /-- Reduce statements in the internal completion of a CTM to propositions
 about a generic. Optional extra rewrite rules apply only to this invocation. -/
-macro "forcing_ext " g:ident hg:ident " [" extra:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
-  `(tactic|
+syntax "forcing_ext " ident ident (" [" Lean.Parser.Tactic.simpLemma,* "]")? : tactic
+
+macro_rules
+  | `(tactic| forcing_ext $g $hg) => `(tactic| forcing_ext $g $hg [])
+  | `(tactic| forcing_ext $g $hg [$extra,*]) => `(tactic|
     (first
       | apply ForcingPoset.eq_top_iff_point.mpr
       | apply ForcingPoset.eq_bot_iff_point.mpr
@@ -53,8 +56,6 @@ macro "forcing_ext " g:ident hg:ident " [" extra:Lean.Parser.Tactic.simpLemma,* 
       | apply ForcingPoset.disjoint_iff_point.mpr
      intro $g $hg
      try simp only [forcing_simps, $extra,*]))
-
-macro "forcing_ext " g:ident hg:ident : tactic => `(tactic| forcing_ext $g $hg [])
 
 namespace CompleteEmbedding
 

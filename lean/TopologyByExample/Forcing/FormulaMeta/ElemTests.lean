@@ -12,8 +12,7 @@ public import TopologyByExample.Forcing.FormulaMeta.ElemTactic
 
 Exercises every tactic in `FormulaMeta/ElemTactic.lean` against
 `Forcing.Boolean.Elementary.ElemModel` and bare
-`IsElemSubmodel (heredCardLtIn M θ) N` patterns, without importing
-`Forcing.Tools`, `Capture*`, or `Wip/` modules.
+`IsElemSubmodel (heredCardLtIn M θ) N` patterns.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.

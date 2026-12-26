@@ -133,8 +133,7 @@ theorem order_eq_of_same {R : ForcingPoset M.carrier} (s : Source M R)
         have hkm₂ : k ∈ (L₂.world hHk₂).carrier :=
           subset_genericExtension _ hHk₂.one_mem (trans L₂.mem hk₂)
         exact hnext_uniq _ _ hwk _ _ hord_k _ _
-          (by change record (later (L₁.pat hk₁) _) = record (later (L₂.pat hk₂) _)
-              simp [record, later, hpat_k])
+          (by exact record_lift_congr hpat_k _ _)
           R₁ R₂ (hLrec₁ ▸ hr₁) (hLrec₂ ▸ hr₂) hkm₁ hkm₂
           ((L₁.live hHk₁).fresh (L₁.ord.mem hj₁) hkj)
           ((L₂.live hHk₂).fresh (L₂.ord.mem hj₂) hkj)
@@ -167,8 +166,7 @@ theorem order_eq_of_same {R : ForcingPoset M.carrier} (s : Source M R)
             (ih k hk hka hk₁ hk₂ (part (L₁.hor hk₁) H) hHk₁ (hpart ▸ hHk₂)).trans
               (heq_g hpart (hpart ▸ hHk₂) hHk₂)
           rw [L₁.old_eq hH₁ hk₁ hsk, L₂.old_eq hH₂ hk₂ hsk]
-          simp only [record, later] at hord_k ⊢
-          rw [hord_k]
+          exact iff_of_eq (congrArg (fun r ↦ z = ZFSet.pair k r) hord_k)
         rw [record_inj ((L₁.live hH₁).code.symm.trans
               (L₁.at_limit hH₁ hl fun _ _ ↦ L₁.valid _).code),
             record_inj ((L₂.live hH₂).code.symm.trans
