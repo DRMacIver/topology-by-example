@@ -1,12 +1,27 @@
 problem_id: TBE-OP-8159
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondB.tbe_op_8159"
-forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `co-punctured-fedorchuk`)."
-points: 5
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondB.tbe_op_8159"
+    forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `co-punctured-fedorchuk`)."
+    points: 5
+  - resolution: equivalent
+    equivalent_to: TBE-OP-7112
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op8159_iff_op7112
+    points: 5
+    notes: >-
+      Failure of well-filteredness gives an infinite compact subset, so the closed-point
+      argument for TBE-OP-7214 applies. Conversely TBE-OP-7876 supplies a sequentially
+      discrete space failing well-filteredness, still excluding βℕ. Existence remains open
+      as TBE-OP-7112.

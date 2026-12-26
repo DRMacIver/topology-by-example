@@ -757,6 +757,9 @@ a convergent sequence in a well-filtered T₁ space.
 well-filteredness from an infinite compact sequentially discrete space.
 The construction preserves countable tightness, hereditary separability
 and the absence of a copy of βℕ.
+`Theorems/CompactExtraction.lean` extracts an infinite compact sequentially
+discrete subspace from an infinite compact set when no injective sequence
+converges. This gives anticompactness criteria for scattered and Gδ spaces.
 `Theorems/CechCompleteSelection.lean` obtains compact neighbourhoods from
 Čech completeness and k-Menger selections.
 
