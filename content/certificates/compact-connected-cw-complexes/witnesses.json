@@ -1376,6 +1376,30 @@
     {
       "recipe": "quaternionic-projective-plane-sphere-connected-sum",
       "pattern": "0111100001100001011"
+    },
+    {
+      "recipe": "complex-projective-plane-cross-real-projective-plane-cross-rationally-acyclic-small-cover",
+      "pattern": "0000000000001001011"
+    },
+    {
+      "recipe": "real-projective-plane-cross-rationally-acyclic-small-cover",
+      "pattern": "0000000010001001011"
+    },
+    {
+      "recipe": "projective-plane-circle-connected-sum-cross-rationally-acyclic-small-cover",
+      "pattern": "0000100000000001011"
+    },
+    {
+      "recipe": "complex-projective-plane-cross-rationally-acyclic-small-cover",
+      "pattern": "0000100000001001011"
+    },
+    {
+      "recipe": "pentagon-small-cover",
+      "pattern": "0000110000000001011"
+    },
+    {
+      "recipe": "rationally-acyclic-small-cover",
+      "pattern": "0000110010001001011"
     }
   ]
 }
