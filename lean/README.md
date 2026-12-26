@@ -2891,6 +2891,12 @@ Dowker P-space of cardinality ℵ_(ω+1) in ZFC with character and tightness ℵ
 space of size ℵ₁ from a binary Souslin tree. It has a nonnormal square and
 is collectionwise normal and hereditarily realcompact.
 
+`Spaces/TodorcevicPairs/` proves three ZFC existence theorems. A pair of
+first-countable spaces has hereditarily separable and hereditarily Lindelöf
+finite powers on each side but an uncountable closed discrete mixed diagonal.
+The consecutive powers construction separates powers n and n + 1 at 𝔟,
+and a tower gives a compact ccc nonseparable space of size 𝔠.
+
 `Theorems/IndecomposableInverseLimits.lean` provides compact projection and
 indecomposability criteria. `IndecomposableContinua.lean` and `Composants.lean`
 prove the general local-connectedness and path obstructions, while
