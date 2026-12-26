@@ -6,9 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Skolem
+public import TopologyByExample.Forcing.Boolean.Elementary.StationaryHeight
 public import TopologyByExample.Forcing.Boolean.GuidedIter.MasterMarked
 public import TopologyByExample.Forcing.Boolean.GuidedIter.ThreadGeneric
 public import TopologyByExample.Forcing.CapturePatterns.Restriction
+import TopologyByExample.Forcing.Boolean.Elementary.Relations
 import TopologyByExample.Forcing.Boolean.Elementary.CardHelpers
 import TopologyByExample.Forcing.Boolean.Elementary.SkolemHull
 
@@ -21,8 +23,8 @@ For a `CapturePatterns.prep hD true` extension `W := M[G]` of `M`:
 2. `exists_goodModel` builds a `GoodModel` containing any countable `X ⊆ H(θ)^M`.
 3. `GoodModel.tail_generic` restricts `t` to any `E ∈ K₀` with `E ⊆ D`.
 
-This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver.
+This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -62,20 +64,8 @@ structure GoodModel (M : CTM.{u}) {D : ZFSet.{u}} (hD : D ∈ M.carrier)
   /-- `patternFilter t K` is `(K, threads hG)`-generic. -/
   ht_gen : IsElemGeneric (threads hG) K (patternFilter t K)
 
-/-- `sUnion A ∈ K` for any `ElemModel V θ K` and `A ∈ K`. -/
-private theorem sUnion_mem_elemModel {V : Set ZFSet.{u}} [TransitiveModel V] {θ K A : ZFSet.{u}}
-    (hK : ElemModel V θ K) (hAK : A ∈ K) : ZFSet.sUnion A ∈ K := by
-  have hD0 : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
-      (∀ x ∈ ρ 0, ∃ y ∈ ρ 1, x ∈ y) ∧ ∀ y ∈ ρ 1, ∀ x ∈ y, x ∈ ρ 0 := by pure_delta0
-  exact hK.unique hD0 [A] (by simp [hAK]) (hK.toHThetaSize.sUnion (hK.member hAK)) fun _ _ ↦ by
-    simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero]
-    exact ⟨fun ⟨h1, h2⟩ ↦ ZFSet.ext fun x ↦ ⟨fun hx ↦ ZFSet.mem_sUnion.mpr (h1 x hx),
-        fun hx ↦ let ⟨y, hy, hxy⟩ := ZFSet.mem_sUnion.mp hx; h2 y hy x hxy⟩,
-      fun he ↦ he ▸ ⟨fun x hx ↦ ZFSet.mem_sUnion.mp hx,
-        fun y hy x hxy ↦ ZFSet.mem_sUnion.mpr ⟨y, hy, hxy⟩⟩⟩
-
-/-- Existence of a `GoodModel` containing any countable `X ⊆ H(θ)^M`. -/
-theorem exists_goodModel (M : CTM.{u}) {D θ X : ZFSet.{u}} (hD : D ∈ M.carrier)
+/-- Find a good model whose height is in a prescribed stationary set. -/
+theorem exists_goodModel_at (M : CTM.{u}) {D θ X S : ZFSet.{u}} (hD : D ∈ M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (prep hD true) G) (hθ : HThetaSize M.carrier θ)
     (hPow : TransitiveModel.powersetIn M.carrier (prep hD true).P ∈ HThetaSpace M.carrier θ)
     (hDH : D ∈ HThetaSpace M.carrier θ)
@@ -86,8 +76,8 @@ theorem exists_goodModel (M : CTM.{u}) {D θ X : ZFSet.{u}} (hD : D ∈ M.carrie
     (hAH : assignments M.carrier D true ∈ HThetaSpace M.carrier θ)
     (hgdH : gDot (prep hD true).P (prep hD true).one ∈ HThetaSpace M.carrier θ)
     (hXM : X ∈ M.carrier) (hXH : X ⊆ heredCardLtIn M.carrier θ)
-    (hXC : IsCountableIn M.carrier X) :
-    ∃ gm : GoodModel M hD hG θ, X ⊆ gm.K₀ := by
+    (hXC : IsCountableIn M.carrier X) (hs : S ∈ M.carrier) (hS : IsStationaryIn M.carrier S) :
+    ∃ gm : GoodModel M hD hG θ, X ⊆ gm.K₀ ∧ gm.K₀ ∩ aleph1In M.carrier ∈ S := by
   let P := prep hD true; let Q := distinguished hD; let A := assignments M.carrier D true
   let H := heredCardLtIn M.carrier θ; let gd := gDot P.P P.one
   have : TransitiveModel M.carrier := M.model
@@ -118,20 +108,17 @@ theorem exists_goodModel (M : CTM.{u}) {D θ X : ZFSet.{u}} (hD : D ∈ M.carrie
   have hX₀C : IsCountableIn M.carrier X₀ := isCountableIn_union hXM hBM hXC hBC
   let Met (a K₀ t : ZFSet.{u}) : Prop :=
     ∀ E ∈ K₀, Q.IsDense E → ∃ p ∈ E, p ∈ K₀ ∧ Q.Le (ZFSet.pair a t) p
-  let Dg := ZFSet.sep (fun a ↦ ∃ a₀ ∈ P.P, ∃ K₀ ∈ M.carrier, ∃ t ∈ a,
-    K₀ = skolemHull H R (insert a₀ X₀) ∧
+  let Candidate (a₀ K₀ : ZFSet.{u}) := ∃ δ ∈ S, ∃ Y ∈ M.carrier,
+    (∀ z ∈ M.carrier, z ∈ Y ↔ (z = a₀ ∨ z ∈ X₀) ∨ z ∈ δ) ∧ K₀ = skolemHull H R Y ∧
+      ∀ z ∈ M.carrier, z ∈ K₀ ∧ z ∈ aleph1In M.carrier ↔ z ∈ δ
+  let Dg := ZFSet.sep (fun a ↦ ∃ a₀ ∈ P.P, ∃ K₀ ∈ M.carrier, ∃ t ∈ a, Candidate a₀ K₀ ∧
     ZFSet.pair a t ∈ Q.P ∧ dom t = D ∩ K₀ ∧ IsNGenericIn M.carrier P K₀ a ∧ Met a K₀ t) P.P
   have hDgM : Dg ∈ M.carrier := by
     have hSk := Elementary.definable2_skolemHull hθ.space_mem hRM
-    have hIns : Definable2 M.carrier (fun a₀ y ↦ y = insert a₀ X₀) := by
-      have hd : Definable2 M.carrier (fun a₀ y ↦
-          ∀ z ∈ M.carrier, z ∈ y ↔ z = a₀ ∨ z ∈ X₀) := by zfdef
-      exact hd.of_iff fun ρ hρ ↦ ⟨fun h ↦ ZFSet.ext fun z ↦ by
-          by_cases hz : z ∈ M.carrier
-          · exact (h z hz).trans ZFSet.mem_insert_iff.symm
-          · exact ⟨fun h' ↦ (hz (trans (hρ 1) h')).elim,
-              fun h' ↦ (hz (trans (insert_mem (hρ 0) hX₀M) h')).elim⟩,
-        fun he z _ ↦ by rw [he, ZFSet.mem_insert_iff]⟩
+    have hCand : Definable2 M.carrier Candidate := by
+      have hω := aleph1In_mem (M := M.carrier)
+      unfold Candidate
+      zfdef [hSk]
     have hDom : Definable2 M.carrier (fun t K₀ ↦ dom t = D ∩ K₀) := by
       have hd : Definable2 M.carrier (fun t K₀ ↦
           ∀ z ∈ M.carrier, z ∈ dom t ↔ z ∈ D ∧ z ∈ K₀) := by zfdef
@@ -164,66 +151,70 @@ theorem exists_goodModel (M : CTM.{u}) {D θ X : ZFSet.{u}} (hD : D ∈ M.carrie
           ∀ E ∈ K₀, (∀ r ∈ Q.P, ∃ q ∈ E, ZFSet.pair q r ∈ Q.le) →
             ∃ p ∈ E, p ∈ K₀ ∧ ZFSet.pair (ZFSet.pair a t) p ∈ Q.le) := by zfdef
       exact hd.of_iff fun _ _ ↦ Iff.rfl
-    have hBody : Definable1 M.carrier (fun a ↦ ∃ a₀ ∈ P.P, ∃ K₀ ∈ M.carrier, ∃ t ∈ a,
-        (∃ s ∈ M.carrier, s = insert a₀ X₀ ∧ K₀ = skolemHull H R s) ∧
-        ZFSet.pair a t ∈ Q.P ∧ dom t = D ∩ K₀ ∧ IsNGenericIn M.carrier P K₀ a ∧ Met a K₀ t) := by
-      have hQM := Q.P_mem; have hPM := P.P_mem
-      have hPair : Definable2 M.carrier (fun a t ↦ ZFSet.pair a t ∈ Q.P) := by zfdef
-      have hSkI : Definable2 M.carrier (fun a₀ K₀ ↦
-          ∃ s ∈ M.carrier, s = insert a₀ X₀ ∧ K₀ = skolemHull H R s) := by zfdef [hIns, hSk]
-      zfdef [hSkI, hPair, hDom, hGen, hMet]
-    refine sep_mem_of_definable (hBody.of_iff fun _ _ ↦
-      exists_congr fun a₀ ↦ and_congr_right fun ha₀ ↦ exists_congr fun K₀ ↦
-      and_congr_right fun _ ↦ exists_congr fun t ↦ and_congr_right fun _ ↦
-      and_congr ⟨fun ⟨_, _, hs, hK⟩ ↦ hs ▸ hK,
-        fun hK ↦ ⟨insert a₀ X₀, insert_mem (trans P.P_mem ha₀) hX₀M, rfl, hK⟩⟩
-        Iff.rfl) P.P_mem
-  have mkModel (a₀ : ZFSet.{u}) (ha₀P : a₀ ∈ P.P) :
-      CountableElemModel M.carrier θ (skolemHull H R (insert a₀ X₀)) := by
-    have hYM : insert a₀ X₀ ∈ M.carrier := insert_mem (trans P.P_mem ha₀P) hX₀M
-    have hYH : insert a₀ X₀ ⊆ heredCardLtIn M.carrier θ := fun _ hz ↦
-      (ZFSet.mem_insert_iff.mp hz).elim (fun h ↦ h ▸ hθ.down hPH ha₀P) (fun h ↦ hX₀H h)
-    have hYC : IsCountableIn M.carrier (insert a₀ X₀) := by
-      have heq : insert a₀ X₀ = {a₀} ∪ X₀ := by ext z; simp [ZFSet.mem_insert_iff, ZFSet.mem_union]
-      rw [heq]; exact isCountableIn_union (singleton_mem (trans P.P_mem ha₀P)) hX₀M
-        (isCountableIn_singleton (trans P.P_mem ha₀P)) hX₀C
-    exact CountableElemModel.ofIsCountableElemSubmodel hθ
-      ⟨skolemHull_mem_general hθ.space_mem hRM hYM,
-       isCountableIn_skolemHull hθ.space_mem hRM hYM hYH hWO hYC,
-       skolemHull_subset_ambient, fun φ ρ hρ ↦ skolemHull_realize_iff hWO φ ρ hρ⟩
-      ⟨a₀, skolemHull_subset_base hYH (ZFSet.mem_insert _ _)⟩
-  have hBsub (a₀ : ZFSet.{u}) (ha₀P : a₀ ∈ P.P) {z : ZFSet.{u}} (hz : z ∈ baseList) :
-      z ∈ skolemHull H R (insert a₀ X₀) :=
-    skolemHull_subset_base (fun _ hw ↦ (ZFSet.mem_insert_iff.mp hw).elim
-      (fun h ↦ h ▸ hθ.down hPH ha₀P) (fun h ↦ hX₀H h))
-      (ZFSet.mem_insert_of_mem _ (ZFSet.mem_union.mpr
-        (.inr ((Elementary.mem_list_foldr_insert baseList z).mpr hz))))
+    have hQM := Q.P_mem
+    have hPM := P.P_mem
+    have hPair : Definable2 M.carrier (fun a t ↦ ZFSet.pair a t ∈ Q.P) := by zfdef
+    exact sep_mem_of_definable (by zfdef [hCand, hPair, hDom, hGen, hMet]) P.P_mem
+  have hZ (a₀ : ZFSet.{u}) (ha₀P : a₀ ∈ P.P) :
+      insert a₀ X₀ ⊆ heredCardLtIn M.carrier θ :=
+    fun _ hz ↦ (ZFSet.mem_insert_iff.mp hz).elim (fun h ↦ h ▸ hθ.down hPH ha₀P)
+      (fun h ↦ hX₀H h)
+  have hne (a₀ : ZFSet.{u}) : ∅ ∈ insert a₀ X₀ :=
+    ZFSet.mem_insert_of_mem _ (ZFSet.mem_union.mpr (.inr
+      ((Elementary.mem_list_foldr_insert baseList ∅).mpr (by simp [baseList]))))
   have hDgD : P.IsDense Dg := fun a₀ ha₀P ↦ by
-    have hK₀ := mkModel a₀ ha₀P
-    have ha₀K : a₀ ∈ skolemHull H R (insert a₀ X₀) :=
-      skolemHull_subset_base (fun _ hw ↦ (ZFSet.mem_insert_iff.mp hw).elim
-        (fun h ↦ h ▸ hθ.down hPH ha₀P) (fun h ↦ hX₀H h)) (ZFSet.mem_insert _ _)
+    have hm := insert_mem (trans P.P_mem ha₀P) hX₀M
+    have hc := isCountableIn_insert (trans P.P_mem ha₀P) hX₀M hX₀C
+    obtain ⟨C, hC, hcl, hfix⟩ := hθ.hull_heights hRM hWO hm (hZ _ ha₀P) hc (hne _)
+    obtain ⟨δ, hδ, he⟩ := hS.2 C hC hcl
+    have hd := hS.1 hδ
+    have hK₀ := hθ.hull_model hRM hWO hm (hZ _ ha₀P) hc (hne _) hd
+    have hsub : insert a₀ X₀ ⊆ skolemHull H R (insert a₀ X₀ ∪ δ) :=
+      fun _ hz ↦ skolemHull_subset_base (hθ.union_sub (hZ _ ha₀P) hd)
+        (ZFSet.mem_union.mpr (.inl hz))
+    have hB {z} (hz : z ∈ baseList) : z ∈ skolemHull H R (insert a₀ X₀ ∪ δ) :=
+      hsub (ZFSet.mem_insert_of_mem _ (ZFSet.mem_union.mpr (.inr
+        ((Elementary.mem_list_foldr_insert baseList z).mpr hz))))
     obtain ⟨a, t, hma, hta, haa₀, hdomt, hgen, hmeet⟩ := exists_master_marked hD hK₀
-      (hBsub a₀ ha₀P (by simp [baseList, Q])) (hBsub a₀ ha₀P (by simp [baseList, Q])) ha₀P ha₀K
-    exact ⟨a, ZFSet.mem_sep.mpr ⟨hma.family, a₀, ha₀P, _, hK₀.internal, t, hta, rfl,
+      (hB (by simp [baseList, Q])) (hB (by simp [baseList, Q])) ha₀P (hsub (ZFSet.mem_insert _ _))
+    refine ⟨a, ZFSet.mem_sep.mpr ⟨hma.family, a₀, ha₀P, _, hK₀.internal, t, hta,
+      ⟨δ, hδ, _, union_mem hm (trans hs hδ), ?_, rfl, ?_⟩,
       mem_marked.mpr hma, hdomt, hgen, hmeet⟩, haa₀⟩
+    · intro z _
+      rw [ZFSet.mem_union, ZFSet.mem_insert_iff]
+    intro z _
+    exact ZFSet.mem_inter.symm.trans (by rw [hfix δ he])
   obtain ⟨a, haG, haDg⟩ := hG.meets_dense Dg hDgM hDgD
-  obtain ⟨a₀, ha₀P, K₀, -, t, hta, hK₀Eq, hmat, hdomt, hgen, hmeet⟩ := (ZFSet.mem_sep.mp haDg).2
-  subst hK₀Eq
-  have hK₀ := mkModel a₀ ha₀P
-  have hDK : D ∈ _ := hBsub a₀ ha₀P (by simp [baseList])
-  have hPK : P.P ∈ _ := hBsub a₀ ha₀P (by simp [baseList, P])
-  have hLK : P.le ∈ _ := hBsub a₀ ha₀P (by simp [baseList, P])
-  have h1K : P.one ∈ _ := hBsub a₀ ha₀P (by simp [baseList, P])
-  have hMK : Q.P ∈ _ := hBsub a₀ ha₀P (by simp [baseList, Q])
-  have hMLK : Q.le ∈ _ := hBsub a₀ ha₀P (by simp [baseList, Q])
-  have hAK : A ∈ _ := hBsub a₀ ha₀P (by simp [baseList, A])
-  have hgdK : gd ∈ _ := hBsub a₀ ha₀P (by simp [baseList, gd])
+  obtain ⟨a₀, ha₀P, K₀, hM, t, hta, ⟨δ, hδ, Y, hy, he, rfl, hEq⟩, hmat, hdomt, hgen, hmeet⟩ :=
+    (ZFSet.mem_sep.mp haDg).2
+  have hm := insert_mem (trans P.P_mem ha₀P) hX₀M
+  have heq : Y = insert a₀ X₀ ∪ δ := by
+    ext z
+    rw [ZFSet.mem_union, ZFSet.mem_insert_iff]
+    exact ⟨fun hz ↦ (he _ (trans hy hz)).mp hz, fun hz ↦
+      (he _ (hz.elim (fun h ↦ trans hm (ZFSet.mem_insert_iff.mpr h)) (trans (trans hs hδ)))).mpr hz⟩
+  subst Y
+  have hd := hS.1 hδ
+  have hc := isCountableIn_insert (trans P.P_mem ha₀P) hX₀M hX₀C
+  have hK₀ := hθ.hull_model hRM hWO hm (hZ _ ha₀P) hc (hne _) hd
+  have hsub : X₀ ⊆ skolemHull H R (insert a₀ X₀ ∪ δ) := fun _ hz ↦
+    skolemHull_subset_base (hθ.union_sub (hZ _ ha₀P) hd)
+      (ZFSet.mem_union.mpr (.inl (ZFSet.mem_insert_of_mem _ hz)))
+  have hBsub {z} (hz : z ∈ baseList) : z ∈ skolemHull H R (insert a₀ X₀ ∪ δ) :=
+    hsub (ZFSet.mem_union.mpr (.inr ((Elementary.mem_list_foldr_insert baseList z).mpr hz)))
+  have hDK : D ∈ _ := hBsub (by simp [baseList])
+  have hPK : P.P ∈ _ := hBsub (by simp [baseList, P])
+  have hLK : P.le ∈ _ := hBsub (by simp [baseList, P])
+  have h1K : P.one ∈ _ := hBsub (by simp [baseList, P])
+  have hMK : Q.P ∈ _ := hBsub (by simp [baseList, Q])
+  have hMLK : Q.le ∈ _ := hBsub (by simp [baseList, Q])
+  have hAK : A ∈ _ := hBsub (by simp [baseList, A])
+  have hgdK : gd ∈ _ := hBsub (by simp [baseList, gd])
   have hSizeW : HThetaSize (M.extend P hG).carrier θ :=
     ⟨subset_genericExtension P hG.one_mem hθ.mem,
      isRegularCardinalIn_of_mem_heredCardLtIn M P hθ.mem hθ.regular hθ.omega hPH hG,
      (fixed_closed (chain_prep hD) hG).aleph1.symm ▸ hθ.large⟩
-  let K := genericSubmodel P (skolemHull H R (insert a₀ X₀)) G
+  let K := genericSubmodel P (skolemHull H R (insert a₀ X₀ ∪ δ)) G
   have hK : CountableElemModel (M.extend P hG).carrier θ K :=
     (genericSubmodel_elem M P hK₀.toElemModel hPow hPK hLK hgen hG haG hSizeW).toCountable
       (genericSubmodel_isCountableIn P hK₀.internal hK₀.countable hG)
@@ -232,7 +223,7 @@ theorem exists_goodModel (M : CTM.{u}) {D θ X : ZFSet.{u}} (hD : D ∈ M.carrie
     have hgK : genericSet P G ∈ K := (mem_genericSubmodel_iff P hG.one_mem).mpr
       ⟨gd, hgdK, isName_gDot P.one_mem_P, val_gDot hG.toIsFilter⟩
     rw [show (threads hG).P = ZFSet.sUnion (genericSet P G) by rw [threads_P]; rfl]
-    exact sUnion_mem_elemModel hK.toElemModel hgK
+    exact hK.sUnion_mem hgK
   have htP : t ∈ (threads hG).P := by rw [threads_P]; exact mem_anchors.mpr ⟨a, haG, hta⟩
   refine ⟨⟨_, hK₀, K, hK, rfl,
       fun x ↦ genericSubmodel_inter_ground M P hK₀.toElemModel hPow hPK hLK h1K hG hGKK,
@@ -251,9 +242,36 @@ theorem exists_goodModel (M : CTM.{u}) {D θ X : ZFSet.{u}} (hD : D ∈ M.carrie
              fun _ hz ↦ ZFSet.mem_union.mpr (.inr hz)⟩⟩,
        fun _ hUK hUD ↦ meets_dense_threads M hD hG hK₀ hPow hPK hLK h1K hMK hMLK hAK
          hmeet (mem_marked.mp hmat) haG htP hUK hUD⟩⟩,
-    fun _ hz ↦ skolemHull_subset_base (fun _ hw ↦ (ZFSet.mem_insert_iff.mp hw).elim
-      (fun h ↦ h ▸ hθ.down hPH ha₀P) (fun h ↦ hX₀H h))
-      (ZFSet.mem_insert_of_mem _ (ZFSet.mem_union.mpr (.inl hz)))⟩
+    fun _ hz ↦ hsub (ZFSet.mem_union.mpr (.inl hz)), ?_⟩
+  suffices skolemHull H R (insert a₀ X₀ ∪ δ) ∩ aleph1In M.carrier = δ by
+    rw [this]
+    exact hδ
+  ext z
+  rw [ZFSet.mem_inter]
+  exact ⟨fun hz ↦ (hEq _ (trans hM hz.1)).mp hz,
+    fun hz ↦ (hEq _ (trans (trans hs hδ) hz)).mpr hz⟩
+
+/-- Existence of a `GoodModel` containing any countable `X ⊆ H(θ)^M`. -/
+theorem exists_goodModel (M : CTM.{u}) {D θ X : ZFSet.{u}} (hD : D ∈ M.carrier)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (prep hD true) G) (hθ : HThetaSize M.carrier θ)
+    (hPow : TransitiveModel.powersetIn M.carrier (prep hD true).P ∈ HThetaSpace M.carrier θ)
+    (hDH : D ∈ HThetaSpace M.carrier θ)
+    (hLH : (prep hD true).le ∈ HThetaSpace M.carrier θ)
+    (h1H : (prep hD true).one ∈ HThetaSpace M.carrier θ)
+    (hMH : (distinguished hD).P ∈ HThetaSpace M.carrier θ)
+    (hMLH : (distinguished hD).le ∈ HThetaSpace M.carrier θ)
+    (hAH : assignments M.carrier D true ∈ HThetaSpace M.carrier θ)
+    (hgdH : gDot (prep hD true).P (prep hD true).one ∈ HThetaSpace M.carrier θ)
+    (hXM : X ∈ M.carrier) (hXH : X ⊆ heredCardLtIn M.carrier θ)
+    (hXC : IsCountableIn M.carrier X) :
+    ∃ gm : GoodModel M hD hG θ, X ⊆ gm.K₀ := by
+  have hw : IsStationaryIn M.carrier (aleph1In M.carrier) := by
+    refine ⟨fun _ h ↦ h, fun C _ hc ↦ ?_⟩
+    obtain ⟨δ, hd, -⟩ := hc.2.1 _ (omega_subset_aleph1In ZFSet.omega_zero)
+    exact ⟨δ, hc.1 hd, hd⟩
+  obtain ⟨a, ha, -⟩ := exists_goodModel_at M hD hG hθ hPow hDH hLH h1H hMH hMLH hAH hgdH
+    hXM hXH hXC aleph1In_mem hw
+  exact ⟨a, ha⟩
 
 /-- Restricting a `GoodModel`'s pattern trace to `E ∈ K₀` (`E ⊆ D`) gives a
 `(K, T_E)`-generic filter. -/
@@ -274,66 +292,27 @@ theorem GoodModel.tail_generic {M : CTM.{u}} {D : ZFSet.{u}} {hD : D ∈ M.carri
       obtain ⟨_, hj⟩ := mem_dom.mp hi
       obtain ⟨_, a, haE, b, he⟩ := mem_restrict.mp (hp hj)
       exact (ZFSet.pair_inj.mp he).1 ▸ haE⟩
-  have hPWK : ((generic_system hG).poset hEW).P ∈ gm.K := by
-    have hD0 : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
-        ∀ pr ∈ ρ 0, ∃ u ∈ pr, ∃ a ∈ u, ∃ v ∈ pr, ∃ b ∈ v,
-          pr = ZFSet.pair a b ∧ a ∈ ρ 1 := by pure_delta0
-    have heq : ((generic_system hG).poset hEW).P =
-        ZFSet.sep (fun s ↦ ∀ pr ∈ s, ∃ u ∈ pr, ∃ a ∈ u, ∃ v ∈ pr, ∃ b ∈ v,
-          pr = ZFSet.pair a b ∧ a ∈ E) (threads hG).P := ZFSet.ext fun s ↦ by
+  let S := generic_system hG
+  have hPW : (S.poset hEW).P ∈ gm.K := by
+    have he : (S.poset hEW).P = ZFSet.sep (fun p ↦ dom p ⊆ E) (threads hG).P := by
+      ext p
       rw [System.mem_poset, ZFSet.mem_sep, System.mem_poset]
-      constructor
-      · rintro ⟨hsp, hsd⟩
-        refine ⟨⟨hsp, fun _ hi ↦ hED (hsd hi)⟩, fun pr hpr ↦ ?_⟩
-        obtain ⟨a, b, rfl⟩ := ((generic_system hG).function hsp).1 pr hpr
-        exact ⟨{a}, ZFSet.mem_pair.mpr (.inl rfl), a, ZFSet.mem_singleton.mpr rfl,
-          {a, b}, ZFSet.mem_pair.mpr (.inr rfl), b, ZFSet.mem_pair.mpr (.inr rfl),
-          rfl, hsd (mem_dom.mpr ⟨b, hpr⟩)⟩
-      · rintro ⟨⟨hsp, _⟩, h⟩
-        refine ⟨hsp, fun _ hi ↦ ?_⟩
-        obtain ⟨_, hj⟩ := mem_dom.mp hi
-        obtain ⟨_, _, _, _, _, _, _, _, he, haE⟩ := h _ hj
-        exact (ZFSet.pair_inj.mp he).1 ▸ haE
-    rw [heq]
-    exact gm.hK.sep hD0 [E] (by simp [hEKW]) gm.threads_mem fun _ _ ↦ by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero]
-  refine ⟨fun _ hp ↦ ⟨hmem_TE hp.1 hp.2, hp.1⟩,
-    ⟨gm.hK.empty, ZFSet.empty_subset _⟩,
-    fun hp _ hqK hl ↦ ⟨hqK, fun _ hz ↦ hp.2 ((System.le_iff.mp hl).2.2 hz)⟩,
-    fun hp hq ↦
-      let huK := gm.hK.union hp.1 hq.1
-      let hus := fun _ hz ↦ (ZFSet.mem_union.mp hz).elim (fun h ↦ hp.2 h) (fun h ↦ hq.2 h)
-      let huP := hmem_TE huK hus
-      ⟨_, ⟨huK, hus⟩,
-        System.le_iff.mpr ⟨huP, hmem_TE hp.1 hp.2, fun _ hz ↦ ZFSet.mem_union.mpr (.inl hz)⟩,
-        System.le_iff.mpr ⟨huP, hmem_TE hq.1 hq.2, fun _ hz ↦ ZFSet.mem_union.mpr (.inr hz)⟩⟩,
-    fun U hUK hUD ↦ ?_⟩
-  let Vset := ZFSet.sep (fun p ↦ ∃ q ∈ U, q ∈ ((generic_system hG).poset hEW).P ∧
-    ∀ z ∈ q, z ∈ p) (threads hG).P
-  have hD0 : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
-      ∃ q ∈ ρ 1, q ∈ ρ 2 ∧ ∀ z ∈ q, z ∈ ρ 0 := by pure_delta0
-  have hVK : Vset ∈ gm.K := gm.hK.sep hD0 [U, ((generic_system hG).poset hEW).P]
-    (by simp [hUK, hPWK]) gm.threads_mem fun _ _ ↦ by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero,
-        List.getD_cons_succ]
-  have hVD : (threads hG).IsDense Vset := fun p hp ↦ by
-    obtain ⟨q, hqU, hqp⟩ := hUD (restrict p E) (System.restriction hEW hp)
-    obtain ⟨w, hwP, hwq, hwp⟩ := System.restriction_compat hED hp hqp.mem_left hqp
-    exact ⟨w, ZFSet.mem_sep.mpr ⟨hwP, q, hqU, hqp.mem_left, (System.le_iff.mp hwq).2.2⟩, hwp⟩
-  obtain ⟨p, hp, hpV⟩ := gm.ht_gen.meets_dense Vset hVK hVD
-  obtain ⟨q₀, hq₀U, hq₀P, hq₀p⟩ := (ZFSet.mem_sep.mp hpV).2
-  have hD1 : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
-      ρ 0 ∈ ρ 1 ∧ ρ 0 ∈ ρ 2 ∧ ∀ z ∈ ρ 0, z ∈ ρ 3 := by pure_delta0
-  obtain ⟨q, hqK, hqU, hqP, hqp⟩ := gm.hK.find hD1 [U, ((generic_system hG).poset hEW).P, p]
-    (by simp [hUK, hPWK, hp.1]) (P := fun q ↦ q ∈ U ∧ q ∈ ((generic_system hG).poset hEW).P ∧
-      ∀ z ∈ q, z ∈ p)
-    (fun _ _ ↦ by simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero,
-      List.getD_cons_succ])
-    ⟨q₀, gm.hK.down (gm.hK.member hUK) hq₀U, hq₀U, hq₀P, hq₀p⟩
-  exact ⟨q, ⟨hqK, fun z hz ↦ by
-    obtain ⟨_, j, rfl⟩ :=
-      ((generic_system hG).function (System.mem_poset.mp gm.ht_mem).1).1 z (hp.2 (hqp z hz))
-    exact pair_mem_restrict.mpr ⟨hp.2 (hqp _ hz),
-      (System.mem_poset.mp hqP).2 (mem_dom.mpr ⟨j, hz⟩)⟩⟩, hqU⟩
+      exact ⟨fun ⟨hp, hd⟩ ↦ ⟨⟨hp, fun _ h ↦ hED (hd h)⟩, hd⟩,
+        fun ⟨⟨hp, _⟩, hd⟩ ↦ ⟨hp, hd⟩⟩
+    rw [he]
+    exact gm.hK.sep_dom gm.threads_mem hEKW
+  have eq : patternFilter (restrict gm.t E) gm.K =
+      {p | p ∈ (S.poset hEW).P ∧ p ∈ patternFilter gm.t gm.K} := by
+    ext p
+    change p ∈ gm.K ∧ p ⊆ restrict gm.t E ↔ p ∈ (S.poset hEW).P ∧ p ∈ gm.K ∧ p ⊆ gm.t
+    constructor
+    · exact fun ⟨hk, ht⟩ ↦ ⟨hmem_TE hk ht, hk, fun _ h ↦ (mem_restrict.mp (ht h)).1⟩
+    rintro ⟨hp, hk, ht⟩
+    refine ⟨hk, fun z hz ↦ ?_⟩
+    obtain ⟨_, j, rfl⟩ := (S.function (System.mem_poset.mp hp).1).1 z hz
+    exact pair_mem_restrict.mpr ⟨ht hz, (System.mem_poset.mp hp).2 (mem_dom.mpr ⟨j, hz⟩)⟩
+  rw [eq]
+  exact gm.ht_gen.restrict_extension gm.hK.toElemModel hPW gm.threads_mem
+    (S.inclusion hEW S.coords hED) rfl
 
 end TopologyByExample.Forcing.GuidedIter
