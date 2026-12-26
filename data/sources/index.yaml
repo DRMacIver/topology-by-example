@@ -608,6 +608,18 @@
   url: https://arxiv.org/abs/math/9509211
   notes: Lemma 2.6 constructs the special Luzin set in integer sequence space. The generic construction is Theorem 2.12 in this preprint; the published numbering cited by pi-Base is Theorem 2.13.
 
+- id: van-douwen-wage-1979-small-subsets
+  kind: reference
+  authors: [Eric K. van Douwen, Michael L. Wage]
+  title: Small subsets of first countable spaces
+  year: 1979
+  publisher: Fundamenta Mathematicae 103(2), 103–110
+  url: https://doi.org/10.4064/fm-103-2-103-110
+  notes: >-
+    Examples 1.1, 1.2 and Lemma 3.2 relate property D and collectionwise
+    Hausdorffness in Moore spaces. Section 3.3 separates the sequences
+    by giving each label its own copy of the isolated points.
+
 - id: van-douwen-1975-box-products
   kind: reference
   authors: [Eric K. van Douwen]
