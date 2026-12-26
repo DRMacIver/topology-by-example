@@ -82,8 +82,8 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
 ### Properties of universes
 
 [Combinations of 27 topological statements](forcing/universe-properties.md#combinations-of-all-the-properties)
-which are independent of ZFC. Of the 101 assignments to the thirteen exact properties, 93 have models in
-Lean; the other eight have [constructions on paper](forcing/eight-models/README.md). For the other
+which are independent of ZFC. All 101 assignments to the thirteen exact properties have
+[models in Lean](forcing/universe-combinations.md). For the other
 fourteen, 746 of the 1414 pairs of an assignment and a property are settled in Lean, and 963 with the
 paper proofs which a second reader has confirmed. `uv run tools/universe_rows.py` counts the combinations
 and ranks the questions left. The [signed implication audit](forcing/universe-implications.md) gives

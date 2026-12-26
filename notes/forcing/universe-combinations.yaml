@@ -80,7 +80,7 @@ realised:
 - {cell: '6', row: power, souslin: false, by: [random over MA], lean: realised_random_martin_power}
 - {cell: '6', row: plain, souslin: false, by: [random over MA], lean: realised_random_martin}
 - {cell: '6', row: qset, souslin: true, by: [One random real over 2 Q T], lean: realised_capture_random_qset}
-- {cell: '6', row: qset, souslin: false, by: ['Capture, coding and tree steps with signs'], argument: eight-models/README.md}
+- {cell: '6', row: qset, souslin: false, by: ['Capture, coding and tree steps with signs'], lean: realised_signed_qset_noTree}
 - {cell: '6B', row: power, souslin: true, by: [11a], lean: realised_laver_power}
 - {cell: '6B', row: plain, souslin: true, by: ['11'], lean: realised_laver}
 - {cell: '6B', row: power, souslin: false, by: [Laver reals alternating with the tree poset], lean: realised_laver_noTree_power}

@@ -506,6 +506,7 @@ public import TopologyByExample.Forcing.CanjarQSet.Model
 public import TopologyByExample.Forcing.CanjarQSet.Promise
 public import TopologyByExample.Forcing.CanjarQSet.Stage
 public import TopologyByExample.Forcing.CanjarQSet.Ultrafilter
+public import TopologyByExample.Forcing.Capture
 public import TopologyByExample.Forcing.Capture.Frame.Base.TestGuide
 public import TopologyByExample.Forcing.Capture.Frame.Fibres.Finite
 public import TopologyByExample.Forcing.Capture.Frame.Fibres.Initial
@@ -529,6 +530,7 @@ public import TopologyByExample.Forcing.Capture.Mixed.Joint.Cuts
 public import TopologyByExample.Forcing.Capture.Mixed.Joint.Decompose
 public import TopologyByExample.Forcing.Capture.Mixed.Single.Preservation
 public import TopologyByExample.Forcing.Capture.Models.PowerPlainNoTree
+public import TopologyByExample.Forcing.Capture.Models.SignedNoTree
 public import TopologyByExample.Forcing.Capture.Models.Trees
 public import TopologyByExample.Forcing.Capture.Signs.Small.Intersections
 public import TopologyByExample.Forcing.Capture.Signs.Small.Lift

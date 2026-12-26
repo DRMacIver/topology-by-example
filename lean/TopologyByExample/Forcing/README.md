@@ -1,6 +1,6 @@
 # `TopologyByExample.Forcing`: Architecture Guide
 
-This directory holds the ZFC forcing library used to prove consistency and independence results across `TopologyByExample`. Research plans, open questions, and model inventories live under [`notes/forcing/`](../../../../notes/forcing/).
+This directory holds the ZFC forcing library used to prove consistency and independence results across `TopologyByExample`. Research plans, open questions, and model inventories live under [`notes/forcing/`](../../../notes/forcing/).
 
 ## Core Infrastructure
 
@@ -33,8 +33,17 @@ Genuine Lean 4 `MetaM` tactics (namespace `TopologyByExample.Forcing.FormulaMeta
 
 ## Specialized Model Families
 
-### `Forcing/Capture*` — Prediction/Capture Iterations & Models
-Large family of modules proving consistency of combinations involving Borel's conjecture, Q-sets, Souslin trees, bounding/splitting numbers, and meagre covering (`Capture`, `CaptureIteration`, `CapturePatterns`, `CaptureSchedule`, `CaptureSymmetry`, `CaptureTraces`, `CaptureVertices`, `CaptureWide`, etc.).
+### `Forcing/Capture/` — Guided Countable Support Iterations
+Models with an uncountable strong measure zero set and cov(ℳ) = ℵ₁ < 𝔟. A guide at each coordinate limits the choice of conditions, which gives the countable chain condition and short lists of values for new reals. **Start from the comment in [`Capture.lean`](Capture.lean)**: it says what to prove about a new order and which theorems then give the final universe.
+- **`Frame/`**: configurations of points, Borel tests on them, and names for tests.
+- **`Iteration/`**: the preparation, guided iterations, quotients and projections.
+- **`Localize/`**: short lists of values for new reals.
+- **`Steps/`**: fans over ultrafilters, positive cones and trees, and the choice between them at a coordinate.
+- **`Signs/`**: polynomials in signs, labels of names, and the preservation of a small splitting family.
+- **`Mixed/`**: the second iteration, which adds antichains to all trees at once and leaves 2^ℵ₁ large.
+- **`Models/`**: the resulting universes. [`lean.md`](../../../notes/forcing/eight-models/lean.md) lists the theorems and matches the written arguments with modules.
+
+Namespaces keep the names they had before these modules shared a directory, such as `CaptureWide` and `CaptureSmall`.
 
 ### `Forcing/Universe/` — Universe Property Profiles & Row Assembly
 Formal definitions of the universe properties tracked by the project (`ExistsQSetIn`, `BorelIn`, cardinal-characteristic equalities), implication rules, and profile realization theorems.
@@ -53,9 +62,9 @@ Promoted from `Wip/Boolean*`:
 
 ## Notes & Further Reading
 
-- [`notes/forcing/design.md`](../../../../notes/forcing/design.md) — overall forcing library design.
-- [`notes/forcing/set-theory-by-example.md`](../../../../notes/forcing/set-theory-by-example.md) — set-theory goals and axioms.
-- [`notes/forcing/universe-combinations.md`](../../../../notes/forcing/universe-combinations.md) — universe property combinations and status.
-- [`notes/forcing/universe-properties.md`](../../../../notes/forcing/universe-properties.md) — catalogue of tracked universe properties.
-- [`notes/forcing/universe-implications.md`](../../../../notes/forcing/universe-implications.md) — implication theorems between universe properties.
-- [`notes/forcing/discovery-engine.md`](../../../../notes/forcing/discovery-engine.md) — automated row/combination discovery.
+- [`notes/forcing/design.md`](../../../notes/forcing/design.md) — overall forcing library design.
+- [`notes/forcing/set-theory-by-example.md`](../../../notes/forcing/set-theory-by-example.md) — set-theory goals and axioms.
+- [`notes/forcing/universe-combinations.md`](../../../notes/forcing/universe-combinations.md) — universe property combinations and status.
+- [`notes/forcing/universe-properties.md`](../../../notes/forcing/universe-properties.md) — catalogue of tracked universe properties.
+- [`notes/forcing/universe-implications.md`](../../../notes/forcing/universe-implications.md) — implication theorems between universe properties.
+- [`notes/forcing/discovery-engine.md`](../../../notes/forcing/discovery-engine.md) — automated row/combination discovery.

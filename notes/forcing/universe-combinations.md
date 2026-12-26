@@ -6,9 +6,7 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**Lean proves that 100 of the 101 occur.** The one assignment that still
-rests on an [informal argument](eight-models/README.md) is in cell 6.
-It combines Souslin's hypothesis with an uncountable $Q$-set.
+**Lean proves that all 101 occur.**
 
 Nine of the library models were added for this note. Models 9a to 9e add
 [random reals](#adding-many-random-reals), and 11a, 13a, A1 and B1
@@ -57,7 +55,7 @@ three possible rows for cardinal arithmetic:
 * **$Q$**, where there is an uncountable $Q$-set, and hence $2^{\aleph_1}=\mathfrak c$.
 
 Each may come with a Souslin tree (T) or without one (S, for Souslin's hypothesis).
-An entry names a model. A dagger marks an [informal construction](eight-models/README.md).
+An entry names a model.
 
 | Cell | $\mathfrak s$ | $\mathfrak b$ | $\mathfrak d$ | cov | non | | power T | power S | plain T | plain S | $Q$ T | $Q$ S |
 |---|:-:|:-:|:-:|:-:|:-:|---|---|---|---|---|---|---|
@@ -67,7 +65,7 @@ An entry names a model. A dagger marks an [informal construction](eight-models/R
 | 3 | > | 1 | > | > | > | | FS | big, Cohen/$R$ | FS, tree | big, Cohen/$R$ | $Q$/Canjar | $Q$/Canjar, trees |
 | 4 | > | 1 | > | 1 | > | | big | big/$R$ | big | big/$R$ | creature, good | the same, trees |
 | 5 | 1 | > | > | > | > | | Hechler | Hechler/$R$ | Hechler | Hechler, coherent tree | avoiding | avoiding, trees |
-| 6 | 1 | > | > | 1 | > | not Borel | 9e | r/MA | 9d | r/MA | one random real over 2 $Q$ T | capture, coding, trees, signs † |
+| 6 | 1 | > | > | 1 | > | not Borel | 9e | r/MA | 9d | r/MA | one random real over 2 $Q$ T | capture, coding, trees, signs |
 | 6B | 1 | > | > | 1 | > | Borel | 11a | Laver/$R$ | 11 | Laver/$R$ | measured, Laver | the same, trees |
 | 7 | 1 | 1 | > | > | > | | A1 | narrow/$R$ | A | narrow, trees | narrow/$Q$ | narrow/$Q$, trees |
 | 8 | 1 | 1 | > | > | 1 | | 5b | Cohen/$R$ | 2, 3 | Cohen, trees | Cohen/$Q$ | Cohen/$Q$, trees |
@@ -696,10 +694,11 @@ old reals become meagre and $\mathfrak d$ is still $\aleph_1$. This gives **cell
 
 ## Eight models for cells 2 and 6
 
-The Lean proofs cover the [four models with a Souslin tree](../../lean/TopologyByExample/Forcing/CaptureModels/Trees.lean),
-[2 power S and 2 plain S](../../lean/TopologyByExample/Forcing/CaptureModels/PowerPlainNoTree.lean)
-and [2 $Q$ S](../../lean/TopologyByExample/Forcing/CaptureModels/QSetNoTree.lean).
-The [formalisation notes](eight-models/lean.md) describe the work on 6 $Q$ S.
+The Lean proofs cover the [four models with a Souslin tree](../../lean/TopologyByExample/Forcing/Capture/Models/Trees.lean),
+[2 power S and 2 plain S](../../lean/TopologyByExample/Forcing/Capture/Models/PowerPlainNoTree.lean),
+[2 $Q$ S](../../lean/TopologyByExample/Forcing/Capture/Models/QSetNoTree.lean)
+and [6 $Q$ S](../../lean/TopologyByExample/Forcing/Capture/Models/SignedNoTree.lean).
+The [formalisation notes](eight-models/lean.md) say where each written argument is in Lean.
 The [constructions and arguments](eight-models/README.md) give an uncountable
 strong measure zero set $U$ with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak b$.
 One can have an uncountable $Q$-set at the same time, even with

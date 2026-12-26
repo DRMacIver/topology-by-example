@@ -2406,12 +2406,11 @@ Q-set), `Universe/Rows` (which makes 2^ℵ₁ = 𝔠), `Universe/Partition` (clo
 Cantor space, CH and 𝔡), `Universe/Borel` (Borel's conjecture, 𝔟 and cov(ℳ)) and
 `Universe/Splitting` (𝔰 ≤ non(ℳ)).
 
-`Forcing/CaptureModels/Trees` proves the four assignments with a Souslin tree
-among the [eight capture constructions](../notes/forcing/eight-models/README.md).
-`CaptureSchedule/Realised` gives the two power choices and the Q-set variant
-in cell 2. For cell 6, `CaptureSmall/Model` adds one random real to the
-cell 2 Q-set model. The [formalisation notes](../notes/forcing/eight-models/lean.md)
-describe the partial results for the four cases of Souslin's hypothesis.
+`Forcing/Capture` proves the [eight assignments](../notes/forcing/eight-models/lean.md) with an
+uncountable strong measure zero set and cov(ℳ) = ℵ₁ < 𝔟 which the older models do not give. They
+need an iteration in which a guide at each coordinate limits the choice of conditions. The opening
+comment of `Forcing/Capture` explains how to use it for other models. The theorems are in
+`Forcing/Capture/Models`.
 
 `Forcing/Universe/OpenCells` proves constraints on these eight assignments. If
 cov(ℳ) < 𝔟, a strong measure zero set with fewer than 𝔟 points has no fat subset, up to a countable

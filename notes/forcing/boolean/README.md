@@ -161,7 +161,7 @@ steps preserving the reals. Returning from non-CH requires leaving ccc.
 
 ## The second pull request
 
-The [staged client](../../../staging/theory/forcing/BooleanSigned/Joint.lean)
+The staged client
 was checked against [#1727](https://github.com/DRMacIver/topology-by-example/pull/1727)
 at `8cc42da9d`. Its later `3f27c398e` has the same Lean and model data.
 `Signed.all_recipes` uses a common GCH plus diamond ground for the 93
