@@ -65,6 +65,14 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 
 ## Library architecture and major results
 
+### Cross topologies
+
+* `Spaces.CrossTopology` defines openness by coordinate sections.
+  `CrossSymmetric` studies symmetrization. `CofiniteCrossCompact` gives the
+  finite-line description of compact subsets, and `CofiniteCrosses` collects
+  three [crosses of cofinite spaces](../content/families/cofinite-crosses/index.md)
+  and their covering and convergence properties.
+
 ### Partition topologies
 
 * In `Theorems/`, `PartitionSingletons`, `PartitionLocal` and `PartitionActions`

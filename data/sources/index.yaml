@@ -3079,6 +3079,18 @@
   publisher: Advances in Mathematics 335, 170–179
   doi: 10.1016/j.aim.2018.06.016
   url: https://arxiv.org/abs/1806.10385
+- id: karlova-mykhaylyuk-2016-cross
+  kind: reference
+  authors: [Olena Karlova, Volodymyr Mykhaylyuk]
+  title: Cross-topology and Lebesgue triples
+  year: 2016
+  publisher: arXiv
+  url: https://arxiv.org/abs/1601.05897
+  notes: >-
+    Preprint arXiv:1601.05897v1. Section 2 introduces the topology through
+    its coordinate sections and treats closed discrete matchings and compact
+    sets. Corollary 3.2 concerns connectedness after finite deletions.
+
 - id: caruvana-clontz-holshouser-2024-selection
   kind: reference
   authors: [Christopher Caruvana, Steven Clontz, Jared Holshouser]

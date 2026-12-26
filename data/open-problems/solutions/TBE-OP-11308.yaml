@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11308
+resolution: proved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CofiniteCross.triple206
+points: 10
+notes: >-
+  Give the cofinite reals and cofinite natural numbers the cross topology.
+  Symmetric balls in each factor yield symmetric crosses. The second
+  player wins the k-Rothberger game by scheduling missed columns, which
+  gives k-Menger. A compact set lies in finitely many coordinate lines,
+  so countably many compact sets cannot be cofinal among all columns.
+  The T₁ property then rules out a compact testing sequence.
