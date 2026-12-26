@@ -2822,7 +2822,6 @@ public import TopologyByExample.Forcing.ProperTreeAxiom.ChainLemma
 public import TopologyByExample.Forcing.ProperTreeAxiom.ChainLevels
 public import TopologyByExample.Forcing.ProperTreeAxiom.ChainPoset
 public import TopologyByExample.Forcing.ProperTreeAxiom.ChainSequence
-public import TopologyByExample.Forcing.ProperTreeAxiom.ChooseName
 public import TopologyByExample.Forcing.ProperTreeAxiom.Combinatorial
 public import TopologyByExample.Forcing.ProperTreeAxiom.Consequences
 public import TopologyByExample.Forcing.ProperTreeAxiom.Consistent

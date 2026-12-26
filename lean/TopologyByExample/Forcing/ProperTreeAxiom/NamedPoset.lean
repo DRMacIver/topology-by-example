@@ -7,9 +7,10 @@ module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.Souslin
 import TopologyByExample.Forcing.ProperTreeAxiom.Cardinals
+import TopologyByExample.Forcing.ProperTreeAxiom.NamedKeeping
 import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 import TopologyByExample.Forcing.Iteration.NamedPoset
-public import TopologyByExample.Forcing.ProperTreeAxiom.ChooseName
+public import TopologyByExample.Forcing.Examples.PFAImpliesOCA
 public import TopologyByExample.Forcing.ProperTreeAxiom.ThinKeeps
 
 /-!
@@ -47,36 +48,10 @@ private theorem good_def : PureFormula Good.{u} := by
   refine and_congr (iff_of_eq (congrArg _ (funext fun i ↦ ?_))) Iff.rfl
   rcases i with _ | _ | _ | _ | _ | _ | _ | _ | i <;> rfl
 
-/-- Some subset of the set given by variable `i` has the property. -/
-private def Some (i : ℕ) (R : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop) (T : Set ZFSet.{u})
-    (ρ : ℕ → ZFSet.{u}) : Prop :=
-  ∃ x ∈ T, x ⊆ ρ i ∧ R T (envCons x ρ)
+variable {M : CTM.{u}}
 
-private theorem some_def (i : ℕ) {R : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
-    (hR : PureFormula R) : PureFormula (Some i R) :=
-  ((PureDelta0.subset 0 (i + 1)).toPureFormula.and hR).ex.of_iff fun _ _ _ _ ↦ Iff.rfl
-
-variable {M : CTM.{u}} {P : ForcingPoset M.carrier}
-
-private theorem name_step {i : ℕ} {R : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
-    (hR : PureFormula R) {c : ℕ → ZFSet.{u}} (hc : ∀ i, c i ∈ M.carrier)
-    (hcn : ∀ i, IsName P.P (c i)) {S : ZFSet.{u}} (hS : S ∈ M.carrier) (hi : c i = check P.one S)
-    (h : ∀ G (hG : IsGeneric P G), Some i R (M.extend P hG).carrier (val G ∘ c)) :
-    ∃ A, (∀ j, envCons A c j ∈ M.carrier) ∧ (∀ j, IsName P.P (envCons A c j)) ∧
-      ∀ G (hG : IsGeneric P G), R (M.extend P hG).carrier (val G ∘ envCons A c) := by
-  obtain ⟨A, hA, hAn, h⟩ := hR.exists_name P hS hc hcn fun G hG ↦ by
-    obtain ⟨x, hx, hs, h⟩ := h G hG
-    refine ⟨x, hx, ?_, h⟩
-    rwa [Function.comp_apply, hi, val_check hG.one_mem] at hs
-  refine ⟨A, fun j ↦ ?_, fun j ↦ ?_, fun G hG ↦ ?_⟩
-  · cases j <;> [exact hA; exact hc _]
-  · cases j <;> [exact hAn; exact hcn _]
-  · convert h G hG using 1
-    funext j
-    cases j <;> rfl
-
-/-- The parameters: the finite subsets of `X`, the colouring, `ω₁`, the finite sequences of numbers,
-the tree, and bounds for the names. -/
+/-- The parameters: the finite subsets of `X`, the colouring, `ω₁`, the finite sequences of numbers
+and the tree. -/
 private noncomputable def params (T : Set ZFSet.{u}) [TransitiveModel T] (X B W : ZFSet.{u}) :
     ℕ → ZFSet.{u}
   | 0 => ocaFinSubsetsIn T X
@@ -84,9 +59,6 @@ private noncomputable def params (T : Set ZFSet.{u}) [TransitiveModel T] (X B W 
   | 2 => aleph1In T
   | 3 => finSeqs ZFSet.omega
   | 4 => W
-  | 5 => ZFSet.prod (ocaFinSubsetsIn T X) (ocaFinSubsetsIn T X)
-  | 6 => X
-  | 7 => ZFSet.prod X (aleph1In T)
   | _ => ∅
 
 private theorem Good.spec {T : Set ZFSet.{u}} [TransitiveModel T] {X B W A L o E : ZFSet.{u}}
@@ -118,7 +90,7 @@ private theorem exists_good {X B W : ZFSet.{u}} (hX : X ∈ M.carrier)
     (hT : IsBinarySouslinTreeIn M.carrier W) {G : Set ZFSet.{u}}
     (hG : IsGeneric (collapsePoset M.carrier) G) {ρ : ℕ → ZFSet.{u}}
     (hρ : ρ = params M.carrier X B W) :
-    Some 0 (Some 6 (Some 8 (Some 10 Good))) (M.extend _ hG).carrier ρ := by
+    SomeSet (SomeSet (SomeSet (SomeSet Good))) (M.extend _ hG).carrier ρ := by
   let P := collapsePoset M.carrier
   let N := M.extend P hG
   have hs : M.carrier ⊆ N.carrier := subset_genericExtension P hG.one_mem
@@ -150,11 +122,8 @@ private theorem exists_good {X B W : ZFSet.{u}} (hX : X ∈ M.carrier)
   rw [hSE] at hQs
   have hSM : ocaFinSubsetsIn M.carrier X ∈ M.carrier := ocaFinSubsetsIn_mem hX
   subst hρ
-  refine ⟨Q.P, Q.P_mem, hQs, Q.le, Q.le_mem, fun z hz ↦ ?_, Q.one, Q.one_mem, ?_, e, he,
-    hei.1.1, ?_, (forcesAt_iff N Q (hs hW)).mpr hk⟩
-  · obtain ⟨p, hp, q, hq, rfl⟩ := ZFSet.mem_prod.mp (Q.le_subset hz)
-    exact ZFSet.pair_mem_prod.mpr ⟨hQs hp, hQs hq⟩
-  · exact ((mem_ocaFinSubsetsIn hX).mp (hQs Q.one_mem_P)).2.1
+  refine ⟨Q.P, Q.P_mem, Q.le, Q.le_mem, Q.one, Q.one_mem, e, he, ?_,
+    (forcesAt_iff N Q (hs hW)).mpr hk⟩
   change Realize N.carrier ocaGoodPosetNamedF (envCons Q.P (envCons Q.le (envCons Q.one
     (envCons (ocaFinSubsetsIn M.carrier X) (envCons B (envCons e (envCons (aleph1In M.carrier)
       (envCons (finSeqs ZFSet.omega) fun _ ↦ ∅))))))))
@@ -199,19 +168,21 @@ theorem collapsePoset_exists_keeping_poset (M : CTM.{u}) {X B W : ZFSet.{u}} (hX
   have hF : finSeqs ZFSet.omega.{u} ∈ M.carrier := finSeqs_mem_of_mem omega_mem
   let c₀ := params M.carrier X B W
   have hc₀ (i) : c₀ i ∈ M.carrier := by
-    rcases i with _ | _ | _ | _ | _ | _ | _ | _ | i
-    exacts [hS, hB, h1, hF, hW, prod_mem hS hS, hX, prod_mem hX h1, empty_mem _]
+    rcases i with _ | _ | _ | _ | _ | i
+    exacts [hS, hB, h1, hF, hW, empty_mem _]
   let c (i : ℕ) : ZFSet.{u} := check P.one (c₀ i)
   have hc (i) : c i ∈ M.carrier := check_mem P.one_mem (hc₀ i)
   have hcn (i) : IsName P.P (c i) := isName_check P.one_mem_P _
   have hv {G} (hG : IsGeneric P G) : val G ∘ c = c₀ := funext fun i ↦ val_check hG.one_mem _
-  have hg : PureFormula Good.{u} := good_def
-  obtain ⟨A, hcA, hnA, hA⟩ := name_step (some_def 6 (some_def 8 (some_def 10 hg))) hc hcn hS rfl
+  have h₁ : PureFormula (SomeSet Good.{u}) := good_def.ex.of_iff fun _ _ _ _ ↦ Iff.rfl
+  have h₂ : PureFormula (SomeSet (SomeSet Good.{u})) := h₁.ex.of_iff fun _ _ _ _ ↦ Iff.rfl
+  have h₃ : PureFormula (SomeSet (SomeSet (SomeSet Good.{u}))) :=
+    h₂.ex.of_iff fun _ _ _ _ ↦ Iff.rfl
+  obtain ⟨A, hcA, hnA, hA⟩ := PureFormula.exists_name_cons h₃ hc hcn
     fun G hG ↦ exists_good hX hXs hB hBs hn hW hT hG (hv hG)
-  obtain ⟨L, hcL, hnL, hL⟩ := name_step (some_def 8 (some_def 10 hg)) hcA hnA (prod_mem hS hS)
-    rfl hA
-  obtain ⟨o, hco, hno, ho⟩ := name_step (some_def 10 hg) hcL hnL hX rfl hL
-  obtain ⟨E, hcE, hnE, hE⟩ := name_step hg hco hno (prod_mem hX h1) rfl ho
+  obtain ⟨L, hcL, hnL, hL⟩ := PureFormula.exists_name_cons h₂ hcA hnA hA
+  obtain ⟨o, hco, hno, ho⟩ := PureFormula.exists_name_cons h₁ hcL hnL hL
+  obtain ⟨E, hcE, hnE, hE⟩ := PureFormula.exists_name_cons good_def hco hno ho
   have hs {G} (hG : IsGeneric P G) : M.carrier ⊆ (M.extend P hG).carrier :=
     subset_genericExtension P hG.one_mem
   have hm {G} (hG : IsGeneric P G) (i) : val G (envCons E (envCons o (envCons L
