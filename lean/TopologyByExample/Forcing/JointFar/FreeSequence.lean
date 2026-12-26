@@ -435,5 +435,4 @@ theorem Tame.hasFreeSequenceOver {N : CTM.{u}} (T : Tame N.carrier E Z k B)
   · rw [hFs₁ ξ hξ]
     exact (hFs ξ hξ).2.1 _ (hlater hξ hηξ).1 (hstep η hη).1.2.2.1.2
 
-
 end TopologyByExample.Forcing.FarRelationRows.Joint
