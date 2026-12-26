@@ -4019,3 +4019,11 @@ General results extracted from solutions of open problems:
   distinguished roots. `CrossedExtension` and `CrossedExtensionOrder`
   attach these columns to a closed subspace and prove that the construction
   preserves well-filteredness and the Scott topology for well-filtered Scott spaces.
+- `Spaces/RowIncidenceBasic`, `RowIncidenceOrder`, `RowIncidenceCovers`
+  and `RowIncidenceBounded` give row versions of the incidence construction.
+  `RowIncidenceColours` and `RowIncidenceFinite` analyse their covering
+  properties using the families in `RowColourSequences`, `RowColourFamilies`
+  and `RowColourSpaces`.
+- `Spaces/UltrafilterColumns`, `TestLayerColumnsBasic` and `TestLayerColumns`
+  construct examples with a compact open basis from rows, columns
+  and layers of ultrafilters.

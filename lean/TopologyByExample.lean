@@ -5922,3 +5922,15 @@ public import TopologyByExample.Spaces.ScottCliqueIncidence
 public import TopologyByExample.Spaces.CrossedColumnsTrace
 public import TopologyByExample.Spaces.CrossedExtension
 public import TopologyByExample.Spaces.CrossedExtensionOrder
+public import TopologyByExample.Spaces.RowColourSequences
+public import TopologyByExample.Spaces.RowColourFamilies
+public import TopologyByExample.Spaces.RowColourSpaces
+public import TopologyByExample.Spaces.RowIncidenceBasic
+public import TopologyByExample.Spaces.RowIncidenceBounded
+public import TopologyByExample.Spaces.RowIncidenceColours
+public import TopologyByExample.Spaces.RowIncidenceCovers
+public import TopologyByExample.Spaces.RowIncidenceFinite
+public import TopologyByExample.Spaces.RowIncidenceOrder
+public import TopologyByExample.Spaces.TestLayerColumns
+public import TopologyByExample.Spaces.TestLayerColumnsBasic
+public import TopologyByExample.Spaces.UltrafilterColumns
