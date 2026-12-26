@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2108
+resolution: equivalent
+equivalent_to: TBE-OP-0593
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.InitialCompactProducts.regular_iff_arbitrary
+points: 60
+notes: >-
+  To test productivity, replace each coordinate of a net by the subspace of
+  ultrafilters on its index set along which that coordinate has a limit. These
+  regular Hausdorff spaces inherit initial κ-compactness. A cluster point of the
+  diagonal net of principal ultrafilters gives a common converging ultrafilter.
+  The singular strong limit implication is the theorem of Stephenson and Vaughan,
+  Products of initially m-compact spaces (1974), Theorem 1.1. The converse remains
+  the surviving question TBE-OP-0593.
