@@ -1,0 +1,22 @@
+problem_id: TBE-OP-1099
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpProjective.op1099
+notes: >-
+  Yes in ZFC. V. V. Tkachuk, A Cp-Theory Problem Book, vol. 1,
+  Problem 4.2.6, p. 448, after A. V. Arhangel'skii. Both properties
+  are equivalent to continuous extension of arbitrary real data on
+  countable subsets of X. Restriction to closed sets as in
+  Arhangel'skii, Some problems and lines of investigation in general
+  topology, https://dml.cz/dmlcz/106678, Problem 11 and preceding
+  discussion, handles countable closed subsets. A nonclosed countable
+  set would give an open map to a non-Čech-complete cone of sequences
+  with weighted summability. For the converse factor through a
+  countable projection and use completeness of open Polish images.
+  Pseudocompleteness uses the existing back-and-forth lemma in
+  CpIntervalPseudocompact and a direct argument with bounded cylinders.
