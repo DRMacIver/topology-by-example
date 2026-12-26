@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2814
+resolution: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.QTail.op2814
+notes: >-
+  No in ZFC, already for a square. A. V. Arhangel'skii and M. Tkachenko,
+  Topological Groups and Related Structures (2008), Problem 6.9.4, p. 395.
+  Start with the failure of countable compactness in a square from Lucas
+  Wiman's TBE-OP-0051 formalization of Tomita's Theorem 10
+  (doi:10.1016/j.topol.2019.02.040) combined with the formalized preprint
+  of Fraga and Rodrigues (arXiv:2608.17317). Embed the group S in a
+  compact group K using TBE-OP-0898. In a power of K take functions
+  equal off a countable set to some member of S. This subgroup is
+  countably compact, yet any q-sequence in its square would make S × S
+  countably compact by evaluating outside all exceptional sets.
