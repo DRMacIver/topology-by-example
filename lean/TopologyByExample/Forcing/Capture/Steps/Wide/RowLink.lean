@@ -32,7 +32,7 @@ open CapturePatterns CaptureIteration CaptureStart CaptureTraces CaptureFrame
 
 open CaptureIteration.Plan
 
-variable {M : CTM.{u}} {A : Requirement.{u}} {R : FanTask.{u}}
+variable {M : CTM.{u}} {A : Requirement.{u}} {R : Task.{u}}
   {X S Z d i j f : ZFSet.{u}} {G : Set ZFSet.{u}}
   {hj : j ∈ aleph2In M.carrier} {hg : IsGeneric (prep (trans aleph2In_mem hj) true) G}
 

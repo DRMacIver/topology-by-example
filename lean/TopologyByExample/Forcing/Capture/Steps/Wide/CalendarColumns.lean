@@ -33,7 +33,7 @@ variable {M : CTM.{u}} {B Z X d S A L U : ZFSet.{u}} {α : Requirement.{u}}
 theorem history_columns (D : Data M.carrier S X A) (P : CreatureQSet.Params M.carrier)
     (hL : CaptureSmall.Letters M.carrier L)
     (r : CalendarRules M α B Z X d (NodeStage CaptureSmall.auxiliary
-      (D.token (CaptureSmall.token M.carrier L P.x))))
+      (D.token (CaptureSmall.token M.carrier L P.x))).task)
     (hb : B ∈ M.carrier) (hz : Z ∈ M.carrier) (hx : X ∈ M.carrier)
     (hf : Full M.carrier X) (hl : Localizes M.carrier M.carrier X)
     (h : GroundCalendar M.carrier (domain M.carrier) true d) (hCH : CHIn M.carrier)
@@ -46,7 +46,7 @@ theorem history_columns (D : Data M.carrier S X A) (P : CreatureQSet.Params M.ca
   obtain ⟨H, hh, -⟩ := exists_generic (M.extend _ hg) s.iter.poset s.iter.poset.one_mem_P
   obtain ⟨hr, hc, ht⟩ := r.outcomes hb hx hf hl h hCH s hh
   have hs := hU.final r.toLocalRules hb hx hf hl h hCH s hh
-  exact ⟨_, hr.holds_columns D P hL (hs.splitting (hr.sub hu)) hc ht,
+  exact ⟨_, FanRuns.holds_columns D P hL hr (hs.splitting (hr.sub hu)) hc ht,
     ⟨.cons (.ofGeneric M Q hg) (.cons (.ofGeneric _ s.iter.poset hh) (.nil _))⟩⟩
 
 end TopologyByExample.Forcing.CaptureWide.CalendarRules

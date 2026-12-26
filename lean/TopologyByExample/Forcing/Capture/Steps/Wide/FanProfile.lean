@@ -30,19 +30,19 @@ David R. MacIver.
 
 universe u
 
-namespace TopologyByExample.Forcing.CaptureWide.FanRuns
+namespace TopologyByExample.Forcing.CaptureWide
 
 open TransitiveModel CaptureFormula UniverseProfile
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {S X A : ZFSet.{u}} {R : FanTask.{u}}
 
-/-- The common profile, allowing either value of the splitting number. -/
-theorem holds (h : FanRuns V W R) (s : Bool) (hs : s ↔ SplittingNumberEqAleph1In W)
-    (hcov : MeagreCoveringEqAleph1In W) (hQ : ExistsQSetIn W) (hB : ¬ BorelIn W)
-    (hT : ¬ ExistsBinarySouslinTreeIn W) :
+/-- A large bounding number, a small cover by meagre sets, a Q-set, the failure of Borel's
+conjecture and Souslin's hypothesis determine every value but that of the splitting number. -/
+theorem profile_holds (hb : ¬ BoundingNumberEqAleph1In W) (s : Bool)
+    (hs : s ↔ SplittingNumberEqAleph1In W) (hcov : MeagreCoveringEqAleph1In W)
+    (hQ : ExistsQSetIn W) (hB : ¬ BorelIn W) (hT : ¬ ExistsBinarySouslinTreeIn W) :
     (withQSet s true true false true false false true).Holds W := by
-  have hb := h.not_bounding
   have hc := mt chIn_implies_boundingNumberEqAleph1In hb
   have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb
   have hn := mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb
@@ -53,6 +53,15 @@ theorem holds (h : FanRuns V W R) (s : Bool) (hs : s ↔ SplittingNumberEqAleph1
     martinAxiomAleph1In_implies_not_towerNumberEqAleph1In h ht
   constructor <;> simp [withQSet, withTree, *]
 
+namespace FanRuns
+
+/-- The common profile, allowing either value of the splitting number. -/
+theorem holds (h : FanRuns V W R) (s : Bool) (hs : s ↔ SplittingNumberEqAleph1In W)
+    (hcov : MeagreCoveringEqAleph1In W) (hQ : ExistsQSetIn W) (hB : ¬ BorelIn W)
+    (hT : ¬ ExistsBinarySouslinTreeIn W) :
+    (withQSet s true true false true false false true).Holds W :=
+  profile_holds h.not_bounding s hs hcov hQ hB hT
+
 /-- The profile with large splitting number from the ordinary constant-filter tasks. -/
 theorem holds_constant (D : Data V S X A) (P : CreatureQSet.Params V)
     (h : FanRuns V W (ConstantStage graph (D.token (D.graphs P))))
@@ -60,4 +69,6 @@ theorem holds_constant (D : Data V S X A) (P : CreatureQSet.Params V)
     (withQSet false true true false true false false true).Holds W :=
   h.holds false (by simp [h.not_splitting]) hcov (h.qset D P) (h.not_borel D) hT
 
-end TopologyByExample.Forcing.CaptureWide.FanRuns
+end FanRuns
+
+end TopologyByExample.Forcing.CaptureWide

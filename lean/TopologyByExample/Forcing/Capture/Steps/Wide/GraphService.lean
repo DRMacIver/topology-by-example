@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Wide.JointTest
+public import TopologyByExample.Forcing.Capture.Steps.Wide.OrdersLift
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Response
 
 /-!
@@ -63,18 +64,18 @@ theorem graph_iff (hb : Base M.carrier X S) (hm : Numbering M.carrier m)
 private theorem graph_fan (h : Prefix M V X S) (hm : Numbering V.carrier m)
     (hw : W ∈ V.carrier) (hn : marker M.carrier ∉ Y)
     (hf : FanTest graph V.carrier m (D.token (D.graphs P)) i Y W) :
-    ∃ Q, Response M V X S W i Y (ConstantStage graph (D.token (D.graphs P))) Q := by
+    ∃ Q, Response M V X S W i Y (ConstantStage graph (D.token (D.graphs P))).task Q := by
   obtain ⟨U, hu, hh, hs, hr⟩ := hf
   have hnode := ((D.stage_iff h.sub (D.graphs_mem P) h.gen
     (h.base.algebra h.sections) hu).mp hs).1
   let F := CaptureFan.const hu hh
   exact ⟨F.poset, .ordinary (.fan F hm ((fanRows_iff hu hh hw).mp hr) (fun _ _ ↦ hnode))
-    hn F rfl ⟨U, hu, hh, rfl, hs⟩⟩
+    hn ⟨F, rfl, U, hu, hh, rfl, hs⟩⟩
 
 /-- Every prefix admits a family, and every accepted family fulfils the request. -/
 theorem graph_service (hb : Base M.carrier X S) (hm : Numbering M.carrier m) :
     Service M X S (graphParameter D P m) (joint (fans graph) trees)
-      (ConstantStage graph (D.token (D.graphs P))) where
+      (ConstantStage graph (D.token (D.graphs P))).task where
   base := hb
   parameter := graphParameter_mem D P hb hm
   choose := by

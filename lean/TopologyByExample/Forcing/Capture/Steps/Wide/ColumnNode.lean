@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Covering
 public import TopologyByExample.Forcing.Capture.Signs.Small.Serve
 public import TopologyByExample.Forcing.Capture.Steps.Wide.FanColumns
 public import TopologyByExample.Forcing.Capture.Steps.Wide.NodeTask
+public import TopologyByExample.Forcing.Capture.Steps.Wide.OrdersLift
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Response
 
 /-!
@@ -94,14 +95,14 @@ theorem choose_columns (h : Prefix M V X S) (hm : Numbering V.carrier m)
 theorem column_response (h : Prefix M V X S) (hm : Numbering V.carrier m) (hi : i ∈ M.carrier)
     (hw : W ∈ V.carrier) (hn : marker M.carrier ∉ Y)
     (ha : (signedNode s.device).Presents V.carrier m (signParameter s) i Y W) :
-    ∃ Q, Response M V X S W i Y (NodeStage CaptureSmall.auxiliary (columnParameter s)) Q := by
+    ∃ Q, Response M V X S W i Y (NodeStage CaptureSmall.auxiliary (columnParameter s)).task Q := by
   obtain ⟨U, hu, hh, hr, ht⟩ := ha
   let F := familySystem hu hh
   have hv (t) (ht : t ∈ finSeqs ZFSet.omega) :=
     fanAt_mem hu (trans (finSeqs_mem_of_mem omega_mem) ht)
   exact ⟨F.poset, .ordinary (.fan F hm ((familyRows_iff hu hh hw).mp hr)
-    (fun t hs ↦ ((signedNode_iff s h (hv t hs)).mp (ht t hs)).1)) hn F rfl
-      (fun t hs ↦ column_stage s h hi hs (hv t hs) (ht t hs))⟩
+    (fun t hs ↦ ((signedNode_iff s h (hv t hs)).mp (ht t hs)).1)) hn ⟨F, rfl,
+      fun t hs ↦ column_stage s h hi hs (hv t hs) (ht t hs)⟩⟩
 
 
 end TopologyByExample.Forcing.CaptureWide

@@ -36,7 +36,7 @@ abbrev rows (M : CTM.{u}) := comparisonSpace M.carrier (aleph2In M.carrier) true
 
 namespace Service
 
-variable {M : CTM.{u}} {A : Requirement.{u}} {R : FanTask.{u}}
+variable {M : CTM.{u}} {A : Requirement.{u}} {R : Task.{u}}
   {X S Z d i f : ZFSet.{u}} {G : Set ZFSet.{u}}
   (s : Service M X S Z A R) (hc : CHIn M.carrier) (hd : d ∈ M.carrier)
   {hi : i ∈ aleph2In M.carrier} {hg : IsGeneric (prep (trans aleph2In_mem hi) true) G}
@@ -72,7 +72,7 @@ theorem atCut :
     let r := slot P (domain M.carrier) d i g
     (∃ y ∈ V, y ⊆ rows M ∧ (step A).test V y z f g) ∧
       ∀ y ∈ V, y ⊆ rows M → (step A).test V y z f g →
-        VerifiedRow t.iter X y ∧ FanStage P i y r R ∧ Discharges P i y r (marker M.carrier) := by
+        VerifiedRow t.iter X y ∧ TaskStage P i y r R ∧ Discharges P i y r (marker M.carrier) := by
   have h := fixed_closed (chain_prep (trans aleph2In_mem hi)) hg
   obtain ⟨hr, he⟩ := s.slot_test hd (hi := hi) t
   constructor

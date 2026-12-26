@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Wide.MarkedCuts
-public import TopologyByExample.Forcing.Capture.Signs.Stages.AllStages
 public import TopologyByExample.Forcing.Capture.Signs.Stages.BookExams
+public import TopologyByExample.Forcing.Capture.Signs.Stages.CoveredStep
 
 /-!
 # The signs split at every cut of the iteration
@@ -31,32 +31,8 @@ open CaptureIteration.Plan GuidedIter
 
 variable {M : CTM.{u}}
 
-/-- The two estimates for the signs at the height of a good model which do not follow from
-the estimates for a single step: a limit stage, and a step whose order is covered by the
-guides of the model. -/
-structure CarriesSigns {G : Set ZFSet.{u}} {j f e T θ : ZFSet.{u}} {c : ColumnSetup M}
-    (hj : j ∈ aleph2In M.carrier) {hg : IsGeneric (prep (trans aleph2In_mem hj) true) G}
-    (s : LocalizedSequence hg (isOrdinal_aleph2In.mem hj) c.requirement (rows M) c.input c.X f)
-    (L : LabelBook c e s.iter T) (a : GoodModel M (trans aleph2In_mem hj) hg θ) : Prop where
-  /-- The signs pass at a limit stage if they pass at the earlier stages of the model. -/
-  limit : ∀ {i : ZFSet.{u}} (I : (widePlan hg (isOrdinal_aleph2In.mem hj)).Iter f i),
-    i ∈ a.K₀ → i ⊆ j → i ≠ ∅ → (∀ k ∈ i, insert k k ∈ i) →
-    (∀ k ∈ a.K₀, ∀ hk : k ∈ i, PassesAt c e a (I.stage _ hk)) → PassesAt c e a I
-  /-- The signs pass at the next stage if the guides of the model cover the order. -/
-  covered : ∀ {i : ZFSet.{u}}, i ∈ j → i ∈ a.K₀ →
-    ∀ J : (widePlan hg (isOrdinal_aleph2In.mem hj)).Iter f (insert i i),
-    PassesAt c e a J.prev → ∀ {W R Z : J.prev.poset.Name} {X : ZFSet.{u}},
-    apply T i = ZFSet.pair W.code (ZFSet.pair R.code (ZFSet.pair Z.code X)) →
-    ∀ {y : Set ZFSet.{u}} (hy : IsGeneric J.poset y)
-      {Q : ForcingPoset ((M.extend _ hg).extend _ (J.prev_generic hy)).carrier},
-    GuideCover Q (aleph1In M.carrier) (W.eval (J.prev_generic hy)) →
-    (∀ p ∈ Q.P, ∃ k ∈ a.K₀, k ∈ aleph1In M.carrier ∧
-      p ∈ apply (W.eval (J.prev_generic hy)) k) →
-    c.Passing ((M.extend _ hg).extend _ hy) (genericSubmodel J.poset a.K y) e (insert i i)
-      a.height
-
-/-- The signs split at every cut, given the steps of the iteration and the two estimates
-for good models containing one further parameter `U`. -/
+/-- The signs split at every cut if every step has labelled names of the kind `K`, and
+such names satisfy `StepNames`. -/
 theorem splitCuts_of_steps (c : ColumnSetup M) (K : StepKind.{u})
     (hsol : ∀ {G : Set ZFSet.{u}} {j f e : ZFSet.{u}} (hj : j ∈ aleph2In M.carrier)
       {hg : IsGeneric (prep (trans aleph2In_mem hj) true) G}
@@ -69,18 +45,12 @@ theorem splitCuts_of_steps (c : ColumnSetup M) (K : StepKind.{u})
       (_ : LocalizedSequence hg (isOrdinal_aleph2In.mem hj) c.requirement (rows M) c.input
         c.X f), e ∈ M.carrier → ∀ i ∈ j,
       ∀ J : (widePlan hg (isOrdinal_aleph2In.mem hj)).Iter f (insert i i),
-        ∃ W R Z, K.Named c e J W R Z)
-    (hsigns : ∀ {G : Set ZFSet.{u}} {j f e T : ZFSet.{u}} (hj : j ∈ aleph2In M.carrier)
-      {hg : IsGeneric (prep (trans aleph2In_mem hj) true) G}
-      (s : LocalizedSequence hg (isOrdinal_aleph2In.mem hj) c.requirement (rows M) c.input c.X f)
-      (L : LabelBook c e s.iter T), e ∈ M.carrier → IsInjection j (aleph1In M.carrier) e →
-      ∃ U ∈ (M.extend _ hg).carrier, ∀ θ, ∀ a : GoodModel M (trans aleph2In_mem hj) hg θ,
-        BookModel hj s L a → U ∈ a.K → CarriesSigns hj s L a) :
+        ∃ W R Z, K.Named c e J W R Z) :
     SplitCuts M c.requirement (rows M) c.input c.X c.signs := by
   intro j hj _ G hg f s H hh
   obtain ⟨e, he, hin⟩ := hasInjectionIn_of_mem_cardSuccIn aleph1In_mem hj
   obtain ⟨T, hT, ⟨L⟩⟩ := exists_labelBook s he K (hsol hj s he hin) (hex hj s he)
-  obtain ⟨U, hU, hsign⟩ := hsigns hj s L he hin
+  obtain ⟨U, hU, hsign⟩ := exists_carriesSigns hj s L
   let A : ZFSet.{u} := ZFSet.pair c.X (ZFSet.pair c.S (ZFSet.pair c.spec.w (ZFSet.pair c.spec.q
     (ZFSet.pair c.spec.H (ZFSet.pair c.m (ZFSet.pair (seeds M.carrier c.X c.S)
       (ZFSet.pair PartitionTight.primSet (ZFSet.pair f (ZFSet.pair T (ZFSet.pair L.Y

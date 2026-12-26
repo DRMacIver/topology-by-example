@@ -94,7 +94,7 @@ theorem columnTask_iff (hb : Base M.carrier X S) (hm : Numbering M.carrier m)
 choice of schedules for the signs. -/
 theorem column_service (hb : Base M.carrier X S) (hm : Numbering M.carrier m) :
     Service M X S (columnData s m) (columnTask s.device)
-      (NodeStage CaptureSmall.auxiliary (columnParameter s)) where
+      (NodeStage CaptureSmall.auxiliary (columnParameter s)).task where
   base := hb
   parameter := columnData_mem s hb hm
   choose := by

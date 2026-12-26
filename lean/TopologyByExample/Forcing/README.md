@@ -34,11 +34,11 @@ Genuine Lean 4 `MetaM` tactics (namespace `TopologyByExample.Forcing.FormulaMeta
 ## Specialized Model Families
 
 ### `Forcing/Capture/` — Guided Countable Support Iterations
-Models with an uncountable strong measure zero set and cov(ℳ) = ℵ₁ < 𝔟. A guide at each coordinate limits the choice of conditions, which gives the countable chain condition and short lists of values for new reals. **Start from the comment in [`Capture.lean`](Capture.lean)**: it says what to prove about a new order and which theorems then give the final universe.
-- **`Frame/`**: configurations of points, Borel tests on them, and names for tests.
-- **`Iteration/`**: the preparation, guided iterations, quotients and projections.
-- **`Localize/`**: short lists of values for new reals.
-- **`Steps/`**: fans over ultrafilters, positive cones and trees, and the choice between them at a coordinate.
+Models with an uncountable strong measure zero set and cov(ℳ) = ℵ₁ < 𝔟. A guide at each coordinate names a set of conditions from which the next one is chosen. **Start from the comment in [`Capture.lean`](Capture.lean)**: it says how to build a new model, what to prove about a new order (`CaptureWide.Guides`), and which theorems then give the final universe.
+- **`Frame/`**: the protected set of reals, configurations of its points, Borel tests on them, names for tests, and the preparation.
+- **`Iteration/`**: guided iterations, quotients and projections.
+- **`Localize/`**: short lists of values for new bounded sequences.
+- **`Steps/`**: fans of filters, positive cones and trees. `Steps/Wide/` has the choice between them at a coordinate and most of the main interface.
 - **`Signs/`**: polynomials in signs, labels of names, and the preservation of a small splitting family.
 - **`Mixed/`**: the second iteration, which adds antichains to all trees at once and leaves 2^ℵ₁ large.
 - **`Models/`**: the resulting universes. [`lean.md`](../../../notes/forcing/eight-models/lean.md) lists the theorems and matches the written arguments with modules.

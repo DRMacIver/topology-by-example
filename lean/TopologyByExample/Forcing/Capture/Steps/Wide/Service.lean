@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Wide.DischargeGuides
-public import TopologyByExample.Forcing.Capture.Steps.Wide.FanStage
+public import TopologyByExample.Forcing.Capture.Steps.Wide.TaskStage
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Guides
 public import TopologyByExample.Forcing.Capture.Steps.Wide.OrdersLift
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Response
@@ -36,7 +36,7 @@ open CaptureStart CaptureIteration CaptureTraces
 
 namespace Service
 
-variable {M N : CTM.{u}} {C : Plan N.carrier true} {A : Requirement.{u}} {R : FanTask.{u}}
+variable {M N : CTM.{u}} {C : Plan N.carrier true} {A : Requirement.{u}} {R : Task.{u}}
   {X S Z i f r y T : ZFSet.{u}} {I : C.Iter f i} {G : Set ZFSet.{u}}
   (s : Service M X S Z A R) (h : FixedCounts M.carrier N.carrier) (hc : CHIn M.carrier)
   (hi : i ∈ aleph2In M.carrier) (k : Localizing I X)
@@ -88,19 +88,18 @@ theorem verify (hr : Name I.poset r) (hf : ZFSet.IsFunc i T f) (hy : y ∈ N.car
 
 /-- Recover both types of scheduled visit from a single successful test. -/
 theorem serve (hr : Name I.poset r) (hp : PresentsRow A I.poset Z i r y) :
-    FanStage I.poset i y r R ∧ Discharges I.poset i y r (marker M.carrier) := by
+    TaskStage I.poset i y r R ∧ Discharges I.poset i y r (marker M.carrier) := by
   obtain ⟨W, D, hs, hw, hb, he⟩ := hp.guides (s.covers h hc hi k hr)
   have e : marker M.carrier ∉ CaptureBranch.slots (aleph1In N.carrier) := by
     rw [h.aleph1]
     exact marker.not_slots
-  refine ⟨FanStage.of_guides hr hw hb he ?_, Discharges.of_guides e hr hw hb he ?_⟩
+  refine ⟨TaskStage.of_guides hr hw hb he ?_, Discharges.of_guides e hr hw hb he ?_⟩
   · rintro G hg Y _ hY rfl
     obtain ⟨Q, a⟩ := s.response h hc hi k hr hs hg
     rw [requests_eq h.aleph1] at hY
-    obtain ⟨F, rfl, ha⟩ := a.fan hY
     have hq := a.guides.cover
     rw [ccc_aleph1In_eq _ _ k.here.ccc hg] at hq
-    exact ⟨F, hq, ha⟩
+    exact ⟨Q, hq, a.guides.ccc (k.here.full _ hg), a.task hY⟩
   intro G hg U _ hu ha
   obtain ⟨Q, a⟩ := s.response h hc hi k hr hs hg
   rw [h.aleph1] at hu

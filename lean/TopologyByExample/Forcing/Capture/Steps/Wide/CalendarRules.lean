@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Boolean.History
 public import TopologyByExample.Forcing.Capture.Steps.Wide.LocalNoTree
 public import TopologyByExample.Forcing.Capture.Steps.Wide.LocalCovering
-public import TopologyByExample.Forcing.Capture.Steps.Wide.CalendarFans
+public import TopologyByExample.Forcing.Capture.Steps.Wide.CalendarRuns
 
 /-!
 # Local rules for a common calendar
@@ -32,12 +32,12 @@ namespace TopologyByExample.Forcing.CaptureWide
 open TransitiveModel CapturePatterns CaptureTraces CaptureIteration
 
 variable {M : CTM.{u}} {G H : Set ZFSet.{u}} {B Z X d f : ZFSet.{u}}
-  {α : Requirement.{u}} {R : FanTask.{u}}
+  {α : Requirement.{u}} {R : Task.{u}}
 
 /-- Local rules for a recursion over the common calendar. At a
 nonzero coordinate each kind of request has its own conclusion. -/
 structure CalendarRules (M : CTM.{u}) (α : Requirement.{u}) (B Z X d : ZFSet.{u})
-    (R : FanTask.{u}) : Prop
+    (R : Task.{u}) : Prop
     extends LocalRules (aleph2In_mem (M := M.carrier)) isOrdinal_aleph2In α B Z X where
   /-- The requests carried by the slot are served by the chosen row. -/
   serve : ∀ i, ∀ hi : i ∈ aleph2In M.carrier, ∅ ∈ i →
@@ -48,7 +48,7 @@ structure CalendarRules (M : CTM.{u}) (α : Requirement.{u}) (B Z X d : ZFSet.{u
       α.test (M.extend _ hg).carrier y Z f g →
         let P := s.iter.poset
         let r := slot P (domain M.carrier) d i g
-        FanStage P i y r R ∧ Discharges P i y r (marker M.carrier)
+        TaskStage P i y r R ∧ Discharges P i y r (marker M.carrier)
 
 namespace CalendarRules
 
@@ -63,9 +63,9 @@ include r hb hx hf hl h hCH
 a small meagre covering and no Souslin tree. -/
 theorem outcomes :
     let V := ((M.extend _ hg).extend _ hh).carrier
-    FanRuns M.carrier V R ∧ MeagreCoveringEqAleph1In V ∧ ¬ ExistsBinarySouslinTreeIn V := by
+    Runs M.carrier V R ∧ MeagreCoveringEqAleph1In V ∧ ¬ ExistsBinarySouslinTreeIn V := by
   have hprep : ClosedOver M (M.extend _ hg) := ⟨_, chain_prep aleph2In_mem, _, hg, rfl⟩
-  refine ⟨h.fans hCH domain.requests hg s.iter s.toPreparedSequence.earlierRows
+  refine ⟨h.runs hCH domain.requests hg s.iter s.toPreparedSequence.earlierRows
     s.localizing.here.ccc ?_ hh, s.localizing.covering hprep.fixed hCH hh,
     r.toLocalRules.no_tree hb hx hf hl h hCH marker.mem_domain domain.slots ?_ s hh⟩
   · intro i hi h₀ _ _ _ K
@@ -80,7 +80,7 @@ theorem outcomes :
 
 /-- Choose the two generics after running the ground recursion. -/
 theorem model (hz : Z ∈ M.carrier) :
-    ∃ N : CTM.{u}, Nonempty (CTM.History M N) ∧ FanRuns M.carrier N.carrier R ∧
+    ∃ N : CTM.{u}, Nonempty (CTM.History M N) ∧ Runs M.carrier N.carrier R ∧
       MeagreCoveringEqAleph1In N.carrier ∧ ¬ ExistsBinarySouslinTreeIn N.carrier := by
   let P := prep (aleph2In_mem (M := M.carrier)) true
   obtain ⟨G, hg, -⟩ := exists_generic M P P.one_mem_P

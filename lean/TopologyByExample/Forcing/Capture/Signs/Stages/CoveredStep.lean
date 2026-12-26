@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Stages.AllStages
 public import TopologyByExample.Forcing.Capture.Signs.Stages.LimitPasses
-public import TopologyByExample.Forcing.Capture.Signs.Stages.AllCuts
 
 /-!
 # The signs of a good model at a covered stage

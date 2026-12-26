@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Requests
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Orders
-public import TopologyByExample.Forcing.Capture.Steps.Wide.FanVisit
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Task
 public import TopologyByExample.Forcing.Capture.Steps.Wide.RequestDomain
 public import TopologyByExample.Forcing.Capture.Steps.Wide.LocalPresent
 
@@ -15,9 +15,9 @@ public import TopologyByExample.Forcing.Capture.Steps.Wide.LocalPresent
 # The meaning of a successful mixed stage
 
 Separate the requirements on the next forcing from the recursion that
-chooses a name for it. In particular the ordinary task is a property
-of the actual system of filters. A marked task must be resolved in
-every extension by the chosen order.
+chooses a name for it. The ordinary task is a property of the actual
+order. A marked task must be resolved in every extension by the chosen
+order.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -43,24 +43,22 @@ structure Prefix (M V : CTM.{u}) (X S : ZFSet.{u}) : Prop
 
 /-- In a given intermediate model, one order realizes the proposed family
 and supplies all the conclusions required for the request. -/
-structure Response (M V : CTM.{u}) (X S W i Y : ZFSet.{u}) (R : FanTask.{u})
+structure Response (M V : CTM.{u}) (X S W i Y : ZFSet.{u}) (R : Task.{u})
     (Q : ForcingPoset V.carrier) : Prop where
   /-- The guides have the right lists and the order preserves traces. -/
   guides : Guides M.carrier V X S W Q
-  /-- On ordinary requests the filter system solves the fan task. -/
-  fan : Y ⊆ Plan.requests M.carrier →
-    ∃ F : CaptureFan.System V.carrier, Q = F.poset ∧ R i Y V F
+  /-- An ordinary request is answered as the task says. -/
+  task : Y ⊆ Plan.requests M.carrier → R i Y V Q
   /-- A marked request adds a branch or destroys the chain condition. -/
   tree : ∀ T, T ⊆ CaptureBranch.slots (aleph1In M.carrier) → Y = insert (marker M.carrier) T →
     ∀ G, ∀ hg : IsGeneric Q G, CaptureBranch.Resolved V.carrier (V.extend _ hg).carrier T
 
-variable {M V : CTM.{u}} {X S W i Y : ZFSet.{u}} {R : FanTask.{u}}
+variable {M V : CTM.{u}} {X S W i Y : ZFSet.{u}} {R : Task.{u}}
   {Q : ForcingPoset V.carrier}
 
 theorem Response.ordinary (h : Guides M.carrier V X S W Q) (hn : marker M.carrier ∉ Y)
-    (F : CaptureFan.System V.carrier) (he : Q = F.poset) (hr : R i Y V F) :
-    Response M V X S W i Y R Q :=
-  ⟨h, fun _ ↦ ⟨F, he, hr⟩, fun _ _ e ↦ (hn (e.symm ▸ ZFSet.mem_insert _ _)).elim⟩
+    (hr : R i Y V Q) : Response M V X S W i Y R Q :=
+  ⟨h, fun _ ↦ hr, fun _ _ e ↦ (hn (e.symm ▸ ZFSet.mem_insert _ _)).elim⟩
 
 theorem Response.marked (h : Guides M.carrier V X S W Q) (hm : marker M.carrier ∈ Y)
     (hr : ∀ G, ∀ hg : IsGeneric Q G,
@@ -77,7 +75,7 @@ theorem Response.marked (h : Guides M.carrier V X S W Q) (hm : marker M.carrier 
   exact hr G hg
 
 /-- The two local proof obligations for a uniform requirement. -/
-structure Service (M : CTM.{u}) (X S Z : ZFSet.{u}) (A : Requirement.{u}) (R : FanTask.{u}) :
+structure Service (M : CTM.{u}) (X S Z : ZFSet.{u}) (A : Requirement.{u}) (R : Task.{u}) :
     Prop where
   /-- Ground parameters of the recipe. -/
   base : Base M.carrier X S

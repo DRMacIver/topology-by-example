@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Alternative
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Effective
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Orders
+public import TopologyByExample.Forcing.Capture.Steps.Wide.OrdersLift
 
 /-!
 # Serving a tree request by a tree or a positive cone

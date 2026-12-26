@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Wide.FamilyRequest
-public import TopologyByExample.Forcing.Capture.Steps.Wide.FanVisit
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Task
 public import TopologyByExample.Forcing.Capture.Steps.Fan.Reals
 
 /-!
@@ -40,7 +40,7 @@ theorem appears_family (h : FanRuns V W R) (ht : T ∈ V) (hs : SmallIn V T)
       ∃ F : CaptureFan.System N.carrier, (∃ i Y, R i Y N F) ∧
         ∃ G, ∃ hg : IsGeneric F.poset G, (N.extend _ hg).carrier ⊆ W := by
   obtain ⟨Y, hy, hY, he⟩ := family_request h.sub h.aleph1 ht hs ha hsub hc
-  obtain ⟨i, N, hn, hy', F, hr, hg⟩ := h.visit Y hy fun _ h ↦ indices_subset (hY h)
+  obtain ⟨i, N, hn, hy', _, ⟨F, rfl, hr⟩, hg⟩ := h.visit Y hy fun _ h ↦ indices_subset (hY h)
   exact ⟨N, he _ inferInstance hn hy', F, ⟨i, Y, hr⟩, hg⟩
 
 /-- Every family of functions of size at most the first uncountable cardinal is bounded. -/

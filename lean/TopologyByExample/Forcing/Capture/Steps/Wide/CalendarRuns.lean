@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Wide.ExhaustThrough
-public import TopologyByExample.Forcing.Capture.Steps.Wide.FanStage
+public import TopologyByExample.Forcing.Capture.Steps.Wide.TaskStage
 public import TopologyByExample.Forcing.Capture.Steps.Wide.RequestDomain
 
 /-!
@@ -29,10 +29,10 @@ namespace TopologyByExample.Forcing.CaptureWide
 
 open TransitiveModel CapturePatterns CaptureIteration CaptureIteration.Plan
 
-variable {M : CTM.{u}} {G H : Set ZFSet.{u}} {T d f : ZFSet.{u}} {R : FanTask.{u}}
+variable {M : CTM.{u}} {G H : Set ZFSet.{u}} {T d f : ZFSet.{u}} {R : Task.{u}}
 
 /-- A witness at every nonzero row ensures witnesses for all ordinary requests. -/
-theorem GroundCalendar.fans (h : GroundCalendar M.carrier T true d)
+theorem GroundCalendar.runs (h : GroundCalendar M.carrier T true d)
     (hCH : CHIn M.carrier) (hs : requests M.carrier ⊆ T)
     (hg : IsGeneric (prep (aleph2In_mem (M := M.carrier)) true) G)
     (I : (widePlan hg isOrdinal_aleph2In).Iter f (aleph2In M.carrier))
@@ -43,10 +43,10 @@ theorem GroundCalendar.fans (h : GroundCalendar M.carrier T true d)
       let hjs := isOrdinal_aleph2In.isTransitive _ hj
       let hjg := prep_project_generic hg hjm hjs
       ∀ K : (widePlan hjg (I.ord.mem hj)).Iter (restrict f j) j,
-        FanStage K.poset j (apply f j)
+        TaskStage K.poset j (apply f j)
           (slot K.poset T d j (genericSet (prep hjm true) (prep_project hjm G true))) R)
     (hh : IsGeneric I.poset H) :
-    FanRuns M.carrier ((M.extend _ hg).extend _ hh).carrier R := by
+    Runs M.carrier ((M.extend _ hg).extend _ hh).carrier R := by
   have hprep : ClosedOver M (M.extend _ hg) := ⟨_, chain_prep aleph2In_mem, _, hg, rfl⟩
   refine ⟨hprep.fixed.sub.trans (subset_genericExtension _ hh.one_mem),
     (ccc_aleph1In_eq _ _ hc hh).trans hprep.fixed.aleph1, ?_⟩

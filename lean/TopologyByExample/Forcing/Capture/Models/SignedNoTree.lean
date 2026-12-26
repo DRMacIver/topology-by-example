@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Capture.Models.QSetNoTree
 public import TopologyByExample.Forcing.Capture.Signs.Stages.AllCuts
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeStep
-public import TopologyByExample.Forcing.Capture.Signs.Stages.CoveredStep
 public import TopologyByExample.Forcing.Capture.Signs.Stages.FanStep
 public import TopologyByExample.Forcing.Capture.Signs.Stages.NameSteps
 public import TopologyByExample.Forcing.Capture.Signs.Stages.TreeStep
@@ -51,8 +50,7 @@ theorem ColumnSetup.splitCuts (c : ColumnSetup M) :
       (fun D _ _ _ _ a _ hg ↦ cone_crosses D a hg)
       (fun p h hW he hin hi hs hiI hZ hc ↦ p.stepColumn h hW he hin hi hs hiI hZ hc)
       (fun p h _ he hin hi hs hiI hZ ↦ p.stepColumn h he hin hi hs hiI hZ) hn)
-    (fun hj _ s he _ hi J ↦ exists_named_signed (hj := hj) s he hi J)
-    (by intro G j f e T hj hg s L _ _; exact exists_carriesSigns hj s L)
+    fun hj _ s he _ hi J ↦ exists_named_signed (hj := hj) s he hi J
 
 end TopologyByExample.Forcing.CaptureWide
 

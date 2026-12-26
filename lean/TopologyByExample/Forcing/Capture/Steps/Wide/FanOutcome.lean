@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.FanVisit
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Task
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Outcome
 import TopologyByExample.Forcing.Capture.Frame.Base.QStep
 
@@ -43,7 +43,8 @@ theorem not_borel_of_predicting (h : FanRuns V W R) (D : Data V S X A)
   apply (D.recode.mono h.sub h.aleph1).candidate.not_borelIn_of_captures
   intro Y hY
   obtain ⟨hy, hf⟩ := mem_omegaFunsIn.mp hY
-  obtain ⟨i, N, hn, hy', F, hr, G, hg, hs⟩ := h.visit Y hy fun _ h ↦ speeds_subset (hf.1 h)
+  obtain ⟨i, N, hn, hy', _, ⟨F, rfl, hr⟩, G, hg, hs⟩ :=
+    h.visit Y hy fun _ h ↦ speeds_subset (hf.1 h)
   obtain ⟨hb, hb'⟩ := mem_omegaFunsIn.mp (CaptureFan.System.branch_mem hg)
   exact ⟨_, h.sub D.num, D.inj, _, mem_omegaFunsIn.mpr ⟨hs hb, hb'⟩,
     Trace.capture hg (hp i Y hf N hn hy' F hr)⟩

@@ -35,10 +35,8 @@ variable {V W N : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] [Transi
 def NodeStage (B : Auxiliary.{u}) (Z : ZFSet.{u}) : FanTask.{u} :=
   fun i Y N F ↦ ∀ t ∈ finSeqs ZFSet.omega, Stage B N.carrier (F.fan t) Z i Y
 
-namespace FanRuns
-
 /-- The first uncountable ordinal is unchanged in each intermediate model. -/
-theorem aleph1_between (h : FanRuns V W R) (hn : V ⊆ N) (hw : N ⊆ W) :
+theorem Runs.aleph1_between {R : Task.{u}} (h : Runs V W R) (hn : V ⊆ N) (hw : N ⊆ W) :
     aleph1In N = aleph1In V := by
   refine (eq_cardSuccIn_of_char omega_mem isOrdinal_aleph1In ?_ ?_).symm
   · rintro ⟨j, hj, hi⟩
@@ -48,6 +46,8 @@ theorem aleph1_between (h : FanRuns V W R) (hn : V ⊆ N) (hw : N ⊆ W) :
   intro α hα
   obtain ⟨j, hj, hi⟩ := isCountableIn_of_mem_aleph1In hα
   exact ⟨j, hn hj, hi⟩
+
+namespace FanRuns
 
 /-- Constant or varying systems predicting the prescribed speeds have the
 same consequence for Borel's conjecture. -/
@@ -66,7 +66,7 @@ theorem qset_columns (D : Data V S X A) (P : CreatureQSet.Params V)
   apply CaptureSmall.qset (hL.lift h.sub) hf
   intro Y hy hY
   rw [h.aleph1] at hY
-  obtain ⟨i, M, hm, hy', F, ht, G, hg, hs⟩ := h.visit Y hy fun _ h ↦ indices_subset (hY h)
+  obtain ⟨i, M, hm, hy', _, ⟨F, rfl, ht⟩, G, hg, hs⟩ := h.visit Y hy fun _ h ↦ indices_subset (hY h)
   have ho := h.aleph1_between hm ((subset_genericExtension _ hg.one_mem).trans hs)
   obtain ⟨hb, hb'⟩ := mem_omegaFunsIn.mp (CaptureFan.System.branch_mem hg)
   refine ⟨_, mem_omegaFunsIn.mpr ⟨hs hb, hb'⟩, ?_⟩
