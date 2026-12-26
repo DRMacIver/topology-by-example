@@ -281,15 +281,10 @@ pub fn screen_triples(
             .map_init(
                 || op_bank.new_scratch(),
                 |scratch, op| {
-                    let mut seen_in: FxHashSet<(Vec<u16>, u64)> = FxHashSet::default();
+                    let mut seen_in: FxHashSet<(Vec<u64>, u64)> = FxHashSet::default();
                     let mut outs: FxHashSet<LitBits> = FxHashSet::default();
                     for prof in &pool.profiles {
-                        let proj: Vec<u16> = op
-                            .input_lits
-                            .iter()
-                            .copied()
-                            .filter(|&l| prof.bits.has(l as usize))
-                            .collect();
+                        let proj = op.project(&prof.bits, 1);
                         let cm = prof.cond_bits & op.cond_masks[1];
                         if !seen_in.insert((proj, cm)) {
                             continue;
@@ -313,25 +308,19 @@ pub fn screen_triples(
             all_outputs.extend(s);
         }
         for op in op_bank.ops.iter().filter(|op| op.arity == 2) {
-            let mut sigs1: FxHashSet<(Vec<u16>, u64)> = FxHashSet::default();
+            let mut sigs1: FxHashSet<(Vec<u64>, u64)> = FxHashSet::default();
             let mut reps1: Vec<usize> = Vec::new();
-            let mut sigs2: FxHashSet<(Vec<u16>, u64)> = FxHashSet::default();
+            let mut sigs2: FxHashSet<(Vec<u64>, u64)> = FxHashSet::default();
             let mut reps2: Vec<usize> = Vec::new();
             for &pi in &named_indices {
                 let prof = &pool.profiles[pi];
-                let proj: Vec<u16> = op
-                    .input_lits
-                    .iter()
-                    .copied()
-                    .filter(|&l| prof.bits.has(l as usize))
-                    .collect();
                 if reps1.len() < per_side_cap
-                    && sigs1.insert((proj.clone(), prof.cond_bits & op.cond_masks[1]))
+                    && sigs1.insert((op.project(&prof.bits, 1), prof.cond_bits & op.cond_masks[1]))
                 {
                     reps1.push(pi);
                 }
                 if reps2.len() < per_side_cap
-                    && sigs2.insert((proj, prof.cond_bits & op.cond_masks[2]))
+                    && sigs2.insert((op.project(&prof.bits, 2), prof.cond_bits & op.cond_masks[2]))
                 {
                     reps2.push(pi);
                 }
@@ -545,7 +534,12 @@ pub fn screen_triples(
             let op = &op_bank.ops[oi];
             // Cache solvers by (arg1_cond_masked, arg2_cond_masked) and results by (input_proj, c1, c2).
             let mut solvers: FxHashMap<(u64, u64), SatSolver> = FxHashMap::default();
-            let mut sig_cache: FxHashMap<(Vec<u16>, u64, u64), Result<(), Vec<u16>>> =
+            let variable_role = match *prog {
+                OpProgram::BinarySelf(_) => 0,
+                OpProgram::BinaryLeftFixed(_, _) => 2,
+                _ => 1,
+            };
+            let mut sig_cache: FxHashMap<(Vec<u64>, u64, u64), Result<(), Vec<u16>>> =
                 FxHashMap::default();
             let mut found = Vec::new();
 
@@ -563,13 +557,7 @@ pub fn screen_triples(
                         cb & op.cond_masks[2],
                     ),
                 };
-                let proj: Vec<u16> = op
-                    .input_lits
-                    .iter()
-                    .copied()
-                    .filter(|&l| cl.has(l as usize))
-                    .collect();
-                let key = (proj, c1, c2);
+                let key = (op.project(cl, variable_role), c1, c2);
                 let verdict = if let Some(cached) = sig_cache.get(&key) {
                     cached.clone()
                 } else {
@@ -978,8 +966,7 @@ mod tests {
         assert_eq!(verdict(row), ("conditional", false));
     }
 
-    #[test]
-    fn detects_operator_image_contradiction_and_clusters_core() {
+    fn quotient_test_kb() -> KnowledgeBase {
         let props: Vec<PropertyDef> = ["a", "b", "c", "d"]
             .into_iter()
             .map(|id| PropertyDef {
@@ -1128,6 +1115,12 @@ mod tests {
             open_problems: vec![],
             problem_links: vec![],
         };
+        kb
+    }
+
+    #[test]
+    fn detects_operator_image_contradiction_and_clusters_core() {
+        let kb = quotient_test_kb();
         let pool = build_pool(&kb, None, None, false).unwrap();
         let mut by_arity = std::collections::BTreeMap::new();
         by_arity.insert(
@@ -1161,6 +1154,57 @@ mod tests {
         assert_eq!(res.theorem_opportunities.len(), 1);
         assert_eq!(res.theorem_opportunities[0].op_id, "quot");
         assert_eq!(res.theorem_opportunities[0].core_lits, vec!["a", "b"]);
+    }
+
+    #[test]
+    fn operator_cache_distinguishes_unknown_from_negated_and_preserved_conditions() {
+        let mut kb = quotient_test_kb();
+        // quot(a) implies c, quot(b) implies d, and c implies not d.
+        // Guard the first rule by nonemptiness of the result, inherited
+        // from a nontrivial argument. Neither condition occurs on an input.
+        for id in ["nonempty", "nontrivial"] {
+            kb.conditions.push(tbe_query_core::kb::ConditionDef {
+                id: id.into(),
+                lean: id.into(),
+                is_class: false,
+                forms: PropForms::default(),
+                implied_by: if id == "nontrivial" {
+                    vec![("a".into(), true)]
+                } else {
+                    vec![]
+                },
+                implied_by_proof: None,
+                lean_modules: vec![],
+            });
+        }
+        kb.transfers[0]
+            .conditions
+            .push(("result".into(), "nonempty".into()));
+        let mut pool = build_pool(&kb, None, None, false).unwrap();
+        pool.op_cond_transfers.push(("quot".into(), 1, 1));
+        let cfg = ScreenConfig {
+            run_operator_sweep: false,
+            run_query_screen: false,
+            ..Default::default()
+        };
+        let mut mined = MinedGaps {
+            kb_fingerprint: pool.kb_fingerprint.clone(),
+            zero_shadow: true,
+            n_props: 4,
+            n_profiles: pool.profiles.len(),
+            by_arity: Default::default(),
+            queries: vec![vec![0, 2, 4], vec![0, 4], vec![0, 3, 4]],
+        };
+        // Only +a, +b, +c forces a contradiction. A cached result for b
+        // unknown must not be used for +b (or vice versa).
+        for _ in 0..2 {
+            let res = screen_triples(&kb, &pool, &mined, &cfg);
+            assert_eq!(res.summary.op_contradictions, 1);
+            for t in &res.triples {
+                assert_eq!(t.op_contradiction, t.lits.contains(&2));
+            }
+            mined.queries.reverse();
+        }
     }
 
     #[test]

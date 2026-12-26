@@ -57,12 +57,25 @@ pub struct CompiledOp {
     pub clauses: Vec<OpClause>,
     pub direct_rules: Vec<DirectRule>,
     pub residual_clauses: Vec<ResidualClause>,
-    /// Input literal indices per role (for fast projection/dedup).
-    pub input_lits: Vec<u16>,
+    /// Both signs of every input variable read by each argument. Index 0
+    /// is the union, used when both arguments are the same variable.
+    input_masks: [LitBits; 3],
     /// Condition mask per role (`0=result, 1=arg1, 2=arg2`).
     pub cond_masks: [u64; 3],
     /// Exact sound condition preservation rules `(cond_idx, mode)` where `0=always, 1=all, 2=any`.
     pub cond_transfers: Vec<(usize, u8)>,
+}
+
+impl CompiledOp {
+    /// Restrict to the variables of this argument. A missing literal is
+    /// different from a known negation, which can fire a transfer rule.
+    pub fn project(&self, bits: &LitBits, role: usize) -> Vec<u64> {
+        bits.words
+            .iter()
+            .zip(&self.input_masks[role].words)
+            .map(|(word, mask)| word & mask)
+            .collect()
+    }
 }
 
 /// Pre-compiled bank of all unconditional ZFC operators with usable transfer clauses,
@@ -134,7 +147,7 @@ impl OperatorBank {
             let mut clauses = Vec::new();
             let mut direct_rules = Vec::new();
             let mut residual_clauses = Vec::new();
-            let mut input_set = std::collections::BTreeSet::new();
+            let mut input_masks = std::array::from_fn(|_| LitBits::new(n_lits));
             let mut cond_masks = [0u64; 3];
             for tc in tcs {
                 if !tc.axioms.is_empty() || tc.hypothetical {
@@ -149,7 +162,10 @@ impl OperatorBank {
                     }
                     let lc = lit_code(pi, pos);
                     if role > 0 {
-                        input_set.insert(lc);
+                        for r in [0, role as usize] {
+                            input_masks[r].set(lc as usize);
+                            input_masks[r].set(lit_neg(lc) as usize);
+                        }
                     }
                     lits.push((role, lc));
                 }
@@ -216,13 +232,30 @@ impl OperatorBank {
                 continue;
             }
             let cond_transfers = ct_map.remove(op_def.id.as_str()).unwrap_or_default();
+            // A clause may test a condition on the result which in turn
+            // depends on an input condition, even if no clause tests the
+            // latter explicitly. The cache and SAT template need that bit.
+            let mut result_needs = cond_masks[0];
+            if let (Some(nt), Some(ne)) = (pool.nontrivial_cond_idx, pool.nonempty_cond_idx) {
+                if nt < 64 && ne < 64 && result_needs & (1 << ne) != 0 {
+                    result_needs |= 1 << nt;
+                }
+            }
+            for &(ci, mode) in &cond_transfers {
+                if ci < 64 && mode != 0 && result_needs & (1 << ci) != 0 {
+                    cond_masks[1] |= 1 << ci;
+                    if op_def.arity == 2 {
+                        cond_masks[2] |= 1 << ci;
+                    }
+                }
+            }
             ops.push(CompiledOp {
                 id: op_def.id.clone(),
                 arity: op_def.arity,
                 clauses,
                 direct_rules,
                 residual_clauses,
-                input_lits: input_set.into_iter().collect(),
+                input_masks,
                 cond_masks,
                 cond_transfers,
             });
