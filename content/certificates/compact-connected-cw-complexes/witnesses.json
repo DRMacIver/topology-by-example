@@ -1364,6 +1364,18 @@
     {
       "recipe": "projective-plane-circle-connected-sum-cross-real-projective-plane",
       "pattern": "0010000000000001011"
+    },
+    {
+      "recipe": "quaternionic-projective-plane-sphere-connected-sum-cross-dihedral-projective-bundle",
+      "pattern": "0001000000000001011"
+    },
+    {
+      "recipe": "quaternionic-projective-plane-sphere-connected-sum-cross-real-projective-plane",
+      "pattern": "0011000000000001011"
+    },
+    {
+      "recipe": "quaternionic-projective-plane-sphere-connected-sum",
+      "pattern": "0111100001100001011"
     }
   ]
 }
