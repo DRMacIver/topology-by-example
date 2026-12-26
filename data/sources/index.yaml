@@ -187,6 +187,18 @@
     printed page + 6. Chapters are single-author articles with their own
     conventions on separation axioms.
 
+- id: tree-watson-1993-two-moore-manifolds
+  kind: reference
+  authors: [I. J. Tree, W. S. Watson]
+  title: Two Moore manifolds
+  year: 1993
+  publisher: Topology and its Applications 51(1), 27–39
+  url: https://doi.org/10.1016/0166-8641(93)90012-3
+  notes: >-
+    Constructs a locally compact, locally connected, pseudonormal Moore space
+    which is not metrizable, and a pseudocompact one under the continuum
+    hypothesis. Only the abstract was consulted.
+
 - id: willard
   kind: reference
   authors:
@@ -1392,6 +1404,17 @@
     pages, year) checked against Crossref/Springer. That its Example 1 is the total-ideal
     construction whose finite-zero patterns the bounded part of Bell's ladder space uses is the
     upstream proof's attribution, not checked against the paper.
+
+- id: baillif-2025-non-metrizable-manifolds
+  kind: reference
+  authors: [Mathieu Baillif]
+  title: Non-metrizable manifolds and contractibility
+  year: 2025
+  publisher: Applied General Topology 26(1), 303–339
+  url: https://doi.org/10.4995/agt.2025.21796
+  notes: >-
+    Section 5, pp. 315–316 describes the Prüfer surface on an arbitrary
+    subset of the axis and recalls its contractibility.
 
 - id: baillif-mo-124458
   kind: reference
