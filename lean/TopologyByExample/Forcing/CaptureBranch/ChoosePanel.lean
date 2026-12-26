@@ -36,7 +36,7 @@ open Formula (FamilyTest familyTest familyTest_iff)
 open CaptureFormula (Scales)
 
 variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
-  {Ω π X S B C K e D R f η : ZFSet.{u}}
+  {Ω π X S B C K e D R f η : ZFSet.{u}} {P : ZFSet.{u} → ZFSet.{u} → Prop}
 
 private theorem choice_def (hmv : M ⊆ V) (hc : Scales M C K) (hs : Stored V S B)
     (L : Levels V Ω π) (he : e ∈ V) : Definable2 V fun η D ↦
@@ -67,19 +67,23 @@ private theorem guideAt_append (hf : ZFSet.IsFunc Ω R f) (hp : π ∈ R)
   exact func_ext (restrict_func A.func (fun _ h ↦ h)) A.func fun _ h ↦
     read_restrict A.func (fun _ h ↦ h) h
 
-/-- A numbering by the levels suffices to choose a panel with lists.
-The entry at the height itself stores the projection system. -/
-theorem exists_panel (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
-    (L : Levels V Ω π) (hl : AddsLists M V S B inhabited)
-    (hn : HasInjectionIn V (nodes Ω) Ω) :
-    ∃ U ∈ V, apply U Ω = π ∧ Panel V Ω π S B U ∧ AllLists M V Ω S B U := by
+/-- A numbering by the levels suffices to choose a panel satisfying an
+additional condition on each entry. The last entry stores the projections. -/
+theorem exists_panel_with (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
+    (L : Levels V Ω π) (hn : HasInjectionIn V (nodes Ω) Ω) (hp : Definable2 V P)
+    (h : ∀ e, IsInjection (nodes Ω) Ω e → ∀ η ∈ Ω, ∃ D, Family V S B Ω π inhabited D ∧
+      HasLists M V S B Ω D ∧ Selects Ω e η D ∧ P η D) :
+    ∃ U ∈ V, apply U Ω = π ∧ Panel V Ω π S B U ∧ AllLists M V Ω S B U ∧
+      ∀ η ∈ Ω, P η (apply U η) := by
   obtain ⟨e, he, hinj⟩ := hn
   obtain ⟨C, K, hc⟩ := CaptureFormula.scales M
-  have hd := choice_def hmv hc hs L he
+  have hd : Definable2 V fun η D ↦
+      (Formula.FamilyTest V Ω π S B C K D ∧ Selects Ω e η D) ∧ P η D :=
+    (choice_def hmv hc hs L he).and hp
   obtain ⟨f, hf, R, -, hfun, hh⟩ := exists_selector_in_model L.indices hd <| by
     intro η hη
-    obtain ⟨D, A, hw, ht⟩ := exists_guide hmv F hs L hl hinj hη
-    exact ⟨D, A.mem, (familyTest_iff hmv hc F.alg A.mem).mpr ⟨A, hw⟩, ht⟩
+    obtain ⟨D, A, hw, ht, hp⟩ := h e hinj η hη
+    exact ⟨D, A.mem, ⟨(familyTest_iff hmv hc F.alg A.mem).mpr ⟨A, hw⟩, ht⟩, hp⟩
   have hfun' := CreatureQSet.isFunc_mono hfun (fun _ h ↦ ZFSet.mem_insert_of_mem π h)
   have hp := ZFSet.mem_insert π R
   let U := append Ω f π
@@ -87,12 +91,27 @@ theorem exists_panel (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
   have hall (η) (hη : η ∈ Ω) :
       Family V S B Ω π inhabited (guideAt Ω U η) ∧ HasLists M V S B Ω (guideAt Ω U η) ∧
       Selects Ω e η (guideAt Ω U η) := by
-    obtain ⟨h, ht⟩ := hh η hη
+    obtain ⟨h, ht⟩ := (hh η hη).1
     obtain ⟨A, hw⟩ := (familyTest_iff hmv hc F.alg (apply_mem hf (trans L.indices hη))).mp h
     rw [show guideAt Ω U η = apply f η from guideAt_append hfun' hp hη A]
     exact ⟨A, hw, ht⟩
-  exact ⟨U, hu, last_append hfun' hp,
+  refine ⟨U, hu, last_append hfun' hp,
     panel_of hinj hu (fun _ h ↦ (hall _ h).1) (fun _ h ↦ (hall _ h).2.2),
-    fun _ h ↦ (hall _ h).2.1⟩
+    fun _ h ↦ (hall _ h).2.1, fun η hη ↦ ?_⟩
+  rw [show apply U η = apply f η from old_append hfun' hp hη]
+  exact (hh η hη).2
+
+/-- The ordinary panel has no further requirement. -/
+theorem exists_panel (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
+    (L : Levels V Ω π) (hl : AddsLists M V S B inhabited)
+    (hn : HasInjectionIn V (nodes Ω) Ω) :
+    ∃ U ∈ V, apply U Ω = π ∧ Panel V Ω π S B U ∧ AllLists M V Ω S B U := by
+  have choose (e) (he : IsInjection (nodes Ω) Ω e) (η) (hη : η ∈ Ω) :=
+    exists_guide hmv F hs L hl he hη
+  obtain ⟨U, hu, he, A, hw, _⟩ := exists_panel_with hmv F hs L hn
+    (P := fun _ _ ↦ True) (by zfdef) fun e he η hη ↦ by
+      obtain ⟨D, A, hw, ht⟩ := choose e he η hη
+      exact ⟨D, A, hw, ht, trivial⟩
+  exact ⟨U, hu, he, A, hw⟩
 
 end TopologyByExample.Forcing.CaptureBranch

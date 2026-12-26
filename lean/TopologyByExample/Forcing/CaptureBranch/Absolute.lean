@@ -68,8 +68,7 @@ theorem regions_eq (L : Levels V Ω π) : regions W Ω π = regions V Ω π := b
 theorem order_eq (L : Levels V Ω π) (L' : Levels W Ω π) : order L' = (order L).lift h.sub := by
   unfold order ForcingPoset.lift
   congr 1
-  · exact regions_eq h L
-  exact congrArg inclusion (regions_eq h L)
+  exact regions_eq h L
 
 omit h
 
