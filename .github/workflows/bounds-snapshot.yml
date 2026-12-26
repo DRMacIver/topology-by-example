@@ -134,8 +134,9 @@ jobs:
     needs: plan
     if: needs.plan.outputs.run == 'true'
     runs-on: ubuntu-latest
-    # Most parts take a few minutes, but `main` took 10 to 15 before it first exceeded 15.
-    timeout-minutes: 45
+    # Most parts take under 6 minutes, and a longer run means that the runner is stuck. The part
+    # `main` takes 10 to 20.
+    timeout-minutes: ${{ matrix.part == 'main' && 45 || 15 }}
     strategy:
       matrix:
         part: ${{ fromJSON(needs.plan.outputs.parts) }}
