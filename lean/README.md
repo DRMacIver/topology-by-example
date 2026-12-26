@@ -4038,3 +4038,13 @@ General results extracted from solutions of open problems:
   the closed-heredity results of `Theorems/ClosedRefinements`.
 - `Spaces/CrossedIncidences` shows that crossed extensions of the
   incidence spaces remain submetacompact.
+
+### Sequences and compact covers
+
+- `Operators/OpenExtensionAlpha` and `ClosedExtensionAlpha` compare
+  the five sequence amalgamation properties across one-point extensions.
+- `Theorems/EventualFiniteCovers` describes strategies catching any
+  fixed finite set at all sufficiently late rounds. `Spaces/IntegerLevelInterval`
+  constructs a space with discrete levels mapping onto the interval.
+  `Spaces/EventualCoverExamples` gives strategies on this space and
+  on Fortissimo spaces.

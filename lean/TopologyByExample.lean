@@ -5942,3 +5942,8 @@ public import TopologyByExample.Spaces.CrossedExtensionCovers
 public import TopologyByExample.Theorems.ClosedRefinements
 public import TopologyByExample.Operators.CrossedExtension
 public import TopologyByExample.Spaces.CrossedIncidences
+public import TopologyByExample.Operators.OpenExtensionAlpha
+public import TopologyByExample.Operators.ClosedExtensionAlpha
+public import TopologyByExample.Theorems.EventualFiniteCovers
+public import TopologyByExample.Spaces.IntegerLevelInterval
+public import TopologyByExample.Spaces.EventualCoverExamples
