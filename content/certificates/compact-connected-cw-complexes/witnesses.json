@@ -1428,6 +1428,34 @@
     {
       "recipe": "order-blow-up-suspension",
       "pattern": "0111100001001001011"
+    },
+    {
+      "recipe": "odd-sphere-blow-up-suspension-double",
+      "pattern": "0000000001000001011"
+    },
+    {
+      "recipe": "odd-sphere-blow-up-double",
+      "pattern": "0000000001100001011"
+    },
+    {
+      "recipe": "odd-sphere-blow-up-suspension-higman",
+      "pattern": "0000100001000001011"
+    },
+    {
+      "recipe": "odd-sphere-blow-up-higman",
+      "pattern": "0000100001100001011"
+    },
+    {
+      "recipe": "odd-sphere-blow-up-suspension-icosahedral",
+      "pattern": "0001000001000001011"
+    },
+    {
+      "recipe": "odd-sphere-blow-up-icosahedral",
+      "pattern": "0001000001100001011"
+    },
+    {
+      "recipe": "odd-sphere-blow-up-suspension",
+      "pattern": "0111100001000001011"
     }
   ]
 }
