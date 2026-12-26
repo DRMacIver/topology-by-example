@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11376
+resolution: proved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CofiniteLineSolutions.op11376
+points: 10
+notes: >-
+  Over countably many real lines adjoin two points with cofinite
+  neighbourhoods. Compact Hausdorff subspaces still detect closed
+  sets after each extension. Covering the outer point leaves only
+  finitely many points to play for, and the original lines retain
+  nonconstant paths.

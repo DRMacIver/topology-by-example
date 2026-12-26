@@ -2531,6 +2531,14 @@ functions agree at two points), `CantorPairs`, `FamilyLimits`, `FilterTree`, `Si
 
 `Spaces/LambdaProfile.lean` collects the deleted-hull construction and complete profile. `Spaces/GillmanJerisonLambda.lean` defines Λ inside βℝ, its dense real subspace and closed discrete naturals. The `LambdaNaturalHull`, `LambdaCompactification`, `LambdaCompactHulls`, `LambdaPseudocompact` and `LambdaNaturalGDelta` modules prove the hull identification, compactification, pseudocompactness and extension/zero-set contrasts. `LambdaRemainder` and `LambdaRemainderDensity` prove local compactness and the remainder results. `LambdaLargeSubspace` embeds βℕ and proves the cardinality and first-countability obstructions. `LambdaConnectedness`, `LambdaConnectedIntervals`, `LambdaPaths` and `LambdaLocalConnectedness` prove the connectedness profile. `LambdaRemainderDiagonal` and `LambdaMetacompactness` give countable compactness of the retained remainder and countable metacompactness of Λ; `LambdaCovering` refutes countable paracompactness. General supporting results are in `Theorems/PseudocompactCovers.lean`, `Theorems/ClosedCountablyCompactCover.lean` and `Theorems/RealStoneCechSequences.lean`.
 
+## Sums of lines with two cofinite points
+
+`Operators.CofinitePointTests` treats compact Hausdorff tests, and
+`CofinitePointGames` gives covering strategies. `Spaces.CofiniteLineSums`
+uses two extensions of a sum of lines. `CofiniteLineHomology` and
+`CofiniteLineLoops` compute consequences of the two open charts, using
+`Theorems.TwoChartHolonomy` for the [countable group quotients](../content/families/cofinite-line-sums/results/countable-quotients.md).
+
 ## Complete Erdős space
 
 `Spaces/CompleteErdos.lean` constructs the reciprocal-coordinate closed subspace of real ℓ² and proves completeness, total disconnectedness and separability. `ErdosClosure` identifies it with the original positive-reciprocal closure and proves absence of isolated points. `ErdosSquare` supplies the square homeomorphism through norm-bounded coordinate splitting and joining. `ErdosMonotone`, `ErdosBoundaryStep` and `ErdosBoundary` prove the recursive boundary obstruction to zero-dimensionality. `ErdosNormTopology` recovers norm convergence from coordinates and norms; `ErdosDimension` uses zero-dimensional spheres and ball frontiers to prove small inductive dimension one. `ErdosNonSigmaCompact` proves compact subsets have empty interior and rules out σ-compactness. `ErdosProfile` collects these modules, proves total separation and cardinality continuum, and supplies the complete property profile.

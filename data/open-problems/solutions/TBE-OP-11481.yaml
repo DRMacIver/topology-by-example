@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11481
+resolution: proved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CofiniteLineSolutions.op11481
+points: 10
+notes: >-
+  The same double cofinite extension as in TBE-OP-11376 is a Rothberger
+  k₃-space. Omitting one added point at a time gives two path connected
+  open sets whose intersection is the original sum of lines. Mayer–Vietoris
+  shows that the first integral homology is not even finitely generated.
