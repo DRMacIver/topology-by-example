@@ -7,7 +7,7 @@
 //! 4. Parametric family instantiations (`discrete(κ)`, `ordinal(α)`, etc.)
 //! 5. Antichain-pruned operator construction search (`product`, `sum`, `countable-power`, etc.)
 
-use crate::ast::{Atom, CardExpr, CmpOp, Formula, Quantifier, Sort, SpaceExpr};
+use crate::ast::{Atom, CardExpr, CmpOp, EmbedQuals, Formula, Quantifier, Sort, SpaceExpr};
 use crate::env::DpllEnv;
 use crate::kb::KbIndex;
 use std::collections::{HashMap, HashSet};
@@ -174,12 +174,12 @@ fn var_hints_with_consistency(
 
 #[derive(Debug, Clone)]
 pub enum RelHint {
-    EmbedsIn(SpaceExpr),
-    Contains(SpaceExpr),
+    EmbedsIn(SpaceExpr, EmbedQuals),
+    Contains(SpaceExpr, EmbedQuals),
     SurjectsOnto(SpaceExpr, crate::ast::MapQuals),
     ImageOf(SpaceExpr),
     HomeoTo(SpaceExpr),
-    NotEmbedsIn(SpaceExpr),
+    NotEmbedsIn(SpaceExpr, EmbedQuals),
     /// Negated existential source: `forall(y, P(y) -> ~surjects(quals, y, var))`
     /// where `source_props` are positive property ids forced on `y`.
     NotSurjectsFrom {
@@ -229,9 +229,9 @@ fn collect_local_hints(
             }
         }
         Formula::Not(inner) => match inner.as_ref() {
-            Formula::Atom(Atom::Embeds { source, target, .. }) => {
+            Formula::Atom(Atom::Embeds { source, target, quals }) => {
                 if matches!(source, SpaceExpr::Var { name } if name == var) {
-                    rels.push(RelHint::NotEmbedsIn(target.clone()));
+                    rels.push(RelHint::NotEmbedsIn(target.clone(), *quals));
                 }
             }
             Formula::Atom(Atom::CardCmp { left, right, .. }) => {
@@ -329,11 +329,11 @@ fn collect_local_hints(
                     *family = Some(fam.clone());
                 }
             }
-            Atom::Embeds { source, target, .. } => {
+            Atom::Embeds { source, target, quals } => {
                 if matches!(source, SpaceExpr::Var { name } if name == var) {
-                    rels.push(RelHint::EmbedsIn(target.clone()));
+                    rels.push(RelHint::EmbedsIn(target.clone(), *quals));
                 } else if matches!(target, SpaceExpr::Var { name } if name == var) {
-                    rels.push(RelHint::Contains(source.clone()));
+                    rels.push(RelHint::Contains(source.clone(), *quals));
                 }
             }
             Atom::Surjects { source, target, quals } => {
@@ -793,6 +793,43 @@ pub fn generate_space_candidates(
 
     // 1. Relational / structural parametric candidates first!
     for hint in &rel_hints {
+        // For a qualified image, try the relevant endpoint of one recorded map, even
+        // when the other endpoint has not been assigned yet. Recheck the full atom
+        // after instantiation. A different embedding may still have other qualifiers.
+        if let RelHint::EmbedsIn(other, q) | RelHint::Contains(other, q) = hint {
+            if !q.is_bare() {
+                for cr in &kb.kb.concrete_relations {
+                    let Some((s, t)) = cr.embedding_endpoints(kb, &env.axioms) else {
+                        continue;
+                    };
+                    let qualified = cr.embed_quals.with_guards(
+                        |guard| {
+                            let (side, prop, positive) = guard.property(s, t);
+                            let bits = if positive { &kb.space_pos_bits } else { &kb.space_neg_bits };
+                            kb.prop_idx.get(prop).is_some_and(|&pi| bits[side][pi / 64] & (1 << (pi % 64)) != 0)
+                        },
+                        |_| (),
+                    );
+                    if !qualified.entails(*q) {
+                        continue;
+                    }
+                    let (si, id, opposite) = if matches!(hint, RelHint::EmbedsIn(..)) {
+                        (s, &cr.source, &cr.target)
+                    } else {
+                        (t, &cr.target, &cr.source)
+                    };
+                    if matches!(other, SpaceExpr::Named { id } if id != opposite)
+                        || allowed_named_spaces.is_some_and(|allowed| !allowed.contains(id))
+                    {
+                        continue;
+                    }
+                    if bits_match(&kb.space_pos_bits[si], &kb.space_neg_bits[si], &req_pos, &req_neg, false)
+                    {
+                        push_cand(&mut candidates, &mut seen, SpaceExpr::Named { id: id.clone() });
+                    }
+                }
+            }
+        }
         match hint {
             RelHint::HomeoTo(other) => {
                 if all_vars_in_scope(other, bound_space_vars, bound_card_vars) {
@@ -877,7 +914,7 @@ pub fn generate_space_candidates(
                     }
                 }
             }
-            RelHint::NotEmbedsIn(sup) => {
+            RelHint::NotEmbedsIn(sup, quals) => {
                 if all_vars_in_scope(sup, bound_space_vars, bound_card_vars) {
                     // Prioritize concrete spaces that violate a hereditary property forced on `sup`
                     // (e.g. `second-countable(x)` => try `~second-countable` spaces like `discrete-reals` / `omega-one`
@@ -888,7 +925,7 @@ pub fn generate_space_candidates(
                             let mut violated_props: Vec<usize> = Vec::new();
                             for tr in &kb.kb.relational_transfers {
                                 if tr.relation == "embeds"
-                                    && tr.embed_quals.is_bare()
+                                    && quals.entails(tr.embed_quals)
                                     && tr.guards.is_empty()
                                 {
                                     if let (Some(&pi), Some(&ci)) = (
@@ -1132,7 +1169,7 @@ pub fn generate_space_candidates(
                     }
                 }
             }
-            RelHint::Contains(sub) => {
+            RelHint::Contains(sub, _) => {
                 if all_vars_in_scope(sub, bound_space_vars, bound_card_vars) {
                     push_cand(&mut candidates, &mut seen, sub.clone());
                     // Try core unary embedding operators first, then any additional registered
@@ -1200,7 +1237,7 @@ pub fn generate_space_candidates(
                     }
                     if let SpaceExpr::Named { id } = sub {
                         for cr in &kb.kb.concrete_relations {
-                            if cr.relation == "embeds" && &cr.source == id {
+                            if &cr.source == id && cr.embedding_endpoints(kb, &env.axioms).is_some() {
                                 push_cand(
                                     &mut candidates,
                                     &mut seen,
@@ -1213,7 +1250,7 @@ pub fn generate_space_candidates(
                     }
                 }
             }
-            RelHint::EmbedsIn(sup) => {
+            RelHint::EmbedsIn(sup, _) => {
                 if all_vars_in_scope(sup, bound_space_vars, bound_card_vars) {
                     push_cand(&mut candidates, &mut seen, sup.clone());
                     if kb.space_idx.contains_key("empty-space") {
@@ -1227,7 +1264,7 @@ pub fn generate_space_candidates(
                     }
                     if let SpaceExpr::Named { id } = sup {
                         for cr in &kb.kb.concrete_relations {
-                            if cr.relation == "embeds" && &cr.target == id {
+                            if &cr.target == id && cr.embedding_endpoints(kb, &env.axioms).is_some() {
                                 push_cand(
                                     &mut candidates,
                                     &mut seen,

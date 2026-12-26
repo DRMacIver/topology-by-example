@@ -5,6 +5,7 @@
 //! - `exists(x, y, ~connected(x) & biconnected(y) & embeds(x, y))`
 //! - `forall(x, compact(x) & t2(x) -> normal(x))`
 //! - `exists(x, contains(dense, x, R) & embeds(closed, x, beta-nat))`
+//! - `embeds(open ~closed proper, one-point-space, sierpinski-space)`
 //! - `assuming ch: exists(x, compact(x) & t2(x) & ~metrizable(x) & ~contains(x, beta-nat))`
 
 use crate::ast::*;
@@ -1801,18 +1802,24 @@ impl<'a> Parser<'a> {
     fn parse_embed_quals(&mut self) -> EmbedQuals {
         let mut q = EmbedQuals::BARE;
         loop {
-            if self.eat_kw("closed") {
-                q.closed = true;
-            } else if self.eat_kw("open") {
-                q.open = true;
-            } else if self.eat_kw("dense") {
-                q.dense = true;
-            } else if self.eat_kw("clopen") {
-                q.closed = true;
-                q.open = true;
-            } else {
-                break;
+            // Inside the list a tilde negates ONE image predicate. In contrast, a tilde
+            // before `embeds(...)` negates the existence of an embedding.
+            if self.eat_kw("clopen") {
+                q = q.union(EmbedQuals::CLOPEN);
+                continue;
             }
+            let negative = self.peek().kind == TokKind::Tilde;
+            let TokKind::Ident(name) = &self.peek_at(usize::from(negative)).kind else {
+                break;
+            };
+            let Some(pred) = crate::image::Image::parse(name, negative) else {
+                break;
+            };
+            if negative {
+                self.bump();
+            }
+            self.bump();
+            q.insert(pred);
         }
         q
     }

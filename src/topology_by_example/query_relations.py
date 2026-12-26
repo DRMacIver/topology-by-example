@@ -26,10 +26,102 @@ def _mq(
     return {"open": open_, "closed": closed, "quotient": quotient, "perfect": perfect}
 
 
+def _embedding(premise: str, conclusion: str, module: str, term: str, *,
+               image: str = "", guards: tuple[tuple[str, str, bool], ...] = ()) -> dict[str, Any]:
+    """An implication on a single embedding. Guards are relative to its direction."""
+    qualifiers = {q.replace("-", "_"): True for q in image.split()}
+    name = "-".join(["subspace", *image.split(), premise, *(p for _, p, _ in guards), conclusion])
+    return {
+        "id": name, "relation": "embeds", "embed_quals": {**_eq(), **qualifiers},
+        "premise_prop": premise, "conclusion_prop": conclusion, "guards": guards,
+        "lean_module": module, "lean_term": term,
+    }
+
+
+def _subspace_transfers():
+    base = "TopologyByExample.Theorems."
+    for p, module, term in (
+        ("empty-space-property", "", "⟨fun y ↦ hp.false (f y)⟩"),
+        ("subsingleton", "", "hf.injective.subsingleton"),
+        ("frechet-urysohn", "Mathlib.Topology.Sequences", "hf.isInducing.frechetUrysohnSpace"),
+        ("pseudometrizable", "Mathlib.Topology.Metrizable.Basic",
+         "hf.isInducing.pseudoMetrizableSpace"),
+        ("go-space", base + "OrderExtra", "TopologyByExample.generalizedOrdered_of_embedding hf"),
+        ("punctiform", base + "EmbeddingHeredity",
+         "TopologyByExample.punctiformSpace_of_injective hf.injective hf.continuous"),
+        ("totally-path-disconnected", base + "EmbeddingHeredity",
+         "TopologyByExample.totallyPathDisconnectedSpace_of_injective hf.injective hf.continuous"),
+        ("has-countable-dispersion-set", base + "EmbeddingHeredity",
+         "TopologyByExample.hasCountableDispersionSet_of_injective hf.injective hf.continuous"),
+        ("embeddable-in-real-line", base + "EmbeddingHeredity",
+         "TopologyByExample.embeddableInRealLine_of_isEmbedding hf"),
+    ):
+        yield _embedding(p, p, module, term)
+    for p, module, term in (
+        ("weakly-locally-compact", "Compactness.LocallyCompact", "hf.weaklyLocallyCompactSpace"),
+        ("completely-metrizable", "Metrizable.CompletelyMetrizable", "hf.IsCompletelyMetrizableSpace"),
+        ("polish", "MetricSpace.Polish",
+         "by haveI := hp.1; haveI := hp.2; haveI := hf.polishSpace; "
+         "exact ⟨inferInstance, inferInstance⟩"),
+    ):
+        yield _embedding(p, p, "Mathlib.Topology." + module, term, image="closed")
+    yield _embedding("locally-compact", "locally-compact", "Mathlib.Topology.Compactness.LocallyCompact",
+                     "hf.isInducing.locallyCompactSpace hlocally_closed", image="locally-closed")
+
+    modules = base + "Subspaces."
+    ns = "TopologyByExample.Subspaces."
+    yield _embedding("countable-pi-character", "countable-pi-character", modules + "PiBases",
+                     ns + "piCharacter_of_dense hf hdense", image="dense")
+    yield _embedding("r1", "countable-pi-character", modules + "PiBases",
+                     "(TopologyByExample.CountablePiCharacter.congr hf.toHomeomorph).mpr "
+                     "(TopologyByExample.Subspaces.piCharacter_of_compactClosure hcompact_closure)",
+                     image="compact-closure", guards=(("target", "countable-tightness", True),))
+    for premise, conclusion, module, term in (
+        ("corson-compact", "meta-lindelof", "Compacta", "metaLindelof_of_corson hf"),
+        ("corson-compact", "van-douwen-d-space", "CorsonKernel", "dSpace_of_corsonCompact hf"),
+        ("symmetrizable", "van-douwen-d-space", "Symmetric", "dSpace_of_symmetrizable hf"),
+        ("biconnected", "well-filtered", "Dispersion", "wellFiltered_of_biconnected hf"),
+        ("has-dispersion-point", "quasi-sober", "Dispersion", "quasiSober_of_dispersion hf"),
+    ):
+        yield _embedding(premise, conclusion, modules + module, ns + term)
+    for p, stem, guard, term in (
+        ("corson-compact", "corson", "separable", "metrizable_of_corson_separable hf"),
+        ("eberlein-compact", "eberlein", "countable-chain-condition", "metrizable_of_eberlein_ccc hf hg0"),
+    ):
+        yield _embedding(p, p, modules + "Compacta", ns + stem + "_of_compact hf",
+                         guards=(("source", "compact", True),))
+        for conclusion, proj in (("metrizable", ".1"), ("second-countable", ".2")):
+            yield _embedding(p, conclusion, modules + "Compacta", f"({ns}{term}){proj}",
+                             guards=(("source", guard, True),))
+    yield _embedding("biconnected", "biconnected", modules + "Biconnected",
+                     ns + "biconnected_of_preconnected hf", guards=(("source", "connected", True),))
+    yield _embedding("has-dispersion-point", "has-dispersion-point", modules + "Dispersion",
+                     "by have := not_isEmpty_iff.mp hg1; exact " + ns + "dispersion_of_connected hf",
+                     guards=(("source", "connected", True), ("source", "empty-space-property", False)))
+    for p, proj in (
+        ("abelian-fundamental-group", "1"), ("finite-fundamental-group", "2.1"),
+        ("finitely-generated-fundamental-group", "2.2.1"),
+        ("torsion-free-fundamental-group", "2.2.2.1"), ("aspherical", "2.2.2.2.1"),
+        ("semilocally-simply-connected", "2.2.2.2.2.1"),
+        ("trivial-first-homology", "2.2.2.2.2.2.1"), ("torsion-free-homology", "2.2.2.2.2.2.2"),
+    ):
+        yield _embedding("biconnected", p, modules + "Biconnected",
+                         f"({ns}homotopyProperties_of_biconnected hf).{proj}")
+    for p, term in (("aspherical", "aspherical"), ("semilocally-simply-connected", "semiSimple"),
+                    ("torsion-free-fundamental-group", "torsionFreeFundamentalGroup"),
+                    ("torsion-free-homology", "torsionFreeHomology")):
+        yield _embedding("locally-orderable", p, modules + "LocalOrder",
+                         ns + term + "_of_locallyOrderable hf")
+    yield _embedding("locally-orderable", "locally-orderable", modules + "LocalOrder",
+                     ns + "locallyOrderable_of_locallyConnected hf",
+                     guards=(("source", "locally-connected", True),))
+
+
 # Property preservation rules under embeddings (`embeds`: target -> source)
 # and continuous surjections (`surjects`: source -> target).
 # Only properties present in the loaded `Content` are emitted by the KB compiler.
 RELATIONAL_TRANSFERS: tuple[dict[str, Any], ...] = (
+    *_subspace_transfers(),
     # --- Hereditary (bare embedding X ↪ Y: P(Y) -> P(X)) ---
     {
         "id": "hereditary-t0",
@@ -432,36 +524,129 @@ RELATIONAL_TRANSFERS: tuple[dict[str, Any], ...] = (
     },
 )
 
+def _subspace_examples():
+    ns = "TopologyByExample.Subspaces."
+
+    def inclusion(key, source, target, module, proof, note, **quals):
+        return {
+            "id": key, "relation": "embeds", "source": source, "target": target,
+            "lean_module": "TopologyByExample.Theorems.Subspaces." + module,
+            "embed_quals": {**_eq(), **quals}, "lean_proof": proof, "note": note,
+        }
+
+    yield inclusion(
+        "arens-fort-in-arens", "arens-fort-space", "arens-space", "Arens",
+        f"⟨{ns}arens, {ns}arens_embedding, {ns}arens_dense, {ns}arens_not_open⟩",
+        "Keep the grid and apex of Arens space and omit all column limits.",
+        dense=True, not_open=True)
+    for source, target, lemma, proof, note in (
+        ("single-ultrafilter", "stone-cech-naturals", "single_ultrafilter",
+         "⟨_, h.1, h.2.1, h.2.2⟩", "Keep the principal points and one free ultrafilter."),
+        ("free-ultrafilter-in-cantor-space", "cantor-set", "free_ultrafilter_cantor",
+         "⟨_, h.1, h.2.1, h.2.2.2⟩", "Use characteristic functions of sets in the ultrafilter."),
+    ):
+        yield inclusion(
+            source + "-dense", source, target, "Ultrafilters",
+            f"by have h := {ns}{lemma} (p := Filter.hyperfilter ℕ) Filter.hyperfilter_le_cofinite; "
+            f"exact {proof}", note, dense=True, not_open=True)
+    yield inclusion(
+        "discrete-continuum-in-beta-nat", "discrete-reals", "stone-cech-naturals", "Ultrafilters",
+        ns + "discrete_continuum_in_beta_nat",
+        "Almost disjoint branches give a discrete set of free ultrafilters.", nowhere_dense=True)
+    yield inclusion(
+        "discrete-continuum-in-beta-continuum", "discrete-reals", "stone-cech-uncountable",
+        "Ultrafilters", f"by have h := {ns}principal (WithTopology.equiv ℝ ⊥); "
+        "exact ⟨_, h.1, h.2.1, fun hs ↦ h.2.2 hs.range_eq⟩",
+        "The principal ultrafilters form a dense open copy of the underlying discrete space.",
+        open=True, dense=True, proper=True)
+    yield inclusion(
+        "remainder-in-beta-nat", "stone-cech-remainder", "stone-cech-naturals", "Remainder",
+        f"⟨Subtype.val, {ns}Remainder.inclusion⟩",
+        "The complement of the open dense set of principal points is closed and nowhere dense.",
+        closed=True, nowhere_dense=True)
+    yield inclusion(
+        "sorgenfrey-in-double-arrow", "sorgenfrey-line", "double-arrow", "DoubleArrow",
+        f"by obtain ⟨f, hf, -, hd, ho⟩ := {ns}sorgenfreyDoubleArrow; exact ⟨f, hf, hd, ho⟩",
+        "Take the upper copy over the open interval in the double arrow.",
+        dense=True, not_open=True)
+    yield inclusion(
+        "rectangles-in-plane", "nested-rectangles", "plane", "Rectangles",
+        f"⟨Subtype.val, {ns}rectangles_plane.1, by rw [Subtype.range_val]; "
+        f"exact {ns}rectangles_plane.2⟩",
+        "The nested rectangles form a closed nowhere dense subset of the plane.",
+        closed=True, nowhere_dense=True)
+    for target, suffix in (("torus", "torus"), ("closed-square", "square")):
+        yield inclusion(
+            "rectangles-in-" + target, "nested-rectangles", target, "Rectangles",
+            f"by obtain ⟨f, hf, hl, hn⟩ := {ns}rectangles_{suffix}; exact ⟨f, hf, hn, hl⟩",
+            "Use a planar chart to embed the nested rectangles.",
+            locally_closed=True, nowhere_dense=True)
+
+
 # Notable concrete verified embeddings and surjections between named canonical spaces.
 CONCRETE_RELATIONS: tuple[dict[str, Any], ...] = (
+    *_subspace_examples(),
     {
         "id": "rationals-dense-in-reals",
         "relation": "embeds",
         "source": "rationals",
         "target": "real-line",
-        "embed_quals": _eq(dense=True),
-        "lean_proof": "⟨(Rat.cast : ℚ → ℝ), Rat.isDenseEmbedding_coe_real.isEmbedding, Rat.isDenseEmbedding_coe_real.dense⟩",
-        "lean_module": "Mathlib.Topology.Instances.Rat",
-        "note": "The rationals embed densely into the real line.",
+        "embed_quals": {**_eq(dense=True), "not_open": True},
+        "lean_proof": (
+            "⟨(Rat.cast : ℚ → ℝ), Rat.isDenseEmbedding_coe_real.isEmbedding, "
+            "Rat.isDenseEmbedding_coe_real.dense, fun h ↦ (Set.range_nonempty _).ne_empty "
+            "(h.interior_eq.symm.trans (interior_eq_empty_iff_dense_compl.mpr dense_irrational))⟩"
+        ),
+        "lean_module": "Mathlib.Topology.Instances.RatLemmas",
+        "note": "The rationals are dense in the real line and have empty interior.",
     },
     {
         "id": "unit-interval-closed-in-reals",
         "relation": "embeds",
         "source": "unit-interval",
         "target": "real-line",
-        "embed_quals": _eq(closed=True),
-        "lean_proof": "⟨Subtype.val, isClosed_Icc.isClosedEmbedding_subtypeVal⟩",
+        "embed_quals": {**_eq(closed=True), "not_open": True},
+        "lean_proof": (
+            "⟨Subtype.val, isClosed_Icc.isClosedEmbedding_subtypeVal, by rw [Subtype.range_val]; "
+            "intro h; have hi := h.interior_eq; rw [interior_Icc] at hi; "
+            "exact lt_irrefl (0 : ℝ) (hi.ge (Set.left_mem_Icc.mpr zero_le_one)).1⟩"
+        ),
         "lean_module": "Mathlib.Topology.Instances.Real.Lemmas",
-        "note": "The closed unit interval [0, 1] embeds as a closed subspace of the real line.",
+        "note": "The closed unit interval contains its endpoints, which lie outside its interior in ℝ.",
     },
     {
         "id": "naturals-dense-in-beta-nat",
         "relation": "embeds",
         "source": "discrete-naturals",
         "target": "stone-cech-naturals",
-        "embed_quals": _eq(dense=True),
-        "lean_proof": "⟨(pure : ℕ → Ultrafilter ℕ), isDenseEmbedding_pure.isEmbedding, denseRange_pure⟩",
-        "lean_module": "Mathlib.Topology.Compactification.StoneCech",
-        "note": "The discrete naturals embed as a dense subspace of βℕ.",
+        "embed_quals": {**_eq(open_=True, dense=True), "proper": True},
+        "lean_proof": (
+            "⟨(pure : ℕ → Ultrafilter ℕ), ⟨isDenseEmbedding_pure.isEmbedding, "
+            "TopologyByExample.StoneCechRemainder.isOpen_range_pure⟩, denseRange_pure, "
+            "fun hs ↦ (show Nonempty TopologyByExample.StoneCechRemainder from inferInstance).elim "
+            "fun u ↦ u.property (hs u.val)⟩"
+        ),
+        "lean_module": "TopologyByExample.Spaces.StoneCechRemainder",
+        "note": "The principal ultrafilters form a proper open dense copy of ℕ in βℕ.",
+    },
+    {
+        "id": "sierpinski-open-point",
+        "relation": "embeds",
+        "source": "one-point-space",
+        "target": "sierpinski-space",
+        "embed_quals": {**_eq(open_=True, dense=True), "proper": True},
+        "lean_proof": "TopologyByExample.SubspaceMaps.sierpinski_open",
+        "lean_module": "TopologyByExample.Theorems.SubspaceMaps",
+        "note": "The open point of Sierpiński space is dense.",
+    },
+    {
+        "id": "sierpinski-closed-point",
+        "relation": "embeds",
+        "source": "one-point-space",
+        "target": "sierpinski-space",
+        "embed_quals": {**_eq(closed=True), "nowhere_dense": True, "proper": True},
+        "lean_proof": "TopologyByExample.SubspaceMaps.sierpinski_closed",
+        "lean_module": "TopologyByExample.Theorems.SubspaceMaps",
+        "note": "The closed point of Sierpiński space is nowhere dense.",
     },
 )

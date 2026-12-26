@@ -1410,6 +1410,19 @@ pub fn proof_from_contradiction(
                     space_id: None,
                 });
             }
+            ClauseLabel::ImageConflict { quals, deriv } => {
+                let k = step_counter;
+                step_counter += 1;
+                let lean_lines = derived_map_step(
+                    k, deriv, MapGoal::ImageConflict(*quals), &c.space_exprs, kb, &mut imports,
+                );
+                steps.push(ProofStep {
+                    english: "The image of one embedding would have incompatible properties.".into(),
+                    lean_lines,
+                    theorem_id: None,
+                    space_id: None,
+                });
+            }
             ClauseLabel::RelationalReflexivity {
                 space_expr,
                 relation,
@@ -1427,7 +1440,7 @@ pub fn proof_from_contradiction(
                             render_space_english(space_expr, kb)
                         ),
                         format!("∃ f : ({sp_lean}) → ({sp_lean}), {}", MapShape::Embedding(*embed_quals).predicate()),
-                        embed_refl_lean(*embed_quals),
+                        embed_refl_lean(*embed_quals).expect("reflexivity checked at assertion"),
                     ),
                     "surjects" => (
                         format!(
@@ -1666,7 +1679,14 @@ fn collect_formula_imports(f: &Formula, kb: &KbIndex, imports: &mut BTreeSet<Str
                     }
                 }
             }
-            Atom::Embeds { source, target, .. } | Atom::Surjects { source, target, .. } => {
+            Atom::Embeds { source, target, quals } => {
+                if quals.nowhere_dense || quals.not_nowhere_dense {
+                    imports.insert("Mathlib.Topology.GDelta.Basic".to_string());
+                }
+                collect_space_imports(source, kb, imports);
+                collect_space_imports(target, kb, imports);
+            }
+            Atom::Surjects { source, target, .. } => {
                 collect_space_imports(source, kb, imports);
                 collect_space_imports(target, kb, imports);
             }
@@ -2685,12 +2705,12 @@ fn render_nat_cmp_lean(left: &NatExpr, op: CmpOp, right: &NatExpr, kb: &KbIndex)
     format!("True /- {left} {sym} {right} -/")
 }
 
-pub fn embed_refl_lean(q: EmbedQuals) -> String {
+pub fn embed_refl_lean(q: EmbedQuals) -> Option<String> {
     MapShape::Embedding(q).identity_term()
 }
 
 pub fn surject_refl_lean(q: MapQuals) -> String {
-    MapShape::Surjection(q).identity_term()
+    MapShape::Surjection(q).identity_term().expect("identity is a homeomorphism")
 }
 
 /// Lean statement that `guard` holds of the space `space`.
@@ -2698,7 +2718,7 @@ fn guard_lean(kb: &KbIndex, guard: &SpaceGuard, space: &str) -> String {
     if guard.is_condition {
         cond_lean_at(kb, guard.name, space)
     } else {
-        prop_lean_at(kb, guard.name, space, true)
+        prop_lean_at(kb, guard.name, space, guard.positive)
     }
 }
 
@@ -2748,6 +2768,7 @@ fn derived_map_step(
 /// A proof of a goal about one map from the relations in the context.
 pub struct MapGoalProof {
     pub lean_term: String,
+    pub cited_theorems: Vec<String>,
     /// Properties of spaces that the context must state for `lean_term` to compile.
     pub guards: Vec<SpaceGuard>,
     pub modules: Vec<String>,
@@ -2765,6 +2786,7 @@ pub fn map_goal_proof(
         lean_term: replayed.goal_tactics(),
         modules: replayed_modules(&replayed, kb),
         guards: replayed.guards,
+        cited_theorems: replayed.cited_theorems,
     })
 }
 

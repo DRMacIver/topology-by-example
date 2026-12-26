@@ -5,7 +5,14 @@ Usage::
     uv run python -m topology_by_example.query "exists(x, connected(x) & compact(x))"
     uv run python -m topology_by_example.query "forall(x, compact(x) & t2(x) -> normal(x))" --lean
     uv run python -m topology_by_example.query "exists(x, y, ~connected(x) & compact(y) & embeds(x, y))"
+    uv run python -m topology_by_example.query "contains(open ~closed, sierpinski-space, one-point-space)"
     uv run python -m topology_by_example.query --compile-kb work/query_kb.json
+
+In ``embeds(open ~closed, y, x)``, one embedding of y into x has open image
+and that same image fails to be closed. Write ``~embeds(closed, y, x)`` to
+exclude every closed embedding. The qualifiers are ``open``, ``closed``,
+``dense``, ``nowhere-dense``, ``locally-closed``, ``compact-closure`` and
+``proper`` (the image omits a point). Each also accepts a leading tilde.
 """
 from __future__ import annotations
 

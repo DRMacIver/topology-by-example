@@ -4,6 +4,7 @@ pub mod ast;
 pub mod cardinal;
 pub mod cube_pool;
 pub mod env;
+mod image;
 pub mod impact;
 pub mod kb;
 pub mod maps;
@@ -813,6 +814,8 @@ mod tests {
                     map_quals: MapQuals::CONTINUOUS,
                     lean_embed_expr: "Topology.IsOpenEmbedding.isEmbedding isOpenEmbedding_inl"
                         .to_string(),
+                    lean_qualified_proof: None,
+                    embed_guard: None,
                     lean_closed_proof: Some(
                         "⟨Sum.inl, Topology.IsClosedEmbedding.inl⟩".to_string(),
                     ),
@@ -836,6 +839,8 @@ mod tests {
                     map_quals: MapQuals::CONTINUOUS,
                     lean_embed_expr: "Topology.IsOpenEmbedding.isEmbedding isOpenEmbedding_inr"
                         .to_string(),
+                    lean_qualified_proof: None,
+                    embed_guard: None,
                     lean_closed_proof: Some(
                         "⟨Sum.inr, Topology.IsClosedEmbedding.inr⟩".to_string(),
                     ),
