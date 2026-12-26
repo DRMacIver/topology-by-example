@@ -49031,7 +49031,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 34 (Lewis), Question 18, p. 307",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (no, in ZFC) by A. Illanes, 'Hereditarily non-weakly chainable continua in products of plane continua', Fundamenta Mathematicae 239 (2017), 19-27, DOI 10.4064/fm315-10-2016; Theorem 4.1 (p. 25), Corollary 4.2 (p. 26); full text audited; not yet formalised here.",
+      "status_notes": "No. A. Illanes, Fund. Math. 239 (2017), 19–27, DOI 10.4064/fm315-10-2016, Theorem 4.1 and Corollary 4.2, proves a stronger result for the square. The formal proof uses an adaptation in the fourth power. It gives a nondegenerate subcontinuum into which every continuous map from the pseudo-arc is constant.",
       "rank": 1615,
       "id": "TBE-OP-1615"
     },
