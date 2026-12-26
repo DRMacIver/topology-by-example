@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3197
+resolution: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpBoolean.op3197
+notes: >-
+  No in ZFC. V. V. Popov's question in Tkachuk, A Cp-Theory Problem
+  Book, Vol. 1, Open Problem 4.10.12, p. 463. Following the argument
+  credited to Roman Pol in Ferrer et al., The Baire property and
+  precompact duality, Corollary 3.7 (DOI 10.1090/bproc/245), use
+  a minimal closed preimage of Cantor space to obtain a countable
+  π-base in a crowded closed subset of the remainder. Paired tests
+  there detect only finitely many successes for each binary function.
+  Gate each row by its own principal point to obtain an open continuous
+  surjection onto the non-Baire finite-support binary sequences.
