@@ -113,6 +113,18 @@ a Hurewicz subfield of size 𝔟. `Hulls` gives the Gδ hull criterion
 and `BorelCounterexample` supplies an Fσδ superset of a Hurewicz
 set with no intermediate σ-compact set.
 
+### Successive orders of simple stars
+
+* `Spaces/OdSpace` defines a stationary inverse system on the star
+  with n + 1 arms. For n ≥ 2, its limit has arbitrarily small-fibre
+  projections to that star, while every map to the star with n arms
+  has a fibre of uniformly positive diameter. Every proper nondegenerate
+  subcontinuum is an arc. `Theorems/OdExpansion` proves the obstruction
+  on every subdivision, and `Theorems/GraphApproxDescent` pushes a star
+  cover through a sufficiently late projection.
+* `OpenProblems/Resolved/OdHierarchy` applies these results to the
+  planar target models and the entire hierarchy.
+
 ### The pseudointersection and tower numbers
 
 * `Axioms/PseudoIntersectionTower` proves the Malliaris–Shelah equality

@@ -1622,6 +1622,9 @@ public import TopologyByExample.Spaces.MetricAmalgamSize
 public import TopologyByExample.Spaces.MetricBridgeBouquetValues
 public import TopologyByExample.Spaces.MisraLimitDispersion
 public import TopologyByExample.Spaces.OddThreeSphere
+public import TopologyByExample.Spaces.OdSpace.Approximation
+public import TopologyByExample.Spaces.OdSpace.Obstruction
+public import TopologyByExample.Spaces.OdSpace.Proper
 public import TopologyByExample.Spaces.DescendingTree
 public import TopologyByExample.Spaces.FiniteSubsetOrder.Stabilizers
 public import TopologyByExample.Spaces.FiniteSubsetOrder.Upper
@@ -2985,6 +2988,7 @@ public import TopologyByExample.Theorems.GraphApproxCollision
 public import TopologyByExample.Theorems.GraphApproxCompact
 public import TopologyByExample.Theorems.GraphApproxCompression
 public import TopologyByExample.Theorems.GraphApproxCovers
+public import TopologyByExample.Theorems.GraphApproxDescent
 public import TopologyByExample.Theorems.GraphApproxEdges
 public import TopologyByExample.Theorems.GraphApproxIngram
 public import TopologyByExample.Theorems.GraphApproxInterpolation

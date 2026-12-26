@@ -60916,8 +60916,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 19, Problem 5 (?432), p. 299",
-      "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Natural next step beyond Ingram's 1972 atriodic simple-triod-like non-chainable continuum. Literature check 2026-12-09: reported resolved (yes, in ZFC) by P. Minc, An atriodic simple-4-od-like continuum which is not simple-triod-like, Trans. Amer. Math. Soc. 338 (1993), no. 2, 537-552, DOI 10.1090/S0002-9947-1993-1197564-0 (main theorem); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "axioms_or_forcing_note": "ZFC. This follows from the proper subcontinuum condition in TBE-OP-3324.",
+      "status_notes": "Proved in ZFC. The stationary example for Young’s question is atriodic because every nondegenerate proper subcontinuum is an arc. The construction uses Hoehn and Maldonado-Garcia, arXiv:2506.11979v1, Theorem 7.1. The earlier result of P. Minc, Trans. Amer. Math. Soc. 338 (1993), 537–552, was identified from secondary sources.",
       "rank": 2035,
       "id": "TBE-OP-2035"
     },
@@ -61274,8 +61274,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 34 (Lewis), Question 26, p. 310",
-      "axioms_or_forcing_note": "ZFC (known for n = 2 by Ingram and n = 3 by Minc; open for n >= 4)",
-      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by L. C. Hoehn and H. A. Maldonado-Garcia, Combinatorial n-od covers of graphs, arXiv:2506.11979v1 (June 2025), Theorem 7.1 (p. 23, proof pp. 23-28); n = 2 case: W. T. Ingram, An atriodic tree-like continuum with positive span, Fund. Math. 77 (1972) 99-107; caveat: unrefereed preprint; not yet formalised here.",
+      "axioms_or_forcing_note": "ZFC for every n ≥ 2.",
+      "status_notes": "Proved in ZFC. The stationary inverse limits adapt L. C. Hoehn and H. A. Maldonado-Garcia, Combinatorial n-od covers of graphs, arXiv:2506.11979v1, Theorem 7.1, pp. 23–28. That statement starts at n = 3. A common straight passage and a parity argument work also for n = 2, the case previously established by Ingram.",
       "rank": 2048,
       "id": "TBE-OP-2048"
     },
@@ -97146,8 +97146,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 19, Problem 5 discussion, p. 299",
-      "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Strengthening of Cook-Ingram-Lelek Problem 5 (since having all proper subcontinua be arcs implies atriodicity). Literature check 2026-12-09: reported resolved (yes, in ZFC) by P. Minc, An atriodic simple-4-od-like continuum which is not simple-triod-like, Trans. Amer. Math. Soc. 338 (1993), no. 2, 537-552, DOI 10.1090/S0002-9947-1993-1197564-0 (main theorem/abstract); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here. Equivalent to TBE-OP-4227: both are Young's question answered by Minc (issue #46 reports a Lean proof of the equivalence, not reproduced here).",
+      "axioms_or_forcing_note": "ZFC. This is the n = 3 instance of the construction for TBE-OP-2048.",
+      "status_notes": "Proved in ZFC. The four-od inverse limit has only arcs as nondegenerate proper subcontinua and a uniform positive lower bound on the largest fibre diameter of maps to the triod. The proof uses Hoehn and Maldonado-Garcia, arXiv:2506.11979v1, Theorem 7.1. The earlier result of P. Minc, Trans. Amer. Math. Soc. 338 (1993), 537–552, was identified from its abstract. The equivalence with TBE-OP-4227 was proved separately.",
       "rank": 3324,
       "id": "TBE-OP-3324"
     },
@@ -122318,8 +122318,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 115, p. 177",
-      "axioms_or_forcing_note": "ZFC (inverse-limit arc-continuum problem)",
-      "status_notes": "Open in ZFC as of 2026. Asks for a 4-od-like non-triod-like arc continuum. Literature check 2026-12-09: reported resolved (yes, in ZFC) by P. Minc, An atriodic simple-4-od-like continuum which is not simple-triod-like, Trans. Amer. Math. Soc. 338 (1993), no. 2, 537-552, DOI 10.2307/2154416 (main theorem); zbMATH 0795.54046 (review by W. Lewis); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here. Equivalent to TBE-OP-3324: both are Young's question answered by Minc (issue #46 reports a Lean proof of the equivalence, not reproduced here).",
+      "axioms_or_forcing_note": "ZFC. Equivalent to TBE-OP-3324.",
+      "status_notes": "Proved in ZFC by the equivalence with TBE-OP-3324 and the stationary inverse limit used there. The earlier result of P. Minc, Trans. Amer. Math. Soc. 338 (1993), 537–552, was reported in zbMATH 0795.54046. The formal construction uses Hoehn and Maldonado-Garcia, arXiv:2506.11979v1, Theorem 7.1.",
       "rank": 4221,
       "id": "TBE-OP-4227"
     },

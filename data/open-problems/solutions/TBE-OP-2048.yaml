@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2048
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.OdLike.lewis
+points: 60
+notes: >-
+  Yes for every n at least two. Adapt the stationary system of Hoehn
+  and Maldonado-Garcia, arXiv:2506.11979v1, Theorem 7.1. The published
+  range in that preprint starts at three. The parity argument here
+  also covers two. Every nondegenerate proper subcontinuum is an arc,
+  and every map to the smaller star has a uniformly large fibre.
