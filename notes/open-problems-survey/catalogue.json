@@ -21361,7 +21361,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Glasner & Megrelishvili, Representations of Dynamical Systems on Banach Spaces, Question 10.5, p. 457",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Glasner and Megrelishvili showed Homeo_+([0,1]) is Rosenthal representable despite being reflexively trivial; the general question for all Polish groups remains open.",
+      "status_notes": "The semidirect product of the group of real continuous functions on Cantor space by the homeomorphism group of Cantor space is Polish. In every continuous linear isometric representation on a Rosenthal Banach space, constant translations act trivially. This gives a negative answer.",
       "rank": 637,
       "id": "TBE-OP-0637",
       "difficulty": "D4",
@@ -26995,7 +26995,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Glasner & Megrelishvili, Representations of Dynamical Systems on Banach Spaces, Question 10.5 (universal case), p. 457",
       "axioms_or_forcing_note": "ZFC question; equivalent to Rosenthal representability of all Polish groups by Uspenskij's universality theorem.",
-      "status_notes": "This is equivalent to TBE-OP-0637. The homeomorphism group of the Hilbert cube contains an isomorphic topological copy of every separable metrizable group. The representation question for the universal group remains open.",
+      "status_notes": "By universality of the Hilbert cube group, this question is equivalent to TBE-OP-0637 and therefore has a negative answer. In fact every continuous linear isometric representation of this group on a Rosenthal Banach space is trivial.",
       "rank": 836,
       "id": "TBE-OP-0836"
     },
@@ -27023,7 +27023,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Glasner & Megrelishvili, Representations of Dynamical Systems on Banach Spaces, Question 10.11 (simplicity criterion), p. 459",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Remains a notable open problem in infinite-dimensional topology and large topological groups.",
+      "status_notes": "Every nontrivial normal subgroup is dense. Displacing a cylinder yields local commutators. Conjugation and rotations on cube factors then approximate an arbitrary homeomorphism on successively longer initial segments.",
       "rank": 837,
       "id": "TBE-OP-0837"
     },
@@ -35789,7 +35789,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 6.16, p. 432",
       "axioms_or_forcing_note": "ZFC open; would follow immediately if Homeo([0, 1]^omega) were topologically simple.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Every continuous linear isometric representation on a reflexive space is trivial. Otherwise simplicity and generalized Heisenberg groups would yield a reflexive representation embedding of the additive group of null sequences.",
       "rank": 1148,
       "id": "TBE-OP-1148"
     },
@@ -56501,7 +56501,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Glasner & Megrelishvili, Representations of Dynamical Systems on Banach Spaces, Question 10.11, p. 459",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Follows if Homeo([0,1]^N) is topologically simple since it contains Homeo_+([0,1]); remains open.",
+      "status_notes": "This is equivalent to TBE-OP-1148 and holds by the same simplicity and representation argument.",
       "rank": 1879,
       "id": "TBE-OP-1879"
     },
@@ -90482,7 +90482,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 7, p. 15",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Upper semicontinuity at each noncompact value gives point-finite approximations on those points. On the closed remainder the values have compact closure. Refinement and uniform convergence give an exact selection.",
       "rank": 3085,
       "id": "TBE-OP-3085"
     },
@@ -101707,7 +101707,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 6, p. 10",
       "axioms_or_forcing_note": "ZFC. Holds when eta is continuous (Proposition 2.19) or X is countably paracompact; implied by Question 1.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "One can refine the approximate selection inside the prescribed open balls. The successive approximants converge uniformly, and the limit satisfies the non-strict bound with the original lower semicontinuous radius.",
       "rank": 3487,
       "id": "TBE-OP-3487"
     },
@@ -111725,7 +111725,7 @@
       "source_id": "qagt-v38n1-p1-gutev",
       "locator": "Question 8, p. 16",
       "axioms_or_forcing_note": "ZFC. Positive answer implies Question 7.",
-      "status_notes": "This is equivalent to TBE-OP-3085. Adjoin a net of isolated points at each point of the domain and assign compact convex hulls of finite subsets of its value along the net. The larger domain is collectionwise normal, and a continuous selection restricts to the original domain.",
+      "status_notes": "The equivalence with TBE-OP-3085 combined with the affirmative solution there gives a selection. Density of the points with compact values is unnecessary.",
       "rank": 3843,
       "id": "TBE-OP-3849"
     },
