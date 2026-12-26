@@ -4,8 +4,9 @@ Four problems of the catalogue (`catalogue.json`) ask about groups in which some
 closed set is not algebraic, that is, groups whose Markov and Zariski topologies differ. All four
 reduce, by short elementary arguments, to a single object: a group of cardinality `ℵ₁` that has
 no non-discrete Hausdorff group topology but whose Zariski topology is not discrete. Such a group
-is constructed in ZFC in the literature (Section 3). Constructing it in Lean is out of reach for
-now (Section 4). Nothing in this note is formalised, and no problem status is changed.
+is constructed in ZFC in the literature (Section 3). Section 4 describes the original prerequisite
+estimate for that route. The four catalogue questions now have Lean solutions by
+a different construction (Section 5).
 
 ## 1. The problems
 
@@ -193,11 +194,16 @@ with small cancellation needed twice (stages 2 and 4).
 
 ## 5. Status
 
-Nothing in this note is formalised. No Lean code was written, no solution records under
-`data/open-problems/solutions/` were added, and the catalogue is unchanged. The four problems
-remain open in the repository: they are settled in the literature (Section 3) but not proved in
-Lean. Small cancellation theory is absent from the pinned Mathlib; this note records that gap
-and leaves it.
+The central extension in Evgenii Pavlov’s solution of 0052 also gives 3268
+and 2012, as explained in [the construction survey](literature-constructions.md).
+For 2395, [the ordered grid](../deferred-proofs/markov.md) replaces the parameter
+group by tests of initial segments of ω₁ with finitely many exceptions.
+The proof in `Theorems/MarkovGrid` applies to every nonempty linear order
+without a last point in which each countable subset is bounded above.
+`OpenProblems/Resolved/MarkovAlephOne` specializes it to the countable ordinals.
+The stronger non-topologizability property of Section 2 is unnecessary for
+these four questions. This leaves the Shelah group construction itself separate.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of Lucas
-Wiman (lucaswiman).
+Wiman (lucaswiman). The status update was written by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.

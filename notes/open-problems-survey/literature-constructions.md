@@ -7,7 +7,9 @@ is a countable power of a countably infinite group. Counting the remaining facto
 continuum, settling 3268 in ZFC. Its regular representation gives a subgroup of a full symmetric
 group, where the Markov and Zariski topologies agree. The subgroup retains its unconditionally
 closed nonalgebraic subset, settling 2012 negatively. The same cardinal calculation gives an
-example of size ℵ₁ under CH. Problem 2395 asks for one in ZFC.
+example of size ℵ₁ under CH. For 2395 the [ordered grid](../deferred-proofs/markov.md)
+uses ω₁ columns and countably many rows. Tests of bounded initial segments suffice because
+every countable subset of ω₁ is bounded. This gives a group of size ℵ₁ in ZFC.
 
 ## A countable Hausdorff space without a T₁-complement
 

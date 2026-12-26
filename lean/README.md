@@ -65,6 +65,13 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 
 ## Library architecture and major results
 
+### Markov and Zariski topologies
+
+* `Theorems/MarkovGrid` constructs a central extension with a set of
+  involutions that is closed in every Hausdorff group topology and has
+  the identity in its Zariski closure. `OpenProblems/Resolved/MarkovAlephOne`
+  uses ω₁ columns to obtain such a group of cardinality ℵ₁.
+
 ### Finite extensions of partial isometries
 
 * `Theorems/MetricExtension/Finite` proves Solecki's theorem for finite
