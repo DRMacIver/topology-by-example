@@ -3045,6 +3045,7 @@ public import TopologyByExample.Operators.ThreeLayers
 public import TopologyByExample.Operators.PairedSpace
 public import TopologyByExample.Spaces.CofinitePointSwapChains
 public import TopologyByExample.Theorems.EulerCorrection
+public import TopologyByExample.Theorems.EulerSuppliers
 public import TopologyByExample.Theorems.MarkedEuler
 public import TopologyByExample.Theorems.FiniteClopenTests
 public import TopologyByExample.Theorems.ProjectionGroupSupports
