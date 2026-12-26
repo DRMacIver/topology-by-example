@@ -4,6 +4,18 @@ Maintained 21 December 2026. Read this after [`AGENTS.md`](../AGENTS.md). For mo
 strategy and future volume prospectuses, see
 [the monograph series roadmap](monograph-series-roadmap.md).
 
+## Forcing by Example prototype
+
+[Draft #1734](https://github.com/DRMacIver/topology-by-example/pull/1734)
+contains the Boolean bridge, Cichoń’s maximum, the 93 verified profiles
+from #1725 and a separate test of #1727. The [arguments adapted from
+Vinicius de Oliveira Rodrigues](forcing/boolean/rodrigues.md) include a
+shared proof for the random and Mathias iterations, a test for membership
+in an earlier extension, a two-step density bound and a symmetry criterion.
+The [plan](forcing/boolean/README.md#resume-here) covers the remaining
+finite-support density induction, the staged clients and promotion from
+`Wip`. The eight deferred profiles remain a separate test.
+
 ## Current verified state
 
 The project has evolved from its initial counterexample catalogue into a Lean 4-verified library,

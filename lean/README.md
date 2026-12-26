@@ -2321,6 +2321,34 @@ to integer sequences and to ordinal-length Rothberger games are in
 models, this gives every possible pattern of 𝔟 and 𝔡 at ℵ₁, both with 2^ℵ₁ = 𝔠
 and with 2^ℵ₁ > 𝔠.
 
+## Boolean presentations of forcing
+
+The modules in [Forcing/Boolean](TopologyByExample/Forcing/Boolean/) compare a forcing
+preorder with the positive part of its Boolean completion. `RegularOpen`, `Values` and
+`Internal` distinguish the external algebra from the regular opens coded in the ground.
+`Canonical`, `Dense` and `Extension` transport generic filters and identify the extensions.
+`Projection`, `Mixing`, `ChainCondition` and `Cardinals` give the algebraic and size lemmas.
+`Builds`, `Recipe`, `History` and `Replay` record the steps of finite constructions.
+The [Forcing by Example notes](../notes/forcing/boolean/README.md) distinguish these
+library modules from the experimental clients under `Wip/`.
+
+## Choosing witnesses and locating them in an iteration
+
+[`Iteration/Maximum`](TopologyByExample/Forcing/Iteration/Maximum.lean) proves the
+maximum principle for first-order properties in the library's language. If each
+generic extension through a condition has a witness, one name supplies all of them.
+This is used to bound the density of two-step iterations in the Boolean prototype.
+
+Following Vinicius de Oliveira Rodrigues, *Teoria dos Conjuntos*, Theorem 16.4.10,
+[`Iteration/Capture`](TopologyByExample/Forcing/Iteration/Capture.lean) reads a subset
+of any old set using [a ground relation](TopologyByExample/Forcing/Boolean/Trace.lean).
+Bound one function in the final extension to find an earlier stage containing that subset.
+[`Iteration/CaptureFamilies`](TopologyByExample/Forcing/Iteration/CaptureFamilies.lean)
+applies this to a relation coding a whole family, as used by the finite-support random
+iteration and the countable-support Mathias iteration.
+[`Boolean/DenseUnion`](TopologyByExample/Forcing/Boolean/DenseUnion.lean) handles increasing
+ranges of complete embeddings with dense union and a ground code for membership in each range.
+
 ## Iterations with a large power of ℵ₁
 
 `Forcing/LargePower` starts from a model of CH with 2^ℵ₁ > ℵ₂ and a Souslin tree.

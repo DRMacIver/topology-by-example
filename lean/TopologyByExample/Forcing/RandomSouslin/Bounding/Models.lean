@@ -24,7 +24,8 @@ trees nor uncountable `Q`-sets. Adding `κ` random reals, for a suitable cardina
 `ω₁`, gives in addition `2^ℵ₁ > 𝔠`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+David R. MacIver. The uniform forcing formulation was added by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -35,17 +36,19 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel CanjarIteration
 
-/-- There is a model with `𝔟 = ℵ₁`, `cov(ℳ) = 𝔠 = 2^ℵ₁ = ℵ₂` and Martin's axiom for the ccc posets
-of size `ℵ₁` which keep a certain increasing family of `ℵ₁` functions unbounded. -/
-theorem exists_ctm_keepingMartinAxiom :
-    ∃ N : CTM.{u}, (∃ B ∈ N.carrier, Increasing (aleph1In N.carrier) B ∧
+/-- Uniform ground for the random extension with a small bounding number. -/
+theorem forcing_keepingProfile (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
+    ∃ P : ForcingPoset M.carrier, ∀ G (hG : IsGeneric P G), let N := M.extend P hG
+      (∃ B ∈ N.carrier, Increasing (aleph1In N.carrier) B ∧
         Unbounded N.carrier (aleph1In N.carrier) B ∧ KeepingMartinAxiomIn N.carrier B) ∧
       BoundingNumberEqAleph1In N.carrier ∧ ¬ MeagreCoveringEqAleph1In N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ HasInjectionIn N.carrier
         (powersetIn N.carrier (aleph1In N.carrier)) (aleph2In N.carrier) := by
-  obtain ⟨M, -, hGCH, -⟩ := exists_ctm_constructible.{u}
   obtain ⟨B, hB, h0, hinc, -, S, hS, hSf, hBS⟩ := exists_family (gchIn_implies_chIn hGCH)
-  obtain ⟨P, G, hG, hccc, hP, hu, hMA⟩ := exists_keepingMartinAxiom M hGCH hB hinc h0
+  obtain ⟨P, hccc, hP, h⟩ := forcing_keepingMartinAxiom M
+    (hGCH _ aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In) hB hinc h0
+  refine ⟨P, fun G hG ↦ ?_⟩
+  obtain ⟨hu, hMA⟩ := h G hG
   let N := M.extend P hG
   have hsub : M.carrier ⊆ N.carrier := subset_genericExtension P hG.one_mem
   have e1 : aleph1In N.carrier = aleph1In M.carrier := ccc_aleph1In_eq M P hccc hG
@@ -63,9 +66,22 @@ theorem exists_ctm_keepingMartinAxiom :
     hC (dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In
       (chIn_implies_dominatingNumberEqAleph1In h))
   obtain ⟨h3, h4, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hP hGCH hG
-  exact ⟨N, ⟨B, hBN, hinc', hu', hMA⟩, boundingNumberEqAleph1In hsub e1 hu hS hSf hBS, hC,
+  exact ⟨⟨B, hBN, hinc', hu', hMA⟩, boundingNumberEqAleph1In hsub e1 hu hS hSf hBS, hC,
     ⟨hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH,
       h3⟩, h4⟩
+
+/-- There is a model with `𝔟 = ℵ₁`, `cov(ℳ) = 𝔠 = 2^ℵ₁ = ℵ₂` and Martin's axiom for the ccc posets
+of size `ℵ₁` which keep a certain increasing family of `ℵ₁` functions unbounded. -/
+theorem exists_ctm_keepingMartinAxiom :
+    ∃ N : CTM.{u}, (∃ B ∈ N.carrier, Increasing (aleph1In N.carrier) B ∧
+        Unbounded N.carrier (aleph1In N.carrier) B ∧ KeepingMartinAxiomIn N.carrier B) ∧
+      BoundingNumberEqAleph1In N.carrier ∧ ¬ MeagreCoveringEqAleph1In N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ HasInjectionIn N.carrier
+        (powersetIn N.carrier (aleph1In N.carrier)) (aleph2In N.carrier) := by
+  obtain ⟨M, -, hGCH, -⟩ := exists_ctm_constructible.{u}
+  obtain ⟨P, hP⟩ := forcing_keepingProfile M hGCH
+  obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
+  exact ⟨M.extend P hG, hP G hG⟩
 
 /-- The values which adding `ℵ₂` or more random reals gives over a model of the restricted axiom
 with `𝔟 = ℵ₁ < cov(ℳ)`. -/
