@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1085
+resolution: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpIdeal.op1085
+notes: >-
+  No in ZFC. V. V. Tkachuk, Cp-theory in 2022, Questions and Answers in
+  General Topology 41 (2023), Problem 93, p. 127,
+  https://doi.org/10.82665/qagt.41.2_75. This is also D. Guerrero Sánchez
+  and V. V. Tkachuk, J. Math. Anal. Appl. 454 (2017), Question 4.1.
+  The example in TBE-OP-3164 even has a Lindelöf domain. The countable
+  supports of its interval-valued functions give a monotone compact
+  cover indexed by compact subsets of a Bernstein set. The function
+  space is not Lindelöf, hence cannot be a Lindelöf Σ-space.
