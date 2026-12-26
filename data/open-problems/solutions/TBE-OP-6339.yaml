@@ -1,0 +1,16 @@
+problem_id: TBE-OP-6339
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Motion.Line.op6339
+points: 120
+notes: >-
+  Coarsen the projective motion topology. Every transformation fixes a late even coordinate
+  line. The open sets retained by an invariant filter give a hyperconnected T₁ space.
+  Restricting to proper closed sets recovers the original topology locally, so the
+  uncountable periodic homeomorphism group is unchanged. A compact sequence and the open set
+  detecting all nonidentity motions survive the coarsening. The compact-open group is
+  discrete.
