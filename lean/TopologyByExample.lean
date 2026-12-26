@@ -274,6 +274,7 @@ public import TopologyByExample.Forcing.Boolean.Factorization.Values
 public import TopologyByExample.Forcing.Boolean.GuidedIter.StageZero
 public import TopologyByExample.Forcing.Boolean.GuidedIter.StageZeroEmbed
 public import TopologyByExample.Forcing.Boolean.GuidedIter.VertexGeneric
+public import TopologyByExample.Forcing.Boolean.GuidedIter.VertexSeed
 public import TopologyByExample.Forcing.Boolean.History
 public import TopologyByExample.Forcing.Boolean.Ideal
 public import TopologyByExample.Forcing.Boolean.IdealTukey
@@ -513,6 +514,7 @@ public import TopologyByExample.Forcing.CaptureFibres.Finite
 public import TopologyByExample.Forcing.CaptureFibres.Initial
 public import TopologyByExample.Forcing.CaptureFibres.Requests
 public import TopologyByExample.Forcing.CaptureFibres.SectionRules
+public import TopologyByExample.Forcing.CaptureIteration.ReflectQuotient
 public import TopologyByExample.Forcing.CaptureJoint.Cuts
 public import TopologyByExample.Forcing.CaptureJoint.Decompose
 public import TopologyByExample.Forcing.CaptureLocate.Successors
@@ -524,6 +526,9 @@ public import TopologyByExample.Forcing.CaptureProjection.ReplacementLimit
 public import TopologyByExample.Forcing.CaptureProjection.Step
 public import TopologyByExample.Forcing.CaptureProjection.TraceLimit
 public import TopologyByExample.Forcing.CaptureProjection.WitnessLimit
+public import TopologyByExample.Forcing.CapturePure.LimitComplete
+public import TopologyByExample.Forcing.CapturePure.LimitFamily
+public import TopologyByExample.Forcing.CapturePure.PureHom
 public import TopologyByExample.Forcing.CaptureRank.FanTrace
 public import TopologyByExample.Forcing.CaptureSingle.Preservation
 public import TopologyByExample.Forcing.CaptureSmall.Intersections
