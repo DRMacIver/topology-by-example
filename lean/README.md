@@ -124,6 +124,11 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   11 topological constructions, and 2,005 canonical theorems spanning separation, covering,
   compactness, connectedness, compact Hausdorff / Banach-space compacta, Polish spaces,
   non-Hausdorff / domain theory, and homeomorphism groups.
+  `Theorems/DenseSets` treats resolvability, dense isolated points, submaximality,
+  nodec spaces and the half separation axiom. `DenseSetStructure`, `Resolvability`,
+  `NodecCompactSets`, `DenseSetAssignments` and `SubmaximalFiltered` give the
+  structural results. The `Operators/DenseSet*` modules treat sums, products,
+  countable powers, both extensions and the one-point compactification.
   At cardinality ℵ₁, `Theorems/CompactlyGeneratedAlephOne` and `Theorems/PseudoradialKC`
   prove pseudoradiality from two compactness tests. `Theorems/CountableBoxes`,
   `Theorems/SemiHausdorffOrbits` and `Theorems/OrbitCcc` bound the size or density
@@ -539,6 +544,9 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   and `MixedCoverProducts` relate the ω- and k-Lindelöf degrees to finite powers,
   sums, products and compact covers. `KNetworkWeight` and `KNetworkMaps` compare
   k-networks to networks and bases and give the corresponding map and product laws.
+  `NetworkPowers` and `CoverRetractions` handle powers and coordinate projections.
+  `DenseIsolatedPoints` bounds spread by extent and cellularity in nodec
+  $T_D$ spaces, and π-weight and π-character when the isolated points are dense.
 - **`OpenProblems/` (669 files, ~183k lines):** Formalised Lean 4 statements for 4,830 open
   problems in pure topology across 10 domains, plus `OpenProblems/Resolved/` holding the
   kernel-verified resolutions (reusable results live in `Theorems/Consolidated/`) (discovered automatically via `lakefile.toml` globs).

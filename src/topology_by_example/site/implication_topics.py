@@ -6,7 +6,11 @@ These are editorial selections of property IDs only. The graph supplies every ar
 TOPICS = [
     ("separation", "Separation axioms", """
         tychonoff-space completely-regular regular-hausdorff regular functionally-hausdorff urysohn t2
-        t1 t0 r1 r0 semi-hausdorff t-d semiregular
+        t1 t-half t0 r1 r0 semi-hausdorff t-d semiregular
+    """),
+    ("dense-sets", "Dense sets and isolated points", """
+        discrete door submaximal nodec t-half t-d t1 scattered dense-isolated-points
+        finite-cantor-bendixson-rank baire has-isolated-point resolvable empty-space-property
     """),
     ("normality", "Normality", """
         perfectly-normal-t1 perfectly-normal completely-normal-hausdorff completely-normal

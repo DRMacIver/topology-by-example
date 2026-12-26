@@ -61,6 +61,7 @@ public import TopologyByExample.Cardinals.CoverDegrees
 public import TopologyByExample.Cardinals.CoverPowers
 public import TopologyByExample.Cardinals.CoverReduction
 public import TopologyByExample.Cardinals.CoverRetractions
+public import TopologyByExample.Cardinals.DenseIsolatedPoints
 public import TopologyByExample.Cardinals.FaceDisc
 public import TopologyByExample.Cardinals.Finite
 public import TopologyByExample.Cardinals.FiniteProfile
@@ -1392,6 +1393,10 @@ public import TopologyByExample.Operators.DecoratedSuspension
 public import TopologyByExample.Operators.DecoratedSuspensionCDH
 public import TopologyByExample.Operators.DenseAttachment
 public import TopologyByExample.Operators.DenseAttachmentHomotopy
+public import TopologyByExample.Operators.DenseSetExtensions
+public import TopologyByExample.Operators.DenseSetOnePoint
+public import TopologyByExample.Operators.DenseSetPowers
+public import TopologyByExample.Operators.DenseSetProducts
 public import TopologyByExample.Operators.DiscreteProductTransfers
 public import TopologyByExample.Operators.DiscreteProductTransfers.Records
 public import TopologyByExample.Operators.DuplicateTransfers
@@ -1698,6 +1703,9 @@ public import TopologyByExample.Theorems.DenseGraphPerfectlyNormal
 public import TopologyByExample.Theorems.DenseGraphSizeLaws
 public import TopologyByExample.Theorems.DenseLayers
 public import TopologyByExample.Theorems.DenseProduct
+public import TopologyByExample.Theorems.DenseSetAssignments
+public import TopologyByExample.Theorems.DenseSetStructure
+public import TopologyByExample.Theorems.DenseSets
 public import TopologyByExample.Theorems.DenseStrataCovers
 public import TopologyByExample.Theorems.DiscreteFamilyExpansions
 public import TopologyByExample.Theorems.ExtremallyDisconnectedInvolution
@@ -1712,6 +1720,7 @@ public import TopologyByExample.Theorems.LayerSelection
 public import TopologyByExample.Theorems.LayeredTopology
 public import TopologyByExample.Theorems.MetacompactRegularity
 public import TopologyByExample.Theorems.MetacompactRetracts
+public import TopologyByExample.Theorems.NodecCompactSets
 public import TopologyByExample.Theorems.PairedPlaneCompact
 public import TopologyByExample.Spaces.OrdinalChainStar
 public import TopologyByExample.Spaces.CountableMetrizableWitnesses
@@ -2743,6 +2752,7 @@ public import TopologyByExample.Theorems.PaintedLeaves
 public import TopologyByExample.Theorems.DoorSymmetry
 public import TopologyByExample.Theorems.PseudoradialKC
 public import TopologyByExample.Theorems.CompactlyGeneratedAlephOne
+public import TopologyByExample.Theorems.Resolvability
 public import TopologyByExample.Theorems.SemiHausdorffOrbits
 public import TopologyByExample.Theorems.SemilocalProducts
 public import TopologyByExample.Theorems.CountableBoxes
@@ -3150,6 +3160,7 @@ public import TopologyByExample.Theorems.PathDevelopmentTrans
 public import TopologyByExample.Theorems.PerfectFundamentalGroups
 public import TopologyByExample.Theorems.PerfectPartialLifts
 public import TopologyByExample.Theorems.SubcontinuumMaps
+public import TopologyByExample.Theorems.SubmaximalFiltered
 public import TopologyByExample.Theorems.SymmetricOrderTwoLifts
 public import TopologyByExample.Theorems.ExceptionalDimensionSheets
 public import TopologyByExample.Theorems.ExteriorNetworks
