@@ -73,6 +73,15 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   three [crosses of cofinite spaces](../content/families/cofinite-crosses/index.md)
   and their covering and convergence properties.
 
+### Countable intersections and biconnected neighbourhoods
+
+* `Theorems/CountableIntersections` proves the connected intersection theorem
+  for countable downward directed families of closed sets in normal countably
+  compact spaces. It also gives countable outer bases at closed Gδ sets.
+* `Theorems/BiconnectedNeighbourhoods` shows that a nondegenerate Hausdorff
+  biconnected space has no compact neighbourhoods. In the Urysohn case all
+  but at most one point have closed totally disconnected neighbourhoods.
+
 ### Bridged sums
 
 `Operators/BridgedSum/Main` attaches a closed interval to two spaces.

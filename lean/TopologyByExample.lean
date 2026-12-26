@@ -3929,6 +3929,7 @@ public import TopologyByExample.Theorems.BiconnectedBridgeMainClosures
 public import TopologyByExample.Theorems.BiconnectedBridgeParacompact
 public import TopologyByExample.Theorems.BiconnectedBridgeTreeBasic
 public import TopologyByExample.Theorems.BiconnectedFiniteRemoval
+public import TopologyByExample.Theorems.BiconnectedNeighbourhoods
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.BiconnectedPCoherent
 public import TopologyByExample.Theorems.BinaryCW
@@ -4354,6 +4355,7 @@ public import TopologyByExample.Theorems.CountableDeletionTransfer
 public import TopologyByExample.Theorems.CountableDenseKernels
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableHulls
+public import TopologyByExample.Theorems.CountableIntersections
 public import TopologyByExample.Theorems.CountableKernels
 public import TopologyByExample.Theorems.CountableLevels
 public import TopologyByExample.Theorems.CountableLocalOrder

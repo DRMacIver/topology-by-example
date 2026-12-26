@@ -322150,7 +322150,7 @@
       "source_id": "Topology by Example",
       "locator": "Lipham spaces study (compactness-type properties)",
       "axioms_or_forcing_note": "Asked in ZFC; constructions under CH or ◇ are also of interest.",
-      "status_notes": "A weakly locally compact Hausdorff biconnected space is degenerate, so no compact or locally compact example exists, and none is metrizable, since a countably compact metrizable space is compact; for biconnected spaces limit point compactness is equivalent to countable compactness. An informal argument in the project's research note on Lipham spaces (not yet formalised) shows that a regular example would contain a countably compact regular totally disconnected space that is not zero-dimensional, so a negative answer to TBE-OP-5173 would rule out every regular example; the Hausdorff case is not covered by that reduction.",
+      "status_notes": "A weakly locally compact Hausdorff biconnected space is degenerate, so no compact or locally compact example exists, and none is metrizable, since a countably compact metrizable space is compact; for biconnected spaces limit point compactness is equivalent to countable compactness. By the closed neighbourhood reduction in BiconnectedSpace.exists_closed_not_zeroDimensionalSpace, a Urysohn example would contain a closed countably compact totally disconnected subspace with nonempty interior which is not zero-dimensional. TBE-OP-5173 and TBE-OP-5182 show that the latter combination is possible for regular and even Tychonoff spaces. This leaves the existence question open.",
       "rank": 11214,
       "id": "TBE-OP-11261",
       "difficulty": "D4",
