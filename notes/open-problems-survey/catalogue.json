@@ -60112,7 +60112,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 4.28 (S^2), p. 263",
       "axioms_or_forcing_note": "Smallest open sphere case of Question 4.28.",
-      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by J. de la Nuez González, The compact-open topology on the homeomorphism group of a surface without boundary is minimal, arXiv:2210.17280 (v3, 7 Nov 2022), DOI 10.48550/arXiv.2210.17280, Theorem 0.3 (p. 2) and Corollary 0.4; no journal version confirmed; full text audited; not yet formalised here.",
+      "status_notes": "Yes in ZFC. Formalised here for the two-sphere via planar straightening and minimality of compact-open homeomorphism groups on compact surfaces. See J. de la Nuez González, The compact-open topology on the homeomorphism group of a surface without boundary is minimal, arXiv:2210.17280v3, Theorem 0.3 and Corollary 0.4.",
       "rank": 2006,
       "id": "TBE-OP-2006"
     },
@@ -128050,7 +128050,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 4.28 (Klein bottle), p. 263",
       "axioms_or_forcing_note": "ZFC question on closed non-orientable surfaces.",
-      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by J. de la Nuez González, The compact-open topology on the homeomorphism group of a surface without boundary is minimal, arXiv:2210.17280 (v3, 7 Nov 2022), Theorem 0.3 (p. 2), proof Sections 1-5 (pp. 2-14). No journal reference listed on arXiv; full text audited; not yet formalised here.",
+      "status_notes": "Yes in ZFC. Formalised here for the Klein bottle via planar straightening and minimality of compact-open homeomorphism groups on compact surfaces. See J. de la Nuez González, The compact-open topology on the homeomorphism group of a surface without boundary is minimal, arXiv:2210.17280v3, Theorem 0.3 and Corollary 0.4.",
       "rank": 4423,
       "id": "TBE-OP-4429"
     },
