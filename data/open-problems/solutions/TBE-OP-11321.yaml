@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11321
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_op11321
+points: 10
+notes: >-
+  In a hereditarily paracompact space, radially closed subsets meet compact subspaces in
+  compact sets. The preimage under any continuous map from a compact Hausdorff space
+  meets the intersection of each decreasing transfinite chain of closed sets that
+  meet it. Thus every such preimage is closed, giving closedness by the k₂ property.

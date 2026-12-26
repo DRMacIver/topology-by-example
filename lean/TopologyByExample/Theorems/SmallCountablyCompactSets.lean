@@ -26,6 +26,8 @@ open Set Filter Topology Cardinal
 
 namespace TopologyByExample
 
+universe u
+
 /-- The branching of the trees that code the generated points. -/
 private def arity : Option ℕ → Type
   | none => ℕ
@@ -43,13 +45,13 @@ private theorem mk_tree_le : #(WType arity) ≤ 𝔠 := by
     exact (mul_le_mul' mk_le_aleph0 le_rfl).trans_eq aleph0_mul_continuum
 
 /-- The points coded by the trees. -/
-private def eval {X : Type} (e : ℕ → X) (c : (ℕ → X) → X) : WType arity → X
+private def eval {X : Type u} (e : ℕ → X) (c : (ℕ → X) → X) : WType arity → X
   | ⟨some n, _⟩ => e n
   | ⟨none, t⟩ => c fun n ↦ eval e c (t n)
 
 /-- Every countable subset of a countably compact set lies in a countably compact subset with at
 most `𝔠` points. -/
-theorem exists_isCountablyCompact_mk_le {X : Type} [TopologicalSpace X] {A C : Set X}
+theorem exists_isCountablyCompact_mk_le {X : Type u} [TopologicalSpace X] {A C : Set X}
     (hA : IsCountablyCompact A) (hC : C.Countable) (hCA : C ⊆ A) :
     ∃ B, C ⊆ B ∧ B ⊆ A ∧ IsCountablyCompact B ∧ #B ≤ 𝔠 := by
   classical
@@ -68,7 +70,9 @@ theorem exists_isCountablyCompact_mk_le {X : Type} [TopologicalSpace X] {A C : S
       cases i with
       | none => exact (hc _ ih).1
       | some n => exact hCA (mem_range_self n)
-  refine ⟨range (eval e c), ?_, range_subset_iff.2 hsub, ?_, mk_range_le.trans mk_tree_le⟩
+  have hsize : #(range (eval e c)) ≤ 𝔠 := by
+    simpa using (mk_range_le_lift (f := eval e c)).trans (lift_le.mpr mk_tree_le)
+  refine ⟨range (eval e c), ?_, range_subset_iff.2 hsub, ?_, hsize⟩
   · rintro _ ⟨n, rfl⟩
     exact ⟨⟨some n, Empty.elim⟩, rfl⟩
   refine IsCountablyCompact.of_seq_clusterPt fun u hu ↦ ?_

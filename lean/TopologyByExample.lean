@@ -5127,6 +5127,8 @@ public import TopologyByExample.Theorems.ParacompactStrategy
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.CountablyCompactProducts
 public import TopologyByExample.Theorems.SmallCountablyCompactSets
+public import TopologyByExample.Theorems.StronglyKCSequential
+public import TopologyByExample.Theorems.StronglyKCContinuum
 public import TopologyByExample.Theorems.ParticularPointTopologies
 public import TopologyByExample.Theorems.PartitionActionBounds
 public import TopologyByExample.Theorems.PartitionActions
@@ -5360,6 +5362,7 @@ public import TopologyByExample.Theorems.PseudonormalCurves
 public import TopologyByExample.Theorems.PseudonormalPaths
 public import TopologyByExample.Theorems.PseudonormalR0
 public import TopologyByExample.Theorems.PseudoradialCompact
+public import TopologyByExample.Theorems.PseudoradialCompactTests
 public import TopologyByExample.Theorems.PseudoradialGDelta
 public import TopologyByExample.Theorems.PseudoradialPytkeev
 public import TopologyByExample.Theorems.PseudoradialSequences

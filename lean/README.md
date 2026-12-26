@@ -725,6 +725,11 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 countable pseudocharacter are countable. It follows that every path in the space is constant.
 `Theorems/PseudoradialCompact.lean` proves that every σ-compact pseudoradial space is
 compactly coherent.
+`Theorems/PseudoradialCompactTests.lean` gives a criterion for pseudoradiality of
+compactly generated spaces using compactness and sequential compactness of subspaces.
+`Theorems/StronglyKCSequential.lean` proves sequentiality for sequentially compact
+strongly KC spaces. Under CH, `Theorems/StronglyKCContinuum.lean` extends this
+conclusion to compactly coherent strongly KC spaces.
 
 The [ranked triples](../notes/triple-priorities/investigation.md) also use
 `Theorems/PseudoradialGDelta.lean`, `Theorems/CompactTestsR1.lean` and
