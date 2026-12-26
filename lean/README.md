@@ -102,7 +102,12 @@ new point has character ℵ₁.
 The modules in `Theorems/PfaCharacter` give dense countable character
 for countably tight compact Hausdorff spaces in which the closure of
 every countable set has weight below the covering number of the meagre
-ideal. PFA gives sequentiality under this same local weight bound.
+ideal. Under PFA the local weight bound can be dropped. A game on
+finite chains of marked points produces a singleton Gδ in every nonempty
+countably tight compact Hausdorff space. `Balogh` gives dense countable
+character, sequentiality and sequential compactness in all universes.
+`Applications` extends the consequences to k₃-spaces, compactly coherent
+R₁ spaces and completely normal compacta.
 
 ### Selection principles
 

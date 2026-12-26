@@ -62,9 +62,8 @@ bound by cardinals below cov(ℳ) gives sequentiality, first for
 each such closure by C-closedness and the character criterion, and
 then for X by countable tightness.
 
-This is a partial result on T20. In the remaining case a separable
-compact space can have weight as large as the continuum. The proof
-via countably closed collapse and a further proper order would need
-additional forcing work, outside this investigation.
+The [marked chain argument](countable-character.md) settles the full
+T20 statement. It applies even when a separable compact space has
+weight equal to the continuum.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
