@@ -98923,8 +98923,8 @@
       ],
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 2 (Juhász), §6, p. 93",
-      "axioms_or_forcing_note": "Hušek constructed a Hausdorff non-regular space omitting ℵ_2 in ZFC, and GCH yields a zero-dimensional T_2 space omitting every infinite cardinal; a ZFC regular example remains unknown.",
-      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by M. Goldstern, H. I. Judah, S. Shelah, A regular topological space having no closed subsets of cardinality aleph_2, Proc. Amer. Math. Soc. 111 (1991), no. 4, 1151-1159, DOI 10.2307/2048582, MR 1052572 (Shelah archive Sh:369); full text audited; not yet formalised here.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Yes. M. Goldstern, H. I. Judah and S. Shelah, A regular topological space having no closed subsets of cardinality aleph_2, Proc. Amer. Math. Soc. 111 (1991), 1151–1159, DOI 10.2307/2048582, first corollary on p. 1152. The formal proof omits both ℵ₁ and ℵ₂. It handles the case of small 2^𝔠 directly using blocks of separating coordinates.",
       "rank": 3388,
       "id": "TBE-OP-3388"
     },

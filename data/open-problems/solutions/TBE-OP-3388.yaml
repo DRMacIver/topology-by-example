@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3388
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.tbeOp3388
+points: 60
+notes: >-
+  Affirmative. A regular T₁ space of cardinality greater than ℵ₂
+  can have every uncountable closed subset of full cardinality. Use
+  the Stone–Čech compactification of the natural numbers when it is
+  large enough, and otherwise the ranked branch construction adapted
+  from Goldstern, Judah and Shelah (1991), pp. 1152–1158.

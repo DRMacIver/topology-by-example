@@ -174,6 +174,14 @@ separated pairs of sets of size less than that cardinal. The proof
 uses product codes for quadruples and does not require a particular
 order on the product. The proof of 𝔭 = 𝔱 below is separate.
 
+### A regular space omitting ℵ₂
+
+`Spaces.OmittingAlephTwo.Omission` constructs a regular T₁ space larger
+than ℵ₂ where every uncountable closed subset has full cardinality.
+The proof uses βℕ when sufficiently large and a space of ranked
+branches in the remaining case. `OpenProblems.Resolved.OmittingAlephTwo`
+gives the requested conclusion of TBE-OP-3388.
+
 ### The pseudointersection and tower numbers
 
 * `Axioms/PseudoIntersectionTower` proves the Malliaris–Shelah equality
