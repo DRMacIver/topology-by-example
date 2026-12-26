@@ -21,7 +21,7 @@ import Mathlib.Tactic.TypeStar
 
 The coordinate projections on the Cantor group generate a countable group of
 continuous characters with the topology of pointwise convergence. No finite
-set of tests distinguishes all the projections. In contrast, a convergent
+set of tests distinguishes all the projections. A convergent
 sequence of characters agrees with its limit eventually, by Baire category
 and a finite cover by translates.
 
@@ -35,11 +35,11 @@ open Set Filter Topology
 
 namespace TopologyByExample
 
-/-- A family of continuous homomorphisms from a compact Hausdorff group into
+/-- A family of continuous homomorphisms from a compact topological group into
 a discrete group is sequentially discrete in the topology of pointwise convergence. -/
 theorem sequentiallyDiscrete_of_compact_homomorphisms
     {X K D : Type*} [TopologicalSpace X] [TopologicalSpace K] [TopologicalSpace D]
-    [AddGroup K] [IsTopologicalAddGroup K] [CompactSpace K] [T2Space K]
+    [AddGroup K] [IsTopologicalAddGroup K] [CompactSpace K]
     [AddGroup D] [DiscreteTopology D] {f : X → K → D} (hf : IsEmbedding f)
     (hc : ∀ x, Continuous (f x)) (ha : ∀ x a b, f x (a + b) = f x a + f x b) :
     SequentiallyDiscreteSpace X := by

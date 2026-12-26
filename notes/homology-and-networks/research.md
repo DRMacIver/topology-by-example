@@ -41,7 +41,7 @@ compact domain. By Baire one has nonempty interior. Finitely many
 translates of this interior cover the domain. Eventual agreement on
 the finitely many translating elements forces eventual agreement
 everywhere by cancellation. This proof works for continuous
-homomorphisms from an arbitrary compact Hausdorff group into a discrete
+homomorphisms from an arbitrary compact topological group into a discrete
 group. Thus the group is sequentially discrete. It cannot have countable
 π-character since in a topological group that would imply first
 countability. Its compact sets are finite, so its singletons give a

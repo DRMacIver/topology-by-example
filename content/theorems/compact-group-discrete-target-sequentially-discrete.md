@@ -2,13 +2,13 @@
 name: Pointwise convergence of homomorphisms from a compact group to a discrete group
 kind: general
 concerns:
-  properties: [sequentially-discrete, admits-topological-group-structure, compact, t2, discrete]
+  properties: [sequentially-discrete, admits-topological-group-structure, compact, discrete]
 status: lean
 lean: TopologyByExample.sequentiallyDiscrete_of_compact_homomorphisms
 ---
 ## Statement
 
-Let $K$ be a compact Hausdorff [topological group](../glossary/topological-group.md)
+Let $K$ be a compact [topological group](../glossary/topological-group.md)
 and $D$ a discrete group. If $X$ embeds in the product $D^K$ as a
 family of continuous homomorphisms $K\to D$, then $X$ is
 [sequentially discrete](../properties/sequentially-discrete.md).
@@ -27,9 +27,10 @@ the maps are continuous and $D$ is Hausdorff. Thus each $F_N$ is
 closed. These sets cover $K$ because convergence is pointwise and
 $D$ is discrete.
 
-The space $K$ is [regular](t2-weakly-locally-compact-implies-regular.md)
-since it is Hausdorff and is itself a compact neighbourhood of each
-point. It is [countably compact](compact-implies-countably-compact.md)
+Every topological group is
+[completely regular](admits-group-implies-completely-regular.md),
+hence [regular](completely-regular-implies-regular.md).
+The space $K$ is [countably compact](compact-implies-countably-compact.md)
 and hence [a Baire space](countably-compact-regular-implies-baire.md).
 If all the $F_N$ had empty interior, their dense open complements
 would have dense intersection, impossible since $K$ is nonempty.
