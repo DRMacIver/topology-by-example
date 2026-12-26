@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.SplittingRules
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
 import all TopologyByExample.OpenProblems.Conditional.EfimovSplittingAleph
 
 /-!

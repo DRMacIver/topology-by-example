@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.FarRelationRules
 public import TopologyByExample.Forcing.FarRelationRows.Row
-import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Rules
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.FarRelationRules
+import TopologyByExample.OpenProblems.Resolved.UniverseProperties.TightnessRules
 import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Translations
 
 /-!

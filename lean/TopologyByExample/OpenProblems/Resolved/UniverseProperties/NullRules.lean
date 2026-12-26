@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.MoreRules
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
 import TopologyByExample.Forcing.MillerModels.NullHitting
+import TopologyByExample.OpenProblems.Resolved.UniverseProperties.MengerAlphaRules
 import TopologyByExample.Operators.DyadicStepFunctions
 import TopologyByExample.Theorems.UniverseProperties.TwoColumnNull
 
@@ -84,9 +85,6 @@ open CardinalCharacteristics UniverseProperty
 theorem NE_imp_not_Mp (h : NE) : ¬Mp :=
   dominatingNumber_le_reapingNumber_imp_not_Mp
     ((dominatingNumber_le_continuum.trans h.ge).trans nullCoveringNumber_le_reapingNumber)
-
-/-- `NU`: `non(𝒩) = ℵ₁`. -/
-@[expose] def NU : Prop := nullUniformityNumber = ℵ₁
 
 /-- Rule `NE, NU => ~Al`. -/
 theorem NE_and_NU_imp_not_Al (h : NE) (hn : NU) : ¬Al := fun hAl ↦ by

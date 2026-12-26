@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.HittingRules
-public import TopologyByExample.Forcing.AlphaModels.HittingSubfamilies
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
+import TopologyByExample.OpenProblems.Resolved.UniverseProperties.MengerAlphaRules
 
 /-!
 # Topological properties of universes: small hitting subfamilies
@@ -26,9 +26,6 @@ open Cardinal
 namespace TopologyByExample.UniversePrinciple
 
 open CardinalCharacteristics UniverseProperty
-
-/-- Every `ω`-hitting family has a hitting subfamily of size at most `ℵ₁`. -/
-@[expose] def HS : Prop := Alpha.SmallHittingSubfamilies
 
 /-- Rule `SH => HS`. -/
 theorem SH_imp_HS (h : SH) : HS := Alpha.SmallHitting.smallHittingSubfamilies h

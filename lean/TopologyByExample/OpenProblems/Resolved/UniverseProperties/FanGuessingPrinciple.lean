@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Definitions
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.SplittingDiamondRules
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
 public import TopologyByExample.Theorems.FanGuessing.Guessing
 import TopologyByExample.Forcing.FanGuessing.SplittingDiamond
 import TopologyByExample.OpenProblems.Resolved.UniverseProperties.FanGuessingRules
@@ -27,9 +26,6 @@ David R. MacIver.
 public section
 
 namespace TopologyByExample
-
-/-- `FG`: the fan guessing principle. -/
-@[expose] def UniversePrinciple.FG : Prop := Capturing.FanGuessing
 
 open UniversePrinciple UniverseProperty
 

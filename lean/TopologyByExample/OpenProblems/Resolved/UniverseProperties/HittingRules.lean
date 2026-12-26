@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.MoreRules
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
 import TopologyByExample.Forcing.MillerModels.NullHitting
+import TopologyByExample.OpenProblems.Resolved.UniverseProperties.MengerAlphaRules
 
 /-!
 # Topological properties of universes: small hitting and the covering number of the null ideal
@@ -44,8 +45,7 @@ theorem BE_and_NE_imp_not_Al (hb : BE) (h : NE) : ¬Al := fun hAl ↦ by
 /-- Rule `C2, NE => ~Al`. -/
 theorem C2_and_NE_imp_not_Al (hc : C2) (h : NE) : ¬Al := fun hAl ↦ by
   have hb : ℵ₁ < boundingNumber := Hu_iff.mp (not_not.mp fun hh ↦ not_Hu_imp_not_Al hh hAl)
-  refine BE_and_NE_imp_not_Al (boundingNumber_le_continuum.antisymm ?_) h hAl
-  have h2 : (ℵ_ 2 : Cardinal.{0}) = Order.succ ℵ₁ := by rw [succ_aleph, one_add_one_eq_two]
-  exact (hc.trans h2).le.trans (Order.succ_le_of_lt hb)
+  exact BE_and_NE_imp_not_Al (boundingNumber_le_continuum.antisymm
+    (hc.le.trans (aleph_two_le hb))) h hAl
 
 end TopologyByExample.UniversePrinciple

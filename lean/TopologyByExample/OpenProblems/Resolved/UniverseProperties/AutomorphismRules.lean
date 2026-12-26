@@ -5,11 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Definitions
 public import TopologyByExample.Forcing.TowerAutomorphisms.Principle
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
 public import TopologyByExample.Theorems.TrivialAutomorphisms.Towers
 import TopologyByExample.OpenProblems.Resolved.Helpers.OcaTrivial
 import TopologyByExample.OpenProblems.Resolved.RemainderNontrivialUnderCH
+import TopologyByExample.OpenProblems.Resolved.RemainderTrivialUnderOCA
+import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Translations
 
 /-!
 # Automorphisms of `P(ℕ)/Fin` and autohomeomorphisms of `ℕ*`
@@ -18,7 +20,8 @@ By Stone duality an automorphism of the sets of natural numbers modulo finite se
 autohomeomorphism of `βℕ \ ℕ`. If the autohomeomorphism is trivial, then the automorphism is given
 by preimages under a self-map of `ℕ`. So a nontrivial automorphism gives a nontrivial
 autohomeomorphism. Conversely, if every automorphism is induced by a relation with finite rows, then
-all autohomeomorphisms are trivial (`AutomorphismsInduced.tr`).
+all autohomeomorphisms are trivial (`AutomorphismsInduced.tr`). The open colouring axiom
+implies that all are trivial, and the continuum hypothesis gives a nontrivial one.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -169,5 +172,19 @@ theorem AutomorphismsInduced.tr (h : AutomorphismsInduced) : UniverseProperty.Tr
   isTrivial_of_addMap g r hr hg
 
 end TrivialAutomorphisms
+
+namespace UniverseProperty
+
+open UniversePrinciple
+
+/-- Rule `oca => Tr`. -/
+theorem OC_imp_Tr (h : OC) : Tr := Forcing.OCAZFC.trivial_autohomeo_of_oca h
+
+/-- Rule `BN => ~Tr`. -/
+theorem BN_imp_not_Tr (h : BN) : ¬Tr := fun ht ↦
+  have ⟨g, hg⟩ := RemainderCH.exists_not_isTrivial_of_ch (BN_iff.mp h)
+  hg (ht g)
+
+end UniverseProperty
 
 end TopologyByExample

@@ -5,16 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CccComplexSpace
-public import TopologyByExample.Theorems.CofiniteProfiles
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Definitions
-import all TopologyByExample.Theorems.TopologicalAlternatives
+public import TopologyByExample.Spaces.CccComplexSpace
+public import TopologyByExample.Theorems.BorelSelectionImages
+public import TopologyByExample.Theorems.CofiniteProfiles
 import TopologyByExample.OpenProblems.Resolved.CorsonCompacta.Suslin
 import TopologyByExample.OpenProblems.Resolved.FrontierMinedCompactHausdorff
 import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.ExtensionTransfers
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SparseTwin007
+import all TopologyByExample.Theorems.TopologicalAlternatives
 import TopologyByExample.Theorems.UniverseProperties.ClosedPartition
 import TopologyByExample.Theorems.UniverseProperties.SouslinTree
 import TopologyByExample.Theorems.UniverseProperties.StrongMeasureZero
@@ -55,6 +56,11 @@ open Cardinal Set TopologicalSpace Topology
 namespace TopologyByExample.UniverseProperty
 
 open CardinalCharacteristics OpenProblems.Solutions
+
+/-- A cardinal above `ℵ₁` is at least `ℵ₂`. -/
+theorem aleph_two_le {κ : Cardinal.{0}} (h : ℵ₁ < κ) : (ℵ_ 2 : Cardinal.{0}) ≤ κ := by
+  rw [← one_add_one_eq_two, ← succ_aleph]
+  exact Order.succ_le_of_lt h
 
 /-- `BN` is equivalent to the continuum hypothesis. -/
 theorem BN_iff : BN ↔ (𝔠 : Cardinal.{0}) = ℵ₁ := by

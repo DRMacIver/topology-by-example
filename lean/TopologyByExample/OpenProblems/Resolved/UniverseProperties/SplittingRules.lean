@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Resolved.EfimovSplitting.FreeTower
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.PrincipleRules
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
 import all TopologyByExample.OpenProblems.Conditional.EfimovSplittingAleph
+import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Translations
 
 /-!
 # Topological properties of universes: small splitting families and `I`
@@ -27,11 +28,6 @@ open Cardinal
 namespace TopologyByExample.UniversePrinciple
 
 open CardinalCharacteristics UniverseProperty EfimovSplitting
-
-/-- Some cardinal `κ` with `𝔰 ≤ κ < 𝔠` has a set of at most `κ` countable subsets which is cofinal
-in all its countable subsets. -/
-@[expose] def SL : Prop :=
-  ∃ κ : Cardinal.{0}, splittingNumber ≤ κ ∧ κ < 𝔠 ∧ CofinalCountable κ
 
 /-- Rule `SL => ~I`. -/
 theorem SL_imp_not_I (h : SL) : ¬I :=

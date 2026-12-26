@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Definitions
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamond
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
+import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondSpace
 import TopologyByExample.OpenProblems.Resolved.SubOstaszewski.Catalogue
 import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Translations
 import TopologyByExample.Theorems.CompactHausdorffCore
-import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondSpace
 
 /-!
 # Topological properties of universes: the splitting diamond
@@ -24,9 +24,6 @@ David R. MacIver.
 public section
 
 namespace TopologyByExample
-
-/-- `DP`: the splitting diamond. -/
-@[expose] def UniversePrinciple.DP : Prop := SplittingDiamond
 
 open UniversePrinciple UniverseProperty
 

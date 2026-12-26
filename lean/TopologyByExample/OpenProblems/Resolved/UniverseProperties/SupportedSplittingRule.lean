@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.CompactSystemRule
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.PrincipleRulesLast
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
 import TopologyByExample.Theorems.SupportedSplitting.Construct
 
 /-!

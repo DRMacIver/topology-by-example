@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.FanGuessingPrinciple
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
 import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Translations
 import TopologyByExample.Theorems.FanGuessing.Category
 

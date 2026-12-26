@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer009
 public import TopologyByExample.Forcing.Bridge.Basic
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.TopologicalPrinciples
+public import TopologyByExample.Forcing.Layer009
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
 import TopologyByExample.Axioms.Independence.Club
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesCoding
 import all TopologyByExample.Forcing.LindelofCones.Sentences

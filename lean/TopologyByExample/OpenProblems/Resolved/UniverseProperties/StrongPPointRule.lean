@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.PrincipleRules
 public import TopologyByExample.Forcing.JointProfiles.StrongPPoint
 public import TopologyByExample.Forcing.JointProfiles.StrongPPointKept
-import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Rules
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
+import TopologyByExample.OpenProblems.Resolved.UniverseProperties.TranslatedPropertyRules
 
 /-!
 # Strong P-points and sequential compactness: the rule

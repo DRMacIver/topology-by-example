@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.SplittingDiamondRules
 public import TopologyByExample.Forcing.EfimovTree.Principle
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
 import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondSpace
 import TopologyByExample.OpenProblems.Resolved.SubOstaszewski.Catalogue
 import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Translations

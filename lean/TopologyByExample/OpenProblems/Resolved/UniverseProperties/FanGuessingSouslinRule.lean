@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.FanGuessingPrinciple
-import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Rules
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
+import TopologyByExample.OpenProblems.Resolved.UniverseProperties.TranslatedPropertyRules
 import TopologyByExample.Theorems.FanGuessing.SouslinTree
 
 /-!

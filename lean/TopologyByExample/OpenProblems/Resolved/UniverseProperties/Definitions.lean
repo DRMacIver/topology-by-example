@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.Diamond
-public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.OpenProblems.AlphaImplications
 public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard01
@@ -15,14 +13,8 @@ public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
 public import TopologyByExample.OpenProblems.Opit1SetTheoretic
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings1
 public import TopologyByExample.OpenProblems.SelectionAndReals
-public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
-public import TopologyByExample.Theorems.BorelSelectionImages
-public import TopologyByExample.Theorems.CohenAndRandomTopology
 public import TopologyByExample.Theorems.CompactHausdorffBatch13WatsonFleissner
 public import TopologyByExample.Theorems.CompletelyNormalTightness
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer025
-public import TopologyByExample.Theorems.HittingPrinciples
-public import TopologyByExample.Theorems.MillerProductPrinciples
 public import TopologyByExample.Theorems.QSetExtent
 public import TopologyByExample.Theorems.TopologicalAlternatives
 public import TopologyByExample.Theorems.TowerTreeCompactum
@@ -33,8 +25,7 @@ public import TopologyByExample.Theorems.TowerTreeCompactum
 Each of the 27 statements of `notes/forcing/universe-properties.yaml` is a proposition of the
 namespace `UniverseProperty`, named by its code. For each statement that the library or the
 catalogue of open problems already has, a theorem relates the two. The statement in the catalogue
-is often the negation. The principles of `notes/forcing/universe-principles.yaml` are named in the
-namespace `UniversePrinciple`.
+is often the negation.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -336,65 +327,3 @@ theorem Mp_iff_catalogue : Mp ↔ SelectionAndReals.MengerConsistentlyProductive
 theorem Al_iff_catalogue : Al ↔ AlphaImplications.twoOne := Iff.rfl
 
 end TopologyByExample.UniverseProperty
-
-namespace TopologyByExample.UniversePrinciple
-
-open CardinalCharacteristics
-
-/-! ### Set-theoretic principles -/
-
-/-- Jensen's diamond principle on `ω₁`. -/
-@[expose] def Dia : Prop := OrdinalCombinatorics.Diamond
-
-/-- Diamond for all stationary systems. -/
-@[expose] def DS : Prop := OrdinalCombinatorics.DiamondForStationarySystems
-
-/-- `𝔱 = 𝔠`. -/
-@[expose] def TC : Prop := towerNumber = 𝔠
-
-/-- `𝔠 = ℵ₂`. -/
-@[expose] def C2 : Prop := 𝔠 = (ℵ_ 2 : Cardinal.{0})
-
-/-- The proper forcing axiom. -/
-@[expose] def PF : Prop := SetTheory.PFA
-
-/-- The open colouring axiom. -/
-@[expose] def OC : Prop := SetTheory.OCA
-
-/-- The open colouring axiom for sets of reals of size `ℵ₁`. -/
-@[expose] def O1 : Prop := SetTheory.OCAAleph1
-
-/-- There is an increasing `ω₁`-tower whose club posets are ccc. -/
-@[expose] def NT : Prop := OrdinalCombinatorics.ExistsNSVTower
-
-/-- There is an increasing `ω₁`-tower whose club posets are `σ`-centred. -/
-@[expose] def NS : Prop := OrdinalCombinatorics.ExistsSigmaCentredNSVTower
-
-/-- The combinatorial principle of the Cohen model about two columns. -/
-@[expose] def CT : Prop := CompactHausdorff.Cohen.Hypothesis
-
-/-- The reaping principle of the Miller model. -/
-@[expose] def MR : Prop := SelectionPrinciples.MillerReaping
-
-/-- The grouping principle of the Miller model. -/
-@[expose] def MG : Prop := SelectionPrinciples.MillerGrouping
-
-/-- The approximation principle of the Miller model. -/
-@[expose] def MB : Prop := SelectionPrinciples.MillerApproximation
-
-/-- The small hitting principle of the Laver model. -/
-@[expose] def SH : Prop := Alpha.SmallHitting
-
-/-- The existence of a normal binary Souslin tree. -/
-@[expose] def SouslinTree : Prop := SuslinLine.ExistsBinarySouslinTree
-
-/-- Martin's axiom at `ℵ₁`. -/
-@[expose] def MA1 : Prop := SetTheory.MartinsAxiomKappa ℵ₁
-
-/-- Martin's axiom for `σ`-centred posets below `𝔠`. -/
-@[expose] def MASigmaCentred : Prop := SetTheory.MartinsAxiomSigmaCentredFull
-
-/-- The Borel conjecture. -/
-@[expose] def BC : Prop := SelectionPrinciples.BorelConjecture
-
-end TopologyByExample.UniversePrinciple
