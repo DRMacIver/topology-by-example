@@ -1738,6 +1738,7 @@ public import TopologyByExample.Forcing.IndependentSplitting.Uniform
 public import TopologyByExample.Forcing.Internal.CountableSubsets
 public import TopologyByExample.Forcing.Internal.DependentChoice
 public import TopologyByExample.Forcing.Internal.ElementarySeparation
+public import TopologyByExample.Forcing.Internal.FiniteBound
 public import TopologyByExample.Forcing.Internal.HTheta
 public import TopologyByExample.Forcing.Internal.PairSelector
 public import TopologyByExample.Forcing.Internal.Reachability

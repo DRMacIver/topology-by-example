@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Agreement
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Seal
 
 /-!
@@ -70,18 +71,6 @@ def Safe (_hD : D ∈ V) (Z : ZFSet.{u}) (I F : ZFSet.{u} → ZFSet.{u} → Prop
   ∀ s ∈ assignments V D, ∀ t ∈ assignments V D, ∀ z ∈ Z, ∀ w ∈ Z,
     F a (ZFSet.pair s z) → F a (ZFSet.pair t w) →
     ZFSet.pair s z ≠ ZFSet.pair t w → Agree s t → I z w
-
-/-- Agreement of two internal relations is definable. -/
-theorem agree_def : Definable2 V Agree := by
-  have h : Definable2 V (fun s t ↦ ∀ i ∈ V, ∀ j ∈ V, ∀ k ∈ V,
-      ZFSet.pair i j ∈ s → ZFSet.pair i k ∈ t → j = k) := by zfdef
-  refine h.of_iff fun ρ hρ ↦ ?_
-  constructor
-  · intro ha i j k hij hik
-    exact ha i (trans (dom_mem (hρ 0)) (mem_dom.mpr ⟨j, hij⟩))
-      j (trans (ran_mem (hρ 0)) (mem_ran.mpr ⟨i, hij⟩))
-      k (trans (ran_mem (hρ 1)) (mem_ran.mpr ⟨i, hik⟩)) hij hik
-  · exact fun ha i _ j _ k _ ↦ ha i j k
 
 /-- Safety is definable from the name and the ground relation. -/
 theorem safe_def (hD : D ∈ V) (hZ : Z ∈ V) (hI : Definable2 V I) (hF : Definable2 V F) :

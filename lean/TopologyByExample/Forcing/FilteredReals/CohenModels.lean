@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilteredReals.CohenFiltration
-import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
 # Cohen models with a filtration of the reals
@@ -26,14 +25,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel UniverseProfile
-
-/-- The last step preserves `ω₂`. -/
-theorem LastStep.aleph2In_eq {W N : CTM.{u}} (h : LastStep W N) :
-    aleph2In N.carrier = aleph2In W.carrier := by
-  cases h with
-  | refl => rfl
-  | souslinTree hS hT hG => exact ccc_aleph2In_eq W _ (b3SouslinTreePoset_hasCCC _ hS hT) hG
-  | collapse hG => exact (collapseAleph2_noNewAleph1Sequences W _ hG).aleph2In_eq
 
 /-- The last step preserves filtrations of the reals with countable traces. -/
 theorem LastStep.tracedFiltrationIn {W N : CTM.{u}} (h : LastStep W N)

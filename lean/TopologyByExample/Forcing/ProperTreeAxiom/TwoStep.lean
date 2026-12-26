@@ -128,6 +128,35 @@ theorem extend_twoStep_subset (hH : IsGeneric (twoStepPoset M P Q) H)
     exact ⟨(mem_genericSet hG.subset).mp hq,
       (hEv _ hσ y).mp hyE ▸ (mem_genericSet hK.subset).mp hy⟩
 
+/-- The extension by a two-step iteration is the extension by the two steps. -/
+theorem extend_twoStep_eq {G : Set ZFSet.{u}} (hG : IsGeneric (twoStepPoset M P Q) G)
+    (h₁ : IsGeneric P (fstFilter P Q G)) (h₂ : IsGeneric (Q.eval h₁) (sndFilter P Q G)) :
+    ((M.extend P h₁).extend _ h₂).carrier = (M.extend _ hG).carrier := by
+  refine subset_antisymm ?_ (extend_twoStep_subset hG h₁ h₂)
+  have hs : (M.extend P h₁).carrier ⊆ (M.extend _ hG).carrier :=
+    (twoStepFstEmbedding M P Q).genericExtension_subset G
+  have hs₀ : M.carrier ⊆ (M.extend P h₁).carrier := subset_genericExtension P h₁.one_mem
+  have hg₁ : genericSet P (fstFilter P Q G) ∈ (M.extend _ hG).carrier :=
+    hs (genericSet_mem_genericExtension P h₁.toIsFilter)
+  have hg : genericSet (twoStepPoset M P Q) G ∈ (M.extend _ hG).carrier :=
+    genericSet_mem_genericExtension _ hG.toIsFilter
+  have hB := hs (hs₀ Q.B_mem)
+  obtain ⟨E, hE, hEv⟩ := CSIter.valuation_graph (M := (M.extend _ hG).carrier) hg₁
+    (fun p ↦ mem_genericSet h₁.subset) hB
+  refine genericExtension_subset_of_mem _ h₂.subset hs ?_
+  refine CSIter.genericSet_mem h₂ (hs (Q.eval h₁).P_mem)
+    (Q := fun y ↦ ∃ p ∈ genericSet P (fstFilter P Q G), ∃ τ ∈ Q.B,
+      ZFSet.pair p τ ∈ genericSet (twoStepPoset M P Q) G ∧ ZFSet.pair τ y ∈ E)
+    (by zfdef) fun y _ ↦ ?_
+  constructor
+  · rintro ⟨p, hp, τ, hτ, rfl⟩
+    have hτB := (mem_twoStepP.mp (hG.subset hτ)).2.1
+    exact ⟨p, (mem_genericSet h₁.subset).mpr hp, τ, hτB, (mem_genericSet hG.subset).mpr hτ,
+      (hEv τ hτB _).mpr rfl⟩
+  · rintro ⟨p, hp, τ, hτB, hτ, hy⟩
+    exact ⟨p, (mem_genericSet h₁.subset).mp hp, τ, (mem_genericSet hG.subset).mp hτ,
+      ((hEv τ hτB _).mp hy).symm⟩
+
 /-- **Two steps.** If a proper poset forces that a proper poset keeps the Souslin tree `W`, then
 the two-step iteration keeps `W`. -/
 theorem twoStep_isBinarySouslinTreeIn {W : ZFSet.{u}} (hW : W ∈ M.carrier)

@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.TreePoset.Iso
 public import TopologyByExample.Forcing.TreePoset.Model
 public import TopologyByExample.Forcing.FreePoints.Poset
+import TopologyByExample.Forcing.Internal.FiniteBound
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
@@ -361,7 +362,7 @@ private theorem not_inSome_limit {σ N : ZFSet.{u}} (hK : Model V θ K) (hKc : X
   obtain ⟨m, hm, h1⟩ := hc.inBox hNi.1 hKc hX (((mem_fms hX).mp hO).2.1 hb)
     (P.onSet hK hO hOK hb) hyb
   obtain ⟨n, hn, h2⟩ := ht
-  obtain ⟨k, hk, h3⟩ := exists_bound_finite (s := {m, n}) (Set.toFinite _)
+  obtain ⟨k, hk, h3⟩ := exists_omega_bound_finite (T := {m, n}) (Set.toFinite _)
     (by rintro _ (rfl | rfl) <;> assumption)
   obtain ⟨l, hl, hkl⟩ := hNi.2 k hk
   have hlt := (isOrdinal_omega.mem (hNi.1 hl)).isTransitive _ hkl
@@ -453,7 +454,7 @@ theorem Setting.exists_limits (S : Setting V X τ φ J) (F : Fixes V X τ φ J �
   · obtain ⟨m₁, hm₁, h1⟩ := hc₁.nearG (X := X) hNi.1 hu₁ hg₁
     obtain ⟨m₂, hm₂, h2⟩ := hc₂.nearG (X := X) hNi.1 hu₂ hg₂
     obtain ⟨m₃, hm₃, h3⟩ := htail hO hOK
-    obtain ⟨k, hk, h4⟩ := exists_bound_finite (s := {m₁, m₂, m₃}) (Set.toFinite _)
+    obtain ⟨k, hk, h4⟩ := exists_omega_bound_finite (T := {m₁, m₂, m₃}) (Set.toFinite _)
       (by rintro _ (rfl | rfl | rfl) <;> assumption)
     obtain ⟨l, hl, hkl⟩ := hNi.2 k hk
     have hlt := (isOrdinal_omega.mem (hNi.1 hl)).isTransitive _ hkl

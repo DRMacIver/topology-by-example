@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PointFamilies.Internal
 import TopologyByExample.Forcing.Internal.DependentChoice
+import TopologyByExample.Forcing.Internal.FiniteBound
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TreePoset.Fusion
@@ -212,21 +213,6 @@ theorem finite_of_mem_omega (hn : n ∈ ZFSet.omega) : {x | x ∈ n}.Finite := b
   | succ n ih => exact ((ih (zfNat_mem_omega n)).insert (zfNat n)).subset fun x hx ↦
       ZFSet.mem_insert_iff.mp hx
 
-/-- A finite set of natural numbers is bounded. -/
-theorem exists_bound_finite {s : Set ZFSet.{u}} (hs : s.Finite)
-    (h : ∀ x ∈ s, x ∈ ZFSet.omega) : ∃ m ∈ ZFSet.omega, ∀ x ∈ s, x ∈ m := by
-  induction s, hs using Set.Finite.induction_on with
-  | empty => exact ⟨∅, ZFSet.omega_zero, fun _ h ↦ h.elim⟩
-  | @insert a s _ _ ih =>
-    obtain ⟨m, hm, h1⟩ := ih fun x hx ↦ h x (.inr hx)
-    obtain ⟨k, hk, h2, h3⟩ := Fams.max_omega hm (h a (.inl rfl))
-    have hko := isOrdinal_omega.mem (ZFSet.omega_succ hk)
-    refine ⟨insert k k, ZFSet.omega_succ hk, fun x hx ↦ ?_⟩
-    have hs (y) (hy : y = k ∨ y ∈ k) : y ∈ insert k k := ZFSet.mem_insert_iff.mpr hy
-    rcases hx with rfl | hx
-    · exact hs _ h3
-    · exact hko.isTransitive _ (hs _ h2) (h1 x hx)
-
 namespace Fams
 
 variable (S₀ : Fams V X τ φ)
@@ -276,7 +262,7 @@ private theorem exists_conv_one (hσ : σ ∈ V) (hσf : ZFSet.IsFunc ZFSet.omeg
     exact apply_mem_codomain hgf hn
   refine ⟨ran g, ran_mem hg, ⟨fun l hl ↦ hNi.1 (hrN hl), fun n hn ↦ ⟨_, hr.mpr ⟨n, hn, rfl⟩,
     (hgv n hn).1⟩⟩, hrN, t, ht, fun k hk ↦ ?_⟩
-  obtain ⟨m, hm, hb⟩ := exists_bound_finite ((finite_of_mem_omega hk).image (apply g))
+  obtain ⟨m, hm, hb⟩ := exists_omega_bound_finite ((finite_of_mem_omega hk).image (apply g))
     fun x hx ↦ by
       obtain ⟨n, hn, rfl⟩ := hx
       exact hNi.1 (apply_mem_codomain hgf (isOrdinal_omega.isTransitive _ hk hn))

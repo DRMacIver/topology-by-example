@@ -70,16 +70,21 @@ theorem sameReals (h : LastStep W N) : SameReals W.carrier N.carrier := by
   | souslinTree hS hT hG => exact sameReals_souslinTree W hS hT hG
   | collapse hG => exact (collapseAleph2_noNewAleph1Sequences W _ hG).sameReals
 
+/-- The last step preserves `ω₂`. -/
+theorem aleph2In_eq (h : LastStep W N) : aleph2In N.carrier = aleph2In W.carrier := by
+  cases h with
+  | refl => rfl
+  | souslinTree hS hT hG => exact ccc_alephNatIn_eq W _ (b3SouslinTreePoset_hasCCC _ hS hT) hG 2
+  | collapse hG => exact (collapseAleph2_noNewAleph1Sequences W _ hG).aleph2In_eq
+
 /-- The last step preserves `𝔠 = ℵ₂`. -/
 theorem continuumEqAleph2In (h : LastStep W N) (hc : ContinuumEqAleph2In W.carrier) :
     ContinuumEqAleph2In N.carrier := by
   cases h with
   | refl => exact hc
   | souslinTree hS hT hG =>
-    have h2 : aleph2In (W.extend _ hG).carrier = aleph2In W.carrier :=
-      ccc_alephNatIn_eq W _ (b3SouslinTreePoset_hasCCC _ hS hT) hG 2
     unfold ContinuumEqAleph2In
-    rw [souslinTree_powersetIn_omega_eq W hS hT hG, h2]
+    rw [souslinTree_powersetIn_omega_eq W hS hT hG, (souslinTree hS hT hG).aleph2In_eq]
     exact ⟨(souslinTree_hasInjectionIn_iff W hS hT hG aleph2In_mem
       (powersetIn_mem omega_mem)).mpr hc.1, (souslinTree_hasInjectionIn_iff W hS hT hG
       (powersetIn_mem omega_mem) aleph2In_mem).mpr hc.2⟩

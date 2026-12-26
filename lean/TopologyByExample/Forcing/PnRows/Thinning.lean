@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CoveredNodes.TwoSteps
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Internal.FiniteBound
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.IndependentSplitting.Covering
 import TopologyByExample.Forcing.IndependentSplitting.Stationary
@@ -34,22 +35,6 @@ namespace TopologyByExample.Forcing.PnRows
 open TransitiveModel Runs IndependentSplitting
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {R ρ K Y f : ZFSet.{u}}
-
-/-- Finite subsets of a limit ordinal are bounded. -/
-theorem exists_bound_finite {δ : ZFSet.{u}} (hδ : ZFSet.IsOrdinal δ) (h0 : ∅ ∈ δ)
-    (hl : ∀ γ ∈ δ, ∃ β ∈ δ, γ ∈ β) {T : Set ZFSet.{u}} (hT : T.Finite) (hTδ : ∀ y ∈ T, y ∈ δ) :
-    ∃ ξ ∈ δ, ∀ y ∈ T, y ∈ ξ := by
-  induction T, hT using Set.Finite.induction_on with
-  | empty => exact ⟨∅, h0, by simp⟩
-  | @insert y T _ _ ih =>
-    obtain ⟨ξ, hξ, h⟩ := ih fun y hy ↦ hTδ y (.inr hy)
-    obtain ⟨β, hβ, hyβ⟩ := hl y (hTδ y (.inl rfl))
-    rcases (hδ.mem hξ).mem_trichotomous (hδ.mem hβ) with h' | h' | h'
-    · exact ⟨β, hβ, fun z hz ↦ hz.elim (fun h ↦ h ▸ hyβ) fun hz ↦
-        (hδ.mem hβ).isTransitive.mem_trans (h z hz) h'⟩
-    · exact ⟨β, hβ, fun z hz ↦ hz.elim (fun h ↦ h ▸ hyβ) fun hz ↦ h' ▸ h z hz⟩
-    · exact ⟨ξ, hξ, fun z hz ↦ hz.elim (fun h ↦ h ▸
-        (hδ.mem hξ).isTransitive.mem_trans hyβ h') (h z)⟩
 
 /-- **Thinning with a specialising function.** -/
 theorem exists_thin_of_injective (hR : IsTreeOrder N R) (hRm : R ∈ N) (hρ : ρ ∈ N)

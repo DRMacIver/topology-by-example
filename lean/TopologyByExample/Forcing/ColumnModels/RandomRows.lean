@@ -40,14 +40,6 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-/-- The last step does not change `ω₂`. -/
-theorem LastStep.aleph2In_eq {W N : CTM.{u}} (h : LastStep W N) :
-    aleph2In N.carrier = aleph2In W.carrier := by
-  cases h with
-  | refl => rfl
-  | souslinTree hS hT hG => exact ccc_alephNatIn_eq W _ (b3SouslinTreePoset_hasCCC _ hS hT) hG 2
-  | collapse hG => exact (collapseAleph2_noNewAleph1Sequences W _ hG).aleph2In_eq
-
 /-- The last step preserves random readings. -/
 theorem LastStep.randomReadingsIn {W N : CTM.{u}} (h : LastStep W N)
     (hW : RandomReadingsIn W.carrier) : RandomReadingsIn N.carrier := by

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.FreePoints.Points
 import TopologyByExample.Forcing.Internal.DependentChoice
+import TopologyByExample.Forcing.Internal.FiniteBound
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.NoNewReals.Chain
 import TopologyByExample.Forcing.PPoint.Recursion
@@ -286,7 +287,8 @@ theorem ConvOn.nearG (h : ConvOn σ N y u) (hNω : N ⊆ ZFSet.omega) (hu : u �
     exact h
   choose q hq hqv using h
   have : Finite {p // p ∈ g} := hf
-  obtain ⟨m, hm, hb⟩ := exists_bound_finite (Set.finite_range q) (by rintro _ ⟨p, rfl⟩; exact hq p)
+  obtain ⟨m, hm, hb⟩ := exists_omega_bound_finite (Set.finite_range q)
+    (by rintro _ ⟨p, rfl⟩; exact hq p)
   exact ⟨m, hm, fun l hl hml ξ _ k _ hp ↦ hqv ⟨_, hp⟩ ξ k rfl l hl
     ((isOrdinal_omega.mem (hNω hl)).isTransitive _ hml (hb _ ⟨_, rfl⟩))⟩
 
@@ -429,7 +431,7 @@ theorem sUnion (hS : S ∈ V) (hSc : IsCountableIn V S) (hSJ : S ⊆ J) : ZFSet.
     obtain ⟨k, hk, hkO⟩ := hes O hO
     obtain ⟨m, hm, h⟩ := hsub (O := O) (fun b hb ↦
       ZFSet.mem_union.mpr (.inl (ZFSet.mem_sUnion.mpr ⟨O, hO, hb⟩))) ⟨b, hb, h⟩
-    obtain ⟨n, hn, h1⟩ := exists_bound_finite (s := {m, k}) (Set.toFinite _)
+    obtain ⟨n, hn, h1⟩ := exists_omega_bound_finite (T := {m, k}) (Set.toFinite _)
       (by rintro _ (rfl | rfl) <;> assumption)
     obtain ⟨l, hl, hnl⟩ := hNi.2 n hn
     have hlt := (isOrdinal_omega.mem (hNi.1 hl)).isTransitive _ hnl

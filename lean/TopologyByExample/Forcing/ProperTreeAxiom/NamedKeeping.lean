@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.ProperTreeAxiom.TwoStep
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.Iteration.NamedPoset
-import TopologyByExample.Forcing.Iteration.ValuationGraph
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import all TopologyByExample.Forcing.Examples.PFAModelCore
 import all TopologyByExample.Forcing.Iteration.MixName
@@ -21,7 +20,6 @@ import all TopologyByExample.Forcing.QSetIteration.Truth
 * `PureFormula.exists_name_cons`: the maximum principle for sequences of names.
 * `exists_forcedPosetData_keeping`: if every extension by `P` has a proper poset which keeps a
   property, then there is a name for such a poset.
-* `extend_twoStep_eq`: the extension by a two-step iteration is the extension by the two steps.
 * `twoStep_keeps`: a two-step iteration keeps a property if the second step does.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
@@ -130,42 +128,6 @@ theorem exists_forcedPosetData_keeping {φ : ZFFormula} {W : ZFSet.{u}} (hW : W 
     rwa [e₄, val_empty] at h
 
 variable {Q : ForcedPosetData M P} {H : Set ZFSet.{u}}
-
-/-- **Two steps.** The extension by a two-step iteration is the extension by the two steps. -/
-theorem extend_twoStep_eq (hH : IsGeneric (twoStepPoset M P Q) H)
-    (hG : IsGeneric P (fstFilter P Q H)) (hK : IsGeneric (Q.eval hG) (sndFilter P Q H)) :
-    ((M.extend P hG).extend _ hK).carrier = (M.extend _ hH).carrier := by
-  refine Set.Subset.antisymm ?_ (extend_twoStep_subset hH hG hK)
-  let N := M.extend _ hH
-  have hs : M.carrier ⊆ N.carrier := subset_genericExtension _ hH.one_mem
-  have hh : genericSet (twoStepPoset M P Q) H ∈ N.carrier :=
-    genericSet_mem_genericExtension _ hH.toIsFilter
-  have hP := hs P.P_mem
-  have hB := hs Q.B_mem
-  have hO := hs Q.Q_one_mem
-  have h1 : genericSet P (fstFilter P Q H) ∈ N.carrier := by
-    refine CSIter.genericSet_mem hG hP
-      (Q := fun p ↦ ZFSet.pair p Q.qOne ∈ genericSet (twoStepPoset M P Q) H) (by zfdef)
-      fun p hp ↦ ?_
-    rw [mem_genericSet hH.subset, ← twoStepFstEmbedding_apply (Q := Q) hp]
-    exact ⟨fun h ↦ h.2, fun h ↦ ⟨hp, h⟩⟩
-  have hs1 : (M.extend P hG).carrier ⊆ N.carrier :=
-    genericExtension_subset_of_mem P hG.subset hs h1
-  obtain ⟨E, hE, hEv⟩ := CSIter.valuation_graph (M := N.carrier) h1
-    (fun p ↦ mem_genericSet hG.subset) hB
-  refine genericExtension_subset_of_mem _ hK.subset hs1 ?_
-  refine CSIter.genericSet_mem hK (hs1 (Q.eval hG).P_mem) (Q := fun y ↦
-    ∃ p ∈ genericSet P (fstFilter P Q H), ∃ τ ∈ Q.B,
-      ZFSet.pair p τ ∈ genericSet (twoStepPoset M P Q) H ∧ ZFSet.pair τ y ∈ E)
-    (by zfdef) fun y _ ↦ ?_
-  constructor
-  · rintro ⟨p, hp, τ, hτ, rfl⟩
-    have hτB := (mem_twoStepP.mp (hH.subset hτ)).2.1
-    exact ⟨p, (mem_genericSet hG.subset).mpr hp, τ, hτB, (mem_genericSet hH.subset).mpr hτ,
-      (hEv τ hτB _).mpr rfl⟩
-  · rintro ⟨p, hp, τ, hτB, hτ, hy⟩
-    exact ⟨p, (mem_genericSet hG.subset).mp hp, τ, (mem_genericSet hH.subset).mp hτ,
-      ((hEv τ hτB _).mp hy).symm⟩
 
 /-- A two-step iteration keeps a property if the second step does. -/
 theorem twoStep_keeps {φ : ZFFormula} {W : ZFSet.{u}}
