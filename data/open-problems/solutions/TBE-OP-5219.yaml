@@ -1,0 +1,17 @@
+problem_id: TBE-OP-5219
+resolution: consistent
+side: consistent
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op5219_of_diamond
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 10
+notes: >-
+  Under Jensen’s diamond choose a dense sequence in Ostaszewski’s space. It is countably
+  compact but noncompact, so it cannot be Lindelöf. The pinched cylinder along the
+  sequence is connected because the marked vertical lines have connected dense union. It
+  retains perfect normality and weak local compactness, and the closed horizontal copy
+  prevents Lindelöfness. The ZFC question remains open.
