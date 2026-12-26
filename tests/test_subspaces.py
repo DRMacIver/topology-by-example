@@ -148,6 +148,21 @@ def test_search_and_recipe_filtering():
     replies, out = StringIO(), StringIO()
     assert list(search.search(Engine(), report, replies, timeouts=[10, 20, 30])) == [
         (10, {'timeout': 1}), (20, {'yes': 1})]
+    for ok in (False, True):
+        checked = StringIO()
+        report.seek(0)
+        run = search.search(Engine(), report, checked, timeouts=[20], verify=lambda text: (ok, text))
+        if ok:
+            assert list(run) == [(20, {'yes': 1})]
+        else:
+            with pytest.raises(ValueError, match='Lean rejected'):
+                list(run)
+        entry = json.loads(checked.getvalue())
+        assert entry['verified'] is ok and entry['verification_log'] == 'evidence'
+        checked.seek(0)
+        recipes = StringIO()
+        search.save_recipes(checked, recipes)
+        assert ('~X.p,Y.q' in recipes.getvalue()) is ok
     for extra in (dict(status='yes', proof=example, axioms=['ch']), dict(status='unknown'),
                   dict(status='yes', proof={}), dict(status='no')):
         print(json.dumps(dict(first='X.z', second='Y.z', result=extra)), file=replies)

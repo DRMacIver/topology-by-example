@@ -35,7 +35,7 @@ def query(a, b):
     return f"exists(x,y,{_atom(a, 'X')} & {_atom(b, 'Y')} & embeds(y,x))"
 
 
-def search(engine, report, output, *, timeouts=(220, 1800)):
+def search(engine, report, output, *, timeouts=(220, 1800), verify=None):
     """Keep complete structured replies, including failed attempts and proof metadata."""
     pending = [(r['first'], r['second']) for r in csv.DictReader(report, delimiter='\t')
                if r['group'] == 'XY' and r['status'].endswith('gap')]
@@ -50,8 +50,13 @@ def search(engine, report, output, *, timeouts=(220, 1800)):
                 if 'timed out' not in str(exc).lower():
                     raise
                 result = {'status': 'timeout', 'error': str(exc)}
-            print(json.dumps(dict(first=a, second=b, query=text, timeout_ms=ms,
-                                  result=result)), file=output, flush=True)
+            entry = dict(first=a, second=b, query=text, timeout_ms=ms, result=result)
+            if verify is not None and result['status'] in ('yes', 'no'):
+                ok, log = verify(result['proof']['lean'])
+                entry.update(verified=ok, verification_log=log)
+            print(json.dumps(entry), file=output, flush=True)
+            if entry.get('verified') is False:
+                raise ValueError(f'Lean rejected the proof for {text}: {log}')
             counts[result['status']] += 1
             if result['status'] in ('unknown', 'timeout'):
                 retry.append((a, b))
@@ -93,7 +98,7 @@ def save_recipes(replies, out):
     for line in replies:
         entry = json.loads(line)
         result = entry['result']
-        if result.get('status') != 'yes' or result.get('axioms'):
+        if entry.get('verified') is False or result.get('status') != 'yes' or result.get('axioms'):
             continue
         proof = result.get('proof')
         if not proof or not proof.get('lean'):

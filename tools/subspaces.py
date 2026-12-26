@@ -140,11 +140,15 @@ def main():
                         help='also count marginal projections with pyganak (slower)')
     parser.add_argument('--cells', type=Path, help='also save --projected-upper cells as TSV')
     parser.add_argument('--search', type=Path, help='instead search XY gaps in this TSV')
+    parser.add_argument('--verify', action='store_true',
+                        help='check each fresh yes/no proof with Lean during --search')
     parser.add_argument('--replies', type=Path, help='save structured proof replies as JSONL')
     parser.add_argument('--save-recipes', type=Path, help='write candidate recipes from --replies')
     parser.add_argument('--timeouts', nargs='+', type=int, default=(220, 1800), metavar='MS',
                         help='time limits per query, retrying unknowns and timeouts')
     args = parser.parse_args()
+    if args.verify and not args.search:
+        parser.error('--verify needs --search')
     if args.core_only:
         with ExitStack() as stack:
             out = stack.enter_context(args.core.open('w')) if args.core else None
@@ -154,10 +158,11 @@ def main():
         if not args.replies or not (args.search or args.save_recipes):
             parser.error('use --replies with --search and/or --save-recipes')
         if args.search:
-            from topology_by_example.query import QueryEngine
+            from topology_by_example.query import QueryEngine, verify_lean_proof
             engine = QueryEngine.from_content()
             with args.search.open() as report, args.replies.open('w') as out:
-                for ms, counts in search(engine, report, out, timeouts=args.timeouts):
+                for ms, counts in search(engine, report, out, timeouts=args.timeouts,
+                                         verify=verify_lean_proof if args.verify else None):
                     print(ms, 'ms', dict(counts), flush=True)
         if args.save_recipes:
             with args.replies.open() as replies, args.save_recipes.open('w') as out:
